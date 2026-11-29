@@ -10,6 +10,7 @@ uniform vec2 box = vec2(200.0, 14.0);
 uniform float frac = 1.0;
 uniform float lag = 1.0;          // where the fill was before the last loss (drains toward frac)
 uniform float preview = -1.0;     // predicted value, hatched between it and frac; < 0 for none
+uniform int crack_style = 0;      // 0 fractures, 1 spider web, 2 rings, 3 crazing, 4 splinters
 uniform float crack = 0.0;        // 0 whole .. 1 crazed all over (low HP)
 uniform float broken = 0.0;       // past 0.5 the ampoule is shattered and empty (Death's Door)
 uniform float slosh = 0.0;        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
@@ -27,6 +28,166 @@ float sd_capsule(vec2 p, float x0, float x1, float r, float cy) {
 float smin(float a, float b, float k) {
 	float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
 	return mix(b, a, h) - k * h * (1.0 - h);
+}
+
+
+float hash1(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }
+vec2 hash2(vec2 c) { return fract(sin(vec2(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)))) * 43758.5453); }
+
+// A: long fractures running along the glass, wandering, tapering, some branching
+void cracks_a(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1, float aa, out float cl, out float hl) {
+	cl = 0.0;
+	hl = 0.0;
+	float bl = bx1 - bx0 + r * 2.0;
+	for (int k = 0; k < 5; k++) {
+		float fk = float(k);
+		float on = smoothstep(fk * 0.18, fk * 0.18 + 0.12, ck);
+		if (on <= 0.0) {
+			continue;
+		}
+		float h1 = fract(sin(fk * 12.989 + 1.7) * 43758.545);
+		float h2 = fract(sin(fk * 78.233 + 4.1) * 24634.634);
+		float h3 = fract(sin(fk * 39.346 + 2.3) * 11813.719);
+		float dirx = h3 > 0.5 ? 1.0 : -1.0;
+		float xs = bx0 - r + bl * (0.08 + 0.84 * h1);
+		float len = bl * (0.12 + 0.38 * h2) * (0.45 + 0.75 * ck) * on;
+		float sx = (p.x - xs) * dirx;
+		if (sx < -2.0 || sx > len + 2.0) {
+			continue;
+		}
+		float u = clamp(sx / max(len, 1.0), 0.0, 1.0);
+		float y0 = cy + (h2 - 0.5) * r * 1.1;
+		float slope = (h1 - 0.5) * 0.18;
+		float wander = (texture(noise, vec2(sx / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
+		float jitter = (texture(noise, vec2(sx / 160.0, fk * 0.271 + 0.6)).g - 0.5) * max(0.5, h * 0.12);
+		float yk = y0 + sx * slope + wander + jitter;
+		float wdt = max(0.35, h * 0.055) * sin(3.14159 * pow(u, 0.8)) + 0.18;
+		float dist = abs(p.y - yk);
+		float inside = step(0.0, sx) * step(sx, len);
+		cl = max(cl, (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, dist)) * inside);
+		hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.8, abs(p.y - yk + wdt + 0.55))) * inside * 0.8 * (1.0 - u * 0.5));
+		// a short branch splitting off part way along, angling away
+		float sb = len * (0.3 + 0.4 * h3);
+		float bsx = sx - sb;
+		float blen = len * 0.32 * smoothstep(0.35, 0.7, ck + h2 * 0.3);
+		if (bsx > 0.0 && bsx < blen) {
+			float ub = bsx / max(blen, 1.0);
+			float yb0 = y0 + sb * slope + (texture(noise, vec2(sb / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
+			float yb = yb0 + bsx * (h1 > 0.5 ? 0.45 : -0.45) * (0.6 + h2) + (texture(noise, vec2(bsx / 160.0, fk * 0.53)).g - 0.5) * max(0.5, h * 0.12);
+			float wb = max(0.25, h * 0.03) * (1.0 - ub) + 0.1;
+			cl = max(cl, 1.0 - smoothstep(wb * 0.5, wb * 0.5 + aa, abs(p.y - yb)));
+		}
+	}
+}
+
+// B: a spider web from one impact: irregular rays that wander outward, joined by broken rings
+void cracks_b(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1, float aa, out float cl, out float hl) {
+	vec2 c0 = vec2(mix(bx0, bx1, 0.42), cy - r * 0.15);
+	vec2 d = p - c0;
+	d.y *= 2.8;                                  // the tube is short: the web stretches along it
+	float dist = length(d);
+	float ang = atan(d.y, d.x);
+	float reach = (r * 2.0 + h * 2.0) * (0.3 + 3.6 * ck);
+	float rays = 9.0;
+	float sector = (ang + 3.14159) / 6.28318 * rays;
+	float k = floor(sector);
+	float wob = (texture(noise, vec2(dist / 400.0, k * 0.11 + 0.3)).g - 0.5) * 0.9;
+	float off = abs(fract(sector + wob * 0.5) - 0.5) * (6.28318 / rays) * dist;   // distance to the ray, in px
+	float len = reach * (0.45 + 0.55 * hash1(k));
+	float wdt = max(0.35, h * 0.05) * (1.0 - smoothstep(0.0, len, dist) * 0.7);
+	float ray = (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, abs(off - (3.14159 / rays) * dist))) * step(dist, len);
+	// rings: short arcs between rays, at a few radii, broken where the noise says
+	float rr = 0.0;
+	for (int i = 1; i <= 3; i++) {
+		float rad = reach * 0.22 * float(i) * (0.85 + 0.3 * hash1(k + float(i) * 7.0));
+		float arc = 1.0 - smoothstep(wdt * 0.4, wdt * 0.4 + aa, abs(dist - rad - (texture(noise, vec2(ang / 6.0, float(i) * 0.3)).g - 0.5) * r * 0.8));
+		arc *= step(0.45, hash1(k * 3.1 + float(i))) * step(rad, reach * 0.9);
+		rr = max(rr, arc);
+	}
+	float pit = 1.0 - smoothstep(r * 0.12, r * 0.12 + aa, dist);
+	cl = max(max(ray, rr * 0.9), pit * 0.7);
+	hl = 0.0;
+}
+
+// C: ring fractures: curved splits running round the tube, the way a vial cracks when it is squeezed or chilled
+void cracks_c(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1, float aa, out float cl, out float hl) {
+	cl = 0.0;
+	hl = 0.0;
+	float bl = bx1 - bx0 + r * 2.0;
+	for (int k = 0; k < 9; k++) {
+		float fk = float(k);
+		float on = smoothstep(fk * 0.1, fk * 0.1 + 0.1, ck);
+		if (on <= 0.0) { continue; }
+		float x0 = bx0 - r + bl * (0.06 + 0.88 * hash1(fk * 1.7));
+		float yn = (p.y - cy) / r;
+		// a bow across the tube, leaning a little, its line wandering
+		float xk = x0 + yn * yn * r * (0.5 + hash1(fk + 3.0)) * (hash1(fk + 9.0) > 0.5 ? 1.0 : -1.0) + yn * r * (hash1(fk + 5.0) - 0.5) * 0.8
+			+ (texture(noise, vec2(p.y / 90.0, fk * 0.17 + 0.4)).g - 0.5) * r * 0.9;
+		float span = mix(0.4, 1.0, hash1(fk + 11.0)) * on;   // how far round the tube it has run
+		float inspan = 1.0 - smoothstep(span - 0.15, span, abs(yn + (hash1(fk + 13.0) - 0.5) * 0.6));
+		float wdt = max(0.35, h * 0.05);
+		cl = max(cl, (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, abs(p.x - xk))) * inspan);
+		hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.8, abs(p.x - xk - wdt - 0.5))) * inspan * 0.7);
+	}
+}
+
+// D: crazing: a fine network of cells, like crackle glaze, spreading from the struck end
+void cracks_d(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1, float aa, out float cl, out float hl) {
+	float cell = max(4.0, h * 0.9);
+	vec2 q = vec2(p.x / cell, p.y / (cell * 0.8));
+	vec2 ip = floor(q);
+	vec2 fp = fract(q);
+	float d1 = 8.0;
+	float d2 = 8.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 g = vec2(float(i), float(j));
+			vec2 o = hash2(ip + g);
+			float dd = length(g + o - fp);
+			if (dd < d1) { d2 = d1; d1 = dd; } else if (dd < d2) { d2 = dd; }
+		}
+	}
+	float edge = (d2 - d1) * cell * 0.8;
+	float wdt = max(0.3, h * 0.035);
+	float net = 1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, edge);
+	// spread from the right, past the liquid, reaching further the lower the HP
+	float front = mix(bx1 + r, bx0 - r, ck) + (texture(noise, vec2(p.y / 60.0, 0.33)).g - 0.5) * r * 3.0;
+	float reach = smoothstep(front - r * 1.5, front + r * 0.5, p.x);
+	float thin = step(0.25, hash1(dot(ip, vec2(7.0, 13.0))));          // not every wall of every cell
+	cl = net * reach * mix(0.55, 1.0, thin);
+	hl = 0.0;
+}
+
+// E: splinters: short sharp hairlines in clusters, and a chip knocked out of the rim when it is near breaking
+void cracks_e(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1, float aa, out float cl, out float hl) {
+	cl = 0.0;
+	hl = 0.0;
+	float bl = bx1 - bx0 + r * 2.0;
+	for (int c = 0; c < 4; c++) {
+		float fc = float(c);
+		float on = smoothstep(fc * 0.22, fc * 0.22 + 0.12, ck);
+		if (on <= 0.0) { continue; }
+		vec2 cc = vec2(bx0 - r + bl * (0.15 + 0.7 * hash1(fc * 4.3)), cy + (hash1(fc * 2.1) - 0.5) * r);
+		for (int k = 0; k < 7; k++) {
+			float fk = float(k) + fc * 10.0;
+			vec2 s0 = cc + vec2((hash1(fk) - 0.5) * r * 5.0, (hash1(fk + 1.0) - 0.5) * r * 1.4);
+			float a = (hash1(fk + 2.0) - 0.5) * 0.7 + (hash1(fk + 3.0) > 0.5 ? 0.0 : 3.14159);
+			vec2 dir = vec2(cos(a), sin(a) * 0.45);
+			dir = normalize(dir);
+			vec2 d = p - s0;
+			float s = dot(d, dir);
+			float len = r * (0.8 + 2.2 * hash1(fk + 4.0)) * on;
+			float bend = (texture(noise, vec2(s / 200.0, fk * 0.07)).g - 0.5) * r * 0.5;
+			float perp = abs(dot(d, vec2(-dir.y, dir.x)) + bend);
+			float u = clamp(s / max(len, 1.0), 0.0, 1.0);
+			float wdt = max(0.25, h * 0.04) * (1.0 - u) + 0.08;
+			cl = max(cl, (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, perp)) * step(0.0, s) * step(s, len));
+		}
+	}
+	// the chip: a bite out of the upper rim, inked, once badly cracked
+	vec2 chip = vec2(mix(bx0, bx1, 0.63), cy - r);
+	float cd = length((p - chip) * vec2(0.7, 1.0)) - r * 0.55 * smoothstep(0.65, 0.95, ck);
+	hl = 1.0 - smoothstep(-aa, aa, cd);   // passed back as a mask: the caller clears the glass there
 }
 
 void fragment() {
@@ -145,52 +306,25 @@ void fragment() {
 	col.rgb = mix(col.rgb, vec3(1.0, 0.97, 0.9), max(hi * 0.85, glint * 0.8));
 	col.a = max(col.a, max(hi * 0.8, glint * 0.75));
 
-	// cracks: long irregular fractures running along the glass, the way a struck tube splits, each wandering a little,
-	// thick at the middle and fading to a hairline at both ends, some throwing off a short branch. More of them, and
-	// longer, the lower the HP; all of them once it has shattered.
+	// cracks, in the chosen style (crack_style 0..4: fractures, spider web, rings, crazing, splinters), more and
+	// longer the lower the HP; all of them once it has shattered
 	float ck = max(crack, is_broken);
+	float chip = 0.0;
 	if (ck > 0.0 && h >= 5.0) {
 		float cl = 0.0;
 		float hl = 0.0;
-		float bl = bx1 - bx0 + r * 2.0;
-		for (int k = 0; k < 5; k++) {
-			float fk = float(k);
-			float on = smoothstep(fk * 0.18, fk * 0.18 + 0.12, ck);
-			if (on <= 0.0) {
-				continue;
-			}
-			float h1 = fract(sin(fk * 12.989 + 1.7) * 43758.545);
-			float h2 = fract(sin(fk * 78.233 + 4.1) * 24634.634);
-			float h3 = fract(sin(fk * 39.346 + 2.3) * 11813.719);
-			float dirx = h3 > 0.5 ? 1.0 : -1.0;
-			float xs = bx0 - r + bl * (0.08 + 0.84 * h1);
-			float len = bl * (0.12 + 0.38 * h2) * (0.45 + 0.75 * ck) * on;
-			float sx = (p.x - xs) * dirx;
-			if (sx < -2.0 || sx > len + 2.0) {
-				continue;
-			}
-			float u = clamp(sx / max(len, 1.0), 0.0, 1.0);
-			float y0 = cy + (h2 - 0.5) * r * 1.1;
-			float slope = (h1 - 0.5) * 0.18;
-			float wander = (texture(noise, vec2(sx / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
-			float jitter = (texture(noise, vec2(sx / 160.0, fk * 0.271 + 0.6)).g - 0.5) * max(0.5, h * 0.12);
-			float yk = y0 + sx * slope + wander + jitter;
-			float wdt = max(0.35, h * 0.055) * sin(3.14159 * pow(u, 0.8)) + 0.18;
-			float dist = abs(p.y - yk);
-			float inside = step(0.0, sx) * step(sx, len);
-			cl = max(cl, (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, dist)) * inside);
-			hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.8, abs(p.y - yk + wdt + 0.55))) * inside * 0.8 * (1.0 - u * 0.5));
-			// a short branch splitting off part way along, angling away
-			float sb = len * (0.3 + 0.4 * h3);
-			float bsx = sx - sb;
-			float blen = len * 0.32 * smoothstep(0.35, 0.7, ck + h2 * 0.3);
-			if (bsx > 0.0 && bsx < blen) {
-				float ub = bsx / max(blen, 1.0);
-				float yb0 = y0 + sb * slope + (texture(noise, vec2(sb / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
-				float yb = yb0 + bsx * (h1 > 0.5 ? 0.45 : -0.45) * (0.6 + h2) + (texture(noise, vec2(bsx / 160.0, fk * 0.53)).g - 0.5) * max(0.5, h * 0.12);
-				float wb = max(0.25, h * 0.03) * (1.0 - ub) + 0.1;
-				cl = max(cl, 1.0 - smoothstep(wb * 0.5, wb * 0.5 + aa, abs(p.y - yb)));
-			}
+		if (crack_style == 1) {
+			cracks_b(p, ck, h, r, cy, bx0, bx1, aa, cl, hl);
+		} else if (crack_style == 2) {
+			cracks_c(p, ck, h, r, cy, bx0, bx1, aa, cl, hl);
+		} else if (crack_style == 3) {
+			cracks_d(p, ck, h, r, cy, bx0, bx1, aa, cl, hl);
+		} else if (crack_style == 4) {
+			cracks_e(p, ck, h, r, cy, bx0, bx1, aa, cl, hl);
+			chip = hl;
+			hl = 0.0;
+		} else {
+			cracks_a(p, ck, h, r, cy, bx0, bx1, aa, cl, hl);
 		}
 		cl *= a_glass;
 		hl *= a_glass * (1.0 - cl);
@@ -207,11 +341,11 @@ void fragment() {
 		col.rgb = mix(col.rgb, mix(col_b.rgb, col_a.rgb, 0.45) * 0.8, res * 0.92);
 		col.a = max(col.a, res * 0.9);
 	}
-	col.a *= keep;
+	col.a *= keep * (1.0 - chip);
 
 	// the ink outline, slightly heavier on the shadow side, as the rest of the game is inked
 	float ow2 = ow * (0.85 + 0.35 * smoothstep(-0.2, 0.9, yn));
-	float line = (1.0 - smoothstep(ow2 * 0.5 - aa * 0.5, ow2 * 0.5 + aa * 0.5, abs(shape + ow2 * 0.5))) * keep;
+	float line = (1.0 - smoothstep(ow2 * 0.5 - aa * 0.5, ow2 * 0.5 + aa * 0.5, abs(shape + ow2 * 0.5))) * keep * (1.0 - chip);
 	// the broken edge, inked where it cuts through the glass
 	float edge = (1.0 - smoothstep(ow * 0.6 - aa * 0.5, ow * 0.6 + aa * 0.5, abs(p.x - brk))) * a_glass * is_broken;
 	line = max(line, edge);
