@@ -1,0 +1,184 @@
+"""Card presentation textures (2026-11-28): the shared noise pack, the card back, the upgrade rubrication and the ink blots.
+
+Everything is drawn at 2x the card's game size (186 x 252), in the Living Ink palette. The frame, cost orb and wax seal are
+not here: shaders/card_frame.gdshader draws and lights them procedurally, so every rarity metal comes from uniforms.
+
+    python3 tools/art/card_fx.py        # writes assets/art/ui/card/*.png
+"""
+import math
+import os
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "assets", "art", "ui", "card")
+W, H = 372, 504          # 2x the card
+INK = (43, 29, 18)
+RUBRIC = (156, 61, 43)
+PARCH = (217, 199, 160)
+
+
+def periodic_noise(n, falloff, seed):
+    """Tileable noise: white noise filtered in frequency space by 1/f^falloff, normalised to 0..1."""
+    rng = np.random.default_rng(seed)
+    f = np.fft.fft2(rng.standard_normal((n, n)))
+    fx = np.fft.fftfreq(n)[None, :]
+    fy = np.fft.fftfreq(n)[:, None]
+    r = np.sqrt(fx * fx + fy * fy)
+    r[0, 0] = 1.0
+    out = np.real(np.fft.ifft2(f / r ** falloff))
+    out -= out.min()
+    return out / out.max()
+
+
+def noise_pack():
+    """R: fine paper grain. G: low-frequency mottling. B: sparse foxing spots. All tile at 512."""
+    n = 512
+    grain = periodic_noise(n, 0.35, 11)
+    mottle = periodic_noise(n, 1.6, 23)
+    fox = np.zeros((n, n))
+    rng = np.random.default_rng(37)
+    yy, xx = np.mgrid[0:n, 0:n]
+    for _ in range(9):
+        cx, cy = rng.uniform(0, n, 2)
+        rad = rng.uniform(4, 11)
+        dx = np.minimum(abs(xx - cx), n - abs(xx - cx))
+        dy = np.minimum(abs(yy - cy), n - abs(yy - cy))
+        d = np.sqrt(dx * dx + dy * dy)
+        fox = np.maximum(fox, np.clip(1 - d / rad, 0, 1) ** 1.6 * rng.uniform(0.5, 1.0))
+    img = np.stack([grain, mottle, fox], -1)
+    Image.fromarray((img * 255).astype(np.uint8), "RGB").save(os.path.join(OUT, "noise.png"))
+
+
+def lit_frame(alpha, height, base_a, base_b, grain):
+    """Shades a frame mask with a bevel from its own height map: light from the upper left, as the game's key light."""
+    gy, gx = np.gradient(height)
+    nrm = np.stack([-gx * 3.0, -gy * 3.0, np.ones_like(height)], -1)
+    nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    light = np.array([-0.55, -0.62, 0.56])
+    light /= np.linalg.norm(light)
+    diff = np.clip((nrm * light).sum(-1), 0, 1)
+    half = light + np.array([0, 0, 1.0])
+    half /= np.linalg.norm(half)
+    spec = np.clip((nrm * half).sum(-1), 0, 1) ** 18
+    t = (np.mgrid[0:H, 0:W][0] / H + np.mgrid[0:H, 0:W][1] / W) / 2
+    base = np.array(base_a)[None, None, :] * (1 - t[..., None]) + np.array(base_b)[None, None, :] * t[..., None]
+    base = base * (0.85 + 0.3 * grain[..., None])
+    rgb = base * (0.45 + 0.75 * diff[..., None]) + 255 * 0.55 * spec[..., None]
+    return np.clip(rgb, 0, 255), alpha
+
+
+def card_back():
+    img = Image.new("RGB", (W, H), (33, 22, 14))
+    d = ImageDraw.Draw(img)
+    # crosshatch, two passes like the Living Ink shading
+    for ang, col, step in [(38, (59, 42, 26), 7), (-52, (47, 33, 21), 9)]:
+        a = math.radians(ang)
+        dx, dy = math.cos(a), math.sin(a)
+        for k in range(-H * 2, W * 2, step):
+            x0, y0 = k, 0
+            d.line([(x0 - dx * 900, y0 - dy * 900), (x0 + dx * 900, y0 + dy * 900)], fill=col, width=2)
+    cx, cy = W / 2, 250
+    d.ellipse([cx - 112, cy - 112, cx + 112, cy + 112], outline=PARCH, width=3)
+    d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=1)
+    # the door (ostium): a round arch with a keyhole
+    d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
+    d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
+    d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3)
+    d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3)
+    d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=1)
+    d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=1)
+    d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=1)
+    d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
+    d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
+    # the six courses round the ring
+    cols = [(196, 87, 63), (90, 120, 166), (169, 130, 47), (63, 111, 160), (98, 128, 79), (109, 90, 138)]
+    for i, c in enumerate(cols):
+        a = -math.pi / 2 + i * math.pi / 3
+        px, py = cx + 112 * math.cos(a), cy + 112 * math.sin(a)
+        d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=c, outline=INK, width=2)
+    font = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", "UnifrakturMaguntia-Book.ttf"), 52)
+    tw = d.textlength("Ostium", font=font)
+    d.text((cx - tw / 2, 404), "Ostium", font=font, fill=PARCH)
+    # iron frame with corner plates, lit like card_frame.gdshader
+    arr = np.asarray(img).astype(float)
+    yy, xx = np.mgrid[0:H, 0:W]
+    e = np.minimum(np.minimum(xx, yy), np.minimum(W - 1 - xx, H - 1 - yy)).astype(float)
+    band = (e < 12).astype(float)
+    corner = ((np.minimum(xx, W - 1 - xx) < 24) & (np.minimum(yy, H - 1 - yy) < 24)).astype(float)
+    mask = np.clip(band + corner, 0, 1)
+    height = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2))
+    height = np.asarray(height).astype(float) / 255
+    grain = np.asarray(Image.open(os.path.join(OUT, "noise.png")).resize((W, H))).astype(float)[..., 0] / 255
+    rgb, a = lit_frame(mask, height + grain * 0.04, (122, 125, 130), (43, 45, 49), grain)
+    arr = arr * (1 - mask[..., None]) + rgb * mask[..., None]
+    # edge falloff inside the frame
+    inner = np.clip((e - 12) / 40, 0, 1)
+    arr *= (0.7 + 0.3 * inner)[..., None]
+    Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").save(os.path.join(OUT, "back.png"))
+
+
+def leaf(d, x, y, sx, sy, s):
+    """A rubric sprig at an inner corner: a curled stem along the rule with two leaves, mirrored by sx and sy."""
+    def p(u, v):
+        return (x + sx * u * s, y - sy * v * s)
+    stem = [p(2 + 40 * t, 3 + 10 * t * t) for t in np.linspace(0, 1, 30)]
+    d.line(stem, fill=RUBRIC, width=3 * s // 2)
+    for (u0, v0, ln, lift) in [(16, 5, 20, 11), (30, 9, 16, 9)]:
+        pts = [p(u0 + ln * t, v0 + lift * math.sin(math.pi * t) + 6 * t) for t in np.linspace(0, 1, 20)]
+        pts += [p(u0 + ln * t, v0 + 1.5 * math.sin(math.pi * t) + 6 * t) for t in np.linspace(1, 0, 20)]
+        d.polygon(pts, fill=RUBRIC)
+    cx, cy = p(43, 14)
+    d.ellipse([cx - 3 * s, cy - 3 * s, cx + 3 * s, cy + 3 * s], fill=RUBRIC)
+
+
+def rubric():
+    """The upgraded card's second rule in rubric red (broken by the cost orb) and its leaf flourishes."""
+    img = Image.new("RGBA", (W * 2, H * 2), (0, 0, 0, 0))   # drawn at 4x, reduced for clean edges
+    d = ImageDraw.Draw(img)
+    s = 2
+    w = 3
+    r = 18.5 * s
+    d.line([(80 * s, r), (W * s - r, r)], fill=RUBRIC, width=w)
+    d.line([(W * s - r, r), (W * s - r, H * s - r)], fill=RUBRIC, width=w)
+    d.line([(W * s - r, H * s - r), (r, H * s - r)], fill=RUBRIC, width=w)
+    d.line([(r, H * s - r), (r, 78 * s)], fill=RUBRIC, width=w)
+    leaf(d, 21 * s, (H - 21) * s, 1, 1, s)
+    leaf(d, (W - 21) * s, (H - 21) * s, -1, 1, s)
+    for k in range(3):   # three rubric points under the seal
+        a = math.pi / 2 + (k - 1) * 0.5
+        d.ellipse([(W - 42 + 14 * math.cos(a)) * s - 5, (68 + 8 * math.sin(a)) * s - 5,
+                   (W - 42 + 14 * math.cos(a)) * s + 5, (68 + 8 * math.sin(a)) * s + 5], fill=RUBRIC)
+    img.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, "rubric.png"))
+
+
+def blots():
+    """Four ink splatter blots, white so they tint by modulate."""
+    for k in range(4):
+        rng = np.random.default_rng(100 + k)
+        n = 128
+        yy, xx = np.mgrid[0:n, 0:n].astype(float)
+        f = np.zeros((n, n))
+        cx, cy = 64 + rng.uniform(-6, 6), 64 + rng.uniform(-6, 6)
+        ang = np.arctan2(yy - cy, xx - cx)
+        rad = 24 + sum(rng.uniform(1.0, 3.2) * np.sin(ang * k2 + rng.uniform(0, 6)) for k2 in (2, 3, 5, 7, 11))
+        f = np.maximum(f, (np.hypot(xx - cx, yy - cy) < rad).astype(float))
+        for _ in range(rng.integers(5, 10)):
+            a = rng.uniform(0, 2 * math.pi)
+            dist = rng.uniform(34, 56)
+            r2 = rng.uniform(2, 6)
+            f = np.maximum(f, (np.hypot(xx - cx - dist * math.cos(a), yy - cy - dist * math.sin(a)) < r2).astype(float))
+        im = Image.fromarray((f * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+        rgba = Image.new("RGBA", (n, n), (255, 255, 255, 0))
+        rgba.putalpha(im)
+        rgba.save(os.path.join(OUT, "blot_%d.png" % k))
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    noise_pack()
+    card_back()
+    rubric()
+    blots()
+    print("wrote", sorted(os.listdir(OUT)))

@@ -20,6 +20,9 @@ Decisions still open are under "Open questions".
 - [ ] Hero card polish fixes rendered in the final install (Brunt, Transmute, Interpose and others) (Claude)
 - [ ] Card text tightening: 41 cards. Needs Cole's answers on dropping "Exhaust." from Rite cards and on the three new phrasings (Cole, then Claude)
 - [ ] Remaining flat UI pieces textured: hand plates, Ordo summary, intent tags, camp screen (Claude)
+- [x] Card presentation pass (2026-11-28): lit procedural frame per rarity metal (iron, bronze, silver, ember-inlaid legendary, corroded curse, gilt Vessel), printed-paper overlay, element wash, contact shadow, ink-bleed outline on playable cards, hover sheen and element motes, spring lift and idle sway, dimmed unplayable cards, wax seal and rubrication on upgraded cards, card back with deal-in flip, play splatter, Exhaust burn (Claude)
+- [ ] Card tilt with art parallax on hover: render the hovered card into a SubViewport on a perspective quad (Claude)
+- [ ] Raised or lowered numbers coloured in card text: needs combat to hand each card its current values (Claude)
 
 ## 2. Display options (quick pass)
 - [ ] Fullscreen or windowed, resolution, UI scale, on the doors screen or the pause menu (Claude)

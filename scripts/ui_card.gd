@@ -1,9 +1,21 @@
 class_name UiCard
 extends Panel
 ## A hand card. Emits through the main controller on click; lifts on hover.
+## Presentation (2026-11-28): the card is drawn inside a CanvasGroup (`body`) so the whole card can dim, flip and burn;
+## a lit procedural frame (card_frame), a printed-paper overlay (card_paper), and behind it a contact shadow with an
+## ink-bleed outline (card_halo). Rarity picks the frame metal, the element tints the rule, wash, outline and embers,
+## and an upgraded card ("<id>+") carries a wax seal, a rubric-red name and a second rubric rule.
 
 const W := 186
 const H := 252
+const FRAME_SH := preload("res://shaders/card_frame.gdshader")
+const PAPER_SH := preload("res://shaders/card_paper.gdshader")
+const HALO_SH := preload("res://shaders/card_halo.gdshader")
+const FX_SH := preload("res://shaders/card_fx.gdshader")
+const NOISE := preload("res://assets/art/ui/card/noise.png")
+const BACK := preload("res://assets/art/ui/card/back.png")
+const RUBRIC := preload("res://assets/art/ui/card/rubric.png")
+const HALO_M := 34.0
 
 var main: Node
 var hero_id := -1
@@ -25,7 +37,42 @@ var badge := ""
 var cost_label: Label = null
 const RARITY_COL := {"S": Color("6f5036"), "K": Color("6f5036"), "C": Color("2b1d12"), "U": Color("3f6fa0"), "R": Color("a9822f"), "X": Color("6d5a8a"), "F": Color("62804f"), "Curse": Color("9c3d2b")}
 
+## Frame metal per rarity: a (light) and b (dark) tones, specular strength and sharpness, surface grain, plates, sheen.
+## Iron for the plain tiers, blackened bronze for uncommon and path cards, silver for rare, a dark ember-inlaid metal for
+## legendary, corroded iron for curses and afflictions. Vessel cards are holy, so they alone are gilt.
+const METALS := {
+	"iron": {"a": Color("7a7d82"), "b": Color("2b2d31"), "spec": 0.9, "exp": 14.0, "grain": 0.16, "plate": 0.0, "sheen": 0.18},
+	"bronze": {"a": Color("9a6c3c"), "b": Color("3a2312"), "spec": 1.1, "exp": 16.0, "grain": 0.14, "plate": 12.0, "sheen": 0.3},
+	"silver": {"a": Color("c6cacf"), "b": Color("4b4f56"), "spec": 1.4, "exp": 24.0, "grain": 0.1, "plate": 12.0, "sheen": 0.5},
+	"legend": {"a": Color("4a3a30"), "b": Color("140d0a"), "spec": 1.6, "exp": 30.0, "grain": 0.15, "plate": 12.0, "sheen": 0.65},
+	"rust": {"a": Color("6b4a3a"), "b": Color("241816"), "spec": 0.5, "exp": 10.0, "grain": 0.3, "plate": 0.0, "sheen": 0.0},
+	"gilt": {"a": Color("e0bd6a"), "b": Color("7a5a22"), "spec": 1.5, "exp": 26.0, "grain": 0.08, "plate": 12.0, "sheen": 0.6},
+}
+const RARITY_METAL := {"C": "iron", "S": "iron", "K": "iron", "N": "iron", "T": "iron", "F": "iron",
+	"U": "bronze", "W": "bronze", "X": "bronze", "R": "silver", "L": "legend", "Curse": "rust", "A": "rust"}
+
 static var _art_cache := {}
+static var _theme: Theme = null
+
+# presentation nodes
+var body: CanvasGroup
+var inner: Control
+var back_face: TextureRect
+var frame_mat: ShaderMaterial
+var paper_mat: ShaderMaterial
+var halo_mat: ShaderMaterial
+var fx_mat: ShaderMaterial
+var embers: CPUParticles2D
+var badge_node: Control
+var _vbox: VBoxContainer
+var _art_node: TextureRect
+var _cost_bg: Control
+var _pad: Control
+var _elem_col := Color("6f5036")
+var _sway_phase := 0.0
+var _dealing := false
+var _outline := 0.0
+var _halo: ColorRect
 
 func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	main = m
@@ -36,40 +83,93 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	size = Vector2(W, H)
 	var c: Dictionary = Data.CARDS[cid]
 	var col := UiStyle.cat_color(c.cat)
-	var sb := UiStyle.box(UiStyle.PARCH_L, UiStyle.rarity_col(c.get("rarity", "C")), 3 if c.get("rarity", "C") in ["S", "K", "C"] else 4)
-	sb.shadow_color = Color(UiStyle.INK, 1.0)
-	sb.shadow_offset = Vector2(4, 5)
-	sb.shadow_size = 1
-	add_theme_stylebox_override("panel", sb)
+	var upgraded := cid.ends_with("+")
+	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	_sway_phase = float(hash(cid) % 628) / 100.0 + float(idx) * 1.7
 	# no card-wide tooltip: a keyword's definition shows only while that keyword is hovered (_kw_on)
-	# inner colour rule
-	var rule := Panel.new()
-	var rsb := StyleBoxFlat.new()
-	rsb.draw_center = false
-	rsb.border_color = col
-	rsb.set_border_width_all(2)
-	rule.add_theme_stylebox_override("panel", rsb)
-	rule.position = Vector2(4, 4)
-	rule.size = Vector2(W - 8, H - 8)
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(rule)
+	# behind the card: contact shadow and ink-bleed outline
+	var halo := ColorRect.new()
+	halo.position = Vector2(-HALO_M, -HALO_M)
+	halo.size = Vector2(W + HALO_M * 2, H + HALO_M * 2)
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.show_behind_parent = true
+	halo_mat = ShaderMaterial.new()
+	halo_mat.shader = HALO_SH
+	halo_mat.set_shader_parameter("noise", NOISE)
+	halo_mat.set_shader_parameter("margin", HALO_M)
+	halo.material = halo_mat
+	_halo = halo
+	add_child(halo)
+	# the card itself, in one group so it can dim, flip and burn as a whole
+	body = CanvasGroup.new()
+	body.position = Vector2(W / 2.0, H / 2.0)
+	body.fit_margin = 4.0
+	body.clear_margin = 4.0
+	fx_mat = ShaderMaterial.new()
+	fx_mat.shader = FX_SH
+	fx_mat.set_shader_parameter("noise", NOISE)
+	body.material = fx_mat
+	add_child(body)
+	inner = Control.new()
+	# a Node2D (the group) stops theme inheritance, so the card carries the game theme itself
+	if _theme == null:
+		_theme = UiStyle.make_theme()
+	inner.theme = _theme
+	inner.position = Vector2(-W / 2.0, -H / 2.0)
+	inner.size = Vector2(W, H)
+	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(inner)
+	var bg := Panel.new()
+	var bsb := StyleBoxFlat.new()
+	bsb.bg_color = UiStyle.PARCH_L
+	bsb.set_corner_radius_all(3)
+	bsb.anti_aliasing_size = 1.2
+	bg.add_theme_stylebox_override("panel", bsb)
+	bg.size = Vector2(W, H)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(bg)
+	# the lit frame, cost orb and (upgraded) wax seal, under the text
+	var metal: Dictionary = METALS[_metal_for(c)]
+	var fr := ColorRect.new()
+	fr.size = Vector2(W, H)
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame_mat = ShaderMaterial.new()
+	frame_mat.shader = FRAME_SH
+	frame_mat.set_shader_parameter("noise", NOISE)
+	frame_mat.set_shader_parameter("metal_a", metal.a)
+	frame_mat.set_shader_parameter("metal_b", metal.b)
+	frame_mat.set_shader_parameter("spec_k", metal.spec)
+	frame_mat.set_shader_parameter("spec_exp", metal.exp)
+	frame_mat.set_shader_parameter("grain_k", metal.grain)
+	frame_mat.set_shader_parameter("plate", metal.plate)
+	frame_mat.set_shader_parameter("sheen_amt", metal.sheen)
+	frame_mat.set_shader_parameter("inlay", _metal_for(c) == "legend")
+	frame_mat.set_shader_parameter("rule_col", col)
+	frame_mat.set_shader_parameter("orb_col", UiStyle.GOLD)
+	frame_mat.set_shader_parameter("upgraded", upgraded)
+	frame_mat.set_shader_parameter("seed", Vector2(fmod(_sway_phase * 0.13, 1.0), fmod(_sway_phase * 0.29, 1.0)))
+	frame_mat.set_shader_parameter("light_dir", _light_dir())
+	fr.material = frame_mat
+	inner.add_child(fr)
 	var v := VBoxContainer.new()
+	_vbox = v
 	v.position = Vector2(9, 8)
 	v.size = Vector2(W - 18, H - 16)
 	v.add_theme_constant_override("separation", 3)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(v)
+	inner.add_child(v)
 	# Card layout (Cole, 2026-11-25): name, art, description with underlined keywords that explain themselves on
 	# hover, then flavour text.
 	var top := HBoxContainer.new()
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var cost := UiStyle.label("X" if c.cost < 0 else str(c.cost), 18, UiStyle.font_sc)
 	cost_label = cost
-	var cost_bg := PanelContainer.new()
-	var csb := UiStyle.box(UiStyle.GOLD, UiStyle.INK, 2)
-	csb.set_corner_radius_all(14)
-	cost_bg.add_theme_stylebox_override("panel", csb)
+	cost.add_theme_color_override("font_shadow_color", Color(1.0, 0.94, 0.8, 0.45))
+	cost.add_theme_constant_override("shadow_offset_x", 0)
+	cost.add_theme_constant_override("shadow_offset_y", 1)
+	var cost_bg := CenterContainer.new()
+	_cost_bg = cost_bg
 	cost_bg.custom_minimum_size = Vector2(28, 28)
 	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cost_bg.add_child(cost)
@@ -79,13 +179,17 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.clip_text = true
+	if upgraded:
+		nm.add_theme_color_override("font_color", UiStyle.RED_D)
 	top.add_child(nm)
 	var pad := Control.new()
+	_pad = pad
 	pad.custom_minimum_size = Vector2(22, 0)
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(pad)
 	v.add_child(top)
 	var art := TextureRect.new()
+	_art_node = art
 	# Attuned cards show the element their hero is attuned to now: art "<art>_<element>.jpg" when it exists,
 	# else the plain art (drawn in the Elementalist's starting element).
 	var elem := _attuned_elem(m, hid) if c.cat == "attuned" else ""
@@ -152,11 +256,100 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	rules.meta_hover_ended.connect(_kw_off)
 	v.add_child(rules)
 	if fl != "":
-		var fr := UiStyle.label(fl, 12, UiStyle.font_it, UiStyle.BROWN)
-		fr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		fr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		fr.custom_minimum_size = Vector2(W - 22, 0)
-		v.add_child(fr)
+		var fr2 := UiStyle.label(fl, 12, UiStyle.font_it, UiStyle.BROWN)
+		fr2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		fr2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fr2.custom_minimum_size = Vector2(W - 22, 0)
+		v.add_child(fr2)
+	# printed-paper overlay, multiplied over text and art
+	var paper := ColorRect.new()
+	paper.size = Vector2(W, H)
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper_mat = ShaderMaterial.new()
+	paper_mat.shader = PAPER_SH
+	paper_mat.set_shader_parameter("noise", NOISE)
+	paper_mat.set_shader_parameter("wash_col", col)
+	paper_mat.set_shader_parameter("seed", Vector2(fmod(_sway_phase * 0.37, 1.0), fmod(_sway_phase * 0.11, 1.0)))
+	paper.material = paper_mat
+	inner.add_child(paper)
+	if upgraded:
+		var rub := TextureRect.new()
+		rub.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rub.stretch_mode = TextureRect.STRETCH_SCALE
+		rub.texture = RUBRIC
+		rub.size = Vector2(W, H)
+		rub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(rub)
+	back_face = TextureRect.new()
+	back_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back_face.stretch_mode = TextureRect.STRETCH_SCALE
+	back_face.texture = BACK
+	back_face.size = Vector2(W, H)
+	back_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back_face.visible = false
+	inner.add_child(back_face)
+	v.sort_children.connect(_place_features)
+	# element motes rising off the card while it is hovered
+	_elem_col = Data.ELEMENT_COLOR.get(elem, col) if c.cat == "attuned" else col
+	# they rise from behind the card, so they show against the scene around its edges and above it, not over the text
+	embers = CPUParticles2D.new()
+	embers.show_behind_parent = true
+	embers.position = Vector2(W / 2.0, H * 0.45)
+	embers.emitting = false
+	embers.amount = 22
+	embers.lifetime = 1.8
+	embers.texture = Vfx.DOT
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	embers.emission_rect_extents = Vector2(W / 2.0 + 6, H * 0.45)
+	embers.direction = Vector2(0, -1)
+	embers.spread = 14.0
+	embers.gravity = Vector2(0, -26)
+	embers.initial_velocity_min = 30.0
+	embers.initial_velocity_max = 70.0
+	embers.scale_amount_min = 0.12
+	embers.scale_amount_max = 0.3
+	var ec: Color = Vfx.EL.get(elem if elem != "" else String(c.cat), Vfx.EL.physical)
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(ec, 0.0))
+	ramp.add_point(0.15, Color(ec, 0.95))
+	ramp.set_color(ramp.get_point_count() - 1, Color(ec, 0.0))
+	embers.color_ramp = ramp
+	var em := CanvasItemMaterial.new()
+	em.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD if c.cat != "physical" else CanvasItemMaterial.BLEND_MODE_MIX
+	embers.material = em
+	add_child(embers)
+	# the queued badge sits above everything
+	badge_node = Control.new()
+	badge_node.size = Vector2(W, H)
+	badge_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_node.draw.connect(_draw_badge)
+	add_child(badge_node)
+
+## Which frame metal a card wears.
+static func _metal_for(c: Dictionary) -> String:
+	if String(c.get("cls", "")) == "vessel" and not c.get("rarity", "C") in ["Curse", "A"]:
+		return "gilt"
+	return RARITY_METAL.get(c.get("rarity", "C"), "iron")
+
+## The game's key light (data/lighting.json key_dir) in card space: x right, y down, z toward the viewer.
+static func _light_dir() -> Vector3:
+	if Lighting.look.is_empty():
+		Lighting.look = Lighting._json("res://data/lighting.json")
+	var k: Array = Lighting.look.get("key_dir", [-0.55, 0.62, -0.56])
+	return Vector3(k[0], -k[1], -k[2]).normalized()
+
+## Hands the art rectangle, cost orb and seal positions to the shaders once the layout has settled.
+func _place_features() -> void:
+	if _art_node == null:
+		return
+	var ap := _vbox.position + _art_node.position
+	paper_mat.set_shader_parameter("art_rect", Vector4(ap.x, ap.y, _art_node.size.x, _art_node.size.y))
+	var top := _cost_bg.get_parent() as Control
+	var oc := _vbox.position + top.position + _cost_bg.position + _cost_bg.size / 2.0
+	frame_mat.set_shader_parameter("orb_c", oc)
+	paper_mat.set_shader_parameter("orb_c", oc)
+	var sc := _vbox.position + top.position + _pad.position + Vector2(_pad.size.x / 2.0, _cost_bg.size.y / 2.0 + 1.0)
+	frame_mat.set_shader_parameter("seal_c", sc)
 
 ## The largest font size from hi down to lo at which text fits in width on one line.
 static func _fit_size(font: Font, text: String, width: float, hi: int, lo: int) -> int:
@@ -229,19 +422,44 @@ func fan(pos: Vector2, rot: float, sc: float, lift: Vector2) -> void:
 	position = pos
 	rotation = rot
 	scale = Vector2(sc, sc)
+	set_process(true)
 
-func _go(pos: Vector2, rot: float, sc: float) -> void:
+## Spring-eased moves: the lift overshoots a touch and settles, the drop back is quick and soft.
+func _go(pos: Vector2, rot: float, sc: float, up := false) -> void:
 	if _tw != null and _tw.is_valid():
 		_tw.kill()
 	_tw = create_tween().set_parallel(true)
-	_tw.tween_property(self, "position", pos, 0.09)
-	_tw.tween_property(self, "rotation", rot, 0.09)
-	_tw.tween_property(self, "scale", Vector2(sc, sc), 0.09)
+	if up:
+		_tw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var d := 0.26 if up else 0.18
+	_tw.tween_property(self, "position", pos, d)
+	_tw.tween_property(self, "rotation", rot, d)
+	_tw.tween_property(self, "scale", Vector2(sc, sc), d)
 
 func unlift() -> void:
 	_hover = false
 	z_index = 0
+	_set_hover_fx(false)
 	_go(rest_pos, rest_rot, rest_scale)
+
+## Idle sway in the fan: a slow breath of rotation and height, each card on its own phase.
+func _process(_dt: float) -> void:
+	if not fanned or _hover or _dealing or (_tw != null and _tw.is_valid() and _tw.is_running()):
+		return
+	var t := Time.get_ticks_msec() / 1000.0
+	rotation = rest_rot + sin(t * 0.85 + _sway_phase) * 0.011
+	position = rest_pos + Vector2(0, sin(t * 0.65 + _sway_phase * 1.3) * 1.6)
+
+func _set_hover_fx(on: bool) -> void:
+	if frame_mat == null:
+		return
+	frame_mat.set_shader_parameter("sheen", 1.0 if on else 0.0)
+	halo_mat.set_shader_parameter("lift", 1.0 if on else 0.0)
+	halo_mat.set_shader_parameter("outline", (1.0 if on else 0.55) if _outline > 0.0 else 0.0)
+	if embers != null:
+		embers.emitting = on and queued_at < 0 and playable
 
 ## Shows a cost other than the printed one (Thrift); green when cheaper.
 func set_cost(n: int) -> void:
@@ -254,16 +472,23 @@ func set_cost(n: int) -> void:
 func set_state(q: int, can_play: bool) -> void:
 	queued_at = q
 	playable = can_play
-	modulate = Color(1, 1, 1, 0.45) if q >= 0 else (Color(1, 1, 1, 1) if can_play else Color(0.8, 0.78, 0.74, 1))
-	queue_redraw()
+	modulate = Color(1, 1, 1, 0.45) if q >= 0 else Color(1, 1, 1, 1)
+	# unplayable: darkened and drained of colour; playable hand cards carry the faint ink-bleed outline
+	if fx_mat != null:
+		fx_mat.set_shader_parameter("dim", 1.0 if (q < 0 and not can_play) else 0.0)
+		_outline = 1.0 if (q < 0 and can_play and fanned) else 0.0
+		halo_mat.set_shader_parameter("outline_col", _elem_col)
+		_set_hover_fx(_hover)
+	if badge_node != null:
+		badge_node.queue_redraw()
 
-func _draw() -> void:
+func _draw_badge() -> void:
 	if queued_at >= 0:
 		var f := UiStyle.font_sc
 		var r := Rect2(W - 104, 104, 112, 30)
-		draw_rect(r, UiStyle.PARCH_L)
-		draw_rect(r, UiStyle.RED, false, 3)
-		draw_string(f, Vector2(r.position.x + 10, r.position.y + 22), (badge if badge != "" else "queued · %d" % (queued_at + 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiStyle.RED)
+		badge_node.draw_rect(r, UiStyle.PARCH_L)
+		badge_node.draw_rect(r, UiStyle.RED, false, 3)
+		badge_node.draw_string(f, Vector2(r.position.x + 10, r.position.y + 22), (badge if badge != "" else "queued · %d" % (queued_at + 1)), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiStyle.RED)
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
@@ -278,24 +503,100 @@ func _gui_input(ev: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if fanned:
 		if what == NOTIFICATION_MOUSE_ENTER:
+			if _dealing:
+				return
 			_hover = true
 			z_index = 40
 			if main.has_method("card_hovered"):
 				main.card_hovered(self, true)
-			_go(lift_pos, 0.0, 1.0)
+			_set_hover_fx(true)
+			_go(lift_pos, 0.0, 1.0, true)
 		elif what == NOTIFICATION_MOUSE_EXIT:
+			if not _hover:
+				return
 			if main.has_method("card_hovered"):
 				main.card_hovered(self, false)
 			unlift()
 		return
 	if what == NOTIFICATION_MOUSE_ENTER:
 		_hover = true
-		var tw := create_tween()
-		tw.tween_property(self, "position:y", base_y - 18, 0.08)
+		_set_hover_fx(true)
+		var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "position:y", base_y - 18, 0.22)
 		z_index = 5
 	elif what == NOTIFICATION_MOUSE_EXIT:
 		_hover = false
-		var tw := create_tween()
-		tw.tween_property(self, "position:y", base_y, 0.08)
+		_set_hover_fx(false)
+		var tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(self, "position:y", base_y, 0.16)
 		z_index = 0
 
+# ------------------------------------------------------------------ dealing, playing and burning
+
+## Dealt into the hand: rises from below face down, turns over, then settles into its place in the fan.
+func deal_in(delay: float) -> void:
+	_dealing = true
+	var to := position
+	var to_rot := rotation
+	position = to + Vector2(0, 150)
+	rotation = to_rot - 0.12
+	body.scale = Vector2(1, 1)
+	back_face.visible = true
+	modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_interval(delay)
+	tw.tween_property(self, "modulate:a", 1.0, 0.08)
+	tw.parallel().tween_property(self, "position", to, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(self, "rotation", to_rot, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(body, "scale:x", 0.02, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): back_face.visible = false)
+	tw.tween_property(body, "scale:x", 1.0, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func(): _dealing = false)
+
+## Played: a short thrust up with an ink splatter, element motes and a flare.
+func play_burst(layer: Node) -> void:
+	var cg := get_global_transform() * Vector2(W / 2.0, H / 2.0)
+	var lp: Vector2 = (layer as CanvasItem).get_global_transform().affine_inverse() * cg
+	ink_splatter(layer, lp, 1.0, _elem_col)
+	Vfx.burst(layer, lp, _elem_col.lightened(0.25), {"amount": 26, "vmax": 260.0, "life": 0.6, "gravity": Vector2(0, -60), "smin": 0.15, "smax": 0.4})
+	var tw := create_tween()
+	tw.tween_property(self, "scale", scale * 1.1, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "scale", scale, 0.2)
+
+## Exhausted: burns away from the edges inward with a charred band and an ember edge, then frees itself.
+func burn_away(dur := 0.75) -> void:
+	embers.emitting = true
+	var tw := create_tween()
+	tw.tween_method(func(x: float): fx_mat.set_shader_parameter("burn", x), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(_halo, "modulate:a", 0.0, dur * 0.8)
+	tw.tween_callback(func(): embers.emitting = false)
+	tw.tween_interval(0.5)
+	tw.tween_callback(queue_free)
+
+static var _blots: Array = []
+
+## Ink blots flung out from a point, in ink with a few in the element's colour.
+static func ink_splatter(layer: Node, at: Vector2, k := 1.0, tint := Color(0, 0, 0, 0)) -> void:
+	if _blots.is_empty():
+		for i in 4:
+			_blots.append(load("res://assets/art/ui/card/blot_%d.png" % i))
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for i in 9:
+		var s := Sprite2D.new()
+		s.texture = _blots[i % _blots.size()]
+		var col: Color = UiStyle.INK if (i % 3 != 0 or tint.a == 0.0) else tint
+		s.modulate = Color(col, 0.92)
+		s.position = at
+		s.rotation = rng.randf() * TAU
+		s.scale = Vector2.ONE * 0.05 * k
+		layer.add_child(s)
+		var a := rng.randf() * TAU
+		var dist := rng.randf_range(50.0, 120.0) * k
+		var sz := rng.randf_range(0.18, 0.42) * k
+		var tw := s.create_tween().set_parallel(true)
+		tw.tween_property(s, "position", at + Vector2(cos(a), sin(a)) * dist, 0.45).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tw.tween_property(s, "scale", Vector2.ONE * sz, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.chain().tween_interval(0.25)
+		tw.chain().tween_property(s, "modulate:a", 0.0, 0.4)
+		tw.chain().tween_callback(s.queue_free)

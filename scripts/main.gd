@@ -613,6 +613,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 		_make_view(u)
 	plan = []
 	targeting = {}
+	_hand_seen = {}
 	if fresh:
 		Combat.start_round(s)
 	active_hero = s.heroes[0].id
@@ -845,6 +846,7 @@ func set_active(hid: int) -> void:
 ## a card to full size. A queued card leaves its fan for the Ordo.
 const FAN_SCALE := 0.62
 const ROW_Y := 924.0
+var _hand_seen := {}   # hero id -> the hand as last drawn, so newly drawn cards can be dealt in
 func _rebuild_hand() -> void:
 	_clear(kit_box)
 	_clear(hand_layer)
@@ -887,6 +889,17 @@ func _rebuild_hand() -> void:
 					q = j
 			if q < 0:
 				idxs.append(i)
+		# cards that were not in this hero's hand last time are dealt in, face down then turned over
+		var fresh_idx := {}
+		var prev: Array = (_hand_seen.get(h.id, []) as Array).duplicate()
+		for i in h.hand.size():
+			var pi := prev.find(h.hand[i])
+			if pi >= 0:
+				prev.remove_at(pi)
+			else:
+				fresh_idx[i] = true
+		_hand_seen[h.id] = h.hand.duplicate()
+		var dealt := 0
 		var n := idxs.size()
 		var cw := UiCard.W * FAN_SCALE
 		var spacing: float = min(cw * 0.78, (colw - cw - 16) / max(1, n - 1))
@@ -906,6 +919,9 @@ func _rebuild_hand() -> void:
 				cv.set_cost(cost)
 			cv.set_state(-1, cost <= energy_left() and c.target != "none" and h.st.freeze == 0)
 			hand_layer.add_child(cv)
+			if fresh_idx.has(i):
+				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
+				dealt += 1
 	# belt flasks
 	if s.get("belt", []).size() > 0:
 		kit_box.add_child(UiStyle.label("belt", 14, UiStyle.font_sc, UiStyle.BROWN))
@@ -1433,6 +1449,8 @@ func _commit() -> void:
 		if pi >= 0 and pi < slots.size():
 			_mark_slot(slots[pi])
 		s.events = []
+		if ordered[i].get("source", "") == "hand":
+			await _card_play_fx(ordered[i])
 		Combat.resolve_player_action(s, ordered[i])
 		await _play_events()
 		if s.outcome != "":
@@ -1474,6 +1492,42 @@ func _commit() -> void:
 	resolving = false
 	_layout_units()
 	refresh_all()
+
+## The card being played rises over its hero with an ink splatter; an exhausting card then burns away, any other lifts
+## off and fades. Waits only for the rise, so the hero's own animation follows straight on.
+func _card_play_fx(a: Dictionary) -> void:
+	var v: UiUnit = unit_views.get(a.hero)
+	if v == null or not Data.CARDS.has(a.card):
+		return
+	var k := 0.56
+	var cv := UiCard.new()
+	cv.setup(self, a.hero, -1, a.card)
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bp := v.position + v.body_point()
+	cv.position = Vector2(clamp(bp.x - UiCard.W * k / 2.0, 8.0, 1592.0 - UiCard.W * k), clamp(bp.y - UiCard.H * k - 120.0, 8.0, 600.0))
+	cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H / 2.0)
+	cv.scale = Vector2(k, k) * 0.6
+	cv.modulate.a = 0.0
+	fx_layer.add_child(cv)
+	var tw := cv.create_tween().set_parallel(true)
+	tw.tween_property(cv, "scale", Vector2(k, k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(cv, "modulate:a", 1.0, 0.1)
+	tw.tween_property(cv, "position:y", cv.position.y - 24.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(0.16).timeout
+	if not is_instance_valid(cv):
+		return
+	cv.play_burst(fx_layer)
+	var kw: Array = Data.CARDS[a.card].get("kw", [])
+	var gone := kw.has("Exhaust") or kw.has("Rite") or kw.has("Temporary")
+	var out := cv.create_tween()
+	out.tween_interval(0.45)
+	if gone:
+		out.tween_callback(func(): cv.burn_away(0.8))
+	else:
+		out.tween_property(cv, "position:y", cv.position.y - 70.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		out.parallel().tween_property(cv, "modulate:a", 0.0, 0.3)
+		out.tween_callback(cv.queue_free)
+	await get_tree().create_timer(0.14).timeout
 
 func _mark_slot(n: Node) -> void:
 	if is_instance_valid(n) and n is Panel:
