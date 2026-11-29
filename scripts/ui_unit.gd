@@ -152,17 +152,9 @@ func _setup_info(u: Dictionary) -> void:
 	add_child(plate)
 	# HP and stress as liquid in engraved channels (InkBar); their numbers and rims draw on a layer above them
 	hp_bar = InkBar.new()
-	hp_bar.setup("hp" if side == "hero" else "foe")
+	hp_bar.setup("hp")   # foes keep their life in the same blood ampoule as the heroes (Cole, 2026-11-29)
 	hp_bar.set_meta("no_flair", true)
 	plate.add_child(hp_bar)
-	if side != "hero":
-		# foes keep their life in a horn: plain, iron-banded for an elite, iron-shod and notched at its phases for a ruler
-		var ed: Dictionary = Data.ENEMIES.get(u.key, {})
-		var rank: int = {"elite": 1, "boss": 2}.get(String(ed.get("tier", "foe")), 0)
-		var ph := []
-		for p in ed.get("phases", []):
-			ph.append(p.get("at", 0))
-		hp_bar.set_vessel(1, rank, ph)
 	if side == "hero":
 		st_bar = InkBar.new()
 		st_bar.setup("stress")
