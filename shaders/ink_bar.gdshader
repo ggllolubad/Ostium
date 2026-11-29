@@ -145,44 +145,58 @@ void fragment() {
 	col.rgb = mix(col.rgb, vec3(1.0, 0.97, 0.9), max(hi * 0.85, glint * 0.8));
 	col.a = max(col.a, max(hi * 0.8, glint * 0.75));
 
-	// cracks: jagged lines radiating from a few impact points, more impacts and longer cracks the lower the HP;
-	// all of them once it has shattered
+	// cracks: long irregular fractures running along the glass, the way a struck tube splits, each wandering a little,
+	// thick at the middle and fading to a hairline at both ends, some throwing off a short branch. More of them, and
+	// longer, the lower the HP; all of them once it has shattered.
 	float ck = max(crack, is_broken);
 	if (ck > 0.0 && h >= 5.0) {
 		float cl = 0.0;
 		float hl = 0.0;
-		for (int i = 0; i < 3; i++) {
-			float fi = float(i);
-			float on = smoothstep(fi * 0.3, fi * 0.3 + 0.12, ck);
+		float bl = bx1 - bx0 + r * 2.0;
+		for (int k = 0; k < 5; k++) {
+			float fk = float(k);
+			float on = smoothstep(fk * 0.18, fk * 0.18 + 0.12, ck);
 			if (on <= 0.0) {
 				continue;
 			}
-			vec2 c0 = vec2(mix(bx0, bx1, 0.22 + fi * 0.3), cy + (fract(fi * 0.618) - 0.5) * r * 0.8);
-			for (int j = 0; j < 6; j++) {
-				float fj = float(j);
-				float a = fj * 1.047 + fi * 0.71 + (fract(sin(fi * 12.9 + fj * 78.2) * 43758.5) - 0.5) * 0.7;
-				vec2 dir = vec2(cos(a), sin(a) * 0.55);
-				dir = normalize(dir);
-				vec2 nrm = vec2(-dir.y, dir.x);
-				vec2 d = p - c0;
-				float s = dot(d, dir);
-				float len = (r * 1.2 + h * 2.2) * (0.35 + 0.75 * ck) * (0.6 + 0.6 * fract(sin(fj * 3.7 + fi * 9.1) * 1937.3)) * on;
-				float zig = (abs(fract(s / max(r * 0.55, 1.5)) - 0.5) - 0.25) * r * 0.45;
-				float perp = dot(d, nrm) + zig;
-				float wdt = max(0.35, h * 0.035) * (1.0 - smoothstep(0.0, len, s) * 0.7);
-				float inside = step(0.0, s) * (1.0 - smoothstep(len * 0.85, len, s));
-				cl = max(cl, (1.0 - smoothstep(wdt * 0.6, wdt * 0.6 + aa, abs(perp))) * inside);
-				hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.9, abs(perp - wdt - 0.6))) * inside * 0.7);
+			float h1 = fract(sin(fk * 12.989 + 1.7) * 43758.545);
+			float h2 = fract(sin(fk * 78.233 + 4.1) * 24634.634);
+			float h3 = fract(sin(fk * 39.346 + 2.3) * 11813.719);
+			float dirx = h3 > 0.5 ? 1.0 : -1.0;
+			float xs = bx0 - r + bl * (0.08 + 0.84 * h1);
+			float len = bl * (0.12 + 0.38 * h2) * (0.45 + 0.75 * ck) * on;
+			float sx = (p.x - xs) * dirx;
+			if (sx < -2.0 || sx > len + 2.0) {
+				continue;
 			}
-			// the crushed star where it was struck
-			float star = 1.0 - smoothstep(r * 0.18, r * 0.18 + aa, length((p - c0) * vec2(1.0, 1.4)));
-			cl = max(cl, star * 0.55 * on);
+			float u = clamp(sx / max(len, 1.0), 0.0, 1.0);
+			float y0 = cy + (h2 - 0.5) * r * 1.1;
+			float slope = (h1 - 0.5) * 0.18;
+			float wander = (texture(noise, vec2(sx / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
+			float jitter = (texture(noise, vec2(sx / 160.0, fk * 0.271 + 0.6)).g - 0.5) * max(0.5, h * 0.12);
+			float yk = y0 + sx * slope + wander + jitter;
+			float wdt = max(0.35, h * 0.055) * sin(3.14159 * pow(u, 0.8)) + 0.18;
+			float dist = abs(p.y - yk);
+			float inside = step(0.0, sx) * step(sx, len);
+			cl = max(cl, (1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, dist)) * inside);
+			hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.8, abs(p.y - yk + wdt + 0.55))) * inside * 0.8 * (1.0 - u * 0.5));
+			// a short branch splitting off part way along, angling away
+			float sb = len * (0.3 + 0.4 * h3);
+			float bsx = sx - sb;
+			float blen = len * 0.32 * smoothstep(0.35, 0.7, ck + h2 * 0.3);
+			if (bsx > 0.0 && bsx < blen) {
+				float ub = bsx / max(blen, 1.0);
+				float yb0 = y0 + sb * slope + (texture(noise, vec2(sb / 900.0, fk * 0.137 + 0.21)).g - 0.5) * r * 2.6;
+				float yb = yb0 + bsx * (h1 > 0.5 ? 0.45 : -0.45) * (0.6 + h2) + (texture(noise, vec2(bsx / 160.0, fk * 0.53)).g - 0.5) * max(0.5, h * 0.12);
+				float wb = max(0.25, h * 0.03) * (1.0 - ub) + 0.1;
+				cl = max(cl, 1.0 - smoothstep(wb * 0.5, wb * 0.5 + aa, abs(p.y - yb)));
+			}
 		}
 		cl *= a_glass;
 		hl *= a_glass * (1.0 - cl);
-		col.rgb = mix(col.rgb, vec3(0.98, 0.95, 0.88), hl * 0.6);
-		col.rgb = mix(col.rgb, INK, cl * 0.9);
-		col.a = max(col.a, max(cl * 0.95, hl * 0.5));
+		col.rgb = mix(col.rgb, vec3(0.98, 0.95, 0.88), hl * 0.55);
+		col.rgb = mix(col.rgb, INK, cl * 0.85);
+		col.a = max(col.a, max(cl * 0.9, hl * 0.45));
 	}
 	// once shattered: dried blood smeared in the bottom of what remains, heaviest toward the break
 	if (is_broken > 0.0) {
