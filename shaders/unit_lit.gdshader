@@ -1,0 +1,77 @@
+// A figure in the fight's light (2026-11-29), on the CanvasGroup holding its rig. Each light brightens and tints the
+// side of the figure that faces it and leaves the far side in shadow, and lays a rim of its colour along the
+// silhouette's edge on that side. Away from every light the figure sinks to the room's ambient.
+shader_type canvas_item;
+render_mode unshaded;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+uniform vec4 light_pos[24];
+uniform vec4 light_col[24];
+uniform int light_count = 0;
+uniform float unit_ambient = 0.5;
+uniform vec4 ambient_col : source_color = vec4(0.78, 0.8, 0.88, 1.0);
+uniform float side = 0.6;      // how much darker the far side is than the lit side
+uniform float rim = 1.1;
+uniform float flicker = 0.07;
+uniform vec2 unit_c = vec2(800.0, 500.0);    // the figure's middle, canvas px
+uniform vec2 unit_half = vec2(80.0, 140.0);  // half its width and height, canvas px
+// The rigs are painted already shaded, lit from the upper left (the game's key light). Where a fight light comes from
+// another side, that painted shading is divided back out before the new light is laid on, so the figure is not lit
+// from two directions at once.
+uniform vec2 paint_dir = vec2(-0.664, -0.748);   // toward the painted light, screen axes
+uniform float baked = 0.4;                        // how strong the painted shading is taken to be
+
+varying vec2 world;
+
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+
+vec3 to_lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
+vec3 to_srgb(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }
+
+void fragment() {
+	vec4 c = textureLod(screen_texture, SCREEN_UV, 0.0);
+	if (c.a < 0.003) {
+		discard;
+	}
+	c.rgb /= c.a;
+	vec3 lin = to_lin(c.rgb);
+	vec2 o = (world - unit_c) / unit_half;
+	vec2 nb = o * vec2(1.0, 0.3);
+	float pf = dot(nb, normalize(paint_dir * vec2(1.0, 0.55))) / max(length(nb), 0.35);
+	float B = mix(1.0 - baked, 1.0 + baked * 0.5, smoothstep(-0.9, 0.9, pf));
+	vec3 L = unit_ambient * ambient_col.rgb;
+	vec3 rimc = vec3(0.0);
+	for (int i = 0; i < light_count; i++) {
+		vec2 lp = light_pos[i].xy;
+		float rng = max(light_pos[i].z, 1.0);
+		// a figure is lit by how near its middle is to the light, not each pixel: the whole body shares one strength
+		float d = length((unit_c - lp) * vec2(1.0, 1.25));
+		float win = pow(clamp(1.0 - pow(d / rng, 4.0), 0.0, 1.0), 2.0);
+		float att = light_col[i].w * win / (1.0 + pow(d / (rng * 0.3), 2.0));
+		float fi = float(i);
+		att *= 1.0 + flicker * (light_pos[i].w < 1.5 ? 1.0 : 0.0) * (sin(TIME * 7.3 + fi * 1.7) * 0.5 + sin(TIME * 13.1 + fi * 2.9) * 0.3);
+		if (att < 0.002) {
+			continue;
+		}
+		vec2 ld = normalize((lp - unit_c) * vec2(1.0, 0.55) + vec2(0.0001));
+		// which way this part of the body faces: across the width mostly, a little up and down
+		vec2 n = o * vec2(1.0, 0.3);
+		float facing = dot(n, ld) / max(length(n), 0.35);
+		float lit = mix(1.0 - side, 1.0 + side * 0.5, smoothstep(-0.9, 0.9, facing));
+		// the more this light differs from the painted one, the more of the painted shading it undoes
+		float agree = dot(ld, normalize(paint_dir * vec2(1.0, 0.55)));
+		float undo = mix(1.0 / B, 1.0, smoothstep(0.3, 0.95, agree));
+		L += light_col[i].rgb * att * lit * undo;
+		// rim: this pixel is on the silhouette's edge facing the light if the figure ends just beyond it
+		vec2 st = ld * SCREEN_PIXEL_SIZE * 1.1;
+		float a1 = textureLod(screen_texture, SCREEN_UV + st, 0.0).a;
+		float a2 = textureLod(screen_texture, SCREEN_UV + st * 2.0, 0.0).a;
+		float edge = clamp(c.a - min(a1, a2) * 1.1, 0.0, 1.0);
+		rimc += light_col[i].rgb * min(att, 1.0) * edge;
+	}
+	vec3 Lc = unit_ambient * ambient_col.rgb + (L - unit_ambient * ambient_col.rgb) / (1.0 + (L - unit_ambient * ambient_col.rgb)) * 0.9;
+	vec3 outc = lin * Lc * 1.15 + rimc * rim * 0.16 * (0.5 + lin * 2.0);
+	COLOR = vec4(to_srgb(outc), c.a);
+}

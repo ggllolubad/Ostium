@@ -1,0 +1,9 @@
+{
+ "_note": "Hand corrections to the light scan, per room: drop_near [[u, v]] removes a detected source near that point, add lists sources the scan cannot see (dim windows, skylights, light shafts).",
+ "foundry_floor": {
+  "add": [{"u": 0.553, "v": 0.08, "kind": "window", "col": [0.62, 0.72, 0.9], "I": 0.9, "range": 560}]
+ },
+ "fleet_deck": {
+  "add": [{"u": 0.5, "v": 0.05, "kind": "sky", "col": [0.55, 0.65, 0.85], "I": 0.45, "range": 1400}]
+ }
+}

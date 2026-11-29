@@ -30,6 +30,13 @@ var hit_t := -1.0
 var seed_phase := 0.0
 var sprite_size := Vector2(240, 288)
 var bone: BoneRig = null   # Living Ink bone rig, when the unit has one
+var body: CanvasGroup        # the rig drawn as one picture, lit by the fight's lights (shaders/unit_lit)
+var body_mat: ShaderMaterial
+var shadow: ColorRect        # its shadows on the floor (shaders/unit_shadow)
+var shadow_mat: ShaderMaterial
+const UNIT_SH := preload("res://shaders/unit_lit.gdshader")
+const SHADOW_SH := preload("res://shaders/unit_shadow.gdshader")
+const SHADOW_BOX := Vector2(1000, 320)
 ## Display px per stored Living Ink rig px: the rooms' camera draws figures at 0.2971 of rig px, stored at 0.6.
 const LI_DISPLAY := 0.2971 / 0.6 * 1.18
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
@@ -77,13 +84,14 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 	sprite.pivot_offset = sprite_size * Vector2(0.5, 1)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sprite)
+	_make_body()
 	if rig.is_empty():
 		var tr := TextureRect.new()
 		tr.texture = tex
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.size = sprite_size
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		sprite.add_child(tr)
+		body.add_child(tr)
 	else:
 		rig_scale = sprite_size.y / float(rig.h)
 		for l in rig.layers:
@@ -102,7 +110,7 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 			if not parts.has(g):
 				parts[g] = []
 			parts[g].append(tr)
-			sprite.add_child(tr)
+			body.add_child(tr)
 	_setup_info(u)
 
 ## Which Living Ink rig draws this unit: a hero on a path uses that path's rig when one exists.
@@ -136,7 +144,8 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	bone = BoneRig.new()
 	bone.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k)
 	bone.base_offset = Vector2(-x0, -y0) * k
-	sprite.add_child(bone)
+	_make_body()
+	body.add_child(bone)
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
 	_setup_info(u)
@@ -501,6 +510,7 @@ func _notification(what: int) -> void:
 # ================================================================== animation
 ## Idle styles and action profiles are procedural: each layer group is rotated or offset about its pivot.
 func _process(delta: float) -> void:
+	_light_tick()
 	t_idle += delta
 	if not act.is_empty():
 		act.t += delta
@@ -746,3 +756,62 @@ func _pose_bones() -> void:
 	bone.lean = lean
 	bone.squash = squash
 	bone.queue_redraw()
+
+# ------------------------------------------------------------------ light and shadow (2026-11-29)
+## The rig is drawn into one group so the fight's lights can shade it as a single figure, and a shadow node is laid
+## on the floor behind it.
+func _make_body() -> void:
+	body = CanvasGroup.new()
+	body.fit_margin = 6.0
+	body.clear_margin = 6.0
+	if RoomLight.active:
+		body_mat = RoomLight.material(UNIT_SH)
+		body.material = body_mat
+	sprite.add_child(body)
+	shadow = ColorRect.new()
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shadow.show_behind_parent = true
+	shadow.size = SHADOW_BOX
+	shadow_mat = ShaderMaterial.new()
+	shadow_mat.shader = SHADOW_SH
+	shadow_mat.set_shader_parameter("box", SHADOW_BOX)
+	shadow_mat.set_shader_parameter("feet", SHADOW_BOX / 2.0)
+	shadow.material = shadow_mat
+	add_child(shadow)
+	move_child(shadow, 0)
+
+## Each frame: where the figure stands in the light, which way its shadows fall and how long and dark they are.
+func _light_tick() -> void:
+	if shadow == null or not is_inside_tree():
+		return
+	shadow.visible = RoomLight.active
+	if not RoomLight.active:
+		return
+	var feet_l := sprite.position + Vector2(sprite_size.x * 0.5, sprite_size.y * FEET - 6.0)
+	shadow.position = feet_l - SHADOW_BOX / 2.0
+	var xf := get_global_transform()
+	var gs: float = xf.get_scale().x
+	var feet_g: Vector2 = xf * feet_l
+	var hgt: float = sprite_size.y * FEET * gs
+	var mid_g := feet_g - Vector2(0, hgt * 0.5)
+	if body_mat != null:
+		body_mat.set_shader_parameter("unit_c", mid_g)
+		body_mat.set_shader_parameter("unit_half", Vector2(sprite_size.x * 0.32, hgt / gs * 0.5) * gs)
+	shadow_mat.set_shader_parameter("width", sprite_size.x * 0.2)
+	var top := RoomLight.strongest(mid_g, 2)
+	for i in 2:
+		var s := Vector4.ZERO
+		if i < top.size():
+			var l: Dictionary = top[i].l
+			var f: float = top[i].f
+			var v: Vector2 = feet_g - l.pos
+			var up: float = max(feet_g.y - l.pos.y, hgt * 0.4)
+			# lights stand behind the company on the room's back wall: shadows fall away from them and toward us
+			# along the floor, away from the light (the plates hide anything falling toward us)
+			var dir := Vector2(v.x if abs(v.x) > 1.0 else 1.0, abs(v.x) * 0.06 + 4.0).normalized()
+			var len_px: float = hgt * clamp(abs(v.x) / up + 0.35, 0.35, 1.5)
+			if l.kind in ["moon", "sky"]:
+				len_px = hgt * 0.9
+			s = Vector4(dir.x, dir.y, len_px / gs, clamp(f * 0.8, 0.0, 0.85) * (1.0 if i == 0 else 0.7))
+		shadow_mat.set_shader_parameter("sh%d" % i, s)
+	shadow_mat.set_shader_parameter("strength", RoomLight.look.shadow)

@@ -363,6 +363,33 @@ func _layout_overlay(tl: Panel) -> void:
 	undo_btn.size = Vector2(140, 26)
 	undo_btn.add_theme_font_size_override("font_size", 14)
 
+var room_glow: ColorRect = null
+
+## Fight lighting (2026-11-29): the room layers are lit by the light sources painted into them, a glow layer adds
+## their halos and shafts behind the figures, and the figures are lit and cast shadows (UiUnit). OSTIUM_FLAT=1 turns
+## it off (for before and after comparisons).
+func _light_rooms() -> void:
+	var sh: Shader = load("res://shaders/room_lit.gdshader")
+	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75]]:
+		if not RoomLight.active:
+			(pair[0] as CanvasItem).material = null
+			continue
+		var m := RoomLight.material(sh)
+		m.set_shader_parameter("depth_k", pair[1])
+		(pair[0] as CanvasItem).material = m
+	if room_glow != null:
+		room_glow.visible = RoomLight.active
+		return
+	if not RoomLight.active:
+		return
+	room_glow = ColorRect.new()
+	room_glow.size = Vector2(1600, 600)
+	room_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	room_glow.material = RoomLight.material(load("res://shaders/room_glow.gdshader"))
+	room_glow.set_meta("no_flair", true)
+	room_root.add_child(room_glow)
+	RoomLight.version = 1
+
 func _room_layer() -> TextureRect:
 	var r := TextureRect.new()
 	r.position = Vector2(60, 96)
@@ -387,6 +414,8 @@ func _set_room(room: String) -> void:
 		floor_ext.texture = ft
 	room_mid.texture = load("res://assets/art/rooms/%s_mid.%s" % [room, ext])
 	room_fore.texture = load("res://assets/art/rooms/%s_fore.%s" % [room, ext])
+	RoomLight.load_room(room, room_far)
+	_light_rooms()
 	# slow ambient sway: midground and foreground drift at different rates for depth
 	for pair in [[room_mid, 3.0, 7.0], [room_fore, 6.0, 5.0]]:
 		var r: TextureRect = pair[0]
