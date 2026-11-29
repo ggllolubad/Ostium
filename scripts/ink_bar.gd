@@ -95,11 +95,11 @@ func set_value(frac: float, preview := -1.0, animate := true) -> void:
 		mat.set_shader_parameter("lag", frac)
 		_tw.tween_method(func(v: float): mat.set_shader_parameter("frac", v), old, frac, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-## A hero's ampoule crazes as HP falls: no cracks above 60%, crazed all over near empty. A fresh crack ticks the glass.
+## A hero's ampoule crazes as HP falls: none above 75%, crazed all over near empty. A fresh crack ticks the glass.
 func _set_crack(frac: float, animate: bool) -> void:
 	if kind != "hp":
 		return
-	var c: float = clamp((0.6 - frac) / 0.55, 0.0, 1.0)
+	var c: float = clamp((0.75 - frac) / 0.7, 0.0, 1.0)
 	var old: float = mat.get_shader_parameter("crack") if mat.get_shader_parameter("crack") != null else 0.0
 	mat.set_shader_parameter("crack", c)
 	if animate and is_inside_tree() and c > old + 0.05 and not broken:

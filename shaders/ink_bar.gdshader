@@ -10,7 +10,7 @@ uniform vec2 box = vec2(200.0, 14.0);
 uniform float frac = 1.0;
 uniform float lag = 1.0;          // where the fill was before the last loss (drains toward frac)
 uniform float preview = -1.0;     // predicted value, hatched between it and frac; < 0 for none
-uniform int crack_style = 0;      // 0 fractures, 1 spider web, 2 rings, 3 crazing, 4 splinters
+uniform int crack_style = 3;      // 0 fractures, 1 spider web, 2 rings, 3 crazing (chosen 2026-11-28), 4 splinters
 uniform float crack = 0.0;        // 0 whole .. 1 crazed all over (low HP)
 uniform float broken = 0.0;       // past 0.5 the ampoule is shattered and empty (Death's Door)
 uniform float slosh = 0.0;        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
@@ -148,13 +148,13 @@ void cracks_d(vec2 p, float ck, float h, float r, float cy, float bx0, float bx1
 		}
 	}
 	float edge = (d2 - d1) * cell * 0.8;
-	float wdt = max(0.3, h * 0.035);
+	float wdt = max(0.22, h * 0.024);
 	float net = 1.0 - smoothstep(wdt * 0.5, wdt * 0.5 + aa, edge);
 	// spread from the right, past the liquid, reaching further the lower the HP
 	float front = mix(bx1 + r, bx0 - r, ck) + (texture(noise, vec2(p.y / 60.0, 0.33)).g - 0.5) * r * 3.0;
 	float reach = smoothstep(front - r * 1.5, front + r * 0.5, p.x);
 	float thin = step(0.25, hash1(dot(ip, vec2(7.0, 13.0))));          // not every wall of every cell
-	cl = net * reach * mix(0.55, 1.0, thin);
+	cl = net * reach * mix(0.35, 0.62, thin);   // softer than the other styles: a craze, not a break
 	hl = 0.0;
 }
 
