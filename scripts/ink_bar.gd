@@ -6,7 +6,7 @@ extends ColorRect
 const SH := preload("res://shaders/ink_bar.gdshader")
 const KINDS := {
 	"hp": [Color("a31c15"), Color("4e0705")],
-	"foe": [Color("6a8a42"), Color("22361a")],
+	"foe": [Color("6f7d2c"), Color("1c240a")],
 	"stress": [Color("8a63b0"), Color("38204d")],
 	"block": [Color("6f93c4"), Color("26405e")],
 }
@@ -97,6 +97,10 @@ func set_value(frac: float, preview := -1.0, animate := true) -> void:
 
 ## A hero's ampoule crazes as HP falls: none above 75%, crazed all over near empty. A fresh crack ticks the glass.
 func _set_crack(frac: float, animate: bool) -> void:
+	if kind == "foe":
+		# a foe's horn splits along the grain once it is under half
+		mat.set_shader_parameter("crack", clamp((0.55 - frac) / 0.5, 0.0, 1.0))
+		return
 	if kind != "hp":
 		return
 	var c: float = clamp((0.75 - frac) / 0.7, 0.0, 1.0)
@@ -143,3 +147,13 @@ func set_broken(on: bool, animate := true) -> void:
 	tw.tween_callback(func(): mat.set_shader_parameter("broken", 1.0); mat.set_shader_parameter("frac", 0.0); mat.set_shader_parameter("lag", 0.0))
 	tw.tween_property(self, "position", p0 + Vector2(-2, 1), 0.04)
 	tw.tween_property(self, "position", p0, 0.05)
+
+## A foe's vessel: horn, banded with iron for an elite, iron-shod at the tip for a ruler, notched at its real phase
+## thresholds (percent of max HP).
+func set_vessel(v: int, rank: int, phases: Array = []) -> void:
+	mat.set_shader_parameter("vessel", v)
+	mat.set_shader_parameter("tier", rank)
+	var ph := Vector3(-1, -1, -1)
+	for i in min(3, phases.size()):
+		ph[i] = float(phases[i]) / 100.0
+	mat.set_shader_parameter("phase_at", ph)
