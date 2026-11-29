@@ -10,6 +10,8 @@ uniform vec2 box = vec2(200.0, 14.0);
 uniform float frac = 1.0;
 uniform float lag = 1.0;          // where the fill was before the last loss (drains toward frac)
 uniform float preview = -1.0;     // predicted value, hatched between it and frac; < 0 for none
+uniform float crack = 0.0;        // 0 whole .. 1 crazed all over (low HP)
+uniform float broken = 0.0;       // past 0.5 the ampoule is shattered and empty (Death's Door)
 uniform float slosh = 0.0;        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
 uniform vec4 col_a : source_color = vec4(0.62, 0.10, 0.08, 1.0);
 uniform vec4 col_b : source_color = vec4(0.32, 0.03, 0.02, 1.0);
@@ -52,6 +54,12 @@ void fragment() {
 	float cyl = sqrt(max(0.0, 1.0 - yn * yn));
 	float a_glass = 1.0 - smoothstep(-aa, aa, shape);
 	vec4 col = vec4(0.0);
+	// shattered: everything past a jagged break is gone, bar a few shards still clinging to the edge
+	float is_broken = step(0.5, broken);
+	float brk = mix(bx0, bx1, 0.52) + (texture(noise, vec2(p.y / max(h, 1.0) * 0.9, 0.77)).g - 0.5) * r * 2.4
+		+ (abs(fract(p.y / max(r * 0.75, 1.0) + 0.3) - 0.5) - 0.25) * r * 3.2;
+	float shard = step(0.62, texture(noise, p / max(h * 0.4, 2.0) + vec2(0.13, 0.57)).g) * (1.0 - smoothstep(brk, brk + r * 1.5, p.x));
+	float keep = mix(1.0, max(1.0 - smoothstep(brk - aa, brk + aa, p.x), shard), is_broken);
 
 	// old glass: a faint smoky amber-green, thicker (darker) toward its curved edges, with grime in patches
 	float grime = smoothstep(0.45, 0.85, texture(noise, p / 55.0 + vec2(0.3, 0.1)).g);
@@ -137,9 +145,62 @@ void fragment() {
 	col.rgb = mix(col.rgb, vec3(1.0, 0.97, 0.9), max(hi * 0.85, glint * 0.8));
 	col.a = max(col.a, max(hi * 0.8, glint * 0.75));
 
+	// cracks: jagged lines radiating from a few impact points, more impacts and longer cracks the lower the HP;
+	// all of them once it has shattered
+	float ck = max(crack, is_broken);
+	if (ck > 0.0 && h >= 5.0) {
+		float cl = 0.0;
+		float hl = 0.0;
+		for (int i = 0; i < 3; i++) {
+			float fi = float(i);
+			float on = smoothstep(fi * 0.3, fi * 0.3 + 0.12, ck);
+			if (on <= 0.0) {
+				continue;
+			}
+			vec2 c0 = vec2(mix(bx0, bx1, 0.22 + fi * 0.3), cy + (fract(fi * 0.618) - 0.5) * r * 0.8);
+			for (int j = 0; j < 6; j++) {
+				float fj = float(j);
+				float a = fj * 1.047 + fi * 0.71 + (fract(sin(fi * 12.9 + fj * 78.2) * 43758.5) - 0.5) * 0.7;
+				vec2 dir = vec2(cos(a), sin(a) * 0.55);
+				dir = normalize(dir);
+				vec2 nrm = vec2(-dir.y, dir.x);
+				vec2 d = p - c0;
+				float s = dot(d, dir);
+				float len = (r * 1.2 + h * 2.2) * (0.35 + 0.75 * ck) * (0.6 + 0.6 * fract(sin(fj * 3.7 + fi * 9.1) * 1937.3)) * on;
+				float zig = (abs(fract(s / max(r * 0.55, 1.5)) - 0.5) - 0.25) * r * 0.45;
+				float perp = dot(d, nrm) + zig;
+				float wdt = max(0.35, h * 0.035) * (1.0 - smoothstep(0.0, len, s) * 0.7);
+				float inside = step(0.0, s) * (1.0 - smoothstep(len * 0.85, len, s));
+				cl = max(cl, (1.0 - smoothstep(wdt * 0.6, wdt * 0.6 + aa, abs(perp))) * inside);
+				hl = max(hl, (1.0 - smoothstep(0.0, aa * 0.9, abs(perp - wdt - 0.6))) * inside * 0.7);
+			}
+			// the crushed star where it was struck
+			float star = 1.0 - smoothstep(r * 0.18, r * 0.18 + aa, length((p - c0) * vec2(1.0, 1.4)));
+			cl = max(cl, star * 0.55 * on);
+		}
+		cl *= a_glass;
+		hl *= a_glass * (1.0 - cl);
+		col.rgb = mix(col.rgb, vec3(0.98, 0.95, 0.88), hl * 0.6);
+		col.rgb = mix(col.rgb, INK, cl * 0.9);
+		col.a = max(col.a, max(cl * 0.95, hl * 0.5));
+	}
+	// once shattered: dried blood smeared in the bottom of what remains, heaviest toward the break
+	if (is_broken > 0.0) {
+		float res = smoothstep(-0.25, 0.45, yn + (texture(noise, p / 9.0).g - 0.5) * 1.1) * a_glass;
+		res *= 0.55 + 0.45 * smoothstep(bx0, brk, p.x);
+		float drip = (1.0 - smoothstep(0.0, r * 0.25, abs(p.x - brk + r * 0.3 + (texture(noise, vec2(p.y / 12.0, 0.4)).g - 0.5) * r))) * smoothstep(-0.3, 0.6, yn) * a_glass;
+		res = max(res, drip);
+		col.rgb = mix(col.rgb, mix(col_b.rgb, col_a.rgb, 0.45) * 0.8, res * 0.92);
+		col.a = max(col.a, res * 0.9);
+	}
+	col.a *= keep;
+
 	// the ink outline, slightly heavier on the shadow side, as the rest of the game is inked
 	float ow2 = ow * (0.85 + 0.35 * smoothstep(-0.2, 0.9, yn));
-	float line = 1.0 - smoothstep(ow2 * 0.5 - aa * 0.5, ow2 * 0.5 + aa * 0.5, abs(shape + ow2 * 0.5));
+	float line = (1.0 - smoothstep(ow2 * 0.5 - aa * 0.5, ow2 * 0.5 + aa * 0.5, abs(shape + ow2 * 0.5))) * keep;
+	// the broken edge, inked where it cuts through the glass
+	float edge = (1.0 - smoothstep(ow * 0.6 - aa * 0.5, ow * 0.6 + aa * 0.5, abs(p.x - brk))) * a_glass * is_broken;
+	line = max(line, edge);
 	col.rgb = mix(col.rgb, INK, line);
 	col.a = max(col.a, line);
 	COLOR = vec4(col.rgb, col.a * COLOR.a);

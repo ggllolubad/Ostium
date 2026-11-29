@@ -458,7 +458,7 @@ func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 ## A bar (HP, stress) as liquid in an engraved channel that seeps in when the screen opens, value written over it.
 func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> void:
 	const BH := 26.0
-	screen.add_child(InkBar.make("stress" if fill == "bar_violet" else "hp", pos, Vector2(w, BH), frac))
+	screen.add_child(InkBar.make("stress" if fill == "bar_violet" else "hp", pos, Vector2(w, BH), frac, true, fill != "bar_violet" and frac <= 0.0))
 	var l := _lbl(text, pos + Vector2(0, 1), Vector2(w, BH), 17, UiStyle.font_sc, UiStyle.HI)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -12,28 +12,34 @@ const KINDS := {
 }
 
 var mat: ShaderMaterial
+var kind := "hp"
+var broken := false
 var value := 1.0
 var _lag := 1.0
 var _tw: Tween
 
-static func make(kind: String, pos: Vector2, sz: Vector2, frac: float, seep := true) -> InkBar:
+static func make(kind: String, pos: Vector2, sz: Vector2, frac: float, seep := true, shattered := false) -> InkBar:
 	var b := InkBar.new()
 	b.position = pos
 	b.size = sz
 	b.setup(kind)
 	b.set_meta("no_flair", true)
+	if shattered:
+		b.set_broken(true, false)
+		return b
 	if seep:
 		b.seep_to(frac)
 	else:
 		b.set_value(frac, -1.0, false)
 	return b
 
-func setup(kind: String) -> void:
+func setup(k_name: String) -> void:
+	kind = k_name
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mat = ShaderMaterial.new()
 	mat.shader = SH
 	mat.set_shader_parameter("noise", UiCard.NOISE)
-	var k: Array = KINDS.get(kind, KINDS.hp)
+	var k: Array = KINDS.get(k_name, KINDS.hp)
 	mat.set_shader_parameter("col_a", k[0])
 	mat.set_shader_parameter("col_b", k[1])
 	material = mat
@@ -43,6 +49,7 @@ func setup(kind: String) -> void:
 ## Fills from empty to frac, as if poured in.
 func seep_to(frac: float) -> void:
 	value = clamp(frac, 0.0, 1.0)
+	_set_crack(value, false)
 	_lag = value
 	mat.set_shader_parameter("lag", 0.0)
 	mat.set_shader_parameter("frac", 0.0)
@@ -57,6 +64,10 @@ func seep_to(frac: float) -> void:
 func set_value(frac: float, preview := -1.0, animate := true) -> void:
 	frac = clamp(frac, 0.0, 1.0)
 	mat.set_shader_parameter("preview", preview)
+	_set_crack(frac, animate)
+	if broken:
+		value = frac
+		return
 	if not animate or not is_inside_tree():
 		value = frac
 		_lag = frac
@@ -83,3 +94,52 @@ func set_value(frac: float, preview := -1.0, animate := true) -> void:
 		_lag = frac
 		mat.set_shader_parameter("lag", frac)
 		_tw.tween_method(func(v: float): mat.set_shader_parameter("frac", v), old, frac, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+## A hero's ampoule crazes as HP falls: no cracks above 60%, crazed all over near empty. A fresh crack ticks the glass.
+func _set_crack(frac: float, animate: bool) -> void:
+	if kind != "hp":
+		return
+	var c: float = clamp((0.6 - frac) / 0.55, 0.0, 1.0)
+	var old: float = mat.get_shader_parameter("crack") if mat.get_shader_parameter("crack") != null else 0.0
+	mat.set_shader_parameter("crack", c)
+	if animate and is_inside_tree() and c > old + 0.05 and not broken:
+		var at := position + Vector2(size.x * 0.4, size.y / 2.0)
+		Vfx.burst(get_parent(), at, Color(0.95, 0.93, 0.85), {"amount": 6, "vmin": 20.0, "vmax": 70.0, "life": 0.35, "smin": 0.05, "smax": 0.12, "gravity": Vector2(0, 160)})
+		var p0 := position
+		var tw := create_tween()
+		tw.tween_property(self, "position", p0 + Vector2(1.5, 0), 0.03)
+		tw.tween_property(self, "position", p0 + Vector2(-1.5, 0), 0.04)
+		tw.tween_property(self, "position", p0, 0.03)
+
+## Death's Door: the ampoule shatters, spilling what was left, and stays broken and empty until the hero is healed.
+func set_broken(on: bool, animate := true) -> void:
+	if on == broken:
+		return
+	broken = on
+	if not on:
+		mat.set_shader_parameter("broken", 0.0)
+		mat.set_shader_parameter("frac", value)
+		mat.set_shader_parameter("lag", value)
+		if animate and is_inside_tree():
+			modulate.a = 0.0
+			create_tween().tween_property(self, "modulate:a", 1.0, 0.35)
+		return
+	mat.set_shader_parameter("crack", 1.0)
+	if _tw != null and _tw.is_valid():
+		_tw.kill()
+	if not animate or not is_inside_tree():
+		mat.set_shader_parameter("broken", 1.0)
+		mat.set_shader_parameter("frac", 0.0)
+		mat.set_shader_parameter("lag", 0.0)
+		return
+	var at := position + Vector2(size.x * 0.5, size.y / 2.0)
+	var host := get_parent()
+	# glass bursts out, the blood spills down, the shards fall
+	Vfx.burst(host, at, Color(0.95, 0.93, 0.86), {"amount": 22, "vmin": 40.0, "vmax": 190.0, "life": 0.6, "smin": 0.06, "smax": 0.18, "gravity": Vector2(0, 420), "spread": 160.0})
+	Vfx.burst(host, at, Color(0.5, 0.04, 0.03), {"amount": 26, "vmin": 30.0, "vmax": 130.0, "life": 0.7, "smin": 0.12, "smax": 0.3, "gravity": Vector2(0, 520), "dir": Vector2(0, 1), "spread": 70.0})
+	var p0 := position
+	var tw := create_tween()
+	tw.tween_property(self, "position", p0 + Vector2(3, -1), 0.03)
+	tw.tween_callback(func(): mat.set_shader_parameter("broken", 1.0); mat.set_shader_parameter("frac", 0.0); mat.set_shader_parameter("lag", 0.0))
+	tw.tween_property(self, "position", p0 + Vector2(-2, 1), 0.04)
+	tw.tween_property(self, "position", p0, 0.05)

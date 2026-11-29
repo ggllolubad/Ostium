@@ -213,6 +213,8 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		if pred_hp >= 0 and pred_hp < hp:
 			pf = float(pred_hp) / max(1, max_hp)
 		hp_bar.set_value(float(hp) / max(1, max_hp), pf, _bars_ready)
+		if side == "hero":
+			hp_bar.set_broken(dd, _bars_ready)   # Death's Door: the ampoule is shattered and empty
 		if st_bar != null:
 			st_bar.set_value(clamp(stress / 100.0, 0.0, 1.0), -1.0, _bars_ready)
 		_bars_ready = true
