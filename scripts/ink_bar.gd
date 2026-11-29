@@ -50,7 +50,8 @@ func seep_to(frac: float) -> void:
 		_tw.kill()
 	_tw = create_tween()
 	_tw.tween_interval(0.1)
-	_tw.tween_method(func(v: float): mat.set_shader_parameter("frac", v), 0.0, value, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tw.tween_method(func(v: float): mat.set_shader_parameter("frac", v); mat.set_shader_parameter("slosh", 1.0 - v / max(value, 0.01) * 0.6), 0.0, value, 0.7).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tw.tween_method(func(v: float): mat.set_shader_parameter("slosh", v), 0.4, 0.0, 1.0)
 
 ## Sets the value; a drop keeps a pale lag that drains after a beat, a rise flows up to it.
 func set_value(frac: float, preview := -1.0, animate := true) -> void:
@@ -66,6 +67,9 @@ func set_value(frac: float, preview := -1.0, animate := true) -> void:
 		return
 	var old := value
 	value = frac
+	# the liquid sloshes for a moment after any change
+	var st := create_tween()
+	st.tween_method(func(v: float): mat.set_shader_parameter("slosh", v), 1.0, 0.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if _tw != null and _tw.is_valid():
 		_tw.kill()
 	_tw = create_tween()

@@ -10,6 +10,7 @@ uniform vec2 box = vec2(200.0, 14.0);
 uniform float frac = 1.0;
 uniform float lag = 1.0;          // where the fill was before the last loss (drains toward frac)
 uniform float preview = -1.0;     // predicted value, hatched between it and frac; < 0 for none
+uniform float slosh = 0.0;        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
 uniform vec4 col_a : source_color = vec4(0.62, 0.10, 0.08, 1.0);
 uniform vec4 col_b : source_color = vec4(0.32, 0.03, 0.02, 1.0);
 uniform sampler2D noise : filter_linear, repeat_enable;
@@ -63,10 +64,20 @@ void fragment() {
 	float span1 = bx1 + r * 0.55;
 	float t = TIME;
 	float end = mix(span0, span1, frac);
-	end += (texture(noise, vec2(t * 0.11, 0.3)).g - 0.5) * min(h * 0.25, 2.0) * step(0.001, frac) * step(frac, 0.999);
-	float surf = end - (1.0 - cyl) * min(h * 0.45, 5.0);
+	// the front rocks back and forth, harder for a moment after a change
+	float rock = sin(t * 2.1) * 0.6 + sin(t * 3.7 + 1.3) * 0.4;
+	end += rock * min(h * 0.22, 2.2) * (0.6 + slosh * 2.2) * step(0.001, frac) * step(frac, 0.999);
+	// meniscus: curved back at the walls, rippling as the liquid moves
+	float surf = end - (1.0 - cyl) * min(h * 0.45, 5.0) + sin(p.y * 1.1 + t * 4.0) * min(h * 0.06, 0.8) * (0.5 + slosh);
 	float a_in = 1.0 - smoothstep(-aa, aa, inner);
 	float filled = (1.0 - smoothstep(surf - aa, surf + aa, p.x)) * a_in * step(0.0001, frac);
+	// a thin air pocket along the top: its surface carries travelling waves, so it reads as liquid lying in the glass
+	float amp = h * 0.07 * (1.0 + slosh * 2.5);
+	float wave = sin(p.x * 0.19 - t * 2.4) * 0.55 + sin(p.x * 0.071 + t * 1.35) * 0.3 + sin(p.x * 0.43 - t * 3.9) * 0.15;
+	float top = cy - r + wall + h * 0.1 + wave * amp;
+	float below = smoothstep(top - aa * 0.6, top + aa * 0.6, p.y);
+	float surface_line = (1.0 - smoothstep(0.0, max(0.6, h * 0.05), abs(p.y - top))) * filled * step(6.0, h);
+	filled *= mix(1.0, below, step(6.0, h));
 
 	// the pale stain the liquid leaves on the glass as it drops, draining after a loss
 	float lsurf = mix(span0, span1, lag) - (1.0 - cyl) * min(h * 0.45, 5.0);
@@ -76,7 +87,7 @@ void fragment() {
 	col.a = max(col.a, stain * 0.65);
 
 	// the liquid, lit as a cylinder: dark at the walls, brightest just under the centre line
-	float flow = texture(noise, vec2(p.x / 70.0 - t * 0.04, p.y / max(h, 1.0) * 0.6 + t * 0.01)).g;
+	float flow = texture(noise, vec2(p.x / 70.0 - t * 0.09, p.y / max(h, 1.0) * 0.6 + t * 0.03)).g;
 	vec3 liquid = mix(col_b.rgb * 0.65, col_a.rgb * 1.1, clamp(pow(cyl, 1.6) * (0.7 + 0.5 * flow) - max(-yn, 0.0) * 0.25, 0.0, 1.0));
 	for (int i = 0; i < 3; i++) {
 		float fi = float(i);
@@ -88,6 +99,10 @@ void fragment() {
 	}
 	float lip = (1.0 - smoothstep(0.0, 1.2, abs(p.x - surf))) * a_in * step(0.001, frac) * step(frac, 0.999);
 	liquid = mix(liquid, col_a.rgb * 1.45 + 0.08, lip * 0.7);
+	// light caught in the moving liquid: soft bright bands drifting along, and the wave crest catching the light
+	float caust = pow(texture(noise, vec2(p.x / 34.0 - t * 0.22, p.y / max(h, 1.0) * 0.8 + t * 0.07)).g, 3.0);
+	liquid += col_a.rgb * caust * 0.55 * cyl;
+	liquid = mix(liquid, col_a.rgb * 1.7 + 0.18, surface_line * 0.75);
 	col.rgb = mix(col.rgb, liquid, filled);
 	col.a = max(col.a, filled);
 
