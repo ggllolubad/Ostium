@@ -44,6 +44,7 @@ uniform float vignette = 0.55;
 uniform float bounce = 0.075;
 uniform vec3 bounce_col = vec3(1.0, 0.78, 0.58);
 uniform float wrap = 0.18;
+uniform float flicker = 0.07;     // light flicker strength (UiFlair ambience)
 
 uniform vec2 scene_shift = vec2(0.0);   // a pan of the whole scene (title screen) without moving its lights
 varying vec2 scene_px;
@@ -82,6 +83,10 @@ void fragment() {
 		float rng = light_pos[i].w;
 		float win = pow(clamp(1.0 - pow(dd / rng, 4.0), 0.0, 1.0), 2.0);
 		float att = light_col[i].w * win / (1.0 + pow(dd / (rng * 0.3), 2.0));
+		// candles and torches breathe: small lights flicker most, each on its own phase (2026-11-28)
+		float fi = float(i);
+		float fl = sin(TIME * 7.3 + fi * 1.7) * 0.5 + sin(TIME * 13.1 + fi * 2.9) * 0.3 + sin(TIME * 2.3 + fi * 0.7) * 0.2;
+		att *= 1.0 + flicker * fl * clamp(4.0 / max(rng, 0.5), 0.25, 1.0);
 		float ndl = max((dot(N, v) / dd + wr) / (1.0 + wr), 0.0);
 		acc += light_col[i].rgb * att * ndl;
 	}

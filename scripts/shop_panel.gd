@@ -209,6 +209,8 @@ func _portrait(key: String, pos: Vector2, sz: Vector2, framed := true, parent: N
 	if dim:
 		t.modulate = Color(0.55, 0.5, 0.5)
 	(parent if parent else body).add_child(t)
+	if not framed:
+		UiFlair.cameo(t, 1.0, false, false, true, 3.0)   # a lit engraved edge where no frame is painted
 	if framed:
 		var f := TextureRect.new()
 		f.texture = load(UI + "portrait.png")
@@ -261,20 +263,9 @@ func _shadow(l: Label) -> void:
 func _head(text: String, pos: Vector2, w: float, col := RUBRIC, fs := 32) -> Label:
 	return _lbl(text, pos, Vector2(w, fs + 14), fs, UiStyle.font_bl, col, HORIZONTAL_ALIGNMENT_CENTER)
 
-## A thin bar: stress in red, hit points in green, filled to frac.
+## A thin bar as liquid in an engraved channel (InkBar): stress in violet ink, hit points in blood.
 func _bar(pos: Vector2, w: float, frac: float, col: Color, h := 10.0) -> void:
-	var back := ColorRect.new()
-	back.position = pos
-	back.size = Vector2(w, h)
-	back.color = Color(0.1, 0.07, 0.05, 0.55)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(back)
-	var fill := ColorRect.new()
-	fill.position = pos + Vector2(1, 1)
-	fill.size = Vector2(max(0.0, (w - 2) * clamp(frac, 0.0, 1.0)), h - 2)
-	fill.color = col
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(fill)
+	body.add_child(InkBar.make("hp" if col.g > col.r else "stress", pos, Vector2(w, h), frac))
 
 ## A clickable row the size of a line of the book.
 func _row(pos: Vector2, sz: Vector2, cb: Callable, selected := false, tip := "") -> Button:

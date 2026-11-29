@@ -7,6 +7,12 @@ const BAR_VIOLET := preload("res://assets/art/ui/tex/bar_violet.png")
 const BAR_BLUE := preload("res://assets/art/ui/tex/bar_blue.png")
 static var TAB_BOX: StyleBoxTexture
 var plate: Control
+var plate_top: Control
+var hp_bar: InkBar
+var st_bar: InkBar
+var _hp_rect := Rect2()
+var _st_rect := Rect2()
+var _bars_ready := false
 ## One hero or enemy on the field: sprite, intent banner (enemies), name, HP bar with preview, statuses.
 
 var FEET := 0.966
@@ -144,6 +150,21 @@ func _setup_info(u: Dictionary) -> void:
 	plate.z_index = 10
 	plate.draw.connect(_draw_plate)
 	add_child(plate)
+	# HP and stress as liquid in engraved channels (InkBar); their numbers and rims draw on a layer above them
+	hp_bar = InkBar.new()
+	hp_bar.setup("hp" if side == "hero" else "foe")
+	hp_bar.set_meta("no_flair", true)
+	plate.add_child(hp_bar)
+	if side == "hero":
+		st_bar = InkBar.new()
+		st_bar.setup("stress")
+		st_bar.set_meta("no_flair", true)
+		plate.add_child(st_bar)
+	plate_top = Control.new()
+	plate_top.size = size
+	plate_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate_top.draw.connect(_draw_plate_top)
+	plate.add_child(plate_top)
 	info = VBoxContainer.new()
 	info.position = Vector2(0, sprite_size.y * FEET + 8)
 	info.size = Vector2(size.x, 100)
@@ -187,6 +208,14 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		pred_hp = pred.hp if not pred.dead else 0
 	elif main.preview_has_died(unit_id):
 		pred_hp = 0
+	if hp_bar != null:
+		var pf := -1.0
+		if pred_hp >= 0 and pred_hp < hp:
+			pf = float(pred_hp) / max(1, max_hp)
+		hp_bar.set_value(float(hp) / max(1, max_hp), pf, _bars_ready)
+		if st_bar != null:
+			st_bar.set_value(clamp(stress / 100.0, 0.0, 1.0), -1.0, _bars_ready)
+		_bars_ready = true
 	status_r.text = "[center]" + _status_text(u) + "[/center]"
 	_build_effects(_effect_list(u))
 	if side == "enemy":
@@ -421,38 +450,35 @@ func _draw_plate() -> void:
 		TAB_BOX = UiStyle.tex_box("btn_parch")
 	plate.draw_style_box(TAB_BOX, tab)
 	var r := Rect2(cx - w / 2, fy + 30, w, 14)
-	plate.draw_texture_rect(BAR_TRACK, r, false)
-	var frac: float = clamp(float(hp) / max(1, max_hp), 0.0, 1.0)
-	var fill: Texture2D = BAR_RED if side == "hero" else BAR_GREEN
-	if frac > 0.0:
-		plate.draw_texture_rect_region(fill, Rect2(r.position, Vector2(r.size.x * frac, r.size.y)), Rect2(0, 0, fill.get_width() * frac, fill.get_height()))
-	if pred_hp >= 0 and pred_hp < hp:
-		var pf: float = clamp(float(pred_hp) / max(1, max_hp), 0.0, 1.0)
-		var lost := Rect2(r.position + Vector2(r.size.x * pf, 0), Vector2(r.size.x * (frac - pf), r.size.y))
-		plate.draw_rect(lost, Color(0.17, 0.11, 0.07, 0.55))
-		for x in range(int(lost.position.x), int(lost.end.x), 5):
-			plate.draw_line(Vector2(x, lost.position.y), Vector2(x + 6, lost.end.y), UiStyle.HI, 1.0)
-	plate.draw_rect(r, UiStyle.INK, false, 2.0)
+	_hp_rect = r
+	if hp_bar != null:
+		hp_bar.position = r.position
+		hp_bar.size = r.size
+	if side == "hero":
+		_st_rect = Rect2(cx - w / 2, r.end.y + 20, w, 6)
+		if st_bar != null:
+			st_bar.position = _st_rect.position
+			st_bar.size = _st_rect.size
+	if plate_top != null:
+		plate_top.size = plate.size
+		plate_top.queue_redraw()
+
+## What sits over the bars: the value, Death's Door, the predicted result and the Block badge.
+func _draw_plate_top() -> void:
+	var r := _hp_rect
+	var cx := size.x / 2
 	var f := UiStyle.font_sc
 	var txt := "%d / %d" % [hp, max_hp]
 	if dd:
 		txt = "DEATH'S DOOR · grit %d" % grit
 	if pred_hp >= 0 and pred_hp != hp:
 		txt += "  →  %s" % (str(pred_hp) if pred_hp > 0 else "✝")
-	plate.draw_string(f, Vector2(r.position.x, r.position.y - 2 - 0), "", HORIZONTAL_ALIGNMENT_LEFT, -1, 14)
-	plate.draw_string(f, Vector2(cx - 120, r.end.y + 15), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, UiStyle.RED_D if (pred_hp >= 0 and pred_hp < hp) or dd else UiStyle.INK)
+	plate_top.draw_string(f, Vector2(cx - 120, r.end.y + 15), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, UiStyle.RED_D if (pred_hp >= 0 and pred_hp < hp) or dd else UiStyle.INK)
 	if block > 0:
 		var b := Rect2(r.position.x - 30, r.position.y - 6, 26, 26)
-		plate.draw_texture_rect(BAR_BLUE, b, false)
-		plate.draw_rect(b, UiStyle.INK, false, 2.0)
-		plate.draw_string(f, Vector2(b.position.x, b.position.y + 19), str(block), HORIZONTAL_ALIGNMENT_CENTER, 26, 15, UiStyle.INK)
-	if side == "hero":
-		var sr := Rect2(cx - w / 2, r.end.y + 20, w, 5)
-		plate.draw_texture_rect(BAR_TRACK, sr, false)
-		var sf: float = clamp(stress / 100.0, 0.0, 1.0)
-		if sf > 0.0:
-			plate.draw_texture_rect_region(BAR_VIOLET, Rect2(sr.position, Vector2(sr.size.x * sf, 5)), Rect2(0, 0, BAR_VIOLET.get_width() * sf, BAR_VIOLET.get_height()))
-		plate.draw_rect(sr, UiStyle.INK, false, 1.0)
+		plate_top.draw_texture_rect(BAR_BLUE, b, false)
+		plate_top.draw_rect(b, UiStyle.INK, false, 2.0)
+		plate_top.draw_string(f, Vector2(b.position.x, b.position.y + 19), str(block), HORIZONTAL_ALIGNMENT_CENTER, 26, 15, UiStyle.INK)
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:

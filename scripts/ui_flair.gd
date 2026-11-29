@@ -1,0 +1,417 @@
+class_name UiFlair
+extends RefCounted
+## Living Ink flair across the whole interface (2026-11-28). Installed once by main; it watches every node added to the
+## tree, so the hub, the run screens, the shops and the fight all get the same treatment without each screen asking:
+##   - buttons press like a stamp (squash and an ink-dark flash) and soak a little darker on hover;
+##   - parchment panels carry grain, mottling and foxing (shaders/ui_paper.gdshader);
+##   - titles (Unifraktur, or 26 px and up) are written in behind a wet ink front (shaders/ink_reveal.gdshader);
+##   - tooltips are written out rather than popping in whole.
+## Plus helpers the screens call: cameo frames for portraits, ink screen wipes, drifting motes, the Ordo ribbon and
+## burn mark, wax plates for the main action buttons, stamped combat numbers and illuminated initials.
+
+const NOISE := preload("res://assets/art/ui/card/noise.png")
+const PAPER := preload("res://shaders/ui_paper.gdshader")
+const REVEAL := preload("res://shaders/ink_reveal.gdshader")
+const CAMEO := preload("res://shaders/ui_cameo.gdshader")
+const WIPE := preload("res://shaders/ink_wipe.gdshader")
+const WAX := preload("res://shaders/wax_plate.gdshader")
+const VIGNETTE := preload("res://shaders/death_vignette.gdshader")
+
+static var _installed := false
+static var _paper: ShaderMaterial
+static var _wipe_layer: CanvasLayer
+static var _wipe_rect: ColorRect
+static var _wipe_tw: Tween
+static var _last_key := ""
+
+static func install(tree: SceneTree) -> void:
+	if _installed:
+		return
+	_installed = true
+	tree.node_added.connect(_on_node)
+
+static func _on_node(n: Node) -> void:
+	if n.has_meta("no_flair"):
+		return
+	if n is BaseButton:
+		_button(n)
+	elif n is Panel or n is PanelContainer:
+		if not (n is UiCard) and (n as CanvasItem).material == null and (n as CanvasItem).clip_children == CanvasItem.CLIP_CHILDREN_DISABLED:
+			(n as CanvasItem).material = paper_material()
+	elif n is Label:
+		if (n as Label).theme_type_variation == &"TooltipLabel":
+			_tooltip(n)
+		else:
+			_maybe_reveal.call_deferred(n)
+
+# ------------------------------------------------------------------ buttons
+static func _button(b: BaseButton) -> void:
+	b.button_down.connect(func(): _press(b, true))
+	b.button_up.connect(func(): _press(b, false))
+	if b is Button:
+		b.mouse_entered.connect(func(): _soak(b, true))
+		b.mouse_exited.connect(func(): _soak(b, false))
+
+static func _press(b: BaseButton, down: bool) -> void:
+	if not is_instance_valid(b) or b.disabled:
+		return
+	if down:
+		b.set_meta("rest_scale", b.scale)
+	var rest: Vector2 = b.get_meta("rest_scale", Vector2.ONE)
+	b.pivot_offset = b.size / 2.0
+	var tw := b.create_tween()
+	if down:
+		tw.tween_property(b, "scale", rest * 0.94, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(b, "self_modulate", Color(0.78, 0.72, 0.66), 0.06)
+	else:
+		tw.tween_property(b, "scale", rest, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(b, "self_modulate", Color(1, 1, 1), 0.25)
+
+static func _soak(b: Button, on: bool) -> void:
+	if not is_instance_valid(b) or b.disabled:
+		return
+	var tw := b.create_tween()
+	tw.tween_property(b, "self_modulate", Color(0.93, 0.89, 0.84) if on else Color(1, 1, 1), 0.18)
+
+# ------------------------------------------------------------------ paper
+static func paper_material() -> ShaderMaterial:
+	if _paper == null:
+		_paper = ShaderMaterial.new()
+		_paper.shader = PAPER
+		_paper.set_shader_parameter("noise", NOISE)
+	return _paper
+
+# ------------------------------------------------------------------ written-in titles and tooltips
+static func _maybe_reveal(l: Label) -> void:
+	if not is_instance_valid(l) or not l.is_inside_tree() or l.material != null or l.has_meta("no_flair"):
+		return
+	if l.text.strip_edges() == "" or not l.is_visible_in_tree():
+		return
+	var fs := l.get_theme_font_size("font_size")
+	var f := l.get_theme_font("font")
+	if fs < 26 and f != UiStyle.font_bl:
+		return
+	write_in(l)
+
+## Writes a label in behind a ragged ink front.
+static func write_in(l: CanvasItem, dur := 0.6, delay := 0.06) -> void:
+	var m := ShaderMaterial.new()
+	m.shader = REVEAL
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("box", (l as Control).size if l is Control else Vector2(400, 60))
+	m.set_shader_parameter("progress", 0.0)
+	l.material = m
+	var tw := l.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_method(func(v: float): m.set_shader_parameter("progress", v), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func(): if is_instance_valid(l) and l.material == m: l.material = null)
+
+static func _tooltip(l: Label) -> void:
+	l.visible_ratio = 0.0
+	var tw := l.create_tween()
+	tw.tween_property(l, "visible_ratio", 1.0, clamp(l.text.length() / 260.0, 0.12, 0.35))
+
+## BBCode for a paragraph that opens with an illuminated initial: a rubric Fraktur capital.
+static func initial(text: String, size := 44) -> String:
+	var t := text.strip_edges()
+	if t == "":
+		return ""
+	var i := 0
+	var lead := ""
+	while i < t.length() and t[i].to_upper() == t[i].to_lower():
+		lead += t[i]
+		i += 1
+	if i >= t.length():
+		return t
+	return "%s[font=res://assets/fonts/UnifrakturMaguntia-Book.ttf][font_size=%d][color=#9c3d2b]%s[/color][/font_size][/font]%s" % [lead, size, t[i], t.substr(i + 1)]
+
+# ------------------------------------------------------------------ portraits
+## A lit engraved frame (or, for portraits with a painted frame, just the wear) over a portrait, worn by the hero's
+## state: cracks spread as HP falls, blood soaks in, and the frame goes black at Death's Door.
+static func cameo(target: Control, hp_frac := 1.0, doom := false, oval := false, frame := true, frame_w := 3.0) -> ColorRect:
+	var c := ColorRect.new()
+	c.set_meta("no_flair", true)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = target.size
+	var m := ShaderMaterial.new()
+	m.shader = CAMEO
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("box", target.size)
+	m.set_shader_parameter("oval", oval)
+	m.set_shader_parameter("frame", frame)
+	m.set_shader_parameter("frame_w", frame_w)
+	m.set_shader_parameter("wound", clamp((0.8 - hp_frac) / 0.7, 0.0, 1.0))
+	m.set_shader_parameter("doom", 1.0 if doom else 0.0)
+	m.set_shader_parameter("seed", Vector2(randf(), randf()))
+	m.set_shader_parameter("light_dir", UiCard._light_dir())
+	c.material = m
+	target.add_child(c)
+	target.resized.connect(func(): if is_instance_valid(c): c.size = target.size; m.set_shader_parameter("box", target.size))
+	return c
+
+# ------------------------------------------------------------------ screen changes
+static func _ensure_wipe(tree: SceneTree) -> void:
+	if _wipe_layer != null and is_instance_valid(_wipe_layer):
+		return
+	_wipe_layer = CanvasLayer.new()
+	_wipe_layer.layer = 90
+	_wipe_rect = ColorRect.new()
+	_wipe_rect.set_meta("no_flair", true)
+	_wipe_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wipe_rect.size = Vector2(1600, 1000)
+	var m := ShaderMaterial.new()
+	m.shader = WIPE
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("box", Vector2(1600, 1000))
+	_wipe_rect.material = m
+	_wipe_rect.visible = false
+	_wipe_layer.add_child(_wipe_rect)
+	tree.root.add_child(_wipe_layer)
+
+static func _wipe_set(v: float) -> void:
+	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("t", v)
+	_wipe_rect.visible = v < 0.999
+
+## The new screen appears as ink drains off it. `key` names the screen: asking again for the same one does nothing,
+## so a screen that redraws itself in place (scouting the map) does not wipe.
+static func wipe(tree: SceneTree, key: String, dur := 0.6) -> void:
+	if key == _last_key:
+		return
+	_last_key = key
+	_ensure_wipe(tree)
+	if _wipe_tw != null and _wipe_tw.is_valid():
+		_wipe_tw.kill()
+	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("origin", Vector2(randf_range(0.35, 0.65), randf_range(0.35, 0.6)))
+	_wipe_set(0.0)
+	_wipe_tw = _wipe_rect.create_tween()
+	_wipe_tw.tween_method(_wipe_set, 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+## Ink floods in over dur, then `then` runs, then it drains away: for transitions that can wait (the Abbey's rooms).
+static func ink_through(tree: SceneTree, then: Callable, key := "", dur_in := 0.28, dur_out := 0.45, done := Callable()) -> void:
+	_ensure_wipe(tree)
+	if _wipe_tw != null and _wipe_tw.is_valid():
+		_wipe_tw.kill()
+	_last_key = key
+	_wipe_tw = _wipe_rect.create_tween()
+	_wipe_tw.tween_method(_wipe_set, 1.0, 0.0, dur_in).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_wipe_tw.tween_callback(then)
+	_wipe_tw.tween_method(_wipe_set, 0.0, 1.0, dur_out).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	if done.is_valid():
+		_wipe_tw.tween_callback(done)
+
+# ------------------------------------------------------------------ ambience
+## Dust drifting slowly through a scene's light, over a rectangle.
+static func motes(parent: Node, rect: Rect2, amount := 36, col := Color(1.0, 0.9, 0.72)) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.set_meta("no_flair", true)
+	p.position = rect.get_center()
+	p.amount = amount
+	p.lifetime = 9.0
+	p.preprocess = 9.0
+	p.texture = Vfx.DOT
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = rect.size / 2.0
+	p.direction = Vector2(0.3, -1)
+	p.spread = 70.0
+	p.gravity = Vector2(1.5, -2.0)
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 9.0
+	p.angular_velocity_min = -20.0
+	p.angular_velocity_max = 20.0
+	p.scale_amount_min = 0.05
+	p.scale_amount_max = 0.16
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(col, 0.0))
+	ramp.add_point(0.3, Color(col, 0.42))
+	ramp.add_point(0.75, Color(col, 0.3))
+	ramp.set_color(ramp.get_point_count() - 1, Color(col, 0.0))
+	p.color_ramp = ramp
+	var m := CanvasItemMaterial.new()
+	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	p.material = m
+	parent.add_child(p)
+	return p
+
+## A red-ink vignette that breathes at the edges; set its shader "strength" (0..1).
+static func death_vignette(parent: Control) -> ColorRect:
+	var v := ColorRect.new()
+	v.set_meta("no_flair", true)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.size = Vector2(1600, 1000)
+	var m := ShaderMaterial.new()
+	m.shader = VIGNETTE
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("strength", 0.0)
+	v.material = m
+	parent.add_child(v)
+	return v
+
+# ------------------------------------------------------------------ the Ordo
+## A red silk ribbon drops onto a newly queued chip, like a bookmark laid in.
+static func ribbon(slot: Control, col := Color("9c3d2b")) -> void:
+	var r := Polygon2D.new()
+	r.set_meta("no_flair", true)
+	r.color = col
+	r.polygon = PackedVector2Array([Vector2(0, 0), Vector2(12, 0), Vector2(12, 30), Vector2(6, 24), Vector2(0, 30)])
+	r.position = Vector2(slot.custom_minimum_size.x - 22, -40)
+	r.modulate.a = 0.0
+	slot.add_child(r)
+	var hi := Line2D.new()
+	hi.points = PackedVector2Array([Vector2(3, 1), Vector2(3, 26)])
+	hi.width = 1.5
+	hi.default_color = Color(1, 0.75, 0.65, 0.35)
+	r.add_child(hi)
+	var tw := r.create_tween().set_parallel(true)
+	tw.tween_property(r, "position:y", -4.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(r, "modulate:a", 1.0, 0.12)
+	var pv := slot.create_tween()
+	slot.pivot_offset = slot.custom_minimum_size / 2.0
+	slot.scale = Vector2(1.08, 1.08)
+	pv.tween_property(slot, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+## The chip now resolving: a candle burns a scorched mark into its corner and the chip darkens as if singed.
+static func burn_mark(slot: Control) -> void:
+	var s := slot.custom_minimum_size if slot.custom_minimum_size != Vector2.ZERO else slot.size
+	var mark := ColorRect.new()
+	mark.set_meta("no_flair", true)
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.size = s
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform sampler2D noise : filter_linear, repeat_enable;
+uniform float k = 0.0;
+uniform vec2 box = vec2(176.0, 60.0);
+void fragment() {
+	vec2 p = UV * box;
+	vec2 c = vec2(box.x - 14.0, 14.0);
+	float n = texture(noise, p / 60.0).g;
+	float r = length(p - c) / (box.y * 0.95) + (n - 0.5) * 0.35;
+	float scorch = (1.0 - smoothstep(0.25, 0.9, r)) * k;
+	float singe = (1.0 - smoothstep(0.0, 0.08, abs(r - 0.82 * k))) * k;
+	float edge = 1.0 - smoothstep(0.0, 6.0, min(min(p.x, p.y), min(box.x - p.x, box.y - p.y)));
+	vec3 col = mix(vec3(0.16, 0.08, 0.03), vec3(0.85, 0.42, 0.12), singe * 0.8);
+	COLOR = vec4(col, clamp(scorch * 0.55 + singe * 0.6 + edge * 0.35 * k, 0.0, 0.85));
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("box", s)
+	mark.material = m
+	slot.add_child(mark)
+	var flame := CPUParticles2D.new()
+	flame.set_meta("no_flair", true)
+	flame.position = Vector2(s.x - 14, 12)
+	flame.amount = 14
+	flame.lifetime = 0.6
+	flame.texture = Vfx.DOT
+	flame.direction = Vector2(0, -1)
+	flame.spread = 12.0
+	flame.gravity = Vector2(0, -60)
+	flame.initial_velocity_min = 10.0
+	flame.initial_velocity_max = 24.0
+	flame.scale_amount_min = 0.1
+	flame.scale_amount_max = 0.28
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1.0, 0.85, 0.45, 0.95))
+	ramp.set_color(1, Color(0.8, 0.25, 0.08, 0.0))
+	flame.color_ramp = ramp
+	var fm := CanvasItemMaterial.new()
+	fm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	flame.material = fm
+	slot.add_child(flame)
+	var tw := mark.create_tween()
+	tw.tween_method(func(v: float): m.set_shader_parameter("k", v), 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.6)
+	tw.tween_callback(func(): if is_instance_valid(flame): flame.emitting = false)
+
+# ------------------------------------------------------------------ the main action buttons
+## Turns a button into a slab of sealing wax: lit relief, drips, warms on hover, cracks when pressed, dull when disabled.
+static func wax(b: Button) -> void:
+	var plate := ColorRect.new()
+	plate.set_meta("no_flair", true)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.show_behind_parent = true
+	plate.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var m := ShaderMaterial.new()
+	m.shader = WAX
+	m.set_shader_parameter("noise", NOISE)
+	m.set_shader_parameter("light_dir", UiCard._light_dir())
+	plate.material = m
+	b.add_child(plate)
+	var sync := func():
+		if not is_instance_valid(b):
+			return
+		plate.size = b.size + Vector2(0, 10)
+		m.set_shader_parameter("box", plate.size)
+		m.set_shader_parameter("dull", 1.0 if b.disabled else 0.0)
+	b.resized.connect(sync)
+	b.draw.connect(sync)
+	sync.call()
+	b.mouse_entered.connect(func(): m.set_shader_parameter("hover", 1.0))
+	b.mouse_exited.connect(func(): m.set_shader_parameter("hover", 0.0))
+	b.pressed.connect(func():
+		var tw := plate.create_tween()
+		tw.tween_method(func(v: float): m.set_shader_parameter("crack", v), 0.0, 1.0, 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.35)
+		tw.tween_method(func(v: float): m.set_shader_parameter("crack", v), 1.0, 0.0, 0.4))
+
+# ------------------------------------------------------------------ combat numbers
+## A number stamped onto the scene: it lands big over a fresh ink blot and settles, then lifts and fades.
+static func stamp(layer: Node, at: Vector2, text: String, col: Color, size: int, rise := 40.0, blot := true) -> Label:
+	var l := UiStyle.label(text, size, UiStyle.font_sc, col)
+	l.set_meta("no_flair", true)
+	l.add_theme_color_override("font_outline_color", UiStyle.HI)
+	l.add_theme_constant_override("outline_size", 6)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(320, size + 14)
+	l.position = at - Vector2(160, (size + 14) / 2.0)
+	l.pivot_offset = l.size / 2.0
+	if blot:
+		var b := Sprite2D.new()
+		b.set_meta("no_flair", true)
+		b.texture = load("res://assets/art/ui/card/blot_%d.png" % (randi() % 4))
+		b.modulate = Color(UiStyle.INK, 0.55)
+		b.position = at
+		b.rotation = randf() * TAU
+		b.scale = Vector2.ONE * 0.05
+		layer.add_child(b)
+		var bt := b.create_tween()
+		bt.tween_property(b, "scale", Vector2.ONE * (0.3 + size / 120.0), 0.14).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		bt.tween_interval(0.35)
+		bt.tween_property(b, "modulate:a", 0.0, 0.45)
+		bt.tween_callback(b.queue_free)
+	layer.add_child(l)
+	l.scale = Vector2(1.8, 1.8)
+	l.modulate.a = 0.0
+	var tw := l.create_tween()
+	tw.tween_property(l, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(l, "modulate:a", 1.0, 0.06)
+	tw.tween_interval(0.25)
+	tw.tween_property(l, "position:y", l.position.y - rise, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(l.queue_free)
+	return l
+
+## A short line on a strip of parchment ribbon that unfurls, rises and fades (statuses, elements, intents).
+static func ribbon_note(layer: Node, at: Vector2, text: String, col: Color, size: int, rise := 50.0) -> Control:
+	var pc := PanelContainer.new()
+	pc.set_meta("no_flair", true)
+	pc.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(10, 1)))
+	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := UiStyle.label(text, size, UiStyle.font_sc, col)
+	l.set_meta("no_flair", true)
+	pc.add_child(l)
+	layer.add_child(pc)
+	pc.material = paper_material()
+	var sz := pc.get_combined_minimum_size()
+	pc.size = sz
+	pc.position = at - sz / 2.0
+	pc.pivot_offset = sz / 2.0
+	pc.scale = Vector2(0.1, 1.0)
+	var tw := pc.create_tween()
+	tw.tween_property(pc, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.3)
+	tw.tween_property(pc, "position:y", pc.position.y - rise, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(pc, "modulate:a", 0.0, 0.55)
+	tw.tween_callback(pc.queue_free)
+	return pc

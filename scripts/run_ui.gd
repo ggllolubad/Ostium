@@ -6,6 +6,8 @@ extends Control
 var main: Node
 var screen: Control
 var msg := ""
+var _quill := 1.0          # how much of the road just walked is inked (0..1), and the rings after it
+var _quill_at := ""        # the room the quill last drew a road into
 
 const TYPE_INFO := {
 	"start": ["Threshold", "O", "6f5036"], "combat": ["Fight", "F", "9c3d2b"], "elite": ["Elite", "E", "5e1a14"], "event": ["Event", "?", "3f6fa0"],
@@ -41,6 +43,8 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	screen = Control.new()
 	screen.size = size
 	add_child(screen)
+	if not bare:
+		UiFlair.wipe(get_tree(), "screen:%s|%s|%s" % [title, sub, bgp])
 	var hub := bgp.find("/hub/") != -1 and title == "Ostium"
 	var bg := TextureRect.new()
 	bg.texture = load(bgp)
@@ -130,7 +134,18 @@ func _portrait(key: String, pos: Vector2, sz: Vector2, parent: Node = null) -> T
 	tr.size = sz
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	(parent if parent != null else screen).add_child(tr)
+	UiFlair.cameo(tr, 1.0, false, false, true, 4.0)
 	return tr
+
+## The hero's state worn on an oval portrait's painted frame: cracks as HP falls, black for the dead.
+func _wear(por: Control, h: Dictionary) -> void:
+	var frac := 1.0
+	if h.has("hp"):
+		frac = float(h.hp) / max(1, Run.max_hp(h))
+	if h.get("dead", false):
+		frac = 0.0
+	if frac < 0.8 or h.get("dead", false):
+		UiFlair.cameo(por, frac, h.get("dead", false), true, false)
 
 func _toast(t: String) -> void:
 	if t == "":
@@ -392,6 +407,7 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
 	_screen("", "", bgp, true)
+	UiFlair.wipe(get_tree(), "writ:%s|%s" % [title, sub])
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.42)
 	shade.size = size
@@ -427,6 +443,7 @@ func _oval(h: Dictionary, pos: Vector2, w: float, with_name := true) -> void:
 	var por := _tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, pos, Vector2(w, w * 1.2))
 	if h.get("dead", false):
 		por.modulate = Color(0.45, 0.4, 0.38, 1.0)
+	_wear(por, h)
 	if with_name:
 		var nm := _lbl(h.name, pos + Vector2(-40, w * 1.2 + 2), Vector2(w + 80, 26), 17, UiStyle.font_sc, UiStyle.INK)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -438,17 +455,10 @@ func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 	UiStyle.red_button(b)
 	return b
 
-## A textured bar (HP, stress) with its value written over it.
+## A bar (HP, stress) as liquid in an engraved channel that seeps in when the screen opens, value written over it.
 func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> void:
 	const BH := 26.0
-	_tex("res://assets/art/ui/tex/bar_track.png", pos, Vector2(w, BH))
-	if frac > 0.0:
-		var f := _tex("res://assets/art/ui/tex/%s.png" % fill, pos, Vector2(w * clamp(frac, 0.0, 1.0), BH))
-		f.stretch_mode = TextureRect.STRETCH_SCALE
-	_rule(Vector2(pos.x, pos.y), w, 1.5)
-	_rule(Vector2(pos.x, pos.y + BH - 1.5), w, 1.5)
-	_rule(Vector2(pos.x, pos.y), BH, 1.5, true)
-	_rule(Vector2(pos.x + w - 1.5, pos.y), BH, 1.5, true)
+	screen.add_child(InkBar.make("stress" if fill == "bar_violet" else "hp", pos, Vector2(w, BH), frac))
 	var l := _lbl(text, pos + Vector2(0, 1), Vector2(w, BH), 17, UiStyle.font_sc, UiStyle.HI)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -609,17 +619,18 @@ func _dashes(cv: Control, pts: PackedVector2Array, col: Color, w: float, on: flo
 				drawing = not drawing
 
 ## The rubric ring a scribe draws round the rooms the company may enter next: a loop that overshoots its start.
-func _ring(cv: Control, c: Vector2, r: float, col: Color, seed_s: String) -> void:
+func _ring(cv: Control, c: Vector2, r: float, col: Color, seed_s: String, frac := 1.0) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_s)
 	var a0 := rng.randf() * TAU
 	var ph := rng.randf() * TAU
 	var pts := PackedVector2Array()
-	for i in 49:
+	for i in int(49 * clamp(frac, 0.0, 1.0)):
 		var a := a0 + float(i) / 48.0 * TAU * 1.12
 		var rr := r + sin(a * 3.0 + ph) * 2.2 + float(i) / 48.0 * 3.0
 		pts.append(c + Vector2(cos(a), sin(a) * 0.92) * rr)
-	cv.draw_polyline(pts, col, 3.0, true)
+	if pts.size() > 1:
+		cv.draw_polyline(pts, col, 3.0, true)
 
 ## Paints a figure in the chart's two inks, so a ruler drawn in colour sits on the sheet as an engraving would.
 func _sepia() -> ShaderMaterial:
@@ -698,7 +709,14 @@ func show_map() -> void:
 				var m: Dictionary = nodes[l]
 				var pts := _road(pos.call(n), pos.call(m), String(id) + String(l))
 				if n.visited and m.visited:
-					roads.draw_polyline(pts, MAP_INK, 3.4, true)
+					if l == Run.r.at and _quill < 1.0:
+						# the road just walked is inked in as the screen opens, a wet blot at the nib
+						var k := int(max(2.0, pts.size() * _quill))
+						var part := pts.slice(0, k)
+						roads.draw_polyline(part, MAP_INK, 3.4, true)
+						roads.draw_circle(part[part.size() - 1], 3.2, MAP_INK)
+					else:
+						roads.draw_polyline(pts, MAP_INK, 3.4, true)
 				elif id == Run.r.at:
 					_dashes(roads, pts, MAP_RUB, 3.0, 11.0, 7.0)
 				elif seen and (m.revealed or m.visited):
@@ -706,8 +724,14 @@ func show_map() -> void:
 				else:
 					_dashes(roads, pts, Color(MAP_INK, 0.28), 1.6, 3.0, 9.0)
 		for id in nexts:
-			_ring(roads, pos.call(nodes[id]), 38.0, MAP_RUB, String(id))
+			_ring(roads, pos.call(nodes[id]), 38.0, MAP_RUB, String(id), clamp((_quill - 0.55) / 0.45, 0.0, 1.0))
 	)
+	if _quill_at != String(Run.r.at):
+		_quill_at = String(Run.r.at)
+		_quill = 0.0
+		var qt := roads.create_tween()
+		qt.tween_interval(0.25)
+		qt.tween_method(func(v: float): _quill = v; if is_instance_valid(roads): roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var ruler: String = String(Run.r.get("commission", ""))
 	for id in nodes:
 		var n: Dictionary = nodes[id]
@@ -876,6 +900,7 @@ func after_fight(s: Dictionary) -> void:
 		var por := _tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(cx - 100, 284), Vector2(200, 240))
 		if dead:
 			por.modulate = Color(0.45, 0.4, 0.38, 1.0)
+		_wear(por, h)
 		var nm := _lbl(h.name, Vector2(x, 534), Vector2(cw, 34), 26, UiStyle.font_sc, UiStyle.INK)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(x, 570), Vector2(cw, 24), 18, UiStyle.font_it, UiStyle.BROWN)
@@ -901,8 +926,10 @@ func show_event(n: Dictionary) -> void:
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
 	_illumination(Vector2(200, 196), Vector2(1200, 300))
-	var t := _lbl(e.text, Vector2(660, 216), Vector2(710, 260), 23, UiStyle.font_it)
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# the event opens with an illuminated initial, and is written onto the page
+	var t := _rich("[i]" + UiFlair.initial(e.text, 54) + "[/i]", Vector2(660, 216), Vector2(710, 260), 23)
+	(func(): if is_instance_valid(t): t.position.y = 216 + max(0.0, (260.0 - t.get_content_height()) / 2.0)).call_deferred()
+	UiFlair.write_in(t, 1.1, 0.25)
 	var y := 540
 	for o in e.options:
 		var ok := Run.option_ok(o)
@@ -1219,7 +1246,7 @@ func show_forge() -> void:
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
 func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable) -> void:
 	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s, or none." if legendary else "One card into %s's deck, or none.") % h.name)
-	_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(115, 300), Vector2(200, 240))
+	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(115, 300), Vector2(200, 240)), h)
 	var nm := _lbl(h.name, Vector2(80, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(80, 590), Vector2(270, 24), 18, UiStyle.font_it, UiStyle.BROWN)
@@ -1468,10 +1495,10 @@ func show_end() -> void:
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
 	for wk in Run.r.get("opened", []):
 		lines.append("[color=#a9822f]A door unseals: %s.[/color]" % Data.WORLDS[wk].name)
-		lines.append("[i]%s[/i]" % Data.WORLDS[wk].lead)
+		lines.append("[i]%s[/i]" % UiFlair.initial(Data.WORLDS[wk].lead, 38))
 	if Run.r.get("road_done", false):
 		lines.append("[color=#a9822f]The road is walked. Every door now stands open, and you may cast lots.[/color]")
-		lines.append("[i]%s[/i]" % Data.STORY.finale)
+		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
 	lines += Run.r.get("home_lines", [])

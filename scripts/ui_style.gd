@@ -88,11 +88,8 @@ static func make_theme() -> Theme:
 	t.set_color("font_disabled_color", "Button", DISABLED_INK)
 	t.set_font("font", "Button", font_sc)
 	t.set_font_size("font_size", "Button", 17)
-	var tip := box(PARCH_L, INK, 2)
-	tip.content_margin_left = 10
-	tip.content_margin_right = 10
-	tip.content_margin_top = 6
-	tip.content_margin_bottom = 6
+	# tooltips on the same textured parchment as the buttons (never a flat fill); UiFlair writes their text out
+	var tip := tex_box("btn_parch", 14, Vector2(12, 8))
 	t.set_stylebox("panel", "TooltipPanel", tip)
 	t.set_color("font_color", "TooltipLabel", INK)
 	t.set_font("font", "TooltipLabel", font_rm)
@@ -155,12 +152,21 @@ static func tex_box(name: String, margin := 14, pad := Vector2(12, 6)) -> StyleB
 	return sb
 
 ## The red lacquered style for a main action (Descend, Play the Ordo).
+## (2026-11-28) a slab of sealing wax that warms on hover and cracks when pressed (UiFlair.wax).
 static func red_button(b: Button) -> void:
-	b.add_theme_stylebox_override("normal", tex_box("btn_red", 16))
-	b.add_theme_stylebox_override("hover", tex_box("btn_red_hover", 16))
-	b.add_theme_stylebox_override("pressed", tex_box("btn_red_down", 16))
-	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+	var e := StyleBoxEmpty.new()
+	e.content_margin_left = 16
+	e.content_margin_right = 16
+	e.content_margin_top = 6
+	e.content_margin_bottom = 10
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, e)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, HI)
+	b.add_theme_color_override("font_disabled_color", Color(HI, 0.55))
+	b.add_theme_color_override("font_outline_color", Color(0.2, 0.03, 0.02))
+	b.add_theme_constant_override("outline_size", 3)
+	UiFlair.wax(b)
 
 static func label(text: String, size := 17, font: FontFile = null, color := INK) -> Label:
 	load_fonts()

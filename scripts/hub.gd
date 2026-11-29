@@ -93,6 +93,7 @@ func show_garth() -> void:
 		if Lighting.tex_at(op) != null:
 			ol = _outline(op)
 		spots.append({"id": k, "poly": _poly(h.poly), "label": h.label if not str(k).begins_with("company") else "The company", "outline": ol})
+	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
 
 func _garth_hero(p: Dictionary, company: Array) -> void:
@@ -158,6 +159,7 @@ func show_room(room: String) -> void:
 			var g: Dictionary = guests[int(str(k).trim_prefix("hero_"))]
 			lab = "%s, %s" % [g.name, Data.HEROES[g.key].name]
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": lab, "outline": _outline(dir + "hover/%s_outline.png" % k)})
+	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
 
 func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
@@ -411,11 +413,8 @@ func _go(then: Callable) -> void:
 	if not input_on:
 		return
 	input_on = false
-	var tw := create_tween()
-	tw.tween_property(fade, "color:a", 1.0, 0.28)
-	tw.tween_callback(then)
-	tw.tween_property(fade, "color:a", 0.0, 0.32)
-	tw.tween_callback(func(): input_on = true)
+	# ink floods the view, the room changes beneath it, and the ink drains off the new room
+	UiFlair.ink_through(get_tree(), then, "hub:%d" % Time.get_ticks_msec(), 0.3, 0.5, func(): input_on = true)
 
 func enter() -> void:
 	visible = true

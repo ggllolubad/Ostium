@@ -64,8 +64,11 @@ var summary_r: RichTextLabel
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
 var hovered_card: UiCard = null
+var near_death: ColorRect = null   # the red-ink vignette that breathes while a hero is close to death
+var _last_np := 0                  # Ordo length at the last rebuild, so a newly queued chip gets its ribbon
 
 func _ready() -> void:
+	UiFlair.install(get_tree())
 	UiStyle.load_settings()
 	SettingsPanel.apply_display()
 	theme = UiStyle.make_theme()
@@ -155,6 +158,7 @@ func _build_static() -> void:
 	motes.scale_amount_max = 3.0
 	motes.color = Color(0.85, 0.92, 0.88, 0.35)
 	board.add_child(motes)
+	UiFlair.motes(board, Rect2(80, 120, 1440, 420), 28)   # warm dust hanging in the room's light
 	room_fore = _room_layer()
 	var room_front := Control.new()   # the foreground layer draws in front of the units
 	room_front.scale = room_root.scale
@@ -307,6 +311,7 @@ func _build_static() -> void:
 	fx_layer.size = Vector2(1600, 1000)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(fx_layer)
+	near_death = UiFlair.death_vignette(board)
 	# log panel
 	log_panel = PanelContainer.new()
 	log_panel.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 3))
@@ -619,6 +624,8 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	active_hero = s.heroes[0].id
 	resolving = false
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
+	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()])
+	_last_np = 0
 	_set_room(e.get("room", "nave"))
 	log_r.text = ""
 	_layout_units(false)
@@ -740,6 +747,14 @@ func refresh_all() -> void:
 	elif gauntlet:
 		where = "gauntlet %d of %d" % [gauntlet_pos + 1, Data.GAUNTLET.size()]
 	round_l.text = "round %s · %s" % [_roman(s.round), where]
+	if near_death != null:
+		var nd := 0.0
+		for h in s.heroes:
+			if h.get("deaths_door", false):
+				nd = 1.0
+			elif float(h.hp) / max(1, h.max_hp) < 0.3:
+				nd = max(nd, 0.5)
+		(near_death.material as ShaderMaterial).set_shader_parameter("strength", nd)
 	commit_btn.disabled = resolving
 	leave_btn.disabled = resolving
 	undo_btn.disabled = resolving or plan.is_empty()
@@ -812,6 +827,9 @@ func _rebuild_timeline() -> void:
 		var nm: String = c.name + ((" (X=%d)" % a.x) if c.cost < 0 else "")
 		slot.setup(self, i, true, nm, sub, _roman(i + 1), Color(h.get("color", "ecdfc2")), UiStyle.INK, why, pw, "res://assets/art/cards/%s.jpg" % c.art)
 		timeline_plan.add_child(slot)
+		if i == plan.size() - 1 and plan.size() > _last_np and not resolving:
+			UiFlair.ribbon(slot, Color(h.get("color", "9c3d2b")).darkened(0.15))
+	_last_np = plan.size()
 	if plan.is_empty():
 		var e := UiStyle.label("click a card, then its target, to begin the Ordo", 15, UiStyle.font_it, UiStyle.BROWN)
 		e.custom_minimum_size = Vector2(400, 56)
@@ -969,6 +987,7 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	tr.clip_contents = true
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(tr)
+	UiFlair.cameo(tr, float(h.hp) / max(1, h.max_hp), h.get("deaths_door", false))
 	var nl := UiStyle.label("%s · %s" % [_roman(i + 1), h.name], 15, UiStyle.font_sc)
 	nl.position = Vector2(56, 4)
 	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1531,8 +1550,7 @@ func _card_play_fx(a: Dictionary) -> void:
 
 func _mark_slot(n: Node) -> void:
 	if is_instance_valid(n) and n is Panel:
-		var sb := UiStyle.box(UiStyle.HI, UiStyle.GOLD_D, 4)
-		n.add_theme_stylebox_override("panel", sb)
+		UiFlair.burn_mark(n)
 
 func _sync_views() -> void:
 	for id in unit_views.keys():
@@ -1716,6 +1734,15 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 	await get_tree().create_timer(0.22).timeout
 
 func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := false) -> void:
+	# numbers are stamped over an ink blot; words (statuses, elements, what a unit does) ride on a strip of parchment
+	var at := v.position + Vector2(v.size.x / 2, v.feet_y() * 0.35 + dy * 0.6 + 20)
+	var numeric := text.length() > 0 and (text.is_valid_int() or ((text[0] == "-" or text[0] == "+") and text.substr(1).split(" ")[0].is_valid_int()))
+	if numeric or big:
+		UiFlair.stamp(fx_layer, at, text, col, size + (6 if big else 4), 60.0 if big else 40.0, numeric and text[0] == "-")
+		return
+	if text.strip_edges() != "":
+		UiFlair.ribbon_note(fx_layer, at, text, col, max(15, size - 2), 50.0)
+		return
 	var l := UiStyle.label(text, size, UiStyle.font_sc, col)
 	l.add_theme_color_override("font_outline_color", UiStyle.HI)
 	l.add_theme_constant_override("outline_size", 6)
