@@ -13,7 +13,9 @@ uniform float preview = -1.0;     // predicted value, hatched between it and fra
 uniform int crack_style = 3;      // 0 fractures, 1 spider web, 2 rings, 3 crazing (chosen 2026-11-28), 4 splinters
 uniform float crack = 0.0;        // 0 whole .. 1 crazed all over (low HP)
 uniform float broken = 0.0;       // past 0.5 the ampoule is shattered and empty (Death's Door)
-uniform float slosh = 0.0;        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
+uniform float slosh = 0.0;
+uniform int vessel = 0;           // 0 glass ampoule (heroes); foe trials: 1 horn, 2 carved bone, 3 iron flask
+uniform int tier = 0;             // foe rank on the vessel: 0 common, 1 elite (iron bands), 2 ruler (seal, notches)        // 1 right after the value changes, easing back to 0: the liquid sloshes harder
 uniform vec4 col_a : source_color = vec4(0.62, 0.10, 0.08, 1.0);
 uniform vec4 col_b : source_color = vec4(0.32, 0.03, 0.02, 1.0);
 uniform sampler2D noise : filter_linear, repeat_enable;
@@ -210,8 +212,52 @@ void fragment() {
 	float tip = length(p - vec2(tipx, cy)) - tip_r;
 	float shape = smin(smin(body, neck, r * 0.9), tip, tip_r * 0.8) + wob;
 	float wall = max(0.8, h * 0.1);
+	float fill_end = bx1 + r * 0.55;
+	float rloc = r;
+	float cyc = cy;
+	float capm = 0.0;
+	if (vessel == 1) {
+		// horn: thick at the base, tapering and curling up to a point
+		float L = box.x - ow - bx0;
+		float u = clamp((p.x - bx0) / L, 0.0, 1.0);
+		float rr = r * (1.0 - 0.74 * pow(u, 1.15));
+		cyc = cy - u * u * r * 0.5;
+		float d = p.x < bx0 ? length(p - vec2(bx0, cy)) - r : max(abs(p.y - cyc) - rr, p.x - (box.x - ow));
+		body = d;
+		shape = d + wob;
+		rloc = rr;
+		bx1 = box.x - r * 2.5;
+		fill_end = box.x - r * 1.8;
+	} else if (vessel == 2) {
+		// bone: a shaft with a knuckled joint at each end
+		float rs = r * 0.74;
+		float x0 = bx0 + r * 0.55;
+		float x1 = box.x - r - ow * 0.6 - r * 0.55;
+		float shaft = sd_capsule(p, x0, x1, rs, cy);
+		float k = min(min(length(p - vec2(x0 - r * 0.2, cy - r * 0.42)), length(p - vec2(x0 - r * 0.2, cy + r * 0.42))),
+			min(length(p - vec2(x1 + r * 0.2, cy - r * 0.42)), length(p - vec2(x1 + r * 0.2, cy + r * 0.42)))) - r * 0.58;
+		body = shaft;
+		shape = smin(shaft, k, r * 0.35) + wob;
+		rloc = rs;
+		bx0 = x0;
+		bx1 = x1;
+		fill_end = x1 + rs * 0.2;
+	} else if (vessel == 3) {
+		// iron flask: a straight barrel with a squared stopper cap
+		float capL = clamp(h * 1.2, 8.0, 30.0);
+		float b1 = box.x - capL - r * 0.2;
+		float bod = sd_capsule(p, bx0, b1, r * 0.88, cy);
+		vec2 cq = abs(p - vec2(box.x - capL * 0.5 - ow * 0.6, cy)) - vec2(capL * 0.5, r);
+		float cap = length(max(cq, 0.0)) + min(max(cq.x, cq.y), 0.0) - 1.0;
+		capm = step(cap, bod);
+		body = bod;
+		shape = min(bod, cap) + wob;
+		rloc = r * 0.88;
+		bx1 = b1 - r * 0.5;
+		fill_end = b1 + r * 0.4;
+	}
 	float inner = body + wall + wob;                      // the space the liquid can fill
-	float yn = clamp((p.y - cy) / r, -1.0, 1.0);          // -1 top .. 1 bottom
+	float yn = clamp((p.y - cyc) / rloc, -1.0, 1.0);      // -1 top .. 1 bottom
 	float cyl = sqrt(max(0.0, 1.0 - yn * yn));
 	float a_glass = 1.0 - smoothstep(-aa, aa, shape);
 	vec4 col = vec4(0.0);
@@ -230,7 +276,7 @@ void fragment() {
 
 	// the length the liquid fills: the body only; the neck and tip stay empty, as an ampoule's head does
 	float span0 = bx0 - r + wall;
-	float span1 = bx1 + r * 0.55;
+	float span1 = fill_end;
 	float t = TIME;
 	float end = mix(span0, span1, frac);
 	// the front rocks back and forth, harder for a moment after a change
@@ -283,6 +329,94 @@ void fragment() {
 		col.rgb = mix(col.rgb, mix(INK, vec3(0.92, 0.85, 0.72), hatch * 0.5), inloss * 0.7);
 	}
 
+	// foe vessels: horn (translucent, ringed with growth lines, dark at the tip), carved bone or an iron flask (both
+	// opaque with a carved window along the middle). They splinter and flake rather than craze.
+	float flake = 0.0;
+	if (vessel > 0) {
+		float g = texture(noise, vec2(p.x / 160.0, p.y / 40.0)).g;
+		vec3 shell;
+		float sa;
+		float wlim = 0.34;
+		float win = (1.0 - smoothstep(wlim - 0.06, wlim + 0.02, abs(yn + 0.05))) * (1.0 - capm) * (1.0 - step(0.0, body - 0.5));
+		if (vessel == 1) {
+			float rings = smoothstep(0.55, 0.95, 0.5 + 0.5 * sin(p.x * 0.7 + g * 9.0 + yn * 1.5));
+			shell = mix(vec3(0.42, 0.28, 0.13), vec3(0.12, 0.07, 0.03), 1.0 - cyl * 0.85) * (1.0 - 0.35 * rings);
+			shell = mix(shell, vec3(0.07, 0.05, 0.03), smoothstep(bx1 - r * 3.0, box.x, p.x));
+			// horn is translucent: the ichor shows through it, the empty part is solid dark horn
+			sa = mix(0.9, 0.3, filled);
+		} else if (vessel == 2) {
+			shell = mix(vec3(0.86, 0.8, 0.66), vec3(0.42, 0.35, 0.24), pow(1.0 - cyl, 1.3)) * (0.9 + 0.2 * g);
+			shell = mix(shell, vec3(0.35, 0.28, 0.18), step(0.86, texture(noise, p / 6.0 + vec2(0.4, 0.2)).r) * 0.7);
+			sa = 1.0 - win;
+		} else {
+			float ny = yn;
+			vec3 n = normalize(vec3(0.0, -ny, sqrt(max(0.05, 1.0 - ny * ny))));
+			float df = max(dot(n, normalize(vec3(-0.55, -0.62, 0.56))), 0.0);
+			shell = vec3(0.27, 0.28, 0.3) * (0.45 + 0.9 * df) * (0.85 + 0.3 * texture(noise, p / 20.0).r);
+			shell += vec3(1.0, 0.93, 0.82) * pow(df, 14.0) * 0.4;
+			sa = 1.0 - win;
+		}
+		// splintering: flakes knocked out of the rim and grain-wise splits, more as the foe weakens
+		float sp = crack;
+
+		float split = 0.0;
+		for (int i = 0; i < 2; i++) {
+			float fi = float(i);
+			float ys = (texture(noise, vec2(p.x / 260.0, 0.9 + fi * 0.3)).g - 0.5) * 1.4 + (fi - 0.5) * 0.5;
+			float run = step(texture(noise, vec2(p.x / 90.0, 0.15 + fi * 0.4)).g, sp * 0.95);
+			split = max(split, (1.0 - smoothstep(0.0, max(0.25, h * 0.03) / rloc, abs(yn - ys))) * run);
+		}
+		split *= step(0.01, sp);
+		if (vessel != 1) {
+			// behind the carved window the empty vessel is a shadowed hollow, not bare paper
+			float hollow = win * (1.0 - filled) * a_glass;
+			col.rgb = mix(col.rgb, vec3(0.17, 0.11, 0.07) * (0.7 + 0.5 * cyl), hollow * 0.9);
+			col.a = max(col.a, hollow);
+		}
+		col.rgb = mix(col.rgb, shell, sa * a_glass);
+		col.a = max(col.a, sa * a_glass);
+		if (vessel == 3) {
+			// the stopper cap: darker iron with a ring
+			col.rgb = mix(col.rgb, shell * 0.7, capm * a_glass);
+		}
+		if (vessel != 1) {
+			// the window's carved edge
+			float wl = (1.0 - smoothstep(0.0, max(0.5, h * 0.05) / rloc, abs(abs(yn + 0.05) - wlim))) * a_glass * (1.0 - capm) * (1.0 - step(0.0, body - 0.5));
+			col.rgb = mix(col.rgb, INK, wl * 0.85);
+		}
+		col.rgb = mix(col.rgb, INK, split * a_glass * 0.8);
+		// rank: iron bands for elites; a wax seal, notches and an inscribed band for rulers
+		if (tier >= 1) {
+			for (int i = 0; i < 3; i++) {
+				float xb = mix(bx0 + r, bx1, 0.2 + 0.3 * float(i));
+				float bd = abs(p.x - xb);
+				float band = (1.0 - smoothstep(max(1.2, h * 0.14), max(1.2, h * 0.14) + aa, bd)) * a_glass;
+				vec3 iron = vec3(0.24, 0.25, 0.27) * (0.5 + 0.8 * cyl) + vec3(0.9, 0.85, 0.75) * pow(cyl, 8.0) * 0.25 * step(yn, 0.0);
+				col.rgb = mix(col.rgb, iron, band);
+				col.a = max(col.a, band);
+				float edge = (1.0 - smoothstep(0.0, aa, abs(bd - max(1.2, h * 0.14)))) * a_glass;
+				col.rgb = mix(col.rgb, INK, edge * 0.8);
+				float rv = 1.0 - smoothstep(0.0, aa, length(vec2(p.x - xb, p.y - cy)) - max(0.6, h * 0.07));
+				col.rgb = mix(col.rgb, vec3(0.75, 0.72, 0.68), rv * 0.8);
+			}
+		}
+		if (tier >= 2) {
+			for (int i = 1; i <= 2; i++) {
+				float xn = mix(span0, span1, float(i) / 3.0);
+				float nt = (1.0 - smoothstep(0.0, max(0.5, h * 0.04), abs(p.x - xn))) * a_glass;
+				col.rgb = mix(col.rgb, vec3(0.62, 0.12, 0.08), nt * 0.9);
+			}
+			vec2 sc = vec2(bx0 + r * 0.6, cy);
+			float sd2 = length((p - sc) * vec2(0.9, 1.0)) - r * 0.95 + (texture(noise, vec2(atan(p.y - sc.y, p.x - sc.x) * 0.1, 0.4)).g - 0.5) * r * 0.25;
+			float seal = 1.0 - smoothstep(-aa, aa, sd2);
+			vec3 wax = mix(vec3(0.66, 0.15, 0.1), vec3(0.34, 0.06, 0.04), smoothstep(-r, r, p.y - sc.y + (p.x - sc.x) * 0.3));
+			float sig = 1.0 - smoothstep(0.0, aa, min(abs(p.x - sc.x), abs(p.y - sc.y)) - max(0.3, h * 0.03));
+			wax = mix(wax, vec3(0.25, 0.04, 0.02), sig * step(length(p - sc), r * 0.55) * 0.8);
+			col.rgb = mix(col.rgb, wax, seal);
+			col.a = max(col.a, seal);
+		}
+	}
+
 	// Living Ink shading: crosshatch in the underside of the vessel, over glass and liquid alike
 	float shade = smoothstep(0.05, 0.85, yn) * a_glass;
 	float h1 = 1.0 - smoothstep(0.0, 0.55, abs(fract((p.x - p.y * 1.2) / 2.8) - 0.5) * 2.8 - 0.35);
@@ -294,6 +428,9 @@ void fragment() {
 	// specks and scratches on old glass
 	float speck = step(0.93, texture(noise, p / 9.0 + vec2(0.71, 0.13)).r) * a_glass;
 	float scr = (1.0 - smoothstep(0.0, 0.02, abs(texture(noise, vec2((p.x + p.y * 3.0) / 220.0, 0.61)).g - 0.5))) * a_glass * 0.6;
+	if (vessel > 0) {
+		scr = 0.0;
+	}
 	col.rgb = mix(col.rgb, INK, speck * 0.6);
 	col.rgb = mix(col.rgb, vec3(0.95, 0.92, 0.85), scr * (1.0 - filled * 0.6) * 0.5);
 	col.a = max(col.a, max(speck * 0.6, scr * 0.35));
@@ -302,15 +439,16 @@ void fragment() {
 	float hi = (1.0 - smoothstep(max(0.3, h * 0.03) / r, max(0.8, h * 0.08) / r, abs(yn + 0.5)));
 	hi *= smoothstep(bx0 - r * 0.2, bx0 + r * 1.2, p.x) * (1.0 - smoothstep(bx1 - r * 0.5, bx1 + r * 0.4, p.x));
 	hi *= smoothstep(0.2, 0.3, texture(noise, vec2(p.x / 90.0, 0.2)).g) * a_glass;   // broken where the glass is chipped
-	float glint = (1.0 - smoothstep(0.0, max(0.5, tip_r * 0.35), length(p - vec2(tipx - tip_r * 0.3, cy - tip_r * 0.35)))) * a_glass;
+	hi *= vessel == 0 ? 1.0 : (vessel == 1 ? 0.55 : 0.0);
+	float glint = (1.0 - smoothstep(0.0, max(0.5, tip_r * 0.35), length(p - vec2(tipx - tip_r * 0.3, cy - tip_r * 0.35)))) * a_glass * (vessel == 0 ? 1.0 : 0.0);
 	col.rgb = mix(col.rgb, vec3(1.0, 0.97, 0.9), max(hi * 0.85, glint * 0.8));
 	col.a = max(col.a, max(hi * 0.8, glint * 0.75));
 
 	// cracks, in the chosen style (crack_style 0..4: fractures, spider web, rings, crazing, splinters), more and
 	// longer the lower the HP; all of them once it has shattered
 	float ck = max(crack, is_broken);
-	float chip = 0.0;
-	if (ck > 0.0 && h >= 5.0) {
+	float chip = flake;
+	if (ck > 0.0 && h >= 5.0 && vessel == 0) {
 		float cl = 0.0;
 		float hl = 0.0;
 		if (crack_style == 1) {
