@@ -1280,9 +1280,11 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			var el: String = Data.ELEMENTS[pick] if pick >= 0 and pick < Data.ELEMENTS.size() else Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6]
 			_apply_element(s, actor, t, el, n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
 		"apply_missing":
+			var left: int = int(fx.get("up_to", 99))   # how many of the missing courses to fill, in ring order
 			for el in Data.ELEMENTS:
-				if t.elements[el] == 0 and not t.dead:
+				if left > 0 and t.elements[el] == 0 and not t.dead:
 					_apply_element(s, actor, t, el, max(1, n), "stable")
+					left -= 1
 		"react":
 			var best := ""
 			for el in Data.ELEMENTS:

@@ -605,17 +605,13 @@ card("el_ring_turn", "Read the Halo", 1, "X", "enemy", [D(4), SELF("focus", 0, p
      note="The Prismatic strikes a painted foe and the hood's sigil halo brightens one band per colour.",
      up={"text": "Deal 6. Gain 1 Focus for each course in the target's Spectrum. Attune to a course you choose.",
          "fx": [D(6), SELF("focus", 0, per="m.spectrum", k=1), ATTUNE(1)]})
-card("el_six_inks", "Six Inks", 1, "X", "enemy", [AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1),
-                                                  ATTUNE(1), SELF("focus", 2, if_="first")],
-     "Four times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, "
-     "gain 2 Focus.", cat=ATT, attr="stable",
-     sub=PR, arch=PR,
+card("el_six_inks", "Six Inks", 1, "X", "enemy", [MISSING(1, up_to=4), SELF("focus", 2, if_="first")],
+     "Apply 1 of each course the target lacks, up to 4. If this is first in the Ordo, gain 2 Focus.", cat=ATT,
+     attr="stable", sub=PR, arch=PR,
      flavour="Finger by finger, round the hand.",
      note="The Prismatic drags all four fingers down a foe, each leaving a different colour.",
-     up={"text": "Five times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in "
-                 "the Ordo, gain 2 Focus.",
-         "fx": [AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1),
-                SELF("focus", 2, if_="first")]})
+     up={"text": "Apply 1 of each course the target lacks, up to 5. If this is first in the Ordo, gain 2 Focus.",
+         "fx": [MISSING(1, up_to=5), SELF("focus", 2, if_="first")]})
 card("el_glass_halo", "Glass Halo", 2, "X", "self", [W(0, per="elements_all", k=1, to="all_allies")],
      "Every hero gains 1 Ward for each different course on the foes.", use=ALL, cat=ATT, sub=PR, arch=PR,
      flavour="She held all six in one body. A halo is a smaller thing to hold.",

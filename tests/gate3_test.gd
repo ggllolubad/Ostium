@@ -366,5 +366,17 @@ func _init() -> void:
 	Combat.resolve_player_action(ct, {"hero": ch.id, "card": "t_attune", "source": "hand", "hand_index": ch.hand.size() - 1, "target": -1, "x": 0, "cost": 0, "course": 4})
 	ok(ch.attuned == 4, "Attune turns to the chosen course (got %d)" % ch.attuned)
 
+	# --- Six Inks: fill up to N of the courses the target lacks, in ring order
+	card("t_gaps", {"target": "enemy", "fx": [{"t": "apply_missing", "n": 1, "up_to": 4}]})
+	var gt := fresh()
+	var ge: Dictionary = gt.enemies[0]
+	ge.elements.fire = 2
+	play(gt, gt.heroes[2], "t_gaps", ge.id)
+	var held := 0
+	for gel in Data.ELEMENTS:
+		if ge.elements[gel] > 0:
+			held += 1
+	ok(held == 5 and ge.elements["void"] == 0, "Six Inks fills 4 missing courses (holds %d)" % held)
+
 	print("FAILS: %d" % fails)
 	quit()

@@ -20910,36 +20910,9 @@
 "target": "enemy",
 "fx": [
 {
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
+"t": "apply_missing",
+"n": 1,
+"up_to": 4
 },
 {
 "t": "status",
@@ -20949,7 +20922,7 @@
 "if": "first"
 }
 ],
-"text": "Four times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, gain 2 Focus.",
+"text": "Apply 1 of each course the target lacks, up to 4. If this is first in the Ordo, gain 2 Focus.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20967,47 +20940,12 @@
 "sub": "prismatic",
 "art": "el_six_inks",
 "up": {
-"text": "Five times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, gain 2 Focus.",
+"text": "Apply 1 of each course the target lacks, up to 5. If this is first in the Ordo, gain 2 Focus.",
 "fx": [
 {
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
-},
-{
-"t": "apply_attuned",
-"n": 1
-},
-{
-"t": "attune",
-"n": 1
+"t": "apply_missing",
+"n": 1,
+"up_to": 5
 },
 {
 "t": "status",
