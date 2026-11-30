@@ -1393,6 +1393,7 @@ func _pick_course(a: Dictionary) -> void:
 	cancel.pressed.connect(_close_course_pick)
 	col.add_child(cancel)
 	add_child(p)
+	course_pick = p   # held so a pick, Cancel, or Esc closes it
 	p.reset_size()
 	p.position = Vector2((1600.0 - p.size.x) / 2.0, 430.0)
 
@@ -1448,6 +1449,7 @@ func on_unit_hover(_id: int, _on: bool) -> void:
 	pass
 
 func cancel_targeting() -> void:
+	_close_course_pick()   # Esc, right-click and playing the Ordo close the course picker too
 	if targeting.is_empty():
 		return
 	targeting = {}
