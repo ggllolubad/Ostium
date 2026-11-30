@@ -37,6 +37,11 @@ static func ensure() -> void:
 			m.party.append(h.id)
 	if m.recruits.is_empty() or m.stock.is_empty():
 		refresh_stocks()
+	var seen := {}
+	for c in m.recruits.duplicate():
+		if seen.has(c.hero.key):
+			m.recruits.erase(c)
+		seen[c.hero.key] = true
 
 static func save() -> void:
 	Run.meta_save()
@@ -530,10 +535,15 @@ static func refresh_stocks() -> void:
 	var m: Dictionary = Run.meta
 	var classes: Array = Data.CLASS_ORDER.filter(func(k): return Run.class_unlocked(k))
 	m.recruits = []
+	var open_cls: Array = classes.duplicate()   # never two of one calling waiting at once (playtest 2026-11-30)
 	for i in int(A.recruits.count):
+		if open_cls.is_empty():
+			break
 		var vet: bool = rnd() < float(A.recruits.veteran_chance)
 		var lvl := 2 if (vet or m.unlocked.has("veterans")) else 1
-		var h := make_hero(pick(classes), pick(A.reasons.keys()), lvl)
+		var cls: String = pick(open_cls)
+		open_cls.erase(cls)
+		var h := make_hero(cls, pick(A.reasons.keys()), lvl)
 		m.recruits.append({"hero": h, "price": int(A.recruits.price[1 if lvl > 1 else 0])})
 	var gear := []
 	var keys: Array = Run.C.gear.keys()

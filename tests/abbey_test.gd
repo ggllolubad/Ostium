@@ -100,6 +100,15 @@ func _initialize() -> void:
 	Combat._kill(cf, cf.enemies[0])
 	Abbey.record_fight(cf)
 	ok(Abbey.codex_depth(cfk) == 2, "codex records a foe slain in a real fight")
+	# recruits: never two of one calling waiting at once
+	for rr in 10:
+		Abbey.refresh_stocks()
+		var ks := {}
+		for c in Run.meta.recruits:
+			ks[c.hero.key] = true
+		if ks.size() != Run.meta.recruits.size():
+			ok(false, "duplicate calling among recruits")
+	ok(true, "recruits are all different callings (10 refreshes)")
 	# card unlocks: a locked card stays out of the reward pool until its task is met
 	var ut: Dictionary = Unlocks.tasks()
 	var uid := ""
