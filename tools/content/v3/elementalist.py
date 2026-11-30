@@ -24,8 +24,9 @@ Vigour and the Ordo (Gate 3 interaction pass, docs/design/GATE3_INTERACTION.md):
   prismatic    reads the company's colours: "for each other hero who acted before this" (Sixth Ink, Fill the Gaps,
                Every Colour at Once); paints first (Turn the Page, Full Ring) and strikes last (Strike the Ring).
 
-Text words: "attuned course" is the course the Elementalist is attuned to; "the next course" is the one after it in
-the ring (fire, frost, lightning, water, toxin, void, then fire again). Conjoin n: one Stable stack of the target's
+Text words: "attuned course" is the course the Elementalist is attuned to; "a course you choose" is picked by the
+player when the card is queued (playtest 2026-11-29: no step-round-the-ring course changes); "another course you
+choose" excludes the attuned course. Conjoin n: one Stable stack of the target's
 largest course becomes n Volatile, setting off its Conjunctions now.
 
 Card ids carry the prefix el_. Cards that apply the attuned course use cat="attuned"."""
@@ -63,12 +64,12 @@ card("el_conjoin", "Strike the Wet Ink", 1, "K", "enemy", [REACT(1), REACT(1, if
      up={"text": "Conjoin 2. Handoff: Conjoin 1 again.", "fx": [REACT(2), REACT(1, if_="handoff")]})
 card("el_sixth_ink", "Sixth Ink", 1, "K", "enemy",
      [AN(1, per="heroes_before", k=1, max=2), MISSING(1, if_="t.spectrum>=5")],
-     "Apply 1 of the next course, or 2 if another hero acted before this. Then, if the target holds 5 courses, "
+     "Apply 1 of a course you choose, or 2 if another hero acted before this. Then, if the target holds 5 courses, "
      "apply 1 of the one it lacks.",
      sub=PR, cat=ATT, arch=PR,
      flavour="Five pots stand open. The sixth is the one the Mother kept.",
      note="The Prismatic dips the last unstained finger and touches it to a foe already wearing five colours.",
-     up={"text": "Apply 2 of the next course, or 3 if another hero acted before this. Then, if the target holds 5 "
+     up={"text": "Apply 2 of a course you choose, or 3 if another hero acted before this. Then, if the target holds 5 "
                  "courses, apply 1 of the one it lacks.",
          "fx": [AN(2, per="heroes_before", k=1, max=3), MISSING(1, if_="t.spectrum>=5")]})
 
@@ -129,10 +130,10 @@ card("el_seal_the_jar", "Seal the Jar", 1, "C", "enemy", [AT(1), SELF("focus", 2
                  "Focus and 4 Block.",
          "fx": [AT(1), SELF("focus", 3), B(4, to="self")]})
 card("el_pour_out", "Pour Out", 1, "C", "enemy", [AN(2, attr=VOL), D(0, per="spent_before", k=1, max=4)],
-     "Apply 2 Volatile of the next course. Deal 1 for each vigour spent before this card this round, up to 4.", cat=ATT, arch=AC + "+" + CA,
+     "Apply 2 Volatile of a course you choose. Deal 1 for each vigour spent before this card this round, up to 4.", cat=ATT, arch=AC + "+" + CA,
      flavour="Everything held, let go at once.",
      note="The Elementalist tips a second ink over the first and the foe disappears in a flare.",
-     up={"text": "Apply 3 Volatile of the next course. Deal 1 for each vigour spent before this card this round, "
+     up={"text": "Apply 3 Volatile of a course you choose. Deal 1 for each vigour spent before this card this round, "
                  "up to 4.", "fx": [AN(3, attr=VOL), D(0, per="spent_before", k=1, max=4)]})
 
 # ------------------------------------------------------------------ common: Chain Reaction
@@ -144,10 +145,10 @@ card("el_spark", "Spark", 1, "C", "enemy", [AT(1, attr=VOL)],
      up={"text": "Retain. Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned "
                  "course.", "kw": ["Retain"]})
 card("el_twin_sigil", "Twin Sigil", 1, "C", "enemy", [AT(2), AN(2, attr=VOL)],
-     "Apply 2 of your attuned course, then 2 Volatile of the next course.", cat=ATT, arch=CA,
+     "Apply 2 of your attuned course, then 2 Volatile of another course you choose.", cat=ATT, arch=CA,
      flavour="Two sigils, one stroke. The chapter still argues which came first.",
      note="Both of the Elementalist's hands sign at once; two colours cross on a foe's breast and burst.",
-     up={"text": "Apply 3 of your attuned course, then 3 Volatile of the next course.",
+     up={"text": "Apply 3 of your attuned course, then 3 Volatile of another course you choose.",
          "fx": [AT(3), AN(3, attr=VOL)]})
 card("el_scatter_ink", "Scatter Ink", 1, "C", "all_enemies", [AT(2)],
      "Apply 2 of your attuned course to every foe.", cat=ATT, attr="stable", arch=CA,
@@ -170,11 +171,11 @@ card("el_second_ink", "Second Ink", 1, "C", "enemy", [AT(2), ATTUNE(1), AT(2)],
      up={"text": "Apply 3 of your attuned course. Attune to a course you choose and apply 3 of it.",
          "fx": [AT(3), ATTUNE(1), AT(3)]})
 card("el_split_nib", "Split Nib", 1, "C", "enemy", [D(3), AT(1), AN(1)],
-     "Deal 3. Apply 1 of your attuned course and 1 of the next course.",
+     "Deal 3. Apply 1 of your attuned course and 1 of another course you choose.",
      cat=ATT, attr="stable", arch=PR + "+" + CA,
      flavour="A split nib draws two lines. Keep them apart, or do not.",
      note="A cut nib scores a foe with two thin lines of different ink that do not quite touch.",
-     up={"text": "Deal 4. Apply 2 of your attuned course and 2 of the next course.", "fx": [D(4), AT(2), AN(2)]})
+     up={"text": "Deal 4. Apply 2 of your attuned course and 2 of another course you choose.", "fx": [D(4), AT(2), AN(2)]})
 card("el_spectrum_bolt", "Spectrum Bolt", 1, "C", "enemy", [D(3), AT(2), ATTUNE(1)],
      "Deal 3. Apply 2 of your attuned course, then Attune to a course you choose.", cat=ATT, attr="stable", arch=PR,
      flavour="Each bolt leaves the ring a sigil further round.",
@@ -312,7 +313,7 @@ card("el_feedback", "Feedback", 1, "U", "enemy", [D(0, per="reactions", k=4, max
      up={"text": "Deal 5 for each Conjunction so far this round, up to 20. Handoff: deal 4 more.",
          "fx": [D(0, per="reactions", k=5, max=20), D(4, bonus=True, if_="handoff")]})
 card("el_second_spark", "Second Spark", 1, "U", "enemy", [AN(1, attr=VOL), D(1)],
-     "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of the next course. Deal 1.",
+     "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of a course you choose. Deal 1.",
      cat=ATT, arch=CA, cost_less={"per": "heroes", "k": 0.5, "max": 1},
      flavour="The first spark lit nothing. The second never misses.",
      note="A second fleck of a different colour follows the first across the nave.",
@@ -425,12 +426,12 @@ card("el_stored_breath", "Stored Breath", 1, "R", "self",
                  "Exhaust.", "fx": [SELF("focus", 4, per="vigour_left", k=2, max=8), DBL(s="focus", to="self")]})
 card("el_chain_of_ink", "Chain of Ink", 2, "R", "all_enemies",
      [AT(2), AN(1, attr=VOL, per="handoff", k=1, max=2)],
-     "Apply 2 of your attuned course to every foe, then 1 Volatile of the next course to every foe, or 2 on a "
+     "Apply 2 of your attuned course to every foe, then 1 Volatile of another course you choose to every foe, or 2 on a "
      "Handoff.", cat=ATT,
      arch=CA + "+" + PR,
      flavour="Write the same two words down the whole line, and read it aloud.",
      note="Down the whole line of foes, two colours cross and flare one after another like lit wicks.",
-     up={"text": "Apply 3 of your attuned course to every foe, then 1 Volatile of the next course to every foe, or "
+     up={"text": "Apply 3 of your attuned course to every foe, then 1 Volatile of another course you choose to every foe, or "
                  "2 on a Handoff.", "fx": [AT(3), AN(1, attr=VOL, per="handoff", k=1, max=2)]})
 card("el_spark_shower", "Spark Shower", 1, "R", "enemy", [AT(1, attr=VOL)],
      "Retain. Echo. Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned course.",
@@ -513,10 +514,10 @@ card("el_pressure", "Pressure", 1, "X", "enemy",
                  "Exhaust.", "fx": [DBL(s="largest"), B(5, to="self", per="vigour_left", k=2, max=9)]})
 card("el_heavy_pour", "Heavy Pour", 2, "X", "enemy",
      [AN(4, attr=VOL), D(4, per="carried", k=2, max=8)],
-     "Apply 4 Volatile of the next course. Deal 4, plus 2 for each vigour carried into this round, up to 8.", use=BACK, cat=ATT, sub=AC, arch=AC,
+     "Apply 4 Volatile of a course you choose. Deal 4, plus 2 for each vigour carried into this round, up to 8.", use=BACK, cat=ATT, sub=AC, arch=AC,
      flavour="The great working is one gesture. Everything before it was the ink.",
      note="Bent double, the Accumulator upends the brass vessel and a torrent of colour drowns one foe.",
-     up={"text": "Apply 4 Volatile of the next course. Deal 4, plus 2 for each vigour carried into this round, up to "
+     up={"text": "Apply 4 Volatile of a course you choose. Deal 4, plus 2 for each vigour carried into this round, up to "
                  "8.", "cost": 1})
 card("el_under_the_weight", "Under the Weight", 1, "X", "self",
      [SELF("focus", 2), B(4, per="focus", k=1, max=12), B(3, if_="incoming_me")],
@@ -575,12 +576,12 @@ card("el_nervous_hands", "Nervous Hands", 0, "X", "self", [DRAW(1, if_="reaction
 card("el_double_flick", "Double Flick", 1, "X", "enemy",
      [SELF("thrift", 1, if_="reactions>=1"), AT(1, attr=VOL), AN(1, attr=VOL)],
      "If there has already been a Conjunction this round, gain 1 Thrift. Apply 1 Volatile of your attuned course, "
-     "then 1 Volatile of the next course.", cat=ATT, sub=CA,
+     "then 1 Volatile of another course you choose.", cat=ATT, sub=CA,
      arch=CA,
      flavour="Left hand, right hand. Two sparks before the foe can blink.",
      note="Both the Catalyst's hands flick at once and two coloured sparks cross in the air.",
      up={"text": "If there has already been a Conjunction this round, gain 1 Thrift. Apply 2 Volatile of your attuned "
-                 "course, then 1 Volatile of the next course.",
+                 "course, then 1 Volatile of another course you choose.",
          "fx": [SELF("thrift", 1, if_="reactions>=1"), AT(2, attr=VOL), AN(1, attr=VOL)]})
 card("el_steady_nerves", "Steady Nerves", 1, "X", "self", [STRESS(-4, per="reactions", k=-4), B(3)],
      "Shed 4 stress, plus 4 for each Conjunction so far this round. Gain 3 Block.", use=ALL, cat=ATT, sub=CA,
@@ -641,12 +642,12 @@ card("el_clouded_sight", "Clouded Sight", 1, "X", "self",
 # ------------------------------------------------------------------ legendary
 card("el_brass_reservoir", "The Brass Reservoir", 2, "L", "enemy",
      [SELF("focus", 0, per="carried", k=2), CAP(99), AN(3, attr=VOL), CAP(-99)],
-     "Gain 2 Focus for each vigour carried into this round. Apply 3 Volatile of the next course. Its Conjunctions "
+     "Gain 2 Focus for each vigour carried into this round. Apply 3 Volatile of a course you choose. Its Conjunctions "
      "have no cap. Exhaust.", cat=ATT, kw=["Exhaust"],
      sub=AC, arch=AC,
      flavour="Years of held breath in one brass vessel, opened once.",
      note="The Accumulator unseals the brass vessel and a column of colour swallows the ruler.",
-     up={"text": "Gain 3 Focus, plus 2 for each vigour carried into this round. Apply 3 Volatile of the next course. "
+     up={"text": "Gain 3 Focus, plus 2 for each vigour carried into this round. Apply 3 Volatile of a course you choose. "
                  "Its Conjunctions have no cap. Exhaust.",
          "fx": [SELF("focus", 3, per="carried", k=2), CAP(99), AN(3, attr=VOL), CAP(-99)]})
 card("el_perpetual_working", "The Perpetual Working", 1, "L", "self", [SELF("focus", 2)],
@@ -731,5 +732,4 @@ NEEDS = [
     "damage half only.",
     "el_brass_reservoir: 'no cap' is written as CAP(99) before the strike and CAP(-99) after; a one-card cap effect "
     "would be cleaner.",
-    "Hover text for 'the next course' (the one after the attuned course in the ring).",
 ]

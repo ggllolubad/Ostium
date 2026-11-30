@@ -1276,7 +1276,9 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 		"apply_attuned":
 			_apply_element(s, actor, t, Data.ELEMENTS[actor.get("attuned", 0)], n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
 		"apply_next":
-			_apply_element(s, actor, t, Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6], n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
+			var pick: int = int(ctx.get("course", -1))   # the course the player chose when queuing the card
+			var el: String = Data.ELEMENTS[pick] if pick >= 0 and pick < Data.ELEMENTS.size() else Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6]
+			_apply_element(s, actor, t, el, n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
 		"apply_missing":
 			for el in Data.ELEMENTS:
 				if t.elements[el] == 0 and not t.dead:

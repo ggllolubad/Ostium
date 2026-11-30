@@ -1336,7 +1336,7 @@ func _needs_course(a: Dictionary) -> bool:
 		return false
 	var c: Dictionary = Data.CARDS[a.card]
 	for fx in c.get("fx", []) + c.get("up", {}).get("fx", []):
-		if fx.get("t", "") == "attune":   # every course change is the player's choice, never a step round the ring
+		if fx.get("t", "") in ["attune", "apply_next"]:   # every course change or second course is the player's choice
 			return true
 	return false
 
@@ -1350,12 +1350,16 @@ func _pick_course(a: Dictionary) -> void:
 	var st: Dictionary = Combat.simulate(s, plan, false).state
 	var h := Combat.find(st, a.hero)
 	var now: int = int(h.get("attuned", 0))
+	var kinds: Array = Data.CARDS[a.card].get("fx", []).map(func(f): return String(f.get("t", "")))
+	var turning: bool = kinds.has("attune")
+	# a card that also applies the attuned course asks for a different second course; one that only applies may take any
+	var bar_now: bool = turning or kinds.has("apply_attuned")
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(14, 10)))
 	p.z_index = 60
 	var col := VBoxContainer.new()
 	p.add_child(col)
-	var title := UiStyle.label("%s: turn to which course?" % Data.CARDS[a.card].name, 18, UiStyle.font_sc)
+	var title := UiStyle.label("%s: %s" % [Data.CARDS[a.card].name, "turn to which course?" if turning else "apply which course?"], 18, UiStyle.font_sc)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	var row := HBoxContainer.new()
@@ -1364,10 +1368,10 @@ func _pick_course(a: Dictionary) -> void:
 	for i in Data.ELEMENTS.size():
 		var el: String = Data.ELEMENTS[i]
 		var b := Button.new()
-		b.text = el.capitalize() + ("  (now)" if i == now else "")
+		b.text = el.capitalize() + ("  (attuned)" if i == now else "")
 		b.custom_minimum_size = Vector2(96, 44)
 		b.focus_mode = Control.FOCUS_NONE
-		b.disabled = i == now
+		b.disabled = bar_now and i == now
 		var ci := i
 		b.pressed.connect(func():
 			_close_course_pick()

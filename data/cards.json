@@ -16918,7 +16918,7 @@
 "if": "t.spectrum>=5"
 }
 ],
-"text": "Apply 1 of the next course, or 2 if another hero acted before this. Then, if the target holds 5 courses, apply 1 of the one it lacks.",
+"text": "Apply 1 of a course you choose, or 2 if another hero acted before this. Then, if the target holds 5 courses, apply 1 of the one it lacks.",
 "cls": "elementalist",
 "use": [
 2,
@@ -16935,7 +16935,7 @@
 "sub": "prismatic",
 "art": "el_sixth_ink",
 "up": {
-"text": "Apply 2 of the next course, or 3 if another hero acted before this. Then, if the target holds 5 courses, apply 1 of the one it lacks.",
+"text": "Apply 2 of a course you choose, or 3 if another hero acted before this. Then, if the target holds 5 courses, apply 1 of the one it lacks.",
 "fx": [
 {
 "t": "apply_next",
@@ -17429,7 +17429,7 @@
 "max": 4
 }
 ],
-"text": "Apply 2 Volatile of the next course. Deal 1 for each vigour spent before this card this round, up to 4.",
+"text": "Apply 2 Volatile of a course you choose. Deal 1 for each vigour spent before this card this round, up to 4.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17445,7 +17445,7 @@
 ],
 "art": "el_pour_out",
 "up": {
-"text": "Apply 3 Volatile of the next course. Deal 1 for each vigour spent before this card this round, up to 4.",
+"text": "Apply 3 Volatile of a course you choose. Deal 1 for each vigour spent before this card this round, up to 4.",
 "fx": [
 {
 "t": "apply_next",
@@ -17523,7 +17523,7 @@
 "attr": "volatile"
 }
 ],
-"text": "Apply 2 of your attuned course, then 2 Volatile of the next course.",
+"text": "Apply 2 of your attuned course, then 2 Volatile of another course you choose.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17539,7 +17539,7 @@
 ],
 "art": "el_twin_sigil",
 "up": {
-"text": "Apply 3 of your attuned course, then 3 Volatile of the next course.",
+"text": "Apply 3 of your attuned course, then 3 Volatile of another course you choose.",
 "fx": [
 {
 "t": "apply_attuned",
@@ -17716,7 +17716,7 @@
 "n": 1
 }
 ],
-"text": "Deal 3. Apply 1 of your attuned course and 1 of the next course.",
+"text": "Deal 3. Apply 1 of your attuned course and 1 of another course you choose.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17733,7 +17733,7 @@
 "attr": "stable",
 "art": "el_split_nib",
 "up": {
-"text": "Deal 4. Apply 2 of your attuned course and 2 of the next course.",
+"text": "Deal 4. Apply 2 of your attuned course and 2 of another course you choose.",
 "fx": [
 {
 "t": "dmg",
@@ -18820,7 +18820,7 @@
 "n": 1
 }
 ],
-"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of the next course. Deal 1.",
+"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of a course you choose. Deal 1.",
 "cls": "elementalist",
 "use": [
 2,
@@ -18836,7 +18836,7 @@
 ],
 "art": "el_second_spark",
 "up": {
-"text": "Retain. Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of the next course. Deal 1.",
+"text": "Retain. Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of a course you choose. Deal 1.",
 "kw": [
 "Retain"
 ]
@@ -19670,7 +19670,7 @@
 "max": 2
 }
 ],
-"text": "Apply 2 of your attuned course to every foe, then 1 Volatile of the next course to every foe, or 2 on a Handoff.",
+"text": "Apply 2 of your attuned course to every foe, then 1 Volatile of another course you choose to every foe, or 2 on a Handoff.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19686,7 +19686,7 @@
 ],
 "art": "el_chain_of_ink",
 "up": {
-"text": "Apply 3 of your attuned course to every foe, then 1 Volatile of the next course to every foe, or 2 on a Handoff.",
+"text": "Apply 3 of your attuned course to every foe, then 1 Volatile of another course you choose to every foe, or 2 on a Handoff.",
 "fx": [
 {
 "t": "apply_attuned",
@@ -20293,7 +20293,7 @@
 "max": 8
 }
 ],
-"text": "Apply 4 Volatile of the next course. Deal 4, plus 2 for each vigour carried into this round, up to 8.",
+"text": "Apply 4 Volatile of a course you choose. Deal 4, plus 2 for each vigour carried into this round, up to 8.",
 "cls": "elementalist",
 "use": [
 3,
@@ -20309,7 +20309,7 @@
 "sub": "accumulator",
 "art": "el_heavy_pour",
 "up": {
-"text": "Apply 4 Volatile of the next course. Deal 4, plus 2 for each vigour carried into this round, up to 8.",
+"text": "Apply 4 Volatile of a course you choose. Deal 4, plus 2 for each vigour carried into this round, up to 8.",
 "cost": 1
 },
 "flavour": "The great working is one gesture. Everything before it was the ink.",
@@ -20694,7 +20694,7 @@
 "attr": "volatile"
 }
 ],
-"text": "If there has already been a Conjunction this round, gain 1 Thrift. Apply 1 Volatile of your attuned course, then 1 Volatile of the next course.",
+"text": "If there has already been a Conjunction this round, gain 1 Thrift. Apply 1 Volatile of your attuned course, then 1 Volatile of another course you choose.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20711,7 +20711,7 @@
 "sub": "catalyst",
 "art": "el_double_flick",
 "up": {
-"text": "If there has already been a Conjunction this round, gain 1 Thrift. Apply 2 Volatile of your attuned course, then 1 Volatile of the next course.",
+"text": "If there has already been a Conjunction this round, gain 1 Thrift. Apply 2 Volatile of your attuned course, then 1 Volatile of another course you choose.",
 "fx": [
 {
 "t": "status",
@@ -21194,7 +21194,7 @@
 "n": -99
 }
 ],
-"text": "Gain 2 Focus for each vigour carried into this round. Apply 3 Volatile of the next course. Its Conjunctions have no cap. Exhaust.",
+"text": "Gain 2 Focus for each vigour carried into this round. Apply 3 Volatile of a course you choose. Its Conjunctions have no cap. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -21214,7 +21214,7 @@
 "sub": "accumulator",
 "art": "el_brass_reservoir",
 "up": {
-"text": "Gain 3 Focus, plus 2 for each vigour carried into this round. Apply 3 Volatile of the next course. Its Conjunctions have no cap. Exhaust.",
+"text": "Gain 3 Focus, plus 2 for each vigour carried into this round. Apply 3 Volatile of a course you choose. Its Conjunctions have no cap. Exhaust.",
 "fx": [
 {
 "t": "status",
