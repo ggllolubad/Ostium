@@ -848,6 +848,7 @@ func _done_node(note: String) -> void:
 
 func _fight(n: Dictionary) -> void:
 	var idx := Run.room_for(n)
+	Run.lineup(n, idx)   # rolled before the save below, so a reload fights the same line
 	n.room_name = Data.ENCOUNTERS[idx].name
 	if not n.has("tier"):
 		n.tier = Data.ENCOUNTERS[idx].tier
@@ -860,7 +861,7 @@ func _fight(n: Dictionary) -> void:
 	var setup := Run.combat_setup()
 	if n.get("tier", "") == "guardian":
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP (Gate 3 calibration)
-	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97)
+	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))
 
 func after_fight(s: Dictionary) -> void:
 	# the fight is over: drop it from the save first, so its spoils can never be taken twice

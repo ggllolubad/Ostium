@@ -330,6 +330,10 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 			continue
 		var ch: Dictionary = alive_ids[i]
 		h.hp = max(1, ch.hp)
+		if s.outcome == "victory":
+			# the company binds its wounds after a won fight: 10% of max HP, at least 3 (half on the a_heal ascension)
+			var mend: int = max(3, int(max_hp(h) * 0.1 * (0.5 if has_asc("a_heal") else 1.0)))
+			h.hp = min(max_hp(h), h.hp + mend)
 		h.stress = ch.stress
 		h.resolve = ch.resolve
 		# curses picked up in the fight join the deck
@@ -545,7 +549,9 @@ static func _gen_map() -> void:
 	_reveal()
 
 static func _node_type(L: int) -> String:
-	var w := {"combat": 46, "event": 22, "elite": 0 if L < 3 else (16 if has_asc("a_elite") else 10), "merchant": 7, "shrine": 6, "camp": 0 if L < 4 else 6, "hidden": 4}
+	if L == LAYERS - 2:
+		return "camp"   # a row of camps before the ruler, as Slay the Spire sets rest sites before its bosses
+	var w := {"combat": 46, "event": 22, "elite": 0 if L < 3 else (16 if has_asc("a_elite") else 10), "merchant": 7, "shrine": 6, "camp": 0 if L < 2 else 9, "hidden": 4}
 	var total := 0
 	for k in w:
 		total += w[k]
@@ -667,6 +673,39 @@ static func room_for(n: Dictionary) -> int:
 	n.room = pick(cand)
 	n.tier = tier
 	return n.room
+
+## Who actually stands in a node's fight (playtest 2026-11-29, after Slay the Spire 2's pacing): in the first half of a
+## world a common fight is 1 or 2 foes, rarely 3, so the company can build its deck; every elite fight is the elite
+## alone or with one other. Rolled once per node and kept on it, so a save resumes the same line.
+static func lineup(n: Dictionary, idx: int) -> Array:
+	if n.has("lineup"):
+		return n.lineup
+	var e: Dictionary = Data.ENCOUNTERS[idx]
+	var all: Array = e.enemies.duplicate()
+	var out := all
+	match String(e.tier):
+		"foe":
+			if int(n.get("layer", 0)) < 6:   # the first half: before the midpoint guardian
+				var roll := rnd()
+				var early: bool = int(n.get("layer", 0)) <= 1
+				var k := 1 if roll < (0.6 if early else 0.3) else (2 if (early or roll < 0.92) else 3)   # 3 foes only from layer 2, ~8%
+				out = all.slice(0, min(k, all.size()))
+		"elite":
+			var lead := ""
+			var rest := []
+			for k in all:
+				if lead == "" and String(Data.ENEMIES[k].get("tier", "foe")) == "elite":
+					lead = k
+				else:
+					rest.append(k)
+			if lead == "":
+				lead = all[0]
+				rest.erase(lead)
+			out = [lead]
+			if not rest.is_empty() and rnd() < 0.5:
+				out.append(pick(rest))
+	n.lineup = out
+	return out
 
 # ------------------------------------------------------------------ camp and services
 static func price(base: int) -> int:

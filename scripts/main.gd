@@ -611,12 +611,12 @@ func _start_encounter(idx: int) -> void:
 	_begin_fight(e)
 
 ## Run mode: the run supplies heroes, gear, relics and scaling.
-func start_run_fight(idx: int, setup: Dictionary, seed: int) -> void:
+func start_run_fight(idx: int, setup: Dictionary, seed: int, lineup: Array = []) -> void:
 	_clear_overlay()
 	run_mode = true
 	encounter_idx = idx
 	var e: Dictionary = Data.ENCOUNTERS[idx]
-	s = Combat.new_state_run(setup, e.enemies, seed)
+	s = Combat.new_state_run(setup, lineup if not lineup.is_empty() else e.enemies, seed)
 	visible = true
 	_begin_fight(e)
 	Run.save_fight(encounter_idx, s, [])
