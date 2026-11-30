@@ -53,9 +53,13 @@ static func _button(b: BaseButton) -> void:
 		b.mouse_exited.connect(func(): _soak(b, false))
 
 static func _press(b: BaseButton, down: bool) -> void:
-	if not is_instance_valid(b) or b.disabled:
+	if not is_instance_valid(b):
 		return
-	if down:
+	if down and b.disabled:
+		return
+	# the rest size is taken once: a button that disables itself on press (Play the Ordo) never gets its
+	# release, so re-reading its scale on the next press would bake in the 6% squeeze every time
+	if not b.has_meta("rest_scale"):
 		b.set_meta("rest_scale", b.scale)
 	var rest: Vector2 = b.get_meta("rest_scale", Vector2.ONE)
 	b.pivot_offset = b.size / 2.0
@@ -63,6 +67,10 @@ static func _press(b: BaseButton, down: bool) -> void:
 	if down:
 		tw.tween_property(b, "scale", rest * 0.94, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tw.parallel().tween_property(b, "self_modulate", Color(0.78, 0.72, 0.66), 0.06)
+		# a press that disables its button gets no release: spring it back anyway
+		tw.tween_callback(func():
+			if is_instance_valid(b) and b.disabled:
+				_press(b, false))
 	else:
 		tw.tween_property(b, "scale", rest, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.parallel().tween_property(b, "self_modulate", Color(1, 1, 1), 0.25)
