@@ -10,7 +10,7 @@ const SINGLE_TARGETS := ["front", "back", "rank2", "rank3", "random", "weakest",
 	"healthiest", "most_burn", "most_played", "acted_last", "first_actor"]
 ## Combat Rules v2 switches (2026-11-25). The balance sim flips these to compare variants; the game uses the defaults.
 static var RULES := {"vigour_per": 2, "vigour_flat": 0, "draw": 4, "hand_cap": 10, "hex": true, "az_v2": true, "drown_cap": 20,
-	"virtues": true, "afflictions": true, "traits": true}
+	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3}
 const VIRTUES := ["steadfast", "stalwart", "vigilant", "rallying", "unbowed"]
 const MAX_REACTION_POWER := 12
 
@@ -39,7 +39,7 @@ static func _blank_unit(s: Dictionary) -> Dictionary:
 	for e in Data.ELEMENTS:
 		el[e] = 0
 		fr[e] = false
-	return {"id": id, "hp": 1, "max_hp": 1, "block": 0, "armor": 0, "ward": 0, "dead": false, "elements": el, "fresh": fr,
+	return {"id": id, "hp": 1, "max_hp": 1, "block": 0, "armor": 0, "plate": 0, "ward": 0, "dead": false, "elements": el, "fresh": fr,
 		"st": {"bleed": 0, "stun": 0, "mark": 0, "vulnerable": 0, "might": 0, "focus": 0, "momentum": 0, "riposte": 0,
 			"taunt": 0, "tenacity": 0, "freeze": 0, "freeze_bonus": 0, "neuro": 0, "silence": 0, "blight": 0, "lockdown": 0,
 			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0},
@@ -62,6 +62,7 @@ static func _make_enemy(s: Dictionary, key: String) -> Dictionary:
 		"art": d.art, "personality": d.get("personality", "ai"), "last_intent": "", "span": int(d.get("span", 1)), "phase": 0, "ai_override": [],
 		"resist": d.get("resist", {}).duplicate(), "flags": d.get("flags", []).duplicate(), "used_once": {},
 		"postponed_last": false}, true)
+	u.plate = armor_cap(u)   # summoned mid-round foes arrive with full plating
 	return u
 
 # ------------------------------------------------------------------ run setup
@@ -195,6 +196,8 @@ static func start_round(s: Dictionary) -> void:
 	s.primes_consumed = 0
 	s.reactions_round = 0
 	s.last_target = -1
+	for u in s.heroes + s.enemies:
+		u.plate = armor_cap(u)   # Armor is plating that refills every round (playtest 2026-11-29)
 	for u in s.heroes:
 		if u.st.fortify > 0:
 			u.st.fortify -= 1
@@ -1245,6 +1248,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_gain_block(s, t, n + _take_prime(s, ctx, false))
 		"armor":
 			t.armor = max(0, t.armor + n)
+			t.plate = clamp(t.plate + n * int(RULES.armor_k), 0, armor_cap(t))
 			_ev(s, {"t": "status", "unit": t.id, "text": ("%+d Armor" % n)})
 			_log(s, "%s %s %d Armor." % [t.name, "gains" if n >= 0 else "loses", abs(n)])
 		"ward":
@@ -1522,6 +1526,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.hand.remove_at(i)
 		"lose_armor":
 			t.armor = max(0, t.armor - max(1, n))
+			t.plate = min(t.plate, armor_cap(t))
 		"stress_take":
 			# take stress from every other hero onto the actor
 			var total := 0
@@ -1713,6 +1718,10 @@ static func _trigger(s: Dictionary, key: String) -> bool:
 	s.triggers[key] = n + 1
 	return true
 
+## Armor's plating: 3 per point of Armor (RULES.armor_k), refilled at the start of every round.
+static func armor_cap(u: Dictionary) -> int:
+	return max(0, int(u.get("armor", 0))) * int(RULES.armor_k)
+
 ## opts: true (ignore armor and block), pierce (ignore block only)
 static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictionary) -> int:
 	if t.dead:
@@ -1720,12 +1729,16 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 	var d: int = amount
 	var blocked := 0
 	if not opts.get("true", false):
-		var armor_eff: int = max(0, t.armor - t.elements.toxin)
-		d = max(0, d - armor_eff)
 		if not opts.get("pierce", false):
 			blocked = min(t.block, d)
 			t.block -= blocked
 			d -= blocked
+		# Armor plating soaks what gets past Block; Toxin eats into the plating it can use
+		var usable: int = max(0, min(int(t.get("plate", 0)), (t.armor - t.elements.toxin) * int(RULES.armor_k)))
+		var soaked: int = min(usable, d)
+		t.plate = int(t.get("plate", 0)) - soaked
+		d -= soaked
+		blocked += soaked
 	_ev(s, {"t": "dmg", "unit": t.id, "n": d, "blocked": blocked})
 	if d > 0:
 		_log(s, "%s takes %d%s." % [t.name, d, (" (%d blocked)" % blocked) if blocked > 0 else ""])
@@ -1984,6 +1997,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 	match key:
 		"fire+frost":
 			t.armor = max(0, t.armor - int(ceil(p / 2.0)))
+			t.plate = min(t.plate, armor_cap(t))
 			_hurt(s, src, t, p, {})
 		"fire+lightning":
 			_hurt(s, src, t, 2 * p, {"pierce": true})

@@ -239,7 +239,7 @@ func _status_text(u: Dictionary) -> String:
 	## Everything that comes and goes (Block, Ward, element stacks, statuses) is an icon above the head.
 	var parts := []
 	if u.armor > 0:
-		parts.append(UiStyle.icon_tag("s_armor", 18) + "Armor %d" % u.armor)
+		parts.append(UiStyle.icon_tag("s_armor", 18) + "Armor %d/%d" % [int(u.get("plate", 0)), Combat.armor_cap(u)])
 	var rs: Dictionary = u.get("resist", {})
 	if not rs.is_empty():
 		var groups := {"immune": [], "resist": [], "weak": []}

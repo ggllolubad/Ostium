@@ -35,7 +35,7 @@ const KEYWORDS := {
 	"Handoff": "This card is played straight after a card from a different hero in the Ordo.",
 	"Vigour": "The company's shared energy for the round. Cards spend it when the Ordo is set.",
 	"Block": "Absorbs damage. Clears at the start of each round.",
-	"Armor": "Reduces each hit by its value. Persists.",
+	"Armor": "Plating that soaks 3 damage per point after Block runs out. Refills at the start of each round.",
 	"Ward": "Negates the next N element stacks applied.",
 	"Conjunction": "Two different elements meeting on one target. Each pair has its own effect (Thermal Shock, Plasma, Freeze...).",
 	"Resist": "Resistant foes take half the stacks of that element (rounded down) and halve Conjunctions with it. Physical resistance cuts physical hits by 30%.",
