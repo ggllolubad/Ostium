@@ -182,7 +182,7 @@ func _init() -> void:
 	# --- scars
 	s = fresh()
 	b = s.heroes[0]
-	Combat._hurt(s, s.enemies[0], b, 20 + b.armor, {})
+	Combat._hurt(s, s.enemies[0], b, 20 + int(b.plate), {})   # Armor plating soaks its share first
 	Combat._heal(s, b, 10)
 	b.block = 0
 	play(s, b, "t_scars")
@@ -319,9 +319,10 @@ func _init() -> void:
 	var xh: Dictionary = xb.heroes[1]
 	var xe: Dictionary = xb.enemies[0]
 	xe.armor = 3
+	xe.plate = 3   # 3 plating left this round
 	var xhp: int = xe.hp
 	play(xb, xh, "t_bonus", xe.id)
-	ok(xe.hp == xhp - 4, "a bonus folds into the hit, so Armor 3 is paid once (lost %d, want 4)" % (xhp - xe.hp))
+	ok(xe.hp == xhp - 4 and xe.plate == 0, "a bonus folds into the hit; 3 plating soaks 3 of 7 (lost %d, want 4)" % (xhp - xe.hp))
 	xe.armor = 0
 	xe.st.thorns = 3
 	var xhh: int = xh.hp
@@ -342,6 +343,19 @@ func _init() -> void:
 	xt.enemies[0].intent = "hit"
 	xt.enemies[0].intent_target = xt.heroes[2].id
 	ok(Combat.strikes(xt, xt.enemies[0], xt.heroes[0]) and not Combat.strikes(xt, xt.enemies[0], xt.heroes[2]), "a Taunted strike counts on the Taunter")
+
+	# --- playtest 2026-11-29: foes' statuses tick before any foe acts, so a foe its Bleed kills never strikes
+	var dt := fresh()
+	var de: Dictionary = dt.enemies[0]
+	de.st.bleed = de.hp
+	var dhp: int = dt.heroes[0].hp + dt.heroes[1].hp + dt.heroes[2].hp
+	Combat.resolve_enemy_action(dt, de.id)
+	ok(de.dead and dt.heroes[0].hp + dt.heroes[1].hp + dt.heroes[2].hp == dhp, "a foe killed by its Bleed dies before it acts")
+	var de2: Dictionary = dt.enemies[0]
+	de2.elements.fire = 5
+	var bhp: int = de2.hp
+	Combat.resolve_enemy_action(dt, de2.id)
+	ok(de2.hp == bhp, "foes' statuses tick only once a round")
 
 	print("FAILS: %d" % fails)
 	quit()

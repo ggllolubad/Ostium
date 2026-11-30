@@ -183,6 +183,7 @@ static func elements_on(u: Dictionary) -> int:
 static func start_round(s: Dictionary) -> void:
 	s.round += 1
 	s.prime = 0
+	s.foes_ticked = false
 	s.first_actor_prev = s.get("first_actor", -1)
 	s.first_actor = -1
 	s.last_actor = -1
@@ -728,6 +729,7 @@ static func _targets_for(s: Dictionary, h: Dictionary, c: Dictionary, a: Diction
 			return [t]
 
 static func resolve_enemy_action(s: Dictionary, id: int) -> void:
+	_foes_turn_start(s)
 	var e := find(s, id)
 	if e.is_empty() or e.dead or s.outcome != "":
 		return
@@ -2182,44 +2184,26 @@ static func _summon(s: Dictionary, actor: Dictionary, fx: Dictionary) -> void:
 	_log(s, "%s calls %s." % [actor.name, u.name])
 
 # ------------------------------------------------------------------ end of round
-static func end_round(s: Dictionary) -> void:
-	if s.outcome != "":
+## Damage and healing over time. Each side's statuses tick at the start of its own turn: foes' just before the first
+## foe acts (so a foe its afflictions kill never strikes), heroes' at round end, straight before their next turn.
+## late=false: Burn and Bleed (before hazards); late=true: Regen and Doom (after).
+static func _tick_dots(s: Dictionary, units: Array, late: bool) -> void:
+	if not late:
+		for u in units:
+			if u.dead:
+				continue
+			var burn: int = max(0, u.elements.fire - u.elements.water)
+			if burn > 0:
+				_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
+				_log(s, "%s burns." % u.name)
+				_hurt(s, null, u, burn, {"true": true})   # magical: Block and Armor stop physical harm only; Ward is the answer to elements
+			if not u.dead and u.st.bleed > 0:
+				_ev(s, {"t": "status", "unit": u.id, "text": "Bleed"})
+				_log(s, "%s bleeds." % u.name)
+				_hurt(s, null, u, u.st.bleed, {"true": true})
+				u.st.bleed -= 1
 		return
-	if RULES.traits:
-		for e in s.enemies.duplicate():
-			if not e.dead:
-				_trait(s, e, "round_end", [e])
-	_rite_fire(s, "round_end", {})
-	if s.outcome != "":
-		return
-	for u in (s.heroes + s.enemies).duplicate():
-		if u.dead:
-			continue
-		var burn: int = max(0, u.elements.fire - u.elements.water)
-		if burn > 0:
-			_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
-			_log(s, "%s burns." % u.name)
-			_hurt(s, null, u, burn, {"true": true})   # magical: Block and Armor stop physical harm only; Ward is the answer to elements
-		if not u.dead and u.st.bleed > 0:
-			_ev(s, {"t": "status", "unit": u.id, "text": "Bleed"})
-			_log(s, "%s bleeds." % u.name)
-			_hurt(s, null, u, u.st.bleed, {"true": true})
-			u.st.bleed -= 1
-	for side in ["hero", "enemy"]:
-		var arr: Array = s.heroes if side == "hero" else s.enemies
-		var hz: Dictionary = s.hazards[side]
-		for r in hz.keys():
-			var occ: Dictionary = {}
-			for o in arr:   # the unit standing in rank r, counting wide foes' spans (the same ranks rank_of uses)
-				var r0 := rank_of(s, o)
-				if not o.dead and int(r) >= r0 and int(r) < r0 + int(o.get("span", 1)):
-					occ = o
-			if hz[r] > 0 and not occ.is_empty():
-				_apply_element(s, {"side": "hazard", "st": {"focus": 0}}, occ, "toxin", 1, "stable")
-			hz[r] -= 1
-			if hz[r] <= 0:
-				hz.erase(r)
-	for u in (s.heroes + s.enemies).duplicate():
+	for u in units:
 		if u.dead:
 			continue
 		if u.st.regen > 0:
@@ -2237,6 +2221,47 @@ static func end_round(s: Dictionary) -> void:
 				_ev(s, {"t": "reaction", "unit": u.id, "text": "Doom"})
 				_log(s, "Doom claims %s." % u.name)
 				_kill(s, u)
+
+## The foes' turn opens: their statuses tick once, before any of them acts.
+static func _foes_turn_start(s: Dictionary) -> void:
+	if s.get("foes_ticked", false):
+		return
+	s.foes_ticked = true
+	_tick_dots(s, s.enemies.duplicate(), false)
+	_tick_dots(s, s.enemies.duplicate(), true)
+	_check_outcome(s)
+
+static func end_round(s: Dictionary) -> void:
+	if s.outcome != "":
+		return
+	if RULES.traits:
+		for e in s.enemies.duplicate():
+			if not e.dead:
+				_trait(s, e, "round_end", [e])
+	_rite_fire(s, "round_end", {})
+	if s.outcome != "":
+		return
+	var foes_left: bool = not s.get("foes_ticked", false)
+	_tick_dots(s, s.heroes.duplicate(), false)
+	if foes_left:
+		_tick_dots(s, s.enemies.duplicate(), false)   # no foe acted this round, so their statuses tick now
+	for side in ["hero", "enemy"]:
+		var arr: Array = s.heroes if side == "hero" else s.enemies
+		var hz: Dictionary = s.hazards[side]
+		for r in hz.keys():
+			var occ: Dictionary = {}
+			for o in arr:   # the unit standing in rank r, counting wide foes' spans (the same ranks rank_of uses)
+				var r0 := rank_of(s, o)
+				if not o.dead and int(r) >= r0 and int(r) < r0 + int(o.get("span", 1)):
+					occ = o
+			if hz[r] > 0 and not occ.is_empty():
+				_apply_element(s, {"side": "hazard", "st": {"focus": 0}}, occ, "toxin", 1, "stable")
+			hz[r] -= 1
+			if hz[r] <= 0:
+				hz.erase(r)
+	_tick_dots(s, s.heroes.duplicate(), true)
+	if foes_left:
+		_tick_dots(s, s.enemies.duplicate(), true)
 	if s.outcome != "":
 		return
 	for u in s.heroes + s.enemies:
