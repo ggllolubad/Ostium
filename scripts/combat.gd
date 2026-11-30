@@ -652,7 +652,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	s.last_actor = h.id
 	s.acted_last = h.id
 	var handoff: bool = s.get("prev_actor", -1) != -1 and s.get("prev_actor", -1) != h.id
-	var ctx := {"x": a.get("x", 0), "half": a.get("echo", false), "prime": 0 if a.get("echo", false) else s.prime,
+	var ctx := {"x": a.get("x", 0), "course": int(a.get("course", -1)), "half": a.get("echo", false), "prime": 0 if a.get("echo", false) else s.prime,
 		"follow": a.get("target", -1) != -1 and a.get("target", -1) == s.last_target,
 		"cost": int(a.get("cost", 0)), "base_cost": max(0, int(c.cost)), "handoff": handoff, "heroes_before": s.get("ordo_heroes", []).size() - (1 if s.get("ordo_heroes", []).has(h.id) else 0)}
 	var thrifted: bool = a.get("thrift", false) if a.has("thrift") else (int(c.cost) > 0 and int(a.get("cost", 0)) < int(c.cost))
@@ -1287,8 +1287,12 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.elements[best] -= 1
 				_apply_element(s, actor, t, best, max(1, n) + _take_prime(s, ctx, true), "volatile")
 		"attune":
-			for i in max(1, n):
-				actor.attuned = (actor.attuned + 1) % Data.ELEMENTS.size()
+			var pick: int = int(ctx.get("course", -1))
+			if pick >= 0 and pick < Data.ELEMENTS.size():
+				actor.attuned = pick   # the player chose the course when queuing the card (Signet)
+			else:
+				for i in max(1, n):
+					actor.attuned = (actor.attuned + 1) % Data.ELEMENTS.size()
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Attuned: " + Data.ELEMENTS[actor.attuned].capitalize()})
 			_log(s, "%s attunes to %s." % [actor.name, Data.ELEMENTS[actor.attuned]])
 		"attune_to":

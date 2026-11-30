@@ -1328,8 +1328,67 @@ func on_kit_clicked(hid: int, kid: String) -> void:
 		return
 	_begin_action({"hero": hid, "card": kid, "source": "kit", "hand_index": -1, "target": -1, "x": 0, "cost": c.cost})
 
+var course_pick: Control = null
+
+## Any card that attunes asks which course to turn to, rather than stepping round the ring (playtest 2026-11-29).
+func _needs_course(a: Dictionary) -> bool:
+	if a.has("course"):
+		return false
+	var c: Dictionary = Data.CARDS[a.card]
+	for fx in c.get("fx", []) + c.get("up", {}).get("fx", []):
+		if fx.get("t", "") == "attune":   # every course change is the player's choice, never a step round the ring
+			return true
+	return false
+
+func _close_course_pick() -> void:
+	if course_pick != null and is_instance_valid(course_pick):
+		course_pick.queue_free()
+	course_pick = null
+
+func _pick_course(a: Dictionary) -> void:
+	_close_course_pick()
+	var st: Dictionary = Combat.simulate(s, plan, false).state
+	var h := Combat.find(st, a.hero)
+	var now: int = int(h.get("attuned", 0))
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(14, 10)))
+	p.z_index = 60
+	var col := VBoxContainer.new()
+	p.add_child(col)
+	var title := UiStyle.label("%s: turn to which course?" % Data.CARDS[a.card].name, 18, UiStyle.font_sc)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	col.add_child(row)
+	for i in Data.ELEMENTS.size():
+		var el: String = Data.ELEMENTS[i]
+		var b := Button.new()
+		b.text = el.capitalize() + ("  (now)" if i == now else "")
+		b.custom_minimum_size = Vector2(96, 44)
+		b.focus_mode = Control.FOCUS_NONE
+		b.disabled = i == now
+		var ci := i
+		b.pressed.connect(func():
+			_close_course_pick()
+			var a2 := a.duplicate()
+			a2.course = ci
+			_begin_action(a2))
+		row.add_child(b)
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.focus_mode = Control.FOCUS_NONE
+	cancel.pressed.connect(_close_course_pick)
+	col.add_child(cancel)
+	add_child(p)
+	p.reset_size()
+	p.position = Vector2((1600.0 - p.size.x) / 2.0, 430.0)
+
 func _begin_action(a: Dictionary) -> void:
 	var c: Dictionary = Data.CARDS[a.card]
+	if _needs_course(a):
+		_pick_course(a)
+		return
 	if c.target in ["self", "all_enemies", "all_allies"]:
 		var why := Combat.check_action(Combat.simulate(s, plan, false).state, a)
 		if why != "":

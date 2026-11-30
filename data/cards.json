@@ -16756,7 +16756,7 @@
 "n": 1
 }
 ],
-"text": "Attune to the next course. Gain 1 Focus. Bank 1.",
+"text": "Attune to a course you choose. Gain 1 Focus. Bank 1.",
 "cls": "elementalist",
 "use": [
 1,
@@ -16767,7 +16767,7 @@
 "cat": "attuned",
 "art": "el_turn_the_ring",
 "up": {
-"text": "Attune to the next course. Gain 2 Focus. Bank 1.",
+"text": "Attune to a course you choose. Gain 2 Focus. Bank 1.",
 "fx": [
 {
 "t": "attune",
@@ -17660,7 +17660,7 @@
 "n": 2
 }
 ],
-"text": "Apply 2 of your attuned course. Attune to the next course and apply 2 of it.",
+"text": "Apply 2 of your attuned course. Attune to a course you choose and apply 2 of it.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17677,7 +17677,7 @@
 "attr": "stable",
 "art": "el_second_ink",
 "up": {
-"text": "Apply 3 of your attuned course. Attune to the next course and apply 3 of it.",
+"text": "Apply 3 of your attuned course. Attune to a course you choose and apply 3 of it.",
 "fx": [
 {
 "t": "apply_attuned",
@@ -17772,7 +17772,7 @@
 "n": 1
 }
 ],
-"text": "Deal 3. Apply 2 of your attuned course, then Attune to the next course.",
+"text": "Deal 3. Apply 2 of your attuned course, then Attune to a course you choose.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17789,7 +17789,7 @@
 "attr": "stable",
 "art": "el_spectrum_bolt",
 "up": {
-"text": "Deal 4. Apply 3 of your attuned course, then Attune to the next course.",
+"text": "Deal 4. Apply 3 of your attuned course, then Attune to a course you choose.",
 "fx": [
 {
 "t": "dmg",
@@ -17831,7 +17831,7 @@
 "if": "first"
 }
 ],
-"text": "Attune to the next course. Gain 2 Focus. If this is first in the Ordo, draw 1 more next round.",
+"text": "Attune to a course you choose. Gain 2 Focus. If this is first in the Ordo, draw 1 more next round.",
 "cls": "elementalist",
 "use": [
 1,
@@ -17842,7 +17842,7 @@
 "cat": "attuned",
 "art": "el_turn_the_page",
 "up": {
-"text": "Attune to the next course. Gain 3 Focus. If this is first in the Ordo, draw 1 more next round.",
+"text": "Attune to a course you choose. Gain 3 Focus. If this is first in the Ordo, draw 1 more next round.",
 "fx": [
 {
 "t": "attune",
@@ -19064,7 +19064,7 @@
 "n": 2
 }
 ],
-"text": "Apply 2 of your attuned course to every foe. Attune to the next course and apply 2 of it to every foe.",
+"text": "Apply 2 of your attuned course to every foe. Attune to a course you choose and apply 2 of it to every foe.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19081,7 +19081,7 @@
 "attr": "stable",
 "art": "el_wash_of_colour",
 "up": {
-"text": "Apply 2 of your attuned course to every foe. Attune to the next course and apply 2 of it to every foe.",
+"text": "Apply 2 of your attuned course to every foe. Attune to a course you choose and apply 2 of it to every foe.",
 "cost": 1
 },
 "flavour": "Two washes over the whole page, one wet on the other.",
@@ -20862,7 +20862,7 @@
 "n": 1
 }
 ],
-"text": "Deal 4. Gain 1 Focus for each course in the target's Spectrum. Attune to the next course.",
+"text": "Deal 4. Gain 1 Focus for each course in the target's Spectrum. Attune to a course you choose.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20879,7 +20879,7 @@
 "sub": "prismatic",
 "art": "el_ring_turn",
 "up": {
-"text": "Deal 6. Gain 1 Focus for each course in the target's Spectrum. Attune to the next course.",
+"text": "Deal 6. Gain 1 Focus for each course in the target's Spectrum. Attune to a course you choose.",
 "fx": [
 {
 "t": "dmg",
@@ -20949,7 +20949,7 @@
 "if": "first"
 }
 ],
-"text": "Four times: apply 1 of your attuned course, then Attune to the next course. If this is first in the Ordo, gain 2 Focus.",
+"text": "Four times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, gain 2 Focus.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20967,7 +20967,7 @@
 "sub": "prismatic",
 "art": "el_six_inks",
 "up": {
-"text": "Five times: apply 1 of your attuned course, then Attune to the next course. If this is first in the Ordo, gain 2 Focus.",
+"text": "Five times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, gain 2 Focus.",
 "fx": [
 {
 "t": "apply_attuned",

@@ -357,5 +357,14 @@ func _init() -> void:
 	Combat.resolve_enemy_action(dt, de2.id)
 	ok(de2.hp == bhp, "foes' statuses tick only once a round")
 
+	# --- playtest 2026-11-29: a course change goes to the course the player picked
+	card("t_attune", {"fx": [{"t": "attune", "n": 1}]})
+	var ct := fresh()
+	var ch: Dictionary = ct.heroes[2]
+	ch.attuned = 0
+	ch.hand.append("t_attune")
+	Combat.resolve_player_action(ct, {"hero": ch.id, "card": "t_attune", "source": "hand", "hand_index": ch.hand.size() - 1, "target": -1, "x": 0, "cost": 0, "course": 4})
+	ok(ch.attuned == 4, "Attune turns to the chosen course (got %d)" % ch.attuned)
+
 	print("FAILS: %d" % fails)
 	quit()

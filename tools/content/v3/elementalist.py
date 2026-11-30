@@ -42,10 +42,10 @@ VOL = "volatile"
 
 # ------------------------------------------------------------------ kit
 card("el_turn_the_ring", "Turn the Ring", 1, "K", "self", [ATTUNE(1), SELF("focus", 1), BANK(1)],
-     "Attune to the next course. Gain 1 Focus. Bank 1.", use=ALL, cat=ATT, arch="core",
+     "Attune to a course you choose. Gain 1 Focus. Bank 1.", use=ALL, cat=ATT, arch="core",
      flavour="Six sigils on a copper ring. Turn it, and the hand turns with it.",
      note="The Elementalist spins the copper sigil ring at the belt; the ink on one finger brightens.",
-     up={"text": "Attune to the next course. Gain 2 Focus. Bank 1.", "fx": [ATTUNE(1), SELF("focus", 2), BANK(1)]})
+     up={"text": "Attune to a course you choose. Gain 2 Focus. Bank 1.", "fx": [ATTUNE(1), SELF("focus", 2), BANK(1)]})
 card("el_stopper_the_jar", "Wax the Mouth", 1, "K", "enemy",
      [AT(1, if_="t.attuned>0"), SELF("focus", 2, per="vigour_left", k=1, max=4)],
      "If the target has your attuned course, apply 1 more of it. Then gain 2 Focus, plus 1 for each vigour left "
@@ -163,11 +163,11 @@ card("el_flung_ink", "Flung Ink", 1, "C", "all_enemies", [AT(1, attr=VOL)],
 
 # ------------------------------------------------------------------ common: All Six
 card("el_second_ink", "Second Ink", 1, "C", "enemy", [AT(2), ATTUNE(1), AT(2)],
-     "Apply 2 of your attuned course. Attune to the next course and apply 2 of it.",
+     "Apply 2 of your attuned course. Attune to a course you choose and apply 2 of it.",
      cat=ATT, attr="stable", arch=PR,
      flavour="One finger, then the next. The hand remembers the order.",
      note="Two stained fingers touch a foe one after the other, leaving two colours side by side.",
-     up={"text": "Apply 3 of your attuned course. Attune to the next course and apply 3 of it.",
+     up={"text": "Apply 3 of your attuned course. Attune to a course you choose and apply 3 of it.",
          "fx": [AT(3), ATTUNE(1), AT(3)]})
 card("el_split_nib", "Split Nib", 1, "C", "enemy", [D(3), AT(1), AN(1)],
      "Deal 3. Apply 1 of your attuned course and 1 of the next course.",
@@ -176,16 +176,16 @@ card("el_split_nib", "Split Nib", 1, "C", "enemy", [D(3), AT(1), AN(1)],
      note="A cut nib scores a foe with two thin lines of different ink that do not quite touch.",
      up={"text": "Deal 4. Apply 2 of your attuned course and 2 of the next course.", "fx": [D(4), AT(2), AN(2)]})
 card("el_spectrum_bolt", "Spectrum Bolt", 1, "C", "enemy", [D(3), AT(2), ATTUNE(1)],
-     "Deal 3. Apply 2 of your attuned course, then Attune to the next course.", cat=ATT, attr="stable", arch=PR,
+     "Deal 3. Apply 2 of your attuned course, then Attune to a course you choose.", cat=ATT, attr="stable", arch=PR,
      flavour="Each bolt leaves the ring a sigil further round.",
      note="A bolt of one colour leaves the hand; the copper ring clicks round to the next sigil.",
-     up={"text": "Deal 4. Apply 3 of your attuned course, then Attune to the next course.",
+     up={"text": "Deal 4. Apply 3 of your attuned course, then Attune to a course you choose.",
          "fx": [D(4), AT(3), ATTUNE(1)]})
 card("el_turn_the_page", "Turn the Page", 1, "C", "self", [ATTUNE(1), SELF("focus", 2), DRAW(1, if_="first")],
-     "Attune to the next course. Gain 2 Focus. If this is first in the Ordo, draw 1 more next round.", use=ALL, cat=ATT, arch=PR + "+" + AC,
+     "Attune to a course you choose. Gain 2 Focus. If this is first in the Ordo, draw 1 more next round.", use=ALL, cat=ATT, arch=PR + "+" + AC,
      flavour="Every page of the satchel is a different colour. Read them in order.",
      note="The Elementalist turns a page in the air with stained fingers; a new colour wells on the next one.",
-     up={"text": "Attune to the next course. Gain 3 Focus. If this is first in the Ordo, draw 1 more next round.",
+     up={"text": "Attune to a course you choose. Gain 3 Focus. If this is first in the Ordo, draw 1 more next round.",
          "fx": [ATTUNE(1), SELF("focus", 3), DRAW(1, if_="first")]})
 
 # ------------------------------------------------------------------ common: core and company
@@ -343,11 +343,11 @@ card("el_prism_ward", "Prism Ward", 1, "U", "ally", [B(3), W(0, per="elements_al
      up={"text": "A hero gains 5 Block and 1 Ward for each different course on the foes.",
          "fx": [B(5), W(0, per="elements_all", k=1)]})
 card("el_wash_of_colour", "Wash of Colour", 2, "U", "all_enemies", [AT(2), ATTUNE(1), AT(2)],
-     "Apply 2 of your attuned course to every foe. Attune to the next course and apply 2 of it to every foe.",
+     "Apply 2 of your attuned course to every foe. Attune to a course you choose and apply 2 of it to every foe.",
      cat=ATT, attr="stable", arch=PR + "+" + CA,
      flavour="Two washes over the whole page, one wet on the other.",
      note="Two broad washes of colour roll down the line of foes, one after the other.",
-     up={"text": "Apply 2 of your attuned course to every foe. Attune to the next course and apply 2 of it to "
+     up={"text": "Apply 2 of your attuned course to every foe. Attune to a course you choose and apply 2 of it to "
                  "every foe.", "cost": 1})
 card("el_fill_the_gaps", "Fill the Gaps", 1, "U", "enemy",
      [D(2, per="heroes_before", k=2, max=6), MISSING(1, if_="t.spectrum>=3")],
@@ -598,20 +598,20 @@ card("el_prism_lance", "Prism Lance", 1, "X", "enemy", [D(1, per="elements_all",
      up={"text": "Deal 3, plus 2 for each different course on the foes. If another hero acted before this, deal 2 "
                  "more.", "fx": [D(3, per="elements_all", k=2), D(2, bonus=True, if_="heroes_before")]})
 card("el_ring_turn", "Read the Halo", 1, "X", "enemy", [D(4), SELF("focus", 0, per="m.spectrum", k=1), ATTUNE(1)],
-     "Deal 4. Gain 1 Focus for each course in the target's Spectrum. Attune to the next course.", cat=ATT, sub=PR,
+     "Deal 4. Gain 1 Focus for each course in the target's Spectrum. Attune to a course you choose.", cat=ATT, sub=PR,
      arch=PR + "+" + AC,
      flavour="Every colour a foe wears is a lesson. Read it, then turn the page.",
      note="The Prismatic strikes a painted foe and the hood's sigil halo brightens one band per colour.",
-     up={"text": "Deal 6. Gain 1 Focus for each course in the target's Spectrum. Attune to the next course.",
+     up={"text": "Deal 6. Gain 1 Focus for each course in the target's Spectrum. Attune to a course you choose.",
          "fx": [D(6), SELF("focus", 0, per="m.spectrum", k=1), ATTUNE(1)]})
 card("el_six_inks", "Six Inks", 1, "X", "enemy", [AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1),
                                                   ATTUNE(1), SELF("focus", 2, if_="first")],
-     "Four times: apply 1 of your attuned course, then Attune to the next course. If this is first in the Ordo, "
+     "Four times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in the Ordo, "
      "gain 2 Focus.", cat=ATT, attr="stable",
      sub=PR, arch=PR,
      flavour="Finger by finger, round the hand.",
      note="The Prismatic drags all four fingers down a foe, each leaving a different colour.",
-     up={"text": "Five times: apply 1 of your attuned course, then Attune to the next course. If this is first in "
+     up={"text": "Five times: apply 1 of your attuned course, then Attune to a course you choose. If this is first in "
                  "the Ordo, gain 2 Focus.",
          "fx": [AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1), AT(1), ATTUNE(1),
                 SELF("focus", 2, if_="first")]})
