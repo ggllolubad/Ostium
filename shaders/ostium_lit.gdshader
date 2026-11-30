@@ -44,7 +44,13 @@ uniform float vignette = 0.55;
 uniform float bounce = 0.075;
 uniform vec3 bounce_col = vec3(1.0, 0.78, 0.58);
 uniform float wrap = 0.18;
-uniform float flicker = 0.07;     // light flicker strength (UiFlair ambience)
+uniform float flicker = 0.07;
+uniform float light_gain = 1.0;   // scales every point light; a scene can tighten its warm pools (garth split-tone look, 2026-11-30)
+uniform float haze = 0.0;         // depth haze: how much of the far distance dissolves into the Grey (0 off)
+uniform float haze_lvl = 0.06;    // haze brightness (linear)
+uniform vec3 haze_col = vec3(0.32, 0.37, 0.48);
+uniform float haze_start = 8.0;   // m before the haze begins
+uniform float haze_dist = 22.0;   // m over which it thickens     // light flicker strength (UiFlair ambience)
 
 uniform vec2 scene_shift = vec2(0.0);   // a pan of the whole scene (title screen) without moving its lights
 varying vec2 scene_px;
@@ -82,7 +88,7 @@ void fragment() {
 		float dd = length(v) + 1e-4;
 		float rng = light_pos[i].w;
 		float win = pow(clamp(1.0 - pow(dd / rng, 4.0), 0.0, 1.0), 2.0);
-		float att = light_col[i].w * win / (1.0 + pow(dd / (rng * 0.3), 2.0));
+		float att = light_col[i].w * light_gain * win / (1.0 + pow(dd / (rng * 0.3), 2.0));
 		// candles and torches breathe: small lights flicker most, each on its own phase (2026-11-28)
 		float fi = float(i);
 		float fl = sin(TIME * 7.3 + fi * 1.7) * 0.5 + sin(TIME * 13.1 + fi * 2.9) * 0.3 + sin(TIME * 2.3 + fi * 0.7) * 0.2;
@@ -92,6 +98,10 @@ void fragment() {
 	}
 	vec3 lit = albl * acc * (1.0 - (is_sprite ? 0.0 : pm.g));   // emissive covers the lit surface by its coverage
 	if (has_emissive) { lit += to_lin(texture(emissive_map, UV).rgb) * emissive_gain; }
+	if (haze > 0.0) {
+		float hz = haze * (1.0 - exp(-max(t - haze_start, 0.0) / haze_dist));
+		lit = mix(lit, haze_col * haze_lvl, hz);
+	}
 	if (sky) { lit = albl * sky_gain; }
 	vec2 q = (scene_px - vec2(screen.x * 0.5, screen.y * 0.55)) / (screen * 0.62);
 	float vig = 1.0 - vignette * pow(clamp((length(q) - 0.55) / 0.6, 0.0, 1.0), 1.6);

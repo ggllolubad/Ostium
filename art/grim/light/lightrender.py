@@ -36,6 +36,12 @@ import os as _os
 _LOOK_JSON = _os.path.join(_os.path.dirname(__file__), 'look.json')
 if _os.path.exists(_LOOK_JSON):
     LOOK.update(json.load(open(_LOOK_JSON)))   # look.json is the single source; the game reads the same file
+_BASE = dict(LOOK)
+
+
+def use_scene(name):
+    """Apply a scene's overrides from look.json "scenes" (the game does the same in Lighting.load_scene)."""
+    LOOK.clear(); LOOK.update(_BASE); LOOK.update(_BASE.get('scenes', {}).get(name, {}))
 
 
 def srgb_to_lin(c):
@@ -137,11 +143,14 @@ def light_scene(albedo, emissive, normal_s, kind, P, meta, pillow, emask=None):
         dd = np.linalg.norm(v, axis=-1) + 1e-4
         rng = L['range']
         win = np.clip(1 - (dd / rng) ** 4, 0, 1) ** 2
-        att = L['I'] * win / (1 + (dd / (rng * 0.3)) ** 2)
+        att = L['I'] * LOOK.get('light_gain', 1.0) * win / (1 + (dd / (rng * 0.3)) ** 2)
         ndl = np.clip(((N * v).sum(-1) / dd + wrap) / (1 + wrap), 0, None)
         acc += np.array(L['col'], np.float32) * (att * ndl)[..., None]
     m = 0.0 if emask is None else emask[..., None]
     lit = alb * acc * (1 - m) + emi * LOOK['emissive_gain']        # emissive covers the lit surface by its coverage
+    if LOOK.get('haze', 0) > 0:
+        hz = LOOK['haze'] * (1 - np.exp(-np.maximum(P[..., 2] - LOOK['haze_start'], 0) / LOOK['haze_dist']))
+        lit = lit * (1 - hz[..., None]) + np.array(LOOK['haze_col'], np.float32) * LOOK['haze_lvl'] * hz[..., None]
     sky = kind == 3
     lit[sky] = srgb_to_lin(albedo[sky]) * LOOK['sky_gain']
     H, W = kind.shape

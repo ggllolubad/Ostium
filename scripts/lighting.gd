@@ -11,6 +11,7 @@ extends RefCounted
 const SHADER := preload("res://shaders/ostium_lit.gdshader")
 const MAX_LIGHTS := 64
 static var look: Dictionary = {}
+static var scene_look: Dictionary = {}   # the current scene's overrides: data/lighting.json "scenes" keyed by the light file's name (garth, smithy...)
 static var cam := Vector4(3.0, 760.0, 300.0, 800.0)
 static var lights: Array = []   # [{pos:[x,y,z], range, I, col:[r,g,b]}]
 static var mats: Array = []     # weakrefs to every lit material
@@ -18,6 +19,8 @@ static var mats: Array = []     # weakrefs to every lit material
 static func load_scene(path: String) -> void:
 	if look.is_empty():
 		look = _json("res://data/lighting.json")
+	var stem := path.get_file().trim_suffix(".json").trim_suffix(".light")
+	scene_look = look.get("scenes", {}).get(stem, {})
 	var m := _json(path)
 	var c: Dictionary = m.get("camera", {})
 	cam = Vector4(c.get("eye_m", 3.0), c.get("focal_px", 760.0), c.get("horizon", 300.0), c.get("cx", 800.0))
@@ -87,8 +90,12 @@ static func _push(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("light_pos", pos)
 	mat.set_shader_parameter("light_col", col)
 	mat.set_shader_parameter("light_count", min(lights.size(), MAX_LIGHTS))
-	for k in look.keys():
-		var v = look[k]
+	var lk := look.duplicate()
+	lk.merge(scene_look, true)
+	for k in lk.keys():
+		var v = lk[k]
+		if v is Dictionary:
+			continue
 		if v is Array:
 			mat.set_shader_parameter(k, Vector3(v[0], v[1], v[2]))
 		elif k != "pillow_radius" and k != "pillow_strength":

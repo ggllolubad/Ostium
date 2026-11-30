@@ -30,5 +30,43 @@
   0.78,
   0.58
  ],
- "wrap": 0.18
+ "wrap": 0.18,
+ "light_gain": 1.0,
+ "haze": 0.0,
+ "haze_lvl": 0.06,
+ "haze_col": [
+  0.32,
+  0.37,
+  0.48
+ ],
+ "haze_start": 8.0,
+ "haze_dist": 22.0,
+ "scenes": {
+  "garth": {
+   "ambient_col": [
+    0.46,
+    0.57,
+    0.82
+   ],
+   "ambient_sky": 0.4,
+   "ambient_fill": 0.08,
+   "key_col": [
+    0.6,
+    0.7,
+    0.92
+   ],
+   "key_int": 0.14,
+   "exposure": 1.75,
+   "toe": 0.002,
+   "bounce": 0.035,
+   "light_gain": 0.45,
+   "haze": 0.45,
+   "haze_lvl": 0.06,
+   "haze_col": [
+    0.32,
+    0.37,
+    0.48
+   ]
+  }
+ }
 }

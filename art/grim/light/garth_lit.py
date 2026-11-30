@@ -96,6 +96,7 @@ def main(out, unlit_out=None):
 
 
 def relight(meta, buf, out, unlit_out=None):
+    LR.use_scene('garth')
     albedo, emissive, emask = buf['albedo'][..., :3], buf['emissive'][..., :3], buf['emask'][..., 0]
     if unlit_out:
         Image.fromarray((albedo * 255).astype(np.uint8)).save(unlit_out)
