@@ -18,6 +18,7 @@ var hover_id := ""
 var panel: Control = null
 var input_on := false
 var guests: Array = []     # roster heroes resting in the Guesthouse, by rest slot
+var panel_spot := ""       # the hotspot that opens this room's panel (lessons point at it)
 
 const GARTH := "res://assets/art/hub/garth/"
 const INT := "res://assets/art/hub/int/"
@@ -26,6 +27,18 @@ const ROOM_OF := {"undercroft": "smithy", "infirmarium": "infirmarium", "almonry
 	"sacristy": "sacristy", "scriptorium": "scriptorium", "chapter": "chapter", "guesthouse": "guesthouse"}
 
 func _ready() -> void:
+	# lessons point at hotspots by id ("hub:guesthouse"), or at this room's panel ("hub:panel")
+	Tutor.provide("hub", func(id: String) -> Rect2:
+		if not visible:
+			return Rect2()
+		var want := panel_spot if id == "panel" else id
+		for sp in spots:
+			if sp.id == want:
+				var r := Rect2(sp.poly[0], Vector2.ZERO)
+				for p in sp.poly:
+					r = r.expand(p)
+				return get_global_transform() * r
+		return Rect2())
 	size = Vector2(1600, 1000)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
@@ -95,6 +108,8 @@ func show_garth() -> void:
 		spots.append({"id": k, "poly": _poly(h.poly), "label": h.label if not str(k).begins_with("company") else "The company", "outline": ol})
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
+	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
+		Tutor.offer("abbey_garth")
 
 func _garth_hero(p: Dictionary, company: Array) -> void:
 	# the company as they look in a fight: each slot draws its hero's own figure, standing where the old painting stood
@@ -151,6 +166,7 @@ func show_room(room: String) -> void:
 		if str(k).begins_with("hero_") and int(str(k).trim_prefix("hero_")) < guests.size():
 			order.append(k)
 	order += [R.panel, "exit"]
+	panel_spot = String(R.panel)
 	for k in order:
 		if not hs.has(k):
 			continue
@@ -161,6 +177,8 @@ func show_room(room: String) -> void:
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": lab, "outline": _outline(dir + "hover/%s_outline.png" % k)})
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
+	Tutor.event("room:" + room)
+	Tutor.offer("room_" + room)
 
 func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
 	if p.is_empty():
@@ -384,6 +402,9 @@ func open_panel(shop: String, focus := -1) -> void:
 	ui.add_child(panel)
 	panel.modulate.a = 0.0
 	panel.create_tween().tween_property(panel, "modulate:a", 1.0, 0.22)
+	Tutor.event("panel:" + shop)
+	if shop == "company":
+		Tutor.offer("company")
 
 func close_panel() -> void:
 	if panel == null:
@@ -488,7 +509,7 @@ func _play() -> void:
 	tw.tween_callback(tu.queue_free)
 	var pan := create_tween()
 	pan.tween_method(_set_pan, SKY_H, 0.0, 5.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	pan.tween_callback(func(): hud.visible = true; input_on = true)
+	pan.tween_callback(func(): hud.visible = true; input_on = true; Tutor.offer("abbey_garth"))
 
 func _continue() -> void:
 	if title_ui:

@@ -872,7 +872,7 @@ func _build_sacristy() -> void:
 
 # ================================================================== Scriptorium: the Codex
 func _build_scriptorium() -> void:
-	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"]]
+	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Lessons"]]
 	var tb: Array = L.tabs
 	for i in tabs.size():
 		var t: Array = tabs[i]
@@ -999,6 +999,40 @@ func _codex_moves(e: Dictionary, d: int) -> String:
 	return "\n".join(lines)
 
 var ledger_cls := ""
+
+## Every lesson, to read again or play again the next time its moment comes; lessons can be turned off or on here.
+func _codex_lessons() -> void:
+	var lp: Array = L.left
+	var rp: Array = L.right
+	_head("Lessons", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
+	var ids: Array = Tutor.data().get("order", [])
+	var heard := ids.filter(func(id): return Tutor.is_done(id)).size()
+	_lbl("%d of %d heard" % [heard, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var on := Tutor.enabled()
+	_btn("Lessons: on" if on else "Lessons: off", Vector2(lp[0] + lp[2] / 2.0 - 90, lp[1] + 50), Vector2(180, 30), func(): Tutor.set_enabled(not on); refresh(), true, "When off, no lesson plays by itself.", 14)
+	var lp2: Array = [lp[0], lp[1] + 38, lp[2], lp[3]]
+	_list_page(lp2, ids, func(id):
+		var l := Tutor.lesson_of(id)
+		return [l.get("title", id), INK if Tutor.is_done(id) else BROWN, l.get("group", "")],
+		func(id): sel = {"kind": "lesson", "id": id}; refresh(), func(id): return sel.get("id", "") == id, 13)
+	if sel.get("kind", "") != "lesson":
+		_lbl("Every lesson the keepers have given, written out. Choose one.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 80), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	var id: String = sel.id
+	var l := Tutor.lesson_of(id)
+	_head(l.get("title", id), Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
+	_lbl("%s · %s" % [Tutor.speaker(String(l.get("speaker", ""))), l.get("group", "")], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var parts := []
+	var generic := {"{card}": "a card", "{card_id}": "", "{foe}": "The foe", "{foe_id}": "", "{elem}": "a course", "{elem2}": "another course", "{hero}": "A hero", "{hero_id}": ""}
+	for st in l.get("steps", []):
+		var t: String = st.get("text", "")
+		for k in generic:
+			t = t.replace(k, generic[k])
+		parts.append(t)
+	var r := _rich("\n\n".join(parts), Vector2(rp[0] + 24, rp[1] + 84), Vector2(rp[2] - 48, 470), 16)
+	r.scroll_active = true
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	_btn("Play it again", Vector2(rp[0] + rp[2] / 2.0 - 120, rp[1] + 570), Vector2(240, 42), func(): Tutor.replay(id); act("It will play again the next time its moment comes."), true, "Plays the next time you reach it (a room, a screen, or a moment in a fight).")
 
 ## Lucan's Ledger: the cards still to be earned, each with its task and how far along it is (mysteries show a hint).
 func _codex_ledger() -> void:

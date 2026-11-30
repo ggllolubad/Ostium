@@ -69,6 +69,8 @@ var _last_np := 0                  # Ordo length at the last rebuild, so a newly
 
 func _ready() -> void:
 	UiFlair.install(get_tree())
+	Tutor.install(self)
+	_tutor_targets()
 	UiStyle.load_settings()
 	SettingsPanel.apply_display()
 	theme = UiStyle.make_theme()
@@ -465,6 +467,7 @@ func open_church() -> void:
 	hub.visible = false
 	run_ui.visible = true
 	run_ui.show_hub()
+	Tutor.offer("church")
 
 func continue_run() -> void:
 	_ensure_run_ui()
@@ -659,6 +662,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	log_r.text = ""
 	_layout_units(false)
 	refresh_all()
+	_tutor_combat.call_deferred()
 
 func _make_view(u: Dictionary) -> void:
 	var v := UiUnit.new()
@@ -933,6 +937,7 @@ func _rebuild_hand() -> void:
 			var k: String = kid
 			var hid: int = h.id
 			b.pressed.connect(func(): on_kit_clicked(hid, k))
+			b.set_meta("kit", k)
 			hand_layer.add_child(b)
 			ky += 32
 		# the fan: cards still in hand (queued ones have gone up to the Ordo)
@@ -1316,6 +1321,7 @@ func on_card_clicked(hid: int, idx: int) -> void:
 	if cost > energy_left():
 		_hint("Not enough vigour.")
 		return
+	Tutor.event("card_clicked")
 	_begin_action({"hero": hid, "card": cid, "source": "hand", "hand_index": idx, "target": -1, "x": x, "cost": cost,
 		"thrift": Combat.thrift_used(ps, Combat.find(ps, hid), cid)})
 
@@ -1451,6 +1457,7 @@ func cancel_targeting() -> void:
 func _queue(a: Dictionary) -> void:
 	plan.append(a)
 	refresh_all()
+	Tutor.event("queued")
 
 func remove_slot(i: int) -> void:
 	if resolving or i < 0 or i >= plan.size():
@@ -1558,6 +1565,7 @@ func _commit() -> void:
 	if run_mode:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
 	resolving = true
+	Tutor.event("ordo_played")
 	commit_btn.disabled = true
 	undo_btn.disabled = true
 	leave_btn.disabled = true
@@ -1613,6 +1621,7 @@ func _commit() -> void:
 	resolving = false
 	_layout_units()
 	refresh_all()
+	_tutor_combat()
 
 ## The card being played rises over its hero with an ink splatter; an exhausting card then burns away, any other lifts
 ## off and fades. Waits only for the rise, so the hero's own animation follows straight on.
@@ -2001,3 +2010,90 @@ func _gauntlet_next() -> void:
 	gauntlet_pos += 1
 	_start_encounter(Data.GAUNTLET[gauntlet_pos])
 
+# ================================================================== lessons (Tutor)
+## What the combat lessons point at, found fresh each frame.
+func _tutor_targets() -> void:
+	Tutor.provide("card", func(cid: String) -> Rect2:
+		for c in hand_layer.get_children():
+			if c is UiCard and c.card_id == cid and c.visible:
+				return c.get_global_rect()
+		return Rect2())
+	Tutor.provide("unit", func(id: String) -> Rect2:
+		var v = unit_views.get(int(id))
+		return v.get_global_rect() if v != null and is_instance_valid(v) else Rect2())
+	Tutor.provide("foes", func(_x: String) -> Rect2: return _units_rect(s.get("enemies", [])))
+	Tutor.provide("heroes", func(_x: String) -> Rect2: return _units_rect(s.get("heroes", [])))
+	Tutor.provide("ordo", func(_x: String) -> Rect2: return (timeline_plan.get_parent() as Control).get_global_rect())
+	Tutor.provide("intents", func(_x: String) -> Rect2: return timeline_enemy.get_global_rect())
+	Tutor.provide("vigour", func(_x: String) -> Rect2: return energy_view.get_global_rect())
+	Tutor.provide("commit", func(_x: String) -> Rect2: return commit_btn.get_global_rect())
+	Tutor.provide("kit", func(_x: String) -> Rect2:
+		var r := Rect2()
+		for c in hand_layer.get_children():
+			if c is Button and c.has_meta("kit"):
+				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
+		return r)
+
+func _units_rect(units: Array) -> Rect2:
+	var r := Rect2()
+	for u in units:
+		var v = unit_views.get(u.id)
+		if v != null and is_instance_valid(v):
+			r = v.get_global_rect() if r.size == Vector2.ZERO else r.merge(v.get_global_rect())
+	return r
+
+## Offers the combat lessons whose moment has come: the first fight, the first course on a foe, a Conjunction ready in
+## hand, guarded foes, a fraying or dying hero, the first elite and ruler.
+func _tutor_combat() -> void:
+	if s.is_empty() or s.outcome != "" or resolving or not Tutor.enabled():
+		return
+	if not Tutor.is_done("combat_basics"):
+		var pick := ""
+		for h in s.heroes:
+			for c in h.hand:
+				if pick == "" and Data.CARDS[c].target == "enemy" and Combat.cost_of(s, h, c) <= energy_left():
+					pick = c
+		if pick == "":
+			for h in s.heroes:
+				if pick == "" and not h.hand.is_empty():
+					pick = h.hand[0]
+		if pick != "":
+			Tutor.offer("combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick})
+	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
+	if tier == "elite":
+		Tutor.offer("combat_elite")
+	elif tier == "boss":
+		Tutor.offer("combat_ruler")
+	for e in s.enemies:
+		for el in Data.ELEMENTS:
+			if e.elements[el] > 0:
+				Tutor.offer("combat_courses", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize()})
+				var conj := _conj_card(e, el)
+				if not conj.is_empty():
+					Tutor.offer("combat_conj", {"foe": e.name, "foe_id": e.id, "elem": el.capitalize(), "elem2": conj[1].capitalize(),
+						"card": Data.CARDS[conj[0]].name, "card_id": conj[0]})
+				break
+		if e.block > 0 or e.ward > 0 or int(e.get("plate", 0)) > 0:
+			Tutor.offer("combat_defences", {"foe": e.name, "foe_id": e.id})
+	for h in s.heroes:
+		if h.get("deaths_door", false):
+			Tutor.offer("combat_dd", {"hero": h.name, "hero_id": h.id})
+		elif int(h.stress) >= 50:
+			Tutor.offer("combat_stress", {"hero": h.name, "hero_id": h.id})
+
+## A card in hand that would lay a different, Volatile course on this foe: [card id, its course], or [].
+func _conj_card(e: Dictionary, held: String) -> Array:
+	for h in s.heroes:
+		for cid in h.hand:
+			var c: Dictionary = Data.CARDS[cid]
+			if c.target != "enemy" or Combat.cost_of(s, h, cid) > energy_left():
+				continue
+			for f in c.get("fx", []):
+				var el := ""
+				if f.get("t", "") == "apply":
+					el = String(f.get("e", ""))
+				elif f.get("t", "") == "apply_attuned":
+					el = Data.ELEMENTS[int(h.get("attuned", 0)) % Data.ELEMENTS.size()]
+				if el != "" and el != held and String(f.get("attr", c.get("attr", "stable"))) == "volatile":
+					return [cid, el]
+	return []

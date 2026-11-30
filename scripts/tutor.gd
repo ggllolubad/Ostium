@@ -1,0 +1,272 @@
+class_name Tutor
+extends CanvasLayer
+## Guided lessons (playtest 2026-11-30; text in data/tutorial.json). A lesson plays once, the first time the game
+## offers it (Tutor.offer): the screen dims around the thing a step names, only that thing can be clicked, and a step
+## with a wait holds until the game reports that event (Tutor.event). Steps without a wait have Next. Any lesson can be
+## skipped, all lessons can be turned off, and the Codex's Lessons tab lists them to read or play again.
+## Targets are resolved each frame by providers the screens register (Tutor.provide), so a light follows what it marks.
+
+static var inst: Tutor = null
+static var _data: Dictionary = {}
+static var providers: Dictionary = {}   # prefix -> Callable(rest: String) -> Rect2 (empty Rect2 when not found)
+
+var lesson_id := ""
+var lesson: Dictionary = {}
+var step := 0
+var ctx: Dictionary = {}
+var pending: Array = []   # [id, ctx] offered while another lesson was playing
+var recent: Dictionary = {}   # event -> frame it came in: a step that opens on an event just reported moves on at once
+
+var shade: _Shade
+var blockers: Array = []
+var box: PanelContainer
+var who: Label
+var body: RichTextLabel
+var next_btn: Button
+var skip_btn: Button
+var off_btn: Button
+
+class _Shade extends Control:
+	var hole := Rect2()
+	func _draw() -> void:
+		var dark := Color(0.03, 0.02, 0.01, 0.62)
+		var sz := size
+		if hole.size == Vector2.ZERO:
+			draw_rect(Rect2(Vector2.ZERO, sz), dark)
+			return
+		var h := hole.grow(8)
+		draw_rect(Rect2(0, 0, sz.x, h.position.y), dark)
+		draw_rect(Rect2(0, h.end.y, sz.x, sz.y - h.end.y), dark)
+		draw_rect(Rect2(0, h.position.y, h.position.x, h.size.y), dark)
+		draw_rect(Rect2(h.end.x, h.position.y, sz.x - h.end.x, h.size.y), dark)
+		# an inked frame round what is being shown, doubled so it reads on light and dark ground
+		draw_rect(h, Color(0.95, 0.88, 0.7, 0.95), false, 3.0)
+		draw_rect(h.grow(3), Color(0.15, 0.07, 0.04, 0.9), false, 2.0)
+
+# ------------------------------------------------------------------ data and state
+static func data() -> Dictionary:
+	if _data.is_empty():
+		_data = Data._load_json("res://data/tutorial.json")
+	return _data
+
+static func lesson_of(id: String) -> Dictionary:
+	return data().get("lessons", {}).get(id, {})
+
+static func speaker(key: String) -> String:
+	return String(data().get("speakers", {}).get(key, key))
+
+static func done_list() -> Array:
+	if Run.meta.is_empty():
+		return []
+	if not Run.meta.has("tutor_done"):
+		Run.meta.tutor_done = []
+	return Run.meta.tutor_done
+
+static func is_done(id: String) -> bool:
+	return done_list().has(id)
+
+static func enabled() -> bool:
+	return not Run.meta.is_empty() and not bool(Run.meta.get("tutor_off", false))
+
+static func set_enabled(on: bool) -> void:
+	Run.meta.tutor_off = not on
+	Run.meta_save()
+
+## Lets the lesson play again the next time its moment comes.
+static func replay(id: String) -> void:
+	done_list().erase(id)
+	Run.meta.tutor_off = false
+	Run.meta_save()
+
+static func install(parent: Node) -> void:
+	if inst != null and is_instance_valid(inst):
+		return
+	inst = Tutor.new()
+	parent.add_child(inst)
+
+static func provide(prefix: String, cb: Callable) -> void:
+	providers[prefix] = cb
+
+static func busy() -> bool:
+	return inst != null and is_instance_valid(inst) and inst.lesson_id != ""
+
+## The game offers a lesson at its moment; it plays unless done, off, or another is playing (then it waits its turn).
+static func offer(id: String, c: Dictionary = {}) -> void:
+	if inst == null or not is_instance_valid(inst) or not enabled() or is_done(id) or lesson_of(id).is_empty():
+		return
+	if inst.lesson_id == id:
+		return
+	if inst.lesson_id != "":
+		if not inst.pending.any(func(p): return p[0] == id):
+			inst.pending.append([id, c])
+		return
+	inst._start(id, c)
+
+## The game reports what the player did; a waiting step that names it moves on.
+static func event(name: String) -> void:
+	if inst == null or not is_instance_valid(inst):
+		return
+	inst.recent[name] = Engine.get_process_frames()
+	if not busy():
+		return
+	var w: String = inst._cur().get("wait", "")
+	if w == "":
+		return
+	w = inst._fill(w)
+	if name == w or (w.ends_with("*") and name.begins_with(w.trim_suffix("*"))):
+		inst._advance.call_deferred()
+
+# ------------------------------------------------------------------ the overlay
+func _ready() -> void:
+	layer = 90
+	UiStyle.load_fonts()
+	# a themed root, so the lesson's parchment, fonts and buttons match the rest of the game
+	var root_c := Control.new()
+	root_c.theme = UiStyle.make_theme()
+	root_c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root_c)
+	shade = _Shade.new()
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_c.add_child(shade)
+	for i in 4:   # four blockers frame the hole: clicks land only on what the step shows
+		var b := Control.new()
+		b.mouse_filter = Control.MOUSE_FILTER_STOP
+		root_c.add_child(b)
+		blockers.append(b)
+	box = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(18, 14)))
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.set_meta("no_flair", true)
+	root_c.add_child(box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	box.add_child(col)
+	who = UiStyle.label("", 17, UiStyle.font_sc, UiStyle.RED_D)
+	col.add_child(who)
+	body = UiStyle.rich(18)
+	body.add_theme_font_override("normal_font", UiStyle.font_rm)
+	body.add_theme_font_override("italics_font", UiStyle.font_it)
+	body.add_theme_color_override("default_color", UiStyle.INK)
+	body.custom_minimum_size = Vector2(430, 0)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(body)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	col.add_child(row)
+	off_btn = _small("Turn lessons off", func(): set_enabled(false); pending.clear(); _finish(true))
+	row.add_child(off_btn)
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
+	skip_btn = _small("Skip lesson", func(): _finish(true))
+	row.add_child(skip_btn)
+	next_btn = _small("Next", _advance)
+	row.add_child(next_btn)
+	visible = false
+
+func _small(t: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 15)
+	if t == "Next":
+		UiStyle.red_button(b)
+	b.custom_minimum_size = Vector2(0, 34)
+	b.pressed.connect(cb)
+	return b
+
+func _cur() -> Dictionary:
+	var st: Array = lesson.get("steps", [])
+	return st[step] if step < st.size() else {}
+
+func _fill(t: String) -> String:
+	for k in ctx:
+		t = t.replace("{%s}" % k, str(ctx[k]))
+	return t
+
+func _start(id: String, c: Dictionary) -> void:
+	lesson_id = id
+	lesson = lesson_of(id)
+	ctx = c
+	step = 0
+	visible = true
+	_show()
+
+func _show() -> void:
+	var st := _cur()
+	who.text = "%s · %s" % [speaker(String(lesson.get("speaker", ""))), String(lesson.get("title", ""))]
+	body.text = _fill(String(st.get("text", "")))
+	next_btn.visible = String(st.get("wait", "")) == ""
+	next_btn.text = "Done" if step == lesson.get("steps", []).size() - 1 else "Next"
+	box.modulate.a = 0.0
+	box.create_tween().tween_property(box, "modulate:a", 1.0, 0.18)
+	_place()
+	var w := _fill(String(st.get("wait", "")))
+	if w != "" and int(recent.get(w, -10)) >= Engine.get_process_frames() - 1:
+		_advance.call_deferred()   # the player already did it (a self-aimed card is queued as it is clicked)
+
+func _advance() -> void:
+	if lesson_id == "":
+		return
+	step += 1
+	if step >= lesson.get("steps", []).size():
+		_finish(false)
+		return
+	_show()
+
+func _finish(_skipped: bool) -> void:
+	if lesson_id != "" and not done_list().has(lesson_id):
+		done_list().append(lesson_id)
+		Run.meta_save()
+	lesson_id = ""
+	lesson = {}
+	visible = false
+	if not pending.is_empty() and enabled():
+		var p: Array = pending.pop_front()
+		if not is_done(p[0]):
+			_start(p[0], p[1])
+
+func _target() -> Rect2:
+	var t: String = _fill(String(_cur().get("target", "")))
+	if t == "":
+		return Rect2()
+	var prefix := t.get_slice(":", 0)
+	var rest := t.substr(prefix.length() + 1) if t.contains(":") else ""
+	if providers.has(prefix) and (providers[prefix] as Callable).is_valid():
+		var r = providers[prefix].call(rest if rest != "" else prefix)
+		if r is Rect2:
+			return r
+	return Rect2()
+
+func _place() -> void:
+	var hole := _target()
+	shade.hole = hole
+	shade.queue_redraw()
+	var vs := get_viewport().get_visible_rect().size
+	var waiting := String(_cur().get("wait", "")) != ""
+	# without a hole (or while only reading) the whole screen is held; a waiting step frees just the hole
+	var h := hole.grow(8) if (waiting and hole.size != Vector2.ZERO) else Rect2(vs / 2.0, Vector2.ZERO)
+	var rects := [Rect2(0, 0, vs.x, h.position.y), Rect2(0, h.end.y, vs.x, vs.y - h.end.y),
+		Rect2(0, h.position.y, h.position.x, h.size.y), Rect2(h.end.x, h.position.y, vs.x - h.end.x, h.size.y)]
+	for i in 4:
+		blockers[i].position = rects[i].position
+		blockers[i].size = rects[i].size
+	box.reset_size()
+	if hole.size == Vector2.ZERO:
+		box.position = Vector2((vs.x - box.size.x) / 2.0, vs.y * 0.36)
+	else:
+		# beside the hole: below it if there is room, else above, kept on screen
+		var x: float = clamp(hole.get_center().x - box.size.x / 2.0, 12.0, vs.x - box.size.x - 12.0)
+		var y: float = hole.end.y + 22.0
+		if y + box.size.y > vs.y - 12.0:
+			y = hole.position.y - box.size.y - 22.0
+		if y < 12.0:   # a tall target: sit beside it instead
+			y = clamp(hole.get_center().y - box.size.y / 2.0, 12.0, vs.y - box.size.y - 12.0)
+			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else hole.position.x - box.size.x - 22.0
+		box.position = Vector2(x, y)
+
+func _process(_dt: float) -> void:
+	if visible and lesson_id != "":
+		_place()

@@ -651,6 +651,7 @@ func show_map() -> void:
 	if Run.r.outcome != "":
 		show_end()
 		return
+	Tutor.offer.call_deferred("map")
 	if not Run.r.pending.is_empty():
 		show_reward()
 		return
@@ -1305,6 +1306,7 @@ func _reward_icon(icon_id: String, name: String, text: String) -> void:
 
 func show_reward() -> void:
 	var p: Dictionary = Run.r.pending[0]
+	Tutor.offer.call_deferred("path" if p.kind == "subclass" else "rewards")
 	var next := func():
 		Run.r.pending.pop_front()
 		Run.save()
@@ -1502,6 +1504,8 @@ func show_end() -> void:
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
+	if not Run.r.get("new_cards", []).is_empty():
+		Tutor.offer.call_deferred("ledger")
 	for cid in Run.r.get("new_cards", []):
 		lines.append("[color=#a9822f]A new card can now be found: %s (%s). Lucan has entered it in the Ledger.[/color]" % [Data.CARDS[cid].name, Data.HEROES[Data.CARDS[cid].cls].name])
 	lines += Run.r.get("home_lines", [])
