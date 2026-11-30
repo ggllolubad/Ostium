@@ -306,6 +306,12 @@ static func combat_setup() -> Dictionary:
 ## Writes the fight's outcome back into the run. Returns a summary for the reward screen.
 static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	Abbey.record_fight(s)
+	# every foe slain pays Ostia at the end of the descent, elites and rulers more, so fighting is worth the risk
+	for k in s.get("slain", []):
+		if String(Data.ENEMIES.get(k, {}).get("tier", "foe")) == "foe":
+			r.kills_foe = int(r.get("kills_foe", 0)) + 1
+		else:
+			r.kills_elite = int(r.get("kills_elite", 0)) + 1
 	# the belt (Gate 2 decision 8): used flasks are gone, Fresh (brewed or refilled) ones spoil, Improved ones revert
 	if s.has("belt"):
 		var left: Array = s.belt.duplicate() + s.get("belt_next", [])
@@ -330,10 +336,6 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 			continue
 		var ch: Dictionary = alive_ids[i]
 		h.hp = max(1, ch.hp)
-		if s.outcome == "victory":
-			# the company binds its wounds after a won fight: 10% of max HP, at least 3 (half on the a_heal ascension)
-			var mend: int = max(3, int(max_hp(h) * 0.1 * (0.5 if has_asc("a_heal") else 1.0)))
-			h.hp = min(max_hp(h), h.hp + mend)
 		h.stress = ch.stress
 		h.resolve = ch.resolve
 		# curses picked up in the fight join the deck
@@ -981,6 +983,7 @@ static func hidden_cache() -> String:
 static func end_run() -> int:
 	var depth := current_layer()
 	var o := 4 * depth + 20 * int(r.elites_won) + (60 if r.outcome == "victory" else 0)
+	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12
 	if r.outcome == "victory":
 		o += int(C.objectives[r.objective].reward)
 		meta.wins = int(meta.get("wins", 0)) + 1
