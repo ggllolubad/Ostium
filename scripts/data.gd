@@ -151,7 +151,7 @@ static func pool(cls: String, sub := "") -> Array:
 		var c: Dictionary = CARDS[id]
 		if c.cls != cls or id.ends_with("+"):
 			continue
-		if c.rarity in ["C", "U", "R"] or (c.rarity == "X" and c.get("sub", "") == sub and sub != ""):
+		if (c.rarity in ["C", "U", "R"] or (c.rarity == "X" and c.get("sub", "") == sub and sub != "")) and not Unlocks.is_locked(id):
 			o.append(id)
 	return o
 

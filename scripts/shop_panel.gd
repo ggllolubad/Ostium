@@ -872,7 +872,7 @@ func _build_sacristy() -> void:
 
 # ================================================================== Scriptorium: the Codex
 func _build_scriptorium() -> void:
-	var tabs := [["bestiary", "Bestiary"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"]]
+	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"]]
 	var tb: Array = L.tabs
 	for i in tabs.size():
 		var t: Array = tabs[i]
@@ -997,6 +997,61 @@ func _codex_moves(e: Dictionary, d: int) -> String:
 		else:
 			lines.append("[i][color=#7a5a3a]It changes as it weakens. Lucan needs more to say how.[/color][/i]")
 	return "\n".join(lines)
+
+var ledger_cls := ""
+
+## Lucan's Ledger: the cards still to be earned, each with its task and how far along it is (mysteries show a hint).
+func _codex_ledger() -> void:
+	var lp: Array = L.left
+	var rp: Array = L.right
+	_head("Ledger", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
+	var all := Unlocks.ledger(ledger_cls)
+	var earned := all.filter(func(id): return not Unlocks.is_locked(id)).size()
+	_lbl("%d of %d cards earned" % [earned, all.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var opts := [""] + Data.CLASS_ORDER.filter(func(k): return Unlocks.ledger(k).size() > 0)
+	var per_row := 4
+	var bw: float = lp[2] / float(per_row)
+	for i in opts.size():
+		var key: String = opts[i]
+		var nm: String = "All" if key == "" else String(Data.HEROES[key].name).trim_prefix("The ")
+		var b := _btn(nm, Vector2(lp[0] + (i % per_row) * bw, lp[1] + 50 + (i / per_row) * 34), Vector2(bw - 6, 30), func(): ledger_cls = key; page = 0; sel = {}; refresh(), ledger_cls != key, "", 14)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var lp2: Array = [lp[0], lp[1] + 72, lp[2], lp[3]]
+	_list_page(lp2, all, func(id):
+		var t: Dictionary = Unlocks.tasks()[id]
+		var locked := Unlocks.is_locked(id)
+		var right := "earned"
+		if locked:
+			right = "?" if t.get("mystery", false) else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)]
+		return [Data.CARDS[id].name, BROWN if locked else INK, right],
+		func(id): sel = {"kind": "card", "id": id}; refresh(), func(id): return sel.get("id", "") == id, 11)
+	if sel.get("kind", "") != "card":
+		_lbl("Every deed of the order is written here, and what it earns. Choose a card.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 80), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	var id: String = sel.id
+	var t: Dictionary = Unlocks.tasks()[id]
+	var locked := Unlocks.is_locked(id)
+	var mystery: bool = locked and t.get("mystery", false)
+	_head(Data.CARDS[id].name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
+	_lbl("%s · %s" % [Data.HEROES[t.cls].name, "earned" if not locked else "not yet earned"], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var cv := UiCard.new()
+	cv.setup(self, -1, -1, id)
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var k := 1.15
+	cv.scale = Vector2(k, k)
+	cv.position = Vector2(rp[0] + rp[2] / 2.0 - UiCard.W * k / 2.0, rp[1] + 80)
+	if locked:
+		cv.modulate = Color(0.55, 0.5, 0.45, 0.9)   # still in Lucan's locked press
+	body.add_child(cv)
+	var ty: float = rp[1] + 96 + UiCard.H * k
+	if mystery:
+		_rich("[center][i]\"%s\"[/i][/center]" % t.get("hint", ""), Vector2(rp[0] + 20, ty), Vector2(rp[2] - 40, 50), 18)
+		_lbl("A mystery: Lucan has only rumour of what earns it.", Vector2(rp[0] + 20, ty + 52), Vector2(rp[2] - 40, 26), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		_rich("[center]%s[/center]" % t.text, Vector2(rp[0] + 20, ty), Vector2(rp[2] - 40, 50), 19)
+		var p: int = min(Unlocks.progress(t), int(t.need))
+		var line := "Earned." if not locked else ("Done once: not yet." if int(t.need) == 1 else "%d of %d · %d to go" % [p, int(t.need), int(t.need) - p])
+		_lbl(line, Vector2(rp[0] + 20, ty + 52), Vector2(rp[2] - 40, 26), 17, UiStyle.font_sc, RUBRIC if locked else INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _codex_worlds() -> void:
 	var lp: Array = L.left

@@ -100,7 +100,21 @@ func _initialize() -> void:
 	Combat._kill(cf, cf.enemies[0])
 	Abbey.record_fight(cf)
 	ok(Abbey.codex_depth(cfk) == 2, "codex records a foe slain in a real fight")
-	# reload from disk
+	# card unlocks: a locked card stays out of the reward pool until its task is met
+	var ut: Dictionary = Unlocks.tasks()
+	var uid := ""
+	for id in ut:
+		if ut[id].kind == "tally" and String(ut[id].key).begins_with("status_"):
+			uid = id
+			break
+	ok(uid != "" and Unlocks.is_locked(uid) and not Data.pool(ut[uid].cls).has(uid), "a task-locked card is out of the pool")
+	Unlocks.merge({ut[uid].key: int(ut[uid].need) - 1})
+	Unlocks.check()
+	ok(Unlocks.is_locked(uid), "still locked one short of the task (%d/%d)" % [Unlocks.progress(ut[uid]), int(ut[uid].need)])
+	Unlocks.merge({ut[uid].key: 1})
+	var got_cards := Unlocks.check()
+	ok(got_cards.has(uid) and Data.pool(ut[uid].cls).has(uid), "meeting the task unlocks the card into the pool")
+		# reload from disk
 	Run.meta_load()
 	ok(Run.meta.roster.size() == m.roster.size(), "roster survives a reload")
 	print("FAILS: ", fails)

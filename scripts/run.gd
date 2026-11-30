@@ -306,6 +306,7 @@ static func combat_setup() -> Dictionary:
 ## Writes the fight's outcome back into the run. Returns a summary for the reward screen.
 static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	Abbey.record_fight(s)
+	Unlocks.merge(s.get("tally", {}))   # lifetime counts for the card unlocks, won or lost
 	# every foe slain pays Ostia at the end of the descent, elites and rulers more, so fighting is worth the risk
 	for k in s.get("slain", []):
 		if String(Data.ENEMIES.get(k, {}).get("tier", "foe")) == "foe":
@@ -379,9 +380,47 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 		say("The Pearl of Saint Ysolde is yours.")
 	if tier == "boss":
 		r.outcome = "victory" if objective_met() else "defeat"
+	_fight_feats(s, tier)
 	_queue_rewards(tier, node)
 	save()
 	return sum
+
+## Card-unlock feats and counts from a won fight, then any cards they unlock (announced at the end of the descent).
+static func _fight_feats(s: Dictionary, tier: String) -> void:
+	var tl: Dictionary = s.get("tally", {})
+	if int(s.get("round", 1)) <= 1:
+		Unlocks.feat("one_round")
+	if int(tl.get("taken", 0)) == 0:
+		Unlocks.feat("flawless")
+	if s.heroes.size() == 1 and r.heroes.size() >= 2:
+		Unlocks.feat("last_stand")
+	for h in s.heroes:
+		if h.get("deaths_door", false):
+			Unlocks.feat("deaths_door")
+	if int(tl.get("conj", 0)) >= 5:
+		Unlocks.feat("conj5")
+	if tier == "elite" and int(s.get("round", 1)) <= 3:
+		Unlocks.feat("elite_quick")
+	var keys := {}
+	for h in r.heroes:
+		keys[h.key] = true
+		if not h.dead and String(h.get("subclass", "")) != "":
+			Unlocks.add("pathwins_" + String(h.subclass))
+	if tier == "boss":
+		for k in keys:
+			Unlocks.add("rulers_" + String(k))
+	_note_unlocks()
+
+static func _note_unlocks() -> void:
+	var fresh := Unlocks.check()
+	if fresh.is_empty():
+		return
+	if not r.has("new_cards"):
+		r.new_cards = []
+	r.new_cards += fresh
+	for id in fresh:
+		say("Lucan will want to hear of this: %s can now be found." % Data.CARDS[id].name)
+	meta_save()
 
 static func gold_mult() -> float:
 	var m := 1.0
@@ -468,7 +507,7 @@ static func legendary_choices(h: Dictionary) -> Array:
 	var any := []
 	for id in Data.CARDS:
 		var c: Dictionary = Data.CARDS[id]
-		if c.rarity != "L" or c.cls != h.key or id.ends_with("+") or h.deck.has(id):
+		if c.rarity != "L" or c.cls != h.key or id.ends_with("+") or h.deck.has(id) or Unlocks.is_locked(id):
 			continue
 		any.append(id)
 		if c.get("sub", "") == h.get("subclass", ""):
@@ -717,6 +756,7 @@ static func field_camp(choice: String) -> String:
 	if r.supplies.food < 2:
 		return "Not enough food to make camp (2 needed)."
 	r.supplies.food -= 2
+	r.visited_camp = true   # read by the "win a descent without making camp" card unlock
 	var mult := 0.5 if has_asc("a_heal") else 1.0
 	for h in living():
 		if choice == "rest":
@@ -985,6 +1025,15 @@ static func end_run() -> int:
 	var o := 4 * depth + 20 * int(r.elites_won) + (60 if r.outcome == "victory" else 0)
 	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12
 	if r.outcome == "victory":
+		var keys := {}
+		for h in r.heroes:
+			keys[h.key] = true
+		for k in keys:
+			Unlocks.add("wins_" + String(k))
+		if not r.get("visited_camp", false):
+			Unlocks.feat("no_camp")
+		if r.heroes.all(func(h): return not h.get("dead", false)):
+			Unlocks.feat("full_company")
 		o += int(C.objectives[r.objective].reward)
 		meta.wins = int(meta.get("wins", 0)) + 1
 		var w: String = r.get("world", "drowned")
@@ -1009,6 +1058,7 @@ static func end_run() -> int:
 		r["home_lines"] = home.lines
 	meta.ostia = int(meta.ostia) + o
 	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
+	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
 	meta_save()
 	SaveIO.remove(run_path())
 	return o

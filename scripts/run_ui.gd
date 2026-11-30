@@ -1502,6 +1502,8 @@ func show_end() -> void:
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
+	for cid in Run.r.get("new_cards", []):
+		lines.append("[color=#a9822f]A new card can now be found: %s (%s). Lucan has entered it in the Ledger.[/color]" % [Data.CARDS[cid].name, Data.HEROES[Data.CARDS[cid].cls].name])
 	lines += Run.r.get("home_lines", [])
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
 	var hs: Array = Run.r.heroes

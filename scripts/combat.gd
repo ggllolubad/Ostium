@@ -645,6 +645,8 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		return reason
 	_ev(s, {"t": "act", "unit": h.id, "target": a.get("target", -1), "text": c.name, "card": a.card})
 	_log(s, "%s uses %s." % [h.name, c.name])
+	if not a.get("echo", false):
+		tally(s, "cards_" + String(h.key))
 	_static_tick(s, h)
 	if h.dead:
 		return "actor fell"
@@ -1257,6 +1259,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_ev(s, {"t": "status", "unit": t.id, "text": ("%+d Armor" % n)})
 			_log(s, "%s %s %d Armor." % [t.name, "gains" if n >= 0 else "loses", abs(n)])
 		"ward":
+			if actor.get("side", "") == "hero" and t.side == "hero":
+				tally(s, "ward", max(1, n))
 			var w: int = max(0, n - t.elements["void"])
 			t.ward += w
 			_ev(s, {"t": "status", "unit": t.id, "text": "+%d Ward" % w})
@@ -1724,6 +1728,22 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 			_hurt(s, t, src, t.st.thorns, {})
 	return dealt
 
+## Lifetime tallies for the card unlocks (Unlocks): what the company did in this fight, merged into the save after it.
+## Previews (s.sim) never count.
+static func tally(s: Dictionary, key: String, n: int = 1) -> void:
+	if s.get("sim", false) or n <= 0:
+		return
+	if not s.has("tally"):
+		s.tally = {}
+	s.tally[key] = int(s.tally.get(key, 0)) + n
+
+static func tally_max(s: Dictionary, key: String, n: int) -> void:
+	if s.get("sim", false):
+		return
+	if not s.has("tally"):
+		s.tally = {}
+	s.tally[key] = max(int(s.tally.get(key, 0)), n)
+
 static func _trigger(s: Dictionary, key: String) -> bool:
 	var n: int = s.triggers.get(key, 0)
 	if n >= TRIGGER_LIMIT:
@@ -1762,6 +1782,13 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 	if src != null and typeof(src) == TYPE_DICTIONARY and src.has("id"):
 		t.last_hit_by = src.id
 	_lose_hp(s, t, d)
+	if src != null and typeof(src) == TYPE_DICTIONARY and src.get("side", "") == "hero" and t.side == "enemy":
+		tally(s, "dmg_" + String(src.key), d)
+		tally_max(s, "hit_" + String(src.key), d)
+		if t.dead:
+			tally(s, "kills_" + String(src.key))
+	if t.side == "hero" and d > 0:
+		tally(s, "taken", d)
 	if t.dead and src != null and src.get("side", "") == "hero":
 		add_resolve(src, 12)
 	if RULES.traits and d > 0 and not t.dead and t.side == "enemy" and src != null and src.get("side", "") == "hero" and _trigger(s, "trait_hit_%d" % t.id):
@@ -1864,6 +1891,8 @@ static func _gain_block(s: Dictionary, u: Dictionary, n: int) -> void:
 		return
 	var g: int = max(0, n - u.elements["void"])
 	u.block += g
+	if u.side == "hero":
+		tally(s, "block_" + String(u.key), g)
 	_ev(s, {"t": "block", "unit": u.id, "n": g})
 
 static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
@@ -1876,6 +1905,8 @@ static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
 	var h: int = max(0, n - u.elements.toxin)
 	if u.side == "hero" and u.deaths_door and h > 0:
 		u.deaths_door = false
+	if u.side == "hero":
+		tally(s, "heal", min(h, int(u.max_hp) - int(u.hp)))
 	u.hp = min(u.max_hp, u.hp + h)
 	_ev(s, {"t": "heal", "unit": u.id, "n": h})
 	_log(s, "%s heals %d." % [u.name, h])
@@ -1901,6 +1932,8 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st.fortify = max(t.st.fortify, n)
 		_:
 			t.st[name] = t.st.get(name, 0) + n
+	if src.get("side", "") == "hero":
+		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
 		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [name.capitalize(), ("+%d" % n) if n > 1 else ""]})
 		_log(s, "%s gains %s %d." % [t.name, name.capitalize(), n])
@@ -1954,6 +1987,9 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 		_ev(s, {"t": "status", "unit": t.id, "text": "Ward absorbs %d" % w})
 		if n <= 0:
 			return
+	if src.get("side", "") == "hero" and t.side == "enemy":
+		tally(s, "apply_" + e, n)
+		tally(s, "apply_any", n)
 	if attr == "volatile":
 		var reacted := false
 		for o in Data.ELEMENTS:
@@ -1999,6 +2035,9 @@ static func reaction_key(a: String, b: String) -> String:
 	return "%s+%s" % p
 
 static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, b: String, p: int) -> void:
+	if src.get("side", "") == "hero":
+		tally(s, "conj")
+		tally(s, "conj_" + reaction_key(a, b))
 	var key := reaction_key(a, b)
 	var r: Dictionary = Data.REACTIONS[key]
 	var res: Dictionary = t.get("resist", {})

@@ -1,0 +1,1001 @@
+{
+ "al_aqua_fortis": {
+  "cls": "alchemist",
+  "key": "apply_water",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Water (Soak) to foes"
+ },
+ "al_athanor": {
+  "cls": "alchemist",
+  "hint": "Bring every one of them home.",
+  "key": "full_company",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a descent without losing a hero"
+ },
+ "al_black_death": {
+  "cls": "alchemist",
+  "key": "rulers_alchemist",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with an Alchemist in the company"
+ },
+ "al_boiling_flood": {
+  "cls": "alchemist",
+  "key": "apply_fire",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Fire (Burn) to foes"
+ },
+ "al_draw_the_venom": {
+  "cls": "alchemist",
+  "key": "heal",
+  "kind": "tally",
+  "need": 300,
+  "text": "Heal heroes for 300"
+ },
+ "al_elixir_of_life": {
+  "cls": "alchemist",
+  "key": "hit_alchemist",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Alchemist"
+ },
+ "al_fester": {
+  "cls": "alchemist",
+  "key": "level:alchemist",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise an Alchemist to level 5"
+ },
+ "al_fulminating_gold": {
+  "cls": "alchemist",
+  "key": "apply_lightning",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Lightning (Static) to foes"
+ },
+ "al_leech_jar": {
+  "cls": "alchemist",
+  "hint": "Walk the whole road without rest.",
+  "key": "no_camp",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a descent without making camp"
+ },
+ "al_magnum_opus": {
+  "cls": "alchemist",
+  "key": "ostia_peak",
+  "kind": "progress",
+  "need": 300,
+  "text": "Hold 300 Ostia at once"
+ },
+ "al_marsh_lights": {
+  "cls": "alchemist",
+  "key": "pathwins_plaguewright",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Plaguewright Alchemist in the company"
+ },
+ "al_measured_dose": {
+  "cls": "alchemist",
+  "key": "pathwins_apothecary",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Apothecary Alchemist in the company"
+ },
+ "al_miasmatic_cloud": {
+  "cls": "alchemist",
+  "key": "apply_toxin",
+  "kind": "tally",
+  "need": 160,
+  "text": "Apply 160 Toxin (Toxin) to foes"
+ },
+ "al_panacea": {
+  "cls": "alchemist",
+  "key": "cleared:foundry",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Storm Foundry"
+ },
+ "al_round_of_tonic": {
+  "cls": "alchemist",
+  "key": "block_alchemist",
+  "kind": "tally",
+  "need": 500,
+  "text": "Gain 500 Block with the Alchemist"
+ },
+ "al_solve_et_coagula": {
+  "cls": "alchemist",
+  "key": "wins_alchemist",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with an Alchemist in the company"
+ },
+ "al_spagyric_rain": {
+  "cls": "alchemist",
+  "key": "pathlevel:transmuter",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Transmuter Alchemist to level 6"
+ },
+ "al_tasting_spoon": {
+  "cls": "alchemist",
+  "key": "cleared_n",
+  "kind": "progress",
+  "need": 3,
+  "text": "Clear 3 worlds"
+ },
+ "al_war_tonics": {
+  "cls": "alchemist",
+  "key": "pathlevel:apothecary",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Apothecary Alchemist to level 6"
+ },
+ "al_wormwood": {
+  "cls": "alchemist",
+  "key": "apply_toxin",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Toxin (Toxin) to foes"
+ },
+ "backed_with_silver": {
+  "cls": "hexweaver",
+  "key": "buff_thorns",
+  "kind": "tally",
+  "need": 40,
+  "text": "Gain 40 Thorns across the company"
+ },
+ "bell_book_candle": {
+  "cls": "hexweaver",
+  "hint": "The last one standing tells the tale.",
+  "key": "last_stand",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a fight with only one hero standing"
+ },
+ "blood_for_blood": {
+  "cls": "hexweaver",
+  "key": "pathlevel:pactbound",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Pactbound Hexweaver to level 6"
+ },
+ "blood_on_the_poppets": {
+  "cls": "hexweaver",
+  "key": "status_hex",
+  "kind": "tally",
+  "need": 60,
+  "text": "Apply 60 Hex to foes"
+ },
+ "borrowed_strength": {
+  "cls": "hexweaver",
+  "key": "status_might",
+  "kind": "tally",
+  "need": 30,
+  "text": "Apply 30 Might to foes"
+ },
+ "burn_the_poppet": {
+  "cls": "hexweaver",
+  "key": "status_hex",
+  "kind": "tally",
+  "need": 120,
+  "text": "Apply 120 Hex to foes"
+ },
+ "bw_aegis_of_the_door": {
+  "cls": "bulwark",
+  "key": "ward",
+  "kind": "tally",
+  "need": 100,
+  "text": "Give heroes 100 Ward"
+ },
+ "bw_answer_the_blow": {
+  "cls": "bulwark",
+  "hint": "Some fights are over before they begin.",
+  "key": "one_round",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a fight in its first round"
+ },
+ "bw_barbed_haft": {
+  "cls": "bulwark",
+  "key": "pathlevel:thornguard",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Thornguard Bulwark to level 6"
+ },
+ "bw_barbs_left_in": {
+  "cls": "bulwark",
+  "key": "status_vulnerable",
+  "kind": "tally",
+  "need": 25,
+  "text": "Apply 25 Vulnerable to foes"
+ },
+ "bw_bleed_for_them": {
+  "cls": "bulwark",
+  "key": "buff_thrift",
+  "kind": "tally",
+  "need": 30,
+  "text": "Gain 30 Thrift across the company"
+ },
+ "bw_dig_in": {
+  "cls": "bulwark",
+  "key": "buff_fortify",
+  "kind": "tally",
+  "need": 30,
+  "text": "Gain 30 Fortify across the company"
+ },
+ "bw_glacier_wall": {
+  "cls": "bulwark",
+  "key": "buff_fortify",
+  "kind": "tally",
+  "need": 30,
+  "text": "Gain 30 Fortify across the company"
+ },
+ "bw_patched_with_lead": {
+  "cls": "bulwark",
+  "key": "pathwins_last_bastion",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Last Bastion Bulwark in the company"
+ },
+ "bw_rake_of_thorns": {
+  "cls": "bulwark",
+  "key": "dmg_bulwark",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Bulwark"
+ },
+ "bw_rose_of_iron": {
+  "cls": "bulwark",
+  "key": "hit_bulwark",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Bulwark"
+ },
+ "bw_shatter_the_line": {
+  "cls": "bulwark",
+  "key": "pathwins_ironwarden",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Ironwarden Bulwark in the company"
+ },
+ "bw_shatterguard": {
+  "cls": "bulwark",
+  "key": "dmg_bulwark",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Bulwark"
+ },
+ "bw_still_here": {
+  "cls": "bulwark",
+  "key": "pathlevel:last_bastion",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Last Bastion Bulwark to level 6"
+ },
+ "bw_the_ledger_of_wounds": {
+  "cls": "bulwark",
+  "key": "wins_bulwark",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Bulwark in the company"
+ },
+ "bw_tithe_of_blood": {
+  "cls": "bulwark",
+  "key": "level:bulwark",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Bulwark to level 5"
+ },
+ "bw_undying_watch": {
+  "cls": "bulwark",
+  "key": "block_bulwark",
+  "kind": "tally",
+  "need": 1000,
+  "text": "Gain 1000 Block with the Bulwark"
+ },
+ "bw_vanguard": {
+  "cls": "bulwark",
+  "hint": "Leave the field as whole as you came onto it.",
+  "key": "flawless",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a fight without any hero losing health"
+ },
+ "bw_vengeance": {
+  "cls": "bulwark",
+  "key": "cleared:mire",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Rotmire"
+ },
+ "bw_weight_of_the_door": {
+  "cls": "bulwark",
+  "key": "dmg_bulwark",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Bulwark"
+ },
+ "bw_winter_without_end": {
+  "cls": "bulwark",
+  "key": "rulers_bulwark",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with a Bulwark in the company"
+ },
+ "deaths_ledger": {
+  "cls": "hexweaver",
+  "key": "cleared:fleet",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Icebound Fleet"
+ },
+ "drink_deep": {
+  "cls": "hexweaver",
+  "key": "dmg_hexweaver",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Hexweaver"
+ },
+ "du_barbers_trade": {
+  "cls": "duelist",
+  "hint": "Win with one foot already through the door.",
+  "key": "deaths_door",
+  "kind": "feat",
+  "mystery": true,
+  "need": 1,
+  "text": "Win a fight with a hero on Death's Door"
+ },
+ "du_blade_wheel": {
+  "cls": "duelist",
+  "key": "pathlevel:bladedancer",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Bladedancer Duelist to level 6"
+ },
+ "du_bled_pale": {
+  "cls": "duelist",
+  "key": "level:duelist",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Duelist to level 5"
+ },
+ "du_carry_out_the_sentence": {
+  "cls": "duelist",
+  "key": "dmg_duelist",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Duelist"
+ },
+ "du_catch_the_rhythm": {
+  "cls": "duelist",
+  "key": "buff_momentum",
+  "kind": "tally",
+  "need": 40,
+  "text": "Gain 40 Momentum across the company"
+ },
+ "du_closing_whirl": {
+  "cls": "duelist",
+  "key": "dmg_duelist",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Duelist"
+ },
+ "du_drain_the_bowl": {
+  "cls": "duelist",
+  "key": "heal",
+  "kind": "tally",
+  "need": 150,
+  "text": "Heal heroes for 150"
+ },
+ "du_duellists_eye": {
+  "cls": "duelist",
+  "key": "hit_duelist",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Duelist"
+ },
+ "du_encore": {
+  "cls": "duelist",
+  "key": "pathwins_bladedancer",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Bladedancer Duelist in the company"
+ },
+ "du_final_judgment": {
+  "cls": "duelist",
+  "key": "cleared:baths",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Boiling Baths"
+ },
+ "du_hundred_touches": {
+  "cls": "duelist",
+  "key": "dmg_duelist",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Duelist"
+ },
+ "du_in_the_wake": {
+  "cls": "duelist",
+  "key": "buff_momentum",
+  "kind": "tally",
+  "need": 40,
+  "text": "Gain 40 Momentum across the company"
+ },
+ "du_killing_thrust": {
+  "cls": "duelist",
+  "key": "dmg_duelist",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Duelist"
+ },
+ "du_let_the_fever_out": {
+  "cls": "duelist",
+  "key": "pathwins_bloodletter",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Bloodletter Duelist in the company"
+ },
+ "du_make_an_example": {
+  "cls": "duelist",
+  "key": "status_mark",
+  "kind": "tally",
+  "need": 50,
+  "text": "Apply 50 Mark to foes"
+ },
+ "du_oath_of_the_salle": {
+  "cls": "duelist",
+  "key": "last_stand",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight with only one hero standing"
+ },
+ "du_open_guard": {
+  "cls": "duelist",
+  "key": "buff_taunt",
+  "kind": "tally",
+  "need": 30,
+  "text": "Gain 30 Taunt across the company"
+ },
+ "du_square_tip": {
+  "cls": "duelist",
+  "key": "pathlevel:executioner",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Executioner Duelist to level 6"
+ },
+ "du_the_bowl_runs_over": {
+  "cls": "duelist",
+  "key": "wins_duelist",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Duelist in the company"
+ },
+ "du_the_headsmans_round": {
+  "cls": "duelist",
+  "key": "rulers_duelist",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with a Duelist in the company"
+ },
+ "el_afterglow": {
+  "cls": "elementalist",
+  "key": "ostia_peak",
+  "kind": "progress",
+  "need": 600,
+  "text": "Hold 600 Ostia at once"
+ },
+ "el_brass_reservoir": {
+  "cls": "elementalist",
+  "key": "wins_elementalist",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with an Elementalist in the company"
+ },
+ "el_cascade": {
+  "cls": "elementalist",
+  "key": "conj",
+  "kind": "tally",
+  "need": 30,
+  "text": "Form 30 Conjunctions"
+ },
+ "el_chain_of_sigils": {
+  "cls": "elementalist",
+  "key": "rulers_elementalist",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with an Elementalist in the company"
+ },
+ "el_conflux": {
+  "cls": "elementalist",
+  "key": "dmg_elementalist",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Elementalist"
+ },
+ "el_cross_stroke": {
+  "cls": "elementalist",
+  "key": "level:elementalist",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise an Elementalist to level 5"
+ },
+ "el_deep_cold": {
+  "cls": "elementalist",
+  "key": "cleared_n",
+  "kind": "progress",
+  "need": 6,
+  "text": "Clear 6 worlds"
+ },
+ "el_double_flick": {
+  "cls": "elementalist",
+  "key": "pathwins_catalyst",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Catalyst Elementalist in the company"
+ },
+ "el_every_colour": {
+  "cls": "elementalist",
+  "key": "pathlevel:prismatic",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Prismatic Elementalist to level 6"
+ },
+ "el_feedback": {
+  "cls": "elementalist",
+  "key": "dmg_elementalist",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Elementalist"
+ },
+ "el_fill_the_gaps": {
+  "cls": "elementalist",
+  "key": "apply_any",
+  "kind": "tally",
+  "need": 150,
+  "text": "Apply 150 course stacks to foes"
+ },
+ "el_full_measure": {
+  "cls": "elementalist",
+  "key": "apply_any",
+  "kind": "tally",
+  "need": 150,
+  "text": "Apply 150 course stacks to foes"
+ },
+ "el_full_ring": {
+  "cls": "elementalist",
+  "key": "hit_elementalist",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Elementalist"
+ },
+ "el_shared_pot": {
+  "cls": "elementalist",
+  "key": "cleared:pits",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Sulphur Pits"
+ },
+ "el_stored_breath": {
+  "cls": "elementalist",
+  "key": "elite_quick",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an elite fight within 3 rounds"
+ },
+ "el_strike_the_ring": {
+  "cls": "elementalist",
+  "key": "conj",
+  "kind": "tally",
+  "need": 60,
+  "text": "Form 60 Conjunctions"
+ },
+ "el_under_the_weight": {
+  "cls": "elementalist",
+  "key": "pathlevel:accumulator",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Accumulator Elementalist to level 6"
+ },
+ "el_wash_of_colour": {
+  "cls": "elementalist",
+  "key": "conj5",
+  "kind": "feat",
+  "need": 1,
+  "text": "Form 5 Conjunctions in a single fight"
+ },
+ "el_weigh_the_stacks": {
+  "cls": "elementalist",
+  "key": "dmg_elementalist",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Elementalist"
+ },
+ "el_weight_of_the_vessel": {
+  "cls": "elementalist",
+  "key": "pathwins_accumulator",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Accumulator Elementalist in the company"
+ },
+ "glass_splinters": {
+  "cls": "hexweaver",
+  "key": "deaths_door",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight with a hero on Death's Door"
+ },
+ "hall_of_mirrors": {
+  "cls": "hexweaver",
+  "key": "rulers_hexweaver",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with a Hexweaver in the company"
+ },
+ "lych_gate": {
+  "cls": "hexweaver",
+  "key": "level:hexweaver",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Hexweaver to level 5"
+ },
+ "or_collapse": {
+  "cls": "oracle",
+  "key": "dmg_oracle",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Oracle"
+ },
+ "or_dread_vision": {
+  "cls": "oracle",
+  "key": "apply_void",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Void (Erode) to foes"
+ },
+ "or_forestalled": {
+  "cls": "oracle",
+  "key": "hit_oracle",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Oracle"
+ },
+ "or_pendulum": {
+  "cls": "oracle",
+  "key": "apply_void",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Void (Erode) to foes"
+ },
+ "or_quiet_hour": {
+  "cls": "oracle",
+  "key": "ward",
+  "kind": "tally",
+  "need": 50,
+  "text": "Give heroes 50 Ward"
+ },
+ "or_read_the_signs": {
+  "cls": "oracle",
+  "key": "pathlevel:augur",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Augur Oracle to level 6"
+ },
+ "or_rebuke_the_seen": {
+  "cls": "oracle",
+  "key": "pathwins_augur",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Augur Oracle in the company"
+ },
+ "or_red_harvest": {
+  "cls": "oracle",
+  "key": "dmg_oracle",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Oracle"
+ },
+ "or_repetition": {
+  "cls": "oracle",
+  "key": "pathwins_chronomancer",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Chronomancer Oracle in the company"
+ },
+ "or_reverse_the_glass": {
+  "cls": "oracle",
+  "key": "level:oracle",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise an Oracle to level 5"
+ },
+ "or_scarlet_line": {
+  "cls": "oracle",
+  "key": "pathlevel:fatebinder",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Fatebinder Oracle to level 6"
+ },
+ "or_scatter_the_bones": {
+  "cls": "oracle",
+  "key": "dmg_oracle",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Oracle"
+ },
+ "or_seen_coming": {
+  "cls": "oracle",
+  "key": "block_oracle",
+  "kind": "tally",
+  "need": 500,
+  "text": "Gain 500 Block with the Oracle"
+ },
+ "or_skipped_tooth": {
+  "cls": "oracle",
+  "key": "one_round",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight in its first round"
+ },
+ "or_stolen_hour": {
+  "cls": "oracle",
+  "key": "buff_thrift",
+  "kind": "tally",
+  "need": 60,
+  "text": "Gain 60 Thrift across the company"
+ },
+ "or_stop_time": {
+  "cls": "oracle",
+  "key": "cleared:coast",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Stormwrack Coast"
+ },
+ "or_the_bone_pouch": {
+  "cls": "oracle",
+  "key": "rulers_oracle",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with an Oracle in the company"
+ },
+ "or_the_severed_thread": {
+  "cls": "oracle",
+  "key": "wins_oracle",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with an Oracle in the company"
+ },
+ "or_unwritten": {
+  "cls": "oracle",
+  "key": "apply_void",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Void (Erode) to foes"
+ },
+ "or_written_ahead": {
+  "cls": "oracle",
+  "key": "flawless",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight without any hero losing health"
+ },
+ "passing_bell": {
+  "cls": "hexweaver",
+  "key": "status_doom",
+  "kind": "tally",
+  "need": 80,
+  "text": "Apply 80 Doom to foes"
+ },
+ "rot_from_within": {
+  "cls": "hexweaver",
+  "key": "dmg_hexweaver",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Hexweaver"
+ },
+ "silver_tongue": {
+  "cls": "hexweaver",
+  "key": "status_hex",
+  "kind": "tally",
+  "need": 120,
+  "text": "Apply 120 Hex to foes"
+ },
+ "take_the_curse_in": {
+  "cls": "hexweaver",
+  "key": "pathwins_pactbound",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Pactbound Hexweaver in the company"
+ },
+ "the_final_hour": {
+  "cls": "hexweaver",
+  "key": "pathwins_doomsayer",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Doomsayer Hexweaver in the company"
+ },
+ "the_open_door": {
+  "cls": "hexweaver",
+  "key": "wins_hexweaver",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Hexweaver in the company"
+ },
+ "thiefs_glass": {
+  "cls": "hexweaver",
+  "key": "pathlevel:mirrorhex",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Mirrorhex Hexweaver to level 6"
+ },
+ "toll_the_hour": {
+  "cls": "hexweaver",
+  "key": "dmg_hexweaver",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Hexweaver"
+ },
+ "ve_balanced_hands": {
+  "cls": "vessel",
+  "key": "dmg_vessel",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Vessel"
+ },
+ "ve_conduit": {
+  "cls": "vessel",
+  "key": "dmg_vessel",
+  "kind": "tally",
+  "need": 1500,
+  "text": "Deal 1500 damage with the Vessel"
+ },
+ "ve_even_breath": {
+  "cls": "vessel",
+  "key": "block_vessel",
+  "kind": "tally",
+  "need": 500,
+  "text": "Gain 500 Block with the Vessel"
+ },
+ "ve_flood_the_line": {
+  "cls": "vessel",
+  "key": "pathwins_mouth",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Mouth Vessel in the company"
+ },
+ "ve_full_weight": {
+  "cls": "vessel",
+  "key": "pathlevel:hearth",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Hearth Vessel to level 6"
+ },
+ "ve_gather_the_inks": {
+  "cls": "vessel",
+  "key": "block_vessel",
+  "kind": "tally",
+  "need": 500,
+  "text": "Gain 500 Block with the Vessel"
+ },
+ "ve_gilt_edge": {
+  "cls": "vessel",
+  "key": "level:vessel",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Vessel to level 5"
+ },
+ "ve_illuminated_initial": {
+  "cls": "vessel",
+  "key": "dmg_vessel",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Vessel"
+ },
+ "ve_keep_the_hours": {
+  "cls": "vessel",
+  "key": "hit_vessel",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Vessel"
+ },
+ "ve_lay_it_down": {
+  "cls": "vessel",
+  "key": "dmg_vessel",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Vessel"
+ },
+ "ve_lend_weight": {
+  "cls": "vessel",
+  "key": "pathwins_hearth",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Hearth Vessel in the company"
+ },
+ "ve_mothers_place": {
+  "cls": "vessel",
+  "key": "rulers_vessel",
+  "kind": "tally",
+  "need": 3,
+  "text": "Slay 3 rulers with a Vessel in the company"
+ },
+ "ve_sealed_skin": {
+  "cls": "vessel",
+  "key": "cleared:rime",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear The Sundered Rime"
+ },
+ "ve_six_rays": {
+  "cls": "vessel",
+  "key": "pathlevel:whole",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Whole Vessel to level 6"
+ },
+ "ve_swallow_whole": {
+  "cls": "vessel",
+  "key": "elite_quick",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an elite fight within 3 rounds"
+ },
+ "ve_the_weighing": {
+  "cls": "vessel",
+  "key": "dmg_vessel",
+  "kind": "tally",
+  "need": 3000,
+  "text": "Deal 3000 damage with the Vessel"
+ },
+ "ve_unclench": {
+  "cls": "vessel",
+  "key": "heal",
+  "kind": "tally",
+  "need": 150,
+  "text": "Heal heroes for 150"
+ },
+ "ve_upright": {
+  "cls": "vessel",
+  "key": "conj5",
+  "kind": "feat",
+  "need": 1,
+  "text": "Form 5 Conjunctions in a single fight"
+ },
+ "ve_warm_room": {
+  "cls": "vessel",
+  "key": "buff_thrift",
+  "kind": "tally",
+  "need": 30,
+  "text": "Gain 30 Thrift across the company"
+ },
+ "ve_whole_conjunction": {
+  "cls": "vessel",
+  "key": "wins_vessel",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Vessel in the company"
+ },
+ "witching_hour": {
+  "cls": "hexweaver",
+  "key": "hit_hexweaver",
+  "kind": "tally",
+  "max": true,
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Hexweaver"
+ }
+}
