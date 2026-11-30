@@ -942,24 +942,61 @@ func _codex_bestiary() -> void:
 		dr.texture = load(fp)
 		dr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		dr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		dr.position = Vector2(rp[0] + rp[2] / 2 - 180, rp[1] + 100)
-		dr.size = Vector2(360, 230)
+		dr.position = Vector2(rp[0] + rp[2] / 2 - 130, rp[1] + 100)
+		dr.size = Vector2(260, 150)
 		dr.self_modulate = Color(0.62, 0.48, 0.34, 0.9) if d >= 2 else Color(0.2, 0.15, 0.1, 0.55)
 		dr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_child(dr)
 	if d >= 2:
-		_rich("[i]%s[/i]" % e.get("lore", ""), Vector2(rp[0] + 20, rp[1] + 340), Vector2(rp[2] - 40, 100), 16)
+		_rich("[center][i]%s[/i][/center]" % e.get("lore", ""), Vector2(rp[0] + 20, rp[1] + 256), Vector2(rp[2] - 40, 46), 15)
 	else:
-		_lbl("Slay one, and Lucan can write what it is.", Vector2(rp[0] + 20, rp[1] + 330), Vector2(rp[2] - 40, 60), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Slay one, and Lucan can write what it is and what it does.", Vector2(rp[0] + 20, rp[1] + 258), Vector2(rp[2] - 40, 40), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	# what it does: move names once met (the Ordo shows them), every move written out once slain, its traits too,
+	# and a ruler's phases once fully known (slain 3 or studied)
+	var mv := _rich(_codex_moves(e, d), Vector2(rp[0] + 20, rp[1] + 306), Vector2(rp[2] - 40, 230), 15)
+	mv.scroll_active = true
+	mv.mouse_filter = Control.MOUSE_FILTER_STOP
 	var res: Dictionary = e.get("resist", {})
 	if d >= 3:
 		var parts := []
 		for el in res:
 			parts.append("%s %s" % [str(el).capitalize(), ("resists" if float(res[el]) < 1.0 else "suffers") if res[el] is float or res[el] is int else str(res[el])])
-		_lbl("Courses: " + (", ".join(parts) if not parts.is_empty() else "no element troubles it more than another."), Vector2(rp[0] + 20, rp[1] + 440), Vector2(rp[2] - 40, 70), 17, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Courses: " + (", ".join(parts) if not parts.is_empty() else "no element troubles it more than another."), Vector2(rp[0] + 20, rp[1] + 548), Vector2(rp[2] - 40, 60), 16, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
-		_lbl("Its courses are unknown (slay %d, or commission a study)." % int(Abbey.A.scriptorium.reveal_kills), Vector2(rp[0] + 20, rp[1] + 440), Vector2(rp[2] - 40, 50), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-		_btn("Commission a study · %d" % int(Abbey.A.scriptorium.study), Vector2(rp[0] + rp[2] / 2 - 150, rp[1] + 500), Vector2(300, 44), func(): act(Abbey.study(k)), int(Run.meta.ostia) >= int(Abbey.A.scriptorium.study), "Lucan writes out everything the order knows of it.")
+		_lbl("Its courses%s are unknown (slay %d, or commission a study)." % [" and phases" if not e.get("phases", []).is_empty() else "", int(Abbey.A.scriptorium.reveal_kills)], Vector2(rp[0] + 20, rp[1] + 546), Vector2(rp[2] - 40, 40), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_btn("Commission a study · %d" % int(Abbey.A.scriptorium.study), Vector2(rp[0] + rp[2] / 2 - 150, rp[1] + 588), Vector2(300, 44), func(): act(Abbey.study(k)), int(Run.meta.ostia) >= int(Abbey.A.scriptorium.study), "Lucan writes out everything the order knows of it.")
+
+## The Codex's account of a foe's moves, traits and phases, as much as the order has learned (depth 1-3).
+func _codex_moves(e: Dictionary, d: int) -> String:
+	var ints: Dictionary = e.get("intents", {})
+	var lines := []
+	if d < 2:
+		var names := []
+		for k in ints:
+			names.append(String(ints[k].name))
+		lines.append("[b]Moves seen:[/b] " + ", ".join(names))
+		lines.append("[i][color=#7a5a3a]Slay one to learn what each does.[/color][/i]")
+		return "\n".join(lines)
+	lines.append("[b]Moves[/b]")
+	for k in ints:
+		var it: Dictionary = ints[k]
+		lines.append("[b]%s[/b] (%s): %s" % [it.name, it.get("kind", "attack"), it.get("text", "")])
+	var traits: Array = e.get("traits", [])
+	if not traits.is_empty():
+		lines.append("")
+		lines.append("[b]Traits[/b]")
+		for t in traits:
+			lines.append("[b]%s[/b]: %s" % [t.get("name", ""), t.get("text", "")])
+	var phases: Array = e.get("phases", [])
+	if not phases.is_empty():
+		lines.append("")
+		if d >= 3:
+			lines.append("[b]Phases[/b]")
+			for ph in phases:
+				lines.append("[b]At %d%% health[/b]: %s" % [int(ph.at), ph.get("text", "")])
+		else:
+			lines.append("[i][color=#7a5a3a]It changes as it weakens. Lucan needs more to say how.[/color][/i]")
+	return "\n".join(lines)
 
 func _codex_worlds() -> void:
 	var lp: Array = L.left
