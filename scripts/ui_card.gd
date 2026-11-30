@@ -401,6 +401,12 @@ static func _attuned_elem(m: Node, hid: int) -> String:
 	if st.is_empty():
 		return ""
 	var u := Combat.find(st, hid)
+	# while planning, cards show the course the hero will hold once the queued Ordo has played: queue an Attune to
+	# Frost and the hand's attuned cards turn Frost at once (playtest 2026-11-30)
+	if "preview" in m and "resolving" in m and not m.resolving and not (m.preview as Dictionary).is_empty():
+		var pu := Combat.find(m.preview.state, hid)
+		if not pu.is_empty():
+			u = pu
 	if u.is_empty():
 		return ""
 	return Data.ELEMENTS[int(u.get("attuned", 0)) % Data.ELEMENTS.size()]
