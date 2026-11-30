@@ -474,12 +474,22 @@ static func record_fight(s: Dictionary) -> void:
 	if Run.meta.is_empty():
 		return
 	var foes: Dictionary = Run.meta.get("codex", {}).get("foes", {})
-	for e in s.get("enemies", []):
-		var f: Array = foes.get(e.key, [0, 0])
+	# slain foes are taken out of s.enemies when they fall, so the fight keeps its own lists of who was met and slain
+	var met: Array = s.get("met", [])
+	var slain: Array = s.get("slain", [])
+	if met.is_empty():   # a fight saved before these lists existed
+		for e in s.get("enemies", []):
+			met.append(e.key)
+			if e.get("dead", false) or int(e.get("hp", 1)) <= 0:
+				slain.append(e.key)
+	for k in met:
+		var f: Array = foes.get(k, [0, 0])
 		f[0] = int(f[0]) + 1
-		if e.get("dead", false) or int(e.get("hp", 1)) <= 0:
-			f[1] = int(f[1]) + 1
-		foes[e.key] = f
+		foes[k] = f
+	for k in slain:
+		var f: Array = foes.get(k, [0, 0])
+		f[1] = int(f[1]) + 1
+		foes[k] = f
 	if Run.meta.has("codex"):
 		Run.meta.codex.foes = foes
 

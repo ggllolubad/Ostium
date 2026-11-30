@@ -94,6 +94,12 @@ func _initialize() -> void:
 	# Codex
 	Abbey.record_fight({"enemies": [{"key": Data.ENEMIES.keys()[0], "dead": true}]})
 	ok(Abbey.codex_depth(Data.ENEMIES.keys()[0]) == 2, "codex records a kill")
+	# a real fight: the slain foe has left s.enemies by the time it is recorded
+	var cfk: String = Data.ENEMIES.keys()[1]
+	var cf := Combat.new_state(["bulwark"], [cfk], 3)
+	Combat._kill(cf, cf.enemies[0])
+	Abbey.record_fight(cf)
+	ok(Abbey.codex_depth(cfk) == 2, "codex records a foe slain in a real fight")
 	# reload from disk
 	Run.meta_load()
 	ok(Run.meta.roster.size() == m.roster.size(), "roster survives a reload")

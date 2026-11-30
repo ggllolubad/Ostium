@@ -63,6 +63,9 @@ static func _make_enemy(s: Dictionary, key: String) -> Dictionary:
 		"resist": d.get("resist", {}).duplicate(), "flags": d.get("flags", []).duplicate(), "used_once": {},
 		"postponed_last": false}, true)
 	u.plate = armor_cap(u)   # summoned mid-round foes arrive with full plating
+	if not s.has("met"):
+		s.met = []
+	s.met.append(key)   # every foe that ever stood in the fight, for the Codex (slain foes leave s.enemies)
 	return u
 
 # ------------------------------------------------------------------ run setup
@@ -1828,6 +1831,10 @@ static func _kill(s: Dictionary, u: Dictionary) -> void:
 	_log(s, "%s falls." % u.name)
 	side_arr(s, u).erase(u)
 	s.enemy_queue.erase(u.id)
+	if u.side == "enemy":
+		if not s.has("slain"):
+			s.slain = []
+		s.slain.append(u.key)
 	for o in s.heroes + s.enemies:
 		if o.guarded_by == u.id:
 			o.guarded_by = -1
