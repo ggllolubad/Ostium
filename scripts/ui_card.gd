@@ -386,10 +386,7 @@ func _kw_on(meta: Variant) -> void:
 	_kw_tip.pivot_offset = Vector2(0, 0)
 	_kw_tip.scale = Vector2(1.0, 0.05)
 	_kw_tip.create_tween().tween_property(_kw_tip, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var gp := get_global_rect()
-	_kw_tip.global_position = Vector2(clamp(gp.end.x + 6, 4, 1600 - 254), clamp(gp.position.y + 40, 4, 900))
-	if gp.end.x + 260 > 1600:
-		_kw_tip.global_position.x = gp.position.x - 256
+	UiStyle.keep_on_screen(_kw_tip, get_global_rect())
 
 func _kw_off(_meta: Variant) -> void:
 	if _kw_tip != null and is_instance_valid(_kw_tip):

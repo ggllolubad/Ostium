@@ -1257,7 +1257,7 @@ func _slot_detail(i: int) -> void:
 	slot_detail_r.text = t
 	slot_detail.visible = true
 	slot_detail.reset_size()
-	slot_detail.position = Vector2(clamp(get_global_mouse_position().x - 170, 8, 1240), 600 - slot_detail.size.y - 6)
+	slot_detail.position = Vector2(clamp(get_global_mouse_position().x - slot_detail.size.x / 2.0, 8, 1600 - slot_detail.size.x - 8), 600 - slot_detail.size.y - 6)
 
 func _clear(n: Node) -> void:
 	for c in n.get_children():

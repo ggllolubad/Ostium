@@ -115,6 +115,14 @@ static func write_in(l: CanvasItem, dur := 0.6, delay := 0.06) -> void:
 	tw.tween_callback(func(): if is_instance_valid(l) and l.material == m: l.material = null)
 
 static func _tooltip(l: Label) -> void:
+	# size the popup on the whole text, so Godot's edge flip works, then write it out inside that size
+	l.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	var longest := 0
+	for line in l.text.split("\n"):
+		longest = max(longest, line.length())
+	if longest > 60:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 420.0   # long tips wrap instead of running a single line off the screen
 	l.visible_ratio = 0.0
 	var tw := l.create_tween()
 	tw.tween_property(l, "visible_ratio", 1.0, clamp(l.text.length() / 260.0, 0.12, 0.35))

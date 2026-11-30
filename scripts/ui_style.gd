@@ -246,3 +246,22 @@ static func _r(a: Array) -> String:
 		p.append(str(x))
 	return "-".join(p) if p.size() > 1 else (p[0] if p.size() == 1 else "-")
 
+## Puts a hover panel beside an anchor rect, flipping to the other side or upward near a screen edge so it never
+## runs off the screen. Runs again next frame, once rich text inside it knows its height.
+static func keep_on_screen(c: Control, anchor: Rect2, gap := 6.0, drop := 40.0) -> void:
+	var place := func():
+		if not is_instance_valid(c) or not c.is_inside_tree():
+			return
+		c.reset_size()
+		var vs: Vector2 = c.get_viewport_rect().size
+		var sz: Vector2 = c.size
+		var x: float = anchor.end.x + gap
+		if x + sz.x > vs.x - 4.0:
+			x = anchor.position.x - gap - sz.x
+		var y: float = anchor.position.y + drop
+		if y + sz.y > vs.y - 4.0:
+			y = anchor.end.y - sz.y - drop
+		c.global_position = Vector2(clamp(x, 4.0, max(4.0, vs.x - sz.x - 4.0)), clamp(y, 4.0, max(4.0, vs.y - sz.y - 4.0)))
+	place.call()
+	place.call_deferred()
+
