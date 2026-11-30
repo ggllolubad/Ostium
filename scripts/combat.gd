@@ -835,7 +835,7 @@ static func _static_tick(s: Dictionary, u: Dictionary) -> void:
 	var st: int = u.elements.lightning
 	if st > 0:
 		_ev(s, {"t": "status", "unit": u.id, "text": "Static"})
-		_hurt(s, null, u, st, {"true": false})
+		_hurt(s, null, u, st, {"true": true})   # magical, like Burn: past Block and Armor
 
 # ------------------------------------------------------------------ quantities and conditions
 ## A named quantity read by card scaling ("per") and conditions ("if"). "t." prefix reads the target.
@@ -2199,7 +2199,7 @@ static func end_round(s: Dictionary) -> void:
 		if burn > 0:
 			_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
 			_log(s, "%s burns." % u.name)
-			_hurt(s, null, u, burn, {"pierce": u.hollow})
+			_hurt(s, null, u, burn, {"true": true})   # magical: Block and Armor stop physical harm only; Ward is the answer to elements
 		if not u.dead and u.st.bleed > 0:
 			_ev(s, {"t": "status", "unit": u.id, "text": "Bleed"})
 			_log(s, "%s bleeds." % u.name)
