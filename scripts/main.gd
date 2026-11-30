@@ -673,10 +673,18 @@ func _make_view(u: Dictionary) -> void:
 	unit_views[u.id] = v
 
 func _layout_units(animate := true) -> void:
+	# any unit without a figure (a foe summoned mid-fight) gets one, placed at once rather than sliding in from a corner
+	var fresh_views := {}
+	for u in s.heroes + s.enemies:
+		if not u.dead and not unit_views.has(u.id):
+			_make_view(u)
+			fresh_views[u.id] = true
+			unit_views[u.id].modulate.a = 0.0
+			unit_views[u.id].create_tween().tween_property(unit_views[u.id], "modulate:a", 1.0, 0.35)
 	var hx: Array = HERO_X[clamp(s.heroes.size(), 1, 4)]
 	var hroom: float = 0.0 if hx.size() < 2 else abs(float(hx[0]) - float(hx[1])) * 0.86
 	for i in s.heroes.size():
-		_place(s.heroes[i], hx[i], animate)
+		_place(s.heroes[i], hx[i], animate and not fresh_views.has(s.heroes[i].id))
 		if unit_views.has(s.heroes[i].id):
 			unit_views[s.heroes[i].id].set_room(hroom)
 	var total := 0
@@ -689,7 +697,7 @@ func _layout_units(animate := true) -> void:
 		var x := 0.0
 		for k in sp:
 			x += xs[min(slot + k, xs.size() - 1)]
-		_place(e, x / sp, animate)
+		_place(e, x / sp, animate and not fresh_views.has(e.id))
 		if unit_views.has(e.id):
 			unit_views[e.id].set_room(0.0 if xs.size() < 2 else abs(float(xs[1]) - float(xs[0])) * 0.86 * sp)
 		slot += sp
@@ -1667,6 +1675,13 @@ func _play_events() -> void:
 			"move":
 				_layout_units()
 				await get_tree().create_timer(0.25).timeout
+			"summon":
+				_layout_units()
+				var sv: UiUnit = unit_views.get(ev.unit)
+				if sv != null:
+					_float(sv, ev.text, UiStyle.BROWN, 17, 120)
+				_sync_views()
+				await get_tree().create_timer(0.35).timeout
 			"status", "fizzle":
 				if v != null:
 					_float(v, ev.text, UiStyle.BROWN if ev.t == "status" else UiStyle.DISABLED_INK, 17, 120)
