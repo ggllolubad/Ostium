@@ -1304,9 +1304,14 @@
 "t": "status",
 "n": 2,
 "s": "hex"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "3 Toxin and 2 Hex to the rearmost hero"
+"text": "3 Toxin and 2 Hex to the rearmost hero; gains 3 Ward"
 },
 "raise": {
 "name": "Raise the Dead",
@@ -1489,6 +1494,18 @@
 }
 ],
 "text": "14 stress to the most wounded hero"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 4
+}
+],
+"text": "4 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -1503,6 +1520,11 @@
 },
 {
 "use": "water",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -2630,9 +2652,14 @@
 "n": 2,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next 2 hits"
+"text": "dodges the next 2 hits; gains 2 Ward"
 }
 },
 "ai": [
@@ -3039,6 +3066,18 @@
 }
 ],
 "text": "heals 6"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -3054,6 +3093,11 @@
 },
 {
 "use": "examine",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -3138,6 +3182,18 @@
 }
 ],
 "text": "Every foe: 4 Block"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -3147,6 +3203,11 @@
 },
 {
 "use": "bless",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -6664,9 +6725,14 @@
 "t": "summon",
 "e": "storm_petrels",
 "max": 2
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "calls Storm Petrels"
+"text": "calls Storm Petrels; gains 4 Ward"
 },
 "lash": {
 "name": "Knotted Cord",
@@ -7001,6 +7067,18 @@
 }
 ],
 "text": "4 stress to the hero holding the most cards; puts Sewn Shut in their hand"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 4
+}
+],
+"text": "4 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -7015,6 +7093,11 @@
 },
 {
 "use": "sermon",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -7432,9 +7515,14 @@
 {
 "t": "stress",
 "n": 5
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "5 stress to every hero"
+"text": "5 stress to every hero; gains 2 Ward"
 },
 "lure": {
 "name": "Lure",
@@ -8142,6 +8230,18 @@
 }
 ],
 "text": "gains 8 Block"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -8159,6 +8259,11 @@
 "use": "bow",
 "if": "hp_pct<50",
 "not_twice": true
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "kiss"
@@ -8396,6 +8501,18 @@
 }
 ],
 "text": "heals 6"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -8410,6 +8527,11 @@
 },
 {
 "use": "note",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -8711,9 +8833,14 @@
 {
 "t": "block",
 "n": 16
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 16 Block"
+"text": "gains 16 Block; gains 4 Ward"
 },
 "knell": {
 "name": "Knell",
@@ -8880,9 +9007,14 @@
 "n": 1,
 "s": "charge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "calls Brine Siren, builds 1 Daughters"
+"text": "calls Brine Siren, builds 1 Daughters; gains 4 Ward"
 },
 "lullaby": {
 "name": "Lullaby",
@@ -10364,9 +10496,14 @@
 {
 "t": "stress",
 "n": 9
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "9 stress to every hero"
+"text": "9 stress to every hero; gains 3 Ward"
 },
 "lunge": {
 "name": "Lunge and Bite",
@@ -11265,9 +11402,14 @@
 {
 "t": "block",
 "n": 16
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 16 Block"
+"text": "gains 16 Block; gains 4 Ward"
 },
 "cut": {
 "name": "Cut Loose",
@@ -11932,9 +12074,14 @@
 {
 "t": "block",
 "n": 4
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit, gains 4 Block"
+"text": "dodges the next hit, gains 4 Block; gains 2 Ward"
 }
 },
 "ai": [
@@ -13654,9 +13801,14 @@
 {
 "t": "block",
 "n": 16
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 16 Block"
+"text": "gains 16 Block; gains 4 Ward"
 },
 "ferns": {
 "name": "The Cables Sing",
@@ -13929,9 +14081,14 @@
 "n": 1,
 "e": "void",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "1 Toxin and 1 Volatile Erode to every hero"
+"text": "1 Toxin and 1 Volatile Erode to every hero; gains 4 Ward"
 },
 "renew": {
 "name": "Renewal",
@@ -14242,9 +14399,14 @@
 {
 "t": "stress",
 "n": 4
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "1 Toxin, 1 Erode and 4 stress to every hero"
+"text": "1 Toxin, 1 Erode and 4 stress to every hero; gains 4 Ward"
 },
 "sleep": {
 "name": "The Sleeping Spore",
@@ -14761,9 +14923,14 @@
 {
 "t": "heal",
 "n": 8
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "Every foe: heals 8"
+"text": "Every foe: heals 8; gains 3 Ward"
 },
 "sow": {
 "name": "Sow Blight",
@@ -14939,9 +15106,14 @@
 "n": 4,
 "s": "regen",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 12 Block, regenerates 4"
+"text": "gains 12 Block, regenerates 4; gains 3 Ward"
 }
 },
 "ai": [
@@ -15489,9 +15661,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit"
+"text": "dodges the next hit; gains 2 Ward"
 }
 },
 "ai": [
@@ -16641,9 +16818,14 @@
 {
 "t": "clear",
 "s": "charge"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "6, 2 Toxin and 6 stress to the most stressed hero; spends its The Rod Dips"
+"text": "6, 2 Toxin and 6 stress to the most stressed hero; spends its The Rod Dips; gains 2 Ward"
 },
 "fork": {
 "name": "Hazel Fork",
@@ -18100,9 +18282,14 @@
 "t": "summon",
 "e": "spire_wasps",
 "max": 2
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "calls Spire Wasps"
+"text": "calls Spire Wasps; gains 4 Ward"
 },
 "burn": {
 "name": "The Shared Burn",
@@ -18610,9 +18797,14 @@
 {
 "t": "stress",
 "n": 8
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "8 stress to the rearmost hero"
+"text": "8 stress to the rearmost hero; gains 2 Ward"
 },
 "pool": {
 "name": "Poison the Water",
@@ -19451,9 +19643,14 @@
 {
 "t": "cleanse",
 "n": 4
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "The most wounded foe: cleanses 4"
+"text": "The most wounded foe: cleanses 4; gains 2 Ward"
 },
 "feast": {
 "name": "Funeral Feast",
@@ -19865,6 +20062,18 @@
 }
 ],
 "text": "7, 2 Toxin and 3 stress to the rearmost hero"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 4
+}
+],
+"text": "4 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -19880,6 +20089,11 @@
 {
 "use": "brew",
 "every": 2
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "curse"
@@ -20283,9 +20497,14 @@
 {
 "t": "block",
 "n": 16
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 16 Block"
+"text": "gains 16 Block; gains 4 Ward"
 }
 },
 "ai": [
@@ -21295,6 +21514,18 @@
 }
 ],
 "text": "Every foe: cleanses 2"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -21311,6 +21542,11 @@
 {
 "use": "censer",
 "every": 3
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "cage"
@@ -22455,6 +22691,18 @@
 }
 ],
 "text": "5 stress to every hero"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 4
+}
+],
+"text": "4 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -22474,6 +22722,11 @@
 {
 "use": "pray",
 "every": 3
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "staff"
@@ -23240,9 +23493,14 @@
 {
 "t": "stress",
 "n": 10
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "10 stress to every hero"
+"text": "10 stress to every hero; gains 4 Ward"
 },
 "hollow": {
 "name": "Hollow Flame",
@@ -23789,9 +24047,14 @@
 "n": 1,
 "e": "fire",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "1 Erode and 1 Volatile Burn to the rearmost hero; drags them forward 3, takes their Block"
+"text": "1 Erode and 1 Volatile Burn to the rearmost hero; drags them forward 3, takes their Block; gains 4 Ward"
 },
 "call": {
 "name": "Call a Penitent",
@@ -24001,9 +24264,14 @@
 "t": "status",
 "n": 2,
 "s": "mark"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "8 stress and Mark to the most stressed hero"
+"text": "8 stress and Mark to the most stressed hero; gains 3 Ward"
 },
 "sentence": {
 "name": "The Sentence",
@@ -24180,9 +24448,14 @@
 "n": 2,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 10 Block, dodges the next 2 hits"
+"text": "gains 10 Block, dodges the next 2 hits; gains 3 Ward"
 }
 },
 "ai": [
@@ -24440,9 +24713,14 @@
 "n": 1,
 "e": "fire",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Burn to every hero"
+"text": "1 Burn to every hero; gains 3 Ward"
 },
 "poker": {
 "name": "Fire-Iron",
@@ -24794,6 +25072,18 @@
 }
 ],
 "text": "Every foe: 5 Block"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -24809,6 +25099,11 @@
 {
 "use": "cense",
 "every": 4,
+"offset": 1
+},
+{
+"use": "ward_ally",
+"every": 3,
 "offset": 1
 },
 {
@@ -24879,9 +25174,14 @@
 "n": 1,
 "e": "void",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "1 Erode to every hero"
+"text": "1 Erode to every hero; gains 2 Ward"
 },
 "gutter": {
 "name": "Gutter",
@@ -25152,9 +25452,14 @@
 "n": 1,
 "e": "fire",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "5, 1 Erode and 1 Volatile Burn to the front hero; shoves them back 1"
+"text": "5, 1 Erode and 1 Volatile Burn to the front hero; shoves them back 1; gains 2 Ward"
 },
 "stamp": {
 "name": "Stamp",
@@ -25492,6 +25797,18 @@
 }
 ],
 "text": "1 Might to every foe"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -25518,6 +25835,11 @@
 "use": "relic",
 "every": 5,
 "offset": 2
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "ash"
@@ -25954,9 +26276,14 @@
 "s": "dodge",
 "n": 2,
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next 2 hits"
+"text": "dodges the next 2 hits; gains 2 Ward"
 }
 },
 "ai": [
@@ -26999,9 +27326,14 @@
 "n": 1,
 "e": "frost",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Volatile Burn and 1 Volatile Weaken to every hero"
+"text": "1 Volatile Burn and 1 Volatile Weaken to every hero; gains 3 Ward"
 },
 "mend": {
 "name": "Two Voices",
@@ -27636,9 +27968,14 @@
 {
 "t": "block",
 "n": 20
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 20 Block"
+"text": "gains 20 Block; gains 4 Ward"
 },
 "hand": {
 "name": "The Hanging Hand",
@@ -28238,9 +28575,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit"
+"text": "dodges the next hit; gains 2 Ward"
 },
 "ray": {
 "name": "Cold Ray",
@@ -28327,9 +28669,14 @@
 {
 "t": "heal",
 "n": 6
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "Every foe: heals 6"
+"text": "Every foe: heals 6; gains 2 Ward"
 },
 "absolve": {
 "name": "Cold Absolution",
@@ -28438,9 +28785,14 @@
 "n": 1,
 "e": "frost",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "4 and 1 Volatile Weaken to the front hero"
+"text": "4 and 1 Volatile Weaken to the front hero; gains 2 Ward"
 },
 "reap": {
 "name": "Peel Off the Snow",
@@ -29004,9 +29356,14 @@
 {
 "t": "block",
 "n": 8
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 8 Block"
+"text": "gains 8 Block; gains 2 Ward"
 }
 },
 "ai": [
@@ -29531,6 +29888,18 @@
 }
 ],
 "text": "heals 15"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 4
+}
+],
+"text": "4 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -29552,6 +29921,11 @@
 "use": "dance",
 "every": 4,
 "offset": 3
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "beater"
@@ -29743,9 +30117,14 @@
 {
 "t": "stress",
 "n": 8
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "8 stress to every hero"
+"text": "8 stress to every hero; gains 4 Ward"
 },
 "chill": {
 "name": "Stop the Warmth",
@@ -30155,9 +30534,14 @@
 "t": "summon",
 "e": "hollow_wanderer",
 "max": 3
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "calls Hollow Wanderer"
+"text": "calls Hollow Wanderer; gains 4 Ward"
 },
 "stitch": {
 "name": "The Stitch",
@@ -30460,9 +30844,14 @@
 "n": 2,
 "e": "void",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "2 Erode to the hero in rank 2"
+"text": "2 Erode to the hero in rank 2; gains 4 Ward"
 },
 "burns": {
 "name": "The Burns",
@@ -31059,9 +31448,14 @@
 {
 "t": "block",
 "n": 6
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Might to every foe; 6 Block"
+"text": "1 Might to every foe; 6 Block; gains 3 Ward"
 },
 "spear": {
 "name": "Strike Down the Spear",
@@ -31241,9 +31635,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 12 Block, dodges the next hit"
+"text": "gains 12 Block, dodges the next hit; gains 3 Ward"
 }
 },
 "ai": [
@@ -31366,9 +31765,14 @@
 {
 "t": "block",
 "n": 12
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 12 Block"
+"text": "gains 12 Block; gains 3 Ward"
 }
 },
 "ai": [
@@ -31478,9 +31882,14 @@
 {
 "t": "stress",
 "n": 4
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Erode and 4 stress to every hero"
+"text": "1 Erode and 4 stress to every hero; gains 3 Ward"
 },
 "balance": {
 "name": "Even the Scales",
@@ -31667,9 +32076,14 @@
 "n": 1,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "1 Static to every hero"
+"text": "1 Static to every hero; gains 2 Ward"
 },
 "arc": {
 "name": "Arc",
@@ -31796,9 +32210,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit"
+"text": "dodges the next hit; gains 2 Ward"
 }
 },
 "ai": [
@@ -32050,9 +32469,14 @@
 {
 "t": "stress",
 "n": 5
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "5 stress to every hero"
+"text": "5 stress to every hero; gains 2 Ward"
 },
 "proclaim": {
 "name": "Proclamation",
@@ -32478,9 +32902,14 @@
 {
 "t": "block",
 "n": 4
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "Every foe: 4 Block"
+"text": "Every foe: 4 Block; gains 2 Ward"
 },
 "tinder": {
 "name": "Tinderbox",
@@ -32901,9 +33330,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit"
+"text": "dodges the next hit; gains 2 Ward"
 }
 },
 "ai": [
@@ -33049,9 +33483,14 @@
 "t": "status",
 "n": 1,
 "s": "lockdown"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "1 Lockdown to a random hero"
+"text": "1 Lockdown to a random hero; gains 2 Ward"
 },
 "quill": {
 "name": "Quill Flick",
@@ -33767,9 +34206,14 @@
 "n": 1,
 "e": "frost",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Lockdown and 1 Weaken to the hero who led the last Ordo"
+"text": "1 Lockdown and 1 Weaken to the hero who led the last Ordo; gains 3 Ward"
 },
 "rewind": {
 "name": "Rewind",
@@ -34601,9 +35045,14 @@
 {
 "t": "block",
 "n": 14
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 14 Block"
+"text": "gains 14 Block; gains 4 Ward"
 },
 "wave": {
 "name": "The Wave Breaks",
@@ -34774,9 +35223,14 @@
 "t": "status",
 "n": 1,
 "s": "stun"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "6 and Stun to the front hero"
+"text": "6 and Stun to the front hero; gains 4 Ward"
 },
 "sight2": {
 "name": "Sighted: Rank 2",
