@@ -1369,7 +1369,9 @@ func _pick_course(a: Dictionary) -> void:
 		var el: String = Data.ELEMENTS[i]
 		var b := Button.new()
 		b.text = el.capitalize() + ("  (attuned)" if i == now else "")
-		b.custom_minimum_size = Vector2(96, 44)
+		b.icon = UiStyle.icon("e_" + el)   # each course's sigil beside its name
+		b.add_theme_constant_override("icon_max_width", 26)
+		b.custom_minimum_size = Vector2(110, 48)
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = bar_now and i == now
 		var ci := i
