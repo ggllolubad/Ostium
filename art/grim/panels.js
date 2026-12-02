@@ -176,6 +176,8 @@ function shell(K, bg) {
     a.raw(`<path d="M${sx} ${sy} L${sx} ${sy - 150}" stroke="${INK}" stroke-width="6"/><path d="M${sx} ${sy} L${sx} ${sy - 150}" stroke="#8a6a28" stroke-width="3.6"/><path d="M${sx - 50} ${sy - 140} L${sx + 50} ${sy - 150}" stroke="${INK}" stroke-width="5"/><path d="M${sx - 50} ${sy - 140} L${sx + 50} ${sy - 150}" stroke="#a8842a" stroke-width="3"/>`);
     for (const [dx, dy] of [[-50, -140], [50, -150]]) a.raw(`<path d="M${sx + dx} ${sy + dy} L${sx + dx - 18} ${sy + dy + 46} M${sx + dx} ${sy + dy} L${sx + dx + 18} ${sy + dy + 46}" stroke="#5a5650" stroke-width="1.2"/><path d="M${sx + dx - 24} ${sy + dy + 46} Q${sx + dx} ${sy + dy + 62} ${sx + dx + 24} ${sy + dy + 46} Z" fill="url(#brassG)" stroke="${INK}" stroke-width="1.4"/>`);
     for (let k = 0; k < 7; k++) a.raw(`<ellipse cx="${f(x + w - 40 + (R() - 0.5) * 3)}" cy="${f(y + h - 26 - k * 5)}" rx="20" ry="6" fill="${mix('#8a8a86', '#5a5854', R())}" stroke="${INK}" stroke-width="1"/>`);
+    // Fenn's tallow candle at the head of the ledger, his inkhorn and quill at its right (2026-12-02 UI pass)
+    a.raw(K.candle(x + 66, y + 300, 80) + K.inkpot(x + w - 62, y + 300) + K.quill(x + w - 80, y + 250, -110));
   });
   K.write('almonry', Object.assign(L, { left: [250, 180, 520, 620], right: [830, 180, 520, 620] }));
 }
@@ -422,6 +424,7 @@ function shell(K, bg) {
     a.raw(K.book(x + 70, y + 46, w - 200, h - 110, '#5a1a14', { page: '#e6d6ae', ribbons: [[-20, '#7a1a14'], [10, G.gold]] }));
     a.raw(K.illum(x + 110, y + 76, (w - 200) / 2 - 70, h - 180, '#7a1a14') + K.illum(x + 70 + (w - 200) / 2 + 30, y + 76, (w - 200) / 2 - 70, h - 180, '#7a1a14'));
     a.raw(K.inkpot(x + w - 66, y + h - 40) + K.quill(x + w - 90, y + h - 90, -120));
+    a.raw(K.candle(x + 36, y + h - 20, 80));   // Lucan writes by one candle (2026-12-02 UI pass)
   });
   K.write('scriptorium', Object.assign(L, { left: [190, 180, 560, 640], right: [820, 180, 560, 640], tabs: [1360, 170, 140, 640] }));
 }
@@ -440,6 +443,7 @@ function shell(K, bg) {
     // hanging seals at the foot, on cords
     for (let k = 0; k < 7; k++) { const sx = px + 140 + k * (pw - 280) / 6, sy = py + ph + 40 + rr(0, 20), col = ['#7a1a14', '#5a1a10', '#2a3a1a', '#7a1a14', '#4a2a10', '#7a1a14', '#5a1a3a'][k];
       a.raw(`<path d="M${f(sx - 6)} ${py + ph - 6} Q${f(sx - 10)} ${f(sy - 20)} ${f(sx)} ${f(sy - 26)} M${f(sx + 6)} ${py + ph - 6} Q${f(sx + 10)} ${f(sy - 20)} ${f(sx)} ${f(sy - 26)}" stroke="#c8b890" stroke-width="2" fill="none"/><path d="${blob(sx, sy, 26, R, 10, 0.12)}" fill="${col}" stroke="${INK}" stroke-width="1.8"/><circle cx="${f(sx)}" cy="${f(sy)}" r="15" fill="none" stroke="${dark(col, 0.4)}" stroke-width="2"/><path d="M${f(sx - 7)} ${f(sy)} l14 0 M${f(sx)} ${f(sy - 7)} l0 14" stroke="${dark(col, 0.5)}" stroke-width="2"/><path d="M${f(sx - 14)} ${f(sy - 10)} q6 -8 14 -8" stroke="#fff" stroke-width="2" fill="none" opacity="0.25"/>`); }
+    a.raw(K.candle(x + 40, y + h - 24, 70) + K.candle(x + w - 40, y + h - 24, 70));   // two candles keep the charter (2026-12-02 UI pass)
   });
   K.write('chapter', Object.assign(L, { left: [200, 196, 590, 620], right: [820, 196, 590, 620] }));
 }

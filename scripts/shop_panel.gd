@@ -40,12 +40,12 @@ const STYLE_MARGIN := {"plate": [22, 22, 14, 14], "tag": [34, 14, 14, 14], "slat
 const AMB := {
 	"smithy": {"light": [1040, 640, 560, Color(1.0, 0.5, 0.2), 0.42], "flick": 0.3, "embers": [1036, 636]},
 	"infirmarium": {"light": [760, 180, 1000, Color(0.85, 0.9, 1.0), 0.14], "flick": 0.03},
-	"almonry": {"light": [820, 520, 900, Color(1.0, 0.78, 0.5), 0.2], "flick": 0.12},
+	"almonry": {"light": [400, 420, 900, Color(1.0, 0.78, 0.5), 0.22], "flick": 0.14, "candle": [[146, 302]]},
 	"cellarium": {"light": [640, 240, 900, Color(1.0, 0.76, 0.48), 0.16], "flick": 0.12},
 	"sacristy": {"light": [800, 160, 900, Color(1.0, 0.82, 0.55), 0.2], "flick": 0.1},
-	"scriptorium": {"light": [1380, 760, 900, Color(1.0, 0.78, 0.5), 0.24], "flick": 0.14},
-	"chapter": {"light": [800, 480, 1000, Color(1.0, 0.8, 0.55), 0.18], "flick": 0.1},
-	"guesthouse": {"light": [120, 850, 1000, Color(1.0, 0.72, 0.42), 0.3], "flick": 0.18, "candle": [114, 836]},
+	"scriptorium": {"light": [300, 760, 900, Color(1.0, 0.78, 0.5), 0.24], "flick": 0.14, "candle": [[116, 838]]},
+	"chapter": {"light": [800, 700, 1000, Color(1.0, 0.8, 0.55), 0.18], "flick": 0.12, "candle": [[120, 844], [1480, 844]]},
+	"guesthouse": {"light": [120, 850, 1000, Color(1.0, 0.72, 0.42), 0.3], "flick": 0.18, "candle": [[114, 818]]},
 }
 const TITLES := {"guesthouse": ["The Hosteller", "The guest book"], "almonry": ["Brother Fenn", "The ledger"], "smithy": ["Mother Hild", "The anvil"],
 	"infirmarium": ["Sister Wenna", "The treatment table"], "cellarium": ["Godric", "The tally board"], "sacristy": ["Sister Ide", "The relic case"],
@@ -187,8 +187,7 @@ func _ambience(art: String) -> void:
 		am.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		cp.material = am
 		add_child(cp)
-	if a.has("candle"):
-		var c: Array = a.candle
+	for c in a.get("candle", []):
 		var fl := Sprite2D.new()
 		fl.texture = load(SHOP_UI + "light.png")
 		fl.position = Vector2(c[0], c[1])
@@ -381,10 +380,33 @@ func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", 
 	return b
 
 ## An item slot: dark recess, iron corners, the icon inside.
-func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip := "", dim := false) -> TextureButton:
+func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip := "", dim := false, bare := false) -> TextureButton:
 	var b := TextureButton.new()
-	b.texture_normal = load(UI + ("slot_sel" if state == "sel" else "slot") + ".png")
-	b.texture_hover = load(UI + ("slot_sel" if state == "sel" else "slot_hover") + ".png")
+	if bare:
+		# a thing lying on its cushion (the relic case): no box round it, its shadow under it, a glow when chosen
+		var sh := TextureRect.new()
+		sh.texture = load(SHOP_UI + "light.png")
+		sh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sh.modulate = Color(0, 0, 0, 0.55)
+		sh.size = Vector2(d * 0.95, d * 0.34)
+		sh.position = pos + Vector2(d * 0.03, d * 0.78)
+		sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.add_child(sh)
+		if state == "sel":
+			var gl := TextureRect.new()
+			gl.texture = load(SHOP_UI + "light.png")
+			gl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			var gm := CanvasItemMaterial.new()
+			gm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			gl.material = gm
+			gl.modulate = Color(1.0, 0.8, 0.45, 0.55)
+			gl.size = Vector2(d, d) * 1.5
+			gl.position = pos - Vector2(d, d) * 0.25
+			gl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			body.add_child(gl)
+	else:
+		b.texture_normal = load(UI + ("slot_sel" if state == "sel" else "slot") + ".png")
+		b.texture_hover = load(UI + ("slot_sel" if state == "sel" else "slot_hover") + ".png")
 	b.ignore_texture_size = true
 	b.stretch_mode = TextureButton.STRETCH_SCALE
 	b.position = pos
@@ -408,7 +430,7 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 		var g := _lbl(word, Vector2(0, d * 0.34), Vector2(d, d * 0.32), int(d * 0.19), UiStyle.font_it, Color(0.85, 0.78, 0.66, 0.32), HORIZONTAL_ALIGNMENT_CENTER, b)
 		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if icon != "":
-		var t := _icon(icon, Vector2(d * 0.1, d * 0.1), Vector2(d * 0.8, d * 0.8), b)
+		var t := _icon(icon, Vector2.ZERO if bare else Vector2(d * 0.1, d * 0.1), Vector2(d, d) if bare else Vector2(d * 0.8, d * 0.8), b)
 		if dim:
 			t.modulate = Color(0.45, 0.42, 0.4)
 	return b
@@ -1170,10 +1192,10 @@ func _build_sacristy() -> void:
 		var tip := "%s\n%s" % [rl.name, rl.text]
 		if c.state == "sale":
 			var idx: int = c.i
-			_slot(Vector2(x + cw / 2 - 44, y + 12), 88, id, func(): pass, "", tip + "\nIde will part with it for %d ostia." % int(c.price))
+			_slot(Vector2(x + cw / 2 - 44, y + 8), 88, id, func(): pass, "", tip + "\nIde will part with it for %d ostia." % int(c.price), false, true)
 			_seal(Vector2(x + cw - 34, y + 30), str(c.price), func(): act(Abbey.buy_relic(idx)), int(Run.meta.ostia) >= int(c.price), "Buy %s for %d ostia." % [rl.name, c.price], 50)
 		else:
-			_slot(Vector2(x + cw / 2 - 44, y + 12), 88, id, func(): act(Abbey.toggle_carry(id)), "sel" if carried else "", tip + ("\nCarried into the next descent. Click to leave it in the case." if carried else "\nClick to carry it into the next descent."))
+			_slot(Vector2(x + cw / 2 - 44, y + 8), 88, id, func(): act(Abbey.toggle_carry(id)), "sel" if carried else "", tip + ("\nCarried into the next descent. Click to leave it in the case." if carried else "\nClick to carry it into the next descent."), false, true)
 		var nl := _lbl(rl.name, Vector2(x + 4, y + 102), Vector2(cw - 8, 24), 16, UiStyle.font_sc, Color("f4d890") if carried else CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(nl)
 		var sub := "for sale" if c.state == "sale" else ("carried" if carried else "in the case")
