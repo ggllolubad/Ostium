@@ -877,7 +877,7 @@ func _fight(n: Dictionary) -> void:
 	Run.save()
 	var setup := Run.combat_setup()
 	if n.get("tier", "") == "guardian":
-		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP (Gate 3 calibration)
+		pass   # the guardian brings an ally now (playtest 2026-12-01), so its extra 1.1x HP is gone
 	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))
 
 func after_fight(s: Dictionary) -> void:

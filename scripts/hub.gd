@@ -255,47 +255,24 @@ func _layer(dir: String, name: String) -> void:
 	Lighting.light_layer(s, dir + name)
 	world.add_child(s)
 
-## Signs (playtest 2026-12-01: new players missed doors and did not know what to click). In the garth every door
-## carries a small painted board with its name; in a room the keeper's object carries one that says what it opens,
-## breathing gently until it has been opened once.
+## The keeper's object glows (playtest 2026-12-01: new players did not know what to click in a room). Until it has
+## been opened once, its hover outline breathes gently on its own, so the thing to click is plain without a label.
+## The garth's doors are to get physical signboards painted on the buildings (an art task), not UI labels.
 func _signs(garth: bool) -> void:
+	if garth or Run.meta.get("panels_seen", []).has(place):
+		return
 	for sp in spots:
-		var id := String(sp.id)
-		if id == "exit" or id.begins_with("hero_") or id == "keeper":
+		if String(sp.id) != panel_spot or sp.outline == null:
 			continue
-		if id.begins_with("company") and id != "company_cross":
-			continue
-		var r := Rect2(sp.poly[0], Vector2.ZERO)
-		for p in sp.poly:
-			r = r.expand(p)
-		var text: String = String(sp.label)
-		if not garth:
-			if id != panel_spot:
-				continue
-			text = "Open: " + text
-		var plate := PanelContainer.new()
-		plate.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(10, 3)))
-		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plate.set_meta("no_flair", true)
-		var l := Label.new()
-		l.text = text
-		l.add_theme_font_override("font", UiStyle.font_sc)
-		l.add_theme_font_size_override("font_size", 17)
-		l.add_theme_color_override("font_color", UiStyle.INK)
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plate.add_child(l)
-		world.add_child(plate)
-		plate.reset_size()
-		var sz: Vector2 = plate.get_combined_minimum_size()
-		# hung from the top of the doorway's outline, kept inside the picture
-		var y: float = r.position.y + 10.0 if garth else r.position.y - sz.y - 6.0
-		plate.position = Vector2(clamp(r.get_center().x - sz.x / 2.0, 8.0, 1592.0 - sz.x), clamp(y, 8.0, 960.0))
-		plate.rotation = deg_to_rad(randf_range(-1.6, 1.6))
-		plate.pivot_offset = sz / 2.0
-		if not garth and not Run.meta.get("panels_seen", []).has(place):
-			var tw := plate.create_tween().set_loops()
-			tw.tween_property(plate, "scale", Vector2(1.07, 1.07), 0.7).set_trans(Tween.TRANS_SINE)
-			tw.tween_property(plate, "scale", Vector2.ONE, 0.7).set_trans(Tween.TRANS_SINE)
+		var glow := Sprite2D.new()
+		glow.centered = false
+		glow.texture = (sp.outline as Sprite2D).texture
+		glow.position = (sp.outline as Sprite2D).position
+		glow.modulate = Color(1, 0.92, 0.7, 0.0)
+		world.add_child(glow)
+		var tw := glow.create_tween().set_loops()
+		tw.tween_property(glow, "modulate:a", 0.75, 0.9).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(glow, "modulate:a", 0.1, 0.9).set_trans(Tween.TRANS_SINE)
 
 func _outline(path: String) -> Node:
 	var t := Lighting.tex_at(path)

@@ -19,7 +19,7 @@
    {"text": "The Scriptorium. Brother Lucan's Codex: the Bestiary, the Ledger of locked cards and how to earn them, and every lesson to read again.", "target": "hub:scriptorium"},
    {"text": "The Chapter House. Prior Aldric sanctions new callings and works, and keeps the vows that make descents harder and pay better.", "target": "hub:chapter"},
    {"text": "The cross, where you choose who descends and in what order. Then the church, and its doors.", "target": "hub:company_cross"},
-   {"text": "Every door wears its name on a board. Hover anything to see what it is, and click to go in.", "target": "hub:church"}
+   {"text": "Hover any doorway to see its name, and click to go in.", "target": "hub:church"}
   ]},
   "room_guesthouse": {"title": "The Guesthouse", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Heroes who are not in the company rest here. Click one to look them over, or open the guest book. Open it now.", "target": "hub:panel", "wait": "panel:guesthouse"},
