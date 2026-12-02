@@ -11,7 +11,7 @@ const W = 1600, H = 1000, HZ = 430, E = 1.6, FL = 900, CX = 800;
 
 module.exports = (room, o) => {
   const S = require('./scenekit')({ W, H, HZ, E, FL, CX, seed: o.seed || 77 });
-  const { a, R, P, K, pp, PLW, EM, addLight, stones, stones0, shade, planks, archPts, archRing, through, stoneTrace, outline, hot, HOT, PLANES, LIGHTS } = S;
+  const { a, R, P, K, pp, PLW, EM, addLight, stones, stones0, shade, planks, archPts, archRing, through, stoneTrace, outline, hot, HOT, PLANES, LIGHTS, render } = S;
   const HW = o.width / 2, D0 = 2.5, D1 = o.depth, HT = o.height;
   const I = Object.assign({}, S, { HW, D0, D1, HT, W, H, f, mix, dark, light, G, INK, smooth, poly, blob });
   I.panel = fn => { a.raw('<g class="panel">'); fn(); a.raw('</g>'); };
@@ -80,6 +80,61 @@ module.exports = (room, o) => {
     if (o2.front !== false) { I.face(fr, col, ink); if (o2.tex) a.raw(PLW([fr[0], fr[1], fr[3]], `<path d="${pp(fr)}" fill="${o2.tex}" opacity="${o2.texOp || 0.5}"/>`)); if (o2.shade !== false) shade(fr, { depth: o2.depth || 10, grime: o2.grime || 0.5, ink: 0, wash: 0.3 }); }
   };
   // ------------------------------------------------------------------ the shell
+  // ------------------------------------------------------------------ floors and features that set a room apart (2026-12-02)
+  // encaustic tiles: squares in two clays laid in a chequer, every few stamped with a pale inlaid figure, worn through
+  // to the red where feet go, a few cracked or missing
+  I.tiles = (at, Ls, Lt, cols, sz = 0.34) => {
+    let o2 = `<path d="${pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)])}" fill="${dark(cols[2], 0.2)}"/>`;
+    const nx = Math.ceil(Ls / sz), ny = Math.ceil(Lt / sz), g = 0.012;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const s0 = i * sz, t0 = j * sz, s1 = Math.min(Ls, s0 + sz), t1 = Math.min(Lt, t0 + sz), q = [at(s0 + g, t0 + g), at(s1 - g, t0 + g), at(s1 - g, t1 - g), at(s0 + g, t1 - g)];
+      if (R() < 0.025) { o2 += `<path d="${pp(q)}" fill="#1a1410" stroke="${INK}" stroke-width="0.8"/>`; continue; }
+      const worn = Math.max(0, 1 - Math.abs((s0 + sz / 2) - Ls * 0.5) / (Ls * 0.18)), base = (i + j) % 2 ? cols[0] : cols[1];
+      const col = mix(mix(base, '#140e0a', R() * 0.25), cols[0], worn * 0.5);
+      o2 += `<path d="${pp(q)}" fill="${col}" stroke="${INK}" stroke-width="${f(Math.min(1.4, 0.5 + K(at(s0, t0)[2]) / 500))}"/>`;
+      if ((i + j) % 2 === 0 && R() < 0.75 - worn * 0.6) {
+        // the stamped figure: a quatrefoil in a ring, inlaid in pale slip
+        const c = (u, v) => P(...at(s0 + sz * u, t0 + sz * v)), rr = 0.17, pts = [];
+        for (let k = 0; k <= 32; k++) { const th = k / 32 * Math.PI * 2, r2 = rr * (0.62 + 0.38 * Math.abs(Math.cos(th * 2))); pts.push(c(0.5 + Math.cos(th) * r2, 0.5 + Math.sin(th) * r2)); }
+        o2 += `<path d="${smooth(pts, true, 0.4)}" fill="none" stroke="#a8946a" stroke-width="${f(Math.max(0.6, K(at(s0, t0)[2]) * 0.004))}" opacity="${f(0.5 - worn * 0.35)}"/>`;
+      }
+      if (R() < 0.08) { const a0 = P(...at(s0 + sz * R(), t0 + g)), b0 = P(...at(s0 + sz * R(), t1 - g)); o2 += `<path d="M${f(a0[0])} ${f(a0[1])} L${f((a0[0] + b0[0]) / 2 + (R() - 0.5) * 6)} ${f((a0[1] + b0[1]) / 2)} L${f(b0[0])} ${f(b0[1])}" stroke="${INK}" stroke-width="0.8" fill="none"/>`; }
+    }
+    return o2 + `<path d="${pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)])}" fill="url(#grime)" opacity="0.4"/>`;
+  };
+  // beaten earth: packed and trodden, a few stones sunk in it, straw and grit, puddles of damp
+  I.earth = (at, Ls, Lt, col) => {
+    let o2 = `<path d="${pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)])}" fill="${col}"/>`;
+    for (let k = 0; k < 26; k++) { const c = P(...at(R() * Ls, R() * Lt)), z = at(0, 0)[2], kz = K(z + R() * Lt); o2 += a.stain(c[0], c[1], kz * (0.15 + R() * 0.35), R() < 0.5 ? '#1a140e' : light(col, 0.25), 0.3); }
+    for (let k = 0; k < 40; k++) { const s1 = R() * Ls, t1 = R() * Lt, c = P(...at(s1, t1)), kz = K(at(s1, t1)[2]), r = kz * (0.03 + R() * 0.05);
+      o2 += `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(r * 1.4)}" ry="${f(r * 0.6)}" fill="${mix(col, '#8a8070', 0.4 + R() * 0.3)}" stroke="${INK}" stroke-width="0.8"/>`; }
+    for (let k = 0; k < 160; k++) { const s1 = R() * Ls, t1 = R() * Lt, c = P(...at(s1, t1)), kz = K(at(s1, t1)[2]), l = kz * (0.04 + R() * 0.08), th = R() * Math.PI;
+      o2 += `<path d="M${f(c[0])} ${f(c[1])} l${f(Math.cos(th) * l)} ${f(Math.sin(th) * l * 0.3)}" stroke="${R() < 0.6 ? '#8a7a4a' : '#5a4a2a'}" stroke-width="${f(Math.max(0.6, kz * 0.006))}"/>`; }
+    return o2 + `<path d="${pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)])}" fill="url(#grime)" opacity="0.6"/>`;
+  };
+  // a squat round pillar with a cushion capital and a square abacus, from the floor to height h
+  I.pillar = (X, Z, r, h, col) => {
+    const k = K(Z), [bx, by] = P(X, 0, Z), [tx, ty] = P(X, h - 0.45, Z), w = r * k;
+    a.shape({ d: `M${f(bx - w)} ${f(by)} L${f(tx - w)} ${f(ty)} L${f(tx + w)} ${f(ty)} L${f(bx + w)} ${f(by)} Z`, fill: col, depth: w * 0.7, ink: 2, hatch: 60, mottle: 0.5, grime: 0.6, wash: 0.4,
+      lines: Array.from({ length: Math.round((h - 0.45) / 0.36) }, (_, i) => { const y = by - (by - ty) * (i + 1) / Math.round((h - 0.45) / 0.36 + 1); return { d: `M${f(bx - w)} ${f(y)} Q${f(bx)} ${f(y + k * 0.05)} ${f(bx + w)} ${f(y)}`, w: 1.2, op: 0.7 }; }) });
+    const [cx, cy] = P(X, h - 0.45, Z), [ax, ay] = P(X, h - 0.12, Z), [zx, zy] = P(X, h, Z);
+    a.shape({ d: `M${f(cx - w)} ${f(cy)} Q${f(cx - w * 1.3)} ${f((cy + ay) / 2)} ${f(ax - w * 1.45)} ${f(ay)} L${f(ax + w * 1.45)} ${f(ay)} Q${f(cx + w * 1.3)} ${f((cy + ay) / 2)} ${f(cx + w)} ${f(cy)} Z`, fill: light(col, 0.05), depth: w * 0.5, ink: 2, hatch: 60, mottle: 0.4, grime: 0.5 });
+    a.shape({ d: `M${f(ax - w * 1.55)} ${f(ay)} L${f(zx - w * 1.55)} ${f(zy)} L${f(zx + w * 1.55)} ${f(zy)} L${f(ax + w * 1.55)} ${f(ay)} Z`, fill: col, depth: 4, ink: 2, hatch: 60, mottle: 0.4, grime: 0.5 });
+    a.raw(`<ellipse cx="${f(bx)}" cy="${f(by)}" rx="${f(w * 1.25)}" ry="${f(k * 0.05)}" fill="${dark(col, 0.3)}" stroke="${INK}" stroke-width="1.6"/>`);
+  };
+  // blind arcading along the back wall: a row of pointed arches carved in relief on shafts, from y0 up h
+  I.blindArcade = (x0, x1, y0, h, n, col) => {
+    const w = (x1 - x0) / n, Z = D1 - 0.02;
+    for (let i = 0; i < n; i++) {
+      const xa = x0 + i * w + 0.05, xb = xa + w - 0.1, xm = (xa + xb) / 2, spring = y0 + h * 0.62, apex = y0 + h;
+      const arch = []; for (let k = 0; k <= 12; k++) { const t = k / 12, th = t * Math.PI / 2; arch.push([xa + (xm - xa) * Math.sin(th) * 1.0, spring + (apex - spring) * Math.sin(th) * (1 - 0.15 * (1 - t)), Z]); }
+      const arch2 = []; for (let k = 12; k >= 0; k--) { const t = k / 12, th = t * Math.PI / 2; arch2.push([xb - (xb - xm) * Math.sin(th), spring + (apex - spring) * Math.sin(th) * (1 - 0.15 * (1 - t)), Z]); }
+      const niche = [[xa, y0, Z], ...arch, ...arch2, [xb, y0, Z]];
+      I.face(niche, dark(col, 0.1), 1.6, `<path d="${pp(niche)}" fill="${a.hatchPat(60, 3.4, 0.5)}" opacity="0.3"/>`);
+      for (const xs of [xa, xb]) a.raw(I.rod([xs, y0, Z - 0.03], [xs, spring, Z - 0.03], light(col, 0.08), Math.max(2, K(Z) * 0.05)));
+    }
+  };
+
   I.shell = () => {
     a.layer('bg');
     a.raw(`<rect width="${W}" height="${H}" fill="#0e0b09"/>`);
@@ -112,8 +167,32 @@ module.exports = (room, o) => {
       shade([atS(0, 0), atS(D1 - D0, 0), atS(D1 - D0, SPR), atS(0, SPR)], { depth: 18, mottle: 0.45, grime: 0.5, ink: 0, wash: 0.3 });
 
     }
+    // lime render over the stone, flaking off in places to show the coursed stone beneath (2026-12-02: the rooms no
+    // longer share one bare stone shell): one coat over each wall with holes cut through it, edged and stained
+    if (o.limewash) {
+      const col = o.limeCol || '#8a8474';
+      const coat = (at, Ls, Lt, n) => {
+        let holes = '', edge = '';
+        for (let i = 0; i < n; i++) {
+          const s0 = R() * Ls, t0 = R() * Lt * 0.95, w = 0.3 + R() * 1.1, h = 0.2 + R() * 0.7, pts = [];
+          for (let k = 0; k < 12; k++) { const th = k / 12 * Math.PI * 2, rr = 0.5 + R() * 0.5; pts.push(P(...at(Math.max(0, Math.min(Ls, s0 + Math.cos(th) * w / 2 * rr)), Math.max(0, Math.min(Lt, t0 + Math.sin(th) * h / 2 * rr))))); }
+          const d = smooth(pts, true, 0.3); holes += ' ' + d; edge += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.7"/><path d="${d}" fill="none" stroke="${light(col, 0.2)}" stroke-width="2.2" opacity="0.35" transform="translate(-1 -1)"/>`;
+        }
+        const q = pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)]);
+        const id = a.id('lw');
+        a.defs.push(`<clipPath id="${id}"><path d="${q}"/></clipPath>`);
+        return `<g clip-path="url(#${id})"><path d="${q}${holes}" fill="${col}" fill-rule="evenodd" opacity="0.9"/><path d="${q}${holes}" fill="url(#grime)" fill-rule="evenodd" opacity="0.8"/><path d="${q}${holes}" fill="url(#fshade)" fill-rule="evenodd"/>` +
+          `<path d="${q}${holes}" fill="url(#grimeF)" fill-rule="evenodd" opacity="0.5"/>${edge}</g>`;
+      };
+      a.raw(PLW([atB(0, 0), atB(2 * HW, 0), atB(0, HT)], coat(atB, 2 * HW, SPR, o.limewash)));
+      for (const side of [-1, 1]) { const atS = (s, t) => [side * HW, t, D0 + s]; a.raw(PLW([atS(0, 0), atS(D1 - D0, 0), atS(0, SPR)], coat(atS, D1 - D0, SPR, Math.round(o.limewash * 0.7)))); }
+      // damp rising from the floor and soot from the lamps, over the render
+      for (const [x, y, r] of [[-HW * 0.5, 0.3, 1.2], [HW * 0.4, 0.2, 1.4], [0, 0.2, 1.0]]) { const c = P(x, y, D1); a.raw(`<g class="glow">${a.stain(c[0], c[1], K(D1) * r, '#1a140e', 0.4)}</g>`); }
+    }
     const atF = (s, t) => [-HW + s, 0, D0 + t];
     if (o.floor === 'boards') a.raw(I.planks((s, t) => [-HW + t, 0, D0 + s], D1 - D0, 2 * HW, o.floorCol, { across: true, board: 0.24, nails: 40 }));
+    else if (o.floor === 'tiles') a.raw(PLW([atF(0, 0), atF(2 * HW, 0), atF(0, D1 - D0)], I.tiles(atF, 2 * HW, D1 - D0, o.tileCols || ['#6a3220', '#7e6236', '#2e2620'])));
+    else if (o.floor === 'earth') a.raw(PLW([atF(0, 0), atF(2 * HW, 0), atF(0, D1 - D0)], I.earth(atF, 2 * HW, D1 - D0, o.floorCol)));
     else a.raw(stones(atF, 2 * HW, D1 - D0, o.floorCol, { course: 0.42, block: 0.62, vary: 0.16 }));
     shade([atF(0, 0), atF(2 * HW, 0), atF(2 * HW, D1 - D0), atF(0, D1 - D0)], { depth: 16, mottle: 0.5, grime: 0.7, ink: 0, wash: 0.25, hl: false });
     if (o.vault) return;

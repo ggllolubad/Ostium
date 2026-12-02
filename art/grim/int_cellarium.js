@@ -2,7 +2,7 @@
 // sacks of grain heaped at the right, bundles of candles counted onto a rack at the left, hams and sausages hung from the
 // vault, loaves on boards. Godric stands hugging his candles beside the tally board (the panel), where every candle and
 // loaf is notched on a stick. The door out is in the back wall at the far left.
-const I = require('./interior')('cellarium', { width: 11, depth: 9, height: 4.2, vault: true, spring: 2.7, wall: '#4e483e', wall2: '#555046', vaultCol: '#48423a', floorCol: '#3a342c', seed: 5813, panel: 'tally', ribs: [6.2, 3.9] });
+const I = require('./interior')('cellarium', { width: 11, depth: 9, height: 4.2, vault: true, spring: 2.7, wall: '#4e483e', wall2: '#555046', vaultCol: '#48423a', floorCol: '#3a3228', floor: 'earth', seed: 5813, panel: 'tally', ribs: [6.2, 3.9] });
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern, smoke, barrel, sack } = I;
 const DETAIL = process.env.PASS !== 'base';
 const WOOD = '#4a3624', WOODL = '#6a5034', WAX = '#d8ccaa';
@@ -11,6 +11,9 @@ const KEEPER = { X: 1.12, Z: 4.45, h: 1.68, sprite: 'godric', label: 'Godric', f
 const TB = { x0: -1.65, x1: -0.45, z: 4.2, y0: 0.8, y1: 1.85 };
 
 I.shell();
+// 2026-12-02: an undercroft, not a box: two squat pillars carry the vault, and the floor is trodden earth
+I.pillar(-2.7, 5.5, 0.34, 2.7, '#5a544a');
+I.pillar(2.95, 5.5, 0.34, 2.7, '#5a544a');
 I.door(6.7, 7.7, { side: 1, ts: 1.95 });   // the cellarium's garth door faces east
 
 const Pr = require('./props')(I);

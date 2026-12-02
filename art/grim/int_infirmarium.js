@@ -2,7 +2,7 @@
 // a high barred window letting in the Grey, the sick in a row of beds along the back wall behind linen screens.
 // Wenna leans on the treatment table (the panel) in the front of the room; a brazier of herbs smokes vinegar-sweet at
 // the left; the door to the garth is in the left wall at the back. Writes grim/hub/int/infirmarium*.
-const I = require('./interior')('infirmarium', { width: 10, depth: 9, height: 4.6, wall: '#585044', wall2: '#5e564a', floorCol: '#3e382e', ceilCol: '#34281c', render: 2, renderCol: '#5a564c', seed: 3301, panel: 'table', beamGap: 1.5 });
+const I = require('./interior')('infirmarium', { width: 10, depth: 9, height: 4.6, wall: '#585044', wall2: '#5e564a', floorCol: '#40382c', floor: 'earth', limewash: 30, limeCol: '#6c6658', ceilCol: '#34281c', render: 2, renderCol: '#5a564c', seed: 3301, panel: 'table', beamGap: 1.5 });
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern, smoke, fireTongues, D } = I;
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
@@ -11,6 +11,15 @@ const KEEPER = { X: 1.75, Z: 4.85, h: 1.65, sprite: 'wenna', label: 'Sister Wenn
 const TABLE = { x0: -1.0, x1: 1.45, z0: 4.05, z1: 4.7, top: 0.82 };
 
 I.shell();
+// 2026-12-02: a stretcher laid on the floor in the front of the ward, its blanket thrown back, waiting for the next one
+{
+  const x0 = 0.55, x1 = 1.35, z0 = 2.75, z1 = 4.05;
+  for (const xs of [x0, x1]) a.raw(I.rod([xs, 0.06, z0 - 0.15], [xs, 0.06, z1 + 0.15], '#5a4430', 5));
+  I.face([[x0, 0.08, z0], [x1, 0.08, z0], [x1, 0.08, z1], [x0, 0.08, z1]], '#7a7058', 1.4, '', { grime: 0.6 });
+  const bl = [[x0 + 0.05, 0.1, z0 + 0.5], [x1 + 0.1, 0.1, z0 + 0.45], [x1 + 0.05, 0.14, z1 - 0.1], [x0, 0.12, z1 - 0.05]];
+  I.face(bl, '#4a4038', 1.6, '', { grime: 0.6 });
+  { const c = P(0.95, 0.12, 3.3); a.raw(a.stain(c[0], c[1], K(3.3) * 0.12, '#5a1a10', 0.5)); }
+}
 const WIN = I.backWindow(-0.6, 0.6, 2.5, 4.15, { I: 0.75, range: 7.5, sky: '#5a5854', bars: 5 });
 // the shaft of grey light falling from the window across the ward (a painted cue for the unlit preview only)
 a.raw(`<g class="glow"><path d="${pp([[-0.6, 4.1, D1], [0.6, 4.1, D1], [1.4, 0, D1 - 3.2], [-0.2, 0, D1 - 3.2]])}" fill="#c8c8c0" opacity="0.07"/></g>`);

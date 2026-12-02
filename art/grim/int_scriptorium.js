@@ -2,7 +2,7 @@
 // only light good enough to write by; carrels sit under the outer two; book presses line the right wall; pages hang
 // drying on cords across the room. Lucan stoops over his slanted desk at the front, the open Codex on it (the panel),
 // writing every death in a beautiful hand. The door out is in the back wall at the far left.
-const I = require('./interior')('scriptorium', { width: 10, depth: 9, height: 4.4, wall: '#5a5246', wall2: '#605848', floorCol: '#3e3a32', ceilCol: '#34281c', render: 3, renderCol: '#6a6456', seed: 2287, panel: 'codex', beamGap: 1.7 });
+const I = require('./interior')('scriptorium', { width: 10, depth: 9, height: 4.4, wall: '#5a5246', wall2: '#605848', floorCol: '#4a3a2a', floor: 'boards', ceilCol: '#34281c', render: 3, renderCol: '#6a6456', seed: 2287, panel: 'codex', beamGap: 1.7 });
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern, smoke } = I;
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);

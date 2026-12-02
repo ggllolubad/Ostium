@@ -2,7 +2,7 @@
 // against the back wall, an altar shelf where the Teeth lie in their gilt casket (she says they are warm, and the only
 // warm light in the room comes from them), a slit of a window, and before it all the relic case (the panel): a
 // glass-fronted cabinet on a stand, its relics lit cold from inside. Ide stands with her bare hand flat on its glass.
-const I = require('./interior')('sacristy', { width: 8, depth: 6.8, height: 3.6, vault: true, spring: 2.5, wall: '#504a44', wall2: '#58524a', vaultCol: '#4a4640', floorCol: '#3c3834', seed: 6619, panel: 'reliquary', ribs: [5.0] });
+const I = require('./interior')('sacristy', { width: 8, depth: 6.8, height: 3.6, vault: true, spring: 2.5, wall: '#504a44', wall2: '#58524a', vaultCol: '#4a4640', floorCol: '#3c3834', floor: 'tiles', tileCols: ['#46281e', '#4e4230', '#24201c'], seed: 6619, panel: 'reliquary', ribs: [5.0] });
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern } = I;
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
@@ -12,6 +12,17 @@ const KEEPER = { X: 0.98, Z: 4.0, h: 1.62, sprite: 'ide', label: 'Sister Ide', f
 const CASE = { x0: -0.75, x1: 0.75, z0: 4.05, z1: 4.5, y0: 0.85, y1: 1.85 };
 
 I.shell();
+// 2026-12-02: a runner of faded red wool laid over the tiles from the near floor toward the altar shelf, its border
+// worked in a pale key pattern, rucked where it is walked, frost along its edges
+{
+  const x0 = -0.75, x1 = 0.15, z0 = 2.5, z1 = 5.9, y = 0.005;
+  I.face([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], '#5a1e18', 1.4);
+  for (const xb of [x0 + 0.06, x1 - 0.06]) a.raw(I.seg3([xb, y, z0], [xb, y, z1], '#b8a070', 2.2, 0.7));
+  let key = '';
+  for (let z = z0 + 0.1; z < z1; z += 0.22) for (const xb of [x0 + 0.06, x1 - 0.06]) key += I.seg3([xb - 0.03, y, z], [xb + 0.03, y, z + 0.08], '#b8a070', 1.2, 0.6);
+  a.raw(key);
+  a.raw(I.seg3([x0, y + 0.01, 3.4], [x1, y + 0.01, 3.5], '#2a0c08', 3, 0.8));
+}
 I.door(5.0, 5.8, { side: -1, ts: 1.85 });   // seen facing west: the sacristy's south door, onto the garth, is on the left
 I.backWindow(-0.3, 0.3, 2.5, 3.3, { I: 0.85, range: 7, sky: '#5a6064', bars: 2 });
 

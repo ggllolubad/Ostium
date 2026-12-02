@@ -2,7 +2,7 @@
 // where the chapter sits, the Prior's seat against the back wall under the order's red banners, abbots' tomb slabs set in
 // the floor, tall iron candle stands. The charter (the panel) lies on a lectern before the seat; Aldric stands beside it.
 // The door out is in the back wall at the far left.
-const I = require('./interior')('chapter', { width: 11, depth: 9.5, height: 5.6, vault: true, spring: 3.6, wall: '#56504a', wall2: '#5e5850', vaultCol: '#4e4842', floorCol: '#46423c', seed: 7307, panel: 'charter', ribs: [7.6, 5.2] });
+const I = require('./interior')('chapter', { width: 11, depth: 9.5, height: 5.6, vault: true, spring: 3.6, wall: '#56504a', wall2: '#5e5850', vaultCol: '#4e4842', floorCol: '#46423c', limewash: 20, limeCol: '#66625a', seed: 7307, panel: 'charter', ribs: [7.6, 5.2] });
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern } = I;
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
@@ -11,6 +11,8 @@ const KEEPER = { X: 1.05, Z: 4.75, h: 1.85, sprite: 'aldric', label: 'Prior Aldr
 const LECT = { X: -0.75, Z: 4.35 };
 
 I.shell();
+// 2026-12-02: blind arcading round the back wall over the bench, so the chapter house is not the other rooms' bare box
+I.blindArcade(-I.HW + 0.25, I.HW - 0.25, 0.55, 2.1, 11, '#5e5850');
 I.door(6.8, 7.8, { side: -1, ts: 2.1 });   // the chapter house's garth door faces west
 // tomb slabs in the floor: incised effigies, names worn off
 for (const [X, Z] of [[-1.1, 5.9], [1.1, 5.9], [-1.1, 7.5], [1.1, 7.5]]) {
