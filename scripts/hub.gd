@@ -83,13 +83,26 @@ func show_garth() -> void:
 	slots.sort_custom(func(a, b): return a.z > b.z)
 	_layer(GARTH, "bg")
 	var company: Array = Abbey.party_heroes()
+	# the company and the townsfolk, far to near: whoever stands behind the cross is drawn before it
+	var people: Array = []
 	for p in slots:
-		if p.z > mz:
-			_garth_hero(p, company)
-	_layer(GARTH, "monument")
-	for p in slots:
-		if p.z <= mz:
-			_garth_hero(p, company)
+		people.append({"z": float(p.z), "hero": p})
+	var FJ: Dictionary = Lighting._json(GARTH + "folk/folk.json")
+	var occ: Texture2D = Lighting.tex_at(GARTH + "bg_d.png")
+	for s in FJ.get("folk", []):
+		people.append({"z": float(s.Z), "folk": s})
+	people.sort_custom(func(a, b): return a.z > b.z)
+	var placed_monument := false
+	for e in people:
+		if not placed_monument and e.z <= mz:
+			_layer(GARTH, "monument")
+			placed_monument = true
+		if e.has("hero"):
+			_garth_hero(e.hero, company)
+		else:
+			world.add_child(FolkFigure.make(FJ.figures[e.folk.name], e.folk, occ))
+	if not placed_monument:
+		_layer(GARTH, "monument")
 	_layer(GARTH, "fg")
 	_garth_life()
 	var J: Dictionary = Lighting._json(GARTH + "garth_hotspots.json")

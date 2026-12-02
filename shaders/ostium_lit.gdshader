@@ -20,6 +20,10 @@ uniform bool has_depth = false;
 uniform bool is_sprite = false;     // sprites: rounded everywhere, depth = sprite_z
 uniform float sprite_z = 5.0;
 uniform bool flip_h = false;
+// occlusion for sprites that move through a painted scene (the garth's townsfolk, 2026-12-02): where the scene's own
+// depth (its bg layer's depth map, screen-aligned) is nearer than the sprite, the scene is in front and the sprite hides
+uniform sampler2D occ_map : filter_nearest, hint_default_black;
+uniform bool has_occ = false;
 uniform int debug_view = 0;      // 1 depth, 2 normals, 3 light only (tools)
 
 // scene camera and lights (set by Lighting)
@@ -67,6 +71,12 @@ vec3 filmic(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.
 
 void fragment() {
 	vec4 alb = (has_albedo ? texture(albedo_map, UV) : texture(TEXTURE, UV)) * vcol;
+	if (is_sprite && has_occ) {
+		vec3 od = texture(occ_map, (scene_px) / screen).rgb;
+		if (od.b < 0.5 && (od.r * 255.0 * 256.0 + od.g * 255.0) / 100.0 < sprite_z - 0.5) {
+			discard;
+		}
+	}
 	vec3 albl = to_lin(alb.rgb);
 	vec3 ns = has_normal ? texture(normal_map, UV).rgb * 2.0 - 1.0 : vec3(0.0, 0.0, 1.0);
 	if (flip_h) { ns.x = -ns.x; }

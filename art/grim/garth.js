@@ -678,7 +678,7 @@ for (const [X, Z, fresh] of [[-6.2, 26.8], [-5.0, 26.8], [-3.8, 26.6], [-2.6, 26
     if (R() < 0.4) a.raw(candles(X + 0.2, Z - 0.3, 1, 0, 0.1));
   });
 }
-add(21.4, () => { folk(-3.4, 21.4, { pose: 'bend', arm: 'spade', col: '#3a3632', face: -1, bare: true }); });
+// (2026-12-02) the folk who stood here are sprites now, drawn by grim/folk.js and placed by hub/garth_folk.json
 add(20.6, () => { // the bier with a shrouded body
   const Z = 20.4, X = -2.4, s = K(Z), [x, y] = P(X, 0.55, Z);
   for (const dx of [-0.7, 0.7]) a.raw(seg([X + dx, 0, Z], [X + dx, 0.55, Z], INK, 3));
@@ -696,9 +696,9 @@ for (const [X, Z] of [[4.2, 26.6], [5.9, 26.6], [4.2, 23.6], [5.9, 23.6], [4.2, 
 });
 
 // pilgrims kneeling at the church porch, an old monk with a staff going in
-add(27.4, () => { folk(-1.0, 27.3, { pose: 'kneel', arm: 'pray', col: '#3a3634', face: 1 }); folk(1.2, 27.5, { pose: 'kneel', arm: 'pray', col: '#5a4a38', face: -1, bare: true, hair: '#6a6458' }); });
-add(26.0, () => { folk(0.3, 26.0, { arm: 'staff', col: '#1e1a18', face: 1 }); });
-add(27.6, () => { folk(-2.4, 27.7, { pose: 'sit', col: '#4a4440', face: 1 }); });
+// (2026-12-02) the folk who stood here are sprites now, drawn by grim/folk.js and placed by hub/garth_folk.json
+
+
 // the refugees' corner: sailcloth tents, a fire pit with a pot, a laundry line, bedding
 add(12.8, () => { // tents
   for (const [X, Z, w, hgt, col] of [[3.6, 12.6, 1.4, 1.3, '#8a8470'], [4.8, 12.0, 1.2, 1.2, '#7a7462']]) {
@@ -712,14 +712,14 @@ add(12.8, () => { // tents
 // the refugees' cooking fire between their tents (east garth), on bare mud, a pot on stones
 add(12.6, () => {
   const X = 6.0, Z = 12.6, k = K(Z), [x, y] = P(X, 0, Z);
-  folk(5.3, 12.9, { pose: 'sit', col: '#4a4038', face: 1 }); folk(6.8, 12.4, { pose: 'sit', col: '#3a4048', face: -1, bare: true, hair: '#3a2a1e' });
+  // (2026-12-02) the folk who stood here are sprites now, drawn by grim/folk.js and placed by hub/garth_folk.json
   addLight(X, 0.7, Z, 1.6, 6, [1.0, 0.5, 0.2]);
   for (let i = 0; i < 7; i++) { const t = i / 7 * Math.PI * 2, [sx, sy] = P(X + Math.cos(t) * 0.35, 0, Z + Math.sin(t) * 0.3); a.raw(`<path d="${blob(sx, sy - 2, k * 0.07, R, 6, 0.3)}" fill="${mix(STONE, '#1a1410', 0.3)}" stroke="${INK}" stroke-width="1"/>`); }
   a.raw(a.glow(x, y - k * 0.3, k * 1.6, GLOW, 0.5) + fireTongues(x, y - 2, k * 0.5, k * 0.45) + D.embers(x, y - k * 0.5, k * 0.6, 8));
   a.raw(`<path d="M${f(x - k * 0.22)} ${f(y - k * 0.42)} C${f(x - k * 0.25)} ${f(y - k * 0.12)} ${f(x + k * 0.25)} ${f(y - k * 0.12)} ${f(x + k * 0.22)} ${f(y - k * 0.42)} Z" fill="#221e1c" stroke="${INK}" stroke-width="1.6"/>`);
   a.raw(smoke([[x, y - k * 0.6], [x + 4, y - k * 1.4], [x + 20, y - k * 2.4], [x + 50, y - k * 3.2]], k * 0.4, 0.18));
 });
-add(15.6, () => { folk(8.1, 14.4, { pose: 'lie', col: '#8a8270', face: 1 }); folk(8.3, 16.1, { pose: 'lie', col: '#6a6458', face: 1, blood: true }); folk(7.3, 15.4, { pose: 'bend', col: '#6a6052', face: 1, arm: 'bowl' }); });
+// (2026-12-02) the folk who stood here are sprites now, drawn by grim/folk.js and placed by hub/garth_folk.json
 // barrels, crates and sacks before the cellarium; firewood stacked against the west range
 add(22.6, () => { barrel(-8.4, 22.8); barrel(-7.8, 23.4); crate(-8.8, 20.2, 0.7); crate(-8.7, 20.3, 0.55, 0.7); });
 // the well: a stone drum, a windlass under a small plank roof, a bucket, votive candles on the rim
@@ -845,8 +845,8 @@ add(9.05, () => {
   outline('guesthouse', [[dr, 1], ...stoneTrace(gt, dz0 - 3, dz1 - 3, 2.3, 0, 0.12, [-1, 0, 0], 0, true, true)]);
 });
 // the alms queue: ragged folk waiting at the dole window, one with a child
-add(7.6, () => { folk(-4.4, 8.3, { col: '#4a4440', face: -1, arm: 'bowl', lean: -4 }); folk(-3.5, 8.9, { col: '#5a4a3a', face: -1, bare: true, hair: '#4a3a2a', pack: '#7a6a4a', lean: -6 }); folk(-3.1, 9.4, { col: '#3a4048', face: -1, h: 1.05, bare: true, hair: '#2a2018', lean: 3 }); folk(-2.5, 10.0, { col: '#6a5a3a', face: -1, arm: 'staff', lean: -9 }); folk(-4.9, 9.8, { col: '#3e3832', face: -1, crutch: true, lean: 6 }); });
-add(7.2, () => { folk(-5.0, 7.2, { col: '#3a3634', face: -1, arm: 'bowl', pose: 'stand' }); });
+// (2026-12-02) the folk who stood here are sprites now, drawn by grim/folk.js and placed by hub/garth_folk.json
+
 add(7.0, () => { barrel(5.2, 7.6); crate(4.9, 8.2, 0.6); sack(5.3, 7.0); });
 // crows on the wellroof, the graves, the roofs; birds wheeling in the Grey
 add(9.9, () => { const [x, y] = P(WELL[0] + 0.6, 3.25, WELL[1]); a.raw(crow(x, y - 8, 9, -1)); });
