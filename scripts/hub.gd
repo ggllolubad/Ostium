@@ -272,6 +272,8 @@ func show_room(room: String) -> void:
 		_room_sprite(dir, keeper, -1)
 	if "mid" in R.layers:
 		_layer(dir, "mid")
+		if keeper.has("parts") and not (keeper.get("anim", {}).get("over_mid", []) as Array).is_empty():
+			_keeper_parts(dir, keeper, "over_mid", -1)   # arms that reach over the desk, the body behind it
 		if keeper.get("over_cut") != null:
 			if keeper.has("parts"):
 				_keeper_parts(dir, keeper, "main", int(keeper.over_cut))

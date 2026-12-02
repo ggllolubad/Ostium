@@ -44,6 +44,8 @@ const oversleeve = (el, wr, w) => { const dx = wr[0] - el[0], dy = wr[1] - el[1]
     lines: [{ d: `M${q(0.08, 1).map(f).join(' ')} L${q(0.08, -1).map(f).join(' ')}`, w: 2, col: '#8a7a5a' }, { d: `M${q(0.88, 0.8).map(f).join(' ')} L${q(0.88, -0.8).map(f).join(' ')}`, w: 2, col: '#8a7a5a' }],
     decals: a.stain(...q(0.7, 0.2), 8, INKC, 0.5) });
 };
+// both arms reach over the desk: the game draws them over it, the body stays behind its high back edge (2026-12-02)
+a.layer('arm_f');
 K.arm({ sh: [208, 276], el: [176, 372], wr: [120, 436], col: HAB, w: 0.9, skin: SKIN, hand: false, hatch: 120, wide: 0.7 });
 oversleeve([176, 372], [124, 432], 20);
 K.hand([120, 436], SKIN, [-1, 0.35], 1.05, 'rest', `<rect x="128" y="436" width="12" height="20" fill="${INKC}" opacity="0.7"/>`);
@@ -54,14 +56,16 @@ K.hand([222, 452], SKIN, [-1, 0.5], 1.05, 'grip');
 // the raised quill, its nib black and wet
 a.raw(`<path d="M206 474 L236 408" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="${smooth([[226, 432], [238, 400], [256, 360], [244, 396], [234, 426]], true, 0.4)}" fill="#e8e0d0" stroke="${INK}" stroke-width="1"/><path d="M206 474 l-3 7" stroke="${INKC}" stroke-width="2.6" stroke-linecap="round"/>`);
 if (DETAIL) {
-  a.layer('body');
+  a.layer('arm_f');
   // ink everywhere on him: fingertips, a smear on the jaw, spatter down the scapular
-  a.raw(`<g>${[[118, 440], [104, 446]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${INKC}" opacity="0.85"/>`).join('')}</g>` + a.stain(...F.p(-6, 40), 6, INKC, 0.4) +
+  a.raw(`<g>${[[118, 440], [104, 446]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${INKC}" opacity="0.85"/>`).join('')}</g>`);
+  a.layer('body');
+  a.raw(a.stain(...F.p(-6, 40), 6, INKC, 0.4) +
     Array.from({ length: 10 }, () => `<circle cx="${f(250 + R() * 36)}" cy="${f(320 + R() * 160)}" r="${f(0.8 + R() * 1.8)}" fill="${INKC}" opacity="0.7"/>`).join(''));
   a.layer('head');
   a.raw(`<path d="M${F.p(-40, 10).join(' ')} l-2 6" stroke="#fff" stroke-width="1" opacity="0.5"/>`);
 }
 fs.mkdirSync('grim/keepers', { recursive: true });
-if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/lucan', { loop: 'write' }, [-10, 280, 830]);
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/lucan', { loop: 'write', over_mid: ['arm_f', 'arm'] }, [-10, 280, 830]);
 else fs.writeFileSync('grim/keepers/lucan_base.svg', a.svg());
 console.log('lucan', DETAIL ? 'detail' : 'base');

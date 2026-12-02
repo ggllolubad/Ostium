@@ -9,7 +9,7 @@ extends Node2D
 var parts := {}          # name -> Sprite2D
 var pivots := {}         # name -> Vector2 (sprite px)
 var anim := {}
-var mode := "main"       # main: every part but those drawn over the room's foreground; over: only those; all: every part
+var mode := "main"       # main, over_mid or over: which group of parts this copy draws; all: every part
 var attend := 0.0        # 0..1, eases toward `attending`
 var attending := false
 var last_hit := -1
@@ -24,10 +24,11 @@ static func make(dir: String, spr: Dictionary, z: float, which: String, fx: Node
 	k.anim = spr.get("anim", {})
 	k.fx_parent = fx
 	k.position = Vector2(spr.pos[0], spr.pos[1])
-	var over: Array = k.anim.get("over", [])
+	var over: Array = k.anim.get("over", [])          # parts drawn over the room's foreground (Hild's sledge)
+	var over_mid: Array = k.anim.get("over_mid", [])  # parts drawn over the desk or counter, under the foreground (Lucan's arms)
 	for p in spr.parts:
-		var is_over: bool = over.has(p.name)
-		if (which == "main" and is_over) or (which == "over" and not is_over):
+		var group := "over" if over.has(p.name) else ("over_mid" if over_mid.has(p.name) else "main")
+		if which != "all" and group != which:
 			continue
 		var s := Sprite2D.new()
 		s.centered = false
