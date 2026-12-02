@@ -132,6 +132,16 @@ module.exports = (room, o) => {
       const niche = [[xa, y0, Z], ...arch, ...arch2, [xb, y0, Z]];
       I.face(niche, dark(col, 0.1), 1.6, `<path d="${pp(niche)}" fill="${a.hatchPat(60, 3.4, 0.5)}" opacity="0.3"/>`);
       for (const xs of [xa, xb]) a.raw(I.rod([xs, y0, Z - 0.03], [xs, spring, Z - 0.03], light(col, 0.08), Math.max(2, K(Z) * 0.05)));
+      // carved, not cut from card (review): the recess deepens to a shadow under its head, an inner moulding follows
+      // the arch, a cusped trefoil in the head, capitals at the springing, a seat ledge worn pale along its edge
+      { const ins = (xb - xa) * 0.12, inner = niche.map(([x, y, z]) => [xm + (x - xm) * 0.78, y0 + (y - y0) * 0.9 + 0.02, z]);
+        a.raw(`<path d="${pp(inner)}" fill="none" stroke="${dark(col, 0.45)}" stroke-width="1.4"/><path d="${pp(inner)}" fill="none" stroke="${light(col, 0.18)}" stroke-width="1" transform="translate(-1 -1)" opacity="0.6"/>`);
+        const head = [[xa + ins, spring, Z], [xm, apex - 0.05, Z], [xb - ins, spring, Z], [xb - ins, spring - 0.25, Z], [xa + ins, spring - 0.25, Z]];
+        a.raw(`<path d="${pp(head)}" fill="#0a0806" opacity="0.4"/>`);
+        const [tx, ty] = P(xm, spring + (apex - spring) * 0.45, Z), tr = K(Z) * w * 0.09;
+        for (const [dx, dy] of [[-0.9, 0.35], [0.9, 0.35], [0, -0.55]]) a.raw(`<circle cx="${f(tx + dx * tr)}" cy="${f(ty + dy * tr)}" r="${f(tr * 0.62)}" fill="${dark(col, 0.35)}" stroke="${INK}" stroke-width="1"/>`);
+        for (const xs of [xa, xb]) { const [cx, cy] = P(xs, spring, Z - 0.03), cs = K(Z) * 0.05; a.raw(`<path d="M${f(cx - cs)} ${f(cy)} L${f(cx + cs)} ${f(cy)} L${f(cx + cs * 0.7)} ${f(cy + cs * 0.8)} L${f(cx - cs * 0.7)} ${f(cy + cs * 0.8)} Z" fill="${light(col, 0.12)}" stroke="${INK}" stroke-width="1.1"/>`); }
+        a.raw(`<path d="${pp([[xa, y0, Z - 0.02], [xb, y0, Z - 0.02]]).replace(' Z', '')}" stroke="${light(col, 0.25)}" stroke-width="2" opacity="0.6"/>`); }
     }
   };
 
@@ -174,9 +184,10 @@ module.exports = (room, o) => {
       const coat = (at, Ls, Lt, n) => {
         let holes = '', edge = '';
         for (let i = 0; i < n; i++) {
-          const s0 = R() * Ls, t0 = R() * Lt * 0.95, w = 0.3 + R() * 1.1, h = 0.2 + R() * 0.7, pts = [];
-          for (let k = 0; k < 12; k++) { const th = k / 12 * Math.PI * 2, rr = 0.5 + R() * 0.5; pts.push(P(...at(Math.max(0, Math.min(Ls, s0 + Math.cos(th) * w / 2 * rr)), Math.max(0, Math.min(Lt, t0 + Math.sin(th) * h / 2 * rr))))); }
-          const d = smooth(pts, true, 0.3); holes += ' ' + d; edge += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.7"/><path d="${d}" fill="none" stroke="${light(col, 0.2)}" stroke-width="2.2" opacity="0.35" transform="translate(-1 -1)"/>`;
+          // loss rises from the floor with the damp: most of it low and wide, a few islands higher up, every one a different shape (review)
+          const low = R() < 0.65, s0 = R() * Ls, t0 = low ? Lt * 0.18 * R() : Lt * (0.25 + 0.7 * R()), w = low ? 0.6 + R() * 2.2 : 0.15 + R() * 0.7, h = low ? 0.3 + R() * 0.9 : 0.12 + R() * 0.45, pts = [];
+          for (let k = 0; k < 12; k++) { const th = k / 12 * Math.PI * 2, rr = 0.3 + R() * 0.7; pts.push(P(...at(Math.max(0, Math.min(Ls, s0 + Math.cos(th) * w / 2 * rr)), Math.max(0, Math.min(Lt, t0 + Math.sin(th) * h / 2 * rr))))); }
+          const d = smooth(pts, true, 0.3); holes += ' ' + d; edge += `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1" opacity="${f(0.35 + R() * 0.35)}"/><path d="${d}" fill="none" stroke="${light(col, 0.2)}" stroke-width="2.2" opacity="0.35" transform="translate(-1 -1)"/>`;
         }
         const q = pp([at(0, 0), at(Ls, 0), at(Ls, Lt), at(0, Lt)]);
         const id = a.id('lw');

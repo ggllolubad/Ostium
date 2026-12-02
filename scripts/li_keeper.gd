@@ -50,6 +50,7 @@ static func make(spr: Dictionary, which: String, fx: Node) -> LiKeeper:
 	elif which == "over":
 		b.only_bones = n.li.get("over", [])
 	vp.add_child(b)
+	grade(vp, (float(j.ground) - float(j.ink[1])) * n.k)
 	n.add_child(vp)
 	n.bone = b
 	var s := Sprite2D.new()
@@ -60,6 +61,21 @@ static func make(spr: Dictionary, which: String, fx: Node) -> LiKeeper:
 	n.add_child(s)
 	n._pose(Time.get_ticks_msec() / 1000.0)
 	return n
+
+const GRADE := preload("res://shaders/li_grade.gdshader")
+
+## The heroes' finish over a figure drawn in a SubViewport (art review 2026-12-02): wider values, a shadow band away
+## from the key light, a lit rim toward it, heavier ink round the silhouette. `h` = the figure's height in viewport px.
+static func grade(vp: SubViewport, h: float) -> void:
+	var r := ColorRect.new()
+	r.size = Vector2(vp.size)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = GRADE
+	m.set_shader_parameter("shade_w", clampf(h * 0.045, 3.0, 16.0))
+	m.set_shader_parameter("ink_w", clampf(h * 0.0055, 0.8, 2.0))
+	r.material = m
+	vp.add_child(r)
 
 func _process(delta: float) -> void:
 	attend = move_toward(attend, 1.0 if attending else 0.0, delta * 2.5)

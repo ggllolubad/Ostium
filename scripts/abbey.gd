@@ -643,8 +643,14 @@ static func refresh_stocks() -> void:
 	for i in int(A.almonry.flask_stock):
 		flasks.append(pick(Run.C.consumables))
 	var runes := []
+	var rpool: Array = Run.C.runes.keys().duplicate()
 	for i in int(A.smithy.rune_stock):
-		runes.append(pick(Run.C.runes.keys()))
+		# no rune twice on the tablet (art review 2026-12-02: "Hild will cut" showed Thorns twice)
+		if rpool.is_empty():
+			break
+		var rn: String = pick(rpool)
+		rpool.erase(rn)
+		runes.append(rn)
 	var relics := []
 	var free: Array = Run.C.relics.keys().filter(func(k): return not m.relics.has(k))
 	free.shuffle()

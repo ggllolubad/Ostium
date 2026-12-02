@@ -57,6 +57,7 @@ static func make(_fig: Variant, s: Dictionary, occ: Texture2D = null, off := Vec
 	b.offset = b.base_offset
 	b.skip_bones = s.get("hide", [])
 	vp.add_child(b)
+	LiKeeper.grade(vp, (float(j.ground) - float(j.ink[1])) * n.k)
 	n.add_child(vp)
 	n.bone = b
 	n.spr = Sprite2D.new()

@@ -35,7 +35,9 @@ function legs(f, s, o) {
     f.bone('shin' + sfx); f.part(chain([Kn, lerp(Kn, A, 0.4), add(A, [0, 6])], [38, 40, 28], { bq: [[0, 0.5, 0.12]] }), { fill: c, tex: T(f, 'weave') });
     if (o.wraps) for (let k = 0; k < 6; k++) { const t = 0.35 + k * 0.11; f.line([lp(Kn, A, t, -19), lp(Kn, A, t + 0.06, 19)], 1.6, mix(o.wraps, '#000', 0.3), { op: 0.8 }); f.line([lp(Kn, A, t + 0.02, -18), lp(Kn, A, t + 0.08, 18)], 1, o.wraps, { op: 0.7 }); }
     f.line([lp(Kn, A, 0.2, 8), lp(Kn, A, 0.85, 6)], 1, mix(c, '#fff', 0.25), { op: 0.4 });
-    f.flat([lp(Kn, A, 0.55, -18), lp(Kn, A, 0.55, 18), lp(Kn, A, 1.0, 16), lp(Kn, A, 1.0, -16)], '#2a1e12', { op: 0.3 }); // mud to the shin
+    // mud to the shin as splash and caked clots, thickest low and at the back (review: a soft band read as a halo)
+    for (let k = 0; k < 14; k++) { const t = 0.5 + Math.pow(f.r(), 0.6) * 0.5, sd = (f.r() - 0.4) * 34, q = lp(Kn, A, t, sd), r0 = 1.2 + f.r() * 3.2 * t; f.flat(ell(q, r0, r0 * (0.6 + f.r() * 0.5), f.r() * 3, 6), f.r() < 0.3 ? '#4a3a26' : '#2a1e12', { op: 0.55 + f.r() * 0.35 }); }
+    f.flat([lp(Kn, A, 0.88, -18), lp(Kn, A, 0.84, -4), lp(Kn, A, 0.9, 10), lp(Kn, A, 0.86, 19), lp(Kn, A, 1.0, 18), lp(Kn, A, 1.0, -17)], '#2a1e12', { op: 0.6 }); // caked at the ankle
   }
   const shoe = o.shoe || '#2e2620';
   if (o.feet === 'bare') {
@@ -57,7 +59,7 @@ function garment(f, s, o) {
   waistSplit(f, () => f.part(pts, { fill: o.col, shadow: o.colD, tex: T(f, 'weave'), texOp: 0.55 }), s.WB);
   f.bone('skirt');
   folds(f, [[[254, 480], [248, y(560)], [246, y(626)]], [[300, 470], [302, y(560)], [298, y(630)]], [[356, 500], [366, y(570)], [370 + fl * 0.8, y(626)]]], 1.8, o.colD);
-  hemWear(f, 236 - fl, 372 + fl, hem, { h: o.mudH || 70, op: 0.3 });
+  mudHem(f, 236 - fl, 372 + fl, hem, o.mudH || 70);
   for (const p of o.patches || []) patch(f, p.pts, p.col);
   f.bone('torso');
   folds(f, [[[256, 320], [252, 370], [254, 420]], [[340, 300], [348, 350], [344, 410]]], 1.6, o.colD);
@@ -67,6 +69,13 @@ function garment(f, s, o) {
     f.part([[246, 426, 1], [356, 432, 1], [356, 446, 1], [246, 440, 1]], { fill: o.belt || '#3a2e24', tex: T(f, 'mottle'), inkW: 1.2 });
     f.part([[334, 428, 1], [346, 428, 1], [346, 448, 1], [334, 448, 1]], { fill: '#5a5652', shade: 0.3, inkW: 1, cast: false }); f.line([[340, 430], [340, 446]], 1.4, '#2e2c2a');
   }
+}
+
+// mud at a hem: splashes and clots thickening to the edge, frayed threads, never a soft band (art review 2026-12-02)
+function mudHem(f, x0, x1, y, h) {
+  for (let k = 0; k < 34; k++) { const x = x0 + f.r() * (x1 - x0), t = Math.pow(f.r(), 0.5), yy = y - h * (1 - t), r0 = 1 + f.r() * 3.4 * t; f.flat(ell([x, yy], r0, r0 * (0.5 + f.r() * 0.6), f.r() * 3, 6), f.r() < 0.3 ? '#4a3a26' : '#241a10', { op: 0.45 + 0.45 * t }); }
+  const pts = []; for (let x = x0 + 6; x < x1; x += 9) pts.push([x, y - 3 + f.r() * 6]); f.line(pts, 2.2, '#241a10', { op: 0.55 });
+  for (let k = 0; k < 6; k++) { const x = x0 + f.r() * (x1 - x0); f.line([[x, y], [x + (f.r() - 0.5) * 4, y + 5 + f.r() * 6]], 0.9, '#cfc0a0', { op: 0.45 }); }
 }
 
 // an arm in its sleeve, split at the elbow (the keepers' construction); returns nothing, the hand is drawn by the caller
@@ -195,7 +204,7 @@ function pilgrim() {
   folds(f, [[[230, 340], [214, 500], [208, 660]], [[252, 380], [244, 540], [246, 680]]], 1.8, '#26221c');
   f.bone('upperarm_f'); f.part(chain([add(s.SF, [-4, -8]), lerp(s.SF, EF, 0.4), EF], [26, 42, 40]), { fill: mix(tunic, '#000', 0.25), tex: T(f, 'weave') });
   f.bone('forearm_f'); f.part(chain([lerp(s.SF, EF, 0.6), EF, WF], [40, 36, 28]), { fill: mix(tunic, '#000', 0.25), tex: T(f, 'weave') });
-  f.bone('hand_f'); restHand(f, WF, 1.65, 28, mix(skin, '#000', 0.1), { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5, sq: 0.7, curl: 0.5 });
+  f.bone('hand_f'); { const gF = B.grip(f, add(WF, [0, 8]), EF, 1.6, 22, mix(skin, '#000', 0.1), { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5 }); wear(f, gF.F, skin, skinS); } // a loose fist at his side
   legs(f, s, { hose: '#4a4238', boots: true, shoe: '#3a2a1c', wraps: '#8a7a5a' });
   garment(f, s, { col: tunic, colD: mix(tunic, '#000', 0.3), hem: 610, belt: '#3a2a1a' });
   // the scrip: a leather satchel on a strap across the body, a scallop shell sewn to its flap
@@ -268,7 +277,8 @@ function crone() {
   f.bone('hand_f'); restHand(f, WF, 2.1, 24, mix(skin, '#000', 0.1), { shadow: skinS, tex: T(f, 'mottle'), sq: 0.7, curls: [0.6, 0.6, 0.6, 0.7] }); // pressed to her chest
   legs(f, s, { hose: '#3a3430', shoe: '#2a221c' });
   garment(f, s, { col: gown, colD: gownD, hem: 762, flare: 14, belt: 'rope', rag: true, mudH: 110, patches: [{ pts: [[250, 640], [286, 634], [290, 676], [254, 682]], col: '#6a5a48' }, { pts: [[336, 560], [360, 558], [362, 590], [338, 592]], col: '#4a3e36' }] });
-  f.bone('skirt'); f.part([[262, 446], [348, 450], [350, 600], [336, 640], [276, 644], [258, 600]], { fill: '#7a6e5a', shadow: '#4a4236', tex: T(f, 'weave'), texOp: 0.5 }); // a stained apron
+  f.bone('skirt'); f.part([[264, 446], [286, 452], [306, 448], [328, 454], [348, 450], [352, 530], [358, 610], [350, 646, 1], [334, 638], [316, 652, 1], [298, 640], [278, 650, 1], [262, 636], [256, 560]], { fill: '#7a6e5a', shadow: '#4a4236', tex: T(f, 'weave'), texOp: 0.5 }); // a stained apron, gathered at the waist, its hem worn ragged
+  folds(f, [[[284, 456], [280, 540], [284, 640]], [[310, 452], [314, 560], [318, 646]], [[334, 458], [342, 560], [344, 636]]], 1.5, '#4a4236');
   for (const [x, y] of [[290, 540], [320, 600], [300, 470]]) f.flat(ell([x, y], 10, 7, 0.3, 8), '#3a2a1c', { op: 0.35 });
   f.bone('stick');
   f.part(limb(st0, st1, 10, 9, { steps: 10, p: [[0.25, 0.06, 0.2], [0.55, -0.04, 0.3], [0.8, 0.05, 0.2]] }), { fill: '#5a4430', shadow: '#2e2016', tex: T(f, 'wood'), texOp: 0.6 });
@@ -328,8 +338,9 @@ function digger() {
   f.part(limb(top, lerp(top, blade, 0.86), 9, 10, { steps: 8 }), { fill: '#7a5a38', shadow: '#3a2a18', tex: T(f, 'wood'), inkW: 1.2 });
   f.part([add(top, [-18, -6]), add(top, [18, -6]), add(top, [18, 4]), add(top, [-18, 4])].map(q => [q[0], q[1], 1]), { fill: '#6a4a2e', tex: T(f, 'wood'), inkW: 1.2 }); // the T-grip
   const b0 = lerp(top, blade, 0.84);
-  f.part([add(b0, [-16, 0]), add(b0, [16, 0]), add(blade, [18, 0]), add(blade, [12, 24]), add(blade, [-12, 26]), add(blade, [-18, 0])], { fill: '#4a4846', light: '#7a7672', shade: 0.4, tex: T(f, 'mottle'), texOp: 0.6 });
-  f.flat([add(blade, [-18, 4]), add(blade, [18, 4]), add(blade, [12, 24]), add(blade, [-12, 26])], '#3a2a1a', { op: 0.75 }); // earth on the blade
+  f.part([add(b0, [-16, 0]), add(b0, [16, 0]), add(blade, [18, 0]), add(blade, [12, 24]), add(blade, [-12, 26]), add(blade, [-18, 0])], { fill: '#6a6864', light: '#a8a49c', shade: 0.4, tex: T(f, 'mottle'), texOp: 0.5 });
+  f.line([add(b0, [-12, 4]), add(blade, [-14, 2])], 1.4, '#c8c4b8', { op: 0.6 }); f.line([add(b0, [0, 2]), add(blade, [0, 10])], 1.2, '#2e2c2a', { op: 0.6 }); // the blade's dished face, its lit edge
+  f.flat([add(blade, [-17, 12]), add(blade, [-6, 8]), add(blade, [6, 14]), add(blade, [17, 10]), add(blade, [12, 24]), add(blade, [-12, 26])], '#3a2a1a', { op: 0.8 }); // wet earth on the blade's lip
   f.line([add(blade, [-14, 22]), add(blade, [10, 22])], 1.2, '#a8a49a', { op: 0.6 }); // the worn bright edge
   f.part([[360, 780], [440, 772], [470, 790, 1], [344, 790, 1]], { fill: '#3a2a1a', tex: T(f, 'mottle'), texOp: 0.6, inkW: 1.1 }); // the clods it stands in
   f.bone('hand_f'); const gF = B.grip(f, WF, EF, -1.4, 24, mix(skin, '#000', 0.1), { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5 }); wear(f, gF.F, skin, skinS);
@@ -361,11 +372,12 @@ function kneeler() {
     f.bone('foot' + sfx); f.part([add(A, [-34, -14]), add(A, [6, -18]), add(A, [10, 8]), add(A, [-30, 14])], { fill: '#2a2018', shadow: '#140e0a', tex: T(f, 'mottle'), inkW: 1.2 });
   }
   // the gown over the folded legs: a mound of cloth from the waist to the knee, pooled behind on the flags
-  const gpts = [[318, 400], [344, 406], [366, 422], [372, 450], [368, 500], [358, 560], [380, 620], [420, 700], [432, 762, 1], [380, 788, 1], [300, 790, 1], [200, 790, 1], [170, 782, 1], [196, 740], [236, 690], [254, 620], [250, 570], [248, 520], [252, 460], [270, 418], [296, 404]];
+  const gpts = [[318, 400], [344, 406], [366, 422], [372, 450], [368, 500], [358, 560], [378, 612], [404, 668], [426, 712], [438, 736], [440, 756], [432, 770, 1], [380, 788, 1], [300, 790, 1], [200, 790, 1], [170, 782, 1], [196, 740], [236, 690], [254, 620], [250, 570], [248, 520], [252, 460], [270, 418], [296, 404]];
   waistSplit(f, () => f.part(gpts, { fill: gown, shadow: gownD, tex: T(f, 'weave'), texOp: 0.55 }), s.WB);
   f.bone('skirt');
-  folds(f, [[[268, 600], [240, 700], [200, 770]], [[330, 610], [380, 690], [414, 750]], [[300, 640], [300, 720], [290, 786]]], 1.8, gownD);
-  hemWear(f, 176, 430, 786, { h: 40, op: 0.3 });
+  folds(f, [[[268, 600], [240, 700], [200, 770]], [[330, 610], [380, 690], [414, 750]], [[300, 640], [300, 720], [290, 786]], [[340, 600], [396, 660], [424, 716]]], 1.8, gownD);
+  f.flat(ell([416, 728], 18, 12, 0.6, 10), mix(gown, '#fff', 0.12), { op: 0.5 }); // the knee pressing through the cloth, catching the light
+  mudHem(f, 180, 428, 786, 40);
   patch(f, [[226, 720], [258, 714], [262, 748], [230, 752]], '#5a5060');
   f.bone('torso'); folds(f, [[[270, 450], [262, 520], [266, 560]], [[350, 450], [356, 520]]], 1.6, gownD); ropeBelt(f, [252, 566], [360, 572], 6, { knot: 0.7 });
   // beads hanging from her joined hands

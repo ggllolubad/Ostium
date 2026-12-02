@@ -24,6 +24,8 @@ for (const [X, Z] of [[-1.1, 5.9], [1.1, 5.9], [-1.1, 7.5], [1.1, 7.5]]) {
   a.raw(PLW([q[0], q[1], q[3]], lt + `<path d="${pp(fig)}" fill="#4a463e" stroke="#2a2620" stroke-width="1.4"/><path d="${pp([[X + 0.1, 0.006, Z + 0.2], [X + 0.3, 0.006, Z + 0.5], [X + 0.2, 0.006, Z + 0.8]]).replace(' Z', '')}" stroke="#1e1c18" stroke-width="1.2" fill="none"/>` + a.stain(...P(X - 0.2, 0, Z + 0.3), K(Z) * 0.06, '#2a2620', 0.5)));
   a.raw(PLW([q[0], q[1], q[3]], `<path d="${pp(fig)}" fill="none" stroke="#2a2620" stroke-width="1.4"/><path d="${pp([[X - 0.38, 0.006, Z + 0.06], [X + 0.38, 0.006, Z + 0.06], [X + 0.38, 0.006, Z + 0.94], [X - 0.38, 0.006, Z + 0.94]])}" fill="none" stroke="#2a2620" stroke-width="1" stroke-dasharray="6 3"/>`));
 }
+// a lantern set down on the floor between the near slabs: the near half of the house is not lost in the dark (review)
+prop(5.0, () => { const [x, y] = P(1.75, 0.0, 5.0), sl = K(5.0) * 0.1; a.raw(lantern(x, y - sl * 1.6, sl, [1.75, 0.35, 4.95, 0.9, 5.5])); });
 // a worn runner of red wool from the lectern to the seat, frayed and patched, its border pattern trodden grey down the middle
 { const x0 = -0.42, x1 = 0.42, z0 = 4.75, z1 = D1 - 1.0, q = [[x0, 0.007, z0], [x1, 0.007, z0], [x1, 0.007, z1], [x0, 0.007, z1]];
   let o = `<path d="${pp(q)}" fill="${I.grad('#5a1a14', '#3a100c')}" stroke="${INK}" stroke-width="1.4"/><path d="${pp(q)}" fill="url(#weave)" opacity="0.5"/>`;

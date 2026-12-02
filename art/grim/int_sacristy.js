@@ -168,8 +168,14 @@ if (DETAIL) prop(3.8, () => {
   let o = '';
   for (let k = 0; k < 5; k++) { const [x, y] = P(-1.5 + R() * 4, 0, 3.0 + R() * 2.5); o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3 + R() * 6)}" ry="${f(1.5 + R() * 2)}" fill="#8a826c" stroke="${INK}" stroke-width="0.6" opacity="0.9"/>`; }
   for (let k = 0; k < 60; k++) { const [x, y] = P(-3 + R() * 6, 0, 2.8 + R() * 3); o += `<path d="M${f(x)} ${f(y)} l${f((R() - 0.5) * 8)} ${f(-1 - R() * 3)}" stroke="${FROST}" stroke-width="1" opacity="0.5"/>`; }
-  const lq = [P(0.2, 0.004, 3.4), P(0.75, 0.004, 3.35), P(0.85, 0.004, 3.7), P(0.25, 0.004, 3.75)];
-  o += `<path d="${smooth(lq, true, 0.3)}" fill="#c8c0b0" stroke="${INK}" stroke-width="1.4"/><path d="M${f(lq[0][0] + 10)} ${f(lq[0][1] - 2)} l${f(30)} ${f(-6)}" stroke="#8a1a14" stroke-width="1.6"/>`;
+  // the dropped corporal: a square of linen fallen in a heap, folded over on itself, trodden grey at one corner (review:
+  // it read as a placeholder slab)
+  const lq = [[0.2, 3.42], [0.42, 3.36], [0.6, 3.4], [0.78, 3.33], [0.86, 3.5], [0.8, 3.62], [0.88, 3.74], [0.6, 3.78], [0.44, 3.72], [0.26, 3.79], [0.16, 3.62]].map(([X, Z]) => P(X, 0.004, Z));
+  o += `<path d="${smooth(lq, true, 0.4)}" fill="#b8b0a0" stroke="${INK}" stroke-width="1.3"/>`;
+  const fl = [[0.3, 3.44], [0.62, 3.42], [0.7, 3.6], [0.36, 3.64]].map(([X, Z]) => P(X, 0.03, Z));
+  o += `<path d="${smooth(fl, true, 0.5)}" fill="#d0c8b8" stroke="${INK}" stroke-width="1"/><path d="${smooth(fl, true, 0.5)}" fill="#3a3428" opacity="0.15" transform="translate(3 4)"/>`;
+  for (const [X0, Z0, X1, Z1] of [[0.32, 3.5, 0.6, 3.48], [0.4, 3.6, 0.66, 3.56], [0.5, 3.68, 0.8, 3.7], [0.22, 3.7, 0.4, 3.66]]) { const [x0, y0] = P(X0, 0.02, Z0), [x1, y1] = P(X1, 0.02, Z1); o += `<path d="M${f(x0)} ${f(y0)} Q${f((x0 + x1) / 2)} ${f(Math.min(y0, y1) - 3)} ${f(x1)} ${f(y1)}" stroke="#7a7262" stroke-width="1.1" fill="none" opacity="0.8"/>`; }
+  { const [cx, cy] = P(0.8, 0.004, 3.72); o += a.stain(cx, cy, K(3.7) * 0.06, '#4a4438', 0.5); const [kx, ky] = P(0.5, 0.03, 3.5); o += `<path d="M${f(kx - 6)} ${f(ky)} l${f(12)} 0 M${f(kx)} ${f(ky - 6)} l0 ${f(12)}" stroke="#8a1a14" stroke-width="1.6"/>`; }
   a.raw(o);
 });
 prop(3.5, () => {

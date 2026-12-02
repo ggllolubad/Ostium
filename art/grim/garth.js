@@ -365,6 +365,13 @@ a.layer('bg');
           if (R() < 0.3) { const c0 = P(X0 + (X1 - X0) * R(), 0, z + 0.05), c1 = P(X0 + (X1 - X0) * R(), 0, Z1 - 0.05), m = [(c0[0] + c1[0]) / 2 + (R() - 0.5) * 10, (c0[1] + c1[1]) / 2]; o += `<path d="M${f(c0[0])} ${f(c0[1])} L${f(m[0])} ${f(m[1])} L${f(c1[0])} ${f(c1[1])}" stroke="${INK}" stroke-width="${f(inkAt(z) * 0.5)}" fill="none"/>`; }
           if (R() < 0.35) o += `<path d="M${f(q[0][0])} ${f(q[0][1])} L${f(q[1][0])} ${f(q[1][1])}" stroke="#3a4424" stroke-width="${f(K(z) * 0.03 + 0.8)}" opacity="0.7"/>`;
           if (z < 9 && R() < 0.45) o += a.stain((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, K(z) * 0.3, '#2a2218', 0.6);
+          if (z < 9) { // the near flags, close to the eye: worn hollows, a second crack, grit and moss in the joints (review)
+            const cx0 = (q[0][0] + q[2][0]) / 2, cy0 = (q[0][1] + q[2][1]) / 2, ks = K(z);
+            o += a.stain(cx0 + (R() - 0.5) * ks * 0.4, cy0 + (R() - 0.5) * ks * 0.1, ks * 0.18, R() < 0.5 ? '#d8ccb0' : '#1a140e', 0.18);
+            if (R() < 0.6) { const c0 = [q[0][0] + (q[1][0] - q[0][0]) * R(), q[0][1]], c1 = [cx0 + (R() - 0.5) * ks * 0.3, cy0 + (R() - 0.2) * ks * 0.1]; o += `<path d="M${f(c0[0])} ${f(c0[1])} Q${f((c0[0] + c1[0]) / 2 + (R() - 0.5) * 12)} ${f((c0[1] + c1[1]) / 2)} ${f(c1[0])} ${f(c1[1])}" stroke="${INK}" stroke-width="${f(inkAt(z) * 0.45)}" fill="none"/>`; }
+            for (let g = 0; g < 6; g++) o += `<circle cx="${f(q[0][0] + (q[1][0] - q[0][0]) * R())}" cy="${f(q[0][1] + (q[3][1] - q[0][1]) * R())}" r="${f(0.8 + R() * 1.6)}" fill="${R() < 0.5 ? '#0e0a08' : '#b8ac90'}" opacity="0.55"/>`;
+            if (R() < 0.5) o += `<path d="M${f(q[3][0])} ${f(q[3][1])} L${f(q[2][0])} ${f(q[2][1])}" stroke="#3a4424" stroke-width="${f(ks * 0.025 + 1)}" opacity="0.65"/>`;
+          }
         }
         else if (X1 - X0 > 0.1) o += `<path d="${pp([[X0, 0, z + 0.03], [X1, 0, z + 0.03], [X1, 0, Z1], [X0, 0, Z1]])}" fill="#2e271f" opacity="0.7"/>`;
         x += dx;
@@ -705,6 +712,10 @@ add(12.8, () => { // tents
     const s = K(Z), [x, y] = P(X, 0, Z), [, yt] = P(X, hgt, Z);
     a.shape({ d: `M${f(x - s * w * 0.6)} ${f(y)} L${f(x - s * 0.06)} ${f(yt)} L${f(x + s * w * 0.62)} ${f(y)} Z`, fill: col, depth: s * 0.25, hatch: 30, mottle: 0.6, grime: 0.7, ink: inkAt(Z) * 1.3,
       lines: [`M${f(x - s * 0.06)} ${f(yt)} L${f(x - s * w * 0.1)} ${f(y)}`, `M${f(x - s * 0.06)} ${f(yt)} L${f(x + s * w * 0.25)} ${f(y)}`], decals: a.stain(x + s * 0.2, y - s * 0.4, s * 0.3, '#3a3022', 0.5) + a.stain(x - s * 0.3, y - s * 0.2, s * 0.25, '#2a3a24', 0.35) });
+    a.raw(`<path d="M${f(x - s * 0.06)} ${f(yt)} Q${f(x + s * w * 0.28)} ${f(y - (y - yt) * 0.45)} ${f(x + s * w * 0.62)} ${f(y)} L${f(x + s * w * 0.2)} ${f(y)} Z" fill="#0e0a08" opacity="0.45"/>`); // the side away from the light
+    for (const t of [0.35, 0.7]) a.raw(`<path d="M${f(x - s * 0.06 - t * s * w * 0.54)} ${f(yt + t * (y - yt))} Q${f(x - s * 0.06)} ${f(yt + t * (y - yt) + s * 0.06)} ${f(x - s * 0.06 + t * s * w * 0.68)} ${f(yt + t * (y - yt))}" stroke="${dark(col, 0.4)}" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>`); // sagging seams
+    { const px = x - s * w * 0.3, py = y - s * 0.45; a.raw(`<path d="M${f(px)} ${f(py)} l${f(s * 0.22)} ${f(-s * 0.05)} l${f(s * 0.04)} ${f(s * 0.2)} l${f(-s * 0.22)} ${f(s * 0.05)} Z" fill="${dark(col, 0.2)}" stroke="${INK}" stroke-width="1"/>`); }
+    for (const sg of [-1, 1]) { const gx = x + sg * s * w * 1.0, gy = y + s * 0.05; a.raw(`<path d="M${f(x - s * 0.06)} ${f(yt + s * 0.02)} L${f(gx)} ${f(gy)}" stroke="#6a5a40" stroke-width="1.1"/><path d="M${f(gx)} ${f(gy)} l0 ${f(-s * 0.06)}" stroke="${INK}" stroke-width="3"/>`); }
     a.raw(`<path d="M${f(x - s * w * 0.1)} ${f(y)} L${f(x - s * 0.05)} ${f(yt + s * 0.3)} L${f(x + s * w * 0.2)} ${f(y)} Z" fill="#100c0a"/>`);
     a.raw(seg([X, hgt, Z], [X + 0.2, hgt + 0.3, Z], INK, 3));
   }
@@ -813,7 +824,7 @@ add(9.05, () => {
   // Brother Fenn behind the hatch, his face caught by the lamp inside
   through(win, () => { a.raw(a.glow(...P(-6.9, 1.9, 7.6), 60, GLOW, 0.5)); }); // Fenn himself is a Living Ink rig the game stands here (garth_folk.json)
   a.raw(`<path d="${pp([[-5.8, 1.05, zw0 - 0.1], [-5.8, 1.05, zw1 + 0.1], [-5.45, 1.05, zw1 + 0.1], [-5.45, 1.05, zw0 - 0.1]])}" fill="#6a5440" stroke="${INK}" stroke-width="1.4"/>`);
-  for (const z of [6.85, 7.25, 7.6]) { const [x, y] = P(-5.62, 1.05, z), s = K(z); a.raw(`<path d="${blob(x, y - s * 0.06, s * 0.09, R, 7, 0.2)}" fill="#a8783e" stroke="${INK}" stroke-width="1.2"/>`); }
+  for (const z of [6.85, 7.25, 7.6]) { const [x, y] = P(-5.62, 1.05, z), s = K(z); a.raw(`<path d="${blob(x, y - s * 0.06, s * 0.09, R, 7, 0.2)}" fill="#7a4e26" stroke="${INK}" stroke-width="1.2"/><path d="M${f(x - s * 0.06)} ${f(y - s * 0.1)} q${f(s * 0.06)} ${f(-s * 0.04)} ${f(s * 0.12)} 0" stroke="#c8985a" stroke-width="1.4" fill="none"/><path d="M${f(x - s * 0.03)} ${f(y - s * 0.07)} l${f(s * 0.03)} ${f(-s * 0.03)} M${f(x + s * 0.01)} ${f(y - s * 0.06)} l${f(s * 0.03)} ${f(-s * 0.03)}" stroke="#3a2210" stroke-width="1"/>`); }
   a.raw(seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], INK, 3.4) + seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], TIMBER, 2));
   // the dole sign: a bowl and loaf painted on a board, a chalked tally of the day's mouths
   { const s = K(5.9); const sg = [at(5.5 - 3, 2.5), at(6.3 - 3, 2.5), at(6.3 - 3, 3.2), at(5.5 - 3, 3.2)]; a.raw(`<path d="${pp(sg)}" fill="#7a6a50" stroke="${INK}" stroke-width="1.6"/>`); const [x, y] = P(-5.8, 2.85, 5.9); a.raw(`<path d="M${f(x - s * 0.12)} ${f(y - s * 0.02)} q${f(s * 0.12)} ${f(s * 0.14)} ${f(s * 0.24)} 0 Z" fill="#3a2a1e"/><ellipse cx="${f(x + s * 0.02)}" cy="${f(y - s * 0.08)}" rx="${f(s * 0.07)}" ry="${f(s * 0.04)}" fill="#a8783e" stroke="${INK}" stroke-width="1"/>`);
@@ -898,7 +909,7 @@ a.raw('<g class="z_545">');
     shade([at(0, 0), at(hw * 2, 0), at(hw * 2, y1 - y0), at(0, y1 - y0)], { depth: 6, hatch: 70, wash: 0.3 });
     // names of the dead chalked on the riser, a few scored through
     const k = K(zf); let names = '';
-    for (let i = 0; i < Math.round(hw * 5); i++) { const [nx, ny] = P(-hw + 0.15 + i * (hw * 2 - 0.3) / Math.round(hw * 5), y0 + (y1 - y0) * 0.5, zf); let d = `M${f(nx)} ${f(ny)}`; for (let c = 0; c < 5; c++) d += ` l${f(k * 0.02)} ${f((c % 2 ? -1 : 1) * k * 0.035)}`; names += `<path d="${d}" stroke="#d8d0c0" stroke-width="1.3" fill="none" opacity="0.75"/>`; if (R() < 0.3) names += `<path d="M${f(nx - 2)} ${f(ny)} l${f(k * 0.12)} 0" stroke="#d8d0c0" stroke-width="1" opacity="0.6"/>`; }
+    for (let i = 0; i < Math.round(hw * 5); i++) { const [nx, ny] = P(-hw + 0.15 + i * (hw * 2 - 0.3) / Math.round(hw * 5), y0 + (y1 - y0) * 0.5, zf); let d = '', cx = nx - k * 0.06; const nl = 3 + Math.floor(R() * 5); for (let c = 0; c < nl; c++) { const kind = Math.floor(R() * 5), lw = k * (0.012 + R() * 0.014), lh = k * (0.025 + R() * 0.02), b = ny + lh / 2; if (kind === 0) d += `M${f(cx)} ${f(b)} l0 ${f(-lh)} `; else if (kind === 1) d += `M${f(cx)} ${f(b)} l${f(lw / 2)} ${f(-lh)} l${f(lw / 2)} ${f(lh)} `; else if (kind === 2) d += `M${f(cx + lw)} ${f(b - lh)} q${f(-lw * 1.4)} ${f(lh / 2)} 0 ${f(lh)} `; else if (kind === 3) d += `M${f(cx)} ${f(b)} l0 ${f(-lh)} l${f(lw)} ${f(lh * 0.5)} l${f(-lw)} ${f(lh * 0.1)} `; else d += `M${f(cx)} ${f(b - lh)} l${f(lw)} ${f(lh)} M${f(cx + lw)} ${f(b - lh)} l${f(-lw)} ${f(lh)} `; cx += lw + k * 0.008; } names += `<path d="${d}" stroke="#d8d0c0" stroke-width="${f(1 + R() * 0.6)}" fill="none" opacity="${f(0.5 + R() * 0.35)}" stroke-linecap="round"/>`; if (R() < 0.3) names += `<path d="M${f(nx - 2)} ${f(ny)} l${f(k * 0.12)} 0" stroke="#d8d0c0" stroke-width="1" opacity="0.6"/>`; }
     a.raw(names);
   }
   // the shaft: square, carved with a worn knot, snapped off jagged

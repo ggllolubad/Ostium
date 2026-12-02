@@ -131,6 +131,15 @@ prop(DESK.z0, () => {
   a.raw(planks((u, t) => [x0 + u, 0.02 + t, z0], x1 - x0, lo - 0.02, '#4a3624', { board: 0.22, nails: 6 }));
   shade([[x0, 0.02, z0], [x1, 0.02, z0], [x1, lo, z0], [x0, lo, z0]], { depth: 10, mottle: 0.5, grime: 0.5, ink: 2, wash: 0.3 });
   { const [cx, cy] = P(0, 0.68, z0 - 0.01); a.raw(`<path d="M${f(cx - s * 0.08)} ${f(cy + s * 0.12)} L${f(cx - s * 0.08)} ${f(cy - s * 0.02)} Q${f(cx)} ${f(cy - s * 0.14)} ${f(cx + s * 0.08)} ${f(cy - s * 0.02)} L${f(cx + s * 0.08)} ${f(cy + s * 0.12)}" stroke="#2a1e14" stroke-width="3" fill="none"/>`); }
+  // a press, not a crate (review): two framed panels with a chamfered moulding, iron strap hinges with nail heads, a kick
+  // rail scuffed pale, ink run down the front from a knocked horn
+  for (const [u0, u1] of [[x0 + 0.1, -0.12], [0.12, x1 - 0.1]]) {
+    const pnl = [[u0, 0.12, z0 - 0.005], [u1, 0.12, z0 - 0.005], [u1, lo - 0.1, z0 - 0.005], [u0, lo - 0.1, z0 - 0.005]];
+    a.raw(`<path d="${pp(pnl)}" fill="none" stroke="${INK}" stroke-width="2"/><path d="${pp(pnl)}" fill="none" stroke="#6a5034" stroke-width="1.2" transform="translate(2 2)" opacity="0.8"/>`);
+    for (const t of [0.25, 0.75]) { const [hx, hy] = P(u0, 0.12 + (lo - 0.22) * t, z0 - 0.01), [ex] = P(u0 + 0.22, 0.12, z0); a.raw(`<path d="M${f(hx - 3)} ${f(hy)} L${f(ex)} ${f(hy + 1)}" stroke="#2a2826" stroke-width="5" stroke-linecap="round"/>` + [0.3, 0.6, 0.9].map(k => `<circle cx="${f(hx + (ex - hx) * k)}" cy="${f(hy + k)}" r="1.6" fill="#7a7672"/>`).join('')); }
+  }
+  a.raw(`<path d="${pp([[x0, 0.06, z0 - 0.01], [x1, 0.06, z0 - 0.01]]).replace(' Z', '')}" stroke="#8a7050" stroke-width="3" opacity="0.6"/>`);
+  { const [ix, iy] = P(-0.3, lo - 0.02, z0 - 0.01), [jx, jy] = P(-0.28, 0.5, z0 - 0.01); a.raw(`<path d="M${f(ix)} ${f(iy)} Q${f(ix + 4)} ${f((iy + jy) / 2)} ${f(jx)} ${f(jy)}" stroke="#0a0806" stroke-width="3" fill="none" opacity="0.75"/>`); }
   // the slanted top: high at the back, low at the front
   const top = [[x0 - 0.05, lo, z0 - 0.05], [x1 + 0.05, lo, z0 - 0.05], [x1 + 0.05, hi, z1], [x0 - 0.05, hi, z1]];
   I.wood(top, WOODL, { bw: 0.17 });

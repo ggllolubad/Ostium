@@ -190,7 +190,7 @@ const atB = (s, t) => [s, t, D1 - 0.02];
     a.raw(planks((s, t) => [-2.2 + s, t, D1 - 0.75], 1.6, 0.55, WOOD, { board: 0.18, nails: 5 }));
     const heap = []; for (let i = 0; i <= 10; i++) { const X = -2.25 + 1.7 * i / 10; heap.push(P(X, 0.55 + Math.sin(i / 10 * Math.PI) * 0.4 + (R() - 0.5) * 0.06, D1 - 0.5)); }
     a.shape({ d: smooth([P(-2.25, 0.5, D1 - 0.75), ...heap, P(-0.55, 0.5, D1 - 0.75)], true, 0.3), fill: '#1e1c1c', depth: 8, ink: 1.4, hatch: 30, mottle: 0.4,
-      decals: Array.from({ length: 30 }, () => { const [x, y] = P(-2.1 + R() * 1.4, 0.6 + R() * 0.3, D1 - 0.55); return `<path d="${blob(x, y, 2 + R() * 3, R, 5, 0.4)}" fill="${R() < 0.15 ? '#7fa8d8' : '#3a3838'}" stroke="${INK}" stroke-width="0.6"/>`; }).join('') });
+      decals: Array.from({ length: 30 }, () => { const [x, y] = P(-2.1 + R() * 1.4, 0.6 + R() * 0.3, D1 - 0.55); return `<path d="${blob(x, y, 2 + R() * 3, R, 5, 0.4)}" fill="${R() < 0.05 ? '#5a7a9a' : '#3a3838'}" stroke="${INK}" stroke-width="0.6"/>`; }).join('') });
   });
 }
 
@@ -459,8 +459,8 @@ const KP = { feet: P(KEEPER.X, 0, KEEPER.Z).map(f), height_px: f(K(KEEPER.Z) * K
   // Mother Hild in the Living Ink manner (2026-12-02 grit pass): the tongs hold the billet on the anvil's face, the
   // sledge comes down on it from overhead (bone angles found by posing the rig: tests/_pose_shot.gd)
   li: { key: 'keeper_hild', loop: 'strike', over: ['upperarm_n', 'upperarm_f'],
-    pose: { upperarm_f: 25, forearm_f: 25, hand_f: -25 },
-    keys: { raise: { upperarm_n: 120, forearm_n: -60, hand_n: 0 }, hit: { upperarm_n: 55, forearm_n: -125, hand_n: -55 } },
+    pose: { upperarm_f: 22, forearm_f: 25, hand_f: -25 },
+    keys: { raise: { upperarm_n: 120, forearm_n: -60, hand_n: 0 }, hit: { upperarm_n: 55, forearm_n: -125, hand_n: -59 } },
     points: { hit: [25, 280] } } };
 HOT.keeper = { label: 'Mother Hild', poly: [] };
 

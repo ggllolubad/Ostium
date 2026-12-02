@@ -346,7 +346,7 @@ function shell(K, bg) {
       // a long tally stick, notched along its length
       const sx = lx + lw / 2;
       a.raw(`<rect x="${f(sx - 14)}" y="${y + 230}" width="28" height="${h - 360}" rx="6" fill="#b89868" stroke="${INK}" stroke-width="2"/><rect x="${f(sx - 14)}" y="${y + 230}" width="10" height="${h - 360}" rx="4" fill="#e8d0a0" opacity="0.35"/>`);
-      for (let n = 0; n < 16; n++) a.raw(`<path d="M${f(sx - 14)} ${f(y + 250 + n * ((h - 400) / 16))} l${f(rr(8, 18))} ${f(rr(-3, 3))}" stroke="${INK}" stroke-width="2"/>`);
+      // the stick is cut plain: the game notches it, one notch for every one counted (2026-12-02 review)
       // peg holes down each side
       for (let n = 0; n < 8; n++) for (const dx of [-lw * 0.32, lw * 0.32]) a.raw(`<circle cx="${f(sx + dx)}" cy="${f(y + 250 + n * ((h - 400) / 8))}" r="7" fill="#0a0604" stroke="#6a5038" stroke-width="1.2"/>`);
       a.raw(`<circle cx="${f(sx)}" cy="${y + 196}" r="9" fill="url(#ironG)" stroke="${INK}" stroke-width="1.6"/><path d="M${f(sx)} ${y + 204} L${f(sx)} ${y + 230}" stroke="#8a7a5a" stroke-width="2"/>`);

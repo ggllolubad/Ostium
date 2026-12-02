@@ -8,7 +8,8 @@ const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const LINEN = '#9a907a', WOOL = '#5a5040', WOOD = '#4a3624';
 const KEEPER = { X: 1.5, Z: 4.8, h: 1.65, sprite: 'wenna', label: 'Sister Wenna',
-  li: { key: 'keeper_wenna', hide: ['table'], over_mid: ['upperarm_n', 'upperarm_f'], loop: 'grind' } };   // Living Ink rig (2026-12-02 grit pass)
+  cutY: 0.82, cutZ: 4.7,   // everything of her above the table top is drawn again over it, nothing below
+  li: { key: 'keeper_wenna', hide: ['table'], over_mid: ['pelvis'], loop: 'grind' } };   // Living Ink rig (2026-12-02 grit pass)
 const TABLE = { x0: -1.0, x1: 1.45, z0: 4.05, z1: 4.7, top: 0.82 };
 
 I.shell();

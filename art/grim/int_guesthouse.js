@@ -10,7 +10,7 @@ const Pr = require('./props')(I);
 const WOOD = '#4a3624', WOODL = '#6a5034', WOOL = '#5a4e40';
 // 2026-12-02: out from in front of his own fire: by the guest book, his lantern held out over the long table
 const KEEPER = { X: 0.3, Z: 4.2, h: 1.7, sprite: 'hosteller', label: 'The Hosteller', figure: [170, 830],
-  li: { key: 'keeper_hosteller', loop: 'lantern', arm: 'f', hang: ['lantern'] } };   // Living Ink rig (2026-12-02 grit pass)
+  li: { key: 'keeper_hosteller', loop: 'lantern', arm: 'f', hang: ['lantern'], pose: { upperarm_f: -24, forearm_f: -14 } } };   // Living Ink rig (2026-12-02 grit pass)
 // the roster's rest spots: feet position and depth; the game fills them with whoever is not in the party
 const ROSTER = [{ X: -3.75, Z: 6.25, name: 'hexweaver', flip: false }, { X: -1.75, Z: 6.0, name: 'alchemist', flip: false }, { X: 4.3, Z: 6.0, name: 'duelist', flip: false }];
 
@@ -127,6 +127,15 @@ prop(4.25, () => {
   face(pg, '#d8ccae', 1.4);
   let t = ''; for (let r = 0; r < 9; r++) { const zz = Z - 0.05 + r * 0.028; t += `<path d="${pp([[X - 0.28, Y(zz) + 0.01, zz], [X - 0.05 - R() * 0.1, Y(zz) + 0.01, zz]]).replace(' Z', '')}" stroke="#2a201a" stroke-width="1" opacity="0.75"/><path d="${pp([[X + 0.05, Y(zz) + 0.01, zz], [X + 0.25 - R() * 0.1, Y(zz) + 0.01, zz]]).replace(' Z', '')}" stroke="#2a201a" stroke-width="1" opacity="${r < 5 ? 0.75 : 0}"/>`; }
   a.raw(t);
+  // a book, not a slate (review): the gutter's shadow, the pages' thickness at the near edge, the left leaves
+  // cockled up, a ribbon hanging down the front of the desk, his quill laid across, a blot
+  { const g0 = P(X, Y(Z - 0.08) + 0.012, Z - 0.08), g1 = P(X, Y(Z + 0.2) + 0.012, Z + 0.2);
+    a.raw(`<path d="M${f(g0[0])} ${f(g0[1])} L${f(g1[0])} ${f(g1[1])}" stroke="#2a1a10" stroke-width="3.2" opacity="0.55"/><path d="M${f(g0[0] + 3)} ${f(g0[1])} L${f(g1[0] + 3)} ${f(g1[1])}" stroke="#6a5a40" stroke-width="2" opacity="0.4"/>`);
+    for (const k of [1, 2, 3]) { const e0 = P(X - 0.33, Y(Z - 0.08) - 0.006 * k, Z - 0.08 - 0.004 * k), e1 = P(X + 0.33, Y(Z - 0.08) - 0.006 * k, Z - 0.08 - 0.004 * k); a.raw(`<path d="M${f(e0[0])} ${f(e0[1])} L${f(e1[0])} ${f(e1[1])}" stroke="${k % 2 ? '#b8ac8e' : '#8a7e64'}" stroke-width="1.4"/>`); }
+    const c0 = P(X - 0.33, Y(Z + 0.2) + 0.01, Z + 0.2), c1 = P(X - 0.33, Y(Z + 0.05) + 0.03, Z + 0.05); a.raw(`<path d="M${f(c0[0])} ${f(c0[1])} Q${f(c0[0] - 8)} ${f((c0[1] + c1[1]) / 2)} ${f(c1[0])} ${f(c1[1])}" stroke="${INK}" stroke-width="1.2" fill="none"/>`);
+    const r0 = P(X + 0.02, Y(Z - 0.08), Z - 0.1), r1 = P(X + 0.04, lo - 0.25, Z - 0.13); a.raw(`<path d="M${f(r0[0])} ${f(r0[1])} Q${f(r0[0] + 4)} ${f((r0[1] + r1[1]) / 2)} ${f(r1[0])} ${f(r1[1])}" stroke="#7a1a14" stroke-width="3" fill="none"/>`);
+    const q0 = P(X + 0.08, Y(Z + 0.02) + 0.02, Z + 0.02), q1 = P(X + 0.36, Y(Z + 0.14) + 0.05, Z + 0.14); a.raw(`<path d="M${f(q0[0])} ${f(q0[1])} Q${f((q0[0] + q1[0]) / 2)} ${f((q0[1] + q1[1]) / 2 - 8)} ${f(q1[0])} ${f(q1[1])}" stroke="#d8d0c0" stroke-width="3.4" fill="none"/><path d="M${f(q0[0])} ${f(q0[1])} L${f(q1[0])} ${f(q1[1])}" stroke="${INK}" stroke-width="0.9"/>`);
+    const [bx, by] = P(X + 0.15, Y(Z + 0.08) + 0.012, Z + 0.08); a.raw(`<ellipse cx="${f(bx)}" cy="${f(by)}" rx="5" ry="2.4" fill="#1a120c" opacity="0.8"/>`); }
   a.raw('</g>');
   hot('guestbook', 'The guest book', [P(X - 0.4, lo, Z - 0.12), P(X + 0.4, lo, Z - 0.12), P(X + 0.4, hi, Z + 0.25), P(X - 0.4, hi, Z + 0.25)]);
 });
@@ -136,8 +145,11 @@ addLight(2.45, 0.7, 5.3, 0.8, 3.4, [1.0, 0.56, 0.26]);    // the fire's heat, fr
 addLight(-1.95, 1.9, 5.8, 0.35, 3.0, [1.0, 0.62, 0.3]);                        // the alchemist's flame
 if (DETAIL) prop(3.7, () => {
   // a dropped blanket, mugs on the boards, a bucket of ash by the hearth, ash spilled in a fan
-  const bl = [P(-1.2, 0.01, 3.3), P(-0.4, 0.01, 3.2), P(-0.2, 0.08, 3.55), P(-0.6, 0.01, 3.9), P(-1.3, 0.05, 3.7)];
+  // heaped, not a board (review): it falls in a ruck with a corner folded back, a woven stripe across one end
+  const bl = [P(-1.22, 0.01, 3.32), P(-0.95, 0.06, 3.2), P(-0.7, 0.01, 3.24), P(-0.42, 0.03, 3.18), P(-0.22, 0.12, 3.42), P(-0.3, 0.04, 3.62), P(-0.18, 0.02, 3.8), P(-0.6, 0.09, 3.92), P(-0.92, 0.01, 3.86), P(-1.32, 0.07, 3.68), P(-1.18, 0.02, 3.5)];
   a.shape({ d: smooth(bl, true, 0.5), fill: I.grad('#6a5a44', '#2e2418'), depth: 6, ink: 1.8, hatch: 70, grime: 0.5, tex: 'url(#weave)', texOp: 0.5, lines: [[-1.0, 3.35, -0.5, 3.75], [-0.8, 3.3, -0.35, 3.5], [-1.15, 3.55, -0.7, 3.8]].map(([xa, za, xb, zb]) => { const p0 = P(xa, 0.03, za), p1 = P(xb, 0.03, zb); return { d: `M${f(p0[0])} ${f(p0[1])} Q${f((p0[0] + p1[0]) / 2 + 6)} ${f((p0[1] + p1[1]) / 2 - 5)} ${f(p1[0])} ${f(p1[1])}`, w: 1.6, col: '#1a1a22', op: 0.6 }; }), decals: [[-1.15, 3.3, -0.35, 3.25, '#7a1a14'], [-1.2, 3.42, -0.3, 3.38, '#c8b890'], [-1.25, 3.62, -0.4, 3.58, '#7a1a14']].map(([xa, za, xb, zb, c]) => { const p0 = P(xa, 0.03, za), p1 = P(xb, 0.04, zb); return `<path d="M${f(p0[0])} ${f(p0[1])} Q${f((p0[0] + p1[0]) / 2)} ${f((p0[1] + p1[1]) / 2 - 4)} ${f(p1[0])} ${f(p1[1])}" stroke="${c}" stroke-width="5" fill="none" opacity="0.7"/>`; }).join('') });
+  { const st = (t) => [P(-1.2 + t * 0.02, 0.04, 3.36 + t * 0.06), P(-0.45 + t * 0.02, 0.05, 3.24 + t * 0.06)]; for (const t of [0, 0.6, 1.2]) { const [p0, p1] = st(t); a.raw(`<path d="M${f(p0[0])} ${f(p0[1])} Q${f((p0[0] + p1[0]) / 2)} ${f((p0[1] + p1[1]) / 2 - 4)} ${f(p1[0])} ${f(p1[1])}" stroke="${t === 0.6 ? '#7a2a1c' : '#2a3a4a'}" stroke-width="2.4" opacity="0.8" fill="none"/>`); }
+    const fc = [P(-0.3, 0.06, 3.6), P(-0.18, 0.03, 3.8), P(-0.46, 0.12, 3.76)]; a.raw(`<path d="M${f(fc[0][0])} ${f(fc[0][1])} L${f(fc[1][0])} ${f(fc[1][1])} L${f(fc[2][0])} ${f(fc[2][1])} Z" fill="#4a3e2e" stroke="${INK}" stroke-width="1.3"/>`); }
   for (const [X, Z, tip] of [[0.1, 3.0, false], [0.45, 3.3, true], [-2.0, 4.2, false]]) { const [x, y] = P(X, 0, Z), s2 = K(Z); a.raw(tip ? `<path d="M${f(x - s2 * 0.06)} ${f(y)} L${f(x + s2 * 0.06)} ${f(y - s2 * 0.02)} L${f(x + s2 * 0.07)} ${f(y - s2 * 0.08)} L${f(x - s2 * 0.05)} ${f(y - s2 * 0.07)} Z" fill="#6a6460" stroke="${INK}" stroke-width="1.4"/><ellipse cx="${f(x + s2 * 0.12)}" cy="${f(y)}" rx="${f(s2 * 0.08)}" ry="${f(s2 * 0.015)}" fill="#3a1a10" opacity="0.7"/>` : `<path d="M${f(x - s2 * 0.04)} ${f(y)} L${f(x - s2 * 0.045)} ${f(y - s2 * 0.1)} L${f(x + s2 * 0.045)} ${f(y - s2 * 0.1)} L${f(x + s2 * 0.04)} ${f(y)} Z" fill="#6a6460" stroke="${INK}" stroke-width="1.4"/><path d="M${f(x + s2 * 0.045)} ${f(y - s2 * 0.08)} q${f(s2 * 0.04)} ${f(s2 * 0.03)} 0 ${f(s2 * 0.06)}" stroke="${INK}" stroke-width="1.6" fill="none"/>`); }
   let ash = ''; for (let k = 0; k < 50; k++) { const [x, y] = P(2.2 + R() * 1.6, 0, 6.0 + R() * 0.8); ash += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + R() * 2)}" fill="${R() < 0.5 ? '#6a6660' : '#2a2826'}" opacity="0.8"/>`; }
   a.raw(ash);

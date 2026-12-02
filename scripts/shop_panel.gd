@@ -88,6 +88,20 @@ func _ready() -> void:
 	close.tooltip_text = "Step away (Esc)"
 	close.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	close.pressed.connect(func(): hub.close_panel())
+	# the iron ring warms when the pointer is on it, so it reads as the way out (review: it did not look clickable)
+	var rg := TextureRect.new()
+	rg.texture = load(SHOP_UI + "light.png")
+	rg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rg.size = Vector2(120, 120)
+	rg.position = Vector2(L.close[0] - 60, L.close[1] - 66)
+	var rm := CanvasItemMaterial.new()
+	rm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	rg.material = rm
+	rg.modulate = Color(1.0, 0.7, 0.4, 0.0)
+	rg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rg)
+	close.mouse_entered.connect(func(): rg.create_tween().tween_property(rg, "modulate:a", 0.55, 0.15))
+	close.mouse_exited.connect(func(): rg.create_tween().tween_property(rg, "modulate:a", 0.0, 0.2))
 	add_child(close)
 	line_l = _lbl("", Vector2(572, 950), Vector2(456, 32), 18, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(line_l)
@@ -397,7 +411,7 @@ func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", 
 	b.button_down.connect(func(): _pressed_at(b))
 	b.pressed.connect(cb)
 	body.add_child(b)
-	var l := _lbl(inner, Vector2(0, 0), Vector2(d, d - 6), int(d * 0.3) if inner.length() <= 3 else int(d * 0.2), UiStyle.font_sc, Color("f6e6c8") if enabled else Color("a09888"), HORIZONTAL_ALIGNMENT_CENTER, b)
+	var l := _lbl(inner, Vector2(0, 0), Vector2(d, d - 6), maxi(16, int(d * 0.34)) if inner.length() <= 3 else maxi(13, int(d * 0.22)), UiStyle.font_sc, Color("f6e6c8") if enabled else Color("a09888"), HORIZONTAL_ALIGNMENT_CENTER, b)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return b
 
@@ -1016,14 +1030,14 @@ func _build_smithy() -> void:
 	var rx: float = an[0] + an[2] - 170
 	var free: bool = it.get("runes", []).size() < Abbey.sockets(it)
 	if free and runes.size() > 0:
-		var rl := _lbl("Cut in a rune · %d" % int(Abbey.A.smithy.set.price), Vector2(rx, y0 - 30), Vector2(200, 26), 16, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+		var rl := _lbl("Cut in a rune from the pouch", Vector2(rx, y0 - 30), Vector2(200, 26), 16, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(rl)
 		var seen := []
 		for r in runes:
 			if seen.has(r) or seen.size() >= 3:
 				continue
 			var rr: String = r
-			_btn(Run.C.runes[r].name.replace("Rune of ", ""), Vector2(rx, y0 + seen.size() * 50), Vector2(200, 42), func(): act(Abbey.set_rune(it, rr)), int(Run.meta.ostia) >= int(Abbey.A.smithy.set.price), Run.C.runes[r].text, 16)
+			_btn("%s · %d" % [Run.C.runes[r].name.replace("Rune of ", ""), int(Abbey.A.smithy.set.price)], Vector2(rx, y0 + seen.size() * 50), Vector2(200, 42), func(): act(Abbey.set_rune(it, rr)), int(Run.meta.ostia) >= int(Abbey.A.smithy.set.price), Run.C.runes[r].text, 16)
 			seen.append(r)
 	var gy: float = y0 + 150
 	if sel.get("kind", "") == "armoury":
@@ -1062,10 +1076,10 @@ func _build_infirmarium() -> void:
 	var strained := list.filter(func(h): return int(h.stress) >= 100).size()
 	var dy: float = pa[1] + min(list.size(), rows) * 66 + 24
 	if list.size() < rows:
-		_rich("[i][color=#5a4030]Daybook.[/color] %s %s %s[/i]" % [
+		_rich("[i][color=#5a4030]Daybook.[/color]\n%s\n%s\n%s[/i]" % [
 			("%d nursing wounds." % hurt) if hurt > 0 else "No open wounds.",
 			("%d in Shattered rest." % shat) if shat > 0 else "None lying broken.",
-			("%d near the edge of their nerve." % strained) if strained > 0 else "Nerves holding, for now."], Vector2(pa[0], dy), Vector2(pa[2], 80), 16, RUBRIC)
+			("%d near the edge of their nerve." % strained) if strained > 0 else "Nerves holding, for now."], Vector2(pa[0], dy), Vector2(pa[2], 100), 16, RUBRIC)
 	if list.size() > rows:
 		var cur := start / rows
 		_btn("‹", Vector2(pa[0], pa[1] + rows * 66), Vector2(44, 34), func(): page = max(0, (cur - 1) * rows); refresh(), cur > 0)
@@ -1192,7 +1206,7 @@ func _build_cellarium() -> void:
 			if n < have:
 				var peg := Panel.new()
 				var sb := StyleBoxFlat.new()
-				sb.bg_color = Color("c89a3a")
+				sb.bg_color = Color("7a746a")   # an iron peg, not brass (review: gold is for holy things)
 				sb.border_color = Color("2b1d12")
 				sb.set_border_width_all(2)
 				sb.set_corner_radius_all(9)
@@ -1201,7 +1215,21 @@ func _build_cellarium() -> void:
 				peg.position = Vector2(px - 9, py - 9)
 				peg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				body.add_child(peg)
-		var n1 := _lbl("%d" % (base[key] + bonus[key] + have), Vector2(sx - 60, 96 + 178), Vector2(120, 50), 40, UiStyle.font_bl, Color("f4e2b4"), HORIZONTAL_ALIGNMENT_CENTER)
+		# Godric's notches down the stick: one for every one counted, the bought ones cut fresh and pale
+		var total: int = base[key] + bonus[key] + have
+		var notch := Control.new()
+		notch.size = size
+		notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var nb: int = base[key] + bonus[key]
+		var nsx := sx
+		notch.draw.connect(func():
+			for q in total:
+				var ny := 96.0 + 250.0 + q * 24.0 + (10.0 if q >= 5 else 0.0) + (10.0 if q >= 10 else 0.0)
+				var fresh := q >= nb
+				notch.draw_line(Vector2(nsx - 14, ny), Vector2(nsx + (6 if q % 5 == 4 else 0), ny + 3), Color("1a120a"), 3.0)
+				notch.draw_line(Vector2(nsx - 13, ny + 2), Vector2(nsx + (5 if q % 5 == 4 else -1), ny + 5), Color("f0e2c0") if fresh else Color("d8c098"), 1.2))
+		body.add_child(notch)
+		var n1 := _lbl("%d" % total, Vector2(sx - 60, 96 + 178), Vector2(120, 50), 40, UiStyle.font_bl, Color("f4e2b4"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(n1)
 		var n2 := _lbl("%d usual%s · +%d bought" % [base[key], (" · +%d works" % bonus[key]) if bonus[key] > 0 else "", have], Vector2(x0 + 8, 96 + 720), Vector2(lw - 16, 28), 16, UiStyle.font_it, Color("f6e8c8"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(n2)
@@ -1237,7 +1265,11 @@ func _build_sacristy() -> void:
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		t.position = Vector2(nx + 6, 96 + 66)
 		t.size = Vector2(62, 70)
-		t.modulate = Color(1.1, 1.0, 0.85) if have else Color(0.12, 0.1, 0.1, 0.8)
+		t.modulate = Color(1.1, 1.0, 0.85) if have else Color(0.12, 0.1, 0.1, 0.25)
+		if not have:
+			# an empty niche shows the world's number cut in its back, not fifteen copies of the same dark tooth
+			var nl := _lbl(ROMAN[i], Vector2(nx + 6, 96 + 82), Vector2(62, 36), 20, UiStyle.font_sc, Color(0.8, 0.66, 0.5, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+			nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.tooltip_text = ("The Tooth of %s. It is warm." % Data.WORLDS[wk].name) if have else "%s · %s\nIts Tooth is still in its ruler's keeping." % [ROMAN[i], Data.WORLDS[wk].name]
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		body.add_child(t)
@@ -1347,7 +1379,7 @@ func _codex_bestiary() -> void:
 				foes.append(k)
 	var seen := foes.filter(func(k): return Abbey.codex_depth(k) > 0).size()
 	_lbl("%d of %d entries begun" % [seen, foes.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_list_page(lp, foes, func(k): var d: int = Abbey.codex_depth(k); return [Data.ENEMIES[k].name if d > 0 else "· unrecorded ·", INK if d > 0 else BROWN, Data.WORLDS[Data.ENEMIES[k].world].name.replace("The ", "") if d > 0 else ""],
+	_list_page(lp, foes, func(k): var d: int = Abbey.codex_depth(k); return [Data.ENEMIES[k].name if d > 0 else "· unrecorded ·", INK if d > 0 else BROWN, ("%s · met %d" % [{"foe": "foe", "elite": "elite", "boss": "ruler"}.get(Data.ENEMIES[k].get("tier", "foe"), "foe"), int(Abbey.codex_foe(k)[0])]) if d > 0 else ""],
 		func(k): sel = {"kind": "foe", "key": k}; refresh(), func(k): return sel.get("key", "") == k)
 	if sel.get("kind", "") != "foe":
 		_lbl("Brother Lucan writes down every thing the company meets. Choose an entry.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 80), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
@@ -1369,18 +1401,18 @@ func _codex_bestiary() -> void:
 		dr.texture = load(fp)
 		dr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		dr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		dr.position = Vector2(rp[0] + rp[2] / 2 - 130, rp[1] + 100)
-		dr.size = Vector2(260, 150)
+		dr.position = Vector2(rp[0] + rp[2] / 2 - 170, rp[1] + 100)
+		dr.size = Vector2(340, 200)
 		dr.self_modulate = Color(0.62, 0.48, 0.34, 0.9) if d >= 2 else Color(0.2, 0.15, 0.1, 0.55)
 		dr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_child(dr)
 	if d >= 2:
-		_rich("[center][i]%s[/i][/center]" % e.get("lore", ""), Vector2(rp[0] + 20, rp[1] + 256), Vector2(rp[2] - 40, 46), 15)
+		_rich("[center][i]%s[/i][/center]" % e.get("lore", ""), Vector2(rp[0] + 20, rp[1] + 304), Vector2(rp[2] - 40, 46), 15)
 	else:
-		_lbl("Slay one, and Lucan can write what it is and what it does.", Vector2(rp[0] + 20, rp[1] + 258), Vector2(rp[2] - 40, 40), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Slay one, and Lucan can write what it is and what it does.", Vector2(rp[0] + 20, rp[1] + 306), Vector2(rp[2] - 40, 40), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	# what it does: move names once met (the Ordo shows them), every move written out once slain, its traits too,
 	# and a ruler's phases once fully known (slain 3 or studied)
-	var mv := _rich(_codex_moves(e, d), Vector2(rp[0] + 20, rp[1] + 306), Vector2(rp[2] - 40, 230), 15)
+	var mv := _rich(_codex_moves(e, d), Vector2(rp[0] + 20, rp[1] + 354), Vector2(rp[2] - 40, 186), 15)
 	mv.scroll_active = true
 	mv.mouse_filter = Control.MOUSE_FILTER_STOP
 	var res: Dictionary = e.get("resist", {})
@@ -1607,14 +1639,23 @@ func _build_chapter() -> void:
 		var vid: String = a.id
 		var r := _row(Vector2(rp[0] - 4, y - 2), Vector2(rp[2] + 8, 36), func(): act(Abbey.toggle_vow(vid)), sworn, a.text if open else "Win a descent to be trusted with this vow.")
 		r.disabled = not open
-		var mark := TextureRect.new()
-		mark.texture = load(UI + ("seal.png" if sworn else "seal_off.png"))
-		mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		mark.position = Vector2(rp[0] + 2, y + 2)
-		mark.size = Vector2(28, 28)
-		mark.modulate.a = 1.0 if sworn else (0.5 if open else 0.2)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		body.add_child(mark)
+		if sworn:
+			var mark := TextureRect.new()
+			mark.texture = load(UI + "seal.png")
+			mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			mark.position = Vector2(rp[0] + 2, y + 2)
+			mark.size = Vector2(28, 28)
+			mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			body.add_child(mark)
+		else:
+			# an unsworn vow is an empty ring ruled in ink, waiting for its seal (review: grey blobs)
+			var ring := Control.new()
+			ring.position = Vector2(rp[0] + 2, y + 2)
+			ring.size = Vector2(28, 28)
+			ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var oa := 0.75 if open else 0.3
+			ring.draw.connect(func(): ring.draw_arc(Vector2(14, 14), 10.0, 0, TAU, 28, Color(0.35, 0.24, 0.15, oa), 1.6); ring.draw_arc(Vector2(14, 14), 7.0, 0, TAU, 24, Color(0.54, 0.1, 0.08, oa * 0.5), 1.0))
+			body.add_child(ring)
 		_lbl("%s · %s" % [ROMAN[i], a.name], Vector2(rp[0] + 40, y + 4), Vector2(250, 26), 17, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else BROWN)
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
 		y += 37

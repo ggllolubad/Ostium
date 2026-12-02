@@ -13,8 +13,6 @@ const TB = { x0: -1.65, x1: -0.45, z: 4.2, y0: 0.8, y1: 1.85 };
 
 I.shell();
 // 2026-12-02: an undercroft, not a box: two squat pillars carry the vault, and the floor is trodden earth
-I.pillar(-2.7, 5.5, 0.34, 2.7, '#5a544a');
-I.pillar(2.95, 5.5, 0.34, 2.7, '#5a544a');
 I.door(6.7, 7.7, { side: 1, ts: 1.95 });   // the cellarium's garth door faces east
 
 const Pr = require('./props')(I);
@@ -63,6 +61,8 @@ prop(6.0, () => {
   });
 });
 // sacks of grain heaped at the left front: four different sacks, the top one open on grain
+// the pillars stand in front of the racks behind them (review: the casks showed through them)
+prop(5.5, () => { I.pillar(-2.7, 5.5, 0.34, 2.7, '#5a544a'); I.pillar(2.95, 5.5, 0.34, 2.7, '#5a544a'); });
 prop(5.75, () => Pr.sack(-4.55, 0, 5.75));
 prop(5.6, () => Pr.sack(-3.85, 0, 5.55));
 prop(5.55, () => Pr.sack(-4.2, 0.38, 5.62, { open: true }));
