@@ -94,6 +94,8 @@ static func new_state_run(setup: Dictionary, enemy_keys: Array, seed: int) -> Di
 		h.run_index = int(hs.get("index", i))
 		h.sub = String(hs.get("sub", ""))
 		h.st.might += int(hs.stats.get("might", 0))
+		if hs.has("attuned"):
+			h.attuned = int(hs.attuned)   # the course the hero ended the last fight on (playtest 2026-12-01)
 	for e in s.enemies:
 		var mult := float(setup.get("foe_hp", 1.0)) * (float(setup.get("boss_hp", 1.0)) if Data.ENEMIES[e.key].tier == "boss" else 1.0)
 		mult *= float(setup.get("tier_hp", {}).get(Data.ENEMIES[e.key].tier, 1.0))   # Gate 3 content scale by tier
@@ -1710,11 +1712,15 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		match t.get("resist", {}).get("physical", ""):
 			"resist": d = int(d * 0.7)
 			"weak": d = int(ceil(d * 1.3))
-	if physical and t.st.freeze > 0:
+	if physical and t.st.freeze > 0 and int(t.st.freeze_bonus) > 0:
+		# Shatter (playtest 2026-12-01): the first physical hit cracks the ice for its bonus. A frozen foe still loses
+		# its next turn (Freeze has to stop the blow it promises); a frozen hero is knocked free.
 		d += t.st.freeze_bonus
-		t.st.freeze = 0
+		t.st.freeze_bonus = 0
+		if t.side == "hero":
+			t.st.freeze = 0
 		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter"})
-		_log(s, "%s shatters free of the ice." % t.name)
+		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
 	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false)})
 	if not t.dead and not src.dead:
 		if t.st.riposte > 0 and _trigger(s, "riposte_%d" % t.id):

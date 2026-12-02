@@ -716,7 +716,8 @@ func _build_infirmarium() -> void:
 		_lbl("%s: %s" % [d.name, d.text], Vector2(ch[0], y), Vector2(ch[2], 44), 15, UiStyle.font_it, RUBRIC)
 		var ij: String = inj
 		var tp := int(Abbey.A.infirmarium.treat.price)
-		_btn("Treat · %d" % tp, Vector2(ch[0], y + 46), Vector2(180, 36), func(): act(Abbey.treat(h, ij)), int(Run.meta.ostia) >= tp, Abbey.A.infirmarium.treat.text, 15)
+		var thid := int(h.id)
+		_btn("Treat · %d" % tp, Vector2(ch[0], y + 46), Vector2(180, 36), func(): act(Abbey.treat(Abbey.hero(thid), ij)), int(Run.meta.ostia) >= tp, Abbey.A.infirmarium.treat.text, 15)
 		y += 92
 	var dr: int = h.deck.count("dread")
 	_lbl("Dread in the deck: %d" % dr, Vector2(ch[0], y + 6), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if dr > 0 else INK)
@@ -732,7 +733,10 @@ func _build_infirmarium() -> void:
 		if k == "dread": ok = ok and dr > 0
 		if k == "mend": ok = ok and not Abbey.can_descend(h)
 		var key: String = k
-		_btn("%s · %d" % [s.name, int(s.price)], Vector2(sv[0], sy), Vector2(sv[2], 48), func(): act(_infirm(key, h)), ok, s.text, 18)
+		var hid := int(h.id)
+		# look the hero up when clicked, never through the dictionary captured at build time: a save reload between
+		# build and click left the old copy behind, so the ostia went but the stress stayed (playtest 2026-12-01)
+		_btn("%s · %d" % [s.name, int(s.price)], Vector2(sv[0], sy), Vector2(sv[2], 48), func(): act(_infirm(key, Abbey.hero(hid))), ok, s.text, 18)
 		_lbl(s.text, Vector2(sv[0] + 8, sy + 52), Vector2(sv[2] - 16, 40), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		sy += 118
 

@@ -500,7 +500,9 @@ func _draw_badge() -> void:
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
-		if ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev.button_index == MOUSE_BUTTON_LEFT and ev.shift_pressed and queued_at >= 0:
+			main.remove_slot(queued_at)
+		elif ev.button_index == MOUSE_BUTTON_LEFT:
 			if reward_cb.is_valid():
 				reward_cb.call()
 				return

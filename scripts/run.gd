@@ -171,6 +171,29 @@ static func buy_unlock(id: String) -> bool:
 	return true
 
 # ------------------------------------------------------------------ new run
+## The supplies a company goes down with, by source: the order's base issue, the Chapter House works, what was
+## bought in the Cellarium, and what sworn vows take away. The Prepare screen shows the same figures (playtest
+## 2026-12-01: it showed only the bought ones). {total: {food..}, base: {..}, bought: {..}}
+const BASE_SUPPLIES := {"food": 8, "light": 6, "medicine": 2, "tools": 2}
+static func start_supplies_detail(asc: Array) -> Dictionary:
+	var prov: Dictionary = meta.get("provisions", {})
+	var base: Dictionary = BASE_SUPPLIES.duplicate()
+	var un: Array = meta.get("unlocked", [])
+	if un.has("provisioner"): base.food += 2
+	if un.has("lamplighter"): base.light += 2
+	if un.has("surgeon"): base.medicine += 1
+	if asc.has("a_food"): base.food -= 3
+	if asc.has("a_light"): base.light -= 2
+	var bought := {}
+	var total := {}
+	for k in BASE_SUPPLIES:
+		bought[k] = int(prov.get(k, 0))
+		total[k] = max(0, int(base[k]) + int(bought[k]))
+	return {"total": total, "base": base, "bought": bought}
+
+static func start_supplies(asc: Array) -> Dictionary:
+	return start_supplies_detail(asc).total
+
 ## A descent with heroes from the persistent roster. Each hero is a copy; Abbey.return_home() writes them back.
 static func new_run_roster(party: Array, objective: String, asc: Array, seed: int, world := "drowned") -> void:
 	var prov: Dictionary = meta.provisions
@@ -179,16 +202,11 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		belt = ["fl_heal"]
 	r = {"seed": seed, "step": 0, "objective": objective, "world": world, "threat": threat(), "asc": asc, "heroes": [], "gold": 60, "relics": meta.carried.duplicate(), "runes": [],
 		"belt": belt, "belt_max": int(meta.belt_max), "stash": [],
-		"supplies": {"food": 8 + int(prov.food), "light": 6 + int(prov.light), "medicine": 2 + int(prov.medicine), "tools": 2 + int(prov.tools)}, "doom": 0, "nodes_moved": 0,
+		"supplies": start_supplies(asc), "doom": 0, "nodes_moved": 0,
 		"map": {}, "at": "", "fights_won": 0, "elites_won": 0, "pilgrim": 20 if objective == "escort" else 0,
 		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false}
 	meta.last_world = world
-	if meta.unlocked.has("provisioner"): r.supplies.food += 2
-	if meta.unlocked.has("lamplighter"): r.supplies.light += 2
 	if meta.unlocked.has("quartermaster"): r.gold += 40
-	if meta.unlocked.has("surgeon"): r.supplies.medicine += 1
-	if has_asc("a_food"): r.supplies.food -= 3
-	if has_asc("a_light"): r.supplies.light = max(0, r.supplies.light - 2)
 	for src in party:
 		var h: Dictionary = src.duplicate(true)
 		var rs: Dictionary = Abbey.A.reasons.get(h.get("reason", ""), {})
@@ -281,14 +299,17 @@ static func combat_setup() -> Dictionary:
 		res += int(rl.get("stress_res", 0))
 		start += rl.get("start", [])
 		round_fx += rl.get("round", [])
-	for i in r.heroes.size():
+	for i in rank_order():
 		var h: Dictionary = r.heroes[i]
 		if h.dead:
 			continue
 		var st := stats(h)
 		energy += int(st.get("energy", 0))
-		hs.append({"index": i, "key": h.key, "max_hp": max_hp(h), "hp": min(h.hp, max_hp(h)), "stress": h.stress, "resolve": h.resolve,
-			"deck": full_deck(h), "grit": grit(h), "armor": int(Data.HEROES[h.key].armor) + int(st.get("armor", 0)), "stats": st, "passives": passives(h), "sub": h.get("subclass", "")})
+		var row := {"index": i, "key": h.key, "max_hp": max_hp(h), "hp": min(h.hp, max_hp(h)), "stress": h.stress, "resolve": h.resolve,
+			"deck": full_deck(h), "grit": grit(h), "armor": int(Data.HEROES[h.key].armor) + int(st.get("armor", 0)), "stats": st, "passives": passives(h), "sub": h.get("subclass", "")}
+		if h.has("attuned"):
+			row.attuned = int(h.attuned)
+		hs.append(row)
 	var lvl := doom_level()
 	var tl: int = clamp(int(r.get("threat", 0)), 0, THREAT_HP.size() - 1)
 	var foe_hp: float = THREAT_HP[tl] + 0.08 * lvl * (2 if has_asc("a_scaling") else 1) + (0.1 if has_asc("a_hp") else 0.0)
@@ -302,6 +323,18 @@ static func combat_setup() -> Dictionary:
 	var foe_dmg: float = THREAT_DMG[tl] * float(Combat.RULES.get("party_dmg_%d" % n_alive, PARTY_DMG[n_alive])) * float(Combat.RULES.get("dmg_scale", CONTENT_DMG))
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
+
+## The company's standing order, front rank first, as indices into r.heroes. Swaps and pushes in a fight carry
+## into the next one (playtest 2026-12-01); a run saved before this falls back to the order the company set out in.
+static func rank_order() -> Array:
+	var o: Array = []
+	for i in r.get("ranks", []):
+		if int(i) >= 0 and int(i) < r.heroes.size() and not o.has(int(i)):
+			o.append(int(i))
+	for i in r.heroes.size():
+		if not o.has(i):
+			o.append(i)
+	return o
 
 ## Writes the fight's outcome back into the run. Returns a summary for the reward screen.
 static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
@@ -324,8 +357,14 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 		r.belt = left
 	var sum := {"won": s.outcome == "victory", "gold": 0, "xp": 0, "injuries": [], "deaths": [], "levels": []}
 	var alive_ids := {}
+	var ranks := []
 	for ch in s.heroes:
 		alive_ids[ch.run_index] = ch
+		ranks.append(int(ch.run_index))   # the line as the fight left it: the next fight starts in this order
+	for i in rank_order():
+		if not ranks.has(i):
+			ranks.append(i)
+	r.ranks = ranks
 	for i in r.heroes.size():
 		var h: Dictionary = r.heroes[i]
 		if h.dead:
@@ -336,6 +375,7 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 			say("%s died in the %s." % [h.name, node.get("room_name", "dark")])
 			continue
 		var ch: Dictionary = alive_ids[i]
+		h.attuned = int(ch.get("attuned", h.get("attuned", 3)))
 		h.hp = max(1, ch.hp)
 		h.stress = ch.stress
 		h.resolve = ch.resolve
@@ -760,11 +800,13 @@ static func field_camp(choice: String) -> String:
 	var mult := 0.5 if has_asc("a_heal") else 1.0
 	for h in living():
 		if choice == "rest":
+			# a night's sleep eases the nerves a little too (playtest 2026-12-01: resting left stress untouched)
 			h.hp = min(max_hp(h), h.hp + int(max_hp(h) * 0.3 * mult))
+			h.stress = max(0, h.stress - int(10 * mult))
 		else:
 			h.stress = max(0, h.stress - int(25 * mult))
 	save()
-	return "The company rests." if choice == "rest" else "The company talks through the night. Stress eases."
+	return "The company sleeps. Wounds close and nerves settle a little." if choice == "rest" else "The company talks through the night. Stress eases."
 
 static func infirmary_heal(h: Dictionary) -> String:
 	var cost := price(20)

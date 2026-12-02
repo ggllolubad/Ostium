@@ -378,5 +378,27 @@ func _init() -> void:
 			held += 1
 	ok(held == 5 and ge.elements["void"] == 0, "Six Inks fills 4 missing courses (holds %d)" % held)
 
+	# --- Freeze (playtest 2026-12-01): a frozen foe loses its turn even after a physical hit shatters the ice
+	card("t_soak", {"target": "enemy", "cat": "magic", "fx": [{"t": "apply", "e": "water", "n": 2, "attr": "stable"}]})
+	card("t_chill", {"target": "enemy", "cat": "magic", "fx": [{"t": "apply", "e": "frost", "n": 2, "attr": "volatile"}]})
+	var fz := fresh(["t_dummy"])
+	var fe: Dictionary = fz.enemies[0]
+	play(fz, fz.heroes[2], "t_soak", fe.id)
+	play(fz, fz.heroes[2], "t_chill", fe.id)
+	ok(fe.st.freeze > 0, "Soak then Volatile frost freezes the foe")
+	var fhp: int = fe.hp
+	play(fz, fz.heroes[1], "t_hit", fe.id)
+	ok(fhp - fe.hp > 10, "the first physical hit shatters for bonus damage (%d)" % (fhp - fe.hp))
+	var front_hp: int = fz.heroes[0].hp
+	var front_def: int = fz.heroes[0].block + fz.heroes[0].plate
+	for id in fz.enemy_queue.duplicate():
+		Combat.resolve_enemy_action(fz, id)
+	ok(fz.heroes[0].hp == front_hp and fz.heroes[0].block + fz.heroes[0].plate == front_def, "the shattered foe still loses its turn")
+	ok(fe.st.freeze == 0, "Freeze is spent by the lost turn")
+
+	# --- rank order and attunement carry between fights in a descent
+	Run.r = {"heroes": [{"dead": false}, {"dead": false}, {"dead": false}], "ranks": [2, 0]}
+	ok(Run.rank_order() == [2, 0, 1], "rank order: saved ranks first, then anyone missing (%s)" % str(Run.rank_order()))
+
 	print("FAILS: %d" % fails)
 	quit()

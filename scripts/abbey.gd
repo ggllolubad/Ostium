@@ -511,8 +511,27 @@ static func buy_unlock(id: String) -> String:
 	if not _pay(int(u.cost)):
 		return "Not enough ostia."
 	Run.meta.unlocked.append(id)
+	var line := "Aldric signs it into the charter: %s." % u.name
+	if Data.HEROES.has(id):
+		line += " " + _recruit_now(id)
 	save()
-	return "Aldric signs it into the charter: %s." % u.name
+	return line
+
+## A newly sanctioned calling sends someone to the gate at once (playtest 2026-12-01): one recruit of it joins the
+## waiting list, taking the place of the last one if the list is full, so the calling can be hired straight away.
+static func _recruit_now(cls: String) -> String:
+	var m: Dictionary = Run.meta
+	for c in m.recruits:
+		if c.hero.key == cls:
+			return ""
+	var lvl := 2 if m.unlocked.has("veterans") else 1
+	var h := make_hero(cls, pick(A.reasons.keys()), lvl)
+	var entry := {"hero": h, "price": int(A.recruits.price[1 if lvl > 1 else 0])}
+	if m.recruits.size() >= int(A.recruits.count):
+		m.recruits[m.recruits.size() - 1] = entry
+	else:
+		m.recruits.append(entry)
+	return "%s, %s, waits at the Guesthouse gate." % [h.name, Data.HEROES[cls].name]
 
 static func toggle_vow(id: String) -> String:
 	var v: Array = Run.meta.vows

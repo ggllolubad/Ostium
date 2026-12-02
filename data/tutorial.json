@@ -74,7 +74,7 @@
    {"text": "Now click a foe to aim it.", "target": "foes", "wait": "queued"},
    {"text": "It joins your Ordo. Your cards play left to right, then the foes act. Drag a card to reorder it; click it to take it back.", "target": "ordo"},
    {"text": "Every hero also has a kit skill and Swap, once a round. A foe's blow aimed at a rank hits whoever stands there when it lands, so Swap can move a frail hero out of harm.", "target": "kit"},
-   {"text": "Queue more cards if you have the vigour, then play the Ordo.", "target": "commit", "wait": "ordo_played"}
+   {"text": "Queue more cards if you have the vigour: any hero, any card you can afford. When the Ordo is ready, play it.", "target": "commit", "wait": "ordo_played", "free": true}
   ]},
   "combat_courses": {"title": "Courses", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} now carries {elem}. The six courses are the elements, each with its own harm: Fire burns, Frost weakens, Lightning shocks whenever its bearer acts, Water soaks, Toxin eats Armor and healing, Void erodes Block.", "target": "unit:{foe_id}"},

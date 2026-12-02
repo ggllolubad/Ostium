@@ -36,7 +36,7 @@ var shadow: ColorRect        # its shadows on the floor (shaders/unit_shadow)
 var shadow_mat: ShaderMaterial
 const UNIT_SH := preload("res://shaders/unit_lit.gdshader")
 const SHADOW_SH := preload("res://shaders/unit_shadow.gdshader")
-const SHADOW_BOX := Vector2(1000, 320)
+const SHADOW_BOX := Vector2(1200, 520)   # long low-light shadows must fade out inside it, never end on a straight edge
 ## Display px per stored Living Ink rig px: the rooms' camera draws figures at 0.2971 of rig px, stored at 0.6.
 const LI_DISPLAY := 0.2971 / 0.6 * 1.18
 const MAX_RISE := 400.0   # display px a figure may stand above its feet
@@ -312,7 +312,7 @@ func _status_tip(k: String, nm: String, u: Dictionary) -> String:
 		"hollow":
 			return "Hollow\n" + from.call("Hollow Flame") + "Burn won't fade and ignores Block."
 		"freeze":
-			return "Frozen\n" + from.call("Freeze") + ("Kit and flasks only, %s. Physical hit shatters: +%d." % [rounds.call(n), bonus] if hero else "Skips its next action. Physical hit shatters: +%d." % bonus)
+			return "Frozen\n" + from.call("Freeze") + ("Kit and flasks only, %s. Physical hit shatters: +%d." % [rounds.call(n), bonus] if hero else ("Loses its next turn. First physical hit shatters: +%d." % bonus if bonus > 0 else "Loses its next turn. Already shattered."))
 		"lockdown":
 			return "Lockdown\n" + from.call("Lockdown") + "Cards resolve last in the Ordo, %s." % rounds.call(n)
 		"neuro":
@@ -762,8 +762,10 @@ func _pose_bones() -> void:
 ## on the floor behind it.
 func _make_body() -> void:
 	body = CanvasGroup.new()
-	body.fit_margin = 6.0
-	body.clear_margin = 6.0
+	# a wide margin: the group is drawn only inside its children's bounds plus this, and the lit shader's rim reads
+	# beyond the outline, so a thin margin cropped raised weapons and swings into a box (playtest 2026-12-01)
+	body.fit_margin = 32.0
+	body.clear_margin = 32.0
 	if RoomLight.active:
 		body_mat = RoomLight.material(UNIT_SH)
 		body.material = body_mat

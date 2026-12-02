@@ -75,7 +75,7 @@ const KEYWORDS := {
 	"Doom": "Never fades. Every execute check treats this foe's HP as lower by its Doom. Before the foes act, if Doom meets its HP, it dies (a ruler drops to its next phase).",
 	"Execute": "A foe at that much HP or less dies. A ruler with phases left drops to its next phase instead.",
 	"Scars": "HP this hero has lost this fight. Healing does not lower it.",
-	"Shatter": "A Frozen unit hit by a physical attack takes bonus damage, and the Freeze ends.",
+	"Shatter": "The first physical hit on a Frozen unit deals bonus damage. A frozen foe still loses its turn; a frozen hero is freed.",
 	"Finisher": "Spends all your Momentum for its effect.",
 	"Conjoin": "One Stable stack on the target turns Volatile, so its Conjunctions happen now.",
 	"Spectrum": "The number of different courses on a unit.",

@@ -24,12 +24,14 @@ var who: Label
 var body: RichTextLabel
 var next_btn: Button
 var skip_btn: Button
+var step_btn: Button
 var off_btn: Button
 
 class _Shade extends Control:
 	var hole := Rect2()
+	var soft := false   # a free step: the whole screen stays playable, so the dark only hints
 	func _draw() -> void:
-		var dark := Color(0.03, 0.02, 0.01, 0.62)
+		var dark := Color(0.03, 0.02, 0.01, 0.22 if soft else 0.62)
 		var sz := size
 		if hole.size == Vector2.ZERO:
 			draw_rect(Rect2(Vector2.ZERO, sz), dark)
@@ -160,7 +162,11 @@ func _ready() -> void:
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
-	skip_btn = _small("Skip lesson", func(): _finish(true))
+	step_btn = _small("Skip this step", _advance)
+	step_btn.tooltip_text = "Move on without doing it. The rest of the lesson carries on."
+	row.add_child(step_btn)
+	skip_btn = _small("End lesson", func(): _finish(true))
+	skip_btn.tooltip_text = "Close this lesson only. Others still play when their moment comes; replay it from the Codex."
 	row.add_child(skip_btn)
 	next_btn = _small("Next", _advance)
 	row.add_child(next_btn)
@@ -199,6 +205,7 @@ func _show() -> void:
 	who.text = "%s · %s" % [speaker(String(lesson.get("speaker", ""))), String(lesson.get("title", ""))]
 	body.text = _fill(String(st.get("text", "")))
 	next_btn.visible = String(st.get("wait", "")) == ""
+	step_btn.visible = not next_btn.visible
 	next_btn.text = "Done" if step == lesson.get("steps", []).size() - 1 else "Next"
 	box.modulate.a = 0.0
 	box.create_tween().tween_property(box, "modulate:a", 1.0, 0.18)
@@ -246,10 +253,15 @@ func _place() -> void:
 	shade.queue_redraw()
 	var vs := get_viewport().get_visible_rect().size
 	var waiting := String(_cur().get("wait", "")) != ""
-	# without a hole (or while only reading) the whole screen is held; a waiting step frees just the hole
+	var free := waiting and bool(_cur().get("free", false))
+	shade.soft = free
+	# without a hole (or while only reading) the whole screen is held; a waiting step frees just the hole;
+	# a free step (play more cards, then the Ordo) leaves the whole screen playable and only marks its target
 	var h := hole.grow(8) if (waiting and hole.size != Vector2.ZERO) else Rect2(vs / 2.0, Vector2.ZERO)
 	var rects := [Rect2(0, 0, vs.x, h.position.y), Rect2(0, h.end.y, vs.x, vs.y - h.end.y),
 		Rect2(0, h.position.y, h.position.x, h.size.y), Rect2(h.end.x, h.position.y, vs.x - h.end.x, h.size.y)]
+	if free:
+		rects = [Rect2(), Rect2(), Rect2(), Rect2()]
 	for i in 4:
 		blockers[i].position = rects[i].position
 		blockers[i].size = rects[i].size

@@ -379,15 +379,28 @@ func show_prepare() -> void:
 	var p: Dictionary = Run.meta.provisions
 	var py: int = max(vy + 14, 400)
 	_lbl("Carried down", Vector2(1094, py), Vector2(400, 26), 17, UiStyle.font_sc, UiStyle.BROWN)
-	var items := [["fl_heal", max(1, p.belt.size()), "flask"], ["rl_reliquary", Run.meta.carried.size(), "relic"], ["food", int(p.food), "bread"],
-		["light", int(p.light), "candles"], ["medicine", int(p.medicine), "tinctures"], ["tools", int(p.tools), "tools"]]
+	# what the company actually goes down with: the order's issue plus anything bought, less what vows take
+	var sd: Dictionary = Run.start_supplies_detail(vows)
+	var tot: Dictionary = sd.total
+	var items := [["fl_heal", max(1, p.belt.size()), "flask", ""], ["rl_reliquary", Run.meta.carried.size(), "relic", ""],
+		["food", tot.food, "bread", "food"], ["light", tot.light, "candles", "light"], ["medicine", tot.medicine, "tinctures", "medicine"], ["tools", tot.tools, "tools", "tools"]]
 	for k in items.size():
 		var it: Array = items[k]
 		var ix := 1094 + (k % 3) * 134
 		var iy := py + 32 + int(k / 3) * 74
 		_tex("res://assets/art/icons/%s.png" % it[0], Vector2(ix, iy), Vector2(50, 50))
-		_lbl("%d" % int(it[1]), Vector2(ix + 54, iy + 2), Vector2(70, 26), 20, UiStyle.font_sc, UiStyle.INK)
-		_lbl(it[2], Vector2(ix + 54, iy + 26), Vector2(80, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+		var nl := _lbl("%d" % int(it[1]), Vector2(ix + 54, iy + 2), Vector2(70, 26), 20, UiStyle.font_sc, UiStyle.INK)
+		var how: String = it[3]
+		var note: String = it[2]
+		if how != "":
+			var b: int = int(sd.base[how])
+			var bo: int = int(sd.bought[how])
+			if bo > 0:
+				note = "%s (+%d)" % [it[2], bo]
+			nl.tooltip_text = "%d issued by the order%s." % [b, ("" if bo == 0 else ", %d bought in the Cellarium" % bo)]
+			nl.mouse_filter = Control.MOUSE_FILTER_PASS
+		_lbl(note, Vector2(ix + 54, iy + 26), Vector2(80, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+	_lbl("Totals for the descent: the order's issue plus what you bought.", Vector2(1094, py + 182), Vector2(400, 22), 13, UiStyle.font_it, UiStyle.BROWN)
 	var go := _btn("Descend", Vector2(1094, 700), Vector2(400, 74), _begin_run)
 	go.add_theme_font_size_override("font_size", 32)
 	UiStyle.red_button(go)
@@ -1123,7 +1136,7 @@ func show_field_camp() -> void:
 		_tbar(Vector2(x - 20, 362), bw, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
 		_tbar(Vector2(x - 20, 394), bw, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
 		x += 340
-	var opts := [["Tend wounds: heal 30% of max HP", "rest"], ["Talk through the night: shed 25 stress", "talk"]]
+	var opts := [["Rest: heal 30% of max HP and shed 10 stress", "rest"], ["Talk through the night: shed 25 stress", "talk"]]
 	var y := 470
 	for o in opts:
 		var k: String = o[1]

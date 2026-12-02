@@ -352,9 +352,12 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_color_override("font_color", UiStyle.CREAM)
 	hint_l.add_theme_color_override("font_outline_color", UiStyle.INK)
 	hint_l.add_theme_constant_override("outline_size", 5)
+	# the summary ends above the vigour disc, Play and "strike the last" (playtest 2026-12-01: they hid its foot);
+	# a long Ordo scrolls inside it instead of growing the panel down over them
 	summary_panel.position = Vector2(1196, 768)
-	summary_panel.size = Vector2(390, 126)
-	summary_r.custom_minimum_size = Vector2(370, 112)
+	summary_r.custom_minimum_size = Vector2(370, 108)
+	summary_panel.clip_contents = true
+	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)
 	deck_l.visible = false
 	energy_view.position = Vector2(1188, 900)
@@ -565,7 +568,7 @@ func _show_practice() -> void:
 	g.pressed.connect(func(): gauntlet = true; carry = {}; attempt = 0; gauntlet_pos = 0; _start_encounter(Data.GAUNTLET[0]))
 	var q := _button("Back", Vector2(740, gy + 64), Vector2(120, 40), overlay)
 	q.pressed.connect(_show_menu)
-	var help := UiStyle.label("Pick a hero (portrait, sprite or 1-3), click cards and then a target to add them to the Ordo. Drag Ordo slots to reorder, right-click to remove.\nEvery number you see is exact: the field previews the whole round, foes included. Enter commits. L opens the chronicle.", 16, UiStyle.font_it, UiStyle.INK)
+	var help := UiStyle.label("Pick a hero (portrait, sprite or 1-3), click cards and then a target to add them to the Ordo. Drag Ordo slots to reorder; right-click or Shift-click to remove.\nEvery number you see is exact: the field previews the whole round, foes included. Enter commits. L opens the chronicle.", 16, UiStyle.font_it, UiStyle.INK)
 	help.position = Vector2(300, 900)
 	help.size = Vector2(1000, 60)
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -763,6 +766,70 @@ func intent_tail(e: Dictionary) -> String:
 			tail += " (moved in)"
 	return tail
 
+## What a foe's turn will do with the Ordo as planned, read from the preview (playtest 2026-12-01: the collapsed Ordo
+## shows it at a glance). {lost: "Frozen"/"Stunned"/"Waits" or "", note: "8 dmg · +2 Burn"}.
+func foe_outcome(id: int) -> Dictionary:
+	var out := {"lost": "", "note": ""}
+	var evs: Array = preview.get("state", {}).get("events", [])
+	var start := -1
+	for k in evs.size():
+		var ev: Dictionary = evs[k]
+		if int(ev.get("unit", -2)) == id and ev.get("t", "") == "status" and String(ev.get("text", "")) in ["Frozen", "Stunned", "Waits"]:
+			out.lost = String(ev.text)
+			return out
+		if ev.get("t", "") == "act" and int(ev.get("unit", -2)) == id and ev.has("intent"):
+			start = k
+	if start < 0:
+		return out
+	var dmg := {}
+	var stress := 0
+	var block := 0
+	var heal := 0
+	var els := {}
+	for k in range(start + 1, evs.size()):
+		var ev: Dictionary = evs[k]
+		if ev.get("t", "") == "act":
+			break
+		var u := Combat.find(preview.state, int(ev.get("unit", -1)))
+		var on_hero: bool = not u.is_empty() and u.side == "hero"
+		match String(ev.get("t", "")):
+			"dmg":
+				if on_hero:
+					dmg[ev.unit] = int(dmg.get(ev.unit, 0)) + int(ev.n) + int(ev.get("blocked", 0))
+			"stress":
+				if on_hero and int(ev.n) > 0:
+					stress = max(stress, int(ev.n))
+			"block":
+				if not on_hero:
+					block = max(block, int(ev.n))
+			"heal":
+				if not on_hero:
+					heal += int(ev.n)
+			"element":
+				if on_hero:
+					var nm: String = Data.ELEMENT_STATUS.get(String(ev.e), String(ev.e))
+					els[nm] = max(int(els.get(nm, 0)), int(ev.n))
+	var parts := []
+	if not dmg.is_empty():
+		var vals := dmg.values()
+		var same := true
+		for v in vals:
+			same = same and v == vals[0]
+		var total := 0
+		for v in vals:
+			total += int(v)
+		parts.append(("%d dmg each" % vals[0]) if vals.size() > 1 and same else "%d dmg" % total)
+	for nm in els:
+		parts.append("+%d %s" % [els[nm], nm])
+	if stress > 0:
+		parts.append("+%d stress" % stress)
+	if block > 0:
+		parts.append("+%d Block" % block)
+	if heal > 0:
+		parts.append("heals %d" % heal)
+	out.note = " · ".join(parts.slice(0, 3))
+	return out
+
 func refresh_all() -> void:
 	if s.is_empty():
 		return
@@ -881,13 +948,25 @@ func _rebuild_timeline() -> void:
 		if en.is_empty():
 			continue
 		var it := Combat.intent_of(en)
-		var sub: String = en.name.split(" ")[-1] + " " + intent_tail(en)
+		var fo := foe_outcome(en.id)
+		var sub: String
+		if fo.lost != "":
+			sub = "%s · loses its turn" % fo.lost
+		else:
+			sub = intent_tail(en).trim_prefix("· ")
+			if fo.note != "":
+				sub = (sub + " · " if sub != "" else "") + fo.note
 		var kind_col := {"attack": UiStyle.RED, "heal": UiStyle.GREEN, "debuff": UiStyle.VIOLET, "defend": UiStyle.BLUE}
 		var slot := UiSlot.new()
 		slot.setup(self, i, false, it.name, sub, _roman(i + 1), kind_col.get(it.kind, UiStyle.RED), UiStyle.RED_D, "", fw)
-		slot.tooltip_text = "%s: %s" % [it.name, it.text]
+		slot.tooltip_text = "%s (%s): %s" % [it.name, en.name, it.text]
+		if fo.note != "":
+			slot.tooltip_text += "\nWith this Ordo: " + fo.note
+		if fo.lost != "":
+			slot.modulate = Color(0.62, 0.66, 0.74, 0.8)   # the ice greys it out: this blow will not come
+			slot.tooltip_text += "\n%s: it loses this turn." % fo.lost
 		if String(it.get("target", "")) in Combat.RANK_TARGETS and not en.get("intent_lock", false):
-			slot.tooltip_text += "\nAims at a rank: it hits whoever stands there when it lands. Swap to change who."
+			slot.tooltip_text += "\nHits whoever stands in that rank."
 		timeline_enemy.add_child(slot)
 
 func _rebuild_party() -> void:
