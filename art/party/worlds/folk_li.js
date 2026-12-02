@@ -120,7 +120,7 @@ function headOf(f, s, o) {
 // ------------------------------------------------------------------ 1. the sweeper: a lay brother with a birch broom
 function sweeper() {
   const f = new Fig(KB(1701, { grimeY: 700 })), s = S0;
-  const skin = '#c49a7a', skinS = '#7a4e3e', tunic = '#6a5a44', tunicD = '#4a3e2e';
+  const skin = '#d0a88a', skinS = '#7a4e3e', tunic = '#5a4e3c', tunicD = '#3c3428';
   const EN = [292, 380], WN = [354, 438], EF = [384, 356], WF = [404, 372];
   const top = [430, 318], bot = [250, 770]; // the broom's handle, down and behind to the twigs on the flags
   skeleton(f, s, { EN, WN, EF, WF, handFParent: 'broom', extra: [['broom', WN, 'hand_n']] });
@@ -143,7 +143,7 @@ function sweeper() {
   sleeve(f, '_n', s.SN, EN, WN, tunic);
   f.bone('hand_n');
   const gN = B.grip(f, WN, EN, -2.2, 24, skin, { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5 }); wear(f, gN.F, skin, skinS);
-  headOf(f, s, { skin, skinS, H: 98, hA: 0.12, stubble: true, lines: true, hood: tunicD, face: { jaw: 1.05, nose: 1.05, hook: 0.2, mouth: 'flat', squint: 0.55, browDown: 0.04, hairCol: '#4a3a2a' } });
+  headOf(f, s, { skin, skinS, H: 98, hA: 0.12, stubble: true, lines: true, hood: tunicD, face: { jaw: 0.95, nose: 0.85, hook: 0.0, chin: -0.04, mouth: 'flat', squint: 0.4, browDown: 0.0, hairCol: '#8a8478', beard: 'short', beardCol: '#a8a298' } });
   return f;
 }
 
@@ -231,7 +231,7 @@ function pilgrim() {
 // ------------------------------------------------------------------ 4. the porter: a grain sack on the near shoulder
 function porter() {
   const f = new Fig(KB(1704, { grimeY: 700 })), s = S0;
-  const skin = '#c09070', skinS = '#74483a', tunic = '#7a6448', tunicD = '#544430';
+  const skin = '#a87a5a', skinS = '#5e3a2c', tunic = '#6e5a3e', tunicD = '#4a3c2a';
   const EN = [258, 236], WN = [298, 206], EF = [380, 370], WF = [362, 440];
   const SK = [276, 210]; // the sack's middle, on the shoulder behind the neck
   skeleton(f, s, { EN, WN, EF, WF, extra: [['sack', SK, 'torso']] });
@@ -252,7 +252,7 @@ function porter() {
   sleeve(f, '_n', s.SN, EN, WN, tunic, [28, 42, 38, 30]);
   f.bone('hand_n');
   const hN = restHand(f, WN, -0.4, 28, skin, { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5, sq: 0.74, curl: 0.5, flip: true }); // fingers dug into the sack
-  headOf(f, s, { skin, skinS, H: 98, hA: 0.18, stubble: true, cap: '#4a3a2a', face: { jaw: 1.15, nose: 1.0, hook: 0.1, mouth: 'grim', squint: 0.65, browDown: 0.08, hairCol: '#2e2218' } });
+  headOf(f, s, { skin, skinS, H: 98, hA: 0.18, stubble: true, cap: '#4a3a2a', face: { jaw: 1.15, nose: 0.9, hook: 0.0, chin: 0.04, mouth: 'grim', squint: 0.65, browDown: 0.08, hairCol: '#2e2218', beard: 'full', beardCol: '#3a2a1c' } });
   return f;
 }
 
@@ -307,14 +307,14 @@ function beggar() {
   f.line([add(bc, [10, -2]), add(bc, [14, 8]), add(bc, [12, 18])], 1, '#1a120a');
   f.bone('hand_n');
   restHand(f, WN, 0.1, 26, skin, { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5, sq: 0.7, curl: 0.6 }); // cupped under the bowl
-  headOf(f, s, { skin, skinS, H: 96, hA: 0.3, stubble: true, lines: true, hood: '#4a4034', face: { jaw: 0.95, chin: 0.0, nose: 1.0, hook: 0.2, mouth: 'open', squint: 0.5, browDown: -0.04, hairCol: '#3a3028' } });
+  headOf(f, s, { skin, skinS, H: 96, hA: 0.3, lines: true, hood: '#4a4034', face: { jaw: 0.85, chin: -0.05, nose: 1.1, hook: 0.1, mouth: 'open', squint: 0.5, browDown: -0.04, hairCol: '#3a3028', beard: 'full', beardCol: '#5a5048' } });
   return f;
 }
 
 // ------------------------------------------------------------------ 7. the gravedigger: leather cap, boots, a spade
 function digger() {
   const f = new Fig(KB(1707, { grimeY: 560 })), s = S0;
-  const skin = '#b88a6a', skinS = '#6a4434', jerkin = '#5a4a36', jerkinD = '#3a3024', shirt = '#8a7e68';
+  const skin = '#9a7256', skinS = '#563628', jerkin = '#3e3a34', jerkinD = '#26241f', shirt = '#7a8278';
   const EN = [318, 388], WN = [398, 430], EF = [362, 366], WF = [406, 352];
   const top = [402, 322], blade = [430, 728]; // the spade: T-grip at the top, blade on the clods
   skeleton(f, s, { EN, WN, EF, WF, extra: [['spade', WN, 'hand_n']] });
@@ -339,7 +339,7 @@ function digger() {
   f.line([[346, 318], [342, 340], [348, 360], [342, 380], [348, 400]], 1.2, '#2a1e14');
   sleeve(f, '_n', s.SN, EN, WN, shirt, [28, 42, 38, 30]);
   f.bone('hand_n'); const gN = B.grip(f, WN, EN, -1.4, 25, skin, { shadow: skinS, tex: T(f, 'mottle'), texOp: 0.5 }); wear(f, gN.F, skin, skinS);
-  headOf(f, s, { skin, skinS, H: 98, hA: 0.2, stubble: true, lines: true, cap: '#3a2c20', face: { jaw: 1.2, nose: 1.05, hook: 0.15, mouth: 'grim', squint: 0.7, browDown: 0.1, hairCol: '#3a3028' } });
+  headOf(f, s, { skin, skinS, H: 98, hA: 0.2, stubble: true, lines: true, cap: '#3a2c20', face: { jaw: 1.2, nose: 1.2, hook: 0.5, mouth: 'grim', squint: 0.7, browDown: 0.1, hairCol: '#3a3028', moustache: true, beard: 'stubble' } });
   return f;
 }
 

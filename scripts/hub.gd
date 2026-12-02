@@ -308,7 +308,7 @@ func show_room(room: String) -> void:
 			_li_keeper(keeper, "over_mid")   # arms that reach over the desk, the body behind it
 		if keeper.has("parts") and not (keeper.get("anim", {}).get("over_mid", []) as Array).is_empty():
 			_keeper_parts(dir, keeper, "over_mid", -1)   # arms that reach over the desk, the body behind it
-		if keeper.get("over_cut") != null:
+		if keeper.get("over_cut") != null and not keeper.has("li"):
 			if keeper.has("parts"):
 				_keeper_parts(dir, keeper, "main", int(keeper.over_cut))
 			else:
@@ -361,6 +361,15 @@ func _keeper_parts(dir: String, p: Dictionary, which: String, cut: int) -> void:
 func _li_keeper(p: Dictionary, which: String) -> void:
 	var k := LiKeeper.make(p, which, world)
 	keepers.append(k)
+	if which == "over_mid" and p.get("over_cut") != null:
+		# only what rises above the counter or table top comes back over it
+		var clip := Control.new()
+		clip.clip_contents = true
+		clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip.size = Vector2(1600, float(p.over_cut))
+		clip.add_child(k)
+		world.add_child(clip)
+		return
 	world.add_child(k)
 
 func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:

@@ -87,7 +87,7 @@ def plate(name, base, dark, edge_col, glow=None, sunk=False):
 plate('plate.png', (104, 98, 90), (44, 40, 36), (200, 170, 110, 110))
 plate('plate_hover.png', (124, 112, 98), (54, 46, 40), (240, 190, 110, 180), glow=(255, 140, 50, 220))
 plate('plate_down.png', (70, 66, 62), (30, 28, 26), (170, 150, 100, 120), sunk=True)
-plate('plate_off.png', (70, 68, 64), (46, 44, 42), (110, 104, 94, 90))
+plate('plate_off.png', (52, 50, 48), (30, 28, 27), (90, 84, 76, 70))
 
 
 # ------------------------------------------------------------------ parchment tag
@@ -100,7 +100,7 @@ def tag(name, base, dark, border, sunk=False, dim=False):
     # foxing spots and a fold crease
     d = ImageDraw.Draw(im)
     for _ in range(8):
-        x, y, r = rng.uniform(40, w - 10), rng.uniform(8, h - 8), rng.uniform(1.0, 2.4)
+        x, y, r = (rng.uniform(34, 56) if rng.random() < 0.5 else rng.uniform(w - 30, w - 8)), rng.uniform(6, h - 6), rng.uniform(1.0, 2.2)   # at the ends, clear of the words
         d.ellipse((x - r, y - r, x + r, y + r), fill=(150, 110, 60, 34))
     
     U.ink_border(im, 3, 2, border, jitter=0.9)

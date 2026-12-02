@@ -30,7 +30,7 @@ def main(room, game):
         # a Living Ink keeper (2026-12-02 grit pass): the game draws the rig itself; the room says where and how big
         import li_keeper as LK
         ox, oy, k = LK.origin(kp)
-        sprites.append({'id': 'keeper', 'z': kp['z'], 'li': dict(kp['li'], origin=[round(ox, 1), round(oy, 1)], k=round(k, 4))})
+        sprites.append({'id': 'keeper', 'z': kp['z'], 'over_cut': kp.get('over_cut'), 'li': dict(kp['li'], origin=[round(ox, 1), round(oy, 1)], k=round(k, 4))})
     else:
         sprites += keeper_svg(kp, out)
     roster_and_rest(J, room, out, layers, sprites, meta)

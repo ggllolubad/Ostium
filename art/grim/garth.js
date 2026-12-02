@@ -830,6 +830,8 @@ add(9.05, () => {
   // inside: the hearth low at the back, the hosteller standing against its glow, a settle and a hanging pot
   { const cid = a.id('gd'); a.raw(`<clipPath id="${cid}"><path d="${pp(dr)}"/></clipPath><g clip-path="url(#${cid})">`);
     a.raw(`<path d="${pp(dr)}" fill="#1a0e06" opacity="0.5"/>`); const [x, y] = P(7.3, 0.3, 8.4); a.raw(a.glow(x, y, 80, GLOW, 0.7) + D.flame(x, y + 8, 30, 16, 0));
+    // the hearth under it: a raised stone kerb round a bed of ash and embers, the fire-back blackened (review: the fire floated)
+    { const [hx, hy] = P(7.3, 0, 8.4), [, hy2] = P(7.3, 0.3, 8.4), hs = K(8.4), w = hs * 0.55; a.raw(`<path d="M${f(hx - w)} ${f(hy2 + 10)} L${f(hx + w)} ${f(hy2 + 10)} L${f(hx + w * 0.9)} ${f(hy2 + 18)} L${f(hx - w * 0.9)} ${f(hy2 + 18)} Z" fill="#2a1a10" stroke="${INK}" stroke-width="1.2"/>` + Array.from({ length: 6 }, (_, k) => `<rect x="${f(hx - w + k * w / 3)}" y="${f(hy2 + 12)}" width="${f(w / 3 - 1.5)}" height="${f(hs * 0.06)}" fill="${k % 2 ? '#5a4a3a' : '#4a3c30'}" stroke="${INK}" stroke-width="1"/>`).join('') + `<path d="M${f(hx - w * 0.6)} ${f(hy2 + 11)} Q${f(hx)} ${f(hy2 + 6)} ${f(hx + w * 0.6)} ${f(hy2 + 11)}" stroke="#ff8a3a" stroke-width="2" opacity="0.7" fill="none"/>` + `<path d="M${f(hx - w * 0.7)} ${f(hy2 - hs * 0.9)} L${f(hx + w * 0.7)} ${f(hy2 - hs * 0.9)} L${f(hx + w * 0.8)} ${f(hy2 + 10)} L${f(hx - w * 0.8)} ${f(hy2 + 10)} Z" fill="#120a06" opacity="0.45"/>`); }
     // the Hosteller stands in his door as a Living Ink rig (garth_folk.json)
     a.raw('</g>'); }
   // a window with a cracked horn pane, past the door

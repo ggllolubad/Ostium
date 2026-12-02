@@ -66,8 +66,19 @@ func _ready() -> void:
 	add_child(bg)
 	_ambience(art)
 	var tt: Array = TITLES[shop]
-	var title := _lbl("%s  ·  %s" % [tt[0], tt[1]], Vector2(L.title[0] - 300, L.title[1] - 24), Vector2(600, 48), 30, UiStyle.font_bl, Color("e8d4a0"), HORIZONTAL_ALIGNMENT_CENTER, self)
+	var title := _lbl("%s  ·  %s" % [tt[0], tt[1]], Vector2(L.title[0] - 300, L.title[1] - 24), Vector2(600, 48), 30, _bl("%s %s" % [tt[0], tt[1]]), Color("e8d4a0"), HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(title)
+	# the dish holds ostia wafers, the same coin every price is shown in (review: the badges read as dice)
+	for o in [Vector2(-34, -10), Vector2(-6, -16), Vector2(20, -8), Vector2(-14, 2), Vector2(8, 4)]:
+		var w := TextureRect.new()
+		w.texture = load(SHOP_UI + "wafer.png")
+		w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		w.size = Vector2(30, 30)
+		w.pivot_offset = Vector2(15, 15)
+		w.rotation = o.x * 0.05
+		w.position = Vector2(L.dish[0], L.dish[1]) + o - Vector2(15, 15)
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(w)
 	ostia_l = _lbl("", Vector2(L.dish[0] - 90, L.dish[1] + 22), Vector2(180, 30), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(ostia_l)
 	var close := Button.new()
@@ -307,6 +318,17 @@ func _pressed_at(c: Control) -> void:
 ## Dresses a button in its keeper's material, with the price on an ostia wafer at its right end.
 func _theme(b: Button, price: String, fs: int) -> void:
 	var st: String = STYLE.get(shop, "tag")
+	if st == "tag" and b.size.x < 70.0:
+		# a page-turn on a book is a mark in the margin, not a tag (review: the arrows read as broken tags)
+		for k in ["normal", "hover", "pressed", "disabled", "focus"]:
+			b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+		b.add_theme_font_override("font", UiStyle.font_sc)
+		b.add_theme_font_size_override("font_size", 34)
+		b.add_theme_color_override("font_color", RUBRIC)
+		b.add_theme_color_override("font_hover_color", Color("c8321e"))
+		b.add_theme_color_override("font_pressed_color", RUBRIC)
+		b.add_theme_color_override("font_disabled_color", Color(0.55, 0.45, 0.35, 0.35))
+		return
 	var mg: Array = STYLE_MARGIN[st]
 	var right_pad := 0.0
 	if price != "":
@@ -325,7 +347,7 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		b.add_theme_stylebox_override(pair[0], sb)
 	var col: Color = {"plate": Color("eadfc6"), "tag": INK, "slate": Color("e6e6dc")}[st]
 	var hov: Color = {"plate": Color("ffcf8a"), "tag": RUBRIC, "slate": Color("ffffff")}[st]
-	var off: Color = {"plate": Color("8a8276"), "tag": Color("8a7e6c"), "slate": Color("8a8c86")}[st]
+	var off: Color = {"plate": Color("6e685e"), "tag": Color("8a7e6c"), "slate": Color("8a8c86")}[st]
 	for k in ["font_color", "font_pressed_color"]:
 		b.add_theme_color_override(k, col)
 	b.add_theme_color_override("font_hover_color", hov)
@@ -334,7 +356,7 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 		b.add_theme_constant_override("outline_size", 4)
 	if st == "slate":
-		b.add_theme_font_override("font", UiStyle.font_it)
+		b.add_theme_constant_override("outline_size", 2)
 	if price != "":
 		var d := b.size.y * 0.5
 		var w := TextureRect.new()
@@ -427,7 +449,7 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 	var word := tip.split(":")[0] if tip.contains(":") else ""
 	if icon == "" and word in ["Weapon", "Armour", "Trinket"]:
 		# an empty gear slot says what goes in it, faintly, like a chalk mark on the peg
-		var g := _lbl(word, Vector2(0, d * 0.34), Vector2(d, d * 0.32), int(d * 0.19), UiStyle.font_it, Color(0.85, 0.78, 0.66, 0.32), HORIZONTAL_ALIGNMENT_CENTER, b)
+		var g := _lbl(word, Vector2(0, d * 0.34), Vector2(d, d * 0.32), int(d * 0.2), UiStyle.font_sc, Color(0.9, 0.82, 0.68, 0.62), HORIZONTAL_ALIGNMENT_CENTER, b)
 		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if icon != "":
 		var t := _icon(icon, Vector2.ZERO if bare else Vector2(d * 0.1, d * 0.1), Vector2(d, d) if bare else Vector2(d * 0.8, d * 0.8), b)
@@ -525,7 +547,12 @@ func _shadow(l: Label) -> void:
 	l.add_theme_constant_override("shadow_outline_size", 5)
 
 func _head(text: String, pos: Vector2, w: float, col := RUBRIC, fs := 32) -> Label:
-	return _lbl(text, pos, Vector2(w, fs + 14), fs, UiStyle.font_bl, col, HORIZONTAL_ALIGNMENT_CENTER)
+	return _lbl(text, pos, Vector2(w, fs + 14), fs, _bl(text), col, HORIZONTAL_ALIGNMENT_CENTER)
+
+## The blackletter face, except where its k and x would be misread (k reads as f, x as r: "Boof", "Coder"); those
+## headings are set in the small capitals instead.
+static func _bl(text: String) -> FontFile:
+	return UiStyle.font_sc if (text.contains("k") or text.contains("x")) else UiStyle.font_bl
 
 ## A thin bar as liquid in an engraved channel (InkBar): stress in violet ink, hit points in blood.
 func _bar(pos: Vector2, w: float, frac: float, col: Color, h := 10.0) -> void:
@@ -646,7 +673,7 @@ func _hero_sheet(rp: Array, hgt: float) -> void:
 	var x: float = rp[0]
 	var y: float = rp[1]
 	_portrait(h.key, Vector2(x + 18, y + 18), Vector2(140, 168), true, null, not Abbey.can_descend(h))
-	_lbl(h.name, Vector2(x + 180, y + 10), Vector2(rp[2] - 180, 40), 30, UiStyle.font_bl, RUBRIC)
+	_lbl(h.name, Vector2(x + 180, y + 10), Vector2(rp[2] - 180, 40), 30, _bl(h.name), RUBRIC)
 	_lbl("%s, level %d · %d descents" % [Data.HEROES[h.key].name, int(h.level), int(h.get("descents", 0))], Vector2(x + 180, y + 52), Vector2(rp[2] - 180, 24), 17, UiStyle.font_sc, INK)
 	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 180, y + 78), Vector2(rp[2] - 180, 64), 15)
 	var mh := Run.max_hp(h)
@@ -954,8 +981,19 @@ func _build_smithy() -> void:
 		_shadow(t)
 		return
 	# the piece lies on the anvil face; its name and what Hild can do with it stand above
-	_icon(it.id, Vector2(cx - 70, 508), Vector2(140, 140))
-	var nm := _lbl(Abbey.item_name(it), Vector2(an[0] - 40, an[1] + 6), Vector2(an[2] + 80, 44), 30, UiStyle.font_bl, Color("f0d8a8"), HORIZONTAL_ALIGNMENT_CENTER)
+	# the piece lies on the anvil's face, its shadow under it (review: it floated between the buttons)
+	var sh := TextureRect.new()
+	sh.texture = load(SHOP_UI + "light.png")
+	sh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sh.modulate = Color(0, 0, 0, 0.6)
+	sh.size = Vector2(150, 30)
+	sh.position = Vector2(cx - 75, 632)
+	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(sh)
+	var ic := _icon(it.id, Vector2(cx - 62, 530), Vector2(124, 124))
+	ic.pivot_offset = Vector2(62, 62)
+	ic.rotation_degrees = -14.0
+	var nm := _lbl(Abbey.item_name(it), Vector2(an[0] - 40, an[1] + 6), Vector2(an[2] + 80, 44), 30, _bl(Abbey.item_name(it)), Color("f0d8a8"), HORIZONTAL_ALIGNMENT_CENTER)
 	_shadow(nm)
 	var g: Dictionary = Run.C.gear[it.id]
 	var ts := Abbey.temper_stats(it)
@@ -1037,7 +1075,8 @@ func _build_infirmarium() -> void:
 	var h := Abbey.hero(sel_hero)
 	if h.is_empty():
 		return
-	_lbl(h.name, Vector2(ch[0], ch[1] - 50), Vector2(ch[2], 40), 30, UiStyle.font_bl, RUBRIC)
+	_anatomy(h)
+	_lbl(h.name, Vector2(ch[0], ch[1] - 50), Vector2(ch[2], 40), 30, _bl(h.name), RUBRIC)
 	_lbl(_hero_line(h), Vector2(ch[0], ch[1] - 10), Vector2(ch[2], 22), 16, UiStyle.font_it, BROWN)
 	_lbl("Stress  %d / 200" % int(h.stress), Vector2(ch[0], ch[1] + 22), Vector2(ch[2], 24), 18, UiStyle.font_sc, INK)
 	_bar(Vector2(ch[0], ch[1] + 50), ch[2] - 20, int(h.stress) / 200.0, Color("8a1a14"), 12)
@@ -1075,6 +1114,44 @@ func _build_infirmarium() -> void:
 		_btn("%s · %d" % [s.name, int(s.price)], Vector2(sv[0], sy), Vector2(sv[2], 48), func(): act(_infirm(key, Abbey.hero(hid))), ok, s.text, 18)
 		_lbl(s.text, Vector2(sv[0] + 8, sy + 52), Vector2(sv[2] - 16, 40), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		sy += 118
+
+## Wenna's chart drawn in sepia over the outline on her paper (2026-12-02 review: it read as a placeholder): skull,
+## spine, ribs, pelvis and knees, and each injury the patient carries marked in red where it is, with its name.
+const BODY := {"head": Vector2(776, 488), "ribs": Vector2(776, 572), "gut": Vector2(776, 640), "knee": Vector2(806, 765), "ankle": Vector2(760, 832)}
+const INJURY_AT := {"broken_ribs": "ribs", "festering": "gut", "torn_tendon": "ankle", "shaken": "head"}
+
+func _anatomy(h: Dictionary) -> void:
+	var c := Control.new()
+	c.size = size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inj: Array = h.get("injuries", [])
+	c.draw.connect(func():
+		var ink := Color(0.32, 0.22, 0.14, 0.55)
+		var hd: Vector2 = BODY.head
+		c.draw_circle(hd + Vector2(-7, -2), 4.0, ink)            # eye sockets, nose, jaw
+		c.draw_circle(hd + Vector2(7, -2), 4.0, ink)
+		c.draw_line(hd + Vector2(0, 2), hd + Vector2(-2, 9), ink, 1.2)
+		c.draw_arc(hd + Vector2(0, 8), 9.0, 0.3, PI - 0.3, 10, ink, 1.2)
+		for i in 6:                                                # ribs, curving down from the spine
+			var y := 548.0 + i * 11.0
+			var w := 24.0 + 6.0 * sin(i / 5.0 * PI)
+			c.draw_arc(Vector2(776, y - 6), w, 0.35, PI - 0.35, 14, ink, 1.4)
+		c.draw_arc(Vector2(776, 652), 26.0, PI + 0.4, TAU - 0.4, 14, ink, 1.4)   # the pelvis
+		c.draw_arc(Vector2(776, 640), 18.0, 0.2, PI - 0.2, 12, ink, 1.2)
+		for kx in [760.0, 806.0]:                                  # kneecaps
+			c.draw_arc(Vector2(kx, 765), 6.0, 0, TAU, 12, ink, 1.2)
+		for n in inj:
+			var at: Vector2 = BODY.get(INJURY_AT.get(n, "gut"), BODY.gut)
+			var red := Color(0.62, 0.08, 0.06, 0.9)
+			for k in 7:                                            # hatching laid over the hurt
+				var o := Vector2(-16 + k * 5.0, -10)
+				c.draw_line(at + o, at + o + Vector2(10, 20), red, 2.0)
+			c.draw_arc(at, 20.0, 0, TAU, 24, red, 2.2)
+			c.draw_line(at + Vector2(-20, 0), at + Vector2(-50, -16), red, 1.6)   # the leader to its name, out in the margin
+			var nm: String = Run.C.injuries[n].name
+			var tw := UiStyle.font_it.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+			c.draw_string(UiStyle.font_it, at + Vector2(-54 - tw, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, red))
+	body.add_child(c)
 
 func _need(h: Dictionary) -> int:
 	return int(h.stress) + 50 * h.injuries.size() + 40 * h.deck.count("dread") + (200 if not Abbey.can_descend(h) else 0)
@@ -1128,8 +1205,8 @@ func _build_cellarium() -> void:
 		_shadow(n1)
 		var n2 := _lbl("%d usual%s · +%d bought" % [base[key], (" · +%d works" % bonus[key]) if bonus[key] > 0 else "", have], Vector2(x0 + 8, 96 + 720), Vector2(lw - 16, 28), 16, UiStyle.font_it, Color("f6e8c8"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(n2)
-		_btn("−", Vector2(sx - 96, 96 + 750), Vector2(60, 46), func(): act(Abbey.provision(key, -1)), have > 0, "Put one back on the shelf (refunded).", 26)
-		_btn("Buy · %d" % int(c.price), Vector2(sx - 30, 96 + 750), Vector2(126, 46), func(): act(Abbey.provision(key, 1)), have < int(c.cap) and int(Run.meta.ostia) >= int(c.price), "%s\nUp to %d more." % [c.text, int(c.cap)], 20)
+		_btn("−", Vector2(sx - 112, 96 + 744), Vector2(66, 56), func(): act(Abbey.provision(key, -1)), have > 0, "Put one back on the shelf (refunded).", 30)
+		_btn("Buy · %d" % int(c.price), Vector2(sx - 40, 96 + 744), Vector2(152, 56), func(): act(Abbey.provision(key, 1)), have < int(c.cap) and int(Run.meta.ostia) >= int(c.price), "%s\nUp to %d more." % [c.text, int(c.cap)], 24)
 	# the slate: Godric's count for the next descent
 	var sl: Array = L.slate
 	var p: Dictionary = Run.meta.provisions
@@ -1199,8 +1276,18 @@ func _build_sacristy() -> void:
 		var nl := _lbl(rl.name, Vector2(x + 4, y + 102), Vector2(cw - 8, 24), 16, UiStyle.font_sc, Color("f4d890") if carried else CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(nl)
 		var sub := "for sale" if c.state == "sale" else ("carried" if carried else "in the case")
-		var sl := _lbl(sub, Vector2(x + 4, y + 124), Vector2(cw - 8, 22), 14, UiStyle.font_it, Color("c8b8a0"), HORIZONTAL_ALIGNMENT_CENTER)
+		var sl := _lbl(sub, Vector2(x + 4, y + 124), Vector2(cw - 8, 24), 16, UiStyle.font_it, Color("f0e2c4") if carried else Color("e0d2b6"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(sl)
+	# the empty compartments lie under a dust sheet, so what is in the case is what the eye finds (review: 13 bare cushions)
+	for i in range(min(cells.size(), 18), 18):
+		var ex: float = cs[0] + (i % 6) * cw
+		var ey: float = cs[1] + int(i / 6) * chh
+		var dust := ColorRect.new()
+		dust.color = Color(0.07, 0.03, 0.04, 0.55)
+		dust.position = Vector2(ex + 6, ey + 6)
+		dust.size = Vector2(cw - 12, chh - 12)
+		dust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body.add_child(dust)
 	if cells.is_empty():
 		var e := _lbl("The case is empty. Relics come home from the worlds, veiled.", Vector2(cs[0], cs[1] + cs[3] / 2 - 20), Vector2(cs[2], 40), 20, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(e)

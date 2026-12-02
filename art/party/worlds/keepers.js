@@ -908,18 +908,20 @@ function ide() {
   f.part([[288, 302], [306, 290], [330, 290], [346, 300], [336, 312], [304, 314]], HB(f, { fill: habitD, k: 0.85 }));
   f.bone('head');
   const hf = B.head(f, HC, H, hA, {
-    skin, jaw: 0.88, chin: 0.02, nose: 0.98, hook: 0.0, mouth: 'set', squint: 0.0, lips: true, faceShade: 0.7, jawShade: 0.3, faceHatch: false, noEar: true, blind: true,
+    skin, jaw: 0.88, chin: 0.02, nose: 0.98, hook: 0.0, mouth: 'set', squint: 0.0, lips: true, faceShade: 0.34, jawShade: 0.22, faceHatch: false, noEar: true, blind: true,
     browCol: '#9a948a', browW: 0.03,
   });
+  // the light on her face: pale, cold, lit from the front so it reads at game size under the veil (grit-pass review)
+  f.flat(hf([[0.02, -0.22], [0.34, -0.2], [0.37, 0.12], [0.33, 0.34], [0.18, 0.5], [0.02, 0.42], [-0.06, 0.1]]), mix(skin, '#f4ece4', 0.35), { op: 0.62 });
   // the band over the eyes, knotted behind; milky eyes glimpsed under its lower edge; frost on the lashes
-  f.part(hf([[0.38, -0.2], [0.2, -0.2], [-0.05, -0.2], [-0.3, -0.16], [-0.36, 0.0], [-0.3, 0.06], [-0.05, 0.02], [0.2, 0.02], [0.37, 0.02]]), { fill: '#d8d0bc', shadow: '#9a927e', tex: T(f, 'weave'), texOp: 0.4, shade: 0.35, inkW: 1.2 });
+  f.part(hf([[0.38, -0.2], [0.2, -0.2], [-0.05, -0.2], [-0.3, -0.16], [-0.36, 0.0], [-0.3, 0.06], [-0.05, 0.02], [0.2, 0.02], [0.37, 0.02]]), { fill: '#d8d0bc', shadow: '#9a927e', tex: T(f, 'weave'), texOp: 0.4, shade: 0.35, inkW: 1.2, cast: false });
   f.line(hf([[0.0, -0.1], [0.36, -0.1]]), 0.8, '#9a927e', { op: 0.6 });
   f.flat(hf([[0.08, 0.03], [0.14, 0.055], [0.19, 0.03]]), '#e8eef2', { op: 0.95 }); f.flat(hf(ell([0.135, 0.038], 0.02, 0.01, 0, 6)), '#c8d4dc');
   for (const q of [[0.07, 0.03], [0.12, 0.05], [0.18, 0.04], [0.28, 0.035]]) f.flat(hf(ell(q, 0.008, 0.008, 0, 5)), '#ffffff');
   const kn = hf([[-0.36, -0.06]])[0];
   f.stroke([kn, add(kn, [-6, 14]), add(kn, [-4, 28])], 4, '#c8c0ac'); f.stroke([kn, add(kn, [2, 16]), add(kn, [6, 30])], 3.4, '#b8b09c');
   // the veil over the crown, framing the face
-  f.part(hf([[0.34, -0.34], [0.2, -0.5], [-0.06, -0.6], [-0.34, -0.52], [-0.5, -0.28], [-0.54, 0.1], [-0.5, 0.42], [-0.36, 0.5], [-0.26, 0.3], [-0.2, 0.06], [-0.16, -0.18], [-0.02, -0.3], [0.2, -0.3]]), { fill: veil, shadow: veilS, tex: T(f, 'weave'), texOp: 0.15, shade: 0.3, hatch: false }); // fine linen: soft shade, no coarse hatching
+  f.part(hf([[0.34, -0.34], [0.2, -0.5], [-0.06, -0.6], [-0.34, -0.52], [-0.5, -0.28], [-0.54, 0.1], [-0.5, 0.42], [-0.36, 0.5], [-0.26, 0.3], [-0.2, 0.06], [-0.16, -0.18], [-0.02, -0.3], [0.2, -0.3]]), { fill: veil, shadow: veilS, cast: false, tex: T(f, 'weave'), texOp: 0.15, shade: 0.3, hatch: false }); // fine linen: soft shade, no coarse hatching
   f.part(hf([[0.36, -0.34], [0.2, -0.38], [-0.02, -0.36], [-0.14, -0.28], [-0.1, -0.22], [0.02, -0.28], [0.2, -0.3], [0.36, -0.28]]), { fill: mix(veil, '#fff', 0.2), shadow: veilD, inkW: 1, cast: false }); // linen edge at the brow
   folds(f, hf([[[-0.3, -0.4], [-0.4, -0.1], [-0.4, 0.3]], [[-0.18, -0.48], [-0.28, -0.2]]]), 1.3, veilD);
   // frost on her breath: a faint cloud of vapour leaving the lips and spreading as it drifts forward (soft-edged, no strokes)

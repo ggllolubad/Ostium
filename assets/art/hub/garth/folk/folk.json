@@ -38,11 +38,11 @@
   },
   {
    "name": "porter",
-   "X": 6.2,
+   "X": 4.0,
    "Z": 7.4,
    "walk": [
-    3.4,
-    6.4
+    3.2,
+    4.7
    ],
    "speed": 0.6
   },
@@ -50,12 +50,13 @@
    "name": "crone",
    "X": 5.3,
    "Z": 12.9,
-   "flip": true
+   "flip": false
   },
   {
    "name": "beggar",
    "X": 6.8,
-   "Z": 12.5
+   "Z": 12.5,
+   "flip": true
   },
   {
    "name": "wounded",
@@ -83,7 +84,7 @@
    "name": "kneeler",
    "X": -1.0,
    "Z": 27.3,
-   "flip": true
+   "flip": false
   },
   {
    "name": "kneeler",
@@ -128,7 +129,11 @@
     368,
     100,
     280
-   ]
+   ],
+   "pose": {
+    "upperarm_f": -24,
+    "forearm_f": -14
+   }
   }
  ]
 }

@@ -123,6 +123,7 @@ func _process(delta: float) -> void:
 
 func _pose(t: float, stride: float) -> void:
 	var a: Dictionary = (BASE.get(kind, {}) as Dictionary).duplicate()
+	a.merge(spec.get("pose", {}), true)
 	var add := func(b: String, d: float) -> void: a[b] = float(a.get(b, 0.0)) + d
 	# breath for everyone
 	add.call("torso", 0.5 * sin(t * 1.2))

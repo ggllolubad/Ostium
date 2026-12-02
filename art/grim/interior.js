@@ -216,12 +216,12 @@ module.exports = (room, o) => {
     through(hole, () => {
       // the garth beyond, painted on a far plane facing into the room
       const XF = out(7), zf0 = z0 * 0.4, zf1 = z1 * 3.2, sky = a.id('sk');
-      a.raw(`<linearGradient id="${sky}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6a66"/><stop offset="1" stop-color="#b8b4a8"/></linearGradient>`);
+      a.raw(`<linearGradient id="${sky}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e403e"/><stop offset="1" stop-color="#7a766c"/></linearGradient>`);
       const fp = (Z, Y) => [XF, Y, Z];
       a.raw(PLW([fp(zf0, 0), fp(zf1, 0), fp(zf0, 1)], EM(`<path d="${pp([fp(zf0, 1.5), fp(zf1, 1.5), fp(zf1, 6), fp(zf0, 6)])}" fill="url(#${sky})"/>`)));
       // the far range: a dark wall, a slate roof line, one window lit warm, a sailcloth awning
       const wall = [fp(zf0, -0.5), fp(zf1, -0.5), fp(zf1, 1.3), fp((z0 + z1) / 2 * (HW + 7) / HW, 1.7), fp(zf0, 1.15)];
-      a.raw(PLW([fp(zf0, 0), fp(zf1, 0), fp(zf0, 1)], `<path d="${pp(wall)}" fill="#2a2622" stroke="${INK}" stroke-width="1.2"/>` +
+      a.raw(PLW([fp(zf0, 0), fp(zf1, 0), fp(zf0, 1)], EM(`<path d="${pp(wall)}" fill="#3a3630" stroke="${INK}" stroke-width="1.2"/>`) +
         `<path d="${pp([fp(zf0, 1.15), fp((z0 + z1) / 2 * (HW + 7) / HW, 1.7), fp(zf1, 1.3), fp(zf1, 1.6), fp((z0 + z1) / 2 * (HW + 7) / HW, 2.3), fp(zf0, 1.45)])}" fill="#1a1816" stroke="${INK}" stroke-width="1.2"/>` +
         `<path d="${pp([fp((z0 + z1) / 2 * (HW + 7) / HW + 0.5, 1.4), fp((z0 + z1) / 2 * (HW + 7) / HW + 0.9, 1.4), fp((z0 + z1) / 2 * (HW + 7) / HW + 0.9, 2.6), fp((z0 + z1) / 2 * (HW + 7) / HW + 0.5, 2.6)])}" fill="#1e1c1a" stroke="${INK}" stroke-width="1"/>`));
       { let sm = ''; for (let k = 0; k < 4; k++) { const [sx, sy] = P(XF, 2.8 + k * 0.45, (z0 + z1) / 2 * (HW + 7) / HW + 0.7 + k * 0.25), sr = K(Math.abs(XF)) * (0.3 + k * 0.12); sm += `<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(sr)}" ry="${f(sr * 0.6)}" fill="#8a8680" opacity="${f(0.35 - k * 0.06)}"/>`; } a.raw(sm); }
@@ -287,11 +287,11 @@ module.exports = (room, o) => {
     const hole = d.square ? [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)] : archPts(at, x0, x1, y0, y1 - (x1 - x0) / 2, (x1 - x0) / 2, 10);
     through(hole, () => {
       { const gid = a.id('wsk'), sk = d.sky || '#7a7874', [, ya] = P(0, y1, D1), [, yb] = P(0, y0, D1);
-        a.raw(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(ya)}" x2="0" y2="${f(yb)}"><stop offset="0" stop-color="${light(sk, 0.25)}"/><stop offset="1" stop-color="${dark(sk, 0.2)}"/></linearGradient>`);
+        a.raw(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(ya)}" x2="0" y2="${f(yb)}"><stop offset="0" stop-color="${dark(sk, 0.1)}"/><stop offset="1" stop-color="${dark(sk, 0.2)}"/></linearGradient>`);
         a.raw(EM(`<path d="${pp(hole)}" fill="url(#${gid})"/>`));
         // the garth's far roofs and a chimney stack against the Grey, low in the opening
         const far = (u, v) => [x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, D1 + 0.81], rl = [];
-        rl.push(far(-0.1, -0.1)); for (let k = 0; k <= 6; k++) { const u = -0.1 + 1.2 * k / 6; rl.push(far(u, 0.22 + (k % 2 ? 0.1 : 0) + R() * 0.06)); } rl.push(far(1.1, -0.1));
+        rl.push(far(-0.1, -0.1)); { let v = 0.2 + R() * 0.08; for (let k = 0; k <= 5; k++) { const u0 = -0.1 + 1.2 * k / 6, u1 = -0.1 + 1.2 * (k + 1) / 6; rl.push(far(u0, v)); if (R() < 0.45) rl.push(far((u0 + u1) / 2, v + 0.08)); rl.push(far(u1, v)); v = 0.16 + R() * 0.14; } } rl.push(far(1.1, -0.1)); // roofs, flat runs and gables
         a.raw(`<path d="${pp(rl)}" fill="${dark(sk, 0.55)}" opacity="0.85"/>`);
         if (R() < 0.6) { const u = 0.2 + R() * 0.6; a.raw(`<path d="${pp([far(u, 0.2), far(u + 0.08, 0.2), far(u + 0.08, 0.42), far(u, 0.42)])}" fill="${dark(sk, 0.6)}" opacity="0.85"/>`); } }
       // the reveal's sill and sides seen inside the opening (the wall is 0.8 m thick)

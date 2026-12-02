@@ -11,6 +11,7 @@
   {
    "id": "keeper",
    "z": 3.5,
+   "over_cut": null,
    "li": {
     "key": "keeper_lucan",
     "hide": [

@@ -11,6 +11,7 @@
   {
    "id": "keeper",
    "z": 4.45,
+   "over_cut": null,
    "li": {
     "key": "keeper_godric",
     "loop": "count",

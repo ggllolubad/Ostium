@@ -444,41 +444,69 @@ static func unroll(c: Control, rect: Rect2, dur := 0.75, delay := 0.4) -> void:
 	var clip := Control.new()
 	clip.clip_contents = true
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clip.size = Vector2(rect.position.x + 30.0, (parent as Control).size.y if parent is Control else 1000.0)
+	clip.size = Vector2(rect.position.x, (parent as Control).size.y if parent is Control else 1000.0)
 	parent.add_child(clip)
 	parent.move_child(clip, idx)
 	c.reparent(clip, false)
-	# the roll: a cylinder of the sheet's paper, lit down its middle, inked at its edges, its shadow on the table
+	# the roll: a cylinder of the sheet's paper, shaded round its girth, the spiral of its turns at each end, the
+	# sheet lifting into it from the left, and its shadow cast on the sheet and the table to the right
 	var roll := Control.new()
 	roll.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	roll.size = Vector2(52, rect.size.y + 24)
+	roll.size = Vector2(64, rect.size.y + 28)
 	var rh := roll.size
 	roll.draw.connect(func():
-		roll.draw_rect(Rect2(Vector2(36, 16), Vector2(30, rh.y - 10)), Color(0, 0, 0, 0.3))
-		var cols := [Color("5a4428"), Color("9a7e52"), Color("c8ae80"), Color("e8d6b0"), Color("f6e8c8"), Color("e8d6b0"), Color("c8aa78"), Color("8a6e44"), Color("4a3a24")]
-		for i in cols.size():
-			roll.draw_rect(Rect2(Vector2(2 + i * 48.0 / cols.size(), 0), Vector2(48.0 / cols.size() + 0.6, rh.y)), cols[i])
-		for k in 3:   # the turns of the sheet showing at the roll's end
-			roll.draw_arc(Vector2(26, 6), 22.0 - k * 6.0, 0.0, PI, 16, Color("6a5434"), 1.5)
-			roll.draw_arc(Vector2(26, rh.y - 6), 22.0 - k * 6.0, PI, TAU, 16, Color("6a5434"), 1.5)
-		roll.draw_rect(Rect2(Vector2(1, 0), Vector2(50, rh.y)), Color("2b1d12"), false, 2.0)
-		for y in [rh.y * 0.18, rh.y * 0.5, rh.y * 0.82]:   # the tie marks where the cord bound it
-			roll.draw_line(Vector2(2, y), Vector2(50, y + 3), Color(0.25, 0.16, 0.08, 0.5), 2.0))
+		var D := 56.0
+		var ox := 18.0
+		var paper := Color("e9d8b2")
+		# cast shadow to the lower right, soft
+		for k in 10:
+			roll.draw_rect(Rect2(Vector2(ox + D - 4 + k * 2.2, 10 + k), Vector2(2.4, rh.y - 14)), Color(0, 0, 0, 0.26 * (1.0 - k / 10.0)))
+		# the sheet lifting into the roll: a strip darkening toward it
+		for k in 12:
+			roll.draw_rect(Rect2(Vector2(ox - 12 + k, 6), Vector2(1.2, rh.y - 12)), Color(0.24, 0.16, 0.08, 0.04 + 0.025 * k))
+		# the cylinder, lit from the upper left
+		var n := 28
+		for k in n:
+			var u := (k + 0.5) / n
+			var lit := 0.42 + 0.58 * pow(maxf(0.0, cos((u - 0.32) * PI * 0.95)), 0.8)
+			var col := Color(paper.r * lit, paper.g * lit * 0.97, paper.b * lit * 0.9)
+			roll.draw_rect(Rect2(Vector2(ox + u * D - D / n / 2.0, 9), Vector2(D / n + 0.6, rh.y - 18)), col)
+		roll.draw_rect(Rect2(Vector2(ox + D * 0.22, 12), Vector2(2.0, rh.y - 24)), Color(1, 0.98, 0.9, 0.55))   # the gleam
+		roll.draw_line(Vector2(ox, 9), Vector2(ox, rh.y - 9), Color("2b1d12"), 2.0)
+		roll.draw_line(Vector2(ox + D, 9), Vector2(ox + D, rh.y - 9), Color("2b1d12"), 2.4)
+		# the end caps: the paper's turns wound in a spiral
+		for cy in [9.0, rh.y - 9.0]:
+			var cc := Vector2(ox + D / 2.0, cy)
+			var pts := PackedVector2Array()
+			for k in 64:
+				var a := k / 64.0 * TAU
+				pts.append(cc + Vector2(cos(a) * D / 2.0, sin(a) * 8.0))
+			roll.draw_colored_polygon(pts, Color("cdb88e") if cy < rh.y / 2 else Color("b8a078"))
+			var sp := PackedVector2Array()
+			for k in 140:
+				var a := k / 140.0 * TAU * 4.0
+				var r := 1.0 - k / 150.0
+				sp.append(cc + Vector2(cos(a) * D / 2.0 * r, sin(a) * 8.0 * r))
+			roll.draw_polyline(sp, Color(0.36, 0.26, 0.14, 0.85), 1.1)
+			roll.draw_arc(cc, D / 2.0, 0, TAU, 48, Color("2b1d12"), 1.6)
+		# a cord's dents round its girth
+		for y in [rh.y * 0.2, rh.y * 0.5, rh.y * 0.8]:
+			roll.draw_line(Vector2(ox + 2, y), Vector2(ox + D - 2, y + 4), Color(0.3, 0.2, 0.1, 0.45), 2.0))
 	parent.add_child(roll)
-	var x0 := rect.position.x - 26.0
-	roll.position = Vector2(x0, rect.position.y - 70.0)
+	var x0 := rect.position.x - 46.0
+	roll.position = Vector2(x0, rect.position.y - 80.0)
 	roll.rotation_degrees = -4.0
 	roll.modulate.a = 0.0
 	var tw := roll.create_tween()
 	tw.tween_interval(delay)   # after the ink wipe has opened the screen
 	tw.tween_property(roll, "modulate:a", 1.0, 0.08)
-	tw.parallel().tween_property(roll, "position:y", rect.position.y - 12.0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(roll, "position:y", rect.position.y - 14.0, 0.24).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(roll, "rotation_degrees", 0.0, 0.2)
 	tw.tween_method(func(u: float):
-		var x := lerpf(x0, rect.end.x - 26.0, u)
+		var x := lerpf(x0, rect.end.x - 46.0, u)
 		roll.position.x = x
 		if is_instance_valid(clip):
-			clip.size.x = x + 26.0, 0.0, 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			clip.size.x = x + 46.0, 0.0, 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(roll, "modulate:a", 0.0, 0.15)
 	tw.tween_callback(func():
 		roll.queue_free()

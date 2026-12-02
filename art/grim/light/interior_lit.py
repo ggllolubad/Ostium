@@ -187,7 +187,7 @@ def main(room, out, unlit_out=None):
         if li and li.get('over_mid'):
             # arms that reach over the desk come back over the mid layer
             ta = LK.composite(kp, li['over_mid'])
-            place(buf, ta, 0, 0, kp['z'] - 0.3, top)
+            place(buf, ta, 0, 0, kp['z'] - 0.3, top, ymax=cut)   # with a cut, only what rises above the counter
             occl *= (1 - top)
         elif cut is not None:
             # hands and arms resting on the mid layer (a table) come back over it above the cut line
