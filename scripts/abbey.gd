@@ -172,6 +172,19 @@ static func toggle_party(id: int) -> String:
 	save()
 	return ""
 
+## Moves a company member to another rank (0 = rank I, the front). Dragged at the cross (playtest 2026-12-01).
+static func move_party(id: int, to: int) -> String:
+	var p: Array = Run.meta.party
+	var i := p.find(id)
+	if i < 0:
+		return ""
+	p.remove_at(i)
+	to = clampi(to, 0, p.size())
+	p.insert(to, id)
+	save()
+	var h := hero(id)
+	return "%s takes rank %s." % [h.get("name", "?"), ["I", "II", "III", "IV"][to]]
+
 static func party_heroes() -> Array:
 	var o := []
 	for id in Run.meta.party:

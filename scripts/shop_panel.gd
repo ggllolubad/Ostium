@@ -420,15 +420,27 @@ func _build_company() -> void:
 	var lp: Array = L.left
 	var rp: Array = L.right
 	_head("The Company", Vector2(lp[0], lp[1] + 12), lp[2])
-	# the four places at the cross
+	# the four places at the cross, laid out as the company stands in a fight (playtest 2026-12-01): rank I, the front,
+	# on the right facing the foes, rank IV on the left. Drag a hero onto another place to change ranks.
 	var party := Abbey.party_heroes()
-	for i in int(Abbey.A.party_max):
-		var x: float = lp[0] + 18 + i * 124
+	var pmax := int(Abbey.A.party_max)
+	for i in pmax:
+		var x: float = lp[0] + 18 + (pmax - 1 - i) * 124
+		var rk := _lbl("Rank %s%s" % [ROMAN[i], " · front" if i == 0 else ""], Vector2(x - 12, lp[1] + 44), Vector2(124, 22), 15, UiStyle.font_sc, RUBRIC if i == 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		rk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if i < party.size():
 			var h: Dictionary = party[i]
 			var id := int(h.id)
 			_portrait(h.key, Vector2(x, lp[1] + 70), Vector2(100, 120))
-			_row(Vector2(x - 8, lp[1] + 62), Vector2(116, 170), func(): _pick_hero(id), id == sel_hero, "%s\n%s" % [h.name, _hero_line(h)])
+			var row := _row(Vector2(x - 8, lp[1] + 62), Vector2(116, 170), func(): _pick_hero(id), id == sel_hero, "%s\n%s\nRank %s. Drag onto another place to change ranks." % [h.name, _hero_line(h), ROMAN[i]])
+			var dz := _RankDrop.new()
+			dz.panel = self
+			dz.rank = i
+			dz.hero_id = id
+			dz.position = row.position
+			dz.size = row.size
+			dz.tooltip_text = row.tooltip_text
+			body.add_child(dz)
 			_lbl(h.name.split(" ")[0], Vector2(x - 10, lp[1] + 198), Vector2(120, 24), 16, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
 		else:
 			# an empty place: the same oval, dark, waiting
@@ -445,6 +457,8 @@ func _build_company() -> void:
 			m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			body.add_child(m)
 			_lbl("a place\nat the cross", Vector2(x - 10, lp[1] + 104), Vector2(120, 50), 14, UiStyle.font_it, Color("d8c8a0"), HORIZONTAL_ALIGNMENT_CENTER)
+	if party.size() > 1:
+		_lbl("Drag a hero onto another place to change ranks. Foes strike rank I most.", Vector2(lp[0], lp[1] + 222), Vector2(lp[2], 20), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	_lbl("The rest of the guests", Vector2(lp[0], lp[1] + 240), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var rest: Array = Run.meta.roster.filter(func(h): return not Run.meta.party.has(h.id))
 	_hero_rows(Vector2(lp[0] + 10, lp[1] + 274), lp[2] - 20, 5, 66, rest, _pick_hero)
@@ -465,6 +479,38 @@ func _build_company() -> void:
 	var vows: Array = Run.meta.vows
 	_lbl(("Vows: " + ", ".join(vows.map(func(v): return _vow_name(v)))) if not vows.is_empty() else "No vows taken. The Prior keeps the charter.", Vector2(rp[0], y0 + 154), Vector2(rp[2], 44), 15, UiStyle.font_it, RUBRIC if not vows.is_empty() else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	_btn("To the church and the doors", Vector2(rp[0] + rp[2] / 2 - 170, y0 + 206), Vector2(340, 46), func(): var hb := hub; hb.close_panel(); hb._go(hb.go_church), party.size() >= int(Abbey.A.party_min), "The doors are in the side chapels of the church.", 19)
+
+## A company place at the cross that can be dragged onto another one; a click still opens the hero's sheet.
+class _RankDrop extends Control:
+	var panel: Node
+	var rank := 0
+	var hero_id := -1
+	var _press := Vector2.INF
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_default_cursor_shape = Control.CURSOR_DRAG
+	func _gui_input(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed:
+				_press = ev.position
+			elif _press != Vector2.INF and ev.position.distance_to(_press) < 6.0:
+				panel._pick_hero(hero_id)
+				_press = Vector2.INF
+	func _get_drag_data(_p: Vector2) -> Variant:
+		_press = Vector2.INF
+		var h := Abbey.hero(hero_id)
+		var tr := TextureRect.new()
+		tr.texture = load("res://assets/art/ui/portraits/%s_oval.png" % h.get("key", "bulwark"))
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.size = Vector2(90, 108)
+		tr.modulate = Color(1, 1, 1, 0.85)
+		set_drag_preview(tr)
+		return {"rank_hero": hero_id}
+	func _can_drop_data(_p: Vector2, data: Variant) -> bool:
+		return data is Dictionary and data.has("rank_hero") and int(data.rank_hero) != hero_id
+	func _drop_data(_p: Vector2, data: Variant) -> void:
+		panel.act(Abbey.move_party(int(data.rank_hero), rank))
 
 func _vow_name(id: String) -> String:
 	for a in Run.C.ascension:
@@ -1171,7 +1217,11 @@ func _build_chapter() -> void:
 			_seal(Vector2(lp[0] + lp[2] - 44, y + 20), str(u.cost), func(): act(Abbey.buy_unlock(key)), int(Run.meta.ostia) >= int(u.cost), "Have Aldric sign it into the charter for %d ostia." % u.cost, 42)
 		y += 47
 	_head("The Vows", Vector2(rp[0], rp[1] - 10), rp[2], RUBRIC, 30)
+	var nv: int = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max()).size()
 	_lbl("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(), Vector2(rp[0], rp[1] + 30), Vector2(rp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	# what the vows pay, and the cards only a sworn company can earn (playtest 2026-12-01)
+	var pay := "%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow sworn adds 10% Ostia and 6% experience to a descent. Some cards are earned only by clearing a world under vows (the Ledger)."
+	_lbl(pay, Vector2(rp[0], rp[1] + 30 + 37 * Run.C.ascension.size() + 40), Vector2(rp[2], 40), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	y = rp[1] + 62
 	for i in Run.C.ascension.size():
 		var a: Dictionary = Run.C.ascension[i]

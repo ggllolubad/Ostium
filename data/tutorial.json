@@ -1,12 +1,25 @@
 {
  "_doc": "Guided lessons (scripts/tutor.gd). Each lesson plays once, the first time its moment comes; any can be skipped and replayed from the Lessons tab of the Codex. A step with a wait holds until the player does that thing (an event the game reports); a step without one has a Next button. target names a thing on screen to light up; {placeholders} are filled from the moment that offered the lesson.",
  "speakers": {"hosteller": "The Hosteller", "abbot": "The Abbot", "hild": "Mother Hild", "fenn": "Brother Fenn", "wenna": "Sister Wenna", "godric": "Godric", "ide": "Sister Ide", "lucan": "Brother Lucan", "aldric": "Prior Aldric"},
- "order": ["abbey_garth", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "map", "combat_basics", "combat_courses", "combat_conj", "combat_defences", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "path", "ledger"],
+ "order": ["abbey_garth", "abbey_tour", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "map", "combat_basics", "combat_courses", "combat_conj", "combat_defences", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "path", "ledger"],
  "lessons": {
   "abbey_garth": {"title": "The Garth", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Welcome to the Abbey of the Threshold. Between descents, this garth is home, and every building around it does something for you. Each keeper will tell you what, the first time you step inside."},
    {"text": "Everything is reached by clicking it: a doorway takes you into a building, the cross in the middle is where you choose who descends, and the church at the far end holds the doors to the worlds."},
    {"text": "Start with my Guesthouse. Click its door.", "target": "hub:guesthouse", "wait": "room:guesthouse"}
+  ]},
+  "abbey_tour": {"title": "The Garth, Door by Door", "group": "The Abbey", "speaker": "hosteller", "steps": [
+   {"text": "Home again. Before the next descent, walk the garth with me: every door here does something for the company, and some are easy to miss in the shadows."},
+   {"text": "My Guesthouse. Recruits wait at the gate, guests rest, and the book holds everyone who serves.", "target": "hub:guesthouse"},
+   {"text": "The Undercroft smithy, down the steps. Mother Hild fits gear, tempers it and sets runes.", "target": "hub:undercroft"},
+   {"text": "The Almonry. Brother Fenn sells gear and flasks, and buys back what you have outgrown.", "target": "hub:almonry"},
+   {"text": "The Infirmarium. Sister Wenna eases stress, treats injuries, lifts Dread and mends the Shattered.", "target": "hub:infirmarium"},
+   {"text": "The Cellarium. Godric sells bread, candles, tinctures and tools for the next descent, on top of the order's issue.", "target": "hub:cellarium"},
+   {"text": "The Sacristy. Sister Ide names veiled relics and keeps the rulers' Teeth.", "target": "hub:sacristy"},
+   {"text": "The Scriptorium. Brother Lucan's Codex: the Bestiary, the Ledger of locked cards and how to earn them, and every lesson to read again.", "target": "hub:scriptorium"},
+   {"text": "The Chapter House. Prior Aldric sanctions new callings and works, and keeps the vows that make descents harder and pay better.", "target": "hub:chapter"},
+   {"text": "The cross, where you choose who descends and in what order. Then the church, and its doors.", "target": "hub:company_cross"},
+   {"text": "Every door wears its name on a board. Hover anything to see what it is, and click to go in.", "target": "hub:church"}
   ]},
   "room_guesthouse": {"title": "The Guesthouse", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Heroes who are not in the company rest here. Click one to look them over, or open the guest book. Open it now.", "target": "hub:panel", "wait": "panel:guesthouse"},

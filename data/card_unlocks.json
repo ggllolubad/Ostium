@@ -8,12 +8,10 @@
  },
  "al_athanor": {
   "cls": "alchemist",
-  "hint": "Bring every one of them home.",
-  "key": "full_company",
-  "kind": "feat",
-  "mystery": true,
+  "key": "vows:3",
+  "kind": "progress",
   "need": 1,
-  "text": "Win a descent without losing a hero"
+  "text": "Clear a world with 3 or more vows sworn"
  },
  "al_black_death": {
   "cls": "alchemist",
@@ -270,10 +268,10 @@
  },
  "bw_shatterguard": {
   "cls": "bulwark",
-  "key": "dmg_bulwark",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Bulwark"
+  "key": "vows:2",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 2 or more vows sworn"
  },
  "bw_still_here": {
   "cls": "bulwark",
@@ -342,10 +340,10 @@
  },
  "drink_deep": {
   "cls": "hexweaver",
-  "key": "dmg_hexweaver",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Hexweaver"
+  "key": "vows:4",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 4 or more vows sworn"
  },
  "du_barbers_trade": {
   "cls": "duelist",
@@ -422,10 +420,10 @@
  },
  "du_hundred_touches": {
   "cls": "duelist",
-  "key": "dmg_duelist",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Duelist"
+  "key": "vows:2",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 2 or more vows sworn"
  },
  "du_in_the_wake": {
   "cls": "duelist",
@@ -520,10 +518,10 @@
  },
  "el_conflux": {
   "cls": "elementalist",
-  "key": "dmg_elementalist",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Elementalist"
+  "key": "vows:3",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 3 or more vows sworn"
  },
  "el_cross_stroke": {
   "cls": "elementalist",
@@ -704,10 +702,10 @@
  },
  "or_red_harvest": {
   "cls": "oracle",
-  "key": "dmg_oracle",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Oracle"
+  "key": "vows:4",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 4 or more vows sworn"
  },
  "or_repetition": {
   "cls": "oracle",
@@ -900,10 +898,10 @@
  },
  "ve_illuminated_initial": {
   "cls": "vessel",
-  "key": "dmg_vessel",
-  "kind": "tally",
-  "need": 3000,
-  "text": "Deal 3000 damage with the Vessel"
+  "key": "vows:5",
+  "kind": "progress",
+  "need": 1,
+  "text": "Clear a world with 5 or more vows sworn"
  },
  "ve_keep_the_hours": {
   "cls": "vessel",

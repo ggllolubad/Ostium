@@ -376,6 +376,9 @@ func show_prepare() -> void:
 	if not any:
 		_lbl("No vows sworn. The descent is taken at its plainest.", Vector2(1094, vy), Vector2(400, 50), 16, UiStyle.font_it, UiStyle.BROWN)
 		vy += 56
+	else:
+		_lbl("Vows pay: +%d%% Ostia, +%d%% experience." % [int(round((Run.vow_mult("ostia", vows.size()) - 1.0) * 100)), int(round((Run.vow_mult("xp", vows.size()) - 1.0) * 100))], Vector2(1094, vy), Vector2(400, 24), 15, UiStyle.font_sc, UiStyle.RED_D)
+		vy += 30
 	var p: Dictionary = Run.meta.provisions
 	var py: int = max(vy + 14, 400)
 	_lbl("Carried down", Vector2(1094, py), Vector2(400, 26), 17, UiStyle.font_sc, UiStyle.BROWN)
@@ -1161,32 +1164,117 @@ func _upgrade_each(hs: Array, done: Callable) -> void:
 	var h: Dictionary = hs.pop_front()
 	_pick_upgrade(h, func(): _upgrade_each(hs, done))
 
-## A picker of the hero's cards that can be upgraded; the chosen card becomes its upgraded version.
+## Upgrading (playtest 2026-12-01): every card in the deck is shown, duplicates included, and an upgrade changes only
+## the one copy picked. Hovering a card shows its upgraded face beside it; picking one asks for confirmation with the
+## card as it is and as it will be, side by side.
 func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
-	var seen := {}
-	var ids := []
+	var can := 0
 	for cid in h.deck:
-		if not seen.has(cid) and not String(cid).ends_with("+") and Data.CARDS.has(String(cid) + "+"):
-			seen[cid] = true
-			ids.append(cid)
-	_writ("Upgrade a Card", "%s: choose one card to upgrade, or pass. %d can be upgraded." % [h.name, ids.size()])
+		if _upgradable(String(cid)):
+			can += 1
+	_writ("Upgrade a Card", "%s: choose one copy to upgrade, or pass. %d of %d can be upgraded." % [h.name, can, h.deck.size()])
 	_oval(h, Vector2(84, 196), 90)
-	for i in ids.size():
-		var cid: String = ids[i]
-		var x := 230 + (i % 7) * 182
-		var y := 196 + int(i / 7) * 232
-		_card(cid, Vector2(x, y), 0.88, func():
-			if cost > 0:
-				if Run.r.gold < cost:
-					_toast("Not enough gold.")
-					return
-				Run.r.gold -= cost   # paid only when a card is chosen
-			var k: int = h.deck.find(cid)
-			if k >= 0:
-				h.deck[k] = cid + "+"
-			Run.save()
-			after.call())
+	if cost > 0:
+		_counter("gold", "%d · costs %d" % [Run.r.gold, cost], Vector2(70, 330), 18)
+	# the preview: the hovered copy's upgraded face, large, on the left under the hero
+	var pv := Control.new()
+	pv.position = Vector2(60, 400)
+	pv.size = Vector2(250, 420)
+	pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(pv)
+	var pv_l := _lbl("Hover a card to see it upgraded.", Vector2(60, 400), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.BROWN)
+	pv_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var n: int = h.deck.size()
+	var per_row := 10 if n > 20 else 8
+	var sc: float = 0.62 if n > 20 else 0.72
+	var cw: float = UiCard.W * sc + 10.0
+	var ch: float = UiCard.H * sc + 14.0
+	var order := []
+	for i in n:
+		order.append(i)
+	# upgradable copies first, then the rest, each group by name so duplicates sit together
+	order.sort_custom(func(a, b):
+		var ua := _upgradable(String(h.deck[a]))
+		var ub := _upgradable(String(h.deck[b]))
+		if ua != ub:
+			return ua
+		return String(Data.CARDS[h.deck[a]].name) < String(Data.CARDS[h.deck[b]].name))
+	for k in order.size():
+		var i: int = order[k]
+		var cid: String = h.deck[i]
+		var x := 340 + (k % per_row) * cw
+		var y := 196 + int(k / per_row) * ch
+		var up := _upgradable(cid)
+		var idx := i
+		var cv := _card(cid, Vector2(x, y), sc, (func(): _confirm_upgrade(h, idx, after, cost)) if up else Callable())
+		if not up:
+			cv.modulate = Color(0.7, 0.66, 0.6, 0.75)
+			cv.tooltip_text = "Already upgraded." if cid.ends_with("+") else "This card has no upgrade."
+		else:
+			cv.mouse_entered.connect(func(): _upgrade_preview(pv, pv_l, cid))
 	_btn("Pass", Vector2(1290, 870), Vector2(220, 52), after)
+
+func _upgradable(cid: String) -> bool:
+	return not cid.ends_with("+") and Data.CARDS.has(cid + "+")
+
+func _upgrade_preview(pv: Control, pv_l: Label, cid: String) -> void:
+	for c in pv.get_children():
+		c.queue_free()
+	pv_l.text = "%s, upgraded:" % Data.CARDS[cid].name
+	var cv := UiCard.new()
+	cv.setup(main, -1, -1, cid + "+")
+	cv.scale = Vector2(1.25, 1.25)
+	cv.position = Vector2(8, 52)
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pv.add_child(cv)
+	var diff := _upgrade_diff(cid)
+	if diff != "":
+		var dl := _lbl(diff, Vector2(0, 52 + UiCard.H * 1.25 + 6), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.RED_D, pv)
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+## What the upgrade changes, in a line, for upgrades whose text reads the same (a cost cut, say).
+func _upgrade_diff(cid: String) -> String:
+	var a: Dictionary = Data.CARDS[cid]
+	var b: Dictionary = Data.CARDS[cid + "+"]
+	var parts := []
+	if int(a.cost) != int(b.cost):
+		parts.append("costs %s instead of %s" % ["X" if int(b.cost) < 0 else str(b.cost), "X" if int(a.cost) < 0 else str(a.cost)])
+	var ka: Array = a.get("kw", [])
+	var kb: Array = b.get("kw", [])
+	for k in kb:
+		if not ka.has(k):
+			parts.append("gains " + String(k))
+	for k in ka:
+		if not kb.has(k):
+			parts.append("loses " + String(k))
+	if String(a.text) != String(b.text) and parts.is_empty():
+		return ""
+	return ("Upgrade: " + ", ".join(parts) + ".") if not parts.is_empty() else ""
+
+func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> void:
+	var cid: String = h.deck[idx]
+	_writ("Upgrade %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name)
+	var sc := 1.6
+	var cw: float = UiCard.W * sc
+	_card(cid, Vector2(800 - cw - 90, 230), sc)
+	_card(cid + "+", Vector2(800 + 90, 230), sc)
+	var ar := _lbl("→", Vector2(770, 230 + UiCard.H * sc / 2 - 30), Vector2(60, 60), 48, UiStyle.font_bl, UiStyle.RED_D)
+	ar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var diff := _upgrade_diff(cid)
+	if diff != "":
+		var dl := _lbl(diff, Vector2(400, 230 + UiCard.H * sc + 16), Vector2(800, 28), 18, UiStyle.font_it, UiStyle.RED_D)
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_go("Upgrade" + (" · %d gold" % cost if cost > 0 else ""), Vector2(620, 860), Vector2(360, 62), func():
+		if cost > 0:
+			if Run.r.gold < cost:
+				_toast("Not enough gold.")
+				return
+			Run.r.gold -= cost   # paid only when the upgrade is confirmed
+		if idx < h.deck.size() and String(h.deck[idx]) == cid:
+			h.deck[idx] = cid + "+"
+		Run.save()
+		after.call())
+	_btn("Back", Vector2(1010, 866), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
 
 func show_waypoint() -> void:
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")

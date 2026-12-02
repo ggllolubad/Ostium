@@ -106,10 +106,13 @@ func show_garth() -> void:
 		if Lighting.tex_at(op) != null:
 			ol = _outline(op)
 		spots.append({"id": k, "poly": _poly(h.poly), "label": h.label if not str(k).begins_with("company") else "The company", "outline": ol})
+	_signs(true)
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
 	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
+		if int(Run.meta.get("runs", 0)) >= 1:
+			Tutor.offer("abbey_tour")   # home from the first descent: every door of the garth, one by one
 
 func _garth_hero(p: Dictionary, company: Array) -> void:
 	# the company as they look in a fight: each slot draws its hero's own figure, standing where the old painting stood
@@ -175,6 +178,7 @@ func show_room(room: String) -> void:
 			var g: Dictionary = guests[int(str(k).trim_prefix("hero_"))]
 			lab = "%s, %s" % [g.name, Data.HEROES[g.key].name]
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": lab, "outline": _outline(dir + "hover/%s_outline.png" % k)})
+	_signs(false)
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
 	Tutor.event("room:" + room)
@@ -250,6 +254,48 @@ func _layer(dir: String, name: String) -> void:
 	s.texture = Lighting.tex_at(dir + name + ".png")
 	Lighting.light_layer(s, dir + name)
 	world.add_child(s)
+
+## Signs (playtest 2026-12-01: new players missed doors and did not know what to click). In the garth every door
+## carries a small painted board with its name; in a room the keeper's object carries one that says what it opens,
+## breathing gently until it has been opened once.
+func _signs(garth: bool) -> void:
+	for sp in spots:
+		var id := String(sp.id)
+		if id == "exit" or id.begins_with("hero_") or id == "keeper":
+			continue
+		if id.begins_with("company") and id != "company_cross":
+			continue
+		var r := Rect2(sp.poly[0], Vector2.ZERO)
+		for p in sp.poly:
+			r = r.expand(p)
+		var text: String = String(sp.label)
+		if not garth:
+			if id != panel_spot:
+				continue
+			text = "Open: " + text
+		var plate := PanelContainer.new()
+		plate.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(10, 3)))
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plate.set_meta("no_flair", true)
+		var l := Label.new()
+		l.text = text
+		l.add_theme_font_override("font", UiStyle.font_sc)
+		l.add_theme_font_size_override("font_size", 17)
+		l.add_theme_color_override("font_color", UiStyle.INK)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plate.add_child(l)
+		world.add_child(plate)
+		plate.reset_size()
+		var sz: Vector2 = plate.get_combined_minimum_size()
+		# hung from the top of the doorway's outline, kept inside the picture
+		var y: float = r.position.y + 10.0 if garth else r.position.y - sz.y - 6.0
+		plate.position = Vector2(clamp(r.get_center().x - sz.x / 2.0, 8.0, 1592.0 - sz.x), clamp(y, 8.0, 960.0))
+		plate.rotation = deg_to_rad(randf_range(-1.6, 1.6))
+		plate.pivot_offset = sz / 2.0
+		if not garth and not Run.meta.get("panels_seen", []).has(place):
+			var tw := plate.create_tween().set_loops()
+			tw.tween_property(plate, "scale", Vector2(1.07, 1.07), 0.7).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(plate, "scale", Vector2.ONE, 0.7).set_trans(Tween.TRANS_SINE)
 
 func _outline(path: String) -> Node:
 	var t := Lighting.tex_at(path)
@@ -403,6 +449,11 @@ func open_panel(shop: String, focus := -1) -> void:
 	panel.modulate.a = 0.0
 	panel.create_tween().tween_property(panel, "modulate:a", 1.0, 0.22)
 	Tutor.event("panel:" + shop)
+	if not Run.meta.has("panels_seen"):
+		Run.meta.panels_seen = []
+	if not Run.meta.panels_seen.has(place):
+		Run.meta.panels_seen.append(place)
+		Run.meta_save()
 	if shop == "company":
 		Tutor.offer("company")
 

@@ -33,6 +33,15 @@ static func pick(arr: Array):
 static func has_asc(id: String) -> bool:
 	return r.get("asc", []).has(id)
 
+## What sworn vows pay (playtest 2026-12-01): each vow adds VOW_OSTIA to the Ostia a descent earns and VOW_XP to the
+## experience its fights give. `n` defaults to the current descent's vows.
+const VOW_OSTIA := 0.10
+const VOW_XP := 0.06
+static func vow_mult(kind: String, n := -1) -> float:
+	if n < 0:
+		n = r.get("asc", []).size()
+	return 1.0 + n * (VOW_OSTIA if kind == "ostia" else VOW_XP)
+
 # ------------------------------------------------------------------ meta
 static func meta_path() -> String:
 	return SaveIO.path("meta.json")
@@ -406,6 +415,7 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	r.gold += gold
 	sum.gold = gold
 	var xp: int = {"foe": 4, "elite": 10, "guardian": 16, "boss": 24}.get(tier, 4)   # Rules v2, rule 21
+	xp = int(round(xp * vow_mult("xp")))   # vows sworn add experience
 	sum.xp = xp
 	for h in living():
 		var before: int = h.level
@@ -1127,6 +1137,12 @@ static func end_run() -> int:
 					break
 		if r.road_done:
 			meta.road_announced = true
+		# vows: the most sworn on a cleared world opens the vow cards in the Ledger
+		var st: Dictionary = meta.get("stats", {})
+		st["best_vows_clear"] = max(int(st.get("best_vows_clear", 0)), r.get("asc", []).size())
+		meta.stats = st
+	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
+	o = int(round(o * vow_mult("ostia")))
 	if not r.heroes.is_empty() and r.heroes[0].has("id"):
 		var home := Abbey.return_home()
 		o += int(home.ostia)

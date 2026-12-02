@@ -150,6 +150,16 @@ def main():
     tallies = sorted(k for k, v in out.items() if v["kind"] == "tally" and v["key"].startswith(("cards_", "apply_any")))
     for (key, need, txt), k in zip(extra, tallies):
         out[k] = {"kind": "progress", "key": key, "need": need, "text": txt}
+    # vows (playtest 2026-12-01): one rare per calling is earned only by clearing a world with enough vows sworn,
+    # taking the place of a plain damage tally where the calling has one
+    VOW_TIER = {"bulwark": 2, "duelist": 2, "elementalist": 3, "alchemist": 3, "oracle": 4, "hexweaver": 4, "vessel": 5}
+    for cls, n in VOW_TIER.items():
+        rares = sorted(k for k, v in out.items() if C[k]["cls"] == cls and C[k]["rarity"] == "R")
+        plain = [k for k in rares if out[k]["kind"] == "tally" and out[k]["key"].startswith("dmg_")]
+        pick = (plain or rares)[0] if rares else None
+        if pick:
+            out[pick] = {"kind": "progress", "key": "vows:%d" % n, "need": 1,
+                         "text": "Clear a world with %d or more vows sworn" % n}
     # mysteries: the Ledger shows only a hint until the card is earned
     # just a handful: the first card for each of six feats
     mysteries = ["one_round", "flawless", "deaths_door", "last_stand", "no_camp", "full_company"]

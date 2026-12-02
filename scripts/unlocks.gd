@@ -46,6 +46,8 @@ static func progress(t: Dictionary) -> int:
 			var m := _meta()
 			if key.begins_with("cleared:"):
 				return 1 if m.get("cleared", []).has(key.substr(8)) else 0
+			if key.begins_with("vows:"):
+				return 1 if stat("best_vows_clear") >= int(key.substr(5)) else 0
 			if key == "cleared_n":
 				return m.get("cleared", []).size()
 			if key == "ostia_peak":
@@ -96,7 +98,7 @@ static func check() -> Array:
 			fresh.append(id)
 	return fresh
 
-## Locked cards first, by calling then name; the Ledger's list.
+## Earned cards first, then locked, by calling then name; the Ledger's list.
 static func ledger(cls := "") -> Array:
 	var ids := []
 	for id in tasks():
@@ -106,7 +108,7 @@ static func ledger(cls := "") -> Array:
 		var la := is_locked(a)
 		var lb := is_locked(b)
 		if la != lb:
-			return la
+			return lb   # earned cards first, so what the order has found is up front (playtest 2026-12-01)
 		if String(tasks()[a].cls) != String(tasks()[b].cls):
 			return Data.CLASS_ORDER.find(tasks()[a].cls) < Data.CLASS_ORDER.find(tasks()[b].cls)
 		return String(Data.CARDS[a].name) < String(Data.CARDS[b].name))

@@ -198,6 +198,10 @@ func _build_static() -> void:
 	round_l = UiStyle.label("", 15, UiStyle.font_it, UiStyle.BROWN)
 	round_l.position = Vector2(620, 8)
 	add_child(round_l)
+	var conj_btn := _button("Conjunctions (G)", Vector2(1166, 4), Vector2(154, 28))
+	conj_btn.add_theme_font_size_override("font_size", 15)
+	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
+	conj_btn.pressed.connect(_toggle_glossary)
 	var log_btn := _button("Chronicle (L)", Vector2(1330, 4), Vector2(130, 28))
 	log_btn.add_theme_font_size_override("font_size", 15)
 	log_btn.pressed.connect(_toggle_log)
@@ -1615,6 +1619,48 @@ func _hint(t: String) -> void:
 func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
 
+## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
+var glossary: Control = null
+func _toggle_glossary() -> void:
+	if glossary != null and is_instance_valid(glossary):
+		glossary.queue_free()
+		glossary = null
+		return
+	glossary = PanelContainer.new()
+	glossary.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(22, 16)))
+	glossary.z_index = 60
+	glossary.mouse_filter = Control.MOUSE_FILTER_STOP
+	glossary.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_glossary())
+	add_child(glossary)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	glossary.add_child(col)
+	var head := UiStyle.label("Conjunctions", 30, UiStyle.font_bl, UiStyle.RED_D)
+	col.add_child(head)
+	var how := UiStyle.rich(16)
+	how.fit_content = true
+	how.custom_minimum_size = Vector2(1180, 0)
+	how.text = "[i]A [color=#a3261b]Volatile[/color] course landing on a unit that already carries a different course sets off their Conjunction at once and spends the stacks. [color=#4d5a66]Stable[/color] courses wait. Power grows with the stacks spent. Click anywhere or press G to close.[/i]"
+	col.add_child(how)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 8)
+	col.add_child(grid)
+	var keys: Array = Data.REACTIONS.keys()
+	keys.sort_custom(func(a, b): return String(Data.REACTIONS[a].name) < String(Data.REACTIONS[b].name))
+	for k in keys:
+		var r: Dictionary = Data.REACTIONS[k]
+		var pair: Array = String(k).split("+")
+		var t := UiStyle.rich(15)
+		t.fit_content = true
+		t.custom_minimum_size = Vector2(380, 0)
+		t.text = "[b]%s[/b]  [color=#%s]%s[/color] + [color=#%s]%s[/color]\n%s" % [r.name,
+			Data.ELEMENT_COLOR[pair[0]].to_html(false), String(pair[0]).capitalize(), Data.ELEMENT_COLOR[pair[1]].to_html(false), String(pair[1]).capitalize(), r.desc]
+		grid.add_child(t)
+	glossary.reset_size()
+	glossary.position = ((Vector2(1600, 1000) - glossary.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
+
 func _input(ev: InputEvent) -> void:
 	# F11 or Alt+Enter: windowed / borderless fullscreen, anywhere in the game
 	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed)):
@@ -1634,9 +1680,13 @@ func _unhandled_input(ev: InputEvent) -> void:
 				if plan.size() > 0:
 					remove_slot(plan.size() - 1)
 			KEY_ESCAPE:
+				if glossary != null and is_instance_valid(glossary):
+					_toggle_glossary()
 				cancel_targeting()
 			KEY_L:
 				_toggle_log()
+			KEY_G:
+				_toggle_glossary()
 
 # ================================================================== resolution
 func _commit() -> void:
