@@ -1,4 +1,4 @@
-// The main action buttons (2026-11-28): a slab of red sealing wax with soft relief, drips along its foot and a glossy
+// The main action buttons (2026-11-28): a slab of red sealing wax with soft relief and a glossy
 // highlight from the key light. Pressing cracks it; hovering warms it; disabled it goes dull.
 shader_type canvas_item;
 
@@ -17,18 +17,9 @@ float sd_box(vec2 p, vec2 b, float r) {
 float shape(vec2 p) {
 	vec2 c = box * 0.5;
 	float d = sd_box(p - c, c - vec2(3.0, 5.0), 9.0);
-	// wobbly outline and drips hanging off the bottom edge
+	// a wobbly, hand-poured outline; no drips (playtest 2026-12-01: hanging red drips read as blood, not wax)
 	d += (texture(noise, p / 70.0).g - 0.5) * 4.0;
-	float drip = 1e3;
-	for (int i = 0; i < 4; i++) {
-		float x = box.x * (0.18 + 0.22 * float(i)) + (texture(noise, vec2(float(i) * 0.31, 0.5)).g - 0.5) * 30.0;
-		float len = 4.0 + 6.0 * texture(noise, vec2(float(i) * 0.17, 0.2)).g;
-		vec2 q = p - vec2(x, box.y - 5.0);
-		float cap = length(q - vec2(0.0, len)) - 3.2;
-		float stem = max(abs(q.x) - 2.2, abs(q.y - len * 0.5) - len * 0.5);
-		drip = min(drip, min(cap, stem));
-	}
-	return min(d, drip);
+	return d;
 }
 
 float height(vec2 p) {

@@ -341,7 +341,7 @@ void fragment() {
 	tw.tween_callback(func(): if is_instance_valid(flame): flame.emitting = false)
 
 # ------------------------------------------------------------------ the main action buttons
-## Turns a button into a slab of sealing wax: lit relief, drips, warms on hover, cracks when pressed, dull when disabled.
+## Turns a button into a slab of sealing wax: lit relief, warms on hover, cracks when pressed, dull when disabled.
 static func wax(b: Button) -> void:
 	var plate := ColorRect.new()
 	plate.set_meta("no_flair", true)

@@ -248,8 +248,9 @@ func _status_text(u: Dictionary) -> String:
 		var bits := []
 		for g in ["immune", "resist", "weak"]:
 			if not groups[g].is_empty():
-				bits.append("[color=%s]%s %s[/color]" % ["#62804f" if g == "weak" else "#9c3d2b", {"immune": "imm", "resist": "res", "weak": "weak"}[g], "".join(groups[g])])
-		parts.append(" ".join(bits))
+				# commas between kinds, so "res phys, water" never reads as "res phys(water)" (playtest 2026-12-01)
+				bits.append("[color=%s]%s %s[/color]" % ["#62804f" if g == "weak" else "#9c3d2b", {"immune": "imm", "resist": "res", "weak": "weak"}[g], ", ".join(groups[g])])
+		parts.append(" · ".join(bits))
 	if u.side == "hero" and u.key in ["elementalist"]:
 		var e: String = Data.ELEMENTS[u.attuned]
 		parts.append("[color=#%s]attuned: %s[/color]" % [Data.ELEMENT_COLOR[e].to_html(false), e])

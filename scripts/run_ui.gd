@@ -971,67 +971,159 @@ func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 		_go("Onward", Vector2(600, 660), Vector2(400, 70), func(): _done_node(""))
 
 # ================================================================== merchant
+## The merchant's stall (playtest 2026-12-01: everything, the cards above all, was small and plain). Cards for sale
+## stand large across the top, grouped under the hero they are for, each with a price slip; below, three ledgers of
+## wares, belt flasks and services, every line with its icon, what it does and its price. Gold you cannot cover reads
+## in red.
 func show_merchant() -> void:
 	var st := Run.merchant_stock()
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
 	_counter("gold", str(Run.r.gold), Vector2(1260, 150))
-	_section("Cards", Vector2(90, 178), 1420)
-	var x := 90
+	# --- the cards, by hero
+	var by_hero := {}
 	for c in st.cards:
-		if c.get("sold", false):
+		var hk: int = int(c.hero)
+		if Run.r.heroes[hk].dead:
 			continue
-		var h: Dictionary = Run.r.heroes[c.hero]
-		if h.dead:
-			continue
-		var cc: Dictionary = c
-		_card(c.card, Vector2(x, 218), 0.62, func(): _buy_card(cc))
-		var pl := _lbl(h.name.split(" ")[0], Vector2(x - 4, 378), Vector2(124, 22), 15, UiStyle.font_it, UiStyle.BROWN)
-		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		screen.add_child(UiStyle.icon_rect("gold", Vector2(x + 28, 400), 26))
-		_lbl(str(c.price), Vector2(x + 58, 400), Vector2(60, 26), 18, UiStyle.font_sc, UiStyle.INK)
-		x += 128
-	_section("Wares", Vector2(90, 448), 700)
-	var y := 490
+		if not by_hero.has(hk):
+			by_hero[hk] = []
+		by_hero[hk].append(c)
+	var n := 0
+	for hk in by_hero:
+		n += by_hero[hk].size()
+	var sc: float = 0.98 if n <= 6 else 0.8
+	var cw: float = UiCard.W * sc
+	var gap := 18.0
+	var group_gap := 46.0
+	var total: float = n * cw + (n - by_hero.size()) * gap + max(0, by_hero.size() - 1) * group_gap
+	var x: float = 800.0 - total / 2.0
+	var top := 214.0
+	for hk in by_hero:
+		var h: Dictionary = Run.r.heroes[hk]
+		var gw: float = by_hero[hk].size() * cw + (by_hero[hk].size() - 1) * gap
+		# the hero's name over their pair, on a short inked rule in their colour
+		var hn := _lbl("For %s" % String(h.name).split(" ")[0], Vector2(x, top - 34), Vector2(gw, 26), 18, UiStyle.font_sc, UiStyle.INK)
+		hn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var rule := ColorRect.new()
+		rule.color = Color(Data.HEROES[h.key].get("color", "6f5036"))
+		rule.position = Vector2(x + gw * 0.2, top - 8)
+		rule.size = Vector2(gw * 0.6, 2)
+		rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		screen.add_child(rule)
+		for c in by_hero[hk]:
+			var cc: Dictionary = c
+			if c.get("sold", false):
+				var gh := _panel(Vector2(x, top), Vector2(cw, UiCard.H * sc))
+				gh.modulate = Color(1, 1, 1, 0.45)
+				var sl := _lbl("Sold", Vector2(x, top + UiCard.H * sc / 2 - 24), Vector2(cw, 48), 34, UiStyle.font_bl, UiStyle.RED_D)
+				sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				sl.rotation = deg_to_rad(-8)
+			else:
+				var cv := _card(c.card, Vector2(x, top), sc, func(): _buy_card(cc))
+				cv.tooltip_text = "Buy for %d gold. It joins %s's deck." % [c.price, h.name]
+				_price_tag(int(c.price), Vector2(x + cw / 2 - 58, top + UiCard.H * sc + 8))
+			x += cw + gap
+		x += group_gap - gap
+	# --- three ledgers
+	var ly := top + UiCard.H * sc + 64
+	var lh: float = 860.0 - ly
+	var cols := [[90.0, 470.0, "Wares"], [580.0, 420.0, "The Belt and Supplies"], [1020.0, 490.0, "Services"]]
+	for c in cols:
+		_panel(Vector2(c[0] - 12, ly - 8), Vector2(c[1] + 24, lh + 16)).modulate = Color(1, 1, 1, 0.92)
+		_section(c[2], Vector2(c[0], ly), c[1])
+	var rh := 48.0
+	var y: float = ly + 38
 	for g in st.gear:
 		if g.get("sold", false):
 			continue
 		var gd: Dictionary = Run.C.gear[g.item.id]
 		var gg: Dictionary = g
-		_ibtn(g.item.id, "%s (%s, %s) \u00b7 %d gold" % [gd.name, gd.slot, gd.rarity, g.price], Vector2(90, y), Vector2(700, 46), func(): _buy_gear(gg), null, gd.text + ("\nClass: " + Data.HEROES[gd.cls].name if gd.cls != null else ""))
-		y += 54
+		_ware(g.item.id, gd.name, "%s · %s%s" % [SLOT_WORD.get(String(gd.slot), String(gd.slot)), {"C": "common", "U": "uncommon", "R": "rare"}.get(String(gd.rarity), String(gd.rarity)), (" · " + Data.HEROES[gd.cls].name) if gd.cls != null else ""],
+			int(g.price), Vector2(cols[0][0], y), cols[0][1], func(): _buy_gear(gg), gd.text)
+		y += rh
 	if not st.relic.is_empty() and not st.relic.get("sold", false):
 		var rl: Dictionary = Run.C.relics[st.relic.id]
-		_ibtn(st.relic.id, "Relic: %s \u00b7 %d gold" % [rl.name, st.relic.price], Vector2(90, y), Vector2(700, 46), func(): _buy_relic(st.relic), null, rl.text)
-		y += 54
+		_ware(st.relic.id, rl.name, "relic", int(st.relic.price), Vector2(cols[0][0], y), cols[0][1], func(): _buy_relic(st.relic), rl.text)
+		y += rh
 	if not st.rune.get("sold", false):
-		_ibtn(st.rune.id, "%s \u00b7 %d gold" % [Run.C.runes[st.rune.id].name, st.rune.price], Vector2(90, y), Vector2(700, 46), func(): _buy_rune(st.rune), null, Run.C.runes[st.rune.id].text)
-		y += 54
+		var ru: Dictionary = Run.C.runes[st.rune.id]
+		_ware(st.rune.id, ru.name, "rune for a gear socket", int(st.rune.price), Vector2(cols[0][0], y), cols[0][1], func(): _buy_rune(st.rune), ru.text)
+		y += rh
+	y = ly + 38
 	for f in st.flasks:
 		if f.get("sold", false):
 			continue
 		var ff: Dictionary = f
-		_ibtn(f.card, "Belt: %s \u00b7 %d gold" % [Data.CARDS[f.card].name, f.price], Vector2(90, y), Vector2(700, 46), func(): _buy_flask(ff), null, Data.CARDS[f.card].text)
-		y += 54
-	_section("Services", Vector2(850, 448), 660)
-	var sy := 490
+		_ware(f.card, Data.CARDS[f.card].name, "belt flask · %d of %d loops filled" % [Run.r.belt.size(), int(Run.r.belt_max)], int(f.price), Vector2(cols[1][0], y), cols[1][1], func(): _buy_flask(ff), Data.CARDS[f.card].text)
+		y += rh
+	var words := {"food": ["Bread", "one camp's food"], "light": ["Candles", "light for scouting and the dark"], "medicine": ["Tinctures", "treat an injury"], "tools": ["Tools", "open a hidden cache"]}
 	for k in st.supplies:
 		var kk: String = k
-		_ibtn(k, "+1 %s \u00b7 %d gold" % [k, st.supplies[k]], Vector2(850, sy), Vector2(300, 46), func(): _buy_supply(kk, st.supplies[kk]))
-		sy += 54
-	# the right half of Services: deck work (strike, then one upgrade per hero)
-	_btn("Strike a card \u00b7 %d gold" % Run.price(50), Vector2(1170, 490), Vector2(340, 46), func(): _pick_removal(Run.price(50), show_merchant))
+		_ware(k, words[k][0], "%s · you carry %d" % [words[k][1], int(Run.r.supplies[k])], int(st.supplies[k]), Vector2(cols[1][0], y), cols[1][1], func(): _buy_supply(kk, st.supplies[kk]), "")
+		y += rh
+	y = ly + 38
+	_ware("strike", "Strike a card", "remove one card from a deck", Run.price(50), Vector2(cols[2][0], y), cols[2][1], func(): _pick_removal(Run.price(50), show_merchant), "Choose any hero's card to remove for good.")
+	y += rh
 	# Rules v2, rule 19: the merchant also upgrades a card for 60 gold
-	var uy := 544
 	for h in Run.living():
 		var hh: Dictionary = h
-		_btn("Upgrade: %s \u00b7 %d gold" % [h.name.split(" ")[0], Run.price(60)], Vector2(1170, uy), Vector2(340, 46), func():
+		_ware("upgrade", "Upgrade: %s" % String(h.name).split(" ")[0], "one copy of one card", Run.price(60), Vector2(cols[2][0], y), cols[2][1], func():
 			if Run.r.gold < Run.price(60):
 				_toast("Not enough gold.")
 				return
-			_pick_upgrade(hh, show_merchant, Run.price(60)))
-		uy += 54
-	_go("Leave", Vector2(1290, 862), Vector2(220, 60), func(): _done_node(""))
+			_pick_upgrade(hh, show_merchant, Run.price(60)), "See every copy in the deck, hover to preview, confirm before paying.")
+		y += rh
+	_go("Leave", Vector2(1290, 878), Vector2(220, 60), func(): _done_node(""))
 	Run.save()
+
+const SLOT_WORD := {"weapon": "weapon", "armor": "armour", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
+
+## A price on a small parchment slip: the gold coin and the sum, red when the purse cannot cover it.
+func _price_tag(price: int, pos: Vector2) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(10, 2)))
+	p.position = pos
+	p.custom_minimum_size = Vector2(116, 36)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(row)
+	var ic := UiStyle.icon_rect("gold", Vector2.ZERO, 26)
+	ic.custom_minimum_size = Vector2(26, 26)
+	row.add_child(ic)
+	var l := UiStyle.label(str(price), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D)
+	row.add_child(l)
+	screen.add_child(p)
+
+## One line of a ledger: the thing's icon large, its name, a line on what it is, and its price at the right.
+## The whole line is the button; the tooltip says what it does.
+func _ware(icon_id: String, name: String, line: String, price: int, pos: Vector2, w: float, cb: Callable, tip: String) -> void:
+	var b := _btn("", pos, Vector2(w, 46), cb, null, tip)
+	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("hover", UiStyle.tex_box("btn_parch_hover", 10, Vector2(4, 4)))
+	b.add_theme_stylebox_override("pressed", UiStyle.tex_box("btn_parch_down", 10, Vector2(4, 4)))
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if UiStyle.icon(icon_id) != null:
+		var ic := UiStyle.icon_rect(icon_id, pos + Vector2(4, 3), 40)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		screen.add_child(ic)
+	_lbl(name, pos + Vector2(52, 1), Vector2(w - 52 - 96, 24), 18, UiStyle.font_sc, UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sub := _lbl(line, pos + Vector2(52, 23), Vector2(w - 52 - 96, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sub.clip_text = true
+	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var ic2 := UiStyle.icon_rect("gold", pos + Vector2(w - 92, 10), 26)
+	ic2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(ic2)
+	_lbl(str(price), pos + Vector2(w - 62, 9), Vector2(60, 28), 20, UiStyle.font_sc, UiStyle.INK if Run.r.gold >= price else UiStyle.RED_D).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rule := ColorRect.new()
+	rule.color = Color(0.17, 0.11, 0.07, 0.25)
+	rule.position = pos + Vector2(4, 47)
+	rule.size = Vector2(w - 8, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(rule)
 
 func _buy_rune(rn: Dictionary) -> void:
 	if Run.spend(rn.price):

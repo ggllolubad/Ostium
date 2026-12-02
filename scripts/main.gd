@@ -364,7 +364,7 @@ func _layout_overlay(tl: Panel) -> void:
 	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)
 	deck_l.visible = false
-	energy_view.position = Vector2(1188, 900)
+	energy_view.position = Vector2(1188, 890)
 	energy_view.scale = Vector2(0.72, 0.72)
 	commit_btn.position = Vector2(1290, 930)
 	commit_btn.size = Vector2(294, 56)
@@ -1096,12 +1096,18 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	b.position = pos
 	b.size = Vector2(148, 60)
 	b.focus_mode = Control.FOCUS_NONE
-	var sb := UiStyle.box(UiStyle.PARCH_L, Color(h.get("color", "6f5036")), 3)
-	sb.shadow_color = UiStyle.INK
-	sb.shadow_offset = Vector2(3, 3)
-	sb.shadow_size = 1
-	b.add_theme_stylebox_override("normal", sb)
-	b.add_theme_stylebox_override("hover", sb)
+	# a parchment slip like the rest of the hand plates (playtest 2026-12-01: the plate was flat colour), with the hero's
+	# colour as an inked stripe down its edge and their HP and stress as small ink bars
+	var active: bool = h.id == active_hero
+	b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel" if active else "btn_parch", 10, Vector2(4, 4)))
+	b.add_theme_stylebox_override("hover", UiStyle.tex_box("btn_parch_hover", 10, Vector2(4, 4)))
+	b.add_theme_stylebox_override("pressed", UiStyle.tex_box("btn_parch_down", 10, Vector2(4, 4)))
+	var stripe := ColorRect.new()
+	stripe.color = Color(h.get("color", "6f5036")).darkened(0.1)
+	stripe.position = Vector2(3, 6)
+	stripe.size = Vector2(4, 48)
+	stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(stripe)
 	b.tooltip_text = "%s · %d/%d HP · %d stress%s" % [h.name, h.hp, h.max_hp, h.stress, "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
 	var tr := TextureRect.new()
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1117,13 +1123,18 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	nl.position = Vector2(56, 4)
 	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nl)
-	var line := "%d/%d · stress %d" % [h.hp, h.max_hp, h.stress]
 	if h.st.freeze > 0:
-		line = "frozen: kit only"
-	var sl := UiStyle.label(line, 13, UiStyle.font_it, UiStyle.RED_D if h.st.freeze > 0 or h.get("deaths_door", false) else UiStyle.BROWN)
-	sl.position = Vector2(56, 30)
-	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(sl)
+		var sl := UiStyle.label("frozen: kit only", 13, UiStyle.font_it, UiStyle.RED_D)
+		sl.position = Vector2(56, 30)
+		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(sl)
+	else:
+		var hb := InkBar.make("hp", Vector2(56, 28), Vector2(84, 12), float(h.hp) / max(1, h.max_hp), false, h.get("deaths_door", false))
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(hb)
+		var sb2 := InkBar.make("stress", Vector2(56, 43), Vector2(84, 8), clamp(float(h.stress) / 100.0, 0.0, 1.0), false)
+		sb2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(sb2)
 	var hid: int = h.id
 	b.pressed.connect(func(): set_active(hid))
 	hand_layer.add_child(b)
@@ -1358,22 +1369,38 @@ func _kit_queued(hid: int, kid: String) -> bool:
 			return true
 	return false
 
+## The vigour counter: a bronze boss round a glass well of blue ink (shaders/vigour_orb) that sinks as the Ordo
+## spends vigour; the figures are inked over it.
+var _orb: ColorRect = null
+var _orb_last := -1
 func _draw_energy() -> void:
 	if s.is_empty():
 		return
+	if _orb == null or not is_instance_valid(_orb):
+		_orb = ColorRect.new()
+		_orb.size = Vector2(130, 130)
+		_orb.show_behind_parent = true
+		_orb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/vigour_orb.gdshader")
+		m.set_shader_parameter("noise", load("res://assets/art/ui/card/noise.png"))
+		_orb.material = m
+		_orb.set_meta("no_flair", true)
+		energy_view.add_child(_orb)
+	var left := energy_left()
+	var om: ShaderMaterial = _orb.material
+	om.set_shader_parameter("fill", float(left) / max(1, int(s.energy)))
+	if _orb_last != -1 and _orb_last != left:
+		var tw := _orb.create_tween()
+		tw.tween_method(func(v): om.set_shader_parameter("pulse", v), 1.0, 0.0, 0.45)
+	_orb_last = left
 	var c := Vector2(65, 62)
-	var pts := PackedVector2Array()
-	for i in 17:
-		var a := TAU * i / 16.0
-		var r := 60.0 if i % 2 == 0 else 52.0
-		pts.append(c + Vector2(cos(a), sin(a)) * r)
-	energy_view.draw_colored_polygon(pts, UiStyle.GOLD)
-	energy_view.draw_polyline(pts, UiStyle.INK, 2.5)
-	energy_view.draw_circle(c, 44, Color("7f9cc6"))
-	energy_view.draw_arc(c, 44, 0, TAU, 48, UiStyle.INK, 2.5)
-	var txt := "%d/%d" % [energy_left(), s.energy]
+	var txt := "%d/%d" % [left, s.energy]
+	for o in [Vector2(2, 2), Vector2(-1, 1), Vector2(1, -1)]:
+		energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 12) + o, txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 32, UiStyle.INK)
 	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 12), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 32, UiStyle.CREAM)
-	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 80), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.BLUE)
+	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 76) + Vector2(1, 1), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.INK)
+	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 76), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.CREAM)
 
 # ================================================================== planning input
 func on_card_clicked(hid: int, idx: int) -> void:
@@ -1702,6 +1729,8 @@ func _commit() -> void:
 	leave_btn.disabled = true
 	hint_l.text = "The Ordo unfolds..."
 	Combat.commit_cards(s, plan)
+	var ts_before := Engine.time_scale
+	Engine.time_scale = ts_before * SettingsPanel.anim_speed()   # the attack-speed option plays the round faster
 	var ordered := Combat.order_plan(s, plan)
 	var slots := timeline_plan.get_children()
 	for i in ordered.size():
@@ -1734,6 +1763,7 @@ func _commit() -> void:
 		s.events = []
 		Combat.end_round(s)
 		await _play_events()
+	Engine.time_scale = ts_before
 	plan = []
 	if s.outcome != "":
 		_sync_views()
@@ -1781,14 +1811,16 @@ func _card_play_fx(a: Dictionary) -> void:
 	var kw: Array = Data.CARDS[a.card].get("kw", [])
 	var gone := kw.has("Exhaust") or kw.has("Rite") or kw.has("Temporary")
 	var out := cv.create_tween()
-	out.tween_interval(0.45)
+	# the card-speed option: how long the card stays up to be read (kept apart from the attack speed)
+	var hold := SettingsPanel.card_hold() * SettingsPanel.anim_speed()
+	out.tween_interval(0.45 * hold)
 	if gone:
 		out.tween_callback(func(): cv.burn_away(0.8))
 	else:
 		out.tween_property(cv, "position:y", cv.position.y - 70.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		out.parallel().tween_property(cv, "modulate:a", 0.0, 0.3)
 		out.tween_callback(cv.queue_free)
-	await get_tree().create_timer(0.14).timeout
+	await get_tree().create_timer(0.14 * hold).timeout
 
 func _mark_slot(n: Node) -> void:
 	if is_instance_valid(n) and n is Panel:
