@@ -482,6 +482,9 @@ func _show_menu() -> void:
 	run_mode = false
 	_ensure_run_ui()
 	run_ui.visible = false
+	run_ui.watching = false
+	if coop != null and coop.is_host and coop.session():
+		coop.church_state({"page": "away"})
 	hub.enter()
 
 ## The church: the fifteen doors, then the purpose and the descent.
@@ -489,8 +492,23 @@ func open_church() -> void:
 	_ensure_run_ui()
 	hub.visible = false
 	run_ui.visible = true
+	coop.set_place("the church")
+	if coop.session() and not coop.is_host:
+		run_ui.watching = true   # a guest sees the host's preparations and suggests
+		coop.ask_church()
+		run_ui.follow_church()
+		return
 	run_ui.show_hub()
 	Tutor.offer("church")
+
+## Co-op: the host's church changed (another page, door, shape or ruler), or someone suggested something.
+func coop_church_changed() -> void:
+	if run_ui == null or not run_ui.visible or coop.in_run:
+		return
+	if coop.is_host:
+		run_ui.redraw_church()
+	elif run_ui.watching:
+		run_ui.follow_church()
 
 func continue_run() -> void:
 	_ensure_run_ui()

@@ -124,6 +124,13 @@ func _shot(name: String) -> void:
 	await _frames(40)
 	root.get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [d, role, name])
 
+func _labels(n: Node) -> Array:
+	var o := []
+	for c in n.get_children():
+		if c is Label:
+			o.append(String(c.text))
+	return o
+
 func _checks_agree() -> bool:
 	var any := false
 	for sr in m.coop.run_checks:
@@ -161,9 +168,14 @@ func _host() -> void:
 	var p2: Array = Run.meta.party
 	Abbey.move_party(int(p2[p2.size() - 1]), 0)
 	await _frames(60)
-	# the host leads the company through the church's doors
+	# the host prepares in the church; the guest, standing there too, suggests a shape
 	m.open_church()
 	m.run_ui.hub_world = "drowned"
+	m.run_ui.show_prepare()
+	ok(await _wait(func(): return String(m.coop.suggestions.get(2, "")) == "shape:road", 30.0), "the guest's suggestion reaches the host")
+	await _frames(10)
+	ok(_labels(m.run_ui.screen).any(func(t): return t == "Suggested by Bo"), "and is marked on the host's writ")
+	await _frames(40)
 	m.run_ui.hub_obj = "hunt"
 	m.run_ui._begin_run()
 	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty(), 10.0), "the company sets out")
@@ -171,8 +183,10 @@ func _host() -> void:
 	ok(_checks_agree(), "both machines hold the same descent")
 	if OS.get_environment("SHOTS") != "":
 		var pts := PackedVector2Array()
-		for k in 30:
-			pts.append(Vector2(300 + k * 18, 520 + sin(k * 0.35) * 60))
+		var x := 300.0
+		for k in 40:
+			x += 8.0 + 10.0 * abs(sin(k * 0.7))   # a hand speeds up and slows down
+			pts.append(Vector2(x, 520 + sin(k * 0.3) * 70 + randf_range(-2, 2)))
 		m.coop.stroke(pts)
 		await _shot("map")
 	# into the first fight on the road
@@ -222,6 +236,23 @@ func _client() -> void:
 	ok(await _wait(func(): return m.coop.meta_ver >= 2 and int(Run.meta.party[0]) == last_id, 10.0), "the host takes the change")
 	var new_last := int(Run.meta.party[Run.meta.party.size() - 1])
 	ok(await _wait(func(): return int(Run.meta.party[0]) == new_last, 20.0), "sees the host's change at the cross")
+	# into the church while the host prepares: the same writ, and a click suggests
+	m.open_church()
+	ok(await _wait(func(): return String(m.coop.church.get("page", "")) == "prepare", 30.0), "sees the host's preparations in the church")
+	await _frames(20)
+	var road: Button = null
+	for b in m.run_ui.screen.get_children():
+		if b is Button and String(b.tooltip_text).begins_with("Suggest this") and String(b.tooltip_text).contains("The Long Road"):
+			road = b
+	ok(road != null, "the shapes are there to suggest")
+	if road != null:
+		road.pressed.emit()
+	var descend: Button = null
+	for b in m.run_ui.screen.get_children():
+		if b is Button and b.text == "Descend":
+			descend = b
+	ok(descend != null and String(descend.tooltip_text).begins_with("Suggest this"), "Descend only suggests setting out")
+	await _shot("church")
 	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty(), 40.0), "goes down with the company")
 	ok(await _wait(func(): return m.coop.in_fight, 30.0), "walks into the fight the host chose")
 	await _fight()

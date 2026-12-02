@@ -124,6 +124,8 @@ func leave() -> void:
 	ready_slots = []
 	waiting = []
 	strokes = []
+	church = {}
+	suggestions = {}
 	Run.meta_hook = Callable()
 	Run.playtest_override = -1
 	Tutor.quiet = false
@@ -418,6 +420,75 @@ func send_abbey() -> void:
 	if is_host and session():
 		_bump()
 
+# ================================================================== the church: everyone sees the host's preparations
+## Cole (2026-12-02): guests may stand in the church while the host prepares, see the same doors and the same writ,
+## and help decide. The host's screen (the doors or the writ) and its choices (door, shape, ruler) are sent to all;
+## a guest's view follows them. A guest's click on a door, a shape, a ruler or Descend is a suggestion: it is marked
+## with their name on everyone's sheet until they change it, and the host decides.
+var church := {}                 # the host's church as last sent: {page, world, obj, commission}
+var suggestions := {}            # slot -> what that player points at ("door:drowned", "shape:road", "ruler:x", "go")
+
+## Host: the church as it is drawn now.
+func church_state(st: Dictionary) -> void:
+	if not is_host or not session() or in_run:
+		return
+	church = st
+	_s_church.rpc(st)
+
+@rpc("authority", "reliable")
+func _s_church(st: Dictionary) -> void:
+	church = st
+	if main != null:
+		main.coop_church_changed()
+
+## A guest asks for the church as it stands (on walking in).
+func ask_church() -> void:
+	if not is_host:
+		_c_ask_church.rpc_id(1)
+
+@rpc("any_peer", "reliable")
+func _c_ask_church() -> void:
+	if is_host:
+		_s_church.rpc_id(multiplayer.get_remote_sender_id(), church)
+		_s_suggestions.rpc_id(multiplayer.get_remote_sender_id(), suggestions)
+
+func suggest(key: String, label: String) -> void:
+	if is_host:
+		_suggest(1, key, label)
+	else:
+		_c_suggest.rpc_id(1, key, label)
+
+@rpc("any_peer", "reliable")
+func _c_suggest(key: String, label: String) -> void:
+	if is_host:
+		_suggest(_slot_of(multiplayer.get_remote_sender_id()), key, label)
+
+func _suggest(slot: int, key: String, label: String) -> void:
+	if slot == 0:
+		return
+	if String(suggestions.get(slot, "")) == key:
+		suggestions.erase(slot)   # pointing at it again takes the suggestion back
+		label = ""
+	else:
+		suggestions[slot] = key
+	_s_suggestions.rpc(suggestions)
+	if label != "":
+		_s_note.rpc("%s suggests %s." % [slot_name(slot), label])
+
+@rpc("authority", "call_local", "reliable")
+func _s_suggestions(sg: Dictionary) -> void:
+	suggestions = sg
+	if main != null:
+		main.coop_church_changed()
+
+## The names of the players pointing at `key`.
+func suggesters(key: String) -> Array:
+	var o := []
+	for sl in suggestions:
+		if String(suggestions[sl]) == key:
+			o.append(slot_name(int(sl)))
+	return o
+
 # ================================================================== the descent: lockstep at the screen level
 ## Host: the company sets out (`resume` carries on the saved descent). Every machine gets the same run and abbey.
 func set_out(resume: bool) -> void:
@@ -439,6 +510,7 @@ func _enter_run(pkg: Dictionary) -> void:
 	in_run = true
 	run_checks = {}
 	strokes = []
+	suggestions = {}
 	set_place("below")
 	main.coop_enter_run(int(pkg.serial), bool(pkg.get("resume", false)))
 	_report_run.call_deferred()

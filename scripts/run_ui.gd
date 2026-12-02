@@ -32,6 +32,56 @@ var perms: Array = []    # who may press each: a player slot, or 0 for anyone
 var tags: Array = []     # what each is ("btn:Onward", "card:strike", "node:12"), for tests and the log
 var who := 1             # who may press the buttons being made now
 var next_who := 1        # who decides the next screen (set before building it)
+# the church in co-op: guests watch the host's preparations and suggest
+var watching := false    # a guest's view of the host's church
+var church_page := ""    # the host's church page drawn now: "doors" or "prepare"
+var sugg_key := ""       # set before making a button a guest's click suggests
+var sugg_label := ""
+const LOCAL_BTNS := ["Back to the garth", "Settings"]
+
+func _guest_church() -> bool:
+	return main != null and main.coop != null and main.coop.session() and not main.coop.is_host and not main.coop.in_run
+
+## Host: the church as drawn, to everyone (the doors or the writ, and the door, shape and ruler chosen).
+func _send_church(page: String) -> void:
+	church_page = page
+	if main.coop.session() and main.coop.is_host and not main.coop.in_run:
+		main.coop.church_state({"page": page, "world": hub_world, "obj": hub_obj, "commission": hub_commission})
+
+## Host: draw the church page again (a suggestion came in).
+func redraw_church() -> void:
+	if church_page == "prepare":
+		show_prepare()
+	elif church_page == "doors":
+		show_hub()
+
+## A guest: show what the host has in the church now.
+func follow_church() -> void:
+	var st: Dictionary = main.coop.church
+	if st.has("world"):
+		hub_world = String(st.world)
+		hub_obj = String(st.get("obj", hub_obj))
+		hub_commission = String(st.get("commission", hub_commission))
+	if String(st.get("page", "")) == "prepare":
+		show_prepare()
+	else:
+		show_hub()
+	var host: String = main.coop.slot_name(1)
+	var tx := ("%s prepares the descent. Click a door, a commission or Descend to suggest it." % host) if String(st.get("page", "away")) != "away" \
+		else ("%s is not in the church. This is the descent as they left it; click to suggest." % host)
+	var slip := PanelContainer.new()
+	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(14, 4)))
+	slip.position = Vector2(60, 940)
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slip.add_child(UiStyle.label(tx, 18, UiStyle.font_sc, UiStyle.INK))
+	screen.add_child(slip)
+
+## The players suggesting `key`, as one line ("Suggested by Bo and Cy"), or "".
+func _suggested(key: String) -> String:
+	if main == null or main.coop == null or not main.coop.session():
+		return ""
+	var who_s: Array = main.coop.suggesters(key)
+	return ("Suggested by " + " and ".join(who_s)) if not who_s.is_empty() else ""
 
 func _lock() -> bool:
 	return main != null and main.coop != null and main.coop.in_run
@@ -182,6 +232,22 @@ func _btn(text: String, pos: Vector2, sz: Vector2, cb: Callable, parent: Node = 
 	b.size = sz
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
+	if watching and _guest_church() and not LOCAL_BTNS.has(text):
+		# a guest in the church: a click suggests (a door, a shape, a ruler, Descend); the rest is the host's
+		if sugg_key != "":
+			var sk := sugg_key
+			var sl := sugg_label if sugg_label != "" else text
+			b.pressed.connect(func(): main.coop.suggest(sk, sl))
+			b.tooltip_text = "Suggest this to the company. %s decides.\n%s" % [main.coop.slot_name(1), tip]
+		else:
+			b.disabled = true
+			b.tooltip_text = "%s chooses." % main.coop.slot_name(1)
+		sugg_key = ""
+		sugg_label = ""
+		(parent if parent != null else screen).add_child(b)
+		return b
+	sugg_key = ""
+	sugg_label = ""
 	b.pressed.connect(_act(cb, "btn:" + text))
 	if not _may(who):
 		b.disabled = true
@@ -265,7 +331,8 @@ const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
 
 ## The Ostium: fifteen doors laid out along the road (data/story.json), five acts of three.
 func show_hub() -> void:
-	Abbey.sync_debug_roster()
+	if not Run.guest:
+		Abbey.sync_debug_roster()
 	Run.meta_load()
 	if not Run.door_open(hub_world):
 		hub_world = "drowned"
@@ -305,8 +372,23 @@ func show_hub() -> void:
 		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
 		if not open:
 			tip += "\nSealed. Clear %s to open it." % Data.WORLDS[prev].name
+		sugg_key = "door:" + wk
+		sugg_label = w.name
 		var hit := _btn("", pos, Vector2(150, 225), func(): _pick_door(wk), null, tip)
 		hit.flat = true
+		var sg := _suggested("door:" + wk)
+		if sg != "":
+			# a note pinned to the door: who would take it
+			var pin := PanelContainer.new()
+			pin.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(8, 2)))
+			pin.position = pos + Vector2(6, 8)
+			pin.custom_minimum_size = Vector2(138, 0)
+			pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var pl := UiStyle.label(sg.replace("Suggested by ", ""), 15, UiStyle.font_sc, UiStyle.RED_D)
+			pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			pin.add_child(pl)
+			screen.add_child(pin)
 	# the chosen door
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var info := _panel(Vector2(112, 668), Vector2(860, 300))
@@ -340,6 +422,7 @@ func show_hub() -> void:
 		"Debug mode: every calling unlocked and every world's door open. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched.")
 	_toast(msg)
 	msg = ""
+	_send_church("doors")
 
 func _practice() -> void:
 	visible = false
@@ -405,12 +488,15 @@ func show_prepare() -> void:
 		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus]
 		if board.has(k):
 			tip += "\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
+		sugg_key = "shape:" + k
+		sugg_label = String(sh.name)
 		var sb := _btn("", Vector2(110, sy), Vector2(440, 56), func(): hub_obj = kk; show_prepare(), null, tip)
 		if on:
 			sb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
 			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_lbl("%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus], Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sg := _suggested("shape:" + k)
+		_lbl(sg if sg != "" else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus], Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
 			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 14, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -433,13 +519,16 @@ func show_prepare() -> void:
 			if on:
 				chosen = c
 			var y := qy + ci * 58
+			sugg_key = "ruler:" + String(c.ruler)
+			sugg_label = String(c.name)
 			var b := _btn("", Vector2(110, y), Vector2(440, 52), func(): hub_commission = c.ruler; show_prepare(), null, c.text)
 			if on:
 				b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
 				b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
 			_ruler_thumb(c.ruler, Vector2(116, y + 4), Vector2(50, 44))
 			_lbl(c.name, Vector2(176, y + 4), Vector2(300, 26), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_lbl("Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(300, 22), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var rsg := _suggested("ruler:" + String(c.ruler))
+			_lbl(rsg if rsg != "" else "Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(320, 22), 14, UiStyle.font_sc if rsg != "" else UiStyle.font_it, UiStyle.RED_D if rsg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if on:
 				_tex("res://assets/art/ui/seal.png", Vector2(500, y + 8), Vector2(38, 38))
 		var wy := qy + coms.size() * 58 + 6
@@ -523,15 +612,22 @@ func show_prepare() -> void:
 			nl.mouse_filter = Control.MOUSE_FILTER_PASS
 		_lbl(note, Vector2(ix + 54, iy + 26), Vector2(80, 22), 14, UiStyle.font_it, UiStyle.BROWN)
 	_lbl("Totals for the descent: the order's issue plus what you bought.", Vector2(1094, py + 182), Vector2(400, 22), 13, UiStyle.font_it, UiStyle.BROWN)
+	sugg_key = "go"
+	sugg_label = "setting out now"
 	var go := _btn("Descend", Vector2(1094, 700), Vector2(400, 74), _begin_run)
+	var gsg := _suggested("go")
+	if gsg != "":
+		var rl := _lbl(gsg.replace("Suggested by ", "Ready to descend: "), Vector2(1094, 666), Vector2(400, 28), 17, UiStyle.font_sc, UiStyle.RED_D)
+		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	go.add_theme_font_size_override("font_size", 32)
 	UiStyle.red_button(go)
-	go.disabled = party.size() < int(Abbey.A.party_min)
+	go.disabled = go.disabled or party.size() < int(Abbey.A.party_min)
 	_tex("res://assets/art/ui/seal.png", Vector2(1062, 698), Vector2(76, 76))
 	_btn("Back to the doors", Vector2(1094, 790), Vector2(196, 44), show_hub)
 	_btn("Back to the garth", Vector2(1298, 790), Vector2(196, 44), func(): main._show_menu())
 	_toast(msg)
 	msg = ""
+	_send_church("prepare")
 
 ## The writ layout shared by the commission, victory and spoils screens: the world's backdrop shaded, one parchment
 ## sheet, a cartouche with the title in blackletter, an italic line beneath. Returns nothing; draw on `screen`.
@@ -1934,16 +2030,18 @@ var map_ink: Control = null
 
 func map_strokes_changed() -> void:
 	if map_ink != null and is_instance_valid(map_ink):
-		map_ink.queue_redraw()
+		map_ink.rebuild()
 
 ## The chart's drawing layer in a co-op descent: drag to draw a line in your ink, right-click to wipe your own lines.
 ## Lines belong to the room the company stands in; they are gone once it moves on. Rooms to click sit above this.
 class _ChartInk extends Control:
 	var ui: Node
 	var live := PackedVector2Array()
+	var _live_nodes: Array = []
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		mouse_default_cursor_shape = Control.CURSOR_CROSS
+		rebuild()
 	func _gui_input(ev: InputEvent) -> void:
 		var co: Coop = ui.main.coop
 		if ev is InputEventMouseButton:
@@ -1955,21 +2053,103 @@ class _ChartInk extends Control:
 					live = PackedVector2Array()
 				else:
 					live = PackedVector2Array()
-				queue_redraw()
+				_redraw_live()
 			elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
 				co.wipe_strokes()
 		elif ev is InputEventMouseMotion and not live.is_empty() and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 			if live[live.size() - 1].distance_to(ev.position) > 4.0 and live.size() < 400:
 				live.append(ev.position)
-				queue_redraw()
-	func _draw() -> void:
+				_redraw_live()
+	## Every finished line for the room the company stands in.
+	func rebuild() -> void:
+		for c in get_children():
+			if not _live_nodes.has(c):
+				c.queue_free()
 		var co: Coop = ui.main.coop
 		var at := String(Run.r.get("at", ""))
 		for st in co.strokes:
 			if String(st.at) == at and (st.pts as PackedVector2Array).size() > 1:
-				_line(st.pts, co.slot_ink(int(st.slot)))
+				for l in quill(st.pts, co.slot_ink(int(st.slot))):
+					add_child(l)
+	func _redraw_live() -> void:
+		for c in _live_nodes:
+			c.queue_free()
+		_live_nodes = []
 		if live.size() > 1:
-			_line(live, co.slot_ink(co.my_slot))
-	func _line(pts: PackedVector2Array, col: Color) -> void:
-		draw_polyline(pts, Color(col, 0.85), 4.0, true)
-		draw_circle(pts[pts.size() - 1], 4.5, Color(col, 0.85))   # a blot where the pen lifted
+			for l in quill(live, ui.main.coop.slot_ink(ui.main.coop.my_slot)):
+				add_child(l)
+				_live_nodes.append(l)
+	## A quill line, not a digital pen (Cole, 2026-12-02): iron-gall ink tinted with the player's colour; the stroke
+	## swells where the hand moved slowly and pinches where it ran, the nib runs drier along it, the ink bleeds a
+	## little into the paper, and it blots where the nib touched down and lifted. Seeded from the stroke, so it looks
+	## the same on every redraw and on every machine.
+	static func quill(pts: PackedVector2Array, col: Color) -> Array:
+		var ink := col.lerp(Color("2b1d12"), 0.35)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(pts[0].x * 73.0 + pts[0].y * 131.0) + pts.size()
+		var sm := pts
+		for pass_ in 2:   # smooth the hand's points (Chaikin), keeping the ends
+			var o := PackedVector2Array([sm[0]])
+			for i in sm.size() - 1:
+				o.append(sm[i].lerp(sm[i + 1], 0.25))
+				o.append(sm[i].lerp(sm[i + 1], 0.75))
+			o.append(sm[sm.size() - 1])
+			sm = o
+		var n := sm.size()
+		var total := 0.0
+		for i in n - 1:
+			total += sm[i].distance_to(sm[i + 1])
+		var width := Curve.new()
+		var tone := Gradient.new()
+		tone.remove_point(1)
+		var wob := 0.0
+		var load_ := 1.0
+		var run := 0.0
+		var step := maxi(1, n / 48)   # a curve keeps a few dozen points
+		for i in range(0, n, step):
+			var t: float = run / maxf(1.0, total)
+			var seg: float = sm[i].distance_to(sm[mini(i + step, n - 1)]) / step
+			wob = clampf(wob + rng.randf_range(-0.45, 0.45), -1.0, 1.0)
+			load_ = clampf(load_ - seg * 0.01 + (0.08 if seg < 2.5 else 0.0), 0.5, 1.0)
+			var press: float = clampf(1.15 - seg * 0.06, 0.45, 1.0) * (0.78 + 0.22 * wob)
+			press *= minf(1.0, 0.55 + t * 6.0) * minf(1.0, 0.35 + (1.0 - t) * 4.0)   # the nib settles in, and lifts off
+			width.add_point(Vector2(t, clampf(press, 0.15, 1.0)))
+			tone.add_point(t, Color(ink, 0.6 + 0.32 * load_))
+			for k in step:
+				if i + k < n - 1:
+					run += sm[i + k].distance_to(sm[i + k + 1])
+		tone.remove_point(0)
+		var out := []
+		var bleed := Line2D.new()
+		bleed.points = sm
+		bleed.width = 8.5
+		bleed.width_curve = width
+		bleed.default_color = Color(ink, 0.12)
+		bleed.joint_mode = Line2D.LINE_JOINT_ROUND
+		bleed.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		bleed.end_cap_mode = Line2D.LINE_CAP_ROUND
+		bleed.antialiased = true
+		out.append(bleed)
+		var line := Line2D.new()
+		line.points = sm
+		line.width = 5.4
+		line.width_curve = width
+		line.gradient = tone
+		line.joint_mode = Line2D.LINE_JOINT_ROUND
+		line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		line.end_cap_mode = Line2D.LINE_CAP_ROUND
+		line.antialiased = true
+		out.append(line)
+		# blots where the nib touched down and lifted, and now and then a spatter
+		for e in [sm[0], sm[n - 1]]:
+			var blot := Polygon2D.new()
+			var r := rng.randf_range(2.2, 3.4)
+			var poly := PackedVector2Array()
+			for a in 10:
+				var ang := a * TAU / 10.0
+				poly.append(e + Vector2(cos(ang), sin(ang)) * r * rng.randf_range(0.75, 1.2))
+			blot.polygon = poly
+			blot.color = Color(ink, 0.82)
+			blot.antialiased = true
+			out.append(blot)
+		return out
