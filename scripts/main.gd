@@ -2382,6 +2382,9 @@ func coop_roster_changed() -> void:
 
 ## The abbey changed under us (another player's purchase, a hero moved at the cross, the host's descent come home).
 func coop_meta_changed(note: String) -> void:
+	if run_ui != null and run_ui.visible and not coop.in_run and run_ui.church_page == "prepare":
+		run_ui.redraw_church() if coop.is_host else run_ui.follow_church()   # a hero's course changed by its player
+		return
 	if hub == null or not hub.visible:
 		return
 	if hub.panel != null:

@@ -26,6 +26,7 @@ var BUILDS = {
 
 var level_name = "look"
 var plan_of = {}   # hero key index -> build name
+var attune_of = {}   # hero index -> element index it starts attuned to
 var foe_mult = 1.0
 var foe_might = 0
 var foe_dmg = 1.0
@@ -44,6 +45,11 @@ func _init() -> void:
 	if FileAccess.file_exists("res://data/archetypes.json"):
 		BUILDS = JSON.parse_string(FileAccess.get_file_as_string("res://data/archetypes.json"))
 	var party: Array = arg("party", "bulwark,duelist,elementalist").split(",")
+	# "elementalist:frost" sets the course a hero starts the descent attuned to (the world sweep, 2026-12-02)
+	for i in party.size():
+		if String(party[i]).contains(":"):
+			attune_of[i] = Data.ELEMENTS.find(String(party[i]).get_slice(":", 1))
+			party[i] = String(party[i]).get_slice(":", 0)
 	var bl = arg("builds", "")
 	if bl != "":
 		party = []
@@ -116,6 +122,8 @@ func make_company(party: Array, door: int, seed: int) -> void:
 			for k in min(socks, int(ref[2])):
 				it.runes.append(Run.C.runes.keys()[(seed + k * 3 + slot.length()) % Run.C.runes.size()])
 			h.gear[slot] = it
+		if attune_of.has(m.roster.size()) and int(attune_of[m.roster.size()]) >= 0:
+			h.attuned = int(attune_of[m.roster.size()])
 		m.roster.append(h)
 		m.party.append(h.id)
 	m.wins = door - 1   # progress tier: Threat follows descents cleared

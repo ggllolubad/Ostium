@@ -591,6 +591,8 @@ func show_prepare() -> void:
 			_lbl("unhurt", Vector2(x + 126, y + 246), Vector2(90, 24), 15, UiStyle.font_it, UiStyle.GREEN)
 		else:
 			_icon_count("broken_ribs", "%d wound%s" % [inj.size(), "" if inj.size() == 1 else "s"], Vector2(x + 120, y + 244), UiStyle.RED_D)
+		if Data.HEROES[h.key].has("attuned"):
+			_attune_row(h, Vector2(x, y + 276))
 	if party.size() < int(Abbey.A.party_min):
 		_lbl("Too few. Choose the company at the cross in the garth.", Vector2(596, 870), Vector2(452, 30), 16, UiStyle.font_it, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# --- vows and provisions
@@ -753,6 +755,50 @@ func _rule(pos: Vector2, length: float, thick: float, vertical := false) -> void
 func _icon_count(icon: String, text: String, pos: Vector2, col: Color) -> void:
 	_tex("res://assets/art/icons/%s.png" % icon, pos, Vector2(24, 24))
 	_lbl(text, pos + Vector2(28, 0), Vector2(90, 24), 15, UiStyle.font_it, col)
+
+## The course a hero who attunes (the Elementalist) starts the descent on (Cole, 2026-12-02: choose it against the
+## world, rather than always beginning on fire). Six element marks; the chosen one sits in a ruled red frame. Kept on
+## the hero at the abbey, so it stays chosen for the next descent too. In co-op, the hero's own player chooses.
+func _attune_row(h: Dictionary, pos: Vector2) -> void:
+	var now := int(h.get("attuned", Data.HEROES[h.key].attuned))
+	var may := true
+	var co: Coop = main.coop
+	if co != null and co.session() and not co.is_host:
+		may = co.owner_of_hero(h) == co.my_slot
+	var x0 := pos.x + (222 - (6 * 30 + 5 * 4)) / 2.0
+	for i in Data.ELEMENTS.size():
+		var el: String = Data.ELEMENTS[i]
+		var at := Vector2(x0 + i * 34, pos.y)
+		if i == now:
+			var ring := Panel.new()
+			ring.add_theme_stylebox_override("panel", UiStyle.box(Color(0.61, 0.24, 0.17, 0.12), UiStyle.RED_D, 2))
+			ring.position = at - Vector2(3, 3)
+			ring.size = Vector2(36, 36)
+			ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			screen.add_child(ring)
+		var b := TextureButton.new()
+		b.texture_normal = load("res://assets/art/icons/e_%s.png" % el)
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.position = at
+		b.size = Vector2(30, 30)
+		b.modulate = Color.WHITE if i == now else Color(1, 1, 1, 0.6)
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if may else Control.CURSOR_ARROW
+		b.tooltip_text = ("Begins the descent attuned to %s." if i == now else "Begin the descent attuned to %s instead.") % el.capitalize() \
+			+ "\nThe course carries from fight to fight below." + ("" if may else "\n%s chooses for this hero." % co.slot_name(co.owner_of_hero(h)))
+		var hid := int(h.id)
+		var ii := i
+		if may:
+			b.pressed.connect(func(): _set_attune(hid, ii))
+		screen.add_child(b)
+
+func _set_attune(hid: int, el: int) -> void:
+	for rh in Run.meta.roster:
+		if int(rh.id) == hid:
+			rh.attuned = el
+	Abbey.save()
+	show_prepare()
 
 ## The ruler's own figure, head and shoulders, as a small engraving beside its commission.
 func _ruler_thumb(key: String, pos: Vector2, sz: Vector2) -> void:
