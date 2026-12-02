@@ -691,7 +691,7 @@ func _hero_sheet(rp: Array, hgt: float) -> void:
 	_lbl("%s, level %d · %d descents" % [Data.HEROES[h.key].name, int(h.level), int(h.get("descents", 0))], Vector2(x + 180, y + 52), Vector2(rp[2] - 180, 24), 17, UiStyle.font_sc, INK)
 	_rich("[i]Reason:[/i] [b]%s[/b]. %s [color=#5a4030]%s[/color]" % [h.reason, Abbey.A.reasons[h.reason].text, Abbey.reason_rule(h)], Vector2(x + 180, y + 78), Vector2(rp[2] - 180, 64), 15)
 	var mh := Run.max_hp(h)
-	_lbl("Health %d · Armour %d · Grit %d" % [mh, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0)), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
+	_lbl("Health %d · Armour %d · Grit %d" % [mh, max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
 	_lbl("Stress %d" % int(h.stress), Vector2(x + 180, y + 164), Vector2(100, 20), 15, UiStyle.font_sc, RUBRIC)
 	_bar(Vector2(x + 270, y + 170), rp[2] - 290, int(h.stress) / 200.0, Color("8a1a14"))
 	var notes := []
@@ -1089,7 +1089,7 @@ func _build_infirmarium() -> void:
 	var h := Abbey.hero(sel_hero)
 	if h.is_empty():
 		return
-	_anatomy(h)
+	var washes := _anatomy(h)
 	_lbl(h.name, Vector2(ch[0], ch[1] - 50), Vector2(ch[2], 40), 30, _bl(h.name), RUBRIC)
 	_lbl(_hero_line(h), Vector2(ch[0], ch[1] - 10), Vector2(ch[2], 22), 16, UiStyle.font_it, BROWN)
 	_lbl("Stress  %d / 200" % int(h.stress), Vector2(ch[0], ch[1] + 22), Vector2(ch[2], 24), 18, UiStyle.font_sc, INK)
@@ -1100,14 +1100,25 @@ func _build_infirmarium() -> void:
 	if h.injuries.is_empty():
 		_lbl("None. The body is whole, for now.", Vector2(ch[0], y), Vector2(ch[2], 24), 16, UiStyle.font_it, BROWN)
 		y += 30
+	var tight: bool = h.injuries.size() > 2     # many hurts: one line each and the Treat close under it
 	for inj in h.injuries:
 		var d: Dictionary = Run.C.injuries[inj]
-		_lbl("%s: %s" % [d.name, d.text], Vector2(ch[0], y), Vector2(ch[2], 44), 15, UiStyle.font_it, RUBRIC)
+		var il := _lbl("%s: %s" % [d.name, d.text], Vector2(ch[0], y), Vector2(ch[2], 22 if tight else 44), 14 if tight else 15, UiStyle.font_it, RUBRIC)
+		if tight:
+			il.autowrap_mode = TextServer.AUTOWRAP_OFF
+			il.clip_text = true
+			il.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			il.tooltip_text = d.text
+			il.mouse_filter = Control.MOUSE_FILTER_PASS
 		var ij: String = inj
 		var tp := int(Abbey.A.infirmarium.treat.price)
 		var thid := int(h.id)
-		_btn("Treat · %d" % tp, Vector2(ch[0], y + 46), Vector2(180, 36), func(): act(Abbey.treat(Abbey.hero(thid), ij)), int(Run.meta.ostia) >= tp, Abbey.A.infirmarium.treat.text, 15)
-		y += 92
+		var tb := _btn("Treat · %d" % tp, Vector2(ch[0], y + (24 if tight else 46)), Vector2(180, 32 if tight else 36), func(): act(Abbey.treat(Abbey.hero(thid), ij)), int(Run.meta.ostia) >= tp, Abbey.A.infirmarium.treat.text, 15)
+		if washes.has(inj):               # hovering Treat lights the part it treats on the chart
+			var wn: Control = washes[inj]
+			tb.mouse_entered.connect(func(): wn.self_modulate = Color(1.6, 1.25, 1.2))
+			tb.mouse_exited.connect(func(): wn.self_modulate = Color.WHITE)
+		y += 62 if tight else 92
 	var dr: int = h.deck.count("dread")
 	_lbl("Dread in the deck: %d" % dr, Vector2(ch[0], y + 6), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if dr > 0 else INK)
 	_lbl(("Shattered. %d descent%s of rest, or mending." % [int(h.shattered), "" if int(h.shattered) == 1 else "s"]) if not Abbey.can_descend(h) else "Fit to descend.", Vector2(ch[0], y + 36), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if not Abbey.can_descend(h) else Color("3a5a2a"))
@@ -1129,43 +1140,107 @@ func _build_infirmarium() -> void:
 		_lbl(s.text, Vector2(sv[0] + 8, sy + 52), Vector2(sv[2] - 16, 40), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		sy += 118
 
-## Wenna's chart drawn in sepia over the outline on her paper (2026-12-02 review: it read as a placeholder): skull,
-## spine, ribs, pelvis and knees, and each injury the patient carries marked in red where it is, with its name.
-const BODY := {"head": Vector2(776, 488), "ribs": Vector2(776, 572), "gut": Vector2(776, 640), "knee": Vector2(806, 765), "ankle": Vector2(760, 832)}
-const INJURY_AT := {"broken_ribs": "ribs", "festering": "gut", "torn_tendon": "ankle", "shaken": "head"}
+## Wenna marks each injury the patient carries on the Wound Man in her chart (grim/props_ink.js woundMan, drawn into
+## the panel): the hurt part itself washed red and outlined (the bones of a broken arm, the ribs of one side, the
+## shin and foot of a torn tendon, the skull of the shaken, the belly of a festering wound), the mark of the hurt on
+## it (a crack, the weeping, the lines of the shaking), a ring round it and its name out in the margin. The wash
+## breathes, so the chart reads as this patient's (Cole, 2026-12-02). Regions come from layout.json body.
+const INJURY_AT := {"broken_ribs": "ribs", "festering": "gut", "torn_tendon": "leg", "shaken": "head", "broken_arm": "arm"}
+const HURT_RED := Color(0.52, 0.06, 0.03)
 
-func _anatomy(h: Dictionary) -> void:
-	var c := Control.new()
+func _anatomy(h: Dictionary) -> Dictionary:
+	var regions: Dictionary = L.get("body", {})
+	var inj: Array = h.get("injuries", []).filter(func(n): return regions.has(INJURY_AT.get(n, "gut")))
+	if inj.is_empty():
+		return {}
+	var washes := {}
+	for n in inj:                            # the red over each hurt part, breathing; brighter while its Treat is hovered
+		var wash := Control.new()
+		wash.size = size
+		wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var shapes: Array = regions[INJURY_AT.get(n, "gut")].s
+		wash.draw.connect(func():
+			for sh in shapes:
+				var p := _pts(sh.p)
+				if sh.z:
+					wash.draw_colored_polygon(p, Color(0.78, 0.1, 0.05, 0.42))
+					p.append(p[0])
+					wash.draw_polyline(p, Color(HURT_RED, 0.95), 1.7, true)
+				else:
+					wash.draw_polyline(p, Color(0.78, 0.1, 0.05, 0.55), 5.0, true)
+					wash.draw_polyline(p, Color(HURT_RED, 0.95), 1.6, true))
+		body.add_child(wash)
+		var tw := wash.create_tween().set_loops()
+		tw.tween_property(wash, "modulate:a", 0.55, 1.1).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(wash, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+		washes[n] = wash
+	var c := Control.new()                  # the marks in her hand: steady
 	c.size = size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var inj: Array = h.get("injuries", [])
 	c.draw.connect(func():
-		var ink := Color(0.32, 0.22, 0.14, 0.55)
-		var hd: Vector2 = BODY.head
-		c.draw_circle(hd + Vector2(-7, -2), 4.0, ink)            # eye sockets, nose, jaw
-		c.draw_circle(hd + Vector2(7, -2), 4.0, ink)
-		c.draw_line(hd + Vector2(0, 2), hd + Vector2(-2, 9), ink, 1.2)
-		c.draw_arc(hd + Vector2(0, 8), 9.0, 0.3, PI - 0.3, 10, ink, 1.2)
-		for i in 6:                                                # ribs, curving down from the spine
-			var y := 548.0 + i * 11.0
-			var w := 24.0 + 6.0 * sin(i / 5.0 * PI)
-			c.draw_arc(Vector2(776, y - 6), w, 0.35, PI - 0.35, 14, ink, 1.4)
-		c.draw_arc(Vector2(776, 652), 26.0, PI + 0.4, TAU - 0.4, 14, ink, 1.4)   # the pelvis
-		c.draw_arc(Vector2(776, 640), 18.0, 0.2, PI - 0.2, 12, ink, 1.2)
-		for kx in [760.0, 806.0]:                                  # kneecaps
-			c.draw_arc(Vector2(kx, 765), 6.0, 0, TAU, 12, ink, 1.2)
+		var used := []
 		for n in inj:
-			var at: Vector2 = BODY.get(INJURY_AT.get(n, "gut"), BODY.gut)
-			var red := Color(0.62, 0.08, 0.06, 0.9)
-			for k in 7:                                            # hatching laid over the hurt
-				var o := Vector2(-16 + k * 5.0, -10)
-				c.draw_line(at + o, at + o + Vector2(10, 20), red, 2.0)
-			c.draw_arc(at, 20.0, 0, TAU, 24, red, 2.2)
-			c.draw_line(at + Vector2(-20, 0), at + Vector2(-50, -16), red, 1.6)   # the leader to its name, out in the margin
+			var reg: Dictionary = regions[INJURY_AT.get(n, "gut")]
+			var at := Vector2(reg.c[0], reg.c[1])
+			var red := Color(HURT_RED, 0.92)
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(n)
+			var bb := Rect2(at, Vector2.ZERO)
+			for sh in reg.s:
+				for q in _pts(sh.p):
+					bb = bb.expand(q)
+			match n:
+				"broken_ribs", "broken_arm":        # the break: a jagged crack across the bone, its ends splayed
+					var dirn := Vector2(1, -0.35).normalized() if n == "broken_arm" else Vector2(0.3, 1).normalized()
+					var nrm := Vector2(-dirn.y, dirn.x)
+					var crack := PackedVector2Array()
+					for q in 7:
+						crack.append(at + dirn * (-13 + q * 4.3) + nrm * (3.2 if q % 2 else -3.2))
+					c.draw_polyline(crack, Color(0.16, 0.03, 0.02), 2.6, true)
+					c.draw_polyline(crack, red, 1.2, true)
+				"festering":                        # the weeping: stipple and a few runs down
+					for q in 26:
+						var o := Vector2(rng.randf_range(-7, 7), rng.randf_range(-10, 10))
+						c.draw_circle(at + o, rng.randf_range(0.8, 1.8), Color(0.28, 0.24, 0.06, 0.85) if q % 3 == 0 else red)
+					for q in 3:
+						var x0 := at.x - 4 + q * 4
+						c.draw_line(Vector2(x0, at.y + 8), Vector2(x0 + rng.randf_range(-1, 1), at.y + 16 + rng.randf() * 8), red, 1.2)
+				"shaken":                           # the lines of the shaking, out from the skull
+					for q in 9:
+						var th := -PI + 0.15 + q * (PI - 0.3) / 8.0
+						var d := Vector2(cos(th), sin(th))
+						c.draw_line(at + d * Vector2(24, 30), at + d * Vector2(33, 40), red, 1.5)
+				_:                                  # the torn cord: a frayed break behind the ankle
+					for q in 5:
+						var y0 := at.y - 14 + q * 2.2
+						c.draw_line(Vector2(at.x - 9, y0), Vector2(at.x - 3, y0 + rng.randf_range(-2, 2)), red, 1.2)
+						c.draw_line(Vector2(at.x + 1, y0 + 1), Vector2(at.x + 7, y0 + rng.randf_range(-1, 3)), red, 1.2)
+			var rx: float = max(16.0, bb.size.x * 0.5 + 9)
+			var ry: float = max(16.0, bb.size.y * 0.5 + 9)
+			var mid := bb.get_center()
+			var ring := PackedVector2Array()                       # a ring drawn by hand, its ends overrunning
+			for q in 30:
+				var th := q / 26.0 * TAU
+				ring.append(mid + Vector2(cos(th) * (rx + rng.randf_range(-1.6, 1.6)), sin(th) * (ry + rng.randf_range(-1.6, 1.6))))
+			c.draw_polyline(ring, red, 1.8, true)
+			var ly := mid.y - 8                                    # the leader to its name, out in the margin, clear of the others
+			for u in used:
+				if absf(ly - u) < 22:
+					ly = u + 22
+			used.append(ly)
+			var lx := 706.0
+			c.draw_line(Vector2(mid.x - rx, mid.y), Vector2(lx, ly), red, 1.4)
 			var nm: String = Run.C.injuries[n].name
-			var tw := UiStyle.font_it.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-			c.draw_string(UiStyle.font_it, at + Vector2(-54 - tw, -12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, red))
+			var w := UiStyle.font_it.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+			c.draw_string(UiStyle.font_it, Vector2(lx - 4 - w, ly + 5), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, red))
 	body.add_child(c)
+	return washes
+
+static func _pts(flat: Array) -> PackedVector2Array:
+	var p := PackedVector2Array()
+	for i in range(0, flat.size() - 1, 2):
+		p.append(Vector2(flat[i], flat[i + 1]))
+	return p
 
 func _need(h: Dictionary) -> int:
 	return int(h.stress) + 50 * h.injuries.size() + 40 * h.deck.count("dread") + (200 if not Abbey.can_descend(h) else 0)
@@ -1194,41 +1269,34 @@ func _build_cellarium() -> void:
 		spent += have * int(c.price)
 		var t := _lbl(c.name, Vector2(x0 + 8, 104), Vector2(lw - 16, 30), 22, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(t)
-		# a brass peg in a hole for every one bought
-		var rows := 8
-		var top: float = 96 + 250.0
-		var step: float = (856 - 400) / 8.0
-		for n in int(c.cap):
-			var col := n % 2
-			var row := n / 2
-			var px: float = sx + (lw * 0.32 if col == 1 else -lw * 0.32)
-			var py: float = top + row * step
-			if n < have:
-				var peg := Panel.new()
-				var sb := StyleBoxFlat.new()
-				sb.bg_color = Color("7a746a")   # an iron peg, not brass (review: gold is for holy things)
-				sb.border_color = Color("2b1d12")
-				sb.set_border_width_all(2)
-				sb.set_corner_radius_all(9)
-				peg.add_theme_stylebox_override("panel", sb)
-				peg.size = Vector2(18, 18)
-				peg.position = Vector2(px - 9, py - 9)
-				peg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				body.add_child(peg)
-		# Godric's notches down the stick: one for every one counted, the bought ones cut fresh and pale
+		# what the company takes, set out on the lane's three shelves: one for every one counted, the ones bought
+		# today chalked with a cross (2026-12-02, Cole: the tally sticks did not say what you are bringing)
 		var total: int = base[key] + bonus[key] + have
-		var notch := Control.new()
-		notch.size = size
-		notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var nb: int = base[key] + bonus[key]
-		var nsx := sx
-		notch.draw.connect(func():
-			for q in total:
-				var ny := 96.0 + 250.0 + q * 24.0 + (10.0 if q >= 5 else 0.0) + (10.0 if q >= 10 else 0.0)
-				var fresh := q >= nb
-				notch.draw_line(Vector2(nsx - 14, ny), Vector2(nsx + (6 if q % 5 == 4 else 0), ny + 3), Color("1a120a"), 3.0)
-				notch.draw_line(Vector2(nsx - 13, ny + 2), Vector2(nsx + (5 if q % 5 == 4 else -1), ny + 5), Color("f0e2c0") if fresh else Color("d8c098"), 1.2))
-		body.add_child(notch)
+		var tex: Texture2D = load(SHOP_UI + "cel_%s.png" % key)
+		var isz: Vector2 = tex.get_size() * 0.5
+		var per := maxi(1, ceili(total / 3.0))
+		var inner: float = lw - 64.0
+		var stp: float = minf(isz.x * 0.95, (inner - isz.x) / maxf(1.0, per - 1)) if per > 1 else 0.0
+		for q in total:
+			var shelf := q / per
+			var col := q % per
+			var row_n := mini(per, total - shelf * per)
+			var x0i: float = sx - (stp * (row_n - 1) + isz.x) / 2.0
+			var it := TextureRect.new()
+			it.texture = tex
+			it.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			it.size = isz
+			it.position = Vector2(x0i + col * stp, 96.0 + [330.0, 470.0, 610.0][mini(shelf, 2)] - isz.y + 4.0)
+			it.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if q >= nb:
+				it.modulate = Color(1.1, 1.06, 0.98)
+			body.add_child(it)
+			if q >= nb:
+				# chalked on the shelf's lip under what was bought this time, not floating over it
+				var ch := _lbl("+", Vector2(it.position.x + (minf(stp, isz.x) if stp > 0.0 else isz.x) / 2.0 - 10, it.position.y + isz.y - 6), Vector2(20, 18), 17, UiStyle.font_sc, Color("f0ead8"), HORIZONTAL_ALIGNMENT_CENTER)
+				ch.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+				ch.add_theme_constant_override("outline_size", 4)
 		var n1 := _lbl("%d" % total, Vector2(sx - 60, 96 + 178), Vector2(120, 50), 40, UiStyle.font_bl, Color("f4e2b4"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(n1)
 		var n2 := _lbl("%d usual%s · +%d bought" % [base[key], (" · +%d works" % bonus[key]) if bonus[key] > 0 else "", have], Vector2(x0 + 8, 96 + 720), Vector2(lw - 16, 28), 16, UiStyle.font_it, Color("f6e8c8"), HORIZONTAL_ALIGNMENT_CENTER)

@@ -85,7 +85,7 @@ func _seed_state() -> void:
 	Abbey.buy_unlock("alchemist")
 	m.ostia = 340
 	Abbey.recruit(0)
-	m.roster[0].injuries = ["broken_ribs"]
+	m.roster[0].injuries = ["broken_ribs", "broken_arm"]
 	m.roster[0].stress = 64
 	m.roster[1].deck.append("dread")
 	m.roster[1].stress = 112

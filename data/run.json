@@ -638,6 +638,11 @@
    "name": "Torn Tendon",
    "text": "-1 Might until treated.",
    "might": -1
+  },
+  "broken_arm": {
+   "name": "Broken Arm",
+   "text": "-2 Armor until treated.",
+   "armor": -2
   }
  },
  "talents": {

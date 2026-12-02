@@ -7,6 +7,7 @@
 const { Art, G, INK, smooth, poly, blob } = require('../gr');
 const { dressing, mix, dark, light } = require('./kit');
 const fs = require('fs');
+const PI_ = require('./props_ink');
 const f = n => +(+n).toFixed(1);
 fs.mkdirSync('grim/hub', { recursive: true });
 
@@ -333,7 +334,7 @@ function signBoard(kind, x0, x1, y0, y1, z) {
   let o = '';
   // the board: two planks, a chipped edge, grain, an iron strap over the top, nail heads, a faded painted field
   o += `<path d="${path([[0.02, 0.0], [0.98, 0.02], [1.0, 0.5], [0.97, 1.0], [0.55, 0.97], [0.5, 1.0], [0.03, 0.98], [0.0, 0.5]])}" fill="#5a4630" stroke="${INK}" stroke-width="${f(lw * 1.4)}"/>`;
-  o += `<path d="${path([[0.07, 0.1], [0.93, 0.11], [0.93, 0.9], [0.07, 0.89]])}" fill="${SIGN_PAINT[kind]}" opacity="0.92"/>`;
+  o += `<path d="${path([[0.07, 0.1], [0.93, 0.11], [0.93, 0.9], [0.07, 0.89]])}" fill="${light(SIGN_PAINT[kind], 0.2)}" opacity="0.92"/>`;
   o += `<path d="${path([[0.07, 0.1], [0.93, 0.11], [0.93, 0.9], [0.07, 0.89]])}" fill="none" stroke="#c8a870" stroke-width="${f(lw * 0.7)}" opacity="0.55"/>`;
   o += `<path d="${path([[0.0, 0.5], [1.0, 0.5]], false)}" stroke="${INK}" stroke-width="${f(lw * 0.6)}" opacity="0.6"/>`;
   for (let k = 0; k < 6; k++) { const v = 0.15 + R() * 0.7; o += `<path d="${path([[0.04, v], [0.25 + R() * 0.3, v + (R() - 0.5) * 0.04]], false)}" stroke="#2a1e14" stroke-width="${f(lw * 0.4)}" opacity="0.35"/>`; }
@@ -342,40 +343,12 @@ function signBoard(kind, x0, x1, y0, y1, z) {
   const c = (u, v, r, fill, sw = 1) => { const [x, y] = E(u, v); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * W)}" fill="${fill}" stroke="${INK}" stroke-width="${f(lw * sw)}"/>`; };
   const P_ = (pts, fill, sw = 1, close = true) => `<path d="${path(pts, close)}" fill="${close ? fill : 'none'}" stroke="${close ? INK : fill}" stroke-width="${f(lw * sw)}" stroke-linejoin="round" stroke-linecap="round"/>`;
   const BONE = '#d8ccae', IRONP = '#8a8a86', RED = '#9a2a1a';
-  if (kind === 'smithy') {
-    o += P_([[0.18, 0.56], [0.78, 0.56], [0.86, 0.6], [0.66, 0.64], [0.6, 0.72], [0.66, 0.82], [0.32, 0.82], [0.38, 0.72], [0.3, 0.64], [0.18, 0.62]], IRONP);
-    o += P_([[0.3, 0.2], [0.6, 0.5]], '#8a6a44', 3, false) + P_([[0.52, 0.38], [0.66, 0.24], [0.74, 0.32], [0.6, 0.46]], IRONP);
-    for (const [u, v] of [[0.72, 0.48], [0.8, 0.42], [0.76, 0.52]]) o += c(u, v, 0.015, '#f0a040', 0.4);
-  } else if (kind === 'infirmarium') {
-    o += P_([[0.24, 0.48], [0.76, 0.48], [0.7, 0.72], [0.58, 0.8], [0.42, 0.8], [0.3, 0.72]], BONE);
-    o += P_([[0.36, 0.86], [0.64, 0.86]], BONE, 2, false);
-    o += P_([[0.56, 0.52], [0.72, 0.16]], '#8a7a5a', 4, false);
-    o += `<path d="M${f(E(0.36, 0.2)[0])} ${f(E(0.36, 0.2)[1])} q${f(W * 0.06)} ${f(H * 0.12)} 0 ${f(H * 0.16)} q${f(-W * 0.06)} ${f(-H * 0.04)} 0 ${f(-H * 0.16)} Z" fill="${RED}" stroke="${INK}" stroke-width="${f(lw)}"/>`;
-  } else if (kind === 'scriptorium') {
-    o += P_([[0.14, 0.5], [0.48, 0.44], [0.5, 0.8], [0.16, 0.84]], BONE) + P_([[0.5, 0.44], [0.86, 0.5], [0.84, 0.84], [0.5, 0.8]], BONE);
-    for (let r = 0; r < 4; r++) { o += P_([[0.2, 0.56 + r * 0.06], [0.42, 0.52 + r * 0.06]], '#2a201a', 0.6, false) + P_([[0.56, 0.52 + r * 0.06], [0.8, 0.56 + r * 0.06]], '#2a201a', 0.6, false); }
-    o += P_([[0.62, 0.66], [0.84, 0.14], [0.9, 0.18], [0.66, 0.66]], '#e8e0cc') + c(0.24, 0.22, 0.05, '#1a1410');
-  } else if (kind === 'chapter') {
-    o += P_([[0.2, 0.18], [0.8, 0.18], [0.8, 0.66], [0.2, 0.66]], BONE);
-    for (let r = 0; r < 4; r++) o += P_([[0.28, 0.28 + r * 0.09], [0.72, 0.28 + r * 0.09]], '#2a201a', 0.6, false);
-    o += P_([[0.44, 0.66], [0.4, 0.82]], RED, 1.6, false) + P_([[0.56, 0.66], [0.6, 0.82]], RED, 1.6, false) + c(0.5, 0.82, 0.09, RED, 1.2) + c(0.5, 0.82, 0.04, '#6a140e', 0.6);
-  } else if (kind === 'cellarium') {
-    o += P_([[0.3, 0.2], [0.7, 0.2], [0.78, 0.5], [0.7, 0.82], [0.3, 0.82], [0.22, 0.5]], '#7a5a34');
-    for (const v of [0.3, 0.72]) o += P_([[0.26, v], [0.74, v]], '#2e2c2a', 2.4, false);
-    for (const u of [0.4, 0.5, 0.6]) o += P_([[u, 0.21], [u + (u - 0.5) * 0.3, 0.5], [u, 0.81]], '#3a2818', 0.6, false);
-    o += P_([[0.48, 0.62], [0.58, 0.62], [0.58, 0.7], [0.53, 0.7]], IRONP, 0.8);
-  } else if (kind === 'sacristy') {
-    // the chalice: a holy thing, so gilt is allowed here
-    o += P_([[0.3, 0.22], [0.7, 0.22], [0.64, 0.42], [0.54, 0.5], [0.54, 0.68], [0.66, 0.8], [0.34, 0.8], [0.46, 0.68], [0.46, 0.5], [0.36, 0.42]], '#c8a050');
-    o += c(0.5, 0.58, 0.04, '#a8803a', 0.8) + P_([[0.5, 0.08], [0.5, 0.18]], BONE, 1.6, false) + P_([[0.46, 0.11], [0.54, 0.11]], BONE, 1.6, false);
-  } else if (kind === 'almonry') {
-    o += P_([[0.16, 0.56], [0.6, 0.56], [0.54, 0.76], [0.22, 0.76]], '#8a6a44') + P_([[0.18, 0.56], [0.58, 0.56]], '#3a2818', 1, false);
-    o += `<path d="M${f(E(0.5, 0.5)[0])} ${f(E(0.5, 0.5)[1])} Q${f(E(0.52, 0.2)[0])} ${f(E(0.52, 0.2)[1])} ${f(E(0.7, 0.2)[0])} ${f(E(0.7, 0.2)[1])} Q${f(E(0.88, 0.2)[0])} ${f(E(0.88, 0.2)[1])} ${f(E(0.86, 0.5)[0])} ${f(E(0.86, 0.5)[1])} Z" fill="#a8743a" stroke="${INK}" stroke-width="${f(lw)}"/>`;
-    o += P_([[0.62, 0.3], [0.68, 0.26]], '#5a3a1a', 1, false) + P_([[0.72, 0.32], [0.78, 0.28]], '#5a3a1a', 1, false);
-  } else if (kind === 'guesthouse') {
-    o += c(0.3, 0.5, 0.12, 'none', 2.4) + c(0.3, 0.5, 0.12, 'none', 0) + `<circle cx="${f(E(0.3, 0.5)[0])}" cy="${f(E(0.3, 0.5)[1])}" r="${f(W * 0.12)}" fill="none" stroke="${IRONP}" stroke-width="${f(lw * 1.4)}"/>`;
-    o += P_([[0.42, 0.5], [0.84, 0.5]], IRONP, 2.6, false) + P_([[0.72, 0.5], [0.72, 0.64], [0.78, 0.64], [0.78, 0.58], [0.84, 0.58], [0.84, 0.5]], IRONP, 1);
-  }
+  // the emblem: the same shaded, inked props as the panels (props_ink.js; 2026-12-02, Cole: the flat shapes read as
+  // shapes, the bread as a half circle). Drawn into the Art and lifted back out, so the board stays one string.
+  const n0 = a.body.length, [bx, by] = E(0.5, 0.87), es = Math.min(W * 0.8 / 112, H * 0.8 / 100);
+  if (kind === 'almonry') { PI_.bowl(a, bx - 30 * es, by - 4 * es, es * 0.5, R); PI_.loaf(a, bx + 8 * es, by, es * 0.95, R); }
+  else ({ smithy: PI_.anvil, infirmarium: PI_.mortar, scriptorium: PI_.book, chapter: PI_.charter, cellarium: PI_.cask, sacristy: PI_.chalice, guesthouse: PI_.key })[kind](a, bx, by, es, R);
+  o += a.body.splice(n0).join(''); a.tags.splice(n0);
   o += `<path d="${path([[0.0, 0.0], [1.0, 0.02], [1.0, 1.0], [0.0, 1.0]])}" fill="url(#grimeF)" opacity="0.35"/>`; // weathered
   return o;
 }

@@ -4,12 +4,14 @@
 // Usage: node grim/panels.js  -> grim/panels/*.svg + grim/panels/layout.json
 const { Art, G, INK, smooth, poly, blob } = require('../gr');
 const { mix, dark, light } = require('./kit');
+const PI_ = require('./props_ink');
 const fs = require('fs');
 const f = n => +(+n).toFixed(1);
 const OUT = 'grim/panels';
 fs.mkdirSync(OUT, { recursive: true });
 const W = 1600, H = 1000;
 const LAYOUT = {};
+let L_body = {};
 
 // ================================================================== shared kit
 function kit(seed) {
@@ -311,10 +313,15 @@ function shell(K, bg) {
     const cx = x + 580, cy = ty + 20, cw = 540, ch = h - 330;
     a.raw(`<g transform="rotate(-1.2 ${cx + cw / 2} ${cy + ch / 2})"><rect x="${cx + 8}" y="${cy + 12}" width="${cw}" height="${ch}" fill="#000" opacity="0.4"/>` + K.vellum([[cx, cy], [cx + cw, cy], [cx + cw, cy + ch], [cx, cy + ch]], '#e2d4b0', { bbox: [cx, cy, cw, ch], fox: 30 }) +
       `<path d="M${cx + 24} ${cy + 64} L${cx + cw - 24} ${cy + 64}" stroke="#7a1a14" stroke-width="1.6" opacity="0.7"/>`);
-    // the body diagram in ink at the chart's left
-    const bx = cx + 120, by = cy + 100, s2 = (ch - 140) / 320;
-    const body = `M${bx} ${by} m-16 0 a16 18 0 1 0 32 0 a16 18 0 1 0 -32 0 M${bx - 8} ${by + 16} L${bx - 8} ${by + 28} L${bx - 44} ${by + 40} L${bx - 60} ${by + 130} L${bx - 50} ${by + 132} L${bx - 32} ${by + 60} L${bx - 30} ${by + 150} L${bx - 34} ${by + 300} L${bx - 14} ${by + 300} L${bx} ${by + 170} L${bx + 14} ${by + 300} L${bx + 34} ${by + 300} L${bx + 30} ${by + 150} L${bx + 32} ${by + 60} L${bx + 50} ${by + 132} L${bx + 60} ${by + 130} L${bx + 44} ${by + 40} L${bx + 8} ${by + 28} L${bx + 8} ${by + 16}`;
-    a.raw(`<g transform="translate(${bx} ${by}) scale(${f(s2)}) translate(${-bx} ${-by})"><path d="${body}" fill="none" stroke="#3a2a1c" stroke-width="2.2" opacity="0.75"/><path d="M${bx} ${by + 40} L${bx} ${by + 160}" stroke="#3a2a1c" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/></g></g>`);
+    // the Wound Man in brown ink at the chart's left (2026-12-02, Cole: the outline figure read cartoony; the game marks
+    // the patient's injuries on him)
+    const body = PI_.woundMan(a, cx + 120, cy + 460, 378, R);
+    a.raw('</g>');
+    { // the regions, carried through the chart's tilt into panel space for the injury marks
+      const ox = cx + cw / 2, oy = cy + ch / 2, t = -1.2 * Math.PI / 180, c = Math.cos(t), s_ = Math.sin(t);
+      const rot = ([px, py]) => [+(ox + (px - ox) * c - (py - oy) * s_).toFixed(1), +(oy + (px - ox) * s_ + (py - oy) * c).toFixed(1)];
+      for (const n in body) { body[n].c = rot(body[n].c); for (const sh of body[n].s) sh.p = sh.p.map(rot).flat(); }
+      L_body = body; }   // closes the chart's tilt
     for (const [px, py] of [[cx + 16, cy + 14], [cx + cw - 16, cy + 18]]) a.raw(`<circle cx="${px}" cy="${py}" r="8" fill="url(#ironG)" stroke="${INK}" stroke-width="1.4"/><circle cx="${px - 2}" cy="${py - 2}" r="2.4" fill="#fff" opacity="0.5"/>`);
     // tools laid on the linen to the right of the chart
     const tx = x + w - 300, tY = y + h - 34;
@@ -323,12 +330,10 @@ function shell(K, bg) {
     a.raw(`<rect x="${tx + 196}" y="${tY - 72}" width="70" height="36" rx="9" fill="#5a3e26" stroke="${INK}" stroke-width="2.4" transform="rotate(-13 ${tx + 231} ${tY - 54})"/>`);
     a.raw(`<path d="M${tx + 40} ${tY - 120} L${tx + 210} ${tY - 150}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${tx + 40} ${tY - 120} L${tx + 210} ${tY - 150}" stroke="#c8c4bc" stroke-width="3" stroke-linecap="round"/><path d="M${tx + 150} ${tY - 140} L${tx + 210} ${tY - 150}" stroke="#4a3220" stroke-width="7" stroke-linecap="round"/>`);
     // the basin of leeches and a bandage roll at the left foot
-    const qx = x + 300, qy = y + h - 80;
-    a.raw(`<ellipse cx="${qx}" cy="${qy + 10}" rx="96" ry="30" fill="#000" opacity="0.4"/><ellipse cx="${qx}" cy="${qy}" rx="90" ry="30" fill="url(#ironG)" stroke="${INK}" stroke-width="2.4"/><ellipse cx="${qx}" cy="${qy - 6}" rx="72" ry="19" fill="#3a1410"/><ellipse cx="${qx - 20}" cy="${qy - 10}" rx="30" ry="6" fill="#8a3a2a" opacity="0.4"/>`);
-    for (let k = 0; k < 6; k++) { const lx2 = qx - 50 + R() * 100, ly2 = qy - 12 + R() * 12; a.raw(`<path d="M${f(lx2)} ${f(ly2)} q10 -8 22 -2" stroke="#0a0604" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${f(lx2 + 2)} ${f(ly2 - 2)} q8 -6 16 -2" stroke="#4a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/>`); }
-    a.raw(`<ellipse cx="${x + 140}" cy="${y + h - 70}" rx="44" ry="44" fill="#d8d0bc" stroke="${INK}" stroke-width="2.4"/>` + [36, 26, 16, 7].map(r => `<circle cx="${x + 140}" cy="${y + h - 70}" r="${r}" fill="none" stroke="#9a907a" stroke-width="1.4"/>`).join('') + `<path d="M${x + 180} ${y + h - 60} q60 10 120 -6" stroke="#d8d0bc" stroke-width="18" fill="none"/><path d="M${x + 180} ${y + h - 60} q60 10 120 -6" stroke="${INK}" stroke-width="1.2" fill="none"/>` + K.soft(x + 250, y + h - 60, 24, '#7a1410', 0.5));
+    PI_.basin(a, x + 320, y + h - 70, 1, R);
+    PI_.bandage(a, x + 120, y + h - 34, 1.1, R, 120);
   });
-  K.write('infirmarium', Object.assign(L, { patients: [120, 420, 420, 460], chart: [870, 470, 310, 400], services: [1190, 420, 290, 420] }));
+  K.write('infirmarium', Object.assign(L, { body: L_body, patients: [120, 420, 420, 460], chart: [870, 470, 310, 400], services: [1190, 420, 290, 420] }));
 }
 // Cellarium: the tally board, four lanes of notched sticks and peg holes, chalk totals on a slate
 {
@@ -345,18 +350,15 @@ function shell(K, bg) {
       a.raw(`<rect x="${f(lx + 18)}" y="${y + 48}" width="${f(lw - 36)}" height="${h - 96}" fill="url(#vig)"/>`);
       // a long tally stick, notched along its length
       const sx = lx + lw / 2;
-      a.raw(`<rect x="${f(sx - 14)}" y="${y + 230}" width="28" height="${h - 360}" rx="6" fill="#b89868" stroke="${INK}" stroke-width="2"/><rect x="${f(sx - 14)}" y="${y + 230}" width="10" height="${h - 360}" rx="4" fill="#e8d0a0" opacity="0.35"/>`);
-      // the stick is cut plain: the game notches it, one notch for every one counted (2026-12-02 review)
-      // peg holes down each side
-      for (let n = 0; n < 8; n++) for (const dx of [-lw * 0.32, lw * 0.32]) a.raw(`<circle cx="${f(sx + dx)}" cy="${f(y + 250 + n * ((h - 400) / 8))}" r="7" fill="#0a0604" stroke="#6a5038" stroke-width="1.2"/>`);
-      a.raw(`<circle cx="${f(sx)}" cy="${y + 196}" r="9" fill="url(#ironG)" stroke="${INK}" stroke-width="1.6"/><path d="M${f(sx)} ${y + 204} L${f(sx)} ${y + 230}" stroke="#8a7a5a" stroke-width="2"/>`);
+      // three shelves across the lane: what the company takes lies on them, one for every one counted (the game sets them out)
+      for (const sy2 of [y + 330, y + 470, y + 610]) a.raw(K.oak(lx + 24, sy2, lw - 48, 14, '#5a3e26', 10) + `<rect x="${f(lx + 24)}" y="${sy2 + 14}" width="${f(lw - 48)}" height="6" fill="#000" opacity="0.45"/>`);
       // what the lane counts, drawn at its head: bread, candles, a tincture, a pry-bar and keys
       const hy = y + 170;
       a.raw(K.soft(sx, hy - 50, 90, '#ffd8a0', 0.08));
-      if (k === 0) { for (const [dx, dy, ww] of [[-40, 0, 44], [26, 4, 52], [-6, -30, 48]]) a.raw(`<path d="M${f(sx + dx - ww)} ${f(hy + dy)} Q${f(sx + dx - ww)} ${f(hy + dy - 46)} ${f(sx + dx)} ${f(hy + dy - 50)} Q${f(sx + dx + ww)} ${f(hy + dy - 46)} ${f(sx + dx + ww)} ${f(hy + dy)} Z" fill="url(#brd)" stroke="${INK}" stroke-width="2.4"/><path d="M${f(sx + dx - ww * 0.5)} ${f(hy + dy - 36)} l${f(ww * 0.25)} 14 M${f(sx + dx)} ${f(hy + dy - 42)} l${f(ww * 0.25)} 14 M${f(sx + dx + ww * 0.45)} ${f(hy + dy - 34)} l${f(ww * 0.2)} 12" stroke="#4a2a10" stroke-width="2"/><path d="M${f(sx + dx - ww * 0.6)} ${f(hy + dy - 34)} Q${f(sx + dx)} ${f(hy + dy - 50)} ${f(sx + dx + ww * 0.5)} ${f(hy + dy - 36)}" stroke="#e8c890" stroke-width="2" fill="none" opacity="0.5"/>`); }
-      if (k === 1) { for (let c = 0; c < 7; c++) { const cx2 = sx - 54 + c * 18, ch2 = 70 + (c % 3) * 14; a.raw(`<rect x="${f(cx2 - 7)}" y="${f(hy - ch2)}" width="14" height="${ch2}" fill="#e0d4b0" stroke="${INK}" stroke-width="1.4"/><path d="M${f(cx2 - 3)} ${f(hy - ch2 + 6)} l0 ${f(ch2 - 12)}" stroke="#fff8e8" stroke-width="2" opacity="0.5"/><path d="M${f(cx2)} ${f(hy - ch2)} l0 -6" stroke="${INK}" stroke-width="1.4"/>`); } a.raw(`<path d="M${f(sx - 64)} ${f(hy - 34)} Q${f(sx)} ${f(hy - 26)} ${f(sx + 64)} ${f(hy - 34)}" stroke="#8a6a3a" stroke-width="4" fill="none"/>`); }
-      if (k === 2) { for (const [dx, col, hh] of [[-36, '#2a4a3a', 80], [10, '#6a2a1a', 104], [50, '#5a4a6a', 70]]) a.raw(`<path d="M${f(sx + dx - 18)} ${hy} Q${f(sx + dx - 26)} ${f(hy - hh * 0.5)} ${f(sx + dx - 8)} ${f(hy - hh * 0.75)} L${f(sx + dx - 6)} ${f(hy - hh)} L${f(sx + dx + 6)} ${f(hy - hh)} L${f(sx + dx + 8)} ${f(hy - hh * 0.75)} Q${f(sx + dx + 26)} ${f(hy - hh * 0.5)} ${f(sx + dx + 18)} ${hy} Z" fill="${col}" stroke="${INK}" stroke-width="2"/><path d="M${f(sx + dx - 10)} ${f(hy - 10)} l0 ${f(-hh * 0.4)}" stroke="#fff6e0" stroke-width="2.4" opacity="0.4"/><rect x="${f(sx + dx - 8)}" y="${f(hy - hh - 10)}" width="16" height="11" fill="#6a4a2a" stroke="${INK}" stroke-width="1.2"/>`); }
-      if (k === 3) { a.raw(`<path d="M${f(sx - 60)} ${f(hy - 10)} L${f(sx + 50)} ${f(hy - 80)} q14 -6 10 10" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M${f(sx - 60)} ${f(hy - 10)} L${f(sx + 50)} ${f(hy - 80)} q14 -6 10 10" stroke="#4a4642" stroke-width="8" fill="none" stroke-linecap="round"/>`); for (const [dx, dy] of [[-30, -60], [-10, -70], [10, -62]]) a.raw(`<circle cx="${f(sx + dx)}" cy="${f(hy + dy)}" r="10" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="${f(sx + dx)}" cy="${f(hy + dy)}" r="10" fill="none" stroke="#a8842a" stroke-width="3"/><path d="M${f(sx + dx)} ${f(hy + dy + 10)} l0 30 l8 0 m-8 -8 l6 0" stroke="#a8842a" stroke-width="3.4" fill="none"/>`); }
+      if (k === 0) { PI_.loaf(a, sx - 34, hy + 4, 0.8, R); PI_.loaf(a, sx + 30, hy + 8, 0.9, R, { crust: '#7a4a22' }); PI_.loaf(a, sx - 4, hy - 26, 0.75, R, { crust: '#9a5e2c' }); }
+      if (k === 1) { for (let c = 0; c < 6; c++) PI_.candle(a, sx - 50 + c * 20, hy + (c % 2) * 3, 0.9, R, { h: 62 + (c % 3) * 12 }); a.raw(`<path d="M${f(sx - 62)} ${f(hy - 30)} Q${f(sx)} ${f(hy - 22)} ${f(sx + 62)} ${f(hy - 30)}" stroke="#8a6a3a" stroke-width="4" fill="none"/>`); }
+      if (k === 2) { PI_.bottle(a, sx - 36, hy, 0.8, R, { col: '#2a4a3a', h: 96 }); PI_.bottle(a, sx + 38, hy + 2, 0.75, R, { col: '#5a4a6a', h: 86 }); PI_.bottle(a, sx, hy + 6, 0.95, R, { col: '#6a2a1a', h: 110 }); }
+      if (k === 3) { PI_.tools(a, sx, hy, 0.9, R); }
     }
     // the slate on the right with chalk smears
     const sx = x + w - 320, sy = y + 60;
@@ -481,5 +483,11 @@ sprite('portrait', 200, 240, (a) => {
   for (const t of [0, 90, 180, 270]) { const r = t * Math.PI / 180; a.raw(a.rivet(100 + Math.cos(r) * 94, 120 + Math.sin(r) * 114, 4)); }
 });
 
+// the cellarium's provisions, one of each, set on the lane shelves by the game (2026-12-02, Cole: the tally sticks
+// did not say what you are taking)
+sprite('cel_food', 112, 84, (a, R) => PI_.loaf(a, 56, 74, 1.05, R));
+sprite('cel_light', 60, 120, (a, R) => PI_.candle(a, 30, 112, 1.05, R, { h: 92 }));
+sprite('cel_medicine', 70, 130, (a, R) => PI_.bottle(a, 35, 122, 1.1, R, { col: ['#2a4a3a', '#6a2a1a', '#5a4a6a'][0], h: 104 }));
+sprite('cel_tools', 150, 110, (a, R) => PI_.tools(a, 75, 100, 1.05, R));
 fs.writeFileSync(`${OUT}/layout.json`, JSON.stringify(LAYOUT, null, 1));
 console.log('panels:', Object.keys(LAYOUT).join(' '));

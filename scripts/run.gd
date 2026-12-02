@@ -300,7 +300,7 @@ static func stats(h: Dictionary) -> Dictionary:
 	add.call(Abbey.reason_stats(h))
 	for inj in h.injuries:
 		var d: Dictionary = C.injuries[inj]
-		for k in ["max_hp", "stress_res", "might"]:
+		for k in ["max_hp", "stress_res", "might", "armor"]:
 			if d.has(k):
 				s[k] = s.get(k, 0) + d[k]
 	s["max_hp"] = s.get("max_hp", 0) + 4 * (int(h.level) - 1)
@@ -349,7 +349,7 @@ static func combat_setup() -> Dictionary:
 		var st := stats(h)
 		energy += int(st.get("energy", 0))
 		var row := {"index": i, "key": h.key, "max_hp": max_hp(h), "hp": min(h.hp, max_hp(h)), "stress": h.stress, "resolve": h.resolve,
-			"deck": full_deck(h), "grit": grit(h), "armor": int(Data.HEROES[h.key].armor) + int(st.get("armor", 0)), "stats": st, "passives": passives(h), "sub": h.get("subclass", "")}
+			"deck": full_deck(h), "grit": grit(h), "armor": max(0, int(Data.HEROES[h.key].armor) + int(st.get("armor", 0))), "stats": st, "passives": passives(h), "sub": h.get("subclass", "")}
 		if h.has("attuned"):
 			row.attuned = int(h.attuned)
 		hs.append(row)
