@@ -320,6 +320,79 @@ function smoke(pts, w, op = 0.22, col = '#3e3a36') {
   return `<g filter="url(#rough)"><path d="${smooth(pts, false, 0.8)}" stroke="${col}" stroke-width="${f(w)}" fill="none" stroke-linecap="round" opacity="${op}"/><path d="${smooth(pts, false, 0.8)}" stroke="${col}" stroke-width="${f(w * 0.55)}" fill="none" stroke-linecap="round" opacity="${f(op * 0.9)}"/></g>`;
 }
 const lantern = (x, y, s, w) => (w ? (addLight(w[0], w[1], w[2], w[3] || 0.5, w[4] || 4, [1.0, 0.68, 0.36]), '') : '') + a.glow(x, y, s * 3.2, GLOW, 0.55) + `<path d="M${f(x)} ${f(y - s * 1.6)} L${f(x)} ${f(y - s * 0.9)}" stroke="${INK}" stroke-width="${f(Math.max(1, s * 0.12))}"/><g class="em"><path d="M${f(x - s * 0.45)} ${f(y - s * 0.9)} L${f(x + s * 0.45)} ${f(y - s * 0.9)} L${f(x + s * 0.38)} ${f(y + s * 0.6)} L${f(x - s * 0.38)} ${f(y + s * 0.6)} Z" fill="#ffd486" stroke="${INK}" stroke-width="${f(Math.max(1, s * 0.14))}"/></g><path d="M${f(x)} ${f(y - s * 0.9)} L${f(x)} ${f(y + s * 0.6)}" stroke="${INK}" stroke-width="${f(Math.max(0.8, s * 0.08))}"/><path d="M${f(x - s * 0.55)} ${f(y - s * 0.9)} L${f(x)} ${f(y - s * 1.3)} L${f(x + s * 0.55)} ${f(y - s * 0.9)} Z" fill="#2a2622" stroke="${INK}" stroke-width="${f(Math.max(0.8, s * 0.1))}"/>`;
+
+// ------------------------------------------------------------------ trade signs (2026-12-02, Cole: every door that opens
+// has its sign). A painted board on two chains from a wrought bracket, the emblem in the plain shapes a passer-by who
+// cannot read knows: anvil and hammer, mortar, quill and book, charter and seal, cask, chalice, bowl and loaf, key.
+// Boards hang in a plane facing the court (constant Z), so each is a true rectangle on screen.
+const SIGN_PAINT = { smithy: '#3a2a22', infirmarium: '#2e3a2e', scriptorium: '#3a2420', chapter: '#4a1a14', cellarium: '#2e2a20', sacristy: '#22283a', almonry: '#3a3020', guesthouse: '#2a3034' };
+function signBoard(kind, x0, x1, y0, y1, z) {
+  const [sx0, sy1] = P(x0, y1, z), [sx1, sy0] = P(x1, y0, z), W = Math.abs(sx1 - sx0), H = Math.abs(sy0 - sy1), X0 = Math.min(sx0, sx1), Y0 = Math.min(sy0, sy1);
+  const E = (u, v) => [X0 + u * W, Y0 + v * H], q = pts => pts.map(([u, v]) => E(u, v)), lw = Math.max(1, W * 0.025);
+  const path = (pts, close = true) => 'M' + q(pts).map(p => `${f(p[0])} ${f(p[1])}`).join(' L') + (close ? ' Z' : '');
+  let o = '';
+  // the board: two planks, a chipped edge, grain, an iron strap over the top, nail heads, a faded painted field
+  o += `<path d="${path([[0.02, 0.0], [0.98, 0.02], [1.0, 0.5], [0.97, 1.0], [0.55, 0.97], [0.5, 1.0], [0.03, 0.98], [0.0, 0.5]])}" fill="#5a4630" stroke="${INK}" stroke-width="${f(lw * 1.4)}"/>`;
+  o += `<path d="${path([[0.07, 0.1], [0.93, 0.11], [0.93, 0.9], [0.07, 0.89]])}" fill="${SIGN_PAINT[kind]}" opacity="0.92"/>`;
+  o += `<path d="${path([[0.07, 0.1], [0.93, 0.11], [0.93, 0.9], [0.07, 0.89]])}" fill="none" stroke="#c8a870" stroke-width="${f(lw * 0.7)}" opacity="0.55"/>`;
+  o += `<path d="${path([[0.0, 0.5], [1.0, 0.5]], false)}" stroke="${INK}" stroke-width="${f(lw * 0.6)}" opacity="0.6"/>`;
+  for (let k = 0; k < 6; k++) { const v = 0.15 + R() * 0.7; o += `<path d="${path([[0.04, v], [0.25 + R() * 0.3, v + (R() - 0.5) * 0.04]], false)}" stroke="#2a1e14" stroke-width="${f(lw * 0.4)}" opacity="0.35"/>`; }
+  o += `<path d="${path([[0.0, 0.0], [1.0, 0.02], [1.0, 0.08], [0.0, 0.06]])}" fill="#2e2c2a" stroke="${INK}" stroke-width="${f(lw * 0.6)}"/>`;
+  for (const u of [0.05, 0.95]) { const [nx, ny] = E(u, 0.04); o += `<circle cx="${f(nx)}" cy="${f(ny)}" r="${f(lw * 0.9)}" fill="#8a8680"/>`; }
+  const c = (u, v, r, fill, sw = 1) => { const [x, y] = E(u, v); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * W)}" fill="${fill}" stroke="${INK}" stroke-width="${f(lw * sw)}"/>`; };
+  const P_ = (pts, fill, sw = 1, close = true) => `<path d="${path(pts, close)}" fill="${close ? fill : 'none'}" stroke="${close ? INK : fill}" stroke-width="${f(lw * sw)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const BONE = '#d8ccae', IRONP = '#8a8a86', RED = '#9a2a1a';
+  if (kind === 'smithy') {
+    o += P_([[0.18, 0.56], [0.78, 0.56], [0.86, 0.6], [0.66, 0.64], [0.6, 0.72], [0.66, 0.82], [0.32, 0.82], [0.38, 0.72], [0.3, 0.64], [0.18, 0.62]], IRONP);
+    o += P_([[0.3, 0.2], [0.6, 0.5]], '#8a6a44', 3, false) + P_([[0.52, 0.38], [0.66, 0.24], [0.74, 0.32], [0.6, 0.46]], IRONP);
+    for (const [u, v] of [[0.72, 0.48], [0.8, 0.42], [0.76, 0.52]]) o += c(u, v, 0.015, '#f0a040', 0.4);
+  } else if (kind === 'infirmarium') {
+    o += P_([[0.24, 0.48], [0.76, 0.48], [0.7, 0.72], [0.58, 0.8], [0.42, 0.8], [0.3, 0.72]], BONE);
+    o += P_([[0.36, 0.86], [0.64, 0.86]], BONE, 2, false);
+    o += P_([[0.56, 0.52], [0.72, 0.16]], '#8a7a5a', 4, false);
+    o += `<path d="M${f(E(0.36, 0.2)[0])} ${f(E(0.36, 0.2)[1])} q${f(W * 0.06)} ${f(H * 0.12)} 0 ${f(H * 0.16)} q${f(-W * 0.06)} ${f(-H * 0.04)} 0 ${f(-H * 0.16)} Z" fill="${RED}" stroke="${INK}" stroke-width="${f(lw)}"/>`;
+  } else if (kind === 'scriptorium') {
+    o += P_([[0.14, 0.5], [0.48, 0.44], [0.5, 0.8], [0.16, 0.84]], BONE) + P_([[0.5, 0.44], [0.86, 0.5], [0.84, 0.84], [0.5, 0.8]], BONE);
+    for (let r = 0; r < 4; r++) { o += P_([[0.2, 0.56 + r * 0.06], [0.42, 0.52 + r * 0.06]], '#2a201a', 0.6, false) + P_([[0.56, 0.52 + r * 0.06], [0.8, 0.56 + r * 0.06]], '#2a201a', 0.6, false); }
+    o += P_([[0.62, 0.66], [0.84, 0.14], [0.9, 0.18], [0.66, 0.66]], '#e8e0cc') + c(0.24, 0.22, 0.05, '#1a1410');
+  } else if (kind === 'chapter') {
+    o += P_([[0.2, 0.18], [0.8, 0.18], [0.8, 0.66], [0.2, 0.66]], BONE);
+    for (let r = 0; r < 4; r++) o += P_([[0.28, 0.28 + r * 0.09], [0.72, 0.28 + r * 0.09]], '#2a201a', 0.6, false);
+    o += P_([[0.44, 0.66], [0.4, 0.82]], RED, 1.6, false) + P_([[0.56, 0.66], [0.6, 0.82]], RED, 1.6, false) + c(0.5, 0.82, 0.09, RED, 1.2) + c(0.5, 0.82, 0.04, '#6a140e', 0.6);
+  } else if (kind === 'cellarium') {
+    o += P_([[0.3, 0.2], [0.7, 0.2], [0.78, 0.5], [0.7, 0.82], [0.3, 0.82], [0.22, 0.5]], '#7a5a34');
+    for (const v of [0.3, 0.72]) o += P_([[0.26, v], [0.74, v]], '#2e2c2a', 2.4, false);
+    for (const u of [0.4, 0.5, 0.6]) o += P_([[u, 0.21], [u + (u - 0.5) * 0.3, 0.5], [u, 0.81]], '#3a2818', 0.6, false);
+    o += P_([[0.48, 0.62], [0.58, 0.62], [0.58, 0.7], [0.53, 0.7]], IRONP, 0.8);
+  } else if (kind === 'sacristy') {
+    // the chalice: a holy thing, so gilt is allowed here
+    o += P_([[0.3, 0.22], [0.7, 0.22], [0.64, 0.42], [0.54, 0.5], [0.54, 0.68], [0.66, 0.8], [0.34, 0.8], [0.46, 0.68], [0.46, 0.5], [0.36, 0.42]], '#c8a050');
+    o += c(0.5, 0.58, 0.04, '#a8803a', 0.8) + P_([[0.5, 0.08], [0.5, 0.18]], BONE, 1.6, false) + P_([[0.46, 0.11], [0.54, 0.11]], BONE, 1.6, false);
+  } else if (kind === 'almonry') {
+    o += P_([[0.16, 0.56], [0.6, 0.56], [0.54, 0.76], [0.22, 0.76]], '#8a6a44') + P_([[0.18, 0.56], [0.58, 0.56]], '#3a2818', 1, false);
+    o += `<path d="M${f(E(0.5, 0.5)[0])} ${f(E(0.5, 0.5)[1])} Q${f(E(0.52, 0.2)[0])} ${f(E(0.52, 0.2)[1])} ${f(E(0.7, 0.2)[0])} ${f(E(0.7, 0.2)[1])} Q${f(E(0.88, 0.2)[0])} ${f(E(0.88, 0.2)[1])} ${f(E(0.86, 0.5)[0])} ${f(E(0.86, 0.5)[1])} Z" fill="#a8743a" stroke="${INK}" stroke-width="${f(lw)}"/>`;
+    o += P_([[0.62, 0.3], [0.68, 0.26]], '#5a3a1a', 1, false) + P_([[0.72, 0.32], [0.78, 0.28]], '#5a3a1a', 1, false);
+  } else if (kind === 'guesthouse') {
+    o += c(0.3, 0.5, 0.12, 'none', 2.4) + c(0.3, 0.5, 0.12, 'none', 0) + `<circle cx="${f(E(0.3, 0.5)[0])}" cy="${f(E(0.3, 0.5)[1])}" r="${f(W * 0.12)}" fill="none" stroke="${IRONP}" stroke-width="${f(lw * 1.4)}"/>`;
+    o += P_([[0.42, 0.5], [0.84, 0.5]], IRONP, 2.6, false) + P_([[0.72, 0.5], [0.72, 0.64], [0.78, 0.64], [0.78, 0.58], [0.84, 0.58], [0.84, 0.5]], IRONP, 1);
+  }
+  o += `<path d="${path([[0.0, 0.0], [1.0, 0.02], [1.0, 1.0], [0.0, 1.0]])}" fill="url(#grimeF)" opacity="0.35"/>`; // weathered
+  return o;
+}
+// a sign hung from a wall in the plane z: bracket out from the wall point along X by `dir`
+function hangSign(kind, wx, y, z, dir, w = 0.8, h = 0.62) {
+  const xa = wx + dir * 0.22, xb = wx + dir * (0.22 + w), xe = wx + dir * (0.4 + w), top = y - 0.12;
+  let o = seg([wx, y, z], [xe, y, z], INK, 6) + seg([wx, y, z], [xe, y, z], '#2e2c2a', 3);
+  o += seg([wx, y - 0.5, z], [wx + dir * 0.55, y, z], INK, 3.6) + seg([wx, y - 0.5, z], [wx + dir * 0.55, y, z], '#2e2c2a', 1.8);
+  { const [ex, ey] = P(xe, y, z), r = K(z) * 0.06; o += `<path d="M${f(ex)} ${f(ey)} q${f(dir * r)} ${f(-r)} 0 ${f(-r * 1.6)} q${f(-dir * r * 0.8)} ${f(r * 0.4)} ${f(-dir * r * 0.2)} ${f(r * 0.8)}" stroke="${INK}" stroke-width="2.6" fill="none"/>`; }
+  for (const xc of [xa + dir * 0.06, xb - dir * 0.06]) o += seg([xc, y, z], [xc, top, z], '#3a3836', 1.6);
+  return o + signBoard(kind, Math.min(xa, xb), Math.max(xa, xb), top - h, top, z);
+}
+// a board fixed flat to a wall that faces the court (the sacristy's front)
+function wallSign(kind, x0, x1, y0, y1, z) {
+  let o = ''; for (const x of [x0 + 0.08, x1 - 0.08]) o += seg([x, y1 + 0.06, z], [x, y1 - 0.04, z], '#2e2c2a', 3);
+  return o + signBoard(kind, x0, x1, y0, y1, z);
+}
 function torch(X, Y, Z, out) {
   const k = K(Z), [wx, wy] = P(X, Y - 0.25, Z), [tx, ty] = P(X + out[0] * 0.28, Y, Z + out[2] * 0.28);
   addLight(X + out[0] * 0.4, Y + 0.3, Z + out[2] * 0.4, 1.3, 6.5, [1.0, 0.56, 0.24]);
@@ -495,6 +568,7 @@ a.layer('bg');
   a.raw(archRing(atS, 0.9, 2.0, 1.9, 0.55, 0.24, STONE2, 7));
   windowOn((s, t) => [x0 + 2.6 + s, t, z0], 0, 0.6, 1.4, 2.6, 'lit');
   a.raw(seg([x0 + 2.65, 1.6, z0], [x0 + 3.15, 1.6, z0], INK, 2) + seg([x0 + 2.75, 1.4, z0], [x0 + 2.75, 2.5, z0], INK, 1.6) + seg([x0 + 3.05, 1.4, z0], [x0 + 3.05, 2.5, z0], INK, 1.6));
+  a.raw(wallSign('sacristy', 6.25, 7.85, 2.78, 3.32, z0 - 0.02));   // over the door
   hot('sacristy', 'Sacristy', [P(4.9, 0, z0 - 0.6), P(7.25, 0, z0 - 0.6), P(7.25, h + 0.5, z0), P(4.9, h + 0.5, z0)]);
   outline('sacristy', [[door, 1], ...stoneTrace(atS, 0.9, 2.0, 1.9, 0.55, 0.24, [0, 0, -1])]);
 }
@@ -531,12 +605,11 @@ function range(side) {
     litHole(d, 15.7, { r: 2.4, op: 0.55, top: '#5a2a0e', bot: '#f6b060' });
     through(d, () => a.raw(seg([9.7, 0.7, 15.2], [9.7, 0.7, 16.2], '#2a160a', 4) + candles(9.7, 15.9, 2, 1.0, 0.3)));
     a.raw(archRing(at, Zs(15.0), Zs(16.4), 2.2, 0.7, 0.25, STONE2, 7));
-    // a bundle of drying herbs and a bowl sign over the door; bandages on a line
-    { const [x, y] = P(9.4, 3.3, 15.7), s = K(15.7); a.raw(seg([9.45, 3.4, 15.7], [9.0, 3.4, 15.7], INK, 3) + `<path d="M${f(x - s * 0.28)} ${f(y)} l${f(-s * 0.05)} ${f(s * 0.35)} M${f(x - s * 0.22)} ${f(y)} l${f(s * 0.02)} ${f(s * 0.4)} M${f(x - s * 0.33)} ${f(y)} l${f(-s * 0.1)} ${f(s * 0.3)}" stroke="#4a5a32" stroke-width="${f(s * 0.05)}"/>`); }
     // awning on two poles
     a.raw(`<path d="${pp([[9.5, 2.9, 13.4], [9.5, 2.9, 16.7], [7.6, 2.3, 16.6], [7.4, 2.2, 13.6]])}" fill="#6e685a" stroke="${INK}" stroke-width="1.4"/>`);
     a.shape({ d: pp([[9.5, 2.9, 13.4], [9.5, 2.9, 17.6], [7.6, 2.3, 17.4], [7.4, 2.2, 13.6]]), fill: 'rgba(0,0,0,0)', depth: 10, hatch: 20, mottle: 0.5, grime: 0.7, ink: 1.2, decals: a.stain(...P(8.4, 2.6, 15.2), 18, '#3a3022', 0.5) + a.stain(...P(8.8, 2.7, 16.6), 10, G.blood, 0.35) });
     for (const z of [13.6, 16.6]) a.raw(seg([7.5, 0, z], [7.5, 2.3, z], INK, 4) + seg([7.5, 0, z], [7.5, 2.3, z], TIMBER, 2.4));
+    a.raw(hangSign('infirmarium', 9.5, 3.95, 14.7, -1));
     hot('infirmarium', 'Infirmarium', [P(9.5, 0, 14.9), P(9.5, 0, 16.9), P(9.5, 3.6, 16.9), P(9.5, 3.6, 14.9)].map((p, i) => i < 2 ? [p[0] - 18, p[1] + 14] : p));
     outline('infirmarium', [[d, 1], ...stoneTrace(at, Zs(15.0), Zs(16.4), 2.2, 0.7, 0.25, [-1, 0, 0])]);
   }
@@ -565,6 +638,7 @@ function range(side) {
     a.raw(lantern(...P(9.2, 5.9, 25.3), 7, [9.2, 5.9, 25.3]) + candles(8.4, 25.9, 2, hT, 0.3));
     // a lamp on a post at the foot of the stair, so the flight reads from the garth
     a.raw(seg([7.25, 0, 21.4], [7.25, 1.9, 21.4], INK, 4.4) + seg([7.25, 0, 21.4], [7.25, 1.9, 21.4], TIMBER, 2.6) + seg([7.25, 1.85, 21.4], [7.05, 1.85, 21.4], INK, 5) + seg([7.25, 1.85, 21.4], [7.05, 1.85, 21.4], INK, 2.4) + lantern(...P(7.05, 1.72, 21.4), 8, [7.05, 1.72, 21.4]));
+    a.raw(hangSign('scriptorium', 9.5, 6.3, 25.0, -1, 1.0, 0.78));   // over the landing at the stair head
     hot('scriptorium', 'Scriptorium', [P(xi - 0.3, 0, zb - 0.3), P(xi - 0.3, 0, 26.6), P(9.5, 6.6, 26.6), P(9.5, 6.6, 24.6), P(xi - 0.3, 1.6, zb - 0.3)]);
     outline('scriptorium', [[side.slice(1)], [d, 1], ...stoneTrace(at, Zs(25.6), Zs(26.5), 5.6, 0.45, 0.2, [-1, 0, 0], 3.8, false)]);
   }
@@ -579,6 +653,7 @@ function range(side) {
     through(d, () => a.raw(seg([9.6, 0.5, zA + 0.2], [9.6, 0.5, zB - 0.2], '#3a2010', 4) + seg([9.7, 0, 19.2], [9.7, 1.3, 19.2], '#2a160a', 4)));
     // two red banners of the house, rubric-stitched, frayed
     for (const z of [zA - 0.35, zB + 0.35]) { const [x0b, y0b] = P(9.45, 3.4, z), [x1b, y1b] = P(9.45, 1.2, z + 0.25); a.raw(`<path d="M${f(x0b - 3)} ${f(y0b)} L${f(x0b + 4)} ${f(y0b)} L${f(x1b + 4)} ${f(y1b)} L${f(x1b)} ${f(y1b - 5)} L${f(x1b - 3)} ${f(y1b)} Z" fill="${G.redD}" stroke="${INK}" stroke-width="1.1"/>`); }
+    a.raw(hangSign('chapter', 9.5, 4.35, 16.95, -1));
     hot('chapter', 'Chapter House', [P(9.5, 0, 17.3), P(9.5, 0, 20.8), P(9.5, 3.8, 20.8), P(9.5, 3.8, 17.3)].map((p, i) => i < 2 ? [p[0] - 14, p[1] + 10] : p));
     outline('chapter', [[d, 1], ...stoneTrace(at, Zs(zA) - 0.3, Zs(zB) + 0.3, 2.4, 1.3, 0.22, [-1, 0, 0]), ...[16.9, 20.5].map(z => [archPts(at, Zs(z), Zs(z) + 0.6, 0.8, 2.2, 0.3, 6), 1])]);
   }
@@ -606,6 +681,7 @@ function range(side) {
     { const [px, py] = P(-8.0, 6.35, 21.8); a.raw(`<circle cx="${f(px)}" cy="${f(py)}" r="7" fill="#3a3632" stroke="${INK}" stroke-width="2"/><circle cx="${f(px)}" cy="${f(py)}" r="2" fill="${INK}"/>`); }
     a.raw(seg([-8.0, 6.3, 21.8], [-8.0, 2.6, 21.8], INK, 3.4) + seg([-8.0, 6.3, 21.8], [-8.0, 2.6, 21.8], '#9a8a68', 1.8) + seg([-7.86, 6.3, 21.8], [-8.4, 0.5, 21.0], '#9a8a68', 1.6));
     sackLater.push([-8.0, 21.8, 1.9]);
+    a.raw(hangSign('cellarium', -9.5, 3.5, 19.9, 1));
     hot('cellarium', 'Cellarium', [P(-8.6, 0, 19.9), P(-8.6, 0, 23.6), P(-9.5, 6.8, 23.6), P(-9.5, 6.8, 19.9)]);
     outline('cellarium', [[d, 1], ...stoneTrace(at, Zs(zA), Zs(zB), 2.4, 0.7, 0.3, [1, 0, 0])]);
   }
@@ -632,10 +708,8 @@ function range(side) {
     a.raw(`<path d="${pp([[xi, 0, za], [xi, 0, zb], [xi, 0.25, zb], [xi, 0.3, 16.2], [xi, 0.22, za]])}" fill="${STONE2}" stroke="${INK}" stroke-width="1.6"/>`);
     for (const z of [za + 0.2, 15.8, 17.0, zb - 0.1]) a.raw(seg([xi + 0.05, 0.2, z], [xi + 0.05, 1.0, z], INK, 3.4) + seg([xi + 0.05, 0.2, z], [xi + 0.05, 1.0, z], '#5a3a2a', 1.8));
     a.raw(seg([xi + 0.05, 1.0, za + 0.2], [xi + 0.05, 0.95, 16.6], INK, 3.4) + seg([xi + 0.05, 0.95, 16.6], [xi + 0.05, 0.7, zb - 0.1], INK, 3.4) + seg([xi + 0.05, 1.0, za + 0.2], [xi + 0.05, 0.95, 16.6], '#6a4a38', 1.8));
-    // an anvil sign on a bracket, scrap iron, a quench barrel
-    { const [x, y] = P(-8.4, 3.3, 14.8), s = K(14.8); a.raw(seg([-9.5, 3.5, 14.8], [-8.0, 3.5, 14.8], INK, 6) + seg([-9.5, 3.5, 14.8], [-8.0, 3.5, 14.8], '#2a2826', 3) + seg([-9.5, 2.8, 14.8], [-8.6, 3.45, 14.8], INK, 3) + `<path d="M${f(x - s * 0.1)} ${f(y)} l0 ${f(s * 0.1)} M${f(x + s * 0.4)} ${f(y)} l0 ${f(s * 0.1)}" stroke="${INK}" stroke-width="2"/>` +
-      `<path d="M${f(x - s * 0.3)} ${f(y + s * 0.1)} l${f(s * 0.9)} 0 l${f(-s * 0.15)} ${f(s * 0.22)} l${f(-s * 0.18)} 0 l0 ${f(s * 0.16)} l${f(s * 0.22)} ${f(s * 0.1)} l${f(-s * 0.7)} 0 l${f(s * 0.22)} ${f(-s * 0.1)} l0 ${f(-s * 0.16)} l${f(-s * 0.2)} ${f(-s * 0.08)} Z" fill="#2e2c2a" stroke="${INK}" stroke-width="2"/><path d="M${f(x - s * 0.2)} ${f(y + s * 0.13)} l${f(s * 0.6)} 0" stroke="#8a8680" stroke-width="1.4" opacity="0.7"/>`); a.raw(lantern(...P(-9.3, 2.4, 14.6), 8, [-9.3, 2.4, 14.6])); }
     a.raw(D.embers(hx, hy - 30, 70, 16));
+    a.raw(hangSign('smithy', -9.5, 3.6, 13.9, 1));
     hot('undercroft', 'Undercroft smithy', [P(-7.6, 0, 14.0), P(-7.9, 0, 18.0), P(-9.5, 4.0, 18.0), P(-9.5, 4.0, 14.0)]);
     outline('undercroft', [[arcPts((u, t) => [-9.5, t, u], 15.4, 17.4, 0.6, 1.0).filter(p => p[1] >= 0)], [arcPts((u, t) => [-9.5, t, u], 15.08, 17.72, 0.6, 1.32).filter(p => p[1] >= 0)], [hole, 1]]);
   }
@@ -826,11 +900,8 @@ add(9.05, () => {
   a.raw(`<path d="${pp([[-5.8, 1.05, zw0 - 0.1], [-5.8, 1.05, zw1 + 0.1], [-5.45, 1.05, zw1 + 0.1], [-5.45, 1.05, zw0 - 0.1]])}" fill="#6a5440" stroke="${INK}" stroke-width="1.4"/>`);
   for (const z of [6.85, 7.25, 7.6]) { const [x, y] = P(-5.62, 1.05, z), s = K(z); a.raw(`<path d="${blob(x, y - s * 0.06, s * 0.09, R, 7, 0.2)}" fill="#7a4e26" stroke="${INK}" stroke-width="1.2"/><path d="M${f(x - s * 0.06)} ${f(y - s * 0.1)} q${f(s * 0.06)} ${f(-s * 0.04)} ${f(s * 0.12)} 0" stroke="#c8985a" stroke-width="1.4" fill="none"/><path d="M${f(x - s * 0.03)} ${f(y - s * 0.07)} l${f(s * 0.03)} ${f(-s * 0.03)} M${f(x + s * 0.01)} ${f(y - s * 0.06)} l${f(s * 0.03)} ${f(-s * 0.03)}" stroke="#3a2210" stroke-width="1"/>`); }
   a.raw(seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], INK, 3.4) + seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], TIMBER, 2));
-  // the dole sign: a bowl and loaf painted on a board, a chalked tally of the day's mouths
-  { const s = K(5.9); const sg = [at(5.5 - 3, 2.5), at(6.3 - 3, 2.5), at(6.3 - 3, 3.2), at(5.5 - 3, 3.2)]; a.raw(`<path d="${pp(sg)}" fill="#7a6a50" stroke="${INK}" stroke-width="1.6"/>`); const [x, y] = P(-5.8, 2.85, 5.9); a.raw(`<path d="M${f(x - s * 0.12)} ${f(y - s * 0.02)} q${f(s * 0.12)} ${f(s * 0.14)} ${f(s * 0.24)} 0 Z" fill="#3a2a1e"/><ellipse cx="${f(x + s * 0.02)}" cy="${f(y - s * 0.08)}" rx="${f(s * 0.07)}" ry="${f(s * 0.04)}" fill="#a8783e" stroke="${INK}" stroke-width="1"/>`);
-    for (let i = 0; i < 4; i++) { const [tx, ty] = P(-5.8, 1.9, 4.2 + i * 0.12); a.raw(`<path d="M${f(tx)} ${f(ty)} l0 ${f(-K(4.2) * 0.3)}" stroke="#d8d0c0" stroke-width="2" opacity="0.7"/>`); }
-    { const [tx, ty] = P(-5.8, 1.85, 4.15), [ux, uy] = P(-5.8, 2.15, 4.75); a.raw(`<path d="M${f(tx)} ${f(ty)} L${f(ux)} ${f(uy)}" stroke="#d8d0c0" stroke-width="2" opacity="0.7"/>`); } }
   a.raw(lantern(...P(-5.35, 3.25, 6.1), 8, [-5.35, 3.25, 6.1]));
+  a.raw(hangSign('almonry', -5.8, 3.05, 5.4, 1));
   hot('almonry', 'Almonry', [P(-5.8, 0, 5.8), P(-5.8, 0, 8.4), P(-5.8, 3.6, 8.4), P(-5.8, 3.6, 5.8)].map((p, i) => i < 2 ? [p[0] + 50, p[1] + 10] : p));
   outline('almonry', [[win, 1], [[at(zw0 - 3.12, 0.95), at(zw0 - 3.12, 2.47), at(zw1 - 2.88, 2.47), at(zw1 - 2.88, 0.95)], 1], [[[-5.8, 1.05, zw0 - 0.1], [-5.45, 1.05, zw0 - 0.1], [-5.45, 1.05, zw1 + 0.1], [-5.8, 1.05, zw1 + 0.1]]]]);
   // ---------------- the Guesthouse: wattle-and-daub lodging, its door open, a bench outside (clickable)
@@ -848,12 +919,9 @@ add(9.05, () => {
   // a window with a cracked horn pane, past the door
   windowOn(gt, 7.95 - 3, 8.55 - 3, 1.3, 2.6, 'lit');
   a.raw(planks((s, t) => [5.8 - s * 0.35, t, dz1 + s * 0.5], 0.95, 2.3, '#3a2c20', { board: 0.2, nails: 5 }));
-  // the sign: a key on a board, hung from a bracket
-  { const [bx, by] = P(5.8, 3.0, 5.5), [ex, ey] = P(4.9, 3.0, 5.5), s = K(5.5); a.raw(`<path d="M${f(bx)} ${f(by)} L${f(ex)} ${f(ey)}" stroke="${INK}" stroke-width="5"/><path d="M${f(bx)} ${f(by)} L${f(ex)} ${f(ey)}" stroke="#2a2826" stroke-width="2.6"/>`);
-    a.raw(`<path d="M${f(ex + s * 0.05)} ${f(ey)} l0 ${f(s * 0.12)} M${f(ex + s * 0.45)} ${f(ey)} l0 ${f(s * 0.12)}" stroke="${INK}" stroke-width="1.6"/><path d="M${f(ex - s * 0.05)} ${f(ey + s * 0.12)} L${f(ex + s * 0.55)} ${f(ey + s * 0.12)} L${f(ex + s * 0.55)} ${f(ey + s * 0.5)} L${f(ex - s * 0.05)} ${f(ey + s * 0.5)} Z" fill="#6a5a44" stroke="${INK}" stroke-width="1.8"/>` +
-      `<circle cx="${f(ex + s * 0.12)}" cy="${f(ey + s * 0.31)}" r="${f(s * 0.06)}" fill="none" stroke="#2a2826" stroke-width="${f(s * 0.03)}"/><path d="M${f(ex + s * 0.18)} ${f(ey + s * 0.31)} L${f(ex + s * 0.45)} ${f(ey + s * 0.31)} M${f(ex + s * 0.4)} ${f(ey + s * 0.31)} l0 ${f(s * 0.06)} M${f(ex + s * 0.34)} ${f(ey + s * 0.31)} l0 ${f(s * 0.05)}" stroke="#2a2826" stroke-width="${f(s * 0.03)}"/>` + a.stain(ex + s * 0.3, ey + s * 0.3, s * 0.15, '#140e0a', 0.4)); }
   a.raw(lantern(...P(5.35, 3.3, 6.0), 9, [5.35, 3.3, 6.0]));
   // bench with a pilgrim asleep on it, a pack, a staff
+  a.raw(hangSign('guesthouse', 5.8, 3.05, 5.5, -1));
   hot('guesthouse', 'Guesthouse', [P(5.8, 0, 5.8), P(5.8, 0, 9.0), P(5.8, 4.3, 9.0), P(5.8, 4.3, 5.8)].map((p, i) => i === 0 ? [p[0] - 50, p[1] + 10] : p));
   outline('guesthouse', [[dr, 1], ...stoneTrace(gt, dz0 - 3, dz1 - 3, 2.3, 0, 0.12, [-1, 0, 0], 0, true, true)]);
 });
