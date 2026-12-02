@@ -134,7 +134,7 @@ for (const [k, d] of Object.entries(DOORS)) {
 // chains and lock over a sealed door
 {
   const a = new Art(DW, DH, 9), D = dressing(a);
-  a.raw(`<rect width="${DW}" height="${DH}" fill="#000" opacity="0.45"/>` + D.chain(20, 90, 220, 300, 22, '#3a3632') + D.chain(220, 90, 20, 300, 22, '#3a3632'));
+  a.raw(`<path d="M10 ${DH} L10 40 C10 10 230 10 230 40 L230 ${DH} Z" fill="#000" opacity="0.45"/>` + D.chain(20, 90, 220, 300, 22, '#3a3632') + D.chain(220, 90, 20, 300, 22, '#3a3632'));
   a.shape({ d: smooth([[100, 180], [140, 180], [146, 230], [94, 230]], true, 0.3), fill: '#4a4640', depth: 10, ink: 1.6, mottle: 0.6, decals: `<circle cx="120" cy="200" r="5" fill="${G.black}"/><path d="M120 204 L120 216" stroke="${G.black}" stroke-width="3"/>` + a.stain(110, 220, 8, G.rust, 0.7) });
   a.raw(`<path d="M106 182 C106 150 134 150 134 182" stroke="${INK}" stroke-width="8" fill="none"/><path d="M106 182 C106 150 134 150 134 182" stroke="#6a6660" stroke-width="5" fill="none"/>`);
   fs.writeFileSync('grim/hub/door_chains.svg', a.svg());

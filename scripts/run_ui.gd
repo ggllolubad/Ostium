@@ -337,7 +337,10 @@ func show_hub() -> void:
 	if not Run.door_open(hub_world):
 		hub_world = "drowned"
 	var road_open := Run.all_cleared()
-	_screen("Ostium", "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose.", "res://assets/art/hub/hub_bg.png")
+	# the church wall is built on the door grid below (grim/church.js): each door stands in its own niche and the
+	# wall's face (arch rings, jambs, columns) is laid over the doors, so they read as set into it (Cole, 2026-12-02)
+	_screen("Ostium", "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose.", "res://assets/art/hub/church_bg.png")
+	var over_wall := []   # what goes back on top of the wall's face: names, hit areas, pinned notes
 	var x0 := 112.0
 	var order: Array = Data.STORY.order
 	for i in order.size():
@@ -346,9 +349,6 @@ func show_hub() -> void:
 		var col := i if i < 8 else i - 8
 		var pos := Vector2(x0 + col * 172 + (86 if row == 1 else 0), 128 + row * 262)
 		var open := Run.door_open(wk)
-		if wk == hub_world:
-			var hl := _panel(pos - Vector2(6, 6), Vector2(162, 240))
-			hl.add_theme_stylebox_override("panel", UiStyle.box(Color(0, 0, 0, 0), UiStyle.GOLD, 4))
 		var tr := TextureRect.new()
 		tr.texture = load("res://assets/art/hub/door_%s.png" % wk)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -365,9 +365,21 @@ func show_hub() -> void:
 			ch.size = Vector2(150, 225)
 			ch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			screen.add_child(ch)
+		if wk == hub_world:   # the chosen door: candlelight round its frame and a gilt line
+			var sel := TextureRect.new()
+			sel.texture = load("res://assets/art/hub/door_sel.png")
+			sel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			sel.position = pos
+			sel.size = Vector2(150, 225)
+			sel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			screen.add_child(sel)
+			var stw := sel.create_tween().set_loops()
+			stw.tween_property(sel, "modulate:a", 0.7, 1.3).set_trans(Tween.TRANS_SINE)
+			stw.tween_property(sel, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
 		var w: Dictionary = Data.WORLDS[wk]
 		var nm := _lbl("%s · %s" % [ROMAN[i], w.name.replace("The ", "")], pos + Vector2(-10, 226), Vector2(170, 22), 14, UiStyle.font_sc, UiStyle.GOLD if Run.meta.cleared.has(wk) else UiStyle.CREAM)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		over_wall.append(nm)
 		var prev := Run.prev_on_road(wk)
 		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
 		if not open:
@@ -376,6 +388,7 @@ func show_hub() -> void:
 		sugg_label = w.name
 		var hit := _btn("", pos, Vector2(150, 225), func(): _pick_door(wk), null, tip)
 		hit.flat = true
+		over_wall.append(hit)
 		var sg := _suggested("door:" + wk)
 		if sg != "":
 			# a note pinned to the door: who would take it
@@ -389,6 +402,15 @@ func show_hub() -> void:
 			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			pin.add_child(pl)
 			screen.add_child(pin)
+			over_wall.append(pin)
+	var face := TextureRect.new()
+	face.texture = load("res://assets/art/hub/church_front.png")
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.size = Vector2(1600, 1000)
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(face)
+	for n in over_wall:
+		n.move_to_front()
 	# the chosen door
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var info := _panel(Vector2(112, 668), Vector2(860, 300))

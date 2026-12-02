@@ -391,11 +391,12 @@ a.layer('bg');
   a.raw(`<g class="pl_${planeId([0, 0, 5], [1, 0, 5], [0, 0, 6])}">`);
   a.raw(`<path d="${pp([[-30, 0, 3.0], [30, 0, 3.0], [30, 0, 40], [-30, 0, 40]])}" fill="${MUD}"/>`);
   // mottled mud tone
-  a.shape({ d: pp([[-30, 0, 3.0], [30, 0, 3.0], [30, 0, 40], [-30, 0, 40]]), fill: 'rgba(0,0,0,0)', noShade: true, mottle: 0.75, grime: 0.6, ink: 0 });
+  // (2026-12-02, Cole: the soft dark splotches over the ground read as a filter laid on top: mottle kept low, no grime)
+  a.shape({ d: pp([[-30, 0, 3.0], [30, 0, 3.0], [30, 0, 40], [-30, 0, 40]]), fill: 'rgba(0,0,0,0)', noShade: true, mottle: 0.25, ink: 0 });
   // dead grass in the four quarters of the garth, trodden to mud round the edges
   for (const [x0, x1, z0, z1] of [[-6.9, -0.4, 16.8, 28.4], [3.4, 6.9, 16.8, 28.4], [-6.9, -0.4, 8.5, 14.6], [3.4, 6.9, 8.5, 14.6], [-5.8, -0.4, 3.0, 8.0], [3.4, 5.8, 3.0, 8.0]]) {
     const pts = []; for (let i = 0; i <= 8; i++) pts.push(P(x0 + (x1 - x0) * i / 8 + (R() - 0.5) * 0.3, 0, z0 + (R() - 0.5) * 0.4)); for (let i = 0; i <= 8; i++) pts.push(P(x1 - (x1 - x0) * i / 8 + (R() - 0.5) * 0.3, 0, z1 + (R() - 0.5) * 0.4));
-    a.shape({ d: smooth(pts, true, 0.3), fill: GRASS, depth: 0, noShade: true, mottle: 0.6, grime: 0.55, ink: 0.8 });
+    a.shape({ d: smooth(pts, true, 0.3), fill: GRASS, depth: 0, noShade: true, mottle: 0.2, ink: 0.8 });
     for (let i = 0; i < 70; i++) { const X = x0 + R() * (x1 - x0), Z = z0 + R() * (z1 - z0), [x, y] = P(X, 0, Z), s = K(Z); { let d = ''; const n = 3 + Math.floor(R() * 5); for (let b = 0; b < n; b++) { const bx = x + (R() - 0.5) * s * 0.14, hh = s * (0.06 + R() * 0.14), bend = (R() - 0.5) * s * 0.12; d += `M${f(bx)} ${f(y)} Q${f(bx + bend * 0.3)} ${f(y - hh * 0.6)} ${f(bx + bend)} ${f(y - hh)} `; } a.raw(`<path d="${d}" stroke="${R() < 0.6 ? '#22221a' : '#6a6646'}" stroke-width="${f(Math.max(0.5, s * 0.009))}" fill="none" opacity="0.85"/>`); } }
   }
   // flagstone paths: the walks round the edge and the cross through the middle
@@ -410,10 +411,10 @@ a.layer('bg');
           o += `<path d="${chip(q)}" fill="${mix(FLAG, R() < 0.45 ? '#c8bca0' : '#16120e', R() * 0.38)}" stroke="${INK}" stroke-width="${f(inkAt(z) * 0.6)}"/>`;
           if (R() < 0.3) { const c0 = P(X0 + (X1 - X0) * R(), 0, z + 0.05), c1 = P(X0 + (X1 - X0) * R(), 0, Z1 - 0.05), m = [(c0[0] + c1[0]) / 2 + (R() - 0.5) * 10, (c0[1] + c1[1]) / 2]; o += `<path d="M${f(c0[0])} ${f(c0[1])} L${f(m[0])} ${f(m[1])} L${f(c1[0])} ${f(c1[1])}" stroke="${INK}" stroke-width="${f(inkAt(z) * 0.5)}" fill="none"/>`; }
           if (R() < 0.35) o += `<path d="M${f(q[0][0])} ${f(q[0][1])} L${f(q[1][0])} ${f(q[1][1])}" stroke="#3a4424" stroke-width="${f(K(z) * 0.03 + 0.8)}" opacity="0.7"/>`;
-          if (z < 9 && R() < 0.45) o += a.stain((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, K(z) * 0.3, '#2a2218', 0.6);
+          if (z < 9 && R() < 0.45) R();   // (the dark stain once laid on near flags: removed, it read as splotches)
           if (z < 9) { // the near flags, close to the eye: worn hollows, a second crack, grit and moss in the joints (review)
             const cx0 = (q[0][0] + q[2][0]) / 2, cy0 = (q[0][1] + q[2][1]) / 2, ks = K(z);
-            o += a.stain(cx0 + (R() - 0.5) * ks * 0.4, cy0 + (R() - 0.5) * ks * 0.1, ks * 0.18, R() < 0.5 ? '#d8ccb0' : '#1a140e', 0.18);
+            R(); R(); R();
             if (R() < 0.6) { const c0 = [q[0][0] + (q[1][0] - q[0][0]) * R(), q[0][1]], c1 = [cx0 + (R() - 0.5) * ks * 0.3, cy0 + (R() - 0.2) * ks * 0.1]; o += `<path d="M${f(c0[0])} ${f(c0[1])} Q${f((c0[0] + c1[0]) / 2 + (R() - 0.5) * 12)} ${f((c0[1] + c1[1]) / 2)} ${f(c1[0])} ${f(c1[1])}" stroke="${INK}" stroke-width="${f(inkAt(z) * 0.45)}" fill="none"/>`; }
             for (let g = 0; g < 6; g++) o += `<circle cx="${f(q[0][0] + (q[1][0] - q[0][0]) * R())}" cy="${f(q[0][1] + (q[3][1] - q[0][1]) * R())}" r="${f(0.8 + R() * 1.6)}" fill="${R() < 0.5 ? '#0e0a08' : '#b8ac90'}" opacity="0.55"/>`;
             if (R() < 0.5) o += `<path d="M${f(q[3][0])} ${f(q[3][1])} L${f(q[2][0])} ${f(q[2][1])}" stroke="#3a4424" stroke-width="${f(ks * 0.025 + 1)}" opacity="0.65"/>`;
