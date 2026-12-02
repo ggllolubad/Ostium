@@ -905,6 +905,8 @@ func _fight(n: Dictionary) -> void:
 		return
 	Run.save()
 	var setup := Run.combat_setup()
+	if n.get("tier", "") == "guardian":
+		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):
 		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
 	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))

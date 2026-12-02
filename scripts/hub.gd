@@ -111,8 +111,10 @@ func show_garth() -> void:
 	_hud()
 	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
-		if int(Run.meta.get("runs", 0)) >= 1:
-			Tutor.offer("abbey_tour")   # home from the first descent: every door of the garth, one by one
+		if Tutor.is_done("room_guesthouse"):
+			# back in the garth after the Guesthouse, before the first descent: every door, one line each; each keeper
+			# still explains their room in full the first time it is entered (Cole, 2026-12-02)
+			Tutor.offer("abbey_tour")
 
 func _garth_hero(p: Dictionary, company: Array) -> void:
 	# the company as they look in a fight: each slot draws its hero's own figure, standing where the old painting stood

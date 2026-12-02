@@ -9,7 +9,7 @@
    {"text": "Start with my Guesthouse. Click its door.", "target": "hub:guesthouse", "wait": "room:guesthouse"}
   ]},
   "abbey_tour": {"title": "The Garth, Door by Door", "group": "The Abbey", "speaker": "hosteller", "steps": [
-   {"text": "Home again. Before the next descent, walk the garth with me: every door here does something for the company, and some are easy to miss in the shadows."},
+   {"text": "Before you go down, walk the garth with me. Every door here does something for the company, and some are easy to miss in the shadows. One line each; the keepers will say more when you step inside."},
    {"text": "My Guesthouse. Recruits wait at the gate, guests rest, and the book holds everyone who serves.", "target": "hub:guesthouse"},
    {"text": "The Undercroft smithy, down the steps. Mother Hild fits gear, tempers it and sets runes.", "target": "hub:undercroft"},
    {"text": "The Almonry. Brother Fenn sells gear and flasks, and buys back what you have outgrown.", "target": "hub:almonry"},
