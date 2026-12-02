@@ -93,6 +93,10 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 
 func _gui_input(ev: InputEvent) -> void:
 	# remove: right-click or Shift + left-click only; a plain left press starts a drag (playtest 2026-12-01)
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and ev.alt_pressed and main.has_method("coop_on") and main.coop_on():
+		main.coop.ping("slot", index if is_player else -100 - index)   # co-op: Alt+click marks this Ordo slot
+		accept_event()
+		return
 	if ev is InputEventMouseButton and ev.pressed and is_player and not main.resolving:
 		if ev.button_index == MOUSE_BUTTON_RIGHT or (ev.button_index == MOUSE_BUTTON_LEFT and ev.shift_pressed):
 			main.remove_slot(index)

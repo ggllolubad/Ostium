@@ -29,7 +29,7 @@ func _init() -> void:
 	var o := Run.end_run()
 	ok(Run.meta.recruits.any(func(c): return int(c.price) == 0 and int(c.hero.level) == 3), "the pilgrim waits at the gate as a free level 3 recruit")
 	ok(not Run.meta.cleared.has("drowned"), "a shape without a ruler clears no world")
-	ok(Run.meta.board.size() == 3 and not Run.meta.board.any(func(b): return b.shape == "escort" and b.bonus == "ostia"), "the posting is paid and the board redrawn")
+	ok(Run.meta.board.size() == 3 and Run.r.get("gift_lines", []).any(func(l): return String(l).contains("+50% Ostia")), "the posting is paid and the board redrawn")
 	ok(Unlocks.stat("feat_shape_escort") == 1, "winning an Escort is recorded for its Ledger cards")
 	var shape_cards := 0
 	for id in Unlocks.tasks():

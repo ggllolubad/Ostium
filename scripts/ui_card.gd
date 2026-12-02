@@ -446,6 +446,18 @@ func _go(pos: Vector2, rot: float, sc: float, up := false) -> void:
 	_tw.tween_property(self, "rotation", rot, d)
 	_tw.tween_property(self, "scale", Vector2(sc, sc), d)
 
+## Co-op: a partner's mouse is on this card in their hand; lift it (or let it down) in our greyed copy of that hand.
+func remote_hover(on: bool, col: Color) -> void:
+	if on:
+		_hover = true
+		z_index = 40
+		_go(lift_pos, 0.0, 1.0, true)
+		self_modulate = Color(1, 1, 1, 1)
+		modulate = Color(0.85, 0.83, 0.8, 1.0).lerp(col, 0.12)   # a touch of the player's ink
+	else:
+		modulate = Color(0.62, 0.6, 0.57, 0.92)
+		unlift()
+
 func unlift() -> void:
 	_hover = false
 	z_index = 0
@@ -500,6 +512,9 @@ func _draw_badge() -> void:
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
+		if ev.button_index == MOUSE_BUTTON_LEFT and ev.alt_pressed and hand_index >= 0 and main.has_method("coop_on") and main.coop_on():
+			main.coop.ping("card", hero_id * 100 + hand_index)   # co-op: Alt+click marks this card
+			return
 		if ev.button_index == MOUSE_BUTTON_LEFT and ev.shift_pressed and queued_at >= 0:
 			main.remove_slot(queued_at)
 		elif ev.button_index == MOUSE_BUTTON_LEFT:

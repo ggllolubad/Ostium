@@ -657,6 +657,7 @@ func show_title() -> void:
 	var items := [["Enter the abbey", _play]]
 	if Run.has_save():
 		items.push_front(["Continue the descent", _continue])
+	items.append(["Play together", func(): CoopLobby.open(main)])   # co-op prototype (2026-12-02)
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	items.append(["Leave", func(): get_tree().quit()])
 	for it in items:

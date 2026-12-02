@@ -66,6 +66,7 @@ var slot_detail_r: RichTextLabel
 var hovered_card: UiCard = null
 var near_death: ColorRect = null   # the red-ink vignette that breathes while a hero is close to death
 var _last_np := 0                  # Ordo length at the last rebuild, so a newly queued chip gets its ribbon
+var coop: Coop                     # co-op multiplayer (prototype, 2026-12-02); in a fight when coop.in_fight
 
 func _ready() -> void:
 	UiFlair.install(get_tree())
@@ -76,6 +77,10 @@ func _ready() -> void:
 	theme = UiStyle.make_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_static()
+	coop = Coop.new()
+	coop.name = "Coop"   # the same path on every machine, for its RPCs
+	coop.main = self
+	add_child(coop)
 	hub = Hub.new()
 	hub.main = self
 	add_child(hub)
@@ -455,6 +460,10 @@ func _ensure_run_ui() -> void:
 func _leave() -> void:
 	if resolving:
 		return
+	if coop_on():
+		coop.leave()   # the host's heroes pass to no one: a guest leaving hands theirs to the host
+		if _coop_ui != null and is_instance_valid(_coop_ui):
+			_coop_ui.queue_free()
 	_show_menu()
 
 ## Back to the abbey: the garth, with the company at the cross.
@@ -869,6 +878,7 @@ func refresh_all() -> void:
 		(near_death.material as ShaderMaterial).set_shader_parameter("strength", nd)
 	commit_btn.disabled = resolving
 	leave_btn.disabled = resolving
+	coop_refresh_ready()
 	undo_btn.disabled = resolving or plan.is_empty()
 	var log_lines: Array = s.log.slice(max(0, s.log.size() - 160))
 	log_r.text = "\n".join(log_lines)
@@ -1016,7 +1026,7 @@ func _rebuild_hand() -> void:
 			b.focus_mode = Control.FOCUS_NONE
 			b.tooltip_text = UiStyle.keyword_tip(c) + "\nKit: once per round."
 			var used: bool = _kit_queued(h.id, kid) or h.kit_used.get(kid, false)
-			b.disabled = resolving or used or c.cost > energy_left()
+			b.disabled = resolving or used or c.cost > energy_left() or not owns_hero(h.id)
 			var k: String = kid
 			var hid: int = h.id
 			b.pressed.connect(func(): on_kit_clicked(hid, k))
@@ -1061,6 +1071,10 @@ func _rebuild_hand() -> void:
 			if c.cost >= 0:
 				cv.set_cost(cost)
 			cv.set_state(-1, cost <= energy_left() and c.target != "none" and h.st.freeze == 0)
+			if not owns_hero(h.id):
+				# a partner's hand: shown so you can plan together, greyed and not yours to click
+				cv.modulate = Color(0.62, 0.6, 0.57, 0.92)
+				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			hand_layer.add_child(cv)
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
@@ -1081,7 +1095,7 @@ func _rebuild_hand() -> void:
 		for a in plan:
 			if a.source == "belt" and a.card == fid:
 				queued_belt += 1
-		bb.disabled = resolving or queued_belt >= s.belt.count(fid)
+		bb.disabled = resolving or queued_belt >= s.belt.count(fid) or not owns_hero(s.heroes[0].id)
 		var hid2: int = s.heroes[0].id
 		bb.pressed.connect(func(): if not resolving: _begin_action({"hero": hid2, "card": fid, "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0}))
 		kit_box.add_child(bb)
@@ -1120,6 +1134,11 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	b.add_child(tr)
 	UiFlair.cameo(tr, float(h.hp) / max(1, h.max_hp), h.get("deaths_door", false))
 	var nl := UiStyle.label("%s · %s" % [_roman(i + 1), h.name], 15, UiStyle.font_sc)
+	if coop_on():
+		# co-op: the name in the ink of the player who plays this hero
+		var ps: int = coop.owner_of_hero(h)
+		nl.add_theme_color_override("font_color", Coop.COLORS[(ps - 1) % 4].darkened(0.15))
+		b.tooltip_text += "\nPlayed by " + coop.slot_name(ps)
 	nl.position = Vector2(56, 4)
 	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(nl)
@@ -1162,6 +1181,8 @@ func hero_face(h: Dictionary) -> Texture2D:
 
 ## Only one fan card is lifted at a time.
 func card_hovered(cv: UiCard, on: bool) -> void:
+	if coop_on() and owns_hero(cv.hero_id):
+		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
 		if hovered_card != null and hovered_card != cv and is_instance_valid(hovered_card):
 			hovered_card.unlift()
@@ -1404,7 +1425,7 @@ func _draw_energy() -> void:
 
 # ================================================================== planning input
 func on_card_clicked(hid: int, idx: int) -> void:
-	if resolving:
+	if resolving or not owns_hero(hid):
 		return
 	for j in plan.size():
 		if plan[j].hero == hid and plan[j].source == "hand" and plan[j].hand_index == idx:
@@ -1436,7 +1457,7 @@ func on_card_clicked(hid: int, idx: int) -> void:
 		"thrift": Combat.thrift_used(ps, Combat.find(ps, hid), cid)})
 
 func on_kit_clicked(hid: int, kid: String) -> void:
-	if resolving:
+	if resolving or not owns_hero(hid):
 		return
 	var c: Dictionary = Data.CARDS[kid]
 	if c.cost > energy_left():
@@ -1567,12 +1588,18 @@ func cancel_targeting() -> void:
 	refresh_all()
 
 func _queue(a: Dictionary) -> void:
+	if coop_on() and not coop.applying:
+		coop.intent({"op": "queue", "a": a})   # the host checks it and sends the Ordo back to everyone
+		return
 	plan.append(a)
 	refresh_all()
 	Tutor.event("queued")
 
 func remove_slot(i: int) -> void:
 	if resolving or i < 0 or i >= plan.size():
+		return
+	if coop_on() and not coop.applying:
+		coop.intent({"op": "remove", "key": Coop.key_of(plan[i])})
 		return
 	plan.remove_at(i)
 	# later cards may have read the removed one (cost_less, Thrift); X cards spend what is left
@@ -1581,6 +1608,9 @@ func remove_slot(i: int) -> void:
 
 func move_slot(from: int, to: int) -> void:
 	if resolving or from == to or from < 0 or from >= plan.size():
+		return
+	if coop_on() and not coop.applying:
+		coop.intent({"op": "move", "key": Coop.key_of(plan[from]), "to": to})
 		return
 	var before := plan.duplicate(true)
 	var a = plan.pop_at(from)
@@ -1719,6 +1749,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 func _commit() -> void:
 	if resolving or s.is_empty() or s.outcome != "":
 		return
+	if coop_on() and not coop.resolve_ok:
+		coop.toggle_ready()   # co-op: Ready; the round plays when every player is ready
+		return
 	cancel_targeting()
 	if run_mode:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
@@ -1773,6 +1806,9 @@ func _commit() -> void:
 			run_ui.after_fight(s)
 		else:
 			_show_result()
+		if coop_on():
+			coop.round_done()
+			coop.fight_done()
 		return
 	Combat.start_round(s)
 	if run_mode:
@@ -1783,6 +1819,8 @@ func _commit() -> void:
 	_layout_units()
 	refresh_all()
 	_tutor_combat()
+	if coop_on():
+		coop.round_done()
 
 ## The card being played rises over its hero with an ink splatter; an exhausting card then burns away, any other lifts
 ## off and fades. Waits only for the rise, so the hero's own animation follows straight on.
@@ -2092,12 +2130,17 @@ func _show_result() -> void:
 		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		overlay.add_child(done)
 		y += 60
-	if not win or not gauntlet:
+	if (not win or not gauntlet) and not (coop != null and coop.peer != null):
 		var rb := _button("Try again", Vector2(660, y), Vector2(280, 50), overlay)
 		rb.pressed.connect(func(): attempt += 1; carry = carry if gauntlet else {}; _start_encounter(encounter_idx))
 		y += 64
+	if coop != null and coop.peer != null:
+		# co-op: back to the lobby, where the host can begin the next fight
+		var lb := _button("Back to the lobby", Vector2(660, y), Vector2(280, 50), overlay)
+		lb.pressed.connect(func(): _clear_overlay(); CoopLobby.open(self))
+		y += 64
 	var mb := _button("To the title", Vector2(660, y), Vector2(280, 50), overlay)
-	mb.pressed.connect(_show_menu)
+	mb.pressed.connect(func(): if coop != null: coop.leave(); _show_menu())
 
 var spoils := {}
 
@@ -2213,7 +2256,7 @@ func _units_rect(units: Array) -> Rect2:
 ## Offers the combat lessons whose moment has come: the first fight, the first course on a foe, a Conjunction ready in
 ## hand, guarded foes, a fraying or dying hero, the first elite and ruler.
 func _tutor_combat() -> void:
-	if s.is_empty() or s.outcome != "" or resolving or not Tutor.enabled():
+	if s.is_empty() or s.outcome != "" or resolving or not Tutor.enabled() or coop_on():   # lessons are off in co-op
 		return
 	if not Tutor.is_done("combat_basics"):
 		var pick := ""
@@ -2265,3 +2308,167 @@ func _conj_card(e: Dictionary, held: String) -> Array:
 				if el != "" and el != held and String(f.get("attr", c.get("attr", "stable"))) == "volatile":
 					return [cid, el]
 	return []
+
+# ================================================================== co-op (prototype, 2026-12-02; scripts/coop.gd)
+func coop_on() -> bool:
+	return coop != null and coop.in_fight
+
+## True when this machine's player controls the hero (always, outside co-op).
+func owns_hero(hid: int) -> bool:
+	if not coop_on():
+		return true
+	var h := Combat.find(s, hid)
+	return h.is_empty() or coop.owns(h)
+
+var _coop_ui: Control = null
+
+## Every machine: the host's fight begins (or, for a player who joins late, the fight as it stands).
+func coop_begin(state: Dictionary, idx: int, p: Array) -> void:
+	_clear_overlay()
+	hub.visible = false
+	if hub.title_ui != null:
+		hub.title_ui.visible = false
+	run_mode = false
+	gauntlet = false
+	encounter_idx = idx
+	s = state
+	visible = true
+	_begin_fight(Data.ENCOUNTERS[idx], false)
+	plan = p
+	_coop_build_ui()
+	refresh_all()
+
+func coop_plan_changed() -> void:
+	if not targeting.is_empty():
+		refresh_all()
+		return
+	refresh_all()
+
+func coop_owners_changed() -> void:
+	refresh_all()
+
+## The Play button becomes Ready: who has readied shows on it, and in each player's ink on the strip.
+func coop_refresh_ready() -> void:
+	if not coop_on() or commit_btn == null:
+		if commit_btn != null and commit_btn.text != "Play the Ordo":
+			commit_btn.text = "Play the Ordo"
+		return
+	var mine: bool = coop.ready_slots.has(coop.my_slot)
+	var n: int = coop.players.size()
+	commit_btn.text = ("Ready (%d of %d)" % [coop.ready_slots.size(), n]) if not mine else ("Waiting (%d of %d)" % [coop.ready_slots.size(), n])
+	commit_btn.tooltip_text = "The round plays when every player is ready. Changing the Ordo asks everyone again.\n" + "\n".join(coop.players.map(func(pl): return "%s: %s" % [pl.name, "ready" if coop.ready_slots.has(int(pl.slot)) else "planning"]))
+	if _coop_ui != null:
+		var roll: RichTextLabel = _coop_ui.find_child("Roll", true, false)
+		if roll != null:
+			var lines := []
+			for pl in coop.players:
+				var col: Color = Coop.COLORS[(int(pl.slot) - 1) % 4]
+				lines.append("[color=#%s]%s %s[/color]" % [col.to_html(false), "\u2713" if coop.ready_slots.has(int(pl.slot)) else "\u2022", pl.name])
+			roll.text = "   ".join(lines)
+
+## The co-op strip: who is in the company and who is ready, and the quick callouts.
+func _coop_build_ui() -> void:
+	if _coop_ui != null and is_instance_valid(_coop_ui):
+		_coop_ui.queue_free()
+	_coop_ui = Control.new()
+	_coop_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_coop_ui.size = Vector2(1600, 1000)
+	_coop_ui.z_index = 20
+	add_child(_coop_ui)
+	# the players on a parchment slip under the Ordo, each in their ink, ticked when ready
+	var slip := PanelContainer.new()
+	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(12, 4)))
+	slip.position = Vector2(20, 120)
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_coop_ui.add_child(slip)
+	var roll := UiStyle.rich(16)
+	roll.name = "Roll"
+	roll.fit_content = true
+	roll.autowrap_mode = TextServer.AUTOWRAP_OFF
+	roll.custom_minimum_size = Vector2(150, 0)
+	roll.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slip.add_child(roll)
+	var y := 162.0
+	for i in Coop.CALLOUTS.size():
+		var b := _button(Coop.CALLOUTS[i], Vector2(20, y), Vector2(170, 30), _coop_ui)
+		b.add_theme_font_size_override("font_size", 14)
+		b.tooltip_text = "Say it to the company. Alt+click a foe, card or Ordo slot to point at it."
+		var k: int = i
+		b.pressed.connect(func(): coop.callout(k))
+		y += 34
+	coop_refresh_ready()
+
+## A partner's hand card lifts as their mouse moves through it.
+func coop_remote_hover(slot: int, hid: int, idx: int, on: bool) -> void:
+	for c in hand_layer.get_children():
+		if c is UiCard and (c as UiCard).hero_id == hid and (c as UiCard).hand_index == idx:
+			(c as UiCard).remote_hover(on, Coop.COLORS[(slot - 1) % 4])
+
+## A ping: a ring in the player's ink on what they pointed at, with their name, for a few seconds.
+func coop_show_ping(slot: int, kind: String, id: int) -> void:
+	var col: Color = Coop.COLORS[(slot - 1) % 4]
+	var at := Vector2(-1, -1)
+	match kind:
+		"unit":
+			var v: UiUnit = unit_views.get(id)
+			if v != null:
+				at = v.position + v.body_point()
+		"slot":
+			var strip: Node = timeline_plan if id >= 0 else timeline_enemy
+			var i: int = id if id >= 0 else -100 - id
+			if i < strip.get_child_count():
+				at = (strip.get_child(i) as Control).get_global_rect().get_center()
+		"card":
+			for c in hand_layer.get_children():
+				if c is UiCard and (c as UiCard).hero_id == id / 100 and (c as UiCard).hand_index == id % 100:
+					at = (c as UiCard).get_global_rect().get_center()
+	if at.x < 0:
+		return
+	Vfx.ring(fx_layer, at, col, 14, 64, 0.9, 5)
+	Vfx.ring(fx_layer, at, col.lightened(0.3), 8, 40, 0.7, 3)
+	var tag := UiStyle.label(coop.slot_name(slot), 16, UiStyle.font_sc, col)
+	tag.add_theme_constant_override("outline_size", 6)
+	tag.add_theme_color_override("font_outline_color", UiStyle.CREAM)
+	tag.position = at + Vector2(-60, -64)
+	tag.size = Vector2(120, 24)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.z_index = 60
+	add_child(tag)
+	var tw := tag.create_tween()
+	tw.tween_interval(2.2)
+	tw.tween_property(tag, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(tag.queue_free)
+
+## A quick callout: a parchment slip over that player's first hero, in their ink.
+func coop_show_callout(slot: int, text: String) -> void:
+	var col: Color = Coop.COLORS[(slot - 1) % 4]
+	var at := Vector2(800, 200)
+	for h in s.heroes:
+		if coop.owner_of_hero(h) == slot and unit_views.has(h.id):
+			var v: UiUnit = unit_views[h.id]
+			at = v.position + v.body_point() + Vector2(0, -150)
+			break
+	var slip := PanelContainer.new()
+	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(12, 4)))
+	slip.z_index = 60
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := UiStyle.label("%s: %s" % [coop.slot_name(slot), text], 17, UiStyle.font_sc, col.darkened(0.2))
+	slip.add_child(l)
+	add_child(slip)
+	slip.reset_size()
+	slip.position = (at - slip.size / 2.0).clamp(Vector2(8, 8), Vector2(1592, 992) - slip.size)
+	var tw := slip.create_tween()
+	tw.tween_interval(2.6)
+	tw.tween_property(slip, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(slip.queue_free)
+
+func coop_note(text: String) -> void:
+	_hint(text)
+
+## The host has gone: back to the title.
+func coop_lost() -> void:
+	resolving = false
+	if _coop_ui != null and is_instance_valid(_coop_ui):
+		_coop_ui.queue_free()
+	_show_menu()
+	hub.show_title()
