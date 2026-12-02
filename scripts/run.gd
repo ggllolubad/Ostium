@@ -615,6 +615,7 @@ static func _gen_map() -> void:
 					if abs(nodes[p].x - nodes[id].x) < abs(nodes[best].x - nodes[id].x):
 						best = p
 				nodes[best].links.append(id)
+	_pace_map(nodes, layers)
 	# objective nodes
 	if r.objective == "relic":
 		var row: Array = layers[9]
@@ -628,6 +629,36 @@ static func _gen_map() -> void:
 	r.at = layers[0][0]
 	nodes[r.at].visited = true
 	_reveal()
+
+## Pacing rules laid over the rolled map (playtest 2026-12-01: a lucky row of events, shops and camps let a company
+## walk past most of the fighting). Every path:
+## - opens with a fight on layer 1;
+## - never meets two rooms without a fight in a row (the waypoint's guardian counts as a fight);
+## - finds camps only where they are worth having: not before layer 3, not beside the waypoint's own camp (layers 5
+##   and 7), not on the layer before the camp row (layer 10), and the camp row before the ruler stays.
+const QUIET := ["event", "merchant", "shrine", "camp", "hidden"]
+static func _pace_map(nodes: Dictionary, layers: Array) -> void:
+	for L in range(1, layers.size()):
+		for id in layers[L]:
+			var n: Dictionary = nodes[id]
+			if L == 1:
+				n.type = "combat"
+				continue
+			if L == LAYERS - 2:
+				continue   # the camp row before the ruler
+			if L == LAYERS - 3 and QUIET.has(n.type) and n.type != "merchant":
+				n.type = "combat"   # a last fight (or a merchant) before the camp row
+			if n.type == "camp" and (L < 3 or L in [5, 7, LAYERS - 3]):
+				n.type = "event" if rnd() < 0.5 else "combat"
+			if not QUIET.has(n.type):
+				continue
+			var parent_quiet := false
+			for pid in layers[L - 1]:
+				var p: Dictionary = nodes[pid]
+				if p.links.has(id) and QUIET.has(p.type) and L - 1 != 6:
+					parent_quiet = true
+			if parent_quiet:
+				n.type = "combat"
 
 static func _node_type(L: int) -> String:
 	if L == LAYERS - 2:
@@ -755,9 +786,9 @@ static func room_for(n: Dictionary) -> int:
 	n.tier = tier
 	return n.room
 
-## Who actually stands in a node's fight (playtest 2026-11-29, after Slay the Spire 2's pacing): in the first half of a
-## world a common fight is 1 or 2 foes, rarely 3, so the company can build its deck; every elite fight is the elite
-## alone or with one other. Rolled once per node and kept on it, so a save resumes the same line.
+## Who actually stands in a node's fight (playtests 2026-11-29 and 2026-12-01, after Slay the Spire 2's pacing): in the
+## first half of a world a common fight is usually 2 foes, sometimes 1, rarely 3; an elite fight is the elite alone or
+## with one other; the midpoint guardian always brings one other. Rolled once per node and kept on it, so a save resumes the same line.
 static func lineup(n: Dictionary, idx: int) -> Array:
 	if n.has("lineup"):
 		return n.lineup
@@ -767,9 +798,11 @@ static func lineup(n: Dictionary, idx: int) -> Array:
 	match String(e.tier):
 		"foe":
 			if int(n.get("layer", 0)) < 6:   # the first half: before the midpoint guardian
+				# playtest 2026-12-01: two foes is the usual fight in the first half; one foe now and then, three
+				# rarely and never on the first two layers
 				var roll := rnd()
 				var early: bool = int(n.get("layer", 0)) <= 1
-				var k := 1 if roll < (0.6 if early else 0.3) else (2 if (early or roll < 0.92) else 3)   # 3 foes only from layer 2, ~8%
+				var k := 1 if roll < (0.3 if early else 0.15) else (2 if (early or roll < 0.9) else 3)
 				out = all.slice(0, min(k, all.size()))
 		"elite":
 			var lead := ""
@@ -783,8 +816,8 @@ static func lineup(n: Dictionary, idx: int) -> Array:
 				lead = all[0]
 				rest.erase(lead)
 			out = [lead]
-			if not rest.is_empty() and rnd() < 0.5:
-				out.append(pick(rest))
+			if not rest.is_empty() and (String(n.get("tier", "")) == "guardian" or rnd() < 0.5):
+				out.append(pick(rest))   # the midpoint guardian never stands alone (playtest 2026-12-01)
 	n.lineup = out
 	return out
 

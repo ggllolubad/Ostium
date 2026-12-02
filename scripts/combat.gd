@@ -12,6 +12,10 @@ const SINGLE_TARGETS := ["front", "back", "rank2", "rank3", "random", "weakest",
 static var RULES := {"vigour_per": 2, "vigour_flat": 0, "draw": 4, "hand_cap": 10, "hex": true, "az_v2": true, "drown_cap": 20,
 	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3}
 const VIRTUES := ["steadfast", "stalwart", "vigilant", "rallying", "unbowed"]
+## Momentum (playtest 2026-12-01): physical play builds it over several rounds for one big finisher. It loses only
+## MOMENTUM_FADE a round (it used to halve) and never passes MOMENTUM_CAP.
+const MOMENTUM_CAP := 12
+const MOMENTUM_FADE := 1
 const MAX_REACTION_POWER := 12
 
 # ------------------------------------------------------------------ construction
@@ -844,7 +848,7 @@ static func _static_tick(s: Dictionary, u: Dictionary) -> void:
 	var st: int = u.elements.lightning
 	if st > 0:
 		_ev(s, {"t": "status", "unit": u.id, "text": "Static"})
-		_hurt(s, null, u, st, {"true": true})   # magical, like Burn: past Block and Armor
+		_hurt(s, null, u, st, {"magic": true})   # a course: past Block, into Armor
 
 # ------------------------------------------------------------------ quantities and conditions
 ## A named quantity read by card scaling ("per") and conditions ("if"). "t." prefix reads the target.
@@ -1373,10 +1377,10 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				# your own cards cannot put you at Death's Door, or cost Grit once you are there (Gate 3 review)
 				var room: int = max(0, int(actor.hp) - 1)
 				if room > 0:
-					_hurt(s, null, actor, min(n, room), {"true": true})
+					_hurt(s, null, actor, min(n, room), {"pure": true})
 				ctx["lost"] = int(ctx.get("lost", 0)) + min(n, room)   # what the card really cost: later effects can read "lost"
 			else:
-				_hurt(s, null, actor, n, {"true": true})
+				_hurt(s, null, actor, n, {"pure": true})
 		"draw":
 			if t.side == "hero":
 				t.bonus_draw += n
@@ -1426,6 +1430,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					t.elements[best] *= 2
 			else:
 				t.st[fx.s] = t.st.get(fx.s, 0) * 2
+				if fx.s == "momentum":
+					t.st.momentum = min(MOMENTUM_CAP, int(t.st.momentum))
 			_ev(s, {"t": "status", "unit": t.id, "text": "Doubled"})
 		"spread":
 			var arr := side_arr(s, t)
@@ -1594,7 +1600,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			for i in kinds.size():
 				actor.held[kinds[i]] = int(tot / kinds.size()) + (1 if i < tot % kinds.size() else 0)
 		"lose_hp":
-			_hurt(s, null, t, n, {"true": true})   # the target loses HP through Block and Armor (afflictions, curses)
+			_hurt(s, null, t, n, {"pure": true})   # the target loses HP through Block and Armor (afflictions, curses)
 		"brew":
 			for i in max(1, n):
 				s.belt_next.append(fx.card)
@@ -1721,7 +1727,7 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 			t.st.freeze = 0
 		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter"})
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
-	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false)})
+	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false), "magic": not physical})
 	if not t.dead and not src.dead:
 		if t.st.riposte > 0 and _trigger(s, "riposte_%d" % t.id):
 			_ev(s, {"t": "status", "unit": t.id, "text": "Riposte"})
@@ -1761,14 +1767,16 @@ static func _trigger(s: Dictionary, key: String) -> bool:
 static func armor_cap(u: Dictionary) -> int:
 	return max(0, int(u.get("armor", 0))) * int(RULES.armor_k)
 
-## opts: true (ignore armor and block), pierce (ignore block only)
+## The three defences (playtest 2026-12-01): Block stops physical harm only; Armor plating soaks everything, physical,
+## magical and course damage alike; Ward stops course stacks as they land (in _apply_element), nothing else.
+## opts: true / magic (magical: past Block, into Armor), pierce (past Block), pure (past everything: Bleed, self-harm)
 static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictionary) -> int:
 	if t.dead:
 		return 0
 	var d: int = amount
 	var blocked := 0
-	if not opts.get("true", false):
-		if not opts.get("pierce", false):
+	if not opts.get("pure", false):
+		if not (opts.get("pierce", false) or opts.get("true", false) or opts.get("magic", false)):
 			blocked = min(t.block, d)
 			t.block -= blocked
 			d -= blocked
@@ -1936,6 +1944,8 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st.vulnerable = max(t.st.vulnerable, n)
 		"fortify":
 			t.st.fortify = max(t.st.fortify, n)
+		"momentum":
+			t.st.momentum = min(MOMENTUM_CAP, int(t.st.momentum) + n)   # a long build-up pays off, never a one-shot
 		_:
 			t.st[name] = t.st.get(name, 0) + n
 	if src.get("side", "") == "hero":
@@ -2010,7 +2020,8 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 			return
 	t.elements[e] += n
 	t.fresh[e] = true
-	_ev(s, {"t": "element", "unit": t.id, "e": e, "n": n})
+	# a Volatile stack that met nothing to react with settles like any other: every stack on a unit sits Stable
+	_ev(s, {"t": "element", "unit": t.id, "e": e, "n": n, "vol": attr == "volatile"})
 	_log(s, "%s gains %d %s." % [t.name, n, Data.ELEMENT_STATUS[e]])
 	if RULES.traits and t.side == "enemy" and src.get("side", "") == "hero" and _trigger(s, "trait_course_%d" % t.id):
 		_trait(s, t, "course", [t], e)
@@ -2046,7 +2057,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		tally(s, "conj_" + reaction_key(a, b))
 	var key := reaction_key(a, b)
 	var r: Dictionary = Data.REACTIONS[key]
-	var res: Dictionary = t.get("resist", {})
+	var res: Dictionary = t.get("resist", {"magic": true})
 	if res.get(a, "") in ["resist", "immune"] or res.get(b, "") in ["resist", "immune"]:
 		p = max(1, p / 2)
 	elif res.get(a, "") == "weak" or res.get(b, "") == "weak":
@@ -2060,7 +2071,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		"fire+frost":
 			t.armor = max(0, t.armor - int(ceil(p / 2.0)))
 			t.plate = min(t.plate, armor_cap(t))
-			_hurt(s, src, t, p, {})
+			_hurt(s, src, t, p, {"magic": true})
 		"fire+lightning":
 			_hurt(s, src, t, 2 * p, {"pierce": true})
 			var arr := side_arr(s, t)
@@ -2069,10 +2080,10 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 				if j >= 0 and j < arr.size():
 					_apply_element(s, src, arr[j], "fire", int(ceil(p / 2.0)), "stable")
 		"fire+water":
-			_hurt(s, src, t, 2 * p, {})
+			_hurt(s, src, t, 2 * p, {"magic": true})
 			_add_status(s, src, t, "vulnerable", 1, false)
 		"fire+toxin":
-			_hurt(s, src, t, 3 * p, {})
+			_hurt(s, src, t, 3 * p, {"magic": true})
 		"fire+void":
 			t.elements.fire += p
 			t.fresh.fire = true
@@ -2104,7 +2115,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 					if t.hp <= p * 4:
 						_kill(s, t)
 					else:
-						_hurt(s, src, t, p, {})
+						_hurt(s, src, t, p, {"magic": true})
 				else:
 					t.hp = 0
 					t.deaths_door = true
@@ -2118,15 +2129,15 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 				elif az_hp <= p * 2:
 					_kill(s, t)
 				else:
-					_hurt(s, src, t, p, {})
+					_hurt(s, src, t, p, {"magic": true})
 			else:
 				_hurt(s, src, t, 2 * p, {"pierce": true})
 		"lightning+water":
-			_hurt(s, src, t, 2 * p, {})
+			_hurt(s, src, t, 2 * p, {"magic": true})
 			for o in side_arr(s, t).duplicate():
 				if o != t and not o.dead and o.elements.water > 0:
 					o.elements.water -= 1
-					_hurt(s, src, o, p, {})
+					_hurt(s, src, o, p, {"magic": true})
 		"lightning+toxin":
 			t.st.neuro = 1
 		"lightning+void":
@@ -2256,11 +2267,11 @@ static func _tick_dots(s: Dictionary, units: Array, late: bool) -> void:
 			if burn > 0:
 				_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
 				_log(s, "%s burns." % u.name)
-				_hurt(s, null, u, burn, {"true": true})   # magical: Block and Armor stop physical harm only; Ward is the answer to elements
+				_hurt(s, null, u, burn, {"magic": true})   # a course: past Block, into Armor; Ward is the answer as it lands
 			if not u.dead and u.st.bleed > 0:
 				_ev(s, {"t": "status", "unit": u.id, "text": "Bleed"})
 				_log(s, "%s bleeds." % u.name)
-				_hurt(s, null, u, u.st.bleed, {"true": true})
+				_hurt(s, null, u, u.st.bleed, {"pure": true})   # Bleed is the body failing: nothing stops it
 				u.st.bleed -= 1
 		return
 	for u in units:
@@ -2326,7 +2337,7 @@ static func end_round(s: Dictionary) -> void:
 		return
 	for u in s.heroes + s.enemies:
 		u.st.thorns = int(u.st.thorns / 2)
-		u.st.momentum = int(u.st.momentum / 2)
+		u.st.momentum = max(0, int(u.st.momentum) - MOMENTUM_FADE)   # carries across rounds (playtest 2026-12-01)
 		u.st.riposte = int(u.st.riposte / 2)
 		u.st.focus = int(u.st.focus / 2)
 		var fs: Dictionary = u.get("fresh_st", {})

@@ -78,7 +78,7 @@
   ]},
   "combat_courses": {"title": "Courses", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} now carries {elem}. The six courses are the elements, each with its own harm: Fire burns, Frost weakens, Lightning shocks whenever its bearer acts, Water soaks, Toxin eats Armor and healing, Void erodes Block.", "target": "unit:{foe_id}"},
-   {"text": "Stacks fade by one each round. Burn and Static go straight past Block and Armor; only Ward stops a course, and only as it lands."}
+   {"text": "Stacks fade by one each round. Burn and Static go past Block, but Armor soaks them. Ward stops a course only as it lands."}
   ]},
   "combat_conj": {"title": "Conjunctions", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} carries {elem}. {card} lays {elem2} Volatile. When two different courses meet on one target they form a Conjunction, a burst with its own effect. Click {card}.", "target": "card:{card_id}", "wait": "card_clicked"},
@@ -86,7 +86,7 @@
    {"text": "Volatile stacks set off Conjunctions the moment they land. Stable stacks pile up and wait for a Volatile course to meet them. Hover a keyword on any card to read it."}
   ]},
   "combat_defences": {"title": "Block, Armor and Ward", "group": "Combat", "speaker": "abbot", "steps": [
-   {"text": "{foe} is guarded. Block soaks blows until its owner next acts. Armor is plating that refills every round. Neither stops courses.", "target": "unit:{foe_id}"},
+   {"text": "{foe} is guarded. Block stops physical blows only. Armor is plating that soaks every kind of damage and refills each round. Ward stops course stacks as they land.", "target": "unit:{foe_id}"},
    {"text": "Ward cancels course stacks as they land, one for one. Casters raise it; break it with physical blows, or spend cheap stacks to strip it first."}
   ]},
   "combat_stress": {"title": "Stress and Resolve", "group": "Combat", "speaker": "abbot", "steps": [

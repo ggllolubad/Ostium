@@ -1793,7 +1793,12 @@ func _play_events() -> void:
 			"element":
 				if v != null:
 					Vfx.element(fx_layer, v.position + v.body_point(), ev.e)
-					_float(v, "+%d %s" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
+					if ev.get("vol", false):
+						# Volatile lands with its own look (playtest 2026-12-01): a crackling spark ring, then it settles
+						Vfx.ring(fx_layer, v.position + v.body_point(), Data.ELEMENT_COLOR[ev.e].lightened(0.35), 6, 70, 0.32, 3)
+						_float(v, "+%d %s · Volatile, settles" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
+					else:
+						_float(v, "+%d %s" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 				_sync_views()
 				await get_tree().create_timer(0.14).timeout
 			"reaction":

@@ -266,7 +266,7 @@ func _effect_list(u: Dictionary) -> Array:
 	for e in Data.ELEMENTS:
 		if u.elements[e] > 0:
 			var nm: String = Data.ELEMENT_STATUS[e]
-			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s" % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, "")], Data.ELEMENT_COLOR[e]])
+			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s\nSits Stable: a Volatile course landing on it sets off a Conjunction." % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, "")], Data.ELEMENT_COLOR[e]])
 	var st: Dictionary = u.st
 	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify"]
 	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown"]:

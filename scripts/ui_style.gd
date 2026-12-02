@@ -215,7 +215,11 @@ static func rules_links(text: String) -> String:
 	var words := {"Water": "water", "Fire": "fire", "Frost": "frost", "Lightning": "lightning", "Toxin": "toxin", "Void": "void"}
 	for w in words:
 		out = out.replace(w, "[color=#%s]%s[/color]" % [Data.ELEMENT_COLOR[words[w]].to_html(false), w])
-	return _kw_re.sub(out, "[url=$1]$1[/url]", true)
+	out = _kw_re.sub(out, "[url=$1]$1[/url]", true)
+	# Volatile reads apart from Stable at a glance (playtest 2026-12-01): rubric red with a spark, Stable in quiet ink
+	out = out.replace("[url=Volatile]Volatile[/url]", "[url=Volatile][color=#a3261b]Volatile[/color][/url]")
+	out = out.replace("[url=Stable]Stable[/url]", "[url=Stable][color=#4d5a66]Stable[/color][/url]")
+	return out
 
 static func keyword_tip(card: Dictionary) -> String:
 	var lines := [card.name + (" · cost X" if card.cost < 0 else " · cost %d" % card.cost), card.text]
