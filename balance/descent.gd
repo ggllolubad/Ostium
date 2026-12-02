@@ -130,6 +130,8 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 	var world: String = Data.STORY.order[door - 1]
 	if random_world:
 		world = Data.STORY.order[(seed / 7) % 15]
+	elif Data.WORLDS.has(arg("world", "")):
+		world = arg("world", "")   # one world at this door's company and Threat, to compare worlds
 	var err = Abbey.start_descent(arg("shape", "hunt"), world, seed)
 	stats = {"door": door, "world": world, "party": party, "seed": seed, "fights": [], "camps": [], "upgrades": 0, "picked": [],
 		"conj": {}, "virtues": [], "afflictions": 0, "err": err}
