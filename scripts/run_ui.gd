@@ -464,6 +464,14 @@ func _oval(h: Dictionary, pos: Vector2, w: float, with_name := true) -> void:
 		var nm := _lbl(h.name, pos + Vector2(-40, w * 1.2 + 2), Vector2(w + 80, 26), 17, UiStyle.font_sc, UiStyle.INK)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+## Layout margins (Cole, 2026-12-02: elements sat against the sheet's edge and read unbalanced). The sheet's inked
+## rule runs at x 78 / 1522 and y 61 / 922; content stays inside SHEET_L..SHEET_R and above FOOT_Y.
+## tests/margin_test.gd checks every screen against this.
+const SHEET_L := 120.0
+const SHEET_R := 1480.0
+const FOOT_Y := 830.0
+const FOOT_R := Vector2(1260, 830)
+
 ## The big red lacquer button that moves the run on.
 func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 	var b := _btn(text, pos, sz, cb)
@@ -706,13 +714,14 @@ func show_map() -> void:
 	var rose := TextureRect.new()
 	rose.texture = _ink("compass")
 	rose.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rose.position = Vector2(52, 734)
+	rose.position = Vector2(66, 722)
 	rose.size = Vector2(106, 106)
 	rose.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rose.modulate = Color(1, 1, 1, 0.85)
 	chart.add_child(rose)
 	var nodes: Dictionary = Run.r.map.nodes
-	var pos := func(n: Dictionary) -> Vector2: return Vector2(104 + n.layer * (1352.0 / (Run.LAYERS - 1)), 116 + n.x * 790)
+	# the chart's rooms keep clear of the sheet's rule (Cole, 2026-12-02): the first column sat against the left edge
+	var pos := func(n: Dictionary) -> Vector2: return Vector2(150 + n.layer * (1300.0 / (Run.LAYERS - 1)), 116 + n.x * 790)
 	var nexts := Run.next_nodes()
 	var roads := Control.new()
 	roads.size = size
@@ -935,7 +944,7 @@ func after_fight(s: Dictionary) -> void:
 			var nl := _lbl(String(t).get_slice(": ", 1) if ": " in String(t) else String(t), Vector2(x + 10, ny), Vector2(cw - 20, 44), 19, UiStyle.font_it, UiStyle.RED_D)
 			nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			ny += max(24.0, nl.get_minimum_size().y + 4)
-	var go := _btn("Onward", Vector2(600, 828), Vector2(400, 70), show_map)
+	var go := _btn("Onward", Vector2(600, FOOT_Y - 6), Vector2(400, 62), show_map)
 	go.add_theme_font_size_override("font_size", 30)
 	UiStyle.red_button(go)
 
@@ -991,7 +1000,7 @@ func show_merchant() -> void:
 	var n := 0
 	for hk in by_hero:
 		n += by_hero[hk].size()
-	var sc: float = 0.98 if n <= 6 else 0.8
+	var sc: float = 0.92 if n <= 6 else 0.78
 	var cw: float = UiCard.W * sc
 	var gap := 18.0
 	var group_gap := 46.0
@@ -1026,10 +1035,9 @@ func show_merchant() -> void:
 		x += group_gap - gap
 	# --- three ledgers
 	var ly := top + UiCard.H * sc + 64
-	var lh: float = 860.0 - ly
-	var cols := [[90.0, 470.0, "Wares"], [580.0, 420.0, "The Belt and Supplies"], [1020.0, 490.0, "Services"]]
+	var cols := [[132.0, 430.0, "Wares", 870.0], [598.0, 410.0, "The Belt and Supplies", 870.0], [1044.0, 424.0, "Services", FOOT_Y - 18.0]]
 	for c in cols:
-		_panel(Vector2(c[0] - 12, ly - 8), Vector2(c[1] + 24, lh + 16)).modulate = Color(1, 1, 1, 0.92)
+		_panel(Vector2(c[0] - 12, ly - 8), Vector2(c[1] + 24, float(c[3]) - ly + 8)).modulate = Color(1, 1, 1, 0.92)
 		_section(c[2], Vector2(c[0], ly), c[1])
 	var rh := 48.0
 	var y: float = ly + 38
@@ -1073,7 +1081,7 @@ func show_merchant() -> void:
 				return
 			_pick_upgrade(hh, show_merchant, Run.price(60)), "See every copy in the deck, hover to preview, confirm before paying.")
 		y += rh
-	_go("Leave", Vector2(1290, 878), Vector2(220, 60), func(): _done_node(""))
+	_go("Leave", FOOT_R, Vector2(220, 56), func(): _done_node(""))
 	Run.save()
 
 const SLOT_WORD := {"weapon": "weapon", "armor": "armour", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
@@ -1183,13 +1191,25 @@ func _buy_flask(f: Dictionary) -> void:
 
 func _pick_removal(cost: int, back: Callable) -> void:
 	_writ("Strike a Card", "Choose a card to remove from a deck (%d gold)." % cost)
-	var y := 190
-	for i in Run.r.heroes.size():
-		var h: Dictionary = Run.r.heroes[i]
-		if h.dead:
-			continue
-		_oval(h, Vector2(96, y), 74)
-		var x := 220
+	# one row per hero; cards as large as the rows and the widest deck allow (Cole, 2026-12-02: they were tiny)
+	var alive: Array = Run.r.heroes.filter(func(h): return not h.dead)
+	var most := 1
+	for h in alive:
+		var u := {}
+		for cid in h.deck:
+			u[cid] = true
+		most = max(most, u.size())
+	var x0 := SHEET_L + 170.0
+	var row_h: float = min(270.0, (FOOT_Y - 20.0 - 190.0) / max(1, alive.size()))
+	var sc: float = min(0.9, min((row_h - 16.0) / UiCard.H, (SHEET_R - x0 + 12.0) / most / (UiCard.W + 12.0 / 0.9) ))
+	var cw: float = UiCard.W * sc + 12.0
+	# the whole block (portraits and widest row) centred on the sheet
+	var shift: float = max(0.0, ((SHEET_R - x0) - (most * cw - 12.0)) / 2.0)
+	x0 += shift
+	var y: float = 190.0
+	for h in alive:
+		_oval(h, Vector2(x0 - 140, y + (row_h - 16.0 - 89.0) / 2.0 - 10.0), 74)
+		var x := x0
 		var seen := {}
 		for cid in h.deck:
 			if seen.has(cid):
@@ -1197,12 +1217,10 @@ func _pick_removal(cost: int, back: Callable) -> void:
 			seen[cid] = true
 			var hh: Dictionary = h
 			var cc: String = cid
-			_card(cid, Vector2(x, y - 4), 0.5, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
-			x += 100
-			if x > 1420:
-				break
-		y += 160
-	_btn("Back", Vector2(1290, 870), Vector2(220, 52), back)
+			_card(cid, Vector2(x, y), sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
+			x += cw
+		y += row_h
+	_btn("Back", FOOT_R, Vector2(220, 52), back)
 
 # ================================================================== shrine and camps
 func show_shrine() -> void:
@@ -1265,22 +1283,23 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 		if _upgradable(String(cid)):
 			can += 1
 	_writ("Upgrade a Card", "%s: choose one copy to upgrade, or pass. %d of %d can be upgraded." % [h.name, can, h.deck.size()])
-	_oval(h, Vector2(84, 196), 90)
+	# the left column: the hero, then the hovered copy's upgraded face, centred on one axis
+	var col_c := SHEET_L + 125.0
+	_oval(h, Vector2(col_c - 45, 196), 90)
 	if cost > 0:
-		_counter("gold", "%d · costs %d" % [Run.r.gold, cost], Vector2(70, 330), 18)
-	# the preview: the hovered copy's upgraded face, large, on the left under the hero
+		_counter("gold", "%d · costs %d" % [Run.r.gold, cost], Vector2(col_c - 80, 336), 18)
 	var pv := Control.new()
-	pv.position = Vector2(60, 400)
-	pv.size = Vector2(250, 420)
+	pv.position = Vector2(col_c - 125, 392)
+	pv.size = Vector2(250, 430)
 	pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(pv)
-	var pv_l := _lbl("Hover a card to see it upgraded.", Vector2(60, 400), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.BROWN)
+	var pv_l := _lbl("Hover a card to see it upgraded.", Vector2(col_c - 125, 392), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.BROWN)
+	pv_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pv_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var n: int = h.deck.size()
-	var per_row := 10 if n > 20 else 8
-	var sc: float = 0.62 if n > 20 else 0.72
-	var cw: float = UiCard.W * sc + 10.0
-	var ch: float = UiCard.H * sc + 14.0
+	# the largest card size that fits the space right of the hero column, the grid centred in it (Cole, 2026-12-02)
+	var pts: Array = _grid(n, Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 20.0 - 190.0))
+	var sc: float = pts[-1].x
 	var order := []
 	for i in n:
 		order.append(i)
@@ -1294,8 +1313,8 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 	for k in order.size():
 		var i: int = order[k]
 		var cid: String = h.deck[i]
-		var x := 340 + (k % per_row) * cw
-		var y := 196 + int(k / per_row) * ch
+		var x: float = pts[k].x
+		var y: float = pts[k].y
 		var up := _upgradable(cid)
 		var idx := i
 		var cv := _card(cid, Vector2(x, y), sc, (func(): _confirm_upgrade(h, idx, after, cost)) if up else Callable())
@@ -1304,7 +1323,28 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 			cv.tooltip_text = "Already upgraded." if cid.ends_with("+") else "This card has no upgrade."
 		else:
 			cv.mouse_entered.connect(func(): _upgrade_preview(pv, pv_l, cid))
-	_btn("Pass", Vector2(1290, 870), Vector2(220, 52), after)
+	_btn("Pass", FOOT_R, Vector2(220, 52), after)
+
+## Card positions for n cards in `area`: the largest scale that fits, rows centred, the block a little above the
+## middle. The last entry holds the scale in x (callers read pts[-1].x).
+func _grid(n: int, area: Rect2) -> Array:
+	var sc := 0.6
+	for t in [1.0, 0.9, 0.8, 0.72, 0.66, 0.6]:
+		var tw: float = UiCard.W * t + 12.0
+		if ceil(float(n) / max(1, int((area.size.x + 12.0) / tw))) * (UiCard.H * t + 14.0) <= area.size.y:
+			sc = t
+			break
+	var cw: float = UiCard.W * sc + 12.0
+	var ch: float = UiCard.H * sc + 14.0
+	var per_row: int = max(1, min(n, int((area.size.x + 12.0) / cw)))
+	var x0: float = area.position.x + (area.size.x - (per_row * cw - 12.0)) / 2.0
+	var rows: int = int(ceil(float(n) / per_row))
+	var y0: float = area.position.y + max(0.0, (area.size.y - (rows * ch - 14.0)) / 2.0) * 0.6
+	var out := []
+	for k in n:
+		out.append(Vector2(x0 + (k % per_row) * cw, y0 + int(k / per_row) * ch))
+	out.append(Vector2(sc, 0))
+	return out
 
 func _upgradable(cid: String) -> bool:
 	return not cid.ends_with("+") and Data.CARDS.has(cid + "+")
@@ -1316,13 +1356,14 @@ func _upgrade_preview(pv: Control, pv_l: Label, cid: String) -> void:
 	var cv := UiCard.new()
 	cv.setup(main, -1, -1, cid + "+")
 	cv.scale = Vector2(1.25, 1.25)
-	cv.position = Vector2(8, 52)
+	cv.position = Vector2((250 - UiCard.W * 1.25) / 2.0, 52)
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pv.add_child(cv)
 	var diff := _upgrade_diff(cid)
 	if diff != "":
 		var dl := _lbl(diff, Vector2(0, 52 + UiCard.H * 1.25 + 6), Vector2(250, 60), 15, UiStyle.font_it, UiStyle.RED_D, pv)
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 ## What the upgrade changes, in a line, for upgrades whose text reads the same (a cost cut, say).
 func _upgrade_diff(cid: String) -> String:
@@ -1356,7 +1397,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 	if diff != "":
 		var dl := _lbl(diff, Vector2(400, 230 + UiCard.H * sc + 16), Vector2(800, 28), 18, UiStyle.font_it, UiStyle.RED_D)
 		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_go("Upgrade" + (" · %d gold" % cost if cost > 0 else ""), Vector2(620, 860), Vector2(360, 62), func():
+	_go("Upgrade" + (" · %d gold" % cost if cost > 0 else ""), Vector2(800 - 180 - 116, FOOT_Y - 4), Vector2(360, 60), func():
 		if cost > 0:
 			if Run.r.gold < cost:
 				_toast("Not enough gold.")
@@ -1366,63 +1407,66 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 			h.deck[idx] = cid + "+"
 		Run.save()
 		after.call())
-	_btn("Back", Vector2(1010, 866), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
+	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
 
 func show_waypoint() -> void:
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
-	_counter("gold", str(Run.r.gold), Vector2(1180, 150))
-	_counter("medicine", str(Run.r.supplies.medicine), Vector2(1360, 150))
+	_counter("gold", str(Run.r.gold), Vector2(1170, 150))
+	_counter("medicine", str(Run.r.supplies.medicine), Vector2(1330, 150))
 	var y := 196
+	var L := SHEET_L
+	var W := SHEET_R - SHEET_L
 	for h in Run.living():
 		var hh: Dictionary = h
-		_panel(Vector2(80, y), Vector2(1440, 118))
-		_oval(h, Vector2(96, y + 10), 82, false)
-		_lbl(h.name, Vector2(194, y + 12), Vector2(330, 28), 22, UiStyle.font_sc, UiStyle.INK)
-		_lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level], Vector2(194, y + 42), Vector2(330, 24), 17, UiStyle.font_it, UiStyle.BROWN)
-		_tbar(Vector2(194, y + 76), 170, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(374, y + 76), 150, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		_panel(Vector2(L, y), Vector2(W, 118))
+		_oval(h, Vector2(L + 16, y + 10), 82, false)
+		_lbl(h.name, Vector2(L + 114, y + 12), Vector2(330, 28), 22, UiStyle.font_sc, UiStyle.INK)
+		_lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level], Vector2(L + 114, y + 42), Vector2(330, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+		_tbar(Vector2(L + 114, y + 76), 160, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
+		_tbar(Vector2(L + 284, y + 76), 140, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
 		if h.injuries.size() > 0:
-			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(540, y + 14), Vector2(270, 90), 16, UiStyle.font_it, UiStyle.RED_D)
-		_btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(820, y + 14), Vector2(330, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
-		_btn("Respite: -40 stress, lift Dread \u00b7 %d" % Run.price(15), Vector2(1160, y + 14), Vector2(345, 42), func(): _toast(Run.respite(hh)); show_waypoint())
-		_btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(820, y + 62), Vector2(330, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
-		_btn("Treat injury \u00b7 1 medicine", Vector2(1160, y + 62), Vector2(345, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
+			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
+		var bx := SHEET_R - 16 - 2 * 320 - 12
+		_btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
+		_btn("Respite: -40 stress, lift Dread \u00b7 %d" % Run.price(15), Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _toast(Run.respite(hh)); show_waypoint())
+		_btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
+		_btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
 		y += 130
-	_btn("Forge: set runes", Vector2(80, 862), Vector2(260, 56), show_forge)
-	_btn("Market", Vector2(352, 862), Vector2(220, 56), func(): show_merchant())
-	_btn("Strike a card \u00b7 %d" % Run.price(50), Vector2(584, 862), Vector2(280, 56), func(): _pick_removal(Run.price(50), show_waypoint))
-	_btn("The company", Vector2(876, 862), Vector2(220, 56), show_roster)
-	_go("Leave the Camp", Vector2(1200, 856), Vector2(310, 66), func(): _done_node(""))
+	_btn("Forge: set runes", Vector2(L, FOOT_Y + 2), Vector2(240, 52), show_forge)
+	_btn("Market", Vector2(L + 252, FOOT_Y + 2), Vector2(200, 52), func(): show_merchant())
+	_btn("Strike a card \u00b7 %d" % Run.price(50), Vector2(L + 464, FOOT_Y + 2), Vector2(260, 52), func(): _pick_removal(Run.price(50), show_waypoint))
+	_btn("The company", Vector2(L + 736, FOOT_Y + 2), Vector2(200, 52), show_roster)
+	_go("Leave the Camp", Vector2(SHEET_R - 300, FOOT_Y - 2), Vector2(300, 58), func(): _done_node(""))
 
 func show_forge() -> void:
 	_writ("The Forge", "Set runes into gear sockets. A set rune stays for the run.", "", "forge")
-	_section("Runes held", Vector2(90, 178), 1420)
-	var rx := 90
+	_section("Runes held", Vector2(SHEET_L, 178), SHEET_R - SHEET_L)
+	var rx := SHEET_L
 	if Run.r.runes.is_empty():
-		_lbl("None. Runes come from spoils and the Market.", Vector2(90, 218), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
+		_lbl("None. Runes come from spoils and the Market.", Vector2(SHEET_L, 218), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
 	for rn in Run.r.runes:
 		screen.add_child(UiStyle.icon_rect(rn, Vector2(rx, 214), 40))
 		_lbl(Run.C.runes[rn].name, Vector2(rx + 46, 222), Vector2(210, 28), 17, UiStyle.font_sc).tooltip_text = Run.C.runes[rn].text
 		rx += 260
 	var y := 290
 	for h in Run.living():
-		_panel(Vector2(80, y), Vector2(1440, 120))
-		_oval(h, Vector2(96, y + 12), 80, false)
-		_lbl(h.name, Vector2(190, y + 44), Vector2(170, 30), 20, UiStyle.font_sc)
-		var x := 370
+		_panel(Vector2(SHEET_L, y), Vector2(SHEET_R - SHEET_L, 120))
+		_oval(h, Vector2(SHEET_L + 16, y + 12), 80, false)
+		_lbl(h.name, Vector2(SHEET_L + 108, y + 44), Vector2(170, 30), 20, UiStyle.font_sc)
+		var x := SHEET_L + 290
 		var any := false
 		for slot in Run.SLOTS:
 			if not h.gear[slot].is_empty():
 				any = true
 		if not any:
-			_lbl("No gear to set runes in. Gear comes from spoils and the Market.", Vector2(370, y + 44), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
+			_lbl("No gear to set runes in. Gear comes from spoils and the Market.", Vector2(SHEET_L + 290, y + 44), Vector2(800, 30), 18, UiStyle.font_it, UiStyle.BROWN)
 		for slot in Run.SLOTS:
 			var it: Dictionary = h.gear[slot]
 			if it.is_empty():
 				continue
 			var gd: Dictionary = Run.C.gear[it.id]
 			screen.add_child(UiStyle.icon_rect(it.id, Vector2(x, y + 14), 44))
-			var gl := _lbl("%s\nsockets %d / %d" % [gd.name, it.runes.size(), gd.sockets], Vector2(x + 50, y + 12), Vector2(230, 50), 15)
+			var gl := _lbl("%s\nsockets %d / %d" % [gd.name, it.runes.size(), gd.sockets], Vector2(x + 50, y + 12), Vector2(200, 50), 15)
 			gl.tooltip_text = gd.text
 			gl.mouse_filter = Control.MOUSE_FILTER_PASS
 			for rn in Run.r.runes.duplicate():
@@ -1431,22 +1475,22 @@ func show_forge() -> void:
 				var hh: Dictionary = h
 				var sl: String = slot
 				var rr: String = rn
-				_btn("+ " + Run.C.runes[rn].name, Vector2(x, y + 70), Vector2(270, 38), func(): _toast(Run.socket_rune(hh, sl, rr)); show_forge())
+				_btn("+ " + Run.C.runes[rn].name, Vector2(x, y + 70), Vector2(250, 38), func(): _toast(Run.socket_rune(hh, sl, rr)); show_forge())
 				break
-			x += 290
+			x += 262
 		y += 132
-	_btn("Back", Vector2(1290, 870), Vector2(220, 52), show_waypoint)
+	_btn("Back", FOOT_R, Vector2(220, 52), show_waypoint)
 
 # ================================================================== rewards queue
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
 func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable) -> void:
 	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s, or none." if legendary else "One card into %s's deck, or none.") % h.name)
-	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(115, 300), Vector2(200, 240)), h)
-	var nm := _lbl(h.name, Vector2(80, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
+	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(140, 300), Vector2(200, 240)), h)
+	var nm := _lbl(h.name, Vector2(105, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(80, 590), Vector2(270, 24), 18, UiStyle.font_it, UiStyle.BROWN)
+	var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(105, 590), Vector2(270, 24), 18, UiStyle.font_it, UiStyle.BROWN)
 	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var dk := _lbl("%d cards in the deck" % h.deck.size(), Vector2(80, 618), Vector2(270, 24), 18, UiStyle.font_it, UiStyle.BROWN)
+	var dk := _lbl("%d cards in the deck" % h.deck.size(), Vector2(105, 618), Vector2(270, 24), 18, UiStyle.font_it, UiStyle.BROWN)
 	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rule(Vector2(370, 200), 680, 1, true)
 	var sc := 1.75
@@ -1547,7 +1591,7 @@ func show_reward() -> void:
 				_oval(h, Vector2(x + 95, 652), 90, false)
 				_btn("Give to " + h.name.split(" ")[0], Vector2(x + 10, 766), Vector2(260, 50), func(): Run.r.stash.append(it); _toast(Run.equip(hh, it)); next.call())
 				x += 280
-			_btn("Into the pack", Vector2(1290, 870), Vector2(220, 52), func(): Run.r.stash.append(it); next.call())
+			_btn("Into the pack", FOOT_R, Vector2(220, 52), func(): Run.r.stash.append(it); next.call())
 		"rune":
 			var rn: String = Run.pick(Run.C.runes.keys())
 			Run.r.runes.append(rn)
@@ -1598,38 +1642,33 @@ func show_reward() -> void:
 		"remove":
 			var h: Dictionary = Run.r.heroes[p.hero]
 			_writ("Cull the Deck", "Remove one card from %s's deck." % h.name)
-			_oval(h, Vector2(84, 196), 90)
-			var x := 230
-			var y := 196
-			var seen := {}
+			_oval(h, Vector2(SHEET_L + 80, 196), 90)
+			var ids := []
 			for cid in h.deck:
-				if seen.has(cid):
-					continue
-				seen[cid] = true
-				var cc: String = cid
-				_card(cid, Vector2(x, y), 0.88, func(): h.deck.erase(cc); next.call())
-				x += 182
-				if x > 1350:
-					x = 230
-					y += 232
-			_btn("Keep them all", Vector2(1290, 870), Vector2(220, 52), next)
+				if not ids.has(cid):
+					ids.append(cid)
+			var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
+			for i in ids.size():
+				var cc: String = ids[i]
+				_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); next.call())
+			_btn("Keep them all", FOOT_R, Vector2(220, 52), next)
 		_:
 			next.call()
 
 # ================================================================== roster
 func show_roster() -> void:
 	_writ("The Company", "")
-	_header(screen, Vector2(90, 132))
+	_header(screen, Vector2(SHEET_L, 132))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
-	_btn("Back", Vector2(1330, 56), Vector2(180, 48), back)
+	_btn("Back", Vector2(SHEET_R - 180, 140), Vector2(180, 48), back)
 	var y := 214
 	for i in Run.r.heroes.size():
 		var h: Dictionary = Run.r.heroes[i]
-		_panel(Vector2(80, y), Vector2(1440, 156))
-		_oval(h, Vector2(96, y + 12), 100, false)
+		_panel(Vector2(SHEET_L, y), Vector2(SHEET_R - SHEET_L, 148))
+		_oval(h, Vector2(SHEET_L + 14, y + 10), 100, false)
 		if h.dead:
-			_lbl("%s \u00b7 dead" % h.name, Vector2(214, y + 14), Vector2(400, 30), 22, UiStyle.font_sc, UiStyle.RED_D)
-			y += 164
+			_lbl("%s \u00b7 dead" % h.name, Vector2(252, y + 14), Vector2(400, 30), 22, UiStyle.font_sc, UiStyle.RED_D)
+			y += 154
 			continue
 		var st := Run.stats(h)
 		var stl := []
@@ -1637,35 +1676,35 @@ func show_roster() -> void:
 			if st[k] != 0 and k != "max_hp":
 				stl.append("%s %+d" % [k.replace("_", " "), st[k]])
 		var need: int = Run.C.xp_levels[min(9, int(h.level))] if h.level < 10 else 0
-		_lbl(h.name, Vector2(214, y + 10), Vector2(420, 28), 21, UiStyle.font_sc, UiStyle.INK)
-		_lbl("%s \u00b7 level %d \u00b7 xp %d%s \u00b7 grit %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level, h.xp, (" / %d" % need) if need > 0 else "", Run.grit(h)], Vector2(214, y + 38), Vector2(420, 24), 16, UiStyle.font_it, UiStyle.BROWN)
-		_tbar(Vector2(214, y + 68), 200, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(424, y + 68), 170, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
-		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(214, y + 100), Vector2(420, 50), 14)
-		var gx := 650
+		_lbl(h.name, Vector2(252, y + 10), Vector2(420, 28), 21, UiStyle.font_sc, UiStyle.INK)
+		_lbl("%s \u00b7 level %d \u00b7 xp %d%s \u00b7 grit %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level, h.xp, (" / %d" % need) if need > 0 else "", Run.grit(h)], Vector2(252, y + 38), Vector2(420, 24), 16, UiStyle.font_it, UiStyle.BROWN)
+		_tbar(Vector2(252, y + 68), 200, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
+		_tbar(Vector2(462, y + 68), 160, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		_rich(("[i]" + ", ".join(stl) + "[/i]\n" if stl.size() > 0 else "") + (("[color=#9c3d2b]Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)) + "[/color]") if h.injuries.size() > 0 else ""), Vector2(252, y + 100), Vector2(420, 50), 14)
+		var gx := 690
 		for slot in Run.SLOTS:
 			var it: Dictionary = h.gear[slot]
 			var gy: int = y + 12 + Run.SLOTS.find(slot) * 34
 			if not it.is_empty():
 				screen.add_child(UiStyle.icon_rect(it.id, Vector2(gx, gy), 30))
-			var gl := _lbl(slot.capitalize() + ": " + (Run.C.gear[it.id].name if not it.is_empty() else "empty"), Vector2(gx + 36, gy + 3), Vector2(290, 26), 15, null, UiStyle.INK if not it.is_empty() else UiStyle.BROWN)
+			var gl := _lbl(slot.capitalize() + ": " + (Run.C.gear[it.id].name if not it.is_empty() else "empty"), Vector2(gx + 36, gy + 3), Vector2(260, 26), 15, null, UiStyle.INK if not it.is_empty() else UiStyle.BROWN)
 			if not it.is_empty():
 				gl.tooltip_text = Run.C.gear[it.id].text + "\nRunes: " + ", ".join(it.runes.map(func(k): return Run.C.runes[k].name))
 				gl.mouse_filter = Control.MOUSE_FILTER_PASS
 		var counts := {}
 		for cid in Run.full_deck(h):
 			counts[cid] = counts.get(cid, 0) + 1
-		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return Data.CARDS[k].name + ((" x%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(990, y + 12), Vector2(515, 136), 14)
-		y += 164
+		_rich("[i]Deck (%d):[/i] " % Run.full_deck(h).size() + ", ".join(counts.keys().map(func(k): return Data.CARDS[k].name + ((" x%d" % counts[k]) if counts[k] > 1 else ""))), Vector2(990, y + 12), Vector2(SHEET_R - 1004, 130), 14)
+		y += 154
 	var sx := 100
-	_lbl("Pack:", Vector2(100, 874), Vector2(80, 26), 17, UiStyle.font_sc)
-	sx = 170
+	_lbl("Pack:", Vector2(SHEET_L, 832), Vector2(80, 26), 17, UiStyle.font_sc)
+	sx = int(SHEET_L) + 70
 	for it in Run.r.stash:
 		var gd: Dictionary = Run.C.gear[it.id]
 		var mb := MenuButton.new()
 		mb.text = gd.name
 		mb.tooltip_text = gd.text
-		mb.position = Vector2(sx, 870)
+		mb.position = Vector2(sx, 828)
 		mb.size = Vector2(200, 34)
 		mb.flat = false
 		var pm := mb.get_popup()
@@ -1678,7 +1717,7 @@ func show_roster() -> void:
 		pm.id_pressed.connect(func(idx): _toast(Run.equip(opts[idx], itt)); show_roster())
 		screen.add_child(mb)
 		sx += 210
-	_lbl("Belt: %s" % (", ".join(Run.r.belt.map(func(k): return Data.CARDS[k].name)) if Run.r.belt.size() > 0 else "empty"), Vector2(100, 908), Vector2(900, 26), 16, UiStyle.font_it)
+	_lbl("Belt: %s" % (", ".join(Run.r.belt.map(func(k): return Data.CARDS[k].name)) if Run.r.belt.size() > 0 else "empty"), Vector2(SHEET_L, 864), Vector2(900, 26), 16, UiStyle.font_it)
 	_toast(msg)
 	msg = ""
 
@@ -1708,6 +1747,6 @@ func show_end() -> void:
 	for h in hs:
 		_oval(h, Vector2(x + 40, 190), 140)
 		x += 220
-	_rich("[center]" + "\n".join(lines) + "[/center]", Vector2(250, 400), Vector2(1100, 430), 19)
-	_go("Return to the abbey", Vector2(580, 852), Vector2(440, 70), func(): Run.r = {}; main._show_menu())
+	_rich("[center]" + "\n".join(lines) + "[/center]", Vector2(250, 400), Vector2(1100, 410), 19)
+	_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; main._show_menu())
 
