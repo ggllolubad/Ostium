@@ -26,7 +26,10 @@ function lyingBook(X, Y, Z, w, d, t, col, rot = 0) {
 function bookStack(X, Z, n, Y0 = 0) { let Y = Y0; for (let k = 0; k < n; k++) { const w = 0.12 + R() * 0.1, d = 0.09 + R() * 0.07, t = 0.035 + R() * 0.05; lyingBook(X + (R() - 0.5) * 0.06, Y, Z + (R() - 0.5) * 0.04, w, d, t, pickc(), (R() - 0.5) * 0.25); Y += t; } return Y; }
 
 const WOOD = '#4a3624', WOODL = '#6a5034', VELLUM = '#d8ccae';
-const KEEPER = { X: 0.45, Z: 4.55, h: 1.78, sprite: 'lucan', label: 'Brother Lucan', figure: [150, 830] };
+// Lucan stands at the low front edge of the desk, where a scribe writes (the slope rises away from him), turned to the
+// Codex with his pen on its right-hand page; the whole figure is drawn over the desk (Cole, 2026-12-02: not behind it)
+const KEEPER = { X: 0.74, Z: 3.5, h: 1.74, sprite: 'lucan', label: 'Brother Lucan', figure: [150, 830],
+  li: { key: 'keeper_lucan', hide: ['desk'], over_mid: ['pelvis'], loop: 'write', arm: 'n', pose: { upperarm_n: 18, forearm_n: -6, upperarm_f: 12, torso: -4, head: -3 } } };
 const DESK = { x0: -0.95, x1: 0.95, z0: 3.75, z1: 4.25, lo: 0.88, hi: 1.3 };
 
 I.shell();

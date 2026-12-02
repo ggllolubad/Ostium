@@ -1,0 +1,94 @@
+{
+"key": "folk_wounded",
+"source": "worlds/folk_li_wounded",
+"scale": 0.45,
+"canvas": [
+270,
+369
+],
+"ground": 355.5,
+"flip": true,
+"ink": [
+19,
+291,
+243,
+360
+],
+"bones": {
+"pelvis": {
+"pivot": [
+108.0,
+333.9
+],
+"parent": null
+},
+"chest": {
+"pivot": [
+152.1,
+324.9
+],
+"parent": "pelvis"
+},
+"head": {
+"pivot": [
+173.7,
+320.4
+],
+"parent": "chest"
+}
+},
+"layers": [
+{
+"name": "00_pelvis",
+"bone": "pelvis",
+"z": 0,
+"pos": [
+18.9,
+315.0
+],
+"size": [
+225,
+46
+]
+},
+{
+"name": "01_chest",
+"bone": "chest",
+"z": 1,
+"pos": [
+121.5,
+308.7
+],
+"size": [
+63,
+37
+]
+},
+{
+"name": "02_head",
+"bone": "head",
+"z": 2,
+"pos": [
+166.05,
+290.7
+],
+"size": [
+51,
+47
+]
+},
+{
+"name": "03_pelvis",
+"bone": "pelvis",
+"z": 3,
+"pos": [
+190.8,
+313.2
+],
+"size": [
+46,
+36
+]
+}
+]
+}

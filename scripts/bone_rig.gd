@@ -17,6 +17,8 @@ var lean := 0.0
 var squash := 1.0        # vertical scale about the feet (breathing, landing)
 var ds := 1.0            # display px per stored rig px
 var variant := ""
+var skip_bones: Array = []   # layers on these bones (or their children) are not drawn: a keeper's own lectern in a room that has one
+var only_bones: Array = []   # if set, only layers on these bones (or their children): the arms drawn again over a desk
 
 static func path_for(k: String) -> String:
 	return "res://data/rigs_li/%s.json" % k
@@ -84,6 +86,16 @@ func _root() -> Transform2D:
 	var t := Transform2D(0.0, offset) * Transform2D(0.0, Vector2(ds, ds), 0.0, Vector2.ZERO)
 	return t * Transform2D(0.0, foot) * Transform2D(deg_to_rad(lean), Vector2.ZERO) * Transform2D(0.0, Vector2(1.0, squash), 0.0, Vector2.ZERO) * Transform2D(0.0, -foot)
 
+## The bone, or one of its parents, is in the list.
+func _under(b: String, list: Array) -> bool:
+	var B: Dictionary = rig.bones
+	var cur: Variant = b
+	while cur != null:
+		if list.has(cur):
+			return true
+		cur = B[cur].parent if B.has(cur) else null
+	return false
+
 func _draw() -> void:
 	if rig.is_empty():
 		return
@@ -92,6 +104,10 @@ func _draw() -> void:
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
 		if lt.is_empty() or lt[0] == null:
+			continue
+		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
+			continue
+		if not only_bones.is_empty() and not _under(String(l.bone), only_bones):
 			continue
 		draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
 		draw_texture(lt[0], lt[1])

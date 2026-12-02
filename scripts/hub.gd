@@ -102,7 +102,20 @@ func show_garth() -> void:
 		if e.has("hero"):
 			_garth_hero(e.hero, company)
 		else:
-			world.add_child(FolkFigure.make(FJ.figures[e.folk.name], e.folk, occ))
+			if e.folk.has("clip"):
+				# seen only through an opening (Fenn at the dole hatch, the Hosteller in his door): the painted wall
+				# is not a depth the figure can test against, so the opening itself frames him
+				var r: Array = e.folk.clip
+				var frame := Control.new()
+				frame.clip_contents = true
+				frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				frame.position = Vector2(r[0], r[1])
+				frame.size = Vector2(r[2], r[3])
+				world.add_child(frame)
+				var ff := FolkFigure.make(null, e.folk, null, Vector2(r[0], r[1]))
+				frame.add_child(ff)
+			else:
+				world.add_child(FolkFigure.make(null, e.folk, occ))
 	if not placed_monument:
 		_layer(GARTH, "monument")
 	_layer(GARTH, "fg")
@@ -283,12 +296,16 @@ func show_room(room: String) -> void:
 		else:
 			_room_sprite(dir, s, -1)
 	keepers = []
-	if keeper.has("parts"):
+	if keeper.has("li"):
+		_li_keeper(keeper, "main")
+	elif keeper.has("parts"):
 		_keeper_parts(dir, keeper, "main", -1)
 	else:
 		_room_sprite(dir, keeper, -1)
 	if "mid" in R.layers:
 		_layer(dir, "mid")
+		if keeper.has("li") and keeper.li.has("over_mid"):
+			_li_keeper(keeper, "over_mid")   # arms that reach over the desk, the body behind it
 		if keeper.has("parts") and not (keeper.get("anim", {}).get("over_mid", []) as Array).is_empty():
 			_keeper_parts(dir, keeper, "over_mid", -1)   # arms that reach over the desk, the body behind it
 		if keeper.get("over_cut") != null:
@@ -300,6 +317,8 @@ func show_room(room: String) -> void:
 		_layer(dir, "fg")
 	if keeper.has("parts") and not (keeper.get("anim", {}).get("over", []) as Array).is_empty():
 		_keeper_parts(dir, keeper, "over", -1)   # what the keeper holds above the counter or anvil, over the foreground
+	if keeper.has("li") and keeper.li.has("over"):
+		_li_keeper(keeper, "over")   # what the keeper holds above the anvil, over the foreground
 	var hs: Dictionary = R.hotspots
 	var order := ["keeper"]
 	for k in hs:
@@ -337,6 +356,12 @@ func _keeper_parts(dir: String, p: Dictionary, which: String, cut: int) -> void:
 	clip.size = Vector2(1600, cut)
 	clip.add_child(k)
 	world.add_child(clip)
+
+## A keeper in the Living Ink manner (2026-12-02 grit pass): the rig, set to work (LiKeeper).
+func _li_keeper(p: Dictionary, which: String) -> void:
+	var k := LiKeeper.make(p, which, world)
+	keepers.append(k)
+	world.add_child(k)
 
 func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
 	if p.is_empty():
@@ -751,8 +776,17 @@ func open_panel(shop: String, focus := -1) -> void:
 	panel.shop = shop
 	panel.focus = focus
 	ui.add_child(panel)
+	# the object is set down in front of you (2026-12-02): it comes in a little large and high, tilted, and settles
 	panel.modulate.a = 0.0
-	panel.create_tween().tween_property(panel, "modulate:a", 1.0, 0.22)
+	panel.pivot_offset = Vector2(800, 560)
+	panel.scale = Vector2(1.05, 1.05)
+	panel.position = Vector2(0, -26)
+	panel.rotation_degrees = -0.7
+	var tw := panel.create_tween().set_parallel()
+	tw.tween_property(panel, "modulate:a", 1.0, 0.16)
+	tw.tween_property(panel, "scale", Vector2.ONE, 0.34).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(panel, "position", Vector2.ZERO, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(panel, "rotation_degrees", 0.0, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	Tutor.event("panel:" + shop)
 	if not Run.meta.has("panels_seen"):
 		Run.meta.panels_seen = []
@@ -768,9 +802,13 @@ func close_panel() -> void:
 	var p := panel
 	panel = null
 	hud.visible = true
-	var tw := p.create_tween()
-	tw.tween_property(p, "modulate:a", 0.0, 0.18)
-	tw.tween_callback(p.queue_free)
+	# and taken away: it lifts off and slides down out of the light
+	p.pivot_offset = Vector2(800, 560)
+	var tw := p.create_tween().set_parallel()
+	tw.tween_property(p, "modulate:a", 0.0, 0.2)
+	tw.tween_property(p, "position", Vector2(0, 30), 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(p, "scale", Vector2(0.97, 0.97), 0.22)
+	tw.chain().tween_callback(p.queue_free)
 	# the room may have changed: a new guest in the beds, a hero gone into the company
 	if place == "guesthouse" or place == "garth":
 		if place == "garth":

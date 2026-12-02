@@ -8,6 +8,7 @@ var screen: Control
 var msg := ""
 var _quill := 1.0          # how much of the road just walked is inked (0..1), and the rings after it
 var _quill_at := ""        # the room the quill last drew a road into
+var screen_kind := ""      # "map" while the chart is up: it is unrolled only when it is first taken out
 
 const TYPE_INFO := {
 	"start": ["Threshold", "O", "6f5036"], "combat": ["Fight", "F", "9c3d2b"], "elite": ["Elite", "E", "5e1a14"], "event": ["Event", "?", "3f6fa0"],
@@ -105,6 +106,7 @@ func _coop_banner(who: int) -> void:
 
 # ================================================================== helpers
 func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
+	screen_kind = ""
 	if main != null and main.board != null:
 		main.board.visible = false   # the fight's HP plates draw on a high layer; never let them show through a screen
 	if bgp == "" and not Run.r.is_empty():
@@ -547,6 +549,8 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	screen.add_child(shade)
 	if title == "":
 		return   # untitled run screens (the map) bring their own sheet
+	# the writ is laid on the table and its contents set out on it, a beat apart (2026-12-02)
+	UiFlair.settle.call_deferred(screen, 2)
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	_tex("res://assets/art/map/cartouche.png", Vector2(470, 40), Vector2(660, 94))
 	if ink != "":
@@ -815,7 +819,9 @@ func show_map() -> void:
 	if not Run.r.pending.is_empty():
 		show_reward()
 		return
+	var fresh := screen_kind != "map"
 	_screen()
+	screen_kind = "map"
 	var top := _panel(Vector2(16, 8), Vector2(1568, 92))
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_header(screen)
@@ -983,6 +989,8 @@ func show_map() -> void:
 	_lbl(how, Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast(msg)
 	msg = ""
+	if fresh:
+		UiFlair.unroll(chart, Rect2(20, 104, 1560, 812))   # the chart is taken out and unrolled on the table (2026-12-02)
 
 # ================================================================== entering a node
 func _enter(n: Dictionary) -> void:

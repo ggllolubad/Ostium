@@ -73,6 +73,8 @@ func _initialize() -> void:
 func _shot(name: String) -> void:
 	for i in 5:
 		await process_frame
+	if hub.panel != null:
+		await create_timer(1.0).timeout   # the panel is set down and its contents laid out (2026-12-02)
 	root.get_texture().get_image().save_png("%s/%s.png" % [out, name])
 	print("saved ", name)
 

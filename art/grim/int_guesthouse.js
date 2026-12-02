@@ -9,7 +9,8 @@ const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const WOOD = '#4a3624', WOODL = '#6a5034', WOOL = '#5a4e40';
 // 2026-12-02: out from in front of his own fire: by the guest book, his lantern held out over the long table
-const KEEPER = { X: 0.3, Z: 4.2, h: 1.7, sprite: 'hosteller', label: 'The Hosteller', figure: [170, 830] };
+const KEEPER = { X: 0.3, Z: 4.2, h: 1.7, sprite: 'hosteller', label: 'The Hosteller', figure: [170, 830],
+  li: { key: 'keeper_hosteller', loop: 'lantern', arm: 'f', hang: ['lantern'] } };   // Living Ink rig (2026-12-02 grit pass)
 // the roster's rest spots: feet position and depth; the game fills them with whoever is not in the party
 const ROSTER = [{ X: -3.75, Z: 6.25, name: 'hexweaver', flip: false }, { X: -1.75, Z: 6.0, name: 'alchemist', flip: false }, { X: 4.3, Z: 6.0, name: 'duelist', flip: false }];
 

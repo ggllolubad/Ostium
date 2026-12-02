@@ -16,6 +16,12 @@ var sel: Dictionary = {}       # the selected thing: {kind: armoury|worn|rune|re
 var tab := "bestiary"
 var page := 0
 var msg := ""
+var press_at := Vector2.ZERO      # where the last control was pressed (coins fly from or to it)
+var ostia_before := -1            # the purse when it was pressed
+var glow: TextureRect             # the keeper's lamp over the object, flickering
+var glow_a := 0.0
+var flick := 0.0
+var amb_t := 0.0
 
 const INK := Color("2b1d12")
 const RUBRIC := Color("8a1a14")
@@ -24,6 +30,23 @@ const BROWN := Color("5a4030")
 const CREAM := Color("f1e2c0")
 const CHALK := Color("dcdcd2")
 const UI := "res://assets/art/ui/"
+const SHOP_UI := "res://assets/art/ui/shop/"
+## Each keeper's controls are made of what they work with (2026-12-02 UI pass): Hild, Ide and Aldric answer with iron
+## plates, Fenn, Wenna, Lucan and the Hosteller with parchment tags on twine, Godric with his chalk slate.
+const STYLE := {"smithy": "plate", "sacristy": "plate", "chapter": "plate", "almonry": "tag", "infirmarium": "tag",
+	"scriptorium": "tag", "guesthouse": "tag", "company": "tag", "cellarium": "slate"}
+const STYLE_MARGIN := {"plate": [22, 22, 14, 14], "tag": [34, 14, 14, 14], "slate": [14, 14, 14, 14]}
+## The light each object is seen by: [x, y, radius, colour, strength], how much it flickers, and what moves in it.
+const AMB := {
+	"smithy": {"light": [1040, 640, 560, Color(1.0, 0.5, 0.2), 0.42], "flick": 0.3, "embers": [1036, 636]},
+	"infirmarium": {"light": [760, 180, 1000, Color(0.85, 0.9, 1.0), 0.14], "flick": 0.03},
+	"almonry": {"light": [820, 520, 900, Color(1.0, 0.78, 0.5), 0.2], "flick": 0.12},
+	"cellarium": {"light": [640, 240, 900, Color(1.0, 0.76, 0.48), 0.16], "flick": 0.12},
+	"sacristy": {"light": [800, 160, 900, Color(1.0, 0.82, 0.55), 0.2], "flick": 0.1},
+	"scriptorium": {"light": [1380, 760, 900, Color(1.0, 0.78, 0.5), 0.24], "flick": 0.14},
+	"chapter": {"light": [800, 480, 1000, Color(1.0, 0.8, 0.55), 0.18], "flick": 0.1},
+	"guesthouse": {"light": [120, 850, 1000, Color(1.0, 0.72, 0.42), 0.3], "flick": 0.18, "candle": [114, 836]},
+}
 const TITLES := {"guesthouse": ["The Hosteller", "The guest book"], "almonry": ["Brother Fenn", "The ledger"], "smithy": ["Mother Hild", "The anvil"],
 	"infirmarium": ["Sister Wenna", "The treatment table"], "cellarium": ["Godric", "The tally board"], "sacristy": ["Sister Ide", "The relic case"],
 	"scriptorium": ["Brother Lucan", "The Codex"], "chapter": ["Prior Aldric", "The charter"], "company": ["The company", "At the cross"]}
@@ -41,8 +64,9 @@ func _ready() -> void:
 	bg.size = size
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	var t: Array = TITLES[shop]
-	var title := _lbl("%s  ·  %s" % [t[0], t[1]], Vector2(L.title[0] - 300, L.title[1] - 24), Vector2(600, 48), 30, UiStyle.font_bl, Color("e8d4a0"), HORIZONTAL_ALIGNMENT_CENTER, self)
+	_ambience(art)
+	var tt: Array = TITLES[shop]
+	var title := _lbl("%s  ·  %s" % [tt[0], tt[1]], Vector2(L.title[0] - 300, L.title[1] - 24), Vector2(600, 48), 30, UiStyle.font_bl, Color("e8d4a0"), HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(title)
 	ostia_l = _lbl("", Vector2(L.dish[0] - 90, L.dish[1] + 22), Vector2(180, 30), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(ostia_l)
@@ -67,6 +91,7 @@ func _ready() -> void:
 	var kp: Dictionary = Abbey.A.keepers.get(shop, {})
 	msg = ("\"%s\"" % Abbey.pick(kp.hello)) if not kp.is_empty() else "Click a hero to take them in or leave them behind. Two to four go through the door."
 	refresh()
+	_settle_in()
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
@@ -84,11 +109,150 @@ func refresh() -> void:
 	line_l.add_theme_font_size_override("font_size", fsz)
 	call("_build_" + shop)
 
-## Runs a shop action, shows its result on the keeper's line and redraws the panel.
+## Runs a shop action, shows its result on the keeper's line and redraws the panel. Ostia spent go from the dish to
+## what was bought; ostia taken (a sale) come from it to the dish.
 func act(result: String) -> void:
 	if result != "":
 		msg = result
+	var before := ostia_before
 	refresh()
+	if before >= 0 and before != int(Run.meta.ostia):
+		_coins(before, int(Run.meta.ostia))
+	ostia_before = -1
+
+func _process(delta: float) -> void:
+	amb_t += delta
+	if glow:
+		var n := 0.55 * sin(amb_t * 7.3) + 0.3 * sin(amb_t * 13.1 + 1.7) + 0.15 * sin(amb_t * 23.0)
+		glow.modulate.a = glow_a * (1.0 + flick * n)
+
+# ================================================================== the object's light, and its coming and going
+## The keeper's lamp (or the forge, or the window) over the object, a darkening toward the edges, and what drifts in
+## the light: dust everywhere, sparks over the anvil, a live flame on the guest book's candle.
+func _ambience(art: String) -> void:
+	var a: Dictionary = AMB.get(art, {})
+	var vig := TextureRect.new()
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.08, 1.08)
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0, 0, 0, 0))
+	gr.set_color(1, Color(0.02, 0.01, 0.0, 0.55))
+	gr.add_point(0.55, Color(0, 0, 0, 0.0))
+	g.gradient = gr
+	g.width = 256
+	g.height = 160
+	vig.texture = g
+	vig.size = size
+	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(vig)
+	if a.has("light"):
+		var l: Array = a.light
+		glow = TextureRect.new()
+		glow.texture = load(SHOP_UI + "light.png")
+		glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		glow.size = Vector2(l[2], l[2]) * 2.0
+		glow.position = Vector2(l[0], l[1]) - Vector2(l[2], l[2])
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = m
+		glow.self_modulate = l[3]
+		glow_a = float(l[4])
+		glow.modulate.a = glow_a
+		flick = float(a.get("flick", 0.1))
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(glow)
+	UiFlair.motes(self, Rect2(120, 120, 1360, 760), 34)
+	if a.has("embers"):
+		var e: Array = a.embers
+		var cp := CPUParticles2D.new()
+		cp.position = Vector2(e[0], e[1])
+		cp.amount = 22
+		cp.lifetime = 2.2
+		cp.direction = Vector2(0.2, -1)
+		cp.spread = 22.0
+		cp.initial_velocity_min = 30.0
+		cp.initial_velocity_max = 90.0
+		cp.gravity = Vector2(6, -18)
+		cp.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		cp.emission_rect_extents = Vector2(30, 6)
+		cp.scale_amount_min = 1.2
+		cp.scale_amount_max = 2.8
+		var gg := Gradient.new()
+		gg.set_color(0, Color(1.0, 0.85, 0.5, 1.0))
+		gg.set_color(1, Color(1.0, 0.3, 0.05, 0.0))
+		cp.color_ramp = gg
+		var am := CanvasItemMaterial.new()
+		am.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		cp.material = am
+		add_child(cp)
+	if a.has("candle"):
+		var c: Array = a.candle
+		var fl := Sprite2D.new()
+		fl.texture = load(SHOP_UI + "light.png")
+		fl.position = Vector2(c[0], c[1])
+		fl.scale = Vector2(0.03, 0.06)
+		fl.modulate = Color(1.0, 0.85, 0.5, 0.95)
+		var fm := CanvasItemMaterial.new()
+		fm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		fl.material = fm
+		add_child(fl)
+		var tw := fl.create_tween().set_loops()
+		tw.tween_property(fl, "scale", Vector2(0.028, 0.068), 0.21).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(fl, "scale", Vector2(0.032, 0.056), 0.17).set_trans(Tween.TRANS_SINE)
+
+## Everything laid on the object arrives a beat after it, row by row, as if set out by hand.
+func _settle_in() -> void:
+	var i := 0
+	for c in body.get_children():
+		if not (c is CanvasItem):
+			continue
+		var ci := c as CanvasItem
+		var d := minf(0.012 * i, 0.4)
+		ci.modulate.a = 0.0
+		var tw := ci.create_tween()
+		tw.tween_interval(0.16 + d)
+		tw.tween_property(ci, "modulate:a", 1.0, 0.22)
+		if c is Control:
+			var cc := c as Control
+			var p := cc.position
+			cc.position = p + Vector2(0, 6)
+			tw.parallel().tween_property(cc, "position", p, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		i += 1
+
+## Ostia wafers flying between the dish and what was bought or sold, the count in the dish running to its new sum.
+func _coins(from_v: int, to_v: int) -> void:
+	var dish := Vector2(L.dish[0], L.dish[1])
+	var at := press_at if press_at != Vector2.ZERO else Vector2(800, 500)
+	var paid := to_v < from_v
+	var n := clampi(absi(from_v - to_v) / 8 + 2, 3, 9)
+	for i in n:
+		var w := TextureRect.new()
+		w.texture = load(SHOP_UI + "wafer.png")
+		w.size = Vector2(30, 30)
+		w.pivot_offset = Vector2(15, 15)
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var a := (dish if paid else at) - Vector2(15, 15) + Vector2(randf_range(-10, 10), randf_range(-6, 6))
+		var b := (at if paid else dish) - Vector2(15, 15) + Vector2(randf_range(-14, 14), randf_range(-8, 8))
+		w.position = a
+		w.modulate.a = 0.0
+		add_child(w)
+		var mid := (a + b) / 2.0 + Vector2(0, -120 - randf() * 60)
+		var tw := w.create_tween()
+		tw.tween_interval(0.05 * i)
+		tw.tween_property(w, "modulate:a", 1.0, 0.06)
+		tw.parallel().tween_method(func(u: float): w.position = a.lerp(mid, u).lerp(mid.lerp(b, u), u); w.rotation = u * TAU * 1.5, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(w, "modulate:a", 0.0, 0.12)
+		tw.tween_callback(w.queue_free)
+	# the dish counts it over
+	var tw2 := ostia_l.create_tween()
+	tw2.tween_interval(0.25)
+	tw2.tween_method(func(v: float): ostia_l.text = "%d ostia" % int(round(v)), float(from_v), float(to_v), 0.5)
+	ostia_l.pivot_offset = ostia_l.size / 2.0
+	tw2.parallel().tween_property(ostia_l, "scale", Vector2(1.18, 1.18), 0.12)
+	tw2.tween_property(ostia_l, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
+	ostia_l.text = "%d ostia" % from_v
 
 # ================================================================== widgets
 static func sbox(name: String, m: int) -> StyleBoxTexture:
@@ -122,11 +286,79 @@ static func make_button(text: String, pos: Vector2, sz: Vector2, cb: Callable, f
 	return b
 
 func _btn(text: String, pos: Vector2, sz: Vector2, cb: Callable, enabled := true, tip := "", fs := 17) -> Button:
-	var b := make_button(text, pos, sz, cb, fs)
+	# a price ends the label ("Temper · 45"): it is shown as a number beside an ostia wafer, not as text
+	var label := text
+	var price := ""
+	var m := RegEx.create_from_string("^(.*) · (\\d+)$").search(text)
+	if m:
+		label = m.get_string(1)
+		price = m.get_string(2)
+	var b := make_button(label, pos, sz, cb, fs)
 	b.disabled = not enabled
 	b.tooltip_text = tip
+	_theme(b, price, fs)
+	b.button_down.connect(func(): _pressed_at(b))
 	body.add_child(b)
 	return b
+
+func _pressed_at(c: Control) -> void:
+	press_at = c.get_global_rect().get_center() - global_position
+	ostia_before = int(Run.meta.ostia)
+
+## Dresses a button in its keeper's material, with the price on an ostia wafer at its right end.
+func _theme(b: Button, price: String, fs: int) -> void:
+	var st: String = STYLE.get(shop, "tag")
+	var mg: Array = STYLE_MARGIN[st]
+	var right_pad := 0.0
+	if price != "":
+		right_pad = b.size.y * 0.5 + UiStyle.font_sc.get_string_size(price, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 12.0
+	for pair in [["normal", ""], ["hover", "_hover"], ["pressed", "_down"], ["disabled", "_off"]]:
+		var sb := StyleBoxTexture.new()
+		sb.texture = load(SHOP_UI + st + pair[1] + ".png")
+		sb.texture_margin_left = mg[0]
+		sb.texture_margin_right = mg[1]
+		sb.texture_margin_top = mg[2]
+		sb.texture_margin_bottom = mg[3]
+		sb.content_margin_left = (26.0 if st == "tag" else 12.0) if b.size.x > 80 else 4.0
+		sb.content_margin_right = 8.0 + right_pad
+		sb.content_margin_top = 2.0
+		sb.content_margin_bottom = 2.0
+		b.add_theme_stylebox_override(pair[0], sb)
+	var col: Color = {"plate": Color("eadfc6"), "tag": INK, "slate": Color("e6e6dc")}[st]
+	var hov: Color = {"plate": Color("ffcf8a"), "tag": RUBRIC, "slate": Color("ffffff")}[st]
+	var off: Color = {"plate": Color("8a8276"), "tag": Color("8a7e6c"), "slate": Color("8a8c86")}[st]
+	for k in ["font_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, col)
+	b.add_theme_color_override("font_hover_color", hov)
+	b.add_theme_color_override("font_disabled_color", off)
+	if st != "tag":
+		b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
+		b.add_theme_constant_override("outline_size", 4)
+	if st == "slate":
+		b.add_theme_font_override("font", UiStyle.font_it)
+	if price != "":
+		var d := b.size.y * 0.5
+		var w := TextureRect.new()
+		w.texture = load(SHOP_UI + "wafer.png")
+		w.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		w.size = Vector2(d, d)
+		w.position = Vector2(b.size.x - d - 9.0, (b.size.y - d) / 2.0)
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if b.disabled:
+			w.modulate = Color(0.6, 0.58, 0.55, 0.7)
+		b.add_child(w)
+		var n := _lbl(price, Vector2(0, 0), Vector2(b.size.x - d - 13.0, b.size.y), fs, UiStyle.font_sc, off if b.disabled else col, HORIZONTAL_ALIGNMENT_RIGHT, b)
+		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if st != "tag":
+			n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
+			n.add_theme_constant_override("outline_size", 4)
+	# a tag swings on its twine when the pointer touches it
+	if st == "tag" and not b.disabled:
+		b.mouse_entered.connect(func():
+			b.pivot_offset = Vector2(4, b.size.y / 2.0)
+			var tw := b.create_tween()
+			tw.tween_property(b, "rotation_degrees", -2.2, 0.12).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(b, "rotation_degrees", 0.0, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT))
 
 ## A wax seal: the order's way of saying yes. Price or word inside, a caption under it.
 func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", d := 64.0) -> TextureButton:
@@ -141,6 +373,7 @@ func _seal(c: Vector2, inner: String, cb: Callable, enabled := true, tip := "", 
 	b.disabled = not enabled
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if enabled else Control.CURSOR_FORBIDDEN
+	b.button_down.connect(func(): _pressed_at(b))
 	b.pressed.connect(cb)
 	body.add_child(b)
 	var l := _lbl(inner, Vector2(0, 0), Vector2(d, d - 6), int(d * 0.3) if inner.length() <= 3 else int(d * 0.2), UiStyle.font_sc, Color("f6e6c8") if enabled else Color("a09888"), HORIZONTAL_ALIGNMENT_CENTER, b)
@@ -158,8 +391,17 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 	b.size = Vector2(d, d)
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.button_down.connect(func(): _pressed_at(b))
 	b.pressed.connect(cb)
 	body.add_child(b)
+	# a thing picked up to look at: it lifts toward the eye
+	b.mouse_entered.connect(func():
+		b.pivot_offset = b.size / 2.0
+		b.z_index = 1
+		b.create_tween().tween_property(b, "scale", Vector2(1.08, 1.08), 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
+	b.mouse_exited.connect(func():
+		b.z_index = 0
+		b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.16))
 	var word := tip.split(":")[0] if tip.contains(":") else ""
 	if icon == "" and word in ["Weapon", "Armour", "Trinket"]:
 		# an empty gear slot says what goes in it, faintly, like a chalk mark on the peg

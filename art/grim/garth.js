@@ -810,8 +810,8 @@ add(9.05, () => {
   // the shutter propped up on a stick, a counter with loaves and bowls
   a.raw(planks((s, t) => [-5.8 + t * 0.85, 2.35 + t * 0.45, zw0 + s], zw1 - zw0, 0.9, '#4a3a28', { board: 0.2, nails: 4 }));
   // the almoner's hands and face in the window, lit from inside
-  // Brother Fenn behind the hatch, hooded, his face caught by the lamp inside
-  through(win, () => { a.raw(a.glow(...P(-6.9, 1.9, 7.6), 60, GLOW, 0.5)); folk(-6.55, 8.0, { col: '#2e2620', face: 1, arm: 'bowl', lean: 0, skin: '#c8a070' }); });
+  // Brother Fenn behind the hatch, his face caught by the lamp inside
+  through(win, () => { a.raw(a.glow(...P(-6.9, 1.9, 7.6), 60, GLOW, 0.5)); }); // Fenn himself is a Living Ink rig the game stands here (garth_folk.json)
   a.raw(`<path d="${pp([[-5.8, 1.05, zw0 - 0.1], [-5.8, 1.05, zw1 + 0.1], [-5.45, 1.05, zw1 + 0.1], [-5.45, 1.05, zw0 - 0.1]])}" fill="#6a5440" stroke="${INK}" stroke-width="1.4"/>`);
   for (const z of [6.85, 7.25, 7.6]) { const [x, y] = P(-5.62, 1.05, z), s = K(z); a.raw(`<path d="${blob(x, y - s * 0.06, s * 0.09, R, 7, 0.2)}" fill="#a8783e" stroke="${INK}" stroke-width="1.2"/>`); }
   a.raw(seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], INK, 3.4) + seg([-5.52, 1.06, 7.5], [-5.08, 2.72, 7.5], TIMBER, 2));
@@ -830,7 +830,7 @@ add(9.05, () => {
   // inside: the hearth low at the back, the hosteller standing against its glow, a settle and a hanging pot
   { const cid = a.id('gd'); a.raw(`<clipPath id="${cid}"><path d="${pp(dr)}"/></clipPath><g clip-path="url(#${cid})">`);
     a.raw(`<path d="${pp(dr)}" fill="#1a0e06" opacity="0.5"/>`); const [x, y] = P(7.3, 0.3, 8.4); a.raw(a.glow(x, y, 80, GLOW, 0.7) + D.flame(x, y + 8, 30, 16, 0));
-    folk(6.25, 7.25, { col: '#1e1a16', face: -1, lean: 2, bare: true, hair: '#4a4238', skin: '#8a7058' });
+    // the Hosteller stands in his door as a Living Ink rig (garth_folk.json)
     a.raw('</g>'); }
   // a window with a cracked horn pane, past the door
   windowOn(gt, 7.95 - 3, 8.55 - 3, 1.3, 2.6, 'lit');

@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import lightrender as LR
 from garth_lit import over, relight
 import passes
+import li_keeper as LK
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 INT = os.path.join(ROOT, 'hub', 'int')
@@ -165,24 +166,41 @@ def main(room, out, unlit_out=None):
             m0 *= (1 - m)
         roster_masks.append((r['slot'], m))
     kp = J['keeper']
-    arr, ox, oy = keeper_sprite(kp, room)
+    li = kp.get('li')
+    if li:
+        # a Living Ink keeper (2026-12-02): composited in its pose from the game's rig layers
+        arr, ox, oy = LK.composite(kp), 0, 0
+    else:
+        arr, ox, oy = keeper_sprite(kp, room)
     kmask = np.zeros(buf['albedo'].shape[:2], np.float32)
     place(buf, arr, ox, oy, kp['z'], kmask)
-    kem = sprite_emissive(kp, room, ox, oy, kmask.shape)
-    buf['emissive'][..., :3] = np.maximum(buf['emissive'][..., :3], kem)
-    buf['emask'][..., :3] = np.maximum(buf['emask'][..., :3], (kem.max(-1, keepdims=True) > 0.05).astype(np.float32))
+    if not li:
+        kem = sprite_emissive(kp, room, ox, oy, kmask.shape)
+        buf['emissive'][..., :3] = np.maximum(buf['emissive'][..., :3], kem)
+        buf['emask'][..., :3] = np.maximum(buf['emask'][..., :3], (kem.max(-1, keepdims=True) > 0.05).astype(np.float32))
     occl = np.zeros(kmask.shape, np.float32)
     top = np.zeros(kmask.shape, np.float32)
     if 'mid' in L:
         over(buf, L['mid'])
         occl = L['mid']['albedo'][..., 3].copy()
         cut = kp.get('over_cut')
-        if cut is not None:
+        if li and li.get('over_mid'):
+            # arms that reach over the desk come back over the mid layer
+            ta = LK.composite(kp, li['over_mid'])
+            place(buf, ta, 0, 0, kp['z'] - 0.3, top)
+            occl *= (1 - top)
+        elif cut is not None:
             # hands and arms resting on the mid layer (a table) come back over it above the cut line
             place(buf, arr, ox, oy, kp['z'] - 0.3, top, ymax=cut)
             occl[:int(cut)] *= (1 - top[:int(cut)])
     over(buf, L['fg'])
     occl = 1 - (1 - occl) * (1 - L['fg']['albedo'][..., 3])
+    if li and li.get('over'):
+        # what the keeper holds above the anvil or counter is drawn over the foreground too
+        ta = LK.composite(kp, li['over'])
+        tm = np.zeros(kmask.shape, np.float32)
+        place(buf, ta, 0, 0, kp['z'] - 0.3, tm)
+        occl *= (1 - tm)
     vis = kmask * (1 - occl)
     for slot, m in roster_masks:
         mv = m * (1 - kmask) * (1 - occl)

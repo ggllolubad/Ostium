@@ -7,7 +7,8 @@ const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addL
 const DETAIL = process.env.PASS !== 'base';
 const WOOD = '#4a3624', WOODL = '#6a5034', WAX = '#d8ccaa';
 // 2026-12-02: clear of the ladder (he stood in its rails)
-const KEEPER = { X: 1.12, Z: 4.45, h: 1.68, sprite: 'godric', label: 'Godric', figure: [195, 830] };
+const KEEPER = { X: 1.12, Z: 4.45, h: 1.68, sprite: 'godric', label: 'Godric', figure: [195, 830],
+  li: { key: 'keeper_godric', loop: 'count', arm: 'f' } };   // Living Ink rig (2026-12-02 grit pass): notches his tally post
 const TB = { x0: -1.65, x1: -0.45, z: 4.2, y0: 0.8, y1: 1.85 };
 
 I.shell();

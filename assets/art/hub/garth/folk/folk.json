@@ -1,356 +1,4 @@
 {
- "scale": 0.42,
- "figures": {
-  "beggar": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "beggar_body.png",
-     "pivot": null
-    },
-    {
-     "name": "head",
-     "png": "beggar_head.png",
-     "pivot": [
-      119.3,
-      208.3
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "beggar_arm.png",
-     "pivot": [
-      100.8,
-      226.8
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "beg"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "crone": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "crone_body.png",
-     "pivot": null
-    },
-    {
-     "name": "head",
-     "png": "crone_head.png",
-     "pivot": [
-      74.3,
-      145.4
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "crone_arm.png",
-     "pivot": [
-      50.2,
-      164.5
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "cough"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "digger": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "digger_body.png",
-     "pivot": null
-    },
-    {
-     "name": "head",
-     "png": "digger_head.png",
-     "pivot": [
-      107.5,
-      131.0
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "digger_arm.png",
-     "pivot": [
-      113.4,
-      151.2
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "dig"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "kneeler": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "kneeler_body.png",
-     "pivot": null
-    },
-    {
-     "name": "head",
-     "png": "kneeler_head.png",
-     "pivot": [
-      121.8,
-      164.6
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "kneeler_arm.png",
-     "pivot": [
-      138.6,
-      180.6
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "pray"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "novice": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "novice_body.png",
-     "pivot": null
-    },
-    {
-     "name": "leg_f",
-     "png": "novice_leg_f.png",
-     "pivot": [
-      105.0,
-      252.0
-     ]
-    },
-    {
-     "name": "leg_n",
-     "png": "novice_leg_n.png",
-     "pivot": [
-      121.8,
-      252.0
-     ]
-    },
-    {
-     "name": "yoke",
-     "png": "novice_yoke.png",
-     "pivot": [
-      113.4,
-      133.6
-     ]
-    },
-    {
-     "name": "head",
-     "png": "novice_head.png",
-     "pivot": [
-      108.4,
-      127.7
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "walk",
-    "speed": 1
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "pilgrim": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "pilgrim_body.png",
-     "pivot": null
-    },
-    {
-     "name": "leg_f",
-     "png": "pilgrim_leg_f.png",
-     "pivot": [
-      105.0,
-      256.2
-     ]
-    },
-    {
-     "name": "leg_n",
-     "png": "pilgrim_leg_n.png",
-     "pivot": [
-      122.6,
-      256.2
-     ]
-    },
-    {
-     "name": "head",
-     "png": "pilgrim_head.png",
-     "pivot": [
-      108.4,
-      131.0
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "pilgrim_arm.png",
-     "pivot": [
-      88.2,
-      147.0
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "walk",
-    "speed": 0.8,
-    "staff": true
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "porter": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "porter_body.png",
-     "pivot": null
-    },
-    {
-     "name": "leg_f",
-     "png": "porter_leg_f.png",
-     "pivot": [
-      104.2,
-      247.8
-     ]
-    },
-    {
-     "name": "leg_n",
-     "png": "porter_leg_n.png",
-     "pivot": [
-      124.3,
-      247.8
-     ]
-    },
-    {
-     "name": "head",
-     "png": "porter_head.png",
-     "pivot": [
-      107.5,
-      131.0
-     ]
-    },
-    {
-     "name": "sack",
-     "png": "porter_sack.png",
-     "pivot": [
-      138.6,
-      138.6
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "walk",
-    "speed": 0.9
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "sweeper": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "sweeper_body.png",
-     "pivot": null
-    },
-    {
-     "name": "head",
-     "png": "sweeper_head.png",
-     "pivot": [
-      107.5,
-      131.0
-     ]
-    },
-    {
-     "name": "arm",
-     "png": "sweeper_arm.png",
-     "pivot": [
-      138.6,
-      147.0
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "sweep"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  },
-  "wounded": {
-   "parts": [
-    {
-     "name": "body",
-     "png": "wounded_body.png",
-     "pivot": null
-    },
-    {
-     "name": "chest",
-     "png": "wounded_chest.png",
-     "pivot": [
-      126.0,
-      336.0
-     ]
-    },
-    {
-     "name": "head",
-     "png": "wounded_head.png",
-     "pivot": [
-      50.4,
-      319.2
-     ]
-    }
-   ],
-   "anim": {
-    "loop": "breathe"
-   },
-   "feet": [
-    113.39999999999999,
-    348.59999999999997
-   ],
-   "figure_px": 277.2
-  }
- },
  "folk": [
   {
    "name": "beggar",
@@ -451,6 +99,36 @@
     1.8
    ],
    "speed": 0.5
+  },
+  {
+   "name": "fenn",
+   "rig": "keeper_fenn",
+   "hide": [
+    "counter"
+   ],
+   "loop": "count",
+   "X": -5.75,
+   "Z": 7.6,
+   "flip": true,
+   "clip": [
+    130,
+    352,
+    152,
+    152
+   ]
+  },
+  {
+   "name": "hosteller",
+   "rig": "keeper_hosteller",
+   "loop": "lantern",
+   "X": 5.9,
+   "Z": 7.6,
+   "clip": [
+    1392,
+    368,
+    100,
+    280
+   ]
   }
  ]
 }

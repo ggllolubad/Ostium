@@ -1,20 +1,135 @@
 {
- "_doc": "The garth's townsfolk (2026-12-02): who stands where, in garth metres (X right, Z away). flip: faces right. walk: [X0, X1] paces between them; speed in m/s. Drawn from grim/folk.js, exported by grim/light/export_folk.py.",
+ "_doc": "The garth's townsfolk (2026-12-02, Living Ink since the grit pass): who stands where, in garth metres (X right, Z away). name: the figure (rig folk_<name> from art/party/worlds/folk_li.js) or, with rig, a keeper's rig. flip: faces right. walk: [X0, X1] paces between them; speed in m/s. loop overrides the figure's work; hide leaves out rig bones. clip: [x, y, w, h] on screen: seen only through that opening (no depth test).",
  "folk": [
-  {"name": "beggar", "X": -5.15, "Z": 7.3},
-  {"name": "crone", "X": -4.35, "Z": 8.3},
-  {"name": "pilgrim", "X": -3.45, "Z": 9.0, "still": true},
-  {"name": "sweeper", "X": 2.2, "Z": 9.6, "walk": [1.2, 3.4], "speed": 0.12},
-  {"name": "novice", "X": -2.0, "Z": 11.4, "walk": [-3.6, 3.8], "speed": 0.75},
-  {"name": "porter", "X": 6.2, "Z": 7.4, "walk": [3.4, 6.4], "speed": 0.6},
-  {"name": "crone", "X": 5.3, "Z": 12.9, "flip": true},
-  {"name": "beggar", "X": 6.8, "Z": 12.5},
-  {"name": "wounded", "X": 8.1, "Z": 14.4},
-  {"name": "wounded", "X": 8.4, "Z": 16.1, "flip": true},
-  {"name": "kneeler", "X": 7.25, "Z": 15.3, "flip": true},
-  {"name": "digger", "X": -3.4, "Z": 21.4},
-  {"name": "kneeler", "X": -1.0, "Z": 27.3, "flip": true},
-  {"name": "kneeler", "X": 1.2, "Z": 27.5},
-  {"name": "pilgrim", "X": 0.3, "Z": 25.6, "walk": [-1.8, 1.8], "speed": 0.5}
+  {
+   "name": "beggar",
+   "X": -5.15,
+   "Z": 7.3
+  },
+  {
+   "name": "crone",
+   "X": -4.35,
+   "Z": 8.3
+  },
+  {
+   "name": "pilgrim",
+   "X": -3.45,
+   "Z": 9.0,
+   "still": true
+  },
+  {
+   "name": "sweeper",
+   "X": 2.2,
+   "Z": 9.6,
+   "walk": [
+    1.2,
+    3.4
+   ],
+   "speed": 0.12
+  },
+  {
+   "name": "novice",
+   "X": -2.0,
+   "Z": 11.4,
+   "walk": [
+    -3.6,
+    3.8
+   ],
+   "speed": 0.75
+  },
+  {
+   "name": "porter",
+   "X": 6.2,
+   "Z": 7.4,
+   "walk": [
+    3.4,
+    6.4
+   ],
+   "speed": 0.6
+  },
+  {
+   "name": "crone",
+   "X": 5.3,
+   "Z": 12.9,
+   "flip": true
+  },
+  {
+   "name": "beggar",
+   "X": 6.8,
+   "Z": 12.5
+  },
+  {
+   "name": "wounded",
+   "X": 8.1,
+   "Z": 14.4
+  },
+  {
+   "name": "wounded",
+   "X": 8.4,
+   "Z": 16.1,
+   "flip": true
+  },
+  {
+   "name": "kneeler",
+   "X": 7.25,
+   "Z": 15.3,
+   "flip": true
+  },
+  {
+   "name": "digger",
+   "X": -3.4,
+   "Z": 21.4
+  },
+  {
+   "name": "kneeler",
+   "X": -1.0,
+   "Z": 27.3,
+   "flip": true
+  },
+  {
+   "name": "kneeler",
+   "X": 1.2,
+   "Z": 27.5
+  },
+  {
+   "name": "pilgrim",
+   "X": 0.3,
+   "Z": 25.6,
+   "walk": [
+    -1.8,
+    1.8
+   ],
+   "speed": 0.5
+  },
+  {
+   "name": "fenn",
+   "rig": "keeper_fenn",
+   "hide": [
+    "counter"
+   ],
+   "loop": "count",
+   "X": -5.75,
+   "Z": 7.6,
+   "flip": true,
+   "clip": [
+    130,
+    352,
+    152,
+    152
+   ]
+  },
+  {
+   "name": "hosteller",
+   "rig": "keeper_hosteller",
+   "loop": "lantern",
+   "X": 5.9,
+   "Z": 7.6,
+   "clip": [
+    1392,
+    368,
+    100,
+    280
+   ]
+  }
  ]
 }

@@ -7,7 +7,8 @@ const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addL
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const WOOD = '#4a3624', WOODL = '#6a5034';
-const KEEPER = { X: 1.45, Z: 4.35, h: 1.68, sprite: 'fenn', label: 'Brother Fenn', cutY: 0.86, cutZ: 3.85, figure: [200, 830] };
+const KEEPER = { X: 1.45, Z: 4.35, h: 1.68, sprite: 'fenn', label: 'Brother Fenn', figure: [200, 830],
+  li: { key: 'keeper_fenn', hide: ['counter'], over_mid: ['upperarm_n', 'upperarm_f'], loop: 'count', arm: 'n', pose: { upperarm_n: -7, upperarm_f: -7 } } };   // Living Ink rig (2026-12-02 grit pass)
 const CTR = { x0: -0.45, x1: 2.3, z0: 3.75, z1: 4.15, top: 0.86 };
 const LEDGER = { X: 0.7, Z: 3.95 };
 

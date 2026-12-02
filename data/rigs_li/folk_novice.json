@@ -1,0 +1,453 @@
+{
+"key": "folk_novice",
+"source": "worlds/folk_li_novice",
+"scale": 0.45,
+"canvas": [
+270,
+369
+],
+"ground": 355.5,
+"flip": true,
+"ink": [
+50,
+64,
+218,
+359
+],
+"bones": {
+"pelvis": {
+"pivot": [
+135.0,
+203.4
+],
+"parent": null
+},
+"torso": {
+"pivot": [
+134.1,
+194.4
+],
+"parent": "pelvis"
+},
+"head": {
+"pivot": [
+129.6,
+117.9
+],
+"parent": "torso"
+},
+"skirt": {
+"pivot": [
+134.1,
+194.4
+],
+"parent": "pelvis"
+},
+"upperarm_f": {
+"pivot": [
+112.5,
+127.8
+],
+"parent": "torso"
+},
+"forearm_f": {
+"pivot": [
+102.6,
+144.0
+],
+"parent": "upperarm_f"
+},
+"hand_f": {
+"pivot": [
+100.8,
+120.6
+],
+"parent": "forearm_f"
+},
+"upperarm_n": {
+"pivot": [
+143.1,
+130.5
+],
+"parent": "torso"
+},
+"forearm_n": {
+"pivot": [
+152.1,
+148.5
+],
+"parent": "upperarm_n"
+},
+"hand_n": {
+"pivot": [
+152.1,
+120.6
+],
+"parent": "forearm_n"
+},
+"thigh_f": {
+"pivot": [
+125.1,
+207.9
+],
+"parent": "pelvis"
+},
+"shin_f": {
+"pivot": [
+121.5,
+272.7
+],
+"parent": "thigh_f"
+},
+"foot_f": {
+"pivot": [
+121.5,
+340.2
+],
+"parent": "shin_f"
+},
+"thigh_n": {
+"pivot": [
+145.8,
+207.9
+],
+"parent": "pelvis"
+},
+"shin_n": {
+"pivot": [
+150.3,
+273.6
+],
+"parent": "thigh_n"
+},
+"foot_n": {
+"pivot": [
+152.1,
+342.0
+],
+"parent": "shin_n"
+},
+"yoke": {
+"pivot": [
+135.0,
+117.9
+],
+"parent": "torso"
+},
+"pail_n": {
+"pivot": [
+193.5,
+135.0
+],
+"parent": "yoke"
+},
+"pail_f": {
+"pivot": [
+72.0,
+133.2
+],
+"parent": "yoke"
+}
+},
+"layers": [
+{
+"name": "00_pail_f",
+"bone": "pail_f",
+"z": 0,
+"pos": [
+49.95,
+131.85
+],
+"size": [
+46,
+150
+]
+},
+{
+"name": "01_upperarm_f",
+"bone": "upperarm_f",
+"z": 1,
+"pos": [
+91.8,
+119.7
+],
+"size": [
+32,
+34
+]
+},
+{
+"name": "02_forearm_f",
+"bone": "forearm_f",
+"z": 2,
+"pos": [
+91.8,
+118.35
+],
+"size": [
+27,
+35
+]
+},
+{
+"name": "03_hand_f",
+"bone": "hand_f",
+"z": 3,
+"pos": [
+89.1,
+108.45
+],
+"size": [
+26,
+27
+]
+},
+{
+"name": "04_thigh_f",
+"bone": "thigh_f",
+"z": 4,
+"pos": [
+110.25,
+198.9
+],
+"size": [
+30,
+86
+]
+},
+{
+"name": "05_shin_f",
+"bone": "shin_f",
+"z": 5,
+"pos": [
+108.9,
+270.9
+],
+"size": [
+27,
+78
+]
+},
+{
+"name": "06_thigh_n",
+"bone": "thigh_n",
+"z": 6,
+"pos": [
+132.3,
+198.9
+],
+"size": [
+31,
+86
+]
+},
+{
+"name": "07_shin_n",
+"bone": "shin_n",
+"z": 7,
+"pos": [
+138.15,
+271.35
+],
+"size": [
+26,
+80
+]
+},
+{
+"name": "08_shin_f",
+"bone": "shin_f",
+"z": 8,
+"pos": [
+111.15,
+331.65
+],
+"size": [
+22,
+19
+]
+},
+{
+"name": "09_foot_f",
+"bone": "foot_f",
+"z": 9,
+"pos": [
+90.45,
+331.65
+],
+"size": [
+45,
+27
+]
+},
+{
+"name": "10_shin_n",
+"bone": "shin_n",
+"z": 10,
+"pos": [
+142.2,
+333.45
+],
+"size": [
+22,
+19
+]
+},
+{
+"name": "11_foot_n",
+"bone": "foot_n",
+"z": 11,
+"pos": [
+121.5,
+333.45
+],
+"size": [
+44,
+25
+]
+},
+{
+"name": "12_skirt",
+"bone": "skirt",
+"z": 12,
+"pos": [
+94.5,
+175.5
+],
+"size": [
+80,
+162
+]
+},
+{
+"name": "13_torso",
+"bone": "torso",
+"z": 13,
+"pos": [
+102.6,
+115.65
+],
+"size": [
+63,
+80
+]
+},
+{
+"name": "14_skirt",
+"bone": "skirt",
+"z": 14,
+"pos": [
+87.3,
+203.85
+],
+"size": [
+91,
+132
+]
+},
+{
+"name": "15_torso",
+"bone": "torso",
+"z": 15,
+"pos": [
+106.2,
+131.4
+],
+"size": [
+58,
+114
+]
+},
+{
+"name": "16_yoke",
+"bone": "yoke",
+"z": 16,
+"pos": [
+59.85,
+113.85
+],
+"size": [
+151,
+122
+]
+},
+{
+"name": "17_pail_n",
+"bone": "pail_n",
+"z": 17,
+"pos": [
+170.55,
+131.85
+],
+"size": [
+48,
+155
+]
+},
+{
+"name": "18_upperarm_n",
+"bone": "upperarm_n",
+"z": 18,
+"pos": [
+133.2,
+119.25
+],
+"size": [
+30,
+38
+]
+},
+{
+"name": "19_forearm_n",
+"bone": "forearm_n",
+"z": 19,
+"pos": [
+140.85,
+118.8
+],
+"size": [
+25,
+38
+]
+},
+{
+"name": "20_upperarm_n",
+"bone": "upperarm_n",
+"z": 20,
+"pos": [
+147.15,
+130.05
+],
+"size": [
+10,
+15
+]
+},
+{
+"name": "22_hand_n",
+"bone": "hand_n",
+"z": 22,
+"pos": [
+139.05,
+107.1
+],
+"size": [
+26,
+29
+]
+},
+{
+"name": "23_head",
+"bone": "head",
+"z": 23,
+"pos": [
+102.15,
+63.9
+],
+"size": [
+43,
+66
+]
+}
+]
+}

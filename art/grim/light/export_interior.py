@@ -26,6 +26,18 @@ def main(room, game):
     sprites = []
     # the keeper, rendered at the same scale and origin as the reference render
     kp = J['keeper']
+    if kp.get('li'):
+        # a Living Ink keeper (2026-12-02 grit pass): the game draws the rig itself; the room says where and how big
+        import li_keeper as LK
+        ox, oy, k = LK.origin(kp)
+        sprites.append({'id': 'keeper', 'z': kp['z'], 'li': dict(kp['li'], origin=[round(ox, 1), round(oy, 1)], k=round(k, 4))})
+    else:
+        sprites += keeper_svg(kp, out)
+    roster_and_rest(J, room, out, layers, sprites, meta)
+
+
+def keeper_svg(kp, out):
+    sprites = []
     sc = kp['height_px'] / float(kp['figure'][1] - kp['figure'][0])
     kpng = os.path.join(out, 'keeper.png')
     subprocess.run(['rsvg-convert', '-z', str(sc), os.path.join(ROOT, 'keepers', kp['sprite'] + '.svg'), '-o', kpng], check=True)
@@ -52,6 +64,10 @@ def main(room, game):
         ks['parts'] = parts
         ks['anim'] = dict(an, points={k: fx(v) for k, v in an.get('points', {}).items()})
     sprites.append(ks)
+    return sprites
+
+
+def roster_and_rest(J, room, out, layers, sprites, meta):
     # the roster's resting heroes (guesthouse): one sprite per slot, cropped, positioned at the feet
     for r in J.get('roster', []):
         f = os.path.join(out, 'hero_%d.png' % r['slot'])

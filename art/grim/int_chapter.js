@@ -7,7 +7,8 @@ const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addL
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const WOOD = '#3a2a1e', STONE = '#6a6458', RED = '#6a1612';
-const KEEPER = { X: 1.05, Z: 4.75, h: 1.85, sprite: 'aldric', label: 'Prior Aldric', figure: [110, 830] };
+const KEEPER = { X: 1.05, Z: 4.75, h: 1.85, sprite: 'aldric', label: 'Prior Aldric', figure: [110, 830],
+  li: { key: 'keeper_aldric', hide: ['lectern'], loop: 'read', arm: 'x' } };   // Living Ink rig (2026-12-02 grit pass)
 const LECT = { X: -0.75, Z: 4.35 };
 
 I.shell();

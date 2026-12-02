@@ -83,6 +83,7 @@ class Fig {
     }, o);
     this.defs = []; this.out = []; this.n = 0; this.r = rng(this.o.seed);
     this.marks = [{ i: 0, bone: 'root' }]; this.joints = {};
+    if (Fig.forceLight) this.o.light = Fig.forceLight;   // a wrapper module drawing a whole cast for mirroring (keepers_left.js)
     this.L = norm(this.o.light);
   }
   id(p) { return `${p}${this.o.seed}_${this.n++}`; }

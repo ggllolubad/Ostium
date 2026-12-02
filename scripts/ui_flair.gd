@@ -431,3 +431,77 @@ static func ribbon_note(layer: Node, at: Vector2, text: String, col: Color, size
 	tw.parallel().tween_property(pc, "modulate:a", 0.0, 0.55)
 	tw.tween_callback(pc.queue_free)
 	return pc
+
+# ------------------------------------------------------------------ things handled like objects (2026-12-02)
+## A chart taken out and unrolled on the table: the rolled sheet drops in at the left of `rect`, then unrolls to the
+## right, the roll riding the sheet's edge with its shadow, and is gone when the sheet lies flat. `c` (whose children
+## are drawn in its parent's coordinates) is moved into a clipping holder for the time it takes.
+static func unroll(c: Control, rect: Rect2, dur := 0.75, delay := 0.4) -> void:
+	var parent := c.get_parent()
+	if parent == null:
+		return
+	var idx := c.get_index()
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.size = Vector2(rect.position.x + 30.0, (parent as Control).size.y if parent is Control else 1000.0)
+	parent.add_child(clip)
+	parent.move_child(clip, idx)
+	c.reparent(clip, false)
+	# the roll: a cylinder of the sheet's paper, lit down its middle, inked at its edges, its shadow on the table
+	var roll := Control.new()
+	roll.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	roll.size = Vector2(52, rect.size.y + 24)
+	var rh := roll.size
+	roll.draw.connect(func():
+		roll.draw_rect(Rect2(Vector2(36, 16), Vector2(30, rh.y - 10)), Color(0, 0, 0, 0.3))
+		var cols := [Color("5a4428"), Color("9a7e52"), Color("c8ae80"), Color("e8d6b0"), Color("f6e8c8"), Color("e8d6b0"), Color("c8aa78"), Color("8a6e44"), Color("4a3a24")]
+		for i in cols.size():
+			roll.draw_rect(Rect2(Vector2(2 + i * 48.0 / cols.size(), 0), Vector2(48.0 / cols.size() + 0.6, rh.y)), cols[i])
+		for k in 3:   # the turns of the sheet showing at the roll's end
+			roll.draw_arc(Vector2(26, 6), 22.0 - k * 6.0, 0.0, PI, 16, Color("6a5434"), 1.5)
+			roll.draw_arc(Vector2(26, rh.y - 6), 22.0 - k * 6.0, PI, TAU, 16, Color("6a5434"), 1.5)
+		roll.draw_rect(Rect2(Vector2(1, 0), Vector2(50, rh.y)), Color("2b1d12"), false, 2.0)
+		for y in [rh.y * 0.18, rh.y * 0.5, rh.y * 0.82]:   # the tie marks where the cord bound it
+			roll.draw_line(Vector2(2, y), Vector2(50, y + 3), Color(0.25, 0.16, 0.08, 0.5), 2.0))
+	parent.add_child(roll)
+	var x0 := rect.position.x - 26.0
+	roll.position = Vector2(x0, rect.position.y - 70.0)
+	roll.rotation_degrees = -4.0
+	roll.modulate.a = 0.0
+	var tw := roll.create_tween()
+	tw.tween_interval(delay)   # after the ink wipe has opened the screen
+	tw.tween_property(roll, "modulate:a", 1.0, 0.08)
+	tw.parallel().tween_property(roll, "position:y", rect.position.y - 12.0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(roll, "rotation_degrees", 0.0, 0.2)
+	tw.tween_method(func(u: float):
+		var x := lerpf(x0, rect.end.x - 26.0, u)
+		roll.position.x = x
+		if is_instance_valid(clip):
+			clip.size.x = x + 26.0, 0.0, 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(roll, "modulate:a", 0.0, 0.15)
+	tw.tween_callback(func():
+		roll.queue_free()
+		if is_instance_valid(clip) and is_instance_valid(c):
+			c.reparent(parent, false)
+			parent.move_child(c, clip.get_index())
+			clip.queue_free())
+
+## Paper set down: the children of `parent` from `from` on arrive a beat apart, dropping a few pixels into place.
+static func settle(parent: Node, from := 0, step := 0.02, cap := 0.35) -> void:
+	if not is_instance_valid(parent):
+		return
+	var i := 0
+	for k in range(from, parent.get_child_count()):
+		var c := parent.get_child(k)
+		if not (c is Control):
+			continue
+		var cc := c as Control
+		var p := cc.position
+		cc.modulate.a = 0.0
+		cc.position = p + Vector2(0, -8)
+		var tw := cc.create_tween()
+		tw.tween_interval(minf(step * i, cap))
+		tw.tween_property(cc, "modulate:a", 1.0, 0.18)
+		tw.parallel().tween_property(cc, "position", p, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		i += 1

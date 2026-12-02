@@ -8,7 +8,8 @@ const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const WOOD = '#3e2e20', WOODL = '#5a4632', FROST = '#b8d4e8';
 // 2026-12-02: closer to the relic case, her bare hand held over its glass
-const KEEPER = { X: 0.98, Z: 4.0, h: 1.62, sprite: 'ide', label: 'Sister Ide', figure: [175, 830] };
+const KEEPER = { X: 0.9, Z: 4.0, h: 1.62, sprite: 'ide', label: 'Sister Ide', figure: [175, 830],
+  li: { key: 'keeper_ide', hide: ['relic_case'], loop: 'trace', arm: 'n' } };   // Living Ink rig (2026-12-02 grit pass)
 const CASE = { x0: -0.75, x1: 0.75, z0: 4.05, z1: 4.5, y0: 0.85, y1: 1.85 };
 
 I.shell();
