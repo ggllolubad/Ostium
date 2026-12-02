@@ -495,7 +495,7 @@ func _presence() -> void:
 	swing.pivot_offset = Vector2(180, 30)
 	presence.add_child(swing)
 	presence.move_child(swing, 0)   # the chains hang behind the bracket's rings
-	const BW := 312.0
+	const BW := 340.0
 	for x in [60.0, 300.0]:
 		_chain(swing, Vector2(x - 8, 36), 52)
 	var board := PanelContainer.new()
@@ -507,7 +507,7 @@ func _presence() -> void:
 	sb.content_margin_top = 20
 	sb.content_margin_bottom = 22
 	board.add_theme_stylebox_override("panel", sb)
-	board.position = Vector2(24, 84)
+	board.position = Vector2(10, 84)
 	board.custom_minimum_size = Vector2(BW, 0)
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	swing.add_child(board)
@@ -515,40 +515,25 @@ func _presence() -> void:
 	col.add_theme_constant_override("separation", 0)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(col)
-	var paint := Color(0.96, 0.9, 0.74, 0.5)   # the pale underpaint letters on a sign carry, so they read on the wood
-	var head := UiStyle.label("The Company", 28, UiStyle.font_bl, Color("2b1d12"))
+	# letters cut into the board (Cole, 2026-12-02): blackish-brown, large, each with the wood's lit lip along its lower
+	# edge, as an engraving catches the light; no paint and no colours
+	var head := _engraved("The Company", 34, UiStyle.font_bl)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.add_theme_constant_override("outline_size", 5)
-	head.add_theme_color_override("font_outline_color", paint)
 	col.add_child(head)
 	for p in co.players:
-		# each player: a painted roundel in their colour, then their name lettered in dark paint (Cole, 2026-12-02: the
-		# names in red and blue did not read on the wood)
 		var sl := int(p.slot)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 10)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var dot := _Roundel.new()
-		dot.col = co.slot_color(sl)
-		dot.custom_minimum_size = Vector2(22, 30)
-		row.add_child(dot)
-		var who := UiStyle.rich(19)
-		who.fit_content = true
-		who.autowrap_mode = TextServer.AUTOWRAP_OFF
-		who.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		who.custom_minimum_size = Vector2(220, 0)
-		who.add_theme_color_override("default_color", Color("2b1d12"))
-		who.add_theme_constant_override("outline_size", 5)
-		who.add_theme_color_override("font_outline_color", paint)
-		who.text = "[font_size=21]%s[/font_size]%s  [i]%s[/i]" % [p.name, " (host)" if sl == 1 else "", co.places.get(sl, "the garth")]
-		row.add_child(who)
+		row.add_child(_engraved(String(p.name) + (" (host)" if sl == 1 else ""), 27, UiStyle.font_sc))
+		var at := _engraved(String(co.places.get(sl, "the garth")), 22, UiStyle.font_it)
+		at.size_flags_vertical = Control.SIZE_SHRINK_END
+		row.add_child(at)
 		col.add_child(row)
 	if co.is_host:
 		var ips: Array = Array(IP.get_local_addresses()).filter(func(a): return String(a).count(".") == 3 and not String(a).begins_with("127.") and not String(a).begins_with("169.254"))
-		var gate := UiStyle.label("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 16, UiStyle.font_it, Color("3a2614"))
+		var gate := _engraved("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 20, UiStyle.font_it)
 		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		gate.add_theme_constant_override("outline_size", 4)
-		gate.add_theme_color_override("font_outline_color", paint)
 		gate.tooltip_text = "Companions knock at this address (port %d) from Play together on the title. Over the internet, share a VPN such as Tailscale, or forward the port." % Coop.PORT
 		gate.mouse_filter = Control.MOUSE_FILTER_PASS
 		col.add_child(gate)
@@ -557,7 +542,7 @@ func _presence() -> void:
 		if not is_instance_valid(board):
 			return
 		var y := board.position.y + board.size.y - 6
-		var tx := 24.0 + BW - 212.0   # under the board's right end, clear of the Almonry's bread sign below
+		var tx := 10.0 + BW - 212.0   # under the board's right end, clear of the Almonry's bread sign below
 		for x in [tx + 40, tx + 160]:
 			_chain(swing, Vector2(x - 8, y), 26)
 		var tag := Button.new()
@@ -571,10 +556,12 @@ func _presence() -> void:
 			tag.add_theme_stylebox_override(st[0], t)
 		tag.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		tag.add_theme_font_override("font", UiStyle.font_sc)
-		tag.add_theme_font_size_override("font_size", 18)
-		for k in ["font_color", "font_pressed_color"]:
-			tag.add_theme_color_override(k, Color("2b1d12"))
-		tag.add_theme_color_override("font_hover_color", UiStyle.RED_D)
+		tag.add_theme_font_size_override("font_size", 21)
+		for k in ["font_color", "font_pressed_color", "font_hover_color"]:
+			tag.add_theme_color_override(k, ENGRAVE)
+		tag.add_theme_color_override("font_shadow_color", ENGRAVE_LIP)
+		tag.add_theme_constant_override("shadow_offset_x", 1)
+		tag.add_theme_constant_override("shadow_offset_y", 1)
 		tag.position = Vector2(tx, y + 20)
 		tag.size = Vector2(200, 50)
 		tag.pressed.connect(_leave_company)
@@ -585,14 +572,18 @@ func _presence() -> void:
 	tw.tween_property(swing, "rotation", 0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(swing, "rotation", -0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-## A player's colour as a painted roundel on the signboard: a disc with a dark rim and a dull highlight.
-class _Roundel extends Control:
-	var col := Color.WHITE
-	func _draw() -> void:
-		var c := Vector2(11, size.y / 2 + 1)
-		draw_circle(c, 9.5, Color("2b1d12"))
-		draw_circle(c, 7.5, col)
-		draw_arc(c + Vector2(-1.5, -1.5), 4.5, PI * 1.05, PI * 1.6, 8, Color(1, 1, 1, 0.35), 1.5)
+const ENGRAVE := Color("1c120a")
+const ENGRAVE_LIP := Color(0.88, 0.74, 0.52, 0.45)
+
+## Text cut into a signboard: blackish-brown, with the lit lip of the cut below and to the right.
+func _engraved(text: String, fs: int, font: FontFile) -> Label:
+	var l := UiStyle.label(text, fs, font, ENGRAVE)
+	l.add_theme_color_override("font_shadow_color", ENGRAVE_LIP)
+	l.add_theme_constant_override("shadow_offset_x", 1)
+	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_constant_override("outline_size", 0)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
 
 func _chain(parent: Control, pos: Vector2, length: float) -> void:
 	var c := TextureRect.new()
