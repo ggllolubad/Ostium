@@ -906,6 +906,37 @@ add(7.0, () => { barrel(5.2, 7.6); crate(4.9, 8.2, 0.6); sack(5.3, 7.0); });
 // crows on the wellroof, the graves, the roofs; birds wheeling in the Grey
 add(9.9, () => { const [x, y] = P(WELL[0] + 0.6, 3.25, WELL[1]); a.raw(crow(x, y - 8, 9, -1)); });
 
+
+// the company's camp at the brazier (2026-12-02, Cole: the heroes stood round the cross with nothing to do): a plank
+// bench on trestles to sit at the fire, a bedroll and a pack beside it, a cloak thrown over the bench's end; votive
+// candles where one kneels at the cross. The crate with the map is in the foreground layer.
+add(4.98, () => {
+  const Z = 4.98, s = K(Z), y0 = 0.35, [ax, ay] = P(-3.0, y0, Z), [bx] = P(-1.98, y0, Z), th = s * 0.07;
+  for (const X of [-2.84, -2.12]) { const [lx, ly] = P(X, 0, Z), [, ty] = P(X, y0, Z);
+    a.raw(`<path d="M${f(lx - s * 0.1)} ${f(ly)} L${f(lx)} ${f(ty)} L${f(lx + s * 0.1)} ${f(ly)}" stroke="${INK}" stroke-width="${f(s * 0.06 + 2)}" fill="none"/><path d="M${f(lx - s * 0.1)} ${f(ly)} L${f(lx)} ${f(ty)} L${f(lx + s * 0.1)} ${f(ly)}" stroke="${TIMBER}" stroke-width="${f(s * 0.045)}" fill="none"/>`); }
+  a.raw(`<ellipse cx="${f((ax + bx) / 2)}" cy="${f(P(-2.5, 0, Z)[1])}" rx="${f((bx - ax) * 0.6)}" ry="${f(s * 0.05)}" fill="#0e0b08" opacity="0.45"/>`);
+  a.shape({ d: `M${f(ax)} ${f(ay)} L${f(bx)} ${f(ay)} L${f(bx + s * 0.05)} ${f(ay - s * 0.06)} L${f(ax + s * 0.05)} ${f(ay - s * 0.06)} Z`, fill: '#6a5236', tex: 'url(#grain)', texOp: 0.5, depth: 3, ink: inkAt(Z) * 1.1, mottle: 0.2 });
+  a.shape({ d: `M${f(ax)} ${f(ay)} L${f(bx)} ${f(ay)} L${f(bx)} ${f(ay + th)} L${f(ax)} ${f(ay + th)} Z`, fill: '#4a3624', tex: 'url(#grain)', texOp: 0.5, depth: th * 0.5, ink: inkAt(Z) * 1.2, mottle: 0.2 });
+  // a cloak thrown over the far end, hanging
+  a.shape({ d: smooth([[ax - s * 0.02, ay - s * 0.05], [ax + s * 0.3, ay - s * 0.08], [ax + s * 0.32, ay + s * 0.2], [ax + s * 0.18, ay + s * 0.3], [ax + s * 0.02, ay + s * 0.26], [ax - s * 0.05, ay + s * 0.1]], true, 0.5), fill: '#3a3a2e', tex: 'url(#weave)', texOp: 0.4, depth: s * 0.05, ink: inkAt(Z) * 1.1, hatch: 80,
+    lines: [0.1, 0.2].map(k => ({ d: `M${f(ax + s * k)} ${f(ay - s * 0.04)} q${f(s * 0.02)} ${f(s * 0.14)} ${f(-s * 0.01)} ${f(s * 0.3)}`, w: 1 })) });
+});
+add(5.45, () => {
+  // the bedroll and a pack on the ground behind the bench
+  const Z = 5.45, s = K(Z), [x, y] = P(-3.1, 0, Z);
+  a.shape({ d: `M${f(x - s * 0.42)} ${f(y)} L${f(x + s * 0.42)} ${f(y)} A${f(s * 0.1)} ${f(s * 0.14)} 0 0 0 ${f(x + s * 0.42)} ${f(y - s * 0.28)} L${f(x - s * 0.42)} ${f(y - s * 0.28)} A${f(s * 0.1)} ${f(s * 0.14)} 0 0 0 ${f(x - s * 0.42)} ${f(y)} Z`, fill: '#5a4a38', tex: 'url(#weave)', texOp: 0.4, depth: s * 0.08, ink: inkAt(Z) * 1.1, hatch: 80 });
+  a.raw(`<ellipse cx="${f(x + s * 0.42)}" cy="${f(y - s * 0.14)}" rx="${f(s * 0.1)}" ry="${f(s * 0.14)}" fill="#6a5844" stroke="${INK}" stroke-width="${f(inkAt(Z))}"/><path d="M${f(x + s * 0.42)} ${f(y - s * 0.14)} m-${f(s * 0.05)} 0 a${f(s * 0.05)} ${f(s * 0.07)} 0 1 0 ${f(s * 0.1)} 0" stroke="${INK}" stroke-width="1" fill="none"/>`);
+  for (const k of [-0.2, 0.2]) a.raw(`<path d="M${f(x + s * k)} ${f(y - s * 0.3)} L${f(x + s * k)} ${f(y + 1)}" stroke="#2a1e14" stroke-width="${f(s * 0.035)}"/>`);
+  const [px, py] = P(-2.65, 0, Z + 0.1);
+  a.shape({ d: smooth([[px - s * 0.2, py], [px - s * 0.22, py - s * 0.3], [px - s * 0.12, py - s * 0.44], [px + s * 0.1, py - s * 0.44], [px + s * 0.2, py - s * 0.3], [px + s * 0.2, py]], true, 0.5), fill: '#6a5236', tex: 'url(#grain)', texOp: 0.3, depth: s * 0.08, ink: inkAt(Z) * 1.1, mottle: 0.3,
+    lines: [`M${f(px - s * 0.18)} ${f(py - s * 0.28)} Q${f(px)} ${f(py - s * 0.22)} ${f(px + s * 0.18)} ${f(py - s * 0.28)}`], decals: `<rect x="${f(px - s * 0.03)}" y="${f(py - s * 0.3)}" width="${f(s * 0.06)}" height="${f(s * 0.08)}" fill="#8a8680" stroke="${INK}" stroke-width="0.8"/>` });
+});
+add(6.75, () => {
+  // votive candles on the cross's step where the company kneels
+  const Z = 6.75; for (let i = 0; i < 3; i++) { const X = 1.42 + i * 0.09, [x, y] = P(X, 0, Z + (i % 2) * 0.08), s = K(Z), h = s * (0.08 + i * 0.03);
+    a.raw(`<rect x="${f(x - s * 0.02)}" y="${f(y - h)}" width="${f(s * 0.04)}" height="${f(h)}" fill="#ddd0a8" stroke="${INK}" stroke-width="0.8"/>` + D.flame(x, y - h, s * 0.08, s * 0.025)); }
+  addLight(1.5, 0.3, 6.75, 0.5, 2.5, [1.0, 0.7, 0.4]);
+});
 sackLater.forEach(([X, Z, Y]) => add(Z - 0.05, () => sack(X, Z, Y)));
 // the brazier the company warms itself at: firelight pooled on the mud round the cross
 add(12.0, () => { const [x, y] = P(BRAZIER[0], 0, BRAZIER[1]); a.raw(`<ellipse cx="${f(x)}" cy="${f(y + 10)}" rx="560" ry="170" fill="url(#fireGround)"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="240" ry="80" fill="url(#fireGround)"/>`.replace(/^/, '<g class="glow">') + '</g>'); });
@@ -1025,8 +1056,30 @@ a.raw('<g class="z_340">');
 }
 
 a.raw('</g>');
+// the crate the company has its map on (in front of the hero bent over it): the descent's chart pinned by a knife
+// and a candle stub, a pack leaning on it
+a.raw('<g class="z_460">');
+{ const X = 1.62, Z = 4.6, s = K(Z), [x, y] = P(X, 0, Z), w = s * 0.62;
+  a.raw(`<ellipse cx="${f(x + s * 0.05)}" cy="${f(y)}" rx="${f(w * 0.7)}" ry="${f(s * 0.05)}" fill="#0e0b08" opacity="0.5"/>`);
+  crate(X, Z, 0.62);
+  const ty = y - w - s * 0.03;
+  a.shape({ d: `M${f(x - w * 0.46)} ${f(ty + s * 0.02)} L${f(x + w * 0.4)} ${f(ty - s * 0.01)} L${f(x + w * 0.62)} ${f(ty - s * 0.05)} L${f(x - w * 0.22)} ${f(ty - s * 0.03)} Z`, fill: '#d8c8a0', depth: 2, ink: inkAt(Z), mottle: 0.3, noShade: true,
+    lines: [`M${f(x - w * 0.3)} ${f(ty)} L${f(x + w * 0.1)} ${f(ty - s * 0.03)} L${f(x + w * 0.4)} ${f(ty - s * 0.02)}`, `M${f(x - w * 0.1)} ${f(ty - s * 0.01)} l${f(w * 0.12)} ${f(-s * 0.01)}`], lineCol: '#7a1a14', lineW: 1.2 });
+  a.raw(`<path d="M${f(x + w * 0.42)} ${f(ty - s * 0.02)} q${f(s * 0.04)} ${f(s * 0.03)} ${f(s * 0.02)} ${f(s * 0.08)}" stroke="#d8c8a0" stroke-width="${f(s * 0.03)}" fill="none"/>`);
+  a.raw(`<path d="M${f(x - w * 0.08)} ${f(ty - s * 0.02)} L${f(x + w * 0.2)} ${f(ty - s * 0.05)}" stroke="${INK}" stroke-width="${f(s * 0.03 + 1)}"/><path d="M${f(x - w * 0.08)} ${f(ty - s * 0.02)} L${f(x + w * 0.06)} ${f(ty - s * 0.035)}" stroke="#a8a49a" stroke-width="${f(s * 0.018)}"/>`);
+  const [cx0, cy0] = [x - w * 0.36, ty - s * 0.01];
+  a.raw(`<rect x="${f(cx0 - s * 0.025)}" y="${f(cy0 - s * 0.07)}" width="${f(s * 0.05)}" height="${f(s * 0.07)}" fill="#ddd0a8" stroke="${INK}" stroke-width="0.9"/>` + D.flame(cx0, cy0 - s * 0.07, s * 0.08, s * 0.025) + a.glow(cx0, cy0 - s * 0.1, s * 0.5, '#ffb060', 0.3));
+  addLight(X - 0.2, 0.75, Z, 0.6, 3, [1.0, 0.7, 0.4]);
+  // the pack leaning on the crate's near side
+  const [px, py] = P(X - 0.42, 0, Z - 0.12);
+  a.shape({ d: smooth([[px - s * 0.17, py], [px - s * 0.2, py - s * 0.28], [px - s * 0.1, py - s * 0.4], [px + s * 0.08, py - s * 0.38], [px + s * 0.16, py - s * 0.24], [px + s * 0.17, py]], true, 0.5), fill: '#5a4430', tex: 'url(#grain)', texOp: 0.3, depth: s * 0.08, ink: inkAt(Z) * 1.1, mottle: 0.3,
+    lines: [`M${f(px - s * 0.15)} ${f(py - s * 0.26)} Q${f(px)} ${f(py - s * 0.2)} ${f(px + s * 0.14)} ${f(py - s * 0.25)}`] });
+}
+a.raw('</g>');
 // ------------------------------------------------------------------ party anchors: feet positions and scale for 1.85 m heroes, nearest drawn last
-const PARTY = [[-2.0, 4.7], [2.2, 4.8], [1.75, 7.5], [-2.45, 7.35]].map(([X, Z], i) => ({ slot: i, feet: P(X, 0, Z).map(f), height_px: f(K(Z) * 1.85), z: Z }));
+// each slot is a place with something to do (2026-12-02): on the bench at the fire facing it; bent over the map on the
+// crate, facing the others; on one knee at the cross, facing it; standing at the fire's far side, facing it
+const PARTY = [[-2.2, 4.78, 'sit', 1], [2.28, 4.92, 'map', -1], [1.92, 6.95, 'kneel', -1], [-2.05, 6.2, 'warm', 1]].map(([X, Z, act, face], i) => ({ slot: i, feet: P(X, 0, Z).map(f), height_px: f(K(Z) * 1.85), z: Z, act, face }));
 // clicking any of the company opens the company screen: roster, selection, loadout (one hotspot per slot plus the fire ring)
 PARTY.forEach(p => { const [x, y] = p.feet, h = p.height_px, w = h * 0.36; HOT['company_' + p.slot] = { label: 'The company', action: 'company', slot: p.slot, poly: [[x - w, y + 8], [x + w, y + 8], [x + w * 0.8, y - h * 1.02], [x - w * 0.8, y - h * 1.02]].map(q => q.map(f)) }; });
 { const [x, y] = P(CROSS[0], 0, CROSS[1] - 1.15), s = K(CROSS[1] - 1.15); HOT.company_cross = { label: 'The company', action: 'company', poly: [[x - s * 1.2, y + s * 0.1], [x + s * 1.2, y + s * 0.1], [x + s * 0.6, y - s * 2.3], [x - s * 0.6, y - s * 2.3]].map(q => q.map(f)) }; }

@@ -15,6 +15,8 @@ var t := 0.0
 var phase := 0.0
 var fidget := {}             # {kind, t, dur, amt}
 var next_fidget := 4.0
+var act := ""                # what this hero is doing at the fire: sit, kneel, warm, map, pray ("" = standing at ease)
+var extra := {}              # the act's own additions to the standing pose (bone -> degrees)
 
 static func pose_for(rig_key: String, hero_id: String) -> Dictionary:
 	if POSES.is_empty():
@@ -24,11 +26,23 @@ static func pose_for(rig_key: String, hero_id: String) -> Dictionary:
 		return {}
 	return list[absi(hash(hero_id)) % list.size()]
 
-func setup(b: BoneRig, rig_key: String, hero_id: String, scale_k: float) -> void:
+## Standing acts lay these over the calling's at-ease pose: warming at the brazier leans in a little, the map bends
+## the hero over the crate, praying bows the head.
+const STAND_ACTS := {"warm": {"torso": 3.0, "head": 5.0}, "map": {"torso": 11.0, "head": 18.0}, "pray": {"torso": 4.0, "head": 20.0}}
+
+func setup(b: BoneRig, rig_key: String, hero_id: String, scale_k: float, act_name := "") -> void:
 	bone = b
 	k = scale_k
 	base_off = b.base_offset
 	pose = pose_for(rig_key, hero_id)
+	act = act_name
+	if act == "sit" or act == "kneel":
+		var acts: Dictionary = POSES.get("_acts", {}).get(rig_key, {})
+		if acts.has(act) and ["alchemist", "duelist", "hexweaver"].has(rig_key.split("__")[0]):
+			pose = acts[act]
+		else:
+			act = "warm" if act == "sit" else "pray"
+	extra = STAND_ACTS.get(act, {})
 	phase = float(absi(hash(hero_id)) % 1000) / 1000.0 * TAU
 	next_fidget = 3.0 + fmod(phase * 7.0, 6.0)
 	_apply()
@@ -38,6 +52,10 @@ func _process(delta: float) -> void:
 	next_fidget -= delta
 	if fidget.is_empty() and next_fidget <= 0.0:
 		var kinds := ["look", "look", "shift", "settle"]
+		match act:
+			"sit", "warm": kinds = ["look", "lean", "lean", "settle"]       # leaning in to the heat, looking up now and then
+			"kneel", "pray": kinds = ["raise", "settle", "settle"]          # still at prayer; now and then the eyes go up to the cross
+			"map": kinds = ["raise", "raise", "settle", "lean"]             # looking up from the map to the others, back down
 		fidget = {"kind": kinds[randi() % kinds.size()], "t": 0.0, "dur": randf_range(2.2, 3.6), "amt": randf_range(0.6, 1.0) * (1.0 if randf() < 0.5 else -1.0)}
 		next_fidget = randf_range(6.0, 12.0)
 	if not fidget.is_empty():
@@ -50,6 +68,8 @@ func _apply() -> void:
 	if bone == null:
 		return
 	var ang: Dictionary = (pose.get("angles", {}) as Dictionary).duplicate()
+	for b in extra:
+		ang[b] = float(ang.get(b, 0.0)) + float(extra[b])
 	var tt := t + phase
 	# breathing and a slow sway: the chest rises, the head follows a beat behind
 	ang["torso"] = float(ang.get("torso", 0.0)) + 0.7 * sin(tt * 1.05)
@@ -65,6 +85,12 @@ func _apply() -> void:
 		match String(fidget.kind):
 			"look":     # turns the head away and back, as if at a sound across the garth
 				ang["head"] = float(ang["head"]) - 9.0 * env * float(fidget.amt)
+			"lean":     # in towards the fire (or down over the map)
+				ang["torso"] = float(ang["torso"]) + 4.0 * env
+				ang["head"] = float(ang["head"]) + 3.0 * env
+			"raise":    # head and shoulders up: to the cross, or to the others round the map
+				ang["torso"] = float(ang["torso"]) - (8.0 if act == "map" else 2.0) * env
+				ang["head"] = float(ang["head"]) - (20.0 if act == "map" else 14.0) * env
 			"shift":    # weight onto the other foot
 				lean += 1.4 * env * float(fidget.amt)
 				ang["torso"] = float(ang["torso"]) - 2.0 * env * float(fidget.amt)

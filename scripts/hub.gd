@@ -85,6 +85,7 @@ func show_garth() -> void:
 	slots.sort_custom(func(a, b): return a.z > b.z)
 	_layer(GARTH, "bg")
 	var company: Array = Abbey.party_heroes()
+	cast = _cast_company(slots, company)
 	# the company and the townsfolk, far to near: whoever stands behind the cross is drawn before it
 	var people: Array = []
 	for p in slots:
@@ -253,10 +254,35 @@ func _crow(parent: Node, dir: float, y: float, delay: float) -> void:
 		s.texture = frames[1] if glide else frames[[0, 1, 2, 1][int(tt * 9.0) % 4]]
 	s.create_tween().set_loops().tween_method(beat, 0.0, 1.0, 0.1)
 
+## The company at the fire (2026-12-02, Cole: they stood round the cross with nothing to do). Each slot is a place
+## with something to do in it (party.json act): sit on the bench warming at the brazier, kneel at the cross, stand
+## at the fire, bend over the map on the crate. Only some callings can sit or kneel in their gear (a robe or the
+## Bulwark's door would go through the ground), so those places go to them first; the rest stand.
+const CAN_BEND := ["alchemist", "duelist", "hexweaver"]
+var cast := {}
+
+func _cast_company(slots: Array, company: Array) -> Dictionary:
+	var out := {}
+	var free: Array = range(company.size())
+	for want in ["sit", "kneel"]:
+		for p in slots:
+			if String(p.get("act", "")) != want or out.has(int(p.slot)):
+				continue
+			for i in free:
+				if CAN_BEND.has(String(company[i].key)):
+					out[int(p.slot)] = i
+					free.erase(i)
+					break
+	for p in slots:
+		if not out.has(int(p.slot)) and not free.is_empty():
+			out[int(p.slot)] = free.pop_front()
+	return out
+
 func _garth_hero(p: Dictionary, company: Array) -> void:
 	# the company as they look in a fight: each slot draws its hero's own figure, standing where the old painting stood
 	var slot := int(p.slot)
-	if slot < company.size() and _hero_figure(company[slot], Vector2(p.feet[0], p.feet[1] + 6), float(p.h), float(p.z)):
+	var hi: int = int(cast.get(slot, slot))
+	if hi < company.size() and _hero_figure(company[hi], Vector2(p.feet[0], p.feet[1] + 6), float(p.h), float(p.z), String(p.get("act", "")), int(p.get("face", 1))):
 		return
 	var s := Sprite2D.new()
 	s.centered = false
@@ -388,7 +414,7 @@ func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
 ## Draws a hero's Living Ink figure (their path's rig if they have one) with its feet at `feet`, `height` px tall,
 ## standing at ease (HubFigure) in a texture that keeps rendering, lit like the painted scene around it. False when the
 ## hero has no rig.
-func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float) -> bool:
+func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float, act := "", face := 1) -> bool:
 	var key: String = h.key
 	if String(h.get("subclass", "")) != "" and BoneRig.has_rig("%s__%s" % [h.key, h.subclass]):
 		key = "%s__%s" % [h.key, h.subclass]
@@ -416,13 +442,16 @@ func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float) -> bool
 	# at home the company stands at ease and breathes (2026-12-02), not frozen in its fight stance
 	var fig := HubFigure.new()
 	vp.add_child(fig)
-	fig.setup(bone, key, str(h.get("id", h.get("name", key))), k)
+	fig.setup(bone, key, str(h.get("id", h.get("name", key))), k, act)
 	world.add_child(vp)
 	var s := Sprite2D.new()
 	s.centered = false
 	s.texture = vp.get_texture()
 	var cx := (float(ink[0]) + float(ink[2])) / 2.0
 	s.position = feet - Vector2((cx + pad) * k, (gy + pad) * k)
+	if face < 0:   # turned to face left (towards the cross, the fire, the others): mirror about the same feet
+		s.flip_h = true
+		s.position.x = feet.x - (float(vp.size.x) - (cx + pad) * k)
 	Lighting.light_sprite(s, null, z, false)
 	world.add_child(s)
 	return true

@@ -96,6 +96,49 @@ def solve(rig, pose, key=''):
     return {'name': pose['name'], 'angles': {k: round(v, 2) for k, v in out.items() if k in B}, 'offset_y': round(oy, 2), 'lean': pose.get('lean', 0.0)}
 
 
+# the company's places at the garth's fire (2026-12-02, Cole: the heroes stood round the cross with nothing to do):
+# seated on the bench by the brazier, or down on one knee at the cross. Solved per rig like the standing poses.
+ACTS = {
+    'sit': {'torso': 3, 'head': 6},
+    'kneel': {'torso': 2, 'head': 16},
+}
+
+
+def solve_act(rig, act, base_pose, key=''):
+    B = rig['bones']
+    legs = [l for l in (('thigh_f', 'shin_f', 'foot_f'), ('thigh_n', 'shin_n', 'foot_n')) if all(b in B for b in l)]
+    if len(legs) < 2:
+        return None
+    P = lambda b: B[b]['pivot']
+    out = {k: v for k, v in base_pose.get('angles', {}).items() if k in ARM_BONES or k in ('rapier', 'mace', 'staff')}
+    for k, v in ACTS[act].items():
+        out[k] = out.get(k, 0) + v
+    L1 = sum(math.dist(P(th), P(sh)) for th, sh, ft in legs) / 2
+    L2 = sum(math.dist(P(sh), P(ft)) for th, sh, ft in legs) / 2
+    hip_y = sum(P(th)[1] for th, sh, ft in legs) / 2
+    ank_y = sum(P(ft)[1] for th, sh, ft in legs) / 2
+    # the leg whose foot is further forward (the figure faces right) is the front one
+    legs.sort(key=lambda l: P(l[2])[0])
+    back, front = legs[0], legs[1]
+    if act == 'sit':
+        # hips down to the seat (the shin's length above the ground), both feet forward under the knees
+        oy = (ank_y - L2 * 0.98) - hip_y
+        tg = {front: (P(front[0])[0] + L1 * 0.9, ank_y - oy), back: (P(back[0])[0] + L1 * 0.72, ank_y - oy)}
+    else:
+        # down on the back knee: hips a thigh's length above the ground, the back shin laid along the ground behind,
+        # the front foot planted ahead under its knee
+        oy = (ank_y - L1 * 1.02) - hip_y
+        tg = {back: (P(back[0])[0] - L2 * 0.92, ank_y - oy - 4), front: (P(front[0])[0] + L1 * 0.78, ank_y - oy)}
+    for leg, t in tg.items():
+        th, sh, ft = leg
+        a1, a2 = solve_leg(P(th), P(sh), P(ft), t)
+        out[th] = out.get(th, 0) + a1
+        out[sh] = out.get(sh, 0) + a2
+        out[ft] = out.get(ft, 0) - a1 - a2 + (0 if not (act == 'kneel' and leg == back) else 70)
+    wrap = lambda v: (v + 180) % 360 - 180
+    return {'name': act, 'angles': {k: round(wrap(v), 2) for k, v in out.items() if k in B}, 'offset_y': round(oy, 2), 'lean': 0.0}
+
+
 def main():
     res = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'rigs_li', '*.json'))):
@@ -105,6 +148,10 @@ def main():
             continue
         rig = json.load(open(f))
         res[key] = [solve(rig, p, key) for p in POSES[base]]
+        for act in ACTS:
+            sa = solve_act(rig, act, POSES[base][0], key)
+            if sa:
+                res.setdefault('_acts', {}).setdefault(key, {})[act] = sa
     json.dump(res, open(os.path.join(ROOT, 'data', 'hub_poses.json'), 'w'), indent=1)
     print('hub poses for', len(res), 'rigs')
 

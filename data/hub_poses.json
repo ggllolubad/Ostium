@@ -36,6 +36,960 @@
    "lean": 0.0
   }
  ],
+ "_acts": {
+  "alchemist": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -84.43,
+     "shin_f": 94.98,
+     "foot_f": -10.55,
+     "thigh_n": -93.07,
+     "shin_n": 101.39,
+     "foot_n": -8.32
+    },
+    "offset_y": 63.22,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -10.32,
+     "shin_n": 95.49,
+     "foot_n": -15.17,
+     "thigh_f": -90.37,
+     "shin_f": 106.27,
+     "foot_f": -15.89
+    },
+    "offset_y": 70.16,
+    "lean": 0.0
+   }
+  },
+  "alchemist__apothecary": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -84.43,
+     "shin_f": 94.98,
+     "foot_f": -10.55,
+     "thigh_n": -93.07,
+     "shin_n": 101.39,
+     "foot_n": -8.32
+    },
+    "offset_y": 63.22,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -10.32,
+     "shin_n": 95.49,
+     "foot_n": -15.17,
+     "thigh_f": -90.37,
+     "shin_f": 106.27,
+     "foot_f": -15.89
+    },
+    "offset_y": 70.16,
+    "lean": 0.0
+   }
+  },
+  "alchemist__plaguewright": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -84.43,
+     "shin_f": 94.98,
+     "foot_f": -10.55,
+     "thigh_n": -93.07,
+     "shin_n": 101.39,
+     "foot_n": -8.32
+    },
+    "offset_y": 63.22,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -10.32,
+     "shin_n": 95.49,
+     "foot_n": -15.17,
+     "thigh_f": -90.37,
+     "shin_f": 106.27,
+     "foot_f": -15.89
+    },
+    "offset_y": 70.16,
+    "lean": 0.0
+   }
+  },
+  "alchemist__transmuter": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -84.43,
+     "shin_f": 94.98,
+     "foot_f": -10.55,
+     "thigh_n": -93.07,
+     "shin_n": 101.39,
+     "foot_n": -8.32
+    },
+    "offset_y": 63.22,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 55,
+     "forearm_f": 40,
+     "hand_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -10.32,
+     "shin_n": 95.49,
+     "foot_n": -15.17,
+     "thigh_f": -90.37,
+     "shin_f": 106.27,
+     "foot_f": -15.89
+    },
+    "offset_y": 70.16,
+    "lean": 0.0
+   }
+  },
+  "bulwark": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -60.96,
+     "shin_f": 72.83,
+     "foot_f": -11.87,
+     "thigh_n": -107.37,
+     "shin_n": 97.17,
+     "foot_n": 10.2
+    },
+    "offset_y": 81.69,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -21.59,
+     "shin_n": 86.52,
+     "foot_n": 5.07,
+     "thigh_f": -52.53,
+     "shin_f": 71.25,
+     "foot_f": -18.72
+    },
+    "offset_y": 70.05,
+    "lean": 0.0
+   }
+  },
+  "bulwark__ironwarden": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -60.96,
+     "shin_f": 72.83,
+     "foot_f": -11.87,
+     "thigh_n": -107.37,
+     "shin_n": 97.17,
+     "foot_n": 10.2
+    },
+    "offset_y": 81.69,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -21.59,
+     "shin_n": 86.52,
+     "foot_n": 5.07,
+     "thigh_f": -52.53,
+     "shin_f": 71.25,
+     "foot_f": -18.72
+    },
+    "offset_y": 70.05,
+    "lean": 0.0
+   }
+  },
+  "bulwark__last_bastion": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -60.96,
+     "shin_f": 72.83,
+     "foot_f": -11.87,
+     "thigh_n": -107.37,
+     "shin_n": 97.17,
+     "foot_n": 10.2
+    },
+    "offset_y": 81.69,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -21.59,
+     "shin_n": 86.52,
+     "foot_n": 5.07,
+     "thigh_f": -52.53,
+     "shin_f": 71.25,
+     "foot_f": -18.72
+    },
+    "offset_y": 70.05,
+    "lean": 0.0
+   }
+  },
+  "bulwark__thornguard": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -60.96,
+     "shin_f": 72.83,
+     "foot_f": -11.87,
+     "thigh_n": -107.37,
+     "shin_n": 97.17,
+     "foot_n": 10.2
+    },
+    "offset_y": 81.69,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": -15,
+     "forearm_n": 80,
+     "hand_n": 60,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -21.59,
+     "shin_n": 86.52,
+     "foot_n": 5.07,
+     "thigh_f": -52.53,
+     "shin_f": 71.25,
+     "foot_f": -18.72
+    },
+    "offset_y": 70.05,
+    "lean": 0.0
+   }
+  },
+  "duelist": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 3,
+     "head": 6,
+     "thigh_n": -61.09,
+     "shin_n": 80.76,
+     "foot_n": -19.67,
+     "thigh_f": -108.77,
+     "shin_f": 102.12,
+     "foot_f": 6.65
+    },
+    "offset_y": 81.6,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 2,
+     "head": 16,
+     "thigh_f": -26.24,
+     "shin_f": 92.1,
+     "foot_f": 4.14,
+     "thigh_n": -54.66,
+     "shin_n": 81.7,
+     "foot_n": -27.04
+    },
+    "offset_y": 73.12,
+    "lean": 0.0
+   }
+  },
+  "duelist__bladedancer": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 3,
+     "head": 6,
+     "thigh_n": -61.09,
+     "shin_n": 80.76,
+     "foot_n": -19.67,
+     "thigh_f": -108.77,
+     "shin_f": 102.12,
+     "foot_f": 6.65
+    },
+    "offset_y": 81.6,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 2,
+     "head": 16,
+     "thigh_f": -26.24,
+     "shin_f": 92.1,
+     "foot_f": 4.14,
+     "thigh_n": -54.66,
+     "shin_n": 81.7,
+     "foot_n": -27.04
+    },
+    "offset_y": 73.12,
+    "lean": 0.0
+   }
+  },
+  "duelist__bloodletter": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 3,
+     "head": 6,
+     "thigh_n": -61.09,
+     "shin_n": 80.76,
+     "foot_n": -19.67,
+     "thigh_f": -108.77,
+     "shin_f": 102.12,
+     "foot_f": 6.65
+    },
+    "offset_y": 81.6,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 2,
+     "head": 16,
+     "thigh_f": -26.24,
+     "shin_f": 92.1,
+     "foot_f": 4.14,
+     "thigh_n": -54.66,
+     "shin_n": 81.7,
+     "foot_n": -27.04
+    },
+    "offset_y": 73.12,
+    "lean": 0.0
+   }
+  },
+  "duelist__executioner": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 3,
+     "head": 6,
+     "thigh_n": -61.09,
+     "shin_n": 80.76,
+     "foot_n": -19.67,
+     "thigh_f": -108.77,
+     "shin_f": 102.12,
+     "foot_f": 6.65
+    },
+    "offset_y": 81.6,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": -95,
+     "forearm_f": -70,
+     "hand_f": -20,
+     "upperarm_n": 35,
+     "forearm_n": 15,
+     "rapier": 45,
+     "torso": 2,
+     "head": 16,
+     "thigh_f": -26.24,
+     "shin_f": 92.1,
+     "foot_f": 4.14,
+     "thigh_n": -54.66,
+     "shin_n": 81.7,
+     "foot_n": -27.04
+    },
+    "offset_y": 73.12,
+    "lean": 0.0
+   }
+  },
+  "elementalist": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 10.31,
+     "shin_f": -96.69,
+     "foot_f": 86.38,
+     "thigh_n": -0.5,
+     "shin_n": -105.58,
+     "foot_n": 106.09
+    },
+    "offset_y": 86.24,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": 75.01,
+     "shin_n": -93.74,
+     "foot_n": 88.73,
+     "thigh_f": 17.83,
+     "shin_f": -92.67,
+     "foot_f": 74.84
+    },
+    "offset_y": 71.21,
+    "lean": 0.0
+   }
+  },
+  "elementalist__accumulator": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 10.43,
+     "shin_f": -96.73,
+     "foot_f": 86.3,
+     "thigh_n": -0.38,
+     "shin_n": -105.59,
+     "foot_n": 105.97
+    },
+    "offset_y": 86.12,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": 74.8,
+     "shin_n": -93.8,
+     "foot_n": 89.0,
+     "thigh_f": 17.99,
+     "shin_f": -92.83,
+     "foot_f": 74.84
+    },
+    "offset_y": 71.22,
+    "lean": 0.0
+   }
+  },
+  "elementalist__catalyst": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 10.64,
+     "shin_f": -96.85,
+     "foot_f": 86.21,
+     "thigh_n": -0.29,
+     "shin_n": -105.55,
+     "foot_n": 105.84
+    },
+    "offset_y": 85.97,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": 74.39,
+     "shin_n": -93.82,
+     "foot_n": 89.43,
+     "thigh_f": 18.26,
+     "shin_f": -93.1,
+     "foot_f": 74.84
+    },
+    "offset_y": 71.22,
+    "lean": 0.0
+   }
+  },
+  "elementalist__prismatic": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 10.31,
+     "shin_f": -96.69,
+     "foot_f": 86.38,
+     "thigh_n": -0.5,
+     "shin_n": -105.58,
+     "foot_n": 106.09
+    },
+    "offset_y": 86.24,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 10,
+     "forearm_f": 15,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": 75.01,
+     "shin_n": -93.74,
+     "foot_n": 88.73,
+     "thigh_f": 17.83,
+     "shin_f": -92.67,
+     "foot_f": 74.84
+    },
+    "offset_y": 71.21,
+    "lean": 0.0
+   }
+  },
+  "hexweaver": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -46.56,
+     "shin_f": 36.83,
+     "foot_f": 9.73,
+     "thigh_n": -90.6,
+     "shin_n": 91.44,
+     "foot_n": -0.84
+    },
+    "offset_y": 44.08,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -5.73,
+     "shin_n": 82.57,
+     "foot_n": -6.84,
+     "thigh_f": -47.18,
+     "shin_f": 42.64,
+     "foot_f": 4.54
+    },
+    "offset_y": 45.11,
+    "lean": 0.0
+   }
+  },
+  "hexweaver__doomsayer": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -46.56,
+     "shin_f": 36.83,
+     "foot_f": 9.73,
+     "thigh_n": -90.6,
+     "shin_n": 91.44,
+     "foot_n": -0.84
+    },
+    "offset_y": 44.08,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -5.73,
+     "shin_n": 82.57,
+     "foot_n": -6.84,
+     "thigh_f": -47.18,
+     "shin_f": 42.64,
+     "foot_f": 4.54
+    },
+    "offset_y": 45.11,
+    "lean": 0.0
+   }
+  },
+  "hexweaver__mirrorhex": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -46.56,
+     "shin_f": 36.83,
+     "foot_f": 9.73,
+     "thigh_n": -90.6,
+     "shin_n": 91.44,
+     "foot_n": -0.84
+    },
+    "offset_y": 44.08,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -5.73,
+     "shin_n": 82.57,
+     "foot_n": -6.84,
+     "thigh_f": -47.18,
+     "shin_f": 42.64,
+     "foot_f": 4.54
+    },
+    "offset_y": 45.11,
+    "lean": 0.0
+   }
+  },
+  "hexweaver__pactbound": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": -46.56,
+     "shin_f": 36.83,
+     "foot_f": 9.73,
+     "thigh_n": -90.6,
+     "shin_n": 91.44,
+     "foot_n": -0.84
+    },
+    "offset_y": 44.08,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_f": 110,
+     "forearm_f": -40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -5.73,
+     "shin_n": 82.57,
+     "foot_n": -6.84,
+     "thigh_f": -47.18,
+     "shin_f": 42.64,
+     "foot_f": 4.54
+    },
+    "offset_y": 45.11,
+    "lean": 0.0
+   }
+  },
+  "oracle": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 9.12,
+     "shin_f": -96.03,
+     "foot_f": 86.91,
+     "thigh_n": -95.39,
+     "shin_n": 105.65,
+     "foot_n": -10.26
+    },
+    "offset_y": 80.44,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -11.09,
+     "shin_n": 96.63,
+     "foot_n": -15.54,
+     "thigh_f": 16.04,
+     "shin_f": -99.19,
+     "foot_f": 83.15
+    },
+    "offset_y": 76.67,
+    "lean": 0.0
+   }
+  },
+  "oracle__augur": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 9.12,
+     "shin_f": -96.03,
+     "foot_f": 86.91,
+     "thigh_n": -95.39,
+     "shin_n": 105.65,
+     "foot_n": -10.26
+    },
+    "offset_y": 80.44,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -11.09,
+     "shin_n": 96.63,
+     "foot_n": -15.54,
+     "thigh_f": 16.04,
+     "shin_f": -99.19,
+     "foot_f": 83.15
+    },
+    "offset_y": 76.67,
+    "lean": 0.0
+   }
+  },
+  "oracle__chronomancer": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 9.12,
+     "shin_f": -96.03,
+     "foot_f": 86.91,
+     "thigh_n": -95.39,
+     "shin_n": 105.65,
+     "foot_n": -10.26
+    },
+    "offset_y": 80.44,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -11.09,
+     "shin_n": 96.63,
+     "foot_n": -15.54,
+     "thigh_f": 16.04,
+     "shin_f": -99.19,
+     "foot_f": 83.15
+    },
+    "offset_y": 76.67,
+    "lean": 0.0
+   }
+  },
+  "oracle__fatebinder": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 9.12,
+     "shin_f": -96.03,
+     "foot_f": 86.91,
+     "thigh_n": -95.39,
+     "shin_n": 105.65,
+     "foot_n": -10.26
+    },
+    "offset_y": 80.44,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 30,
+     "forearm_n": 40,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -11.09,
+     "shin_n": 96.63,
+     "foot_n": -15.54,
+     "thigh_f": 16.04,
+     "shin_f": -99.19,
+     "foot_f": 83.15
+    },
+    "offset_y": 76.67,
+    "lean": 0.0
+   }
+  },
+  "vessel": {
+   "sit": {
+    "name": "sit",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 3,
+     "head": 6,
+     "thigh_f": 4.06,
+     "shin_f": -96.36,
+     "foot_f": 92.3,
+     "thigh_n": -89.1,
+     "shin_n": 105.25,
+     "foot_n": -16.15
+    },
+    "offset_y": 88.05,
+    "lean": 0.0
+   },
+   "kneel": {
+    "name": "kneel",
+    "angles": {
+     "upperarm_n": 3,
+     "forearm_n": -10,
+     "upperarm_f": -3,
+     "forearm_f": 10,
+     "torso": 2,
+     "head": 16,
+     "thigh_n": -4.37,
+     "shin_n": 95.35,
+     "foot_n": -20.98,
+     "thigh_f": 11.02,
+     "shin_f": -97.63,
+     "foot_f": 86.61
+    },
+    "offset_y": 81.07,
+    "lean": 0.0
+   }
+  }
+ },
  "alchemist__apothecary": [
   {
    "name": "swirling",

@@ -14,5 +14,5 @@ for p in J['party']:
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     im = im.crop(im.getchannel('A').getbbox())
     im.save(f)
-    party.append({'slot': p['slot'], 'png': 'party_%d.png' % p['slot'], 'feet': p['feet'], 'z': p['z'], 'w': im.width, 'h': im.height})
+    party.append({'slot': p['slot'], 'png': 'party_%d.png' % p['slot'], 'feet': p['feet'], 'z': p['z'], 'w': im.width, 'h': im.height, 'act': p.get('act', ''), 'face': p.get('face', 1)})
 json.dump({'party': party, 'monument_z': J['monument']['z']}, open(os.path.join(out, 'party.json'), 'w'))
