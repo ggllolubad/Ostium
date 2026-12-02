@@ -33,6 +33,25 @@ static func pick(arr: Array):
 static func has_asc(id: String) -> bool:
 	return r.get("asc", []).has(id)
 
+## The current descent's shape (data/shapes.json). Saves from before shapes are Hunts.
+static func shape_id() -> String:
+	var k := String(r.get("shape", "hunt")) if not r.is_empty() else "hunt"
+	return k if Data.SHAPES.shapes.has(k) else "hunt"
+
+static func shape() -> Dictionary:
+	return Data.SHAPES.shapes[shape_id()]
+
+static func shape_of(k: String) -> Dictionary:
+	return Data.SHAPES.shapes.get(k, Data.SHAPES.shapes.hunt)
+
+## How many layers this descent's map has (start to the end room).
+static func layers() -> int:
+	return int(shape().get("layers", LAYERS)) if not r.is_empty() else LAYERS
+
+## The midpoint waypoint's layer: the guardian, the legendaries, the camp.
+static func mid_layer() -> int:
+	return int(layers() / 2)
+
 ## What sworn vows pay (playtest 2026-12-01): each vow adds VOW_OSTIA to the Ostia a descent earns and VOW_XP to the
 ## experience its fights give. `n` defaults to the current descent's vows.
 const VOW_OSTIA := 0.10
@@ -184,9 +203,11 @@ static func buy_unlock(id: String) -> bool:
 ## bought in the Cellarium, and what sworn vows take away. The Prepare screen shows the same figures (playtest
 ## 2026-12-01: it showed only the bought ones). {total: {food..}, base: {..}, bought: {..}}
 const BASE_SUPPLIES := {"food": 8, "light": 6, "medicine": 2, "tools": 2}
-static func start_supplies_detail(asc: Array) -> Dictionary:
+static func start_supplies_detail(asc: Array, shape_key := "hunt") -> Dictionary:
 	var prov: Dictionary = meta.get("provisions", {})
 	var base: Dictionary = BASE_SUPPLIES.duplicate()
+	for k in shape_of(shape_key).get("supplies", {}):
+		base[k] = int(base[k]) + int(shape_of(shape_key).supplies[k])   # a long road or a dark delve is issued more
 	var un: Array = meta.get("unlocked", [])
 	if un.has("provisioner"): base.food += 2
 	if un.has("lamplighter"): base.light += 2
@@ -200,19 +221,20 @@ static func start_supplies_detail(asc: Array) -> Dictionary:
 		total[k] = max(0, int(base[k]) + int(bought[k]))
 	return {"total": total, "base": base, "bought": bought}
 
-static func start_supplies(asc: Array) -> Dictionary:
-	return start_supplies_detail(asc).total
+static func start_supplies(asc: Array, shape_key := "hunt") -> Dictionary:
+	return start_supplies_detail(asc, shape_key).total
 
 ## A descent with heroes from the persistent roster. Each hero is a copy; Abbey.return_home() writes them back.
 static func new_run_roster(party: Array, objective: String, asc: Array, seed: int, world := "drowned") -> void:
 	var prov: Dictionary = meta.provisions
 	var belt: Array = prov.belt.duplicate()
+	var shape_key: String = objective if Data.SHAPES.shapes.has(objective) else "hunt"   # older callers pass "boss"
 	if belt.is_empty():
 		belt = ["fl_heal"]
-	r = {"seed": seed, "step": 0, "objective": objective, "world": world, "threat": threat(), "asc": asc, "heroes": [], "gold": 60, "relics": meta.carried.duplicate(), "runes": [],
+	r = {"seed": seed, "step": 0, "objective": shape_key, "shape": shape_key, "world": world, "threat": threat(), "asc": asc, "heroes": [], "gold": 60, "relics": meta.carried.duplicate(), "runes": [],
 		"belt": belt, "belt_max": int(meta.belt_max), "stash": [],
-		"supplies": start_supplies(asc), "doom": 0, "nodes_moved": 0,
-		"map": {}, "at": "", "fights_won": 0, "elites_won": 0, "pilgrim": 20 if objective == "escort" else 0,
+		"supplies": start_supplies(asc, shape_key), "doom": 0, "nodes_moved": 0,
+		"map": {}, "at": "", "fights_won": 0, "elites_won": 0, "pilgrim": int(shape_of(shape_key).get("pilgrim", 0)),
 		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false}
 	meta.last_world = world
 	if meta.unlocked.has("quartermaster"): r.gold += 40
@@ -326,6 +348,7 @@ static func combat_setup() -> Dictionary:
 	# company size (Rules v2 variants, 2026-11-25: 2 heroes cleared 2%, 3 heroes 40%, 4 heroes 93% at equal Threat)
 	var n_alive: int = clampi(r.heroes.size(), 1, 4)   # the company that set out: a death does not make foes weaker
 	foe_hp *= float(Combat.RULES.get("party_hp_%d" % n_alive, PARTY_HP[n_alive]))
+	foe_hp *= float(shape().get("foe_hp", 1.0))   # shorter shapes hit harder per fight, so they carry the Hunt's risk
 	var tier_hp := {}
 	for t in CONTENT_HP:
 		tier_hp[t] = float(Combat.RULES.get("hp_" + t, CONTENT_HP[t])) * float(Combat.RULES.get("hp_scale", 1.0))
@@ -365,6 +388,14 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 				left[i] = String(left[i]).trim_suffix("+")
 		r.belt = left
 	var sum := {"won": s.outcome == "victory", "gold": 0, "xp": 0, "injuries": [], "deaths": [], "levels": []}
+	# the Escort's pilgrim shelters behind the rearmost hero: its wounds cost heart, a Death's Door costs more
+	if int(r.get("pilgrim", 0)) > 0 and not s.heroes.is_empty():
+		var rear: Dictionary = s.heroes[-1]
+		var before: int = int(r.heroes[int(rear.run_index)].hp)
+		var lost: int = max(0, before - int(rear.hp)) + (20 if rear.get("was_dd", false) else 0)
+		if lost > 0:
+			r.pilgrim = max(0, int(r.pilgrim) - int(ceil(lost / 3.0)))
+			say("The pilgrim loses heart (%d left)." % r.pilgrim)
 	var alive_ids := {}
 	var ranks := []
 	for ch in s.heroes:
@@ -401,13 +432,15 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 			if not h.injuries.has(inj):
 				h.injuries.append(inj)
 				sum.injuries.append("%s: %s" % [h.name, C.injuries[inj].name])
-			if r.objective == "escort":
-				r.pilgrim -= 5
 	if living().is_empty():
 		r.outcome = "defeat"
 		return sum
 	if not sum.won:
 		r.outcome = "defeat"
+		return sum
+	if shape().has("pilgrim") and int(r.pilgrim) <= 0:
+		r.outcome = "defeat"   # the pilgrim turns back; the company comes home with what it carries
+		say("The pilgrim has no heart left and turns for home. The commission is lost.")
 		return sum
 	var tier: String = node.get("tier", "foe")
 	var gold: int = {"foe": 18, "elite": 42, "guardian": 60, "boss": 100}.get(tier, 18) + rint(10)
@@ -415,7 +448,7 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	r.gold += gold
 	sum.gold = gold
 	var xp: int = {"foe": 4, "elite": 10, "guardian": 16, "boss": 24}.get(tier, 4)   # Rules v2, rule 21
-	xp = int(round(xp * vow_mult("xp")))   # vows sworn add experience
+	xp = int(round(xp * vow_mult("xp") * float(shape().get("xp_mult", 1.0))))   # vows and the Purge add experience
 	sum.xp = xp
 	for h in living():
 		var before: int = h.level
@@ -425,13 +458,12 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	r.fights_won += 1
 	if tier == "elite":
 		r.elites_won += 1
-	if node.get("keeper", false):
-		r.has_pearl = true
-		say("The Pearl of Saint Ysolde is yours.")
-	if tier == "boss":
+	if tier == "boss" or node.get("final", false):
 		r.outcome = "victory" if objective_met() else "defeat"
 	_fight_feats(s, tier)
 	_queue_rewards(tier, node)
+	if node.get("final", false) and r.outcome == "victory":
+		_queue_final_rewards()
 	save()
 	return sum
 
@@ -481,10 +513,8 @@ static func gold_mult() -> float:
 	return m
 
 static func objective_met() -> bool:
-	match r.objective:
-		"relic": return r.has_pearl
-		"purge": return r.fights_won >= 7
-		"escort": return r.pilgrim > 0
+	if shape().has("pilgrim"):
+		return int(r.pilgrim) > 0
 	return true
 
 # ------------------------------------------------------------------ rewards queue (shown one screen at a time)
@@ -492,14 +522,29 @@ static func _queue_rewards(tier: String, node: Dictionary) -> void:
 	for h in living():
 		# the midpoint guardian offers each hero 3 legendaries of its path (Gate 2: build capstones at layer 7)
 		r.pending.append({"kind": "legendary" if tier == "guardian" and not legendary_choices(h).is_empty() else "card", "hero": r.heroes.find(h)})
-	if tier == "elite" or tier == "boss":
+	var sh := shape()
+	if tier == "boss" or (tier == "elite" and bool(sh.get("relic_every_elite", true))):
 		r.pending.append({"kind": "relic"})
-	if tier == "elite" or rnd() < 0.25:
+	if tier == "elite" or rnd() < float(sh.get("gear_chance", 0.25)):
 		r.pending.append({"kind": "gear"})
-	if rnd() < 0.2:
+	if rnd() < float(sh.get("rune_chance", 0.2)):
 		r.pending.append({"kind": "rune"})
+	if tier == "elite" and bool(sh.get("elite_upgrade", false)):
+		for h in living():   # the Purge hones the company: an upgrade each after every elite
+			r.pending.append({"kind": "upgrade", "hero": r.heroes.find(h)})
 	for h in living():
 		_queue_levelups(h)
+
+## The end room of a shape that has no ruler: the Long Road's reliquary pays relics, the Delve's deepest cache a
+## rare piece of gear for every hero.
+static func _queue_final_rewards() -> void:
+	var sh := shape()
+	for i in max(0, int(sh.get("final_relics", 0)) - 1):   # one relic already came with the elite
+		r.pending.append({"kind": "relic"})
+	if bool(sh.get("cache_gear", false)):
+		for h in living():
+			r.pending.append({"kind": "gear", "tier": "boss"})
+		r.pending.append({"kind": "rune"})
 
 static func _queue_levelups(h: Dictionary) -> void:
 	while int(h.get("levels_seen", 1)) < int(h.level):
@@ -521,7 +566,9 @@ static func gain_xp(h: Dictionary, n: int) -> void:
 	if h.level > old:
 		h.hp = int(h.hp) + 4 * (h.level - old)
 
-static func card_choices(h: Dictionary, n := 3) -> Array:
+static func card_choices(h: Dictionary, n := -1) -> Array:
+	if n < 0:
+		n = int(shape().get("card_choices", 3)) if not r.is_empty() else 3   # the Purge offers four
 	if has_asc("a_choice"):
 		n = min(n, 2)
 	var pool := Data.pool(h.key, h.subclass)
@@ -530,11 +577,12 @@ static func card_choices(h: Dictionary, n := 3) -> Array:
 		by[Data.CARDS[id].rarity].append(id)
 	var out := []
 	var guard := 0
-	var depth := float(current_layer()) / LAYERS
+	var depth := float(current_layer()) / layers()
+	var up: float = float(shape().get("card_rarity", 0.0)) if not r.is_empty() else 0.0
 	while out.size() < n and guard < 60:
 		guard += 1
 		var roll := rnd()
-		var rar := "R" if roll < 0.06 + 0.1 * depth else ("U" if roll < 0.38 + 0.1 * depth else "C")
+		var rar := "R" if roll < 0.06 + 0.1 * depth + up else ("U" if roll < 0.38 + 0.1 * depth + up else "C")
 		if h.subclass != "" and rnd() < 0.3:
 			rar = "X"
 		var arr: Array = by[rar]
@@ -587,14 +635,16 @@ static func relic_drop() -> String:
 	return pick(cand) if cand.size() > 0 else ""
 
 static func relic_cap() -> int:
-	return 4 + min(6, int(meta.get("wins", 0)))
+	return 4 + min(6, int(meta.get("wins", 0))) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
 
 # ------------------------------------------------------------------ map
 static func _gen_map() -> void:
 	var nodes := {}
 	var layers := []
-	for L in LAYERS:
-		var n := 1 if L in [0, 6, LAYERS - 1] else 2 + rint(3)
+	var N := layers()
+	var mid := mid_layer()
+	for L in N:
+		var n := 1 if L in [0, mid, N - 1] else 2 + rint(3)
 		var row := []
 		for i in n:
 			var id := "n%d_%d" % [L, i]
@@ -604,7 +654,7 @@ static func _gen_map() -> void:
 			row.append(id)
 		layers.append(row)
 	# links: each node joins the nearest one or two nodes of the next layer; every next node gets at least one parent
-	for L in LAYERS - 1:
+	for L in N - 1:
 		var a: Array = layers[L]
 		var b: Array = layers[L + 1]
 		for id in a:
@@ -625,16 +675,17 @@ static func _gen_map() -> void:
 					if abs(nodes[p].x - nodes[id].x) < abs(nodes[best].x - nodes[id].x):
 						best = p
 				nodes[best].links.append(id)
-	_pace_map(nodes, layers)
-	# objective nodes
-	if r.objective == "relic":
-		var row: Array = layers[9]
-		var k: String = row[rint(row.size())]
-		nodes[k].type = "elite"
-		nodes[k].keeper = true
 	nodes[layers[0][0]].type = "start"
-	nodes[layers[6][0]].type = "waypoint"
-	nodes[layers[LAYERS - 1][0]].type = "boss"
+	nodes[layers[mid][0]].type = "waypoint"
+	_pace_map(nodes, layers)
+	# the end room: the ruler on a Hunt, otherwise the shape's own elite fight (reliquary, gauntlet, cache, gate)
+	var last: Dictionary = nodes[layers[N - 1][0]]
+	if String(shape().final) == "ruler":
+		last.type = "boss"
+	else:
+		last.type = "elite"
+		last.final = true
+		last.final_name = String(shape().get("final_name", "The end of the road"))
 	r.map = {"nodes": nodes, "layers": layers}
 	r.at = layers[0][0]
 	nodes[r.at].visited = true
@@ -643,43 +694,63 @@ static func _gen_map() -> void:
 ## Pacing rules laid over the rolled map (playtest 2026-12-01: a lucky row of events, shops and camps let a company
 ## walk past most of the fighting). Every path:
 ## - opens with a fight on layer 1;
-## - never meets two rooms without a fight in a row (the waypoint's guardian counts as a fight);
-## - finds camps only where they are worth having: not before layer 3, not beside the waypoint's own camp (layers 5
-##   and 7), not on the layer before the camp row (layer 10), and the camp row before the ruler stays.
+## - never meets more rooms without a fight in a row than the shape allows (quiet_run: 1 on a Hunt, 2 on the Long
+##   Road, 0 on the Purge); the start counts as quiet, the waypoint's guardian as a fight;
+## - finds camps only where they are worth having: not before layer 3, not beside the waypoint's own camp, not on the
+##   layer before the camp row, and the camp row before the end stays.
 const QUIET := ["event", "merchant", "shrine", "camp", "hidden"]
 static func _pace_map(nodes: Dictionary, layers: Array) -> void:
-	for L in range(1, layers.size()):
+	var N := layers.size()
+	var mid := mid_layer()
+	var sh := shape()
+	var allow := int(sh.get("quiet_run", 1))
+	var row_camps: bool = bool(sh.get("camp_row", true))
+	var qrun := {}   # node id -> rooms without a fight in a row, ending at it
+	for id in layers[0]:
+		qrun[id] = 1
+	for L in range(1, N):
 		for id in layers[L]:
 			var n: Dictionary = nodes[id]
-			if L == 1:
+			if L == 1 and n.type != "waypoint":
 				n.type = "combat"
-				continue
-			if L == LAYERS - 2:
-				continue   # the camp row before the ruler
-			if L == LAYERS - 3 and QUIET.has(n.type) and n.type != "merchant":
-				n.type = "combat"   # a last fight (or a merchant) before the camp row
-			if n.type == "camp" and (L < 3 or L in [5, 7, LAYERS - 3]):
-				n.type = "event" if rnd() < 0.5 else "combat"
-			if not QUIET.has(n.type):
-				continue
-			var parent_quiet := false
+			elif L == N - 1:
+				pass   # the end room is set after pacing
+			elif not (row_camps and L == N - 2) and n.type != "waypoint":
+				if row_camps and L == N - 3 and QUIET.has(n.type) and n.type != "merchant":
+					n.type = "combat"   # a last fight (or a merchant) before the camp row
+				if n.type == "camp" and (L < 3 or L in [mid - 1, mid + 1] or (row_camps and L == N - 3)):
+					n.type = "event" if rnd() < 0.5 and allow > 0 else "combat"
+			var before := 0
 			for pid in layers[L - 1]:
-				var p: Dictionary = nodes[pid]
-				if p.links.has(id) and QUIET.has(p.type) and L - 1 != 6:
-					parent_quiet = true
-			if parent_quiet:
-				n.type = "combat"
+				if nodes[pid].links.has(id):
+					before = max(before, int(qrun.get(pid, 0)))
+			if QUIET.has(n.type) and not (row_camps and L == N - 2):
+				if before + 1 > allow:
+					n.type = "combat"
+					qrun[id] = 0
+				else:
+					qrun[id] = before + 1
+			else:
+				qrun[id] = 1 if (row_camps and L == N - 2) else 0
 
 static func _node_type(L: int) -> String:
-	if L == LAYERS - 2:
-		return "camp"   # a row of camps before the ruler, as Slay the Spire sets rest sites before its bosses
-	var w := {"combat": 46, "event": 22, "elite": 0 if L < 3 else (16 if has_asc("a_elite") else 10), "merchant": 7, "shrine": 6, "camp": 0 if L < 2 else 9, "hidden": 4}
+	var sh := shape()
+	var N := layers()
+	if bool(sh.get("camp_row", true)) and L == N - 2:
+		return "camp"   # a row of camps before the end, as Slay the Spire sets rest sites before its bosses
+	var w: Dictionary = sh.weights.duplicate()
+	if L < int(sh.get("elite_from", 3)):
+		w.elite = 0
+	elif has_asc("a_elite"):
+		w.elite = int(w.elite) + 6
+	if L < 2:
+		w.camp = 0
 	var total := 0
 	for k in w:
-		total += w[k]
+		total += int(w[k])
 	var x := rnd() * total
 	for k in w:
-		x -= w[k]
+		x -= int(w[k])
 		if x <= 0:
 			return k
 	return "combat"
@@ -700,11 +771,14 @@ static func _reveal(extra := 0) -> void:
 		if n.layer <= L + 1 + extra:
 			n.revealed = true
 
+static func scout_cost() -> int:
+	return int(shape().get("scout_cost", 1))
+
 static func scout() -> bool:
-	if r.supplies.light <= 0:
+	if r.supplies.light < scout_cost():
 		return false
-	r.supplies.light -= 1
-	_reveal(3)
+	r.supplies.light -= scout_cost()
+	_reveal(int(shape().get("scout_reveal", 3)))
 	say("You spend light to scout ahead.")
 	save()
 	return true
@@ -718,18 +792,26 @@ static func move_to(id: String) -> Dictionary:
 	r.at = id
 	n.visited = true
 	r.nodes_moved += 1
-	r.doom += 2 if has_asc("a_doom") else 1
+	var sh := shape()
+	if r.nodes_moved % max(1, int(sh.get("doom_every", 1))) == 0:
+		r.doom += 2 if has_asc("a_doom") else 1   # the Long Road's water rises at half pace
 	if r.supplies.food > 0:
 		r.supplies.food -= 1
 	else:
 		for h in living():
 			add_stress(h, 12)
 		say("No food. The company starves (+12 stress each).")
-	if r.nodes_moved % 2 == 0 and r.supplies.light > 0:
-		r.supplies.light -= 1
+	if r.nodes_moved % max(1, int(sh.get("light_every", 2))) == 0 and r.supplies.light > 0:
+		r.supplies.light -= 1   # the Delve burns a candle every step
 	if r.supplies.light <= 0:
+		var dark := int(sh.get("dark_hp", 0))
 		for h in living():
-			add_stress(h, 4)
+			if dark > 0:
+				h.hp = max(1, int(h.hp) - dark)   # the Delve's dark wounds: falls, bad air, things that bite
+			else:
+				add_stress(h, 4)
+		if dark > 0:
+			say("Blind in the dark, the company stumbles (-%d HP each)." % dark)
 	# doom corrupts unvisited events into fights as the water rises
 	if doom_level() >= 2:
 		for nid in r.map.nodes:
@@ -787,7 +869,7 @@ static func room_for(n: Dictionary) -> int:
 				n.tier = tier
 				return i
 	if tier == "boss" and w == "drowned":
-		var want: String = {"boss": "The Drowned King", "relic": "The Bell Below", "purge": "The Bell Below", "escort": "Mother of Brine"}[r.objective]
+		var want := "The Drowned King"
 		for i in cand:
 			if Data.ENCOUNTERS[i].name == want:
 				n.room = i
@@ -807,7 +889,7 @@ static func lineup(n: Dictionary, idx: int) -> Array:
 	var out := all
 	match String(e.tier):
 		"foe":
-			if int(n.get("layer", 0)) < 6:   # the first half: before the midpoint guardian
+			if int(n.get("layer", 0)) < mid_layer() and not bool(shape().get("full_packs", false)):   # the first half: before the midpoint guardian
 				# playtest 2026-12-01: two foes is the usual fight in the first half; one foe now and then, three
 				# rarely and never on the first two layers
 				var roll := rnd()
@@ -815,6 +897,9 @@ static func lineup(n: Dictionary, idx: int) -> Array:
 				var k := 1 if roll < (0.3 if early else 0.15) else (2 if (early or roll < 0.9) else 3)
 				out = all.slice(0, min(k, all.size()))
 		"elite":
+			if n.get("final", false) and String(shape().final) == "full":
+				n.lineup = all   # the Purge's gauntlet: the elite and its whole retinue
+				return all
 			var lead := ""
 			var rest := []
 			for k in all:
@@ -826,7 +911,7 @@ static func lineup(n: Dictionary, idx: int) -> Array:
 				lead = all[0]
 				rest.erase(lead)
 			out = [lead]
-			if not rest.is_empty() and (String(n.get("tier", "")) == "guardian" or rnd() < 0.5):
+			if not rest.is_empty() and (String(n.get("tier", "")) == "guardian" or n.get("final", false) or rnd() < 0.5):
 				out.append(pick(rest))   # the midpoint guardian never stands alone (playtest 2026-12-01)
 	n.lineup = out
 	return out
@@ -1101,8 +1186,13 @@ static func hidden_cache() -> String:
 	r.gold += g
 	var rn: String = pick(C.runes.keys())
 	r.runes.append(rn)
+	var extra := ""
+	if bool(shape().get("cache_gear", false)):
+		var it := gear_drop()   # the Delve's caches hold kit as well
+		r.stash.append(it)
+		extra = " and %s" % C.gear[it.id].name
 	save()
-	return "You pry the cache open: %d gold and a %s." % [g, C.runes[rn].name]
+	return "You pry the cache open: %d gold, a %s%s." % [g, C.runes[rn].name, extra]
 
 # ------------------------------------------------------------------ end of run, save and load
 static func end_run() -> int:
@@ -1119,17 +1209,22 @@ static func end_run() -> int:
 			Unlocks.feat("no_camp")
 		if r.heroes.all(func(h): return not h.get("dead", false)):
 			Unlocks.feat("full_company")
-		o += int(C.objectives[r.objective].reward)
+		var sh := shape()
+		o += int(sh.get("ostia", 50)) + int(sh.get("ostia_per_layer", 0)) * depth
 		meta.wins = int(meta.get("wins", 0)) + 1
+		Unlocks.feat("shape_" + shape_id())   # shape cards in the Ledger (Cole, 2026-12-02)
+		_shape_victory_extras()
+		o = int(round(o * _board_payout()))
 		var w: String = r.get("world", "drowned")
-		if not meta.cleared.has(w):
+		var hunt := shape_id() == "hunt"   # only a ruler slain clears a world and opens the next door
+		if hunt and not meta.cleared.has(w):
 			meta.cleared.append(w)
 			o += 40
-		r["opened"] = open_doors_from(w)
-		r["road_done"] = all_cleared() and meta.cleared.size() == Data.STORY.order.size() and not meta.get("road_announced", false)
+		r["opened"] = open_doors_from(w) if hunt else []
+		r["road_done"] = hunt and all_cleared() and meta.cleared.size() == Data.STORY.order.size() and not meta.get("road_announced", false)
 		# the Prismatic's secret ending (Gate 2 decision 11): the Torn Sky cleared with a living Prismatic Elementalist
 		# unlocks the Vessel, a seventh calling
-		if w == "sky" and not meta.unlocked.has("vessel") and Data.HEROES.has("vessel"):
+		if hunt and w == "sky" and not meta.unlocked.has("vessel") and Data.HEROES.has("vessel"):
 			for h in r.heroes:
 				if h.key == "elementalist" and h.get("subclass", "") == "prismatic" and not h.get("dead", false):
 					meta.unlocked.append("vessel")
@@ -1143,6 +1238,7 @@ static func end_run() -> int:
 		meta.stats = st
 	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
 	o = int(round(o * vow_mult("ostia")))
+	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn
 	if not r.heroes.is_empty() and r.heroes[0].has("id"):
 		var home := Abbey.return_home()
 		o += int(home.ostia)
@@ -1153,6 +1249,55 @@ static func end_run() -> int:
 	meta_save()
 	SaveIO.remove(run_path())
 	return o
+
+## What a won shape brings home beyond Ostia: the Escort's pilgrim takes the vows as a veteran recruit.
+static func _shape_victory_extras() -> void:
+	var lvl := int(shape().get("recruit", 0))
+	if lvl > 0:
+		var h := Abbey.recruit_gift(lvl, "The pilgrim you brought through")
+		if not h.is_empty():
+			r["gift_lines"] = r.get("gift_lines", []) + ["%s, the pilgrim, takes the order's vows: a level %d %s waits at the Guesthouse gate, no fee." % [h.name, lvl, Data.HEROES[h.key].name]]
+
+## The commission board's bonus for this shape, if it was posted: paid once, then the posting is struck. Returns the
+## Ostia multiplier (1.0 when the bonus is something else or there is none).
+static func _board_payout() -> float:
+	var board: Array = meta.get("board", [])
+	for i in board.size():
+		var b: Dictionary = board[i]
+		if String(b.shape) != shape_id():
+			continue
+		board.remove_at(i)
+		var lines: Array = r.get("gift_lines", [])
+		var mult := 1.0
+		match String(b.bonus):
+			"ostia":
+				mult = float(Data.SHAPES.board.bonuses.ostia.mult)
+				lines.append("The Prior's posting pays: +50% Ostia.")
+			"relic":
+				var cand := []
+				for id in C.relics:
+					if not meta.relics.has(id):
+						cand.append(id)
+				if not cand.is_empty():
+					var id: String = pick(cand)
+					meta.relics[id] = "veiled"
+					lines.append("The Prior's posting pays: a veiled relic for Sister Ide.")
+			"recruit":
+				var h := Abbey.recruit_gift(2, "A veteran sent by the Prior")
+				if not h.is_empty():
+					lines.append("The Prior's posting pays: %s, a level 2 %s, waits at the gate." % [h.name, Data.HEROES[h.key].name])
+			"card":
+				var locked := []
+				for id in Unlocks.tasks():
+					if Unlocks.is_locked(id) and r.heroes.any(func(hh): return hh.key == String(Unlocks.tasks()[id].cls)):
+						locked.append(id)
+				if not locked.is_empty():
+					var cid: String = pick(locked)
+					Unlocks._meta().cards_unlocked.append(cid)
+					lines.append("The Prior's posting pays: %s is unsealed in the Ledger." % Data.CARDS[cid].name)
+		r["gift_lines"] = lines
+		return mult
+	return 1.0
 
 static func save() -> void:
 	if r.is_empty():

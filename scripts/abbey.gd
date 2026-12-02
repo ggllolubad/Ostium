@@ -37,6 +37,8 @@ static func ensure() -> void:
 			m.party.append(h.id)
 	if m.recruits.is_empty() or m.stock.is_empty():
 		refresh_stocks()
+	if not m.has("board"):
+		refresh_board()
 	var seen := {}
 	for c in m.recruits.duplicate():
 		if seen.has(c.hero.key):
@@ -530,6 +532,18 @@ static func buy_unlock(id: String) -> String:
 	save()
 	return line
 
+## A recruit who costs nothing (the Escort's pilgrim, a board posting): a sanctioned calling, at `lvl`, first at the
+## gate. Returns the hero, or {} when no calling is open.
+static func recruit_gift(lvl: int, reason_note := "") -> Dictionary:
+	var m: Dictionary = Run.meta
+	var classes: Array = Data.CLASS_ORDER.filter(func(k): return Run.class_unlocked(k))
+	if classes.is_empty():
+		return {}
+	var h := make_hero(pick(classes), pick(A.reasons.keys()), lvl)
+	h.gift = reason_note
+	m.recruits.push_front({"hero": h, "price": 0})
+	return h
+
 ## A newly sanctioned calling sends someone to the gate at once (playtest 2026-12-01): one recruit of it joins the
 ## waiting list, taking the place of the last one if the list is full, so the calling can be hired straight away.
 static func _recruit_now(cls: String) -> String:
@@ -563,12 +577,42 @@ static func toggle_vow(id: String) -> String:
 
 # ================================================================== stocks
 ## Fresh faces, goods, runes and relics. Called once after every descent.
+## The Prior's commission board (Cole, 2026-12-02): three shapes posted after every descent, each with a bonus paid
+## when that shape is won. Shapes walked lately are less likely to be posted, so the board pulls toward variety.
+static func refresh_board() -> void:
+	var m: Dictionary = Run.meta
+	var recent: Array = m.get("shape_history", [])
+	var pool: Array = Data.SHAPES.order.duplicate()
+	var weights := {}
+	for k in pool:
+		weights[k] = max(1, 6 - 2 * recent.slice(-3).count(k))
+	var bonuses: Array = Data.SHAPES.board.bonuses.keys()
+	var board := []
+	while board.size() < 3 and not pool.is_empty():
+		var total := 0
+		for k in pool:
+			total += int(weights[k])
+		var x := randf() * total
+		var pickk: String = pool[0]
+		for k in pool:
+			x -= int(weights[k])
+			if x <= 0:
+				pickk = k
+				break
+		pool.erase(pickk)
+		board.append({"shape": pickk, "bonus": pick(bonuses)})
+	m.board = board
+
 static func refresh_stocks() -> void:
 	var m: Dictionary = Run.meta
+	refresh_board()
 	var classes: Array = Data.CLASS_ORDER.filter(func(k): return Run.class_unlocked(k))
-	m.recruits = []
+	var gifts: Array = m.get("recruits", []).filter(func(c): return int(c.price) == 0)   # earned recruits stay at the gate
+	m.recruits = gifts
 	var open_cls: Array = classes.duplicate()   # never two of one calling waiting at once (playtest 2026-11-30)
-	for i in int(A.recruits.count):
+	for c in gifts:
+		open_cls.erase(c.hero.key)
+	for i in max(0, int(A.recruits.count) - gifts.size()):
 		if open_cls.is_empty():
 			break
 		var vet: bool = rnd() < float(A.recruits.veteran_chance)

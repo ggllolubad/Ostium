@@ -27,6 +27,10 @@ func _initialize() -> void:
 	var ui = m.run_ui
 	ui.show_prepare()
 	await _check(ui, "prepare")
+	ui.hub_obj = "road"
+	ui.show_prepare()
+	await _check(ui, "prepare_road")
+	ui.hub_obj = "hunt"
 	ui.hub_commission = Data.COMMISSIONS.get("drowned", [{"ruler": ""}])[0].ruler
 	ui._begin_run()
 	await _frames(4)

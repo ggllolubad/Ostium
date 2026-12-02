@@ -1,0 +1,51 @@
+{
+ "_doc": "Descent shapes (Cole, 2026-12-02): a commission changes how the descent plays, not a side task on the same run. Only the Hunt reaches a ruler (Teeth, story, doors). Each other shape is the best source of one thing the Hunt needs (focus). layers: map length. weights: room odds by type (combat, event, elite, merchant, shrine, camp, hidden); elite_from: first layer elites may appear. quiet_run: most rooms without a fight in a row. camp_row: a row of camps before the end. foe_hp: foe HP multiplier, so shorter shapes carry the same risk; full_packs: fights keep their whole encounter (no early-world trimming). final: what waits at the end (ruler, or an elite fight: 'full' keeps the whole encounter, 'pair' the elite and one more). supplies: added to the order's issue. doom_every: steps per point of doom. light_every: steps per light burnt. dark_hp: HP each hero loses per step with no light (else the usual stress). reveal: layers seen ahead; scout_cost and scout_reveal for spending light. Rewards: ostia (on success, plus ostia_per_layer), card_choices, card_rarity (added to the rare roll), xp_mult, elite_upgrade (each hero upgrades a card after an elite), relic_every_elite, final_relics, relic_cap_bonus, gear_chance, rune_chance, cache_gear, recruit (a veteran recruit at that level on success). pilgrim: heart for the Escort.",
+ "order": ["hunt", "road", "purge", "delve", "escort"],
+ "shapes": {
+  "hunt": {
+   "name": "The Hunt", "short": "Slay a ruler", "focus": "Teeth, the story, the next door",
+   "text": "Thirteen layers to the ruler's seat. Slay it and its Tooth comes home: the only way to open the next door.",
+   "layers": 13, "weights": {"combat": 46, "event": 22, "elite": 10, "merchant": 7, "shrine": 6, "camp": 9, "hidden": 4}, "elite_from": 3, "quiet_run": 1, "camp_row": true,
+   "final": "ruler", "supplies": {}, "doom_every": 1, "light_every": 2, "dark_hp": 0, "reveal": 1, "scout_cost": 1, "scout_reveal": 3,
+   "ostia": 50, "ostia_per_layer": 0, "card_choices": 3, "card_rarity": 0.0, "xp_mult": 1.0, "elite_upgrade": false, "relic_every_elite": true, "final_relics": 1, "relic_cap_bonus": 0, "gear_chance": 0.25, "rune_chance": 0.2, "cache_gear": false, "recruit": 0
+  },
+  "road": {
+   "name": "The Long Road", "short": "Twenty layers, no ruler", "focus": "Relics",
+   "text": "A pilgrim road twenty layers long to a sealed reliquary. Few camps, many strangers, and the bread and candles run short long before the end. No ruler waits; the reliquary's guardian does.",
+   "layers": 20, "weights": {"combat": 34, "event": 30, "elite": 7, "merchant": 11, "shrine": 11, "camp": 3, "hidden": 6}, "elite_from": 4, "quiet_run": 2, "camp_row": true,
+   "final": "pair", "final_name": "The Sealed Reliquary", "supplies": {"food": 6, "light": 3}, "doom_every": 2, "light_every": 2, "dark_hp": 0, "reveal": 1, "scout_cost": 1, "scout_reveal": 3,
+   "ostia": 40, "ostia_per_layer": 3, "card_choices": 3, "card_rarity": 0.0, "xp_mult": 1.0, "elite_upgrade": false, "relic_every_elite": true, "final_relics": 2, "relic_cap_bonus": 2, "gear_chance": 0.2, "rune_chance": 0.15, "cache_gear": false, "recruit": 0
+  },
+  "purge": {
+   "name": "The Purge", "short": "Ten layers of fighting", "focus": "Cards, upgrades, experience",
+   "text": "Ten layers, nearly every room a fight at full strength, elites from the second. One camp at the midpoint and no shops. It ends in a gauntlet: an elite and its whole retinue.",
+   "layers": 10, "full_packs": true, "weights": {"combat": 70, "event": 0, "elite": 30, "merchant": 0, "shrine": 0, "camp": 0, "hidden": 0}, "elite_from": 2, "quiet_run": 0, "camp_row": false,
+   "final": "full", "final_name": "The Gauntlet", "supplies": {}, "doom_every": 1, "light_every": 2, "dark_hp": 0, "reveal": 1, "scout_cost": 1, "scout_reveal": 3,
+   "ostia": 40, "ostia_per_layer": 0, "card_choices": 4, "card_rarity": 0.12, "xp_mult": 1.5, "elite_upgrade": true, "relic_every_elite": false, "final_relics": 1, "relic_cap_bonus": 0, "gear_chance": 0.15, "rune_chance": 0.1, "cache_gear": false, "recruit": 0
+  },
+  "delve": {
+   "name": "The Delve", "short": "Down into the dark", "focus": "Gear and runes",
+   "text": "Ten layers of the world's underside, and no light but what you carry. Only the next room shows; scouting costs twice the light. Every step burns a candle, and walking in the dark wounds. Caches everywhere, and the deepest one at the bottom.",
+   "layers": 10, "weights": {"combat": 42, "event": 12, "elite": 10, "merchant": 0, "shrine": 5, "camp": 6, "hidden": 25}, "elite_from": 3, "quiet_run": 1, "camp_row": true,
+   "final": "full", "final_name": "The Deepest Cache", "foe_hp": 1.25, "supplies": {"light": 4, "tools": 3}, "doom_every": 1, "light_every": 1, "dark_hp": 5, "reveal": 1, "scout_cost": 2, "scout_reveal": 2,
+   "ostia": 40, "ostia_per_layer": 0, "card_choices": 3, "card_rarity": 0.0, "xp_mult": 1.0, "elite_upgrade": false, "relic_every_elite": false, "final_relics": 0, "relic_cap_bonus": 0, "gear_chance": 0.6, "rune_chance": 0.45, "cache_gear": true, "recruit": 0
+  },
+  "escort": {
+   "name": "The Escort", "short": "Bring a pilgrim through", "focus": "A veteran recruit",
+   "text": "Ten layers with a pilgrim sheltering behind your rearmost hero. Every wound that hero takes costs the pilgrim heart, and a Death's Door costs more. Bring them through with heart left and they take the order's vows.",
+   "layers": 10, "weights": {"combat": 48, "event": 20, "elite": 9, "merchant": 8, "shrine": 6, "camp": 9, "hidden": 0}, "elite_from": 3, "quiet_run": 1, "camp_row": true,
+   "final": "full", "final_name": "The Gate", "foe_hp": 1.2, "supplies": {}, "doom_every": 1, "light_every": 2, "dark_hp": 0, "reveal": 1, "scout_cost": 1, "scout_reveal": 3,
+   "ostia": 60, "ostia_per_layer": 0, "card_choices": 3, "card_rarity": 0.0, "xp_mult": 1.0, "elite_upgrade": false, "relic_every_elite": true, "final_relics": 0, "relic_cap_bonus": 0, "gear_chance": 0.25, "rune_chance": 0.2, "cache_gear": false, "recruit": 3,
+   "pilgrim": 30
+  }
+ },
+ "board": {
+  "_doc": "The Prior's commission board (Cole, 2026-12-02): after every descent three shapes are posted with a bonus each, favouring shapes not walked lately. A bonus is paid when that shape is won, in any world, and the board is redrawn after the next descent.",
+  "bonuses": {
+   "ostia": {"text": "+50% Ostia", "long": "Win it for half again the Ostia.", "mult": 1.5},
+   "relic": {"text": "a relic", "long": "Win it and a veiled relic goes to Sister Ide."},
+   "recruit": {"text": "a veteran", "long": "Win it and a level 2 recruit waits at the gate, no fee."},
+   "card": {"text": "a locked card", "long": "Win it and one locked card of your company's callings is unsealed in the Ledger."}
+  }
+ }
+}

@@ -130,13 +130,13 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 	var world: String = Data.STORY.order[door - 1]
 	if random_world:
 		world = Data.STORY.order[(seed / 7) % 15]
-	var err = Abbey.start_descent("boss", world, seed)
+	var err = Abbey.start_descent(arg("shape", "hunt"), world, seed)
 	stats = {"door": door, "world": world, "party": party, "seed": seed, "fights": [], "camps": [], "upgrades": 0, "picked": [],
 		"conj": {}, "virtues": [], "afflictions": 0, "err": err}
 	if err != "":
 		return stats
 	var steps = 0
-	while Run.r.outcome == "" and steps < 40:
+	while Run.r.outcome == "" and steps < 60:
 		steps += 1
 		take_rewards()
 		var nx = Run.next_nodes()
@@ -211,7 +211,9 @@ func fight(n: Dictionary, idx: int, kind: String, hp_mult = 1.0) -> void:
 	setup.foe_dmg = (1.0 if threat_off else float(setup.get("foe_dmg", 1.0))) * foe_dmg
 	if threat_off:
 		setup.foe_hp = float(setup.foe_hp) / Run.THREAT_HP[clamp(int(Run.r.get("threat", 0)), 0, 14)]
-	var s = Combat.new_state_run(setup, enc.enemies, int(Run.r.seed) + int(Run.r.step) * 31)
+	if n.get("final", false):
+		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room, as in the game
+	var s = Combat.new_state_run(setup, Run.lineup(n, idx), int(Run.r.seed) + int(Run.r.step) * 31)   # the game's own line-up
 	s.sim = false
 	var rounds = 0
 	var actions = 0
@@ -303,8 +305,13 @@ func take_rewards() -> void:
 				var rl = Run.relic_drop()
 				if rl != "":
 					Run.r.relics.append(rl)
+			"upgrade":
+				for i in h.deck.size():   # the Purge's hone: the first card that has an upgrade
+					if Data.CARDS.has(String(h.deck[i]) + "+") and not String(h.deck[i]).ends_with("+"):
+						h.deck[i] = String(h.deck[i]) + "+"
+						break
 			"gear":
-				var it = Run.gear_drop()
+				var it = Run.gear_drop(String(p.get("tier", "foe")))
 				Run.r.stash.append(it)
 				var g: Dictionary = Run.C.gear[it.id]
 				for x in Run.living():

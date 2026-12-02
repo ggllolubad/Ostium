@@ -1,17 +1,17 @@
 {
  "al_aqua_fortis": {
   "cls": "alchemist",
-  "key": "apply_water",
-  "kind": "tally",
-  "need": 80,
-  "text": "Apply 80 Water (Soak) to foes"
+  "key": "shape_escort",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an Escort"
  },
  "al_athanor": {
   "cls": "alchemist",
   "key": "vows:3",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 3 or more vows sworn"
+  "text": "Win a descent with 3 or more vows sworn"
  },
  "al_black_death": {
   "cls": "alchemist",
@@ -22,10 +22,10 @@
  },
  "al_boiling_flood": {
   "cls": "alchemist",
-  "key": "apply_fire",
-  "kind": "tally",
-  "need": 80,
-  "text": "Apply 80 Fire (Burn) to foes"
+  "key": "shape_road",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Long Road"
  },
  "al_draw_the_venom": {
   "cls": "alchemist",
@@ -144,10 +144,10 @@
  },
  "backed_with_silver": {
   "cls": "hexweaver",
-  "key": "buff_thorns",
-  "kind": "tally",
-  "need": 40,
-  "text": "Gain 40 Thorns across the company"
+  "key": "shape_purge",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Purge"
  },
  "bell_book_candle": {
   "cls": "hexweaver",
@@ -167,10 +167,10 @@
  },
  "blood_on_the_poppets": {
   "cls": "hexweaver",
-  "key": "status_hex",
-  "kind": "tally",
-  "need": 60,
-  "text": "Apply 60 Hex to foes"
+  "key": "shape_delve",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Delve"
  },
  "borrowed_strength": {
   "cls": "hexweaver",
@@ -188,10 +188,10 @@
  },
  "bw_aegis_of_the_door": {
   "cls": "bulwark",
-  "key": "ward",
-  "kind": "tally",
-  "need": 100,
-  "text": "Give heroes 100 Ward"
+  "key": "shape_road",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Long Road"
  },
  "bw_answer_the_blow": {
   "cls": "bulwark",
@@ -211,10 +211,10 @@
  },
  "bw_barbs_left_in": {
   "cls": "bulwark",
-  "key": "status_vulnerable",
-  "kind": "tally",
-  "need": 25,
-  "text": "Apply 25 Vulnerable to foes"
+  "key": "shape_purge",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Purge"
  },
  "bw_bleed_for_them": {
   "cls": "bulwark",
@@ -271,7 +271,7 @@
   "key": "vows:2",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 2 or more vows sworn"
+  "text": "Win a descent with 2 or more vows sworn"
  },
  "bw_still_here": {
   "cls": "bulwark",
@@ -343,7 +343,7 @@
   "key": "vows:4",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 4 or more vows sworn"
+  "text": "Win a descent with 4 or more vows sworn"
  },
  "du_barbers_trade": {
   "cls": "duelist",
@@ -370,17 +370,17 @@
  },
  "du_carry_out_the_sentence": {
   "cls": "duelist",
-  "key": "dmg_duelist",
-  "kind": "tally",
-  "need": 1500,
-  "text": "Deal 1500 damage with the Duelist"
+  "key": "shape_purge",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Purge"
  },
  "du_catch_the_rhythm": {
   "cls": "duelist",
-  "key": "buff_momentum",
-  "kind": "tally",
-  "need": 40,
-  "text": "Gain 40 Momentum across the company"
+  "key": "shape_delve",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Delve"
  },
  "du_closing_whirl": {
   "cls": "duelist",
@@ -423,7 +423,7 @@
   "key": "vows:2",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 2 or more vows sworn"
+  "text": "Win a descent with 2 or more vows sworn"
  },
  "du_in_the_wake": {
   "cls": "duelist",
@@ -504,10 +504,10 @@
  },
  "el_cascade": {
   "cls": "elementalist",
-  "key": "conj",
-  "kind": "tally",
-  "need": 30,
-  "text": "Form 30 Conjunctions"
+  "key": "shape_delve",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Delve"
  },
  "el_chain_of_sigils": {
   "cls": "elementalist",
@@ -521,7 +521,7 @@
   "key": "vows:3",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 3 or more vows sworn"
+  "text": "Win a descent with 3 or more vows sworn"
  },
  "el_cross_stroke": {
   "cls": "elementalist",
@@ -553,10 +553,10 @@
  },
  "el_feedback": {
   "cls": "elementalist",
-  "key": "dmg_elementalist",
-  "kind": "tally",
-  "need": 1500,
-  "text": "Deal 1500 damage with the Elementalist"
+  "key": "shape_escort",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an Escort"
  },
  "el_fill_the_gaps": {
   "cls": "elementalist",
@@ -652,17 +652,17 @@
  },
  "or_collapse": {
   "cls": "oracle",
-  "key": "dmg_oracle",
-  "kind": "tally",
-  "need": 1500,
-  "text": "Deal 1500 damage with the Oracle"
+  "key": "shape_road",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Long Road"
  },
  "or_dread_vision": {
   "cls": "oracle",
-  "key": "apply_void",
-  "kind": "tally",
-  "need": 80,
-  "text": "Apply 80 Void (Erode) to foes"
+  "key": "shape_purge",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Purge"
  },
  "or_forestalled": {
   "cls": "oracle",
@@ -705,7 +705,7 @@
   "key": "vows:4",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 4 or more vows sworn"
+  "text": "Win a descent with 4 or more vows sworn"
  },
  "or_repetition": {
   "cls": "oracle",
@@ -849,17 +849,17 @@
  },
  "ve_balanced_hands": {
   "cls": "vessel",
-  "key": "dmg_vessel",
-  "kind": "tally",
-  "need": 1500,
-  "text": "Deal 1500 damage with the Vessel"
+  "key": "shape_delve",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Delve"
  },
  "ve_conduit": {
   "cls": "vessel",
-  "key": "dmg_vessel",
-  "kind": "tally",
-  "need": 1500,
-  "text": "Deal 1500 damage with the Vessel"
+  "key": "shape_escort",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an Escort"
  },
  "ve_even_breath": {
   "cls": "vessel",
@@ -901,7 +901,7 @@
   "key": "vows:5",
   "kind": "progress",
   "need": 1,
-  "text": "Clear a world with 5 or more vows sworn"
+  "text": "Win a descent with 5 or more vows sworn"
  },
  "ve_keep_the_hours": {
   "cls": "vessel",

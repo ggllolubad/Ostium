@@ -178,6 +178,8 @@ static var GAUNTLET: Array = _ROOMS.gauntlet
 static var WORLDS: Dictionary = _load_json("res://data/worlds.json")
 ## Commissions: per world, the rulers a company can be sent after, with the Prior's charge (Gate 2 role maps).
 static var COMMISSIONS: Dictionary = _load_json("res://data/commissions.json") if FileAccess.file_exists("res://data/commissions.json") else {}
+## Descent shapes (Cole, 2026-12-02): the Hunt and the four other kinds of descent, plus the commission board.
+static var SHAPES: Dictionary = _load_json("res://data/shapes.json")
 ## The road through the doors: fixed story order, five acts of three, and the finale line.
 static var STORY: Dictionary = _load_json("res://data/story.json")
 const WORLD_ORDER := ["drowned", "rime", "foundry", "baths", "pits", "pyre", "spire", "fleet", "barrow", "silence", "coast", "hive", "sky", "mire", "garden"]

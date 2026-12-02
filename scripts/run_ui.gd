@@ -158,7 +158,7 @@ func _toast(t: String) -> void:
 
 # ================================================================== hub
 var hub_party: Array = ["bulwark", "duelist", "elementalist"]
-var hub_obj := "boss"
+var hub_obj := "hunt"
 var hub_commission := ""
 var hub_asc: Array = []
 var hub_world := "drowned"
@@ -285,14 +285,43 @@ func show_prepare() -> void:
 		Vector2(300, 136), Vector2(1000, 26), 17, UiStyle.font_it, UiStyle.BROWN)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var cols := [[110, 440, "The Prior's Commission"], [596, 452, "The Company"], [1094, 400, "Vows and Provisions"]]
+	if not Data.SHAPES.shapes.has(hub_obj):
+		hub_obj = "hunt"
 	for c in cols:
 		_lbl(c[2], Vector2(c[0], 178), Vector2(c[1], 30), 22, UiStyle.font_sc, UiStyle.INK)
 		_rule(Vector2(c[0], 210), c[1], 1)
 	_rule(Vector2(573, 186), 690, 1, true)
 	_rule(Vector2(1071, 186), 690, 1, true)
-	# --- the commission: which ruler the Prior sends the company after
+	# --- the commission (Cole, 2026-12-02): the shape of the descent, then, for a Hunt, which ruler. The Prior's board
+	# posts three shapes with a bonus each; the bonus shows on the shape it is posted for.
+	if not Data.SHAPES.shapes.has(hub_obj):
+		hub_obj = "hunt"
+	var board := {}
+	for b in Run.meta.get("board", []):
+		board[String(b.shape)] = String(b.bonus)
+	var sy := 222.0
+	for k in Data.SHAPES.order:
+		var sh: Dictionary = Data.SHAPES.shapes[k]
+		var on: bool = k == hub_obj
+		var kk: String = k
+		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus]
+		if board.has(k):
+			tip += "\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
+		var sb := _btn("", Vector2(110, sy), Vector2(440, 56), func(): hub_obj = kk; show_prepare(), null, tip)
+		if on:
+			sb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl("%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus], Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if board.has(k):
+			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 14, UiStyle.font_sc, UiStyle.RED_D)
+			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sy += 62
+	var shp: Dictionary = Data.SHAPES.shapes[hub_obj]
 	var coms: Array = Data.COMMISSIONS.get(hub_world, [])
-	if not coms.is_empty():
+	var qy := sy + 10
+	if hub_obj == "hunt" and not coms.is_empty():
 		var known := false
 		for c in coms:
 			if c.ruler == hub_commission:
@@ -305,37 +334,29 @@ func show_prepare() -> void:
 			var on: bool = c.ruler == hub_commission
 			if on:
 				chosen = c
-			var y := 226 + ci * 98
-			var b := _btn("", Vector2(110, y), Vector2(440, 88), func(): hub_commission = c.ruler; show_prepare(), null, c.text)
+			var y := qy + ci * 58
+			var b := _btn("", Vector2(110, y), Vector2(440, 52), func(): hub_commission = c.ruler; show_prepare(), null, c.text)
 			if on:
 				b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
 				b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
-			_ruler_thumb(c.ruler, Vector2(118, y + 6), Vector2(84, 76))
-			_lbl(c.name, Vector2(212, y + 14), Vector2(260, 30), 21, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK)
-			_lbl("Rank %s of the world's rulers" % ROMAN[ci], Vector2(212, y + 46), Vector2(260, 24), 15, UiStyle.font_it, UiStyle.BROWN)
+			_ruler_thumb(c.ruler, Vector2(116, y + 4), Vector2(50, 44))
+			_lbl(c.name, Vector2(176, y + 4), Vector2(300, 26), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_lbl("Rank %s of the world's rulers" % ROMAN[ci], Vector2(176, y + 27), Vector2(300, 22), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			if on:
-				_tex("res://assets/art/ui/seal.png", Vector2(480, y + 12), Vector2(62, 62))
-		# the writ itself, quoted under the choices
-		var qy := 226 + coms.size() * 98 + 14
-		var q := _panel(Vector2(110, qy), Vector2(440, 860 - qy))
+				_tex("res://assets/art/ui/seal.png", Vector2(500, y + 8), Vector2(38, 38))
+		var wy := qy + coms.size() * 58 + 6
+		var q := _panel(Vector2(110, wy), Vector2(440, 836 - wy))
 		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
-		var fig := "res://assets/art/rigs_li/%s/full.webp" % chosen.ruler
-		if ResourceLoader.exists(fig) and 860 - qy > 220:
-			var ft := _tex(fig, Vector2(260, qy + 96), Vector2(286, 860 - qy - 100))
-			ft.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			ft.modulate = Color(1, 1, 1, 0.42)
-		_lbl("The writ", Vector2(128, qy + 12), Vector2(400, 24), 16, UiStyle.font_sc, UiStyle.BROWN)
-		_lbl("\u201c%s\u201d" % chosen.text, Vector2(128, qy + 42), Vector2(404, 860 - qy - 54), 18, UiStyle.font_it, UiStyle.INK)
-		hub_obj = "boss"
+		_lbl("The writ", Vector2(126, wy + 8), Vector2(400, 22), 15, UiStyle.font_sc, UiStyle.BROWN)
+		_lbl("\u201c%s\u201d" % chosen.text, Vector2(126, wy + 32), Vector2(408, 836 - wy - 40), 16, UiStyle.font_it, UiStyle.INK)
 	else:
-		var i := 0
-		for k in Run.C.objectives:
-			var o: Dictionary = Run.C.objectives[k]
-			var b := _btn(o.name, Vector2(110, 226 + i * 62), Vector2(440, 52), func(): hub_obj = k; show_prepare(), null, o.text)
-			if k == hub_obj:
-				b.add_theme_stylebox_override("normal", UiStyle.box(UiStyle.HI, UiStyle.RED, 3))
-			i += 1
-		_lbl(Run.C.objectives[hub_obj].text, Vector2(110, 240 + i * 62), Vector2(440, 120), 17, UiStyle.font_it)
+		# a shape with no ruler: what it is, how it ends, what it pays; it clears no world and opens no door
+		var q := _panel(Vector2(110, qy), Vector2(440, 836 - qy))
+		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
+		_lbl(String(shp.name), Vector2(126, qy + 10), Vector2(408, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
+		_lbl(String(shp.text), Vector2(126, qy + 42), Vector2(408, 150), 16, UiStyle.font_it, UiStyle.INK)
+		var facts := "Ends at: %s\nBest for: %s\nNo ruler waits: the world is not cleared and no door opens." % [shp.get("final_name", "the end of the road"), shp.focus]
+		_lbl(facts, Vector2(126, 836 - 96), Vector2(408, 86), 15, UiStyle.font_sc, UiStyle.BROWN)
 	# --- the company: oval portraits, name, calling, the reason they walk, stress and wounds
 	var party := Abbey.party_heroes()
 	_lbl("%d of %d" % [party.size(), int(Abbey.A.party_max)], Vector2(900, 182), Vector2(148, 26), 17, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -383,7 +404,7 @@ func show_prepare() -> void:
 	var py: int = max(vy + 14, 400)
 	_lbl("Carried down", Vector2(1094, py), Vector2(400, 26), 17, UiStyle.font_sc, UiStyle.BROWN)
 	# what the company actually goes down with: the order's issue plus anything bought, less what vows take
-	var sd: Dictionary = Run.start_supplies_detail(vows)
+	var sd: Dictionary = Run.start_supplies_detail(vows, hub_obj)
 	var tot: Dictionary = sd.total
 	var items := [["fl_heal", max(1, p.belt.size()), "flask", ""], ["rl_reliquary", Run.meta.carried.size(), "relic", ""],
 		["food", tot.food, "bread", "food"], ["light", tot.light, "candles", "light"], ["medicine", tot.medicine, "tinctures", "medicine"], ["tools", tot.tools, "tools", "tools"]]
@@ -565,8 +586,8 @@ func _begin_run() -> void:
 	if err != "":
 		_toast(err)
 		return
-	if not Data.COMMISSIONS.get(hub_world, []).is_empty():
-		Run.r.commission = hub_commission
+	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
+		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
 	show_map()
 
@@ -583,15 +604,13 @@ func _continue_run() -> void:
 func _header(parent: Control, at := Vector2(60, 20)) -> void:
 	var r := Run.r
 	var sup: Dictionary = r.supplies
-	var obj: Dictionary = Run.C.objectives[r.objective]
+	var obj: Dictionary = Run.shape()
 	var extra := ""
-	match r.objective:
-		"purge": extra = " · %d of 7 fights" % r.fights_won
-		"relic": extra = " · Pearl %s" % ("taken" if r.has_pearl else "not yet found")
-		"escort": extra = " · pilgrim heart %d" % r.pilgrim
+	if obj.has("pilgrim"):
+		extra = " · pilgrim heart %d of %d" % [int(r.pilgrim), int(obj.pilgrim)]
 	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 26)
 	_rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
-		[("Commission: " + Data.ENEMIES[r.commission].name) if String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
+		[(obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
 		at, Vector2(1100, 60), 17, parent)
 	var rl := []
 	for id in r.relics:
@@ -684,7 +703,7 @@ func show_map() -> void:
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_header(screen)
 	_btn("The company", Vector2(1180, 16), Vector2(170, 40), show_roster)
-	_btn("Scout (1 light)", Vector2(1360, 16), Vector2(200, 40), func(): _toast("" if Run.scout() else "No light left."); show_map())
+	_btn("Scout (%d light)" % Run.scout_cost(), Vector2(1360, 16), Vector2(200, 40), func(): _toast("" if Run.scout() else "Not enough light."); show_map())
 	_btn("Save and leave", Vector2(1360, 60), Vector2(200, 32), func(): Run.save(); main._show_menu())
 	# the chart: one sheet of the kingdom, inked as the company walks it
 	var chart := Control.new()
@@ -721,7 +740,7 @@ func show_map() -> void:
 	chart.add_child(rose)
 	var nodes: Dictionary = Run.r.map.nodes
 	# the chart's rooms keep clear of the sheet's rule (Cole, 2026-12-02): the first column sat against the left edge
-	var pos := func(n: Dictionary) -> Vector2: return Vector2(150 + n.layer * (1300.0 / (Run.LAYERS - 1)), 116 + n.x * 790)
+	var pos := func(n: Dictionary) -> Vector2: return Vector2(150 + n.layer * (1300.0 / (Run.layers() - 1)), 116 + n.x * 790)
 	var nexts := Run.next_nodes()
 	var roads := Control.new()
 	roads.size = size
@@ -788,7 +807,7 @@ func show_map() -> void:
 			b.modulate = Color(1, 1, 1, 0.42)
 		elif not shown:
 			b.modulate = Color(1, 1, 1, 0.7)
-		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", " (the Pearl's keeper)" if n.get("keeper", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) if shown else "Unscouted"
+		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) if shown else "Unscouted"
 		if not b.disabled:
 			b.mouse_entered.connect(func(): b.scale = Vector2(1.14, 1.14))
 			b.mouse_exited.connect(func(): b.scale = Vector2.ONE)
@@ -796,9 +815,10 @@ func show_map() -> void:
 		var nid: String = id
 		b.pressed.connect(func(): _enter(Run.move_to(nid)))
 		chart.add_child(b)
-		if shown and n.get("keeper", false):
-			var pearl := _lbl("the Pearl", c + Vector2(-50, 34), Vector2(100, 22), 15, UiStyle.font_it, MAP_RUB, chart)
-			pearl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if shown and n.get("final", false):
+			# the end of a shape without a ruler: the reliquary, the gauntlet, the deepest cache, the gate
+			var fin := _lbl(String(n.final_name), c + Vector2(-80, 40), Vector2(160, 44), 17, UiStyle.font_sc, MAP_RUB, chart)
+			fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if n.type == "boss" and shown:
 			# the commission's ruler waits at the end of the road, drawn standing beside the throne
 			if ruler != "" and ResourceLoader.exists("res://assets/art/rigs_li/%s/full.webp" % ruler):
@@ -834,7 +854,7 @@ func show_map() -> void:
 		var t := _lbl(it[1], Vector2(lx + 32, 856), Vector2(110, 24), 16, UiStyle.font_sc, MAP_INK, chart)
 		t.autowrap_mode = TextServer.AUTOWRAP_OFF
 		lx += 34 + t.get_minimum_size().x + 26
-	_lbl("Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every second step. Scouting reveals three more columns.", Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl("Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()], Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast(msg)
 	msg = ""
 
@@ -885,8 +905,8 @@ func _fight(n: Dictionary) -> void:
 		return
 	Run.save()
 	var setup := Run.combat_setup()
-	if n.get("tier", "") == "guardian":
-		pass   # the guardian brings an ally now (playtest 2026-12-01), so its extra 1.1x HP is gone
+	if n.get("final", false):
+		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
 	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))
 
 func after_fight(s: Dictionary) -> void:
@@ -1576,8 +1596,14 @@ func show_reward() -> void:
 			_reward_icon(rl, Run.C.relics[rl].name, Run.C.relics[rl].text)
 			_go("Take it", Vector2(560, 700), Vector2(230, 62), func(): Run.r.relics.append(rl); next.call())
 			_btn("Leave it", Vector2(810, 704), Vector2(230, 56), next)
+		"upgrade":
+			# the Purge's hone after an elite: each hero upgrades one copy, or passes
+			if Run.r.heroes[p.hero].dead:
+				next.call()
+			else:
+				_pick_upgrade(Run.r.heroes[p.hero], next)
 		"gear":
-			var it := Run.gear_drop()
+			var it := Run.gear_drop(String(p.get("tier", "foe")))
 			var gd: Dictionary = Run.C.gear[it.id]
 			_writ("Gear", "%s \u00b7 %s" % [gd.slot.capitalize(), {"C": "common", "U": "uncommon", "R": "rare"}[gd.rarity]])
 			_reward_icon(it.id, gd.name, gd.text + ("\nOnly the %s can use it." % Data.HEROES[gd.cls].name if gd.cls != null else "") + "\nSockets: %d" % gd.sockets)
@@ -1726,7 +1752,7 @@ func show_end() -> void:
 	var won: bool = Run.r.outcome == "victory"
 	var depth := Run.current_layer()
 	var o := Run.end_run()
-	_screen("The Door Closes Behind You" if won else "The Deep Keeps Them", "%s · depth %d of %d · %d fights won" % [("Commission: " + Data.ENEMIES[Run.r.commission].name) if String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.C.objectives[Run.r.objective].name, depth, Run.LAYERS - 1, Run.r.fights_won])
+	_screen("The Door Closes Behind You" if won else "The Deep Keeps Them", "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
 	for wk in Run.r.get("opened", []):
 		lines.append("[color=#a9822f]A door unseals: %s.[/color]" % Data.WORLDS[wk].name)
@@ -1740,6 +1766,7 @@ func show_end() -> void:
 		Tutor.offer.call_deferred("ledger")
 	for cid in Run.r.get("new_cards", []):
 		lines.append("[color=#a9822f]A new card can now be found: %s (%s). Lucan has entered it in the Ledger.[/color]" % [Data.CARDS[cid].name, Data.HEROES[Data.CARDS[cid].cls].name])
+	lines += Run.r.get("gift_lines", [])
 	lines += Run.r.get("home_lines", [])
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
 	var hs: Array = Run.r.heroes

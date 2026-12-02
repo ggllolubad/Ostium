@@ -159,7 +159,16 @@ def main():
         pick = (plain or rares)[0] if rares else None
         if pick:
             out[pick] = {"kind": "progress", "key": "vows:%d" % n, "need": 1,
-                         "text": "Clear a world with %d or more vows sworn" % n}
+                         "text": "Win a descent with %d or more vows sworn" % n}
+    # descent shapes (Cole, 2026-12-02): two cards per calling are earned by winning a descent of a shape other than
+    # the Hunt, taking the place of plain tallies, so every shape has cards only it can unseal
+    SHAPES = [("road", "Win a Long Road"), ("purge", "Win a Purge"), ("delve", "Win a Delve"), ("escort", "Win an Escort")]
+    for ci, cls in enumerate(CALLINGS):
+        plain = sorted(k for k, v in out.items() if C[k]["cls"] == cls and C[k]["rarity"] in ("U", "R")
+                       and v["kind"] == "tally" and not v["key"].startswith(("hit_", "wins_", "rulers_", "pathwins_")))
+        for j, k in enumerate(plain[:2]):
+            key, txt = SHAPES[(ci + j) % len(SHAPES)]
+            out[k] = {"kind": "feat", "key": "shape_" + key, "need": 1, "text": txt}
     # mysteries: the Ledger shows only a hint until the card is earned
     # just a handful: the first card for each of six feats
     mysteries = ["one_round", "flawless", "deaths_door", "last_stand", "no_camp", "full_company"]
