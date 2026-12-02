@@ -11,6 +11,11 @@ const SLOTS := ["weapon", "armor", "trinket1", "trinket2"]
 
 static var r: Dictionary = {}
 static var meta: Dictionary = {}
+## Co-op (2026-12-02): a guest plays in the host's abbey. Its meta and run live in memory only, so its own saves on
+## disk are never touched; the host's are the ones written. meta_hook (set by Coop) hears every meta save.
+static var guest := false
+static var meta_hook: Callable = Callable()
+static var playtest_override := -1   # a guest follows the host's Debug switch: -1 own setting, 0 off, 1 on
 static var C: Dictionary = Data._load_json("res://data/run.json")
 
 # ------------------------------------------------------------------ rng
@@ -69,6 +74,8 @@ static func run_path() -> String:
 	return SaveIO.path("run.json")
 
 static func meta_load() -> void:
+	if guest:
+		return   # a guest keeps the host's abbey it was sent
 	meta = {"ostia": 0, "unlocked": [], "wins": 0, "runs": 0, "best_depth": 0, "doors": ["drowned"], "cleared": []}
 	var v := SaveIO.read_json(meta_path())
 	if not v.is_empty():
@@ -78,7 +85,10 @@ static func meta_load() -> void:
 
 static func meta_save() -> void:
 	meta.version = SAVE_VERSION
-	SaveIO.write_json(meta_path(), meta)
+	if not guest:
+		SaveIO.write_json(meta_path(), meta)
+	if meta_hook.is_valid():
+		meta_hook.call()
 
 ## Brings an older meta save up to SAVE_VERSION. Version 0 is every save written before versioning existed.
 static func _migrate_meta(v: Dictionary) -> Dictionary:
@@ -121,6 +131,8 @@ static func class_unlocked(key: String) -> bool:
 
 ## Debug switch (doors screen): every calling unlocked and every door open. Stored in settings, not in the save.
 static func playtest_all() -> bool:
+	if playtest_override >= 0:
+		return playtest_override == 1
 	return bool(UiStyle.settings.get("playtest_all", false))
 
 ## Doors follow the road (data/story.json): the Drowned Kingdom is open from the start, and clearing a world
@@ -1247,7 +1259,8 @@ static func end_run() -> int:
 	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
 	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
 	meta_save()
-	SaveIO.remove(run_path())
+	if not guest:
+		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
 	return o
 
 ## What a won shape brings home beyond Ostia: the Escort's pilgrim takes the vows as a veteran recruit.
@@ -1300,7 +1313,7 @@ static func _board_payout() -> float:
 	return 1.0
 
 static func save() -> void:
-	if r.is_empty():
+	if r.is_empty() or guest:
 		return
 	r.version = SAVE_VERSION
 	SaveIO.write_json(run_path(), r)

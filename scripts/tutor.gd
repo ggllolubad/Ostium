@@ -67,7 +67,11 @@ static func done_list() -> Array:
 static func is_done(id: String) -> bool:
 	return done_list().has(id)
 
+static var quiet := false   # co-op: lessons are off for everyone in the company (Cole, 2026-12-02)
+
 static func enabled() -> bool:
+	if quiet:
+		return false
 	return not Run.meta.is_empty() and not bool(Run.meta.get("tutor_off", false))
 
 static func set_enabled(on: bool) -> void:

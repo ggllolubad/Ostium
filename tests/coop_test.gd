@@ -1,10 +1,12 @@
 extends SceneTree
-# Co-op over the network (prototype, 2026-12-02): run two copies on one machine, one as host, one as client.
+# Co-op over the network (2026-12-02): two copies on one machine, one hosting its abbey, one walking in as a guest.
 #   godot --headless --path . --script res://tests/coop_test.gd -- host
 #   godot --headless --path . --script res://tests/coop_test.gd -- client
-# They share a fight for ROUNDS rounds: each queues a card for its own hero, the client tries to take the host's card
-# out of the Ordo (refused), both press Ready, and after every round the host compares state checksums.
-const ROUNDS := 3
+# The abbey: the guest changes the company at the cross and the host sees it, and the other way round; the host gives
+# a hero to the guest. The descent: the host sets out, both machines draw the same map, the host walks into a fight,
+# both plan one Ordo and press Ready, both take the spoils (each for their own heroes, refused for the other's), the
+# guest drops out and is brought back in at the next crossroads, and the host saves and leaves. Every screen's run
+# checksum must agree, the guest's own saves must be untouched, and leaving gives the guest its own abbey back.
 var fails := 0
 var m
 var role := "host"
@@ -16,8 +18,11 @@ func ok(c: bool, what: String) -> void:
 		fails += 1
 
 func _initialize() -> void:
-	SaveIO.dir = "user://test_saves_" + (OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else "host")
 	role = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else "host"
+	SaveIO.dir = "user://test_saves_coop_" + role
+	for f in ["meta.json", "run.json", "meta.json.bak", "run.json.bak"]:
+		if SaveIO.exists(SaveIO.path(f)):
+			SaveIO.remove(SaveIO.path(f))
 	Engine.time_scale = 8.0
 	root.size = Vector2i(1600, 1000)
 	m = load("res://scenes/main.tscn").instantiate()
@@ -35,7 +40,7 @@ func _wait(cond: Callable, secs: float) -> bool:
 	var t := 0.0
 	while not cond.call() and t < secs:
 		await process_frame
-		t += get_root().get_process_delta_time() if false else 1.0 / 60.0
+		t += 1.0 / 60.0
 	return cond.call()
 
 func _frames(n: int) -> void:
@@ -45,7 +50,7 @@ func _frames(n: int) -> void:
 ## Queue the first playable card of the first hero this player owns.
 func _queue_one() -> bool:
 	for h in m.s.heroes:
-		if not m.owns_hero(h.id):
+		if h.dead or not m.owns_hero(h.id):
 			continue
 		for i in h.hand.size():
 			var c: Dictionary = Data.CARDS[h.hand[i]]
@@ -57,87 +62,188 @@ func _queue_one() -> bool:
 				return await _wait(func(): return m.plan.size() > n0, 10.0)
 	return false
 
-func _mine_in_plan() -> int:
-	return m.plan.filter(func(a): return m.owns_hero(a.hero)).size()
+## The fight, on both machines alike: every foe is brought to 1 HP (the same change on both, so the checksums still
+## agree), each player queues a card for their own hero, and both press Ready, until the fight is won.
+func _fight() -> void:
+	var rounds := 0
+	while m.s.outcome == "" and rounds < 8:
+		for e in m.s.enemies:
+			if not e.dead:
+				e.hp = 1
+		var rnd: int = m.s.round
+		var mine := await _queue_one()
+		if rounds == 0:
+			ok(mine, "queues a card for its own hero in the shared Ordo")
+		await _wait(func(): return m.plan.size() >= 2 or m.s.outcome != "", 15.0)
+		await _frames(5)
+		m._commit()   # Ready
+		await _wait(func(): return m.s.round > rnd or m.s.outcome != "", 60.0)
+		rounds += 1
+	ok(m.s.outcome == "victory", "the fight is won together")
+
+## The spoils after the fight: each machine presses only what is its own; the other waits.
+func _spoils() -> void:
+	var ui = m.run_ui
+	var refused := false
+	var picked := false
+	var t := 0.0
+	while not Run.r.pending.is_empty() and t < 60.0:
+		var sr: int = ui.serial
+		var pressed := false
+		for i in ui.tags.size():
+			var tg := String(ui.tags[i])
+			if not (tg.begins_with("card:") or tg.begins_with("btn:")):
+				continue
+			if ui.may_press(i):
+				if role == "client" and tg.begins_with("card:"):
+					await _frames(40)   # let the host try (and be refused) first
+				m.coop.run_click(sr, i, [])
+				pressed = true
+				if tg.begins_with("card:"):
+					picked = true
+				break
+			elif tg.begins_with("card:") and not refused:
+				var n0: int = m.coop.clicks_sent
+				m.coop.run_click(sr, i, [])
+				refused = m.coop.clicks_sent == n0
+		if pressed:
+			await _wait(func(): return ui.serial != sr, 10.0)
+		else:
+			await _frames(6)
+			t += 0.1
+	await _frames(20)
+	ok(Run.r.pending.is_empty(), "every spoil is taken or passed")
+	ok(picked, "picks a card for its own hero")
+	ok(refused, "cannot pick a card for the other player's hero")
+
+## Screenshots for review when SHOTS names a folder (run under xvfb with a real renderer).
+func _shot(name: String) -> void:
+	var d := OS.get_environment("SHOTS")
+	if d == "":
+		return
+	await _frames(40)
+	root.get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [d, role, name])
+
+func _checks_agree() -> bool:
+	var any := false
+	for sr in m.coop.run_checks:
+		var c: Dictionary = m.coop.run_checks[sr]
+		if c.size() >= 2:
+			any = true
+			var v: Array = c.values()
+			for x in v:
+				if x != v[0]:
+					print("  screen %d differs: %s" % [sr, str(c)])
+					return false
+	return any
 
 func _host() -> void:
-	ok(m.coop.host("Ann") == "", "hosts on port %d" % Coop.PORT)
-	ok(await _wait(func(): return m.coop.players.size() == 2, 30.0), "the client joins")
-	m.coop.assign("duelist", 2)
-	m.coop.start_fight(Data.GAUNTLET[0], ["bulwark", "duelist", "elementalist"], 777)
-	ok(await _wait(func(): return m.coop.in_fight, 5.0), "the fight starts")
-	for r in ROUNDS:
-		if m.s.outcome != "":
-			break
-		var rnd: int = m.s.round
-		for h in m.s.heroes:
-			if m.owns_hero(h.id):
-				m.coop.hover(h.id, 1, true)   # the client should see this card lift in its greyed copy
-				break
-		await _frames(30)
-		ok(await _queue_one(), "round %d: host queues a card for its own hero" % rnd)
-		ok(await _wait(func(): return m.plan.size() >= 2, 15.0), "round %d: the client's card reaches the host's Ordo" % rnd)
-		var others: Array = m.plan.filter(func(a): return not m.owns_hero(a.hero))
-		ok(others.size() >= 1, "round %d: the Ordo holds both players' cards" % rnd)
-		# the host may not take the client's card out
-		var n0: int = m.plan.size()
-		m.remove_slot(m.plan.find(others[0]))
-		await _frames(10)
-		ok(m.plan.size() == n0, "round %d: a card can only be removed by its own player" % rnd)
-		await _wait(func(): return m.coop.ready_slots.has(2), 15.0)
-		m._commit()   # Ready
-		ok(await _wait(func(): return m.s.round > rnd or m.s.outcome != "", 60.0), "round %d plays once both are ready" % rnd)
-		await _wait(func(): return m.coop.last_checks.get(rnd + 1, {}).size() == 2 or m.s.outcome != "", 15.0)
-		var checks: Dictionary = m.coop.last_checks.get(rnd + 1, {})
-		ok(checks.size() == 2 and checks.values()[0] == checks.values()[1], "round %d: both machines hold the same state (%s)" % [rnd, str(checks)])
-		if r == 0:
-			ok(await _wait(func(): return m.coop.players.size() == 1, 30.0), "notices the client drop out")
-			ok(int(m.coop.owners.get("duelist", 0)) == 1, "takes the dropped player's hero")
-			ok(await _wait(func(): return m.coop.players.size() == 2, 40.0), "the client rejoins")
-			ok(int(m.coop.owners.get("duelist", 0)) == 2, "gives the hero back to the returning player")
-	ok(not notes.any(func(t): return String(t).begins_with("Desync")), "no desync reported")
+	ok(m.coop.host("Ann") == "", "opens the abbey's gate on port %d" % Coop.PORT)
+	m.hub.title_ui.queue_free()
+	m.hub.title_ui = null
+	m.hub._set_pan(0.0)
+	m.hub.enter()
+	ok(await _wait(func(): return m.coop.players.size() == 2, 30.0), "a companion comes through the gate")
+	var party: Array = Abbey.party_heroes()
+	ok(party.size() >= 2, "the company at the cross has heroes")
+	m.coop.assign(Coop.tag_of(party[1]), 2)
+	ok(m.coop.missing_heroes().is_empty(), "every player has a hero")
+	await _shot("garth")
+	m.hub.open_panel("company")
+	await _shot("cross")
+	m.hub.close_panel()
+	# the guest moves the rearmost hero to the front at the cross
+	var last_id := int(party[party.size() - 1].id)
+	ok(await _wait(func(): return int(Run.meta.party[0]) == last_id, 20.0), "the guest's change at the cross reaches the host's abbey")
+	ok(int(SaveIO.read_json(Run.meta_path()).party[0]) == last_id, "and the host's save")
 	await _frames(30)
+	# the host moves the new rearmost hero to the front; the guest must see it
+	var p2: Array = Run.meta.party
+	Abbey.move_party(int(p2[p2.size() - 1]), 0)
+	await _frames(60)
+	# the host leads the company through the church's doors
+	m.open_church()
+	m.run_ui.hub_world = "drowned"
+	m.run_ui.hub_obj = "hunt"
+	m.run_ui._begin_run()
+	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty(), 10.0), "the company sets out")
+	ok(await _wait(func(): return m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "the guest reports the map")
+	ok(_checks_agree(), "both machines hold the same descent")
+	if OS.get_environment("SHOTS") != "":
+		var pts := PackedVector2Array()
+		for k in 30:
+			pts.append(Vector2(300 + k * 18, 520 + sin(k * 0.35) * 60))
+		m.coop.stroke(pts)
+		await _shot("map")
+	# into the first fight on the road
+	var nid := ""
+	for id in Run.next_nodes():
+		if Run.node(id).type == "combat":
+			nid = id
+	ok(nid != "", "a fight lies ahead")
+	ok(m.run_ui.press("node:" + nid), "the host chooses the room")
+	ok(await _wait(func(): return m.coop.in_fight, 10.0), "both walk into the fight")
+	await _fight()
+	ok(await _wait(func(): return not m.coop.in_fight and m.run_ui.visible, 20.0), "the spoils screen follows")
+	await _wait(func(): return m.coop.clicks_sent >= 0 and false, 2.0)   # give the guest time to try Onward
+	ok(m.run_ui.press("btn:Onward"), "the host moves the company on")
+	await _frames(20)
+	await _spoils()
+	ok(await _wait(func(): return m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "the guest is on the same screen")
+	ok(_checks_agree(), "every screen's run checksum agrees")
+	# the guest drops out; brought back in at the next crossroads
+	ok(await _wait(func(): return m.coop.players.size() == 1, 30.0), "notices the guest leave")
+	ok(await _wait(func(): return m.coop.players.size() == 2, 40.0), "the guest knocks again")
+	ok(int(m.coop.owners.get(Coop.tag_of(party[1]), 0)) == 2, "gives the hero back to the returning player")
+	ok(m.coop.waiting.size() == 1, "the guest waits for the next crossroads")
+	m.run_ui.press("btn:The company")
+	await _frames(20)
+	m.run_ui.press("btn:Back")
+	ok(await _wait(func(): return m.coop.waiting.is_empty(), 5.0), "the map brings the guest down")
+	await _frames(60)
+	ok(await _wait(func(): return m.coop.run_checks.get(m.run_ui.serial, {}).size() == 2, 20.0), "the guest is on the host's screen again")
+	ok(_checks_agree(), "and holds the same descent")
+	var bad := notes.filter(func(t): return String(t).contains("out of step") or String(t).contains("set right"))
+	ok(bad.is_empty(), "no machine fell out of step %s" % str(bad))
+	# save and leave: everyone home
+	ok(m.run_ui.press("btn:Save and leave"), "the host saves and leaves")
+	ok(await _wait(func(): return not m.coop.in_run, 5.0), "the company is home")
+	ok(SaveIO.exists(Run.run_path()), "the descent is saved on the host")
+	await _wait(func(): return m.coop.players.size() == 1, 30.0)
 	m.coop.leave()
 
 func _client() -> void:
-	var err: String = m.coop.join("127.0.0.1", "Bo")
-	ok(err == "", "connects")
-	ok(await _wait(func(): return m.coop.in_fight, 40.0), "is sent into the host's fight")
-	ok(m.coop.my_slot == 2, "is player 2")
-	for r in ROUNDS:
-		if m.s.outcome != "":
-			break
-		var rnd: int = m.s.round
-		# the host's hero cannot be played from here
-		var hostile := -1
-		for h in m.s.heroes:
-			if not m.owns_hero(h.id):
-				hostile = h.id
-		var sent: int = m.coop.intents_sent
-		if hostile >= 0:
-			m.on_card_clicked(hostile, 0)
-			await _frames(5)
-		ok(m.coop.intents_sent == sent and m.targeting.is_empty(), "round %d: another player's hero's cards cannot be played" % rnd)
-		ok(await _queue_one(), "round %d: client queues a card for its own hero" % rnd)
-		if r == 0 and OS.get_environment("SHOT") != "":
-			m.coop.callout(1)
-			await _frames(20)
-			root.get_viewport().get_texture().get_image().save_png(OS.get_environment("SHOT"))
-		await _wait(func(): return m.plan.size() >= 2, 15.0)
-		await _frames(5)
-		m._commit()   # Ready
-		ok(await _wait(func(): return m.s.round > rnd or m.s.outcome != "", 60.0), "round %d plays" % rnd)
-		if r == 0:
-			# drop out and come back mid-fight: the state is sent again and the hero comes back
-			await _frames(20)
-			m.coop.leave()
-			await _frames(60)
-			m.coop.join("127.0.0.1", "Bo")
-			ok(await _wait(func(): return m.coop.in_fight and m.coop.my_slot > 0, 40.0), "rejoins the fight in progress")
-			await _frames(20)
-			var mine := 0
-			for h in m.s.heroes:
-				if m.owns_hero(h.id):
-					mine += 1
-			ok(mine == 1, "has its hero back after rejoining")
-	await _wait(func(): return m.coop.peer == null, 30.0)
+	ok(m.coop.join("127.0.0.1", "Bo") == "", "knocks at the gate")
+	ok(await _wait(func(): return m.coop.my_slot == 2 and Run.guest, 40.0), "is let in as player 2")
+	ok(await _wait(func(): return m.coop.owners.values().has(2), 10.0), "is given a hero")
+	var party: Array = Run.meta.party.duplicate()
+	var last_id := int(party[party.size() - 1])
+	Abbey.move_party(last_id, 0)
+	ok(await _wait(func(): return m.coop.meta_ver >= 2 and int(Run.meta.party[0]) == last_id, 10.0), "the host takes the change")
+	var new_last := int(Run.meta.party[Run.meta.party.size() - 1])
+	ok(await _wait(func(): return int(Run.meta.party[0]) == new_last, 20.0), "sees the host's change at the cross")
+	ok(await _wait(func(): return m.coop.in_run and not Run.r.is_empty(), 40.0), "goes down with the company")
+	ok(await _wait(func(): return m.coop.in_fight, 30.0), "walks into the fight the host chose")
+	await _fight()
+	ok(await _wait(func(): return not m.coop.in_fight and m.run_ui.visible, 20.0), "sees the spoils screen")
+	await _shot("after_fight")
+	var n0: int = m.coop.clicks_sent
+	m.run_ui.press("btn:Onward")
+	ok(m.coop.clicks_sent == n0, "cannot move the company on")
+	await _wait(func(): return not Run.r.pending.is_empty() or m.run_ui.tags.any(func(t): return String(t).begins_with("node:")), 20.0)
+	await _spoils()
+	await _frames(60)
+	# drop out and knock again
+	m.coop.leave()
+	m.coop_lost()   # as the Leave button does: home to the title
+	ok(not Run.guest and Run.r.is_empty(), "leaving gives back its own abbey")
+	await _frames(60)
+	m.coop.join("127.0.0.1", "Bo")
+	ok(await _wait(func(): return m.coop.my_slot > 0, 40.0), "is let in again")
+	ok(await _wait(func(): return m.coop.in_run and m.run_ui.visible, 40.0), "is brought down at the next crossroads")
+	await _wait(func(): return not m.coop.in_run, 60.0)
+	ok(not m.coop.in_run, "comes home with the company")
+	ok(not SaveIO.exists(Run.run_path()), "the guest's own saves are untouched")
+	await _wait(func(): return m.coop.peer == null or m.coop.players.size() == 0, 5.0)
+	m.coop.leave()
+	ok(not Run.guest, "back in its own abbey")

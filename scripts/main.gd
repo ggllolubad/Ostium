@@ -460,15 +460,22 @@ func _ensure_run_ui() -> void:
 func _leave() -> void:
 	if resolving:
 		return
-	if coop_on():
-		coop.leave()   # the host's heroes pass to no one: a guest leaving hands theirs to the host
-		if _coop_ui != null and is_instance_valid(_coop_ui):
-			_coop_ui.queue_free()
+	if coop != null and coop.in_run:
+		if coop.is_host:
+			_hint("The company fights on. Finish the fight, then Save and leave from the map.")
+			return
+		coop.leave()   # a guest leaves the company: the host takes their heroes
+		coop_lost()
+		return
 	_show_menu()
 
 ## Back to the abbey: the garth, with the company at the cross.
 func _show_menu() -> void:
 	resolving = false
+	if coop != null and coop.in_run:
+		coop.run_over()   # the descent is over for everyone: home to the abbey together
+	if _coop_ui != null and is_instance_valid(_coop_ui):
+		_coop_ui.queue_free()
 	if board != null:
 		board.visible = false
 	_clear_overlay()
@@ -637,8 +644,13 @@ func start_run_fight(idx: int, setup: Dictionary, seed: int, lineup: Array = [])
 	var e: Dictionary = Data.ENCOUNTERS[idx]
 	s = Combat.new_state_run(setup, lineup if not lineup.is_empty() else e.enemies, seed)
 	visible = true
+	if coop != null and coop.in_run:
+		coop.fight_begun()   # every machine begins the same fight; one Ordo from here
 	_begin_fight(e)
 	Run.save_fight(encounter_idx, s, [])
+	if coop_on():
+		_coop_build_ui()
+		refresh_all()
 
 ## Run mode, from the save: the same round, hands and foes. A round that was committed before the game closed
 ## plays out again with the same Ordo, so leaving mid-round changes nothing.
@@ -648,9 +660,15 @@ func resume_run_fight(f: Dictionary) -> void:
 	encounter_idx = int(f.idx)
 	s = f.s
 	visible = true
+	if coop != null and coop.in_run:
+		coop.fight_begun()
 	_begin_fight(Data.ENCOUNTERS[encounter_idx], false)
 	var committed: Array = f.get("plan", [])
-	if not committed.is_empty():
+	if coop_on():
+		plan = committed   # co-op: the Ordo as it was committed, to be readied again by everyone
+		_coop_build_ui()
+		refresh_all()
+	elif not committed.is_empty():
 		plan = committed
 		refresh_all()
 		_commit.call_deferred()
@@ -1137,7 +1155,7 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	if coop_on():
 		# co-op: the name in the ink of the player who plays this hero
 		var ps: int = coop.owner_of_hero(h)
-		nl.add_theme_color_override("font_color", Coop.COLORS[(ps - 1) % 4].darkened(0.15))
+		nl.add_theme_color_override("font_color", Coop.INKS[(ps - 1) % 4])
 		b.tooltip_text += "\nPlayed by " + coop.slot_name(ps)
 	nl.position = Vector2(56, 4)
 	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1809,6 +1827,8 @@ func _commit() -> void:
 		if coop_on():
 			coop.round_done()
 			coop.fight_done()
+			if _coop_ui != null and is_instance_valid(_coop_ui):
+				_coop_ui.queue_free()   # the callouts and the Ready roll belong to the fight
 		return
 	Combat.start_round(s)
 	if run_mode:
@@ -2130,17 +2150,12 @@ func _show_result() -> void:
 		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		overlay.add_child(done)
 		y += 60
-	if (not win or not gauntlet) and not (coop != null and coop.peer != null):
+	if not win or not gauntlet:
 		var rb := _button("Try again", Vector2(660, y), Vector2(280, 50), overlay)
 		rb.pressed.connect(func(): attempt += 1; carry = carry if gauntlet else {}; _start_encounter(encounter_idx))
 		y += 64
-	if coop != null and coop.peer != null:
-		# co-op: back to the lobby, where the host can begin the next fight
-		var lb := _button("Back to the lobby", Vector2(660, y), Vector2(280, 50), overlay)
-		lb.pressed.connect(func(): _clear_overlay(); CoopLobby.open(self))
-		y += 64
 	var mb := _button("To the title", Vector2(660, y), Vector2(280, 50), overlay)
-	mb.pressed.connect(func(): if coop != null: coop.leave(); _show_menu())
+	mb.pressed.connect(_show_menu)
 
 var spoils := {}
 
@@ -2322,13 +2337,79 @@ func owns_hero(hid: int) -> bool:
 
 var _coop_ui: Control = null
 
-## Every machine: the host's fight begins (or, for a player who joins late, the fight as it stands).
-func coop_begin(state: Dictionary, idx: int, p: Array) -> void:
+## A guest: the host has let us in. Walk into the host's garth (from the title, or from wherever we were).
+func coop_welcomed() -> void:
+	for c in get_children():
+		if c is CoopGate:
+			(c as CoopGate).welcomed()
+	_clear_overlay()
+	if board != null:
+		board.visible = false
+	run_mode = false
+	_ensure_run_ui()
+	run_ui.visible = false
+	if hub.title_ui != null:
+		hub.show_garth()   # the host's abbey, drawn behind the sky
+		hub._play()   # the view sinks from the sky into the host's garth
+	else:
+		hub.enter()
+
+func coop_roster_changed() -> void:
+	if hub != null and hub.visible:
+		hub._presence()
+		if hub.panel != null and hub.panel.shop == "company":
+			hub.panel.refresh()
+	if coop_on():
+		refresh_all()
+
+## The abbey changed under us (another player's purchase, a hero moved at the cross, the host's descent come home).
+func coop_meta_changed(note: String) -> void:
+	if hub == null or not hub.visible:
+		return
+	if hub.panel != null:
+		if note != "":
+			hub.panel.msg = note
+		hub.panel.refresh()
+	else:
+		for c in hub.hud.get_children():
+			c.queue_free()
+		hub._hud()
+		if note != "":
+			hub.note(note)
+		if hub.place == "garth" and hub.input_on and hub.title_ui == null:
+			hub.show_garth()   # the company at the cross may have changed
+		elif hub.place == "guesthouse" and hub.input_on:
+			hub.show_room("guesthouse")
+
+## Every machine: the company sets out (or carries on a saved descent). Screens from here are pressed in lockstep.
+func coop_enter_run(serial: int, resume: bool) -> void:
 	_clear_overlay()
 	hub.visible = false
 	if hub.title_ui != null:
-		hub.title_ui.visible = false
-	run_mode = false
+		hub.title_ui.queue_free()
+		hub.title_ui = null
+	if hub.panel != null:
+		hub.panel.queue_free()
+		hub.panel = null
+	_ensure_run_ui()
+	run_ui.visible = true
+	run_ui.serial = serial
+	if resume:
+		run_ui.resume_screen()
+	else:
+		run_ui.show_map()
+
+## A player who joins in the middle of a fight: the fight as it stands, with the run around it.
+func coop_join_fight(serial: int, state: Dictionary, idx: int, p: Array) -> void:
+	_clear_overlay()
+	hub.visible = false
+	if hub.title_ui != null:
+		hub.title_ui.queue_free()
+		hub.title_ui = null
+	_ensure_run_ui()
+	run_ui.serial = serial
+	run_ui.visible = false
+	run_mode = true
 	gauntlet = false
 	encounter_idx = idx
 	s = state
@@ -2362,7 +2443,7 @@ func coop_refresh_ready() -> void:
 		if roll != null:
 			var lines := []
 			for pl in coop.players:
-				var col: Color = Coop.COLORS[(int(pl.slot) - 1) % 4]
+				var col: Color = Coop.INKS[(int(pl.slot) - 1) % 4]
 				lines.append("[color=#%s]%s %s[/color]" % [col.to_html(false), "\u2713" if coop.ready_slots.has(int(pl.slot)) else "\u2022", pl.name])
 			roll.text = "   ".join(lines)
 
@@ -2441,7 +2522,7 @@ func coop_show_ping(slot: int, kind: String, id: int) -> void:
 
 ## A quick callout: a parchment slip over that player's first hero, in their ink.
 func coop_show_callout(slot: int, text: String) -> void:
-	var col: Color = Coop.COLORS[(slot - 1) % 4]
+	var col: Color = Coop.INKS[(slot - 1) % 4]
 	var at := Vector2(800, 200)
 	for h in s.heroes:
 		if coop.owner_of_hero(h) == slot and unit_views.has(h.id):
@@ -2452,7 +2533,7 @@ func coop_show_callout(slot: int, text: String) -> void:
 	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(12, 4)))
 	slip.z_index = 60
 	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := UiStyle.label("%s: %s" % [coop.slot_name(slot), text], 17, UiStyle.font_sc, col.darkened(0.2))
+	var l := UiStyle.label("%s: %s" % [coop.slot_name(slot), text], 17, UiStyle.font_sc, col)
 	slip.add_child(l)
 	add_child(slip)
 	slip.reset_size()
@@ -2463,12 +2544,20 @@ func coop_show_callout(slot: int, text: String) -> void:
 	tw.tween_callback(slip.queue_free)
 
 func coop_note(text: String) -> void:
-	_hint(text)
+	if coop_on():
+		_hint(text)
+	elif run_ui != null and run_ui.visible:
+		run_ui._toast(text)
+	elif hub != null and hub.visible and hub.title_ui == null:
+		hub.note(text)
 
-## The host has gone: back to the title.
+## Out of the company (the host closed the gate, or we left): home to our own abbey, at the title.
 func coop_lost() -> void:
 	resolving = false
 	if _coop_ui != null and is_instance_valid(_coop_ui):
 		_coop_ui.queue_free()
+	if hub.panel != null:
+		hub.panel.queue_free()
+		hub.panel = null
 	_show_menu()
 	hub.show_title()

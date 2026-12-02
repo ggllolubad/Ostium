@@ -442,6 +442,8 @@ func _build_company() -> void:
 			dz.tooltip_text = row.tooltip_text
 			body.add_child(dz)
 			_lbl(h.name.split(" ")[0], Vector2(x - 10, lp[1] + 198), Vector2(120, 24), 16, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
+			if _co() != null:
+				_player_tag(h, Vector2(x - 8, lp[1] + 226))
 		else:
 			# an empty place: the same oval, dark, waiting
 			var m := Panel.new()
@@ -457,13 +459,16 @@ func _build_company() -> void:
 			m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			body.add_child(m)
 			_lbl("a place\nat the cross", Vector2(x - 10, lp[1] + 104), Vector2(120, 50), 14, UiStyle.font_it, Color("d8c8a0"), HORIZONTAL_ALIGNMENT_CENTER)
-	if party.size() > 1:
+	if _co() != null:
+		pass   # co-op: the players' names sit under the heroes where this line was
+	elif party.size() > 1:
 		_lbl("Drag a hero onto another place to change ranks. Foes strike rank I most.", Vector2(lp[0], lp[1] + 222), Vector2(lp[2], 20), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_lbl("The rest of the guests", Vector2(lp[0], lp[1] + 240), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	var dy := 34.0 if _co() != null else 0.0   # co-op: room for the players' names under the heroes
+	_lbl("The rest of the guests", Vector2(lp[0], lp[1] + 240 + dy), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var rest: Array = Run.meta.roster.filter(func(h): return not Run.meta.party.has(h.id))
-	_hero_rows(Vector2(lp[0] + 10, lp[1] + 274), lp[2] - 20, 5, 66, rest, _pick_hero)
+	_hero_rows(Vector2(lp[0] + 10, lp[1] + 274 + dy), lp[2] - 20, 5, 66, rest, _pick_hero)
 	if rest.is_empty():
-		_lbl("Every guest stands at the cross.", Vector2(lp[0], lp[1] + 290), Vector2(lp[2], 30), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Every guest stands at the cross.", Vector2(lp[0], lp[1] + 290 + dy), Vector2(lp[2], 30), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	_hero_sheet(rp, 330)
 	# what the company carries
 	var y0: float = rp[1] + 370
@@ -478,7 +483,28 @@ func _build_company() -> void:
 	_lbl("Bread %d · candles %d · tinctures %d · tools %d  (Godric's count, on top of the usual)" % [int(prov.food), int(prov.light), int(prov.medicine), int(prov.tools)], Vector2(rp[0], y0 + 108), Vector2(rp[2], 44), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var vows: Array = Run.meta.vows
 	_lbl(("Vows: " + ", ".join(vows.map(func(v): return _vow_name(v)))) if not vows.is_empty() else "No vows taken. The Prior keeps the charter.", Vector2(rp[0], y0 + 154), Vector2(rp[2], 44), 15, UiStyle.font_it, RUBRIC if not vows.is_empty() else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_btn("To the church and the doors", Vector2(rp[0] + rp[2] / 2 - 170, y0 + 206), Vector2(340, 46), func(): var hb := hub; hb.close_panel(); hb._go(hb.go_church), party.size() >= int(Abbey.A.party_min), "The doors are in the side chapels of the church.", 19)
+	var lead := _co() == null or _co().is_host   # co-op: the host leads the company through the doors
+	_btn("To the church and the doors", Vector2(rp[0] + rp[2] / 2 - 170, y0 + 206), Vector2(340, 46), func(): var hb := hub; hb.close_panel(); hb._go(hb.go_church), party.size() >= int(Abbey.A.party_min) and lead,
+		"The doors are in the side chapels of the church." if lead else "%s leads the company through the doors." % _co().slot_name(1), 19)
+
+## Co-op: the session, or null when playing alone.
+func _co() -> Coop:
+	var c: Coop = hub.main.coop if hub != null and hub.main != null else null
+	return c if c != null and c.session() else null
+
+## Co-op: who plays this hero, in their ink on a small slip under the hero at the cross. The host clicks it to give
+## the hero to the next player (Cole, 2026-12-02: heroes are given out with the abbey's own roster, not a lobby).
+func _player_tag(h: Dictionary, pos: Vector2) -> void:
+	var co := _co()
+	var tag := Coop.tag_of(h)
+	var sl := co.owner_of_hero(h)
+	var b := make_button(co.slot_name(sl), pos, Vector2(116, 34), func(): co.cycle_owner(tag), 17)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
+		b.add_theme_color_override(k, co.slot_ink(sl))
+	b.add_theme_stylebox_override("disabled", sbox("btn", 18))
+	b.disabled = not co.is_host
+	b.tooltip_text = ("Played by %s. Click to give this hero to the next player." if co.is_host else "Played by %s. The host gives out the heroes.") % co.slot_name(sl)
+	body.add_child(b)
 
 ## A company place at the cross that can be dragged onto another one; a click still opens the hero's sheet.
 class _RankDrop extends Control:

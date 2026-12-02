@@ -24,6 +24,8 @@ var panel_spot := ""       # the hotspot that opens this room's panel (lessons p
 const GARTH := "res://assets/art/hub/garth/"
 const INT := "res://assets/art/hub/int/"
 const SKY_H := 1400.0
+const ROOM_NAMES := {"smithy": "the Smithy", "infirmarium": "the Infirmarium", "almonry": "the Almonry", "cellarium": "the Cellarium",
+	"sacristy": "the Sacristy", "scriptorium": "the Scriptorium", "chapter": "the Chapter House", "guesthouse": "the Guesthouse"}
 const ROOM_OF := {"undercroft": "smithy", "infirmarium": "infirmarium", "almonry": "almonry", "cellarium": "cellarium",
 	"sacristy": "sacristy", "scriptorium": "scriptorium", "chapter": "chapter", "guesthouse": "guesthouse"}
 
@@ -124,6 +126,8 @@ func show_garth() -> void:
 	_signs(true)
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
+	if main != null and main.coop != null:
+		main.coop.set_place("the garth")
 	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
 		if Tutor.is_done("room_guesthouse"):
@@ -314,6 +318,8 @@ func show_room(room: String) -> void:
 	_signs(false)
 	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
 	_hud()
+	if main != null and main.coop != null:
+		main.coop.set_place(ROOM_NAMES.get(room, room))
 	Tutor.event("room:" + room)
 	Tutor.offer("room_" + room)
 
@@ -459,6 +465,177 @@ func _hud() -> void:
 	l.size = Vector2(80, 40)
 	hud.add_child(l)
 	dish.tooltip_text = "Ostia: lead badges of the order"
+	_presence()
+
+## Co-op: who is in the abbey and where, painted on a board that hangs from an iron bracket on the garth's wall at the
+## top left (Cole, 2026-12-02: part of the world, not a floating panel). It sways a little on its chains. For the host
+## the board also carries the address companions knock at; a small tag hung beneath it closes the gate (or, for a
+## guest, leaves the abbey).
+var presence: Control = null
+const SIGN := "res://assets/art/ui/tex/"
+
+func _presence() -> void:
+	if presence != null and is_instance_valid(presence):
+		presence.queue_free()
+	presence = null
+	if main == null or main.coop == null or not main.coop.session():
+		return
+	var co: Coop = main.coop
+	presence = Control.new()
+	presence.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(presence)
+	var bracket := TextureRect.new()
+	bracket.texture = load(SIGN + "sign_bracket.png")
+	bracket.position = Vector2(0, 4)
+	bracket.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	presence.add_child(bracket)
+	# everything below the bracket's rings swings together from the arm
+	var swing := Control.new()
+	swing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	swing.pivot_offset = Vector2(180, 30)
+	presence.add_child(swing)
+	presence.move_child(swing, 0)   # the chains hang behind the bracket's rings
+	const BW := 312.0
+	for x in [60.0, 300.0]:
+		_chain(swing, Vector2(x - 8, 36), 52)
+	var board := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = load(SIGN + "sign_board.png")
+	sb.set_texture_margin_all(28)
+	sb.content_margin_left = 26
+	sb.content_margin_right = 26
+	sb.content_margin_top = 20
+	sb.content_margin_bottom = 22
+	board.add_theme_stylebox_override("panel", sb)
+	board.position = Vector2(24, 84)
+	board.custom_minimum_size = Vector2(BW, 0)
+	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	swing.add_child(board)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.add_child(col)
+	var paint := Color(0.96, 0.9, 0.74, 0.5)   # the pale underpaint letters on a sign carry, so they read on the wood
+	var head := UiStyle.label("The Company", 28, UiStyle.font_bl, Color("2b1d12"))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.add_theme_constant_override("outline_size", 5)
+	head.add_theme_color_override("font_outline_color", paint)
+	col.add_child(head)
+	for p in co.players:
+		# each player: a painted roundel in their colour, then their name lettered in dark paint (Cole, 2026-12-02: the
+		# names in red and blue did not read on the wood)
+		var sl := int(p.slot)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var dot := _Roundel.new()
+		dot.col = co.slot_color(sl)
+		dot.custom_minimum_size = Vector2(22, 30)
+		row.add_child(dot)
+		var who := UiStyle.rich(19)
+		who.fit_content = true
+		who.autowrap_mode = TextServer.AUTOWRAP_OFF
+		who.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		who.custom_minimum_size = Vector2(220, 0)
+		who.add_theme_color_override("default_color", Color("2b1d12"))
+		who.add_theme_constant_override("outline_size", 5)
+		who.add_theme_color_override("font_outline_color", paint)
+		who.text = "[font_size=21]%s[/font_size]%s  [i]%s[/i]" % [p.name, " (host)" if sl == 1 else "", co.places.get(sl, "the garth")]
+		row.add_child(who)
+		col.add_child(row)
+	if co.is_host:
+		var ips: Array = Array(IP.get_local_addresses()).filter(func(a): return String(a).count(".") == 3 and not String(a).begins_with("127.") and not String(a).begins_with("169.254"))
+		var gate := UiStyle.label("Knock at %s" % (" or ".join(ips.slice(0, 2)) if not ips.is_empty() else "your address"), 16, UiStyle.font_it, Color("3a2614"))
+		gate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gate.add_theme_constant_override("outline_size", 4)
+		gate.add_theme_color_override("font_outline_color", paint)
+		gate.tooltip_text = "Companions knock at this address (port %d) from Play together on the title. Over the internet, share a VPN such as Tailscale, or forward the port." % Coop.PORT
+		gate.mouse_filter = Control.MOUSE_FILTER_PASS
+		col.add_child(gate)
+	# the tag hung beneath the board on two short chains, once the board knows its height
+	var hang := func():
+		if not is_instance_valid(board):
+			return
+		var y := board.position.y + board.size.y - 6
+		var tx := 24.0 + BW - 212.0   # under the board's right end, clear of the Almonry's bread sign below
+		for x in [tx + 40, tx + 160]:
+			_chain(swing, Vector2(x - 8, y), 26)
+		var tag := Button.new()
+		tag.text = "Close the gate" if co.is_host else "Leave the abbey"
+		tag.focus_mode = Control.FOCUS_NONE
+		tag.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for st in [["normal", "sign_tag"], ["hover", "sign_tag_hover"], ["pressed", "sign_tag_down"], ["disabled", "sign_tag"]]:
+			var t := StyleBoxTexture.new()
+			t.texture = load(SIGN + st[1] + ".png")
+			t.set_texture_margin_all(16)
+			tag.add_theme_stylebox_override(st[0], t)
+		tag.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		tag.add_theme_font_override("font", UiStyle.font_sc)
+		tag.add_theme_font_size_override("font_size", 18)
+		for k in ["font_color", "font_pressed_color"]:
+			tag.add_theme_color_override(k, Color("2b1d12"))
+		tag.add_theme_color_override("font_hover_color", UiStyle.RED_D)
+		tag.position = Vector2(tx, y + 20)
+		tag.size = Vector2(200, 50)
+		tag.pressed.connect(_leave_company)
+		swing.add_child(tag)
+	hang.call_deferred()
+	# a slow sway on the chains
+	var tw := swing.create_tween().set_loops()
+	tw.tween_property(swing, "rotation", 0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(swing, "rotation", -0.012, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+## A player's colour as a painted roundel on the signboard: a disc with a dark rim and a dull highlight.
+class _Roundel extends Control:
+	var col := Color.WHITE
+	func _draw() -> void:
+		var c := Vector2(11, size.y / 2 + 1)
+		draw_circle(c, 9.5, Color("2b1d12"))
+		draw_circle(c, 7.5, col)
+		draw_arc(c + Vector2(-1.5, -1.5), 4.5, PI * 1.05, PI * 1.6, 8, Color(1, 1, 1, 0.35), 1.5)
+
+func _chain(parent: Control, pos: Vector2, length: float) -> void:
+	var c := TextureRect.new()
+	c.texture = load(SIGN + "sign_chain.png")
+	c.stretch_mode = TextureRect.STRETCH_TILE
+	c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	c.position = pos
+	c.size = Vector2(16, length)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(c)
+
+func _leave_company() -> void:
+	var co: Coop = main.coop
+	var was_host := co.is_host
+	co.leave()
+	if was_host:
+		note("The gate is closed. The abbey is yours alone again.")
+		show_garth()
+	else:
+		main.coop_lost()
+
+## A short line on a parchment slip at the foot of the view, fading after a while.
+func note(text: String) -> void:
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", ShopPanel.sbox("btn", 18))
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", UiStyle.font_it)
+	l.add_theme_font_size_override("font_size", 19)
+	l.add_theme_color_override("font_color", Color("2b1d12"))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(620, 0)
+	box.add_child(l)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.z_index = 30
+	add_child(box)
+	box.reset_size()
+	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - 40)
+	var tw := box.create_tween()
+	tw.tween_interval(4.0)
+	tw.tween_property(box, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(box.queue_free)
 
 func _shadow_label(t: String, fs: int, font: FontFile = null) -> Label:
 	var l := Label.new()
@@ -523,7 +700,10 @@ func _click(id: String) -> void:
 			var room: String = ROOM_OF[id]
 			_go(func(): show_room(room))
 		elif id == "church":
-			_go(func(): main.open_church())
+			if main.coop.session() and not main.coop.is_host:
+				note("%s leads the company through the doors and chooses the descent. You go down with it when it sets out." % main.coop.slot_name(1))
+			else:
+				_go(func(): main.open_church())
 		elif id.begins_with("company"):
 			open_panel("company")
 		return
@@ -625,6 +805,7 @@ func _go(then: Callable) -> void:
 func enter() -> void:
 	visible = true
 	input_on = true
+	hud.visible = true
 	show_garth()
 
 # ================================================================== title
@@ -670,7 +851,7 @@ func show_title() -> void:
 	var items := [["Enter the abbey", _play]]
 	if Run.has_save():
 		items.push_front(["Continue the descent", _continue])
-	items.append(["Play together", func(): CoopLobby.open(main)])   # co-op prototype (2026-12-02)
+	items.append(["Play together", func(): CoopGate.open(main)])   # co-op: open your gate or knock at another's (2026-12-02)
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	items.append(["Leave", func(): get_tree().quit()])
 	for it in items:

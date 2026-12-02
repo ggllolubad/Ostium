@@ -20,6 +20,89 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	Run.meta_load()
 
+# ================================================================== co-op: screens pressed in lockstep
+## In a co-op descent (Cole, 2026-12-02) every machine builds the same screens from the same run, so a button is named
+## by (screen number, its place in the screen). Each button records who may press it: the host (1) for the road,
+## events and moving on; a hero's player for that hero's spoils, upgrades and callings; anyone (0) at the merchant.
+## A press goes to the host, which checks it and has every machine press the same button (scripts/coop.gd).
+var serial := 0          # screens built so far in this descent
+var acts: Array = []     # this screen's buttons' actions, in the order they were made
+var perms: Array = []    # who may press each: a player slot, or 0 for anyone
+var tags: Array = []     # what each is ("btn:Onward", "card:strike", "node:12"), for tests and the log
+var who := 1             # who may press the buttons being made now
+var next_who := 1        # who decides the next screen (set before building it)
+
+func _lock() -> bool:
+	return main != null and main.coop != null and main.coop.in_run
+
+## The action a button runs: as given alone, or routed through the host in a co-op descent.
+func _act(cb: Callable, tag := "") -> Callable:
+	if not _lock():
+		return cb
+	var i := acts.size()
+	acts.append(cb)
+	perms.append(who)
+	tags.append(tag)
+	var sr := serial
+	return func(): main.coop.run_click(sr, i, [])
+
+## The same, for an action that takes one argument (a menu's chosen item).
+func _act1(cb: Callable, tag := "") -> Callable:
+	if not _lock():
+		return cb
+	var i := acts.size()
+	acts.append(cb)
+	perms.append(who)
+	tags.append(tag)
+	var sr := serial
+	return func(a): main.coop.run_click(sr, i, [a])
+
+func _may(w: int) -> bool:
+	if not _lock():
+		return true
+	var co: Coop = main.coop
+	return w == 0 or w == co.my_slot or (co.is_host and not co.present(w))
+
+func may_press(i: int) -> bool:
+	return i >= 0 and i < perms.size() and _may(int(perms[i]))
+
+func not_yours(i: int) -> void:
+	if i >= 0 and i < perms.size():
+		_toast("That choice is %s's." % main.coop.slot_name(int(perms[i])))
+
+## The player who decides for a hero of the run (the host when alone).
+func _owner(h: Dictionary) -> int:
+	return main.coop.owner_of_hero(h) if _lock() else 1
+
+## Tests: press the first button on this screen whose tag starts with `prefix`, as this player. False if none.
+func press(prefix: String) -> bool:
+	for i in tags.size():
+		if String(tags[i]).begins_with(prefix):
+			main.coop.run_click(serial, i, [])
+			return true
+	return false
+
+## Co-op: who decides on this screen, on a slip at the foot of the sheet, in their ink.
+func _coop_banner(who: int) -> void:
+	var co: Coop = main.coop
+	if not is_instance_valid(screen):
+		return
+	var tx := ""
+	if who == 0:
+		tx = "Anyone may buy here. Cards go to their hero's player; %s moves on." % ("you" if co.is_host else co.slot_name(1))
+	elif who == co.my_slot:
+		tx = "Your choice." if who != 1 else "You lead the company: your choice."
+	else:
+		tx = "%s chooses." % co.slot_name(who)
+	var slip := PanelContainer.new()
+	slip.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(14, 4)))
+	slip.position = Vector2(60, 934)
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slip.z_index = 5
+	var l := UiStyle.label(tx, 19, UiStyle.font_sc, co.slot_ink(who) if who > 0 else UiStyle.INK)
+	slip.add_child(l)
+	screen.add_child(slip)
+
 # ================================================================== helpers
 func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	if main != null and main.board != null:
@@ -43,6 +126,14 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	screen = Control.new()
 	screen.size = size
 	add_child(screen)
+	serial += 1
+	acts = []
+	perms = []
+	tags = []
+	who = next_who
+	next_who = 1
+	if _lock():
+		_coop_banner.call_deferred(who)
 	if not bare:
 		UiFlair.wipe(get_tree(), "screen:%s|%s|%s" % [title, sub, bgp])
 	var hub := bgp.find("/hub/") != -1 and title == "Ostium"
@@ -89,7 +180,10 @@ func _btn(text: String, pos: Vector2, sz: Vector2, cb: Callable, parent: Node = 
 	b.size = sz
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
-	b.pressed.connect(cb)
+	b.pressed.connect(_act(cb, "btn:" + text))
+	if not _may(who):
+		b.disabled = true
+		b.tooltip_text = ("%s chooses." % main.coop.slot_name(who)) + ("\n" + tip if tip != "" else "")
 	(parent if parent != null else screen).add_child(b)
 	return b
 
@@ -118,7 +212,9 @@ func _card(cid: String, pos: Vector2, sc := 0.7, cb := Callable(), parent: Node 
 	cv.position = pos
 	cv.base_y = pos.y
 	if cb.is_valid():
-		cv.reward_cb = cb
+		cv.reward_cb = _act(cb, "card:" + cid)
+		if not _may(who):
+			cv.tooltip_text = "%s chooses." % main.coop.slot_name(who)
 	else:
 		cv.reward_cb = func(): pass
 	(parent if parent != null else screen).add_child(cv)
@@ -582,6 +678,14 @@ func _toggle_playtest() -> void:
 	show_hub()
 
 func _begin_run() -> void:
+	var co: Coop = main.coop
+	if co.session():
+		if not co.is_host:
+			return
+		var missing := co.missing_heroes()
+		if not missing.is_empty():
+			_toast("%s has no hero yet. Give every player one at the company cross." % " and ".join(missing))
+			return
 	var err := Abbey.start_descent(hub_obj, hub_world, int(Time.get_unix_time_from_system()) % 1000000)
 	if err != "":
 		_toast(err)
@@ -589,12 +693,23 @@ func _begin_run() -> void:
 	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
+	if co.session():
+		co.set_out(false)   # every player goes down together; the map is drawn on each machine alike
+		return
 	show_map()
 
 func _continue_run() -> void:
 	if not Run.load_run():
 		_toast("The save could not be read.")
 		return
+	if main.coop.session():
+		if main.coop.is_host:
+			main.coop.set_out(true)   # the company goes down again together, where the host left off
+		return
+	resume_screen()
+
+## Where a saved descent picks up: the room being resolved, or the map.
+func resume_screen() -> void:
 	if Run.r.get("resolving", "") != "":
 		_enter(Run.node(Run.r.resolving))
 	else:
@@ -691,6 +806,8 @@ void fragment() {
 	return m
 
 func show_map() -> void:
+	if _lock() and main.coop.is_host:
+		main.coop.at_crossroads()   # anyone waiting to come down joins here, before anything is drawn or rolled
 	if Run.r.outcome != "":
 		show_end()
 		return
@@ -777,6 +894,12 @@ func show_map() -> void:
 		var qt := roads.create_tween()
 		qt.tween_interval(0.25)
 		qt.tween_method(func(v: float): _quill = v; if is_instance_valid(roads): roads.queue_redraw(), 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if _lock():
+		# co-op: anyone may chart a course on the sheet, in their ink (Cole, 2026-12-02); the host moves the company
+		map_ink = _ChartInk.new()
+		map_ink.ui = self
+		map_ink.size = size
+		chart.add_child(map_ink)
 	var ruler: String = String(Run.r.get("commission", ""))
 	for id in nodes:
 		var n: Dictionary = nodes[id]
@@ -813,7 +936,7 @@ func show_map() -> void:
 			b.mouse_exited.connect(func(): b.scale = Vector2.ONE)
 			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var nid: String = id
-		b.pressed.connect(func(): _enter(Run.move_to(nid)))
+		b.pressed.connect(_act(func(): _enter(Run.move_to(nid)), "node:" + nid))
 		chart.add_child(b)
 		if shown and n.get("final", false):
 			# the end of a shape without a ruler: the reliquary, the gauntlet, the deepest cache, the gate
@@ -854,7 +977,10 @@ func show_map() -> void:
 		var t := _lbl(it[1], Vector2(lx + 32, 856), Vector2(110, 24), 16, UiStyle.font_sc, MAP_INK, chart)
 		t.autowrap_mode = TextServer.AUTOWRAP_OFF
 		lx += 34 + t.get_minimum_size().x + 26
-	_lbl("Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()], Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var how := "Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
+	if _lock():
+		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
+	_lbl(how, Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast(msg)
 	msg = ""
 
@@ -1008,6 +1134,7 @@ func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 ## in red.
 func show_merchant() -> void:
 	var st := Run.merchant_stock()
+	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
 	_counter("gold", str(Run.r.gold), Vector2(1260, 150))
 	# --- the cards, by hero
@@ -1050,7 +1177,9 @@ func show_merchant() -> void:
 				sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				sl.rotation = deg_to_rad(-8)
 			else:
+				who = _owner(h)
 				var cv := _card(c.card, Vector2(x, top), sc, func(): _buy_card(cc))
+				who = 0
 				cv.tooltip_text = "Buy for %d gold. It joins %s's deck." % [c.price, h.name]
 				_price_tag(int(c.price), Vector2(x + cw / 2 - 58, top + UiCard.H * sc + 8))
 			x += cw + gap
@@ -1092,17 +1221,20 @@ func show_merchant() -> void:
 		_ware(k, words[k][0], "%s · you carry %d" % [words[k][1], int(Run.r.supplies[k])], int(st.supplies[k]), Vector2(cols[1][0], y), cols[1][1], func(): _buy_supply(kk, st.supplies[kk]), "")
 		y += rh
 	y = ly + 38
+	who = 1
 	_ware("strike", "Strike a card", "remove one card from a deck", Run.price(50), Vector2(cols[2][0], y), cols[2][1], func(): _pick_removal(Run.price(50), show_merchant), "Choose any hero's card to remove for good.")
 	y += rh
 	# Rules v2, rule 19: the merchant also upgrades a card for 60 gold
 	for h in Run.living():
 		var hh: Dictionary = h
+		who = _owner(h)
 		_ware("upgrade", "Upgrade: %s" % String(h.name).split(" ")[0], "one copy of one card", Run.price(60), Vector2(cols[2][0], y), cols[2][1], func():
 			if Run.r.gold < Run.price(60):
 				_toast("Not enough gold.")
 				return
 			_pick_upgrade(hh, show_merchant, Run.price(60)), "See every copy in the deck, hover to preview, confirm before paying.")
 		y += rh
+	who = 1
 	_go("Leave", FOOT_R, Vector2(220, 56), func(): _done_node(""))
 	Run.save()
 
@@ -1304,6 +1436,7 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 	for cid in h.deck:
 		if _upgradable(String(cid)):
 			can += 1
+	next_who = _owner(h)
 	_writ("Upgrade a Card", "%s: choose one copy to upgrade, or pass. %d of %d can be upgraded." % [h.name, can, h.deck.size()])
 	# the left column: the hero, then the hovered copy's upgraded face, centred on one axis
 	var col_c := SHEET_L + 125.0
@@ -1408,6 +1541,7 @@ func _upgrade_diff(cid: String) -> String:
 
 func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> void:
 	var cid: String = h.deck[idx]
+	next_who = _owner(h)
 	_writ("Upgrade %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name)
 	var sc := 1.6
 	var cw: float = UiCard.W * sc
@@ -1449,11 +1583,13 @@ func show_waypoint() -> void:
 		if h.injuries.size() > 0:
 			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
 		var bx := SHEET_R - 16 - 2 * 320 - 12
+		who = _owner(h)
 		_btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
 		_btn("Respite: -40 stress, lift Dread \u00b7 %d" % Run.price(15), Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _toast(Run.respite(hh)); show_waypoint())
 		_btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
 		_btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
 		y += 130
+	who = 1
 	_btn("Forge: set runes", Vector2(L, FOOT_Y + 2), Vector2(240, 52), show_forge)
 	_btn("Market", Vector2(L + 252, FOOT_Y + 2), Vector2(200, 52), func(): show_merchant())
 	_btn("Strike a card \u00b7 %d" % Run.price(50), Vector2(L + 464, FOOT_Y + 2), Vector2(260, 52), func(): _pick_removal(Run.price(50), show_waypoint))
@@ -1506,6 +1642,7 @@ func show_forge() -> void:
 # ================================================================== rewards queue
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
 func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable) -> void:
+	next_who = _owner(h)   # co-op: each player picks for their own heroes
 	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s, or none." if legendary else "One card into %s's deck, or none.") % h.name)
 	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(140, 300), Vector2(200, 240)), h)
 	var nm := _lbl(h.name, Vector2(105, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
@@ -1628,6 +1765,7 @@ func show_reward() -> void:
 			_go("Onward", Vector2(600, 700), Vector2(400, 66), next)
 		"subclass":
 			var h: Dictionary = Run.r.heroes[p.hero]
+			next_who = _owner(h)
 			_writ("A Calling", "%s reaches level 4. The calling unlocks its cards in spoils and grants a passive that grows at levels 7 and 10." % h.name)
 			var subs: Dictionary = Data.HEROES[h.key].subclasses
 			var i := 0
@@ -1649,6 +1787,7 @@ func show_reward() -> void:
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]
+			next_who = _owner(h)
 			_writ("Level %d" % p.level, "%s grows: +4 max HP, and one talent of three." % h.name)
 			_oval(h, Vector2(700, 190), 200)
 			var keys: Array = Run.C.talents.keys()
@@ -1669,6 +1808,7 @@ func show_reward() -> void:
 				tb.add_theme_font_size_override("font_size", 19)
 		"remove":
 			var h: Dictionary = Run.r.heroes[p.hero]
+			next_who = _owner(h)
 			_writ("Cull the Deck", "Remove one card from %s's deck." % h.name)
 			_oval(h, Vector2(SHEET_L + 80, 196), 90)
 			var ids := []
@@ -1742,7 +1882,8 @@ func show_roster() -> void:
 				pm.add_item("Equip on " + h.name)
 				opts.append(h)
 		var itt: Dictionary = it
-		pm.id_pressed.connect(func(idx): _toast(Run.equip(opts[idx], itt)); show_roster())
+		pm.id_pressed.connect(_act1(func(idx): _toast(Run.equip(opts[idx], itt)); show_roster(), "equip"))
+		mb.disabled = not _may(who)
 		screen.add_child(mb)
 		sx += 210
 	_lbl("Belt: %s" % (", ".join(Run.r.belt.map(func(k): return Data.CARDS[k].name)) if Run.r.belt.size() > 0 else "empty"), Vector2(SHEET_L, 864), Vector2(900, 26), 16, UiStyle.font_it)
@@ -1779,3 +1920,48 @@ func show_end() -> void:
 	_rich("[center]" + "\n".join(lines) + "[/center]", Vector2(250, 400), Vector2(1100, 410), 19)
 	_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; main._show_menu())
 
+
+# ================================================================== co-op: a course drawn on the map
+var map_ink: Control = null
+
+func map_strokes_changed() -> void:
+	if map_ink != null and is_instance_valid(map_ink):
+		map_ink.queue_redraw()
+
+## The chart's drawing layer in a co-op descent: drag to draw a line in your ink, right-click to wipe your own lines.
+## Lines belong to the room the company stands in; they are gone once it moves on. Rooms to click sit above this.
+class _ChartInk extends Control:
+	var ui: Node
+	var live := PackedVector2Array()
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_default_cursor_shape = Control.CURSOR_CROSS
+	func _gui_input(ev: InputEvent) -> void:
+		var co: Coop = ui.main.coop
+		if ev is InputEventMouseButton:
+			if ev.button_index == MOUSE_BUTTON_LEFT:
+				if ev.pressed:
+					live = PackedVector2Array([ev.position])
+				elif live.size() > 1:
+					co.stroke(live)
+					live = PackedVector2Array()
+				else:
+					live = PackedVector2Array()
+				queue_redraw()
+			elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
+				co.wipe_strokes()
+		elif ev is InputEventMouseMotion and not live.is_empty() and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			if live[live.size() - 1].distance_to(ev.position) > 4.0 and live.size() < 400:
+				live.append(ev.position)
+				queue_redraw()
+	func _draw() -> void:
+		var co: Coop = ui.main.coop
+		var at := String(Run.r.get("at", ""))
+		for st in co.strokes:
+			if String(st.at) == at and (st.pts as PackedVector2Array).size() > 1:
+				_line(st.pts, co.slot_ink(int(st.slot)))
+		if live.size() > 1:
+			_line(live, co.slot_ink(co.my_slot))
+	func _line(pts: PackedVector2Array, col: Color) -> void:
+		draw_polyline(pts, Color(col, 0.85), 4.0, true)
+		draw_circle(pts[pts.size() - 1], 4.5, Color(col, 0.85))   # a blot where the pen lifted
