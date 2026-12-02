@@ -22,8 +22,10 @@ K.keys(344, 520, 1.15, 7);
 // head
 K.cowl(274, 248, 128, dark(HAB, 0.1));
 a.limb([[264, 252], [256, 220]], [44, 40], { fill: SKIN, depth: 8, mottle: 0.4, hatch: 120 });
+a.layer('head', [258, 228]);
 const F = K.face({ x: 246, y: 168, k: 0.98, skin: SKIN, age: 0.7, nose: 'straight', brow: 0.35, mouth: 'set', eye: 'open', cheek: 0.05, jaw: 0.98, browCol: '#a8a8a4', iris: '#8a9aa0' });
 K.hair(F, 'crop', '#b8b8b4', 0.98);
+a.layer('body');
 // the iron pectoral cross on its thong
 a.raw(`<path d="M${F.p(-12, 48).join(' ')} Q236 300 240 328 M${F.p(16, 40).join(' ')} Q262 300 244 328" stroke="${INK}" stroke-width="1.2" fill="none"/>`);
 a.raw(`<path d="M242 326 L242 372 M228 340 L256 340" stroke="${INK}" stroke-width="8" stroke-linecap="square"/><path d="M242 326 L242 372 M228 340 L256 340" stroke="${G.iron}" stroke-width="4.6" stroke-linecap="square"/>`);
@@ -36,7 +38,9 @@ K.arm({ sh: [192, 268], el: [186, 392], wr: [252, 410], col: HAB, w: 0.95, skin:
     lines: [{ d: `M${bx + w} ${by - 4} L${bx + w + 4} ${by + h - 6}`, w: 3.4, col: RED }, { d: `M${bx + 14} ${by + 20} L${bx + w - 14} ${by + 16} L${bx + w - 12} ${by + 60} L${bx + 16} ${by + 64} Z`, w: 1.2, col: '#3a3430' }] });
 }
 K.arm({ sh: [334, 268], el: [334, 392], wr: [262, 418], col: HAB, w: 0.95, skin: GLOVE, hand: false, hatch: 120, wide: 0.75 });
+a.layer('arm', [262, 418]);
 K.hand([262, 418], GLOVE, [-1, -0.1], 1.1, 'rest');
+a.layer('body2');
 K.hand([236, 412], GLOVE, [-1, 0.05], 1.05, 'rest');
 a.raw(`<path d="M262 404 L268 432 M238 400 L242 424" stroke="#6a6460" stroke-width="2.4" opacity="0.9"/><path d="M232 418 l-20 2 M256 424 l-22 4" stroke="#5a5450" stroke-width="1.4"/>`);
 if (DETAIL) {
@@ -45,5 +49,6 @@ if (DETAIL) {
   a.raw(`<path d="M252 300 L252 780 M284 300 L284 780" stroke="#3a3636" stroke-width="1" opacity="0.6"/>`);
 }
 fs.mkdirSync('grim/keepers', { recursive: true });
-fs.writeFileSync(`grim/keepers/aldric${DETAIL ? '' : '_base'}.svg`, a.svg());
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/aldric', { loop: 'beads' }, null);
+else fs.writeFileSync('grim/keepers/aldric_base.svg', a.svg());
 console.log('aldric', DETAIL ? 'detail' : 'base');

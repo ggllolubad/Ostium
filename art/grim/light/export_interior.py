@@ -32,7 +32,26 @@ def main(room, game):
     if kp.get('flip'):
         Image.open(kpng).transpose(Image.FLIP_LEFT_RIGHT).save(kpng)
     EG.sprite_normals(kpng)
-    sprites.append({'id': 'keeper', 'png': 'keeper.png', 'pos': kp['origin'], 'z': kp['z'], 'over_cut': kp.get('over_cut')})
+    ks = {'id': 'keeper', 'png': 'keeper.png', 'pos': kp['origin'], 'z': kp['z'], 'over_cut': kp.get('over_cut')}
+    # a keeper drawn in parts (grim/keeperrig.js): one sprite per layer on the keeper's own canvas, each part's pivot
+    # and the work points in sprite px, so the game can set the keeper to work (2026-12-02)
+    rigf = os.path.join(ROOT, 'keepers', kp['sprite'] + '.rig.json')
+    if os.path.exists(rigf):
+        rig = json.load(open(rigf))
+        W0 = Image.open(kpng).width
+        fx = lambda pt: None if pt is None else [round(W0 - pt[0] * sc, 1) if kp.get('flip') else round(pt[0] * sc, 1), round(pt[1] * sc, 1)]
+        parts = []
+        for l in rig['layers']:
+            pf = os.path.join(out, 'keeper_%s.png' % l['name'])
+            subprocess.run(['rsvg-convert', '-z', str(sc), os.path.join(ROOT, 'keepers', '%s__%s.svg' % (kp['sprite'], l['name'])), '-o', pf], check=True)
+            if kp.get('flip'):
+                Image.open(pf).transpose(Image.FLIP_LEFT_RIGHT).save(pf)
+            EG.sprite_normals(pf)
+            parts.append({'name': l['name'], 'png': 'keeper_%s.png' % l['name'], 'pivot': fx(l['pivot'])})
+        an = rig.get('anim', {})
+        ks['parts'] = parts
+        ks['anim'] = dict(an, points={k: fx(v) for k, v in an.get('points', {}).items()})
+    sprites.append(ks)
     # the roster's resting heroes (guesthouse): one sprite per slot, cropped, positioned at the feet
     for r in J.get('roster', []):
         f = os.path.join(out, 'hero_%d.png' % r['slot'])

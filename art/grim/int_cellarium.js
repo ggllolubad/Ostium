@@ -6,7 +6,8 @@ const I = require('./interior')('cellarium', { width: 11, depth: 9, height: 4.2,
 const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addLight, stones, shade, planks, through, hot, outline, HOT, HW, D1, HT, prop, face, box, rod, seg3, candles, lantern, smoke, barrel, sack } = I;
 const DETAIL = process.env.PASS !== 'base';
 const WOOD = '#4a3624', WOODL = '#6a5034', WAX = '#d8ccaa';
-const KEEPER = { X: 0.6, Z: 4.45, h: 1.68, sprite: 'godric', label: 'Godric', figure: [195, 830] };
+// 2026-12-02: clear of the ladder (he stood in its rails)
+const KEEPER = { X: 1.12, Z: 4.45, h: 1.68, sprite: 'godric', label: 'Godric', figure: [195, 830] };
 const TB = { x0: -1.65, x1: -0.45, z: 4.2, y0: 0.8, y1: 1.85 };
 
 I.shell();

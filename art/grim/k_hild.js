@@ -28,11 +28,12 @@ a.raw(a.ground(270, 830, 175, 13));
 
 // ---------------------------------------------------------------- far arm (her right, leading edge), tongs hanging
 const tongs = () => {
-  const p0 = [136, 548], p1 = [114, 704], p2 = [140, 706];
-  a.raw(`<path d="M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]} M${p0[0] + 8} ${p0[1]} L${p2[0]} ${p2[1]}" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/>` +
-    `<path d="M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]} M${p0[0] + 8} ${p0[1]} L${p2[0]} ${p2[1]}" stroke="${G.iron}" stroke-width="4.2" stroke-linecap="round"/>` +
-    `<circle cx="${p0[0] + 4}" cy="${p0[1] + 28}" r="4.5" fill="${G.steelD}" stroke="${INK}" stroke-width="1.6"/>` +
-    `<path d="M${p1[0]} ${p1[1]} q-6 10 2 18 M${p2[0]} ${p2[1]} q6 10 -2 18" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  // held out over the anvil, the jaws closed on the billet's end (the billet lies at about 16..160, 452 on this canvas)
+  const p0 = [88, 462], p1 = [10, 450], p2 = [12, 462];
+  a.raw(`<path d="M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]} M${p0[0] + 4} ${p0[1] + 6} L${p2[0]} ${p2[1]}" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/>` +
+    `<path d="M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]} M${p0[0] + 4} ${p0[1] + 6} L${p2[0]} ${p2[1]}" stroke="${G.iron}" stroke-width="4.2" stroke-linecap="round"/>` +
+    `<circle cx="38" cy="456" r="4.5" fill="${G.steelD}" stroke="${INK}" stroke-width="1.6"/>` +
+    `<path d="M${p0[0] + 2} ${p0[1] + 2} l28 4 M${p0[0] + 4} ${p0[1] + 8} l26 0" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${p0[0] + 2} ${p0[1] + 2} l28 4 M${p0[0] + 4} ${p0[1] + 8} l26 0" stroke="${G.iron}" stroke-width="3" stroke-linecap="round"/>`);
 };
 // ---------------------------------------------------------------- legs: breeches to the knee, wool hose, clogs
 const leg = (hip, knee, ank, toe) => {
@@ -49,8 +50,8 @@ leg([302, 600], [318, 698], [318, 790], [266, 826]);
 // ---------------------------------------------------------------- the habit, kilted up: skirts hauled into the belt
 const hab = K.habit({ cx: 260, sh: 324, sw: 116, waist: 470, hem: 650, flare: 1.18, col: HAB, dirt: 0.15,
   folds: [[-0.7, -0.1], [-0.3, 0.05], [0.1, -0.05], [0.5, 0.06], [0.8, 0.1]] });
-K.arm({ sh: [168, 352], el: [146, 452], wr: [140, 540], col: HAB, w: 1.3, skin: SKIN, rolled: true, hand: 'fist', dir: [-0.2, 1], hatch: 120,
-  foreDecals: DETAIL ? lichten(148, 470, 1.6, 60) + lichten(144, 500, 1.9, 36, 2) + a.stain(142, 520, 10, '#2a1a10', 0.35) : '' });
+K.arm({ sh: [176, 352], el: [150, 438], wr: [112, 466], col: HAB, w: 1.3, skin: SKIN, rolled: true, hand: false, hatch: 120,
+  foreDecals: DETAIL ? lichten(146, 446, 2.6, 46) + lichten(132, 456, 2.9, 30, 2) + a.stain(124, 460, 10, '#2a1a10', 0.35) : '' });
 
 // the tucked-up hem: the skirts pulled to a bunch at the near hip, so the front rides high over the breeches
 a.shape({ d: smooth([[170, 470], [356, 470], [372, 560], [352, 640], [300, 610], [250, 596], [196, 620], [158, 600]], true, 0.4), fill: dark(HAB, 0.05), depth: 20, ink: 2, hatch: 70, mottle: 0.4, grime: 0.4,
@@ -59,6 +60,7 @@ a.shape({ d: smooth([[170, 470], [356, 470], [372, 560], [352, 640], [300, 610],
 // the bunched skirt tucked through the belt at the near hip
 a.shape({ d: smooth([[338, 452], [372, 450], [384, 480], [370, 520], [346, 506]], true, 0.4), fill: dark(HAB, 0.1), depth: 8, ink: 2, hatch: 70, mottle: 0.4, lines: [{ d: 'M346 460 Q360 480 352 504 M360 456 Q372 480 366 512', w: 1, op: 0.7 }] });
 tongs();
+K.hand([112, 466], SKIN, [-1, 0.05], 1.3 * 1.25, 'grip');
 
 // ---------------------------------------------------------------- the apron: heavy scorched leather, bib to the shins
 a.shape({ d: smooth([[214, 360], [292, 356], [300, 470], [330, 520], [338, 700], [300, 716], [240, 718], [196, 706], [196, 520], [210, 470]], true, 0.3), fill: APRON, depth: 22, ink: 2.4, hatch: 60, mottle: 0.55, grime: 0.6,
@@ -77,7 +79,8 @@ a.raw(`<path d="M316 470 L322 546" stroke="${INK}" stroke-width="8" stroke-linec
 K.cowl(268, 316, 160, dark(HAB, 0.1));
 a.limb([[256, 324], [252, 296]], [62, 58], { fill: SKIN, depth: 10, mottle: 0.5, hatch: 120, decals: a.stain(258, 316, 18, dark(SKIN, 0.4), 0.55) });
 
-// ---------------------------------------------------------------- head
+// ---------------------------------------------------------------- head (its own layer: she looks up from the work)
+a.layer('head', [252, 304]);
 const F = K.face({ x: 248, y: 252, k: 1.06, skin: SKIN, age: 0.6, nose: 'round', brow: 0.9, mouth: 'set', eye: 'narrow', cheek: 0.7, jaw: 1.15, browCol: '#7a7670',
   scars: DETAIL ? [[[-30, 18], [-24, 22], [-20, 20]], [[6, -32], [12, -24]]] : [] });
 K.hair(F, 'static', HAIR, 1.06);
@@ -91,37 +94,43 @@ K.hair(F, 'static', HAIR, 1.06);
   }
 }
 
-// ---------------------------------------------------------------- near arm (her left): hand at the shoulder, the hammer laid back over it
-// the arm first, then the hammer laid over the shoulder, then the fist closed on the haft
-K.arm({ sh: [344, 340], el: [368, 436], wr: [326, 362], col: HAB, w: 1.3, skin: SKIN, rolled: true, hand: false, hatch: 120,
-  foreDecals: DETAIL ? lichten(344, 420, -1.9, 50) + lichten(336, 400, -2.2, 30, 2) : '' });
+// ---------------------------------------------------------------- near arm (her left), drawn at the moment of the blow: the
+// sledge's face on the billet. Its own layer, turning at the shoulder: the game lifts it overhead and brings it down.
+a.layer('arm', [344, 340]);
+const HIT = [100, 452];
+K.arm({ sh: [344, 340], el: [270, 414], wr: [198, 438], col: HAB, w: 1.3, skin: SKIN, rolled: true, hand: false, hatch: 120,
+  foreDecals: DETAIL ? lichten(256, 420, 3.0, 48) + lichten(236, 428, 2.7, 30, 2) : '' });
+if (DETAIL) a.shape({ d: smooth([[330, 330], [360, 336], [362, 362], [334, 362]], true, 0.2), fill: '#5a5046', depth: 3, ink: 1.2, hatch: 120, core: false,
+  lines: [{ d: 'M330 333 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3', w: 0.8, op: 0.8 }] });
 {
-  const hand = [324, 350], end = [412, 262], butt = [280, 410];
+  const butt = [236, 434], hand = [198, 438], end = [112, 442];
   a.shape({ d: limb([butt, hand, end], [11, 12, 13]), fill: G.wood, depth: 4, ink: 1.8, hatch: 20, core: false, tex: 'url(#grain)', texOp: 0.5 });
-  const hx = end[0], hy = end[1];
-  a.shape({ d: smooth([[hx - 30, hy - 26], [hx + 4, hy - 34], [hx + 34, hy - 20], [hx + 40, hy - 4], [hx + 10, hy + 12], [hx - 26, hy + 4]], true, 0.25), fill: G.iron, depth: 10, ink: 2.2, hatch: 30, mottle: 0.5,
-    decals: a.stain(hx + 10, hy - 6, 12, G.rust, 0.5) + (DETAIL ? `<path d="M${hx + 34} ${hy - 20} L${hx + 40} ${hy - 4}" stroke="#d8d4c8" stroke-width="2" opacity="0.7"/>` : '') });
+  // the sledge's head stands across the haft, its striking face down on the billet
+  const hx = HIT[0], hy = HIT[1];
+  a.shape({ d: smooth([[hx - 15, hy - 52], [hx + 13, hy - 54], [hx + 17, hy - 30], [hx + 15, hy - 2], [hx - 15, hy], [hx - 18, hy - 28]], true, 0.2), fill: G.iron, depth: 10, ink: 2.2, hatch: 30, mottle: 0.5,
+    decals: a.stain(hx, hy - 30, 12, G.rust, 0.5) + (DETAIL ? `<path d="M${hx - 14} ${hy - 1} L${hx + 14} ${hy - 3}" stroke="#d8d4c8" stroke-width="2" opacity="0.7"/>` : '') });
+  // cord bound round the haft below the head
+  if (DETAIL) a.raw(`<path d="M126 436 l0 12 M132 436 l0 12 M138 436 l0 12 M144 436 l0 12" stroke="${INK}" stroke-width="3"/><path d="M126 436 l0 12 M132 436 l0 12 M138 436 l0 12 M144 436 l0 12" stroke="#8a7a5a" stroke-width="1.6"/>`);
 }
-K.hand([326, 362], SKIN, [-0.3, -1], 1.3 * 1.25, 'grip');
+K.hand([198, 438], SKIN, [-1, 0.1], 1.3 * 1.25, 'grip');
+a.layer('body2');
 
 // ---------------------------------------------------------------- detail pass: soot, burns, wear, the static she carries
 if (DETAIL) {
   const p = F.p;
-  // soot wiped across the cheek and brow, sweat sheen on the nose and forehead
-  a.raw(`<g opacity="0.55">${a.stain(...p(-14, 12), 12, '#1a120c', 0.6)}${a.stain(...p(4, -26), 10, '#1a120c', 0.5)}</g>` +
-    `<path d="M${p(-36, -2).join(' ')} q-2 4 -1 7" stroke="#fff4e0" stroke-width="1.4" opacity="0.55" fill="none"/><path d="M${p(-22, -30).join(' ')} q6 -3 12 -2" stroke="#fff4e0" stroke-width="1.2" opacity="0.45" fill="none"/>`);
+  a.layer('body');
   // burn holes and scorch along the kilted skirts and sleeves, a darned patch on the near shoulder
   let burns = '';
-  for (const [x, y, r] of [[166, 580], [352, 600], [176, 640], [362, 520], [150, 420], [380, 400]].map(q => [...q, 3 + R() * 4]))
+  for (const [x, y, r] of [[166, 580], [352, 600], [176, 640], [362, 520], [222, 520]].map(q => [...q, 3 + R() * 4]))
     burns += `<path d="${blob(x, y, r * 2.4, R, 8, 0.5)}" fill="#1a120c" opacity="0.45"/><path d="${blob(x, y, r, R, 7, 0.5)}" fill="#0a0604" stroke="#6a3a1a" stroke-width="0.8"/>`;
   a.raw(burns);
-  a.shape({ d: smooth([[352, 330], [380, 334], [384, 360], [356, 362]], true, 0.2), fill: '#5a5046', depth: 3, ink: 1.2, hatch: 120, core: false,
-    lines: [{ d: 'M352 333 l4 3 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3', w: 0.8, op: 0.8 }, { d: 'M356 362 l4 -3 l4 3 l4 -3 l4 3 l4 -3 l4 3', w: 0.8, op: 0.8 }] });
   // rivets at the apron corners, a hot-iron brand on the bib: the order's door
   a.raw([[218, 366], [290, 362], [206, 474], [300, 472]].map(([x, y]) => a.rivet(x, y, 2.6)).join('') +
     `<path d="M244 400 L244 384 Q254 374 264 384 L264 400 Z" fill="none" stroke="#1a0e08" stroke-width="2.6" opacity="0.8"/>`);
-  // the haft bound with cord below the head, and a leather cuff on the near wrist
-  a.raw(`<path d="M382 300 l10 -8 M378 306 l10 -8 M374 312 l10 -8 M370 318 l10 -8" stroke="${INK}" stroke-width="3"/><path d="M382 300 l10 -8 M378 306 l10 -8 M374 312 l10 -8 M370 318 l10 -8" stroke="#8a7a5a" stroke-width="1.6"/>`);
+  a.layer('head');
+  // soot wiped across the cheek and brow, sweat sheen on the nose and forehead
+  a.raw(`<g opacity="0.55">${a.stain(...p(-14, 12), 12, '#1a120c', 0.6)}${a.stain(...p(4, -26), 10, '#1a120c', 0.5)}</g>` +
+    `<path d="M${p(-36, -2).join(' ')} q-2 4 -1 7" stroke="#fff4e0" stroke-width="1.4" opacity="0.55" fill="none"/><path d="M${p(-22, -30).join(' ')} q6 -3 12 -2" stroke="#fff4e0" stroke-width="1.2" opacity="0.45" fill="none"/>`);
   // static: a few cold blue-white threads crawling in the hair (emissive in the lit scene)
   let st = '';
   for (let i = 0; i < 6; i++) { const t = Math.PI * (1.0 + R() * 0.95), c = p(8, -6), r0 = 40 + R() * 10, r1 = r0 + 14 + R() * 12; let d = `M${f(c[0] + Math.cos(t) * r0)} ${f(c[1] + Math.sin(t) * r0)}`;
@@ -130,5 +139,7 @@ if (DETAIL) {
   a.raw(`<g class="em">${st}</g>`);
 }
 
-fs.writeFileSync(`grim/keepers/hild${DETAIL ? '' : '_base'}.svg`, a.svg());
+const KR = require('./keeperrig');
+if (DETAIL) KR.write(a, 'grim/keepers/hild', { loop: 'strike', points: { hit: HIT }, over: ['arm'] });
+else fs.writeFileSync('grim/keepers/hild_base.svg', a.svg());
 console.log('hild', DETAIL ? 'detail' : 'base');

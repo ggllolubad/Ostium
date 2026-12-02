@@ -13,7 +13,6 @@ const SKIN = '#c49a7c', HAB = '#46423c', LINEN = '#b9ae94', WIMPLE = '#d6ccb4', 
 
 a.raw(a.ground(270, 830, 160, 12));
 // the whole figure leans forward over the table: everything is drawn in a group tipped about the feet
-a.raw('<g transform="rotate(-7 280 830)">');
 const lean = s => s;
 
 // ---------------------------------------------------------------- far arm first (her right, the leading edge), hand flat on the table
@@ -64,6 +63,7 @@ a.shape({ d: smooth([[168, 462], [362, 458], [364, 478], [166, 482]], true, 0.2)
 // ---------------------------------------------------------------- shoulders, neck, the vinegar cloth, head
 K.cowl(268, 318, 150, dark(HAB, 0.1));
 a.limb([[256, 330], [250, 298]], [56, 52], { fill: SKIN, depth: 10, mottle: 0.5, hatch: 120, decals: a.stain(258, 322, 16, dark(SKIN, 0.4), 0.55) });
+a.layer('head', [252, 306]);
 const F = K.face({ x: 240, y: 246, k: 1.0, skin: SKIN, age: 0.32, nose: 'straight', brow: 0.55, mouth: 'set', eye: 'narrow', cheek: 0.25, jaw: 1.08, browCol: '#5a4a3a',
   scars: [] });
 // sunken eyes: hollow shadow under the brow and a dark crescent beneath
@@ -71,6 +71,7 @@ a.raw(a.stain(...F.p(-18, -6), 11, '#3a2018', 0.5) + `<path d="M${F.p(-25, -1).j
 // the mouth pulled a little to one side: the humour, kept to herself
 a.raw(`<path d="M${F.p(-14, 27).join(' ')} q3 -2 5 -5" stroke="${INK}" stroke-width="1.3" fill="none"/>`);
 K.wimple(F, WIMPLE, '#2e2a26', 1.0);
+a.layer('body');
 // the vinegar cloth: a yellowed rag knotted at the throat over the wimple's chin band
 a.shape({ d: smooth([[208, 300], [246, 296], [282, 306], [286, 322], [246, 318], [210, 320]], true, 0.4), fill: VINEGAR, depth: 5, ink: 1.6, hatch: 60, mottle: 0.5, grime: 0.4, decals: a.stain(240, 312, 10, '#7a6020', 0.5) });
 a.shape({ d: smooth([[224, 314], [240, 312], [244, 326], [236, 350], [228, 356], [218, 340]], true, 0.4), fill: dark(VINEGAR, 0.08), depth: 4, ink: 1.4, hatch: 60, lines: [{ d: 'M228 318 L230 350', w: 0.8, op: 0.6 }] });
@@ -80,18 +81,30 @@ a.raw(`<circle cx="236" cy="316" r="6" fill="${dark(VINEGAR, 0.15)}" stroke="${I
 const tips = (hand, s = 1) => '';
 K.arm({ sh: [172, 344], el: [140, 432], wr: [110, 500], col: HAB, w: 1.15, skin: SKIN, rolled: true, hand: 'rest', dir: [-1, 0.28], hatch: 120,
   foreDecals: a.stain(128, 470, 8, '#6a2a14', 0.4) + (DETAIL ? `<path d="M136 452 q-6 10 -12 14" stroke="${dark(SKIN, 0.35)}" stroke-width="1" fill="none"/>` : '') });
-K.arm({ sh: [350, 344], el: [324, 438], wr: [252, 504], col: HAB, w: 1.2, skin: SKIN, rolled: true, hand: 'rest', dir: [-1, 0.22], hatch: 120,
-  foreDecals: a.stain(290, 470, 10, '#6a2a14', 0.45) + (DETAIL ? `<path d="M304 452 q-10 6 -24 10 M296 470 q-10 4 -20 6" stroke="${dark(SKIN, 0.35)}" stroke-width="1" fill="none"/>` : '') });
+// a stone mortar on the table before her, half full of crushed leaves (2026-12-02: she grinds while she talks)
+a.shape({ d: smooth([[204, 478], [270, 476], [266, 500], [256, 514], [218, 516], [208, 500]], true, 0.4), fill: '#8a8476', depth: 10, ink: 2, hatch: 30, mottle: 0.5, grime: 0.4,
+  decals: a.stain(236, 506, 12, '#4a5a34', 0.4), lines: [{ d: 'M212 498 Q236 504 262 498', w: 1, op: 0.6 }] });
+a.raw(`<ellipse cx="237" cy="478" rx="33" ry="7" fill="#3a3a2a" stroke="${INK}" stroke-width="2"/><ellipse cx="236" cy="479" rx="24" ry="4" fill="#5a6a3a"/>` + Array.from({ length: 7 }, () => `<circle cx="${f(220 + R() * 34)}" cy="${f(477 + R() * 4)}" r="1.4" fill="#7a8a4a"/>`).join(''));
+// the near arm grinds: its own layer, turning at the shoulder
+a.layer('arm', [350, 344]);
+K.arm({ sh: [350, 344], el: [328, 436], wr: [250, 444], col: HAB, w: 1.2, skin: SKIN, rolled: true, hand: false, hatch: 120,
+  foreDecals: a.stain(290, 446, 10, '#6a2a14', 0.45) + (DETAIL ? `<path d="M304 440 q-10 6 -24 8" stroke="${dark(SKIN, 0.35)}" stroke-width="1" fill="none"/>` : '') });
+a.raw(`<path d="M244 436 L238 482" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M244 436 L238 482" stroke="#a8a294" stroke-width="8" stroke-linecap="round"/><path d="M243 440 L240 470" stroke="#d8d2c4" stroke-width="2" opacity="0.6"/>`);
+K.hand([250, 444], SKIN, [-0.12, 1], 1.2 * 1.25, 'grip');
+a.layer('body2');
 // the pins that hold the rolled sleeves, and the frost-scarred fingertips
 if (DETAIL) {
-  for (const [x, y] of [[150, 430], [318, 434]]) a.raw(`<path d="M${x - 10} ${y - 6} L${x + 10} ${y + 2}" stroke="${INK}" stroke-width="2.4"/><path d="M${x - 10} ${y - 6} L${x + 10} ${y + 2}" stroke="#c8c4b8" stroke-width="1.2"/>`);
+  for (const [x, y] of [[150, 430]]) a.raw(`<path d="M${x - 10} ${y - 6} L${x + 10} ${y + 2}" stroke="${INK}" stroke-width="2.4"/><path d="M${x - 10} ${y - 6} L${x + 10} ${y + 2}" stroke="#c8c4b8" stroke-width="1.2"/>`);
   // grey-green frost at the fingertips: the Hollow Barrow's mark
-  for (const [x, y] of [[80, 512], [222, 513]]) a.raw(Array.from({ length: 4 }, (_, i) => `<circle cx="${f(x + (R() - 0.5) * 6)}" cy="${f(y - 8 + i * 5)}" r="3.2" fill="${FROST}" opacity="0.75"/>`).join(''));
+  for (const [x, y] of [[80, 512]]) a.raw(Array.from({ length: 4 }, (_, i) => `<circle cx="${f(x + (R() - 0.5) * 6)}" cy="${f(y - 8 + i * 5)}" r="3.2" fill="${FROST}" opacity="0.75"/>`).join(''));
   // a smear of blood up the near forearm, and the apron's corner tucked into the belt
-  a.raw(a.stain(282, 486, 7, G.blood, 0.55));
+  a.layer('arm');
+  a.raw(a.stain(300, 444, 7, G.blood, 0.55));
+  a.raw(`<path d="M308 434 L328 442" stroke="${INK}" stroke-width="2.4"/><path d="M308 434 L328 442" stroke="#c8c4b8" stroke-width="1.2"/>`);
+  a.layer('body2');
 }
-a.raw('</g>');
 
 fs.mkdirSync('grim/keepers', { recursive: true });
-fs.writeFileSync(`grim/keepers/wenna${DETAIL ? '' : '_base'}.svg`, a.svg());
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/wenna', { loop: 'grind' }, [-7, 280, 830]);
+else fs.writeFileSync('grim/keepers/wenna_base.svg', a.svg());
 console.log('wenna', DETAIL ? 'detail' : 'base');

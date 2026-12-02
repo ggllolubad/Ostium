@@ -25,12 +25,15 @@ K.keys(338, 494, 0.85, 5);
 K.badge(214, 360, 1.1);
 // head: the least detail of anyone in the game
 a.limb([[262, 300], [256, 272]], [46, 42], { fill: SKIN, depth: 8, mottle: 0.2, hatch: 120 });
+a.layer('head', [258, 282]);
 const F = K.face({ x: 248, y: 230, k: 0.98, skin: SKIN, age: 0.15, nose: 'snub', brow: 0.15, mouth: 'smile', eye: 'narrow', cheek: 0, jaw: 1.0, browCol: '#6a5a4a', plain: true });
 K.hair(F, 'combed', '#5a4a3a', 0.98);
+a.layer('body');
 // near arm: the guest book clamped under it against the side
 a.shape({ d: 'M316 346 L384 352 L378 438 L312 432 Z', fill: '#4a2a1c', depth: 6, ink: 2, hatch: 30, spec: ['M320 352 L378 358'], specOp: 0.3, lines: [{ d: 'M384 354 L378 436', w: 3, col: '#d8ccb0' }] });
 K.arm({ sh: [326, 316], el: [340, 420], wr: [318, 470], col: TUNIC, w: 1.0, skin: SKIN, hand: false, hatch: 120, wide: 0.7 });
 K.hand([318, 470], SKIN, [-0.3, 1], 1.15, 'grip');
+a.layer('arm', [208, 318]);
 // far arm: held out to the left at chest height, the lantern hanging from the hand, lit
 K.arm({ sh: [208, 318], el: [166, 400], wr: [116, 390], col: TUNIC, w: 1.0, skin: SKIN, hand: false, hatch: 120, wide: 0.7 });
 K.hand([116, 390], SKIN, [-1, -0.2], 1.1, 'fist');
@@ -43,5 +46,6 @@ K.hand([116, 390], SKIN, [-1, -0.2], 1.1, 'fist');
     `<path d="M${x} ${y - s} L${x} ${y + s * 0.6} M${x - s * 0.42} ${y - s * 0.2} L${x + s * 0.42} ${y - s * 0.2}" stroke="${INK}" stroke-width="1.6"/><path d="M${x - s * 0.5} ${y + s * 0.6} L${x + s * 0.5} ${y + s * 0.6} L${x + s * 0.4} ${y + s * 0.8} L${x - s * 0.4} ${y + s * 0.8} Z" fill="#2a2622" stroke="${INK}" stroke-width="1.8"/>`);
 }
 fs.mkdirSync('grim/keepers', { recursive: true });
-fs.writeFileSync(`grim/keepers/hosteller${DETAIL ? '' : '_base'}.svg`, a.svg());
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/hosteller', { loop: 'stir', amp: 3, speed: 1.1 }, null);
+else fs.writeFileSync('grim/keepers/hosteller_base.svg', a.svg());
 console.log('hosteller', DETAIL ? 'detail' : 'base');

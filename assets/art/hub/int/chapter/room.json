@@ -16,7 +16,39 @@
     329
    ],
    "z": 4.75,
-   "over_cut": null
+   "over_cut": null,
+   "parts": [
+    {
+     "name": "body",
+     "png": "keeper_body.png",
+     "pivot": null
+    },
+    {
+     "name": "head",
+     "png": "keeper_head.png",
+     "pivot": [
+      125.6,
+      111.0
+     ]
+    },
+    {
+     "name": "arm",
+     "png": "keeper_arm.png",
+     "pivot": [
+      127.5,
+      203.5
+     ]
+    },
+    {
+     "name": "body2",
+     "png": "keeper_body2.png",
+     "pivot": null
+    }
+   ],
+   "anim": {
+    "loop": "beads",
+    "points": {}
+   }
   }
  ],
  "hotspots": {

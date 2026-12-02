@@ -12,7 +12,6 @@ const DETAIL = process.env.PASS !== 'base';
 const SKIN = '#cf9a80', HAB = '#3a2a1e', FUR = '#8a7458', HAIR = '#5a4a3a';
 
 a.raw(a.ground(270, 830, 170, 12));
-a.raw('<g transform="rotate(-8 280 830)">');
 // feet in soft good leather shoes
 for (const [x, t] of [[230, 196], [310, 266]]) a.shape({ d: smooth([[x + 18, 800], [x + 22, 826], [t - 4, 828], [t - 12, 818], [x - 18, 806]], true, 0.4), fill: '#3a281a', depth: 6, hatch: 20, ink: 1.8, spec: [`M${t + 4} 816 L${x} 812`], specOp: 0.4 });
 // the habit: wide, well cut, falling in heavy folds over the belly
@@ -41,6 +40,7 @@ K.badge(232, 470, 1.1);
 // ---------------------------------------------------------------- shoulders, the cowl, the head
 K.cowl(272, 326, 168, dark(HAB, 0.08));
 a.limb([[262, 340], [256, 322]], [70, 66], { fill: SKIN, depth: 10, mottle: 0.5, hatch: 120 });
+a.layer('head', [256, 330]);
 const F = K.face({ x: 244, y: 270, k: 1.14, skin: SKIN, age: 0.45, nose: 'round', brow: 0.35, mouth: 'smile', eye: 'narrow', cheek: 0.9, jaw: 1.28, browCol: '#4a3a2a', iris: '#2a2a1a' });
 // the double chin and the fat of the neck folding over the collar
 a.shape({ d: smooth([F.p(-26, 44), F.p(-14, 58), F.p(6, 62), F.p(22, 50), F.p(18, 40), F.p(2, 50), F.p(-14, 50)], true, 0.5), fill: SKIN, depth: 6, ink: 1.4, hatch: 120, mottle: 0.5, decals: a.stain(...F.p(-4, 56), 8, '#a86a5a', 0.4) });
@@ -57,6 +57,7 @@ a.raw(`<path d="M${F.p(-20, 56).join(' ')} Q214 380 214 404 M${F.p(14, 46).join(
 for (const cx of [212, 240]) a.raw(`<circle cx="${cx}" cy="410" r="9" fill="#8a9a9a" fill-opacity="0.35" stroke="${INK}" stroke-width="2"/><path d="M${cx - 4} 406 l4 -3" stroke="#e8f0f0" stroke-width="1.4" opacity="0.8"/>`);
 a.raw(`<path d="M221 410 l10 0" stroke="${INK}" stroke-width="2"/>`);
 
+a.layer('body');
 // ---------------------------------------------------------------- arms: forward and down, hands spread flat on the ledger, fur at the cuffs
 const furCuff = (el, wr, w) => {
   const ang = Math.atan2(wr[1] - el[1], wr[0] - el[0]) + Math.PI / 2, l = Math.hypot(wr[0] - el[0], wr[1] - el[1]), x = wr[0] - (wr[0] - el[0]) / l * 4, y = wr[1] - (wr[1] - el[1]) / l * 4 + 8;
@@ -67,17 +68,22 @@ const furCuff = (el, wr, w) => {
 };
 K.arm({ sh: [176, 352], el: [136, 444], wr: [100, 516], col: HAB, w: 1.25, skin: SKIN, hand: 'rest', dir: [-1, 0.2], hatch: 120, wide: 1.2 });
 furCuff([136, 444], [100, 516], 76);
-K.arm({ sh: [350, 350], el: [330, 452], wr: [250, 520], col: HAB, w: 1.3, skin: SKIN, hand: 'rest', dir: [-1, 0.18], hatch: 120, wide: 1.2 });
+a.layer('arm', [350, 350]);
+// the near hand writes: a goose quill in it, the nib on the ledger (2026-12-02)
+K.arm({ sh: [350, 350], el: [330, 452], wr: [250, 520], col: HAB, w: 1.3, skin: SKIN, hand: false, hatch: 120, wide: 1.2 });
+a.raw(`<path d="M232 540 L262 500" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="${smooth([[252, 512], [270, 486], [300, 446], [284, 484], [262, 508]], true, 0.4)}" fill="#e8e0d0" stroke="${INK}" stroke-width="1.4"/><path d="M262 508 L296 452" stroke="${INK}" stroke-width="0.8"/><circle cx="232" cy="541" r="2" fill="#141418"/>`);
+K.hand([250, 520], SKIN, [-1, 0.18], 1.3 * 1.25, 'grip');
 furCuff([330, 452], [250, 520], 80);
 // the seal ring on the near hand, an ink-stained thumb
 a.raw(`<rect x="210" y="516" width="9" height="7" rx="2" fill="${G.gold}" stroke="${INK}" stroke-width="1.4"/><circle cx="228" cy="506" r="4" fill="#1a1a2a" opacity="0.7"/>`);
 if (DETAIL) {
   // the sleeve's better wool shows a fine twill and a single darn he would deny
   a.raw(`<path d="M300 400 l8 4 l-2 6 l8 4" stroke="${mix(HAB, '#8a7a5a', 0.5)}" stroke-width="1.2" fill="none"/>` + a.stain(330, 470, 10, '#1a1008', 0.4));
+  a.layer('body');
   // a drip of candle wax on the belly, crumbs
   a.raw(`<path d="M290 470 q2 6 0 10" stroke="#e8dcc0" stroke-width="3" stroke-linecap="round" opacity="0.8"/>` + Array.from({ length: 6 }, () => `<circle cx="${f(220 + R() * 80)}" cy="${f(420 + R() * 60)}" r="1.4" fill="#c8b48a" opacity="0.8"/>`).join(''));
 }
-a.raw('</g>');
 fs.mkdirSync('grim/keepers', { recursive: true });
-fs.writeFileSync(`grim/keepers/fenn${DETAIL ? '' : '_base'}.svg`, a.svg());
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/fenn', { loop: 'write' }, [-8, 280, 830]);
+else fs.writeFileSync('grim/keepers/fenn_base.svg', a.svg());
 console.log('fenn', DETAIL ? 'detail' : 'base');

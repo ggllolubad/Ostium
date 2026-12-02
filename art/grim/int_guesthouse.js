@@ -8,7 +8,8 @@ const { a, R, P, K, pp, f, G, INK, mix, dark, light, smooth, blob, PLW, EM, addL
 const DETAIL = process.env.PASS !== 'base';
 const Pr = require('./props')(I);
 const WOOD = '#4a3624', WOODL = '#6a5034', WOOL = '#5a4e40';
-const KEEPER = { X: 2.05, Z: 4.55, h: 1.7, sprite: 'hosteller', label: 'The Hosteller', figure: [170, 830] };
+// 2026-12-02: out from in front of his own fire: by the guest book, his lantern held out over the long table
+const KEEPER = { X: 0.3, Z: 4.2, h: 1.7, sprite: 'hosteller', label: 'The Hosteller', figure: [170, 830] };
 // the roster's rest spots: feet position and depth; the game fills them with whoever is not in the party
 const ROSTER = [{ X: -3.75, Z: 6.25, name: 'hexweaver', flip: false }, { X: -1.75, Z: 6.0, name: 'alchemist', flip: false }, { X: 4.3, Z: 6.0, name: 'duelist', flip: false }];
 
@@ -130,7 +131,7 @@ prop(4.25, () => {
 });
 // the Hosteller's lantern, held out over the desk
 addLight(KEEPER.X - 0.45, 1.0, KEEPER.Z - 0.2, 0.7, 3.5, [1.0, 0.72, 0.42]);
-addLight(KEEPER.X + 0.4, 1.1, KEEPER.Z + 0.9, 0.7, 3.0, [1.0, 0.56, 0.26]);    // the fire's heat on his back and side
+addLight(2.45, 0.7, 5.3, 0.8, 3.4, [1.0, 0.56, 0.26]);    // the fire's heat, from the hearth itself
 addLight(-1.95, 1.9, 5.8, 0.35, 3.0, [1.0, 0.62, 0.3]);                        // the alchemist's flame
 if (DETAIL) prop(3.7, () => {
   // a dropped blanket, mugs on the boards, a bucket of ash by the hearth, ash spilled in a fan

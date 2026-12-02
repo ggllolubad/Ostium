@@ -18,6 +18,7 @@ var hover_id := ""
 var panel: Control = null
 var input_on := false
 var guests: Array = []     # roster heroes resting in the Guesthouse, by rest slot
+var keepers: Array = []    # the room's KeeperFigure parts (each copy), told when the player looks at the keeper
 var panel_spot := ""       # the hotspot that opens this room's panel (lessons point at it)
 
 const GARTH := "res://assets/art/hub/garth/"
@@ -90,6 +91,7 @@ func show_garth() -> void:
 		if p.z <= mz:
 			_garth_hero(p, company)
 	_layer(GARTH, "fg")
+	_garth_life()
 	var J: Dictionary = Lighting._json(GARTH + "garth_hotspots.json")
 	var hs: Dictionary = J.get("hotspots", {})
 	var order := []
@@ -115,6 +117,111 @@ func show_garth() -> void:
 			# back in the garth after the Guesthouse, before the first descent: every door, one line each; each keeper
 			# still explains their room in full the first time it is entered (Cole, 2026-12-02)
 			Tutor.offer("abbey_tour")
+
+# ------------------------------------------------------------------ the garth's own life (2026-12-02)
+const BRAZIER_AT := Vector2(642, 556)   # the brazier's bowl, from grim/garth.js (BRAZIER at X -1.1, Z 5.3)
+
+## Embers and smoke rising off the brazier, and crows crossing the sky now and then.
+func _garth_life() -> void:
+	var soft := GradientTexture2D.new()
+	soft.fill = GradientTexture2D.FILL_RADIAL
+	soft.fill_from = Vector2(0.5, 0.5)
+	soft.fill_to = Vector2(1.0, 0.5)
+	soft.width = 64
+	soft.height = 64
+	var sg := Gradient.new()
+	sg.set_color(0, Color(1, 1, 1, 1))
+	sg.set_color(1, Color(1, 1, 1, 0))
+	soft.gradient = sg
+	# smoke: slow grey puffs that widen as they climb and lean east with the forge smoke
+	var sm := CPUParticles2D.new()
+	sm.position = BRAZIER_AT + Vector2(0, -36)
+	sm.texture = soft
+	sm.amount = 14
+	sm.lifetime = 6.0
+	sm.preprocess = 6.0
+	sm.direction = Vector2(0.15, -1)
+	sm.spread = 10.0
+	sm.initial_velocity_min = 22.0
+	sm.initial_velocity_max = 34.0
+	sm.gravity = Vector2(6, -2)
+	sm.scale_amount_min = 0.5
+	sm.scale_amount_max = 0.8
+	var sc := Curve.new()
+	sc.add_point(Vector2(0, 0.4))
+	sc.add_point(Vector2(1, 2.6))
+	sm.scale_amount_curve = sc
+	var sgr := Gradient.new()
+	sgr.set_color(0, Color(0.16, 0.14, 0.13, 0.0))
+	sgr.add_point(0.15, Color(0.18, 0.16, 0.15, 0.32))
+	sgr.set_color(sgr.get_point_count() - 1, Color(0.2, 0.19, 0.18, 0.0))
+	sm.color_ramp = sgr
+	world.add_child(sm)
+	# embers: sparks lifted by the heat, flickering out on the way up
+	var em := CPUParticles2D.new()
+	em.position = BRAZIER_AT + Vector2(0, -22)
+	em.amount = 18
+	em.lifetime = 1.8
+	em.preprocess = 2.0
+	em.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	em.emission_rect_extents = Vector2(26, 4)
+	em.direction = Vector2(0, -1)
+	em.spread = 18.0
+	em.initial_velocity_min = 40.0
+	em.initial_velocity_max = 95.0
+	em.gravity = Vector2(10, -12)
+	em.scale_amount_min = 1.0
+	em.scale_amount_max = 2.2
+	var eg := Gradient.new()
+	eg.set_color(0, Color(1.0, 0.85, 0.45, 1.0))
+	eg.add_point(0.5, Color(1.0, 0.45, 0.12, 0.8))
+	eg.set_color(eg.get_point_count() - 1, Color(0.6, 0.15, 0.05, 0.0))
+	em.color_ramp = eg
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	em.material = add
+	world.add_child(em)
+	# crows: one now and then, or a few together, crossing high over the garth
+	var flock := Node2D.new()
+	world.add_child(flock)
+	var t := Timer.new()
+	t.wait_time = randf_range(3.0, 7.0)
+	t.one_shot = true
+	flock.add_child(t)
+	t.timeout.connect(func():
+		var n := 1 if randf() < 0.6 else randi_range(2, 4)
+		var dir := 1.0 if randf() < 0.5 else -1.0
+		var y0 := randf_range(30.0, 190.0)
+		for i in n:
+			_crow(flock, dir, y0 + randf_range(-30, 30), i * randf_range(0.2, 0.6))
+		t.start(randf_range(9.0, 22.0)))
+	t.autostart = true
+
+func _crow(parent: Node, dir: float, y: float, delay: float) -> void:
+	var frames := [Lighting.tex_at(GARTH + "crow_0.png"), Lighting.tex_at(GARTH + "crow_1.png"), Lighting.tex_at(GARTH + "crow_2.png")]
+	if frames[0] == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = frames[1]
+	s.flip_h = dir < 0
+	var k := randf_range(0.42, 0.7)
+	s.scale = Vector2(k, k)
+	s.modulate = Color(0.62, 0.6, 0.58)
+	s.position = Vector2(-60 if dir > 0 else 1660, y)
+	parent.add_child(s)
+	var speed := randf_range(150.0, 230.0)
+	var dur := 1720.0 / speed
+	var tw := s.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_property(s, "position", s.position + Vector2(dir * 1720.0, randf_range(-60, 40)), dur)
+	tw.tween_callback(s.queue_free)
+	# wingbeats with glides between them
+	var ph := randf() * 10.0
+	var beat := func(_v: float):
+		var tt := Time.get_ticks_msec() / 1000.0 + ph
+		var glide := fmod(tt, 3.0) > 1.9
+		s.texture = frames[1] if glide else frames[[0, 1, 2, 1][int(tt * 9.0) % 4]]
+	s.create_tween().set_loops().tween_method(beat, 0.0, 1.0, 0.1)
 
 func _garth_hero(p: Dictionary, company: Array) -> void:
 	# the company as they look in a fight: each slot draws its hero's own figure, standing where the old painting stood
@@ -158,13 +265,22 @@ func show_room(room: String) -> void:
 					_room_sprite(dir, s, -1)
 		else:
 			_room_sprite(dir, s, -1)
-	_room_sprite(dir, keeper, -1)
+	keepers = []
+	if keeper.has("parts"):
+		_keeper_parts(dir, keeper, "main", -1)
+	else:
+		_room_sprite(dir, keeper, -1)
 	if "mid" in R.layers:
 		_layer(dir, "mid")
 		if keeper.get("over_cut") != null:
-			_room_sprite(dir, keeper, int(keeper.over_cut))
+			if keeper.has("parts"):
+				_keeper_parts(dir, keeper, "main", int(keeper.over_cut))
+			else:
+				_room_sprite(dir, keeper, int(keeper.over_cut))
 	if "fg" in R.layers:
 		_layer(dir, "fg")
+	if keeper.has("parts") and not (keeper.get("anim", {}).get("over", []) as Array).is_empty():
+		_keeper_parts(dir, keeper, "over", -1)   # what the keeper holds above the counter or anvil, over the foreground
 	var hs: Dictionary = R.hotspots
 	var order := ["keeper"]
 	for k in hs:
@@ -186,6 +302,21 @@ func show_room(room: String) -> void:
 	Tutor.event("room:" + room)
 	Tutor.offer("room_" + room)
 
+## A keeper drawn in parts, set to work (KeeperFigure). `cut` >= 0 draws only what lies above that screen line (the
+## hands resting on a counter, drawn again over the counter).
+func _keeper_parts(dir: String, p: Dictionary, which: String, cut: int) -> void:
+	var k := KeeperFigure.make(dir, p, float(p.z), which, world)
+	keepers.append(k)
+	if cut < 0:
+		world.add_child(k)
+		return
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.size = Vector2(1600, cut)
+	clip.add_child(k)
+	world.add_child(clip)
+
 func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
 	if p.is_empty():
 		return
@@ -200,7 +331,8 @@ func _room_sprite(dir: String, p: Dictionary, cut: int) -> void:
 	world.add_child(s)
 
 ## Draws a hero's Living Ink figure (their path's rig if they have one) with its feet at `feet`, `height` px tall,
-## rendered once into a texture and lit like the painted scene around it. False when the hero has no rig.
+## standing at ease (HubFigure) in a texture that keeps rendering, lit like the painted scene around it. False when the
+## hero has no rig.
 func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float) -> bool:
 	var key: String = h.key
 	if String(h.get("subclass", "")) != "" and BoneRig.has_rig("%s__%s" % [h.key, h.subclass]):
@@ -218,13 +350,18 @@ func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float) -> bool
 	var vp := SubViewport.new()
 	vp.transparent_bg = true
 	vp.size = Vector2i(ceili(cw * k), ceili(ch * k))
-	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var bone := BoneRig.new()
 	bone.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k)
 	bone.base_offset = Vector2(pad, pad) * k
+	bone.offset = bone.base_offset
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[0])
 	vp.add_child(bone)
+	# at home the company stands at ease and breathes (2026-12-02), not frozen in its fight stance
+	var fig := HubFigure.new()
+	vp.add_child(fig)
+	fig.setup(bone, key, str(h.get("id", h.get("name", key))), k)
 	world.add_child(vp)
 	var s := Sprite2D.new()
 	s.centered = false
@@ -354,6 +491,9 @@ func _hover(p: Vector2) -> void:
 			if s.outline:
 				s.outline.visible = s.id == hit
 		hover_id = hit
+		for k in keepers:
+			if is_instance_valid(k):
+				k.attending = hit == "keeper"
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if hit != "" else Control.CURSOR_ARROW
 	caption.visible = hit != ""
 	if hit != "":

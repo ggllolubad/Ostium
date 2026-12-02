@@ -12,7 +12,6 @@ const DETAIL = process.env.PASS !== 'base';
 const SKIN = '#c4927a', HAB = '#5a5044', WOOL1 = '#6a5a46', WOOL2 = '#4e4a44', MITT = '#7a6a52', WAX = '#e0d4b0';
 
 a.raw(a.ground(270, 830, 170, 12));
-a.raw('<g transform="rotate(-10 280 830)">');
 // legs: thick wool hose, wrapped in rags at the shins, old boots
 for (const [hip, knee, ank, toe] of [[[234, 640], [222, 720], [222, 796], [172, 822]], [[300, 640], [312, 722], [316, 796], [266, 826]]]) {
   a.limb([hip, knee, ank], [66, 56, 46], { fill: WOOL2, depth: 10, mottle: 0.5, hatch: 70, tex: 'url(#weave)', texOp: 0.5, grime: 0.6 });
@@ -38,6 +37,7 @@ K.cowl(268, 330, 176, dark(HAB, 0.12));
 // a woollen scarf wound round and round
 a.shape({ d: smooth([[208, 318], [258, 304], [312, 316], [318, 344], [262, 350], [206, 344]], true, 0.4), fill: '#6a3a2a', depth: 8, ink: 1.8, hatch: 60, mottle: 0.5, tex: 'url(#weave)', texOp: 0.6,
   lines: [{ d: 'M214 326 Q262 318 312 330', w: 1.2, op: 0.7 }, { d: 'M212 336 Q262 330 314 340', w: 1, op: 0.6 }] });
+a.layer('head', [252, 322]);
 const F = K.face({ x: 236, y: 266, k: 1.04, skin: SKIN, age: 0.85, nose: 'round', brow: 0.6, mouth: 'frown', eye: 'open', cheek: 0.6, brow: 0.2, jaw: 1.18, browCol: '#c8c4bc', stubble: '#d8d4cc', iris: '#4a4a3a' });
 // the red nose, the worry lines, the brows pushed up in the middle
 a.raw(a.stain(...F.p(-38, 6), 8, '#b03a2a', 0.65) + `<path d="M${F.p(-30, -24).join(' ')} Q${F.p(-20, -30).join(' ')} ${F.p(-10, -24).join(' ')}" stroke="${INK}" stroke-width="1" fill="none" opacity="0.7"/><path d="M${F.p(-28, -30).join(' ')} Q${F.p(-20, -35).join(' ')} ${F.p(-12, -30).join(' ')}" stroke="${INK}" stroke-width="0.9" fill="none" opacity="0.6"/>`);
@@ -48,6 +48,7 @@ a.raw(Array.from({ length: 11 }, (_, i) => { const u = -28 + i * 6.4; return `<p
 // the tally stick behind the ear
 a.raw(`<path d="M${F.p(6, -34).join(' ')} L${F.p(40, 26).join(' ')}" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M${F.p(6, -34).join(' ')} L${F.p(40, 26).join(' ')}" stroke="#c8a870" stroke-width="7" stroke-linecap="round"/>` + [0, 1, 2, 3, 4].map(i => { const p0 = F.p(13 + i * 4.4, -15 + i * 7.6); return `<path d="M${f(p0[0] - 3)} ${f(p0[1] + 2)} l5 -3" stroke="${INK}" stroke-width="1.2"/>`; }).join(''));
 
+a.layer('body');
 // ---------------------------------------------------------------- arms wrapped round the candles held to the chest
 const mitten = (x, y, s, ang, missing) => {
   const c = Math.cos(ang), sn = Math.sin(ang), q = (u, v) => [x + (c * u - sn * v) * s, y + (sn * u + c * v) * s];
@@ -71,15 +72,18 @@ K.arm({ sh: [184, 352], el: [176, 456], wr: [262, 452], col: HAB, w: 1.3, skin: 
 }
 mitten(258, 452, 1.2, -0.2, true);
 // near arm: over the bundle, mitten clutching it to him
+a.layer('arm', [350, 352]);
 K.arm({ sh: [350, 352], el: [354, 448], wr: [268, 404], col: HAB, w: 1.32, skin: SKIN, hand: false, hatch: 120, wide: 0.8 });
 mitten(262, 404, 1.25, -0.55, false);
 if (DETAIL) {
+  a.layer('body');
   // wax drips down the habit front, a darn, a frayed hem of the under-tunic, breath fog
   a.raw(Array.from({ length: 5 }, () => { const x = 200 + R() * 110, y = 470 + R() * 100; return `<path d="M${f(x)} ${f(y)} q1 ${f(6 + R() * 8)} -1 ${f(12 + R() * 10)}" stroke="${WAX}" stroke-width="3" stroke-linecap="round" opacity="0.75"/>`; }).join(''));
   a.raw(`<path d="M300 380 l6 4 l-3 6 l8 4 l-4 6" stroke="#8a7a62" stroke-width="1.4" fill="none"/>`);
+  a.layer('head');
   a.raw(`<g opacity="0.35"><path d="${blob(...F.p(-48, 26), 10, R, 8, 0.4)}" fill="#d8dce0"/><path d="${blob(...F.p(-62, 18), 7, R, 7, 0.4)}" fill="#d8dce0"/></g>`);
 }
-a.raw('</g>');
 fs.mkdirSync('grim/keepers', { recursive: true });
-fs.writeFileSync(`grim/keepers/godric${DETAIL ? '' : '_base'}.svg`, a.svg());
+if (DETAIL) require('./keeperrig').write(a, 'grim/keepers/godric', { loop: 'count' }, [-10, 280, 830]);
+else fs.writeFileSync('grim/keepers/godric_base.svg', a.svg());
 console.log('godric', DETAIL ? 'detail' : 'base');

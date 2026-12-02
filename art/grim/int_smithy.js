@@ -20,7 +20,7 @@ const HW = 5, D0 = 2.5, D1 = 8, SPR = 2.6, CROWN = 1.1;          // half width, 
 const Yv = X => SPR + CROWN * Math.sqrt(Math.max(0, 1 - (X / HW) ** 2));
 const AZ = 6.0, AD = 0.35;                                       // arcade face depth and thickness
 const PIL = [-2.6, 2.6], PR = 0.35, ASP = 2.3;                  // pillars, radius, arch springing
-const KEEPER = { X: 1.0, Z: 4.62, h: 1.62 };
+const KEEPER = { X: 0.66, Z: 4.62, h: 1.62 };   // at the anvil's heel, working (2026-12-02)
 const ANVIL = { X: -0.05, Z: 4.5 };
 const blue = s => s.replace(/#7a1e0c/g, '#1e3a7a').replace(/#d8501a/g, '#5a8ad8').replace(/#ffa83a/g, '#bfe6ff').replace(/#fff0b0/g, '#ffffff');
 // static: a jagged white-blue thread between two screen points
@@ -335,13 +335,10 @@ a.layer('fg');
       spec: [`M${pp([at(-0.55, 0.335), at(-0.2, 0.37), at(0.44, 0.375)]).slice(1, -2)}`], specW: 1.6, specOp: 0.55,
       decals: a.stain(...P(...at(0.0, 0.12)), s * 0.12, G.rust, 0.35) + `<circle cx="${f(P(...at(0.36, 0.33))[0])}" cy="${f(P(...at(0.36, 0.33))[1])}" r="${f(s * 0.018)}" fill="#0a0808"/>` });
     // the billet: a bar of steel still glowing dull orange, scale lifting off it
-    const b0 = P(...at(-0.08, 0.4, 0.1)), b1 = P(...at(0.3, 0.4, 0.14));
+    const b0 = P(...at(0.02, 0.4, 0.1)), b1 = P(...at(0.4, 0.4, 0.14));
     a.raw(a.glow((b0[0] + b1[0]) / 2, b0[1], s * 0.35, '#ff7a2a', 0.5));
     a.raw(EM(`<path d="M${f(b0[0])} ${f(b0[1])} L${f(b1[0])} ${f(b1[1])}" stroke="${INK}" stroke-width="${f(s * 0.045 + 2)}" stroke-linecap="round"/><path d="M${f(b0[0])} ${f(b0[1])} L${f(b1[0])} ${f(b1[1])}" stroke="#e8602a" stroke-width="${f(s * 0.045)}" stroke-linecap="round"/><path d="M${f(b0[0] + 4)} ${f(b0[1] - 1)} L${f(b1[0] - 6)} ${f(b1[1] - 1)}" stroke="#ffc070" stroke-width="${f(s * 0.015)}" stroke-linecap="round"/>`));
     addLight(AX + 0.1, base + 0.55, AZn - 0.1, 0.95, 3.2, [1.0, 0.5, 0.2]);
-    // a hand hammer laid across the heel, haft toward us
-    const h0 = P(...at(0.32, 0.4, 0.02)), h1 = P(...at(0.1, 0.4, -0.3));
-    a.raw(`<path d="M${f(h0[0])} ${f(h0[1])} L${f(h1[0])} ${f(h1[1])}" stroke="${INK}" stroke-width="${f(s * 0.035 + 2)}" stroke-linecap="round"/><path d="M${f(h0[0])} ${f(h0[1])} L${f(h1[0])} ${f(h1[1])}" stroke="${G.wood}" stroke-width="${f(s * 0.035)}" stroke-linecap="round"/><rect x="${f(h0[0] - s * 0.05)}" y="${f(h0[1] - s * 0.06)}" width="${f(s * 0.1)}" height="${f(s * 0.06)}" fill="${IRON}" stroke="${INK}" stroke-width="1.6"/>`);
   });
   const sil = prof.map(([u, v]) => P(...at(u, v)));
   const st = [P(AX - 0.36, 0, AZn + 0.15), P(AX + 0.32, 0, AZn + 0.15)];
