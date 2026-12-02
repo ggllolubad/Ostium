@@ -36,6 +36,11 @@ def layer_maps(svg_path, meta, out_prefix):
     kind, val = LR.decode_depth(P['depth'][..., :3])
     hard = P['depth'][..., 3] > 0.5
     kind[~hard] = 0
+    sky0 = (kind == 3) & hard
+    if sky0.any():   # no halo where a roof or the bell-frame meets the sky
+        alb, sky1 = LR.defringe(alb, sky0)
+        P['albedo'][..., :3] = alb
+        kind[sky1] = 3
     edge = ndimage.binary_dilation(hard) & ~hard
     n_s = P['normal'][..., :3] * 2 - 1
     pil = (kind == 1) | (kind == 0)

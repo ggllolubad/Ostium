@@ -101,6 +101,8 @@ def relight(meta, buf, out, unlit_out=None):
     if unlit_out:
         Image.fromarray((albedo * 255).astype(np.uint8)).save(unlit_out)
     kind, val = LR.decode_depth(buf['depth'][..., :3])
+    albedo, sky = LR.defringe(albedo.copy(), kind == 3)
+    kind = np.where(sky, 3, kind).astype(kind.dtype)
     n_s = buf['normal'][..., :3] * 2 - 1
     pil = (kind == 1) | (kind == 0)
     pn = LR.pillow_normals(albedo, kind, val, buf['edge'])

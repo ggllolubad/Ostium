@@ -96,6 +96,29 @@ def pillow_normals(albedo, kind, zval, alpha_edges=None):
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
 
 
+def defringe(albedo, sky, reach=2):
+    """Edge pixels between an object and the sky hold a mix of the two colours; lit as the object they glow (the sky is
+    darkened by sky_gain, the mix is not), which drew a white halo round the bell-frame and every roof line against the
+    Grey (Cole, 2026-12-02). Each such pixel becomes the sky if it is mostly sky, otherwise the object's own colour.
+    Returns (albedo, sky) with the edge resolved."""
+    near = ndimage.binary_dilation(sky, iterations=reach) & ~sky
+    if not near.any():
+        return albedo, sky
+    interior = ~sky & ~near
+    io = ndimage.distance_transform_edt(~interior, return_distances=False, return_indices=True)
+    isk = ndimage.distance_transform_edt(~sky, return_distances=False, return_indices=True)
+    o = albedo[io[0], io[1]]
+    sk = albedo[isk[0], isk[1]]
+    d = sk - o
+    fr = np.clip(((albedo - o) * d).sum(-1) / ((d * d).sum(-1) + 1e-6), 0, 1)
+    tosky = near & (fr > 0.5)
+    obj = near & ~tosky
+    out = albedo.copy()
+    out[tosky] = sk[tosky]
+    out[obj] = o[obj]
+    return out, sky | tosky
+
+
 def world_positions(meta, kind, val, shape):
     cam = meta['camera']
     H, W = shape

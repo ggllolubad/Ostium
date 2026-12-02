@@ -464,13 +464,16 @@ a.layer('bg');
   shade([atT(0, 0), atT(5.2, 0), atT(5.2, 11.6), atT(0, 11.6)], { depth: 12, hatch: 80, mottle: 0.4, grime: 0.45,
     decals: a.stain(...P(5, 10, 31.4), 40, '#140e0a', 0.4) });
   windowOn((s, t) => [5.6 + s, t, 31.4], 0, 1.2, 8.6, 11.2, 'dark');
-  // timber bell-frame on the stump, a bell, a plank roof
+  // timber bell-frame on the stump and a plank roof, the frame empty: the abbey's bell went through the first door
+  // (data: the Bell Below) and the crypt hears it every night. The headstock hangs broken, a frayed rope end below it
   {
     const z = 31.4, posts = [3.9, 5.9, 8.5];
     for (const X of posts) a.raw(seg([X, 11.0, z], [X + 0.1, 14.6, z], INK, K(z) * 0.24 + 2) + seg([X, 11.0, z], [X + 0.1, 14.6, z], TIMBER, K(z) * 0.2));
     a.raw(seg([3.7, 14.0, z], [8.8, 14.1, z], INK, K(z) * 0.22 + 2) + seg([3.7, 14.0, z], [8.8, 14.1, z], TIMBER, K(z) * 0.18) + seg([3.9, 11.6, z], [5.9, 14.0, z], INK, 3) + seg([5.9, 11.6, z], [8.5, 14.0, z], INK, 3));
-    const [bx, by] = P(7.2, 13.9, z), bs = K(z);
-    a.shape({ d: `M${f(bx - bs * 0.15)} ${f(by)} C${f(bx - bs * 0.2)} ${f(by + bs * 0.4)} ${f(bx - bs * 0.45)} ${f(by + bs * 0.75)} ${f(bx - bs * 0.55)} ${f(by + bs * 0.9)} L${f(bx + bs * 0.55)} ${f(by + bs * 0.9)} C${f(bx + bs * 0.45)} ${f(by + bs * 0.75)} ${f(bx + bs * 0.2)} ${f(by + bs * 0.4)} ${f(bx + bs * 0.15)} ${f(by)} Z`, fill: '#5a5a44', depth: 6, ink: 1.2, mottle: 0.6, decals: a.stain(bx, by + bs * 0.6, bs * 0.3, '#3a6a5a', 0.5) });
+    { const [hx0, hy0] = P(6.3, 13.85, z), [hx1, hy1] = P(8.1, 13.5, z), bs = K(z);
+      a.raw(`<path d="M${f(hx0)} ${f(hy0)} L${f(hx1)} ${f(hy1)}" stroke="${INK}" stroke-width="${f(bs * 0.16 + 2)}" stroke-linecap="round"/><path d="M${f(hx0)} ${f(hy0)} L${f(hx1)} ${f(hy1)}" stroke="${TIMBERD}" stroke-width="${f(bs * 0.12)}" stroke-linecap="round"/>`);
+      for (const t of [0.25, 0.7]) { const sx = hx0 + (hx1 - hx0) * t, sy = hy0 + (hy1 - hy0) * t; a.raw(`<path d="M${f(sx)} ${f(sy - bs * 0.06)} l${f(bs * 0.02)} ${f(bs * 0.18)} l${f(bs * 0.05)} ${f(bs * 0.04)}" stroke="#3a3632" stroke-width="${f(bs * 0.035 + 0.6)}" fill="none"/>`); }
+      const [rx, ry] = P(7.4, 13.62, z); a.raw(`<path d="M${f(rx)} ${f(ry)} q${f(bs * 0.05)} ${f(bs * 0.4)} ${f(-bs * 0.02)} ${f(bs * 0.75)} m0 0 l${f(-bs * 0.03)} ${f(bs * 0.06)} m${f(bs * 0.03)} ${f(-bs * 0.06)} l${f(bs * 0.03)} ${f(bs * 0.07)}" stroke="#6a5a40" stroke-width="${f(bs * 0.04 + 0.8)}" fill="none"/>`); }
     a.raw(`<path d="${pp([[3.2, 14.3, z - 0.4], [9.2, 14.5, z - 0.4], [8.4, 15.6, z + 0.6], [4.0, 15.4, z + 0.6]])}" fill="#4a3a2a" stroke="${INK}" stroke-width="1.4"/>`);
     a.raw(crow(...P(4.4, 15.5, z), 6, 1) + crow(...P(8.0, 15.6, z), 5, -1));
   }
