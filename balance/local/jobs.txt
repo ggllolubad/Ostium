@@ -46,3 +46,10 @@ vboth_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelis
 vboth_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
 vboth_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
 vboth_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+# Vessel: tithe plus Ewer/Open Hand payoffs (2026-12-02)
+vtpay_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+vtpay_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+vtpay_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+vtpay_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+vtpay_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+vtpay_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json

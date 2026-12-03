@@ -62,6 +62,25 @@ func _init() -> void:
 			party.append(BUILDS[bn].cls)
 	SimPlanner.fix = arg("evalfix", "2") in ["1", "2"]
 	SimPlanner.fix2 = arg("evalfix", "2") == "2"
+	# cards=res://balance/local/patches/x.json: test card changes without editing data/cards.json. The file maps card ids
+	# to the fields to replace ("fx", "cost", "text", "up", ...); upgraded copies are rebuilt from the patched card.
+	if arg("cards", "") != "":
+		var patch = JSON.parse_string(FileAccess.get_file_as_string(arg("cards", "")))
+		if typeof(patch) == TYPE_DICTIONARY:
+			for id in patch:
+				var c: Dictionary = Data.CARDS[id]
+				for k in patch[id]:
+					c[k] = patch[id][k]
+				if Data.CARDS.has(id + "+"):
+					var up: Dictionary = c.duplicate(true)
+					for k in c.get("up", {}):
+						up[k] = c.up[k]
+					up.name = c.name + "+"
+					up.erase("up")
+					up.base = id
+					Data.CARDS[id + "+"] = up
+		else:
+			push_error("cards patch did not parse: " + arg("cards", ""))
 	if arg("tithe", "0") == "1":
 		Combat.RULES["vessel_tithe"] = true
 	if arg("draft", "") == "plan":
