@@ -45,6 +45,12 @@ func _initialize() -> void:
 	for p in ["event", "merchant", "shrine", "camp"]:
 		ok(not A.resolve("mus.%s.drowned" % p).is_empty(), "mus.%s.drowned resolves" % p)
 	ok(not A.resolve("mus.elite.rime").is_empty() and not A.resolve("mus.abbey.smithy").is_empty(), "elite and shop music resolve")
+	# ambience for everything: every fight room and every stop has its own id, falling back to the world's bed
+	var rooms: Array = Array(DirAccess.get_files_at("res://data/rooms")).filter(func(f): return f.ends_with(".json"))
+	ok(rooms.all(func(f): return A.events.has("amb.room." + f.get_basename())), "every fight room has an ambience id (%d)" % rooms.size())
+	ok(rooms.all(func(f): return not A.resolve("amb.room." + f.get_basename()).is_empty()), "every fight room's ambience resolves")
+	for st in ["merchant", "shrine", "camp"]:
+		ok(not A.resolve("amb.%s.hive" % st).is_empty(), "amb.%s.hive resolves" % st)
 	ok(A.play("") == null, "empty id plays nothing")
 	var p = A.play("card.queue")
 	ok(p != null and p.stream != null, "card.queue plays a rendered file")

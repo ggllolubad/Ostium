@@ -15365,7 +15365,9 @@
    "bus": "Ambience",
    "desc": "inside smithy",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/smithy/smithy_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15375,13 +15377,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "446504b3a6"
   },
   "amb.abbey.infirmarium": {
    "bus": "Ambience",
    "desc": "inside infirmarium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/infirmarium/infirmarium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15391,13 +15397,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "e50f1dad27"
   },
   "amb.abbey.almonry": {
    "bus": "Ambience",
    "desc": "inside almonry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/almonry/almonry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15407,13 +15417,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "5d9f4ddce6"
   },
   "amb.abbey.cellarium": {
    "bus": "Ambience",
    "desc": "inside cellarium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/cellarium/cellarium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15423,13 +15437,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "2635e141bc"
   },
   "amb.abbey.sacristy": {
    "bus": "Ambience",
    "desc": "inside sacristy",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/sacristy/sacristy_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15439,13 +15457,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "4eb4b56e87"
   },
   "amb.abbey.scriptorium": {
    "bus": "Ambience",
    "desc": "inside scriptorium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/scriptorium/scriptorium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15455,13 +15477,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "e056507321"
   },
   "amb.abbey.chapter": {
    "bus": "Ambience",
    "desc": "inside chapter",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/chapter/chapter_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15471,13 +15497,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "c6802a1b90"
   },
   "amb.abbey.guesthouse": {
    "bus": "Ambience",
    "desc": "inside guesthouse",
    "tier": 3,
-   "files": [],
+   "files": [
+    "amb/abbey/guesthouse/guesthouse_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15487,13 +15517,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "d2af28e802"
   },
   "amb.doors": {
    "bus": "Ambience",
    "desc": "the church of doors",
    "tier": 2,
-   "files": [],
+   "files": [
+    "amb/doors/doors_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15503,7 +15537,9 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "81a9028ae8"
   },
   "amb.drowned": {
    "bus": "Ambience",
@@ -15566,7 +15602,9 @@
    "bus": "Ambience",
    "desc": "The Boiling Baths: A temple of baths where the nobility came to be cleansed. The water never stopped heating.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15575,13 +15613,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "5fd872c8a6"
   },
   "amb.pits": {
    "bus": "Ambience",
    "desc": "The Sulphur Pits: Brimstone mines where the air itself will burn. The miners stopped breathing long ago.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15590,13 +15632,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "a44d1d3870"
   },
   "amb.pyre": {
    "bus": "Ambience",
    "desc": "The Black Pyre: A cathedral where the saints were burned and refused to finish. The fire here is black and gives no light.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15605,13 +15651,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "7b6457ffed"
   },
   "amb.spire": {
    "bus": "Ambience",
    "desc": "The Stilled Spire: An observatory where the astronomers tried to stop time. They succeeded, mostly. The clocks still tick inside the ice.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15620,13 +15670,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "434bf75e26"
   },
   "amb.fleet": {
    "bus": "Ambience",
    "desc": "The Icebound Fleet: A war fleet frozen into a white sea, mid-battle. The crews are still at their posts.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15635,13 +15689,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "4a60135f70"
   },
   "amb.barrow": {
    "bus": "Ambience",
    "desc": "The Hollow Barrow: Burial mounds of a plague-struck kingdom, kept fresh by the cold. The dead are not rotten. They are preserved, plague and all.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15650,7 +15708,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "33c49c7086"
   },
   "amb.silence": {
    "bus": "Ambience",
@@ -15695,7 +15755,9 @@
    "bus": "Ambience",
    "desc": "The Venom Spires: Hive towers on a lightning-struck plain. The insects that build them sting with venom that stops the heart.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15704,13 +15766,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "cfa0d44968"
   },
   "amb.sky": {
    "bus": "Ambience",
    "desc": "The Torn Sky: A heaven torn open by a war of gods. The ruins float in the storm, and through the tears something looks in.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15719,13 +15785,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "7348864e37"
   },
   "amb.mire": {
    "bus": "Ambience",
    "desc": "The Rotmire: A drowned fen where the water is poison and the bodies in it do not rot. The hags keep house on stilts.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15734,13 +15804,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "7501e93fee"
   },
   "amb.garden": {
    "bus": "Ambience",
    "desc": "The Blighted Garden: A fey garden gone to rot. The spores grow minds, and the minds grow wrong.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15749,7 +15823,2269 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "5b73a50e63"
+  },
+  "amb.room.barrow_boss": {
+   "bus": "Ambience",
+   "desc": "fight room barrow_boss (barrow)",
+   "tier": 3,
+   "files": [
+    "amb/room/barrow_boss/barrow_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "c160291eb2"
+  },
+  "amb.room.barrow_hall": {
+   "bus": "Ambience",
+   "desc": "fight room barrow_hall (barrow)",
+   "tier": 3,
+   "files": [
+    "amb/room/barrow_hall/barrow_hall_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "b2677ae9ff"
+  },
+  "amb.room.barrow_mound": {
+   "bus": "Ambience",
+   "desc": "fight room barrow_mound (barrow)",
+   "tier": 3,
+   "files": [
+    "amb/room/barrow_mound/barrow_mound_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "7f3cf040b0"
+  },
+  "amb.room.barrow_tomb": {
+   "bus": "Ambience",
+   "desc": "fight room barrow_tomb (barrow)",
+   "tier": 3,
+   "files": [
+    "amb/room/barrow_tomb/barrow_tomb_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "55538169e0"
+  },
+  "amb.room.baths_boss": {
+   "bus": "Ambience",
+   "desc": "fight room baths_boss (baths)",
+   "tier": 3,
+   "files": [
+    "amb/room/baths_boss/baths_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "d22ca2ac15"
+  },
+  "amb.room.baths_cistern": {
+   "bus": "Ambience",
+   "desc": "fight room baths_cistern (baths)",
+   "tier": 3,
+   "files": [
+    "amb/room/baths_cistern/baths_cistern_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "31e97a14e2"
+  },
+  "amb.room.baths_furnace": {
+   "bus": "Ambience",
+   "desc": "fight room baths_furnace (baths)",
+   "tier": 3,
+   "files": [
+    "amb/room/baths_furnace/baths_furnace_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "2fd30c92cc"
+  },
+  "amb.room.baths_pool": {
+   "bus": "Ambience",
+   "desc": "fight room baths_pool (baths)",
+   "tier": 3,
+   "files": [
+    "amb/room/baths_pool/baths_pool_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "806595180d"
+  },
+  "amb.room.belfry": {
+   "bus": "Ambience",
+   "desc": "fight room belfry (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/belfry/belfry_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "fb6a706766"
+  },
+  "amb.room.brine_grotto": {
+   "bus": "Ambience",
+   "desc": "fight room brine_grotto (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/brine_grotto/brine_grotto_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "1eae7126d9"
+  },
+  "amb.room.coast_boss": {
+   "bus": "Ambience",
+   "desc": "fight room coast_boss (coast)",
+   "tier": 3,
+   "files": [
+    "amb/room/coast_boss/coast_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "16e1627505"
+  },
+  "amb.room.coast_cliffs": {
+   "bus": "Ambience",
+   "desc": "fight room coast_cliffs (coast)",
+   "tier": 3,
+   "files": [
+    "amb/room/coast_cliffs/coast_cliffs_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "76466ebf2d"
+  },
+  "amb.room.coast_cove": {
+   "bus": "Ambience",
+   "desc": "fight room coast_cove (coast)",
+   "tier": 3,
+   "files": [
+    "amb/room/coast_cove/coast_cove_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "deca434991"
+  },
+  "amb.room.coast_light": {
+   "bus": "Ambience",
+   "desc": "fight room coast_light (coast)",
+   "tier": 3,
+   "files": [
+    "amb/room/coast_light/coast_light_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "e1cb182d48"
+  },
+  "amb.room.fleet_boss": {
+   "bus": "Ambience",
+   "desc": "fight room fleet_boss (fleet)",
+   "tier": 3,
+   "files": [
+    "amb/room/fleet_boss/fleet_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "683b9f1603"
+  },
+  "amb.room.fleet_deck": {
+   "bus": "Ambience",
+   "desc": "fight room fleet_deck (fleet)",
+   "tier": 3,
+   "files": [
+    "amb/room/fleet_deck/fleet_deck_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "03071522a1"
+  },
+  "amb.room.fleet_hold": {
+   "bus": "Ambience",
+   "desc": "fight room fleet_hold (fleet)",
+   "tier": 3,
+   "files": [
+    "amb/room/fleet_hold/fleet_hold_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "f971181eb3"
+  },
+  "amb.room.fleet_ice": {
+   "bus": "Ambience",
+   "desc": "fight room fleet_ice (fleet)",
+   "tier": 3,
+   "files": [
+    "amb/room/fleet_ice/fleet_ice_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "843bc79ce4"
+  },
+  "amb.room.foundry_boss": {
+   "bus": "Ambience",
+   "desc": "fight room foundry_boss (foundry)",
+   "tier": 3,
+   "files": [
+    "amb/room/foundry_boss/foundry_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "191d029776"
+  },
+  "amb.room.foundry_floor": {
+   "bus": "Ambience",
+   "desc": "fight room foundry_floor (foundry)",
+   "tier": 3,
+   "files": [
+    "amb/room/foundry_floor/foundry_floor_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "ce52781b97"
+  },
+  "amb.room.foundry_mould": {
+   "bus": "Ambience",
+   "desc": "fight room foundry_mould (foundry)",
+   "tier": 3,
+   "files": [
+    "amb/room/foundry_mould/foundry_mould_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "b140506f03"
+  },
+  "amb.room.foundry_roof": {
+   "bus": "Ambience",
+   "desc": "fight room foundry_roof (foundry)",
+   "tier": 3,
+   "files": [
+    "amb/room/foundry_roof/foundry_roof_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "81ee3a82cf"
+  },
+  "amb.room.garden_boss": {
+   "bus": "Ambience",
+   "desc": "fight room garden_boss (garden)",
+   "tier": 3,
+   "files": [
+    "amb/room/garden_boss/garden_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "7146c84929"
+  },
+  "amb.room.garden_grove": {
+   "bus": "Ambience",
+   "desc": "fight room garden_grove (garden)",
+   "tier": 3,
+   "files": [
+    "amb/room/garden_grove/garden_grove_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "641e292bdb"
+  },
+  "amb.room.garden_heart": {
+   "bus": "Ambience",
+   "desc": "fight room garden_heart (garden)",
+   "tier": 3,
+   "files": [
+    "amb/room/garden_heart/garden_heart_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "704ed59e1b"
+  },
+  "amb.room.garden_hedge": {
+   "bus": "Ambience",
+   "desc": "fight room garden_hedge (garden)",
+   "tier": 3,
+   "files": [
+    "amb/room/garden_hedge/garden_hedge_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "eb382dbf6f"
+  },
+  "amb.room.garden_walk": {
+   "bus": "Ambience",
+   "desc": "fight room garden_walk (garden)",
+   "tier": 3,
+   "files": [
+    "amb/room/garden_walk/garden_walk_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "0a33244d18"
+  },
+  "amb.room.hive_boss": {
+   "bus": "Ambience",
+   "desc": "fight room hive_boss (hive)",
+   "tier": 3,
+   "files": [
+    "amb/room/hive_boss/hive_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "a4347ae2b5"
+  },
+  "amb.room.hive_brood": {
+   "bus": "Ambience",
+   "desc": "fight room hive_brood (hive)",
+   "tier": 3,
+   "files": [
+    "amb/room/hive_brood/hive_brood_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "f0b111ab18"
+  },
+  "amb.room.hive_comb": {
+   "bus": "Ambience",
+   "desc": "fight room hive_comb (hive)",
+   "tier": 3,
+   "files": [
+    "amb/room/hive_comb/hive_comb_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "72c16c55d6"
+  },
+  "amb.room.hive_road": {
+   "bus": "Ambience",
+   "desc": "fight room hive_road (hive)",
+   "tier": 3,
+   "files": [
+    "amb/room/hive_road/hive_road_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "363d7372a8"
+  },
+  "amb.room.hive_spires": {
+   "bus": "Ambience",
+   "desc": "fight room hive_spires (hive)",
+   "tier": 3,
+   "files": [
+    "amb/room/hive_spires/hive_spires_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "82467bd0f0"
+  },
+  "amb.room.mire_bog": {
+   "bus": "Ambience",
+   "desc": "fight room mire_bog (mire)",
+   "tier": 3,
+   "files": [
+    "amb/room/mire_bog/mire_bog_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "00be9acdf0"
+  },
+  "amb.room.mire_boss": {
+   "bus": "Ambience",
+   "desc": "fight room mire_boss (mire)",
+   "tier": 3,
+   "files": [
+    "amb/room/mire_boss/mire_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "ea476b10b9"
+  },
+  "amb.room.mire_drown": {
+   "bus": "Ambience",
+   "desc": "fight room mire_drown (mire)",
+   "tier": 3,
+   "files": [
+    "amb/room/mire_drown/mire_drown_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "158d340cf9"
+  },
+  "amb.room.mire_hut": {
+   "bus": "Ambience",
+   "desc": "fight room mire_hut (mire)",
+   "tier": 3,
+   "files": [
+    "amb/room/mire_hut/mire_hut_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "8e4d8b164b"
+  },
+  "amb.room.nave": {
+   "bus": "Ambience",
+   "desc": "fight room nave (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/nave/nave_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "e7a4d78d11"
+  },
+  "amb.room.ossuary": {
+   "bus": "Ambience",
+   "desc": "fight room ossuary (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/ossuary/ossuary_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "91daad2fc9"
+  },
+  "amb.room.pits_boss": {
+   "bus": "Ambience",
+   "desc": "fight room pits_boss (pits)",
+   "tier": 3,
+   "files": [
+    "amb/room/pits_boss/pits_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "51cc8ad42f"
+  },
+  "amb.room.pits_chapel": {
+   "bus": "Ambience",
+   "desc": "fight room pits_chapel (pits)",
+   "tier": 3,
+   "files": [
+    "amb/room/pits_chapel/pits_chapel_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "d22c4c68b5"
+  },
+  "amb.room.pits_shaft": {
+   "bus": "Ambience",
+   "desc": "fight room pits_shaft (pits)",
+   "tier": 3,
+   "files": [
+    "amb/room/pits_shaft/pits_shaft_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "f3652e2a86"
+  },
+  "amb.room.pits_vent": {
+   "bus": "Ambience",
+   "desc": "fight room pits_vent (pits)",
+   "tier": 3,
+   "files": [
+    "amb/room/pits_vent/pits_vent_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "f0031e0254"
+  },
+  "amb.room.pyre_boss": {
+   "bus": "Ambience",
+   "desc": "fight room pyre_boss (pyre)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_boss/pyre_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "df13d0a1c7"
+  },
+  "amb.room.pyre_crypt": {
+   "bus": "Ambience",
+   "desc": "fight room pyre_crypt (pyre)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_crypt/pyre_crypt_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "53d32b8592"
+  },
+  "amb.room.pyre_nave": {
+   "bus": "Ambience",
+   "desc": "fight room pyre_nave (pyre)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_nave/pyre_nave_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "59899acf57"
+  },
+  "amb.room.pyre_stake": {
+   "bus": "Ambience",
+   "desc": "fight room pyre_stake (pyre)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_stake/pyre_stake_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "3825806327"
+  },
+  "amb.room.rime_boss": {
+   "bus": "Ambience",
+   "desc": "fight room rime_boss (rime)",
+   "tier": 3,
+   "files": [
+    "amb/room/rime_boss/rime_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "ec9af88dab"
+  },
+  "amb.room.rime_breach": {
+   "bus": "Ambience",
+   "desc": "fight room rime_breach (rime)",
+   "tier": 3,
+   "files": [
+    "amb/room/rime_breach/rime_breach_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "30d192629c"
+  },
+  "amb.room.rime_crevasse": {
+   "bus": "Ambience",
+   "desc": "fight room rime_crevasse (rime)",
+   "tier": 3,
+   "files": [
+    "amb/room/rime_crevasse/rime_crevasse_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "1ae2b962fd"
+  },
+  "amb.room.rime_glacier": {
+   "bus": "Ambience",
+   "desc": "fight room rime_glacier (rime)",
+   "tier": 3,
+   "files": [
+    "amb/room/rime_glacier/rime_glacier_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "1720f2ec27"
+  },
+  "amb.room.rime_hall": {
+   "bus": "Ambience",
+   "desc": "fight room rime_hall (rime)",
+   "tier": 3,
+   "files": [
+    "amb/room/rime_hall/rime_hall_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "19cd6fad83"
+  },
+  "amb.room.silence_boss": {
+   "bus": "Ambience",
+   "desc": "fight room silence_boss (silence)",
+   "tier": 3,
+   "files": [
+    "amb/room/silence_boss/silence_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "6ae4f12008"
+  },
+  "amb.room.silence_camp": {
+   "bus": "Ambience",
+   "desc": "fight room silence_camp (silence)",
+   "tier": 3,
+   "files": [
+    "amb/room/silence_camp/silence_camp_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "016f4eecfd"
+  },
+  "amb.room.silence_rift": {
+   "bus": "Ambience",
+   "desc": "fight room silence_rift (silence)",
+   "tier": 3,
+   "files": [
+    "amb/room/silence_rift/silence_rift_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "f507acac73"
+  },
+  "amb.room.silence_shrine": {
+   "bus": "Ambience",
+   "desc": "fight room silence_shrine (silence)",
+   "tier": 3,
+   "files": [
+    "amb/room/silence_shrine/silence_shrine_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "02d9e092f7"
+  },
+  "amb.room.silence_tundra": {
+   "bus": "Ambience",
+   "desc": "fight room silence_tundra (silence)",
+   "tier": 3,
+   "files": [
+    "amb/room/silence_tundra/silence_tundra_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "570bcacaa7"
+  },
+  "amb.room.sky_boss": {
+   "bus": "Ambience",
+   "desc": "fight room sky_boss (sky)",
+   "tier": 3,
+   "files": [
+    "amb/room/sky_boss/sky_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "62934d4809"
+  },
+  "amb.room.sky_choir": {
+   "bus": "Ambience",
+   "desc": "fight room sky_choir (sky)",
+   "tier": 3,
+   "files": [
+    "amb/room/sky_choir/sky_choir_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "9dd30c6647"
+  },
+  "amb.room.sky_gate": {
+   "bus": "Ambience",
+   "desc": "fight room sky_gate (sky)",
+   "tier": 3,
+   "files": [
+    "amb/room/sky_gate/sky_gate_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "a547e1059e"
+  },
+  "amb.room.sky_ruins": {
+   "bus": "Ambience",
+   "desc": "fight room sky_ruins (sky)",
+   "tier": 3,
+   "files": [
+    "amb/room/sky_ruins/sky_ruins_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "78b9754ec3"
+  },
+  "amb.room.sky_throne": {
+   "bus": "Ambience",
+   "desc": "fight room sky_throne (sky)",
+   "tier": 3,
+   "files": [
+    "amb/room/sky_throne/sky_throne_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "db3eed5304"
+  },
+  "amb.room.spire_boss": {
+   "bus": "Ambience",
+   "desc": "fight room spire_boss (spire)",
+   "tier": 3,
+   "files": [
+    "amb/room/spire_boss/spire_boss_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "136497cba2"
+  },
+  "amb.room.spire_dome": {
+   "bus": "Ambience",
+   "desc": "fight room spire_dome (spire)",
+   "tier": 3,
+   "files": [
+    "amb/room/spire_dome/spire_dome_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "aab0583130"
+  },
+  "amb.room.spire_orrery": {
+   "bus": "Ambience",
+   "desc": "fight room spire_orrery (spire)",
+   "tier": 3,
+   "files": [
+    "amb/room/spire_orrery/spire_orrery_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "b9cddf9a3b"
+  },
+  "amb.room.spire_stair": {
+   "bus": "Ambience",
+   "desc": "fight room spire_stair (spire)",
+   "tier": 3,
+   "files": [
+    "amb/room/spire_stair/spire_stair_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "dfc09d6cf7"
+  },
+  "amb.room.spire_top": {
+   "bus": "Ambience",
+   "desc": "fight room spire_top (spire)",
+   "tier": 3,
+   "files": [
+    "amb/room/spire_top/spire_top_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "bb16097ee9"
+  },
+  "amb.room.stair": {
+   "bus": "Ambience",
+   "desc": "fight room stair (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/stair/stair_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "dea917faac"
+  },
+  "amb.room.throne": {
+   "bus": "Ambience",
+   "desc": "fight room throne (drowned)",
+   "tier": 3,
+   "files": [
+    "amb/room/throne/throne_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "1f9fcbda25"
+  },
+  "amb.merchant.drowned": {
+   "bus": "Ambience",
+   "desc": "merchant in drowned",
+   "tier": 3,
+   "files": [
+    "amb/merchant/drowned/drowned_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "412a5397d0"
+  },
+  "amb.merchant.rime": {
+   "bus": "Ambience",
+   "desc": "merchant in rime",
+   "tier": 3,
+   "files": [
+    "amb/merchant/rime/rime_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "1bd5d73c1b"
+  },
+  "amb.merchant.foundry": {
+   "bus": "Ambience",
+   "desc": "merchant in foundry",
+   "tier": 3,
+   "files": [
+    "amb/merchant/foundry/foundry_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "3b54b36ae0"
+  },
+  "amb.merchant.baths": {
+   "bus": "Ambience",
+   "desc": "merchant in baths",
+   "tier": 3,
+   "files": [
+    "amb/merchant/baths/baths_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "43be120184"
+  },
+  "amb.merchant.pits": {
+   "bus": "Ambience",
+   "desc": "merchant in pits",
+   "tier": 3,
+   "files": [
+    "amb/merchant/pits/pits_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "b78fa63ae5"
+  },
+  "amb.merchant.pyre": {
+   "bus": "Ambience",
+   "desc": "merchant in pyre",
+   "tier": 3,
+   "files": [
+    "amb/merchant/pyre/pyre_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "4d2c202c63"
+  },
+  "amb.merchant.spire": {
+   "bus": "Ambience",
+   "desc": "merchant in spire",
+   "tier": 3,
+   "files": [
+    "amb/merchant/spire/spire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "d5c08390c6"
+  },
+  "amb.merchant.fleet": {
+   "bus": "Ambience",
+   "desc": "merchant in fleet",
+   "tier": 3,
+   "files": [
+    "amb/merchant/fleet/fleet_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "2a156b35e6"
+  },
+  "amb.merchant.barrow": {
+   "bus": "Ambience",
+   "desc": "merchant in barrow",
+   "tier": 3,
+   "files": [
+    "amb/merchant/barrow/barrow_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "8341498616"
+  },
+  "amb.merchant.silence": {
+   "bus": "Ambience",
+   "desc": "merchant in silence",
+   "tier": 3,
+   "files": [
+    "amb/merchant/silence/silence_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "15baf30830"
+  },
+  "amb.merchant.coast": {
+   "bus": "Ambience",
+   "desc": "merchant in coast",
+   "tier": 3,
+   "files": [
+    "amb/merchant/coast/coast_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "3c3ed11b8f"
+  },
+  "amb.merchant.hive": {
+   "bus": "Ambience",
+   "desc": "merchant in hive",
+   "tier": 3,
+   "files": [
+    "amb/merchant/hive/hive_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "91be50a834"
+  },
+  "amb.merchant.sky": {
+   "bus": "Ambience",
+   "desc": "merchant in sky",
+   "tier": 3,
+   "files": [
+    "amb/merchant/sky/sky_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "0dec373e2f"
+  },
+  "amb.merchant.mire": {
+   "bus": "Ambience",
+   "desc": "merchant in mire",
+   "tier": 3,
+   "files": [
+    "amb/merchant/mire/mire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "516e994b29"
+  },
+  "amb.merchant.garden": {
+   "bus": "Ambience",
+   "desc": "merchant in garden",
+   "tier": 3,
+   "files": [
+    "amb/merchant/garden/garden_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "f63fd3001a"
+  },
+  "amb.shrine.drowned": {
+   "bus": "Ambience",
+   "desc": "shrine in drowned",
+   "tier": 3,
+   "files": [
+    "amb/shrine/drowned/drowned_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "a0c21ebe48"
+  },
+  "amb.shrine.rime": {
+   "bus": "Ambience",
+   "desc": "shrine in rime",
+   "tier": 3,
+   "files": [
+    "amb/shrine/rime/rime_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "c35dbbaea0"
+  },
+  "amb.shrine.foundry": {
+   "bus": "Ambience",
+   "desc": "shrine in foundry",
+   "tier": 3,
+   "files": [
+    "amb/shrine/foundry/foundry_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "3cda10c4b9"
+  },
+  "amb.shrine.baths": {
+   "bus": "Ambience",
+   "desc": "shrine in baths",
+   "tier": 3,
+   "files": [
+    "amb/shrine/baths/baths_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "09cf2b7a72"
+  },
+  "amb.shrine.pits": {
+   "bus": "Ambience",
+   "desc": "shrine in pits",
+   "tier": 3,
+   "files": [
+    "amb/shrine/pits/pits_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "462f27d19b"
+  },
+  "amb.shrine.pyre": {
+   "bus": "Ambience",
+   "desc": "shrine in pyre",
+   "tier": 3,
+   "files": [
+    "amb/shrine/pyre/pyre_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "cd51b22730"
+  },
+  "amb.shrine.spire": {
+   "bus": "Ambience",
+   "desc": "shrine in spire",
+   "tier": 3,
+   "files": [
+    "amb/shrine/spire/spire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "d97f571946"
+  },
+  "amb.shrine.fleet": {
+   "bus": "Ambience",
+   "desc": "shrine in fleet",
+   "tier": 3,
+   "files": [
+    "amb/shrine/fleet/fleet_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "04dbad9b98"
+  },
+  "amb.shrine.barrow": {
+   "bus": "Ambience",
+   "desc": "shrine in barrow",
+   "tier": 3,
+   "files": [
+    "amb/shrine/barrow/barrow_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "49b6556431"
+  },
+  "amb.shrine.silence": {
+   "bus": "Ambience",
+   "desc": "shrine in silence",
+   "tier": 3,
+   "files": [
+    "amb/shrine/silence/silence_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "c292a12c8e"
+  },
+  "amb.shrine.coast": {
+   "bus": "Ambience",
+   "desc": "shrine in coast",
+   "tier": 3,
+   "files": [
+    "amb/shrine/coast/coast_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "88feea97ee"
+  },
+  "amb.shrine.hive": {
+   "bus": "Ambience",
+   "desc": "shrine in hive",
+   "tier": 3,
+   "files": [
+    "amb/shrine/hive/hive_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "8c9939b45c"
+  },
+  "amb.shrine.sky": {
+   "bus": "Ambience",
+   "desc": "shrine in sky",
+   "tier": 3,
+   "files": [
+    "amb/shrine/sky/sky_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "4e13f18012"
+  },
+  "amb.shrine.mire": {
+   "bus": "Ambience",
+   "desc": "shrine in mire",
+   "tier": 3,
+   "files": [
+    "amb/shrine/mire/mire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "580f714e2b"
+  },
+  "amb.shrine.garden": {
+   "bus": "Ambience",
+   "desc": "shrine in garden",
+   "tier": 3,
+   "files": [
+    "amb/shrine/garden/garden_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "2686bd1fa0"
+  },
+  "amb.camp.drowned": {
+   "bus": "Ambience",
+   "desc": "camp in drowned",
+   "tier": 3,
+   "files": [
+    "amb/camp/drowned/drowned_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.drowned",
+   "status": "rendered",
+   "recipe_hash": "06b36a5572"
+  },
+  "amb.camp.rime": {
+   "bus": "Ambience",
+   "desc": "camp in rime",
+   "tier": 3,
+   "files": [
+    "amb/camp/rime/rime_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.rime",
+   "status": "rendered",
+   "recipe_hash": "ba27783945"
+  },
+  "amb.camp.foundry": {
+   "bus": "Ambience",
+   "desc": "camp in foundry",
+   "tier": 3,
+   "files": [
+    "amb/camp/foundry/foundry_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.foundry",
+   "status": "rendered",
+   "recipe_hash": "53b386550b"
+  },
+  "amb.camp.baths": {
+   "bus": "Ambience",
+   "desc": "camp in baths",
+   "tier": 3,
+   "files": [
+    "amb/camp/baths/baths_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.baths",
+   "status": "rendered",
+   "recipe_hash": "67085ac480"
+  },
+  "amb.camp.pits": {
+   "bus": "Ambience",
+   "desc": "camp in pits",
+   "tier": 3,
+   "files": [
+    "amb/camp/pits/pits_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pits",
+   "status": "rendered",
+   "recipe_hash": "d4cf02cc7d"
+  },
+  "amb.camp.pyre": {
+   "bus": "Ambience",
+   "desc": "camp in pyre",
+   "tier": 3,
+   "files": [
+    "amb/camp/pyre/pyre_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.pyre",
+   "status": "rendered",
+   "recipe_hash": "cfb9590898"
+  },
+  "amb.camp.spire": {
+   "bus": "Ambience",
+   "desc": "camp in spire",
+   "tier": 3,
+   "files": [
+    "amb/camp/spire/spire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.spire",
+   "status": "rendered",
+   "recipe_hash": "974949fcf4"
+  },
+  "amb.camp.fleet": {
+   "bus": "Ambience",
+   "desc": "camp in fleet",
+   "tier": 3,
+   "files": [
+    "amb/camp/fleet/fleet_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.fleet",
+   "status": "rendered",
+   "recipe_hash": "2551788d0d"
+  },
+  "amb.camp.barrow": {
+   "bus": "Ambience",
+   "desc": "camp in barrow",
+   "tier": 3,
+   "files": [
+    "amb/camp/barrow/barrow_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.barrow",
+   "status": "rendered",
+   "recipe_hash": "83dd90c1aa"
+  },
+  "amb.camp.silence": {
+   "bus": "Ambience",
+   "desc": "camp in silence",
+   "tier": 3,
+   "files": [
+    "amb/camp/silence/silence_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.silence",
+   "status": "rendered",
+   "recipe_hash": "409de85be1"
+  },
+  "amb.camp.coast": {
+   "bus": "Ambience",
+   "desc": "camp in coast",
+   "tier": 3,
+   "files": [
+    "amb/camp/coast/coast_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.coast",
+   "status": "rendered",
+   "recipe_hash": "cb09d57811"
+  },
+  "amb.camp.hive": {
+   "bus": "Ambience",
+   "desc": "camp in hive",
+   "tier": 3,
+   "files": [
+    "amb/camp/hive/hive_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.hive",
+   "status": "rendered",
+   "recipe_hash": "ad32f8b8fe"
+  },
+  "amb.camp.sky": {
+   "bus": "Ambience",
+   "desc": "camp in sky",
+   "tier": 3,
+   "files": [
+    "amb/camp/sky/sky_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.sky",
+   "status": "rendered",
+   "recipe_hash": "9b0a6b17d7"
+  },
+  "amb.camp.mire": {
+   "bus": "Ambience",
+   "desc": "camp in mire",
+   "tier": 3,
+   "files": [
+    "amb/camp/mire/mire_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.mire",
+   "status": "rendered",
+   "recipe_hash": "9d46d073b3"
+  },
+  "amb.camp.garden": {
+   "bus": "Ambience",
+   "desc": "camp in garden",
+   "tier": 3,
+   "files": [
+    "amb/camp/garden/garden_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.garden",
+   "status": "rendered",
+   "recipe_hash": "2b001e7fac"
   },
   "mus.title": {
    "bus": "Music",

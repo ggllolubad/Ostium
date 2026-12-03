@@ -714,7 +714,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	_set_room(e.get("room", "nave"))
 	var wk: String = e.get("world", "drowned")
 	Sfx.world(wk)
-	Sfx.ambience("amb." + wk)
+	Sfx.ambience("amb.room." + String(e.get("room", "nave")))   # the room's own ambience (falls back to the world's)
 	var mus: String = {"boss": "mus.boss.", "elite": "mus.elite."}.get(String(e.get("tier", "foe")), "mus.combat.") + wk
 	if String(e.get("tier", "")) == "boss":
 		# each ruler has its own theme (falls back to its world's rulers, then any ruler fight)

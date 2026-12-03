@@ -10,6 +10,201 @@
   ],
   "synth": []
  },
+ "amb.abbey.almonry": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.cellarium": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.chapter": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.guesthouse": {
+  "sources": [
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.infirmarium": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.sacristy": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.scriptorium": {
+  "sources": [
+   "344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "344 Audio - Antique Clocks/CLOCKTick_You're Running Late _344 Audio_Antique Clocks.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.abbey.smithy": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.barrow": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 3/METLImpt_Metal Bangs, Metal Hits, Banging On Doors_344 Audio_Haunting Ambiences Vol 3.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav"
+  ],
+  "synth": []
+ },
+ "amb.baths": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/WATRLap_Summer Tennessee Lake Dock Water Ripples Wake Wave Gentle 05 Distant_ESM_CPS.wav",
+   "The Noisery - City Rain/RAINInt_Rain Light Interior Hail Storm_The Noisery_City Rain.wav"
+  ],
+  "synth": []
+ },
+ "amb.camp.barrow": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.baths": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.coast": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.drowned": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.fleet": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.foundry": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.garden": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.hive": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.mire": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.pits": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.pyre": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.rime": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.silence": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.sky": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.camp.spire": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
  "amb.coast": {
   "sources": [
    "Sonniss GDC 2026/InMotionAudio - Back Garden Storm/STORM_StormAmbience13_InMotionAudio_BackGardenStorm.wav",
@@ -18,11 +213,30 @@
   ],
   "synth": []
  },
+ "amb.doors": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
  "amb.drowned": {
   "sources": [
    "Sonniss GDC 2026/Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
    "Sonniss GDC 2026/Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
    "Sonniss GDC 2026/Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav"
+  ],
+  "synth": []
+ },
+ "amb.fleet": {
+  "sources": [
+   "344 Audio - Extreme Winds Vol. 1/WINDDsgn_EXT, Eye Of The Storm_344 Audio_Extreme Winds Vol 1.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "The Noisery - City Rain/WINDInt_Wind Strong Metal Rattle_The Noisery_City Rain.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav"
   ],
   "synth": []
  },
@@ -35,6 +249,209 @@
   ],
   "synth": []
  },
+ "amb.garden": {
+  "sources": [
+   "344 Audio - East Coast America Vol. 1/AMBSubn_Ambience, Forest Crickets, Birds, Connecticut 02_344 Audio_East Coast America.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/DSGNSynth_Dark Loop Mystic Forest Tonal Steady Synth_ESM_SGA3.wav",
+   "Just Sound Effects - Highlands of Norway/AMBSwmp_Meadow Pipits calling many Insects humming Wind blowing through Grass_JSE_HoN_Stereo.wav",
+   "Sonic Bat - Music Boxes/SBmb_Music Box A 013.wav",
+   "Sonic Bat - Music Boxes/SBmb_Music Box C 059.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "amb.hive": {
+  "sources": [
+   "Epic Stock Media - Strange Game Ambient Loops 3/DSGNSynth_Scifi Loop Ship Reactor Synth Layer Layered Saw Buzz_ESM_SGA3.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/AMBTrop_Loop Ambience Jungle Night Humid Birds Bug Chirps 01_ESM_SNLS.wav",
+   "InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Jake Fielding - Fridge Hums Vol.2/MACHAppl_Rhythmic Electric Fridge Hum, Buzz, Static,_Jake Fielding_Fridge Hums Pt2.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "amb.merchant.barrow": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.baths": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.coast": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.drowned": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.fleet": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.foundry": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.garden": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.hive": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.mire": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.pits": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.pyre": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.rime": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.silence": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.sky": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.merchant.spire": {
+  "sources": [
+   "344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.mire": {
+  "sources": [
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/WATRLap_Summer Tennessee Lake Dock Water Ripples Wake Wave Gentle 05 Distant_ESM_CPS.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/AMBTrop_Loop Ambience Jungle Night Humid Birds Bug Chirps 01_ESM_SNLS.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav",
+   "Just Sound Effects - Highlands of Norway/AMBSwmp_Meadow Pipits calling many Insects humming Wind blowing through Grass_JSE_HoN_Stereo.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav"
+  ],
+  "synth": []
+ },
+ "amb.pits": {
+  "sources": [
+   "344 Audio - Extreme Winds Vol. 1/METLFric_Large Metal Box, Drag, Geofon_344 Audio_Extreme Winds Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Cinematic Sound Design - Sci-Fi Drones/Dark Industrial Ambience.wav",
+   "David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
+ "amb.pyre": {
+  "sources": [
+   "344 Audio - Ghostly Presences Vol. 1/AMBDsgn_Evil Spell Ambience_344 Audio_Ghostly Presences.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/METLImpt_Metal Bangs, Metal Hits, Banging On Doors_344 Audio_Haunting Ambiences Vol 3.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav"
+  ],
+  "synth": []
+ },
  "amb.rime": {
   "sources": [
    "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
@@ -43,10 +460,727 @@
   ],
   "synth": []
  },
+ "amb.room.barrow_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.barrow_hall": {
+  "sources": [
+   "344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.barrow_mound": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.barrow_tomb": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.baths_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/WATRLap_Summer Tennessee Lake Dock Water Ripples Wake Wave Gentle 05 Distant_ESM_CPS.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.baths_cistern": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.baths_furnace": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.baths_pool": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/WATRLap_Summer Tennessee Lake Dock Water Ripples Wake Wave Gentle 05 Distant_ESM_CPS.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.belfry": {
+  "sources": [
+   "Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.brine_grotto": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/WATRLap_Summer Tennessee Lake Dock Water Ripples Wake Wave Gentle 05 Distant_ESM_CPS.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.coast_boss": {
+  "sources": [
+   "InMotionAudio - Back Garden Storm/STORM_StormAmbience11_InMotionAudio_BackGardenStorm.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "Just Sound Effects - Rocky Coast of Norway/WATRWave_Soft Waves Cliffs_JSE_RCoN_Stereo.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.coast_cliffs": {
+  "sources": [
+   "Just Sound Effects - Rocky Coast of Norway/WATRWave_Soft Waves Cliffs_JSE_RCoN_Stereo.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.coast_cove": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Just Sound Effects - Rocky Coast of Norway/WATRWave_Soft Waves Cliffs_JSE_RCoN_Stereo.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.coast_light": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.fleet_boss": {
+  "sources": [
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "The Noisery - Moaning Metal/DSGNTonl_Designed Metal Bowed Screech Tonal Reverb 7_The Noisery_Moaning Metal.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.fleet_deck": {
+  "sources": [
+   "344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.fleet_hold": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.fleet_ice": {
+  "sources": [
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.foundry_boss": {
+  "sources": [
+   "David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/AMBRoom_Factory Loop Heavy Machinery Tonal Roomtone Dark Wind Vent_ESM_SGA3.wav",
+   "InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.foundry_floor": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/AMBRoom_Factory Loop Heavy Machinery Tonal Roomtone Dark Wind Vent_ESM_SGA3.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.foundry_mould": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "The Noisery - Moaning Metal/DSGNTonl_Designed Metal Bowed Screech Tonal Reverb 7_The Noisery_Moaning Metal.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.foundry_roof": {
+  "sources": [
+   "InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "InMotionAudio - Back Garden Storm/STORM_StormAmbience11_InMotionAudio_BackGardenStorm.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.garden_boss": {
+  "sources": [
+   "Epic Stock Media - Strange Game Ambient Loops 3/DSGNSynth_Dark Loop Mystic Forest Tonal Steady Synth_ESM_SGA3.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "Sonic Bat - Music Boxes/SBmb_Music Box A 013.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.garden_grove": {
+  "sources": [
+   "Epic Stock Media - Strange Game Ambient Loops 3/DSGNSynth_Dark Loop Mystic Forest Tonal Steady Synth_ESM_SGA3.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav",
+   "Sonic Bat - Music Boxes/SBmb_Music Box A 013.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.garden_heart": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/DSGNSynth_Dark Loop Mystic Forest Tonal Steady Synth_ESM_SGA3.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.garden_hedge": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/AMBTrop_Loop Ambience Jungle Night Humid Birds Bug Chirps 01_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.garden_walk": {
+  "sources": [
+   "344 Audio - East Coast America Vol. 1/AMBSubn_Ambience, Forest Crickets, Birds, Connecticut 02_344 Audio_East Coast America.wav",
+   "Sonic Bat - Music Boxes/SBmb_Music Box A 013.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.hive_boss": {
+  "sources": [
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "Jake Fielding - Fridge Hums Vol.2/MACHAppl_Rhythmic Electric Fridge Hum, Buzz, Static,_Jake Fielding_Fridge Hums Pt2.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.hive_brood": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.hive_comb": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Jake Fielding - Fridge Hums Vol.2/MACHAppl_Rhythmic Electric Fridge Hum, Buzz, Static,_Jake Fielding_Fridge Hums Pt2.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.hive_road": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/AMBTrop_Loop Ambience Jungle Night Humid Birds Bug Chirps 01_ESM_SNLS.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.hive_spires": {
+  "sources": [
+   "Jake Fielding - Fridge Hums Vol.2/MACHAppl_Rhythmic Electric Fridge Hum, Buzz, Static,_Jake Fielding_Fridge Hums Pt2.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.mire_bog": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.mire_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.mire_drown": {
+  "sources": [
+   "Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.mire_hut": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/RAINInt_Heavy Rain on Window,  Constant _JF_INT Storm.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.nave": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.ossuary": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pits_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Cinematic Sound Design - Sci-Fi Drones/Dark Industrial Ambience.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pits_chapel": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pits_shaft": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Cinematic Sound Design - Sci-Fi Drones/Dark Industrial Ambience.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pits_vent": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pyre_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pyre_crypt": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pyre_nave": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.pyre_stake": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.rime_boss": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.rime_breach": {
+  "sources": [
+   "344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.rime_crevasse": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.rime_glacier": {
+  "sources": [
+   "Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01_ESM_SNLS.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.rime_hall": {
+  "sources": [
+   "Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.silence_boss": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.silence_camp": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.silence_rift": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.silence_shrine": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.silence_tundra": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01_ESM_SNLS.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.sky_boss": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, energy flow, astral travel-015.wav",
+   "InMotionAudio - Back Garden Storm/STORM_StormAmbience11_InMotionAudio_BackGardenStorm.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.sky_choir": {
+  "sources": [
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.sky_gate": {
+  "sources": [
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.sky_ruins": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, energy flow, astral travel-015.wav",
+   "Jake Fielding - Interior Wind Rain and Storms/THUN_Interior Thunder Rumble_JF_INT Storm_01.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.sky_throne": {
+  "sources": [
+   "Alexander Kopeikin - Emotion and Magic/magic, energy flow, astral travel-015.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.spire_boss": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_Crooked Antique Clock_344 Audio_Antique Clocks.wav",
+   "Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "Epic Stock Media - HD Lock And Mechanism Sound Design Kit/METLTonl_Item Spring Wire Impact Flick Top Clatter Light Tap Roll Handling Short 01_ESM_HDLM.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.spire_dome": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_Crooked Antique Clock_344 Audio_Antique Clocks.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01_ESM_SNLS.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.spire_orrery": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_Crooked Antique Clock_344 Audio_Antique Clocks.wav",
+   "Epic Stock Media - HD Lock And Mechanism Sound Design Kit/METLTonl_Item Spring Wire Impact Flick Top Clatter Light Tap Roll Handling Short 01_ESM_HDLM.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.spire_stair": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_You're Running Late _344 Audio_Antique Clocks.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.spire_top": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_You're Running Late _344 Audio_Antique Clocks.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "The Noisery - City Rain/WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06_The Noisery_City Rain.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.stair": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.throne": {
+  "sources": [
+   "Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.barrow": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/barrow/barrow_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.baths": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/baths/baths_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.coast": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/coast/coast_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.drowned": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/drowned/drowned_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.fleet": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/fleet/fleet_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.foundry": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/foundry/foundry_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.garden": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/garden/garden_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.hive": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/hive/hive_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.mire": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/mire/mire_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.pits": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/pits/pits_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.pyre": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/pyre/pyre_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.rime": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/rime/rime_02.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.silence": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/silence/silence_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.sky": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/sky/sky_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.shrine.spire": {
+  "sources": [
+   "Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "asset:amb/spire/spire_01.ogg"
+  ],
+  "synth": []
+ },
  "amb.silence": {
   "sources": [
    "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
    "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav"
+  ],
+  "synth": []
+ },
+ "amb.sky": {
+  "sources": [
+   "344 Audio - Extreme Winds Vol. 1/WINDDsgn_EXT, Eye Of The Storm_344 Audio_Extreme Winds Vol 1.wav",
+   "Alexander Kopeikin - Emotion and Magic/magic, energy flow, astral travel-015.wav",
+   "Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/STORM_Texas Rain Thunder Initial Crash Boom Storm 01 Clap Lightning_ESM_CPS.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav"
+  ],
+  "synth": []
+ },
+ "amb.spire": {
+  "sources": [
+   "344 Audio - Antique Clocks/CLOCKTick_Crooked Antique Clock_344 Audio_Antique Clocks.wav",
+   "344 Audio - Antique Clocks/CLOCKTick_You're Running Late _344 Audio_Antique Clocks.wav",
+   "344 Audio - East Coast America Vol. 1/AMBSubn_Electricity Hum, Lightbulb,  Coil Pickup 01_344 Audio_East Coast America.wav",
+   "Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01_ESM_SNLS.wav"
   ],
   "synth": []
  },

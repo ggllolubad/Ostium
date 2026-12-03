@@ -42,7 +42,7 @@ def build(round_id: str, title: str, events: list, brief: str = "", notes: dict 
             import soundfile as sf
             if long:
                 # music rounds hold dozens of minute-long pieces: a lighter encode keeps the page under its size limit
-                dsp.save(dst, a, compression=0.75 if e.get("bus") == "Music" else None)
+                dsp.save(dst, a, compression=0.75 if e.get("bus") in ("Music", "Ambience") else None)
             else:
                 sf.write(dst, a.T, dsp.SR, subtype="PCM_16")
             vs.append({"name": os.path.basename(rel).rsplit(".", 1)[0], "file": "audio/" + name, "dur": m["dur_s"],

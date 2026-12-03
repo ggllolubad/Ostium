@@ -158,3 +158,33 @@ No bells.
 | Generic elite and rulers | built on the generic combat material (E minor, phrygian), heavier and broader |
 | Victory | a short cue that ends: bittersweet brass and strings resolving into D major |
 | Defeat | a short cue that ends: low strings falling away under a fragment of the chant, left unresolved |
+
+## Ambience (Cole, 2026-12-03: "ambience for everything in the same way we have music for everything")
+
+Built by `ambient.py` from `scores/amb_catalog.py`: beds (long library recordings, cut, pitched, filtered, swaying),
+scattered events (drips, creaks, far bells, thunder), held tones from the orchestra sampler (bowed cymbal, low
+brass), shaped noise, and the room's acoustics. Rolled off above about 2.5 kHz and below 45 Hz by default: the
+approved ambiences are dark and sparse.
+
+| Kind | Id | What it is |
+|---|---|---|
+| World | `amb.<world>` | the road and events on it. Kept: abbey, coast, drowned, foundry, rime, silence (rounds 11 to 13). |
+| Fight room | `amb.room.<room>` | the world's bed heard in that room (open, hall, interior, deep, tight, high) plus the room's sounds |
+| Stop | `amb.merchant|shrine|camp.<world>` | the world pulled back; a stall (embers, cloth, coins, creaks), a shrine (candles, bowed cymbal, hush), a camp (the fire) |
+| Abbey room | `amb.abbey.<room>` | the garth through the walls, the room's work in front (smithy: furnace, hammer, bellows; scriptorium: pages, candles, a clock) |
+
+New world beds:
+
+| World | Bed |
+|---|---|
+| Boiling Baths | simmering water, steam hiss, bubbling, a marble hall that rings |
+| Rotmire | low insects, frogs, slow water, stilts creaking |
+| Sulphur Pits | a deep rumble, the mine breathing, fire far below, picks far off |
+| Icebound Fleet | wind over the ice, frozen timbers groaning, rigging rattling, ice snapping |
+| Hollow Barrow | cold wind over the mounds, a low dirge tone, bowed cymbal, something knocking inside |
+| Stilled Spire | clocks ticking inside ice, thin cold air, high string harmonics, reversed chimes |
+| Venom Spires | a living buzz, chitter, sparks, distant thunder |
+| Torn Sky | a vast wind, the flow through the tears, far thunder, chimes in the ruins, gong scrapes |
+| Black Pyre | a low roar of black fire, evil air, far bells pitched down, distant banging |
+| Blighted Garden | a humming grove, odd birds, a music box that slips and plays backward |
+

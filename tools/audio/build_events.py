@@ -249,6 +249,19 @@ def build():
     E["amb.doors"] = ev("Ambience", "the church of doors", 2, loop=True, fallback="amb.abbey")
     for wk, w in worlds.items():
         E["amb." + wk] = ev("Ambience", "%s: %s" % (w["name"], w["blurb"]), 1, loop=True)
+    # Cole (2026-12-03): ambience for everything, as with the music. Every fight room is its world heard in that
+    # room; the merchant, shrines and camps are the world with the stop's own sounds. Each falls back to the world.
+    room_world = {}
+    for r in load("encounters.json")["rooms"]:
+        if r.get("room") and r.get("world"):
+            room_world.setdefault(r["room"], r["world"])
+    for f in sorted(os.listdir(os.path.join(DATA, "rooms"))):
+        rk = f[:-5]
+        wk = room_world.get(rk) or (rk.split("_")[0] if rk.split("_")[0] in worlds else "drowned")
+        E["amb.room." + rk] = ev("Ambience", "fight room %s (%s)" % (rk, wk), 3, loop=True, fallback="amb." + wk)
+    for stop in ("merchant", "shrine", "camp"):
+        for wk in worlds:
+            E["amb.%s.%s" % (stop, wk)] = ev("Ambience", "%s in %s" % (stop, wk), 3, loop=True, fallback="amb." + wk)
     E["mus.title"] = ev("Music", "title screen", 2, loop=True)
     E["mus.abbey"] = ev("Music", "abbey hub", 2, loop=True)
     E["mus.map"] = ev("Music", "map (generic)", 2, loop=True)

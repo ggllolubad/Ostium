@@ -1167,7 +1167,10 @@ func show_map() -> void:
 ## Each stop on the road has its own music in its world (Cole, 2026-12-03); it falls back to the generic piece, then
 ## the map's. Re-showing the same stop (after a purchase) keeps the music running.
 func _place_music(place: String) -> void:
-	Sfx.music("mus.%s.%s" % [place, String(Run.r.get("world", "drowned"))])
+	var wk := String(Run.r.get("world", "drowned"))
+	Sfx.music("mus.%s.%s" % [place, wk])
+	# the stop's own ambience (merchant, shrine, camp); an event stays in the road's
+	Sfx.ambience(("amb.%s.%s" % [place, wk]) if place != "event" else ("amb." + wk))
 
 func _enter(n: Dictionary) -> void:
 	Run.r.resolving = n.id
