@@ -123,10 +123,12 @@ def render(recipe_path: str, audition_only: bool = False) -> list:
             if "only" in L and vi not in L["only"]:
                 continue   # a layer for some takes only (e.g. a second family of variants)
             a = _layer(L, rng, vi)
+            adj = L.get("adjust", {}).get(str(vi), {})   # per-take changes: {"<take index>": {"gain_db", "start"}}
             if L.get("tile"):
                 a = dsp.tile(a, R.get("loop_len", 40.0) + R.get("loop_xfade", 2.0) + 1.0, L.get("tile_xfade", 1.0))
             jit = L.get("jitter", 0.0)
-            layers.append((a, max(0.0, L.get("start", 0.0) + rng.uniform(-jit, jit)), L.get("gain_db", 0.0)))
+            layers.append((a, max(0.0, L.get("start", 0.0) + adj.get("start", 0.0) + rng.uniform(-jit, jit)),
+                           L.get("gain_db", 0.0) + adj.get("gain_db", 0.0)))
             if "src" in L:
                 used.add(L["src"])
         a = dsp.mix(layers)
