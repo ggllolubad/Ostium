@@ -29,10 +29,13 @@ def _pan(a: np.ndarray, p: float) -> np.ndarray:
     return np.vstack([a[0] * np.cos(th), a[1] * np.sin(th)]) * np.sqrt(2)
 
 
-def compose(score_path: str, audition: bool = False) -> list:
+def compose(score_path: str, audition: bool = False, force: bool = False) -> list:
     spec = importlib.util.spec_from_file_location("score", score_path)
     S = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(S)
+    if getattr(S, "LOCKED", None) and not force:
+        print("%s: locked (final take %s); --force to re-render" % (S.EVENT, S.LOCKED))
+        return []
     length = S.BEATS * 60.0 / S.TEMPO
     files, used = [], set()
     for vi, V in enumerate(S.VARIANTS):
@@ -68,6 +71,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("scores", nargs="+")
     ap.add_argument("--audition", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-render locked scores too")
     a = ap.parse_args()
     for s in a.scores:
-        compose(s, a.audition)
+        compose(s, a.audition, a.force)

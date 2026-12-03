@@ -2,6 +2,7 @@
 # D dorian, 60 bpm, 8 bars of 8 beats = 64 s loop. Organ pedal under a slow string chorale; the last chord (A)
 # leans back into the first (Dm) so the loop turns over.
 EVENT = "mus.abbey"
+LOCKED = ["abbey_01"]   # Cole chose the violin chant (round 14)
 TEMPO = 60
 BEATS = 64
 SEED = 3
