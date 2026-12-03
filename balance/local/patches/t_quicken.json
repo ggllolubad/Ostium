@@ -1,0 +1,79 @@
+{
+ "anvil_titan": {
+  "ai": [
+   {
+    "use": "blow",
+    "if": "charge>=1&round>=12"
+   },
+   {
+    "use": "blow",
+    "if": "charge>=2"
+   },
+   {
+    "use": "anvil",
+    "every": 5,
+    "offset": 3
+   },
+   {
+    "use": "tap"
+   }
+  ],
+  "phases": [
+   {
+    "at": 55,
+    "text": "The core splits and lightning spills from the seams.",
+    "ai": [
+     {
+      "use": "blow",
+      "if": "charge>=1&round>=12"
+     },
+     {
+      "use": "blow",
+      "if": "charge>=2"
+     },
+     {
+      "use": "furnace",
+      "every": 2
+     },
+     {
+      "use": "rivet",
+      "every": 3
+     },
+     {
+      "use": "tap"
+     }
+    ],
+    "might": 2
+   },
+   {
+    "at": 20,
+    "text": "It leaves the anvil. There is no count now, and every blow is Plasma.",
+    "ai": [
+     {
+      "use": "furnace",
+      "every": 3
+     },
+     {
+      "use": "plasma"
+     }
+    ],
+    "might": 1
+   }
+  ],
+  "traits": [
+   {
+    "on": "round_start",
+    "name": "Rhythm",
+    "text": "It taps on a count of three, Marking the hero it strikes; the third beat is the full blow on the Marked hero, Plasma through Block. A Taunt or Guard turns it. From the twelfth round the count quickens: the full blow falls on every beat.",
+    "fx": [
+     {
+      "t": "status",
+      "n": 1,
+      "s": "charge",
+      "to": "self"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "riven_jarl": {
+  "resist": {
+   "frost": "resist",
+   "physical": "resist",
+   "fire": "weak",
+   "water": "weak"
+  },
+  "phases": [
+   {
+    "at": 66,
+    "text": "The frozen half cracks away. Fire pours out.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 4
+     },
+     {
+      "use": "fissure",
+      "every": 2
+     },
+     {
+      "use": "shatter"
+     }
+    ],
+    "resist": {
+     "fire": "resist",
+     "physical": "resist",
+     "frost": "weak",
+     "water": "weak"
+    }
+   },
+   {
+    "at": 25,
+    "text": "He burns and freezes at once.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 3
+     },
+     {
+      "use": "crack"
+     }
+    ],
+    "resist": {
+     "fire": "resist",
+     "frost": "resist",
+     "water": "weak"
+    }
+   }
+  ]
+ },
+ "_enc": {
+  "The Riven Jarl": [
+   "riven_jarl",
+   "rime_thrall"
+  ]
+ }
+}
