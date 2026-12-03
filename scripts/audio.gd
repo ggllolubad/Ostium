@@ -118,11 +118,12 @@ func apply_volumes() -> void:
 		AudioServer.set_bus_volume_db(i, linear_to_db(max(v, 0.0001)))
 		AudioServer.set_bus_mute(i, v <= 0.001)
 
-func set_volume(bus: String, v: float) -> void:
+func set_volume(bus: String, v: float, save := true) -> void:
 	if not VOLUME_KEYS.has(bus):
 		return
 	UiStyle.settings[VOLUME_KEYS[bus]] = clamp(v, 0.0, 1.0)
-	UiStyle.save_settings()
+	if save:
+		UiStyle.save_settings()
 	apply_volumes()
 
 func _setting(key: String, def):

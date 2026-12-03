@@ -1,7 +1,7 @@
 class_name SettingsPanel
 extends Control
-## The settings sheet: a textured parchment panel over a dimmed screen. It holds the display mode and combat pacing;
-## audio rows join it later. Opened from the title menu, the doors screen, or F11 / Alt+Enter toggles
+## The settings sheet: a textured parchment panel over a dimmed screen. It holds the display mode, combat pacing and
+## the volume of each kind of sound. Opened from the title menu, the doors screen, or F11 / Alt+Enter toggles
 ## the display mode directly. Settings are saved with UiStyle.save_settings().
 
 const MODES := [["windowed", "Windowed"], ["fullscreen", "Fullscreen (borderless)"]]
@@ -10,6 +10,10 @@ const MODES := [["windowed", "Windowed"], ["fullscreen", "Fullscreen (borderless
 ## played card stays up over its hero, so slow leaves time to read it.
 const ANIM := [["normal", "Normal"], ["fast", "Fast"]]
 const CARD := [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]]
+
+## Volume sliders (Cole, 2026-12-03): label and the buses each one sets. Voices go with sound effects.
+const VOLUMES := [["Everything", ["Master"]], ["Music", ["Music"]], ["Ambience", ["Ambience"]],
+	["Sound effects", ["SFX", "Voice"]], ["Interface", ["UI"]]]
 
 static func anim_speed() -> float:
 	return 1.8 if String(UiStyle.settings.get("anim", "normal")) == "fast" else 1.0
@@ -55,8 +59,8 @@ func _build() -> void:
 	add_child(dim)
 	var sheet := Panel.new()
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
-	sheet.position = Vector2(520, 250)
-	sheet.size = Vector2(560, 480)
+	sheet.position = Vector2(520, 110)
+	sheet.size = Vector2(560, 780)
 	add_child(sheet)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -114,12 +118,71 @@ func _build() -> void:
 			ob.pressed.connect(func(): UiStyle.settings[key] = val; UiStyle.save_settings(); _rebuild())
 			sheet.add_child(ob)
 		y += 50
+	# sound: one slider per kind, applied as it moves, saved when let go
+	var sl := UiStyle.label("Sound", 22, UiStyle.font_sc, UiStyle.INK)
+	sl.position = Vector2(40, y + 8)
+	sl.size = Vector2(480, 30)
+	sheet.add_child(sl)
+	y += 46
+	for row in VOLUMES:
+		var vl := UiStyle.label(row[0], 20, UiStyle.font_sc, UiStyle.INK)
+		vl.position = Vector2(40, y)
+		vl.size = Vector2(170, 30)
+		sheet.add_child(vl)
+		var buses: Array = row[1]
+		var s := HSlider.new()
+		s.name = "vol_" + String(buses[0])
+		s.min_value = 0.0
+		s.max_value = 1.0
+		s.step = 0.01
+		s.value = Sfx.volume(buses[0])
+		s.position = Vector2(220, y + 4)
+		s.size = Vector2(240, 26)
+		_style_slider(s)
+		var pct := UiStyle.label("%d%%" % roundi(s.value * 100), 17, UiStyle.font_sc, UiStyle.BROWN)
+		pct.position = Vector2(468, y + 2)
+		pct.size = Vector2(60, 28)
+		s.value_changed.connect(func(v: float):
+			for b in buses:
+				Sfx.set_volume(b, v, false)
+			pct.text = "%d%%" % roundi(v * 100))
+		s.drag_ended.connect(func(_changed: bool):
+			UiStyle.save_settings()
+			if "SFX" in buses or "UI" in buses or "Master" in buses:
+				Sfx.play("ui.press"))   # a sample at the new level
+		sheet.add_child(s)
+		sheet.add_child(pct)
+		y += 44
 	var c := Button.new()
 	c.text = "Close"
-	c.position = Vector2(200, 414)
+	c.position = Vector2(200, y + 24)
 	c.size = Vector2(160, 44)
 	c.pressed.connect(queue_free)
 	sheet.add_child(c)
+
+## Ink on parchment: a thin brown groove, the filled part in the sheet's red, a round red grabber.
+static func _style_slider(s: HSlider) -> void:
+	var groove := StyleBoxFlat.new()
+	groove.bg_color = Color(UiStyle.BROWN, 0.35)
+	groove.content_margin_top = 3
+	groove.content_margin_bottom = 3
+	groove.set_corner_radius_all(3)
+	var fill := groove.duplicate()
+	fill.bg_color = UiStyle.RED_D
+	var hi := groove.duplicate()
+	hi.bg_color = Color(UiStyle.RED_D).lightened(0.15)
+	s.add_theme_stylebox_override("slider", groove)
+	s.add_theme_stylebox_override("grabber_area", fill)
+	s.add_theme_stylebox_override("grabber_area_highlight", hi)
+	var img := Image.create(18, 18, false, Image.FORMAT_RGBA8)
+	for yy in 18:
+		for xx in 18:
+			var d := Vector2(xx - 8.5, yy - 8.5).length()
+			if d <= 8.0:
+				img.set_pixel(xx, yy, UiStyle.RED_D if d <= 6.5 else UiStyle.INK)
+	var tex := ImageTexture.create_from_image(img)
+	s.add_theme_icon_override("grabber", tex)
+	s.add_theme_icon_override("grabber_highlight", tex)
 
 func _rebuild() -> void:
 	for ch in get_children():

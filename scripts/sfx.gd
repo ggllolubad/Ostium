@@ -35,6 +35,18 @@ static func apply_volumes() -> void:
 	if a != null:
 		a.apply_volumes()
 
+## Volume of a bus as the player set it (linear 0..1), and setting it (saved unless save is false).
+static func volume(bus: String) -> float:
+	var a := _a()
+	if a == null:
+		return 1.0
+	return float(UiStyle.settings.get(a.VOLUME_KEYS[bus], a.VOLUME_DEFAULT[bus])) if a.VOLUME_KEYS.has(bus) else 1.0
+
+static func set_volume(bus: String, v: float, save := true) -> void:
+	var a := _a()
+	if a != null:
+		a.set_volume(bus, v, save)
+
 static func weapon_of(rig_key: String) -> String:
 	var a := _a()
 	return a.weapon_of(rig_key) if a != null else "blunt"
