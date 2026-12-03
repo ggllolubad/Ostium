@@ -1,0 +1,151 @@
+{
+ "riven_jarl": {
+  "intents": {
+   "cleave": {
+    "name": "Riven Cleave",
+    "kind": "attack",
+    "target": "front2",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 7
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "7 and 1 Burn to the two front heroes"
+   },
+   "hoar": {
+    "name": "Hoarfrost Crown",
+    "kind": "debuff",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "stable"
+     },
+     {
+      "t": "stress",
+      "n": 6
+     }
+    ],
+    "text": "1 Weaken and 6 stress to every hero"
+   },
+   "fissure": {
+    "name": "Open the Fissure",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 5
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "5 and 1 Burn to every hero"
+   },
+   "shatter": {
+    "name": "Shatter",
+    "kind": "attack",
+    "target": "back",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 13
+     },
+     {
+      "t": "status",
+      "n": 1,
+      "s": "vulnerable"
+     }
+    ],
+    "text": "13 and Vulnerable to the rearmost hero"
+   },
+   "temper": {
+    "name": "Temper the Edge",
+    "kind": "defend",
+    "target": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 18
+     },
+     {
+      "t": "status",
+      "s": "might",
+      "n": 1,
+      "to": "self"
+     }
+    ],
+    "text": "gains 18 Block, gains 1 Might"
+   },
+   "split": {
+    "name": "The Split Runs Through",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 6
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "volatile"
+     },
+     {
+      "t": "self_dmg",
+      "n": 8
+     }
+    ],
+    "text": "6, 1 Volatile Burn and 1 Volatile Weaken to every hero; loses 8 HP"
+   },
+   "crack": {
+    "name": "Burns and Freezes",
+    "kind": "attack",
+    "target": "front",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 12
+     },
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "volatile"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "volatile"
+     },
+     {
+      "t": "self_dmg",
+      "n": 10
+     }
+    ],
+    "text": "12, 2 Volatile Burn and 1 Volatile Weaken to the front hero; loses 10 HP"
+   }
+  }
+ }
+}

@@ -33,6 +33,14 @@ var foe_dmg = 1.0
 var random_world = false
 var threat_off = false
 var stats = {}
+# ruler replay (2026-12-03): replay=K variants=base,res://a.json,... replays every ruler fight K times from the same
+# arrival state under each enemy patch (paired: the same company, HP, deck and fight seeds for every variant), then ends
+# the descent; results go to stats.replay[label]. ruler=<key> forces the Hunt's ruler instead of rotating it.
+var replay_k = 0
+var variants = []   # [label, patch]
+var orig_enemies = {}
+var orig_enc = {}     # encounter index -> its enemies list (a variant's "_enc": {"<encounter name>": [keys]})
+var orig_rules = {}   # rule -> value (a variant's "_rules": {"court_breaks": true})
 
 func arg(name: String, dflt: String) -> String:
 	for a in OS.get_cmdline_user_args():
@@ -89,6 +97,26 @@ func _init() -> void:
 	if typeof(rules) == TYPE_DICTIONARY:
 		for k in rules:
 			Combat.RULES[k] = rules[k]
+	replay_k = int(arg("replay", "0"))
+	for p in arg("variants", "").split(",", false):
+		var patch = {}
+		if p != "base":
+			patch = JSON.parse_string(FileAccess.get_file_as_string(p))
+			if typeof(patch) != TYPE_DICTIONARY:
+				push_error("variant did not parse: %s" % p)
+				continue
+		variants.append([p.get_file().get_basename() if p != "base" else "base", patch])
+		for id in patch:
+			if id == "_enc":
+				for i in Data.ENCOUNTERS.size():
+					if patch._enc.has(Data.ENCOUNTERS[i].name) and not orig_enc.has(i):
+						orig_enc[i] = Data.ENCOUNTERS[i].enemies.duplicate()
+			elif id == "_rules":
+				for k in patch._rules:
+					if not orig_rules.has(k):
+						orig_rules[k] = Combat.RULES.get(k, null)
+			elif not orig_enemies.has(id):
+				orig_enemies[id] = Data.ENEMIES[id].duplicate(true)
 	var outp = arg("out", "/tmp/descents.jsonl")
 	SaveIO.dir = "user://sim_%d" % OS.get_process_id()
 	var f = FileAccess.open(outp, FileAccess.WRITE)
@@ -164,6 +192,8 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 	# Kingdom to its King); adapt=1 starts the Elementalist on that ruler's weakness, as a player who read the writ would
 	var rulers: Array = Data.WORLDS[world].bosses
 	var ruler: String = rulers[seed % rulers.size()]   # seeds step by 7919, so this cycles through all three
+	if rulers.has(arg("ruler", "")):
+		ruler = arg("ruler", "")
 	if arg("adapt", "0") == "1":
 		var weak := ""
 		for el in Data.ENEMIES[ruler].get("resist", {}):
@@ -190,6 +220,9 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 		var n = Run.move_to(choose_node(nx))
 		match n.type:
 			"combat", "elite", "boss":
+				if n.type == "boss" and replay_k > 0 and not variants.is_empty():
+					replay_boss(n, Run.room_for(n))
+					break
 				fight(n, Run.room_for(n), n.type)
 			"waypoint":
 				guardian(n)
@@ -310,6 +343,63 @@ func fight(n: Dictionary, idx: int, kind: String, hp_mult = 1.0) -> void:
 	stats.fights.append({"tier": n.tier, "name": enc.name, "rounds": rounds, "actions": actions, "won": s.outcome == "victory",
 		"hp_lost": hp0 - hp1, "dd": dd, "deaths": n0 - s.heroes.size()})
 	Run.after_combat(s, n)
+
+## Ruler replay: the same arrival state, every variant, replay_k fight seeds each. Leaves Data.ENEMIES as it found it.
+func replay_boss(n: Dictionary, idx: int) -> void:
+	var snap_r: Dictionary = Run.r.duplicate(true)
+	var snap_m: Dictionary = Run.meta.duplicate(true)
+	var picked0: int = stats.picked.size()
+	stats.replay = {}
+	stats.arrive = []
+	for h in Run.r.heroes:
+		if not h.dead:
+			stats.arrive.append([h.key, h.hp, Run.max_hp(h)])
+	for v in variants:
+		_apply_variant(v[1])
+		var rows = []
+		for k in replay_k:
+			Run.r = snap_r.duplicate(true)
+			Run.meta = snap_m.duplicate(true)
+			Run.r.step = int(snap_r.get("step", 0)) + 1000 * (k + 1)   # a different fight seed per replay, the same for every variant
+			n.erase("lineup")
+			fight(n, idx, "boss")
+			rows.append(stats.fights.pop_back())
+			stats.picked.resize(picked0)
+		stats.replay[v[0]] = rows
+	_apply_variant({})
+	Run.r = snap_r
+	Run.meta = snap_m
+	Run.r.outcome = "replayed"
+
+func _apply_variant(patch: Dictionary) -> void:
+	for id in orig_enemies:
+		var cur: Dictionary = Data.ENEMIES[id]
+		for k in cur.keys():
+			if not orig_enemies[id].has(k):
+				cur.erase(k)
+		for k in orig_enemies[id]:
+			var o = orig_enemies[id][k]
+			cur[k] = o.duplicate(true) if (typeof(o) == TYPE_DICTIONARY or typeof(o) == TYPE_ARRAY) else o
+	for i in orig_enc:
+		Data.ENCOUNTERS[i].enemies = orig_enc[i].duplicate()
+	for k in orig_rules:
+		if orig_rules[k] == null:
+			Combat.RULES.erase(k)
+		else:
+			Combat.RULES[k] = orig_rules[k]
+	for id in patch:
+		if id == "_enc":
+			for i in orig_enc:
+				if patch._enc.has(Data.ENCOUNTERS[i].name):
+					Data.ENCOUNTERS[i].enemies = patch._enc[Data.ENCOUNTERS[i].name].duplicate()
+			continue
+		if id == "_rules":
+			for k in patch._rules:
+				Combat.RULES[k] = patch._rules[k]
+			continue
+		for k in patch[id]:
+			var o = patch[id][k]
+			Data.ENEMIES[id][k] = o.duplicate(true) if (typeof(o) == TYPE_DICTIONARY or typeof(o) == TYPE_ARRAY) else o
 
 ## The midpoint guardian (Rules v2, rule 20): an elite fight of this world at 1.25x HP. Legendaries do not exist yet,
 ## so the reward is the elite's own.

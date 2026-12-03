@@ -1892,6 +1892,15 @@ static func _kill(s: Dictionary, u: Dictionary) -> void:
 				if not o.dead:
 					_trait(s, o, "ally_death", [o])
 		_rite_fire(s, "kill", u)
+		# sim test (2026-12-03, off by default): when a ruler falls, its court breaks and flees, so the fight ends with it
+		if RULES.get("court_breaks", false) and String(Data.ENEMIES.get(u.get("key", ""), {}).get("tier", "")) == "boss":
+			for o in s.enemies.duplicate():
+				if not o.dead:
+					o.dead = true
+					_ev(s, {"t": "death", "unit": o.id})
+					_log(s, "%s breaks and flees." % o.name)
+					s.enemies.erase(o)
+					s.enemy_queue.erase(o.id)
 	_check_outcome(s)
 
 static func _check_outcome(s: Dictionary) -> void:

@@ -1,0 +1,41 @@
+{
+ "anvil_titan": {
+  "phases": [
+   {
+    "at": 55,
+    "text": "The core splits and lightning spills from the seams.",
+    "ai": [
+     {
+      "use": "blow",
+      "if": "charge>=2"
+     },
+     {
+      "use": "furnace",
+      "every": 2
+     },
+     {
+      "use": "rivet",
+      "every": 3
+     },
+     {
+      "use": "tap"
+     }
+    ],
+    "might": 1
+   },
+   {
+    "at": 20,
+    "text": "It leaves the anvil. There is no count now, and every blow is Plasma.",
+    "ai": [
+     {
+      "use": "furnace",
+      "every": 3
+     },
+     {
+      "use": "plasma"
+     }
+    ]
+   }
+  ]
+ }
+}

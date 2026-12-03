@@ -1,15 +1,16 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Batch 2026-12-03: two ways to ease the Riven Jarl and the Anvil Titan without making them generic (Cole: rulers keep their
-# own mechanics, not bigger regular attacks). Both: the Jarl's halves change his resistances by phase; the Firstbreaker sends
-# one Thrall, Haul keeps Block and Might, his last phase +1 Might (was +2); no intent rewritten.
-# C: the Jarl's cracks add no Might (Temper still +1), the Titan's phases +1 Might (was +3). D: Might kept, less HP (Jarl 205, Titan 250).
-balance/sweeps/rulers_c_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
-balance/sweeps/rulers_c_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
-balance/sweeps/rulers_c_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
-balance/sweeps/rulers_c_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
-balance/sweeps/rulers_c_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
-balance/sweeps/rulers_d_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
-balance/sweeps/rulers_d_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
-balance/sweeps/rulers_d_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
-balance/sweeps/rulers_d_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
-balance/sweeps/rulers_d_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
+# Batch 2026-12-03 (ruler replay): every company that reaches the ruler fights it 3 times under each variant from the same
+# arrival state (same HP, deck and fight seeds), then the descent ends. Paired, so small differences show.
+# Jarl: base, halves (resistances move with his phases, no phase Might), court breaks when he falls (sim rule), no Obsidian
+# Maiden in his court, his halves tear him (Split costs him 8 HP, Burns and Freezes 10), HP 210.
+# Titan: base, court breaks, HP 240, no Automaton Tender in his court, phase Might +1 (was +3).
+balance/sweeps/rp_jarl_door1 | 1 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_halves.json,res://balance/local/patches/j_court.json,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_tear.json,res://balance/local/patches/j_hp210.json | rime
+balance/sweeps/rp_titan_door1 | 1 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_court.json,res://balance/local/patches/t_hp240.json,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_might.json | foundry
+balance/sweeps/rp_jarl_door4 | 4 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_halves.json,res://balance/local/patches/j_court.json,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_tear.json,res://balance/local/patches/j_hp210.json | rime
+balance/sweeps/rp_titan_door4 | 4 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_court.json,res://balance/local/patches/t_hp240.json,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_might.json | foundry
+balance/sweeps/rp_jarl_door7 | 7 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_halves.json,res://balance/local/patches/j_court.json,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_tear.json,res://balance/local/patches/j_hp210.json | rime
+balance/sweeps/rp_titan_door7 | 7 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_court.json,res://balance/local/patches/t_hp240.json,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_might.json | foundry
+balance/sweeps/rp_jarl_door10 | 10 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_halves.json,res://balance/local/patches/j_court.json,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_tear.json,res://balance/local/patches/j_hp210.json | rime
+balance/sweeps/rp_titan_door10 | 10 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_court.json,res://balance/local/patches/t_hp240.json,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_might.json | foundry
+balance/sweeps/rp_jarl_door13 | 13 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_halves.json,res://balance/local/patches/j_court.json,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_tear.json,res://balance/local/patches/j_hp210.json | rime
+balance/sweeps/rp_titan_door13 | 13 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_court.json,res://balance/local/patches/t_hp240.json,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_might.json | foundry
