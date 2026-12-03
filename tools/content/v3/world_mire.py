@@ -208,7 +208,7 @@ creature(
     },
     ai=[{"use": "wallow", "if": "el_total>=3", "not_twice": True}, {"use": "charge", "every": 3},
         {"use": "trample", "every": 3, "offset": 1}, {"use": "gore"}],
-    traits=[T("hit", "Spore Ridge", "Every hit on her puffs spores: the hero who hit her gains 1 Toxin (up to 5 times a round).",
+    traits=[T("hit", "Spore Ridge", "Every hit on her puffs spores: the hero who hit her gains 1 Toxin.",
               [A("toxin", 1, attr="stable")])],
     lore="Every house kept a pig under the floor to eat what fell through. In the Rotmire, a great deal fell through.",
     world=W)

@@ -1515,7 +1515,11 @@ func _codex_moves(e: Dictionary, d: int) -> String:
 		lines.append("")
 		lines.append("[b]Traits[/b]")
 		for t in traits:
-			lines.append("[b]%s[/b]: %s" % [t.get("name", ""), t.get("text", "")])
+			var tt: String = t.get("text", "")
+			if t.get("on", "") == "hit":
+				# every on-hit trait shares the engine's cap (Combat.TRIGGER_LIMIT), so the Codex states it for all of them
+				tt = tt.trim_suffix(".") + " (at most %d times a round)." % Combat.TRIGGER_LIMIT
+			lines.append("[b]%s[/b]: %s" % [t.get("name", ""), tt])
 	var phases: Array = e.get("phases", [])
 	if not phases.is_empty():
 		lines.append("")

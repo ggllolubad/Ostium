@@ -89,7 +89,7 @@ idea("antlered_mother", "She regrows every round unless she is Blighted or Burni
 # The Unspoken Bear (6/19): every strike costs stress, more with Momentum. Lighter per strike, and the Momentum rule is
 # the point: strike plainly.
 set_trait("unspoken_bear", {"on": "hit", "name": "The Hunters' Rule",
-    "text": "Each time a hero strikes her, they gain 1 stress, 3 if they struck with 2 or more Momentum (up to 5 times a round).",
+    "text": "Each time a hero strikes her, they gain 1 stress, 3 if they struck with 2 or more Momentum.",
     "fx": [{"t": "stress", "n": 1}, {"t": "stress", "n": 2, "if": "t.momentum>=2"}]})
 idea("unspoken_bear", "Every strike on her costs stress, and far more with Momentum: hit her hard, plainly and seldom. Fire is her weakness; clear the drift with area damage.")
 

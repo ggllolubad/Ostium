@@ -32,7 +32,7 @@ creature(
         "shell": I("Hard Shell", "defend", "self", [B(10)]),
     },
     ai=[{"use": "shell", "if": "hp_pct<50", "not_twice": True}, {"use": "vent", "every": 3}, {"use": "pinch"}],
-    traits=[T("hit", "Steam Spout", "Every hit cracks the shell and it vents: the hero who hit it gains 1 Burn (up to 5 times a round).",
+    traits=[T("hit", "Steam Spout", "Every hit cracks the shell and it vents: the hero who hit it gains 1 Burn.",
               [A("fire", 1, attr="stable")])],
     lore="Cooked alive in the pools and somehow still walking.", world=W)
 
@@ -168,7 +168,7 @@ creature(
     },
     ai=[{"use": "refill", "if": "charge>=2"}, {"use": "pour", "every": 2}, {"use": "barge", "every": 5},
         {"use": "yoke"}],
-    traits=[T("hit", "Slopping Over", "Every hit on it slops water: the hero who hit it gains 1 Soak (up to 5 times a round).",
+    traits=[T("hit", "Slopping Over", "Every hit on it slops water: the hero who hit it gains 1 Soak.",
               [A("water", 1, attr="stable")])],
     lore="It carries the boiling water from the furnace to the pools. It carries other things, too.", world=W)
 
@@ -239,7 +239,7 @@ creature(
     },
     ai=[{"use": "arms", "every": 3}, {"use": "steam", "every": 3, "offset": 1}, {"use": "complain", "every": 4, "offset": 2},
         {"use": "surge"}],
-    traits=[T("hit", "Complaint", "Every hero who hits the heap is complained at: 2 stress per hit (up to 5 times a round).", [STRESS(2)])],
+    traits=[T("hit", "Complaint", "Every hero who hits the heap is complained at: 2 stress per hit.", [STRESS(2)])],
     phases=[
         P(50, "The heap parts. Bathers fall out of it.",
           ai=[{"use": "fall", "if": "allies<3&charge<3", "every": 2}, {"use": "steam", "every": 3}, {"use": "arms", "every": 3, "offset": 1},

@@ -253,7 +253,7 @@ creature(
     },
     ai=[{"use": "toll", "if": "charge>=3"}, {"use": "reach", "every": 2}, {"use": "hum", "if": "hp_pct<80", "every": 4},
         {"use": "swing"}],
-    traits=[T("hit", "Struck Bronze", "Every hit on the bell rings: every hero gains 1 stress (up to 5 times a round).",
+    traits=[T("hit", "Struck Bronze", "Every hit on the bell rings: every hero gains 1 stress.",
               [STRESS(1, to="all_enemies")]),
             T("round_start", "Count of the Drowned", "Round start: the Toll rises by 1. At 3 it tolls.",
               [SELF("charge", 1)])],

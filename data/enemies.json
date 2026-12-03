@@ -2499,7 +2499,7 @@
 {
 "on": "hit",
 "name": "Steam Spout",
-"text": "Every hit cracks the shell and it vents: the hero who hit it gains 1 Burn (up to 5 times a round).",
+"text": "Every hit cracks the shell and it vents: the hero who hit it gains 1 Burn.",
 "fx": [
 {
 "t": "apply",
@@ -3706,7 +3706,7 @@
 {
 "on": "hit",
 "name": "Slopping Over",
-"text": "Every hit on it slops water: the hero who hit it gains 1 Soak (up to 5 times a round).",
+"text": "Every hit on it slops water: the hero who hit it gains 1 Soak.",
 "fx": [
 {
 "t": "apply",
@@ -4356,7 +4356,7 @@
 {
 "on": "hit",
 "name": "Complaint",
-"text": "Every hero who hits the heap is complained at: 2 stress per hit (up to 5 times a round).",
+"text": "Every hero who hits the heap is complained at: 2 stress per hit.",
 "fx": [
 {
 "t": "stress",
@@ -8900,7 +8900,7 @@
 {
 "on": "hit",
 "name": "Struck Bronze",
-"text": "Every hit on the bell rings: every hero gains 1 stress (up to 5 times a round).",
+"text": "Every hit on the bell rings: every hero gains 1 stress.",
 "fx": [
 {
 "t": "stress",
@@ -20347,7 +20347,7 @@
 {
 "on": "hit",
 "name": "Spore Ridge",
-"text": "Every hit on her puffs spores: the hero who hit her gains 1 Toxin (up to 5 times a round).",
+"text": "Every hit on her puffs spores: the hero who hit her gains 1 Toxin.",
 "fx": [
 {
 "t": "apply",
@@ -30440,7 +30440,7 @@
 {
 "on": "hit",
 "name": "The Hunters' Rule",
-"text": "Each time a hero strikes her, they gain 1 stress, 3 if they struck with 2 or more Momentum (up to 5 times a round).",
+"text": "Each time a hero strikes her, they gain 1 stress, 3 if they struck with 2 or more Momentum.",
 "fx": [
 {
 "t": "stress",

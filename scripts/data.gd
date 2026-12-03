@@ -52,7 +52,7 @@ const KEYWORDS := {
 	"Bleed": "Takes damage equal to stacks at the start of its turn, then -1. Nothing stops it.",
 	"Stun": "Skips its next action. Grants Tenacity after.",
 	"Tenacity": "Immune to Stun and Freeze for this round.",
-	"Mark": "Marked targets take extra effects from mark cards.",
+	"Mark": "On a foe: mark cards do more to it. On a hero: a foe has singled them out, and its marked strikes go to them or hit them harder. Wears off by 1 each round.",
 	"Vulnerable": "Takes 50% more damage.",
 	"Might": "Each stack adds 1 damage to hits.",
 	"Focus": "Each stack adds 1 to the next element application, then is spent.",
