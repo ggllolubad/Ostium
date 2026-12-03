@@ -1,0 +1,105 @@
+{
+ "event": "hit.blade",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 52,
+ "note": "Sword, axe or cleaver (Barrow King, Thorn Knight, the Jarl...): a metal edge biting in, a bright cut over a lighter thud.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "regions": [
+    [
+     4.32,
+     4.8
+    ],
+    [
+     6.32,
+     6.8
+    ],
+    [
+     8.43,
+     8.91
+    ],
+    [
+     10.8,
+     11.28
+    ]
+   ],
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 11000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": "every:3.0:0",
+   "sub": "hit:1",
+   "len": 0.7,
+   "takes": [
+    3
+   ],
+   "gain_db": -5,
+   "pitch": [
+    -1.5,
+    1.0
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -14,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 110
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 90,
+     "db": -3
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 4,
+   "attack": 10,
+   "release": 70
+  },
+  {
+   "fx": "sat",
+   "drive": 3
+  }
+ ],
+ "max_len": 0.5,
+ "fade_out": 0.1
+}

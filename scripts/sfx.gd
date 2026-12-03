@@ -34,3 +34,7 @@ static func apply_volumes() -> void:
 	var a := _a()
 	if a != null:
 		a.apply_volumes()
+
+static func weapon_of(rig_key: String) -> String:
+	var a := _a()
+	return a.weapon_of(rig_key) if a != null else "blunt"

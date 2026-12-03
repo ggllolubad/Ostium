@@ -30,8 +30,13 @@ func _initialize() -> void:
 	var rv: AudioEffectReverb = AudioServer.get_bus_effect(AudioServer.get_bus_index("World"), 0)
 	ok(is_equal_approx(rv.room_size, float(A.worlds.drowned.room)), "world space applied (drowned reverb)")
 	# fallbacks
-	ok(A.resolve("hit.physical.heavy").get("id", "") == "hit.physical", "hit.physical.heavy falls back to hit.physical")
-	ok(A.resolve("hit.physical").get("files", []).size() >= 3, "hit.physical has rendered variants")
+	ok(A.resolve("hit.physical").get("id", "") == "hit.blunt", "generic physical hit falls back to the blunt hit")
+	for wc in ["blunt", "blade", "pierce", "claw", "bite", "lash"]:
+		ok(A.resolve("hit." + wc).get("id", "") == "hit." + wc, "hit.%s has its own sound" % wc)
+	ok(A.weapon_of("bulwark") == "blunt" and A.weapon_of("duelist") == "pierce", "heroes strike with their weapon class")
+	ok(A.weapon_of("duelist__no_such_sub") == "pierce", "a subclass rig falls back to its calling's weapon")
+	ok(A.weapon_of("crab") == "claw" and A.weapon_of("magma_hound") == "bite", "creatures strike with claws and jaws")
+	ok(Data.ENEMIES.keys().all(func(k): return A.weapons.has(k)), "every creature has a weapon class")
 	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
 	ok(A.play("") == null, "empty id plays nothing")
 	var p = A.play("card.queue")
@@ -78,6 +83,7 @@ func _initialize() -> void:
 	ok(ids.any(func(i): return i.begins_with("voice.")), "foes voice their actions")
 	ok(ids.any(func(i): return i.begins_with("act.") or i.begins_with("cast")), "actions have wind-up sounds")
 	ok(ids.any(func(i): return i.begins_with("hit.") or i.begins_with("block") or i.begins_with("status.") or i.begins_with("stress")), "effects land with sounds")
+	ok(not ids.has("hit.physical"), "physical hits name the striker's weapon class")
 	Engine.time_scale = 1.0
 	print("audio_test: %d failure(s)" % fails)
 	quit(1 if fails > 0 else 0)

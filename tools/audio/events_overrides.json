@@ -1,6 +1,16 @@
 {
  "_doc": "Hand corrections merged over the generated inventory. creatures: key -> voice family. events: id -> fields to override.",
- "creatures": {"ladys_fool": "human_male"},
- "events": {},
- "worlds": {}
+ "creatures": {
+  "ladys_fool": "human_male"
+ },
+ "events": {
+  "hit.physical": {
+   "fallback": "hit.blunt"
+  }
+ },
+ "worlds": {},
+ "weapons": {
+  "white_bear": "claw",
+  "ice_edge_orca": "bite"
+ }
 }

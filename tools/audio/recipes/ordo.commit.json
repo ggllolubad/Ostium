@@ -70,5 +70,11 @@
    "wet": 0.12
   }
  ],
- "tail": 0.4
+ "tail": 0.4,
+ "locked": true,
+ "kept": [
+  "commit_01",
+  "commit_02",
+  "commit_03"
+ ]
 }

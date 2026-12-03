@@ -1,0 +1,121 @@
+{
+ "event": "hit.claw",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 54,
+ "note": "Claws, talons or pincers (harpies, crabs, the Mould Wight...): a raking scrape across the hit.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Cladding_NailScratch19_InMotionAudio_SinisterTextures5.wav",
+   "regions": [
+    [
+     0.01,
+     0.22
+    ],
+    [
+     0.21,
+     0.42
+    ],
+    [
+     0.4,
+     0.62
+    ],
+    [
+     0.62,
+     0.82
+    ]
+   ],
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "fade",
+     "in": 0.003,
+     "out": 0.06
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Cladding_Scratch06_InMotionAudio_SinisterTextures5.wav",
+   "region": "hit:*",
+   "len": 0.25,
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "fade",
+     "in": 0.003,
+     "out": 0.08
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": "every:3.0:0",
+   "sub": "hit:1",
+   "len": 0.7,
+   "takes": [
+    3
+   ],
+   "gain_db": -6,
+   "pitch": [
+    -1.5,
+    1.0
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -14,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 90,
+     "db": -3
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.2
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 4,
+   "attack": 10,
+   "release": 70
+  },
+  {
+   "fx": "sat",
+   "drive": 3
+  }
+ ],
+ "max_len": 0.4,
+ "fade_out": 0.08
+}

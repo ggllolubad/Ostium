@@ -40,6 +40,9 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   (every flesh-and-gore take got 1 star); weight with a fast attack is what scored. Card queue: low and soft (about
   2 kHz centroid) with the slide before the tap scored 5 stars. Card draw: bright and wide (stereo) short riffles score;
   dark narrow ones do not. Blocked hit: the brightest, fastest-attack tinks score.
+- From round 3 (2026-12-03): physical damage sounds by the striker's weapon class, never one generic hit ("a mace
+  shouldn't sound like a rapier"). Classes come from rig bone and layer names (weapons.py), beasts default by voice
+  family; corrections in events_overrides.json "weapons". Final takes are locked with keep.py.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

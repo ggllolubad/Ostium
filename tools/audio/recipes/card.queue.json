@@ -78,5 +78,10 @@
    "wet": 0.05
   }
  ],
- "tail": 0.12
+ "tail": 0.12,
+ "locked": true,
+ "kept": [
+  "queue_01",
+  "queue_03"
+ ]
 }

@@ -172,9 +172,14 @@ def main():
     ap.add_argument("recipes", nargs="*")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--audition", action="store_true", help="render to the work dir only, do not register")
+    ap.add_argument("--force", action="store_true", help="re-render locked recipes too")
     args = ap.parse_args()
     paths = sorted(glob.glob(os.path.join(RECIPES, "*.json"))) if args.all else args.recipes
     for p in paths:
+        with open(p, encoding="utf-8") as f:
+            if json.load(f).get("locked") and not args.force:
+                print("%s: locked (final takes chosen); --force to re-render" % os.path.basename(p))
+                continue
         render(p, args.audition)
 
 

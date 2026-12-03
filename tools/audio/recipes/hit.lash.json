@@ -1,0 +1,84 @@
+{
+ "event": "hit.lash",
+ "bus": "sfx",
+ "variants": 3,
+ "seed": 56,
+ "note": "Whip, chain or tentacle (the Grasping Deep, Hookline Fisher, the Mounted Overseer): a snapping crack.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
+   "regions": [
+    [
+     0.49,
+     0.85
+    ]
+   ],
+   "pitch": [
+    -2,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "fade",
+     "in": 0.002,
+     "out": 0.1
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": "every:3.0:0",
+   "sub": "hit:1",
+   "len": 0.7,
+   "takes": [
+    3
+   ],
+   "gain_db": -10,
+   "pitch": [
+    -1.5,
+    1.0
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -14,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 90,
+     "db": -3
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.15
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 4,
+   "attack": 10,
+   "release": 70
+  },
+  {
+   "fx": "sat",
+   "drive": 3
+  }
+ ],
+ "max_len": 0.45,
+ "fade_out": 0.1
+}

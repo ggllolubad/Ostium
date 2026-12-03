@@ -1,0 +1,103 @@
+{
+ "event": "hit.bite",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 55,
+ "note": "Jaws and fangs (hounds, eels, beetles, worms...): a hard crunching snap of teeth, dry rather than wet.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
+   "regions": [
+    [
+     0.665,
+     0.96
+    ],
+    [
+     2.865,
+     3.16
+    ],
+    [
+     9.165,
+     9.459999999999999
+    ],
+    [
+     9.955,
+     10.25
+    ]
+   ],
+   "pitch": [
+    -1,
+    1.5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 180
+    },
+    {
+     "fx": "peak",
+     "hz": 2500,
+     "db": 3,
+     "q": 1.0
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.06,
+     "decay": 0.2
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": "every:3.0:0",
+   "sub": "hit:1",
+   "len": 0.7,
+   "takes": [
+    3
+   ],
+   "gain_db": -7,
+   "pitch": [
+    -1.5,
+    1.0
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -14,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 140
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 90,
+     "db": -3
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.18
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 4,
+   "attack": 10,
+   "release": 70
+  },
+  {
+   "fx": "sat",
+   "drive": 3
+  }
+ ],
+ "max_len": 0.4,
+ "fade_out": 0.08
+}

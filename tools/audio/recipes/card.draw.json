@@ -65,5 +65,10 @@
    "wet": 0.05
   }
  ],
- "tail": 0.1
+ "tail": 0.1,
+ "locked": true,
+ "kept": [
+  "draw_02",
+  "draw_03"
+ ]
 }

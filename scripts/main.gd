@@ -2029,6 +2029,8 @@ func _play_events() -> void:
 # ------------------------------------------------------------------ sound
 ## The element of the action now resolving, so the damage it deals can sound like its course.
 var _sfx_elem := ""
+## The weapon class of the unit now acting, so its physical hits sound like what struck (Audio.weapon_of).
+var _sfx_weapon := ""
 
 func _unit_pos(v: UiUnit) -> Vector2:
 	return v.global_position + v.body_point() if v != null and is_instance_valid(v) else Vector2(800, 500)
@@ -2046,7 +2048,13 @@ func _event_sound(ev: Dictionary, v: UiUnit) -> void:
 				if ev.get("magic", false) and _sfx_elem != "":
 					Sfx.play("hit." + _sfx_elem, at)
 				else:
-					Sfx.play("hit.physical.heavy" if ev.n >= 15 else ("hit.physical.light" if ev.n < 8 else "hit.physical"), at)
+					# heavy blows land lower and louder, light ones higher and softer
+					var hit := {"pos": at.pos}
+					if ev.n >= 15:
+						hit.merge({"pitch": 0.9, "vol_db": 2.0})
+					elif ev.n < 8:
+						hit.merge({"pitch": 1.07, "vol_db": -2.5})
+					Sfx.play(("hit." + _sfx_weapon) if _sfx_weapon != "" else "hit.physical", hit)
 				Sfx.play(voice + "hurt", {"pos": at.pos, "delay": 0.06})
 			elif ev.get("blocked", 0) > 0:
 				Sfx.play("hit.blocked", at)
@@ -2081,6 +2089,11 @@ func _event_sound(ev: Dictionary, v: UiUnit) -> void:
 ## The acting unit's wind-up: the card's own sound (falling back to its calling's), the motion, a cast, a foe's voice.
 func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: String) -> void:
 	_sfx_elem = elem
+	var actor := Combat.find(s, ev.get("unit", -1))
+	var rk := String(v.rig.get("key", "")) if v != null and is_instance_valid(v) else ""
+	if rk == "":
+		rk = String(actor.get("key", actor.get("cls", "")))
+	_sfx_weapon = Sfx.weapon_of(rk)
 	var at := {"pos": _unit_pos(v)}
 	if ev.has("card"):
 		Sfx.play("card." + String(ev.card), at)

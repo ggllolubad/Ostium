@@ -127,5 +127,10 @@
  ],
  "tail": 0.2,
  "max_len": 0.6,
- "fade_out": 0.15
+ "fade_out": 0.15,
+ "locked": true,
+ "kept": [
+  "blocked_02",
+  "blocked_03"
+ ]
 }
