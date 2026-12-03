@@ -68,7 +68,7 @@ def parse_sfz(path: str) -> list:
     return out
 
 
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=700)   # about 1.5 GB at most; the whole library would not fit in memory
 def _sample(path: str) -> np.ndarray:
     data, fsr = sf.read(path, dtype="float32", always_2d=True)
     a = data.T
@@ -133,7 +133,7 @@ class Instrument:
     def note(self, midi: int, vel: int = 90, dur: float = 1.0, release: float = None, attack: float = None,
              sustain: bool = True) -> np.ndarray:
         """One note: the sample pitched to `midi`, held `dur` seconds, then released."""
-        r = self._pick(int(midi), int(vel))
+        r = self._pick(int(round(midi)), int(vel))   # a float midi is a detuned note
         a = _sample(r["_path"])
         center = _key(r.get("pitch_keycenter", r.get("key", str(midi))))
         semis = (midi - center) + float(r.get("tune", 0)) / 100.0

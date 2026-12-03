@@ -15,6 +15,8 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 | `surge.py` | Drives Surge XT (free, open-source synth) through Spotify's pedalboard: load any of its ~3,000 patches, tweak parameters, render MIDI to audio. For magic, Conjunctions, drones and UI shimmer layers. |
 | `sampler.py` | SFZ sampler for the VS Chamber Orchestra Community Edition (CC0, at `$OSTIUM_ORCH`, default `/home/claude/sgossner/vsco-2-ce`): key/velocity/round-robin region choice, repitching, envelopes, and crossfaded holds for notes longer than the recording. |
 | `compose.py` + `scores/<event>.py` | Music: a score (tempo, loop length in beats, parts with notes, gain and pan, variants) is performed by the sampler, mixed through a hall reverb, wrapped into a seamless loop (ring-out added onto the start) and registered like a recipe. `python3 tools/audio/compose.py scores/mus.abbey.py` |
+| `composer.py` + `scores/music_catalog.py` | All other music: a spec (key, mode, tempo, meter, form, roman-numeral chords, motif, parts by role) is written into notes (voice-led chords, bass lines, ostinatos, arpeggios, a melody grown from the motif, drums, colour hits), performed by the sampler, levelled by role, mixed through the world's room and looped. The catalog builds every world's eight pieces, the 45 rulers, the abbey rooms and the cues from `MUSIC_VIBES.md`. `python3 tools/audio/composer.py --all --jobs 2` |
+| `music_variety.py` | Checks the music doesn't all sound alike: closest pairs across places by key, timbre, brightness and pulse. |
 | `audition.py` | Packs rendered variants into a listening round for the review page. |
 | `check_toolchain.py` | Confirms Surge, pedalboard and the analysis libraries work. |
 

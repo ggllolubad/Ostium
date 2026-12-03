@@ -40,13 +40,14 @@ def load(path: str, sr: int = SR) -> np.ndarray:
     return np.ascontiguousarray(a)
 
 
-def save(path: str, a: np.ndarray, sr: int = SR) -> None:
+def save(path: str, a: np.ndarray, sr: int = SR, compression: float = None) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ext = os.path.splitext(path)[1].lower()
     if ext == ".ogg":
         # written in blocks: one large Vorbis write can crash libsndfile
         x = np.ascontiguousarray(a.T, dtype=np.float32)
-        with sf.SoundFile(path, "w", sr, x.shape[1], format="OGG", subtype="VORBIS") as f:
+        kw = {} if compression is None else {"compression_level": compression}
+        with sf.SoundFile(path, "w", sr, x.shape[1], format="OGG", subtype="VORBIS", **kw) as f:
             for i in range(0, x.shape[0], sr):
                 f.write(x[i:i + sr])
     else:

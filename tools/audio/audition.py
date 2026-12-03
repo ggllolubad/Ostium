@@ -20,7 +20,7 @@ BUNDLE = os.path.join(config.WORK_DIR, "listen")
 UI_BUSES = {"UI"}
 
 
-def build(round_id: str, title: str, events: list, brief: str = "") -> None:
+def build(round_id: str, title: str, events: list, brief: str = "", notes: dict = None) -> None:
     os.makedirs(os.path.join(BUNDLE, "audio"), exist_ok=True)
     rp = os.path.join(BUNDLE, "rounds.json")
     rounds = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else []
@@ -41,12 +41,13 @@ def build(round_id: str, title: str, events: list, brief: str = "") -> None:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             import soundfile as sf
             if long:
-                dsp.save(dst, a)
+                # music rounds hold dozens of minute-long pieces: a lighter encode keeps the page under its size limit
+                dsp.save(dst, a, compression=0.75 if e.get("bus") == "Music" else None)
             else:
                 sf.write(dst, a.T, dsp.SR, subtype="PCM_16")
             vs.append({"name": os.path.basename(rel).rsplit(".", 1)[0], "file": "audio/" + name, "dur": m["dur_s"],
                        "lufs": m["lufs"], "attack_ms": m["attack_ms"], "centroid": m["centroid_hz"], "ring": m["ring_s"]})
-        out.append({"id": ev, "desc": e.get("desc", ""), "note": rec.get("note", ""), "bus": e.get("bus", "SFX"),
+        out.append({"id": ev, "desc": e.get("desc", ""), "note": (notes or {}).get(ev, rec.get("note", "")), "bus": e.get("bus", "SFX"),
                     "context": "ui" if e.get("bus") in UI_BUSES else "combat", "pitch": e.get("pitch", [1, 1]),
                     "vol_jitter_db": e.get("vol_jitter_db", 0), "variants": vs})
     rounds = [r for r in rounds if r["id"] != round_id]
