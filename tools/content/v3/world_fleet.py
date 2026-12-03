@@ -149,7 +149,7 @@ creature("icewed_captain", "The Ice-Wed Captain", "elite", 105, armor=3, ranks=[
                   "belay": I("Belay That", "attack", "front", [D(6), STEAL()])},
          ai=[{"use": "hands", "every": 4, "offset": 1}, {"use": "belay", "if": "round>=2", "every": 3},
              {"use": "keelhaul", "every": 3, "offset": 1}, {"use": "sabre"}],
-         traits=[T("round_start", "Command", "At round start the allies beside him keep their Block this round.",
+         traits=[T("round_start", "Command", "At round start the allies beside him gain Fortify.",
                    [ST("fortify", 1, to="adjacent")])],
          lore="Married to the sea, and the sea froze at the wedding.")
 creature("frost_selkie", "Frost Selkie", "elite", 90, armor=2, ranks=[1, 2], world=W, role="afflicter",
@@ -284,7 +284,7 @@ E("fleet_f8", "The Lead", "A channel of black water between the floes.",
   "Three Soakers and chillers, and the orca drags a fresh hero into them; Ward or rotate the front, and do not Mark an eel you cannot kill.")
 E("fleet_e1", "The Captain's Cabin", "The captain at his frozen wheel, his crew at his flanks.",
   ["icewed_captain", "deck_hand", "fleet_marine"], "fleet_hold", "elite",
-  "His flank keeps its Block and he takes yours; kill the crew from the side he cannot cover, or burst him.")
+  "His flank is Fortified and he takes your Block; kill the crew from the side he cannot cover, or burst him.")
 E("fleet_e2", "The Selkie's Floe", "She is singing on the ice. The gulls are listening.",
   ["frost_selkie", "rime_gulls", "ice_eel"], "fleet_ice", "elite",
   "Heavy stress from song and gulls; open each round on her with a cheap hit to spend the stolen-skin Block.")

@@ -213,9 +213,6 @@ static func start_round(s: Dictionary) -> void:
 			u.st.fortify -= 1
 		else:
 			u.block = 0
-	for e in s.enemies:
-		if e.st.fortify > 0:
-			e.st.fortify -= 1
 	for h in s.heroes:
 		h.kit_used = {}
 		h.played = 0
@@ -769,8 +766,12 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	_static_tick(s, e)
 	if e.dead:
 		return
-	if e.st.fortify <= 0:
-		e.block = 0   # a foe's Block lasts from its own action until its next one, through the heroes' turn
+	# a foe's Block lasts from its own action until its next one, through the heroes' turn; Fortify keeps it one action
+	# more per stack, as a hero's Fortify keeps it one round more (2026-12-03: foes spent it at round start, so 1 did nothing)
+	if e.st.fortify > 0:
+		e.st.fortify -= 1
+	else:
+		e.block = 0
 	var fx: Array = intent.fx
 	var name: String = intent.name
 	if e.st.silence > 0:

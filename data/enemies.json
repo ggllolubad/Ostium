@@ -9577,7 +9577,7 @@
 "t": "guard_weakest"
 }
 ],
-"text": "gains 10 Block, keeps its Block, guards the weakest foe"
+"text": "gains 10 Block and Fortify, guards the weakest foe"
 },
 "tusk": {
 "name": "Cutlass Tusk",
@@ -10447,7 +10447,7 @@
 {
 "on": "round_start",
 "name": "Command",
-"text": "At round start the allies beside him keep their Block this round.",
+"text": "At round start the allies beside him gain Fortify.",
 "fx": [
 {
 "t": "status",
@@ -17959,7 +17959,7 @@
 "to": "self"
 }
 ],
-"text": "gains 12 Block, keeps its Block"
+"text": "gains 12 Block and Fortify"
 }
 },
 "ai": [

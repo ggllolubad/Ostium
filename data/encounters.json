@@ -971,7 +971,7 @@
 "room": "fleet_hold",
 "tier": "elite",
 "world": "fleet",
-"idea": "His flank keeps its Block and he takes yours; kill the crew from the side he cannot cover, or burst him."
+"idea": "His flank is Fortified and he takes your Block; kill the crew from the side he cannot cover, or burst him."
 },
 {
 "key": "fleet_e2",
@@ -2019,7 +2019,7 @@
 "room": "pits_chapel",
 "tier": "foe",
 "world": "pits",
-"idea": "The prop keeps Block on whoever is hurt; reach rank 2 or burn them down slowly."
+"idea": "The prop Fortifies whoever is hurt; reach rank 2 or burn them down slowly."
 },
 {
 "key": "pits_f8",

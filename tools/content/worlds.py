@@ -29,7 +29,7 @@ def _txt(fx, target):
         elif t == "stress":
             head.append(f"{n} stress")
         elif t == "status" and f.get("to") == "self":
-            tail.append({"dodge": f"dodges the next {'hit' if n == 1 else f'{n} hits'}", "regen": f"regenerates {n}", "thorns": f"gains {n} Thorns", "might": f"gains {n} Might", "taunt": "taunts", "fortify": "keeps its Block", "riposte": f"ripostes for {n}"}.get(f["s"], f"gains {n} {f['s'].capitalize()}"))
+            tail.append({"dodge": f"dodges the next {'hit' if n == 1 else f'{n} hits'}", "regen": f"regenerates {n}", "thorns": f"gains {n} Thorns", "might": f"gains {n} Might", "taunt": "taunts", "fortify": "gains Fortify", "riposte": f"ripostes for {n}"}.get(f["s"], f"gains {n} {f['s'].capitalize()}"))
         elif t == "status":
             head.append({"stun": "Stun", "mark": "Mark", "vulnerable": "Vulnerable", "anchor": "Anchored", "hex": f"{n} Hex", "doom": f"Doom {n}", "bleed": f"{n} Bleed", "might": f"{n} Might", "regen": f"{n} Regen", "dodge": "Dodge"}.get(f["s"], f"{n} {f['s']}"))
         elif t == "block":

@@ -24,7 +24,7 @@ WHO = {"front": "the front hero", "back": "the rearmost hero", "rank2": "the her
 TIMES = ["", "once", "twice", "three times", "four times", "five times"]
 STATUS_WORD = {"stun": "Stun", "mark": "Mark", "vulnerable": "Vulnerable", "anchor": "Anchored", "taunt": "Taunt"}
 SELF_WORD = {"dodge": "dodges the next {n} hits", "regen": "regenerates {n}", "thorns": "gains {n} Thorns",
-             "might": "gains {n} Might", "taunt": "taunts", "fortify": "keeps its Block", "riposte": "strikes back for {n}",
+             "might": "gains {n} Might", "taunt": "taunts", "fortify": "gains Fortify", "riposte": "strikes back for {n}",
              "charge": "builds {n} {charge}", "tenacity": "cannot be Stunned", "ward": "gains {n} Ward"}
 
 

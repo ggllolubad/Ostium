@@ -67,7 +67,7 @@ const KEYWORDS := {
 	"Death's Door": "At 0 HP. Each further hit spends 1 Grit; at 0 Grit the next hit is fatal.",
 	"Grit": "Hits a hero can survive at Death's Door. Refreshes each fight.",
 	"Thorns": "An attacker takes this much damage each time it hits. Halves at round end.",
-	"Fortify": "Block does not clear at the start of the round while Fortify lasts.",
+	"Fortify": "Block is kept one more round instead of clearing (a hero's clears at the start of the round, a foe's when it next acts).",
 	"Tithe": "The Vessel's calling: whenever another hero lays a course on a foe, the Vessel holds 1 stack of it.",
 	"Anchor": "Cannot be moved while Anchor lasts.",
 	"Dodge": "Avoids the next hit. Each stack is one hit; clears at round end.",

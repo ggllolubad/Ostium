@@ -309,7 +309,7 @@ E(W, "pits_f6", "The Lamp Room", "All flame and no gas.",
   "All spark and no fuel, unless the company brought Black Lung in with it.")
 E(W, "pits_f7", "The Propped Chapel", "A timberman props the chapel roof while the priest sings.",
   ["timberman", "canary_priest", "pit_boy"], "pits_chapel", "foe",
-  "The prop keeps Block on whoever is hurt; reach rank 2 or burn them down slowly.")
+  "The prop Fortifies whoever is hurt; reach rank 2 or burn them down slowly.")
 E(W, "pits_f8", "The Low Gallery", "Rats, a tub, a flame on a pole and an imp.",
   ["gallery_rats", "tub_hurrier", "gas_burner", "fuse_imp"], "pits_vent", "foe",
   "Four bodies, two igniters, one swarm: hits on every foe and fast kills.")
