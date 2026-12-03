@@ -2,36 +2,36 @@
  "event": "hit.blocked",
  "bus": "sfx",
  "variants": 5,
- "seed": 24,
- "note": "Round 2: a tink, not an iron door. Small bright metal (a blade glancing off a buckler, mail rings) with a short ring and only a hint of weight underneath.",
+ "seed": 43,
+ "note": "Round 3: built from the two takes you gave 4 stars (the brightest, fastest tinks); the takes differ by pitch and by the small buckler ring underneath.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
    "regions": [
     [
-     4.42,
-     4.9
-    ],
-    [
      6.42,
      6.9
-    ],
-    [
-     8.59,
-     9.07
     ],
     [
      10.92,
      11.4
     ],
     [
-     2.24,
-     2.72
+     6.42,
+     6.9
+    ],
+    [
+     10.92,
+     11.4
+    ],
+    [
+     6.42,
+     6.9
     ]
    ],
    "pitch": [
-    -1,
-    1.5
+    -1.2,
+    1.2
    ],
    "chain": [
     {
@@ -54,7 +54,7 @@
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
    "region": "hit:*",
-   "hit0": 5,
+   "hit0": 8,
    "len": 0.3,
    "gain_db": -6,
    "pitch": [

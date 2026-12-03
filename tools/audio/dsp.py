@@ -79,8 +79,9 @@ def region(a: np.ndarray, spec, length: float = 0.0) -> np.ndarray:
     return np.ascontiguousarray(out)
 
 
-def trim(a: np.ndarray, thresh_db: float = -60.0, pad: float = 0.005) -> np.ndarray:
-    """Cut leading and trailing silence below thresh_db (relative to peak)."""
+def trim(a: np.ndarray, thresh_db: float = -60.0, pad: float = 0.005, tail: bool = True) -> np.ndarray:
+    """Cut leading (and, with tail, trailing) audio below thresh_db relative to peak. tail=False with a high
+    threshold starts a sound at its body, skipping a slow rise, without shortening its decay."""
     env = np.abs(a).max(axis=0)
     pk = env.max() if env.size else 0.0
     if pk <= 0:
@@ -89,7 +90,7 @@ def trim(a: np.ndarray, thresh_db: float = -60.0, pad: float = 0.005) -> np.ndar
     if on.size == 0:
         return a
     s0 = max(0, on[0] - int(pad * SR))
-    s1 = min(a.shape[1], on[-1] + int(pad * SR))
+    s1 = min(a.shape[1], on[-1] + int(pad * SR)) if tail else a.shape[1]
     return np.ascontiguousarray(a[:, s0:s1])
 
 
@@ -209,7 +210,7 @@ def chain(a: np.ndarray, specs: list, tail: float = 0.0) -> np.ndarray:
         elif k == "env":
             a = envelope(flush(a), sp.get("attack", 0), sp.get("hold", 0), sp.get("decay", 0), sp.get("curve", 2.0))
         elif k == "trim":
-            a = trim(flush(a), sp.get("db", -60))
+            a = trim(flush(a), sp.get("db", -60), tail=sp.get("tail", True))
         elif k == "fade":
             a = fade(flush(a), sp.get("in", 0.002), sp.get("out", 0.03))
         elif k == "width":

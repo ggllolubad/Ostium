@@ -2,40 +2,40 @@
  "event": "card.queue",
  "bus": "ui",
  "variants": 6,
- "seed": 21,
- "note": "Round 2: a single card dealt onto a felt-topped table, softer and lower than round 1's flick (which read as a rip). No top-end edge.",
+ "seed": 41,
+ "note": "Round 3: every take now built like round 2's 5-star queue_01: a card slid out and laid down, low and soft (about 2 kHz), with that slide-in before the tap.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Dealing 3_344 Audio_Casino Cards Vol 1.wav",
    "regions": [
     [
      0.11599999999999999,
-     0.36
-    ],
-    [
-     0.956,
-     1.2
-    ],
-    [
-     1.526,
-     1.77
+     0.37
     ],
     [
      1.826,
-     2.0700000000000003
+     2.08
     ],
     [
-     2.356,
-     2.5999999999999996
+     1.076,
+     1.33
     ],
     [
-     2.756,
-     3.0
+     5.486000000000001,
+     5.74
+    ],
+    [
+     0.11599999999999999,
+     0.37
+    ],
+    [
+     0.566,
+     0.82
     ]
    ],
    "pitch": [
-    -1.0,
-    0.5
+    -0.5,
+    0.4
    ],
    "chain": [
     {

@@ -36,6 +36,12 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   the card draw must stay short and made of distinct card ticks, never a windy swish; a blocked hit is a small bright
   metal tink, not an iron door; physical hits must not be boomy (no sub thud carrying them). The Ordo commit latch
   thunk was liked as it is (4 stars on every take).
+- From round 2 ratings (2026-12-03): physical hits should be a solid, clean weapon impact, not a fleshy or gory one
+  (every flesh-and-gore take got 1 star); weight with a fast attack is what scored. Card queue: low and soft (about
+  2 kHz centroid) with the slide before the tap scored 5 stars. Card draw: bright and wide (stereo) short riffles score;
+  dark narrow ones do not. Blocked hit: the brightest, fastest-attack tinks score.
+- Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
+  shortening its decay.
 
 ## Game side
 

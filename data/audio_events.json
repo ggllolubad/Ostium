@@ -467,7 +467,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "3bccc35c5b"
+   "recipe_hash": "194b5f7109"
   },
   "hit.physical.light": {
    "bus": "SFX",
@@ -517,7 +517,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "f5bef6dc70"
+   "recipe_hash": "3f253dbd19"
   },
   "hit.zero": {
    "bus": "SFX",
@@ -2074,7 +2074,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "ea19125020"
+   "recipe_hash": "f90238b15e"
   },
   "card.unqueue": {
    "bus": "UI",
@@ -2137,7 +2137,7 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "e61e9fc25f"
+   "recipe_hash": "12f9f76a92"
   },
   "card.play": {
    "bus": "SFX",
