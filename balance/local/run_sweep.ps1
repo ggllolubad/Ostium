@@ -1,6 +1,6 @@
 # Runs the world sweep (balance/world_sweep.py) on this PC with the right Godot and Python found automatically.
-# Usage: run_sweep.bat [extra world_sweep args]; defaults below match the request of 2026-12-02 (Door I, v6).
-param([string]$Door = "1", [string]$Runs = "9", [string]$Workers = "8", [string]$Out = "balance/sweeps/door1_v6")
+# Usage: run_sweep.bat [extra world_sweep args]; defaults below match the request of 2026-12-02 (Door I, v7 after the calling changes).
+param([string]$Door = "1", [string]$Runs = "9", [string]$Workers = "8", [string]$Out = "balance/sweeps/door1_v7")
 $ErrorActionPreference = "Stop"
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = (Resolve-Path (Join-Path $Here "..\..")).Path

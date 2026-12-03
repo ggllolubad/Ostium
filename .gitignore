@@ -15,3 +15,4 @@ balance/sweeps/*/
 
 # local balance sim output (2026-12-02)
 balance/runs_local/
+balance/local/*.log

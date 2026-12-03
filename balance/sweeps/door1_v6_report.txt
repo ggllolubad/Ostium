@@ -1,0 +1,39 @@
+world        A    B    C    D    E    F    G    H   mean
+drowned    100  100   88   77  100   44  100   77    86.1
+rime        33   33   22   22   66   33    0   44    31.9
+foundry     44   88   11    0   77   11    0   55    36.1
+baths       77  100   11   22   77   11   11   55    45.8
+pits        44   77   55   22   77   33   33   88    54.2
+pyre        11   33   33   11   88   22   11  100    38.9
+spire       66   88   55   55  100   66   66   77    72.2
+fleet       33   55   44   11   88   22   55   55    45.8
+barrow     100   88   66   66  100   66   77   66    79.2
+silence     88   66   44   77  100   33   55   66    66.7
+coast      100   66   33   44   88   33   33   88    61.1
+hive        66   88   11   33   66   22   44   77    51.4
+sky         55  100   66   33  100   55   55   88    69.4
+mire       100   88   77   55   77   77   88   66    79.2
+garden     100   88   44   44   77   44   66   33    62.5
+company     68   78   44   39   86   39   47   70
+
+overall 58.7%  world spread 32..86
+  rime       31.9  (-26.8)
+  foundry    36.1  (-22.6)
+  pyre       38.9  (-19.8)
+  baths      45.8  (-12.9)
+  fleet      45.8  (-12.9)
+  hive       51.4  (-7.3)
+  pits       54.2  (-4.5)
+  coast      61.1  (+2.4)
+  garden     62.5  (+3.8)
+  silence    66.7  (+8.0)
+  sky        69.4  (+10.7)
+  spire      72.2  (+13.5)
+  barrow     79.2  (+20.5)
+  mire       79.2  (+20.5)
+  drowned    86.1  (+27.4)
+
+weakest pairs: D/foundry 0/9, G/foundry 0/9, G/rime 0/9, A/pyre 1/9, C/baths 1/9, C/foundry 1/9, C/hive 1/9, D/fleet 1/9, D/pyre 1/9, F/baths 1/9, F/foundry 1/9, G/baths 1/9
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+
+Run on Cole's desktop 2026-12-02 (8 workers). Enemy data as for v5; the planner is the corrected evaluator (default since commit 93999637: values the Vessel's held stacks, counts Delayed hits as still coming, no value for unspent Prime). The v5 to v6 rise (53.1 -> 58.7 overall) is mostly that bot change, so v6 is the new baseline.
