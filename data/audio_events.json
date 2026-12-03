@@ -15805,8 +15805,6 @@
    "desc": "combat (generic)",
    "tier": 2,
    "files": [
-    "mus/combat/combat_01.ogg",
-    "mus/combat/combat_02.ogg",
     "mus/combat/combat_03.ogg"
    ],
    "vol_db": 0.0,
@@ -15818,7 +15816,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "eb994fdda0"
   },
   "mus.elite": {

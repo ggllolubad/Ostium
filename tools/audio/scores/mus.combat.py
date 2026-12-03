@@ -5,6 +5,7 @@
 # Round 15: Cole liked take 2 (horns doubled by trombones and tuba) most, but "a little bright", wants "a slightly
 # more menacing tone". Round 16 takes all start from take 2 and get darker step by step.
 EVENT = "mus.combat"
+LOCKED = ["combat_03"]   # Cole: round 16 take 3 (most menacing)
 TEMPO = 84
 BEATS = 96
 SEED = 5
