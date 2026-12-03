@@ -38,6 +38,13 @@ func _initialize() -> void:
 	ok(A.weapon_of("crab") == "claw" and A.weapon_of("magma_hound") == "bite", "creatures strike with claws and jaws")
 	ok(Data.ENEMIES.keys().all(func(k): return A.weapons.has(k)), "every creature has a weapon class")
 	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
+	# every shop, stop, elite and ruler has its own music id, and falls back until its piece exists
+	var rulers := Data.ENEMIES.keys().filter(func(k): return String(Data.ENEMIES[k].get("tier", "")) == "boss")
+	ok(rulers.all(func(k): return A.events.has("mus.ruler." + k)), "every ruler has a music id (%d)" % rulers.size())
+	ok(rulers.all(func(k): return not A.resolve("mus.ruler." + k).is_empty()), "every ruler's music resolves")
+	for p in ["event", "merchant", "shrine", "camp"]:
+		ok(not A.resolve("mus.%s.drowned" % p).is_empty(), "mus.%s.drowned resolves" % p)
+	ok(not A.resolve("mus.elite.rime").is_empty() and not A.resolve("mus.abbey.smithy").is_empty(), "elite and shop music resolve")
 	ok(A.play("") == null, "empty id plays nothing")
 	var p = A.play("card.queue")
 	ok(p != null and p.stream != null, "card.queue plays a rendered file")

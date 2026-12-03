@@ -715,7 +715,14 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	var wk: String = e.get("world", "drowned")
 	Sfx.world(wk)
 	Sfx.ambience("amb." + wk)
-	Sfx.music({"boss": "mus.boss.", "elite": "mus.elite."}.get(String(e.get("tier", "foe")), "mus.combat.") + wk)
+	var mus: String = {"boss": "mus.boss.", "elite": "mus.elite."}.get(String(e.get("tier", "foe")), "mus.combat.") + wk
+	if String(e.get("tier", "")) == "boss":
+		# each ruler has its own theme (falls back to its world's rulers, then any ruler fight)
+		for k in e.get("enemies", []):
+			if String((Data.ENEMIES.get(String(k), {}) as Dictionary).get("tier", "")) == "boss":
+				mus = "mus.ruler." + String(k)
+				break
+	Sfx.music(mus)
 	if fresh:
 		Sfx.play("card.draw")
 	log_r.text = ""

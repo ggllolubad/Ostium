@@ -243,7 +243,7 @@ def build():
         E["voice.hero.%s" % m] = ev("Voice", "hero %s vocal (grunt)" % m, 2, vol_db=-4.0, pitch=[0.94, 1.06])
 
     # --- ambience and music (looping, handled by the director's crossfading players)
-    E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, distant bell, brazier", 1, loop=True)
+    E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)", 1, loop=True)
     for r in HUB_ROOMS:
         E["amb.abbey." + r] = ev("Ambience", "inside %s" % r, 3, loop=True, fallback="amb.abbey")
     E["amb.doors"] = ev("Ambience", "the church of doors", 2, loop=True, fallback="amb.abbey")
@@ -255,10 +255,26 @@ def build():
     E["mus.combat"] = ev("Music", "combat (generic)", 2, loop=True)
     E["mus.elite"] = ev("Music", "elite fight", 2, loop=True, fallback="mus.combat")
     E["mus.boss"] = ev("Music", "ruler fight", 2, loop=True, fallback="mus.combat")
+    # Cole (2026-12-03): every shop, event, elite and ruler gets its own music. Each falls back to the broader piece
+    # (ruler -> its world's rulers -> any ruler -> combat; a world's merchant -> any merchant -> the map), so the
+    # game always has something to play while the pieces are written.
+    for r in HUB_ROOMS:
+        E["mus.abbey." + r] = ev("Music", "inside %s" % r, 3, loop=True, fallback="mus.abbey")
+    PLACES = {"event": "an event on the road", "merchant": "the merchant's stall", "shrine": "a shrine",
+              "camp": "a field camp or waypoint camp"}
+    for p, d in PLACES.items():
+        E["mus." + p] = ev("Music", d, 2, loop=True, fallback="mus.map")
     for wk in worlds:
         E["mus.map." + wk] = ev("Music", "map in %s" % wk, 3, loop=True, fallback="mus.map")
         E["mus.combat." + wk] = ev("Music", "combat in %s" % wk, 3, loop=True, fallback="mus.combat")
+        E["mus.elite." + wk] = ev("Music", "elite fights in %s" % wk, 3, loop=True, fallback="mus.elite")
         E["mus.boss." + wk] = ev("Music", "rulers of %s" % wk, 3, loop=True, fallback="mus.boss")
+        for p, d in PLACES.items():
+            E["mus.%s.%s" % (p, wk)] = ev("Music", "%s in %s" % (d, wk), 4, loop=True, fallback="mus." + p)
+    for key, c in enemies.items():
+        if c.get("tier") == "boss":
+            E["mus.ruler." + key] = ev("Music", "%s (%s)" % (c.get("name", key), c.get("world", "")), 3, loop=True,
+                                       fallback="mus.boss." + c.get("world", ""))
     E["mus.victory"] = ev("Music", "descent won", 2)
     E["mus.defeat"] = ev("Music", "descent lost", 2)
 

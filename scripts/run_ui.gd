@@ -1164,6 +1164,11 @@ func show_map() -> void:
 		UiFlair.unroll(chart, Rect2(20, 104, 1560, 812))   # the chart is taken out and unrolled on the table (2026-12-02)
 
 # ================================================================== entering a node
+## Each stop on the road has its own music in its world (Cole, 2026-12-03); it falls back to the generic piece, then
+## the map's. Re-showing the same stop (after a purchase) keeps the music running.
+func _place_music(place: String) -> void:
+	Sfx.music("mus.%s.%s" % [place, String(Run.r.get("world", "drowned"))])
+
 func _enter(n: Dictionary) -> void:
 	Run.r.resolving = n.id
 	Run.save()
@@ -1279,6 +1284,7 @@ func after_fight(s: Dictionary) -> void:
 # ================================================================== events
 func show_event(n: Dictionary) -> void:
 	Sfx.play("event.open")
+	_place_music("event")
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
 	_illumination(Vector2(200, 196), Vector2(1200, 300))
@@ -1314,6 +1320,7 @@ func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 ## wares, belt flasks and services, every line with its icon, what it does and its price. Gold you cannot cover reads
 ## in red.
 func show_merchant() -> void:
+	_place_music("merchant")
 	var st := Run.merchant_stock()
 	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
@@ -1569,6 +1576,7 @@ func _pick_removal(cost: int, back: Callable) -> void:
 
 # ================================================================== shrine and camps
 func show_shrine() -> void:
+	_place_music("shrine")
 	_writ("A Shrine", "A font of black water before a saint with no face.", "", "shrine")
 	_panel(Vector2(300, 190), Vector2(1000, 110))
 	var t := _lbl("Something of %s has seeped into it." % Run.world_name().replace("The ", "the "), Vector2(330, 200), Vector2(940, 90), 22, UiStyle.font_it)
@@ -1585,6 +1593,7 @@ func show_shrine() -> void:
 	_go("Leave", Vector2(600, 620), Vector2(400, 66), func(): _done_node(""))
 
 func show_field_camp() -> void:
+	_place_music("camp")
 	_writ("Field Camp", "Two food to make camp. Choose how the night is spent.", "", "camp")
 	_counter("food", str(Run.r.supplies.food), Vector2(1260, 150))
 	var x := 160
@@ -1757,6 +1766,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
 
 func show_waypoint() -> void:
+	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
 	_counter("gold", str(Run.r.gold), Vector2(1170, 150))
 	_counter("medicine", str(Run.r.supplies.medicine), Vector2(1330, 150))

@@ -67,6 +67,12 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   the brass-heavy arrangement (horns doubled by trombones and tuba) was preferred but read "a little bright"; Cole
   wants combat music more menacing (round 15), so prefer darker harmony (avoid hopeful major lifts) and a rolled-off
   top end.
+- Music plan (Cole, 2026-12-03): every hub room, every stop on the road (event, merchant, shrine, camp), every
+  world's elites and every ruler gets its own piece. Ids and fallbacks (build_events.py): `mus.abbey.<room>` ->
+  `mus.abbey`; `mus.<stop>.<world>` -> `mus.<stop>` -> `mus.map`; `mus.elite.<world>` -> `mus.elite` -> `mus.combat`;
+  `mus.ruler.<enemy key>` -> `mus.boss.<world>` -> `mus.boss` -> `mus.combat`. Order of work: the generic piece of each
+  kind first (so every situation has its own music), then the hub rooms, then act 1 worlds, then the rulers.
+  Chosen so far: abbey (violin chant), combat (round 16 take 3, darkest), map (round 17 take 3, muted horn and bassoon).
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

@@ -15344,7 +15344,7 @@
   },
   "amb.abbey": {
    "bus": "Ambience",
-   "desc": "the garth: wind over stone, distant bell, brazier",
+   "desc": "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)",
    "tier": 1,
    "files": [
     "amb/abbey/abbey_01.ogg"
@@ -15790,8 +15790,6 @@
    "desc": "map (generic)",
    "tier": 2,
    "files": [
-    "mus/map/map_01.ogg",
-    "mus/map/map_02.ogg",
     "mus/map/map_03.ogg"
    ],
    "vol_db": 0.0,
@@ -15803,7 +15801,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "d3a9eecdbf"
   },
   "mus.combat": {
@@ -15857,6 +15855,198 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.abbey.smithy": {
+   "bus": "Music",
+   "desc": "inside smithy",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.infirmarium": {
+   "bus": "Music",
+   "desc": "inside infirmarium",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.almonry": {
+   "bus": "Music",
+   "desc": "inside almonry",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.cellarium": {
+   "bus": "Music",
+   "desc": "inside cellarium",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.sacristy": {
+   "bus": "Music",
+   "desc": "inside sacristy",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.scriptorium": {
+   "bus": "Music",
+   "desc": "inside scriptorium",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.chapter": {
+   "bus": "Music",
+   "desc": "inside chapter",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.abbey.guesthouse": {
+   "bus": "Music",
+   "desc": "inside guesthouse",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey"
+  },
+  "mus.event": {
+   "bus": "Music",
+   "desc": "an event on the road",
+   "tier": 2,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.map"
+  },
+  "mus.merchant": {
+   "bus": "Music",
+   "desc": "the merchant's stall",
+   "tier": 2,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.map"
+  },
+  "mus.shrine": {
+   "bus": "Music",
+   "desc": "a shrine",
+   "tier": 2,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.map"
+  },
+  "mus.camp": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp",
+   "tier": 2,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.map"
+  },
   "mus.map.drowned": {
    "bus": "Music",
    "desc": "map in drowned",
@@ -15889,6 +16079,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.drowned": {
+   "bus": "Music",
+   "desc": "elite fights in drowned",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.drowned": {
    "bus": "Music",
    "desc": "rulers of drowned",
@@ -15904,6 +16110,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.drowned": {
+   "bus": "Music",
+   "desc": "an event on the road in drowned",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.drowned": {
+   "bus": "Music",
+   "desc": "the merchant's stall in drowned",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.drowned": {
+   "bus": "Music",
+   "desc": "a shrine in drowned",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.drowned": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in drowned",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.rime": {
    "bus": "Music",
@@ -15937,6 +16207,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.rime": {
+   "bus": "Music",
+   "desc": "elite fights in rime",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.rime": {
    "bus": "Music",
    "desc": "rulers of rime",
@@ -15952,6 +16238,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.rime": {
+   "bus": "Music",
+   "desc": "an event on the road in rime",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.rime": {
+   "bus": "Music",
+   "desc": "the merchant's stall in rime",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.rime": {
+   "bus": "Music",
+   "desc": "a shrine in rime",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.rime": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in rime",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.foundry": {
    "bus": "Music",
@@ -15985,6 +16335,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.foundry": {
+   "bus": "Music",
+   "desc": "elite fights in foundry",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.foundry": {
    "bus": "Music",
    "desc": "rulers of foundry",
@@ -16000,6 +16366,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.foundry": {
+   "bus": "Music",
+   "desc": "an event on the road in foundry",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.foundry": {
+   "bus": "Music",
+   "desc": "the merchant's stall in foundry",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.foundry": {
+   "bus": "Music",
+   "desc": "a shrine in foundry",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.foundry": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in foundry",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.baths": {
    "bus": "Music",
@@ -16033,6 +16463,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.baths": {
+   "bus": "Music",
+   "desc": "elite fights in baths",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.baths": {
    "bus": "Music",
    "desc": "rulers of baths",
@@ -16048,6 +16494,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.baths": {
+   "bus": "Music",
+   "desc": "an event on the road in baths",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.baths": {
+   "bus": "Music",
+   "desc": "the merchant's stall in baths",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.baths": {
+   "bus": "Music",
+   "desc": "a shrine in baths",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.baths": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in baths",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.pits": {
    "bus": "Music",
@@ -16081,6 +16591,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.pits": {
+   "bus": "Music",
+   "desc": "elite fights in pits",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.pits": {
    "bus": "Music",
    "desc": "rulers of pits",
@@ -16096,6 +16622,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.pits": {
+   "bus": "Music",
+   "desc": "an event on the road in pits",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.pits": {
+   "bus": "Music",
+   "desc": "the merchant's stall in pits",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.pits": {
+   "bus": "Music",
+   "desc": "a shrine in pits",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.pits": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in pits",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.pyre": {
    "bus": "Music",
@@ -16129,6 +16719,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.pyre": {
+   "bus": "Music",
+   "desc": "elite fights in pyre",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.pyre": {
    "bus": "Music",
    "desc": "rulers of pyre",
@@ -16144,6 +16750,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.pyre": {
+   "bus": "Music",
+   "desc": "an event on the road in pyre",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.pyre": {
+   "bus": "Music",
+   "desc": "the merchant's stall in pyre",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.pyre": {
+   "bus": "Music",
+   "desc": "a shrine in pyre",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.pyre": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in pyre",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.spire": {
    "bus": "Music",
@@ -16177,6 +16847,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.spire": {
+   "bus": "Music",
+   "desc": "elite fights in spire",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.spire": {
    "bus": "Music",
    "desc": "rulers of spire",
@@ -16192,6 +16878,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.spire": {
+   "bus": "Music",
+   "desc": "an event on the road in spire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.spire": {
+   "bus": "Music",
+   "desc": "the merchant's stall in spire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.spire": {
+   "bus": "Music",
+   "desc": "a shrine in spire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.spire": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in spire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.fleet": {
    "bus": "Music",
@@ -16225,6 +16975,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.fleet": {
+   "bus": "Music",
+   "desc": "elite fights in fleet",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.fleet": {
    "bus": "Music",
    "desc": "rulers of fleet",
@@ -16240,6 +17006,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.fleet": {
+   "bus": "Music",
+   "desc": "an event on the road in fleet",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.fleet": {
+   "bus": "Music",
+   "desc": "the merchant's stall in fleet",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.fleet": {
+   "bus": "Music",
+   "desc": "a shrine in fleet",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.fleet": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in fleet",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.barrow": {
    "bus": "Music",
@@ -16273,6 +17103,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.barrow": {
+   "bus": "Music",
+   "desc": "elite fights in barrow",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.barrow": {
    "bus": "Music",
    "desc": "rulers of barrow",
@@ -16288,6 +17134,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.barrow": {
+   "bus": "Music",
+   "desc": "an event on the road in barrow",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.barrow": {
+   "bus": "Music",
+   "desc": "the merchant's stall in barrow",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.barrow": {
+   "bus": "Music",
+   "desc": "a shrine in barrow",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.barrow": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in barrow",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.silence": {
    "bus": "Music",
@@ -16321,6 +17231,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.silence": {
+   "bus": "Music",
+   "desc": "elite fights in silence",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.silence": {
    "bus": "Music",
    "desc": "rulers of silence",
@@ -16336,6 +17262,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.silence": {
+   "bus": "Music",
+   "desc": "an event on the road in silence",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.silence": {
+   "bus": "Music",
+   "desc": "the merchant's stall in silence",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.silence": {
+   "bus": "Music",
+   "desc": "a shrine in silence",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.silence": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in silence",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.coast": {
    "bus": "Music",
@@ -16369,6 +17359,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.coast": {
+   "bus": "Music",
+   "desc": "elite fights in coast",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.coast": {
    "bus": "Music",
    "desc": "rulers of coast",
@@ -16384,6 +17390,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.coast": {
+   "bus": "Music",
+   "desc": "an event on the road in coast",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.coast": {
+   "bus": "Music",
+   "desc": "the merchant's stall in coast",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.coast": {
+   "bus": "Music",
+   "desc": "a shrine in coast",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.coast": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in coast",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.hive": {
    "bus": "Music",
@@ -16417,6 +17487,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.hive": {
+   "bus": "Music",
+   "desc": "elite fights in hive",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.hive": {
    "bus": "Music",
    "desc": "rulers of hive",
@@ -16432,6 +17518,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.hive": {
+   "bus": "Music",
+   "desc": "an event on the road in hive",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.hive": {
+   "bus": "Music",
+   "desc": "the merchant's stall in hive",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.hive": {
+   "bus": "Music",
+   "desc": "a shrine in hive",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.hive": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in hive",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.sky": {
    "bus": "Music",
@@ -16465,6 +17615,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.sky": {
+   "bus": "Music",
+   "desc": "elite fights in sky",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.sky": {
    "bus": "Music",
    "desc": "rulers of sky",
@@ -16480,6 +17646,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.sky": {
+   "bus": "Music",
+   "desc": "an event on the road in sky",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.sky": {
+   "bus": "Music",
+   "desc": "the merchant's stall in sky",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.sky": {
+   "bus": "Music",
+   "desc": "a shrine in sky",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.sky": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in sky",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.mire": {
    "bus": "Music",
@@ -16513,6 +17743,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.mire": {
+   "bus": "Music",
+   "desc": "elite fights in mire",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.mire": {
    "bus": "Music",
    "desc": "rulers of mire",
@@ -16528,6 +17774,70 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.mire": {
+   "bus": "Music",
+   "desc": "an event on the road in mire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.mire": {
+   "bus": "Music",
+   "desc": "the merchant's stall in mire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.mire": {
+   "bus": "Music",
+   "desc": "a shrine in mire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.mire": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in mire",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
   },
   "mus.map.garden": {
    "bus": "Music",
@@ -16561,6 +17871,22 @@
    "loop": true,
    "fallback": "mus.combat"
   },
+  "mus.elite.garden": {
+   "bus": "Music",
+   "desc": "elite fights in garden",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.elite"
+  },
   "mus.boss.garden": {
    "bus": "Music",
    "desc": "rulers of garden",
@@ -16576,6 +17902,790 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.boss"
+  },
+  "mus.event.garden": {
+   "bus": "Music",
+   "desc": "an event on the road in garden",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.event"
+  },
+  "mus.merchant.garden": {
+   "bus": "Music",
+   "desc": "the merchant's stall in garden",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.merchant"
+  },
+  "mus.shrine.garden": {
+   "bus": "Music",
+   "desc": "a shrine in garden",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.shrine"
+  },
+  "mus.camp.garden": {
+   "bus": "Music",
+   "desc": "a field camp or waypoint camp in garden",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.camp"
+  },
+  "mus.ruler.barrow_king": {
+   "bus": "Music",
+   "desc": "The Barrow King (barrow)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.barrow"
+  },
+  "mus.ruler.rat_king": {
+   "bus": "Music",
+   "desc": "The Rat King (barrow)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.barrow"
+  },
+  "mus.ruler.dead_cart": {
+   "bus": "Music",
+   "desc": "The Dead-Cart (barrow)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.barrow"
+  },
+  "mus.ruler.simmering_matron": {
+   "bus": "Music",
+   "desc": "The Simmering Matron (baths)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.baths"
+  },
+  "mus.ruler.best_families": {
+   "bus": "Music",
+   "desc": "The Best Families (baths)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.baths"
+  },
+  "mus.ruler.great_copper": {
+   "bus": "Music",
+   "desc": "The Great Copper (baths)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.baths"
+  },
+  "mus.ruler.thunder_whale": {
+   "bus": "Music",
+   "desc": "The Thunder Whale (coast)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.coast"
+  },
+  "mus.ruler.last_prize": {
+   "bus": "Music",
+   "desc": "The Last Prize (coast)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.coast"
+  },
+  "mus.ruler.wind_seller": {
+   "bus": "Music",
+   "desc": "The Wind-Seller (coast)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.coast"
+  },
+  "mus.ruler.drowned_king": {
+   "bus": "Music",
+   "desc": "The Drowned King (drowned)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.drowned"
+  },
+  "mus.ruler.bell_below": {
+   "bus": "Music",
+   "desc": "The Bell Below (drowned)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.drowned"
+  },
+  "mus.ruler.mother_of_brine": {
+   "bus": "Music",
+   "desc": "Mother of Brine (drowned)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.drowned"
+  },
+  "mus.ruler.leviathan_ice": {
+   "bus": "Music",
+   "desc": "The Leviathan in the Ice (fleet)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.fleet"
+  },
+  "mus.ruler.the_broadside": {
+   "bus": "Music",
+   "desc": "The Broadside (fleet)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.fleet"
+  },
+  "mus.ruler.the_shrouds": {
+   "bus": "Music",
+   "desc": "The Shrouds (fleet)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.fleet"
+  },
+  "mus.ruler.anvil_titan": {
+   "bus": "Music",
+   "desc": "The Anvil Titan (foundry)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.foundry"
+  },
+  "mus.ruler.crucible": {
+   "bus": "Music",
+   "desc": "The Crucible (foundry)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.foundry"
+  },
+  "mus.ruler.storm_catcher": {
+   "bus": "Music",
+   "desc": "The Storm-Catcher (foundry)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.foundry"
+  },
+  "mus.ruler.antlered_mother": {
+   "bus": "Music",
+   "desc": "The Antlered Mother (garden)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.garden"
+  },
+  "mus.ruler.lady_of_the_bower": {
+   "bus": "Music",
+   "desc": "The Lady of the Bower (garden)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.garden"
+  },
+  "mus.ruler.green_lion": {
+   "bus": "Music",
+   "desc": "The Green Lion (garden)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.garden"
+  },
+  "mus.ruler.hive_queen": {
+   "bus": "Music",
+   "desc": "The Hive Queen (hive)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.hive"
+  },
+  "mus.ruler.procession": {
+   "bus": "Music",
+   "desc": "The Procession (hive)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.hive"
+  },
+  "mus.ruler.cicada_under_the_road": {
+   "bus": "Music",
+   "desc": "The Cicada Under the Road (hive)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.hive"
+  },
+  "mus.ruler.mire_mother": {
+   "bus": "Music",
+   "desc": "The Mire Mother (mire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.mire"
+  },
+  "mus.ruler.stilt_hall": {
+   "bus": "Music",
+   "desc": "The Stilt Hall (mire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.mire"
+  },
+  "mus.ruler.old_heron": {
+   "bus": "Music",
+   "desc": "The Old Heron (mire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.mire"
+  },
+  "mus.ruler.burning_lung": {
+   "bus": "Music",
+   "desc": "The Burning Lung (pits)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pits"
+  },
+  "mus.ruler.owner": {
+   "bus": "Music",
+   "desc": "The Owner (pits)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pits"
+  },
+  "mus.ruler.powder_mill": {
+   "bus": "Music",
+   "desc": "The Powder Mill (pits)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pits"
+  },
+  "mus.ruler.saint_unending": {
+   "bus": "Music",
+   "desc": "The Saint Unending (pyre)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pyre"
+  },
+  "mus.ruler.iron_bull": {
+   "bus": "Music",
+   "desc": "The Iron Bull (pyre)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pyre"
+  },
+  "mus.ruler.confessor": {
+   "bus": "Music",
+   "desc": "The Confessor (pyre)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.pyre"
+  },
+  "mus.ruler.riven_jarl": {
+   "bus": "Music",
+   "desc": "The Riven Jarl (rime)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.rime"
+  },
+  "mus.ruler.sleeper_under_the_hold": {
+   "bus": "Music",
+   "desc": "The Sleeper Under the Hold (rime)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.rime"
+  },
+  "mus.ruler.firstbreaker": {
+   "bus": "Music",
+   "desc": "The Firstbreaker (rime)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.rime"
+  },
+  "mus.ruler.cold_star": {
+   "bus": "Music",
+   "desc": "The Cold Star (silence)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.silence"
+  },
+  "mus.ruler.unspoken_bear": {
+   "bus": "Music",
+   "desc": "The Unspoken Bear (silence)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.silence"
+  },
+  "mus.ruler.hearth_grandmother": {
+   "bus": "Music",
+   "desc": "The Hearth Grandmother (silence)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.silence"
+  },
+  "mus.ruler.shattered_god": {
+   "bus": "Music",
+   "desc": "The Shattered God (sky)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.sky"
+  },
+  "mus.ruler.wheel_of_thrones": {
+   "bus": "Music",
+   "desc": "The Wheel of Thrones (sky)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.sky"
+  },
+  "mus.ruler.fourfold_beast": {
+   "bus": "Music",
+   "desc": "The Fourfold Beast (sky)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.sky"
+  },
+  "mus.ruler.last_hour": {
+   "bus": "Music",
+   "desc": "The Last Hour (spire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.spire"
+  },
+  "mus.ruler.stilled_college": {
+   "bus": "Music",
+   "desc": "The Stilled College (spire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.spire"
+  },
+  "mus.ruler.great_refractor": {
+   "bus": "Music",
+   "desc": "The Great Refractor (spire)",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.boss.spire"
   },
   "mus.victory": {
    "bus": "Music",

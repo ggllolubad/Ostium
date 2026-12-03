@@ -3,6 +3,7 @@
 # Phrase 1 is the road alone, the melody enters in phrase 2, phrase 3 thins out and turns on E back to A minor.
 # Takes the abbey theme's lesson (chant-like, stepwise) and the combat lesson (no hopeful lifts, dark top end).
 EVENT = "mus.map"
+LOCKED = ["map_03"]   # Cole: round 17 take 3 (muted horn and bassoon)
 TEMPO = 72
 BEATS = 96
 SEED = 11

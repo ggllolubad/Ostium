@@ -301,6 +301,7 @@ func show_room(room: String) -> void:
 	place = room
 	Sfx.world("abbey")
 	Sfx.ambience("amb.abbey." + room)
+	Sfx.music("mus.abbey." + room)
 	var dir := INT + room + "/"
 	Lighting.load_scene(dir + room + ".light.json")
 	var R: Dictionary = Lighting._json(dir + "room.json")
