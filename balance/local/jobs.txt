@@ -1,0 +1,22 @@
+# Ostium sim jobs: one per line, 'name | args for balance/usage.gd'. Finished jobs are skipped on re-run.
+# Batch 2026-12-02: two-step lookahead bot at doors 4 and 10 (between the cloud runs' doors 1 and 7), plus 4-hero companies.
+look2_bulwark-duelist-alchemist_d4 | door=4 runs=10 seed=4041 party=bulwark,duelist,alchemist planner=look2 evalfix=2
+look2_duelist-elementalist-oracle_d4 | door=4 runs=10 seed=4041 party=duelist,elementalist,oracle planner=look2 evalfix=2
+look2_alchemist-elementalist-hexweaver_d4 | door=4 runs=10 seed=4041 party=alchemist,elementalist,hexweaver planner=look2 evalfix=2
+look2_vessel-alchemist-oracle_d4 | door=4 runs=10 seed=4041 party=vessel,alchemist,oracle planner=look2 evalfix=2
+look2_bulwark-hexweaver-oracle_d4 | door=4 runs=10 seed=4041 party=bulwark,hexweaver,oracle planner=look2 evalfix=2
+look2_vessel-duelist-hexweaver_d4 | door=4 runs=10 seed=4041 party=vessel,duelist,hexweaver planner=look2 evalfix=2
+look2_bulwark-vessel-elementalist_d4 | door=4 runs=10 seed=4041 party=bulwark,vessel,elementalist planner=look2 evalfix=2
+look2_bulwark-duelist-elementalist_d4 | door=4 runs=10 seed=4041 party=bulwark,duelist,elementalist planner=look2 evalfix=2
+look2_bulwark-duelist-alchemist_d10 | door=10 runs=10 seed=10041 party=bulwark,duelist,alchemist planner=look2 evalfix=2
+look2_duelist-elementalist-oracle_d10 | door=10 runs=10 seed=10041 party=duelist,elementalist,oracle planner=look2 evalfix=2
+look2_alchemist-elementalist-hexweaver_d10 | door=10 runs=10 seed=10041 party=alchemist,elementalist,hexweaver planner=look2 evalfix=2
+look2_vessel-alchemist-oracle_d10 | door=10 runs=10 seed=10041 party=vessel,alchemist,oracle planner=look2 evalfix=2
+look2_bulwark-hexweaver-oracle_d10 | door=10 runs=10 seed=10041 party=bulwark,hexweaver,oracle planner=look2 evalfix=2
+look2_vessel-duelist-hexweaver_d10 | door=10 runs=10 seed=10041 party=vessel,duelist,hexweaver planner=look2 evalfix=2
+look2_bulwark-vessel-elementalist_d10 | door=10 runs=10 seed=10041 party=bulwark,vessel,elementalist planner=look2 evalfix=2
+look2_bulwark-duelist-elementalist_d10 | door=10 runs=10 seed=10041 party=bulwark,duelist,elementalist planner=look2 evalfix=2
+look2_bulwark-duelist-elementalist-oracle_d1 | door=1 runs=10 seed=1041 party=bulwark,duelist,elementalist,oracle planner=look2 evalfix=2
+look2_bulwark-duelist-elementalist-oracle_d7 | door=7 runs=10 seed=7041 party=bulwark,duelist,elementalist,oracle planner=look2 evalfix=2
+look2_vessel-alchemist-elementalist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,elementalist,hexweaver planner=look2 evalfix=2
+look2_vessel-alchemist-elementalist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,elementalist,hexweaver planner=look2 evalfix=2

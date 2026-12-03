@@ -12,6 +12,18 @@ static var W = {
 	"armor": 5.0, "e_armor": 3.0, "energy": 3.5, "next_hand": 3.0, "draw": 2.0, "prime": 1.5, "block_left": 0.15,
 }
 
+## Usage study (2026-12-02): per-hero diagnostics from the round's first pick, and a seeded RNG for the "random" bot.
+static var diag := {}
+static var rng := RandomNumberGenerator.new()
+## Corrected evaluator (usage study round 3): values the Vessel's held stacks as a resource, and counts a foe's
+## postponed (Delayed) action as damage still coming next round instead of damage prevented.
+static var fix := true    # corrected evaluator is the default since 2026-12-02 (Cole); evalfix=0 restores the old one
+static var fix2 := true
+static var W_HELD := 0.6
+static var POSTPONE_KEEP := 0.85
+static var LOOK2_K := 4
+static var LOOK2_STEPS := 2   # pair search only for the round's first two picks, where setup lines start
+
 static func evaluate(s0: Dictionary, s: Dictionary) -> float:
 	var v = 0.0
 	if s.outcome == "victory":
@@ -36,6 +48,8 @@ static func evaluate(s0: Dictionary, s: Dictionary) -> float:
 			els += e.elements[k]
 		v += W.el * els + W.vuln * e.st.vulnerable + W.mark * e.st.mark + W.hex * e.st.hex + W.stun * e.st.stun
 		v -= W.e_armor * (e.armor - e0.armor) + 0.5 * e.block
+		if fix and e.get("postponed", false) and not e0.get("postponed", false):
+			v -= thr * W.hero_hp * POSTPONE_KEEP
 	# heroes
 	var hal = {}
 	for h in s.heroes:
@@ -63,7 +77,14 @@ static func evaluate(s0: Dictionary, s: Dictionary) -> float:
 		for k in Data.ELEMENTS:
 			hels += h.elements[k]
 		v -= W.el * 1.5 * hels
-	v += W.energy * s.bonus_energy + W.prime * s.prime
+		if fix and h.has("held"):
+			var held_now = 0
+			var held_was = 0
+			for k in Data.ELEMENTS:
+				held_now += int(h.held.get(k, 0))
+				held_was += int(h0.get("held", {}).get(k, 0))
+			v += W_HELD * (held_now - held_was)
+	v += W.energy * s.bonus_energy + (0.0 if fix2 else W.prime * s.prime)   # fix2: unspent Prime is wasted at round end
 	# Gate 3: lasting rites, brewed flasks and the Augur's Omen are worth something now, not only when they fire
 	v += 10.0 * (s.get("rites", []).size() - s0.get("rites", []).size())
 	v += 4.0 * (s.get("belt_next", []).size() - s0.get("belt_next", []).size())
@@ -137,16 +158,7 @@ static func plan_round(s: Dictionary, level: String) -> Array:
 	while energy >= 0 and guard < 14:
 		guard += 1
 		# the state after the plan so far, players' half only, with planned cards taken out of the hands
-		var st: Dictionary = Combat.simulate(s, plan, false).state
-		for hid in removed:
-			var hh = Combat.find(st, hid)
-			if hh.is_empty():
-				continue
-			var idxs: Array = removed[hid].duplicate()
-			idxs.sort()
-			idxs.reverse()
-			for ix in idxs:
-				hh.hand[ix] = "__used__"
+		var st: Dictionary = _after(s, plan, removed)
 		var cands = []
 		for a in candidates(s, st, energy, used_kits):
 			cands.append(a)
@@ -154,17 +166,65 @@ static func plan_round(s: Dictionary, level: String) -> Array:
 			break
 		var best = {}
 		var best_v = cur
+		if guard == 1:
+			diag = {"base": cur, "best": {}}
 		if level == "greedy":
 			best = cands[0]
+		elif level == "random":
+			best = cands[rng.randi() % cands.size()]
 		else:
+			var helpful = []
+			var scored = []   # look2: every legal first action with its own value
 			for a in cands:
 				var r = Combat.simulate(s, plan + [a], true)
 				if r.reasons[-1] != "":
 					continue
 				var v = evaluate(s, r.state)
-				if v > best_v + 0.01:
+				if guard == 1 and a.source == "hand":
+					var k = int(a.hero)
+					if not diag.best.has(k) or v - cur > diag.best[k]:
+						diag.best[k] = v - cur
+				scored.append([v, a])
+				if level == "casual":
+					if v > cur + 0.01:
+						helpful.append([a, v])
+				elif v > best_v + 0.01:
 					best_v = v
 					best = a
+			if level == "casual" and not helpful.is_empty():
+				var pick = helpful[rng.randi() % helpful.size()]
+				best = pick[0]
+				best_v = pick[1]
+			if level == "look2" and energy > 0 and guard <= LOOK2_STEPS:
+				# two-step lookahead: a setup action that looks bad alone can still open the best pair (Lunge into Parry,
+				# Communion into Ewer). Try the K best first actions with every affordable follow-up.
+				scored.sort_custom(func(x, y): return x[0] > y[0])
+				var pair_best = best_v
+				var pair_first = {}
+				var pair_first_v = 0.0
+				for i in min(LOOK2_K, scored.size()):
+					var a: Dictionary = scored[i][1]
+					var rem2 = removed.duplicate(true)
+					if a.source == "hand":
+						if not rem2.has(a.hero):
+							rem2[a.hero] = []
+						rem2[a.hero].append(a.hand_index)
+					var uk2 = used_kits.duplicate()
+					if a.source == "kit":
+						uk2["%d:%s" % [a.hero, a.card]] = true
+					var st2 = _after(s, plan + [a], rem2)
+					for b in candidates(s, st2, energy - int(a.cost), uk2):
+						var r2 = Combat.simulate(s, plan + [a, b], true)
+						if r2.reasons[-1] != "" or r2.reasons[-2] != "":
+							continue
+						var v2 = evaluate(s, r2.state)
+						if v2 > pair_best + 0.01:
+							pair_best = v2
+							pair_first = a
+							pair_first_v = scored[i][0]
+				if not pair_first.is_empty():
+					best = pair_first
+					best_v = pair_first_v
 		if best.is_empty():
 			break
 		plan.append(best)
@@ -177,6 +237,19 @@ static func plan_round(s: Dictionary, level: String) -> Array:
 			removed[best.hero].append(best.hand_index)
 		cur = best_v
 	return plan
+
+static func _after(s: Dictionary, plan: Array, removed: Dictionary) -> Dictionary:
+	var st: Dictionary = Combat.simulate(s, plan, false).state
+	for hid in removed:
+		var hh = Combat.find(st, hid)
+		if hh.is_empty():
+			continue
+		var idxs: Array = removed[hid].duplicate()
+		idxs.sort()
+		idxs.reverse()
+		for ix in idxs:
+			hh.hand[ix] = "__used__"
+	return st
 
 ## The simulated state with placeholder entries dropped from the hands (keeps indices aligned with the live hands).
 static func _clean(st: Dictionary) -> Dictionary:

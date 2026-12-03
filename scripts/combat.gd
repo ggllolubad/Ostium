@@ -2359,7 +2359,7 @@ static func end_round(s: Dictionary) -> void:
 			for e in Data.ELEMENTS:
 				if hf.get(e, false):
 					hf[e] = false
-				elif u.held[e] > 0:
+				elif u.held[e] > 0 and RULES.get("hold_decay", true):
 					u.held[e] -= 1
 		# statuses laid in the foes' phase (fs) skip this round's decay, so they last through the next round
 		if not fs.has("vulnerable"):

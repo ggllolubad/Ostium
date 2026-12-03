@@ -12,3 +12,6 @@ art/party/out/
 build/
 # Balance sweep raw output (reports are kept beside them)
 balance/sweeps/*/
+
+# local balance sim output (2026-12-02)
+balance/runs_local/
