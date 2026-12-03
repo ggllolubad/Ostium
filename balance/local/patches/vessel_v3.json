@@ -1,0 +1,105 @@
+{
+ "ve_give_back": {
+  "fx": [
+   {
+    "t": "give",
+    "n": 4,
+    "e": "largest",
+    "attr": "stable"
+   },
+   {
+    "t": "dmg",
+    "n": 0,
+    "per": "consumed",
+    "k": 2,
+    "max": 8
+   }
+  ],
+  "text": "Give up to 4 stacks of your largest held course to the target. Deal 2 per stack given, up to 8.",
+  "up": {
+   "text": "Give up to 5 stacks of your largest held course to the target. Deal 2 per stack given, up to 10.",
+   "fx": [
+    {
+     "t": "give",
+     "n": 5,
+     "e": "largest",
+     "attr": "stable"
+    },
+    {
+     "t": "dmg",
+     "n": 0,
+     "per": "consumed",
+     "k": 2,
+     "max": 10
+    }
+   ]
+  }
+ },
+ "ve_open_hand": {
+  "fx": [
+   {
+    "t": "dmg",
+    "n": 4,
+    "per": "held_kinds",
+    "k": 1,
+    "max": 8
+   },
+   {
+    "t": "give",
+    "n": 1,
+    "e": "largest",
+    "attr": "stable"
+   }
+  ],
+  "text": "Deal 4, plus 1 per different course you hold, up to 8. Give 1 stack of your largest held course to the target.",
+  "up": {
+   "text": "Deal 6, plus 1 per different course you hold, up to 10. Give 1 stack of your largest held course to the target.",
+   "fx": [
+    {
+     "t": "dmg",
+     "n": 6,
+     "per": "held_kinds",
+     "k": 1,
+     "max": 10
+    },
+    {
+     "t": "give",
+     "n": 1,
+     "e": "largest",
+     "attr": "stable"
+    }
+   ]
+  }
+ },
+ "ve_bear_it": {
+  "target": "adjacent_ally",
+  "fx": [
+   {
+    "t": "block",
+    "n": 3,
+    "per": "held_kinds",
+    "k": 1
+   },
+   {
+    "t": "ward",
+    "n": 3
+   }
+  ],
+  "text": "An adjacent hero gains 3 Block and 3 Ward, plus 1 Block per different course you hold.",
+  "up": {
+   "text": "An adjacent hero gains 4 Block and 4 Ward, plus 1 Block per different course you hold.",
+   "fx": [
+    {
+     "t": "block",
+     "n": 4,
+     "per": "held_kinds",
+     "k": 1
+    },
+    {
+     "t": "ward",
+     "n": 4
+    }
+   ]
+  }
+ }
+}

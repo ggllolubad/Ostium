@@ -53,3 +53,17 @@ vtpay_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelis
 vtpay_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
 vtpay_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
 vtpay_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_payoff.json
+# Vessel v2: tithe + payoffs + Reliquary shields an adjacent ally (2026-12-02)
+vtpr_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+vtpr_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+vtpr_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+vtpr_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+vtpr_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+vtpr_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_v2.json
+# Vessel v3: as v2, but Reliquary gives an adjacent ally Block and Ward (2026-12-02)
+vtpw_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
+vtpw_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
+vtpw_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
+vtpw_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
+vtpw_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
+vtpw_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look tithe=1 cards=res://balance/local/patches/vessel_v3.json
