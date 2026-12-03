@@ -140,6 +140,463 @@
   ],
   "synth": []
  },
+ "mus.abbey.almonry": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ViolaEnsPizz"
+  ],
+  "synth": []
+ },
+ "mus.abbey.cellarium": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Marimba"
+  ],
+  "synth": []
+ },
+ "mus.abbey.chapter": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TrumpetStraightMuteSus"
+  ],
+  "synth": []
+ },
+ "mus.abbey.guesthouse": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/SViolinVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.abbey.infirmarium": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.abbey.sacristy": {
+  "sources": [
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.abbey.scriptorium": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsPizz"
+  ],
+  "synth": []
+ },
+ "mus.abbey.smithy": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc"
+  ],
+  "synth": []
+ },
+ "mus.boss": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.boss.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.boss.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.boss.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.boss.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.boss.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.boss.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.boss.garden": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.boss.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.boss.mire": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.boss.pits": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.boss.pyre": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.boss.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.boss.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.boss.sky": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.boss.spire": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Harp"
+  ],
+  "synth": []
+ },
+ "mus.camp.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/OrganQuietPedal"
+  ],
+  "synth": []
+ },
+ "mus.camp.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.camp.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsSusVib",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.garden": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.camp.mire": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.camp.pits": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.camp.pyre": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.camp.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.camp.sky": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.camp.spire": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
  "mus.combat": {
   "sources": [
    "VSCO-2-CE/CelloEnsSpic",
@@ -157,6 +614,584 @@
   ],
   "synth": []
  },
+ "mus.combat.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani"
+  ],
+  "synth": []
+ },
+ "mus.combat.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.combat.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.combat.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.combat.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.combat.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.combat.garden": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.combat.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.combat.mire": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.combat.pits": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus"
+  ],
+  "synth": []
+ },
+ "mus.combat.pyre": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.combat.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.combat.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.combat.sky": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.combat.spire": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.defeat": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/SViolinVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.elite": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.elite.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.elite.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.elite.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.elite.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.elite.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.elite.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.elite.garden": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.elite.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.elite.mire": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.elite.pits": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.elite.pyre": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.elite.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.elite.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.elite.sky": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.elite.spire": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.event.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/PiccoloSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.event.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetStraightMuteSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.event.garden": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsTrem",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.event.mire": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.event.pits": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.event.pyre": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/TromboneSus"
+  ],
+  "synth": []
+ },
+ "mus.event.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.event.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.sky": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/ViolinEnsSusVib",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.event.spire": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
  "mus.map": {
   "sources": [
    "VSCO-2-CE/BassoonSus",
@@ -167,6 +1202,1191 @@
    "VSCO-2-CE/OboeSusVib",
    "VSCO-2-CE/SViolinVib-Quiet",
    "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.map.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.map.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.map.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/PiccoloSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.map.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.map.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetStraightMuteSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.map.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.map.garden": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.map.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsTrem",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.map.mire": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.map.pits": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.map.pyre": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.map.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.map.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.map.sky": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.map.spire": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.merchant": {
+  "sources": [
+   "VSCO-2-CE/ClarinetStac",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeStac"
+  ],
+  "synth": []
+ },
+ "mus.merchant.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeStac"
+  ],
+  "synth": []
+ },
+ "mus.merchant.baths": {
+  "sources": [
+   "VSCO-2-CE/ClarinetStac",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.merchant.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/FluteStac",
+   "VSCO-2-CE/GM-StylePerc"
+  ],
+  "synth": []
+ },
+ "mus.merchant.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetStac",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc"
+  ],
+  "synth": []
+ },
+ "mus.merchant.fleet": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/FluteStac",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.merchant.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneStac"
+  ],
+  "synth": []
+ },
+ "mus.merchant.garden": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/UprightPiano",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.merchant.hive": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/ViolinEnsTrem",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.merchant.mire": {
+  "sources": [
+   "VSCO-2-CE/BassoonStac",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc"
+  ],
+  "synth": []
+ },
+ "mus.merchant.pits": {
+  "sources": [
+   "VSCO-2-CE/BassoonStac",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TubaStac"
+  ],
+  "synth": []
+ },
+ "mus.merchant.pyre": {
+  "sources": [
+   "VSCO-2-CE/BassoonStac",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganQuiet"
+  ],
+  "synth": []
+ },
+ "mus.merchant.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Marimba",
+   "VSCO-2-CE/OboeStac"
+  ],
+  "synth": []
+ },
+ "mus.merchant.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.merchant.sky": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.merchant.spire": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Marimba",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.ruler.antlered_mother": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.anvil_titan": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.barrow_king": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.ruler.bell_below": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.best_families": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.burning_lung": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.ruler.cicada_under_the_road": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.cold_star": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.confessor": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSpic"
+  ],
+  "synth": []
+ },
+ "mus.ruler.crucible": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.dead_cart": {
+  "sources": [
+   "VSCO-2-CE/BassoonStac",
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.drowned_king": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.firstbreaker": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.fourfold_beast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.great_copper": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.great_refractor": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.green_lion": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.hearth_grandmother": {
+  "sources": [
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.hive_queen": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.iron_bull": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.ruler.lady_of_the_bower": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsPizz",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.last_hour": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.last_prize": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.leviathan_ice": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.mire_mother": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.mother_of_brine": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.old_heron": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.owner": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.ruler.powder_mill": {
+  "sources": [
+   "VSCO-2-CE/BassoonStac",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.ruler.procession": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OboeSusNV",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsSpic",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.rat_king": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib",
+   "VSCO-2-CE/ViolinEnsSpic"
+  ],
+  "synth": []
+ },
+ "mus.ruler.riven_jarl": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.saint_unending": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/SViolinVib",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.shattered_god": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.simmering_matron": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TubaStac",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.sleeper_under_the_hold": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.stilled_college": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsPizz",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.stilt_hall": {
+  "sources": [
+   "VSCO-2-CE/BassoonSus",
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.ruler.storm_catcher": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.ruler.the_broadside": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetStraightMuteSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.the_shrouds": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetStraightMuteSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSpic",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.thunder_whale": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.unspoken_bear": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.ruler.wheel_of_thrones": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneStac",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.ruler.wind_seller": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSpic",
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/FluteStac",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/PiccoloSus",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubaSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.shrine": {
+  "sources": [
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/OrganQuietPedal"
+  ],
+  "synth": []
+ },
+ "mus.shrine.barrow": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/OrganQuietPedal"
+  ],
+  "synth": []
+ },
+ "mus.shrine.baths": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.shrine.coast": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FluteSusVib",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.shrine.drowned": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/TubularBells",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.shrine.fleet": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.shrine.foundry": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.shrine.garden": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.shrine.hive": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsTrem",
+   "VSCO-2-CE/ContrabassSpic",
+   "VSCO-2-CE/OboeSusVib",
+   "VSCO-2-CE/ViolaEnsTrem",
+   "VSCO-2-CE/ViolinEnsTrem",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.shrine.mire": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/ContrabassTrem",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.shrine.pits": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/TrumpetHarmonMuteSus",
+   "VSCO-2-CE/TubaSus"
+  ],
+  "synth": []
+ },
+ "mus.shrine.pyre": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/OrganQuiet",
+   "VSCO-2-CE/TromboneSus",
+   "VSCO-2-CE/TubularBells"
+  ],
+  "synth": []
+ },
+ "mus.shrine.rime": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolinEnsTrem"
+  ],
+  "synth": []
+ },
+ "mus.shrine.silence": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
+ "mus.shrine.sky": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoud",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.shrine.spire": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusNV",
+   "VSCO-2-CE/FluteSusNV",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet",
+   "VSCO-2-CE/ViolinEnsSusVib-Quiet",
+   "VSCO-2-CE/Xylophone"
+  ],
+  "synth": []
+ },
+ "mus.title": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib",
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganLoudPedal",
+   "VSCO-2-CE/SViolinVib",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/ViolinEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.victory": {
+  "sources": [
+   "VSCO-2-CE/ContrabassSusVB",
+   "VSCO-2-CE/FHornSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TrumpetSus",
+   "VSCO-2-CE/ViolinEnsSusVib"
   ],
   "synth": []
  },

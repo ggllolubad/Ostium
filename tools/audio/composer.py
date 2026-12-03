@@ -588,7 +588,7 @@ def render(S, out_path=None, stems=False):
         mix = dsp.fade(mix, 0.005, 1.5)
     mix = dsp.normalize(mix, S.get("lufs", config.TARGET_LUFS["music"]))
     if out_path:
-        dsp.save(out_path, mix)
+        dsp.save(out_path, mix, compression=0.6)   # about 100 kbps: 180 pieces of music stay a reasonable download
     return mix, levels, length
 
 

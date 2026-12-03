@@ -15755,7 +15755,9 @@
    "bus": "Music",
    "desc": "title screen",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/title/title_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15764,7 +15766,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "ee1665210e"
   },
   "mus.abbey": {
    "bus": "Music",
@@ -15827,7 +15831,9 @@
    "bus": "Music",
    "desc": "elite fight",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/elite/elite_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15837,13 +15843,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "6a5be52e76"
   },
   "mus.boss": {
    "bus": "Music",
    "desc": "ruler fight",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/boss/boss_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15853,13 +15863,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "8a16c73c96"
   },
   "mus.abbey.smithy": {
    "bus": "Music",
    "desc": "inside smithy",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/smithy/smithy_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15869,13 +15883,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "edaf89d47e"
   },
   "mus.abbey.infirmarium": {
    "bus": "Music",
    "desc": "inside infirmarium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/infirmarium/infirmarium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15885,13 +15903,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "ae87099131"
   },
   "mus.abbey.almonry": {
    "bus": "Music",
    "desc": "inside almonry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/almonry/almonry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15901,13 +15923,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "f39f9973d4"
   },
   "mus.abbey.cellarium": {
    "bus": "Music",
    "desc": "inside cellarium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/cellarium/cellarium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15917,13 +15943,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "e7098b8468"
   },
   "mus.abbey.sacristy": {
    "bus": "Music",
    "desc": "inside sacristy",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/sacristy/sacristy_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15933,13 +15963,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "081d2d6ca1"
   },
   "mus.abbey.scriptorium": {
    "bus": "Music",
    "desc": "inside scriptorium",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/scriptorium/scriptorium_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15949,13 +15983,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "7b3080466c"
   },
   "mus.abbey.chapter": {
    "bus": "Music",
    "desc": "inside chapter",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/chapter/chapter_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15965,13 +16003,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "91069e8e7b"
   },
   "mus.abbey.guesthouse": {
    "bus": "Music",
    "desc": "inside guesthouse",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/abbey/guesthouse/guesthouse_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15981,13 +16023,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.abbey"
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "e6ccddf917"
   },
   "mus.event": {
    "bus": "Music",
    "desc": "an event on the road",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/event/event_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15997,13 +16043,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "31521b20c9"
   },
   "mus.merchant": {
    "bus": "Music",
    "desc": "the merchant's stall",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/merchant/merchant_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16013,13 +16063,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "b650a1b260"
   },
   "mus.shrine": {
    "bus": "Music",
    "desc": "a shrine",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/shrine/shrine_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16029,13 +16083,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "ad2196ad0e"
   },
   "mus.camp": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/camp/camp_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16045,13 +16103,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "8ce59c545e"
   },
   "mus.map.drowned": {
    "bus": "Music",
    "desc": "map in drowned",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16061,13 +16123,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "d22ccc2d53"
   },
   "mus.combat.drowned": {
    "bus": "Music",
    "desc": "combat in drowned",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16077,13 +16143,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "c540edc695"
   },
   "mus.elite.drowned": {
    "bus": "Music",
    "desc": "elite fights in drowned",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16093,13 +16163,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "8650d7b396"
   },
   "mus.boss.drowned": {
    "bus": "Music",
    "desc": "rulers of drowned",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16109,13 +16183,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "f641806bee"
   },
   "mus.event.drowned": {
    "bus": "Music",
    "desc": "an event on the road in drowned",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16125,13 +16203,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "91f0f98e64"
   },
   "mus.merchant.drowned": {
    "bus": "Music",
    "desc": "the merchant's stall in drowned",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16141,13 +16223,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "b9b1a19ae7"
   },
   "mus.shrine.drowned": {
    "bus": "Music",
    "desc": "a shrine in drowned",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16157,13 +16243,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "b90fa21f0b"
   },
   "mus.camp.drowned": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in drowned",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/drowned/drowned_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16173,13 +16263,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "dd1f89bdf0"
   },
   "mus.map.rime": {
    "bus": "Music",
    "desc": "map in rime",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16189,13 +16283,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "d7d60b2fd9"
   },
   "mus.combat.rime": {
    "bus": "Music",
    "desc": "combat in rime",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16205,13 +16303,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "e073298035"
   },
   "mus.elite.rime": {
    "bus": "Music",
    "desc": "elite fights in rime",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16221,13 +16323,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "695028613d"
   },
   "mus.boss.rime": {
    "bus": "Music",
    "desc": "rulers of rime",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16237,13 +16343,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "6d641da0cd"
   },
   "mus.event.rime": {
    "bus": "Music",
    "desc": "an event on the road in rime",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16253,13 +16363,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "0c62b9829d"
   },
   "mus.merchant.rime": {
    "bus": "Music",
    "desc": "the merchant's stall in rime",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16269,13 +16383,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "bdd7639ffa"
   },
   "mus.shrine.rime": {
    "bus": "Music",
    "desc": "a shrine in rime",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16285,13 +16403,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "f2dfd0d48b"
   },
   "mus.camp.rime": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in rime",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/rime/rime_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16301,13 +16423,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "0da6ee563d"
   },
   "mus.map.foundry": {
    "bus": "Music",
    "desc": "map in foundry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16317,13 +16443,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "4f6c230e85"
   },
   "mus.combat.foundry": {
    "bus": "Music",
    "desc": "combat in foundry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16333,13 +16463,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "e3a14a43de"
   },
   "mus.elite.foundry": {
    "bus": "Music",
    "desc": "elite fights in foundry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16349,13 +16483,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "a6462ba936"
   },
   "mus.boss.foundry": {
    "bus": "Music",
    "desc": "rulers of foundry",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16365,13 +16503,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "85abd95e3f"
   },
   "mus.event.foundry": {
    "bus": "Music",
    "desc": "an event on the road in foundry",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16381,13 +16523,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "bc7d19740e"
   },
   "mus.merchant.foundry": {
    "bus": "Music",
    "desc": "the merchant's stall in foundry",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16397,13 +16543,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "cf4bb7d3ce"
   },
   "mus.shrine.foundry": {
    "bus": "Music",
    "desc": "a shrine in foundry",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16413,13 +16563,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "66afa9f15e"
   },
   "mus.camp.foundry": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in foundry",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/foundry/foundry_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16429,13 +16583,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "7a53760ba5"
   },
   "mus.map.baths": {
    "bus": "Music",
    "desc": "map in baths",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16445,13 +16603,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "57c79233ba"
   },
   "mus.combat.baths": {
    "bus": "Music",
    "desc": "combat in baths",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16461,13 +16623,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "9ddbb46037"
   },
   "mus.elite.baths": {
    "bus": "Music",
    "desc": "elite fights in baths",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16477,13 +16643,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "6f4defe29e"
   },
   "mus.boss.baths": {
    "bus": "Music",
    "desc": "rulers of baths",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16493,13 +16663,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "d0a7a81fa4"
   },
   "mus.event.baths": {
    "bus": "Music",
    "desc": "an event on the road in baths",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16509,13 +16683,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "b894c69d00"
   },
   "mus.merchant.baths": {
    "bus": "Music",
    "desc": "the merchant's stall in baths",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16525,13 +16703,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "40da74ec78"
   },
   "mus.shrine.baths": {
    "bus": "Music",
    "desc": "a shrine in baths",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16541,13 +16723,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "e529159e02"
   },
   "mus.camp.baths": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in baths",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/baths/baths_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16557,13 +16743,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "03b49401d2"
   },
   "mus.map.pits": {
    "bus": "Music",
    "desc": "map in pits",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16573,13 +16763,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "b90efec05b"
   },
   "mus.combat.pits": {
    "bus": "Music",
    "desc": "combat in pits",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16589,13 +16783,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "9d559c8218"
   },
   "mus.elite.pits": {
    "bus": "Music",
    "desc": "elite fights in pits",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16605,13 +16803,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "7b4f6528e1"
   },
   "mus.boss.pits": {
    "bus": "Music",
    "desc": "rulers of pits",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16621,13 +16823,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "4c2534f199"
   },
   "mus.event.pits": {
    "bus": "Music",
    "desc": "an event on the road in pits",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16637,13 +16843,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "094230525a"
   },
   "mus.merchant.pits": {
    "bus": "Music",
    "desc": "the merchant's stall in pits",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16653,13 +16863,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "8c1c436ecb"
   },
   "mus.shrine.pits": {
    "bus": "Music",
    "desc": "a shrine in pits",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16669,13 +16883,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "3b3de54284"
   },
   "mus.camp.pits": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in pits",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/pits/pits_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16685,13 +16903,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "e7fb4a015e"
   },
   "mus.map.pyre": {
    "bus": "Music",
    "desc": "map in pyre",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16701,13 +16923,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "d38c778539"
   },
   "mus.combat.pyre": {
    "bus": "Music",
    "desc": "combat in pyre",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16717,13 +16943,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "50ab388793"
   },
   "mus.elite.pyre": {
    "bus": "Music",
    "desc": "elite fights in pyre",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16733,13 +16963,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "9938bbdb24"
   },
   "mus.boss.pyre": {
    "bus": "Music",
    "desc": "rulers of pyre",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16749,13 +16983,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "9b8ce348ab"
   },
   "mus.event.pyre": {
    "bus": "Music",
    "desc": "an event on the road in pyre",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16765,13 +17003,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "59fb3f4e62"
   },
   "mus.merchant.pyre": {
    "bus": "Music",
    "desc": "the merchant's stall in pyre",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16781,13 +17023,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "91d3abd929"
   },
   "mus.shrine.pyre": {
    "bus": "Music",
    "desc": "a shrine in pyre",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16797,13 +17043,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "e6b303e1e9"
   },
   "mus.camp.pyre": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in pyre",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/pyre/pyre_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16813,13 +17063,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "2aaacf0220"
   },
   "mus.map.spire": {
    "bus": "Music",
    "desc": "map in spire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16829,13 +17083,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "928b918353"
   },
   "mus.combat.spire": {
    "bus": "Music",
    "desc": "combat in spire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16845,13 +17103,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "ac45d26816"
   },
   "mus.elite.spire": {
    "bus": "Music",
    "desc": "elite fights in spire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16861,13 +17123,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "cb297008dd"
   },
   "mus.boss.spire": {
    "bus": "Music",
    "desc": "rulers of spire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16877,13 +17143,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "f2aeb75397"
   },
   "mus.event.spire": {
    "bus": "Music",
    "desc": "an event on the road in spire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16893,13 +17163,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "886a960f62"
   },
   "mus.merchant.spire": {
    "bus": "Music",
    "desc": "the merchant's stall in spire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16909,13 +17183,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "4ee4753e8a"
   },
   "mus.shrine.spire": {
    "bus": "Music",
    "desc": "a shrine in spire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16925,13 +17203,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "4a7a933368"
   },
   "mus.camp.spire": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in spire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/spire/spire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16941,13 +17223,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "d67b9e4afe"
   },
   "mus.map.fleet": {
    "bus": "Music",
    "desc": "map in fleet",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16957,13 +17243,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "f5ad053bb2"
   },
   "mus.combat.fleet": {
    "bus": "Music",
    "desc": "combat in fleet",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16973,13 +17263,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "e64432ec50"
   },
   "mus.elite.fleet": {
    "bus": "Music",
    "desc": "elite fights in fleet",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -16989,13 +17283,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "c4fb3d8f7b"
   },
   "mus.boss.fleet": {
    "bus": "Music",
    "desc": "rulers of fleet",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17005,13 +17303,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "946a9bf38b"
   },
   "mus.event.fleet": {
    "bus": "Music",
    "desc": "an event on the road in fleet",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17021,13 +17323,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "83d98bf3b0"
   },
   "mus.merchant.fleet": {
    "bus": "Music",
    "desc": "the merchant's stall in fleet",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17037,13 +17343,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "7e90011e98"
   },
   "mus.shrine.fleet": {
    "bus": "Music",
    "desc": "a shrine in fleet",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17053,13 +17363,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "018027b8b6"
   },
   "mus.camp.fleet": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in fleet",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/fleet/fleet_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17069,13 +17383,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "600a4eda22"
   },
   "mus.map.barrow": {
    "bus": "Music",
    "desc": "map in barrow",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17085,13 +17403,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "ebafa38c41"
   },
   "mus.combat.barrow": {
    "bus": "Music",
    "desc": "combat in barrow",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17101,13 +17423,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "453881ed77"
   },
   "mus.elite.barrow": {
    "bus": "Music",
    "desc": "elite fights in barrow",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17117,13 +17443,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "c0cdf89219"
   },
   "mus.boss.barrow": {
    "bus": "Music",
    "desc": "rulers of barrow",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17133,13 +17463,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "12b35c664c"
   },
   "mus.event.barrow": {
    "bus": "Music",
    "desc": "an event on the road in barrow",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17149,13 +17483,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "c0853c3b48"
   },
   "mus.merchant.barrow": {
    "bus": "Music",
    "desc": "the merchant's stall in barrow",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17165,13 +17503,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "f02b4b6bf9"
   },
   "mus.shrine.barrow": {
    "bus": "Music",
    "desc": "a shrine in barrow",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17181,13 +17523,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "c8debe7748"
   },
   "mus.camp.barrow": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in barrow",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/barrow/barrow_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17197,13 +17543,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "9aecaaff92"
   },
   "mus.map.silence": {
    "bus": "Music",
    "desc": "map in silence",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17213,13 +17563,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "4104e8c453"
   },
   "mus.combat.silence": {
    "bus": "Music",
    "desc": "combat in silence",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17229,13 +17583,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "4b224ac7ae"
   },
   "mus.elite.silence": {
    "bus": "Music",
    "desc": "elite fights in silence",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17245,13 +17603,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "0621b0d78f"
   },
   "mus.boss.silence": {
    "bus": "Music",
    "desc": "rulers of silence",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17261,13 +17623,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "7252392e68"
   },
   "mus.event.silence": {
    "bus": "Music",
    "desc": "an event on the road in silence",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17277,13 +17643,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "2bf99a6c55"
   },
   "mus.merchant.silence": {
    "bus": "Music",
    "desc": "the merchant's stall in silence",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17293,13 +17663,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "753f02f2e1"
   },
   "mus.shrine.silence": {
    "bus": "Music",
    "desc": "a shrine in silence",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17309,13 +17683,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "10cded7e65"
   },
   "mus.camp.silence": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in silence",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/silence/silence_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17325,13 +17703,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "83626aec47"
   },
   "mus.map.coast": {
    "bus": "Music",
    "desc": "map in coast",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17341,13 +17723,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "846d8af5e9"
   },
   "mus.combat.coast": {
    "bus": "Music",
    "desc": "combat in coast",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17357,13 +17743,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "18d72ff97f"
   },
   "mus.elite.coast": {
    "bus": "Music",
    "desc": "elite fights in coast",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17373,13 +17763,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "d1957df803"
   },
   "mus.boss.coast": {
    "bus": "Music",
    "desc": "rulers of coast",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17389,13 +17783,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "b1bb997528"
   },
   "mus.event.coast": {
    "bus": "Music",
    "desc": "an event on the road in coast",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17405,13 +17803,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "1066bd8fff"
   },
   "mus.merchant.coast": {
    "bus": "Music",
    "desc": "the merchant's stall in coast",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17421,13 +17823,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "3903cd0cd6"
   },
   "mus.shrine.coast": {
    "bus": "Music",
    "desc": "a shrine in coast",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17437,13 +17843,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "e6c335a72b"
   },
   "mus.camp.coast": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in coast",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/coast/coast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17453,13 +17863,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "4aed58d2e3"
   },
   "mus.map.hive": {
    "bus": "Music",
    "desc": "map in hive",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17469,13 +17883,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "6b68c2c90f"
   },
   "mus.combat.hive": {
    "bus": "Music",
    "desc": "combat in hive",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17485,13 +17903,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "dfeca6a691"
   },
   "mus.elite.hive": {
    "bus": "Music",
    "desc": "elite fights in hive",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17501,13 +17923,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "75d233b914"
   },
   "mus.boss.hive": {
    "bus": "Music",
    "desc": "rulers of hive",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17517,13 +17943,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "3ab14a652f"
   },
   "mus.event.hive": {
    "bus": "Music",
    "desc": "an event on the road in hive",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17533,13 +17963,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "e0ab493624"
   },
   "mus.merchant.hive": {
    "bus": "Music",
    "desc": "the merchant's stall in hive",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17549,13 +17983,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "268f0149cc"
   },
   "mus.shrine.hive": {
    "bus": "Music",
    "desc": "a shrine in hive",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17565,13 +18003,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "0a0167cc09"
   },
   "mus.camp.hive": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in hive",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/hive/hive_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17581,13 +18023,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "219d33ca2b"
   },
   "mus.map.sky": {
    "bus": "Music",
    "desc": "map in sky",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17597,13 +18043,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "b1672f2d83"
   },
   "mus.combat.sky": {
    "bus": "Music",
    "desc": "combat in sky",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17613,13 +18063,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "f7a8aa9159"
   },
   "mus.elite.sky": {
    "bus": "Music",
    "desc": "elite fights in sky",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17629,13 +18083,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "6e007de3fa"
   },
   "mus.boss.sky": {
    "bus": "Music",
    "desc": "rulers of sky",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17645,13 +18103,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "b0a85b0b11"
   },
   "mus.event.sky": {
    "bus": "Music",
    "desc": "an event on the road in sky",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17661,13 +18123,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "908b008d08"
   },
   "mus.merchant.sky": {
    "bus": "Music",
    "desc": "the merchant's stall in sky",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17677,13 +18143,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "d8e26b7dab"
   },
   "mus.shrine.sky": {
    "bus": "Music",
    "desc": "a shrine in sky",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17693,13 +18163,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "06d7c4096f"
   },
   "mus.camp.sky": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in sky",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/sky/sky_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17709,13 +18183,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "6908a2aa8e"
   },
   "mus.map.mire": {
    "bus": "Music",
    "desc": "map in mire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17725,13 +18203,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "31c1a69d25"
   },
   "mus.combat.mire": {
    "bus": "Music",
    "desc": "combat in mire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17741,13 +18223,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "54e51bacbe"
   },
   "mus.elite.mire": {
    "bus": "Music",
    "desc": "elite fights in mire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17757,13 +18243,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "336a517180"
   },
   "mus.boss.mire": {
    "bus": "Music",
    "desc": "rulers of mire",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17773,13 +18263,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "57a0c107e0"
   },
   "mus.event.mire": {
    "bus": "Music",
    "desc": "an event on the road in mire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17789,13 +18283,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "c936b4e348"
   },
   "mus.merchant.mire": {
    "bus": "Music",
    "desc": "the merchant's stall in mire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17805,13 +18303,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "cfe9c92b14"
   },
   "mus.shrine.mire": {
    "bus": "Music",
    "desc": "a shrine in mire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17821,13 +18323,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "a7ec6e72c8"
   },
   "mus.camp.mire": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in mire",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/mire/mire_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17837,13 +18343,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "4bf75c4517"
   },
   "mus.map.garden": {
    "bus": "Music",
    "desc": "map in garden",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/map/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17853,13 +18363,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.map"
+   "fallback": "mus.map",
+   "status": "rendered",
+   "recipe_hash": "8569b4c44b"
   },
   "mus.combat.garden": {
    "bus": "Music",
    "desc": "combat in garden",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/combat/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17869,13 +18383,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.combat"
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "268cdf0660"
   },
   "mus.elite.garden": {
    "bus": "Music",
    "desc": "elite fights in garden",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/elite/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17885,13 +18403,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.elite"
+   "fallback": "mus.elite",
+   "status": "rendered",
+   "recipe_hash": "89a30ad8e1"
   },
   "mus.boss.garden": {
    "bus": "Music",
    "desc": "rulers of garden",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/boss/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17901,13 +18423,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss"
+   "fallback": "mus.boss",
+   "status": "rendered",
+   "recipe_hash": "46c455673d"
   },
   "mus.event.garden": {
    "bus": "Music",
    "desc": "an event on the road in garden",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/event/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17917,13 +18443,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.event"
+   "fallback": "mus.event",
+   "status": "rendered",
+   "recipe_hash": "4eece5f9f1"
   },
   "mus.merchant.garden": {
    "bus": "Music",
    "desc": "the merchant's stall in garden",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/merchant/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17933,13 +18463,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.merchant"
+   "fallback": "mus.merchant",
+   "status": "rendered",
+   "recipe_hash": "d22360f405"
   },
   "mus.shrine.garden": {
    "bus": "Music",
    "desc": "a shrine in garden",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/shrine/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17949,13 +18483,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.shrine"
+   "fallback": "mus.shrine",
+   "status": "rendered",
+   "recipe_hash": "06fc0a653e"
   },
   "mus.camp.garden": {
    "bus": "Music",
    "desc": "a field camp or waypoint camp in garden",
    "tier": 4,
-   "files": [],
+   "files": [
+    "mus/camp/garden/garden_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17965,13 +18503,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.camp"
+   "fallback": "mus.camp",
+   "status": "rendered",
+   "recipe_hash": "383eb56985"
   },
   "mus.ruler.barrow_king": {
    "bus": "Music",
    "desc": "The Barrow King (barrow)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/barrow_king/barrow_king_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17981,13 +18523,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.barrow"
+   "fallback": "mus.boss.barrow",
+   "status": "rendered",
+   "recipe_hash": "a0fc27e005"
   },
   "mus.ruler.rat_king": {
    "bus": "Music",
    "desc": "The Rat King (barrow)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/rat_king/rat_king_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -17997,13 +18543,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.barrow"
+   "fallback": "mus.boss.barrow",
+   "status": "rendered",
+   "recipe_hash": "ad5fc8fb13"
   },
   "mus.ruler.dead_cart": {
    "bus": "Music",
    "desc": "The Dead-Cart (barrow)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/dead_cart/dead_cart_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18013,13 +18563,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.barrow"
+   "fallback": "mus.boss.barrow",
+   "status": "rendered",
+   "recipe_hash": "dfee3553cd"
   },
   "mus.ruler.simmering_matron": {
    "bus": "Music",
    "desc": "The Simmering Matron (baths)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/simmering_matron/simmering_matron_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18029,13 +18583,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.baths"
+   "fallback": "mus.boss.baths",
+   "status": "rendered",
+   "recipe_hash": "d9f2b9f266"
   },
   "mus.ruler.best_families": {
    "bus": "Music",
    "desc": "The Best Families (baths)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/best_families/best_families_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18045,13 +18603,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.baths"
+   "fallback": "mus.boss.baths",
+   "status": "rendered",
+   "recipe_hash": "2205d1fbf0"
   },
   "mus.ruler.great_copper": {
    "bus": "Music",
    "desc": "The Great Copper (baths)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/great_copper/great_copper_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18061,13 +18623,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.baths"
+   "fallback": "mus.boss.baths",
+   "status": "rendered",
+   "recipe_hash": "6afa864ff8"
   },
   "mus.ruler.thunder_whale": {
    "bus": "Music",
    "desc": "The Thunder Whale (coast)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/thunder_whale/thunder_whale_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18077,13 +18643,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.coast"
+   "fallback": "mus.boss.coast",
+   "status": "rendered",
+   "recipe_hash": "30b14db7b6"
   },
   "mus.ruler.last_prize": {
    "bus": "Music",
    "desc": "The Last Prize (coast)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/last_prize/last_prize_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18093,13 +18663,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.coast"
+   "fallback": "mus.boss.coast",
+   "status": "rendered",
+   "recipe_hash": "d68a903086"
   },
   "mus.ruler.wind_seller": {
    "bus": "Music",
    "desc": "The Wind-Seller (coast)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/wind_seller/wind_seller_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18109,13 +18683,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.coast"
+   "fallback": "mus.boss.coast",
+   "status": "rendered",
+   "recipe_hash": "4e9055023b"
   },
   "mus.ruler.drowned_king": {
    "bus": "Music",
    "desc": "The Drowned King (drowned)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/drowned_king/drowned_king_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18125,13 +18703,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.drowned"
+   "fallback": "mus.boss.drowned",
+   "status": "rendered",
+   "recipe_hash": "e71d9ff07a"
   },
   "mus.ruler.bell_below": {
    "bus": "Music",
    "desc": "The Bell Below (drowned)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/bell_below/bell_below_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18141,13 +18723,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.drowned"
+   "fallback": "mus.boss.drowned",
+   "status": "rendered",
+   "recipe_hash": "9d875457a8"
   },
   "mus.ruler.mother_of_brine": {
    "bus": "Music",
    "desc": "Mother of Brine (drowned)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/mother_of_brine/mother_of_brine_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18157,13 +18743,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.drowned"
+   "fallback": "mus.boss.drowned",
+   "status": "rendered",
+   "recipe_hash": "c0b7c0310e"
   },
   "mus.ruler.leviathan_ice": {
    "bus": "Music",
    "desc": "The Leviathan in the Ice (fleet)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/leviathan_ice/leviathan_ice_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18173,13 +18763,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.fleet"
+   "fallback": "mus.boss.fleet",
+   "status": "rendered",
+   "recipe_hash": "ecbe5ac736"
   },
   "mus.ruler.the_broadside": {
    "bus": "Music",
    "desc": "The Broadside (fleet)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/the_broadside/the_broadside_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18189,13 +18783,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.fleet"
+   "fallback": "mus.boss.fleet",
+   "status": "rendered",
+   "recipe_hash": "d2ef4a1561"
   },
   "mus.ruler.the_shrouds": {
    "bus": "Music",
    "desc": "The Shrouds (fleet)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/the_shrouds/the_shrouds_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18205,13 +18803,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.fleet"
+   "fallback": "mus.boss.fleet",
+   "status": "rendered",
+   "recipe_hash": "db5e728f14"
   },
   "mus.ruler.anvil_titan": {
    "bus": "Music",
    "desc": "The Anvil Titan (foundry)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/anvil_titan/anvil_titan_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18221,13 +18823,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.foundry"
+   "fallback": "mus.boss.foundry",
+   "status": "rendered",
+   "recipe_hash": "e4209d5e87"
   },
   "mus.ruler.crucible": {
    "bus": "Music",
    "desc": "The Crucible (foundry)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/crucible/crucible_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18237,13 +18843,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.foundry"
+   "fallback": "mus.boss.foundry",
+   "status": "rendered",
+   "recipe_hash": "080f26bf1c"
   },
   "mus.ruler.storm_catcher": {
    "bus": "Music",
    "desc": "The Storm-Catcher (foundry)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/storm_catcher/storm_catcher_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18253,13 +18863,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.foundry"
+   "fallback": "mus.boss.foundry",
+   "status": "rendered",
+   "recipe_hash": "ddbf37a353"
   },
   "mus.ruler.antlered_mother": {
    "bus": "Music",
    "desc": "The Antlered Mother (garden)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/antlered_mother/antlered_mother_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18269,13 +18883,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.garden"
+   "fallback": "mus.boss.garden",
+   "status": "rendered",
+   "recipe_hash": "4519670cb2"
   },
   "mus.ruler.lady_of_the_bower": {
    "bus": "Music",
    "desc": "The Lady of the Bower (garden)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/lady_of_the_bower/lady_of_the_bower_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18285,13 +18903,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.garden"
+   "fallback": "mus.boss.garden",
+   "status": "rendered",
+   "recipe_hash": "d206d09d32"
   },
   "mus.ruler.green_lion": {
    "bus": "Music",
    "desc": "The Green Lion (garden)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/green_lion/green_lion_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18301,13 +18923,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.garden"
+   "fallback": "mus.boss.garden",
+   "status": "rendered",
+   "recipe_hash": "6052580a82"
   },
   "mus.ruler.hive_queen": {
    "bus": "Music",
    "desc": "The Hive Queen (hive)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/hive_queen/hive_queen_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18317,13 +18943,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.hive"
+   "fallback": "mus.boss.hive",
+   "status": "rendered",
+   "recipe_hash": "47246297d6"
   },
   "mus.ruler.procession": {
    "bus": "Music",
    "desc": "The Procession (hive)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/procession/procession_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18333,13 +18963,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.hive"
+   "fallback": "mus.boss.hive",
+   "status": "rendered",
+   "recipe_hash": "e5f4e6ff80"
   },
   "mus.ruler.cicada_under_the_road": {
    "bus": "Music",
    "desc": "The Cicada Under the Road (hive)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/cicada_under_the_road/cicada_under_the_road_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18349,13 +18983,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.hive"
+   "fallback": "mus.boss.hive",
+   "status": "rendered",
+   "recipe_hash": "e99eb29be6"
   },
   "mus.ruler.mire_mother": {
    "bus": "Music",
    "desc": "The Mire Mother (mire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/mire_mother/mire_mother_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18365,13 +19003,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.mire"
+   "fallback": "mus.boss.mire",
+   "status": "rendered",
+   "recipe_hash": "c277cc3e9c"
   },
   "mus.ruler.stilt_hall": {
    "bus": "Music",
    "desc": "The Stilt Hall (mire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/stilt_hall/stilt_hall_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18381,13 +19023,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.mire"
+   "fallback": "mus.boss.mire",
+   "status": "rendered",
+   "recipe_hash": "e81c4e9750"
   },
   "mus.ruler.old_heron": {
    "bus": "Music",
    "desc": "The Old Heron (mire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/old_heron/old_heron_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18397,13 +19043,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.mire"
+   "fallback": "mus.boss.mire",
+   "status": "rendered",
+   "recipe_hash": "0c800bf197"
   },
   "mus.ruler.burning_lung": {
    "bus": "Music",
    "desc": "The Burning Lung (pits)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/burning_lung/burning_lung_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18413,13 +19063,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pits"
+   "fallback": "mus.boss.pits",
+   "status": "rendered",
+   "recipe_hash": "f863421545"
   },
   "mus.ruler.owner": {
    "bus": "Music",
    "desc": "The Owner (pits)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/owner/owner_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18429,13 +19083,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pits"
+   "fallback": "mus.boss.pits",
+   "status": "rendered",
+   "recipe_hash": "fd66612e5e"
   },
   "mus.ruler.powder_mill": {
    "bus": "Music",
    "desc": "The Powder Mill (pits)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/powder_mill/powder_mill_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18445,13 +19103,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pits"
+   "fallback": "mus.boss.pits",
+   "status": "rendered",
+   "recipe_hash": "df0c57db3e"
   },
   "mus.ruler.saint_unending": {
    "bus": "Music",
    "desc": "The Saint Unending (pyre)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/saint_unending/saint_unending_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18461,13 +19123,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pyre"
+   "fallback": "mus.boss.pyre",
+   "status": "rendered",
+   "recipe_hash": "fe868ba227"
   },
   "mus.ruler.iron_bull": {
    "bus": "Music",
    "desc": "The Iron Bull (pyre)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/iron_bull/iron_bull_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18477,13 +19143,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pyre"
+   "fallback": "mus.boss.pyre",
+   "status": "rendered",
+   "recipe_hash": "6b6092b099"
   },
   "mus.ruler.confessor": {
    "bus": "Music",
    "desc": "The Confessor (pyre)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/confessor/confessor_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18493,13 +19163,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.pyre"
+   "fallback": "mus.boss.pyre",
+   "status": "rendered",
+   "recipe_hash": "e98425af49"
   },
   "mus.ruler.riven_jarl": {
    "bus": "Music",
    "desc": "The Riven Jarl (rime)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/riven_jarl/riven_jarl_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18509,13 +19183,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.rime"
+   "fallback": "mus.boss.rime",
+   "status": "rendered",
+   "recipe_hash": "987496087a"
   },
   "mus.ruler.sleeper_under_the_hold": {
    "bus": "Music",
    "desc": "The Sleeper Under the Hold (rime)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/sleeper_under_the_hold/sleeper_under_the_hold_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18525,13 +19203,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.rime"
+   "fallback": "mus.boss.rime",
+   "status": "rendered",
+   "recipe_hash": "68467d36a6"
   },
   "mus.ruler.firstbreaker": {
    "bus": "Music",
    "desc": "The Firstbreaker (rime)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/firstbreaker/firstbreaker_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18541,13 +19223,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.rime"
+   "fallback": "mus.boss.rime",
+   "status": "rendered",
+   "recipe_hash": "d7ff6ca291"
   },
   "mus.ruler.cold_star": {
    "bus": "Music",
    "desc": "The Cold Star (silence)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/cold_star/cold_star_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18557,13 +19243,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.silence"
+   "fallback": "mus.boss.silence",
+   "status": "rendered",
+   "recipe_hash": "b0c13672bd"
   },
   "mus.ruler.unspoken_bear": {
    "bus": "Music",
    "desc": "The Unspoken Bear (silence)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/unspoken_bear/unspoken_bear_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18573,13 +19263,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.silence"
+   "fallback": "mus.boss.silence",
+   "status": "rendered",
+   "recipe_hash": "db302d00cf"
   },
   "mus.ruler.hearth_grandmother": {
    "bus": "Music",
    "desc": "The Hearth Grandmother (silence)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/hearth_grandmother/hearth_grandmother_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18589,13 +19283,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.silence"
+   "fallback": "mus.boss.silence",
+   "status": "rendered",
+   "recipe_hash": "3e28ec4f83"
   },
   "mus.ruler.shattered_god": {
    "bus": "Music",
    "desc": "The Shattered God (sky)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/shattered_god/shattered_god_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18605,13 +19303,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.sky"
+   "fallback": "mus.boss.sky",
+   "status": "rendered",
+   "recipe_hash": "b1c2e9e870"
   },
   "mus.ruler.wheel_of_thrones": {
    "bus": "Music",
    "desc": "The Wheel of Thrones (sky)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/wheel_of_thrones/wheel_of_thrones_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18621,13 +19323,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.sky"
+   "fallback": "mus.boss.sky",
+   "status": "rendered",
+   "recipe_hash": "0f1f080312"
   },
   "mus.ruler.fourfold_beast": {
    "bus": "Music",
    "desc": "The Fourfold Beast (sky)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/fourfold_beast/fourfold_beast_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18637,13 +19343,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.sky"
+   "fallback": "mus.boss.sky",
+   "status": "rendered",
+   "recipe_hash": "7fa802ae80"
   },
   "mus.ruler.last_hour": {
    "bus": "Music",
    "desc": "The Last Hour (spire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/last_hour/last_hour_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18653,13 +19363,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.spire"
+   "fallback": "mus.boss.spire",
+   "status": "rendered",
+   "recipe_hash": "cbe7b9c401"
   },
   "mus.ruler.stilled_college": {
    "bus": "Music",
    "desc": "The Stilled College (spire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/stilled_college/stilled_college_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18669,13 +19383,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.spire"
+   "fallback": "mus.boss.spire",
+   "status": "rendered",
+   "recipe_hash": "eee3a38b80"
   },
   "mus.ruler.great_refractor": {
    "bus": "Music",
    "desc": "The Great Refractor (spire)",
    "tier": 3,
-   "files": [],
+   "files": [
+    "mus/ruler/great_refractor/great_refractor_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18685,13 +19403,17 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "mus.boss.spire"
+   "fallback": "mus.boss.spire",
+   "status": "rendered",
+   "recipe_hash": "0cad5ec26e"
   },
   "mus.victory": {
    "bus": "Music",
    "desc": "descent won",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/victory/victory_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18699,13 +19421,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "8246e814f4"
   },
   "mus.defeat": {
    "bus": "Music",
    "desc": "descent lost",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/defeat/defeat_01.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -18713,7 +19439,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4f6c5ab3c1"
   }
  }
 }

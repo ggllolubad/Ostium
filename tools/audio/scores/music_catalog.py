@@ -641,9 +641,29 @@ def build(wk, role):
 
 
 # ------------------------------------------------------------------------------------------------- rulers
+SHAPES = [   # the three rulers of a world stand apart: their own key, lead, chords and shape of build
+    dict(shift=-5, lead="lead_fight", prog="prog_dark", ints=[.72, .9, 1.0, .85]),   # a fourth below the elites
+    dict(shift=5, lead="lead", prog="prog_fight", ints=[.85, .7, .95, 1.0]),
+    dict(shift=-3, lead="lead_event", prog="prog", ints=[.6, .78, .9, 1.0]),
+]
+
+
 def ruler(wk, key, tempo=1.0, meter=None, motif=None, prog=None, add=None, drop=(), fx=None, lufs=None, form_=None,
           invert=None):
     S = build(wk, "boss")
+    w = W[wk]
+    idx = [k for k in RULER_ORDER if k[0] == wk].index((wk, key)) if (wk, key) in RULER_ORDER else 0
+    sh = SHAPES[idx % 3]
+    S["tonic"] += sh["shift"]
+    S["prog"] = w[sh["prog"]]
+    li = w[sh["lead"]]
+    if li != S["parts"]["lead"]["inst"]:
+        rng_ = w["lead_range"] if sh["lead"] != "lead_fight" else w["lead_fight_range"]
+        plucked = any(x in li for x in ("Stac", "Glock", "Xylo", "Marimba", "Harp", "Piano", "Pizz"))
+        S["parts"]["lead"].update(inst=li, range=rng_, sustain=not plucked, legato=.6 if plucked else .98,
+                                  attack=None if plucked else .12)
+        if "counter" in S["parts"]:
+            S["parts"]["counter"]["inst"] = w["lead_fight"]
     S["tempo"] = round(S["tempo"] * tempo)
     if meter:
         S["meter"] = meter
@@ -667,9 +687,12 @@ def ruler(wk, key, tempo=1.0, meter=None, motif=None, prog=None, add=None, drop=
     if form_:
         S["sections"] = form_
     else:
-        w = W[wk]
-        S["sections"] = form(dict(w, meter=S["meter"]), "boss", S["tempo"], 80, ROLES["boss"][3])
+        shares = [(sh_, it, lead) for (sh_, _, lead), it in zip(ROLES["boss"][3], sh["ints"])]
+        S["sections"] = form(dict(w, meter=S["meter"]), "boss", S["tempo"], 80, shares)
     return S
+
+
+RULER_ORDER = []   # (world, ruler) in the order RULERS lists them, filled below
 
 
 RULERS = {
@@ -853,6 +876,13 @@ RULERS = {
                                                vel=[55, 110], attack=1),
                                      "paws": perc(BD, [(0, 15), (2.5, 5)], vel=[70, 110])}),
 }
+
+
+
+for _k, _f in RULERS.items():
+    _src = _f.__code__.co_consts
+    _wk = next(c for c in _src if isinstance(c, str) and c in W)
+    RULER_ORDER.append((_wk, _k))
 
 
 # ------------------------------------------------------------------------------------------------- the abbey and the rest
