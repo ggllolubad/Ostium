@@ -1,8 +1,14 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Batch 2026-12-03: ruler variant C. A's Riven Jarl halves and Firstbreaker, plus: the Jarl gains no Might (Temper is Block
-# only, phases add none; was +3 in all), the Anvil Titan's phases add 1 Might instead of 3 (armor and Block as now).
+# Batch 2026-12-03: two ways to ease the Riven Jarl and the Anvil Titan, both with A's Jarl halves and Firstbreaker.
+# C: less Might (the Jarl gains none, the Titan +1 instead of +3). D: Might kept, less HP (Jarl 245 -> 205, Titan 300 -> 250),
+# so the fights stay as dangerous but end sooner (Cole: rulers must not become drawn-out regular fights).
 balance/sweeps/rulers_c_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
+balance/sweeps/rulers_d_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
+balance/sweeps/rulers_d_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
+balance/sweeps/rulers_d_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
+balance/sweeps/rulers_d_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
+balance/sweeps/rulers_d_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_d.json | rime,foundry
