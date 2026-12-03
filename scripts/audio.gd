@@ -420,7 +420,7 @@ func _crossfade(pair: Array, id: String, cur: String, fade: float, offset := 0.0
 	if st == null:
 		return ""
 	if "loop" in st:
-		st.loop = true
+		st.loop = bool(e.get("loop", true))   # the victory and defeat cues play once
 	inn.stream = st
 	inn.volume_db = -60.0
 	inn.play()
