@@ -1,14 +1,8 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Batch 2026-12-03 (after v9): Rime and Foundry ruler variants. A: the Riven Jarl's halves change resistances by phase,
-# the Firstbreaker sends one thrall and Haul gives no Might, the Anvil Titan armor 2 and 16 Block. B: the Jarl's frozen half
-# cracks at 80% instead of 66% (resistances unchanged), same Firstbreaker, the Titan also 270 HP. Control: v9's own Rime/Foundry.
-balance/sweeps/rulers_a_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
-balance/sweeps/rulers_a_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
-balance/sweeps/rulers_a_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
-balance/sweeps/rulers_a_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
-balance/sweeps/rulers_a_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
-balance/sweeps/rulers_b_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
-balance/sweeps/rulers_b_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
-balance/sweeps/rulers_b_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
-balance/sweeps/rulers_b_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
-balance/sweeps/rulers_b_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
+# Batch 2026-12-03: ruler variant C. A's Riven Jarl halves and Firstbreaker, plus: the Jarl gains no Might (Temper is Block
+# only, phases add none; was +3 in all), the Anvil Titan's phases add 1 Might instead of 3 (armor and Block as now).
+balance/sweeps/rulers_c_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
+balance/sweeps/rulers_c_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
+balance/sweeps/rulers_c_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
+balance/sweeps/rulers_c_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
+balance/sweeps/rulers_c_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry

@@ -1,0 +1,366 @@
+{
+ "riven_jarl": {
+  "resist": {
+   "frost": "resist",
+   "physical": "resist",
+   "fire": "weak",
+   "water": "weak"
+  },
+  "phases": [
+   {
+    "at": 66,
+    "text": "The frozen half cracks away. Fire pours out.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 4
+     },
+     {
+      "use": "fissure",
+      "every": 2
+     },
+     {
+      "use": "shatter"
+     }
+    ],
+    "resist": {
+     "fire": "resist",
+     "physical": "resist",
+     "frost": "weak",
+     "water": "weak"
+    }
+   },
+   {
+    "at": 25,
+    "text": "He burns and freezes at once.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 3
+     },
+     {
+      "use": "crack"
+     }
+    ],
+    "resist": {
+     "fire": "resist",
+     "frost": "resist",
+     "water": "weak"
+    }
+   }
+  ],
+  "intents": {
+   "cleave": {
+    "name": "Riven Cleave",
+    "kind": "attack",
+    "target": "front2",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 7
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "7 and 1 Burn to the two front heroes"
+   },
+   "hoar": {
+    "name": "Hoarfrost Crown",
+    "kind": "debuff",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "stable"
+     },
+     {
+      "t": "stress",
+      "n": 6
+     }
+    ],
+    "text": "1 Weaken and 6 stress to every hero"
+   },
+   "fissure": {
+    "name": "Open the Fissure",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 5
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "5 and 1 Burn to every hero"
+   },
+   "shatter": {
+    "name": "Shatter",
+    "kind": "attack",
+    "target": "back",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 13
+     },
+     {
+      "t": "status",
+      "n": 1,
+      "s": "vulnerable"
+     }
+    ],
+    "text": "13 and Vulnerable to the rearmost hero"
+   },
+   "temper": {
+    "name": "Temper the Edge",
+    "kind": "defend",
+    "target": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 18
+     }
+    ],
+    "text": "gains 18 Block"
+   },
+   "split": {
+    "name": "The Split Runs Through",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 6
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "volatile"
+     }
+    ],
+    "text": "6, 1 Volatile Burn and 1 Volatile Weaken to every hero"
+   },
+   "crack": {
+    "name": "Burns and Freezes",
+    "kind": "attack",
+    "target": "front",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 12
+     },
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "volatile"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "volatile"
+     },
+     {
+      "t": "self_dmg",
+      "n": 6
+     }
+    ],
+    "text": "12, 2 Volatile Burn and 1 Volatile Weaken to the front hero; loses 6 HP"
+   }
+  }
+ },
+ "firstbreaker": {
+  "ai": [
+   {
+    "use": "send",
+    "if": "allies<2",
+    "once": true
+   },
+   {
+    "use": "haul",
+    "if": "hp_pct<85",
+    "once": true
+   },
+   {
+    "use": "chain",
+    "every": 3
+   },
+   {
+    "use": "heat",
+    "every": 3,
+    "offset": 1
+   },
+   {
+    "use": "pick"
+   }
+  ],
+  "intents": {
+   "send": {
+    "name": "Send Them Down",
+    "kind": "summon",
+    "target": "self",
+    "fx": [
+     {
+      "t": "summon",
+      "e": "rime_thrall",
+      "max": 2
+     }
+    ],
+    "text": "calls Rimeburnt Thrall"
+   },
+   "pick": {
+    "name": "Pick Over the Rim",
+    "kind": "attack",
+    "target": "front",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 14
+     }
+    ],
+    "text": "14 to the front hero"
+   },
+   "heat": {
+    "name": "Heat Rolls Up",
+    "kind": "debuff",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "2 Burn to every hero"
+   },
+   "chain": {
+    "name": "Hoist Chain",
+    "kind": "attack",
+    "target": "back",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 7
+     },
+     {
+      "t": "pull",
+      "n": 2
+     }
+    ],
+    "text": "7 to the rearmost hero; drags them forward 2"
+   },
+   "haul": {
+    "name": "Haul Higher",
+    "kind": "defend",
+    "target": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 16
+     }
+    ],
+    "text": "gains 16 Block"
+   },
+   "double": {
+    "name": "Frost from the Rim, Fire from Below",
+    "kind": "attack",
+    "target": "front2",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 9
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "stable"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     }
+    ],
+    "text": "9, 1 Weaken and 1 Volatile Burn to the two front heroes"
+   },
+   "rise": {
+    "name": "Out of the Shaft",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 5
+     },
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "5 and 2 Burn to every hero"
+   }
+  }
+ },
+ "anvil_titan": {
+  "phases": [
+   {
+    "at": 55,
+    "text": "The core splits and lightning spills from the seams.",
+    "ai": [
+     {
+      "use": "blow",
+      "if": "charge>=2"
+     },
+     {
+      "use": "furnace",
+      "every": 2
+     },
+     {
+      "use": "rivet",
+      "every": 3
+     },
+     {
+      "use": "tap"
+     }
+    ],
+    "might": 1
+   },
+   {
+    "at": 20,
+    "text": "It leaves the anvil. There is no count now, and every blow is Plasma.",
+    "ai": [
+     {
+      "use": "furnace",
+      "every": 3
+     },
+     {
+      "use": "plasma"
+     }
+    ]
+   }
+  ]
+ }
+}
