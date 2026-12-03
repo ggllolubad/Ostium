@@ -1,7 +1,7 @@
 {
  "_doc": "Guided lessons (scripts/tutor.gd). Each lesson plays once, the first time its moment comes; any can be skipped and replayed from the Lessons tab of the Codex. A step with a wait holds until the player does that thing (an event the game reports); a step without one has a Next button. target names a thing on screen to light up; {placeholders} are filled from the moment that offered the lesson.",
  "speakers": {"hosteller": "The Hosteller", "abbot": "The Abbot", "hild": "Mother Hild", "fenn": "Brother Fenn", "wenna": "Sister Wenna", "godric": "Godric", "ide": "Sister Ide", "lucan": "Brother Lucan", "aldric": "Prior Aldric"},
- "order": ["abbey_garth", "abbey_tour", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "map", "combat_basics", "combat_courses", "combat_conj", "combat_defences", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "path", "ledger"],
+ "order": ["abbey_garth", "abbey_tour", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "prepare", "map", "combat_basics", "calling_bulwark", "calling_duelist", "calling_elementalist", "calling_alchemist", "calling_oracle", "calling_hexweaver", "calling_vessel", "combat_courses", "combat_conj", "combat_defences", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "path", "ledger"],
  "lessons": {
   "abbey_garth": {"title": "The Garth", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Welcome to the Abbey of the Threshold. Between descents, this garth is home, and every building around it does something for you. Each keeper will tell you what, the first time you step inside."},
@@ -71,13 +71,18 @@
    {"text": "The Vows: sworn here, they make every descent harder until you unswear them. Swear them when the descents grow easy."}
   ]},
   "church": {"title": "The Doors", "group": "The Descent", "speaker": "abbot", "steps": [
-   {"text": "Fifteen doors, one for every pair of courses. Only the Drowned Kingdom is open at first. Clearing a world opens the next on the road."},
-   {"text": "Choose a door, then a purpose. The purpose is what you must do down there: slay the ruler, bring back a relic, see someone home. Do it, and the descent is won."}
+   {"text": "Fifteen doors, one for every pair of courses. Only the Drowned Kingdom is open at first. Winning a Hunt in a world opens the next door on the road."},
+   {"text": "Choose a door, then prepare the expedition: who goes down, what they carry, and what the descent is for."}
+  ]},
+  "prepare": {"title": "Shapes and the Prior's Board", "group": "The Descent", "speaker": "aldric", "steps": [
+   {"text": "Every descent has a shape. The Hunt climbs thirteen layers to one of the world's rulers. Only a Hunt clears a world, opens the next door and brings home a Tooth."},
+   {"text": "The other shapes end elsewhere and pay in their own coin: the Long Road in relics, the Purge in cards, the Delve in gear and runes, the Escort in a recruit and Ostia. Hover a shape to read it."},
+   {"text": "After every descent I post three shapes on my board, each with a bonus, paid when that shape is won in any world. Look for “Posted” beside a shape."}
   ]},
   "map": {"title": "The Descent", "group": "The Descent", "speaker": "abbot", "steps": [
-   {"text": "A descent climbs thirteen layers. Click a joined node above you to step to it. Each icon is a fight, an elite, an event, a merchant, a shrine, a camp or a hidden cache."},
+   {"text": "Click a joined node above you to step to it. Each icon is a fight, an elite, an event, a merchant, a shrine, a camp or a hidden cache."},
    {"text": "Every step eats bread and burns light, and the water rises: the deeper the doom, the more events turn into fights. Spend your steps with care."},
-   {"text": "Midway waits a guardian: beat it and each hero may take a Legendary. The ruler waits at the top. Gold you carry home becomes Ostia, ten to one."}
+   {"text": "Midway waits a guardian: beat it and each hero may take a Legendary. What waits at the end depends on the shape; for a Hunt, the ruler. Gold you carry home becomes Ostia, ten to one."}
   ]},
   "combat_basics": {"title": "The Ordo", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "Your company stands on the left, the foes on the right. Rank I is the front of each line, where most blows land.", "target": "heroes"},
@@ -89,9 +94,44 @@
    {"text": "Every hero also has a kit skill and Swap, once a round. A foe's blow aimed at a rank hits whoever stands there when it lands, so Swap can move a frail hero out of harm.", "target": "kit"},
    {"text": "Queue more cards if you have the vigour: any hero, any card you can afford. When the Ordo is ready, play it.", "target": "commit", "wait": "ordo_played", "free": true}
   ]},
+  "calling_bulwark": {"title": "The Bulwark", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Bulwark, is the company's wall. Block stops physical blows and clears at the start of each round, so raise it in the round the blow is coming.", "target": "unit:{hero_id}"},
+   {"text": "Bar the Door costs nothing: he Guards another hero, and blows aimed at them strike him instead. Taunt pulls every single-target blow onto him.", "target": "kitof:bw_k_bar_the_door"},
+   {"text": "Fortify keeps Block one more round instead of clearing, and he is the only hero who has it. Brace Fortifies when no foe means to strike him, so a quiet round banks Block for the next."}
+  ]},
+  "calling_duelist": {"title": "The Duelist", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Duelist, wins by acting twice in a row. A hero who acts straight after themselves in the Ordo gains Momentum, at most 12; it fades by 1 each round.", "target": "unit:{hero_id}"},
+   {"text": "Rapier Marks a foe and gains 1 Momentum. Finishers spend all of it at once, so build it up and cash it on the foe that matters.", "target": "kitof:du_find_the_gap"},
+   {"text": "Lunge steps forward a rank as it strikes. If the Duelist moved this round, that step included, it hits twice as hard and gains Momentum; from rank I there is nowhere to step. Move up to draw the blows, Dodge them, and keep the chain going."}
+  ]},
+  "calling_elementalist": {"title": "The Elementalist", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Elementalist, works in courses. Attuned cards lay the course {hero} is attuned to; you chose the first one on the Prepare screen.", "target": "unit:{hero_id}"},
+   {"text": "The Signet changes it. Once a round, attune to any course you choose, gain 1 Focus and bank 1 vigour. Turn to what a foe is weak to, or to the course that completes a Conjunction.", "target": "kitof:el_turn_the_ring"},
+   {"text": "Lay one course, then strike with a different Volatile one, and the two meet in a Conjunction. Check a foe's resistances before you choose the course."}
+  ]},
+  "calling_alchemist": {"title": "The Alchemist", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Alchemist, sets the table for others: Stable Fire and Water that sit on a foe until someone's Volatile course sets them off.", "target": "unit:{hero_id}"},
+   {"text": "Brew makes a Fire Pot, a card that costs nothing: 3 damage and 2 Fire.", "target": "kitof:al_brew"},
+   {"text": "Flasks on the belt are free to drink: no vigour, at most one per hero a round. The Alchemist keeps the belt full, so use them every fight."}
+  ]},
+  "calling_oracle": {"title": "The Oracle", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Oracle, works on the Ordo itself: who acts when, and how hard.", "target": "unit:{hero_id}"},
+   {"text": "Hasten Primes the next action in the Ordo, whichever hero plays it, so set it just before your best card. Played straight after another hero's card (a Handoff), it Primes more.", "target": "kitof:or_hasten"},
+   {"text": "Delay makes a foe act last this round; if it already acts last, its blow waits until next round. Delay the blow that would kill, and kill the foe before it lands."}
+  ]},
+  "calling_hexweaver": {"title": "The Hexweaver", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Hexweaver, blunts and dooms. Hex never fades: every 2 Hex on a foe takes 1 off its hits, and Hexweaver cards spend it for payoffs.", "target": "unit:{hero_id}"},
+   {"text": "Transference moves a hero's largest ailment, every stack of it, onto the target: whatever the foes laid on you goes back to them.", "target": "kitof:pass_it_on"},
+   {"text": "Doom never fades either. When a foe's Doom meets its HP, it dies before it acts; a ruler drops to its next phase instead."}
+  ]},
+  "calling_vessel": {"title": "The Vessel", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Vessel, holds courses instead of laying them. Tithe: whenever another hero lays a course on a foe, the Vessel holds 1 stack of it.", "target": "unit:{hero_id}"},
+   {"text": "Draw Breath takes a stack of a hero's largest course (or the front foe's, if they carry none) and gives 2 Block.", "target": "kitof:ve_draw_breath"},
+   {"text": "Then give them back where they hurt most: Ewer pours up to 4 held stacks into a foe for 2 damage each, and Open Hand hits harder for every different course held."}
+  ]},
   "combat_courses": {"title": "Courses", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} now carries {elem}. The six courses are the elements, each with its own harm: Fire burns, Frost weakens, Lightning shocks whenever its bearer acts, Water soaks, Toxin eats Armor and healing, Void erodes Block.", "target": "unit:{foe_id}"},
-   {"text": "Stacks fade by one each round. Burn and Static go past Block, but Armor soaks them. Ward stops a course only as it lands."}
+   {"text": "Stacks fade by one each round. Burn laid in your Ordo burns at the start of the foes' turn, before any of them acts; Static hurts each time its bearer acts. Both go past Block, but Armor soaks them. Ward stops a course only as it lands."}
   ]},
   "combat_conj": {"title": "Conjunctions", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} carries {elem}. {card} lays {elem2} Volatile. When two different courses meet on one target they form a Conjunction, a burst with its own effect. Click {card}.", "target": "card:{card_id}", "wait": "card_clicked"},
@@ -99,7 +139,7 @@
    {"text": "Volatile stacks set off Conjunctions the moment they land. Stable stacks pile up and wait for a Volatile course to meet them. Hover a keyword on any card to read it."}
   ]},
   "combat_defences": {"title": "Block, Armor and Ward", "group": "Combat", "speaker": "abbot", "steps": [
-   {"text": "{foe} is guarded. Block stops physical blows only. Armor is plating that soaks every kind of damage and refills each round. Ward stops course stacks as they land.", "target": "unit:{foe_id}"},
+   {"text": "{foe} is guarded. Block stops physical blows only, and clears each round unless it is Fortified. Armor is plating that soaks every kind of damage and refills each round.", "target": "unit:{foe_id}"},
    {"text": "Ward cancels course stacks as they land, one for one. Casters raise it; break it with physical blows, or spend cheap stacks to strip it first."}
   ]},
   "combat_stress": {"title": "Stress and Resolve", "group": "Combat", "speaker": "abbot", "steps": [

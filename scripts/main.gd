@@ -2388,6 +2388,11 @@ func _tutor_targets() -> void:
 			if c is Button and c.has_meta("kit"):
 				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 		return r)
+	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
+		for c in hand_layer.get_children():
+			if c is Button and String(c.get_meta("kit", "")) == kid:
+				return c.get_global_rect()
+		return Rect2())
 
 func _units_rect(units: Array) -> Rect2:
 	var r := Rect2()
@@ -2414,6 +2419,14 @@ func _tutor_combat() -> void:
 					pick = h.hand[0]
 		if pick != "":
 			Tutor.offer("combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick})
+	# calling primers (2026-12-03): from the second round, one calling's core mechanic a round, so a new company has met
+	# all of its callings by the end of its first fight
+	if int(s.round) >= 2 and not Tutor.busy():
+		for h in s.heroes:
+			var lid: String = "calling_" + String(h.key)
+			if not Tutor.is_done(lid) and not Tutor.lesson_of(lid).is_empty() and int(h.hp) > 0:
+				Tutor.offer(lid, {"hero": h.name, "hero_id": h.id})
+				break
 	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
 	if tier == "elite":
 		Tutor.offer("combat_elite")
