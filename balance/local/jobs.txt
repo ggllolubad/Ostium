@@ -20,3 +20,29 @@ look2_bulwark-duelist-elementalist-oracle_d1 | door=1 runs=10 seed=1041 party=bu
 look2_bulwark-duelist-elementalist-oracle_d7 | door=7 runs=10 seed=7041 party=bulwark,duelist,elementalist,oracle planner=look2 evalfix=2
 look2_vessel-alchemist-elementalist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,elementalist,hexweaver planner=look2 evalfix=2
 look2_vessel-alchemist-elementalist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,elementalist,hexweaver planner=look2 evalfix=2
+# Vessel fuel test 2026-12-02: baseline, starters swap Communion x2 -> Mouthful + Swallow (take from foes), tithe rule
+# (a course another hero lays on a foe also gives the Vessel 1 stack), and both. One-step bot (two-step changed nothing for him).
+vbase_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look
+vbase_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look
+vbase_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look
+vbase_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look
+vbase_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look
+vbase_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look
+vswap_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vswap_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vswap_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vswap_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vswap_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vswap_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow
+vtithe_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look tithe=1
+vtithe_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look tithe=1
+vtithe_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look tithe=1
+vtithe_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look tithe=1
+vtithe_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look tithe=1
+vtithe_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look tithe=1
+vboth_vessel-alchemist-oracle_d1 | door=1 runs=10 seed=1041 party=vessel,alchemist,oracle planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+vboth_vessel-alchemist-oracle_d7 | door=7 runs=10 seed=7041 party=vessel,alchemist,oracle planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+vboth_vessel-duelist-hexweaver_d1 | door=1 runs=10 seed=1041 party=vessel,duelist,hexweaver planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+vboth_vessel-duelist-hexweaver_d7 | door=7 runs=10 seed=7041 party=vessel,duelist,hexweaver planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+vboth_bulwark-vessel-elementalist_d1 | door=1 runs=10 seed=1041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1
+vboth_bulwark-vessel-elementalist_d7 | door=7 runs=10 seed=7041 party=bulwark,vessel,elementalist planner=look swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow tithe=1

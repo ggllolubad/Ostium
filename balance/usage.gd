@@ -62,6 +62,8 @@ func _init() -> void:
 			party.append(BUILDS[bn].cls)
 	SimPlanner.fix = arg("evalfix", "2") in ["1", "2"]
 	SimPlanner.fix2 = arg("evalfix", "2") == "2"
+	if arg("tithe", "0") == "1":
+		Combat.RULES["vessel_tithe"] = true
 	if arg("draft", "") == "plan":
 		for i in party.size():
 			plan_of[i] = "auto"
@@ -170,6 +172,17 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 				if h.key == "elementalist":
 					h.attuned = Data.ELEMENTS.find(weak)
 	var err = Abbey.start_descent(arg("shape", "hunt"), world, seed)
+	# swap=vessel:ve_take_into_me>ve_mouthful;vessel:ve_take_into_me>ve_swallow replaces starting-deck cards (tests);
+	# decks are rebuilt from the calling's list at descent start, so this edits the descent's own decks
+	if err == "":
+		for sw in arg("swap", "").split(";", false):
+			var kk: String = sw.get_slice(":", 0)
+			var pair: String = sw.get_slice(":", 1)
+			for h in Run.r.heroes:
+				if h.key == kk:
+					var ix: int = h.deck.find(pair.get_slice(">", 0))
+					if ix >= 0:
+						h.deck[ix] = pair.get_slice(">", 1)
 	stats = {"door": door, "world": world, "party": party, "seed": seed, "fights": [], "camps": [], "upgrades": 0, "picked": [],
 		"conj": {}, "virtues": [], "afflictions": 0, "err": err, "ruler": ruler, "rounds": [], "seen": {}, "played": {}, "bot": level_name, "draft": arg("draft", "simple")}
 	if err != "":
