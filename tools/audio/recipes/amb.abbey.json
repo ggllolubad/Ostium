@@ -1,0 +1,76 @@
+{
+ "note": "The cloister garth: wind worrying the stone and the chimneys, the company's brazier ticking close by, a bell far off.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "region": "slice:2:110",
+   "len": 43.0,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "tile": true,
+   "gain_db": -15,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "width",
+     "amount": 0.4
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "regions": [
+    [
+     6,
+     30
+    ],
+    [
+     38,
+     62
+    ]
+   ],
+   "start": 10,
+   "gain_db": -13,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "fade",
+     "in": 5,
+     "out": 6
+    }
+   ]
+  }
+ ],
+ "event": "amb.abbey",
+ "bus": "ambience",
+ "variants": 2,
+ "seed": 209,
+ "loop": true,
+ "loop_len": 40.0,
+ "loop_xfade": 3.0
+}

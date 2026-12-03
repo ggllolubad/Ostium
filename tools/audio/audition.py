@@ -35,11 +35,15 @@ def build(round_id: str, title: str, events: list, brief: str = "") -> None:
         for rel in e.get("files", []):
             a = dsp.load(os.path.join(config.GAME_AUDIO_DIR, rel))
             m = measure.metrics(a)
-            name = "r%s/%s" % (round_id, rel.replace("/", "__").rsplit(".", 1)[0] + ".wav")
+            long = a.shape[1] > 10 * dsp.SR   # ambience and music go as OGG so the page stays light
+            name = "r%s/%s" % (round_id, rel.replace("/", "__").rsplit(".", 1)[0] + (".ogg" if long else ".wav"))
             dst = os.path.join(BUNDLE, "audio", name)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             import soundfile as sf
-            sf.write(dst, a.T, dsp.SR, subtype="PCM_16")
+            if long:
+                sf.write(dst, a.T, dsp.SR, format="OGG", subtype="VORBIS")
+            else:
+                sf.write(dst, a.T, dsp.SR, subtype="PCM_16")
             vs.append({"name": os.path.basename(rel).rsplit(".", 1)[0], "file": "audio/" + name, "dur": m["dur_s"],
                        "lufs": m["lufs"], "attack_ms": m["attack_ms"], "centroid": m["centroid_hz"], "ring": m["ring_s"]})
         out.append({"id": ev, "desc": e.get("desc", ""), "note": rec.get("note", ""), "bus": e.get("bus", "SFX"),

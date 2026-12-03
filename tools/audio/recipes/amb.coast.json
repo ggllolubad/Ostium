@@ -1,0 +1,35 @@
+{
+ "note": "The Stormwrack Coast: surf against the cliffs, the storm that never ends, and wind tearing over the rocks.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Just Sound Effects - Rocky Coast of Norway/WATRWave_Soft Waves Cliffs_JSE_RCoN_Stereo.wav",
+   "region": "slice:5:240",
+   "len": 43.0
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Back Garden Storm/STORM_StormAmbience13_InMotionAudio_BackGardenStorm.wav",
+   "region": "slice:5:148",
+   "len": 43.0,
+   "gain_db": -4
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "region": "slice:2:110",
+   "len": 43.0,
+   "gain_db": -8,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    }
+   ]
+  }
+ ],
+ "event": "amb.coast",
+ "bus": "ambience",
+ "variants": 2,
+ "seed": 209,
+ "loop": true,
+ "loop_len": 40.0,
+ "loop_xfade": 3.0
+}

@@ -1,0 +1,91 @@
+{
+ "note": "The Drowned Kingdom: the pressure and hum of deep water, the slow wash of the sea through the nave, and the cathedral bells still ringing, muffled, for the drowned.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Sci-Fi Drones/Roomtone Space Ship Interior Muted.wav",
+   "region": "slice:2:70",
+   "len": 43.0,
+   "pitch": [
+    -4,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 500
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 120,
+     "db": -2
+    }
+   ],
+   "gain_db": -3
+  },
+  {
+   "src": "Sonniss GDC 2026/Just Sound Effects - Highlands of Norway/WATRLap_Small Waves sloshing onto Rock Slabs at huge Glacial Lake _JSE_HoN_Quad.wav",
+   "region": "slice:2:88",
+   "len": 43.0,
+   "gain_db": -2,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 650
+    },
+    {
+     "fx": "stretch",
+     "rate": 0.8
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+   "regions": [
+    [
+     5,
+     22
+    ],
+    [
+     30,
+     47
+    ]
+   ],
+   "start": 9,
+   "gain_db": -2,
+   "pitch": [
+    -7,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 900
+    },
+    {
+     "fx": "reverb",
+     "room": 0.95,
+     "damp": 0.8,
+     "wet": 0.6,
+     "dry": 0.5
+    },
+    {
+     "fx": "fade",
+     "in": 1.0,
+     "out": 4
+    }
+   ],
+   "tail": 4
+  }
+ ],
+ "event": "amb.drowned",
+ "bus": "ambience",
+ "variants": 2,
+ "seed": 211,
+ "loop": true,
+ "loop_len": 40.0,
+ "loop_xfade": 3.0
+}

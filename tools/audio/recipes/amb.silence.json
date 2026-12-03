@@ -1,0 +1,63 @@
+{
+ "note": "The White Silence: almost nothing. A faint, cold air and, very low and far away, a sound like something breathing under the black star.",
+ "lufs": -34.0,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "region": "slice:2:110",
+   "len": 43.0,
+   "pitch": [
+    -5,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 1400
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav",
+   "region": [
+    1,
+    19
+   ],
+   "start": 12,
+   "gain_db": -10,
+   "pitch": [
+    -14,
+    -12
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 700
+    },
+    {
+     "fx": "reverb",
+     "room": 0.98,
+     "damp": 0.9,
+     "wet": 0.7,
+     "dry": 0.3
+    },
+    {
+     "fx": "fade",
+     "in": 4,
+     "out": 6
+    }
+   ]
+  }
+ ],
+ "event": "amb.silence",
+ "bus": "ambience",
+ "variants": 2,
+ "seed": 211,
+ "loop": true,
+ "loop_len": 40.0,
+ "loop_xfade": 3.0
+}

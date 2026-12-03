@@ -262,3 +262,30 @@ def normalize(a: np.ndarray, target_lufs: float, ceiling_db: float = config.TRUE
         if tp > ceiling_db:
             a = a * (10 ** ((ceiling_db - tp) / 20))
     return np.ascontiguousarray(a, dtype=np.float32)
+
+
+# --- loops ----------------------------------------------------------------------------------------------------------
+
+def tile(a: np.ndarray, length: float, xfade: float = 1.0) -> np.ndarray:
+    """Repeat a short layer to `length` seconds with equal-power crossfades at the seams."""
+    n = int(length * SR)
+    x = int(min(xfade, a.shape[1] / SR / 3) * SR)
+    out = a.copy()
+    while out.shape[1] < n:
+        k = np.linspace(0, np.pi / 2, x, dtype=np.float32)
+        head = out[:, :out.shape[1] - x]
+        seam = out[:, out.shape[1] - x:] * np.cos(k) + a[:, :x] * np.sin(k)
+        out = np.concatenate([head, seam, a[:, x:]], axis=1)
+    return np.ascontiguousarray(out[:, :n])
+
+
+def loopify(a: np.ndarray, length: float, xfade: float = 2.0) -> np.ndarray:
+    """Make a seamless loop of `length` seconds: the audio past the loop point is crossfaded into the start."""
+    n = int(length * SR)
+    x = int(xfade * SR)
+    if a.shape[1] < n + x:
+        a = np.concatenate([a, np.zeros((2, n + x - a.shape[1]), dtype=np.float32)], axis=1)
+    out = a[:, :n].copy()
+    k = np.linspace(0, np.pi / 2, x, dtype=np.float32)
+    out[:, :x] = out[:, :x] * np.sin(k) + a[:, n:n + x] * np.cos(k)
+    return np.ascontiguousarray(out)

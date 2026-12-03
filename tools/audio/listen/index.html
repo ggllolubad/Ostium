@@ -76,7 +76,7 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </div></section>
 
 <main class="band"><div class="wrap" id="folios"></div>
-<p class="wrap keys">Space plays the selected take, G plays it as in game, left and right arrows step through takes, 1 to 5 rate it.</p></main>
+<p class="wrap keys">Space plays the selected take, G plays it as in game (ambience and music loop until you play another take), left and right arrows step through takes, 1 to 5 rate it.</p></main>
 
 <script>
 {
@@ -96,15 +96,21 @@ async function buf(file){
 function evById(id){return round.events.find(e=>e.id===id)}
 function rv(id){return reviews[id]||(reviews[id]={round:round.id,event:id,verdict:"",note:"",variants:{}})}
 
-async function play(evId,vi,rate=1,gainDb=0,when=0){
+let loopSrc=null;
+function stopLoop(){if(loopSrc){try{loopSrc.stop()}catch(e){}loopSrc=null}}
+async function play(evId,vi,rate=1,gainDb=0,when=0,loop=false){
  const ev=evById(evId),v=ev.variants[vi];if(!v)return;
+ const longEv=ev.bus==="Ambience"||ev.bus==="Music";
+ if(longEv||loop)stopLoop();
  const b=await buf(v.file),c=ctx();if(c.state==="suspended")await c.resume();
- const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=loop;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);
+ if(longEv||loop)loopSrc=s;
  s.connect(g).connect(c.destination);const t=c.currentTime+when;s.start(t);
  setTimeout(()=>{sel={ev:evId,vi};drawWave(b,v);playing={dur:b.duration/rate};playStart=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);markOn()},when*1000);
 }
 function inGame(evId){
  const ev=evById(evId);if(!ev)return;const n=ev.variants.length;if(!n)return;
+ if(ev.bus==="Ambience"||ev.bus==="Music"){play(evId,sel.ev===evId?sel.vi:0,1,0,0,true);return}
  const gap=ev.context==="ui"?0.32:0.6,[lo,hi]=ev.pitch||[1,1],j=ev.vol_jitter_db||0;
  let last=-1;for(let i=0;i<8;i++){let k=Math.floor(Math.random()*n);if(n>1&&k===last)k=(k+1)%n;last=k;
   play(evId,k,lo+Math.random()*(hi-lo),(Math.random()*2-1)*j,i*gap*(0.85+Math.random()*0.3))}

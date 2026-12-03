@@ -1,0 +1,54 @@
+{
+ "note": "The Sundered Rime: a glacier straining and cracking open, a cold wind through the fissures, and fire hissing somewhere below.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "region": "slice:2:80",
+   "len": 43.0,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 40
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "region": "slice:2:110",
+   "len": 43.0,
+   "gain_db": -8,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "tile": true,
+   "gain_db": -14,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2500
+    }
+   ]
+  }
+ ],
+ "event": "amb.rime",
+ "bus": "ambience",
+ "variants": 2,
+ "seed": 208,
+ "loop": true,
+ "loop_len": 40.0,
+ "loop_xfade": 3.0
+}

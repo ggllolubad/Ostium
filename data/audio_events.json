@@ -15346,7 +15346,10 @@
    "bus": "Ambience",
    "desc": "the garth: wind over stone, distant bell, brazier",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/abbey/abbey_01.ogg",
+    "amb/abbey/abbey_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15355,7 +15358,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "f1b1c9990c"
   },
   "amb.abbey.smithy": {
    "bus": "Ambience",
@@ -15505,7 +15510,10 @@
    "bus": "Ambience",
    "desc": "The Drowned Kingdom: A cathedral kingdom at the bottom of the sea. The bells still ring for the drowned.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/drowned/drowned_01.ogg",
+    "amb/drowned/drowned_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15514,13 +15522,18 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "39dcd378d5"
   },
   "amb.rime": {
    "bus": "Ambience",
    "desc": "The Sundered Rime: A glacier split open by the fire beneath. Everything here is half frozen and half burning, and it cracks.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/rime/rime_01.ogg",
+    "amb/rime/rime_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15529,13 +15542,18 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "373171df05"
   },
   "amb.foundry": {
    "bus": "Ambience",
    "desc": "The Storm Foundry: A forge built inside a thunderhead. The smiths hammer lightning into bronze and do not stop to eat or sleep.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/foundry/foundry_01.ogg",
+    "amb/foundry/foundry_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15544,7 +15562,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "49e4aa94c1"
   },
   "amb.baths": {
    "bus": "Ambience",
@@ -15640,7 +15660,10 @@
    "bus": "Ambience",
    "desc": "The White Silence: A tundra under a black star. Nothing makes a sound here. Nothing warm has ever lived.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/silence/silence_01.ogg",
+    "amb/silence/silence_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15649,13 +15672,18 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "0c9314ed25"
   },
   "amb.coast": {
    "bus": "Ambience",
    "desc": "The Stormwrack Coast: Cliffs where the storm never ends, and the wreckers light false lights to bring the ships in.",
    "tier": 1,
-   "files": [],
+   "files": [
+    "amb/coast/coast_01.ogg",
+    "amb/coast/coast_02.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15664,7 +15692,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "bea0066da2"
   },
   "amb.hive": {
    "bus": "Ambience",
