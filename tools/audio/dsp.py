@@ -20,7 +20,15 @@ SR = config.SR
 
 def load(path: str, sr: int = SR) -> np.ndarray:
     """Any audio file -> float32 (2, n) stereo at sr."""
-    data, fsr = sf.read(path, dtype="float32", always_2d=True)
+    try:
+        data, fsr = sf.read(path, dtype="float32", always_2d=True)
+    except sf.LibsndfileError:
+        # some library files carry chunks libsndfile rejects (a bad PEAK chunk); ffmpeg reads them fine
+        import subprocess
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-c:a", "pcm_f32le", tmp.name], check=True)
+            data, fsr = sf.read(tmp.name, dtype="float32", always_2d=True)
     a = data.T
     if a.shape[0] == 1:
         a = np.vstack([a, a])

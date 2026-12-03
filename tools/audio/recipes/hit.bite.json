@@ -2,81 +2,106 @@
  "event": "hit.bite",
  "bus": "sfx",
  "variants": 4,
- "seed": 91,
- "note": "Round 8: a monster's bite, not a person's: the crunch is pitched well down (big jaws), with a heavy, tight body underneath and a deep grind in the follow-through.",
+ "seed": 101,
+ "note": "Round 9, built a new way: like a film creature bite, out of separate parts instead of one chewing recording. A snarl or breath, then the jaws clamping (a deep mechanical clack plus a bone crack), then the crunch. Takes 1-2 lead with a snarl; takes 3-4 skip the snarl and add flesh tearing after the clamp. Tell me which direction is closer.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
-   "regions": [
-    [
-     0.665,
-     1.08
-    ]
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAHmn_Violent Humanoid Creature Exhale Short 4_SNDBTS_VB-SE.wav",
+   "region": [
+    0.0,
+    0.2
    ],
+   "only": [
+    0
+   ],
+   "gain_db": -5,
    "pitch": [
-    -6,
+    -5,
     -4
    ],
    "chain": [
     {
-     "fx": "trim",
-     "db": -12,
-     "tail": false
-    },
-    {
      "fx": "hpf",
-     "hz": 200
+     "hz": 90
     },
     {
-     "fx": "peak",
-     "hz": 3000,
-     "db": 3,
-     "q": 1.0
-    },
-    {
-     "fx": "peak",
-     "hz": 450,
-     "db": 2,
-     "q": 1.0
+     "fx": "lpf",
+     "hz": 6000
     },
     {
      "fx": "env",
-     "attack": 0,
-     "hold": 0.09,
-     "decay": 0.28,
-     "curve": 1.6
+     "attack": 0.02,
+     "hold": 0.08,
+     "decay": 0.1
     }
    ]
   },
   {
-   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
-   "regions": [
-    [
-     9.955,
-     10.24
-    ]
+   "src": "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/CREABeast_Creature Werewolf Growl Menacing Monstrous 06_ESM_HALG.wav",
+   "region": [
+    0.2,
+    0.42
    ],
-   "start": 0.09,
-   "gain_db": -8,
+   "only": [
+    1
+   ],
+   "gain_db": -5,
    "pitch": [
-    -6,
-    -4
+    -3,
+    -2
    ],
    "chain": [
     {
-     "fx": "trim",
-     "db": -12,
-     "tail": false
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.1
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "region": [
+    0.0,
+    0.25
+   ],
+   "start": 0.13,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.2
     },
     {
      "fx": "hpf",
-     "hz": 250
+     "hz": 110
+    },
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "peak",
+     "hz": 220,
+     "db": 3,
+     "q": 0.9
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.05,
-     "decay": 0.18
+     "decay": 0.15
     }
    ]
   },
@@ -84,11 +109,12 @@
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
    "region": "hit:*",
    "hit0": 3,
-   "len": 0.16,
-   "gain_db": -8,
+   "len": 0.14,
+   "start": 0.131,
+   "gain_db": -5,
    "pitch": [
-    -6,
-    -4
+    -7,
+    -5
    ],
    "chain": [
     {
@@ -97,13 +123,74 @@
     },
     {
      "fx": "lpf",
-     "hz": 5000
+     "hz": 6000
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.03,
-     "decay": 0.12
+     "hold": 0.02,
+     "decay": 0.1
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
+   "region": [
+    0.665,
+    1.08
+   ],
+   "start": 0.15,
+   "gain_db": -4,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -12,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 180
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.25
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Velcro/OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
+   "region": "hit:*",
+   "len": 0.28,
+   "only": [
+    2,
+    3
+   ],
+   "start": 0.17,
+   "gain_db": -7,
+   "pitch": [
+    -12,
+    -9
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.08,
+     "decay": 0.18
     }
    ]
   },
@@ -111,14 +198,15 @@
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
    "region": "every:3.0:0",
    "sub": "hit:1",
-   "len": 0.5,
+   "len": 0.4,
    "takes": [
     3
    ],
-   "gain_db": -5,
+   "start": 0.13,
+   "gain_db": -9,
    "pitch": [
-    -1,
-    0.5
+    -2,
+    0
    ],
    "chain": [
     {
@@ -128,22 +216,17 @@
     },
     {
      "fx": "hpf",
-     "hz": 70
-    },
-    {
-     "fx": "lowshelf",
-     "hz": 90,
-     "db": -2
+     "hz": 80
     },
     {
      "fx": "lpf",
-     "hz": 4000
+     "hz": 1500
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.06,
-     "decay": 0.22
+     "hold": 0.04,
+     "decay": 0.16
     }
    ]
   }
@@ -151,12 +234,12 @@
  "chain": [
   {
    "fx": "comp",
-   "thresh": -20,
+   "thresh": -18,
    "ratio": 3,
-   "attack": 8,
-   "release": 50
+   "attack": 6,
+   "release": 70
   }
  ],
- "max_len": 0.42,
- "fade_out": 0.08
+ "max_len": 0.55,
+ "fade_out": 0.1
 }

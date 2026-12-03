@@ -92,5 +92,10 @@
  ],
  "max_len": 0.6,
  "fade_out": 0.12,
- "lufs": -19.5
+ "lufs": -19.5,
+ "locked": true,
+ "kept": [
+  "blunt_03",
+  "blunt_04"
+ ]
 }

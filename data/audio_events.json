@@ -795,8 +795,6 @@
    "desc": "physical hit by mace, hammer, club, staff or fist: a solid thud (the striker's weapon class; heavy hits play lower and louder)",
    "tier": 1,
    "files": [
-    "hit/blunt/blunt_01.wav",
-    "hit/blunt/blunt_02.wav",
     "hit/blunt/blunt_03.wav",
     "hit/blunt/blunt_04.wav"
    ],
@@ -809,7 +807,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "hit.physical",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "5917c6c7df"
   },
   "hit.blade": {
@@ -852,7 +850,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "c9cd35fea5"
+   "recipe_hash": "9c25c617fe"
   },
   "hit.claw": {
    "bus": "SFX",
@@ -894,7 +892,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "68249b2844"
+   "recipe_hash": "2477a58370"
   },
   "hit.lash": {
    "bus": "SFX",

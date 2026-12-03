@@ -3,13 +3,13 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 75,
- "note": "Round 8: built on pierce_03 with more of the thrust: a short whoosh of the blade through the air leads into the point and the metallic ring.",
+ "note": "Round 9: built on your 4-star pierce_02 and pierce_03, with the metallic whoosh before the hit cut to about half its length.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav",
    "region": [
     0.0,
-    0.14
+    0.07
    ],
    "gain_db": -7,
    "pitch": [
@@ -28,9 +28,9 @@
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.03,
-     "decay": 0.06,
+     "attack": 0.02,
+     "hold": 0.015,
+     "decay": 0.035,
      "curve": 1.5
     }
    ]
@@ -67,7 +67,7 @@
      "decay": 0.1
     }
    ],
-   "start": 0.07
+   "start": 0.035
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
@@ -91,7 +91,7 @@
      "decay": 0.1
     }
    ],
-   "start": 0.07
+   "start": 0.035
   },
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -128,7 +128,7 @@
      "decay": 0.14
     }
    ],
-   "start": 0.07
+   "start": 0.035
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
@@ -147,7 +147,7 @@
     0,
     2
    ],
-   "start": 0.08,
+   "start": 0.045,
    "chain": [
     {
      "fx": "width",
@@ -181,7 +181,7 @@
     2,
     4
    ],
-   "start": 0.085,
+   "start": 0.05,
    "chain": [
     {
      "fx": "hpf",

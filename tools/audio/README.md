@@ -55,6 +55,9 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   a 0.14 s bite reads as insignificant (about 0.25 s, with a follow-through); lash about 0.4 s, not 0.6.
 - From round 7 (2026-12-03): creature bites must sound like big monster jaws (pitched well down, with weight), not a
   human bite; the pierce benefits from a short whoosh of the thrust before the point lands.
+- From round 8 (2026-12-03): processing one chewing recording could not make a convincing monster bite; bites are
+  now designed from parts (snarl or breath, jaw clamp, bone crack, crunch, optional tear), as film creature bites are.
+  The metallic whoosh leading a pierce should be short (about 0.07 s).
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 
