@@ -246,6 +246,10 @@ def normalize(a: np.ndarray, target_lufs: float, ceiling_db: float = config.TRUE
     tp = true_peak_db(a)
     if tp > ceiling_db:
         a = Pedalboard([Limiter(threshold_db=ceiling_db - 0.3, release_ms=40)])(a.astype(np.float32), SR)
+        # JUCE's limiter adds make-up gain (its threshold comes out at 0 dBFS), so bring loudness back to target
+        cur = lufs(a)
+        if cur > target_lufs + 0.2:
+            a = a * (10 ** ((target_lufs - cur) / 20))
         tp = true_peak_db(a)
         if tp > ceiling_db:
             a = a * (10 ** ((ceiling_db - tp) / 20))

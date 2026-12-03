@@ -2,8 +2,8 @@
  "event": "hit.lash",
  "bus": "sfx",
  "variants": 3,
- "seed": 56,
- "note": "Whip, chain or tentacle (the Grasping Deep, Hookline Fisher, the Mounted Overseer): a snapping crack.",
+ "seed": 66,
+ "note": "Round 5: the hiss and static are filtered out of the crack (top end rolled off above about 6 kHz) and a little leather body added under it.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
@@ -23,6 +23,21 @@
      "hz": 250
     },
     {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "highshelf",
+     "hz": 3500,
+     "db": -4
+    },
+    {
+     "fx": "peak",
+     "hz": 1200,
+     "db": 3,
+     "q": 1.0
+    },
+    {
      "fx": "fade",
      "in": 0.002,
      "out": 0.1
@@ -37,7 +52,7 @@
    "takes": [
     3
    ],
-   "gain_db": -10,
+   "gain_db": -7,
    "pitch": [
     -1.5,
     1.0

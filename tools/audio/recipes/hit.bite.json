@@ -2,8 +2,8 @@
  "event": "hit.bite",
  "bus": "sfx",
  "variants": 4,
- "seed": 55,
- "note": "Jaws and fangs (hounds, eels, beetles, worms...): a hard crunching snap of teeth, dry rather than wet.",
+ "seed": 65,
+ "note": "Round 5: every take built from your 3-star bite_01 crunch, varied in pitch and weight. This is the thinnest source in the bundle; if it still falls short, it needs new recordings rather than more processing.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
@@ -11,23 +11,11 @@
     [
      0.665,
      0.96
-    ],
-    [
-     2.865,
-     3.16
-    ],
-    [
-     9.165,
-     9.459999999999999
-    ],
-    [
-     9.955,
-     10.25
     ]
    ],
    "pitch": [
-    -1,
-    1.5
+    -2,
+    2
    ],
    "chain": [
     {

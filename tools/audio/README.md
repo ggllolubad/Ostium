@@ -43,6 +43,10 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 - From round 3 (2026-12-03): physical damage sounds by the striker's weapon class, never one generic hit ("a mace
   shouldn't sound like a rapier"). Classes come from rig bone and layer names (weapons.py), beasts default by voice
   family; corrections in events_overrides.json "weapons". Final takes are locked with keep.py.
+- From round 4 (2026-12-03): blunt thuds at -16 LUFS read as too loud (render them at about -19.5, recipe "lufs");
+  any thud under a blade must stay out of the low end (it reads as a boom); whip cracks need the hiss above about
+  6 kHz rolled off (otherwise "staticy"). Best-rated: pierce with some body behind the point, claw as a mid-range
+  nail scrape (about 2 kHz).
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

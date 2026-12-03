@@ -2,8 +2,8 @@
  "event": "hit.claw",
  "bus": "sfx",
  "variants": 4,
- "seed": 54,
- "note": "Claws, talons or pincers (harpies, crabs, the Mould Wight...): a raking scrape across the hit.",
+ "seed": 64,
+ "note": "Round 5: built on your 4-star claw_01 and 3-star claw_02 scrapes.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Cladding_NailScratch19_InMotionAudio_SinisterTextures5.wav",
@@ -17,16 +17,16 @@
      0.42
     ],
     [
-     0.4,
-     0.62
+     0.01,
+     0.22
     ],
     [
-     0.62,
-     0.82
+     0.21,
+     0.42
     ]
    ],
    "pitch": [
-    -3,
+    -3.5,
     -1
    ],
    "chain": [

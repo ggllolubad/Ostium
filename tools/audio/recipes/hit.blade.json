@@ -2,8 +2,8 @@
  "event": "hit.blade",
  "bus": "sfx",
  "variants": 4,
- "seed": 52,
- "note": "Sword, axe or cleaver (Barrow King, Thorn Knight, the Jarl...): a metal edge biting in, a bright cut over a lighter thud.",
+ "seed": 62,
+ "note": "Round 5: the boom in the middle is gone; the thud under the cut is cut back hard and kept above the low end, so the metal edge leads.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
@@ -58,7 +58,7 @@
    "takes": [
     3
    ],
-   "gain_db": -5,
+   "gain_db": -15,
    "pitch": [
     -1.5,
     1.0
@@ -71,7 +71,7 @@
     },
     {
      "fx": "hpf",
-     "hz": 110
+     "hz": 220
     },
     {
      "fx": "lowshelf",

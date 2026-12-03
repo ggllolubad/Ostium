@@ -2,8 +2,8 @@
  "event": "hit.blunt",
  "bus": "sfx",
  "variants": 4,
- "seed": 51,
- "note": "Mace, hammer, club, staff, shield or fist (176 characters, including Bulwark and most casters): round 3's heavy solid thud with the hard crack on top.",
+ "seed": 61,
+ "note": "Round 5: same solid thud, about 3.5 dB quieter and with less of the deepest low end, which is what made it feel loud.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -25,7 +25,7 @@
     },
     {
      "fx": "hpf",
-     "hz": 70
+     "hz": 95
     },
     {
      "fx": "lowshelf",
@@ -131,5 +131,6 @@
   }
  ],
  "max_len": 0.6,
- "fade_out": 0.12
+ "fade_out": 0.12,
+ "lufs": -19.5
 }
