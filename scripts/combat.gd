@@ -753,7 +753,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	if e.st.stun > 0:
 		e.st.stun = 0
 		e.st.tenacity = 1
-		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned"})
+		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned", "sfx": "stun"})
 		_log(s, "%s is stunned and loses its action." % e.name)
 		if RULES.traits:
 			_trait(s, e, "lost_action", [e])
@@ -761,7 +761,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	if e.st.freeze > 0:
 		e.st.freeze = 0
 		e.st.tenacity = 1
-		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen"})
+		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen", "sfx": "frozen"})
 		_log(s, "%s is frozen solid and loses its action." % e.name)
 		if RULES.traits:
 			_trait(s, e, "lost_action", [e])
@@ -1262,14 +1262,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 		"armor":
 			t.armor = max(0, t.armor + n)
 			t.plate = clamp(t.plate + n * int(RULES.armor_k), 0, armor_cap(t))
-			_ev(s, {"t": "status", "unit": t.id, "text": ("%+d Armor" % n)})
+			_ev(s, {"t": "status", "unit": t.id, "text": ("%+d Armor" % n), "sfx": "armor.gain" if n > 0 else ""})
 			_log(s, "%s %s %d Armor." % [t.name, "gains" if n >= 0 else "loses", abs(n)])
 		"ward":
 			if actor.get("side", "") == "hero" and t.side == "hero":
 				tally(s, "ward", max(1, n))
 			var w: int = max(0, n - t.elements["void"])
 			t.ward += w
-			_ev(s, {"t": "status", "unit": t.id, "text": "+%d Ward" % w})
+			_ev(s, {"t": "status", "unit": t.id, "text": "+%d Ward" % w, "sfx": "ward.gain"})
 		"status", "self_status":
 			if n > 0:
 				_add_status(s, actor, t, fx.s, n, false)
@@ -1700,7 +1700,7 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		return 0
 	if t.st.get("dodge", 0) > 0:
 		t.st.dodge -= 1
-		_ev(s, {"t": "status", "unit": t.id, "text": "Dodged"})
+		_ev(s, {"t": "status", "unit": t.id, "text": "Dodged", "sfx": "dodge"})
 		_log(s, "%s dodges." % t.name)
 		return 0
 	var d: int = base + src.st.might - src.elements.frost
@@ -1725,17 +1725,17 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		t.st.freeze_bonus = 0
 		if t.side == "hero":
 			t.st.freeze = 0
-		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter"})
+		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter", "sfx": "shatter"})
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
 	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false), "magic": not physical})
 	if not t.dead and not src.dead:
 		if t.st.riposte > 0 and _trigger(s, "riposte_%d" % t.id):
-			_ev(s, {"t": "status", "unit": t.id, "text": "Riposte"})
+			_ev(s, {"t": "status", "unit": t.id, "text": "Riposte", "sfx": "riposte"})
 			_log(s, "%s ripostes." % t.name)
 			_hurt(s, t, src, t.st.riposte, {})
 			t.st.riposte -= 1
 		if not src.dead and t.st.get("thorns", 0) > 0 and _trigger(s, "thorns_%d" % t.id):
-			_ev(s, {"t": "status", "unit": src.id, "text": "Thorns"})
+			_ev(s, {"t": "status", "unit": src.id, "text": "Thorns", "sfx": "thorns"})
 			_log(s, "%s is pierced by thorns." % src.name)
 			_hurt(s, t, src, t.st.thorns, {})
 	return dealt
@@ -1775,6 +1775,7 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 		return 0
 	var d: int = amount
 	var blocked := 0
+	var soaked := 0
 	if not opts.get("pure", false):
 		if not (opts.get("pierce", false) or opts.get("true", false) or opts.get("magic", false)):
 			blocked = min(t.block, d)
@@ -1782,11 +1783,11 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 			d -= blocked
 		# Armor plating soaks what gets past Block; Toxin eats into the plating it can use
 		var usable: int = max(0, min(int(t.get("plate", 0)), (t.armor - t.elements.toxin) * int(RULES.armor_k)))
-		var soaked: int = min(usable, d)
+		soaked = min(usable, d)
 		t.plate = int(t.get("plate", 0)) - soaked
 		d -= soaked
 		blocked += soaked
-	_ev(s, {"t": "dmg", "unit": t.id, "n": d, "blocked": blocked})
+	_ev(s, {"t": "dmg", "unit": t.id, "n": d, "blocked": blocked, "plate": soaked, "magic": opts.get("magic", false) or opts.get("pure", false)})
 	if d > 0:
 		_log(s, "%s takes %d%s." % [t.name, d, (" (%d blocked)" % blocked) if blocked > 0 else ""])
 	elif blocked > 0:
@@ -1853,7 +1854,7 @@ static func _check_phase(s: Dictionary, u: Dictionary) -> void:
 			u.hp = min(u.max_hp, u.hp + int(ph.heal))
 		if ph.has("resist"):   # a phase may change what the ruler resists (the Riven Jarl's two halves)
 			u.resist = ph.resist.duplicate()
-		_ev(s, {"t": "reaction", "unit": u.id, "text": "Phase %d" % (u.phase + 1)})
+		_ev(s, {"t": "reaction", "unit": u.id, "text": "Phase %d" % (u.phase + 1), "sfx": "phase"})
 		_log(s, "%s: %s" % [u.name, ph.text])
 		if ph.has("fx"):
 			_exec(s, u, {"name": "phase", "cat": "physical", "fx": ph.fx}, [u], {"x": 0, "half": false, "prime": 0}, false)
@@ -1953,7 +1954,7 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 	if src.get("side", "") == "hero":
 		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
-		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [name.capitalize(), ("+%d" % n) if n > 1 else ""]})
+		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [name.capitalize(), ("+%d" % n) if n > 1 else ""], "sfx": "status." + name})
 		_log(s, "%s gains %s %d." % [t.name, name.capitalize(), n])
 
 static func _move(s: Dictionary, u: Dictionary, delta: int) -> void:
@@ -2008,7 +2009,7 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 		var w: int = min(t.ward, n)
 		t.ward -= w
 		n -= w
-		_ev(s, {"t": "status", "unit": t.id, "text": "Ward absorbs %d" % w})
+		_ev(s, {"t": "status", "unit": t.id, "text": "Ward absorbs %d" % w, "sfx": "ward.negate"})
 		if n <= 0:
 			return
 	if src.get("side", "") == "hero" and t.side == "enemy":
@@ -2070,7 +2071,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		p = max(1, p / 2)
 	elif res.get(a, "") == "weak" or res.get(b, "") == "weak":
 		p = int(ceil(p * 1.5))
-	_ev(s, {"t": "reaction", "unit": t.id, "text": r.name})
+	_ev(s, {"t": "reaction", "unit": t.id, "text": r.name, "sfx": "conj." + key})
 	if src.get("side", "") == "hero":
 		add_resolve(src, 8)
 		_rite_fire(s, "conjunction", t)
@@ -2410,7 +2411,7 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 			h.stress = 50
 			h.st.might += 2
 			_heal(s, h, 6)
-			_ev(s, {"t": "status", "unit": h.id, "text": "VIRTUE: Steadfast"})
+			_ev(s, {"t": "status", "unit": h.id, "text": "VIRTUE: Steadfast", "sfx": "virtue"})
 			return
 		# Rules v2, rule 11: one of five virtues; half the time the calling's own leaning, half the time any of the five
 		var lean: Dictionary = {"bulwark": "stalwart", "duelist": "steadfast", "elementalist": "vigilant", "alchemist": "rallying",
@@ -2430,7 +2431,7 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 			"unbowed":
 				h.grit += 2
 				_heal(s, h, 10)
-		_ev(s, {"t": "status", "unit": h.id, "text": "VIRTUE: " + v.capitalize()})
+		_ev(s, {"t": "status", "unit": h.id, "text": "VIRTUE: " + v.capitalize(), "sfx": "virtue"})
 		_log(s, "%s's resolve is tested... %s!" % [h.name, v.capitalize()])
 	else:
 		h.stress = 60
@@ -2438,7 +2439,7 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 		if RULES.afflictions and Data.CARDS.has("aff_" + str(s.get("world", ""))):
 			aff = "aff_" + str(s.world)
 		h.discard.append(aff)
-		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: Dread"})
+		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: Dread", "sfx": "affliction"})
 		_log(s, "%s's resolve is tested... Dread takes hold (a Dread curse joins the deck)." % h.name)
 
 ## Most resolve a hero can earn in one fight, so a long fight cannot be stalled out to farm it.
