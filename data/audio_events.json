@@ -836,8 +836,6 @@
    "tier": 1,
    "files": [
     "hit/pierce/pierce_01.wav",
-    "hit/pierce/pierce_02.wav",
-    "hit/pierce/pierce_03.wav",
     "hit/pierce/pierce_04.wav"
    ],
    "vol_db": 0.0,
@@ -849,7 +847,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "hit.physical",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "0802215c67"
   },
   "hit.claw": {

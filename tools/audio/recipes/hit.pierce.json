@@ -393,5 +393,10 @@
   }
  ],
  "max_len": 0.6,
- "fade_out": 0.12
+ "fade_out": 0.12,
+ "locked": true,
+ "kept": [
+  "pierce_01",
+  "pierce_04"
+ ]
 }
