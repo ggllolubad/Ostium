@@ -1,0 +1,39 @@
+world        A    B    C    D    E    F    G    H   mean
+drowned    100  100   77   88  100   77  100   88    91.7
+rime        44   33   44   22   77   33   11   66    41.7
+foundry     55   88   22    0   77   55   11   77    48.6
+baths       66  100   44   11   88   33   33   77    56.9
+pits        88   66   33   22   77   66   22   88    58.3
+pyre        22   44   55   11   77   44   33   88    47.2
+spire       77   88   66   66  100   77   77   88    80.6
+fleet       66   55   22   11   88   22   22   88    47.2
+barrow     100  100   88   77   88   77   77   77    86.1
+silence     77   77   33   77  100   44   66   55    66.7
+coast      100   77   55   33  100   44   44   88    68.1
+hive        66   77   22   22   88   33   22   88    52.8
+sky         66  100   55   55  100   77   66   66    73.6
+mire       100  100   88   66   77   88  100   55    84.7
+garden      77   55   55   66  100   55   44   44    62.5
+company     74   78   51   42   90   56   49   76
+
+overall 64.4%  world spread 42..92
+  rime       41.7  (-22.8)
+  pyre       47.2  (-17.2)
+  fleet      47.2  (-17.2)
+  foundry    48.6  (-15.8)
+  hive       52.8  (-11.7)
+  baths      56.9  (-7.5)
+  pits       58.3  (-6.1)
+  garden     62.5  (-1.9)
+  silence    66.7  (+2.2)
+  coast      68.1  (+3.6)
+  sky        73.6  (+9.2)
+  spire      80.6  (+16.1)
+  mire       84.7  (+20.3)
+  barrow     86.1  (+21.7)
+  drowned    91.7  (+27.2)
+
+weakest pairs: D/foundry 0/9, D/baths 1/9, D/fleet 1/9, D/pyre 1/9, G/foundry 1/9, G/rime 1/9, A/pyre 2/9, C/fleet 2/9, C/foundry 2/9, C/hive 2/9, D/hive 2/9, D/pits 2/9
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+
+Run on Cole's desktop 2026-12-02 after the calling changes (commit 15b0a604: Bulwark free kit and Brace Fortify, the Vessel's Tithe and new Ewer/Open Hand/Reliquary, Graveyard Dirt, Brine Splash, Lunge). Same enemy data and planner as v6. Overall 58.7 -> 64.4; Vessel companies rose most (F +17, C +7, H +6); company spread 39-86 -> 42-90, the Hexweaver-Alchemist companies (D 42, G 49) still lowest.
