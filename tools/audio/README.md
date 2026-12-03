@@ -53,6 +53,8 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   tearing a sheet.
 - From round 6 (2026-12-03): rolling a thud off at about 2 kHz reads as heard from another room (keep about 6 kHz);
   a 0.14 s bite reads as insignificant (about 0.25 s, with a follow-through); lash about 0.4 s, not 0.6.
+- From round 7 (2026-12-03): creature bites must sound like big monster jaws (pitched well down, with weight), not a
+  human bite; the pierce benefits from a short whoosh of the thrust before the point lands.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

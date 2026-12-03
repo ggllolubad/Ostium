@@ -71,5 +71,10 @@
   }
  ],
  "max_len": 0.48,
- "fade_out": 0.1
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "lash_01",
+  "lash_02"
+ ]
 }

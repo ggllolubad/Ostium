@@ -3,7 +3,7 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 81,
- "note": "Round 7: same plain thud, but no longer muffled: the high cut is opened from about 2 kHz to 6 kHz so it sounds in the room with you.",
+ "note": "Round 8: every take built like your 4-star blunt_01 (same thud, pitched within half a semitone of it).",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -14,8 +14,8 @@
     3
    ],
    "pitch": [
-    -2,
-    1
+    0.3,
+    1.0
    ],
    "chain": [
     {
