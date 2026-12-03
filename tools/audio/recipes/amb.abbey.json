@@ -1,9 +1,9 @@
 {
- "note": "Round 2: no bell (the abbey's bell is the one that fell into the Drowned Kingdom). Wind worrying the stone and chimneys, the brazier ticking close by, and the cloister's own hush.",
+ "note": "Round 3: eerie but alive, the last bastion. Wind over the stone, the brazier close by, birds calling out across the garth (take 1 open-country birds, take 2 woodland birds), the birds from round 1 without the bell, and the smithy's hammer ringing faintly from the undercroft.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
-   "region": "slice:2:110",
+   "region": "slice:2.0:110.0",
    "len": 43.0,
    "chain": [
     {
@@ -34,12 +34,237 @@
      "amount": 0.4
     }
    ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Just Sound Effects - Highlands of Norway/AMBSwmp_Meadow Pipits calling many Insects humming Wind blowing through Grass_JSE_HoN_Stereo.wav",
+   "region": "slice:2.0:86.0",
+   "len": 43.0,
+   "only": [
+    0
+   ],
+   "gain_db": -11,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1400
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.6,
+     "damp": 0.5,
+     "wet": 0.25
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - East Coast America Vol. 1/AMBSubn_Ambience, Forest Crickets, Birds, Connecticut 02_344 Audio_East Coast America.wav",
+   "region": "slice:2.0:51.8",
+   "len": 43.0,
+   "only": [
+    1
+   ],
+   "gain_db": -12,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1400
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.6,
+     "damp": 0.5,
+     "wet": 0.25
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "region": [
+    78.5,
+    90.0
+   ],
+   "start": 20,
+   "gain_db": -9,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1300
+    },
+    {
+     "fx": "fade",
+     "in": 2.5,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "region": [
+    0.32,
+    1.6
+   ],
+   "start": 8.0,
+   "gain_db": -17,
+   "pitch": [
+    -2.3,
+    -1.7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.85,
+     "damp": 0.6,
+     "wet": 0.7,
+     "dry": 0.3
+    }
+   ],
+   "tail": 2
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "region": [
+    0.32,
+    1.6
+   ],
+   "start": 8.9,
+   "gain_db": -19,
+   "pitch": [
+    -2.3,
+    -1.7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.85,
+     "damp": 0.6,
+     "wet": 0.7,
+     "dry": 0.3
+    }
+   ],
+   "tail": 2
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "region": [
+    0.32,
+    1.6
+   ],
+   "start": 26.5,
+   "gain_db": -18,
+   "pitch": [
+    -3.3,
+    -2.7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.85,
+     "damp": 0.6,
+     "wet": 0.7,
+     "dry": 0.3
+    }
+   ],
+   "tail": 2
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "region": [
+    0.32,
+    1.6
+   ],
+   "start": 27.4,
+   "gain_db": -20,
+   "pitch": [
+    -3.3,
+    -2.7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.85,
+     "damp": 0.6,
+     "wet": 0.7,
+     "dry": 0.3
+    }
+   ],
+   "tail": 2
+  },
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "region": [
+    0.32,
+    1.6
+   ],
+   "start": 28.3,
+   "gain_db": -19,
+   "pitch": [
+    -3.3,
+    -2.7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.85,
+     "damp": 0.6,
+     "wet": 0.7,
+     "dry": 0.3
+    }
+   ],
+   "tail": 2
   }
  ],
  "event": "amb.abbey",
  "bus": "ambience",
  "variants": 2,
- "seed": 301,
+ "seed": 311,
  "loop": true,
  "loop_len": 40.0,
  "loop_xfade": 3.0

@@ -69,6 +69,7 @@ def _layer(L: dict, rng: random.Random, vi: int) -> np.ndarray:
         elif isinstance(reg, str) and reg.startswith("slice:"):
             # a random window of <len> seconds inside [lo, hi]: "slice:<lo>:<hi>"
             _, lo, hi = reg.split(":")
+            hi = min(float(hi), a.shape[1] / dsp.SR)   # never slice past the end of the source
             ln = L.get("len", 0.5)
             s0 = rng.uniform(float(lo), max(float(lo), float(hi) - ln))
             reg = [s0, s0 + ln]

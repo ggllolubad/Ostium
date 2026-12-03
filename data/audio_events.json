@@ -15360,7 +15360,7 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "10caa7cf76"
+   "recipe_hash": "5da548973e"
   },
   "amb.abbey.smithy": {
    "bus": "Ambience",
@@ -15530,7 +15530,6 @@
    "desc": "The Sundered Rime: A glacier split open by the fire beneath. Everything here is half frozen and half burning, and it cracks.",
    "tier": 1,
    "files": [
-    "amb/rime/rime_01.ogg",
     "amb/rime/rime_02.ogg"
    ],
    "vol_db": 0.0,
@@ -15542,7 +15541,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "4654db75d5"
   },
   "amb.foundry": {
@@ -15550,8 +15549,7 @@
    "desc": "The Storm Foundry: A forge built inside a thunderhead. The smiths hammer lightning into bronze and do not stop to eat or sleep.",
    "tier": 1,
    "files": [
-    "amb/foundry/foundry_01.ogg",
-    "amb/foundry/foundry_02.ogg"
+    "amb/foundry/foundry_01.ogg"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -15562,7 +15560,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "eebe26a930"
   },
   "amb.baths": {

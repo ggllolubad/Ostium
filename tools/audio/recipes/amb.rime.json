@@ -115,5 +115,9 @@
  "seed": 303,
  "loop": true,
  "loop_len": 40.0,
- "loop_xfade": 3.0
+ "loop_xfade": 3.0,
+ "locked": true,
+ "kept": [
+  "rime_02"
+ ]
 }
