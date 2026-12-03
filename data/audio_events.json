@@ -15789,7 +15789,11 @@
    "bus": "Music",
    "desc": "map (generic)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/map/map_01.ogg",
+    "mus/map/map_02.ogg",
+    "mus/map/map_03.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15798,7 +15802,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "d3a9eecdbf"
   },
   "mus.combat": {
    "bus": "Music",
