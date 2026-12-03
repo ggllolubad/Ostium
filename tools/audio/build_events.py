@@ -313,7 +313,8 @@ def build():
             old = json.load(f).get("events", {})
         for k, v in old.items():
             if v.get("files") and k in out["events"] and not out["events"][k].get("files"):
-                for f in ("files", "status", "recipe_hash", "vol_db", "pitch", "max_poly", "cooldown", "vol_jitter_db"):
+                for f in ("files", "status", "recipe_hash", "vol_db", "pitch", "max_poly", "cooldown", "vol_jitter_db",
+                          "phrases"):
                     if f in v:
                         out["events"][k][f] = v[f]
     with open(config.EVENTS_JSON, "w", encoding="utf-8") as f:

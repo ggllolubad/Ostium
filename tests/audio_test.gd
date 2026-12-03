@@ -58,6 +58,27 @@ func _initialize() -> void:
 				bad += 1
 				print("  missing ", f)
 	ok(n > 0 and bad == 0, "all %d rendered files import" % n)
+	# how music and ambience share a place: the road takes turns, fights layer, shrines let the ambience lead
+	ok(A.mix_for("mus.map.drowned") == "turns" and A.mix_for("mus.abbey.smithy") == "turns", "road and abbey take turns")
+	ok(A.mix_for("mus.ruler.drowned_king") == "layered" and A.mix_for("mus.combat.rime") == "layered", "fights layer")
+	ok(A.mix_for("mus.shrine.baths") == "forward" and A.mix_for("mus.camp.mire") == "forward", "shrines and camps let the ambience lead")
+	A.play_ambience("amb.drowned", 0.01)
+	A.play_music("mus.shrine.drowned", 0.01)
+	ok(A.mix_mode == "forward" and is_equal_approx(A._amb_offset, A.AMB_LIFT_DB), "a shrine lifts the ambience")
+	A.play_music("mus.map.drowned", 0.01)
+	await wait(2)
+	ok(A.mix_mode == "turns" and is_equal_approx(A._amb_offset, 0.0), "the road starts with its music")
+	A.tick_turns(200.0)
+	ok(A.turn_state == "waiting" and A._turn_drop in A._mus_phrases, "after a while the music waits for a phrase end (%s)" % A._turn_drop)
+	A._turn_drop = 0.0   # pretend the phrase end has passed
+	A.tick_turns(0.016)
+	ok(A.turn_state == "resting" and is_equal_approx(A._amb_offset, A.AMB_LIFT_DB), "then rests and the ambience comes up")
+	A.play_music("mus.map.drowned")
+	ok(A.turn_state == "resting", "asking for the same piece again leaves the rest alone")
+	A.tick_turns(100.0)
+	ok(A.turn_state == "playing" and is_equal_approx(A._amb_offset, 0.0), "and comes back where it left off")
+	A.play_music("mus.combat.drowned", 0.01)
+	ok(A.mix_mode == "layered", "a fight layers its music over the ambience")
 	# buttons get sounds automatically
 	var b := Button.new()
 	root.add_child(b)

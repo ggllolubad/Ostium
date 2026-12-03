@@ -38,6 +38,29 @@ var _amb_id := ""
 var _world := ""
 var _missing := {}
 
+## How music and ambience share a place (Cole, 2026-12-03). "turns": the music plays a while, fades out at the end
+## of a phrase, leaves the ambience alone (and a little louder) for 20 to 40 s, then comes back where it left off;
+## for places you stay in. "layered": both play all the time; for fights. "forward": the ambience leads and the
+## music sits under it; for shrines and camps. An event can override with a "mix" field.
+const MIX_BY_PREFIX := [["mus.map", "turns"], ["mus.event", "turns"], ["mus.abbey", "turns"],
+	["mus.shrine", "forward"], ["mus.camp", "forward"]]
+const FORWARD_MUSIC_DB := -6.0
+const AMB_LIFT_DB := 4.0
+const TURN_PLAY := Vector2(45.0, 90.0)   # seconds of music before it looks for a phrase end to stop on
+const TURN_REST := Vector2(20.0, 40.0)   # seconds of ambience alone
+const TURN_FADE_OUT := 5.0
+const TURN_FADE_IN := 4.0
+var mix_mode := "layered"
+var turn_state := "playing"   # playing | waiting (for the phrase end) | resting
+var _turn_played := 0.0
+var _turn_target := 60.0
+var _turn_drop := -1.0
+var _turn_last_pos := 0.0
+var _turn_rest_left := 0.0
+var _turn_resume := 0.0
+var _amb_offset := 0.0
+var _mus_phrases: Array = []
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_events()
@@ -278,18 +301,102 @@ func _oldest(arr: Array) -> Node:
 # --- loops: music and ambience (two players each, crossfaded) -----------------------------------------------------
 
 func play_music(id: String, fade := 1.5) -> void:
-	_music_id = _crossfade(_music, id, _music_id, fade)
+	var mode := mix_for(id)
+	var prev := _music_id
+	_music_id = _crossfade(_music, id, _music_id, fade, FORWARD_MUSIC_DB if mode == "forward" else 0.0)
+	if _music_id == prev and _music_id != "":
+		return   # the same piece asked for again (the map re-shown, the stall after a purchase): leave it running
+	mix_mode = mode
+	_mus_phrases = (events.get(_music_id, {}) as Dictionary).get("phrases", [])
+	_turn_reset()
+	_set_amb_offset(AMB_LIFT_DB if mode == "forward" else 0.0, fade)
 
 func play_ambience(id: String, fade := 2.0) -> void:
-	_amb_id = _crossfade(_amb, id, _amb_id, fade)
+	_amb_id = _crossfade(_amb, id, _amb_id, fade, _amb_offset)
+
+func mix_for(id: String) -> String:
+	var e := resolve(id) if id != "" else {}
+	if e.has("mix"):
+		return String(e.mix)
+	for pm in MIX_BY_PREFIX:
+		if id.begins_with(pm[0]):
+			return pm[1]
+	return "layered"
+
+func _turn_reset() -> void:
+	turn_state = "playing"
+	_turn_played = 0.0
+	_turn_target = randf_range(TURN_PLAY.x, TURN_PLAY.y)
+	_turn_drop = -1.0
+	_turn_last_pos = 0.0
+
+func _set_amb_offset(db: float, fade: float) -> void:
+	_amb_offset = db
+	var p: AudioStreamPlayer = _amb[0]
+	if p.playing:
+		create_tween().tween_property(p, "volume_db", float(p.get_meta("base_db", 0.0)) + db, fade)
+
+func _process(delta: float) -> void:
+	tick_turns(delta)
+
+## The "turns" mix, one step. Public so tests can drive it without waiting in real time.
+func tick_turns(delta: float) -> void:
+	if mix_mode != "turns" or _music_id == "":
+		return
+	var p: AudioStreamPlayer = _music[0]
+	if p.stream == null:
+		return
+	var length := p.stream.get_length()
+	match turn_state:
+		"playing", "waiting":
+			if not p.playing or p.stream_paused:
+				return
+			_turn_played += delta
+			var pos := p.get_playback_position()
+			if turn_state == "playing" and _turn_played >= _turn_target:
+				_turn_drop = _next_phrase(pos, length)
+				turn_state = "waiting"
+			if turn_state == "waiting":
+				var crossed := pos >= _turn_drop or (pos < _turn_last_pos and _turn_drop >= length - 0.05)
+				if crossed:
+					_turn_resume = fmod(_turn_drop, max(length, 0.01))
+					turn_state = "resting"
+					_turn_rest_left = randf_range(TURN_REST.x, TURN_REST.y) + TURN_FADE_OUT
+					var tw := create_tween()
+					tw.tween_property(p, "volume_db", -60.0, TURN_FADE_OUT)
+					tw.tween_callback(func(): if turn_state == "resting": p.stream_paused = true)
+					_set_amb_offset(AMB_LIFT_DB, TURN_FADE_IN)
+			_turn_last_pos = pos
+		"resting":
+			_turn_rest_left -= delta
+			if _turn_rest_left <= 0.0:
+				p.stream_paused = false
+				p.seek(_turn_resume)
+				p.volume_db = -60.0
+				create_tween().tween_property(p, "volume_db", float(p.get_meta("base_db", 0.0)), TURN_FADE_IN)
+				_set_amb_offset(0.0, TURN_FADE_IN)
+				_turn_reset()
+				_turn_last_pos = _turn_resume
+
+## The next phrase end after pos: from the event's "phrases" (section ends, in seconds), else every quarter.
+func _next_phrase(pos: float, length: float) -> float:
+	var marks: Array = _mus_phrases
+	if marks.is_empty() and length > 0.0:
+		marks = [length * 0.25, length * 0.5, length * 0.75, length]
+	for m in marks:
+		if float(m) > pos + 0.5:
+			return float(m)
+	return length
 
 func stop_music(fade := 1.5) -> void:
 	_music_id = _crossfade(_music, "", _music_id, fade)
+	mix_mode = "layered"
+	_set_amb_offset(0.0, fade)
 
 func stop_ambience(fade := 2.0) -> void:
 	_amb_id = _crossfade(_amb, "", _amb_id, fade)
 
-func _crossfade(pair: Array, id: String, cur: String, fade: float) -> String:
+func _crossfade(pair: Array, id: String, cur: String, fade: float, offset := 0.0) -> String:
 	var e := resolve(id) if id != "" else {}
 	if id != "":
 		_note(id, e)
@@ -298,6 +405,9 @@ func _crossfade(pair: Array, id: String, cur: String, fade: float) -> String:
 		return cur
 	var out: AudioStreamPlayer = pair[0]
 	var inn: AudioStreamPlayer = pair[1]
+	if out.stream_paused:   # a piece resting in the "turns" mix is simply let go
+		out.stream_paused = false
+		out.stop()
 	if out.playing:
 		var tw := create_tween()
 		tw.tween_property(out, "volume_db", -60.0, fade)
@@ -313,7 +423,8 @@ func _crossfade(pair: Array, id: String, cur: String, fade: float) -> String:
 	inn.stream = st
 	inn.volume_db = -60.0
 	inn.play()
-	var target := float(e.get("vol_db", 0.0))
+	inn.set_meta("base_db", float(e.get("vol_db", 0.0)))   # the level before any mix offset
+	var target := float(e.get("vol_db", 0.0)) + offset
 	create_tween().tween_property(inn, "volume_db", target, fade)
 	pair.reverse()
 	return rid

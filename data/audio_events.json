@@ -15768,7 +15768,13 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "ee1665210e"
+   "recipe_hash": "ee1665210e",
+   "phrases": [
+    21.818,
+    50.909,
+    80.0,
+    101.818
+   ]
   },
   "mus.abbey": {
    "bus": "Music",
@@ -15787,7 +15793,11 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "final",
-   "recipe_hash": "35acdf9722"
+   "recipe_hash": "35acdf9722",
+   "phrases": [
+    32.0,
+    64.0
+   ]
   },
   "mus.map": {
    "bus": "Music",
@@ -15806,7 +15816,12 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "final",
-   "recipe_hash": "d3a9eecdbf"
+   "recipe_hash": "d3a9eecdbf",
+   "phrases": [
+    26.667,
+    53.333,
+    80.0
+   ]
   },
   "mus.combat": {
    "bus": "Music",
@@ -15825,7 +15840,12 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "final",
-   "recipe_hash": "eb994fdda0"
+   "recipe_hash": "eb994fdda0",
+   "phrases": [
+    22.857,
+    45.714,
+    68.571
+   ]
   },
   "mus.elite": {
    "bus": "Music",
@@ -15845,7 +15865,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "6a5be52e76"
+   "recipe_hash": "6a5be52e76",
+   "phrases": [
+    10.435,
+    31.304,
+    52.174,
+    62.609
+   ]
   },
   "mus.boss": {
    "bus": "Music",
@@ -15865,7 +15891,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "8a16c73c96"
+   "recipe_hash": "8a16c73c96",
+   "phrases": [
+    12.632,
+    37.895,
+    63.158,
+    75.789
+   ]
   },
   "mus.abbey.smithy": {
    "bus": "Music",
@@ -15885,7 +15917,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "edaf89d47e"
+   "recipe_hash": "edaf89d47e",
+   "phrases": [
+    16.364,
+    32.727,
+    49.091,
+    65.455
+   ]
   },
   "mus.abbey.infirmarium": {
    "bus": "Music",
@@ -15905,7 +15943,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "ae87099131"
+   "recipe_hash": "ae87099131",
+   "phrases": [
+    16.0,
+    32.0,
+    48.0,
+    64.0
+   ]
   },
   "mus.abbey.almonry": {
    "bus": "Music",
@@ -15925,7 +15969,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "f39f9973d4"
+   "recipe_hash": "f39f9973d4",
+   "phrases": [
+    15.652,
+    31.304,
+    46.957,
+    62.609
+   ]
   },
   "mus.abbey.cellarium": {
    "bus": "Music",
@@ -15945,7 +15995,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "e7098b8468"
+   "recipe_hash": "e7098b8468",
+   "phrases": [
+    16.667,
+    33.333,
+    50.0,
+    66.667
+   ]
   },
   "mus.abbey.sacristy": {
    "bus": "Music",
@@ -15965,7 +16021,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "081d2d6ca1"
+   "recipe_hash": "081d2d6ca1",
+   "phrases": [
+    17.143,
+    34.286,
+    51.429,
+    68.571
+   ]
   },
   "mus.abbey.scriptorium": {
    "bus": "Music",
@@ -15985,7 +16047,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "7b3080466c"
+   "recipe_hash": "7b3080466c",
+   "phrases": [
+    15.789,
+    31.579,
+    47.368,
+    63.158
+   ]
   },
   "mus.abbey.chapter": {
    "bus": "Music",
@@ -16005,7 +16073,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "91069e8e7b"
+   "recipe_hash": "91069e8e7b",
+   "phrases": [
+    14.545,
+    29.091,
+    43.636,
+    58.182
+   ]
   },
   "mus.abbey.guesthouse": {
    "bus": "Music",
@@ -16025,7 +16099,13 @@
    "loop": true,
    "fallback": "mus.abbey",
    "status": "rendered",
-   "recipe_hash": "e6ccddf917"
+   "recipe_hash": "e6ccddf917",
+   "phrases": [
+    15.0,
+    30.0,
+    45.0,
+    60.0
+   ]
   },
   "mus.event": {
    "bus": "Music",
@@ -16045,7 +16125,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "31521b20c9"
+   "recipe_hash": "31521b20c9",
+   "phrases": [
+    16.0,
+    32.0,
+    48.0,
+    64.0
+   ]
   },
   "mus.merchant": {
    "bus": "Music",
@@ -16065,7 +16151,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "b650a1b260"
+   "recipe_hash": "b650a1b260",
+   "phrases": [
+    14.4,
+    28.8,
+    43.2,
+    57.6
+   ]
   },
   "mus.shrine": {
    "bus": "Music",
@@ -16085,7 +16177,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "ad2196ad0e"
+   "recipe_hash": "ad2196ad0e",
+   "phrases": [
+    14.4,
+    28.8,
+    43.2,
+    57.6
+   ]
   },
   "mus.camp": {
    "bus": "Music",
@@ -16105,7 +16203,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "8ce59c545e"
+   "recipe_hash": "8ce59c545e",
+   "phrases": [
+    16.364,
+    32.727,
+    49.091,
+    65.455
+   ]
   },
   "mus.map.drowned": {
    "bus": "Music",
@@ -16125,7 +16229,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "d22ccc2d53"
+   "recipe_hash": "d22ccc2d53",
+   "phrases": [
+    24.828,
+    49.655,
+    62.069,
+    74.483
+   ]
   },
   "mus.combat.drowned": {
    "bus": "Music",
@@ -16145,7 +16255,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "c540edc695"
+   "recipe_hash": "c540edc695",
+   "phrases": [
+    18.0,
+    36.0,
+    54.0,
+    72.0
+   ]
   },
   "mus.elite.drowned": {
    "bus": "Music",
@@ -16165,7 +16281,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "8650d7b396"
+   "recipe_hash": "8650d7b396",
+   "phrases": [
+    16.941,
+    33.882,
+    50.824,
+    67.765
+   ]
   },
   "mus.boss.drowned": {
    "bus": "Music",
@@ -16185,7 +16307,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "f641806bee"
+   "recipe_hash": "f641806bee",
+   "phrases": [
+    19.2,
+    48.0,
+    67.2,
+    76.8
+   ]
   },
   "mus.event.drowned": {
    "bus": "Music",
@@ -16205,7 +16333,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "91f0f98e64"
+   "recipe_hash": "91f0f98e64",
+   "phrases": [
+    29.388,
+    44.082,
+    58.776
+   ]
   },
   "mus.merchant.drowned": {
    "bus": "Music",
@@ -16225,7 +16358,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "b9b1a19ae7"
+   "recipe_hash": "b9b1a19ae7",
+   "phrases": [
+    23.607,
+    47.213,
+    59.016
+   ]
   },
   "mus.shrine.drowned": {
    "bus": "Music",
@@ -16245,7 +16383,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "b90fa21f0b"
+   "recipe_hash": "b90fa21f0b",
+   "phrases": [
+    34.286,
+    51.429,
+    68.571
+   ]
   },
   "mus.camp.drowned": {
    "bus": "Music",
@@ -16265,7 +16408,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "dd1f89bdf0"
+   "recipe_hash": "dd1f89bdf0",
+   "phrases": [
+    31.304,
+    46.957,
+    62.609
+   ]
   },
   "mus.map.rime": {
    "bus": "Music",
@@ -16285,7 +16433,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "d7d60b2fd9"
+   "recipe_hash": "d7d60b2fd9",
+   "phrases": [
+    18.947,
+    37.895,
+    56.842,
+    75.789
+   ]
   },
   "mus.combat.rime": {
    "bus": "Music",
@@ -16305,7 +16459,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "e073298035"
+   "recipe_hash": "e073298035",
+   "phrases": [
+    17.143,
+    34.286,
+    51.429,
+    68.571
+   ]
   },
   "mus.elite.rime": {
    "bus": "Music",
@@ -16325,7 +16485,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "695028613d"
+   "recipe_hash": "695028613d",
+   "phrases": [
+    16.134,
+    32.269,
+    48.403,
+    64.538
+   ]
   },
   "mus.boss.rime": {
    "bus": "Music",
@@ -16345,7 +16511,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "6d641da0cd"
+   "recipe_hash": "6d641da0cd",
+   "phrases": [
+    18.286,
+    45.714,
+    68.571,
+    82.286
+   ]
   },
   "mus.event.rime": {
    "bus": "Music",
@@ -16365,7 +16537,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "0c62b9829d"
+   "recipe_hash": "0c62b9829d",
+   "phrases": [
+    22.154,
+    44.308,
+    59.077
+   ]
   },
   "mus.merchant.rime": {
    "bus": "Music",
@@ -16385,7 +16562,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "bdd7639ffa"
+   "recipe_hash": "bdd7639ffa",
+   "phrases": [
+    17.778,
+    41.481,
+    53.333
+   ]
   },
   "mus.shrine.rime": {
    "bus": "Music",
@@ -16405,7 +16587,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "f2dfd0d48b"
+   "recipe_hash": "f2dfd0d48b",
+   "phrases": [
+    26.182,
+    43.636,
+    61.091
+   ]
   },
   "mus.camp.rime": {
    "bus": "Music",
@@ -16425,7 +16612,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "0da6ee563d"
+   "recipe_hash": "0da6ee563d",
+   "phrases": [
+    23.607,
+    47.213,
+    62.951
+   ]
   },
   "mus.map.foundry": {
    "bus": "Music",
@@ -16445,7 +16637,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "4f6c230e85"
+   "recipe_hash": "4f6c230e85",
+   "phrases": [
+    24.231,
+    40.385,
+    56.538,
+    72.692
+   ]
   },
   "mus.combat.foundry": {
    "bus": "Music",
@@ -16465,7 +16663,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "e3a14a43de"
+   "recipe_hash": "e3a14a43de",
+   "phrases": [
+    18.261,
+    36.522,
+    54.783,
+    73.043
+   ]
   },
   "mus.elite.foundry": {
    "bus": "Music",
@@ -16485,7 +16689,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "a6462ba936"
+   "recipe_hash": "a6462ba936",
+   "phrases": [
+    17.26,
+    34.521,
+    51.781,
+    63.288
+   ]
   },
   "mus.boss.foundry": {
    "bus": "Music",
@@ -16505,7 +16715,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "85abd95e3f"
+   "recipe_hash": "85abd95e3f",
+   "phrases": [
+    19.385,
+    45.231,
+    64.615,
+    77.538
+   ]
   },
   "mus.event.foundry": {
    "bus": "Music",
@@ -16525,7 +16741,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "bc7d19740e"
+   "recipe_hash": "bc7d19740e",
+   "phrases": [
+    19.091,
+    47.727,
+    57.273
+   ]
   },
   "mus.merchant.foundry": {
    "bus": "Music",
@@ -16545,7 +16766,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "cf4bb7d3ce"
+   "recipe_hash": "cf4bb7d3ce",
+   "phrases": [
+    22.909,
+    38.182,
+    53.455
+   ]
   },
   "mus.shrine.foundry": {
    "bus": "Music",
@@ -16565,7 +16791,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "66afa9f15e"
+   "recipe_hash": "66afa9f15e",
+   "phrases": [
+    22.4,
+    56.0,
+    67.2
+   ]
   },
   "mus.camp.foundry": {
    "bus": "Music",
@@ -16585,7 +16816,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "7a53760ba5"
+   "recipe_hash": "7a53760ba5",
+   "phrases": [
+    20.241,
+    50.602,
+    60.723
+   ]
   },
   "mus.map.baths": {
    "bus": "Music",
@@ -16605,7 +16841,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "57c79233ba"
+   "recipe_hash": "57c79233ba",
+   "phrases": [
+    18.75,
+    37.5,
+    56.25,
+    75.0
+   ]
   },
   "mus.combat.baths": {
    "bus": "Music",
@@ -16625,7 +16867,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "9ddbb46037"
+   "recipe_hash": "9ddbb46037",
+   "phrases": [
+    17.143,
+    34.286,
+    51.429,
+    68.571
+   ]
   },
   "mus.elite.baths": {
    "bus": "Music",
@@ -16645,7 +16893,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "6f4defe29e"
+   "recipe_hash": "6f4defe29e",
+   "phrases": [
+    18.806,
+    34.925,
+    51.045,
+    67.164
+   ]
   },
   "mus.boss.baths": {
    "bus": "Music",
@@ -16665,7 +16919,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "d0a7a81fa4"
+   "recipe_hash": "d0a7a81fa4",
+   "phrases": [
+    18.305,
+    42.712,
+    64.068,
+    79.322
+   ]
   },
   "mus.event.baths": {
    "bus": "Music",
@@ -16685,7 +16945,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "b894c69d00"
+   "recipe_hash": "b894c69d00",
+   "phrases": [
+    21.951,
+    39.512,
+    57.073
+   ]
   },
   "mus.merchant.baths": {
    "bus": "Music",
@@ -16705,7 +16970,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "40da74ec78"
+   "recipe_hash": "40da74ec78",
+   "phrases": [
+    21.176,
+    38.824,
+    56.471
+   ]
   },
   "mus.shrine.baths": {
    "bus": "Music",
@@ -16725,7 +16995,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "e529159e02"
+   "recipe_hash": "e529159e02",
+   "phrases": [
+    20.87,
+    46.957,
+    62.609
+   ]
   },
   "mus.camp.baths": {
    "bus": "Music",
@@ -16745,7 +17020,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "03b49401d2"
+   "recipe_hash": "03b49401d2",
+   "phrases": [
+    23.377,
+    46.753,
+    65.455
+   ]
   },
   "mus.map.pits": {
    "bus": "Music",
@@ -16765,7 +17045,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "b90efec05b"
+   "recipe_hash": "b90efec05b",
+   "phrases": [
+    21.818,
+    43.636,
+    58.182,
+    72.727
+   ]
   },
   "mus.combat.pits": {
    "bus": "Music",
@@ -16785,7 +17071,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "9d559c8218"
+   "recipe_hash": "9d559c8218",
+   "phrases": [
+    20.87,
+    36.522,
+    52.174,
+    67.826
+   ]
   },
   "mus.elite.pits": {
    "bus": "Music",
@@ -16805,7 +17097,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "7b4f6528e1"
+   "recipe_hash": "7b4f6528e1",
+   "phrases": [
+    19.592,
+    34.286,
+    48.98,
+    63.673
+   ]
   },
   "mus.boss.pits": {
    "bus": "Music",
@@ -16825,7 +17123,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "4c2534f199"
+   "recipe_hash": "4c2534f199",
+   "phrases": [
+    16.744,
+    44.651,
+    66.977,
+    78.14
+   ]
   },
   "mus.event.pits": {
    "bus": "Music",
@@ -16845,7 +17149,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "094230525a"
+   "recipe_hash": "094230525a",
+   "phrases": [
+    25.714,
+    42.857,
+    60.0
+   ]
   },
   "mus.merchant.pits": {
    "bus": "Music",
@@ -16865,7 +17174,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "8c1c436ecb"
+   "recipe_hash": "8c1c436ecb",
+   "phrases": [
+    20.571,
+    41.143,
+    54.857
+   ]
   },
   "mus.shrine.pits": {
    "bus": "Music",
@@ -16885,7 +17199,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "3b3de54284"
+   "recipe_hash": "3b3de54284",
+   "phrases": [
+    20.0,
+    50.0,
+    60.0
+   ]
   },
   "mus.camp.pits": {
    "bus": "Music",
@@ -16905,7 +17224,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "e7fb4a015e"
+   "recipe_hash": "e7fb4a015e",
+   "phrases": [
+    27.17,
+    45.283,
+    63.396
+   ]
   },
   "mus.map.pyre": {
    "bus": "Music",
@@ -16925,7 +17249,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "d38c778539"
+   "recipe_hash": "d38c778539",
+   "phrases": [
+    24.0,
+    48.0,
+    64.0,
+    80.0
+   ]
   },
   "mus.combat.pyre": {
    "bus": "Music",
@@ -16945,7 +17275,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "50ab388793"
+   "recipe_hash": "50ab388793",
+   "phrases": [
+    19.2,
+    38.4,
+    57.6,
+    72.0
+   ]
   },
   "mus.elite.pyre": {
    "bus": "Music",
@@ -16965,7 +17301,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "9938bbdb24"
+   "recipe_hash": "9938bbdb24",
+   "phrases": [
+    18.113,
+    36.226,
+    54.34,
+    67.925
+   ]
   },
   "mus.boss.pyre": {
    "bus": "Music",
@@ -16985,7 +17327,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "9b8ce348ab"
+   "recipe_hash": "9b8ce348ab",
+   "phrases": [
+    20.426,
+    45.957,
+    66.383,
+    81.702
+   ]
   },
   "mus.event.pyre": {
    "bus": "Music",
@@ -17005,7 +17353,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "59fb3f4e62"
+   "recipe_hash": "59fb3f4e62",
+   "phrases": [
+    18.824,
+    47.059,
+    56.471
+   ]
   },
   "mus.merchant.pyre": {
    "bus": "Music",
@@ -17025,7 +17378,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "91d3abd929"
+   "recipe_hash": "91d3abd929",
+   "phrases": [
+    22.5,
+    37.5,
+    52.5
+   ]
   },
   "mus.shrine.pyre": {
    "bus": "Music",
@@ -17045,7 +17403,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "e6b303e1e9"
+   "recipe_hash": "e6b303e1e9",
+   "phrases": [
+    22.326,
+    55.814,
+    66.977
+   ]
   },
   "mus.camp.pyre": {
    "bus": "Music",
@@ -17065,7 +17428,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "2aaacf0220"
+   "recipe_hash": "2aaacf0220",
+   "phrases": [
+    20.0,
+    50.0,
+    60.0
+   ]
   },
   "mus.map.spire": {
    "bus": "Music",
@@ -17085,7 +17453,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "928b918353"
+   "recipe_hash": "928b918353",
+   "phrases": [
+    20.0,
+    40.0,
+    60.0,
+    75.0
+   ]
   },
   "mus.combat.spire": {
    "bus": "Music",
@@ -17105,7 +17479,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "ac45d26816"
+   "recipe_hash": "ac45d26816",
+   "phrases": [
+    19.355,
+    38.71,
+    54.194,
+    69.677
+   ]
   },
   "mus.elite.spire": {
    "bus": "Music",
@@ -17125,7 +17505,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "cb297008dd"
+   "recipe_hash": "cb297008dd",
+   "phrases": [
+    18.321,
+    36.641,
+    51.298,
+    65.954
+   ]
   },
   "mus.boss.spire": {
    "bus": "Music",
@@ -17145,7 +17531,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "f2aeb75397"
+   "recipe_hash": "f2aeb75397",
+   "phrases": [
+    16.41,
+    41.026,
+    65.641,
+    82.051
+   ]
   },
   "mus.event.spire": {
    "bus": "Music",
@@ -17165,7 +17557,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "886a960f62"
+   "recipe_hash": "886a960f62",
+   "phrases": [
+    23.415,
+    40.976,
+    58.537
+   ]
   },
   "mus.merchant.spire": {
    "bus": "Music",
@@ -17185,7 +17582,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "4ee4753e8a"
+   "recipe_hash": "4ee4753e8a",
+   "phrases": [
+    18.824,
+    42.353,
+    56.471
+   ]
   },
   "mus.shrine.spire": {
    "bus": "Music",
@@ -17205,7 +17607,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "4a7a933368"
+   "recipe_hash": "4a7a933368",
+   "phrases": [
+    20.87,
+    48.696,
+    62.609
+   ]
   },
   "mus.camp.spire": {
    "bus": "Music",
@@ -17225,7 +17632,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "d67b9e4afe"
+   "recipe_hash": "d67b9e4afe",
+   "phrases": [
+    24.935,
+    43.636,
+    62.338
+   ]
   },
   "mus.map.fleet": {
    "bus": "Music",
@@ -17245,7 +17657,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "f5ad053bb2"
+   "recipe_hash": "f5ad053bb2",
+   "phrases": [
+    21.176,
+    42.353,
+    63.529,
+    77.647
+   ]
   },
   "mus.combat.fleet": {
    "bus": "Music",
@@ -17265,7 +17683,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "e64432ec50"
+   "recipe_hash": "e64432ec50",
+   "phrases": [
+    19.2,
+    38.4,
+    57.6,
+    72.0
+   ]
   },
   "mus.elite.fleet": {
    "bus": "Music",
@@ -17285,7 +17709,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "c4fb3d8f7b"
+   "recipe_hash": "c4fb3d8f7b",
+   "phrases": [
+    18.113,
+    36.226,
+    54.34,
+    67.925
+   ]
   },
   "mus.boss.fleet": {
    "bus": "Music",
@@ -17305,7 +17735,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "946a9bf38b"
+   "recipe_hash": "946a9bf38b",
+   "phrases": [
+    20.426,
+    45.957,
+    66.383,
+    81.702
+   ]
   },
   "mus.event.fleet": {
    "bus": "Music",
@@ -17325,7 +17761,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "83d98bf3b0"
+   "recipe_hash": "83d98bf3b0",
+   "phrases": [
+    24.828,
+    41.379,
+    57.931
+   ]
   },
   "mus.merchant.fleet": {
    "bus": "Music",
@@ -17345,7 +17786,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "7e90011e98"
+   "recipe_hash": "7e90011e98",
+   "phrases": [
+    20.0,
+    40.0,
+    53.333
+   ]
   },
   "mus.shrine.fleet": {
    "bus": "Music",
@@ -17365,7 +17811,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "018027b8b6"
+   "recipe_hash": "018027b8b6",
+   "phrases": [
+    29.388,
+    48.98,
+    68.571
+   ]
   },
   "mus.camp.fleet": {
    "bus": "Music",
@@ -17385,7 +17836,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "600a4eda22"
+   "recipe_hash": "600a4eda22",
+   "phrases": [
+    26.667,
+    44.444,
+    62.222
+   ]
   },
   "mus.map.barrow": {
    "bus": "Music",
@@ -17405,7 +17861,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "ebafa38c41"
+   "recipe_hash": "ebafa38c41",
+   "phrases": [
+    19.286,
+    38.571,
+    57.857,
+    77.143
+   ]
   },
   "mus.combat.barrow": {
    "bus": "Music",
@@ -17425,7 +17887,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "453881ed77"
+   "recipe_hash": "453881ed77",
+   "phrases": [
+    18.75,
+    37.5,
+    56.25,
+    71.25
+   ]
   },
   "mus.elite.barrow": {
    "bus": "Music",
@@ -17445,7 +17913,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "c0cdf89219"
+   "recipe_hash": "c0cdf89219",
+   "phrases": [
+    17.647,
+    35.294,
+    52.941,
+    67.059
+   ]
   },
   "mus.boss.barrow": {
    "bus": "Music",
@@ -17465,7 +17939,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "12b35c664c"
+   "recipe_hash": "12b35c664c",
+   "phrases": [
+    16.0,
+    40.0,
+    64.0,
+    80.0
+   ]
   },
   "mus.event.barrow": {
    "bus": "Music",
@@ -17485,7 +17965,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "c0853c3b48"
+   "recipe_hash": "c0853c3b48",
+   "phrases": [
+    22.5,
+    45.0,
+    60.0
+   ]
   },
   "mus.merchant.barrow": {
    "bus": "Music",
@@ -17505,7 +17990,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "f02b4b6bf9"
+   "recipe_hash": "f02b4b6bf9",
+   "phrases": [
+    18.305,
+    42.712,
+    54.915
+   ]
   },
   "mus.shrine.barrow": {
    "bus": "Music",
@@ -17525,7 +18015,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "c8debe7748"
+   "recipe_hash": "c8debe7748",
+   "phrases": [
+    27.0,
+    45.0,
+    63.0
+   ]
   },
   "mus.camp.barrow": {
    "bus": "Music",
@@ -17545,7 +18040,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "9aecaaff92"
+   "recipe_hash": "9aecaaff92",
+   "phrases": [
+    24.0,
+    48.0,
+    64.0
+   ]
   },
   "mus.map.silence": {
    "bus": "Music",
@@ -17565,7 +18065,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "4104e8c453"
+   "recipe_hash": "4104e8c453",
+   "phrases": [
+    20.0,
+    40.0,
+    60.0,
+    80.0
+   ]
   },
   "mus.combat.silence": {
    "bus": "Music",
@@ -17585,7 +18091,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "4b224ac7ae"
+   "recipe_hash": "4b224ac7ae",
+   "phrases": [
+    18.0,
+    36.0,
+    54.0,
+    72.0
+   ]
   },
   "mus.elite.silence": {
    "bus": "Music",
@@ -17605,7 +18117,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "0621b0d78f"
+   "recipe_hash": "0621b0d78f",
+   "phrases": [
+    16.941,
+    33.882,
+    50.824,
+    67.765
+   ]
   },
   "mus.boss.silence": {
    "bus": "Music",
@@ -17625,7 +18143,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "7252392e68"
+   "recipe_hash": "7252392e68",
+   "phrases": [
+    19.2,
+    44.8,
+    64.0,
+    76.8
+   ]
   },
   "mus.event.silence": {
    "bus": "Music",
@@ -17645,7 +18169,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "2bf99a6c55"
+   "recipe_hash": "2bf99a6c55",
+   "phrases": [
+    23.415,
+    46.829,
+    58.537
+   ]
   },
   "mus.merchant.silence": {
    "bus": "Music",
@@ -17665,7 +18194,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "753f02f2e1"
+   "recipe_hash": "753f02f2e1",
+   "phrases": [
+    18.824,
+    47.059,
+    56.471
+   ]
   },
   "mus.shrine.silence": {
    "bus": "Music",
@@ -17685,7 +18219,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "10cded7e65"
+   "recipe_hash": "10cded7e65",
+   "phrases": [
+    27.429,
+    54.857,
+    68.571
+   ]
   },
   "mus.camp.silence": {
    "bus": "Music",
@@ -17705,7 +18244,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "83626aec47"
+   "recipe_hash": "83626aec47",
+   "phrases": [
+    25.263,
+    50.526,
+    63.158
+   ]
   },
   "mus.map.coast": {
    "bus": "Music",
@@ -17725,7 +18269,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "846d8af5e9"
+   "recipe_hash": "846d8af5e9",
+   "phrases": [
+    21.818,
+    43.636,
+    60.0,
+    76.364
+   ]
   },
   "mus.combat.coast": {
    "bus": "Music",
@@ -17745,7 +18295,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "18d72ff97f"
+   "recipe_hash": "18d72ff97f",
+   "phrases": [
+    18.462,
+    36.923,
+    55.385,
+    69.231
+   ]
   },
   "mus.elite.coast": {
    "bus": "Music",
@@ -17765,7 +18321,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "d1957df803"
+   "recipe_hash": "d1957df803",
+   "phrases": [
+    17.455,
+    34.909,
+    52.364,
+    65.455
+   ]
   },
   "mus.boss.coast": {
    "bus": "Music",
@@ -17785,7 +18347,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "b1bb997528"
+   "recipe_hash": "b1bb997528",
+   "phrases": [
+    19.592,
+    44.082,
+    63.673,
+    78.367
+   ]
   },
   "mus.event.coast": {
    "bus": "Music",
@@ -17805,7 +18373,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "1066bd8fff"
+   "recipe_hash": "1066bd8fff",
+   "phrases": [
+    19.286,
+    45.0,
+    57.857
+   ]
   },
   "mus.merchant.coast": {
    "bus": "Music",
@@ -17825,7 +18398,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "3903cd0cd6"
+   "recipe_hash": "3903cd0cd6",
+   "phrases": [
+    20.571,
+    41.143,
+    56.571
+   ]
   },
   "mus.shrine.coast": {
    "bus": "Music",
@@ -17845,7 +18423,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "e6c335a72b"
+   "recipe_hash": "e6c335a72b",
+   "phrases": [
+    22.737,
+    45.474,
+    60.632
+   ]
   },
   "mus.camp.coast": {
    "bus": "Music",
@@ -17865,7 +18448,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "4aed58d2e3"
+   "recipe_hash": "4aed58d2e3",
+   "phrases": [
+    20.377,
+    47.547,
+    61.132
+   ]
   },
   "mus.map.hive": {
    "bus": "Music",
@@ -17885,7 +18473,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "6b68c2c90f"
+   "recipe_hash": "6b68c2c90f",
+   "phrases": [
+    21.429,
+    42.857,
+    58.929,
+    75.0
+   ]
   },
   "mus.combat.hive": {
    "bus": "Music",
@@ -17905,7 +18499,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "dfeca6a691"
+   "recipe_hash": "dfeca6a691",
+   "phrases": [
+    20.27,
+    36.486,
+    52.703,
+    68.919
+   ]
   },
   "mus.elite.hive": {
    "bus": "Music",
@@ -17925,7 +18525,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "75d233b914"
+   "recipe_hash": "75d233b914",
+   "phrases": [
+    19.108,
+    34.395,
+    49.682,
+    64.968
+   ]
   },
   "mus.boss.hive": {
    "bus": "Music",
@@ -17945,7 +18551,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "3ab14a652f"
+   "recipe_hash": "3ab14a652f",
+   "phrases": [
+    17.266,
+    43.165,
+    69.065,
+    82.014
+   ]
   },
   "mus.event.hive": {
    "bus": "Music",
@@ -17965,7 +18577,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "e0ab493624"
+   "recipe_hash": "e0ab493624",
+   "phrases": [
+    18.947,
+    44.211,
+    56.842
+   ]
   },
   "mus.merchant.hive": {
    "bus": "Music",
@@ -17985,7 +18602,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "268f0149cc"
+   "recipe_hash": "268f0149cc",
+   "phrases": [
+    20.168,
+    40.336,
+    55.462
+   ]
   },
   "mus.shrine.hive": {
    "bus": "Music",
@@ -18005,7 +18627,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "0a0167cc09"
+   "recipe_hash": "0a0167cc09",
+   "phrases": [
+    22.222,
+    51.852,
+    66.667
+   ]
   },
   "mus.camp.hive": {
    "bus": "Music",
@@ -18025,7 +18652,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "219d33ca2b"
+   "recipe_hash": "219d33ca2b",
+   "phrases": [
+    26.667,
+    46.667,
+    66.667
+   ]
   },
   "mus.map.sky": {
    "bus": "Music",
@@ -18045,7 +18677,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "b1672f2d83"
+   "recipe_hash": "b1672f2d83",
+   "phrases": [
+    22.5,
+    45.0,
+    60.0,
+    75.0
+   ]
   },
   "mus.combat.sky": {
    "bus": "Music",
@@ -18065,7 +18703,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "f7a8aa9159"
+   "recipe_hash": "f7a8aa9159",
+   "phrases": [
+    20.0,
+    40.0,
+    55.0,
+    70.0
+   ]
   },
   "mus.elite.sky": {
    "bus": "Music",
@@ -18085,7 +18729,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "6e007de3fa"
+   "recipe_hash": "6e007de3fa",
+   "phrases": [
+    18.824,
+    37.647,
+    51.765,
+    65.882
+   ]
   },
   "mus.boss.sky": {
    "bus": "Music",
@@ -18105,7 +18755,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "b0a85b0b11"
+   "recipe_hash": "b0a85b0b11",
+   "phrases": [
+    21.333,
+    42.667,
+    64.0,
+    80.0
+   ]
   },
   "mus.event.sky": {
    "bus": "Music",
@@ -18125,7 +18781,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "908b008d08"
+   "recipe_hash": "908b008d08",
+   "phrases": [
+    26.667,
+    44.444,
+    62.222
+   ]
   },
   "mus.merchant.sky": {
    "bus": "Music",
@@ -18145,7 +18806,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "d8e26b7dab"
+   "recipe_hash": "d8e26b7dab",
+   "phrases": [
+    21.176,
+    42.353,
+    56.471
+   ]
   },
   "mus.shrine.sky": {
    "bus": "Music",
@@ -18165,7 +18831,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "06d7c4096f"
+   "recipe_hash": "06d7c4096f",
+   "phrases": [
+    20.87,
+    52.174,
+    62.609
+   ]
   },
   "mus.camp.sky": {
    "bus": "Music",
@@ -18185,7 +18856,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "6908a2aa8e"
+   "recipe_hash": "6908a2aa8e",
+   "phrases": [
+    28.235,
+    47.059,
+    65.882
+   ]
   },
   "mus.map.mire": {
    "bus": "Music",
@@ -18205,7 +18881,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "31c1a69d25"
+   "recipe_hash": "31c1a69d25",
+   "phrases": [
+    22.5,
+    45.0,
+    60.0,
+    75.0
+   ]
   },
   "mus.combat.mire": {
    "bus": "Music",
@@ -18225,7 +18907,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "54e51bacbe"
+   "recipe_hash": "54e51bacbe",
+   "phrases": [
+    17.308,
+    34.615,
+    51.923,
+    69.231
+   ]
   },
   "mus.elite.mire": {
    "bus": "Music",
@@ -18245,7 +18933,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "336a517180"
+   "recipe_hash": "336a517180",
+   "phrases": [
+    16.364,
+    32.727,
+    49.091,
+    65.455
+   ]
   },
   "mus.boss.mire": {
    "bus": "Music",
@@ -18265,7 +18959,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "57a0c107e0"
+   "recipe_hash": "57a0c107e0",
+   "phrases": [
+    18.367,
+    42.857,
+    67.347,
+    79.592
+   ]
   },
   "mus.event.mire": {
    "bus": "Music",
@@ -18285,7 +18985,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "c936b4e348"
+   "recipe_hash": "c936b4e348",
+   "phrases": [
+    26.471,
+    44.118,
+    61.765
+   ]
   },
   "mus.merchant.mire": {
    "bus": "Music",
@@ -18305,7 +19010,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "cfe9c92b14"
+   "recipe_hash": "cfe9c92b14",
+   "phrases": [
+    21.176,
+    42.353,
+    56.471
+   ]
   },
   "mus.shrine.mire": {
    "bus": "Music",
@@ -18325,7 +19035,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "a7ec6e72c8"
+   "recipe_hash": "a7ec6e72c8",
+   "phrases": [
+    20.69,
+    51.724,
+    62.069
+   ]
   },
   "mus.camp.mire": {
    "bus": "Music",
@@ -18345,7 +19060,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "4bf75c4517"
+   "recipe_hash": "4bf75c4517",
+   "phrases": [
+    28.125,
+    46.875,
+    65.625
+   ]
   },
   "mus.map.garden": {
    "bus": "Music",
@@ -18365,7 +19085,13 @@
    "loop": true,
    "fallback": "mus.map",
    "status": "rendered",
-   "recipe_hash": "8569b4c44b"
+   "recipe_hash": "8569b4c44b",
+   "phrases": [
+    20.455,
+    40.909,
+    61.364,
+    77.727
+   ]
   },
   "mus.combat.garden": {
    "bus": "Music",
@@ -18385,7 +19111,13 @@
    "loop": true,
    "fallback": "mus.combat",
    "status": "rendered",
-   "recipe_hash": "268cdf0660"
+   "recipe_hash": "268cdf0660",
+   "phrases": [
+    19.688,
+    36.562,
+    53.438,
+    70.312
+   ]
   },
   "mus.elite.garden": {
    "bus": "Music",
@@ -18405,7 +19137,13 @@
    "loop": true,
    "fallback": "mus.elite",
    "status": "rendered",
-   "recipe_hash": "89a30ad8e1"
+   "recipe_hash": "89a30ad8e1",
+   "phrases": [
+    18.529,
+    34.412,
+    50.294,
+    66.176
+   ]
   },
   "mus.boss.garden": {
    "bus": "Music",
@@ -18425,7 +19163,13 @@
    "loop": true,
    "fallback": "mus.boss",
    "status": "rendered",
-   "recipe_hash": "46c455673d"
+   "recipe_hash": "46c455673d",
+   "phrases": [
+    18.0,
+    42.0,
+    66.0,
+    81.0
+   ]
   },
   "mus.event.garden": {
    "bus": "Music",
@@ -18445,7 +19189,12 @@
    "loop": true,
    "fallback": "mus.event",
    "status": "rendered",
-   "recipe_hash": "4eece5f9f1"
+   "recipe_hash": "4eece5f9f1",
+   "phrases": [
+    19.2,
+    43.2,
+    57.6
+   ]
   },
   "mus.merchant.garden": {
    "bus": "Music",
@@ -18465,7 +19214,12 @@
    "loop": true,
    "fallback": "mus.merchant",
    "status": "rendered",
-   "recipe_hash": "d22360f405"
+   "recipe_hash": "d22360f405",
+   "phrases": [
+    19.355,
+    38.71,
+    54.194
+   ]
   },
   "mus.shrine.garden": {
    "bus": "Music",
@@ -18485,7 +19239,12 @@
    "loop": true,
    "fallback": "mus.shrine",
    "status": "rendered",
-   "recipe_hash": "06fc0a653e"
+   "recipe_hash": "06fc0a653e",
+   "phrases": [
+    22.857,
+    45.714,
+    62.857
+   ]
   },
   "mus.camp.garden": {
    "bus": "Music",
@@ -18505,7 +19264,12 @@
    "loop": true,
    "fallback": "mus.camp",
    "status": "rendered",
-   "recipe_hash": "383eb56985"
+   "recipe_hash": "383eb56985",
+   "phrases": [
+    20.571,
+    46.286,
+    61.714
+   ]
   },
   "mus.ruler.barrow_king": {
    "bus": "Music",
@@ -18525,7 +19289,13 @@
    "loop": true,
    "fallback": "mus.boss.barrow",
    "status": "rendered",
-   "recipe_hash": "a0fc27e005"
+   "recipe_hash": "a0fc27e005",
+   "phrases": [
+    21.176,
+    42.353,
+    63.529,
+    79.412
+   ]
   },
   "mus.ruler.rat_king": {
    "bus": "Music",
@@ -18545,7 +19315,13 @@
    "loop": true,
    "fallback": "mus.boss.barrow",
    "status": "rendered",
-   "recipe_hash": "ad5fc8fb13"
+   "recipe_hash": "ad5fc8fb13",
+   "phrases": [
+    17.143,
+    42.857,
+    68.571,
+    81.429
+   ]
   },
   "mus.ruler.dead_cart": {
    "bus": "Music",
@@ -18565,7 +19341,13 @@
    "loop": true,
    "fallback": "mus.boss.barrow",
    "status": "rendered",
-   "recipe_hash": "dfee3553cd"
+   "recipe_hash": "dfee3553cd",
+   "phrases": [
+    17.778,
+    44.444,
+    66.667,
+    80.0
+   ]
   },
   "mus.ruler.simmering_matron": {
    "bus": "Music",
@@ -18585,7 +19367,13 @@
    "loop": true,
    "fallback": "mus.boss.baths",
    "status": "rendered",
-   "recipe_hash": "d9f2b9f266"
+   "recipe_hash": "d9f2b9f266",
+   "phrases": [
+    17.349,
+    43.373,
+    65.06,
+    78.072
+   ]
   },
   "mus.ruler.best_families": {
    "bus": "Music",
@@ -18605,7 +19393,13 @@
    "loop": true,
    "fallback": "mus.boss.baths",
    "status": "rendered",
-   "recipe_hash": "2205d1fbf0"
+   "recipe_hash": "2205d1fbf0",
+   "phrases": [
+    18.0,
+    43.2,
+    64.8,
+    79.2
+   ]
   },
   "mus.ruler.great_copper": {
    "bus": "Music",
@@ -18625,7 +19419,13 @@
    "loop": true,
    "fallback": "mus.boss.baths",
    "status": "rendered",
-   "recipe_hash": "6afa864ff8"
+   "recipe_hash": "6afa864ff8",
+   "phrases": [
+    16.615,
+    44.308,
+    66.462,
+    77.538
+   ]
   },
   "mus.ruler.thunder_whale": {
    "bus": "Music",
@@ -18645,7 +19445,13 @@
    "loop": true,
    "fallback": "mus.boss.coast",
    "status": "rendered",
-   "recipe_hash": "30b14db7b6"
+   "recipe_hash": "30b14db7b6",
+   "phrases": [
+    16.364,
+    40.909,
+    65.455,
+    81.818
+   ]
   },
   "mus.ruler.last_prize": {
    "bus": "Music",
@@ -18665,7 +19471,13 @@
    "loop": true,
    "fallback": "mus.boss.coast",
    "status": "rendered",
-   "recipe_hash": "d68a903086"
+   "recipe_hash": "d68a903086",
+   "phrases": [
+    19.592,
+    44.082,
+    63.673,
+    78.367
+   ]
   },
   "mus.ruler.wind_seller": {
    "bus": "Music",
@@ -18685,7 +19497,13 @@
    "loop": true,
    "fallback": "mus.boss.coast",
    "status": "rendered",
-   "recipe_hash": "4e9055023b"
+   "recipe_hash": "4e9055023b",
+   "phrases": [
+    18.701,
+    42.078,
+    65.455,
+    79.481
+   ]
   },
   "mus.ruler.drowned_king": {
    "bus": "Music",
@@ -18705,7 +19523,13 @@
    "loop": true,
    "fallback": "mus.boss.drowned",
    "status": "rendered",
-   "recipe_hash": "e71d9ff07a"
+   "recipe_hash": "e71d9ff07a",
+   "phrases": [
+    24.0,
+    48.0,
+    72.0,
+    84.0
+   ]
   },
   "mus.ruler.bell_below": {
    "bus": "Music",
@@ -18725,7 +19549,13 @@
    "loop": true,
    "fallback": "mus.boss.drowned",
    "status": "rendered",
-   "recipe_hash": "9d875457a8"
+   "recipe_hash": "9d875457a8",
+   "phrases": [
+    25.714,
+    51.429,
+    64.286,
+    77.143
+   ]
   },
   "mus.ruler.mother_of_brine": {
    "bus": "Music",
@@ -18745,7 +19575,13 @@
    "loop": true,
    "fallback": "mus.boss.drowned",
    "status": "rendered",
-   "recipe_hash": "c0b7c0310e"
+   "recipe_hash": "c0b7c0310e",
+   "phrases": [
+    20.769,
+    48.462,
+    69.231,
+    83.077
+   ]
   },
   "mus.ruler.leviathan_ice": {
    "bus": "Music",
@@ -18765,7 +19601,13 @@
    "loop": true,
    "fallback": "mus.boss.fleet",
    "status": "rendered",
-   "recipe_hash": "ecbe5ac736"
+   "recipe_hash": "ecbe5ac736",
+   "phrases": [
+    18.462,
+    46.154,
+    73.846,
+    83.077
+   ]
   },
   "mus.ruler.the_broadside": {
    "bus": "Music",
@@ -18785,7 +19627,13 @@
    "loop": true,
    "fallback": "mus.boss.fleet",
    "status": "rendered",
-   "recipe_hash": "d2ef4a1561"
+   "recipe_hash": "d2ef4a1561",
+   "phrases": [
+    19.394,
+    43.636,
+    63.03,
+    77.576
+   ]
   },
   "mus.ruler.the_shrouds": {
    "bus": "Music",
@@ -18805,7 +19653,13 @@
    "loop": true,
    "fallback": "mus.boss.fleet",
    "status": "rendered",
-   "recipe_hash": "db5e728f14"
+   "recipe_hash": "db5e728f14",
+   "phrases": [
+    18.0,
+    45.0,
+    72.0,
+    81.0
+   ]
   },
   "mus.ruler.anvil_titan": {
    "bus": "Music",
@@ -18825,7 +19679,13 @@
    "loop": true,
    "fallback": "mus.boss.foundry",
    "status": "rendered",
-   "recipe_hash": "e4209d5e87"
+   "recipe_hash": "e4209d5e87",
+   "phrases": [
+    20.0,
+    46.667,
+    66.667,
+    80.0
+   ]
   },
   "mus.ruler.crucible": {
    "bus": "Music",
@@ -18845,7 +19705,13 @@
    "loop": true,
    "fallback": "mus.boss.foundry",
    "status": "rendered",
-   "recipe_hash": "080f26bf1c"
+   "recipe_hash": "080f26bf1c",
+   "phrases": [
+    16.154,
+    40.385,
+    64.615,
+    80.769
+   ]
   },
   "mus.ruler.storm_catcher": {
    "bus": "Music",
@@ -18865,7 +19731,13 @@
    "loop": true,
    "fallback": "mus.boss.foundry",
    "status": "rendered",
-   "recipe_hash": "ddbf37a353"
+   "recipe_hash": "ddbf37a353",
+   "phrases": [
+    17.622,
+    46.993,
+    70.49,
+    82.238
+   ]
   },
   "mus.ruler.antlered_mother": {
    "bus": "Music",
@@ -18885,7 +19757,13 @@
    "loop": true,
    "fallback": "mus.boss.garden",
    "status": "rendered",
-   "recipe_hash": "4519670cb2"
+   "recipe_hash": "4519670cb2",
+   "phrases": [
+    18.462,
+    43.077,
+    67.692,
+    80.0
+   ]
   },
   "mus.ruler.lady_of_the_bower": {
    "bus": "Music",
@@ -18905,7 +19783,13 @@
    "loop": true,
    "fallback": "mus.boss.garden",
    "status": "rendered",
-   "recipe_hash": "d206d09d32"
+   "recipe_hash": "d206d09d32",
+   "phrases": [
+    16.667,
+    43.333,
+    66.667,
+    80.0
+   ]
   },
   "mus.ruler.green_lion": {
    "bus": "Music",
@@ -18925,7 +19809,13 @@
    "loop": true,
    "fallback": "mus.boss.garden",
    "status": "rendered",
-   "recipe_hash": "6052580a82"
+   "recipe_hash": "6052580a82",
+   "phrases": [
+    21.333,
+    42.667,
+    64.0,
+    80.0
+   ]
   },
   "mus.ruler.hive_queen": {
    "bus": "Music",
@@ -18945,7 +19835,13 @@
    "loop": true,
    "fallback": "mus.boss.hive",
    "status": "rendered",
-   "recipe_hash": "47246297d6"
+   "recipe_hash": "47246297d6",
+   "phrases": [
+    20.339,
+    45.763,
+    66.102,
+    81.356
+   ]
   },
   "mus.ruler.procession": {
    "bus": "Music",
@@ -18965,7 +19861,13 @@
    "loop": true,
    "fallback": "mus.boss.hive",
    "status": "rendered",
-   "recipe_hash": "e5f4e6ff80"
+   "recipe_hash": "e5f4e6ff80",
+   "phrases": [
+    17.349,
+    46.265,
+    69.398,
+    80.964
+   ]
   },
   "mus.ruler.cicada_under_the_road": {
    "bus": "Music",
@@ -18985,7 +19887,13 @@
    "loop": true,
    "fallback": "mus.boss.hive",
    "status": "rendered",
-   "recipe_hash": "e99eb29be6"
+   "recipe_hash": "e99eb29be6",
+   "phrases": [
+    17.266,
+    43.165,
+    69.065,
+    82.014
+   ]
   },
   "mus.ruler.mire_mother": {
    "bus": "Music",
@@ -19005,7 +19913,13 @@
    "loop": true,
    "fallback": "mus.boss.mire",
    "status": "rendered",
-   "recipe_hash": "c277cc3e9c"
+   "recipe_hash": "c277cc3e9c",
+   "phrases": [
+    21.687,
+    43.373,
+    65.06,
+    79.518
+   ]
   },
   "mus.ruler.stilt_hall": {
    "bus": "Music",
@@ -19025,7 +19939,13 @@
    "loop": true,
    "fallback": "mus.boss.mire",
    "status": "rendered",
-   "recipe_hash": "e81c4e9750"
+   "recipe_hash": "e81c4e9750",
+   "phrases": [
+    19.091,
+    47.727,
+    66.818,
+    76.364
+   ]
   },
   "mus.ruler.old_heron": {
    "bus": "Music",
@@ -19045,7 +19965,13 @@
    "loop": true,
    "fallback": "mus.boss.mire",
    "status": "rendered",
-   "recipe_hash": "0c800bf197"
+   "recipe_hash": "0c800bf197",
+   "phrases": [
+    20.339,
+    50.847,
+    71.186,
+    81.356
+   ]
   },
   "mus.ruler.burning_lung": {
    "bus": "Music",
@@ -19065,7 +19991,13 @@
    "loop": true,
    "fallback": "mus.boss.pits",
    "status": "rendered",
-   "recipe_hash": "f863421545"
+   "recipe_hash": "f863421545",
+   "phrases": [
+    20.87,
+    48.696,
+    69.565,
+    83.478
+   ]
   },
   "mus.ruler.owner": {
    "bus": "Music",
@@ -19085,7 +20017,13 @@
    "loop": true,
    "fallback": "mus.boss.pits",
    "status": "rendered",
-   "recipe_hash": "fd66612e5e"
+   "recipe_hash": "fd66612e5e",
+   "phrases": [
+    20.87,
+    41.739,
+    62.609,
+    78.261
+   ]
   },
   "mus.ruler.powder_mill": {
    "bus": "Music",
@@ -19105,7 +20043,13 @@
    "loop": true,
    "fallback": "mus.boss.pits",
    "status": "rendered",
-   "recipe_hash": "df0c57db3e"
+   "recipe_hash": "df0c57db3e",
+   "phrases": [
+    16.744,
+    44.651,
+    66.977,
+    78.14
+   ]
   },
   "mus.ruler.saint_unending": {
    "bus": "Music",
@@ -19125,7 +20069,13 @@
    "loop": true,
    "fallback": "mus.boss.pyre",
    "status": "rendered",
-   "recipe_hash": "fe868ba227"
+   "recipe_hash": "fe868ba227",
+   "phrases": [
+    19.2,
+    44.8,
+    64.0,
+    76.8
+   ]
   },
   "mus.ruler.iron_bull": {
    "bus": "Music",
@@ -19145,7 +20095,13 @@
    "loop": true,
    "fallback": "mus.boss.pyre",
    "status": "rendered",
-   "recipe_hash": "6b6092b099"
+   "recipe_hash": "6b6092b099",
+   "phrases": [
+    17.778,
+    44.444,
+    66.667,
+    80.0
+   ]
   },
   "mus.ruler.confessor": {
    "bus": "Music",
@@ -19165,7 +20121,13 @@
    "loop": true,
    "fallback": "mus.boss.pyre",
    "status": "rendered",
-   "recipe_hash": "e98425af49"
+   "recipe_hash": "e98425af49",
+   "phrases": [
+    20.571,
+    48.0,
+    68.571,
+    82.286
+   ]
   },
   "mus.ruler.riven_jarl": {
    "bus": "Music",
@@ -19185,7 +20147,13 @@
    "loop": true,
    "fallback": "mus.boss.rime",
    "status": "rendered",
-   "recipe_hash": "987496087a"
+   "recipe_hash": "987496087a",
+   "phrases": [
+    20.426,
+    45.957,
+    66.383,
+    81.702
+   ]
   },
   "mus.ruler.sleeper_under_the_hold": {
    "bus": "Music",
@@ -19205,7 +20173,13 @@
    "loop": true,
    "fallback": "mus.boss.rime",
    "status": "rendered",
-   "recipe_hash": "68467d36a6"
+   "recipe_hash": "68467d36a6",
+   "phrases": [
+    15.238,
+    38.095,
+    60.952,
+    76.19
+   ]
   },
   "mus.ruler.firstbreaker": {
    "bus": "Music",
@@ -19225,7 +20199,13 @@
    "loop": true,
    "fallback": "mus.boss.rime",
    "status": "rendered",
-   "recipe_hash": "d7ff6ca291"
+   "recipe_hash": "d7ff6ca291",
+   "phrases": [
+    18.228,
+    45.57,
+    68.354,
+    82.025
+   ]
   },
   "mus.ruler.cold_star": {
    "bus": "Music",
@@ -19245,7 +20225,13 @@
    "loop": true,
    "fallback": "mus.boss.silence",
    "status": "rendered",
-   "recipe_hash": "b0c13672bd"
+   "recipe_hash": "b0c13672bd",
+   "phrases": [
+    21.176,
+    42.353,
+    63.529,
+    77.647
+   ]
   },
   "mus.ruler.unspoken_bear": {
    "bus": "Music",
@@ -19265,7 +20251,13 @@
    "loop": true,
    "fallback": "mus.boss.silence",
    "status": "rendered",
-   "recipe_hash": "db302d00cf"
+   "recipe_hash": "db302d00cf",
+   "phrases": [
+    16.0,
+    40.0,
+    64.0,
+    80.0
+   ]
   },
   "mus.ruler.hearth_grandmother": {
    "bus": "Music",
@@ -19285,7 +20277,13 @@
    "loop": true,
    "fallback": "mus.boss.silence",
    "status": "rendered",
-   "recipe_hash": "3e28ec4f83"
+   "recipe_hash": "3e28ec4f83",
+   "phrases": [
+    16.875,
+    45.0,
+    67.5,
+    78.75
+   ]
   },
   "mus.ruler.shattered_god": {
    "bus": "Music",
@@ -19305,7 +20303,13 @@
    "loop": true,
    "fallback": "mus.boss.sky",
    "status": "rendered",
-   "recipe_hash": "b1c2e9e870"
+   "recipe_hash": "b1c2e9e870",
+   "phrases": [
+    20.0,
+    46.667,
+    66.667,
+    80.0
+   ]
   },
   "mus.ruler.wheel_of_thrones": {
    "bus": "Music",
@@ -19325,7 +20329,13 @@
    "loop": true,
    "fallback": "mus.boss.sky",
    "status": "rendered",
-   "recipe_hash": "0f1f080312"
+   "recipe_hash": "0f1f080312",
+   "phrases": [
+    16.0,
+    40.0,
+    64.0,
+    80.0
+   ]
   },
   "mus.ruler.fourfold_beast": {
    "bus": "Music",
@@ -19345,7 +20355,13 @@
    "loop": true,
    "fallback": "mus.boss.sky",
    "status": "rendered",
-   "recipe_hash": "7fa802ae80"
+   "recipe_hash": "7fa802ae80",
+   "phrases": [
+    17.778,
+    47.407,
+    71.111,
+    82.963
+   ]
   },
   "mus.ruler.last_hour": {
    "bus": "Music",
@@ -19365,7 +20381,13 @@
    "loop": true,
    "fallback": "mus.boss.spire",
    "status": "rendered",
-   "recipe_hash": "cbe7b9c401"
+   "recipe_hash": "cbe7b9c401",
+   "phrases": [
+    18.605,
+    44.651,
+    66.977,
+    81.86
+   ]
   },
   "mus.ruler.stilled_college": {
    "bus": "Music",
@@ -19385,7 +20407,13 @@
    "loop": true,
    "fallback": "mus.boss.spire",
    "status": "rendered",
-   "recipe_hash": "eee3a38b80"
+   "recipe_hash": "eee3a38b80",
+   "phrases": [
+    17.561,
+    46.829,
+    70.244,
+    81.951
+   ]
   },
   "mus.ruler.great_refractor": {
    "bus": "Music",
@@ -19405,7 +20433,13 @@
    "loop": true,
    "fallback": "mus.boss.spire",
    "status": "rendered",
-   "recipe_hash": "0cad5ec26e"
+   "recipe_hash": "0cad5ec26e",
+   "phrases": [
+    20.571,
+    48.0,
+    68.571,
+    82.286
+   ]
   },
   "mus.victory": {
    "bus": "Music",
@@ -19423,7 +20457,11 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "8246e814f4"
+   "recipe_hash": "8246e814f4",
+   "phrases": [
+    13.333,
+    20.0
+   ]
   },
   "mus.defeat": {
    "bus": "Music",
@@ -19441,7 +20479,10 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "4f6c5ab3c1"
+   "recipe_hash": "4f6c5ab3c1",
+   "phrases": [
+    18.462
+   ]
   }
  }
 }

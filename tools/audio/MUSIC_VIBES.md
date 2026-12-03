@@ -37,6 +37,18 @@ Every world has eight pieces. They share the world's mode, instruments and motif
 
 Each ruler has its own theme on top of these, built from its world but shaped by what the ruler is (below).
 
+## How music and ambience share a place (Cole, 2026-12-03)
+
+| Where | Mix |
+|---|---|
+| The road (map), events, the abbey and its rooms | Taking turns: the music plays 45 to 90 s, stops at the end of a phrase (fading over 5 s), leaves the ambience alone and 4 dB louder for 20 to 40 s, then returns where it left off. |
+| Fights: ordinary, elite, rulers | Layered: both play all the time, the ambience 8 dB under the music. |
+| Shrines and camps | Ambience forward: the music 6 dB down, the ambience 4 dB up. |
+| Merchant, title | Layered. |
+
+The rules live in `scripts/audio.gd` (MIX_BY_PREFIX; an event can override with a "mix" field). Phrase ends come from
+each piece's sections ("phrases" in data/audio_events.json).
+
 ## The worlds
 
 **The Drowned Kingdom** (act 1). A cathedral kingdom at the bottom of the sea; the bells still ring for the drowned.

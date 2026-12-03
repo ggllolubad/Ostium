@@ -644,6 +644,28 @@ def main():
             R = {"event": ev, "bus": "music", "spec": S, "layers": []}
             used = sorted({"VSCO-2-CE/" + p["inst"] for p in S["parts"].values()})
             render_mod._register(ev, [rel], R, used)
+        _set_phrases({ev: phrases(specs[ev]) for ev, _, _, err in results if not err})
+
+
+def phrases(S):
+    """Section ends in seconds: where the game's "turns" mix may let the music rest."""
+    spb = 60.0 / S["tempo"]
+    out, beats = [], 0.0
+    for sec in S["sections"]:
+        beats += sec["bars"] * S["meter"]
+        out.append(round(beats * spb, 3))
+    return out
+
+
+def _set_phrases(m):
+    import json
+    with open(config.EVENTS_JSON, encoding="utf-8") as f:
+        data = json.load(f)
+    for ev, ph in m.items():
+        if ev in data["events"]:
+            data["events"][ev]["phrases"] = ph
+    with open(config.EVENTS_JSON, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
 
 
 def _report(results):
