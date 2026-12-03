@@ -1,0 +1,62 @@
+world    ruler                                win
+drowned  The Drowned King               17/23  73%
+drowned  The Bell Below                 21/22  95%
+drowned  Mother of Brine                14/20  70%
+mire     The Mire Mother                19/19 100%
+mire     The Stilt Hall                 15/22  68%
+mire     The Old Heron                  17/20  85%
+baths    The Simmering Matron           13/18  72%
+baths    The Best Families              16/20  80%
+baths    The Great Copper                8/19  42%
+pits     The Burning Lung               18/23  78%
+pits     The Owner                      11/20  55%
+pits     The Powder Mill                 8/23  34%
+foundry  The Anvil Titan                 6/12  50%
+foundry  The Crucible                    8/15  53%
+foundry  The Storm-Catcher               7/14  50%
+coast    The Thunder Whale              14/21  66%
+coast    The Last Prize                 14/23  60%
+coast    The Wind-Seller                15/24  62%
+fleet    The Leviathan in the Ice       14/20  70%
+fleet    The Broadside                   9/20  45%
+fleet    The Shrouds                    10/20  50%
+rime     The Riven Jarl                  4/20  20%
+rime     The Sleeper Under the Hold      9/19  47%
+rime     The Firstbreaker                9/16  56%
+barrow   The Barrow King                19/23  82%
+barrow   The Rat King                   18/23  78%
+barrow   The Dead-Cart                  16/22  72%
+hive     The Hive Queen                 10/19  52%
+hive     The Procession                 10/23  43%
+hive     The Cicada Under the Road      18/23  78%
+spire    The Last Hour                  17/23  73%
+spire    The Stilled College            19/22  86%
+spire    The Great Refractor             8/20  40%
+silence  The Cold Star                  14/17  82%
+silence  The Unspoken Bear               9/21  42%
+silence  The Hearth Grandmother         17/21  80%
+pyre     The Saint Unending             10/17  58%
+pyre     The Iron Bull                   8/18  44%
+pyre     The Confessor                  11/19  57%
+garden   The Antlered Mother             8/20  40%
+garden   The Lady of the Bower          12/18  66%
+garden   The Green Lion                 14/17  82%
+sky      The Shattered God              11/16  68%
+sky      The Wheel of Thrones           13/20  65%
+sky      The Fourfold Beast             15/19  78%
+
+drowned   clears  52/72   72%
+mire      clears  51/72   70%
+baths     clears  37/72   51%
+pits      clears  37/72   51%
+foundry   clears  21/72   29%
+coast     clears  43/72   59%
+fleet     clears  33/72   45%
+rime      clears  22/72   30%
+barrow    clears  53/72   73%
+hive      clears  38/72   52%
+spire     clears  44/72   61%
+silence   clears  40/72   55%
+pyre      clears  29/72   40%
+garden    clears  34/72   47%
+sky       clears  39/72   54%

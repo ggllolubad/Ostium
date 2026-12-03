@@ -1,0 +1,62 @@
+world    ruler                                win   adapted
+drowned  The Drowned King               10/12  83%    9/12  75%
+drowned  The Bell Below                 10/10 100%   11/11 100%
+drowned  Mother of Brine                 7/9   77%    6/11  54%
+mire     The Mire Mother                12/12 100%   11/11 100%
+mire     The Stilt Hall                  7/11  63%    9/10  90%
+mire     The Old Heron                   9/10  90%   10/11  90%
+baths    The Simmering Matron            7/8   87%    7/8   87%
+baths    The Best Families               9/11  81%    7/10  70%
+baths    The Great Copper                4/9   44%    2/8   25%
+pits     The Burning Lung               11/11 100%    8/11  72%
+pits     The Owner                       4/8   50%    6/9   66%
+pits     The Powder Mill                 2/11  18%    5/10  50%
+foundry  The Anvil Titan                 3/8   37%    2/7   28%
+foundry  The Crucible                    4/7   57%    2/8   25%
+foundry  The Storm-Catcher               3/6   50%    2/7   28%
+coast    The Thunder Whale               7/11  63%   10/12  83%
+coast    The Last Prize                  6/11  54%    6/11  54%
+coast    The Wind-Seller                 7/12  58%    7/12  58%
+fleet    The Leviathan in the Ice        6/11  54%    6/10  60%
+fleet    The Broadside                   3/10  30%    2/7   28%
+fleet    The Shrouds                     4/10  40%    4/10  40%
+rime     The Riven Jarl                  1/9   11%    3/8   37%
+rime     The Sleeper Under the Hold      3/7   42%    4/7   57%
+rime     The Firstbreaker                4/7   57%    4/7   57%
+barrow   The Barrow King                10/12  83%    9/12  75%
+barrow   The Rat King                    8/12  66%   10/12  83%
+barrow   The Dead-Cart                  11/12  91%   11/12  91%
+hive     The Hive Queen                  6/9   66%    7/11  63%
+hive     The Procession                  3/11  27%    2/11  18%
+hive     The Cicada Under the Road      11/11 100%   11/12  91%
+spire    The Last Hour                  10/11  90%   11/12  91%
+spire    The Stilled College             9/10  90%    9/10  90%
+spire    The Great Refractor             3/10  30%    1/10  10%
+silence  The Cold Star                   8/9   88%    7/9   77%
+silence  The Unspoken Bear               3/11  27%    2/9   22%
+silence  The Hearth Grandmother          9/12  75%    9/11  81%
+pyre     The Saint Unending              2/6   33%    2/6   33%
+pyre     The Iron Bull                   2/9   22%    2/10  20%
+pyre     The Confessor                   2/8   25%    1/9   11%
+garden   The Antlered Mother             4/10  40%    5/11  45%
+garden   The Lady of the Bower           5/9   55%    9/11  81%
+garden   The Green Lion                  8/9   88%    8/8  100%
+sky      The Shattered God               5/9   55%    5/9   55%
+sky      The Wheel of Thrones            7/11  63%    4/9   44%
+sky      The Fourfold Beast              7/9   77%   10/10 100%
+
+drowned   clears  27/36   75%   adapted  26/36   72%
+mire      clears  28/36   77%   adapted  30/36   83%
+baths     clears  20/36   55%   adapted  16/36   44%
+pits      clears  17/36   47%   adapted  19/36   52%
+foundry   clears  10/36   27%   adapted   6/36   16%
+coast     clears  20/36   55%   adapted  23/36   63%
+fleet     clears  13/36   36%   adapted  12/36   33%
+rime      clears   8/36   22%   adapted  11/36   30%
+barrow    clears  29/36   80%   adapted  30/36   83%
+hive      clears  20/36   55%   adapted  20/36   55%
+spire     clears  22/36   61%   adapted  21/36   58%
+silence   clears  20/36   55%   adapted  18/36   50%
+pyre      clears   6/36   16%   adapted   5/36   13%
+garden    clears  17/36   47%   adapted  22/36   61%
+sky       clears  19/36   52%   adapted  19/36   52%
