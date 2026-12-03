@@ -3,30 +3,18 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 75,
- "note": "Round 6: a metallic twang now rings after the point goes in (the blade's ring plus a small buckler ring), so it reads as steel.",
+ "note": "Round 7: every take built from your 4-star pierce_03, keeping its metallic ring.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
    "regions": [
     [
-     4.32,
-     4.5
-    ],
-    [
-     4.32,
-     4.5
-    ],
-    [
      6.32,
      6.5
-    ],
-    [
-     4.32,
-     4.5
     ]
    ],
    "pitch": [
-    0,
+    0.5,
     1.5
    ],
    "chain": [

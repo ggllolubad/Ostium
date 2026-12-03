@@ -3,12 +3,12 @@
  "bus": "sfx",
  "variants": 3,
  "seed": 76,
- "note": "Round 6: mostly the whip whooshing through the air, ending in a lighter, softer snap (not the tearing crack).",
+ "note": "Round 7: your 4-star whoosh-and-snap takes, cut to about half the length (the whoosh now starts close to the strike).",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
    "region": [
-    0.0,
+    0.22,
     0.5
    ],
    "pitch": [
@@ -37,7 +37,7 @@
     0.49,
     0.75
    ],
-   "start": 0.47,
+   "start": 0.25,
    "gain_db": -9,
    "pitch": [
     -3,
@@ -70,6 +70,6 @@
    "release": 60
   }
  ],
- "max_len": 0.8,
+ "max_len": 0.48,
  "fade_out": 0.1
 }

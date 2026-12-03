@@ -810,7 +810,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "f3f6e4ddb4"
+   "recipe_hash": "9eedd22193"
   },
   "hit.blade": {
    "bus": "SFX",
@@ -818,9 +818,7 @@
    "tier": 1,
    "files": [
     "hit/blade/blade_01.wav",
-    "hit/blade/blade_02.wav",
-    "hit/blade/blade_03.wav",
-    "hit/blade/blade_04.wav"
+    "hit/blade/blade_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -831,7 +829,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "hit.physical",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "b8a18e2e45"
   },
   "hit.pierce": {
@@ -854,7 +852,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "a1dcb9ff6a"
+   "recipe_hash": "8b4efa10a0"
   },
   "hit.claw": {
    "bus": "SFX",
@@ -862,9 +860,7 @@
    "tier": 1,
    "files": [
     "hit/claw/claw_01.wav",
-    "hit/claw/claw_02.wav",
-    "hit/claw/claw_03.wav",
-    "hit/claw/claw_04.wav"
+    "hit/claw/claw_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -875,7 +871,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "hit.physical",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "cb806917be"
   },
   "hit.bite": {
@@ -898,7 +894,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "d56ee5de40"
+   "recipe_hash": "800d4806ec"
   },
   "hit.lash": {
    "bus": "SFX",
@@ -919,7 +915,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "72cc2c8763"
+   "recipe_hash": "d849721ef7"
   },
   "hit.blocked": {
    "bus": "SFX",

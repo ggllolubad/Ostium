@@ -51,6 +51,8 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   blunt wants a plain, dull, natural thud. A bite is a sharp chomp with no thud under it. Steel weapons need an
   audible metallic ring to read as metal. A lash is mostly the whoosh through the air; the raw whip crack reads as
   tearing a sheet.
+- From round 6 (2026-12-03): rolling a thud off at about 2 kHz reads as heard from another room (keep about 6 kHz);
+  a 0.14 s bite reads as insignificant (about 0.25 s, with a follow-through); lash about 0.4 s, not 0.6.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

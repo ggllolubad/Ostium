@@ -105,5 +105,10 @@
   }
  ],
  "max_len": 0.4,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "claw_01",
+  "claw_03"
+ ]
 }

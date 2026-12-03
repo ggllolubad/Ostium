@@ -89,5 +89,10 @@
   }
  ],
  "max_len": 0.5,
- "fade_out": 0.1
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "blade_01",
+  "blade_03"
+ ]
 }

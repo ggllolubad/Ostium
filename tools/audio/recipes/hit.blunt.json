@@ -2,8 +2,8 @@
  "event": "hit.blunt",
  "bus": "sfx",
  "variants": 4,
- "seed": 71,
- "note": "Round 6: a plain, dull thud. No saturation or compression (that was the squashed, static feel) and no crack on top; the highs are rolled off so it lands soft and heavy.",
+ "seed": 81,
+ "note": "Round 7: same plain thud, but no longer muffled: the high cut is opened from about 2 kHz to 6 kHz so it sounds in the room with you.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -40,7 +40,7 @@
     },
     {
      "fx": "lpf",
-     "hz": 2200
+     "hz": 6500
     }
    ]
   },
@@ -70,10 +70,6 @@
      "hz": 120
     },
     {
-     "fx": "lpf",
-     "hz": 3000
-    },
-    {
      "fx": "env",
      "attack": 0,
      "hold": 0.06,
@@ -81,15 +77,17 @@
     },
     {
      "fx": "lpf",
-     "hz": 2200
+     "hz": 6500
     }
    ]
   }
  ],
  "chain": [
   {
-   "fx": "lpf",
-   "hz": 3000
+   "fx": "peak",
+   "hz": 1400,
+   "db": 2,
+   "q": 0.9
   }
  ],
  "max_len": 0.6,

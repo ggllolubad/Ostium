@@ -2,15 +2,15 @@
  "event": "hit.bite",
  "bus": "sfx",
  "variants": 4,
- "seed": 74,
- "note": "Round 6: the thud is gone; a sharp, tight chomp of teeth with a fast, short tail.",
+ "seed": 82,
+ "note": "Round 7: longer and weightier (about 0.3 s): the teeth snap shut, then grind a second time, with a bone crack underneath.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
    "regions": [
     [
      0.665,
-     0.96
+     1.08
     ]
    ],
    "pitch": [
@@ -25,13 +25,83 @@
     },
     {
      "fx": "hpf",
-     "hz": 350
+     "hz": 200
     },
     {
      "fx": "peak",
      "hz": 3000,
-     "db": 4,
+     "db": 3,
      "q": 1.0
+    },
+    {
+     "fx": "peak",
+     "hz": 450,
+     "db": 2,
+     "q": 1.0
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.09,
+     "decay": 0.28,
+     "curve": 1.6
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
+   "regions": [
+    [
+     9.955,
+     10.24
+    ]
+   ],
+   "start": 0.09,
+   "gain_db": -10,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -12,
+     "tail": false
+    },
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.18
+    }
+   ],
+   "only": [
+    1,
+    3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": "hit:*",
+   "hit0": 3,
+   "len": 0.16,
+   "gain_db": -8,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
     },
     {
      "fx": "env",
@@ -51,6 +121,6 @@
    "release": 50
   }
  ],
- "max_len": 0.22,
+ "max_len": 0.38,
  "fade_out": 0.08
 }
