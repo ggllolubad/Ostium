@@ -2600,6 +2600,12 @@
 "n": 2
 },
 {
+"t": "dmg",
+"n": 3,
+"bonus": true,
+"if": "t.spectrum>0"
+},
+{
 "t": "apply",
 "n": 2,
 "e": "water",
@@ -2613,7 +2619,7 @@
 "to": "adjacent"
 }
 ],
-"text": "Deal 2. Apply 2 Water to the target and 1 to the foes beside it.",
+"text": "Deal 2, or 5 if the target already carries a course. Apply 2 Water to the target and 1 to the foes beside it.",
 "cls": "alchemist",
 "use": [
 2,
@@ -2630,11 +2636,17 @@
 "attr": "stable",
 "art": "al_brine_splash",
 "up": {
-"text": "Deal 3. Apply 3 Water to the target and 1 to the foes beside it.",
+"text": "Deal 3, or 6 if the target already carries a course. Apply 3 Water to the target and 1 to the foes beside it.",
 "fx": [
 {
 "t": "dmg",
 "n": 3
+},
+{
+"t": "dmg",
+"n": 3,
+"bonus": true,
+"if": "t.spectrum>0"
 },
 {
 "t": "apply",
@@ -7227,7 +7239,7 @@
 },
 "bw_k_bar_the_door": {
 "name": "Bar the Door",
-"cost": 1,
+"cost": 0,
 "rarity": "K",
 "target": "ally_other",
 "fx": [
@@ -7430,9 +7442,16 @@
 {
 "t": "block",
 "n": 6
+},
+{
+"t": "status",
+"n": 1,
+"s": "fortify",
+"to": "self",
+"if": "!targeted"
 }
 ],
-"text": "Gain 6 Block.",
+"text": "Gain 6 Block. If no foe means to strike you, Fortify.",
 "cls": "bulwark",
 "use": [
 1,
@@ -7443,11 +7462,18 @@
 "cat": "physical",
 "art": "bw_brace",
 "up": {
-"text": "Gain 8 Block.",
+"text": "Gain 8 Block. If no foe means to strike you, Fortify.",
 "fx": [
 {
 "t": "block",
 "n": 8
+},
+{
+"t": "status",
+"n": 1,
+"s": "fortify",
+"to": "self",
+"if": "!targeted"
 }
 ]
 },
@@ -12223,10 +12249,23 @@
 },
 {
 "t": "dmg",
-"n": 5
+"n": 4
+},
+{
+"t": "dmg",
+"n": 4,
+"bonus": true,
+"if": "moved"
+},
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self",
+"if": "moved"
 }
 ],
-"text": "Advance 1. Deal 5.",
+"text": "Advance 1. Deal 4. If you have moved this round, deal 4 more and gain 1 Momentum.",
 "cls": "duelist",
 "use": [
 2,
@@ -12239,7 +12278,7 @@
 ],
 "art": "du_lunge",
 "up": {
-"text": "Advance 1. Deal 7.",
+"text": "Advance 1. Deal 6. If you have moved this round, deal 4 more and gain 1 Momentum.",
 "fx": [
 {
 "t": "advance",
@@ -12247,7 +12286,20 @@
 },
 {
 "t": "dmg",
-"n": 7
+"n": 6
+},
+{
+"t": "dmg",
+"n": 4,
+"bonus": true,
+"if": "moved"
+},
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self",
+"if": "moved"
 }
 ]
 },
@@ -21843,6 +21895,10 @@
 "target": "enemy",
 "fx": [
 {
+"t": "dmg",
+"n": 3
+},
+{
 "t": "apply",
 "n": 3,
 "e": "toxin"
@@ -21853,7 +21909,7 @@
 "e": "void"
 }
 ],
-"text": "Apply 3 Toxin and 1 Void.",
+"text": "Deal 3. Apply 3 Toxin and 1 Void.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -21869,8 +21925,12 @@
 "attr": "stable",
 "art": "graveyard_dirt",
 "up": {
-"text": "Apply 4 Toxin and 1 Void.",
+"text": "Deal 4. Apply 4 Toxin and 1 Void.",
 "fx": [
+{
+"t": "dmg",
+"n": 4
+},
 {
 "t": "apply",
 "n": 4,
@@ -31158,7 +31218,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 4,
+"per": "held_kinds",
+"k": 1,
+"max": 8
 },
 {
 "t": "give",
@@ -31167,7 +31230,7 @@
 "attr": "stable"
 }
 ],
-"text": "Deal 5. Give 1 stack of your largest held course to the target.",
+"text": "Deal 4, plus 1 per different course you hold, up to 8. Give 1 stack of your largest held course to the target.",
 "cls": "vessel",
 "use": [
 2,
@@ -31181,11 +31244,14 @@
 ],
 "art": "ve_open_hand",
 "up": {
-"text": "Deal 7. Give 1 stack of your largest held course to the target.",
+"text": "Deal 6, plus 1 per different course you hold, up to 10. Give 1 stack of your largest held course to the target.",
 "fx": [
 {
 "t": "dmg",
-"n": 7
+"n": 6,
+"per": "held_kinds",
+"k": 1,
+"max": 10
 },
 {
 "t": "give",
@@ -31203,16 +31269,20 @@
 "name": "Reliquary",
 "cost": 1,
 "rarity": "S",
-"target": "self",
+"target": "adjacent_ally",
 "fx": [
 {
 "t": "block",
-"n": 4,
+"n": 3,
 "per": "held_kinds",
 "k": 1
+},
+{
+"t": "ward",
+"n": 3
 }
 ],
-"text": "Gain 4 Block, plus 1 per different course you hold.",
+"text": "An adjacent hero gains 3 Block and 3 Ward, plus 1 Block per different course you hold.",
 "cls": "vessel",
 "use": [
 1,
@@ -31223,13 +31293,17 @@
 "cat": "physical",
 "art": "ve_bear_it",
 "up": {
-"text": "Gain 6 Block, plus 1 per different course you hold.",
+"text": "An adjacent hero gains 4 Block and 4 Ward, plus 1 Block per different course you hold.",
 "fx": [
 {
 "t": "block",
-"n": 6,
+"n": 4,
 "per": "held_kinds",
 "k": 1
+},
+{
+"t": "ward",
+"n": 4
 }
 ]
 },
@@ -31294,12 +31368,14 @@
 "attr": "stable"
 },
 {
-"t": "block",
-"n": 2,
-"to": "self"
+"t": "dmg",
+"n": 0,
+"per": "consumed",
+"k": 2,
+"max": 8
 }
 ],
-"text": "Give up to 4 stacks of your largest held course to the target. Gain 2 Block.",
+"text": "Give up to 4 stacks of your largest held course to the target. Deal 2 per stack given, up to 8.",
 "cls": "vessel",
 "use": [
 2,
@@ -31313,7 +31389,7 @@
 ],
 "art": "ve_give_back",
 "up": {
-"text": "Give up to 5 stacks of your largest held course to the target. Gain 3 Block.",
+"text": "Give up to 5 stacks of your largest held course to the target. Deal 2 per stack given, up to 10.",
 "fx": [
 {
 "t": "give",
@@ -31322,9 +31398,11 @@
 "attr": "stable"
 },
 {
-"t": "block",
-"n": 3,
-"to": "self"
+"t": "dmg",
+"n": 0,
+"per": "consumed",
+"k": 2,
+"max": 10
 }
 ]
 },

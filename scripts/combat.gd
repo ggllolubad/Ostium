@@ -1981,9 +1981,9 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if t.get("key", "") == "vessel":
 		_hold(s, t, e, n)   # the body rule: courses settle on the Vessel's skin and wait
 		return
-	# test rule (2026-12-02, off by default): the Vessel's tithe; a course another hero lays on a foe also settles
-	# 1 stack on the Vessel, so he fills from the company's own play
-	if RULES.get("vessel_tithe", false) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
+	# the Vessel's Tithe (Cole, 2026-12-02): a course another hero lays on a foe also settles 1 stack on the Vessel,
+	# so he fills from the company's own play (usage study: rounds starting empty-handed 64% -> 31%)
+	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
 		for hv in s.heroes:
 			if hv.get("key", "") == "vessel" and not hv.dead:
 				_hold(s, hv, e, 1)

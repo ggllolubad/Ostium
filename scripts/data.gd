@@ -68,6 +68,7 @@ const KEYWORDS := {
 	"Grit": "Hits a hero can survive at Death's Door. Refreshes each fight.",
 	"Thorns": "An attacker takes this much damage each time it hits. Halves at round end.",
 	"Fortify": "Block does not clear at the start of the round while Fortify lasts.",
+	"Tithe": "The Vessel's calling: whenever another hero lays a course on a foe, the Vessel holds 1 stack of it.",
 	"Anchor": "Cannot be moved while Anchor lasts.",
 	"Dodge": "Avoids the next hit. Each stack is one hit; clears at round end.",
 	"Attuned": "The Elementalist's current course. Attuned cards apply it.",
