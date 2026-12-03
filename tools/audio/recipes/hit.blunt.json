@@ -2,8 +2,8 @@
  "event": "hit.blunt",
  "bus": "sfx",
  "variants": 4,
- "seed": 61,
- "note": "Round 5: same solid thud, about 3.5 dB quieter and with less of the deepest low end, which is what made it feel loud.",
+ "seed": 71,
+ "note": "Round 6: a plain, dull thud. No saturation or compression (that was the squashed, static feel) and no crack on top; the highs are rolled off so it lands soft and heavy.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -33,43 +33,14 @@
      "db": -3
     },
     {
-     "fx": "peak",
-     "hz": 180,
-     "db": 2,
-     "q": 0.8
-    },
-    {
      "fx": "env",
      "attack": 0,
      "hold": 0.12,
      "decay": 0.42
-    }
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "region": "hit:*",
-   "hit0": 2,
-   "len": 0.2,
-   "gain_db": -2,
-   "start": 0.001,
-   "pitch": [
-    -5,
-    -3
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 350
     },
     {
      "fx": "lpf",
-     "hz": 7000
-    },
-    {
-     "fx": "fade",
-     "in": 0.001,
-     "out": 0.08
+     "hz": 2200
     }
    ]
   },
@@ -107,27 +78,18 @@
      "attack": 0,
      "hold": 0.06,
      "decay": 0.3
+    },
+    {
+     "fx": "lpf",
+     "hz": 2200
     }
    ]
   }
  ],
  "chain": [
   {
-   "fx": "comp",
-   "thresh": -20,
-   "ratio": 5,
-   "attack": 12,
-   "release": 80
-  },
-  {
-   "fx": "sat",
-   "drive": 4
-  },
-  {
-   "fx": "peak",
-   "hz": 2500,
-   "db": 2,
-   "q": 1.0
+   "fx": "lpf",
+   "hz": 3000
   }
  ],
  "max_len": 0.6,

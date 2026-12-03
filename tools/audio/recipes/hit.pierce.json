@@ -2,8 +2,8 @@
  "event": "hit.pierce",
  "bus": "sfx",
  "variants": 4,
- "seed": 63,
- "note": "Round 5: every take modelled on your 4-star pierce_04: a little darker and with more body behind the point.",
+ "seed": 75,
+ "note": "Round 6: a metallic twang now rings after the point goes in (the blade's ring plus a small buckler ring), so it reads as steel.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
@@ -108,6 +108,71 @@
      "decay": 0.14
     }
    ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "regions": [
+    [
+     4.32,
+     4.75
+    ],
+    [
+     6.32,
+     6.75
+    ]
+   ],
+   "gain_db": -6,
+   "pitch": [
+    0,
+    2
+   ],
+   "start": 0.01,
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.4
+    },
+    {
+     "fx": "hpf",
+     "hz": 1200
+    },
+    {
+     "fx": "peak",
+     "hz": 3500,
+     "db": 3,
+     "q": 2.0
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.03,
+     "decay": 0.35
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": "hit:*",
+   "hit0": 5,
+   "len": 0.35,
+   "gain_db": -12,
+   "pitch": [
+    2,
+    4
+   ],
+   "start": 0.015,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 900
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.3
+    }
+   ]
   }
  ],
  "chain": [
@@ -123,6 +188,6 @@
    "drive": 3
   }
  ],
- "max_len": 0.3,
- "fade_out": 0.06
+ "max_len": 0.45,
+ "fade_out": 0.12
 }

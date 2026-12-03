@@ -47,6 +47,10 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
   any thud under a blade must stay out of the low end (it reads as a boom); whip cracks need the hiss above about
   6 kHz rolled off (otherwise "staticy"). Best-rated: pierce with some body behind the point, claw as a mid-range
   nail scrape (about 2 kHz).
+- From round 5 (2026-12-03): saturation and heavy compression on a blunt thud read as "compressed and static";
+  blunt wants a plain, dull, natural thud. A bite is a sharp chomp with no thud under it. Steel weapons need an
+  audible metallic ring to read as metal. A lash is mostly the whoosh through the air; the raw whip crack reads as
+  tearing a sheet.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

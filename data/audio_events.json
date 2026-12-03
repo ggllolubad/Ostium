@@ -810,7 +810,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "9b075a58f0"
+   "recipe_hash": "f3f6e4ddb4"
   },
   "hit.blade": {
    "bus": "SFX",
@@ -832,7 +832,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "e747dbd418"
+   "recipe_hash": "b8a18e2e45"
   },
   "hit.pierce": {
    "bus": "SFX",
@@ -854,7 +854,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "2b8bc43ccd"
+   "recipe_hash": "a1dcb9ff6a"
   },
   "hit.claw": {
    "bus": "SFX",
@@ -876,7 +876,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "8041feb1ee"
+   "recipe_hash": "cb806917be"
   },
   "hit.bite": {
    "bus": "SFX",
@@ -898,7 +898,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "e849748a21"
+   "recipe_hash": "d56ee5de40"
   },
   "hit.lash": {
    "bus": "SFX",
@@ -919,7 +919,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "4ba9c9af3f"
+   "recipe_hash": "72cc2c8763"
   },
   "hit.blocked": {
    "bus": "SFX",

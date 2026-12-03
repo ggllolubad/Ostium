@@ -2,8 +2,8 @@
  "event": "hit.blade",
  "bus": "sfx",
  "variants": 4,
- "seed": 62,
- "note": "Round 5: the boom in the middle is gone; the thud under the cut is cut back hard and kept above the low end, so the metal edge leads.",
+ "seed": 72,
+ "note": "Round 6: every take built from your 4-star blade_01 cut, varied in pitch.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
@@ -11,23 +11,11 @@
     [
      4.32,
      4.8
-    ],
-    [
-     6.32,
-     6.8
-    ],
-    [
-     8.43,
-     8.91
-    ],
-    [
-     10.8,
-     11.28
     ]
    ],
    "pitch": [
-    -2,
-    0
+    -2.5,
+    0.5
    ],
    "chain": [
     {

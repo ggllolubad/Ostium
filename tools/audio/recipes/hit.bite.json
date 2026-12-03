@@ -2,8 +2,8 @@
  "event": "hit.bite",
  "bus": "sfx",
  "variants": 4,
- "seed": 65,
- "note": "Round 5: every take built from your 3-star bite_01 crunch, varied in pitch and weight. This is the thinnest source in the bundle; if it still falls short, it needs new recordings rather than more processing.",
+ "seed": 74,
+ "note": "Round 6: the thud is gone; a sharp, tight chomp of teeth with a fast, short tail.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
@@ -19,56 +19,25 @@
    ],
    "chain": [
     {
+     "fx": "trim",
+     "db": -12,
+     "tail": false
+    },
+    {
      "fx": "hpf",
-     "hz": 180
+     "hz": 350
     },
     {
      "fx": "peak",
-     "hz": 2500,
-     "db": 3,
+     "hz": 3000,
+     "db": 4,
      "q": 1.0
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.06,
-     "decay": 0.2
-    }
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "region": "every:3.0:0",
-   "sub": "hit:1",
-   "len": 0.7,
-   "takes": [
-    3
-   ],
-   "gain_db": -7,
-   "pitch": [
-    -1.5,
-    1.0
-   ],
-   "chain": [
-    {
-     "fx": "trim",
-     "db": -14,
-     "tail": false
-    },
-    {
-     "fx": "hpf",
-     "hz": 140
-    },
-    {
-     "fx": "lowshelf",
-     "hz": 90,
-     "db": -3
-    },
-    {
-     "fx": "env",
-     "attack": 0,
      "hold": 0.03,
-     "decay": 0.18
+     "decay": 0.12
     }
    ]
   }
@@ -76,16 +45,12 @@
  "chain": [
   {
    "fx": "comp",
-   "thresh": -18,
-   "ratio": 4,
-   "attack": 10,
-   "release": 70
-  },
-  {
-   "fx": "sat",
-   "drive": 3
+   "thresh": -20,
+   "ratio": 3,
+   "attack": 8,
+   "release": 50
   }
  ],
- "max_len": 0.4,
+ "max_len": 0.22,
  "fade_out": 0.08
 }
