@@ -15347,8 +15347,7 @@
    "desc": "the garth: wind over stone, distant bell, brazier",
    "tier": 1,
    "files": [
-    "amb/abbey/abbey_01.ogg",
-    "amb/abbey/abbey_02.ogg"
+    "amb/abbey/abbey_01.ogg"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -15359,7 +15358,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "5da548973e"
   },
   "amb.abbey.smithy": {
