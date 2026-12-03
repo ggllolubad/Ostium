@@ -245,6 +245,31 @@ E["talos_sentinel"]["hp"] = 100                                                 
 E["the_gardener"]["intents"]["tend"]["fx"][0]["n"] = 6
 E["the_gardener"]["intents"]["tend"]["text"] = "Every foe: heals 6; gains 3 Ward"                       # 8
 
+# ---------------------------------------------------------------- numbers, third sweep
+# The Jarl's and the Confessor's rooms carry the heaviest escorts of any ruler (84 and 80 HP of escort, with armour):
+# a lighter second escort each. The rest still under the band lose HP; the rest still over it hit harder.
+
+
+def escort(ruler, old, new):
+    for r in ENC["rooms"]:
+        if r["tier"] == "boss" and ruler in r["enemies"]:
+            r["enemies"] = [new if x == old else x for x in r["enemies"]]
+
+
+escort("riven_jarl", "fissure_worm", "rime_thrall")       # the worm's burst from the ice was half the wipe
+escort("confessor", "pyre_knight", "scold")
+E["powder_mill"]["hp"] = 270                               # 300: 7/23
+E["iron_bull"]["hp"] = 275                                 # 300: 6/18
+E["great_refractor"]["hp"] = 255                           # 280: 7/20
+E["procession"]["hp"] = 280                                # 300: 9/23
+hit("mire_mother", "gulp", 24, "24 to the front hero")     # 21: still 19/19
+hit("mire_mother", "weed", 10, "10 and Anchored to the rearmost hero; drags them forward 3")   # 7
+E["mire_mother"]["intents"]["lullaby"]["fx"] = [{"t": "stress", "n": 8}]
+E["mire_mother"]["intents"]["lullaby"]["text"] = "8 stress to every hero"                    # 6
+hit("bell_below", "clapper", 10, "10 twice to the two front heroes")                          # 8 twice: 21/22
+hit("dead_cart", "hook", 16, "16 to the front hero")                                          # 14: 20/22
+hit("dead_cart", "seize", 8, "8, Anchored and 2 Toxin to the rearmost hero; drags them forward 3")   # 6
+
 json.dump(E, open(EP, "w"), indent=0)
 json.dump(ENC, open(RP, "w"), indent=0)
 print("ruler pass applied")

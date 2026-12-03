@@ -2339,7 +2339,7 @@
 "name": "The Confessor",
 "desc": "The confessional hears your sins from across the nave.",
 "enemies": [
-"pyre_knight",
+"scold",
 "recanter",
 "confessor"
 ],
@@ -2523,7 +2523,7 @@
 "enemies": [
 "obsidian_maiden",
 "riven_jarl",
-"fissure_worm"
+"rime_thrall"
 ],
 "room": "rime_boss",
 "tier": "boss",

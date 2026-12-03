@@ -271,6 +271,12 @@ func fight(n: Dictionary, idx: int, kind: String, hp_mult = 1.0) -> void:
 				stats.conj[ev.text] = int(stats.conj.get(ev.text, 0)) + 1
 			elif ev.t == "status" and String(ev.get("text", "")).begins_with("VIRTUE"):
 				stats.virtues.append(ev.text)
+		if arg("logfight", "") != "" and enc.name == arg("logfight", ""):
+			print("-- round %d" % rounds)
+			for line in s.log:
+				print("   ", line)
+			for hh in s.heroes:
+				print("    %s hp %d stress %d" % [hh.name, hh.hp, hh.stress])
 		s.events = []
 		s.log = []
 	if s.outcome == "":

@@ -2155,7 +2155,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 6
+"n": 8
 },
 {
 "t": "pull",
@@ -2173,7 +2173,7 @@
 "attr": "stable"
 }
 ],
-"text": "6, Anchored and 2 Toxin to the rearmost hero; drags them forward 3"
+"text": "8, Anchored and 2 Toxin to the rearmost hero; drags them forward 3"
 },
 "hook": {
 "name": "Carter's Hook",
@@ -2182,10 +2182,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 14
+"n": 16
 }
 ],
-"text": "14 to the front hero"
+"text": "16 to the front hero"
 },
 "raise": {
 "name": "Raise from the Heap",
@@ -8871,11 +8871,11 @@
 "fx": [
 {
 "t": "dmg",
-"n": 8,
+"n": 10,
 "times": 2
 }
 ],
-"text": "8 twice to the two front heroes"
+"text": "10 twice to the two front heroes"
 }
 },
 "ai": [
@@ -18230,7 +18230,7 @@
 "procession": {
 "name": "The Procession",
 "tier": "boss",
-"hp": 300,
+"hp": 280,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -20418,10 +20418,10 @@
 "fx": [
 {
 "t": "stress",
-"n": 6
+"n": 8
 }
 ],
-"text": "6 stress to every hero"
+"text": "8 stress to every hero"
 },
 "gulp": {
 "name": "Gulp",
@@ -20430,10 +20430,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 21
+"n": 24
 }
 ],
-"text": "21 to the front hero"
+"text": "24 to the front hero"
 },
 "weed": {
 "name": "Drowning Weed",
@@ -20442,7 +20442,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 7
+"n": 10
 },
 {
 "t": "pull",
@@ -20454,7 +20454,7 @@
 "s": "anchor"
 }
 ],
-"text": "7 and Anchored to the rearmost hero; drags them forward 3"
+"text": "10 and Anchored to the rearmost hero; drags them forward 3"
 },
 "spit": {
 "name": "Spit the Offerings",
@@ -23254,7 +23254,7 @@
 "powder_mill": {
 "name": "The Powder Mill",
 "tier": "boss",
-"hp": 300,
+"hp": 270,
 "armor": 4,
 "span": 2,
 "ranks": [
@@ -23697,7 +23697,7 @@
 "iron_bull": {
 "name": "The Iron Bull",
 "tier": "boss",
-"hp": 300,
+"hp": 275,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -35215,7 +35215,7 @@
 "great_refractor": {
 "name": "The Great Refractor",
 "tier": "boss",
-"hp": 280,
+"hp": 255,
 "armor": 3,
 "span": 2,
 "ranks": [
