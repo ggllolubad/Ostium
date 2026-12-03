@@ -162,6 +162,38 @@ set_trait("fourfold_beast", {"on": "hit", "name": "It Watches",
     "fx": [{"t": "stress", "n": 3}, {"t": "stress", "n": 3, "if": "t.mark>0"}, {"t": "apply", "n": 1, "e": "lightning", "attr": "volatile", "if": "t.mark>0"}]})
 idea("fourfold_beast", "Each face watches one rank and Marks it; strike it from the ranks it is not watching. Void is its weakness; Ward before the void faces.")
 
+# ---------------------------------------------------------------- numbers, after the mechanics (step 5)
+# From the first sweep after the changes above (Door I, 8 companies): rulers still under about 30% lose HP, rulers over
+# about 85% gain it, toward a 45-75% band. The Drowned King stays easy as the first door (Cole). Values: was -> now.
+NUMBERS = {
+    "riven_jarl": {"hp": 245, "armor": 2},      # 280, armour 3: still 1/13 with the Ward trimmed
+    "confessor": {"hp": 240},                   # 270: 12/46
+    "antlered_mother": {"hp": 270},             # 300: 3/14
+    "mire_mother": {"hp": 330},                 # 290: 14/14
+    "cold_star": {"hp": 330},                   # 290: 14/14
+    "shattered_god": {"hp": 350},               # 310: 13/14; the last ruler, no weakness, should be among the hardest
+    "fourfold_beast": {"hp": 320},              # 290: 41/46
+    "last_hour": {"hp": 330},                   # 300: 14/16
+    "barrow_king": {"hp": 320},                 # 290: 13/15
+    "dead_cart": {"hp": 300},                   # 270: 53/61
+    "burning_lung": {"hp": 330},                # 300: 12/14
+    "saint_unending": {"hp": 315},              # 285: 11/13
+    "cicada_under_the_road": {"hp": 310},       # 280: 49/58
+    "old_heron": {"hp": 290},                   # 260: 44/53
+    "green_lion": {"hp": 310},                  # 290: 43/48
+}
+for k, v in NUMBERS.items():
+    E[k].update(v)
+# the Antlered Mother's regrowth 8 -> 6; the Green Lion's 10 -> 14 (both answered by fire)
+for t in E["antlered_mother"]["traits"]:
+    if t["name"] == "The Garden's Heart":
+        t["fx"][0]["n"] = 6
+        t["text"] = "Round start: above a fifth of her HP she regrows 6, unless she is Blighted or Burning."
+for t in E["green_lion"]["traits"]:
+    if t["name"] == "Grown Back":
+        t["fx"][0]["n"] = 14
+        t["text"] = t["text"].replace("10", "14")
+
 json.dump(E, open(EP, "w"), indent=0)
 json.dump(ENC, open(RP, "w"), indent=0)
 print("ruler pass applied")

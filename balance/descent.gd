@@ -143,7 +143,7 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 	# the Hunt's ruler, rotated by seed so every ruler of the world is met (the game otherwise defaults the Drowned
 	# Kingdom to its King); adapt=1 starts the Elementalist on that ruler's weakness, as a player who read the writ would
 	var rulers: Array = Data.WORLDS[world].bosses
-	var ruler: String = rulers[(seed / 11) % rulers.size()]
+	var ruler: String = rulers[seed % rulers.size()]   # seeds step by 7919, so this cycles through all three
 	if arg("adapt", "0") == "1":
 		var weak := ""
 		for el in Data.ENEMIES[ruler].get("resist", {}):

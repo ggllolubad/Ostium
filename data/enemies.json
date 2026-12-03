@@ -1685,7 +1685,7 @@
 "barrow_king": {
 "name": "The Barrow King",
 "tier": "boss",
-"hp": 290,
+"hp": 320,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -2123,7 +2123,7 @@
 "dead_cart": {
 "name": "The Dead-Cart",
 "tier": "boss",
-"hp": 270,
+"hp": 300,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -14012,7 +14012,7 @@
 "antlered_mother": {
 "name": "The Antlered Mother",
 "tier": "boss",
-"hp": 300,
+"hp": 270,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -14179,11 +14179,11 @@
 {
 "on": "round_start",
 "name": "The Garden's Heart",
-"text": "Round start: above a fifth of her HP she regrows 8, unless she is Blighted or Burning.",
+"text": "Round start: above a fifth of her HP she regrows 6, unless she is Blighted or Burning.",
 "fx": [
 {
 "t": "heal",
-"n": 8,
+"n": 6,
 "if": "!blight&!fire&hp_pct>20"
 }
 ]
@@ -14581,7 +14581,7 @@
 "green_lion": {
 "name": "The Green Lion",
 "tier": "boss",
-"hp": 290,
+"hp": 310,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -14711,11 +14711,11 @@
 {
 "on": "round_start",
 "name": "Grown Back",
-"text": "Round start: it regains 10 HP unless it is Burning.",
+"text": "Round start: it regains 14 HP unless it is Burning.",
 "fx": [
 {
 "t": "heal",
-"n": 10,
+"n": 14,
 "if": "!fire"
 }
 ]
@@ -18444,7 +18444,7 @@
 "cicada_under_the_road": {
 "name": "The Cicada Under the Road",
 "tier": "boss",
-"hp": 280,
+"hp": 310,
 "armor": 4,
 "span": 2,
 "ranks": [
@@ -20374,7 +20374,7 @@
 "mire_mother": {
 "name": "The Mire Mother",
 "tier": "boss",
-"hp": 290,
+"hp": 330,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -20849,7 +20849,7 @@
 "old_heron": {
 "name": "The Old Heron",
 "tier": "boss",
-"hp": 260,
+"hp": 290,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -22781,7 +22781,7 @@
 "burning_lung": {
 "name": "The Burning Lung",
 "tier": "boss",
-"hp": 300,
+"hp": 330,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -23458,7 +23458,7 @@
 "saint_unending": {
 "name": "The Saint Unending",
 "tier": "boss",
-"hp": 285,
+"hp": 315,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -24010,7 +24010,7 @@
 "confessor": {
 "name": "The Confessor",
 "tier": "boss",
-"hp": 270,
+"hp": 240,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -27661,8 +27661,8 @@
 "riven_jarl": {
 "name": "The Riven Jarl",
 "tier": "boss",
-"hp": 280,
-"armor": 3,
+"hp": 245,
+"armor": 2,
 "span": 2,
 "ranks": [
 2,
@@ -30093,7 +30093,7 @@
 "cold_star": {
 "name": "The Cold Star",
 "tier": "boss",
-"hp": 290,
+"hp": 330,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -30819,7 +30819,7 @@
 "shattered_god": {
 "name": "The Shattered God",
 "tier": "boss",
-"hp": 310,
+"hp": 350,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -31217,7 +31217,7 @@
 "fourfold_beast": {
 "name": "The Fourfold Beast",
 "tier": "boss",
-"hp": 290,
+"hp": 320,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -34770,7 +34770,7 @@
 "last_hour": {
 "name": "The Last Hour",
 "tier": "boss",
-"hp": 300,
+"hp": 330,
 "armor": 3,
 "span": 2,
 "ranks": [
