@@ -142,18 +142,18 @@
  },
  "mus.combat": {
   "sources": [
-   "VSCO-2-CE/CelloEnsPizz",
    "VSCO-2-CE/CelloEnsSpic",
-   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/CelloEnsTrem",
    "VSCO-2-CE/ContrabassSpic",
-   "VSCO-2-CE/FHornStac",
+   "VSCO-2-CE/ContrabassTrem",
    "VSCO-2-CE/FHornSus",
    "VSCO-2-CE/Timpani",
    "VSCO-2-CE/TimpaniRolls",
+   "VSCO-2-CE/TromboneStac",
    "VSCO-2-CE/TromboneSus",
    "VSCO-2-CE/TubaSus",
    "VSCO-2-CE/ViolaEnsSusVib",
-   "VSCO-2-CE/ViolinEnsTrem"
+   "VSCO-2-CE/ViolaEnsTrem"
   ],
   "synth": []
  },

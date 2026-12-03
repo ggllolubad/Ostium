@@ -63,6 +63,10 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 - Ambience (2026-12-03): lore applies to sound too: the abbey has no bell (its bell fell into the Drowned Kingdom,
   where the drowned bells ring). Ambient events should be sparse (a glacier cracking constantly reads wrong);
   distant events want mostly echo; forge roars sit deep.
+- Music (2026-12-03): the abbey theme is the solo violin chant over organ and low strings (round 14). For combat,
+  the brass-heavy arrangement (horns doubled by trombones and tuba) was preferred but read "a little bright"; Cole
+  wants combat music more menacing (round 15), so prefer darker harmony (avoid hopeful major lifts) and a rolled-off
+  top end.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

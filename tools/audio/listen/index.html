@@ -26,7 +26,9 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:4px;pa
 .stagein{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .fig{position:relative;height:132px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.cap{position:absolute;left:10px;top:6px;font-size:14px;color:var(--dim);pointer-events:none}
+.fig{cursor:pointer;touch-action:none}
+.cap{position:absolute;left:10px;top:6px;right:96px;font-size:14px;color:var(--dim);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{position:absolute;right:10px;top:6px;font-size:14px;color:var(--ink);pointer-events:none;font-variant-numeric:tabular-nums}
 .transport{display:flex;flex-direction:column;gap:8px}
 .btn{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 14px;min-height:44px;cursor:pointer;font-size:16px}
 .btn:hover{border-color:var(--dim)}
@@ -68,15 +70,16 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </div></header>
 
 <section class="band stage" aria-label="Now playing"><div class="wrap stagein">
- <div class="fig" id="fig"><canvas id="wave"></canvas><span class="cap" id="cap">Pick a take to hear it</span></div>
+ <div class="fig" id="fig"><canvas id="wave"></canvas><span class="cap" id="cap">Pick a take to hear it</span><span class="clock" id="clock"></span></div>
  <div class="transport">
   <button class="btn main" id="play" type="button">Play take</button>
+  <button class="btn" id="stop" type="button">Stop</button>
   <button class="btn" id="ingame" type="button" title="Plays every take in random order with the game's pitch and volume spread, at combat or menu pace">Play as in game</button>
  </div>
 </div></section>
 
 <main class="band"><div class="wrap" id="folios"></div>
-<p class="wrap keys">Space plays the selected take, G plays it as in game (ambience and music loop until you play another take), left and right arrows step through takes, 1 to 5 rate it.</p></main>
+<p class="wrap keys">Click or drag along the waveform to play from that point. Space plays the selected take, G plays it as in game (ambience and music loop until you play another take or press Stop), [ and ] jump back or forward 10 seconds, left and right arrows step through takes, 1 to 5 rate it.</p></main>
 
 <script>
 {
@@ -96,17 +99,25 @@ async function buf(file){
 function evById(id){return round.events.find(e=>e.id===id)}
 function rv(id){return reviews[id]||(reviews[id]={round:round.id,event:id,verdict:"",note:"",variants:{}})}
 
-let loopSrc=null;
+let loopSrc=null,lastSrc=null;
 function stopLoop(){if(loopSrc){try{loopSrc.stop()}catch(e){}loopSrc=null}}
-async function play(evId,vi,rate=1,gainDb=0,when=0,loop=false){
+function stopAll(){stopLoop();if(lastSrc){try{lastSrc.stop()}catch(e){}lastSrc=null}playing=null;if(waveImg){const g=cv.getContext("2d");g.setTransform(1,0,0,1,0,0);g.putImageData(waveImg,0,0)}}
+async function play(evId,vi,rate=1,gainDb=0,when=0,loop=false,offset=0){
  const ev=evById(evId),v=ev.variants[vi];if(!v)return;
  const longEv=ev.bus==="Ambience"||ev.bus==="Music";
- if(longEv||loop)stopLoop();
+ if(longEv||loop||offset>0)stopAll();
  const b=await buf(v.file),c=ctx();if(c.state==="suspended")await c.resume();
+ offset=Math.max(0,Math.min(offset,b.duration-0.05));
  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=loop;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);
- if(longEv||loop)loopSrc=s;
- s.connect(g).connect(c.destination);const t=c.currentTime+when;s.start(t);
- setTimeout(()=>{sel={ev:evId,vi};drawWave(b,v);playing={dur:b.duration/rate};playStart=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);markOn()},when*1000);
+ if(longEv||loop)loopSrc=s;lastSrc=s;
+ s.connect(g).connect(c.destination);const t=c.currentTime+when;s.start(t,offset);
+ setTimeout(()=>{const fresh=!(sel.ev===evId&&sel.vi===vi&&waveImg);sel={ev:evId,vi};if(fresh||!waveImg)drawWave(b,v);playing={dur:b.duration,rate,off:offset,loop};playStart=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);markOn()},when*1000);
+}
+function pos(){if(!playing)return null;const t=playing.off+(performance.now()-playStart)/1000*playing.rate;return playing.loop?t%playing.dur:t}
+function fmt(t){t=Math.max(0,t);const m=Math.floor(t/60),x=t-m*60;return m+":"+(x<10?"0":"")+x.toFixed(1)}
+async function seekTo(frac){
+ if(!sel.ev)return;const ev=evById(sel.ev),v=ev.variants[sel.vi];if(!v)return;const b=await buf(v.file);
+ const loop=!!(playing&&playing.loop);play(sel.ev,sel.vi,1,0,0,loop,Math.max(0,Math.min(1,frac))*b.duration);
 }
 function inGame(evId){
  const ev=evById(evId);if(!ev)return;const n=ev.variants.length;if(!n)return;
@@ -127,13 +138,25 @@ function drawWave(b,v){
  g.globalAlpha=1;waveImg=g.getImageData(0,0,cv.width,cv.height);
  $("#cap").textContent=sel.ev+" · "+v.name+" · "+v.dur.toFixed(2)+" s · "+v.lufs+" LUFS · attack "+v.attack_ms+" ms · centroid "+v.centroid+" Hz";
 }
+let scrub=null;
+function line(p,color){const g=cv.getContext("2d"),dpr=devicePixelRatio||1;g.fillStyle=color;g.fillRect(Math.round(p*cv.width),0,2*dpr,cv.height)}
 function tick(){
- if(!playing||!waveImg)return;const g=cv.getContext("2d"),dpr=devicePixelRatio||1;
+ if(!waveImg)return;const g=cv.getContext("2d");
  g.setTransform(1,0,0,1,0,0);g.putImageData(waveImg,0,0);
- const p=(performance.now()-playStart)/1000/playing.dur;if(p>1){playing=null;return}
- g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--red");g.fillRect(Math.round(p*cv.width),0,2*dpr,cv.height);
- raf=requestAnimationFrame(tick);
+ const red=getComputedStyle(document.documentElement).getPropertyValue("--red");
+ if(playing){const t=pos();if(t>playing.dur){playing=null}else{line(t/playing.dur,red);$("#clock").textContent=fmt(t)+" / "+fmt(playing.dur)}}
+ if(scrub!==null){line(scrub,getComputedStyle(document.documentElement).getPropertyValue("--gold"));if(buffers[curFile()])$("#clock").textContent=fmt(scrub*buffers[curFile()].duration)}
+ if(playing||scrub!==null)raf=requestAnimationFrame(tick);
 }
+function curFile(){const ev=sel.ev&&evById(sel.ev);return ev&&ev.variants[sel.vi]?ev.variants[sel.vi].file:null}
+function fracAt(e){const r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}
+$("#fig").addEventListener("pointerdown",async e=>{
+ if(!sel.ev&&round&&round.events[0])sel={ev:round.events[0].id,vi:0};if(!sel.ev)return;
+ if(!waveImg||!buffers[curFile()]){const v=evById(sel.ev).variants[sel.vi];drawWave(await buf(v.file),v)}
+ $("#fig").setPointerCapture(e.pointerId);scrub=fracAt(e);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
+$("#fig").addEventListener("pointermove",e=>{if(scrub!==null){scrub=fracAt(e);if(!playing){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}}});
+$("#fig").addEventListener("pointerup",e=>{if(scrub===null)return;const f=fracAt(e);scrub=null;seekTo(f)});
+$("#fig").addEventListener("pointercancel",()=>{scrub=null});
 
 function cap1(s){return s?s[0].toUpperCase()+s.slice(1):s}
 function starsTxt(n){return n?"★".repeat(n)+"☆".repeat(5-n):""}
@@ -188,11 +211,13 @@ $("#folios").addEventListener("click",e=>{
  rerenderKeep(evId);save(evId);
 });
 $("#folios").addEventListener("input",e=>{if(!e.target.dataset.note)return;const evId=e.target.closest(".folio").dataset.ev;rv(evId).note=e.target.value;save(evId)});
+$("#stop").onclick=()=>stopAll();
 $("#play").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)play(sel.ev,sel.vi)};
 $("#ingame").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)inGame(sel.ev)};
 addEventListener("keydown",e=>{
  if(e.target.matches("textarea,select,input"))return;if(!sel.ev)return;const ev=evById(sel.ev);
  if(e.code==="Space"){e.preventDefault();play(sel.ev,sel.vi)}
+ else if((e.key==="["||e.key==="]")&&playing){e.preventDefault();const t=pos()+(e.key==="]"?10:-10);seekTo(((t%playing.dur)+playing.dur)%playing.dur/playing.dur)}
  else if(e.key==="g"||e.key==="G")inGame(sel.ev);
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel.vi=(sel.vi+(e.key==="ArrowRight"?1:-1)+ev.variants.length)%ev.variants.length;play(sel.ev,sel.vi);rerenderKeep(sel.ev)}
  else if(/^[1-5]$/.test(e.key)){const v=ev.variants[sel.vi],r=rv(sel.ev),vr=r.variants[v.name]||(r.variants[v.name]={});vr.stars=+e.key;rerenderKeep(sel.ev);save(sel.ev)}

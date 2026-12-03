@@ -15819,7 +15819,7 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "77ab723046"
+   "recipe_hash": "eb994fdda0"
   },
   "mus.elite": {
    "bus": "Music",

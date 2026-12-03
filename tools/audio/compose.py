@@ -47,7 +47,7 @@ def compose(score_path: str, audition: bool = False, force: bool = False) -> lis
             layers.append((_pan(a, p.get("pan", 0.0)), 0.0, p.get("gain_db", 0.0)))
             used.add("VSCO-2-CE/" + p["inst"])
         mix = sum(a * (10 ** (g / 20)) for a, _, g in layers)
-        mix = dsp.chain(mix.astype(np.float32), getattr(S, "CHAIN", []), tail=6.0)
+        mix = dsp.chain(mix.astype(np.float32), V.get("chain", getattr(S, "CHAIN", [])), tail=6.0)
         # wrap: whatever rings past the loop point (releases, reverb) is added onto the start, as the next pass hears it
         n = int(length * dsp.SR)
         mix = np.concatenate([mix, np.zeros((2, max(0, 2 * n - mix.shape[1])), np.float32)], axis=1)
