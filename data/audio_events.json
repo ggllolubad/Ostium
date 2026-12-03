@@ -15360,7 +15360,7 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "f1b1c9990c"
+   "recipe_hash": "10caa7cf76"
   },
   "amb.abbey.smithy": {
    "bus": "Ambience",
@@ -15511,7 +15511,6 @@
    "desc": "The Drowned Kingdom: A cathedral kingdom at the bottom of the sea. The bells still ring for the drowned.",
    "tier": 1,
    "files": [
-    "amb/drowned/drowned_01.ogg",
     "amb/drowned/drowned_02.ogg"
    ],
    "vol_db": 0.0,
@@ -15523,7 +15522,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "39dcd378d5"
   },
   "amb.rime": {
@@ -15544,7 +15543,7 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "373171df05"
+   "recipe_hash": "4654db75d5"
   },
   "amb.foundry": {
    "bus": "Ambience",
@@ -15564,7 +15563,7 @@
    "cooldown": 0.03,
    "loop": true,
    "status": "rendered",
-   "recipe_hash": "49e4aa94c1"
+   "recipe_hash": "eebe26a930"
   },
   "amb.baths": {
    "bus": "Ambience",
@@ -15661,8 +15660,7 @@
    "desc": "The White Silence: A tundra under a black star. Nothing makes a sound here. Nothing warm has ever lived.",
    "tier": 1,
    "files": [
-    "amb/silence/silence_01.ogg",
-    "amb/silence/silence_02.ogg"
+    "amb/silence/silence_01.ogg"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -15673,7 +15671,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "0c9314ed25"
   },
   "amb.coast": {
@@ -15693,7 +15691,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "bea0066da2"
   },
   "amb.hive": {

@@ -1,5 +1,5 @@
 {
- "note": "The cloister garth: wind worrying the stone and the chimneys, the company's brazier ticking close by, a bell far off.",
+ "note": "Round 2: no bell (the abbey's bell is the one that fell into the Drowned Kingdom). Wind worrying the stone and chimneys, the brazier ticking close by, and the cloister's own hush.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
@@ -34,42 +34,12 @@
      "amount": 0.4
     }
    ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
-   "regions": [
-    [
-     6,
-     30
-    ],
-    [
-     38,
-     62
-    ]
-   ],
-   "start": 10,
-   "gain_db": -13,
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 300
-    },
-    {
-     "fx": "lpf",
-     "hz": 4000
-    },
-    {
-     "fx": "fade",
-     "in": 5,
-     "out": 6
-    }
-   ]
   }
  ],
  "event": "amb.abbey",
  "bus": "ambience",
  "variants": 2,
- "seed": 209,
+ "seed": 301,
  "loop": true,
  "loop_len": 40.0,
  "loop_xfade": 3.0

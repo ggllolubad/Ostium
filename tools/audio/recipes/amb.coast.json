@@ -31,5 +31,10 @@
  "seed": 209,
  "loop": true,
  "loop_len": 40.0,
- "loop_xfade": 3.0
+ "loop_xfade": 3.0,
+ "locked": true,
+ "kept": [
+  "coast_01",
+  "coast_02"
+ ]
 }

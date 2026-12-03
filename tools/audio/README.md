@@ -58,6 +58,9 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 - From round 8 (2026-12-03): processing one chewing recording could not make a convincing monster bite; bites are
   now designed from parts (snarl or breath, jaw clamp, bone crack, crunch, optional tear), as film creature bites are.
   The metallic whoosh leading a pierce should be short (about 0.07 s).
+- Ambience (2026-12-03): lore applies to sound too: the abbey has no bell (its bell fell into the Drowned Kingdom,
+  where the drowned bells ring). Ambient events should be sparse (a glacier cracking constantly reads wrong);
+  distant events want mostly echo; forge roars sit deep.
 - Start a slow-rising layer at its body with {"fx": "trim", "db": -14, "tail": false} to get a fast attack without
   shortening its decay.
 

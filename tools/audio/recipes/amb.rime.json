@@ -1,14 +1,23 @@
 {
- "note": "The Sundered Rime: a glacier straining and cracking open, a cold wind through the fissures, and fire hissing somewhere below.",
+ "note": "Round 2: the glacier is quiet most of the time; the bed is cold wind and the low hiss of fire below, with the ice groaning low under it and only a couple of cracks in the whole loop.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
    "region": "slice:2:80",
    "len": 43.0,
+   "gain_db": -12,
+   "pitch": [
+    -5,
+    -4
+   ],
    "chain": [
     {
      "fx": "hpf",
      "hz": 40
+    },
+    {
+     "fx": "lpf",
+     "hz": 900
     }
    ]
   },
@@ -16,7 +25,7 @@
    "src": "Sonniss GDC 2026/InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
    "region": "slice:2:110",
    "len": 43.0,
-   "gain_db": -8,
+   "gain_db": 0,
    "chain": [
     {
      "fx": "hpf",
@@ -31,7 +40,7 @@
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
    "tile": true,
-   "gain_db": -14,
+   "gain_db": -9,
    "pitch": [
     -5,
     -3
@@ -42,12 +51,68 @@
      "hz": 2500
     }
    ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "regions": [
+    [
+     30,
+     34
+    ],
+    [
+     52,
+     56
+    ]
+   ],
+   "start": 11,
+   "gain_db": -8,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "fade",
+     "in": 0.05,
+     "out": 1.5
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
+   "regions": [
+    [
+     61,
+     65
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "start": 29,
+   "gain_db": -11,
+   "pitch": [
+    -2,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "fade",
+     "in": 0.05,
+     "out": 1.5
+    }
+   ]
   }
  ],
  "event": "amb.rime",
  "bus": "ambience",
  "variants": 2,
- "seed": 208,
+ "seed": 303,
  "loop": true,
  "loop_len": 40.0,
  "loop_xfade": 3.0

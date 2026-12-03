@@ -1,5 +1,5 @@
 {
- "note": "The Storm Foundry: the forge machinery's dark roar inside the thunderhead, thunder rolling through the hall, the smiths' fires, and hammers ringing on metal somewhere in the dark.",
+ "note": "Round 2, built on your 4-star foundry_02: the forge's roar pitched deeper, and the hammer strikes pushed far off, mostly echo with little direct sound.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/AMBRoom_Factory Loop Heavy Machinery Tonal Roomtone Dark Wind Vent_ESM_SGA3.wav",
@@ -10,6 +10,10 @@
      "fx": "hpf",
      "hz": 55
     }
+   ],
+   "pitch": [
+    -3,
+    -2
    ]
   },
   {
@@ -70,7 +74,7 @@
     2.0
    ],
    "start": 6.5,
-   "gain_db": -8,
+   "gain_db": -9,
    "pitch": [
     -5.5,
     -4.5
@@ -78,21 +82,27 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 200
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3500
     },
     {
      "fx": "reverb",
-     "room": 0.75,
-     "damp": 0.5,
-     "wet": 0.45,
-     "dry": 0.6
+     "room": 0.95,
+     "damp": 0.6,
+     "wet": 0.75,
+     "dry": 0.25
+    },
+    {
+     "fx": "delay",
+     "time": 0.23,
+     "fb": 0.25,
+     "mix": 0.2
     }
    ],
-   "tail": 2
+   "tail": 3
   },
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
@@ -101,7 +111,7 @@
     2.0
    ],
    "start": 13.2,
-   "gain_db": -11,
+   "gain_db": -12,
    "pitch": [
     -3.5,
     -2.5
@@ -109,21 +119,27 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 200
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3500
     },
     {
      "fx": "reverb",
-     "room": 0.75,
-     "damp": 0.5,
-     "wet": 0.45,
-     "dry": 0.6
+     "room": 0.95,
+     "damp": 0.6,
+     "wet": 0.75,
+     "dry": 0.25
+    },
+    {
+     "fx": "delay",
+     "time": 0.23,
+     "fb": 0.25,
+     "mix": 0.2
     }
    ],
-   "tail": 2
+   "tail": 3
   },
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
@@ -132,7 +148,7 @@
     2.0
    ],
    "start": 21.0,
-   "gain_db": -9,
+   "gain_db": -10,
    "pitch": [
     -6.5,
     -5.5
@@ -140,21 +156,27 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 200
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3500
     },
     {
      "fx": "reverb",
-     "room": 0.75,
-     "damp": 0.5,
-     "wet": 0.45,
-     "dry": 0.6
+     "room": 0.95,
+     "damp": 0.6,
+     "wet": 0.75,
+     "dry": 0.25
+    },
+    {
+     "fx": "delay",
+     "time": 0.23,
+     "fb": 0.25,
+     "mix": 0.2
     }
    ],
-   "tail": 2
+   "tail": 3
   },
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
@@ -163,7 +185,7 @@
     2.0
    ],
    "start": 29.4,
-   "gain_db": -12,
+   "gain_db": -13,
    "pitch": [
     -4.5,
     -3.5
@@ -171,21 +193,27 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 200
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3500
     },
     {
      "fx": "reverb",
-     "room": 0.75,
-     "damp": 0.5,
-     "wet": 0.45,
-     "dry": 0.6
+     "room": 0.95,
+     "damp": 0.6,
+     "wet": 0.75,
+     "dry": 0.25
+    },
+    {
+     "fx": "delay",
+     "time": 0.23,
+     "fb": 0.25,
+     "mix": 0.2
     }
    ],
-   "tail": 2
+   "tail": 3
   },
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
@@ -194,7 +222,7 @@
     2.0
    ],
    "start": 36.1,
-   "gain_db": -10,
+   "gain_db": -11,
    "pitch": [
     -5.5,
     -4.5
@@ -202,27 +230,33 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 200
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3500
     },
     {
      "fx": "reverb",
-     "room": 0.75,
-     "damp": 0.5,
-     "wet": 0.45,
-     "dry": 0.6
+     "room": 0.95,
+     "damp": 0.6,
+     "wet": 0.75,
+     "dry": 0.25
+    },
+    {
+     "fx": "delay",
+     "time": 0.23,
+     "fb": 0.25,
+     "mix": 0.2
     }
    ],
-   "tail": 2
+   "tail": 3
   }
  ],
  "event": "amb.foundry",
  "bus": "ambience",
  "variants": 2,
- "seed": 211,
+ "seed": 302,
  "loop": true,
  "loop_len": 40.0,
  "loop_xfade": 3.0
