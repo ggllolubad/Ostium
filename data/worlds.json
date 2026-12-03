@@ -86,7 +86,8 @@
   "story": 7,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The fleet's charts end at a white sea and a glacier with fire beneath it. The leviathan was fleeing that heat."
+  "lead": "The fleet's charts end at a white sea and a glacier with fire beneath it. The leviathan was fleeing that heat.",
+  "difficulty": 0.88
  },
  "foundry": {
   "name": "The Storm Foundry",

@@ -1233,7 +1233,6 @@
 "desc": "The foundry's first and worst work.",
 "enemies": [
 "bronze_automaton",
-"automaton_tender",
 "anvil_titan"
 ],
 "room": "foundry_boss",
@@ -2521,7 +2520,6 @@
 "name": "The Riven Jarl",
 "desc": "The lord of the split glacier, on his cracked throne.",
 "enemies": [
-"obsidian_maiden",
 "riven_jarl",
 "rime_thrall"
 ],

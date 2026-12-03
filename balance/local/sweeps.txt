@@ -1,15 +1,4 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Batch 2 2026-12-03 (ruler replay, paired). Batch 1 found the courts do the damage: the Jarl without his Obsidian Maiden 16% -> 66%,
-# the Titan without his Automaton Tender 44% -> 63%; Titan fights run long (a quarter past 20 rounds) whatever the variant.
-# Jarl: base, no Maiden, a second Rime Thrall in her place, no Maiden + halves.
-# Titan: base, no Tender, Rhythm quickens from round 12 (the full blow on every beat), quickens + HP 240, quickens + no Tender, no Tender + HP 260.
-balance/sweeps/rp2_jarl_door1 | 1 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_twothralls.json,res://balance/local/patches/j_nomaiden_halves.json | rime
-balance/sweeps/rp2_titan_door1 | 1 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_quicken.json,res://balance/local/patches/t_quicken_hp240.json,res://balance/local/patches/t_quicken_notender.json,res://balance/local/patches/t_notender_hp260.json | foundry
-balance/sweeps/rp2_jarl_door4 | 4 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_twothralls.json,res://balance/local/patches/j_nomaiden_halves.json | rime
-balance/sweeps/rp2_titan_door4 | 4 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_quicken.json,res://balance/local/patches/t_quicken_hp240.json,res://balance/local/patches/t_quicken_notender.json,res://balance/local/patches/t_notender_hp260.json | foundry
-balance/sweeps/rp2_jarl_door7 | 7 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_twothralls.json,res://balance/local/patches/j_nomaiden_halves.json | rime
-balance/sweeps/rp2_titan_door7 | 7 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_quicken.json,res://balance/local/patches/t_quicken_hp240.json,res://balance/local/patches/t_quicken_notender.json,res://balance/local/patches/t_notender_hp260.json | foundry
-balance/sweeps/rp2_jarl_door10 | 10 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_twothralls.json,res://balance/local/patches/j_nomaiden_halves.json | rime
-balance/sweeps/rp2_titan_door10 | 10 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_quicken.json,res://balance/local/patches/t_quicken_hp240.json,res://balance/local/patches/t_quicken_notender.json,res://balance/local/patches/t_notender_hp260.json | foundry
-balance/sweeps/rp2_jarl_door13 | 13 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json,res://balance/local/patches/j_twothralls.json,res://balance/local/patches/j_nomaiden_halves.json | rime
-balance/sweeps/rp2_titan_door13 | 13 | 10 | ruler=anvil_titan replay=3 variants=base,res://balance/local/patches/t_notender.json,res://balance/local/patches/t_quicken.json,res://balance/local/patches/t_quicken_hp240.json,res://balance/local/patches/t_quicken_notender.json,res://balance/local/patches/t_notender_hp260.json | foundry
+# Nothing queued. The ruler pass closed 2026-12-03 (Cole: stop at "okay", not perfect).
+# Ruler replay example (paired variants from the same arrival state):
+# balance/sweeps/rp_jarl_door1 | 1 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json | rime

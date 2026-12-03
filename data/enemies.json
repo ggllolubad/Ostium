@@ -28253,8 +28253,8 @@
 "ai": [
 {
 "use": "send",
-"if": "allies<3",
-"not_twice": true
+"if": "allies<2",
+"once": true
 },
 {
 "use": "haul",
@@ -28318,7 +28318,7 @@
 "use": "pick"
 }
 ],
-"might": 2
+"might": 1
 }
 ],
 "personality": "steadfast",
