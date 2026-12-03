@@ -934,15 +934,20 @@ func show_title() -> void:
 	if Run.has_save():
 		items.push_front(["Continue the descent", _continue])
 	items.append(["Play together", func(): CoopGate.open(main)])   # co-op: open your gate or knock at another's (2026-12-02)
+	items.append(["Patch notes", func(): PatchNotes.open_history(title_ui if title_ui != null else self)])   # 2026-12-03
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	items.append(["Leave", func(): get_tree().quit()])
+	var step := 82.0 if items.size() <= 5 else 72.0   # six buttons still end well clear of the bottom edge
 	for it in items:
 		var b := ShopPanel.make_button(it[0], Vector2(620, y), Vector2(360, 64), it[1], 26)
 		title_ui.add_child(b)
-		y += 82
+		y += step
 	for c in title_ui.get_children():
 		c.modulate.a = 0.0
 		c.create_tween().tween_property(c, "modulate:a", 1.0, 1.4)
+	var uc := get_node_or_null("/root/UpdateCheck")   # a newer playtest build on GitHub: notice over the title (2026-12-03)
+	if uc:
+		uc.attach(self)
 
 func _set_pan(v: float) -> void:
 	cam.position.y = v

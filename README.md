@@ -9,6 +9,19 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 - It is rebuilt automatically from `living-ink` after every change, so this link is always the newest version.
 - To try every calling and world, turn on **Debug: unlock all** on the doors screen.
 - Windows may warn that the app is unrecognised; choose "More info", then "Run anyway". To skip that, right-click the downloaded file, choose Properties, tick Unblock, then OK.
+- When a newer build is out, the game says so on the title screen and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
+
+## Patch notes
+
+`tools/patch_notes.py` writes them during each playtest build, one line per commit since the last build, sorted into sections (cards and balance, story and tutorial, sound and music, art, gameplay and interface) by the files the commit touched. Commits that change nothing shipped in the game (sims, docs, tools, tests) are left out. The commit subject is used unless the commit carries a player-facing line of its own:
+
+```
+Fortify used consistently across heroes and foes
+
+Patch-Note: Foes' Fortify now keeps Block for one action, matching the heroes'.
+```
+
+Repeat `Patch-Note:` for several lines; `Patch-Note: none` leaves a commit out of the notes.
 
 ## Layout
 

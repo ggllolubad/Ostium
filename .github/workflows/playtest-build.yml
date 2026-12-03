@@ -44,6 +44,18 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/templates
           mv /tmp/templates/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
  
+      - name: Write the patch notes
+        # patch_notes.json is packed into the exe (title > Patch notes; its first build stamps the exe, so the game can
+        # tell players a newer build is out) and attached to the release; the release page shows the same notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/patch_notes.py patch_notes.json "$RUNNER_TEMP/release_notes.md" || {
+            echo "::warning::patch notes unavailable for this build"
+            echo '{"builds":[]}' > patch_notes.json
+            echo "Download Ostium.exe below and run it (Ostium_playtest.zip has the same exe)." > "$RUNNER_TEMP/release_notes.md"
+          }
+
       - name: Import assets
         run: |
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
@@ -60,8 +72,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete playtest-latest --cleanup-tag --yes || true
-          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip \
+          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip patch_notes.json \
             --target "$GITHUB_SHA" --latest \
             --title "Ostium playtest (latest)" \
-            --notes "Built automatically from living-ink at ${GITHUB_SHA::8} on $(date -u '+%Y-%m-%d %H:%M UTC'). Download Ostium.exe and run it (Ostium_playtest.zip has the same exe, for browsers that block .exe downloads). Debug mode: the 'Debug: unlock all' button on the doors screen."
+            --notes-file "$RUNNER_TEMP/release_notes.md"
  

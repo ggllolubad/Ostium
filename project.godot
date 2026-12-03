@@ -13,6 +13,7 @@ config/icon="res://assets/icon.png"
 [autoload]
 
 Audio="*res://scripts/audio.gd"
+UpdateCheck="*res://scripts/update_check.gd"
 
 [display]
 

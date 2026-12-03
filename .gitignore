@@ -16,3 +16,6 @@ balance/sweeps/*/
 # local balance sim output (2026-12-02)
 balance/runs_local/
 balance/local/*.log
+
+# patch notes written by the playtest workflow (2026-12-03)
+patch_notes.json
