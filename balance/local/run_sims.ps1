@@ -13,12 +13,28 @@ New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 # --- find Godot 4.3 (the console build prints to this window)
 if (-not $Godot -or -not (Test-Path $Godot)) {
-	$places = @((Split-Path $Root -Parent), (Join-Path $env:USERPROFILE "Downloads"), (Join-Path $env:USERPROFILE "Documents"),
-		(Join-Path $env:USERPROFILE "Desktop"), "C:\Program Files", "C:\Godot")
+	# Downloads, Documents and Desktop, including OneDrive-redirected ones, plus the folders around the repo
+	$places = @((Split-Path $Root -Parent), (Split-Path (Split-Path $Root -Parent) -Parent),
+		(Join-Path $env:USERPROFILE "Downloads"), [Environment]::GetFolderPath("MyDocuments"), [Environment]::GetFolderPath("Desktop"),
+		(Join-Path $env:USERPROFILE "Documents"), (Join-Path $env:USERPROFILE "Desktop"), "C:\Program Files", "C:\Godot") | Select-Object -Unique
 	foreach ($p in $places) {
-		if (-not (Test-Path $p)) { continue }
+		if (-not $p -or -not (Test-Path $p)) { continue }
 		$hit = Get-ChildItem -Path $p -Recurse -Depth 3 -Filter "Godot_v4.3-stable_win64_console.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
 		if ($hit) { $Godot = $hit.FullName; break }
+	}
+	# still zipped? unzip it next to the zip
+	if (-not $Godot) {
+		foreach ($p in $places) {
+			if (-not $p -or -not (Test-Path $p)) { continue }
+			$zip = Get-ChildItem -Path $p -Recurse -Depth 2 -Filter "Godot_v4.3-stable_win64.exe.zip" -ErrorAction SilentlyContinue | Select-Object -First 1
+			if ($zip) {
+				$dest = Join-Path $zip.DirectoryName "Godot_v4.3"
+				Write-Host "Unzipping $($zip.FullName)..."
+				Expand-Archive -Path $zip.FullName -DestinationPath $dest -Force
+				$hit = Get-ChildItem -Path $dest -Recurse -Filter "Godot_v4.3-stable_win64_console.exe" | Select-Object -First 1
+				if ($hit) { $Godot = $hit.FullName; break }
+			}
+		}
 	}
 }
 if (-not $Godot -or -not (Test-Path $Godot)) {
@@ -31,7 +47,8 @@ Write-Host "Godot: $Godot"
 # --- first run: import the project once (builds the .godot cache the sims need)
 if (-not (Test-Path (Join-Path $Root ".godot\global_script_class_cache.cfg"))) {
 	Write-Host "First run: importing the project (a few minutes, once only)..."
-	& $Godot --headless --path $Root --import 2>&1 | Out-Null
+	# Start-Process, not &: Godot's warnings on stderr would otherwise stop the script under ErrorActionPreference=Stop
+	Start-Process -FilePath $Godot -ArgumentList "--headless --path `"$Root`" --import" -WindowStyle Hidden -Wait
 }
 
 # --- jobs: one per line, "name | godot args"; lines starting with # are comments
