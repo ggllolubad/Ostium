@@ -434,8 +434,11 @@ func show_hub() -> void:
 	var lots := _btn("Cast lots", Vector2(1330, 668), Vector2(160, 70), _cast_lots, null,
 		"Choose a random door." if road_open else "Clear all fifteen worlds to cast lots for a random door.")
 	lots.disabled = not road_open
-	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(480, 50), _continue_run)
+	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(235, 50), _continue_run)
 	cont.disabled = not Run.has_save()
+	var cr := _btn("The crypt below", Vector2(1255, 748), Vector2(235, 50), _go_crypt, null,
+		"A short guided descent beneath the church: four easy fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist.")
+	cr.disabled = Run.guest
 	if OS.is_debug_build():
 		_btn("Practice a single room", Vector2(1010, 808), Vector2(235, 46), _practice, null, "Development builds only.")
 		_btn("Settings", Vector2(1255, 808), Vector2(235, 46), func(): SettingsPanel.open(screen))
@@ -447,6 +450,42 @@ func show_hub() -> void:
 	_toast(msg)
 	msg = ""
 	_send_church("doors")
+	crypt_offer_open = false
+	if Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
+		_crypt_offer()
+
+# ------------------------------------------------------------------ the crypt beneath the church (data/crypt.json)
+var crypt_offer_open := false
+
+## The first time at the church: the Abbot offers the crypt before the doors. Either answer is final; the crypt stays
+## open from its button.
+func _crypt_offer() -> void:
+	crypt_offer_open = true
+	var dim := ColorRect.new()
+	dim.color = UiStyle.DIM
+	dim.size = Vector2(1600, 1000)
+	screen.add_child(dim)
+	var p := _panel(Vector2(400, 300), Vector2(800, 330))
+	_lbl("The crypt beneath the church", Vector2(430, 320), Vector2(740, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
+	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(430, 372), Vector2(740, 150), 18, UiStyle.font_it, UiStyle.INK)
+	_btn("Go down to the crypt", Vector2(430, 540), Vector2(360, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
+	_btn("I know the Ordo; skip it", Vector2(810, 540), Vector2(360, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open from its button here.")
+
+func _go_crypt() -> void:
+	Run.meta.crypt_offered = true
+	Run.meta_save()
+	crypt_offer_open = false
+	visible = false
+	main.start_crypt()
+
+func _skip_crypt() -> void:
+	Run.meta.crypt_offered = true
+	for id in Data.CRYPT.get("basics", []):
+		if not Tutor.is_done(id):
+			Tutor.done_list().append(id)
+	Run.meta_save()
+	show_hub()
+	Tutor.offer("church")
 
 func _practice() -> void:
 	visible = false

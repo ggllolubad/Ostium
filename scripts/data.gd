@@ -176,6 +176,8 @@ static var ENEMIES: Dictionary = _load_json("res://data/enemies.json")
 static var _ROOMS: Dictionary = _load_json("res://data/encounters.json")
 static var ENCOUNTERS: Array = _ROOMS.rooms
 static var GAUNTLET: Array = _ROOMS.gauntlet
+## The crypt beneath the church: the guided first descent (data/crypt.json).
+static var CRYPT: Dictionary = _load_json("res://data/crypt.json")
 static var WORLDS: Dictionary = _load_json("res://data/worlds.json")
 ## Commissions: per world, the rulers a company can be sent after, with the Prior's charge (Gate 2 role maps).
 static var COMMISSIONS: Dictionary = _load_json("res://data/commissions.json") if FileAccess.file_exists("res://data/commissions.json") else {}

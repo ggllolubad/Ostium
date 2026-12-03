@@ -40,6 +40,8 @@ var room_far: TextureRect
 var room_mid: TextureRect
 var room_fore: TextureRect
 var gauntlet_pos := 0
+var crypt := false   # the crypt beneath the church (data/crypt.json): the guided first descent
+var crypt_pos := 0
 var motes: CPUParticles2D
 var fx_layer: Control
 var unit_views := {}
@@ -481,6 +483,7 @@ func _show_menu() -> void:
 		board.visible = false
 	_clear_overlay()
 	run_mode = false
+	crypt = false
 	_ensure_run_ui()
 	run_ui.visible = false
 	run_ui.watching = false
@@ -500,7 +503,8 @@ func open_church() -> void:
 		run_ui.follow_church()
 		return
 	run_ui.show_hub()
-	Tutor.offer("church")
+	if not run_ui.crypt_offer_open:   # the crypt's offer comes first; the doors lesson after it
+		Tutor.offer("church")
 
 ## Co-op: the host's church changed (another page, door, shape or ruler), or someone suggested something.
 func coop_church_changed() -> void:
@@ -654,6 +658,71 @@ func _start_encounter(idx: int) -> void:
 			h.draw = c.deck.duplicate()
 			Combat._shuffle(s, h.draw)
 	_begin_fight(e)
+
+## The crypt beneath the church: four easy fights with a fixed company, each lesson in its place.
+func start_crypt() -> void:
+	gauntlet = false
+	crypt = true
+	crypt_pos = 0
+	carry = {}
+	attempt = 0
+	party = ["bulwark", "duelist", "elementalist"]
+	_start_crypt_fight()
+
+func _start_crypt_fight() -> void:
+	_clear_overlay()
+	var f: Dictionary = Data.CRYPT.fights[crypt_pos]
+	encounter_idx = -1
+	run_mode = false
+	var keys := []
+	for o in f.enemies:
+		keys.append(o.key)
+	s = Combat.new_state(party, keys, 4000 + crypt_pos * 17 + attempt * 131)
+	s.foe_dmg = float(Data.CRYPT.get("dmg", 0.6))
+	for i in s.enemies.size():
+		var o: Dictionary = f.enemies[i]
+		var u: Dictionary = s.enemies[i]
+		if o.has("hp"):
+			u.max_hp = int(o.hp)
+			u.hp = u.max_hp
+		if o.has("resist"):
+			u.resist = o.resist.duplicate()
+	for h in s.heroes:   # full health every fight; the cards taken carry
+		if carry.has(h.key):
+			h.deck = carry[h.key].deck.duplicate()
+			h.draw = h.deck.duplicate()
+			Combat._shuffle(s, h.draw)
+	visible = true
+	_begin_fight({"name": f.name, "desc": f.get("desc", ""), "room": f.get("room", "nave"), "tier": "foe", "enemies": keys})
+
+func _crypt_next() -> void:
+	carry = {}
+	for h in s.heroes:
+		var deck: Array = h.deck.duplicate()
+		if spoils.has(h.key):
+			deck.append(spoils[h.key])
+		carry[h.key] = {"deck": deck}
+	attempt = 0
+	crypt_pos += 1
+	_start_crypt_fight()
+
+## The crypt is done: the Abbot's thanks the first time, every lesson it teaches marked learnt, back up to the church.
+func _crypt_finish() -> void:
+	Run.meta_load()
+	if not bool(Run.meta.get("crypt_done", false)):
+		Run.meta.ostia = int(Run.meta.get("ostia", 0)) + int(Data.CRYPT.get("gift", 30))
+		Run.meta.crypt_done = true
+	Run.meta.crypt_offered = true
+	for id in Data.CRYPT.get("basics", []):
+		if not Tutor.is_done(id):
+			Tutor.done_list().append(id)
+	Run.meta_save()
+
+func _crypt_leave() -> void:
+	crypt = false
+	_clear_overlay()
+	board.visible = false
+	open_church()
 
 ## Run mode: the run supplies heroes, gear, relics and scaling.
 func start_run_fight(idx: int, setup: Dictionary, seed: int, lineup: Array = []) -> void:
@@ -912,8 +981,10 @@ func refresh_all() -> void:
 	_rebuild_hand()
 	_rebuild_summary()
 	energy_view.queue_redraw()
-	var where: String = Data.ENCOUNTERS[encounter_idx].tier
-	if run_mode and not Run.r.is_empty():
+	var where: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 else "foe"
+	if crypt:
+		where = "the crypt, %d of %d" % [crypt_pos + 1, Data.CRYPT.fights.size()]
+	elif run_mode and not Run.r.is_empty():
 		where = "doom %d, level %d · %s" % [int(Run.r.doom), Run.doom_level(), where]
 	elif gauntlet:
 		where = "gauntlet %d of %d" % [gauntlet_pos + 1, Data.GAUNTLET.size()]
@@ -2266,6 +2337,9 @@ func _show_result() -> void:
 	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	overlay.add_child(sl)
 	var y := 520
+	if crypt:
+		_crypt_result(win, y)
+		return
 	if win and gauntlet and gauntlet_pos < Data.GAUNTLET.size() - 1:
 		_show_spoils()
 		y = 870
@@ -2285,6 +2359,35 @@ func _show_result() -> void:
 		y += 64
 	var mb := _button("To the title", Vector2(660, y), Vector2(280, 50), overlay)
 	mb.pressed.connect(_show_menu)
+
+## The crypt's end of a fight: spoils and onward, the Abbot's thanks at the bottom, or another try.
+func _crypt_result(win: bool, y: int) -> void:
+	var n: int = Data.CRYPT.fights.size()
+	if win and crypt_pos < n - 1:
+		_show_spoils()
+		Tutor.offer.call_deferred("rewards")
+		y = 870
+		var nb := _button("Onward: " + String(Data.CRYPT.fights[crypt_pos + 1].name), Vector2(560, y), Vector2(480, 56), overlay)
+		nb.pressed.connect(_crypt_next)
+		return
+	if win:
+		var first: bool = not bool(Run.meta.get("crypt_done", false))
+		_crypt_finish()
+		var t := "The crypt is quiet. You know the Ordo now; the doors above are the real thing."
+		if first:
+			t += "\nThe Abbot sends the order's thanks: %d Ostia, enough to sign a recruit." % int(Data.CRYPT.get("gift", 30))
+		var done := UiStyle.label(t, 22, UiStyle.font_sc, UiStyle.GREEN)
+		done.position = Vector2(0, y)
+		done.size = Vector2(1600, 70)
+		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		overlay.add_child(done)
+		var ub := _button("Up to the church", Vector2(660, y + 90), Vector2(280, 50), overlay)
+		ub.pressed.connect(_crypt_leave)
+		return
+	var rb := _button("Try again", Vector2(660, y), Vector2(280, 50), overlay)
+	rb.pressed.connect(func(): attempt += 1; _start_crypt_fight())
+	var lb := _button("Leave the crypt", Vector2(660, y + 64), Vector2(280, 50), overlay)
+	lb.pressed.connect(_crypt_leave)
 
 var spoils := {}
 
@@ -2556,6 +2659,7 @@ func coop_join_fight(serial: int, state: Dictionary, idx: int, p: Array) -> void
 	run_ui.visible = false
 	run_mode = true
 	gauntlet = false
+	crypt = false
 	encounter_idx = idx
 	s = state
 	visible = true
