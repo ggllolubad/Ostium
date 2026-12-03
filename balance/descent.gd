@@ -65,6 +65,26 @@ func _init() -> void:
 	foe_dmg = float(arg("dmg", "1.0"))
 	random_world = arg("world", "") == "random"
 	threat_off = arg("threat", "on") == "off"   # off: the old sweeps (no Threat scaling)
+	# enemies=res://balance/local/patches/x.json / cards=...: test data changes without editing data/*.json; each file maps
+	# ids to the fields to replace (whole fields: an "intents" or "phases" entry replaces that field entirely)
+	for which in ["enemies", "cards"]:
+		if arg(which, "") != "":
+			var patch = JSON.parse_string(FileAccess.get_file_as_string(arg(which, "")))
+			if typeof(patch) != TYPE_DICTIONARY:
+				push_error("%s patch did not parse: %s" % [which, arg(which, "")])
+				continue
+			var table: Dictionary = Data.ENEMIES if which == "enemies" else Data.CARDS
+			for id in patch:
+				for k in patch[id]:
+					table[id][k] = patch[id][k]
+				if which == "cards" and Data.CARDS.has(id + "+"):
+					var up: Dictionary = table[id].duplicate(true)
+					for k in table[id].get("up", {}):
+						up[k] = table[id].up[k]
+					up.name = table[id].name + "+"
+					up.erase("up")
+					up.base = id
+					Data.CARDS[id + "+"] = up
 	var rules = JSON.parse_string(arg("rules", "{}"))
 	if typeof(rules) == TYPE_DICTIONARY:
 		for k in rules:

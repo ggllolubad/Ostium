@@ -33,6 +33,8 @@ def run(a):
         if a.only and ck not in a.only.split(','):
             continue
         for w in WORLDS:
+            if a.worlds and w not in a.worlds.split(','):
+                continue
             path = os.path.join(a.out, f'{ck}__{w}.jsonl')
             if os.path.exists(path) and sum(1 for _ in open(path)) >= a.runs:
                 continue
@@ -85,6 +87,7 @@ if __name__ == '__main__':
     p.add_argument('--godot', default='godot', help='the Godot 4.3 executable (on Windows, the path to Godot_v4.3-stable_win64_console.exe)')
     p.add_argument('--adapt', type=int, default=0, help='1: the Elementalist starts on the ruler\'s weakness')
     p.add_argument('--extra', default='', help='more descent.gd args, space-separated (e.g. "dmg=1.15 foe=1.1" for lever tests)')
+    p.add_argument('--worlds', default='', help='comma-separated world keys to sweep (default: all)')
     p.add_argument('--only', default='', help='comma-separated company keys (e.g. A_bul_due_ele-fire)')
     p.add_argument('--out', default=os.path.join(ROOT, 'balance', 'sweeps', 'door1'))
     a = p.parse_args()

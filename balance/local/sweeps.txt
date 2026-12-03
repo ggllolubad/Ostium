@@ -1,7 +1,14 @@
-# Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args
-# Batch 2026-12-03: v9, second Threat pass and per-world difficulty, at every tested door.
-balance/sweeps/door1_v9 | 1 | 6
-balance/sweeps/door4_v9 | 4 | 6
-balance/sweeps/door7_v9 | 7 | 6
-balance/sweeps/door10_v9 | 10 | 6
-balance/sweeps/door13_v9 | 13 | 6
+# Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
+# Batch 2026-12-03 (after v9): Rime and Foundry ruler variants. A: the Riven Jarl's halves change resistances by phase,
+# the Firstbreaker sends one thrall and Haul gives no Might, the Anvil Titan armor 2 and 16 Block. B: the Jarl's frozen half
+# cracks at 80% instead of 66% (resistances unchanged), same Firstbreaker, the Titan also 270 HP. Control: v9's own Rime/Foundry.
+balance/sweeps/rulers_a_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
+balance/sweeps/rulers_a_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
+balance/sweeps/rulers_a_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
+balance/sweeps/rulers_a_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
+balance/sweeps/rulers_a_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_a.json | rime,foundry
+balance/sweeps/rulers_b_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
+balance/sweeps/rulers_b_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
+balance/sweeps/rulers_b_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
+balance/sweeps/rulers_b_door10 | 10 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry
+balance/sweeps/rulers_b_door13 | 13 | 6 | enemies=res://balance/local/patches/rulers_b.json | rime,foundry

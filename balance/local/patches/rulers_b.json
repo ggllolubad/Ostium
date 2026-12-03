@@ -1,0 +1,326 @@
+{
+ "riven_jarl": {
+  "traits": [
+   {
+    "on": "round_start",
+    "name": "Two Halves",
+    "text": "At round start, while his frozen half holds (above four fifths of his HP), if he has no Ward and is not Soaked, the leading half gains 1 Ward.",
+    "fx": [
+     {
+      "t": "ward",
+      "n": 1,
+      "to": "self",
+      "if": "ward<1&hp_pct>=80&!water"
+     }
+    ]
+   }
+  ],
+  "phases": [
+   {
+    "at": 80,
+    "text": "The frozen half cracks away. Fire pours out.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 4
+     },
+     {
+      "use": "fissure",
+      "every": 2
+     },
+     {
+      "use": "shatter"
+     }
+    ],
+    "might": 1
+   },
+   {
+    "at": 25,
+    "text": "He burns and freezes at once.",
+    "ai": [
+     {
+      "use": "split",
+      "every": 3
+     },
+     {
+      "use": "crack"
+     }
+    ],
+    "might": 1
+   }
+  ]
+ },
+ "firstbreaker": {
+  "ai": [
+   {
+    "use": "send",
+    "if": "allies<2",
+    "once": true
+   },
+   {
+    "use": "haul",
+    "if": "hp_pct<85",
+    "once": true
+   },
+   {
+    "use": "chain",
+    "every": 3
+   },
+   {
+    "use": "heat",
+    "every": 3,
+    "offset": 1
+   },
+   {
+    "use": "pick"
+   }
+  ],
+  "intents": {
+   "send": {
+    "name": "Send Them Down",
+    "kind": "summon",
+    "target": "self",
+    "fx": [
+     {
+      "t": "summon",
+      "e": "rime_thrall",
+      "max": 2
+     }
+    ],
+    "text": "calls Rimeburnt Thrall"
+   },
+   "pick": {
+    "name": "Pick Over the Rim",
+    "kind": "attack",
+    "target": "front",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 14
+     }
+    ],
+    "text": "14 to the front hero"
+   },
+   "heat": {
+    "name": "Heat Rolls Up",
+    "kind": "debuff",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "2 Burn to every hero"
+   },
+   "chain": {
+    "name": "Hoist Chain",
+    "kind": "attack",
+    "target": "back",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 7
+     },
+     {
+      "t": "pull",
+      "n": 2
+     }
+    ],
+    "text": "7 to the rearmost hero; drags them forward 2"
+   },
+   "haul": {
+    "name": "Haul Higher",
+    "kind": "defend",
+    "target": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 16
+     }
+    ],
+    "text": "gains 16 Block"
+   },
+   "double": {
+    "name": "Frost from the Rim, Fire from Below",
+    "kind": "attack",
+    "target": "front2",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 9
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "frost",
+      "attr": "stable"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     }
+    ],
+    "text": "9, 1 Weaken and 1 Volatile Burn to the two front heroes"
+   },
+   "rise": {
+    "name": "Out of the Shaft",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 5
+     },
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "fire",
+      "attr": "stable"
+     }
+    ],
+    "text": "5 and 2 Burn to every hero"
+   }
+  }
+ },
+ "anvil_titan": {
+  "armor": 2,
+  "intents": {
+   "tap": {
+    "name": "Tap the Anvil",
+    "kind": "attack",
+    "target": "front",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 9
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "lightning",
+      "attr": "stable"
+     },
+     {
+      "t": "status",
+      "n": 1,
+      "s": "mark"
+     }
+    ],
+    "text": "9, 1 Static and Mark to the front hero"
+   },
+   "blow": {
+    "name": "The Full Blow",
+    "kind": "attack",
+    "target": "marked",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 14,
+      "pierce": true
+     },
+     {
+      "t": "apply",
+      "n": 2,
+      "e": "lightning",
+      "attr": "stable"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     },
+     {
+      "t": "clear",
+      "s": "charge"
+     }
+    ],
+    "text": "14 through Block, 2 Static and 1 Volatile Burn to the Marked hero; spends its Rhythm"
+   },
+   "anvil": {
+    "name": "Become the Anvil",
+    "kind": "defend",
+    "target": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 16
+     }
+    ],
+    "text": "gains 16 Block"
+   },
+   "furnace": {
+    "name": "Plasma Furnace",
+    "kind": "attack",
+    "target": "all_heroes",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 3
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "lightning",
+      "attr": "stable"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     }
+    ],
+    "text": "3, 1 Static and 1 Volatile Burn to every hero"
+   },
+   "rivet": {
+    "name": "Rivet",
+    "kind": "attack",
+    "target": "back",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 10
+     },
+     {
+      "t": "status",
+      "n": 2,
+      "s": "anchor"
+     }
+    ],
+    "text": "10 and Anchored to the rearmost hero"
+   },
+   "plasma": {
+    "name": "Every Blow Is Plasma",
+    "kind": "attack",
+    "target": "marked",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 12,
+      "pierce": true
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "lightning",
+      "attr": "stable"
+     },
+     {
+      "t": "apply",
+      "n": 1,
+      "e": "fire",
+      "attr": "volatile"
+     }
+    ],
+    "text": "12 through Block, 1 Static and 1 Volatile Burn to the Marked hero"
+   }
+  },
+  "hp": 270
+ }
+}

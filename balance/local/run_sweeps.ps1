@@ -37,11 +37,12 @@ foreach ($line in Get-Content (Join-Path $Here "sweeps.txt")) {
 	$t = $line.Trim()
 	if ($t -eq "" -or $t.StartsWith("#")) { continue }
 	$f = $t.Split("|") | ForEach-Object { $_.Trim() }   # out | door | runs | extra descent args
-	$out = $f[0]; $door = $f[1]; $runs = $f[2]; $extra = if ($f.Count -gt 3) { $f[3] } else { "" }
+	$out = $f[0]; $door = $f[1]; $runs = $f[2]; $extra = if ($f.Count -gt 3) { $f[3] } else { "" }; $worlds = if ($f.Count -gt 4) { $f[4] } else { "" }
 	Write-Host ("[{0:N0} min] sweep {1}: door {2}, {3} runs {4}" -f ((Get-Date) - $t0).TotalMinutes, $out, $door, $runs, $extra) -ForegroundColor Cyan
 	"=== $out | door $door | runs $runs | $extra" | Add-Content $prog
 	$sw = @("balance/world_sweep.py", "run", "--out", $out, "--door", $door, "--runs", $runs, "--workers", "$workers", "--godot", $Godot)
 	if ($extra -ne "") { $sw += @("--extra", $extra) }
+	if ($worlds -ne "") { $sw += @("--worlds", $worlds) }
 	& $Py @sw 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath (Join-Path $Here "_sweep_out.txt") | Out-Host
 	& $Py balance/world_sweep.py report --out $out 2>&1 | ForEach-Object { "$_" } | Add-Content $prog
 	"=== done $out" | Add-Content $prog
