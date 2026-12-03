@@ -331,8 +331,8 @@ const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
 
 ## The Ostium: fifteen doors laid out along the road (data/story.json), five acts of three.
 func show_hub() -> void:
-	Sfx.ambience("amb.doors")   # the church of doors; the abbey's music carries on
-	Sfx.music("mus.abbey")
+	Sfx.ambience("amb.doors")   # the church of doors
+	Sfx.music("mus.doors")
 	if not Run.guest:
 		Abbey.sync_debug_roster()
 	Run.meta_load()

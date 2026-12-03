@@ -952,6 +952,18 @@ def hub():
         "drone": P("drone", "CelloEnsSusVib-Quiet", range=[38, 50], vel=[35, 55], attack=1.5),
         "arp": P("arp", "Harp", range=[50, 72], rate=1.0, shape="updown", sustain=False, release=2, vel=[30, 50]),
         "lead": P("lead", "SViolinVib-Quiet", range=[62, 81], vel=[45, 75], attack=.15)})
+    # the church of doors: the threshold to every world. The abbey's family (D, no bells), but suspended and
+    # waiting: an organ pedal, a slow tremolo, harp figures, the chant on low clarinet, doors opening backward.
+    H["mus.doors"] = chamber(["i", "bVI", "IVsus", "i", "bVII", "bVI", "iv", "Vsus"], 54, 4, CHANT, {
+        "drone": P("drone", "OrganQuietPedal", range=[36, 50], vel=[40, 60], attack=2),
+        "trem": P("pad", "ViolaEnsTrem", range=[55, 70], voices=3, vel=[25, 45], attack=2, level=-4),
+        "arp": P("arp", "Harp", range=[55, 81], rate=1.0, shape="broken", sustain=False, release=2.5, vel=[25, 45],
+                 skip=.3),
+        "lead": P("lead", "ClarinetSus", range=[50, 69], vel=[40, 65], attack=.3, sparse=.3),
+        "swell": P("color", "Glockenspiel", when="phrase", notes=["root"], offset=24, range=[79, 94], dur=4,
+                   sustain=False, release=3, vel=[30, 50], reverse=True),
+        "bow": P("color", GM, note=BOWCYM, when="section", dur=10, sustain=False, release=5, vel=[30, 45])},
+        mode="aeolian", target=72, lufs=-20, fx=dict(room=.93, wet=.32, damp=.45, tilt=-3))
     return H
 
 

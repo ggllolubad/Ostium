@@ -42,7 +42,7 @@ var _missing := {}
 ## of a phrase, leaves the ambience alone (and a little louder) for 20 to 40 s, then comes back where it left off;
 ## for places you stay in. "layered": both play all the time; for fights. "forward": the ambience leads and the
 ## music sits under it; for shrines and camps. An event can override with a "mix" field.
-const MIX_BY_PREFIX := [["mus.map", "turns"], ["mus.event", "turns"], ["mus.abbey", "turns"],
+const MIX_BY_PREFIX := [["mus.map", "turns"], ["mus.event", "turns"], ["mus.abbey", "turns"], ["mus.doors", "turns"],
 	["mus.shrine", "forward"], ["mus.camp", "forward"]]
 const FORWARD_MUSIC_DB := -6.0
 const AMB_LIFT_DB := 4.0

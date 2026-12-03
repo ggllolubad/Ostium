@@ -1932,6 +1932,17 @@
   ],
   "synth": []
  },
+ "mus.doors": {
+  "sources": [
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Glockenspiel",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsTrem"
+  ],
+  "synth": []
+ },
  "mus.elite": {
   "sources": [
    "VSCO-2-CE/CelloEnsSpic",

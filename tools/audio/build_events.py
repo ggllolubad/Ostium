@@ -264,6 +264,7 @@ def build():
             E["amb.%s.%s" % (stop, wk)] = ev("Ambience", "%s in %s" % (stop, wk), 3, loop=True, fallback="amb." + wk)
     E["mus.title"] = ev("Music", "title screen", 2, loop=True)
     E["mus.abbey"] = ev("Music", "abbey hub", 2, loop=True)
+    E["mus.doors"] = ev("Music", "the church of doors", 2, loop=True, fallback="mus.abbey")
     E["mus.map"] = ev("Music", "map (generic)", 2, loop=True)
     E["mus.combat"] = ev("Music", "combat (generic)", 2, loop=True)
     E["mus.elite"] = ev("Music", "elite fight", 2, loop=True, fallback="mus.combat")

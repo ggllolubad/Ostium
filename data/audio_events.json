@@ -18135,6 +18135,32 @@
     64.0
    ]
   },
+  "mus.doors": {
+   "bus": "Music",
+   "desc": "the church of doors",
+   "tier": 2,
+   "files": [
+    "mus/doors/doors_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.abbey",
+   "status": "rendered",
+   "recipe_hash": "3144309075",
+   "phrases": [
+    17.778,
+    35.556,
+    53.333,
+    71.111
+   ]
+  },
   "mus.map": {
    "bus": "Music",
    "desc": "map (generic)",
