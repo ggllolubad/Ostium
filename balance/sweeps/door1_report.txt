@@ -1,0 +1,99 @@
+world        A    B    C    D    E    F    G    H   mean
+drowned     90   90   70   70   90   60   70   50    73.8
+rime        40   20   10    0   70   30   10   50    28.7
+foundry     40   50   20    0   60    0    0   30    25.0
+baths       70   80   30   20   80   20   30   60    48.8
+pits        90   70   50   10  100   40   20   40    52.5
+pyre        30   10   10   10   40   20   20   20    20.0
+spire       80   70   60   50  100   50   70   20    62.5
+fleet       30   40   10   10   70   20   10   20    26.2
+barrow     100   90   50   80   90   60  100   50    77.5
+silence     70   70   40   40   80   40   60   30    53.8
+coast       80   60   30   20   70   10   10   80    45.0
+hive        90   80    0   40   80   30   50   50    52.5
+sky         80   60   60   40   80   50   50   50    58.8
+mire       100   80   80   70   80   80   90   50    78.8
+garden      80   60   40   40   70   20   60   10    47.5
+company     71   62   37   33   77   35   43   41
+
+overall 50.1%  world spread 20..79
+  pyre       20.0  (-30.1)
+  foundry    25.0  (-25.1)
+  fleet      26.2  (-23.8)
+  rime       28.7  (-21.3)
+  coast      45.0  (-5.1)
+  garden     47.5  (-2.6)
+  baths      48.8  (-1.3)
+  pits       52.5  (+2.4)
+  hive       52.5  (+2.4)
+  silence    53.8  (+3.7)
+  sky        58.8  (+8.7)
+  spire      62.5  (+12.4)
+  drowned    73.8  (+23.7)
+  barrow     77.5  (+27.4)
+  mire       78.8  (+28.7)
+
+weakest pairs: D/rime 0/10, C/hive 0/10, D/foundry 0/10, F/foundry 0/10, G/foundry 0/10, C/rime 1/10, H/garden 1/10, F/coast 1/10, B/pyre 1/10, D/pyre 1/10, G/fleet 1/10, C/fleet 1/10
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+
+Where lost runs ended, by world (80 descents each):
+barrow 80 {'guardian': 5, 'boss': 10, 'foe': 2, 'elite': 1}
+baths 80 {'boss': 18, 'foe': 13, 'guardian': 8, 'elite': 2}
+coast 80 {'boss': 42, 'foe': 2}
+drowned 80 {'boss': 13, 'guardian': 3, 'foe': 5}
+fleet 80 {'boss': 39, 'foe': 14, 'guardian': 5, 'elite': 1}
+foundry 80 {'elite': 5, 'foe': 12, 'guardian': 13, 'boss': 30}
+garden 80 {'boss': 24, 'foe': 6, 'guardian': 12}
+hive 80 {'boss': 26, 'guardian': 5, 'foe': 7}
+mire 80 {'elite': 3, 'guardian': 7, 'foe': 4, 'boss': 3}
+pits 80 {'boss': 27, 'foe': 5, 'guardian': 4, 'elite': 2}
+pyre 80 {'boss': 47, 'guardian': 9, 'foe': 8}
+rime 80 {'boss': 39, 'guardian': 6, 'foe': 10, 'elite': 2}
+silence 80 {'guardian': 6, 'boss': 26, 'foe': 4, 'elite': 1}
+sky 80 {'boss': 15, 'foe': 6, 'guardian': 9, 'elite': 3}
+spire 80 {'boss': 24, 'foe': 4, 'guardian': 2}
+
+Ruler win rates (wins/fights):
+rime     The Riven Jarl               0/20 0%
+pyre     The Confessor                1/27 3%
+fleet    The Broadside                3/27 11%
+foundry  The Anvil Titan              4/15 26%
+garden   The Antlered Mother          7/26 26%
+pyre     The Iron Bull                6/22 27%
+silence  The Unspoken Bear            6/19 31%
+hive     The Hive Queen               6/18 33%
+coast    The Thunder Whale            4/12 33%
+foundry  The Crucible                 7/20 35%
+pits     The Powder Mill              10/28 35%
+hive     The Procession               8/18 44%
+spire    The Great Refractor          14/31 45%
+coast    The Wind-Seller              18/38 47%
+rime     The Sleeper Under the Hold   10/20 50%
+baths    The Great Copper             9/18 50%
+coast    The Last Prize               14/28 50%
+sky      The Wheel of Thrones         6/12 50%
+fleet    The Leviathan in the Ice     11/22 50%
+baths    The Simmering Matron         10/17 58%
+rime     The Firstbreaker             13/22 59%
+foundry  The Storm-Catcher            9/15 60%
+silence  The Hearth Grandmother       17/28 60%
+garden   The Lady of the Bower        7/11 63%
+fleet    The Shrouds                  7/11 63%
+pyre     The Saint Unending           9/14 64%
+sky      The Shattered God            19/28 67%
+pits     The Owner                    17/24 70%
+spire    The Stilled College          17/21 80%
+barrow   The Barrow King              17/21 80%
+drowned  The Drowned King             59/72 81%
+barrow   The Dead-Cart                28/33 84%
+mire     The Stilt Hall               12/14 85%
+spire    The Last Hour                19/22 86%
+hive     The Cicada Under the Road    28/32 87%
+pits     The Burning Lung             15/17 88%
+baths    The Best Families            20/22 90%
+silence  The Cold Star                20/22 90%
+barrow   The Rat King                 17/18 94%
+garden   The Green Lion               24/25 96%
+mire     The Old Heron                27/28 96%
+mire     The Mire Mother              24/24 100%
+sky      The Fourfold Beast           22/22 100%

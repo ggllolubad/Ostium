@@ -10,3 +10,5 @@ node_modules/
 # Art pipeline outputs (regenerate from the scripts)
 art/party/out/
 build/
+# Balance sweep raw output (reports are kept beside them)
+balance/sweeps/*/
