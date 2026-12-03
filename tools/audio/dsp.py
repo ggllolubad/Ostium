@@ -44,7 +44,11 @@ def save(path: str, a: np.ndarray, sr: int = SR) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     ext = os.path.splitext(path)[1].lower()
     if ext == ".ogg":
-        sf.write(path, a.T, sr, format="OGG", subtype="VORBIS")
+        # written in blocks: one large Vorbis write can crash libsndfile
+        x = np.ascontiguousarray(a.T, dtype=np.float32)
+        with sf.SoundFile(path, "w", sr, x.shape[1], format="OGG", subtype="VORBIS") as f:
+            for i in range(0, x.shape[0], sr):
+                f.write(x[i:i + sr])
     else:
         sf.write(path, a.T, sr, subtype="PCM_24")
 

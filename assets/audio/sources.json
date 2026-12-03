@@ -126,6 +126,20 @@
   ],
   "synth": []
  },
+ "mus.abbey": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassSusVB-Quiet",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/SViolinVib-Quiet",
+   "VSCO-2-CE/Timpani",
+   "VSCO-2-CE/ViolaEnsSusVib-Quiet"
+  ],
+  "synth": []
+ },
  "ordo.commit": {
   "sources": [
    "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav",

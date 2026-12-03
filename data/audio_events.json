@@ -15770,7 +15770,11 @@
    "bus": "Music",
    "desc": "abbey hub",
    "tier": 2,
-   "files": [],
+   "files": [
+    "mus/abbey/abbey_01.ogg",
+    "mus/abbey/abbey_02.ogg",
+    "mus/abbey/abbey_03.ogg"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -15779,7 +15783,9 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "loop": true
+   "loop": true,
+   "status": "rendered",
+   "recipe_hash": "35acdf9722"
   },
   "mus.map": {
    "bus": "Music",

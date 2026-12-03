@@ -41,7 +41,7 @@ def build(round_id: str, title: str, events: list, brief: str = "") -> None:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             import soundfile as sf
             if long:
-                sf.write(dst, a.T, dsp.SR, format="OGG", subtype="VORBIS")
+                dsp.save(dst, a)
             else:
                 sf.write(dst, a.T, dsp.SR, subtype="PCM_16")
             vs.append({"name": os.path.basename(rel).rsplit(".", 1)[0], "file": "audio/" + name, "dur": m["dur_s"],
