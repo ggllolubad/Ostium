@@ -1,0 +1,191 @@
+{
+ "event": "conj.lightning+water",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Conjunction of lightning and water: both elements' hits over a heavy impact.",
+ "lufs": -14,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.6,
+    1.04
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "gain_db": -4,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "gain_db": -2,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.45,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.04,
+   "region": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "gain_db": -8,
+   "pitch": [
+    0,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.04,
+   "region": "hit:*",
+   "len": 0.4
+  },
+  {
+   "src": "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav",
+   "gain_db": -13,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 1200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.2,
+    1.2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "gain_db": -15,
+   "pitch": [
+    -2,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.7,
+    1.8
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.4,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 1.5,
+ "fade_out": 0.08
+}

@@ -1,0 +1,81 @@
+{
+ "event": "element.apply.water",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Water course stacks land: a small tell.",
+ "lufs": -21,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.01,
+     "decay": 0.18,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "hit:*",
+   "len": 0.3
+  },
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "gain_db": -10,
+   "pitch": [
+    4,
+    7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0.2:3.8",
+   "len": 0.25
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 0.5,
+ "fade_out": 0.08
+}

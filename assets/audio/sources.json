@@ -1196,6 +1196,291 @@
   ],
   "synth": []
  },
+ "cast": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, energy flow, astonishment-001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
+  ],
+  "synth": []
+ },
+ "cast.fire": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "cast.frost": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "cast.lightning": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcPowerUpDesign04_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECBuzz_Buzz27_InMotionAudio_Arc.wav"
+  ],
+  "synth": []
+ },
+ "cast.toxin": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "cast.void": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "cast.water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "conj": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, action gesture, evil presence, onslaught-004.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav"
+  ],
+  "synth": []
+ },
+ "conj.fire+frost": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "conj.fire+lightning": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "conj.fire+toxin": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "conj.fire+void": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "conj.fire+water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "conj.frost+lightning": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+  ],
+  "synth": []
+ },
+ "conj.frost+toxin": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "conj.frost+void": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav"
+  ],
+  "synth": []
+ },
+ "conj.frost+water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav"
+  ],
+  "synth": []
+ },
+ "conj.lightning+toxin": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "conj.lightning+void": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav"
+  ],
+  "synth": []
+ },
+ "conj.lightning+water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+  ],
+  "synth": []
+ },
+ "conj.toxin+void": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "conj.toxin+water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_011.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "conj.void+water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.fire": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.frost": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.lightning": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECBuzz_Buzz27_InMotionAudio_Arc.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.toxin": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.void": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "element.apply.water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "element.volatile": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "fizzle": {
+  "sources": [
+   "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "heal": {
+  "sources": [
+   "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav",
+   "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/UIMisc_Kalimba 3 Up_CB Sounddesign_APPlicable Sounds.wav"
+  ],
+  "synth": []
+ },
  "hit.bite": {
   "sources": [
    "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
@@ -1237,9 +1522,33 @@
   ],
   "synth": []
  },
+ "hit.fire": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "hit.frost": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
+   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
  "hit.lash": {
   "sources": [
    "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
+ "hit.lightning": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/STORM_Texas Rain Thunder Initial Crash Boom Storm 01 Clap Lightning_ESM_CPS.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
   ],
   "synth": []
  },
@@ -1258,6 +1567,28 @@
    "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLFric_SWING SCRAPE Swift Melee Weapon Swing With A Long Blade 14_DDUMAIS_MWP2.wav",
    "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
    "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav"
+  ],
+  "synth": []
+ },
+ "hit.toxin": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "hit.void": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Distortion_02_IMA_Death Whistle Samples.wav"
+  ],
+  "synth": []
+ },
+ "hit.water": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
   ],
   "synth": []
  },
@@ -3540,6 +3871,27 @@
   "sources": [
    "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav",
    "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
+  ],
+  "synth": []
+ },
+ "projectile": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WINDDsgn_Wind, Rush, Whoosh, Long x5 01_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Colossal Impacts/Woosh Debris.wav"
+  ],
+  "synth": []
+ },
+ "ward.gain": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
+  ],
+  "synth": []
+ },
+ "ward.negate": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
   ],
   "synth": []
  }

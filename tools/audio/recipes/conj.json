@@ -1,0 +1,113 @@
+{
+ "event": "conj",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Any Conjunction: a heavy magic impact.",
+ "lufs": -14,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.9,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.2,
+    1.4
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, action gesture, evil presence, onslaught-004.wav",
+   "gain_db": -6,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.2,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:28:34",
+   "len": 1.2
+  },
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "gain_db": -8,
+   "pitch": [
+    -2,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.7,
+    1.8
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.4,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 1.5,
+ "fade_out": 0.08
+}

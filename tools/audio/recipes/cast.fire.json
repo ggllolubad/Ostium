@@ -1,0 +1,83 @@
+{
+ "event": "cast.fire",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Casting fire: the charge swells into the release.",
+ "lufs": -19,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "env",
+     "attack": 0.35,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.2,
+    0.85
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "gain_db": -8,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.1,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:5:170",
+   "len": 0.6
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 0.9,
+ "fade_out": 0.08
+}

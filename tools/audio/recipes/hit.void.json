@@ -1,0 +1,112 @@
+{
+ "event": "hit.void",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Void damage landing.",
+ "lufs": -16,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.45,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    2.3,
+    3.3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "gain_db": -4,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "hit:*",
+   "len": 0.5
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Distortion_02_IMA_Death Whistle Samples.wav",
+   "gain_db": -12,
+   "pitch": [
+    -7,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.0,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.3,
+    0.9
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 0.9,
+ "fade_out": 0.08
+}

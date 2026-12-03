@@ -1,0 +1,84 @@
+{
+ "event": "element.volatile",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Volatile course: an unstable crackle.",
+ "lufs": -20,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.6,
+    0.95
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "gain_db": -4,
+   "pitch": [
+    1,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 700
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "hit:*",
+   "len": 0.3,
+   "hit0": 30
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 0.5,
+ "fade_out": 0.08
+}

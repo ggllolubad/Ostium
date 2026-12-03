@@ -1,0 +1,85 @@
+{
+ "event": "ward.gain",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Gaining Ward: a holy, glassy hum.",
+ "lufs": -19,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.2,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "gain_db": -14,
+   "pitch": [
+    4,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    1.5,
+    2.0
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 1.0,
+ "fade_out": 0.08
+}

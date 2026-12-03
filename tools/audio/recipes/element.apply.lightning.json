@@ -1,0 +1,91 @@
+{
+ "event": "element.apply.lightning",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 7,
+ "note": "Lightning course stacks land: a small tell.",
+ "lufs": -21,
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECBuzz_Buzz27_InMotionAudio_Arc.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:9",
+   "len": 0.22
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "gain_db": -6,
+   "pitch": [
+    1,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.01,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.62,
+    0.8
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 70
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 3,
+   "attack": 3,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.25,
+   "damp": 0.5,
+   "wet": 0.12,
+   "dry": 1.0
+  }
+ ],
+ "tail": 0.3,
+ "max_len": 0.5,
+ "fade_out": 0.08
+}
