@@ -2123,7 +2123,7 @@
 "dead_cart": {
 "name": "The Dead-Cart",
 "tier": "boss",
-"hp": 300,
+"hp": 320,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -2182,10 +2182,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 12
+"n": 14
 }
 ],
-"text": "12 to the front hero"
+"text": "14 to the front hero"
 },
 "raise": {
 "name": "Raise from the Heap",
@@ -8766,7 +8766,7 @@
 "bell_below": {
 "name": "The Bell Below",
 "tier": "boss",
-"hp": 300,
+"hp": 340,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -8824,10 +8824,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 15
+"n": 18
 }
 ],
-"text": "15 to the front hero"
+"text": "18 to the front hero"
 },
 "hum": {
 "name": "Low Hum",
@@ -11111,7 +11111,7 @@
 "name": "The Broadside",
 "tier": "boss",
 "hp": 270,
-"armor": 4,
+"armor": 3,
 "span": 2,
 "ranks": [
 3,
@@ -11130,7 +11130,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 6
+"n": 5
 },
 {
 "t": "dmg",
@@ -11148,7 +11148,7 @@
 "s": "charge"
 }
 ],
-"text": "6 and 2 Volatile Weaken to every hero; 3 to the two front heroes; spends its Load"
+"text": "5 and 2 Volatile Weaken to every hero; 3 to the two front heroes; spends its Load"
 },
 "reload": {
 "name": "Reload",
@@ -12838,7 +12838,7 @@
 "talos_sentinel": {
 "name": "Talos Sentinel",
 "tier": "elite",
-"hp": 112,
+"hp": 100,
 "armor": 4,
 "span": 1,
 "ranks": [
@@ -14920,7 +14920,7 @@
 "fx": [
 {
 "t": "heal",
-"n": 8
+"n": 6
 },
 {
 "t": "ward",
@@ -14928,7 +14928,7 @@
 "to": "self"
 }
 ],
-"text": "Every foe: heals 8; gains 3 Ward"
+"text": "Every foe: heals 6; gains 3 Ward"
 },
 "sow": {
 "name": "Sow Blight",
@@ -18250,7 +18250,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 16
+"n": 13
 },
 {
 "t": "status",
@@ -18258,7 +18258,7 @@
 "s": "stun"
 }
 ],
-"text": "16 and Stun to the front hero"
+"text": "13 and Stun to the front hero"
 },
 "split": {
 "name": "Through the Split",
@@ -18329,10 +18329,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 12
+"n": 9
 }
 ],
-"text": "12 to every hero"
+"text": "9 to every hero"
 },
 "pour": {
 "name": "The Comb Pours",
@@ -20374,7 +20374,7 @@
 "mire_mother": {
 "name": "The Mire Mother",
 "tier": "boss",
-"hp": 330,
+"hp": 360,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -20394,7 +20394,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 3
+"n": 5
 },
 {
 "t": "apply",
@@ -20409,7 +20409,7 @@
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Toxin and 1 Volatile Soak to every hero"
+"text": "5, 1 Toxin and 1 Volatile Soak to every hero"
 },
 "lullaby": {
 "name": "Bog Lullaby",
@@ -20430,10 +20430,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 17
+"n": 21
 }
 ],
-"text": "17 to the front hero"
+"text": "21 to the front hero"
 },
 "weed": {
 "name": "Drowning Weed",
@@ -20963,11 +20963,11 @@
 "fx": [
 {
 "t": "dmg",
-"n": 9,
+"n": 11,
 "times": 2
 }
 ],
-"text": "9 twice to a random hero"
+"text": "11 twice to a random hero"
 }
 },
 "ai": [
@@ -23330,7 +23330,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 26
+"n": 22
 },
 {
 "t": "apply",
@@ -23343,7 +23343,7 @@
 "s": "charge"
 }
 ],
-"text": "26 and 1 Volatile Burn to the front hero; spends its Quarter Turns"
+"text": "22 and 1 Volatile Burn to the front hero; spends its Quarter Turns"
 },
 "flash": {
 "name": "The Trough Flashes",
@@ -23835,7 +23835,7 @@
 {
 "on": "round_start",
 "name": "The Hearth",
-"text": "Round start: the hearth heats it (+1 Might). If it is Soaked, the heat goes out instead and it loses all its Might.",
+"text": "Round start: the hearth heats it (+1 Might, up to 4). If it is Soaked, the heat goes out instead and it loses all its Might.",
 "fx": [
 {
 "t": "clear",
@@ -23847,7 +23847,7 @@
 "n": 1,
 "s": "might",
 "to": "self",
-"if": "!water"
+"if": "!water&might<4"
 }
 ]
 }
@@ -24063,7 +24063,7 @@
 {
 "t": "summon",
 "e": "recanter",
-"max": 3
+"max": 2
 }
 ],
 "text": "calls Recanter"
@@ -24136,10 +24136,10 @@
 "fx": [
 {
 "t": "stress",
-"n": 10
+"n": 7
 }
 ],
-"text": "10 stress to every hero"
+"text": "7 stress to every hero"
 }
 },
 "ai": [
@@ -27682,22 +27682,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 9
+"n": 7
 },
 {
 "t": "apply",
 "n": 1,
 "e": "fire",
 "attr": "stable"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "frost",
-"attr": "stable"
 }
 ],
-"text": "9, 1 Burn and 1 Weaken to the two front heroes"
+"text": "7 and 1 Burn to the two front heroes"
 },
 "hoar": {
 "name": "Hoarfrost Crown",
@@ -27706,7 +27700,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 1,
 "e": "frost",
 "attr": "stable"
 },
@@ -27715,7 +27709,7 @@
 "n": 6
 }
 ],
-"text": "2 Weaken and 6 stress to every hero"
+"text": "1 Weaken and 6 stress to every hero"
 },
 "fissure": {
 "name": "Open the Fissure",
@@ -27724,16 +27718,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 6
+"n": 5
 },
 {
 "t": "apply",
-"n": 2,
+"n": 1,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "6 and 2 Burn to every hero"
+"text": "5 and 1 Burn to every hero"
 },
 "shatter": {
 "name": "Shatter",
@@ -30509,7 +30503,7 @@
 "hearth_grandmother": {
 "name": "The Hearth Grandmother",
 "tier": "boss",
-"hp": 280,
+"hp": 320,
 "armor": 2,
 "span": 2,
 "ranks": [
@@ -31236,10 +31230,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 14
+"n": 17
 }
 ],
-"text": "14 to the front hero"
+"text": "17 to the front hero"
 },
 "man": {
 "name": "Where the Man Was",
@@ -34994,7 +34988,7 @@
 "stilled_college": {
 "name": "The Stilled College",
 "tier": "boss",
-"hp": 290,
+"hp": 330,
 "armor": 3,
 "span": 2,
 "ranks": [
@@ -35056,10 +35050,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 9
+"n": 11
 }
 ],
-"text": "9 to the two front heroes"
+"text": "11 to the two front heroes"
 },
 "minutes": {
 "name": "Enter It in the Minutes",
@@ -35222,7 +35216,7 @@
 "name": "The Great Refractor",
 "tier": "boss",
 "hp": 280,
-"armor": 4,
+"armor": 3,
 "span": 2,
 "ranks": [
 3,

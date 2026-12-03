@@ -194,6 +194,57 @@ for t in E["green_lion"]["traits"]:
         t["fx"][0]["n"] = 14
         t["text"] = t["text"].replace("10", "14")
 
+# ---------------------------------------------------------------- numbers, second sweep (every ruler met, Door I)
+# Still under the band: the Jarl wipes the company in a few rounds (both halves of Thermal Shock land on it), the
+# Broadside, Confessor, Iron Bull, Powder Mill, Procession and Great Refractor. Over it: the Bell Below, Mire Mother,
+# Stilled College, Hearth Grandmother, Fourfold Beast, Dead-Cart, Old Heron.
+
+
+def hit(k, i, n, text, idx=0):
+    """Sets the n of the idx-th damage effect of intent i, with its new text."""
+    d = [f for f in E[k]["intents"][i]["fx"] if f["t"] == "dmg"]
+    d[idx]["n"] = n
+    E[k]["intents"][i]["text"] = text
+
+
+E["riven_jarl"]["intents"]["cleave"]["fx"] = [{"t": "dmg", "n": 7}, {"t": "apply", "n": 1, "e": "fire", "attr": "stable"}]
+E["riven_jarl"]["intents"]["cleave"]["text"] = "7 and 1 Burn to the two front heroes"       # 9, Burn and Weaken
+E["riven_jarl"]["intents"]["fissure"]["fx"] = [{"t": "dmg", "n": 5}, {"t": "apply", "n": 1, "e": "fire", "attr": "stable"}]
+E["riven_jarl"]["intents"]["fissure"]["text"] = "5 and 1 Burn to every hero"                # 6 and 2 Burn
+E["riven_jarl"]["intents"]["hoar"]["fx"] = [{"t": "apply", "n": 1, "e": "frost", "attr": "stable"}, {"t": "stress", "n": 6}]
+E["riven_jarl"]["intents"]["hoar"]["text"] = "1 Weaken and 6 stress to every hero"          # 2 Weaken
+hit("the_broadside", "full", 5, "5 and 2 Volatile Weaken to every hero; 3 to the two front heroes; spends its Load")  # 6
+E["the_broadside"]["armor"] = 3                                                              # 4
+E["confessor"]["intents"]["whisper"]["fx"] = [{"t": "stress", "n": 7}]
+E["confessor"]["intents"]["whisper"]["text"] = "7 stress to every hero"                      # 10
+E["confessor"]["intents"]["call"]["fx"][0]["max"] = 2                                         # 3 Recanters a fight
+# the Iron Bull's hearth heats it to 4 Might at most
+for t in E["iron_bull"]["traits"]:
+    if t["name"] == "The Hearth":
+        t["fx"][1]["if"] = "!water&might<4"
+        t["text"] = "Round start: the hearth heats it (+1 Might, up to 4). If it is Soaked, the heat goes out instead and it loses all its Might."
+hit("powder_mill", "crush", 22, "22 and 1 Volatile Burn to the front hero; spends its Quarter Turns")   # 26
+hit("procession", "tip", 13, "13 and Stun to the front hero")                                           # 16
+hit("procession", "topple", 9, "9 to every hero")                                                       # 12
+E["great_refractor"]["armor"] = 3                                                                       # 4
+# over the band
+E["bell_below"]["hp"] = 340                                                                             # 300
+hit("bell_below", "swing", 18, "18 to the front hero")                                                  # 15
+E["mire_mother"]["hp"] = 360                                                                            # 330 (290 at first)
+hit("mire_mother", "flood", 5, "5, 1 Toxin and 1 Volatile Soak to every hero")                          # 3
+hit("mire_mother", "gulp", 21, "21 to the front hero")                                                  # 17
+E["stilled_college"]["hp"] = 330                                                                        # 290
+hit("stilled_college", "arms", 11, "11 to the two front heroes")                                        # 9
+E["hearth_grandmother"]["hp"] = 320                                                                     # 280
+hit("fourfold_beast", "roar", 17, "17 to the front hero")                                               # 14
+E["dead_cart"]["hp"] = 320                                                                              # 300 (270 at first)
+hit("dead_cart", "hook", 14, "14 to the front hero")                                                    # 12
+hit("old_heron", "twin", 11, "11 twice to a random hero")                                               # 9
+# below the rulers: the Foundry's gate guardian and the Garden's gardener lose the most runs before a ruler is met
+E["talos_sentinel"]["hp"] = 100                                                                         # 112
+E["the_gardener"]["intents"]["tend"]["fx"][0]["n"] = 6
+E["the_gardener"]["intents"]["tend"]["text"] = "Every foe: heals 6; gains 3 Ward"                       # 8
+
 json.dump(E, open(EP, "w"), indent=0)
 json.dump(ENC, open(RP, "w"), indent=0)
 print("ruler pass applied")
