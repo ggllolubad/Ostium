@@ -2,8 +2,8 @@
  "event": "hit.pierce",
  "bus": "sfx",
  "variants": 4,
- "seed": 75,
- "note": "Round 9: built on your 4-star pierce_02 and pierce_03, with the metallic whoosh before the hit cut to about half its length.",
+ "seed": 111,
+ "note": "Round 10: every take is your pierce_03 with only small pitch changes (within about a third of a semitone per layer), so they all sound like it but do not repeat exactly.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav",
@@ -13,8 +13,8 @@
    ],
    "gain_db": -7,
    "pitch": [
-    1,
-    3
+    2.38,
+    3.08
    ],
    "start": 0.0,
    "chain": [
@@ -37,15 +37,9 @@
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "regions": [
-    [
-     6.32,
-     6.5
-    ]
-   ],
    "pitch": [
-    0.5,
-    1.5
+    1.06,
+    1.76
    ],
    "chain": [
     {
@@ -67,17 +61,20 @@
      "decay": 0.1
     }
    ],
-   "start": 0.035
+   "start": 0.035,
+   "region": [
+    6.32,
+    6.5
+   ]
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "region": "hit:*",
-   "hit0": 4,
+   "region": "hit:6",
    "len": 0.14,
    "gain_db": -4,
    "pitch": [
-    -1,
-    1
+    -1.19,
+    -0.49
    ],
    "chain": [
     {
@@ -103,8 +100,8 @@
    ],
    "gain_db": -6,
    "pitch": [
-    0,
-    2
+    1.04,
+    1.74
    ],
    "chain": [
     {
@@ -132,20 +129,10 @@
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "regions": [
-    [
-     4.32,
-     4.75
-    ],
-    [
-     6.32,
-     6.75
-    ]
-   ],
    "gain_db": -6,
    "pitch": [
-    0,
-    2
+    1.6,
+    2.3
    ],
    "start": 0.045,
    "chain": [
@@ -169,17 +156,20 @@
      "hold": 0.03,
      "decay": 0.35
     }
+   ],
+   "region": [
+    4.32,
+    4.75
    ]
   },
   {
    "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
-   "region": "hit:*",
-   "hit0": 5,
+   "region": "hit:7",
    "len": 0.35,
    "gain_db": -12,
    "pitch": [
-    2,
-    4
+    2.15,
+    2.85
    ],
    "start": 0.05,
    "chain": [

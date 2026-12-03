@@ -850,7 +850,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "rendered",
-   "recipe_hash": "9c25c617fe"
+   "recipe_hash": "4e5f8dee48"
   },
   "hit.claw": {
    "bus": "SFX",
