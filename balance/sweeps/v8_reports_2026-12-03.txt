@@ -1,0 +1,196 @@
+
+=== balance/sweeps/door1_v8 | door 1 | runs 6 | 
+world        A    B    C    D    E    F    G    H   mean
+drowned     66   33   50   16   83    0   50   33    41.7
+rime         0    0    0   16   16   16    0   16     8.3
+foundry      0   16    0    0   50    0    0   66    16.7
+baths       50   16   16    0   33   16    0   33    20.8
+pits        16   33   83    0   66   33    0   66    37.5
+pyre        16   16   50    0   50   16   16   66    29.2
+spire       66   66   50   33  100   50   50   50    58.3
+fleet       50   50    0   16   66    0    0   33    27.1
+barrow     100   66  100   33   83   66   33   33    64.6
+silence     16   16   33   50   50   16   33   50    33.3
+coast       33   50   50   16   83   33   16   66    43.8
+hive        33   66   16   16   66   16    0   66    35.4
+sky         33   50    0   33   83   33   50   50    41.7
+mire       100   66   66   33   83   33   16   50    56.2
+garden      33   33   16   16   50   50   16   16    29.2
+company     41   39   36   19   64   26   19   47
+
+overall 36.2%  world spread 8..65
+  rime        8.3  (-27.9)
+  foundry    16.7  (-19.6)
+  baths      20.8  (-15.4)
+  fleet      27.1  (-9.2)
+  pyre       29.2  (-7.1)
+  garden     29.2  (-7.1)
+  silence    33.3  (-2.9)
+  hive       35.4  (-0.8)
+  pits       37.5  (+1.3)
+  drowned    41.7  (+5.4)
+  sky        41.7  (+5.4)
+  coast      43.8  (+7.5)
+  mire       56.2  (+20.0)
+  spire      58.3  (+22.1)
+  barrow     64.6  (+28.3)
+
+weakest pairs: A/foundry 0/6, A/rime 0/6, B/rime 0/6, C/fleet 0/6, C/foundry 0/6, C/rime 0/6, C/sky 0/6, D/baths 0/6, D/foundry 0/6, D/pits 0/6, D/pyre 0/6, F/drowned 0/6
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+=== done balance/sweeps/door1_v8
+=== balance/sweeps/door4_v8 | door 4 | runs 6 | 
+world        A    B    C    D    E    F    G    H   mean
+drowned     66   33   33    0   50   33   66    0    35.4
+rime        50    0   33    0   83   16   33   33    31.2
+foundry     50   33    0    0   50    0    0   50    22.9
+baths       83   66   33    0   66    0   33   33    39.6
+pits        83   66   50    0   83   33   83   50    56.2
+pyre        33   16   50    0   83   16   33   83    39.6
+spire       83   83   66   50   83   50   83   50    68.8
+fleet       33   16   16   16   66   16   66   50    35.4
+barrow      66   50  100   33   83   50   83   33    62.5
+silence     66   16   50   50   33   50   50   33    43.8
+coast       66   50    0   33   83   16   33   50    41.7
+hive        66   66   16   16  100   33   33   83    52.1
+sky        100   66   50   50   66   66   83   66    68.8
+mire       100   83   33   33   83   16  100   33    60.4
+garden      66   50   50   16   66   33   83    0    45.8
+company     68   47   39   20   72   29   58   43
+
+overall 46.9%  world spread 23..69
+  foundry    22.9  (-24.0)
+  rime       31.2  (-15.7)
+  drowned    35.4  (-11.5)
+  fleet      35.4  (-11.5)
+  baths      39.6  (-7.4)
+  pyre       39.6  (-7.4)
+  coast      41.7  (-5.3)
+  silence    43.8  (-3.2)
+  garden     45.8  (-1.1)
+  hive       52.1  (+5.1)
+  pits       56.2  (+9.3)
+  mire       60.4  (+13.5)
+  barrow     62.5  (+15.6)
+  spire      68.8  (+21.8)
+  sky        68.8  (+21.8)
+
+weakest pairs: B/rime 0/6, C/coast 0/6, C/foundry 0/6, D/baths 0/6, D/drowned 0/6, D/foundry 0/6, D/pits 0/6, D/pyre 0/6, D/rime 0/6, F/baths 0/6, F/foundry 0/6, G/foundry 0/6
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+=== done balance/sweeps/door4_v8
+=== balance/sweeps/door7_v8 | door 7 | runs 6 | 
+world        A    B    C    D    E    F    G    H   mean
+drowned     33   33   50   33   50    0   50   33    35.4
+rime        16    0    0    0   50   16   33   33    18.8
+foundry     50   50   16   16   83    0   16   50    35.4
+baths       50   66   16    0   66    0    0   50    31.2
+pits       100   66   66    0  100   33   50   83    62.5
+pyre        66   50   33   16  100    0   16   33    39.6
+spire       83   83   33   33  100   50  100   50    66.7
+fleet       33   16   50   16   50   16   50   50    35.4
+barrow      50   33   83   16   83   50   50   33    50.0
+silence     50   33   66   66   50   16   66    0    43.8
+coast       66   50   50   16   83   50   33   50    50.0
+hive        66   33   33   16   50    0   16   66    35.4
+sky         83   50   50   33   66   66   83   50    60.4
+mire        83   83   50   66  100    0   83   50    64.6
+garden      66   50   66   33   83   33   66   33    54.2
+company     60   47   44   24   74   22   48   44
+
+overall 45.6%  world spread 19..67
+  rime       18.8  (-26.8)
+  baths      31.2  (-14.3)
+  drowned    35.4  (-10.1)
+  hive       35.4  (-10.1)
+  foundry    35.4  (-10.1)
+  fleet      35.4  (-10.1)
+  pyre       39.6  (-6.0)
+  silence    43.8  (-1.8)
+  barrow     50.0  (+4.4)
+  coast      50.0  (+4.4)
+  garden     54.2  (+8.6)
+  sky        60.4  (+14.9)
+  pits       62.5  (+16.9)
+  mire       64.6  (+19.0)
+  spire      66.7  (+21.1)
+
+weakest pairs: B/rime 0/6, C/rime 0/6, D/baths 0/6, D/pits 0/6, D/rime 0/6, F/baths 0/6, F/drowned 0/6, F/foundry 0/6, F/hive 0/6, F/mire 0/6, F/pyre 0/6, G/baths 0/6
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+=== done balance/sweeps/door7_v8
+=== balance/sweeps/door10_v8 | door 10 | runs 6 | 
+world        A    B    C    D    E    F    G    H   mean
+drowned     66   33   50   50   66   16   66   16    45.8
+rime         0    0   16    0   33    0   33    0    10.4
+foundry     83   50   16    0   83    0    0   33    33.3
+baths       83   66   50   16   50    0   33   33    41.7
+pits       100   83   33   16  100   16   66   50    58.3
+pyre        66   33   50    0   83   33   66   50    47.9
+spire       66   66   83   33   66   16   83   66    60.4
+fleet       50    0   33   33   83   16   66   16    37.5
+barrow      83   33   50   33   83   50  100   16    56.2
+silence     66   66   33   33   50   33   50    0    41.7
+coast       83   66   50   16   83   33   50   50    54.2
+hive        33   83   16    0   66    0   50   50    37.5
+sky         66   66   66   50   83   33   66   33    58.3
+mire       100  100   66   66   66   16   66   16    62.5
+garden      66   50   33   33   66    0   66    0    39.6
+company     68   53   43   26   71   18   58   29
+
+overall 45.7%  world spread 10..62
+  rime       10.4  (-35.3)
+  foundry    33.3  (-12.4)
+  fleet      37.5  (-8.2)
+  hive       37.5  (-8.2)
+  garden     39.6  (-6.1)
+  silence    41.7  (-4.0)
+  baths      41.7  (-4.0)
+  drowned    45.8  (+0.1)
+  pyre       47.9  (+2.2)
+  coast      54.2  (+8.5)
+  barrow     56.2  (+10.6)
+  sky        58.3  (+12.6)
+  pits       58.3  (+12.6)
+  spire      60.4  (+14.7)
+  mire       62.5  (+16.8)
+
+weakest pairs: A/rime 0/6, B/fleet 0/6, B/rime 0/6, D/foundry 0/6, D/hive 0/6, D/pyre 0/6, D/rime 0/6, F/baths 0/6, F/foundry 0/6, F/garden 0/6, F/hive 0/6, F/rime 0/6
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+=== done balance/sweeps/door10_v8
+=== balance/sweeps/door13_v8 | door 13 | runs 6 | 
+world        A    B    C    D    E    F    G    H   mean
+drowned     50   33   50    0   66   16   83   16    39.6
+rime        16   16   33    0   33    0   33   50    22.9
+foundry     50   66   33    0   66    0   33   16    33.3
+baths       50   33   50   16   50    0   33   33    33.3
+pits        83   33   66    0   83   33   66   66    54.2
+pyre        50   16   50   16   83   33   83   16    43.8
+spire       66   50   50   66   83   50   83   50    62.5
+fleet       33   33   33   16   66    0   66   16    33.3
+barrow      66   66   83   16   83   33   83   16    56.2
+silence     16   16   16    0   66   50   50   33    31.2
+coast       66   33   16   33   83    0   50   33    39.6
+hive        50   33   33   16   66   16   50   16    35.4
+sky         50   33   66   50   66   66   66   33    54.2
+mire        66   33   66   33   83   33   66   33    52.1
+garden      66   16   33   16   50   33   66   16    37.5
+company     52   34   46   19   69   24   61   30
+
+overall 41.9%  world spread 23..62
+  rime       22.9  (-19.0)
+  silence    31.2  (-10.7)
+  foundry    33.3  (-8.6)
+  baths      33.3  (-8.6)
+  fleet      33.3  (-8.6)
+  hive       35.4  (-6.5)
+  garden     37.5  (-4.4)
+  drowned    39.6  (-2.4)
+  coast      39.6  (-2.4)
+  pyre       43.8  (+1.8)
+  mire       52.1  (+10.1)
+  pits       54.2  (+12.2)
+  sky        54.2  (+12.2)
+  barrow     56.2  (+14.3)
+  spire      62.5  (+20.6)
+
+weakest pairs: D/drowned 0/6, D/foundry 0/6, D/pits 0/6, D/rime 0/6, D/silence 0/6, F/baths 0/6, F/coast 0/6, F/fleet 0/6, F/foundry 0/6, F/rime 0/6, A/rime 1/6, A/silence 1/6
+companies: A=bul_due_ele-fire, B=bul_ora_ele-frost, C=ves_due_ele-light, D=hex_alc_ele-void, E=bul_due_hex, F=ves_alc_ora, G=due_hex_alc, H=bul_ves_ora
+=== done balance/sweeps/door13_v8

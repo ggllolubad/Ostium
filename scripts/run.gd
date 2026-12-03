@@ -183,9 +183,10 @@ static func world_name() -> String:
 ## world is rolled, so a random late door on a young save is no harder than the first. Fixed when a descent starts.
 ## Index = descents cleared (capped at 14). Recalibrated 2026-12-03 to Cole's sloped target (bot clears about 50% at Door I,
 ## 35-40% by the later doors): HP and damage each x1.18-1.28 from the measured lever response (balance/sweeps/door1_dmg115,
-## door1_hp115). Step 0 is only ever met in the Drowned Kingdom (doors open in order), set so it clears about 62%.
-const THREAT_HP := [1.86, 1.92, 2.15, 2.42, 2.55, 2.73, 2.9, 3.14, 3.39, 3.62, 3.85, 4.11, 4.36, 4.55, 4.74]
-const THREAT_DMG := [1.64, 1.78, 2.13, 2.48, 2.73, 3.06, 3.42, 3.87, 4.33, 4.82, 5.38, 5.96, 6.57, 7.15, 7.77]
+## door1_hp115), then a second pass from sweep v8 (Door I had overshot to 36%; doors 7-13 sat 4-8 points high).
+## Worlds are evened by worlds.json "difficulty"; the Drowned Kingdom is kept a gentler first door (about 62% at Door I).
+const THREAT_HP := [1.67, 1.8, 2.1, 2.46, 2.61, 2.82, 3.02, 3.32, 3.62, 3.87, 4.12, 4.4, 4.67, 4.87, 5.07]
+const THREAT_DMG := [1.48, 1.67, 2.08, 2.52, 2.8, 3.16, 3.57, 4.09, 4.62, 5.16, 5.76, 6.38, 7.03, 7.65, 8.31]
 
 ## Gate 3 creature HP against Gate 3 cards, by tier: the Threat curve was calibrated on the old cards, which hit
 ## harder, and elites and rulers ran twice their target length. The simulator overrides these (rules hp_<tier>).
@@ -368,7 +369,7 @@ static func combat_setup() -> Dictionary:
 		tier_hp[t] = float(Combat.RULES.get("hp_" + t, CONTENT_HP[t])) * float(Combat.RULES.get("hp_scale", 1.0))
 	var foe_dmg: float = THREAT_DMG[tl] * float(Combat.RULES.get("party_dmg_%d" % n_alive, PARTY_DMG[n_alive])) * float(Combat.RULES.get("dmg_scale", CONTENT_DMG))
 	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
-	# rest at every Threat, on foe HP and damage alike (2026-12-03: the Drowned Kingdom 1.15)
+	# rest at every Threat, on foe HP and damage alike (2026-12-03, from sweep v8 averaged over doors 1, 4, 7, 10, 13)
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
 	foe_hp *= wdiff
 	foe_dmg *= wdiff

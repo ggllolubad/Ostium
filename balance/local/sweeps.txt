@@ -1,7 +1,7 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args
-# Batch 2026-12-03: verify the recalibrated Threat curve and the Drowned Kingdom's difficulty 1.15 (v8) at every tested door.
-balance/sweeps/door1_v8 | 1 | 6
-balance/sweeps/door4_v8 | 4 | 6
-balance/sweeps/door7_v8 | 7 | 6
-balance/sweeps/door10_v8 | 10 | 6
-balance/sweeps/door13_v8 | 13 | 6
+# Batch 2026-12-03: v9, second Threat pass and per-world difficulty, at every tested door.
+balance/sweeps/door1_v9 | 1 | 6
+balance/sweeps/door4_v9 | 4 | 6
+balance/sweeps/door7_v9 | 7 | 6
+balance/sweeps/door10_v9 | 10 | 6
+balance/sweeps/door13_v9 | 13 | 6

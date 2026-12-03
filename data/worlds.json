@@ -43,7 +43,7 @@
   "act": 1,
   "act_name": "The Waters Below",
   "lead": "Water seeps under the first door, and bells ring in the crypt at night. The Prior sends the first company down.",
-  "difficulty": 1.15
+  "difficulty": 1.1
  },
  "rime": {
   "name": "The Sundered Rime",
@@ -172,7 +172,8 @@
   "story": 2,
   "act": 1,
   "act_name": "The Waters Below",
-  "lead": "The fen hags sold their black mud to a temple of baths as a cure. The Mire Mother's head is still warm. Something upstream is boiling."
+  "lead": "The fen hags sold their black mud to a temple of baths as a cure. The Mire Mother's head is still warm. Something upstream is boiling.",
+  "difficulty": 0.91
  },
  "pits": {
   "name": "The Sulphur Pits",
@@ -215,7 +216,8 @@
   "story": 3,
   "act": 2,
   "act_name": "The Fires Beneath",
-  "lead": "The baths were never heated with wood. Their furnaces burned brimstone, carted up from the pits below."
+  "lead": "The baths were never heated with wood. Their furnaces burned brimstone, carted up from the pits below.",
+  "difficulty": 1.09
  },
  "pyre": {
   "name": "The Black Pyre",
@@ -258,7 +260,8 @@
   "story": 12,
   "act": 5,
   "act_name": "The Hollow Heaven",
-  "lead": "The Frozen Saints died praying toward a black flame. They were pilgrims, fleeing a cathedral where saints were burned."
+  "lead": "The Frozen Saints died praying toward a black flame. They were pilgrims, fleeing a cathedral where saints were burned.",
+  "difficulty": 0.97
  },
  "spire": {
   "name": "The Stilled Spire",
@@ -301,7 +304,8 @@
   "story": 10,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "Pilgrims crossed the hive plain to an observatory, to watch the stars stop. Some of them are still walking."
+  "lead": "Pilgrims crossed the hive plain to an observatory, to watch the stars stop. Some of them are still walking.",
+  "difficulty": 1.19
  },
  "fleet": {
   "name": "The Icebound Fleet",
@@ -344,7 +348,8 @@
   "story": 6,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The wreckers' ledger lists every ship they took, and the one fleet they let pass: a war fleet sailing north to kill a leviathan."
+  "lead": "The wreckers' ledger lists every ship they took, and the one fleet they let pass: a war fleet sailing north to kill a leviathan.",
+  "difficulty": 0.92
  },
  "barrow": {
   "name": "The Hollow Barrow",
@@ -387,7 +392,8 @@
   "story": 8,
   "act": 3,
   "act_name": "The Long Cold",
-  "lead": "The Jarl's hold buried its plague dead in barrows beyond the ice. The Riven Jarl wore a barrow-lord's ring."
+  "lead": "The Jarl's hold buried its plague dead in barrows beyond the ice. The Riven Jarl wore a barrow-lord's ring.",
+  "difficulty": 1.13
  },
  "silence": {
   "name": "The White Silence",
@@ -430,7 +436,8 @@
   "story": 11,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "The Last Hour's hand points at one star: the one the astronomers stopped time to keep from falling. It fell."
+  "lead": "The Last Hour's hand points at one star: the one the astronomers stopped time to keep from falling. It fell.",
+  "difficulty": 0.96
  },
  "coast": {
   "name": "The Stormwrack Coast",
@@ -516,7 +523,8 @@
   "story": 9,
   "act": 4,
   "act_name": "The Stilling",
-  "lead": "The Barrow King's plague came up the trade road from the south, inside a traveller who moved when the larvae did."
+  "lead": "The Barrow King's plague came up the trade road from the south, inside a traveller who moved when the larvae did.",
+  "difficulty": 0.96
  },
  "sky": {
   "name": "The Torn Sky",
@@ -559,7 +567,8 @@
   "story": 14,
   "act": 5,
   "act_name": "The Hollow Heaven",
-  "lead": "Every eye in the garden looks up. The Antlered Mother's roots grow toward a tear in the sky."
+  "lead": "Every eye in the garden looks up. The Antlered Mother's roots grow toward a tear in the sky.",
+  "difficulty": 1.12
  },
  "mire": {
   "name": "The Rotmire",
@@ -602,7 +611,8 @@
   "story": 1,
   "act": 1,
   "act_name": "The Waters Below",
-  "lead": "The Drowned King's crown is packed with fen peat. The tide that took his kingdom still runs inland, to a poison fen."
+  "lead": "The Drowned King's crown is packed with fen peat. The tide that took his kingdom still runs inland, to a poison fen.",
+  "difficulty": 1.15
  },
  "garden": {
   "name": "The Blighted Garden",
