@@ -1,7 +1,8 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Batch 2026-12-03: two ways to ease the Riven Jarl and the Anvil Titan, both with A's Jarl halves and Firstbreaker.
-# C: less Might (the Jarl gains none, the Titan +1 instead of +3). D: Might kept, less HP (Jarl 245 -> 205, Titan 300 -> 250),
-# so the fights stay as dangerous but end sooner (Cole: rulers must not become drawn-out regular fights).
+# Batch 2026-12-03: two ways to ease the Riven Jarl and the Anvil Titan without making them generic (Cole: rulers keep their
+# own mechanics, not bigger regular attacks). Both: the Jarl's halves change his resistances by phase; the Firstbreaker sends
+# one Thrall, Haul keeps Block and Might, his last phase +1 Might (was +2); no intent rewritten.
+# C: the Jarl's cracks add no Might (Temper still +1), the Titan's phases +1 Might (was +3). D: Might kept, less HP (Jarl 205, Titan 250).
 balance/sweeps/rulers_c_door1 | 1 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door4 | 4 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry
 balance/sweeps/rulers_c_door7 | 7 | 6 | enemies=res://balance/local/patches/rulers_c.json | rime,foundry

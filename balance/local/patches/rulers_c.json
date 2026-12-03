@@ -48,144 +48,7 @@
      "water": "weak"
     }
    }
-  ],
-  "intents": {
-   "cleave": {
-    "name": "Riven Cleave",
-    "kind": "attack",
-    "target": "front2",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 7
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "fire",
-      "attr": "stable"
-     }
-    ],
-    "text": "7 and 1 Burn to the two front heroes"
-   },
-   "hoar": {
-    "name": "Hoarfrost Crown",
-    "kind": "debuff",
-    "target": "all_heroes",
-    "fx": [
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "frost",
-      "attr": "stable"
-     },
-     {
-      "t": "stress",
-      "n": 6
-     }
-    ],
-    "text": "1 Weaken and 6 stress to every hero"
-   },
-   "fissure": {
-    "name": "Open the Fissure",
-    "kind": "attack",
-    "target": "all_heroes",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 5
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "fire",
-      "attr": "stable"
-     }
-    ],
-    "text": "5 and 1 Burn to every hero"
-   },
-   "shatter": {
-    "name": "Shatter",
-    "kind": "attack",
-    "target": "back",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 13
-     },
-     {
-      "t": "status",
-      "n": 1,
-      "s": "vulnerable"
-     }
-    ],
-    "text": "13 and Vulnerable to the rearmost hero"
-   },
-   "temper": {
-    "name": "Temper the Edge",
-    "kind": "defend",
-    "target": "self",
-    "fx": [
-     {
-      "t": "block",
-      "n": 18
-     }
-    ],
-    "text": "gains 18 Block"
-   },
-   "split": {
-    "name": "The Split Runs Through",
-    "kind": "attack",
-    "target": "all_heroes",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 6
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "fire",
-      "attr": "volatile"
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "frost",
-      "attr": "volatile"
-     }
-    ],
-    "text": "6, 1 Volatile Burn and 1 Volatile Weaken to every hero"
-   },
-   "crack": {
-    "name": "Burns and Freezes",
-    "kind": "attack",
-    "target": "front",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 12
-     },
-     {
-      "t": "apply",
-      "n": 2,
-      "e": "fire",
-      "attr": "volatile"
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "frost",
-      "attr": "volatile"
-     },
-     {
-      "t": "self_dmg",
-      "n": 6
-     }
-    ],
-    "text": "12, 2 Volatile Burn and 1 Volatile Weaken to the front hero; loses 6 HP"
-   }
-  }
+  ]
  },
  "firstbreaker": {
   "ai": [
@@ -212,117 +75,40 @@
     "use": "pick"
    }
   ],
-  "intents": {
-   "send": {
-    "name": "Send Them Down",
-    "kind": "summon",
-    "target": "self",
-    "fx": [
+  "phases": [
+   {
+    "at": 66,
+    "text": "He hauls higher. His chest comes up into the wind.",
+    "ai": [
      {
-      "t": "summon",
-      "e": "rime_thrall",
-      "max": 2
-     }
-    ],
-    "text": "calls Rimeburnt Thrall"
-   },
-   "pick": {
-    "name": "Pick Over the Rim",
-    "kind": "attack",
-    "target": "front",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 14
-     }
-    ],
-    "text": "14 to the front hero"
-   },
-   "heat": {
-    "name": "Heat Rolls Up",
-    "kind": "debuff",
-    "target": "all_heroes",
-    "fx": [
-     {
-      "t": "apply",
-      "n": 2,
-      "e": "fire",
-      "attr": "stable"
-     }
-    ],
-    "text": "2 Burn to every hero"
-   },
-   "chain": {
-    "name": "Hoist Chain",
-    "kind": "attack",
-    "target": "back",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 7
+      "use": "double",
+      "every": 2
      },
      {
-      "t": "pull",
-      "n": 2
-     }
-    ],
-    "text": "7 to the rearmost hero; drags them forward 2"
-   },
-   "haul": {
-    "name": "Haul Higher",
-    "kind": "defend",
-    "target": "self",
-    "fx": [
-     {
-      "t": "block",
-      "n": 16
-     }
-    ],
-    "text": "gains 16 Block"
-   },
-   "double": {
-    "name": "Frost from the Rim, Fire from Below",
-    "kind": "attack",
-    "target": "front2",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 9
+      "use": "chain",
+      "every": 3
      },
      {
-      "t": "apply",
-      "n": 1,
-      "e": "frost",
-      "attr": "stable"
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "fire",
-      "attr": "volatile"
+      "use": "pick"
      }
     ],
-    "text": "9, 1 Weaken and 1 Volatile Burn to the two front heroes"
+    "might": 1
    },
-   "rise": {
-    "name": "Out of the Shaft",
-    "kind": "attack",
-    "target": "all_heroes",
-    "fx": [
+   {
+    "at": 25,
+    "text": "He is out of the shaft, and the fire comes with him.",
+    "ai": [
      {
-      "t": "dmg",
-      "n": 5
+      "use": "rise",
+      "every": 2
      },
      {
-      "t": "apply",
-      "n": 2,
-      "e": "fire",
-      "attr": "stable"
+      "use": "pick"
      }
     ],
-    "text": "5 and 2 Burn to every hero"
+    "might": 1
    }
-  }
+  ]
  },
  "anvil_titan": {
   "phases": [

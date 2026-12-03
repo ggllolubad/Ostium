@@ -78,117 +78,40 @@
     "use": "pick"
    }
   ],
-  "intents": {
-   "send": {
-    "name": "Send Them Down",
-    "kind": "summon",
-    "target": "self",
-    "fx": [
+  "phases": [
+   {
+    "at": 66,
+    "text": "He hauls higher. His chest comes up into the wind.",
+    "ai": [
      {
-      "t": "summon",
-      "e": "rime_thrall",
-      "max": 2
-     }
-    ],
-    "text": "calls Rimeburnt Thrall"
-   },
-   "pick": {
-    "name": "Pick Over the Rim",
-    "kind": "attack",
-    "target": "front",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 14
-     }
-    ],
-    "text": "14 to the front hero"
-   },
-   "heat": {
-    "name": "Heat Rolls Up",
-    "kind": "debuff",
-    "target": "all_heroes",
-    "fx": [
-     {
-      "t": "apply",
-      "n": 2,
-      "e": "fire",
-      "attr": "stable"
-     }
-    ],
-    "text": "2 Burn to every hero"
-   },
-   "chain": {
-    "name": "Hoist Chain",
-    "kind": "attack",
-    "target": "back",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 7
+      "use": "double",
+      "every": 2
      },
      {
-      "t": "pull",
-      "n": 2
-     }
-    ],
-    "text": "7 to the rearmost hero; drags them forward 2"
-   },
-   "haul": {
-    "name": "Haul Higher",
-    "kind": "defend",
-    "target": "self",
-    "fx": [
-     {
-      "t": "block",
-      "n": 16
-     }
-    ],
-    "text": "gains 16 Block"
-   },
-   "double": {
-    "name": "Frost from the Rim, Fire from Below",
-    "kind": "attack",
-    "target": "front2",
-    "fx": [
-     {
-      "t": "dmg",
-      "n": 9
+      "use": "chain",
+      "every": 3
      },
      {
-      "t": "apply",
-      "n": 1,
-      "e": "frost",
-      "attr": "stable"
-     },
-     {
-      "t": "apply",
-      "n": 1,
-      "e": "fire",
-      "attr": "volatile"
+      "use": "pick"
      }
     ],
-    "text": "9, 1 Weaken and 1 Volatile Burn to the two front heroes"
+    "might": 1
    },
-   "rise": {
-    "name": "Out of the Shaft",
-    "kind": "attack",
-    "target": "all_heroes",
-    "fx": [
+   {
+    "at": 25,
+    "text": "He is out of the shaft, and the fire comes with him.",
+    "ai": [
      {
-      "t": "dmg",
-      "n": 5
+      "use": "rise",
+      "every": 2
      },
      {
-      "t": "apply",
-      "n": 2,
-      "e": "fire",
-      "attr": "stable"
+      "use": "pick"
      }
     ],
-    "text": "5 and 2 Burn to every hero"
+    "might": 1
    }
-  }
+  ]
  },
  "anvil_titan": {
   "hp": 250
