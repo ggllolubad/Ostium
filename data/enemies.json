@@ -9,7 +9,6 @@
 1
 ],
 "resist": {
-"frost": "resist",
 "toxin": "resist",
 "physical": "weak"
 },
@@ -184,7 +183,6 @@
 ],
 "resist": {
 "frost": "resist",
-"toxin": "resist",
 "physical": "weak"
 },
 "intents": {
@@ -279,7 +277,6 @@
 ],
 "resist": {
 "toxin": "immune",
-"frost": "resist",
 "physical": "resist",
 "fire": "weak"
 },
@@ -489,7 +486,6 @@
 3
 ],
 "resist": {
-"frost": "resist",
 "toxin": "resist",
 "fire": "weak"
 },
@@ -693,7 +689,6 @@
 4
 ],
 "resist": {
-"frost": "resist",
 "toxin": "resist",
 "void": "weak"
 },
@@ -892,7 +887,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"frost": "weak"
+"physical": "resist",
+"lightning": "weak"
 },
 "intents": {
 "pour": {
@@ -1060,7 +1056,6 @@
 ],
 "resist": {
 "frost": "resist",
-"toxin": "resist",
 "physical": "weak"
 },
 "intents": {
@@ -1441,7 +1436,6 @@
 ],
 "resist": {
 "frost": "resist",
-"toxin": "resist",
 "void": "weak"
 },
 "intents": {
@@ -2019,9 +2013,28 @@
 }
 ],
 "text": "8 twice to the front hero"
+},
+"carrion": {
+"name": "Call the Carrion",
+"kind": "summon",
+"target": "self",
+"fx": [
+{
+"t": "summon",
+"e": "sexton_beetles",
+"max": 2
+}
+],
+"text": "calls Sexton Beetles"
 }
 },
 "ai": [
+{
+"use": "carrion",
+"every": 3,
+"offset": 1,
+"if": "allies<3"
+},
 {
 "use": "roll",
 "if": "hp_pct<70",
@@ -2330,7 +2343,6 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -2706,7 +2718,6 @@
 2
 ],
 "resist": {
-"fire": "resist",
 "water": "resist",
 "frost": "weak"
 },
@@ -2896,7 +2907,6 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -3000,7 +3010,6 @@
 4
 ],
 "resist": {
-"fire": "resist",
 "water": "resist",
 "frost": "weak"
 },
@@ -3131,7 +3140,6 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "resist",
 "void": "weak"
 },
 "intents": {
@@ -3240,7 +3248,6 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -3329,8 +3336,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "resist",
-"frost": "weak"
+"frost": "weak",
+"physical": "resist"
 },
 "intents": {
 "flood": {
@@ -4132,19 +4139,6 @@
 "traits": [
 {
 "on": "round_start",
-"name": "Simmering",
-"text": "Round start: the pool heats by 1. At 4 it boils over.",
-"fx": [
-{
-"t": "status",
-"n": 1,
-"s": "charge",
-"to": "self"
-}
-]
-},
-{
-"on": "round_start",
 "name": "Sloughing",
 "text": "Below 55% HP: at round start her skin sloughs off with every course stack on her.",
 "fx": [
@@ -4152,6 +4146,20 @@
 "t": "cleanse",
 "n": 20,
 "if": "hp_pct<55"
+}
+]
+},
+{
+"on": "round_start",
+"name": "Simmering",
+"text": "Round start: the pool heats by 1 unless she carries Weaken. At 4 it boils over.",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "charge",
+"to": "self",
+"if": "!frost"
 }
 ]
 }
@@ -4866,7 +4874,7 @@
 ],
 "resist": {
 "lightning": "resist",
-"frost": "weak"
+"toxin": "weak"
 },
 "intents": {
 "rake": {
@@ -5136,7 +5144,7 @@
 ],
 "resist": {
 "lightning": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "light": {
@@ -5225,7 +5233,7 @@
 "resist": {
 "physical": "resist",
 "lightning": "resist",
-"frost": "weak"
+"toxin": "weak"
 },
 "intents": {
 "pry": {
@@ -5312,7 +5320,8 @@
 ],
 "resist": {
 "water": "resist",
-"frost": "weak"
+"physical": "resist",
+"toxin": "weak"
 },
 "intents": {
 "pour": {
@@ -5390,7 +5399,7 @@
 ],
 "resist": {
 "water": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "wrap": {
@@ -5568,7 +5577,8 @@
 ],
 "resist": {
 "water": "resist",
-"fire": "weak"
+"lightning": "resist",
+"toxin": "weak"
 },
 "intents": {
 "lash": {
@@ -5742,7 +5752,6 @@
 ],
 "resist": {
 "lightning": "resist",
-"water": "resist",
 "void": "weak"
 },
 "intents": {
@@ -5877,7 +5886,7 @@
 ],
 "resist": {
 "lightning": "resist",
-"frost": "weak"
+"toxin": "weak"
 },
 "intents": {
 "brood": {
@@ -6126,7 +6135,6 @@
 2
 ],
 "resist": {
-"water": "resist",
 "lightning": "resist",
 "toxin": "weak"
 },
@@ -6390,19 +6398,6 @@
 }
 ],
 "e": "lightning"
-},
-{
-"on": "hit",
-"name": "Storm in the Ropes",
-"text": "The storm runs back up the harpoons: whoever strikes it gains 1 Static.",
-"fx": [
-{
-"t": "apply",
-"n": 1,
-"e": "lightning",
-"attr": "stable"
-}
-]
 }
 ],
 "phases": [
@@ -7504,7 +7499,8 @@
 ],
 "resist": {
 "water": "resist",
-"lightning": "weak"
+"lightning": "weak",
+"void": "resist"
 },
 "intents": {
 "song": {
@@ -7601,7 +7597,8 @@
 ],
 "resist": {
 "water": "resist",
-"lightning": "weak"
+"lightning": "weak",
+"void": "resist"
 },
 "intents": {
 "bite": {
@@ -7798,7 +7795,8 @@
 "resist": {
 "physical": "resist",
 "water": "resist",
-"lightning": "weak"
+"lightning": "weak",
+"void": "resist"
 },
 "intents": {
 "encrust": {
@@ -7898,7 +7896,9 @@
 ],
 "resist": {
 "water": "resist",
-"lightning": "weak"
+"lightning": "weak",
+"void": "resist",
+"physical": "resist"
 },
 "intents": {
 "latch": {
@@ -7970,7 +7970,8 @@
 ],
 "resist": {
 "water": "resist",
-"fire": "weak"
+"void": "resist",
+"physical": "weak"
 },
 "intents": {
 "ooze": {
@@ -8073,7 +8074,8 @@
 4
 ],
 "resist": {
-"water": "resist"
+"water": "resist",
+"void": "resist"
 },
 "intents": {
 "reel": {
@@ -8294,7 +8296,8 @@
 ],
 "resist": {
 "water": "resist",
-"lightning": "weak"
+"lightning": "weak",
+"void": "resist"
 },
 "intents": {
 "swing": {
@@ -8365,7 +8368,8 @@
 "resist": {
 "physical": "resist",
 "water": "resist",
-"fire": "weak"
+"void": "resist",
+"toxin": "weak"
 },
 "intents": {
 "crush": {
@@ -9211,7 +9215,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "harpoon": {
@@ -9470,7 +9474,7 @@
 ],
 "resist": {
 "water": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "cutlass": {
@@ -9551,7 +9555,7 @@
 "resist": {
 "frost": "resist",
 "physical": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "blubber": {
@@ -9754,7 +9758,8 @@
 "resist": {
 "frost": "resist",
 "water": "resist",
-"toxin": "weak"
+"toxin": "weak",
+"physical": "resist"
 },
 "intents": {
 "strip": {
@@ -9842,7 +9847,6 @@
 2
 ],
 "resist": {
-"frost": "resist",
 "water": "resist",
 "physical": "weak"
 },
@@ -9947,9 +9951,8 @@
 2
 ],
 "resist": {
-"frost": "resist",
 "water": "resist",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "needle": {
@@ -10051,7 +10054,6 @@
 1
 ],
 "resist": {
-"frost": "resist",
 "water": "resist",
 "physical": "weak"
 },
@@ -10155,7 +10157,6 @@
 3
 ],
 "resist": {
-"frost": "resist",
 "water": "resist",
 "toxin": "weak"
 },
@@ -10255,7 +10256,6 @@
 ],
 "resist": {
 "frost": "resist",
-"water": "resist",
 "lightning": "weak"
 },
 "intents": {
@@ -10347,7 +10347,6 @@
 ],
 "resist": {
 "frost": "resist",
-"water": "resist",
 "lightning": "weak"
 },
 "intents": {
@@ -10483,7 +10482,6 @@
 2
 ],
 "resist": {
-"water": "resist",
 "frost": "resist",
 "lightning": "weak"
 },
@@ -10616,7 +10614,7 @@
 "resist": {
 "frost": "resist",
 "water": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "lunge": {
@@ -10738,7 +10736,6 @@
 ],
 "resist": {
 "frost": "resist",
-"water": "resist",
 "toxin": "weak"
 },
 "intents": {
@@ -11162,14 +11159,16 @@
 "t": "status",
 "n": 1,
 "s": "charge",
-"to": "self"
+"to": "self",
+"if": "!fire"
 },
 {
-"t": "block",
-"n": 14
+"t": "self_dmg",
+"n": 12,
+"if": "fire>0"
 }
 ],
-"text": "builds 1 Load, gains 14 Block"
+"text": "builds 1 Load; if she is Burning, the charge goes off in her instead: she loses 12 HP"
 },
 "port": {
 "name": "Port Battery",
@@ -11276,12 +11275,12 @@
 {
 "on": "round_start",
 "name": "Boarders on the Ladder",
-"text": "At round start, a frozen boarder drops from the entry ladder into an empty rank (twice per fight).",
+"text": "At round start, a frozen boarder drops from the entry ladder into an empty rank (once a fight).",
 "fx": [
 {
 "t": "summon",
 "e": "deck_hand",
-"max": 2
+"max": 1
 }
 ]
 }
@@ -11738,7 +11737,6 @@
 2
 ],
 "resist": {
-"fire": "resist",
 "lightning": "resist",
 "frost": "weak"
 },
@@ -11832,7 +11830,8 @@
 ],
 "resist": {
 "fire": "immune",
-"physical": "weak"
+"physical": "weak",
+"lightning": "resist"
 },
 "intents": {
 "fan": {
@@ -11937,7 +11936,8 @@
 "resist": {
 "lightning": "immune",
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"physical": "resist"
 },
 "intents": {
 "sting": {
@@ -12403,7 +12403,8 @@
 "resist": {
 "fire": "resist",
 "lightning": "resist",
-"frost": "weak"
+"frost": "weak",
+"physical": "resist"
 },
 "intents": {
 "mark": {
@@ -12493,9 +12494,9 @@
 4
 ],
 "resist": {
-"fire": "resist",
 "lightning": "resist",
-"frost": "weak"
+"frost": "weak",
+"physical": "resist"
 },
 "intents": {
 "wind": {
@@ -13357,15 +13358,9 @@
 {
 "t": "block",
 "n": 22
-},
-{
-"t": "status",
-"n": 2,
-"s": "fortify",
-"to": "self"
 }
 ],
-"text": "gains 22 Block, keeps its Block"
+"text": "gains 22 Block"
 },
 "furnace": {
 "name": "Plasma Furnace",
@@ -13940,7 +13935,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "grasp": {
@@ -14097,10 +14093,11 @@
 "fx": [
 {
 "t": "heal",
-"n": 10
+"n": 10,
+"to": "allies_other"
 }
 ],
-"text": "Every foe: heals 10"
+"text": "Every other foe: heals 10"
 },
 "gaze": {
 "name": "Hundred Eyes",
@@ -14161,7 +14158,7 @@
 "ai": [
 {
 "use": "renew",
-"if": "hp_pct<80",
+"if": "hp_pct<80&allies>1",
 "every": 3
 },
 {
@@ -14257,7 +14254,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "petals": {
@@ -14793,7 +14791,8 @@
 ],
 "resist": {
 "toxin": "immune",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "lurch": {
@@ -14894,7 +14893,6 @@
 2
 ],
 "resist": {
-"toxin": "resist",
 "void": "resist",
 "physical": "resist",
 "fire": "weak"
@@ -15711,7 +15709,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "club": {
@@ -15903,7 +15902,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "stab": {
@@ -15995,7 +15995,6 @@
 1
 ],
 "resist": {
-"toxin": "resist",
 "void": "resist",
 "fire": "weak"
 },
@@ -16085,7 +16084,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "fruit": {
@@ -16175,7 +16175,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "skep": {
@@ -16337,7 +16338,7 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "bite": {
@@ -16448,7 +16449,7 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "flail": {
@@ -16667,7 +16668,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"physical": "weak"
+"physical": "weak",
+"lightning": "resist"
 },
 "intents": {
 "nectar": {
@@ -16893,7 +16895,7 @@
 "resist": {
 "lightning": "resist",
 "toxin": "resist",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "hook": {
@@ -17211,8 +17213,8 @@
 ],
 "resist": {
 "lightning": "resist",
-"toxin": "resist",
-"fire": "weak"
+"physical": "resist",
+"toxin": "weak"
 },
 "intents": {
 "attention": {
@@ -17299,9 +17301,9 @@
 4
 ],
 "resist": {
-"toxin": "resist",
 "lightning": "resist",
-"water": "weak"
+"water": "weak",
+"physical": "resist"
 },
 "intents": {
 "spray": {
@@ -17393,7 +17395,6 @@
 ],
 "resist": {
 "lightning": "resist",
-"toxin": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -17628,7 +17629,7 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "bite": {
@@ -17892,7 +17893,7 @@
 "resist": {
 "toxin": "resist",
 "lightning": "resist",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "claws": {
@@ -18170,20 +18171,6 @@
 "n": 8,
 "to": "self",
 "if": "allies>1"
-}
-]
-},
-{
-"on": "hit",
-"name": "The Rod",
-"text": "Each hero who strikes her while carrying Toxin gains 1 Volatile Lightning.",
-"fx": [
-{
-"t": "apply",
-"n": 1,
-"e": "lightning",
-"attr": "volatile",
-"if": "t.toxin>0"
 }
 ]
 }
@@ -18598,13 +18585,14 @@
 {
 "on": "round_start",
 "name": "The Hum",
-"text": "Round start: the hum rises 1; every hero gains 2 stress per step of the hum (max 6). The shell's creak and the Song reset it.",
+"text": "Round start: unless it carries Weaken or is Stunned, the hum rises 1; every hero gains 2 stress per step of the hum (max 6). The shell's creak and the Song reset it.",
 "fx": [
 {
 "t": "status",
 "n": 1,
 "s": "charge",
-"to": "self"
+"to": "self",
+"if": "!frost&!stun"
 },
 {
 "t": "stress",
@@ -18681,7 +18669,6 @@
 ],
 "resist": {
 "toxin": "resist",
-"water": "resist",
 "fire": "weak"
 },
 "intents": {
@@ -18767,8 +18754,7 @@
 4
 ],
 "resist": {
-"toxin": "resist",
-"water": "resist"
+"toxin": "resist"
 },
 "intents": {
 "mud": {
@@ -18885,7 +18871,7 @@
 "resist": {
 "toxin": "immune",
 "water": "resist",
-"frost": "weak"
+"physical": "weak"
 },
 "intents": {
 "tongue": {
@@ -18996,7 +18982,8 @@
 ],
 "resist": {
 "water": "resist",
-"fire": "weak"
+"fire": "weak",
+"physical": "resist"
 },
 "intents": {
 "latch": {
@@ -19159,7 +19146,6 @@
 2
 ],
 "resist": {
-"toxin": "resist",
 "water": "resist"
 },
 "intents": {
@@ -19447,8 +19433,7 @@
 4
 ],
 "resist": {
-"toxin": "resist",
-"water": "resist"
+"toxin": "resist"
 },
 "intents": {
 "croak": {
@@ -19553,8 +19538,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"water": "resist",
-"frost": "weak"
+"physical": "resist",
+"void": "weak"
 },
 "intents": {
 "pour": {
@@ -19759,7 +19744,6 @@
 2
 ],
 "resist": {
-"toxin": "resist",
 "water": "resist"
 },
 "intents": {
@@ -20505,9 +20489,27 @@
 }
 ],
 "text": "gains 16 Block; gains 4 Ward"
+},
+"call": {
+"name": "Call a Daughter",
+"kind": "summon",
+"target": "self",
+"fx": [
+{
+"t": "summon",
+"e": "fen_hag",
+"max": 1
+}
+],
+"text": "calls Fen Hag"
 }
 },
 "ai": [
+{
+"use": "call",
+"if": "allies<3",
+"once": true
+},
 {
 "use": "flood",
 "every": 3
@@ -20537,6 +20539,19 @@
 "n": 6,
 "s": "regen",
 "to": "self"
+}
+]
+},
+{
+"on": "round_start",
+"name": "Steam off the Fen",
+"text": "Round start: if she is Burning, her Regen boils away.",
+"fx": [
+{
+"t": "clear",
+"s": "regen",
+"to": "self",
+"if": "fire>0"
 }
 ]
 }
@@ -20866,14 +20881,19 @@
 "fx": [
 {
 "t": "dmg",
-"n": 22
+"n": 26
+},
+{
+"t": "status",
+"n": 2,
+"s": "anchor"
 },
 {
 "t": "clear",
 "s": "charge"
 }
 ],
-"text": "22 to the rearmost hero; spends its Stillness"
+"text": "26 and Anchored to the rearmost hero; spends its Stillness"
 },
 "lift": {
 "name": "Lift to the Crop",
@@ -21032,7 +21052,7 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"lightning": "weak"
 },
 "intents": {
 "pick": {
@@ -21668,7 +21688,6 @@
 ],
 "resist": {
 "fire": "resist",
-"toxin": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -21852,7 +21871,8 @@
 ],
 "resist": {
 "toxin": "resist",
-"fire": "weak"
+"physical": "resist",
+"void": "weak"
 },
 "intents": {
 "pour": {
@@ -22198,7 +22218,6 @@
 1
 ],
 "resist": {
-"fire": "resist",
 "toxin": "resist",
 "water": "weak"
 },
@@ -22356,7 +22375,7 @@
 ],
 "resist": {
 "toxin": "immune",
-"fire": "weak"
+"lightning": "weak"
 },
 "intents": {
 "breath": {
@@ -22493,7 +22512,6 @@
 ],
 "resist": {
 "fire": "resist",
-"toxin": "resist",
 "frost": "weak"
 },
 "intents": {
@@ -22613,7 +22631,6 @@
 2
 ],
 "resist": {
-"fire": "resist",
 "toxin": "resist",
 "void": "weak"
 },
@@ -23383,19 +23400,6 @@
 "if": "!water"
 }
 ]
-},
-{
-"on": "hit",
-"name": "Iron Tyre",
-"text": "Hits on the iron tyre throw sparks: the attacker gains 1 Burn.",
-"fx": [
-{
-"t": "apply",
-"n": 1,
-"e": "fire",
-"attr": "stable"
-}
-]
 }
 ],
 "phases": [
@@ -23763,15 +23767,9 @@
 {
 "t": "block",
 "n": 12
-},
-{
-"t": "status",
-"n": 1,
-"s": "might",
-"to": "self"
 }
 ],
-"text": "gains 12 Block, gains 1 Might"
+"text": "gains 12 Block"
 },
 "seams": {
 "name": "The Seams Split",
@@ -23913,7 +23911,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "tip": {
@@ -24100,10 +24099,11 @@
 "fx": [
 {
 "t": "heal",
-"n": 8
+"n": 8,
+"to": "allies_other"
 }
 ],
-"text": "Every foe: heals 8"
+"text": "Every other foe: heals 8"
 },
 "burn": {
 "name": "Then Burn",
@@ -24150,7 +24150,7 @@
 },
 {
 "use": "absolve",
-"if": "ally_hurt75",
+"if": "ally_hurt75&allies>1",
 "not_twice": true
 },
 {
@@ -24165,15 +24165,11 @@
 {
 "on": "hit",
 "name": "The Grille",
-"text": "A hero who strikes it confesses: they lose all their Block and Momentum.",
+"text": "A hero who strikes it confesses: they lose all their Block.",
 "fx": [
 {
 "t": "consume",
 "s": "block"
-},
-{
-"t": "consume",
-"s": "momentum"
 }
 ]
 }
@@ -24808,7 +24804,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "flail": {
@@ -25008,7 +25005,6 @@
 3
 ],
 "resist": {
-"fire": "resist",
 "void": "resist",
 "water": "weak"
 },
@@ -25137,7 +25133,8 @@
 "resist": {
 "fire": "immune",
 "physical": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "flare": {
@@ -25248,7 +25245,8 @@
 "resist": {
 "fire": "resist",
 "physical": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "guard": {
@@ -25339,7 +25337,6 @@
 4
 ],
 "resist": {
-"fire": "resist",
 "void": "resist",
 "physical": "weak"
 },
@@ -25425,7 +25422,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "butt": {
@@ -25525,7 +25523,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "tip": {
@@ -25734,7 +25733,8 @@
 ],
 "resist": {
 "fire": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "pardon": {
@@ -25951,7 +25951,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "pick": {
@@ -26038,7 +26038,7 @@
 ],
 "resist": {
 "fire": "immune",
-"frost": "weak"
+"toxin": "weak"
 },
 "intents": {
 "bite": {
@@ -26225,7 +26225,6 @@
 ],
 "resist": {
 "fire": "resist",
-"frost": "resist",
 "physical": "resist",
 "lightning": "weak"
 },
@@ -26415,7 +26414,6 @@
 ],
 "resist": {
 "fire": "resist",
-"frost": "resist",
 "toxin": "weak"
 },
 "intents": {
@@ -26518,7 +26516,6 @@
 ],
 "resist": {
 "fire": "resist",
-"frost": "resist",
 "void": "weak"
 },
 "intents": {
@@ -26611,7 +26608,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "horn": {
@@ -26827,7 +26824,6 @@
 4
 ],
 "resist": {
-"fire": "resist",
 "frost": "resist",
 "physical": "weak"
 },
@@ -26932,7 +26928,7 @@
 ],
 "resist": {
 "fire": "resist",
-"frost": "weak"
+"lightning": "weak"
 },
 "intents": {
 "bite": {
@@ -27142,7 +27138,7 @@
 ],
 "resist": {
 "frost": "immune",
-"fire": "weak"
+"physical": "weak"
 },
 "intents": {
 "maul": {
@@ -27413,7 +27409,6 @@
 ],
 "resist": {
 "fire": "resist",
-"frost": "resist",
 "physical": "weak"
 },
 "intents": {
@@ -27548,7 +27543,7 @@
 "resist": {
 "frost": "resist",
 "physical": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "horn": {
@@ -27855,13 +27850,13 @@
 {
 "on": "round_start",
 "name": "Two Halves",
-"text": "At round start, if he has no Ward, the leading half gains 1 Ward.",
+"text": "At round start, while his frozen half holds (above two thirds of his HP), if he has no Ward and is not Soaked, the leading half gains 1 Ward.",
 "fx": [
 {
 "t": "ward",
 "n": 1,
 "to": "self",
-"if": "ward<1"
+"if": "ward<1&hp_pct>=66&!water"
 }
 ]
 }
@@ -28358,7 +28353,6 @@
 ],
 "resist": {
 "void": "resist",
-"frost": "resist",
 "fire": "weak"
 },
 "intents": {
@@ -28444,7 +28438,8 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "charge": {
@@ -28966,7 +28961,6 @@
 4
 ],
 "resist": {
-"frost": "resist",
 "void": "resist",
 "fire": "weak"
 },
@@ -29061,7 +29055,9 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist",
+"physical": "resist"
 },
 "intents": {
 "gnaw": {
@@ -29132,7 +29128,8 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "lunge": {
@@ -29215,7 +29212,8 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"fire": "weak",
+"void": "resist"
 },
 "intents": {
 "strap": {
@@ -29297,7 +29295,6 @@
 3
 ],
 "resist": {
-"frost": "resist",
 "void": "resist",
 "fire": "weak"
 },
@@ -30449,11 +30446,11 @@
 {
 "on": "hit",
 "name": "The Hunters' Rule",
-"text": "Each time a hero strikes her, they gain 2 stress, 4 if they struck with 2 or more Momentum.",
+"text": "Each time a hero strikes her, they gain 1 stress, 3 if they struck with 2 or more Momentum (up to 5 times a round).",
 "fx": [
 {
 "t": "stress",
-"n": 2
+"n": 1
 },
 {
 "t": "stress",
@@ -31260,9 +31257,14 @@
 "n": 2,
 "e": "lightning",
 "attr": "volatile"
+},
+{
+"t": "status",
+"n": 1,
+"s": "mark"
 }
 ],
-"text": "2 Erode and 2 Volatile Static to the hero in rank 2"
+"text": "2 Erode, 2 Volatile Static and Mark to the hero in rank 2"
 },
 "ox": {
 "name": "Where the Ox Was",
@@ -31280,9 +31282,14 @@
 "n": 2,
 "e": "lightning",
 "attr": "volatile"
+},
+{
+"t": "status",
+"n": 1,
+"s": "mark"
 }
 ],
-"text": "2 Erode and 2 Volatile Static to the hero in rank 3"
+"text": "2 Erode, 2 Volatile Static and Mark to the hero in rank 3"
 },
 "eagle": {
 "name": "Where the Eagle Was",
@@ -31300,9 +31307,14 @@
 "n": 2,
 "e": "lightning",
 "attr": "volatile"
+},
+{
+"t": "status",
+"n": 1,
+"s": "mark"
 }
 ],
-"text": "2 Erode and 2 Volatile Static to the rearmost hero"
+"text": "2 Erode, 2 Volatile Static and Mark to the rearmost hero"
 },
 "voids": {
 "name": "Three Voids",
@@ -31365,11 +31377,23 @@
 {
 "on": "hit",
 "name": "It Watches",
-"text": "A hero who strikes it gains 3 stress.",
+"text": "A hero who strikes it gains 3 stress; a watched (Marked) hero gains 3 more and 1 Volatile Static.",
 "fx": [
 {
 "t": "stress",
 "n": 3
+},
+{
+"t": "stress",
+"n": 3,
+"if": "t.mark>0"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "lightning",
+"attr": "volatile",
+"if": "t.mark>0"
 }
 ]
 }
@@ -32063,7 +32087,8 @@
 "resist": {
 "lightning": "immune",
 "physical": "resist",
-"water": "weak"
+"water": "weak",
+"void": "resist"
 },
 "intents": {
 "shroud": {
@@ -32627,7 +32652,8 @@
 ],
 "resist": {
 "lightning": "resist",
-"void": "weak"
+"void": "weak",
+"physical": "resist"
 },
 "intents": {
 "dive": {
@@ -32974,7 +33000,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "still": {
@@ -33380,7 +33406,7 @@
 "resist": {
 "frost": "resist",
 "physical": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "reach": {
@@ -33469,9 +33495,8 @@
 4
 ],
 "resist": {
-"frost": "resist",
 "lightning": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "write": {
@@ -33564,7 +33589,8 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"physical": "resist",
+"toxin": "weak"
 },
 "intents": {
 "bite": {
@@ -33669,7 +33695,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "spyglass": {
@@ -33772,7 +33798,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "steal": {
@@ -33873,9 +33899,8 @@
 2
 ],
 "resist": {
-"frost": "resist",
 "lightning": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "wall": {
@@ -33979,9 +34004,8 @@
 2
 ],
 "resist": {
-"frost": "resist",
 "lightning": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "strike": {
@@ -34089,7 +34113,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"lightning": "weak"
 },
 "intents": {
 "bite": {
@@ -34188,7 +34212,7 @@
 "resist": {
 "frost": "resist",
 "lightning": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "click": {
@@ -34339,7 +34363,7 @@
 "resist": {
 "frost": "immune",
 "physical": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "fist": {
@@ -34485,7 +34509,7 @@
 ],
 "resist": {
 "frost": "resist",
-"fire": "weak"
+"toxin": "weak"
 },
 "intents": {
 "shove": {
@@ -34613,7 +34637,7 @@
 "resist": {
 "lightning": "resist",
 "frost": "resist",
-"fire": "weak"
+"void": "weak"
 },
 "intents": {
 "plant": {

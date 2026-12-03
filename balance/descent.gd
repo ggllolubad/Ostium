@@ -140,11 +140,26 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 		world = Data.STORY.order[(seed / 7) % 15]
 	elif Data.WORLDS.has(arg("world", "")):
 		world = arg("world", "")   # one world at this door's company and Threat, to compare worlds
+	# the Hunt's ruler, rotated by seed so every ruler of the world is met (the game otherwise defaults the Drowned
+	# Kingdom to its King); adapt=1 starts the Elementalist on that ruler's weakness, as a player who read the writ would
+	var rulers: Array = Data.WORLDS[world].bosses
+	var ruler: String = rulers[(seed / 11) % rulers.size()]
+	if arg("adapt", "0") == "1":
+		var weak := ""
+		for el in Data.ENEMIES[ruler].get("resist", {}):
+			if Data.ENEMIES[ruler].resist[el] == "weak":
+				weak = el
+		if Data.ELEMENTS.has(weak):
+			for h in Run.meta.roster:
+				if h.key == "elementalist":
+					h.attuned = Data.ELEMENTS.find(weak)
 	var err = Abbey.start_descent(arg("shape", "hunt"), world, seed)
 	stats = {"door": door, "world": world, "party": party, "seed": seed, "fights": [], "camps": [], "upgrades": 0, "picked": [],
-		"conj": {}, "virtues": [], "afflictions": 0, "err": err}
+		"conj": {}, "virtues": [], "afflictions": 0, "err": err, "ruler": ruler}
 	if err != "":
 		return stats
+	if arg("shape", "hunt") == "hunt":
+		Run.r.commission = ruler
 	var steps = 0
 	while Run.r.outcome == "" and steps < 60:
 		steps += 1

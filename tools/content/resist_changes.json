@@ -1,0 +1,1332 @@
+[
+[
+"barrow_draugr",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"capstan_gang",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"fire_setter",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"hollow_wanderer",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"clock_jack",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"court_fool",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"fleet_marine",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"skald",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"hush_child",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"ephemeris_clerk",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"gravedigger",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"galley_cook",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"steam_wraith",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"silent_singers",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"speculum_bearer",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"mold_wight",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"sailmaker",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"berserker",
+"frost",
+"resist",
+null,
+"over-resisted frost: keeps its other course"
+],
+[
+"hypocaust_roaches",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"lighthouse_keeper",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"ice_edge_orca",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"bog_body",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"lapdog",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"strand_wife",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"frost_selkie",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"fen_hag",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"lustral_priest",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"icewed_captain",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"frog_catcher",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"scalded_attendant",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"ships_surgeon",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"lantern_gnats",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"votive_pilgrim",
+"water",
+"resist",
+null,
+"over-resisted water: keeps its other course"
+],
+[
+"frostbit_leper",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"pond_swan",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"antlion",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"eel_catcher",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"pit_boy",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"rat_catcher",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"the_gardener",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"road_warden",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"leech_barber",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"mounted_overseer",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"barrow_chaplain",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"spire_termites",
+"toxin",
+"resist",
+null,
+"over-resisted toxin: keeps its other course"
+],
+[
+"bath_leech",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"arc_smith",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"powder_ogre",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"belfry_bats",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"snow_hare",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"physic_of_the_waters",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"automaton_tender",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"shrine_bearer",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"censer_deacon",
+"fire",
+"resist",
+null,
+"over-resisted fire: keeps its other course"
+],
+[
+"anchor_brute",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"beekeeper",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"ash_pardoner",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"lead_dog",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"storm_shade",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"barnacle_knight",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"flower_strewer",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"ash_penitent",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"lemming_drift",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"bloated",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"fungal_husk",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"candle_wraith",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"silence_stag",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"crab",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"mole_catcher",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"faggot_bearer",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"sledge_hauler",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"eelkin",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"orchard_picker",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"familiar",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"hookline",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"root_horror",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"pyre_knight",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"lamprey",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"scarecrow",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"recanter",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"siren",
+"void",
+null,
+"resist",
+"under-resisted void: its world's course"
+],
+[
+"cragsman",
+"lightning",
+null,
+"resist",
+"under-resisted lightning: its world's course"
+],
+[
+"bellows_imp",
+"lightning",
+null,
+"resist",
+"under-resisted lightning: its world's course"
+],
+[
+"hive_drone",
+"lightning",
+null,
+"resist",
+"under-resisted lightning: its world's course"
+],
+[
+"sexton_beetles",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"hypocaust_roaches",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"storm_petrels",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"lamprey",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"sea_lice",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"automaton_tender",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"guild_warden",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"spark_swarm",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"road_warden",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"spire_termites",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"lantern_gnats",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"leech_swarm",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"gallery_rats",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"lemming_drift",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"scorched_doves",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"college_tortoise",
+"physical",
+null,
+"resist",
+"under-resisted physical: armoured, construct, spectral or swarming"
+],
+[
+"cragsman",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"cragsman",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"lantern_cow",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"lantern_cow",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"rock_octopus",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"rock_octopus",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"bloated",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"bloated",
+"physical",
+null,
+"weak",
+"under-weak physical, by what it is"
+],
+[
+"crab",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"crab",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"deck_hand",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"deck_hand",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"frozen_whaler",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"frozen_whaler",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"sailmaker",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"sailmaker",
+"physical",
+null,
+"weak",
+"under-weak physical, by what it is"
+],
+[
+"walrus_brute",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"walrus_brute",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"puppet_host",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"puppet_host",
+"physical",
+null,
+"weak",
+"under-weak physical, by what it is"
+],
+[
+"road_warden",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"road_warden",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"struck_shepherd",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"struck_shepherd",
+"physical",
+null,
+"weak",
+"under-weak physical, the shortest weakness"
+],
+[
+"venom_spider",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"venom_spider",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"gallery_rats",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"gallery_rats",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"gas_miner",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"gas_miner",
+"lightning",
+null,
+"weak",
+"under-weak lightning, the shortest weakness"
+],
+[
+"mead_bearer",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"mead_bearer",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"rime_thrall",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"rime_thrall",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"clock_jack",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"clock_jack",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"college_tortoise",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"college_tortoise",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"ephemeris_clerk",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"ephemeris_clerk",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"frozen_halberdier",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"frozen_halberdier",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"gate_mastiff",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"gate_mastiff",
+"lightning",
+null,
+"weak",
+"under-weak lightning, by what it is"
+],
+[
+"patroness",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"patroness",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"patroness_monkey",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"patroness_monkey",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"speculum_bearer",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"speculum_bearer",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"stopped_pilgrim",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"stopped_pilgrim",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"white_bear",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"white_bear",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"brood_mother",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"brood_mother",
+"physical",
+null,
+"weak",
+"under-weak physical, by what it is"
+],
+[
+"road_centipede",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"road_centipede",
+"physical",
+null,
+"weak",
+"under-weak physical, the shortest weakness"
+],
+[
+"miasma_matriarch",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"miasma_matriarch",
+"lightning",
+null,
+"weak",
+"under-weak lightning, the shortest weakness"
+],
+[
+"jotun_thane",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"jotun_thane",
+"physical",
+null,
+"weak",
+"under-weak physical, by what it is"
+],
+[
+"musk_ox",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"musk_ox",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"gin_ox",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"gin_ox",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"horologist",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"horologist",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"rime_colossus",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"rime_colossus",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"rodwarden",
+"fire",
+"weak",
+null,
+"over-weak fire"
+],
+[
+"rodwarden",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"sexton_beetles",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"sexton_beetles",
+"lightning",
+null,
+"weak",
+"under-weak lightning, the shortest weakness"
+],
+[
+"ship_breaker",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"ship_breaker",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"storm_harpy",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"storm_harpy",
+"toxin",
+null,
+"weak",
+"under-weak toxin, the shortest weakness"
+],
+[
+"storm_petrels",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"storm_petrels",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"lantern_gnats",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"lantern_gnats",
+"void",
+null,
+"weak",
+"under-weak void, by what it is"
+],
+[
+"mire_toad",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"mire_toad",
+"physical",
+null,
+"weak",
+"under-weak physical, the shortest weakness"
+],
+[
+"magma_hound",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"magma_hound",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+],
+[
+"pit_adder",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"pit_adder",
+"lightning",
+null,
+"weak",
+"under-weak lightning, the shortest weakness"
+],
+[
+"harpy_matron",
+"frost",
+"weak",
+null,
+"over-weak frost"
+],
+[
+"harpy_matron",
+"toxin",
+null,
+"weak",
+"under-weak toxin, by what it is"
+]
+]

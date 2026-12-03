@@ -194,7 +194,7 @@
 "room": "barrow_boss",
 "tier": "boss",
 "world": "barrow",
-"idea": "Every fall feeds it and every melee hit gives fleas; leave its escorts standing until it breaks, and hit it from range.",
+"idea": "Every foe that falls feeds it, and it keeps calling carrion to eat. Leave the escorts standing and hit the King; fire is its weakness.",
 "props": "rat_king"
 },
 {
@@ -393,7 +393,7 @@
 "room": "baths_boss",
 "tier": "boss",
 "world": "baths",
-"idea": "Land Conjunctions in one round once she sloughs; read the Heat count and Ward the boil-over."
+"idea": "The pool heats every round and boils over at 4; Weaken on her stops the heat. Land Conjunctions in one round once she sloughs."
 },
 {
 "key": "baths_r_best_families",
@@ -605,7 +605,7 @@
 "room": "coast_boss",
 "tier": "boss",
 "world": "coast",
-"idea": "Breach soaks the line and the Song runs through it: Ward and cleanse before the Song, and use rank 4."
+"idea": "Static laid on it loads its next blow: keep lightning off it. Toxin is its weakness. Ward and cleanse before the Song, and use rank 4."
 },
 {
 "key": "coast_r_last_prize",
@@ -1040,7 +1040,7 @@
 "room": "fleet_boss",
 "tier": "boss",
 "world": "fleet",
-"idea": "Her broadside Freezes every Soaked hero; stay dry when she is loaded, then outlast her ripple or race it.",
+"idea": "Her broadside fires on a load. Keep her Burning when she reloads: the charge goes off in her magazine instead of at you. Fire is her weakness.",
 "props": "the_broadside"
 },
 {
@@ -1239,7 +1239,7 @@
 "room": "foundry_boss",
 "tier": "boss",
 "world": "foundry",
-"idea": "The Tender keeps the automaton coming; the Titan's third beat goes through Block: Armor and Ward the front."
+"idea": "It taps, Marks, and on the third beat strikes the Marked hero through Block. Taunt or Guard turns the blow; water (its weakness) cools it."
 },
 {
 "key": "foundry_r_crucible",
@@ -1453,7 +1453,7 @@
 "room": "garden_boss",
 "tier": "boss",
 "world": "garden",
-"idea": "Rank 2 refills with roots; Blight or burn her to deny her regrowth."
+"idea": "She regrows every round unless she is Blighted or Burning; keep her burning. Her Renewal heals the roots, not her: rank 2 refills with them."
 },
 {
 "key": "garden_r_lady_of_the_bower",
@@ -1679,7 +1679,7 @@
 "room": "hive_boss",
 "tier": "boss",
 "world": "hive",
-"idea": "Her wasps shield her and hatch again; cleanse Toxin before the rod draws the strike in the last phase."
+"idea": "Her wasps shield her (8 Block a round while any stand) and hatch again: kill the swarm, and she is bare. Frost is her weakness; cleanse Toxin before the last phase."
 },
 {
 "key": "hive_r_procession",
@@ -1708,7 +1708,7 @@
 "room": "hive_boss",
 "tier": "boss",
 "world": "hive",
-"idea": "The hum rises every round until the Song; break the shell before the stress runs away, then race the wings.",
+"idea": "The hum rises every round and the stress with it; Weaken or a Stun silences it for the round. Frost is its weakness.",
 "props": "cicada_under_the_road"
 },
 {
@@ -1892,7 +1892,7 @@
 "room": "mire_boss",
 "tier": "boss",
 "world": "mire",
-"idea": "Each dead hag feeds the Mother Regen: leave them and take their curses, or kill them and race her."
+"idea": "Each fallen hag feeds her Regen, and she calls another. Keep her Burning and the Regen boils away; or leave the hags standing until she is low."
 },
 {
 "key": "mire_r_stilt_hall",
@@ -1921,7 +1921,7 @@
 "room": "mire_boss",
 "tier": "boss",
 "world": "mire",
-"idea": "Pins and pools say move; the Heron's Stillness counts down to a spear at the rearmost hero.",
+"idea": "Its Stillness counts to three, then the beak falls on the rearmost hero and pins them. Guard or Ward the rear on the third round; lightning is its weakness.",
 "props": "old_heron"
 },
 {
@@ -2134,7 +2134,7 @@
 "room": "pits_boss",
 "tier": "boss",
 "world": "pits",
-"idea": "A countdown fight: Soak the mill to slow its turn, and keep the front hero's HP high for the crush.",
+"idea": "A countdown: every fourth round it rolls forward and crushes the front hero. Soak slows the turn; keep the front hero's HP high for the crush.",
 "props": "powder_mill"
 },
 {
@@ -2331,7 +2331,7 @@
 "room": "pyre_boss",
 "tier": "boss",
 "world": "pyre",
-"idea": "Water resets its heat; the Familiar disrupts the ranks.",
+"idea": "The hearth heats it every round, and its Might climbs. Soak it: the heat goes out and the Might with it. The Familiar disrupts the ranks.",
 "props": "iron_bull"
 },
 {
@@ -2346,7 +2346,7 @@
 "room": "pyre_boss",
 "tier": "boss",
 "world": "pyre",
-"idea": "Rank 2 refills with Recanters; Block and Momentum are spent, not stored.",
+"idea": "Striking him strips your Block, and his Recanters are absolved while they stand. Kill the Recanters, then strike him with your heaviest blows; water is his weakness.",
 "props": "confessor"
 },
 {
@@ -2528,7 +2528,7 @@
 "room": "rime_boss",
 "tier": "boss",
 "world": "rime",
-"idea": "He wards the first course each round; time courses after it, and Ward the company before The Split Runs Through."
+"idea": "Fire, frost and steel all glance off him, and his frozen half wards the first course each round. Soak him: water finds the crack, and no Ward forms while he is wet."
 },
 {
 "key": "rime_r_sleeper_under_the_hold",
@@ -2756,7 +2756,7 @@
 "room": "silence_boss",
 "tier": "boss",
 "world": "silence",
-"idea": "Hit her hard and seldom; clear the drift with area damage.",
+"idea": "Every strike on her costs stress, and far more with Momentum: hit her hard, plainly and seldom. Fire is her weakness; clear the drift with area damage.",
 "props": "unspoken_bear"
 },
 {
@@ -2984,7 +2984,7 @@
 "room": "sky_boss",
 "tier": "boss",
 "world": "sky",
-"idea": "Read the face order; Ward before the void faces.",
+"idea": "Each face watches one rank and Marks it; strike it from the ranks it is not watching. Void is its weakness; Ward before the void faces.",
 "props": "fourfold_beast"
 },
 {

@@ -30,6 +30,8 @@ def run(a):
     os.makedirs(a.out, exist_ok=True)
     jobs = []
     for ck, party in COMPANIES.items():
+        if a.only and ck not in a.only.split(','):
+            continue
         for w in WORLDS:
             path = os.path.join(a.out, f'{ck}__{w}.jsonl')
             if os.path.exists(path) and sum(1 for _ in open(path)) >= a.runs:
@@ -40,7 +42,7 @@ def run(a):
     def one(job):
         ck, party, w, path = job
         cmd = ['godot', '--headless', '--path', ROOT, '--script', 'res://balance/descent.gd', '--',
-               f'door={a.door}', f'runs={a.runs}', f'party={party}', f'world={w}', f'out={path}', f'seed={a.seed}']
+               f'door={a.door}', f'runs={a.runs}', f'party={party}', f'world={w}', f'out={path}', f'seed={a.seed}', f'adapt={a.adapt}']
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3600)
         print(f'done {ck} {w}', flush=True)
 
@@ -80,6 +82,8 @@ if __name__ == '__main__':
     p.add_argument('--runs', type=int, default=10)
     p.add_argument('--seed', type=int, default=100)
     p.add_argument('--workers', type=int, default=2)
+    p.add_argument('--adapt', type=int, default=0, help='1: the Elementalist starts on the ruler\'s weakness')
+    p.add_argument('--only', default='', help='comma-separated company keys (e.g. A_bul_due_ele-fire)')
     p.add_argument('--out', default=os.path.join(ROOT, 'balance', 'sweeps', 'door1'))
     a = p.parse_args()
     run(a) if a.mode == 'run' else report(a)
