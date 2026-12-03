@@ -3,7 +3,7 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 111,
- "note": "Round 11: takes 1 and 2 are your round 10 favourite as before; takes 3 and 4 are the new design you asked for: a quick thrust through the air, then the sharp ting of a point striking metal.",
+ "note": "Round 31: takes 3 and 4 with a little more whoosh (3 dB louder, about 20 ms longer before the point lands); takes 1 and 2 unchanged.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav",
@@ -217,9 +217,9 @@
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLFric_SWING SCRAPE Swift Melee Weapon Swing With A Long Blade 14_DDUMAIS_MWP2.wav",
    "region": [
     0.0,
-    0.24
+    0.28
    ],
-   "gain_db": -11,
+   "gain_db": -8,
    "pitch": [
     3.0,
     5.0
@@ -240,9 +240,9 @@
     },
     {
      "fx": "env",
-     "attack": 0.06,
-     "hold": 0.015,
-     "decay": 0.05,
+     "attack": 0.08,
+     "hold": 0.02,
+     "decay": 0.06,
      "curve": 1.5
     }
    ]
@@ -276,7 +276,7 @@
     2.5,
     4.0
    ],
-   "start": 0.11,
+   "start": 0.13,
    "chain": [
     {
      "fx": "width",
@@ -322,7 +322,7 @@
     4.5,
     5.5
    ],
-   "start": 0.11,
+   "start": 0.13,
    "chain": [
     {
      "fx": "hpf",
