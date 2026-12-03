@@ -181,9 +181,11 @@ static func world_name() -> String:
 
 ## Threat (Cole, 2026-11-25): every world's foes scale with the descents the abbey has cleared, never with which
 ## world is rolled, so a random late door on a young save is no harder than the first. Fixed when a descent starts.
-## Index = descents cleared (capped at 14). Calibrated in balance/ to about a 35-40% simulated clear rate per tier.
-const THREAT_HP := [1.5, 1.63, 1.75, 1.89, 2.02, 2.2, 2.38, 2.56, 2.75, 2.92, 3.08, 3.26, 3.43, 3.58, 3.73]
-const THREAT_DMG := [1.32, 1.51, 1.73, 1.94, 2.17, 2.47, 2.8, 3.15, 3.51, 3.89, 4.3, 4.73, 5.17, 5.63, 6.12]
+## Index = descents cleared (capped at 14). Recalibrated 2026-12-03 to Cole's sloped target (bot clears about 50% at Door I,
+## 35-40% by the later doors): HP and damage each x1.18-1.28 from the measured lever response (balance/sweeps/door1_dmg115,
+## door1_hp115). Step 0 is only ever met in the Drowned Kingdom (doors open in order), set so it clears about 62%.
+const THREAT_HP := [1.86, 1.92, 2.15, 2.42, 2.55, 2.73, 2.9, 3.14, 3.39, 3.62, 3.85, 4.11, 4.36, 4.55, 4.74]
+const THREAT_DMG := [1.64, 1.78, 2.13, 2.48, 2.73, 3.06, 3.42, 3.87, 4.33, 4.82, 5.38, 5.96, 6.57, 7.15, 7.77]
 
 ## Gate 3 creature HP against Gate 3 cards, by tier: the Threat curve was calibrated on the old cards, which hit
 ## harder, and elites and rulers ran twice their target length. The simulator overrides these (rules hp_<tier>).
@@ -365,6 +367,11 @@ static func combat_setup() -> Dictionary:
 	for t in CONTENT_HP:
 		tier_hp[t] = float(Combat.RULES.get("hp_" + t, CONTENT_HP[t])) * float(Combat.RULES.get("hp_scale", 1.0))
 	var foe_dmg: float = THREAT_DMG[tl] * float(Combat.RULES.get("party_dmg_%d" % n_alive, PARTY_DMG[n_alive])) * float(Combat.RULES.get("dmg_scale", CONTENT_DMG))
+	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
+	# rest at every Threat, on foe HP and damage alike (2026-12-03: the Drowned Kingdom 1.15)
+	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
+	foe_hp *= wdiff
+	foe_dmg *= wdiff
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
 

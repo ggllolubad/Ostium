@@ -42,7 +42,8 @@
   "story": 0,
   "act": 1,
   "act_name": "The Waters Below",
-  "lead": "Water seeps under the first door, and bells ring in the crypt at night. The Prior sends the first company down."
+  "lead": "Water seeps under the first door, and bells ring in the crypt at night. The Prior sends the first company down.",
+  "difficulty": 1.15
  },
  "rime": {
   "name": "The Sundered Rime",
