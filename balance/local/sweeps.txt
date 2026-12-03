@@ -1,0 +1,8 @@
+# Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args
+# Batch 2026-12-02: the lever test at Door I (foe damage +15%, foe HP +15%) and the slope baseline (doors 4, 7, 10, 13).
+balance/sweeps/door1_dmg115 | 1 | 6 | dmg=1.15
+balance/sweeps/door1_hp115 | 1 | 6 | foe=1.15
+balance/sweeps/door4_v7 | 4 | 6
+balance/sweeps/door7_v7 | 7 | 6
+balance/sweeps/door10_v7 | 10 | 6
+balance/sweeps/door13_v7 | 13 | 6
