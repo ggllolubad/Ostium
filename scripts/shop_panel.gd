@@ -142,6 +142,8 @@ func act(result: String) -> void:
 	var before := ostia_before
 	refresh()
 	if before >= 0 and before != int(Run.meta.ostia):
+		var spent: bool = int(Run.meta.ostia) < before
+		Sfx.play({"smithy": "forge.upgrade", "infirmarium": "infirmary.treat", "chapter": "recruit"}.get(shop, "shop.buy") if spent else "shop.sell")
 		_coins(before, int(Run.meta.ostia))
 	ostia_before = -1
 

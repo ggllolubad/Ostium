@@ -1,0 +1,216 @@
+<title>Ostium Listening Room</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a private review desk for one game's sound
+   IDEA a scriptorium ledger: each sound a folio, takes struck in ink, the verdict sealed in red
+   PICTURE the waveform of the take under the playhead, drawn large in parchment ink
+   COLOUR night-ink ground, parchment ink, blood-red seal, tarnished gold for the chosen take
+   TYPE IM Fell English SC + EB Garamond
+   LAYOUT stage (waveform + transport) across the top, folios below; phone stacks the same */
+:root{color-scheme:dark;--bg:#14100b;--panel:#1d1710;--line:#3a2f22;--ink:#e9dcc1;--dim:#a8977a;--red:#b23a28;--gold:#c9a24e;--good:#7f9a5a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+.band{padding-block:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 clamp(32px,4.4vw,48px)/1.05 "IM Fell English SC",serif;letter-spacing:-.01em;margin:0}
+h2{font:400 26px/1.1 "IM Fell English SC",serif;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.sub{color:var(--dim);margin:6px 0 0;max-width:70ch}
+select,button,textarea{font:inherit;color:var(--ink)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px}
+.tally{color:var(--dim);font-size:15px;white-space:nowrap}
+.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.stagein{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.fig{position:relative;height:132px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:10px;top:6px;font-size:14px;color:var(--dim);pointer-events:none}
+.transport{display:flex;flex-direction:column;gap:8px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 14px;min-height:44px;cursor:pointer;font-size:16px}
+.btn:hover{border-color:var(--dim)}
+.btn:focus-visible,.take:focus-visible,.star:focus-visible,.tag:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff4e6}
+.folio{border-top:1px solid var(--line);padding-block:22px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 32px}
+.folio:first-child{border-top:0}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.desc{margin:6px 0 0}
+.note{margin:8px 0 0;color:var(--dim);font-style:italic}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.take{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer;text-align:left;position:relative}
+.take.on{border-color:var(--ink)}
+.take.pick{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.take b{font-weight:600;display:block}
+.take small{color:var(--dim);font-size:13px;display:block;font-variant-numeric:tabular-nums}
+.take .stars{color:var(--gold);font-size:14px;min-height:18px}
+.edit{margin-top:14px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{color:var(--dim);font-size:15px;margin-right:4px}
+.star{background:none;border:0;font-size:26px;line-height:1;color:var(--line);cursor:pointer;padding:6px 2px;min-width:32px}
+.star.lit{color:var(--gold)}
+.tag{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;cursor:pointer;min-height:36px}
+.tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.verdict .tag.on.keep{background:var(--good);border-color:var(--good);color:#11130c}
+.verdict .tag.on.revise{background:var(--gold);border-color:var(--gold);color:#1b140a}
+.verdict .tag.on.redo{background:var(--red);border-color:var(--red);color:#fff4e6}
+textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px;resize:vertical}
+.saved{font-size:14px;color:var(--dim);min-height:20px}
+.empty{color:var(--dim);padding-block:40px}
+.keys{color:var(--dim);font-size:14px}
+@media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap top">
+ <div><h1>Ostium Listening Room</h1><p class="sub" id="brief">Loading the round...</p></div>
+ <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
+</div></header>
+
+<section class="band stage" aria-label="Now playing"><div class="wrap stagein">
+ <div class="fig" id="fig"><canvas id="wave"></canvas><span class="cap" id="cap">Pick a take to hear it</span></div>
+ <div class="transport">
+  <button class="btn main" id="play" type="button">Play take</button>
+  <button class="btn" id="ingame" type="button" title="Plays every take in random order with the game's pitch and volume spread, at combat or menu pace">Play as in game</button>
+ </div>
+</div></section>
+
+<main class="band"><div class="wrap" id="folios"></div>
+<p class="wrap keys">Space plays the selected take, G plays it as in game, left and right arrows step through takes, 1 to 5 rate it.</p></main>
+
+<script>
+{
+const TAGS=["too thin","too boomy","too long","too short","too clean","too loud","too quiet","wrong material","too cartoony","too modern","repetitive","great"];
+const VERDICTS=[["keep","Keep"],["revise","Revise"],["redo","Redo from scratch"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rounds=[],round=null,sel={ev:null,vi:0},reviews={},db=null,ac=null,buffers={},playing=null,playStart=0,raf=0;
+const docId=(r,e)=>("r"+r+"_"+e).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_");
+
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}return ac}
+async function buf(file){
+ if(buffers[file])return buffers[file];
+ const r=await fetch(file);const ab=await r.arrayBuffer();
+ buffers[file]=await ctx().decodeAudioData(ab);return buffers[file];
+}
+function evById(id){return round.events.find(e=>e.id===id)}
+function rv(id){return reviews[id]||(reviews[id]={round:round.id,event:id,verdict:"",note:"",variants:{}})}
+
+async function play(evId,vi,rate=1,gainDb=0,when=0){
+ const ev=evById(evId),v=ev.variants[vi];if(!v)return;
+ const b=await buf(v.file),c=ctx();if(c.state==="suspended")await c.resume();
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);
+ s.connect(g).connect(c.destination);const t=c.currentTime+when;s.start(t);
+ setTimeout(()=>{sel={ev:evId,vi};drawWave(b,v);playing={dur:b.duration/rate};playStart=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);markOn()},when*1000);
+}
+function inGame(evId){
+ const ev=evById(evId);if(!ev)return;const n=ev.variants.length;if(!n)return;
+ const gap=ev.context==="ui"?0.32:0.6,[lo,hi]=ev.pitch||[1,1],j=ev.vol_jitter_db||0;
+ let last=-1;for(let i=0;i<8;i++){let k=Math.floor(Math.random()*n);if(n>1&&k===last)k=(k+1)%n;last=k;
+  play(evId,k,lo+Math.random()*(hi-lo),(Math.random()*2-1)*j,i*gap*(0.85+Math.random()*0.3))}
+}
+
+const cv=$("#wave");let waveImg=null;
+function drawWave(b,v){
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+ const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ const d=b.getChannelData(0),step=Math.max(1,Math.floor(d.length/W)),mid=H/2+8;
+ const ink=getComputedStyle(document.body).color;g.fillStyle=ink;
+ for(let x=0;x<W;x++){let m=0;for(let i=x*step;i<(x+1)*step&&i<d.length;i++){const a=Math.abs(d[i]);if(a>m)m=a}
+  const h=Math.max(1,m*(H-28)/2*0.98);g.globalAlpha=0.35+0.65*Math.min(1,m*2);g.fillRect(x,mid-h,1,h*2)}
+ g.globalAlpha=1;waveImg=g.getImageData(0,0,cv.width,cv.height);
+ $("#cap").textContent=sel.ev+" · "+v.name+" · "+v.dur.toFixed(2)+" s · "+v.lufs+" LUFS · attack "+v.attack_ms+" ms · centroid "+v.centroid+" Hz";
+}
+function tick(){
+ if(!playing||!waveImg)return;const g=cv.getContext("2d"),dpr=devicePixelRatio||1;
+ g.setTransform(1,0,0,1,0,0);g.putImageData(waveImg,0,0);
+ const p=(performance.now()-playStart)/1000/playing.dur;if(p>1){playing=null;return}
+ g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--red");g.fillRect(Math.round(p*cv.width),0,2*dpr,cv.height);
+ raf=requestAnimationFrame(tick);
+}
+
+function cap1(s){return s?s[0].toUpperCase()+s.slice(1):s}
+function starsTxt(n){return n?"★".repeat(n)+"☆".repeat(5-n):""}
+function render(){
+ $("#brief").textContent=round.brief||"";
+ const box=$("#folios");
+ if(!round.events.length){box.innerHTML='<p class="empty">This round has no sounds yet.</p>';return}
+ box.innerHTML=round.events.map(ev=>{const r=rv(ev.id),cur=sel.ev===ev.id?sel.vi:0,vr=r.variants[ev.variants[cur]?.name]||{};
+  return `<article class="folio" data-ev="${esc(ev.id)}">
+  <div><h2>${esc(cap1(ev.desc.split("(")[0].trim()))}</h2><div class="id">${esc(ev.id)}</div>
+   ${ev.desc.includes("(")?`<p class="desc">${esc(cap1(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,"")))}</p>`:""}<p class="note">${esc(ev.note)}</p></div>
+  <div><div class="takes">${ev.variants.map((v,i)=>{const t=r.variants[v.name]||{};
+    return `<button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}${t.pick?" pick":""}" data-vi="${i}"><b>${esc(v.name)}${t.pick?" · chosen":""}</b><small>${v.dur.toFixed(2)} s · ${v.centroid} Hz</small><div class="stars">${starsTxt(t.stars||0)}</div></button>`}).join("")}</div>
+   <div class="edit">
+    <div class="row"><span class="lab">Take ${esc(ev.variants[cur]?.name||"")}</span>${[1,2,3,4,5].map(n=>`<button type="button" class="star${(vr.stars||0)>=n?" lit":""}" data-star="${n}" aria-label="${n} of 5">★</button>`).join("")}
+     <button type="button" class="tag${vr.pick?" on":""}" data-pick="1">${vr.pick?"Chosen":"Choose this take"}</button></div>
+    <div class="row">${TAGS.map(t=>`<button type="button" class="tag${(vr.tags||[]).includes(t)?" on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div class="row verdict"><span class="lab">Verdict</span>${VERDICTS.map(([k,l])=>`<button type="button" class="tag ${k}${r.verdict===k?" on":""}" data-verdict="${k}">${l}</button>`).join("")}</div>
+    <label class="lab" for="n-${esc(ev.id)}">Notes on this sound</label>
+    <textarea id="n-${esc(ev.id)}" data-note="1" placeholder="What it should feel like, what it reminds you of, what is off">${esc(r.note||"")}</textarea>
+    <div class="saved" data-saved></div>
+   </div></div></article>`}).join("");
+ tally();
+}
+function markOn(){document.querySelectorAll(".folio").forEach(f=>{f.querySelectorAll(".take").forEach(t=>t.classList.toggle("on",f.dataset.ev===sel.ev&&+t.dataset.vi===sel.vi))})}
+function tally(){
+ const evs=round.events,done=evs.filter(e=>rv(e.id).verdict).length,takes=evs.reduce((a,e)=>a+e.variants.length,0),rated=evs.reduce((a,e)=>a+e.variants.filter(v=>(rv(e.id).variants[v.name]||{}).stars).length,0);
+ $("#tally").textContent=`${done} of ${evs.length} sounds judged · ${rated} of ${takes} takes rated`;
+}
+
+const timers={};
+function save(evId){
+ const f=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);
+ if(!db){if(f)f.textContent="Not saving: the review store is unavailable in this view.";return}
+ if(f)f.textContent="Saving...";clearTimeout(timers[evId]);
+ timers[evId]=setTimeout(async()=>{const r=rv(evId);r.updated=Date.now();
+  try{await db.doc("reviews/"+docId(round.id,evId)).set(JSON.parse(JSON.stringify(r)));const g=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);if(g)g.textContent="Saved"}
+  catch(e){const g=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);if(g)g.textContent="Could not save ("+(e&&e.code||"error")+")"}},500);
+}
+function rerenderKeep(evId){const y=scrollY;render();scrollTo(0,y);markOn()}
+
+$("#folios").addEventListener("click",e=>{
+ const f=e.target.closest(".folio");if(!f)return;const evId=f.dataset.ev,ev=evById(evId),r=rv(evId);
+ const t=e.target.closest(".take");if(t){sel={ev:evId,vi:+t.dataset.vi};play(evId,sel.vi);rerenderKeep(evId);return}
+ const cur=ev.variants[sel.ev===evId?sel.vi:0];if(!cur)return;const vr=r.variants[cur.name]||(r.variants[cur.name]={});
+ const b=e.target.closest("button");if(!b)return;if(sel.ev!==evId)sel={ev:evId,vi:0};
+ if(b.dataset.star){vr.stars=+b.dataset.star===vr.stars?0:+b.dataset.star}
+ else if(b.dataset.pick){const on=!vr.pick;Object.values(r.variants).forEach(x=>x.pick=false);vr.pick=on}
+ else if(b.dataset.tag){const tg=b.dataset.tag;vr.tags=vr.tags||[];vr.tags=vr.tags.includes(tg)?vr.tags.filter(x=>x!==tg):[...vr.tags,tg]}
+ else if(b.dataset.verdict){r.verdict=r.verdict===b.dataset.verdict?"":b.dataset.verdict}
+ else return;
+ rerenderKeep(evId);save(evId);
+});
+$("#folios").addEventListener("input",e=>{if(!e.target.dataset.note)return;const evId=e.target.closest(".folio").dataset.ev;rv(evId).note=e.target.value;save(evId)});
+$("#play").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)play(sel.ev,sel.vi)};
+$("#ingame").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)inGame(sel.ev)};
+addEventListener("keydown",e=>{
+ if(e.target.matches("textarea,select,input"))return;if(!sel.ev)return;const ev=evById(sel.ev);
+ if(e.code==="Space"){e.preventDefault();play(sel.ev,sel.vi)}
+ else if(e.key==="g"||e.key==="G")inGame(sel.ev);
+ else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel.vi=(sel.vi+(e.key==="ArrowRight"?1:-1)+ev.variants.length)%ev.variants.length;play(sel.ev,sel.vi);rerenderKeep(sel.ev)}
+ else if(/^[1-5]$/.test(e.key)){const v=ev.variants[sel.vi],r=rv(sel.ev),vr=r.variants[v.name]||(r.variants[v.name]={});vr.stars=+e.key;rerenderKeep(sel.ev);save(sel.ev)}
+});
+$("#round").onchange=()=>{round=rounds.find(r=>r.id===$("#round").value);sel={ev:null,vi:0};render();subscribe()};
+
+let unsub=null;
+function subscribe(){
+ if(!db)return;if(unsub)unsub();
+ const timer=setTimeout(()=>{$("#tally").textContent+=" · saved reviews not reachable yet"},10000);
+ unsub=db.collection("reviews").where("round","==",round.id).onSnapshot(s=>{
+  clearTimeout(timer);let changed=false;
+  s.docs.forEach(d=>{const x=d.data();if(!x||!x.event)return;if(timers[x.event])return;
+   if(JSON.stringify(reviews[x.event])!==JSON.stringify(x)){reviews[x.event]=JSON.parse(JSON.stringify(x));changed=true}});
+  if(changed&&!document.activeElement.matches("textarea"))rerenderKeep();
+ },()=>{clearTimeout(timer)});
+}
+
+fetch("rounds.json").then(r=>r.json()).then(rs=>{
+ rounds=rs;if(!rounds.length){$("#folios").innerHTML='<p class="empty">No rounds yet.</p>';return}
+ $("#round").innerHTML=rounds.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.title)}</option>`).join("");
+ round=rounds[rounds.length-1];$("#round").value=round.id;render();
+ if(window.claude&&claude.use)claude.use("db").then(d=>{db=d;subscribe()}).catch(()=>{});
+}).catch(()=>{$("#brief").textContent="The round list could not be loaded."});
+addEventListener("resize",()=>{if(sel.ev){const ev=evById(sel.ev),v=ev&&ev.variants[sel.vi];if(v&&buffers[v.file])drawWave(buffers[v.file],v)}});
+}
+</script>

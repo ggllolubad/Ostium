@@ -73,6 +73,7 @@ func _ready() -> void:
 	Tutor.install(self)
 	_tutor_targets()
 	UiStyle.load_settings()
+	Sfx.apply_volumes()
 	SettingsPanel.apply_display()
 	theme = UiStyle.make_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -711,6 +712,12 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()])
 	_last_np = 0
 	_set_room(e.get("room", "nave"))
+	var wk: String = e.get("world", "drowned")
+	Sfx.world(wk)
+	Sfx.ambience("amb." + wk)
+	Sfx.music({"boss": "mus.boss.", "elite": "mus.elite."}.get(String(e.get("tier", "foe")), "mus.combat.") + wk)
+	if fresh:
+		Sfx.play("card.draw")
 	log_r.text = ""
 	_layout_units(false)
 	refresh_all()
@@ -1220,6 +1227,7 @@ func card_hovered(cv: UiCard, on: bool) -> void:
 	if coop_on() and owns_hero(cv.hero_id):
 		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
+		Sfx.play("card.hover")
 		if hovered_card != null and hovered_card != cv and is_instance_valid(hovered_card):
 			hovered_card.unlift()
 		hovered_card = cv
@@ -1489,6 +1497,7 @@ func on_card_clicked(hid: int, idx: int) -> void:
 		_hint("Not enough vigour.")
 		return
 	Tutor.event("card_clicked")
+	Sfx.play("card.pick")
 	_begin_action({"hero": hid, "card": cid, "source": "hand", "hand_index": idx, "target": -1, "x": x, "cost": cost,
 		"thrift": Combat.thrift_used(ps, Combat.find(ps, hid), cid)})
 
@@ -1591,7 +1600,7 @@ func _begin_action(a: Dictionary) -> void:
 		_hint("No legal target for %s right now: %s." % [c.name, Combat.check_action(st, a2)])
 		return
 	targeting = a
-	_hint("Choose a target for %s · right-click or Esc to cancel." % c.name)
+	_hint("Choose a target for %s · right-click or Esc to cancel." % c.name, "")
 	refresh_all()
 	hint_l.text = "Choose a target for %s · right-click or Esc to cancel." % c.name
 
@@ -1628,6 +1637,7 @@ func _queue(a: Dictionary) -> void:
 		coop.intent({"op": "queue", "a": a})   # the host checks it and sends the Ordo back to everyone
 		return
 	plan.append(a)
+	Sfx.play("card.queue")
 	refresh_all()
 	Tutor.event("queued")
 
@@ -1638,6 +1648,7 @@ func remove_slot(i: int) -> void:
 		coop.intent({"op": "remove", "key": Coop.key_of(plan[i])})
 		return
 	plan.remove_at(i)
+	Sfx.play("card.unqueue")
 	# later cards may have read the removed one (cost_less, Thrift); X cards spend what is left
 	_recost()
 	refresh_all()
@@ -1655,6 +1666,8 @@ func move_slot(from: int, to: int) -> void:
 	if not _recost():
 		plan = before
 		_hint("Not enough vigour for that order.")
+	else:
+		Sfx.play("card.reorder")
 	refresh_all()
 
 ## Prices each planned card against the Ordo before it. False when the order no longer fits the round's vigour.
@@ -1706,8 +1719,10 @@ func highlight_slot(i: int, on: bool) -> void:
 	for id in unit_views:
 		unit_views[id].queue_redraw()
 
-func _hint(t: String) -> void:
+func _hint(t: String, sfx := "card.invalid") -> void:
 	hint_l.text = t
+	if t != "":
+		Sfx.play(sfx)
 
 func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
@@ -1793,6 +1808,7 @@ func _commit() -> void:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
 	resolving = true
 	Tutor.event("ordo_played")
+	Sfx.play("ordo.commit")
 	commit_btn.disabled = true
 	undo_btn.disabled = true
 	leave_btn.disabled = true
@@ -1849,6 +1865,8 @@ func _commit() -> void:
 				_coop_ui.queue_free()   # the callouts and the Ready roll belong to the fight
 		return
 	Combat.start_round(s)
+	Sfx.play("round.start")
+	Sfx.play("card.draw", {"delay": 0.15})
 	if run_mode:
 		Run.save_fight(encounter_idx, s, [])
 	if Combat.find(s, active_hero).is_empty() and s.heroes.size() > 0:
@@ -1918,6 +1936,7 @@ func _play_events() -> void:
 	s.events = []
 	for ev in evs:
 		var v: UiUnit = unit_views.get(ev.get("unit", -1))
+		_event_sound(ev, v)
 		match ev.t:
 			"act":
 				if v != null:
@@ -2007,6 +2026,75 @@ func _play_events() -> void:
 				await get_tree().create_timer(0.12).timeout
 	_sync_views()
 
+# ------------------------------------------------------------------ sound
+## The element of the action now resolving, so the damage it deals can sound like its course.
+var _sfx_elem := ""
+
+func _unit_pos(v: UiUnit) -> Vector2:
+	return v.global_position + v.body_point() if v != null and is_instance_valid(v) else Vector2(800, 500)
+
+## A combat event's sound. Model events carry an "sfx" id where the sound is specific (Conjunctions, Ward, statuses);
+## the rest are read from the event's type and numbers here.
+func _event_sound(ev: Dictionary, v: UiUnit) -> void:
+	var at := {"pos": _unit_pos(v)}
+	var u := Combat.find(s, ev.get("unit", -1))
+	var foe: bool = u.get("side", "") == "enemy"
+	var voice: String = ("voice.%s." % Sfx.voice_of(String(u.get("key", "")))) if foe else "voice.hero."
+	match ev.t:
+		"dmg":
+			if ev.n > 0:
+				if ev.get("magic", false) and _sfx_elem != "":
+					Sfx.play("hit." + _sfx_elem, at)
+				else:
+					Sfx.play("hit.physical.heavy" if ev.n >= 15 else ("hit.physical.light" if ev.n < 8 else "hit.physical"), at)
+				Sfx.play(voice + "hurt", {"pos": at.pos, "delay": 0.06})
+			elif ev.get("blocked", 0) > 0:
+				Sfx.play("hit.blocked", at)
+			else:
+				Sfx.play("hit.zero", at)
+		"block":
+			Sfx.play("block.gain", at)
+		"heal":
+			Sfx.play("heal", at)
+		"element":
+			Sfx.play("element.apply." + String(ev.e), at)
+			if ev.get("vol", false):
+				Sfx.play("element.volatile", at)
+		"reaction":
+			Sfx.play(String(ev.get("sfx", "conj")), at)
+		"stress":
+			Sfx.play("stress.gain" if ev.n > 0 else "stress.relief", at)
+		"dd":
+			Sfx.play("deaths_door", at)
+		"death":
+			Sfx.play("death.foe" if foe else "death.hero", at)
+			Sfx.play(voice + "death", at)
+		"move":
+			Sfx.play("move", at)
+		"summon":
+			Sfx.play("summon", at)
+		"fizzle":
+			Sfx.play("fizzle", at)
+		"status":
+			Sfx.play(String(ev.get("sfx", "")), at)
+
+## The acting unit's wind-up: the card's own sound (falling back to its calling's), the motion, a cast, a foe's voice.
+func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: String) -> void:
+	_sfx_elem = elem
+	var at := {"pos": _unit_pos(v)}
+	if ev.has("card"):
+		Sfx.play("card." + String(ev.card), at)
+	if effect == "spell" or (effect != "hit" and elem != ""):
+		Sfx.play(("cast." + elem) if elem != "" else "cast", at)
+	elif effect == "shield":
+		Sfx.play("act.block", at)
+	else:
+		Sfx.play("act." + kind, at)
+	var u := Combat.find(s, ev.get("unit", -1))
+	if u.get("side", "") == "enemy":
+		Sfx.play("voice.%s.attack" % Sfx.voice_of(String(u.get("key", ""))), at)
+		Sfx.play("intent." + String(ev.get("intent", {}).get("kind", "attack")), at)
+
 ## The acting unit's animation and the effect that travels to its target(s).
 func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 	_float(v, ev.text, UiStyle.INK, 20, -40)
@@ -2067,6 +2155,7 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 			if f.t == "apply":
 				elem = f.e
 	var strike := v.play_action(kind)
+	_act_sound(ev, v, kind, effect, elem)
 	await get_tree().create_timer(strike * 0.8).timeout
 	var from := v.position + v.hand_point()
 	for tv in targets:
@@ -2081,6 +2170,7 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 					if elem == "lightning":
 						Vfx.bolt(fx_layer, from, to, Vfx.EL.lightning)
 					else:
+						Sfx.play("projectile", {"pos": from})
 						await Vfx.projectile(fx_layer, from, to, Vfx.EL.get(elem, Color("c8b8e8")))
 				Vfx.element(fx_layer, to, elem if elem != "" else "void")
 			"shield":
@@ -2138,6 +2228,7 @@ func _show_result() -> void:
 	dim.size = overlay.size
 	overlay.add_child(dim)
 	var win: bool = s.outcome == "victory"
+	Sfx.play("victory" if win else "defeat")
 	var t := UiStyle.label("Victory" if win else "The company is lost", 72, UiStyle.font_bl, UiStyle.RED_D)
 	t.position = Vector2(0, 260)
 	t.size = Vector2(1600, 100)
@@ -2566,7 +2657,7 @@ func coop_show_callout(slot: int, text: String) -> void:
 
 func coop_note(text: String) -> void:
 	if coop_on():
-		_hint(text)
+		_hint(text, "")
 	elif run_ui != null and run_ui.visible:
 		run_ui._toast(text)
 	elif hub != null and hub.visible and hub.title_ui == null:

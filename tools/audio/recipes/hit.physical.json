@@ -1,0 +1,101 @@
+{
+ "event": "hit.physical",
+ "bus": "sfx",
+ "variants": 5,
+ "seed": 11,
+ "note": "a weapon landing in flesh and mail: heavy thud body, wet gore transient, a little wood/bone crack; dry and close",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+   "region": "every:3.0:0",
+   "len": 0.8,
+   "take0": 2,
+   "take_step": 3,
+   "pitch": [
+    -2,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lowshelf",
+     "hz": 90,
+     "db": -3
+    }
+   ],
+   "sub": "hit:1",
+   "takes": [
+    3,
+    6,
+    8,
+    11,
+    16,
+    18
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "region": "hit:*",
+   "len": 0.35,
+   "gain_db": -5,
+   "start": 0.004,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "fade",
+     "in": 0.001,
+     "out": 0.12
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/WOODImpt_Hit Blood Spill Splat Wood Impact Light Hit Squelch Small Thump 03_ESM_TDG.wav",
+   "region": "hit:*",
+   "len": 0.2,
+   "gain_db": -12,
+   "start": 0.008,
+   "chance": 0.7,
+   "pitch": [
+    -2,
+    2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "sat",
+   "drive": 5
+  },
+  {
+   "fx": "comp",
+   "thresh": -16,
+   "ratio": 4,
+   "attack": 4,
+   "release": 70
+  },
+  {
+   "fx": "peak",
+   "hz": 180,
+   "db": 2,
+   "q": 0.8
+  },
+  {
+   "fx": "peak",
+   "hz": 2500,
+   "db": 2,
+   "q": 1.0
+  }
+ ],
+ "max_len": 1.0,
+ "fade_out": 0.12
+}

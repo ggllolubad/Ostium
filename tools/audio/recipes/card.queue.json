@@ -1,0 +1,7 @@
+{"event": "card.queue", "bus": "ui", "variants": 4, "seed": 3,
+ "note": "card laid down into the Ordo: dry card flick with a soft knuckle-on-wood tap under it",
+ "layers": [
+  {"src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav", "pitch": [-1.5, 1.0], "chain": [{"fx": "hpf", "hz": 250}, {"fx": "highshelf", "hz": 9000, "db": -4}]},
+  {"src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/UIClick_UI Button Analog Vintage Double Click Neutral Dry Press 11_ESM_BG.wav", "region": "hit:0", "start": 0.012, "jitter": 0.004, "gain_db": -11, "pitch": [-7, -5], "chain": [{"fx": "lpf", "hz": 1800}]}
+ ],
+ "chain": [{"fx": "comp", "thresh": -20, "ratio": 3, "attack": 1, "release": 40}, {"fx": "reverb", "room": 0.12, "damp": 0.7, "wet": 0.06}], "tail": 0.15}

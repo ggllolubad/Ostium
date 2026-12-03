@@ -1,0 +1,330 @@
+extends Node
+## Audio director (autoload "Audio"). Every sound in the game goes through here by event id, never by file path,
+## so sounds can be swapped by editing data/audio_events.json (built by tools/audio/build_events.py).
+##
+## Ids are dotted and fall back: an event with no files tries its "fallback" field, then drops its last segment
+## ("conj.fire+frost" -> "conj"). An id that resolves to nothing is silent (and noted once when debug is on).
+##
+## Buses: Master <- Music, Ambience, UI, World <- SFX, Voice. The World bus carries the current world's acoustic
+## space (reverb and a tilt EQ) so every hit and voice sits in the same room as the art.
+
+const EVENTS_PATH := "res://data/audio_events.json"
+const ROOT := "res://assets/audio/"
+const BUSES := ["Music", "Ambience", "UI", "World", "SFX", "Voice"]
+const SENDS := {"Music": "Master", "Ambience": "Master", "UI": "Master", "World": "Master", "SFX": "World", "Voice": "World"}
+const POOL := {"SFX": 24, "UI": 8, "Voice": 10}
+const VOLUME_KEYS := {"Master": "vol_master", "Music": "vol_music", "Ambience": "vol_ambience", "SFX": "vol_sfx", "UI": "vol_ui", "Voice": "vol_voice"}
+const VOLUME_DEFAULT := {"Master": 1.0, "Music": 0.8, "Ambience": 0.9, "SFX": 1.0, "UI": 0.9, "Voice": 1.0}
+
+var events := {}
+var worlds := {}
+var creatures := {}
+var debug := false
+## The last requests, newest last: {"id", "resolved", "file", "t"}. Tests read this; it is kept even when silent.
+var history: Array = []
+
+var _streams := {}
+var _last_pick := {}
+var _last_time := {}
+var _active := {}
+var _pool := {}
+var _pool2d: Array = []
+var _layer: Node2D
+var _music: Array = []
+var _amb: Array = []
+var _music_id := ""
+var _amb_id := ""
+var _world := ""
+var _missing := {}
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_load_events()
+	_make_buses()
+	apply_volumes()
+	_layer = Node2D.new()
+	_layer.name = "Audio2D"
+	add_child(_layer)
+	for i in 2:
+		_music.append(_make_player("Music"))
+		_amb.append(_make_player("Ambience"))
+	get_tree().node_added.connect(_on_node_added)
+	set_world("abbey")
+
+func _load_events() -> void:
+	if not FileAccess.file_exists(EVENTS_PATH):
+		push_warning("Audio: %s missing, the game is silent" % EVENTS_PATH)
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(EVENTS_PATH))
+	if typeof(d) != TYPE_DICTIONARY:
+		push_warning("Audio: %s is not valid JSON" % EVENTS_PATH)
+		return
+	events = d.get("events", {})
+	worlds = d.get("worlds", {})
+	creatures = d.get("creatures", {})
+
+# --- buses and volume -------------------------------------------------------------------------------------------
+
+func _make_buses() -> void:
+	for b in BUSES:
+		if AudioServer.get_bus_index(b) == -1:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
+	for b in BUSES:
+		AudioServer.set_bus_send(AudioServer.get_bus_index(b), SENDS[b])
+	var w := AudioServer.get_bus_index("World")
+	if AudioServer.get_bus_effect_count(w) == 0:
+		var rv := AudioEffectReverb.new()
+		rv.dry = 1.0
+		rv.predelay_msec = 20.0
+		AudioServer.add_bus_effect(w, rv)
+		AudioServer.add_bus_effect(w, AudioEffectEQ6.new())
+		var lim := AudioEffectHardLimiter.new()
+		lim.ceiling_db = -0.5
+		AudioServer.add_bus_effect(w, lim)
+
+## Reads the volume settings (linear 0..1, kept in UiStyle.settings) onto the buses.
+func apply_volumes() -> void:
+	for b in VOLUME_KEYS:
+		var v := float(_setting(VOLUME_KEYS[b], VOLUME_DEFAULT[b]))
+		var i := AudioServer.get_bus_index(b)
+		if i == -1:
+			continue
+		AudioServer.set_bus_volume_db(i, linear_to_db(max(v, 0.0001)))
+		AudioServer.set_bus_mute(i, v <= 0.001)
+
+func set_volume(bus: String, v: float) -> void:
+	if not VOLUME_KEYS.has(bus):
+		return
+	UiStyle.settings[VOLUME_KEYS[bus]] = clamp(v, 0.0, 1.0)
+	UiStyle.save_settings()
+	apply_volumes()
+
+func _setting(key: String, def):
+	if UiStyle.settings is Dictionary:
+		return UiStyle.settings.get(key, def)
+	return def
+
+## Puts the World bus in a world's acoustic space (data/audio_events.json "worlds"). "abbey" for the hub.
+func set_world(key: String) -> void:
+	_world = key
+	var sp: Dictionary = worlds.get(key, worlds.get("abbey", {}))
+	var w := AudioServer.get_bus_index("World")
+	if w == -1 or sp.is_empty():
+		return
+	var rv: AudioEffectReverb = AudioServer.get_bus_effect(w, 0)
+	rv.room_size = float(sp.get("room", 0.6))
+	rv.damping = float(sp.get("damp", 0.6))
+	rv.wet = float(sp.get("wet", 0.18))
+	rv.spread = 0.8
+	var eq: AudioEffectEQ6 = AudioServer.get_bus_effect(w, 1)
+	var lo := float(sp.get("eq_low", 0.0))
+	var hi := float(sp.get("eq_high", 0.0))
+	eq.set_band_gain_db(0, lo)
+	eq.set_band_gain_db(1, lo * 0.6)
+	eq.set_band_gain_db(4, hi * 0.6)
+	eq.set_band_gain_db(5, hi)
+
+func world() -> String:
+	return _world
+
+# --- lookup -----------------------------------------------------------------------------------------------------
+
+## The event that will actually play for `id`, after fallbacks; {} when nothing has files.
+func resolve(id: String) -> Dictionary:
+	var seen := {}
+	var cur := id
+	while cur != "" and not seen.has(cur):
+		seen[cur] = true
+		var e: Dictionary = events.get(cur, {})
+		if not e.is_empty() and not (e.get("files", []) as Array).is_empty():
+			var r := e.duplicate()
+			r["id"] = cur
+			return r
+		var fb := String(e.get("fallback", ""))
+		if fb != "":
+			cur = fb
+			continue
+		var dot := cur.rfind(".")
+		cur = cur.substr(0, dot) if dot > 0 else ""
+	return {}
+
+func has_sound(id: String) -> bool:
+	return not resolve(id).is_empty()
+
+## A creature's voice family ("undead", "insect" ...), from the inventory; human_male when unknown.
+func voice_of(enemy_key: String) -> String:
+	return String(creatures.get(enemy_key, "human_male"))
+
+func _stream(file: String) -> AudioStream:
+	if _streams.has(file):
+		return _streams[file]
+	var path := ROOT + file
+	var st: AudioStream = null
+	if ResourceLoader.exists(path):
+		st = load(path)
+	_streams[file] = st
+	return st
+
+# --- one-shots ----------------------------------------------------------------------------------------------------
+
+## Plays an event. opts: pos (Vector2, screen position for stereo placement), vol_db (added), pitch (multiplier),
+## delay (seconds). Returns the player, or null when silent, cooled down or at its voice limit.
+func play(id: String, opts := {}) -> Node:
+	if id == "":
+		return null
+	var e := resolve(id)
+	_note(id, e)
+	if e.is_empty():
+		return null
+	var rid: String = e.id
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_last_time.get(rid, -100.0)) < float(e.get("cooldown", 0.03)):
+		return null
+	var act: Array = _active.get(rid, []).filter(func(p): return is_instance_valid(p) and p.playing)
+	if act.size() >= int(e.get("max_poly", 4)):
+		var oldest = act.pop_front()
+		oldest.stop()
+	_last_time[rid] = now
+	var files: Array = e.files
+	var idx := 0
+	if files.size() > 1:
+		idx = randi() % files.size()
+		if idx == int(_last_pick.get(rid, -1)):
+			idx = (idx + 1 + randi() % (files.size() - 1)) % files.size()
+	_last_pick[rid] = idx
+	var st := _stream(String(files[idx]))
+	if st == null:
+		return null
+	var bus := String(e.get("bus", "SFX"))
+	var positional: bool = opts.has("pos") and bus in ["SFX", "Voice"]
+	var p: Node = _free_player(bus, positional)
+	p.stream = st
+	p.bus = bus
+	var pr: Array = e.get("pitch", [1.0, 1.0])
+	p.pitch_scale = randf_range(float(pr[0]), float(pr[1])) * float(opts.get("pitch", 1.0))
+	var jit := float(e.get("vol_jitter_db", 0.0))
+	p.volume_db = float(e.get("vol_db", 0.0)) + float(opts.get("vol_db", 0.0)) + randf_range(-jit, jit)
+	if positional:
+		p.position = opts.pos
+	act.append(p)
+	_active[rid] = act
+	var delay := float(opts.get("delay", 0.0))
+	if delay > 0.0:
+		get_tree().create_timer(delay).timeout.connect(func(): if is_instance_valid(p): p.play())
+	else:
+		p.play()
+	history[-1]["file"] = files[idx]
+	return p
+
+func _note(id: String, e: Dictionary) -> void:
+	history.append({"id": id, "resolved": e.get("id", ""), "file": "", "t": Time.get_ticks_msec()})
+	if history.size() > 400:
+		history = history.slice(history.size() - 300)
+	if debug:
+		print("[audio] %s -> %s" % [id, e.get("id", "(silent)")])
+	if e.is_empty() and debug and not _missing.has(id):
+		_missing[id] = true
+
+func _make_player(bus: String) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.bus = bus
+	add_child(p)
+	return p
+
+func _free_player(bus: String, positional: bool) -> Node:
+	if positional:
+		for p in _pool2d:
+			if not p.playing:
+				return p
+		if _pool2d.size() < 24:
+			var p2 := AudioStreamPlayer2D.new()
+			p2.attenuation = 0.0
+			p2.max_distance = 100000.0
+			p2.panning_strength = 0.6
+			_layer.add_child(p2)
+			_pool2d.append(p2)
+			return p2
+		return _oldest(_pool2d)
+	var arr: Array = _pool.get(bus, [])
+	for p in arr:
+		if not p.playing:
+			return p
+	if arr.size() < int(POOL.get(bus, 8)):
+		var np := _make_player(bus)
+		arr.append(np)
+		_pool[bus] = arr
+		return np
+	return _oldest(arr)
+
+func _oldest(arr: Array) -> Node:
+	var best: Node = arr[0]
+	for p in arr:
+		if p.get_playback_position() > best.get_playback_position():
+			best = p
+	best.stop()
+	return best
+
+# --- loops: music and ambience (two players each, crossfaded) -----------------------------------------------------
+
+func play_music(id: String, fade := 1.5) -> void:
+	_music_id = _crossfade(_music, id, _music_id, fade)
+
+func play_ambience(id: String, fade := 2.0) -> void:
+	_amb_id = _crossfade(_amb, id, _amb_id, fade)
+
+func stop_music(fade := 1.5) -> void:
+	_music_id = _crossfade(_music, "", _music_id, fade)
+
+func stop_ambience(fade := 2.0) -> void:
+	_amb_id = _crossfade(_amb, "", _amb_id, fade)
+
+func _crossfade(pair: Array, id: String, cur: String, fade: float) -> String:
+	var e := resolve(id) if id != "" else {}
+	if id != "":
+		_note(id, e)
+	var rid: String = e.get("id", "")
+	if rid != "" and rid == cur:
+		return cur
+	var out: AudioStreamPlayer = pair[0]
+	var inn: AudioStreamPlayer = pair[1]
+	if out.playing:
+		var tw := create_tween()
+		tw.tween_property(out, "volume_db", -60.0, fade)
+		tw.tween_callback(out.stop)
+	if rid == "":
+		return ""
+	var files: Array = e.files
+	var st := _stream(String(files[randi() % files.size()]))
+	if st == null:
+		return ""
+	if "loop" in st:
+		st.loop = true
+	inn.stream = st
+	inn.volume_db = -60.0
+	inn.play()
+	var target := float(e.get("vol_db", 0.0))
+	create_tween().tween_property(inn, "volume_db", target, fade)
+	pair.reverse()
+	return rid
+
+# --- automatic UI sounds -----------------------------------------------------------------------------------------
+
+## Every Button gets hover and press sounds. A node can change them with metadata "sfx_hover" / "sfx_press"
+## (an event id, or "" for none), or opt out entirely with "sfx_off".
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton and not n.has_meta("_sfx_wired"):
+		# a node re-added to the tree (reparented) arrives here again; wire it once
+		n.set_meta("_sfx_wired", true)
+		n.mouse_entered.connect(_btn_hover.bind(n))
+		n.pressed.connect(_btn_press.bind(n))
+
+func _btn_hover(b: BaseButton) -> void:
+	if b.has_meta("sfx_off") or b.disabled:
+		return
+	play(String(b.get_meta("sfx_hover", "ui.hover")))
+
+func _btn_press(b: BaseButton) -> void:
+	if b.has_meta("sfx_off"):
+		return
+	play(String(b.get_meta("sfx_press", "ui.press")))

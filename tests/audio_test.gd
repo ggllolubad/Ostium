@@ -1,0 +1,83 @@
+extends SceneTree
+# The Audio director: the event inventory loads, fallbacks resolve, buses and world spaces apply, rendered sounds
+# play, Buttons get their sounds, and a real fight's events reach the director with the ids the pipeline expects.
+# Usage: godot --headless --path . --script res://tests/audio_test.gd
+
+var fails := 0
+
+func ok(c: bool, what: String) -> void:
+	print(("ok   " if c else "FAIL ") + what)
+	if not c:
+		fails += 1
+
+func wait(n := 3) -> void:
+	for i in n:
+		await process_frame
+
+func _initialize() -> void:
+	await wait(2)
+	var A = root.get_node_or_null("Audio")
+	ok(A != null, "Audio autoload present")
+	if A == null:
+		quit(1)
+		return
+	ok(A.events.size() > 1000, "inventory loaded (%d events)" % A.events.size())
+	ok(A.creatures.size() == Data.ENEMIES.size(), "every creature has a voice family")
+	for b in ["Music", "Ambience", "UI", "World", "SFX", "Voice"]:
+		ok(AudioServer.get_bus_index(b) != -1, "bus " + b)
+	ok(AudioServer.get_bus_send(AudioServer.get_bus_index("SFX")) == "World", "SFX sends through World")
+	A.set_world("drowned")
+	var rv: AudioEffectReverb = AudioServer.get_bus_effect(AudioServer.get_bus_index("World"), 0)
+	ok(is_equal_approx(rv.room_size, float(A.worlds.drowned.room)), "world space applied (drowned reverb)")
+	# fallbacks
+	ok(A.resolve("hit.physical.heavy").get("id", "") == "hit.physical", "hit.physical.heavy falls back to hit.physical")
+	ok(A.resolve("hit.physical").get("files", []).size() >= 3, "hit.physical has rendered variants")
+	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
+	ok(A.play("") == null, "empty id plays nothing")
+	var p = A.play("card.queue")
+	ok(p != null and p.stream != null, "card.queue plays a rendered file")
+	# every rendered file loads
+	var bad := 0
+	var n := 0
+	for id in A.events:
+		for f in A.events[id].get("files", []):
+			n += 1
+			if not ResourceLoader.exists(A.ROOT + f):
+				bad += 1
+				print("  missing ", f)
+	ok(n > 0 and bad == 0, "all %d rendered files import" % n)
+	# buttons get sounds automatically
+	var b := Button.new()
+	root.add_child(b)
+	await wait(1)
+	var h0: int = A.history.size()
+	b.emit_signal("pressed")
+	ok(A.history.size() > h0 and A.history[-1].id == "ui.press", "a new Button plays ui.press")
+	b.set_meta("sfx_press", "map.node.select")
+	b.emit_signal("pressed")
+	ok(A.history[-1].id == "map.node.select", "Button metadata overrides its sound")
+	# a real fight through the main scene
+	var m = load("res://scenes/main.tscn").instantiate()
+	root.add_child(m)
+	await wait(5)
+	Engine.time_scale = 20.0
+	A.history.clear()
+	m._start_encounter(0)
+	await wait(3)
+	ok(A.history.any(func(r): return String(r.id).begins_with("amb.")), "a fight starts its world's ambience")
+	ok(A.history.any(func(r): return String(r.id).begins_with("mus.")), "a fight starts its music")
+	A.history.clear()
+	for e in m.s.enemies.duplicate():
+		if m.s.outcome != "":
+			break
+		m.s.events = []
+		Combat.resolve_enemy_action(m.s, e.id)
+		await m._play_events()
+	var ids: Array = A.history.map(func(r): return String(r.id))
+	print("  fight events: ", ids)
+	ok(ids.any(func(i): return i.begins_with("voice.")), "foes voice their actions")
+	ok(ids.any(func(i): return i.begins_with("act.") or i.begins_with("cast")), "actions have wind-up sounds")
+	ok(ids.any(func(i): return i.begins_with("hit.") or i.begins_with("block") or i.begins_with("status.") or i.begins_with("stress")), "effects land with sounds")
+	Engine.time_scale = 1.0
+	print("audio_test: %d failure(s)" % fails)
+	quit(1 if fails > 0 else 0)

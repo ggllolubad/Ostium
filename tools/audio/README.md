@@ -1,0 +1,48 @@
+# Ostium audio pipeline
+
+Every sound in the game is an **event id** (`hit.physical`, `conj.fire+frost`, `card.queue`), never a file path.
+The game plays events through the `Audio` autoload (`scripts/audio.gd`); this folder makes the files behind them.
+
+## Pieces
+
+| File | What it does |
+|---|---|
+| `build_events.py` | Builds `data/audio_events.json`: every event the game can fire (about 1,050), its bus, tier and fallback, the per-world acoustic spaces and each creature's voice family. Hand corrections go in `events_overrides.json`. |
+| `catalog.py` | Searchable catalog of the source libraries on Cole's PC (`C:\Ostium Audios`), built from a directory listing. Files are staged into the workspace only when a recipe needs them. |
+| `recipes/<event>.json` | How one event is built: library layers, Surge XT synth layers, noise, cuts, pitch spread, effects, number of variants. |
+| `render.py` | Renders recipes to game-ready variants in `assets/audio/`, normalised per bus (SFX -16 LUFS, UI -20, ambience -26, music -18, true peak -1 dB), registers them in `data/audio_events.json`, and logs every source file used in `assets/audio/sources.json` (the licence log). |
+| `measure.py` | Objective checks: loudness, true peak, attack, ring-out, brightness, band balance, stereo width; `--compare ref cand` lists the gaps to a reference clip; `--png` draws spectrograms. |
+| `surge.py` | Drives Surge XT (free, open-source synth) through Spotify's pedalboard: load any of its ~3,000 patches, tweak parameters, render MIDI to audio. For magic, Conjunctions, drones and UI shimmer layers. |
+| `audition.py` | Packs rendered variants into a listening round for the review page. |
+| `check_toolchain.py` | Confirms Surge, pedalboard and the analysis libraries work. |
+
+## The loop
+
+1. Pick sources: `python3 tools/audio/catalog.py search metal impact heavy`, stage the files from the PC.
+2. Write or adjust the recipe; `python3 tools/audio/render.py recipes/<event>.json`.
+3. Check the numbers with `measure.py` (and against Cole's reference clips once they exist); fix what the numbers show before anyone listens.
+4. `python3 tools/audio/audition.py --round NN --title "..." <events>`, republish the Ostium Listening Room artifact.
+5. Cole rates, tags, chooses and gives verdicts; reviews land in the artifact's `reviews` collection.
+6. Read the reviews, fold the verdicts and tags into the recipes (and into the style rules below), render the next round.
+
+## Style rules learned so far
+
+- Dry and close for combat; the World bus adds the room per world, so renders carry only a short tail.
+- No pitched "game-y" UI blips: UI is paper, wax, wood, metal latches, quills.
+- Watch sub energy on impacts (high-pass around 70 Hz); many library thuds are mostly sub and vanish on laptop speakers.
+- Check stereo width on library sources; some latch/mechanism recordings are partly out of phase (width above 1.0) and need narrowing.
+
+## Game side
+
+- `scripts/audio.gd` (autoload `Audio`) does the work; game code calls it through `scripts/sfx.gd`: `Sfx.play(id, {pos, vol_db, pitch, delay})`, `Sfx.music`, `Sfx.ambience`, `Sfx.world` (static, so scripts compile in `--script` tests, and silent if the autoload is absent).
+- Buses: Master <- Music, Ambience, UI, World <- SFX, Voice. World carries the world's reverb and tilt EQ.
+- Every Button gets `ui.hover` / `ui.press` automatically; override with node metadata `sfx_hover` / `sfx_press`, or `sfx_off`.
+- Combat model events carry an `sfx` id where the sound is specific; `main.gd` `_event_sound` and `_act_sound` map the rest.
+- An event with no files is silent and falls back (its `fallback`, then its parent id), so the game runs with any subset of sounds.
+
+## The listening page
+
+`listen/index.html` is the source of the "Ostium Listening Room" artifact. `audition.py` writes `rounds.json` and
+`audio/` beside a copy of it in the work dir; publish that folder with the page (the artifact keeps the same URL).
+Reviews are stored in the artifact's database, collection `reviews`, one document per round and event:
+`{round, event, verdict: keep|revise|redo, note, variants: {take: {stars, tags, pick}}}`.

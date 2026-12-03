@@ -861,6 +861,7 @@ func _begin_run() -> void:
 	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
+	Sfx.play("door.open")
 	if co.session():
 		co.set_out(false)   # every player goes down together; the map is drawn on each machine alike
 		return
@@ -980,6 +981,10 @@ func show_map() -> void:
 		show_end()
 		return
 	Tutor.offer.call_deferred("map")
+	var wk: String = String(Run.r.get("world", "drowned"))
+	Sfx.world(wk)
+	Sfx.ambience("amb." + wk)
+	Sfx.music("mus.map." + wk)
 	if not Run.r.pending.is_empty():
 		show_reward()
 		return
@@ -1106,6 +1111,8 @@ func show_map() -> void:
 			b.mouse_exited.connect(func(): b.scale = Vector2.ONE)
 			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var nid: String = id
+		b.set_meta("sfx_hover", "map.node.hover")
+		b.set_meta("sfx_press", "map.node.select")
 		b.pressed.connect(_act(func(): _enter(Run.move_to(nid)), "node:" + nid))
 		chart.add_child(b)
 		if shown and n.get("final", false):
@@ -1160,6 +1167,7 @@ func show_map() -> void:
 func _enter(n: Dictionary) -> void:
 	Run.r.resolving = n.id
 	Run.save()
+	Sfx.play("map.travel", {"delay": 0.1})
 	match n.type:
 		"combat", "elite", "boss":
 			_fight(n)
@@ -1270,6 +1278,7 @@ func after_fight(s: Dictionary) -> void:
 
 # ================================================================== events
 func show_event(n: Dictionary) -> void:
+	Sfx.play("event.open")
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
 	_illumination(Vector2(200, 196), Vector2(1200, 300))
@@ -1402,7 +1411,7 @@ func show_merchant() -> void:
 		who = _owner(h)
 		_ware("upgrade", "Upgrade: %s" % String(h.name).split(" ")[0], "one copy of one card", Run.price(60), Vector2(cols[2][0], y), cols[2][1], func():
 			if Run.r.gold < Run.price(60):
-				_toast("Not enough gold.")
+				_no_gold()
 				return
 			_pick_upgrade(hh, show_merchant, Run.price(60)), "See every copy in the deck, hover to preview, confirm before paying.")
 		y += rh
@@ -1459,37 +1468,45 @@ func _ware(icon_id: String, name: String, line: String, price: int, pos: Vector2
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(rule)
 
+func _no_gold() -> void:
+	_toast("Not enough gold.")
+	Sfx.play("shop.cant_afford")
+
 func _buy_rune(rn: Dictionary) -> void:
 	if Run.spend(rn.price):
 		Run.r.runes.append(rn.id)
 		rn.sold = true
+		Sfx.play("shop.buy")
 	else:
-		_toast("Not enough gold.")
+		_no_gold()
 	show_merchant()
 
 func _buy_supply(k: String, cost: int) -> void:
 	if Run.spend(cost):
 		Run.r.supplies[k] += 1
+		Sfx.play("shop.buy")
 	else:
-		_toast("Not enough gold.")
+		_no_gold()
 	show_merchant()
 
 func _buy_card(c: Dictionary) -> void:
 	if not Run.spend(c.price):
-		_toast("Not enough gold.")
+		_no_gold()
 		return
 	Run.r.heroes[c.hero].deck.append(c.card)
 	c.sold = true
+	Sfx.play("shop.buy")
 	show_merchant()
 
 func _buy_gear(g: Dictionary) -> void:
 	if not Run.spend(g.price):
-		_toast("Not enough gold.")
+		_no_gold()
 		return
 	var it: Dictionary = g.item.duplicate(true)
 	it.paid_gold = int(g.price)
 	Run.r.stash.append(it)
 	g.sold = true
+	Sfx.play("shop.buy")
 	msg = "Bought. Equip it from the company screen."
 	show_merchant()
 
@@ -1498,10 +1515,11 @@ func _buy_relic(rl: Dictionary) -> void:
 		_toast("You can carry no more relics.")
 		return
 	if not Run.spend(rl.price):
-		_toast("Not enough gold.")
+		_no_gold()
 		return
 	Run.r.relics.append(rl.id)
 	rl.sold = true
+	Sfx.play("shop.buy")
 	show_merchant()
 
 func _buy_flask(f: Dictionary) -> void:
@@ -1509,10 +1527,11 @@ func _buy_flask(f: Dictionary) -> void:
 		_toast("The belt is full.")
 		return
 	if not Run.spend(f.price):
-		_toast("Not enough gold.")
+		_no_gold()
 		return
 	Run.r.belt.append(f.card)
 	f.sold = true
+	Sfx.play("shop.buy")
 	show_merchant()
 
 func _pick_removal(cost: int, back: Callable) -> void:
@@ -1728,7 +1747,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 	_go("Upgrade" + (" · %d gold" % cost if cost > 0 else ""), Vector2(800 - 180 - 116, FOOT_Y - 4), Vector2(360, 60), func():
 		if cost > 0:
 			if Run.r.gold < cost:
-				_toast("Not enough gold.")
+				_no_gold()
 				return
 			Run.r.gold -= cost   # paid only when the upgrade is confirmed
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:

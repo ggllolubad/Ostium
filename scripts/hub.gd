@@ -78,6 +78,9 @@ func show_garth() -> void:
 	_clear_scene()
 	place = "garth"
 	Lighting.load_scene(GARTH + "garth.light.json")
+	Sfx.world("abbey")
+	Sfx.ambience("amb.abbey")
+	Sfx.music("mus.abbey")
 	var party: Dictionary = Lighting._json(GARTH + "party.json")
 	var mz: float = party.monument_z
 	var n: int = Abbey.party_heroes().size()
@@ -296,6 +299,8 @@ func show_room(room: String) -> void:
 	Run.meta_load()
 	_clear_scene()
 	place = room
+	Sfx.world("abbey")
+	Sfx.ambience("amb.abbey." + room)
 	var dir := INT + room + "/"
 	Lighting.load_scene(dir + room + ".light.json")
 	var R: Dictionary = Lighting._json(dir + "room.json")
@@ -733,6 +738,8 @@ func _hover(p: Vector2) -> void:
 			lab = s.label
 			break
 	if hit != hover_id:
+		if hit != "":
+			Sfx.play("hub.hero.hover" if hit.begins_with("hero_") or hit.begins_with("company") else "hub.building.hover")
 		for s in spots:
 			if s.outline:
 				s.outline.visible = s.id == hit
@@ -752,22 +759,28 @@ func _click(id: String) -> void:
 	if place == "garth":
 		if ROOM_OF.has(id):
 			var room: String = ROOM_OF[id]
+			Sfx.play("hub.building.enter." + room)
 			_go(func(): show_room(room))
 		elif id == "church":
 			if main.coop.session() and not main.coop.is_host:
 				note("%s leads the company through the doors and chooses the descent. You go down with it when it sets out." % main.coop.slot_name(1))
 			else:
+				Sfx.play("hub.church")
 				_go(func(): main.open_church())
 		elif id.begins_with("company"):
+			Sfx.play("hub.hero.select")
 			open_panel("company")
 		return
 	if id == "exit":
+		Sfx.play("hub.building.exit")
 		_go(show_garth)
 	elif id == "keeper":
 		_speak()
 	elif id.begins_with("hero_"):
+		Sfx.play("hub.hero.select")
 		open_panel("company", int(guests[int(id.trim_prefix("hero_"))].id))
 	else:
+		Sfx.play("ui.open")
 		open_panel(place)
 
 ## A keeper's line, in a little scroll beside them.
@@ -839,6 +852,7 @@ func close_panel() -> void:
 		return
 	var p := panel
 	panel = null
+	Sfx.play("ui.close")
 	hud.visible = true
 	# and taken away: it lifts off and slides down out of the light
 	p.pivot_offset = Vector2(800, 560)
@@ -891,6 +905,7 @@ func show_title() -> void:
 		cam.move_child(sky, 0)
 	_set_pan(SKY_H)
 	hud.visible = false
+	Sfx.music("mus.title", 2.5)
 	title_ui = Control.new()
 	title_ui.size = size
 	add_child(title_ui)

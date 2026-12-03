@@ -1,0 +1,49 @@
+{
+ "event": "card.draw",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 2,
+ "note": "a hand dealt at round start: a short riffle of stiff tarot-weight cards",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/GAMEMisc_Source Card Tarot Deck Generic Neutral Dry Heavy Shuffle 01_ESM_FG2.wav",
+   "region": "slice:1.0:4.6",
+   "len": 0.55,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -30
+    },
+    {
+     "fx": "hpf",
+     "hz": 180
+    },
+    {
+     "fx": "fade",
+     "in": 0.01,
+     "out": 0.15
+    }
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -22,
+   "ratio": 2.5,
+   "attack": 5,
+   "release": 80
+  },
+  {
+   "fx": "reverb",
+   "room": 0.15,
+   "damp": 0.7,
+   "wet": 0.05
+  }
+ ],
+ "tail": 0.1
+}
