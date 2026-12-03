@@ -331,6 +331,8 @@ const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
 
 ## The Ostium: fifteen doors laid out along the road (data/story.json), five acts of three.
 func show_hub() -> void:
+	Sfx.ambience("amb.doors")   # the church of doors
+	Sfx.music("mus.doors")
 	if not Run.guest:
 		Abbey.sync_debug_roster()
 	Run.meta_load()
@@ -2098,6 +2100,7 @@ func show_roster() -> void:
 # ================================================================== end
 func show_end() -> void:
 	var won: bool = Run.r.outcome == "victory"
+	Sfx.music("mus.victory" if won else "mus.defeat", 1.0)   # a short cue that ends
 	var depth := Run.current_layer()
 	var o := Run.end_run()
 	_screen("The Door Closes Behind You" if won else "The Deep Keeps Them", "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
