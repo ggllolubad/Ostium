@@ -4,6 +4,8 @@ param([string]$Door = "1", [string]$Runs = "9", [string]$Workers = "8", [string]
 $ErrorActionPreference = "Stop"
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root = (Resolve-Path (Join-Path $Here "..\..")).Path
+# everything this window prints also goes to run_sweep.log beside this script, so Claude can read it
+try { Start-Transcript -Path (Join-Path $Here "run_sweep.log") -Force | Out-Null } catch {}
 
 # Godot 4.3 console build, in the same places run_sims looks
 $Godot = $env:GODOT
@@ -45,6 +47,8 @@ Write-Host "Python: $Py"
 Write-Host "Sweep:  door $Door, $Runs runs, $Workers workers -> $Out"
 Set-Location $Root
 $t0 = Get-Date
-& $Py balance/world_sweep.py run --door $Door --runs $Runs --workers $Workers --out $Out --godot $Godot
-& $Py balance/world_sweep.py report --out $Out
+$ErrorActionPreference = "Continue"   # Python's stderr must not stop the script
+$prog = Join-Path $Here "run_sweep_progress.log"
+& $Py balance/world_sweep.py run --door $Door --runs $Runs --workers $Workers --out $Out --godot $Godot 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $prog
+& $Py balance/world_sweep.py report --out $Out 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $prog -Append
 Write-Host ("Sweep finished in {0:N1} minutes." -f ((Get-Date) - $t0).TotalMinutes) -ForegroundColor Green
