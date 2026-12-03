@@ -31,6 +31,11 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 - No pitched "game-y" UI blips: UI is paper, wax, wood, metal latches, quills.
 - Watch sub energy on impacts (high-pass around 70 Hz); many library thuds are mostly sub and vanish on laptop speakers.
 - Check stereo width on library sources; some latch/mechanism recordings are partly out of phase (width above 1.0) and need narrowing.
+- Layers are peak-normalised before mixing (render.py), so a layer's gain_db is its level against the others.
+- From Cole's round 1 notes (2026-12-03): card sounds must not be sharp or rip-like (keep the top end soft, felt over flick);
+  the card draw must stay short and made of distinct card ticks, never a windy swish; a blocked hit is a small bright
+  metal tink, not an iron door; physical hits must not be boomy (no sub thud carrying them). The Ordo commit latch
+  thunk was liked as it is (4 stars on every take).
 
 ## Game side
 

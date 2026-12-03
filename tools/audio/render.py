@@ -53,6 +53,9 @@ def _layer(L: dict, rng: random.Random, vi: int) -> np.ndarray:
     if "src" in L:
         a = _src(L["src"])
         reg = L.get("region")
+        if L.get("regions"):
+            # one hand-picked cut per variant
+            reg = L["regions"][vi % len(L["regions"])]
         if reg == "hit:*":
             n = len(dsp.onsets(a)) or 1
             reg = "hit:%d" % ((L.get("hit0", 0) + vi) % n)
@@ -91,6 +94,11 @@ def _layer(L: dict, rng: random.Random, vi: int) -> np.ndarray:
         if abs(st) > 0.01:
             a = dsp.chain(a, [{"fx": "pitch", "st": st}])
     a = dsp.chain(a, L.get("chain", []), tail=L.get("tail", 0.0))
+    if not L.get("raw"):
+        # every layer is peak-normalised first, so a layer's gain_db is its level relative to the others
+        pk = float(np.abs(a).max())
+        if pk > 1e-6:
+            a = a * (0.9 / pk)
     return a
 
 
@@ -111,6 +119,8 @@ def render(recipe_path: str, audition_only: bool = False) -> list:
         for L in R["layers"]:
             if rng.random() > L.get("chance", 1.0):
                 continue
+            if "only" in L and vi not in L["only"]:
+                continue   # a layer for some takes only (e.g. a second family of variants)
             a = _layer(L, rng, vi)
             jit = L.get("jitter", 0.0)
             layers.append((a, max(0.0, L.get("start", 0.0) + rng.uniform(-jit, jit)), L.get("gain_db", 0.0)))

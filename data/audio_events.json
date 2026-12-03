@@ -455,7 +455,8 @@
     "hit/physical/physical_02.wav",
     "hit/physical/physical_03.wav",
     "hit/physical/physical_04.wav",
-    "hit/physical/physical_05.wav"
+    "hit/physical/physical_05.wav",
+    "hit/physical/physical_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -466,7 +467,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "15c57bccf3"
+   "recipe_hash": "3bccc35c5b"
   },
   "hit.physical.light": {
    "bus": "SFX",
@@ -504,7 +505,8 @@
     "hit/blocked/blocked_01.wav",
     "hit/blocked/blocked_02.wav",
     "hit/blocked/blocked_03.wav",
-    "hit/blocked/blocked_04.wav"
+    "hit/blocked/blocked_04.wav",
+    "hit/blocked/blocked_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -515,7 +517,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "49086ff568"
+   "recipe_hash": "f5bef6dc70"
   },
   "hit.zero": {
    "bus": "SFX",
@@ -2059,7 +2061,9 @@
     "card/queue/queue_01.wav",
     "card/queue/queue_02.wav",
     "card/queue/queue_03.wav",
-    "card/queue/queue_04.wav"
+    "card/queue/queue_04.wav",
+    "card/queue/queue_05.wav",
+    "card/queue/queue_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2070,7 +2074,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "1a96d1901e"
+   "recipe_hash": "ea19125020"
   },
   "card.unqueue": {
    "bus": "UI",
@@ -2133,7 +2137,7 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "75124cd0e3"
+   "recipe_hash": "e61e9fc25f"
   },
   "card.play": {
    "bus": "SFX",

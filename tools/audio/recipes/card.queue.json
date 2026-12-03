@@ -1,7 +1,82 @@
-{"event": "card.queue", "bus": "ui", "variants": 4, "seed": 3,
- "note": "card laid down into the Ordo: dry card flick with a soft knuckle-on-wood tap under it",
+{
+ "event": "card.queue",
+ "bus": "ui",
+ "variants": 6,
+ "seed": 21,
+ "note": "Round 2: a single card dealt onto a felt-topped table, softer and lower than round 1's flick (which read as a rip). No top-end edge.",
  "layers": [
-  {"src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav", "pitch": [-1.5, 1.0], "chain": [{"fx": "hpf", "hz": 250}, {"fx": "highshelf", "hz": 9000, "db": -4}]},
-  {"src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/UIClick_UI Button Analog Vintage Double Click Neutral Dry Press 11_ESM_BG.wav", "region": "hit:0", "start": 0.012, "jitter": 0.004, "gain_db": -11, "pitch": [-7, -5], "chain": [{"fx": "lpf", "hz": 1800}]}
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Dealing 3_344 Audio_Casino Cards Vol 1.wav",
+   "regions": [
+    [
+     0.11599999999999999,
+     0.36
+    ],
+    [
+     0.956,
+     1.2
+    ],
+    [
+     1.526,
+     1.77
+    ],
+    [
+     1.826,
+     2.0700000000000003
+    ],
+    [
+     2.356,
+     2.5999999999999996
+    ],
+    [
+     2.756,
+     3.0
+    ]
+   ],
+   "pitch": [
+    -1.0,
+    0.5
+   ],
+   "chain": [
+    {
+     "fx": "trim",
+     "db": -35
+    },
+    {
+     "fx": "hpf",
+     "hz": 160
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "highshelf",
+     "hz": 5000,
+     "db": -3
+    },
+    {
+     "fx": "fade",
+     "in": 0.002,
+     "out": 0.06
+    }
+   ]
+  }
  ],
- "chain": [{"fx": "comp", "thresh": -20, "ratio": 3, "attack": 1, "release": 40}, {"fx": "reverb", "room": 0.12, "damp": 0.7, "wet": 0.06}], "tail": 0.15}
+ "chain": [
+  {
+   "fx": "comp",
+   "thresh": -22,
+   "ratio": 2.5,
+   "attack": 2,
+   "release": 50
+  },
+  {
+   "fx": "reverb",
+   "room": 0.12,
+   "damp": 0.75,
+   "wet": 0.05
+  }
+ ],
+ "tail": 0.12
+}

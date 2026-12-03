@@ -1,72 +1,131 @@
 {
  "event": "hit.blocked",
  "bus": "sfx",
- "variants": 4,
- "seed": 7,
- "note": "a blow stopped by shield or mail: metallic clang with a short ring and the weight of the blow behind it",
+ "variants": 5,
+ "seed": 24,
+ "note": "Round 2: a tink, not an iron door. Small bright metal (a blade glancing off a buckler, mail rings) with a short ring and only a hint of weight underneath.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
-   "region": [
-    0.32,
-    1.6
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "regions": [
+    [
+     4.42,
+     4.9
+    ],
+    [
+     6.42,
+     6.9
+    ],
+    [
+     8.59,
+     9.07
+    ],
+    [
+     10.92,
+     11.4
+    ],
+    [
+     2.24,
+     2.72
+    ]
    ],
    "pitch": [
-    -2.5,
-    0.5
+    -1,
+    1.5
    ],
    "chain": [
     {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
      "fx": "hpf",
-     "hz": 120
+     "hz": 500
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.25,
-     "decay": 0.9,
-     "curve": 2.5
+     "hold": 0.06,
+     "decay": 0.35,
+     "curve": 2.2
     }
    ]
   },
   {
-   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "region": "every:3.0:0",
-   "len": 0.5,
-   "take0": 7,
-   "take_step": 2,
-   "gain_db": -8,
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+   "region": "hit:*",
+   "hit0": 5,
+   "len": 0.3,
+   "gain_db": -6,
+   "pitch": [
+    0,
+    2
+   ],
    "chain": [
     {
-     "fx": "lpf",
-     "hz": 900
+     "fx": "hpf",
+     "hz": 350
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.25
     }
-   ],
-   "sub": "hit:1",
-   "takes": [
-    4,
-    13,
-    19,
-    3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
+   "region": "hit:*",
+   "len": 0.2,
+   "gain_db": -15,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 220
+    },
+    {
+     "fx": "lpf",
+     "hz": 1400
+    }
    ]
   }
  ],
  "chain": [
   {
    "fx": "comp",
-   "thresh": -16,
+   "thresh": -18,
    "ratio": 3,
-   "attack": 2,
-   "release": 90
+   "attack": 1,
+   "release": 60
+  },
+  {
+   "fx": "hpf",
+   "hz": 180
+  },
+  {
+   "fx": "lpf",
+   "hz": 10000
+  },
+  {
+   "fx": "highshelf",
+   "hz": 6000,
+   "db": -4
+  },
+  {
+   "fx": "peak",
+   "hz": 2500,
+   "db": 2,
+   "q": 1.0
   },
   {
    "fx": "reverb",
-   "room": 0.25,
-   "damp": 0.6,
-   "wet": 0.07
+   "room": 0.2,
+   "damp": 0.5,
+   "wet": 0.06
   }
  ],
- "tail": 0.3,
- "max_len": 1.4,
- "fade_out": 0.3
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.15
 }

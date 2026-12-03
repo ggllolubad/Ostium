@@ -1,47 +1,81 @@
 {
  "event": "hit.physical",
  "bus": "sfx",
- "variants": 5,
- "seed": 11,
- "note": "a weapon landing in flesh and mail: heavy thud body, wet gore transient, a little wood/bone crack; dry and close",
+ "variants": 6,
+ "seed": 31,
+ "note": "Round 2: the boom is gone; the weight now sits in a dark wooden thud with a wet crunch and a smack on top. Takes 1-3 are flesh and bone only; takes 4-6 add a metallic blade bite. Tell me which family is closer.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "region": "every:3.0:0",
-   "len": 0.8,
-   "take0": 2,
-   "take_step": 3,
+   "src": "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "regions": [
+    [
+     2.245,
+     2.65
+    ],
+    [
+     13.295,
+     13.700000000000001
+    ],
+    [
+     20.845000000000002,
+     21.25
+    ],
+    [
+     27.265,
+     27.669999999999998
+    ],
+    [
+     37.485,
+     37.89
+    ],
+    [
+     49.544999999999995,
+     49.949999999999996
+    ]
+   ],
    "pitch": [
-    -2,
-    1
+    -1,
+    2
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 70
+     "hz": 95
     },
     {
      "fx": "lowshelf",
-     "hz": 90,
+     "hz": 160,
      "db": -3
+    },
+    {
+     "fx": "peak",
+     "hz": 450,
+     "db": 3,
+     "q": 0.9
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.07,
+     "decay": 0.28
     }
    ],
-   "sub": "hit:1",
-   "takes": [
-    3,
-    6,
-    8,
-    11,
-    16,
-    18
-   ]
+   "gain_db": 0
   },
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
-   "region": "hit:*",
-   "len": 0.35,
-   "gain_db": -5,
-   "start": 0.004,
+   "regions": [
+    [
+     0.44,
+     0.74
+    ],
+    [
+     1.04,
+     1.34
+    ]
+   ],
+   "gain_db": -3,
+   "start": 0.002,
    "pitch": [
     -3,
     0
@@ -49,7 +83,7 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 300
+     "hz": 220
     },
     {
      "fx": "fade",
@@ -59,43 +93,98 @@
    ]
   },
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/WOODImpt_Hit Blood Spill Splat Wood Impact Light Hit Squelch Small Thump 03_ESM_TDG.wav",
-   "region": "hit:*",
-   "len": 0.2,
-   "gain_db": -12,
-   "start": 0.008,
-   "chance": 0.7,
+   "src": "Sonniss GDC 2026/Epic Stock Media - Anime Game/FGHTImpt_Combat Punch Impact Light Hit Delay Crunchy Vintage Quick Smack 05_ESM_AG.wav",
+   "region": [
+    0.02,
+    0.22
+   ],
+   "gain_db": -5,
    "pitch": [
-    -2,
-    2
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "fade",
+     "in": 0.001,
+     "out": 0.08
+    }
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "regions": [
+    [
+     4.42,
+     4.7
+    ],
+    [
+     6.42,
+     6.7
+    ],
+    [
+     8.59,
+     8.87
+    ],
+    [
+     10.92,
+     11.2
+    ]
+   ],
+   "only": [
+    3,
+    4,
+    5
+   ],
+   "gain_db": -6,
+   "start": 0.004,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "width",
+     "amount": 0.5
+    },
+    {
+     "fx": "hpf",
+     "hz": 900
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.18
+    }
    ]
   }
  ],
  "chain": [
   {
    "fx": "sat",
-   "drive": 5
+   "drive": 4
   },
   {
    "fx": "comp",
    "thresh": -16,
    "ratio": 4,
-   "attack": 4,
-   "release": 70
+   "attack": 3,
+   "release": 60
   },
   {
-   "fx": "peak",
-   "hz": 180,
-   "db": 2,
-   "q": 0.8
-  },
-  {
-   "fx": "peak",
-   "hz": 2500,
-   "db": 2,
-   "q": 1.0
+   "fx": "hpf",
+   "hz": 75
   }
  ],
- "max_len": 1.0,
- "fade_out": 0.12
+ "max_len": 0.55,
+ "fade_out": 0.1
 }
