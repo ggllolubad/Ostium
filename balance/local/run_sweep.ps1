@@ -20,10 +20,13 @@ if (-not $Godot -or -not (Test-Path $Godot)) {
 if (-not $Godot) { Write-Host "Godot 4.3 console exe not found (run run_sims.bat once first, it unzips it)." -ForegroundColor Red; exit 1 }
 
 # Python 3: the py launcher, python on PATH, or an Anaconda / Miniconda install
+# each candidate must actually answer "Python 3.x" (the Microsoft Store stub and an empty install manager do not)
 $Py = $null
 foreach ($c in @("py", "python", "python3")) {
 	$cmd = Get-Command $c -ErrorAction SilentlyContinue
-	if ($cmd -and $cmd.Source -notlike "*WindowsApps*") { $Py = $cmd.Source; break }
+	if (-not $cmd) { continue }
+	try { $v = (& $cmd.Source --version 2>&1 | Out-String).Trim() } catch { $v = "" }
+	if ($v -match "^Python 3") { $Py = $cmd.Source; Write-Host "Found $v"; break }
 }
 if (-not $Py) {
 	foreach ($d in @("anaconda3", "miniconda3", "Anaconda3", "Miniconda3", "AppData\Local\anaconda3", "AppData\Local\miniconda3")) {
@@ -31,7 +34,11 @@ if (-not $Py) {
 		if (Test-Path $p) { $Py = $p; break }
 	}
 }
-if (-not $Py) { Write-Host "Python 3 not found. Install it from python.org or open this from an Anaconda Prompt." -ForegroundColor Red; exit 1 }
+if (-not $Py) {
+	Write-Host "Python 3 not found. If you just installed the Python install manager, open a terminal and run:  py install 3" -ForegroundColor Red
+	Write-Host "then run this again."
+	exit 1
+}
 
 Write-Host "Godot:  $Godot"
 Write-Host "Python: $Py"
