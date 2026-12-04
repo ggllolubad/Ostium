@@ -442,7 +442,7 @@ function votiveSkull() {
   f.bone('mane');
   f.raw('<g class="em">');
   // (only rising fire, as in Cole's reference: from low behind the jaw up the back of the skull to past its crown)
-  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 300, 78, -0.16, 1], [-0.72, 0.56, 330, 86, -0.14, -1], [-0.86, 0.18, 330, 88, -0.1, 1], [-0.84, -0.24, 290, 80, -0.08, -1], [-0.64, -0.62, 220, 70, -0.04, 1], [-0.34, -0.88, 150, 54, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 190, 74, -0.16, 1], [-0.72, 0.56, 210, 82, -0.14, -1], [-0.86, 0.18, 200, 84, -0.1, 1], [-0.84, -0.24, 170, 76, -0.08, -1], [-0.64, -0.62, 130, 64, -0.04, 1], [-0.34, -0.88, 96, 50, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // ---- the mandible: ramus near-vertical from the condyle down to the angle, the coronoid tucked under the arch, a deep
   // body to a squared chin with its triangle; the lower teeth just behind the upper ones; hinged at the condyle
@@ -520,8 +520,18 @@ function votiveSkull() {
   f.flat(Fk([[-0.46, -0.62], [-0.62, -0.3], [-0.66, 0.06], [-0.6, 0.4], [-0.44, 0.7], [-0.5, 0.9], [-0.8, 0.56], [-0.92, 0.0], [-0.82, -0.5]]), '#cc5e1e');
   f.flat(Fk([[-0.62, -0.36], [-0.74, 0.0], [-0.7, 0.36], [-0.56, 0.62], [-0.76, 0.44], [-0.84, 0.0], [-0.78, -0.3]]), '#eea24a');
   f.flat(Fk([[-0.7, -0.1], [-0.76, 0.1], [-0.72, 0.3], [-0.78, 0.2]]), '#f6d890');
-  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 190, 56, -0.08, 1], [-0.72, -0.08, 230, 60, -0.12, -1], [-0.64, 0.36, 250, 56, -0.14, 1], [-0.46, -0.74, 130, 44, -0.02, -1], [-0.42, 0.74, 270, 50, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 120, 52, -0.08, 1], [-0.72, -0.08, 150, 56, -0.12, -1], [-0.64, 0.36, 160, 52, -0.14, 1], [-0.46, -0.74, 84, 40, -0.02, -1], [-0.42, 0.74, 170, 48, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
+  // thin, light flame licking up over the side of the skull, the temple, the cheek's arch and the crown (never over the
+  // face): see-through tongues so the bone shows through them and the whole head reads as engulfed
+  const lick = (p, h, w, lean, op) => {
+    const X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.4) * w * 0.3, p[1] + v * h];
+    const o = [X0(-0.5, 0), X0(-0.5, -0.3), X0(-0.3, -0.62), [...X0(-0.14, -0.86), 1], X0(0.02, -1.0), [...X0(0.12, -0.8), 1], X0(0.34, -0.5), X0(0.5, -0.2), [...X0(0, 0.08), 1]];
+    f.raw(`<path d="${E.smooth(o)}" fill="#f08a30" opacity="${op}"/>`);
+    f.raw(`<path d="${E.smooth([X0(-0.28, -0.02), X0(-0.24, -0.36), X0(-0.04, -0.66), X0(0.16, -0.4), X0(0.26, -0.08)])}" fill="#ffd27a" opacity="${op * 0.9}"/>`);
+    f.line([X0(-0.5, -0.04), X0(-0.42, -0.4), X0(-0.16, -0.84), X0(0.02, -1.0)], 1.1, '#8a2c14', { op: op * 0.8 });
+  };
+  for (const [u, v, h, w, ln, op] of [[-0.36, 0.5, 120, 46, -0.12, 0.5], [-0.14, 0.46, 90, 40, -0.08, 0.42], [-0.5, 0.1, 140, 50, -0.1, 0.48], [-0.3, -0.18, 110, 44, -0.06, 0.4], [-0.44, -0.52, 100, 42, -0.04, 0.45], [-0.12, -0.6, 70, 34, 0.0, 0.36], [0.06, 0.62, 70, 30, -0.05, 0.34], [-0.2, 0.86, 90, 36, -0.1, 0.42], [0.1, -0.36, 80, 34, -0.04, 0.34], [0.38, -0.62, 64, 28, 0.0, 0.3], [-0.3, 1.16, 100, 38, -0.1, 0.4], [0.62, -0.5, 56, 24, 0.02, 0.28]]) lick(at(u, v), h, w, ln, op);
   // its light on the bone just in front of the fire
   f.bone('skull');
   X.clipDraw(f, crD, () => { f.flat(Fk([[-0.5, -0.7], [-0.36, -0.2], [-0.4, 0.4], [-0.5, 0.7], [-0.7, 0.6], [-0.7, -0.6]]), '#f08a38', { op: 0.18 }); });
