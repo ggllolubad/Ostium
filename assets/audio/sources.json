@@ -1366,7 +1366,8 @@
  },
  "card.hover": {
   "sources": [
-   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav"
+   "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
   ],
   "synth": []
  },
@@ -2064,7 +2065,8 @@
  },
  "map.node.hover": {
   "sources": [
-   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav"
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
   ],
   "synth": []
  },
@@ -4686,7 +4688,8 @@
  },
  "ui.hover": {
   "sources": [
-   "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav"
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
   ],
   "synth": []
  },

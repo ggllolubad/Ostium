@@ -179,6 +179,7 @@ def build():
     round42(B, V, vc)
     round43(B, V, vc)
     round44(B, V, vc)
+    round45(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -291,6 +292,28 @@ def round44(B, V, vc):
         L("m_police", [1.14, 1.41], -2, (-5, -4), murmur, start=0.22, only=[3])],
         lufs=-20, max_len=0.8, fade=0.15, chain=[rv(0.35, 0.2)],
         note="A man casting: two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort.")
+
+
+def round45(B, V, vc):
+    """Cole (2026-12-03): "the sound that plays when hovering over anything is kind of abrasive and gets
+    old/repetitive fast". Each hover was one bright take (glossy paper, a scratch card) on every pointer move. Rebuilt
+    softer, darker and quieter, six takes each so they rotate, in two families to choose between: takes 1-3 old soft
+    paper (a page of an old book barely touched), takes 4-6 a fingertip across cloth. (scripts/audio.gd also gives all
+    hovers one shared clock, so sweeping across a row plays one touch, not one per item.)"""
+    soft = lambda lpf, a=0.02, d=0.07: [hp(250), lp(lpf), env(a, 0.015, d)]  # noqa: E731
+    for ev, (paper, pk) in {"ui.hover": ("page_turns", 2600), "card.hover": ("cards_pick", 2400),
+                            "map.node.hover": ("page_flick", 2600)}.items():
+        # each cut starts 15 ms in, past the snap at the front of the touch: a hover should swell, never click
+        cuts_a = [[c[0] + 0.015, c[1]] for c in pick(paper, n=3, lo=0.05, hi=0.25, floor_db=-18)]
+        cuts_b = [[c[0] + 0.015, c[1]] for c in pick("cloth24", n=3, lo=0.05, hi=0.25, floor_db=-18)]
+        B[ev] = R(ev, [
+            L(paper, cuts_a + cuts_a, 0, (-2, 1), soft(pk), only=[0, 1, 2]),
+            L("cloth24", cuts_b + cuts_b, 0, (-1, 2), soft(2300, 0.025, 0.08), only=[3, 4, 5])],
+            lufs=-29, max_len=0.12, fade=0.04, variants=6,
+            note={"ui.hover": "Hovering a button: barely there. Takes 1-3 an old book's page touched; 4-6 a fingertip across cloth.",
+                  "card.hover": "Hovering a card: barely there. Takes 1-3 a card nudged on the deck; 4-6 a fingertip across cloth.",
+                  "map.node.hover": "Hovering a map node: barely there. Takes 1-3 a page edge touched; 4-6 a fingertip across cloth."}[ev])
+        B[ev]["chain"] = [hp(60)]   # no compressor: it only brings the click back up
 
 
 if __name__ == "__main__":

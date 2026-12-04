@@ -2886,7 +2886,12 @@
    "desc": "hovering a card in hand (paper)",
    "tier": 1,
    "files": [
-    "card/hover/hover_02.wav"
+    "card/hover/hover_01.wav",
+    "card/hover/hover_02.wav",
+    "card/hover/hover_03.wav",
+    "card/hover/hover_04.wav",
+    "card/hover/hover_05.wav",
+    "card/hover/hover_06.wav"
    ],
    "vol_db": -6.0,
    "pitch": [
@@ -2896,8 +2901,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.04,
-   "status": "final",
-   "recipe_hash": "e079e0ede9"
+   "status": "rendered",
+   "recipe_hash": "8ed1b56625"
   },
   "card.pick": {
    "bus": "UI",
@@ -14494,7 +14499,12 @@
    "desc": "hovering any button (soft parchment tick)",
    "tier": 1,
    "files": [
-    "ui/hover/hover_02.wav"
+    "ui/hover/hover_01.wav",
+    "ui/hover/hover_02.wav",
+    "ui/hover/hover_03.wav",
+    "ui/hover/hover_04.wav",
+    "ui/hover/hover_05.wav",
+    "ui/hover/hover_06.wav"
    ],
    "vol_db": -8.0,
    "pitch": [
@@ -14504,8 +14514,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.05,
-   "status": "final",
-   "recipe_hash": "f1f22cac41"
+   "status": "rendered",
+   "recipe_hash": "5fa8f08b9d"
   },
   "ui.press": {
    "bus": "UI",
@@ -15073,7 +15083,12 @@
    "desc": "hovering a map node",
    "tier": 1,
    "files": [
-    "map/node/hover/hover_01.wav"
+    "map/node/hover/hover_01.wav",
+    "map/node/hover/hover_02.wav",
+    "map/node/hover/hover_03.wav",
+    "map/node/hover/hover_04.wav",
+    "map/node/hover/hover_05.wav",
+    "map/node/hover/hover_06.wav"
    ],
    "vol_db": -6.0,
    "pitch": [
@@ -15083,8 +15098,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.06,
-   "status": "final",
-   "recipe_hash": "42c43faee6"
+   "status": "rendered",
+   "recipe_hash": "65395c220a"
   },
   "map.node.select": {
    "bus": "UI",

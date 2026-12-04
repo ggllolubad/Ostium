@@ -1,53 +1,123 @@
 {
  "event": "card.hover",
  "bus": "ui",
- "variants": 4,
+ "variants": 6,
  "seed": 916,
- "lufs": -24,
- "note": "Hovering a card: the faintest paper brush, barely there.",
+ "lufs": -29,
+ "note": "Hovering a card: barely there. Takes 1-3 a card nudged on the deck; 4-6 a fingertip across cloth.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav",
+   "src": "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
    "gain_db": 0,
    "pitch": [
-    2,
-    4
+    -2,
+    1
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 500
+     "hz": 250
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 2400
     },
     {
      "fx": "env",
-     "attack": 0.01,
-     "hold": 0.02,
-     "decay": 0.06,
+     "attack": 0.02,
+     "hold": 0.015,
+     "decay": 0.07,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.091,
-     0.1536
+     0.16999999999999998,
+     0.3199
     ],
     [
-     0.315,
-     0.3728
+     0.031299999999999994,
+     0.16
     ],
     [
-     1.5737,
-     1.7287
+     0.16999999999999998,
+     0.3199
     ],
     [
-     2.3203,
-     2.4753
+     0.16999999999999998,
+     0.3199
+    ],
+    [
+     0.031299999999999994,
+     0.16
+    ],
+    [
+     0.16999999999999998,
+     0.3199
     ]
+   ],
+   "only": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 2300
+    },
+    {
+     "fx": "env",
+     "attack": 0.025,
+     "hold": 0.015,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.7887000000000001,
+     0.9244
+    ],
+    [
+     1.4073,
+     1.6473
+    ],
+    [
+     1.6952999999999998,
+     1.9353
+    ],
+    [
+     0.7887000000000001,
+     0.9244
+    ],
+    [
+     1.4073,
+     1.6473
+    ],
+    [
+     1.6952999999999998,
+     1.9353
+    ]
+   ],
+   "only": [
+    3,
+    4,
+    5
    ]
   }
  ],
@@ -55,29 +125,10 @@
   {
    "fx": "hpf",
    "hz": 60
-  },
-  {
-   "fx": "lpf",
-   "hz": 4000
-  },
-  {
-   "fx": "lpf",
-   "hz": 6000.0
-  },
-  {
-   "fx": "comp",
-   "thresh": -18,
-   "ratio": 2.5,
-   "attack": 4,
-   "release": 80
   }
  ],
  "tail": 0.2,
  "max_len": 0.12,
- "fade_out": 0.03,
- "by": "sfx_rest",
- "locked": true,
- "kept": [
-  "hover_02"
- ]
+ "fade_out": 0.04,
+ "by": "sfx_redo"
 }
