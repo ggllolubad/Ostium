@@ -2370,10 +2370,8 @@ func _show_result() -> void:
 		_crypt_result(win, y)
 		return
 	if win and gauntlet and gauntlet_pos < Data.GAUNTLET.size() - 1:
-		_show_spoils()
-		y = 870
-		var nb := _button("Onward: " + Data.ENCOUNTERS[Data.GAUNTLET[gauntlet_pos + 1]].name, Vector2(560, y), Vector2(480, 56), overlay)
-		nb.pressed.connect(_gauntlet_next)
+		var nb := _button("Spoils, then onward: " + Data.ENCOUNTERS[Data.GAUNTLET[gauntlet_pos + 1]].name, Vector2(500, y), Vector2(600, 56), overlay)
+		nb.pressed.connect(func(): _spoils_steps(_gauntlet_next))
 		y += 70
 	elif win and gauntlet:
 		var done := UiStyle.label("The Drowned King is dead. The gauntlet is won.", 22, UiStyle.font_sc, UiStyle.GREEN)
@@ -2393,11 +2391,16 @@ func _show_result() -> void:
 func _crypt_result(win: bool, y: int) -> void:
 	var n: int = Data.CRYPT.fights.size()
 	if win and crypt_pos < n - 1:
-		_show_spoils()
-		Tutor.offer.call_deferred("rewards")
-		y = 870
-		var nb := _button("Onward: " + String(Data.CRYPT.fights[crypt_pos + 1].name), Vector2(560, y), Vector2(480, 56), overlay)
-		nb.pressed.connect(_crypt_next)
+		var nb := _button("Take the spoils", Vector2(620, y), Vector2(360, 60), overlay)
+		nb.add_theme_font_size_override("font_size", 22)
+		nb.pressed.connect(func():
+			_spoils_steps(_crypt_next)
+			Tutor.offer.call_deferred("rewards"))
+		var nl := UiStyle.label("Next: " + String(Data.CRYPT.fights[crypt_pos + 1].name), 18, UiStyle.font_it, UiStyle.BROWN)
+		nl.position = Vector2(0, y + 72)
+		nl.size = Vector2(1600, 26)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		overlay.add_child(nl)
 		return
 	if win:
 		var first: bool = not bool(Run.meta.get("crypt_done", false))
@@ -2420,37 +2423,97 @@ func _crypt_result(win: bool, y: int) -> void:
 
 var spoils := {}
 
-## One of three class cards per hero (C/U/R weighted by depth). Deterministic per room.
-func _show_spoils() -> void:
+## Spoils after a crypt or Gauntlet fight, laid out like a descent's (RunUI._spoils_pick): one hero at a time, their
+## portrait on the left, the three offered cards large in the middle, Take nothing beneath. Replaces a row of small
+## cards under "Victory" that was too hard to read (Cole, 2026-12-04). One of three calling cards per hero (C/U/R
+## weighted by depth), deterministic per room; `done` runs after the last hero.
+func _spoils_steps(done: Callable) -> void:
 	spoils = {}
-	var lab := UiStyle.label("Spoils of the room · each hero may take one card (or none)", 20, UiStyle.font_sc, UiStyle.BROWN)
-	lab.position = Vector2(0, 486)
-	lab.size = Vector2(1600, 26)
-	lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	overlay.add_child(lab)
-	var col_w: float = 1500.0 / s.heroes.size()
-	for hi in s.heroes.size():
-		var h: Dictionary = s.heroes[hi]
-		var x0: float = 50 + hi * col_w
-		var nl := UiStyle.label(h.name, 18, UiStyle.font_sc)
-		nl.position = Vector2(x0, 516)
-		nl.size = Vector2(col_w, 24)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		overlay.add_child(nl)
-		var picks := _reward_picks(h.key, encounter_idx * 31 + hi * 7 + attempt)
-		for ci in picks.size():
-			var cv := UiCard.new()
-			cv.setup(self, h.id, -1, picks[ci])
-			cv.scale = Vector2(0.62, 0.62)
-			cv.position = Vector2(x0 + col_w / 2 - 3 * 122 / 2.0 + ci * 122, 546)
-			cv.base_y = 546
-			var key: String = h.key
-			var cid: String = picks[ci]
-			cv.reward_cb = func(): _take_spoil(key, cid)
-			overlay.add_child(cv)
-			if not spoils.has(key + "_views"):
-				spoils[key + "_views"] = []
-			spoils[key + "_views"].append(cv)
+	_spoils_step(0, done)
+
+func _spoils_step(hi: int, done: Callable) -> void:
+	if hi >= s.heroes.size():
+		done.call()
+		return
+	var h: Dictionary = s.heroes[hi]
+	var key: String = h.key
+	var after := func(cid: String):
+		if cid != "":
+			spoils[key] = cid
+		_spoils_step(hi + 1, done)
+	_clear_overlay()
+	overlay = Control.new()
+	overlay.size = Vector2(1600, 1000)
+	overlay.z_index = 40
+	add_child(overlay)
+	var dim := ColorRect.new()
+	dim.color = Color(0.06, 0.04, 0.03, 0.86)
+	dim.size = overlay.size
+	overlay.add_child(dim)
+	var sheet := Panel.new()
+	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
+	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheet.position = Vector2(60, 60)
+	sheet.size = Vector2(1480, 880)
+	overlay.add_child(sheet)
+	var t := UiStyle.label("Spoils", 56, UiStyle.font_bl, UiStyle.RED_D)
+	t.position = Vector2(0, 84)
+	t.size = Vector2(1600, 70)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	overlay.add_child(t)
+	var sub := UiStyle.label("One card into %s's deck, or none.   (%d of %d)" % [h.name, hi + 1, s.heroes.size()], 22, UiStyle.font_it, UiStyle.BROWN)
+	sub.position = Vector2(0, 156)
+	sub.size = Vector2(1600, 32)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	overlay.add_child(sub)
+	var pp := "res://assets/art/ui/portraits/%s_oval.png" % key
+	if ResourceLoader.exists(pp):
+		var por := TextureRect.new()
+		por.texture = load(pp)
+		por.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		por.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		por.position = Vector2(140, 300)
+		por.size = Vector2(200, 240)
+		por.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(por)
+	var lines := [[h.name, 24, UiStyle.font_sc, UiStyle.INK, 552], ["%d cards in the deck" % h.deck.size(), 18, UiStyle.font_it, UiStyle.BROWN, 618]]
+	if String(Data.HEROES[key].name) != String(h.name):   # the crypt's heroes go by their calling: no need to say it twice
+		lines.append([Data.HEROES[key].name, 18, UiStyle.font_it, UiStyle.BROWN, 590])
+	for ln in lines:
+		var l := UiStyle.label(String(ln[0]), int(ln[1]), ln[2], ln[3])
+		l.position = Vector2(105, float(ln[4]))
+		l.size = Vector2(270, 32)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		overlay.add_child(l)
+	var picks := _reward_picks(key, (encounter_idx if not crypt else 900 + crypt_pos) * 31 + hi * 7 + attempt)
+	var sc := 1.75
+	var cw: float = UiCard.W * sc
+	var gap := 48.0
+	var n := picks.size()
+	var x0 := 390.0 + (1110.0 - (n * cw + (n - 1) * gap)) / 2.0
+	for i in n:
+		var cid: String = picks[i]
+		var x := x0 + i * (cw + gap)
+		var rar := String(Data.CARDS[cid].get("rarity", "C"))
+		var tag := UiStyle.label({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary"}.get(rar, ""), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
+		tag.position = Vector2(x, 206)
+		tag.size = Vector2(cw, 26)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		overlay.add_child(tag)
+		var cv := UiCard.new()
+		cv.setup(self, h.id, -1, cid)
+		cv.scale = Vector2(sc, sc)
+		cv.position = Vector2(x, 238)
+		cv.base_y = 238
+		cv.reward_cb = func(): after.call(cid)
+		overlay.add_child(cv)
+	var nb := _button("Take nothing", Vector2(1110, 838), Vector2(300, 56), overlay)
+	nb.add_theme_font_size_override("font_size", 22)
+	nb.pressed.connect(func(): after.call(""))
+	var hint := UiStyle.label("Click a card to take it into the deck.", 19, UiStyle.font_it, UiStyle.BROWN)
+	hint.position = Vector2(400, 852)
+	hint.size = Vector2(600, 30)
+	overlay.add_child(hint)
 
 func _reward_picks(cls: String, seed: int) -> Array:
 	var pool := Data.pool(cls)
@@ -2472,13 +2535,6 @@ func _reward_picks(cls: String, seed: int) -> Array:
 		if not out.has(id):
 			out.append(id)
 	return out
-
-func _take_spoil(key: String, cid: String) -> void:
-	spoils[key] = cid
-	for v in spoils.get(key + "_views", []):
-		v.badge = "taken"
-		v.set_state(0 if v.card_id == cid else -1, true)
-		v.modulate = Color(1, 1, 1, 1) if v.card_id == cid else Color(1, 1, 1, 0.45)
 
 func _gauntlet_next() -> void:
 	carry = {}
