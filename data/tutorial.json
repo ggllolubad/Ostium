@@ -74,7 +74,7 @@
   "church": {"title": "The Doors", "group": "The Descent", "speaker": "abbot", "steps": [
    {"text": "Fifteen doors, one for each world, and each world is a pair of courses. Only the Drowned Kingdom is open at first; winning a Hunt in a world opens the next door on the road."},
    {"text": "Click a door to read its world: its courses, its rulers and what it demands of you. Then prepare the expedition."},
-   {"text": "New to the Ordo? The crypt below the church is the combat tutorial: four short, safe fights. Its button is here whenever you want it."}
+   {"text": "New to the Ordo? The crypt below the church is the combat tutorial: four short, safe fights. Its side door, at the right end of the church, is always open."}
   ]},
   "prepare": {"title": "Preparing the Expedition", "group": "The Descent", "speaker": "aldric", "steps": [
    {"text": "Every descent has a shape. The Hunt climbs thirteen layers to one of the world's rulers. Only a Hunt clears a world, opens the next door and brings home a Tooth."},

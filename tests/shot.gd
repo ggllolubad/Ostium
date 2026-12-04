@@ -12,6 +12,8 @@ func _initialize() -> void:
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame
+	if OS.get_environment("NOLESSONS") != "":
+		Tutor.quiet = true   # store-page shots: no lesson boxes
 	if mode == "garth" or mode == "guest":
 		# the Abbey with the company's current figures; GUEST leaves the third hero in the guesthouse
 		SaveIO.remove(Run.meta_path())
