@@ -22,7 +22,7 @@ static func card_hold() -> float:
 	return {"slow": 2.4, "fast": 0.45}.get(String(UiStyle.settings.get("card_speed", "normal")), 1.0)
 
 static func display_mode() -> String:
-	return String(UiStyle.settings.get("display", "windowed"))
+	return String(UiStyle.settings.get("display", "fullscreen"))   # fullscreen until the player picks windowed
 
 ## Applies the saved display mode to the game window.
 static func apply_display() -> void:
