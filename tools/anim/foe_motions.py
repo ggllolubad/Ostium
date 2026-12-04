@@ -11,7 +11,7 @@ Every set keeps "sway": each unkeyed bone drifts a little on its own phase, as b
 A foe with a set of its own (data/motions/foe_<key>.json, "base": "foe_<plan>") overrides any of these clips;
 rulers get their signature moves that way.
 """
-import json, os
+import json, os, copy
 from hero_motions import K, clip
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
@@ -36,8 +36,8 @@ def base():
         "death": clip(1.2, [
             K(0.0, "lin"),
             K(0.2, "snap", lean=-6, off=[-10, 0], pel=[-4, 14], g={"reach": -20, "head": -14}, b={"torso": 12}),
-            K(0.5, "io", lean=4, pel=[4, 60], sq=0.94, g={"reach": 10, "head": 20}, b={"torso": 24}),
-            K(1.0, "in", lean=12, pel=[10, 80], off=[0, 30], sq=0.85, g={"reach": 30, "head": 30, "jaw": 20}, b={"torso": 36}),
+            K(0.5, "io", lean=3, pel=[4, 30], sq=0.95, g={"reach": 10, "head": 20}, b={"torso": 22}),
+            K(1.0, "in", lean=7, pel=[8, 40], sq=0.9, g={"reach": 30, "head": 28, "jaw": 20, "wing": -40}, b={"torso": 30}),
         ], plant=True, hold=True, still=1.0),
         "step": clip(0.4, [
             K(0.25, "out", off=[0, -12], sq=1.02),
@@ -62,8 +62,8 @@ def humanoid():
         K(0.72, "out", pel=[10, 8], off=[24, 0], lean=3, g={"reach": 70, "oreach": 8}, b={"torso": 7, "head": 3}),
     ], impact=0.5, plant=True, still=0.85, fx="melee")
     d["heavy"] = clip(0.95, [
-        K(0.3, "out", pel=[-10, 10], lean=-5, sq=0.98, g={"reach": -70, "oreach": -20}, b={"torso": -12, "head": -4}),
-        K(0.46, "io", pel=[-11, 11], lean=-6, sq=0.98, g={"reach": -76, "oreach": -22}, b={"torso": -13, "head": -5}),
+        K(0.3, "out", pel=[-10, 6], lean=-5, sq=1.01, g={"reach": -110, "oreach": -30}, b={"torso": -12, "head": -8}),
+        K(0.46, "io", pel=[-11, 6], lean=-6, sq=1.01, g={"reach": -116, "oreach": -32}, b={"torso": -13, "head": -9}),
         K(0.6, "snap", pel=[18, 16], off=[40, 0], lean=7, g={"reach": 110, "oreach": 20}, b={"torso": 14, "head": 6}),
         K(0.8, "out", pel=[12, 12], off=[32, 0], lean=4, g={"reach": 90, "oreach": 14}, b={"torso": 10, "head": 4}),
     ], impact=0.6, plant=True, still=0.9, fx="melee")
@@ -174,7 +174,7 @@ def flier():
     d["rouse"] = d["hex"]
     d["death"] = clip(1.1, [
         K(0.2, "snap", off=[-10, -10], lean=-10, g={"wing": -40, "head": -14}),
-        K(1.0, "in", off=[-6, 60], lean=40, sq=0.9, g={"wing": 30, "head": 30}),
+        K(1.0, "in", off=[-6, 120], lean=30, sq=0.92, g={"wing": -60, "head": 30}),
     ], hold=True, still=1.0)
     return d
 
@@ -231,9 +231,13 @@ def mass():
     ], loop=True)
     d["strike"] = clip(0.7, [
         K(0.4, "out", off=[-12, 4], lean=-6, sq=0.94, g={"reach": -20}),
-        K(0.52, "snap", off=[44, -6], lean=8, sq=1.05, g={"reach": 30}),
-        K(0.75, "out", off=[32, 0], lean=3, sq=0.99, g={"reach": 16}),
+        K(0.52, "snap", off=[56, -10], lean=8, sq=1.1, g={"reach": 40}),
+        K(0.75, "out", off=[40, 0], lean=3, sq=0.97, g={"reach": 20}),
     ], impact=0.52, still=0.8, fx="melee")
+    d["death"] = clip(1.1, [
+        K(0.2, "snap", off=[-8, -6], sq=1.06),
+        K(1.0, "in", off=[0, 40], sq=0.78, g={"reach": 20}),
+    ], hold=True, still=1.0)
     d["heavy"] = clip(0.9, [
         K(0.45, "out", off=[-18, 6], lean=-8, sq=0.9, g={"reach": -30}),
         K(0.6, "snap", off=[58, -16], lean=10, sq=1.08, g={"reach": 40}),
@@ -282,14 +286,23 @@ HANGING = ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    import copy
-    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.4, head=0.7), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
+    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.15, head=0.7, off=0.5), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
             "coil": scaled(coil(), lean=0.15, reach=0.45, head=0.7), "mass": scaled(mass(), lean=0.15)}
+    # rooted: seated on a throne, lying on a tail, growing from the floor. The body acts, the base never moves.
+    for plan in ("humanoid", "coil", "mass", "beast"):
+        sets[plan + "_rooted"] = scaled(copy.deepcopy(sets[plan]), lean=0.0, off=0.0)
     for name, d in sets.items():
         d = copy.deepcopy(d)
         d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity
         d["floor_props"] = True   # a staff or pole swung into the floor comes to rest on it
-        d["floor"] = ["skirt", "robe", "cloak", "apron", "tabard", "hem", "dress", "gown"]
+        d["floor"] = ["skirt", "robe", "cloak", "apron", "tabard", "hem", "dress", "gown", "throne", "chair", "seat"]
         with open(os.path.join(OUT, f"foe_{name}.json"), "w") as fh:
             json.dump(d, fh, indent=1)
         print("wrote foe_" + name)
+    assign = {"rigs": {
+        "drowned_king": "foe_humanoid_rooted", "siren": "foe_humanoid_rooted", "kraken_arm": "foe_coil_rooted",
+        "crucible": "foe_mass", "green_lion": "foe_beast", "best_families": "foe_mass", "burning_lung": "foe_mass_rooted",
+    }}
+    with open(os.path.join(OUT, "foes.json"), "w") as fh:
+        json.dump(assign, fh, indent=1)
+    print("wrote foes.json")

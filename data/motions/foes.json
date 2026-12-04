@@ -1,0 +1,11 @@
+{
+ "rigs": {
+  "drowned_king": "foe_humanoid_rooted",
+  "siren": "foe_humanoid_rooted",
+  "kraken_arm": "foe_coil_rooted",
+  "crucible": "foe_mass",
+  "green_lion": "foe_beast",
+  "best_families": "foe_mass",
+  "burning_lung": "foe_mass_rooted"
+ }
+}

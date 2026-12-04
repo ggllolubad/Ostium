@@ -56,23 +56,38 @@ static func set_name_for(key: String, side: String) -> String:
 		return ""
 	return "foe_" + body_plan(Data._load_json(BoneRig.path_for(key)).get("bones", {}))
 
-## The body plan a foe's bones describe, which picks its archetype motion set.
+## The body plan a foe's bones describe, which picks its archetype motion set. Bone names are read as words
+## ("swing" is not a wing, "leg_n2" is a leg). A figure that grows from or sits on its base (a throne, a pool, a heap
+## named as its root bone) plays the rooted version, whose base never moves.
 static func body_plan(B: Dictionary) -> String:
-	var has := func(words: Array) -> bool:
-		for b in B:
-			for w in words:
-				if String(b).contains(w):
-					return true
+	var words := {}
+	var root := ""
+	for b in B:
+		if B[b].parent == null and root == "":
+			root = String(b)
+		for w in String(b).split("_"):
+			words[w.rstrip("0123456789")] = true
+	var has := func(list: Array) -> bool:
+		for w in list:
+			if words.has(w):
+				return true
 		return false
-	if B.has("upperarm_n") or B.has("upperarm_f"):
-		return "humanoid"
-	if has.call(["wing"]):
-		return "flier"
-	if has.call(["leg_fn", "leg_hn", "leg_ff", "leg_hf", "leg_n1", "leg_f1", "leg_n_", "leg_f_", "claw"]):
-		return "beast"
-	if has.call(["seg", "tentacle", "coil", "arm_1", "neck", "tail"]):
-		return "coil"
-	return "mass"
+	var plan := "mass"
+	if words.has("upperarm"):
+		plan = "humanoid"
+	elif has.call(["wing"]):
+		plan = "flier"
+	elif has.call(["leg", "claw"]) and not has.call(["seg", "tentacle"]):
+		plan = "beast"
+	elif has.call(["seg", "tentacle", "coil", "arm", "neck", "tail"]):
+		plan = "coil"
+	var rooted := false
+	for w in root.split("_"):
+		if w.rstrip("0123456789") in ["floor", "base", "throne", "pool", "hole", "heap", "mound", "nest", "plinth", "pedestal"]:
+			rooted = true
+	if rooted and plan != "flier":
+		plan += "_rooted"
+	return plan
 
 # ------------------------------------------------------------------ preparing a clip
 static func _prepare(c: Dictionary) -> Dictionary:
@@ -210,7 +225,7 @@ static func empty_pose() -> Dictionary:
 ## Two-bone IK for each leg so a foot stays planted while the pelvis moves (crouch, lunge). `targets` maps a leg's
 ## thigh bone to where its ankle should be (rig space); a leg left out stays on its rest spot. The foot is turned back
 ## so its sole stays flat.
-static func plant_feet(rig: BoneRig, pairs: Array, targets := {}) -> void:
+static func plant_feet(rig: BoneRig, pairs: Array, targets := {}, shin_ends := {}) -> void:
 	var B: Dictionary = rig.bones()
 	# the whole figure leans and squashes about the point between its feet: undo that for the feet, so a planted
 	# foot stays on the floor and flat whatever the body does above it
@@ -218,7 +233,13 @@ static func plant_feet(rig: BoneRig, pairs: Array, targets := {}) -> void:
 	var undo := Transform2D(0.0, foot) * Transform2D(0.0, Vector2(1.0, 1.0 / max(0.01, rig.squash)), 0.0, Vector2.ZERO) \
 		* Transform2D(deg_to_rad(-rig.lean), Vector2.ZERO) * Transform2D(0.0, -foot)
 	for leg in pairs:
-		if not (B.has(leg[0]) and B.has(leg[1]) and B.has(leg[2])):
+		if not (B.has(leg[0]) and B.has(leg[1])):
+			continue
+		if not B.has(leg[2]):
+			# no foot bone: the shin's own far end is the ankle (the MotionPlayer found it)
+			if shin_ends.has(leg[0]):
+				var e: Vector2 = shin_ends[leg[0]]
+				solve_two_bone(rig, leg[0], leg[1], "", undo * e, NAN, e)
 			continue
 		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
 		solve_two_bone(rig, leg[0], leg[1], leg[2], undo * (targets.get(leg[0], a0) as Vector2), -rig.lean)
@@ -226,11 +247,11 @@ static func plant_feet(rig: BoneRig, pairs: Array, targets := {}) -> void:
 ## Bends a two-bone chain (upper, lower) so the pivot of `end` lands on `target` (rig space), keeping the joint
 ## bending the way it bends at rest. `end` is then turned to `end_world` degrees of world turn (0 = as drawn); NAN
 ## leaves it alone. Used for planted feet and for an off hand held on a staff.
-static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, target: Vector2, end_world: float) -> void:
+static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, target: Vector2, end_world: float, end_point := Vector2.INF) -> void:
 	var B: Dictionary = rig.bones()
 	var h0 := Vector2(B[up].pivot[0], B[up].pivot[1])
 	var k0 := Vector2(B[lo].pivot[0], B[lo].pivot[1])
-	var a0 := Vector2(B[end].pivot[0], B[end].pivot[1])
+	var a0 := end_point if end_point != Vector2.INF else Vector2(B[end].pivot[0], B[end].pivot[1])
 	var l1 := h0.distance_to(k0)
 	var l2 := k0.distance_to(a0)
 	if l1 < 1.0 or l2 < 1.0:
@@ -250,5 +271,5 @@ static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, ta
 	var lo_rot := (a0 - k0).angle_to(tip - mid) - (parent_rot + up_rot)
 	rig.angles[up] = rad_to_deg(up_rot)
 	rig.angles[lo] = rad_to_deg(lo_rot)
-	if not is_nan(end_world):
+	if not is_nan(end_world) and end != "":
 		rig.angles[end] = end_world - rad_to_deg(parent_rot + up_rot + lo_rot)

@@ -153,12 +153,12 @@
     "e": "in",
     "off": [
      -7.2,
-     60
+     120
     ],
-    "lean": 14.0,
-    "sq": 0.9,
+    "lean": 10.5,
+    "sq": 0.92,
     "g": {
-     "wing": 30,
+     "wing": -60,
      "head": 21.0
     }
    }
@@ -600,6 +600,9 @@
   "tabard",
   "hem",
   "dress",
-  "gown"
+  "gown",
+  "throne",
+  "chair",
+  "seat"
  ]
 }

@@ -118,10 +118,10 @@
      "torso": 9,
      "head": 12,
      "upperarm_n": 14,
-     "upperarm_f": 20,
+     "upperarm_f": 40,
      "forearm_n": 10,
      "hand_n": -10,
-     "forearm_f": 30
+     "forearm_f": 60
     }
    },
    {
@@ -136,10 +136,10 @@
      "torso": 11,
      "head": 15,
      "upperarm_n": 16,
-     "upperarm_f": 22,
+     "upperarm_f": 42,
      "forearm_n": 12,
      "hand_n": -12,
-     "forearm_f": 32
+     "forearm_f": 62
     }
    }
   ],
@@ -180,8 +180,9 @@
      "torso": 24,
      "head": 24,
      "upperarm_n": 18,
-     "upperarm_f": 14,
-     "forearm_n": 10
+     "upperarm_f": -90.1,
+     "forearm_n": 10,
+     "forearm_f": -169.9
     }
    },
    {
@@ -199,8 +200,8 @@
      "upperarm_n": 20,
      "forearm_n": 10,
      "hand_n": -40,
-     "upperarm_f": -90,
-     "forearm_f": 30
+     "upperarm_f": -90.1,
+     "forearm_f": -169.9
     }
    }
   ],
@@ -337,8 +338,8 @@
     "t": 0.44,
     "e": "snap",
     "pel": [
-     26,
-     14
+     16,
+     22
     ],
     "off": [
      30,
@@ -359,8 +360,8 @@
     "t": 0.66,
     "e": "out",
     "pel": [
-     22,
-     12
+     14,
+     20
     ],
     "off": [
      28,
@@ -450,8 +451,8 @@
     "t": 0.5,
     "e": "snap",
     "pel": [
-     26,
-     14
+     16,
+     22
     ],
     "off": [
      30,
@@ -472,8 +473,8 @@
     "t": 0.72,
     "e": "out",
     "pel": [
-     22,
-     12
+     14,
+     20
     ],
     "off": [
      28,
@@ -552,10 +553,11 @@
     "b": {
      "torso": 10,
      "head": 4,
-     "upperarm_f": 150,
-     "forearm_f": -80,
-     "hand_f": 40,
-     "upperarm_n": 4
+     "upperarm_f": 170,
+     "forearm_f": -95,
+     "hand_f": 45,
+     "upperarm_n": 4,
+     "hand_n": -15
     }
    },
    {
@@ -573,9 +575,19 @@
     "b": {
      "torso": 8,
      "head": 3,
-     "upperarm_f": 140,
-     "forearm_f": -72,
-     "hand_f": 36
+     "upperarm_f": 175,
+     "forearm_f": -85,
+     "hand_f": 35,
+     "hand_n": -12
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "io",
+    "b": {
+     "upperarm_f": 90,
+     "forearm_f": -120,
+     "hand_f": 20
     }
    }
   ],
@@ -586,7 +598,7 @@
   "z": [
    [
     0.44,
-    0.95,
+    0.84,
     {
      "01_upperarm_f": 21.5,
      "02_forearm_f": 21.6,
@@ -690,8 +702,8 @@
     "t": 0.6,
     "e": "snap",
     "pel": [
-     30,
-     16
+     20,
+     24
     ],
     "off": [
      40,
@@ -710,8 +722,8 @@
     "t": 0.8,
     "e": "lin",
     "pel": [
-     29,
-     16
+     20,
+     24
     ],
     "off": [
      40,
@@ -819,9 +831,9 @@
     "b": {
      "torso": -6,
      "head": 3,
-     "upperarm_n": -20,
-     "forearm_n": -70,
-     "hand_n": -40
+     "upperarm_n": -25,
+     "forearm_n": -45,
+     "hand_n": -15
     }
    },
    {
@@ -839,9 +851,9 @@
     "b": {
      "torso": -8,
      "head": 3,
-     "upperarm_n": -16,
-     "forearm_n": -62,
-     "hand_n": -60
+     "upperarm_n": -25,
+     "forearm_n": -45,
+     "hand_n": -35
     }
    },
    {
@@ -859,9 +871,9 @@
     "b": {
      "torso": -5,
      "head": 2,
-     "upperarm_n": -18,
-     "forearm_n": -66,
-     "hand_n": -40
+     "upperarm_n": -25,
+     "forearm_n": -45,
+     "hand_n": -15
     }
    },
    {
@@ -879,9 +891,9 @@
     "b": {
      "torso": -5,
      "head": 2,
-     "upperarm_n": -18,
-     "forearm_n": -64,
-     "hand_n": -38
+     "upperarm_n": -25,
+     "forearm_n": -45,
+     "hand_n": -13
     }
    }
   ],
@@ -1047,6 +1059,49 @@
   "still": 0.8,
   "fx": "buff"
  },
+ "en_garde": {
+  "dur": 0.85,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "pel": [
+     -4,
+     10
+    ],
+    "lean": -2,
+    "b": {
+     "torso": -4,
+     "head": 2,
+     "upperarm_n": -20,
+     "forearm_n": 4,
+     "hand_n": -10,
+     "upperarm_f": -10
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "back",
+    "pel": [
+     -4,
+     12
+    ],
+    "lean": -1,
+    "b": {
+     "torso": -3,
+     "head": 2,
+     "upperarm_n": -22,
+     "forearm_n": 4,
+     "hand_n": -12,
+     "upperarm_f": -12
+    }
+   }
+  ],
+  "impact": 0.45,
+  "plant": true,
+  "still": 0.8,
+  "fx": "buff"
+ },
  "slots": {
   "strike": [
    "thrust",
@@ -1072,10 +1127,10 @@
    "salute"
   ],
   "self": [
-   "salute"
+   "en_garde"
   ],
   "focus": [
-   "salute"
+   "en_garde"
   ],
   "dodge": [
    "dodge"

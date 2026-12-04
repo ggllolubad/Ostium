@@ -44,15 +44,13 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 		if set_d.get("floor_props", false):
 			var B: Dictionary = rig.bones()
 			for b in B:
-				if B[b].parent != null and String(B[b].parent).begins_with("hand") and _matches(String(b), LONG_PROPS):
-					_long_props[b] = _far_point(rig, String(b))
+				if B[b].parent == null or _matches(String(b), ["thigh", "shin", "foot", "pelvis", "leg", "toe", "root", "base", "floor", "heap", "mound", "throne"]):
+					continue
+				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
 		for b in set_d.get("floor", []):
 			var lo := -INF
-			for l in rig.rig.layers:
-				if String(l.bone) == b:
-					var t: Array = rig.layer_tex.get(l.name, [])
-					if not t.is_empty() and t[0] != null:
-						lo = max(lo, float(l.pos[1]) + t[0].get_size().y)
+			for c in _art_corners(rig, String(b)):
+				lo = max(lo, (c as Vector2).y)
 			_rest_low[b] = lo
 	return not set_d.is_empty()
 
@@ -113,13 +111,27 @@ func _resolve_groups(rig: BoneRig) -> void:
 					reach.append([b, pow(0.6, _depth(B, nm, REACH)) * _sign(rig, nm, kids)])
 			if not reach.is_empty():
 				break
-		# a long chain (a worm's segments) would add up to a fold: cap the chain's whole turn
-		var total := 0.0
+		# a long chain (a worm's segments) would add up to a fold: cap each chain's whole turn (two claws are two chains)
+		var chains := {}
+		var in_reach := {}
 		for bw in reach:
-			total += abs(float(bw[1]))
-		if total > 1.4:
-			for bw in reach:
-				bw[1] = float(bw[1]) * 1.4 / total
+			in_reach[bw[0]] = true
+		for bw in reach:
+			var top: String = bw[0]
+			var cur: Variant = B[top].parent
+			while cur != null and in_reach.has(cur):
+				top = cur
+				cur = B[cur].parent
+			if not chains.has(top):
+				chains[top] = []
+			chains[top].append(bw)
+		for top in chains:
+			var total := 0.0
+			for bw in chains[top]:
+				total += abs(float(bw[1]))
+			if total > 1.4:
+				for bw in chains[top]:
+					bw[1] = float(bw[1]) * 1.4 / total
 	groups["reach"] = reach
 	var oreach := []
 	if B.has("upperarm_" + o_side):
@@ -286,8 +298,17 @@ func apply(rig: BoneRig, delta: float) -> void:
 	rig.lean = pose.lean
 	rig.squash = 1.0 + pose.sq
 	var held: bool = not act.is_empty() and act.clip.get("hold", false)
+	if plant and not free and _shin_ends.is_empty():
+		for leg in LEGS:
+			var B0: Dictionary = rig.bones()
+			if B0.has(leg[0]) and B0.has(leg[1]) and not B0.has(leg[2]):
+				_shin_ends[leg[0]] = _far_point(rig, leg[1])
+		if _shin_ends.is_empty():
+			_shin_ends["-"] = true
 	if plant and not free:
-		Motion.plant_feet(rig, LEGS, _step_feet(rig, pose, delta, held))
+		# no catch-up step while a blow lands and is held; the feet settle in the recovery
+		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
+		Motion.plant_feet(rig, LEGS, _step_feet(rig, pose, delta, mid_action), _shin_ends)
 	else:
 		feet = {}
 	_hold_grips(rig)
@@ -314,16 +335,8 @@ func _floor(rig: BoneRig) -> void:
 			continue
 		var xf: Transform2D = root * rig.bone_xform(b, {})
 		var low := -INF
-		for l in rig.rig.layers:
-			if String(l.bone) != b:
-				continue
-			var t: Array = rig.layer_tex.get(l.name, [])
-			if t.is_empty() or t[0] == null:
-				continue
-			var p0 := Vector2(l.pos[0], l.pos[1])
-			var sz: Vector2 = t[0].get_size()
-			for c in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
-				low = max(low, (xf * c).y)
+		for c in _art_corners(rig, b):
+			low = max(low, (xf * (c as Vector2)).y)
 		var rest_low: float = _rest_low.get(b, -INF)
 		var limit: float = max(ground_y, rig.offset.y + rest_low * rig.ds)
 		var excess := low - limit
@@ -398,7 +411,7 @@ func _floor_props(rig: BoneRig) -> void:
 		var tip: Vector2 = xf * (_long_props[b] as Vector2)
 		var rest_tip_y: float = rig.offset.y + float((_long_props[b] as Vector2).y) * rig.ds
 		var limit: float = max(ground_y, rest_tip_y)
-		if tip.y <= limit or piv.y >= limit:
+		if tip.y <= limit or piv.y >= limit - 2.0:
 			continue
 		var v := tip - piv
 		var want_y := limit - piv.y
@@ -411,16 +424,18 @@ func _floor_props(rig: BoneRig) -> void:
 		rig.angles[b] = float(rig.angles.get(b, 0.0)) + rad_to_deg(wrapf(best - ang_now, -PI, PI))
 
 var _long_props := {}     # prop bone -> its art's far end at rest (rig px)
+var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without a foot bone
 
 # ------------------------------------------------------------------ gravity on loose things (2026-12-04)
 ## Presets: g = how far gravity pulls the bone back to hanging as drawn (1 = a free pendulum, 0 = carried rigidly),
 ## z = damping ratio, max = the farthest it may swing from where it is carried (degrees), i = how strongly the
 ## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
 const DYN_PRESETS := {
-	"hang": {"g": 1.0, "z": 0.12, "max": 85.0, "i": 1.0, "f": 1.0},     # hourglass on its chain, lanterns, chains
-	"cape": {"g": 0.55, "z": 0.3, "max": 45.0, "i": 1.3, "f": 1.4},     # capes and cloaks
+	"hang": {"g": 1.0, "z": 0.12, "max": 180.0, "i": 1.0, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
+	"panel": {"g": 1.0, "z": 0.3, "max": 90.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
+	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
 	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
-	"sleeve": {"g": 0.85, "z": 0.3, "max": 40.0, "i": 1.0, "f": 1.4},   # hanging sleeves, a held robe panel
+	"sleeve": {"g": 1.0, "z": 0.3, "max": 60.0, "i": 0.8, "f": 1.4},    # hanging sleeves
 	"hair": {"g": 0.6, "z": 0.3, "max": 30.0, "i": 1.0, "f": 1.8},
 	"skirt": {"g": 0.25, "z": 0.55, "max": 12.0, "i": 0.6, "f": 2.6},   # robes and skirts swing a little about the hips
 	"strap": {"g": 0.35, "z": 0.45, "max": 10.0, "i": 0.5, "f": 3.0},   # packs, satchels, aprons, bedrolls
@@ -489,6 +504,36 @@ func _tip(rig: BoneRig, b: String, kids: Dictionary) -> Vector2:
 	if lo == Vector2.INF:
 		return Vector2(B[b].pivot[0], B[b].pivot[1]) + Vector2(0, 20)
 	return (lo + hi) * 0.5
+
+var _corners := {}
+
+## The corners of the opaque part of a bone's art (rig px, at rest), so a transparent margin never counts as art.
+func _art_corners(rig: BoneRig, b: String) -> Array:
+	if _corners.has(b):
+		return _corners[b]
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	for l in rig.rig.layers:
+		if String(l.bone) != b:
+			continue
+		var t: Array = rig.layer_tex.get(l.name, [])
+		if t.is_empty() or t[0] == null:
+			continue
+		var p0 := Vector2(l.pos[0], l.pos[1])
+		var img: Image = t[0].get_image()
+		var r := Rect2(Vector2.ZERO, t[0].get_size())
+		if img != null:
+			if img.is_compressed():
+				img = img.duplicate()
+				img.decompress()
+			r = Rect2(img.get_used_rect())
+		lo = Vector2(min(lo.x, p0.x + r.position.x), min(lo.y, p0.y + r.position.y))
+		hi = Vector2(max(hi.x, p0.x + r.end.x), max(hi.y, p0.y + r.end.y))
+	var out := []
+	if lo != Vector2.INF:
+		out = [lo, Vector2(hi.x, lo.y), Vector2(lo.x, hi.y), hi]
+	_corners[b] = out
+	return out
 
 ## The point of a bone's art farthest from its pivot (rig px, at rest): a weapon's tip, a staff's foot.
 func _far_point(rig: BoneRig, b: String) -> Vector2:
@@ -572,7 +617,7 @@ const STEP_TIME := 0.13
 ## Where each foot should stand this frame. A planted foot stays put (in the figure's space plus its offset, i.e. on
 ## the floor) while the body moves; when it lags too far it lifts and steps to where it belongs, one foot at a time.
 ## Airborne moves (the figure lifted) and falls carry the feet.
-func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, held: bool) -> Dictionary:
+func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) -> Dictionary:
 	var B: Dictionary = rig.bones()
 	var out := {}
 	var stepping := false
@@ -603,7 +648,7 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, held: bool) -> Dic
 				f.anchor = want
 				f.step = {}
 				pos = want
-		elif not stepping and f.anchor.distance_to(want) > STEP_AT:
+		elif not stepping and f.anchor.distance_to(want) > (STEP_AT * 3.0 if hold_steps else STEP_AT):
 			f.step = {"from": f.anchor, "t": 0.0}
 			stepping = true
 		out[o[0]] = pos - pose.off

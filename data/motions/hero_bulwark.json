@@ -115,7 +115,7 @@
     ],
     "sq": 1.0,
     "b": {
-     "torso": 9,
+     "torso": 5,
      "head": 4,
      "upperarm_n": 6,
      "upperarm_f": 6
@@ -130,7 +130,7 @@
     ],
     "sq": 0.985,
     "b": {
-     "torso": 11,
+     "torso": 6,
      "head": 4,
      "upperarm_n": 8,
      "upperarm_f": 8
@@ -442,7 +442,7 @@
      "torso": -18,
      "head": -4,
      "upperarm_n": 100,
-     "forearm_n": 0,
+     "forearm_n": -20,
      "hand_n": -133
     }
    },
@@ -458,7 +458,7 @@
      "torso": -18,
      "head": -4,
      "upperarm_n": 102,
-     "forearm_n": 0,
+     "forearm_n": -20,
      "hand_n": -135
     }
    },
@@ -476,11 +476,11 @@
     "lean": 6,
     "sq": 0.97,
     "b": {
-     "torso": 14,
+     "torso": 18,
      "head": 4,
-     "upperarm_n": -80,
+     "upperarm_n": -50,
      "forearm_n": 0,
-     "hand_n": 127
+     "hand_n": 95
     }
    },
    {
@@ -536,8 +536,8 @@
     "t": 0.55,
     "e": "snap",
     "pel": [
-     20,
-     12
+     12,
+     20
     ],
     "off": [
      40,
@@ -550,7 +550,7 @@
      "head": 4,
      "upperarm_f": -18,
      "forearm_f": -14,
-     "hand_f": -4,
+     "hand_f": 8,
      "door": -14
     }
    },
@@ -558,8 +558,8 @@
     "t": 0.72,
     "e": "lin",
     "pel": [
-     19,
-     12
+     12,
+     19
     ],
     "off": [
      40,
@@ -625,7 +625,7 @@
     "lean": 2,
     "sq": 0.98,
     "b": {
-     "torso": 8,
+     "torso": 4,
      "head": 4,
      "upperarm_f": -8,
      "forearm_f": -6,
@@ -643,7 +643,7 @@
     "lean": 2,
     "sq": 0.985,
     "b": {
-     "torso": 7,
+     "torso": 4,
      "head": 4,
      "upperarm_f": -7,
      "forearm_f": -5,
@@ -667,7 +667,7 @@
      6
     ],
     "off": [
-     -30,
+     -45.0,
      0
     ],
     "b": {
@@ -686,7 +686,7 @@
      14
     ],
     "off": [
-     -30,
+     -45.0,
      0
     ],
     "lean": 1,
@@ -707,12 +707,12 @@
      10
     ],
     "off": [
-     -22,
+     -33.0,
      0
     ],
     "b": {
      "torso": 4,
-     "head": -3
+     "head": -4
     }
    }
   ],
@@ -797,14 +797,15 @@
   "fx": "buff"
  },
  "taunt": {
-  "dur": 0.85,
+  "dur": 0.9,
   "keys": [
    {
     "t": 0.2,
     "e": "out",
     "b": {
-     "upperarm_n": 30,
-     "forearm_n": 20,
+     "upperarm_n": -15,
+     "forearm_n": -10,
+     "hand_n": -50,
      "head": -4
     }
    },
@@ -816,8 +817,9 @@
      4
     ],
     "b": {
-     "upperarm_n": -8,
-     "forearm_n": -6,
+     "upperarm_n": 10,
+     "forearm_n": 5,
+     "hand_n": 50,
      "head": -4,
      "door": 3
     }
@@ -826,8 +828,9 @@
     "t": 0.48,
     "e": "out",
     "b": {
-     "upperarm_n": 30,
-     "forearm_n": 20,
+     "upperarm_n": -15,
+     "forearm_n": -10,
+     "hand_n": -50,
      "head": -4,
      "door": -1
     }
@@ -840,8 +843,9 @@
      4
     ],
     "b": {
-     "upperarm_n": -8,
-     "forearm_n": -6,
+     "upperarm_n": 10,
+     "forearm_n": 5,
+     "hand_n": 50,
      "head": 4,
      "torso": -6,
      "door": 3

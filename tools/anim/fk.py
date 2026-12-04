@@ -72,3 +72,61 @@ if __name__ == "__main__":
             names = [c + s for c in ch]
             if all(n in r.B for n in names):
                 print("bend", names[1], round(Rig.bend(p, *names)), "rest", round(Rig.bend(r.pose({}), *names)))
+
+
+def _ang(v):
+    return math.degrees(math.atan2(v[1], v[0]))
+
+
+def arm(key, side, up, fore, prop=None, hand_dir=None):
+    """Bone offsets that point an arm's upper arm and forearm in screen directions (degrees: 0 toward the foe, 90 down,
+    -90 up, 180 back), as on a torso that is not turned. prop: a held bone to point at `hand_dir` (its art's far end),
+    else the hand keeps its turn relative to the forearm. Saves working out rest angles by hand."""
+    r = _rigs.setdefault(key, Rig(key))
+    B = r.B
+    s = B["upperarm_" + side]["pivot"]; e = B["forearm_" + side]["pivot"]; h = B["hand_" + side]["pivot"]
+    rest_up = _ang((e[0] - s[0], e[1] - s[1]))
+    rest_fore = _ang((h[0] - e[0], h[1] - e[1]))
+    du = _wrap(up - rest_up)
+    df = _wrap(fore - rest_fore - du)
+    out = {"upperarm_" + side: round(du, 1), "forearm_" + side: round(df, 1)}
+    if prop and hand_dir is not None:
+        tip = _tips.setdefault((key, prop), _far(key, prop))
+        p = B[prop]["pivot"]
+        rest_prop = _ang((tip[0] - p[0], tip[1] - p[1]))
+        out["hand_" + side] = round(_wrap(hand_dir - rest_prop - du - df), 1)
+    return out
+
+
+def _wrap(a):
+    return (a + 180) % 360 - 180
+
+
+_rigs, _tips = {}, {}
+
+
+def _far(key, bone):
+    import numpy as np
+    from PIL import Image
+    j = json.load(open(os.path.join(ROOT, "data", "rigs_li", key + ".json")))
+    piv = j["bones"][bone]["pivot"]
+    best, bd = tuple(piv), -1
+    for l in j["layers"]:
+        if l["bone"] != bone:
+            continue
+        a = np.array(Image.open(os.path.join(ROOT, "assets/art/rigs_li", key, l["name"] + ".webp")).convert("RGBA"))[:, :, 3]
+        ys, xs = np.nonzero(a > 128)
+        if not len(xs):
+            continue
+        X, Y = xs + l["pos"][0], ys + l["pos"][1]
+        d = (X - piv[0]) ** 2 + (Y - piv[1]) ** 2
+        i = d.argmax()
+        if d[i] > bd:
+            bd, best = d[i], (float(X[i]), float(Y[i]))
+    return best
+
+
+def where(key, ang, *bones):
+    r = _rigs.setdefault(key, Rig(key))
+    p = r.pose(ang)
+    return {b: tuple(round(x) for x in p[b]) for b in bones}
