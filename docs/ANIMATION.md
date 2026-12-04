@@ -43,7 +43,9 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 Set-level keys: `dyn` (bone -> gravity preset, below), `level` (bone -> how much of its carrier's turn it cancels:
 the Bulwark's door, the Elementalist's sign so its flame burns upward), `floor` (bones lifted so they never sink through
 the floor), `hand` (the bone projectiles leave from), `sway` (foes: drift on unkeyed bones), `grips` (two-handed holds,
-found automatically; `[]` turns them off), `base` (a path's set built on its calling's).
+found automatically; `[]` turns them off, or name them: `[{"prop": "rapier", "side": "f"}]`), `base` (a path's set built on
+its calling's), `swap` (a path plays one clip in place of another its figure cannot: the Executioner has no dagger).
+Ruler sets may also set `floor_props`, `auto_dyn` and `sway` to switch those off where they fight the move.
 A clip can also set `free` (it moves the legs itself: the step) and `hits` (each blow of a flurry).
 
 ## Physics and logic (2026-12-04)
