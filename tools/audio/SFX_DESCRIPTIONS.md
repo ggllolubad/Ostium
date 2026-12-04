@@ -206,8 +206,8 @@ no idle.
 | `hub.building.enter.guesthouse` | Entering the guesthouse: a wooden latch lifts and a light door swings in on warm low talk and laughter, a clink of cups at the end. |
 | `voice.canine.death` | Canine death: a sharp yelp that breaks and sinks into a fading whine. |
 | `voice.elemental.death` | Elemental death: a deep tonal groan collapsing into falling stone and a last hiss of steam. |
-| `voice.hero_male.attack` | A man's effort on a blow: a short clipped shout, not a yell. Used by the Bulwark, Duelist, Elementalist, Alchemist and Vessel. |
-| `voice.hero_female.attack` | A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver. |
-| `voice.human_female.attack` | A woman lashing out: a short, sharp cackle-snarl, the bark of an old witch's laugh. |
+| `voice.hero_male.attack` | A man's effort on a blow: a single hard, angry shouted grunt. Used by the men on physical blows and throws; a man casting a spell (the Elementalist) makes no sound. |
+| `voice.hero_female.attack` | A heroine casting (the Oracle and Hexweaver are casters, not fighters): two syllables of a woman's voice murmured backwards, low and quick; an incantation, not an effort. Plays on every attack they make. |
+| `voice.human_female.attack` | A woman foe lashing out: the hard front of an angry yell, a grown woman's shout, no held scream. |
 | `voice.vermin.idle` | Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small. |
 

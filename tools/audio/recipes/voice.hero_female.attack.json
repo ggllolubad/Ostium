@@ -3,54 +3,100 @@
  "bus": "voice",
  "variants": 4,
  "seed": 450,
- "lufs": -17,
- "note": "A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver.",
+ "lufs": -20,
+ "note": "A heroine casting: two syllables of a woman's voice murmured backwards, low and quick; an incantation, not an effort.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav",
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXFem_British Detective Custom Lines Vocal Female In A World Of Lies And Deception Im The One They Turn To When They Need The Truth B_ESM_AAAGCBFD.wav",
    "gain_db": 0,
    "pitch": [
-    -4,
-    -3
+    -2,
+    -1
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 80
+     "hz": 150
     },
     {
      "fx": "lpf",
-     "hz": 9000
+     "hz": 5000
     },
     {
-     "fx": "lpf",
-     "hz": 6000
+     "fx": "reverse"
     },
     {
      "fx": "env",
-     "attack": 0.015,
-     "hold": 0.2,
-     "decay": 0.14,
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.05,
-     0.42
+     0.82,
+     1.19
     ],
     [
-     0.07,
-     0.44
+     2.36,
+     2.65
     ],
     [
-     0.05,
-     0.4
+     3.14,
+     3.39
     ],
     [
-     0.09,
-     0.46
+     0.17,
+     0.34
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXFem_British Detective Custom Lines Vocal Female In A World Of Lies And Deception Im The One They Turn To When They Need The Truth B_ESM_AAAGCBFD.wav",
+   "gain_db": -2,
+   "pitch": [
+    -2,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.2,
+   "regions": [
+    [
+     1.19,
+     1.52
+    ],
+    [
+     2.64,
+     2.95
+    ],
+    [
+     3.39,
+     3.71
+    ],
+    [
+     0.34,
+     0.62
     ]
    ]
   }
@@ -61,6 +107,13 @@
    "hz": 60
   },
   {
+   "fx": "reverb",
+   "room": 0.35,
+   "damp": 0.6,
+   "wet": 0.2,
+   "dry": 1.0
+  },
+  {
    "fx": "comp",
    "thresh": -18,
    "ratio": 2.5,
@@ -69,7 +122,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.45,
- "fade_out": 0.1,
+ "max_len": 0.75,
+ "fade_out": 0.15,
  "by": "sfx_redo"
 }

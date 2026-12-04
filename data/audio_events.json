@@ -15838,10 +15838,7 @@
    "desc": "human female creature attack vocal",
    "tier": 2,
    "files": [
-    "voice/human_female/attack/attack_01.wav",
-    "voice/human_female/attack/attack_02.wav",
-    "voice/human_female/attack/attack_03.wav",
-    "voice/human_female/attack/attack_04.wav"
+    "voice/human_female/attack/attack_01.wav"
    ],
    "vol_db": -3.0,
    "pitch": [
@@ -15851,7 +15848,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "a54e7de797"
   },
   "voice.human_female.hurt": {
@@ -23823,7 +23820,7 @@
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
    "status": "rendered",
-   "recipe_hash": "1432266ace"
+   "recipe_hash": "e0a77b938c"
   },
   "voice.hero_male.hurt": {
    "bus": "Voice",

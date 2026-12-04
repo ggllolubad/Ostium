@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sfx_rest as s  # noqa: E402
-from sfx_rest import A, L, I, Iv, R, pick, env, hp, lp, REV, G, X  # noqa: E402
+from sfx_rest import A, L, I, Iv, R, pick, env, hp, lp, rv, REV, G, X  # noqa: E402
 
 s.S.update({
     "buckler": G + "344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
@@ -177,6 +177,7 @@ def build():
     round40(B, V, vc)
     round41(B, V, vc)
     round42(B, V, vc)
+    round43(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -252,6 +253,21 @@ def round42(B, V, vc):
         L("v_f_yell", [[0.05, 0.5], [0.08, 0.52], [0.06, 0.48], [0.1, 0.55]], 0, (-7, -5), vc + [lp(5000), env(0.015, 0.25, 0.18)]),
         L("v_fem_creature", [[4.40, 4.85], [2.25, 2.7], [7.37, 7.8], [0.55, 1.0]], -9, (-3, -2), vc + [lp(4000), env(0.01, 0.2, 0.2)])],
         0.55, -17, fade=0.12)
+
+
+def round43(B, V, vc):
+    """Round 42 (Cole): "both female heros arent melee so it doesnt make sense for them to have an effortful sound like
+    theyre swinging a weapon. use female hero 1 for the human female creature attack and revise the hero sound".
+    The Oracle and Hexweaver now voice an incantation as they cast: a woman's spoken syllables run backwards, low and
+    quick, two to a take, with a little room on them. Played on every attack they make (scripts/main.gd)."""
+    s.S["f_lines"] = (G + "Epic Stock Media - AAA Game Character British Female Detective/VOXFem_British Detective Custom Lines "
+                      "Vocal Female In A World Of Lies And Deception Im The One They Turn To When They Need The Truth B_ESM_AAAGCBFD.wav")
+    murmur = [hp(150), lp(5000), REV, env(0.04, 0.1, 0.12)]
+    B["voice.hero_female.attack"] = R("voice.hero_female.attack", [
+        L("f_lines", [[0.82, 1.19], [2.36, 2.65], [3.14, 3.39], [0.17, 0.34]], 0, (-2, -1), murmur),
+        L("f_lines", [[1.19, 1.52], [2.64, 2.95], [3.39, 3.71], [0.34, 0.62]], -2, (-2, -1), murmur, start=0.2)],
+        lufs=-20, max_len=0.75, fade=0.15, chain=[rv(0.35, 0.2)],
+        note="A heroine casting: two syllables of a woman's voice murmured backwards, low and quick; an incantation, not an effort.")
 
 
 if __name__ == "__main__":

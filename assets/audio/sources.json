@@ -4965,7 +4965,7 @@
  },
  "voice.hero_female.attack": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXFem_British Detective Custom Lines Vocal Female In A World Of Lies And Deception Im The One They Turn To When They Need The Truth B_ESM_AAAGCBFD.wav"
   ],
   "synth": []
  },
@@ -5005,7 +5005,6 @@
  },
  "voice.human_female.attack": {
   "sources": [
-   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
    "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
   ],
   "synth": []
