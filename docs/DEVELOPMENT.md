@@ -1,0 +1,67 @@
+# Developing Ostium
+
+A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository is the single home for the game, its content scripts, both art pipelines and the design docs. For what the game is and how to play it, see the [README](../README.md).
+
+## Branches
+
+- `living-ink`: the current game and the default branch. Every push builds the Windows and Mac playtests, publishes them as the [latest release](https://github.com/ggllolubad/ostium/releases/latest) and uploads them to [itch.io](https://lemoncarton.itch.io/ostium) (`.github/workflows/playtest-build.yml`).
+- `main`: the v0.9.0 game as of 2026-11-23 (phase 1 fixes included), with all assets.
+- `rules-v2`: the Combat Rules v2 draft (fixed vigour, Hex, conjunction changes, virtues, afflictions, enemy traits, summons, upgrades, single kits, XP and deck reset) plus the balance simulators and their results. Every rules change is one diff against `main`.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `project.godot`, `scripts/`, `scenes/`, `shaders/`, `tests/` | The Godot project (open this folder in Godot 4.3) |
+| `data/` | Game data the engine reads: cards, heroes, enemies, encounters, worlds, story, run layer, abbey, rigs, lighting |
+| `assets/` | Game-ready art and fonts (PNG/JPG plus Godot `.import` files) |
+| `tools/content/` | Python sources that generate `data/*.json` (`build.py`, `run_content.py`) |
+| `tools/art/`, `tools/audio/` | Art helpers (card art, UI textures, icons) and the sound and music toolchain |
+| `art/grim/` | Legacy ("grim") art pipeline that produced the earlier in-game art |
+| `art/party/` | Living Ink art pipeline (heroes, 285 creatures, rooms, hub), design bible and review notes |
+| `art/legacy_root/` | Older style studies and the shared `gr.js` core |
+| `balance/` | Combat and descent simulators and their reports |
+| `docs/` | Status snapshots, the roadmap, design notes and the README images (`docs/media/`) |
+
+`art/`, `docs/` and `tools/` carry a `.gdignore`, so Godot does not import them.
+
+## Patch notes
+
+`tools/patch_notes.py` writes them during each playtest build, one line per commit since the last build, sorted into sections (cards and balance, story and tutorial, sound and music, art, gameplay and interface) by the files the commit touched. Commits that change nothing shipped in the game (sims, docs, tools, tests) are left out. The commit subject is used unless the commit carries a player-facing line of its own:
+
+```
+Fortify used consistently across heroes and foes
+
+Patch-Note: Foes' Fortify now keeps Block for one action, matching the heroes'.
+```
+
+Repeat `Patch-Note:` for several lines; `Patch-Note: none` leaves a commit out of the notes.
+
+## Regenerating data
+
+```
+cd tools/content
+python3 build.py        # cards, heroes, enemies, encounters, worlds, story
+python3 run_content.py  # run.json (gear, relics, events, talents ...)
+```
+
+The outputs are checked in. Running these on `main` reproduces the committed `data/*.json` exactly.
+
+## Tests (headless)
+
+```
+godot --headless --path . --import
+godot --headless --path . --script res://tests/abbey_test.gd
+```
+
+Also: `road_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
+
+Store and README screenshots come from `tests/shot.gd` (`NOLESSONS=1` hides lesson boxes):
+
+```
+NOLESSONS=1 godot --path . --rendering-driver opengl3 --resolution 1600x1000 --script res://tests/shot.gd -- combat out.png
+```
+
+## Art pipelines
+
+Both pipelines are Node scripts rendered with Playwright (Chromium), plus Python post-processing (Pillow, numpy). Rendered outputs are not committed under `art/`. They regenerate from the scripts, and only the game-ready results live in `assets/`.

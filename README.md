@@ -1,74 +1,119 @@
-# Ostium
+<p align="center">
+  <img src="docs/media/banner.jpg" alt="Ostium: The Abbey of the Threshold" width="100%">
+</p>
 
-A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository is the single home for the game, its content scripts, both art pipelines and the design docs.
+<p align="center">
+  <b>A turn-based roguelike deckbuilder of planned fights and lasting wounds.</b><br>
+  Windows and Mac &nbsp;·&nbsp; 1 to 4 players &nbsp;·&nbsp; In active playtesting
+</p>
 
-## Play the latest build
+<p align="center">
+  <a href="https://lemoncarton.itch.io/ostium"><img alt="Play on itch.io" src="https://img.shields.io/badge/Play_on-itch.io-8c2a1e?style=for-the-badge&logo=itchdotio&logoColor=e8dcc0&labelColor=1a1410"></a>
+  &nbsp;
+  <a href="#download"><img alt="Direct download" src="https://img.shields.io/badge/Direct-download-d6ad52?style=for-the-badge&labelColor=1a1410"></a>
+</p>
+
+---
+
+**Fifteen worlds wait behind the doors of the Abbey of the Threshold: a cathedral kingdom at the bottom of the sea where the bells still ring for the drowned, a forge inside a thunderhead, a heaven torn open by a war of gods. Each one is crowded with things that are no longer human, or never were.**
+
+Ostium is a turn-based roguelike of planned fights and lasting wounds. Take two to four heroes through a door, and in every fight the foes' moves are laid out before you act: what each will do, how hard, and to whom. You set your cards into that plan and watch it play out sequentially. Whatever the worlds do to your heroes comes home with them, to an abbey that can mend most of it, for a price. Kill a world's ruler, carry its Tooth home, and the next door opens.
+
+<p align="center"><img src="docs/media/screenshot_1_combat.jpg" alt="Combat: the company faces the foes, with the Ordo laid out above" width="100%"></p>
+
+## Every blow is written down first
+
+The foes write their part at the end of the **Ordo**, the round's order of battle. The Anchor Brute means to swing at your front rank. The Weeping Nun means to heal whichever foe you hurt worst. Your cards play first, in the order you lay them: cut down the Nun before her tears land, swap your wounded Duelist back a rank and put the Bulwark where the anchor will fall, have the Oracle Delay the Bell-Ringer's toll to next round. Then play the Ordo and watch it resolve, blow by blow.
+
+## Seven callings, six courses
+
+Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one target and they meet in a **Conjunction**. Fire and Toxin Combust; Frost and Water Freeze a foe out of its next action. There are fifteen pairings, and seven callings to work them:
+
+- **The Bulwark** carries a church door for a shield and stands wherever the blow is going.
+- **The Duelist** builds Momentum by acting twice in a row, then spends it on a Finisher.
+- **The Alchemist** throws Stable Fire and Water for anyone's Volatile to set off.
+- **The Elementalist** lays one course on a foe and strikes another across it.
+- **The Hexweaver** lays Hex that blunts every blow and hands the company's ailments to the foes.
+- **The Oracle** reads the foes' intents and Delays the one that would have broken you.
+- **The Vessel** lets the company's courses settle on its skin, then gives them back where they hurt most.
+
+Over 600 cards belong to the callings, and each calling splits into three paths at level 4.
+
+<p align="center"><img src="docs/media/screenshot_4_spoils.jpg" alt="Spoils after a fight: choosing new cards for a hero" width="100%"></p>
+
+## Five ways down
+
+Take a commission from the Prior's board, pack bread and candles, and go down. Only a Hunt opens doors; the other shapes are where you find what a Hunt needs.
+
+- **The Hunt**: thirteen layers to a ruler's seat. Its Tooth is the only key to the next door.
+- **The Long Road**: twenty layers of pilgrim road to a sealed reliquary. Few camps, many strangers, and the bread and candles run short long before the end.
+- **The Purge**: ten layers in which nearly every room is a fight, ending in a gauntlet.
+- **The Delve**: the world's underside, with no light but what you carry. Only the next room shows, and every step burns a candle.
+- **The Escort**: a pilgrim shelters behind your rearmost hero for ten layers, and every wound that hero takes costs the pilgrim heart.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/screenshot_5_prepare.jpg" alt="Preparing a descent: commission, company and supplies"></td>
+    <td width="50%"><img src="docs/media/screenshot_6_map.jpg" alt="The descent map, drawn in ink"></td>
+  </tr>
+</table>
+
+## The wounds come home
+
+Stress carries over between fights and between descents. At 100 stress a hero's resolve is tested: steady heroes find a virtue, and the rest let the world in, as an affliction in their deck. At no health a hero stands at **Death's Door**, where each further hit spends **Grit** until one more fells them, and reaching the Door at all leaves an injury that lasts until treated. The fallen come home **Shattered** and sit out two descents unless they are mended. Go hungry, and every hero takes stress; let the candles run out, and you walk in the dark, where the foes grow stronger.
+
+Every hero came to the abbey for a reason, with a rule of its own. Vengeance hits harder, but each descent starts with them already strained; a debtor earns ostia every time they come home.
+
+## The Abbey of the Threshold
+
+Between descents, the keepers put the company back together. Sister Wenna sets bones and eases stress with vinegar and smoke. Mother Hild tempers gear and sets runes over coal from the Storm Foundry, which never goes out. Spend the order's ostia on the abbey itself, from more beds in the Guesthouse to an altar that lets the company carry another relic.
+
+<p align="center"><img src="docs/media/screenshot_2_garth.jpg" alt="The abbey courtyard, home between descents" width="100%"></p>
+
+## Fifteen worlds in five acts
+
+From The Waters Below to The Hollow Heaven, each world leads to the next, and close to 300 foes live between them: brimstone miners who stopped breathing long ago, a war fleet frozen mid-battle with its crews still at their posts, astronomers who tried to stop time and mostly succeeded. When the last door is open, the story comes back to the abbey, and to what waits behind its own high altar.
+
+## Play together
+
+Up to four players can share one company. Open your abbey's gate, and friends walk into your courtyard, take heroes and plan a single Ordo with you.
+
+## Playtest
+
+Ostium is in active playtesting and changes often. Install it with the [itch app](https://itch.io/app), and it updates itself whenever a new build is out. Your saves are kept outside the game folder, so updates never touch them. New players can learn combat in the crypt beneath the church, and each keeper explains their room the first time you step inside.
+
+<p align="center"><img src="docs/media/screenshot_3_crypt.jpg" alt="The crypt beneath the church, where new players learn combat" width="100%"></p>
+
+## Download
 
 **Recommended: [play Ostium on itch.io](https://lemoncarton.itch.io/ostium).** Install it through the [itch app](https://itch.io/app) and it updates itself whenever a new build comes out: no re-downloading, no deleting old copies.
 
-Or download it directly:
+Or download the latest build directly:
 
-- **Windows: [Download Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe)** and run it. If your browser blocks .exe downloads, use **[Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip)** instead.
-- **Mac: [Download Ostium_mac.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_mac.zip)**, unzip it and open Ostium.app (Intel and Apple Silicon). The app is not notarized by Apple, so the first launch is blocked: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** beside Ostium (on macOS 14 and older, right-click Ostium.app and choose Open). After that it opens normally.
+| Platform | Download | First launch |
+|---|---|---|
+| **Windows** | [Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe) (or [Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip) if your browser blocks .exe files) | If Windows warns the app is unrecognised, choose **More info**, then **Run anyway**. |
+| **Mac** (Intel and Apple Silicon) | [Ostium_mac.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_mac.zip), unzip and open Ostium.app | The app is not notarized, so the first launch is blocked: open **System Settings > Privacy & Security** and click **Open Anyway** beside Ostium (on macOS 14 and older, right-click Ostium.app and choose **Open**). |
 
-- It is rebuilt automatically from `living-ink` after every change, so this link is always the newest version.
-- To try every calling and world, turn on **Debug: unlock all** on the doors screen.
-- Saves (progress, the current descent and settings) are in `Saved Games\Ostium` in your Windows user folder, or `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
-- Windows may warn that the app is unrecognised; choose "More info", then "Run anyway". To skip that, right-click the downloaded file, choose Properties, tick Unblock, then OK.
-- When a newer build is out, the game says so on the title screen and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
+- Saves live in `Saved Games\Ostium` on Windows and `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
+- To try every calling and world straight away, turn on **Debug: unlock all** on the doors screen.
+- When a newer build is out, the title screen says so and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 
-## Patch notes
+## Controls
 
-`tools/patch_notes.py` writes them during each playtest build, one line per commit since the last build, sorted into sections (cards and balance, story and tutorial, sound and music, art, gameplay and interface) by the files the commit touched. Commits that change nothing shipped in the game (sims, docs, tools, tests) are left out. The commit subject is used unless the commit carries a player-facing line of its own:
-
-```
-Fortify used consistently across heroes and foes
-
-Patch-Note: Foes' Fortify now keeps Block for one action, matching the heroes'.
-```
-
-Repeat `Patch-Note:` for several lines; `Patch-Note: none` leaves a commit out of the notes.
-
-## Layout
-
-| Path | What it is |
+| Key | Action |
 |---|---|
-| `project.godot`, `scripts/`, `scenes/`, `shaders/`, `tests/` | The Godot project (open this folder in Godot 4.3) |
-| `data/` | Game data the engine reads: cards, heroes, enemies, encounters, worlds, story, run layer, abbey, rigs, lighting |
-| `assets/` | Game-ready art and fonts (PNG/JPG plus Godot `.import` files) |
-| `tools/content/` | Python sources that generate `data/*.json` (`build.py`, `run_content.py`) |
-| `art/grim/` | Legacy ("grim") art pipeline that produced the current in-game art |
-| `art/party/` | Living Ink art pipeline (new heroes, 285 creatures, rooms, hub), design bible and review notes |
-| `art/legacy_root/` | Older style studies and the shared `gr.js` core |
-| `balance/` | Combat and descent simulators (on the `rules-v2` branch) |
-| `docs/` | Status snapshots and design notes |
+| **Mouse** | Everything |
+| **1 to 4** | Choose a hero in combat |
+| **Enter / Space** | Play the Ordo |
+| **Backspace / Ctrl+Z** (Cmd+Z on Mac) | Take back the last card |
+| **G / L** | Conjunctions / Chronicle |
+| **Esc** | Close a panel; in the courtyard, back to the title |
+| **F11 / Alt+Enter** (Cmd+Ctrl+F on Mac) | Fullscreen or windowed |
 
-`art/`, `docs/` and `tools/` carry a `.gdignore`, so Godot does not import them.
+---
 
-## Branches
-
-- `main`: the v0.9.0 game as of 2026-11-23 (phase 1 fixes included), with all assets.
-- `rules-v2`: the Combat Rules v2 draft (fixed vigour, Hex, conjunction changes, virtues, afflictions, enemy traits, summons, upgrades, single kits, XP and deck reset) plus the balance simulators and their results. Every rules change is one diff against `main`.
-
-## Regenerating data
-
-```
-cd tools/content
-python3 build.py        # cards, heroes, enemies, encounters, worlds, story
-python3 run_content.py  # run.json (gear, relics, events, talents ...)
-```
-
-The outputs are checked in. Running these on `main` reproduces the committed `data/*.json` exactly.
-
-## Tests (headless)
-
-```
-godot --headless --path . --import
-godot --headless --path . --script res://tests/abbey_test.gd
-```
-
-Also: `road_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
-
-## Art pipelines
-
-Both pipelines are Node scripts rendered with Playwright (Chromium), plus Python post-processing (Pillow, numpy). Rendered outputs are not committed under `art/`. They regenerate from the scripts, and only the game-ready results live in `assets/`.
+<p align="center">
+  <i>Made by Grey Lantern Productions.</i><br>
+  <sub>Built with Godot 4.3. Working on the game? See <a href="docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> for the repository layout, branches, patch notes, tests and pipelines.</sub>
+</p>
