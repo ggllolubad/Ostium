@@ -34,6 +34,24 @@
   "ui.hover": {
    "files": [],
    "status": "removed"
+  },
+  "element.apply.fire": {
+   "desc": "fire course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.apply.frost": {
+   "desc": "frost course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.apply.lightning": {
+   "desc": "lightning course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.apply.water": {
+   "desc": "water course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.apply.toxin": {
+   "desc": "toxin course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.apply.void": {
+   "desc": "void course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
   }
  },
  "worlds": {},

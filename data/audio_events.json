@@ -1436,7 +1436,7 @@
   },
   "element.apply.fire": {
    "bus": "SFX",
-   "desc": "fire course stacks land on a unit",
+   "desc": "fire course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/fire/fire_01.wav"
@@ -1454,7 +1454,7 @@
   },
   "element.apply.frost": {
    "bus": "SFX",
-   "desc": "frost course stacks land on a unit",
+   "desc": "frost course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/frost/frost_03.wav"
@@ -1472,7 +1472,7 @@
   },
   "element.apply.lightning": {
    "bus": "SFX",
-   "desc": "lightning course stacks land on a unit",
+   "desc": "lightning course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/lightning/lightning_04.wav"
@@ -1490,7 +1490,7 @@
   },
   "element.apply.water": {
    "bus": "SFX",
-   "desc": "water course stacks land on a unit",
+   "desc": "water course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/water/water_01.wav"
@@ -1508,7 +1508,7 @@
   },
   "element.apply.toxin": {
    "bus": "SFX",
-   "desc": "toxin course stacks land on a unit",
+   "desc": "toxin course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/toxin/toxin_04.wav"
@@ -1526,7 +1526,7 @@
   },
   "element.apply.void": {
    "bus": "SFX",
-   "desc": "void course stacks land on a unit",
+   "desc": "void course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)",
    "tier": 1,
    "files": [
     "element/apply/void/void_02.wav"
