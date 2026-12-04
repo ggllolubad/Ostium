@@ -10,6 +10,7 @@ Or download the exe directly: **[Download Ostium.exe](https://github.com/ggllolu
 
 - It is rebuilt automatically from `living-ink` after every change, so this link is always the newest version.
 - To try every calling and world, turn on **Debug: unlock all** on the doors screen.
+- Saves (progress, the current descent and settings) are in `Saved Games\Ostium` in your Windows user folder; **Settings > Open save folder** opens it. Updates never touch them.
 - Windows may warn that the app is unrecognised; choose "More info", then "Run anyway". To skip that, right-click the downloaded file, choose Properties, tick Unblock, then OK.
 - When a newer build is out, the game says so on the title screen and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 

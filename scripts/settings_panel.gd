@@ -155,10 +155,18 @@ func _build() -> void:
 		y += 44
 	var c := Button.new()
 	c.text = "Close"
-	c.position = Vector2(200, y + 24)
+	c.position = Vector2(40, y + 24)
 	c.size = Vector2(160, 44)
 	c.pressed.connect(queue_free)
 	sheet.add_child(c)
+	# where the saves are: opens the folder in Explorer (2026-12-03)
+	var sf := Button.new()
+	sf.text = "Open save folder"
+	sf.tooltip_text = "Your progress, current descent and settings:\n" + SaveIO.folder()
+	sf.position = Vector2(220, y + 24)
+	sf.size = Vector2(300, 44)
+	sf.pressed.connect(func(): OS.shell_open(SaveIO.folder()))
+	sheet.add_child(sf)
 
 ## Ink on parchment: a thin brown groove, the filled part in the sheet's red, a round red grabber.
 static func _style_slider(s: HSlider) -> void:

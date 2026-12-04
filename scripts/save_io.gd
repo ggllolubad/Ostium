@@ -5,10 +5,56 @@ extends RefCounted
 ## the .bak (or a finished .tmp) when the main file is missing or will not parse.
 
 ## Every save path is relative to this folder. Tests point it somewhere else so they never touch a player's saves.
+## Exported Windows builds move it to the player's Saved Games\Ostium on first use (see _settle).
 static var dir := "user://"
+static var _settled := false
+
+## The files that make up a player's saves (each may have .bak / .tmp beside it).
+const FILES := ["meta.json", "run.json", "settings.json"]
 
 static func path(file: String) -> String:
+	if not _settled:
+		_settle()
 	return dir.path_join(file)
+
+## The save folder as a real path on disk, for showing it to the player.
+static func folder() -> String:
+	if not _settled:
+		_settle()
+	var p := ProjectSettings.globalize_path(dir)
+	return p.replace("/", "\\") if OS.has_feature("windows") else p
+
+## Saves live where players look for them (Cole, 2026-12-03): %USERPROFILE%\Saved Games\Ostium, the Windows folder
+## for game saves, instead of AppData\Roaming\Godot\app_userdata\Ostium. The first time, saves are copied over from
+## the old folder (left there untouched as a backup). Only exported Windows builds move; the editor and tests keep
+## user://, and a folder that cannot be made or written keeps user:// too.
+static func _settle() -> void:
+	_settled = true
+	if dir != "user://" or not OS.has_feature("windows") or not OS.has_feature("template"):
+		return
+	var home := OS.get_environment("USERPROFILE")
+	if home == "":
+		return
+	var target := home.path_join("Saved Games").path_join("Ostium")
+	if not DirAccess.dir_exists_absolute(target) and DirAccess.make_dir_recursive_absolute(target) != OK:
+		return
+	var probe := target.path_join(".write_test")
+	var f := FileAccess.open(probe, FileAccess.WRITE)
+	if f == null:
+		return
+	f.close()
+	DirAccess.remove_absolute(probe)
+	var fresh := true
+	for n in FILES:
+		if exists(target.path_join(n)):
+			fresh = false
+	if fresh:   # first run here: bring the whole set over, so a run never pairs with someone else's progress
+		for n in FILES:
+			for ext in ["", ".bak", ".tmp"]:
+				var old := ProjectSettings.globalize_path("user://" + n + ext)
+				if FileAccess.file_exists(old):
+					DirAccess.copy_absolute(old, target.path_join(n + ext))
+	dir = target
 
 ## Writes text atomically. Returns false (and logs why) if any step fails; the previous file is then left intact.
 static func write_text(p: String, text: String) -> bool:
