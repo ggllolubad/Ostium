@@ -13,8 +13,6 @@ uniform float rim = 0.14;
 uniform float ink_w = 1.8;          // px of extra outline
 uniform vec4 ink : source_color = vec4(0.07, 0.05, 0.04, 1.0);
 
-float A(sampler2D t, vec2 uv) { return texture(t, uv).a; }
-
 void fragment() {
 	vec2 ps = TEXTURE_PIXEL_SIZE;
 	vec4 c = texture(TEXTURE, UV);
@@ -22,7 +20,7 @@ void fragment() {
 		float mx = 0.0;
 		for (int i = 0; i < 12; i++) {
 			float t = 6.2831853 * float(i) / 12.0;
-			mx = max(mx, A(TEXTURE, UV + vec2(cos(t), sin(t)) * ink_w * ps));
+			mx = max(mx, texture(TEXTURE, UV + vec2(cos(t), sin(t)) * ink_w * ps).a);
 		}
 		COLOR = vec4(ink.rgb, smoothstep(0.35, 0.7, mx) * (1.0 - c.a));
 	} else {
@@ -33,10 +31,10 @@ void fragment() {
 		vec2 away = -normalize(light_dir);
 		float out_n = 0.0;
 		for (int i = 1; i <= 4; i++) {
-			out_n += 1.0 - A(TEXTURE, UV + away * shade_w * (float(i) / 4.0) * ps);
+			out_n += 1.0 - texture(TEXTURE, UV + away * shade_w * (float(i) / 4.0) * ps).a;
 		}
 		out_n /= 4.0;
-		float lit = 1.0 - A(TEXTURE, UV + normalize(light_dir) * 2.5 * ps);
+		float lit = 1.0 - texture(TEXTURE, UV + normalize(light_dir) * 2.5 * ps).a;
 		rgb *= 1.0 - shade * out_n;
 		rgb += rim * lit * vec3(1.0, 0.92, 0.8);
 		COLOR = vec4(clamp(rgb, 0.0, 1.0), 1.0);

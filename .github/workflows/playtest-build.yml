@@ -89,5 +89,11 @@ jobs:
           if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping itch.io"; exit 0; fi
           curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler
-          mkdir -p dist/itch && cp dist/Ostium.exe dist/itch/
-          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          # itch gets the exe and the game data as two files (the plain engine exe loads Ostium.pck beside it), so the
+          # app's updates download only the data that changed instead of the whole all-in-one exe
+          mkdir -p dist/itch
+          cp ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/windows_release_x86_64.exe dist/itch/Ostium.exe
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
+          test -s dist/itch/Ostium.pck
+          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" || {
+            echo "::warning::itch.io upload failed (see the butler output above); the GitHub release is unaffected"; exit 0; }
