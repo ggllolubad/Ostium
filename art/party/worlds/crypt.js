@@ -426,16 +426,15 @@ function votiveSkull() {
   // the floor under it, lit by its fire
   { const gid = f.id('fp'); f.defs.push(`<radialGradient id="${gid}"><stop offset="0" stop-color="#ff8a30" stop-opacity="0.22"/><stop offset="0.6" stop-color="#ff8a30" stop-opacity="0.05"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>`); f.raw(`<g class="glow"><ellipse cx="300" cy="${gy}" rx="200" ry="26" fill="url(#${gid})"/></g>`); }
   const FIRE = (o = {}) => Object.assign({ fill: '#c8401a', shadow: '#6a1408', light: '#f07a28', shade: 0.3, inkW: 1.7, inkHeavy: 2.4, maxShade: 8, cast: false, hatch: false, grime: false, gritOp: 0 }, o);
-  // a tongue of fire: S-curved, forked uneven tip, leaning; oxblood edge, burnt amber, a straw core near its root
+  // a tongue of fire, drawn like the light licks over the head (Cole: the same look throughout): a soft see-through
+  // orange body, a pale gold heart, a thin oxblood edge on one side only; S-curved, leaning; o.op its strength
   const fireT = (p, h, w, lean, o = {}) => {
-    const sk = o.s ?? 1, X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.3) * w * 0.35 * sk, p[1] + v * h];
-    const outer = [X0(-0.5, 0), X0(-0.56, -0.22), X0(-0.42, -0.48), X0(-0.3, -0.72), [...X0(-0.22, -0.9), 1], X0(-0.06, -0.82), [...X0(0.02, -1.0), 1], X0(0.1, -0.8), X0(0.26, -0.56), X0(0.44, -0.3), X0(0.5, -0.08), [...X0(0, 0.08), 1]];
-    f.part(outer, FIRE({ fill: o.col || '#8a2c14', shadow: '#3a0e08', light: '#b84a1c', inkW: 1.1, inkHeavy: 1.5 }));
-    f.flat([X0(-0.38, -0.02), X0(-0.4, -0.24), X0(-0.28, -0.48), X0(-0.14, -0.7), X0(0.0, -0.8), X0(0.08, -0.6), X0(0.26, -0.38), X0(0.36, -0.12), X0(0.22, 0.03)], o.mid || '#cc5e1e');
-    f.flat([X0(-0.24, -0.02), X0(-0.24, -0.2), X0(-0.12, -0.4), X0(0.0, -0.5), X0(0.1, -0.34), X0(0.2, -0.12), X0(0.08, 0.04)], o.hot || '#eea24a');
-    f.flat([X0(-0.1, 0), X0(-0.1, -0.12), X0(0.0, -0.2), X0(0.08, -0.1), X0(0.04, 0.03)], '#f6d890');
-    for (let k = 0; k < 6; k++) { const v = -0.12 - k * 0.11; f.line([X0(-0.5 + k * 0.03, v), X0(-0.36 + k * 0.03, v - 0.06)], 1, '#2a0c08', { op: 0.55 }); }
-    if (o.flick) { const t = X0(0.04, -1.16); f.part([add(t, [-4, 6]), [...add(t, [0, -10]), 1], add(t, [4, 6])], FIRE({ fill: '#7a2a14', inkW: 0.9 })); }
+    const op = o.op ?? 0.8, sk = o.s ?? 1, X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.4) * w * 0.3 * sk, p[1] + v * h];
+    const ol = [X0(-0.5, 0), X0(-0.5, -0.3), X0(-0.3, -0.62), [...X0(-0.14, -0.86), 1], X0(0.02, -1.0), [...X0(0.12, -0.8), 1], X0(0.34, -0.5), X0(0.5, -0.2), [...X0(0, 0.08), 1]];
+    f.raw(`<path d="${E.smooth(ol)}" fill="#f08a30" opacity="${op}"/>`);
+    f.raw(`<path d="${E.smooth([X0(-0.28, -0.02), X0(-0.24, -0.36), X0(-0.04, -0.66), X0(0.16, -0.4), X0(0.26, -0.08)])}" fill="#ffd27a" opacity="${(op * 0.9).toFixed(2)}"/>`);
+    f.raw(`<path d="${E.smooth([X0(-0.12, 0), X0(-0.1, -0.18), X0(0.02, -0.3), X0(0.1, -0.16), X0(0.1, 0)])}" fill="#fff2c8" opacity="${(op * 0.7).toFixed(2)}"/>`);
+    f.line([X0(-0.5, -0.04), X0(-0.42, -0.4), X0(-0.16, -0.84), X0(0.02, -1.0)], 1.1, '#8a2c14', { op: op * 0.8 });
   };
   // ---- the fire it rides on (Cole, 2026-12-03): it pours out of the back of the skull, the occiput and the base behind
   // the ear, and rises, nothing burning downward; what keeps it in the air is this fire. Drawn behind the skull here, and again in front over its back third (below).
@@ -516,21 +515,14 @@ function votiveSkull() {
   f.bone('flare');
   f.raw('<g class="em">');
   const wrapIn = [[-0.36, -0.74], [-0.5, -0.46], [-0.56, -0.1], [-0.5, 0.26], [-0.36, 0.58], [-0.2, 0.88]], wrapOut = [[-0.26, 0.96], [-0.62, 0.84], [-0.96, 0.44], [-1.06, 0.0], [-0.96, -0.46], [-0.66, -0.84]];
-  f.part(Fk([...wrapIn, ...wrapOut].map((q, i) => i === 7 || i === 9 ? [...q, 1] : q)), FIRE({ fill: '#8a2c14', shadow: '#3a0e08', light: '#b84a1c', inkW: 1.1, inkHeavy: 1.5 }));
-  f.flat(Fk([[-0.46, -0.62], [-0.62, -0.3], [-0.66, 0.06], [-0.6, 0.4], [-0.44, 0.7], [-0.5, 0.9], [-0.8, 0.56], [-0.92, 0.0], [-0.82, -0.5]]), '#cc5e1e');
-  f.flat(Fk([[-0.62, -0.36], [-0.74, 0.0], [-0.7, 0.36], [-0.56, 0.62], [-0.76, 0.44], [-0.84, 0.0], [-0.78, -0.3]]), '#eea24a');
-  f.flat(Fk([[-0.7, -0.1], [-0.76, 0.1], [-0.72, 0.3], [-0.78, 0.2]]), '#f6d890');
+  f.raw(`<path d="${E.smooth(Fk([...wrapIn, ...wrapOut]))}" fill="#f08a30" opacity="0.72"/>`);
+  f.raw(`<path d="${E.smooth(Fk([[-0.5, -0.5], [-0.62, -0.1], [-0.56, 0.34], [-0.42, 0.66], [-0.66, 0.6], [-0.84, 0.1], [-0.76, -0.4]]))}" fill="#ffd27a" opacity="0.62"/>`);
+  f.line(Fk([[-0.66, -0.84], [-0.96, -0.46], [-1.06, 0.0], [-0.96, 0.44], [-0.62, 0.84]]), 1.1, '#8a2c14', { op: 0.6 });
   for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 120, 52, -0.08, 1], [-0.72, -0.08, 150, 56, -0.12, -1], [-0.64, 0.36, 160, 52, -0.14, 1], [-0.46, -0.74, 84, 40, -0.02, -1], [-0.42, 0.74, 170, 48, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // thin, light flame licking up over the side of the skull, the temple, the cheek's arch and the crown (never over the
   // face): see-through tongues so the bone shows through them and the whole head reads as engulfed
-  const lick = (p, h, w, lean, op) => {
-    const X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.4) * w * 0.3, p[1] + v * h];
-    const o = [X0(-0.5, 0), X0(-0.5, -0.3), X0(-0.3, -0.62), [...X0(-0.14, -0.86), 1], X0(0.02, -1.0), [...X0(0.12, -0.8), 1], X0(0.34, -0.5), X0(0.5, -0.2), [...X0(0, 0.08), 1]];
-    f.raw(`<path d="${E.smooth(o)}" fill="#f08a30" opacity="${op}"/>`);
-    f.raw(`<path d="${E.smooth([X0(-0.28, -0.02), X0(-0.24, -0.36), X0(-0.04, -0.66), X0(0.16, -0.4), X0(0.26, -0.08)])}" fill="#ffd27a" opacity="${op * 0.9}"/>`);
-    f.line([X0(-0.5, -0.04), X0(-0.42, -0.4), X0(-0.16, -0.84), X0(0.02, -1.0)], 1.1, '#8a2c14', { op: op * 0.8 });
-  };
+  const lick = (p, h, w, lean, op) => fireT(p, h, w, lean, { op });
   for (const [u, v, h, w, ln, op] of [[-0.36, 0.5, 120, 46, -0.12, 0.5], [-0.14, 0.46, 90, 40, -0.08, 0.42], [-0.5, 0.1, 140, 50, -0.1, 0.48], [-0.3, -0.18, 110, 44, -0.06, 0.4], [-0.44, -0.52, 100, 42, -0.04, 0.45], [-0.12, -0.6, 70, 34, 0.0, 0.36], [0.06, 0.62, 70, 30, -0.05, 0.34], [-0.2, 0.86, 90, 36, -0.1, 0.42], [0.1, -0.36, 80, 34, -0.04, 0.34], [0.38, -0.62, 64, 28, 0.0, 0.3], [-0.3, 1.16, 100, 38, -0.1, 0.4], [0.62, -0.5, 56, 24, 0.02, 0.28]]) lick(at(u, v), h, w, ln, op);
   // its light on the bone just in front of the fire
   f.bone('skull');
