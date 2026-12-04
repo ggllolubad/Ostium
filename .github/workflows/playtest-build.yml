@@ -77,3 +77,15 @@ jobs:
             --title "Ostium playtest (latest)" \
             --notes-file "$RUNNER_TEMP/release_notes.md"
  
+
+      # The same exe goes to itch.io (lemoncarton.itch.io/ostium), where the itch app keeps installs current and
+      # downloads only what changed. Skipped until the repo has a BUTLER_API_KEY secret (an itch.io API key).
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping itch.io"; exit 0; fi
+          curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler
+          mkdir -p dist/itch && cp dist/Ostium.exe dist/itch/
+          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"

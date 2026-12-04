@@ -3,7 +3,7 @@ extends Node
 ## build is the exe itself, so its commit stamps the build. On launch this fetches the same file from the latest
 ## GitHub release; if the newest build there is a different commit, a newer build is out, and the title screen
 ## shows the notes of every build since this one with a Download button. Exes without the notes (the editor, local
-## exports, a future Steam build, which Steam updates itself) never check. Offline: nothing shows, nothing waits.
+## exports, a future Steam build, which Steam updates itself, and itch-app installs, which the app updates) never check. Offline: nothing shows, nothing waits.
 
 const REMOTE_NOTES := "https://github.com/ggllolubad/ostium/releases/latest/download/patch_notes.json"
 const RELEASE_PAGE := "https://github.com/ggllolubad/ostium/releases/latest"
@@ -15,6 +15,9 @@ var _shown := false
 
 func _ready() -> void:
 	if OS.has_feature("editor"):
+		return
+	# installed by the itch app (it leaves a receipt beside the exe): the app updates the game itself
+	if FileAccess.file_exists(OS.get_executable_path().get_base_dir().path_join(".itch/receipt.json.gz")):
 		return
 	var mine := PatchNotes.local_builds()
 	if mine.is_empty() or String(mine[0].get("commit", "")) == "":
