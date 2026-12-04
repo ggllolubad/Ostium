@@ -780,7 +780,6 @@ const SHEET_R := 1480.0
 const FOOT_Y := 830.0
 const FOOT_R := Vector2(1260, 830)
 
-## The big red lacquer button that moves the run on.
 ## A button set as a quiet text link on the dark church wall: cream small capitals, gold under the cursor.
 func _quiet(b: Button, right := false) -> void:
 	b.flat = true
@@ -794,6 +793,7 @@ func _quiet(b: Button, right := false) -> void:
 	b.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.85))
 	b.add_theme_constant_override("outline_size", 6)
 
+## The big red lacquer button that moves the run on.
 func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 	var b := _btn(text, pos, sz, cb)
 	b.add_theme_font_size_override("font_size", 24)
@@ -1367,32 +1367,137 @@ func show_event(n: Dictionary) -> void:
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
 	Tutor.offer.call_deferred("event")
-	_illumination(Vector2(200, 196), Vector2(1200, 300))
+	_story_art(_room_art(), STORY_ART_POS, STORY_ART_SIZE)
 	# the event opens with an illuminated initial, and is written onto the page
-	var t := _rich("[i]" + UiFlair.initial(e.text, 54) + "[/i]", Vector2(660, 216), Vector2(710, 260), 23)
-	(func(): if is_instance_valid(t): t.position.y = 216 + max(0.0, (260.0 - t.get_content_height()) / 2.0)).call_deferred()
+	var t := _rich("[i]" + UiFlair.initial(e.text, 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 230), 24)
 	UiFlair.write_in(t, 1.1, 0.25)
-	var y := 540
+	_page_rule(Vector2(STORY_X, 440))
+	var y := 468.0
 	for o in e.options:
 		var ok := Run.option_ok(o)
-		var b := _btn(o.label, Vector2(350, y), Vector2(900, 58), func(): _resolve_option(n, o))
-		b.disabled = not ok
-		b.add_theme_font_size_override("font_size", 20)
-		y += 72
+		_slip(String(o.label), Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
+		y += 96.0
 
 func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 	var res := Run.apply_option(o)
 	_writ(Run.event_for(n).title, Run.world_name(), "", "event")
-	_illumination(Vector2(200, 196), Vector2(1200, 300))
-	var t := _lbl(res.text, Vector2(660, 216), Vector2(710, 260), 23, UiStyle.font_it)
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_story_art(_room_art(), STORY_ART_POS, STORY_ART_SIZE)
+	var t := _rich("[i]" + String(res.text) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 260), 24)
+	UiFlair.write_in(t, 0.9, 0.1)
 	if not res.notes.is_empty():
-		_lbl(" \u00b7 ".join(res.notes), Vector2(200, 540), Vector2(1200, 70), 21, UiStyle.font_sc, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_page_rule(Vector2(STORY_X, 470))
+		var lines := []
+		for nt in res.notes:
+			lines.append(_with_icons(String(nt)))
+		_rich("[color=#7a2a1a]" + "\n".join(lines) + "[/color]", Vector2(STORY_X, 496), Vector2(STORY_W, 150), 21)
 	if res.get("fight", false):
 		n.type = "combat"
-		_go("Fight", Vector2(600, 660), Vector2(400, 70), func(): _fight(n))
+		_go("Fight", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _fight(n))
 	else:
-		_go("Onward", Vector2(600, 660), Vector2(400, 70), func(): _done_node(""))
+		_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _done_node(""))
+
+## The story page shared by events, shrines and field camps (2026-12-04: they were wide bars on empty parchment): a
+## large framed illustration on the left, the text set like a page on the right, each choice a slip with its name in
+## small capitals and what it costs or gives beneath, with icons.
+const STORY_ART_POS := Vector2(140, 186)
+const STORY_ART_SIZE := Vector2(600, 540)
+const STORY_X := 790.0
+const STORY_W := 680.0
+
+## The current room's far painting (the world's own art), for the story page.
+func _room_art() -> String:
+	var wk: String = String(Run.r.get("world", hub_world)) if not Run.r.is_empty() else hub_world
+	var rooms: Array = Data.WORLDS[wk].rooms
+	var at = Run.r.get("at", 0) if not Run.r.is_empty() else 0
+	var room: String = rooms[int(at) % rooms.size()] if typeof(at) == TYPE_INT else rooms[0]
+	var p := "res://assets/art/rooms/%s_far.webp" % room
+	return p if ResourceLoader.exists(p) else "res://assets/art/rooms/%s_far.png" % room
+
+## A framed illustration: the picture cropped to the frame, a thin ink border and a darker keyline inside it.
+func _story_art(path: String, pos: Vector2, sz: Vector2) -> void:
+	_panel(pos - Vector2(14, 14), sz + Vector2(28, 28))
+	var pic := _tex(path, pos, sz)
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.clip_contents = true
+	for k in [[0.0, 2.5, UiStyle.INK], [5.0, 1.0, Color(UiStyle.INK, 0.5)]]:
+		var fr := ReferenceRect.new()
+		fr.border_color = k[2]
+		fr.border_width = float(k[1])
+		fr.editor_only = false
+		fr.position = pos + Vector2(k[0], k[0])
+		fr.size = sz - Vector2(k[0], k[0]) * 2
+		fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		screen.add_child(fr)
+
+## A hairline rule with a red lozenge at its left, dividing the page text from the choices.
+func _page_rule(pos: Vector2) -> void:
+	_rule(pos + Vector2(18, 6), STORY_W - 18, 1)
+	var lz := ColorRect.new()
+	lz.color = UiStyle.RED_D
+	lz.size = Vector2(8, 8)
+	lz.pivot_offset = Vector2(4, 4)
+	lz.rotation = PI / 4
+	lz.position = pos + Vector2(2, 2)
+	lz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(lz)
+
+## Costs and gains with their icons: "1 Light" becomes the candle icon and 1, "25 gold" the coin and 25, and so on.
+const _ICON_WORDS := {"gold": "gold", "light": "light", "food": "food", "medicine": "medicine", "tools": "tools", "stress": "s_stress", "ostia": "ostia"}
+func _with_icons(t: String) -> String:
+	var re := RegEx.create_from_string("(\\d+%?)\\s+(max HP|HP|[A-Za-z]+)")
+	var out := t
+	for m in re.search_all(t):
+		var word := m.get_string(2).to_lower()
+		if _ICON_WORDS.has(word):
+			out = out.replace(m.get_string(0), "%s %s %s" % [UiStyle.icon_tag(_ICON_WORDS[word], 22), m.get_string(1), m.get_string(2)])
+	return out
+
+## A choice on the story page: its name in small capitals, then (if the label carries one) what it costs or does, in
+## italic with icons. "Pray (30 gold): heal 10 and shed 10 stress" -> Pray / 30 gold, heal 10 and shed 10 stress.
+func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h := 82.0) -> Button:
+	var head := label
+	var tail := ""
+	var ci := label.find(":")
+	if ci > 0:
+		head = label.substr(0, ci)
+		tail = label.substr(ci + 1).strip_edges()
+	var pi_ := head.find(" (")
+	if pi_ > 0 and head.ends_with(")"):
+		var cost := head.substr(pi_ + 2, head.length() - pi_ - 3)
+		head = head.substr(0, pi_)
+		tail = cost + ((" \u00b7 " + tail) if tail != "" else "")
+	var b := _btn(label, pos, Vector2(w, h), cb)
+	b.disabled = not ok
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color(0, 0, 0, 0))   # the label below draws the text
+	var rl := RichTextLabel.new()
+	rl.bbcode_enabled = true
+	rl.fit_content = true
+	rl.scroll_active = false
+	rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rl.add_theme_font_override("normal_font", UiStyle.font_sc)
+	rl.add_theme_font_override("italics_font", UiStyle.font_it)
+	rl.add_theme_font_size_override("normal_font_size", 23)
+	rl.add_theme_font_size_override("italics_font_size", 18)
+	rl.add_theme_color_override("default_color", UiStyle.INK if ok else Color(UiStyle.INK, 0.45))
+	var bb := head
+	if tail != "":
+		bb += "\n[i][color=#%s]%s[/color][/i]" % [UiStyle.BROWN.to_html(false), _with_icons(tail)]
+	rl.text = bb
+	rl.position = Vector2(54, 12 if tail != "" else 24)
+	rl.size = Vector2(w - 80, h - 16)
+	b.add_child(rl)
+	var lz := ColorRect.new()   # a red lozenge at the slip's left, as on the title's menu
+	lz.color = UiStyle.RED_D if ok else Color(UiStyle.BROWN, 0.5)
+	lz.size = Vector2(10, 10)
+	lz.pivot_offset = Vector2(5, 5)
+	lz.rotation = PI / 4
+	lz.position = Vector2(26, h / 2 - 5)
+	lz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(lz)
+	if not ok:
+		b.tooltip_text = "You cannot pay for this."
+	return b
 
 # ================================================================== merchant
 ## The merchant's stall (playtest 2026-12-01: everything, the cards above all, was small and plain). Cards for sale
@@ -1658,50 +1763,61 @@ func _pick_removal(cost: int, back: Callable) -> void:
 # ================================================================== shrine and camps
 func show_shrine() -> void:
 	_place_music("shrine")
-	_writ("A Shrine", "A font of black water before a saint with no face.", "", "shrine")
+	_writ("A Shrine", Run.world_name(), "", "shrine")
 	Tutor.offer.call_deferred("shrine")
-	_panel(Vector2(300, 190), Vector2(1000, 110))
-	var t := _lbl("Something of %s has seeped into it." % Run.world_name().replace("The ", "the "), Vector2(330, 200), Vector2(940, 90), 22, UiStyle.font_it)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_counter("gold", str(Run.r.gold), Vector2(1260, 150))
-	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic", "blood"], ["Gaze into the font: every hero gains 18 stress; receive gear", "fear"], ["Pray (%d gold): heal 10 and shed 10 stress" % Run.price(30), "prayer"]]
-	var y := 350
+	_story_art(_vignette("shrine"), STORY_ART_POS, STORY_ART_SIZE)
+	_counter("gold", str(Run.r.gold), Vector2(1330, 150))
+	var t := _rich("[i]" + UiFlair.initial("A font of black water before a saint with no face. Something of %s has seeped into it." % Run.world_name().replace("The ", "the "), 58) + "[/i]",
+		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
+	UiFlair.write_in(t, 0.9, 0.2)
+	_page_rule(Vector2(STORY_X, 410))
+	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic", "blood", true],
+		["Gaze into the font: every hero gains 18 stress; receive gear", "fear", true],
+		["Pray (%d gold): heal 10 and shed 10 stress" % Run.price(30), "prayer", Run.r.gold >= Run.price(30)]]
+	var y := 440.0
 	for o in opts:
 		var k: String = o[1]
-		var b := _btn(o[0], Vector2(300, y), Vector2(1000, 60), func(): _done_node(Run.shrine(k)))
-		b.add_theme_font_size_override("font_size", 20)
-		y += 74
-	_go("Leave", Vector2(600, 620), Vector2(400, 66), func(): _done_node(""))
+		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _done_node(Run.shrine(k)), bool(o[2]))
+		y += 96.0
+	_btn("Leave", FOOT_R, Vector2(220, 52), func(): _done_node(""))
 
 func show_field_camp() -> void:
 	_place_music("camp")
-	_writ("Field Camp", "Two food to make camp. Choose how the night is spent.", "", "camp")
+	_writ("Field Camp", Run.world_name(), "", "camp")
 	Tutor.offer.call_deferred("camp")
-	_counter("food", str(Run.r.supplies.food), Vector2(1260, 150))
-	var x := 160
-	for h in Run.living():
-		_oval(h, Vector2(x, 200), 110)
-		var bw := 150.0
-		_tbar(Vector2(x - 20, 362), bw, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(x - 20, 394), bw, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
-		x += 340
-	var opts := [["Rest: heal 30% of max HP and shed 10 stress", "rest"], ["Talk through the night: shed 25 stress", "talk"]]
-	var y := 470
-	for o in opts:
+	_story_art(_vignette("field_camp"), STORY_ART_POS, Vector2(STORY_ART_SIZE.x, 300))
+	_counter("food", str(Run.r.supplies.food), Vector2(1330, 150))
+	# the company round the fire, under the picture: how each stands before the night
+	var hs := Run.living()
+	var cw: float = STORY_ART_SIZE.x / maxf(1.0, hs.size())
+	for i in hs.size():
+		var h: Dictionary = hs[i]
+		var cx: float = STORY_ART_POS.x + cw * i + cw / 2
+		_oval(h, Vector2(cx - 50, 520), 100)
+		_tbar(Vector2(cx - 80, 670), 160, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
+		_tbar(Vector2(cx - 80, 702), 160, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+	var t := _rich("[i]" + UiFlair.initial("Two food to make camp. Choose how the night is spent.", 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 150), 24)
+	UiFlair.write_in(t, 0.7, 0.2)
+	_page_rule(Vector2(STORY_X, 340))
+	var can := int(Run.r.supplies.food) >= 2
+	var y := 370.0
+	for o in [["Rest: heal 30% of max HP and shed 10 stress", "rest"], ["Talk through the night: shed 25 stress", "talk"]]:
 		var k: String = o[1]
-		var b := _btn(o[0], Vector2(450, y), Vector2(700, 60), func(): _done_node(Run.field_camp(k)))
-		b.add_theme_font_size_override("font_size", 20)
-		y += 74
+		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _done_node(Run.field_camp(k)), can)
+		y += 96.0
 	# Rules v2, rule 19: the company may instead hone its cards, one upgrade per hero
-	var hb := _btn("Hone: each hero upgrades one card", Vector2(450, y), Vector2(700, 60), func():
+	_slip("Hone: each hero upgrades one card", Vector2(STORY_X, y), STORY_W, func():
 		if Run.r.supplies.food < 2:
 			_toast("Not enough food to make camp (2 needed).")
 			return
 		Run.r.supplies.food -= 2
-		_upgrade_each(Run.living().duplicate(), func(): _done_node("The company hones its craft by the fire.")))
-	hb.add_theme_font_size_override("font_size", 20)
-	_go("Press on", Vector2(600, y + 100), Vector2(400, 66), func(): _done_node(""))
+		_upgrade_each(Run.living().duplicate(), func(): _done_node("The company hones its craft by the fire.")), can)
+	_btn("Press on", FOOT_R, Vector2(220, 52), func(): _done_node(""))
+
+## A screen's own illustration if it has one (assets/art/ui/vignettes/<name>.png), else the current room's painting.
+func _vignette(name: String) -> String:
+	var p := "res://assets/art/ui/vignettes/%s.png" % name
+	return p if ResourceLoader.exists(p) else _room_art()
 
 ## One upgrade for each hero in turn, then `done`. A hero may pass.
 func _upgrade_each(hs: Array, done: Callable) -> void:
@@ -1953,28 +2069,6 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)
 	nb.add_theme_font_size_override("font_size", 22)
 	_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
-
-## A slip with a framed painting of the current world on its left, for text that tells of a place.
-func _illumination(pos: Vector2, sz: Vector2) -> void:
-	_panel(pos, sz)
-	var wk: String = String(Run.r.get("world", hub_world)) if not Run.r.is_empty() else hub_world
-	var rooms: Array = Data.WORLDS[wk].rooms
-	var room: String = rooms[(Run.r.get("at", 0) if not Run.r.is_empty() else 0) % rooms.size()] if typeof(Run.r.get("at", 0)) == TYPE_INT else rooms[0]
-	var p := "res://assets/art/rooms/%s_far.webp" % room
-	if not ResourceLoader.exists(p):
-		p = "res://assets/art/rooms/%s_far.png" % room
-	var ih := sz.y - 40
-	var pic := _tex(p, pos + Vector2(20, 20), Vector2(ih * 1.4, ih))
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	pic.clip_contents = true
-	var fr := ReferenceRect.new()
-	fr.border_color = UiStyle.INK
-	fr.border_width = 2.0
-	fr.editor_only = false
-	fr.position = pic.position
-	fr.size = pic.size
-	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(fr)
 
 ## A reward shown as an object: its icon large on a parchment slip, the name beneath, then what it does.
 func _reward_icon(icon_id: String, name: String, text: String) -> void:
