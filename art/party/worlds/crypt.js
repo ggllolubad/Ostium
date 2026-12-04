@@ -419,7 +419,7 @@ function votiveSkull() {
   const at = (u, v) => [SC[0] + u * R, SC[1] + v * R];
   const CON = at(-0.39, 0.58), JA = 0.1;                                // the condyle (jaw hinge) and how far it hangs open
   const J = (pts) => Fk(pts).map(q => q.length > 2 ? [...add(CON, rot(sub(q, CON), JA)), 1] : add(CON, rot(sub(q, CON), JA)));
-  f.joint('skull', SC).joint('jaw', CON, 'skull').joint('candles', at(0, -0.95), 'skull').joint('fire', at(0.1, 1.3), 'skull').joint('mane', at(-0.7, -0.2), 'skull');
+  f.joint('skull', SC).joint('jaw', CON, 'skull').joint('candles', at(0, -0.95), 'skull').joint('mane', at(-0.7, -0.2), 'skull').joint('flare', at(-0.7, 0.1), 'skull');
   const IV = '#d6c49a', IVS = '#5e4c30', IVL = '#f4e8c8', HOLE = '#100a06';
   const BN = (o = {}) => Object.assign({ fill: IV, shadow: IVS, light: IVL, shade: 0.42, inkW: 1.8, inkHeavy: 3, maxShade: 10, cast: false, tex: 'mottle' + seed, texOp: 0.12 }, o);
   const hatchIn = (pts, ang0, gap, op, col = '#3a2a16') => { const b = E.bbox(pts); X.clipDraw(f, E.smooth(pts), () => { const d = [Math.cos(ang0), Math.sin(ang0)], n = [-d[1], d[0]], c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], L = Math.hypot(b[2] - b[0], b[3] - b[1]); for (let s = -L / 2; s < L / 2; s += gap) { const o0 = add(c, mul(n, s)); f.line([add(o0, mul(d, -L / 2)), add(o0, mul(d, L / 2))], 1, col, { op }); } }); };
@@ -437,17 +437,12 @@ function votiveSkull() {
     for (let k = 0; k < 6; k++) { const v = -0.12 - k * 0.11; f.line([X0(-0.5 + k * 0.03, v), X0(-0.36 + k * 0.03, v - 0.06)], 1, '#2a0c08', { op: 0.55 }); }
     if (o.flick) { const t = X0(0.04, -1.16); f.part([add(t, [-4, 6]), [...add(t, [0, -10]), 1], add(t, [4, 6])], FIRE({ fill: '#7a2a14', inkW: 0.9 })); }
   };
-  // ---- the fire behind: a swept-back crest of tongues off the back of the skull, rising
+  // ---- the fire it rides on (Cole, 2026-12-03): it pours out of the back of the skull, the occiput and the base behind
+  // the ear, and streams back and up; the long low tongues sweep back under it like a wake, the high ones rise; what
+  // keeps it in the air is this fire. Drawn behind the skull here, and again in front over its back third (below).
   f.bone('mane');
   f.raw('<g class="em">');
-  for (const [x, y, h, w, ln, sk, fl] of [[190, 480, 230, 76, -0.3, 1, 1], [206, 424, 280, 82, -0.24, -1, 0], [224, 366, 240, 72, -0.18, 1, 1], [248, 312, 180, 60, -0.12, -1, 0]]) fireT([x, y], h, w, ln, { s: sk, flick: fl });
-  f.raw('</g>');
-  // ---- the column it hovers on: tongues burning up under the jaw from a point well clear of the floor
-  f.bone('fire');
-  f.raw('<g class="em">');
-  fireT([326, 660], 180, 64, -0.05, { s: 1 });
-  fireT([358, 640], 130, 48, 0.06, { s: -1 });
-  fireT([292, 646], 130, 48, -0.12, { s: -1 });
+  for (const [u, v, h, w, ln, sk, fl] of [[-0.4, 0.94, -170, 64, 1.0, 1, 0], [-0.66, 0.74, -210, 70, 1.15, -1, 0], [-0.66, 0.66, 210, 84, -0.85, -1, 1], [-0.8, 0.36, 250, 90, -0.62, 1, 0], [-0.86, 0.02, 270, 86, -0.42, -1, 1], [-0.74, -0.4, 230, 74, -0.28, 1, 1], [-0.46, -0.78, 160, 58, -0.16, -1, 0]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // ---- the mandible: ramus near-vertical from the condyle down to the angle, the coronoid tucked under the arch, a deep
   // body to a squared chin with its triangle; the lower teeth just behind the upper ones; hinged at the condyle
@@ -516,6 +511,20 @@ function votiveSkull() {
   f.line(Fk([[-0.86, 0.1], [-0.8, 0.4], [-0.66, 0.66]]), 2, '#f08a38', { op: 0.55 });
   // the water weakness: a cold damp sheen along the cheekbone
   f.line(Fk([[0.18, 0.6], [0.32, 0.66], [0.42, 0.66]]), 1.6, '#b8ccd4', { op: 0.5 });
+  // ---- the fire over the back of the skull: a body of flame wrapped round the occiput and the base behind the ear,
+  // its roots inside the bone's edge, tongues leaving it back and up (so the skull sits in its fire, not before it)
+  f.bone('flare');
+  f.raw('<g class="em">');
+  const wrapIn = [[-0.36, -0.74], [-0.5, -0.46], [-0.56, -0.1], [-0.5, 0.26], [-0.36, 0.58], [-0.2, 0.88]], wrapOut = [[-0.3, 1.04], [-0.66, 0.86], [-0.96, 0.44], [-1.06, 0.0], [-0.96, -0.46], [-0.66, -0.84]];
+  f.part(Fk([...wrapIn, ...wrapOut].map((q, i) => i === 7 || i === 9 ? [...q, 1] : q)), FIRE({ fill: '#8a2c14', shadow: '#3a0e08', light: '#b84a1c', inkW: 1.1, inkHeavy: 1.5 }));
+  f.flat(Fk([[-0.46, -0.62], [-0.62, -0.3], [-0.66, 0.06], [-0.6, 0.4], [-0.44, 0.7], [-0.5, 0.9], [-0.8, 0.56], [-0.92, 0.0], [-0.82, -0.5]]), '#cc5e1e');
+  f.flat(Fk([[-0.62, -0.36], [-0.74, 0.0], [-0.7, 0.36], [-0.56, 0.62], [-0.76, 0.44], [-0.84, 0.0], [-0.78, -0.3]]), '#eea24a');
+  f.flat(Fk([[-0.7, -0.1], [-0.76, 0.1], [-0.72, 0.3], [-0.78, 0.2]]), '#f6d890');
+  for (const [u, v, h, w, ln, sk] of [[-0.64, -0.5, 170, 54, -0.3, 1], [-0.76, -0.1, 180, 58, -0.5, -1], [-0.7, 0.34, 150, 52, -0.8, 1], [-0.48, -0.74, 120, 44, -0.15, -1], [-0.5, 0.78, -120, 46, 0.9, 1], [-0.72, 0.6, -150, 50, 1.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  f.raw('</g>');
+  // its light on the bone just in front of the fire
+  f.bone('skull');
+  X.clipDraw(f, crD, () => { f.flat(Fk([[-0.5, -0.7], [-0.36, -0.2], [-0.4, 0.4], [-0.5, 0.7], [-0.7, 0.6], [-0.7, -0.6]]), '#f08a38', { op: 0.18 }); });
   // ---- the wax and the candles: a ring of short stubs round the crown in a pool of wax, an iron spike through it,
   // drips tapering from their source and swelling to a bead, wrapping the skull's form, pooling on the brow and the arch
   f.bone('candles');
@@ -541,7 +550,8 @@ function votiveSkull() {
   // wax hanging off the jaw in long threads, and the steam where it drips into the fire (the water weakness)
   f.bone('jaw');
   for (const [u, Ln, w, c] of [[0.3, 64, 9, WAXO], [0.52, 110, 8, '#c8a868'], [0.74, 48, 9, WAXO]]) waxRun(f, J([[u, 1.56]])[0], Ln, w, -0.05, { col: c });
-  for (const [x, y, rr] of [[340, 600, 9], [362, 584, 6], [318, 610, 7]]) { f.flat(ell([x, y], rr, rr * 0.8, 0, 10), '#d8dcd8', { op: 0.45 }); f.flat(ell([x - rr * 0.3, y - rr * 0.3], rr * 0.5, rr * 0.4, 0, 8), '#f4f6f4', { op: 0.5 }); }
+  // the water weakness: steam where its wax drips onto the fire's root behind the ear (cold and wet makes it hiss)
+  for (const [u, v, rr] of [[-0.48, 0.92, 9], [-0.36, 1.0, 6], [-0.58, 0.98, 7]]) { const q = at(u, v); f.flat(ell(q, rr, rr * 0.8, 0, 10), '#d8dcd8', { op: 0.45 }); f.flat(ell(add(q, [-rr * 0.3, -rr * 0.3]), rr * 0.5, rr * 0.4, 0, 8), '#f4f6f4', { op: 0.5 }); }
   return f;
 }
 
