@@ -1,16 +1,16 @@
 {
- "_doc": "The crypt beneath the church (Cole, 2026-12-03): a guided first descent against harmless foes, offered at the first visit to the church, skippable, replayable from the church. A fixed company (Bulwark, Duelist, Elementalist); foes are existing creatures cut down (hp, resist per foe; damage x dmg). Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. basics: the lessons the crypt teaches, marked done when the crypt is skipped, so real descents only teach what comes later.",
+ "_doc": "The crypt beneath the church (Cole, 2026-12-03): a guided first descent against harmless foes, offered at the first visit to the church, skippable, replayable from the church. A fixed company (Bulwark, Duelist, Elementalist); foes are its own creatures (enemies.json, world crypt: never in a descent's pools), hp per fight here; damage x dmg. Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. basics: the lessons the crypt teaches, marked done when the crypt is skipped, so real descents only teach what comes later.",
  "gift": 30,
  "dmg": 0.6,
  "basics": ["combat_basics", "calling_bulwark", "calling_duelist", "calling_elementalist", "combat_courses", "combat_conj", "combat_defences", "rewards"],
  "fights": [
-  {"name": "The Steps Down", "desc": "Rats in the dark at the foot of the stair.", "room": "pyre_crypt",
-   "enemies": [{"key": "gallery_rats", "hp": 14, "resist": {}}, {"key": "gallery_rats", "hp": 14, "resist": {}}]},
-  {"name": "The Ossuary", "desc": "Something burrows among the bones, and it goes for whoever stands at the back.", "room": "pyre_crypt",
-   "enemies": [{"key": "gallery_rats", "hp": 14, "resist": {}}, {"key": "grave_worm", "hp": 24, "resist": {"physical": "weak"}}]},
-  {"name": "The Candle Vault", "desc": "A candle that lights itself again, unless it is soaked.", "room": "pyre_crypt",
-   "enemies": [{"key": "belfry_bats", "hp": 16}, {"key": "candle_wraith", "hp": 18}]},
-  {"name": "The Rat-Catcher's Hole", "desc": "The one who kept the rats, and the rats he kept.", "room": "pyre_crypt",
-   "enemies": [{"key": "gallery_rats", "hp": 12, "resist": {}}, {"key": "rat_catcher", "hp": 40}, {"key": "gallery_rats", "hp": 12, "resist": {}}]}
+  {"name": "The Steps Down", "desc": "Rats in the dark at the foot of the stair.", "room": "crypt_stair",
+   "enemies": [{"key": "crypt_rats", "hp": 14}, {"key": "crypt_rats", "hp": 14}]},
+  {"name": "The Ossuary", "desc": "Something burrows among the bones, and it comes up under whoever stands at the back.", "room": "crypt_stair",
+   "enemies": [{"key": "crypt_rats", "hp": 14}, {"key": "ossuary_grub", "hp": 24}]},
+  {"name": "The Lamp Vault", "desc": "A lamp that lights itself again, unless it is soaked.", "room": "crypt_vault",
+   "enemies": [{"key": "undercroft_bats", "hp": 16}, {"key": "votive_lamp", "hp": 18}]},
+  {"name": "The Sexton's Corner", "desc": "The one who kept the crypt, and the rats he kept.", "room": "crypt_vault",
+   "enemies": [{"key": "crypt_rats", "hp": 12}, {"key": "old_sexton", "hp": 40}, {"key": "crypt_rats", "hp": 12}]}
  ]
 }

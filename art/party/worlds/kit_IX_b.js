@@ -465,11 +465,11 @@ function bigRat(f, FX, c, a, s, o = {}) {
   // twisting or arched, the rump end fixed so the tail root does not move), and one of three coats (grey, brown, black).
   const LRr = (() => { let z = (Math.floor(Math.abs(c[0] * 13.7 + c[1] * 7.3 + s * 3.1)) % 2147483646) + 1; return () => (z = (z * 16807) % 2147483647) / 2147483647; })();
   const dead0 = o.pose === 'limp' || o.pose === 'hung';
-  const Ls = 0.82 + LRr() * 0.38, gK = 0.84 + LRr() * 0.42, kb = (LRr() - 0.5) * (dead0 ? 0.5 : 1.1), coat = LRr(), hK = 0.88 + LRr() * 0.2, humpK = 0.8 + LRr() * 0.45;
+  const Ls = 0.82 + LRr() * 0.38, gK = 0.84 + LRr() * 0.42, kb = (LRr() - 0.5) * (dead0 ? 0.5 : 1.1), coat = o.coat ?? LRr(), hK = 0.88 + LRr() * 0.2, humpK = 0.8 + LRr() * 0.45;
   const sg = o.sg ?? (Math.cos(a) < 0 ? -1 : 1), F0 = frame(c, a, s), bendP = (x, y) => { const xx = -0.5 + (x + 0.5) * Ls; return [xx, y + kb * 0.5 * (xx + 0.5) ** 2]; };
   const F = pts => F0(pts.map(p => { const q = bendP(p[0], p[1] * sg); return p.length > 2 ? [q[0], q[1], p[2]] : q; }));
   const pose = o.pose || 'claw', dead = pose === 'limp' || pose === 'hung', G = R(f, 1.0, 1.14) * gK, H2 = R(f, 0.78, 0.88) * hK, hump = R(f, 0.92, 1.12) * humpK;
-  const coatLo = coat < 0.3 ? '#4a3f33' : coat < 0.5 ? '#2c2a27' : '#47463f', coatHi = coat < 0.3 ? '#8a7a64' : coat < 0.5 ? '#5e5b54' : '#86847a';
+  const coatLo = coat < 0 ? '#4a3424' : coat < 0.3 ? '#4a3f33' : coat < 0.5 ? '#2c2a27' : '#47463f', coatHi = coat < 0 ? '#7b5d43' : coat < 0.3 ? '#8a7a64' : coat < 0.5 ? '#5e5b54' : '#86847a';   // (coat < 0: umber brown)
   const tone = o.tone ?? R(f, 0, 1), fur = mix(mix(coatLo, coatHi, tone), P.frost, dead ? 0.22 : 0), furD = mix(fur, '#121210', 0.6), furL = mix(fur, '#e0e0d4', 0.4);
   const wet = mix(fur, '#0e0e0c', 0.42), sw = Math.max(0.9, s * 0.0036);
   const FUR = (x = {}) => Object.assign({ fill: fur, shadow: mix(fur, '#0e0e0c', 0.72), shade: 0.42, tex: 'fur' + f.o.seed, texOp: 0.3, inkW: 1.5, inkHeavy: 2.6, maxShade: s * 0.06, cast: o.cast ?? true, castOp: 0.5 }, x);
@@ -503,6 +503,7 @@ function bigRat(f, FX, c, a, s, o = {}) {
     leg([hindRoot[0] + dx, hindRoot[1] + dv], PZ.h[0] + (far ? -0.2 : 0), 0.14, PZ.h[1] + (far ? 0.15 : 0), 0.13, 0.1, false, far);
     leg([foreRoot[0] + dx, foreRoot[1] + dv], PZ.f[0] + (far ? 0.22 : 0), 0.105, PZ.f[1] + (far ? 0.2 : 0), 0.045, 0.06, true, far);
   };
+  if (o.split) f.bone(o.split.body);   // (2026-12-03, the crypt's rats: o.split draws the head on its own bone)
   legsSide(true); legsSide(false);
   // the head on its neck, at its own angle; head and body are one outline so the head grows out of the shoulders
   const ha = o.ha ?? { strain: R(f, -0.15, 0.1), claw: R(f, 0.1, 0.4), bite: R(f, 0.7, 1.1), limp: R(f, 0.35, 0.75), hung: R(f, -0.15, 0.15) }[pose], hn = [0.2, v(-0.035)];
@@ -527,9 +528,11 @@ function bigRat(f, FX, c, a, s, o = {}) {
     for (let k = 0; k < 4; k++) { const q = add(b, rot([R(f, -0.01, 0.015), R(f, -0.02, 0.02)], eA)); Bt.line(HF([q, add(q, [0.03, 0.01])]), sw, '#12120f', { op: 0.6 }); }
   };
   const eA = -2.15 + R(f, -0.2, 0.2), eL = R(f, 0.13, 0.15), eW = eL * R(f, 0.66, 0.74);
+  if (o.split) f.bone(o.split.head);
   ear([0.1, -0.12], eA + 0.3, eL * 0.8, eW * 0.8, true); // the far ear, behind the skull
   Bt.flush();
-  const bD = f.part(F(ONE), FUR());
+  if (o.split) f.bone(o.split.body);
+  const bD = f.part(F(o.split ? BODY : ONE), FUR());
   clipDraw(f, bD, () => {
     softTone(f, bD, [[F([[-0.6, v(0.03)], [0.12, v(0.0)], [0.16, v(0.3)], [-0.6, v(0.3)]]), '#000', 0.5, s * 0.03], [F([[-0.46, v(-0.33)], [0.2, v(-0.24)], [0.2, v(-0.14)], [-0.46, v(-0.18)]]), '#ffffff', 0.15, s * 0.025], [F(ell([-0.32, v(-0.1)], 0.11, v(0.09), 0, 8)), '#ffffff', 0.13, s * 0.022], [F(ell([0.12, v(0.0)], 0.07, v(0.1), 0, 8)), '#000', 0.25, s * 0.02]]);
     // fur: hatching that lies back along the body and sweeps down the flanks; it wraps round the haunch
@@ -540,7 +543,7 @@ function bigRat(f, FX, c, a, s, o = {}) {
     // wet clumps inside the coat: a few spiky points with a sheen
     for (let i = 0; i < 6; i++) { const q = [R(f, -0.44, 0.1), v(R(f, -0.22, 0.08))], tip = add(q, rot([R(f, 0.06, 0.09), 0], Math.PI + 0.15 + q[1] * 2 + R(f, -0.15, 0.2))); for (let k = 0; k < 4; k++) { const b0 = add(q, [R(f, -0.012, 0.012), R(f, -0.02, 0.02)]); Bt.line(F([b0, lerp(b0, tip, 0.5), tip]), Math.max(1.2, s * (0.007 - k * 0.0012)), k % 2 ? '#0e0e0c' : wet, { op: 0.7 }); } Bt.line(F([lerp(q, tip, 0.15), lerp(q, tip, 0.7)]), Math.max(0.7, sw * 0.8), '#c6cac0', { op: 0.45 }); } // wet fur drawn together into points, with a sheen
     // mange: fur rotted off in patches to grey, scabbed skin
-    if (!dead) for (let m = 0; m < (f.r() < 0.35 ? 2 : f.r() < 0.75 ? 1 : 0); m++) {
+    if (!dead && !o.clean) for (let m = 0; m < (f.r() < 0.35 ? 2 : f.r() < 0.75 ? 1 : 0); m++) {
       const q = [R(f, -0.4, 0.05), v(R(f, -0.18, 0.06))], rx = R(f, 0.045, 0.08), ry = v(R(f, 0.03, 0.055)), mg = []; for (let k = 0; k < 13; k++) { const t = k / 13 * Math.PI * 2, j = R(f, 0.62, 1.15); mg.push([q[0] + Math.cos(t) * rx * j, q[1] + Math.sin(t) * ry * j]); }
       const mD = f.part(F(mg), X0.SK(f, { fill: mix(mix(P.skin, P.bruise, 0.3), '#000', 0.18), shadow: P.bruiseD, inkW: 0, inkHeavy: 0, cast: false, maxShade: 3, hatch: false }));
       for (let k = 0; k < 6; k++) { const sc = add(q, [R(f, -rx * 0.65, rx * 0.65), R(f, -ry * 0.6, ry * 0.6)]), sl = R(f, 0.012, 0.03), sa = R(f, -0.6, 0.6) + Math.PI; Bt.stroke(F([sc, add(sc, rot([sl * 0.5, 0.003], sa)), add(sc, rot([sl, 0], sa))]), Math.max(1.5, s * R(f, 0.005, 0.009)), '#2a2320', { op: 0.85 }); if (k % 2) Bt.line(F([add(sc, rot([sl * 0.2, -0.002], sa)), add(sc, rot([sl * 0.6, -0.003], sa))]), Math.max(0.8, s * 0.002), P.pus, { op: 0.5 }); }
@@ -554,12 +557,14 @@ function bigRat(f, FX, c, a, s, o = {}) {
   });
   // wet clumps along the outline: drawn to points along the back and rump, hanging from the belly; irregular, never a comb
   const ridge = u => { const pts = BODY.slice(1, 10); for (let i = 0; i < pts.length - 1; i++) if (u >= pts[i][0] && u <= pts[i + 1][0]) { const t = (u - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return lerp(pts[i], pts[i + 1], t)[1]; } return pts[pts.length - 1][1]; };
-  { let u = -0.5 + R(f, 0, 0.03); while (u < 0.12) { const top = [u, ridge(u) + v(0.03)], wt = f.r() < 0.4; furClump(Bt, F, top, Math.PI - 0.12 - R(f, 0, 0.25), R(f, 0.045, 0.08), R(f, 0.02, 0.032), wt ? [wet, '#0e0e0c', wet] : [mix(fur, '#000', 0.1), furD, fur], { w: Math.max(2, s * 0.008), sheen: wt ? '#c6cac0' : null, n: 3 }); u += R(f, 0.035, 0.08); } }
+  { let u = -0.5 + R(f, 0, 0.03); while (u < 0.12) { const top = [u, ridge(u) + v(0.03)], wt = f.r() < 0.4 && !o.clean; furClump(Bt, F, top, Math.PI - 0.12 - R(f, 0, 0.25), R(f, 0.045, 0.08), R(f, 0.02, 0.032), wt ? [wet, '#0e0e0c', wet] : [mix(fur, '#000', 0.1), furD, fur], { w: Math.max(2, s * 0.008), sheen: wt ? '#c6cac0' : null, n: 3 }); u += R(f, 0.035, 0.08); } }
   { let u = -0.46 + R(f, 0, 0.03); while (u < 0.16) { const bt = [u, v(u < -0.15 ? 0.17 : 0.12) - v(0.03)]; furClump(Bt, F, bt, Math.PI * 0.62 + R(f, -0.15, 0.15), R(f, 0.03, 0.055), R(f, 0.02, 0.03), [furD, '#0c0c0a', mix(fur, '#000', 0.4)], { w: Math.max(1.8, s * 0.007), n: 3 }); u += R(f, 0.04, 0.085); } }
   for (let k = 0; k < 3; k++) furClump(Bt, F, [-0.49, v(R(f, -0.12, 0.08))], Math.PI + R(f, -0.4, 0.5), R(f, 0.03, 0.05), 0.02, [furD, wet], { w: Math.max(1.8, s * 0.007), n: 3 });
   Bt.flush();
-  clipDraw(f, bD, () => {
-    softTone(f, bD, [[HF([[-0.1, 0.03], [0.44, 0.02], [0.44, 0.12], [-0.1, 0.12]]), '#000', 0.45, s * 0.02], [HF([[0.0, -0.13], [0.32, -0.06], [0.32, -0.03], [0.0, -0.07]]), '#ffffff', 0.15, s * 0.015]]);
+  let hD = bD;
+  if (o.split) { f.bone(o.split.head); hD = f.part(HF(HEAD), FUR()); }
+  clipDraw(f, hD, () => {
+    softTone(f, hD, [[HF([[-0.1, 0.03], [0.44, 0.02], [0.44, 0.12], [-0.1, 0.12]]), '#000', 0.45, s * 0.02], [HF([[0.0, -0.13], [0.32, -0.06], [0.32, -0.03], [0.0, -0.07]]), '#ffffff', 0.15, s * 0.015]]);
     furHatch(f, F, HL(HEAD), Math.round((o.lite ? 50 : 90) * Math.min(1.3, (s / 300) ** 2)), () => Math.PI + ha + 0.08, [0.015, 0.03], { w: sw * 0.85, lightAt: q => 0.3, deep: () => 0.05 });
     Bt.flat(HF([[0.33, -0.035], [0.43, 0.0], [0.42, 0.04], [0.33, 0.05]]), mix(fur, PINK, 0.35), { op: 0.6 }); // the short bare muzzle
     Bt.flush();
@@ -587,14 +592,14 @@ function bigRat(f, FX, c, a, s, o = {}) {
   for (let i = 0; i < 7; i++) { const q = HF([[0.37, 0.015 + (i % 3) * 0.008]])[0], wa = a + (ha + (i - 3) * 0.11 + 0.05) * sg, L = s * R(f, 0.12, 0.2); Bt.line([q, add(q, rot([L * 0.5, L * 0.02 * sg], wa)), add(q, rot([L, L * 0.08 * sg], wa))], Math.max(0.7, s * 0.0026), i % 2 ? P.hoar : furD, { op: 0.75 }); } // whiskers
   // the ruff where the head meets the shoulders: fur laid back over the joint, a wet clump under the throat
   for (let k = 0; k < 26; k++) { const q = HL([[R(f, -0.08, 0.05), R(f, -0.11, 0.1)]])[0], aa = Math.PI + ha * 0.5 + R(f, -0.3, 0.3); Bt.line(F([q, add(q, rot([R(f, 0.025, 0.05), 0.005], aa))]), sw, k % 3 ? '#12120f' : furL, { op: 0.55 }); }
-  furClump(Bt, F, [0.18, v(0.09)], Math.PI * 0.6, 0.05, 0.024, [wet, '#0c0c0a', furD], { w: Math.max(1.8, s * 0.007), n: 3, sheen: '#c6cac0' });
-  X0.pustules(f, HF([[0.24, -0.02]])[0], s * 0.02, s * 0.015, f.r() < 0.5 ? 2 : 0, s * 0.006, s * 0.01);
+  furClump(Bt, F, [0.18, v(0.09)], Math.PI * 0.6, 0.05, 0.024, [wet, '#0c0c0a', furD], { w: Math.max(1.8, s * 0.007), n: 3, sheen: o.clean ? null : '#c6cac0' });
+  if (!o.clean) X0.pustules(f, HF([[0.24, -0.02]])[0], s * 0.02, s * 0.015, f.r() < 0.5 ? 2 : 0, s * 0.006, s * 0.01);
   // the course marks: buboes the size of eggs and sores on the living; rime, mould fur and a fungal fringe on the dead
-  if (!dead) { if (o.bubo ?? f.r() < 0.22) X0.bubo(f, F([[R(f, -0.12, 0.08), v(0.13)]])[0], s * R(f, 0.045, 0.06), { sag: 0.5, cast: false }); if (f.r() < 0.5) X0.sore(f, F([[R(f, -0.2, 0.1), v(-0.18)]])[0], s * 0.02, { ang: a }); }
+  if (o.clean) { /* the crypt's rats carry no course */ } else if (!dead) { if (o.bubo ?? f.r() < 0.22) X0.bubo(f, F([[R(f, -0.12, 0.08), v(0.13)]])[0], s * R(f, 0.045, 0.06), { sag: 0.5, cast: false }); if (f.r() < 0.5) X0.sore(f, F([[R(f, -0.2, 0.1), v(-0.18)]])[0], s * 0.02, { ang: a }); }
   else { FX.rime(F([[-0.5, v(-0.14)], [-0.33, v(-0.29 * hump)], [-0.1, v(-0.26)], [0.1, v(-0.18)]]), Math.max(4, s * 0.025), sg > 0 ? 1 : -1); if (o.old ?? f.r() < 0.4) X0.graveCaps(f, F([[-0.28, v(-0.28)]])[0], a - Math.PI / 2 * sg, s * 0.12, 3); X0.fungalFur(f, F([[-0.46, v(0.15)], [-0.1, v(0.16)], [0.18, v(0.12)]]), s * 0.025, sg > 0 ? 1 : -1, { gaps: 0.4 }); }
   if (o.fleas) for (let i = 0; i < o.fleas; i++) { const q = F([[R(f, -0.4, 0.25), v(R(f, -0.22, 0.12))]])[0]; Bt.flat(ell(q, 1.6, 1.1, R(f, 0, 3), 5), '#080808', { op: 0.9 }); }
   Bt.flush();
-  return { root: F([[-0.51, v(0.04)]])[0], head: HF([[0.42, 0.012]])[0], F };
+  return { root: F([[-0.51, v(0.04)]])[0], head: HF([[0.42, 0.012]])[0], neck: F([hn])[0], F, HF };
 }
 
 // a rat picked to its bones: skull, spine as beads, ribs, the pelvis, leg bones

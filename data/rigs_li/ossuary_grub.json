@@ -1,0 +1,290 @@
+{
+"key": "ossuary_grub",
+"source": "worlds/crypt_ossuary_grub",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+10,
+210,
+360,
+492
+],
+"bones": {
+"heap": {
+"pivot": [
+202.8,
+462.0
+],
+"parent": null
+},
+"seg_1": {
+"pivot": [
+220.8,
+438.0
+],
+"parent": "heap"
+},
+"seg_2": {
+"pivot": [
+234.0,
+384.0
+],
+"parent": "seg_1"
+},
+"seg_3": {
+"pivot": [
+226.8,
+330.0
+],
+"parent": "seg_2"
+},
+"seg_4": {
+"pivot": [
+202.8,
+286.8
+],
+"parent": "seg_3"
+},
+"seg_5": {
+"pivot": [
+172.8,
+259.2
+],
+"parent": "seg_4"
+},
+"seg_6": {
+"pivot": [
+142.8,
+249.6
+],
+"parent": "seg_5"
+},
+"head": {
+"pivot": [
+118.8,
+256.8
+],
+"parent": "seg_6"
+},
+"jaw_f": {
+"pivot": [
+54.06,
+272.16
+],
+"parent": "head"
+},
+"jaw_n": {
+"pivot": [
+81.3,
+315.24
+],
+"parent": "head"
+}
+},
+"layers": [
+{
+"name": "00_root",
+"bone": "root",
+"z": 0,
+"pos": [
+51.6,
+468.6
+],
+"size": [
+302,
+14
+]
+},
+{
+"name": "01_heap",
+"bone": "heap",
+"z": 1,
+"pos": [
+37.2,
+346.8
+],
+"size": [
+323,
+145
+]
+},
+{
+"name": "02_seg_1",
+"bone": "seg_1",
+"z": 2,
+"pos": [
+163.8,
+373.8
+],
+"size": [
+126,
+82
+]
+},
+{
+"name": "03_seg_2",
+"bone": "seg_2",
+"z": 3,
+"pos": [
+171.0,
+312.6
+],
+"size": [
+119,
+85
+]
+},
+{
+"name": "04_seg_3",
+"bone": "seg_3",
+"z": 4,
+"pos": [
+166.2,
+259.2
+],
+"size": [
+108,
+88
+]
+},
+{
+"name": "05_seg_4",
+"bone": "seg_4",
+"z": 5,
+"pos": [
+150.0,
+225.6
+],
+"size": [
+88,
+89
+]
+},
+{
+"name": "06_seg_5",
+"bone": "seg_5",
+"z": 6,
+"pos": [
+135.0,
+209.4
+],
+"size": [
+59,
+89
+]
+},
+{
+"name": "07_seg_6",
+"bone": "seg_6",
+"z": 7,
+"pos": [
+107.4,
+210.0
+],
+"size": [
+44,
+82
+]
+},
+{
+"name": "08_seg_1",
+"bone": "seg_1",
+"z": 8,
+"pos": [
+168.6,
+385.2
+],
+"size": [
+98,
+50
+]
+},
+{
+"name": "09_seg_6",
+"bone": "seg_6",
+"z": 9,
+"pos": [
+119.4,
+280.8
+],
+"size": [
+48,
+23
+]
+},
+{
+"name": "10_head",
+"bone": "head",
+"z": 10,
+"pos": [
+40.8,
+219.6
+],
+"size": [
+105,
+109
+]
+},
+{
+"name": "11_jaw_f",
+"bone": "jaw_f",
+"z": 11,
+"pos": [
+9.6,
+262.2
+],
+"size": [
+49,
+29
+]
+},
+{
+"name": "12_jaw_n",
+"bone": "jaw_n",
+"z": 12,
+"pos": [
+49.2,
+310.8
+],
+"size": [
+43,
+41
+]
+},
+{
+"name": "13_heap",
+"bone": "heap",
+"z": 13,
+"pos": [
+48.0,
+394.2
+],
+"size": [
+308,
+98
+]
+}
+],
+"anim": {
+"idle": "slow breathing ripple down the segments",
+"attack": "dives and bursts out, pincers open (hits the back rank)",
+"cast": "sinks into the heap (full_sunk)",
+"hand": "head",
+"raise": [
+"seg_4",
+"seg_5",
+"seg_6",
+"head"
+],
+"strike": [
+"head",
+"jaw_n",
+"jaw_f"
+]
+}
+}

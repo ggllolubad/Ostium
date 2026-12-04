@@ -30,6 +30,8 @@ var hit_t := -1.0
 var seed_phase := 0.0
 var sprite_size := Vector2(240, 288)
 var bone: BoneRig = null   # Living Ink bone rig, when the unit has one
+var li_anim := {}           # the rig's motion hints: hand bone, strike / raise bones (data/rigs_li/<key>.json `anim`)
+var sunk: TextureRect       # a creature's second pose while it holds Block (rigs_li/<key>/full_sunk.webp)
 var body: CanvasGroup        # the rig drawn as one picture, lit by the fight's lights (shaders/unit_lit)
 var body_mat: ShaderMaterial
 var shadow: ColorRect        # its shadows on the floor (shaders/unit_shadow)
@@ -117,6 +119,16 @@ func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
 func _li_key(u: Dictionary) -> String:
 	if u.side == "hero" and String(u.get("sub", "")) != "" and BoneRig.has_rig("%s__%s" % [u.key, u.sub]):
 		return "%s__%s" % [u.key, u.sub]
+	# a foe that comes in twos (the crypt's rats) can have a second arrangement for every other one of it on the field
+	if u.side != "hero" and BoneRig.has_rig(String(u.key) + "__alt"):
+		var nth := 0
+		for e in main.s.get("enemies", []):
+			if e.id == u.id:
+				break
+			if e.key == u.key:
+				nth += 1
+		if nth % 2 == 1:
+			return String(u.key) + "__alt"
 	return u.key if BoneRig.has_rig(u.key) else ""
 
 func _setup_bone(u: Dictionary, key: String) -> void:
@@ -146,6 +158,17 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	bone.base_offset = Vector2(-x0, -y0) * k
 	_make_body()
 	body.add_child(bone)
+	li_anim = j.get("anim", {}) if j.get("anim") is Dictionary else {}
+	var sp := "res://assets/art/rigs_li/%s/full_sunk.webp" % key
+	if ResourceLoader.exists(sp):
+		sunk = TextureRect.new()
+		sunk.texture = load(sp)
+		sunk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sunk.size = Vector2(j.canvas[0], j.canvas[1]) * k
+		sunk.position = Vector2(-x0, -y0) * k
+		sunk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sunk.visible = false
+		body.add_child(sunk)
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
 	_setup_info(u)
@@ -209,6 +232,9 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	hp = u.hp
 	max_hp = u.max_hp
 	block = u.block
+	if sunk != null:   # sunk into its heap while it holds Block
+		sunk.visible = block > 0
+		bone.visible = block <= 0
 	dd = u.get("deaths_door", false)
 	grit = u.get("grit", 0)
 	stress = u.get("stress", 0)
@@ -668,7 +694,7 @@ func play_hit() -> void:
 ## Hand point in this view's local coordinates (projectile origin).
 func hand_point() -> Vector2:
 	if bone != null:
-		for b in ["hand_f", "forearm_f", "hand_n", "head"]:
+		for b in [String(li_anim.get("hand", "")), "hand_f", "forearm_f", "hand_n", "head"]:
 			if bone.bones().has(b):
 				return sprite.position + bone.bone_point(b)
 		return sprite.position + sprite_size * Vector2(0.5 + 0.25 * facing, 0.35)
@@ -722,9 +748,10 @@ func _pose_bones() -> void:
 		var kind: String = act.kind
 		match kind:
 			"cast", "raise", "ring", "wail":
-				for b in ARM_F:
+				var lift: Array = li_anim.get("raise", ARM_F)
+				for b in lift:
 					if B.has(b):
-						ang[b] = ang.get(b, 0.0) - f * 55.0 * min(1.0, p * 2.5) * (1.0 - max(0.0, (p - 0.7) / 0.3)) / (1 + ARM_F.find(b))
+						ang[b] = ang.get(b, 0.0) - f * 55.0 * min(1.0, p * 2.5) * (1.0 - max(0.0, (p - 0.7) / 0.3)) / (1 + lift.find(b))
 				ang["head"] = ang.get("head", 0.0) - f * 6.0 * strike
 				off.y -= 8.0 * strike
 			"block":
@@ -735,10 +762,11 @@ func _pose_bones() -> void:
 			_:
 				var swing := f * (-40.0 * wind + 95.0 * strike)
 				var any_arm := false
-				for b in ARM_F:
+				var arm: Array = li_anim.get("strike", ARM_F)
+				for b in arm:
 					if B.has(b):
 						any_arm = true
-						ang[b] = ang.get(b, 0.0) + swing * [1.0, 0.45, 0.2][ARM_F.find(b)]
+						ang[b] = ang.get(b, 0.0) + swing * [1.0, 0.45, 0.2, 0.1][min(3, arm.find(b))]
 				if not any_arm:
 					for b in B:
 						for r in REACH:

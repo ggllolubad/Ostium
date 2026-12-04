@@ -465,11 +465,13 @@ func _crypt_offer() -> void:
 	dim.color = UiStyle.DIM
 	dim.size = Vector2(1600, 1000)
 	screen.add_child(dim)
-	var p := _panel(Vector2(400, 300), Vector2(800, 330))
-	_lbl("The crypt beneath the church", Vector2(430, 320), Vector2(740, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
-	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(430, 372), Vector2(740, 150), 18, UiStyle.font_it, UiStyle.INK)
-	_btn("Go down to the crypt", Vector2(430, 540), Vector2(360, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
-	_btn("I know the Ordo; skip it", Vector2(810, 540), Vector2(360, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open from its button here.")
+	var p := _panel(Vector2(250, 230), Vector2(1100, 500))
+	# the vignette: the stair down from the top, the Abbot's candle held out over it (a manuscript illustration)
+	_tex("res://assets/art/ui/vignettes/crypt_offer.png", Vector2(280, 262), Vector2(512, 320))
+	_lbl("The crypt beneath the church", Vector2(820, 262), Vector2(500, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
+	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(820, 316), Vector2(500, 260), 18, UiStyle.font_it, UiStyle.INK)
+	_btn("Go down to the crypt", Vector2(280, 616), Vector2(512, 64), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
+	_btn("I know the Ordo; skip it", Vector2(820, 616), Vector2(500, 64), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open from its button here.")
 
 func _go_crypt() -> void:
 	Run.meta.crypt_offered = true

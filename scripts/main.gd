@@ -771,6 +771,8 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	active_hero = s.heroes[0].id
 	resolving = false
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
+	if crypt:
+		title_l.text = "Beneath the Church · " + String(e.name)
 	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()])
 	_last_np = 0
 	_set_room(e.get("room", "nave"))

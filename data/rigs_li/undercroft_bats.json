@@ -1,0 +1,394 @@
+{
+"key": "undercroft_bats",
+"source": "worlds/crypt_undercroft_bats",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+20,
+161,
+340,
+417
+],
+"bones": {
+"swirl": {
+"pivot": [
+180.0,
+300.0
+],
+"parent": null
+},
+"bat_3": {
+"pivot": [
+253.2,
+250.8
+],
+"parent": "swirl"
+},
+"bat_3_wing_f": {
+"pivot": [
+264.78,
+246.72
+],
+"parent": "bat_3"
+},
+"bat_3_wing_n": {
+"pivot": [
+250.38,
+238.86
+],
+"parent": "bat_3"
+},
+"bat_2": {
+"pivot": [
+169.2,
+202.8
+],
+"parent": "swirl"
+},
+"bat_2_wing_f": {
+"pivot": [
+175.44,
+193.38
+],
+"parent": "bat_2"
+},
+"bat_2_wing_n": {
+"pivot": [
+160.44,
+195.6
+],
+"parent": "bat_2"
+},
+"bat_4": {
+"pivot": [
+88.8,
+258.0
+],
+"parent": "swirl"
+},
+"bat_4_wing_f": {
+"pivot": [
+93.24,
+245.16
+],
+"parent": "bat_4"
+},
+"bat_4_wing_n": {
+"pivot": [
+76.5,
+252.24
+],
+"parent": "bat_4"
+},
+"bat_6": {
+"pivot": [
+79.2,
+356.4
+],
+"parent": "swirl"
+},
+"bat_6_wing_f": {
+"pivot": [
+90.0,
+349.92
+],
+"parent": "bat_6"
+},
+"bat_6_wing_n": {
+"pivot": [
+73.92,
+344.94
+],
+"parent": "bat_6"
+},
+"bat_5": {
+"pivot": [
+270.0,
+360.0
+],
+"parent": "swirl"
+},
+"bat_5_wing_f": {
+"pivot": [
+276.9,
+346.86
+],
+"parent": "bat_5"
+},
+"bat_5_wing_n": {
+"pivot": [
+257.64,
+351.78
+],
+"parent": "bat_5"
+},
+"bat_1": {
+"pivot": [
+176.4,
+312.0
+],
+"parent": "swirl"
+},
+"bat_1_wing_f": {
+"pivot": [
+188.1,
+300.9
+],
+"parent": "bat_1"
+},
+"bat_1_wing_n": {
+"pivot": [
+166.62,
+299.16
+],
+"parent": "bat_1"
+}
+},
+"layers": [
+{
+"name": "00_bat_3_wing_f",
+"bone": "bat_3_wing_f",
+"z": 0,
+"pos": [
+246.6,
+211.2
+],
+"size": [
+76,
+71
+]
+},
+{
+"name": "01_bat_3",
+"bone": "bat_3",
+"z": 1,
+"pos": [
+230.4,
+206.4
+],
+"size": [
+55,
+83
+]
+},
+{
+"name": "02_bat_3_wing_n",
+"bone": "bat_3_wing_n",
+"z": 2,
+"pos": [
+201.6,
+162.6
+],
+"size": [
+51,
+107
+]
+},
+{
+"name": "03_bat_2_wing_f",
+"bone": "bat_2_wing_f",
+"z": 3,
+"pos": [
+172.8,
+166.2
+],
+"size": [
+41,
+59
+]
+},
+{
+"name": "04_bat_2",
+"bone": "bat_2",
+"z": 4,
+"pos": [
+148.2,
+161.4
+],
+"size": [
+35,
+80
+]
+},
+{
+"name": "05_bat_2_wing_n",
+"bone": "bat_2_wing_n",
+"z": 5,
+"pos": [
+105.0,
+180.6
+],
+"size": [
+63,
+52
+]
+},
+{
+"name": "06_bat_4_wing_f",
+"bone": "bat_4_wing_f",
+"z": 6,
+"pos": [
+89.4,
+235.8
+],
+"size": [
+60,
+45
+]
+},
+{
+"name": "07_bat_4",
+"bone": "bat_4",
+"z": 7,
+"pos": [
+55.2,
+210.0
+],
+"size": [
+56,
+91
+]
+},
+{
+"name": "08_bat_4_wing_n",
+"bone": "bat_4_wing_n",
+"z": 8,
+"pos": [
+24.6,
+249.0
+],
+"size": [
+68,
+65
+]
+},
+{
+"name": "09_bat_6_wing_f",
+"bone": "bat_6_wing_f",
+"z": 9,
+"pos": [
+77.4,
+308.4
+],
+"size": [
+71,
+79
+]
+},
+{
+"name": "10_bat_6",
+"bone": "bat_6",
+"z": 10,
+"pos": [
+60.6,
+309.6
+],
+"size": [
+45,
+90
+]
+},
+{
+"name": "11_bat_6_wing_n",
+"bone": "bat_6_wing_n",
+"z": 11,
+"pos": [
+20.4,
+276.0
+],
+"size": [
+56,
+103
+]
+},
+{
+"name": "12_bat_5_wing_f",
+"bone": "bat_5_wing_f",
+"z": 12,
+"pos": [
+273.0,
+343.8
+],
+"size": [
+67,
+44
+]
+},
+{
+"name": "13_bat_5",
+"bone": "bat_5",
+"z": 13,
+"pos": [
+238.8,
+306.0
+],
+"size": [
+50,
+104
+]
+},
+{
+"name": "14_bat_5_wing_n",
+"bone": "bat_5_wing_n",
+"z": 14,
+"pos": [
+196.8,
+348.6
+],
+"size": [
+73,
+68
+]
+},
+{
+"name": "15_bat_1_wing_f",
+"bone": "bat_1_wing_f",
+"z": 15,
+"pos": [
+181.8,
+268.8
+],
+"size": [
+67,
+79
+]
+},
+{
+"name": "16_bat_1",
+"bone": "bat_1",
+"z": 16,
+"pos": [
+157.8,
+253.8
+],
+"size": [
+40,
+115
+]
+},
+{
+"name": "17_bat_1_wing_n",
+"bone": "bat_1_wing_n",
+"z": 17,
+"pos": [
+87.6,
+257.4
+],
+"size": [
+82,
+86
+]
+}
+],
+"anim": {
+"idle": "the fliers circle, the hanging ones sway",
+"attack": "the swirl dives forward",
+"cast": "they shriek",
+"hand": "bat_1"
+}
+}

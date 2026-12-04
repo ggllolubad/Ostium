@@ -66,6 +66,7 @@
   "crab": "claw",
   "cragsman": "blunt",
   "crucible": "blunt",
+  "crypt_rats": "bite",
   "cyclops_smith": "blunt",
   "dead_cart": "blunt",
   "deck_hand": "blunt",
@@ -199,12 +200,14 @@
   "nail_wife": "blunt",
   "obsidian_maiden": "pierce",
   "old_heron": "claw",
+  "old_sexton": "blunt",
   "oracle": "blunt",
   "oracle__augur": "blunt",
   "oracle__chronomancer": "blunt",
   "oracle__fatebinder": "blunt",
   "orchard_picker": "blunt",
   "ore_hauler": "blunt",
+  "ossuary_grub": "bite",
   "owner": "blunt",
   "pale_hunter": "pierce",
   "patroness": "blunt",
@@ -311,11 +314,13 @@
   "turf_wife": "blunt",
   "twin_seeress": "blunt",
   "unburnt_inquisitor": "blunt",
+  "undercroft_bats": "claw",
   "unspoken_bear": "bite",
   "venom_spider": "bite",
   "vessel": "blunt",
   "voiceless_chief": "pierce",
   "void_mammoth": "bite",
+  "votive_lamp": "blunt",
   "votive_pilgrim": "blunt",
   "walrus_brute": "bite",
   "warden": "pierce",
@@ -758,7 +763,12 @@
   "rodwarden": "human_male",
   "last_hour": "construct",
   "stilled_college": "construct",
-  "great_refractor": "construct"
+  "great_refractor": "construct",
+  "crypt_rats": "vermin",
+  "ossuary_grub": "insect",
+  "undercroft_bats": "bird",
+  "votive_lamp": "elemental",
+  "old_sexton": "human_male"
  },
  "events": {
   "hit": {
@@ -16869,6 +16879,42 @@
    "fallback": "amb.pyre",
    "status": "rendered",
    "recipe_hash": "53d32b8592"
+  },
+  "amb.room.crypt_stair": {
+   "bus": "Ambience",
+   "desc": "fight room crypt_stair (crypt; the Pyre crypt's bed until its own is rendered)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_crypt/pyre_crypt_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.abbey"
+  },
+  "amb.room.crypt_vault": {
+   "bus": "Ambience",
+   "desc": "fight room crypt_vault (crypt; the Pyre crypt's bed until its own is rendered)",
+   "tier": 3,
+   "files": [
+    "amb/room/pyre_crypt/pyre_crypt_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "amb.abbey"
   },
   "amb.room.pyre_nave": {
    "bus": "Ambience",

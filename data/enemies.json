@@ -35457,5 +35457,341 @@
 424
 ],
 "feet": 0.9657
+},
+"crypt_rats": {
+"name": "Crypt Rats",
+"tier": "foe",
+"hp": 14,
+"armor": 0,
+"span": 1,
+"ranks": [
+1,
+2
+],
+"resist": {},
+"intents": {
+"bite": {
+"name": "Nip and Bite",
+"kind": "attack",
+"target": "front",
+"fx": [
+{
+"t": "dmg",
+"n": 2,
+"times": 2
+}
+],
+"text": "2 twice to the front hero"
+},
+"gnaw": {
+"name": "Gnaw",
+"kind": "attack",
+"target": "front",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+}
+],
+"text": "5 to the front hero"
+}
+},
+"ai": [
+{
+"use": "gnaw",
+"every": 3
+},
+{
+"use": "bite"
+}
+],
+"traits": [],
+"flags": [
+"swarm"
+],
+"lore": "They live off the candle ends and the bread left for the dead. One of them carries a candle of its own.",
+"phases": [],
+"personality": "mindless",
+"world": "crypt",
+"role": "attacker",
+"art": "res://assets/art/rigs_li/crypt_rats/full.webp",
+"size": [
+217,
+330
+],
+"feet": 0.9657
+},
+"ossuary_grub": {
+"name": "Ossuary Grub",
+"tier": "foe",
+"hp": 24,
+"armor": 0,
+"span": 1,
+"ranks": [
+3,
+4
+],
+"resist": {
+"physical": "weak"
+},
+"intents": {
+"burrow": {
+"name": "Burrow Under",
+"kind": "attack",
+"target": "back",
+"fx": [
+{
+"t": "dmg",
+"n": 7
+}
+],
+"text": "7 to the rearmost hero"
+},
+"sink": {
+"name": "Sink into the Bones",
+"kind": "defend",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 6
+}
+],
+"text": "gains 6 Block"
+}
+},
+"ai": [
+{
+"use": "burrow",
+"if": "round==1"
+},
+{
+"use": "sink",
+"every": 3,
+"offset": 1
+},
+{
+"use": "burrow"
+}
+],
+"traits": [],
+"flags": [],
+"lore": "It has eaten its way through the old ossuary, shelf by shelf. It comes up under whoever stands furthest back.",
+"phases": [],
+"personality": "steadfast",
+"world": "crypt",
+"role": "attacker",
+"art": "res://assets/art/rigs_li/ossuary_grub/full.webp",
+"size": [
+217,
+330
+],
+"feet": 0.9657
+},
+"undercroft_bats": {
+"name": "Undercroft Bats",
+"tier": "foe",
+"hp": 16,
+"armor": 0,
+"span": 1,
+"ranks": [
+3,
+4
+],
+"resist": {
+"physical": "weak"
+},
+"intents": {
+"swirl": {
+"name": "Swirl Past",
+"kind": "attack",
+"target": "all_heroes",
+"fx": [
+{
+"t": "dmg",
+"n": 2
+}
+],
+"text": "2 to every hero"
+},
+"nip": {
+"name": "Nip",
+"kind": "attack",
+"target": "random",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+}
+],
+"text": "3 to a random hero"
+}
+},
+"ai": [
+{
+"use": "nip",
+"every": 3,
+"offset": 2
+},
+{
+"use": "swirl"
+}
+],
+"traits": [],
+"flags": [
+"swarm"
+],
+"lore": "Small, brown and more frightened of you than you are of them, until the lantern goes out.",
+"phases": [],
+"personality": "mindless",
+"world": "crypt",
+"role": "attacker",
+"art": "res://assets/art/rigs_li/undercroft_bats/full.webp",
+"size": [
+217,
+330
+],
+"feet": 0.9657
+},
+"votive_lamp": {
+"name": "Votive Lamp",
+"tier": "foe",
+"hp": 18,
+"armor": 0,
+"span": 1,
+"ranks": [
+3,
+4
+],
+"resist": {
+"fire": "immune",
+"water": "weak"
+},
+"intents": {
+"spit": {
+"name": "Spit Wax",
+"kind": "attack",
+"target": "back",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"text": "4 to the rearmost hero"
+},
+"flare": {
+"name": "Flare",
+"kind": "attack",
+"target": "random",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+}
+],
+"text": "5 to a random hero"
+}
+},
+"ai": [
+{
+"use": "flare",
+"every": 2
+},
+{
+"use": "spit"
+}
+],
+"traits": [
+{
+"on": "round_start",
+"name": "It Lights Again",
+"text": "Round start: unless it is Soaked, its flame feeds it and it heals 4.",
+"fx": [
+{
+"t": "heal",
+"n": 4,
+"if": "!water"
+}
+]
+}
+],
+"flags": [],
+"lore": "Someone lit it for someone, long ago, and asked it not to go out. It is fire: it will not burn. Douse it.",
+"phases": [],
+"personality": "steadfast",
+"world": "crypt",
+"role": "afflicter",
+"art": "res://assets/art/rigs_li/votive_lamp/full.webp",
+"size": [
+217,
+330
+],
+"feet": 0.9657
+},
+"old_sexton": {
+"name": "Old Sexton",
+"tier": "foe",
+"hp": 40,
+"armor": 0,
+"span": 1,
+"ranks": [
+2,
+3
+],
+"resist": {
+"physical": "weak"
+},
+"intents": {
+"spade": {
+"name": "Spade Swing",
+"kind": "attack",
+"target": "front",
+"fx": [
+{
+"t": "dmg",
+"n": 7
+}
+],
+"text": "7 to the front hero"
+},
+"call": {
+"name": "Call the Rats",
+"kind": "summon",
+"target": "self",
+"fx": [
+{
+"t": "summon",
+"e": "crypt_rats",
+"max": 2,
+"front": true
+}
+],
+"text": "calls Crypt Rats"
+}
+},
+"ai": [
+{
+"use": "call",
+"every": 3,
+"offset": 1
+},
+{
+"use": "spade"
+}
+],
+"traits": [],
+"flags": [],
+"lore": "He kept the crypt and its rats for the old Abbot. Nobody told him he could stop.",
+"phases": [],
+"personality": "steadfast",
+"world": "crypt",
+"role": "attacker",
+"art": "res://assets/art/rigs_li/old_sexton/full.webp",
+"size": [
+217,
+330
+],
+"feet": 0.9657
 }
 }

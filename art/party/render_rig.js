@@ -28,7 +28,7 @@ async function main() {
   const mirror = p => h.flip ? [W - p[0], p[1]] : p;
   const bones = Object.fromEntries(Object.entries(f.joints).map(([k, v]) => [k, { pivot: mirror(v.pivot), parent: v.parent }]));
   const missing = [...new Set(layers.map(l => l.bone))].filter(b => b !== 'root' && !bones[b]);
-  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], ground: f.o.groundY, flip: !!h.flip, bones, layers }, null, 1));
+  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], ground: f.o.groundY, flip: !!h.flip, bones, layers, anim: h.anim }, null, 1));
   console.log(`${key}: ${layers.length} layers, ${Object.keys(bones).length} bones${missing.length ? ', MISSING JOINTS: ' + missing.join(',') : ''}`);
 }
 main().catch(e => { console.error(e); process.exit(1); });

@@ -93,6 +93,9 @@ def import_rig(key, src):
     out = {"key": key, "source": os.path.relpath(src, os.path.dirname(os.path.dirname(src))), "scale": RS,
            "canvas": [round(W * RS), round(H * RS)], "ground": round(rig["ground"] * RS, 2), "flip": rig["flip"],
            "ink": list(bb) if bb else None, "bones": bones, "layers": layers}
+    # the creature's motion hints (render_rig passes the figure's `anim`): hand bone, strike / raise bones, notes
+    if rig.get("anim"):
+        out["anim"] = rig["anim"]
     # swappable layer variants: the Elementalist's book and sign, one set per element
     if key == "elementalist":
         out["variants"] = {}

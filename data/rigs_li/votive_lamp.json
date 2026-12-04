@@ -1,0 +1,146 @@
+{
+"key": "votive_lamp",
+"source": "worlds/crypt_votive_lamp",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+64,
+0,
+291,
+477
+],
+"bones": {
+"chains": {
+"pivot": [
+180.0,
+0.0
+],
+"parent": null
+},
+"lamp": {
+"pivot": [
+180.0,
+180.0
+],
+"parent": "chains"
+},
+"glass": {
+"pivot": [
+180.0,
+264.0
+],
+"parent": "lamp"
+},
+"flame": {
+"pivot": [
+177.6,
+242.4
+],
+"parent": "glass"
+},
+"snuffer": {
+"pivot": [
+231.6,
+242.4
+],
+"parent": "lamp"
+}
+},
+"layers": [
+{
+"name": "00_chains",
+"bone": "chains",
+"z": 0,
+"pos": [
+161.4,
+0.0
+],
+"size": [
+37,
+189
+]
+},
+{
+"name": "01_lamp",
+"bone": "lamp",
+"z": 1,
+"pos": [
+89.4,
+176.4
+],
+"size": [
+180,
+180
+]
+},
+{
+"name": "02_glass",
+"bone": "glass",
+"z": 2,
+"pos": [
+139.8,
+215.4
+],
+"size": [
+80,
+126
+]
+},
+{
+"name": "03_flame",
+"bone": "flame",
+"z": 3,
+"pos": [
+63.0,
+82.8
+],
+"size": [
+229,
+203
+]
+},
+{
+"name": "04_snuffer",
+"bone": "snuffer",
+"z": 4,
+"pos": [
+224.4,
+234.6
+],
+"size": [
+44,
+89
+]
+},
+{
+"name": "05_root",
+"bone": "root",
+"z": 5,
+"pos": [
+117.6,
+469.8
+],
+"size": [
+127,
+7
+]
+}
+],
+"anim": {
+"idle": "flame flickers, lamp sways on its chains",
+"attack": "the flame flares and spits wax",
+"cast": "the flame gutters, then blooms back",
+"hand": "flame",
+"strike": [
+"lamp"
+],
+"raise": [
+"flame"
+]
+}
+}

@@ -32,6 +32,40 @@ func _initialize() -> void:
 		print("saved ", out)
 		quit()
 		return
+	if mode.begins_with("crypt"):
+		# the crypt beneath the church: crypt1..crypt4 a fight (crypt2sunk: the grub holding Block), cryptoffer the Abbot's offer
+		SaveIO.remove(Run.meta_path())
+		Run.meta_load()
+		if m.hub.title_ui:
+			m.hub.title_ui.queue_free()
+			m.hub.title_ui = null
+		if mode == "cryptoffer":
+			m.hub.visible = false
+			m.open_church()
+			for k in 4:
+				await process_frame
+			if not m.run_ui.crypt_offer_open:
+				m.run_ui._crypt_offer()
+		else:
+			if OS.get_environment("LESSONS") == "":
+				Tutor.set_enabled(false)   # the room and its foes, without the lesson's box over them
+			m.hub.visible = false
+			m.start_crypt()
+			var n := int(mode.substr(5, 1)) - 1
+			while m.crypt_pos < n:
+				m.crypt_pos += 1
+				m._start_crypt_fight()
+			if mode.ends_with("sunk"):
+				for en in m.s.enemies:
+					if en.key == "ossuary_grub":
+						en.block = 6
+				m.refresh_all()
+		for k in 40:
+			await process_frame
+		root.get_texture().get_image().save_png(out)
+		print("saved ", out)
+		quit()
+		return
 	if mode == "hub":
 		# ROAD=n: the first n worlds on the road are cleared (in the test save folder, removed afterwards)
 		var n := int(OS.get_environment("ROAD")) if OS.get_environment("ROAD") != "" else 4

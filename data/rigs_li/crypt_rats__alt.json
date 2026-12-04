@@ -1,0 +1,494 @@
+{
+"key": "crypt_rats__alt",
+"source": "worlds/crypt_crypt_rats__alt",
+"scale": 0.6,
+"canvas": [
+360,
+492
+],
+"ground": 474.0,
+"flip": true,
+"ink": [
+1,
+272,
+360,
+492
+],
+"bones": {
+"box": {
+"pivot": [
+180.0,
+462.0
+],
+"parent": null
+},
+"rat_1": {
+"pivot": [
+197.88,
+317.4
+],
+"parent": "box"
+},
+"rat_1_tail": {
+"pivot": [
+250.14,
+315.84
+],
+"parent": "rat_1"
+},
+"rat_1_head": {
+"pivot": [
+176.76,
+315.54
+],
+"parent": "rat_1"
+},
+"rat_2": {
+"pivot": [
+179.82,
+318.18
+],
+"parent": "box"
+},
+"rat_2_tail": {
+"pivot": [
+237.96,
+304.62
+],
+"parent": "rat_2"
+},
+"rat_2_head": {
+"pivot": [
+155.7,
+320.94
+],
+"parent": "rat_2"
+},
+"rat_3": {
+"pivot": [
+52.32,
+369.66
+],
+"parent": "box"
+},
+"rat_3_tail": {
+"pivot": [
+94.08,
+367.56
+],
+"parent": "rat_3"
+},
+"rat_3_head": {
+"pivot": [
+35.34,
+368.52
+],
+"parent": "rat_3"
+},
+"rat_4": {
+"pivot": [
+257.4,
+447.24
+],
+"parent": "box"
+},
+"rat_4_tail": {
+"pivot": [
+319.2,
+450.9
+],
+"parent": "rat_4"
+},
+"rat_4_head": {
+"pivot": [
+232.56,
+442.8
+],
+"parent": "rat_4"
+},
+"rat_5": {
+"pivot": [
+105.6,
+450.18
+],
+"parent": "box"
+},
+"rat_5_tail": {
+"pivot": [
+161.22,
+456.3
+],
+"parent": "rat_5"
+},
+"rat_5_head": {
+"pivot": [
+83.4,
+445.08
+],
+"parent": "rat_5"
+}
+},
+"layers": [
+{
+"name": "00_box",
+"bone": "box",
+"z": 0,
+"pos": [
+1.2,
+319.2
+],
+"size": [
+336,
+169
+]
+},
+{
+"name": "01_rat_1_tail",
+"bone": "rat_1_tail",
+"z": 1,
+"pos": [
+243.6,
+310.8
+],
+"size": [
+66,
+107
+]
+},
+{
+"name": "02_rat_1",
+"bone": "rat_1",
+"z": 2,
+"pos": [
+175.8,
+323.4
+],
+"size": [
+68,
+32
+]
+},
+{
+"name": "03_rat_1_head",
+"bone": "rat_1_head",
+"z": 3,
+"pos": [
+177.0,
+297.6
+],
+"size": [
+12,
+17
+]
+},
+{
+"name": "04_rat_1",
+"bone": "rat_1",
+"z": 4,
+"pos": [
+180.6,
+272.4
+],
+"size": [
+73,
+70
+]
+},
+{
+"name": "05_rat_1_head",
+"bone": "rat_1_head",
+"z": 5,
+"pos": [
+138.6,
+295.8
+],
+"size": [
+61,
+48
+]
+},
+{
+"name": "06_rat_2_tail",
+"bone": "rat_2_tail",
+"z": 6,
+"pos": [
+229.8,
+300.6
+],
+"size": [
+37,
+139
+]
+},
+{
+"name": "07_rat_2",
+"bone": "rat_2",
+"z": 7,
+"pos": [
+174.6,
+314.4
+],
+"size": [
+61,
+46
+]
+},
+{
+"name": "08_rat_2_head",
+"bone": "rat_2_head",
+"z": 8,
+"pos": [
+151.8,
+316.2
+],
+"size": [
+11,
+19
+]
+},
+{
+"name": "09_rat_2",
+"bone": "rat_2",
+"z": 9,
+"pos": [
+162.0,
+273.0
+],
+"size": [
+83,
+73
+]
+},
+{
+"name": "10_rat_2_head",
+"bone": "rat_2_head",
+"z": 10,
+"pos": [
+131.4,
+306.6
+],
+"size": [
+52,
+79
+]
+},
+{
+"name": "11_rat_3",
+"bone": "rat_3",
+"z": 11,
+"pos": [
+39.0,
+372.0
+],
+"size": [
+49,
+26
+]
+},
+{
+"name": "12_rat_3_head",
+"bone": "rat_3_head",
+"z": 12,
+"pos": [
+33.0,
+349.8
+],
+"size": [
+10,
+13
+]
+},
+{
+"name": "13_rat_3",
+"bone": "rat_3",
+"z": 13,
+"pos": [
+36.0,
+330.6
+],
+"size": [
+62,
+57
+]
+},
+{
+"name": "14_rat_3_head",
+"bone": "rat_3_head",
+"z": 14,
+"pos": [
+3.0,
+350.4
+],
+"size": [
+49,
+34
+]
+},
+{
+"name": "15_box",
+"bone": "box",
+"z": 15,
+"pos": [
+1.2,
+366.0
+],
+"size": [
+95,
+122
+]
+},
+{
+"name": "16_rat_4_tail",
+"bone": "rat_4_tail",
+"z": 16,
+"pos": [
+313.2,
+444.6
+],
+"size": [
+47,
+22
+]
+},
+{
+"name": "17_rat_4",
+"bone": "rat_4",
+"z": 17,
+"pos": [
+241.8,
+453.0
+],
+"size": [
+66,
+39
+]
+},
+{
+"name": "18_rat_4_head",
+"bone": "rat_4_head",
+"z": 18,
+"pos": [
+228.6,
+423.6
+],
+"size": [
+10,
+15
+]
+},
+{
+"name": "19_rat_4",
+"bone": "rat_4",
+"z": 19,
+"pos": [
+235.8,
+390.6
+],
+"size": [
+89,
+89
+]
+},
+{
+"name": "20_rat_4_head",
+"bone": "rat_4_head",
+"z": 20,
+"pos": [
+198.6,
+418.8
+],
+"size": [
+61,
+56
+]
+},
+{
+"name": "21_rat_5_tail",
+"bone": "rat_5_tail",
+"z": 21,
+"pos": [
+156.0,
+450.6
+],
+"size": [
+74,
+24
+]
+},
+{
+"name": "22_rat_5",
+"bone": "rat_5",
+"z": 22,
+"pos": [
+85.2,
+457.8
+],
+"size": [
+63,
+33
+]
+},
+{
+"name": "23_rat_5_head",
+"bone": "rat_5_head",
+"z": 23,
+"pos": [
+79.8,
+428.4
+],
+"size": [
+11,
+17
+]
+},
+{
+"name": "24_rat_5",
+"bone": "rat_5",
+"z": 24,
+"pos": [
+84.6,
+417.6
+],
+"size": [
+82,
+62
+]
+},
+{
+"name": "25_rat_5_head",
+"bone": "rat_5_head",
+"z": 25,
+"pos": [
+38.4,
+426.0
+],
+"size": [
+68,
+49
+]
+},
+{
+"name": "26_root",
+"bone": "root",
+"z": 26,
+"pos": [
+74.4,
+471.0
+],
+"size": [
+215,
+5
+]
+}
+],
+"anim": {
+"idle": "sniff and twitch",
+"attack": "the front rats lunge together",
+"cast": "the top rat rears",
+"hand": "rat_2_head",
+"raise": [
+"rat_2_head",
+"rat_2"
+]
+}
+}
