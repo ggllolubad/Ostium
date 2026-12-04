@@ -52,7 +52,6 @@ var kit_box: HBoxContainer
 var hand_layer: Control
 var energy_view: Control
 var commit_btn: Button
-var undo_btn: Button
 var leave_btn: Button
 var hint_l: Label
 var title_l: Label
@@ -318,9 +317,6 @@ func _build_static() -> void:
 	commit_btn.add_theme_font_size_override("font_size", 22)
 	UiStyle.red_button(commit_btn)
 	commit_btn.pressed.connect(_commit)
-	undo_btn = _button("strike the last", Vector2(1190, 966), Vector2(200, 28))
-	undo_btn.add_theme_font_override("font", UiStyle.font_it)
-	undo_btn.pressed.connect(func(): if plan.size() > 0: remove_slot(plan.size() - 1))
 	fx_layer = Control.new()
 	fx_layer.size = Vector2(1600, 1000)
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -364,7 +360,7 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_color_override("font_color", UiStyle.CREAM)
 	hint_l.add_theme_color_override("font_outline_color", UiStyle.INK)
 	hint_l.add_theme_constant_override("outline_size", 5)
-	# the summary ends above the vigour disc, Play and "strike the last" (playtest 2026-12-01: they hid its foot);
+	# the summary ends above the vigour disc and Play (playtest 2026-12-01: they hid its foot);
 	# a long Ordo scrolls inside it instead of growing the panel down over them
 	summary_panel.position = Vector2(1196, 768)
 	summary_r.custom_minimum_size = Vector2(370, 108)
@@ -376,9 +372,6 @@ func _layout_overlay(tl: Panel) -> void:
 	energy_view.scale = Vector2(0.72, 0.72)
 	commit_btn.position = Vector2(1290, 930)
 	commit_btn.size = Vector2(294, 56)
-	undo_btn.position = Vector2(1444, 900)
-	undo_btn.size = Vector2(140, 26)
-	undo_btn.add_theme_font_size_override("font_size", 14)
 
 var room_glow: ColorRect = null
 
@@ -1000,7 +993,6 @@ func refresh_all() -> void:
 	commit_btn.disabled = resolving
 	leave_btn.disabled = resolving
 	coop_refresh_ready()
-	undo_btn.disabled = resolving or plan.is_empty()
 	var log_lines: Array = s.log.slice(max(0, s.log.size() - 160))
 	log_r.text = "\n".join(log_lines)
 	if targeting.is_empty() and not resolving:
@@ -1863,8 +1855,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				_commit()
 			KEY_BACKSPACE:
-				if plan.size() > 0:
-					remove_slot(plan.size() - 1)
+				take_back_last()
+			KEY_Z:
+				if ev.ctrl_pressed or ev.meta_pressed:
+					take_back_last()
 			KEY_ESCAPE:
 				if glossary != null and is_instance_valid(glossary):
 					_toggle_glossary()
@@ -1873,6 +1867,16 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_toggle_log()
 			KEY_G:
 				_toggle_glossary()
+
+## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
+## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.
+func take_back_last() -> void:
+	if resolving:
+		return
+	for i in range(plan.size() - 1, -1, -1):
+		if not coop_on() or owns_hero(int(plan[i].hero)):
+			remove_slot(i)
+			return
 
 # ================================================================== resolution
 func _commit() -> void:
@@ -1888,7 +1892,6 @@ func _commit() -> void:
 	Tutor.event("ordo_played")
 	Sfx.play("ordo.commit")
 	commit_btn.disabled = true
-	undo_btn.disabled = true
 	leave_btn.disabled = true
 	hint_l.text = "The Ordo unfolds..."
 	Combat.commit_cards(s, plan)
