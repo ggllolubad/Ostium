@@ -11,6 +11,8 @@
   <a href="https://lemoncarton.itch.io/ostium"><img alt="Play on itch.io" src="https://img.shields.io/badge/Play_on-itch.io-8c2a1e?style=for-the-badge&logo=itchdotio&logoColor=e8dcc0&labelColor=1a1410"></a>
   &nbsp;
   <a href="#download"><img alt="Direct download" src="https://img.shields.io/badge/Direct-download-d6ad52?style=for-the-badge&labelColor=1a1410"></a>
+  &nbsp;
+  <a href="https://discord.gg/xHvkPQNhpN"><img alt="Join the Discord" src="https://img.shields.io/badge/Join_the-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=e8dcc0&labelColor=1a1410"></a>
 </p>
 
 ---
@@ -97,6 +99,7 @@ Or download the latest build directly:
 
 - Saves live in `Saved Games\Ostium` on Windows and `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
 - To try every calling and world straight away, turn on **Debug: unlock all** on the doors screen.
+- Bugs, feedback and co-op partners: **[join the Ostium Discord](https://discord.gg/xHvkPQNhpN)**, where every build's patch notes are posted too.
 - When a newer build is out, the title screen says so and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 
 ## Controls
