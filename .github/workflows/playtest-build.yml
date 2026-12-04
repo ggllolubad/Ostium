@@ -127,3 +127,11 @@ jobs:
           echo itch > dist/itch_mac/ostium_source.txt   # beside Ostium.app, outside its signed bundle
           /tmp/butler/butler push dist/itch_mac lemoncarton/ostium:mac-playtest --userversion "$v" || \
             echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"
+
+      # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
+      # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
+      - name: Post patch notes to Discord
+        if: always()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 tools/discord_notes.py patch_notes.json || true
