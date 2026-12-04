@@ -1302,6 +1302,7 @@ func card_hovered(cv: UiCard, on: bool) -> void:
 	if coop_on() and owns_hero(cv.hero_id):
 		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
+		Sfx.play("card.hover")
 		if hovered_card != null and hovered_card != cv and is_instance_valid(hovered_card):
 			hovered_card.unlift()
 		hovered_card = cv

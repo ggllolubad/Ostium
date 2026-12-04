@@ -132,5 +132,5 @@
  "fade_out": 0.04,
  "by": "sfx_redo",
  "locked": true,
- "retired": "Cole, 2026-12-03: no hover sounds anywhere"
+ "retired": "Cole, 2026-12-03: plain buttons are silent on hover"
 }

@@ -179,7 +179,6 @@ def build():
     round42(B, V, vc)
     round43(B, V, vc)
     round44(B, V, vc)
-    round45(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -294,7 +293,7 @@ def round44(B, V, vc):
         note="A man casting: two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort.")
 
 
-def round45(B, V, vc):
+def round45(B, V, vc):   # withdrawn, not called: Cole removed the general button hover instead
     """Cole (2026-12-03): "the sound that plays when hovering over anything is kind of abrasive and gets
     old/repetitive fast". Each hover was one bright take (glossy paper, a scratch card) on every pointer move. Rebuilt
     softer, darker and quieter, six takes each so they rotate, in two families to choose between: takes 1-3 old soft

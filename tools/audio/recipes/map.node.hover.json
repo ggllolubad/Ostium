@@ -1,123 +1,53 @@
 {
  "event": "map.node.hover",
  "bus": "ui",
- "variants": 6,
+ "variants": 3,
  "seed": 365,
- "lufs": -29,
- "note": "Hovering a map node: barely there. Takes 1-3 a page edge touched; 4-6 a fingertip across cloth.",
+ "lufs": -26,
+ "note": "Hovering a map node: a quill hovering, a tiny paper scratch.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav",
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav",
    "gain_db": 0,
    "pitch": [
-    -2,
-    1
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 250
-    },
-    {
-     "fx": "lpf",
-     "hz": 2600
-    },
-    {
-     "fx": "env",
-     "attack": 0.02,
-     "hold": 0.015,
-     "decay": 0.07,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "regions": [
-    [
-     0.3513,
-     0.449
-    ],
-    [
-     0.2553,
-     0.3413
-    ],
-    [
-     0.1167,
-     0.2453
-    ],
-    [
-     0.3513,
-     0.449
-    ],
-    [
-     0.2553,
-     0.3413
-    ],
-    [
-     0.1167,
-     0.2453
-    ]
-   ],
-   "only": [
-    0,
-    1,
-    2
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav",
-   "gain_db": 0,
-   "pitch": [
-    -1,
-    2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 250
-    },
-    {
-     "fx": "lpf",
-     "hz": 2300
-    },
-    {
-     "fx": "env",
-     "attack": 0.025,
-     "hold": 0.015,
-     "decay": 0.08,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "regions": [
-    [
-     0.7887000000000001,
-     0.9244
-    ],
-    [
-     1.4073,
-     1.6473
-    ],
-    [
-     1.6952999999999998,
-     1.9353
-    ],
-    [
-     0.7887000000000001,
-     0.9244
-    ],
-    [
-     1.4073,
-     1.6473
-    ],
-    [
-     1.6952999999999998,
-     1.9353
-    ]
-   ],
-   "only": [
     3,
-    4,
     5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.02,
+     "decay": 0.04,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1213
+    ],
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1213
+    ]
    ]
   }
  ],
@@ -125,12 +55,29 @@
   {
    "fx": "hpf",
    "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4500
+  },
+  {
+   "fx": "lpf",
+   "hz": 6750.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
   }
  ],
  "tail": 0.2,
- "max_len": 0.12,
- "fade_out": 0.04,
- "by": "sfx_redo",
+ "max_len": 0.1,
+ "fade_out": 0.05,
+ "by": "sfx_rest",
  "locked": true,
- "retired": "Cole, 2026-12-03: no hover sounds anywhere"
+ "kept": [
+  "hover_01"
+ ]
 }

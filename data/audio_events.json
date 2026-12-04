@@ -2883,9 +2883,11 @@
   },
   "card.hover": {
    "bus": "UI",
-   "desc": "hovering a card in hand (paper) (removed 2026-12-03: no hover sounds)",
+   "desc": "hovering a card in hand (paper)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/hover/hover_02.wav"
+   ],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -2894,8 +2896,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.04,
-   "status": "removed",
-   "recipe_hash": "8ed1b56625"
+   "status": "final",
+   "recipe_hash": "e079e0ede9"
   },
   "card.pick": {
    "bus": "UI",
@@ -14489,7 +14491,7 @@
   },
   "ui.hover": {
    "bus": "UI",
-   "desc": "hovering any button (soft parchment tick) (removed 2026-12-03: no hover sounds)",
+   "desc": "hovering any button (soft parchment tick) (removed 2026-12-03: plain buttons are silent on hover)",
    "tier": 1,
    "files": [],
    "vol_db": -8.0,
@@ -14649,9 +14651,11 @@
   },
   "hub.building.hover": {
    "bus": "UI",
-   "desc": "hovering a building in the garth (outline appears) (removed 2026-12-03: no hover sounds)",
+   "desc": "hovering a building in the garth (outline appears)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "hub/building/hover/hover_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14660,7 +14664,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.08,
-   "status": "removed",
+   "status": "final",
    "recipe_hash": "5e571d03a0"
   },
   "hub.building.enter": {
@@ -14900,9 +14904,11 @@
   },
   "hub.hero.hover": {
    "bus": "UI",
-   "desc": "hovering a hero in the garth (removed 2026-12-03: no hover sounds)",
+   "desc": "hovering a hero in the garth",
    "tier": 2,
-   "files": [],
+   "files": [
+    "hub/hero/hover/hover_02.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14912,7 +14918,7 @@
    "max_poly": 4,
    "cooldown": 0.08,
    "fallback": "hub.building.hover",
-   "status": "removed",
+   "status": "final",
    "recipe_hash": "ff5c40b830"
   },
   "hub.building.exit": {
@@ -15062,9 +15068,11 @@
   },
   "map.node.hover": {
    "bus": "UI",
-   "desc": "hovering a map node (removed 2026-12-03: no hover sounds)",
+   "desc": "hovering a map node",
    "tier": 1,
-   "files": [],
+   "files": [
+    "map/node/hover/hover_01.wav"
+   ],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -15073,8 +15081,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.06,
-   "status": "removed",
-   "recipe_hash": "65395c220a"
+   "status": "final",
+   "recipe_hash": "42c43faee6"
   },
   "map.node.select": {
    "bus": "UI",
