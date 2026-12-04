@@ -1208,6 +1208,7 @@ func _rebuild_hand() -> void:
 		bb.add_theme_font_size_override("font_size", 14)
 		bb.focus_mode = Control.FOCUS_NONE
 		bb.tooltip_text = UiStyle.keyword_tip(fc) + "\nBelt: used up when played. Costs no vigour. The front hero uses it."
+		bb.set_meta("belt", fid)
 		var queued_belt := 0
 		for a in plan:
 			if a.source == "belt" and a.card == fid:
@@ -2518,6 +2519,12 @@ func _tutor_targets() -> void:
 			if c is Button and c.has_meta("kit"):
 				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 		return r)
+	Tutor.provide("belt", func(_x) -> Rect2:   # the belt's flask buttons
+		var r := Rect2()
+		for c in kit_box.get_children():
+			if c is Button and c.has_meta("belt"):
+				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
+		return r)
 	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
 		for c in hand_layer.get_children():
 			if c is Button and String(c.get_meta("kit", "")) == kid:
@@ -2549,14 +2556,25 @@ func _tutor_combat() -> void:
 					pick = h.hand[0]
 		if pick != "":
 			Tutor.offer("combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick})
-	# calling primers (2026-12-03): from the second round, one calling's core mechanic a round, so a new company has met
-	# all of its callings by the end of its first fight
-	if int(s.round) >= 2 and not Tutor.busy():
-		for h in s.heroes:
-			var lid: String = "calling_" + String(h.key)
-			if not Tutor.is_done(lid) and not Tutor.lesson_of(lid).is_empty() and int(h.hp) > 0:
-				Tutor.offer(lid, {"hero": h.name, "hero_id": h.id})
-				break
+	# one teaching lesson a round once the basics are done (2026-12-03): reading a foe, then from the second round the
+	# callings' primers, then the belt; the moment lessons below (courses, defences, stress...) still come when they happen
+	if Tutor.is_done("combat_basics") and not Tutor.busy():
+		var offered := false
+		if not Tutor.is_done("combat_foes"):
+			for e in s.enemies:
+				if not e.dead and (not e.get("resist", {}).is_empty() or not Data.ENEMIES.get(String(e.key), {}).get("traits", []).is_empty()):
+					Tutor.offer("combat_foes", {"foe": e.name, "foe_id": e.id})
+					offered = true
+					break
+		if not offered and int(s.round) >= 2:
+			for h in s.heroes:
+				var lid: String = "calling_" + String(h.key)
+				if not Tutor.is_done(lid) and not Tutor.lesson_of(lid).is_empty() and int(h.hp) > 0:
+					Tutor.offer(lid, {"hero": h.name, "hero_id": h.id})
+					offered = true
+					break
+		if not offered and not s.get("belt", []).is_empty():
+			Tutor.offer("combat_flask")
 	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
 	if tier == "elite":
 		Tutor.offer("combat_elite")

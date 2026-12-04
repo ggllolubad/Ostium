@@ -257,7 +257,14 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	_build_effects(_effect_list(u))
 	if side == "enemy":
 		var it := Combat.intent_of(u)
-		tooltip_text = ("%s intends %s: %s" % [u.name, it.name, it.text]) if not it.is_empty() else u.name
+		var tip: String = ("%s intends %s: %s" % [u.name, it.name, it.text]) if not it.is_empty() else String(u.name)
+		# its traits, the rules it always plays by (2026-12-03: the lessons tell players to read them here)
+		for t in Data.ENEMIES.get(String(u.get("key", "")), {}).get("traits", []):
+			var tt: String = t.get("text", "")
+			if t.get("on", "") == "hit":
+				tt = tt.trim_suffix(".") + " (at most %d times a round)." % Combat.TRIGGER_LIMIT
+			tip += "\n%s: %s" % [t.get("name", ""), tt]
+		tooltip_text = tip
 	queue_redraw()
 
 func _status_text(u: Dictionary) -> String:

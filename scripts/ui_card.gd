@@ -220,7 +220,7 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	art.add_child(af)
 	var attr: String = c.get("attr", "")
 	var cat_name: String = "Physical" if c.cat == "physical" else (("Attuned" + (" (" + elem.capitalize() + ")" if elem != "" else "")) if c.cat == "attuned" else c.cat.capitalize())
-	var line := cat_name + ((" · " + ("steadfast" if attr == "stable" else "volatile")) if attr != "" else "")
+	var line := cat_name + ((" · " + ("stable" if attr == "stable" else "volatile")) if attr != "" else "")
 	if c.has("sub"):
 		line = c.sub.capitalize().replace("_", " ") + " · " + line
 	if c.has("use"):

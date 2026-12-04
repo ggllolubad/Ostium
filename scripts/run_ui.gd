@@ -1240,6 +1240,7 @@ func _enter(n: Dictionary) -> void:
 			else:
 				show_waypoint()
 		"hidden":
+			Tutor.offer.call_deferred("cache")
 			_done_node(Run.hidden_cache())
 		_:
 			_done_node("")
@@ -1334,6 +1335,7 @@ func show_event(n: Dictionary) -> void:
 	_place_music("event")
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
+	Tutor.offer.call_deferred("event")
 	_illumination(Vector2(200, 196), Vector2(1200, 300))
 	# the event opens with an illuminated initial, and is written onto the page
 	var t := _rich("[i]" + UiFlair.initial(e.text, 54) + "[/i]", Vector2(660, 216), Vector2(710, 260), 23)
@@ -1371,6 +1373,7 @@ func show_merchant() -> void:
 	var st := Run.merchant_stock()
 	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
 	_writ("The Merchant", "He trades in what %s gives back." % Run.world_name().replace("The ", "the "), "", "merchant")
+	Tutor.offer.call_deferred("merchant")
 	_counter("gold", str(Run.r.gold), Vector2(1260, 150))
 	# --- the cards, by hero
 	var by_hero := {}
@@ -1625,6 +1628,7 @@ func _pick_removal(cost: int, back: Callable) -> void:
 func show_shrine() -> void:
 	_place_music("shrine")
 	_writ("A Shrine", "A font of black water before a saint with no face.", "", "shrine")
+	Tutor.offer.call_deferred("shrine")
 	_panel(Vector2(300, 190), Vector2(1000, 110))
 	var t := _lbl("Something of %s has seeped into it." % Run.world_name().replace("The ", "the "), Vector2(330, 200), Vector2(940, 90), 22, UiStyle.font_it)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1642,6 +1646,7 @@ func show_shrine() -> void:
 func show_field_camp() -> void:
 	_place_music("camp")
 	_writ("Field Camp", "Two food to make camp. Choose how the night is spent.", "", "camp")
+	Tutor.offer.call_deferred("camp")
 	_counter("food", str(Run.r.supplies.food), Vector2(1260, 150))
 	var x := 160
 	for h in Run.living():
@@ -1815,6 +1820,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 func show_waypoint() -> void:
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
+	Tutor.offer.call_deferred("waypoint")
 	_counter("gold", str(Run.r.gold), Vector2(1170, 150))
 	_counter("medicine", str(Run.r.supplies.medicine), Vector2(1330, 150))
 	var y := 196
@@ -1950,7 +1956,12 @@ func _reward_icon(icon_id: String, name: String, text: String) -> void:
 
 func show_reward() -> void:
 	var p: Dictionary = Run.r.pending[0]
-	Tutor.offer.call_deferred("path" if p.kind == "subclass" else "rewards")
+	if p.kind == "subclass":
+		Tutor.offer.call_deferred("path")
+	elif p.kind == "talent":
+		Tutor.offer.call_deferred("talents", {"hero": String(Run.r.heroes[p.hero].name)})
+	else:
+		Tutor.offer.call_deferred("rewards")
 	var next := func():
 		Run.r.pending.pop_front()
 		Run.save()
