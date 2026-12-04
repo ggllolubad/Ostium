@@ -164,5 +164,9 @@
  "tail": 0.2,
  "max_len": 2.4,
  "fade_out": 0.7,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "church_01"
+ ]
 }

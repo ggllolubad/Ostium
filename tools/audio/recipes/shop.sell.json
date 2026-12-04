@@ -111,5 +111,9 @@
  "tail": 0.2,
  "max_len": 0.5,
  "fade_out": 0.12,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "sell_03"
+ ]
 }

@@ -203,5 +203,9 @@
  "tail": 0.2,
  "max_len": 0.9,
  "fade_out": 0.3,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "regen_01"
+ ]
 }

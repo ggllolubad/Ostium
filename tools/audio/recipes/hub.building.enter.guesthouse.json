@@ -179,5 +179,9 @@
  "tail": 0.2,
  "max_len": 1.4,
  "fade_out": 0.4,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "guesthouse_03"
+ ]
 }

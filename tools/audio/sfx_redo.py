@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sfx_rest as s  # noqa: E402
-from sfx_rest import L, I, Iv, R, pick, env, hp, lp, REV, G, X  # noqa: E402
+from sfx_rest import A, L, I, Iv, R, pick, env, hp, lp, REV, G, X  # noqa: E402
 
 s.S.update({
     "buckler": G + "344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
@@ -174,12 +174,52 @@ def build():
         L("mouse_ice", pick("mouse_ice", lo=0.08, hi=0.3), 0, (0, 3), [hp(400), lp(8000), env(0.01, 0.1, 0.12)]),
         L("pig_snort12", pick("pig_snort12", lo=0.05, hi=0.2), -6, (6, 9), [hp(400), lp(6000), env(0.005, 0.05, 0.08)], start=0.22)],
         0.55, -26)
+    round40(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
     for k in B:
         B[k]["by"] = "sfx_redo"
     return B
+
+
+def round40(B, V, vc):
+    """Round 39 feedback (Cole): frozen "refer to the conjunctions similar to this" (Freeze, frost + water, which
+    sets it); might "make it like an iron fist closing"; elemental death "steam reads as a gargle, keep it more
+    abstract"; the three attack voices "too short"."""
+    B["frozen"] = R("frozen", [
+        # takes 1-2: the chosen Freeze conjunction itself, smaller: higher, shorter, no rush in front
+        A("conj/frost_water/frost_water_04.wav", [0.08, 0.75], 0, (2, 3), [hp(200), env(0, 0.15, 0.45)], only=[0]),
+        A("conj/frost_water/frost_water_04.wav", [0.08, 0.75], 0, (3, 5), [hp(300), env(0, 0.1, 0.4)], only=[1]),
+        # takes 3-4: the same family of recordings, new cuts: the ice breaking, a cube tinkle, chips settling
+        L("freeze_shatter", [[0.40, 0.68], [0.0163, 0.4053]], 0, (1, 3), [hp(150), env(0, 0.08, 0.25)], only=[2, 3]),
+        L("ice_cube", [[0.4857, 0.7787], [0.7737, 0.9233]], -7, (3, 5), [hp(1500), env(0, 0.05, 0.2)], start=0.12, only=[2, 3]),
+        L("iceblocks", [[0.2617, 0.5333], [0.5283, 0.7253]], -8, (0, 2), [hp(500), env(0, 0.05, 0.2)], start=0.18, only=[2, 3])],
+        lufs=-17, max_len=0.75, fade=0.2)
+    B["status.might"] = R("status.might", [
+        # an iron gauntlet closing: plate joints ratcheting shut, knuckles grinding inside, a final iron clench
+        L("carabiner", pick("carabiner", lo=0.05, hi=0.15), 0, (-6, -4), [hp(200), lp(6000), env(0, 0.03, 0.06)]),
+        L("lock_tinker", pick("lock_tinker", lo=0.05, hi=0.15), -2, (-5, -3), [hp(200), lp(6000), env(0, 0.03, 0.06)], start=0.07),
+        L("carabiner", pick("carabiner", lo=0.05, hi=0.15)[2:] + pick("carabiner", lo=0.05, hi=0.15)[:2], -1, (-7, -5),
+          [hp(200), lp(6000), env(0, 0.03, 0.06)], start=0.14),
+        L("knuckles", [0.0, 0.3], -5, (-6, -4), [hp(150), lp(4000), env(0.02, 0.1, 0.1)], start=0.05),
+        L("mech", [0.0163, 0.1323], 2, (-6, -4), [hp(80), lp(5000), env(0, 0.04, 0.12)], start=0.24),
+        L("uc01", pick("uc01", lo=0.1, hi=0.3), -9, (-9, -7), [hp(60), lp(1500), env(0, 0.04, 0.15)], start=0.24)],
+        lufs=-21, max_len=0.55, fade=0.12)
+    V("voice.elemental.death", [
+        L("metal_moans", pick("metal_moans", lo=0.3, hi=1.3), 0, (-7, -4), [hp(50), lp(3000), env(0.02, 0.6, 0.8)]),
+        L("rocks_metal", pick("rocks_metal", lo=0.2, hi=0.8), -4, (-3, -1), [hp(100), lp(5000), env(0, 0.3, 0.4)], start=0.3),
+        L("downer_tone", [0.027, 0.7787], -6, (-5, -3), [hp(40), lp(1800), env(0.05, 0.3, 0.45)], start=0.65)],
+        1.6, -17, fade=0.35)
+    V("voice.hero_male.attack", [
+        L("v_m_boxer", [[4.03, 4.74], [1.69, 2.33], [2.6, 3.27], [3.0, 3.75]], 0, (-2, 0), vc + [env(0.005, 0.35, 0.3)])],
+        0.8, -17, fade=0.2)
+    V("voice.hero_female.attack", [
+        L("v_f_exhale", [0.05, 0.67], 0, (-1, 1), vc + [env(0.005, 0.3, 0.3)], only=[0, 1]),
+        L("v_f_idle", [0.02, 0.95], 0, (0, 2), vc + [env(0.005, 0.4, 0.4)], only=[2, 3])], 0.9, -17, fade=0.25)
+    V("voice.human_female.attack", [
+        L("f_cackle", [[7.5, 8.25], [8.05, 8.75], [0.75, 1.5], [1.2, 1.9]], 0, (-3, -1), vc + [lp(6000), env(0.005, 0.4, 0.3)])],
+        0.85, -17, fade=0.2)
 
 
 if __name__ == "__main__":

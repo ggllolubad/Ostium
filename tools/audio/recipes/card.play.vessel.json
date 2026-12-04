@@ -93,5 +93,9 @@
  "tail": 0.2,
  "max_len": 0.45,
  "fade_out": 0.05,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "vessel_01"
+ ]
 }

@@ -1771,9 +1771,10 @@
  },
  "frozen": {
   "sources": [
-   "2015/Mattia Cellotto - Crunch Mode/Ice,Impact,Throw,Snowball,Step,Snow,Stalactite,Various12.M.wav",
-   "2015/Membrans - Ice Cold Sound Pack 01/Ice Cube Moving 04.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav"
+   "2015/Eiravaein Works - Vaeyan I/IceBlocks,impact,cracked,tinypieces,scatter,slide,concrete,chunky,ambiance.M.wav",
+   "2015/Membrans - Ice Cold Sound Pack 01/Ice Cube In The Glass 09.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/ICEBrk_Skill Freeze Whoosh Break Impact Layered Movement Shatter 03_ESM_TDG.wav",
+   "asset:conj/frost_water/frost_water_04.wav"
   ],
   "synth": []
  },
@@ -4534,7 +4535,11 @@
  },
  "status.might": {
   "sources": [
-   "2015/Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,adjusting,clamorous,alternate.M.wav"
+   "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "2015/Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
+   "Sonniss GDC 2026/344 Audio - Antique Small Metals/METLMvmt_  Tinkering Antique Lock_344 Audio_Antique Small Metals.wav",
+   "Sonniss GDC 2026/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Carabiner, Screwing Lock 01_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
   ],
   "synth": []
  },
@@ -4868,7 +4873,7 @@
   "sources": [
    "2015/RDGSFX008 - The Metal Shelf/Falling Rocks on Metal 04.wav",
    "2015/RDGSFX008 - The Metal Shelf/Metal Moans 04.wav",
-   "2015/Soundopolis - Water 01/WaterPipe_Smoke_Fienup_003.wav"
+   "Sonniss GDC 2026/344 Audio - Bass Drops & Downers Vol. 3/DSGNBass_Tone Downer (Reverb)_344 Audio_Bass Drops and Downers Vol 3.wav"
   ],
   "synth": []
  },

@@ -115,5 +115,9 @@
  "tail": 0.2,
  "max_len": 1.3,
  "fade_out": 0.3,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "death_01"
+ ]
 }
