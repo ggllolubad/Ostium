@@ -37,35 +37,59 @@ def clip(dur, keys, **kw):
 
 
 # ------------------------------------------------------------------ shared by every humanoid hero
-def common(arm_scale=1.0, cloth=None):
-    a = arm_scale
-    return {
+def common(arm_scale=1.0, hit_scale=1.0, upright=False, robed=False, head_cap=None, death_arms=None):
+    """Hit, heavy hit, Death's Door idle, death and step for one hero.
+    hit_scale: how far a blow moves him (the Bulwark barely gives ground). upright: the spine stays straight (the
+    Vessel). robed: legs hidden under a robe, so he sinks and folds instead of kneeling. head_cap: the most his head
+    may pitch (the Bulwark's helm would run into his door). death_arms: where the arms fall as he dies."""
+    a, h = arm_scale, hit_scale
+    hc = (lambda v: max(-head_cap, min(head_cap, v))) if head_cap is not None else (lambda v: v)
+    sp = 0.3 if upright else 1.0
+    da = death_arms or {"upperarm_n": 28, "upperarm_f": 22, "forearm_n": 20}
+    d = {
         "hit": clip(0.42, [
-            K(0.14, "snap", lean=-5, off=[-12, 0], pel=[-3, 3], b={"torso": -7, "head": -10, "upperarm_n": 8 * a, "upperarm_f": 8 * a}),
-            K(0.45, "out", lean=-2, off=[-6, 0], b={"torso": -3, "head": -4, "upperarm_n": 3 * a, "upperarm_f": 3 * a}),
+            K(0.14, "snap", lean=-5 * h, off=[-12 * h, 0], pel=[-3 * h, 3 * h], b={"torso": -7 * sp, "head": hc(-10 * sp), "upperarm_n": 8 * a, "upperarm_f": 8 * a}),
+            K(0.45, "out", lean=-2 * h, off=[-6 * h, 0], b={"torso": -3 * sp, "head": hc(-4 * sp), "upperarm_n": 3 * a, "upperarm_f": 3 * a}),
         ], plant=True, still=0.7),
         "hit_heavy": clip(0.75, [
-            K(0.1, "snap", lean=-8, off=[-22, 0], pel=[-4, 8], b={"torso": -11, "head": -14, "upperarm_n": 15 * a, "upperarm_f": 14 * a, "forearm_n": 10 * a}),
-            K(0.42, "io", lean=1, off=[-16, 0], pel=[0, 16], b={"torso": 10, "head": 10, "upperarm_n": 4 * a, "upperarm_f": 4 * a, "forearm_n": 4 * a}),
-            K(0.7, "out", off=[-6, 0], pel=[0, 6], b={"torso": 4, "head": 4}),
+            K(0.1, "snap", lean=-8 * h, off=[-22 * h, 0], pel=[-4 * h, 8 * h], b={"torso": -11 * sp, "head": hc(-14 * sp), "upperarm_n": 15 * a, "upperarm_f": 14 * a, "forearm_n": 10 * a}),
+            K(0.42, "io", lean=1 * h, off=[-16 * h, 0], pel=[0, 12 * h], b={"torso": 10 * sp, "head": hc(10 * sp), "upperarm_n": 4 * a, "upperarm_f": 4 * a, "forearm_n": 4 * a}),
+            K(0.7, "out", off=[-6 * h, 0], pel=[0, 5 * h], b={"torso": 4 * sp, "head": hc(4 * sp)}),
         ], plant=True, still=0.9),
         "idle_dd": clip(3.4, [
-            K(0.0, pel=[0, 10], sq=0.0 + 1.0, b={"torso": 9, "head": 12, "upperarm_n": 6, "upperarm_f": 6}),
-            K(0.45, pel=[0, 14], sq=0.985, b={"torso": 11, "head": 15, "upperarm_n": 8, "upperarm_f": 8}),
+            K(0.0, pel=[0, 10], sq=1.0, b={"torso": 9, "head": hc(12), "upperarm_n": 6, "upperarm_f": 6}),
+            K(0.45, pel=[0, 13], sq=0.985, b={"torso": 11, "head": hc(15), "upperarm_n": 8, "upperarm_f": 8}),
         ], loop=True, plant=True),
-        # the knees go, the body folds over them and sinks as it fades (scripts/main.gd fades it out)
+        # the knees go and the body folds onto them; the arms drop what they held; the fight fades the body out
         "death": clip(1.3, [
             K(0.0, "lin"),
-            K(0.2, "snap", pel=[-4, 14], lean=-4, b={"torso": 14, "head": 18, "upperarm_n": 10, "upperarm_f": 10}),
-            K(0.5, "io", pel=[4, 60], lean=3, b={"torso": 26, "head": 26, "upperarm_n": 18, "upperarm_f": 14, "forearm_n": 10}),
-            K(1.0, "in", pel=[10, 80], off=[0, 26], lean=12, sq=0.96, b={"torso": 38, "head": 30, "upperarm_n": 28, "upperarm_f": 22, "forearm_n": 20}),
+            K(0.2, "snap", pel=[-4, 12], lean=-4, b={"torso": 14, "head": hc(18), "upperarm_n": 10, "upperarm_f": 10}),
+            K(0.5, "io", pel=[4, 26], lean=3, b={"torso": 24, "head": hc(24), "upperarm_n": 18, "upperarm_f": 14, "forearm_n": 10}),
+            K(1.0, "in", pel=[8, 45], lean=8, sq=0.97, b=dict({"torso": 32, "head": hc(30)}, **da)),
         ], plant=True, hold=True, still=1.0),
-        "step": clip(0.4, [
-            K(0.25, "out", off=[0, -14], sq=1.02, b={"thigh_n": -8, "shin_n": 10, "torso": 2}),
-            K(0.6, "in", off=[0, -4], b={"thigh_f": -6, "shin_f": 8}),
-            K(0.8, "out", sq=0.97, pel=[0, 5]),
-        ], still=0.8),
+        # one foot then the other: a short step to a new rank (the board slides the figure meanwhile)
+        "step": clip(0.42, [
+            K(0.25, "out", pel=[0, -3], b={"thigh_n": -24, "shin_n": 38, "foot_n": -10, "torso": 2}),
+            K(0.45, "io", pel=[0, 1], b={"thigh_n": 0, "shin_n": 0, "foot_n": 0}),
+            K(0.68, "out", pel=[0, -3], b={"thigh_f": -22, "shin_f": 34, "foot_f": -10}),
+            K(0.88, "io", pel=[0, 2], b={"thigh_f": 0, "shin_f": 0, "foot_f": 0}),
+        ], free=True, still=0.6),
     }
+    if robed:
+        d["death"] = clip(1.3, [
+            K(0.0, "lin"),
+            K(0.22, "snap", pel=[-2, 6], lean=-3, b={"torso": 8, "head": hc(16), "upperarm_n": 8, "upperarm_f": 8}),
+            K(0.55, "io", pel=[0, 14], lean=2, sq=0.95, b={"torso": 14, "head": hc(24), "upperarm_n": 14, "upperarm_f": 12}),
+            K(1.0, "in", pel=[2, 20], lean=6, sq=0.88, b=dict({"torso": 18, "head": hc(30)}, **da)),
+        ], plant=True, hold=True, still=1.0)
+    if upright:
+        d["death"] = clip(1.4, [
+            K(0.0, "lin"),
+            K(0.25, "io", pel=[0, 4], b={"head": 14, "torso": 2}),
+            K(0.6, "io", pel=[0, 10], sq=0.95, b=dict({"head": 22, "torso": 4}, **da)),
+            K(1.0, "in", pel=[0, 16], sq=0.88, lean=2, b=dict({"head": 26, "torso": 5}, **da)),
+        ], plant=True, hold=True, still=1.0)
+    return d
 
 
 def save(name, d):
@@ -76,58 +100,80 @@ def save(name, d):
 
 
 # ------------------------------------------------------------------ the Duelist: rapier in the near hand, dagger high in the far
+# Quick: short wind-ups (0.12-0.15 s), two-frame strikes. The blade's angle is rest 40 degrees down plus the sum of
+# upperarm_n, forearm_n and hand_n, so the keys keep that sum where the point should aim.
 def duelist():
-    d = common()
-    d["cloth"] = {"cape": 1.0, "hair_queue": 0.6}
+    d = common(death_arms={"upperarm_n": 20, "forearm_n": 10, "hand_n": -40, "upperarm_f": -90, "forearm_f": 30})
+    d["dyn"] = {"cape": "cape", "hair_queue": "hair"}
     d["idle"] = clip(2.4, [
         K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "upperarm_n": 0, "hand_n": 0, "upperarm_f": 0}),
         K(0.5, pel=[1, 4], b={"torso": 1.5, "head": -1, "upperarm_n": 2, "hand_n": -3, "upperarm_f": 2}),
     ], loop=True, plant=True)
-    d["idle_dd"]["keys"][0]["b"].update({"upperarm_n": 14, "forearm_n": 10, "hand_n": 12})
-    d["idle_dd"]["keys"][1]["b"].update({"upperarm_n": 16, "forearm_n": 12, "hand_n": 14})
-    d["thrust"] = clip(0.62, [
-        K(0.36, "out", pel=[-14, 6], off=[-6, 0], lean=-3, b={"torso": -8, "head": 4, "upperarm_n": 22, "forearm_n": 25, "hand_n": -6, "upperarm_f": -8}),
-        K(0.48, "snap", pel=[26, 14], off=[30, 0], lean=4, b={"torso": 6, "head": -4, "upperarm_n": -28, "forearm_n": -18, "hand_n": -8, "upperarm_f": 10, "forearm_f": 8}),
-        K(0.66, "out", pel=[22, 12], off=[28, 0], lean=3, b={"torso": 5, "head": -3, "upperarm_n": -24, "forearm_n": -15, "hand_n": -6, "upperarm_f": 8, "forearm_f": 6}),
-    ], impact=0.48, plant=True, still=0.8, fx="pierce")
-    # the dagger comes down over the shoulder while the rapier stays on guard
-    d["riposte"] = clip(0.6, [
-        K(0.32, "out", pel=[-6, 4], lean=-2, b={"torso": -6, "upperarm_f": -14, "forearm_f": -18, "hand_f": -10, "upperarm_n": 10, "forearm_n": 8}),
-        K(0.46, "snap", pel=[18, 10], off=[22, 0], lean=4, b={"torso": 10, "head": 4, "upperarm_f": 70, "forearm_f": 60, "hand_f": 20, "upperarm_n": 4}),
-        K(0.66, "out", pel=[14, 8], off=[18, 0], lean=3, b={"torso": 8, "head": 3, "upperarm_f": 60, "forearm_f": 50, "hand_f": 16}),
-    ], impact=0.46, plant=True, still=0.8, fx="melee", z=[[0.38, 0.9, {"01_upperarm_f": 21.5, "02_forearm_f": 21.6, "03_dagger": 21.7, "04_hand_f": 21.8}]])
-    d["flurry"] = clip(0.95, [
-        K(0.18, "out", pel=[-8, 4], b={"torso": -5, "upperarm_n": 16, "forearm_n": 18}),
-        K(0.28, "snap", pel=[18, 10], off=[20, 0], b={"torso": 5, "upperarm_n": -24, "forearm_n": -14, "hand_n": -6}),
-        K(0.4, "out", pel=[10, 8], off=[18, 0], b={"torso": 2, "upperarm_n": 8, "forearm_n": 12, "hand_n": 4}),
-        K(0.5, "snap", pel=[22, 12], off=[26, 0], b={"torso": 6, "upperarm_n": -30, "forearm_n": -10, "hand_n": -14}),
-        K(0.62, "out", pel=[12, 8], off=[22, 0], b={"torso": 3, "upperarm_n": 6, "forearm_n": 10, "hand_n": 6}),
-        K(0.74, "snap", pel=[28, 14], off=[32, 0], lean=4, b={"torso": 8, "head": -4, "upperarm_n": -30, "forearm_n": -20, "hand_n": -6}),
-        K(0.86, "out", pel=[22, 12], off=[28, 0], lean=3, b={"torso": 6, "upperarm_n": -24, "forearm_n": -15}),
-    ], impact=0.74, plant=True, still=0.9, fx="pierce", hits=[0.28, 0.5, 0.74])
-    d["sweep_cut"] = clip(0.75, [
-        K(0.34, "out", pel=[-10, 8], lean=-4, b={"torso": -12, "head": 4, "upperarm_n": -40, "forearm_n": -50, "hand_n": -30}),
-        K(0.5, "snap", pel=[20, 12], off=[24, 0], lean=5, b={"torso": 10, "head": -2, "upperarm_n": 30, "forearm_n": 10, "hand_n": 20}),
-        K(0.7, "out", pel=[16, 10], off=[20, 0], lean=3, b={"torso": 8, "upperarm_n": 26, "forearm_n": 8, "hand_n": 16}),
-    ], impact=0.5, plant=True, still=0.8, fx="melee")
-    d["parry"] = clip(0.6, [
-        K(0.3, "snap", pel=[-8, 8], off=[-6, 0], lean=-3, b={"torso": -6, "head": 3, "upperarm_n": -20, "forearm_n": -70, "hand_n": -40}),
-        K(0.7, "io", pel=[-6, 7], off=[-4, 0], lean=-2, b={"torso": -5, "head": 2, "upperarm_n": -18, "forearm_n": -64, "hand_n": -36}),
+    # at Death's Door the dagger comes down from over his head
+    d["idle_dd"]["keys"][0]["b"].update({"upperarm_n": 14, "forearm_n": 10, "hand_n": -10, "upperarm_f": 20, "forearm_f": 30})
+    d["idle_dd"]["keys"][1]["b"].update({"upperarm_n": 16, "forearm_n": 12, "hand_n": -12, "upperarm_f": 22, "forearm_f": 32})
+    # the hand draws back to the chest with the point still on the foe, then the arm straightens in the lunge
+    d["thrust"] = clip(0.6, [
+        K(0.3, "out", pel=[-14, 6], off=[-6, 0], lean=-3, b={"torso": -8, "head": 4, "upperarm_n": 22, "forearm_n": -35, "hand_n": 8, "upperarm_f": -8}),
+        K(0.44, "snap", pel=[26, 14], off=[30, 0], lean=4, b={"torso": 6, "head": -4, "upperarm_n": -28, "forearm_n": 8, "hand_n": -12, "upperarm_f": 10, "forearm_f": 8}),
+        K(0.66, "out", pel=[22, 12], off=[28, 0], lean=3, b={"torso": 5, "head": -3, "upperarm_n": -24, "forearm_n": 6, "hand_n": -10, "upperarm_f": 8, "forearm_f": 6}),
+    ], impact=0.44, plant=True, still=0.8, fx="pierce")
+    # a counter: the rapier beats a blade aside, then thrusts home in the same breath
+    d["riposte"] = clip(0.75, [
+        K(0.22, "out", pel=[-8, 8], off=[-4, 0], lean=-3, b={"torso": -6, "head": 3, "upperarm_n": -20, "forearm_n": -70, "hand_n": -40}),
+        K(0.3, "snap", pel=[-8, 8], off=[-4, 0], lean=-3, b={"torso": -8, "head": 3, "upperarm_n": -16, "forearm_n": -60, "hand_n": -70}),
+        K(0.4, "io", pel=[-10, 8], off=[-6, 0], lean=-3, b={"torso": -7, "head": 3, "upperarm_n": 10, "forearm_n": -30, "hand_n": 15}),
+        K(0.5, "snap", pel=[26, 14], off=[30, 0], lean=4, b={"torso": 6, "head": -4, "upperarm_n": -28, "forearm_n": 8, "hand_n": -12, "upperarm_f": 10, "forearm_f": 8}),
+        K(0.72, "out", pel=[22, 12], off=[28, 0], lean=3, b={"torso": 5, "head": -3, "upperarm_n": -24, "forearm_n": 6, "hand_n": -10, "upperarm_f": 8, "forearm_f": 6}),
+    ], impact=0.5, plant=True, still=0.8, fx="pierce")
+    # the dagger comes over the top: point up on the draw, the hand passes above the head, the blade drives forward
+    d["dagger_stab"] = clip(0.7, [
+        K(0.3, "out", pel=[-6, 4], lean=-2, b={"torso": -6, "head": 2, "upperarm_f": -18, "forearm_f": -20, "hand_f": 55, "upperarm_n": 10, "forearm_n": 8}),
+        K(0.41, "lin", pel=[4, 8], off=[10, 0], lean=1, b={"torso": 2, "head": 3, "upperarm_f": 75, "forearm_f": -100, "hand_f": 30}),
+        K(0.5, "out", pel=[20, 12], off=[24, 0], lean=5, b={"torso": 10, "head": 4, "upperarm_f": 150, "forearm_f": -80, "hand_f": 40, "upperarm_n": 4}),
+        K(0.72, "out", pel=[16, 10], off=[20, 0], lean=3, b={"torso": 8, "head": 3, "upperarm_f": 140, "forearm_f": -72, "hand_f": 36}),
+    ], impact=0.5, plant=True, still=0.8, fx="melee", z=[[0.44, 0.95, {"01_upperarm_f": 21.5, "02_forearm_f": 21.6, "03_dagger": 21.7, "04_hand_f": 21.8}]])
+    # three thrusts that build: each goes further, the last with a full lunge held
+    d["flurry"] = clip(1.05, [
+        K(0.14, "out", pel=[-8, 4], b={"torso": -5, "upperarm_n": 16, "forearm_n": -30, "hand_n": 10}),
+        K(0.22, "snap", pel=[12, 8], off=[14, 0], b={"torso": 4, "upperarm_n": -24, "forearm_n": 6, "hand_n": -10}),
+        K(0.32, "out", pel=[6, 6], off=[14, 0], b={"torso": 1, "upperarm_n": 12, "forearm_n": -30, "hand_n": 12}),
+        K(0.4, "snap", pel=[18, 10], off=[22, 0], b={"torso": 5, "upperarm_n": -26, "forearm_n": 6, "hand_n": -10}),
+        K(0.5, "out", pel=[10, 8], off=[22, 0], lean=-1, b={"torso": 1, "upperarm_n": 14, "forearm_n": -32, "hand_n": 12}),
+        K(0.6, "snap", pel=[30, 16], off=[40, 0], lean=6, b={"torso": 10, "head": -4, "upperarm_n": -30, "forearm_n": 8, "hand_n": -12}),
+        K(0.8, "lin", pel=[29, 16], off=[40, 0], lean=6, b={"torso": 10, "head": -4, "upperarm_n": -29, "forearm_n": 8, "hand_n": -12}),
+    ], impact=0.6, plant=True, still=0.9, fx="pierce", hits=[0.22, 0.4, 0.6])
+    # a cut from high: the blade raised behind, cut forward and down, carried past the hip
+    d["sweep_cut"] = clip(0.78, [
+        K(0.32, "out", pel=[-10, 8], lean=-4, b={"torso": -12, "head": 2, "upperarm_n": -70, "forearm_n": -50, "hand_n": -40}),
+        K(0.48, "snap", pel=[20, 12], off=[24, 0], lean=5, b={"torso": 10, "head": -2, "upperarm_n": -8, "forearm_n": 0, "hand_n": -17}),
+        K(0.66, "out", pel=[18, 12], off=[24, 0], lean=5, b={"torso": 14, "upperarm_n": -4, "forearm_n": 16, "hand_n": 10}),
+    ], impact=0.48, plant=True, still=0.8, fx="melee")
+    # the guard comes up, then a beat: a blade taken on his and turned aside
+    d["parry"] = clip(0.62, [
+        K(0.24, "out", pel=[-8, 8], off=[-6, 0], lean=-3, b={"torso": -6, "head": 3, "upperarm_n": -20, "forearm_n": -70, "hand_n": -40}),
+        K(0.32, "snap", pel=[-8, 8], off=[-6, 0], lean=-3, b={"torso": -8, "head": 3, "upperarm_n": -16, "forearm_n": -62, "hand_n": -60}),
+        K(0.42, "back", pel=[-6, 7], off=[-4, 0], lean=-2, b={"torso": -5, "head": 2, "upperarm_n": -18, "forearm_n": -66, "hand_n": -40}),
+        K(0.75, "io", pel=[-6, 7], off=[-4, 0], lean=-2, b={"torso": -5, "head": 2, "upperarm_n": -18, "forearm_n": -64, "hand_n": -38}),
     ], impact=0.3, plant=True, still=0.8, fx="ward")
-    d["salute"] = clip(0.8, [
-        K(0.35, "io", pel=[0, -2], b={"torso": -2, "head": -3, "upperarm_n": -30, "forearm_n": -95, "hand_n": -45}),
-        K(0.62, "io", pel=[0, -2], b={"torso": -2, "head": -3, "upperarm_n": -30, "forearm_n": -95, "hand_n": -45}),
+    # blade upright before the face, then cut down to the floor
+    d["salute"] = clip(0.9, [
+        K(0.3, "io", pel=[0, -2], b={"torso": -2, "head": -3, "upperarm_n": -30, "forearm_n": -95, "hand_n": -3}),
+        K(0.55, "io", pel=[0, -2], b={"torso": -2, "head": -4, "upperarm_n": -30, "forearm_n": -95, "hand_n": -5}),
+        K(0.75, "out", pel=[2, 4], b={"torso": 3, "head": 2, "upperarm_n": -10, "forearm_n": 10, "hand_n": 20}),
     ], impact=0.4, plant=True, still=0.8, fx="buff")
-    d["feint"] = clip(0.55, [
-        K(0.25, "snap", pel=[10, 6], off=[10, 0], b={"torso": 4, "upperarm_n": -14, "forearm_n": -8, "hand_n": -20}),
-        K(0.42, "out", pel=[-6, 4], b={"torso": -3, "upperarm_n": 4, "hand_n": 10}),
-        K(0.6, "snap", pel=[6, 4], b={"torso": 2, "upperarm_n": -10, "hand_n": -16}),
-    ], impact=0.6, plant=True, still=0.7, fx="hex")
-    d["dodge"] = clip(0.55, [
-        K(0.25, "snap", pel=[-24, 12], off=[-26, -6], lean=-8, b={"torso": -12, "head": -6, "upperarm_n": -10, "upperarm_f": -10}),
-        K(0.6, "out", pel=[-12, 6], off=[-12, 0], lean=-3, b={"torso": -5, "head": -2}),
-    ], impact=0.25, plant=True, still=0.8, fx="buff")
-    d["slots"] = {"strike": ["thrust", "riposte"], "heavy": ["flurry"], "sweep": ["sweep_cut"], "hex": ["feint"],
+    # a full lunge that stops dead, then a mocking flick of the point
+    d["feint"] = clip(0.75, [
+        K(0.28, "snap", pel=[22, 12], off=[16, 0], lean=4, b={"torso": 6, "upperarm_n": -24, "forearm_n": 6, "hand_n": -12}),
+        K(0.42, "out", pel=[-4, 4], off=[2, 0], lean=-2, b={"torso": -4, "upperarm_n": 0, "forearm_n": -20, "hand_n": 0}),
+        K(0.56, "snap", pel=[0, 2], b={"torso": -2, "head": -8, "upperarm_n": -10, "forearm_n": -30, "hand_n": -40}),
+    ], impact=0.56, plant=True, still=0.7, fx="hex")
+    # a hop back with the cape flaring, landing low
+    d["dodge"] = clip(0.6, [
+        K(0.28, "out", off=[-30, -16], lean=-6, b={"torso": -10, "head": -4, "upperarm_n": -10, "upperarm_f": -10}),
+        K(0.5, "in", off=[-30, 0], pel=[-4, 14], sq=0.97, lean=-2, b={"torso": -4}),
+    ], impact=0.28, plant=True, still=0.8, fx="buff")
+    d["slots"] = {"strike": ["thrust", "riposte", "dagger_stab"], "heavy": ["flurry"], "sweep": ["sweep_cut"], "hex": ["feint"],
                   "guard": ["parry"], "protect": ["parry"], "aid": ["salute"], "self": ["salute"], "focus": ["salute"],
                   "dodge": ["dodge"]}
     d["hand"] = "hand_n"
@@ -135,64 +181,79 @@ def duelist():
 
 
 # ------------------------------------------------------------------ the Bulwark: door on the far arm, mace in the near hand
+# Heavy and slow: long wind-ups with a pause at the top, a sink on impact, a long recovery. The mace points 47 degrees
+# up-forward at rest; its angle is that plus upperarm_n, forearm_n and hand_n. The door hangs from the far hand and
+# is levelled; the floor stops it sinking. A blow barely moves him.
 def bulwark():
-    d = common(0.7)
-    d["cloth"] = {"bedroll": 0.4}
+    d = common(0.7, hit_scale=0.35, head_cap=4, death_arms={"upperarm_n": 20, "forearm_n": 10, "hand_n": 60})
+    d["dyn"] = {"bedroll": "strap"}
     d["level"] = {"door": 0.85}
     d["floor"] = ["door"]
     d["idle"] = clip(3.0, [
-        K(0.0, pel=[0, 0], sq=1.0, b={"torso": 0, "head": 0, "upperarm_n": 0, "upperarm_f": 0}),
-        K(0.5, pel=[0, 3], sq=1.008, b={"torso": 1, "head": 1.5, "upperarm_n": 2, "upperarm_f": -1}),
+        K(0.0, pel=[0, 0], sq=1.0, b={"torso": 0, "head": 0, "upperarm_n": 0, "upperarm_f": 0, "hand_n": 0}),
+        K(0.5, pel=[0, 4], sq=1.015, b={"torso": 2.5, "head": 3, "upperarm_n": 2, "upperarm_f": -1, "hand_n": 4}),
     ], loop=True, plant=True)
-    d["overhead"] = clip(0.8, [
-        K(0.4, "out", pel=[-6, 6], lean=-4, b={"torso": -10, "head": -2, "upperarm_n": 40, "forearm_n": 10, "hand_n": -45, "upperarm_f": 4}),
-        K(0.55, "snap", pel=[14, 10], off=[22, 0], lean=6, b={"torso": 12, "head": 6, "upperarm_n": -60, "forearm_n": -10, "hand_n": 75, "upperarm_f": -6}),
-        K(0.75, "out", pel=[10, 8], off=[18, 0], lean=4, b={"torso": 9, "head": 4, "upperarm_n": -50, "forearm_n": -8, "hand_n": 65}),
-    ], impact=0.55, plant=True, still=0.9, fx="melee",
-        z=[[0.2, 0.7, {"13_upperarm_n": 10.5, "14_forearm_n": 10.6, "15_mace": 10.7, "16_hand_n": 10.8}]])
-    d["door_bash"] = clip(0.75, [
-        K(0.38, "out", pel=[-10, 10], off=[-8, 0], lean=-4, b={"torso": -8, "head": 2, "upperarm_f": 12, "forearm_f": 10}),
-        K(0.52, "snap", pel=[20, 12], off=[40, 0], lean=6, b={"torso": 8, "head": 4, "upperarm_f": -18, "forearm_f": -14, "hand_f": -4}),
-        K(0.72, "out", pel=[14, 10], off=[32, 0], lean=4, b={"torso": 6, "head": 3, "upperarm_f": -12, "forearm_f": -10}),
-    ], impact=0.52, plant=True, still=0.9, fx="melee")
-    d["wide_swing"] = clip(0.85, [
-        K(0.4, "out", pel=[-8, 8], lean=-5, b={"torso": -14, "head": -4, "upperarm_n": 90, "forearm_n": 20, "hand_n": 20}),
-        K(0.56, "snap", pel=[16, 10], off=[20, 0], lean=7, b={"torso": 14, "head": 6, "upperarm_n": -70, "forearm_n": -10, "hand_n": 90}),
-        K(0.78, "out", pel=[10, 8], off=[16, 0], lean=4, b={"torso": 9, "head": 4, "upperarm_n": -56, "forearm_n": -8, "hand_n": 80}),
-    ], impact=0.56, plant=True, still=0.9, fx="melee",
-        z=[[0.2, 0.62, {"13_upperarm_n": 10.5, "14_forearm_n": 10.6, "15_mace": 10.7, "16_hand_n": 10.8}]])
-    d["brace"] = clip(0.7, [
-        K(0.3, "snap", pel=[-4, 14], lean=2, sq=0.98, b={"torso": 8, "head": 10, "upperarm_f": -8, "forearm_f": -6, "upperarm_n": 8}),
-        K(0.7, "io", pel=[-3, 12], lean=2, sq=0.985, b={"torso": 7, "head": 8, "upperarm_f": -7, "forearm_f": -5, "upperarm_n": 7}),
-    ], impact=0.3, plant=True, still=0.9, fx="ward")
-    # steps back toward the company and swings the door round to cover them
-    d["interpose"] = clip(0.75, [
-        K(0.35, "out", pel=[-14, 8], off=[-30, -4], lean=-4, b={"torso": -8, "head": -8, "upperarm_f": 14, "forearm_f": 10}),
-        K(0.7, "io", pel=[-8, 8], off=[-18, 0], lean=-2, b={"torso": -4, "head": -4, "upperarm_f": 8, "forearm_f": 6}),
-    ], impact=0.35, plant=True, still=0.9, fx="ward")
-    d["rally"] = clip(0.85, [
-        K(0.4, "out", pel=[0, -2], lean=-3, b={"torso": -6, "head": -10, "upperarm_n": -95, "forearm_n": -20, "hand_n": 70}),
-        K(0.65, "io", pel=[0, -2], lean=-3, b={"torso": -6, "head": -10, "upperarm_n": -100, "forearm_n": -20, "hand_n": 72}),
-    ], impact=0.45, plant=True, still=0.8, fx="buff",
-        z=[[0.15, 0.85, {"13_upperarm_n": 10.5, "14_forearm_n": 10.6, "15_mace": 10.7, "16_hand_n": 10.8}]])
-    # beats the mace on the door's rim: a challenge that draws the foe
-    d["taunt"] = clip(0.8, [
+    # over the top: the mace hangs behind his shoulders, a beat, then it comes down over the door rim
+    d["overhead"] = clip(1.0, [
+        K(0.36, "out", pel=[-6, 4], lean=-4, b={"torso": -10, "head": -2, "upperarm_n": -150, "forearm_n": 30, "hand_n": -30, "upperarm_f": 4}),
+        K(0.46, "lin", pel=[-6, 3], lean=-5, b={"torso": -11, "head": -2, "upperarm_n": -152, "forearm_n": 30, "hand_n": -34, "upperarm_f": 4}),
+        K(0.53, "in", pel=[4, 8], off=[8, 0], lean=1, b={"torso": 2, "head": 1, "upperarm_n": -115, "forearm_n": 40, "hand_n": 20}),
+        K(0.6, "out", pel=[14, 14], off=[18, 0], lean=6, sq=0.97, b={"torso": 14, "head": 4, "upperarm_n": -75, "forearm_n": 50, "hand_n": 88, "upperarm_f": -6}),
+        K(0.8, "out", pel=[10, 10], off=[14, 0], lean=4, b={"torso": 10, "head": 3, "upperarm_n": -40, "forearm_n": 40, "hand_n": 95}),
+    ], impact=0.6, plant=True, still=0.9, fx="melee")
+    # a flat sweep: the mace up behind his shoulder, swung level across the line, wrapping across the door
+    d["wide_swing"] = clip(1.0, [
+        K(0.16, "io", pel=[-2, 4], b={"torso": -4, "upperarm_n": 30, "hand_n": 30}),
+        K(0.38, "out", pel=[-8, 8], lean=-5, b={"torso": -18, "head": -4, "upperarm_n": 100, "forearm_n": 0, "hand_n": -133}),
+        K(0.46, "lin", pel=[-8, 8], lean=-5, b={"torso": -18, "head": -4, "upperarm_n": 102, "forearm_n": 0, "hand_n": -135}),
+        K(0.6, "snap", pel=[16, 10], off=[18, 0], lean=6, sq=0.97, b={"torso": 14, "head": 4, "upperarm_n": -80, "forearm_n": 0, "hand_n": 127}),
+        K(0.8, "out", pel=[10, 8], off=[14, 0], lean=4, b={"torso": 10, "head": 3, "upperarm_n": -40, "forearm_n": 60, "hand_n": 100}),
+    ], impact=0.6, plant=True, still=0.9, fx="melee")
+    # the door driven forward with his whole weight, tipped into the foe
+    d["door_bash"] = clip(0.85, [
+        K(0.4, "out", pel=[-10, 10], off=[-8, 0], lean=-4, b={"torso": -8, "head": 2, "upperarm_f": 12, "forearm_f": 10, "door": 4}),
+        K(0.55, "snap", pel=[20, 12], off=[40, 0], lean=6, sq=0.97, b={"torso": 8, "head": 4, "upperarm_f": -18, "forearm_f": -14, "hand_f": -4, "door": -14}),
+        K(0.72, "lin", pel=[19, 12], off=[40, 0], lean=6, b={"torso": 8, "head": 4, "upperarm_f": -17, "forearm_f": -13, "door": -13}),
+        K(0.86, "out", pel=[12, 10], off=[32, 0], lean=4, b={"torso": 6, "head": 3, "upperarm_f": -12, "forearm_f": -10, "door": -6}),
+    ], impact=0.55, plant=True, still=0.9, fx="melee")
+    d["brace"] = clip(0.75, [
+        K(0.2, "out", pel=[-2, 4], b={"door": -3, "head": 2}),
+        K(0.32, "snap", pel=[-4, 14], lean=2, sq=0.98, b={"torso": 8, "head": 4, "upperarm_f": -8, "forearm_f": -6, "upperarm_n": 8, "door": 2}),
+        K(0.75, "io", pel=[-3, 12], lean=2, sq=0.985, b={"torso": 7, "head": 4, "upperarm_f": -7, "forearm_f": -5, "upperarm_n": 7}),
+    ], impact=0.32, plant=True, still=0.9, fx="ward")
+    # steps back beside the company, helm turned to them, and plants the door with a slam
+    d["interpose"] = clip(0.85, [
+        K(0.3, "out", pel=[-8, 6], off=[-30, 0], b={"torso": -4, "head": -4, "upperarm_f": 10, "forearm_f": 8, "door": 3}),
+        K(0.45, "snap", pel=[-6, 14], off=[-30, 0], lean=1, sq=0.98, b={"torso": 6, "head": -4, "upperarm_f": 4, "forearm_f": 4, "door": -2}),
+        K(0.8, "io", pel=[-5, 10], off=[-22, 0], b={"torso": 4, "head": -3}),
+    ], impact=0.45, plant=True, still=0.9, fx="ward")
+    # the mace raised high, pumped twice, chest out
+    d["rally"] = clip(1.0, [
+        K(0.32, "out", pel=[0, -2], lean=-3, sq=1.02, b={"torso": -10, "head": -4, "upperarm_n": -150, "forearm_n": 60, "hand_n": 25}),
+        K(0.45, "snap", pel=[0, 2], lean=-2, b={"torso": -8, "head": -3, "upperarm_n": -140, "forearm_n": 60, "hand_n": 30}),
+        K(0.58, "snap", pel=[0, -2], lean=-3, sq=1.02, b={"torso": -10, "head": -4, "upperarm_n": -152, "forearm_n": 60, "hand_n": 25}),
+        K(0.7, "snap", pel=[0, 2], lean=-2, b={"torso": -8, "head": -3, "upperarm_n": -140, "forearm_n": 60, "hand_n": 30}),
+    ], impact=0.45, plant=True, still=0.8, fx="buff")
+    # beats the mace on the door's rim twice; the door jolts on each blow
+    d["taunt"] = clip(0.85, [
         K(0.2, "out", b={"upperarm_n": 30, "forearm_n": 20, "head": -4}),
-        K(0.3, "snap", b={"upperarm_n": -8, "forearm_n": -6, "head": -4}, pel=[2, 4]),
-        K(0.48, "out", b={"upperarm_n": 30, "forearm_n": 20, "head": -4}),
-        K(0.58, "snap", b={"upperarm_n": -8, "forearm_n": -6, "head": -4}, pel=[2, 4]),
+        K(0.3, "snap", pel=[2, 4], b={"upperarm_n": -8, "forearm_n": -6, "head": -4, "door": 3}),
+        K(0.48, "out", b={"upperarm_n": 30, "forearm_n": 20, "head": -4, "door": -1}),
+        K(0.58, "snap", pel=[2, 4], b={"upperarm_n": -8, "forearm_n": -6, "head": 4, "torso": -6, "door": 3}),
     ], impact=0.58, plant=True, still=0.8, fx="hex")
-    d["slots"] = {"strike": ["overhead", "door_bash"], "heavy": ["door_bash"], "sweep": ["wide_swing"], "hex": ["taunt"],
+    # the door tips forward as he goes down behind it
+    d["death"]["keys"][-1]["b"]["door"] = 60
+    d["slots"] = {"strike": ["overhead", "door_bash"], "heavy": ["door_bash", "overhead"], "sweep": ["wide_swing"], "hex": ["taunt"],
                   "guard": ["brace"], "protect": ["interpose"], "aid": ["interpose"], "self": ["rally"], "focus": ["rally"],
-                  "dodge": ["interpose"]}
+                  "dodge": ["brace"]}
     d["hand"] = "hand_n"
     save("bulwark", d)
 
 
 # ------------------------------------------------------------------ the Alchemist: flask held high in the far hand
 def alchemist():
-    d = common(0.8)
-    d["cloth"] = {"apron": 0.6, "still": 0.3}
+    d = common(0.8, death_arms={"upperarm_n": 20, "forearm_n": 10, "upperarm_f": 60, "forearm_f": 40})
+    d["dyn"] = {"apron": "skirt", "still": "strap"}
     far = ["27_upperarm_f", "28_upperarm_f", "29_forearm_f", "30_forearm_f", "31_flask", "32_hand_f"]
     behind_head = {n: 23.1 + i * 0.1 for i, n in enumerate(far)}
     d["idle"] = clip(2.6, [
@@ -200,178 +261,250 @@ def alchemist():
         K(0.3, pel=[0, 2], b={"torso": 1, "head": 2, "hand_f": 6, "forearm_f": 3, "flask": 8}),
         K(0.65, pel=[0, 3], b={"torso": 1.5, "head": 1, "hand_f": -2, "forearm_f": -2, "flask": -6}),
     ], loop=True, plant=True)
-    d["throw"] = clip(0.7, [
-        K(0.36, "out", pel=[-10, 6], lean=-5, b={"torso": -12, "head": -4, "upperarm_f": -70, "forearm_f": -40, "hand_f": -30}),
-        K(0.48, "snap", pel=[14, 10], off=[12, 0], lean=5, b={"torso": 12, "head": 4, "upperarm_f": 60, "forearm_f": 30, "hand_f": 30}),
-        K(0.7, "out", pel=[10, 8], off=[8, 0], lean=3, b={"torso": 8, "head": 3, "upperarm_f": 50, "forearm_f": 24, "hand_f": 20}),
-    ], impact=0.48, release=0.46, plant=True, still=0.9, fx="flask", z=[[0.12, 0.44, behind_head]],
-        hide=[[0.47, 0.92, ["31_flask"]]])
+    # cocked behind the crown, thrown overarm, the arm following through across the body
+    d["throw"] = clip(0.75, [
+        K(0.36, "out", pel=[-10, 6], lean=-5, b={"torso": -12, "head": -4, "upperarm_f": -55, "forearm_f": -10, "hand_f": 10}),
+        K(0.5, "snap", pel=[14, 10], off=[12, 0], lean=5, b={"torso": 12, "head": 4, "upperarm_f": 60, "forearm_f": 22, "hand_f": 15}),
+        K(0.64, "out", pel=[12, 10], off=[12, 0], lean=6, b={"torso": 16, "head": 4, "upperarm_f": 100, "forearm_f": 30, "hand_f": 20}),
+    ], impact=0.5, release=0.47, plant=True, still=0.9, fx="flask", z=[[0.12, 0.44, behind_head]],
+        hide=[[0.48, 0.92, ["31_flask"]]])
+    # a two-step heave: back foot loaded, the whole body behind it
+    d["heave"] = clip(0.95, [
+        K(0.36, "out", pel=[-14, 12], off=[-10, 0], lean=-7, sq=0.98, b={"torso": -16, "head": -6, "upperarm_f": -60, "forearm_f": -10, "hand_f": 10}),
+        K(0.46, "lin", pel=[-14, 12], off=[-10, 0], lean=-7, b={"torso": -17, "head": -6, "upperarm_f": -62, "forearm_f": -10, "hand_f": 10}),
+        K(0.62, "snap", pel=[20, 14], off=[24, 0], lean=7, sq=0.98, b={"torso": 18, "head": 6, "upperarm_f": 80, "forearm_f": 28, "hand_f": 15}),
+        K(0.78, "out", pel=[16, 12], off=[22, 0], lean=6, b={"torso": 16, "head": 4, "upperarm_f": 105, "forearm_f": 30, "hand_f": 20}),
+    ], impact=0.62, release=0.58, plant=True, still=0.9, fx="flask", z=[[0.12, 0.56, behind_head]],
+        hide=[[0.59, 0.95, ["31_flask"]]])
+    # underarm: the hand swings low and back, then up and forward, releasing in front at head height
     d["lob"] = clip(0.85, [
-        K(0.4, "out", pel=[-6, 12], lean=-3, b={"torso": 6, "head": 4, "upperarm_f": 60, "forearm_f": 50, "hand_f": 20}),
-        K(0.56, "snap", pel=[6, -2], off=[6, -6], lean=-2, b={"torso": -10, "head": -12, "upperarm_f": -40, "forearm_f": -30, "hand_f": -20}),
-        K(0.78, "out", pel=[4, 0], lean=-1, b={"torso": -6, "head": -8, "upperarm_f": -30, "forearm_f": -20}),
+        K(0.4, "out", pel=[-6, 10], lean=-3, b={"torso": 6, "head": 4, "upperarm_f": 70, "forearm_f": 20, "hand_f": 0}),
+        K(0.56, "snap", pel=[6, 0], off=[6, 0], lean=-2, b={"torso": -6, "head": -8, "upperarm_f": -10, "forearm_f": 10, "hand_f": 0}),
+        K(0.76, "out", pel=[4, 0], lean=-1, b={"torso": -6, "head": -10, "upperarm_f": -40, "forearm_f": 20, "hand_f": -10}),
     ], impact=0.56, release=0.54, plant=True, still=0.9, fx="flask_high", hide=[[0.55, 0.92, ["31_flask"]]])
-    d["drink"] = clip(0.95, [
-        K(0.35, "io", pel=[0, 2], b={"upperarm_f": 30, "forearm_f": -86, "hand_f": -55, "head": -18, "torso": -4}),
-        K(0.65, "io", pel=[0, 2], b={"upperarm_f": 30, "forearm_f": -90, "hand_f": -75, "head": -24, "torso": -6}),
-    ], impact=0.6, plant=True, still=0.9, fx="buff")
-    # tosses a draught back over his shoulder to the hero behind him
+    # the flask to his lips, tipped back, two gulps, a shudder
+    d["drink"] = clip(1.1, [
+        K(0.3, "io", pel=[0, 2], b={"upperarm_f": -35, "forearm_f": -45, "hand_f": -50, "head": -18, "torso": -4}),
+        K(0.45, "io", pel=[0, 2], b={"upperarm_f": -35, "forearm_f": -48, "hand_f": -70, "head": -26, "torso": -6}),
+        K(0.55, "io", pel=[0, 3], b={"upperarm_f": -35, "forearm_f": -48, "hand_f": -72, "head": -22, "torso": -5}),
+        K(0.65, "io", pel=[0, 2], b={"upperarm_f": -35, "forearm_f": -48, "hand_f": -74, "head": -27, "torso": -6}),
+        K(0.78, "snap", pel=[0, -2], sq=1.02, b={"upperarm_f": -10, "forearm_f": -10, "hand_f": -10, "head": 6, "torso": -8}),
+        K(0.86, "snap", b={"head": -4, "torso": -6}),
+    ], impact=0.78, plant=True, still=0.9, fx="buff", z=[[0.15, 0.75, behind_head]])
+    # turns to the company behind and tosses the draught back over his shoulder, clear of his head
     d["pour"] = clip(0.85, [
         K(0.3, "out", pel=[6, 6], lean=2, b={"torso": 6, "head": 2, "upperarm_f": 40, "forearm_f": 20, "hand_f": 10}),
-        K(0.5, "snap", pel=[-6, 2], off=[-6, 0], lean=-4, b={"torso": -10, "head": -10, "upperarm_f": -90, "forearm_f": -20, "hand_f": -40}),
-        K(0.72, "out", pel=[-4, 2], off=[-4, 0], lean=-3, b={"torso": -8, "head": -8, "upperarm_f": -80, "forearm_f": -16, "hand_f": -30}),
-    ], impact=0.5, release=0.5, plant=True, still=0.9, fx="flask_ally", z=[[0.38, 0.8, behind_head]], hide=[[0.51, 0.9, ["31_flask"]]])
-    d["shake"] = clip(0.8, [
-        K(0.2, "snap", b={"hand_f": 18, "flask": 10, "head": 4}),
-        K(0.3, "snap", b={"hand_f": -14, "flask": -10, "head": 4}),
-        K(0.4, "snap", b={"hand_f": 18, "flask": 10, "head": 4}),
-        K(0.5, "snap", b={"hand_f": -14, "flask": -10, "head": 4}),
-        K(0.6, "snap", b={"hand_f": 10, "flask": 6, "head": 2}),
-    ], impact=0.6, plant=True, still=0.6, fx="buff")
-    d["hunch"] = clip(0.7, [
-        K(0.3, "snap", pel=[-6, 12], lean=3, sq=0.98, b={"torso": 12, "head": 14, "upperarm_n": -30, "forearm_n": -40, "upperarm_f": 20}),
-        K(0.7, "io", pel=[-5, 10], lean=2, sq=0.985, b={"torso": 10, "head": 12, "upperarm_n": -26, "forearm_n": -36, "upperarm_f": 18}),
+        K(0.52, "out", pel=[-6, 2], off=[-6, 0], lean=-4, b={"torso": -12, "head": -20, "upperarm_f": -110, "forearm_f": 20, "hand_f": -60}),
+        K(0.72, "out", pel=[-4, 2], off=[-4, 0], lean=-3, b={"torso": -10, "head": -16, "upperarm_f": -100, "forearm_f": 20, "hand_f": -50}),
+    ], impact=0.5, release=0.5, plant=True, still=0.9, fx="flask_ally", z=[[0.3, 1.0, behind_head]], hide=[[0.51, 0.9, ["31_flask"]]])
+    # uncorks a vial before him and flicks the fumes at the foe
+    d["waft"] = clip(0.85, [
+        K(0.3, "io", pel=[2, 2], b={"upperarm_f": 40, "forearm_f": 30, "hand_f": -20, "head": 4, "torso": 4}),
+        K(0.45, "snap", pel=[4, 2], b={"upperarm_f": 36, "forearm_f": 26, "hand_f": 20, "head": 2, "torso": 5}),
+        K(0.55, "snap", b={"upperarm_f": 40, "forearm_f": 30, "hand_f": -20}),
+        K(0.65, "snap", pel=[6, 3], off=[4, 0], b={"upperarm_f": 34, "forearm_f": 24, "hand_f": 30, "torso": 6}),
+    ], impact=0.65, release=0.62, plant=True, still=0.8, fx="hex")
+    # the whole arm shakes the flask, the body bounces, then he holds it up to the light
+    d["shake"] = clip(0.95, [
+        K(0.15, "snap", pel=[0, 3], b={"upperarm_f": 8, "forearm_f": 15, "hand_f": 18, "head": 4}),
+        K(0.25, "snap", pel=[0, -1], b={"upperarm_f": -8, "forearm_f": -15, "hand_f": -14, "head": 4}),
+        K(0.35, "snap", pel=[0, 3], b={"upperarm_f": 8, "forearm_f": 15, "hand_f": 18, "head": 4}),
+        K(0.45, "snap", pel=[0, -1], b={"upperarm_f": -8, "forearm_f": -15, "hand_f": -14, "head": 4}),
+        K(0.62, "out", pel=[0, -3], sq=1.02, b={"upperarm_f": -20, "forearm_f": 0, "hand_f": 0, "head": -8, "torso": -3}),
+    ], impact=0.62, plant=True, still=0.6, fx="buff")
+    # hugs the flask to his chest and turns his back to the blow
+    d["hunch"] = clip(0.75, [
+        K(0.3, "snap", pel=[-6, 18], lean=3, sq=0.98, b={"torso": 16, "head": 14, "upperarm_n": -30, "forearm_n": -40, "upperarm_f": 60, "forearm_f": 30}),
+        K(0.75, "io", pel=[-5, 15], lean=2, sq=0.985, b={"torso": 14, "head": 12, "upperarm_n": -26, "forearm_n": -36, "upperarm_f": 56, "forearm_f": 28}),
     ], impact=0.3, plant=True, still=0.9, fx="ward")
-    d["slots"] = {"strike": ["throw"], "heavy": ["throw"], "sweep": ["lob"], "hex": ["throw"],
+    d["sidestep"] = clip(0.6, [
+        K(0.3, "out", off=[-24, -10], lean=-6, b={"torso": -8, "head": -6, "upperarm_f": 30, "forearm_f": 20}),
+        K(0.55, "in", off=[-24, 0], pel=[0, 10], sq=0.97, b={"torso": 4}),
+    ], impact=0.3, plant=True, still=0.8, fx="buff")
+    d["slots"] = {"strike": ["throw"], "heavy": ["heave"], "sweep": ["lob"], "hex": ["waft"],
                   "guard": ["hunch"], "protect": ["pour"], "aid": ["pour"], "self": ["drink"], "focus": ["shake"],
-                  "dodge": ["hunch"]}
+                  "dodge": ["sidestep"]}
     d["hand"] = "flask"
     save("alchemist", d)
 
 
 # ------------------------------------------------------------------ the Elementalist: book in the far hand, the sign in the near
+# The sign is levelled so its flame always burns upward; his reach is the whole arm, out of the robe's outline.
 def elementalist():
-    d = common(0.7)
-    d["cloth"] = {"skirt": 0.5, "satchel": 0.4}
+    d = common(0.7, robed=True, death_arms={"upperarm_n": 30, "forearm_n": 40, "upperarm_f": 20, "forearm_f": 20})
+    d["dyn"] = {"skirt": "skirt", "satchel": "strap"}
+    d["level"] = {"sign": 1.0}
+    d["floor"] = ["skirt"]
     d["idle"] = clip(2.8, [
-        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_n": -3, "sign": 0, "hand_f": 0}),
-        K(0.5, pel=[0, 2], b={"torso": 1.5, "head": 2, "hand_n": 3, "sign": 6, "hand_f": 2}),
+        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_n": -3, "hand_f": 0}),
+        K(0.5, pel=[0, 2], b={"torso": 1.5, "head": 2, "hand_n": 3, "hand_f": 2}),
     ], loop=True, plant=True)
+    # the sign drawn back by his ear, then pushed straight out at the foe
     d["cast"] = clip(0.7, [
-        K(0.34, "out", pel=[-6, 4], lean=-3, b={"torso": -6, "head": -2, "upperarm_n": 20, "forearm_n": 30, "sign": -90}),
-        K(0.48, "snap", pel=[12, 8], off=[10, 0], lean=4, b={"torso": 8, "head": 2, "upperarm_n": -50, "forearm_n": 50, "hand_n": -10, "sign": -360}),
-        K(0.72, "out", pel=[8, 6], off=[6, 0], lean=2, b={"torso": 5, "upperarm_n": -40, "forearm_n": 40, "hand_n": -6, "sign": -380}),
-    ], impact=0.48, release=0.48, plant=True, still=0.9, fx="bolt")
-    d["invoke"] = clip(0.95, [
-        K(0.4, "out", pel=[0, -4], lean=-4, b={"torso": -8, "head": -12, "upperarm_n": -90, "forearm_n": 20, "sign": -180, "upperarm_f": -30, "forearm_f": -20}),
-        K(0.58, "snap", pel=[14, 12], off=[14, 0], lean=5, b={"torso": 10, "head": 6, "upperarm_n": -30, "forearm_n": 60, "sign": -540, "upperarm_f": -10}),
-        K(0.8, "out", pel=[10, 10], off=[10, 0], lean=3, b={"torso": 8, "head": 4, "upperarm_n": -26, "forearm_n": 50, "sign": -560}),
-    ], impact=0.58, release=0.58, plant=True, still=0.9, fx="bolt_big")
-    d["sweep_arc"] = clip(0.85, [
-        K(0.35, "out", pel=[-8, 4], lean=-4, b={"torso": -10, "upperarm_n": -100, "forearm_n": 10, "sign": -120}),
-        K(0.55, "snap", pel=[12, 8], off=[8, 0], lean=4, b={"torso": 10, "upperarm_n": 10, "forearm_n": 40, "sign": -400}),
-        K(0.78, "out", pel=[8, 6], lean=2, b={"torso": 6, "upperarm_n": 4, "forearm_n": 34, "sign": -420}),
-    ], impact=0.55, release=0.52, plant=True, still=0.9, fx="wave")
-    d["point"] = clip(0.6, [
-        K(0.35, "out", pel=[4, 2], b={"torso": 3, "upperarm_n": -30, "forearm_n": 40, "sign": -60}),
-        K(0.7, "io", pel=[3, 2], b={"torso": 2, "upperarm_n": -28, "forearm_n": 36, "sign": -80}),
-    ], impact=0.4, release=0.38, plant=True, still=0.8, fx="hex")
-    # the sign turns a full circle before his face: also the flourish when his course changes
-    d["attune"] = clip(0.8, [
-        K(0.5, "io", pel=[0, -2], b={"head": -4, "upperarm_n": -10, "forearm_n": 6, "sign": -360}),
-        K(0.8, "out", b={"head": -2, "sign": -360}),
-        K(1.0, "lin", b={"sign": -360}),
+        K(0.32, "out", pel=[-6, 4], lean=-3, b={"torso": -6, "head": -2, "upperarm_n": 15, "forearm_n": 35, "hand_n": 0}),
+        K(0.46, "snap", pel=[12, 8], off=[10, 0], lean=4, b={"torso": 10, "head": 2, "upperarm_n": -60, "forearm_n": -5, "hand_n": -20}),
+        K(0.7, "out", pel=[8, 6], off=[6, 0], lean=2, b={"torso": 7, "upperarm_n": -54, "forearm_n": -5, "hand_n": -16}),
+    ], impact=0.46, release=0.46, plant=True, still=0.9, fx="bolt")
+    # the sign raised overhead, a beat, then brought down and out with the arm straight
+    d["invoke"] = clip(1.0, [
+        K(0.36, "out", pel=[0, -4], lean=-4, sq=1.02, b={"torso": -8, "head": -12, "upperarm_n": -110, "forearm_n": -10, "upperarm_f": -15, "forearm_f": -10}),
+        K(0.46, "lin", pel=[0, -4], lean=-4, sq=1.02, b={"torso": -8, "head": -12, "upperarm_n": -112, "forearm_n": -10, "upperarm_f": -15, "forearm_f": -10}),
+        K(0.6, "snap", pel=[14, 12], off=[14, 0], lean=5, b={"torso": 10, "head": 6, "upperarm_n": -55, "forearm_n": 15, "upperarm_f": -5}),
+        K(0.82, "out", pel=[10, 10], off=[10, 0], lean=3, b={"torso": 8, "head": 4, "upperarm_n": -50, "forearm_n": 12}),
+    ], impact=0.6, release=0.6, plant=True, still=0.9, fx="bolt_big")
+    # a level arc: from across the chest, out to full reach, carried up and back
+    d["sweep_arc"] = clip(0.9, [
+        K(0.32, "out", pel=[-8, 4], lean=-4, b={"torso": -10, "head": -2, "upperarm_n": 25, "forearm_n": 30, "hand_n": 0}),
+        K(0.5, "snap", pel=[12, 8], off=[8, 0], lean=4, b={"torso": 10, "upperarm_n": -60, "forearm_n": 0, "hand_n": -10}),
+        K(0.72, "out", pel=[8, 6], lean=2, b={"torso": 6, "head": -4, "upperarm_n": -100, "forearm_n": -10}),
+    ], impact=0.5, release=0.48, plant=True, still=0.9, fx="wave")
+    # the arm held fully out at the foe
+    d["point"] = clip(0.7, [
+        K(0.3, "out", pel=[4, 2], b={"torso": 4, "head": 2, "upperarm_n": -70, "forearm_n": -10, "hand_n": -10}),
+        K(0.75, "io", pel=[4, 2], b={"torso": 4, "head": 2, "upperarm_n": -68, "forearm_n": -10, "hand_n": -10}),
+    ], impact=0.36, release=0.34, plant=True, still=0.8, fx="hex")
+    # offers the flame back over his shoulder to the company
+    d["offer_sign"] = clip(0.8, [
+        K(0.35, "io", pel=[-4, 2], off=[-6, 0], lean=-3, b={"torso": -8, "head": -12, "upperarm_n": 60, "forearm_n": -20}),
+        K(0.7, "io", pel=[-4, 2], off=[-6, 0], lean=-3, b={"torso": -8, "head": -12, "upperarm_n": 62, "forearm_n": -20}),
+    ], impact=0.45, plant=True, still=0.8, fx="ward")
+    # the sign raised overhead, rising onto his toes, the flame flaring (also when his course changes)
+    d["attune"] = clip(0.85, [
+        K(0.4, "out", pel=[0, -6], sq=1.03, b={"head": -10, "torso": -4, "upperarm_n": -110, "forearm_n": 0}),
+        K(0.55, "back", pel=[0, -6], sq=1.035, b={"head": -12, "torso": -5, "upperarm_n": -115, "forearm_n": 0}),
     ], impact=0.5, plant=True, still=0.8, fx="buff")
-    d["ward_book"] = clip(0.7, [
-        K(0.3, "snap", pel=[-4, 6], lean=-2, b={"torso": -4, "head": 4, "upperarm_f": -40, "forearm_f": -40, "hand_f": -20}),
-        K(0.7, "io", pel=[-3, 5], lean=-2, b={"torso": -3, "head": 3, "upperarm_f": -36, "forearm_f": -36, "hand_f": -18}),
+    # the book thrust out at arm's length, face-out, like a shield; he leans away
+    d["ward_book"] = clip(0.75, [
+        K(0.3, "snap", pel=[-6, 6], lean=-3, b={"torso": -6, "head": -6, "upperarm_f": -55, "forearm_f": -10, "hand_f": 60}),
+        K(0.75, "io", pel=[-5, 5], lean=-2, b={"torso": -5, "head": -5, "upperarm_f": -52, "forearm_f": -10, "hand_f": 58}),
     ], impact=0.3, plant=True, still=0.9, fx="ward")
+    d["sidestep"] = clip(0.6, [
+        K(0.3, "out", off=[-22, -8], lean=-5, b={"torso": -6, "head": -4}),
+        K(0.55, "in", off=[-22, 0], pel=[0, 8], sq=0.97),
+    ], impact=0.3, plant=True, still=0.8, fx="buff")
     d["slots"] = {"strike": ["cast"], "heavy": ["invoke"], "sweep": ["sweep_arc"], "hex": ["point"],
-                  "guard": ["ward_book"], "protect": ["ward_book"], "aid": ["point"], "self": ["attune"], "focus": ["attune"],
-                  "dodge": ["ward_book"]}
+                  "guard": ["ward_book"], "protect": ["ward_book"], "aid": ["offer_sign"], "self": ["attune"], "focus": ["attune"],
+                  "dodge": ["sidestep"]}
     d["hand"] = "sign"
     save("elementalist", d)
 
 
 # ------------------------------------------------------------------ the Hexweaver: pin raised in the far hand, poppet in the near
+# The poppet stays where she holds it at rest so the pin lands in its chest (upperarm_f 0, forearm_f +32, hand_f -47).
 def hexweaver():
-    d = common(0.7)
-    d["cloth"] = {"skirt": 0.6}
+    d = common(0.7, death_arms={"upperarm_n": 20, "forearm_n": 20, "upperarm_f": 40, "forearm_f": 50})
+    d["dyn"] = {"skirt": "skirt"}
     d["idle"] = clip(2.2, [
         K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "forearm_f": 0, "hand_n": 0, "poppet": 0}),
         K(0.3, pel=[1, 3], b={"torso": 1, "head": -3, "forearm_f": -4, "hand_n": 3, "poppet": 4}),
         K(0.6, pel=[0, 1], b={"torso": 0.5, "head": 2, "forearm_f": 2, "hand_n": -2, "poppet": -3}),
     ], loop=True, plant=True)
-    d["stab"] = clip(0.65, [
-        K(0.34, "out", pel=[-2, -2], lean=-2, b={"torso": -6, "head": -6, "upperarm_f": -15, "forearm_f": -20, "hand_f": 10, "hand_n": -6, "upperarm_n": -4}),
-        K(0.46, "snap", pel=[4, 8], lean=3, b={"torso": 8, "head": 10, "upperarm_f": 62, "forearm_f": 40, "hand_f": -95, "hand_n": -10, "upperarm_n": -6}),
-        K(0.7, "out", pel=[3, 6], lean=2, b={"torso": 6, "head": 8, "upperarm_f": 58, "forearm_f": 38, "hand_f": -90, "hand_n": -8, "upperarm_n": -5}),
+    d["stab"] = clip(0.75, [
+        K(0.34, "out", pel=[-2, -2], lean=-2, b={"torso": -6, "head": -6, "upperarm_f": -30, "forearm_f": -30, "hand_f": 10}),
+        K(0.46, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, "upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "poppet": 0}),
+        K(0.54, "snap", pel=[4, 6], lean=2, b={"torso": 6, "head": 4, "upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "poppet": 20}),
+        K(0.76, "out", pel=[2, 4], lean=1, b={"torso": 4, "head": -4, "upperarm_f": -4, "forearm_f": 28, "hand_f": -44, "poppet": 0}),
     ], impact=0.46, plant=True, still=0.9, fx="hex")
-    d["stab_thrice"] = clip(1.0, [
-        K(0.18, "out", b={"upperarm_f": -14, "forearm_f": -20, "hand_f": 10, "head": -6}),
-        K(0.26, "snap", pel=[2, 6], b={"upperarm_f": 62, "forearm_f": 40, "hand_f": -95, "head": 8, "hand_n": -10, "torso": 6}),
-        K(0.38, "out", b={"upperarm_f": 20, "forearm_f": 10, "hand_f": -40, "head": 0, "hand_n": -6, "torso": 2}),
-        K(0.48, "snap", pel=[2, 6], b={"upperarm_f": 62, "forearm_f": 40, "hand_f": -95, "head": 8, "hand_n": -10, "torso": 6}),
-        K(0.6, "out", b={"upperarm_f": -14, "forearm_f": -20, "hand_f": 10, "head": -6, "hand_n": -6, "torso": -4}),
-        K(0.72, "snap", pel=[4, 10], lean=3, b={"upperarm_f": 64, "forearm_f": 42, "hand_f": -98, "head": 12, "hand_n": -12, "torso": 10}),
-        K(0.86, "out", pel=[3, 8], lean=2, b={"upperarm_f": 58, "forearm_f": 38, "hand_f": -90, "head": 10, "hand_n": -10, "torso": 8}),
-    ], impact=0.72, plant=True, still=0.9, fx="hex", hits=[0.26, 0.48, 0.72])
-    d["raise_poppet"] = clip(0.9, [
-        K(0.4, "out", pel=[0, -4], lean=-4, b={"torso": -8, "head": -12, "upperarm_n": -40, "forearm_n": -30, "hand_n": 60, "poppet": -10}),
-        K(0.55, "snap", pel=[0, -4], lean=-4, b={"torso": -8, "head": -14, "upperarm_n": -44, "forearm_n": -32, "hand_n": 66, "poppet": 14}),
-        K(0.7, "snap", pel=[0, -3], lean=-3, b={"torso": -7, "head": -12, "upperarm_n": -42, "forearm_n": -30, "hand_n": 62, "poppet": -10}),
-    ], impact=0.55, plant=True, still=0.9, fx="hex_all")
-    d["whisper"] = clip(0.8, [
-        K(0.4, "io", pel=[0, 4], b={"torso": 6, "head": 18, "upperarm_n": -20, "forearm_n": -20, "hand_n": -10}),
-        K(0.7, "io", pel=[0, 4], b={"torso": 6, "head": 20, "upperarm_n": -22, "forearm_n": -20, "hand_n": -12}),
+    # three stabs, each from higher and quicker, the last driven home and held
+    d["stab_thrice"] = clip(1.05, [
+        K(0.14, "out", b={"upperarm_f": -20, "forearm_f": -20, "hand_f": 10, "head": -4}),
+        K(0.24, "snap", pel=[2, 4], b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 4}),
+        K(0.34, "out", b={"upperarm_f": -28, "forearm_f": -28, "hand_f": 10, "head": -4, "torso": 0}),
+        K(0.42, "snap", pel=[2, 6], b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 6}),
+        K(0.52, "out", b={"upperarm_f": -38, "forearm_f": -36, "hand_f": 10, "head": -6, "torso": -4}),
+        K(0.6, "snap", pel=[4, 12], lean=3, b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 12, "poppet": 20}),
+        K(0.8, "lin", pel=[4, 12], lean=3, b={"upperarm_f": 0, "forearm_f": 32, "hand_f": -47, "head": 4, "torso": 12, "poppet": 10}),
+    ], impact=0.6, plant=True, still=0.9, fx="hex", hits=[0.24, 0.42, 0.6])
+    # the poppet thrust up before her face and shaken; the pin arm comes down out of the way
+    d["raise_poppet"] = clip(0.95, [
+        K(0.36, "out", pel=[0, -4], lean=-4, b={"torso": -8, "head": -10, "upperarm_n": -92, "forearm_n": 76, "hand_n": 12, "upperarm_f": 25}),
+        K(0.48, "snap", pel=[0, -4], lean=-4, b={"torso": -8, "head": -12, "upperarm_n": -94, "forearm_n": 76, "hand_n": 12, "poppet": 14, "upperarm_f": 25}),
+        K(0.58, "snap", b={"torso": -8, "head": -10, "upperarm_n": -92, "forearm_n": 76, "hand_n": 12, "poppet": -12, "upperarm_f": 25}),
+        K(0.68, "snap", b={"torso": -8, "head": -12, "upperarm_n": -94, "forearm_n": 76, "hand_n": 12, "poppet": 14, "upperarm_f": 25}),
+    ], impact=0.48, plant=True, still=0.9, fx="hex_all")
+    # the poppet to her ear, the pin lowered; a giggling shiver
+    d["whisper"] = clip(0.9, [
+        K(0.35, "io", pel=[0, 4], b={"torso": 6, "head": 12, "upperarm_n": -40, "forearm_n": 30, "upperarm_f": 10}),
+        K(0.5, "snap", pel=[0, 3], b={"torso": 5, "head": 10, "upperarm_n": -40, "forearm_n": 30, "upperarm_f": 10}),
+        K(0.58, "snap", pel=[0, 4], b={"torso": 7, "head": 12, "upperarm_n": -40, "forearm_n": 30, "upperarm_f": 10}),
+        K(0.66, "snap", pel=[0, 3], b={"torso": 5, "head": 11, "upperarm_n": -40, "forearm_n": 30, "upperarm_f": 10}),
     ], impact=0.5, plant=True, still=0.8, fx="buff")
-    d["offer"] = clip(0.8, [
-        K(0.4, "io", pel=[-6, 4], off=[-10, 0], lean=-4, b={"torso": -10, "head": -10, "upperarm_n": 50, "forearm_n": 20}),
-        K(0.7, "io", pel=[-5, 4], off=[-8, 0], lean=-3, b={"torso": -9, "head": -9, "upperarm_n": 48, "forearm_n": 18}),
+    # head turned back to the company, the poppet held out behind her at shoulder height
+    d["offer"] = clip(0.85, [
+        K(0.4, "io", pel=[-6, 2], off=[-8, 0], lean=-2, b={"torso": -8, "head": -14, "upperarm_n": 80, "forearm_n": -20}),
+        K(0.72, "io", pel=[-5, 2], off=[-6, 0], lean=-2, b={"torso": -8, "head": -14, "upperarm_n": 78, "forearm_n": -20}),
     ], impact=0.45, plant=True, still=0.8, fx="ward")
-    d["cower"] = clip(0.7, [
-        K(0.3, "snap", pel=[-6, 14], lean=3, sq=0.98, b={"torso": 14, "head": 16, "upperarm_f": 20, "forearm_f": 30}),
-        K(0.7, "io", pel=[-5, 12], lean=2, b={"torso": 12, "head": 14, "upperarm_f": 18, "forearm_f": 26}),
-    ], impact=0.3, plant=True, still=0.9, fx="ward")
+    # balled up, the pin turned away from her own face, trembling
+    d["cower"] = clip(0.8, [
+        K(0.28, "snap", pel=[-6, 14], lean=3, sq=0.98, b={"torso": 14, "head": 14, "upperarm_f": 20, "forearm_f": 30, "hand_f": -50}),
+        K(0.45, "lin", pel=[-6, 13], lean=3, b={"torso": 13, "head": 15, "upperarm_f": 20, "forearm_f": 30, "hand_f": -50}),
+        K(0.55, "lin", pel=[-5, 14], lean=3, b={"torso": 14, "head": 13, "upperarm_f": 20, "forearm_f": 30, "hand_f": -50}),
+        K(0.8, "io", pel=[-5, 12], lean=2, b={"torso": 12, "head": 14, "upperarm_f": 18, "forearm_f": 26, "hand_f": -46}),
+    ], impact=0.28, plant=True, still=0.9, fx="ward")
+    # a low scuttle back
+    d["scuttle"] = clip(0.6, [
+        K(0.25, "out", off=[-14, 0], pel=[0, 10], lean=-2, b={"torso": 8, "head": 6}),
+        K(0.5, "out", off=[-28, 0], pel=[0, 12], b={"torso": 10, "head": 8}),
+    ], impact=0.25, plant=True, still=0.8, fx="buff")
     d["slots"] = {"strike": ["stab"], "heavy": ["stab_thrice"], "sweep": ["raise_poppet"], "hex": ["stab", "raise_poppet"],
                   "guard": ["cower"], "protect": ["offer"], "aid": ["offer"], "self": ["whisper"], "focus": ["whisper"],
-                  "dodge": ["cower"]}
+                  "dodge": ["scuttle"]}
     d["hand"] = "poppet"
     save("hexweaver", d)
 
 
 # ------------------------------------------------------------------ the Oracle: hourglass hanging from the near hand
-# The hourglass and the robe panel she holds are levelled (they hang, whatever the arm does) - ANIM_NOTES: the robe
-# front swings like a blade at large turns. Her reach is the forearm: it turns about the elbow at chest height.
+# The hourglass hangs on its chain (a gravity pendulum: it lags the hand and swings when the hand stops); the robe
+# panel she holds hangs too. Her reach is the forearm about the elbow at chest height.
 def oracle():
-    d = common(0.7)
-    d["cloth"] = {"skirt": 0.4, "cape": 0.6, "hourglass": 1.4}
-    d["level"] = {"hourglass": 1.0, "robe_front": 1.0}
+    d = common(0.7, robed=True, death_arms={"upperarm_n": 20, "forearm_n": 40, "upperarm_f": 10})
+    d["dyn"] = {"skirt": "skirt", "cape": "cape", "hourglass": "hang", "robe_front": "sleeve"}
+    d["floor"] = ["skirt", "robe_front"]
     d["idle"] = clip(3.2, [
-        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hourglass": -5, "forearm_n": 0}),
-        K(0.5, pel=[0, 2], b={"torso": 1, "head": 1.5, "hourglass": 5, "forearm_n": 3}),
+        K(0.0, pel=[0, 0], sq=1.0, b={"torso": 0, "head": 0, "forearm_n": 0}),
+        K(0.5, pel=[0, 2], sq=1.01, b={"torso": 1.5, "head": 1.5, "forearm_n": 3}),
     ], loop=True, plant=True)
+    # a jab of the hand that flings the glass forward on its chain
     d["thrust_glass"] = clip(0.7, [
-        K(0.34, "out", pel=[-6, 4], lean=-3, b={"torso": -6, "upperarm_n": 10, "forearm_n": -30}),
-        K(0.48, "snap", pel=[12, 8], off=[10, 0], lean=4, b={"torso": 8, "head": 3, "upperarm_n": -15, "forearm_n": 55}),
-        K(0.72, "out", pel=[8, 6], off=[6, 0], lean=2, b={"torso": 5, "upperarm_n": -12, "forearm_n": 48}),
-    ], impact=0.48, release=0.48, plant=True, still=0.9, fx="sand")
-    d["turn_glass"] = clip(1.0, [
-        K(0.32, "io", pel=[0, -2], lean=-2, b={"torso": -4, "head": -8, "upperarm_n": -30, "forearm_n": 10, "hourglass": 0}),
-        K(0.52, "snap", pel=[0, -2], lean=-2, b={"torso": -4, "head": -8, "upperarm_n": -30, "forearm_n": 10, "hourglass": 180}),
-        K(0.68, "snap", pel=[12, 10], off=[10, 0], lean=4, b={"torso": 8, "head": 4, "upperarm_n": -15, "forearm_n": 55, "hourglass": 180}),
-        K(0.9, "io", pel=[6, 6], off=[6, 0], b={"torso": 4, "upperarm_n": -6, "forearm_n": 20, "hourglass": 360}),
-        K(1.0, "lin", b={"hourglass": 360}),
-    ], impact=0.68, release=0.68, plant=True, still=0.9, fx="sand_big")
-    d["sweep_glass"] = clip(0.9, [
-        K(0.35, "out", pel=[-8, 4], lean=-4, b={"torso": -8, "upperarm_n": 14, "forearm_n": -40, "hourglass": 30}),
-        K(0.55, "snap", pel=[10, 6], off=[8, 0], lean=4, b={"torso": 8, "upperarm_n": -40, "forearm_n": 70, "hourglass": -50}),
-        K(0.78, "out", pel=[6, 4], lean=2, b={"torso": 5, "upperarm_n": -34, "forearm_n": 60, "hourglass": 20}),
-    ], impact=0.55, release=0.55, plant=True, still=0.9, fx="sand_wave")
-    d["peer"] = clip(0.9, [
-        K(0.4, "io", pel=[0, 2], b={"head": 10, "torso": 4, "upperarm_n": -20, "forearm_n": -10}),
-        K(0.7, "io", pel=[0, 2], b={"head": 12, "torso": 4, "upperarm_n": -22, "forearm_n": -10}),
-    ], impact=0.5, plant=True, still=0.8, fx="buff")
-    # turns to the company behind her and holds the glass out to them
+        K(0.32, "out", pel=[-6, 4], lean=-3, b={"torso": -6, "upperarm_n": 10, "forearm_n": -10}),
+        K(0.44, "snap", pel=[12, 8], off=[10, 0], lean=4, b={"torso": 8, "head": 3, "upperarm_n": -15, "forearm_n": 55}),
+        K(0.7, "out", pel=[8, 6], off=[6, 0], lean=2, b={"torso": 5, "upperarm_n": -12, "forearm_n": 48}),
+    ], impact=0.44, release=0.44, plant=True, still=0.9, fx="sand")
+    # the glass lifted high over her head, held, then swung down at the foe on its chain
+    d["turn_glass"] = clip(1.05, [
+        K(0.34, "io", pel=[0, -4], lean=-3, sq=1.02, b={"torso": -6, "head": -10, "upperarm_n": -70, "forearm_n": 10}),
+        K(0.5, "lin", pel=[0, -4], lean=-3, sq=1.02, b={"torso": -6, "head": -12, "upperarm_n": -72, "forearm_n": 10}),
+        K(0.64, "snap", pel=[14, 10], off=[16, 0], lean=5, b={"torso": 9, "head": 4, "upperarm_n": -15, "forearm_n": 55}),
+        K(0.86, "out", pel=[8, 6], off=[10, 0], b={"torso": 5, "upperarm_n": -10, "forearm_n": 40}),
+    ], impact=0.64, release=0.64, plant=True, still=0.9, fx="sand_big")
+    # a wide arc of the glass on its chain, over and out
+    d["sweep_glass"] = clip(0.95, [
+        K(0.34, "out", pel=[-8, 4], lean=-4, b={"torso": -8, "upperarm_n": 30, "forearm_n": -40}),
+        K(0.54, "snap", pel=[10, 6], off=[8, 0], lean=4, b={"torso": 8, "upperarm_n": -60, "forearm_n": 60}),
+        K(0.76, "out", pel=[6, 4], lean=1, b={"torso": 4, "head": -6, "upperarm_n": -90, "forearm_n": 40}),
+    ], impact=0.54, release=0.54, plant=True, still=0.9, fx="sand_wave")
+    # holds the glass out to the foe, still, and reads it
+    d["omen"] = clip(0.85, [
+        K(0.32, "out", pel=[2, 0], b={"torso": 3, "head": 6, "upperarm_n": -20, "forearm_n": 40}),
+        K(0.75, "io", pel=[2, 0], b={"torso": 3, "head": 8, "upperarm_n": -20, "forearm_n": 42}),
+    ], impact=0.45, release=0.42, plant=True, still=0.8, fx="hex")
+    # the glass raised before the blindfold, then her head snaps to the foes
+    d["peer"] = clip(0.95, [
+        K(0.36, "io", pel=[0, -2], sq=1.02, b={"head": -12, "torso": -2, "upperarm_n": -30, "forearm_n": 10}),
+        K(0.62, "io", pel=[0, -2], sq=1.02, b={"head": -12, "torso": -2, "upperarm_n": -30, "forearm_n": 12}),
+        K(0.74, "snap", b={"head": 4, "torso": 3, "upperarm_n": -10, "forearm_n": 6}),
+    ], impact=0.74, plant=True, still=0.8, fx="buff")
+    # turns to the company and holds the glass back to them at chest height
     d["bless"] = clip(0.85, [
-        K(0.4, "io", pel=[-4, 2], off=[-6, 0], lean=-3, b={"torso": -8, "head": -8, "upperarm_n": 45, "forearm_n": 10}),
-        K(0.7, "io", pel=[-4, 2], off=[-6, 0], lean=-3, b={"torso": -8, "head": -8, "upperarm_n": 47, "forearm_n": 10}),
+        K(0.38, "io", pel=[-4, 2], off=[-6, 0], lean=-2, b={"torso": -6, "head": -18, "upperarm_n": 70, "forearm_n": -30}),
+        K(0.72, "io", pel=[-4, 2], off=[-6, 0], lean=-2, b={"torso": -6, "head": -18, "upperarm_n": 72, "forearm_n": -30}),
     ], impact=0.45, plant=True, still=0.8, fx="ward")
-    d["veil"] = clip(0.7, [
-        K(0.3, "snap", pel=[-4, 8], lean=2, b={"torso": 8, "head": 10, "upperarm_f": -14, "forearm_f": -16, "upperarm_n": 6, "forearm_n": -20}),
-        K(0.7, "io", pel=[-3, 6], lean=2, b={"torso": 7, "head": 9, "upperarm_f": -12, "forearm_f": -14, "upperarm_n": 5, "forearm_n": -18}),
+    # the robe panel swept up before her like a curtain
+    d["veil"] = clip(0.75, [
+        K(0.3, "snap", pel=[-4, 8], lean=2, b={"torso": 8, "head": 8, "upperarm_f": -80, "forearm_f": -40, "upperarm_n": 6, "forearm_n": -10}),
+        K(0.75, "io", pel=[-3, 6], lean=2, b={"torso": 7, "head": 8, "upperarm_f": -76, "forearm_f": -38, "upperarm_n": 5, "forearm_n": -8}),
     ], impact=0.3, plant=True, still=0.9, fx="ward")
-    d["slots"] = {"strike": ["thrust_glass"], "heavy": ["turn_glass"], "sweep": ["sweep_glass"], "hex": ["thrust_glass"],
+    d["slots"] = {"strike": ["thrust_glass"], "heavy": ["turn_glass"], "sweep": ["sweep_glass"], "hex": ["omen"],
                   "guard": ["veil"], "protect": ["bless"], "aid": ["bless"], "self": ["peer"], "focus": ["peer"],
                   "dodge": ["veil"]}
     d["hand"] = "hourglass"
@@ -379,57 +512,85 @@ def oracle():
 
 
 # ------------------------------------------------------------------ the Vessel: upright, palms open
-# His upper arms are long hanging sleeves: they barely move (a big turn swings the whole sleeve like a plank). He
-# acts with the forearms about the elbow, and the cuff sleeves are levelled so they keep hanging.
+# His upper arms are long hanging sleeves (a big turn swings them like planks) and his forearms are already bent far
+# at rest, so the far forearm may only fold ~60 more (negative) and the near ~65 (positive). The spine stays upright.
 def vessel():
-    d = common(0.4)
-    d["cloth"] = {"skirt": 0.3, "cord_tails": 0.8}
-    d["level"] = {"sleeve_f": 1.0, "sleeve_n": 1.0}
-    # the Vessel stands upright even at Death's Door (Cole's design note): he bows his head, he does not hunch
+    d = common(0.4, upright=True, robed=True, death_arms={"upperarm_f": -8, "forearm_f": -45, "hand_f": 30, "upperarm_n": 8, "forearm_n": 45, "hand_n": -30})
+    d["dyn"] = {"skirt": "skirt", "cord_tails": "cloth", "sleeve_f": "sleeve", "sleeve_n": "sleeve"}
+    d["floor"] = ["skirt"]
     d["idle_dd"] = clip(3.8, [
-        K(0.0, pel=[0, 4], b={"torso": 2, "head": 10, "forearm_n": -6, "forearm_f": 8}),
-        K(0.5, pel=[0, 6], sq=0.99, b={"torso": 3, "head": 12, "forearm_n": -8, "forearm_f": 10}),
+        K(0.0, pel=[0, 4], b={"torso": 1, "head": 10, "forearm_n": -6, "forearm_f": 8}),
+        K(0.5, pel=[0, 6], sq=0.99, b={"torso": 1, "head": 12, "forearm_n": -8, "forearm_f": 10}),
     ], loop=True, plant=True)
     d["idle"] = clip(4.0, [
         K(0.0, pel=[0, 0], sq=1.0, b={"torso": 0, "head": 0, "forearm_n": 0, "forearm_f": 0, "nimbus": -2}),
-        K(0.5, pel=[0, 1.5], sq=1.006, b={"torso": 0.5, "head": 1, "forearm_n": 3, "forearm_f": -3, "nimbus": 2}),
+        K(0.5, pel=[0, 2], sq=1.012, b={"torso": 0.5, "head": 1, "forearm_n": 3, "forearm_f": -3, "nimbus": 2}),
     ], loop=True, plant=True)
-    d["open_hand"] = clip(0.7, [
-        K(0.34, "out", pel=[-4, 2], b={"torso": -4, "forearm_f": -25, "hand_f": 10}),
-        K(0.48, "snap", pel=[12, 6], off=[20, 0], lean=4, b={"torso": 7, "head": 2, "upperarm_f": -14, "forearm_f": 58, "hand_f": -50}),
-        K(0.72, "out", pel=[9, 4], off=[14, 0], lean=2, b={"torso": 5, "upperarm_f": -11, "forearm_f": 50, "hand_f": -44}),
+    # a step and an open palm pushed at the foe at chest height
+    d["open_hand"] = clip(0.75, [
+        K(0.32, "io", pel=[-4, 2], b={"torso": -2, "forearm_f": -25, "hand_f": 10}),
+        K(0.48, "io", pel=[12, 6], off=[20, 0], lean=2, b={"torso": 3, "head": 2, "upperarm_f": -25, "forearm_f": 20, "hand_f": -20}),
+        K(0.72, "io", pel=[9, 4], off=[16, 0], lean=1, b={"torso": 2, "upperarm_f": -22, "forearm_f": 18, "hand_f": -18}),
     ], impact=0.48, release=0.48, plant=True, still=0.9, fx="light")
-    d["both_palms"] = clip(0.85, [
-        K(0.38, "out", pel=[-4, 4], lean=-2, b={"torso": -6, "head": -6, "forearm_f": -25, "forearm_n": 40}),
-        K(0.55, "snap", pel=[14, 8], off=[20, 0], lean=4, b={"torso": 8, "head": 2, "upperarm_f": -10, "forearm_f": 35, "hand_f": -30, "upperarm_n": -10, "forearm_n": 140, "hand_n": -130}),
-        K(0.78, "out", pel=[10, 6], off=[14, 0], lean=2, b={"torso": 6, "upperarm_f": -8, "forearm_f": 30, "hand_f": -26, "upperarm_n": -8, "forearm_n": 130, "hand_n": -120}),
-    ], impact=0.55, release=0.55, plant=True, still=0.9, fx="light_big")
-    d["spread"] = clip(0.9, [
-        K(0.4, "io", pel=[0, -2], lean=-2, b={"torso": -4, "head": -10, "forearm_f": 25, "forearm_n": -25, "nimbus": 10}),
-        K(0.58, "snap", pel=[8, 6], off=[8, 0], lean=3, b={"torso": 6, "head": 4, "forearm_f": 40, "hand_f": -30, "forearm_n": 30, "nimbus": -6}),
-        K(0.8, "out", pel=[4, 4], lean=1, b={"torso": 4, "forearm_f": 30, "hand_f": -24, "forearm_n": 20}),
-    ], impact=0.58, release=0.56, plant=True, still=0.9, fx="light_wave")
-    # draws a course into himself: both hands close on the chest, head bowed
+    # a conduit: one palm to heaven, the other pushed out at shoulder height; he rises, then steps
+    d["both_palms"] = clip(0.95, [
+        K(0.36, "io", pel=[0, -4], sq=1.02, b={"head": -8, "upperarm_n": -10, "forearm_n": 50, "hand_n": -40, "forearm_f": -20}),
+        K(0.56, "io", pel=[14, 4], off=[22, 0], lean=2, sq=1.02, b={"head": 0, "upperarm_n": -12, "forearm_n": 55, "hand_n": -44, "upperarm_f": -25, "forearm_f": 15, "hand_f": -20, "nimbus": 8}),
+        K(0.8, "io", pel=[10, 3], off=[18, 0], lean=1, b={"upperarm_n": -10, "forearm_n": 50, "hand_n": -40, "upperarm_f": -22, "forearm_f": 12, "hand_f": -18}),
+    ], impact=0.56, release=0.56, plant=True, still=0.9, fx="light_big")
+    # orans: both forearms wide and up, rising, held
+    d["spread"] = clip(1.0, [
+        K(0.4, "io", pel=[0, -4], sq=1.02, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40, "nimbus": 10}),
+        K(0.56, "io", pel=[0, -6], sq=1.03, b={"head": -12, "upperarm_f": -22, "forearm_f": -44, "upperarm_n": 22, "forearm_n": 44, "nimbus": -6}),
+        K(0.8, "io", pel=[0, -5], sq=1.025, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40}),
+    ], impact=0.56, release=0.54, plant=True, still=0.9, fx="light_wave")
+    # draws a course into himself: both hands close on the heart, head bowed
     d["take_in"] = clip(0.9, [
-        K(0.3, "out", pel=[2, 0], b={"forearm_f": 20, "head": -4}),
-        K(0.6, "io", pel=[-2, 6], lean=1, b={"torso": 4, "head": 14, "forearm_f": -90, "hand_f": 40, "forearm_n": 99, "hand_n": -40}),
-        K(0.8, "io", pel=[-2, 5], b={"torso": 3, "head": 12, "forearm_f": -86, "hand_f": 38, "forearm_n": 95, "hand_n": -38}),
+        K(0.3, "io", pel=[2, 0], b={"forearm_f": 20, "head": -4}),
+        K(0.6, "io", pel=[-2, 4], b={"torso": 2, "head": 14, "upperarm_f": -14, "forearm_f": -50, "hand_f": 36, "upperarm_n": 12, "forearm_n": 52, "hand_n": -36}),
+        K(0.8, "io", pel=[-2, 4], b={"torso": 2, "head": 12, "upperarm_f": -12, "forearm_f": -48, "hand_f": 34, "upperarm_n": 10, "forearm_n": 50, "hand_n": -34}),
     ], impact=0.6, plant=True, still=0.9, fx="buff")
-    d["give_back"] = clip(0.85, [
-        K(0.4, "io", pel=[-6, 2], off=[-8, 0], lean=-3, b={"torso": -6, "head": -6, "upperarm_n": 10, "forearm_n": -25, "hand_n": 10}),
-        K(0.7, "io", pel=[-6, 2], off=[-8, 0], lean=-3, b={"torso": -6, "head": -6, "upperarm_n": 11, "forearm_n": -27, "hand_n": 12}),
+    # head turned back, the near hand reaching back to the ally, the far hand on his heart
+    d["give_back"] = clip(0.9, [
+        K(0.4, "io", pel=[-4, 0], off=[-6, 0], b={"head": -14, "upperarm_n": 10, "forearm_n": -60, "hand_n": 10, "upperarm_f": -10, "forearm_f": -45, "hand_f": 30}),
+        K(0.72, "io", pel=[-4, 0], off=[-6, 0], b={"head": -14, "upperarm_n": 11, "forearm_n": -62, "hand_n": 12, "upperarm_f": -10, "forearm_f": -45, "hand_f": 30}),
     ], impact=0.45, plant=True, still=0.8, fx="heal")
-    d["bear_it"] = clip(0.75, [
-        K(0.3, "snap", pel=[0, 6], sq=0.985, b={"torso": 3, "head": 12, "forearm_f": -70, "hand_f": 30, "forearm_n": 80, "hand_n": -30}),
-        K(0.7, "io", pel=[0, 5], sq=0.99, b={"torso": 3, "head": 10, "forearm_f": -64, "hand_f": 28, "forearm_n": 74, "hand_n": -28}),
+    # stands and receives: chin up, palms open toward the foe at the waist, sinking a little, the halo flaring
+    d["bear_it"] = clip(0.8, [
+        K(0.3, "io", pel=[0, 6], sq=0.98, b={"head": -8, "forearm_f": 40, "hand_f": -30, "forearm_n": -40, "hand_n": 30, "nimbus": 10}),
+        K(0.75, "io", pel=[0, 5], sq=0.985, b={"head": -6, "forearm_f": 38, "hand_f": -28, "forearm_n": -38, "hand_n": 28}),
     ], impact=0.3, plant=True, still=0.9, fx="ward")
-    d["slots"] = {"strike": ["open_hand"], "heavy": ["both_palms"], "sweep": ["spread"], "hex": ["open_hand"],
+    # a raised palm: halt
+    d["halt"] = clip(0.8, [
+        K(0.32, "io", pel=[4, 0], off=[6, 0], b={"head": -4, "upperarm_f": -40, "forearm_f": -10, "hand_f": -30}),
+        K(0.75, "io", pel=[4, 0], off=[6, 0], b={"head": -4, "upperarm_f": -40, "forearm_f": -10, "hand_f": -30}),
+    ], impact=0.38, release=0.36, plant=True, still=0.8, fx="hex")
+    d["slots"] = {"strike": ["open_hand"], "heavy": ["both_palms"], "sweep": ["spread"], "hex": ["halt"],
                   "guard": ["bear_it"], "protect": ["give_back"], "aid": ["give_back"], "self": ["take_in"], "focus": ["take_in"],
                   "dodge": ["bear_it"]}
     d["hand"] = "hand_f"
     save("vessel", d)
 
 
+# ------------------------------------------------------------------ paths that hold something their calling does not
+# A planted staff stays upright and on the floor while the hand that holds it gestures (levelled, floor-clamped).
+PATHS = {
+    "oracle__chronomancer": {"level": {"staff": 1.0}, "floor": ["skirt", "robe_front", "staff"], "grips": []},
+    "hexweaver__doomsayer": {"level": {"staff": 1.0}, "floor": ["staff"]},
+    "alchemist__plaguewright": {"level": {"cane": 0.7}, "floor": ["cane", "skirt"], "dyn": {"apron": "skirt", "still": "strap", "skirt": "skirt"}},
+}
+
+
+def paths():
+    for key, extra in PATHS.items():
+        d = {"base": "hero_" + key.split("__")[0]}
+        d.update(extra)
+        with open(os.path.join(OUT, f"hero_{key}.json"), "w") as f:
+            json.dump(d, f, indent=1)
+        print("wrote path", key)
+
+
 if __name__ == "__main__":
     for f in (duelist, bulwark, alchemist, elementalist, hexweaver, oracle, vessel):
         f()
+    paths()

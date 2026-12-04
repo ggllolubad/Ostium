@@ -1,0 +1,9 @@
+{
+ "base": "hero_hexweaver",
+ "level": {
+  "staff": 1.0
+ },
+ "floor": [
+  "staff"
+ ]
+}

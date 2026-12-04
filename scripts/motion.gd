@@ -42,6 +42,9 @@ static func load_set(name: String) -> Dictionary:
 static func set_name_for(key: String, side: String) -> String:
 	var base := key.split("__")[0]
 	if side == "hero":
+		# a path can carry its own set ("base": "hero_<calling>" plus what it changes: a two-handed sword, a staff)
+		if FileAccess.file_exists(DIR + "hero_" + key + ".json"):
+			return "hero_" + key
 		return "hero_" + base if FileAccess.file_exists(DIR + "hero_" + base + ".json") else ""
 	if FileAccess.file_exists(DIR + "foe_" + base + ".json"):
 		return "foe_" + base
@@ -119,8 +122,8 @@ static func curve(e: String, x: float) -> float:
 			return x * x * x
 		"out":
 			return 1.0 - pow(1.0 - x, 3.0)
-		"snap":   # most of the travel in the first fifth: a blow
-			return 1.0 - pow(1.0 - x, 6.0)
+		"snap":   # most of the travel early: a blow (fast, but never a one-frame jump)
+			return 1.0 - pow(1.0 - x, 4.0)
 		"back":   # overshoots a little and settles
 			var c1 := 1.9
 			return 1.0 + (c1 + 1.0) * pow(x - 1.0, 3.0) + c1 * pow(x - 1.0, 2.0)
@@ -204,40 +207,48 @@ static func accumulate(acc: Dictionary, p: Dictionary, w: float, f: float) -> vo
 static func empty_pose() -> Dictionary:
 	return {"b": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0}
 
-## Two-bone IK for each leg so a foot stays planted on its rest spot while the pelvis moves (crouch, lunge).
-## Solves thigh and shin angles in rig space, keeping each knee bending the way it bends at rest; the foot is turned
-## back so its sole stays flat.
-static func plant_feet(rig: BoneRig, pairs: Array) -> void:
+## Two-bone IK for each leg so a foot stays planted while the pelvis moves (crouch, lunge). `targets` maps a leg's
+## thigh bone to where its ankle should be (rig space); a leg left out stays on its rest spot. The foot is turned back
+## so its sole stays flat.
+static func plant_feet(rig: BoneRig, pairs: Array, targets := {}) -> void:
 	var B: Dictionary = rig.bones()
+	# the whole figure leans and squashes about the point between its feet: undo that for the feet, so a planted
+	# foot stays on the floor and flat whatever the body does above it
+	var foot := Vector2(rig.rig.canvas[0] * 0.5, rig.ground())
+	var undo := Transform2D(0.0, foot) * Transform2D(0.0, Vector2(1.0, 1.0 / max(0.01, rig.squash)), 0.0, Vector2.ZERO) \
+		* Transform2D(deg_to_rad(-rig.lean), Vector2.ZERO) * Transform2D(0.0, -foot)
 	for leg in pairs:
-		var th: String = leg[0]
-		var sh: String = leg[1]
-		var ft: String = leg[2]
-		if not (B.has(th) and B.has(sh) and B.has(ft)):
+		if not (B.has(leg[0]) and B.has(leg[1]) and B.has(leg[2])):
 			continue
-		var h0 := Vector2(B[th].pivot[0], B[th].pivot[1])
-		var k0 := Vector2(B[sh].pivot[0], B[sh].pivot[1])
-		var a0 := Vector2(B[ft].pivot[0], B[ft].pivot[1])
-		var l1 := h0.distance_to(k0)
-		var l2 := k0.distance_to(a0)
-		# the hip under the current pelvis pose; the target is where the ankle stood at rest
-		var parent: String = String(B[th].parent)
-		var pt := rig.bone_xform(parent, {})
-		var h := pt * h0
-		var target := a0
-		var d: float = clamp(h.distance_to(target), abs(l1 - l2) + 0.01, l1 + l2 - 0.01)
-		var dir := (target - h).normalized()
-		var bend := signf((k0 - h0).cross(a0 - k0))   # which side the knee sits at rest
-		if bend == 0.0:
-			bend = 1.0
-		var cos_a: float = clamp((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
-		var knee_dir := dir.rotated(-bend * acos(cos_a))
-		var knee := h + knee_dir * l1
-		var ankle := h + dir * d
-		# rotations relative to the rest bone vectors, net of the parent's turn
-		var parent_rot := rig.world_angle(parent)
-		var thigh_rot := (k0 - h0).angle_to(knee - h) - parent_rot
-		var shin_rot := (a0 - k0).angle_to(ankle - knee) - (parent_rot + thigh_rot)
-		rig.angles[th] = rad_to_deg(thigh_rot)
-		rig.angles[sh] = rad_to_deg(shin_rot)
-		rig.angles[ft] = rad_to_deg(-(parent_rot + thigh_rot + shin_rot))
+		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
+		solve_two_bone(rig, leg[0], leg[1], leg[2], undo * (targets.get(leg[0], a0) as Vector2), -rig.lean)
+
+## Bends a two-bone chain (upper, lower) so the pivot of `end` lands on `target` (rig space), keeping the joint
+## bending the way it bends at rest. `end` is then turned to `end_world` degrees of world turn (0 = as drawn); NAN
+## leaves it alone. Used for planted feet and for an off hand held on a staff.
+static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, target: Vector2, end_world: float) -> void:
+	var B: Dictionary = rig.bones()
+	var h0 := Vector2(B[up].pivot[0], B[up].pivot[1])
+	var k0 := Vector2(B[lo].pivot[0], B[lo].pivot[1])
+	var a0 := Vector2(B[end].pivot[0], B[end].pivot[1])
+	var l1 := h0.distance_to(k0)
+	var l2 := k0.distance_to(a0)
+	if l1 < 1.0 or l2 < 1.0:
+		return
+	var parent: String = String(B[up].parent)
+	var h := rig.bone_xform(parent, {}) * h0
+	var d: float = clamp(h.distance_to(target), abs(l1 - l2) + 0.01, l1 + l2 - 0.01)
+	var dir := (target - h).normalized()
+	var bend := signf((k0 - h0).cross(a0 - k0))   # which side the joint sits at rest
+	if bend == 0.0:
+		bend = 1.0
+	var cos_a: float = clamp((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+	var mid := h + dir.rotated(-bend * acos(cos_a)) * l1
+	var tip := h + dir * d
+	var parent_rot := rig.world_angle(parent)
+	var up_rot := (k0 - h0).angle_to(mid - h) - parent_rot
+	var lo_rot := (a0 - k0).angle_to(tip - mid) - (parent_rot + up_rot)
+	rig.angles[up] = rad_to_deg(up_rot)
+	rig.angles[lo] = rad_to_deg(lo_rot)
+	if not is_nan(end_world):
+		rig.angles[end] = end_world - rad_to_deg(parent_rot + up_rot + lo_rot)

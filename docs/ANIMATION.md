@@ -40,9 +40,32 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 - Foe clips use group channels (`"g": {"reach": 80, "head": 10}`): `reach` is the striking chain, signed per bone so
   positive always carries the tip toward the heroes and down; also `oreach`, `head`, `jaw`, `wing`, `tail`, `legs`.
 
-Set-level keys: `cloth` (bone -> looseness), `level` (bone -> how much of its carrier's turn it cancels: hanging
-hourglass, sleeves, the Bulwark's door), `floor` (bones lifted so they never sink through the floor), `hand` (the bone
-projectiles leave from), `sway` (foes: drift on unkeyed bones).
+Set-level keys: `dyn` (bone -> gravity preset, below), `level` (bone -> how much of its carrier's turn it cancels:
+the Bulwark's door, the Elementalist's sign so its flame burns upward), `floor` (bones lifted so they never sink through
+the floor), `hand` (the bone projectiles leave from), `sway` (foes: drift on unkeyed bones), `grips` (two-handed holds,
+found automatically; `[]` turns them off), `base` (a path's set built on its calling's).
+A clip can also set `free` (it moves the legs itself: the step) and `hits` (each blow of a flurry).
+
+## Physics and logic (2026-12-04)
+
+- **Gravity on loose things.** Every `dyn` bone is a damped pendulum in the figure's space: gravity pulls it back
+  toward hanging as drawn, the acceleration of the point it hangs from throws it the other way. Presets: `hang`
+  (hourglass, chains, lanterns: a free pendulum), `cape`, `cloth`, `sleeve`, `hair`, `skirt` (robes swing a little
+  about the hips), `strap` (packs, satchels). Foes get theirs by bone name (cape, cloak, hair, rags, skirt, chain,
+  lantern, censer, keys, sack...).
+- **Planted feet step.** While a clip plants the feet, a foot stays on its spot on the floor while the body moves
+  (lunges, recoils); when it lags 15 px it lifts and steps, one foot at a time. Feet stay flat whatever the body leans.
+- **Two-handed holds.** A long prop in one hand whose art lies under the other hand at rest (a staff, a boat hook, a
+  greatsword) keeps that hand on it by arm IK. Such rigs swing shorter arcs.
+- **Limits.** Elbows never bend backwards or fold through the upper arm. Long props a swing would drive into the floor
+  come to rest on it (foes). Robes, skirts and the Bulwark's door are lifted rather than sink. The contact shadow
+  stays flat on the floor.
+- **Checks.** `python3 tools/anim/lint.py` (instant, forward kinematics on the hero sets: folded joints, props through
+  the head or the floor, weapons not out in front at impact) and `tests/motion_audit.gd` (in engine, every clip of
+  every rig: floor, joints, foot slide, prop snaps, grips, neck, props through the skull, aim). Both are run, and every
+  clip reviewed by a logic pass and an art-direction pass, before a set ships.
+- **Authoring aid.** `tools/anim/fk.py` places bones and props under a pose, so key poses are checked before they are
+  rendered.
 
 ## Slots
 

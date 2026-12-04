@@ -734,19 +734,16 @@
   "still": 0.85,
   "fx": "buff"
  },
- "hang": [
-  "chain",
-  "rope",
-  "lantern",
-  "lamp",
-  "censer",
-  "cage",
-  "bucket",
-  "keys",
-  "sack",
-  "hourglass",
-  "scales",
-  "noose",
-  "pendant"
+ "auto_dyn": true,
+ "floor_props": true,
+ "floor": [
+  "skirt",
+  "robe",
+  "cloak",
+  "apron",
+  "tabard",
+  "hem",
+  "dress",
+  "gown"
  ]
 }

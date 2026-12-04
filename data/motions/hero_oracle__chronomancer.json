@@ -1,0 +1,12 @@
+{
+ "base": "hero_oracle",
+ "level": {
+  "staff": 1.0
+ },
+ "floor": [
+  "skirt",
+  "robe_front",
+  "staff"
+ ],
+ "grips": []
+}

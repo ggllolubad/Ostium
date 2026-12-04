@@ -260,7 +260,7 @@ def mass():
     return d
 
 
-def scaled(d, lean=1.0, reach=1.0, off=1.0):
+def scaled(d, lean=1.0, reach=1.0, off=1.0, head=1.0):
     """Tones a set down for a body plan: a long body tips about its feet far more than a man does."""
     for c in d.values():
         if not isinstance(c, dict) or "keys" not in c:
@@ -272,6 +272,8 @@ def scaled(d, lean=1.0, reach=1.0, off=1.0):
                 k["off"] = [round(k["off"][0] * off, 1), k["off"][1]]
             if "g" in k and "reach" in k["g"]:
                 k["g"]["reach"] = round(k["g"]["reach"] * reach, 1)
+            if "g" in k and "head" in k["g"]:
+                k["g"]["head"] = round(k["g"]["head"] * head, 1)
     return d
 
 
@@ -281,11 +283,13 @@ HANGING = ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     import copy
-    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.4), "flier": scaled(flier(), lean=0.35, off=1.2),
-            "coil": scaled(coil(), lean=0.4, reach=0.45), "mass": mass()}
+    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.4, head=0.7), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
+            "coil": scaled(coil(), lean=0.15, reach=0.45, head=0.7), "mass": scaled(mass(), lean=0.15)}
     for name, d in sets.items():
         d = copy.deepcopy(d)
-        d["hang"] = HANGING   # hanging props keep hanging, whatever carries them
+        d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity
+        d["floor_props"] = True   # a staff or pole swung into the floor comes to rest on it
+        d["floor"] = ["skirt", "robe", "cloak", "apron", "tabard", "hem", "dress", "gown"]
         with open(os.path.join(OUT, f"foe_{name}.json"), "w") as fh:
             json.dump(d, fh, indent=1)
         print("wrote foe_" + name)

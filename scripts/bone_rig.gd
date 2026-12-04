@@ -132,6 +132,9 @@ func _draw() -> void:
 		return
 	_sort_layers()
 	var root := _root()
+	# a layer on no bone is the contact shadow on the floor: it follows the figure across the floor but never leans,
+	# squashes or leaves the floor with it
+	var floor_xf := Transform2D(0.0, Vector2(offset.x, base_offset.y)) * Transform2D(0.0, Vector2(ds, ds), 0.0, Vector2.ZERO)
 	var cache := {}
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
@@ -141,6 +144,9 @@ func _draw() -> void:
 			continue
 		if not only_bones.is_empty() and not _under(String(l.bone), only_bones):
 			continue
-		draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
+		if rig.bones.has(l.bone):
+			draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))
+		else:
+			draw_set_transform_matrix(floor_xf)
 		draw_texture(lt[0], lt[1])
 	draw_set_transform_matrix(Transform2D.IDENTITY)
