@@ -50,3 +50,7 @@ static func set_volume(bus: String, v: float, save := true) -> void:
 static func weapon_of(rig_key: String) -> String:
 	var a := _a()
 	return a.weapon_of(rig_key) if a != null else "blunt"
+
+static func has_sound(id: String) -> bool:
+	var a := _a()
+	return a.has_sound(id) if a != null else false

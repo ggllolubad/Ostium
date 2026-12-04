@@ -1569,7 +1569,6 @@ func on_card_clicked(hid: int, idx: int) -> void:
 		_hint("Not enough vigour.")
 		return
 	Tutor.event("card_clicked")
-	Sfx.play("card.pick")
 	_begin_action({"hero": hid, "card": cid, "source": "hand", "hand_index": idx, "target": -1, "x": x, "cost": cost,
 		"thrift": Combat.thrift_used(ps, Combat.find(ps, hid), cid)})
 
@@ -1672,6 +1671,8 @@ func _begin_action(a: Dictionary) -> void:
 		_hint("No legal target for %s right now: %s." % [c.name, Combat.check_action(st, a2)])
 		return
 	targeting = a
+	if a.get("source", "") == "hand":
+		Sfx.play("card.pick")   # lifted to aim; a card with no target goes straight to the Ordo and plays only card.queue
 	_hint("Choose a target for %s · right-click or Esc to cancel." % c.name, "")
 	refresh_all()
 	hint_l.text = "Choose a target for %s · right-click or Esc to cancel." % c.name
@@ -1967,6 +1968,9 @@ func _card_play_fx(a: Dictionary) -> void:
 	var v: UiUnit = unit_views.get(a.hero)
 	if v == null or not Data.CARDS.has(a.card):
 		return
+	# the card's sound goes with the card rising over its hero, a beat before the hero moves (see _act_sound)
+	Sfx.play("card." + String(a.card), {"pos": _unit_pos(v)})
+	_card_sounded = String(a.card)
 	var k := 0.56
 	var cv := UiCard.new()
 	cv.setup(self, a.hero, -1, a.card)
@@ -2114,6 +2118,8 @@ func _play_events() -> void:
 var _sfx_elem := ""
 ## The weapon class of the unit now acting, so its physical hits sound like what struck (Audio.weapon_of).
 var _sfx_weapon := ""
+## The card whose sound already played as it rose (_card_play_fx), so its action does not play it again.
+var _card_sounded := ""
 
 func _unit_pos(v: UiUnit) -> Vector2:
 	return v.global_position + v.body_point() if v != null and is_instance_valid(v) else Vector2(800, 500)
@@ -2178,18 +2184,24 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 		rk = String(actor.get("key", actor.get("cls", "")))
 	_sfx_weapon = Sfx.weapon_of(rk)
 	var at := {"pos": _unit_pos(v)}
-	if ev.has("card"):
-		Sfx.play("card." + String(ev.card), at)
+	if ev.has("card") and String(ev.card) != _card_sounded:
+		Sfx.play("card." + String(ev.card), at)   # Echoes and other cards that do not rise from the hand
+	_card_sounded = ""
+	var u := Combat.find(s, ev.get("unit", -1))
+	if u.get("side", "") == "enemy":
+		# a foe: its voice, plus one sound for what it does. An attack is the weapon's motion; anything else is the
+		# intent's own tell (buff, curse), which says more than a generic cast. Never all three at once.
+		Sfx.play("voice.%s.attack" % Sfx.voice_of(String(u.get("key", ""))), at)
+		var ik := String(ev.get("intent", {}).get("kind", "attack"))
+		if ik != "attack" and Sfx.has_sound("intent." + ik):
+			Sfx.play("intent." + ik, at)
+			return
 	if effect == "spell" or (effect != "hit" and elem != ""):
 		Sfx.play(("cast." + elem) if elem != "" else "cast", at)
 	elif effect == "shield":
 		Sfx.play("act.block", at)
 	else:
 		Sfx.play("act." + kind, at)
-	var u := Combat.find(s, ev.get("unit", -1))
-	if u.get("side", "") == "enemy":
-		Sfx.play("voice.%s.attack" % Sfx.voice_of(String(u.get("key", ""))), at)
-		Sfx.play("intent." + String(ev.get("intent", {}).get("kind", "attack")), at)
 
 ## The acting unit's animation and the effect that travels to its target(s).
 func _act_anim(ev: Dictionary, v: UiUnit) -> void:

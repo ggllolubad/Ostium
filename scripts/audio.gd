@@ -37,6 +37,18 @@ var _music_id := ""
 var _amb_id := ""
 var _world := ""
 var _missing := {}
+var _repeats := {}
+var _starts: Array = []
+
+## How crowded one moment may get (Cole, 2026-12-03: "one action and like 10 sounds in half a second").
+const REPEAT_WINDOW := 0.45   # seconds: the same sound again this soon counts as a repeat
+const REPEAT_DB := -5.0       # each repeat this much softer
+const REPEAT_MAX := 2         # the third copy inside the window is left out
+const BUSY_WINDOW := 0.15     # seconds
+const BUSY_MAX := 4           # this many world sounds starting together, and a minor one gives way
+## Sounds that always play, even in a crowd: what struck, what died, what the action was.
+const KEY_PREFIXES := ["hit.", "conj", "death", "deaths_door", "victory", "defeat", "round.", "card.play", "act.",
+	"cast", "intent.", "ward.", "summon", "fizzle"]
 
 ## How music and ambience share a place (Cole, 2026-12-03). "turns": the music plays a while, fades out at the end
 ## of a phrase, leaves the ambience alone (and a little louder) for 20 to 40 s, then comes back where it left off;
@@ -213,8 +225,24 @@ func play(id: String, opts := {}) -> Node:
 		return null
 	var rid: String = e.id
 	var now := Time.get_ticks_msec() / 1000.0
-	if now - float(_last_time.get(rid, -100.0)) < float(e.get("cooldown", 0.03)):
+	var since := now - float(_last_time.get(rid, -100.0))
+	if since < float(e.get("cooldown", 0.03)):
 		return null
+	# One action that reaches several targets fires the same sound once per target. The first plays in full, a
+	# repeat within REPEAT_WINDOW is softer, and later ones are left out, so an area effect reads as one event.
+	# Impacts are exempt: each blow of a flurry or a cleave should land.
+	var bus := String(e.get("bus", "SFX"))
+	var world_bus: bool = bus in ["SFX", "Voice"]   # menus and the hand answer every click; only the field is thinned
+	var rep_db := 0.0
+	if world_bus and not rid.begins_with("hit.") and not bool(e.get("repeat_full", false)):
+		var n_rep: int = int(_repeats.get(rid, 0)) + 1 if since < REPEAT_WINDOW else 0
+		_repeats[rid] = n_rep
+		if n_rep >= REPEAT_MAX:
+			_last_time[rid] = now
+			return null
+		rep_db = REPEAT_DB * n_rep
+	if world_bus and _busy(now) >= BUSY_MAX and _priority(rid) < 2:
+		return null   # already a crowd: a minor sound gives way
 	var act: Array = _active.get(rid, []).filter(func(p): return is_instance_valid(p) and p.playing)
 	if act.size() >= int(e.get("max_poly", 4)):
 		var oldest = act.pop_front()
@@ -230,7 +258,6 @@ func play(id: String, opts := {}) -> Node:
 	var st := _stream(String(files[idx]))
 	if st == null:
 		return null
-	var bus := String(e.get("bus", "SFX"))
 	var positional: bool = opts.has("pos") and bus in ["SFX", "Voice"]
 	var p: Node = _free_player(bus, positional)
 	p.stream = st
@@ -238,7 +265,9 @@ func play(id: String, opts := {}) -> Node:
 	var pr: Array = e.get("pitch", [1.0, 1.0])
 	p.pitch_scale = randf_range(float(pr[0]), float(pr[1])) * float(opts.get("pitch", 1.0))
 	var jit := float(e.get("vol_jitter_db", 0.0))
-	p.volume_db = float(e.get("vol_db", 0.0)) + float(opts.get("vol_db", 0.0)) + randf_range(-jit, jit)
+	p.volume_db = float(e.get("vol_db", 0.0)) + float(opts.get("vol_db", 0.0)) + randf_range(-jit, jit) + rep_db
+	if world_bus:
+		_starts.append(now + float(opts.get("delay", 0.0)))
 	if positional:
 		p.position = opts.pos
 	act.append(p)
@@ -250,6 +279,20 @@ func play(id: String, opts := {}) -> Node:
 		p.play()
 	history[-1]["file"] = files[idx]
 	return p
+
+## World sounds (SFX and Voice) that started within the last BUSY_WINDOW.
+func _busy(now: float) -> int:
+	_starts = _starts.filter(func(t): return now - float(t) < BUSY_WINDOW)
+	return _starts.filter(func(t): return float(t) <= now).size()
+
+## 2: a key sound that always plays; 1: the rest, which give way when the moment is already crowded.
+func _priority(rid: String) -> int:
+	if rid.ends_with(".death"):
+		return 2
+	for k in KEY_PREFIXES:
+		if rid.begins_with(k):
+			return 2
+	return 1
 
 func _note(id: String, e: Dictionary) -> void:
 	history.append({"id": id, "resolved": e.get("id", ""), "file": "", "t": Time.get_ticks_msec()})
