@@ -1,0 +1,107 @@
+{
+ "event": "act.grab",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 80,
+ "lufs": -20.0,
+ "note": "Reaching to seize: a quick cloth-and-skin lunge, fingers closing.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.0723,
+     1.2201
+    ],
+    [
+     0.0163,
+     0.2713
+    ],
+    [
+     1.0723,
+     1.2201
+    ],
+    [
+     0.0163,
+     0.2713
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": -4,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.15,
+   "regions": [
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

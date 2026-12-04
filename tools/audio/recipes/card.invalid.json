@@ -1,0 +1,115 @@
+{
+ "event": "card.invalid",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 949,
+ "lufs": -21,
+ "note": "A card that can't be played: the card tapped back down twice on wood, dull and short.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -9,
+    -7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "gain_db": -2,
+   "pitch": [
+    -10,
+    -8
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.11,
+   "regions": [
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

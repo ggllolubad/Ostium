@@ -1,0 +1,101 @@
+{
+ "event": "status.stun",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 423,
+ "lufs": -21.0,
+ "note": "Stun applied: a short ringing knock, a thin dizzy tone.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ]
+   ]
+  },
+  {
+   "inst": "Glockenspiel",
+   "notes": [
+    [
+     0.04,
+     0.6,
+     88,
+     45
+    ],
+    [
+     0.04,
+     0.6,
+     89,
+     35
+    ]
+   ],
+   "gain_db": -6,
+   "dur": 0.6,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "chorus",
+     "rate": 7,
+     "depth": 0.5,
+     "mix": 0.5
+    }
+   ],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,71 @@
+{
+ "event": "voice.human_female.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 465,
+ "lufs": -17,
+ "note": "Human female death: Women foes: battle yells, pained grunts, a dying cry.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.4
+    ],
+    [
+     0.0,
+     1.4
+    ],
+    [
+     0.0,
+     1.4
+    ],
+    [
+     0.0,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.4,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

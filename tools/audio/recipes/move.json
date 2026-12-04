@@ -1,0 +1,81 @@
+{
+ "event": "move",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 848,
+ "lufs": -20,
+ "note": "Ranks shifting: two or three footsteps on stone and gear shuffling, no more than half a second.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.3,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:60",
+   "len": 0.5
+  },
+  {
+   "src": "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "gain_db": -14,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.05,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "region": [
+    0.2,
+    0.45
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

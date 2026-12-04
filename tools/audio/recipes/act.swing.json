@@ -1,0 +1,111 @@
+{
+ "event": "act.swing",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 489,
+ "lufs": -20.0,
+ "note": "A heavy weapon drawn back and brought round: a low, rising whoosh with a leather creak at the start.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 15.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.12,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.4217,
+     0.608
+    ],
+    [
+     0.603,
+     0.768
+    ],
+    [
+     0.763,
+     0.96
+    ],
+    [
+     1.627,
+     1.92
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "gain_db": -7,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.04,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     18.9283,
+     19.1333
+    ],
+    [
+     24.4537,
+     24.6587
+    ],
+    [
+     34.4163,
+     34.6213
+    ],
+    [
+     17.9897,
+     18.1947
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,75 @@
+{
+ "event": "voice.giant.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 509,
+ "lufs": -20,
+ "note": "Giant hurt: Huge humanoids: very deep, slow bellows and grunts, pitched far down.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Effort_92_96k.wav",
+   "gain_db": 0,
+   "pitch": [
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.225,
+     "decay": 0.225,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.763,
+     1.0667
+    ],
+    [
+     0.251,
+     0.4267
+    ],
+    [
+     1.691,
+     1.9931
+    ],
+    [
+     0.763,
+     1.0667
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,75 @@
+{
+ "event": "voice.undead.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 585,
+ "lufs": -23,
+ "note": "Undead idle: Dead things: rasping, broken, stuttering moans and hisses; dry.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Monster Voices 11 A.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     10.8643,
+     11.2427
+    ],
+    [
+     0.2937,
+     0.9707
+    ],
+    [
+     1.3177,
+     1.7493
+    ],
+    [
+     3.4083,
+     3.8187
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.9,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

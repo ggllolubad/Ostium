@@ -1,0 +1,140 @@
+{
+ "event": "victory",
+ "bus": "sfx",
+ "variants": 1,
+ "seed": 292,
+ "lufs": -15,
+ "note": "A fight won: a short orchestral flourish, low brass and timpani rising to a major chord, 2.5 s.",
+ "layers": [
+  {
+   "inst": "TromboneSus",
+   "notes": [
+    [
+     0.0,
+     0.35,
+     43,
+     90
+    ],
+    [
+     0.4,
+     1.6,
+     48,
+     95
+    ],
+    [
+     0.4,
+     1.6,
+     55,
+     90
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 2.2,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.04
+  },
+  {
+   "inst": "TrumpetSus",
+   "notes": [
+    [
+     0.0,
+     0.35,
+     67,
+     85
+    ],
+    [
+     0.4,
+     1.6,
+     72,
+     95
+    ],
+    [
+     0.4,
+     1.6,
+     76,
+     85
+    ]
+   ],
+   "gain_db": -2,
+   "dur": 2.2,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.04
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.4,
+     1.6,
+     64,
+     80
+    ],
+    [
+     0.4,
+     1.6,
+     60,
+     75
+    ]
+   ],
+   "gain_db": -4,
+   "dur": 2.2,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.08
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.2,
+     43,
+     90
+    ],
+    [
+     0.2,
+     0.2,
+     43,
+     80
+    ],
+    [
+     0.4,
+     1.0,
+     36,
+     115
+    ]
+   ],
+   "gain_db": -2,
+   "dur": 2.2,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.8,
+ "max_len": 2.8,
+ "fade_out": 0.6,
+ "by": "sfx_rest"
+}

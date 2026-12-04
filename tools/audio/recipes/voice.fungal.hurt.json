@@ -1,0 +1,105 @@
+{
+ "event": "voice.fungal.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 766,
+ "lufs": -20,
+ "note": "Fungal hurt: Spore things: wet squelches, puffing spore bursts, slow tearing of soft growth.",
+ "layers": [
+  {
+   "src": "2015/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various16.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.1569
+    ],
+    [
+     0.0163,
+     0.1569
+    ],
+    [
+     0.0163,
+     0.1569
+    ],
+    [
+     0.0163,
+     0.1569
+    ]
+   ]
+  },
+  {
+   "src": "2015/Membrans - Pops Sound Pack 01/Pop 31.wav",
+   "gain_db": -8,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.075,
+     "decay": 0.075,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 5000
+  },
+  {
+   "fx": "lpf",
+   "hz": 7500.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,107 @@
+{
+ "event": "voice.construct.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 665,
+ "lufs": -20,
+ "note": "Construct hurt: Machines and golems: servo whines, metal groans, joints grinding, a collapse of plates on death.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 10.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.027,
+     0.382
+    ],
+    [
+     0.027,
+     0.382
+    ],
+    [
+     0.027,
+     0.382
+    ],
+    [
+     0.027,
+     0.382
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Moans 04.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.2217,
+     1.4827
+    ],
+    [
+     2.267,
+     2.5387
+    ],
+    [
+     1.4777,
+     1.664
+    ],
+    [
+     3.0137,
+     3.4187
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

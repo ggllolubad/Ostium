@@ -1,0 +1,159 @@
+{
+ "event": "shop.buy",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 644,
+ "lufs": -19,
+ "note": "Buying: coins counted out onto wood, three or four.",
+ "layers": [
+  {
+   "src": "2015/Varazuvi - California Foley/coins2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - California Foley/coins2.wav",
+   "gain_db": -2,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.13,
+   "regions": [
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - California Foley/coins2.wav",
+   "gain_db": -3,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.25,
+   "regions": [
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

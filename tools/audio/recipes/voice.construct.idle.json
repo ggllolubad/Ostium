@@ -1,0 +1,55 @@
+{
+ "event": "voice.construct.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 270,
+ "lufs": -23,
+ "note": "Construct idle: Machines and golems: servo whines, metal groans, joints grinding, a collapse of plates on death.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - Robobiotics/TheLibrarybyMTC_Robo_Foley_Joints_Mvmt_002.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:20",
+   "len": 0.7
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

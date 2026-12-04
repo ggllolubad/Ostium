@@ -1,0 +1,98 @@
+{
+ "event": "shop.cant_afford",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 301,
+ "lufs": -21,
+ "note": "Not enough Ostia: a near-empty purse shaken, one coin rattling.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Washing Basket Foley/FOLYMisc_WashingBasket_Pats&Movement43_InMotionAudio_WashingBasketFoley.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.05,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.1897,
+     1.3992
+    ],
+    [
+     0.219,
+     0.4351
+    ],
+    [
+     0.1123,
+     0.224
+    ],
+    [
+     1.1897,
+     1.3992
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Hybrid Game & UI Elements/Foley Coin Flip Single Fast.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.12,
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

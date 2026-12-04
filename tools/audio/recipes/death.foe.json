@@ -1,0 +1,127 @@
+{
+ "event": "death.foe",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 322,
+ "lufs": -16.0,
+ "note": "A foe falls: a body dropping, a heavy slump onto stone with gear rattling, no scream (the voice handles that).",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_CaseDown_Concrete12_InMotionAudio_InstrumentCase.wav",
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.1219
+    ],
+    [
+     0.123,
+     0.2347
+    ],
+    [
+     0.0163,
+     0.1219
+    ],
+    [
+     0.123,
+     0.2347
+    ]
+   ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
+   "gain_db": -3,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 1800
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "gain_db": -9,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "region": [
+    0.18,
+    0.6
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

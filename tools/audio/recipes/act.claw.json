@@ -1,0 +1,115 @@
+{
+ "event": "act.claw",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 682,
+ "lufs": -20.0,
+ "note": "Claws raised and raking: a fast, gritty swipe of air with a dry scrape at the end.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.0217,
+     2.1692
+    ],
+    [
+     1.5523,
+     1.7069
+    ],
+    [
+     0.603,
+     0.7612
+    ],
+    [
+     1.083,
+     1.288
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX009 - Twisted Zither/ZITHER Metal Brush Scrapes 04 CNTCT.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "regions": [
+    [
+     0.0163,
+     0.2013
+    ],
+    [
+     2.5657,
+     2.7507
+    ],
+    [
+     3.035,
+     3.22
+    ],
+    [
+     0.9337,
+     1.1187
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

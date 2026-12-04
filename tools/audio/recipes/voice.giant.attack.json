@@ -1,0 +1,75 @@
+{
+ "event": "voice.giant.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 951,
+ "lufs": -17,
+ "note": "Giant attack: Huge humanoids: very deep, slow bellows and grunts, pitched far down.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/CREAHmn_Designed Orc Male Attack Long Heavy Hit Charged Up 03_ESM_HC4.wav",
+   "gain_db": 0,
+   "pitch": [
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.4,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.027,
+     0.6293
+    ],
+    [
+     0.9977,
+     1.4293
+    ],
+    [
+     1.787,
+     2.5273
+    ],
+    [
+     0.027,
+     0.6293
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.9,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

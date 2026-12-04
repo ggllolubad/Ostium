@@ -1,0 +1,81 @@
+{
+ "event": "hub.building.exit",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 977,
+ "lufs": -20,
+ "note": "Leaving a building: the door closing behind with a soft latch.",
+ "layers": [
+  {
+   "src": "2015/Varazuvi - California Foley/door28.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/Coll Anderson - House/EFX INT HOUSE Kitchen Cupbord O_C Close Medium 01.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "region": "slice:0:20",
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

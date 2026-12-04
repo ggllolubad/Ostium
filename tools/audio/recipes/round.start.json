@@ -1,0 +1,155 @@
+{
+ "event": "round.start",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 377,
+ "lufs": -20,
+ "note": "A new round: a short low drum stroke with a faint metal shimmer; steady, not alarming.",
+ "layers": [
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.6,
+     43,
+     70
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.0,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2000
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    0
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.6,
+     41,
+     70
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.0,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2000
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    1
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.6,
+     45,
+     70
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.0,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2000
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    2
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.6,
+     39,
+     70
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.0,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2000
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "gain_db": -16,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 2000
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:2:60",
+   "len": 0.6
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.9,
+ "fade_out": 0.2,
+ "by": "sfx_rest"
+}

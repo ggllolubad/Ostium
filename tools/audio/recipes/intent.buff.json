@@ -1,0 +1,94 @@
+{
+ "event": "intent.buff",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 575,
+ "lufs": -21.0,
+ "note": "A foe readies itself: a low, warm swell, a breath drawn in.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     3.8777,
+     4.3819
+    ],
+    [
+     2.4803,
+     2.9478
+    ],
+    [
+     0.0163,
+     0.3899
+    ],
+    [
+     4.5923,
+     5.0217
+    ]
+   ]
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.0,
+     0.5,
+     50,
+     45
+    ]
+   ],
+   "gain_db": -6,
+   "dur": 0.6,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2500
+    }
+   ],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.15
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

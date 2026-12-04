@@ -1,0 +1,147 @@
+{
+ "event": "act.pinch",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 659,
+ "lufs": -20.0,
+ "note": "A pincer opening: a hard chitin click-click, then a short snap of air.",
+ "layers": [
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.04,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ]
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "gain_db": -2,
+   "pitch": [
+    3,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.04,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.09,
+   "regions": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ]
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "gain_db": -8,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.16,
+   "regions": [
+    [
+     2.0217,
+     2.1692
+    ],
+    [
+     1.5523,
+     1.7069
+    ],
+    [
+     0.603,
+     0.758
+    ],
+    [
+     1.083,
+     1.238
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

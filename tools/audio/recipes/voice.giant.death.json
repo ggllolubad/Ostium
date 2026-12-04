@@ -1,0 +1,75 @@
+{
+ "event": "voice.giant.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 659,
+ "lufs": -17,
+ "note": "Giant death: Huge humanoids: very deep, slow bellows and grunts, pitched far down.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Large Herbivore Roar 01_344 Audio_Dinosaurs Vol 2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.6,
+     "decay": 0.9,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.6
+    ],
+    [
+     0.0,
+     1.6
+    ],
+    [
+     0.0,
+     1.6
+    ],
+    [
+     0.0,
+     1.6
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.6,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

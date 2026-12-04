@@ -1,0 +1,94 @@
+{
+ "event": "status.debuff",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 506,
+ "lufs": -21.0,
+ "note": "An affliction laid on: a low, falling pair of plucked strings, a little sour.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.5213
+    ],
+    [
+     0.0163,
+     0.5213
+    ],
+    [
+     0.0163,
+     0.5213
+    ],
+    [
+     0.0163,
+     0.5213
+    ]
+   ]
+  },
+  {
+   "inst": "CelloEnsPizz",
+   "notes": [
+    [
+     0.0,
+     0.4,
+     50,
+     75
+    ],
+    [
+     0.1,
+     0.4,
+     49,
+     70
+    ]
+   ],
+   "gain_db": -4,
+   "dur": 0.5,
+   "ring": 0.5,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

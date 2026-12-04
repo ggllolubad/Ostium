@@ -1,0 +1,97 @@
+{
+ "event": "voice.elemental.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 152,
+ "lufs": -17,
+ "note": "Elemental death: Living fire, stone and storm: roaring rushes of fire and grinding rock rather than a throat.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.6,
+    1.8
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Drop Rock On Rock Debris_RBD 03.wav",
+   "gain_db": -4,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.4,
+   "regions": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

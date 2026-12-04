@@ -1,0 +1,92 @@
+{
+ "event": "voice.elemental.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 822,
+ "lufs": -20,
+ "note": "Elemental hurt: Living fire, stone and storm: roaring rushes of fire and grinding rock rather than a throat.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Hit Rock Debris_RBD 02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1017,
+     0.4419
+    ],
+    [
+     0.5497,
+     0.6981
+    ],
+    [
+     0.7737,
+     0.9317
+    ],
+    [
+     0.1017,
+     0.4419
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "hit:*",
+   "len": 0.3,
+   "hit0": 5
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

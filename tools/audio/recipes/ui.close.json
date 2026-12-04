@@ -1,0 +1,98 @@
+{
+ "event": "ui.close",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 528,
+ "lufs": -22.0,
+ "note": "A panel closing: a parchment folded shut with a soft thump.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/A4 Printing Paper Rattle Page Turn Tail.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.25
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "regions": [
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

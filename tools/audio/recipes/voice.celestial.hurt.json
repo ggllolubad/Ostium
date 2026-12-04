@@ -1,0 +1,104 @@
+{
+ "event": "voice.celestial.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 21,
+ "lufs": -20,
+ "note": "Celestial hurt: Not of flesh: airy, tonal, choir-like breaths and shimmering cries.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "gain_db": 0,
+   "pitch": [
+    4,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.5,
+     "damp": 0.6,
+     "wet": 0.2,
+     "dry": 1.0
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "src": "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
+   "gain_db": -8,
+   "pitch": [
+    5,
+    7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.475,
+     0.7139
+    ],
+    [
+     1.531,
+     1.692
+    ],
+    [
+     1.7763,
+     1.8814
+    ],
+    [
+     2.5763,
+     2.7555
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

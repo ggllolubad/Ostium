@@ -1,0 +1,71 @@
+{
+ "event": "voice.bird.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 916,
+ "lufs": -17,
+ "note": "Bird attack: Shrill screeches and raptor cries, sharp and high, a flutter of wings on death.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX002 - Creatures/Creature Screeches 12.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.9657,
+     1.4187
+    ],
+    [
+     1.4137,
+     2.1187
+    ],
+    [
+     0.9657,
+     1.4187
+    ],
+    [
+     1.4137,
+     2.1187
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.7,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

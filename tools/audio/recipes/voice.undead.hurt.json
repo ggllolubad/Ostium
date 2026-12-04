@@ -1,0 +1,71 @@
+{
+ "event": "voice.undead.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 110,
+ "lufs": -20,
+ "note": "Undead hurt: Dead things: rasping, broken, stuttering moans and hisses; dry.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Aggressive Zombie 02 C.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     4.8057,
+     5.2107
+    ],
+    [
+     0.3257,
+     0.576
+    ],
+    [
+     2.011,
+     2.272
+    ],
+    [
+     0.091,
+     0.3307
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

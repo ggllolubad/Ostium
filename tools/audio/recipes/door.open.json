@@ -1,0 +1,128 @@
+{
+ "event": "door.open",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 966,
+ "lufs": -17,
+ "note": "A world door opens: a huge stone door grinding open, then a low breath of wind out of the world beyond, 3 s.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 50
+    },
+    {
+     "fx": "lpf",
+     "hz": 2500
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 1.2,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     9.2643,
+     9.8164
+    ],
+    [
+     4.6457,
+     5.3547
+    ],
+    [
+     3.7497,
+     4.3808
+    ],
+    [
+     0.4217,
+     0.9926
+    ]
+   ],
+   "len": 2.2
+  },
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Scree Rock_RBD 06.wav",
+   "gain_db": -6,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 2000
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.8,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:5",
+   "len": 1.8
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WINDDsgn_Wind, Rush, Whoosh, Long x5 01_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "gain_db": -6,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 1800
+    },
+    {
+     "fx": "env",
+     "attack": 0.8,
+     "hold": 0.4,
+     "decay": 1.0,
+     "curve": 1.5
+    }
+   ],
+   "start": 1.0,
+   "region": "slice:0:5",
+   "len": 2.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 3.2,
+ "fade_out": 0.8,
+ "by": "sfx_rest"
+}

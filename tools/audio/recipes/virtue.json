@@ -1,0 +1,122 @@
+{
+ "event": "virtue",
+ "bus": "sfx",
+ "variants": 1,
+ "seed": 359,
+ "lufs": -15,
+ "note": "A hero rises to a virtue: a bright brass and choir-like chord swelling up, triumphant but short, 2 s.",
+ "layers": [
+  {
+   "inst": "TrumpetSus",
+   "notes": [
+    [
+     0.15,
+     1.4,
+     67,
+     85
+    ],
+    [
+     0.15,
+     1.4,
+     72,
+     85
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.2
+  },
+  {
+   "inst": "TromboneSus",
+   "notes": [
+    [
+     0.1,
+     1.5,
+     48,
+     85
+    ],
+    [
+     0.1,
+     1.5,
+     55,
+     80
+    ]
+   ],
+   "gain_db": -2,
+   "dur": 1.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.25
+  },
+  {
+   "inst": "OrganQuiet",
+   "notes": [
+    [
+     0.0,
+     1.7,
+     60,
+     60
+    ],
+    [
+     0.0,
+     1.7,
+     64,
+     55
+    ],
+    [
+     0.0,
+     1.7,
+     67,
+     55
+    ]
+   ],
+   "gain_db": -8,
+   "dur": 1.9,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.4
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.12,
+     0.6,
+     36,
+     90
+    ]
+   ],
+   "gain_db": -4,
+   "dur": 1.5,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 2.2,
+ "fade_out": 0.5,
+ "by": "sfx_rest"
+}

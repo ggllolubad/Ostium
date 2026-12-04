@@ -1,0 +1,71 @@
+{
+ "event": "act.thrust",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 814,
+ "lufs": -20.0,
+ "note": "A spear pulled back and pushed: a longer, straight-line whoosh, thin and pointed.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Action Swish_HW 02.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.15,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.155,
+     0.3187
+    ],
+    [
+     4.0697,
+     4.2247
+    ],
+    [
+     0.155,
+     0.3187
+    ],
+    [
+     4.0697,
+     4.2247
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.32,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

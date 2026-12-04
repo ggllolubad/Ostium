@@ -1,0 +1,111 @@
+{
+ "event": "map.node.select",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 101,
+ "lufs": -21,
+ "note": "Choosing a node: an ink mark made with a quill, a short confident scratch.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.08,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.1411
+    ],
+    [
+     0.0163,
+     0.1411
+    ],
+    [
+     0.0163,
+     0.1411
+    ],
+    [
+     0.0163,
+     0.1411
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "gain_db": -8,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1017,
+     0.2067
+    ],
+    [
+     0.0163,
+     0.1067
+    ],
+    [
+     0.1017,
+     0.2067
+    ],
+    [
+     0.0163,
+     0.1067
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

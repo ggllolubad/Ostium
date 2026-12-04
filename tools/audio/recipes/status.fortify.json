@@ -1,0 +1,95 @@
+{
+ "event": "status.fortify",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 327,
+ "lufs": -21.0,
+ "note": "Fortify: stone set on stone, a heavy block settling with a short grind.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Hit Rock Debris_RBD 02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1017,
+     0.4419
+    ],
+    [
+     0.5497,
+     0.6981
+    ],
+    [
+     0.7737,
+     0.9317
+    ],
+    [
+     0.1017,
+     0.4419
+    ]
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Scree Rock_RBD 06.wav",
+   "gain_db": -8,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "region": "slice:0:5",
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

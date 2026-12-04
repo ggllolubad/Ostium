@@ -1,0 +1,83 @@
+{
+ "event": "card.play.oracle",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 504,
+ "lufs": -19,
+ "note": "An Oracle card: laid down with a single soft bell tone.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
+   "gain_db": -8,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.02,
+   "region": [
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

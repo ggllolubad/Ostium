@@ -1,0 +1,105 @@
+{
+ "event": "card.play",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 42,
+ "lufs": -19,
+ "note": "A card resolves: the card laid down firmly on wood with a soft paper slap.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "gain_db": -8,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4500
+  },
+  {
+   "fx": "lpf",
+   "hz": 6750.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

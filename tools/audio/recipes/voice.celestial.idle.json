@@ -1,0 +1,55 @@
+{
+ "event": "voice.celestial.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 951,
+ "lufs": -26,
+ "note": "Celestial idle: Not of flesh: airy, tonal, choir-like breaths and shimmering cries.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:30",
+   "len": 0.9
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.0,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

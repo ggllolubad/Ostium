@@ -1,0 +1,71 @@
+{
+ "event": "hub.hero.hover",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 619,
+ "lufs": -27,
+ "note": "Hovering a hero: a quiet cloth rustle.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.7737,
+     0.9244
+    ],
+    [
+     0.6563,
+     0.7787
+    ],
+    [
+     1.3923,
+     1.5973
+    ],
+    [
+     0.5603,
+     0.6613
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.15,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,106 @@
+{
+ "event": "voice.human_male.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 382,
+ "lufs": -17,
+ "note": "Human male attack: Men foes: battle yells, pained grunts, a dying cry.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Male Adventurer, Active Yell 19_344 Audio_Anime Fight Voices.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.6,
+   "only": [
+    0,
+    2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Warrior Opponent Attack, 'Ai yah' 2_344 Audio_Anime Fight Voices.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.6213
+    ],
+    [
+     0.0163,
+     0.6213
+    ],
+    [
+     0.0163,
+     0.6213
+    ],
+    [
+     0.0163,
+     0.6213
+    ]
+   ],
+   "only": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.65,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

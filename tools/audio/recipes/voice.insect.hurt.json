@@ -1,0 +1,107 @@
+{
+ "event": "voice.insect.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 464,
+ "lufs": -20,
+ "note": "Insect hurt: Chitin and wings: clicking mandibles, buzzing, hissing trills.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX002 - Creatures/Hisses Dry 11.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.4963,
+     0.6187
+    ],
+    [
+     0.731,
+     1.086
+    ],
+    [
+     0.6137,
+     0.736
+    ],
+    [
+     0.3043,
+     0.5013
+    ]
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.05,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

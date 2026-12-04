@@ -1,0 +1,239 @@
+{
+ "event": "deaths_door",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 558,
+ "lufs": -16.0,
+ "note": "A hero at Death's Door: two slow, heavy heartbeats and a thin glass ampoule cracking.",
+ "layers": [
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.3,
+     36,
+     90
+    ],
+    [
+     0.22,
+     0.3,
+     36,
+     60
+    ],
+    [
+     0.9,
+     0.3,
+     36,
+     85
+    ],
+    [
+     1.12,
+     0.3,
+     36,
+     55
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.6,
+   "ring": 0.6,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 500
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    0
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.3,
+     35,
+     90
+    ],
+    [
+     0.2,
+     0.3,
+     35,
+     60
+    ],
+    [
+     0.98,
+     0.3,
+     35,
+     85
+    ],
+    [
+     1.18,
+     0.3,
+     35,
+     55
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.6,
+   "ring": 0.6,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 500
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    1
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.3,
+     37,
+     90
+    ],
+    [
+     0.24,
+     0.3,
+     37,
+     60
+    ],
+    [
+     0.8400000000000001,
+     0.3,
+     37,
+     85
+    ],
+    [
+     1.08,
+     0.3,
+     37,
+     55
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.6,
+   "ring": 0.6,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 500
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    2
+   ]
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.0,
+     0.3,
+     34,
+     90
+    ],
+    [
+     0.21,
+     0.3,
+     34,
+     60
+    ],
+    [
+     1.02,
+     0.3,
+     34,
+     85
+    ],
+    [
+     1.23,
+     0.3,
+     34,
+     55
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.6,
+   "ring": 0.6,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 500
+    }
+   ],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    3
+   ]
+  },
+  {
+   "src": "2015/Secret Source - 003 Jaws Of Life/JOL_0753_GlassImpact_07_Senn8020.wav",
+   "gain_db": -6,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.5,
+   "regions": [
+    [
+     0.0163,
+     0.2112
+    ],
+    [
+     1.3603,
+     1.6653
+    ],
+    [
+     1.275,
+     1.3653
+    ],
+    [
+     0.0163,
+     0.2112
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.8,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

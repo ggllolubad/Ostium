@@ -1,0 +1,71 @@
+{
+ "event": "voice.human_female.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 246,
+ "lufs": -20,
+ "note": "Human female hurt: Women foes: battle yells, pained grunts, a dying cry.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Adult Warrior Breaths 40_344 Audio_Anime Fight Voices Vol 2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.2591
+    ],
+    [
+     0.3257,
+     0.6807
+    ],
+    [
+     0.0163,
+     0.2591
+    ],
+    [
+     0.3257,
+     0.6807
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,83 @@
+{
+ "event": "act.slam",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 799,
+ "lufs": -20.0,
+ "note": "Something huge lifted to crash down: a slow, low rush of air with weight, like a boulder raised.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WINDDsgn_Wind, Rush, Whoosh, Long x5 01_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    -8,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 2000
+    },
+    {
+     "fx": "env",
+     "attack": 0.25,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:5",
+   "len": 0.4
+  },
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Low Movement 02.wav",
+   "gain_db": -8,
+   "pitch": [
+    -6,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.05,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:8",
+   "len": 0.4
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

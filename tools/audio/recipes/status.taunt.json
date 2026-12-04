@@ -1,0 +1,55 @@
+{
+ "event": "status.taunt",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 962,
+ "lufs": -19,
+ "note": "Taunt: a sword struck against a shield, one loud clang, a challenge.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.08,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "hit:*",
+   "len": 0.5
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

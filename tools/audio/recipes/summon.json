@@ -1,0 +1,97 @@
+{
+ "event": "summon",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 109,
+ "lufs": -16.0,
+ "note": "A creature called into the fight: a low, rising rush that breaks into a soft thud of arrival and a little debris.",
+ "layers": [
+  {
+   "src": "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.5,
+     "hold": 0.1,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Rock Brick and Dirt/Drop Rock On Rock Debris_RBD 03.wav",
+   "gain_db": -4,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.75,
+   "regions": [
+    [
+     0.6137,
+     0.8213
+    ],
+    [
+     2.3737,
+     2.5914
+    ],
+    [
+     0.6137,
+     0.8213
+    ],
+    [
+     2.3737,
+     2.5914
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

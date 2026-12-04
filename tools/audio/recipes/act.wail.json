@@ -1,0 +1,71 @@
+{
+ "event": "act.wail",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 714,
+ "lufs": -20.0,
+ "note": "Drawing breath to scream or keen: a sharp, ragged inhale.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/HMNBrth_Construction Kit Male Screeching Breath Inhale Weak Squeal 05_ESM_HC4.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.1,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.3713
+    ],
+    [
+     0.7097,
+     0.9031
+    ],
+    [
+     0.0163,
+     0.3713
+    ],
+    [
+     0.7097,
+     0.9031
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

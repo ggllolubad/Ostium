@@ -1,0 +1,115 @@
+{
+ "event": "status.lockdown",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 773,
+ "lufs": -21.0,
+ "note": "Lockdown: a heavy latch dropping shut, a key turning.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - Gateway Part1/hotel_door_metal_deadbolt_unlock_02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.5497,
+     0.6911
+    ],
+    [
+     0.379,
+     0.5547
+    ],
+    [
+     0.0163,
+     0.1015
+    ],
+    [
+     0.5497,
+     0.6911
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - California Foley/Key19.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "regions": [
+    [
+     0.1977,
+     0.288
+    ],
+    [
+     0.283,
+     0.5013
+    ],
+    [
+     0.091,
+     0.2027
+    ],
+    [
+     0.4963,
+     0.6613
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 5000
+  },
+  {
+   "fx": "lpf",
+   "hz": 7500.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

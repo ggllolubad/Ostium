@@ -1,0 +1,87 @@
+{
+ "event": "act.reel",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 775,
+ "lufs": -20.0,
+ "note": "Pulling something in on a line: a rope running fast, a short ratchet.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHMisc_Tool Tape Measure Pull Retract Spring Slide Spin Long 07_ESM_HDLM.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.15,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0.2:3.5",
+   "len": 0.3
+  },
+  {
+   "src": "2015/Secret Source - 001 Boat Pulley/BOAT_011-PU003_Med_Pull_Drop_Hang_w_3_Pound_Weight_ST.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.1,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:30",
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 5000
+  },
+  {
+   "fx": "lpf",
+   "hz": 7500.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

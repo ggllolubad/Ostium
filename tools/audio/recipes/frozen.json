@@ -1,0 +1,91 @@
+{
+ "event": "frozen",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 877,
+ "lufs": -16.0,
+ "note": "A unit frozen solid: water seizing to ice, a fast crackle creeping over it, ending in a cold creak.",
+ "layers": [
+  {
+   "src": "2015/Eiravaein Works - Vaeyan II/AeroratedIce,crackle,three,pulses,gurgling,dynamic,harsh,medium.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.25,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:6.5",
+   "len": 0.6
+  },
+  {
+   "src": "2015/Mattia Cellotto - Crunch Mode/Ice,Creak,Sheet,Crunch,Step,Snow,Various10.wav",
+   "gain_db": -5,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.4,
+   "regions": [
+    [
+     0.4323,
+     0.544
+    ],
+    [
+     0.283,
+     0.4373
+    ],
+    [
+     0.1657,
+     0.288
+    ],
+    [
+     0.4323,
+     0.544
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,99 @@
+{
+ "event": "hub.hero.select",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 794,
+ "lufs": -21,
+ "note": "Selecting a hero: a footstep and a buckle settling, as they step forward.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.12,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:60",
+   "len": 0.25
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Carabiner, Screwing Lock 01_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "regions": [
+    [
+     1.851,
+     1.913
+    ],
+    [
+     2.491,
+     2.6138
+    ],
+    [
+     0.8483,
+     1.0533
+    ],
+    [
+     1.339,
+     1.5253
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4500
+  },
+  {
+   "fx": "lpf",
+   "hz": 6750.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

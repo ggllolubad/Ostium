@@ -1,0 +1,107 @@
+{
+ "event": "hub.church",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 773,
+ "lufs": -19,
+ "note": "Entering the church: a great door, footsteps on stone that echo away.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.8,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     9.2643,
+     9.8164
+    ],
+    [
+     4.6457,
+     5.3547
+    ],
+    [
+     3.7497,
+     4.3808
+    ],
+    [
+     0.4217,
+     0.9926
+    ]
+   ],
+   "len": 1.2
+  },
+  {
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "gain_db": -8,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.6,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.8,
+   "region": "slice:1:60",
+   "len": 1.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "reverb",
+   "room": 0.85,
+   "damp": 0.6,
+   "wet": 0.3,
+   "dry": 1.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 2.2,
+ "fade_out": 0.6,
+ "by": "sfx_rest"
+}

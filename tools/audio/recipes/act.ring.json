@@ -1,0 +1,85 @@
+{
+ "event": "act.ring",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 215,
+ "lufs": -20.0,
+ "note": "Lifting a bell or striking up a call: a small metal rattle as it is raised, the clapper swinging.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/METLTonl_Item Spring Wire Impact Flick Top Clatter Light Tap Roll Handling Short 01_ESM_HDLM.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0.5:30",
+   "len": 0.3
+  },
+  {
+   "src": "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
+   "gain_db": -12,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.1,
+   "region": [
+    0.0,
+    0.5
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

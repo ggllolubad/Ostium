@@ -14,7 +14,7 @@ def write(R: dict, only=()) -> None:
         if os.path.exists(p) and json.load(open(p, encoding="utf-8")).get("locked"):
             print("%s: locked, left alone" % ev)
             continue
-        r = dict(r, by="sfx2015")
+        r = dict(r, by=r.get("by", "sfx2015"))
         with open(p, "w", encoding="utf-8") as f:
             json.dump(r, f, indent=1)
         print("%s: written" % ev)

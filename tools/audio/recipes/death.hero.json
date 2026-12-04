@@ -1,0 +1,109 @@
+{
+ "event": "death.hero",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 54,
+ "lufs": -16.0,
+ "note": "A hero dies: the body falls, a sword drops on stone, and one low toll of a far bell.",
+ "layers": [
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 70
+    },
+    {
+     "fx": "lpf",
+     "hz": 1800
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife ring - 8.wav",
+   "gain_db": -6,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.25,
+   "region": [
+    0.1,
+    1.2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "gain_db": -8,
+   "pitch": [
+    -4,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.6,
+     "decay": 1.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.55,
+   "region": [
+    0.0,
+    9.0
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 2.6,
+ "fade_out": 0.5,
+ "by": "sfx_rest"
+}

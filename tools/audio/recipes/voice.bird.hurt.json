@@ -1,0 +1,71 @@
+{
+ "event": "voice.bird.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 716,
+ "lufs": -20,
+ "note": "Bird hurt: Shrill screeches and raptor cries, sharp and high, a flutter of wings on death.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 1/ANMLRept_Hatchling Calling Out_344 Audio_Dinosaurs.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.923,
+     1.0987
+    ],
+    [
+     1.0937,
+     1.4487
+    ],
+    [
+     0.027,
+     0.382
+    ],
+    [
+     0.923,
+     1.0987
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

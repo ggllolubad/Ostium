@@ -1,0 +1,93 @@
+{
+ "event": "voice.celestial.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 499,
+ "lufs": -17,
+ "note": "Celestial death: Not of flesh: airy, tonal, choir-like breaths and shimmering cries.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.8,
+     "damp": 0.6,
+     "wet": 0.3,
+     "dry": 1.0
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.9,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "gain_db": -6,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.4,
+     "hold": 0.3,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    1.4
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

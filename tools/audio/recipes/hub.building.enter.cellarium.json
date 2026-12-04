@@ -1,0 +1,100 @@
+{
+ "event": "hub.building.enter.cellarium",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 825,
+ "lufs": -19,
+ "note": "cellarium a low cellar door with a creak down",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - Gateway Part1/patio_door_wood_glass_INT_hinge_creak_open_close_08.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.6,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     3.6323,
+     4.2773
+    ],
+    [
+     0.6563,
+     1.5467
+    ],
+    [
+     2.4697,
+     3.328
+    ],
+    [
+     3.6323,
+     4.2773
+    ]
+   ],
+   "len": 1.0
+  },
+  {
+   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Hardwood Floor Creaks Long 01.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.5,
+   "region": "slice:0:40",
+   "len": 0.5
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

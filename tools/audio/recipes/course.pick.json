@@ -1,0 +1,71 @@
+{
+ "event": "course.pick",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 673,
+ "lufs": -20,
+ "note": "Picking a course for attunement: a quill tapping a vial, a short glassy note.",
+ "layers": [
+  {
+   "src": "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.475,
+     0.7139
+    ],
+    [
+     1.531,
+     1.692
+    ],
+    [
+     1.7763,
+     1.8814
+    ],
+    [
+     2.5763,
+     2.7555
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

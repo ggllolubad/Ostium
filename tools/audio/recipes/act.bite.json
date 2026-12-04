@@ -1,0 +1,104 @@
+{
+ "event": "act.bite",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 723,
+ "lufs": -20.0,
+ "note": "Jaws opening wide: a wet, low intake of breath and the creak of a jaw, no snarl.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAHmn_Violent Humanoid Creature Exhale Short 4_SNDBTS_VB-SE.wav",
+   "gain_db": 0,
+   "pitch": [
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.12,
+     "hold": 0.05,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Cinema Experience Vol. 1/FOLYProp_Sitting Down, Creaky Seat, Squeaks 3_344 Audio_CInema Experience.wav",
+   "gain_db": -8,
+   "pitch": [
+    -8,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "regions": [
+    [
+     3.0777,
+     3.2396
+    ],
+    [
+     0.8163,
+     1.0133
+    ],
+    [
+     2.299,
+     2.4853
+    ],
+    [
+     0.603,
+     0.8213
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.33,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

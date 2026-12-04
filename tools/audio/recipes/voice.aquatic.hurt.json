@@ -1,0 +1,99 @@
+{
+ "event": "voice.aquatic.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 772,
+ "lufs": -20,
+ "note": "Aquatic hurt: Wet, gurgling, deep; a sea beast heard through water. Groans and bubbling throats.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GroanyMonster_Pain_118_96k.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.4713
+    ],
+    [
+     7.003,
+     7.458
+    ],
+    [
+     13.723,
+     13.8987
+    ],
+    [
+     16.7843,
+     16.96
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "gain_db": -8,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0.5:3.8",
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

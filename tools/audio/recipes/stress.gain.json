@@ -1,0 +1,273 @@
+{
+ "event": "stress.gain",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 628,
+ "lufs": -16.0,
+ "note": "Stress rising: a sharp, short dread sting, low strings scraping up a semitone and a held breath.",
+ "layers": [
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     47,
+     85
+    ],
+    [
+     0.2,
+     0.5,
+     48,
+     90
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    0
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     50,
+     85
+    ],
+    [
+     0.2,
+     0.5,
+     51,
+     90
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    1
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     45,
+     85
+    ],
+    [
+     0.2,
+     0.5,
+     46,
+     90
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    2
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     52,
+     85
+    ],
+    [
+     0.2,
+     0.5,
+     53,
+     90
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    3
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "SViolinTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     71,
+     70
+    ],
+    [
+     0.2,
+     0.5,
+     72,
+     75
+    ]
+   ],
+   "gain_db": -5,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    0
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "SViolinTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     74,
+     70
+    ],
+    [
+     0.2,
+     0.5,
+     75,
+     75
+    ]
+   ],
+   "gain_db": -5,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    1
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "SViolinTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     69,
+     70
+    ],
+    [
+     0.2,
+     0.5,
+     70,
+     75
+    ]
+   ],
+   "gain_db": -5,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    2
+   ],
+   "attack": 0.05
+  },
+  {
+   "inst": "SViolinTrem",
+   "notes": [
+    [
+     0.0,
+     0.7,
+     76,
+     70
+    ],
+    [
+     0.2,
+     0.5,
+     77,
+     75
+    ]
+   ],
+   "gain_db": -5,
+   "dur": 0.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    3
+   ],
+   "attack": 0.05
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNBrth_Police Officer Gasp Vocal Male Shocked Alert 1.wav",
+   "gain_db": -10,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.4
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.0,
+ "fade_out": 0.25,
+ "by": "sfx_rest"
+}

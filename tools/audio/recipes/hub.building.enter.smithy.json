@@ -1,0 +1,94 @@
+{
+ "event": "hub.building.enter.smithy",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 830,
+ "lufs": -19,
+ "note": "smithy a heavy iron-banded door",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.6,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     9.2643,
+     9.8164
+    ],
+    [
+     4.6457,
+     5.3547
+    ],
+    [
+     3.7497,
+     4.3808
+    ],
+    [
+     0.4217,
+     0.9926
+    ]
+   ],
+   "len": 1.0
+  },
+  {
+   "src": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "gain_db": -10,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.6
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

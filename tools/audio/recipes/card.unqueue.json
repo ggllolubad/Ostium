@@ -1,0 +1,89 @@
+{
+ "event": "card.unqueue",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 923,
+ "lufs": -21,
+ "note": "A card taken out of the Ordo: the queue sound in reverse, a soft slide off.",
+ "layers": [
+  {
+   "src": "asset:card/queue/queue_01.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "asset:card/queue/queue_03.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "only": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

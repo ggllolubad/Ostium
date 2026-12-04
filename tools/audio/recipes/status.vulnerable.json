@@ -1,0 +1,115 @@
+{
+ "event": "status.vulnerable",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 65,
+ "lufs": -21.0,
+ "note": "Vulnerable: armor straps snapping loose, a buckle falling open.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Carabiner, Screwing Lock 01_344 Audio_Climbing Gear Foley Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.04,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.851,
+     1.913
+    ],
+    [
+     2.491,
+     2.6138
+    ],
+    [
+     0.8483,
+     1.1033
+    ],
+    [
+     1.339,
+     1.5253
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "gain_db": -4,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.03,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "regions": [
+    [
+     18.9283,
+     19.1333
+    ],
+    [
+     24.4537,
+     24.6587
+    ],
+    [
+     34.4163,
+     34.6213
+    ],
+    [
+     17.9897,
+     18.1947
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4500
+  },
+  {
+   "fx": "lpf",
+   "hz": 6750.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

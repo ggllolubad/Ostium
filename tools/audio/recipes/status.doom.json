@@ -1,0 +1,53 @@
+{
+ "event": "status.doom",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 455,
+ "lufs": -20,
+ "note": "Doom: one low, distant bell toll, muffled.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 1200
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.3,
+     "decay": 0.9,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    9.0
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.2,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

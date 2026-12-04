@@ -1,0 +1,99 @@
+{
+ "event": "status.regen",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 250,
+ "lufs": -21.0,
+ "note": "Regeneration: a soft, warm breath and a trickle of water, gentle and slow.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Schoolgirl Fight Exhale 15_344 Audio_Anime Fight Voices Vol 2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.08,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ]
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
+   "gain_db": -6,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:3.5",
+   "len": 0.4
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

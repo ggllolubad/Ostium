@@ -1,0 +1,71 @@
+{
+ "event": "voice.vermin.hurt",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 602,
+ "lufs": -20,
+ "note": "Vermin hurt: Rats and small pests: squeals, chitters and hisses, high and quick.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_TinyMonster_Pain_199_96k.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.4377,
+     2.6667
+    ],
+    [
+     3.259,
+     3.513
+    ],
+    [
+     2.6617,
+     2.9667
+    ],
+    [
+     0.859,
+     1.152
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

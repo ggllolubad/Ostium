@@ -1,0 +1,110 @@
+{
+ "event": "door.unlock",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 708,
+ "lufs": -17,
+ "note": "A new door unlocks: a heavy old lock turning, a bolt drawn back with a deep clunk and a chain falling away.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - Gateway Part1/hotel_door_metal_deadbolt_unlock_02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.7
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
+   "gain_db": -2,
+   "pitch": [
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 50
+    },
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.35,
+   "region": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "gain_db": -6,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.6,
+   "region": [
+    0.15,
+    0.7
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.4,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

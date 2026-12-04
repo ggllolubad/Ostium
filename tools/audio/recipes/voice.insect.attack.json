@@ -1,0 +1,93 @@
+{
+ "event": "voice.insect.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 476,
+ "lufs": -17,
+ "note": "Insect attack: Chitin and wings: clicking mandibles, buzzing, hissing trills.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.35,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.05,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "regions": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.75,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

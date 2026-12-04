@@ -1,0 +1,131 @@
+{
+ "event": "status.buff",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 945,
+ "lufs": -21.0,
+ "note": "A blessing taken on: a soft, rising harp figure of two notes.",
+ "layers": [
+  {
+   "inst": "Harp",
+   "notes": [
+    [
+     0.0,
+     0.4,
+     67,
+     70
+    ],
+    [
+     0.09,
+     0.4,
+     74,
+     75
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.5,
+   "ring": 0.5,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    0
+   ]
+  },
+  {
+   "inst": "Harp",
+   "notes": [
+    [
+     0.0,
+     0.4,
+     69,
+     70
+    ],
+    [
+     0.09,
+     0.4,
+     76,
+     75
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.5,
+   "ring": 0.5,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    1
+   ]
+  },
+  {
+   "inst": "Harp",
+   "notes": [
+    [
+     0.0,
+     0.4,
+     64,
+     70
+    ],
+    [
+     0.09,
+     0.4,
+     71,
+     75
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.5,
+   "ring": 0.5,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    2
+   ]
+  },
+  {
+   "inst": "Harp",
+   "notes": [
+    [
+     0.0,
+     0.4,
+     72,
+     70
+    ],
+    [
+     0.09,
+     0.4,
+     79,
+     75
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.5,
+   "ring": 0.5,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false,
+   "only": [
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

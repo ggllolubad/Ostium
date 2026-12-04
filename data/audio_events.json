@@ -775,7 +775,9 @@
    "bus": "SFX",
    "desc": "generic hit",
    "tier": 1,
-   "files": [],
+   "files": [
+    "hit/hit_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -783,7 +785,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "51609717df"
   },
   "hit.physical": {
    "bus": "SFX",
@@ -939,7 +943,12 @@
    "bus": "SFX",
    "desc": "attack that deals nothing (dull thud)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "hit/zero/zero_01.wav",
+    "hit/zero/zero_02.wav",
+    "hit/zero/zero_03.wav",
+    "hit/zero/zero_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -947,7 +956,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f747625bfe"
   },
   "hit.fire": {
    "bus": "SFX",
@@ -1061,7 +1072,12 @@
    "bus": "SFX",
    "desc": "gaining Block (shield raised, chain/leather)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "block/gain/gain_01.wav",
+    "block/gain/gain_02.wav",
+    "block/gain/gain_03.wav",
+    "block/gain/gain_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1069,13 +1085,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "dba14d032c"
   },
   "armor.gain": {
    "bus": "SFX",
    "desc": "gaining Armor plating",
    "tier": 2,
-   "files": [],
+   "files": [
+    "armor/gain/gain_01.wav",
+    "armor/gain/gain_02.wav",
+    "armor/gain/gain_03.wav",
+    "armor/gain/gain_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1083,7 +1106,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1cd13cfc55"
   },
   "ward.gain": {
    "bus": "SFX",
@@ -1126,7 +1151,12 @@
    "bus": "SFX",
    "desc": "a dodge (whoosh past)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "dodge/dodge_01.wav",
+    "dodge/dodge_02.wav",
+    "dodge/dodge_03.wav",
+    "dodge/dodge_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1134,13 +1164,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "2350720890"
   },
   "riposte": {
    "bus": "SFX",
    "desc": "riposte counter-strike",
    "tier": 2,
-   "files": [],
+   "files": [
+    "riposte/riposte_01.wav",
+    "riposte/riposte_02.wav",
+    "riposte/riposte_03.wav",
+    "riposte/riposte_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1148,13 +1185,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "6451a22869"
   },
   "thorns": {
    "bus": "SFX",
    "desc": "thorns pierce the attacker",
    "tier": 2,
-   "files": [],
+   "files": [
+    "thorns/thorns_01.wav",
+    "thorns/thorns_02.wav",
+    "thorns/thorns_03.wav",
+    "thorns/thorns_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1162,13 +1206,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "164e8ec805"
   },
   "shatter": {
    "bus": "SFX",
    "desc": "frozen target shatters",
    "tier": 2,
-   "files": [],
+   "files": [
+    "shatter/shatter_01.wav",
+    "shatter/shatter_02.wav",
+    "shatter/shatter_03.wav",
+    "shatter/shatter_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1176,7 +1227,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "6811531e65"
   },
   "heal": {
    "bus": "SFX",
@@ -1200,7 +1253,12 @@
    "bus": "SFX",
    "desc": "stress rising (dread sting)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "stress/gain/gain_01.wav",
+    "stress/gain/gain_02.wav",
+    "stress/gain/gain_03.wav",
+    "stress/gain/gain_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1208,13 +1266,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "efb96d08b9"
   },
   "stress.relief": {
    "bus": "SFX",
    "desc": "stress shed",
    "tier": 2,
-   "files": [],
+   "files": [
+    "stress/relief/relief_01.wav",
+    "stress/relief/relief_02.wav",
+    "stress/relief/relief_03.wav",
+    "stress/relief/relief_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1222,13 +1287,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "ddfd201e84"
   },
   "deaths_door": {
    "bus": "SFX",
    "desc": "a hero reaches Death's Door (heartbeat, ampoule cracks)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "deaths_door/deaths_door_01.wav",
+    "deaths_door/deaths_door_02.wav",
+    "deaths_door/deaths_door_03.wav",
+    "deaths_door/deaths_door_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1236,13 +1308,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e3a3e0ba04"
   },
   "death.hero": {
    "bus": "SFX",
    "desc": "a hero dies",
    "tier": 1,
-   "files": [],
+   "files": [
+    "death/hero/hero_01.wav",
+    "death/hero/hero_02.wav",
+    "death/hero/hero_03.wav",
+    "death/hero/hero_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1250,13 +1329,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "46ccfb1bb0"
   },
   "death.foe": {
    "bus": "SFX",
    "desc": "a foe falls (body drop)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "death/foe/foe_01.wav",
+    "death/foe/foe_02.wav",
+    "death/foe/foe_03.wav",
+    "death/foe/foe_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1264,13 +1350,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5d1d4e5ae7"
   },
   "move": {
    "bus": "SFX",
    "desc": "ranks shift (footsteps, armor shuffle)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "move/move_01.wav",
+    "move/move_02.wav",
+    "move/move_03.wav",
+    "move/move_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1278,13 +1371,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5e72c0cd66"
   },
   "summon": {
    "bus": "SFX",
    "desc": "a creature is summoned",
    "tier": 2,
-   "files": [],
+   "files": [
+    "summon/summon_01.wav",
+    "summon/summon_02.wav",
+    "summon/summon_03.wav",
+    "summon/summon_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1292,7 +1392,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "aac7e5dc9e"
   },
   "fizzle": {
    "bus": "SFX",
@@ -1316,7 +1418,12 @@
    "bus": "SFX",
    "desc": "unit stunned / loses its action",
    "tier": 2,
-   "files": [],
+   "files": [
+    "stun/stun_01.wav",
+    "stun/stun_02.wav",
+    "stun/stun_03.wav",
+    "stun/stun_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1324,13 +1431,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "8914b47cb5"
   },
   "frozen": {
    "bus": "SFX",
    "desc": "unit frozen solid, loses its action",
    "tier": 2,
-   "files": [],
+   "files": [
+    "frozen/frozen_01.wav",
+    "frozen/frozen_02.wav",
+    "frozen/frozen_03.wav",
+    "frozen/frozen_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1338,13 +1452,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "0c75b5a440"
   },
   "phase": {
    "bus": "SFX",
    "desc": "a ruler changes phase",
    "tier": 1,
-   "files": [],
+   "files": [
+    "phase/phase_01.wav",
+    "phase/phase_02.wav",
+    "phase/phase_03.wav",
+    "phase/phase_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1352,7 +1473,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1d73065dc6"
   },
   "element.apply.fire": {
    "bus": "SFX",
@@ -1775,7 +1898,12 @@
    "bus": "SFX",
    "desc": "any status change",
    "tier": 2,
-   "files": [],
+   "files": [
+    "status/status_01.wav",
+    "status/status_02.wav",
+    "status/status_03.wav",
+    "status/status_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1783,13 +1911,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b70262f83f"
   },
   "status.buff": {
    "bus": "SFX",
    "desc": "a buff applied",
    "tier": 2,
-   "files": [],
+   "files": [
+    "status/buff/buff_01.wav",
+    "status/buff/buff_02.wav",
+    "status/buff/buff_03.wav",
+    "status/buff/buff_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1797,13 +1932,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "94fc724fd7"
   },
   "status.debuff": {
    "bus": "SFX",
    "desc": "a debuff applied",
    "tier": 2,
-   "files": [],
+   "files": [
+    "status/debuff/debuff_01.wav",
+    "status/debuff/debuff_02.wav",
+    "status/debuff/debuff_03.wav",
+    "status/debuff/debuff_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1811,13 +1953,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "2476896faf"
   },
   "status.dodge": {
    "bus": "SFX",
    "desc": "Dodge applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/dodge/dodge_01.wav",
+    "status/dodge/dodge_02.wav",
+    "status/dodge/dodge_03.wav",
+    "status/dodge/dodge_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1826,13 +1975,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "c2ce311fc9"
   },
   "status.might": {
    "bus": "SFX",
    "desc": "Might applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/might/might_01.wav",
+    "status/might/might_02.wav",
+    "status/might/might_03.wav",
+    "status/might/might_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1841,13 +1997,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "053a4bdb00"
   },
   "status.anchor": {
    "bus": "SFX",
    "desc": "Anchor applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/anchor/anchor_01.wav",
+    "status/anchor/anchor_02.wav",
+    "status/anchor/anchor_03.wav",
+    "status/anchor/anchor_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1856,13 +2019,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "142c04bfec"
   },
   "status.thorns": {
    "bus": "SFX",
    "desc": "Thorns applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/thorns/thorns_01.wav",
+    "status/thorns/thorns_02.wav",
+    "status/thorns/thorns_03.wav",
+    "status/thorns/thorns_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1871,13 +2041,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "ac81d78563"
   },
   "status.momentum": {
    "bus": "SFX",
    "desc": "Momentum applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/momentum/momentum_01.wav",
+    "status/momentum/momentum_02.wav",
+    "status/momentum/momentum_03.wav",
+    "status/momentum/momentum_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1886,13 +2063,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "72ce9632d5"
   },
   "status.focus": {
    "bus": "SFX",
    "desc": "Focus applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/focus/focus_01.wav",
+    "status/focus/focus_02.wav",
+    "status/focus/focus_03.wav",
+    "status/focus/focus_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1901,13 +2085,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "757386260c"
   },
   "status.charge": {
    "bus": "SFX",
    "desc": "Charge applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/charge/charge_01.wav",
+    "status/charge/charge_02.wav",
+    "status/charge/charge_03.wav",
+    "status/charge/charge_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1916,13 +2107,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "3dddc88467"
   },
   "status.thrift": {
    "bus": "SFX",
    "desc": "Thrift applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/thrift/thrift_01.wav",
+    "status/thrift/thrift_02.wav",
+    "status/thrift/thrift_03.wav",
+    "status/thrift/thrift_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1931,13 +2129,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "5925a76a63"
   },
   "status.regen": {
    "bus": "SFX",
    "desc": "Regen applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/regen/regen_01.wav",
+    "status/regen/regen_02.wav",
+    "status/regen/regen_03.wav",
+    "status/regen/regen_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1946,13 +2151,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "bfa3ee6f18"
   },
   "status.taunt": {
    "bus": "SFX",
    "desc": "Taunt applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/taunt/taunt_01.wav",
+    "status/taunt/taunt_02.wav",
+    "status/taunt/taunt_03.wav",
+    "status/taunt/taunt_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1961,13 +2173,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "dafec5a2a0"
   },
   "status.fortify": {
    "bus": "SFX",
    "desc": "Fortify applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/fortify/fortify_01.wav",
+    "status/fortify/fortify_02.wav",
+    "status/fortify/fortify_03.wav",
+    "status/fortify/fortify_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1976,13 +2195,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "498d03a079"
   },
   "status.empower": {
    "bus": "SFX",
    "desc": "Empower applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/empower/empower_01.wav",
+    "status/empower/empower_02.wav",
+    "status/empower/empower_03.wav",
+    "status/empower/empower_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -1991,13 +2217,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "2a51fcb8d4"
   },
   "status.riposte": {
    "bus": "SFX",
    "desc": "Riposte applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/riposte/riposte_01.wav",
+    "status/riposte/riposte_02.wav",
+    "status/riposte/riposte_03.wav",
+    "status/riposte/riposte_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2006,13 +2239,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.buff"
+   "fallback": "status.buff",
+   "status": "rendered",
+   "recipe_hash": "2752748ede"
   },
   "status.bleed": {
    "bus": "SFX",
    "desc": "Bleed applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/bleed/bleed_01.wav",
+    "status/bleed/bleed_02.wav",
+    "status/bleed/bleed_03.wav",
+    "status/bleed/bleed_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2021,13 +2261,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "252f76b254"
   },
   "status.hex": {
    "bus": "SFX",
    "desc": "Hex applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/hex/hex_01.wav",
+    "status/hex/hex_02.wav",
+    "status/hex/hex_03.wav",
+    "status/hex/hex_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2036,13 +2283,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "a735516ee1"
   },
   "status.mark": {
    "bus": "SFX",
    "desc": "Mark applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/mark/mark_01.wav",
+    "status/mark/mark_02.wav",
+    "status/mark/mark_03.wav",
+    "status/mark/mark_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2051,13 +2305,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "b7b9f6893c"
   },
   "status.vulnerable": {
    "bus": "SFX",
    "desc": "Vulnerable applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/vulnerable/vulnerable_01.wav",
+    "status/vulnerable/vulnerable_02.wav",
+    "status/vulnerable/vulnerable_03.wav",
+    "status/vulnerable/vulnerable_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2066,13 +2327,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "dc27ad0f42"
   },
   "status.stun": {
    "bus": "SFX",
    "desc": "Stun applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/stun/stun_01.wav",
+    "status/stun/stun_02.wav",
+    "status/stun/stun_03.wav",
+    "status/stun/stun_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2081,13 +2349,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "902e7bde30"
   },
   "status.doom": {
    "bus": "SFX",
    "desc": "Doom applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/doom/doom_01.wav",
+    "status/doom/doom_02.wav",
+    "status/doom/doom_03.wav",
+    "status/doom/doom_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2096,13 +2371,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "33593dab2e"
   },
   "status.lockdown": {
    "bus": "SFX",
    "desc": "Lockdown applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/lockdown/lockdown_01.wav",
+    "status/lockdown/lockdown_02.wav",
+    "status/lockdown/lockdown_03.wav",
+    "status/lockdown/lockdown_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2111,13 +2393,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "dd61e23a5e"
   },
   "status.blight": {
    "bus": "SFX",
    "desc": "Blight applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/blight/blight_01.wav",
+    "status/blight/blight_02.wav",
+    "status/blight/blight_03.wav",
+    "status/blight/blight_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2126,13 +2415,20 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "ea39d5e5b8"
   },
   "status.neuro": {
    "bus": "SFX",
    "desc": "Neuro applied",
    "tier": 3,
-   "files": [],
+   "files": [
+    "status/neuro/neuro_01.wav",
+    "status/neuro/neuro_02.wav",
+    "status/neuro/neuro_03.wav",
+    "status/neuro/neuro_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2141,13 +2437,17 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "status.debuff"
+   "fallback": "status.debuff",
+   "status": "rendered",
+   "recipe_hash": "69e68c329f"
   },
   "affliction": {
    "bus": "SFX",
    "desc": "a hero breaks under stress (affliction)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "affliction/affliction_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2155,13 +2455,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "27029df562"
   },
   "virtue": {
    "bus": "SFX",
    "desc": "a hero rises to a virtue",
    "tier": 1,
-   "files": [],
+   "files": [
+    "virtue/virtue_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2169,13 +2473,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e86b6da78a"
   },
   "act": {
    "bus": "SFX",
    "desc": "any action wind-up",
    "tier": 1,
-   "files": [],
+   "files": [
+    "act/act_01.wav",
+    "act/act_02.wav",
+    "act/act_03.wav",
+    "act/act_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2183,13 +2494,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b8ea2f1119"
   },
   "act.swing": {
    "bus": "SFX",
    "desc": "swing motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/swing/swing_01.wav",
+    "act/swing/swing_02.wav",
+    "act/swing/swing_03.wav",
+    "act/swing/swing_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2197,13 +2515,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "693e5ffc00"
   },
   "act.cleave": {
    "bus": "SFX",
    "desc": "cleave motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/cleave/cleave_01.wav",
+    "act/cleave/cleave_02.wav",
+    "act/cleave/cleave_03.wav",
+    "act/cleave/cleave_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2211,13 +2536,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e3c06cbb75"
   },
   "act.slam": {
    "bus": "SFX",
    "desc": "slam motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/slam/slam_01.wav",
+    "act/slam/slam_02.wav",
+    "act/slam/slam_03.wav",
+    "act/slam/slam_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2225,13 +2557,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "54735b5644"
   },
   "act.thrust": {
    "bus": "SFX",
    "desc": "thrust motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/thrust/thrust_01.wav",
+    "act/thrust/thrust_02.wav",
+    "act/thrust/thrust_03.wav",
+    "act/thrust/thrust_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2239,13 +2578,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1e4bd01c32"
   },
   "act.stab": {
    "bus": "SFX",
    "desc": "stab motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/stab/stab_01.wav",
+    "act/stab/stab_02.wav",
+    "act/stab/stab_03.wav",
+    "act/stab/stab_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2253,13 +2599,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a2884074fe"
   },
   "act.bite": {
    "bus": "SFX",
    "desc": "bite motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/bite/bite_01.wav",
+    "act/bite/bite_02.wav",
+    "act/bite/bite_03.wav",
+    "act/bite/bite_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2267,13 +2620,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "443bb002dc"
   },
   "act.claw": {
    "bus": "SFX",
    "desc": "claw motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/claw/claw_01.wav",
+    "act/claw/claw_02.wav",
+    "act/claw/claw_03.wav",
+    "act/claw/claw_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2281,13 +2641,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "801c4b3976"
   },
   "act.pinch": {
    "bus": "SFX",
    "desc": "pinch motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/pinch/pinch_01.wav",
+    "act/pinch/pinch_02.wav",
+    "act/pinch/pinch_03.wav",
+    "act/pinch/pinch_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2295,13 +2662,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "cc930fd512"
   },
   "act.grab": {
    "bus": "SFX",
    "desc": "grab motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/grab/grab_01.wav",
+    "act/grab/grab_02.wav",
+    "act/grab/grab_03.wav",
+    "act/grab/grab_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2309,13 +2683,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "c704103e12"
   },
   "act.lash": {
    "bus": "SFX",
    "desc": "lash motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/lash/lash_01.wav",
+    "act/lash/lash_02.wav",
+    "act/lash/lash_03.wav",
+    "act/lash/lash_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2323,13 +2704,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9bd446381f"
   },
   "act.throw": {
    "bus": "SFX",
    "desc": "throw motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/throw/throw_01.wav",
+    "act/throw/throw_02.wav",
+    "act/throw/throw_03.wav",
+    "act/throw/throw_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2337,13 +2725,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1b847150bd"
   },
   "act.cast": {
    "bus": "SFX",
    "desc": "cast motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/cast/cast_01.wav",
+    "act/cast/cast_02.wav",
+    "act/cast/cast_03.wav",
+    "act/cast/cast_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2351,13 +2746,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "636dbad109"
   },
   "act.wail": {
    "bus": "SFX",
    "desc": "wail motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/wail/wail_01.wav",
+    "act/wail/wail_02.wav",
+    "act/wail/wail_03.wav",
+    "act/wail/wail_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2365,13 +2767,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "49a253a3e8"
   },
   "act.ring": {
    "bus": "SFX",
    "desc": "ring motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/ring/ring_01.wav",
+    "act/ring/ring_02.wav",
+    "act/ring/ring_03.wav",
+    "act/ring/ring_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2379,13 +2788,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7f35569ff9"
   },
   "act.raise": {
    "bus": "SFX",
    "desc": "raise motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/raise/raise_01.wav",
+    "act/raise/raise_02.wav",
+    "act/raise/raise_03.wav",
+    "act/raise/raise_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2393,13 +2809,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "41ee7f1280"
   },
   "act.reel": {
    "bus": "SFX",
    "desc": "reel motion (whoosh/wind-up)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/reel/reel_01.wav",
+    "act/reel/reel_02.wav",
+    "act/reel/reel_03.wav",
+    "act/reel/reel_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2407,13 +2830,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "cc1a0f2cf9"
   },
   "act.block": {
    "bus": "SFX",
    "desc": "raising a shield",
    "tier": 2,
-   "files": [],
+   "files": [
+    "act/block/block_01.wav",
+    "act/block/block_02.wav",
+    "act/block/block_03.wav",
+    "act/block/block_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2421,7 +2851,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4ce2ddcf1a"
   },
   "cast.fire": {
    "bus": "SFX",
@@ -2574,7 +3006,12 @@
    "bus": "SFX",
    "desc": "foe telegraphs an attack",
    "tier": 3,
-   "files": [],
+   "files": [
+    "intent/attack/attack_01.wav",
+    "intent/attack/attack_02.wav",
+    "intent/attack/attack_03.wav",
+    "intent/attack/attack_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2582,13 +3019,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4118a5f3ba"
   },
   "intent.buff": {
    "bus": "SFX",
    "desc": "foe buffs",
    "tier": 3,
-   "files": [],
+   "files": [
+    "intent/buff/buff_01.wav",
+    "intent/buff/buff_02.wav",
+    "intent/buff/buff_03.wav",
+    "intent/buff/buff_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2596,13 +3040,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "c30aed4af8"
   },
   "intent.debuff": {
    "bus": "SFX",
    "desc": "foe curses",
    "tier": 3,
-   "files": [],
+   "files": [
+    "intent/debuff/debuff_01.wav",
+    "intent/debuff/debuff_02.wav",
+    "intent/debuff/debuff_03.wav",
+    "intent/debuff/debuff_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2610,13 +3061,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "88d6b2d537"
   },
   "card.hover": {
    "bus": "UI",
    "desc": "hovering a card in hand (paper)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/hover/hover_01.wav",
+    "card/hover/hover_02.wav",
+    "card/hover/hover_03.wav",
+    "card/hover/hover_04.wav"
+   ],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -2624,13 +3082,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 2,
-   "cooldown": 0.04
+   "cooldown": 0.04,
+   "status": "rendered",
+   "recipe_hash": "e079e0ede9"
   },
   "card.pick": {
    "bus": "UI",
    "desc": "picking up a card",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/pick/pick_01.wav",
+    "card/pick/pick_02.wav",
+    "card/pick/pick_03.wav",
+    "card/pick/pick_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2638,7 +3103,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "3a54396528"
   },
   "card.queue": {
    "bus": "UI",
@@ -2663,7 +3130,12 @@
    "bus": "UI",
    "desc": "card removed from the Ordo",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/unqueue/unqueue_01.wav",
+    "card/unqueue/unqueue_02.wav",
+    "card/unqueue/unqueue_03.wav",
+    "card/unqueue/unqueue_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2671,13 +3143,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5452293d6e"
   },
   "card.reorder": {
    "bus": "UI",
    "desc": "Ordo slot moved",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/reorder/reorder_01.wav",
+    "card/reorder/reorder_02.wav",
+    "card/reorder/reorder_03.wav",
+    "card/reorder/reorder_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2685,13 +3164,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "3a2db877a1"
   },
   "card.invalid": {
    "bus": "UI",
    "desc": "card can't be played (not enough vigour, wrong rank)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/invalid/invalid_01.wav",
+    "card/invalid/invalid_02.wav",
+    "card/invalid/invalid_03.wav",
+    "card/invalid/invalid_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2699,7 +3185,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "cb7c832e02"
   },
   "card.draw": {
    "bus": "UI",
@@ -2724,7 +3212,12 @@
    "bus": "SFX",
    "desc": "a card resolves (generic)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "card/play/play_01.wav",
+    "card/play/play_02.wav",
+    "card/play/play_03.wav",
+    "card/play/play_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2732,13 +3225,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5b16d35389"
   },
   "card.play.alchemist": {
    "bus": "SFX",
    "desc": "a alchemist card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/alchemist/alchemist_01.wav",
+    "card/play/alchemist/alchemist_02.wav",
+    "card/play/alchemist/alchemist_03.wav",
+    "card/play/alchemist/alchemist_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2746,13 +3246,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "70d2b31ca4"
   },
   "card.play.bulwark": {
    "bus": "SFX",
    "desc": "a bulwark card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/bulwark/bulwark_01.wav",
+    "card/play/bulwark/bulwark_02.wav",
+    "card/play/bulwark/bulwark_03.wav",
+    "card/play/bulwark/bulwark_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2760,13 +3267,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7ce9f2661b"
   },
   "card.play.duelist": {
    "bus": "SFX",
    "desc": "a duelist card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/duelist/duelist_01.wav",
+    "card/play/duelist/duelist_02.wav",
+    "card/play/duelist/duelist_03.wav",
+    "card/play/duelist/duelist_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2774,13 +3288,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7d2065ea4d"
   },
   "card.play.elementalist": {
    "bus": "SFX",
    "desc": "a elementalist card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/elementalist/elementalist_01.wav",
+    "card/play/elementalist/elementalist_02.wav",
+    "card/play/elementalist/elementalist_03.wav",
+    "card/play/elementalist/elementalist_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2788,13 +3309,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a395655299"
   },
   "card.play.hexweaver": {
    "bus": "SFX",
    "desc": "a hexweaver card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/hexweaver/hexweaver_01.wav",
+    "card/play/hexweaver/hexweaver_02.wav",
+    "card/play/hexweaver/hexweaver_03.wav",
+    "card/play/hexweaver/hexweaver_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2802,13 +3330,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "71d7431c51"
   },
   "card.play.oracle": {
    "bus": "SFX",
    "desc": "a oracle card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/oracle/oracle_01.wav",
+    "card/play/oracle/oracle_02.wav",
+    "card/play/oracle/oracle_03.wav",
+    "card/play/oracle/oracle_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2816,13 +3351,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b5c49e1989"
   },
   "card.play.vessel": {
    "bus": "SFX",
    "desc": "a vessel card resolves (calling signature)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "card/play/vessel/vessel_01.wav",
+    "card/play/vessel/vessel_02.wav",
+    "card/play/vessel/vessel_03.wav",
+    "card/play/vessel/vessel_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2830,7 +3372,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7af29eec7c"
   },
   "ordo.commit": {
    "bus": "UI",
@@ -2856,7 +3400,12 @@
    "bus": "UI",
    "desc": "vigour spent",
    "tier": 2,
-   "files": [],
+   "files": [
+    "vigour/spend/spend_01.wav",
+    "vigour/spend/spend_02.wav",
+    "vigour/spend/spend_03.wav",
+    "vigour/spend/spend_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2864,13 +3413,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4fd024d94a"
   },
   "course.pick": {
    "bus": "UI",
    "desc": "picking a course for attunement",
    "tier": 2,
-   "files": [],
+   "files": [
+    "course/pick/pick_01.wav",
+    "course/pick/pick_02.wav",
+    "course/pick/pick_03.wav",
+    "course/pick/pick_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2878,13 +3434,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "8d7c591e31"
   },
   "round.start": {
    "bus": "SFX",
    "desc": "new round begins",
    "tier": 1,
-   "files": [],
+   "files": [
+    "round/start/start_01.wav",
+    "round/start/start_02.wav",
+    "round/start/start_03.wav",
+    "round/start/start_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2892,13 +3455,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "ce481b3a0a"
   },
   "victory": {
    "bus": "SFX",
    "desc": "fight won (stinger)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "victory/victory_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2906,13 +3473,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "6c37cf02af"
   },
   "defeat": {
    "bus": "SFX",
    "desc": "company wiped (stinger)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "defeat/defeat_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2920,13 +3491,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7bade9d030"
   },
   "reward.card": {
    "bus": "UI",
    "desc": "taking a card reward",
    "tier": 2,
-   "files": [],
+   "files": [
+    "reward/card/card_01.wav",
+    "reward/card/card_02.wav",
+    "reward/card/card_03.wav",
+    "reward/card/card_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2934,13 +3512,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a94b6acd1b"
   },
   "reward.ostia": {
    "bus": "UI",
    "desc": "Ostia gained (coins)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "reward/ostia/ostia_01.wav",
+    "reward/ostia/ostia_02.wav",
+    "reward/ostia/ostia_03.wav",
+    "reward/ostia/ostia_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -2948,7 +3533,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "090928ebcd"
   },
   "card.swap": {
    "bus": "SFX",
@@ -14144,7 +14731,11 @@
    "bus": "UI",
    "desc": "hovering any button (soft parchment tick)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "ui/hover/hover_01.wav",
+    "ui/hover/hover_02.wav",
+    "ui/hover/hover_03.wav"
+   ],
    "vol_db": -8.0,
    "pitch": [
     0.96,
@@ -14152,13 +14743,19 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 2,
-   "cooldown": 0.05
+   "cooldown": 0.05,
+   "status": "rendered",
+   "recipe_hash": "f1f22cac41"
   },
   "ui.press": {
    "bus": "UI",
    "desc": "pressing any button (quill tap / wax click)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "ui/press/press_01.wav",
+    "ui/press/press_02.wav",
+    "ui/press/press_03.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14166,293 +14763,19 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 2,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "da0d499580"
   },
   "ui.back": {
    "bus": "UI",
    "desc": "back / close",
    "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
+   "files": [
+    "ui/back/back_01.wav",
+    "ui/back/back_02.wav",
+    "ui/back/back_03.wav"
    ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.open": {
-   "bus": "UI",
-   "desc": "a panel or sheet opens (parchment unfurl)",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.close": {
-   "bus": "UI",
-   "desc": "a panel closes",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.tab": {
-   "bus": "UI",
-   "desc": "switching tabs (page turn)",
-   "tier": 2,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.error": {
-   "bus": "UI",
-   "desc": "refused action",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.tooltip": {
-   "bus": "UI",
-   "desc": "keyword tooltip appears",
-   "tier": 3,
-   "files": [],
-   "vol_db": -12.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "ui.toggle": {
-   "bus": "UI",
-   "desc": "a toggle / option changed",
-   "tier": 2,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.hover": {
-   "bus": "UI",
-   "desc": "hovering a building in the garth (outline appears)",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.08
-  },
-  "hub.building.enter": {
-   "bus": "SFX",
-   "desc": "entering a building (door, footsteps)",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.smithy": {
-   "bus": "SFX",
-   "desc": "entering smithy",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.infirmarium": {
-   "bus": "SFX",
-   "desc": "entering infirmarium",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.almonry": {
-   "bus": "SFX",
-   "desc": "entering almonry",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.cellarium": {
-   "bus": "SFX",
-   "desc": "entering cellarium",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.sacristy": {
-   "bus": "SFX",
-   "desc": "entering sacristy",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.scriptorium": {
-   "bus": "SFX",
-   "desc": "entering scriptorium",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.chapter": {
-   "bus": "SFX",
-   "desc": "entering chapter",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.building.enter.guesthouse": {
-   "bus": "SFX",
-   "desc": "entering guesthouse",
-   "tier": 3,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.hero.select": {
-   "bus": "UI",
-   "desc": "selecting a hero in the garth",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "hub.church": {
-   "bus": "SFX",
-   "desc": "entering the church toward the doors",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "shop.buy": {
-   "bus": "UI",
-   "desc": "buying (coins counted onto wood)",
-   "tier": 1,
-   "files": [],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03
-  },
-  "shop.sell": {
-   "bus": "UI",
-   "desc": "selling (coins received)",
-   "tier": 2,
-   "files": [],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14461,13 +14784,138 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "reward.ostia"
+   "status": "rendered",
+   "recipe_hash": "7b598cb082"
   },
-  "hub.hero.hover": {
+  "ui.open": {
    "bus": "UI",
-   "desc": "hovering a hero in the garth",
+   "desc": "a panel or sheet opens (parchment unfurl)",
+   "tier": 1,
+   "files": [
+    "ui/open/open_01.wav",
+    "ui/open/open_02.wav",
+    "ui/open/open_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "fe1be8c3e3"
+  },
+  "ui.close": {
+   "bus": "UI",
+   "desc": "a panel closes",
+   "tier": 1,
+   "files": [
+    "ui/close/close_01.wav",
+    "ui/close/close_02.wav",
+    "ui/close/close_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1747d6e62a"
+  },
+  "ui.tab": {
+   "bus": "UI",
+   "desc": "switching tabs (page turn)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "ui/tab/tab_01.wav",
+    "ui/tab/tab_02.wav",
+    "ui/tab/tab_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f9e4837696"
+  },
+  "ui.error": {
+   "bus": "UI",
+   "desc": "refused action",
+   "tier": 1,
+   "files": [
+    "ui/error/error_01.wav",
+    "ui/error/error_02.wav",
+    "ui/error/error_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "ade8a330f1"
+  },
+  "ui.tooltip": {
+   "bus": "UI",
+   "desc": "keyword tooltip appears",
+   "tier": 3,
+   "files": [
+    "ui/tooltip/tooltip_01.wav",
+    "ui/tooltip/tooltip_02.wav",
+    "ui/tooltip/tooltip_03.wav"
+   ],
+   "vol_db": -12.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f3bf76126a"
+  },
+  "ui.toggle": {
+   "bus": "UI",
+   "desc": "a toggle / option changed",
+   "tier": 2,
+   "files": [
+    "ui/toggle/toggle_01.wav",
+    "ui/toggle/toggle_02.wav",
+    "ui/toggle/toggle_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "7af4d23742"
+  },
+  "hub.building.hover": {
+   "bus": "UI",
+   "desc": "hovering a building in the garth (outline appears)",
+   "tier": 1,
+   "files": [
+    "hub/building/hover/hover_01.wav",
+    "hub/building/hover/hover_02.wav",
+    "hub/building/hover/hover_03.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14476,13 +14924,19 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.08,
-   "fallback": "hub.building.hover"
+   "status": "rendered",
+   "recipe_hash": "5e571d03a0"
   },
-  "hub.building.exit": {
+  "hub.building.enter": {
    "bus": "SFX",
-   "desc": "leaving a building back to the garth",
-   "tier": 2,
-   "files": [],
+   "desc": "entering a building (door, footsteps)",
+   "tier": 1,
+   "files": [
+    "hub/building/enter/enter_01.wav",
+    "hub/building/enter/enter_02.wav",
+    "hub/building/enter/enter_03.wav",
+    "hub/building/enter/enter_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14491,13 +14945,315 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "hub.building.enter"
+   "status": "rendered",
+   "recipe_hash": "bbe13b7312"
+  },
+  "hub.building.enter.smithy": {
+   "bus": "SFX",
+   "desc": "entering smithy",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/smithy/smithy_01.wav",
+    "hub/building/enter/smithy/smithy_02.wav",
+    "hub/building/enter/smithy/smithy_03.wav",
+    "hub/building/enter/smithy/smithy_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4eb392c8bc"
+  },
+  "hub.building.enter.infirmarium": {
+   "bus": "SFX",
+   "desc": "entering infirmarium",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/infirmarium/infirmarium_01.wav",
+    "hub/building/enter/infirmarium/infirmarium_02.wav",
+    "hub/building/enter/infirmarium/infirmarium_03.wav",
+    "hub/building/enter/infirmarium/infirmarium_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "deee74a63b"
+  },
+  "hub.building.enter.almonry": {
+   "bus": "SFX",
+   "desc": "entering almonry",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/almonry/almonry_01.wav",
+    "hub/building/enter/almonry/almonry_02.wav",
+    "hub/building/enter/almonry/almonry_03.wav",
+    "hub/building/enter/almonry/almonry_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a4c80436c3"
+  },
+  "hub.building.enter.cellarium": {
+   "bus": "SFX",
+   "desc": "entering cellarium",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/cellarium/cellarium_01.wav",
+    "hub/building/enter/cellarium/cellarium_02.wav",
+    "hub/building/enter/cellarium/cellarium_03.wav",
+    "hub/building/enter/cellarium/cellarium_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1cefeb2970"
+  },
+  "hub.building.enter.sacristy": {
+   "bus": "SFX",
+   "desc": "entering sacristy",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/sacristy/sacristy_01.wav",
+    "hub/building/enter/sacristy/sacristy_02.wav",
+    "hub/building/enter/sacristy/sacristy_03.wav",
+    "hub/building/enter/sacristy/sacristy_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "72e1942376"
+  },
+  "hub.building.enter.scriptorium": {
+   "bus": "SFX",
+   "desc": "entering scriptorium",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/scriptorium/scriptorium_01.wav",
+    "hub/building/enter/scriptorium/scriptorium_02.wav",
+    "hub/building/enter/scriptorium/scriptorium_03.wav",
+    "hub/building/enter/scriptorium/scriptorium_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "eb4c7027e1"
+  },
+  "hub.building.enter.chapter": {
+   "bus": "SFX",
+   "desc": "entering chapter",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/chapter/chapter_01.wav",
+    "hub/building/enter/chapter/chapter_02.wav",
+    "hub/building/enter/chapter/chapter_03.wav",
+    "hub/building/enter/chapter/chapter_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "aa357fb0a7"
+  },
+  "hub.building.enter.guesthouse": {
+   "bus": "SFX",
+   "desc": "entering guesthouse",
+   "tier": 3,
+   "files": [
+    "hub/building/enter/guesthouse/guesthouse_01.wav",
+    "hub/building/enter/guesthouse/guesthouse_02.wav",
+    "hub/building/enter/guesthouse/guesthouse_03.wav",
+    "hub/building/enter/guesthouse/guesthouse_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "d87e193554"
+  },
+  "hub.hero.select": {
+   "bus": "UI",
+   "desc": "selecting a hero in the garth",
+   "tier": 1,
+   "files": [
+    "hub/hero/select/select_01.wav",
+    "hub/hero/select/select_02.wav",
+    "hub/hero/select/select_03.wav",
+    "hub/hero/select/select_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b15c0b94d5"
+  },
+  "hub.church": {
+   "bus": "SFX",
+   "desc": "entering the church toward the doors",
+   "tier": 1,
+   "files": [
+    "hub/church/church_01.wav",
+    "hub/church/church_02.wav",
+    "hub/church/church_03.wav",
+    "hub/church/church_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a4803b6fe2"
+  },
+  "shop.buy": {
+   "bus": "UI",
+   "desc": "buying (coins counted onto wood)",
+   "tier": 1,
+   "files": [
+    "shop/buy/buy_01.wav",
+    "shop/buy/buy_02.wav",
+    "shop/buy/buy_03.wav",
+    "shop/buy/buy_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "49174d43c5"
+  },
+  "shop.sell": {
+   "bus": "UI",
+   "desc": "selling (coins received)",
+   "tier": 2,
+   "files": [
+    "shop/sell/sell_01.wav",
+    "shop/sell/sell_02.wav",
+    "shop/sell/sell_03.wav",
+    "shop/sell/sell_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "reward.ostia",
+   "status": "rendered",
+   "recipe_hash": "14d3c91f61"
+  },
+  "hub.hero.hover": {
+   "bus": "UI",
+   "desc": "hovering a hero in the garth",
+   "tier": 2,
+   "files": [
+    "hub/hero/hover/hover_01.wav",
+    "hub/hero/hover/hover_02.wav",
+    "hub/hero/hover/hover_03.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.08,
+   "fallback": "hub.building.hover",
+   "status": "rendered",
+   "recipe_hash": "ff5c40b830"
+  },
+  "hub.building.exit": {
+   "bus": "SFX",
+   "desc": "leaving a building back to the garth",
+   "tier": 2,
+   "files": [
+    "hub/building/exit/exit_01.wav",
+    "hub/building/exit/exit_02.wav",
+    "hub/building/exit/exit_03.wav",
+    "hub/building/exit/exit_04.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "hub.building.enter",
+   "status": "rendered",
+   "recipe_hash": "22630fecb2"
   },
   "shop.cant_afford": {
    "bus": "UI",
    "desc": "not enough Ostia",
    "tier": 1,
-   "files": [],
+   "files": [
+    "shop/cant_afford/cant_afford_01.wav",
+    "shop/cant_afford/cant_afford_02.wav",
+    "shop/cant_afford/cant_afford_03.wav",
+    "shop/cant_afford/cant_afford_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14505,13 +15261,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4df4213806"
   },
   "forge.upgrade": {
    "bus": "SFX",
    "desc": "Smithy: hammer on anvil, upgrade",
    "tier": 1,
-   "files": [],
+   "files": [
+    "forge/upgrade/upgrade_01.wav",
+    "forge/upgrade/upgrade_02.wav",
+    "forge/upgrade/upgrade_03.wav",
+    "forge/upgrade/upgrade_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14519,13 +15282,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "16df462dc4"
   },
   "infirmary.treat": {
    "bus": "SFX",
    "desc": "Infirmarium: treatment (bandage, salve)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "infirmary/treat/treat_01.wav",
+    "infirmary/treat/treat_02.wav",
+    "infirmary/treat/treat_03.wav",
+    "infirmary/treat/treat_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14533,13 +15303,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4326d9e7e8"
   },
   "recruit": {
    "bus": "SFX",
    "desc": "Chapter House: a recruit joins",
    "tier": 2,
-   "files": [],
+   "files": [
+    "recruit/recruit_01.wav",
+    "recruit/recruit_02.wav",
+    "recruit/recruit_03.wav",
+    "recruit/recruit_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14547,13 +15324,17 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a3861de872"
   },
   "levelup": {
    "bus": "SFX",
    "desc": "hero levels up",
    "tier": 1,
-   "files": [],
+   "files": [
+    "levelup/levelup_01.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14561,13 +15342,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "93ea1ec4f8"
   },
   "door.open": {
    "bus": "SFX",
    "desc": "a world door opens (heavy stone, the world breathes out)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "door/open/open_01.wav",
+    "door/open/open_02.wav",
+    "door/open/open_03.wav",
+    "door/open/open_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14575,13 +15363,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "93684b3493"
   },
   "door.unlock": {
    "bus": "SFX",
    "desc": "a new door unlocks",
    "tier": 1,
-   "files": [],
+   "files": [
+    "door/unlock/unlock_01.wav",
+    "door/unlock/unlock_02.wav",
+    "door/unlock/unlock_03.wav",
+    "door/unlock/unlock_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14589,13 +15384,19 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 1,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "48157b53b9"
   },
   "map.node.hover": {
    "bus": "UI",
    "desc": "hovering a map node",
    "tier": 1,
-   "files": [],
+   "files": [
+    "map/node/hover/hover_01.wav",
+    "map/node/hover/hover_02.wav",
+    "map/node/hover/hover_03.wav"
+   ],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -14603,13 +15404,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.06
+   "cooldown": 0.06,
+   "status": "rendered",
+   "recipe_hash": "42c43faee6"
   },
   "map.node.select": {
    "bus": "UI",
    "desc": "choosing a map node (ink mark)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "map/node/select/select_01.wav",
+    "map/node/select/select_02.wav",
+    "map/node/select/select_03.wav",
+    "map/node/select/select_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14617,13 +15425,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "65275b2ab2"
   },
   "map.travel": {
    "bus": "SFX",
    "desc": "the company travels to the next node (footsteps)",
    "tier": 1,
-   "files": [],
+   "files": [
+    "map/travel/travel_01.wav",
+    "map/travel/travel_02.wav",
+    "map/travel/travel_03.wav",
+    "map/travel/travel_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14631,13 +15446,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "3b7d1266b1"
   },
   "camp.rest": {
    "bus": "SFX",
    "desc": "camp: rest (fire crackle)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "camp/rest/rest_01.wav",
+    "camp/rest/rest_02.wav",
+    "camp/rest/rest_03.wav",
+    "camp/rest/rest_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14645,13 +15467,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "0a59d649c0"
   },
   "event.open": {
    "bus": "UI",
    "desc": "an event page opens",
    "tier": 2,
-   "files": [],
+   "files": [
+    "event/open/open_01.wav",
+    "event/open/open_02.wav",
+    "event/open/open_03.wav",
+    "event/open/open_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14659,13 +15488,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "fadb9f5103"
   },
   "relic.gain": {
    "bus": "UI",
    "desc": "relic or gear gained",
    "tier": 2,
-   "files": [],
+   "files": [
+    "relic/gain/gain_01.wav",
+    "relic/gain/gain_02.wav",
+    "relic/gain/gain_03.wav",
+    "relic/gain/gain_04.wav"
+   ],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14673,7 +15509,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "d2d677791a"
   },
   "voice": {
    "bus": "Voice",
@@ -14693,7 +15531,12 @@
    "bus": "Voice",
    "desc": "aquatic creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/aquatic/attack/attack_01.wav",
+    "voice/aquatic/attack/attack_02.wav",
+    "voice/aquatic/attack/attack_03.wav",
+    "voice/aquatic/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14701,13 +15544,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "3fddbbbf94"
   },
   "voice.aquatic.hurt": {
    "bus": "Voice",
    "desc": "aquatic creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/aquatic/hurt/hurt_01.wav",
+    "voice/aquatic/hurt/hurt_02.wav",
+    "voice/aquatic/hurt/hurt_03.wav",
+    "voice/aquatic/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14715,13 +15565,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "bb1eecab83"
   },
   "voice.aquatic.death": {
    "bus": "Voice",
    "desc": "aquatic creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/aquatic/death/death_01.wav",
+    "voice/aquatic/death/death_02.wav",
+    "voice/aquatic/death/death_03.wav",
+    "voice/aquatic/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14729,13 +15586,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "038f4f7c01"
   },
   "voice.aquatic.idle": {
    "bus": "Voice",
    "desc": "aquatic creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/aquatic/idle/idle_01.wav",
+    "voice/aquatic/idle/idle_02.wav",
+    "voice/aquatic/idle/idle_03.wav",
+    "voice/aquatic/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14743,13 +15607,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9ded937205"
   },
   "voice.beast.attack": {
    "bus": "Voice",
    "desc": "beast creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/beast/attack/attack_01.wav",
+    "voice/beast/attack/attack_02.wav",
+    "voice/beast/attack/attack_03.wav",
+    "voice/beast/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14757,13 +15628,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a71b800af2"
   },
   "voice.beast.hurt": {
    "bus": "Voice",
    "desc": "beast creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/beast/hurt/hurt_01.wav",
+    "voice/beast/hurt/hurt_02.wav",
+    "voice/beast/hurt/hurt_03.wav",
+    "voice/beast/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14771,13 +15649,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "c0a0444ad1"
   },
   "voice.beast.death": {
    "bus": "Voice",
    "desc": "beast creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/beast/death/death_01.wav",
+    "voice/beast/death/death_02.wav",
+    "voice/beast/death/death_03.wav",
+    "voice/beast/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14785,13 +15670,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "bc5443bd7e"
   },
   "voice.beast.idle": {
    "bus": "Voice",
    "desc": "beast creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/beast/idle/idle_01.wav",
+    "voice/beast/idle/idle_02.wav",
+    "voice/beast/idle/idle_03.wav",
+    "voice/beast/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14799,13 +15691,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9def16913c"
   },
   "voice.bird.attack": {
    "bus": "Voice",
    "desc": "bird creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/bird/attack/attack_01.wav",
+    "voice/bird/attack/attack_02.wav",
+    "voice/bird/attack/attack_03.wav",
+    "voice/bird/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14813,13 +15712,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9d567756db"
   },
   "voice.bird.hurt": {
    "bus": "Voice",
    "desc": "bird creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/bird/hurt/hurt_01.wav",
+    "voice/bird/hurt/hurt_02.wav",
+    "voice/bird/hurt/hurt_03.wav",
+    "voice/bird/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14827,13 +15733,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f3bd3a87c3"
   },
   "voice.bird.death": {
    "bus": "Voice",
    "desc": "bird creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/bird/death/death_01.wav",
+    "voice/bird/death/death_02.wav",
+    "voice/bird/death/death_03.wav",
+    "voice/bird/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14841,13 +15754,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "be8801f8c0"
   },
   "voice.bird.idle": {
    "bus": "Voice",
    "desc": "bird creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/bird/idle/idle_01.wav",
+    "voice/bird/idle/idle_02.wav",
+    "voice/bird/idle/idle_03.wav",
+    "voice/bird/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14855,13 +15775,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9706e0ea84"
   },
   "voice.canine.attack": {
    "bus": "Voice",
    "desc": "canine creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/canine/attack/attack_01.wav",
+    "voice/canine/attack/attack_02.wav",
+    "voice/canine/attack/attack_03.wav",
+    "voice/canine/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14869,13 +15796,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "08204165e2"
   },
   "voice.canine.hurt": {
    "bus": "Voice",
    "desc": "canine creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/canine/hurt/hurt_01.wav",
+    "voice/canine/hurt/hurt_02.wav",
+    "voice/canine/hurt/hurt_03.wav",
+    "voice/canine/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14883,13 +15817,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9e857870ae"
   },
   "voice.canine.death": {
    "bus": "Voice",
    "desc": "canine creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/canine/death/death_01.wav",
+    "voice/canine/death/death_02.wav",
+    "voice/canine/death/death_03.wav",
+    "voice/canine/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14897,13 +15838,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "0c6dcbd0d1"
   },
   "voice.canine.idle": {
    "bus": "Voice",
    "desc": "canine creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/canine/idle/idle_01.wav",
+    "voice/canine/idle/idle_02.wav",
+    "voice/canine/idle/idle_03.wav",
+    "voice/canine/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14911,13 +15859,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1037798b42"
   },
   "voice.celestial.attack": {
    "bus": "Voice",
    "desc": "celestial creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/celestial/attack/attack_01.wav",
+    "voice/celestial/attack/attack_02.wav",
+    "voice/celestial/attack/attack_03.wav",
+    "voice/celestial/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14925,13 +15880,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "eb126fee72"
   },
   "voice.celestial.hurt": {
    "bus": "Voice",
    "desc": "celestial creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/celestial/hurt/hurt_01.wav",
+    "voice/celestial/hurt/hurt_02.wav",
+    "voice/celestial/hurt/hurt_03.wav",
+    "voice/celestial/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14939,13 +15901,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1bc7069d2d"
   },
   "voice.celestial.death": {
    "bus": "Voice",
    "desc": "celestial creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/celestial/death/death_01.wav",
+    "voice/celestial/death/death_02.wav",
+    "voice/celestial/death/death_03.wav",
+    "voice/celestial/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14953,13 +15922,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "bf70f4652d"
   },
   "voice.celestial.idle": {
    "bus": "Voice",
    "desc": "celestial creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/celestial/idle/idle_01.wav",
+    "voice/celestial/idle/idle_02.wav",
+    "voice/celestial/idle/idle_03.wav",
+    "voice/celestial/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14967,13 +15943,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e8870802f7"
   },
   "voice.construct.attack": {
    "bus": "Voice",
    "desc": "construct creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/construct/attack/attack_01.wav",
+    "voice/construct/attack/attack_02.wav",
+    "voice/construct/attack/attack_03.wav",
+    "voice/construct/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14981,13 +15964,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "60b0d708fe"
   },
   "voice.construct.hurt": {
    "bus": "Voice",
    "desc": "construct creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/construct/hurt/hurt_01.wav",
+    "voice/construct/hurt/hurt_02.wav",
+    "voice/construct/hurt/hurt_03.wav",
+    "voice/construct/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -14995,13 +15985,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "29e698468d"
   },
   "voice.construct.death": {
    "bus": "Voice",
    "desc": "construct creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/construct/death/death_01.wav",
+    "voice/construct/death/death_02.wav",
+    "voice/construct/death/death_03.wav",
+    "voice/construct/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15009,13 +16006,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5c78755744"
   },
   "voice.construct.idle": {
    "bus": "Voice",
    "desc": "construct creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/construct/idle/idle_01.wav",
+    "voice/construct/idle/idle_02.wav",
+    "voice/construct/idle/idle_03.wav",
+    "voice/construct/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15023,13 +16027,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "a908c671a7"
   },
   "voice.elemental.attack": {
    "bus": "Voice",
    "desc": "elemental creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/elemental/attack/attack_01.wav",
+    "voice/elemental/attack/attack_02.wav",
+    "voice/elemental/attack/attack_03.wav",
+    "voice/elemental/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15037,13 +16048,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "4488eee341"
   },
   "voice.elemental.hurt": {
    "bus": "Voice",
    "desc": "elemental creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/elemental/hurt/hurt_01.wav",
+    "voice/elemental/hurt/hurt_02.wav",
+    "voice/elemental/hurt/hurt_03.wav",
+    "voice/elemental/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15051,13 +16069,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "84bdcdb86b"
   },
   "voice.elemental.death": {
    "bus": "Voice",
    "desc": "elemental creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/elemental/death/death_01.wav",
+    "voice/elemental/death/death_02.wav",
+    "voice/elemental/death/death_03.wav",
+    "voice/elemental/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15065,13 +16090,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "0b7800f562"
   },
   "voice.elemental.idle": {
    "bus": "Voice",
    "desc": "elemental creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/elemental/idle/idle_01.wav",
+    "voice/elemental/idle/idle_02.wav",
+    "voice/elemental/idle/idle_03.wav",
+    "voice/elemental/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15079,13 +16111,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "03883cb00e"
   },
   "voice.fungal.attack": {
    "bus": "Voice",
    "desc": "fungal creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/fungal/attack/attack_01.wav",
+    "voice/fungal/attack/attack_02.wav",
+    "voice/fungal/attack/attack_03.wav",
+    "voice/fungal/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15093,13 +16132,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "1ed7cfd2b3"
   },
   "voice.fungal.hurt": {
    "bus": "Voice",
    "desc": "fungal creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/fungal/hurt/hurt_01.wav",
+    "voice/fungal/hurt/hurt_02.wav",
+    "voice/fungal/hurt/hurt_03.wav",
+    "voice/fungal/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15107,13 +16153,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9e6e6890e3"
   },
   "voice.fungal.death": {
    "bus": "Voice",
    "desc": "fungal creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/fungal/death/death_01.wav",
+    "voice/fungal/death/death_02.wav",
+    "voice/fungal/death/death_03.wav",
+    "voice/fungal/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15121,13 +16174,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "d281f60e3f"
   },
   "voice.fungal.idle": {
    "bus": "Voice",
    "desc": "fungal creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/fungal/idle/idle_01.wav",
+    "voice/fungal/idle/idle_02.wav",
+    "voice/fungal/idle/idle_03.wav",
+    "voice/fungal/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15135,13 +16195,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "79b800ec6e"
   },
   "voice.giant.attack": {
    "bus": "Voice",
    "desc": "giant creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/giant/attack/attack_01.wav",
+    "voice/giant/attack/attack_02.wav",
+    "voice/giant/attack/attack_03.wav",
+    "voice/giant/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15149,13 +16216,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "9e76dae9d8"
   },
   "voice.giant.hurt": {
    "bus": "Voice",
    "desc": "giant creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/giant/hurt/hurt_01.wav",
+    "voice/giant/hurt/hurt_02.wav",
+    "voice/giant/hurt/hurt_03.wav",
+    "voice/giant/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15163,13 +16237,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "dd581bbf36"
   },
   "voice.giant.death": {
    "bus": "Voice",
    "desc": "giant creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/giant/death/death_01.wav",
+    "voice/giant/death/death_02.wav",
+    "voice/giant/death/death_03.wav",
+    "voice/giant/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15177,13 +16258,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "fd42117cce"
   },
   "voice.giant.idle": {
    "bus": "Voice",
    "desc": "giant creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/giant/idle/idle_01.wav",
+    "voice/giant/idle/idle_02.wav",
+    "voice/giant/idle/idle_03.wav",
+    "voice/giant/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15191,13 +16279,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b9bf6b9990"
   },
   "voice.human_female.attack": {
    "bus": "Voice",
    "desc": "human female creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_female/attack/attack_01.wav",
+    "voice/human_female/attack/attack_02.wav",
+    "voice/human_female/attack/attack_03.wav",
+    "voice/human_female/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15205,13 +16300,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "ef920abae2"
   },
   "voice.human_female.hurt": {
    "bus": "Voice",
    "desc": "human female creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_female/hurt/hurt_01.wav",
+    "voice/human_female/hurt/hurt_02.wav",
+    "voice/human_female/hurt/hurt_03.wav",
+    "voice/human_female/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15219,13 +16321,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "622f74de73"
   },
   "voice.human_female.death": {
    "bus": "Voice",
    "desc": "human female creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_female/death/death_01.wav",
+    "voice/human_female/death/death_02.wav",
+    "voice/human_female/death/death_03.wav",
+    "voice/human_female/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15233,13 +16342,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "5828600684"
   },
   "voice.human_female.idle": {
    "bus": "Voice",
    "desc": "human female creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_female/idle/idle_01.wav",
+    "voice/human_female/idle/idle_02.wav",
+    "voice/human_female/idle/idle_03.wav",
+    "voice/human_female/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15247,13 +16363,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e9e3fb422b"
   },
   "voice.human_male.attack": {
    "bus": "Voice",
    "desc": "human male creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_male/attack/attack_01.wav",
+    "voice/human_male/attack/attack_02.wav",
+    "voice/human_male/attack/attack_03.wav",
+    "voice/human_male/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15261,13 +16384,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "3172b122b1"
   },
   "voice.human_male.hurt": {
    "bus": "Voice",
    "desc": "human male creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_male/hurt/hurt_01.wav",
+    "voice/human_male/hurt/hurt_02.wav",
+    "voice/human_male/hurt/hurt_03.wav",
+    "voice/human_male/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15275,13 +16405,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "adac74b69b"
   },
   "voice.human_male.death": {
    "bus": "Voice",
    "desc": "human male creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_male/death/death_01.wav",
+    "voice/human_male/death/death_02.wav",
+    "voice/human_male/death/death_03.wav",
+    "voice/human_male/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15289,13 +16426,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "20aabf976f"
   },
   "voice.human_male.idle": {
    "bus": "Voice",
    "desc": "human male creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/human_male/idle/idle_01.wav",
+    "voice/human_male/idle/idle_02.wav",
+    "voice/human_male/idle/idle_03.wav",
+    "voice/human_male/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15303,13 +16447,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "6dd6bf1f92"
   },
   "voice.insect.attack": {
    "bus": "Voice",
    "desc": "insect creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/insect/attack/attack_01.wav",
+    "voice/insect/attack/attack_02.wav",
+    "voice/insect/attack/attack_03.wav",
+    "voice/insect/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15317,13 +16468,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "114b1ae3fd"
   },
   "voice.insect.hurt": {
    "bus": "Voice",
    "desc": "insect creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/insect/hurt/hurt_01.wav",
+    "voice/insect/hurt/hurt_02.wav",
+    "voice/insect/hurt/hurt_03.wav",
+    "voice/insect/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15331,13 +16489,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "8f6c699fa6"
   },
   "voice.insect.death": {
    "bus": "Voice",
    "desc": "insect creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/insect/death/death_01.wav",
+    "voice/insect/death/death_02.wav",
+    "voice/insect/death/death_03.wav",
+    "voice/insect/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15345,13 +16510,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "eec0bf64c8"
   },
   "voice.insect.idle": {
    "bus": "Voice",
    "desc": "insect creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/insect/idle/idle_01.wav",
+    "voice/insect/idle/idle_02.wav",
+    "voice/insect/idle/idle_03.wav",
+    "voice/insect/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15359,13 +16531,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "328bd74f82"
   },
   "voice.undead.attack": {
    "bus": "Voice",
    "desc": "undead creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/undead/attack/attack_01.wav",
+    "voice/undead/attack/attack_02.wav",
+    "voice/undead/attack/attack_03.wav",
+    "voice/undead/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15373,13 +16552,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "73f3bff8f8"
   },
   "voice.undead.hurt": {
    "bus": "Voice",
    "desc": "undead creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/undead/hurt/hurt_01.wav",
+    "voice/undead/hurt/hurt_02.wav",
+    "voice/undead/hurt/hurt_03.wav",
+    "voice/undead/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15387,13 +16573,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "34b6dc8da1"
   },
   "voice.undead.death": {
    "bus": "Voice",
    "desc": "undead creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/undead/death/death_01.wav",
+    "voice/undead/death/death_02.wav",
+    "voice/undead/death/death_03.wav",
+    "voice/undead/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15401,13 +16594,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "6d0f452f77"
   },
   "voice.undead.idle": {
    "bus": "Voice",
    "desc": "undead creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/undead/idle/idle_01.wav",
+    "voice/undead/idle/idle_02.wav",
+    "voice/undead/idle/idle_03.wav",
+    "voice/undead/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15415,13 +16615,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f6d42ddb88"
   },
   "voice.vermin.attack": {
    "bus": "Voice",
    "desc": "vermin creature attack vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/vermin/attack/attack_01.wav",
+    "voice/vermin/attack/attack_02.wav",
+    "voice/vermin/attack/attack_03.wav",
+    "voice/vermin/attack/attack_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15429,13 +16636,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "8ea2d87ead"
   },
   "voice.vermin.hurt": {
    "bus": "Voice",
    "desc": "vermin creature hurt vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/vermin/hurt/hurt_01.wav",
+    "voice/vermin/hurt/hurt_02.wav",
+    "voice/vermin/hurt/hurt_03.wav",
+    "voice/vermin/hurt/hurt_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15443,13 +16657,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "f57bca1aad"
   },
   "voice.vermin.death": {
    "bus": "Voice",
    "desc": "vermin creature death vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/vermin/death/death_01.wav",
+    "voice/vermin/death/death_02.wav",
+    "voice/vermin/death/death_03.wav",
+    "voice/vermin/death/death_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15457,13 +16678,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "0beb4f8ace"
   },
   "voice.vermin.idle": {
    "bus": "Voice",
    "desc": "vermin creature idle vocal",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/vermin/idle/idle_01.wav",
+    "voice/vermin/idle/idle_02.wav",
+    "voice/vermin/idle/idle_03.wav",
+    "voice/vermin/idle/idle_04.wav"
+   ],
    "vol_db": -3.0,
    "pitch": [
     0.92,
@@ -15471,13 +16699,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "247777dfac"
   },
   "voice.hero.attack": {
    "bus": "Voice",
    "desc": "hero attack vocal (grunt)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/hero/attack/attack_01.wav",
+    "voice/hero/attack/attack_02.wav",
+    "voice/hero/attack/attack_03.wav",
+    "voice/hero/attack/attack_04.wav"
+   ],
    "vol_db": -4.0,
    "pitch": [
     0.94,
@@ -15485,13 +16720,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "bc5266ecb5"
   },
   "voice.hero.hurt": {
    "bus": "Voice",
    "desc": "hero hurt vocal (grunt)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/hero/hurt/hurt_01.wav",
+    "voice/hero/hurt/hurt_02.wav",
+    "voice/hero/hurt/hurt_03.wav",
+    "voice/hero/hurt/hurt_04.wav"
+   ],
    "vol_db": -4.0,
    "pitch": [
     0.94,
@@ -15499,13 +16741,20 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "b185e70878"
   },
   "voice.hero.death": {
    "bus": "Voice",
    "desc": "hero death vocal (grunt)",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/hero/death/death_01.wav",
+    "voice/hero/death/death_02.wav",
+    "voice/hero/death/death_03.wav",
+    "voice/hero/death/death_04.wav"
+   ],
    "vol_db": -4.0,
    "pitch": [
     0.94,
@@ -15513,7 +16762,9 @@
    ],
    "vol_jitter_db": 1.5,
    "max_poly": 4,
-   "cooldown": 0.03
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "e219e14421"
   },
   "amb.abbey": {
    "bus": "Ambience",

@@ -1,0 +1,75 @@
+{
+ "event": "voice.human_male.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 210,
+ "lufs": -23,
+ "note": "Human male idle: Men foes: battle yells, pained grunts, a dying cry.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.2,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     3.8777,
+     4.3819
+    ],
+    [
+     2.4803,
+     2.9478
+    ],
+    [
+     0.0163,
+     0.3899
+    ],
+    [
+     4.5923,
+     5.0217
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

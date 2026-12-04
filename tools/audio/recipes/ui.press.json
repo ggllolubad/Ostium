@@ -1,0 +1,111 @@
+{
+ "event": "ui.press",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 271,
+ "lufs": -22.0,
+ "note": "Pressing a button: a quill tapped on wood, a small dry click.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1017,
+     0.2267
+    ],
+    [
+     0.0163,
+     0.1067
+    ],
+    [
+     0.1017,
+     0.2267
+    ],
+    [
+     0.0163,
+     0.1067
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "gain_db": -8,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.04,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ],
+    [
+     0.1123,
+     0.1836
+    ],
+    [
+     0.0163,
+     0.0865
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.12,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

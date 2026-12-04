@@ -1,0 +1,141 @@
+{
+ "event": "armor.gain",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 804,
+ "lufs": -18,
+ "note": "Armor plating gained: two or three heavy metal plates settling and buckling into place, a solid clank.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.4213
+    ],
+    [
+     0.0163,
+     0.4213
+    ],
+    [
+     0.0163,
+     0.4213
+    ],
+    [
+     0.0163,
+     0.4213
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 10.wav",
+   "gain_db": -4,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.12,
+   "regions": [
+    [
+     0.027,
+     0.432
+    ],
+    [
+     0.027,
+     0.432
+    ],
+    [
+     0.027,
+     0.432
+    ],
+    [
+     0.027,
+     0.432
+    ]
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "gain_db": -10,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "region": [
+    0.18,
+    0.5
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

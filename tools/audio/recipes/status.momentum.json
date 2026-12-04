@@ -1,0 +1,95 @@
+{
+ "event": "status.momentum",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 257,
+ "lufs": -21.0,
+ "note": "Momentum: a fast run of three footsteps and a short rush of air.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.2,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:60",
+   "len": 0.3
+  },
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "gain_db": -6,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.02,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.2,
+   "regions": [
+    [
+     2.0217,
+     2.1692
+    ],
+    [
+     1.5523,
+     1.7069
+    ],
+    [
+     0.603,
+     0.7612
+    ],
+    [
+     1.083,
+     1.288
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

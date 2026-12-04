@@ -1,0 +1,101 @@
+{
+ "event": "card.pick",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 810,
+ "lufs": -21,
+ "note": "Picking up a card: a soft card lifted off felt, a small paper flex.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav",
+   "gain_db": -6,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.03,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.091,
+     0.1536
+    ],
+    [
+     0.315,
+     0.3728
+    ],
+    [
+     1.5737,
+     1.7787
+    ],
+    [
+     2.3203,
+     2.5241
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.25,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,55 @@
+{
+ "event": "voice.elemental.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 569,
+ "lufs": -26,
+ "note": "Elemental idle: Living fire, stone and storm: roaring rushes of fire and grinding rock rather than a throat.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.4,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:40",
+   "len": 0.9
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.0,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

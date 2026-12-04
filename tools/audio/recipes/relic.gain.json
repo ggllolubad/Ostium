@@ -1,0 +1,128 @@
+{
+ "event": "relic.gain",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 642,
+ "lufs": -19,
+ "note": "A relic or gear gained: a heavy object set down on cloth, a small metal shimmer.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_CaseDown_Concrete12_InMotionAudio_InstrumentCase.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.1219
+    ],
+    [
+     0.123,
+     0.2347
+    ],
+    [
+     0.0163,
+     0.1219
+    ],
+    [
+     0.123,
+     0.2347
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.1,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.35
+  },
+  {
+   "inst": "Glockenspiel",
+   "notes": [
+    [
+     0.06,
+     0.6,
+     79,
+     40
+    ]
+   ],
+   "gain_db": -10,
+   "dur": 0.7,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 6000
+    }
+   ],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 5000
+  },
+  {
+   "fx": "lpf",
+   "hz": 7500.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

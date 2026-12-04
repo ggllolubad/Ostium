@@ -1,0 +1,101 @@
+{
+ "event": "status.bleed",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 779,
+ "lufs": -21.0,
+ "note": "Bleed: a short wet drip and a soft cut, not gory.",
+ "layers": [
+  {
+   "src": "2015/Soundopolis - Gore Toolkit HD/Punch_Spurt Blood_Fienup_001.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.1,
+    0.4
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Gore Toolkit HD/Flesh_Cut_Watermelon_Fienup_CLASSIC_001.wav",
+   "gain_db": -6,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     4.3683,
+     4.608
+    ],
+    [
+     4.0803,
+     4.2133
+    ],
+    [
+     7.131,
+     7.296
+    ],
+    [
+     5.5097,
+     5.7647
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

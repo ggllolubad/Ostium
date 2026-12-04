@@ -1,0 +1,85 @@
+{
+ "event": "voice.aquatic.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 395,
+ "lufs": -17,
+ "note": "Aquatic death: Wet, gurgling, deep; a sea beast heard through water. Groans and bubbling throats.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/CREAMnstr_Designed Sea Beast Creature Pain Intense Yell Long 04_ESM_HC4.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.6,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016.wav",
+   "gain_db": -6,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.5,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "region": "slice:0:2.6",
+   "len": 1.1
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

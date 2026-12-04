@@ -1,0 +1,75 @@
+{
+ "event": "voice.bird.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 93,
+ "lufs": -25,
+ "note": "Bird idle: Shrill screeches and raptor cries, sharp and high, a flutter of wings on death.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.25,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0163,
+     0.288
+    ],
+    [
+     0.283,
+     0.6293
+    ],
+    [
+     0.6243,
+     0.7893
+    ],
+    [
+     0.7843,
+     0.9707
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

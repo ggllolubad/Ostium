@@ -1,0 +1,71 @@
+{
+ "event": "voice.human_male.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 371,
+ "lufs": -17,
+ "note": "Human male death: Men foes: battle yells, pained grunts, a dying cry.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/VOXReac_Construction Kit Male Flutter Death Vocal Stuttered Long 05_ESM_HC4.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     3.0883,
+     3.8507
+    ],
+    [
+     1.1043,
+     2.0256
+    ],
+    [
+     0.0163,
+     0.6787
+    ],
+    [
+     3.0883,
+     3.8507
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.4,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

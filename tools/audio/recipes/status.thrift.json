@@ -1,0 +1,115 @@
+{
+ "event": "status.thrift",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 300,
+ "lufs": -21.0,
+ "note": "Thrift: two coins set quietly down on wood.",
+ "layers": [
+  {
+   "src": "2015/Varazuvi - California Foley/coins2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - California Foley/coins2.wav",
+   "gain_db": -3,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.14,
+   "regions": [
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ],
+    [
+     0.2403,
+     0.3733
+    ],
+    [
+     0.3683,
+     0.5604
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

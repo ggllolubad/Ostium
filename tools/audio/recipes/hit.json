@@ -1,0 +1,37 @@
+{
+ "event": "hit",
+ "bus": "sfx",
+ "variants": 1,
+ "seed": 754,
+ "lufs": -19.5,
+ "note": "Any hit with no sound of its own: the plain blunt thud already chosen.",
+ "layers": [
+  {
+   "src": "asset:hit/blunt/blunt_03.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    0
+   ],
+   "chain": [],
+   "start": 0.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

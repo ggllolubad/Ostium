@@ -1,0 +1,75 @@
+{
+ "event": "voice.construct.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 420,
+ "lufs": -17,
+ "note": "Construct death: Machines and golems: servo whines, metal groans, joints grinding, a collapse of plates on death.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - Robobiotics/TheLibrarybyMTC_Robo_Metal_HatchDeep_006.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:15",
+   "len": 1.3
+  },
+  {
+   "src": "2015/Mechanical Wave - Foley Session 01/Aluminum Can Drop On Floor_VS 02.wav",
+   "gain_db": -4,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "region": "slice:0:15",
+   "len": 1.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.4,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

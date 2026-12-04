@@ -1,0 +1,115 @@
+{
+ "event": "hit.zero",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 597,
+ "lufs": -22,
+ "note": "An attack that does nothing: a dull, padded thump, like a fist into a sack, short and low in level.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.115,
+     1.28
+    ],
+    [
+     2.171,
+     2.3467
+    ],
+    [
+     3.1523,
+     3.36
+    ],
+    [
+     0.1763,
+     0.352
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ],
+    [
+     0.0697,
+     0.2247
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

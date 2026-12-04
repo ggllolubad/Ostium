@@ -1,0 +1,79 @@
+{
+ "event": "card.hover",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 916,
+ "lufs": -24,
+ "note": "Hovering a card: the faintest paper brush, barely there.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.02,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.091,
+     0.1536
+    ],
+    [
+     0.315,
+     0.3728
+    ],
+    [
+     1.5737,
+     1.7287
+    ],
+    [
+     2.3203,
+     2.4753
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4000
+  },
+  {
+   "fx": "lpf",
+   "hz": 6000.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.12,
+ "fade_out": 0.03,
+ "by": "sfx_rest"
+}

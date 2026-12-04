@@ -1,0 +1,59 @@
+{
+ "event": "voice.canine.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 626,
+ "lufs": -23,
+ "note": "Canine idle: Dogs and wolves: snarls, barks, yelps when hurt, a whimper on death.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Dog/EFX INT Dog Growl 33 A.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.4,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:15",
+   "len": 0.8
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.9,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

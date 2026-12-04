@@ -1,0 +1,95 @@
+{
+ "event": "act.cast",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 992,
+ "lufs": -20.0,
+ "note": "Gathering a spell in the hands: a soft rising shimmer of air, low and short, before the cast sound proper.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, energy flow, astonishment-001.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:2:18",
+   "len": 0.35
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
+   "gain_db": -8,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.0723,
+     1.2201
+    ],
+    [
+     0.0163,
+     0.2713
+    ],
+    [
+     1.0723,
+     1.2201
+    ],
+    [
+     0.0163,
+     0.2713
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

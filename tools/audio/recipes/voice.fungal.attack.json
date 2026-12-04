@@ -1,0 +1,113 @@
+{
+ "event": "voice.fungal.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 454,
+ "lufs": -17,
+ "note": "Fungal attack: Spore things: wet squelches, puffing spore bursts, slow tearing of soft growth.",
+ "layers": [
+  {
+   "src": "2015/Membrans - Pops Sound Pack 01/Pop 41.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.1,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various63.wav",
+   "gain_db": -2,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "regions": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
+   "gain_db": -10,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.15,
+   "region": "slice:0:3.5",
+   "len": 0.4
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.7,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

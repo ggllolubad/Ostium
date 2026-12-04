@@ -41,7 +41,8 @@ _cache = {}
 def _src(rel: str) -> np.ndarray:
     if rel in _cache:
         return _cache[rel]
-    p = catalog.local_path(rel)
+    # "asset:<path under assets/audio>" reuses a finished game sound (e.g. a chosen take) as a layer
+    p = os.path.join(config.GAME_AUDIO_DIR, rel[6:]) if rel.startswith("asset:") else catalog.local_path(rel)
     if p is None:
         raise FileNotFoundError("library file not staged yet: %s (PC: %s)" % (rel, catalog.pc_path(rel)))
     _cache[rel] = dsp.load(p)
@@ -87,6 +88,16 @@ def _layer(L: dict, rng: random.Random, vi: int) -> np.ndarray:
         a = _surge.render([tuple(n) for n in L["notes"]], L.get("dur", 1.0))
     elif "noise" in L:
         a = dsp.noise(L.get("dur", 0.5), L["noise"], seed=rng.randrange(1 << 30))
+    elif "inst" in L:
+        # orchestral sampler (VSCO 2 CE): notes are [start s, length s, midi, velocity]
+        import sampler
+        part = {"inst": L["inst"], "notes": [tuple(n) for n in L["notes"]], "sustain": L.get("sustain", True),
+                "human": (0.0, 4)}
+        for k in ("attack", "release"):
+            if k in L:
+                part[k] = L[k]
+        a = sampler.render({"p": part}, L.get("dur", 2.0), tempo=60.0, seed=rng.randrange(1 << 30))["p"]
+        a = a[:, :int((L.get("dur", 2.0) + L.get("ring", 1.0)) * dsp.SR)]
     else:
         raise ValueError("layer needs src, surge or noise: %r" % L)
     pr = L.get("pitch")

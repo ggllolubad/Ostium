@@ -1,0 +1,71 @@
+{
+ "event": "voice.canine.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 110,
+ "lufs": -17,
+ "note": "Canine death: Dogs and wolves: snarls, barks, yelps when hurt, a whimper on death.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Dog/EFX INT Dog Wimper 26 A.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.2,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

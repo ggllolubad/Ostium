@@ -1,0 +1,72 @@
+{
+ "event": "intent.attack",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 593,
+ "lufs": -21.0,
+ "note": "A foe shows it will attack: a blade drawn a few inches from a scabbard, quiet.",
+ "layers": [
+  {
+   "src": "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.4456
+    ],
+    [
+     1.4457,
+     1.8507
+    ],
+    [
+     1.3177,
+     1.4507
+    ],
+    [
+     0.1123,
+     0.4456
+    ]
+   ],
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,99 @@
+{
+ "event": "voice.vermin.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 540,
+ "lufs": -17,
+ "note": "Vermin attack: Rats and small pests: squeals, chitters and hisses, high and quick.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Pig/EFX SD Pig 08 Squeal 03.wav",
+   "gain_db": 0,
+   "pitch": [
+    4,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.25,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     5.2323,
+     5.6597
+    ],
+    [
+     0.4003,
+     0.6293
+    ],
+    [
+     3.9097,
+     4.1173
+    ],
+    [
+     0.6243,
+     0.8853
+    ]
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:2.4",
+   "len": 0.4
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

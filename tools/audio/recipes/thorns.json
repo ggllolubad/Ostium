@@ -1,0 +1,115 @@
+{
+ "event": "thorns",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 811,
+ "lufs": -18,
+ "note": "Thorns biting the attacker: a dry, crunchy prick, like hands closing on bramble, with a small wince of wood.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Vegetable Massacres/Break and Crack_VM 03.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.5923,
+     0.7893
+    ],
+    [
+     1.6697,
+     1.76
+    ],
+    [
+     1.3497,
+     1.4613
+    ],
+    [
+     0.891,
+     1.096
+    ]
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
+   "gain_db": -4,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "regions": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.0,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 5500
+  },
+  {
+   "fx": "lpf",
+   "hz": 8250.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,111 @@
+{
+ "event": "act.cleave",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 806,
+ "lufs": -20.0,
+ "note": "A two-handed chop raised overhead: a deeper, longer whoosh than the swing, ending just before the blow.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 06.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 3500
+    },
+    {
+     "fx": "env",
+     "attack": 0.18,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.3737,
+     2.5813
+    ],
+    [
+     0.8697,
+     1.2747
+    ],
+    [
+     1.6483,
+     1.888
+    ],
+    [
+     2.8537,
+     3.0613
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.04,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     18.9283,
+     19.1333
+    ],
+    [
+     24.4537,
+     24.6587
+    ],
+    [
+     34.4163,
+     34.6213
+    ],
+    [
+     17.9897,
+     18.1947
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

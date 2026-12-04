@@ -1,0 +1,115 @@
+{
+ "event": "status.blight",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 531,
+ "lufs": -21.0,
+ "note": "Blight: a dry, withering crackle, like dead leaves crushed in a fist.",
+ "layers": [
+  {
+   "src": "2015/Mattia Cellotto - Crunch Mode/Bread,Pizza,Curst,Crunch,Focaccia,Baked,Burnt,Various02.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.1,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.3257,
+     0.5013
+    ],
+    [
+     0.4963,
+     0.6263
+    ],
+    [
+     0.219,
+     0.3307
+    ],
+    [
+     0.0163,
+     0.128
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX002 - Creatures/Hisses Dry 16.M.wav",
+   "gain_db": -10,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.683,
+     2.7947
+    ],
+    [
+     2.4163,
+     2.688
+    ],
+    [
+     1.0403,
+     1.2053
+    ],
+    [
+     1.947,
+     2.1013
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

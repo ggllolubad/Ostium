@@ -1,0 +1,91 @@
+{
+ "event": "status.thorns",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 438,
+ "lufs": -21.0,
+ "note": "Thorns: a bramble twisting tight, dry wooden creaks and small snaps.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Vegetable Massacres/Break and Crack_VM 03.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.5923,
+     0.7893
+    ],
+    [
+     1.6697,
+     1.76
+    ],
+    [
+     0.7843,
+     0.896
+    ],
+    [
+     0.0163,
+     0.1493
+    ]
+   ]
+  },
+  {
+   "src": "2015/Coll Anderson - House/EFX INT HOUSE Clean Wood Creek 01.wav",
+   "gain_db": -6,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.1,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:30",
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

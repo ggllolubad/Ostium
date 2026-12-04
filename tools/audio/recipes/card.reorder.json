@@ -1,0 +1,71 @@
+{
+ "event": "card.reorder",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 139,
+ "lufs": -22,
+ "note": "An Ordo slot moved: a card slid a short way across felt.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.5737,
+     1.7984
+    ],
+    [
+     0.699,
+     0.8533
+    ],
+    [
+     1.8723,
+     2.1273
+    ],
+    [
+     0.8483,
+     1.1033
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.25,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

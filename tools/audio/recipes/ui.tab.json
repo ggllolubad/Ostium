@@ -1,0 +1,71 @@
+{
+ "event": "ui.tab",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 891,
+ "lufs": -22.0,
+ "note": "Switching tabs: a single quick page turn.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     4.7417,
+     4.9493
+    ],
+    [
+     11.5363,
+     11.7653
+    ],
+    [
+     5.9043,
+     6.2093
+    ],
+    [
+     11.3977,
+     11.5413
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.25,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,123 @@
+{
+ "event": "voice.hero.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 972,
+ "lufs": -17,
+ "note": "Hero death: The company: human effort, grunts and short shouts, men and women both; death is a gasp, not a scream.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNCough_Police Officer Cough Vocal Male 11.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.7417,
+     1.1354
+    ],
+    [
+     0.187,
+     0.6002
+    ],
+    [
+     0.7417,
+     1.1354
+    ],
+    [
+     0.187,
+     0.6002
+    ]
+   ],
+   "only": [
+    0,
+    2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ]
+   ],
+   "only": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.2,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

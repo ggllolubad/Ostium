@@ -1,0 +1,99 @@
+{
+ "event": "voice.beast.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 255,
+ "lufs": -17,
+ "note": "Beast death: Big predator: growls, roars and huffs, heavy and low.",
+ "layers": [
+  {
+   "src": "2015/Varazuvi - Hollywood Dragons/Dragon Roaring 4.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.6,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.5
+    ],
+    [
+     0.0,
+     1.5
+    ],
+    [
+     0.0,
+     1.5
+    ],
+    [
+     0.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav",
+   "gain_db": -6,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.2,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.6,
+   "region": "slice:0:3",
+   "len": 0.9
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

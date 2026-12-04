@@ -1,0 +1,81 @@
+{
+ "event": "reward.ostia",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 296,
+ "lufs": -19,
+ "note": "Ostia gained: a small pile of coins scooped up.",
+ "layers": [
+  {
+   "src": "2015/RDGSFX009 - Twisted Zither/ZITHER Coin Scrapes 03 CNTCT.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:20",
+   "len": 0.35
+  },
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - UI Interaction Elements/Ting Coins.wav",
+   "gain_db": -8,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

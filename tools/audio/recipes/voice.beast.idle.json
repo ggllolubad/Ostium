@@ -1,0 +1,58 @@
+{
+ "event": "voice.beast.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 77,
+ "lufs": -23,
+ "note": "Beast idle: Big predator: growls, roars and huffs, heavy and low.",
+ "layers": [
+  {
+   "src": "2015/Eiravaein Works - Epona/Epona,growling,gutteral,turning toward,exhale.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.7
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

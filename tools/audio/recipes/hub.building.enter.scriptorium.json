@@ -1,0 +1,100 @@
+{
+ "event": "hub.building.enter.scriptorium",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 319,
+ "lufs": -19,
+ "note": "scriptorium a door and pages stirring",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - House/EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.5,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     8.0377,
+     8.9067
+    ],
+    [
+     8.9017,
+     9.5573
+    ],
+    [
+     8.0377,
+     8.9067
+    ],
+    [
+     8.9017,
+     9.5573
+    ]
+   ],
+   "len": 0.9
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav",
+   "gain_db": -6,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.03,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.5,
+   "region": "slice:0:5",
+   "len": 0.45
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,79 @@
+{
+ "event": "map.node.hover",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 365,
+ "lufs": -26,
+ "note": "Hovering a map node: a quill hovering, a tiny paper scratch.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.02,
+     "decay": 0.04,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1213
+    ],
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1213
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 4500
+  },
+  {
+   "fx": "lpf",
+   "hz": 6750.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.1,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

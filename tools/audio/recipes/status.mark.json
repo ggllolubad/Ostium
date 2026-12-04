@@ -1,0 +1,71 @@
+{
+ "event": "status.mark",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 617,
+ "lufs": -21.0,
+ "note": "Mark: a quick chalk or charcoal scratch, a sign drawn on the target.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.08,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1411
+    ],
+    [
+     0.347,
+     0.4515
+    ],
+    [
+     0.0163,
+     0.1411
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

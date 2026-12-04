@@ -1,0 +1,91 @@
+{
+ "event": "voice.fungal.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 806,
+ "lufs": -17,
+ "note": "Fungal death: Spore things: wet squelches, puffing spore bursts, slow tearing of soft growth.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Vegetable Massacres/Tear and Break_VM 12.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ],
+    [
+     0.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "src": "2015/Mechanical Wave - Vegetable Massacres/Drenched Manipulation_VM 03.wav",
+   "gain_db": -4,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.4,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "region": "slice:0:1.3",
+   "len": 0.9
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

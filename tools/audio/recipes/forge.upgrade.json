@@ -1,0 +1,127 @@
+{
+ "event": "forge.upgrade",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 751,
+ "lufs": -17,
+ "note": "The smithy upgrades a card: three ringing hammer blows on an anvil and a quench hiss.",
+ "layers": [
+  {
+   "src": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "gain_db": -2,
+   "pitch": [
+    -2,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.32
+  },
+  {
+   "src": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 250
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.15,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.64
+  },
+  {
+   "src": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hotiron,water,squelch,sizzle,rough,popping.M.wav",
+   "gain_db": -8,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.2,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 1.0,
+   "region": [
+    0.085,
+    1.2
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 7000
+  },
+  {
+   "fx": "lpf",
+   "hz": 10500.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 2.0,
+ "fade_out": 0.4,
+ "by": "sfx_rest"
+}

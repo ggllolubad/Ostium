@@ -1,0 +1,94 @@
+{
+ "event": "status",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 108,
+ "lufs": -21.0,
+ "note": "Any status change: a quiet parchment rustle with a tiny wax tap.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.05,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "len": 0.25
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "gain_db": -8,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.08,
+   "regions": [
+    [
+     0.1017,
+     0.2067
+    ],
+    [
+     0.0163,
+     0.1067
+    ],
+    [
+     0.1017,
+     0.2067
+    ],
+    [
+     0.0163,
+     0.1067
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.3,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,94 @@
+{
+ "event": "voice.bird.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 484,
+ "lufs": -17,
+ "note": "Bird death: Shrill screeches and raptor cries, sharp and high, a flutter of wings on death.",
+ "layers": [
+  {
+   "src": "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_ScreechMonster_Roar_34_96k.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.123,
+     1.428
+    ],
+    [
+     2.7257,
+     3.5733
+    ],
+    [
+     0.123,
+     1.428
+    ],
+    [
+     2.7257,
+     3.5733
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "gain_db": -8,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.2,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.5,
+   "len": 0.5
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.3,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

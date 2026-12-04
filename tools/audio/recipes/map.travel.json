@@ -1,0 +1,79 @@
+{
+ "event": "map.travel",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 680,
+ "lufs": -21,
+ "note": "The company travels: four or five footsteps on a dirt road with gear jingling, under 1.5 s.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 100
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 1.0,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:60",
+   "len": 1.4
+  },
+  {
+   "src": "2015/RDGSFX009 - Twisted Zither/ZITHER African Shaker Movements 01 U87.wav",
+   "gain_db": -12,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.8,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:12",
+   "len": 1.2
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,79 @@
+{
+ "event": "status.focus",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 407,
+ "lufs": -21.0,
+ "note": "Focus: one clear, quiet glass tone, like a fingertip on a rim.",
+ "layers": [
+  {
+   "src": "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1200
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.475,
+     0.7139
+    ],
+    [
+     1.531,
+     1.692
+    ],
+    [
+     1.7763,
+     1.8814
+    ],
+    [
+     2.5763,
+     2.7555
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "lpf",
+   "hz": 6000
+  },
+  {
+   "fx": "lpf",
+   "hz": 9000.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

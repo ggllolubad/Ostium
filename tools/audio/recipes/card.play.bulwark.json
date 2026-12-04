@@ -1,0 +1,97 @@
+{
+ "event": "card.play.bulwark",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 814,
+ "lufs": -19,
+ "note": "A Bulwark card: laid down with a short iron clank under the paper, a shield's weight.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 02.wav",
+   "gain_db": -5,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.04,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.01,
+   "regions": [
+    [
+     0.0163,
+     0.3213
+    ],
+    [
+     0.0163,
+     0.3213
+    ],
+    [
+     0.0163,
+     0.3213
+    ],
+    [
+     0.0163,
+     0.3213
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

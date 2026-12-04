@@ -1,0 +1,127 @@
+{
+ "event": "status.neuro",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 9,
+ "lufs": -21.0,
+ "note": "Neuro: a faint twitching buzz with two small electric ticks.",
+ "layers": [
+  {
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.235,
+     1.33
+    ],
+    [
+     2.44,
+     2.53
+    ]
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "gain_db": -3,
+   "pitch": [
+    0,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.13,
+   "regions": [
+    [
+     2.44,
+     2.53
+    ],
+    [
+     1.235,
+     1.33
+    ]
+   ]
+  },
+  {
+   "src": "2015/Varazuvi - Natural Variety/Insect-Ants.wav",
+   "gain_db": -8,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.15,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:7",
+   "len": 0.35
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,59 @@
+{
+ "event": "voice.vermin.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 446,
+ "lufs": -26,
+ "note": "Vermin idle: Rats and small pests: squeals, chitters and hisses, high and quick.",
+ "layers": [
+  {
+   "src": "2015/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav",
+   "gain_db": 0,
+   "pitch": [
+    4,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.2,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:2.4",
+   "len": 0.5
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,97 @@
+{
+ "event": "act.stab",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 895,
+ "lufs": -20.0,
+ "note": "A short, tight jab of air, a blade pulled back and driven forward; quick and narrow.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.0217,
+     2.1692
+    ],
+    [
+     1.5523,
+     1.7069
+    ],
+    [
+     0.603,
+     0.7612
+    ],
+    [
+     1.083,
+     1.288
+    ]
+   ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - metal knife swing - 4.wav",
+   "gain_db": -8,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.1,
+    0.35
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.25,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

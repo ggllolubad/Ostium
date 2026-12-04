@@ -1,0 +1,99 @@
+{
+ "event": "riposte",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 608,
+ "lufs": -17,
+ "note": "A counter-strike: a steel parry ring followed straight away by a short slicing return.",
+ "layers": [
+  {
+   "src": "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 10000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1123,
+     0.4456
+    ],
+    [
+     1.4457,
+     1.9507
+    ],
+    [
+     1.3177,
+     1.4507
+    ],
+    [
+     0.1123,
+     0.4456
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "gain_db": -3,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.14,
+   "regions": [
+    [
+     4.32,
+     4.6
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,111 @@
+{
+ "event": "voice.undead.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 879,
+ "lufs": -17,
+ "note": "Undead death: Dead things: rasping, broken, stuttering moans and hisses; dry.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Aggressive Zombie 34 C.wav",
+   "gain_db": 0,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.5,
+     "decay": 0.8,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     10.4057,
+     11.9107
+    ],
+    [
+     15.3763,
+     16.8813
+    ],
+    [
+     0.0483,
+     1.5533
+    ],
+    [
+     10.4057,
+     11.9107
+    ]
+   ]
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.6,
+   "regions": [
+    [
+     0.0,
+     0.3
+    ],
+    [
+     0.0,
+     0.3
+    ],
+    [
+     0.0,
+     0.3
+    ],
+    [
+     0.0,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.5,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

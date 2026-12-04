@@ -1,0 +1,71 @@
+{
+ "event": "ui.toggle",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 307,
+ "lufs": -22.0,
+ "note": "A toggle changed: a small wooden latch flipped.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Car Foley Vol. 1/VEHInt_CUP HOLDER, RELEASE 1_344 Audio_Car Foley Vol 1.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.219,
+     0.344
+    ],
+    [
+     0.0697,
+     0.1947
+    ],
+    [
+     0.219,
+     0.344
+    ],
+    [
+     0.0697,
+     0.1947
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.12,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

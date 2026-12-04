@@ -1,0 +1,88 @@
+{
+ "event": "voice.celestial.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 439,
+ "lufs": -17,
+ "note": "Celestial attack: Not of flesh: airy, tonal, choir-like breaths and shimmering cries.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
+   "gain_db": 0,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "reverb",
+     "room": 0.6,
+     "damp": 0.6,
+     "wet": 0.2,
+     "dry": 1.0
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.35,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "inst": "OrganQuiet",
+   "notes": [
+    [
+     0.0,
+     0.6,
+     72,
+     60
+    ],
+    [
+     0.0,
+     0.6,
+     79,
+     50
+    ]
+   ],
+   "gain_db": -8,
+   "dur": 0.7,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.05
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

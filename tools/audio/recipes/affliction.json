@@ -1,0 +1,133 @@
+{
+ "event": "affliction",
+ "bus": "sfx",
+ "variants": 1,
+ "seed": 577,
+ "lufs": -15,
+ "note": "A hero breaks: a harsh, dissonant string cluster swelling and a single heavy heartbeat, unsettling, 2 s.",
+ "layers": [
+  {
+   "inst": "SViolinTrem",
+   "notes": [
+    [
+     0.0,
+     1.6,
+     70,
+     95
+    ],
+    [
+     0.0,
+     1.6,
+     71,
+     90
+    ],
+    [
+     0.1,
+     1.5,
+     76,
+     85
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 1.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.4
+  },
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     1.6,
+     41,
+     95
+    ],
+    [
+     0.05,
+     1.6,
+     42,
+     90
+    ]
+   ],
+   "gain_db": -2,
+   "dur": 1.8,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.3
+  },
+  {
+   "inst": "Timpani",
+   "notes": [
+    [
+     0.9,
+     0.4,
+     33,
+     110
+    ]
+   ],
+   "gain_db": -2,
+   "dur": 1.4,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 600
+    }
+   ],
+   "start": 0.0,
+   "sustain": false
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav",
+   "gain_db": -10,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.3,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "region": [
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 2.2,
+ "fade_out": 0.5,
+ "by": "sfx_rest"
+}

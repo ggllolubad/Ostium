@@ -1,0 +1,123 @@
+{
+ "event": "voice.vermin.death",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 746,
+ "lufs": -17,
+ "note": "Vermin death: Rats and small pests: squeals, chitters and hisses, high and quick.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Pig/EFX SD Pig 07 Squeal 08.wav",
+   "gain_db": 0,
+   "pitch": [
+    4,
+    7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.211,
+     1.5893
+    ],
+    [
+     1.211,
+     1.5893
+    ],
+    [
+     1.211,
+     1.5893
+    ],
+    [
+     1.211,
+     1.5893
+    ]
+   ],
+   "only": [
+    0,
+    2
+   ]
+  },
+  {
+   "src": "2015/Coll Anderson - Pig/EFX SD Pig 08 Squeal 03.wav",
+   "gain_db": 0,
+   "pitch": [
+    5,
+    8
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.4,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     5.2323,
+     5.6597
+    ],
+    [
+     4.2723,
+     4.7253
+    ],
+    [
+     1.2537,
+     1.5787
+    ],
+    [
+     2.4057,
+     2.848
+    ]
+   ],
+   "only": [
+    1,
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.0,
+ "fade_out": 0.3,
+ "by": "sfx_rest"
+}

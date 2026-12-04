@@ -1,0 +1,113 @@
+{
+ "event": "stress.relief",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 174,
+ "lufs": -19,
+ "note": "Stress shed: a long, slow exhale and a soft warm chord resolving.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav",
+   "gain_db": 0,
+   "pitch": [
+    -3,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.2,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     3.8777,
+     4.3819
+    ],
+    [
+     2.4803,
+     2.9478
+    ],
+    [
+     0.0163,
+     0.3899
+    ],
+    [
+     4.5923,
+     5.0217
+    ]
+   ]
+  },
+  {
+   "inst": "CelloEnsSusVib-Quiet",
+   "notes": [
+    [
+     0.15,
+     1.2,
+     50,
+     50
+    ],
+    [
+     0.15,
+     1.2,
+     57,
+     45
+    ]
+   ],
+   "gain_db": -3,
+   "dur": 1.4,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.3
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.2,
+     1.1,
+     62,
+     40
+    ]
+   ],
+   "gain_db": -8,
+   "dur": 1.4,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.35
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.6,
+ "fade_out": 0.4,
+ "by": "sfx_rest"
+}

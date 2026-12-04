@@ -1,0 +1,59 @@
+{
+ "event": "voice.giant.idle",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 357,
+ "lufs": -23,
+ "note": "Giant idle: Huge humanoids: very deep, slow bellows and grunts, pitched far down.",
+ "layers": [
+  {
+   "src": "2015/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -9,
+    -7
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 2000
+    },
+    {
+     "fx": "env",
+     "attack": 0.15,
+     "hold": 0.4,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:0:3.5",
+   "len": 0.9
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 1.0,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}

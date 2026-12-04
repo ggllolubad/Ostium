@@ -1,0 +1,98 @@
+{
+ "event": "card.play.duelist",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 810,
+ "lufs": -19,
+ "note": "A Duelist card: laid down with a quick steel whisper, a blade half drawn.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0
+  },
+  {
+   "src": "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "gain_db": -6,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.02,
+   "regions": [
+    [
+     0.1123,
+     0.4456
+    ],
+    [
+     1.4457,
+     1.8507
+    ],
+    [
+     1.3177,
+     1.4507
+    ],
+    [
+     0.1123,
+     0.4456
+    ]
+   ],
+   "len": 0.3
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

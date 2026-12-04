@@ -1,4 +1,132 @@
 {
+ "act": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "act.bite": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Cinema Experience Vol. 1/FOLYProp_Sitting Down, Creaky Seat, Squeaks 3_344 Audio_CInema Experience.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAHmn_Violent Humanoid Creature Exhale Short 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "act.block": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_Handle_Movement15_InMotionAudio_InstrumentCase.wav"
+  ],
+  "synth": []
+ },
+ "act.cast": {
+  "sources": [
+   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, energy flow, astonishment-001.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "act.claw": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "2015/RDGSFX009 - Twisted Zither/ZITHER Metal Brush Scrapes 04 CNTCT.wav"
+  ],
+  "synth": []
+ },
+ "act.cleave": {
+  "sources": [
+   "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 06.wav",
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav"
+  ],
+  "synth": []
+ },
+ "act.grab": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "act.lash": {
+  "sources": [
+   "2015/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav"
+  ],
+  "synth": []
+ },
+ "act.pinch": {
+  "sources": [
+   "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav"
+  ],
+  "synth": []
+ },
+ "act.raise": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "act.reel": {
+  "sources": [
+   "2015/Secret Source - 001 Boat Pulley/BOAT_011-PU003_Med_Pull_Drop_Hang_w_3_Pound_Weight_ST.wav",
+   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHMisc_Tool Tape Measure Pull Retract Spring Slide Spin Long 07_ESM_HDLM.wav"
+  ],
+  "synth": []
+ },
+ "act.ring": {
+  "sources": [
+   "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/METLTonl_Item Spring Wire Impact Flick Top Clatter Light Tap Roll Handling Short 01_ESM_HDLM.wav"
+  ],
+  "synth": []
+ },
+ "act.slam": {
+  "sources": [
+   "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Low Movement 02.wav",
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WINDDsgn_Wind, Rush, Whoosh, Long x5 01_344 Audio_Elemental Palette Designed Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "act.stab": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "2015/Timothy McHugh - Gorification [HD]/gore - metal knife swing - 4.wav"
+  ],
+  "synth": []
+ },
+ "act.swing": {
+  "sources": [
+   "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 15.wav",
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav"
+  ],
+  "synth": []
+ },
+ "act.throw": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav"
+  ],
+  "synth": []
+ },
+ "act.thrust": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Action Swish_HW 02.wav"
+  ],
+  "synth": []
+ },
+ "act.wail": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/HMNBrth_Construction Kit Male Screeching Breath Inhale Weak Squeal 05_ESM_HC4.wav"
+  ],
+  "synth": []
+ },
+ "affliction": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav"
+  ],
+  "synth": []
+ },
  "amb.abbey": {
   "sources": [
    "Sonniss GDC 2026/344 Audio - East Coast America Vol. 1/AMBSubn_Ambience, Forest Crickets, Birds, Connecticut 02_344 Audio_East Coast America.wav",
@@ -1188,15 +1316,127 @@
   ],
   "synth": []
  },
+ "armor.gain": {
+  "sources": [
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 02.wav",
+   "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 10.wav"
+  ],
+  "synth": []
+ },
+ "block.gain": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "camp.rest": {
+  "sources": [
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav"
+  ],
+  "synth": []
+ },
  "card.draw": {
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/GAMEMisc_Source Card Tarot Deck Generic Neutral Dry Heavy Shuffle 01_ESM_FG2.wav"
   ],
   "synth": []
  },
+ "card.hover": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "card.invalid": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.pick": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "card.play": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.alchemist": {
+  "sources": [
+   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
+   "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.bulwark": {
+  "sources": [
+   "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 02.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.duelist": {
+  "sources": [
+   "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.elementalist": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "card.play.hexweaver": {
+  "sources": [
+   "2015/RDGSFX009 - Twisted Zither/ZITHER African Shaker Movements 01 U87.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.oracle": {
+  "sources": [
+   "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "card.play.vessel": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
+   "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav"
+  ],
+  "synth": []
+ },
  "card.queue": {
   "sources": [
    "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Dealing 3_344 Audio_Casino Cards Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "card.reorder": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "card.unqueue": {
+  "sources": [
+   "asset:card/queue/queue_01.wav",
+   "asset:card/queue/queue_03.wav"
   ],
   "synth": []
  },
@@ -1397,6 +1637,63 @@
   ],
   "synth": []
  },
+ "course.pick": {
+  "sources": [
+   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav"
+  ],
+  "synth": []
+ },
+ "death.foe": {
+  "sources": [
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
+   "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_CaseDown_Concrete12_InMotionAudio_InstrumentCase.wav"
+  ],
+  "synth": []
+ },
+ "death.hero": {
+  "sources": [
+   "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife ring - 8.wav",
+   "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav"
+  ],
+  "synth": []
+ },
+ "deaths_door": {
+  "sources": [
+   "2015/Secret Source - 003 Jaws Of Life/JOL_0753_GlassImpact_07_Senn8020.wav"
+  ],
+  "synth": []
+ },
+ "defeat": {
+  "sources": [
+   "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav"
+  ],
+  "synth": []
+ },
+ "dodge": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "door.open": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "2015/Mechanical Wave - Rock Brick and Dirt/Scree Rock_RBD 06.wav",
+   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WINDDsgn_Wind, Rush, Whoosh, Long x5 01_344 Audio_Elemental Palette Designed Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "door.unlock": {
+  "sources": [
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "2015/TheLibrarybyEmptySea - Gateway Part1/hotel_door_metal_deadbolt_unlock_02.wav",
+   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
+  ],
+  "synth": []
+ },
  "element.apply.fire": {
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
@@ -1448,10 +1745,31 @@
   ],
   "synth": []
  },
+ "event.open": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Pile Of Antique Books Falling Over 8_344 Audio_Antiques - Books.wav"
+  ],
+  "synth": []
+ },
  "fizzle": {
   "sources": [
    "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav",
    "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "forge.upgrade": {
+  "sources": [
+   "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hotiron,water,squelch,sizzle,rough,popping.M.wav"
+  ],
+  "synth": []
+ },
+ "frozen": {
+  "sources": [
+   "2015/Eiravaein Works - Vaeyan II/AeroratedIce,crackle,three,pulses,gurgling,dynamic,harsh,medium.M.wav",
+   "2015/Mattia Cellotto - Crunch Mode/Ice,Creak,Sheet,Crunch,Step,Snow,Various10.wav"
   ],
   "synth": []
  },
@@ -1460,6 +1778,12 @@
    "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
    "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
    "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav"
+  ],
+  "synth": []
+ },
+ "hit": {
+  "sources": [
+   "asset:hit/blunt/blunt_03.wav"
   ],
   "synth": []
  },
@@ -1577,6 +1901,166 @@
   "sources": [
    "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
    "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "hit.zero": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.almonry": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav",
+   "2015/RDGSFX009 - Twisted Zither/ZITHER Coin Scrapes 03 CNTCT.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.cellarium": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Hardwood Floor Creaks Long 01.M.wav",
+   "2015/TheLibrarybyEmptySea - Gateway Part1/patio_door_wood_glass_INT_hinge_creak_open_close_08.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.chapter": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.guesthouse": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Front O_C Far Soft 01.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.infirmarium": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Front O_C Far Soft 01.wav",
+   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.sacristy": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav",
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.scriptorium": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav",
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Flicking Through Pages 11_344 Audio_Antiques - Books.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.enter.smithy": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.exit": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE Kitchen Cupbord O_C Close Medium 01.wav",
+   "2015/Varazuvi - California Foley/door28.wav"
+  ],
+  "synth": []
+ },
+ "hub.building.hover": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "hub.church": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav"
+  ],
+  "synth": []
+ },
+ "hub.hero.hover": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement24_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "hub.hero.select": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "Sonniss GDC 2026/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Carabiner, Screwing Lock 01_344 Audio_Climbing Gear Foley Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "infirmary.treat": {
+  "sources": [
+   "2015/RDGSFX007 - Rips and Tears v.2/RIPS AND TEARS Paper Bag Rips 05.wav",
+   "Sonniss GDC 2026/344 Audio - Antique Small Metals/METLMvmt_  Opening Lid Of Antique Blowtorch_344 Audio_Antique Small Metals.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "intent.attack": {
+  "sources": [
+   "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav"
+  ],
+  "synth": []
+ },
+ "intent.buff": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav"
+  ],
+  "synth": []
+ },
+ "intent.debuff": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav"
+  ],
+  "synth": []
+ },
+ "levelup": {
+  "sources": [],
+  "synth": []
+ },
+ "map.node.hover": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "map.node.select": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "map.travel": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "2015/RDGSFX009 - Twisted Zither/ZITHER African Shaker Movements 01 U87.wav"
+  ],
+  "synth": []
+ },
+ "move": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav"
   ],
   "synth": []
  },
@@ -3862,11 +4346,736 @@
   ],
   "synth": []
  },
+ "phase": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Bass Drops & Downers Vol. 3/DSGNBass_Rattling Downer 3_344 Audio_Bass Drops and Downers Vol 3.wav",
+   "Sonniss GDC 2026/Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav"
+  ],
+  "synth": []
+ },
  "projectile": {
   "sources": [
    "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 06.wav",
    "2015/Mechanical Wave - Hits Whoosh/Action Swish_HW 02.wav",
    "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav"
+  ],
+  "synth": []
+ },
+ "recruit": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "relic.gain": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_CaseDown_Concrete12_InMotionAudio_InstrumentCase.wav"
+  ],
+  "synth": []
+ },
+ "reward.card": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Casino Cards Vol. 1/GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_CardMovement_09_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "reward.ostia": {
+  "sources": [
+   "2015/RDGSFX009 - Twisted Zither/ZITHER Coin Scrapes 03 CNTCT.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - UI Interaction Elements/Ting Coins.wav"
+  ],
+  "synth": []
+ },
+ "riposte": {
+  "sources": [
+   "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav"
+  ],
+  "synth": []
+ },
+ "round.start": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav"
+  ],
+  "synth": []
+ },
+ "shatter": {
+  "sources": [
+   "2015/Eiravaein Works - Vaeyan I/IceBlocks,impact,cracked,tinypieces,scatter,slide,concrete,chunky,ambiance.M.wav",
+   "2015/Soundopolis - Glass Smash Full/Glass_Break_Vase_D50_Fienup_003.wav"
+  ],
+  "synth": []
+ },
+ "shop.buy": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": []
+ },
+ "shop.cant_afford": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Hybrid Game & UI Elements/Foley Coin Flip Single Fast.wav",
+   "Sonniss GDC 2026/InMotionAudio - Washing Basket Foley/FOLYMisc_WashingBasket_Pats&Movement43_InMotionAudio_WashingBasketFoley.wav"
+  ],
+  "synth": []
+ },
+ "shop.sell": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - UI Interaction Elements/Ting Coins.wav"
+  ],
+  "synth": []
+ },
+ "status": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav"
+  ],
+  "synth": []
+ },
+ "status.anchor": {
+  "sources": [
+   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
+  ],
+  "synth": []
+ },
+ "status.bleed": {
+  "sources": [
+   "2015/Soundopolis - Gore Toolkit HD/Flesh_Cut_Watermelon_Fienup_CLASSIC_001.wav",
+   "2015/Soundopolis - Gore Toolkit HD/Punch_Spurt Blood_Fienup_001.wav"
+  ],
+  "synth": []
+ },
+ "status.blight": {
+  "sources": [
+   "2015/Mattia Cellotto - Crunch Mode/Bread,Pizza,Curst,Crunch,Focaccia,Baked,Burnt,Various02.wav",
+   "2015/RDGSFX002 - Creatures/Hisses Dry 16.M.wav"
+  ],
+  "synth": []
+ },
+ "status.buff": {
+  "sources": [],
+  "synth": []
+ },
+ "status.charge": {
+  "sources": [
+   "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav"
+  ],
+  "synth": []
+ },
+ "status.debuff": {
+  "sources": [
+   "2015/RDGSFX009 - Twisted Zither/ZITHER String Plucks 10 CNTCT.wav"
+  ],
+  "synth": []
+ },
+ "status.dodge": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "status.doom": {
+  "sources": [
+   "Sonniss GDC 2026/Ivo Vicic - Church Bells/25 Church Bells, Far Distance, Rural Soundscape Distant, Hills Ridge, Spring 02.wav"
+  ],
+  "synth": []
+ },
+ "status.empower": {
+  "sources": [
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav"
+  ],
+  "synth": []
+ },
+ "status.focus": {
+  "sources": [
+   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav"
+  ],
+  "synth": []
+ },
+ "status.fortify": {
+  "sources": [
+   "2015/Mechanical Wave - Rock Brick and Dirt/Hit Rock Debris_RBD 02.wav",
+   "2015/Mechanical Wave - Rock Brick and Dirt/Scree Rock_RBD 06.wav"
+  ],
+  "synth": []
+ },
+ "status.hex": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/DSGNEthr_Jumpscare Vocal Aggressive Whisper Harsh Distortion 02_ESM_HALG.wav"
+  ],
+  "synth": []
+ },
+ "status.lockdown": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - Gateway Part1/hotel_door_metal_deadbolt_unlock_02.wav",
+   "2015/Varazuvi - California Foley/Key19.wav"
+  ],
+  "synth": []
+ },
+ "status.mark": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - Scratch Card/OBJMisc_ScratchCard_SurfaceWipe_04_InMotionAudio_ScratchCard.wav"
+  ],
+  "synth": []
+ },
+ "status.might": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav"
+  ],
+  "synth": []
+ },
+ "status.momentum": {
+  "sources": [
+   "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
+   "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav"
+  ],
+  "synth": []
+ },
+ "status.neuro": {
+  "sources": [
+   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "2015/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "status.regen": {
+  "sources": [
+   "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Schoolgirl Fight Exhale 15_344 Audio_Anime Fight Voices Vol 2.wav"
+  ],
+  "synth": []
+ },
+ "status.riposte": {
+  "sources": [
+   "2015/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife muted ring - 13.wav"
+  ],
+  "synth": []
+ },
+ "status.stun": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "status.taunt": {
+  "sources": [
+   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav"
+  ],
+  "synth": []
+ },
+ "status.thorns": {
+  "sources": [
+   "2015/Coll Anderson - House/EFX INT HOUSE Clean Wood Creek 01.wav",
+   "2015/Mechanical Wave - Vegetable Massacres/Break and Crack_VM 03.wav"
+  ],
+  "synth": []
+ },
+ "status.thrift": {
+  "sources": [
+   "2015/Varazuvi - California Foley/coins2.wav"
+  ],
+  "synth": []
+ },
+ "status.vulnerable": {
+  "sources": [
+   "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
+   "Sonniss GDC 2026/344 Audio - Climbing Gear Foley Vol. 1/EQUISprt_Climbing Gear, Carabiner, Screwing Lock 01_344 Audio_Climbing Gear Foley Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "stress.gain": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNBrth_Police Officer Gasp Vocal Male Shocked Alert 1.wav"
+  ],
+  "synth": []
+ },
+ "stress.relief": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav"
+  ],
+  "synth": []
+ },
+ "stun": {
+  "sources": [
+   "2015/Soundopolis - Percussion 01/Bell_Waiter_Fienup_001.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "summon": {
+  "sources": [
+   "2015/Mechanical Wave - Rock Brick and Dirt/Drop Rock On Rock Debris_RBD 03.wav",
+   "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav"
+  ],
+  "synth": []
+ },
+ "thorns": {
+  "sources": [
+   "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
+   "2015/Mechanical Wave - Vegetable Massacres/Break and Crack_VM 03.wav"
+  ],
+  "synth": []
+ },
+ "ui.back": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav"
+  ],
+  "synth": []
+ },
+ "ui.close": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/A4 Printing Paper Rattle Page Turn Tail.wav",
+   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+  ],
+  "synth": []
+ },
+ "ui.error": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "ui.hover": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav"
+  ],
+  "synth": []
+ },
+ "ui.open": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Christmas Vol. 1/MAGMisc_Wrapping Paper, Opening Present 1_344 Audio_Christmas.wav"
+  ],
+  "synth": []
+ },
+ "ui.press": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Typewriter/COMType_Typewriter Space Key, Typewriter 05_344 Audio_Antiques - Typewriter.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav"
+  ],
+  "synth": []
+ },
+ "ui.tab": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav"
+  ],
+  "synth": []
+ },
+ "ui.toggle": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Car Foley Vol. 1/VEHInt_CUP HOLDER, RELEASE 1_344 Audio_Car Foley Vol 1.wav"
+  ],
+  "synth": []
+ },
+ "ui.tooltip": {
+  "sources": [
+   "Sonniss GDC 2026/Cinematic Sound Design - Paper Foley/Encyclopedia Glossy Page Turn Muted.wav"
+  ],
+  "synth": []
+ },
+ "victory": {
+  "sources": [],
+  "synth": []
+ },
+ "vigour.spend": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Schoolgirl Fight Exhale 15_344 Audio_Anime Fight Voices Vol 2.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav"
+  ],
+  "synth": []
+ },
+ "virtue": {
+  "sources": [],
+  "synth": []
+ },
+ "voice.aquatic.attack": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Roar_26_96k.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "voice.aquatic.death": {
+  "sources": [
+   "2015/Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/CREAMnstr_Designed Sea Beast Creature Pain Intense Yell Long 04_ESM_HC4.wav"
+  ],
+  "synth": []
+ },
+ "voice.aquatic.hurt": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GroanyMonster_Pain_118_96k.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.aquatic.idle": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.beast.attack": {
+  "sources": [
+   "2015/RDGSFX002 - Creatures/Roar Dry 5.M.wav",
+   "2015/Varazuvi - Hollywood Dragons/Dragon Short Huff.wav"
+  ],
+  "synth": []
+ },
+ "voice.beast.death": {
+  "sources": [
+   "2015/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav",
+   "2015/Varazuvi - Hollywood Dragons/Dragon Roaring 4.wav"
+  ],
+  "synth": []
+ },
+ "voice.beast.hurt": {
+  "sources": [
+   "2015/RDGSFX002 - Creatures/Growl Dry 14.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.beast.idle": {
+  "sources": [
+   "2015/Eiravaein Works - Epona/Epona,growling,gutteral,turning toward,exhale.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.bird.attack": {
+  "sources": [
+   "2015/RDGSFX002 - Creatures/Creature Screeches 12.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.bird.death": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_ScreechMonster_Roar_34_96k.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav"
+  ],
+  "synth": []
+ },
+ "voice.bird.hurt": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 1/ANMLRept_Hatchling Calling Out_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.bird.idle": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.canine.attack": {
+  "sources": [
+   "2015/Coll Anderson - Dog/EFX INT Dog Snarling 24 C.wav",
+   "Sonniss GDC 2026/344 Audio - Dog Vocalisations Vol. 1/ANMLDog_Dog Barks, Multiple, Indoors, Perspective,_344 Audio_Dog Vocalisations_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.canine.death": {
+  "sources": [
+   "2015/Coll Anderson - Dog/EFX INT Dog Wimper 26 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.canine.hurt": {
+  "sources": [
+   "2015/Coll Anderson - Dog/EFX INT Dog Wimper 06 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.canine.idle": {
+  "sources": [
+   "2015/Coll Anderson - Dog/EFX INT Dog Growl 33 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.celestial.attack": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.celestial.death": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.celestial.hurt": {
+  "sources": [
+   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Glasses 06.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.celestial.idle": {
+  "sources": [
+   "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav"
+  ],
+  "synth": []
+ },
+ "voice.construct.attack": {
+  "sources": [
+   "2015/SoundMorph - Robotic Lifeforms/power_move_mech_18.wav",
+   "2015/TheLibrarybyEmptySea - Robobiotics/TheLibrarybyMTC_Robo_Servo_PowerWindow_035.wav"
+  ],
+  "synth": []
+ },
+ "voice.construct.death": {
+  "sources": [
+   "2015/Mechanical Wave - Foley Session 01/Aluminum Can Drop On Floor_VS 02.wav",
+   "2015/TheLibrarybyEmptySea - Robobiotics/TheLibrarybyMTC_Robo_Metal_HatchDeep_006.wav"
+  ],
+  "synth": []
+ },
+ "voice.construct.hurt": {
+  "sources": [
+   "2015/RDGSFX008 - The Metal Shelf/Metal Moans 04.wav",
+   "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 10.wav"
+  ],
+  "synth": []
+ },
+ "voice.construct.idle": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - Robobiotics/TheLibrarybyMTC_Robo_Foley_Joints_Mvmt_002.wav"
+  ],
+  "synth": []
+ },
+ "voice.elemental.attack": {
+  "sources": [
+   "2015/Mechanical Wave - Rock Brick and Dirt/Smash Rock On Debris_RBD 04.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "voice.elemental.death": {
+  "sources": [
+   "2015/Mechanical Wave - Rock Brick and Dirt/Drop Rock On Rock Debris_RBD 03.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+  ],
+  "synth": []
+ },
+ "voice.elemental.hurt": {
+  "sources": [
+   "2015/Mechanical Wave - Rock Brick and Dirt/Hit Rock Debris_RBD 02.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+  ],
+  "synth": []
+ },
+ "voice.elemental.idle": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav"
+  ],
+  "synth": []
+ },
+ "voice.fungal.attack": {
+  "sources": [
+   "2015/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various63.wav",
+   "2015/Membrans - Pops Sound Pack 01/Pop 41.wav",
+   "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav"
+  ],
+  "synth": []
+ },
+ "voice.fungal.death": {
+  "sources": [
+   "2015/Mechanical Wave - Vegetable Massacres/Drenched Manipulation_VM 03.wav",
+   "2015/Mechanical Wave - Vegetable Massacres/Tear and Break_VM 12.wav"
+  ],
+  "synth": []
+ },
+ "voice.fungal.hurt": {
+  "sources": [
+   "2015/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various16.wav",
+   "2015/Membrans - Pops Sound Pack 01/Pop 31.wav"
+  ],
+  "synth": []
+ },
+ "voice.fungal.idle": {
+  "sources": [
+   "2015/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various45.wav"
+  ],
+  "synth": []
+ },
+ "voice.giant.attack": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/CREAHmn_Designed Orc Male Attack Long Heavy Hit Charged Up 03_ESM_HC4.wav"
+  ],
+  "synth": []
+ },
+ "voice.giant.death": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Large Herbivore Roar 01_344 Audio_Dinosaurs Vol 2.wav"
+  ],
+  "synth": []
+ },
+ "voice.giant.hurt": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Effort_92_96k.wav"
+  ],
+  "synth": []
+ },
+ "voice.giant.idle": {
+  "sources": [
+   "2015/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav"
+  ],
+  "synth": []
+ },
+ "voice.hero.attack": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Warrior Opponent Attack, 'Ai yah' 2_344 Audio_Anime Fight Voices.wav",
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
+  ],
+  "synth": []
+ },
+ "voice.hero.death": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNCough_Police Officer Cough Vocal Male 11.wav"
+  ],
+  "synth": []
+ },
+ "voice.hero.hurt": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNBrth_Police Officer Gasp Vocal Male Shocked Alert 1.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_female.attack": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_female.death": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_female.hurt": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Adult Warrior Breaths 40_344 Audio_Anime Fight Voices Vol 2.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_female.idle": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/HMNBrth_British Detective Breathing Vocal Female Idle Annoyed Breath Grunt_ESM_AAAGCBFD.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_male.attack": {
+  "sources": [
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Male Adventurer, Active Yell 19_344 Audio_Anime Fight Voices.wav",
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Warrior Opponent Attack, 'Ai yah' 2_344 Audio_Anime Fight Voices.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_male.death": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/VOXReac_Construction Kit Male Flutter Death Vocal Stuttered Long 05_ESM_HC4.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_male.hurt": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/HMNBrth_Police Officer Gasp Vocal Male Shocked Alert 1.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAHmn_Violent Humanoid Creature Exhale Short 4_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.human_male.idle": {
+  "sources": [
+   "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav"
+  ],
+  "synth": []
+ },
+ "voice.insect.attack": {
+  "sources": [
+   "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav"
+  ],
+  "synth": []
+ },
+ "voice.insect.death": {
+  "sources": [
+   "2015/Mattia Cellotto - Crunch Mode/Celery,Bite,Crunch,Slow,Bone,Break,Stick,Creak,Various07.wav",
+   "2015/Soundopolis - Sci-Fi Electric/Texture_Alien_Bugs_Fienup_003.wav"
+  ],
+  "synth": []
+ },
+ "voice.insect.hurt": {
+  "sources": [
+   "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
+   "2015/RDGSFX002 - Creatures/Hisses Dry 11.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.insect.idle": {
+  "sources": [
+   "2015/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.undead.attack": {
+  "sources": [
+   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Aggressive Zombie 32 C.wav"
+  ],
+  "synth": []
+ },
+ "voice.undead.death": {
+  "sources": [
+   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Aggressive Zombie 34 C.wav",
+   "2015/Eiravaein Works - Crepitus/Crepitus,knuckles,hand,multiple,dense,deep.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.undead.hurt": {
+  "sources": [
+   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Aggressive Zombie 02 C.wav"
+  ],
+  "synth": []
+ },
+ "voice.undead.idle": {
+  "sources": [
+   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Monster Voices 11 A.wav"
+  ],
+  "synth": []
+ },
+ "voice.vermin.attack": {
+  "sources": [
+   "2015/Coll Anderson - Pig/EFX SD Pig 08 Squeal 03.wav",
+   "2015/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.vermin.death": {
+  "sources": [
+   "2015/Coll Anderson - Pig/EFX SD Pig 07 Squeal 08.wav",
+   "2015/Coll Anderson - Pig/EFX SD Pig 08 Squeal 03.wav"
+  ],
+  "synth": []
+ },
+ "voice.vermin.hurt": {
+  "sources": [
+   "2015/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_TinyMonster_Pain_199_96k.wav"
+  ],
+  "synth": []
+ },
+ "voice.vermin.idle": {
+  "sources": [
+   "2015/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav"
   ],
   "synth": []
  },

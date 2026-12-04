@@ -1,0 +1,115 @@
+{
+ "event": "event.open",
+ "bus": "ui",
+ "variants": 4,
+ "seed": 404,
+ "lufs": -20,
+ "note": "An event page opens: a heavy book opened and a page settling.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Pile Of Antique Books Falling Over 8_344 Audio_Antiques - Books.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 120
+    },
+    {
+     "fx": "lpf",
+     "hz": 4000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.9977,
+     1.1553
+    ],
+    [
+     1.467,
+     1.632
+    ],
+    [
+     1.2003,
+     1.472
+    ],
+    [
+     0.9977,
+     1.1553
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Antique Books/PAPRMisc_Antique Books Slow Page Turns 6_344 Audio_Antiques - Books.wav",
+   "gain_db": -3,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.1,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.12,
+   "regions": [
+    [
+     4.7417,
+     4.9493
+    ],
+    [
+     0.0377,
+     0.5427
+    ],
+    [
+     8.5497,
+     8.8427
+    ],
+    [
+     6.6083,
+     6.848
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.7,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

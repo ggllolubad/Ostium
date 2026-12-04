@@ -1,0 +1,80 @@
+{
+ "event": "status.charge",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 745,
+ "lufs": -21.0,
+ "note": "Charge: a low hum rising in pitch over half a second, building.",
+ "layers": [
+  {
+   "inst": "CelloEnsTrem",
+   "notes": [
+    [
+     0.0,
+     0.5,
+     38,
+     60
+    ]
+   ],
+   "gain_db": 0,
+   "dur": 0.55,
+   "ring": 1.0,
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2500
+    }
+   ],
+   "start": 0.0,
+   "sustain": true,
+   "attack": 0.25
+  },
+  {
+   "src": "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav",
+   "gain_db": -8,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.1,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.4,
+    0.9
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.55,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

@@ -1,0 +1,71 @@
+{
+ "event": "ui.open",
+ "bus": "ui",
+ "variants": 3,
+ "seed": 276,
+ "lufs": -22.0,
+ "note": "A panel opening: parchment unrolled, a short dry unfurl.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Christmas Vol. 1/MAGMisc_Wrapping Paper, Opening Present 1_344 Audio_Christmas.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6500
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.08,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.3683,
+     0.4956
+    ],
+    [
+     3.7603,
+     3.9893
+    ],
+    [
+     4.4323,
+     4.5973
+    ],
+    [
+     3.451,
+     3.7653
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.35,
+ "fade_out": 0.05,
+ "by": "sfx_rest"
+}

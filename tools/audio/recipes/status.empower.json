@@ -1,0 +1,91 @@
+{
+ "event": "status.empower",
+ "bus": "sfx",
+ "variants": 4,
+ "seed": 6,
+ "lufs": -21.0,
+ "note": "Empower: a quick, bright rising sweep of air ending in a bell tap.",
+ "layers": [
+  {
+   "src": "2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav",
+   "gain_db": 0,
+   "pitch": [
+    3,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 500
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.08,
+     "hold": 0.02,
+     "decay": 0.02,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     2.0217,
+     2.1692
+    ],
+    [
+     1.5523,
+     1.7069
+    ],
+    [
+     0.603,
+     0.7612
+    ],
+    [
+     1.083,
+     1.288
+    ]
+   ]
+  },
+  {
+   "inst": "Glockenspiel",
+   "notes": [
+    [
+     0.13,
+     0.5,
+     84,
+     55
+    ]
+   ],
+   "gain_db": -6,
+   "dur": 0.6,
+   "ring": 1.0,
+   "chain": [],
+   "start": 0.0,
+   "sustain": false
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "by": "sfx_rest"
+}

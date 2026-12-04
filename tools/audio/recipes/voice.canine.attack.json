@@ -1,0 +1,115 @@
+{
+ "event": "voice.canine.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 237,
+ "lufs": -17,
+ "note": "Canine attack: Dogs and wolves: snarls, barks, yelps when hurt, a whimper on death.",
+ "layers": [
+  {
+   "src": "2015/Coll Anderson - Dog/EFX INT Dog Snarling 24 C.wav",
+   "gain_db": 0,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.35,
+     "decay": 0.35,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     5.3497,
+     5.952
+    ],
+    [
+     6.5977,
+     7.1193
+    ],
+    [
+     4.6243,
+     4.9067
+    ],
+    [
+     4.347,
+     4.6293
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Dog Vocalisations Vol. 1/ANMLDog_Dog Barks, Multiple, Indoors, Perspective,_344 Audio_Dog Vocalisations_02.wav",
+   "gain_db": -4,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.2,
+   "regions": [
+    [
+     3.5257,
+     3.7235
+    ],
+    [
+     1.6377,
+     1.8658
+    ],
+    [
+     0.283,
+     0.4779
+    ],
+    [
+     4.9017,
+     5.1488
+    ]
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.75,
+ "fade_out": 0.12,
+ "by": "sfx_rest"
+}
