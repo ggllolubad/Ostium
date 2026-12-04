@@ -1755,7 +1755,7 @@ func _pick_removal(cost: int, back: Callable) -> void:
 			seen[cid] = true
 			var hh: Dictionary = h
 			var cc: String = cid
-			_card(cid, Vector2(x, y), sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
+			_magnify(_card(cid, Vector2(x, y), sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call()))
 			x += cw
 		y += row_h
 	_btn("Back", FOOT_R, Vector2(220, 52), back)
@@ -1872,12 +1872,53 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 		var up := _upgradable(cid)
 		var idx := i
 		var cv := _card(cid, Vector2(x, y), sc, (func(): _confirm_upgrade(h, idx, after, cost)) if up else Callable())
+		_magnify(cv)
 		if not up:
 			cv.modulate = Color(0.7, 0.66, 0.6, 0.75)
 			cv.tooltip_text = "Already upgraded." if cid.ends_with("+") else "This card has no upgrade."
 		else:
 			cv.mouse_entered.connect(func(): _upgrade_preview(pv, pv_l, cid))
 	_btn("Pass", FOOT_R, Vector2(220, 52), after)
+
+## A small card on a crowded screen (Strike a Card, Upgrade a Card) shows a full-size copy beside it while hovered, so
+## its text can be read (2026-12-04: up to fifteen cards at half size were hard to read). The copy sits to the right of
+## the card, or to its left near the right edge, held on screen, and takes no clicks.
+const MAGNIFY := 1.55
+func _magnify(cv: UiCard) -> void:
+	if cv.scale.x >= 1.2:
+		return
+	var big: Array = [null]
+	cv.mouse_entered.connect(func():
+		if big[0] != null and is_instance_valid(big[0]):
+			big[0].queue_free()
+		var m := UiCard.new()
+		m.setup(main, -1, -1, cv.card_id)
+		m.scale = Vector2(MAGNIFY, MAGNIFY)
+		var w := UiCard.W * MAGNIFY
+		var hgt := UiCard.H * MAGNIFY
+		var r := cv.get_global_rect()
+		var x := r.end.x + 14.0 if r.end.x + 14.0 + w < 1560.0 else r.position.x - 14.0 - w
+		var y := clampf(r.get_center().y - hgt / 2.0, 30.0, 1000.0 - 30.0 - hgt)
+		m.position = Vector2(x, y) - screen.global_position
+		m.base_y = m.position.y
+		m.z_index = 60
+		screen.add_child(m)
+		_no_mouse(m)
+		_no_mouse.call_deferred(m)   # the card builds its parts when it enters the tree
+		big[0] = m)
+	cv.mouse_exited.connect(func():
+		if big[0] != null and is_instance_valid(big[0]):
+			big[0].queue_free()
+		big[0] = null)
+	cv.tree_exiting.connect(func():
+		if big[0] != null and is_instance_valid(big[0]):
+			big[0].queue_free())
+
+static func _no_mouse(n: Node) -> void:
+	if n is Control:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in n.get_children():
+		_no_mouse(c)
 
 ## Card positions for n cards in `area`: the largest scale that fits, rows centred, the block a little above the
 ## middle. The last entry holds the scale in x (callers read pts[-1].x).

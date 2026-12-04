@@ -138,7 +138,16 @@ func _initialize() -> void:
 					var e := Run.event_for(n)
 					ui._resolve_option(n, e.options[0])
 				"merchant": ui.show_merchant()
-				"removal": ui._pick_removal(50, ui.show_map)
+				"removal":
+					ui._pick_removal(50, ui.show_map)
+					if OS.get_environment("HOVER") != "":   # the magnifier on the nth card
+						var k := 0
+						for c in ui.screen.get_children():
+							if c is UiCard:
+								if k == int(OS.get_environment("HOVER")):
+									c.mouse_entered.emit()
+									break
+								k += 1
 				"shrine": ui.show_shrine()
 				"fieldcamp": ui.show_field_camp()
 				"upgrade": ui._pick_upgrade(Run.r.heroes[0], ui.show_map)
