@@ -23805,10 +23805,8 @@
    "desc": "female hero attack vocal",
    "tier": 2,
    "files": [
-    "voice/hero_female/attack/attack_01.wav",
     "voice/hero_female/attack/attack_02.wav",
-    "voice/hero_female/attack/attack_03.wav",
-    "voice/hero_female/attack/attack_04.wav"
+    "voice/hero_female/attack/attack_03.wav"
    ],
    "vol_db": -4.0,
    "pitch": [
@@ -23819,7 +23817,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "e0a77b938c"
   },
   "voice.hero_male.hurt": {
