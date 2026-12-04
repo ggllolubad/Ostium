@@ -1,110 +1,113 @@
-// The crypt beneath the church (tutorial descent, data/crypt.json): THE FOUNDERS' VAULT (battle room `crypt_vault`,
-// fights 3 and 4). Art brief 2026-12-03 (claude/ostium/art-crypt-brief.md).
-// Deeper: the burial vault of the abbey's founders, under the church's high altar. A square vault of groins on four
-// short, fat Romanesque columns with cushion capitals. Centre back: a low stone altar with a faded red cloth, a plain
-// iron cross and two tall candles (the brightest point of the room). In the walls three founders' tomb effigies in
-// shallow arched recesses, stone abbots lying with hands folded, noses worn smooth. From the vault's centre hangs the
-// bronze sanctuary lamp on three chains, unlit, its red glass cracked (the Votive Lamp is its twin). Floor: grave slabs
-// in a pattern, a drain grate, a puddle of old wax. The sexton's corner at the right (his den): handcart, spade, a cage
-// trap, sacks. Light: warm and low, the altar and the candle rack; the corners in deep shadow.
-// Usage: node scenes/bg_crypt_vault.js [outDir]
+// The crypt beneath the church (tutorial descent, data/crypt.json): THE UNDERCROFT CHAPEL (battle room
+// `crypt_vault`, fights 3 and 4). Redrawn from the ground up (Cole, 2026-12-03: new concepts, sound architecture).
+// The old chapel under the church's crossing: a broad hall crossed by three massive stone diaphragm arches, each a
+// solid wall pierced by one wide segmental arch, standing on its own piers against the side walls; the wall over each
+// arch runs up to the ceiling, and the ceiling between them is the church's floor seen from below: oak joists laid
+// from one diaphragm to the next, boards across them. Everything visibly stands on something. At the back, the
+// founders' altar in a round-headed apse, a tomb recess either side; the side walls plain ashlar with a candle niche
+// and a memorial slab. The sexton's corner at the right (his cart, spade, cage, sacks, his candle ends), a votive
+// candle rack at the left. Light: the altar and its candles, the rack, the sexton's candles; an ambient floor so the
+// stone reads everywhere. Usage: node scenes/bg_crypt_vault.js [outDir]
 'use strict';
 const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'crypt');
 const W = 1480, H = 480, ROOM = 'crypt_vault';
-const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 3201, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c1610' });
+const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 3211, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c1610' });
 const { P, K, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, smooth, chip, tone, ashlar } = S;
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G;
 const C = require('./crypt_kit')(S, G);
 const { MURK, LIME, LIMED, BONE, WAX, AMBER, RED, IRON, WOOD } = C;
 
-const ZB = 18.5, XW = 9.0, SPR = 2.05, CAP = 2.45;          // back wall, side walls, the vault's springing, capitals' top
-const XS = [-XW, -3.3, 3.3, XW], ZS = [1.2, 5.5, 10.6, 15.0, ZB];   // a front bay too, so the vault runs on over our heads to the frame's top
-const LTS = [[4.6, 0.35, 9.0, 0.9, 5], [-0.8, 1.6, 17.9, 1.3, 7], [0.8, 1.6, 17.9, 1.3, 7], [-4.6, 1.0, 8.9, 0.9, 5], [-8.7, 1.3, 12.5, 0.5, 4], [-6.75, 0.9, ZB - 0.6, 0.55, 3.2], [6.75, 0.9, ZB - 0.6, 0.55, 3.2], [8.4, 0.9, 11.7, 0.5, 3]];
+// ---- the structure (metres): side walls at ±XW, the back wall at ZB, the ceiling (joists' underside) at CH; three
+// diaphragm walls DT thick at DZ, each with an arch from pier to pier (piers PW wide), springing at SPR, rising RISE
+const XW = 7.2, ZB = 18.0, CH = 4.4, JD = 0.26, DT = 0.7, PW = 0.95, SPR = 2.1, RISE = 1.5;
+const DZ = [4.6, 9.2, 13.8];
+const AX = XW - PW, AR = (AX * AX + RISE * RISE) / (2 * RISE), AC = SPR + RISE - AR;   // the arch's circle
+const AY = X => AC + Math.sqrt(Math.max(0, AR * AR - X * X));
+const archPts = (n = 24) => { const o = [[-AX, 0]]; for (let k = 0; k <= n; k++) { const X = -AX + k / n * 2 * AX; o.push([X, AY(X)]); } o.push([AX, 0]); return o; };
+const LTS = [[0, 1.6, ZB - 0.6, 1.2, 6.5], [-5.4, 1.1, 11.4, 0.9, 4.5], [5.4, 0.5, 11.0, 0.9, 4.5], [-XW + 0.2, 1.4, 16.0, 0.5, 3.5], [XW - 0.2, 1.4, 16.0, 0.5, 3.5]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
-const warm = (X, Y, Z) => Math.min(1, LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.6) : 0); }, 0));
+const warm = (X, Y, Z) => Math.min(1, 0.22 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
-const crownY = (xa, xb, za, zb) => CAP + Math.max(xb - xa, zb - za) / 2 * 0.42;
+const STONE = mix(LIME, LIMED, 0.35), OAK = '#5a4028';
 
 // ======================================================================== FAR
 layer('far');
 raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
-// ---- the vault: groin cells over every bay, each of its four webs a plane of its own, lighter near the altar
-{
-  for (let zi = ZS.length - 2; zi >= 0; zi--) for (let xi = 0; xi < XS.length - 1; xi++) {
-    const xa = XS[xi], xb = XS[xi + 1], za = ZS[zi], zb = ZS[zi + 1], xm = (xa + xb) / 2, zm = (za + zb) / 2, top = crownY(xa, xb, za, zb);
-    const cr = [xm, top, zm], cs = [[xa, CAP, za], [xb, CAP, za], [xb, CAP, zb], [xa, CAP, zb]];
-    const tn = [0.2, 0.35, 0.1, 0.5];
-    for (let k = 0; k < 4; k++) { const p0 = cs[k], p1 = cs[(k + 1) % 4], mid = [(p0[0] + p1[0]) / 2, CAP + (k % 2 ? zb - za : xb - xa) / 2 * 0.32, (p0[2] + p1[2]) / 2]; const poly = [p0, mid, p1, cr].map(p => P(...p));
-      raw(cel(poly, { Z: zm, fill: C.lit(mix(LIME, '#0a0806', tn[k] * 0.6), Math.max(0.34, warm(xm, top, zm)), 0), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${f1(0.15 + tn[k] * 0.4)}"/>`);   // the webs: stone, a little candlelight reaching up even far from the lamps
-      for (let j = 1; j < 5; j++) { const u = j / 5, A = p0.map((v, i) => v + (cr[i] - v) * u), B = p1.map((v, i) => v + (cr[i] - v) * u), M = [(A[0] + B[0]) / 2 + (mid[0] - (p0[0] + p1[0]) / 2) * (1 - u), (A[1] + B[1]) / 2 + (mid[1] - CAP) * (1 - u) * 0.9, (A[2] + B[2]) / 2 + (mid[2] - (p0[2] + p1[2]) / 2) * (1 - u)]; raw(line([P(...A), P(...M), P(...B)], 0.6, INK, 0.4)); } }
-    for (const p of cs) raw(line([P(...p), P((p[0] + cr[0]) / 2, (CAP + top) / 2 + 0.2, (p[2] + cr[2]) / 2), P(...cr)], Math.max(0.8, K(zm) * 0.03), shade('#4a4236', xm, top, zm), 0.8));
+// ---- the ceiling between the diaphragms, far to near: boards running across, oak joists from wall to wall... no:
+// joists run along the hall (from one diaphragm to the next), the boards across them; seen from below
+const ceilingBay = (z0, z1) => {
+  const at = (s, t) => [-XW + s, CH + JD, z1 - t];
+  raw(`<path d="${pp([at(0, 0), at(2 * XW, 0), at(2 * XW, z1 - z0), at(0, z1 - z0)])}" fill="${shade(mix(OAK, '#2a1e12', 0.4), 0, CH, (z0 + z1) / 2)}"/>`);
+  for (let t = 0.35; t < z1 - z0; t += 0.35) raw(C.pl([P(...at(0, t)), P(...at(2 * XW, t))], Math.max(0.5, K(z1 - t) * 0.006), INK, 0.55));   // the boards' joints
+  // the joists: square oak beams under the boards, their sides lit on the side toward the hall's middle
+  for (let X = -XW + 0.6; X <= XW - 0.5; X += 1.1) {
+    const side = X < 0 ? 1 : -1, xa = X - 0.13, xb = X + 0.13;
+    raw(`<path d="${pp([[xa, CH, z1], [xb, CH, z1], [xb, CH, z0], [xa, CH, z0]])}" fill="${shade(OAK, X, CH, (z0 + z1) / 2)}" stroke="${INK}" stroke-width="0.8"/>`);
+    const xs = side > 0 ? xb : xa; raw(`<path d="${pp([[xs, CH, z1], [xs, CH + JD, z1], [xs, CH + JD, z0], [xs, CH, z0]])}" fill="${shade(mix(OAK, '#1a120a', 0.45), X, CH, (z0 + z1) / 2)}" stroke="${INK}" stroke-width="0.6"/>`);
+    raw(C.pl([P(X - 0.06, CH, z1), P(X - 0.06, CH, z0)], 0.8, '#8a6a48', 0.35));
   }
-  // the central boss over the lamp, and its iron ring
-  const bc = P(0, crownY(-3.3, 3.3, 10.6, 15.0), 12.8); raw(`<ellipse cx="${f1(bc[0])}" cy="${f1(bc[1])}" rx="${f1(K(12.8) * 0.28)}" ry="${f1(K(12.8) * 0.12)}" fill="${shade(LIME, 0, 3, 12.8)}" stroke="${INK}" stroke-width="1.4"/><ellipse cx="${f1(bc[0])}" cy="${f1(bc[1] + 3)}" rx="${f1(K(12.8) * 0.08)}" ry="${f1(K(12.8) * 0.04)}" fill="none" stroke="${INK}" stroke-width="2"/>`);
-}
-// ---- the back wall: ashlar, the altar's own recess and two founders' tombs, a candle niche each side of the altar
+};
+// ---- the back wall: ashlar to the ceiling; the apse with the altar; a tomb recess either side; candle niches
 {
   const at = (s, t) => [-XW + s, t, ZB];
-  raw(ashlar(at, 2 * XW, 4.2, shade(LIMED, 0, 1.5, ZB), { scale: 0.62, vary: 0.2, mortar: 0.62 }) + hatch3(at, 0, 2 * XW, 2.4, 4.2, 0.7, { op: 0.4, ragged: 0.3 }));
-  // a shallow apse-like recess behind the altar, its arch picked out, a faded painted cross on its back
-  const op = G.arch(-1.9, 1.9, 1.6, 'round', { n: 12 }); raw(`<path d="${pp(op.map(([x, y]) => [x, y, ZB]))}" fill="${shade(mix(LIMED, '#3a2a1e', 0.3), 0, 1.5, ZB)}" stroke="${INK}" stroke-width="1.6"/>` + G.ring(op, ZB - 0.03, 0.26, shade(mix(LIME, '#d8ccb0', 0.15), 0, 2, ZB), { v: 0.24 }));
-  raw(C.pl([P(0, 1.0, ZB), P(0, 3.0, ZB)], K(ZB) * 0.06, mix(RED, '#5a4a3a', 0.45), 0.55) + C.pl([P(-0.6, 2.4, ZB), P(0.6, 2.4, ZB)], K(ZB) * 0.06, mix(RED, '#5a4a3a', 0.45), 0.55));
-  raw(C.effigy(at, 0.5, 3.5, ZB, shade) + C.effigy(at, 2 * XW - 4.0, 3.5, ZB, shade));
-  // a votive stub or two on the floor before each founder, lit by whoever comes down here
-  for (const X of [-6.2, -7.4, 6.4, 7.2]) { const c = P(X, 0.0, ZB - 0.5); raw(C.candle(c[0], c[1], K(ZB) * (0.08 + R() * 0.06), K(ZB) * 0.028, { Z: ZB, gop: 0.35 })); }
-  for (const X of [-2.8, 2.8]) { const o = G.arch(X - 0.3, X + 0.3, 1.4, 'round', { n: 6 }).map(([x, y]) => P(x, Math.max(1.0, y), ZB)); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>` + S.soot((s, t) => [X - 0.35 + s, t, ZB - 0.01], 0, 0.7, 1.4, 2.4, { op: 0.45 })); const c = P(X, 1.02, ZB - 0.1); raw(C.candle(c[0], c[1], K(ZB) * 0.16, K(ZB) * 0.03, { Z: ZB })); }
+  const apse = G.arch(-2.0, 2.0, 1.9, 'round', { n: 14 });
+  const tombs = [[-6.2, -3.4], [3.4, 6.2]].map(([a, b]) => G.arch(a, b, 1.3, 'round', { n: 10 }));
+  raw(G.holedWall(ZB, -XW, XW, 0, CH + JD, [apse, ...tombs], shade(STONE, 0, 1.6, ZB), { ash: { scale: 0.62, vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.25, shadeOp: 0.25 }));
+  // the apse: its back wall (a half-round seen flat), painted with a faded cross; its arch ring and soffit
+  { const back = apse.map(([x, y]) => [x * 0.86, y * 0.97, ZB + 1.1]); raw(`<path d="${pp(back)}" fill="${shade(mix(STONE, '#4a3a2a', 0.3), 0, 1.6, ZB + 1)}" stroke="${INK}" stroke-width="1"/>`);
+    raw(G.soffit(apse, ZB, ZB + 1.1, shade(mix(LIMED, '#2a2218', 0.2), 0, 2.4, ZB)) + G.ring(apse, ZB - 0.03, 0.3, shade(mix(LIME, '#d8ccb0', 0.15), 0, 2.4, ZB), { v: 0.26 }));
+    raw(C.pl([P(0, 1.3, ZB + 1.1), P(0, 3.1, ZB + 1.1)], K(ZB) * 0.07, mix(RED, '#5a4a3a', 0.4), 0.55) + C.pl([P(-0.6, 2.6, ZB + 1.1), P(0.6, 2.6, ZB + 1.1)], K(ZB) * 0.07, mix(RED, '#5a4a3a', 0.4), 0.55)); }
+  // the tomb recesses: the founders lying on their chests
+  raw(C.effigy(at, 0.9, 2.9, ZB, shade) + C.effigy(at, 2 * XW - 3.8, 2.9, ZB, shade));
+  for (const X of [-2.7, 2.7]) { const o = G.arch(X - 0.3, X + 0.3, 1.5, 'round', { n: 6 }).map(([x, y]) => P(x, Math.max(1.1, y), ZB)); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>` + S.soot((s, t) => [X - 0.35 + s, t, ZB - 0.01], 0, 0.7, 1.5, 2.5, { op: 0.4 })); const c = P(X, 1.12, ZB - 0.1); raw(C.candle(c[0], c[1], K(ZB) * 0.16, K(ZB) * 0.03, { Z: ZB }) + glow(c[0], c[1] - 8, 70, 50, AMBER, 0.3)); }
 }
-// ---- the side walls: the left with a candle niche and a memorial tablet, the right with the third founder's tomb
+ceilingBay(DZ[2] + DT, ZB);
+// ---- the side walls, back to front: ashlar to the ceiling, a candle niche and a memorial slab in the far bay
+for (const sg of [-1, 1]) {
+  const X = sg * XW, at = (s, t) => [X, t, ZB - s];
+  raw(ashlar(at, ZB - 1.0, CH + JD, shade(STONE, X, 1.4, 12), { scale: 0.62, vary: 0.2, mortar: 0.62 }) + hatch3(at, 0, ZB - 1.0, 0, CH + JD, sg < 0 ? 0.8 : -0.8, { op: 0.3, ragged: 0.2 }));
+  { const cz = 16.0, o = G.arch(cz - 0.35, cz + 0.35, 1.55, 'round', { n: 6 }).map(([z, y]) => P(X, Math.max(1.2, y), z)); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>`); const c = P(X - sg * 0.1, 1.21, cz); raw(C.candle(c[0], c[1], K(cz) * 0.14, K(cz) * 0.03, { Z: cz }) + glow(c[0], c[1] - 8, 80, 60, AMBER, 0.3) + S.soot((s, t) => [X - sg * 0.01, t, cz + 0.4 - s], 0, 0.8, 1.7, 2.5, { op: 0.4 })); }
+  { const q = [P(X, 1.0, 14.9), P(X, 1.0, 15.2), P(X, 1.9, 15.2), P(X, 1.9, 14.9)].map(p => p); const L = (s, t) => [X, t, s]; const r = [P(...L(14.7, 1.0)), P(...L(15.5, 1.0)), P(...L(15.5, 1.9)), P(...L(14.7, 1.9))]; raw(cel(r, { Z: 15, fill: shade('#3a3632', X, 1.4, 15), band: 1.2 })); }
+}
+// ---- the diaphragm walls, far to near: each a solid wall across the hall with its arch cut through, the arch's
+// soffit (the underside, as thick as the wall), its voussoir ring, the piers' impost blocks; the ceiling bay in front
+for (let i = DZ.length - 1; i >= 0; i--) {
+  const z = DZ[i], op = archPts();
+  if (i < DZ.length - 1) ceilingBay(z + DT, DZ[i + 1]);
+  raw(G.holedWall(z, -XW, XW, 0, CH + JD, [op], shade(mix(STONE, '#d0c4a8', 0.06), 0, 2.6, z), { ash: { scale: 0.62, vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.0, shadeOp: 0 }));
+  raw(G.soffit(op, z, z + DT, shade(mix(STONE, '#2a2218', 0.3), 0, SPR + RISE, z)));
+  raw(G.ring(op, z - 0.03, 0.42, shade(mix(LIME, '#d8ccb0', 0.12), 0, SPR + RISE, z), { v: 0.24 }));
+  // the piers' inner faces (the arch's jambs, seen in depth) and an impost block where the arch springs
+  for (const sg of [-1, 1]) { const x = sg * AX;
+    raw(cel([P(x, 0, z), P(x, 0, z + DT), P(x, SPR, z + DT), P(x, SPR, z)], { Z: z, fill: shade(mix(STONE, '#2a2218', 0.35), x, 1, z), band: 1 }) + hatch3((s, t) => [x, t, z + s], 0, DT, 0, SPR, 0.8, { op: 0.35 }));
+    raw(cel([P(x + sg * 0.2, SPR - 0.2, z - 0.06), P(x - sg * 0.12, SPR - 0.2, z - 0.06), P(x - sg * 0.12, SPR, z - 0.06), P(x + sg * 0.2, SPR, z - 0.06)].map(q => q), { Z: z, fill: shade(mix(LIME, '#e0d4b8', 0.1), x, SPR, z), band: 1 }));
+    raw(cel([P(sg * XW, 0, z - 0.05), P(x - sg * 0.1, 0, z - 0.05), P(x - sg * 0.1, 0.25, z - 0.05), P(sg * XW, 0.25, z - 0.05)], { Z: z, fill: shade(mix(STONE, '#2a2218', 0.2), x, 0.1, z), band: 1 })); }
+  // the joists' ends resting on the wall's top, a stone string course under them
+  raw(C.pl([P(-XW, CH - 0.05, z - 0.02), P(XW, CH - 0.05, z - 0.02)], Math.max(1.4, K(z) * 0.05), shade(mix(LIME, '#e0d4b8', 0.1), 0, CH, z), 0.9) + C.pl([P(-XW, CH - 0.1, z - 0.02), P(XW, CH - 0.1, z - 0.02)], 1, INK, 0.6));
+}
+ceilingBay(1.0, DZ[0]);
+// ---- the floor: flags, the founders' slabs before the altar, a drain, old wax; light pooled under the candles
 {
-  const L = (s, t) => [-XW, t, ZB - s], Rw = (s, t) => [XW, t, ZB - s];
-  raw(ashlar(L, ZB - 5.5, 4.0, shade(LIMED, -XW, 1.4, 12), { scale: 0.62, vary: 0.2, mortar: 0.62 }) + hatch3(L, 0, ZB - 5.5, 0, 4, 0.8, { op: 0.35, ragged: 0.2 }));
-  raw(ashlar(Rw, ZB - 5.5, 4.0, shade(LIMED, XW, 1.4, 12), { scale: 0.62, vary: 0.2, mortar: 0.62 }) + hatch3(Rw, 0, ZB - 5.5, 0, 4, 0.8, { op: 0.5, ragged: 0.2 }) + hatch3(Rw, 0, ZB - 5.5, 0, 4, -0.7, { op: 0.35, ragged: 0.2 }));
-  raw(C.effigy(Rw, 3.2, 3.6, 13.5, shade));
-  { const c = P(8.5, 0, 11.7); raw(C.candle(c[0], c[1], K(11.7) * 0.1, K(11.7) * 0.03, { Z: 11.7, gop: 0.35 }) + glow(c[0], c[1] - 10, 80, 60, AMBER, 0.25)); }
-  // left: a candle niche and a slate memorial tablet with worn lettering
-  { const o = G.arch(5.6, 6.3, 1.65, 'round', { n: 6 }).map(([s, t]) => P(...L(s, Math.max(1.2, t)))); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>`); const c = P(-XW + 0.1, 1.22, ZB - 5.95); raw(C.candle(c[0], c[1], K(12.5) * 0.15, K(12.5) * 0.03, { Z: 12.5 }) + glow(c[0], c[1] - 8, 90, 70, AMBER, 0.3)); }
-  { const q = [P(...L(8.4, 1.0)), P(...L(10.0, 1.0)), P(...L(10.0, 1.9)), P(...L(8.4, 1.9))]; raw(cel(q, { Z: 9.5, fill: shade('#3a3632', -XW, 1.4, 9.5), band: 1.5 })); for (let k = 0; k < 4; k++) { let u = 8.6; while (u < 9.8) { const l = 0.06 + R() * 0.1; if (R() > 0.2) raw(C.pl([P(...L(u, 1.7 - k * 0.18)), P(...L(u + l, 1.7 - k * 0.18))], 1.1, '#8a8070', 0.5)); u += l + 0.04; } } }
+  raw(G.flags(-XW, XW, 1.2, ZB, '#4a4238', { size: 0.95, cracks: 3, vary: 0.12, fog: (c, Z) => shade(c, 0, 0, Z) }));
+  for (const [X, Z, k] of [[-1.3, 15.6, 'cross'], [0, 15.6, 'seal'], [1.3, 15.6, 'cross']]) raw(C.graveSlab(X, Z, 1.0, 1.9, k, shade));
+  { const g = [P(2.8, 0.006, 12.0), P(3.4, 0.006, 12.0), P(3.4, 0.006, 12.6), P(2.8, 0.006, 12.6)]; raw(`<path d="${p2(g)}" fill="#0a0806" stroke="${INK}" stroke-width="1.4"/>`); for (let k = 1; k < 5; k++) raw(C.pl([P(2.8 + k * 0.12, 0.007, 12.0), P(2.8 + k * 0.12, 0.007, 12.6)], 2, IRON)); }
+  raw(C.pool(0, ZB - 0.8, 3.4, AMBER, 0.1) + C.pool(-5.4, 11.4, 2.2, AMBER) + C.pool(5.4, 11.0, 2.2, AMBER));
+  raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.6, { op: 0.3, cross: true }));
 }
-// ---- the piers and the transverse arches on them, far to near
-for (const Z of [15.0, 10.6]) for (const X of [-3.3, 3.3]) raw(C.pier(X, Z, 0.55, SPR, shade(mix(LIME, '#2a2218', 0.15), X, 1, Z)));
-for (const Z of [15.0, 10.6]) for (let xi = 0; xi < XS.length - 1; xi++) { const xa = XS[xi] + 0.6, xb = XS[xi + 1] - 0.6; raw(C.roundArch((s, t) => [s, t, Z - 0.3], xa, xb, CAP, 0.36, shade(LIMED, (xa + xb) / 2, 3, Z), Z)); }
-// ---- the floor: slabs laid in a pattern (a border round the central bay, the founders' slabs in a row), drain, wax
-{
-  raw(G.flags(-XW, XW, 3.4, ZB, '#4a4238', { size: 0.9, cracks: 8, vary: 0.16, fog: (c, Z) => shade(c, 0, 0, Z) }));
-  for (const [X, Z, k] of [[-1.3, 12.0, 'cross'], [0, 12.0, 'seal'], [1.3, 12.0, 'cross'], [-1.3, 14.2, 'text'], [1.3, 14.2, 'text']]) raw(C.graveSlab(X, Z, 1.0, 1.9, k, shade));
-  // the border of darker stone round the central bay
-  raw(`<path d="${pp([[-3.3, 0.005, 10.6], [3.3, 0.005, 10.6], [3.3, 0.005, 15.0], [-3.3, 0.005, 15.0]])}" fill="none" stroke="${shade('#2a241c', 0, 0, 12)}" stroke-width="${f1(K(12) * 0.12)}"/>`);
-  // the drain grate: an iron grid in a square stone, the dark under it
-  { const g = [P(2.6, 0.006, 8.6), P(3.2, 0.006, 8.6), P(3.2, 0.006, 9.2), P(2.6, 0.006, 9.2)]; raw(`<path d="${p2(g)}" fill="#0a0806" stroke="${INK}" stroke-width="1.4"/>`); for (let k = 1; k < 5; k++) raw(C.pl([P(2.6 + k * 0.12, 0.007, 8.6), P(2.6 + k * 0.12, 0.007, 9.2)], 2, IRON)); }
-  // a puddle of old wax, pale and rippled, a stub sunk in it
-  { const c = P(-2.0, 0.006, 9.6), k = K(9.6), pts = C.blob(c[0], c[1], k * 0.45, k * 0.08, 14, 0.35); raw(C.fillS(pts, mix(WAX, '#5a4a3a', 0.35)) + C.inkS(pts, 1, 0.6) + C.pl([[c[0] - k * 0.25, c[1]], [c[0] + k * 0.1, c[1] - k * 0.015]], 1.2, mix(WAX, '#fff4dc', 0.2), 0.6) + C.candle(c[0] + k * 0.12, c[1] - 1, k * 0.06, k * 0.02, { Z: 9.6, out: true })); }
-  raw(C.pool(0, 17.2, 3.2, AMBER, 0.1) + C.pool(4.6, 9.0, 2.4, AMBER) + C.pool(-4.6, 8.9, 2.2, AMBER) + C.pool(-8.4, 12.5, 1.4, AMBER));
-  raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.7, { op: 0.35, cross: true }));
-}
-// ---- the altar: the brightest point
-raw(C.altar(0, 17.2, shade));
-// ---- the sanctuary lamp hanging from the boss, unlit
-{ const top = P(0, crownY(-3.3, 3.3, 10.6, 15.0), 12.8), c = P(0, 2.55, 12.8); raw(C.lamp(c[0], c[1], K(12.8) * 0.3, top[1] + 4)); }
-// ---- darkness: stepped veils, deep in the corners
-raw(C.veils(LTS, [[0.22, 1.5], [0.2, 1.05], [0.18, 0.75], [0.14, 0.5]]));
-raw(G.edges(MURK, { l: 200, r: 220, t: 110, steps: [0.2, 0.22, 0.24, 0.28] }));
+raw(C.altar(0, ZB - 0.4, shade));
+raw(C.veils(LTS, [[0.12, 1.6], [0.1, 1.1], [0.08, 0.75]]));
 
-// ======================================================================== MID: low things behind the fighters
+// ======================================================================== MID
 layer('mid');
-raw(C.rack(-4.6, 8.9, shade));
-raw(C.coil(-1.2, 8.0, shade));
-// the sexton's corner, his den: the handcart, the spade against the wall, a cage trap, a pile of sacks
-raw(C.spade(8.4, 10.6, shade) + C.sacks(7.4, 9.6, shade) + C.cart(5.6, 9.4, shade) + C.cage(6.9, 8.3, shade));
-// the sexton's own light on the floor by his cart: a cluster of candle ends stuck in their wax on a flag (lights the foes' side)
-{ const c = P(4.6, 0, 9.0), k = K(9.0); raw(glow(c[0], c[1] - k * 0.2, k * 1.1, k * 0.7, AMBER, 0.4)); for (const [dx, h] of [[-0.12, 0.16], [0.0, 0.24], [0.1, 0.12], [0.2, 0.19]]) { const q = P(4.6 + dx, 0, 9.0 + dx * 0.4); raw(C.candle(q[0], q[1], k * h, k * 0.035, { Z: 9 })); } }
+// the votive candle rack against the left wall; the sexton's corner against the right, his candle ends burning
+raw(C.rack(-5.6, 11.6, shade));
+raw(C.spade(6.8, 12.4, shade) + C.sacks(6.0, 12.0, shade) + C.cart(4.8, 11.6, shade) + C.cage(6.2, 10.6, shade));
+{ const c = P(5.4, 0, 11.0), k = K(11.0); raw(glow(c[0], c[1] - k * 0.2, k * 1.0, k * 0.6, AMBER, 0.35)); for (const [dx, h] of [[-0.12, 0.16], [0.0, 0.24], [0.1, 0.12], [0.2, 0.19]]) { const q = P(5.4 + dx, 0, 11.0 + dx * 0.4); raw(C.candle(q[0], q[1], k * h, k * 0.035, { Z: 11 })); } }
 
 // ======================================================================== FORE
 layer('fore');
-raw(C.column(-10, 96, H, '#16110c') + C.column(W - 92, W + 10, H, '#16110c'));
-raw(C.pl([[96, 150], [150, 150]], 6, INK) + C.pl([[96, 150], [150, 150]], 3, '#2a2420') + C.censer(146, 150, 120));
-raw(C.pl([[W - 92, 120], [W - 140, 120]], 6, INK) + C.pl([[W - 92, 120], [W - 140, 120]], 3, '#2a2420') + C.censer(W - 136, 120, 104));
-// cobwebs draped in the two upper corners, from the columns
-raw(C.cornerWeb(96, 0, 120, 1) + C.cornerWeb(W - 92, 0, 110, -1));
-
+raw(G.edges('#0d0a07', { l: 110, r: 110, t: 30 }));
+raw(C.cornerWeb(100, 0, 110, 1) + C.cornerWeb(W - 100, 0, 100, -1));
+raw(C.hangLantern(W - 250, -10, 130, true));
 C.write(OUT, ROOM);
