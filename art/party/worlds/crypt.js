@@ -415,8 +415,10 @@ function votiveSkull() {
   // cranium centre (art review 2026-12-03): 2.6R from vertex to menton, taller than wide; a real midface (nasal
   // aperture and maxilla between the orbit and the teeth); a straight zygomatic arch and a separate vertical ramus
   const gy = f.o.groundY, SC = [298, 336], R = 98;
-  const Fk = (pts) => pts.map(([u, v, k]) => k ? [SC[0] + u * R, SC[1] + v * R, 1] : [SC[0] + u * R, SC[1] + v * R]);
-  const at = (u, v) => [SC[0] + u * R, SC[1] + v * R];
+  // the vault above the brow is drawn a little low (Cole: a shorter forehead): everything above v = 0 is pressed down
+  const vz = (v) => v < 0 ? v * 0.84 : v;
+  const Fk = (pts) => pts.map(([u, v, k]) => k ? [SC[0] + u * R, SC[1] + vz(v) * R, 1] : [SC[0] + u * R, SC[1] + vz(v) * R]);
+  const at = (u, v) => [SC[0] + u * R, SC[1] + vz(v) * R];
   const CON = at(-0.39, 0.58), JA = 0.1;                                // the condyle (jaw hinge) and how far it hangs open
   const J = (pts) => Fk(pts).map(q => q.length > 2 ? [...add(CON, rot(sub(q, CON), JA)), 1] : add(CON, rot(sub(q, CON), JA)));
   f.joint('skull', SC).joint('jaw', CON, 'skull').joint('candles', at(0, -0.95), 'skull').joint('mane', at(-0.7, -0.2), 'skull').joint('flare', at(-0.7, 0.1), 'skull');
