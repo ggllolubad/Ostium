@@ -801,7 +801,7 @@ func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 	return b
 
 ## A bar (HP, stress) as liquid in an engraved channel that seeps in when the screen opens, value written over it.
-func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> void:
+func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> Label:
 	const BH := 26.0
 	screen.add_child(InkBar.make("stress" if fill == "bar_violet" else "hp", pos, Vector2(w, BH), frac, true, fill != "bar_violet" and frac <= 0.0))
 	var l := _lbl(text, pos + Vector2(0, 1), Vector2(w, BH), 17, UiStyle.font_sc, UiStyle.HI)
@@ -809,6 +809,7 @@ func _tbar(pos: Vector2, w: float, frac: float, fill: String, text: String) -> v
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_outline_color", UiStyle.INK)
 	l.add_theme_constant_override("outline_size", 4)
+	return l
 
 ## A texture laid on the current screen, scaled to the box.
 func _tex(path: String, pos: Vector2, sz: Vector2) -> TextureRect:
@@ -2005,6 +2006,9 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 		after.call())
 	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
 
+## The Camp (2026-12-04: rows of identical small buttons over empty parchment). Each hero's row offers only what
+## applies to them, greyed when it would do nothing or cannot be paid; hovering a treatment shows its result on that
+## hero's bars ("34 -> 48"). The chapter house's services stand beneath as four tiles with their icons.
 func show_waypoint() -> void:
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
@@ -2020,23 +2024,67 @@ func show_waypoint() -> void:
 		_oval(h, Vector2(L + 16, y + 10), 82, false)
 		_lbl(h.name, Vector2(L + 114, y + 12), Vector2(330, 28), 22, UiStyle.font_sc, UiStyle.INK)
 		_lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].subclasses[h.subclass] if h.subclass != "" else Data.HEROES[h.key].name, h.level], Vector2(L + 114, y + 42), Vector2(330, 24), 17, UiStyle.font_it, UiStyle.BROWN)
-		_tbar(Vector2(L + 114, y + 76), 160, float(h.hp) / Run.max_hp(h), "bar_red", "%d / %d" % [int(h.hp), Run.max_hp(h)])
-		_tbar(Vector2(L + 284, y + 76), 140, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
+		var mhp := Run.max_hp(h)
+		var hp_l := _tbar(Vector2(L + 114, y + 76), 160, float(h.hp) / mhp, "bar_red", "%d / %d" % [int(h.hp), mhp])
+		var st_l := _tbar(Vector2(L + 284, y + 76), 140, float(h.stress) / 100.0, "bar_violet", "Stress %d" % int(h.stress))
 		if h.injuries.size() > 0:
 			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
 		var bx := SHEET_R - 16 - 2 * 320 - 12
 		who = _owner(h)
-		_btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
-		_btn("Respite: -40 stress, lift Dread \u00b7 %d" % Run.price(15), Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _toast(Run.respite(hh)); show_waypoint())
-		_btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
-		_btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
+		var dread: int = h.deck.count("dread")
+		var heal := _btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
+		heal.disabled = int(h.hp) >= mhp or Run.r.gold < Run.price(20)
+		_preview_on(heal, hp_l, "%d \u2192 %d" % [int(h.hp), mhp], "%d / %d" % [int(h.hp), mhp])
+		var rest := _btn("Respite: -40 stress%s \u00b7 %d gold" % [", lift Dread" if dread > 0 else "", Run.price(15)], Vector2(bx + 332, y + 14), Vector2(320, 42), func(): _toast(Run.respite(hh)); show_waypoint())
+		rest.disabled = (int(h.stress) <= 0 and dread == 0) or Run.r.gold < Run.price(15)
+		_preview_on(rest, st_l, "Stress %d \u2192 %d" % [int(h.stress), max(0, int(h.stress) - 40)], "Stress %d" % int(h.stress))
+		if h.injuries.size() > 0:
+			var tg := _btn("Treat injury \u00b7 %d gold" % Run.price(35), Vector2(bx, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, false)); show_waypoint())
+			tg.disabled = Run.r.gold < Run.price(35)
+			var tm := _btn("Treat injury \u00b7 1 medicine", Vector2(bx + 332, y + 62), Vector2(320, 42), func(): _toast(Run.treat_injury(hh, true)); show_waypoint())
+			tm.disabled = int(Run.r.supplies.medicine) <= 0
 		y += 130
 	who = 1
-	_btn("Forge: set runes", Vector2(L, FOOT_Y + 2), Vector2(240, 52), show_forge)
-	_btn("Market", Vector2(L + 252, FOOT_Y + 2), Vector2(200, 52), func(): show_merchant())
-	_btn("Strike a card \u00b7 %d" % Run.price(50), Vector2(L + 464, FOOT_Y + 2), Vector2(260, 52), func(): _pick_removal(Run.price(50), show_waypoint))
-	_btn("The company", Vector2(L + 736, FOOT_Y + 2), Vector2(200, 52), show_roster)
+	# the chapter house's services: four tiles under the company, each with its icon and what it is for
+	var ty: float = max(float(y) + 12.0, 600.0)
+	_section("In the chapter house", Vector2(L, ty), W)
+	var tiles := [["The Forge", "Set runes into your gear", "n_forge", show_forge],
+		["The Market", "Buy cards, wares and supplies", "n_merchant", func(): show_merchant()],
+		["Strike a Card", "Remove one card from a deck \u00b7 %d gold" % Run.price(50), "cull", func(): _pick_removal(Run.price(50), show_waypoint)],
+		["The Company", "Decks, gear, talents and injuries", "n_camp", show_roster]]
+	var tw := (W - 3 * 16.0) / 4.0
+	for i in tiles.size():
+		var t: Array = tiles[i]
+		_tile(String(t[0]), String(t[1]), String(t[2]), Vector2(L + i * (tw + 16.0), ty + 44), Vector2(tw, 110), t[3])
 	_go("Leave the Camp", Vector2(SHEET_R - 300, FOOT_Y - 2), Vector2(300, 58), func(): _done_node(""))
+
+## While `b` is hovered, the bar label `l` shows `ahead` (the treatment's result); back to `now` after.
+func _preview_on(b: Button, l: Label, ahead: String, now: String) -> void:
+	if b.disabled:
+		return
+	b.mouse_entered.connect(func(): if is_instance_valid(l): l.text = ahead)
+	b.mouse_exited.connect(func(): if is_instance_valid(l): l.text = now)
+
+## A service tile: its icon at the left, the name in small capitals, a line of what it is for.
+func _tile(title: String, sub: String, icon_id: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
+	var b := _btn(title, pos, sz, cb)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color(0, 0, 0, 0))
+	var ic := UiStyle.icon_rect(icon_id, Vector2(18, (sz.y - 56) / 2), 56)
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(ic)
+	var tl := UiStyle.label(title, 22, UiStyle.font_sc, UiStyle.INK)
+	tl.position = Vector2(86, 22)
+	tl.size = Vector2(sz.x - 96, 30)
+	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(tl)
+	var sl := UiStyle.label(sub, 16, UiStyle.font_it, UiStyle.BROWN)
+	sl.position = Vector2(86, 54)
+	sl.size = Vector2(sz.x - 96, 44)
+	sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(sl)
+	return b
 
 func show_forge() -> void:
 	_writ("The Forge", "Set runes into gear sockets. A set rune stays for the run.", "", "forge")

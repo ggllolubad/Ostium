@@ -149,6 +149,7 @@ func _initialize() -> void:
 									break
 								k += 1
 				"shrine": ui.show_shrine()
+				"waypoint": ui.show_waypoint()
 				"fieldcamp": ui.show_field_camp()
 				"upgrade": ui._pick_upgrade(Run.r.heroes[0], ui.show_map)
 				"forge": ui.show_forge()
