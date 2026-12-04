@@ -43,10 +43,14 @@ const NX0 = 168, NX1 = 432, NY0 = 46, NY1 = 352, NS = 190;   // niche: sides, ap
 const niche = (inset) => {
   const x0 = NX0 + inset, x1 = NX1 - inset, cx = (x0 + x1) / 2, w = (x1 - x0) / 2, h = NS - NY0 - inset * 0.6;
   const Rr = (w * w + h * h) / (2 * w), cl = x0 + Rr, cr = x1 - Rr, at = Math.atan2(h, cx - cl);
-  const pts = [[x0, NY1]];
+  // the jambs as points every 12 px, so the ink's wobble cannot bow them into hanging cords (art critic 2026-12-04)
+  const pts = [];
+  for (let y = NY1; y > NS; y -= 12) pts.push([x0, y]);
+  const arcAt = pts.length;
   for (let i = 0; i <= 20; i++) { const a = Math.PI + (at - Math.PI) * i / 20; pts.push([cl + Rr * Math.cos(a), NS - Rr * Math.sin(a)]); }
   for (let i = 0; i <= 20; i++) { const a = (Math.PI - at) * (1 - i / 20); pts.push([cr + Rr * Math.cos(a), NS - Rr * Math.sin(a)]); }
-  pts.push([x1, NY1]);
+  for (let y = NS + 12; y <= NY1; y += 12) pts.push([x1, y]);
+  pts.arc = pts.slice(arcAt, arcAt + 42);
   return pts;
 };
 const outerN = niche(0), innerN = niche(22);
@@ -56,7 +60,7 @@ raw(`<path d="${S.p2(innerN)}" fill="#120e0a"/>`);
 // the niche's back: a soft warm falloff from below, so the saint stands out of the dark
 raw(glow(300, 330, 150, 220, AMBER, 0.12));
 // voussoir joints on the reveal
-for (let i = 1; i < 12; i++) { const a = outerN[Math.round(i / 12 * (outerN.length - 1))], b = innerN[Math.round(i / 12 * (innerN.length - 1))]; raw(C.pl([a, b], 1.1, INK, 0.7)); }
+for (let i = 1; i < 12; i++) { const A = outerN.arc, B = innerN.arc, a = A[Math.round(i / 12 * (A.length - 1))], b = B[Math.round(i / 12 * (B.length - 1))]; raw(C.pl([a, b], 1.1, INK, 0.7)); }
 raw(C.inkS(outerN, 2.2) + C.inkS(innerN, 1.6));
 // ---- the saint: robed, a veil over the head, hands folded at the breast, the face a smooth blank oval
 {
@@ -83,9 +87,9 @@ raw(C.inkS(outerN, 2.2) + C.inkS(innerN, 1.6));
     raw(`<path d="M${cx + x0 + 4},${y0 + 10} Q${cx + (x0 + x1) / 2 + 6},${(y0 + y1) / 2} ${cx + x1 + w + 3},${y1}" stroke="#f0e2c0" stroke-width="1.2" fill="none" opacity="0.35"/>`);
   }
   // the veil's edge round the face, and the face: an oval with nothing on it, catching the light
-  raw(`<ellipse cx="${cx + 1}" cy="${top + 34}" rx="22" ry="30" fill="#2a241c" stroke="${INK}" stroke-width="1.4"/>`);
   raw(`<ellipse cx="${cx + 2}" cy="${top + 36}" rx="16" ry="24" fill="${lit(LIME, cx, top + 60, 1.2, 380)}" stroke="${INK}" stroke-width="1.2"/>`);
-  raw(`<path d="M${cx - 10},${top + 26} Q${cx - 14},${top + 40} ${cx - 8},${top + 54}" stroke="#1c1610" stroke-width="5" fill="none" opacity="0.12"/>`);
+  raw(`<path d="M${cx - 22},${top + 44} Q${cx - 22},${top + 2} ${cx + 1},${top} Q${cx + 24},${top + 2} ${cx + 24},${top + 44} Q${cx + 12},${top + 16} ${cx + 1},${top + 14} Q${cx - 10},${top + 16} ${cx - 22},${top + 44} Z" fill="#1c1610" opacity="0.55"/>`);   // the hood's shadow over the brow
+  for (let gx = cx - 10; gx <= cx + 12; gx += 4) raw(`<path d="M${gx},${top + 16} L${gx + 0.5},${top + 62}" stroke="#1c1610" stroke-width="0.8" opacity="0.3"/>`);   // the veil, thin as gauze, over the face
   // the veil's fall over the shoulders: two curved hems
   raw(`<path d="M${cx - 38},${top + 68} Q${cx},${top + 94} ${cx + 38},${top + 68}" stroke="${INK}" stroke-width="1.6" fill="none"/>`);
   raw(`<path d="M${cx - 50},${top + 92} Q${cx},${top + 124} ${cx + 50},${top + 92}" stroke="${INK}" stroke-width="1.2" fill="none" opacity="0.7"/>`);
@@ -93,8 +97,8 @@ raw(C.inkS(outerN, 2.2) + C.inkS(innerN, 1.6));
   const sl = `M${cx - 44},${top + 150} Q${cx - 24},${top + 128} ${cx - 2},${top + 136} L${cx - 2},${top + 152} Q${cx - 24},${top + 150} ${cx - 44},${top + 166} Z`;
   const sr = `M${cx + 44},${top + 150} Q${cx + 24},${top + 128} ${cx + 2},${top + 136} L${cx + 2},${top + 152} Q${cx + 24},${top + 150} ${cx + 44},${top + 166} Z`;
   raw(`<path d="${sl}" fill="${lit('#5e5646', cx - 20, top + 150, 0.9)}" stroke="${INK}" stroke-width="1.4"/><path d="${sr}" fill="${lit(LIMED, cx + 20, top + 150, 1.0, 380)}" stroke="${INK}" stroke-width="1.4"/>`);
-  raw(`<path d="M${cx - 8},${top + 138} Q${cx - 9},${top + 116} ${cx},${top + 104} Q${cx + 9},${top + 116} ${cx + 8},${top + 138} Z" fill="${lit(LIME, cx, top + 120, 1.15, 380)}" stroke="${INK}" stroke-width="1.3"/>`);
-  raw(`<path d="M${cx},${top + 106} L${cx},${top + 137}" stroke="${INK}" stroke-width="0.9" opacity="0.7"/>`);
+  raw(`<path d="M${cx - 11},${top + 140} Q${cx - 12},${top + 118} ${cx - 3},${top + 104} Q${cx},${top + 100} ${cx + 3},${top + 104} Q${cx + 12},${top + 118} ${cx + 11},${top + 140} Z" fill="${lit(LIME, cx, top + 120, 1.15, 380)}" stroke="${INK}" stroke-width="1.3"/>`);
+  raw(`<path d="M${cx},${top + 104} L${cx},${top + 139} M${cx - 5},${top + 112} L${cx - 6},${top + 136} M${cx + 5},${top + 112} L${cx + 6},${top + 136}" stroke="${INK}" stroke-width="0.8" opacity="0.6"/>`);   // palm to palm, the fingers
   raw(`<path d="${body}" fill="none" stroke="${INK}" stroke-width="2"/>`);
   // the plinth under the feet, its front lit
   raw(cel([[cx - 88, hem], [cx + 88, hem], [cx + 94, hem + 18], [cx - 94, hem + 18]], { Z: 2, fill: lit(LIMED, cx, hem, 1.0), band: 2 }));
@@ -114,7 +118,8 @@ raw(C.inkS(outerN, 2.2) + C.inkS(innerN, 1.6));
     const hgt = 14 + R() * 26, out = kind === 0 && R() < 0.7;
     raw(C.candle(x, 356, hgt, 5 + R() * 2, { Z: 2, out, gop: 0.22 }));
   }
-  for (const x of [140, 214, 392, 446]) raw(C.pl([[x, 378], [x + 1, 386 + R() * 8]], 3, '#e8d8b0', 0.75));   // wax runs over the step's lip
+  for (const x of [140, 214, 392, 446]) raw(C.pl([[x, 364], [x + 0.5, 372 + R() * 6]], 2.2, '#d8c8a0', 0.8));   // wax runs down the step's face
+  raw(`<rect x="100" y="380" width="400" height="10" fill="#0a0806" opacity="0.5"/>`);   // the step's shadow on the floor
 }
 // ---- the font: a stone bowl on a short column, brimming with black water that holds the light
 {
@@ -124,21 +129,19 @@ raw(C.inkS(outerN, 2.2) + C.inkS(innerN, 1.6));
   raw(cel([[cx - 70, 500], [cx + 70, 500], [cx + 80, 524], [cx - 80, 524]], { Z: 1.5, fill: lit('#5e5444', cx, 512, 1.0), band: 3 }));
   // the bowl: its outer face under the rim
   const bowl = arc(cx, ty, rx, ry, 0, Math.PI).concat(arc(cx, ty + 4, rx * 0.62, 56, Math.PI, 0).map(p => [p[0], p[1]]));
-  const bowlFace = [[cx - rx, ty]].concat(arc(cx, ty + 2, rx * 0.66, 58, Math.PI, 0)).concat([[cx + rx, ty]]).concat(arc(cx, ty, rx, ry, 0, Math.PI));
+  const bowlFace = arc(cx, ty, rx, 60, Math.PI, 0).concat(arc(cx, ty, rx, ry, 0, Math.PI));
   raw(cel(bowlFace, { Z: 1.5, fill: lit('#7a6e58', cx + 40, ty + 30, 1.2), band: 4, tex: 'url(#mottle)', texOp: 0.4 }));
   raw(`<path d="${S.p2(bowlFace)}" fill="${S.hatchA(1.5)}" opacity="0.3"/>`);
+  raw(C.inkS(bowlFace, 2));   // inked before the rim, so its line cannot cut into the basin
   // the rim, then the water inside it: black, a little blue at the edge, the candle's reflection a broken amber streak
   const rim = arc(cx, ty, rx, ry, 0, Math.PI * 2, 48);
   raw(`<path d="${S.p2(rim)}" fill="${lit('#8a7e66', cx, ty, 1.2)}" stroke="${INK}" stroke-width="2"/>`);
   const water = arc(cx, ty + 2, rx - 12, ry - 7, 0, Math.PI * 2, 48);
   raw(`<path d="${S.p2(water)}" fill="#07090c"/>`);
   raw(`<ellipse cx="${cx}" cy="${ty + 2}" rx="${rx - 14}" ry="${ry - 9}" fill="none" stroke="#2a3a48" stroke-width="2" opacity="0.6"/>`);
-  for (const [dx, w, o] of [[-34, 26, 0.75], [-28, 18, 0.55], [-38, 12, 0.4]]) raw(`<ellipse cx="${cx + dx}" cy="${ty + 4 + (w < 20 ? 6 : 0)}" rx="${w / 2}" ry="2.2" fill="#f0b860" opacity="${o}"/>`);
-  raw(`<ellipse cx="${cx + 40}" cy="${ty + 1}" rx="40" ry="5" fill="none" stroke="#3a4a58" stroke-width="1" opacity="0.5"/>`);
-  raw(`<ellipse cx="${cx + 40}" cy="${ty + 1}" rx="22" ry="3" fill="none" stroke="#3a4a58" stroke-width="0.8" opacity="0.5"/>`);
-  raw(C.inkS(bowlFace, 2));
-  // a drip falling into it from somewhere above, and its ring on the water (where the ripples above spread from)
-  raw(`<ellipse cx="${cx + 40}" cy="${ty - 34}" rx="1.6" ry="3.2" fill="#8aa0b0" opacity="0.7"/>`);
+  // the step candles mirrored in the black water: thin upright streaks, each broken once
+  for (const x of [204, 226, 380, 402]) raw(`<ellipse cx="${x}" cy="${ty - 6}" rx="1.3" ry="4" fill="#f0b860" opacity="0.55"/><ellipse cx="${x}" cy="${ty + 3}" rx="1.1" ry="2.4" fill="#f0b860" opacity="0.3"/>`);
+
 }
 // ---- a low candle on the floor at the left, the main light, its glow and a long shadow of the font to the right
 raw(C.candle(96, 500, 30, 8, { Z: 1, gop: 0.5 }));

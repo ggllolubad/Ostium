@@ -1913,7 +1913,7 @@ func _magnify(cv: UiCard) -> void:
 		var hgt := UiCard.H * MAGNIFY
 		var r := cv.get_global_rect()
 		var x := r.end.x + 14.0 if r.end.x + 14.0 + w < 1560.0 else r.position.x - 14.0 - w
-		var y := clampf(r.get_center().y - hgt / 2.0, 30.0, 1000.0 - 30.0 - hgt)
+		var y := clampf(r.get_center().y - hgt / 2.0, 172.0, 1000.0 - 30.0 - hgt)   # below the writ's title and line
 		m.position = Vector2(x, y) - screen.global_position
 		m.base_y = m.position.y
 		m.z_index = 60

@@ -29,7 +29,8 @@ layer('far');
   raw(`<path d="M0,176 C80,160 140,150 220,162 C300,174 360,150 440,146 C520,142 560,158 600,152 L600,${H} L0,${H} Z" fill="#14120f"/>`);
   // a broken tower on the far rise, black against the sky
   raw(`<path d="M470,146 L470,104 L478,98 L482,108 L490,100 L494,146 Z" fill="#0f0d0b"/>`);
-  raw(`<path d="M0,206 C90,196 200,200 300,204 C420,208 520,198 600,204 L600,${H} L0,${H} Z" fill="#221c15"/>`);
+  const near = `M0,206 C90,196 200,200 300,204 C420,208 520,198 600,204 L600,${H} L0,${H} Z`;
+  raw(`<path d="${near}" fill="#221c15"/><path d="${near}" fill="${S.hatchA(2.6)}" opacity="0.35"/>`);
   raw(glow(FX, FY + 10, 300, 90, AMBER, 0.3));
   // grass tufts in ink, lit near the fire
   for (let i = 0; i < 60; i++) { const x = R() * W, y = 208 + R() * 84; const c = lit('#3a3020', x, y, 1.4); raw(C.pl([[x, y], [x - 2 + R() * 4, y - 5 - R() * 6]], 1, c, 0.8)); }
@@ -53,13 +54,15 @@ raw(`<path d="M${FX},${FY - 40} C${FX - 6},${FY - 80} ${FX + 20},${FY - 120} ${F
   // packs: a satchel and a sack by the left roll
   raw(cel([[92, 236], [116, 230], [122, 258], [96, 262]], { Z: 2, fill: lit('#4a3826', 106, 248), band: 2 }) + C.inkS([[92, 236], [116, 230], [122, 258], [96, 262]], 1.4));
   raw(`<path d="M520,262 C516,236 534,226 548,236 C560,246 556,262 548,268 Z" fill="${lit('#6a5a40', 536, 250)}" stroke="${INK}" stroke-width="1.5"/><path d="M532,232 L540,226" stroke="${INK}" stroke-width="1.4"/>`);
-  // a spear planted upright at the left with a cloak hung on it
-  raw(C.pl([[64, 270], [72, 120]], 3, '#2a2016') + `<path d="M72,120 L68,104 L76,104 Z" fill="#8a8a86" stroke="${INK}" stroke-width="1"/>`);
-  raw(`<path d="M58,136 Q72,128 86,136 L92,214 Q76,222 58,212 Z" fill="${lit('#3a2e3a', 72, 180, 1.0)}" stroke="${INK}" stroke-width="1.5"/>`);
-  raw(`<path d="M66,140 L64,210 M78,140 L80,214" stroke="${INK}" stroke-width="0.9" opacity="0.5"/>`);
-  raw(`<path d="M86,138 L91,212" stroke="#e08a3a" stroke-width="2" opacity="0.6"/><path d="M60,212 Q76,220 92,214" stroke="#e08a3a" stroke-width="1.6" fill="none" opacity="0.5"/>`);   // the fire on its edge
-  // a sword stuck point down at the right, its blade catching the fire
-  raw(C.pl([[452, 262], [456, 186]], 3.6, lit('#9a9a92', 454, 220, 1.3)) + C.pl([[440, 192], [470, 190]], 3, '#3a3026') + C.pl([[456, 190], [457, 170]], 3, '#3a2a1c') + `<circle cx="457" cy="167" r="3.5" fill="#6a5a3a" stroke="${INK}" stroke-width="0.8"/>`);
+  // a spear planted upright at the left, a crosspiece lashed to it, a ragged cloak hung over that
+  raw(`<path d="M72,120 L67,102 L77,102 Z" fill="#b0aca0" stroke="${INK}" stroke-width="1"/>`);
+  raw(C.pl([[72, 120], [70, 136]], 3, '#5a4630') + C.pl([[52, 136], [92, 134]], 2.4, '#5a4630'));
+  raw(`<path d="M54,136 L90,134 Q96,170 94,206 L88,212 L84,204 L78,214 L72,206 L66,215 L60,206 L56,210 Q50,170 54,136 Z" fill="${lit('#4a3a44', 72, 180, 1.2)}" stroke="${INK}" stroke-width="1.5"/>`);
+  raw(`<path d="M64,140 L62,206 M78,138 L80,210" stroke="${INK}" stroke-width="0.9" opacity="0.5"/>`);
+  raw(`<path d="M91,140 Q96,172 94,206" stroke="#e08a3a" stroke-width="2" fill="none" opacity="0.6"/>`);   // the fire on its edge
+  raw(C.pl([[67, 212], [64, 270]], 3, '#5a4630'));   // the shaft below the cloak, into the ground
+  // a sword stuck point down between the fire and the right bedroll, its blade catching the fire
+  raw(C.pl([[366, 252], [369, 184]], 3.6, lit('#9a9a92', 368, 220, 1.3)) + C.pl([[355, 188], [383, 186]], 3, '#3a3026') + C.pl([[369, 186], [370, 168]], 3, '#3a2a1c') + `<circle cx="370" cy="165" r="3.5" fill="#6a5a3a" stroke="${INK}" stroke-width="0.8"/>`);
 }
 // ---- the fire: a ring of stones, split logs, the flames, a pot on an iron tripod over them, sparks
 {
