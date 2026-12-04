@@ -36,6 +36,8 @@ def src(path):
     if path not in _cache:
         if path.startswith("asset:"):
             p = os.path.join(config.GAME_AUDIO_DIR, path[6:])
+        elif path.startswith("2015/"):   # the 2015 Sonniss bundle sits beside the GDC 2026 one
+            p = os.path.join(os.path.dirname(LIB.rstrip("/")), path)
         else:
             p = LIB + path
         _cache[path] = dsp.load(p)

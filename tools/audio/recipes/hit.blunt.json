@@ -3,7 +3,7 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 81,
- "note": "Round 8: every take built like your 4-star blunt_01 (same thud, pitched within half a semitone of it).",
+ "note": "Your kept blunt thud with a deep wet body hit under it (takes 1-2); takes 3-4 also crack bone.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
@@ -80,6 +80,62 @@
      "hz": 6500
     }
    ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav",
+   "gain_db": -6,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.004,
+   "region": [
+    0.0722,
+    0.3722
+   ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - flesh and bone crunch - hard - 5.wav",
+   "gain_db": -11,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 700
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.01,
+   "region": [
+    0.4123,
+    0.5523
+   ],
+   "only": [
+    2,
+    3
+   ]
   }
  ],
  "chain": [
@@ -95,7 +151,7 @@
  "lufs": -19.5,
  "locked": true,
  "kept": [
-  "blunt_03",
-  "blunt_04"
- ]
+  "blunt_03"
+ ],
+ "by": "sfx2015"
 }

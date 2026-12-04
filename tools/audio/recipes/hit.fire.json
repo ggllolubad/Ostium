@@ -21,15 +21,15 @@
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.05,
-     "decay": 0.4,
+     "hold": 0.04,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    0.7,
-    1.3
+    0.8307,
+    1.2307
    ]
   },
   {
@@ -48,13 +48,13 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.3,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": "hit:*",
-   "len": 0.4,
+   "len": 0.28,
    "hit0": 10
   },
   {
@@ -77,14 +77,42 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.25,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    0.25,
-    0.7
+    0.2873,
+    0.6873
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "region": "slice:5:170",
+   "len": 0.35,
+   "gain_db": -5,
+   "pitch": [
+    1,
+    3
+   ],
+   "start": 0.015,
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 2500
+    },
+    {
+     "fx": "lpf",
+     "hz": 12000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25,
+     "curve": 1.5
+    }
    ]
   }
  ],
@@ -108,7 +136,12 @@
    "dry": 1.0
   }
  ],
- "tail": 0.3,
- "max_len": 0.9,
- "fade_out": 0.08
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "fire_04"
+ ],
+ "by": "sfx2015"
 }

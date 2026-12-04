@@ -21,15 +21,15 @@
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.05,
-     "decay": 0.45,
+     "hold": 0.04,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    2.3,
-    3.3
+    2.5494,
+    2.9494
    ]
   },
   {
@@ -48,13 +48,13 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.3,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": "hit:*",
-   "len": 0.5
+   "len": 0.28
   },
   {
    "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Distortion_02_IMA_Death Whistle Samples.wav",
@@ -73,7 +73,7 @@
     },
     {
      "fx": "env",
-     "attack": 0.2,
+     "attack": 0.01,
      "hold": 0.0,
      "decay": 0.05,
      "curve": 1.5
@@ -81,8 +81,8 @@
    ],
    "start": 0.0,
    "region": [
-    0.3,
-    0.9
+    0.4987,
+    0.8987
    ]
   }
  ],
@@ -106,7 +106,12 @@
    "dry": 1.0
   }
  ],
- "tail": 0.3,
- "max_len": 0.9,
- "fade_out": 0.08
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "void_01"
+ ],
+ "by": "sfx2015"
 }

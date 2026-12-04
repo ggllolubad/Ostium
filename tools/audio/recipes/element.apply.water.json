@@ -2,57 +2,77 @@
  "event": "element.apply.water",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Water course stacks land: a small tell.",
+ "seed": 55,
  "lufs": -21,
+ "note": "Redo: a small clean drop, a single plip and a bubble.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "src": "2015/Soundopolis - Water 01/Splash_Dive_Fienup_002.wav",
    "gain_db": 0,
    "pitch": [
-    3,
-    7
+    2,
+    4
    ],
    "chain": [
     {
-     "fx": "hpf",
-     "hz": 500
+     "fx": "lpf",
+     "hz": 5000
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.01,
-     "decay": 0.18,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.3
-  },
-  {
-   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
-   "gain_db": -10,
-   "pitch": [
-    4,
-    7
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 800
-    },
-    {
-     "fx": "env",
-     "attack": 0.02,
-     "hold": 0.05,
+     "hold": 0.03,
      "decay": 0.12,
      "curve": 1.5
     }
    ],
    "start": 0.0,
-   "region": "slice:0.2:3.8",
-   "len": 0.25
+   "regions": [
+    [
+     12.3546,
+     12.5346
+    ],
+    [
+     12.3546,
+     12.5346
+    ]
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Underwater/Underwater_Bubbles_Fienup_026.wav",
+   "gain_db": -4,
+   "pitch": [
+    2,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "regions": [
+    [
+     1.0806,
+     1.3306
+    ],
+    [
+     1.8764,
+     2.1264
+    ],
+    [
+     2.6969,
+     2.9469
+    ]
+   ]
   }
  ],
  "chain": [
@@ -76,6 +96,11 @@
   }
  ],
  "tail": 0.3,
- "max_len": 0.5,
- "fade_out": 0.08
+ "max_len": 0.45,
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "water_01"
+ ],
+ "by": "sfx2015"
 }

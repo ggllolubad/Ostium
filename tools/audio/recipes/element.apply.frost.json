@@ -84,5 +84,9 @@
  ],
  "tail": 0.3,
  "max_len": 0.5,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "frost_03"
+ ]
 }

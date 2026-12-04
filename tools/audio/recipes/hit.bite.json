@@ -2,233 +2,173 @@
  "event": "hit.bite",
  "bus": "sfx",
  "variants": 4,
- "seed": 101,
- "note": "Round 9, built a new way: like a film creature bite, out of separate parts instead of one chewing recording. A snarl or breath, then the jaws clamping (a deep mechanical clack plus a bone crack), then the crunch. Takes 1-2 lead with a snarl; takes 3-4 skip the snarl and add flesh tearing after the clamp. Tell me which direction is closer.",
+ "seed": 215,
+ "note": "Bite rebuilt from the 2015 crunch and gore libraries: a real mouth-closing bite on crusty bread pitched down into big jaws, a bone crack and a dull flesh thud on the clamp, a short wet crunch after. No snarl.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAHmn_Violent Humanoid Creature Exhale Short 4_SNDBTS_VB-SE.wav",
-   "region": [
-    0.0,
-    0.2
-   ],
-   "only": [
-    0
-   ],
-   "gain_db": -5,
+   "src": "2015/Mattia Cellotto - Crunch Mode/Bread,Curst,Bite,Mouth,Close,Chew,Crunch,Various21.wav",
+   "gain_db": 0,
    "pitch": [
-    -5,
+    -6,
     -4
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 90
+     "hz": 50
     },
     {
-     "fx": "lpf",
-     "hz": 6000
-    },
-    {
-     "fx": "env",
-     "attack": 0.02,
-     "hold": 0.08,
-     "decay": 0.1
-    }
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/CREABeast_Creature Werewolf Growl Menacing Monstrous 06_ESM_HALG.wav",
-   "region": [
-    0.2,
-    0.42
-   ],
-   "only": [
-    1
-   ],
-   "gain_db": -5,
-   "pitch": [
-    -3,
-    -2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 90
-    },
-    {
-     "fx": "lpf",
-     "hz": 6000
+     "fx": "lowshelf",
+     "hz": 150,
+     "db": 3
     },
     {
      "fx": "env",
-     "attack": 0.02,
-     "hold": 0.1,
-     "decay": 0.1
+     "attack": 0,
+     "hold": 0.07,
+     "decay": 0.15,
+     "curve": 1.5
     }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.6447,
+     0.8847
+    ],
+    [
+     0.6447,
+     0.8447
+    ],
+    [
+     0.1389,
+     0.3589
+    ],
+    [
+     0.6447,
+     0.8847
+    ]
    ]
   },
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
    "region": [
-    0.0,
-    0.25
+    0.012,
+    0.2
    ],
-   "start": 0.13,
+   "gain_db": -6,
    "pitch": [
-    -4,
-    -2
+    -3,
+    -1
    ],
+   "start": 0.0,
    "chain": [
     {
-     "fx": "width",
-     "amount": 0.2
-    },
-    {
      "fx": "hpf",
-     "hz": 110
-    },
-    {
-     "fx": "hpf",
-     "hz": 70
-    },
-    {
-     "fx": "peak",
-     "hz": 220,
-     "db": 3,
-     "q": 0.9
+     "hz": 150
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.05,
-     "decay": 0.15
+     "hold": 0.03,
+     "decay": 0.1,
+     "curve": 1.5
     }
    ]
   },
   {
-   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "region": "hit:*",
-   "hit0": 3,
-   "len": 0.14,
-   "start": 0.131,
+   "src": "2015/Mattia Cellotto - Crunch Mode/Leeks,Break,Bone,Crack,Body,Arm13.wav",
    "gain_db": -5,
    "pitch": [
-    -7,
-    -5
+    -3,
+    -1
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 250
-    },
-    {
-     "fx": "lpf",
-     "hz": 6000
+     "hz": 500
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.1
+     "decay": 0.09,
+     "curve": 1.5
     }
+   ],
+   "start": 0.008,
+   "regions": [
+    [
+     0.2922,
+     0.4122
+    ],
+    [
+     0.3631,
+     0.4831
+    ],
+    [
+     0.2922,
+     0.4122
+    ],
+    [
+     0.2922,
+     0.4122
+    ]
    ]
   },
   {
-   "src": "Sonniss GDC 2026/344 Audio - Dinosaurs Vol. 2/ANMLRept_Dinosaur Eating Meat 01_344 Audio_Dinosaurs Vol 2.wav",
-   "region": [
-    0.665,
-    1.08
-   ],
-   "start": 0.15,
-   "gain_db": -4,
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - soft - 4.wav",
+   "gain_db": -3,
    "pitch": [
     -4,
     -2
    ],
    "chain": [
     {
-     "fx": "trim",
-     "db": -12,
-     "tail": false
-    },
-    {
-     "fx": "hpf",
-     "hz": 180
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.1,
-     "decay": 0.25
-    }
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Velcro/OBJTape_VelcroRip29_InMotionAudio_Velcro.wav",
-   "region": "hit:*",
-   "len": 0.28,
-   "only": [
-    2,
-    3
-   ],
-   "start": 0.17,
-   "gain_db": -7,
-   "pitch": [
-    -12,
-    -9
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 200
-    },
-    {
      "fx": "lpf",
-     "hz": 5000
-    },
-    {
-     "fx": "env",
-     "attack": 0.005,
-     "hold": 0.08,
-     "decay": 0.18
-    }
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "region": "every:3.0:0",
-   "sub": "hit:1",
-   "len": 0.4,
-   "takes": [
-    3
-   ],
-   "start": 0.13,
-   "gain_db": -9,
-   "pitch": [
-    -2,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "trim",
-     "db": -14,
-     "tail": false
-    },
-    {
-     "fx": "hpf",
-     "hz": 80
-    },
-    {
-     "fx": "lpf",
-     "hz": 1500
+     "hz": 900
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.04,
-     "decay": 0.16
+     "decay": 0.18,
+     "curve": 1.5
     }
+   ],
+   "start": 0.004,
+   "region": [
+    0.072,
+    0.322
    ]
+  },
+  {
+   "src": "2015/Timothy McHugh - Gorification [HD]/gore - flesh and bone crunch wet - hard - 4.wav",
+   "gain_db": -11,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.06,
+     "decay": 0.14,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.07,
+   "region": "slice:0.66:1.1",
+   "len": 0.24
   }
  ],
  "chain": [
@@ -236,10 +176,15 @@
    "fx": "comp",
    "thresh": -18,
    "ratio": 3,
-   "attack": 6,
+   "attack": 5,
    "release": 70
   }
  ],
- "max_len": 0.55,
- "fade_out": 0.1
+ "max_len": 0.42,
+ "fade_out": 0.12,
+ "locked": true,
+ "kept": [
+  "bite_03"
+ ],
+ "by": "sfx2015"
 }

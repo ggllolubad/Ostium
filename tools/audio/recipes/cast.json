@@ -2,36 +2,46 @@
  "event": "cast",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Casting with no element: a rising shimmer.",
+ "seed": 53,
  "lufs": -19,
+ "note": "Redo, no element: takes 1-2 a soft rising sweep that lands in a light chord; takes 3-4 a reversed bell shimmer drawn in and let go with a gentle whoosh.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, energy flow, astonishment-001.wav",
+   "src": "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav",
    "gain_db": 0,
    "pitch": [
-    -1,
-    1
+    -2,
+    0
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
     },
     {
      "fx": "env",
-     "attack": 0.3,
-     "hold": 0.1,
-     "decay": 0.15,
+     "attack": 0.4,
+     "hold": 0.2,
+     "decay": 0.1,
      "curve": 1.5
     }
    ],
    "start": 0.0,
-   "region": "slice:2:18",
-   "len": 0.7
+   "region": [
+    0.35,
+    1.2
+   ],
+   "only": [
+    0,
+    1
+   ]
   },
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
    "gain_db": -8,
    "pitch": [
     -2,
@@ -40,20 +50,93 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 500
+     "hz": 400
     },
     {
      "fx": "env",
-     "attack": 0.2,
-     "hold": 0.1,
-     "decay": 0.2,
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.6,
+   "region": [
+    0.7,
+    1.4
+   ],
+   "only": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "gain_db": 0,
+   "pitch": [
+    -6,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.3,
+     "hold": 0.2,
+     "decay": 0.05,
      "curve": 1.5
     }
    ],
    "start": 0.0,
+   "region": "slice:2:60",
+   "len": 0.6,
+   "only": [
+    2,
+    3
+   ]
+  },
+  {
+   "src": "2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 06.wav",
+   "gain_db": -6,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 5000
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.15,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.45,
    "region": [
-    0.0,
-    0.8
+    0.25,
+    0.85
+   ],
+   "only": [
+    2,
+    3
    ]
   }
  ],
@@ -78,6 +161,11 @@
   }
  ],
  "tail": 0.3,
- "max_len": 0.9,
- "fade_out": 0.08
+ "max_len": 0.95,
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "cast_02"
+ ],
+ "by": "sfx2015"
 }

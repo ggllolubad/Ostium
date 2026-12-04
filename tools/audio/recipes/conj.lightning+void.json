@@ -2,16 +2,48 @@
  "event": "conj.lightning+void",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Conjunction of lightning and void: both elements' hits over a heavy impact.",
+ "seed": 41,
  "lufs": -14,
+ "note": "Discharge: all the stored charge let go at once: one huge close thunder crack driven through a deep blast.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "src": "2015/Soundopolis - Natures Fury_Thunder/Thunder_Crack_Fienup_016.wav",
    "gain_db": 0,
    "pitch": [
-    -1,
-    2
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 40
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.7,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     9.7073,
+     10.7073
+    ],
+    [
+     12.8542,
+     13.8542
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "gain_db": -2,
+   "pitch": [
+    -3,
+    -1
    ],
    "chain": [
     {
@@ -33,11 +65,37 @@
    ]
   },
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
-   "gain_db": -4,
+   "src": "2015/Mechanical Wave - Sci-Fi-Invaders/Heavy Magical Explosion_SI 03.wav",
+   "gain_db": -5,
    "pitch": [
-    0,
-    2
+    -4,
+    -2
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.1,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.7693,
+    1.6693
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "gain_db": -9,
+   "pitch": [
+    -2,
+    0
    ],
    "chain": [
     {
@@ -57,135 +115,34 @@
     0.0,
     0.7
    ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
-   "gain_db": -2,
-   "pitch": [
-    -2,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 90
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.45,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.04,
-   "region": [
-    2.3,
-    3.3
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
-   "gain_db": -6,
-   "pitch": [
-    -3,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 150
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.02,
-     "decay": 0.3,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.04,
-   "region": "hit:*",
-   "len": 0.5
-  },
-  {
-   "src": "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
-   "gain_db": -13,
-   "pitch": [
-    -1,
-    1
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 80
-    },
-    {
-     "fx": "lpf",
-     "hz": 1200
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.6,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.2,
-    1.2
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
-   "gain_db": -15,
-   "pitch": [
-    -2,
-    2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 400
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.8,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.7,
-    1.8
-   ]
   }
  ],
  "chain": [
   {
    "fx": "hpf",
-   "hz": 70
+   "hz": 45
   },
   {
    "fx": "comp",
    "thresh": -18,
    "ratio": 3,
    "attack": 3,
-   "release": 80
+   "release": 90
   },
   {
    "fx": "reverb",
-   "room": 0.4,
+   "room": 0.35,
    "damp": 0.5,
-   "wet": 0.12,
+   "wet": 0.14,
    "dry": 1.0
   }
  ],
- "tail": 0.3,
- "max_len": 1.5,
- "fade_out": 0.08
+ "tail": 0.4,
+ "max_len": 1.3,
+ "fade_out": 0.15,
+ "locked": true,
+ "kept": [
+  "lightning_void_01"
+ ],
+ "by": "sfx2015"
 }

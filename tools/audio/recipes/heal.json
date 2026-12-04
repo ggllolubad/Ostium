@@ -2,21 +2,53 @@
  "event": "heal",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Healing: a soft rising shimmer.",
+ "seed": 57,
  "lufs": -20,
+ "note": "Redo: takes 1-2 small bells tapped softly over a warm low glow; takes 3-4 a reversed bell shimmer opening into a gentle chord.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/GAMEMisc_Magic Creation 23_CB Sounddesign_APPlicable Sounds.wav",
+   "src": "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
    "gain_db": 0,
    "pitch": [
-    -2,
-    0
+    -6,
+    -4
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 300
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.08,
+     "hold": 0.3,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:2:60",
+   "len": 1.0,
+   "only": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav",
+   "gain_db": -7,
+   "pitch": [
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 2500
     },
     {
      "fx": "env",
@@ -29,33 +61,80 @@
    "start": 0.0,
    "region": [
     0.0,
-    1.1
+    1.0
+   ],
+   "only": [
+    0,
+    1
    ]
   },
   {
-   "src": "Sonniss GDC 2026/CB_Sounddesign - Applicable Sounds - Organic UI and Building Games SFX/UIMisc_Kalimba 3 Up_CB Sounddesign_APPlicable Sounds.wav",
-   "gain_db": -8,
+   "src": "Sonniss GDC 2026/Epic Stock Media - Strange Game Ambient Loops 3/MAGShim_Shimmer Loop Small Bell Metal Taps_ESM_SGA3.wav",
+   "gain_db": -2,
    "pitch": [
-    -3,
-    -1
+    -6,
+    -4
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 400
+     "hz": 600
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "reverse"
     },
     {
      "fx": "env",
-     "attack": 0,
+     "attack": 0.3,
      "hold": 0.05,
-     "decay": 0.4,
+     "decay": 0.05,
      "curve": 1.5
     }
    ],
    "start": 0.0,
+   "region": "slice:2:60",
+   "len": 0.4,
+   "only": [
+    2,
+    3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
+   "gain_db": -4,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.2,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.35,
    "region": [
-    0.0,
-    0.55
+    0.7,
+    1.6
+   ],
+   "only": [
+    2,
+    3
    ]
   }
  ],
@@ -81,5 +160,10 @@
  ],
  "tail": 0.3,
  "max_len": 1.1,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "heal_02"
+ ],
+ "by": "sfx2015"
 }

@@ -2,60 +2,133 @@
  "event": "element.volatile",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Volatile course: an unstable crackle.",
+ "seed": 56,
  "lufs": -20,
+ "note": "Redo: unstable, about to go: a fizzing fuse with sharp little pops snapping out of it.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "src": "2015/Soundopolis - Foley Plus_Full/Sizzle_Frying Pan_Fienup_001.wav",
    "gain_db": 0,
    "pitch": [
-    0,
+    1,
     3
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 400
+     "hz": 2000
+    },
+    {
+     "fx": "lpf",
+     "hz": 11000
+    },
+    {
+     "fx": "env",
+     "attack": 0.02,
+     "hold": 0.2,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": "slice:1:23",
+   "len": 0.45
+  },
+  {
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
+   "gain_db": -2,
+   "pitch": [
+    2,
+    5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.2,
+     "decay": 0.05,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": [
-    0.6,
-    0.95
+   "start": 0.08,
+   "regions": [
+    [
+     0.1557,
+     0.2357
+    ],
+    [
+     0.5459,
+     0.6259
+    ],
+    [
+     0.8683,
+     0.9483
+    ]
    ]
   },
   {
-   "src": "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "src": "2015/Eiravaein Works - Crepitus/Crepitus,fingers,flex,pop,snap,crack,singles,variety.M.wav",
    "gain_db": -4,
    "pitch": [
-    1,
+    3,
+    6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
+   "regions": [
+    [
+     1.1999,
+     1.2799
+    ],
+    [
+     1.5428,
+     1.6228
+    ]
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "gain_db": -10,
+   "pitch": [
+    2,
     4
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 700
+     "hz": 1500
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.2,
+     "decay": 0.04,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.3,
-   "hit0": 30
+   "start": 0.32,
+   "regions": [
+    [
+     1.2419,
+     1.3119
+    ]
+   ]
   }
  ],
  "chain": [
@@ -80,5 +153,10 @@
  ],
  "tail": 0.3,
  "max_len": 0.5,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "volatile_01"
+ ],
+ "by": "sfx2015"
 }

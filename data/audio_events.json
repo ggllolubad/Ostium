@@ -795,8 +795,7 @@
    "desc": "physical hit by mace, hammer, club, staff or fist: a solid thud (the striker's weapon class; heavy hits play lower and louder)",
    "tier": 1,
    "files": [
-    "hit/blunt/blunt_03.wav",
-    "hit/blunt/blunt_04.wav"
+    "hit/blunt/blunt_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -808,15 +807,14 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "final",
-   "recipe_hash": "5917c6c7df"
+   "recipe_hash": "f795a7d6d4"
   },
   "hit.blade": {
    "bus": "SFX",
    "desc": "physical hit by sword, axe or cleaver: a cutting hit (the striker's weapon class; heavy hits play lower and louder)",
    "tier": 1,
    "files": [
-    "hit/blade/blade_01.wav",
-    "hit/blade/blade_03.wav"
+    "hit/blade/blade_04.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -828,7 +826,7 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "final",
-   "recipe_hash": "b8a18e2e45"
+   "recipe_hash": "70ff80fe3e"
   },
   "hit.pierce": {
    "bus": "SFX",
@@ -875,30 +873,7 @@
    "desc": "physical hit by jaws and fangs: a crunching bite (the striker's weapon class; heavy hits play lower and louder)",
    "tier": 1,
    "files": [
-    "hit/bite/bite_01.wav",
-    "hit/bite/bite_02.wav",
-    "hit/bite/bite_03.wav",
-    "hit/bite/bite_04.wav"
-   ],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "hit.physical",
-   "status": "rendered",
-   "recipe_hash": "2477a58370"
-  },
-  "hit.lash": {
-   "bus": "SFX",
-   "desc": "physical hit by whip, chain or tentacle: a snapping lash (the striker's weapon class; heavy hits play lower and louder)",
-   "tier": 1,
-   "files": [
-    "hit/lash/lash_01.wav",
-    "hit/lash/lash_02.wav"
+    "hit/bite/bite_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -910,7 +885,26 @@
    "cooldown": 0.03,
    "fallback": "hit.physical",
    "status": "final",
-   "recipe_hash": "d849721ef7"
+   "recipe_hash": "87b965dbde"
+  },
+  "hit.lash": {
+   "bus": "SFX",
+   "desc": "physical hit by whip, chain or tentacle: a snapping lash (the striker's weapon class; heavy hits play lower and louder)",
+   "tier": 1,
+   "files": [
+    "hit/lash/lash_01.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "hit.physical",
+   "status": "final",
+   "recipe_hash": "b78d70907d"
   },
   "hit.blocked": {
    "bus": "SFX",
@@ -950,9 +944,6 @@
    "desc": "fire damage landing",
    "tier": 1,
    "files": [
-    "hit/fire/fire_01.wav",
-    "hit/fire/fire_02.wav",
-    "hit/fire/fire_03.wav",
     "hit/fire/fire_04.wav"
    ],
    "vol_db": 0.0,
@@ -963,18 +954,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "33840955be"
+   "status": "final",
+   "recipe_hash": "8a198e9c3d"
   },
   "hit.frost": {
    "bus": "SFX",
    "desc": "frost damage landing",
    "tier": 1,
    "files": [
-    "hit/frost/frost_01.wav",
-    "hit/frost/frost_02.wav",
-    "hit/frost/frost_03.wav",
-    "hit/frost/frost_04.wav"
+    "hit/frost/frost_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -984,17 +972,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "edb7225a10"
+   "status": "final",
+   "recipe_hash": "597427bf2b"
   },
   "hit.lightning": {
    "bus": "SFX",
    "desc": "lightning damage landing",
    "tier": 1,
    "files": [
-    "hit/lightning/lightning_01.wav",
-    "hit/lightning/lightning_02.wav",
-    "hit/lightning/lightning_03.wav",
     "hit/lightning/lightning_04.wav"
    ],
    "vol_db": 0.0,
@@ -1005,18 +990,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "3ed484cc8a"
+   "status": "final",
+   "recipe_hash": "871c227e3e"
   },
   "hit.water": {
    "bus": "SFX",
    "desc": "water damage landing",
    "tier": 1,
    "files": [
-    "hit/water/water_01.wav",
-    "hit/water/water_02.wav",
-    "hit/water/water_03.wav",
-    "hit/water/water_04.wav"
+    "hit/water/water_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1026,18 +1008,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "666645cb36"
+   "status": "final",
+   "recipe_hash": "845d43352f"
   },
   "hit.toxin": {
    "bus": "SFX",
    "desc": "toxin damage landing",
    "tier": 1,
    "files": [
-    "hit/toxin/toxin_01.wav",
-    "hit/toxin/toxin_02.wav",
-    "hit/toxin/toxin_03.wav",
-    "hit/toxin/toxin_04.wav"
+    "hit/toxin/toxin_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1047,18 +1026,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "2273cfca3c"
+   "status": "final",
+   "recipe_hash": "19736cb8db"
   },
   "hit.void": {
    "bus": "SFX",
    "desc": "void damage landing",
    "tier": 1,
    "files": [
-    "hit/void/void_01.wav",
-    "hit/void/void_02.wav",
-    "hit/void/void_03.wav",
-    "hit/void/void_04.wav"
+    "hit/void/void_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1068,8 +1044,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "5b43adf02d"
+   "status": "final",
+   "recipe_hash": "0b0fba8c96"
   },
   "block.gain": {
    "bus": "SFX",
@@ -1104,9 +1080,7 @@
    "desc": "gaining Ward (holy/arcane hum)",
    "tier": 1,
    "files": [
-    "ward/gain/gain_01.wav",
     "ward/gain/gain_02.wav",
-    "ward/gain/gain_03.wav",
     "ward/gain/gain_04.wav"
    ],
    "vol_db": 0.0,
@@ -1117,7 +1091,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "f09f8f0518"
   },
   "ward.negate": {
@@ -1125,10 +1099,7 @@
    "desc": "Ward negating course stacks",
    "tier": 2,
    "files": [
-    "ward/negate/negate_01.wav",
-    "ward/negate/negate_02.wav",
-    "ward/negate/negate_03.wav",
-    "ward/negate/negate_04.wav"
+    "ward/negate/negate_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1138,7 +1109,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "821aa80ae4"
   },
   "dodge": {
@@ -1202,10 +1173,7 @@
    "desc": "healing",
    "tier": 1,
    "files": [
-    "heal/heal_01.wav",
-    "heal/heal_02.wav",
-    "heal/heal_03.wav",
-    "heal/heal_04.wav"
+    "heal/heal_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1215,8 +1183,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "6982941677"
+   "status": "final",
+   "recipe_hash": "62e539a137"
   },
   "stress.gain": {
    "bus": "SFX",
@@ -1321,10 +1289,7 @@
    "desc": "an action fizzles",
    "tier": 2,
    "files": [
-    "fizzle/fizzle_01.wav",
-    "fizzle/fizzle_02.wav",
-    "fizzle/fizzle_03.wav",
-    "fizzle/fizzle_04.wav"
+    "fizzle/fizzle_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1334,7 +1299,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "fb4448ea13"
   },
   "stun": {
@@ -1384,10 +1349,7 @@
    "desc": "fire course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/fire/fire_01.wav",
-    "element/apply/fire/fire_02.wav",
-    "element/apply/fire/fire_03.wav",
-    "element/apply/fire/fire_04.wav"
+    "element/apply/fire/fire_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1397,7 +1359,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "78621e41bb"
   },
   "element.apply.frost": {
@@ -1405,10 +1367,7 @@
    "desc": "frost course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/frost/frost_01.wav",
-    "element/apply/frost/frost_02.wav",
-    "element/apply/frost/frost_03.wav",
-    "element/apply/frost/frost_04.wav"
+    "element/apply/frost/frost_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1418,7 +1377,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "8fd664bc27"
   },
   "element.apply.lightning": {
@@ -1426,9 +1385,6 @@
    "desc": "lightning course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/lightning/lightning_01.wav",
-    "element/apply/lightning/lightning_02.wav",
-    "element/apply/lightning/lightning_03.wav",
     "element/apply/lightning/lightning_04.wav"
    ],
    "vol_db": 0.0,
@@ -1439,7 +1395,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "e494f2baf5"
   },
   "element.apply.water": {
@@ -1447,10 +1403,7 @@
    "desc": "water course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/water/water_01.wav",
-    "element/apply/water/water_02.wav",
-    "element/apply/water/water_03.wav",
-    "element/apply/water/water_04.wav"
+    "element/apply/water/water_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1460,17 +1413,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "7bc1f77ad2"
+   "status": "final",
+   "recipe_hash": "b3241a392a"
   },
   "element.apply.toxin": {
    "bus": "SFX",
    "desc": "toxin course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/toxin/toxin_01.wav",
-    "element/apply/toxin/toxin_02.wav",
-    "element/apply/toxin/toxin_03.wav",
     "element/apply/toxin/toxin_04.wav"
    ],
    "vol_db": 0.0,
@@ -1481,7 +1431,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "727d081ea8"
   },
   "element.apply.void": {
@@ -1489,10 +1439,7 @@
    "desc": "void course stacks land on a unit",
    "tier": 1,
    "files": [
-    "element/apply/void/void_01.wav",
-    "element/apply/void/void_02.wav",
-    "element/apply/void/void_03.wav",
-    "element/apply/void/void_04.wav"
+    "element/apply/void/void_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1502,18 +1449,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "53571a2b26"
+   "status": "final",
+   "recipe_hash": "0a54b611ad"
   },
   "element.volatile": {
    "bus": "SFX",
    "desc": "Volatile course lands (crackle)",
    "tier": 2,
    "files": [
-    "element/volatile/volatile_01.wav",
-    "element/volatile/volatile_02.wav",
-    "element/volatile/volatile_03.wav",
-    "element/volatile/volatile_04.wav"
+    "element/volatile/volatile_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1523,8 +1467,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "98e3b7134e"
+   "status": "final",
+   "recipe_hash": "f6c3690e7f"
   },
   "conj": {
    "bus": "SFX",
@@ -1552,10 +1496,7 @@
    "desc": "Conjunction: Thermal Shock (fire + frost)",
    "tier": 1,
    "files": [
-    "conj/fire_frost/fire_frost_01.wav",
-    "conj/fire_frost/fire_frost_02.wav",
-    "conj/fire_frost/fire_frost_03.wav",
-    "conj/fire_frost/fire_frost_04.wav"
+    "conj/fire_frost/fire_frost_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1565,18 +1506,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "95e6dd4f3d"
+   "status": "final",
+   "recipe_hash": "648c5b9be8"
   },
   "conj.fire+lightning": {
    "bus": "SFX",
    "desc": "Conjunction: Plasma (fire + lightning)",
    "tier": 1,
    "files": [
-    "conj/fire_lightning/fire_lightning_01.wav",
-    "conj/fire_lightning/fire_lightning_02.wav",
-    "conj/fire_lightning/fire_lightning_03.wav",
-    "conj/fire_lightning/fire_lightning_04.wav"
+    "conj/fire_lightning/fire_lightning_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1586,17 +1524,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "5dda4297e3"
+   "status": "final",
+   "recipe_hash": "54bb2ea8d4"
   },
   "conj.fire+water": {
    "bus": "SFX",
    "desc": "Conjunction: Scald (fire + water)",
    "tier": 1,
    "files": [
-    "conj/fire_water/fire_water_01.wav",
-    "conj/fire_water/fire_water_02.wav",
-    "conj/fire_water/fire_water_03.wav",
     "conj/fire_water/fire_water_04.wav"
    ],
    "vol_db": 0.0,
@@ -1607,18 +1542,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "80f542825d"
+   "status": "final",
+   "recipe_hash": "9bc50c6d0d"
   },
   "conj.fire+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Combust (fire + toxin)",
    "tier": 1,
    "files": [
-    "conj/fire_toxin/fire_toxin_01.wav",
-    "conj/fire_toxin/fire_toxin_02.wav",
-    "conj/fire_toxin/fire_toxin_03.wav",
-    "conj/fire_toxin/fire_toxin_04.wav"
+    "conj/fire_toxin/fire_toxin_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1628,8 +1560,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "933685161d"
+   "status": "final",
+   "recipe_hash": "bb999a7ac4"
   },
   "conj.fire+void": {
    "bus": "SFX",
@@ -1650,16 +1582,13 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "84a95474af"
+   "recipe_hash": "d09e4edc50"
   },
   "conj.frost+lightning": {
    "bus": "SFX",
    "desc": "Conjunction: Lockdown (frost + lightning)",
    "tier": 1,
    "files": [
-    "conj/frost_lightning/frost_lightning_01.wav",
-    "conj/frost_lightning/frost_lightning_02.wav",
-    "conj/frost_lightning/frost_lightning_03.wav",
     "conj/frost_lightning/frost_lightning_04.wav"
    ],
    "vol_db": 0.0,
@@ -1670,17 +1599,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "88e4c8de3e"
+   "status": "final",
+   "recipe_hash": "35d8432987"
   },
   "conj.frost+water": {
    "bus": "SFX",
    "desc": "Conjunction: Freeze (frost + water)",
    "tier": 1,
    "files": [
-    "conj/frost_water/frost_water_01.wav",
-    "conj/frost_water/frost_water_02.wav",
-    "conj/frost_water/frost_water_03.wav",
     "conj/frost_water/frost_water_04.wav"
    ],
    "vol_db": 0.0,
@@ -1691,18 +1617,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "9398fdd0f7"
+   "status": "final",
+   "recipe_hash": "9007772196"
   },
   "conj.frost+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Cryo-rot (frost + toxin)",
    "tier": 1,
    "files": [
-    "conj/frost_toxin/frost_toxin_01.wav",
-    "conj/frost_toxin/frost_toxin_02.wav",
-    "conj/frost_toxin/frost_toxin_03.wav",
-    "conj/frost_toxin/frost_toxin_04.wav"
+    "conj/frost_toxin/frost_toxin_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1712,18 +1635,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "155f0ac3a0"
+   "status": "final",
+   "recipe_hash": "1bef25073b"
   },
   "conj.frost+void": {
    "bus": "SFX",
    "desc": "Conjunction: Absolute Zero (frost + void)",
    "tier": 1,
    "files": [
-    "conj/frost_void/frost_void_01.wav",
-    "conj/frost_void/frost_void_02.wav",
-    "conj/frost_void/frost_void_03.wav",
-    "conj/frost_void/frost_void_04.wav"
+    "conj/frost_void/frost_void_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1733,18 +1653,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "82ac4929a3"
+   "status": "final",
+   "recipe_hash": "cfc041a527"
   },
   "conj.lightning+water": {
    "bus": "SFX",
    "desc": "Conjunction: Electrocute (lightning + water)",
    "tier": 1,
    "files": [
-    "conj/lightning_water/lightning_water_01.wav",
-    "conj/lightning_water/lightning_water_02.wav",
-    "conj/lightning_water/lightning_water_03.wav",
-    "conj/lightning_water/lightning_water_04.wav"
+    "conj/lightning_water/lightning_water_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1754,17 +1671,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "731e6cd5fe"
+   "status": "final",
+   "recipe_hash": "2b3ffc6a0e"
   },
   "conj.lightning+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Neurotoxin (lightning + toxin)",
    "tier": 1,
    "files": [
-    "conj/lightning_toxin/lightning_toxin_01.wav",
-    "conj/lightning_toxin/lightning_toxin_02.wav",
-    "conj/lightning_toxin/lightning_toxin_03.wav",
     "conj/lightning_toxin/lightning_toxin_04.wav"
    ],
    "vol_db": 0.0,
@@ -1775,18 +1689,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "ce2c033ea4"
+   "status": "final",
+   "recipe_hash": "a428bd4924"
   },
   "conj.lightning+void": {
    "bus": "SFX",
    "desc": "Conjunction: Discharge (lightning + void)",
    "tier": 1,
    "files": [
-    "conj/lightning_void/lightning_void_01.wav",
-    "conj/lightning_void/lightning_void_02.wav",
-    "conj/lightning_void/lightning_void_03.wav",
-    "conj/lightning_void/lightning_void_04.wav"
+    "conj/lightning_void/lightning_void_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1796,17 +1707,14 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "004caf3135"
+   "status": "final",
+   "recipe_hash": "f408711a38"
   },
   "conj.toxin+water": {
    "bus": "SFX",
    "desc": "Conjunction: Toxic Pool (toxin + water)",
    "tier": 1,
    "files": [
-    "conj/toxin_water/toxin_water_01.wav",
-    "conj/toxin_water/toxin_water_02.wav",
-    "conj/toxin_water/toxin_water_03.wav",
     "conj/toxin_water/toxin_water_04.wav"
    ],
    "vol_db": 0.0,
@@ -1817,18 +1725,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "b863980c6d"
+   "status": "final",
+   "recipe_hash": "680db4705d"
   },
   "conj.void+water": {
    "bus": "SFX",
    "desc": "Conjunction: Drown (void + water)",
    "tier": 1,
    "files": [
-    "conj/void_water/void_water_01.wav",
-    "conj/void_water/void_water_02.wav",
-    "conj/void_water/void_water_03.wav",
-    "conj/void_water/void_water_04.wav"
+    "conj/void_water/void_water_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1838,18 +1743,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "b316d02414"
+   "status": "final",
+   "recipe_hash": "ea3261ec00"
   },
   "conj.toxin+void": {
    "bus": "SFX",
    "desc": "Conjunction: Blight (toxin + void)",
    "tier": 1,
    "files": [
-    "conj/toxin_void/toxin_void_01.wav",
-    "conj/toxin_void/toxin_void_02.wav",
-    "conj/toxin_void/toxin_void_03.wav",
-    "conj/toxin_void/toxin_void_04.wav"
+    "conj/toxin_void/toxin_void_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1859,8 +1761,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "46107bd6e8"
+   "status": "final",
+   "recipe_hash": "245241cc6c"
   },
   "status": {
    "bus": "SFX",
@@ -2520,9 +2422,7 @@
    "tier": 1,
    "files": [
     "cast/fire/fire_01.wav",
-    "cast/fire/fire_02.wav",
-    "cast/fire/fire_03.wav",
-    "cast/fire/fire_04.wav"
+    "cast/fire/fire_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2532,7 +2432,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "723f21134b"
   },
   "cast.frost": {
@@ -2541,9 +2441,7 @@
    "tier": 1,
    "files": [
     "cast/frost/frost_01.wav",
-    "cast/frost/frost_02.wav",
-    "cast/frost/frost_03.wav",
-    "cast/frost/frost_04.wav"
+    "cast/frost/frost_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2553,7 +2451,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "3d476222e6"
   },
   "cast.lightning": {
@@ -2561,10 +2459,7 @@
    "desc": "casting a lightning spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/lightning/lightning_01.wav",
-    "cast/lightning/lightning_02.wav",
-    "cast/lightning/lightning_03.wav",
-    "cast/lightning/lightning_04.wav"
+    "cast/lightning/lightning_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2574,8 +2469,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "4c9affb302"
+   "status": "final",
+   "recipe_hash": "e77167cd7d"
   },
   "cast.water": {
    "bus": "SFX",
@@ -2583,9 +2478,7 @@
    "tier": 1,
    "files": [
     "cast/water/water_01.wav",
-    "cast/water/water_02.wav",
-    "cast/water/water_03.wav",
-    "cast/water/water_04.wav"
+    "cast/water/water_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2595,7 +2488,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "78dc92d7bc"
   },
   "cast.toxin": {
@@ -2603,10 +2496,7 @@
    "desc": "casting a toxin spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/toxin/toxin_01.wav",
-    "cast/toxin/toxin_02.wav",
-    "cast/toxin/toxin_03.wav",
-    "cast/toxin/toxin_04.wav"
+    "cast/toxin/toxin_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2616,7 +2506,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "0d984f3b31"
   },
   "cast.void": {
@@ -2624,10 +2514,7 @@
    "desc": "casting a void spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/void/void_01.wav",
-    "cast/void/void_02.wav",
-    "cast/void/void_03.wav",
-    "cast/void/void_04.wav"
+    "cast/void/void_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2637,7 +2524,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "d7e29828ac"
   },
   "cast": {
@@ -2645,10 +2532,7 @@
    "desc": "casting (no course)",
    "tier": 1,
    "files": [
-    "cast/cast_01.wav",
-    "cast/cast_02.wav",
-    "cast/cast_03.wav",
-    "cast/cast_04.wav"
+    "cast/cast_02.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2658,18 +2542,15 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "a723c95a48"
+   "status": "final",
+   "recipe_hash": "ab7318f8e5"
   },
   "projectile": {
    "bus": "SFX",
    "desc": "a projectile in flight",
    "tier": 2,
    "files": [
-    "projectile/projectile_01.wav",
-    "projectile/projectile_02.wav",
-    "projectile/projectile_03.wav",
-    "projectile/projectile_04.wav"
+    "projectile/projectile_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2679,8 +2560,8 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
-   "recipe_hash": "9dffbdce33"
+   "status": "final",
+   "recipe_hash": "e97a9fc07e"
   },
   "intent.attack": {
    "bus": "SFX",
@@ -15664,7 +15545,7 @@
    "loop": true,
    "fallback": "amb.abbey",
    "status": "rendered",
-   "recipe_hash": "446504b3a6"
+   "recipe_hash": "27da6593c1"
   },
   "amb.abbey.infirmarium": {
    "bus": "Ambience",
@@ -16310,7 +16191,7 @@
    "loop": true,
    "fallback": "amb.drowned",
    "status": "rendered",
-   "recipe_hash": "1eae7126d9"
+   "recipe_hash": "3b4340fea8"
   },
   "amb.room.coast_boss": {
    "bus": "Ambience",

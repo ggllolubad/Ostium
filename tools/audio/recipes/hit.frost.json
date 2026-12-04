@@ -22,14 +22,14 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.03,
-     "decay": 0.35,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    1.3,
-    1.9
+    1.3875,
+    1.7875
    ]
   },
   {
@@ -48,14 +48,14 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.35,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    1.45,
-    2.0
+    1.4863,
+    1.8863
    ]
   },
   {
@@ -74,13 +74,13 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.02,
-     "decay": 0.25,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": "hit:*",
-   "len": 0.35
+   "len": 0.28
   }
  ],
  "chain": [
@@ -103,7 +103,12 @@
    "dry": 1.0
   }
  ],
- "tail": 0.3,
- "max_len": 0.9,
- "fade_out": 0.08
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "frost_01"
+ ],
+ "by": "sfx2015"
 }

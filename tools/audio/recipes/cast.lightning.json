@@ -2,67 +2,131 @@
  "event": "cast.lightning",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Casting lightning: the charge swells into the release.",
+ "seed": 52,
  "lufs": -19,
+ "note": "Redo (you: more of a crackle, like electricity): live electrical crackle swelling up, sputtering zaps on top, released with an arc.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcPowerUpDesign04_InMotionAudio_Arc.wav",
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
    "gain_db": 0,
    "pitch": [
     -1,
-    1
+    2
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 500
     },
     {
      "fx": "lpf",
-     "hz": 7000
+     "hz": 10000
     },
     {
      "fx": "env",
-     "attack": 0.3,
-     "hold": 0.05,
-     "decay": 0.1,
+     "attack": 0.35,
+     "hold": 0.15,
+     "decay": 0.12,
      "curve": 1.5
     }
    ],
    "start": 0.0,
-   "region": [
-    4.7,
-    5.5
+   "region": "slice:2:50",
+   "len": 0.75
+  },
+  {
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "gain_db": -4,
+   "pitch": [
+    -1,
+    3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.05,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "regions": [
+    [
+     1.2419,
+     1.3319
+    ],
+    [
+     2.6591,
+     2.7491
+    ]
    ]
   },
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECBuzz_Buzz27_InMotionAudio_Arc.wav",
-   "gain_db": -8,
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
+   "gain_db": -3,
    "pitch": [
-    2,
-    5
+    1,
+    4
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 1500
-    },
-    {
-     "fx": "lpf",
-     "hz": 7000
+     "hz": 400
     },
     {
      "fx": "env",
-     "attack": 0.4,
-     "hold": 0.1,
-     "decay": 0.1,
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.05,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": "slice:1:9",
-   "len": 0.6
+   "start": 0.45,
+   "regions": [
+    [
+     4.0898,
+     4.1798
+    ],
+    [
+     1.2419,
+     1.3319
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
+   "gain_db": -3,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.55,
+   "region": [
+    0.6,
+    1.0
+   ]
   }
  ],
  "chain": [
@@ -87,5 +151,10 @@
  ],
  "tail": 0.3,
  "max_len": 0.9,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "lightning_02"
+ ],
+ "by": "sfx2015"
 }

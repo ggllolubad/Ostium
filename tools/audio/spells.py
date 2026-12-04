@@ -197,7 +197,16 @@ if __name__ == "__main__":
     missing = [k for k in R if k not in inv]
     if missing:
         raise SystemExit("not in the inventory: %s" % missing)
+    skipped = []
     for k, r in R.items():
-        with open(os.path.join(HERE, "recipes", k + ".json"), "w") as f:
+        p = os.path.join(HERE, "recipes", k + ".json")
+        if os.path.exists(p):
+            old = json.load(open(p))
+            if old.get("locked") or old.get("by") == "sfx2015":   # Cole's chosen takes, or rebuilt in sfx2015/
+                skipped.append(k)
+                continue
+        with open(p, "w") as f:
             json.dump(r, f, indent=1)
-    print("wrote %d spell recipes" % len(R))
+    if skipped:
+        print("left alone (locked or made in sfx2015/): %d" % len(skipped))
+    print("wrote %d spell recipes" % (len(R) - len(skipped)))

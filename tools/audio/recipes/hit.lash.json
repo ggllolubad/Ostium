@@ -1,9 +1,9 @@
 {
  "event": "hit.lash",
  "bus": "sfx",
- "variants": 3,
+ "variants": 4,
  "seed": 76,
- "note": "Round 7: your 4-star whoosh-and-snap takes, cut to about half the length (the whoosh now starts close to the strike).",
+ "note": "Your kept lash with a wet flesh smack on the snap (takes 1-2), and a rod swish leading in (takes 3-4).",
  "layers": [
   {
    "src": "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
@@ -59,6 +59,70 @@
      "decay": 0.15
     }
    ]
+  },
+  {
+   "src": "2015/Soundopolis - Gore Toolkit HD/Punch_Spurt Blood_Fienup_001.wav",
+   "gain_db": -4,
+   "pitch": [
+    -2,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 150
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.02,
+     "decay": 0.1,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.074,
+   "region": [
+    0.0211,
+    0.1811
+   ]
+  },
+  {
+   "src": "2015/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav",
+   "gain_db": -10,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.03,
+     "decay": 0.06,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.0,
+    0.2
+   ],
+   "only": [
+    2,
+    3
+   ]
   }
  ],
  "chain": [
@@ -74,7 +138,7 @@
  "fade_out": 0.1,
  "locked": true,
  "kept": [
-  "lash_01",
-  "lash_02"
- ]
+  "lash_01"
+ ],
+ "by": "sfx2015"
 }

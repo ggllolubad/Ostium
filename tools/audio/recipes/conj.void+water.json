@@ -2,188 +2,145 @@
  "event": "conj.void+water",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Conjunction of water and void: both elements' hits over a heavy impact.",
+ "seed": 45,
  "lufs": -14,
+ "note": "Drown: pulled under: the plunge, everything muffled, bubbles rising past, a choked breath, something vast below.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
    "gain_db": 0,
    "pitch": [
-    -1,
-    1
+    -3,
+    -1
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 90
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 2500
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.05,
-     "decay": 0.45,
+     "hold": 0.15,
+     "decay": 0.7,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
     0.0,
-    0.9
+    1.2
    ]
   },
   {
-   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-   "gain_db": -6,
-   "pitch": [
-    0,
-    4
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 300
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.02,
-     "decay": 0.3,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.4
-  },
-  {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
-   "gain_db": -2,
-   "pitch": [
-    -2,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 90
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.45,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.04,
-   "region": [
-    2.3,
-    3.3
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
-   "gain_db": -6,
-   "pitch": [
-    -3,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 150
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.02,
-     "decay": 0.3,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.04,
-   "region": "hit:*",
-   "len": 0.5
-  },
-  {
-   "src": "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_075.wav",
-   "gain_db": -13,
+   "src": "2015/Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016.wav",
+   "gain_db": -3,
    "pitch": [
     -1,
     1
    ],
    "chain": [
     {
-     "fx": "hpf",
-     "hz": 80
-    },
-    {
      "fx": "lpf",
-     "hz": 1200
+     "hz": 2500
     },
     {
      "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.6,
+     "attack": 0.02,
+     "hold": 0.4,
+     "decay": 0.4,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": [
-    0.2,
-    1.2
-   ]
+   "start": 0.1,
+   "region": "slice:0.7:2.6",
+   "len": 1.0
   },
   {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Impact Hit Rapid Chord Reverb.wav",
-   "gain_db": -15,
+   "src": "2015/Soundopolis - Underwater/Underwater_Breathing_Fienup_002.wav",
+   "gain_db": -8,
    "pitch": [
     -2,
-    2
+    0
    ],
    "chain": [
     {
-     "fx": "hpf",
-     "hz": 400
+     "fx": "lpf",
+     "hz": 1500
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.05,
-     "decay": 0.8,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
+   "start": 0.3,
    "region": [
-    0.7,
-    1.8
+    0.6205,
+    0.9205
    ]
+  },
+  {
+   "src": "2015/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav",
+   "gain_db": -10,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0.1,
+     "hold": 0.4,
+     "decay": 0.5,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.05,
+   "region": "slice:0:4",
+   "len": 1.1
   }
  ],
  "chain": [
   {
    "fx": "hpf",
-   "hz": 70
+   "hz": 45
+  },
+  {
+   "fx": "lpf",
+   "hz": 3200
   },
   {
    "fx": "comp",
    "thresh": -18,
    "ratio": 3,
    "attack": 3,
-   "release": 80
+   "release": 90
   },
   {
    "fx": "reverb",
-   "room": 0.4,
+   "room": 0.35,
    "damp": 0.5,
-   "wet": 0.12,
+   "wet": 0.14,
    "dry": 1.0
   }
  ],
- "tail": 0.3,
+ "tail": 0.4,
  "max_len": 1.5,
- "fade_out": 0.08
+ "fade_out": 0.15,
+ "locked": true,
+ "kept": [
+  "void_water_02"
+ ],
+ "by": "sfx2015"
 }

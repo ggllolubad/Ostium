@@ -84,5 +84,9 @@
  ],
  "tail": 0.3,
  "max_len": 0.6,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "negate_02"
+ ]
 }

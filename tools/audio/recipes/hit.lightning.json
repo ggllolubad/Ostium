@@ -3,8 +3,8 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 7,
- "note": "Lightning damage landing.",
- "lufs": -16,
+ "note": "Lightning landing with a real close thunder crack in place of the distant storm clap, and a live current crackling after.",
+ "lufs": -19,
  "layers": [
   {
    "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
@@ -22,13 +22,13 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.03,
-     "decay": 0.3,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    0.6,
+    0.7154,
     1.04
    ]
   },
@@ -48,19 +48,19 @@
      "fx": "env",
      "attack": 0,
      "hold": 0.03,
-     "decay": 0.35,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
-    0.0,
-    0.7
+    0.0754,
+    0.4754
    ]
   },
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors/STORM_Texas Rain Thunder Initial Crash Boom Storm 01 Clap Lightning_ESM_CPS.wav",
-   "gain_db": -10,
+   "src": "2015/Soundopolis - Natures Fury_Thunder/Thunder_Crack_Fienup_016.wav",
+   "gain_db": -3,
    "pitch": [
     0,
     2
@@ -68,31 +68,77 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 120
     },
     {
      "fx": "lpf",
-     "hz": 4000
+     "hz": 6000
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.02,
-     "decay": 0.3,
+     "hold": 0.03,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": [
-    0.0,
-    0.6
+   "start": 0.004,
+   "regions": [
+    [
+     9.7073,
+     10.1073
+    ],
+    [
+     12.8542,
+     13.2542
+    ],
+    [
+     8.4887,
+     8.8887
+    ],
+    [
+     7.3411,
+     7.7411
+    ]
    ]
+  },
+  {
+   "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
+   "gain_db": -13,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1500
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.01,
+     "hold": 0.04,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.03,
+   "region": "slice:2:50",
+   "len": 0.28
   }
  ],
  "chain": [
   {
    "fx": "hpf",
    "hz": 70
+  },
+  {
+   "fx": "lpf",
+   "hz": 7500
   },
   {
    "fx": "comp",
@@ -109,7 +155,12 @@
    "dry": 1.0
   }
  ],
- "tail": 0.3,
- "max_len": 0.9,
- "fade_out": 0.08
+ "tail": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.1,
+ "locked": true,
+ "kept": [
+  "lightning_04"
+ ],
+ "by": "sfx2015"
 }

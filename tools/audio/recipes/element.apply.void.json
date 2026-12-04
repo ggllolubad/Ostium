@@ -2,62 +2,87 @@
  "event": "element.apply.void",
  "bus": "sfx",
  "variants": 4,
- "seed": 7,
- "note": "Void course stacks land: a small tell.",
+ "seed": 54,
  "lufs": -21,
+ "note": "Redo: a short dark pull, a reversed swell sucked into a small low thump.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
+   "src": "Sonniss GDC 2026/Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
    "gain_db": 0,
    "pitch": [
-    -2,
-    2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 300
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.01,
-     "decay": 0.2,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.3,
-   "hit0": 5
-  },
-  {
-   "src": "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav",
-   "gain_db": -8,
-   "pitch": [
-    -4,
+    -3,
     -1
    ],
    "chain": [
     {
-     "fx": "hpf",
-     "hz": 500
+     "fx": "lpf",
+     "hz": 1500
     },
     {
      "fx": "reverse"
     },
     {
      "fx": "env",
-     "attack": 0.1,
-     "hold": 0.0,
-     "decay": 0.05,
+     "attack": 0.2,
+     "hold": 0.02,
+     "decay": 0.03,
      "curve": 1.5
     }
    ],
    "start": 0.0,
+   "region": "slice:6:12",
+   "len": 0.25
+  },
+  {
+   "src": "2015/Mechanical Wave - Sci-Fi-Invaders/Heavy Magical Explosion_SI 03.wav",
+   "gain_db": -2,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "lpf",
+     "hz": 800
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
    "region": [
-    0.0,
-    0.4
+    0.338,
+    0.588
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Concrete_MetalPipe02_InMotionAudio_SinisterTextures5.wav",
+   "gain_db": -12,
+   "pitch": [
+    -12,
+    -10
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 200
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.15,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
+   "region": [
+    0.1394,
+    0.4394
    ]
   }
  ],
@@ -83,5 +108,10 @@
  ],
  "tail": 0.3,
  "max_len": 0.5,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "void_02"
+ ],
+ "by": "sfx2015"
 }

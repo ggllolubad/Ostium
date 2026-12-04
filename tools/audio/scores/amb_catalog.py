@@ -10,6 +10,14 @@ import copy
 
 # ------------------------------------------------------------------------------------------------- sources
 S = {
+    # the 2015 Sonniss bundle (paths start "2015/")
+    "ilm_shop": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,lighthammer,anvil,hotiron,rattle,taphammer,belts,gears,ambiance.wav",
+    "ilm_anvil": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+    "ilm_grind": "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,handgrinder,blade,gritty,scrape,slow,shudder,buzz,wide.wav",
+    "whale_low": "2015/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav",
+    "whale_mid": "2015/Varazuvi - Underwater Whale/Whale Call Mid (echo) 8.wav",
+    "whale_high": "2015/Varazuvi - Underwater Whale/Whale Call High (echo) 14.wav",
+    "whale_answer": "2015/Varazuvi - Underwater Whale/Whale Call-Answer Close (echo) 7.wav",
     "storm_eye": "344 Audio - Extreme Winds Vol. 1/WINDDsgn_EXT, Eye Of The Storm_344 Audio_Extreme Winds Vol 1.wav",
     "chimney": "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
     "whip": "Epic Stock Media - Synthesized Nature Loops and Sounds/WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01_ESM_SNLS.wav",
@@ -210,6 +218,10 @@ ACC = {
     "drips": [E("bubble", (1.5, 4), -6, (2, 9), [hp(600), lp(7000)], tail=1.0)],
     "lapping": [B("dock", -6, -3, [lp(2500)])],
     "deep_water": [B("lake", -6, -9, [lp(900)], sway=(12, 4))],
+    # whale song far off through the water (2015 Varazuvi recordings)
+    "whales": [E("whale_low", (34, 56), 0, (-3, 0), [lp(1500)], cuts=[[0, 4.65]]),
+               E("whale_mid", (40, 64), -2, (-2, 0), [lp(2500)], cuts=[[0, 5.78]]),
+               E("whale_answer", (50, 80), -3, (-3, -1), [lp(2500)], cuts=[[0, 9.05]])],
     "surf": [B("waves", -4, 0, [lp(5000)])],
     "rain": [B("rain_heavy", -8, -2, [lp(5000)])],
     "gurgles": [E("gurgle", (6, 12), -10, (-6, -2), [lp(2500)])],
@@ -232,6 +244,11 @@ ACC = {
     "machinery": [B("factory", -4, -2, [lp(3000)])],
     "hammering": [E("metal_hit", (1.2, 2.6), -6, (-3, 1), [hp(400)])],
     "bellows": [B("breath", -6, -10, [lp(900)], sway=(5, 6))],
+    # a working smith (2015 Ilmarinen recordings): taps on the anvil with the shop's belts and rattle, a full strike
+    # now and then, a blade on the grinder (the quench hiss is left out: Cole heard it as a whoosh on the strike)
+    "smithing": [E("ilm_shop", (1.0, 2.4), 4, (-2, 1), [hp(200)], len=0.45),
+                 E("ilm_anvil", (7, 14), 2, (-3, 0), [hp(300)], cuts=[[0, 0.43]]),
+                 E("ilm_grind", (26, 44), -6, (-3, 0), [hp(400)], cuts=[[0, 1.42]])],
     "sparks": [E("arc", (5, 12), -12, (-2, 4), [hp(1000)])],
     "electric": [B("elec", -10, -5, [lp(3000)])],
     "rumble": [B("industrial", -6, -8, [lp(500)])],
@@ -295,7 +312,7 @@ ROOMS = {
     "nave": ("drowned", "hall", ["bells_drowned", "organ", "drips"]),
     "ossuary": ("drowned", "interior", ["bones", "drips", "whispers"]),
     "belfry": ("drowned", "high", ["bells_drowned", "creaks", "deep_water"]),
-    "brine_grotto": ("drowned", "deep", ["lapping", "gurgles", "drips"]),
+    "brine_grotto": ("drowned", "deep", ["lapping", "gurgles", "whales"]),
     "stair": ("drowned", "interior", ["drips", "deep_water"]),
     "throne": ("drowned", "hall", ["choir", "bells_drowned", "braam"]),
     "baths_cistern": ("baths", "deep", ["drips", "deep_water"]),
@@ -371,7 +388,7 @@ STOPS = {
 
 # the abbey rooms: the garth through walls (the hand-made garth ambience), each room's work in front
 HUB = {
-    "smithy": ["furnace", "hammering", "bellows"],
+    "smithy": ["furnace", "smithing", "bellows"],
     "infirmarium": ["embers", "cloth", "drips"],
     "almonry": ["cloth", "coins", "creaks"],
     "cellarium": ["drips", "creaks", "hush"],

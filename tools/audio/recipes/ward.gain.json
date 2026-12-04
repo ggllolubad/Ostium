@@ -81,5 +81,10 @@
  ],
  "tail": 0.3,
  "max_len": 1.0,
- "fade_out": 0.08
+ "fade_out": 0.08,
+ "locked": true,
+ "kept": [
+  "gain_02",
+  "gain_04"
+ ]
 }
