@@ -210,4 +210,4 @@ no idle.
 | `voice.hero_female.attack` | A heroine casting (the Oracle and Hexweaver are casters, not fighters): two syllables of a woman's voice murmured backwards, low and quick; an incantation, not an effort. Plays on every attack they make. |
 | `voice.human_female.attack` | A woman foe lashing out: the hard front of an angry yell, a grown woman's shout, no held scream. |
 | `voice.vermin.idle` | Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small. |
-
+| `voice.hero_male.cast` | A man casting (the Elementalist): two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort. |

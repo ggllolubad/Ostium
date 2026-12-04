@@ -2202,6 +2202,8 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 		var hv := Sfx.hero_voice(String(u.get("key", "")))
 		if (hv == "hero_female" and effect in ["hit", "spell"]) or (effect == "hit" and kind != "cast"):
 			Sfx.play("voice.%s.attack" % hv, at)
+		elif effect == "spell" or (effect == "hit" and kind == "cast"):
+			Sfx.play("voice.%s.cast" % hv, at)   # a man casting murmurs his own incantation
 	if effect == "spell" or (effect != "hit" and elem != ""):
 		Sfx.play(("cast." + elem) if elem != "" else "cast", at)
 	elif effect == "shield":

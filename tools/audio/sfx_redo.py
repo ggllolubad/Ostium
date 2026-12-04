@@ -178,6 +178,7 @@ def build():
     round41(B, V, vc)
     round42(B, V, vc)
     round43(B, V, vc)
+    round44(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -268,6 +269,28 @@ def round43(B, V, vc):
         L("f_lines", [[1.19, 1.52], [2.64, 2.95], [3.39, 3.71], [0.34, 0.62]], -2, (-2, -1), murmur, start=0.2)],
         lufs=-20, max_len=0.75, fade=0.15, chain=[rv(0.35, 0.2)],
         note="A heroine casting: two syllables of a woman's voice murmured backwards, low and quick; an incantation, not an effort.")
+
+
+def round44(B, V, vc):
+    """Cole (2026-12-03): male casters get their own incantation, made the same way as the heroines'. A man's spoken
+    syllables run backwards, low and quick: takes 1-3 from a deep, dry announcer voice, take 4 from a raised voice
+    taken down. Plays when a man casts (the Elementalist); men still grunt on physical blows."""
+    s.S.update({
+        "m_police": G + "Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav",
+        "m_obj": G + "Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
+        "m_head": G + "Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav"})
+    murmur = [hp(90), lp(4500), REV, env(0.04, 0.1, 0.12)]
+    B["voice.hero_male.cast"] = R("voice.hero_male.cast", [
+        L("m_obj", [0.02, 0.35], 0, (-1, 0), murmur, only=[0]),
+        L("m_obj", [0.40, 0.74], -2, (-1, 0), murmur, start=0.22, only=[0]),
+        L("m_head", [0.02, 0.27], 0, (-1, 0), murmur, only=[1]),
+        L("m_head", [0.26, 0.68], -2, (-1, 0), murmur, start=0.18, only=[1]),
+        L("m_obj", [0.53, 1.03], 0, (-1, 0), murmur, only=[2]),
+        L("m_head", [0.41, 0.68], -2, (-1, 0), murmur, start=0.3, only=[2]),
+        L("m_police", [0.47, 0.83], 0, (-5, -4), murmur, only=[3]),
+        L("m_police", [1.14, 1.41], -2, (-5, -4), murmur, start=0.22, only=[3])],
+        lufs=-20, max_len=0.8, fade=0.15, chain=[rv(0.35, 0.2)],
+        note="A man casting: two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort.")
 
 
 if __name__ == "__main__":

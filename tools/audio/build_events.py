@@ -250,6 +250,8 @@ def build():
             E["voice.hero_%s.%s" % (sx, m)] = ev("Voice", "%s hero %s vocal" % (sx, m), 2, vol_db=-4.0,
                                                 pitch=[0.94, 1.06], fallback="voice.hero.%s" % m)
 
+    E["voice.hero_male.cast"] = ev("Voice", "male hero casting: a murmured incantation", 2, vol_db=-4.0, pitch=[0.94, 1.06])
+
     # --- ambience and music (looping, handled by the director's crossfading players)
     E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)", 1, loop=True)
     for r in HUB_ROOMS:

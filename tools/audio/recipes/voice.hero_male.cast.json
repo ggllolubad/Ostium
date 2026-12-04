@@ -1,0 +1,322 @@
+{
+ "event": "voice.hero_male.cast",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 201,
+ "lufs": -20,
+ "note": "A man casting: two syllables of a man's voice murmured backwards, low and quick; an incantation, not an effort.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.02,
+    0.35
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
+   "gain_db": -2,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
+   "region": [
+    0.4,
+    0.74
+   ],
+   "only": [
+    0
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.02,
+    0.27
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav",
+   "gain_db": -2,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.18,
+   "region": [
+    0.26,
+    0.68
+   ],
+   "only": [
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.53,
+    1.03
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav",
+   "gain_db": -2,
+   "pitch": [
+    -1,
+    0
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "region": [
+    0.41,
+    0.68
+   ],
+   "only": [
+    2
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav",
+   "gain_db": 0,
+   "pitch": [
+    -5,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "region": [
+    0.47,
+    0.83
+   ],
+   "only": [
+    3
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav",
+   "gain_db": -2,
+   "pitch": [
+    -5,
+    -4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 90
+    },
+    {
+     "fx": "lpf",
+     "hz": 4500
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.04,
+     "hold": 0.1,
+     "decay": 0.12,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
+   "region": [
+    1.14,
+    1.41
+   ],
+   "only": [
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "reverb",
+   "room": 0.35,
+   "damp": 0.6,
+   "wet": 0.2,
+   "dry": 1.0
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.8,
+ "fade_out": 0.15,
+ "by": "sfx_redo"
+}

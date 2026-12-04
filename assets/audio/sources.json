@@ -4989,6 +4989,14 @@
   ],
   "synth": []
  },
+ "voice.hero_male.cast": {
+  "sources": [
+   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav"
+  ],
+  "synth": []
+ },
  "voice.hero_male.death": {
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",

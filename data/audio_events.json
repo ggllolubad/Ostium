@@ -23891,6 +23891,27 @@
    "cooldown": 0.03,
    "fallback": "voice.hero.death",
    "status": "final"
+  },
+  "voice.hero_male.cast": {
+   "bus": "Voice",
+   "desc": "male hero casting: a murmured incantation",
+   "tier": 2,
+   "files": [
+    "voice/hero_male/cast/cast_01.wav",
+    "voice/hero_male/cast/cast_02.wav",
+    "voice/hero_male/cast/cast_03.wav",
+    "voice/hero_male/cast/cast_04.wav"
+   ],
+   "vol_db": -4.0,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "rendered",
+   "recipe_hash": "dbe22a9d94"
   }
  },
  "hero_voices": {
