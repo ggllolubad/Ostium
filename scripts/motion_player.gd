@@ -431,7 +431,7 @@ var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without 
 ## z = damping ratio, max = the farthest it may swing from where it is carried (degrees), i = how strongly the
 ## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
 const DYN_PRESETS := {
-	"hang": {"g": 1.0, "z": 0.12, "max": 180.0, "i": 1.0, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
+	"hang": {"g": 1.0, "z": 0.22, "max": 180.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
 	"panel": {"g": 1.0, "z": 0.3, "max": 90.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
 	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
 	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
@@ -472,9 +472,48 @@ func _resolve_dynamics(rig: BoneRig) -> void:
 		var pr: Variant = spec[b]
 		var p: Dictionary = (DYN_PRESETS.get(pr, DYN_PRESETS.cloth) if pr is String else pr).duplicate()
 		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+		# weight: everything this bone carries (an anchor on its chain) is what swings. The pendulum hangs from
+		# the pivot to the load's centre of mass, so a heavy end swings slower; and the heavier it is, the less
+		# the arm can fling it and the sooner it settles (one or two swings, not a dozen).
+		var m := _mass(rig, String(b), kids)
+		var area: float = m[0]
+		var com: Vector2 = m[1] if area > 0.0 else _tip(rig, String(b), kids)
+		var w: float = clamp(area / 4000.0, 0.0, 12.0)
+		p.z = min(0.9, float(p.z) + 0.09 * log(1.0 + w))
+		p.i = float(p.i) / (1.0 + 0.2 * w)
+		p.max = float(p.max) / (1.0 + 0.08 * w)
+		var L: float = max(12.0, piv.distance_to(com))
 		var tip := _tip(rig, String(b), kids)
-		var L: float = max(12.0, piv.distance_to(tip))
-		dyn[b] = {"p": p, "L": L, "rest": (tip - piv).angle(), "phi": NAN, "w": 0.0, "pv": Vector2.INF, "v": Vector2.ZERO}
+		dyn[b] = {"p": p, "L": L, "w": 0.0, "wt": w, "rest": (tip - piv).angle(), "phi": NAN, "pv": Vector2.INF, "v": Vector2.ZERO}
+
+## [opaque area, centre of mass] of a bone's art and everything it carries (rig px, at rest; sampled every 3 px).
+func _mass(rig: BoneRig, b: String, kids: Dictionary) -> Array:
+	var area := 0.0
+	var sum := Vector2.ZERO
+	var todo := [b]
+	while not todo.is_empty():
+		var cur: String = todo.pop_back()
+		for k in kids.get(cur, []):
+			todo.append(k)
+		for l in rig.rig.layers:
+			if String(l.bone) != cur:
+				continue
+			var t: Array = rig.layer_tex.get(l.name, [])
+			if t.is_empty() or t[0] == null:
+				continue
+			var img: Image = t[0].get_image()
+			if img == null:
+				continue
+			if img.is_compressed():
+				img = img.duplicate()
+				img.decompress()
+			var p0 := Vector2(l.pos[0], l.pos[1])
+			for y in range(0, img.get_height(), 3):
+				for x in range(0, img.get_width(), 3):
+					if img.get_pixel(x, y).a > 0.5:
+						area += 9.0
+						sum += (p0 + Vector2(x, y)) * 9.0
+	return [area, sum / area if area > 0.0 else Vector2.ZERO]
 
 static func _chain_depth(B: Dictionary, b: String) -> int:
 	var d := 0

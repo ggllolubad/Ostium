@@ -53,6 +53,9 @@ A clip can also set `free` (it moves the legs itself: the step) and `hits` (each
   (hourglass, chains, lanterns: a free pendulum), `cape`, `cloth`, `sleeve`, `hair`, `skirt` (robes swing a little
   about the hips), `strap` (packs, satchels). Foes get theirs by bone name (cape, cloak, hair, rags, skirt, chain,
   lantern, censer, keys, sack...).
+  Each loose bone has weight: the opaque art it carries (an anchor at the end of its chain) sets where the pendulum's
+  centre of mass hangs, how hard the body can fling it and how quickly it settles. A heavy anchor lags the swing and
+  comes to rest in about one return; a light hourglass swings two or three times; capes settle in under half a second.
 - **Planted feet step.** While a clip plants the feet, a foot stays on its spot on the floor while the body moves
   (lunges, recoils); when it lags 15 px it lifts and steps, one foot at a time. Feet stay flat whatever the body leans.
 - **Two-handed holds.** A long prop in one hand whose art lies under the other hand at rest (a staff, a boat hook, a
