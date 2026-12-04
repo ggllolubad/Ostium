@@ -24,6 +24,10 @@ var panel_spot := ""       # the hotspot that opens this room's panel (lessons p
 const GARTH := "res://assets/art/hub/garth/"
 const INT := "res://assets/art/hub/int/"
 const SKY_H := 1400.0
+## The title rests partway down the sky, where the abbey's rooftops and the smoke from its chimney rise into the
+## bottom of the frame under the moon (2026-12-04: a frame of pure sky read flat).
+const TITLE_PAN := 860.0
+const GILT := Color("e3b65e")   # the title's one gold: hover text, lozenges, the rule
 const DISCORD_INVITE := "https://discord.gg/xHvkPQNhpN"   # permanent invite to the Ostium server (2026-12-04)
 const ROOM_NAMES := {"smithy": "the Smithy", "infirmarium": "the Infirmarium", "almonry": "the Almonry", "cellarium": "the Cellarium",
 	"sacristy": "the Sacristy", "scriptorium": "the Scriptorium", "chapter": "the Chapter House", "guesthouse": "the Guesthouse"}
@@ -901,7 +905,7 @@ func show_title() -> void:
 	input_on = false
 	show_garth()
 	_ensure_sky()
-	_set_pan(SKY_H)
+	_set_pan(TITLE_PAN)
 	hud.visible = false
 	_title_ui()
 
@@ -920,7 +924,7 @@ func back_to_title() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_ARROW
 	_ensure_sky()
 	var pan := create_tween()
-	pan.tween_method(_set_pan, 0.0, SKY_H, 3.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pan.tween_method(_set_pan, 0.0, TITLE_PAN, 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	pan.tween_callback(_title_ui)
 
 func _ensure_sky() -> void:
@@ -931,35 +935,91 @@ func _ensure_sky() -> void:
 		sky.position = Vector2(0, -SKY_H)
 		cam.add_child(sky)
 		cam.move_child(sky, 0)
+		# the sky's last rows carried on down behind the courtyard's rooftops, so no seam shows where the two paintings
+		# meet (the title rests right on it since 2026-12-04)
+		var tail := Sprite2D.new()
+		tail.centered = false
+		tail.texture = sky.texture
+		tail.region_enabled = true
+		tail.region_rect = Rect2(0, SKY_H - 4, 1600, 4)
+		tail.position = Vector2(0, -2)
+		tail.scale = Vector2(1, 120)
+		sky.add_child(tail)
+		tail.position = Vector2(0, SKY_H - 2)
 
+## The title: the abbey's roofs under the moon, the name and a typeset menu down the left, held by a dusk shadow.
+## (2026-12-04: replaces a centred stack of parchment buttons over plain sky, which read unfinished.)
 func _title_ui() -> void:
 	if title_ui != null:
 		return
 	Sfx.music("mus.title", 2.5)
 	title_ui = Control.new()
 	title_ui.size = size
+	title_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title_ui)
 	move_child(title_ui, get_child_count() - 2)
-	# a soft dusk shadow behind the words so they hold against the bright cloud rims
-	var shade := TextureRect.new()
-	shade.texture = load("res://assets/art/hub/title_shade.png")
-	shade.position = Vector2(300, 90)
-	shade.size = Vector2(1000, 560)
-	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_ui.add_child(shade)
-	var t := _shadow_label("Ostium", 132, UiStyle.font_bl)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.position = Vector2(0, 150)
-	t.size = Vector2(1600, 170)
-	t.add_theme_color_override("font_color", Color("e8dcc0"))
+	# moonlight: a cold wash from the top of the sky, fading out before the roofs
+	var wash := TextureRect.new()
+	var wg := GradientTexture2D.new()
+	wg.gradient = Gradient.new()
+	wg.gradient.set_color(0, Color(0.05, 0.07, 0.14, 0.55))
+	wg.gradient.set_color(1, Color(0.05, 0.07, 0.14, 0.0))
+	wg.fill_from = Vector2(0, 0)
+	wg.fill_to = Vector2(0, 1)
+	wg.width = 16
+	wg.height = 256
+	wash.texture = wg
+	wash.size = Vector2(1600, 760)
+	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_ui.add_child(wash)
+	# dusk settling on the rooftops: the sky painting's roof silhouettes and the courtyard's own roofs meet here
+	var low := TextureRect.new()
+	var lg := GradientTexture2D.new()
+	lg.gradient = Gradient.new()
+	lg.gradient.set_color(0, Color(0.03, 0.02, 0.015, 0.0))
+	lg.gradient.set_color(1, Color(0.03, 0.02, 0.015, 0.78))
+	lg.gradient.add_point(0.45, Color(0.03, 0.02, 0.015, 0.55))
+	lg.fill_from = Vector2(0, 0)
+	lg.fill_to = Vector2(0, 1)
+	lg.width = 16
+	lg.height = 256
+	low.texture = lg
+	low.position = Vector2(0, 700)
+	low.size = Vector2(1600, 300)
+	low.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	low.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_ui.add_child(low)
+	# a dusk shadow down the left third, so the type holds against the clouds
+	var dusk := TextureRect.new()
+	var dg := GradientTexture2D.new()
+	dg.gradient = Gradient.new()
+	dg.gradient.set_color(0, Color(0.03, 0.02, 0.015, 0.82))
+	dg.gradient.set_color(1, Color(0.03, 0.02, 0.015, 0.0))
+	dg.fill_from = Vector2(0.15, 0.5)
+	dg.fill_to = Vector2(1, 0.5)
+	dg.width = 256
+	dg.height = 16
+	dusk.texture = dg
+	dusk.size = Vector2(980, 1000)
+	dusk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_ui.add_child(dusk)
+	var L := 130.0   # the left margin the title and menu share
+	var t := _shadow_label("Ostium", 150, UiStyle.font_bl)
+	t.position = Vector2(L - 8, 96)
+	t.size = Vector2(800, 190)
+	t.add_theme_color_override("font_color", Color("ecdfc2"))
+	t.add_theme_constant_override("shadow_outline_size", 10)
+	t.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
 	title_ui.add_child(t)
-	var st := _shadow_label("The Abbey of the Threshold", 30, UiStyle.font_it)
-	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	st.position = Vector2(0, 320)
-	st.size = Vector2(1600, 44)
+	var st := _shadow_label("The Abbey of the Threshold", 32, UiStyle.font_it)
+	st.position = Vector2(L - 4, 250)
+	st.size = Vector2(700, 46)
+	st.add_theme_color_override("font_color", Color("cdb27a"))
 	title_ui.add_child(st)
-	var y := 470.0
+	title_ui.add_child(_title_rule(Vector2(L, 312), 320.0))
+	var y := 352.0
 	var items := [["Enter the abbey", _play]]
 	if Run.has_save():
 		items.push_front(["Continue the descent", _continue])
@@ -967,22 +1027,123 @@ func _title_ui() -> void:
 	items.append(["Patch notes", func(): PatchNotes.open_history(title_ui if title_ui != null else self)])   # 2026-12-03
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	items.append(["Leave", func(): get_tree().quit()])
-	var step := 82.0 if items.size() <= 5 else 72.0   # six buttons still end well clear of the bottom edge
-	for it in items:
-		var b := ShopPanel.make_button(it[0], Vector2(620, y), Vector2(360, 64), it[1], 26)
-		title_ui.add_child(b)
-		y += step
-	# the community server, set apart from the menu in the lower right (Cole, 2026-12-04); opens in the browser
-	var dc := ShopPanel.make_button("Join the Discord", Vector2(1600 - 56 - 250, 1000 - 56 - 54), Vector2(250, 54),
-		func(): OS.shell_open(DISCORD_INVITE), 20)
+	# two tiers: the ways into the game large, then the utilities smaller and quieter after a gap
+	var primary := 3 if Run.has_save() else 2
+	for i in items.size():
+		var it: Array = items[i]
+		if i == primary:
+			y += 22.0
+		var fs := 38 if i == 0 else (30 if i < primary else 24)
+		title_ui.add_child(_title_item(String(it[0]), Vector2(L, y), it[1], fs, i == 0, false, i >= primary))
+		y += (70.0 if i == 0 else 62.0) if i < primary else 44.0
+	# the community server, small in the lower right (Cole, 2026-12-04); opens in the browser
+	var dc := _title_item("Join the Discord", Vector2(1600 - 64 - 300, 944 - 21), func(): OS.shell_open(DISCORD_INVITE), 20, false, true, true)
 	dc.tooltip_text = "The Ostium community: bug reports, feedback, co-op partners and every build's patch notes"
 	title_ui.add_child(dc)
+	# which build this is, quietly, lower left
+	var builds := PatchNotes.local_builds()
+	var stamp := "Playtest"
+	if not builds.is_empty():
+		var d := String(builds[0].get("built", "")).split("T")[0].split("-")
+		if d.size() == 3:
+			var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+			stamp += " \u00b7 %d %s %s" % [int(d[2]), months[clampi(int(d[1]) - 1, 0, 11)], d[0]]
+	var sl := _shadow_label(stamp, 20, UiStyle.font_it)
+	sl.position = Vector2(L, 944 - 15)
+	sl.size = Vector2(500, 30)
+	sl.add_theme_color_override("font_color", Color("9c8d70"))
+	title_ui.add_child(sl)
+	# a radial vignette over everything, so the corners fall away and the eye settles on the title and the moon
+	var vig := TextureRect.new()
+	var vg := GradientTexture2D.new()
+	vg.gradient = Gradient.new()
+	vg.gradient.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
+	vg.gradient.set_color(1, Color(0.02, 0.015, 0.01, 0.6))
+	vg.gradient.add_point(0.55, Color(0.02, 0.015, 0.01, 0.0))
+	vg.fill = GradientTexture2D.FILL_RADIAL
+	vg.fill_from = Vector2(0.55, 0.4)
+	vg.fill_to = Vector2(1.15, 1.05)
+	vg.width = 256
+	vg.height = 160
+	vig.texture = vg
+	vig.size = Vector2(1600, 1000)
+	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_ui.add_child(vig)
+	title_ui.move_child(vig, 3)   # under the type, over the sky washes
+	var k := 0
 	for c in title_ui.get_children():
 		c.modulate.a = 0.0
-		c.create_tween().tween_property(c, "modulate:a", 1.0, 1.4)
+		c.create_tween().tween_property(c, "modulate:a", 1.0, 1.2).set_delay(0.08 * k if c is Button else 0.0)
+		k += 1
 	var uc := get_node_or_null("/root/UpdateCheck")   # a newer playtest build on GitHub: notice over the title (2026-12-03)
 	if uc:
 		uc.attach(self)
+
+## A menu line on the title: cream small capitals on the dusk, gold with a lozenge beside it under the cursor.
+func _title_item(text: String, pos: Vector2, cb: Callable, fs := 30, lead := false, right := false, quiet := false) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.alignment = HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
+	b.position = pos
+	b.size = Vector2(300 if right else 520, fs + 22)
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.add_theme_font_override("font", UiStyle.font_sc)
+	b.add_theme_font_size_override("font_size", fs)
+	var cream := Color("f0e2c2") if lead else (Color("b5a688") if quiet else Color("e2d4b4"))
+	b.add_theme_color_override("font_color", Color("9c8d70") if right else cream)
+	b.add_theme_color_override("font_hover_color", GILT)
+	b.add_theme_color_override("font_pressed_color", Color("c9973f"))
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.85))
+	b.add_theme_constant_override("outline_size", 8)
+	# the lozenge that slides in beside the hovered line
+	var lz := ColorRect.new()
+	lz.color = GILT
+	var lzs := 8.0 if quiet else 10.0
+	lz.size = Vector2(lzs, lzs)
+	lz.pivot_offset = Vector2(lzs / 2, lzs / 2)
+	lz.rotation = PI / 4
+	lz.position = Vector2(b.size.x + 14, b.size.y / 2 - lzs / 2) if right else Vector2(-30, b.size.y / 2 - lzs / 2)
+	lz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lz.modulate.a = 0.0
+	b.add_child(lz)
+	var rest := lz.position
+	b.mouse_entered.connect(func():
+		Sfx.play("ui.hover")
+		var tw := lz.create_tween().set_parallel(true)
+		tw.tween_property(lz, "modulate:a", 1.0, 0.14)
+		tw.tween_property(lz, "position:x", rest.x + (-6.0 if right else 6.0), 0.14))
+	b.mouse_exited.connect(func():
+		var tw := lz.create_tween().set_parallel(true)
+		tw.tween_property(lz, "modulate:a", 0.0, 0.18)
+		tw.tween_property(lz, "position:x", rest.x, 0.18))
+	b.pressed.connect(cb)
+	return b
+
+## A thin gilt rule with a lozenge at its centre, under the title.
+func _title_rule(pos: Vector2, w: float) -> Control:
+	var c := Control.new()
+	c.position = pos
+	c.size = Vector2(w, 14)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in [0, 1]:
+		var ln := ColorRect.new()
+		ln.color = Color(0.80, 0.66, 0.40, 0.6)
+		ln.size = Vector2(w / 2 - 14, 1)
+		ln.position = Vector2(0 if side == 0 else w / 2 + 14, 7)
+		c.add_child(ln)
+	var lz := ColorRect.new()
+	lz.color = GILT
+	lz.size = Vector2(8, 8)
+	lz.pivot_offset = Vector2(4, 4)
+	lz.rotation = PI / 4
+	lz.position = Vector2(w / 2 - 4, 3)
+	c.add_child(lz)
+	return c
 
 func _set_pan(v: float) -> void:
 	cam.position.y = v
@@ -997,7 +1158,7 @@ func _play() -> void:
 	tw.tween_property(tu, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(tu.queue_free)
 	var pan := create_tween()
-	pan.tween_method(_set_pan, SKY_H, 0.0, 5.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	pan.tween_callback(func(): hud.visible = true; input_on = true; Tutor.offer("abbey_garth"))
 
 func _continue() -> void:
