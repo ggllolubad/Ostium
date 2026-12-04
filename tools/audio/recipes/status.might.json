@@ -259,5 +259,9 @@
  "tail": 0.2,
  "max_len": 0.55,
  "fade_out": 0.12,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "might_04"
+ ]
 }

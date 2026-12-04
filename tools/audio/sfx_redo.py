@@ -175,6 +175,7 @@ def build():
         L("pig_snort12", pick("pig_snort12", lo=0.05, hi=0.2), -6, (6, 9), [hp(400), lp(6000), env(0.005, 0.05, 0.08)], start=0.22)],
         0.55, -26)
     round40(B, V, vc)
+    round41(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -220,6 +221,23 @@ def round40(B, V, vc):
     V("voice.human_female.attack", [
         L("f_cackle", [[7.5, 8.25], [8.05, 8.75], [0.75, 1.5], [1.2, 1.9]], 0, (-3, -1), vc + [lp(6000), env(0.005, 0.4, 0.3)])],
         0.85, -17, fade=0.2)
+
+
+def round41(B, V, vc):
+    """Round 40 feedback (Cole): the attack voices are "like sighs not a war cry with anger", "cartoony"; "look for
+    hard and agressive grunts rather than screams". Men: single shouted grunts cut from a recorded melee (Coll
+    Anderson, Battle Steady Fighting). Women: the raging woman's rasps (Coll Anderson, Female Ragging Creature),
+    cut to their hard front, plus the attack of the aggressive yell without its held scream."""
+    s.S.update({"fight": X + "Coll Anderson - Battle Crowd/EFX EXT GROUP Battle Steady Fighting 03 A.wav"})
+    grunt = vc + [lp(7000), env(0.003, 0.18, 0.2)]
+    V("voice.hero_male.attack", [
+        L("fight", [[14.87, 15.3], [2.2, 2.52], [31.26, 31.56], [37.7, 38.06]], 0, (-2, -1), grunt)], 0.5, -17, fade=0.1)
+    V("voice.hero_female.attack", [
+        L("v_fem_creature", [[4.40, 4.78], [2.25, 2.63]], 0, (1, 2), vc + [lp(8000), env(0.008, 0.16, 0.2)], only=[0, 1]),
+        L("v_f_yell", [0.05, 0.42], 0, (-1, 1), vc + [env(0.02, 0.18, 0.12)], only=[2, 3])], 0.45, -17, fade=0.1)
+    V("voice.human_female.attack", [
+        L("v_fem_creature", [[4.40, 4.95], [2.25, 2.8], [7.37, 7.9], [0.55, 1.05]], 0, (-2, -1), vc + [lp(6500), env(0.008, 0.28, 0.25)])],
+        0.6, -17, fade=0.12)
 
 
 if __name__ == "__main__":

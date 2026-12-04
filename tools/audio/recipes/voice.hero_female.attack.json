@@ -7,7 +7,51 @@
  "note": "A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Schoolgirl Fight Exhale 15_344 Audio_Anime Fight Voices Vol 2.wav",
+   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
+   "gain_db": 0,
+   "pitch": [
+    1,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "env",
+     "attack": 0.008,
+     "hold": 0.16,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     4.4,
+     4.78
+    ],
+    [
+     2.25,
+     2.63
+    ]
+   ],
+   "only": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav",
    "gain_db": 0,
    "pitch": [
     -1,
@@ -24,50 +68,16 @@
     },
     {
      "fx": "env",
-     "attack": 0.005,
-     "hold": 0.3,
-     "decay": 0.3,
+     "attack": 0.02,
+     "hold": 0.18,
+     "decay": 0.12,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "region": [
     0.05,
-    0.67
-   ],
-   "only": [
-    0,
-    1
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/HMNBrth_British Detective Breathing Vocal Female Idle Annoyed Breath Grunt_ESM_AAAGCBFD.wav",
-   "gain_db": 0,
-   "pitch": [
-    0,
-    2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 80
-    },
-    {
-     "fx": "lpf",
-     "hz": 9000
-    },
-    {
-     "fx": "env",
-     "attack": 0.005,
-     "hold": 0.4,
-     "decay": 0.4,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.02,
-    0.95
+    0.42
    ],
    "only": [
     2,
@@ -89,7 +99,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.9,
- "fade_out": 0.25,
+ "max_len": 0.45,
+ "fade_out": 0.1,
  "by": "sfx_redo"
 }

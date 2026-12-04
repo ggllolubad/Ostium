@@ -1395,10 +1395,7 @@
    "desc": "unit frozen solid, loses its action",
    "tier": 2,
    "files": [
-    "frozen/frozen_01.wav",
-    "frozen/frozen_02.wav",
-    "frozen/frozen_03.wav",
-    "frozen/frozen_04.wav"
+    "frozen/frozen_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1408,7 +1405,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "47f61f7877"
   },
   "phase": {
@@ -1924,9 +1921,6 @@
    "desc": "Might applied",
    "tier": 3,
    "files": [
-    "status/might/might_01.wav",
-    "status/might/might_02.wav",
-    "status/might/might_03.wav",
     "status/might/might_04.wav"
    ],
    "vol_db": 0.0,
@@ -1938,7 +1932,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "status.buff",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "da4df437ca"
   },
   "status.anchor": {
@@ -15664,10 +15658,7 @@
    "desc": "elemental creature death vocal",
    "tier": 2,
    "files": [
-    "voice/elemental/death/death_01.wav",
-    "voice/elemental/death/death_02.wav",
-    "voice/elemental/death/death_03.wav",
-    "voice/elemental/death/death_04.wav"
+    "voice/elemental/death/death_01.wav"
    ],
    "vol_db": -3.0,
    "pitch": [
@@ -15677,7 +15668,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "f2d80d16db"
   },
   "voice.elemental.idle": {
@@ -15861,7 +15852,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "10947282b1"
+   "recipe_hash": "f03f37704c"
   },
   "voice.human_female.hurt": {
    "bus": "Voice",
@@ -23813,7 +23804,7 @@
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
    "status": "rendered",
-   "recipe_hash": "5ee48e7a15"
+   "recipe_hash": "1e5d418f43"
   },
   "voice.hero_female.attack": {
    "bus": "Voice",
@@ -23835,7 +23826,7 @@
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
    "status": "rendered",
-   "recipe_hash": "cff2d5213e"
+   "recipe_hash": "977e98f44c"
   },
   "voice.hero_male.hurt": {
    "bus": "Voice",

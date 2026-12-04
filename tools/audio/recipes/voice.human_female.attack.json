@@ -7,10 +7,10 @@
  "note": "A woman lashing out: a short, sharp cackle-snarl, the bark of an old witch's laugh.",
  "layers": [
   {
-   "src": "2015/Sound Ex Machina - Laughs/Female hearty cackling laughter.M.wav",
+   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
    "gain_db": 0,
    "pitch": [
-    -3,
+    -2,
     -1
    ],
    "chain": [
@@ -24,33 +24,33 @@
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 6500
     },
     {
      "fx": "env",
-     "attack": 0.005,
-     "hold": 0.4,
-     "decay": 0.3,
+     "attack": 0.008,
+     "hold": 0.28,
+     "decay": 0.25,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     7.5,
-     8.25
+     4.4,
+     4.95
     ],
     [
-     8.05,
-     8.75
+     2.25,
+     2.8
     ],
     [
-     0.75,
-     1.5
+     7.37,
+     7.9
     ],
     [
-     1.2,
-     1.9
+     0.55,
+     1.05
     ]
    ]
   }
@@ -69,7 +69,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.85,
- "fade_out": 0.2,
+ "max_len": 0.6,
+ "fade_out": 0.12,
  "by": "sfx_redo"
 }

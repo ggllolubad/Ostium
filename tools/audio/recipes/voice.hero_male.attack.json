@@ -7,11 +7,11 @@
  "note": "A man's effort on a blow: a short clipped shout, not a yell. Used by the Bulwark, Duelist, Elementalist, Alchemist and Vessel.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Boxer Level Up 1_344 Audio_Anime Fight Voices.wav",
+   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Battle Steady Fighting 03 A.wav",
    "gain_db": 0,
    "pitch": [
     -2,
-    0
+    -1
    ],
    "chain": [
     {
@@ -23,30 +23,34 @@
      "hz": 9000
     },
     {
+     "fx": "lpf",
+     "hz": 7000
+    },
+    {
      "fx": "env",
-     "attack": 0.005,
-     "hold": 0.35,
-     "decay": 0.3,
+     "attack": 0.003,
+     "hold": 0.18,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     4.03,
-     4.74
+     14.87,
+     15.3
     ],
     [
-     1.69,
-     2.33
+     2.2,
+     2.52
     ],
     [
-     2.6,
-     3.27
+     31.26,
+     31.56
     ],
     [
-     3.0,
-     3.75
+     37.7,
+     38.06
     ]
    ]
   }
@@ -65,7 +69,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.8,
- "fade_out": 0.2,
+ "max_len": 0.5,
+ "fade_out": 0.1,
  "by": "sfx_redo"
 }
