@@ -6,6 +6,9 @@ func _initialize() -> void:
 	var mode: String = args[0] if args.size() > 0 else "combat"
 	var out: String = args[1] if args.size() > 1 else "/tmp/shot.png"
 	root.size = Vector2i(1600, 1000)
+	if OS.get_environment("SHOT_SIZE") != "":   # e.g. 1920x1080: a screen of another shape (scripts/stage.gd)
+		var wh := OS.get_environment("SHOT_SIZE").split("x")
+		root.size = Vector2i(int(wh[0]), int(wh[1]))
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame

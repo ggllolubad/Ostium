@@ -67,7 +67,19 @@ const GRADE := preload("res://shaders/li_grade.gdshader")
 ## The heroes' finish over a figure drawn in a SubViewport (art review 2026-12-02): wider values, a shadow band away
 ## from the key light, a lit rim toward it, heavier ink round the silhouette. `h` = the figure's height in viewport px.
 static func grade(vp: SubViewport, h: float) -> void:
-	var r := ColorRect.new()
+	# the figure is drawn into its own inner viewport and the grade reads that texture (with its alpha), not the screen:
+	# reading the screen gave black boxes round every figure on renderers that drop a transparent viewport's alpha
+	# from the screen copy (Forward+ on Windows)
+	var inner := SubViewport.new()
+	inner.transparent_bg = true
+	inner.size = vp.size
+	inner.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	for c in vp.get_children():
+		vp.remove_child(c)
+		inner.add_child(c)
+	vp.add_child(inner)
+	var r := TextureRect.new()
+	r.texture = inner.get_texture()
 	r.size = Vector2(vp.size)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()

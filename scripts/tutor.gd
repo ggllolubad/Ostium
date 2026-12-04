@@ -255,7 +255,7 @@ func _place() -> void:
 	var hole := _target()
 	shade.hole = hole
 	shade.queue_redraw()
-	var vs := get_viewport().get_visible_rect().size
+	var vs := Vector2(1600, 1000)   # the stage (scripts/stage.gd), not the window
 	var waiting := String(_cur().get("wait", "")) != ""
 	var free := waiting and bool(_cur().get("free", false))
 	shade.soft = free

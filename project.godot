@@ -14,6 +14,7 @@ config/icon="res://assets/icon.png"
 
 Audio="*res://scripts/audio.gd"
 UpdateCheck="*res://scripts/update_check.gd"
+Stage="*res://scripts/stage.gd"
 
 [display]
 
@@ -23,7 +24,7 @@ window/size/mode=2
 window/size/window_width_override=1440
 window/size/window_height_override=900
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 
 [rendering]
 

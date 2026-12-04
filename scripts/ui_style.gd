@@ -257,7 +257,7 @@ static func keep_on_screen(c: Control, anchor: Rect2, gap := 6.0, drop := 40.0) 
 		if not is_instance_valid(c) or not c.is_inside_tree():
 			return
 		c.reset_size()
-		var vs: Vector2 = c.get_viewport_rect().size
+		var vs := Vector2(1600, 1000)   # the stage (scripts/stage.gd), not the window
 		var sz: Vector2 = c.size
 		var x: float = anchor.end.x + gap
 		if x + sz.x > vs.x - 4.0:
