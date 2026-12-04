@@ -16,6 +16,7 @@ src: a library path relative to the staged library root, or "asset:<path under a
 python3 tools/audio/ambient.py amb.baths [more ids]  (or --all, --audition, --jobs N)
 """
 import argparse
+import json
 import hashlib
 import os
 import sys
@@ -214,12 +215,20 @@ def main():
     ap.add_argument("--audition", action="store_true")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-render pieces Cole has signed off (status final) too")
     a = ap.parse_args()
     specs = amb_catalog.specs()
     if a.list:
         print("\n".join(sorted(specs)))
         return
     ids = sorted(specs) if a.all else a.events
+    # pieces Cole has signed off (status "final" in the inventory) are left alone unless --force
+    with open(config.EVENTS_JSON, encoding="utf-8") as f:
+        _inv = json.load(f)["events"]
+    kept = [ev for ev in ids if _inv.get(ev, {}).get("status") == "final"]
+    if kept and not a.force:
+        print("final, left alone (--force to re-render): " + ", ".join(kept))
+        ids = [ev for ev in ids if ev not in kept]
     jobs = []
     for ev in ids:
         rel = "%s/%s_01.ogg" % (ev.replace(".", "/"), ev.split(".")[-1])

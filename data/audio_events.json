@@ -17628,7 +17628,7 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "amb.abbey",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "fc7c75588e"
   },
   "amb.room.crypt_vault": {
@@ -17648,7 +17648,7 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "amb.abbey",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "9b5234295a"
   },
   "amb.room.pyre_nave": {
@@ -23937,7 +23937,7 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.combat",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "2f56acbcab",
    "phrases": [
     10.435,

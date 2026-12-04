@@ -11,6 +11,7 @@ scores/music_catalog.py turns that into specs.
     python3 tools/audio/composer.py mus.map.drowned [more ids]  (or --all, --audition, --list)
 """
 import argparse
+import json
 import hashlib
 import os
 import re
@@ -610,6 +611,7 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--audition", action="store_true")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-render pieces Cole has signed off (status final) too")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--register-only", action="store_true", help="register already rendered files, render nothing")
     a = ap.parse_args()
@@ -619,6 +621,13 @@ def main():
             print(k, specs[k]["tempo"], specs[k]["meter"], specs[k]["mode"])
         return
     ids = sorted(specs) if a.all else a.events
+    # pieces Cole has signed off (status "final" in the inventory) are left alone unless --force
+    with open(config.EVENTS_JSON, encoding="utf-8") as f:
+        _inv = json.load(f)["events"]
+    kept = [ev for ev in ids if _inv.get(ev, {}).get("status") == "final"]
+    if kept and not a.force:
+        print("final, left alone (--force to re-render): " + ", ".join(kept))
+        ids = [ev for ev in ids if ev not in kept]
     import render as render_mod
     jobs = []
     for ev in ids:
