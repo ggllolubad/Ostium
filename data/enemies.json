@@ -35654,7 +35654,7 @@
 "feet": 0.9657
 },
 "votive_lamp": {
-"name": "Votive Lamp",
+"name": "Votive Skull",
 "tier": "foe",
 "hp": 18,
 "armor": 0,
@@ -35717,7 +35717,7 @@
 }
 ],
 "flags": [],
-"lore": "Someone lit it for someone, long ago, and asked it not to go out. It is fire: it will not burn. Douse it.",
+"lore": "A reliquary skull the faithful set their candles on, one after another, for three hundred years. The wax buried it; the flames took it up. It is fire now: it will not burn. Douse it.",
 "phases": [],
 "personality": "steadfast",
 "world": "crypt",

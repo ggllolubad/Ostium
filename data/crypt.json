@@ -8,7 +8,7 @@
    "enemies": [{"key": "crypt_rats", "hp": 14}, {"key": "crypt_rats", "hp": 14}]},
   {"name": "The Ossuary", "desc": "Something burrows among the bones, and it comes up under whoever stands at the back.", "room": "crypt_stair",
    "enemies": [{"key": "crypt_rats", "hp": 14}, {"key": "ossuary_grub", "hp": 24}]},
-  {"name": "The Lamp Vault", "desc": "A lamp that lights itself again, unless it is soaked.", "room": "crypt_vault",
+  {"name": "The Candle Vault", "desc": "A skull of candles that lights itself again, unless it is soaked.", "room": "crypt_vault",
    "enemies": [{"key": "undercroft_bats", "hp": 16}, {"key": "votive_lamp", "hp": 18}]},
   {"name": "The Sexton's Corner", "desc": "The one who kept the crypt, and the rats he kept.", "room": "crypt_vault",
    "enemies": [{"key": "crypt_rats", "hp": 12}, {"key": "old_sexton", "hp": 40}, {"key": "crypt_rats", "hp": 12}]}

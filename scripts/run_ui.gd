@@ -436,7 +436,7 @@ func show_hub() -> void:
 	lots.disabled = not road_open
 	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(235, 50), _continue_run)
 	cont.disabled = not Run.has_save()
-	var cr := _btn("The crypt below", Vector2(1255, 748), Vector2(235, 50), _go_crypt, null,
+	var cr := _btn("The crypt (combat tutorial)", Vector2(1255, 748), Vector2(235, 50), _go_crypt, null,
 		"A short guided descent beneath the church: four easy fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist.")
 	cr.disabled = Run.guest
 	if OS.is_debug_build():
@@ -470,7 +470,7 @@ func _crypt_offer() -> void:
 	_tex("res://assets/art/ui/vignettes/crypt_offer.png", Vector2(280, 262), Vector2(512, 320))
 	_lbl("The crypt beneath the church", Vector2(820, 262), Vector2(500, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
 	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(820, 316), Vector2(500, 120), 18, UiStyle.font_it, UiStyle.INK)
-	_btn("Go down to the crypt", Vector2(820, 446), Vector2(500, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
+	_btn("Go down to the crypt (combat tutorial)", Vector2(820, 446), Vector2(500, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
 	_btn("I know the Ordo; skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open from its button here.")
 
 func _go_crypt() -> void:

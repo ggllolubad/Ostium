@@ -30,7 +30,7 @@ Object.assign(P, {
   stone: '#7a7262', stoneD: '#4a4438', stoneL: '#a09684',
   earth: '#3a3024', black: '#1c1814', grey: '#7a7468',
 });
-const WAX = '#e2d6b4', WAXD = '#a8986e', PINK = '#c89a8a', PINKD = '#7a5450', PINKL = '#e8c4b4', AMBER = '#ffb050', BRONZE = '#8a6a34', BRONZED = '#4a3618', BRONZEL = '#c8a060';
+const WAX = '#e2d6b4', WAXD = '#a8986e', PINK = '#c89a8a', PINKD = '#7a5450', PINKL = '#e8c4b4', AMBER = '#ffb050', BRONZE = '#6e5428', BRONZED = '#2e2210', BRONZEL = '#a8884e';
 // frost and rime are off in the crypt
 const FX = { frost() {}, rime() {}, icicle() {}, icicles() {} };
 const base = (seed, h, o = {}) => K.foeBase(seed, Object.assign({ groundY: h - 30, grimeY: h - 30 - 200, shadowTint: '#261c14', mud: '#3a3024' }, o));
@@ -383,117 +383,118 @@ function undercroftBats() {
 }
 
 
-// ======================================================================================== THE VOTIVE LAMP (fight 3)
-// The course lesson: it cannot be burned (it is fire) and lights itself again every round unless it is Soaked. The twin
-// of the vault's sanctuary lamp: a pierced bronze bowl on three chains rising out of frame, its red glass cup cracked,
-// and in it a flame with a face, sleepy and stubborn, like a candle that refuses to go out. Warm candle gold. Wax drips
-// hang from the bowl's rim and a dribble of oil leaks from the crack. The water weakness shows: the bowl sweats
-// condensation down one side, and a small brass snuffer hangs from one chain as if the sexton left it there.
-// Rig: chains (root, static, out of frame), lamp (bowl, short chains; pivot at the ring), glass (the cup), flame (its
-// own bone: flicker and flare), snuffer. Motion: idle the flame flickers and the lamp sways; attack the flame flares and
-// spits wax; cast it gutters to a small blue point and blooms back (its relighting).
-const BRZ = (f, o = {}) => Object.assign({ fill: BRONZE, shadow: BRONZED, light: BRONZEL, shade: 0.42, tex: 'mottle' + f.o.seed, texOp: 0.55, inkW: 1.6, inkHeavy: 3, maxShade: 16, cast: false }, o);
 function chainLinks(f, A, Bp, link, col = '#5a4a30') {
   const L = E.len(sub(Bp, A)), n = Math.max(2, Math.round(L / (link * 1.55))), an = ang(A, Bp);
   for (let i = 0; i < n; i++) { const c = lerp(A, Bp, (i + 0.5) / n), side = i % 2 === 0, e = ell(c, link * 0.95, side ? link * 0.55 : link * 0.18, an, 12);
     f.line(e.concat([e[0]]), link * 0.5, INK); f.line(e.concat([e[0]]), link * 0.26, side ? col : mix(col, '#000', 0.3)); if (side) f.line([add(c, rot([-link * 0.5, -link * 0.35], an)), add(c, rot([link * 0.2, -link * 0.45], an))], 1, '#c8a870', { op: 0.6 }); }
 }
-function votiveLamp() {
+
+// ======================================================================================== THE VOTIVE SKULL (fight 3)
+// The course lesson: it cannot be burned (it is fire) and lights itself again every round unless it is Soaked. Cole's
+// direction (2026-12-03): the old Candle Wraith's idea (a skull with candles melting on its head, hovering on flames) made
+// into the crypt's own: a reliquary skull someone set votive candles on, generation after generation, until the wax
+// buried its crown and the flames took it up. Grim, not cute: a big skull in three-quarter, jaw hanging a little open,
+// embers deep in the sockets; four candles of different heights burning on its crown, wax run down over the brow and
+// cheek in thick runs and hanging off the jaw in long threads; beneath it no body, a ragged fire it rides on, streaming
+// back and down, soot rising. A length of the old lamp's chain still hangs from the back of the skull. The water
+// weakness: cold beads sweating on the skull's shaded underside. Rig: skull (root), jaw, candles, fire, mane.
+const WAXO = '#e8d098', WAXOD = '#9a7c44';
+function waxRun(f, top, L, w, a = 0, o = {}) {
+  // a run of wax from `top` down (bent by a): spread wide where it left the candle, thinning, wobbling, gathering at its
+  // end into a hanging bulb
+  const d = rot([0, 1], a), n = [-d[1], d[0]], wb = (t) => Math.sin(t * 9 + L) * w * 0.08, at = (t, k) => add(add(top, mul(d, L * t)), mul(n, k + wb(t)));
+  const pts = [at(0, -w * 0.7), at(0.18, -w * 0.42), at(0.45, -w * 0.3), at(0.72, -w * 0.24), at(0.84, -w * 0.4), [...at(0.98, -w * 0.3), 1], [...at(1.04, 0), 1], [...at(0.98, w * 0.3), 1], at(0.84, w * 0.4), at(0.72, w * 0.22), at(0.45, w * 0.28), at(0.18, w * 0.38), at(0, w * 0.7)];
+  f.part(pts, { fill: o.col || WAXO, shadow: WAXOD, light: '#fff8e4', shade: 0.4, inkW: 1.2, inkHeavy: 1.6, maxShade: 3, cast: false, hatch: false });
+  f.line([at(0.04, -w * 0.25), at(0.4, -w * 0.12), at(0.7, -w * 0.08)], Math.max(1, w * 0.14), '#fff8e4', { op: 0.65 });
+  f.flat(ell(at(0.92, -w * 0.1), w * 0.12, w * 0.16, 0, 6), '#fffaf0', { op: 0.8 });
+}
+function votiveSkull() {
   const [CW, CH] = TIERS.small, seed = 9704;
   const f = fig(seed, CH, { grimeY: 900 });
-  const gy = f.o.groundY, ring = [300, 300], bc = [300, 470], br = 112;   // the ring the chains meet at; the bowl's centre and half-width
-  f.joint('chains', [300, 0]).joint('lamp', ring, 'chains').joint('glass', [bc[0], bc[1] - 30], 'lamp').joint('flame', [bc[0] + 4, bc[1] - 66], 'glass').joint('snuffer', [214, 404], 'lamp');
-  // ---- the long chains from out of frame down to the ring (static)
-  f.bone('chains');
-  for (const dx of [-60, 0, 54]) chainLinks(f, [300 + dx * 0.4, -20], add(ring, [dx * 0.12, -10]), 9);
-  f.part(ell(ring, 16, 10, 0, 12).map(q => q), BRZ(f, { maxShade: 3 })); f.flat(ell(ring, 9, 5, 0, 10), '#1a120a');
-  // ---- the lamp: three short chains from the ring to the rim, the pierced bowl, the wax hanging from its rim
-  f.bone('lamp');
-  const rim = [[bc[0] - br, bc[1] - 34], [bc[0] + 8, bc[1] - 44], [bc[0] + br, bc[1] - 34]];
-  for (const q of rim) chainLinks(f, ring, q, 7);
-  // the bowl: a deep pierced hemisphere with a rolled rim, a boss underneath with a little finial
-  const bowl = [[bc[0] - br, bc[1] - 34], [bc[0] + br, bc[1] - 34], [bc[0] + br * 0.96, bc[1] + 4], [bc[0] + br * 0.78, bc[1] + 46], [bc[0] + br * 0.42, bc[1] + 76], [bc[0], bc[1] + 86], [bc[0] - br * 0.42, bc[1] + 76], [bc[0] - br * 0.78, bc[1] + 46], [bc[0] - br * 0.96, bc[1] + 4]];
-  const bD = f.part(bowl, BRZ(f, { maxShade: 22 }));
-  X.clipDraw(f, bD, () => {
-    X.softTone(f, bD, [[[[bc[0] + 10, bc[1] - 40], [bc[0] + br + 10, bc[1] - 40], [bc[0] + br + 10, bc[1] + 90], [bc[0] + 10, bc[1] + 90]], '#1a1006', 0.45, 26], [[[bc[0] - br * 0.8, bc[1] - 20], [bc[0] - br * 0.4, bc[1] - 20], [bc[0] - br * 0.3, bc[1] + 60], [bc[0] - br * 0.7, bc[1] + 30]], '#fff0c0', 0.3, 14]]);
-    // the piercing: two rows of quatrefoils cut through the bronze, each lobe a pointed petal round a dark eye, the
-    // flame's warm light glowing in the upper row's holes
-    for (let r2 = 0; r2 < 2; r2++) for (let i = 0; i < 6; i++) { const u = -0.7 + i * 0.28 + (r2 % 2) * 0.14, x = bc[0] + u * br * (r2 ? 0.8 : 0.94), y = bc[1] + 4 + r2 * 34 - Math.abs(u) * (r2 ? 8 : 14); if (r2 && Math.abs(u) > 0.66) continue;
-      const sz = r2 ? 8 : 9;
-      for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) f.flat(ell([x + dx * sz * 0.4, y + dy * sz * 0.4], sz * 0.42, sz * 0.42, 0, 10), '#140a04');
-      f.flat(ell([x, y], sz * 0.45, sz * 0.45, 0, 8), '#140a04');
-      for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) f.flat(ell([x + dx * sz * 0.4, y + dy * sz * 0.4], sz * 0.26, sz * 0.26, 0, 8), r2 ? '#5a2c10' : '#e08a38', { op: r2 ? 0.6 : 0.8 });
-      f.flat(ell([x, y], sz * 0.3, sz * 0.3, 0, 8), r2 ? '#7a3c14' : '#ffe0a0', { op: r2 ? 0.6 : 0.9 }); }
-    // the condensation: a few teardrops of water sweating out on the bowl's shaded right side (the water weakness), two
-    // with a run trailing above them; cold grey-blue, a white point of light in each
-    for (const [x, y, rr, run] of [[bc[0] + br * 0.52, bc[1] - 8, 4.5, 26], [bc[0] + br * 0.7, bc[1] + 10, 3.2, 0], [bc[0] + br * 0.4, bc[1] + 30, 5.5, 0], [bc[0] + br * 0.62, bc[1] + 44, 3.6, 30], [bc[0] + br * 0.8, bc[1] - 12, 2.6, 0], [bc[0] + br * 0.3, bc[1] + 58, 3.0, 0], [bc[0] + br * 0.5, bc[1] + 66, 4.0, 0]]) {
-      if (run) f.line([[x - 0.5, y - run], [x + 0.5, y - run * 0.5], [x, y - rr]], 1.4, '#b8ccd4', { op: 0.55 });
-      const td = [[x, y - rr * 1.9], [x + rr * 0.75, y - rr * 0.2], [x + rr * 0.6, y + rr * 0.6], [x, y + rr], [x - rr * 0.6, y + rr * 0.6], [x - rr * 0.75, y - rr * 0.2]];
-      f.part(td.map((q, i) => i === 0 ? q : [...q, 1]), { fill: '#9ab4c0', shadow: '#3a4a52', light: '#e8f4f8', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false });
-      f.flat(ell([x - rr * 0.25, y - rr * 0.1], rr * 0.22, rr * 0.3, 0, 6), '#ffffff', { op: 0.9 }); }
-  });
-  // the rolled rim and its lip
-  f.part([[bc[0] - br - 6, bc[1] - 40], [bc[0] + br + 6, bc[1] - 40], [bc[0] + br + 4, bc[1] - 28], [bc[0] - br - 4, bc[1] - 28]], BRZ(f, { fill: BRONZEL, maxShade: 4 }));
-  f.line([[bc[0] - br, bc[1] - 37], [bc[0] - 20, bc[1] - 39]], 1.6, '#f4dca0', { op: 0.7 });
-  f.part([[bc[0] - 14, bc[1] + 82], [bc[0] + 14, bc[1] + 82], [bc[0] + 8, bc[1] + 106], [bc[0], bc[1] + 120], [bc[0] - 8, bc[1] + 106]], BRZ(f, { maxShade: 4 }));
-  // wax hanging from the rim in pale stalactites, one long run down the bowl
-  for (const [u, Ln, w] of [[-0.9, 38, 6], [-0.74, 12, 4.5], [-0.46, 22, 5], [-0.28, 9, 4], [0.18, 30, 5.5], [0.36, 14, 4], [0.84, 20, 5]]) { const x = bc[0] + u * br, y = bc[1] - 30; f.part([[x - w, y], [x + w, y], [x + w * 0.7, y + Ln * 0.55], [x + w * 0.62, y + Ln - w * 0.6], [x + w * 0.4, y + Ln, 1], [x - w * 0.4, y + Ln, 1], [x - w * 0.6, y + Ln - w * 0.6], [x - w * 0.55, y + Ln * 0.5]], { fill: WAX, shadow: WAXD, light: '#fff8e8', shade: 0.4, inkW: 1, inkHeavy: 1.4, cast: false, hatch: false }); f.line([[x - w * 0.3, y + 2], [x - w * 0.25, y + Ln - w]], 1, '#fff8e8', { op: 0.6 }); }
-  f.part([[bc[0] + br * 0.5, bc[1] - 30], [bc[0] + br * 0.62, bc[1] - 30], [bc[0] + br * 0.6, bc[1] + 30], [bc[0] + br * 0.5, bc[1] + 62], [bc[0] + br * 0.46, bc[1] + 40]], { fill: WAX, shadow: WAXD, shade: 0.4, inkW: 1, cast: false, hatch: false });
-  // ---- the red glass cup set in the bowl, cracked; the oil dribbling out of the crack, over the rim, down the bowl
-  f.bone('glass');
-  const gc = [bc[0], bc[1] - 30], gw = 46;
-  const cup = [[gc[0] - gw, gc[1] - 70], [gc[0] + gw, gc[1] - 70], [gc[0] + gw * 0.9, gc[1] - 10], [gc[0] + gw * 0.6, gc[1] + 6], [gc[0] - gw * 0.6, gc[1] + 6], [gc[0] - gw * 0.9, gc[1] - 10]];
-  const cD = f.part(cup, { fill: '#8a2418', shadow: '#3a0c08', light: '#e06a48', shade: 0.4, inkW: 1.5, inkHeavy: 2.4, maxShade: 14, cast: false, hatch: false, opacity: 0.94 });
-  X.clipDraw(f, cD, () => { f.flat([[gc[0] - gw * 0.2, gc[1] - 70], [gc[0] + gw * 0.5, gc[1] - 70], [gc[0] + gw * 0.3, gc[1]], [gc[0] - gw * 0.3, gc[1]]], '#ffb070', { op: 0.35 });
-    f.line([[gc[0] - gw * 0.7, gc[1] - 62], [gc[0] - gw * 0.62, gc[1] - 10]], 3, '#ffd0b0', { op: 0.6 }); });
-  f.part([[gc[0] - gw - 5, gc[1] - 76], [gc[0] + gw + 5, gc[1] - 76], [gc[0] + gw + 3, gc[1] - 66], [gc[0] - gw - 3, gc[1] - 66]], { fill: '#b03a24', shadow: '#5a140c', shade: 0.4, inkW: 1.2, cast: false, hatch: false });
-  // the crack: a jagged white line from the rim down, a star where it started
-  const ck = [[gc[0] + gw * 0.55, gc[1] - 72], [gc[0] + gw * 0.4, gc[1] - 52], [gc[0] + gw * 0.58, gc[1] - 40], [gc[0] + gw * 0.42, gc[1] - 18], [gc[0] + gw * 0.5, gc[1] - 4]];
-  f.line(ck, 2.6, '#1a0604'); f.line(ck.map(q => add(q, [-1, -1])), 1.2, '#ffe0d0', { op: 0.9 });
-  for (const a0 of [0.4, 1.5, 2.6]) f.line([ck[2], add(ck[2], rot([9, 0], a0))], 1, '#ffe0d0', { op: 0.7 });
-  // the oil: a dark amber thread out of the crack, over the rim, down the bowl's side to a hanging drop
-  const oil = [ck[3], add(ck[3], [8, 8]), [bc[0] + br * 0.42, bc[1] - 28], [bc[0] + br * 0.5, bc[1] + 6], [bc[0] + br * 0.46, bc[1] + 52], [bc[0] + br * 0.42, bc[1] + 78]];
-  f.line(oil, 6, INK); f.line(oil, 4, '#7a4a10'); f.line(oil.map(q => add(q, [-1, 0])), 1.2, '#e8a850', { op: 0.8 });
-  f.part(ell([bc[0] + br * 0.42, bc[1] + 86], 6, 8, 0, 8), { fill: '#8a5414', shadow: '#3a2006', light: '#f0b860', shade: 0.4, inkW: 1, cast: false, hatch: false });
-  // ---- the flame, with its face: sleepy, stubborn, cheeks puffed, lids down, the mouth set
-  f.bone('flame');
-  const fc = [gc[0] + 4, gc[1] - 66], FH = 150, FW = 92;
-  { const gid = f.id('lg'); f.defs.push(`<radialGradient id="${gid}"><stop offset="0" stop-color="${AMBER}" stop-opacity="0.3"/><stop offset="0.3" stop-color="${AMBER}" stop-opacity="0.14"/><stop offset="0.6" stop-color="${AMBER}" stop-opacity="0.04"/><stop offset="0.85" stop-color="${AMBER}" stop-opacity="0.008"/><stop offset="1" stop-color="${AMBER}" stop-opacity="0"/></radialGradient>`); f.raw(`<g class="glow"><ellipse cx="${fc[0]}" cy="${fc[1] - FH * 0.45}" rx="${FH * 1.3}" ry="${FH * 1.15}" fill="url(#${gid})"/></g>`); }
-  const U = pts => pts.map(([u, v, k]) => k ? [fc[0] + u * FW, fc[1] + v * FH, 1] : [fc[0] + u * FW, fc[1] + v * FH]);
-  const outer = U([[-0.5, -0.06], [-0.6, -0.3], [-0.52, -0.5], [-0.6, -0.7, 1], [-0.38, -0.58], [-0.28, -0.8], [-0.08, -0.94], [0.06, -1.04, 1], [0.12, -0.88], [0.28, -0.74], [0.44, -0.86, 1], [0.48, -0.62], [0.56, -0.36], [0.48, -0.08], [0, 0.04]]);
+  const gy = f.o.groundY, SC = [300, 392], R = 100, A = 0.1;          // the skull's centre, size, a slight downward tilt
+  const F = frame(SC, A, R);
+  f.joint('skull', SC).joint('jaw', F([[-0.3, 0.42]])[0], 'skull').joint('candles', F([[-0.1, -0.98]])[0], 'skull')
+   .joint('fire', F([[-0.1, 0.8]])[0], 'skull').joint('mane', F([[-0.9, -0.2]])[0], 'skull');
+  // the floor under it, lit from above by the fire: a shadow and a warm pool
+  { const gid = f.id('fp'); f.defs.push(`<radialGradient id="${gid}"><stop offset="0" stop-color="#ff8a30" stop-opacity="0.22"/><stop offset="0.6" stop-color="#ff8a30" stop-opacity="0.05"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>`); f.raw(`<g class="glow"><ellipse cx="300" cy="${gy}" rx="200" ry="26" fill="url(#${gid})"/><ellipse cx="300" cy="${SC[1] + 60}" rx="300" ry="300" fill="url(#${gid})" opacity="0.6"/></g>`); }
+  const FIRE = (o = {}) => Object.assign({ fill: '#c8401a', shadow: '#6a1408', light: '#f07a28', shade: 0.3, inkW: 1.7, inkHeavy: 2.4, maxShade: 8, cast: false, hatch: false, grime: false, gritOp: 0 }, o);
+  const engrave = (pts, n, col, op) => { for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, p0 = lerp(pts[0], pts[1], t); f.line([p0, lerp(p0, pts[2], 0.5), lerp(p0, pts[3], 0.85)], 1.3, col, { op }); } };
+  // ---- the fire: big flames rising behind the skull and over its crown like a mane (fire rises; it rides the draught
+  // of its own burning), and smaller ones licking up under the jaw holding it up; soot curling off the tips
+  // a tongue of fire: narrow, S-curved, a forked uneven tip, leaning back and up; oxblood edge, burnt amber, a straw core
+  // only near its root; hatched along its outer band
+  const fireT = (p, h, w, lean, o = {}) => {
+    const sk = o.s ?? 1, X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.3) * w * 0.35 * sk, p[1] + v * h];
+    const outer = [X0(-0.5, 0), X0(-0.56, -0.22), X0(-0.42, -0.48), X0(-0.3, -0.72), [...X0(-0.22, -0.9), 1], X0(-0.06, -0.82), [...X0(0.02, -1.0), 1], X0(0.1, -0.8), X0(0.26, -0.56), X0(0.44, -0.3), X0(0.5, -0.08), [...X0(0, 0.08), 1]];
+    f.part(outer, FIRE({ fill: o.col || '#8a2c14', shadow: '#3a0e08', light: '#b84a1c', inkW: 1.1, inkHeavy: 1.5 }));
+    f.flat([X0(-0.38, -0.02), X0(-0.4, -0.24), X0(-0.28, -0.48), X0(-0.14, -0.7), X0(0.0, -0.8), X0(0.08, -0.6), X0(0.26, -0.38), X0(0.36, -0.12), X0(0.22, 0.03)], o.mid || '#cc5e1e');
+    f.flat([X0(-0.24, -0.02), X0(-0.24, -0.2), X0(-0.12, -0.4), X0(0.0, -0.5), X0(0.1, -0.34), X0(0.2, -0.12), X0(0.08, 0.04)], o.hot || '#eea24a');
+    f.flat([X0(-0.1, 0), X0(-0.1, -0.12), X0(0.0, -0.2), X0(0.08, -0.1), X0(0.04, 0.03)], '#f6d890');
+    for (let k = 0; k < 6; k++) { const v = -0.12 - k * 0.11, a0 = X0(-0.5 + k * 0.03, v), a1 = X0(-0.36 + k * 0.03, v - 0.06); f.line([a0, a1], 1, '#2a0c08', { op: 0.55 }); }
+    if (o.flick) { const t = X0(0.04, -1.16); f.part([add(t, [-4, 6]), [...add(t, [0, -10]), 1], add(t, [4, 6])], FIRE({ fill: '#7a2a14', inkW: 0.9 })); }
+  };
+  f.bone('mane');
   f.raw('<g class="em">');
-  f.part(outer, { fill: '#f0a040', shadow: '#c86418', light: '#ffd890', shade: 0.25, inkW: 1.6, inkHeavy: 2, maxShade: 10, cast: false, hatch: false, grime: false, gritOp: 0, k: 0.9 });
-  // licks breaking off the tongues, the inner flame with its own wavering edge, the pale core, the blue root
-  f.part(U([[0.16, -1.04], [0.28, -1.2, 1], [0.3, -1.04]]), { fill: '#f0a040', shade: 0.2, inkW: 1.2, inkHeavy: 1.4, cast: false, hatch: false, grime: false, gritOp: 0 });
-  f.part(U([[-0.5, -0.78], [-0.56, -0.9, 1], [-0.44, -0.8]]), { fill: '#f0a040', shade: 0.2, inkW: 1.1, inkHeavy: 1.2, cast: false, hatch: false, grime: false, gritOp: 0 });
-  f.flat(U([[-0.34, -0.08], [-0.42, -0.3], [-0.32, -0.52], [-0.2, -0.64], [-0.04, -0.82], [0.1, -0.7], [0.26, -0.6], [0.36, -0.36], [0.3, -0.08], [0, 0]]), '#ffe2a0');
-  f.flat(U([[-0.18, -0.1], [-0.16, -0.4], [-0.04, -0.56], [0.12, -0.42], [0.16, -0.1], [0, 0]]), '#fff6dc');
-  for (const [a0, b0] of [[[-0.44, -0.2], [-0.36, -0.52]], [[0.4, -0.2], [0.32, -0.56]], [[-0.18, -0.68], [-0.02, -0.86]]]) f.line(U([a0, lerp(a0, b0, 0.5).map((v, i) => i ? v : v + 0.04), b0]), 1.4, '#c86418', { op: 0.7 });
-  f.flat(ell([fc[0], fc[1] - FH * 0.02], FW * 0.1, FH * 0.025, 0, 10), '#5a7ab0', { op: 0.7 });
-  // the face: heavy lids over small dark eyes, a cross brow, a stubborn set mouth
-  const fy = fc[1] - FH * 0.3;
-  for (const sg of [-1, 1]) { const e = [fc[0] + sg * FW * 0.15 + 4, fy]; f.flat(ell(e, FW * 0.085, FW * 0.06, 0, 10), '#5a2a08'); f.flat(ell(add(e, [0, 3]), FW * 0.05, FW * 0.025, 0, 8), '#1a0a04');
-    f.part([[e[0] - FW * 0.11, e[1] + 3], [e[0] - FW * 0.11, e[1] - FW * 0.05], [e[0], e[1] - FW * 0.08], [e[0] + FW * 0.11, e[1] - FW * 0.05], [e[0] + FW * 0.11, e[1] + 3]], { fill: '#f6b858', shadow: '#c87828', shade: 0.25, inkW: 1.4, inkHeavy: 2, cast: false, hatch: false, grime: false, gritOp: 0 }); }   // the lids, heavy, more than half down
-  // one cross brow over both eyes, pulled down to a knot in the middle: stubborn, not sleepy-sweet
-  f.line([[fc[0] - FW * 0.27 + 4, fy - FW * 0.13], [fc[0] - FW * 0.08 + 4, fy - FW * 0.09], [fc[0] + 4, fy - FW * 0.06], [fc[0] + FW * 0.08 + 4, fy - FW * 0.09], [fc[0] + FW * 0.27 + 4, fy - FW * 0.13]], 3, '#7a3408', { op: 0.9 });
-  f.line([[fc[0] + 1, fy - FW * 0.06], [fc[0] + 4, fy - FW * 0.12]], 1.4, '#7a3408', { op: 0.6 });
-  f.line([[fc[0] - FW * 0.08 + 4, fy + FW * 0.2], [fc[0] + 4, fy + FW * 0.18], [fc[0] + FW * 0.08 + 4, fy + FW * 0.21]], 2.4, '#6a2a08');      // the mouth, set
+  // the mane: a swept-back crest of tongues off the back of the skull, rising
+  for (const [x, y, h, w, ln, sk, fl] of [[168, 480, 210, 78, -0.32, 1, 1], [196, 440, 270, 84, -0.26, -1, 0], [222, 396, 240, 76, -0.2, 1, 1], [248, 356, 180, 64, -0.16, -1, 0]]) fireT([x, y], h, w, ln, { s: sk, flick: fl });
   f.raw('</g>');
-  // a spat of wax at its feet (it spits wax when it flares)
-  // ---- the brass snuffer: a cone on a long handle, hung by its loop over the left chain at the rim's height, clear of the
-  // flame (the sexton left it there)
-  f.bone('snuffer');
-  { const hk = [214, 404], d0 = [hk[0] - 30, hk[1] + 92];
-    f.line([hk, add(hk, [6, 10])], 3, INK); f.line([hk, add(hk, [6, 10])], 1.6, '#c8a050');
-    f.line([add(hk, [6, 10]), d0], 5, INK); f.line([add(hk, [6, 10]), d0], 3, '#b08a40'); f.line([add(hk, [7, 14]), add(d0, [-1, -6])], 1, '#f0d890', { op: 0.7 });
-    f.part(ell(add(hk, [0, -4]), 7, 6, 0, 10).map(q => q), { fill: '#b08a40', shadow: '#5a4418', shade: 0.4, inkW: 1.2, cast: false, hatch: false }); f.flat(ell(add(hk, [0, -4]), 3.5, 3, 0, 8), '#1a120a');
-    const cd = E.norm(sub(d0, add(hk, [6, 10]))), cn = [-cd[1], cd[0]], tip = add(d0, mul(cd, 4)), mouth = add(d0, mul(cd, 34));
-    f.part([add(tip, mul(cn, 3)), add(mouth, mul(cn, 15)), add(add(mouth, mul(cd, 3)), mul(cn, 15)), add(add(mouth, mul(cd, 3)), mul(cn, -15)), add(mouth, mul(cn, -15)), add(tip, mul(cn, -3))].map(q => [...q, 1]), { fill: '#b08a40', shadow: '#4a3612', light: '#f0d890', shade: 0.42, inkW: 1.3, cast: false, hatch: false, tex: 'mottle' + seed, texOp: 0.4 });
-    f.part(ell(add(mouth, mul(cd, 2)), 4, 15, ang(d0, mouth), 12), { fill: '#2a1a0a', shade: 0.2, inkW: 1.1, cast: false, hatch: false });
-    f.line([add(tip, mul(cn, 2)), add(mouth, mul(cn, 12))], 1.2, '#f0d890', { op: 0.7 }); }
-  f.bone('root');
-  // the floor under it: a few spatters of old wax
-  for (let i = 0; i < 6; i++) f.flat(ell([200 + i * 38, gy - 2 + (i % 2) * 2], 6 + (i % 3) * 3, 2.5, 0, 8), WAXD, { op: 0.7 });
+  f.bone('fire');
+  f.raw('<g class="em">');
+  // the column it hovers on: narrow tongues burning up under the jaw from a point well clear of the floor
+  fireT([300, 640], 180, 66, -0.05, { s: 1 });
+  fireT([330, 620], 130, 50, 0.06, { s: -1 });
+  fireT([270, 626], 130, 50, -0.12, { s: -1 });
+  // ---- the skull: big, old, stained brown at the sutures and where the smoke has gone over it
+  f.bone('skull');
+  const SKB = mix(P.bone, '#8a7a5a', 0.25);
+  skullSide(f, SC, R, A, { col: SKB, inkW: 2 });
+  // the upper teeth along the maxilla, worn, one missing
+  for (let k = 0; k < 6; k++) { if (k === 3) continue; const x = 0.46 + k * 0.085; f.part(F([[x, 0.42], [x + 0.07, 0.42], [x + 0.06, 0.56], [x + 0.01, 0.56]]), BONEL(f, { fill: mix(P.bone, '#fff4dc', 0.15), inkW: 1, maxShade: 1 })); }
+  // embers deep in the sockets (not eyes: a glow down in the dark)
+  { const e = F([[0.5, -0.1]])[0]; f.raw('<g class="em">'); f.flat(ell(e, 3.2, 2.6, 0, 6), '#ff8a30'); f.flat(ell(e, 1.4, 1.2, 0, 5), '#fff0c0'); f.raw('</g>'); }
+  // a heavy, angular brow ridge sloping down over the socket toward the nose: the scowl
+  f.part(F([[0.12, -0.52], [0.4, -0.68], [0.74, -0.62], [0.9, -0.36], [0.86, -0.12], [0.6, -0.24], [0.4, -0.34], [0.22, -0.34]]), BONEL(f, { fill: mix(SKB, '#fff4dc', 0.1), inkW: 1.8, maxShade: 4 }));
+  f.flat(F([[0.24, -0.34], [0.42, -0.36], [0.62, -0.26], [0.84, -0.14], [0.8, -0.06], [0.56, -0.16], [0.36, -0.24]]), '#0c0806', { op: 0.9 });
+  f.line(F([[0.12, -0.5], [0.4, -0.66], [0.74, -0.6], [0.86, -0.42]]), 2.2, '#f4ecd4', { op: 0.6 });
+  // the cheekbone cut sharp under the socket, the temple hollowed
+  f.line(F([[0.3, 0.14], [0.55, 0.1], [0.78, 0.2]]), 2.4, '#3a2c1a', { op: 0.8 }); f.flat(F([[-0.2, -0.3], [0.1, -0.36], [0.14, 0.0], [-0.12, 0.08]]), '#2a2014', { op: 0.35 });
+  // horn stubs at the temple, broken off short (it was given them, or it grew them)
+  for (const [u, v, du, dv] of [[0.66, -0.56, 0.3, -0.26], [-0.84, -0.42, -0.3, -0.16]]) { const b0 = F([[u, v]])[0], t = F([[u + du, v + dv]])[0]; f.part([F([[u - 0.08, v + 0.06]])[0], add(lerp(b0, t, 0.6), [-6, -3]), add(t, [-5, -2]), add(t, [4, -6]), add(t, [7, 3]), add(lerp(b0, t, 0.5), [7, 5]), F([[u + 0.08, v + 0.1]])[0]], BONEL(f, { fill: mix(SKB, '#5a4a32', 0.3), inkW: 1.6, maxShade: 4 })); for (let k = 1; k < 4; k++) f.line([lerp(b0, t, k * 0.22), add(lerp(b0, t, k * 0.22), [10, -2])], 1, INK, { op: 0.6 }); }
+  // soot up the back of the cranium from the mane, smoke-browned crown, a crack across the temple
+  f.flat(F([[-0.95, 0.2], [-0.98, -0.3], [-0.72, -0.78], [-0.4, -0.9], [-0.5, -0.5], [-0.7, 0.0]]), '#2a1e14', { op: 0.45 });
+  // cracks across the cranium with ember light down inside them
+  for (const cr of [[[-0.2, -0.62], [-0.05, -0.48], [0.0, -0.3], [0.12, -0.22]], [[-0.6, -0.5], [-0.5, -0.3], [-0.58, -0.1]], [[0.3, -0.74], [0.24, -0.58]]]) { f.line(F(cr), 2.6, INK, { op: 0.9 }); f.raw('<g class="em">'); f.line(F(cr), 1, '#ff8a30', { op: 0.8 }); f.raw('</g>'); }
+  // the water weakness: a cold damp sheen along the cheekbone (and the steam where its wax meets its fire, below)
+  f.line(F([[-0.3, 0.36], [0.05, 0.33], [0.3, 0.3]]), 1.6, '#b8ccd4', { op: 0.45 });
+  // ---- the jaw, hanging a little open, two teeth gone, wax run down off its chin in long threads
+  f.bone('jaw');
+  const JH = F([[-0.3, 0.42]])[0], JF = frame(JH, A + 0.16, R);
+  const jaw = JF([[0.0, -0.12], [0.1, 0.08], [0.4, 0.2], [0.8, 0.18], [1.18, 0.12], [1.22, 0.26], [1.1, 0.4], [0.7, 0.46], [0.3, 0.42], [0.04, 0.3], [-0.08, 0.1]]);
+  f.part(jaw, BONEL(f, { fill: SKB, inkW: 1.8, maxShade: 6 }));
+  f.line(JF([[0.38, 0.22], [0.8, 0.2], [1.16, 0.14]]), 2.2, mix(SKB, '#fff4dc', 0.3));
+  for (let k = 0; k < 7; k++) { if (k === 2 || k === 5) continue; const x = 0.42 + k * 0.11; f.part(JF([[x, 0.2], [x + 0.08, 0.2], [x + 0.07, 0.08], [x + 0.01, 0.08]]), BONEL(f, { fill: mix(SKB, '#fff4dc', 0.2), inkW: 1, maxShade: 1 })); }
+  for (const [u, Ln, w, c] of [[0.56, 70, 11, WAXO], [0.8, 118, 9, '#c8a868'], [1.02, 46, 10, WAXO]]) waxRun(f, JF([[u, 0.42]])[0], Ln, w, -A - 0.05, { col: c });
+  // steam: where the hanging wax drips into the fire it hisses (cold and wet makes it hiss: the water weakness)
+  for (const [x, y, rr] of [[318, 540, 9], [336, 520, 6], [292, 556, 7], [352, 552, 5]]) { f.flat(ell([x, y], rr, rr * 0.8, 0, 10), '#d8dcd8', { op: 0.45 }); f.flat(ell([x - rr * 0.3, y - rr * 0.3], rr * 0.5, rr * 0.4, 0, 8), '#f4f6f4', { op: 0.5 }); }
+  // ---- the wax over the crown: a buried cap of it, runs down the brow, the cheek and the back of the cranium
+  f.bone('candles');
+  const cap = F([[-0.72, -0.62], [-0.5, -0.9], [-0.2, -1.06], [0.16, -1.04], [0.48, -0.86], [0.66, -0.66], [0.54, -0.6], [0.2, -0.74], [-0.2, -0.76], [-0.56, -0.54]]);
+  f.part(cap, { fill: WAXO, shadow: WAXOD, light: '#fff8e4', shade: 0.38, inkW: 1.5, inkHeavy: 2, maxShade: 5, cast: false, hatch: false });
+  for (const [u, v, L, w, a] of [[0.5, -0.66, 38, 16, -0.25], [0.18, -0.76, 26, 20, -0.05], [-0.18, -0.76, 104, 15, 0.12], [-0.62, -0.56, 60, 11, 0.4]]) waxRun(f, F([[u, v]])[0], L, w, a);
+  // the candles: four, of different heights and ages, leaning a little, each with its own drips and a hollowed top
+  // a corroded bronze drip pan bedded in the wax on the crown (all that is left of the lamp it was), the candles in it
+  { const pan = F([[-0.66, -0.78], [-0.2, -1.04], [0.3, -1.02], [0.62, -0.8], [0.56, -0.72], [0.28, -0.9], [-0.2, -0.92], [-0.6, -0.68]]); f.part(pan, { fill: '#5e4824', shadow: '#2a1e0c', light: '#8a6c3a', shade: 0.42, inkW: 1.5, cast: false, hatch: false, maxShade: 4 }); for (const [u, v] of [[-0.4, -0.86], [0.1, -0.98], [0.44, -0.84]]) f.flat(ell(F([[u, v]])[0], 5, 3, A, 6), '#3e5a48', { op: 0.6 }); }
+  const CANS = [[-0.48, -0.86, 76, 20, -0.2, 0], [-0.16, -1.02, 140, 24, -0.04, 0], [0.14, -1.0, 92, 21, 0.18, 1], [0.42, -0.86, 24, 22, 0.1, 0]];   // [u, v, height, width, tilt, snuffed]
+  for (const [u, v, h, w, a, out] of CANS) {
+    const b = F([[u, v]])[0], up = rot([0, -1], a), n = [-up[1], up[0]], t = add(b, mul(up, h));
+    const body = [add(b, mul(n, -w / 2)), add(t, mul(n, -w / 2)), add(add(t, mul(up, 3)), mul(n, -w * 0.25)), add(add(t, mul(up, -2)), mul(n, w * 0.1)), add(t, mul(n, w / 2)), add(b, mul(n, w / 2))];
+    const cd = f.part(body, { fill: mix(WAXO, ['#f4ead0', '#b89a5a', '#f4ead0', '#8a8070'][CANS.findIndex(c => c[0] === u)], 0.3), shadow: WAXOD, light: '#fffaf0', shade: 0.38, inkW: 1.4, inkHeavy: 1.8, maxShade: 6, cast: false, hatch: false });
+    f.line([add(b, mul(n, -w * 0.22)), add(t, mul(n, -w * 0.22))], 2, '#fffaf0', { op: 0.5 });
+    for (let k = 0; k < 2; k++) waxRun(f, add(t, mul(n, (k ? 0.32 : -0.3) * w)), h * (0.25 + k * 0.3), w * 0.32, a);
+    f.line([add(t, mul(up, -1)), add(t, mul(up, 8))], 2, '#1a120a');   // the wick, blackened
+    if (out) { const w0 = add(t, mul(up, 8)); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30]), add(w0, [8, -48]), add(w0, [0, -66])], 3, '#b8b4ac', { op: 0.35 }); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30])], 1.2, '#d8d4cc', { op: 0.5 }); }   // snuffed: a curl of smoke
+    else flame(f, add(t, mul(up, 7)), h * 0.32 + 24, w * 0.85 + 4, { lean: a * 0.8 + 0.04, glowOp: 0.12 });
+  }
   return f;
 }
 
@@ -661,7 +662,7 @@ module.exports = {
     { key: 'crypt_rats', name: 'Crypt Rats', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, anim: { idle: 'sniff and twitch, heads bob out of sync', attack: 'the front rats lunge together', cast: 'the candle rat raises its head', hand: 'candle', raise: ['rat_1_head', 'rat_1'] }, build: () => cryptRats(false) },
     { key: 'ossuary_grub', name: 'Ossuary Grub', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, anim: { idle: 'slow breathing ripple down the segments', attack: 'dives and bursts out, pincers open (hits the back rank)', cast: 'sinks into the heap (full_sunk)', hand: 'head', raise: ['seg_4', 'seg_5', 'seg_6', 'head'], strike: ['head', 'jaw_n', 'jaw_f'] }, build: () => ossuaryGrub(false) },
     { key: 'undercroft_bats', name: 'Undercroft Bats', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, anim: { idle: 'the fliers circle, the hanging ones sway', attack: 'the swirl dives forward', cast: 'they shriek', hand: 'bat_1' }, build: undercroftBats },
-    { key: 'votive_lamp', name: 'Votive Lamp', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, anim: { idle: 'flame flickers, lamp sways on its chains', attack: 'the flame flares and spits wax', cast: 'the flame gutters, then blooms back', hand: 'flame', strike: ['lamp'], raise: ['flame'] }, build: votiveLamp },
+    { key: 'votive_lamp', name: 'Votive Skull', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, anim: { idle: 'bobs on its fire, the candles flicker', attack: 'lunges, the jaw snapping, wax spattering', cast: 'the candles gutter, then flare back (its relighting)', hand: 'candles' }, build: votiveSkull },
     { key: 'old_sexton', name: 'Old Sexton', tier: 'human', w: TIERS.human[0], h: TIERS.human[1], flip: true, anim: { idle: 'leans on the spade, the lantern swings', attack: 'two-handed spade swing at the front hero', cast: 'holds the lantern high (calls his rats)', hand: 'lantern', strike: ['upperarm_n', 'forearm_n', 'hand_n'] }, build: oldSexton },
     { key: 'ossuary_grub_sunk', name: 'Ossuary Grub (sunk)', tier: 'small', w: TIERS.small[0], h: TIERS.small[1], flip: true, build: () => ossuaryGrub(true) },
   ],

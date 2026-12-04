@@ -9,138 +9,132 @@
 "ground": 474.0,
 "flip": true,
 "ink": [
-64,
+4,
 0,
-291,
-477
+355,
+490
 ],
 "bones": {
-"chains": {
+"skull": {
 "pivot": [
 180.0,
-0.0
+235.2
 ],
 "parent": null
 },
-"lamp": {
+"jaw": {
 "pivot": [
-180.0,
-180.0
+200.4,
+258.48
 ],
-"parent": "chains"
+"parent": "skull"
 },
-"glass": {
+"candles": {
 "pivot": [
-180.0,
-264.0
+180.12,
+176.1
 ],
-"parent": "lamp"
+"parent": "skull"
 },
-"flame": {
+"fire": {
 "pivot": [
-177.6,
-242.4
+190.74,
+282.36
 ],
-"parent": "glass"
+"parent": "skull"
 },
-"snuffer": {
+"mane": {
 "pivot": [
-231.6,
-242.4
+232.56,
+217.86
 ],
-"parent": "lamp"
+"parent": "skull"
 }
 },
 "layers": [
 {
-"name": "00_chains",
-"bone": "chains",
+"name": "00_root",
+"bone": "root",
 "z": 0,
 "pos": [
-161.4,
+3.0,
+94.8
+],
+"size": [
+353,
+396
+]
+},
+{
+"name": "01_mane",
+"bone": "mane",
+"z": 1,
+"pos": [
+195.0,
+63.0
+],
+"size": [
+130,
+238
+]
+},
+{
+"name": "02_fire",
+"bone": "fire",
+"z": 2,
+"pos": [
+145.8,
+274.2
+],
+"size": [
+82,
+121
+]
+},
+{
+"name": "03_skull",
+"bone": "skull",
+"z": 3,
+"pos": [
+110.4,
+172.2
+],
+"size": [
+139,
+109
+]
+},
+{
+"name": "04_jaw",
+"bone": "jaw",
+"z": 4,
+"pos": [
+129.6,
+250.2
+],
+"size": [
+79,
+121
+]
+},
+{
+"name": "05_candles",
+"bone": "candles",
+"z": 5,
+"pos": [
+107.4,
 0.0
 ],
 "size": [
-37,
-189
-]
-},
-{
-"name": "01_lamp",
-"bone": "lamp",
-"z": 1,
-"pos": [
-89.4,
-176.4
-],
-"size": [
-180,
-180
-]
-},
-{
-"name": "02_glass",
-"bone": "glass",
-"z": 2,
-"pos": [
-139.8,
-215.4
-],
-"size": [
-80,
-126
-]
-},
-{
-"name": "03_flame",
-"bone": "flame",
-"z": 3,
-"pos": [
-63.0,
-82.8
-],
-"size": [
-229,
-203
-]
-},
-{
-"name": "04_snuffer",
-"bone": "snuffer",
-"z": 4,
-"pos": [
-224.4,
-234.6
-],
-"size": [
-44,
-89
-]
-},
-{
-"name": "05_root",
-"bone": "root",
-"z": 5,
-"pos": [
-117.6,
-469.8
-],
-"size": [
-127,
-7
+162,
+256
 ]
 }
 ],
 "anim": {
-"idle": "flame flickers, lamp sways on its chains",
-"attack": "the flame flares and spits wax",
-"cast": "the flame gutters, then blooms back",
-"hand": "flame",
-"strike": [
-"lamp"
-],
-"raise": [
-"flame"
-]
+"idle": "bobs on its fire, the candles flicker",
+"attack": "lunges, the jaw snapping, wax spattering",
+"cast": "the candles gutter, then flare back (its relighting)",
+"hand": "candles"
 }
 }
