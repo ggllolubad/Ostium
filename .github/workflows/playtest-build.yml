@@ -117,10 +117,13 @@ jobs:
           cp "$RUNNER_TEMP/ostium_template.exe" dist/itch/Ostium.exe   # the branded template (icon, version)
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
           test -s dist/itch/Ostium.pck
+          # marks these copies as itch's, so the game's new-build notice points back to itch, never to GitHub
+          echo itch > dist/itch/ostium_source.txt
           v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
           /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$v" || \
             echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"
           # the Mac app goes up unzipped (Ostium.app with its data inside), so its updates are small too
           mkdir -p dist/itch_mac && unzip -q -o dist/Ostium_mac.zip -d dist/itch_mac
+          echo itch > dist/itch_mac/ostium_source.txt   # beside Ostium.app, outside its signed bundle
           /tmp/butler/butler push dist/itch_mac lemoncarton/ostium:mac-playtest --userversion "$v" || \
             echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"

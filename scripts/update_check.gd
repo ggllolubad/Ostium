@@ -7,6 +7,15 @@ extends Node
 
 const REMOTE_NOTES := "https://github.com/ggllolubad/ostium/releases/latest/download/patch_notes.json"
 const RELEASE_PAGE := "https://github.com/ggllolubad/ostium/releases/latest"
+const ITCH_PAGE := "https://lemoncarton.itch.io/ostium"
+
+## Where this copy came from, so the notice sends players back to the same place (Cole, 2026-12-04): a copy the itch
+## app installed is updated by the app (never send it to GitHub, whose files would not match the app's); a copy
+## downloaded from the itch page goes back there; anything else goes to the GitHub release.
+##   "itch_app": the itch app's receipt (.itch/receipt.json.gz) is in the install folder
+##   "itch":     ostium_source.txt beside the game says "itch" (the workflow puts it in every itch upload)
+##   "github":   neither
+var source := "github"
 
 var local := {}     # this exe's own build entry; empty means this exe does not check
 var newer := []     # builds published since this one, newest first
@@ -16,12 +25,7 @@ var _shown := false
 func _ready() -> void:
 	if OS.has_feature("editor"):
 		return
-	# installed by the itch app (it leaves a receipt in the install folder): the app updates the game itself.
-	# Windows: the folder holds the exe; macOS: it holds Ostium.app, three levels above Contents/MacOS/Ostium
-	var exe_dir := OS.get_executable_path().get_base_dir()
-	for d in [exe_dir, exe_dir.path_join("../../..").simplify_path()]:
-		if FileAccess.file_exists(String(d).path_join(".itch/receipt.json.gz")):
-			return
+	source = detect_source()
 	var mine := PatchNotes.local_builds()
 	if mine.is_empty() or String(mine[0].get("commit", "")) == "":
 		return
@@ -58,6 +62,19 @@ func attach(hub: Node) -> void:
 	_hub = hub
 	_try_show()
 
+## Windows: the install folder holds the exe; macOS: it holds Ostium.app, three levels above Contents/MacOS/Ostium.
+static func detect_source() -> String:
+	var exe_dir := OS.get_executable_path().get_base_dir()
+	var dirs := [exe_dir, exe_dir.path_join("../../..").simplify_path()]
+	for d in dirs:
+		if FileAccess.file_exists(String(d).path_join(".itch/receipt.json.gz")):
+			return "itch_app"
+	for d in dirs:
+		var f := String(d).path_join("ostium_source.txt")
+		if FileAccess.file_exists(f) and FileAccess.get_file_as_string(f).strip_edges() == "itch":
+			return "itch"
+	return "github"
+
 func _try_show() -> void:
 	if _shown or newer.is_empty() or _hub == null or not is_instance_valid(_hub):
 		return
@@ -65,4 +82,9 @@ func _try_show() -> void:
 	if host == null or not is_instance_valid(host) or not host.is_inside_tree():
 		return   # already past the title: leave the player be
 	_shown = true
-	PatchNotes.open_update(host, newer, String(local.get("built", "")), func(): OS.shell_open(RELEASE_PAGE))
+	var get_it := Callable()   # the itch app updates its own installs: no download button for those
+	if source == "itch":
+		get_it = func(): OS.shell_open(ITCH_PAGE)
+	elif source == "github":
+		get_it = func(): OS.shell_open(RELEASE_PAGE)
+	PatchNotes.open_update(host, newer, String(local.get("built", "")), get_it, source)

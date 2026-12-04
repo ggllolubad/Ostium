@@ -8,6 +8,7 @@ const NOTES := "res://patch_notes.json"
 const SHEET := Vector2(1000, 760)
 
 var on_download := Callable()
+var download_label := "Download"
 
 ## The builds packed into this exe, newest (this one) first; empty in the editor and local exports.
 static func local_builds() -> Array:
@@ -28,15 +29,20 @@ static func open_history(host: Control) -> PatchNotes:
 	return p
 
 ## The new-build notice: `newer` are the builds published since this one, newest first.
-static func open_update(host: Control, newer: Array, mine: String, download: Callable) -> PatchNotes:
+static func open_update(host: Control, newer: Array, mine: String, download: Callable, source := "github") -> PatchNotes:
 	var p := PatchNotes.new()
 	p.on_download = download
+	p.download_label = "Open itch.io" if source == "itch" else "Download"
 	host.add_child(p)
 	var when := nice_date(String(newer[0].get("built", ""))) if not newer.is_empty() else ""
 	var sub := "A newer build of Ostium was published%s." % ((" on " + when) if when != "" else "")
 	if mine != "":
 		sub += " Yours was built on %s." % nice_date(mine)
-	if OS.has_feature("macos"):
+	if source == "itch_app":
+		sub += " The itch app installs it for you: quit Ostium and update it in the app (a new build can take a few minutes to reach itch). Saves and settings carry over."
+	elif source == "itch":
+		sub += " Download it again from Ostium's itch.io page, or install Ostium with the itch app and it updates itself. Saves and settings carry over."
+	elif OS.has_feature("macos"):
 		sub += " Download the new Ostium_mac.zip, quit this one and open the new Ostium.app; saves and settings carry over."
 	else:
 		sub += " Download the new Ostium.exe, close this one and run the new one; saves and settings carry over."
@@ -83,12 +89,12 @@ func _build(title: String, sub: String, builds: Array, empty_text: String, histo
 		_write_build(r, builds[i], i == 0 and history)
 	# buttons, centred under the notes
 	if on_download.is_valid():
-		var dl := ShopPanel.make_button("Download", Vector2(SHEET.x / 2 - 300, 666), Vector2(280, 58), _download, 24)
+		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, 666), Vector2(280, 58), _download, 24)
 		UiStyle.red_button(dl)
 		sheet.add_child(dl)
 		sheet.add_child(ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 666), Vector2(280, 58), _close, 24))
 	else:
-		sheet.add_child(ShopPanel.make_button("Close", Vector2(SHEET.x / 2 - 140, 666), Vector2(280, 58), _close, 24))
+		sheet.add_child(ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 666), Vector2(280, 58), _close, 24))
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.45)
 	Sfx.play("ui.open")
