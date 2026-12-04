@@ -305,16 +305,16 @@ function ossuaryGrub(sunk) {
 // tight loop so the cluster reads as one unit in a rank. No glowing eyes; one has a moth in its mouth. Unlike the
 // Pyre's Belfry Bats: small, brown, round, no fire, no ragged black. Rig: swirl (root, empty); bat_k bodies;
 // bat_k_wing_n / bat_k_wing_f. Motion: idle the swirl circles; attack it dives; cast they shriek (mouths open).
-const BFUR = (f, o = {}) => Object.assign({ fill: '#6e5038', shadow: '#24180e', light: '#a88a64', shade: 0.42, tex: 'fur' + f.o.seed, texOp: 0.5, inkW: 1.3, inkHeavy: 2.2, maxShade: 8, cast: false }, o);
-const MEMB = '#7b5d43', MEMBD = '#3a2214', BONEW = '#3a2418';
+const BFUR = (f, o = {}) => Object.assign({ fill: '#8a6646', shadow: '#24180e', light: '#b89470', shade: 0.42, tex: 'fur' + f.o.seed, texOp: 0.5, inkW: 1.8, inkHeavy: 3, maxShade: 8, cast: false }, o);
+const MEMB = '#3e2a1e', MEMBD = '#140a06', BONEW = '#1a0e08';   // membranes near black-brown, darker than the fur
 // a round-eared bat face: c the face centre, r its size, a tilt, o.open mouth, o.moth
 // a bat's head in profile, facing +x (toward the heroes once flipped): round skull, a short pug snout, the big
 // round ear rising off the back of the head with its ridges, one beady eye; o.open the mouth open with its fangs
 function batHeadSide(f, c, r, a, o = {}) {
   const F = frame(c, a, r);
-  f.part(F([[-0.24, -0.3], [-0.02, -1.24], [0.3, -1.3], [0.48, -0.9], [0.2, -0.42]]), BFUR(f, { fill: '#8a6448', tex: null, inkW: 1.1, maxShade: 3 }));   // the ear
-  f.flat(F([[-0.08, -0.42], [0.06, -1.1], [0.28, -1.14], [0.36, -0.86], [0.14, -0.46]]), '#3a2418', { op: 0.7 });
-  f.line(F([[0.06, -0.6], [0.22, -1.1]]), 1, '#b08a6a', { op: 0.6 }); f.line(F([[0.14, -0.56], [0.3, -0.98]]), 1, '#b08a6a', { op: 0.5 });
+  f.part(F([[-0.3, -0.32], [-0.42, -0.92], [-0.12, -0.98], [0.2, -0.62], [0.12, -0.42]]), BFUR(f, { fill: '#7a5638', tex: null, inkW: 1.5, maxShade: 3 }));   // the ear
+  f.flat(F([[-0.18, -0.44], [-0.3, -0.84], [-0.12, -0.88], [0.08, -0.62], [0.06, -0.46]]), '#2a160c', { op: 0.75 });
+  f.line(F([[-0.12, -0.56], [-0.26, -0.82]]), 1, '#b08a6a', { op: 0.6 });
   const hd = f.part(F([[-0.62, 0.0], [-0.56, -0.4], [-0.2, -0.6], [0.3, -0.54], [0.62, -0.3], [0.9, -0.12], [1.0, 0.08], [0.9, 0.3], [0.56, 0.42], [0.1, 0.5], [-0.36, 0.42]]), BFUR(f, { maxShade: r * 0.2 }));
   X.clipDraw(f, hd, () => { for (let i = 0; i < 10; i++) { const q = [-0.5 + (i % 5) * 0.2, -0.36 + Math.floor(i / 5) * 0.4]; f.line(F([q, [q[0] - 0.12, q[1] + 0.1]]), 1, '#2a1a10', { op: 0.5 }); } });
   f.part(F([[0.62, -0.22], [0.94, -0.14], [1.04, 0.06], [0.92, 0.24], [0.64, 0.2]]), BFUR(f, { fill: '#5a3e2a', tex: null, maxShade: 2, inkW: 1 }));   // the snout
@@ -323,7 +323,7 @@ function batHeadSide(f, c, r, a, o = {}) {
   if (o.open) { f.flat(F([[0.5, 0.24], [0.94, 0.26], [0.86, 0.56], [0.5, 0.44]]), '#2a0e0a'); f.flat(F([[0.82, 0.26], [0.76, 0.26], [0.8, 0.44]]), '#f0e8d8'); f.flat(F([[0.62, 0.44], [0.58, 0.32], [0.66, 0.32]]), '#f0e8d8'); }
   else f.line(F([[0.5, 0.3], [0.9, 0.26]]), 1, '#140a06');
   if (o.moth) { const m = F([[1.0, 0.36]])[0], MF = frame(m, a + 0.3, r * 0.55);
-    for (const sg of [-1, 1]) f.part(MF([[0, 0], [sg * 0.9, -0.5], [sg * 1.3, -0.1], [sg * 1.0, 0.35], [sg * 0.3, 0.2]]), { fill: '#c8b48a', shadow: '#6a5a3a', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false });
+    for (const sg of [-1, 1]) f.part(MF([[0, 0], [sg * 0.9, -0.5], [sg * 1.3, -0.1], [sg * 1.0, 0.35], [sg * 0.3, 0.2]]), { fill: '#5a4834', shadow: '#1e160e', shade: 0.4, inkW: 1.1, inkHeavy: 1.3, cast: false, hatch: false });
     f.line(MF([[0, -0.1], [0, 0.5]]), 2.2, '#4a3a24'); }
   return F;
 }
@@ -350,7 +350,7 @@ function batWing(f, S, Ee, Wr, T, Hf, o = {}) {
   const scallop = (a, b) => { const mm = lerp(a, b, 0.5), inw = mul(E.norm(sub(Wr, mm)), E.len(sub(b, a)) * sc); for (const t of [0.25, 0.5, 0.75]) mem.push(add(lerp(a, b, t), mul(inw, Math.sin(t * Math.PI)))); mem.push(b); };
   for (let i = 1; i < T.length; i++) scallop(T[i - 1], T[i]);
   scallop(T[T.length - 1], Hf); mem.push(lerp(Hf, S, 0.5));
-  const d = f.part(mem, { fill: o.far ? mix(MEMB, '#000', 0.28) : MEMB, shadow: MEMBD, light: '#c89c74', shade: 0.25, inkW: 1.1, inkHeavy: 1.5, maxShade: 5, cast: false, hatch: false, opacity: 0.72, k: 0.6 });
+  const d = f.part(mem, { fill: mix(o.far ? mix(MEMB, '#000', 0.3) : MEMB, '#4a4038', o.haze || 0), shadow: MEMBD, light: '#7a5a40', shade: 0.25, inkW: 1.6, inkHeavy: 2.2, maxShade: 5, cast: false, hatch: false, opacity: 0.92, k: 0.6 });
   X.clipDraw(f, d, () => {
     X.softTone(f, d, [[[S, Ee, lerp(Ee, Wr, 0.5), lerp(Hf, Wr, 0.4), Hf], '#2a160a', 0.4, 10]]);
     for (const t of T) f.line([Wr, t], Math.max(3, (o.w ?? 4.5) * 1.5), '#3a2214', { op: 0.35 });   // the darker band along each bone
@@ -379,26 +379,48 @@ function flyBat(f, k, c, s, a, u, o = {}) {
   else batHead(f, F([[0.12 * (o.turn || 0), -0.5]])[0], s * 0.3, a, o);
   f.bone('bat_' + k + '_wing_n'); { const w = side(1); batWing(f, w.S, w.Ee, w.Wr, w.T, w.Hf, { w: s * 0.06 }); }
 }
+// a bat flying toward +x (the heroes, once flipped), three-quarter from the side: the body long and level, the head
+// at its front end, the near wing at full span in front of the body, the far wing half span behind it and darker; u
+// the wingbeat (1 up, 0 mid-stroke back, -1 down); a the body's tilt; o.haze for the ones at the back of the loop
+function flyBatSide(f, k, c, s, a, u, o = {}) {
+  const F = frame(c, a, s), hz = o.haze || 0, HZ = (col) => mix(col, '#4a4038', hz);
+  const S = F([[0.16, -0.16]])[0], Sf = F([[0.1, -0.2]])[0], Hf = F([[-0.34, 0.02]])[0];
+  const wing = (Sh, ang0, sc) => {
+    const D = rot([1, 0], ang0), Ee = add(Sh, add(mul(D, 0.42 * s * sc), mul(rot(D, Math.PI / 2), 0.08 * s * sc))), Wr = add(Sh, mul(D, 0.84 * s * sc));
+    const back = E.norm(sub(Hf, Wr)), T = [0, 1, 2, 3].map(i => add(Wr, mul(E.norm(lerp(D, back, 0.12 + i * 0.26)), [0.72, 0.84, 0.72, 0.56][i] * s * sc)));
+    return { Ee, Wr, T };
+  };
+  const ang = (uu) => a + (uu >= 0 ? -1.75 - (1 - uu) * 0.6 : -2.35 + uu * 2.53);   // up, back-and-up, down and a little forward
+  f.joint('bat_' + k, c, 'swirl').joint('bat_' + k + '_wing_f', Sf, 'bat_' + k).joint('bat_' + k + '_wing_n', S, 'bat_' + k);
+  // the far wing: behind the body, half span, a beat behind the near one, darker
+  f.bone('bat_' + k + '_wing_f');
+  { const w = wing(Sf, ang(Math.min(1, u + 0.25)) - 0.15, 0.55); batWing(f, Sf, w.Ee, w.Wr, w.T, Hf, { far: true, w: s * 0.05, haze: hz }); }
+  f.bone('bat_' + k);
+  // the tail membrane between the tucked legs at the back of the body
+  f.part(F([[-0.38, -0.02], [-0.7, 0.1], [-0.62, 0.24], [-0.36, 0.16]]), { fill: HZ(MEMB), shadow: MEMBD, shade: 0.3, inkW: 1.4, inkHeavy: 1.8, cast: false, hatch: false, maxShade: 3 });
+  for (const q of [[-0.5, 0.14], [-0.56, 0.2]]) f.line([F([[-0.34, 0.1]])[0], F([q])[0]], 2, BONEW);
+  // the body: a long, level, furred oval, the belly paler
+  const bd = f.part(F([[0.42, -0.06], [0.3, -0.2], [0.0, -0.24], [-0.3, -0.18], [-0.46, -0.02], [-0.36, 0.14], [0.0, 0.2], [0.3, 0.16]]), BFUR(f, { fill: HZ('#8a6646'), maxShade: s * 0.06 }));
+  X.clipDraw(f, bd, () => { X.softTone(f, bd, [[F([[-0.5, 0.06], [0.5, 0.06], [0.5, 0.3], [-0.5, 0.3]]), '#d0b088', 0.35, s * 0.04], [F([[-0.5, -0.3], [0.5, -0.3], [0.5, -0.12], [-0.5, -0.12]]), '#20140c', 0.35, s * 0.04]]);
+    for (let i = 0; i < 14; i++) { const q = [-0.36 + (i % 7) * 0.11, -0.14 + Math.floor(i / 7) * 0.14]; f.line(F([q, [q[0] - 0.08, q[1] + 0.04]]), 1, '#2a1a10', { op: 0.45 }); } });
+  batHeadSide(f, F([[0.5, -0.08]])[0], s * 0.27, a, o);
+  // the near wing: full span, in front of the body
+  f.bone('bat_' + k + '_wing_n');
+  { const w = wing(S, ang(u), 1); batWing(f, S, w.Ee, w.Wr, w.T, F([[-0.3, 0.06]])[0], { w: s * 0.06, haze: hz }); }
+}
 function undercroftBats() {
   const [CW, CH] = TIERS.small, seed = 9703;
   const f = fig(seed, CH, { grimeY: 900 });
-  const gy = f.o.groundY, mid = [300, gy - 290];
+  const gy = f.o.groundY, mid = [300, gy - 300];
   f.joint('swirl', mid);
-  // one loop of bats, back to front: the far ones smaller and darker in the swirl, the near ones big, wings at
-  // different beats so the loop turns
-  // up-strokes, down-strokes and glides mixed, sizes 0.8x to 1.1x, heads turned three-quarter toward the heroes
-  f.bone('swirl');
-  flyBat(f, 3, [178, gy - 372], 76, -0.35, 1.0, { farK: 0.62, turn: 1.0, side: true });
-  f.bone('swirl');
-  flyBat(f, 2, [318, gy - 452], 70, 0.30, 0.05, { farK: 0.62, turn: 1.0, side: true });
-  f.bone('swirl');
-  flyBat(f, 4, [452, gy - 360], 84, 0.55, -0.8, { moth: true, farK: 0.62, turn: 1.0, side: true });
-  f.bone('swirl');
-  flyBat(f, 6, [468, gy - 196], 78, -0.15, 0.9, { farK: 0.62, turn: 1.0, side: true });
-  f.bone('swirl');
-  flyBat(f, 5, [150, gy - 190], 92, 0.40, -1.0, { open: true, farK: 0.62, turn: 1.0, side: true });
-  f.bone('swirl');
-  flyBat(f, 1, [306, gy - 270], 100, 0.07, 0.15, { open: true, farK: 0.62, turn: 1.0, side: true });
+  // one open loop of bats flying at the heroes, back to front: the back ones three-quarter size and hazier, the near
+  // ones big; two wings-up, two mid-stroke, two down-stroke
+  f.bone('swirl'); flyBatSide(f, 2, [324, gy - 460], 78, 0.12, 1.0, { haze: 0.35 });
+  f.bone('swirl'); flyBatSide(f, 3, [172, gy - 399], 80, -0.1, 0.0, { haze: 0.3 });
+  f.bone('swirl'); flyBatSide(f, 4, [436, gy - 388], 92, 0.18, -1.0, { haze: 0.15, moth: true });
+  f.bone('swirl'); flyBatSide(f, 6, [444, gy - 212], 104, -0.12, 1.0, {});
+  f.bone('swirl'); flyBatSide(f, 5, [156, gy - 220], 106, 0.1, -1.0, { open: true });
+  f.bone('swirl'); flyBatSide(f, 1, [300, gy - 300], 118, -0.05, 0.0, { open: true });
   return f;
 }
 
@@ -418,7 +440,7 @@ function chainLinks(f, A, Bp, link, col = '#5a4a30') {
 // cheek in thick runs and hanging off the jaw in long threads; beneath it no body, a ragged fire it rides on, streaming
 // back and down, soot rising. A length of the old lamp's chain still hangs from the back of the skull. The water
 // weakness: cold beads sweating on the skull's shaded underside. Rig: skull (root), jaw, candles, fire, mane.
-const WAXO = '#e8d098', WAXOD = '#9a7c44';
+const WAXO = '#f2d68c', WAXOD = '#a07c3c';   // creamy, warmer than the bone
 function waxRun(f, top, L, w, a = 0, o = {}) {
   // a drip of wax from `top` down (bent by a): thin where it leaves its source, running down, swelling at its end into a
   // teardrop bead (art review: taper at the origin, bead at the tip)
@@ -434,28 +456,29 @@ function votiveSkull() {
   // an upright human skull in three-quarter view, facing +x: built from anatomical landmarks in units of R from the
   // cranium centre (art review 2026-12-03): 2.6R from vertex to menton, taller than wide; a real midface (nasal
   // aperture and maxilla between the orbit and the teeth); a straight zygomatic arch and a separate vertical ramus
-  const gy = f.o.groundY, SC = [298, 336], R = 98;
+  const gy = f.o.groundY, SC = [298, 296], R = 98;   // raised: clear air under it (it floats)
   // the vault above the brow is drawn a little low (Cole: a shorter forehead): everything above v = 0 is pressed down
   const vz = (v) => v < 0 ? v * 0.84 : v;
   const Fk = (pts) => pts.map(([u, v, k]) => k ? [SC[0] + u * R, SC[1] + vz(v) * R, 1] : [SC[0] + u * R, SC[1] + vz(v) * R]);
   const at = (u, v) => [SC[0] + u * R, SC[1] + vz(v) * R];
-  const CON = at(-0.39, 0.58), JA = 0.1;                                // the condyle (jaw hinge) and how far it hangs open
+  const CON = at(-0.39, 0.58), JA = 0.05;                                // the condyle (jaw hinge) and how far it hangs open
   const J = (pts) => Fk(pts).map(q => q.length > 2 ? [...add(CON, rot(sub(q, CON), JA)), 1] : add(CON, rot(sub(q, CON), JA)));
   f.joint('skull', SC).joint('jaw', CON, 'skull').joint('candles', at(0, -0.95), 'skull').joint('mane', at(-0.7, -0.2), 'skull').joint('flare', at(-0.7, 0.1), 'skull');
-  const IV = '#d6c49a', IVS = '#5e4c30', IVL = '#f4e8c8', HOLE = '#100a06';
+  const IV = '#cfc8b4', IVS = '#4a4438', IVL = '#f0ece0',   // cool ivory-grey bone, so the warm wax reads against it
+  HOLE = '#100a06';
   const BN = (o = {}) => Object.assign({ fill: IV, shadow: IVS, light: IVL, shade: 0.42, inkW: 1.8, inkHeavy: 3, maxShade: 10, cast: false, tex: 'mottle' + seed, texOp: 0.12 }, o);
   const hatchIn = (pts, ang0, gap, op, col = '#3a2a16') => { const b = E.bbox(pts); X.clipDraw(f, E.smooth(pts), () => { const d = [Math.cos(ang0), Math.sin(ang0)], n = [-d[1], d[0]], c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], L = Math.hypot(b[2] - b[0], b[3] - b[1]); for (let s = -L / 2; s < L / 2; s += gap) { const o0 = add(c, mul(n, s)); f.line([add(o0, mul(d, -L / 2)), add(o0, mul(d, L / 2))], 1, col, { op }); } }); };
   // the floor under it, lit by its fire
-  { const gid = f.id('fp'); f.defs.push(`<radialGradient id="${gid}"><stop offset="0" stop-color="#ff8a30" stop-opacity="0.22"/><stop offset="0.6" stop-color="#ff8a30" stop-opacity="0.05"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>`); f.raw(`<g class="glow"><ellipse cx="300" cy="${gy}" rx="200" ry="26" fill="url(#${gid})"/></g>`); }
+  { const gid = f.id('fp'); f.defs.push(`<radialGradient id="${gid}"><stop offset="0" stop-color="#ff8a30" stop-opacity="0.32"/><stop offset="0.6" stop-color="#ff8a30" stop-opacity="0.08"/><stop offset="1" stop-color="#ff8a30" stop-opacity="0"/></radialGradient>`); f.raw(`<g class="glow"><ellipse cx="300" cy="${gy}" rx="200" ry="26" fill="url(#${gid})"/></g>`); }
   const FIRE = (o = {}) => Object.assign({ fill: '#c8401a', shadow: '#6a1408', light: '#f07a28', shade: 0.3, inkW: 1.7, inkHeavy: 2.4, maxShade: 8, cast: false, hatch: false, grime: false, gritOp: 0 }, o);
   // a tongue of fire, drawn like the light licks over the head (Cole: the same look throughout): a soft see-through
   // orange body, a pale gold heart, a thin oxblood edge on one side only; S-curved, leaning; o.op its strength
   const fireT = (p, h, w, lean, o = {}) => {
-    const op = o.op ?? 0.8, sk = o.s ?? 1, X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.4) * w * 0.3 * sk, p[1] + v * h];
+    const op = o.op ?? 0.8, ht = o.heat ?? 1, sk = o.s ?? 1, X0 = (u, v) => [p[0] + u * w + lean * h * (-v) + Math.sin(-v * Math.PI * 1.4) * w * 0.3 * sk + sk * w * 1.4 * Math.pow(Math.max(0, -v - 0.55), 2), p[1] + v * h];   // the tip curls
     const ol = [X0(-0.5, 0), X0(-0.5, -0.3), X0(-0.3, -0.62), [...X0(-0.14, -0.86), 1], X0(0.02, -1.0), [...X0(0.12, -0.8), 1], X0(0.34, -0.5), X0(0.5, -0.2), [...X0(0, 0.08), 1]];
     f.raw(`<path d="${E.smooth(ol)}" fill="#f08a30" opacity="${op}"/>`);
-    f.raw(`<path d="${E.smooth([X0(-0.28, -0.02), X0(-0.24, -0.36), X0(-0.04, -0.66), X0(0.16, -0.4), X0(0.26, -0.08)])}" fill="#ffd27a" opacity="${(op * 0.9).toFixed(2)}"/>`);
-    f.raw(`<path d="${E.smooth([X0(-0.12, 0), X0(-0.1, -0.18), X0(0.02, -0.3), X0(0.1, -0.16), X0(0.1, 0)])}" fill="#fff2c8" opacity="${(op * 0.7).toFixed(2)}"/>`);
+    f.raw(`<path d="${E.smooth([X0(-0.28, -0.02), X0(-0.24, -0.36), X0(-0.04, -0.66), X0(0.16, -0.4), X0(0.26, -0.08)])}" fill="#ffd27a" opacity="${(op * 0.9 * ht).toFixed(2)}"/>`);
+    f.raw(`<path d="${E.smooth([X0(-0.12, 0), X0(-0.1, -0.18), X0(0.02, -0.3), X0(0.1, -0.16), X0(0.1, 0)])}" fill="#fff2c8" opacity="${(op * 0.7 * ht).toFixed(2)}"/>`);
     f.line([X0(-0.5, -0.04), X0(-0.42, -0.4), X0(-0.16, -0.84), X0(0.02, -1.0)], 1.1, '#8a2c14', { op: op * 0.8 });
   };
   // ---- the fire it rides on (Cole, 2026-12-03): it pours out of the back of the skull, the occiput and the base behind
@@ -463,24 +486,23 @@ function votiveSkull() {
   f.bone('mane');
   f.raw('<g class="em">');
   // (only rising fire, as in Cole's reference: from low behind the jaw up the back of the skull to past its crown)
-  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 152, 72, -0.16, 1], [-0.72, 0.56, 168, 80, -0.14, -1], [-0.86, 0.18, 160, 82, -0.1, 1], [-0.84, -0.24, 136, 74, -0.08, -1], [-0.64, -0.62, 104, 62, -0.04, 1], [-0.34, -0.88, 78, 48, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.62, 0.66, 150, 50, -0.42, 1], [-0.84, 0.32, 172, 54, -0.3, -1], [-0.92, -0.04, 166, 54, -0.18, 1], [-0.84, -0.4, 140, 50, -0.08, -1], [-0.6, -0.7, 108, 42, 0.0, 1], [-0.3, -0.9, 74, 34, 0.04, -1]]) fireT(at(u, v), h, w, ln, { s: sk, heat: 0.5 });   // separate tongues with dark gaps between
   f.raw('</g>');
   // ---- the mandible: ramus near-vertical from the condyle down to the angle, the coronoid tucked under the arch, a deep
   // body to a squared chin with its triangle; the lower teeth just behind the upper ones; hinged at the condyle
   f.bone('jaw');
-  const md = J([[-0.4, 0.55], [-0.32, 0.6], [-0.26, 0.76], [-0.2, 0.8], [-0.12, 0.7], [-0.08, 0.64], [-0.03, 0.72], [-0.02, 1.08], [0.1, 1.12], [0.4, 1.14], [0.7, 1.15], [0.82, 1.18], [0.85, 1.32], [0.84, 1.46, 1], [0.73, 1.58], [0.4, 1.56], [0.07, 1.54], [-0.22, 1.42], [-0.32, 1.31, 1], [-0.4, 1.04], [-0.44, 0.7]]);
+  const md = J([[-0.4, 0.55], [-0.32, 0.6], [-0.26, 0.76], [-0.2, 0.8], [-0.12, 0.7], [-0.08, 0.64], [-0.03, 0.72], [-0.02, 1.08], [0.1, 1.12], [0.4, 1.14], [0.7, 1.15], [0.82, 1.18], [0.85, 1.28], [0.88, 1.36], [0.84, 1.44, 1], [0.72, 1.48], [0.4, 1.47], [0.07, 1.45], [-0.22, 1.34], [-0.32, 1.24, 1], [-0.4, 1.0], [-0.44, 0.7]]);   // body ~20% shallower, a chin bump
   const mdD = f.part(md, BN({ maxShade: 12 }));
   X.clipDraw(f, mdD, () => {
-    X.softTone(f, mdD, [[J([[-0.5, 0.5], [-0.02, 0.6], [-0.02, 1.5], [-0.5, 1.5]]), '#2a1c0c', 0.4, 8], [J([[0.1, 1.4], [0.9, 1.4], [0.9, 1.7], [0.1, 1.7]]), '#2a1c0c', 0.35, 6]]);
-    f.flat(J([[0.62, 1.5], [0.82, 1.5], [0.72, 1.36]]), IVL, { op: 0.45 });                         // the chin's triangle
-    f.flat(ell(J([[0.5, 1.34]])[0], 3, 2.4, 0, 6), HOLE, { op: 0.7 });                                // the mental foramen
-    f.line(J([[-0.36, 0.7], [-0.32, 1.0], [-0.26, 1.24]]), 1.4, '#4a3820', { op: 0.5 });              // the masseter's ridge
+    X.softTone(f, mdD, [[J([[-0.5, 0.5], [-0.3, 0.6], [-0.3, 1.5], [-0.5, 1.5]]), '#f08a38', 0.25, 6], [J([[0.5, 1.1], [0.95, 1.1], [0.95, 1.6], [0.5, 1.6]]), '#2a2018', 0.35, 6]]);   // fire-warm behind, the cool shadow on the chin
+    f.flat(J([[0.66, 1.44], [0.84, 1.42], [0.76, 1.3]]), IVL, { op: 0.45 });                         // the chin's triangle
+    f.flat(ell(J([[0.5, 1.3]])[0], 3, 2.4, 0, 6), HOLE, { op: 0.7 });                                // the mental foramen
+    f.line(J([[-0.36, 0.7], [-0.32, 0.96], [-0.26, 1.16]]), 1.4, '#4a3820', { op: 0.5 });              // the masseter's ridge
   });
-  hatchIn(J([[-0.4, 0.62], [-0.03, 0.72], [-0.02, 1.4], [-0.36, 1.3]]), 0.9, 4, 0.35);
   // the lower teeth: narrow, set along the arch, closer together toward the molars, one gone
   for (let k = 0; k < 9; k++) { if (k === 3) continue; const u = 0.12 + k * 0.083 - k * k * 0.002, w = 0.032 + k * 0.003, top = 1.04, bot = 1.15; f.part(J([[u - w, bot], [u - w * 0.9, top + 0.02], [u, top], [u + w * 0.9, top + 0.02], [u + w, bot]]), BN({ fill: mix(IV, '#fff8e8', 0.2), inkW: 0.9, inkHeavy: 1.1, maxShade: 2, hatch: false })); }
   // fire-light from below: one thin orange rim along the underside of the jaw and the chin
-  f.line(J([[-0.3, 1.33], [0.07, 1.56], [0.4, 1.58], [0.72, 1.6], [0.84, 1.48]]), 2.2, '#f08a38', { op: 0.75 });
+  f.line(J([[-0.44, 0.72], [-0.4, 1.0], [-0.32, 1.25], [-0.22, 1.35]]), 2.4, '#f08a38', { op: 0.8 });   // the fire behind it lights the back of the jaw
   // ---- the cranium with the upper face: vault, forehead, the far orbit's rim and far cheekbone on the silhouette, the
   // maxilla down to the tooth row
   f.bone('skull');
@@ -488,9 +510,8 @@ function votiveSkull() {
   const crD = f.part(cr, BN({ maxShade: 16 }));
   X.clipDraw(f, crD, () => {
     // form: the vault turning away behind into shadow, the temporal fossa, the canine fossa beside the nose
-    X.softTone(f, crD, [[Fk([[-1, -1], [-0.36, -0.7], [-0.3, 0.8], [-1, 0.9]]), '#2a1c0c', 0.42, 12], [Fk([[0.0, -1.1], [0.7, -0.7], [0.4, -0.5], [-0.1, -0.7]]), '#fffaf0', 0.3, 10], [Fk([[0.5, 0.62], [0.72, 0.62], [0.74, 0.86], [0.5, 0.88]]), '#2a1c0c', 0.4, 6]]);
+    X.softTone(f, crD, [[Fk([[-1, -1], [-0.56, -0.7], [-0.5, 0.8], [-1, 0.9]]), '#f08a38', 0.24, 10], [Fk([[0.62, 0.44], [1.0, 0.44], [1.0, 1.0], [0.62, 1.0]]), '#2a2018', 0.32, 8], [Fk([[0.0, -1.1], [0.7, -0.7], [0.4, -0.5], [-0.1, -0.7]]), '#fffaf0', 0.3, 10], [Fk([[0.5, 0.62], [0.72, 0.62], [0.74, 0.86], [0.5, 0.88]]), '#2a1c0c', 0.4, 6]]);
     // soot up the back from the fire, the crown browned under the wax
-    f.flat(Fk([[-0.86, 0.1], [-0.84, -0.3], [-0.6, -0.7], [-0.5, -0.4], [-0.6, 0.2]]), '#2a1e14', { op: 0.35 });
     // sutures and the temporal line; the temporal fossa hatched inside it
     f.line(Fk([[0.2, -1.0], [0.16, -0.8], [0.2, -0.62], [0.12, -0.42], [0.14, -0.24], [0.04, -0.1], [-0.05, 0.05]]), 1, INK, { op: 0.7 });
     f.line(Fk([[-0.7, -0.6], [-0.66, -0.4], [-0.72, -0.2], [-0.68, 0.0], [-0.74, 0.2]]), 1, INK, { op: 0.6 });
@@ -498,13 +519,14 @@ function votiveSkull() {
   });
   hatchIn(Fk([[0.16, 0.12], [-0.02, -0.36], [-0.26, -0.58], [-0.58, -0.48], [-0.74, -0.2], [-0.7, 0.36], [-0.44, 0.5], [-0.1, 0.5]]), 0.75, 4.5, 0.3);
   // ear hole, mastoid, the zygomatic arch: a straight bar from the cheekbone back to the ear, shadow under it
-  f.flat(ell(at(-0.49, 0.47), R * 0.06, R * 0.05, 0, 8), HOLE);
-  f.part(Fk([[-0.6, 0.6], [-0.48, 0.62], [-0.5, 0.82], [-0.56, 0.84, 1], [-0.62, 0.72]]), BN({ maxShade: 4, inkW: 1.2 }));
-  f.flat(Fk([[-0.42, 0.64], [0.14, 0.66], [0.1, 0.78], [-0.4, 0.76]]), '#1e140a', { op: 0.6 });
-  const arch = f.part(Fk([[-0.44, 0.52], [0.18, 0.5], [0.16, 0.64], [-0.42, 0.65]]), BN({ maxShade: 4, inkW: 1.5 }));
-  f.line(Fk([[-0.4, 0.53], [0.14, 0.51]]), 2, IVL, { op: 0.7 }); f.line(Fk([[-0.4, 0.66], [0.12, 0.65]]), 1.8, '#f08a38', { op: 0.6 });
+  f.part(Fk([[-0.46, 0.6], [-0.36, 0.62], [-0.38, 0.8], [-0.43, 0.83, 1], [-0.48, 0.72]]), BN({ maxShade: 4, inkW: 1.2 }));   // the mastoid
+  f.flat(Fk([[-0.2, 0.62], [0.14, 0.64], [0.1, 0.74], [-0.18, 0.7]]), '#1e140a', { op: 0.55 });
+  f.line(Fk([[-0.22, 0.6], [-0.04, 0.6], [0.14, 0.58]]), 1.2, '#4a3820', { op: 0.55 });   // the arch: slim, a little curved, read by its lit top and its shadow, no outline
+  f.line(Fk([[-0.22, 0.54], [-0.04, 0.51], [0.14, 0.51]]), 1.6, IVL, { op: 0.7 });
+  f.flat(ell(at(-0.31, 0.56), R * 0.045, R * 0.045, 0, 8), HOLE, { op: 0.85 });   // the ear hole, where the arch ends
   // the cheekbone body under the orbit, its key ridge, the light on its top
-  f.part(Fk([[0.12, 0.46], [0.36, 0.5], [0.48, 0.58], [0.4, 0.74], [0.27, 0.82], [0.14, 0.72], [0.1, 0.58]]), BN({ maxShade: 6, inkW: 1.5 }));
+  f.flat(Fk([[0.12, 0.48], [0.36, 0.5], [0.48, 0.58], [0.4, 0.72], [0.27, 0.8], [0.14, 0.7]]), mix(IV, IVL, 0.2));
+  f.line(Fk([[0.27, 0.8], [0.4, 0.74], [0.48, 0.6]]), 1.4, '#4a3820', { op: 0.6 });
   f.line(Fk([[0.16, 0.5], [0.36, 0.52], [0.46, 0.6]]), 2.2, IVL, { op: 0.75 });
   // the far orbit: a sliver past the bridge of the nose
   f.part(Fk([[0.84, 0.12], [0.93, 0.08], [0.95, 0.3], [0.92, 0.47], [0.86, 0.42], [0.83, 0.26]]), { fill: HOLE, shade: 0.2, inkW: 1.3, inkHeavy: 1.8, cast: false, hatch: false, maxShade: 2 });
@@ -514,8 +536,10 @@ function votiveSkull() {
   f.part(orb, { fill: HOLE, shade: 0.2, inkW: 2.2, inkHeavy: 3, cast: false, hatch: false, maxShade: 2 });
   f.flat(Fk([[0.3, 0.36], [0.6, 0.34], [0.58, 0.44], [0.32, 0.45]]), '#4a2410', { op: 0.55 });
   f.raw('<g class="em">'); f.flat(ell(at(0.44, 0.38), 2.8, 2.2, 0, 6), '#ff8a30'); f.flat(ell(at(0.44, 0.38), 1.2, 1, 0, 5), '#fff0c0'); f.raw('</g>');
-  f.part(Fk([[0.16, 0.04], [0.48, -0.04], [0.74, 0.0], [0.86, -0.06], [0.84, 0.06], [0.66, 0.12], [0.46, 0.08], [0.22, 0.14]]), BN({ maxShade: 3, inkW: 1.6 }));   // the brow shelf
-  f.line(Fk([[0.18, 0.04], [0.48, -0.03], [0.82, -0.04]]), 2.4, IVL, { op: 0.8 });
+  f.flat(Fk([[0.16, 0.04], [0.48, -0.04], [0.74, 0.0], [0.86, -0.06], [0.84, 0.06], [0.66, 0.12], [0.46, 0.08], [0.22, 0.14]]), mix(IV, IVL, 0.1));   // the brow shelf, of a piece with the skull
+  hatchIn(Fk([[0.22, 0.1], [0.46, 0.06], [0.66, 0.1], [0.66, 0.2], [0.24, 0.2]]), 0.6, 3, 0.5);   // its shadow under the rim
+  f.line(Fk([[0.93, 0.06], [0.97, 0.26], [0.94, 0.48]]), 1.6, IVL, { op: 0.6 });   // the far orbit's rim
+  f.line(Fk([[0.18, 0.04], [0.48, -0.03], [0.82, -0.04]]), 1.4, IVL, { op: 0.5 });
   f.line(Fk([[0.21, 0.14], [0.19, 0.3], [0.24, 0.46]]), 2.6, mix(IV, IVL, 0.5), { op: 0.8 });   // the lateral orbital rim, a raised ridge
   // the nasal aperture: an upside-down pear, the nasal bones over it, the spine below; fire-light on its lower lip
   f.part(Fk([[0.86, 0.42], [0.9, 0.5], [0.9, 0.62], [0.87, 0.72], [0.8, 0.73], [0.72, 0.64], [0.74, 0.52]]), { fill: HOLE, inkW: 1.5, inkHeavy: 2, cast: false, hatch: false, maxShade: 2 });
@@ -523,8 +547,8 @@ function votiveSkull() {
   f.line(Fk([[0.74, 0.7], [0.86, 0.74]]), 1.4, '#f08a38', { op: 0.6 });
   // the upper teeth along the maxilla: narrow and tall, following the arch (closer toward the molars), tight dark gaps, a
   // scalloped gum line with a root or two showing, one gone
-  f.flat(Fk([[0.18, 0.93], [0.86, 0.93], [0.84, 1.08], [0.2, 1.04]]), HOLE);
-  for (let k = 0; k < 10; k++) { if (k === 6) continue; const u = 0.22 + k * 0.068 - k * k * 0.0015, w = 0.026 + k * 0.0025, top = 0.92 - (k % 2) * 0.012, bot = k > 6 ? 1.06 : 1.03 + k * 0.004;
+  f.flat(Fk([[0.22, 0.98], [0.84, 0.98], [0.82, 1.06], [0.24, 1.04]]), HOLE);
+  for (let k = 0; k < 10; k++) { if (k === 6) continue; const u = 0.22 + k * 0.068 - k * k * 0.0015, w = 0.026 + k * 0.0025, top = 0.94 - (k % 2) * 0.01, bot = k > 6 ? 1.04 : 1.02 + k * 0.003;
     f.part(Fk([[u - w, top], [u + w, top], [u + w * 0.85, bot - 0.02], [u, bot], [u - w * 0.85, bot - 0.02]]), BN({ fill: mix(IV, '#fff8e8', 0.25), inkW: 0.9, inkHeavy: 1.1, maxShade: 2, hatch: false }));
     if (k % 3 === 1) f.line(Fk([[u, top - 0.01], [u + 0.004, top - 0.07]]), 1, '#4a3820', { op: 0.5 }); }
   f.line(Fk([[0.2, 0.92], [0.4, 0.9], [0.6, 0.91], [0.84, 0.92]]), 1.4, '#4a3820', { op: 0.7 });
@@ -536,18 +560,19 @@ function votiveSkull() {
   // its roots inside the bone's edge, tongues leaving it back and up (so the skull sits in its fire, not before it)
   f.bone('flare');
   f.raw('<g class="em">');
-  const wrapIn = [[-0.36, -0.74], [-0.5, -0.46], [-0.56, -0.1], [-0.5, 0.26], [-0.44, 0.56], [-0.5, 0.74]], wrapOut = [[-0.58, 0.82], [-0.7, 0.76], [-0.96, 0.44], [-1.06, 0.0], [-0.96, -0.46], [-0.66, -0.84]];
-  f.raw(`<path d="${E.smooth(Fk([...wrapIn, ...wrapOut]))}" fill="#f08a30" opacity="0.72"/>`);
-  f.raw(`<path d="${E.smooth(Fk([[-0.5, -0.5], [-0.62, -0.1], [-0.56, 0.34], [-0.52, 0.6], [-0.68, 0.6], [-0.84, 0.1], [-0.76, -0.4]]))}" fill="#ffd27a" opacity="0.62"/>`);
-  f.line(Fk([[-0.66, -0.84], [-0.96, -0.46], [-1.06, 0.0], [-0.96, 0.44], [-0.7, 0.76]]), 1.1, '#8a2c14', { op: 0.6 });
-  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 96, 50, -0.08, 1], [-0.72, -0.08, 120, 54, -0.12, -1], [-0.64, 0.36, 128, 50, -0.14, 1], [-0.46, -0.74, 68, 38, -0.02, -1], [-0.6, 0.62, 136, 46, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.7, -0.16, 120, 42, -0.12, -1], [-0.64, 0.08, 150, 44, -0.2, 1], [-0.78, 0.12, 130, 40, -0.32, -1], [-0.56, -0.62, 80, 34, -0.02, 1], [-0.6, 0.5, 110, 38, -0.3, 1]]) fireT(at(u, v), h, w, ln, { s: sk });   // tongues rising out of the hole
+  // its source: a ragged burnt hole in the back of the skull, the fire's white-hot heart at its mouth
+  const hole = Fk([[-0.84, -0.26], [-0.74, -0.2], [-0.7, -0.3], [-0.64, -0.12], [-0.58, -0.08], [-0.64, 0.04], [-0.6, 0.16], [-0.72, 0.12], [-0.78, 0.24], [-0.82, 0.08], [-0.9, 0.02]].map(q => [...q, 1]));
+  f.raw('</g>'); f.flat(hole, '#2a0c04', { op: 0.9 }); f.raw('<g class="em">');   // jagged-edged, no ring: a breach, not an ear
+  f.raw(`<path d="${E.smooth(Fk([[-0.78, -0.14], [-0.66, -0.18], [-0.6, 0.0], [-0.66, 0.14], [-0.78, 0.12]]))}" fill="#ffd27a" opacity="0.85"/>`);
+  f.raw(`<path d="${E.smooth(Fk([[-0.74, -0.08], [-0.66, -0.08], [-0.64, 0.04], [-0.72, 0.06]]))}" fill="#fff6dc" opacity="0.95"/>`);
   f.raw('</g>');
   // thin, light flame licking up over the side of the skull, the temple, the cheek's arch and the crown (never over the
   // face): see-through tongues so the bone shows through them and the whole head reads as engulfed
-  const lick = (p, h, w, lean, op) => fireT(p, h, w, lean, { op });
+  const lick = (p, h, w, lean, op) => fireT(p, h, w, lean, { op, heat: 0.35 });
   // fire rising off the crown behind the candle stubs, peeking up between and over them (drawn before the candles)
-  for (const [u, v, h, w, ln, op] of [[-0.44, -0.74, 96, 44, -0.06, 0.62], [-0.22, -0.88, 112, 46, -0.04, 0.66], [0.0, -0.96, 104, 44, -0.02, 0.6], [0.2, -0.9, 116, 46, 0.0, 0.66], [0.42, -0.78, 92, 40, 0.02, 0.58]]) fireT(at(u, v), h, w, ln, { op, s: u < 0 ? 1 : -1 });
-  for (const [u, v, h, w, ln, op] of [[-0.4, 0.5, 100, 40, -0.12, 0.38], [-0.5, 0.1, 140, 50, -0.1, 0.48], [-0.3, -0.18, 110, 44, -0.06, 0.4], [-0.44, -0.52, 100, 42, -0.04, 0.45], [-0.12, -0.6, 70, 34, 0.0, 0.36], [0.1, -0.36, 80, 34, -0.04, 0.34], [0.38, -0.62, 64, 28, 0.0, 0.3], [0.62, -0.5, 56, 24, 0.02, 0.28]]) lick(at(u, v), h, w, ln, op);
+  for (const [u, v, h, w, ln, op] of [[-0.44, -0.74, 96, 44, -0.06, 0.62], [-0.22, -0.88, 112, 46, -0.04, 0.66], [0.0, -0.96, 104, 44, -0.02, 0.6], [0.2, -0.9, 116, 46, 0.0, 0.66], [0.42, -0.78, 92, 40, 0.02, 0.58]]) fireT(at(u, v), h, w, ln, { op, s: u < 0 ? 1 : -1, heat: 0.5 });
+  for (const [u, v, h, w, ln, op] of [[-0.3, -0.18, 100, 40, -0.06, 0.36], [-0.44, -0.52, 90, 38, -0.04, 0.4], [-0.12, -0.6, 70, 34, 0.0, 0.36], [0.1, -0.36, 80, 34, -0.04, 0.34], [0.38, -0.62, 64, 28, 0.0, 0.3], [0.62, -0.5, 56, 24, 0.02, 0.28]]) lick(at(u, v), h, w, ln, op);
   // its light on the bone just in front of the fire
   f.bone('skull');
   X.clipDraw(f, crD, () => { f.flat(Fk([[-0.5, -0.7], [-0.36, -0.2], [-0.4, 0.4], [-0.5, 0.7], [-0.7, 0.6], [-0.7, -0.6]]), '#f08a38', { op: 0.18 }); });
@@ -557,7 +582,7 @@ function votiveSkull() {
   const cap = Fk([[-0.62, -0.62], [-0.36, -0.9], [0.06, -1.06], [0.44, -0.94], [0.7, -0.66], [0.6, -0.6], [0.36, -0.74], [0.0, -0.8], [-0.36, -0.72], [-0.58, -0.54]]);
   f.part(cap, { fill: WAXO, shadow: WAXOD, light: '#fff8e4', shade: 0.38, inkW: 1.5, inkHeavy: 2, maxShade: 5, cast: false, hatch: false });
   // drips: [u, v on the skull, length px, width px, sideways drift]
-  for (const [u, v, L, w, a] of [[0.62, -0.62, 96, 10, -0.2], [0.34, -0.74, 26, 9, -0.05], [0.12, -0.78, 18, 8, 0], [-0.12, -0.78, 70, 9, 0.12], [-0.36, -0.72, 22, 8, 0.2], [-0.56, -0.56, 54, 8, 0.4], [0.5, -0.68, 16, 7, -0.1]]) waxRun(f, at(u, v), L, w, a);
+  for (const [u, v, L, w, a] of [[0.62, -0.62, 44, 10, -0.2], [0.34, -0.74, 26, 9, -0.05], [0.12, -0.78, 18, 8, 0], [-0.12, -0.78, 32, 9, 0.12], [-0.36, -0.72, 22, 8, 0.2], [-0.56, -0.56, 14, 8, 0.4], [0.5, -0.68, 16, 7, -0.1]]) waxRun(f, at(u, v), L, w, a);
   f.part(Fk([[0.2, 0.02], [0.5, -0.06], [0.8, -0.06], [0.76, 0.0], [0.5, 0.0], [0.24, 0.06]]), { fill: WAXO, shadow: WAXOD, shade: 0.38, inkW: 1.1, cast: false, hatch: false, maxShade: 2 });   // pooled on the brow
   // the iron spike driven down through the crown that once held it on a pricket
   f.line([at(-0.08, -1.3), at(-0.04, -0.82)], 6, INK); f.line([at(-0.08, -1.3), at(-0.04, -0.82)], 3.4, '#4a4440'); f.line([at(-0.1, -1.28), at(-0.07, -1.0)], 1, '#8a847c', { op: 0.7 });
@@ -573,11 +598,9 @@ function votiveSkull() {
     if (out) { const w0 = add(t, mul(up, 7)); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30]), add(w0, [8, -48]), add(w0, [0, -66])], 3, '#b8b4ac', { op: 0.35 }); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30])], 1.2, '#d8d4cc', { op: 0.5 }); }
     else flame(f, add(t, mul(up, 6)), 40 + h * 0.3, w * 0.95 + 4, { lean: a * 0.8 + 0.04, glowOp: 0.1 });
   });
-  // wax hanging off the jaw in long threads, and the steam where it drips into the fire (the water weakness)
+  // wax hanging off the jaw in short threads
   f.bone('jaw');
-  for (const [u, Ln, w, c] of [[0.3, 64, 9, WAXO], [0.52, 110, 8, '#c8a868'], [0.74, 48, 9, WAXO]]) waxRun(f, J([[u, 1.56]])[0], Ln, w, -0.05, { col: c });
-  // the water weakness: steam where its wax drips onto the fire's root behind the ear (cold and wet makes it hiss)
-  for (const [u, v, rr] of [[-0.48, 0.92, 9], [-0.36, 1.0, 6], [-0.58, 0.98, 7]]) { const q = at(u, v); f.flat(ell(q, rr, rr * 0.8, 0, 10), '#d8dcd8', { op: 0.45 }); f.flat(ell(add(q, [-rr * 0.3, -rr * 0.3]), rr * 0.5, rr * 0.4, 0, 8), '#f4f6f4', { op: 0.5 }); }
+  for (const [u, Ln, w, c] of [[0.3, 30, 10, WAXO], [0.52, 46, 9, '#d8b870'], [0.74, 22, 10, WAXO]]) waxRun(f, J([[u, 1.46]])[0], Ln, w, -0.05, { col: c });   // short, staggered, a bulb on each
   return f;
 }
 
