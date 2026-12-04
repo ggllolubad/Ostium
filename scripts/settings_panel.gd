@@ -59,8 +59,8 @@ func _build() -> void:
 	add_child(dim)
 	var sheet := Panel.new()
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
-	sheet.position = Vector2(520, 110)
-	sheet.size = Vector2(560, 780)
+	sheet.position = Vector2(520, 70)
+	sheet.size = Vector2(560, 860)
 	add_child(sheet)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -154,6 +154,26 @@ func _build() -> void:
 		sheet.add_child(s)
 		sheet.add_child(pct)
 		y += 44
+	# playtest: every calling and door unlocked (was a button on the church screen; moved here 2026-12-04)
+	y += 14
+	var pt := Button.new()
+	pt.text = "Playtest: unlock everything  \u00b7  %s" % ("on" if Run.playtest_all() else "off")
+	pt.tooltip_text = "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched."
+	pt.position = Vector2(40, y)
+	pt.size = Vector2(480, 44)
+	pt.add_theme_font_override("font", UiStyle.font_sc)
+	pt.add_theme_font_size_override("font_size", 18)
+	if Run.playtest_all():
+		pt.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+		pt.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		pt.add_theme_color_override("font_color", UiStyle.RED_D)
+	pt.disabled = Run.guest
+	pt.pressed.connect(func():
+		UiStyle.settings["playtest_all"] = not Run.playtest_all()
+		UiStyle.save_settings()
+		_rebuild())
+	sheet.add_child(pt)
+	y += 44
 	var c := Button.new()
 	c.text = "Close"
 	c.position = Vector2(40, y + 24)

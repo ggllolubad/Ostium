@@ -98,7 +98,7 @@ Or download the latest build directly:
 | **Mac** (Intel and Apple Silicon) | [Ostium_mac.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_mac.zip), unzip and open Ostium.app | The app is not notarized, so the first launch is blocked: open **System Settings > Privacy & Security** and click **Open Anyway** beside Ostium (on macOS 14 and older, right-click Ostium.app and choose **Open**). |
 
 - Saves live in `Saved Games\Ostium` on Windows and `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
-- To try every calling and world straight away, turn on **Debug: unlock all** on the doors screen.
+- To try every calling and world straight away, turn on **Playtest: unlock everything** in Settings.
 - Bugs, feedback and co-op partners: **[join the Ostium Discord](https://discord.gg/xHvkPQNhpN)**, where every build's patch notes are posted too.
 - When a newer build is out, the title screen says so and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 

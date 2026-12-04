@@ -449,21 +449,27 @@ func show_hub() -> void:
 	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 848), Vector2(812, 50), 14)
 	_lbl(("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + ".", Vector2(136, 900), Vector2(812, 30), 16, UiStyle.font_sc, UiStyle.RED_D)
 	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 934), Vector2(812, 26), 16, UiStyle.font_sc, UiStyle.GOLD_D)
-	var go := _btn("Prepare the expedition", Vector2(1010, 668), Vector2(310, 70), show_prepare)
-	go.add_theme_font_size_override("font_size", 24)
-	var lots := _btn("Cast lots", Vector2(1330, 668), Vector2(160, 70), _cast_lots, null,
-		"Choose a random door." if road_open else "Clear all fifteen worlds to cast lots for a random door.")
-	lots.disabled = not road_open
-	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(480, 50), _continue_run)
-	cont.disabled = not Run.has_save()
+	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
+	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
+	_go("Prepare the expedition", Vector2(1010, 672), Vector2(480, 80), show_prepare)
+	var row := []
+	if Run.has_save():
+		row.append(["Continue the descent", _continue_run, "Back to the descent you left."])
+	if road_open:
+		row.append(["Cast lots", _cast_lots, "Choose a random door."])
 	if OS.is_debug_build():
-		_btn("Practice a single room", Vector2(1010, 808), Vector2(235, 46), _practice, null, "Development builds only.")
-		_btn("Settings", Vector2(1255, 808), Vector2(235, 46), func(): SettingsPanel.open(screen))
-	else:
-		_btn("Settings", Vector2(1010, 808), Vector2(480, 46), func(): SettingsPanel.open(screen))
-	_btn("Back to the garth", Vector2(1010, 864), Vector2(480, 44), func(): main._show_menu())
-	_btn("Debug: unlock all %s" % ("on" if Run.playtest_all() else "off"), Vector2(1010, 916), Vector2(480, 40), _toggle_playtest, null,
-		"Debug mode: every calling unlocked and every world's door open. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched.")
+		row.append(["Practice a room", _practice, "Development builds only."])
+	var rw: float = (480.0 - 10.0 * (row.size() - 1)) / maxf(1.0, row.size())
+	for i in row.size():
+		var b := _btn(String(row[i][0]), Vector2(1010 + i * (rw + 10.0), 768), Vector2(rw, 52), row[i][1], null, String(row[i][2]))
+		b.add_theme_font_size_override("font_size", 19 if row.size() > 2 else 21)
+	if Run.playtest_all():
+		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(1010, 838), Vector2(480, 24), 15, UiStyle.font_it, UiStyle.GOLD)
+		pt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_quiet(_btn("Settings", Vector2(1010, 900), Vector2(230, 44), func():
+		var sp := SettingsPanel.open(screen)
+		sp.tree_exited.connect(func(): if is_instance_valid(self) and visible: show_hub.call_deferred())), false)
+	_quiet(_btn("Back to the garth", Vector2(1260, 900), Vector2(230, 44), func(): main._show_menu()), true)
 	_toast(msg)
 	msg = ""
 	_send_church("doors")
@@ -775,6 +781,19 @@ const FOOT_Y := 830.0
 const FOOT_R := Vector2(1260, 830)
 
 ## The big red lacquer button that moves the run on.
+## A button set as a quiet text link on the dark church wall: cream small capitals, gold under the cursor.
+func _quiet(b: Button, right := false) -> void:
+	b.flat = true
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.alignment = HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_color_override("font_color", Color("e2d4b4"))
+	b.add_theme_color_override("font_hover_color", Color("e3b65e"))
+	b.add_theme_color_override("font_pressed_color", Color("c9973f"))
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.85))
+	b.add_theme_constant_override("outline_size", 6)
+
 func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
 	var b := _btn(text, pos, sz, cb)
 	b.add_theme_font_size_override("font_size", 24)
@@ -900,11 +919,6 @@ func _toggle_hero(key: String) -> void:
 			ordered.append(k)
 	hub_party = ordered
 	show_prepare()
-
-func _toggle_playtest() -> void:
-	UiStyle.settings["playtest_all"] = not Run.playtest_all()
-	UiStyle.save_settings()
-	show_hub()
 
 func _begin_run() -> void:
 	var co: Coop = main.coop
