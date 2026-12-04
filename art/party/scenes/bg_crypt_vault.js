@@ -19,7 +19,7 @@ const C = require('./crypt_kit')(S, G);
 const { MURK, LIME, LIMED, BONE, WAX, AMBER, RED, IRON, WOOD } = C;
 
 const ZB = 18.5, XW = 9.0, SPR = 2.05, CAP = 2.45;          // back wall, side walls, the vault's springing, capitals' top
-const XS = [-XW, -3.3, 3.3, XW], ZS = [5.5, 10.6, 15.0, ZB];
+const XS = [-XW, -3.3, 3.3, XW], ZS = [1.2, 5.5, 10.6, 15.0, ZB];   // a front bay too, so the vault runs on over our heads to the frame's top
 const LTS = [[4.6, 0.35, 9.0, 0.9, 5], [-0.8, 1.6, 17.9, 1.3, 7], [0.8, 1.6, 17.9, 1.3, 7], [-4.6, 1.0, 8.9, 0.9, 5], [-8.7, 1.3, 12.5, 0.5, 4], [-6.75, 0.9, ZB - 0.6, 0.55, 3.2], [6.75, 0.9, ZB - 0.6, 0.55, 3.2], [8.4, 0.9, 11.7, 0.5, 3]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
 const warm = (X, Y, Z) => Math.min(1, LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.6) : 0); }, 0));
@@ -36,7 +36,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
     const cr = [xm, top, zm], cs = [[xa, CAP, za], [xb, CAP, za], [xb, CAP, zb], [xa, CAP, zb]];
     const tn = [0.2, 0.35, 0.1, 0.5];
     for (let k = 0; k < 4; k++) { const p0 = cs[k], p1 = cs[(k + 1) % 4], mid = [(p0[0] + p1[0]) / 2, CAP + (k % 2 ? zb - za : xb - xa) / 2 * 0.32, (p0[2] + p1[2]) / 2]; const poly = [p0, mid, p1, cr].map(p => P(...p));
-      raw(cel(poly, { Z: zm, fill: shade(mix(LIME, '#0a0806', tn[k]), xm, top, zm), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${f1(0.25 + tn[k] * 0.6)}"/>`);
+      raw(cel(poly, { Z: zm, fill: C.lit(mix(LIME, '#0a0806', tn[k] * 0.6), Math.max(0.34, warm(xm, top, zm)), 0), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${f1(0.15 + tn[k] * 0.4)}"/>`);   // the webs: stone, a little candlelight reaching up even far from the lamps
       for (let j = 1; j < 5; j++) { const u = j / 5, A = p0.map((v, i) => v + (cr[i] - v) * u), B = p1.map((v, i) => v + (cr[i] - v) * u), M = [(A[0] + B[0]) / 2 + (mid[0] - (p0[0] + p1[0]) / 2) * (1 - u), (A[1] + B[1]) / 2 + (mid[1] - CAP) * (1 - u) * 0.9, (A[2] + B[2]) / 2 + (mid[2] - (p0[2] + p1[2]) / 2) * (1 - u)]; raw(line([P(...A), P(...M), P(...B)], 0.6, INK, 0.4)); } }
     for (const p of cs) raw(line([P(...p), P((p[0] + cr[0]) / 2, (CAP + top) / 2 + 0.2, (p[2] + cr[2]) / 2), P(...cr)], Math.max(0.8, K(zm) * 0.03), shade('#4a4236', xm, top, zm), 0.8));
   }

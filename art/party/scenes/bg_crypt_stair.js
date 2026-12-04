@@ -34,7 +34,7 @@ const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), cool(X, Y, Z));
 layer('far');
 raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 // ---- the passage beyond the back wall's opening: a barrel vault receding, rib after rib, one candle far down it
-const OPX = [0.2, 4.6], OPY = 1.7;
+const OPX = [0.2, 4.6], OPY = 1.0;                 // springing low enough that the arch's crown (3.2 m) clears the vault where it meets the wall
 {
   for (let Z = 30; Z > ZB + 0.3; Z -= 1.7) { const q = G.arch(OPX[0] - 0.2, OPX[1] + 0.2, OPY + 0.1, 'round', { n: 10 }).map(([x, y]) => P(x, y, Z)); const col = mix(LIMED, MURK, Math.min(0.9, (Z - ZB) / 18) + 0.15);
     raw(`<path d="${p2(q, false)}" fill="none" stroke="${INK}" stroke-width="${f1(Math.max(1.2, K(Z) * 0.16))}"/><path d="${p2(q, false)}" fill="none" stroke="${shade(col, 2.4, 2, Z)}" stroke-width="${f1(Math.max(0.6, K(Z) * 0.09))}"/>`); }
