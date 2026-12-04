@@ -108,6 +108,15 @@ static func offer(id: String, c: Dictionary = {}) -> void:
 		return
 	inst._start(id, c)
 
+## Puts the current lesson away without marking it done (the player left for the title); it is offered again later.
+static func shelve() -> void:
+	if inst == null or not is_instance_valid(inst) or inst.lesson_id == "":
+		return
+	inst.lesson_id = ""
+	inst.lesson = {}
+	inst.pending.clear()
+	inst.visible = false
+
 ## The game reports what the player did; a waiting step that names it moves on.
 static func event(name: String) -> void:
 	if inst == null or not is_instance_valid(inst):

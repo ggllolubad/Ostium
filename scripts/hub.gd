@@ -729,6 +729,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			close_panel()
 		elif place != "garth":
 			_go(show_garth)
+		elif not main.coop.session():
+			back_to_title()   # Esc in the courtyard: the view rises back to the sky and the title (2026-12-03)
 
 func _hover(p: Vector2) -> void:
 	var hit := ""
@@ -897,6 +899,30 @@ func show_title() -> void:
 	visible = true
 	input_on = false
 	show_garth()
+	_ensure_sky()
+	_set_pan(SKY_H)
+	hud.visible = false
+	_title_ui()
+
+## From the courtyard back to the title: the reverse of "Enter the abbey", the view rising into the sky.
+func back_to_title() -> void:
+	if title_ui != null:
+		return
+	input_on = false
+	hud.visible = false
+	caption.visible = false
+	Tutor.shelve()
+	for s in spots:
+		if s.outline:
+			s.outline.visible = false
+	hover_id = ""
+	mouse_default_cursor_shape = Control.CURSOR_ARROW
+	_ensure_sky()
+	var pan := create_tween()
+	pan.tween_method(_set_pan, 0.0, SKY_H, 3.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pan.tween_callback(_title_ui)
+
+func _ensure_sky() -> void:
 	if sky == null:
 		sky = Sprite2D.new()
 		sky.centered = false
@@ -904,8 +930,10 @@ func show_title() -> void:
 		sky.position = Vector2(0, -SKY_H)
 		cam.add_child(sky)
 		cam.move_child(sky, 0)
-	_set_pan(SKY_H)
-	hud.visible = false
+
+func _title_ui() -> void:
+	if title_ui != null:
+		return
 	Sfx.music("mus.title", 2.5)
 	title_ui = Control.new()
 	title_ui.size = size
