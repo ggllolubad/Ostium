@@ -24,7 +24,7 @@ const VR = (XW * XW + RISE * RISE) / (2 * RISE), VC = SPR + RISE - VR;      // t
 const VY = X => VC + Math.sqrt(Math.max(0, VR * VR - X * X));               // the vault's height over X (SPR at the walls)
 const BAYS = [3.4, 6.6, 9.8, 13.0, 16.2];                                    // the ribs' near faces
 // the lights: two wall niches, the candle stand, the lamp up the stair; plus an ambient floor so nothing is black
-const LTS = [[-XW + 0.2, 1.4, 11.4, 0.8, 4.2], [XW - 0.2, 1.4, 14.6, 0.7, 4], [-4.4, 1.5, 16.2, 0.9, 5], [0.0, 2.6, ZB + 3.2, 0.8, 5.5]];
+const LTS = [[-XW + 0.2, 1.4, 11.4, 0.8, 4.2], [XW - 0.2, 1.4, 14.6, 0.7, 4], [-4.6, 0.4, 17.2, 0.7, 4], [0.0, 2.6, ZB + 3.2, 0.8, 5.5]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
 const warm = (X, Y, Z) => Math.min(1, 0.17 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
@@ -84,6 +84,7 @@ const side = (sg) => {
   const cz = sg < 0 ? 11.4 : 14.6; { const o = G.arch(cz - 0.35, cz + 0.35, 1.5, 'round', { n: 6 }).map(([z, y]) => P(X, Math.max(1.15, y), z)); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>`); const c = P(X - sg * 0.1, 1.16, cz); raw(C.candle(c[0], c[1], K(cz) * 0.14, K(cz) * 0.03, { Z: cz }) + glow(c[0], c[1] - 8, 90, 70, AMBER, 0.32) + S.soot((s, t) => [X - sg * 0.01, t, cz + 0.4 - s], 0, 0.8, 1.6, 2.3, { op: 0.4 })); }
 };
 side(-1); side(1);
+for (const sg of [-1, 1]) raw(`<path d="${pp([[sg * XW, 0, 1.0], [sg * XW, 0, BAYS[1]], [sg * XW, SPR, BAYS[1]], [sg * XW, SPR, 1.0]])}" fill="#0a0705" opacity="0.3"/>`);   // the nearest bays, far from any candle
 // ---- the vault between the ribs: a segmental barrel of coursed stone, its courses running along the gallery
 const vaultBay = (z0, z1) => {
   // coursed stone, drawn stone by stone: courses run along the gallery (constant X bands round the arc), stones of
@@ -128,14 +129,15 @@ for (let i = BAYS.length - 1; i >= 0; i--) {
 {
   raw(G.flags(-XW, XW, 1.2, ZB, '#4a4238', { size: 0.95, cracks: 3, vary: 0.12, fog: (c, Z) => shade(c, 0, 0, Z) }));
   for (const [Z, k] of [[10.5, 'cross'], [12.8, 'text'], [15.1, 'seal'], [17.3, 'cross']]) raw(C.graveSlab(0, Z, 1.1, 1.9, k, shade));
-  raw(C.pool(-4.4, 16.2, 2.4, AMBER, 0.1) + C.pool(0, 9.0, 3.0, AMBER, 0.05) + C.pool(0, ZB + 0.2, 1.6, AMBER, 0.08));
+  raw(C.pool(-4.6, 17.2, 2.0, AMBER, 0.08) + C.pool(0, 9.0, 3.0, AMBER, 0.05) + C.pool(0, ZB + 0.2, 1.6, AMBER, 0.08));
   raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.6, { op: 0.3, cross: true }));
 }
 raw(C.veils(LTS.map(([X, Y, Z, I, r]) => [X, Y, Z, I, r]), [[0.18, 1.6], [0.15, 1.1], [0.12, 0.75]]));
 
 // ======================================================================== MID
 layer('mid');
-raw(C.candleTree(-4.4, 16.2, shade));   // against the left wall in the far bay, clear of the fighters
+// a low cluster of candle ends on the flags beside the fallen bones, in the far bay (nothing tall in the fighters' band)
+{ const c = P(-4.6, 0, 17.2), k = K(17.2); raw(glow(c[0], c[1] - k * 0.15, k * 0.9, k * 0.5, AMBER, 0.24)); for (const [dx, h] of [[-0.14, 0.12], [0.0, 0.2], [0.12, 0.1], [0.24, 0.16]]) { const q = P(-4.6 + dx, 0, 17.2 + dx * 0.3); raw(C.candle(q[0], q[1], k * h, k * 0.04, { Z: 17.2 })); } }
 // against the left wall in the far bay: a coffin lid propped; at the right, a few bones fallen from a loculus
 raw(C.lidLeaning(5.9, 17.8, (c, X, Y, Z) => mix(shade(c, X, Y, Z), MURK, 0.4)));   // in the far corner, behind the last pilaster, in shadow
 raw(C.boneHeap(-5.3, 17.8, 0.9, 0.24, shade));
