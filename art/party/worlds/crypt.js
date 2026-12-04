@@ -317,6 +317,7 @@ function batHeadSide(f, c, r, a, o = {}) {
   f.line(F([[-0.12, -0.56], [-0.26, -0.82]]), 1, '#b08a6a', { op: 0.6 });
   const hd = f.part(F([[-0.62, 0.0], [-0.56, -0.4], [-0.2, -0.6], [0.3, -0.54], [0.62, -0.3], [0.9, -0.12], [1.0, 0.08], [0.9, 0.3], [0.56, 0.42], [0.1, 0.5], [-0.36, 0.42]]), BFUR(f, { maxShade: r * 0.2 }));
   X.clipDraw(f, hd, () => { for (let i = 0; i < 10; i++) { const q = [-0.5 + (i % 5) * 0.2, -0.36 + Math.floor(i / 5) * 0.4]; f.line(F([q, [q[0] - 0.12, q[1] + 0.1]]), 1, '#2a1a10', { op: 0.5 }); } });
+  X.clipDraw(f, hd, () => { X.softTone(f, hd, [[F([[-0.7, 0.1], [1.0, 0.1], [1.0, 0.6], [-0.7, 0.6]]), '#1a0e06', 0.5, r * 0.12], [F([[-0.7, -0.6], [-0.3, -0.6], [-0.3, 0.6], [-0.7, 0.6]]), '#1a0e06', 0.3, r * 0.1]]); for (let i = 0; i < 6; i++) f.line(F([[-0.4 + i * 0.16, 0.2], [-0.48 + i * 0.16, 0.44]]), 1, '#1a0e06', { op: 0.5 }); });   // shadow under the jaw and at the back of the head
   f.part(F([[0.62, -0.22], [0.94, -0.14], [1.04, 0.06], [0.92, 0.24], [0.64, 0.2]]), BFUR(f, { fill: '#5a3e2a', tex: null, maxShade: 2, inkW: 1 }));   // the snout
   f.flat(F([[0.96, -0.04], [1.02, 0.02], [0.96, 0.06]]), '#140a06');                                                                                      // the nostril
   const ey = F([[0.42, -0.14]])[0]; f.flat(ell(ey, r * 0.12, r * 0.1, a, 8), '#0a0604'); f.flat(ell(add(ey, [r * 0.03, -r * 0.03]), r * 0.04, r * 0.04, 0, 5), '#d8c8b0', { op: 0.85 });
@@ -352,7 +353,8 @@ function batWing(f, S, Ee, Wr, T, Hf, o = {}) {
   scallop(T[T.length - 1], Hf); mem.push(lerp(Hf, S, 0.5));
   const d = f.part(mem, { fill: mix(o.far ? mix(MEMB, '#000', 0.3) : MEMB, '#4a4038', o.haze || 0), shadow: MEMBD, light: '#7a5a40', shade: 0.25, inkW: 1.6, inkHeavy: 2.2, maxShade: 5, cast: false, hatch: false, opacity: 0.92, k: 0.6 });
   X.clipDraw(f, d, () => {
-    X.softTone(f, d, [[[S, Ee, lerp(Ee, Wr, 0.5), lerp(Hf, Wr, 0.4), Hf], '#2a160a', 0.4, 10]]);
+    X.softTone(f, d, [[[S, Ee, lerp(Ee, Wr, 0.5), lerp(Hf, Wr, 0.4), Hf], '#0a0402', 0.55, 10]]);
+    for (let i = 1; i < 8; i++) { const q = lerp(S, Hf, i / 8), q2 = lerp(q, Wr, 0.28); f.line([q, q2], 1, '#000', { op: 0.4 }); }   // hatching along the root of the membrane
     for (const t of T) f.line([Wr, t], Math.max(3, (o.w ?? 4.5) * 1.5), '#3a2214', { op: 0.35 });   // the darker band along each bone
     f.line([S, Ee, Wr], Math.max(4, (o.w ?? 4.5) * 1.6), '#3a2214', { op: 0.3 });
   });
@@ -401,7 +403,9 @@ function flyBatSide(f, k, c, s, a, u, o = {}) {
   for (const q of [[-0.5, 0.14], [-0.56, 0.2]]) f.line([F([[-0.34, 0.1]])[0], F([q])[0]], 2, BONEW);
   // the body: a long, level, furred oval, the belly paler
   const bd = f.part(F([[0.42, -0.06], [0.3, -0.2], [0.0, -0.24], [-0.3, -0.18], [-0.46, -0.02], [-0.36, 0.14], [0.0, 0.2], [0.3, 0.16]]), BFUR(f, { fill: HZ('#8a6646'), maxShade: s * 0.06 }));
-  X.clipDraw(f, bd, () => { X.softTone(f, bd, [[F([[-0.5, 0.06], [0.5, 0.06], [0.5, 0.3], [-0.5, 0.3]]), '#d0b088', 0.35, s * 0.04], [F([[-0.5, -0.3], [0.5, -0.3], [0.5, -0.12], [-0.5, -0.12]]), '#20140c', 0.35, s * 0.04]]);
+  X.clipDraw(f, bd, () => { X.softTone(f, bd, [[F([[-0.5, -0.3], [0.5, -0.3], [0.5, -0.12], [-0.5, -0.12]]), '#e0c098', 0.35, s * 0.04], [F([[-0.5, 0.02], [0.5, 0.02], [0.5, 0.3], [-0.5, 0.3]]), '#1a0e06', 0.5, s * 0.05], [F([[-0.5, -0.3], [-0.2, -0.3], [-0.2, 0.3], [-0.5, 0.3]]), '#1a0e06', 0.3, s * 0.05]]);
+    for (let i = 0; i < 12; i++) { const x = -0.4 + i * 0.07; f.line(F([[x, 0.02 + (i % 2) * 0.02], [x - 0.05, 0.2]]), 1, '#1a0e06', { op: 0.5 }); }   // hatch under the belly
+    f.flat(F([[0.24, -0.2], [0.04, -0.22], [-0.1, -0.08], [0.1, 0.0], [0.26, -0.08]]), '#1a0e06', { op: 0.35 });   // the wing's shadow where it joins
     for (let i = 0; i < 14; i++) { const q = [-0.36 + (i % 7) * 0.11, -0.14 + Math.floor(i / 7) * 0.14]; f.line(F([q, [q[0] - 0.08, q[1] + 0.04]]), 1, '#2a1a10', { op: 0.45 }); } });
   batHeadSide(f, F([[0.5, -0.08]])[0], s * 0.27, a, o);
   // the near wing: full span, in front of the body
