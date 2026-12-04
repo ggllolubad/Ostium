@@ -1217,23 +1217,37 @@ func show_map() -> void:
 			pen.position = c + Vector2(10, -66)
 			pen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			chart.add_child(pen)
-	# the key, lettered along the foot of the sheet
-	var lx := 230.0
+	# the key, lettered along the foot of the sheet: larger icons and darker letters than before (2026-12-04: it read
+	# faint), measured and centred as one line
+	var items := []
+	var total := 0.0
 	for it in LEGEND:
+		var t := _lbl(it[1], Vector2.ZERO, Vector2(10, 26), 18, UiStyle.font_sc, MAP_INK, chart)
+		t.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var w: float = t.get_minimum_size().x
+		items.append([it[0], t, w])
+		total += 34.0 + 6.0 + w + 16.0
+	total -= 16.0
+	var lx: float = 800.0 - total / 2.0
+	for e in items:
 		var ic := TextureRect.new()
-		ic.texture = _ink(it[0])
+		ic.texture = _ink(e[0])
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ic.size = Vector2(30, 30)
-		ic.position = Vector2(lx, 852)
+		ic.size = Vector2(34, 34)
+		ic.position = Vector2(lx, 847)
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chart.add_child(ic)
-		var t := _lbl(it[1], Vector2(lx + 32, 856), Vector2(110, 24), 16, UiStyle.font_sc, MAP_INK, chart)
-		t.autowrap_mode = TextServer.AUTOWRAP_OFF
-		lx += 34 + t.get_minimum_size().x + 26
+		var t: Label = e[1]
+		t.position = Vector2(lx + 40, 851)
+		t.size = Vector2(float(e[2]) + 4.0, 26)
+		lx += 34.0 + 6.0 + float(e[2]) + 16.0
 	var how := "Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
 	if _lock():
 		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
-	_lbl(how, Vector2(60, 928), Vector2(1480, 40), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 17, UiStyle.font_it, Color("cdbf9e"))   # on the dark table, not the sheet
+	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.8))
+	hl.add_theme_constant_override("outline_size", 4)
 	_toast(msg)
 	msg = ""
 	if fresh:
