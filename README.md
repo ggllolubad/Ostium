@@ -4,7 +4,9 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 
 ## Play the latest build
 
-**[Download Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe)** (Windows) and run it. If your browser blocks .exe downloads, use **[Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip)** instead.
+**Recommended: [play Ostium on itch.io](https://lemoncarton.itch.io/ostium).** Install it through the [itch app](https://itch.io/app) and it updates itself whenever a new build comes out: no re-downloading, no deleting old copies.
+
+Or download the exe directly: **[Download Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe)** (Windows) and run it. If your browser blocks .exe downloads, use **[Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip)** instead.
 
 - It is rebuilt automatically from `living-ink` after every change, so this link is always the newest version.
 - To try every calling and world, turn on **Debug: unlock all** on the doors screen.

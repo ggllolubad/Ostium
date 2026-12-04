@@ -55,6 +55,8 @@ jobs:
             echo '{"builds":[]}' > patch_notes.json
             echo "Download Ostium.exe below and run it (Ostium_playtest.zip has the same exe)." > "$RUNNER_TEMP/release_notes.md"
           }
+          # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
+          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download Ostium.exe below."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
 
       - name: Import assets
         run: |
