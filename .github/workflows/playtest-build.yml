@@ -62,6 +62,18 @@ jobs:
         run: |
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
  
+      # Godot on Linux cannot set the exe's icon or version details itself (that needs rcedit under Wine), so the engine
+      # template gets them first with resedit (pure JavaScript) and the export uses it as its custom template
+      - name: Brand the Windows template (icon, version details)
+        run: |
+          ver=$(sed -n 's/^application\/file_version="\(.*\)"/\1/p' export_presets.cfg)
+          npx -y resedit-cli@2 --in ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/windows_release_x86_64.exe \
+            --out "$RUNNER_TEMP/ostium_template.exe" --icon GODOT_ICON,assets/icon.ico \
+            --company-name "Grey Lantern Productions" --product-name Ostium --file-description Ostium \
+            --internal-name Ostium --original-filename Ostium.exe --legal-copyright "(c) 2026 Grey Lantern Productions" \
+            --file-version "$ver" --product-version "$ver"
+          sed -i "s|^custom_template/release=.*|custom_template/release=\"$RUNNER_TEMP/ostium_template.exe\"|" export_presets.cfg
+
       - name: Export Windows build
         run: |
           mkdir -p dist
@@ -89,10 +101,10 @@ jobs:
           if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping itch.io"; exit 0; fi
           curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler
-          # itch gets the exe and the game data as two files (the plain engine exe loads Ostium.pck beside it), so the
+          # itch gets the exe and the game data as two files (the branded engine exe loads Ostium.pck beside it), so the
           # app's updates download only the data that changed instead of the whole all-in-one exe
           mkdir -p dist/itch
-          cp ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/windows_release_x86_64.exe dist/itch/Ostium.exe
+          cp "$RUNNER_TEMP/ostium_template.exe" dist/itch/Ostium.exe   # the branded template (icon, version)
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
           test -s dist/itch/Ostium.pck
           /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" || {
