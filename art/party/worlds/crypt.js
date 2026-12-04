@@ -308,6 +308,25 @@ function ossuaryGrub(sunk) {
 const BFUR = (f, o = {}) => Object.assign({ fill: '#6e5038', shadow: '#24180e', light: '#a88a64', shade: 0.42, tex: 'fur' + f.o.seed, texOp: 0.5, inkW: 1.3, inkHeavy: 2.2, maxShade: 8, cast: false }, o);
 const MEMB = '#7b5d43', MEMBD = '#3a2214', BONEW = '#3a2418';
 // a round-eared bat face: c the face centre, r its size, a tilt, o.open mouth, o.moth
+// a bat's head in profile, facing +x (toward the heroes once flipped): round skull, a short pug snout, the big
+// round ear rising off the back of the head with its ridges, one beady eye; o.open the mouth open with its fangs
+function batHeadSide(f, c, r, a, o = {}) {
+  const F = frame(c, a, r);
+  f.part(F([[-0.24, -0.3], [-0.02, -1.24], [0.3, -1.3], [0.48, -0.9], [0.2, -0.42]]), BFUR(f, { fill: '#8a6448', tex: null, inkW: 1.1, maxShade: 3 }));   // the ear
+  f.flat(F([[-0.08, -0.42], [0.06, -1.1], [0.28, -1.14], [0.36, -0.86], [0.14, -0.46]]), '#3a2418', { op: 0.7 });
+  f.line(F([[0.06, -0.6], [0.22, -1.1]]), 1, '#b08a6a', { op: 0.6 }); f.line(F([[0.14, -0.56], [0.3, -0.98]]), 1, '#b08a6a', { op: 0.5 });
+  const hd = f.part(F([[-0.62, 0.0], [-0.56, -0.4], [-0.2, -0.6], [0.3, -0.54], [0.62, -0.3], [0.9, -0.12], [1.0, 0.08], [0.9, 0.3], [0.56, 0.42], [0.1, 0.5], [-0.36, 0.42]]), BFUR(f, { maxShade: r * 0.2 }));
+  X.clipDraw(f, hd, () => { for (let i = 0; i < 10; i++) { const q = [-0.5 + (i % 5) * 0.2, -0.36 + Math.floor(i / 5) * 0.4]; f.line(F([q, [q[0] - 0.12, q[1] + 0.1]]), 1, '#2a1a10', { op: 0.5 }); } });
+  f.part(F([[0.62, -0.22], [0.94, -0.14], [1.04, 0.06], [0.92, 0.24], [0.64, 0.2]]), BFUR(f, { fill: '#5a3e2a', tex: null, maxShade: 2, inkW: 1 }));   // the snout
+  f.flat(F([[0.96, -0.04], [1.02, 0.02], [0.96, 0.06]]), '#140a06');                                                                                      // the nostril
+  const ey = F([[0.42, -0.14]])[0]; f.flat(ell(ey, r * 0.12, r * 0.1, a, 8), '#0a0604'); f.flat(ell(add(ey, [r * 0.03, -r * 0.03]), r * 0.04, r * 0.04, 0, 5), '#d8c8b0', { op: 0.85 });
+  if (o.open) { f.flat(F([[0.5, 0.24], [0.94, 0.26], [0.86, 0.56], [0.5, 0.44]]), '#2a0e0a'); f.flat(F([[0.82, 0.26], [0.76, 0.26], [0.8, 0.44]]), '#f0e8d8'); f.flat(F([[0.62, 0.44], [0.58, 0.32], [0.66, 0.32]]), '#f0e8d8'); }
+  else f.line(F([[0.5, 0.3], [0.9, 0.26]]), 1, '#140a06');
+  if (o.moth) { const m = F([[1.0, 0.36]])[0], MF = frame(m, a + 0.3, r * 0.55);
+    for (const sg of [-1, 1]) f.part(MF([[0, 0], [sg * 0.9, -0.5], [sg * 1.3, -0.1], [sg * 1.0, 0.35], [sg * 0.3, 0.2]]), { fill: '#c8b48a', shadow: '#6a5a3a', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false });
+    f.line(MF([[0, -0.1], [0, 0.5]]), 2.2, '#4a3a24'); }
+  return F;
+}
 function batHead(f, c, r, a, o = {}) {
   // turned three-quarter toward +x (the heroes, once flipped): the far half squeezed, the face slid toward the near side
   const t = o.turn || 0, F0 = frame(c, a, r), F = (pts) => F0(pts.map(([x, y, z]) => [(x < 0 ? x * (1 - 0.35 * t) : x * (1 - 0.08 * t)) + 0.16 * t * (1 - Math.min(1, Math.abs(x))), y, z]));
@@ -356,7 +375,8 @@ function flyBat(f, k, c, s, a, u, o = {}) {
   X.clipDraw(f, bd, () => { X.softTone(f, bd, [[F([[-0.3, 0.1], [0.3, 0.1], [0.3, 0.6], [-0.3, 0.6]]), '#c8a880', 0.35, s * 0.05]]); for (let i = 0; i < 16; i++) { const q = [-0.18 + (i % 4) * 0.12, -0.2 + Math.floor(i / 4) * 0.16]; f.line(F([q, [q[0] * 1.05, q[1] + 0.1]]), 1, '#2a1a10', { op: 0.45 }); } });
   for (const sg of [-1, 1]) { const ft = F([[sg * 0.12, 0.52]])[0]; f.line([ft, add(ft, rot([sg * 4, 9], a))], 2, '#2a1a10'); }
   f.line([F([[0, 0.55]])[0], F([[0.02, 0.78]])[0], F([[-0.04, 0.9]])[0]], 1.6, MEMBD);   // the tail in its membrane
-  batHead(f, F([[0, -0.48]])[0], s * 0.3, a, o);
+  if (o.side) batHeadSide(f, F([[0.14, -0.5]])[0], s * 0.32, a * 0.4 - 0.1, o);   // the head in profile toward the heroes, leading
+  else batHead(f, F([[0.12 * (o.turn || 0), -0.5]])[0], s * 0.3, a, o);
   f.bone('bat_' + k + '_wing_n'); { const w = side(1); batWing(f, w.S, w.Ee, w.Wr, w.T, w.Hf, { w: s * 0.06 }); }
 }
 function undercroftBats() {
@@ -368,17 +388,17 @@ function undercroftBats() {
   // different beats so the loop turns
   // up-strokes, down-strokes and glides mixed, sizes 0.8x to 1.1x, heads turned three-quarter toward the heroes
   f.bone('swirl');
-  flyBat(f, 3, [178, gy - 372], 76, -0.5, 1.0, { farK: 0.7, turn: 0.6 });
+  flyBat(f, 3, [178, gy - 372], 76, -0.35, 1.0, { farK: 0.62, turn: 1.0, side: true });
   f.bone('swirl');
-  flyBat(f, 2, [318, gy - 452], 70, 0.15, 0.05, { farK: 0.72, turn: 0.8 });
+  flyBat(f, 2, [318, gy - 452], 70, 0.30, 0.05, { farK: 0.62, turn: 1.0, side: true });
   f.bone('swirl');
-  flyBat(f, 4, [452, gy - 360], 84, 0.4, -0.8, { moth: true, farK: 0.75, turn: 0.7 });
+  flyBat(f, 4, [452, gy - 360], 84, 0.55, -0.8, { moth: true, farK: 0.62, turn: 1.0, side: true });
   f.bone('swirl');
-  flyBat(f, 6, [468, gy - 196], 78, -0.3, 0.9, { farK: 0.85, turn: 0.5 });
+  flyBat(f, 6, [468, gy - 196], 78, -0.15, 0.9, { farK: 0.62, turn: 1.0, side: true });
   f.bone('swirl');
-  flyBat(f, 5, [150, gy - 190], 92, 0.25, -1.0, { open: true, farK: 0.78, turn: 0.6 });
+  flyBat(f, 5, [150, gy - 190], 92, 0.40, -1.0, { open: true, farK: 0.62, turn: 1.0, side: true });
   f.bone('swirl');
-  flyBat(f, 1, [306, gy - 270], 100, -0.08, 0.15, { open: true, farK: 0.8, turn: 0.7 });
+  flyBat(f, 1, [306, gy - 270], 100, 0.07, 0.15, { open: true, farK: 0.62, turn: 1.0, side: true });
   return f;
 }
 
