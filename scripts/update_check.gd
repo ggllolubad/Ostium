@@ -16,9 +16,12 @@ var _shown := false
 func _ready() -> void:
 	if OS.has_feature("editor"):
 		return
-	# installed by the itch app (it leaves a receipt beside the exe): the app updates the game itself
-	if FileAccess.file_exists(OS.get_executable_path().get_base_dir().path_join(".itch/receipt.json.gz")):
-		return
+	# installed by the itch app (it leaves a receipt in the install folder): the app updates the game itself.
+	# Windows: the folder holds the exe; macOS: it holds Ostium.app, three levels above Contents/MacOS/Ostium
+	var exe_dir := OS.get_executable_path().get_base_dir()
+	for d in [exe_dir, exe_dir.path_join("../../..").simplify_path()]:
+		if FileAccess.file_exists(String(d).path_join(".itch/receipt.json.gz")):
+			return
 	var mine := PatchNotes.local_builds()
 	if mine.is_empty() or String(mine[0].get("commit", "")) == "":
 		return

@@ -36,7 +36,10 @@ static func open_update(host: Control, newer: Array, mine: String, download: Cal
 	var sub := "A newer build of Ostium was published%s." % ((" on " + when) if when != "" else "")
 	if mine != "":
 		sub += " Yours was built on %s." % nice_date(mine)
-	sub += " Download the new Ostium.exe, close this one and run the new one; saves and settings carry over."
+	if OS.has_feature("macos"):
+		sub += " Download the new Ostium_mac.zip, quit this one and open the new Ostium.app; saves and settings carry over."
+	else:
+		sub += " Download the new Ostium.exe, close this one and run the new one; saves and settings carry over."
 	p._build("A New Build Awaits", sub, newer, "", false)
 	return p
 

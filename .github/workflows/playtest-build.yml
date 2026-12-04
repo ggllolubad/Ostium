@@ -1,7 +1,7 @@
-# Builds the Windows playtest exe on every push to living-ink and publishes it as the
+# Builds the Windows and Mac playtests on every push to living-ink and publishes it as the
 # "playtest-latest" release (one rolling release, replaced each time).
 # Download: the repo's Releases page, "Ostium playtest (latest)", Ostium.exe (or the zip).
-name: Windows playtest build
+name: Playtest build (Windows and Mac)
  
 on:
   push:
@@ -53,10 +53,10 @@ jobs:
           python3 tools/patch_notes.py patch_notes.json "$RUNNER_TEMP/release_notes.md" || {
             echo "::warning::patch notes unavailable for this build"
             echo '{"builds":[]}' > patch_notes.json
-            echo "Download Ostium.exe below and run it (Ostium_playtest.zip has the same exe)." > "$RUNNER_TEMP/release_notes.md"
+            echo "Windows: download Ostium.exe below and run it (Ostium_playtest.zip has the same exe). Mac: download Ostium_mac.zip, unzip it and open Ostium.app." > "$RUNNER_TEMP/release_notes.md"
           }
           # point release-page visitors to itch.io first: the itch app keeps the game up to date by itself
-          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download Ostium.exe below."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
+          { printf '%s\n\n' "**Play on itch.io: https://lemoncarton.itch.io/ostium** (install it with the itch app at https://itch.io/app and it updates itself). Or download below: Ostium.exe for Windows, Ostium_mac.zip for Mac."; cat "$RUNNER_TEMP/release_notes.md"; } > "$RUNNER_TEMP/notes.tmp" && mv "$RUNNER_TEMP/notes.tmp" "$RUNNER_TEMP/release_notes.md"
 
       - name: Import assets
         run: |
@@ -72,7 +72,9 @@ jobs:
             --company-name "Grey Lantern Productions" --product-name Ostium --file-description Ostium \
             --internal-name Ostium --original-filename Ostium.exe --legal-copyright "(c) 2026 Grey Lantern Productions" \
             --file-version "$ver" --product-version "$ver"
-          sed -i "s|^custom_template/release=.*|custom_template/release=\"$RUNNER_TEMP/ostium_template.exe\"|" export_presets.cfg
+          # the first custom_template/release line is the Windows preset's (the macOS preset follows it)
+          sed -i "0,/^custom_template\/release=.*/s||custom_template/release=\"$RUNNER_TEMP/ostium_template.exe\"|" export_presets.cfg
+          grep -n "^custom_template/release" export_presets.cfg
 
       - name: Export Windows build
         run: |
@@ -80,13 +82,21 @@ jobs:
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "Windows Desktop" dist/Ostium.exe
           test -s dist/Ostium.exe
           cd dist && zip -q -9 Ostium_playtest.zip Ostium.exe && ls -la
+
+      # macOS: a universal app (Intel and Apple Silicon) in a zip, ad-hoc signed by Godot's built-in signer. Not
+      # notarized (that needs a paid Apple developer account), so a browser download needs "Open Anyway" once.
+      - name: Export macOS build
+        run: |
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "macOS" dist/Ostium_mac.zip
+          test -s dist/Ostium_mac.zip
+          unzip -l dist/Ostium_mac.zip | tail -3
  
       - name: Publish the rolling release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete playtest-latest --cleanup-tag --yes || true
-          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip patch_notes.json \
+          gh release create playtest-latest dist/Ostium.exe dist/Ostium_playtest.zip dist/Ostium_mac.zip patch_notes.json \
             --target "$GITHUB_SHA" --latest \
             --title "Ostium playtest (latest)" \
             --notes-file "$RUNNER_TEMP/release_notes.md"
@@ -107,5 +117,10 @@ jobs:
           cp "$RUNNER_TEMP/ostium_template.exe" dist/itch/Ostium.exe   # the branded template (icon, version)
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-pack "Windows Desktop" dist/itch/Ostium.pck
           test -s dist/itch/Ostium.pck
-          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" || {
-            echo "::warning::itch.io upload failed (see the butler output above); the GitHub release is unaffected"; exit 0; }
+          v="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          /tmp/butler/butler push dist/itch lemoncarton/ostium:windows-playtest --userversion "$v" || \
+            echo "::warning::itch.io Windows upload failed (see the butler output above); the GitHub release is unaffected"
+          # the Mac app goes up unzipped (Ostium.app with its data inside), so its updates are small too
+          mkdir -p dist/itch_mac && unzip -q -o dist/Ostium_mac.zip -d dist/itch_mac
+          /tmp/butler/butler push dist/itch_mac lemoncarton/ostium:mac-playtest --userversion "$v" || \
+            echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"

@@ -5,7 +5,7 @@ extends RefCounted
 ## the .bak (or a finished .tmp) when the main file is missing or will not parse.
 
 ## Every save path is relative to this folder. Tests point it somewhere else so they never touch a player's saves.
-## Exported Windows builds move it to the player's Saved Games\Ostium on first use (see _settle).
+## Exported Windows and Mac builds move it to a named Ostium folder on first use (see _settle).
 static var dir := "user://"
 static var _settled := false
 
@@ -26,16 +26,20 @@ static func folder() -> String:
 
 ## Saves live where players look for them (Cole, 2026-12-03): %USERPROFILE%\Saved Games\Ostium, the Windows folder
 ## for game saves, instead of AppData\Roaming\Godot\app_userdata\Ostium. The first time, saves are copied over from
-## the old folder (left there untouched as a backup). Only exported Windows builds move; the editor and tests keep
+## the old folder (left there untouched as a backup). On a Mac the same goes for ~/Library/Application Support/Ostium.
+## Only exported Windows and Mac builds move; the editor and tests keep
 ## user://, and a folder that cannot be made or written keeps user:// too.
 static func _settle() -> void:
 	_settled = true
-	if dir != "user://" or not OS.has_feature("windows") or not OS.has_feature("template"):
+	if dir != "user://" or not OS.has_feature("template"):
 		return
-	var home := OS.get_environment("USERPROFILE")
-	if home == "":
+	var target := ""
+	if OS.has_feature("windows") and OS.get_environment("USERPROFILE") != "":
+		target = OS.get_environment("USERPROFILE").path_join("Saved Games").path_join("Ostium")
+	elif OS.has_feature("macos") and OS.get_environment("HOME") != "":
+		target = OS.get_environment("HOME").path_join("Library/Application Support/Ostium")   # the Mac's place for app data
+	if target == "":
 		return
-	var target := home.path_join("Saved Games").path_join("Ostium")
 	if not DirAccess.dir_exists_absolute(target) and DirAccess.make_dir_recursive_absolute(target) != OK:
 		return
 	var probe := target.path_join(".write_test")

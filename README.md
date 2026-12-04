@@ -6,11 +6,14 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 
 **Recommended: [play Ostium on itch.io](https://lemoncarton.itch.io/ostium).** Install it through the [itch app](https://itch.io/app) and it updates itself whenever a new build comes out: no re-downloading, no deleting old copies.
 
-Or download the exe directly: **[Download Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe)** (Windows) and run it. If your browser blocks .exe downloads, use **[Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip)** instead.
+Or download it directly:
+
+- **Windows: [Download Ostium.exe](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium.exe)** and run it. If your browser blocks .exe downloads, use **[Ostium_playtest.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_playtest.zip)** instead.
+- **Mac: [Download Ostium_mac.zip](https://github.com/ggllolubad/ostium/releases/latest/download/Ostium_mac.zip)**, unzip it and open Ostium.app (Intel and Apple Silicon). The app is not notarized by Apple, so the first launch is blocked: open **System Settings > Privacy & Security**, scroll down and click **Open Anyway** beside Ostium (on macOS 14 and older, right-click Ostium.app and choose Open). After that it opens normally.
 
 - It is rebuilt automatically from `living-ink` after every change, so this link is always the newest version.
 - To try every calling and world, turn on **Debug: unlock all** on the doors screen.
-- Saves (progress, the current descent and settings) are in `Saved Games\Ostium` in your Windows user folder; **Settings > Open save folder** opens it. Updates never touch them.
+- Saves (progress, the current descent and settings) are in `Saved Games\Ostium` in your Windows user folder, or `~/Library/Application Support/Ostium` on a Mac; **Settings > Open save folder** opens it. Updates never touch them.
 - Windows may warn that the app is unrecognised; choose "More info", then "Run anyway". To skip that, right-click the downloaded file, choose Properties, tick Unblock, then OK.
 - When a newer build is out, the game says so on the title screen and lists what changed. **Patch notes** on the title screen and the [release page](https://github.com/ggllolubad/ostium/releases/latest) list every build's changes.
 
