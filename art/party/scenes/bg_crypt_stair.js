@@ -28,7 +28,7 @@ const LTS = [[-XW + 0.2, 1.4, 11.4, 0.8, 4.2], [XW - 0.2, 1.4, 14.6, 0.7, 4], [-
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
 const warm = (X, Y, Z) => Math.min(1, 0.22 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
-const STONE = mix(LIME, LIMED, 0.35);
+const STONE = mix(mix(LIME, LIMED, 0.35), '#6e7880', 0.28);   // limestone, a little cool; amber only where the candles reach
 
 // ======================================================================== FAR
 layer('far');
@@ -69,9 +69,15 @@ const side = (sg) => {
   const bays = [[BAYS[4] + RIB + PIL, ZB - 0.3], ...BAYS.slice(1).map((z, i) => [BAYS[i] + RIB + PIL, z - PIL]).reverse()];
   for (const [z0, z1] of bays) for (const y of [0.15, 0.85, 1.55]) {
     const za = z0 + 0.25, zb = z1 - 0.25; if (zb - za < 0.6) continue;
+    const X2 = sg * (XW + 0.4), zc = (za + zb) / 2;
     const q = [P(X, y, za), P(X, y, zb), P(X, y + 0.55, zb), P(X, y + 0.55, za)];
-    raw(`<path d="${p2(q)}" fill="#0b0805" stroke="${INK}" stroke-width="1.2"/>`);
-    raw(C.boneCourse((s, t) => [X - sg * 0.25, y + t, zb - s], zb - za, 0.5, { shade, skulls: [0.6], side: true, dim: 0.4 }));
+    raw(`<path d="${p2(q)}" fill="#0b0805"/>`);
+    // inside the niche: its back face, the far jamb (the side we see into, catching a little light), its ceiling
+    raw(`<path d="${p2([P(X2, y, za), P(X2, y, zb), P(X2, y + 0.55, zb), P(X2, y + 0.55, za)])}" fill="${mix(shade(STONE, X, y, zc), MURK, 0.7)}"/>`);
+    raw(C.boneCourse((s, t) => [X2 - sg * 0.12, y + t, zb - s], zb - za, 0.5, { shade, skulls: [0.6], side: true, dim: 0.45 }));
+    raw(`<path d="${p2([P(X, y, zb), P(X2, y, zb), P(X2, y + 0.55, zb), P(X, y + 0.55, zb)])}" fill="${mix(shade(STONE, X, y, zb), MURK, 0.3)}" stroke="${INK}" stroke-width="0.8"/>`);
+    raw(`<path d="${p2([P(X, y + 0.55, za), P(X2, y + 0.55, za), P(X2, y + 0.55, zb), P(X, y + 0.55, zb)])}" fill="${mix(shade(STONE, X, y, zc), MURK, 0.55)}"/>`);
+    raw(`<path d="${p2(q)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`);
     raw(C.pl([P(X - sg * 0.02, y, za), P(X - sg * 0.02, y, zb)], Math.max(1, K((za + zb) / 2) * 0.03), shade('#5e564a', X, y, (za + zb) / 2), 0.9));   // the shelf's lip
   }
   // a candle niche in one bay of each wall
@@ -105,7 +111,7 @@ for (let i = BAYS.length - 1; i >= 0; i--) {
   for (const sg of [-1, 1]) {
     const x0 = sg * XW, x1 = sg * (XW - PIL);
     // the pilaster: its front face (toward us), its inner face (toward the gallery), its plinth, its impost block
-    raw(cel([P(x1, 0, z), P(x0, 0, z), P(x0, SPR, z), P(x1, SPR, z)], { Z: z, fill: shade(STONE, x1, 1, z), band: 1.2, tex: 'url(#mottle)', texOp: 0.15 }));
+    raw(cel([P(x1, 0, z), P(x0, 0, z), P(x0, SPR, z), P(x1, SPR, z)], { Z: z, fill: mix(shade(STONE, x1, 1, z), MURK, 0.22), band: 1.2, tex: 'url(#mottle)', texOp: 0.15 }));
     raw(cel([P(x1, 0, z), P(x1, 0, z1), P(x1, SPR, z1), P(x1, SPR, z)], { Z: z, fill: shade(mix(STONE, '#2a2218', 0.3), x1, 1, z), band: 1 }) + hatch3((s, t) => [x1, t, z + s], 0, RIB, 0, SPR, 0.8, { op: 0.35 }));
     for (let y = 0.35; y < SPR - 0.2; y += 0.35) raw(C.pl([P(x1, y, z), P(x0, y, z)], 0.8, INK, 0.45));
     raw(cel([P(x1 - sg * 0.08, SPR - 0.2, z - 0.06), P(x0, SPR - 0.2, z - 0.06), P(x0, SPR, z - 0.06), P(x1 - sg * 0.08, SPR, z - 0.06)], { Z: z, fill: shade(mix(LIME, '#e0d4b8', 0.1), x1, SPR, z), band: 1 }));
@@ -131,7 +137,7 @@ raw(C.veils(LTS.map(([X, Y, Z, I, r]) => [X, Y, Z, I, r]), [[0.14, 1.6], [0.12, 
 layer('mid');
 raw(C.candleTree(-4.4, 16.2, shade));   // against the left wall in the far bay, clear of the fighters
 // against the left wall in the far bay: a coffin lid propped; at the right, a few bones fallen from a loculus
-raw(C.lidLeaning(5.6, 15.0, shade));
+raw(C.lidLeaning(5.9, 17.8, (c, X, Y, Z) => mix(shade(c, X, Y, Z), MURK, 0.4)));   // in the far corner, behind the last pilaster, in shadow
 raw(C.boneHeap(-5.3, 17.8, 0.9, 0.24, shade));
 raw(C.pot(4.9, 12.2, 0.22, shade) + C.shards(-4.8, 12.6, shade));
 
@@ -141,7 +147,7 @@ layer('fore');
 {
   const z = 2.2, col = '#16110c';
   for (const sg of [-1, 1]) { const a = P(sg * XW, 0, z), b = P(sg * (XW - PIL - 0.2), SPR, z); raw(`<path d="${p2([[a[0], H + 10], [b[0], H + 10], [b[0], -10], [a[0], -10]])}" fill="${col}"/>`); raw(C.pl([[b[0], -10], [b[0], H + 10]], 2, '#3a3028', 0.6)); }
-  raw(G.edges('#0d0a07', { l: 110, r: 110, t: 40 }));
+  raw(G.edges('#0a0705', { l: 190, r: 190, t: 60, steps: [0.22, 0.24, 0.28, 0.34] }));   // the near walls fade to near-black at the frame's edges, the corners darkest
 }
 raw(C.hangLantern(230, -10, 140, true));
 C.write(OUT, ROOM);

@@ -20,16 +20,18 @@ const { MURK, LIME, LIMED, BONE, WAX, AMBER, RED, IRON, WOOD } = C;
 
 // ---- the structure (metres): side walls at ±XW, the back wall at ZB, the ceiling (joists' underside) at CH; three
 // diaphragm walls DT thick at DZ, each with an arch from pier to pier (piers PW wide), springing at SPR, rising RISE
-const XW = 7.2, ZB = 18.0, CH = 4.4, JD = 0.26, DT = 0.7, PW = 0.95, SPR = 2.1, RISE = 1.5;
+const XW = 7.2, ZB = 18.0, CH = 4.7, JD = 0.26, DT = 1.0, PW = 0.95, SPR = 2.2, RISE = 1.9;   // crowned high, so through each arch the ceiling of the bay behind shows
 const DZ = [4.6, 9.2, 13.8];
 const AX = XW - PW, AR = (AX * AX + RISE * RISE) / (2 * RISE), AC = SPR + RISE - AR;   // the arch's circle
 const AY = X => AC + Math.sqrt(Math.max(0, AR * AR - X * X));
 const archPts = (n = 24) => { const o = [[-AX, 0]]; for (let k = 0; k <= n; k++) { const X = -AX + k / n * 2 * AX; o.push([X, AY(X)]); } o.push([AX, 0]); return o; };
-const LTS = [[0, 1.6, ZB - 0.6, 1.2, 6.5], [-5.4, 1.1, 11.4, 0.9, 4.5], [5.4, 0.5, 11.0, 0.9, 4.5], [-XW + 0.2, 1.4, 16.0, 0.5, 3.5], [XW - 0.2, 1.4, 16.0, 0.5, 3.5]];
+const LTS = [[0, 1.6, ZB - 0.6, 1.2, 6.5], [-5.4, 1.1, 11.4, 0.9, 4.5], [6.2, 0.5, 11.4, 0.9, 4.5], [-XW + 0.2, 1.4, 16.0, 0.5, 3.5], [XW - 0.2, 1.4, 16.0, 0.5, 3.5]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
 const warm = (X, Y, Z) => Math.min(1, 0.22 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
-const STONE = mix(LIME, LIMED, 0.35), OAK = '#5a4028';
+const STONE = mix(mix(LIME, LIMED, 0.35), '#6e7880', 0.28), OAK = '#5a4028';
+// each plane further back a step darker (depth), so the diaphragms read as walls one behind another
+const depth = (col, Z) => mix(col, MURK, Math.min(0.55, Math.max(0, (Z - 4.6) / 13.4) * 0.55));
 
 // ======================================================================== FAR
 layer('far');
@@ -38,12 +40,12 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 // joists run along the hall (from one diaphragm to the next), the boards across them; seen from below
 const ceilingBay = (z0, z1) => {
   const at = (s, t) => [-XW + s, CH + JD, z1 - t];
-  raw(`<path d="${pp([at(0, 0), at(2 * XW, 0), at(2 * XW, z1 - z0), at(0, z1 - z0)])}" fill="${shade(mix(OAK, '#2a1e12', 0.4), 0, CH, (z0 + z1) / 2)}"/>`);
+  raw(`<path d="${pp([at(0, 0), at(2 * XW, 0), at(2 * XW, z1 - z0), at(0, z1 - z0)])}" fill="${depth(C.lit(mix(OAK, '#2a1e12', 0.2), Math.max(0.42, warm(0, CH, (z0 + z1) / 2)), 0), z0)}"/>`);
   for (let t = 0.35; t < z1 - z0; t += 0.35) raw(C.pl([P(...at(0, t)), P(...at(2 * XW, t))], Math.max(0.5, K(z1 - t) * 0.006), INK, 0.55));   // the boards' joints
   // the joists: square oak beams under the boards, their sides lit on the side toward the hall's middle
   for (let X = -XW + 0.6; X <= XW - 0.5; X += 1.1) {
     const side = X < 0 ? 1 : -1, xa = X - 0.13, xb = X + 0.13;
-    raw(`<path d="${pp([[xa, CH, z1], [xb, CH, z1], [xb, CH, z0], [xa, CH, z0]])}" fill="${shade(OAK, X, CH, (z0 + z1) / 2)}" stroke="${INK}" stroke-width="0.8"/>`);
+    raw(`<path d="${pp([[xa, CH, z1], [xb, CH, z1], [xb, CH, z0], [xa, CH, z0]])}" fill="${depth(C.lit(OAK, Math.max(0.5, warm(X, CH, (z0 + z1) / 2)), 0), z0)}" stroke="${INK}" stroke-width="0.8"/>`);
     const xs = side > 0 ? xb : xa; raw(`<path d="${pp([[xs, CH, z1], [xs, CH + JD, z1], [xs, CH + JD, z0], [xs, CH, z0]])}" fill="${shade(mix(OAK, '#1a120a', 0.45), X, CH, (z0 + z1) / 2)}" stroke="${INK}" stroke-width="0.6"/>`);
     raw(C.pl([P(X - 0.06, CH, z1), P(X - 0.06, CH, z0)], 0.8, '#8a6a48', 0.35));
   }
@@ -53,7 +55,7 @@ const ceilingBay = (z0, z1) => {
   const at = (s, t) => [-XW + s, t, ZB];
   const apse = G.arch(-2.0, 2.0, 1.9, 'round', { n: 14 });
   const tombs = [[-6.2, -3.4], [3.4, 6.2]].map(([a, b]) => G.arch(a, b, 1.3, 'round', { n: 10 }));
-  raw(G.holedWall(ZB, -XW, XW, 0, CH + JD, [apse, ...tombs], shade(STONE, 0, 1.6, ZB), { ash: { scale: 0.62, vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.25, shadeOp: 0.25 }));
+  raw(G.holedWall(ZB, -XW, XW, 0, CH + JD, [apse, ...tombs], depth(shade(STONE, 0, 1.6, ZB), ZB), { ash: { scale: 0.62, vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.25, shadeOp: 0.25 }));
   // the apse: its back wall (a half-round seen flat), painted with a faded cross; its arch ring and soffit
   { const back = apse.map(([x, y]) => [x * 0.86, y * 0.97, ZB + 1.1]); raw(`<path d="${pp(back)}" fill="${shade(mix(STONE, '#4a3a2a', 0.3), 0, 1.6, ZB + 1)}" stroke="${INK}" stroke-width="1"/>`);
     raw(G.soffit(apse, ZB, ZB + 1.1, shade(mix(LIMED, '#2a2218', 0.2), 0, 2.4, ZB)) + G.ring(apse, ZB - 0.03, 0.3, shade(mix(LIME, '#d8ccb0', 0.15), 0, 2.4, ZB), { v: 0.26 }));
@@ -70,17 +72,34 @@ for (const sg of [-1, 1]) {
   { const cz = 16.0, o = G.arch(cz - 0.35, cz + 0.35, 1.55, 'round', { n: 6 }).map(([z, y]) => P(X, Math.max(1.2, y), z)); raw(`<path d="${p2(o)}" fill="#0e0a07" stroke="${INK}" stroke-width="1.2"/>`); const c = P(X - sg * 0.1, 1.21, cz); raw(C.candle(c[0], c[1], K(cz) * 0.14, K(cz) * 0.03, { Z: cz }) + glow(c[0], c[1] - 8, 80, 60, AMBER, 0.3) + S.soot((s, t) => [X - sg * 0.01, t, cz + 0.4 - s], 0, 0.8, 1.7, 2.5, { op: 0.4 })); }
   { const q = [P(X, 1.0, 14.9), P(X, 1.0, 15.2), P(X, 1.9, 15.2), P(X, 1.9, 14.9)].map(p => p); const L = (s, t) => [X, t, s]; const r = [P(...L(14.7, 1.0)), P(...L(15.5, 1.0)), P(...L(15.5, 1.9)), P(...L(14.7, 1.9))]; raw(cel(r, { Z: 15, fill: shade('#3a3632', X, 1.4, 15), band: 1.2 })); }
 }
+// the voussoir ring of a diaphragm's arch: equal stones fanning from the arch circle's centre, a taller keystone at
+// the crown, a mortar backing so no gap shows through, drawn on the wall's face
+const ringStones = (z, col) => {
+  const D = 0.34, a0 = Math.asin(AX / AR), N = 15; let s = '';
+  const at = (ang, r) => P(Math.sin(ang) * r, AC + Math.cos(ang) * r, z - 0.02);
+  const band = []; for (let k = 0; k <= 30; k++) band.push(at(-a0 + k / 30 * 2 * a0, AR)); for (let k = 30; k >= 0; k--) band.push(at(-a0 + k / 30 * 2 * a0, AR + D));
+  s += `<path d="${p2(band)}" fill="${mix(col, INK, 0.6)}"/>`;
+  for (let k = 0; k < N; k++) { const u0 = -a0 + k / N * 2 * a0, u1 = -a0 + (k + 1) / N * 2 * a0, g = 0.004, key = k === (N - 1) / 2, d = key ? D * 1.25 : D;
+    s += cel([at(u0 + g, AR), at(u1 - g, AR), at(u1 - g, AR + d), at(u0 + g, AR + d)], { Z: z, fill: tone(col, 0.1), band: 1, tex: 'url(#mottle)', texOp: 0.12 }); }
+  s += C.pl(Array.from({ length: 31 }, (_, k) => at(-a0 + k / 30 * 2 * a0, AR + 0.02)), Math.max(1, K(z) * 0.014), '#f0e4c8', 0.35);
+  return s;
+};
 // ---- the diaphragm walls, far to near: each a solid wall across the hall with its arch cut through, the arch's
 // soffit (the underside, as thick as the wall), its voussoir ring, the piers' impost blocks; the ceiling bay in front
 for (let i = DZ.length - 1; i >= 0; i--) {
   const z = DZ[i], op = archPts();
   if (i < DZ.length - 1) ceilingBay(z + DT, DZ[i + 1]);
-  raw(G.holedWall(z, -XW, XW, 0, CH + JD, [op], shade(mix(STONE, '#d0c4a8', 0.06), 0, 2.6, z), { ash: { scale: 0.62, vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.0, shadeOp: 0 }));
-  raw(G.soffit(op, z, z + DT, shade(mix(STONE, '#2a2218', 0.3), 0, SPR + RISE, z)));
-  raw(G.ring(op, z - 0.03, 0.42, shade(mix(LIME, '#d8ccb0', 0.12), 0, SPR + RISE, z), { v: 0.24 }));
+  raw(G.holedWall(z, -XW, XW, 0, CH + JD, [op], depth(shade(mix(STONE, '#d0c4a8', 0.06), 0, 2.6, z), z), { ash: { scale: [0.7, 0.56, 0.46][i], vary: 0.2, mortar: 0.62, lost: 0, spall: 0.1 }, shadeH: 0.0, shadeOp: 0 }));
+  // the soffit: the arch's underside, as deep as the wall is thick, lit from the candles below; its far edge a hard
+  // dark line where it meets the plane behind, its voussoir joints running back through it
+  { const cur = op.slice(1, -1), fr = cur.map(([x, y]) => P(x, y, z)), bk = cur.map(([x, y]) => P(x, y, z + DT)), col = depth(shade(mix(STONE, '#e0d4b8', 0.12), 0, SPR, z), z);
+    raw(`<path d="${p2([...fr, ...bk.slice().reverse()])}" fill="${col}"/>`);
+    for (let k = 1; k < cur.length - 1; k += 2) raw(C.pl([fr[k], bk[k]], 0.8, INK, 0.5));
+    raw(C.pl(bk, Math.max(1.4, K(z) * 0.03), '#0a0705', 0.85)); }
+  raw(ringStones(z, depth(shade(mix(LIME, '#d8ccb0', 0.12), 0, SPR + RISE, z), z)));
   // the piers' inner faces (the arch's jambs, seen in depth) and an impost block where the arch springs
   for (const sg of [-1, 1]) { const x = sg * AX;
-    raw(cel([P(x, 0, z), P(x, 0, z + DT), P(x, SPR, z + DT), P(x, SPR, z)], { Z: z, fill: shade(mix(STONE, '#2a2218', 0.35), x, 1, z), band: 1 }) + hatch3((s, t) => [x, t, z + s], 0, DT, 0, SPR, 0.8, { op: 0.35 }));
+    raw(cel([P(x, 0, z), P(x, 0, z + DT), P(x, SPR, z + DT), P(x, SPR, z)], { Z: z, fill: depth(mix(shade(mix(STONE, '#2a2218', 0.35), x, 1, z), MURK, 0.25), z), band: 1 }) + hatch3((s, t) => [x, t, z + s], 0, DT, 0, SPR, 0.8, { op: 0.35 }));
     raw(cel([P(x + sg * 0.2, SPR - 0.2, z - 0.06), P(x - sg * 0.12, SPR - 0.2, z - 0.06), P(x - sg * 0.12, SPR, z - 0.06), P(x + sg * 0.2, SPR, z - 0.06)].map(q => q), { Z: z, fill: shade(mix(LIME, '#e0d4b8', 0.1), x, SPR, z), band: 1 }));
     raw(cel([P(sg * XW, 0, z - 0.05), P(x - sg * 0.1, 0, z - 0.05), P(x - sg * 0.1, 0.25, z - 0.05), P(sg * XW, 0.25, z - 0.05)], { Z: z, fill: shade(mix(STONE, '#2a2218', 0.2), x, 0.1, z), band: 1 })); }
   // the joists' ends resting on the wall's top, a stone string course under them
@@ -92,7 +111,7 @@ ceilingBay(1.0, DZ[0]);
   raw(G.flags(-XW, XW, 1.2, ZB, '#4a4238', { size: 0.95, cracks: 3, vary: 0.12, fog: (c, Z) => shade(c, 0, 0, Z) }));
   for (const [X, Z, k] of [[-1.3, 15.6, 'cross'], [0, 15.6, 'seal'], [1.3, 15.6, 'cross']]) raw(C.graveSlab(X, Z, 1.0, 1.9, k, shade));
   { const g = [P(2.8, 0.006, 12.0), P(3.4, 0.006, 12.0), P(3.4, 0.006, 12.6), P(2.8, 0.006, 12.6)]; raw(`<path d="${p2(g)}" fill="#0a0806" stroke="${INK}" stroke-width="1.4"/>`); for (let k = 1; k < 5; k++) raw(C.pl([P(2.8 + k * 0.12, 0.007, 12.0), P(2.8 + k * 0.12, 0.007, 12.6)], 2, IRON)); }
-  raw(C.pool(0, ZB - 0.8, 3.4, AMBER, 0.1) + C.pool(-5.4, 11.4, 2.2, AMBER) + C.pool(5.4, 11.0, 2.2, AMBER));
+  raw(C.pool(0, ZB - 0.8, 3.4, AMBER, 0.1) + C.pool(-5.4, 11.4, 2.2, AMBER) + C.pool(6.2, 11.4, 2.2, AMBER));
   raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.6, { op: 0.3, cross: true }));
 }
 raw(C.altar(0, ZB - 0.4, shade));
@@ -101,13 +120,14 @@ raw(C.veils(LTS, [[0.12, 1.6], [0.1, 1.1], [0.08, 0.75]]));
 // ======================================================================== MID
 layer('mid');
 // the votive candle rack against the left wall; the sexton's corner against the right, his candle ends burning
-raw(C.rack(-5.6, 11.6, shade));
-raw(C.spade(6.8, 12.4, shade) + C.sacks(6.0, 12.0, shade) + C.cart(4.8, 11.6, shade) + C.cage(6.2, 10.6, shade));
-{ const c = P(5.4, 0, 11.0), k = K(11.0); raw(glow(c[0], c[1] - k * 0.2, k * 1.0, k * 0.6, AMBER, 0.35)); for (const [dx, h] of [[-0.12, 0.16], [0.0, 0.24], [0.1, 0.12], [0.2, 0.19]]) { const q = P(5.4 + dx, 0, 11.0 + dx * 0.4); raw(C.candle(q[0], q[1], k * h, k * 0.035, { Z: 11 })); } }
+const quiet = (c, X, Y, Z) => mix(shade(c, X, Y, Z), MURK, 0.3);
+raw(C.rack(-6.0, 12.4, quiet));
+raw(C.spade(7.0, 12.8, quiet) + C.sacks(6.6, 12.4, quiet) + C.cart(5.9, 12.0, quiet) + C.cage(6.7, 11.0, quiet));
+{ const c = P(6.2, 0, 11.4), k = K(11.4); raw(glow(c[0], c[1] - k * 0.2, k * 1.0, k * 0.6, AMBER, 0.35)); for (const [dx, h] of [[-0.12, 0.16], [0.0, 0.24], [0.1, 0.12], [0.2, 0.19]]) { const q = P(6.2 + dx, 0, 11.4 + dx * 0.4); raw(C.candle(q[0], q[1], k * h, k * 0.035, { Z: 11.4 })); } }
 
 // ======================================================================== FORE
 layer('fore');
-raw(G.edges('#0d0a07', { l: 110, r: 110, t: 30 }));
+raw(G.edges('#0a0705', { l: 190, r: 190, t: 50, steps: [0.22, 0.24, 0.28, 0.34] }));
 raw(C.cornerWeb(100, 0, 110, 1) + C.cornerWeb(W - 100, 0, 100, -1));
 raw(C.hangLantern(W - 250, -10, 130, true));
 C.write(OUT, ROOM);
