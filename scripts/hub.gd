@@ -24,6 +24,7 @@ var panel_spot := ""       # the hotspot that opens this room's panel (lessons p
 const GARTH := "res://assets/art/hub/garth/"
 const INT := "res://assets/art/hub/int/"
 const SKY_H := 1400.0
+const DISCORD_INVITE := "https://discord.gg/xHvkPQNhpN"   # permanent invite to the Ostium server (2026-12-04)
 const ROOM_NAMES := {"smithy": "the Smithy", "infirmarium": "the Infirmarium", "almonry": "the Almonry", "cellarium": "the Cellarium",
 	"sacristy": "the Sacristy", "scriptorium": "the Scriptorium", "chapter": "the Chapter House", "guesthouse": "the Guesthouse"}
 const ROOM_OF := {"undercroft": "smithy", "infirmarium": "infirmarium", "almonry": "almonry", "cellarium": "cellarium",
@@ -971,6 +972,11 @@ func _title_ui() -> void:
 		var b := ShopPanel.make_button(it[0], Vector2(620, y), Vector2(360, 64), it[1], 26)
 		title_ui.add_child(b)
 		y += step
+	# the community server, set apart from the menu in the lower right (Cole, 2026-12-04); opens in the browser
+	var dc := ShopPanel.make_button("Join the Discord", Vector2(1600 - 56 - 250, 1000 - 56 - 54), Vector2(250, 54),
+		func(): OS.shell_open(DISCORD_INVITE), 20)
+	dc.tooltip_text = "The Ostium community: bug reports, feedback, co-op partners and every build's patch notes"
+	title_ui.add_child(dc)
 	for c in title_ui.get_children():
 		c.modulate.a = 0.0
 		c.create_tween().tween_property(c, "modulate:a", 1.0, 1.4)

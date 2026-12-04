@@ -71,6 +71,14 @@ func _initialize() -> void:
 		print("saved ", out)
 		quit()
 		return
+	if mode == "title":
+		# the title screen as a player first sees it, after the fade-in
+		for k in 150:
+			await process_frame
+		root.get_texture().get_image().save_png(out)
+		print("saved ", out)
+		quit()
+		return
 	if mode == "hub":
 		# ROAD=n: the first n worlds on the road are cleared (in the test save folder, removed afterwards)
 		var n := int(OS.get_environment("ROAD")) if OS.get_environment("ROAD") != "" else 4
