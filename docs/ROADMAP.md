@@ -37,10 +37,16 @@ Decisions still open are under "Open questions".
 - [ ] No dominant deck, no dead cards (redesign plan exit criteria); card list locked at the end
 
 ## 4. Animations
-- [ ] Per-calling motion sets in Godot bone rigs: idle, attack, hit and cast exist in basic form; build per-card timing and effects (Claude)
-- [ ] Card effects: element impacts, block, buffs and debuffs, Conjunctions (Claude)
-- [ ] Enemy intents and abilities animated, rulers' signature moves (Claude)
-- [ ] The Elementalist's hand sign changes with attunement (Claude)
+- [x] Keyframed motion engine for the Living Ink rigs: clips in data, leg IK, cloth trailing, levelled and floor-standing props, per-clip draw order, impact and release timing (docs/ANIMATION.md) (Claude, 2026-12-04)
+- [x] Per-calling motion sets: each calling has its own idle, Death's Door idle, hit, heavy hit, death, step and 6 to 9 action clips; paths share their calling's set (Claude, 2026-12-04)
+- [x] Every card routed to a clip of its calling by what it does and whom it targets; effects timed to the clip (melee on impact, flasks, bolts, sand and light thrown on release, flurries on each hit) (Claude, 2026-12-04)
+- [x] Foe archetype sets by body plan (humanoid, beast, flier, coil, mass) on every foe rig; intents routed the same way (Claude, 2026-12-04)
+- [x] The Elementalist's sign turns over when his course changes (Claude, 2026-12-04)
+- [ ] Cole's review of the hero motions in a build; second pass on his notes (Cole, then Claude)
+- [ ] Rulers' signature moves: a set of their own for each world's rulers and elites (Claude)
+- [ ] Per-card exceptions where the slot rule picks badly (data/motions/cards.json) (Claude)
+- [ ] Two-handed holds by arm IK (Executioner, Doomsayer and Chronomancer staffs) (Claude)
+- [ ] Conjunction effects: a signature effect per course pair (Claude)
 
 ## 5. Sound
 - [ ] Sound effects for cards, hits, elements, UI, map and hub (sourcing plan to be agreed with Cole: library, commissioned or generated)

@@ -845,8 +845,10 @@ func _place(u: Dictionary, cx: float, animate: bool) -> void:
 	cx = 800.0 + (cx - 800.0) * 0.86  # the scaled board crops its edges; draw the lines in a little
 	var p := Vector2(cx - v.size.x / 2, FEET_Y - v.feet_y())
 	if animate:
+		if v.position.distance_to(p) > 8.0:
+			v.play_step()
 		var tw := v.create_tween()
-		tw.tween_property(v, "position", p, 0.25).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(v, "position", p, 0.3).set_trans(Tween.TRANS_SINE)
 	else:
 		v.position = p
 
@@ -2036,7 +2038,7 @@ func _play_events() -> void:
 				if v != null:
 					if ev.n > 0:
 						_float(v, "-%d" % ev.n, UiStyle.RED_D, 30, 40)
-						v.play_hit()
+						v.play_hit(ev.n >= 12 or ev.n * 3 >= max(1, int(v.max_hp)))
 						Vfx.blood(fx_layer, v.position + v.body_point(), clamp(8 + ev.n, 10, 40))
 						if ev.n >= 15:
 							Vfx.shake(field, 7.0, 0.25)
@@ -2095,8 +2097,10 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.blood(fx_layer, v.position + v.body_point(), 50)
 					unit_views.erase(ev.unit)
+					var fall := v.play_death()   # the knees go and the body sinks while it fades
 					var tw := v.create_tween()
-					tw.tween_property(v, "modulate", Color(1, 1, 1, 0), 0.5)
+					tw.tween_interval(fall * 0.45)
+					tw.tween_property(v, "modulate", Color(1, 1, 1, 0), 0.5 + fall * 0.35)
 					tw.tween_callback(v.queue_free)
 				await get_tree().create_timer(0.4).timeout
 				_layout_units()
@@ -2274,8 +2278,20 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		for f in it.get("fx", []):
 			if f.t == "apply":
 				elem = f.e
+	# a unit with a motion set plays the card's own motion and its effect travels the way the motion throws it
+	var res: Dictionary = {}
+	if ev.has("card"):
+		res = v.play_card(ev.card)
+	elif v.mp != null:
+		res = v.play_clip(_intent_slot(ev.get("intent", {})))
+	if not res.is_empty() and String(res.fx) != "":
+		_act_sound(ev, v, kind, effect, elem)
+		await _motion_fx(res, v, targets, effect, elem)
+		return
 	var strike := v.play_action(kind)
 	_act_sound(ev, v, kind, effect, elem)
+	if not res.is_empty():
+		strike = float(res.impact) / 0.8
 	await get_tree().create_timer(strike * 0.8).timeout
 	var from := v.position + v.hand_point()
 	for tv in targets:
@@ -2304,6 +2320,112 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 				if elem != "":
 					Vfx.element(fx_layer, to, elem)
 	await get_tree().create_timer(0.22).timeout
+
+## The slot a foe's intent plays from its motion set.
+func _intent_slot(it: Dictionary) -> String:
+	var tg := String(it.get("target", "front"))
+	match String(it.get("kind", "attack")):
+		"attack":
+			if tg == "all_heroes":
+				return "sweep"
+			var n := 0
+			for f in it.get("fx", []):
+				if String(f.get("t", "")) == "dmg":
+					n = max(n, int(f.get("n", 0)))
+			return "heavy" if n >= 12 else "strike"
+		"heal":
+			return "aid"
+		"defend":
+			return "guard" if tg == "self" else "protect"
+		"buff", "charge":
+			return "self" if tg == "self" else "aid"
+		"summon":
+			return "focus"
+	return "sweep" if tg == "all_heroes" else "hex"
+
+## Effects for a keyframed motion: timed to the clip's impact (or the moment a thrown thing leaves the hand), and
+## shaped by how the clip delivers it (data/motions/*.json "fx").
+func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem: String) -> void:
+	var fx: String = res.fx
+	var col: Color = Vfx.EL.get(elem, Color("c8b8e8")) if elem != "" else UiStyle.CREAM
+	var thrown := fx.begins_with("flask") or fx.begins_with("bolt") or fx.begins_with("sand") or fx.begins_with("light") or fx == "wave"
+	var t0 := 0.0
+	if thrown:
+		await get_tree().create_timer(float(res.release)).timeout
+		t0 = float(res.release)
+		var from := v.position + v.hand_point()
+		var first: UiUnit = targets[0] if not targets.is_empty() else null
+		if first != null:
+			var to: Vector2 = first.position + first.body_point()
+			Sfx.play("projectile", {"pos": from})
+			match fx:
+				"flask", "flask_high", "flask_ally":
+					await Vfx.thrown(fx_layer, from, to, v.held_texture("flask"), 0.42 if fx == "flask" else 0.55, 90.0 if fx == "flask" else 190.0)
+				"bolt", "bolt_big":
+					if elem == "lightning":
+						Vfx.bolt(fx_layer, from, to, col)
+						await get_tree().create_timer(0.08).timeout
+					else:
+						await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
+				"sand", "sand_big", "sand_wave":
+					await Vfx.sand(fx_layer, from, to, 0.3)
+				"light", "light_big", "light_wave":
+					await Vfx.light(fx_layer, from, to, 0.24)
+				_:
+					await Vfx.projectile(fx_layer, from, to, col)
+	else:
+		# melee: the blow lands on the clip's impact; a flurry lands on each of its hits
+		var hits: Array = res.get("hits", [])
+		if hits.size() > 1:
+			for i in hits.size():
+				await get_tree().create_timer(max(0.0, float(hits[i]) - t0)).timeout
+				t0 = float(hits[i])
+				for tv in targets:
+					Vfx.pierce(fx_layer, tv.position + tv.body_point() + Vector2(0, randf_range(-24, 24)), col, v.facing)
+			_motion_impact(fx, v, targets, effect, elem, col, true)
+			await get_tree().create_timer(0.22).timeout
+			return
+		await get_tree().create_timer(float(res.impact)).timeout
+	_motion_impact(fx, v, targets, effect, elem, col, false)
+	await get_tree().create_timer(0.22).timeout
+
+func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem: String, col: Color, quiet: bool) -> void:
+	for tv in targets:
+		var to: Vector2 = tv.position + tv.body_point()
+		match effect:
+			"shield":
+				Vfx.shield(fx_layer, to)
+				continue
+			"heal":
+				Vfx.heal(fx_layer, to)
+				continue
+			"buff":
+				Vfx.buff(fx_layer, to, UiStyle.GOLD)
+				continue
+			"dread":
+				Vfx.stress(fx_layer, to)
+		match fx:
+			"pierce":
+				if not quiet:
+					Vfx.pierce(fx_layer, to, col, v.facing)
+			"melee":
+				Vfx.slash(fx_layer, to, col, v.facing, true)
+			"flask", "flask_high", "flask_ally":
+				Vfx.shatter(fx_layer, to)
+			"hex", "hex_all":
+				Vfx.hex_mark(fx_layer, to, col if elem != "" else Color("9a7ab8"))
+			"sand", "sand_big", "sand_wave":
+				Vfx.ring(fx_layer, to, Color("e8d6a0"), 8, 80 if fx == "sand_big" else 60, 0.5, 4)
+			"light", "light_big", "light_wave":
+				Vfx.ring(fx_layer, to, UiStyle.GOLD, 10, 90 if fx == "light_big" else 66, 0.45, 5)
+			"ward":
+				Vfx.shield(fx_layer, to)
+			"buff":
+				Vfx.buff(fx_layer, to, UiStyle.GOLD)
+			"heal":
+				Vfx.heal(fx_layer, to)
+		if elem != "" and effect in ["hit", "spell", "dread"]:
+			Vfx.element(fx_layer, to, elem, fx.ends_with("_big"))
 
 func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := false) -> void:
 	# numbers are stamped over an ink blot; words (statuses, elements, what a unit does) ride on a strip of parchment

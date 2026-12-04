@@ -11,6 +11,10 @@ var tex := {}            # layer name -> Texture2D
 var layer_tex := {}      # layer name -> [texture, pos] after variant swaps
 var order: Array = []    # layers sorted by z
 var angles := {}
+var shifts := {}         # bone -> Vector2: a bone moved in its parent's space (the pelvis dropping into a crouch)
+var hide_layers := {}       # layer name -> true: not drawn for now (a flask that has left the hand)
+var z_over := {}         # layer name -> z: a motion's own draw order (a far arm crossing the face on a throw)
+var _z_key := ""
 var offset := Vector2.ZERO
 var base_offset := Vector2.ZERO   # shifts the canvas so the ink sits at the view's top-left
 var lean := 0.0
@@ -69,7 +73,8 @@ func bone_xform(b: String, cache: Dictionary) -> Transform2D:
 		var pt := Transform2D.IDENTITY if parent == null else bone_xform(String(parent), cache)
 		var a := deg_to_rad(float(angles.get(b, 0.0)))
 		var p := Vector2(bd.pivot[0], bd.pivot[1])
-		t = pt * Transform2D(0.0, p) * Transform2D(a, Vector2.ZERO) * Transform2D(0.0, -p)
+		var sh: Vector2 = shifts.get(b, Vector2.ZERO)
+		t = pt * Transform2D(0.0, p + sh) * Transform2D(a, Vector2.ZERO) * Transform2D(0.0, -p)
 	cache[b] = t
 	return t
 
@@ -96,14 +101,41 @@ func _under(b: String, list: Array) -> bool:
 		cur = B[cur].parent if B.has(cur) else null
 	return false
 
+## Re-sorts the layers when a motion asks for its own draw order (and back when it ends).
+func _sort_layers() -> void:
+	var k := str(z_over)
+	if k == _z_key:
+		return
+	_z_key = k
+	order = rig.layers.duplicate()
+	order.sort_custom(func(a, b): return float(z_over.get(a.name, a.z)) < float(z_over.get(b.name, b.z)))
+
+## Rig-space position of a bone's pivot under the current pose (no root transform).
+func pivot_now(b: String, cache: Dictionary) -> Vector2:
+	var B: Dictionary = rig.bones
+	if not B.has(b):
+		return Vector2.ZERO
+	return bone_xform(b, cache) * Vector2(B[b].pivot[0], B[b].pivot[1])
+
+## Accumulated rotation of a bone (its own and every parent's), in radians.
+func world_angle(b: String) -> float:
+	var B: Dictionary = rig.bones
+	var a := 0.0
+	var cur: Variant = b
+	while cur != null and B.has(cur):
+		a += deg_to_rad(float(angles.get(cur, 0.0)))
+		cur = B[cur].parent
+	return a
+
 func _draw() -> void:
 	if rig.is_empty():
 		return
+	_sort_layers()
 	var root := _root()
 	var cache := {}
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
-		if lt.is_empty() or lt[0] == null:
+		if lt.is_empty() or lt[0] == null or hide_layers.has(l.name):
 			continue
 		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
 			continue

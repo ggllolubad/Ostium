@@ -215,3 +215,80 @@ static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
 		tw.tween_property(node, "position", base + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * k, 0.03)
 	tw.tween_property(node, "position", base, 0.03)
 
+
+
+# ------------------------------------------------------------------ for the keyframed motions (2026-12-04)
+## A held thing thrown in an arc, turning as it flies (the Alchemist's flask); awaitable. Falls back to a dot.
+static func thrown(layer: Node, from: Vector2, to: Vector2, tex: Texture2D, dur := 0.45, height := 110.0) -> void:
+	var n := Sprite2D.new()
+	n.texture = tex if tex != null else DOT
+	n.scale = Vector2(0.55, 0.55) if tex != null else Vector2(0.8, 0.8)
+	n.position = from
+	layer.add_child(n)
+	var spin := 4.0 * signf(to.x - from.x + 0.01)
+	var tw := n.create_tween()
+	tw.tween_method(func(t):
+		n.position = from.lerp(to, t) + Vector2(0, -4.0 * height * t * (1.0 - t))
+		n.rotation = spin * t * TAU * 0.5, 0.0, 1.0, dur)
+	tw.tween_callback(n.queue_free)
+	await n.get_tree().create_timer(dur).timeout
+
+## Glass bursting on a target.
+static func shatter(layer: Node, pos: Vector2) -> void:
+	burst(layer, pos, Color(0.85, 0.95, 0.9, 0.95), {"amount": 18, "vmin": 90.0, "vmax": 300.0, "life": 0.45, "smin": 0.06, "smax": 0.16, "gravity": Vector2(0, 700), "spread": 180.0})
+
+## A thrust: a hard straight streak through the target and a spark where it lands.
+static func pierce(layer: Node, pos: Vector2, col: Color, facing: float) -> void:
+	var l := Line2D.new()
+	l.points = PackedVector2Array([Vector2(-facing * 90, 0), Vector2(facing * 40, 0)])
+	l.width = 5.0
+	var wc := Curve.new()
+	wc.add_point(Vector2(0, 0.05))
+	wc.add_point(Vector2(0.8, 1))
+	wc.add_point(Vector2(1, 0.2))
+	l.width_curve = wc
+	l.default_color = col
+	l.position = pos + Vector2(0, -12)
+	layer.add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "modulate:a", 0.0, 0.22)
+	_free_after(l, 0.3)
+	burst(layer, pos + Vector2(facing * 20, -12), Color("f6e6c0"), {"amount": 10, "vmin": 60.0, "vmax": 200.0, "life": 0.25, "smin": 0.05, "smax": 0.14, "dir": Vector2(facing, 0), "spread": 50.0, "gravity": Vector2(0, 200)})
+
+## A curse taking hold: a ring of needle marks closing on the target.
+static func hex_mark(layer: Node, pos: Vector2, col: Color) -> void:
+	var n := Node2D.new()
+	n.position = pos
+	layer.add_child(n)
+	for i in 8:
+		var l := Line2D.new()
+		var a := TAU * i / 8.0
+		var d := Vector2(cos(a), sin(a) * 0.6)
+		l.points = PackedVector2Array([d * 18.0, d * 34.0])
+		l.width = 3.0
+		l.default_color = col
+		n.add_child(l)
+	n.scale = Vector2(2.4, 2.4)
+	var tw := n.create_tween().set_parallel(true)
+	tw.tween_property(n, "scale", Vector2(0.6, 0.6), 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(n, "rotation", 1.2, 0.45)
+	tw.tween_property(n, "modulate:a", 0.0, 0.5).set_delay(0.15)
+	_free_after(n, 0.6)
+	burst(layer, pos, Color("2b1d2e", 0.9), {"amount": 16, "radial": -180.0, "vmin": 0.0, "vmax": 10.0, "emit_r": 60.0, "life": 0.45, "smax": 0.5, "gravity": Vector2.ZERO})
+
+## Sand streaming from the Oracle's glass to the target; awaitable.
+static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3) -> void:
+	await projectile(layer, from, to, Color("e8d6a0"), dur)
+
+## A beam of gold light from an open palm; awaitable.
+static func light(layer: Node, from: Vector2, to: Vector2, dur := 0.24) -> void:
+	var l := Line2D.new()
+	l.points = PackedVector2Array([from, from])
+	l.width = 10.0
+	l.default_color = Color(1.0, 0.88, 0.55, 0.85)
+	layer.add_child(l)
+	var tw := l.create_tween()
+	tw.tween_method(func(t): l.points = PackedVector2Array([from, from.lerp(to, t)]), 0.0, 1.0, dur)
+	tw.tween_property(l, "modulate:a", 0.0, 0.25)
+	_free_after(l, dur + 0.3)
+	await l.get_tree().create_timer(dur).timeout
