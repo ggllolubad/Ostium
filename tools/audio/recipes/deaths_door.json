@@ -235,5 +235,9 @@
  "tail": 0.2,
  "max_len": 1.8,
  "fade_out": 0.3,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "deaths_door_03"
+ ]
 }

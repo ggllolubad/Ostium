@@ -1969,7 +1969,7 @@ func _card_play_fx(a: Dictionary) -> void:
 	if v == null or not Data.CARDS.has(a.card):
 		return
 	# the card's sound goes with the card rising over its hero, a beat before the hero moves (see _act_sound)
-	Sfx.play("card." + String(a.card), {"pos": _unit_pos(v)})
+	Sfx.play("card." + String(a.card), {"pos": _unit_pos(v), "delay": 0.1})   # clear of ordo.commit on the first card
 	_card_sounded = String(a.card)
 	var k := 0.56
 	var cv := UiCard.new()
@@ -2130,7 +2130,7 @@ func _event_sound(ev: Dictionary, v: UiUnit) -> void:
 	var at := {"pos": _unit_pos(v)}
 	var u := Combat.find(s, ev.get("unit", -1))
 	var foe: bool = u.get("side", "") == "enemy"
-	var voice: String = ("voice.%s." % Sfx.voice_of(String(u.get("key", "")))) if foe else "voice.hero."
+	var voice: String = "voice.%s." % (Sfx.voice_of(String(u.get("key", ""))) if foe else Sfx.hero_voice(String(u.get("key", ""))))
 	match ev.t:
 		"dmg":
 			if ev.n > 0:
@@ -2196,6 +2196,8 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 		if ik != "attack" and Sfx.has_sound("intent." + ik):
 			Sfx.play("intent." + ik, at)
 			return
+	elif effect == "hit":
+		Sfx.play("voice.%s.attack" % Sfx.hero_voice(String(u.get("key", ""))), at)   # a hero's effort on a blow
 	if effect == "spell" or (effect != "hit" and elem != ""):
 		Sfx.play(("cast." + elem) if elem != "" else "cast", at)
 	elif effect == "shield":

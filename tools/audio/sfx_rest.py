@@ -888,6 +888,11 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.join(HERE, "sfx2015"))
     import write
     R_ = build()
+    # sounds rebuilt in sfx_redo.py (round 39) belong to that file now
+    for ev in list(R_):
+        rp = os.path.join(HERE, "recipes", ev + ".json")
+        if os.path.exists(rp) and json.load(open(rp, encoding="utf-8")).get("by") == "sfx_redo":
+            del R_[ev]
     only = sys.argv[1:]
     write.write(R_, only)
     print("%d recipes" % len(R_))

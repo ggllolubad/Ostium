@@ -4,75 +4,143 @@
  "variants": 4,
  "seed": 992,
  "lufs": -20.0,
- "note": "Gathering a spell in the hands: a soft rising shimmer of air, low and short, before the cast sound proper.",
+ "note": "Gathering a spell: a thin glass-rim tone drawn in reverse with a faint high flute under it, swelling for a third of a second and cut off as the spell leaves the hand.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, energy flow, astonishment-001.wav",
+   "src": "2015/Eiravaein Works - Vaeyan I/Cup Wobbling,glass,abrupt attack,wide wobble,long release,extra hit.M.wav",
    "gain_db": 0,
    "pitch": [
-    -5,
-    -3
+    2,
+    5
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 300
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 8000
+    },
+    {
+     "fx": "reverse"
     },
     {
      "fx": "env",
-     "attack": 0.2,
-     "hold": 0.05,
-     "decay": 0.08,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "slice:2:18",
-   "len": 0.35
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_ClothMovement29_InMotionAudio_FoleyT-Shirt.wav",
-   "gain_db": -8,
-   "pitch": [
-    -1,
-    1
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 200
-    },
-    {
-     "fx": "env",
-     "attack": 0.05,
-     "hold": 0.05,
-     "decay": 0.08,
+     "attack": 0.22,
+     "hold": 0.06,
+     "decay": 0.03,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     1.0723,
-     1.2201
+     0.0,
+     1.0
     ],
     [
-     0.0163,
-     0.2713
+     0.0,
+     1.0
     ],
     [
-     1.0723,
-     1.2201
+     0.0,
+     1.0
     ],
     [
-     0.0163,
-     0.2713
+     0.0,
+     1.0
     ]
-   ]
+   ],
+   "len": 0.36
+  },
+  {
+   "inst": "FluteSusNV",
+   "notes": [
+    [
+     0.0,
+     0.34,
+     84,
+     45
+    ]
+   ],
+   "gain_db": -10,
+   "dur": 0.34,
+   "ring": 0.04,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    0
+   ],
+   "attack": 0.25,
+   "release": 0.05
+  },
+  {
+   "inst": "FluteSusNV",
+   "notes": [
+    [
+     0.0,
+     0.34,
+     86,
+     45
+    ]
+   ],
+   "gain_db": -10,
+   "dur": 0.34,
+   "ring": 0.04,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    1
+   ],
+   "attack": 0.25,
+   "release": 0.05
+  },
+  {
+   "inst": "FluteSusNV",
+   "notes": [
+    [
+     0.0,
+     0.34,
+     82,
+     45
+    ]
+   ],
+   "gain_db": -10,
+   "dur": 0.34,
+   "ring": 0.04,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    2
+   ],
+   "attack": 0.25,
+   "release": 0.05
+  },
+  {
+   "inst": "FluteSusNV",
+   "notes": [
+    [
+     0.0,
+     0.34,
+     87,
+     45
+    ]
+   ],
+   "gain_db": -10,
+   "dur": 0.34,
+   "ring": 0.04,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    3
+   ],
+   "attack": 0.25,
+   "release": 0.05
   }
  ],
  "chain": [
@@ -89,7 +157,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.35,
+ "max_len": 0.38,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

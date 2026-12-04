@@ -20,6 +20,7 @@ var events := {}
 var worlds := {}
 var creatures := {}
 var weapons := {}
+var hero_voices := {}
 var debug := false
 ## The last requests, newest last: {"id", "resolved", "file", "t"}. Tests read this; it is kept even when silent.
 var history: Array = []
@@ -99,6 +100,7 @@ func _load_events() -> void:
 	worlds = d.get("worlds", {})
 	creatures = d.get("creatures", {})
 	weapons = d.get("weapons", {})
+	hero_voices = d.get("hero_voices", {})
 
 # --- buses and volume -------------------------------------------------------------------------------------------
 
@@ -193,6 +195,11 @@ func has_sound(id: String) -> bool:
 ## A creature's voice family ("undead", "insect" ...), from the inventory; human_male when unknown.
 func voice_of(enemy_key: String) -> String:
 	return String(creatures.get(enemy_key, "human_male"))
+
+## A hero's voice family by calling: "hero_female" or "hero_male" (data/audio_events.json "hero_voices"). A subclass
+## rig ("oracle__augur") speaks as its calling.
+func hero_voice(key: String) -> String:
+	return "hero_" + String(hero_voices.get(key.get_slice("__", 0), "male"))
 
 ## A character's weapon class (blunt, blade, pierce, claw, bite, lash) by rig key, so its physical hits sound like
 ## what struck: a mace is not a rapier. A subclass rig ("bulwark__x") falls back to its calling's.

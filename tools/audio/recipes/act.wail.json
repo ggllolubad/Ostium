@@ -4,14 +4,62 @@
  "variants": 4,
  "seed": 714,
  "lufs": -20.0,
- "note": "Drawing breath to scream or keen: a sharp, ragged inhale.",
+ "note": "Drawing up to keen: a reversed shriek that swells out of nothing into the cry. Voice, not breath.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Humanoid Creatures Vol 4 - Monstrous and Undead Creature Vocalization Sound Sets/HMNBrth_Construction Kit Male Screeching Breath Inhale Weak Squeal 05_ESM_HC4.wav",
+   "src": "2015/Mechanical Wave - Sci-Fi-Invaders/Creature Scream_SI 07.wav",
    "gain_db": 0,
    "pitch": [
     -2,
-    0
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 8000
+    },
+    {
+     "fx": "reverse"
+    },
+    {
+     "fx": "env",
+     "attack": 0.28,
+     "hold": 0.03,
+     "decay": 0.02,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     1.6163,
+     1.952
+    ],
+    [
+     0.859,
+     1.5467
+    ],
+    [
+     3.707,
+     4.0427
+    ],
+    [
+     1.6163,
+     1.952
+    ]
+   ],
+   "len": 0.4
+  },
+  {
+   "src": "2015/SoundMorph - Bloody Nightmare/Bloody Nightmare - Horror Impacts - Robotic Scream.wav",
+   "gain_db": -10,
+   "pitch": [
+    -5,
+    -3
    ],
    "chain": [
     {
@@ -20,35 +68,39 @@
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 5000
+    },
+    {
+     "fx": "reverse"
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.1,
-     "decay": 0.08,
+     "attack": 0.3,
+     "hold": 0.02,
+     "decay": 0.02,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.0163,
-     0.3713
+     0.1337,
+     0.9387
     ],
     [
-     0.7097,
-     0.9031
+     0.1337,
+     0.9387
     ],
     [
-     0.0163,
-     0.3713
+     0.1337,
+     0.9387
     ],
     [
-     0.7097,
-     0.9031
+     0.1337,
+     0.9387
     ]
-   ]
+   ],
+   "len": 0.4
   }
  ],
  "chain": [
@@ -65,7 +117,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.35,
+ "max_len": 0.42,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

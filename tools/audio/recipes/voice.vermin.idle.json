@@ -4,39 +4,95 @@
  "variants": 4,
  "seed": 446,
  "lufs": -26,
- "note": "Vermin idle: Rats and small pests: squeals, chitters and hisses, high and quick.",
+ "note": "Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small.",
  "layers": [
   {
-   "src": "2015/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav",
+   "src": "Sonniss GDC 2026/Epic Stock Media - HD Game Materials/ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07_ESM_HDGM.wav",
    "gain_db": 0,
    "pitch": [
-    4,
-    6
+    0,
+    3
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 80
+     "hz": 400
     },
     {
      "fx": "lpf",
-     "hz": 9000
-    },
-    {
-     "fx": "lpf",
-     "hz": 7000
+     "hz": 8000
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.2,
-     "decay": 0.2,
+     "attack": 0.01,
+     "hold": 0.1,
+     "decay": 0.12,
      "curve": 1.5
     }
    ],
    "start": 0.0,
-   "region": "slice:0:2.4",
-   "len": 0.5
+   "regions": [
+    [
+     1.8937,
+     2.0936
+    ],
+    [
+     0.1977,
+     0.4543
+    ],
+    [
+     0.859,
+     0.9765
+    ],
+    [
+     1.7977,
+     1.8987
+    ]
+   ]
+  },
+  {
+   "src": "2015/Coll Anderson - Pig/EFX SD Pig 02 Snort 12.wav",
+   "gain_db": -6,
+   "pitch": [
+    6,
+    9
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.05,
+     "decay": 0.08,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.22,
+   "regions": [
+    [
+     6.4803,
+     6.6853
+    ],
+    [
+     6.8643,
+     7.0293
+    ],
+    [
+     0.1977,
+     0.3307
+    ],
+    [
+     4.219,
+     4.3413
+    ]
+   ]
   }
  ],
  "chain": [
@@ -53,7 +109,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.6,
+ "max_len": 0.55,
  "fade_out": 0.12,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

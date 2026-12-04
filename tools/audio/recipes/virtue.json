@@ -118,5 +118,9 @@
  "tail": 0.2,
  "max_len": 2.2,
  "fade_out": 0.5,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "virtue_01"
+ ]
 }

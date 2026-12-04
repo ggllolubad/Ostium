@@ -1,0 +1,123 @@
+{
+ "event": "voice.hero_female.attack",
+ "bus": "voice",
+ "variants": 4,
+ "seed": 450,
+ "lufs": -17,
+ "note": "A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver.",
+ "layers": [
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Schoolgirl Fight Exhale 15_344 Audio_Anime Fight Voices Vol 2.wav",
+   "gain_db": 0,
+   "pitch": [
+    -1,
+    1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ],
+    [
+     0.0697,
+     0.4239
+    ]
+   ],
+   "only": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/HMNBrth_British Detective Breathing Vocal Female Idle Annoyed Breath Grunt_ESM_AAAGCBFD.wav",
+   "gain_db": 0,
+   "pitch": [
+    0,
+    2
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "env",
+     "attack": 0.005,
+     "hold": 0.175,
+     "decay": 0.175,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.0377,
+     0.4427
+    ],
+    [
+     0.0377,
+     0.4427
+    ],
+    [
+     0.0377,
+     0.4427
+    ],
+    [
+     0.0377,
+     0.4427
+    ]
+   ],
+   "only": [
+    2,
+    3
+   ]
+  }
+ ],
+ "chain": [
+  {
+   "fx": "hpf",
+   "hz": 60
+  },
+  {
+   "fx": "comp",
+   "thresh": -18,
+   "ratio": 2.5,
+   "attack": 4,
+   "release": 80
+  }
+ ],
+ "tail": 0.2,
+ "max_len": 0.4,
+ "fade_out": 0.12,
+ "by": "sfx_redo"
+}

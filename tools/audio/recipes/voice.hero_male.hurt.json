@@ -1,0 +1,11 @@
+{
+ "event": "voice.hero_male.hurt",
+ "bus": "voice",
+ "locked": true,
+ "kept": [
+  "hurt_03"
+ ],
+ "note": "Take 3 of voice.hero.hurt (Cole's pick, round 38), moved here when hero voices split by sex.",
+ "from": "recipes/voice.hero.hurt.json take hurt_03",
+ "layers": []
+}

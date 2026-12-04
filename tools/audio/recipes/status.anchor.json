@@ -3,15 +3,59 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 237,
- "lufs": -21.0,
- "note": "Anchor: a heavy chain dropped and pulled taut, a low iron thunk.",
+ "lufs": -21,
+ "note": "Anchor: a great weight set down hard, a deep dull iron thud that settles with a short rattle of grit.",
  "layers": [
   {
-   "src": "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
+   "src": "2015/Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
    "gain_db": 0,
    "pitch": [
-    -6,
-    -4
+    -7,
+    -5
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 40
+    },
+    {
+     "fx": "lpf",
+     "hz": 1800
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.15,
+     "decay": 0.4,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.1977,
+     0.4435
+    ],
+    [
+     3.9523,
+     4.193
+    ],
+    [
+     2.011,
+     2.2173
+    ],
+    [
+     8.0697,
+     8.2892
+    ]
+   ]
+  },
+  {
+   "src": "2015/RDGSFX008 - The Metal Shelf/Falling Rocks on Metal 04.wav",
+   "gain_db": -10,
+   "pitch": [
+    -3,
+    -1
    ],
    "chain": [
     {
@@ -20,50 +64,34 @@
     },
     {
      "fx": "lpf",
-     "hz": 6000
+     "hz": 3000
     },
     {
      "fx": "env",
      "attack": 0,
      "hold": 0.05,
-     "decay": 0.25,
+     "decay": 0.2,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
-   "region": [
-    0.17,
-    0.6
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
-   "gain_db": -3,
-   "pitch": [
-    -6,
-    -4
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 60
-    },
-    {
-     "fx": "lpf",
-     "hz": 2000
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.05,
-     "decay": 0.15,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.0,
-    0.25
+   "start": 0.08,
+   "regions": [
+    [
+     1.7123,
+     1.8347
+    ],
+    [
+     2.715,
+     3.0507
+    ],
+    [
+     1.211,
+     1.504
+    ],
+    [
+     3.771,
+     4.176
+    ]
    ]
   }
  ],
@@ -81,7 +109,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.5,
- "fade_out": 0.08,
- "by": "sfx_rest"
+ "max_len": 0.7,
+ "fade_out": 0.15,
+ "by": "sfx_redo"
 }

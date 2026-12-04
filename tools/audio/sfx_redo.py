@@ -1,0 +1,188 @@
+"""Round 39: the sounds Cole sent back from rounds 37 and 38, rebuilt from the ground up (Cole, 2026-12-03: "just
+total ground up restart"). Each has a new description (SFX_DESCRIPTIONS.md, section 10) and new library sources;
+none reuses the source that carried the rejected take. Two carry his notes: block.gain ("metal shield noise is more
+symbolic of a block") and status.regen ("no breath").
+
+The hero voices are split by sex (Cole: "a male doesnt use a female sound"): voice.hero_male.* and
+voice.hero_female.*, chosen per calling by data/audio_events.json "hero_voices".
+
+python3 tools/audio/sfx_redo.py [event ...]   writes the recipes (locked ones are left alone).
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sfx_rest as s  # noqa: E402
+from sfx_rest import L, I, Iv, R, pick, env, hp, lp, REV, G, X  # noqa: E402
+
+s.S.update({
+    "buckler": G + "344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+    "chainfence": X + "Robert Cordova - Base/Chain Link Fence 04.wav",
+    "machete": X + "Soundopolis - Blades/Machete_Hit_Ring_Fienup_001.wav",
+    "shelf16": X + "RDGSFX008 - The Metal Shelf/Metal Shelf Hit 16.wav",
+    "cupwobble": X + "Eiravaein Works - Vaeyan I/Cup Wobbling,glass,abrupt attack,wide wobble,long release,extra hit.M.wav",
+    "slide34": X + "Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 34.wav",
+    "hk5": X + "NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Seq2.13 Whoosh 5.wav",
+    "hk6": X + "NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Seq2.13 Whoosh 6.wav",
+    "hk7": X + "NoizBoy - Hong Kong Action Kit - Hit Kit #2/HKAP2 Seq2.13 Whoosh 7.wav",
+    "swirl42": X + "Mechanical Wave - Hits Whoosh/Swirl Whoosh_HW 42.wav",
+    "scream_si": X + "Mechanical Wave - Sci-Fi-Invaders/Creature Scream_SI 07.wav",
+    "robo_scream": X + "SoundMorph - Bloody Nightmare/Bloody Nightmare - Horror Impacts - Robotic Scream.wav",
+    "bottles": X + "Sound Ex Machina - Kitchen Sounds 1.2/Arranging Bottles 01.wav",
+    "ice_fissure": G + "Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav",
+    "stalactite": X + "Mattia Cellotto - Crunch Mode/Ice,Impact,Throw,Snowball,Step,Snow,Stalactite,Various12.M.wav",
+    "icecube_move": X + "Membrans - Ice Cold Sound Pack 01/Ice Cube Moving 04.wav",
+    "crowd_soft": X + "Timothy McHugh - Crowd Laughter/WALLA - Crowd laugh and shout - Interior - Softer - 7.wav",
+    "hall_tone": X + "Giorgio Riolo - SILENTSCAPES/SFXW001_indoor_roomtone_entrance hall.wav",
+    "bracelet_shake": X + "Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,shake,single,bright,alternate.M.wav",
+    "bracelet_adj": X + "Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,adjusting,clamorous,alternate.M.wav",
+    "uc01": X + "Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
+    "rocks_metal": X + "RDGSFX008 - The Metal Shelf/Falling Rocks on Metal 04.wav",
+    "interference": X + "Soundopolis - Sci-Fi Electric/Texture_Interference_Grainy_LapsteelPickUps_Fienup_003.wav",
+    "impulse_buzz": X + "Detunized - Newsreel Noises/Impulse_buzz tone.wav",
+    "pearls": X + "Detunized - JustWater/Roeder_Pearls_01.wav",
+    "dogfight": X + "Coll Anderson - Dog/EFX INT Dog Fight 01 A.M.wav",
+    "waterpipe": X + "Soundopolis - Water 01/WaterPipe_Smoke_Fienup_003.wav",
+    "f_cackle": X + "Sound Ex Machina - Laughs/Female hearty cackling laughter.M.wav",
+    "mouse_ice": G + "Epic Stock Media - HD Game Materials/ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07_ESM_HDGM.wav",
+    "pig_snort12": X + "Coll Anderson - Pig/EFX SD Pig 02 Snort 12.wav",
+    "wood_rattle": X + "Robert Cordova - Base/Wood Rattle 10.wav",
+    "golf": X + "Soundopolis - Underwater/Underwater_Golfball_Bounce_Fienup_001.wav",
+})
+s.DESC.update(s.descriptions())
+
+
+def build():
+    B = {}
+    W = -20.0
+    # --- wind-ups
+    B["act.block"] = R("act.block", [
+        L("buckler", pick("buckler", lo=0.1, hi=0.35), 0, (-3, -1), [hp(150), lp(6000), env(0.01, 0.08, 0.15)]),
+        L("chainfence", pick("chainfence", lo=0.08, hi=0.3), -7, (-2, 0), [hp(400), lp(7000), env(0.01, 0.05, 0.12)], start=0.02)],
+        lufs=W, max_len=0.35)
+    B["act.cast"] = R("act.cast", [
+        L("cupwobble", pick("cupwobble", lo=0.3, hi=1.0), 0, (2, 5), [hp(300), lp(8000), REV, env(0.22, 0.06, 0.03)], len=0.36)]
+        + Iv("FluteSusNV", [[0.0, 0.34, 84, 45]], [0, 2, -2, 3], gain=-10, dur=0.34, ring=0.04, attack=0.25, release=0.05),
+        lufs=W, max_len=0.38)
+    B["act.cleave"] = R("act.cleave", [
+        L("hk5", None, 0, (-6, -4), [hp(70), lp(3000), env(0.18, 0.06, 0.06)], only=[0]),
+        L("hk6", None, 0, (-6, -4), [hp(70), lp(3000), env(0.18, 0.06, 0.06)], only=[1]),
+        L("hk7", None, 0, (-6, -4), [hp(70), lp(3000), env(0.18, 0.06, 0.06)], only=[2]),
+        L("slide34", pick("slide34", lo=0.25, hi=0.45), 0, (-6, -4), [hp(70), lp(3000), env(0.18, 0.06, 0.06)], only=[3]),
+        L("swirl42", pick("swirl42", lo=0.3, hi=0.45), -8, (-7, -5), [hp(50), lp(900), env(0.2, 0.05, 0.05)])],
+        lufs=W, max_len=0.42)
+    B["act.wail"] = R("act.wail", [
+        L("scream_si", pick("scream_si", lo=0.3, hi=0.8, floor_db=-20), 0, (-2, 1), [hp(300), lp(8000), REV, env(0.28, 0.03, 0.02)], len=0.4),
+        L("robo_scream", pick("robo_scream", lo=0.3, hi=0.8), -10, (-5, -3), [hp(200), lp(5000), REV, env(0.3, 0.02, 0.02)], len=0.4)],
+        lufs=W, max_len=0.42)
+    # --- block: a struck metal shield
+    B["block.gain"] = R("block.gain", [
+        L("machete", pick("machete", lo=0.15, hi=0.6), 0, (-4, -2), [hp(120), lp(7000), env(0, 0.08, 0.3)]),
+        L("shelf16", pick("shelf16", lo=0.1, hi=0.5), -4, (-3, -1), [hp(80), lp(3000), env(0, 0.05, 0.25)]),
+        L("buckler", pick("buckler", lo=0.05, hi=0.2), -9, (-2, 0), [hp(300), lp(6000), env(0, 0.03, 0.1)], start=0.01)],
+        lufs=-19, max_len=0.55, fade=0.12)
+    # --- card plays: the same laid-down card as the four accepted callings, a new identity on top
+    base = [L("card_toss", None, 0, (-2, 0), [hp(200), lp(6000), env(0, 0.05, 0.12)])]
+    B["card.play.bulwark"] = R("card.play.bulwark", base + [
+        L("uc01", pick("uc01", lo=0.08, hi=0.3), -4, (-5, -3), [hp(100), lp(2500), env(0, 0.04, 0.15)], start=0.01)],
+        lufs=-19, max_len=0.4)
+    B["card.play.elementalist"] = R("card.play.elementalist", base + [
+        L("lighter", pick("lighter", lo=0.1, hi=0.45), -4, (-1, 1), [hp(400), lp(8000), env(0, 0.08, 0.2)], start=0.02)],
+        lufs=-19, max_len=0.45)
+    B["card.play.vessel"] = R("card.play.vessel", base + [
+        L("bottles", pick("bottles", lo=0.1, hi=0.4), -5, (-8, -6), [hp(120), lp(2200), env(0, 0.05, 0.25)], start=0.02)],
+        lufs=-19, max_len=0.45)
+    # --- statuses and states
+    B["frozen"] = R("frozen", [
+        L("ice_fissure", pick("ice_fissure", lo=0.2, hi=0.6), 0, (-2, 0), [hp(200), lp(10000), env(0, 0.15, 0.3)]),
+        L("stalactite", pick("stalactite", lo=0.05, hi=0.3), -6, (0, 2), [hp(600), env(0, 0.05, 0.15)], start=0.15),
+        L("icecube_move", pick("icecube_move", lo=0.05, hi=0.3), -10, (2, 4), [hp(1500), env(0, 0.05, 0.2)], start=0.3)],
+        lufs=-16, max_len=0.9, fade=0.2)
+    B["status.anchor"] = R("status.anchor", [
+        L("uc01", pick("uc01", lo=0.2, hi=0.8), 0, (-7, -5), [hp(40), lp(1800), env(0, 0.15, 0.4)]),
+        L("rocks_metal", pick("rocks_metal", lo=0.1, hi=0.4), -10, (-3, -1), [hp(150), lp(3000), env(0, 0.05, 0.2)], start=0.08)],
+        lufs=-21, max_len=0.7, fade=0.15)
+    B["status.might"] = R("status.might",
+        Iv("FHornSus", [[0.0, 0.22, 48, 70], [0.16, 0.4, 55, 95]], [0, 2, -2, 3], dur=0.56, ring=0.25, attack=0.1, release=0.15)
+        + [L("bracelet_adj", pick("bracelet_adj", lo=0.05, hi=0.2), -6, (-2, 0), [hp(300), lp(6000), env(0, 0.03, 0.08)], start=0.42)],
+        lufs=-21, max_len=0.75, fade=0.15)
+    B["status.neuro"] = R("status.neuro", [
+        L("interference", "slice:0:9", 0, (0, 2), [hp(400), lp(9000), env(0.005, 0.05, 0.02)], len=0.08),
+        L("interference", "slice:0:9", -2, (1, 3), [hp(400), lp(9000), env(0.005, 0.04, 0.02)], len=0.07, start=0.13),
+        L("interference", "slice:0:9", -1, (-1, 1), [hp(400), lp(9000), env(0.005, 0.06, 0.03)], len=0.1, start=0.24),
+        L("impulse_buzz", "slice:0:3", -9, (0, 2), [hp(200), lp(6000), env(0.005, 0.04, 0.03)], len=0.08, start=0.06)],
+        lufs=-21, max_len=0.42)
+    B["status.regen"] = R("status.regen",
+        Iv("Harp", [[0.0, 0.5, 67, 50], [0.07, 0.5, 71, 55], [0.14, 0.5, 74, 60], [0.21, 0.6, 79, 55]], [0, 2, -3, 5],
+           gain=0, dur=0.6, ring=0.5)
+        + [L("pearls", "slice:0:25", -8, (2, 4), [hp(500), lp(9000), env(0.05, 0.25, 0.2)], len=0.5, start=0.05)],
+        lufs=-21, max_len=0.9, fade=0.3)
+    # --- hub and shop
+    B["hub.building.enter.guesthouse"] = R("hub.building.enter.guesthouse", [
+        L("wood_rattle", pick("wood_rattle", lo=0.05, hi=0.25), 0, (-3, -1), [hp(150), lp(5000), env(0, 0.05, 0.15)]),
+        L("door_slide", pick("door_slide", lo=0.2, hi=0.7), -2, (-2, 0), [hp(80), lp(6000), env(0.01, 0.3, 0.3)], start=0.12),
+        L("crowd_soft", "slice:0:7", -10, (-1, 1), [hp(200), lp(5000), env(0.25, 0.5, 0.4)], start=0.35, len=1.0),
+        L("bracelet_shake", pick("bracelet_shake", lo=0.05, hi=0.25), -14, (2, 4), [hp(800), env(0, 0.05, 0.15)], start=0.7)],
+        lufs=-19, max_len=1.4, fade=0.4)
+    B["hub.church"] = R("hub.church", [
+        L("shelf_creak", pick("shelf_creak", lo=0.3, hi=0.9), 0, (-6, -4), [hp(80), lp(3500), env(0.05, 0.4, 0.3)]),
+        L("uc01", pick("uc01", lo=0.1, hi=0.4), -6, (-8, -6), [hp(60), lp(1500), env(0, 0.08, 0.3)], start=0.55),
+        L("hall_tone", "slice:2:120", -6, (-1, 1), [hp(60), lp(6000), env(0.5, 0.8, 0.6)], start=0.5, len=1.7),
+        I("OrganQuietPedal", [[0.0, 1.4, 36, 50], [0.0, 1.4, 43, 40]], gain=-9, dur=1.4, ring=0.6, attack=0.7, release=0.6,
+          start=0.7)],
+        lufs=-19, max_len=2.4, fade=0.7)
+    B["reward.ostia"] = R("reward.ostia", [
+        L("coin_flip", pick("coin_flip", lo=0.04, hi=0.25), 0, (-1, 1), [hp(500), lp(10000), env(0, 0.04, 0.15)]),
+        L("coin_flip", pick("coin_flip", lo=0.04, hi=0.25)[1:] + pick("coin_flip", lo=0.04, hi=0.25)[:1], -2, (1, 3),
+          [hp(500), lp(10000), env(0, 0.04, 0.15)], start=0.09),
+        L("coin_flip", pick("coin_flip", lo=0.04, hi=0.25)[2:] + pick("coin_flip", lo=0.04, hi=0.25)[:2], -3, (-2, 0),
+          [hp(500), lp(10000), env(0, 0.04, 0.2)], start=0.2),
+        L("wood_piece", pick("wood_piece", lo=0.03, hi=0.1), -12, (-4, -2), [hp(150), lp(3000), env(0, 0.02, 0.06)])],
+        lufs=-19, max_len=0.6, fade=0.15)
+    B["shop.sell"] = R("shop.sell", [
+        L("cloth_bag", pick("cloth_bag", lo=0.08, hi=0.3), 0, (-5, -3), [hp(100), lp(2500), env(0, 0.06, 0.15)]),
+        L("bracelet_adj", pick("bracelet_adj", lo=0.08, hi=0.35), -5, (-3, -1), [hp(300), lp(4000), env(0, 0.08, 0.15)], start=0.02)],
+        lufs=-19, max_len=0.5, fade=0.12)
+    # --- camp: take 4 as Cole chose it, without the exhale (the fire layer draws the same cut as before)
+    B["camp.rest"] = R("camp.rest", [L("campfire", "slice:30:600", 0, (-1, 1), [hp(150), lp(7000), env(0.3, 0.8, 0.6)], len=1.8)],
+                       lufs=-19, max_len=2.2, fade=0.6)
+    B["camp.rest"]["seed"] = 0   # replaced below by the original seed
+    # --- voices
+    vc = [hp(80), lp(9000)]
+    e = lambda d: env(0.005, d * 0.5, d * 0.5)  # noqa: E731
+
+    def V(ev, layers, max_len, lufs, fade=0.12):
+        B[ev] = R(ev, layers, lufs=lufs, max_len=max_len, fade=fade)
+    V("voice.canine.death", [
+        L("dogfight", pick("dogfight", lo=0.25, hi=0.7, floor_db=-12), 0, (-1, 1), vc + [env(0.005, 0.15, 0.3)]),
+        L("dogfight", pick("dogfight", lo=0.5, hi=1.2, floor_db=-12)[::-1], -6, (-5, -3), vc + [lp(3000), env(0.05, 0.3, 0.6)], start=0.25)],
+        1.3, -17, fade=0.3)
+    V("voice.elemental.death", [
+        L("metal_moans", pick("metal_moans", lo=0.3, hi=1.3), 0, (-7, -4), [hp(50), lp(3000), env(0.02, 0.6, 0.8)]),
+        L("rocks_metal", pick("rocks_metal", lo=0.2, hi=0.8), -4, (-3, -1), [hp(100), lp(5000), env(0, 0.3, 0.4)], start=0.3),
+        L("waterpipe", "slice:0:2", -9, (-2, 0), [hp(800), lp(9000), env(0.1, 0.3, 0.4)], len=0.8, start=0.7)],
+        1.6, -17, fade=0.3)
+    V("voice.hero_male.attack", [
+        L("v_m_boxer", pick("v_m_boxer", lo=0.12, hi=0.35, floor_db=-12), 0, (-2, 0), vc + [e(0.35)])], 0.4, -17)
+    V("voice.hero_female.attack", [
+        L("v_f_exhale", pick("v_f_exhale", lo=0.12, hi=0.4), 0, (-1, 1), vc + [e(0.35)], only=[0, 1]),
+        L("v_f_idle", pick("v_f_idle", lo=0.12, hi=0.4, floor_db=-12), 0, (0, 2), vc + [e(0.35)], only=[2, 3])], 0.4, -17)
+    V("voice.human_female.attack", [
+        L("f_cackle", pick("f_cackle", lo=0.25, hi=0.6, floor_db=-10), 0, (-3, -1), vc + [lp(6000), e(0.55)])], 0.6, -17)
+    V("voice.vermin.idle", [
+        L("mouse_ice", pick("mouse_ice", lo=0.08, hi=0.3), 0, (0, 3), [hp(400), lp(8000), env(0.01, 0.1, 0.12)]),
+        L("pig_snort12", pick("pig_snort12", lo=0.05, hi=0.2), -6, (6, 9), [hp(400), lp(6000), env(0.005, 0.05, 0.08)], start=0.22)],
+        0.55, -26)
+    import json
+    old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
+    B["camp.rest"]["seed"] = old["seed"]
+    for k in B:
+        B[k]["by"] = "sfx_redo"
+    return B
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(HERE, "sfx2015"))
+    import write
+    write.write(build(), sys.argv[1:])

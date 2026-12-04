@@ -4,14 +4,14 @@
  "variants": 4,
  "seed": 89,
  "lufs": -17,
- "note": "Human female attack: Women foes: battle yells, pained grunts, a dying cry.",
+ "note": "A woman lashing out: a short, sharp cackle-snarl, the bark of an old witch's laugh.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav",
+   "src": "2015/Sound Ex Machina - Laughs/Female hearty cackling laughter.M.wav",
    "gain_db": 0,
    "pitch": [
-    -1,
-    1
+    -3,
+    -1
    ],
    "chain": [
     {
@@ -23,30 +23,34 @@
      "hz": 9000
     },
     {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
      "fx": "env",
      "attack": 0.005,
-     "hold": 0.325,
-     "decay": 0.325,
+     "hold": 0.275,
+     "decay": 0.275,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.2403,
-     0.448
+     7.5257,
+     7.9253
     ],
     [
-     0.443,
-     1.098
+     0.7737,
+     1.1315
     ],
     [
-     0.0163,
-     0.2453
+     0.3897,
+     0.7787
     ],
     [
-     0.2403,
-     0.448
+     12.507,
+     13.112
     ]
    ]
   }
@@ -65,7 +69,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.7,
+ "max_len": 0.6,
  "fade_out": 0.12,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

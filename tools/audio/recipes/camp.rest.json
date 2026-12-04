@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 521,
  "lufs": -19,
- "note": "Resting at camp: a fire crackling up as a log is added, a long exhale.",
+ "note": "Resting at camp: a fire crackling up as a log is added. No exhale.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
@@ -33,50 +33,6 @@
    "start": 0.0,
    "region": "slice:30:600",
    "len": 1.8
-  },
-  {
-   "src": "Sonniss GDC 2026/SoundBits - Vox Hominis - Human Effort Voices/HMNBrth_Panting Male 02 04_SNDBTS_VH.wav",
-   "gain_db": -6,
-   "pitch": [
-    -3,
-    -2
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 150
-    },
-    {
-     "fx": "lpf",
-     "hz": 3000
-    },
-    {
-     "fx": "env",
-     "attack": 0.15,
-     "hold": 0.3,
-     "decay": 0.5,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.6,
-   "regions": [
-    [
-     3.8777,
-     4.3819
-    ],
-    [
-     1.1683,
-     1.6224
-    ],
-    [
-     6.8003,
-     7.2596
-    ],
-    [
-     1.7017,
-     2.1662
-    ]
-   ]
   }
  ],
  "chain": [
@@ -95,5 +51,9 @@
  "tail": 0.2,
  "max_len": 2.2,
  "fade_out": 0.6,
- "by": "sfx_rest"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "rest_04"
+ ]
 }

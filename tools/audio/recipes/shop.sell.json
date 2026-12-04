@@ -4,75 +4,55 @@
  "variants": 4,
  "seed": 210,
  "lufs": -19,
- "note": "Selling: coins received, poured into a hand.",
+ "note": "Selling: a full coin purse set down on the counter, a soft leather thud with a muffled jingle inside.",
  "layers": [
   {
-   "src": "2015/Varazuvi - California Foley/coins2.wav",
-   "gain_db": 0.0,
+   "src": "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/CLOTHFlp_Action Inventory Open Flip Cloth Canvas Bag Slide Light 02_ESM_FG2.wav",
+   "gain_db": 0,
    "pitch": [
-    -1.0,
-    1.0
+    -5,
+    -3
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 600
+     "hz": 100
     },
     {
      "fx": "lpf",
-     "hz": 8000
+     "hz": 2500
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.03,
-     "decay": 0.12,
+     "hold": 0.06,
+     "decay": 0.15,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.3683,
-     0.5604
-    ]
-   ]
-  },
-  {
-   "src": "2015/Varazuvi - California Foley/coins2.wav",
-   "gain_db": -1.5,
-   "pitch": [
-    -0.5,
-    1.5
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 600
-    },
-    {
-     "fx": "lpf",
-     "hz": 8000
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.03,
-     "decay": 0.12,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.06,
-   "regions": [
+     0.0163,
+     0.2453
+    ],
     [
      0.2403,
-     0.3733
+     0.3307
+    ],
+    [
+     0.3257,
+     0.4587
+    ],
+    [
+     0.0163,
+     0.2453
     ]
    ]
   },
   {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - UI Interaction Elements/Ting Coins.wav",
-   "gain_db": -10,
+   "src": "2015/Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,adjusting,clamorous,alternate.M.wav",
+   "gain_db": -5,
    "pitch": [
     -3,
     -1
@@ -80,21 +60,39 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 800
+     "hz": 300
     },
     {
      "fx": "lpf",
-     "hz": 8000
+     "hz": 4000
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.05,
-     "decay": 0.2,
+     "hold": 0.08,
+     "decay": 0.15,
      "curve": 1.5
     }
    ],
-   "start": 0.15
+   "start": 0.02,
+   "regions": [
+    [
+     0.2617,
+     0.4061
+    ],
+    [
+     0.539,
+     0.6419
+    ],
+    [
+     0.667,
+     0.8922
+    ],
+    [
+     0.123,
+     0.2667
+    ]
+   ]
   }
  ],
  "chain": [
@@ -111,7 +109,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.6,
- "fade_out": 0.05,
- "by": "sfx_rest"
+ "max_len": 0.5,
+ "fade_out": 0.12,
+ "by": "sfx_redo"
 }

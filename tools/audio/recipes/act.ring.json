@@ -81,5 +81,9 @@
  "tail": 0.2,
  "max_len": 0.35,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "ring_02"
+ ]
 }

@@ -59,5 +59,9 @@
  "tail": 0.2,
  "max_len": 0.9,
  "fade_out": 0.12,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "idle_03"
+ ]
 }

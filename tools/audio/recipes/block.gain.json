@@ -4,14 +4,14 @@
  "variants": 4,
  "seed": 925,
  "lufs": -19,
- "note": "Block gained: a shield set firm, a wooden board knocked once and leather straps pulled tight.",
+ "note": "Block gained: a metal shield struck once, a firm iron clang damped quickly by a hand on the boss.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/GAMEBoard_Game Play Piece Action Organic Connect Dots Fall Bounce 04_ESM_BG.wav",
+   "src": "2015/Soundopolis - Blades/Machete_Hit_Ring_Fienup_001.wav",
    "gain_db": 0,
    "pitch": [
-    -7,
-    -5
+    -4,
+    -2
    ],
    "chain": [
     {
@@ -20,39 +20,83 @@
     },
     {
      "fx": "lpf",
-     "hz": 5000
+     "hz": 7000
     },
     {
      "fx": "env",
      "attack": 0,
-     "hold": 0.03,
-     "decay": 0.12,
+     "hold": 0.08,
+     "decay": 0.3,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.1123,
-     0.1836
+     3.4723,
+     3.9841
     ],
     [
-     0.0163,
-     0.0865
+     1.7017,
+     1.9573
     ],
     [
-     0.1123,
-     0.1836
+     3.4723,
+     3.9841
     ],
     [
-     0.0163,
-     0.0865
+     1.7017,
+     1.9573
     ]
    ]
   },
   {
-   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
-   "gain_db": -5,
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 16.wav",
+   "gain_db": -4,
+   "pitch": [
+    -3,
+    -1
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.0,
+   "regions": [
+    [
+     0.475,
+     0.98
+    ],
+    [
+     0.1657,
+     0.48
+    ],
+    [
+     2.1177,
+     2.6227
+    ],
+    [
+     0.0163,
+     0.1707
+    ]
+   ]
+  },
+  {
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
+   "gain_db": -9,
    "pitch": [
     -2,
     0
@@ -60,33 +104,37 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
     },
     {
      "fx": "env",
-     "attack": 0.01,
-     "hold": 0.06,
+     "attack": 0,
+     "hold": 0.03,
      "decay": 0.1,
      "curve": 1.5
     }
    ],
-   "start": 0.06,
+   "start": 0.01,
    "regions": [
     [
-     39.6963,
-     39.9787
+     31.1843,
+     31.3067
     ],
     [
-     0.0163,
-     0.3213
+     29.659,
+     29.792
     ],
     [
-     17.9897,
-     18.2947
+     24.8803,
+     25.0853
     ],
     [
-     33.371,
-     33.536
+     24.5923,
+     24.768
     ]
    ]
   }
@@ -97,14 +145,6 @@
    "hz": 60
   },
   {
-   "fx": "lpf",
-   "hz": 4000
-  },
-  {
-   "fx": "lpf",
-   "hz": 6000.0
-  },
-  {
    "fx": "comp",
    "thresh": -18,
    "ratio": 2.5,
@@ -113,7 +153,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.4,
- "fade_out": 0.05,
- "by": "sfx_rest"
+ "max_len": 0.55,
+ "fade_out": 0.12,
+ "by": "sfx_redo"
 }

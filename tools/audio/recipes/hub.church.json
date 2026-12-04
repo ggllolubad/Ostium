@@ -4,10 +4,10 @@
  "variants": 4,
  "seed": 773,
  "lufs": -19,
- "note": "Entering the church: a great door, footsteps on stone that echo away.",
+ "note": "Entering the church: a great iron-bound door groans open and shuts with a deep clank, then the hush of a stone nave and a low organ note fading in.",
  "layers": [
   {
-   "src": "2015/Coll Anderson - House/EFX EXT Bulkhead Door O_C Close Med 04.wav",
+   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Creaking 01.wav",
    "gain_db": 0,
    "pitch": [
     -6,
@@ -16,7 +16,7 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 60
+     "hz": 80
     },
     {
      "fx": "lpf",
@@ -25,35 +25,78 @@
     {
      "fx": "env",
      "attack": 0.05,
-     "hold": 0.8,
-     "decay": 0.4,
+     "hold": 0.4,
+     "decay": 0.3,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     9.2643,
-     9.8164
+     2.1283,
+     2.9902
     ],
     [
-     4.6457,
-     5.3547
+     0.7523,
+     1.2587
     ],
     [
-     3.7497,
-     4.3808
+     0.2403,
+     0.7573
     ],
     [
-     0.4217,
-     0.9926
+     2.1283,
+     2.9902
     ]
-   ],
-   "len": 1.2
+   ]
   },
   {
-   "src": "2015/Coll Anderson - Battle Crowd/EFX EXT GROUP Marching Puddle Mud 01.wav",
-   "gain_db": -8,
+   "src": "2015/Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
+   "gain_db": -6,
+   "pitch": [
+    -8,
+    -6
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 60
+    },
+    {
+     "fx": "lpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.08,
+     "decay": 0.3,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.55,
+   "regions": [
+    [
+     0.1977,
+     0.4435
+    ],
+    [
+     3.9523,
+     4.193
+    ],
+    [
+     2.011,
+     2.2173
+    ],
+    [
+     8.0697,
+     8.2892
+    ]
+   ]
+  },
+  {
+   "src": "2015/Giorgio Riolo - SILENTSCAPES/SFXW001_indoor_roomtone_entrance hall.wav",
+   "gain_db": -6,
    "pitch": [
     -1,
     1
@@ -61,36 +104,54 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 60
     },
     {
      "fx": "lpf",
-     "hz": 5000
+     "hz": 6000
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.6,
-     "decay": 0.4,
+     "attack": 0.5,
+     "hold": 0.8,
+     "decay": 0.6,
      "curve": 1.5
     }
    ],
-   "start": 0.8,
-   "region": "slice:1:60",
-   "len": 1.0
+   "start": 0.5,
+   "region": "slice:2:120",
+   "len": 1.7
+  },
+  {
+   "inst": "OrganQuietPedal",
+   "notes": [
+    [
+     0.0,
+     1.4,
+     36,
+     50
+    ],
+    [
+     0.0,
+     1.4,
+     43,
+     40
+    ]
+   ],
+   "gain_db": -9,
+   "dur": 1.4,
+   "ring": 0.6,
+   "chain": [],
+   "start": 0.7,
+   "sustain": true,
+   "attack": 0.7,
+   "release": 0.6
   }
  ],
  "chain": [
   {
    "fx": "hpf",
    "hz": 60
-  },
-  {
-   "fx": "reverb",
-   "room": 0.85,
-   "damp": 0.6,
-   "wet": 0.3,
-   "dry": 1.0
   },
   {
    "fx": "comp",
@@ -101,7 +162,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 2.2,
- "fade_out": 0.6,
- "by": "sfx_rest"
+ "max_len": 2.4,
+ "fade_out": 0.7,
+ "by": "sfx_redo"
 }

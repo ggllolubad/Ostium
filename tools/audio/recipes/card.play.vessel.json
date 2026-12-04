@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 921,
  "lufs": -19,
- "note": "A Vessel card: laid down with a low, hollow breath, like air over a jar.",
+ "note": "A Vessel card: laid down with a low knock on an empty vessel, a short hollow tone.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
@@ -33,32 +33,48 @@
    "start": 0.0
   },
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Drone_05_IMA_Death Whistle Samples.wav",
-   "gain_db": -10,
+   "src": "2015/Sound Ex Machina - Kitchen Sounds 1.2/Arranging Bottles 01.wav",
+   "gain_db": -5,
    "pitch": [
-    -12,
-    -10
+    -8,
+    -6
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 120
     },
     {
      "fx": "lpf",
-     "hz": 1500
+     "hz": 2200
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.1,
-     "decay": 0.2,
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.25,
      "curve": 1.5
     }
    ],
    "start": 0.02,
-   "region": "slice:1:30",
-   "len": 0.4
+   "regions": [
+    [
+     12.6137,
+     12.864
+    ],
+    [
+     9.4457,
+     9.615
+    ],
+    [
+     7.547,
+     7.952
+    ],
+    [
+     10.0857,
+     10.3573
+    ]
+   ]
   }
  ],
  "chain": [
@@ -77,5 +93,5 @@
  "tail": 0.2,
  "max_len": 0.45,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

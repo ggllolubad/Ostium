@@ -4,10 +4,10 @@
  "variants": 4,
  "seed": 522,
  "lufs": -20.0,
- "note": "Bringing a shield up: wood and leather swung into place, ending in a small grip creak.",
+ "note": "Raising a metal shield: the iron rim scrapes against mail and settles with a dull knock of metal.",
  "layers": [
   {
-   "src": "Sonniss GDC 2026/InMotionAudio - Instrument Case/OBJLug_Handle_Movement15_InMotionAudio_InstrumentCase.wav",
+   "src": "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
    "gain_db": 0,
    "pitch": [
     -3,
@@ -19,36 +19,40 @@
      "hz": 150
     },
     {
+     "fx": "lpf",
+     "hz": 6000
+    },
+    {
      "fx": "env",
      "attack": 0.01,
-     "hold": 0.05,
-     "decay": 0.1,
+     "hold": 0.08,
+     "decay": 0.15,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.0163,
-     0.1092
+     32.0377,
+     32.2987
     ],
     [
-     0.0163,
-     0.1092
+     16.6777,
+     17.0327
     ],
     [
-     0.0163,
-     0.1092
+     14.587,
+     14.942
     ],
     [
-     0.0163,
-     0.1092
+     27.803,
+     28.158
     ]
    ]
   },
   {
-   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
-   "gain_db": -4,
+   "src": "2015/Robert Cordova - Base/Chain Link Fence 04.wav",
+   "gain_db": -7,
    "pitch": [
     -2,
     0
@@ -56,33 +60,37 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 400
+    },
+    {
+     "fx": "lpf",
+     "hz": 7000
     },
     {
      "fx": "env",
      "attack": 0.01,
-     "hold": 0.04,
-     "decay": 0.08,
+     "hold": 0.05,
+     "decay": 0.12,
      "curve": 1.5
     }
    ],
-   "start": 0.1,
+   "start": 0.02,
    "regions": [
     [
-     18.9283,
-     19.1333
+     0.1443,
+     0.32
     ],
     [
-     24.4537,
-     24.6587
+     0.539,
+     0.736
     ],
     [
-     34.4163,
-     34.6213
+     1.7977,
+     1.9307
     ],
     [
-     17.9897,
-     18.1947
+     1.5523,
+     1.6747
     ]
    ]
   }
@@ -93,14 +101,6 @@
    "hz": 60
   },
   {
-   "fx": "lpf",
-   "hz": 5000
-  },
-  {
-   "fx": "lpf",
-   "hz": 7500.0
-  },
-  {
    "fx": "comp",
    "thresh": -18,
    "ratio": 2.5,
@@ -109,7 +109,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.33,
+ "max_len": 0.35,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

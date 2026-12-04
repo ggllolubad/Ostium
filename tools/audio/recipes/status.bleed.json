@@ -97,5 +97,9 @@
  "tail": 0.2,
  "max_len": 0.4,
  "fade_out": 0.08,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "bleed_04"
+ ]
 }

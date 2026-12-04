@@ -102,5 +102,7 @@
  "tail": 0.2,
  "max_len": 0.4,
  "fade_out": 0.12,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "retired": "split into voice.hero_male / voice.hero_female (2026-12-03)"
 }

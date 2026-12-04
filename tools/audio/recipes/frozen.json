@@ -3,11 +3,11 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 877,
- "lufs": -16.0,
- "note": "A unit frozen solid: water seizing to ice, a fast crackle creeping over it, ending in a cold creak.",
+ "lufs": -16,
+ "note": "A unit frozen solid: ice snaps hard across the body in one stroke, then a few small crystals tinkle and settle.",
  "layers": [
   {
-   "src": "2015/Eiravaein Works - Vaeyan II/AeroratedIce,crackle,three,pulses,gurgling,dynamic,harsh,medium.M.wav",
+   "src": "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav",
    "gain_db": 0,
    "pitch": [
     -2,
@@ -16,31 +16,51 @@
    "chain": [
     {
      "fx": "hpf",
-     "hz": 300
+     "hz": 200
+    },
+    {
+     "fx": "lpf",
+     "hz": 10000
     },
     {
      "fx": "env",
-     "attack": 0.05,
-     "hold": 0.25,
-     "decay": 0.25,
+     "attack": 0,
+     "hold": 0.15,
+     "decay": 0.3,
      "curve": 1.5
     }
    ],
    "start": 0.0,
-   "region": "slice:0:6.5",
-   "len": 0.6
+   "regions": [
+    [
+     0.315,
+     0.92
+    ],
+    [
+     1.8617,
+     2.0907
+    ],
+    [
+     0.315,
+     0.92
+    ],
+    [
+     1.8617,
+     2.0907
+    ]
+   ]
   },
   {
-   "src": "2015/Mattia Cellotto - Crunch Mode/Ice,Creak,Sheet,Crunch,Step,Snow,Various10.wav",
-   "gain_db": -5,
+   "src": "2015/Mattia Cellotto - Crunch Mode/Ice,Impact,Throw,Snowball,Step,Snow,Stalactite,Various12.M.wav",
+   "gain_db": -6,
    "pitch": [
-    -3,
-    -1
+    0,
+    2
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 200
+     "hz": 600
     },
     {
      "fx": "env",
@@ -50,23 +70,63 @@
      "curve": 1.5
     }
    ],
-   "start": 0.4,
+   "start": 0.15,
    "regions": [
     [
-     0.4323,
-     0.544
+     0.0163,
+     0.2263
     ],
     [
-     0.283,
-     0.4373
+     0.0163,
+     0.2263
     ],
     [
-     0.1657,
-     0.288
+     0.0163,
+     0.2263
     ],
     [
-     0.4323,
-     0.544
+     0.0163,
+     0.2263
+    ]
+   ]
+  },
+  {
+   "src": "2015/Membrans - Ice Cold Sound Pack 01/Ice Cube Moving 04.wav",
+   "gain_db": -10,
+   "pitch": [
+    2,
+    4
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 1500
+    },
+    {
+     "fx": "env",
+     "attack": 0,
+     "hold": 0.05,
+     "decay": 0.2,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.3,
+   "regions": [
+    [
+     1.179,
+     1.344
+    ],
+    [
+     1.339,
+     1.3973
+    ],
+    [
+     0.5283,
+     0.8333
+    ],
+    [
+     0.9977,
+     1.184
     ]
    ]
   }
@@ -85,7 +145,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.8,
- "fade_out": 0.05,
- "by": "sfx_rest"
+ "max_len": 0.9,
+ "fade_out": 0.2,
+ "by": "sfx_redo"
 }

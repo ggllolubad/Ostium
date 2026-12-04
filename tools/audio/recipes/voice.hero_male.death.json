@@ -1,0 +1,11 @@
+{
+ "event": "voice.hero_male.death",
+ "bus": "voice",
+ "locked": true,
+ "kept": [
+  "death_01"
+ ],
+ "note": "Take 1 of voice.hero.death (Cole's pick, round 38), moved here when hero voices split by sex.",
+ "from": "recipes/voice.hero.death.json take death_01",
+ "layers": []
+}

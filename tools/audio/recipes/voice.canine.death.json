@@ -4,14 +4,14 @@
  "variants": 4,
  "seed": 110,
  "lufs": -17,
- "note": "Canine death: Dogs and wolves: snarls, barks, yelps when hurt, a whimper on death.",
+ "note": "Canine death: a sharp yelp that breaks and sinks into a fading whine.",
  "layers": [
   {
-   "src": "2015/Coll Anderson - Dog/EFX INT Dog Wimper 26 A.M.wav",
+   "src": "2015/Coll Anderson - Dog/EFX INT Dog Fight 01 A.M.wav",
    "gain_db": 0,
    "pitch": [
-    -3,
-    -1
+    -1,
+    1
    ],
    "chain": [
     {
@@ -24,29 +24,77 @@
     },
     {
      "fx": "env",
-     "attack": 0.01,
-     "hold": 0.5,
-     "decay": 0.7,
+     "attack": 0.005,
+     "hold": 0.15,
+     "decay": 0.3,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     0.0,
-     1.2
+     7.4083,
+     8.1133
     ],
     [
-     0.0,
-     1.2
+     1.915,
+     2.62
     ],
     [
-     0.0,
-     1.2
+     0.1017,
+     0.5706
     ],
     [
-     0.0,
-     1.2
+     16.3363,
+     16.7421
+    ]
+   ]
+  },
+  {
+   "src": "2015/Coll Anderson - Dog/EFX INT Dog Fight 01 A.M.wav",
+   "gain_db": -6,
+   "pitch": [
+    -5,
+    -3
+   ],
+   "chain": [
+    {
+     "fx": "hpf",
+     "hz": 80
+    },
+    {
+     "fx": "lpf",
+     "hz": 9000
+    },
+    {
+     "fx": "lpf",
+     "hz": 3000
+    },
+    {
+     "fx": "env",
+     "attack": 0.05,
+     "hold": 0.3,
+     "decay": 0.6,
+     "curve": 1.5
+    }
+   ],
+   "start": 0.25,
+   "regions": [
+    [
+     11.771,
+     12.3521
+    ],
+    [
+     14.811,
+     15.6267
+    ],
+    [
+     1.915,
+     2.6509
+    ],
+    [
+     7.4083,
+     8.5973
     ]
    ]
   }
@@ -65,7 +113,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 1.2,
+ "max_len": 1.3,
  "fade_out": 0.3,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

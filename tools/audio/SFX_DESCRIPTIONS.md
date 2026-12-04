@@ -16,7 +16,7 @@ Quiet, short (0.20 to 0.35 s), all motion and no impact: they lead into the hit 
 |---|---|
 | `act` | Any action starting: a short cloth-and-air movement, a body shifting its weight. |
 | `act.swing` | A heavy weapon drawn back and brought round: a low, rising whoosh with a leather creak at the start. |
-| `act.cleave` | A two-handed chop raised overhead: a deeper, longer whoosh than the swing, ending just before the blow. |
+| `act.cleave` | A great axe hauled back overhead: a slow, low whoosh with a deep air rumble under it, cut off just before the blow. |
 | `act.stab` | A short, tight jab of air, a blade pulled back and driven forward; quick and narrow. |
 | `act.thrust` | A spear pulled back and pushed: a longer, straight-line whoosh, thin and pointed. |
 | `act.lash` | A whip or tentacle drawn back: a light, rising whistle of air, no crack (the hit has the crack). |
@@ -28,10 +28,10 @@ Quiet, short (0.20 to 0.35 s), all motion and no impact: they lead into the hit 
 | `act.pinch` | A pincer opening: a hard chitin click-click, then a short snap of air. |
 | `act.reel` | Pulling something in on a line: a rope running fast, a short ratchet. |
 | `act.raise` | Raising a hand, staff or relic to work something: a soft rising air and fabric, a faint hum. |
-| `act.cast` | Gathering a spell in the hands: a soft rising shimmer of air, low and short, before the cast sound proper. |
+| `act.cast` | Gathering a spell: a thin glass-rim tone drawn in reverse with a faint high flute under it, swelling for a third of a second and cut off as the spell leaves the hand. |
 | `act.ring` | Lifting a bell or striking up a call: a small metal rattle as it is raised, the clapper swinging. |
-| `act.wail` | Drawing breath to scream or keen: a sharp, ragged inhale. |
-| `act.block` | Bringing a shield up: wood and leather swung into place, ending in a small grip creak. |
+| `act.wail` | Drawing up to keen: a reversed shriek that swells out of nothing into the cry. Voice, not breath. |
+| `act.block` | Raising a metal shield: the iron rim scrapes against mail and settles with a dull knock of metal. |
 
 ## 2. Combat states and events
 
@@ -39,13 +39,13 @@ Quiet, short (0.20 to 0.35 s), all motion and no impact: they lead into the hit 
 |---|---|
 | `hit` | Any hit with no sound of its own: the plain blunt thud already chosen. |
 | `hit.zero` | An attack that does nothing: a dull, padded thump, like a fist into a sack, short and low in level. |
-| `block.gain` | Block gained: a shield set firm, a wooden board knocked once and leather straps pulled tight. |
+| `block.gain` | Block gained: a metal shield struck once, a firm iron clang damped quickly by a hand on the boss. |
 | `armor.gain` | Armor plating gained: two or three heavy metal plates settling and buckling into place, a solid clank. |
 | `dodge` | A dodge: a fast whoosh going past, a quick footstep scuff, the miss. |
 | `riposte` | A counter-strike: a steel parry ring followed straight away by a short slicing return. |
 | `thorns` | Thorns biting the attacker: a dry, crunchy prick, like hands closing on bramble, with a small wince of wood. |
 | `stun` | A unit stunned: a hollow knock to the head and a short, ringing, dizzy wobble that fades. |
-| `frozen` | A unit frozen solid: water seizing to ice, a fast crackle creeping over it, ending in a cold creak. |
+| `frozen` | A unit frozen solid: ice snaps hard across the body in one stroke, then a few small crystals tinkle and settle. |
 | `shatter` | A frozen target shattering: a sharp crack and a spray of ice fragments, glassy and bright but short. |
 | `move` | Ranks shifting: two or three footsteps on stone and gear shuffling, no more than half a second. |
 | `summon` | A creature called into the fight: a low, rising rush that breaks into a soft thud of arrival and a little debris. |
@@ -69,7 +69,7 @@ Tells, 0.3 to 0.5 s. Buffs lean warm and rising, debuffs dry and falling, so the
 | `status` | Any status change: a quiet parchment rustle with a tiny wax tap. |
 | `status.buff` | A blessing taken on: a soft, rising harp figure of two notes. |
 | `status.debuff` | An affliction laid on: a low, falling pair of plucked strings, a little sour. |
-| `status.might` | Might: a fist clenching, leather gauntlet creak and a short, low brass swell. |
+| `status.might` | Might: strength surging up, a horn swell rising a fifth, capped by a leather-and-buckle snap. |
 | `status.empower` | Empower: a quick, bright rising sweep of air ending in a bell tap. |
 | `status.focus` | Focus: one clear, quiet glass tone, like a fingertip on a rim. |
 | `status.fortify` | Fortify: stone set on stone, a heavy block settling with a short grind. |
@@ -78,9 +78,9 @@ Tells, 0.3 to 0.5 s. Buffs lean warm and rising, debuffs dry and falling, so the
 | `status.taunt` | Taunt: a sword struck against a shield, one loud clang, a challenge. |
 | `status.thorns` | Thorns: a bramble twisting tight, dry wooden creaks and small snaps. |
 | `status.thrift` | Thrift: two coins set quietly down on wood. |
-| `status.regen` | Regeneration: a soft, warm breath and a trickle of water, gentle and slow. |
+| `status.regen` | Regeneration: a gentle rising harp figure and a few soft water droplets. No breath. |
 | `status.dodge` | Dodge: a light, quick step and a flick of cloth. |
-| `status.anchor` | Anchor: a heavy chain dropped and pulled taut, a low iron thunk. |
+| `status.anchor` | Anchor: a great weight set down hard, a deep dull iron thud that settles with a short rattle of grit. |
 | `status.charge` | Charge: a low hum rising in pitch over half a second, building. |
 | `status.bleed` | Bleed: a short wet drip and a soft cut, not gory. |
 | `status.blight` | Blight: a dry, withering crackle, like dead leaves crushed in a fist. |
@@ -88,7 +88,7 @@ Tells, 0.3 to 0.5 s. Buffs lean warm and rising, debuffs dry and falling, so the
 | `status.hex` | Hex: a hissed whisper and a small, dark, reversed swell. |
 | `status.lockdown` | Lockdown: a heavy latch dropping shut, a key turning. |
 | `status.mark` | Mark: a quick chalk or charcoal scratch, a sign drawn on the target. |
-| `status.neuro` | Neuro: a faint twitching buzz with two small electric ticks. |
+| `status.neuro` | Neuro: nerves misfiring, a dry static crackle stuttering on and off like a radio between stations. |
 | `status.stun` | Stun applied: a short ringing knock, a thin dizzy tone. |
 | `status.vulnerable` | Vulnerable: armor straps snapping loose, a buckle falling open. |
 
@@ -112,13 +112,13 @@ palette.
 | `card.hover` | Hovering a card: the faintest paper brush, barely there. |
 | `card.pick` | Picking up a card: a soft card lifted off felt, a small paper flex. |
 | `card.play` | A card resolves: the card laid down firmly on wood with a soft paper slap. |
-| `card.play.bulwark` | A Bulwark card: laid down with a short iron clank under the paper, a shield's weight. |
+| `card.play.bulwark` | A Bulwark card: laid down with a heavy iron knock under the paper, a gauntlet set on a shield. |
 | `card.play.duelist` | A Duelist card: laid down with a quick steel whisper, a blade half drawn. |
-| `card.play.elementalist` | An Elementalist card: laid down with a short warm crackle of embers. |
+| `card.play.elementalist` | An Elementalist card: laid down as a match flares, a scratch and a small whump of flame. |
 | `card.play.alchemist` | An Alchemist card: laid down with a small glass vial clink and a liquid slosh. |
 | `card.play.hexweaver` | A Hexweaver card: laid down with a dry whisper and a bead rattle. |
 | `card.play.oracle` | An Oracle card: laid down with a single soft bell tone. |
-| `card.play.vessel` | A Vessel card: laid down with a low, hollow breath, like air over a jar. |
+| `card.play.vessel` | A Vessel card: laid down with a low knock on an empty vessel, a short hollow tone. |
 | `card.invalid` | A card that can't be played: the card tapped back down twice on wood, dull and short. |
 | `card.unqueue` | A card taken out of the Ordo: the queue sound in reverse, a soft slide off. |
 | `card.reorder` | An Ordo slot moved: a card slid a short way across felt. |
@@ -155,17 +155,17 @@ Paper, wax, wood and quills; quiet; never electronic.
 | `hub.building.exit` | Leaving a building: the door closing behind with a soft latch. |
 | `hub.hero.hover` | Hovering a hero: a quiet cloth rustle. |
 | `hub.hero.select` | Selecting a hero: a footstep and a buckle settling, as they step forward. |
-| `hub.church` | Entering the church: a great door, footsteps on stone that echo away. |
+| `hub.church` | Entering the church: a great iron-bound door groans open and shuts with a deep clank, then the hush of a stone nave and a low organ note fading in. |
 | `forge.upgrade` | The smithy upgrades a card: three ringing hammer blows on an anvil and a quench hiss. |
 | `infirmary.treat` | The Infirmarium treats a hero: linen bandage wrapped and torn, a salve jar opened. |
 | `recruit` | A recruit joins: a quill signing a name, and a stamp pressed onto the page. |
-| `camp.rest` | Resting at camp: a fire crackling up as a log is added, a long exhale. |
+| `camp.rest` | Resting at camp: a fire crackling up as a log is added. No exhale. |
 | `shop.buy` | Buying: coins counted out onto wood, three or four. |
-| `shop.sell` | Selling: coins received, poured into a hand. |
+| `shop.sell` | Selling: a full coin purse set down on the counter, a soft leather thud with a muffled jingle inside. |
 | `shop.cant_afford` | Not enough Ostia: a near-empty purse shaken, one coin rattling. |
 | `relic.gain` | A relic or gear gained: a heavy object set down on cloth, a small metal shimmer. |
 | `reward.card` | Taking a card reward: a card slid into the deck. |
-| `reward.ostia` | Ostia gained: a small pile of coins scooped up. |
+| `reward.ostia` | Ostia gained: three heavy coins dropped one after another onto a wooden table, each ringing a moment. |
 
 ## 8. Stingers
 
@@ -198,3 +198,16 @@ no idle.
 | `insect` | Chitin and wings: clicking mandibles, buzzing, hissing trills. |
 | `undead` | Dead things: rasping, broken, stuttering moans and hisses; dry. |
 | `vermin` | Rats and small pests: squeals, chitters and hisses, high and quick. |
+
+## 10. Round 39 rebuilds (sounds Cole sent back, rebuilt from the ground up)
+
+| Event | Sound |
+|---|---|
+| `hub.building.enter.guesthouse` | Entering the guesthouse: a wooden latch lifts and a light door swings in on warm low talk and laughter, a clink of cups at the end. |
+| `voice.canine.death` | Canine death: a sharp yelp that breaks and sinks into a fading whine. |
+| `voice.elemental.death` | Elemental death: a deep tonal groan collapsing into falling stone and a last hiss of steam. |
+| `voice.hero_male.attack` | A man's effort on a blow: a short clipped shout, not a yell. Used by the Bulwark, Duelist, Elementalist, Alchemist and Vessel. |
+| `voice.hero_female.attack` | A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver. |
+| `voice.human_female.attack` | A woman lashing out: a short, sharp cackle-snarl, the bark of an old witch's laugh. |
+| `voice.vermin.idle` | Vermin waiting: a tiny squeak and quick dry sniffs, twitchy and small. |
+

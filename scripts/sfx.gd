@@ -54,3 +54,7 @@ static func weapon_of(rig_key: String) -> String:
 static func has_sound(id: String) -> bool:
 	var a := _a()
 	return a.has_sound(id) if a != null else false
+
+static func hero_voice(key: String) -> String:
+	var a := _a()
+	return a.hero_voice(key) if a != null else "hero_male"

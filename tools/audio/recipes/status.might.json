@@ -3,71 +3,164 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 38,
- "lufs": -21.0,
- "note": "Might: a fist clenching, leather gauntlet creak and a short, low brass swell.",
+ "lufs": -21,
+ "note": "Might: strength surging up, a horn swell rising a fifth, capped by a leather-and-buckle snap.",
  "layers": [
   {
-   "src": "2015/RDGSFX005 - Squeaks and Creaks_v2/SQUEAKS AND CREAKS Leather Jacket Creaks 05.M.wav",
-   "gain_db": 0,
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.0,
+     0.22,
+     48,
+     70
+    ],
+    [
+     0.16,
+     0.4,
+     55,
+     95
+    ]
+   ],
+   "gain_db": 0.0,
+   "dur": 0.56,
+   "ring": 0.25,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    0
+   ],
+   "attack": 0.1,
+   "release": 0.15
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.0,
+     0.22,
+     50,
+     70
+    ],
+    [
+     0.16,
+     0.4,
+     57,
+     95
+    ]
+   ],
+   "gain_db": 0.0,
+   "dur": 0.56,
+   "ring": 0.25,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    1
+   ],
+   "attack": 0.1,
+   "release": 0.15
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.0,
+     0.22,
+     46,
+     70
+    ],
+    [
+     0.16,
+     0.4,
+     53,
+     95
+    ]
+   ],
+   "gain_db": 0.0,
+   "dur": 0.56,
+   "ring": 0.25,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    2
+   ],
+   "attack": 0.1,
+   "release": 0.15
+  },
+  {
+   "inst": "FHornSus",
+   "notes": [
+    [
+     0.0,
+     0.22,
+     51,
+     70
+    ],
+    [
+     0.16,
+     0.4,
+     58,
+     95
+    ]
+   ],
+   "gain_db": 0.0,
+   "dur": 0.56,
+   "ring": 0.25,
+   "chain": [],
+   "start": 0.0,
+   "sustain": true,
+   "only": [
+    3
+   ],
+   "attack": 0.1,
+   "release": 0.15
+  },
+  {
+   "src": "2015/Eiravaein Works - Vaeyan II/Apparel,bracelet,silver,ceramic,glass,leather,adjusting,clamorous,alternate.M.wav",
+   "gain_db": -6,
    "pitch": [
-    -3,
-    -1
+    -2,
+    0
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 300
+    },
+    {
+     "fx": "lpf",
+     "hz": 6000
     },
     {
      "fx": "env",
-     "attack": 0.02,
-     "hold": 0.05,
-     "decay": 0.1,
+     "attack": 0,
+     "hold": 0.03,
+     "decay": 0.08,
      "curve": 1.5
     }
    ],
-   "start": 0.0,
+   "start": 0.42,
    "regions": [
     [
-     39.6963,
-     39.9787
+     0.2617,
+     0.4061
     ],
     [
-     0.0163,
-     0.3213
+     0.539,
+     0.6419
     ],
     [
-     17.9897,
-     18.2947
+     0.667,
+     0.872
     ],
     [
-     33.371,
-     33.536
+     0.123,
+     0.2667
     ]
    ]
-  },
-  {
-   "inst": "TromboneSus",
-   "notes": [
-    [
-     0.05,
-     0.35,
-     46,
-     70
-    ]
-   ],
-   "gain_db": -4,
-   "dur": 0.45,
-   "ring": 1.0,
-   "chain": [
-    {
-     "fx": "lpf",
-     "hz": 2500
-    }
-   ],
-   "start": 0.0,
-   "sustain": true,
-   "attack": 0.08
   }
  ],
  "chain": [
@@ -84,7 +177,7 @@
   }
  ],
  "tail": 0.2,
- "max_len": 0.45,
- "fade_out": 0.08,
- "by": "sfx_rest"
+ "max_len": 0.75,
+ "fade_out": 0.15,
+ "by": "sfx_redo"
 }

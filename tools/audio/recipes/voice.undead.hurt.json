@@ -67,5 +67,9 @@
  "tail": 0.2,
  "max_len": 0.45,
  "fade_out": 0.12,
- "by": "sfx_rest"
+ "by": "sfx_rest",
+ "locked": true,
+ "kept": [
+  "hurt_03"
+ ]
 }

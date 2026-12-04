@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 814,
  "lufs": -19,
- "note": "A Bulwark card: laid down with a short iron clank under the paper, a shield's weight.",
+ "note": "A Bulwark card: laid down with a heavy iron knock under the paper, a gauntlet set on a shield.",
  "layers": [
   {
    "src": "Sonniss GDC 2026/Epic Stock Media - Board Game - Sound Set Kit for Tabletop and Digital Games/PAPRHndl_Game Play Cards Dry Show Flip Toss Disgard Near 12_ESM_BG.wav",
@@ -33,20 +33,20 @@
    "start": 0.0
   },
   {
-   "src": "2015/RDGSFX008 - The Metal Shelf/Metal Shelf Hit 02.wav",
-   "gain_db": -5,
+   "src": "2015/Mechanical Wave - Undoing-Computer/Hit Impact Hard Metal Scrap Debris_UC 01.wav",
+   "gain_db": -4,
    "pitch": [
-    -4,
-    -2
+    -5,
+    -3
    ],
    "chain": [
     {
      "fx": "hpf",
-     "hz": 150
+     "hz": 100
     },
     {
      "fx": "lpf",
-     "hz": 5000
+     "hz": 2500
     },
     {
      "fx": "env",
@@ -59,20 +59,20 @@
    "start": 0.01,
    "regions": [
     [
-     0.0163,
-     0.3213
+     0.1977,
+     0.4435
     ],
     [
-     0.0163,
-     0.3213
+     3.9523,
+     4.193
     ],
     [
-     0.0163,
-     0.3213
+     2.011,
+     2.2173
     ],
     [
-     0.0163,
-     0.3213
+     8.0697,
+     8.2892
     ]
    ]
   }
@@ -93,5 +93,5 @@
  "tail": 0.2,
  "max_len": 0.4,
  "fade_out": 0.05,
- "by": "sfx_rest"
+ "by": "sfx_redo"
 }

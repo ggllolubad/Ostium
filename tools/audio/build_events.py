@@ -83,6 +83,10 @@ def voice_family(name: str) -> str:
     return "human_male"
 
 
+# Which callings speak with a woman's voice (Cole, 2026-12-03); every other calling uses the man's.
+HERO_VOICES = {"oracle": "female", "hexweaver": "female"}
+
+
 def ev(bus, desc, tier, **kw):
     e = {"bus": bus, "desc": desc, "tier": tier, "files": [], "vol_db": 0.0, "pitch": [0.96, 1.04],
          "vol_jitter_db": 1.5, "max_poly": 4, "cooldown": 0.03}
@@ -241,6 +245,10 @@ def build():
                                            pitch=[0.92, 1.08])
     for m in ["attack", "hurt", "death"]:
         E["voice.hero.%s" % m] = ev("Voice", "hero %s vocal (grunt)" % m, 2, vol_db=-4.0, pitch=[0.94, 1.06])
+        # Cole (2026-12-03): heroes voice as men or women by calling (HERO_VOICES), so a man never uses a woman's sound
+        for sx in ("male", "female"):
+            E["voice.hero_%s.%s" % (sx, m)] = ev("Voice", "%s hero %s vocal" % (sx, m), 2, vol_db=-4.0,
+                                                pitch=[0.94, 1.06], fallback="voice.hero.%s" % m)
 
     # --- ambience and music (looping, handled by the director's crossfading players)
     E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)", 1, loop=True)
@@ -309,6 +317,7 @@ def build():
         "lufs": config.TARGET_LUFS,
         "worlds": WORLD_SPACE,
         "creatures": creatures,
+        "hero_voices": {k: HERO_VOICES.get(k, "male") for k in heroes},
         "events": E,
     }
     ov_path = os.path.join(HERE, "events_overrides.json")
