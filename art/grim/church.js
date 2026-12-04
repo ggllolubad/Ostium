@@ -86,60 +86,48 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
     const opening = `M${x0} ${bot} L${x0} ${ys} C${x0} ${top - 4} ${x1} ${top - 4} ${x1} ${ys} L${x1} ${bot} Z`;
     a.raw(`<clipPath id="cryptOp"><path d="${opening}"/></clipPath><path d="${opening}" fill="#070504" stroke="${INK}" stroke-width="2.2"/>`);
     a.raw('<g clip-path="url(#cryptOp)">');
-    // the stairwell, seen in true perspective from the church floor (eye 1.6 m up at the door): a short landing, then
-    // the stair drops away down its own slope, so past the first tread's nosing the steps fall out of sight; the
-    // side walls' courses and the low barrel over the stair all run down toward the stair's vanishing point, below
-    // the eye; at the bottom, far down, candlelight on a landing
-    const FP = 92, EYE = 1.35, YH = bot - FP * EYE, K = 0.72, Z0 = 1.08, HW = 0.62;   // a steep old stair beyond a short landing: from the door it drops out of sight below the landing's edge   // a steep old stair: its vanishing point well below the eye
+    // the passage behind the door, in one consistent perspective from the church floor (eye EYE m up): it keeps the
+    // doorway's own cross-section (walls to the springing, a segmental barrel over), runs level for a landing deep
+    // enough for the door to open onto, then the floor drops away down the stair and the barrel slants down after it,
+    // out of sight behind the landing's edge. The steps themselves don't show (Cole: the roof slanting down says it).
+    const FP = 92, EYE = 1.4, YH = bot - FP * EYE, HW = (x1 - x0) / 2 / FP, YS = (bot - ys) / FP, RISE = (ys - top) / FP;
+    const Z0 = 2.05, ZC = 2.45, K = 0.8, ZF = 7.5;   // the landing's far edge (the floor drops there); where the barrel starts down after it; the slope; the far end
     const Pj = (X, Y, Z) => [cx + FP * X / Z, YH + FP * (EYE - Y) / Z];
-    const sl = Z => -K * Math.max(0, Z - Z0);                       // the stair's slope line (its nosings) at depth Z
-    const ZF = 6.2, VPy = YH + FP * K;                              // far end; the stair's vanishing point
-    const wallPoly = sd => [Pj(sd * HW, 0, 1), Pj(sd * HW, sl(ZF), ZF), Pj(sd * HW, sl(ZF) + 2.1, ZF), Pj(sd * HW, 2.3, 1)];
+    const sl = Z => -K * Math.max(0, Z - Z0), slc = Z => -K * Math.max(0, Z - ZC);   // the floor dropping past the landing; the barrel following a little further on (clear of the open door)
+    const zs = []; for (let Z = 1; Z <= ZF + 0.001; Z += 0.1) zs.push(Z);
+    const arch = (Z, n = 16) => { const o = []; for (let k = 0; k <= n; k++) { const u = -1 + 2 * k / n; o.push(Pj(u * HW, slc(Z) + YS + RISE * Math.sqrt(1 - u * u), Z)); } return o; };
+    // the barrel's underside: the strip between successive cross-sections, darkening with depth, warmed from below
+    for (let i = zs.length - 2; i >= 0; i--) { const A = arch(zs[i]), B = arch(zs[i + 1]), t = (zs[i] - 1) / (ZF - 1);
+      a.raw(`<path d="${poly([...A, ...B.reverse()])}" fill="${mix(mix('#3a3228', '#0a0806', Math.min(1, t * 1.6)), '#a06a3a', zs[i] > ZC ? Math.min(0.35, (zs[i] - ZC) * 0.12) : 0)}"/>`); }
+    // the walls, each from the floor up to the springing, along the whole run; hatched, coursed parallel to the floor
     for (const sd of [-1, 1]) {
-      a.raw(`<path d="${poly(wallPoly(sd))}" fill="${sd < 0 ? '#2a231a' : '#1e1912'}"/>`);
-      for (const [za, op] of [[2.2, 0.25], [3.4, 0.25], [4.6, 0.3]]) a.raw(`<path d="${poly([Pj(sd * HW, sl(za) - 0.6, za), Pj(sd * HW, sl(ZF) - 0.6, ZF), Pj(sd * HW, sl(ZF) + 2.4, ZF), Pj(sd * HW, sl(za) + 2.4, za)])}" fill="#000" opacity="${op}"/>`);
-      a.raw(`<path d="${poly(wallPoly(sd))}" fill="${a.hatchPat(sd < 0 ? 70 : 110, 3.2, 0.5)}" opacity="0.5"/>`);
-      // courses parallel to the stair's slope, and the joints between blocks, all running down into the depth
-      for (let h = 0.3; h < 2.3; h += 0.3) { const pts = []; for (let Z = 1; Z <= ZF; Z += 0.25) pts.push(Pj(sd * HW, sl(Z) + h, Z)); a.raw(`<path d="M${pts.map(p => f(p[0]) + ' ' + f(p[1])).join(' L')}" stroke="${INK}" stroke-width="0.8" fill="none" opacity="0.55"/>`); }
-      for (let Z = 1.3; Z < ZF; Z += 0.55) for (let h = 0.0; h < 2.2; h += 0.3) { const z2 = Z + ((h * 10) % 2 ? 0.27 : 0); const p0 = Pj(sd * HW, sl(z2) + h, z2), p1 = Pj(sd * HW, sl(z2) + h + 0.3, z2); a.raw(`<path d="M${f(p0[0])} ${f(p0[1])} L${f(p1[0])} ${f(p1[1])}" stroke="${INK}" stroke-width="0.6" opacity="0.4"/>`); }
+      const bot0 = zs.map(Z => Pj(sd * HW, sl(Z), Z)), top0 = zs.map(Z => Pj(sd * HW, slc(Z) + YS, Z));
+      const wall = [...bot0, ...top0.reverse()];
+      a.raw(`<path d="${poly(wall)}" fill="${sd < 0 ? '#2e271d' : '#221c14'}"/><path d="${poly(wall)}" fill="${a.hatchPat(sd < 0 ? 70 : 110, 3.2, 0.5)}" opacity="0.45"/>`);
+      for (const [za, op] of [[2.0, 0.2], [3.0, 0.25], [4.2, 0.3]]) { const zz = zs.filter(Z => Z >= za); a.raw(`<path d="${poly([...zz.map(Z => Pj(sd * HW, sl(Z) - 0.1, Z)), ...zz.slice().reverse().map(Z => Pj(sd * HW, slc(Z) + YS + 0.05, Z))])}" fill="#000" opacity="${op}"/>`); }
+      for (let h = 0.3; h < YS; h += 0.3) a.raw(`<path d="M${zs.map(Z => Pj(sd * HW, sl(Z) + h, Z)).map(p => f(p[0]) + ' ' + f(p[1])).join(' L')}" stroke="${INK}" stroke-width="0.7" fill="none" opacity="0.5"/>`);
+      for (let Z = 1.4; Z < ZF; Z += 0.6) for (let h = 0; h < YS - 0.2; h += 0.3) { const z2 = Z + (Math.round(h / 0.3) % 2 ? 0.3 : 0), p0 = Pj(sd * HW, sl(z2) + h, z2), p1 = Pj(sd * HW, sl(z2) + h + 0.3, z2); a.raw(`<path d="M${f(p0[0])} ${f(p0[1])} L${f(p1[0])} ${f(p1[1])}" stroke="${INK}" stroke-width="0.6" opacity="0.4"/>`); }
     }
-    // the low barrel over the stair, stepping down with it
-    { const ceil = []; for (let Z = 1; Z <= ZF; Z += 0.25) ceil.push([Pj(-HW, sl(Z) + 2.1, Z), Pj(HW, sl(Z) + 2.1, Z)]);
-      a.raw(`<path d="${poly([...ceil.map(c => c[0]), ...ceil.map(c => c[1]).reverse()])}" fill="#120e0a"/>`);
-      for (let Z = 1.4; Z < ZF; Z += 0.7) { const c0 = Pj(-HW, sl(Z) + 2.1, Z), c1 = Pj(HW, sl(Z) + 2.1, Z); a.raw(`<path d="M${f(c0[0])} ${f(c0[1])} Q${f(cx)} ${f(c0[1] - FP * 0.25 / Z)} ${f(c1[0])} ${f(c1[1])}" stroke="${mix('#3a3228', '#e09a54', Math.min(1, Math.max(0, (Z - 2.2) / 3)) * 0.85)}" stroke-width="${f(Math.max(0.8, 3 / Z))}" fill="none"/>`); } }
-    // the steps going down, drawn far to near so each nosing hides the near part of the tread below it: from the door
-    // only a sliver of each tread shows past the nosing above it, the slivers getting thinner and darker as they fall
-    // away, a hard dark line under every nosing
-    { const N = 14, G = 0.27, RS = 0.19;
-      for (let i = N - 1; i >= 0; i--) {
-        const za = Z0 + G * i, zb = za + G, y = -RS * (i + 1), t = i / N, lit = Math.max(0, 0.75 - t * 1.6);
-        const q = [Pj(-HW, y, za), Pj(HW, y, za), Pj(HW, y, zb), Pj(-HW, y, zb)];
-        a.raw(`<path d="${poly(q)}" fill="${mix('#0e0b08', '#9a8664', lit)}"/>`);
-        const n0 = Pj(-HW, y, za), n1 = Pj(HW, y, za); a.raw(`<path d="M${f(n0[0])} ${f(n0[1])} L${f(n1[0])} ${f(n1[1])}" stroke="#f0dcb0" stroke-width="${f(Math.max(0.6, 2.4 - t * 3))}" opacity="${f(Math.max(0, 0.95 - t * 1.7))}"/>`);
-        const f0 = Pj(-HW, y, zb), f1 = Pj(HW, y, zb); a.raw(`<path d="M${f(f0[0])} ${f(f0[1])} L${f(f1[0])} ${f(f1[1])}" stroke="#050403" stroke-width="${f(Math.max(0.8, 2.6 - t * 2))}"/>`);
-      }
-    }
-    // the landing inside the door, lit by the candle on it; its edge where the first step drops away
-    { const land = [Pj(-HW, 0, 1), Pj(HW, 0, 1), Pj(HW, 0, Z0), Pj(-HW, 0, Z0)]; a.raw(`<path d="${poly(land)}" fill="#3e352a" stroke="${INK}" stroke-width="1"/>`);
-      const n0 = Pj(-HW, 0, Z0), n1 = Pj(HW, 0, Z0); a.raw(`<path d="M${f(n0[0])} ${f(n0[1] + 1.5)} L${f(n1[0])} ${f(n1[1] + 1.5)}" stroke="#050403" stroke-width="3.2"/><path d="M${f(n0[0])} ${f(n0[1] - 0.5)} L${f(n1[0])} ${f(n1[1] - 0.5)}" stroke="#f0dcb0" stroke-width="1.6" opacity="0.75"/>`); }
-    // an iron handrail on the left wall, on brackets, running down with the stair below the landing's edge
-    { const rail = []; for (let Z = Z0; Z <= 5.2; Z += 0.1) rail.push(Pj(-HW + 0.06, sl(Z) + 0.7, Z));
-      const d = 'M' + rail.map(p => f(p[0]) + ' ' + f(p[1])).join(' L');
-      a.raw(`<path d="${d}" stroke="${INK}" stroke-width="3" fill="none"/><path d="${d}" stroke="#6a645a" stroke-width="1.3" fill="none"/>`);
-      { const p = Pj(-HW + 0.06, 0.7, Z0), q = Pj(-HW + 0.06, 0, Z0); a.raw(`<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${INK}" stroke-width="3.4"/><path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="#6a645a" stroke-width="1.4"/>`); }   // its newel at the top
-      for (const Z of [1.8, 2.7, 3.7]) { const p = Pj(-HW + 0.06, sl(Z) + 0.7, Z), q = Pj(-HW, sl(Z) + 0.64, Z); a.raw(`<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${INK}" stroke-width="1.8"/>`); } }
-    // a candle stub on the landing inside the door, lighting the reveal and the door
-    { const sx = cx - 34, sy = bot - 4; a.raw(a.drip(sx - 2, sy - 12, 8, 1.4, '#d8ccb0') + `<rect x="${f(sx - 3.5)}" y="${f(sy - 16)}" width="7" height="16" fill="#d8ccb0" stroke="${INK}" stroke-width="0.8"/>` + D.flame(sx, sy - 16, 13, 3.6) + a.glow(sx, sy - 22, 60, '#ffb060', 0.35)); }
+    // transverse joints across the barrel every so often, the lower ones catching warm light from below
+    for (let Z = 1.5; Z < ZF; Z += 0.75) { const A = arch(Z); a.raw(`<path d="M${A.map(p => f(p[0]) + ' ' + f(p[1])).join(' L')}" stroke="${mix('#4a4034', '#e09a54', Z > ZC ? Math.min(0.8, (Z - ZC) * 0.3) : 0)}" stroke-width="${f(Math.max(0.8, 2.6 / Z))}" fill="none"/>`); }
+    // the landing: flags from the threshold to its far edge, where the floor drops away (a hard lip, black beyond)
+    { const land = [Pj(-HW, 0, 1), Pj(HW, 0, 1), Pj(HW, 0, Z0), Pj(-HW, 0, Z0)]; a.raw(`<path d="${poly(land)}" fill="#4a4034"/>`);
+      for (const Z of [1.35, 1.7]) { const p = Pj(-HW, 0, Z), q = Pj(HW, 0, Z); a.raw(`<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="${INK}" stroke-width="0.8" opacity="0.6"/>`); }
+      const n0 = Pj(-HW, 0, Z0), n1 = Pj(HW, 0, Z0); a.raw(`<path d="M${f(n0[0])} ${f(n0[1])} L${f(n1[0])} ${f(n1[1])}" stroke="#d8c098" stroke-width="1.4" opacity="0.6"/>`); }
+    // the oak door, swung open inward against the right-hand wall: its face toward us is the door's inside, set in the
+    // wall's plane, as wide as the doorway (so it reaches back along the landing) and with the doorway's arched head;
+    // its planks, two iron straps, the ring; its thick edge showing at the far end
+    { const X = HW - 0.05, DW = 2 * HW, top = u => YS + RISE * Math.sqrt(Math.max(0, 1 - Math.pow((u - HW) / HW, 2)));
+      const us = []; for (let k = 0; k <= 16; k++) us.push(k / 16 * DW);
+      const face = [...us.map(u => Pj(X, top(u), 1 + u)), Pj(X, 0, 1 + DW), Pj(X, 0, 1)];
+      a.shape({ d: poly(face), fill: '#4a3420', depth: 5, hatch: 80, mottle: 0.25, ink: 1.5, hlOp: 0.12 });
+      for (const u of [0.27, 0.54, 0.81, 1.08]) { const p = Pj(X, 0, 1 + u), q = Pj(X, top(u), 1 + u); a.raw(`<path d="M${f(p[0])} ${f(p[1])} L${f(q[0])} ${f(q[1])}" stroke="#1a120a" stroke-width="1.1"/>`); }
+      for (const y of [0.35, 1.05]) { const q = [Pj(X, y, 1.02), Pj(X, y, 1 + DW - 0.05), Pj(X, y + 0.1, 1 + DW - 0.05), Pj(X, y + 0.1, 1.02)]; a.raw(`<path d="${poly(q)}" fill="#2a2622" stroke="${INK}" stroke-width="0.9"/>`); }
+      { const c = Pj(X, 0.8, 1 + DW - 0.3); a.raw(`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="2.2" ry="4.4" fill="none" stroke="${INK}" stroke-width="2.2"/><ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="2.2" ry="4.4" fill="none" stroke="#6a645a" stroke-width="1"/>`); }
+      const e0 = Pj(X, 0, 1 + DW), e1 = Pj(X, top(DW - 0.02), 1 + DW), e2 = Pj(X - 0.08, top(DW - 0.02), 1 + DW), e3 = Pj(X - 0.08, 0, 1 + DW); a.raw(`<path d="${poly([e0, e1, e2, e3])}" fill="#2a1c10" stroke="${INK}" stroke-width="0.8"/>`); }
+    // a candle stub on the landing, its light on the floor and the door
+    { const c = Pj(-HW + 0.25, 0, 1.3); a.raw(a.drip(c[0] - 2, c[1] - 12, 8, 1.4, '#d8ccb0') + `<rect x="${f(c[0] - 3.5)}" y="${f(c[1] - 16)}" width="7" height="16" fill="#d8ccb0" stroke="${INK}" stroke-width="0.8"/>` + D.flame(c[0], c[1] - 16, 13, 3.6) + a.glow(c[0], c[1] - 22, 60, '#ffb060', 0.3)); }
     a.raw('</g>');
-    // the oak door, swung back against the right-hand reveal: its inner face foreshortened, planks, two iron straps,
-    // the ring handle; its arched top edge
-    { const dx0 = x1 - 34, dx1 = x1 - 4, dt = ys - 26, db = bot;
-      const door = `M${dx0} ${db} L${dx0} ${dt + 18} Q${dx0 + 4} ${dt - 6} ${dx1} ${dt - 22} L${dx1} ${db} Z`;
-      a.shape({ d: door, fill: '#4a3420', depth: 6, hatch: 80, mottle: 0.25, ink: 1.6, hlOp: 0.15,
-        lines: [0.33, 0.66].map(k => `M${f(dx0 + (dx1 - dx0) * k)} ${f(dt + 10 - 30 * k)} L${f(dx0 + (dx1 - dx0) * k)} ${db}`), lineCol: '#1a120a', lineW: 1.2 });
-      for (const y of [dt + 40, db - 44]) a.raw(`<path d="M${dx0} ${f(y + 4)} L${dx1} ${f(y - 4)} L${dx1} ${f(y + 4)} L${dx0} ${f(y + 12)} Z" fill="#2a2622" stroke="${INK}" stroke-width="1"/><circle cx="${dx0 + 6}" cy="${f(y + 7)}" r="1.6" fill="#6a645c"/>`);
-      a.raw(`<ellipse cx="${dx0 + 14}" cy="${f((dt + db) / 2 + 8)}" rx="5" ry="7" fill="none" stroke="${INK}" stroke-width="3"/><ellipse cx="${dx0 + 14}" cy="${f((dt + db) / 2 + 8)}" rx="5" ry="7" fill="none" stroke="#5a544c" stroke-width="1.6"/>`);
-      }
     // the threshold: a worn sill stone
     a.shape({ d: `M${x0 - 6} ${bot - 4} L${x1 + 6} ${bot - 4} L${x1 + 8} ${bot + 2} L${x0 - 8} ${bot + 2} Z`, fill: '#8a806c', depth: 3, hatch: 80, ink: 1.2, hlOp: 0.2 });
   }
