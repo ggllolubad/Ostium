@@ -1557,10 +1557,7 @@
    "desc": "any Conjunction (generic)",
    "tier": 1,
    "files": [
-    "conj/conj_01.wav",
-    "conj/conj_02.wav",
-    "conj/conj_03.wav",
-    "conj/conj_04.wav"
+    "conj/conj_01.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1570,7 +1567,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "e359845ca1"
   },
   "conj.fire+frost": {
@@ -23898,8 +23895,6 @@
    "tier": 2,
    "files": [
     "voice/hero_male/cast/cast_01.wav",
-    "voice/hero_male/cast/cast_02.wav",
-    "voice/hero_male/cast/cast_03.wav",
     "voice/hero_male/cast/cast_04.wav"
    ],
    "vol_db": -4.0,
@@ -23910,7 +23905,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "dbe22a9d94"
   }
  },

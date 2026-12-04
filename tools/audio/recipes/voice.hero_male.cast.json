@@ -318,5 +318,10 @@
  "tail": 0.2,
  "max_len": 0.8,
  "fade_out": 0.15,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "cast_01",
+  "cast_04"
+ ]
 }
