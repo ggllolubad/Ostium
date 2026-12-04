@@ -15852,7 +15852,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "rendered",
-   "recipe_hash": "f03f37704c"
+   "recipe_hash": "a54e7de797"
   },
   "voice.human_female.hurt": {
    "bus": "Voice",
@@ -23789,10 +23789,7 @@
    "desc": "male hero attack vocal",
    "tier": 2,
    "files": [
-    "voice/hero_male/attack/attack_01.wav",
-    "voice/hero_male/attack/attack_02.wav",
-    "voice/hero_male/attack/attack_03.wav",
-    "voice/hero_male/attack/attack_04.wav"
+    "voice/hero_male/attack/attack_02.wav"
    ],
    "vol_db": -4.0,
    "pitch": [
@@ -23803,7 +23800,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "1e5d418f43"
   },
   "voice.hero_female.attack": {
@@ -23826,7 +23823,7 @@
    "cooldown": 0.03,
    "fallback": "voice.hero.attack",
    "status": "rendered",
-   "recipe_hash": "977e98f44c"
+   "recipe_hash": "1432266ace"
   },
   "voice.hero_male.hurt": {
    "bus": "Voice",

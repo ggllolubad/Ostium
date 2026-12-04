@@ -4965,7 +4965,6 @@
  },
  "voice.hero_female.attack": {
   "sources": [
-   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
    "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
   ],
   "synth": []
@@ -5006,7 +5005,8 @@
  },
  "voice.human_female.attack": {
   "sources": [
-   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav"
+   "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
+   "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav"
   ],
   "synth": []
  },

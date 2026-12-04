@@ -71,5 +71,9 @@
  "tail": 0.2,
  "max_len": 0.5,
  "fade_out": 0.1,
- "by": "sfx_redo"
+ "by": "sfx_redo",
+ "locked": true,
+ "kept": [
+  "attack_02"
+ ]
 }

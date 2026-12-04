@@ -176,6 +176,7 @@ def build():
         0.55, -26)
     round40(B, V, vc)
     round41(B, V, vc)
+    round42(B, V, vc)
     import json
     old = json.load(open(os.path.join(HERE, "recipes", "camp.rest.json")))
     B["camp.rest"]["seed"] = old["seed"]
@@ -238,6 +239,19 @@ def round41(B, V, vc):
     V("voice.human_female.attack", [
         L("v_fem_creature", [[4.40, 4.95], [2.25, 2.8], [7.37, 7.9], [0.55, 1.05]], 0, (-2, -1), vc + [lp(6500), env(0.008, 0.28, 0.25)])],
         0.6, -17, fade=0.12)
+
+
+def round42(B, V, vc):
+    """Round 41 feedback (Cole): heroine "3 and 4 are better but less high pitched little girl sounding"; the woman foe
+    redone. Both now come from the front of the aggressive yell only, pitched down into a grown woman's range: the
+    heroine 3 to 4 semitones down, the foes further (5 to 7) with a little of the raging rasp under it for grit."""
+    V("voice.hero_female.attack", [
+        L("v_f_yell", [[0.05, 0.42], [0.07, 0.44], [0.05, 0.40], [0.09, 0.46]], 0, (-4, -3), vc + [lp(6000), env(0.015, 0.2, 0.14)])],
+        0.45, -17, fade=0.1)
+    V("voice.human_female.attack", [
+        L("v_f_yell", [[0.05, 0.5], [0.08, 0.52], [0.06, 0.48], [0.1, 0.55]], 0, (-7, -5), vc + [lp(5000), env(0.015, 0.25, 0.18)]),
+        L("v_fem_creature", [[4.40, 4.85], [2.25, 2.7], [7.37, 7.8], [0.55, 1.0]], -9, (-3, -2), vc + [lp(4000), env(0.01, 0.2, 0.2)])],
+        0.55, -17, fade=0.12)
 
 
 if __name__ == "__main__":

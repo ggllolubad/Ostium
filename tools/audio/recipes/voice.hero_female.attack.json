@@ -7,11 +7,11 @@
  "note": "A woman's effort on a blow: a short sharp exhale or grunt. Used by the Oracle and Hexweaver.",
  "layers": [
   {
-   "src": "2015/Coll Anderson - Monster Zombie Vocal/EFX SD Female Ragging Creature 03 A.wav",
+   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav",
    "gain_db": 0,
    "pitch": [
-    1,
-    2
+    -4,
+    -3
    ],
    "chain": [
     {
@@ -24,64 +24,34 @@
     },
     {
      "fx": "lpf",
-     "hz": 8000
+     "hz": 6000
     },
     {
      "fx": "env",
-     "attack": 0.008,
-     "hold": 0.16,
-     "decay": 0.2,
+     "attack": 0.015,
+     "hold": 0.2,
+     "decay": 0.14,
      "curve": 1.5
     }
    ],
    "start": 0.0,
    "regions": [
     [
-     4.4,
-     4.78
+     0.05,
+     0.42
     ],
     [
-     2.25,
-     2.63
+     0.07,
+     0.44
+    ],
+    [
+     0.05,
+     0.4
+    ],
+    [
+     0.09,
+     0.46
     ]
-   ],
-   "only": [
-    0,
-    1
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/344 Audio - Anime Fight Voices Vol. 2/VOXFem_Anime, Warrior Elf Princess Aggressive Yell_344 Audio_Anime Fight Voices Vol 2_14.wav",
-   "gain_db": 0,
-   "pitch": [
-    -1,
-    1
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 80
-    },
-    {
-     "fx": "lpf",
-     "hz": 9000
-    },
-    {
-     "fx": "env",
-     "attack": 0.02,
-     "hold": 0.18,
-     "decay": 0.12,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.05,
-    0.42
-   ],
-   "only": [
-    2,
-    3
    ]
   }
  ],
