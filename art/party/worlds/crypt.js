@@ -441,7 +441,7 @@ function votiveSkull() {
   f.bone('mane');
   f.raw('<g class="em">');
   // (only rising fire, as in Cole's reference: from low behind the jaw up the back of the skull to past its crown)
-  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 190, 74, -0.16, 1], [-0.72, 0.56, 210, 82, -0.14, -1], [-0.86, 0.18, 200, 84, -0.1, 1], [-0.84, -0.24, 170, 76, -0.08, -1], [-0.64, -0.62, 130, 64, -0.04, 1], [-0.34, -0.88, 96, 50, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 152, 72, -0.16, 1], [-0.72, 0.56, 168, 80, -0.14, -1], [-0.86, 0.18, 160, 82, -0.1, 1], [-0.84, -0.24, 136, 74, -0.08, -1], [-0.64, -0.62, 104, 62, -0.04, 1], [-0.34, -0.88, 78, 48, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // ---- the mandible: ramus near-vertical from the condyle down to the angle, the coronoid tucked under the arch, a deep
   // body to a squared chin with its triangle; the lower teeth just behind the upper ones; hinged at the condyle
@@ -518,7 +518,7 @@ function votiveSkull() {
   f.raw(`<path d="${E.smooth(Fk([...wrapIn, ...wrapOut]))}" fill="#f08a30" opacity="0.72"/>`);
   f.raw(`<path d="${E.smooth(Fk([[-0.5, -0.5], [-0.62, -0.1], [-0.56, 0.34], [-0.42, 0.66], [-0.66, 0.6], [-0.84, 0.1], [-0.76, -0.4]]))}" fill="#ffd27a" opacity="0.62"/>`);
   f.line(Fk([[-0.66, -0.84], [-0.96, -0.46], [-1.06, 0.0], [-0.96, 0.44], [-0.62, 0.84]]), 1.1, '#8a2c14', { op: 0.6 });
-  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 120, 52, -0.08, 1], [-0.72, -0.08, 150, 56, -0.12, -1], [-0.64, 0.36, 160, 52, -0.14, 1], [-0.46, -0.74, 84, 40, -0.02, -1], [-0.42, 0.74, 170, 48, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 96, 50, -0.08, 1], [-0.72, -0.08, 120, 54, -0.12, -1], [-0.64, 0.36, 128, 50, -0.14, 1], [-0.46, -0.74, 68, 38, -0.02, -1], [-0.42, 0.74, 136, 46, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // thin, light flame licking up over the side of the skull, the temple, the cheek's arch and the crown (never over the
   // face): see-through tongues so the bone shows through them and the whole head reads as engulfed
