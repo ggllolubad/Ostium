@@ -7,9 +7,9 @@
     "t": 0.4,
     "e": "out",
     "b": {
-     "upperarm_n": 137.9,
-     "forearm_n": 115.3,
-     "hand_n": 80.5,
+     "upperarm_n": -167.1,
+     "forearm_n": 90.3,
+     "hand_n": 0.5,
      "torso": -6,
      "head": -5
     }
@@ -18,9 +18,9 @@
     "t": 0.5,
     "e": "lin",
     "b": {
-     "upperarm_n": 135.9,
-     "forearm_n": 115.3,
-     "hand_n": 80.5,
+     "upperarm_n": -169.1,
+     "forearm_n": 90.3,
+     "hand_n": 0.5,
      "torso": -6,
      "head": -5
     }
@@ -127,15 +127,15 @@
     "s": {
      "torso": [
       0,
-      -40
+      -30
      ]
     },
     "b": {
-     "upperarm_n": 177.9,
-     "forearm_n": 105.3,
-     "hand_n": 70.5,
-     "upperarm_f": -136.5,
-     "forearm_f": 61.7,
+     "upperarm_n": -142.1,
+     "forearm_n": 95.3,
+     "hand_n": 20.5,
+     "upperarm_f": -96.5,
+     "forearm_f": 51.7,
      "head": -8
     }
    },
@@ -145,7 +145,7 @@
     "s": {
      "torso": [
       20,
-      -26
+      -20
      ]
     },
     "b": {
@@ -163,7 +163,7 @@
     "s": {
      "torso": [
       0,
-      -8
+      -6
      ]
     }
    }

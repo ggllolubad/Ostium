@@ -1316,8 +1316,8 @@ k = "anvil_titan"
 put(k, "full_blow", clip(1.25, [
     K(0.38, "out", sq=1.02, b=A(k, ("n", -140, -125, "hammer", 175), head=-6)),
     K(0.5, "lin", sq=1.02, b=A(k, ("n", -142, -128, "hammer", 178), head=-6)),
-    K(0.62, "snap", sq=0.97, off=[12, 0], lean=5, b=A(k, ("n", 55, 80, "hammer", 90), head=6)),
-    K(0.84, "out", sq=0.98, lean=3, b=A(k, ("n", 57, 82, "hammer", 92), head=4)),
+    K(0.62, "snap", sq=0.97, off=[12, 0], lean=5, b=A(k, ("n", 15, 35, "hammer", 35), head=6)),
+    K(0.84, "out", sq=0.98, lean=3, b=A(k, ("n", 18, 40, "hammer", 40), head=4)),
 ], impact=0.62, still=0.9, fx="quake"))
 put(k, "tap", clip(0.9, [
     K(0.2, "out", b=A(k, ("n", -165, -85, "hammer", -175))), K(0.3, "snap", b=A(k, ("n", -125, -40, "hammer", -115))),
@@ -1563,6 +1563,155 @@ put(k, "gulp", clip(1.1, [
     K(0.8, "out", s={"head": [20, -8]}),
 ], impact=0.58, still=0.9, fx="melee"))
 
+
+# ------------------------------------------------------------------ round five
+k = "simmering_matron"   # her arms rest along the rim at shoulder height: blows are slaps down onto the rim and over it
+put(k, "grasp", clip(0.95, [
+    K(0.4, "out", b=A(k, ("f", -35, -85), torso=-6, head=-3)),
+    K(0.55, "snap", b=A(k, ("f", 30, 40), torso=12, head=4), sq=0.98),
+    K(0.75, "out", b=A(k, ("f", 28, 38), torso=8)),
+], impact=0.55, still=0.9, fx="melee"))
+put(k, "boil", clip(1.2, [
+    K(0.4, "io", sq=1.04, s={"steam_back": [0, -24], "steam_front": [0, -20]}, b=A(k, ("f", -40, -90), head=-12)),
+    K(0.6, "snap", sq=0.97, s={"steam_back": [0, -40], "steam_front": [0, -34]}, b=A(k, ("f", 30, 40), torso=8)),
+    K(0.85, "io", s={"steam_back": [0, -20], "steam_front": [0, -16]}),
+], impact=0.6, still=0.9, fx="quake"))
+put(k, "wave", clip(1.1, [
+    K(0.38, "out", b=A(k, ("n", 160, -150, "wave", -150), torso=-6, head=-4)),
+    K(0.58, "snap", b=A(k, ("n", -30, -45, "wave", -30), torso=10, head=4), s={"steam_front": [10, -10]}),
+    K(0.8, "out", b=A(k, ("n", -20, -35, "wave", -20), torso=6)),
+], impact=0.58, still=0.9, fx="quake"))
+
+k = "riven_jarl"   # the axe is long: a waist-high head would go through the floor, so it lands level and forward
+put(k, "cleave", clip(1.15, [
+    K(0.38, "out", b=A(k, ("f", -110, -130, "axe", -160), torso=-6, head=-5)),
+    K(0.48, "lin", b=A(k, ("f", -112, -132, "axe", -162), torso=-6, head=-5)),
+    K(0.6, "snap", b=A(k, ("f", 5, 10, "axe", 25), torso=10, head=5)),
+    K(0.82, "out", b=A(k, ("f", 10, 15, "axe", 30), torso=7)),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "fissure", clip(1.3, [
+    K(0.4, "out", sq=1.02, b=A(k, ("f", -120, -140, "axe", -165), torso=-9, head=-8)),
+    K(0.5, "lin", sq=1.02, b=A(k, ("f", -122, -142, "axe", -167), torso=-9, head=-8)),
+    K(0.64, "snap", sq=0.96, b=A(k, ("f", 20, 30, "axe", 45), torso=14, head=8)),
+    K(0.86, "out", b=A(k, ("f", 22, 32, "axe", 47), torso=11)),
+], impact=0.64, still=1.0, fx="quake"))
+
+k = "barrow_king"   # his far forearm rests on the throne's arm: the torso turns little so it stays there
+for c in ("sweep", "axe"):
+    for kk in R[k][c]["keys"]:
+        if "torso" in kk["b"]:
+            kk["b"]["torso"] = round(kk["b"]["torso"] * 0.35, 1)
+
+k = "the_shrouds"
+put(k, "drop", clip(1.2, [
+    K(0.3, "out", s={"m1_pelvis": [0, -10]}),
+    K(0.55, "in", s={"m1_pelvis": [80, 130]}, b={"m1_torso": -14}),
+    K(0.75, "out", s={"m1_pelvis": [70, 118]}, b={"m1_torso": -8}),
+], impact=0.55, still=0.9, fx="melee"))
+
+k = "bell_below"
+put(k, "reach", clip(1.0, [
+    K(0.4, "out", b={"reacher": 25, "chain": 2}),
+    K(0.56, "snap", b={"reacher": -35, "chain": -3}),
+    K(0.78, "out", b={"reacher": -24}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "wheel_of_thrones"
+R[k]["grind"]["keys"][2]["e"] = "snap"
+
+
+# ------------------------------------------------------------------ round six
+k = "drowned_king"   # the sceptre is long and held near its head: raised, it is carried forward, never down his face
+put(k, "decree", clip(1.1, [
+    K(0.45, "io", b=A(k, ("f", -45, -60, "sceptre", 15), ("n", 40, -20), torso=-6, head=-12)),
+    K(0.75, "io", b=A(k, ("f", -47, -62, "sceptre", 13), ("n", 42, -22), torso=-6, head=-14)),
+], impact=0.55, still=0.9, fx="hex_all"))
+put(k, "gorge", clip(1.1, [
+    K(0.3, "io", b=A(k, ("n", 40, 20), torso=10, head=8)),
+    K(0.52, "snap", b=A(k, ("n", 35, -60), torso=6, head=12)),
+    K(0.78, "io", b=A(k, ("n", 37, -58), torso=5, head=10)),
+], impact=0.55, still=0.9, fx="heal"))
+
+k = "anvil_titan"
+put(k, "tap", clip(0.9, [
+    K(0.2, "out", b=A(k, ("n", -150, -100, "hammer", -170))), K(0.3, "snap", b=A(k, ("n", -20, 20, "hammer", 30))),
+    K(0.45, "out", b=A(k, ("n", -150, -100, "hammer", -170))), K(0.55, "snap", lean=2, b=A(k, ("n", -15, 25, "hammer", 35))),
+], impact=0.55, still=0.8, fx="melee"))
+
+k = "mother_of_brine"
+for kk in R[k]["embrace"]["keys"]:
+    kk["b"].pop("torso", None)
+
+k = "the_broadside"   # the hull is the whole ship and its sea: it does not heel, it shudders
+R[k]["broadside"]["keys"] = [kk for kk in R[k]["broadside"]["keys"] if "hull" not in kk.get("b", {})] + [
+    K(0.3, "snap", sq=0.98), K(0.4, "out", sq=1.0), K(0.46, "snap", sq=0.98), K(0.56, "out", sq=1.0), K(0.62, "snap", sq=0.98)]
+
+k = "the_shrouds"   # the web is the root and stands on the deck: it never tilts
+put(k, "part", clip(1.3, [
+    K(0.4, "out", g={"spread": -6}, sq=0.99), K(0.6, "snap", g={"spread": 12}, sq=1.02), K(0.85, "out", g={"spread": 3}),
+], impact=0.6, still=0.9, fx="quake"))
+put(k, "icicles", clip(1.0, [K(0.2, "io", s={"yard": [0, -6]}), K(0.35, "io", s={"yard": [0, 6]}), K(0.5, "io", s={"yard": [0, -6]}),
+                             K(0.65, "io", s={"yard": [0, 6]})], impact=0.5, still=0.9, fx="hex_all"))
+put(k, "yard", clip(1.2, [
+    K(0.4, "out", b={"yard": -2}, s={"yard": [10, -8]}), K(0.6, "snap", b={"yard": 3}, s={"yard": [-20, 6]}),
+    K(0.82, "out", b={"yard": -1}),
+], impact=0.6, still=0.9, fx="melee"))
+
+k = "thunder_whale"
+for c in ("breach", "fluke", "ram", "song"):
+    for kk in R[k][c]["keys"]:
+        kk.pop("sq", None)
+
+k = "firstbreaker"
+put(k, "pick", clip(1.1, [
+    K(0.4, "out", b=A(k, ("n", -45, -80, "pick", -170), torso=-6, head=-5)),
+    K(0.5, "lin", b=A(k, ("n", -47, -82, "pick", -172), torso=-6, head=-5)),
+    K(0.62, "snap", b=A(k, ("n", 20, 30, "pick", 50), torso=12, head=5)),
+    K(0.84, "out", b=A(k, ("n", 24, 34, "pick", 54), torso=9)),
+], impact=0.62, still=0.9, fx="melee"))
+put(k, "rise", clip(1.3, [
+    K(0.45, "out", s={"torso": [0, -30]}, b=A(k, ("n", -20, -50, "pick", -120), ("f", -10, -40), head=-8)),
+    K(0.62, "snap", s={"torso": [20, -20]}, b=A(k, ("n", 40, 60, "pick", 70), ("f", 40, 50), head=8)),
+    K(0.86, "out", s={"torso": [0, -6]}),
+], impact=0.62, still=1.0, fx="quake"))
+
+k = "unspoken_bear"
+put(k, "two_paws", clip(1.15, [
+    K(0.4, "out", sq=1.03, b=A(k, ("n", -75, -90), ("f", -120, -110), torso=-8, head=-6)),
+    K(0.48, "lin", sq=1.03, b=A(k, ("n", -77, -92), ("f", -122, -112), torso=-8, head=-6)),
+    K(0.62, "snap", sq=0.96, off=[24, 0], b=A(k, ("n", 40, 65), ("f", 30, 55), torso=16, head=8)),
+    K(0.84, "out", off=[16, 0], b=A(k, ("n", 45, 70), ("f", 35, 60), torso=12)),
+], impact=0.62, still=0.9, fx="melee", plant=True))
+put(k, "swipe", clip(0.9, [
+    K(0.38, "out", b=A(k, ("n", -60, -110), torso=-8)),
+    K(0.52, "snap", off=[20, 0], b=A(k, ("n", 35, 65), torso=12)),
+], impact=0.52, still=0.9, fx="melee", plant=True))
+put(k, "stand", clip(1.1, [
+    K(0.45, "io", sq=1.04, b=A(k, ("n", -30, -60), ("f", -110, -110), head=-6)),
+    K(0.8, "io", sq=1.03, b=A(k, ("n", -32, -62), ("f", -112, -112))),
+], impact=0.45, still=1.0, fx="ward", plant=True))
+
+k = "lady_of_the_bower"
+put(k, "canes", clip(0.95, [
+    K(0.4, "out", b=A(k, ("f", -40, -75), torso=-8)),
+    K(0.55, "snap", off=[16, 0], b=A(k, ("f", 30, 35), torso=10)),
+], impact=0.55, still=0.9, fx="melee", plant=True))
+put(k, "spring", clip(1.2, [
+    K(0.45, "io", b=A(k, ("n", -20, -45), ("f", -30, -55), head=-12)),
+    K(0.8, "io", b=A(k, ("n", -22, -47), ("f", -32, -57), head=-12)),
+], impact=0.5, still=0.9, fx="buff"))
+
+
+k = "dead_cart"   # the carter holds his hook upright before the horse: raised back, then swung down at the heroes
+put(k, "hook", clip(1.0, [
+    K(0.4, "out", b=A(k, ("cn", -60, -110, "carter_hook", -140), carter_torso=-6)),
+    K(0.56, "snap", b=A(k, ("cn", 40, 10, "carter_hook", 25), carter_torso=8)),
+    K(0.78, "out", b=A(k, ("cn", 45, 15, "carter_hook", 30), carter_torso=5)),
+], impact=0.56, still=0.9, fx="melee"))
+
+R["anvil_titan"]["floor_props"] = False   # his body is the root: it must never be tipped to keep a prop off the floor
+for _kk in R["anvil_titan"]["full_blow"]["keys"]:
+    _kk.pop("lean", None)
 
 # moves that share a signature clip with another of the same ruler's moves
 MORE = {

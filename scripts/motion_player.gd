@@ -547,7 +547,7 @@ var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without 
 ## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
 const DYN_PRESETS := {
 	"hang": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
-	"panel": {"g": 1.0, "z": 0.3, "max": 90.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
+	"panel": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
 	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
 	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
 	"sleeve": {"g": 1.0, "z": 0.3, "max": 60.0, "i": 0.8, "f": 1.4},    # hanging sleeves

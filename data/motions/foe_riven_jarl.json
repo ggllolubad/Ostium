@@ -9,8 +9,8 @@
     "b": {
      "upperarm_f": 168.4,
      "forearm_f": 65.3,
-     "hand_f": 65.8,
-     "torso": -9,
+     "hand_f": 55.8,
+     "torso": -6,
      "head": -5
     }
    },
@@ -20,8 +20,8 @@
     "b": {
      "upperarm_f": 166.4,
      "forearm_f": 65.3,
-     "hand_f": 65.8,
-     "torso": -9,
+     "hand_f": 55.8,
+     "torso": -6,
      "head": -5
     }
    },
@@ -29,10 +29,10 @@
     "t": 0.6,
     "e": "snap",
     "b": {
-     "upperarm_f": -31.6,
-     "forearm_f": 105.3,
-     "hand_f": 95.8,
-     "torso": 14,
+     "upperarm_f": -76.6,
+     "forearm_f": 90.3,
+     "hand_f": 100.8,
+     "torso": 10,
      "head": 5
     }
    },
@@ -40,10 +40,10 @@
     "t": 0.82,
     "e": "out",
     "b": {
-     "upperarm_f": -29.6,
-     "forearm_f": 105.3,
-     "hand_f": 95.8,
-     "torso": 10
+     "upperarm_f": -71.6,
+     "forearm_f": 90.3,
+     "hand_f": 100.8,
+     "torso": 7
     }
    }
   ],
@@ -59,12 +59,10 @@
     "e": "out",
     "sq": 1.02,
     "b": {
-     "upperarm_f": 143.4,
+     "upperarm_f": 158.4,
      "forearm_f": 65.3,
-     "hand_f": 65.8,
-     "upperarm_n": 137.5,
-     "forearm_n": 76.2,
-     "torso": -12,
+     "hand_f": 60.8,
+     "torso": -9,
      "head": -8
     }
    },
@@ -73,12 +71,10 @@
     "e": "lin",
     "sq": 1.02,
     "b": {
-     "upperarm_f": 141.4,
+     "upperarm_f": 156.4,
      "forearm_f": 65.3,
-     "hand_f": 65.8,
-     "upperarm_n": 135.5,
-     "forearm_n": 76.2,
-     "torso": -12,
+     "hand_f": 60.8,
+     "torso": -9,
      "head": -8
     }
    },
@@ -87,12 +83,10 @@
     "e": "snap",
     "sq": 0.96,
     "b": {
-     "upperarm_f": -36.6,
+     "upperarm_f": -61.6,
      "forearm_f": 95.3,
-     "hand_f": 95.8,
-     "upperarm_n": -77.5,
-     "forearm_n": 111.2,
-     "torso": 16,
+     "hand_f": 100.8,
+     "torso": 14,
      "head": 8
     }
    },
@@ -100,12 +94,10 @@
     "t": 0.86,
     "e": "out",
     "b": {
-     "upperarm_f": -34.6,
+     "upperarm_f": -59.6,
      "forearm_f": 95.3,
-     "hand_f": 95.8,
-     "upperarm_n": -75.5,
-     "forearm_n": 111.2,
-     "torso": 13
+     "hand_f": 100.8,
+     "torso": 11
     }
    }
   ],

@@ -33,11 +33,10 @@
      12,
      0
     ],
-    "lean": 5,
     "b": {
-     "upperarm_n": -149.2,
-     "forearm_n": -60.7,
-     "hand_n": 100.2,
+     "upperarm_n": 170.8,
+     "forearm_n": -65.7,
+     "hand_n": 90.2,
      "head": 6
     }
    },
@@ -45,11 +44,10 @@
     "t": 0.84,
     "e": "out",
     "sq": 0.98,
-    "lean": 3,
     "b": {
-     "upperarm_n": -147.2,
-     "forearm_n": -60.7,
-     "hand_n": 100.2,
+     "upperarm_n": 173.8,
+     "forearm_n": -63.7,
+     "hand_n": 90.2,
      "head": 4
     }
    }
@@ -65,27 +63,27 @@
     "t": 0.2,
     "e": "out",
     "b": {
-     "upperarm_n": -9.2,
-     "forearm_n": -5.7,
-     "hand_n": 0.2
+     "upperarm_n": 5.8,
+     "forearm_n": -35.7,
+     "hand_n": 20.2
     }
    },
    {
     "t": 0.3,
     "e": "snap",
     "b": {
-     "upperarm_n": 30.8,
-     "forearm_n": -0.7,
-     "hand_n": 15.2
+     "upperarm_n": 135.8,
+     "forearm_n": -45.7,
+     "hand_n": 100.2
     }
    },
    {
     "t": 0.45,
     "e": "out",
     "b": {
-     "upperarm_n": -9.2,
-     "forearm_n": -5.7,
-     "hand_n": 0.2
+     "upperarm_n": 5.8,
+     "forearm_n": -35.7,
+     "hand_n": 20.2
     }
    },
    {
@@ -93,9 +91,9 @@
     "e": "snap",
     "lean": 2,
     "b": {
-     "upperarm_n": 35.8,
-     "forearm_n": -0.7,
-     "hand_n": 20.2
+     "upperarm_n": 140.8,
+     "forearm_n": -45.7,
+     "hand_n": 100.2
     }
    }
   ],
@@ -109,5 +107,6 @@
   "Tap the Anvil": "tap",
   "Rivet": "tap",
   "Plasma Furnace": "full_blow"
- }
+ },
+ "floor_props": false
 }

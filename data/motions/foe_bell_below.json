@@ -170,16 +170,23 @@
     "t": 0.4,
     "e": "out",
     "b": {
-     "reacher": -25,
-     "chain": -6
+     "reacher": 25,
+     "chain": 2
     }
    },
    {
     "t": 0.56,
     "e": "snap",
     "b": {
-     "reacher": 35,
-     "chain": 6
+     "reacher": -35,
+     "chain": -3
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "out",
+    "b": {
+     "reacher": -24
     }
    }
   ],
