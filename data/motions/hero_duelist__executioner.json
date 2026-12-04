@@ -5,5 +5,75 @@
  },
  "floor": [
   "rapier"
- ]
+ ],
+ "grips": [
+  {
+   "prop": "rapier",
+   "side": "f"
+  }
+ ],
+ "sweep_cut": {
+  "dur": 0.78,
+  "keys": [
+   {
+    "t": 0.32,
+    "e": "out",
+    "pel": [
+     -10,
+     8
+    ],
+    "lean": -4,
+    "b": {
+     "torso": -12,
+     "head": 2,
+     "upperarm_n": -70,
+     "forearm_n": -50,
+     "hand_n": -40
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "snap",
+    "pel": [
+     20,
+     12
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "lean": 5,
+    "b": {
+     "torso": 10,
+     "head": -2,
+     "upperarm_n": -64.9,
+     "forearm_n": 55.8,
+     "hand_n": -30.1
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "out",
+    "pel": [
+     18,
+     12
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "lean": 5,
+    "b": {
+     "torso": 14,
+     "upperarm_n": -24.9,
+     "forearm_n": 85.8,
+     "hand_n": -35.1
+    }
+   }
+  ],
+  "impact": 0.48,
+  "plant": true,
+  "still": 0.8,
+  "fx": "melee"
+ }
 }

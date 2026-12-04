@@ -7,20 +7,28 @@
     "t": 0.4,
     "e": "out",
     "b": {
-     "upperarm": -30,
-     "forearm": -20,
-     "head": -8
+     "upperarm": 30,
+     "forearm": 20,
+     "head": 8
     }
    },
    {
     "t": 0.6,
     "e": "in",
     "b": {
-     "upperarm": 40,
-     "forearm": 20,
-     "head": 8
+     "upperarm": -40,
+     "forearm": -20,
+     "head": -8
     },
     "sq": 0.98
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "b": {
+     "upperarm": -32,
+     "forearm": -14
+    }
    }
   ],
   "impact": 0.6,

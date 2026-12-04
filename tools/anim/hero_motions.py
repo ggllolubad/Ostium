@@ -207,6 +207,9 @@ def duelist():
                   "guard": ["parry"], "protect": ["parry"], "aid": ["salute"], "self": ["en_garde"], "focus": ["en_garde"],
                   "dodge": ["dodge"]}
     d["hand"] = "hand_n"
+    # ---- round three (final reviews): the dagger lands clearly ahead of the chest, point forward and down
+    d["dagger_stab"]["keys"][2]["b"].update(arm("duelist", "f", 10, 30, "dagger", 40))
+    d["dagger_stab"]["keys"][3]["b"].update(arm("duelist", "f", 20, 45, "dagger", 55))
     save("duelist", d)
 
 
@@ -311,6 +314,12 @@ def bulwark():
                   "guard": ["brace"], "protect": ["interpose"], "aid": ["interpose"], "self": ["rally"], "focus": ["rally"],
                   "dodge": ["brace"]}
     d["hand"] = "hand_n"
+    # ---- round three: the mace rises clear above the door's rim and comes down on it, never through the door
+    up_m, down_m = arm("bulwark", "n", -70, -95, "mace", -95), arm("bulwark", "n", -45, -40, "mace", 15)
+    for i, m in ((0, up_m), (1, down_m), (2, up_m), (3, down_m)):
+        d["taunt"]["keys"][i]["b"].update(m)
+    # the door shoved with its top leading, not its foot
+    d["door_bash"]["keys"][1]["b"]["hand_f"] = 20
     save("bulwark", d)
 
 
@@ -420,6 +429,13 @@ def alchemist():
                   "guard": ["hunch"], "protect": ["pour"], "aid": ["pour"], "self": ["drink"], "focus": ["shake"],
                   "dodge": ["sidestep"]}
     d["hand"] = "flask"
+    # ---- round three: a true underarm lob, low and back by the hip, released in front at head height
+    d["lob"] = clip(0.85, [
+        K(0.36, "out", pel=[-6, 10], lean=-3, b=dict(arm("alchemist", "f", 110, 95), torso=6, head=4)),
+        K(0.5, "snap", pel=[6, 2], off=[6, 0], lean=-2, b=dict(arm("alchemist", "f", 25, -30), torso=-6, head=-8)),
+        K(0.74, "out", pel=[4, 0], lean=-1, b=dict(arm("alchemist", "f", 0, -50), torso=-5, head=-10)),
+    ], impact=0.56, release=0.5, plant=True, still=0.9, fx="flask_high", hide=[[0.51, 0.92, ["31_flask"]]])
+    d["drink"]["impact"] = 0.5
     save("alchemist", d)
 
 
@@ -578,6 +594,11 @@ def hexweaver():
                   "guard": ["cower"], "protect": ["offer"], "aid": ["offer"], "self": ["whisper"], "focus": ["whisper"],
                   "dodge": ["scuttle"]}
     d["hand"] = "poppet"
+    # ---- round three: the pin lowered out of the way while she whispers; turned down and away when she cowers
+    for k in d["whisper"]["keys"]:
+        k["b"].update(arm("hexweaver", "f", 85, 100, "pin", 95))
+    for k in d["cower"]["keys"]:
+        k["b"].update(arm("hexweaver", "f", 30, 95, "pin", 60))
     save("hexweaver", d)
 
 
@@ -658,6 +679,18 @@ def oracle():
                   "guard": ["veil"], "protect": ["bless"], "aid": ["bless"], "self": ["peer"], "focus": ["peer"],
                   "dodge": ["veil"]}
     d["hand"] = "hourglass"
+    # ---- round three: the sweep goes over the head first and comes down and out at the foe on impact
+    d["sweep_glass"] = clip(0.95, [
+        K(0.34, "out", pel=[-8, 4], lean=-4, b={"torso": -8, "head": -6, "upperarm_n": -85, "forearm_n": 25}),
+        K(0.54, "snap", pel=[10, 6], off=[8, 0], lean=4, b={"torso": 8, "upperarm_n": -12, "forearm_n": 55, "hourglass": -40}),
+        K(0.76, "out", pel=[6, 4], lean=2, b={"torso": 5, "upperarm_n": 15, "forearm_n": 40}),
+    ], impact=0.54, release=0.54, plant=True, still=0.9, fx="sand_wave")
+    # the veil: the hand lifted to face height, the panel hanging from it like a curtain before her
+    for k in d["veil"]["keys"]:
+        k["b"].update(arm("oracle", "f", -25, -75))
+    # the omen: the glass held up at arm's length and turned to be read, distinct from peer
+    d["omen"]["keys"][0]["b"].update({"upperarm_n": -45, "forearm_n": 30, "hourglass": 25})
+    d["omen"]["keys"][1]["b"].update({"upperarm_n": -45, "forearm_n": 32, "hourglass": 30})
     save("oracle", d)
 
 
@@ -732,6 +765,23 @@ def vessel():
                   "guard": ["bear_it"], "protect": ["give_back"], "aid": ["give_back"], "self": ["take_in"], "focus": ["take_in"],
                   "dodge": ["bear_it"]}
     d["hand"] = "hand_f"
+    # ---- round three: the spread gathers first, then bursts wide and up at impact and holds
+    d["spread"] = clip(1.0, [
+        K(0.36, "io", pel=[-2, 4], b={"head": 10, "forearm_f": -50, "hand_f": 36, "forearm_n": 52, "hand_n": -36}),
+        K(0.56, "snap", pel=[0, -6], sq=1.04, b={"head": -12, "forearm_f": 48, "hand_f": -42, "forearm_n": -52, "hand_n": 42, "nimbus": 14}),
+        K(0.86, "io", pel=[0, -5], sq=1.03, b={"head": -10, "forearm_f": 44, "hand_f": -38, "forearm_n": -48, "hand_n": 38, "nimbus": 6}),
+    ], impact=0.56, release=0.54, plant=True, still=0.9, fx="light_wave")
+    # the open hand: the palm pushed out at chest height with a step
+    d["open_hand"] = clip(0.75, [
+        K(0.32, "io", pel=[-6, 4], off=[-4, 0], b={"torso": -2, "forearm_f": -30, "hand_f": 20}),
+        K(0.48, "snap", pel=[14, 6], off=[24, 0], lean=2, b={"torso": 3, "head": 2, "forearm_f": 45, "hand_f": -45}),
+        K(0.72, "out", pel=[10, 4], off=[18, 0], lean=1, b={"torso": 2, "forearm_f": 40, "hand_f": -40}),
+    ], impact=0.48, release=0.48, plant=True, still=0.9, fx="light")
+    # halt: a step and the palm thrust up and out, the halo flaring
+    d["halt"] = clip(0.8, [
+        K(0.3, "snap", pel=[6, 0], off=[10, 0], sq=1.02, b={"head": -6, "forearm_f": 30, "hand_f": -70, "nimbus": 10}),
+        K(0.75, "io", pel=[5, 0], off=[8, 0], sq=1.015, b={"head": -5, "forearm_f": 28, "hand_f": -66, "nimbus": 4}),
+    ], impact=0.32, release=0.3, plant=True, still=0.8, fx="hex")
     save("vessel", d)
 
 
@@ -742,13 +792,17 @@ PATHS = {
     "hexweaver__doomsayer": {"level": {"staff": 1.0}, "floor": ["staff"]},
     "alchemist__plaguewright": {"level": {"cane": 0.7}, "floor": ["cane", "skirt"], "dyn": {"apron": "skirt", "still": "strap", "skirt": "skirt"}},
     # a two-handed greatsword and no dagger: the dagger's stab is played as a thrust of the greatsword
-    "duelist__executioner": {"swap": {"dagger_stab": "thrust"}, "floor": ["rapier"]},
+    "duelist__executioner": {"swap": {"dagger_stab": "thrust"}, "floor": ["rapier"], "grips": [{"prop": "rapier", "side": "f"}]},
     # the herb bag at her hip swings like a satchel
     "alchemist__apothecary": {"dyn": {"apron": "skirt", "still": "strap", "herb_bag": "strap"}},
 }
 
 
 def paths():
+    ex = json.load(open(os.path.join(OUT, "hero_duelist.json")))["sweep_cut"]
+    ex["keys"][1]["b"].update(arm("duelist__executioner", "n", 15, 0, "rapier", 10))
+    ex["keys"][2]["b"].update(arm("duelist__executioner", "n", 55, 70, "rapier", 75))
+    PATHS["duelist__executioner"]["sweep_cut"] = ex
     for key, extra in PATHS.items():
         d = {"base": "hero_" + key.split("__")[0]}
         d.update(extra)

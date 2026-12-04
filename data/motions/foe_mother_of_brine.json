@@ -11,7 +11,7 @@
      "forearm_n": -17.6,
      "upperarm_f": -74.1,
      "forearm_f": 35.4,
-     "torso": -8,
+     "torso": -5,
      "head": -6
     }
    },
@@ -23,7 +23,7 @@
      "forearm_n": -47.6,
      "upperarm_f": 0.9,
      "forearm_f": 100.4,
-     "torso": 12,
+     "torso": 6,
      "head": 6
     }
    },
@@ -35,7 +35,7 @@
      "forearm_n": -47.6,
      "upperarm_f": 10.9,
      "forearm_f": 100.4,
-     "torso": 9
+     "torso": 4
     }
    }
   ],

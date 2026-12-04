@@ -187,24 +187,24 @@
    {
     "t": 0.45,
     "e": "io",
-    "sq": 1.06,
+    "sq": 1.05,
     "b": {
-     "upperarm_n": -49.8,
-     "forearm_n": -0.2,
-     "upperarm_f": 4.6,
-     "forearm_f": -13.6,
+     "upperarm_n": -19.8,
+     "forearm_n": -5.2,
+     "upperarm_f": 34.6,
+     "forearm_f": -23.6,
      "head": -6
     }
    },
    {
     "t": 0.8,
     "e": "io",
-    "sq": 1.05,
+    "sq": 1.04,
     "b": {
-     "upperarm_n": -51.8,
-     "forearm_n": -0.2,
-     "upperarm_f": 2.6,
-     "forearm_f": -13.6
+     "upperarm_n": -21.8,
+     "forearm_n": -5.2,
+     "upperarm_f": 32.6,
+     "forearm_f": -23.6
     }
    }
   ],

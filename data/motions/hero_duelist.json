@@ -555,9 +555,9 @@
     "b": {
      "torso": 10,
      "head": 4,
-     "upperarm_f": 170,
-     "forearm_f": -95,
-     "hand_f": 45,
+     "upperarm_f": 179.9,
+     "forearm_f": -119.9,
+     "hand_f": 89.5,
      "upperarm_n": 4,
      "hand_n": -15
     }
@@ -577,9 +577,9 @@
     "b": {
      "torso": 8,
      "head": 3,
-     "upperarm_f": 175,
-     "forearm_f": -85,
-     "hand_f": 35,
+     "upperarm_f": -170.1,
+     "forearm_f": -114.9,
+     "hand_f": 89.5,
      "hand_n": -12
     }
    },

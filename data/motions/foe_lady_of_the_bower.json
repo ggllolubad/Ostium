@@ -103,9 +103,9 @@
     "t": 0.45,
     "e": "io",
     "b": {
-     "upperarm_n": -122.5,
+     "upperarm_n": -102.5,
      "forearm_n": 32.8,
-     "upperarm_f": 4.2,
+     "upperarm_f": 29.2,
      "forearm_f": -144.0,
      "head": -12
     }
@@ -114,9 +114,9 @@
     "t": 0.8,
     "e": "io",
     "b": {
-     "upperarm_n": -124.5,
+     "upperarm_n": -104.5,
      "forearm_n": 32.8,
-     "upperarm_f": 2.2,
+     "upperarm_f": 27.2,
      "forearm_f": -144.0,
      "head": -12
     }

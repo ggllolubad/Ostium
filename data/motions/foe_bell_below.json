@@ -1,6 +1,10 @@
 {
  "base": "foe_mass_rooted",
  "floor_props": false,
+ "auto_dyn": false,
+ "dyn": {
+  "chain_loose": "hang"
+ },
  "swing": {
   "dur": 1.2,
   "keys": [
@@ -84,6 +88,26 @@
      "chain": 8,
      "clapper": -22
     }
+   },
+   {
+    "t": 0.1,
+    "e": "io",
+    "s": {
+     "chain": [
+      0,
+      -26
+     ]
+    }
+   },
+   {
+    "t": 0.75,
+    "e": "io",
+    "s": {
+     "chain": [
+      0,
+      -26
+     ]
+    }
    }
   ],
   "impact": 0.35,
@@ -97,23 +121,41 @@
     "t": 0.35,
     "e": "out",
     "b": {
-     "clapper": -40,
-     "chain": -6
+     "clapper": 14,
+     "chain": 2
+    },
+    "s": {
+     "chain": [
+      0,
+      -24
+     ]
     }
    },
    {
     "t": 0.5,
     "e": "snap",
     "b": {
-     "clapper": 45,
-     "chain": 10
+     "clapper": -16,
+     "chain": -4
+    },
+    "s": {
+     "chain": [
+      0,
+      -30
+     ]
     }
    },
    {
     "t": 0.7,
     "e": "out",
     "b": {
-     "clapper": -10
+     "clapper": 6
+    },
+    "s": {
+     "chain": [
+      0,
+      -10
+     ]
     }
    }
   ],

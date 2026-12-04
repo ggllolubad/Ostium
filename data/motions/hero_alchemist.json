@@ -558,7 +558,7 @@
   "dur": 0.85,
   "keys": [
    {
-    "t": 0.4,
+    "t": 0.36,
     "e": "out",
     "pel": [
      -6,
@@ -566,19 +566,18 @@
     ],
     "lean": -3,
     "b": {
+     "upperarm_f": 139.5,
+     "forearm_f": 87.6,
      "torso": 6,
-     "head": 4,
-     "upperarm_f": 70,
-     "forearm_f": 20,
-     "hand_f": 0
+     "head": 4
     }
    },
    {
-    "t": 0.56,
+    "t": 0.5,
     "e": "snap",
     "pel": [
      6,
-     0
+     2
     ],
     "off": [
      6,
@@ -586,15 +585,14 @@
     ],
     "lean": -2,
     "b": {
+     "upperarm_f": 54.5,
+     "forearm_f": 47.6,
      "torso": -6,
-     "head": -8,
-     "upperarm_f": -10,
-     "forearm_f": 10,
-     "hand_f": 0
+     "head": -8
     }
    },
    {
-    "t": 0.76,
+    "t": 0.74,
     "e": "out",
     "pel": [
      4,
@@ -602,22 +600,21 @@
     ],
     "lean": -1,
     "b": {
-     "torso": -6,
-     "head": -10,
-     "upperarm_f": -40,
-     "forearm_f": 20,
-     "hand_f": -10
+     "upperarm_f": 29.5,
+     "forearm_f": 52.6,
+     "torso": -5,
+     "head": -10
     }
    }
   ],
   "impact": 0.56,
-  "release": 0.48,
+  "release": 0.5,
   "plant": true,
   "still": 0.9,
   "fx": "flask_high",
   "hide": [
    [
-    0.49,
+    0.51,
     0.92,
     [
      "31_flask"
@@ -713,7 +710,7 @@
     }
    }
   ],
-  "impact": 0.78,
+  "impact": 0.5,
   "plant": true,
   "still": 0.9,
   "fx": "buff",

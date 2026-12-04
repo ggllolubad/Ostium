@@ -79,9 +79,9 @@ ruler("bell_below", "foe_mass_rooted", {
         K(0.65, "snap", b={"chain": 8, "clapper": -22}),
     ], impact=0.35, still=0.8, fx="hex_all"),
     "clapper": clip(1.0, [
-        K(0.35, "out", b={"clapper": -40, "chain": -6}),
-        K(0.5, "snap", b={"clapper": 45, "chain": 10}),
-        K(0.7, "out", b={"clapper": -10}),
+        K(0.35, "out", b={"clapper": 14, "chain": 2}, s={"chain": [0, -24]}),
+        K(0.5, "snap", b={"clapper": -16, "chain": -4}, s={"chain": [0, -30]}),
+        K(0.7, "out", b={"clapper": 6}, s={"chain": [0, -10]}),
     ], impact=0.5, still=0.9, fx="melee"),
     "reach": clip(1.0, [
         K(0.4, "out", b={"reacher": -25, "chain": -6}),
@@ -89,7 +89,7 @@ ruler("bell_below", "foe_mass_rooted", {
     ], impact=0.56, still=0.9, fx="melee"),
     "hum": osc(1.0, "bell", 2, 6, fx="ward", impact=0.4),
 }, {"Swing": "swing", "Toll": "toll", "Knell": "toll", "The Clapper Wakes": "clapper", "Reaching Dead": "reach",
-    "Low Hum": "hum"}, floor_props=False)
+    "Low Hum": "hum"}, floor_props=False, auto_dyn=False, dyn={"chain_loose": "hang"})
 
 ruler("mother_of_brine", "foe_humanoid_rooted", {
     # both arms open and close around the front hero
@@ -328,8 +328,8 @@ ruler("thunder_whale", "foe_coil_rooted", {
     "breach": clip(1.5, [
         K(0.35, "out", s={"body": [0, -18]}, b={"body": 9, "fin": -20}),
         K(0.5, "lin", s={"body": [0, -22]}, b={"body": 11, "fin": -24}),
-        K(0.66, "in", s={"body": [14, 14]}, b={"body": -10, "fin": 30}, sq=0.96),
-        K(0.85, "out", s={"body": [6, 8]}, b={"body": -4}),
+        K(0.66, "in", s={"body": [10, 4]}, b={"body": -6, "fin": 30}, sq=0.97),
+        K(0.85, "out", s={"body": [4, 2]}, b={"body": -2}),
     ], impact=0.66, still=1.0, fx="quake"),
     "fluke": clip(1.0, [
         K(0.4, "out", b={"fin": -30}), K(0.56, "snap", b={"fin": 40, "body": 4}),
@@ -670,8 +670,8 @@ ruler("confessor", "foe_coil_rooted", {
     # the charred hand comes through the grille
     "grasp": clip(1.0, [
         K(0.4, "out", b={"arm": 8, "hand": 6}, s={"arm": [-12, -6]}),
-        K(0.56, "snap", b={"arm": -24, "hand": -14}, s={"arm": [34, -12]}),
-        K(0.8, "out", b={"arm": -16, "hand": -8}, s={"arm": [20, -6]}),
+        K(0.56, "snap", b={"arm": -14, "hand": -8}, s={"arm": [34, -26]}),
+        K(0.8, "out", b={"arm": -10, "hand": -5}, s={"arm": [20, -14]}),
     ], impact=0.56, still=0.9, fx="melee"),
     # the bell pull yanked: penance rung for everyone
     "penance": clip(1.1, [
@@ -881,14 +881,14 @@ put(k, "embrace", clip(1.1, [
 
 k = "anvil_titan"
 put(k, "full_blow", clip(1.25, [
-    K(0.38, "out", sq=1.02, b=A(k, ("n", -140, -125, "hammer", 175), torso=-10, head=-6)),
-    K(0.5, "lin", sq=1.02, b=A(k, ("n", -142, -128, "hammer", 178), torso=-11, head=-6)),
-    K(0.62, "snap", sq=0.96, off=[20, 0], b=A(k, ("n", 40, 70, "hammer", 95), torso=16, head=6)),
-    K(0.84, "out", sq=0.98, b=A(k, ("n", 45, 75, "hammer", 95), torso=13)),
+    K(0.38, "out", sq=1.02, b=A(k, ("n", -140, -125, "hammer", 175), head=-6)),
+    K(0.5, "lin", sq=1.02, b=A(k, ("n", -142, -128, "hammer", 178), head=-6)),
+    K(0.62, "snap", sq=0.97, off=[16, 0], lean=6, b=A(k, ("n", 20, 30, "hammer", 60), head=6)),
+    K(0.84, "out", sq=0.98, lean=4, b=A(k, ("n", 22, 34, "hammer", 64), head=4)),
 ], impact=0.62, still=0.9, fx="quake"))
 put(k, "tap", clip(0.9, [
-    K(0.2, "out", b=A(k, ("n", -50, -40, "hammer", -30))), K(0.3, "snap", b=A(k, ("n", 20, 40, "hammer", 70), torso=4)),
-    K(0.45, "out", b=A(k, ("n", -50, -40, "hammer", -30))), K(0.55, "snap", b=A(k, ("n", 25, 45, "hammer", 75), torso=6)),
+    K(0.2, "out", b=A(k, ("n", -150, -85, "hammer", -150))), K(0.3, "snap", b=A(k, ("n", -40, 0, "hammer", 20))),
+    K(0.45, "out", b=A(k, ("n", -150, -85, "hammer", -150))), K(0.55, "snap", lean=3, b=A(k, ("n", -30, 10, "hammer", 35))),
 ], impact=0.55, still=0.8, fx="melee"))
 
 k = "owner"
@@ -900,7 +900,7 @@ put(k, "both_hands", clip(1.1, [
 
 k = "hearth_grandmother"
 put(k, "needle", clip(0.9, [
-    K(0.38, "out", b=A(k, ("n", 120, 175, "needle", 178), torso=-6, head=-3)),
+    K(0.38, "out", b=A(k, ("n", 160, -160, "needle", -150), torso=-6, head=-3)),
     K(0.5, "snap", off=[16, 0], b=A(k, ("n", 0, 0, "needle", 2), torso=8)),
     K(0.72, "out", b=A(k, ("n", 5, -5, "needle", -5), torso=5)),
 ], impact=0.5, still=0.9, fx="pierce"))
@@ -936,8 +936,8 @@ put(k, "axe", clip(1.15, [
     K(0.82, "out", b=A(k, ("n", 50, 65, "sword", 75), torso=10)),
 ], impact=0.62, still=0.9, fx="melee"))
 put(k, "shield", clip(1.0, [
-    K(0.4, "io", b=A(k, ("n", 70, -60, "sword", -85), ("f", 60, -70), torso=6, head=8)),
-    K(0.8, "io", b=A(k, ("n", 72, -62, "sword", -86), ("f", 62, -72), torso=6, head=8)),
+    K(0.4, "io", b=A(k, ("n", 70, -60, "sword", -85), torso=6, head=8)),
+    K(0.8, "io", b=A(k, ("n", 72, -62, "sword", -86), torso=6, head=8)),
 ], impact=0.4, still=1.0, fx="ward"))
 put(k, "summon", clip(1.1, [
     K(0.45, "io", b=A(k, ("f", -40, -75), torso=-6, head=-10)),
@@ -1054,6 +1054,514 @@ put(k, "stand", clip(1.1, [
     K(0.45, "io", sq=1.06, b=A(k, ("n", -70, -95), ("f", -160, -140), head=-6)),
     K(0.8, "io", sq=1.05, b=A(k, ("n", -72, -97), ("f", -162, -142))),
 ], impact=0.45, still=1.0, fx="ward", plant=True))
+
+
+# ------------------------------------------------------------------ round three: the logic and art-direction reviews
+k = "wheel_of_thrones"   # the wheels are drawn as tilted ellipses: turning them flat makes them tumble, so they rock and roll
+R[k]["sway"] = 0.0
+put(k, "idle", clip(4.0, [K(0.0, b={"wheel": -0.8}, s={"wheel": [0, 0]}), K(0.5, b={"wheel": 0.8}, s={"wheel": [0, -4]})], loop=True))
+put(k, "grind", clip(1.2, [
+    K(0.35, "out", off=[-24, 0], b={"wheel": 2}, sq=0.98),
+    K(0.6, "snap", off=[60, 0], b={"wheel": -4}, sq=1.02),
+    K(0.85, "out", off=[30, 0], b={"wheel": -1}),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "spin", osc(1.2, "wheel", 2.5, 10, fx="buff", impact=0.8))
+put(k, "eye", clip(1.2, [
+    K(0.45, "io", sq=1.04, s={"hub_eye": [0, -10]}, b={"wheel": -1.5}),
+    K(0.8, "io", sq=1.03, s={"hub_eye": [0, -8]}),
+], impact=0.5, still=0.9, fx="quake"))
+
+k = "burning_lung"   # the glowing sac hangs from the jaw: the jaw only opens a little, the body swells and drives
+put(k, "inhale", clip(1.2, [K(0.5, "io", sq=1.08, b={"head": -10}), K(0.85, "io", sq=1.09, b={"head": -12})],
+                    impact=0.6, still=0.9, fx="buff"))
+put(k, "exhale", clip(1.1, [
+    K(0.3, "out", sq=1.07, b={"head": -10}),
+    K(0.48, "snap", sq=0.93, off=[16, 0], b={"head": 8, "jaw": 8}),
+    K(0.8, "io", sq=0.97, b={"head": 4, "jaw": 4}),
+], impact=0.48, still=0.9, fx="quake"))
+put(k, "tongue", clip(1.0, [
+    K(0.4, "out", off=[-10, 0], b={"head": -8}),
+    K(0.56, "snap", off=[36, 0], s={"head": [24, 6]}, b={"head": 10, "jaw": 8}),
+    K(0.8, "out", off=[16, 0], s={"head": [10, 2]}, b={"head": 4}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "the_shrouds"   # the spar carries no sail or men of its own: the rig rocks as one, the topman swings down on a rope
+put(k, "yard", clip(1.2, [
+    K(0.4, "out", b={"web": 1.2, "yard": -2}), K(0.6, "snap", b={"web": -2, "yard": 3}, off=[10, 0]),
+    K(0.82, "out", b={"web": 0.6, "yard": -1}),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "drop", clip(1.2, [
+    K(0.3, "out", s={"m1_pelvis": [0, -12]}),
+    K(0.55, "in", s={"m1_pelvis": [-140, 240]}, b={"m1_torso": -20}),
+    K(0.72, "out", s={"m1_pelvis": [-120, 220]}, b={"m1_torso": -12}),
+], impact=0.55, still=0.9, fx="melee"))
+put(k, "part", clip(1.3, [
+    K(0.4, "out", g={"spread": -6}, b={"web": 1}), K(0.6, "snap", g={"spread": 24}, b={"web": -2}),
+    K(0.85, "out", g={"spread": 6}),
+], impact=0.6, still=0.9, fx="quake"))
+put(k, "haul", clip(1.1, [K(0.4, "io", sq=0.98, b={"web": -1.5}, s={"yard": [0, 12]}),
+                          K(0.8, "io", sq=0.98, b={"web": -1.5}, s={"yard": [0, 12]})], impact=0.45, still=0.9, fx="ward"))
+
+k = "hive_queen"
+put(k, "sting", clip(1.0, [
+    K(0.4, "out", b={"abdomen_1": -8, "abdomen_2": -6, "abdomen_3": -4}),
+    K(0.56, "snap", b={"abdomen_1": 22, "abdomen_2": 12, "abdomen_3": 8, "head": 6}),
+    K(0.78, "out", b={"abdomen_1": 10, "abdomen_2": 6, "abdomen_3": 4}),
+], impact=0.56, still=0.9, fx="pierce"))
+put(k, "drone", osc(1.1, "wing_n", 22, 8, fx="hex_all", impact=0.4))
+
+k = "dead_cart"   # the carter faces the cart: his blows go the other way round
+put(k, "hook", clip(1.0, [
+    K(0.4, "out", b={"upperarm_cn": 60, "forearm_cn": 20, "carter_torso": 8}),
+    K(0.56, "snap", b={"upperarm_cn": -50, "forearm_cn": -10, "carter_torso": -10}),
+    K(0.78, "out", b={"upperarm_cn": -40, "forearm_cn": -6, "carter_torso": -6}),
+], impact=0.56, still=0.9, fx="melee"))
+put(k, "heap", clip(1.1, [
+    K(0.4, "out", b={"arm_1": 20, "arm_2": 25, "arm_3": 20}),
+    K(0.58, "snap", b={"arm_1": -40, "arm_2": -45, "arm_3": -35}, g={"spread": 10}),
+], impact=0.58, still=0.9, fx="melee"))
+put(k, "rattle", clip(1.0, [K(0.3, "io", b={"cart": -1.5}, sq=1.02), K(0.45, "io", b={"cart": 1.5}),
+                            K(0.6, "io", b={"cart": -1.5}, sq=1.02), K(0.75, "io", b={"cart": 1})], impact=0.45, still=0.9, fx="hex_all"))
+
+k = "sleeper_under_the_hold"
+put(k, "grasp", clip(1.2, [
+    K(0.4, "out", b={"upperarm": 30, "forearm": 20, "head": 8}),
+    K(0.6, "in", b={"upperarm": -40, "forearm": -20, "head": -8}, sq=0.98),
+    K(0.82, "out", b={"upperarm": -32, "forearm": -14}),
+], impact=0.6, still=0.9, fx="melee"))
+
+k = "powder_mill"   # the stone is drawn half-hidden and flat: the horse does the work, rearing and striking with a fore hoof
+put(k, "kick", clip(1.0, [
+    K(0.38, "out", b={"spine_2": 10, "neck": 12, "head": 6, "leg_fn_1": 50, "leg_fn_2": -40}),
+    K(0.54, "snap", b={"spine_2": -4, "neck": -6, "head": -4, "leg_fn_1": -30, "leg_fn_2": 10}),
+    K(0.78, "out", b={"spine_2": -2, "leg_fn_1": -10}),
+], impact=0.54, still=0.9, fx="melee"))
+put(k, "turn", clip(1.2, [
+    K(0.35, "out", b={"neck": 14, "head": 8, "beam": 1.5}, off=[-10, 0]),
+    K(0.6, "snap", b={"neck": -8, "head": -6, "beam": -2.5}, off=[24, 0], sq=0.98),
+    K(0.85, "out", b={"neck": -2, "beam": -1}, off=[8, 0]),
+], impact=0.6, still=0.9, fx="quake"))
+
+k = "cicada_under_the_road"
+put(k, "forelegs", clip(1.0, [
+    K(0.4, "out", b={"foreleg_n": -45, "foreleg_f": -45}),
+    K(0.56, "snap", b={"foreleg_n": 14, "foreleg_f": 14, "shell": 3}),
+    K(0.78, "out", b={"foreleg_n": 8, "foreleg_f": 8}),
+], impact=0.56, still=0.9, fx="melee"))
+put(k, "heave", clip(1.1, [
+    K(0.4, "out", s={"shell": [0, 4], "stones": [0, 6]}),
+    K(0.58, "snap", s={"shell": [0, -8], "stones": [0, -30]}, g={"spread": 14}, sq=1.03),
+    K(0.85, "out", s={"stones": [0, -8]}),
+], impact=0.58, still=0.9, fx="quake"))
+put(k, "song", osc(1.3, "wing_n", 18, 10, fx="hex_all", impact=0.4))
+
+k = "shattered_god"   # the lap stays on the floor; the pieces above it fly up and out and come back
+put(k, "shatter", clip(1.6, [
+    K(0.4, "out", sq=0.98, s={"chest": [0, 6], "head": [0, 8]}),
+    K(0.56, "snap", s={"chest": [-10, -30], "head": [-6, -70], "nimbus": [0, -90], "arm_n": [40, -30], "hand_f": [-50, -20],
+                        "mantle": [50, -20], "chips": [0, -60], "tooth": [-30, -20]}),
+    K(0.85, "in", s={"head": [0, -6]}),
+], impact=0.56, still=1.0, fx="quake"))
+put(k, "grasp", clip(1.2, [
+    K(0.4, "out", s={"hand_f": [0, -60]}, b={"hand_f": -20}),
+    K(0.58, "in", s={"hand_f": [30, 40]}, b={"hand_f": 70}, sq=0.98),
+    K(0.8, "out", s={"hand_f": [24, 34]}, b={"hand_f": 64}),
+], impact=0.58, still=0.9, fx="melee"))
+R[k]["idle"] = clip(5.0, [K(0.0, s={"head": [0, -2], "chest": [0, -1]}), K(0.5, s={"head": [0, -8], "chest": [0, -4]})], loop=True)
+
+k = "procession"   # the litter rocks on the bearers' shoulders; it never swings through them
+put(k, "tips", clip(1.1, [
+    K(0.4, "out", b={"float": -4}, s={"float": [0, -14]}), K(0.58, "snap", b={"float": 9}, s={"float": [10, -6]}, off=[14, 0]),
+    K(0.8, "out", b={"float": 3}),
+], impact=0.58, still=0.9, fx="melee"))
+put(k, "swings", clip(1.2, [
+    K(0.35, "out", b={"float": -6}, s={"float": [0, -16]}), K(0.58, "snap", b={"float": 10}, s={"float": [10, -8]}),
+    K(0.78, "out", b={"float": -3}),
+], impact=0.58, still=0.9, fx="melee"))
+put(k, "falls", clip(1.4, [
+    K(0.4, "out", b={"float": -6}, s={"float": [0, -24]}, sq=1.02),
+    K(0.62, "in", b={"float": 14}, s={"float": [24, -18]}, off=[20, 0], sq=0.96),
+    K(0.85, "out", b={"float": 8}, s={"float": [10, -10]}),
+], impact=0.62, still=1.0, fx="quake"))
+
+k = "last_hour"
+put(k, "strike", clip(1.0, [
+    K(0.4, "out", b={"hammer": -60}),
+    K(0.52, "snap", b={"hammer": 25, "bell": 6}, sq=0.98),
+    K(0.7, "out", b={"hammer": 0, "bell": -4}),
+], impact=0.52, still=0.8, fx="melee"))
+put(k, "pendulum", clip(1.1, [
+    K(0.4, "out", b={"pendulum": 30}),
+    K(0.6, "snap", b={"pendulum": -40}, sq=0.98),
+    K(0.8, "out", b={"pendulum": 12}),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "midnight", clip(1.6, [
+    K(0.6, "in", b={"hand_min": 360, "hand_hour": 90}),
+    K(0.7, "snap", b={"hand_min": 360, "hand_hour": 90, "hammer": -60}),
+    K(0.78, "snap", b={"hand_min": 360, "hand_hour": 90, "hammer": 25, "bell": 6}, sq=0.97),
+    K(1.0, "lin", b={"hand_min": 360, "hand_hour": 90}),
+], impact=0.78, still=0.9, fx="quake"))
+
+k = "leviathan_ice"
+put(k, "jaw", clip(1.3, [
+    K(0.36, "out", s={"skull": [-10, -20]}, b={"jaw": 30}),
+    K(0.6, "snap", s={"skull": [40, 10]}, b={"jaw": 0}, sq=0.98),
+    K(0.82, "out", s={"skull": [16, 4]}),
+], impact=0.6, still=1.0, fx="melee"))
+put(k, "breach", clip(1.4, [
+    K(0.4, "out", s={"back": [0, 16], "skull": [0, 16]}),
+    K(0.62, "snap", s={"back": [10, -60], "skull": [20, -50]}, b={"jaw": 14}, sq=1.03),
+    K(0.86, "out", s={"back": [0, -12], "skull": [0, -10]}),
+], impact=0.62, still=1.0, fx="quake"))
+
+k = "mire_mother"
+put(k, "gulp", clip(1.1, [
+    K(0.4, "out", s={"head": [-6, 12]}, b={"jaw": 18}),
+    K(0.58, "snap", s={"head": [36, -16]}, b={"jaw": 0}),
+    K(0.8, "out", s={"head": [12, -4]}),
+], impact=0.58, still=0.9, fx="melee"))
+put(k, "sink", clip(1.0, [K(0.4, "io", s={"head": [0, 60]}), K(0.8, "io", s={"head": [0, 56]})],
+                  impact=0.4, still=1.0, fx="ward"))
+
+k = "iron_bull"
+put(k, "bellow", clip(1.1, [
+    K(0.4, "out", sq=1.05, b={"head": -18, "jaw": 8}),
+    K(0.7, "io", sq=1.04, b={"head": -15, "jaw": 10}),
+], impact=0.45, still=0.9, fx="quake"))
+put(k, "ram", clip(1.2, [
+    K(0.4, "out", off=[-24, 0], b={"head": 22}, sq=0.96),
+    K(0.5, "lin", off=[-26, 0], b={"head": 24}, sq=0.96),
+    K(0.66, "in", off=[90, 0], b={"head": 26}, sq=1.03),
+    K(0.86, "out", off=[60, 0], b={"head": 10}),
+], impact=0.66, still=0.9, fx="melee"))
+
+k = "stilt_hall"
+put(k, "stamp", clip(1.0, [
+    K(0.4, "out", s={"pile_5_a": [0, -44], "pile_6_a": [0, -36]}, b={"hall": -1.5}),
+    K(0.56, "snap", s={"pile_5_a": [0, 6], "pile_6_a": [0, 6]}, b={"hall": 2.5}, sq=0.98),
+    K(0.8, "out", b={"hall": 0.8}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "antlered_mother"
+put(k, "gore", clip(1.2, [
+    K(0.4, "out", off=[-20, 0], g={"head": 45, "tail": 10}, b={"neck": 25}),
+    K(0.5, "lin", off=[-22, 0], g={"head": 46}, b={"neck": 26}),
+    K(0.64, "in", off=[90, 0], g={"head": 48, "tail": -14}, b={"neck": 26}),
+    K(0.84, "out", off=[60, 0], g={"head": 30}, b={"neck": 14}),
+], impact=0.64, still=0.9, fx="melee", plant=True))
+
+k = "great_copper"
+put(k, "valve", clip(1.1, [
+    K(0.3, "out", b={"valve": 8}),
+    K(0.5, "snap", b={"valve": -35, "steam_1": 20, "steam_2": -20, "steam_3": 20}, sq=1.04),
+    K(0.8, "io", b={"valve": -10, "steam_1": 10, "steam_2": -10}),
+], impact=0.5, still=0.9, fx="quake"))
+put(k, "rake", clip(1.0, [
+    K(0.4, "out", b={"door": -10, "stoker_1": -15, "stoker_2": -10}),
+    K(0.56, "snap", b={"door": -16, "stoker_1": 25, "stoker_2": 20}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "rat_king"
+put(k, "pour", clip(1.2, [
+    K(0.4, "out", g={"spread": -10}, sq=0.9, off=[-10, 0]), K(0.62, "snap", g={"spread": 36}, off=[60, 0], sq=1.1),
+    K(0.85, "out", g={"spread": 8}, off=[20, 0]),
+], impact=0.62, still=0.9, fx="quake"))
+
+k = "saint_unending"
+put(k, "pyre", clip(1.3, [
+    K(0.45, "io", sq=1.05, s={"flames_back": [0, -44], "flames_front": [0, -36]}, b={"head": -20, "jaw": 20}),
+    K(0.8, "io", sq=1.04, s={"flames_back": [0, -50], "flames_front": [0, -40]}, b={"head": -18, "jaw": 16}),
+], impact=0.5, still=0.9, fx="quake"))
+
+
+# ------------------------------------------------------------------ round four: second review
+k = "burning_lung"   # the sac hangs off the jaw and the head: neither turns, the body swells and drives
+R[k]["sway"] = 0.3
+put(k, "inhale", clip(1.2, [K(0.5, "io", sq=1.08), K(0.85, "io", sq=1.09)], impact=0.6, still=0.9, fx="buff"))
+put(k, "exhale", clip(1.1, [
+    K(0.3, "out", sq=1.08, off=[-8, 0]),
+    K(0.48, "snap", sq=0.92, off=[22, 0], b={"jaw": 4}),
+    K(0.8, "io", sq=0.97, off=[8, 0]),
+], impact=0.48, still=0.9, fx="quake"))
+put(k, "tongue", clip(1.0, [
+    K(0.4, "out", off=[-14, 0], sq=1.03),
+    K(0.56, "snap", off=[44, 0], s={"head": [20, 4]}, sq=0.96),
+    K(0.8, "out", off=[18, 0], s={"head": [8, 2]}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "the_shrouds"
+put(k, "drop", clip(1.2, [
+    K(0.3, "out", s={"m1_pelvis": [0, -12]}),
+    K(0.55, "in", s={"m1_pelvis": [150, 200]}, b={"m1_torso": -20}),
+    K(0.75, "out", s={"m1_pelvis": [130, 180]}, b={"m1_torso": -12}),
+], impact=0.55, still=0.9, fx="melee"))
+put(k, "part", clip(1.3, [
+    K(0.4, "out", b={"web": 1.2}, sq=0.99), K(0.6, "snap", b={"web": -2.5}, g={"spread": 10}, sq=1.02),
+    K(0.85, "out", b={"web": 0.8}),
+], impact=0.6, still=0.9, fx="quake"))
+
+k = "wheel_of_thrones"
+put(k, "spin", clip(1.2, [
+    K(0.3, "io", b={"wheel": -1.5}, sq=0.99), K(0.5, "io", b={"wheel": 1.5}, sq=1.01),
+    K(0.7, "io", b={"wheel": -2}, sq=0.99), K(0.85, "io", b={"wheel": 1}, sq=1.02),
+], impact=0.8, still=0.9, fx="buff"))
+put(k, "grind", clip(1.3, [
+    K(0.35, "out", off=[-30, 0], b={"wheel": 2}, sq=0.98),
+    K(0.5, "lin", off=[-32, 0], b={"wheel": 2}, sq=0.98),
+    K(0.66, "in", off=[70, 0], b={"wheel": -4}, sq=1.02),
+    K(0.86, "out", off=[40, 0], b={"wheel": -1.5}),
+], impact=0.66, still=0.9, fx="melee"))
+
+k = "anvil_titan"
+put(k, "full_blow", clip(1.25, [
+    K(0.38, "out", sq=1.02, b=A(k, ("n", -140, -125, "hammer", 175), head=-6)),
+    K(0.5, "lin", sq=1.02, b=A(k, ("n", -142, -128, "hammer", 178), head=-6)),
+    K(0.62, "snap", sq=0.97, off=[12, 0], lean=5, b=A(k, ("n", 55, 80, "hammer", 90), head=6)),
+    K(0.84, "out", sq=0.98, lean=3, b=A(k, ("n", 57, 82, "hammer", 92), head=4)),
+], impact=0.62, still=0.9, fx="quake"))
+put(k, "tap", clip(0.9, [
+    K(0.2, "out", b=A(k, ("n", -165, -85, "hammer", -175))), K(0.3, "snap", b=A(k, ("n", -125, -40, "hammer", -115))),
+    K(0.45, "out", b=A(k, ("n", -165, -85, "hammer", -175))), K(0.55, "snap", lean=2, b=A(k, ("n", -120, -35, "hammer", -105))),
+], impact=0.55, still=0.8, fx="melee"))
+
+k = "riven_jarl"
+put(k, "cleave", clip(1.15, [
+    K(0.38, "out", b=A(k, ("f", -110, -130, "axe", -150), torso=-9, head=-5)),
+    K(0.48, "lin", b=A(k, ("f", -112, -132, "axe", -152), torso=-9, head=-5)),
+    K(0.6, "snap", b=A(k, ("f", 50, 70, "axe", 80), torso=14, head=5)),
+    K(0.82, "out", b=A(k, ("f", 52, 72, "axe", 82), torso=10)),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "fissure", clip(1.3, [
+    K(0.4, "out", sq=1.02, b=A(k, ("f", -135, -155, "axe", -175), ("n", -100, -125), torso=-12, head=-8)),
+    K(0.5, "lin", sq=1.02, b=A(k, ("f", -137, -157, "axe", -177), ("n", -102, -127), torso=-12, head=-8)),
+    K(0.64, "snap", sq=0.96, b=A(k, ("f", 45, 55, "axe", 65), ("n", 45, 55), torso=16, head=8)),
+    K(0.86, "out", b=A(k, ("f", 47, 57, "axe", 67), ("n", 47, 57), torso=13)),
+], impact=0.64, still=1.0, fx="quake"))
+
+k = "simmering_matron"
+put(k, "grasp", clip(0.95, [
+    K(0.4, "out", b=A(k, ("f", 70, -100), torso=-6)),
+    K(0.55, "snap", b=A(k, ("f", 5, 0), torso=10)),
+    K(0.75, "out", b=A(k, ("f", 10, 5), torso=7)),
+], impact=0.55, still=0.9, fx="melee"))
+put(k, "boil", clip(1.2, [
+    K(0.4, "io", sq=1.04, s={"steam_back": [0, -24], "steam_front": [0, -20]}, b=A(k, ("f", 60, -110), head=-12)),
+    K(0.6, "snap", sq=0.98, s={"steam_back": [0, -36], "steam_front": [0, -30]}, b=A(k, ("f", 0, -10), torso=8)),
+    K(0.85, "io", s={"steam_back": [0, -20], "steam_front": [0, -16]}),
+], impact=0.6, still=0.9, fx="quake"))
+put(k, "wave", clip(1.1, [
+    K(0.38, "out", b=A(k, ("n", 150, -170, "wave", -160), torso=-8, head=-4)),
+    K(0.58, "snap", b=A(k, ("n", 0, -10, "wave", 0), torso=12, head=4), s={"steam_front": [10, -10]}),
+    K(0.8, "out", b=A(k, ("n", 5, -5, "wave", 5), torso=8)),
+], impact=0.58, still=0.9, fx="quake"))
+
+k = "cicada_under_the_road"
+put(k, "forelegs", clip(1.0, [
+    K(0.4, "out", b={"foreleg_n": 22, "foreleg_f": 22}),
+    K(0.56, "snap", b={"foreleg_n": -32, "foreleg_f": -32, "shell": -2}),
+    K(0.78, "out", b={"foreleg_n": -20, "foreleg_f": -20}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "last_prize"
+put(k, "drag", clip(1.1, [
+    K(0.4, "out", b={"sailor_1_arm": 40, "sailor_3_arm": 40}),
+    K(0.58, "snap", b={"sailor_1_arm": -50, "sailor_3_arm": -50, "hull_aft": 2, "hull_fore": 2}),
+    K(0.8, "out", b={"sailor_1_arm": -30, "sailor_3_arm": -30}),
+], impact=0.58, still=0.9, fx="melee"))
+put(k, "broadside", clip(1.3, [
+    K(0.3, "snap", s={"gun_1": [-50, 0]}, b={"hull_aft": 5, "hull_fore": 5}, sq=0.98),
+    K(0.38, "out", s={"gun_1": [0, 0], "gun_2": [-50, 0]}, b={"hull_aft": 6, "hull_fore": 6}),
+    K(0.46, "snap", s={"gun_2": [0, 0], "gun_3": [-50, 0]}, b={"hull_aft": 8, "hull_fore": 8}, sq=0.98),
+    K(0.54, "out", s={"gun_3": [0, 0], "gun_4": [-50, 0]}, b={"hull_aft": 8, "hull_fore": 8}),
+    K(0.72, "out", s={"gun_4": [0, 0]}, b={"hull_aft": -3, "hull_fore": -3}),
+    K(0.9, "io", b={"hull_aft": 1, "hull_fore": 1}),
+], impact=0.46, still=0.9, fx="quake", hits=[0.3, 0.46, 0.54]))
+
+k = "the_broadside"
+R[k]["broadside"]["keys"] += [K(0.3, "snap", b={"hull": 2}, sq=0.98), K(0.5, "snap", b={"hull": 3.5}, sq=0.98),
+                             K(0.66, "snap", b={"hull": 4}, sq=0.98), K(0.85, "out", b={"hull": -1.5}), K(0.95, "io", b={"hull": 0.5})]
+
+k = "powder_mill"   # the horse rears and strikes down with a fore hoof
+put(k, "kick", clip(1.1, [
+    K(0.4, "out", b={"spine_2": -12, "neck": -10, "head": -6, "leg_fn_1": -50, "leg_fn_2": 40}),
+    K(0.58, "snap", b={"spine_2": 4, "neck": 6, "head": 4, "leg_fn_1": 10, "leg_fn_2": 0}),
+    K(0.8, "out", b={"spine_2": 2, "leg_fn_1": 4}),
+], impact=0.58, still=0.9, fx="melee"))
+
+k = "stilt_hall"
+put(k, "shift", clip(1.2, [K(0.3, "io", sq=0.97), K(0.55, "io", sq=1.02), K(0.8, "io", sq=0.98)], impact=0.4, still=0.9, fx="ward"))
+
+k = "barrow_king"
+put(k, "axe", clip(1.15, [
+    K(0.4, "out", b=A(k, ("n", -120, -100, "sword", -115), torso=-8, head=-6)),
+    K(0.5, "lin", b=A(k, ("n", -123, -103, "sword", -118), torso=-8, head=-6)),
+    K(0.62, "snap", b=A(k, ("n", 40, 45, "sword", 45), torso=14, head=6)),
+    K(0.82, "out", b=A(k, ("n", 42, 48, "sword", 48), torso=10)),
+], impact=0.62, still=0.9, fx="melee"))
+
+k = "hearth_grandmother"
+put(k, "needle", clip(0.9, [
+    K(0.38, "out", b=A(k, ("n", -160, -120, "needle", -150), torso=-6, head=-3)),
+    K(0.5, "snap", off=[16, 0], b=A(k, ("n", 0, 0, "needle", 2), torso=8)),
+    K(0.72, "out", b=A(k, ("n", 5, -5, "needle", -5), torso=5)),
+], impact=0.5, still=0.9, fx="pierce"))
+
+k = "thunder_whale"
+put(k, "breach", clip(1.5, [
+    K(0.35, "out", s={"body": [0, -26]}, b={"fin": -20}),
+    K(0.5, "lin", s={"body": [0, -30]}, b={"fin": -24}),
+    K(0.66, "in", s={"body": [10, 6]}, b={"body": -4, "fin": 30}, sq=0.97),
+    K(0.85, "out", s={"body": [4, 2]}, b={"body": -1.5}),
+], impact=0.66, still=1.0, fx="quake"))
+
+k = "drowned_king"
+put(k, "decree", clip(1.1, [
+    K(0.45, "io", b=A(k, ("f", -75, -95, "sceptre", 84), ("n", 40, -20), torso=-6, head=-12)),
+    K(0.75, "io", b=A(k, ("f", -78, -97, "sceptre", 86), ("n", 42, -22), torso=-6, head=-14)),
+], impact=0.55, still=0.9, fx="hex_all"))
+
+k = "firstbreaker"
+put(k, "pick", clip(1.1, [
+    K(0.4, "out", b=A(k, ("n", -130, -150, "pick", -160), torso=-8, head=-5)),
+    K(0.5, "lin", b=A(k, ("n", -132, -152, "pick", -162), torso=-8, head=-5)),
+    K(0.62, "snap", b=A(k, ("n", 20, 30, "pick", 50), torso=12, head=5)),
+    K(0.84, "out", b=A(k, ("n", 24, 34, "pick", 54), torso=9)),
+], impact=0.62, still=0.9, fx="melee"))
+
+k = "cold_star"   # the lance: the eye narrows to a slit, the rings stop, then the light goes out of it
+put(k, "lance", clip(1.0, [
+    K(0.35, "out", s={"lid_u": [0, 8], "lid_l": [0, -6]}, b={"ring_1": -20, "ring_2": 14}, sq=0.97),
+    K(0.52, "snap", s={"lid_u": [0, -40], "lid_l": [0, 30]}, b={"ring_1": 30, "ring_2": -20, "ring_3": 20}, sq=1.04),
+    K(0.75, "out", s={"lid_u": [0, -10], "lid_l": [0, 8]}),
+], impact=0.52, release=0.5, still=0.9, fx="bolt"))
+
+k = "iron_bull"
+put(k, "bellow", clip(1.1, [
+    K(0.4, "out", sq=1.06, b={"head": -24, "jaw": 16}),
+    K(0.7, "io", sq=1.05, b={"head": -20, "jaw": 18}),
+], impact=0.45, still=0.9, fx="quake"))
+
+k = "leviathan_ice"
+R[k]["floor_props"] = False
+k = "mire_mother"
+R[k]["floor_props"] = False
+put(k, "gulp", clip(1.1, [
+    K(0.4, "out", s={"head": [-6, 12]}, b={"jaw": 10}),
+    K(0.58, "snap", s={"head": [40, -20]}, b={"jaw": 0}),
+    K(0.8, "out", s={"head": [14, -6]}),
+], impact=0.58, still=0.9, fx="melee"))
+
+k = "lady_of_the_bower"
+put(k, "spring", clip(1.2, [
+    K(0.45, "io", b=A(k, ("n", -30, -60), ("f", -45, -70), head=-12)),
+    K(0.8, "io", b=A(k, ("n", -32, -62), ("f", -47, -72), head=-12)),
+], impact=0.5, still=0.9, fx="buff"))
+
+k = "unspoken_bear"
+put(k, "stand", clip(1.1, [
+    K(0.45, "io", sq=1.06, b=A(k, ("n", -40, -70), ("f", -170, -150), head=-6)),
+    K(0.8, "io", sq=1.05, b=A(k, ("n", -42, -72), ("f", -172, -152))),
+], impact=0.45, still=1.0, fx="ward", plant=True))
+
+
+# ------------------------------------------------------------------ round four, logic notes
+k = "drowned_king"
+put(k, "gorge", clip(1.1, [
+    K(0.3, "io", b=A(k, ("n", 40, 20), torso=10, head=8)),
+    K(0.52, "snap", b=A(k, ("n", 50, -110), torso=6, head=12)),
+    K(0.78, "io", b=A(k, ("n", 52, -105), torso=5, head=10)),
+], impact=0.55, still=0.9, fx="heal"))
+put(k, "backhand", clip(1.0, [
+    K(0.36, "out", b=A(k, ("f", 170, -150, "sceptre", -140), torso=-6, head=-3)),
+    K(0.44, "lin", b=A(k, ("f", 172, -148, "sceptre", -138), torso=-7, head=-3)),
+    K(0.56, "snap", b=A(k, ("f", 15, 5, "sceptre", 25), torso=8, head=2)),
+    K(0.78, "out", b=A(k, ("f", 5, -10, "sceptre", 15), torso=6, head=2)),
+], impact=0.56, still=0.9, fx="melee"))
+put(k, "long_backhand", clip(1.15, [
+    K(0.4, "out", b=A(k, ("f", 175, -140, "sceptre", -130), torso=-9, head=-4)),
+    K(0.5, "lin", b=A(k, ("f", 177, -138, "sceptre", -128), torso=-9, head=-4)),
+    K(0.62, "snap", b=A(k, ("f", 5, -5, "sceptre", 10), torso=12, head=3)),
+    K(0.84, "out", b=A(k, ("f", -5, -15, "sceptre", 0), torso=9, head=2)),
+], impact=0.62, still=0.9, fx="quake"))
+
+k = "crucible"   # the pourers' bar and the molten stream hang plumb while the pot tips
+put(k, "pour", clip(1.2, [
+    K(0.4, "out", b={"pot": 12, "bar": -12, "pour": -12, "swing": 3}),
+    K(0.6, "snap", b={"pot": -30, "bar": 30, "pour": 26, "swing": -5}),
+    K(0.82, "io", b={"pot": -24, "bar": 24, "pour": 20, "swing": -3}),
+], impact=0.6, still=0.9, fx="melee"))
+
+k = "procession"
+put(k, "falls", clip(1.4, [
+    K(0.4, "out", b={"float": -6}, s={"float": [0, -30]}, sq=1.02),
+    K(0.62, "in", b={"float": 12}, s={"float": [24, -40]}, off=[20, 0], sq=0.97),
+    K(0.85, "out", b={"float": 6}, s={"float": [10, -16]}),
+], impact=0.62, still=1.0, fx="quake"))
+
+k = "wheel_of_thrones"
+put(k, "grind", clip(1.3, [
+    K(0.35, "out", s={"wheel": [-26, 0]}, b={"wheel": 2}, sq=0.98),
+    K(0.5, "lin", s={"wheel": [-28, 0]}, b={"wheel": 2}, sq=0.98),
+    K(0.66, "in", s={"wheel": [50, 0]}, b={"wheel": -4}, sq=1.02),
+    K(0.86, "out", s={"wheel": [24, 0]}, b={"wheel": -1.5}),
+], impact=0.66, still=0.9, fx="melee"))
+
+k = "powder_mill"
+put(k, "turn", clip(1.2, [
+    K(0.35, "out", b={"neck": 14, "head": 8, "spine_1": 3, "beam": 1.5}),
+    K(0.6, "snap", b={"neck": -10, "head": -8, "spine_1": -4, "beam": -2.5}, s={"spine_1": [16, 0]}),
+    K(0.85, "out", b={"neck": -3, "beam": -1}, s={"spine_1": [6, 0]}),
+], impact=0.6, still=0.9, fx="quake"))
+
+k = "stilt_hall"
+R[k]["floor_props"] = False
+put(k, "stamp", clip(1.0, [
+    K(0.4, "out", s={"pile_5_a": [0, -60], "pile_6_a": [0, -50], "pile_1_a": [0, -30]}, b={"hall": -1.5}),
+    K(0.56, "snap", s={"pile_5_a": [0, 4], "pile_6_a": [0, 4]}, b={"hall": 2.5}, sq=0.98),
+    K(0.8, "out", b={"hall": 0.8}),
+], impact=0.56, still=0.9, fx="melee"))
+
+k = "bell_below"
+R[k]["toll"]["keys"] += [K(0.1, "io", s={"chain": [0, -26]}), K(0.75, "io", s={"chain": [0, -26]})]
+
+k = "mother_of_brine"
+put(k, "embrace", clip(1.1, [
+    K(0.4, "out", b=A(k, ("n", 160, -140), ("f", -50, -80), torso=-5, head=-6)),
+    K(0.6, "snap", b=A(k, ("n", 30, 60), ("f", 25, 60), torso=6, head=6)),
+    K(0.8, "out", b=A(k, ("n", 40, 70), ("f", 35, 70), torso=4)),
+], impact=0.6, still=0.9, fx="melee"))
+
+k = "firstbreaker"
+put(k, "pick", clip(1.1, [
+    K(0.4, "out", b=A(k, ("n", -100, -110, "pick", -120), torso=-6, head=-5)),
+    K(0.5, "lin", b=A(k, ("n", -102, -112, "pick", -122), torso=-6, head=-5)),
+    K(0.62, "snap", b=A(k, ("n", 20, 30, "pick", 50), torso=12, head=5)),
+    K(0.84, "out", b=A(k, ("n", 24, 34, "pick", 54), torso=9)),
+], impact=0.62, still=0.9, fx="melee"))
+put(k, "hoist", clip(1.2, [
+    K(0.3, "snap", b=A(k, ("f", -30, -60), torso=-5), s={"bucket": [0, -20]}),
+    K(0.45, "snap", b=A(k, ("f", 50, 10), torso=4), s={"bucket": [0, -40]}),
+    K(0.6, "snap", b=A(k, ("f", -30, -60), torso=-5), s={"bucket": [0, -60]}),
+    K(0.85, "out", b=A(k, ("f", 50, 10)), s={"bucket": [0, -30]}),
+], impact=0.6, still=0.9, fx="melee"))
+put(k, "rise", clip(1.3, [
+    K(0.45, "out", s={"torso": [0, -40]}, b=A(k, ("n", -60, -80, "pick", -100), ("f", -50, -70), head=-8)),
+    K(0.62, "snap", s={"torso": [20, -26]}, b=A(k, ("n", 40, 60, "pick", 70), ("f", 40, 50), head=8)),
+    K(0.86, "out", s={"torso": [0, -8]}),
+], impact=0.62, still=1.0, fx="quake"))
+
+k = "unspoken_bear"
+put(k, "stand", clip(1.1, [
+    K(0.45, "io", sq=1.05, b=A(k, ("n", -40, -70), ("f", -130, -120), head=-6)),
+    K(0.8, "io", sq=1.04, b=A(k, ("n", -42, -72), ("f", -132, -122))),
+], impact=0.45, still=1.0, fx="ward", plant=True))
+
+k = "mire_mother"
+put(k, "gulp", clip(1.1, [
+    K(0.4, "out", s={"head": [-10, 14]}, b={"jaw": 10}),
+    K(0.58, "snap", s={"head": [60, -24]}, b={"jaw": 0}),
+    K(0.8, "out", s={"head": [20, -8]}),
+], impact=0.58, still=0.9, fx="melee"))
 
 
 # moves that share a signature clip with another of the same ruler's moves

@@ -29,19 +29,19 @@
     "t": 0.4,
     "e": "out",
     "b": {
-     "abdomen_1": -10,
-     "abdomen_2": -15,
-     "abdomen_3": -15
+     "abdomen_1": -8,
+     "abdomen_2": -6,
+     "abdomen_3": -4
     }
    },
    {
     "t": 0.56,
     "e": "snap",
     "b": {
-     "abdomen_1": 25,
-     "abdomen_2": 35,
-     "abdomen_3": 40,
-     "head": 8
+     "abdomen_1": 22,
+     "abdomen_2": 12,
+     "abdomen_3": 8,
+     "head": 6
     }
    },
    {
@@ -49,8 +49,8 @@
     "e": "out",
     "b": {
      "abdomen_1": 10,
-     "abdomen_2": 14,
-     "abdomen_3": 16
+     "abdomen_2": 6,
+     "abdomen_3": 4
     }
    }
   ],
@@ -65,56 +65,56 @@
     "t": 0.194,
     "e": "io",
     "b": {
-     "wing_n": 14
+     "wing_n": 22
     }
    },
    {
     "t": 0.281,
     "e": "io",
     "b": {
-     "wing_n": -14
+     "wing_n": -22
     }
    },
    {
     "t": 0.369,
     "e": "io",
     "b": {
-     "wing_n": 14
+     "wing_n": 22
     }
    },
    {
     "t": 0.456,
     "e": "io",
     "b": {
-     "wing_n": -14
+     "wing_n": -22
     }
    },
    {
     "t": 0.544,
     "e": "io",
     "b": {
-     "wing_n": 14
+     "wing_n": 22
     }
    },
    {
     "t": 0.631,
     "e": "io",
     "b": {
-     "wing_n": -14
+     "wing_n": -22
     }
    },
    {
     "t": 0.719,
     "e": "io",
     "b": {
-     "wing_n": 14
+     "wing_n": 22
     }
    },
    {
     "t": 0.806,
     "e": "io",
     "b": {
-     "wing_n": -14
+     "wing_n": -22
     }
    }
   ],

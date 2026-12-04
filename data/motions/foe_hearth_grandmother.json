@@ -7,9 +7,9 @@
     "t": 0.38,
     "e": "out",
     "b": {
-     "upperarm_n": 97.0,
-     "forearm_n": 150.0,
-     "hand_n": 58.6,
+     "upperarm_n": 177.0,
+     "forearm_n": 135.0,
+     "hand_n": 25.6,
      "torso": -6,
      "head": -3
     }

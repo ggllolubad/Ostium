@@ -80,9 +80,9 @@
     "t": 0.62,
     "e": "snap",
     "b": {
-     "upperarm_n": -62.3,
-     "forearm_n": 58.9,
-     "hand_n": 69.0,
+     "upperarm_n": -67.3,
+     "forearm_n": 48.9,
+     "hand_n": 59.0,
      "torso": 14,
      "head": 6
     }
@@ -91,9 +91,9 @@
     "t": 0.82,
     "e": "out",
     "b": {
-     "upperarm_n": -57.3,
-     "forearm_n": 58.9,
-     "hand_n": 69.0,
+     "upperarm_n": -65.3,
+     "forearm_n": 49.9,
+     "hand_n": 59.0,
      "torso": 10
     }
    }
@@ -147,8 +147,6 @@
      "upperarm_n": -37.3,
      "forearm_n": -86.1,
      "hand_n": 34.0,
-     "upperarm_f": 4.8,
-     "forearm_f": -178.5,
      "torso": 6,
      "head": 8
     }
@@ -160,8 +158,6 @@
      "upperarm_n": -35.3,
      "forearm_n": -90.1,
      "hand_n": 35.0,
-     "upperarm_f": 6.8,
-     "forearm_f": 177.5,
      "torso": 6,
      "head": 8
     }

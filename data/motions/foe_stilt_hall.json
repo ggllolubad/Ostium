@@ -7,36 +7,47 @@
     "t": 0.4,
     "e": "out",
     "s": {
-     "pile_4_a": [
-      0,
-      -20
-     ],
      "pile_5_a": [
       0,
-      -14
+      -60
+     ],
+     "pile_6_a": [
+      0,
+      -50
+     ],
+     "pile_1_a": [
+      0,
+      -30
      ]
     },
     "b": {
-     "hall": -2
+     "hall": -1.5
     }
    },
    {
     "t": 0.56,
     "e": "snap",
     "s": {
-     "pile_4_a": [
-      0,
-      6
-     ],
      "pile_5_a": [
       0,
-      6
+      4
+     ],
+     "pile_6_a": [
+      0,
+      4
      ]
     },
     "b": {
-     "hall": 2
+     "hall": 2.5
     },
     "sq": 0.98
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "hall": 0.8
+    }
    }
   ],
   "impact": 0.56,
@@ -47,36 +58,24 @@
   "dur": 1.2,
   "keys": [
    {
-    "t": 0.237,
+    "t": 0.3,
     "e": "io",
-    "b": {
-     "hall": 3
-    }
+    "sq": 0.97
    },
    {
-    "t": 0.412,
+    "t": 0.55,
     "e": "io",
-    "b": {
-     "hall": -3
-    }
+    "sq": 1.02
    },
    {
-    "t": 0.588,
+    "t": 0.8,
     "e": "io",
-    "b": {
-     "hall": 3
-    }
-   },
-   {
-    "t": 0.762,
-    "e": "io",
-    "b": {
-     "hall": -3
-    }
+    "sq": 0.98
    }
   ],
-  "fx": "ward",
-  "impact": 0.4
+  "impact": 0.4,
+  "still": 0.9,
+  "fx": "ward"
  },
  "intents": {
   "Stamp the Pile": "stamp",
@@ -84,5 +83,6 @@
   "Shift Weight": "shift",
   "Pulled Inside": "stamp",
   "The Household Reaches": "stamp"
- }
+ },
+ "floor_props": false
 }
