@@ -52,6 +52,9 @@
   },
   "element.apply.void": {
    "desc": "void course stacks land on a unit (not played since 2026-12-04: the hit and hurt carry it)"
+  },
+  "element.volatile": {
+   "desc": "Volatile course lands (crackle) (not played since 2026-12-04: a Volatile course reacts at once or settles Stable)"
   }
  },
  "worlds": {},

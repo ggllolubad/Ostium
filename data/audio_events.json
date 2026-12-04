@@ -1544,7 +1544,7 @@
   },
   "element.volatile": {
    "bus": "SFX",
-   "desc": "Volatile course lands (crackle)",
+   "desc": "Volatile course lands (crackle) (not played since 2026-12-04: a Volatile course reacts at once or settles Stable)",
    "tier": 2,
    "files": [
     "element/volatile/volatile_01.wav"

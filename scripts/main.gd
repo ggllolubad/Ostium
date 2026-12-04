@@ -2158,11 +2158,9 @@ func _event_sound(ev: Dictionary, v: UiUnit) -> void:
 		"heal":
 			Sfx.play("heal", at)
 		"element":
-			# a course added plays nothing of its own (Cole, 2026-12-04): the hit and the hurt already land on that
-			# target, and a full Ordo was too much noise. The element.apply.* takes stay in the inventory, unplayed.
-			# A Volatile course still marks itself: that one changes what happens next.
-			if ev.get("vol", false):
-				Sfx.play("element.volatile", at)
+			pass   # a course added plays nothing (Cole, 2026-12-04): the hit and hurt carry it. A Volatile course that
+			# meets another course reacts at once (its Conjunction plays) and never reaches here; one that meets nothing
+			# settles Stable like any other, so it plays nothing either. element.apply.* and element.volatile stay unplayed.
 		"reaction":
 			Sfx.play(String(ev.get("sfx", "conj")), at)
 		"stress":
