@@ -1742,37 +1742,63 @@ func _buy_flask(f: Dictionary) -> void:
 	Sfx.play("shop.buy")
 	show_merchant()
 
-func _pick_removal(cost: int, back: Callable) -> void:
+## Strike a Card, one hero at a time (2026-12-04: every hero's deck in rows at once shrank to a third of full size and
+## ran off the page once decks passed fifteen cards). The heroes are tabs down the left, each with its deck's size; the
+## chosen hero's cards fill the page in a grid at the largest size that fits, one of each name with "x3" for copies,
+## and hovering one shows it full size.
+func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 	_writ("Strike a Card", "Choose a card to remove from a deck (%d gold)." % cost)
-	# one row per hero; cards as large as the rows and the widest deck allow (Cole, 2026-12-02: they were tiny)
 	var alive: Array = Run.r.heroes.filter(func(h): return not h.dead)
-	var most := 1
-	for h in alive:
-		var u := {}
-		for cid in h.deck:
-			u[cid] = true
-		most = max(most, u.size())
-	var x0 := SHEET_L + 170.0
-	var row_h: float = min(270.0, (FOOT_Y - 20.0 - 190.0) / max(1, alive.size()))
-	var sc: float = min(0.9, min((row_h - 16.0) / UiCard.H, (SHEET_R - x0 + 12.0) / most / (UiCard.W + 12.0 / 0.9) ))
-	var cw: float = UiCard.W * sc + 12.0
-	# the whole block (portraits and widest row) centred on the sheet
-	var shift: float = max(0.0, ((SHEET_R - x0) - (most * cw - 12.0)) / 2.0)
-	x0 += shift
-	var y: float = 190.0
-	for h in alive:
-		_oval(h, Vector2(x0 - 140, y + (row_h - 16.0 - 89.0) / 2.0 - 10.0), 74)
-		var x := x0
-		var seen := {}
-		for cid in h.deck:
-			if seen.has(cid):
-				continue
-			seen[cid] = true
-			var hh: Dictionary = h
-			var cc: String = cid
-			_magnify(_card(cid, Vector2(x, y), sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call()))
-			x += cw
-		y += row_h
+	if alive.is_empty():
+		back.call()
+		return
+	if sel < 0 or sel >= alive.size():
+		sel = 0
+	# the tabs: portrait, name and deck size; the chosen one on a red-edged slip
+	var ty := 196.0
+	for i in alive.size():
+		var h: Dictionary = alive[i]
+		var k := i
+		var tb := _btn(h.name, Vector2(SHEET_L, ty), Vector2(230, 150), func(): _pick_removal(cost, back, k))
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			tb.add_theme_color_override(c, Color(0, 0, 0, 0))
+		if i == sel:
+			tb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+			tb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		_oval(h, Vector2(SHEET_L + 76, ty + 10), 78, false)
+		var nl := _lbl(h.name, Vector2(SHEET_L, ty + 104), Vector2(230, 24), 18, UiStyle.font_sc, UiStyle.RED_D if i == sel else UiStyle.INK)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var dl := _lbl("%d cards" % h.deck.size(), Vector2(SHEET_L, ty + 126), Vector2(230, 20), 15, UiStyle.font_it, UiStyle.BROWN)
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ty += 166.0
+	# the chosen hero's deck: one card per name, largest size that fits
+	var h: Dictionary = alive[sel]
+	var names := []
+	var count := {}
+	for cid in h.deck:
+		if not count.has(cid):
+			names.append(cid)
+			count[cid] = 0
+		count[cid] += 1
+	names.sort_custom(func(x, y): return String(Data.CARDS[x].name) < String(Data.CARDS[y].name))
+	var area := Rect2(SHEET_L + 260.0, 190.0, SHEET_R - SHEET_L - 260.0, FOOT_Y - 20.0 - 190.0)
+	var pts: Array = _grid(names.size(), area)
+	var sc: float = pts[-1].x
+	for i in names.size():
+		var cc: String = names[i]
+		var hh: Dictionary = h
+		var cv := _card(cc, pts[i], sc, func(): _toast(Run.remove_card(hh, cc, cost)); back.call())
+		_magnify(cv)
+		if int(count[cc]) > 1:   # copies: one card shown, a wax-red "x3" on its top corner (part of the card, so it rides on top)
+			var xl := UiStyle.label("\u00d7%d" % int(count[cc]), 22, UiStyle.font_sc, Color("f3e8cf"))
+			xl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			xl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			xl.add_theme_stylebox_override("normal", UiStyle.box(UiStyle.RED_D, UiStyle.INK, 2))
+			xl.position = Vector2(UiCard.W - 34, -24)
+			xl.size = Vector2(46, 30)
+			xl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			xl.z_index = 3
+			cv.add_child(xl)
 	_btn("Back", FOOT_R, Vector2(220, 52), back)
 
 # ================================================================== shrine and camps

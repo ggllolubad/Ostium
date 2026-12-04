@@ -139,6 +139,10 @@ func _initialize() -> void:
 					ui._resolve_option(n, e.options[0])
 				"merchant": ui.show_merchant()
 				"removal":
+					if OS.get_environment("BIGDECK") != "":   # a long descent's decks: n different cards each
+						for h in Run.r.heroes:
+							var pool: Array = Data.pool(h.key)
+							h.deck = pool.slice(0, int(OS.get_environment("BIGDECK")))
 					ui._pick_removal(50, ui.show_map)
 					if OS.get_environment("HOVER") != "":   # the magnifier on the nth card
 						var k := 0
