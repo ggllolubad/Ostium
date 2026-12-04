@@ -523,6 +523,8 @@ function votiveSkull() {
   // thin, light flame licking up over the side of the skull, the temple, the cheek's arch and the crown (never over the
   // face): see-through tongues so the bone shows through them and the whole head reads as engulfed
   const lick = (p, h, w, lean, op) => fireT(p, h, w, lean, { op });
+  // fire rising off the crown behind the candle stubs, peeking up between and over them (drawn before the candles)
+  for (const [u, v, h, w, ln, op] of [[-0.44, -0.74, 96, 44, -0.06, 0.62], [-0.22, -0.88, 112, 46, -0.04, 0.66], [0.0, -0.96, 104, 44, -0.02, 0.6], [0.2, -0.9, 116, 46, 0.0, 0.66], [0.42, -0.78, 92, 40, 0.02, 0.58]]) fireT(at(u, v), h, w, ln, { op, s: u < 0 ? 1 : -1 });
   for (const [u, v, h, w, ln, op] of [[-0.36, 0.5, 120, 46, -0.12, 0.5], [-0.14, 0.46, 90, 40, -0.08, 0.42], [-0.5, 0.1, 140, 50, -0.1, 0.48], [-0.3, -0.18, 110, 44, -0.06, 0.4], [-0.44, -0.52, 100, 42, -0.04, 0.45], [-0.12, -0.6, 70, 34, 0.0, 0.36], [0.06, 0.62, 70, 30, -0.05, 0.34], [-0.2, 0.86, 90, 36, -0.1, 0.42], [0.1, -0.36, 80, 34, -0.04, 0.34], [0.38, -0.62, 64, 28, 0.0, 0.3], [-0.3, 1.16, 100, 38, -0.1, 0.4], [0.62, -0.5, 56, 24, 0.02, 0.28]]) lick(at(u, v), h, w, ln, op);
   // its light on the bone just in front of the fire
   f.bone('skull');
