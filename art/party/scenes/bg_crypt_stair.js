@@ -26,7 +26,7 @@ const BAYS = [3.4, 6.6, 9.8, 13.0, 16.2];                                    // 
 // the lights: two wall niches, the candle stand, the lamp up the stair; plus an ambient floor so nothing is black
 const LTS = [[-XW + 0.2, 1.4, 11.4, 0.8, 4.2], [XW - 0.2, 1.4, 14.6, 0.7, 4], [-4.4, 1.5, 16.2, 0.9, 5], [0.0, 2.6, ZB + 3.2, 0.8, 5.5]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
-const warm = (X, Y, Z) => Math.min(1, 0.22 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
+const warm = (X, Y, Z) => Math.min(1, 0.17 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
 const STONE = mix(mix(LIME, LIMED, 0.35), '#6e7880', 0.28);   // limestone, a little cool; amber only where the candles reach
 
@@ -131,7 +131,7 @@ for (let i = BAYS.length - 1; i >= 0; i--) {
   raw(C.pool(-4.4, 16.2, 2.4, AMBER, 0.1) + C.pool(0, 9.0, 3.0, AMBER, 0.05) + C.pool(0, ZB + 0.2, 1.6, AMBER, 0.08));
   raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.6, { op: 0.3, cross: true }));
 }
-raw(C.veils(LTS.map(([X, Y, Z, I, r]) => [X, Y, Z, I, r]), [[0.14, 1.6], [0.12, 1.1], [0.1, 0.75]]));
+raw(C.veils(LTS.map(([X, Y, Z, I, r]) => [X, Y, Z, I, r]), [[0.18, 1.6], [0.15, 1.1], [0.12, 0.75]]));
 
 // ======================================================================== MID
 layer('mid');

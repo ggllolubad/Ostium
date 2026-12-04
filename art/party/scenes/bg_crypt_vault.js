@@ -27,7 +27,7 @@ const AY = X => AC + Math.sqrt(Math.max(0, AR * AR - X * X));
 const archPts = (n = 24) => { const o = [[-AX, 0]]; for (let k = 0; k <= n; k++) { const X = -AX + k / n * 2 * AX; o.push([X, AY(X)]); } o.push([AX, 0]); return o; };
 const LTS = [[0, 1.6, ZB - 0.6, 1.2, 6.5], [-5.4, 1.1, 11.4, 0.9, 4.5], [6.2, 0.5, 11.4, 0.9, 4.5], [-XW + 0.2, 1.4, 16.0, 0.5, 3.5], [XW - 0.2, 1.4, 16.0, 0.5, 3.5]];
 LTS.forEach(([X, Y, Z, I, r]) => S.addLight(X, Y, Z, I, r));
-const warm = (X, Y, Z) => Math.min(1, 0.22 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
+const warm = (X, Y, Z) => Math.min(1, 0.17 + LTS.reduce((s, [x, y, z, I, r]) => { const d = Math.hypot(X - x, (Y - y) * 0.8, Z - z); return s + (d < r ? I * Math.pow(1 - d / r, 1.5) : 0); }, 0));
 const shade = (col, X, Y, Z) => C.lit(col, warm(X, Y, Z), 0);
 const STONE = mix(mix(LIME, LIMED, 0.35), '#6e7880', 0.28), OAK = '#5a4028';
 // each plane further back a step darker (depth), so the diaphragms read as walls one behind another
@@ -115,7 +115,7 @@ ceilingBay(1.0, DZ[0]);
   raw(S.occBand((s, t) => [-XW + s, 0, ZB - t], 2 * XW, 0.6, { op: 0.3, cross: true }));
 }
 raw(C.altar(0, ZB - 0.4, shade));
-raw(C.veils(LTS, [[0.12, 1.6], [0.1, 1.1], [0.08, 0.75]]));
+raw(C.veils(LTS, [[0.16, 1.6], [0.13, 1.1], [0.1, 0.75]]));
 
 // ======================================================================== MID
 layer('mid');
