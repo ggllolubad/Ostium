@@ -30,6 +30,26 @@
    "cooldown": 0.03,
    "loop": true,
    "fallback": "mus.combat"
+  },
+  "ui.hover": {
+   "files": [],
+   "status": "removed"
+  },
+  "card.hover": {
+   "files": [],
+   "status": "removed"
+  },
+  "map.node.hover": {
+   "files": [],
+   "status": "removed"
+  },
+  "hub.building.hover": {
+   "files": [],
+   "status": "removed"
+  },
+  "hub.hero.hover": {
+   "files": [],
+   "status": "removed"
   }
  },
  "worlds": {},

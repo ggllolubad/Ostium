@@ -2883,16 +2883,9 @@
   },
   "card.hover": {
    "bus": "UI",
-   "desc": "hovering a card in hand (paper)",
+   "desc": "hovering a card in hand (paper) (removed 2026-12-03: no hover sounds)",
    "tier": 1,
-   "files": [
-    "card/hover/hover_01.wav",
-    "card/hover/hover_02.wav",
-    "card/hover/hover_03.wav",
-    "card/hover/hover_04.wav",
-    "card/hover/hover_05.wav",
-    "card/hover/hover_06.wav"
-   ],
+   "files": [],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -2901,7 +2894,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.04,
-   "status": "rendered",
+   "status": "removed",
    "recipe_hash": "8ed1b56625"
   },
   "card.pick": {
@@ -14496,16 +14489,9 @@
   },
   "ui.hover": {
    "bus": "UI",
-   "desc": "hovering any button (soft parchment tick)",
+   "desc": "hovering any button (soft parchment tick) (removed 2026-12-03: no hover sounds)",
    "tier": 1,
-   "files": [
-    "ui/hover/hover_01.wav",
-    "ui/hover/hover_02.wav",
-    "ui/hover/hover_03.wav",
-    "ui/hover/hover_04.wav",
-    "ui/hover/hover_05.wav",
-    "ui/hover/hover_06.wav"
-   ],
+   "files": [],
    "vol_db": -8.0,
    "pitch": [
     0.96,
@@ -14514,7 +14500,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.05,
-   "status": "rendered",
+   "status": "removed",
    "recipe_hash": "5fa8f08b9d"
   },
   "ui.press": {
@@ -14663,11 +14649,9 @@
   },
   "hub.building.hover": {
    "bus": "UI",
-   "desc": "hovering a building in the garth (outline appears)",
+   "desc": "hovering a building in the garth (outline appears) (removed 2026-12-03: no hover sounds)",
    "tier": 1,
-   "files": [
-    "hub/building/hover/hover_01.wav"
-   ],
+   "files": [],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14676,7 +14660,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.08,
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "5e571d03a0"
   },
   "hub.building.enter": {
@@ -14916,11 +14900,9 @@
   },
   "hub.hero.hover": {
    "bus": "UI",
-   "desc": "hovering a hero in the garth",
+   "desc": "hovering a hero in the garth (removed 2026-12-03: no hover sounds)",
    "tier": 2,
-   "files": [
-    "hub/hero/hover/hover_02.wav"
-   ],
+   "files": [],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14930,7 +14912,7 @@
    "max_poly": 4,
    "cooldown": 0.08,
    "fallback": "hub.building.hover",
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "ff5c40b830"
   },
   "hub.building.exit": {
@@ -15080,16 +15062,9 @@
   },
   "map.node.hover": {
    "bus": "UI",
-   "desc": "hovering a map node",
+   "desc": "hovering a map node (removed 2026-12-03: no hover sounds)",
    "tier": 1,
-   "files": [
-    "map/node/hover/hover_01.wav",
-    "map/node/hover/hover_02.wav",
-    "map/node/hover/hover_03.wav",
-    "map/node/hover/hover_04.wav",
-    "map/node/hover/hover_05.wav",
-    "map/node/hover/hover_06.wav"
-   ],
+   "files": [],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -15098,7 +15073,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.06,
-   "status": "rendered",
+   "status": "removed",
    "recipe_hash": "65395c220a"
   },
   "map.node.select": {

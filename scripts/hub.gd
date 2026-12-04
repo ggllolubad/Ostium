@@ -741,8 +741,6 @@ func _hover(p: Vector2) -> void:
 			lab = s.label
 			break
 	if hit != hover_id:
-		if hit != "":
-			Sfx.play("hub.hero.hover" if hit.begins_with("hero_") or hit.begins_with("company") else "hub.building.hover")
 		for s in spots:
 			if s.outline:
 				s.outline.visible = s.id == hit

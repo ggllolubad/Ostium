@@ -39,9 +39,6 @@ var _amb_id := ""
 var _world := ""
 var _missing := {}
 var _repeats := {}
-var _last_hover := -100.0
-const HOVER_GAP := 0.14        # seconds between any two hover sounds
-const HOVER_JITTER_DB := 3.0   # a played hover is up to this much softer, at random
 var _starts: Array = []
 
 ## How crowded one moment may get (Cole, 2026-12-03: "one action and like 10 sounds in half a second").
@@ -238,15 +235,6 @@ func play(id: String, opts := {}) -> Node:
 	var since := now - float(_last_time.get(rid, -100.0))
 	if since < float(e.get("cooldown", 0.03)):
 		return null
-	# Hover sounds are one family with one clock (Cole, 2026-12-03: hovering "gets old/repetitive fast"): sweeping the
-	# pointer across a row of buttons, cards or map nodes gives one soft touch, not one per item. Played hovers alternate
-	# a little in level so a run of them never sounds stamped out.
-	var hover_db := 0.0
-	if rid.ends_with(".hover"):
-		if now - _last_hover < HOVER_GAP:
-			return null
-		_last_hover = now
-		hover_db = randf_range(-HOVER_JITTER_DB, 0.0)
 	# One action that reaches several targets fires the same sound once per target. The first plays in full, a
 	# repeat within REPEAT_WINDOW is softer, and later ones are left out, so an area effect reads as one event.
 	# Impacts are exempt: each blow of a flurry or a cleave should land.
@@ -284,7 +272,7 @@ func play(id: String, opts := {}) -> Node:
 	var pr: Array = e.get("pitch", [1.0, 1.0])
 	p.pitch_scale = randf_range(float(pr[0]), float(pr[1])) * float(opts.get("pitch", 1.0))
 	var jit := float(e.get("vol_jitter_db", 0.0))
-	p.volume_db = float(e.get("vol_db", 0.0)) + float(opts.get("vol_db", 0.0)) + randf_range(-jit, jit) + rep_db + hover_db
+	p.volume_db = float(e.get("vol_db", 0.0)) + float(opts.get("vol_db", 0.0)) + randf_range(-jit, jit) + rep_db
 	if world_bus:
 		_starts.append(now + float(opts.get("delay", 0.0)))
 	if positional:
@@ -494,19 +482,14 @@ func _crossfade(pair: Array, id: String, cur: String, fade: float, offset := 0.0
 
 # --- automatic UI sounds -----------------------------------------------------------------------------------------
 
-## Every Button gets hover and press sounds. A node can change them with metadata "sfx_hover" / "sfx_press"
-## (an event id, or "" for none), or opt out entirely with "sfx_off".
+## Every Button gets a press sound. A node can change it with metadata "sfx_press" (an event id, or "" for none), or
+## opt out with "sfx_off". Hovering plays nothing anywhere (Cole, 2026-12-03: "remove it all together, there are
+## enough interactive sounds as is").
 func _on_node_added(n: Node) -> void:
 	if n is BaseButton and not n.has_meta("_sfx_wired"):
 		# a node re-added to the tree (reparented) arrives here again; wire it once
 		n.set_meta("_sfx_wired", true)
-		n.mouse_entered.connect(_btn_hover.bind(n))
 		n.pressed.connect(_btn_press.bind(n))
-
-func _btn_hover(b: BaseButton) -> void:
-	if b.has_meta("sfx_off") or b.disabled:
-		return
-	play(String(b.get_meta("sfx_hover", "ui.hover")))
 
 func _btn_press(b: BaseButton) -> void:
 	if b.has_meta("sfx_off"):
