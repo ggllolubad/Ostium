@@ -1,0 +1,132 @@
+{
+ "base": "foe_mass_rooted",
+ "idle": {
+  "dur": 0.6,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "wing_n": -6,
+     "wing_f": 6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "wing_n": 6,
+     "wing_f": -6
+    }
+   }
+  ],
+  "loop": true
+ },
+ "sting": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "abdomen_1": -10,
+     "abdomen_2": -15,
+     "abdomen_3": -15
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "abdomen_1": 25,
+     "abdomen_2": 35,
+     "abdomen_3": 40,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "out",
+    "b": {
+     "abdomen_1": 10,
+     "abdomen_2": 14,
+     "abdomen_3": 16
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "pierce"
+ },
+ "drone": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.194,
+    "e": "io",
+    "b": {
+     "wing_n": 14
+    }
+   },
+   {
+    "t": 0.281,
+    "e": "io",
+    "b": {
+     "wing_n": -14
+    }
+   },
+   {
+    "t": 0.369,
+    "e": "io",
+    "b": {
+     "wing_n": 14
+    }
+   },
+   {
+    "t": 0.456,
+    "e": "io",
+    "b": {
+     "wing_n": -14
+    }
+   },
+   {
+    "t": 0.544,
+    "e": "io",
+    "b": {
+     "wing_n": 14
+    }
+   },
+   {
+    "t": 0.631,
+    "e": "io",
+    "b": {
+     "wing_n": -14
+    }
+   },
+   {
+    "t": 0.719,
+    "e": "io",
+    "b": {
+     "wing_n": 14
+    }
+   },
+   {
+    "t": 0.806,
+    "e": "io",
+    "b": {
+     "wing_n": -14
+    }
+   }
+  ],
+  "fx": "hex_all",
+  "impact": 0.4
+ },
+ "intents": {
+  "Royal Sting": "sting",
+  "Swarm the Rear": "sting",
+  "Drone of the Hive": "drone",
+  "The Colony Stings": "drone",
+  "The Rod Draws the Strike": "drone",
+  "Eggs Hatch": "drone"
+ }
+}

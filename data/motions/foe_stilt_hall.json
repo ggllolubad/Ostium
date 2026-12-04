@@ -1,0 +1,88 @@
+{
+ "base": "foe_mass_rooted",
+ "stamp": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "s": {
+     "pile_4_a": [
+      0,
+      -20
+     ],
+     "pile_5_a": [
+      0,
+      -14
+     ]
+    },
+    "b": {
+     "hall": -2
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "s": {
+     "pile_4_a": [
+      0,
+      6
+     ],
+     "pile_5_a": [
+      0,
+      6
+     ]
+    },
+    "b": {
+     "hall": 2
+    },
+    "sq": 0.98
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "shift": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.237,
+    "e": "io",
+    "b": {
+     "hall": 3
+    }
+   },
+   {
+    "t": 0.412,
+    "e": "io",
+    "b": {
+     "hall": -3
+    }
+   },
+   {
+    "t": 0.588,
+    "e": "io",
+    "b": {
+     "hall": 3
+    }
+   },
+   {
+    "t": 0.762,
+    "e": "io",
+    "b": {
+     "hall": -3
+    }
+   }
+  ],
+  "fx": "ward",
+  "impact": 0.4
+ },
+ "intents": {
+  "Stamp the Pile": "stamp",
+  "Wade the Mere": "stamp",
+  "Shift Weight": "shift",
+  "Pulled Inside": "stamp",
+  "The Household Reaches": "stamp"
+ }
+}

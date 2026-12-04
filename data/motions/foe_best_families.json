@@ -1,0 +1,164 @@
+{
+ "base": "foe_mass",
+ "arms": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "arm_1": -18,
+     "arm_2": -18,
+     "arm_3": -18,
+     "arm_4": -18,
+     "arm_6": -18,
+     "arm_7": -18,
+     "arm_8": -18,
+     "arm_9": -18
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "arm_1": 26,
+     "arm_2": 26,
+     "arm_3": 26,
+     "arm_4": 26,
+     "arm_6": 26,
+     "arm_7": 26,
+     "arm_8": 26,
+     "arm_9": 26
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "surge": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "g": {
+     "spread": -8
+    },
+    "sq": 0.96,
+    "off": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "g": {
+     "spread": 18
+    },
+    "sq": 1.04,
+    "off": [
+     40,
+     0
+    ]
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "g": {
+     "spread": 4
+    },
+    "off": [
+     20,
+     0
+    ]
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "complaint": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "io",
+    "b": {
+     "patriarch": -6,
+     "p_head": -12,
+     "arm_8": -40
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "patriarch": 4,
+     "p_head": 8,
+     "arm_8": 30
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "steam": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "sq": 1.05,
+    "g": {
+     "spread": 10
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 1.03,
+    "g": {
+     "spread": 6
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "settle": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "sq": 0.95,
+    "g": {
+     "spread": -6
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 0.96,
+    "g": {
+     "spread": -5
+    }
+   }
+  ],
+  "impact": 0.4,
+  "still": 1.0,
+  "fx": "ward"
+ },
+ "intents": {
+  "A Dozen Arms": "arms",
+  "The Heap Surges": "surge",
+  "Complaint": "complaint",
+  "Steam of the Seventh Pool": "steam",
+  "Settle": "settle",
+  "A Bather Falls Out": "surge"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "base": "foe_humanoid",
+ "two_paws": {
+  "dur": 1.15,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "sq": 1.03,
+    "b": {
+     "upperarm_n": -89.8,
+     "forearm_n": 34.8,
+     "upperarm_f": 14.6,
+     "forearm_f": -8.6,
+     "torso": -10,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "lin",
+    "sq": 1.03,
+    "b": {
+     "upperarm_n": -91.8,
+     "forearm_n": 34.8,
+     "upperarm_f": 12.6,
+     "forearm_f": -8.6,
+     "torso": -10,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "sq": 0.96,
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "upperarm_n": 60.2,
+     "forearm_n": 49.8,
+     "upperarm_f": -165.4,
+     "forearm_f": -8.6,
+     "torso": 16,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "out",
+    "off": [
+     16,
+     0
+    ],
+    "b": {
+     "upperarm_n": 65.2,
+     "forearm_n": 49.8,
+     "upperarm_f": -160.4,
+     "forearm_f": -8.6,
+     "torso": 12
+    }
+   }
+  ],
+  "impact": 0.62,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": true
+ },
+ "swipe": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.38,
+    "e": "out",
+    "b": {
+     "upperarm_n": -79.8,
+     "forearm_n": -25.2,
+     "torso": -8
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "off": [
+     20,
+     0
+    ],
+    "b": {
+     "upperarm_n": 55.2,
+     "forearm_n": 54.8,
+     "torso": 12
+    }
+   }
+  ],
+  "impact": 0.52,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": true
+ },
+ "mouth": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "torso": -6,
+     "head": -10
+    },
+    "g": {
+     "jaw": 10
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "torso": 20,
+     "head": 16
+    },
+    "g": {
+     "jaw": 36
+    },
+    "off": [
+     40,
+     0
+    ]
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "b": {
+     "torso": 12,
+     "head": 8
+    },
+    "g": {
+     "jaw": 10
+    },
+    "off": [
+     24,
+     0
+    ]
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": true
+ },
+ "roar": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "head": -18,
+     "torso": -8
+    },
+    "g": {
+     "jaw": 34
+    },
+    "sq": 1.04
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "head": -14,
+     "torso": -6
+    },
+    "g": {
+     "jaw": 36
+    },
+    "sq": 1.03
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "hex_all",
+  "plant": true
+ },
+ "stand": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "sq": 1.06,
+    "b": {
+     "upperarm_n": -49.8,
+     "forearm_n": -0.2,
+     "upperarm_f": 4.6,
+     "forearm_f": -13.6,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 1.05,
+    "b": {
+     "upperarm_n": -51.8,
+     "forearm_n": -0.2,
+     "upperarm_f": 2.6,
+     "forearm_f": -13.6
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 1.0,
+  "fx": "ward",
+  "plant": true
+ },
+ "intents": {
+  "Two-Pawed Blow": "two_paws",
+  "Swipe": "swipe",
+  "The Black Mouth": "mouth",
+  "The Soundless Roar": "roar",
+  "The Roar Takes": "roar",
+  "A Drift That Stood Up": "stand"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "base": "foe_coil_rooted",
+ "gulp": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "s": {
+     "head": [
+      0,
+      16
+     ]
+    },
+    "b": {
+     "jaw": -4
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "s": {
+     "head": [
+      16,
+      -24
+     ]
+    },
+    "b": {
+     "jaw": 34
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "s": {
+     "head": [
+      0,
+      0
+     ]
+    },
+    "b": {
+     "jaw": 0
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "flood": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "s": {
+     "head": [
+      0,
+      -14
+     ]
+    },
+    "b": {
+     "jaw": 20
+    },
+    "sq": 1.03
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "s": {
+     "head": [
+      0,
+      -10
+     ]
+    },
+    "b": {
+     "jaw": 14
+    }
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.48,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "sink": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "s": {
+     "head": [
+      0,
+      34
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "s": {
+     "head": [
+      0,
+      30
+     ]
+    }
+   }
+  ],
+  "impact": 0.4,
+  "still": 1.0,
+  "fx": "ward"
+ },
+ "intents": {
+  "Gulp": "gulp",
+  "Poison Flood": "flood",
+  "Spit the Offerings": "flood",
+  "Sink to the Chin": "sink",
+  "Drowning Weed": "gulp",
+  "Bog Lullaby": "flood",
+  "Call a Daughter": "flood"
+ }
+}

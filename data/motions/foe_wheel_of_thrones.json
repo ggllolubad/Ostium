@@ -1,0 +1,114 @@
+{
+ "base": "foe_mass_rooted",
+ "idle": {
+  "dur": 8.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "outer": 0,
+     "inner": 0
+    }
+   },
+   {
+    "t": 0.999,
+    "e": "io",
+    "b": {
+     "outer": 360,
+     "inner": -360
+    }
+   }
+  ],
+  "loop": true
+ },
+ "grind": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "b": {
+     "outer": -30
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "outer": 120,
+     "inner": -60
+    },
+    "sq": 0.98
+   },
+   {
+    "t": 1.0,
+    "e": "out",
+    "b": {
+     "outer": 0,
+     "inner": 0
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "spin": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.8,
+    "e": "in",
+    "b": {
+     "outer": 540,
+     "inner": -540
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "out",
+    "b": {
+     "outer": 720,
+     "inner": -720
+    }
+   }
+  ],
+  "impact": 0.8,
+  "still": 0.9,
+  "fx": "buff"
+ },
+ "eye": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "sq": 1.04,
+    "b": {
+     "hub_eye": 10
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 1.03,
+    "b": {
+     "hub_eye": -10
+    }
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.48,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "The Rim Grinds": "grind",
+  "The Weight Is Found": "grind",
+  "Sprung Tyre": "grind",
+  "Spinning Up": "spin",
+  "The Hub Eye Opens": "eye",
+  "The Eyes Roll Past": "eye"
+ }
+}

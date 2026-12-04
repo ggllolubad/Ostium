@@ -1,0 +1,9 @@
+{
+ "base": "hero_duelist",
+ "swap": {
+  "dagger_stab": "thrust"
+ },
+ "floor": [
+  "rapier"
+ ]
+}

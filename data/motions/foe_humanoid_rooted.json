@@ -297,30 +297,51 @@
   "plant": true
  },
  "strike": {
-  "dur": 0.7,
+  "dur": 0.62,
   "keys": [
    {
-    "t": 0.38,
+    "t": 0.34,
     "e": "out",
     "pel": [
-     -8,
+     -6,
      6
     ],
     "lean": -0.0,
     "g": {
-     "reach": -40.0,
-     "oreach": -10
+     "reach": -28.0,
+     "oreach": -8
     },
     "b": {
-     "torso": -6,
+     "torso": -5,
      "head": 2
     }
    },
    {
-    "t": 0.5,
+    "t": 0.46,
     "e": "snap",
     "pel": [
-     14,
+     10,
+     12
+    ],
+    "off": [
+     0.0,
+     0
+    ],
+    "lean": 0.0,
+    "g": {
+     "reach": 72.0,
+     "oreach": 8
+    },
+    "b": {
+     "torso": 8,
+     "head": 4
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "pel": [
+     8,
      10
     ],
     "off": [
@@ -329,37 +350,16 @@
     ],
     "lean": 0.0,
     "g": {
-     "reach": 85.0,
-     "oreach": 10
+     "reach": 60.0,
+     "oreach": 6
     },
     "b": {
-     "torso": 9,
-     "head": 4
-    }
-   },
-   {
-    "t": 0.72,
-    "e": "out",
-    "pel": [
-     10,
-     8
-    ],
-    "off": [
-     0.0,
-     0
-    ],
-    "lean": 0.0,
-    "g": {
-     "reach": 70.0,
-     "oreach": 8
-    },
-    "b": {
-     "torso": 7,
+     "torso": 6,
      "head": 3
     }
    }
   ],
-  "impact": 0.5,
+  "impact": 0.46,
   "plant": true,
   "still": 0.85,
   "fx": "melee"
@@ -452,31 +452,48 @@
   "fx": "melee"
  },
  "sweep": {
-  "dur": 0.9,
+  "dur": 0.95,
   "keys": [
    {
-    "t": 0.38,
+    "t": 0.4,
     "e": "out",
     "pel": [
-     -8,
-     8
+     -10,
+     10
     ],
     "lean": -0.0,
     "g": {
-     "reach": -90.0,
-     "oreach": 20
+     "reach": -100.0,
+     "oreach": 25
     },
     "b": {
-     "torso": -12,
-     "head": -6
+     "torso": -16,
+     "head": -4
     }
    },
    {
-    "t": 0.55,
+    "t": 0.48,
+    "e": "lin",
+    "pel": [
+     -10,
+     10
+    ],
+    "lean": -0.0,
+    "g": {
+     "reach": -104.0,
+     "oreach": 26
+    },
+    "b": {
+     "torso": -17,
+     "head": -4
+    }
+   },
+   {
+    "t": 0.6,
     "e": "snap",
     "pel": [
-     16,
-     12
+     14,
+     14
     ],
     "off": [
      0.0,
@@ -484,20 +501,20 @@
     ],
     "lean": 0.0,
     "g": {
-     "reach": 120.0,
-     "oreach": -10
+     "reach": 130.0,
+     "oreach": -15
     },
     "b": {
-     "torso": 14,
+     "torso": 18,
      "head": 6
     }
    },
    {
-    "t": 0.78,
+    "t": 0.8,
     "e": "out",
     "pel": [
      10,
-     8
+     10
     ],
     "off": [
      0.0,
@@ -505,15 +522,16 @@
     ],
     "lean": 0.0,
     "g": {
-     "reach": 100.0
+     "reach": 150.0,
+     "oreach": -20
     },
     "b": {
-     "torso": 9,
+     "torso": 14,
      "head": 4
     }
    }
   ],
-  "impact": 0.55,
+  "impact": 0.6,
   "plant": true,
   "still": 0.9,
   "fx": "melee"

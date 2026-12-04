@@ -130,3 +130,30 @@ def where(key, ang, *bones):
     r = _rigs.setdefault(key, Rig(key))
     p = r.pose(ang)
     return {b: tuple(round(x) for x in p[b]) for b in bones}
+
+
+def foe_arm(key, side, up, fore, prop=None, prop_dir=None):
+    """arm() for a foe rig. Foes are drawn facing the heroes on their left and their clips are authored as if they faced
+    right (angles are mirrored when played), so directions here are as for a hero: 0 toward the heroes, 90 down, -90 up,
+    180 back. Returns authored bone offsets."""
+    m = lambda d: None if d is None else 180 - d
+    r = arm(key, side, m(up), m(fore), prop, m(prop_dir))
+    return {b: round(_wrap(-v), 1) for b, v in r.items()}
+
+
+def foe_rest(key):
+    """Rest directions of a foe's arms and held props, in authored terms (0 toward the heroes, 90 down)."""
+    r = _rigs.setdefault(key, Rig(key))
+    B = r.B
+    out = {}
+    for s in "nf":
+        if "upperarm_" + s not in B:
+            continue
+        sh = B["upperarm_" + s]["pivot"]; e = B["forearm_" + s]["pivot"]; h = B["hand_" + s]["pivot"]
+        d = lambda a, b: round(_wrap(180 - _ang((b[0] - a[0], b[1] - a[1]))))
+        out[s] = {"up": d(sh, e), "fore": d(e, h)}
+        for p in B:
+            if B[p]["parent"] == "hand_" + s:
+                t = _tips.setdefault((key, p), _far(key, p))
+                out[s][p] = d(B[p]["pivot"], t)
+    return out

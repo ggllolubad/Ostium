@@ -83,7 +83,9 @@ static func body_plan(B: Dictionary) -> String:
 		plan = "coil"
 	var rooted := false
 	for w in root.split("_"):
-		if w.rstrip("0123456789") in ["floor", "base", "throne", "pool", "hole", "heap", "mound", "nest", "plinth", "pedestal"]:
+		if w.rstrip("0123456789") in ["floor", "base", "throne", "pool", "hole", "heap", "mound", "nest", "plinth", "pedestal",
+				"shaft", "hull", "sea", "water", "road", "mill", "case", "pier", "stake", "web", "hall", "spire", "disc",
+				"wheel", "stack", "ice", "firebox", "curtain", "lap", "swing"]:
 			rooted = true
 	if rooted and plan != "flier":
 		plan += "_rooted"

@@ -9,9 +9,9 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 |---|---|
 | `data/motions/hero_<calling>.json` | A calling's motion set: idle, Death's Door idle, hit, heavy hit, death, step and its action clips, plus `slots` (which clips play which kind of card) |
 | `data/motions/foe_<plan>.json` | Archetype sets for foes: `humanoid`, `beast`, `flier`, `coil`, `mass` (picked from the rig's bone names by `Motion.body_plan`) |
-| `data/motions/foe_<key>.json` | Optional: one foe's own set (`"base": "foe_<plan>"` plus the clips it overrides). Rulers' signature moves go here |
+| `data/motions/foe_<key>.json` | Optional: one foe's own set (`"base": "foe_<plan>"` plus the clips it overrides). Every ruler has one: its signature moves plus `intents` (`{"Sceptre Backhand": "backhand"}`), which picks the clip for each of its named moves; moves it does not name play their kind's archetype clip |
 | `data/motions/cards.json` | Optional: a clip named for one card (`{"card_id": "clip"}`) where the slot rule picks badly |
-| `tools/anim/hero_motions.py`, `tools/anim/foe_motions.py` | The sources the JSON is generated from (edit these, then run them) |
+| `tools/anim/hero_motions.py`, `tools/anim/foe_motions.py`, `tools/anim/ruler_motions.py` | The sources the JSON is generated from (edit these, then run them) |
 | `scripts/motion.gd` | Loads sets, samples clips, two-bone leg IK |
 | `scripts/motion_player.gd` | Plays a set on one rig: idle under one action, hit recoil, cloth that trails movement, levelled and floor-standing props, group channels for foes |
 | `scripts/card_motion.gd` | Which slot (and so which clip) a card plays |
@@ -69,6 +69,25 @@ A clip can also set `free` (it moves the legs itself: the step) and `hits` (each
   clip reviewed by a logic pass and an art-direction pass, before a set ships.
 - **Authoring aid.** `tools/anim/fk.py` places bones and props under a pose, so key poses are checked before they are
   rendered.
+
+## Rulers (2026-12-04)
+
+All 45 rulers have a set of their own (`tools/anim/ruler_motions.py`), built on their body plan's archetype: the Drowned
+King swings his sceptre backhand from the throne, the Bell Below is hauled up on its chain and swings into the front
+rank, the Last Prize's guns kick back along the rail one after another, the Thunder Whale breaches and crashes down,
+the Cold Star's lids draw apart while its rings turn, the Last Hour's hands sweep to midnight before the hammer
+strikes, the Old Heron draws its neck into an S before the beak falls. Multi-figure rulers (the Stilled College, the
+Shrouds, Best Families) move their figures together or in waves. Rulers move at 0.82 of normal speed, elites at 0.92.
+A ruler's blow on the whole line uses the `quake` effect: it lands on every hero at once with a shake.
+
+## Conjunctions
+
+Each of the fifteen course pairs has its own effect when it goes off (`Vfx.conjunction`, shown by `tests/conj_shot.gd`):
+Drown closes water over the target and pulls inward, Thermal Shock cracks and steams, Plasma throws arcs from a
+white core, Scald is a burst of steam, Combust a fireball with green smoke, Hollow Flame burns dark and inward,
+Lockdown closes bars of lightning, Freeze rings the feet with ice, Cryo-rot settles pale crystals, Absolute Zero pulls
+everything to a point and flashes, Electrocute finds the target from every side, Neurotoxin crawls with green sparks,
+Discharge lets the charge go outward, Toxic Pool spreads and bubbles underfoot, Blight hangs dark spores in the air.
 
 ## Slots
 

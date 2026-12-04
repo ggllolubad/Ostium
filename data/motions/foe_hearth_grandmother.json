@@ -1,0 +1,96 @@
+{
+ "base": "foe_humanoid",
+ "needle": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.38,
+    "e": "out",
+    "b": {
+     "upperarm_n": 97.0,
+     "forearm_n": 150.0,
+     "hand_n": 58.6,
+     "torso": -6,
+     "head": -3
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "off": [
+     16,
+     0
+    ],
+    "b": {
+     "upperarm_n": -23.0,
+     "forearm_n": 95.0,
+     "hand_n": 57.6,
+     "torso": 8
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "out",
+    "b": {
+     "upperarm_n": -18.0,
+     "forearm_n": 85.0,
+     "hand_n": 55.6,
+     "torso": 5
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "pierce"
+ },
+ "stitch": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.25,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -13.0,
+     "forearm_n": 95.0,
+     "hand_n": 60.6
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "out",
+    "b": {
+     "upperarm_n": 27.0,
+     "forearm_n": -15.0,
+     "hand_n": 35.6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -13.0,
+     "forearm_n": 95.0,
+     "hand_n": 60.6
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "out",
+    "b": {
+     "upperarm_n": 27.0,
+     "forearm_n": -15.0,
+     "hand_n": 35.6
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.8,
+  "fx": "hex"
+ },
+ "intents": {
+  "Long Needle": "needle",
+  "The Stitch": "stitch",
+  "Two Stitches": "stitch",
+  "The Cold Hearth": "stitch"
+ }
+}

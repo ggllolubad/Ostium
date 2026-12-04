@@ -62,12 +62,15 @@ static func clip_for(card_id: String, set_d: Dictionary) -> String:
 			var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))
 			if j is Dictionary:
 				_over = j
+	# a path can stand one clip in for another its figure cannot play (the Executioner has no dagger)
+	var swap: Dictionary = set_d.get("swap", {})
 	if _over.has(card_id) and set_d.has(String(_over[card_id])):
-		return String(_over[card_id])
+		return String(swap.get(String(_over[card_id]), _over[card_id]))
 	if not Data.CARDS.has(card_id):
 		return ""
 	var slot := slot_for(Data.CARDS[card_id])
 	var opts: Array = set_d.get("slots", {}).get(slot, [])
 	if opts.is_empty():
 		return ""
-	return String(opts[abs(hash(card_id)) % opts.size()])
+	var c := String(opts[abs(hash(card_id)) % opts.size()])
+	return String(swap.get(c, c))

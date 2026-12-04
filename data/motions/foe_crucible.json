@@ -1,0 +1,104 @@
+{
+ "base": "foe_mass",
+ "pour": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "pot": 12,
+     "swing": 3
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "pot": -30,
+     "swing": -5
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "io",
+    "b": {
+     "pot": -24,
+     "swing": -3
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "rod": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "bar": -14,
+     "pourer_1": -10,
+     "pourer_2": -10
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "bar": 18,
+     "pourer_1": 14,
+     "pourer_2": 14
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "rock": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.237,
+    "e": "io",
+    "b": {
+     "swing": 8
+    }
+   },
+   {
+    "t": 0.412,
+    "e": "io",
+    "b": {
+     "swing": -8
+    }
+   },
+   {
+    "t": 0.588,
+    "e": "io",
+    "b": {
+     "swing": 8
+    }
+   },
+   {
+    "t": 0.762,
+    "e": "io",
+    "b": {
+     "swing": -8
+    }
+   }
+  ],
+  "fx": "ward",
+  "impact": 0.4
+ },
+ "intents": {
+  "Wave of Bronze": "pour",
+  "Sparks Down the Stream": "pour",
+  "Skimming Rod": "rod",
+  "Swing on the Chains": "rock",
+  "The Bell Rings": "rock",
+  "The Fused Chains Spark": "rock"
+ }
+}

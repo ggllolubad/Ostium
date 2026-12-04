@@ -44,11 +44,12 @@ Decisions still open are under "Open questions".
 - [x] The Elementalist's sign turns over when his course changes (Claude, 2026-12-04)
 - [x] Physics and logic pass (2026-12-04): gravity pendulums on cloth, hair, sleeves and hanging props; planted feet that step; two-handed holds by arm IK; elbow limits; floor contact for robes, doors, props and limbs; two review rounds (logic and art direction) on every hero clip; tools/anim/lint.py and tests/motion_audit.gd (Claude)
 - [ ] Cole's review of the hero motions in a build; next pass on his notes (Cole, then Claude)
-- [ ] Rulers' signature moves: a set of their own for each world's rulers and elites, first the Drowned King (seated), the Crucible and the Green Lion; multi-figure rulers (The Shrouds, Stilled College, The Broadside, The Procession, The Last Prize, Best Families, Rat King) need a channel per figure (Claude)
+- [x] Rulers' signature moves: all 45 rulers have a set of their own, each named move routed to its clip (Claude, 2026-12-04)
+- [ ] Elites' signature moves (they play their archetype set until then) (Claude)
 - [ ] Foe sets, second pass: beasts walk (four-leg planting), crab claws as the striking chain, distinct strike / heavy / sweep poses for humanoids, mass creatures that scatter and regroup; remaining floor contacts on the largest rulers (Thunder Whale, Leviathan in the Ice, Rift Leviathan) belong to their own sets (Claude)
-- [ ] Per-card exceptions where the slot rule picks badly (data/motions/cards.json) (Claude)
+- [x] Per-card exceptions where the slot rule picks badly (data/motions/cards.json, 641 cards reviewed) (Claude, 2026-12-04)
 - [ ] Two-handed holds by arm IK (Executioner, Doomsayer and Chronomancer staffs) (Claude)
-- [ ] Conjunction effects: a signature effect per course pair (Claude)
+- [x] Conjunction effects: a signature effect per course pair (Claude, 2026-12-04)
 
 ## 5. Sound
 - [ ] Sound effects for cards, hits, elements, UI, map and hub (sourcing plan to be agreed with Cole: library, commissioned or generated)

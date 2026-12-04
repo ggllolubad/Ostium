@@ -1,0 +1,115 @@
+{
+ "base": "foe_mass_rooted",
+ "hook": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_cn": -60,
+     "forearm_cn": -20,
+     "carter_torso": -8
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "upperarm_cn": 50,
+     "forearm_cn": 10,
+     "carter_torso": 10
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "heap": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "arm_1": -20,
+     "arm_2": -25,
+     "arm_3": -20
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "arm_1": 40,
+     "arm_2": 45,
+     "arm_3": 35
+    },
+    "g": {
+     "spread": 10
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "rattle": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.208,
+    "e": "io",
+    "b": {
+     "carter_head": 8
+    }
+   },
+   {
+    "t": 0.325,
+    "e": "io",
+    "b": {
+     "carter_head": -8
+    }
+   },
+   {
+    "t": 0.442,
+    "e": "io",
+    "b": {
+     "carter_head": 8
+    }
+   },
+   {
+    "t": 0.558,
+    "e": "io",
+    "b": {
+     "carter_head": -8
+    }
+   },
+   {
+    "t": 0.675,
+    "e": "io",
+    "b": {
+     "carter_head": 8
+    }
+   },
+   {
+    "t": 0.792,
+    "e": "io",
+    "b": {
+     "carter_head": -8
+    }
+   }
+  ],
+  "fx": "hex_all",
+  "impact": 0.4
+ },
+ "intents": {
+  "Carter's Hook": "hook",
+  "The Heap Reaches": "heap",
+  "It No Longer Waits": "heap",
+  "The Heap Spills": "heap",
+  "The Carter's Rattle": "rattle",
+  "Raise from the Heap": "heap"
+ }
+}

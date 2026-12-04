@@ -1,0 +1,137 @@
+{
+ "base": "foe_humanoid",
+ "blow": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "upperarm_f": 104.2,
+     "forearm_f": 141.0,
+     "head": 6,
+     "torso": -3
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "upperarm_f": 79.2,
+     "forearm_f": -134.0,
+     "head": 10,
+     "torso": 6
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "io",
+    "b": {
+     "upperarm_f": 84.2,
+     "forearm_f": -129.0,
+     "head": 4
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "canes": {
+  "dur": 0.95,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_f": 4.2,
+     "forearm_f": -149.0,
+     "torso": -8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "off": [
+     16,
+     0
+    ],
+    "b": {
+     "upperarm_f": 104.2,
+     "forearm_f": -114.0,
+     "torso": 10
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": true
+ },
+ "mirror": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "upperarm_n": -52.5,
+     "forearm_n": -17.2,
+     "hand_n": -72.0,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "upperarm_n": -50.5,
+     "forearm_n": -21.2,
+     "hand_n": -72.0,
+     "head": -8
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "spring": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "upperarm_n": -122.5,
+     "forearm_n": 32.8,
+     "upperarm_f": 4.2,
+     "forearm_f": -144.0,
+     "head": -12
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "upperarm_n": -124.5,
+     "forearm_n": 32.8,
+     "upperarm_f": 2.2,
+     "forearm_f": -144.0,
+     "head": -12
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "buff"
+ },
+ "intents": {
+  "A Sigh of Pollen": "blow",
+  "Blown Across the Palm": "blow",
+  "Rose Canes": "canes",
+  "The Sleeping Spore": "mirror",
+  "Spring Keeps Coming": "spring",
+  "Call the Strewer": "spring"
+ }
+}

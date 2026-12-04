@@ -1,0 +1,8 @@
+{
+ "base": "hero_alchemist",
+ "dyn": {
+  "apron": "skirt",
+  "still": "strap",
+  "herb_bag": "strap"
+ }
+}

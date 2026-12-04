@@ -1,0 +1,181 @@
+{
+ "base": "foe_humanoid",
+ "heave": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.38,
+    "e": "out",
+    "b": {
+     "upperarm_n": -10.0,
+     "forearm_n": -5.0,
+     "upperarm_f": -30.1,
+     "forearm_f": -4.9,
+     "torso": 4,
+     "head": 2
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "lean": -3,
+    "b": {
+     "upperarm_n": -145.0,
+     "forearm_n": -110.0,
+     "upperarm_f": 89.9,
+     "forearm_f": -69.9,
+     "torso": -8,
+     "head": -5
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "b": {
+     "upperarm_n": -150.0,
+     "forearm_n": -115.0,
+     "upperarm_f": 84.9,
+     "forearm_f": -74.9,
+     "torso": -6,
+     "head": -3
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "quake",
+  "plant": true
+ },
+ "spark": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_f": -50.1,
+     "forearm_f": -19.9
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "upperarm_f": 19.9,
+     "forearm_f": 15.1,
+     "torso": 6
+    }
+   }
+  ],
+  "impact": 0.52,
+  "release": 0.5,
+  "still": 0.9,
+  "fx": "bolt",
+  "plant": true
+ },
+ "lean": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "lean": -5,
+    "b": {
+     "torso": -10,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "lean": -5,
+    "b": {
+     "torso": -10
+    }
+   }
+  ],
+  "impact": 0.4,
+  "still": 1.0,
+  "fx": "ward",
+  "plant": true
+ },
+ "sing": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "g": {
+     "jaw": 24
+    },
+    "b": {
+     "head": -12
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "g": {
+     "jaw": 20
+    },
+    "b": {
+     "head": -10
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "let_go": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_n": -15.0,
+     "forearm_n": -30.0,
+     "upperarm_f": -80.1,
+     "forearm_f": -19.9,
+     "torso": -8
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "upperarm_n": 155.0,
+     "forearm_n": -30.0,
+     "upperarm_f": 29.9,
+     "forearm_f": 10.1,
+     "torso": 12,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "b": {
+     "upperarm_n": 165.0,
+     "forearm_n": -25.0,
+     "upperarm_f": 44.9,
+     "forearm_f": 10.1,
+     "torso": 8
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "quake",
+  "plant": true
+ },
+ "intents": {
+  "Heave on the Cables": "heave",
+  "Spark Down the Cable": "spark",
+  "Lean Back": "lean",
+  "The Cables Sing": "sing",
+  "Fern the Skin": "spark",
+  "He Lets Go": "let_go"
+ }
+}

@@ -81,7 +81,7 @@ def common(arm_scale=1.0, hit_scale=1.0, upright=False, robed=False, head_cap=No
             K(0.0, "lin"),
             K(0.22, "snap", pel=[-2, 6], lean=-3, b={"torso": 8, "head": hc(16), "upperarm_n": 8, "upperarm_f": 8}),
             K(0.55, "io", pel=[0, 14], lean=2, sq=0.95, b={"torso": 14, "head": hc(24), "upperarm_n": 14, "upperarm_f": 12}),
-            K(1.0, "in", pel=[2, 20], lean=6, sq=0.88, b=dict({"torso": 18, "head": hc(30)}, **da)),
+            K(1.0, "in", pel=[2, 12], lean=6, sq=0.9, b=dict({"torso": 18, "head": hc(30)}, **da)),
         ], plant=True, hold=True, still=1.0)
     if upright:
         d["death"] = clip(1.4, [
@@ -188,8 +188,8 @@ def duelist():
     # the dagger drives forward and down past the chin, then recovers above the head
     d["dagger_stab"]["keys"][2]["b"].update({"upperarm_f": 170, "forearm_f": -95, "hand_f": 45, "hand_n": -15})
     d["dagger_stab"]["keys"][3]["b"].update({"upperarm_f": 175, "forearm_f": -85, "hand_f": 35, "hand_n": -12})
-    d["dagger_stab"]["keys"].append(K(0.86, "io", b={"upperarm_f": 90, "forearm_f": -120, "hand_f": 20}))
-    d["dagger_stab"]["z"] = [[0.44, 0.84, {"01_upperarm_f": 21.5, "02_forearm_f": 21.6, "03_dagger": 21.7, "04_hand_f": 21.8}]]
+    d["dagger_stab"]["keys"].append(K(0.8, "io", b={"upperarm_f": 75, "forearm_f": -100, "hand_f": 30}))   # back over the top
+    d["dagger_stab"]["z"] = [[0.44, 0.78, {"01_upperarm_f": 21.5, "02_forearm_f": 21.6, "03_dagger": 21.7, "04_hand_f": 21.8}]]
     # the parry guard is a diagonal, distinct from the salute's upright blade
     for k in d["parry"]["keys"]:
         b = k["b"]
@@ -199,8 +199,8 @@ def duelist():
         K(0.3, "out", pel=[-4, 10], lean=-2, b={"torso": -4, "head": 2, "upperarm_n": -20, "forearm_n": 4, "hand_n": -10, "upperarm_f": -10}),
         K(0.5, "back", pel=[-4, 12], lean=-1, b={"torso": -3, "head": 2, "upperarm_n": -22, "forearm_n": 4, "hand_n": -12, "upperarm_f": -12}),
     ], impact=0.45, plant=True, still=0.8, fx="buff")
-    d["idle_dd"]["keys"][0]["b"].update({"upperarm_f": 40, "forearm_f": 60})
-    d["idle_dd"]["keys"][1]["b"].update({"upperarm_f": 42, "forearm_f": 62})
+    d["idle_dd"]["keys"][0]["b"].update(arm("duelist", "f", 95, 110, "dagger", 30))
+    d["idle_dd"]["keys"][1]["b"].update(arm("duelist", "f", 97, 112, "dagger", 30))
     for k in d["death"]["keys"][2:]:
         k["b"].update(arm("duelist", "f", 100, 70))
     d["slots"] = {"strike": ["thrust", "riposte", "dagger_stab"], "heavy": ["flurry"], "sweep": ["sweep_cut"], "hex": ["feint"],
@@ -287,6 +287,12 @@ def bulwark():
         K(0.48, "out", b={"upperarm_n": -15, "forearm_n": -10, "hand_n": -50, "head": -4, "door": -1}),
         K(0.58, "snap", pel=[2, 4], b={"upperarm_n": 10, "forearm_n": 5, "hand_n": 50, "head": 4, "torso": -6, "door": 3}),
     ], impact=0.58, plant=True, still=0.8, fx="hex")
+    # the mace raised forward of the visor, upright above the rim, then beaten down onto it
+    raise_m = arm("bulwark", "n", 50, -40, "mace", -80)
+    d["taunt"]["keys"][0]["b"].update(raise_m)
+    d["taunt"]["keys"][2]["b"].update(raise_m)
+    for k in d["rally"]["keys"]:
+        k["b"]["upperarm_n"] = k["b"]["upperarm_n"] + 20   # keep the mace head inside the frame
     # the sweep lands at the waist with the body turned further, distinct from the overhead
     d["wide_swing"]["keys"][1]["b"]["forearm_n"] = -20
     d["wide_swing"]["keys"][2]["b"]["forearm_n"] = -20
@@ -394,7 +400,7 @@ def alchemist():
     # the draught tossed back at shoulder height to the hero behind, drawn in front of the still
     d["pour"]["keys"][1]["b"].update(dict(arm("alchemist", "f", 190, 185, "flask", up), head=-8, torso=-10))
     d["pour"]["keys"][2]["b"].update(dict(arm("alchemist", "f", 188, 180, "flask", up), head=-8, torso=-8))
-    d["pour"]["z"] = []
+    d["pour"]["z"] = [[0.3, 1.0, behind_head]]
     # hugged to the chest, hunched over it
     d["hunch"]["keys"][0]["b"].update(dict(arm("alchemist", "f", 110, -60, "flask", up), torso=19))
     d["hunch"]["keys"][1]["b"].update(dict(arm("alchemist", "f", 108, -58, "flask", up), torso=18))
@@ -479,19 +485,21 @@ def elementalist():
     d["cast"]["keys"][2]["b"].update(na(0, 0))
     d["point"]["keys"][0]["b"].update(na(-8, -8))
     d["point"]["keys"][1]["b"].update(na(-6, -6))
-    d["invoke"]["keys"][0]["b"].update(na(-100, -95))
-    d["invoke"]["keys"][1]["b"].update(na(-102, -97))
+    d["invoke"]["keys"][0]["b"].update(na(-2, -67))
+    d["invoke"]["keys"][1]["b"].update(na(-4, -69))
     d["invoke"]["keys"][2]["b"].update(na(15, 15))
     d["invoke"]["keys"][3]["b"].update(na(18, 18))
-    d["sweep_arc"]["keys"][0]["b"].update(na(-30, -150))
+    d["sweep_arc"]["keys"][0]["b"].update(na(130, 110))
     d["sweep_arc"]["keys"][1]["b"].update(na(0, 0))
-    d["sweep_arc"]["keys"][2]["b"].update(na(-70, -80))
-    d["attune"]["keys"][0]["b"].update(na(-95, -95))
-    d["attune"]["keys"][1]["b"].update(na(-97, -97))
+    d["sweep_arc"]["keys"][2]["b"].update(na(-30, -75))
+    d["attune"]["keys"][0]["b"].update(na(10, -60))
+    d["attune"]["keys"][1]["b"].update(na(8, -62))
     d["offer_sign"]["keys"][0]["b"].update(na(185, 180))
     d["offer_sign"]["keys"][1]["b"].update(na(183, 178))
     d["ward_book"]["keys"][0]["b"].update(arm("elementalist", "f", -5, -5, "book", -90))
     d["ward_book"]["keys"][1]["b"].update(arm("elementalist", "f", -3, -3, "book", -90))
+    for k in d["ward_book"]["keys"]:
+        k["b"].update(na(70, -10))   # the flame kept at chest height, clear of his jaw
     d["slots"] = {"strike": ["cast"], "heavy": ["invoke"], "sweep": ["sweep_arc"], "hex": ["point"],
                   "guard": ["ward_book"], "protect": ["ward_book"], "aid": ["offer_sign"], "self": ["attune"], "focus": ["attune"],
                   "dodge": ["sidestep"]}
@@ -557,12 +565,15 @@ def hexweaver():
         K(0.5, "out", off=[-28, 0], pel=[0, 12], b={"torso": 10, "head": 8}),
     ], impact=0.25, plant=True, still=0.8, fx="buff")
     # ---- round two
-    d["offer"]["keys"][0]["b"].update(arm("hexweaver", "n", 200, 190))
-    d["offer"]["keys"][1]["b"].update(arm("hexweaver", "n", 198, 188))
-    up = arm("hexweaver", "n", -60, -80)
+    d["offer"]["keys"][0]["b"].update(arm("hexweaver", "n", 200, 190, "poppet", -90))
+    d["offer"]["keys"][1]["b"].update(arm("hexweaver", "n", 198, 188, "poppet", -90))
+    up = arm("hexweaver", "n", 12, -33, "poppet", -78)
+    pin = arm("hexweaver", "f", 60, 100, "pin", 90)
     for k in d["raise_poppet"]["keys"]:
+        pop = k["b"].get("poppet", 0)
         k["b"].update(up)
-        k["b"].update({"upperarm_f": 45, "hand_f": 40})
+        k["b"].update(pin)
+        k["b"].update({"torso": -12, "head": -6, "poppet": pop})
     d["slots"] = {"strike": ["stab"], "heavy": ["stab_thrice"], "sweep": ["raise_poppet"], "hex": ["stab", "raise_poppet"],
                   "guard": ["cower"], "protect": ["offer"], "aid": ["offer"], "self": ["whisper"], "focus": ["whisper"],
                   "dodge": ["scuttle"]}
@@ -630,14 +641,18 @@ def oracle():
     d["dyn"]["robe_front"] = "panel"
     for k in d["veil"]["keys"]:
         k["b"].update({"upperarm_f": -60, "forearm_f": -60})
+        k["b"].update(arm("oracle", "n", 40, -30))   # the glass hand away from her mouth
     # the glass flung out at the moment of impact, settling back on its chain
     d["thrust_glass"]["keys"][1]["b"]["hourglass"] = -45
     d["thrust_glass"]["keys"][2]["e"] = "back"
     d["turn_glass"]["keys"][2]["b"]["hourglass"] = -45
     # the turn: the glass flipped over at the top of the raise, then righted as it swings down
+    # a quick full turn on its chain at the top of the raise (four frames), then it hangs again
     d["turn_glass"]["keys"][0]["b"]["hourglass"] = 0
-    d["turn_glass"]["keys"][1]["b"]["hourglass"] = 180
-    d["turn_glass"]["keys"][3]["b"]["hourglass"] = 360
+    d["turn_glass"]["keys"][1]["b"]["hourglass"] = 0
+    d["turn_glass"]["keys"].insert(2, K(0.56, "lin", b={"hourglass": 360}))
+    d["turn_glass"]["keys"][3]["b"]["hourglass"] = 360 - 45
+    d["turn_glass"]["keys"][4]["b"]["hourglass"] = 360
     d["turn_glass"]["keys"].append(K(1.0, "lin", b={"hourglass": 360}))
     d["slots"] = {"strike": ["thrust_glass"], "heavy": ["turn_glass"], "sweep": ["sweep_glass"], "hex": ["omen"],
                   "guard": ["veil"], "protect": ["bless"], "aid": ["bless"], "self": ["peer"], "focus": ["peer"],
@@ -675,9 +690,9 @@ def vessel():
     ], impact=0.56, release=0.56, plant=True, still=0.9, fx="light_big")
     # orans: both forearms wide and up, rising, held
     d["spread"] = clip(1.0, [
-        K(0.4, "io", pel=[0, -4], sq=1.02, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40, "nimbus": 10}),
-        K(0.56, "io", pel=[0, -6], sq=1.03, b={"head": -12, "upperarm_f": -22, "forearm_f": -44, "upperarm_n": 22, "forearm_n": 44, "nimbus": -6}),
-        K(0.8, "io", pel=[0, -5], sq=1.025, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40}),
+        K(0.4, "io", pel=[0, 0], sq=1.02, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40, "nimbus": 10}),
+        K(0.56, "io", pel=[0, 0], sq=1.03, b={"head": -12, "upperarm_f": -22, "forearm_f": -44, "upperarm_n": 22, "forearm_n": 44, "nimbus": -6}),
+        K(0.8, "io", pel=[0, 0], sq=1.025, b={"head": -10, "upperarm_f": -20, "forearm_f": -40, "upperarm_n": 20, "forearm_n": 40}),
     ], impact=0.56, release=0.54, plant=True, still=0.9, fx="light_wave")
     # draws a course into himself: both hands close on the heart, head bowed
     d["take_in"] = clip(0.9, [
@@ -703,8 +718,8 @@ def vessel():
     # ---- round two: a gather, then a burst
     d["both_palms"] = clip(1.0, [
         K(0.35, "io", pel=[-2, 4], b={"head": 10, "upperarm_f": -14, "forearm_f": -50, "hand_f": 36, "upperarm_n": 12, "forearm_n": 52, "hand_n": -36}),
-        K(0.56, "snap", pel=[14, -8], off=[22, 0], sq=1.04, b={"head": -4, "forearm_f": 40, "hand_f": -40, "forearm_n": -45, "hand_n": 40, "nimbus": 10}),
-        K(0.8, "out", pel=[10, -4], off=[18, 0], sq=1.02, b={"forearm_f": 36, "hand_f": -36, "forearm_n": -40, "hand_n": 36, "nimbus": 4}),
+        K(0.56, "snap", pel=[14, 0], off=[22, 0], sq=1.03, b={"head": -4, "forearm_f": 40, "hand_f": -40, "forearm_n": -45, "hand_n": 40, "nimbus": 10}),
+        K(0.8, "out", pel=[10, 0], off=[18, 0], sq=1.01, b={"forearm_f": 36, "hand_f": -36, "forearm_n": -40, "hand_n": 36, "nimbus": 4}),
     ], impact=0.56, release=0.56, plant=True, still=0.9, fx="light_big")
     # the long sleeves stay hanging: the spread comes from the forearms, the rise and the halo
     for cn in ("spread", "halt", "open_hand"):
@@ -726,6 +741,10 @@ PATHS = {
     "oracle__chronomancer": {"level": {"staff": 1.0}, "floor": ["skirt", "robe_front", "staff"], "grips": []},
     "hexweaver__doomsayer": {"level": {"staff": 1.0}, "floor": ["staff"]},
     "alchemist__plaguewright": {"level": {"cane": 0.7}, "floor": ["cane", "skirt"], "dyn": {"apron": "skirt", "still": "strap", "skirt": "skirt"}},
+    # a two-handed greatsword and no dagger: the dagger's stab is played as a thrust of the greatsword
+    "duelist__executioner": {"swap": {"dagger_stab": "thrust"}, "floor": ["rapier"]},
+    # the herb bag at her hip swings like a satchel
+    "alchemist__apothecary": {"dyn": {"apron": "skirt", "still": "strap", "herb_bag": "strap"}},
 }
 
 

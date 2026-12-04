@@ -514,13 +514,15 @@
     ],
     "lean": -4,
     "b": {
-     "torso": -8,
-     "head": -10,
-     "upperarm_n": -136.9,
-     "forearm_n": 62.5,
-     "hand_n": 12,
-     "upperarm_f": 45,
-     "hand_f": 40
+     "torso": -12,
+     "head": -6,
+     "upperarm_n": -64.9,
+     "forearm_n": 37.5,
+     "hand_n": 44.2,
+     "upperarm_f": 132.0,
+     "forearm_f": -52.4,
+     "hand_f": -99.9,
+     "poppet": 0
     }
    },
    {
@@ -532,42 +534,45 @@
     ],
     "lean": -4,
     "b": {
-     "torso": -8,
-     "head": -12,
-     "upperarm_n": -136.9,
-     "forearm_n": 62.5,
-     "hand_n": 12,
+     "torso": -12,
+     "head": -6,
+     "upperarm_n": -64.9,
+     "forearm_n": 37.5,
+     "hand_n": 44.2,
      "poppet": 14,
-     "upperarm_f": 45,
-     "hand_f": 40
+     "upperarm_f": 132.0,
+     "forearm_f": -52.4,
+     "hand_f": -99.9
     }
    },
    {
     "t": 0.58,
     "e": "snap",
     "b": {
-     "torso": -8,
-     "head": -10,
-     "upperarm_n": -136.9,
-     "forearm_n": 62.5,
-     "hand_n": 12,
+     "torso": -12,
+     "head": -6,
+     "upperarm_n": -64.9,
+     "forearm_n": 37.5,
+     "hand_n": 44.2,
      "poppet": -12,
-     "upperarm_f": 45,
-     "hand_f": 40
+     "upperarm_f": 132.0,
+     "forearm_f": -52.4,
+     "hand_f": -99.9
     }
    },
    {
     "t": 0.68,
     "e": "snap",
     "b": {
-     "torso": -8,
-     "head": -12,
-     "upperarm_n": -136.9,
-     "forearm_n": 62.5,
-     "hand_n": 12,
+     "torso": -12,
+     "head": -6,
+     "upperarm_n": -64.9,
+     "forearm_n": 37.5,
+     "hand_n": 44.2,
      "poppet": 14,
-     "upperarm_f": 45,
-     "hand_f": 40
+     "upperarm_f": 132.0,
+     "forearm_f": -52.4,
+     "hand_f": -99.9
     }
    }
   ],
@@ -664,7 +669,8 @@
      "torso": -8,
      "head": -14,
      "upperarm_n": 123.1,
-     "forearm_n": 72.5
+     "forearm_n": 72.5,
+     "hand_n": 169.2
     }
    },
    {
@@ -683,7 +689,8 @@
      "torso": -8,
      "head": -14,
      "upperarm_n": 121.1,
-     "forearm_n": 72.5
+     "forearm_n": 72.5,
+     "hand_n": 171.2
     }
    }
   ],

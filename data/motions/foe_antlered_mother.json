@@ -1,0 +1,123 @@
+{
+ "base": "foe_beast",
+ "gore": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     -16,
+     0
+    ],
+    "g": {
+     "head": 22,
+     "tail": 10
+    },
+    "b": {
+     "neck": 10
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "lin",
+    "off": [
+     -18,
+     0
+    ],
+    "g": {
+     "head": 24
+    },
+    "b": {
+     "neck": 12
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "off": [
+     60,
+     0
+    ],
+    "g": {
+     "head": 30,
+     "tail": -14
+    },
+    "b": {
+     "neck": 14
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "off": [
+     48,
+     0
+    ],
+    "g": {
+     "head": 18
+    },
+    "b": {
+     "neck": 8
+    }
+   }
+  ],
+  "impact": 0.62,
+  "still": 0.9,
+  "fx": "melee",
+  "plant": true
+ },
+ "rear": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "lean": -4,
+    "sq": 1.03,
+    "g": {
+     "head": -24,
+     "jaw": 20
+    },
+    "b": {
+     "neck": -14
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "lean": -2,
+    "sq": 1.02,
+    "g": {
+     "head": -16,
+     "jaw": 34
+    },
+    "b": {
+     "neck": -10
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "g": {
+     "head": -10,
+     "jaw": 10
+    }
+   }
+  ],
+  "impact": 0.6,
+  "release": 0.58,
+  "still": 0.9,
+  "fx": "hex_all",
+  "plant": true
+ },
+ "intents": {
+  "Gore": "gore",
+  "Blight Bloom": "rear",
+  "Spore Exhalation": "rear",
+  "Hundred Eyes": "rear",
+  "The Fungus Blooms": "rear",
+  "Her Roots Rise": "rear",
+  "Renewal": "rear"
+ }
+}

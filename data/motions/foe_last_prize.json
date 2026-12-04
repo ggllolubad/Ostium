@@ -1,0 +1,160 @@
+{
+ "base": "foe_mass_rooted",
+ "idle": {
+  "dur": 4.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "hull_aft": -1.5,
+     "hull_fore": 1.5
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "hull_aft": 1.5,
+     "hull_fore": -1.5
+    }
+   }
+  ],
+  "loop": true
+ },
+ "broadside": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "s": {
+     "gun_1": [
+      -40,
+      0
+     ]
+    },
+    "b": {
+     "hull_aft": 3,
+     "hull_fore": 3
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "out",
+    "s": {
+     "gun_1": [
+      0,
+      0
+     ],
+     "gun_2": [
+      -40,
+      0
+     ]
+    },
+    "b": {
+     "hull_aft": 4,
+     "hull_fore": 4
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "snap",
+    "s": {
+     "gun_2": [
+      0,
+      0
+     ],
+     "gun_3": [
+      -40,
+      0
+     ]
+    },
+    "b": {
+     "hull_aft": 5,
+     "hull_fore": 5
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "out",
+    "s": {
+     "gun_3": [
+      0,
+      0
+     ],
+     "gun_4": [
+      -40,
+      0
+     ]
+    },
+    "b": {
+     "hull_aft": 5,
+     "hull_fore": 5
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "out",
+    "s": {
+     "gun_4": [
+      0,
+      0
+     ]
+    },
+    "b": {
+     "hull_aft": -1.5,
+     "hull_fore": -1.5
+    }
+   },
+   {
+    "t": 0.9,
+    "e": "io",
+    "b": {
+     "hull_aft": 0.5,
+     "hull_fore": 0.5
+    }
+   }
+  ],
+  "impact": 0.46,
+  "still": 0.9,
+  "fx": "quake",
+  "hits": [
+   0.3,
+   0.46,
+   0.54
+  ]
+ },
+ "drag": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "sailor_1_arm": -40,
+     "sailor_3_arm": -40
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "sailor_1_arm": 50,
+     "sailor_3_arm": 50
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "intents": {
+  "Broadside": "broadside",
+  "Drag Aboard": "drag",
+  "Aboard at Last": "drag",
+  "The Cracked Bell": "drag",
+  "Surf Over the Rail": "broadside",
+  "Crew to the Rail": "drag"
+ }
+}

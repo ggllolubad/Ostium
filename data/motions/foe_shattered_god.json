@@ -1,0 +1,89 @@
+{
+ "base": "foe_mass",
+ "idle": {
+  "dur": 5.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "g": {
+     "spread": -3
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "g": {
+     "spread": 4
+    }
+   }
+  ],
+  "loop": true
+ },
+ "shatter": {
+  "dur": 1.6,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "g": {
+     "spread": -8
+    },
+    "sq": 0.97
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "g": {
+     "spread": 40
+    },
+    "sq": 1.04
+   },
+   {
+    "t": 0.85,
+    "e": "in",
+    "g": {
+     "spread": 6
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 1.0,
+  "fx": "quake"
+ },
+ "grasp": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "s": {
+     "hand_f": [
+      0,
+      -40
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "in",
+    "s": {
+     "hand_f": [
+      20,
+      30
+     ]
+    },
+    "sq": 0.98
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "intents": {
+  "Shattered": "shatter",
+  "The Burns Flare": "shatter",
+  "An Open Hand Falls": "grasp",
+  "The Burns": "grasp"
+ }
+}

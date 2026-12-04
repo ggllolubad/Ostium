@@ -2073,8 +2073,14 @@ func _play_events() -> void:
 				await get_tree().create_timer(0.14).timeout
 			"reaction":
 				if v != null:
-					Vfx.ring(fx_layer, v.position + v.body_point(), UiStyle.GOLD, 10, 110, 0.5, 6)
-					Vfx.burst(fx_layer, v.position + v.body_point(), Color("f6d27a"), {"amount": 40, "vmax": 320.0, "gravity": Vector2(0, 120)})
+					var sfx_id := String(ev.get("sfx", ""))
+					if sfx_id.begins_with("conj."):
+						# each Conjunction has its own look (Vfx.conjunction); the gold ring marks that one went off
+						Vfx.conjunction(fx_layer, v.position + v.body_point(), sfx_id.substr(5), v.position + v.sprite.position + Vector2(v.sprite_size.x * 0.5, v.sprite_size.y * v.FEET))
+						Vfx.ring(fx_layer, v.position + v.body_point(), UiStyle.GOLD, 10, 130, 0.5, 3)
+					else:
+						Vfx.ring(fx_layer, v.position + v.body_point(), UiStyle.GOLD, 10, 110, 0.5, 6)
+						Vfx.burst(fx_layer, v.position + v.body_point(), Color("f6d27a"), {"amount": 40, "vmax": 320.0, "gravity": Vector2(0, 120)})
 					Vfx.shake(field, 9.0, 0.3)
 					_float(v, ev.text + "!", UiStyle.GOLD_D, 34, 10, true)
 					var tw := v.create_tween()
@@ -2283,7 +2289,10 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 	if ev.has("card"):
 		res = v.play_card(ev.card)
 	elif v.mp != null:
-		res = v.play_clip(_intent_slot(ev.get("intent", {})))
+		var it: Dictionary = ev.get("intent", {})
+		# a ruler's own motion for this move, if its set names one; else the move's kind
+		var own: String = String(v.mp.set_d.get("intents", {}).get(String(it.get("name", "")), ""))
+		res = v.play_clip(own if own != "" else _intent_slot(it))
 	if not res.is_empty() and String(res.fx) != "":
 		_act_sound(ev, v, kind, effect, elem)
 		await _motion_fx(res, v, targets, effect, elem)
@@ -2347,6 +2356,17 @@ func _intent_slot(it: Dictionary) -> String:
 ## shaped by how the clip delivers it (data/motions/*.json "fx").
 func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem: String) -> void:
 	var fx: String = res.fx
+	# a motion shared between kinds of card: what lands follows whom it lands on (a taunt on the Bulwark himself
+	# marks no one; a whisper aimed at a foe lands as a curse)
+	var on_own_side := true
+	for tv in targets:
+		if (tv as UiUnit).side != v.side:
+			on_own_side = false
+	var hostile := fx in ["melee", "pierce", "hex", "hex_all", "flask", "flask_high", "bolt", "bolt_big", "sand", "sand_big", "sand_wave", "light", "light_big", "light_wave", "wave", "quake"]
+	if hostile and on_own_side and not targets.is_empty() and fx != "flask_ally":
+		fx = "buff"
+	elif not hostile and not on_own_side and fx in ["buff", "ward", "heal"]:
+		fx = "hex"
 	var col: Color = Vfx.EL.get(elem, Color("c8b8e8")) if elem != "" else UiStyle.CREAM
 	var thrown := fx.begins_with("flask") or fx.begins_with("bolt") or fx.begins_with("sand") or fx.begins_with("light") or fx == "wave"
 	var t0 := 0.0
@@ -2386,6 +2406,8 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 			await get_tree().create_timer(0.22).timeout
 			return
 		await get_tree().create_timer(float(res.impact)).timeout
+	if fx == "quake":
+		Vfx.shake(field, 8.0, 0.3)
 	_motion_impact(fx, v, targets, effect, elem, col, false)
 	await get_tree().create_timer(0.22).timeout
 
@@ -2410,6 +2432,10 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 					Vfx.pierce(fx_layer, to, col, v.facing)
 			"melee":
 				Vfx.slash(fx_layer, to, col, v.facing, true)
+			"quake":
+				# a ruler's blow that lands on the whole line at once (a breach, a broadside, the axe in the floor)
+				Vfx.slash(fx_layer, to, col, v.facing, true)
+				Vfx.ring(fx_layer, to, col.lightened(0.2), 12, 84, 0.45, 5)
 			"flask", "flask_high", "flask_ally":
 				Vfx.shatter(fx_layer, to)
 			"hex", "hex_all":

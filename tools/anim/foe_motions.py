@@ -56,22 +56,25 @@ def humanoid():
         K(0.0, pel=[0, 8], g={"reach": -8}, b={"torso": 8, "head": 10}),
         K(0.5, pel=[0, 11], g={"reach": -10}, b={"torso": 10, "head": 12}),
     ], loop=True, plant=True)
-    d["strike"] = clip(0.7, [
-        K(0.38, "out", pel=[-8, 6], lean=-3, g={"reach": -40, "oreach": -10}, b={"torso": -6, "head": 2}),
-        K(0.5, "snap", pel=[14, 10], off=[30, 0], lean=5, g={"reach": 85, "oreach": 10}, b={"torso": 9, "head": 4}),
-        K(0.72, "out", pel=[10, 8], off=[24, 0], lean=3, g={"reach": 70, "oreach": 8}, b={"torso": 7, "head": 3}),
-    ], impact=0.5, plant=True, still=0.85, fx="melee")
+    # a quick blow: short draw, straight in
+    d["strike"] = clip(0.62, [
+        K(0.34, "out", pel=[-6, 6], lean=-2, g={"reach": -28, "oreach": -8}, b={"torso": -5, "head": 2}),
+        K(0.46, "snap", pel=[10, 12], off=[26, 0], lean=4, g={"reach": 72, "oreach": 8}, b={"torso": 8, "head": 4}),
+        K(0.7, "out", pel=[8, 10], off=[22, 0], lean=3, g={"reach": 60, "oreach": 6}, b={"torso": 6, "head": 3}),
+    ], impact=0.46, plant=True, still=0.85, fx="melee")
     d["heavy"] = clip(0.95, [
         K(0.3, "out", pel=[-10, 6], lean=-5, sq=1.01, g={"reach": -110, "oreach": -30}, b={"torso": -12, "head": -8}),
         K(0.46, "io", pel=[-11, 6], lean=-6, sq=1.01, g={"reach": -116, "oreach": -32}, b={"torso": -13, "head": -9}),
         K(0.6, "snap", pel=[18, 16], off=[40, 0], lean=7, g={"reach": 110, "oreach": 20}, b={"torso": 14, "head": 6}),
         K(0.8, "out", pel=[12, 12], off=[32, 0], lean=4, g={"reach": 90, "oreach": 14}, b={"torso": 10, "head": 4}),
     ], impact=0.6, plant=True, still=0.9, fx="melee")
-    d["sweep"] = clip(0.9, [
-        K(0.38, "out", pel=[-8, 8], lean=-5, g={"reach": -90, "oreach": 20}, b={"torso": -12, "head": -6}),
-        K(0.55, "snap", pel=[16, 12], off=[22, 0], lean=6, g={"reach": 120, "oreach": -10}, b={"torso": 14, "head": 6}),
-        K(0.78, "out", pel=[10, 8], off=[16, 0], lean=3, g={"reach": 100}, b={"torso": 9, "head": 4}),
-    ], impact=0.55, plant=True, still=0.9, fx="melee")
+    # wound right back with the body turned away, then swung level through the line and carried across
+    d["sweep"] = clip(0.95, [
+        K(0.4, "out", pel=[-10, 10], lean=-6, g={"reach": -100, "oreach": 25}, b={"torso": -16, "head": -4}),
+        K(0.48, "lin", pel=[-10, 10], lean=-6, g={"reach": -104, "oreach": 26}, b={"torso": -17, "head": -4}),
+        K(0.6, "snap", pel=[14, 14], off=[18, 0], lean=6, g={"reach": 130, "oreach": -15}, b={"torso": 18, "head": 6}),
+        K(0.8, "out", pel=[10, 10], off=[14, 0], lean=3, g={"reach": 150, "oreach": -20}, b={"torso": 14, "head": 4}),
+    ], impact=0.6, plant=True, still=0.9, fx="melee")
     d["hex"] = clip(0.8, [
         K(0.4, "out", pel=[-2, 2], off=[0, -4], sq=1.01, g={"oreach": 60, "reach": 10}, b={"torso": -5, "head": -8}),
         K(0.55, "snap", pel=[6, 4], off=[8, -2], lean=3, g={"oreach": 80, "reach": 14}, b={"torso": 4, "head": -2}),
@@ -94,10 +97,12 @@ def humanoid():
 
 def beast():
     d = base()
+    for c in ("hit", "hit_heavy", "death"):
+        d[c]["plant"] = True
     d["idle"] = clip(2.4, [
         K(0.0, sq=1.0, g={"head": 0, "tail": -4, "jaw": 0, "reach": 0}),
         K(0.5, sq=1.012, g={"head": 3, "tail": 5, "jaw": 3, "reach": 3}),
-    ], loop=True)
+    ], loop=True, plant=True)
     d["idle_dd"] = clip(3.0, [
         K(0.0, sq=0.97, lean=-2, g={"head": 10, "tail": 8}),
         K(0.5, sq=0.96, lean=-2, g={"head": 12, "tail": 10}),
@@ -106,7 +111,7 @@ def beast():
         K(0.4, "out", off=[-14, 2], lean=-6, sq=0.97, g={"head": -15, "jaw": -6, "reach": -20, "tail": 10}),
         K(0.52, "snap", off=[46, 0], lean=8, sq=1.02, g={"head": 18, "jaw": 25, "reach": 30, "tail": -12}),
         K(0.75, "out", off=[36, 0], lean=4, g={"head": 10, "jaw": 6, "reach": 18, "tail": -6}),
-    ], impact=0.52, still=0.85, fx="melee")
+    ], impact=0.52, still=0.85, fx="melee", plant=True)
     d["heavy"] = clip(0.95, [
         K(0.42, "out", off=[-22, 6], lean=-10, sq=0.93, g={"head": -20, "jaw": -8, "reach": -30, "tail": 16}),
         K(0.58, "snap", off=[62, -22], lean=12, sq=1.04, g={"head": 22, "jaw": 30, "reach": 40, "tail": -18}),
@@ -222,25 +227,25 @@ def coil():
 def mass():
     d = base()
     d["idle"] = clip(2.2, [
-        K(0.0, sq=1.0, off=[0, 0], g={"reach": -3}),
-        K(0.5, sq=1.015, off=[0, -3], g={"reach": 3}),
+        K(0.0, sq=1.0, off=[0, 0], g={"reach": -3, "spread": -2}),
+        K(0.5, sq=1.015, off=[0, -3], g={"reach": 3, "spread": 3}),
     ], loop=True)
     d["idle_dd"] = clip(2.8, [
         K(0.0, sq=0.95, off=[0, 4]),
         K(0.5, sq=0.94, off=[0, 6]),
     ], loop=True)
     d["strike"] = clip(0.7, [
-        K(0.4, "out", off=[-12, 4], lean=-6, sq=0.94, g={"reach": -20}),
-        K(0.52, "snap", off=[56, -10], lean=8, sq=1.1, g={"reach": 40}),
+        K(0.4, "out", off=[-12, 4], lean=-6, sq=0.94, g={"reach": -20, "spread": -10}),
+        K(0.52, "snap", off=[56, -10], lean=8, sq=1.1, g={"reach": 40, "spread": 14}),
         K(0.75, "out", off=[40, 0], lean=3, sq=0.97, g={"reach": 20}),
     ], impact=0.52, still=0.8, fx="melee")
     d["death"] = clip(1.1, [
         K(0.2, "snap", off=[-8, -6], sq=1.06),
-        K(1.0, "in", off=[0, 40], sq=0.78, g={"reach": 20}),
+        K(1.0, "in", off=[0, 40], sq=0.78, g={"reach": 20, "spread": 30}),
     ], hold=True, still=1.0)
     d["heavy"] = clip(0.9, [
-        K(0.45, "out", off=[-18, 6], lean=-8, sq=0.9, g={"reach": -30}),
-        K(0.6, "snap", off=[58, -16], lean=10, sq=1.08, g={"reach": 40}),
+        K(0.45, "out", off=[-18, 6], lean=-8, sq=0.9, g={"reach": -30, "spread": -14}),
+        K(0.6, "snap", off=[58, -16], lean=10, sq=1.08, g={"reach": 40, "spread": 20}),
         K(0.72, "in", off=[52, 0], sq=0.94),
         K(0.86, "out", off=[40, 0], sq=1.0),
     ], impact=0.64, still=0.85, fx="melee")
@@ -251,13 +256,13 @@ def mass():
         K(0.8, "snap", off=[30, 0], lean=8, g={"reach": 30}),
     ], impact=0.5, still=0.85, fx="melee", hits=[0.5, 0.8])
     d["hex"] = clip(0.85, [
-        K(0.4, "out", off=[0, -10], sq=1.06, g={"reach": -20}),
-        K(0.55, "snap", off=[6, -6], sq=0.96, lean=4, g={"reach": 24}),
+        K(0.4, "out", off=[0, -10], sq=1.06, g={"reach": -20, "spread": -8}),
+        K(0.55, "snap", off=[6, -6], sq=0.96, lean=4, g={"reach": 24, "spread": 24}),
         K(0.75, "out", off=[2, -2], sq=1.02),
     ], impact=0.55, release=0.55, still=0.8, fx="hex")
     d["guard"] = clip(0.7, [
-        K(0.3, "snap", off=[-8, 4], sq=0.9, lean=-3),
-        K(0.7, "io", off=[-6, 3], sq=0.92, lean=-2),
+        K(0.3, "snap", off=[-8, 4], sq=0.9, lean=-3, g={"spread": -14}),
+        K(0.7, "io", off=[-6, 3], sq=0.92, lean=-2, g={"spread": -12}),
     ], impact=0.3, still=0.9, fx="ward")
     d["protect"] = d["guard"]
     d["rouse"] = d["hex"]
@@ -286,7 +291,7 @@ HANGING = ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.15, head=0.7, off=0.5), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
+    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.15, head=0.7, off=1.0), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
             "coil": scaled(coil(), lean=0.15, reach=0.45, head=0.7), "mass": scaled(mass(), lean=0.15)}
     # rooted: seated on a throne, lying on a tail, growing from the floor. The body acts, the base never moves.
     for plan in ("humanoid", "coil", "mass", "beast"):

@@ -1,0 +1,65 @@
+{
+ "base": "foe_beast",
+ "kick": {
+  "dur": 0.95,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "lean": 2,
+    "b": {
+     "leg_hn_1": 20,
+     "leg_hn_2": -20,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "lean": -3,
+    "b": {
+     "leg_hn_1": -50,
+     "leg_hn_2": 20,
+     "head": -6
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "turn": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.267,
+    "e": "io",
+    "b": {
+     "stone": 20
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "stone": -20
+    }
+   },
+   {
+    "t": 0.733,
+    "e": "io",
+    "b": {
+     "stone": 20
+    }
+   }
+  ],
+  "fx": "melee",
+  "impact": 0.5
+ },
+ "intents": {
+  "The Horse Kicks": "kick",
+  "The Full Turn": "turn",
+  "Sparks off the Tyre": "turn",
+  "The Trough Flashes": "kick"
+ }
+}

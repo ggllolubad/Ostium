@@ -1,0 +1,205 @@
+{
+ "base": "foe_mass_rooted",
+ "floor_props": false,
+ "swing": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.36,
+    "e": "out",
+    "b": {
+     "chain": 6
+    },
+    "s": {
+     "chain": [
+      0,
+      -60
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "chain": -9,
+     "clapper": 20
+    },
+    "s": {
+     "chain": [
+      0,
+      -70
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "chain": 3,
+     "clapper": -12
+    },
+    "s": {
+     "chain": [
+      0,
+      -30
+     ]
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "toll": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "io",
+    "b": {
+     "chain": -8,
+     "clapper": 22
+    }
+   },
+   {
+    "t": 0.35,
+    "e": "snap",
+    "b": {
+     "chain": 8,
+     "clapper": -22
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "chain": -8,
+     "clapper": 22
+    }
+   },
+   {
+    "t": 0.65,
+    "e": "snap",
+    "b": {
+     "chain": 8,
+     "clapper": -22
+    }
+   }
+  ],
+  "impact": 0.35,
+  "still": 0.8,
+  "fx": "hex_all"
+ },
+ "clapper": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "clapper": -40,
+     "chain": -6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "clapper": 45,
+     "chain": 10
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "b": {
+     "clapper": -10
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "reach": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "reacher": -25,
+     "chain": -6
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "reacher": 35,
+     "chain": 6
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "hum": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.208,
+    "e": "io",
+    "b": {
+     "bell": 2
+    }
+   },
+   {
+    "t": 0.325,
+    "e": "io",
+    "b": {
+     "bell": -2
+    }
+   },
+   {
+    "t": 0.442,
+    "e": "io",
+    "b": {
+     "bell": 2
+    }
+   },
+   {
+    "t": 0.558,
+    "e": "io",
+    "b": {
+     "bell": -2
+    }
+   },
+   {
+    "t": 0.675,
+    "e": "io",
+    "b": {
+     "bell": 2
+    }
+   },
+   {
+    "t": 0.792,
+    "e": "io",
+    "b": {
+     "bell": -2
+    }
+   }
+  ],
+  "fx": "ward",
+  "impact": 0.4
+ },
+ "intents": {
+  "Swing": "swing",
+  "Toll": "toll",
+  "Knell": "toll",
+  "The Clapper Wakes": "clapper",
+  "Reaching Dead": "reach",
+  "Low Hum": "hum"
+ }
+}

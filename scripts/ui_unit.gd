@@ -175,6 +175,9 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	var m := MotionPlayer.new()
 	if m.setup(Motion.set_name_for(key, String(u.side)), facing, seed_phase, bone):
 		mp = m
+		# rulers move with more weight than their court: slower wind-ups, longer holds (effects stay in sync)
+		var tier := String(Data.ENEMIES.get(String(u.key), {}).get("tier", "")) if u.side != "hero" else ""
+		mp.speed = 0.82 if tier == "boss" else (0.92 if tier == "elite" else 1.0)
 	_setup_info(u)
 
 func _setup_info(u: Dictionary) -> void:

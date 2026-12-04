@@ -183,10 +183,10 @@
     "e": "in",
     "pel": [
      2,
-     20
+     12
     ],
     "lean": 6,
-    "sq": 0.88,
+    "sq": 0.9,
     "b": {
      "torso": 18,
      "head": 30,
@@ -401,7 +401,14 @@
      "head": -12,
      "upperarm_n": -72,
      "forearm_n": 10,
-     "hourglass": 180
+     "hourglass": 0
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "lin",
+    "b": {
+     "hourglass": 360
     }
    },
    {
@@ -421,7 +428,7 @@
      "head": 4,
      "upperarm_n": -15,
      "forearm_n": 55,
-     "hourglass": -45
+     "hourglass": 315
     }
    },
    {
@@ -663,8 +670,8 @@
      "head": 8,
      "upperarm_f": -60,
      "forearm_f": -60,
-     "upperarm_n": 6,
-     "forearm_n": -10
+     "upperarm_n": 2.1,
+     "forearm_n": 18.2
     }
    },
    {
@@ -680,8 +687,8 @@
      "head": 8,
      "upperarm_f": -60,
      "forearm_f": -60,
-     "upperarm_n": 5,
-     "forearm_n": -8
+     "upperarm_n": 2.1,
+     "forearm_n": 18.2
     }
    }
   ],

@@ -19,6 +19,8 @@ var dyn := {}             # bone -> {"p": preset, "phi", "w", "L", "rest", "pv"(
 var feet := {}            # thigh bone -> {"anchor": Vector2, "step": {} }: where a planted foot stands (rig space + figure offset)
 var grips := []           # [{"prop", "side", "local"}]: an off hand held on a two-handed prop
 var _rest_low := {}       # floor bone -> lowest point of its art as drawn (rig px)
+var legs := []            # [thigh, shin, foot] triples this rig plants: a man's two legs, a beast's four, every figure of a crew
+var crew := []            # [{"p": prefix, "lag": seconds, "groups": {}}]: figures of a many-figure rig acting a little out of step
 var groups := {}          # group -> [[bone, weight], ...]: how a clip's "g" channels reach this rig's bones
 var sway := []            # [[bone, amplitude, rate, phase], ...]: the small life every unkeyed bone keeps
 
@@ -28,6 +30,7 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 	phase = seed_phase
 	if rig != null and not set_d.is_empty():
 		_resolve_groups(rig)
+		_resolve_legs_and_crew(rig)
 		_resolve_dynamics(rig)
 		_resolve_grips(rig)
 		if not grips.is_empty():
@@ -211,12 +214,18 @@ func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
 	var v := Vector2(-d.y, d.x)   # where a clockwise turn sends the tip
 	return 1.0 if v.dot(Vector2(1.0, 0.6)) >= 0.0 else -1.0
 
-## Turns a sampled pose's group channels into bone angles.
-func _expand(p: Dictionary) -> Dictionary:
+## Turns a sampled pose's group channels into bone angles (and "spread" into shifts: the parts of a swarm or a
+## cluster moving out from its centre, or in toward it).
+func _expand(p: Dictionary, gr: Dictionary = {}) -> Dictionary:
 	if p.g.is_empty():
 		return p
+	var G: Dictionary = groups if gr.is_empty() else gr
 	for g in p.g:
-		for bw in groups.get(g, []):
+		if g == "spread":
+			for sv in G.get("_spread", []):
+				p.s[sv[0]] = p.s.get(sv[0], Vector2.ZERO) + (sv[1] as Vector2) * float(p.g[g])
+			continue
+		for bw in G.get(g, []):
 			p.b[bw[0]] = p.b.get(bw[0], 0.0) + float(p.g[g]) * float(bw[1])
 	return p
 
@@ -279,6 +288,24 @@ func apply(rig: BoneRig, delta: float) -> void:
 		plant = plant or ic.get("plant", false)
 	for sw in sway:
 		pose.b[sw[0]] = pose.b.get(sw[0], 0.0) + float(sw[1]) * sin((t_idle + phase) * float(sw[2]) + float(sw[3])) * idle_w
+	# every figure of a crew plays the same clip, each a beat behind the last, on its own bones
+	for m in crew:
+		var mp_pose := Motion.empty_pose()
+		if not act.is_empty():
+			var cc: Dictionary = act.clip
+			var uu: float = clamp((float(act.t) - float(m.lag)) / float(cc.dur), 0.0, 1.0)
+			Motion.accumulate(mp_pose, _expand(Motion.sample(cc, uu), m.groups), 1.0, facing)
+		if has_clip(idle_n):
+			var icc: Dictionary = set_d[idle_n]
+			Motion.accumulate(mp_pose, _expand(Motion.sample(icc, (t_idle + phase + float(m.lag) * 7.0) / float(icc.dur)), m.groups), idle_w, facing)
+		for b in mp_pose.b:
+			var nb: String = String(m.p) + String(b)
+			if rig.bones().has(nb):
+				pose.b[nb] = pose.b.get(nb, 0.0) + mp_pose.b[b]
+		if mp_pose.pel != Vector2.ZERO and rig.bones().has(String(m.p) + "pelvis"):
+			pose.s[String(m.p) + "pelvis"] = pose.s.get(String(m.p) + "pelvis", Vector2.ZERO) + mp_pose.pel
+		for b in mp_pose.s:
+			pose.s[b] = pose.s.get(b, Vector2.ZERO) + mp_pose.s[b]
 	if not hit.is_empty():
 		hit.t += delta * speed
 		var hc: Dictionary = hit.clip
@@ -299,7 +326,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	rig.squash = 1.0 + pose.sq
 	var held: bool = not act.is_empty() and act.clip.get("hold", false)
 	if plant and not free and _shin_ends.is_empty():
-		for leg in LEGS:
+		for leg in legs:
 			var B0: Dictionary = rig.bones()
 			if B0.has(leg[0]) and B0.has(leg[1]) and not B0.has(leg[2]):
 				_shin_ends[leg[0]] = _far_point(rig, leg[1])
@@ -308,7 +335,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if plant and not free:
 		# no catch-up step while a blow lands and is held; the feet settle in the recovery
 		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
-		Motion.plant_feet(rig, LEGS, _step_feet(rig, pose, delta, mid_action), _shin_ends)
+		Motion.plant_feet(rig, legs, _step_feet(rig, pose, delta, mid_action), _shin_ends)
 	else:
 		feet = {}
 	_hold_grips(rig)
@@ -362,6 +389,94 @@ func _level(rig: BoneRig, pose: Dictionary) -> void:
 			carried += float(pose.b.get(cur, 0.0))
 			cur = B[cur].parent
 		pose.b[b] = float(pose.b.get(b, 0.0)) - carried * float(lv[b])
+
+# ------------------------------------------------------------------ legs, crews and swarms (2026-12-04)
+## Which legs this rig plants: the two named legs of a man; every leg chain of three or more bones of a beast (its
+## first two bones bend so the third's joint stays on its spot); the named legs of each figure of a crew.
+## A crew is a rig drawn as several figures with prefixed bones ("m1_torso", "m2_torso"...): each figure plays the
+## clip a beat after the one before, through groups bound to its own arms.
+func _resolve_legs_and_crew(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	for leg in LEGS:
+		if B.has(leg[0]) and B.has(leg[1]):
+			legs.append(leg)
+	var kids := {}
+	for b in B:
+		if B[b].parent != null:
+			if not kids.has(B[b].parent):
+				kids[B[b].parent] = []
+			kids[B[b].parent].append(b)
+	for b in B:
+		var nm := String(b)
+		var par: Variant = B[b].parent
+		if not nm.begins_with("leg") or par == null or String(par).begins_with("leg") or nm.begins_with("leg_n") and B.has("thigh_n"):
+			continue
+		var chain := [nm]
+		var cur := nm
+		while kids.has(cur) and chain.size() < 4:
+			var nxt := ""
+			for k in kids[cur]:
+				if String(k).begins_with("leg") or String(k).contains("foot") or String(k).contains("paw"):
+					nxt = k
+			if nxt == "":
+				break
+			chain.append(nxt)
+			cur = nxt
+		if chain.size() >= 3:
+			legs.append([chain[0], chain[1], chain[2]])
+	# crews
+	var prefixes := {}
+	for b in B:
+		var nm := String(b)
+		for part in ["torso", "head", "upperarm_n", "upperarm_f", "pelvis"]:
+			if nm.ends_with("_" + part) and nm.length() > part.length() + 1:
+				prefixes[nm.substr(0, nm.length() - part.length())] = true
+	var pl := prefixes.keys()
+	pl.sort()
+	if pl.size() >= 2:
+		var i := 0
+		for pfx in pl:
+			var g := {}
+			for side in ["n", "f"]:
+				var chain2 := []
+				for j in 3:
+					var nm2: String = pfx + ["upperarm_", "forearm_", "hand_"][j] + side
+					if B.has(nm2):
+						chain2.append([nm2, [1.0, 0.45, 0.2][j] * _sign(rig, nm2, kids)])
+				g["reach" if side == "n" else "oreach"] = chain2
+			g["head"] = [[pfx + "head", _sign(rig, pfx + "head", kids)]] if B.has(pfx + "head") else []
+			g["_spread"] = []
+			crew.append({"p": pfx, "lag": 0.035 * i, "groups": g})
+			for leg in LEGS:
+				if B.has(pfx + leg[0]) and B.has(pfx + leg[1]) and B.has(pfx + leg[2]):
+					legs.append([pfx + leg[0], pfx + leg[1], pfx + leg[2]])
+			i += 1
+	if not crew.is_empty():
+		groups["reach"] = []    # each figure strikes with its own arm, in turn
+		groups["oreach"] = []
+	# swarms and clusters: the root's direct children move out from its centre on "spread"
+	var sp := []
+	for b in B:
+		var par2: Variant = B[b].parent
+		if par2 != null and B[par2].parent == null:
+			var d := Vector2(B[b].pivot[0], B[b].pivot[1]) - Vector2(B[par2].pivot[0], B[par2].pivot[1])
+			if d.length() > 8.0:
+				sp.append([b, d.normalized()])
+	# a figure made of several loose pieces (the Shattered God) spreads them from their common centre
+	var roots := []
+	for b in B:
+		if B[b].parent == null:
+			roots.append(b)
+	if roots.size() > 2:
+		var c0 := Vector2.ZERO
+		for b in roots:
+			c0 += Vector2(B[b].pivot[0], B[b].pivot[1])
+		c0 /= roots.size()
+		for b in roots:
+			var d2 := Vector2(B[b].pivot[0], B[b].pivot[1]) - c0
+			if d2.length() > 8.0:
+				sp.append([b, d2.normalized()])
+	groups["_spread"] = sp
 
 # ------------------------------------------------------------------ joint and floor limits (2026-12-04)
 const ELBOWS := [["upperarm_n", "forearm_n", "hand_n"], ["upperarm_f", "forearm_f", "hand_f"]]
@@ -431,7 +546,7 @@ var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without 
 ## z = damping ratio, max = the farthest it may swing from where it is carried (degrees), i = how strongly the
 ## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
 const DYN_PRESETS := {
-	"hang": {"g": 1.0, "z": 0.22, "max": 180.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
+	"hang": {"g": 1.0, "z": 0.3, "max": 120.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
 	"panel": {"g": 1.0, "z": 0.3, "max": 90.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
 	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
 	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
@@ -659,12 +774,13 @@ const STEP_TIME := 0.13
 func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) -> Dictionary:
 	var B: Dictionary = rig.bones()
 	var out := {}
-	var stepping := false
-	for leg in LEGS:
+	var stepping := 0
+	var max_steps := 1 if legs.size() <= 2 else 2   # a beast moves diagonal pairs
+	for leg in legs:
 		if feet.has(leg[0]) and not feet[leg[0]].step.is_empty():
-			stepping = true
+			stepping += 1
 	var order := []
-	for leg in LEGS:
+	for leg in legs:
 		if not (B.has(leg[0]) and B.has(leg[2])):
 			continue
 		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
@@ -687,9 +803,9 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 				f.anchor = want
 				f.step = {}
 				pos = want
-		elif not stepping and f.anchor.distance_to(want) > (STEP_AT * 3.0 if hold_steps else STEP_AT):
+		elif stepping < max_steps and f.anchor.distance_to(want) > (STEP_AT * 3.0 if hold_steps else STEP_AT):
 			f.step = {"from": f.anchor, "t": 0.0}
-			stepping = true
+			stepping += 1
 		out[o[0]] = pos - pose.off
 	return out
 
