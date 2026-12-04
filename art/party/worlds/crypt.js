@@ -438,11 +438,11 @@ function votiveSkull() {
     if (o.flick) { const t = X0(0.04, -1.16); f.part([add(t, [-4, 6]), [...add(t, [0, -10]), 1], add(t, [4, 6])], FIRE({ fill: '#7a2a14', inkW: 0.9 })); }
   };
   // ---- the fire it rides on (Cole, 2026-12-03): it pours out of the back of the skull, the occiput and the base behind
-  // the ear, and streams back and up; the long low tongues sweep back under it like a wake, the high ones rise; what
-  // keeps it in the air is this fire. Drawn behind the skull here, and again in front over its back third (below).
+  // the ear, and rises, nothing burning downward; what keeps it in the air is this fire. Drawn behind the skull here, and again in front over its back third (below).
   f.bone('mane');
   f.raw('<g class="em">');
-  for (const [u, v, h, w, ln, sk, fl] of [[-0.4, 0.94, -170, 64, 1.0, 1, 0], [-0.66, 0.74, -210, 70, 1.15, -1, 0], [-0.66, 0.66, 210, 84, -0.85, -1, 1], [-0.8, 0.36, 250, 90, -0.62, 1, 0], [-0.86, 0.02, 270, 86, -0.42, -1, 1], [-0.74, -0.4, 230, 74, -0.28, 1, 1], [-0.46, -0.78, 160, 58, -0.16, -1, 0]]) fireT(at(u, v), h, w, ln, { s: sk });
+  // (only rising fire, as in Cole's reference: from low behind the jaw up the back of the skull to past its crown)
+  for (const [u, v, h, w, ln, sk] of [[-0.5, 0.86, 300, 78, -0.16, 1], [-0.72, 0.56, 330, 86, -0.14, -1], [-0.86, 0.18, 330, 88, -0.1, 1], [-0.84, -0.24, 290, 80, -0.08, -1], [-0.64, -0.62, 220, 70, -0.04, 1], [-0.34, -0.88, 150, 54, 0.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // ---- the mandible: ramus near-vertical from the condyle down to the angle, the coronoid tucked under the arch, a deep
   // body to a squared chin with its triangle; the lower teeth just behind the upper ones; hinged at the condyle
@@ -515,12 +515,12 @@ function votiveSkull() {
   // its roots inside the bone's edge, tongues leaving it back and up (so the skull sits in its fire, not before it)
   f.bone('flare');
   f.raw('<g class="em">');
-  const wrapIn = [[-0.36, -0.74], [-0.5, -0.46], [-0.56, -0.1], [-0.5, 0.26], [-0.36, 0.58], [-0.2, 0.88]], wrapOut = [[-0.3, 1.04], [-0.66, 0.86], [-0.96, 0.44], [-1.06, 0.0], [-0.96, -0.46], [-0.66, -0.84]];
+  const wrapIn = [[-0.36, -0.74], [-0.5, -0.46], [-0.56, -0.1], [-0.5, 0.26], [-0.36, 0.58], [-0.2, 0.88]], wrapOut = [[-0.26, 0.96], [-0.62, 0.84], [-0.96, 0.44], [-1.06, 0.0], [-0.96, -0.46], [-0.66, -0.84]];
   f.part(Fk([...wrapIn, ...wrapOut].map((q, i) => i === 7 || i === 9 ? [...q, 1] : q)), FIRE({ fill: '#8a2c14', shadow: '#3a0e08', light: '#b84a1c', inkW: 1.1, inkHeavy: 1.5 }));
   f.flat(Fk([[-0.46, -0.62], [-0.62, -0.3], [-0.66, 0.06], [-0.6, 0.4], [-0.44, 0.7], [-0.5, 0.9], [-0.8, 0.56], [-0.92, 0.0], [-0.82, -0.5]]), '#cc5e1e');
   f.flat(Fk([[-0.62, -0.36], [-0.74, 0.0], [-0.7, 0.36], [-0.56, 0.62], [-0.76, 0.44], [-0.84, 0.0], [-0.78, -0.3]]), '#eea24a');
   f.flat(Fk([[-0.7, -0.1], [-0.76, 0.1], [-0.72, 0.3], [-0.78, 0.2]]), '#f6d890');
-  for (const [u, v, h, w, ln, sk] of [[-0.64, -0.5, 170, 54, -0.3, 1], [-0.76, -0.1, 180, 58, -0.5, -1], [-0.7, 0.34, 150, 52, -0.8, 1], [-0.48, -0.74, 120, 44, -0.15, -1], [-0.5, 0.78, -120, 46, 0.9, 1], [-0.72, 0.6, -150, 50, 1.0, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
+  for (const [u, v, h, w, ln, sk] of [[-0.62, -0.5, 190, 56, -0.08, 1], [-0.72, -0.08, 230, 60, -0.12, -1], [-0.64, 0.36, 250, 56, -0.14, 1], [-0.46, -0.74, 130, 44, -0.02, -1], [-0.42, 0.74, 270, 50, -0.16, -1]]) fireT(at(u, v), h, w, ln, { s: sk });
   f.raw('</g>');
   // its light on the bone just in front of the fire
   f.bone('skull');
@@ -545,7 +545,7 @@ function votiveSkull() {
     waxRun(f, add(t, mul(n, (i % 2 ? 0.3 : -0.3) * w)), h * 0.5 + 6, w * 0.34, a);
     f.line([add(t, mul(up, -1)), add(t, mul(up, 7))], 2, '#1a120a');
     if (out) { const w0 = add(t, mul(up, 7)); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30]), add(w0, [8, -48]), add(w0, [0, -66])], 3, '#b8b4ac', { op: 0.35 }); f.line([w0, add(w0, [6, -14]), add(w0, [-4, -30])], 1.2, '#d8d4cc', { op: 0.5 }); }
-    else flame(f, add(t, mul(up, 6)), 26 + h * 0.2, w * 0.75 + 3, { lean: a * 0.8 + 0.04, glowOp: 0.1 });
+    else flame(f, add(t, mul(up, 6)), 40 + h * 0.3, w * 0.95 + 4, { lean: a * 0.8 + 0.04, glowOp: 0.1 });
   });
   // wax hanging off the jaw in long threads, and the steam where it drips into the fire (the water weakness)
   f.bone('jaw');
