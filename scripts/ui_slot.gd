@@ -66,16 +66,26 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 	var tw: float = w - x - 6.0
 	if tw < 30.0:
 		return
-	var t := UiStyle.label(title, 15 if not compact else 13, UiStyle.font_sc)
-	t.clip_text = true
-	t.position = Vector2(x, 7)
-	t.size = Vector2(tw, 22)
+	# larger than before (2026-12-04: the effect line was 13 px and clipped mid-word); each line steps down a size at a
+	# time until it fits the chip, and only then ends in an ellipsis (the tooltip always has the whole of it)
+	var t := UiStyle.label(title, _fit(title, UiStyle.font_sc, 17 if not compact else 14, 13, tw), UiStyle.font_sc)
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.position = Vector2(x, 5)
+	t.size = Vector2(tw, 24)
 	add_child(t)
-	var sl := UiStyle.label(sub if why == "" else "fizzles: " + why, 13, UiStyle.font_it, UiStyle.RED_D if why != "" else UiStyle.BROWN)
-	sl.clip_text = true
-	sl.position = Vector2(x, 30)
+	var st := sub if why == "" else "fizzles: " + why
+	var sl := UiStyle.label(st, _fit(st, UiStyle.font_it, 15, 12, tw), UiStyle.font_it, UiStyle.RED_D if why != "" else UiStyle.BROWN)
+	sl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	sl.position = Vector2(x, 31)
 	sl.size = Vector2(tw, 22)
 	add_child(sl)
+
+## The largest font size from `hi` down to `lo` at which `text` fits in `w` pixels (`lo` if none does).
+static func _fit(text: String, font: Font, hi: int, lo: int, w: float) -> int:
+	for fs in range(hi, lo - 1, -1):
+		if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= w:
+			return fs
+	return lo
 
 func _get_drag_data(_pos: Vector2) -> Variant:
 	if not is_player or main.resolving:

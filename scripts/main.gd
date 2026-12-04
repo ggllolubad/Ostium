@@ -1018,8 +1018,8 @@ func _rebuild_timeline() -> void:
 	var nf: int = s.enemy_queue.size()
 	var room := 1568.0 - 104.0 - 74.0 - 16.0
 	var gap := 8.0
-	var pw := 176.0
-	var fw := 176.0
+	var pw := 224.0   # wide enough for "-> Bulwark · +3 Block" beside the card art; the rules below narrow them as the Ordo fills
+	var fw := 196.0
 	# the player's chips give way first (down to art and numeral), then the foes' (down to a short title), then both
 	if np * (pw + gap) + nf * (fw + gap) > room:
 		pw = max(96.0, floor((room - nf * (fw + gap)) / max(1, np)) - gap)
