@@ -407,18 +407,18 @@ func show_hub() -> void:
 			over_wall.append(pin)
 	# the crypt's side door at row 1's right end (grim/church.js CRYPT): down to the combat tutorial, through the church
 	# itself rather than a button (Cole, 2026-12-03); candlelight round it on hover
-	var cpos := Vector2(1440, 404)
+	var cpos := Vector2(1442, 444)
 	var csel := TextureRect.new()
 	csel.texture = load("res://assets/art/hub/crypt_sel.png")
 	csel.position = cpos
-	csel.size = Vector2(128, 208)
+	csel.size = Vector2(124, 168)
 	csel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	csel.visible = false
 	screen.add_child(csel)
-	var cnm := _lbl("The Crypt · tutorial", Vector2(1420, 616), Vector2(168, 22), 14, UiStyle.font_sc, UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
+	var cnm := _lbl("Crypt · Tutorial", Vector2(1420, 616), Vector2(168, 22), 14, UiStyle.font_sc, UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
 	cnm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	over_wall.append(cnm)
-	var chit := _btn("", cpos, Vector2(128, 208), _go_crypt, null,
+	var chit := _btn("", cpos, Vector2(124, 168), _go_crypt, null,
 		"The crypt beneath the church\nCombat tutorial: four short fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist." + ("\nNot open to a guest." if Run.guest else ""))
 	chit.flat = true
 	chit.disabled = Run.guest
