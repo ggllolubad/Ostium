@@ -1568,10 +1568,7 @@
    "desc": "Conjunction: Hollow Flame (fire + void)",
    "tier": 1,
    "files": [
-    "conj/fire_void/fire_void_01.wav",
-    "conj/fire_void/fire_void_02.wav",
-    "conj/fire_void/fire_void_03.wav",
-    "conj/fire_void/fire_void_04.wav"
+    "conj/fire_void/fire_void_03.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1581,7 +1578,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.03,
-   "status": "rendered",
+   "status": "final",
    "recipe_hash": "d09e4edc50"
   },
   "conj.frost+lightning": {

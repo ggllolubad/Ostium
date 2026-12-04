@@ -146,5 +146,9 @@
  "tail": 0.4,
  "max_len": 1.4,
  "fade_out": 0.15,
- "by": "sfx2015"
+ "by": "sfx2015",
+ "locked": true,
+ "kept": [
+  "fire_void_03"
+ ]
 }
