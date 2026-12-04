@@ -70,7 +70,7 @@ func _initialize() -> void:
 		# ROAD=n: the first n worlds on the road are cleared (in the test save folder, removed afterwards)
 		var n := int(OS.get_environment("ROAD")) if OS.get_environment("ROAD") != "" else 4
 		var order: Array = Data.STORY.order
-		Run.meta = {"ostia": 412, "unlocked": [], "wins": n, "runs": n, "best_depth": 7, "doors": order.slice(0, min(n + 1, 15)), "cleared": order.slice(0, n)}
+		Run.meta = {"ostia": 412, "unlocked": [], "wins": n, "runs": n, "best_depth": 7, "doors": order.slice(0, min(n + 1, 15)), "cleared": order.slice(0, n), "crypt_offered": true}
 		Run.meta_save()
 		m.run_ui.hub_world = order[min(n, 14)]
 		m.hub.visible = false

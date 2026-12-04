@@ -405,6 +405,26 @@ func show_hub() -> void:
 			pin.add_child(pl)
 			screen.add_child(pin)
 			over_wall.append(pin)
+	# the crypt's side door at row 1's right end (grim/church.js CRYPT): down to the combat tutorial, through the church
+	# itself rather than a button (Cole, 2026-12-03); candlelight round it on hover
+	var cpos := Vector2(1440, 404)
+	var csel := TextureRect.new()
+	csel.texture = load("res://assets/art/hub/crypt_sel.png")
+	csel.position = cpos
+	csel.size = Vector2(128, 208)
+	csel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	csel.visible = false
+	screen.add_child(csel)
+	var cnm := _lbl("The Crypt · tutorial", Vector2(1420, 616), Vector2(168, 22), 14, UiStyle.font_sc, UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
+	cnm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	over_wall.append(cnm)
+	var chit := _btn("", cpos, Vector2(128, 208), _go_crypt, null,
+		"The crypt beneath the church\nCombat tutorial: four short fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist." + ("\nNot open to a guest." if Run.guest else ""))
+	chit.flat = true
+	chit.disabled = Run.guest
+	chit.mouse_entered.connect(func(): csel.visible = true)
+	chit.mouse_exited.connect(func(): csel.visible = false)
+	over_wall.append(chit)
 	var face := TextureRect.new()
 	face.texture = load("res://assets/art/hub/church_front.png")
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -434,11 +454,8 @@ func show_hub() -> void:
 	var lots := _btn("Cast lots", Vector2(1330, 668), Vector2(160, 70), _cast_lots, null,
 		"Choose a random door." if road_open else "Clear all fifteen worlds to cast lots for a random door.")
 	lots.disabled = not road_open
-	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(235, 50), _continue_run)
+	var cont := _btn("Continue the descent", Vector2(1010, 748), Vector2(480, 50), _continue_run)
 	cont.disabled = not Run.has_save()
-	var cr := _btn("The crypt (combat tutorial)", Vector2(1255, 748), Vector2(235, 50), _go_crypt, null,
-		"A short guided descent beneath the church: four easy fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist.")
-	cr.disabled = Run.guest
 	if OS.is_debug_build():
 		_btn("Practice a single room", Vector2(1010, 808), Vector2(235, 46), _practice, null, "Development builds only.")
 		_btn("Settings", Vector2(1255, 808), Vector2(235, 46), func(): SettingsPanel.open(screen))
@@ -471,7 +488,7 @@ func _crypt_offer() -> void:
 	_lbl("The crypt beneath the church", Vector2(820, 262), Vector2(500, 44), 30, UiStyle.font_bl, UiStyle.RED_D)
 	_lbl("\u201cBefore you open a door, come down to the crypt with me. Rats and worse live under these flags, nothing the order cannot handle. Four short fights, and you will know the Ordo before it matters.\u201d The Abbot", Vector2(820, 316), Vector2(500, 120), 18, UiStyle.font_it, UiStyle.INK)
 	_btn("Go down to the crypt (combat tutorial)", Vector2(820, 446), Vector2(500, 60), _go_crypt, null, "A fixed company of Bulwark, Duelist and Elementalist. Full health between fights. The order pays %d Ostia the first time." % int(Data.CRYPT.get("gift", 30)))
-	_btn("I know the Ordo; skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open from its button here.")
+	_btn("I know the Ordo; skip it", Vector2(820, 520), Vector2(500, 60), _skip_crypt, null, "The combat basics are marked learnt. The crypt stays open: its side door is at the right end of the church.")
 
 func _go_crypt() -> void:
 	Run.meta.crypt_offered = true

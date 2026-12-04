@@ -20,6 +20,8 @@ for (let i = 0; i < 15; i++) { const row = i < 8 ? 0 : 1, col = row ? i - 8 : i;
 const NI = { x0: -2, x1: 152, spring: 26 };
 const RING = row => row ? 9 : 12;    // the arch ring's depth
 const archTop = (d) => d.y - (d.row ? -6 : 2);   // the niche crown: row 0 at y-2, row 1 at y+6 (under the cornice)
+// the crypt's side door at row 1's right end (run_ui.gd's crypt door hit area matches it)
+const CRYPT = { x0: 1440, x1: 1568, top: 404, bot: 612 };
 const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + NI.x1 + grow, ys = d.y + NI.spring, top = archTop(d) - grow;
   return `M${f(x0)} ${f(d.y + 228)} L${f(x0)} ${f(ys)} C${f(x0)} ${f(top - (ys - top) * 0.33)} ${f(x1)} ${f(top - (ys - top) * 0.33)} ${f(x1)} ${f(ys)} L${f(x1)} ${f(d.y + 228)} Z`; };
 
@@ -67,8 +69,10 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
     a.raw(`<path d="M${px + 2} ${py + 1.5} L${px + pw - 2} ${py + 1.5}" stroke="#a8873e" stroke-width="1.2" opacity="0.6"/><path d="M${px + 2} ${py + ph - 1.5} L${px + pw - 2} ${py + ph - 1.5}" stroke="#5a4a2a" stroke-width="1.2" opacity="0.6"/>`);
     for (const nx of [px + 5, px + pw - 5]) a.raw(`<circle cx="${nx}" cy="${py + ph / 2}" r="2" fill="#8a7a50" stroke="${INK}" stroke-width="0.6"/>`);
   }
-  // the outer bays at row 1's ends: a hooded saint in a tall niche each side, candles at his feet
-  for (const [cx, sg] of [[96, 1], [1504, -1]]) {
+  // the outer bays at row 1's ends: at the left a hooded saint in a tall niche, candles at his feet; at the right the
+  // crypt's side door (Cole, 2026-12-03: the crypt reached through the church itself, not a button): a low round-headed
+  // opening, its oak door swung back against the reveal, steps going down into the dark, candlelight from below
+  for (const [cx, sg] of [[96, 1]]) {
     const x0 = cx - 70, x1 = cx + 70, top = 396, bot = 612;
     a.raw(`<path d="M${x0} ${bot} L${x0} ${top + 50} C${x0} ${top - 6} ${x1} ${top - 6} ${x1} ${top + 50} L${x1} ${bot} Z" fill="#0a0806" stroke="${INK}" stroke-width="2"/>`);
     const sb = bot - 6, sh = 196, sw = 46;
@@ -77,6 +81,45 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
       decals: `<path d="M${f(cx - sw * 0.4)} ${f(sb - sh * 0.95)} C${f(cx - sw * 0.1)} ${f(sb - sh * 0.8)} ${f(cx + sw * 0.1)} ${f(sb - sh * 0.8)} ${f(cx + sw * 0.4)} ${f(sb - sh * 0.95)} L${f(cx + sw * 0.3)} ${f(sb - sh * 0.7)} L${f(cx - sw * 0.3)} ${f(sb - sh * 0.7)} Z" fill="#0a0806"/>` });
     for (let c = 0; c < 4; c++) { const cxx = cx - 40 + c * 26, ch = 14 + R() * 22; a.raw(`<rect x="${f(cxx - 3)}" y="${f(bot - ch)}" width="6" height="${f(ch)}" fill="#d8ccb0" stroke="${INK}" stroke-width="0.8"/>` + D.flame(cxx, bot - ch, 12, 3.4) + a.glow(cxx, bot - ch - 6, 40, '#ffb060', 0.22)); }
   }
+  {
+    const { x0, x1, top, bot } = CRYPT, cx = (x0 + x1) / 2, ys = top + 54;
+    const opening = `M${x0} ${bot} L${x0} ${ys} C${x0} ${top - 4} ${x1} ${top - 4} ${x1} ${ys} L${x1} ${bot} Z`;
+    a.raw(`<clipPath id="cryptOp"><path d="${opening}"/></clipPath><path d="${opening}" fill="#070504" stroke="${INK}" stroke-width="2.2"/>`);
+    a.raw('<g clip-path="url(#cryptOp)">');
+    // the stairwell's walls: ashlar closing in as it goes down, in shadow; the low barrel over it
+    for (const sd of [-1, 1]) { const xe = sd < 0 ? x0 : x1, xi = cx + sd * 24; a.raw(`<path d="M${xe} ${top} L${xi} ${top + 70} L${xi} ${bot - 92} L${xe} ${bot} Z" fill="#241e16"/>`);
+      for (let k = 1; k < 7; k++) { const t = k / 7, y0 = top + 70 * t, y1 = bot - 92 * t + (bot - 92 - (bot)) * 0; a.raw(`<path d="M${f(xe + (xi - xe) * t)} ${f(top + 70 * t)} L${f(xe + (xi - xe) * t)} ${f(bot - 92 * t)}" stroke="${INK}" stroke-width="0.8" opacity="0.5"/>`); }
+      for (let k = 0; k < 8; k++) { const y = top + 40 + k * 22; a.raw(`<path d="M${xe} ${f(y)} L${xi} ${f(top + 70 + (y - top - 40) * 0.58)}" stroke="${INK}" stroke-width="0.7" opacity="0.4"/>`); } }
+    // the steps going down, near to far: treads only (a descending stair's risers face away), each narrower, higher
+    // up the opening and darker, until the dark takes them; candlelight coming up from the bottom
+    for (let i = 0; i < 9; i++) {
+      const t0 = i / 9, t1 = (i + 1) / 9, y0 = bot - 92 * Math.pow(t0, 0.85), y1 = bot - 92 * Math.pow(t1, 0.85), w0 = (x1 - x0) / 2 - 22 * t0, w1 = (x1 - x0) / 2 - 22 * t1;
+      const lit = 0.55 * (1 - t0) + 0.25 * Math.max(0, t0 - 0.6) / 0.4;
+      a.raw(`<path d="M${f(cx - w0)} ${f(y0)} L${f(cx + w0)} ${f(y0)} L${f(cx + w1)} ${f(y1 + 2)} L${f(cx - w1)} ${f(y1 + 2)} Z" fill="${mix('#16120c', '#8a7c62', lit)}" stroke="${INK}" stroke-width="1"/>`);
+      a.raw(`<path d="M${f(cx - w1 + 2)} ${f(y1 + 2)} L${f(cx + w1 - 2)} ${f(y1 + 2)}" stroke="#0a0806" stroke-width="${f(2.6 - t0 * 1.6)}"/><path d="M${f(cx - w0 * 0.6)} ${f(y0 - 1.2)} L${f(cx + w0 * 0.6)} ${f(y0 - 1.2)}" stroke="#f0dcb0" stroke-width="0.9" opacity="${f(0.15 + lit * 0.4)}"/>`);
+    }
+    a.raw(a.glow(cx, bot - 96, 46, '#ffa040', 0.55) + a.glow(cx, bot - 96, 18, '#ffd890', 0.6));
+    // the low barrel overhead, a few voussoirs catching the light
+    a.raw(`<path d="M${x0} ${top} L${x1} ${top} L${cx + 24} ${top + 70} L${cx - 24} ${top + 70} Z" fill="#14100c"/>`);
+    // a candle stub on the top step, lighting the reveal and the door
+    { const sx = cx - 30, sy = bot - 6; a.raw(a.drip(sx - 2, sy - 12, 8, 1.4, '#d8ccb0') + `<rect x="${f(sx - 3.5)}" y="${f(sy - 16)}" width="7" height="16" fill="#d8ccb0" stroke="${INK}" stroke-width="0.8"/>` + D.flame(sx, sy - 16, 13, 3.6) + a.glow(sx, sy - 22, 60, '#ffb060', 0.35)); }
+    a.raw('</g>');
+    // the oak door, swung back against the right-hand reveal: its inner face foreshortened, planks, two iron straps,
+    // the ring handle; its arched top edge
+    { const dx0 = x1 - 34, dx1 = x1 - 4, dt = ys - 26, db = bot;
+      const door = `M${dx0} ${db} L${dx0} ${dt + 18} Q${dx0 + 4} ${dt - 6} ${dx1} ${dt - 22} L${dx1} ${db} Z`;
+      a.shape({ d: door, fill: '#4a3420', depth: 6, hatch: 80, mottle: 0.25, ink: 1.6, hlOp: 0.15,
+        lines: [0.33, 0.66].map(k => `M${f(dx0 + (dx1 - dx0) * k)} ${f(dt + 10 - 30 * k)} L${f(dx0 + (dx1 - dx0) * k)} ${db}`), lineCol: '#1a120a', lineW: 1.2 });
+      for (const y of [dt + 40, db - 44]) a.raw(`<path d="M${dx0} ${f(y + 4)} L${dx1} ${f(y - 4)} L${dx1} ${f(y + 4)} L${dx0} ${f(y + 12)} Z" fill="#2a2622" stroke="${INK}" stroke-width="1"/><circle cx="${dx0 + 6}" cy="${f(y + 7)}" r="1.6" fill="#6a645c"/>`);
+      a.raw(`<ellipse cx="${dx0 + 14}" cy="${f((dt + db) / 2 + 8)}" rx="5" ry="7" fill="none" stroke="${INK}" stroke-width="3"/><ellipse cx="${dx0 + 14}" cy="${f((dt + db) / 2 + 8)}" rx="5" ry="7" fill="none" stroke="#5a544c" stroke-width="1.6"/>`);
+      a.raw(a.glow(dx0 + 6, db - 30, 40, '#ffb060', 0.25)); }
+    // the threshold: a worn sill stone
+    a.shape({ d: `M${x0 - 6} ${bot - 4} L${x1 + 6} ${bot - 4} L${x1 + 8} ${bot + 2} L${x0 - 8} ${bot + 2} Z`, fill: '#8a806c', depth: 3, hatch: 80, ink: 1.2, hlOp: 0.2 });
+  }
+  // a name plate under the crypt door too, like the doors'
+  { const px = CRYPT.x0 - 10, py = 617, pw = CRYPT.x1 - CRYPT.x0 + 20, ph = 22;
+    a.shape({ d: `M${px} ${py} L${px + pw} ${py} L${px + pw} ${py + ph} L${px} ${py + ph} Z`, fill: '#2a2622', depth: 4, hatch: 30, mottle: 0.2, ink: 1.2, hlOp: 0.1 });
+    a.raw(`<path d="M${px + 2} ${py + 1.5} L${px + pw - 2} ${py + 1.5}" stroke="#a8873e" stroke-width="1.2" opacity="0.6"/><path d="M${px + 2} ${py + ph - 1.5} L${px + pw - 2} ${py + ph - 1.5}" stroke="#5a4a2a" stroke-width="1.2" opacity="0.6"/>`); }
   // the floor: flags running back to the wall, the candle ring and the well's rim showing past the table
   a.raw(`<rect x="0" y="660" width="${W}" height="${H - 660}" fill="#2e2820"/>`);
   for (let r = 0; r < 9; r++) {
@@ -121,6 +164,15 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
     if (R() < 0.5) a.raw(`<path d="M${f(cx + (R() - 0.5) * 60)} ${f(archTop(d) - dep + 2)} l${f((R() - 0.5) * 8)} ${f(8 + R() * 8)} l${f((R() - 0.5) * 8)} ${f(6 + R() * 8)}" stroke="${INK}" stroke-width="1" fill="none"/>`);
     if (i % 3 === 1) { const wx = x1 - 4, wy = ys + 8; let w = ''; for (let q = 0; q < 5; q++) w += `<path d="M${wx} ${wy} L${f(wx - 6 - q * 5)} ${f(wy + q * 6)}" stroke="#c8c0b0" stroke-width="0.6" opacity="0.5"/>`; for (let r = 1; r < 4; r++) w += `<path d="M${f(wx - r * 7)} ${f(wy)} Q${f(wx - r * 6)} ${f(wy + r * 4)} ${f(wx - r * 2)} ${f(wy + r * 8)}" stroke="#c8c0b0" stroke-width="0.5" fill="none" opacity="0.45"/>`; a.raw(w); }
   }
+  // the crypt door's frame: jambs and a ring of wedge stones, the keystone carved with a skull (memento mori)
+  { const { x0, x1, top, bot } = CRYPT, cx = (x0 + x1) / 2, ys = top + 54, rw = (x1 - x0) / 2, rh = ys - top + 2;
+    for (const [jx0, jx1, lit] of [[x0 - 8, x0 + 3, false], [x1 - 3, x1 + 8, true]]) { let y = ys + 4; while (y < bot - 6) { const h = Math.min(bot - 6 - y, 22 + R() * 12); a.shape({ d: `M${f(jx0)} ${f(y)} L${f(jx1)} ${f(y)} L${f(jx1)} ${f(y + h)} L${f(jx0)} ${f(y + h)} Z`, fill: mix(lit ? '#8a806c' : '#5a5244', R() < 0.5 ? '#d8cbb0' : '#1a1410', R() * 0.15), depth: 3, hatch: 80, mottle: 0.2, ink: 1.1, hl: lit }); y += h; } }
+    const n = 9;
+    for (let k = 0; k < n; k++) { const key = k === 4, t0 = Math.PI * k / n, t1 = Math.PI * (k + 1) / n; const pts = key ? wedge(cx, ys, rw, rh, t0 - 0.03, t1 + 0.03, -2, 20) : wedge(cx, ys, rw, rh, t0, t1, 0, 12);
+      a.shape({ d: poly(pts), fill: mix(key ? '#8a806c' : STONE, R() < 0.5 ? '#d8cbb0' : '#1a1410', R() * 0.18), depth: 3, hatch: 80, mottle: 0.2, ink: 1.2, hlOp: 0.16 }); }
+    // the skull on the keystone, small and worn
+    { const kx = cx, ky = top - 6; a.raw(`<path d="M${kx - 7} ${ky + 2} C${kx - 8} ${ky - 9} ${kx + 8} ${ky - 9} ${kx + 7} ${ky + 2} L${kx + 4} ${ky + 7} L${kx - 4} ${ky + 7} Z" fill="#c8bca0" stroke="${INK}" stroke-width="1.1"/><circle cx="${kx - 3}" cy="${ky}" r="2" fill="${INK}"/><circle cx="${kx + 3}" cy="${ky}" r="2" fill="${INK}"/><path d="M${kx - 3} ${ky + 5} L${kx + 3} ${ky + 5}" stroke="${INK}" stroke-width="0.8"/>`); }
+  }
   // engaged columns between the bays of each row, each with a candle on its capital; their bases over the ends of
   // the doors' steps
   for (const row of [0, 1]) {
@@ -150,4 +202,12 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
   a.raw(`<path d="${fr}" fill="url(#sel)"/><path d="${fr}" fill="none" stroke="#ffd890" stroke-width="7" opacity="0.35"/><path d="${fr}" fill="none" stroke="#e8c070" stroke-width="2.4"/>`);
   fs.writeFileSync('grim/hub/door_sel.svg', a.svg(false));
 }
-console.log('church: bg, front, door_sel');
+{
+  const { x0, x1, top, bot } = CRYPT, w = x1 - x0, h = bot - top, ys = 54;
+  const a = new Art(w, h, 8);
+  const fr = `M3 ${h} L3 ${ys} C3 -2 ${w - 3} -2 ${w - 3} ${ys} L${w - 3} ${h} Z`;
+  a.raw(`<radialGradient id="csel" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#ffcf80" stop-opacity="0.1"/><stop offset="0.7" stop-color="#ffb050" stop-opacity="0.12"/><stop offset="1" stop-color="#ffb050" stop-opacity="0.3"/></radialGradient>`);
+  a.raw(`<path d="${fr}" fill="url(#csel)"/><path d="${fr}" fill="none" stroke="#ffd890" stroke-width="6" opacity="0.35"/><path d="${fr}" fill="none" stroke="#e8c070" stroke-width="2.2"/>`);
+  fs.writeFileSync('grim/hub/crypt_sel.svg', a.svg(false));
+}
+console.log('church: bg, front, door_sel, crypt_sel');
