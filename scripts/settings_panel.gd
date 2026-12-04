@@ -87,7 +87,8 @@ func _build() -> void:
 		b.pressed.connect(func(): SettingsPanel.set_display(mode); _rebuild())
 		sheet.add_child(b)
 		y += 58
-	var hint := UiStyle.label("F11 or Alt+Enter switches at any time.", 15, UiStyle.font_it, UiStyle.BROWN)
+	var keys := "Cmd+Ctrl+F or Option+Enter" if OS.has_feature("macos") else "F11 or Alt+Enter"
+	var hint := UiStyle.label(keys + " switches at any time.", 15, UiStyle.font_it, UiStyle.BROWN)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.position = Vector2(0, 264)
 	hint.size = Vector2(560, 24)

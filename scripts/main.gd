@@ -1846,8 +1846,9 @@ func _toggle_glossary() -> void:
 	glossary.position = ((Vector2(1600, 1000) - glossary.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
 
 func _input(ev: InputEvent) -> void:
-	# F11 or Alt+Enter: windowed / borderless fullscreen, anywhere in the game
-	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed)):
+	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
+	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
+			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)):
 		SettingsPanel.toggle_display()
 		get_viewport().set_input_as_handled()
 
