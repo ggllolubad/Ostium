@@ -476,6 +476,14 @@
    "eq_low": 0.0,
    "eq_high": -1.0,
    "note": "cloister garth and shops"
+  },
+  "crypt": {
+   "room": 0.5,
+   "damp": 0.72,
+   "wet": 0.22,
+   "eq_low": 1.0,
+   "eq_high": -3.0,
+   "note": "crypt under the church, close stone vaults"
   }
  },
  "creatures": {
@@ -17605,10 +17613,10 @@
   },
   "amb.room.crypt_stair": {
    "bus": "Ambience",
-   "desc": "fight room crypt_stair (crypt; the Pyre crypt's bed until its own is rendered)",
+   "desc": "the Charnel Gallery, beneath the church (the crypt)",
    "tier": 3,
    "files": [
-    "amb/room/pyre_crypt/pyre_crypt_01.ogg"
+    "amb/room/crypt_stair/crypt_stair_01.ogg"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -17619,14 +17627,16 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "fc7c75588e"
   },
   "amb.room.crypt_vault": {
    "bus": "Ambience",
-   "desc": "fight room crypt_vault (crypt; the Pyre crypt's bed until its own is rendered)",
+   "desc": "the Undercroft Chapel, beneath the church (the crypt)",
    "tier": 3,
    "files": [
-    "amb/room/pyre_crypt/pyre_crypt_01.ogg"
+    "amb/room/crypt_vault/crypt_vault_01.ogg"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -17637,7 +17647,9 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "loop": true,
-   "fallback": "amb.abbey"
+   "fallback": "amb.abbey",
+   "status": "rendered",
+   "recipe_hash": "9b5234295a"
   },
   "amb.room.pyre_nave": {
    "bus": "Ambience",
@@ -23907,6 +23919,32 @@
    "cooldown": 0.03,
    "status": "final",
    "recipe_hash": "dbe22a9d94"
+  },
+  "mus.combat.crypt": {
+   "bus": "Music",
+   "desc": "fights in the crypt beneath the church",
+   "tier": 3,
+   "files": [
+    "mus/combat/crypt/crypt_01.ogg"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "vol_jitter_db": 0.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.combat",
+   "status": "rendered",
+   "recipe_hash": "2f56acbcab",
+   "phrases": [
+    10.435,
+    31.304,
+    52.174,
+    62.609
+   ]
   }
  },
  "hero_voices": {

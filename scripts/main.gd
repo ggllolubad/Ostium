@@ -686,7 +686,9 @@ func _start_crypt_fight() -> void:
 			h.draw = h.deck.duplicate()
 			Combat._shuffle(s, h.draw)
 	visible = true
-	_begin_fight({"name": f.name, "desc": f.get("desc", ""), "room": f.get("room", "nave"), "tier": "foe", "enemies": keys})
+	# world "crypt" is audio only (its room echo, its fight music); the title line is the crypt's own
+	_begin_fight({"name": f.name, "desc": f.get("desc", ""), "room": f.get("room", "nave"), "tier": "foe", "enemies": keys,
+		"world": "crypt"})
 
 func _crypt_next() -> void:
 	carry = {}

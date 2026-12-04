@@ -964,6 +964,26 @@ def hub():
                    sustain=False, release=3, vel=[30, 50], reverse=True),
         "bow": P("color", GM, note=BOWCYM, when="section", dur=10, sustain=False, release=5, vel=[30, 45])},
         mode="aeolian", target=72, lufs=-20, fx=dict(room=.93, wet=.32, damp=.45, tilt=-3))
+    # the crypt beneath the church (Cole, 2026-12-03): the guided first fights, under the abbey. The abbey's family
+    # (D, the chant) taken underground: dark, close and moving, but not dread; a first fight, not a ruler. Low
+    # pizzicato and a soft spiccato pulse, the church's organ pedal heard through the floor, the chant on low clarinet
+    # answered by a muted horn, a tolling harp low in the room, a soft heartbeat drum.
+    H["mus.combat.crypt"] = chamber(["i", "bVII", "bVI", "bVII", "i", "iv", "bVI", "V"], 92, 4, CHANT, {
+        "drone": P("drone", "OrganQuietPedal", range=[36, 50], vel=[35, 55], attack=2, chain=[{"fx": "lpf", "hz": 900}]),
+        "pad": P("pad", "CelloEnsSusVib-Quiet", range=[45, 62], voices=3, vel=[35, 60], attack=1, min=.4),
+        "bass": P("bass", "ContrabassPizz", style="pattern", pattern=[(0, 0, 1, 10), (1.5, 0, .5, 0), (2, 7, 1, 0)],
+                  range=[31, 46], sustain=False, release=.5, vel=[55, 85]),
+        "ost": P("ost", "ViolaEnsSpic", pattern=[(i * .5, (0, 2, 4, 2, 0, 2, 3, 2)[i], .35, 8 if i == 0 else 0)
+                                                 for i in range(8)], range=[50, 67], sustain=False, release=.15,
+                 vel=[40, 70], min=.45),
+        "lead": P("lead", "ClarinetSus", range=[50, 69], vel=[45, 75], attack=.15),
+        "counter": P("counter", "FHornMute", range=[45, 62], steps=-2, vel=[40, 65], min=.75, level=-3, pan=.25),
+        "toll": P("color", "Harp", when="phrase", notes=["tonic"], range=[38, 50], dur=3, sustain=False, release=3,
+                  vel=[45, 65]),
+        "drum": perc(BD, [(0, 10), (.75, -15)], vel=[35, 60], level=-6, min=.5)},
+        mode="aeolian", target=70, lufs=-19, fx=dict(room=.55, wet=.24, damp=.72, tilt=-4),
+        form_=[{"bars": 4, "int": .55, "lead": False}, {"bars": 8, "int": .72, "lead": True},
+               {"bars": 8, "int": .85, "lead": True}, {"bars": 4, "int": .65, "lead": True}])
     return H
 
 

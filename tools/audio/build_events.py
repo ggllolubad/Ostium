@@ -54,6 +54,8 @@ WORLD_SPACE = {
     "mire":     {"room": 0.30, "damp": 0.80, "wet": 0.12, "eq_low": 1.5, "eq_high": -3.0, "note": "fen, dead outdoor air"},
     "garden":   {"room": 0.40, "damp": 0.70, "wet": 0.16, "eq_low": 0.5, "eq_high": -2.0, "note": "overgrown hedges, soft"},
     "abbey":    {"room": 0.60, "damp": 0.60, "wet": 0.18, "eq_low": 0.0, "eq_high": -1.0, "note": "cloister garth and shops"},
+    # the crypt beneath the church (data/crypt.json), audio only: close coursed-stone vaults, dry and dark
+    "crypt":    {"room": 0.50, "damp": 0.72, "wet": 0.22, "eq_low": 1.0, "eq_high": -3.0, "note": "crypt under the church, close stone vaults"},
 }
 
 # Creature voice families, guessed from names. Unmatched creatures default to human_male. Reviewed by hand

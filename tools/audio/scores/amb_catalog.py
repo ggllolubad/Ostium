@@ -287,6 +287,10 @@ ACC = {
     "pages": [E("pages", (8, 16), -10, (-1, 1), [hp(300)], len=2.0)],
     "cloth": [E("cloth", (7, 14), -12, (-3, 2), cuts=[[0, 1.0]])],
     "coins": [E("lock", (6, 12), -12, (2, 6), [hp(1500)])],
+    # the crypt beneath the church: the church's organ heard through the floor; its oak joists over the undercroft
+    "organ_above": [T("OrganQuietPedal", [38, 45], None, -16, vel=35, attack=6, chain=[lp(500)])],
+    "joists": [E("crane", (16, 30), -22, (-10, -7), [lp(1000)], len=2.5)],
+    "votive": [B("fireloop", -20, 4, [hp(2000), lp(6000)])],   # a rack of small candles: softer, darker than "candles"
 }
 
 
@@ -377,6 +381,9 @@ ROOMS = {
     "garden_grove": ("garden", "open", ["grove", "frogs", "music_box"]),
     "garden_heart": ("garden", "hall", ["grove", "breathing", "whispers"]),
     "garden_boss": ("garden", "open", ["grove", "music_box", "braam"]),
+    # the crypt beneath the church (Cole, 2026-12-03): the abbey heard through the stone overhead
+    "crypt_stair": ("abbey", "tight", ["bones", "drips", "draught"]),        # the Charnel Gallery: bones settle, a draught down the stair
+    "crypt_vault": ("abbey", "tight", ["votive", "organ_above", "joists"]),  # the Undercroft Chapel: votive candles, the church over it
 }
 
 # the stops on the road: the world pulled back, the stop's own sounds in front

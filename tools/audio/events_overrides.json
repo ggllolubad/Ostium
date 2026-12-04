@@ -6,6 +6,30 @@
  "events": {
   "hit.physical": {
    "fallback": "hit.blunt"
+  },
+  "amb.room.crypt_stair": {
+   "fallback": "amb.abbey",
+   "desc": "the Charnel Gallery, beneath the church (the crypt)"
+  },
+  "amb.room.crypt_vault": {
+   "fallback": "amb.abbey",
+   "desc": "the Undercroft Chapel, beneath the church (the crypt)"
+  },
+  "mus.combat.crypt": {
+   "bus": "Music",
+   "desc": "fights in the crypt beneath the church",
+   "tier": 3,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    1.0,
+    1.0
+   ],
+   "vol_jitter_db": 0.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "loop": true,
+   "fallback": "mus.combat"
   }
  },
  "worlds": {},

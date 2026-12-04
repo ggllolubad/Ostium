@@ -712,6 +712,23 @@
   ],
   "synth": []
  },
+ "amb.room.crypt_stair": {
+  "sources": [
+   "344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
+   "344 Audio - Haunting Ambiences Vol. 3/WOODImpt_Wooden Hit, Dark, Heavy Hit, Vampire's Prison_344 Audio_Haunting Ambiences Vol 3.wav",
+   "InMotionAudio - Chimney Wind/WINDInt_ChimneyWind05_InMotionAudio_ChimneyWind.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
+ "amb.room.crypt_vault": {
+  "sources": [
+   "Epic Stock Media - Synthesized Nature Loops and Sounds/FIREBurn_Loop Elements Fire Crackling Crunchy Flame Burn 03_ESM_SNLS.wav",
+   "Victor Ermakov - Industrial Ambiences - Ship Repair Factory/MACHInd_Crane Onboard Ride Squeaks Motors_CW.wav",
+   "asset:amb/abbey/abbey_01.ogg"
+  ],
+  "synth": []
+ },
  "amb.room.fleet_boss": {
   "sources": [
    "Alexander Kopeikin - 100 kHz Designed Ice/ice, movement, ice drift, ice field cracking up, initial, wide-001.wav",
@@ -2594,6 +2611,19 @@
    "VSCO-2-CE/GM-StylePerc",
    "VSCO-2-CE/Timpani",
    "VSCO-2-CE/ViolaEnsSusVib"
+  ],
+  "synth": []
+ },
+ "mus.combat.crypt": {
+  "sources": [
+   "VSCO-2-CE/CelloEnsSusVib-Quiet",
+   "VSCO-2-CE/ClarinetSus",
+   "VSCO-2-CE/ContrabassPizz",
+   "VSCO-2-CE/FHornMute",
+   "VSCO-2-CE/GM-StylePerc",
+   "VSCO-2-CE/Harp",
+   "VSCO-2-CE/OrganQuietPedal",
+   "VSCO-2-CE/ViolaEnsSpic"
   ],
   "synth": []
  },
