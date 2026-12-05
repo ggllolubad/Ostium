@@ -3,7 +3,7 @@
 // rubric strip) with only what the path lists changed (bible/01_company.md "Paths:"). Seeds 7100-7108.
 'use strict';
 const { E, B, G, INK, base } = require('../kit');
-const { split, side } = require('../dirAC');
+const { split, side, sign, COURSES } = require('../dirAC');
 const { add, sub, mul, lerp, rot, mix, limb, lp, plate, ell, frame, Fig } = E;
 
 // ------------------------------------------------------------------ shared path helpers
@@ -876,7 +876,7 @@ function glyph(f, c, r, col, k, w = 1.3, o = {}) {
 }
 
 // path: 'accumulator' | 'catalyst' | 'prismatic'
-function elementalist(path, seed) {
+function elementalist(path, seed, el = 'fire') {
   const f = new Fig(base(seed));
   const T = t => t + seed;
   const AC = path === 'accumulator', CA = path === 'catalyst', PR = path === 'prismatic';
@@ -1173,7 +1173,7 @@ function elementalist(path, seed) {
     f.part(limb(lp(EN, WN, 0.82), WN, 20, 18), { fill: mix(skin, '#2f4f8f', 0.35), shade: 0.45, tex: T('mottle'), cast: false });
   }
   f.bone('sign');
-  fireSign(f, SG, ink6);
+  if (el === 'fire') fireSign(f, SG, ink6); else sign(f, SG, el, ink6); // the attuned course (data/rigs_li variants)
   f.bone('hand_n');
   B.hand(f, WN, CA ? -0.95 : -0.78 + th, 24, skin, { spread: CA ? 0.75 : 0.45, curl: CA ? 0.3 : 0.5, fingerCols: [mix(skin, ink6[0], 0.5), mix(skin, ink6[1], 0.5), mix(skin, ink6[2], 0.5), mix(skin, ink6[3], 0.5)], tipCols: [ink6[0], ink6[1], ink6[2], ink6[3]], thumbTip: ink6[4] });
   return f;
@@ -1193,5 +1193,8 @@ const PATHS = [
 
 module.exports = {
   heroes: PATHS.map(([calling, path, name, fn, seed]) => ({ key: `${calling}_${path}`, name, tier: 'human', w: 600, h: 820, flip: false, build: () => fn(path, seed) })),
+  // each Elementalist path attuned to the other five courses: only the sign differs (imported as layer variants)
+  signs: PATHS.filter(p => p[0] === 'elementalist').flatMap(([calling, path, name, fn, seed]) => COURSES.filter(el => el !== 'fire').map(el =>
+    ({ key: `${calling}_${path}_${el}`, name, tier: 'human', w: 600, h: 820, flip: false, build: () => fn(path, seed, el) }))),
   along, rope, ropeEnd, icicle, icicles, rime, frostDust, barb, leadPatch,
 };

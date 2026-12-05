@@ -587,5 +587,6 @@ module.exports = {
   heroes: [{ key: 'bulwark', build: bulwark }, { key: 'duelist', build: duelist }, { key: 'elementalist', build: elementalist }],
   signs: COURSES.map(el => ({ key: 'elementalist_' + el, build: () => elementalist(el) })),
   split, side, // rig helpers, shared with dirAC2.js
+  sign, COURSES, // the Elementalist's sign per course, shared with the path rigs (hero_paths_A.js)
   scene: (W, H) => `<defs><radialGradient id="sky" cx="0.5" cy="0.35" r="0.8"><stop offset="0" stop-color="#3a3026"/><stop offset="1" stop-color="#0d0b0a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="${H - 60}" width="${W}" height="60" fill="#0f0c0a"/>`,
 };

@@ -2149,7 +2149,8 @@ function confessor() {
     f.line(beads, 2, '#2a2020'); beads.forEach((q, i) => f.part(ell(q, 9, 9, 0, 10), { fill: i % 3 ? P.charL : P.char, shadow: P.charS, shade: 0.4, inkW: 1.2, inkHeavy: 1.4, cast: false, hatch: false }));
     const cr = add(beads[11], [0, 12]); f.part([[-4, 0], [4, 0], [4, 10], [14, 10], [14, 18], [4, 18], [4, 40], [-4, 40], [-4, 18], [-14, 18], [-14, 10], [-4, 10]].map(q => [...add(cr, q), 1]), { fill: P.char, shadow: P.charS, shade: 0.3, inkW: 1.1, cast: false }); }
 
-  // ash heaped on the steps; the penitents' caps' ash; a fallen rosary
+  // ash heaped on the steps; the penitents' caps' ash; a fallen rosary (on the booth, not on the hand that reaches)
+  f.bone('root');
   for (const [c, w, h] of [[[300, 1690], 260, 40], [[1600, 1690], 300, 46], [[960, base], 200, 30], [[700, gy], 300, 30], [[1300, gy], 260, 26]]) X.ashHeap(f, c, w, h, { n: 8 });
   return f;
 }

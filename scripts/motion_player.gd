@@ -327,6 +327,13 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_level(rig, pose)
 	rig.angles = pose.b
 	var sh: Dictionary = pose.s.duplicate()
+	# a figure grown into its base (the Lady of the Bower is the bed she lies in) keeps that base still
+	if set_d.get("still_base", false):
+		pose.pel = Vector2.ZERO
+		pose.off = Vector2.ZERO
+		pose.lean = 0.0
+		pose.sq = 0.0
+		pose.b.erase("pelvis")
 	if pose.pel != Vector2.ZERO:
 		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
 	rig.shifts = sh

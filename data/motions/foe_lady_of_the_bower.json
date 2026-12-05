@@ -1,5 +1,5 @@
 {
- "base": "foe_humanoid",
+ "base": "foe_humanoid_rooted",
  "blow": {
   "dur": 1.1,
   "keys": [
@@ -133,5 +133,6 @@
   "The Sleeping Spore": "mirror",
   "Spring Keeps Coming": "spring",
   "Call the Strewer": "spring"
- }
+ },
+ "still_base": true
 }

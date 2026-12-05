@@ -423,5 +423,73 @@
 44
 ]
 }
+],
+"variants": {
+"fire": {},
+"frost": {
+"19_sign": {
+"file": "19_sign__frost",
+"pos": [
+220.8,
+114.0
+],
+"size": [
+67,
+65
 ]
+}
+},
+"lightning": {
+"19_sign": {
+"file": "19_sign__lightning",
+"pos": [
+219.0,
+112.2
+],
+"size": [
+64,
+61
+]
+}
+},
+"water": {
+"19_sign": {
+"file": "19_sign__water",
+"pos": [
+220.8,
+114.0
+],
+"size": [
+61,
+58
+]
+}
+},
+"toxin": {
+"19_sign": {
+"file": "19_sign__toxin",
+"pos": [
+214.2,
+116.4
+],
+"size": [
+67,
+53
+]
+}
+},
+"void": {
+"19_sign": {
+"file": "19_sign__void",
+"pos": [
+225.6,
+118.8
+],
+"size": [
+50,
+41
+]
+}
+}
+}
 }

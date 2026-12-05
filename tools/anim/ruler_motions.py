@@ -648,7 +648,7 @@ ruler("storm_catcher", "foe_humanoid", {
 }, {"Heave on the Cables": "heave", "Spark Down the Cable": "spark", "Lean Back": "lean", "The Cables Sing": "sing",
     "Fern the Skin": "spark", "He Lets Go": "let_go"})
 
-ruler("lady_of_the_bower", "foe_humanoid", {
+ruler("lady_of_the_bower", "foe_humanoid_rooted", {
     # pollen blown off the open palm
     "blow": clip(1.1, [
         K(0.4, "io", g={"oreach": -80}, b={"head": 6, "torso": -4}),
@@ -1690,7 +1690,8 @@ put(k, "stand", clip(1.1, [
     K(0.8, "io", sq=1.03, b=A(k, ("n", -32, -62), ("f", -112, -112))),
 ], impact=0.45, still=1.0, fx="ward", plant=True))
 
-k = "lady_of_the_bower"
+k = "lady_of_the_bower"   # her lower body is the rose bed she lies in: the bed (her root) never moves
+R[k]["still_base"] = True
 put(k, "canes", clip(0.95, [
     K(0.4, "out", b=A(k, ("f", -40, -75), torso=-8)),
     K(0.55, "snap", off=[16, 0], b=A(k, ("f", 30, 35), torso=10)),
