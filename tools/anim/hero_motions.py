@@ -520,6 +520,16 @@ def elementalist():
                   "guard": ["ward_book"], "protect": ["ward_book"], "aid": ["offer_sign"], "self": ["attune"], "focus": ["attune"],
                   "dodge": ["sidestep"]}
     d["hand"] = "sign"
+    # ---- round three: the arc starts across the chest (clear of the satchel), the cast is drawn back by the ear,
+    # the attune lifts the sign high on his toes, and the sign is held low and aside while the book wards
+    d["sweep_arc"]["keys"][0]["b"].update(na(35, -125))
+    d["cast"]["keys"][0]["b"].update(na(120, -30))
+    d["attune"]["keys"][0]["b"].update(na(-70, -90))
+    d["attune"]["keys"][1]["b"].update(na(-72, -92))
+    d["attune"]["keys"][0]["pel"] = [0, -10]
+    d["attune"]["keys"][1]["pel"] = [0, -10]
+    for k in d["ward_book"]["keys"]:
+        k["b"].update(na(70, 40))
     save("elementalist", d)
 
 
