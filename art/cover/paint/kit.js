@@ -5,10 +5,10 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const W = 630, H = 500;
-
-module.exports = function Kit(seed = 7) {
-  const S = require('../../party/scenes/lik')({ W, H, HZ: 250, E: 1.6, FL: 400, CX: 315, seed, wob: { f: 0.12, s: 0.7 }, gritF: 1.6,
+module.exports = function Kit(seed = 7, opt = {}) {
+  // opt: W, H and the camera (HZ, E, FL, CX) for pictures other than the 630x500 cover (the abbey mock-ups, 2026-12-05)
+  const W = opt.W || 630, H = opt.H || 500;
+  const S = require('../../party/scenes/lik')({ W, H, HZ: opt.HZ ?? 250, E: opt.E ?? 1.6, FL: opt.FL ?? 400, CX: opt.CX ?? W / 2, seed, wob: { f: 0.12, s: 0.7 }, gritF: 1.6,
     minInk: 0.7, minHeavy: 1.1, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.5, minBand: 1.0, shadowTint: '#140e0c' });
   const { f1, INK, raw, layer, cel, mix, glow, id, DEFS, p2 } = S;
   const smooth = require('../../party/engine').smooth;
