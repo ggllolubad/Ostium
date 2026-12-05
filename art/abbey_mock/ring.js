@@ -13,15 +13,15 @@ const { rng } = require('../party/engine');
 const W = 1600, H = 1000, FL = 760, NEAR = 0.4;
 const D2R = Math.PI / 180;
 // the houses round the yard: [key, azimuth (deg, 0 = north, + clockwise seen from above), radius m]
-const RING = [['church', 0, 21], ['sacristy', 37, 15.5], ['chapter', 66, 15.5], ['guesthouse', 101, 15.5], ['infirmarium', 139, 15.5],
-  ['smithy', -139, 15.5], ['almonry', -105, 15.5], ['cellarium', -73, 15.5], ['scriptorium', -42, 15.5]];
-const DEPTH = { church: 12 };   // the church stands into the wall's line, not through it
-const WR = 25, WT = 1.6, WH = 6, GATE = 180, GATE_W = 9;
+const RING = [['church', 0, 18], ['sacristy', 38, 15.5], ['chapter', 66, 15.5], ['guesthouse', 101, 15.5], ['infirmarium', 139, 15.5],
+  ['smithy', -139, 15.5], ['almonry', -104, 15.5], ['cellarium', -72, 15.5], ['scriptorium', -42, 15.5]];
+const WR = 33, WT = 1.6, WH = 6, GATE = 180, GATE_W = 14;
+const Town3D = require('./town3d');
 // fixed scatter: stars, cloud bands, trees outside the wall, brothers in the yard
 const r0 = rng(4242);
 const STARS = Array.from({ length: 320 }, () => [r0() * Math.PI * 2, 0.06 + Math.pow(r0(), 0.8) * 1.1, 0.5 + r0() * 1.1, 0.3 + r0() * 0.6]);
 const CLOUDS = Array.from({ length: 16 }, () => [r0() * Math.PI * 2, 0.05 + r0() * 0.28, 0.12 + r0() * 0.22, r0()]);
-const TREES = []; while (TREES.length < 70) { const a = r0() * 360, r = 29 + r0() * 70; if (Math.abs(((a - 180 + 540) % 360) - 180) < 7) continue; TREES.push([a, r, 6 + r0() * 6, r0()]); }
+const TREES = []; while (TREES.length < 70) { const a = r0() * 360, r = 39 + r0() * 70; if (Math.abs(((a - 180 + 540) % 360) - 180) < 7) continue; TREES.push([a, r, 6 + r0() * 6, r0()]); }
 const MONKS = [[-20, 9.5, '#3a3430'], [82, 9, '#4a3e30'], [160, 9, '#3a3430'], [-155, 8, '#5a4a3a']];
 // yews and carts in the gaps between the houses, so the ring reads as one town
 const YEWS = [[-52, 16.5], [48, 16.5], [82, 16.8], [-84, 16.8], [158, 17], [-158, 17], [119, 18], [-119, 18]];
@@ -32,31 +32,17 @@ const lerp = (a, b, t) => a + (b - a) * t;
 function camera(shot, i) {
   if (shot === 'descent') {   // 5 s: from high over the road outside the gate down onto the church door
     const t = i / 149, a = ease(t);
-    const cz = lerp(-68, 10, a), E = Math.exp(lerp(Math.log(86), Math.log(3), a));
-    const ty = lerp(0, 4, a), tz = lerp(0, 21, a);
+    const cz = lerp(-80, 7, a), E = Math.exp(lerp(Math.log(100), Math.log(3), a));
+    const ty = lerp(0, 4, a), tz = lerp(0, 18, a);
     return { cx: 0, cz, E, HZ: 500 - FL * (E - ty) / (tz - cz), th: 0, cloud: Math.max(0, 1 - t / 0.32) };
   }
   if (shot === 'pullback') {   // 3 s: back from the door to the middle of the yard, the church rising into view
     const a = ease(i / 89);
-    return { cx: 0, cz: lerp(10, 0, a), E: lerp(3, 2.4, a), HZ: lerp(569, 600, a), th: 0, cloud: 0 };
+    return { cx: 0, cz: lerp(7, 0, a), E: lerp(3, 2.4, a), HZ: lerp(569, 600, a), th: 0, cloud: 0 };
   }
   // turn, 14 s: all the way round, to the right, settling on the church again
   const a = ease(i / 419);
   return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: a * Math.PI * 2, cloud: 0 };
-}
-
-function gateElev(EL, K) {
-  const S = EL.S, w = GATE_W * S, h = 7.4 * S, { f1, INK } = K;
-  let s = EL.stone([[0, 0], [w, 0], [w, -h], [0, -h]], 0, -h, w, 0, '#5e626c');
-  for (let x = 0; x < w - 0.3 * S; x += 1.4 * S) s += EL.rect(x, -h, x + 0.8 * S, -h - 0.9 * S, '#5e626c', 1.8);
-  const cx = w / 2, aw = 3.6 * S, ah = 4.8 * S;
-  const arch = [[cx - aw / 2, 0], [cx - aw / 2, -ah + aw / 2], ...Array.from({ length: 11 }, (_, k) => { const a = Math.PI + Math.PI * k / 10; return [cx + Math.cos(a) * aw / 2, -ah + aw / 2 + Math.sin(a) * aw / 2]; }), [cx + aw / 2, -ah + aw / 2], [cx + aw / 2, 0]];
-  s += `<path d="${EL.P2(arch)}" fill="${K.lin(0, -ah, 0, 0, [[0, '#0e1220'], [1, '#2a2c34']])}" stroke="${INK}" stroke-width="3"/>`;
-  for (let k = 0; k < 9; k++) s += EL.ln(cx - aw / 2 + 0.2 * S + k * 0.4 * S, -ah + 0.3 * S, cx - aw / 2 + 0.2 * S + k * 0.4 * S, -ah * 0.62, 2.4, '#2a2a30');   // the portcullis, drawn up
-  s += EL.ln(cx - aw / 2, -ah * 0.62, cx + aw / 2, -ah * 0.62, 3, '#2a2a30');
-  for (const x of [cx - aw / 2 - 0.9 * S, cx + aw / 2 + 0.9 * S]) s += EL.lantern(x, -2.6 * S);
-  s += `<path d="M${f1(cx - 0.6 * S)} ${f1(-h + 0.4 * S)} L${f1(cx + 0.6 * S)} ${f1(-h + 0.4 * S)} L${f1(cx + 0.6 * S)} ${f1(-h + 2.6 * S)} L${f1(cx)} ${f1(-h + 2.1 * S)} L${f1(cx - 0.6 * S)} ${f1(-h + 2.6 * S)} Z" fill="#7a2228" stroke="${INK}" stroke-width="2"/>`;
-  return { w, h, rise: 0, front: 'gable', d: 3.2 * S, wall: '#5e626c', roof: '#5e626c', svg: s, door: [cx, aw] };
 }
 
 function frame(shot, i) {
@@ -65,7 +51,7 @@ function frame(shot, i) {
   const EL = Elev(K);
   const { raw, mix, lin, rad, blur, f1, INK } = K;
   // every elevation, every frame, in the same order (their random stonework stays put)
-  const B = {}; for (const [k] of RING) B[k] = EL.B[k](); B.gate = gateElev(EL, K); B.well = EL.B.well();
+  const T = Town3D(K, { ...cam, FL }, EL.EM);
   const cs = Math.cos(th), sn = Math.sin(th);
   const toCam = (X, Z) => { const dx = X - cx, dz = Z - cz; return [dx * cs - dz * sn, dx * sn + dz * cs]; };
   const W2C = ([X, Y, Z]) => { const [x, z] = toCam(X, Z); return [x, Y, z]; };
@@ -134,22 +120,14 @@ function frame(shot, i) {
       if (k % 2 === 0) { const m = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ix1, WH + 0.9, iz1], [ix0, WH + 0.9, iz0]]); if (m) s += shadeFace(m, '#565a64', 0.2); }
       return s; } });
   }
-  // the houses and the gate
-  const place = (k, az, r) => {
-    const [X, Z] = polar(az, r), yaw = -az * D2R + th, [xc, zc] = toCam(X, Z), b = B[k];
-    const m = 1 / EL.S, w = b.w * m, d = (DEPTH[k] || b.d * m), n = [Math.sin(yaw), -Math.cos(yaw)], u = [Math.cos(yaw), Math.sin(yaw)];
-    const corners = [[-w / 2, 0], [w / 2, 0], [-w / 2, d], [w / 2, d]].map(([s_, t]) => [xc + u[0] * s_ - n[0] * t, zc + u[1] * s_ - n[1] * t]);
-    if (corners.some(c => c[1] < NEAR + 0.4)) return;
-    const sx = corners.map(c => W / 2 + FL * c[0] / c[1]); if (Math.max(...sx) < -100 || Math.min(...sx) > W + 100) return;
-    items.push({ d: dist(X, Z) + (k === 'gate' ? 1 : 0), draw: () => {
-      const r3 = EL.building3d(b, xc, zc, yaw, DEPTH[k] ? { d: DEPTH[k] * EL.S } : {});
-      let s = r3.svg;
-      if (r3.door) { const sc = FL / zc; s += `<ellipse cx="${f1(r3.door[0])}" cy="${f1(r3.door[1])}" rx="${f1(2.6 * sc)}" ry="${f1(0.8 * sc)}" fill="${rad(r3.door[0], r3.door[1], 2.6 * sc, [[0, '#ffb860', 0.4], [1, '#ffb860', 0]])}"/>`; }
-      if (k !== 'gate' && !r3.back) LAYOUT.plaques.push({ key: k, x: r3.top[0], y: r3.top[1], z: zc });
-      return s; } });
-  };
-  for (const [k, az, r] of RING) place(k, az, r);
-  place('gate', GATE, WR + WT / 2 - 0.4);
+  // the houses, the gate, the well and the stone: true solids, every unit sorted on its own
+  const houses = [...RING.map(([k, az, r]) => [k, T.B[k](az, r)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['well', T.B.well(119, 10.5)], ['memorial', T.B.memorial(-119, 10.5)]];
+  for (const [k, H_] of houses) {
+    const b = H_.b;
+    for (const u of b.units) { const wc = b.W(u.c), c = toCam(wc[0], wc[2]); if (c[1] < -12 || (c[1] > 0 && Math.abs(c[0] / c[1]) > 3.2 && c[1] < 40)) continue;
+      items.push({ d: dist(wc[0], wc[2]) + Math.hypot(0, wc[1] - E) * 0.0 + u.bias, draw: u.draw }); }
+    if (H_.top && k !== 'gate') { const front = b.Wd([0, 0, -1]), o = b.O; if ((cx - o[0]) * front[0] + (cz - o[2]) * front[2] > 0) { const p = T.ptW(b.W([0, H_.top, 0])); if (p) LAYOUT.plaques.push({ key: k, x: p[0], y: p[1], z: toCam(o[0], o[2])[1] }); } }
+  }
   // billboards: trees outside, brothers, lantern posts at the doors, candles down the church path, the well and the stone
   const bill = (X, Z, fn, zmin = NEAR + 0.5) => { const [x, z] = toCam(X, Z); if (z < zmin) return; const p = K.S.P(x, 0, z); if (p[0] < -300 || p[0] > W + 300) return; items.push({ d: dist(X, Z), draw: () => fn(p, FL / z) }); };
   for (const [az, r, h, k] of TREES) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(p[1] - h * 0.4 * s)}" stroke="#1a1410" stroke-width="${f1(0.4 * s)}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] - h * 0.62 * s)}" rx="${f1(h * 0.28 * s)}" ry="${f1(h * 0.4 * s)}" fill="${mix('#1a2620', '#2a3a2e', k)}" stroke="${INK}" stroke-width="1.4"/>`, 14); }
@@ -158,9 +136,7 @@ function frame(shot, i) {
   for (const [az, r, col] of MONKS) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => { const q = s * 1.7 / 50; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(11 * q)}" ry="${f1(3 * q)}" fill="#000" opacity="0.4"/><path d="M${f1(p[0] - 9 * q)} ${f1(p[1])} C${f1(p[0] - 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] - 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] - 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] - 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] + 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] + 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] + 9 * q)} ${f1(p[1])} Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/>`; }); }
   for (const [k, az, r] of DOORS) { const a = az * D2R, [X0, Z0] = polar(az, r - 2.6), X = X0 + Math.cos(a) * 2.2, Z = Z0 - Math.sin(a) * 2.2;
     bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
-  for (let z = 4; z < 19.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
-  { const [X, Z] = polar(119, 10.5); bill(X, Z, (p, s) => `<g transform="translate(${f1(p[0] - 0.9 * s)} ${f1(p[1])}) scale(${f1(s / 40)})">${B.well.svg}</g>`); }
-  { const [X, Z] = polar(-119, 10.5); bill(X, Z, (p, s) => `<path d="M${f1(p[0] - 0.5 * s)} ${f1(p[1])} L${f1(p[0] - 0.45 * s)} ${f1(p[1] - 1.5 * s)} Q${f1(p[0])} ${f1(p[1] - 1.9 * s)} ${f1(p[0] + 0.45 * s)} ${f1(p[1] - 1.5 * s)} L${f1(p[0] + 0.5 * s)} ${f1(p[1])} Z" fill="#7a7e86" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(p[0] - 0.2 * s)} ${f1(p[1] - 1.15 * s)} l${f1(0.4 * s)} 0 M${f1(p[0])} ${f1(p[1] - 1.4 * s)} l0 ${f1(0.6 * s)}" stroke="${INK}" stroke-width="1.4"/>`); }
+  for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
   for (const it of items.sort((a, b) => b.d - a.d)) raw(it.draw());
 
   // ---- the night: the near ground darker, the edges of the frame falling away; cloud as the camera drops through it
