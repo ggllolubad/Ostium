@@ -1,0 +1,145 @@
+"""The vortex cover, composed (Cole, 2026-12-05: posed figures caught mid-action, real cards from the game).
+    python3 art/cover/paint/vortex.py <storm.png from c_vortex.js at 1260x1000> <rig dir from rig_hi.js> <cards dir
+    from tests/card_shots.gd> <out.png>
+The party drives in from the left toward the door; the rulers come down on them from the right. Every figure is the
+game's own rig in a key of one of its own attacks (pose.py), rim-lit from the door, the ones further back sunk into the
+storm's haze. The deck whirls round the door: real cards, some behind the figures and some in front, the fastest
+smeared along their path.
+"""
+import math, os, sys
+import numpy as np
+from PIL import Image, ImageChops, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pose import pose, motion_key
+from titles import vortex_title, WW, HH
+
+DOOR = (630, 400)   # the light, in 2x px
+# the haze the far figures sink into, per storm palette (c_vortex.js PALETTE)
+HAZES = {"ember": [150, 60, 70], "dusk": [90, 80, 70], "storm": [80, 100, 130], "venom": [80, 100, 60], "ink": [110, 85, 60]}
+HAZE = np.array(HAZES.get(os.environ.get("PALETTE", "ember"), HAZES["ember"]), np.float32)
+
+
+def rim(fig, at, strength=1.0, col=(255, 214, 150), w=5):
+    """A rim of the door's light on the side of fig facing it (fig placed with its top-left at `at`)."""
+    a = np.asarray(fig.getchannel("A"), np.float32) / 255
+    cx, cy = at[0] + fig.width / 2, at[1] + fig.height / 2
+    dx, dy = DOOR[0] - cx, DOOR[1] - cy
+    L = math.hypot(dx, dy) or 1
+    ox, oy = int(round(-dx / L * w)), int(round(-dy / L * w))
+    sh = np.roll(np.roll(a, oy, 0), ox, 1)
+    e = np.clip(a - sh, 0, 1)
+    e = np.asarray(Image.fromarray((e * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255
+    rgb = np.asarray(fig.convert("RGB"), np.float32)
+    rgb = rgb + e[..., None] * np.array(col, np.float32) * strength
+    out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
+    out.putalpha(fig.getchannel("A"))
+    return out
+
+
+def haze(fig, k, dark=0.0):
+    rgb = np.asarray(fig.convert("RGB"), np.float32)
+    rgb = rgb * (1 - k) + HAZE * k
+    rgb *= 1 - dark
+    out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
+    out.putalpha(fig.getchannel("A"))
+    return out
+
+
+def place(base, rig_dir, key, foot, h, flip=False, rot=0, extra=None, k_haze=0.0, dark=0.0, rim_k=1.0, rim_w=5, skip=(), shadow=True):
+    fig, g = pose(rig_dir, key, extra, skip=skip)
+    s = h / fig.height
+    fig = fig.resize((max(1, int(fig.width * s)), max(1, int(fig.height * s))), Image.LANCZOS)
+    g = (g[0] * s, g[1] * s)
+    if flip:
+        fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
+        g = (fig.width - g[0], g[1])
+    if rot:
+        big = Image.new("RGBA", (fig.width * 2, fig.height * 2), (0, 0, 0, 0))
+        big.paste(fig, (fig.width // 2, fig.height // 2))
+        cg = (g[0] + fig.width // 2, g[1] + fig.height // 2)
+        big = big.rotate(-rot, resample=Image.BICUBIC, center=cg)
+        bb = big.getbbox()
+        fig = big.crop(bb)
+        g = (cg[0] - bb[0], cg[1] - bb[1])
+    at = (int(foot[0] - g[0]), int(foot[1] - g[1]))
+    if k_haze or dark:
+        fig = haze(fig, k_haze, dark)
+    fig = rim(fig, at, rim_k, w=rim_w)
+    # a contact shadow of the figure's own shape, thrown down and away from the door
+    if shadow:
+        sh = Image.new("RGBA", fig.size, (12, 4, 10, 0))
+        sh.putalpha(fig.getchannel("A").point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(10)))
+        base.alpha_composite(sh, (at[0] - 10, at[1] + 8))
+    base.alpha_composite(fig, at)
+
+
+def card(base, path, c, h, rot, blur_len=0, glow=True):
+    im = Image.open(path).convert("RGBA")
+    im = im.crop(im.getbbox())
+    s = h / im.height
+    im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+    im = im.rotate(-rot, resample=Image.BICUBIC, expand=True)
+    at = (int(c[0] - im.width / 2), int(c[1] - im.height / 2))
+    if glow:
+        g = Image.new("RGBA", im.size, (255, 200, 110, 0))
+        g.putalpha(im.getchannel("A").point(lambda v: int(v * 0.6)).filter(ImageFilter.GaussianBlur(14)))
+        base.alpha_composite(g, at)
+    if blur_len:   # smeared along its path round the door (tangent to the whirl)
+        dx, dy = c[0] - DOOR[0], c[1] - DOOR[1]
+        L = math.hypot(dx, dy) or 1
+        tx, ty = -dy / L, dx / L
+        for k in range(6, 0, -1):
+            ghost = im.copy()
+            ghost.putalpha(im.getchannel("A").point(lambda v, k=k: int(v * 0.1 * (7 - k) / 6)))
+            base.alpha_composite(ghost, (int(at[0] - tx * blur_len * k / 6), int(at[1] - ty * blur_len * k / 6)))
+    base.alpha_composite(im, at)
+
+
+def main(storm, rigs, cards, out):
+    base = Image.open(storm).convert("RGBA")
+    assert base.size == (WW, HH), base.size
+    R = lambda k: os.path.join(rigs, k)
+    C = lambda k: os.path.join(cards, k + ".png")
+    # far: cards deep in the whirl, the Shattered God bursting apart above the right, the Aurora Moth
+    card(base, C("el_spark_shower"), (470, 140), 150, -24, blur_len=60)
+    card(base, C("deaths_ledger"), (820, 110), 140, 30, blur_len=50)
+    place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (1110, 700), 640, k_haze=0.22, rim_k=0.8)
+    # the Aurora Moth swooping down out of the whirl on the left, wings thrown wide
+    place(base, R("aurora_moth"), None, (250, 560), 440, rot=-28, extra={"wing_fn": -18, "wing_ff": -14, "wing_hn": 10, "wing_hf": 8}, k_haze=0.18, rim_k=0.9, skip=("root",), shadow=False)
+    card(base, C("du_final_judgment"), (330, 250), 170, -40, blur_len=80)
+    # mid: the Hexweaver and the Elementalist behind the line, the Anvil Titan's hammer going up
+    place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (70, 930), 420, k_haze=0.15, dark=0.1, rot=4)
+    place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (580, 940), 480, k_haze=0.08, rot=3)
+    place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (1090, 1090), 700, rot=-6, rim_k=1.1, rim_w=6)
+    card(base, C("bw_vengeance"), (930, 230), 190, 18, blur_len=90)
+    # near: the Duelist lunging at the Titan, the Bulwark driving his door in from the corner
+    place(base, R("duelist"), motion_key("hero_duelist", "thrust", i=1, amp=1.25), (770, 1050), 560, rot=6, rim_k=1.2)
+    place(base, R("bulwark"), motion_key("hero_bulwark", "door_bash", i=1, amp=1.3), (190, 1140), 640, rot=5, rim_k=1.2, rim_w=7)
+    # the nearest cards, flung past the camera
+    card(base, C("bw_mace_blow"), (1180, 70), 230, 38, blur_len=120)
+    card(base, C("evil_eye"), (110, 660), 190, -22, blur_len=110)
+    # embers streaking past in front of everything
+    rng = np.random.default_rng(3)
+    ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(ov)
+    for _ in range(90):
+        a = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(150, 900)
+        x, y = DOOR[0] + math.cos(a) * r * 1.2, DOOR[1] + math.sin(a) * r * 0.8
+        tx, ty = -math.sin(a), math.cos(a)
+        l = rng.uniform(8, 30)
+        d.line([(x, y), (x - tx * l, y - ty * l)], fill=(255, 210, 130, int(rng.uniform(120, 230))), width=int(rng.uniform(2, 4)))
+    base.alpha_composite(ov.filter(ImageFilter.GaussianBlur(0.8)))
+    # the edges sink into dark, the floor of the frame darkest
+    y, x = np.mgrid[0:HH, 0:WW].astype(np.float32)
+    v = np.sqrt(((x - WW / 2) / (WW * 0.62)) ** 2 + ((y - HH * 0.42) / (HH * 0.7)) ** 2)
+    k = 1 - 0.55 * np.clip(v - 0.45, 0, 1) ** 1.3
+    rgb = np.asarray(base.convert("RGB"), np.float32) * k[..., None]
+    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(out + ".bare.png")
+    vortex_title(out + ".bare.png", out)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])

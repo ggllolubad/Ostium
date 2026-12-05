@@ -3,39 +3,33 @@
 // whirl of fire, cards of the party's deck whirl out of it; the party bursts in from the lower left (the Bulwark huge in
 // the corner, shield up), the rulers loom in from the right and top (the Anvil Titan swinging, the Shattered God, the
 // Choir of Eyes). The title is set in the middle afterwards (title.py layout "vortex").
-// The figures are the game's own vector rigs (art/party), drawn at full resolution and rim-lit by the storm; the
-// background, door, cards and storm are new. Usage: node art/cover/paint/c_vortex.js <out.svg>
+// This script paints the storm and the door; vortex.py poses the game's own rigs from their motion keys, lays them and
+// real cards (tests/card_shots.gd) over it, and sets the title. Usage: node art/cover/paint/c_vortex.js <out.svg>
 'use strict';
 const K = require('./kit')(6060);
 const { W, H, R, raw, cel, mix, fill, ink, line, lin, rad, blur, motes, vignette, rimmed, card, glow, smooth, f1, INK, DEFS } = K;
 const P = K.P;
 const PARTY = require('path').join(__dirname, '../../party');
 
-// ---- a figure from the game's rigs, its ids made unique, placed with its feet (or centre) at x, y, h px tall
-let nfig = 0;
-function figure(mod, key, x, y, h, o = {}) {
-  const D = require(PARTY + '/' + mod);
-  const e = D.heroes.find(q => q.key === key);
-  const fw = e.w || 600, fh = e.h || 820;
-  const s = e.build().svg();
-  const tag = 'f' + (nfig++) + '_';
-  const fix = t => t.replace(/id="([^"]+)"/g, `id="${tag}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${tag}$1)`).replace(/href="#([^"]+)"/g, `href="#${tag}$1"`);
-  DEFS.push(fix(s.defs));
-  const flip = (e.flip ? -1 : 1) * (o.flip ? -1 : 1);
-  const sc = h / fh;
-  const body = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${o.rot || 0}) scale(${f1(sc * flip * 1000) / 1000} ${f1(sc * 1000) / 1000}) translate(${-fw / 2} ${-fh * (o.anchor ?? 1)})">${fix(s.body)}</g>`;
-  return rimmed(body, { lx: o.lx ?? 1, ly: o.ly ?? -0.4, col: o.rim || '#ffb060', w: o.rimW || 2.2, soft: 0.7, op: 0.95 });
-}
-
 // ---- the storm: deep violet at the corners, fire round the door, bands of cloud whirling about it
 const CX = 330, CY = 200;
-raw(`<rect width="${W}" height="${H}" fill="${rad(CX, CY, 520, [[0, '#ffe9b0'], [0.12, '#ffb24a'], [0.3, '#e0582a'], [0.55, '#7a1e3a'], [0.8, '#2a1238'], [1, '#120a1c']])}"/>`);
+// the storm's palette (Cole, 2026-12-05: options for the sky's colour): the ramp from the door's light out to the
+// corners, the two band colours near and far, the dark of the bands, the frame's foot
+const PALETTES = {
+  ember: { ramp: ['#ffe9b0', '#ffb24a', '#e0582a', '#7a1e3a', '#2a1238', '#120a1c'], near: ['#fff0c0', '#ff8a3a'], far: ['#a02a3a', '#3a1a4a'], dark: '#1a0818', foot: '#140814' },
+  dusk: { ramp: ['#fff0c8', '#f4c060', '#b8702a', '#3e3a3a', '#1a2430', '#0a0e14'], near: ['#fff4d0', '#f0a040'], far: ['#5a4a3a', '#1e2a36'], dark: '#0a0e14', foot: '#0a0c10' },
+  storm: { ramp: ['#f4f8ff', '#c8daf0', '#6a8ab0', '#2a3a5a', '#141c30', '#080a14'], near: ['#ffffff', '#a8c4e8'], far: ['#3a5070', '#161e36'], dark: '#080a18', foot: '#080a14' },
+  venom: { ramp: ['#f8ffd0', '#d8e080', '#7a9a3a', '#2a3a22', '#141c14', '#080a08'], near: ['#fcffe0', '#c8d860'], far: ['#3a5a2a', '#1a2a1e'], dark: '#0a120a', foot: '#080c08' },
+  ink: { ramp: ['#fff4dc', '#e8c890', '#9a7448', '#4a3424', '#22180e', '#0c0806'], near: ['#fff6e0', '#d8a868'], far: ['#5a4030', '#2a1c12'], dark: '#120a06', foot: '#0c0806' },
+};
+const PAL = PALETTES[process.env.PALETTE || 'ember'];
+raw(`<rect width="${W}" height="${H}" fill="${rad(CX, CY, 520, [0, 0.12, 0.3, 0.55, 0.8, 1].map((o, i) => [o, PAL.ramp[i]]))}"/>`);
 raw(`<g filter="${blur(2.2)}">`);
 for (let i = 0; i < 140; i++) {   // whirling bands: arcs round the door, thick and soft
   const r = 40 + Math.pow(R(), 0.8) * 420, a0 = R() * Math.PI * 2, len = 0.4 + R() * 1.1, w = 4 + R() * 18 * (r / 300);
   const pts = []; for (let k = 0; k <= 12; k++) { const a = a0 + len * k / 12, rr = r * (1 - 0.18 * k / 12); pts.push([CX + Math.cos(a) * rr * 1.25, CY + Math.sin(a) * rr * 0.8]); }
-  const t = r / 460, col = mix(mix('#fff0c0', '#ff8a3a', Math.min(1, t * 2.2)), mix('#a02a3a', '#3a1a4a', Math.max(0, t * 1.6 - 0.6)), Math.min(1, t * 1.4));
-  raw(`<path d="${smooth(pts, false, 0.8)}" stroke="${R() < 0.45 ? mix(col, '#1a0818', 0.6) : mix(col, '#fff4d0', 0.25)}" stroke-width="${f1(w * 1.4)}" fill="none" stroke-linecap="round" opacity="${f1(0.45 + R() * 0.45)}"/>`);
+  const t = r / 460, col = mix(mix(PAL.near[0], PAL.near[1], Math.min(1, t * 2.2)), mix(PAL.far[0], PAL.far[1], Math.max(0, t * 1.6 - 0.6)), Math.min(1, t * 1.4));
+  raw(`<path d="${smooth(pts, false, 0.8)}" stroke="${R() < 0.45 ? mix(col, PAL.dark, 0.6) : mix(col, '#fff4d0', 0.25)}" stroke-width="${f1(w * 1.4)}" fill="none" stroke-linecap="round" opacity="${f1(0.45 + R() * 0.45)}"/>`);
 }
 raw(`</g>`);
 // ink lines over the cloud, the game's hatching, whirling too
@@ -60,27 +54,13 @@ for (const sd of [-1, 1]) { const xj = CX + sd * dw, xg = CX + sd * (dw - 18);
   raw(line([xg, dApex + 64], [xg, H], 2.4, '#fff0c8', 0.9)); }
 raw(K.rays(CX, CY + 10, 0, Math.PI * 2, 40, 560, '#fff4d0', 0.1));
 
-// ---- the deck, whirling out of the door
-const cards = [[150, 70, 44, -38, 'blade'], [96, 190, 38, 24, 'shield'], [520, 60, 46, 32, 'flame'], [470, 170, 32, -18, 'eye'], [214, 150, 30, 58, 'needle'], [600, 250, 36, -50, 'blade'], [250, 30, 28, -12, 'flame'], [404, 40, 26, 70, 'shield'], [36, 90, 30, -60, 'eye']];
-for (const [x, y, w, r, em] of cards) raw(card(x, y, w, r, em, { glow: '#ffd27a', ground: ['#4a3a30', '#3a2418', '#2a2238'][Math.floor(R() * 3)] }));
 // shards of stone and embers whirling with them
 for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, r = 60 + R() * 300, x = CX + Math.cos(a) * r * 1.25, y = CY + Math.sin(a) * r * 0.8, s = 3 + R() * 7;
   raw(`<path d="M${f1(x)} ${f1(y - s)} L${f1(x + s * 0.8)} ${f1(y)} L${f1(x + s * 0.2)} ${f1(y + s * 0.7)} L${f1(x - s * 0.7)} ${f1(y + s * 0.1)} Z" fill="#3a2a2a" stroke="${INK}" stroke-width="0.8" transform="rotate(${f1(R() * 360)} ${f1(x)} ${f1(y)})"/>`); }
 raw(motes(160, 0, 0, W, H, '#ffd890', 1.6, 0.85));
 
-// ---- the rulers, looming in from the right and the top
-raw(figure('worlds/world_XV', 'shattered_god', 552, 340, 330, { lx: -1, ly: 0.3, rim: '#ffb060', rimW: 2.4, rot: -4 }));   // the Shattered God rising behind the right side
-raw(figure('worlds/world_XV', 'choir_of_eyes', 96, 196, 210, { lx: 1, ly: 0.3, rim: '#ff9a50', rot: 8 }));
-raw(figure('worlds/world_V', 'anvil_titan', 566, 560, 350, { lx: -1, ly: -0.2, rim: '#ffc070', rimW: 3, rot: -4 }));
-
-// ---- the party, bursting in from the lower left
-raw(figure('dirAC', 'elementalist', 282, 566, 290, { lx: 1, ly: -0.5, rim: '#ffd090' }));
-raw(figure('dirAC', 'duelist', 392, 574, 260, { lx: 1, ly: -0.4, rim: '#ffd090' }));
-raw(figure('dirAC', 'bulwark', 44, 640, 520, { lx: 1, ly: -0.3, rim: '#ffd090', rimW: 3.2 }));
-
-raw(figure('dirAC2', 'hexweaver', 214, 536, 220, { lx: 1, ly: -0.5, rim: '#ffd090' }));
 // ---- fire at the edges of the frame, dark corners, a pool of shadow behind the title
-raw(`<ellipse cx="${CX}" cy="236" rx="210" ry="80" fill="#0a0508" opacity="0.4" filter="${blur(26)}"/>`);
-raw(`<rect y="${H - 120}" width="${W}" height="120" fill="${lin(0, H - 120, 0, H, [[0, '#140814', 0], [1, '#140814', 0.55]])}"/>`);
+// (the figures and the real cards are laid on in vortex.py)
+raw(`<rect y="${H - 120}" width="${W}" height="120" fill="${lin(0, H - 120, 0, H, [[0, PAL.foot, 0], [1, PAL.foot, 0.55]])}"/>`);
 raw(vignette(0.55, 0.42));
 K.write(process.argv[2]);

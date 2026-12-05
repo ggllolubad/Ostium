@@ -1,0 +1,34 @@
+extends SceneTree
+## Renders real cards, exactly as the game draws them, to transparent PNGs (for store art: art/cover/paint).
+## Usage: godot --path . --script res://tests/card_shots.gd -- <out dir> <scale> <card id> [<card id> ...]
+func _initialize() -> void:
+	SaveIO.dir = "user://test_saves"
+	var args := OS.get_cmdline_user_args()
+	var out: String = args[0]
+	var sc := float(args[1])
+	var ids := args.slice(2)
+	DirAccess.make_dir_recursive_absolute(out)
+	var m = load("res://scenes/main.tscn").instantiate()
+	root.add_child(m)
+	for k in 10:
+		await process_frame
+	m.visible = false
+	for cid in ids:
+		var vp := SubViewport.new()
+		vp.transparent_bg = true
+		var pad := 40.0
+		vp.size = Vector2i(int((UiCard.W + pad * 2) * sc), int((UiCard.H + pad * 2) * sc))
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		root.add_child(vp)
+		var cv := UiCard.new()
+		cv.setup(m, -1, -1, cid)
+		cv.reward_cb = func(): pass
+		cv.scale = Vector2(sc, sc)
+		cv.position = Vector2(pad, pad) * sc
+		vp.add_child(cv)
+		for k in 30:
+			await process_frame
+		vp.get_texture().get_image().save_png("%s/%s.png" % [out, cid])
+		print("card ", cid)
+		vp.queue_free()
+	quit()
