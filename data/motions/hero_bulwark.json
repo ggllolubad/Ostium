@@ -817,9 +817,9 @@
      4
     ],
     "b": {
-     "upperarm_n": -136.9,
-     "forearm_n": 103.7,
-     "hand_n": 95.0,
+     "upperarm_n": -126.9,
+     "forearm_n": 123.7,
+     "hand_n": 120.0,
      "head": -4,
      "door": 3
     }
@@ -843,9 +843,9 @@
      4
     ],
     "b": {
-     "upperarm_n": -136.9,
-     "forearm_n": 103.7,
-     "hand_n": 95.0,
+     "upperarm_n": -126.9,
+     "forearm_n": 123.7,
+     "hand_n": 120.0,
      "head": 4,
      "torso": -6,
      "door": 3

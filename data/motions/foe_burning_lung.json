@@ -111,5 +111,6 @@
   "The Tongue": "tongue",
   "Crushing Bulk": "tongue"
  },
- "sway": 0.3
+ "sway": 0.3,
+ "floor_rotate": false
 }

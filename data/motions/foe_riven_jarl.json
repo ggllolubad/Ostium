@@ -199,5 +199,6 @@
   "Shatter": "shatter",
   "Temper the Edge": "temper",
   "Hoarfrost Crown": "crown"
- }
+ },
+ "floor_rotate": false
 }

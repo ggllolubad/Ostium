@@ -577,14 +577,14 @@
     "b": {
      "torso": 8,
      "head": 3,
-     "upperarm_f": -170.1,
+     "upperarm_f": 189.9,
      "forearm_f": -114.9,
      "hand_f": 89.5,
      "hand_n": -12
     }
    },
    {
-    "t": 0.8,
+    "t": 0.9,
     "e": "io",
     "b": {
      "upperarm_f": 75,

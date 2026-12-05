@@ -568,13 +568,18 @@ func _floor_props(rig: BoneRig) -> void:
 		fix = clamp(fix, prev - 25.0, prev + 25.0)
 		_prop_fix[b] = fix
 		rig.angles[b] = a0 + fix
+	# only parts drawn standing on the floor (feet, a beast's legs, a base) lift the figure, and the lift eases in
+	# and out so it never pops; a raised part reaching the floor (a weapon's tip, a falling sailor) lifts nothing
+	var worst := 0.0
 	if String(act.get("name", "")) != "death" and set_d.get("floor_lift", true):
-		var worst := 0.0
 		for b in _prop_rest_low:
+			if rig.ground() - float(_prop_rest_low[b]) > 14.0:
+				continue
 			var lim2: float = max(ground_y, rig.offset.y + float(_prop_rest_low[b]) * rig.ds)
 			worst = max(worst, _low_of(rig, b) - lim2)
-		if worst > 0.5:
-			rig.offset.y -= worst
+	_lift = move_toward(_lift, max(0.0, worst), 3.0 * rig.ds + 0.25 * abs(worst - _lift))
+	if _lift > 0.01:
+		rig.offset.y -= _lift
 
 ## The lowest point of a bone's opaque art on screen, as posed now.
 func _low_of(rig: BoneRig, b: String) -> float:
@@ -584,6 +589,7 @@ func _low_of(rig: BoneRig, b: String) -> float:
 		low = max(low, (xf * (c as Vector2)).y)
 	return low
 
+var _lift := 0.0          # how far the floor is holding the whole figure up (eased)
 var _prop_fix := {}       # prop bone -> the turn the floor gave it last frame (so it eases, never flips)
 var _prop_rest_low := {}  # every bone with art -> the lowest point of its art as drawn (rig px)
 var _long_props := {}     # prop bone -> its art's far end at rest (rig px)

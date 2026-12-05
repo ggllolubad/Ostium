@@ -210,6 +210,14 @@ def duelist():
     # ---- round three (final reviews): the dagger lands clearly ahead of the chest, point forward and down
     d["dagger_stab"]["keys"][2]["b"].update(arm("duelist", "f", 10, 30, "dagger", 40))
     d["dagger_stab"]["keys"][3]["b"].update(arm("duelist", "f", 20, 45, "dagger", 55))
+    # keep each bone on the near side of its last key (no 350-degree unwinding), and return over the top unhurried
+    for i in range(3, len(d["dagger_stab"]["keys"])):
+        b, pb = d["dagger_stab"]["keys"][i]["b"], d["dagger_stab"]["keys"][i - 1]["b"]
+        for n in ("upperarm_f", "forearm_f", "hand_f"):
+            if n in b and n in pb:
+                while b[n] - pb[n] > 180: b[n] -= 360
+                while b[n] - pb[n] < -180: b[n] += 360
+    d["dagger_stab"]["keys"][-1]["t"] = 0.9
     save("duelist", d)
 
 
@@ -315,7 +323,7 @@ def bulwark():
                   "dodge": ["brace"]}
     d["hand"] = "hand_n"
     # ---- round three: the mace rises clear above the door's rim and comes down on it, never through the door
-    up_m, down_m = arm("bulwark", "n", -70, -95, "mace", -95), arm("bulwark", "n", -45, -40, "mace", 15)
+    up_m, down_m = arm("bulwark", "n", -70, -95, "mace", -95), arm("bulwark", "n", -35, -10, "mace", 70)
     for i, m in ((0, up_m), (1, down_m), (2, up_m), (3, down_m)):
         d["taunt"]["keys"][i]["b"].update(m)
     # the door shoved with its top leading, not its foot
@@ -784,13 +792,13 @@ def vessel():
     # the open hand: the palm pushed out at chest height with a step
     d["open_hand"] = clip(0.75, [
         K(0.32, "io", pel=[-6, 4], off=[-4, 0], b={"torso": -2, "forearm_f": -30, "hand_f": 20}),
-        K(0.48, "snap", pel=[14, 6], off=[24, 0], lean=2, b={"torso": 3, "head": 2, "forearm_f": 45, "hand_f": -45}),
-        K(0.72, "out", pel=[10, 4], off=[18, 0], lean=1, b={"torso": 2, "forearm_f": 40, "hand_f": -40}),
+        K(0.48, "snap", pel=[18, 6], off=[34, 0], lean=3, b={"torso": 4, "head": 2, "forearm_f": 40, "hand_f": -50}),
+        K(0.72, "out", pel=[14, 4], off=[28, 0], lean=2, b={"torso": 3, "forearm_f": 36, "hand_f": -46}),
     ], impact=0.48, release=0.48, plant=True, still=0.9, fx="light")
-    # halt: a step and the palm thrust up and out, the halo flaring
+    # halt: a step and the palm raised above the shoulder, facing the foe, the halo flaring
     d["halt"] = clip(0.8, [
-        K(0.3, "snap", pel=[6, 0], off=[10, 0], sq=1.02, b={"head": -6, "forearm_f": 30, "hand_f": -70, "nimbus": 10}),
-        K(0.75, "io", pel=[5, 0], off=[8, 0], sq=1.015, b={"head": -5, "forearm_f": 28, "hand_f": -66, "nimbus": 4}),
+        K(0.3, "snap", pel=[6, -2], off=[14, 0], sq=1.02, b={"head": -6, "forearm_f": 15, "hand_f": -65, "nimbus": 10}),
+        K(0.75, "io", pel=[5, -2], off=[12, 0], sq=1.015, b={"head": -5, "forearm_f": 13, "hand_f": -62, "nimbus": 4}),
     ], impact=0.32, release=0.3, plant=True, still=0.8, fx="hex")
     save("vessel", d)
 

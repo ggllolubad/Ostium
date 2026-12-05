@@ -296,6 +296,7 @@ if __name__ == "__main__":
     # rooted: seated on a throne, lying on a tail, growing from the floor. The body acts, the base never moves.
     for plan in ("humanoid", "coil", "mass", "beast"):
         sets[plan + "_rooted"] = scaled(copy.deepcopy(sets[plan]), lean=0.0, off=0.0)
+        sets[plan + "_rooted"]["floor_lift"] = False   # a base fixed to the world is never lifted off it
     for name, d in sets.items():
         d = copy.deepcopy(d)
         d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity

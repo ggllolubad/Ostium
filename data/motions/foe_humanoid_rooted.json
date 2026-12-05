@@ -749,6 +749,7 @@
   "still": 0.85,
   "fx": "buff"
  },
+ "floor_lift": false,
  "auto_dyn": true,
  "floor_props": true,
  "floor": [

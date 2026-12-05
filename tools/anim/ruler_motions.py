@@ -1277,6 +1277,7 @@ put(k, "pyre", clip(1.3, [
 # ------------------------------------------------------------------ round four: second review
 k = "burning_lung"   # the sac hangs off the jaw and the head: neither turns, the body swells and drives
 R[k]["sway"] = 0.3
+R[k]["floor_rotate"] = False   # the sac rests on the floor as drawn: turning it to clear the floor swings it aside
 put(k, "inhale", clip(1.2, [K(0.5, "io", sq=1.08), K(0.85, "io", sq=1.09)], impact=0.6, still=0.9, fx="buff"))
 put(k, "exhale", clip(1.1, [
     K(0.3, "out", sq=1.08, off=[-8, 0]),
@@ -1580,6 +1581,7 @@ put(k, "wave", clip(1.1, [
 ], impact=0.58, still=0.9, fx="quake"))
 
 k = "riven_jarl"   # the axe is long: a waist-high head would go through the floor, so it lands level and forward
+R[k]["floor_rotate"] = False   # turning the long axe off the floor swung its head round behind him
 put(k, "cleave", clip(1.15, [
     K(0.38, "out", b=A(k, ("f", -110, -130, "axe", -160), torso=-6, head=-5)),
     K(0.48, "lin", b=A(k, ("f", -112, -132, "axe", -162), torso=-6, head=-5)),
@@ -1620,8 +1622,8 @@ R[k]["grind"]["keys"][2]["e"] = "snap"
 # ------------------------------------------------------------------ round six
 k = "drowned_king"   # the sceptre is long and held near its head: raised, it is carried forward, never down his face
 put(k, "decree", clip(1.1, [
-    K(0.45, "io", b=A(k, ("f", -45, -60, "sceptre", 15), ("n", 40, -20), torso=-6, head=-12)),
-    K(0.75, "io", b=A(k, ("f", -47, -62, "sceptre", 13), ("n", 42, -22), torso=-6, head=-14)),
+    K(0.45, "io", b=A(k, ("f", -10, -25, "sceptre", -35), ("n", 40, -20), torso=-6, head=-12)),
+    K(0.75, "io", b=A(k, ("f", -12, -27, "sceptre", -37), ("n", 42, -22), torso=-6, head=-14)),
 ], impact=0.55, still=0.9, fx="hex_all"))
 put(k, "gorge", clip(1.1, [
     K(0.3, "io", b=A(k, ("n", 40, 20), torso=10, head=8)),
