@@ -155,9 +155,44 @@ function frame(i) {
      ['hanging', [-1.8, 2.82, 5.2], 95], ['onions', [-0.4, 2.82, 5.2], 96], ['hanging', [0.9, 2.82, 5.2], 97], ['onions', [2.0, 2.82, 3.45], 98], ['hanging', [-2.2, 2.82, 3.45], 99]]) {
     const c = T.toC(p3); if (c[2] < 0.6) continue; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, sd % 2 ? 1 : -1, 0, sd) : ''; } }); }
   for (const [x0, z0, sd] of [[2.45, 2.5, 1], [2.5, 3.35, 2], [2.0, 2.95, 3]]) unit(b, [prismN(x0, z0, 0.34 + (sd % 2) * 0.04, 10, 0, 0.82 + sd * 0.04, mats.wood, () => [x => x.line(x.umin - 1, 0.16, x.umax + 1, 0.16, 0.01, x.lw * 1.4, '#2a2a30') + x.line(x.umin - 1, x.vmax - 0.14, x.umax + 1, x.vmax - 0.14, 0.01, x.lw * 1.4, '#2a2a30')], M('#3a2a1a'))], []);
-  // the lantern hanging from the middle beam over the counter
-  unit(b, [box(LAMP[0] - 0.11, LAMP[0] + 0.11, LAMP[1] - 0.16, LAMP[1] + 0.12, LAMP[2] - 0.11, LAMP[2] + 0.11, M('#ffd890', { emit: true, tex: false }), {})], [], { post: () => { const p = T.ptW(LAMP), hk = T.ptW([LAMP[0], RH - 0.28, LAMP[2]]), top = T.ptW([LAMP[0], LAMP[1] + 0.12, LAMP[2]]); if (!p) return ''; const fl = 1 + 0.015 * Math.sin(cam.t * 2.1);
-    return (hk && top ? `<path d="M${f1(hk[0])} ${f1(hk[1])} L${f1(top[0])} ${f1(top[1])}" stroke="#2a2a2a" stroke-width="1.6"/>` : '') + `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(320 * fl)}" fill="${rad(p[0], p[1], 320 * fl, [[0, '#ffc070', 0.32], [0.4, '#ffb060', 0.1], [1, '#ffb060', 0]])}"/>`; } });
+  // the lantern hanging from the middle beam over the counter: a square iron lantern on a chain, horn panes glowing with
+  // the candle inside, iron straps at the corners and round the middle, a pyramid cap flared at the eave with a ring on
+  // top, a dished tray for a base; seen from below and in front, so the tray's underside and the cap's near slopes show
+  items.push({ d: dist(LAMP) - 0.05, draw: () => {
+    const hs = 0.085, y0 = LAMP[1] - 0.13, y1 = LAMP[1] + 0.07, P3 = (x, y, z) => T.ptW([LAMP[0] + x, y, LAMP[2] + z]), pm = T.pxmAt([LAMP[0], LAMP[1], LAMP[2]]), lw = Math.max(0.8, pm * 0.006);
+    const C4 = [[-hs, -hs], [hs, -hs], [hs, hs], [-hs, hs]], fl = 1 + 0.015 * Math.sin(cam.t * 2.1), iron = '#26262c', ironL = '#5a5a62';
+    const vis = (n, c) => (camW[0] - c[0]) * n[0] + (camW[1] - c[1]) * n[1] + (camW[2] - c[2]) * n[2] > 0;
+    const path = pts => { const q = pts.map(v => P3(...v)); return q.some(v => !v) ? null : 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z'; };
+    const ln = (a, b2, w, col, op = 1) => { const A = P3(...a), Bq = P3(...b2); return A && Bq ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(Bq[0])} ${f1(Bq[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };
+    const c = P3(0, (y0 + y1) / 2, 0), hk = T.ptW([LAMP[0], RH - 0.28, LAMP[2]]), rg = P3(0, y1 + 0.17, 0); if (!c) return '';
+    let o = `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(320 * fl)}" fill="${rad(c[0], c[1], 320 * fl, [[0, '#ffc070', 0.3], [0.4, '#ffb060', 0.09], [1, '#ffb060', 0]])}"/>`;
+    // the chain, link by link, from the beam's hook to the ring
+    if (hk && rg) { const n = Math.max(4, Math.round(Math.hypot(hk[0] - rg[0], hk[1] - rg[1]) / (pm * 0.035))); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = hk[0] + (rg[0] - hk[0]) * t, y = hk[1] + (rg[1] - hk[1]) * t, L2 = Math.hypot(hk[0] - rg[0], hk[1] - rg[1]) / n * 0.62;
+      o += k % 2 ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(Math.max(0.8, L2 * 0.18))}" ry="${f1(L2)}" fill="none" stroke="${iron}" stroke-width="${f1(lw * 1.4)}"/>` : `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(L2 * 0.5)}" ry="${f1(L2)}" fill="none" stroke="${iron}" stroke-width="${f1(lw * 1.4)}"/>`; } }
+    // the far panes, dimmer, then the candle, then the near panes over it
+    const sides = C4.map((a, k) => { const b2 = C4[(k + 1) % 4], n = [(a[1] + b2[1]) / 2 / hs, 0, ...[]], nn = [((a[0] + b2[0]) / 2) / hs, 0, ((a[1] + b2[1]) / 2) / hs], cc = [LAMP[0] + (a[0] + b2[0]) / 2, (y0 + y1) / 2, LAMP[2] + (a[1] + b2[1]) / 2]; return { a, b2, nn, front: vis(nn, cc) }; });
+    const pane = (sd, dim) => { const d = path([[sd.a[0], y0, sd.a[1]], [sd.b2[0], y0, sd.b2[1]], [sd.b2[0], y1, sd.b2[1]], [sd.a[0], y1, sd.a[1]]]); if (!d) return '';
+      const m = P3((sd.a[0] + sd.b2[0]) / 2, (y0 + y1) / 2, (sd.a[1] + sd.b2[1]) / 2);
+      return `<path d="${d}" fill="${dim ? '#c8803a' : rad(m[0], m[1], pm * 0.12, [[0, '#fff0c0'], [0.55, '#ffc060'], [1, '#d08030']])}" opacity="${dim ? 0.8 : 0.8}"/>` + `<path d="${d}" fill="url(#mottle)" opacity="0.35"/>`; };
+    for (const sd of sides) if (!sd.front) o += pane(sd, true);
+    { const cb = P3(0, y0 + 0.012, 0), ct = P3(0, y0 + 0.07, 0); if (cb && ct) { const w = pm * 0.016; o += `<rect x="${f1(cb[0] - w)}" y="${f1(ct[1])}" width="${f1(w * 2)}" height="${f1(cb[1] - ct[1])}" fill="#f0e4c4"/><ellipse cx="${f1(ct[0])}" cy="${f1(ct[1] - pm * 0.018)}" rx="${f1(pm * 0.009)}" ry="${f1(pm * 0.022 * fl)}" fill="#fff8d8"/>`; } }
+    for (const sd of sides) if (sd.front) o += pane(sd, false);
+    // iron: corner straps, the bands at top, middle and foot, a cross on each near pane
+    for (const [x, z] of C4) o += ln([x, y0 - 0.005, z], [x, y1 + 0.005, z], lw * 3.2, iron);
+    for (const y of [y0, (y0 + y1) / 2 + 0.012, y1]) for (const sd of sides) if (sd.front || y === y1) o += ln([sd.a[0], y, sd.a[1]], [sd.b2[0], y, sd.b2[1]], lw * (y === (y0 + y1) / 2 + 0.012 ? 1.6 : 2.6), iron);
+    for (const sd of sides) if (sd.front) { const mx = (sd.a[0] + sd.b2[0]) / 2, mz = (sd.a[1] + sd.b2[1]) / 2; o += ln([mx, y0, mz], [mx, y1, mz], lw * 1.3, iron, 0.9); }
+    for (const [x, z] of C4) { const pq = P3(x, y1 + 0.004, z); if (pq) o += `<circle cx="${f1(pq[0])}" cy="${f1(pq[1])}" r="${f1(lw * 1.6)}" fill="${ironL}" stroke="${iron}" stroke-width="${f1(lw * 0.6)}"/>`; }
+    // the cap: flared eave, its underside dark, the near slopes catching the candle's light from the vents
+    const eh = hs * 1.22, ye = y1 + 0.012, ap = [0, y1 + 0.14, 0], E4 = [[-eh, -eh], [eh, -eh], [eh, eh], [-eh, eh]];
+    { const d = path(E4.map(([x, z]) => [x, ye, z])); if (d) o += `<path d="${d}" fill="#3a2a20" stroke="${iron}" stroke-width="${f1(lw)}"/>`; }   // the eave's underside, warmed by the panes
+    for (let k = 0; k < 4; k++) { const a = E4[k], b2 = E4[(k + 1) % 4], mid = [(a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2], nn = [mid[0], 0.9 * eh, mid[1]], cc = [LAMP[0] + mid[0] * 0.6, ye + 0.05, LAMP[2] + mid[1] * 0.6];
+      if (!vis(nn, cc)) continue; const d = path([[a[0], ye, a[1]], [b2[0], ye, b2[1]], ap]); if (d) o += `<path d="${d}" fill="${k === 0 ? '#3a3a42' : '#2e2e36'}" stroke="${INK}" stroke-width="${f1(lw * 1.2)}" stroke-linejoin="round"/>` + ln([mid[0] * 0.9, ye + 0.01, mid[1] * 0.9], [mid[0] * 0.35, ye + 0.09, mid[1] * 0.35], lw * 1.4, '#ffb860', 0.5); }
+    if (rg) o += `<circle cx="${f1(rg[0])}" cy="${f1(rg[1])}" r="${f1(pm * 0.018)}" fill="none" stroke="${iron}" stroke-width="${f1(lw * 2)}"/>`;
+    // the tray underneath, its underside toward us, a drip of wax at its lip
+    { const tb = hs * 1.12, d = path([[-tb, y0 - 0.012, -tb], [tb, y0 - 0.012, -tb], [tb, y0 - 0.012, tb], [-tb, y0 - 0.012, tb]]); if (d) o += `<path d="${d}" fill="#1a1a20" stroke="${INK}" stroke-width="${f1(lw * 1.2)}"/>`;
+      o += ln([-tb, y0 - 0.006, -tb], [tb, y0 - 0.006, -tb], lw * 3, '#3a3a42'); const dr = P3(0.03, y0 - 0.012, -tb); if (dr) o += `<path d="M${f1(dr[0])} ${f1(dr[1])} q1 ${f1(pm * 0.01)} 0 ${f1(pm * 0.014)}" stroke="#c8bca0" stroke-width="${f1(lw * 1.4)}" stroke-linecap="round" opacity="0.8"/>`; }
+    // light through the panes falling in soft bars on the ceiling above
+    return o; } });
   addUnits();
   for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());
   // dust in the lamp light, the corners falling into dark, the cut from black

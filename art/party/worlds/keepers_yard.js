@@ -186,9 +186,6 @@ function fennCounter() {
   const SF = [380, 336], EF = [404, 452], WF = [476, 468];
   f.joint('torso', [310, 540]).joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n');
   f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
-  // far upper arm behind the chest, going down to the counter
-  f.bone('upperarm_f');
-  f.part(chain([add(SF, [-6, -8]), lerp(SF, EF, 0.5), EF], [34, 56, 56]), HB(f, { fill: habitD }));
   // the habit from the shoulders down past the counter: a barrel of a man leaning forward on his arms
   f.bone('torso');
   const hab = [[318, 300], [348, 304], [374, 318], [396, 352], [410, 404], [416, 462], [414, 540], [404, 620], [226, 620], [216, 540], [214, 470], [220, 404], [232, 356], [258, 318], [290, 304]];
@@ -228,20 +225,21 @@ function fennCounter() {
   f.flat(ell(l1, 6.4, 5.4, hA, 12), '#f0e8d8', { op: 0.2 }); f.line([add(l1, [-4, -3]), add(l1, [0, -5])], 1, '#fff', { op: 0.7 });
   f.line([add(l1, rot([7.5, 0], hA)), add(l2, rot([-3.8, -1], hA))], 1.6, '#2a2622');
   f.line([add(l1, rot([-7.5, 0], hA)), hf([[-0.12, 0.06]])[0], [306, 318]], 0.9, '#2a2018', { op: 0.8 });
-  // ---- near upper arm, down the side to the counter
-  f.bone('upperarm_n');
-  f.part(chain([add(SN, [4, -12]), lerp(SN, EN, 0.5), EN], [32, 60, 62], { bp: [[1, 0.5, 0.25, 0.3]] }), HB(f, { fill: habit }));
-  folds(f, [[lp(SN, EN, 0.25, 12), lp(SN, EN, 0.6, 6), lp(SN, EN, 0.9, 14)]], 1.8);
-  // ---- forearms laid along the counter, foreshortened toward the room; fur cuffs; the hands on the ledger
-  f.bone('forearm_f');
-  f.part(chain([add(EF, [-6, 0]), lerp(EF, WF, 0.5), WF], [58, 52, 44], { bq: [[1, 0.4, 0.2, 0.25]] }), HB(f, { fill: habitD }));
-  folds(f, [[lp(EF, WF, 0.25, -14), lp(EF, WF, 0.6, -16)]], 1.6);
+  // ---- the arms, each one sleeve from the shoulder to the fur cuff: down the side to the elbow on the counter's top,
+  // then the forearm laid along it toward the room; creases where the sleeve bunches at the bend
+  const arm = (S, E2, Wr, ws, fill, k) => {
+    f.part(chain([S, lerp(S, E2, 0.5), E2, lerp(E2, Wr, 0.5), Wr], ws, { bp: [[1, 0.9, 0.18, 0.3]] }), HB(f, { fill }));
+    f.part(ell(add(E2, [-4, 4]), ws[2] * 0.5, ws[2] * 0.42, 0.3, 14), HB(f, { fill: mix(fill, '#000', 0.08), cast: false, inkW: 0, inkHeavy: 0 }));   // the elbow's round under the cloth
+    folds(f, [[lp(S, E2, 0.3, k * 10), lp(S, E2, 0.75, k * 6)], [lp(E2, Wr, 0.15, k * 14), lp(E2, Wr, 0.5, k * 16), lp(E2, Wr, 0.85, k * 14)]], 1.8);
+    for (let n = 0; n < 3; n++) f.stroke([add(E2, rot([-18, 0], -0.9 + n * 0.5)), add(E2, rot([-4, 0], -0.9 + n * 0.5))], 2, INK);   // bunching at the bend
+  };
+  f.bone('arm_f');
+  arm(add(SF, [-6, -8]), EF, WF, [34, 54, 58, 50, 44], habitD, -1);
   furCuff(lerp(EF, WF, 0.92), Math.atan2(WF[1] - EF[1], WF[0] - EF[0]), 24);
   f.bone('hand_f');
   penHand(f, add(WF, [2, 0]), [516, 488], 26, skin, { qAng: -2.2, qLen: 2.7, vane: 0.42, qW: 2.2, qCol: '#b8ac94', shadow: skinS, tex: T(f, 'mottle'), texOp: 0.4 });
-  f.bone('forearm_n');
-  f.part(chain([add(EN, [-8, -4]), lerp(EN, WN, 0.5), WN], [62, 56, 48], { bp: [[1, 0.5, 0.2, 0.25]] }), HB(f, { fill: habit }));
-  folds(f, [[lp(EN, WN, 0.2, 18), lp(EN, WN, 0.55, 20), lp(EN, WN, 0.85, 18)]], 1.8);
+  f.bone('arm_n');
+  arm(add(SN, [4, -12]), EN, WN, [32, 60, 64, 56, 48], habit, 1);
   furCuff(lerp(EN, WN, 0.94), Math.atan2(WN[1] - EN[1], WN[0] - EN[0]), 27);
   f.bone('hand_n');
   tableHand(f, add(WN, [6, 2]), 0.05, 62, skin, { fw: 1.35, thumbTip: '#3a3040', shadow: skinS, tex: T(f, 'mottle'), texOp: 0.4 });

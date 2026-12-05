@@ -45,9 +45,11 @@ module.exports = function Town3D(K, cam, EM) {
   const ybox = q => { let a = 1e9, b = -1e9; for (const p of q) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } return [a, b]; };
 
   // ---- a house's own frame: at (az, r) round the yard, its front (local z = 0) facing the middle, local x to the right
-  function Building(az, r, seed) {
-    const a = az * D2R, O = [r * Math.sin(a), 0, r * Math.cos(a)], R = [Math.cos(a), 0, -Math.sin(a)], B = [Math.sin(a), 0, Math.cos(a)];
-    return { az, r, O, rnd: rng(seed), units: [], W: p => [O[0] + R[0] * p[0] + B[0] * p[2], p[1], O[2] + R[2] * p[0] + B[2] * p[2]], Wd: v => [R[0] * v[0] + B[0] * v[2], v[1], R[2] * v[0] + B[2] * v[2]] };
+  // a building's frame: its origin on the ring at (az, r), its front facing the yard's middle, turned by yaw degrees
+  // (2026-12-05: the yard less of a perfect circle, so not every house squares up to the middle)
+  function Building(az, r, seed, yaw = 0) {
+    const a = az * D2R, f = a + yaw * D2R, O = [r * Math.sin(a), 0, r * Math.cos(a)], R = [Math.cos(f), 0, -Math.sin(f)], B = [Math.sin(f), 0, Math.cos(f)];
+    return { az, r, yaw, O, rnd: rng(seed), units: [], W: p => [O[0] + R[0] * p[0] + B[0] * p[2], p[1], O[2] + R[2] * p[0] + B[2] * p[2]], Wd: v => [R[0] * v[0] + B[0] * v[2], v[1], R[2] * v[0] + B[2] * v[2]] };
   }
 
   // ---- solids: faces with outward normals; slabs are thin two-sided planes (roofs, hoods, awnings)
@@ -394,8 +396,8 @@ module.exports = function Town3D(K, cam, EM) {
 
   // ---- the houses
   const B = {};
-  B.church = (az, r) => {   // nave gable to the yard, a tall tower at its left shoulder, buttresses, steps, the rose window
-    const b = Building(az, r, 11), w = 5.6, h = 9, rise = 5, d = 14;
+  B.church = (az, r, yaw = 0) => {   // nave gable to the yard, a tall tower at its left shoulder, buttresses, steps, the rose window
+    const b = Building(az, r, 11, yaw), w = 5.6, h = 9, rise = 5, d = 14;
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(1), door(0, 3.2, 5.4, { shape: 'pointed', leaves: 2, depth: 1.4 }), win(-3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }), win(3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }),
       win(0, 10.1, 2.8, 2.8, { shape: 'circle', depth: 0.3 }), banner(-2.15, 6.9, 0.7, 2.6), banner(2.15, 6.9, 0.7, 2.6)],
       left: [courses(2), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], right: [courses(3), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], back: [courses(4)] })],
@@ -410,8 +412,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -2.5, 3.4, 0.55);
     return { b, top: 15.6, door: [0, -2] };
   };
-  B.scriptorium = (az, r) => {   // stone, two tall lancets glowing where the brothers write, a bellcote on the gable
-    const b = Building(az, r, 21), w = 3, h = 6.4, rise = 3.2, d = 9;
+  B.scriptorium = (az, r, yaw = 0) => {   // stone, two tall lancets glowing where the brothers write, a bellcote on the gable
+    const b = Building(az, r, 21, yaw), w = 3, h = 6.4, rise = 3.2, d = 9;
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone2, { front: [courses(21), win(-1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), win(1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), door(0, 1.1, 2.3, { open: false }), win(0, 7.0, 0.8, 0.8, { shape: 'circle' })],
       left: [courses(22), ...[2, 4.5, 7].map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], right: [courses(23), ...[2, 4.5, 7].map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], back: [courses(24)] })],
       roof(-w, w, h, rise, 0, d, mats.slate));
@@ -420,8 +422,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -1.6, 2.2, 0.3);
     return { b, top: h + rise + 2, door: [0, -1.5] };
   };
-  B.sacristy = (az, r) => {   // small and stone, a round window, candles on its step, the relic board
-    const b = Building(az, r, 31), w = 2.2, h = 5, rise = 2.6, d = 7;
+  B.sacristy = (az, r, yaw = 0) => {   // small and stone, a round window, candles on its step, the relic board
+    const b = Building(az, r, 31, yaw), w = 2.2, h = 5, rise = 2.6, d = 7;
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(31), win(0, 3.4, 1.1, 1.1, { shape: 'circle' }), door(0, 1.1, 2.3)], left: [courses(32), win(-1, 1.8, 0.6, 1.5)], right: [courses(33), win(1, 1.8, 0.6, 1.5)], back: [courses(34)] })],
       roof(-w, w, h, rise, 0, d, mats.slate));
     unit(b, [box(-1.0, 1.0, 0, 0.2, -0.6, 0, mats.step, {})], [], { bias: -1 });
@@ -429,8 +431,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -1.4, 2, 0.4);
     return { b, top: h + rise + 0.4, door: [0, -1.3] };
   };
-  B.chapter = (az, r) => {   // the polygonal chapter house, a lancet in every face, the door between two banners, a spire
-    const b = Building(az, r, 41), R = 3.7, n = 8, h = 6.2, cz = R * Math.cos(Math.PI / n);
+  B.chapter = (az, r, yaw = 0) => {   // the polygonal chapter house, a lancet in every face, the door between two banners, a spire
+    const b = Building(az, r, 41, yaw), R = 3.7, n = 8, h = 6.2, cz = R * Math.cos(Math.PI / n);
     unit(b, [prismN(0, cz, R, n, 0, h, mats.stone2, k => k === 0 ? [courses(41 + k), door(0, 1.3, 2.6), banner(-1.05, 4.8, 0.5, 2.0), banner(1.05, 4.8, 0.5, 2.0), win(0, 3.6, 0.6, 1.6, { shape: 'pointed' })] : [courses(41 + k), win(0, 1.8, 0.7, 2.8, { shape: 'pointed' })])],
       [], {});
     unit(b, [pyramidN(0, cz, R + 0.45, n, h, 4.6, mats.slate)], [], { bias: -0.01, post: () => { const t = b.W([0, h + 4.6, cz]), lw = inkW(pxmAt(t)); return seg(lineW(t, b.W([0, h + 5.5, cz])), lw * 1.4, '#d8b070'); } });
@@ -438,8 +440,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -1.4, 2.2, 0.35);
     return { b, top: h + 5.6, door: [0, -1.3] };
   };
-  B.guesthouse = (az, r) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
-    const b = Building(az, r, 51), w = 3.2, d = 8, j = 0.45;
+  B.guesthouse = (az, r, yaw = 0) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
+    const b = Building(az, r, 51, yaw), w = 3.2, d = 8, j = 0.45;
     unit(b, [box(-w, w, 0, 2.7, 0, d, mats.stone, { front: [courses(51), door(-1.0, 1.1, 2.2, { shape: 'rect' }), win(1.7, 0.9, 0.9, 1.1, { shape: 'rect' })], left: [courses(52)], right: [courses(53), win(-1.5, 0.9, 0.8, 1.0, { shape: 'rect' })], back: [courses(54)] }),
       house(-w - 0.15, w + 0.15, 2.7, 8.2, 3.6, -j, d, mats.plaster, { bottom: true, front: [timber([-3.3, -1.1, 1.1, 3.3], [2.95, 5.55, 8.0], [[-3.3, 3.0, -1.1, 5.5], [3.3, 3.0, 1.1, 5.5]]), ...[-2.2, 0, 2.2].flatMap(u => [win(u, 0.9, 0.8, 1.1, { shape: 'rect', lit: u !== 2.2 }), win(u, 3.5, 0.8, 1.1, { shape: 'rect' })]), win(0, 6.2, 0.7, 0.9)],
         left: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(-1.2, 1, 0.7, 1, { shape: 'rect' })], right: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(1.2, 1, 0.7, 1, { shape: 'rect' }), win(-1.2, 3.6, 0.7, 1, { shape: 'rect' })], back: [timber([-2, 0, 2], [2.95, 5.55])] })],
@@ -449,8 +451,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, -1, -1.6, 2.2, 0.4);
     return { b, top: 12.2, door: [-1, -1.5] };
   };
-  B.infirmarium = (az, r) => {   // long, whitewashed, eaves to the yard, a row of warm windows, a hooded door, herb beds
-    const b = Building(az, r, 61), w = 5, h = 4.2, rise = 3, d = 6;
+  B.infirmarium = (az, r, yaw = 0) => {   // long, whitewashed, eaves to the yard, a row of warm windows, a hooded door, herb beds
+    const b = Building(az, r, 61, yaw), w = 5, h = 4.2, rise = 3, d = 6;
     const wins = [-3.9, -1.95, 1.95, 3.9].map((u, k) => win(u, 1.0, 0.8, 1.7, { lit: k !== 3 }));
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.white, { front: [band(0, 0.6, STONE3), ...wins, door(0, 1.3, 2.6)], back: [band(0, 0.6, STONE3)], left: [band(0, 0.6, STONE3), win(0, 1.2, 0.7, 1.4)], right: [band(0, 0.6, STONE3), win(0, 1.2, 0.7, 1.4)] }, 'x')],
       roof(-w, w, h, rise, 0, d, mats.slate, 0.45, 'x'));
@@ -460,8 +462,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -1.8, 2.4, 0.4);
     return { b, top: h + rise + 0.3, door: [0, -1.5] };
   };
-  B.smithy = (az, r) => {   // a low stone forge, the furnace mouth glowing, a chimney with sparks, a trough
-    const b = Building(az, r, 71), w = 3.5, h = 4.2, rise = 2.6, d = 7;
+  B.smithy = (az, r, yaw = 0) => {   // a low stone forge, the furnace mouth glowing, a chimney with sparks, a trough
+    const b = Building(az, r, 71, yaw), w = 3.5, h = 4.2, rise = 2.6, d = 7;
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(71), door(-0.6, 3.0, 2.9, { fire: true, depth: 1.6, leaves: 0, inner: (x, off) => { const q = x.proj([[-1.5, 0], [0.3, 0], [0.3, 0.7], [-1.5, 0.7]], off * 0.55); return q ? `<path d="${P2(q)}" fill="#2a2a30" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; } }), win(2.4, 1.3, 0.7, 1.0, { shape: 'rect' })],
       left: [courses(72), win(0, 1.3, 0.7, 1.0, { shape: 'rect' })], right: [courses(73)], back: [courses(74)] })], roof(-w, w, h, rise, 0, d, mats.tile));
     unit(b, [box(w, w + 1.1, 0, 8.4, 2.6, 3.8, mats.stone2, { front: [courses(75)], right: [courses(76)], back: [courses(77)], left: [courses(78)] })], [], { post: smokeAt(b, [w + 0.55, 8.6, 3.2], true) });
@@ -470,8 +472,8 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, -0.6, -1.8, 3.2, 0.55);
     return { b, top: h + rise + 0.3, door: [-0.6, -1.6] };
   };
-  B.almonry = (az, r) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
-    const b = Building(az, r, 81), w = 3, d = 7, j = 0.4;
+  B.almonry = (az, r, yaw = 0) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
+    const b = Building(az, r, 81, yaw), w = 3, d = 7, j = 0.4;
     unit(b, [box(-w, w, 0, 3, 0, d, mats.stone, { front: [courses(81), door(-0.4, 3.4, 2.4, { shape: 'rect', leaves: 0, depth: 1.5, inner: (x, off) => { let s = ''; for (const v of [0.9, 1.5, 2.1]) s += x.line(-2, v, 1.3, v, off * 0.98, x.lw * 1.6, '#5a3a22'); for (const [u, v, c] of [[-1.6, 1.05, '#c88a3a'], [-1.2, 1.05, '#d8a84a'], [0.4, 1.65, '#8a5a30'], [0.8, 1.65, '#c88a3a'], [-0.6, 2.25, '#e8d0a0']]) { const p = x.P(u, v, off * 0.98); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.13 * x.pxm)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; } return s; } }),
       door(1.9, 0.8, 2.1, { shape: 'rect', open: false }), strapHinges(1.9, 0.8, [0.45, 1.65]), quoins(3, 85)], left: [courses(82), quoins(3, 86),
       x => { const q = x.proj([[0.6, 0.4], [1.7, 0.45], [1.68, 1.6], [0.62, 1.55]], 0.03); let s2 = q ? `<path d="${P2(q)}" fill="#4e3a26" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; for (const v of [0.68, 0.96, 1.24]) s2 += x.line(0.62, v, 1.69, v + 0.02, 0.035, x.lw * 0.7); return s2 + x.line(0.75, 0.5, 0.75, 1.5, 0.04, x.lw * 1.4, '#2a2a30') + x.line(1.55, 0.52, 1.55, 1.52, 0.04, x.lw * 1.4, '#2a2a30'); }],
@@ -525,8 +527,8 @@ module.exports = function Town3D(K, cam, EM) {
       ['crow', [0.0, 9.22, -0.45], 1], ['crow', [0.3, 9.24, 2.6], -1]];
     return { b, top: 9.6, door: [-0.4, -1.6], extras, keeper: { key: 'fenn', at: [-2.55, 0, -2.5] } };
   };
-  B.cellarium = (az, r) => {   // the store: great doors open on barrels, a hoist beam over a loft door, barrels outside
-    const b = Building(az, r, 91), w = 3.75, h = 5, rise = 3, d = 9;
+  B.cellarium = (az, r, yaw = 0) => {   // the store: great doors open on barrels, a hoist beam over a loft door, barrels outside
+    const b = Building(az, r, 91, yaw), w = 3.75, h = 5, rise = 3, d = 9;
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(91), door(0, 2.8, 3.0, { shape: 'rect', leaves: 2, depth: 2.2, inner: (x, off) => { let s = ''; for (const u of [-0.9, -0.2, 0.5, 1.0]) { const q = x.proj(opening(u, 0, 0.6, 0.9, 'rect').map(([a, v]) => [a, v]), off * 0.8); if (q) s += `<path d="${P2(q)}" fill="#8a5a30" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; } return s; } }), win(0, 5.3, 1.0, 1.2, { shape: 'rect', lit: false, depth: 0.4 })],
       left: [courses(92), win(-2, 1.6, 0.6, 0.8, { shape: 'rect' })], right: [courses(93)], back: [courses(94)] })], roof(-w, w, h, rise, 0, d, mats.slate));
     unit(b, [box(-0.13, 0.13, 7.0, 7.3, -1.7, 0.4, mats.timber, {})], [], { bias: -0.4, post: () => { const a = b.W([0, 7.0, -1.55]), lw = inkW(pxmAt(a)); return seg(lineW(a, b.W([0, 5.1, -1.55])), lw); } });
@@ -536,15 +538,15 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -2, 2.8, 0.45);
     return { b, top: h + rise + 0.3, door: [0, -1.8] };
   };
-  B.gate = (az, r) => {   // the gatehouse in the wall's line: two towers, the arch between, the portcullis up
-    const b = Building(az, r, 101);
+  B.gate = (az, r, yaw = 0) => {   // the gatehouse in the wall's line: two towers, the arch between, the portcullis up
+    const b = Building(az, r, 101, yaw);
     const merl = (x0, x1, y, z0, z1, mat) => { const out = []; for (let x = x0 + 0.15; x < x1 - 0.5; x += 1.3) out.push(box(x, x + 0.7, y, y + 0.9, z0, z1, mat, {})); return out; };
     unit(b, [box(-4.6, 4.6, 0, 7.4, -0.3, 2.2, mats.stone3, { front: [courses(101), door(0, 3.6, 4.8, { leaves: 0, depth: 2.6, inner: (x, off) => { let s = ''; for (let k = -4; k <= 4; k++) s += x.line(k * 0.4, 3.0, k * 0.4, 4.8, -0.4, x.lw * 1.6, '#2a2a30'); return s + x.line(-1.8, 3.0, 1.8, 3.0, -0.4, x.lw * 2, '#2a2a30'); } }), banner(0, 7.0, 0.8, 1.7)] }), ...merl(-4.6, 4.6, 7.4, -0.3, 0.3, mats.stone3)], []);
     for (const s of [-1, 1]) unit(b, [box(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 0, 9.4, -0.9, 2.6, mats.stone2, { front: [courses(102 + s), win(0, 5.5, 0.5, 1.2, { lit: s < 0 })], left: [courses(104)], right: [courses(105)] }), ...merl(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 9.4, -0.9, -0.4, mats.stone2)], []);
     return { b, top: 10, door: [0, -1] };
   };
-  B.cart = (az, r) => {   // the hand-cart in its shafts, a mule between them, sacks on the bed
-    const b = Building(az, r, 131), bed = M('#5a4430');
+  B.cart = (az, r, yaw = 0) => {   // the hand-cart in its shafts, a mule between them, sacks on the bed
+    const b = Building(az, r, 131, yaw), bed = M('#5a4430');
     // boards each their own tone, nailed at the ends, grain run along them; the bed lit by the stall behind
     const plank = x => { let s2 = ''; const r = rng(Math.round((x.umin + 5) * 31 + x.vmax * 17)), base = x.col || '#5a4430';
       for (let v = 0, k = 0; v < x.vmax - 0.01; v += 0.11, k++) { const t = (r() - 0.5) * 0.5, c = mix(base, t < 0 ? '#0a0604' : '#c8a070', Math.abs(t)), q = x.proj([[x.umin, v + 0.006], [x.umax, v + 0.006], [x.umax, Math.min(x.vmax, v + 0.104)], [x.umin, Math.min(x.vmax, v + 0.104)]], 0.002);
@@ -574,14 +576,14 @@ module.exports = function Town3D(K, cam, EM) {
     for (const z of [-0.42, 0.42]) b.units.push({ c: [1.9, 0.86, z], bias: 0, draw: () => { const a = b.W([0.9, 0.82, z]), l = lineW(a, b.W([2.75, 0.94, z])); return seg(l, inkW(pxmAt(a)) * 2 + 0.075 * pxmAt(a), INK) + seg(l, 0.075 * pxmAt(a), '#6a4a2c') + seg(l, 0.02 * pxmAt(a), '#9a7a50'); } });
     return { b, extras: [['sack', [-0.8, 0.72, -0.1], 1, 0], ['sack', [-0.2, 0.72, 0.15], -1, 1], ['mule', [2.0, 0, 0.0], 1]] };
   };
-  B.well = (az, r) => {
-    const b = Building(az, r, 111);
+  B.well = (az, r, yaw = 0) => {
+    const b = Building(az, r, 111, yaw);
     unit(b, [prismN(0, 0.9, 0.85, 8, 0, 0.9, mats.stone, () => [courses(112, 0.3)], M('#14161c'))], []);
     unit(b, [box(-0.95, -0.8, 0, 2.3, 0.8, 1.0, mats.timber, {}), box(0.8, 0.95, 0, 2.3, 0.8, 1.0, mats.timber, {})], [slab([[-1.2, 2.2, 0.1], [0, 2.75, 0.1], [0, 2.75, 1.7], [-1.2, 2.2, 1.7]], mats.tile), slab([[1.2, 2.2, 1.7], [0, 2.75, 1.7], [0, 2.75, 0.1], [1.2, 2.2, 0.1]], mats.tile)], { bias: -0.1, post: () => { const a = b.W([-0.9, 1.9, 0.9]), lw = inkW(pxmAt(a)); return seg(lineW(a, b.W([0.9, 1.9, 0.9])), lw * 2) + seg(lineW(b.W([0, 1.9, 0.9]), b.W([0, 1.2, 0.9])), lw * 0.8); } });
     return { b };
   };
-  B.memorial = (az, r) => {
-    const b = Building(az, r, 121);
+  B.memorial = (az, r, yaw = 0) => {
+    const b = Building(az, r, 121, yaw);
     unit(b, [box(-0.45, 0.45, 0, 1.5, 0, 0.25, M('#7a7e86'), { front: [x => x.line(0, 0.95, 0, 1.35, 0.01, x.lw * 1.4) + x.line(-0.15, 1.2, 0.15, 1.2, 0.01, x.lw * 1.4)] })], []);
     return { b };
   };

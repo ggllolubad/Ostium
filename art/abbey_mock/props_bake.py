@@ -38,6 +38,6 @@ if not only or only == 'fenn':
     rig = json.load(open(os.path.join(rig_dir, 'rig.json')))
     body = Image.new('RGBA', tuple(rig['canvas'])); arms = Image.new('RGBA', tuple(rig['canvas']))
     for l in sorted(rig['layers'], key=lambda l: l['z']):
-        (arms if l['bone'].startswith(('forearm', 'hand')) else body).alpha_composite(Image.open(os.path.join(rig_dir, l['name'] + '.png')).convert('RGBA'))
+        (arms if l['bone'].startswith(('arm', 'forearm', 'hand')) else body).alpha_composite(Image.open(os.path.join(rig_dir, l['name'] + '.png')).convert('RGBA'))
     body.save(os.path.join(rig_dir, 'body.png')); arms.save(os.path.join(rig_dir, 'arms.png'))
     print('fenn at the counter ->', rig_dir)
