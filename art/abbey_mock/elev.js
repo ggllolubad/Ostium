@@ -314,6 +314,12 @@ module.exports = function Elev(K) {
     const roofSvg = roofs.filter(([pts, nn]) => vis(pts[0], nn)).map(([pts, nn]) => { const q = pts.map(pr); let r = `<path d="${P2(q)}" fill="${b.roof}"/>` + tex(q, 0.5);
       for (let k = 1; k < 7; k++) { const t = k / 7, a = [q[0][0] + (q[3][0] - q[0][0]) * t, q[0][1] + (q[3][1] - q[0][1]) * t], c = [q[1][0] + (q[2][0] - q[1][0]) * t, q[1][1] + (q[2][1] - q[1][1]) * t]; r += ln(a[0], a[1], c[0], c[1], 1, INK, 0.5); }
       const lit = nn[1] > 0 ? 0.0 : 0.3; return r + `<path d="${P2(q)}" fill="#0a0c14" opacity="${0.18 + lit}"/><path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`; });
+    // seen from behind (the ring's far side from the sky, 2026-12-05): its back wall, plain, instead of the elevation
+    if (!vis(at(w / 2, h / 2, 0), n)) {
+      const back = b.front === 'eaves' ? [at(0, 0, d), at(w, 0, d), at(w, h, d), at(0, h, d)] : [at(0, 0, d), at(w, 0, d), at(w, h, d), at(w / 2, h + rise, d), at(0, h, d)];
+      out += face(back, b.wall, 0.4) + sides.join('') + roofSvg.join('');
+      return { svg: out, door: null, top: pr(at(w / 2, h + rise, b.front === 'eaves' ? d / 2 : 0)), base: pr(at(w / 2, 0, 0)), scale: 0, back: true };
+    }
     out += sides.join('') + roofSvg.join('');
     // the front: the elevation laid onto the face by the affine of three of its corners
     const O = pr(at(0, 0, 0)), Rr = pr(at(w, 0, 0)), Tt = pr(at(0, h + rise, 0));
