@@ -40,7 +40,7 @@ for (let i = 0; i < 70; i++) {
 }
 
 // ---- the great door: a tall pointed arch of the Abbey's stone, standing open on a blinding light
-const dw = 58, dSpr = 190, dApex = 60, dFoot = 520;
+const dw = 104, dSpr = 214, dApex = 40, dFoot = 520;   // (2026-12-05: wider, it read as too slight)
 const outer = [[CX - dw - 22, dFoot], ...K.pointed(CX, dSpr, dw + 22, dApex - 26), [CX + dw + 22, dFoot]];
 const inner = [[CX - dw, dFoot], ...K.pointed(CX, dSpr, dw, dApex), [CX + dw, dFoot]];
 raw(glow(CX, CY, 200, 260, '#fff2c8', 0.6));
@@ -49,7 +49,7 @@ raw(`<path d="${P(outer)}" fill="${lin(CX - dw - 22, 0, CX + dw + 22, 0, [[0, '#
 for (const sd of [-1, 1]) for (let y = dSpr + 10; y < H; y += 26) raw(cel([[CX + sd * dw, y], [CX + sd * (dw + 22), y + 2], [CX + sd * (dw + 22), y + 24], [CX + sd * dw, y + 24]], { Z: 3, fill: mix('#5a4440', '#ffb070', 0.2), band: 2 }));
 raw(`<path d="${P(inner)}" fill="${rad(CX, CY + 20, 160, [[0, '#ffffff'], [0.4, '#fff6dc'], [1, '#ffd890']])}"/>`);
 // the leaves thrown open, blown back by the light
-for (const sd of [-1, 1]) { const xj = CX + sd * dw, xg = CX + sd * (dw - 18);
+for (const sd of [-1, 1]) { const xj = CX + sd * dw, xg = CX + sd * (dw - 30);
   raw(cel([[xj, dApex + 40], [xg, dApex + 64], [xg, H], [xj, H]], { Z: 3, fill: '#2a1a10', band: 2 }));
   raw(line([xg, dApex + 64], [xg, H], 2.4, '#fff0c8', 0.9)); }
 raw(K.rays(CX, CY + 10, 0, Math.PI * 2, 40, 560, '#fff4d0', 0.1));
