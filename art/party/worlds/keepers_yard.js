@@ -187,6 +187,17 @@ function godricLit(room) {
   try { const f = h.build(); if (!room) breath(f, [356, 300], [1, 0.1]); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ SISTER WENNA, THE INFIRMARER, in the yard and the ward
+// Her own figure (worlds/keepers.js wenna: leaning her weight on the table on two straight arms, sleeves pinned up, the
+// stained apron, the plague mask and the bone saw at her belt), relit: in the yard at the trestle where she sorts the day's
+// herbs by her door, warm from the ward's windows, the moon on her back, her breath; in the ward by the brazier's light.
+function wennaLit(room) {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'wenna');
+  Fig.forceOpts = room ? { light: [0.55, -0.8], keyTint: '#ffc888', shadowTint: '#221618', rim: '#8fa4d0', rimDir: [-1, -0.3], grimeY: 660 }
+    : { light: [0.6, -0.8], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 660 };
+  try { const f = h.build(); if (!room) breath(f, [414, 268], [1, 0.08]); return f; } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ BROTHER FENN AT HIS COUNTER (the Almonry inside)
 // The same man indoors, behind the counter that runs across the Almonry: leaning his weight on it, his near hand flat
 // on the day ledger, the quill in the other poised over the next line, and his head come up to whoever has just walked
@@ -277,6 +288,8 @@ module.exports = {
     { key: 'hild_room', name: 'Mother Hild in her smithy', tier: 'human', w: W, h: H_, build: hildRoom, flip: true },
     { key: 'godric', name: 'Godric, the Cellarer (yard)', tier: 'human', w: W, h: H_, build: () => godricLit(false) },
     { key: 'godric_room', name: 'Godric in his cellar', tier: 'human', w: W, h: H_, build: () => godricLit(true), flip: true },
+    { key: 'wenna', name: 'Sister Wenna, the Infirmarer (yard)', tier: 'human', w: W, h: H_, build: () => wennaLit(false) },
+    { key: 'wenna_room', name: 'Sister Wenna in her ward', tier: 'human', w: W, h: H_, build: () => wennaLit(true) },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };
