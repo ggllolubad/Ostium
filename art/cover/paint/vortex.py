@@ -74,11 +74,18 @@ def place(base, rig_dir, key, foot, h, flip=False, rot=0, extra=None, k_haze=0.0
     base.alpha_composite(fig, at)
 
 
-def card(base, path, c, h, rot, blur_len=0, glow=True):
+def card(base, path, c, h, rot, blur_len=0, glow=True, dof=0.0, k_haze=0.0):
     im = Image.open(path).convert("RGBA")
     im = im.crop(im.getbbox())
     s = h / im.height
     im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+    if k_haze:
+        im = haze(im, k_haze)
+    if dof:   # out of focus: the nearest, flung past the camera
+        pad = int(dof * 3)
+        big = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+        big.paste(im, (pad, pad))
+        im = big.filter(ImageFilter.GaussianBlur(dof))
     im = im.rotate(-rot, resample=Image.BICUBIC, expand=True)
     at = (int(c[0] - im.width / 2), int(c[1] - im.height / 2))
     if glow:
@@ -101,24 +108,31 @@ def main(storm, rigs, cards, out):
     assert base.size == (WW, HH), base.size
     R = lambda k: os.path.join(rigs, k)
     C = lambda k: os.path.join(cards, k + ".png")
-    # far: cards deep in the whirl, the Shattered God bursting apart above the right, the Aurora Moth
-    card(base, C("el_spark_shower"), (470, 140), 150, -24, blur_len=60)
-    card(base, C("deaths_ledger"), (820, 110), 140, 30, blur_len=50)
+    # far: cards deep in the whirl, the Shattered God bursting apart above the right
+    # the deck in the whirl: small hazy cards far off round the door, mid-sized ones tumbling between the figures,
+    # a few huge and out of focus flung past the camera; each smeared along its path
+    FAR = [("swap", 560, 70, 70, -20), ("du_quickstep", 760, 150, 78, 34), ("el_sigil_flick", 420, 230, 64, 60), ("bw_brace", 880, 300, 70, -48),
+           ("graveyard_dirt", 330, 90, 74, 12), ("du_parry", 1000, 60, 66, 70), ("el_ward_sigil", 220, 300, 60, -70), ("pin_the_poppet", 700, 30, 58, 100)]
+    for cid, x, y, h, r in FAR:
+        card(base, C(cid), (x, y), h, r, blur_len=h * 0.5, k_haze=0.3, glow=False)
+    MID = [("el_spark_shower", 470, 140, 150, -24), ("deaths_ledger", 860, 120, 136, 30), ("du_final_judgment", 640, 60, 120, 14), ("bw_shatterguard", 140, 210, 150, -36)]
+    for cid, x, y, h, r in MID:
+        card(base, C(cid), (x, y), h, r, blur_len=h * 0.45, k_haze=0.1)
     place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (1110, 700), 640, k_haze=0.22, rim_k=0.8)
-    # the Aurora Moth swooping down out of the whirl on the left toward the door, wings thrown wide
-    place(base, R("aurora_moth"), None, (230, 440), 420, flip=True, rot=22, extra={"wing_fn": -18, "wing_ff": -14, "wing_hn": 10, "wing_hf": 8}, k_haze=0.18, rim_k=0.9, skip=("root",), shadow=False)
-    card(base, C("du_final_judgment"), (650, 70), 150, 14, blur_len=70)
     # mid: the Hexweaver and the Elementalist behind the line, the Anvil Titan's hammer going up
     place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (110, 940), 430, k_haze=0.15, dark=0.1, rot=4)
     place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (580, 940), 480, k_haze=0.08, rot=3)
     place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (1090, 1090), 700, rot=-6, rim_k=1.1, rim_w=6)
-    card(base, C("bw_vengeance"), (930, 230), 190, 18, blur_len=90)
     # near: the Duelist lunging at the Titan, the Bulwark driving his door in from the corner
     place(base, R("duelist"), motion_key("hero_duelist", "thrust", i=1, amp=1.25), (770, 1050), 560, rot=6, rim_k=1.2)
     place(base, R("bulwark"), motion_key("hero_bulwark", "door_bash", i=1, amp=1.3), (190, 1140), 640, rot=5, rim_k=1.2, rim_w=7)
-    # the nearest cards, flung past the camera
-    card(base, C("bw_mace_blow"), (1180, 70), 230, 38, blur_len=120)
-    card(base, C("evil_eye"), (110, 120), 190, -22, blur_len=110)
+    for cid, x, y, h, r in [("bw_vengeance", 960, 250, 180, 18), ("witching_hour", 1180, 560, 160, -28), ("du_counter_time", 1010, 700, 130, 40)]:
+        card(base, C(cid), (x, y), h, r, blur_len=h * 0.5)
+    # the nearest, huge and soft, flung past the camera at the corners
+    card(base, C("bw_mace_blow"), (1190, 60), 330, 38, blur_len=80, dof=5)
+    card(base, C("evil_eye"), (60, 90), 300, -28, blur_len=70, dof=4)
+    card(base, C("el_afterglow"), (60, 1000), 320, 24, dof=6)
+    card(base, C("du_ride_the_lightning"), (1240, 940), 300, -36, dof=6)
     # embers streaking past in front of everything
     rng = np.random.default_rng(3)
     ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
