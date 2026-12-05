@@ -105,11 +105,11 @@ def main(storm, rigs, cards, out):
     card(base, C("el_spark_shower"), (470, 140), 150, -24, blur_len=60)
     card(base, C("deaths_ledger"), (820, 110), 140, 30, blur_len=50)
     place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (1110, 700), 640, k_haze=0.22, rim_k=0.8)
-    # the Aurora Moth swooping down out of the whirl on the left, wings thrown wide
-    place(base, R("aurora_moth"), None, (250, 560), 440, rot=-28, extra={"wing_fn": -18, "wing_ff": -14, "wing_hn": 10, "wing_hf": 8}, k_haze=0.18, rim_k=0.9, skip=("root",), shadow=False)
-    card(base, C("du_final_judgment"), (330, 250), 170, -40, blur_len=80)
+    # the Aurora Moth swooping down out of the whirl on the left toward the door, wings thrown wide
+    place(base, R("aurora_moth"), None, (230, 440), 420, flip=True, rot=22, extra={"wing_fn": -18, "wing_ff": -14, "wing_hn": 10, "wing_hf": 8}, k_haze=0.18, rim_k=0.9, skip=("root",), shadow=False)
+    card(base, C("du_final_judgment"), (650, 70), 150, 14, blur_len=70)
     # mid: the Hexweaver and the Elementalist behind the line, the Anvil Titan's hammer going up
-    place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (70, 930), 420, k_haze=0.15, dark=0.1, rot=4)
+    place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (110, 940), 430, k_haze=0.15, dark=0.1, rot=4)
     place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (580, 940), 480, k_haze=0.08, rot=3)
     place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (1090, 1090), 700, rot=-6, rim_k=1.1, rim_w=6)
     card(base, C("bw_vengeance"), (930, 230), 190, 18, blur_len=90)
@@ -118,7 +118,7 @@ def main(storm, rigs, cards, out):
     place(base, R("bulwark"), motion_key("hero_bulwark", "door_bash", i=1, amp=1.3), (190, 1140), 640, rot=5, rim_k=1.2, rim_w=7)
     # the nearest cards, flung past the camera
     card(base, C("bw_mace_blow"), (1180, 70), 230, 38, blur_len=120)
-    card(base, C("evil_eye"), (110, 660), 190, -22, blur_len=110)
+    card(base, C("evil_eye"), (110, 120), 190, -22, blur_len=110)
     # embers streaking past in front of everything
     rng = np.random.default_rng(3)
     ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
