@@ -432,7 +432,7 @@ module.exports = function Town3D(K, cam, EM) {
     s += x.line(0, 1.2, 0, 2.0, off * 0.99, Math.max(1.5, 0.05 * pm), '#6a4a2e') + x.line(-0.25, 1.75, 0.25, 1.75, off * 0.99, Math.max(1.5, 0.05 * pm), '#6a4a2e');
     for (const u of [-0.38, 0.38]) { const c = P(u, 0.95, off * 0.97); if (c) { const R = 0.3 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.6], [1, '#ffd890', 0]])}"/>` + x.line(u, 0.75, u, 0.92, off * 0.97, Math.max(1, 0.03 * pm), '#f0e6d0'); } }
     // beds down both walls, nearest last; each a frame, a pale mattress, a coloured blanket, a pillow; sleepers in some
-    for (let k = 4; k >= 0; k--) { const o = off * (0.25 + k * 0.17); for (const sd of [-1, 1]) { const u0 = sd * 1.05, hw = 0.4, hb = 0.42;
+    for (let k = 4; k >= 0; k--) { const o = off * (0.3 + k * 0.15); for (const sd of [-1, 1]) { const u0 = sd * 2.4, hw = 1.0, hb = 0.42;
       const fr = x.proj([[u0 - hw, 0], [u0 + hw, 0], [u0 + hw, hb], [u0 - hw, hb]], o); if (!fr) continue;
       s += `<path d="${P2(fr)}" fill="#4a3424" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
       const bl = x.proj([[u0 - hw - 0.02, hb - 0.1], [u0 + hw + 0.02, hb - 0.1], [u0 + hw, hb + 0.12], [u0 - hw, hb + 0.12]], o * 0.99), col = ['#7a3a2e', '#4a5a6a', '#8a7a5a', '#5a6a4a', '#6a4a5a'][(k * 2 + (sd > 0 ? 1 : 0)) % 5];
@@ -571,26 +571,35 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, -1, -1.6, 2.2, 0.4);
     return { b, top: 12.2, door: [-1, -1.5] };
   };
-  B.infirmarium = (az, r, yaw = 0) => {   // long, whitewashed, eaves to the yard, a row of warm windows, a hooded door, herb beds
-    const b = Building(az, r, 61, yaw), w = 5, h = 4.2, rise = 3, d = 6;
-    const wins = [-3.9, -1.95, 1.95, 3.9].map((u, k) => win(u, 1.0, 0.8, 1.7, { lit: k !== 3 }));
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.white, { front: [band(0, 0.6, STONE3), ...wins, door(0, 1.8, 2.75, { leaves: 0, depth: 6, fire: 'forge', inner: wardInside })], back: [band(0, 0.6, STONE3)], left: [band(0, 0.6, STONE3), win(0, 1.2, 0.7, 1.4)], right: [band(0, 0.6, STONE3), win(0, 1.2, 0.7, 1.4)] }, 'x')],
-      roof(-w, w, h, rise, 0, d, mats.slate, 0.45, 'x'));
+  B.infirmarium = (az, r, yaw = 0) => {   // the long ward, gable to the yard (the hall inside runs away from the door to its altar): whitewashed, a hooded door, lancets down the right side between buttresses, herb beds
+    const b = Building(az, r, 61, yaw), w = 3.5, h = 3.4, rise = 2.4, d = 12.1;
+    const LZ = [2.2, 5.0, 7.8, 10.3];   // the ward's lancets (interior_infirmarium.js), along the right wall
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.white, {
+      front: [band(0, 0.6, STONE3), win(-2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(0, 4.45, 0.75, 0.75, { shape: 'circle' }), door(0, 1.8, 2.75, { leaves: 0, depth: 6, fire: 'forge', inner: wardInside })],
+      back: [band(0, 0.6, STONE3), win(0, 3.3, 0.9, 0.9, { shape: 'circle' })],
+      left: [band(0, 0.6, STONE3)],
+      right: [band(0, 0.6, STONE3), ...LZ.map(z => win(z - d / 2, 1.25, 0.55, 1.75, { shape: 'pointed' }))] })],
+      roof(-w, w, h, rise, 0, d, mats.slate, 0.45));
+    // buttresses: at the front corners and between the lancets down both sides, stepped, stone
+    const butt = (x0, z0, sx, sz) => box(Math.min(x0, x0 + sx), Math.max(x0, x0 + sx), 0, 2.6, Math.min(z0, z0 + sz), Math.max(z0, z0 + sz), mats.stone3, { front: [courses(Math.round(x0 * 10 + z0 * 7 + 200))], left: [courses(Math.round(x0 * 7 + z0 * 10 + 300))], right: [courses(Math.round(x0 * 9 + z0 * 3 + 400))] });
+    // (each drawn only when its side wall faces the camera: otherwise it is behind the building and would sort over the front)
+    for (const z of [3.6, 6.4, 9.05, 11.6]) for (const sg of [-1, 1]) { unit(b, [butt(sg * w, z - 0.25, sg * 0.45, 0.5)], [], { bias: -0.1 }); const u = b.units[b.units.length - 1], d0 = u.draw, p0 = b.W([sg * w, 0, z]), n = b.Wd([sg, 0, 0]);
+      u.draw = () => ((camW[0] - p0[0]) * n[0] + (camW[2] - p0[2]) * n[2] > 0 ? d0() : ''); }
     unit(b, [], [slab([[-1.4, 2.95, -0.8], [1.4, 2.95, -0.8], [1.4, 3.3, 0], [-1.4, 3.3, 0]], mats.tile)], { bias: -0.4 });
-    for (const u0 of [-4.4, 1.3]) unit(b, [box(u0, u0 + 3.1, 0, 0.45, -1.3, -0.3, mats.wood, { top: [x => { const q = x.proj([[x.umin + 0.06, 0.06], [x.umax - 0.06, 0.06], [x.umax - 0.06, x.vmax - 0.06], [x.umin + 0.06, x.vmax - 0.06]], 0.005); return q ? `<path d="${P2(q)}" fill="#2a2016"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.6"/>` : ''; }], front: [x => x.line(x.umin, 0.2, x.umax, 0.2, 0.005, x.lw * 0.8, '#1a120a', 0.6)] })], [], { bias: -0.5 });
-    sign(b, -2.9, 3.4, 'mortar');
+    for (const u0 of [-4.6, 1.5]) unit(b, [box(u0, u0 + 3.1, 0, 0.45, -1.4, -0.5, mats.wood, { top: [x => { const q = x.proj([[x.umin + 0.06, 0.06], [x.umax - 0.06, 0.06], [x.umax - 0.06, x.vmax - 0.06], [x.umin + 0.06, x.vmax - 0.06]], 0.005); return q ? `<path d="${P2(q)}" fill="#2a2016"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.6"/>` : ''; }], front: [x => x.line(x.umin, 0.2, x.umax, 0.2, 0.005, x.lw * 0.8, '#1a120a', 0.6)] })], [], { bias: -0.5 });
+    sign(b, -3.3, 2.45, 'mortar');
     pool(b, 0, -1.8, 2.4, 0.4);
     // a line of washed bandages and linen drying between two posts, sagging; the cloths lit by the windows
-    unit(b, [box(2.1, 2.2, 0, 2.1, -2.3, -2.2, mats.timber, {}), box(4.6, 4.7, 0, 2.1, -2.3, -2.2, mats.timber, {})], [], { bias: -0.6 });
-    unit(b, [], [], { c: [3.4, 1.7, -2.25], bias: -0.7, post: () => { let s2 = ''; const n = 12, pts = []; for (let k = 0; k <= n; k++) { const t = k / n; pts.push(b.W([2.15 + t * 2.5, 2.0 - Math.sin(t * Math.PI) * 0.22, -2.25])); }
+    unit(b, [box(2.1, 2.2, 0, 2.1, -2.0, -1.9, mats.timber, {}), box(4.6, 4.7, 0, 2.1, -2.0, -1.9, mats.timber, {})], [], { bias: -0.6 });
+    unit(b, [], [], { c: [3.4, 1.7, -1.95], bias: -0.7, post: () => { let s2 = ''; const n = 12, pts = []; for (let k = 0; k <= n; k++) { const t = k / n; pts.push(b.W([2.15 + t * 2.5, 2.0 - Math.sin(t * Math.PI) * 0.22, -1.95])); }
       for (let k = 0; k < n; k++) s2 += seg(lineW(pts[k], pts[k + 1]), Math.max(1, inkW(pxmAt(pts[k]))), '#3a2a1a');
-      const r = rng(61); for (let k = 1; k < n; k++) { if (r() < 0.25) continue; const a = pts[k], len = 0.35 + r() * 0.4, wd = 0.11 + r() * 0.08, q = projW([a, b.W([2.15 + k / n * 2.5 + wd, 2.0 - Math.sin(k / n * Math.PI) * 0.22, -2.25]), b.W([2.15 + k / n * 2.5 + wd + 0.02, 2.0 - Math.sin(k / n * Math.PI) * 0.22 - len, -2.25 + 0.03]), b.W([2.15 + k / n * 2.5 - 0.01, 2.0 - Math.sin(k / n * Math.PI) * 0.22 - len * 0.95, -2.25 + 0.03])]);
+      const r = rng(61); for (let k = 1; k < n; k++) { if (r() < 0.25) continue; const a = pts[k], len = 0.35 + r() * 0.4, wd = 0.11 + r() * 0.08, q = projW([a, b.W([2.15 + k / n * 2.5 + wd, 2.0 - Math.sin(k / n * Math.PI) * 0.22, -1.95]), b.W([2.15 + k / n * 2.5 + wd + 0.02, 2.0 - Math.sin(k / n * Math.PI) * 0.22 - len, -1.95 + 0.03]), b.W([2.15 + k / n * 2.5 - 0.01, 2.0 - Math.sin(k / n * Math.PI) * 0.22 - len * 0.95, -1.95 + 0.03])]);
         if (q) s2 += `<path d="${P2(q)}" fill="${r() < 0.2 ? '#c8b8a0' : mix('#e8e0d0', '#ffd8a0', 0.15)}" stroke="${INK}" stroke-width="${f1(inkW(pxmAt(a)))}"/>` + (r() < 0.3 ? `<circle cx="${f1((q[2][0] + q[3][0]) / 2)}" cy="${f1((q[2][1] + q[3][1]) / 2 - 6)}" r="2.5" fill="#8a4a3a" opacity="0.4"/>` : ''); }
       return s2; } });
     // a stone mortar on a stump by the door, a bench under the windows with a pilgrim's bundle, bunches drying on pegs
-    unit(b, [box(-4.6, -2.8, 0.42, 0.5, -0.55, -0.25, mats.wood, {}), box(-4.5, -4.4, 0, 0.42, -0.5, -0.3, mats.wood, {}), box(-3.0, -2.9, 0, 0.42, -0.5, -0.3, mats.wood, {})], [], { bias: -0.4 });
+    unit(b, [box(w + 0.1, w + 0.45, 0.42, 0.5, 0.5, 2.6, mats.wood, {}), box(w + 0.12, w + 0.43, 0, 0.42, 0.6, 0.7, mats.wood, {}), box(w + 0.12, w + 0.43, 0, 0.42, 2.4, 2.5, mats.wood, {})], [], { bias: -0.4 });
     unit(b, [prismN(-1.1, -1.5, 0.26, 9, 0, 0.5, mats.wood, () => [], M('#7a5a3a')), prismN(-1.1, -1.5, 0.2, 9, 0.5, 0.74, M('#8a8478'), () => [], M('#2a2620'))], [], { bias: -0.4 });
-    const extras = [...[-4.1, -3.55, -2.95, -2.4, -1.75, 1.6, 2.2, 2.8, 3.35, 3.95].flatMap((u, k) => [['herb', [u, 0.45, -1.0], 1, 0], ['herb', [u + 0.27, 0.45, -0.6], 1, 0]]), ['sack', [-3.9, 0.5, -0.42], 1, 2], ['basket', [-0.6, 0, -1.9], 1], ['onions', [-1.45, 2.85, -0.35], 1, 2], ['onions', [1.25, 2.85, -0.35], 1, 4], ['cat', [-3.4, 0.5, -0.45], 1], ['hen', [1.2, 0, -2.9], -1, '#c8b8a0']];
+    const extras = [...[-4.3, -3.75, -3.15, -2.6, -1.95, 1.8, 2.4, 3.0, 3.55, 4.15].flatMap((u, k) => [['herb', [u, 0.45, -1.1], 1, 0], ['herb', [u + 0.27, 0.45, -0.7], 1, 0]]), ['sack', [w + 0.28, 0.5, 1.2], 1, 2], ['basket', [-0.6, 0, -1.9], 1], ['onions', [-1.25, 2.85, -0.35], 1, 2], ['onions', [1.25, 2.85, -0.35], 1, 4], ['cat', [w + 0.28, 0.5, 2.0], 1], ['hen', [1.2, 0, -2.9], -1, '#c8b8a0']];
     return { b, top: h + rise + 0.3, door: [0, -1.5], extras, keeper: { key: 'wenna', at: [-2.9, 0, -2.0] } };
   };
   B.smithy = (az, r, yaw = 0) => {   // a low stone forge, the furnace mouth glowing, a chimney with sparks, a trough

@@ -9,11 +9,11 @@
 const fs = require('fs');
 const path = require('path');
 const Room = require('./room');
-const BRAZ = [0.15, 0.9, 5.6];
+const BRAZ = [0.15, 0.9, 5.4];
 const img64 = f => fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null;
 const WENNA = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_wenna_room/check.png'));
 
-const R = Room({ seed: 8181, RX: 3.4, RZ: 13.5, RH: 3.3, cam: { z: 0.8, HZ: 480, E: 1.65 },
+const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480, E: 1.65 },
   lamps: cam => { const fl = 1 + 0.06 * Math.sin(cam.t * 3.7) + 0.03 * Math.sin(cam.t * 6.3); return [{ p: BRAZ, k: 1.7 * fl }, { p: [0, 1.4, 12.9], k: 0.9 }, { p: [-2.4, 2.2, 2.2], k: 0.8 }, { p: [2.6, 1.6, 2.4], k: 0.5 }]; },
   build: ctx => {
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, prismN, mats, courses, M, face, items, cam, camW, dist, FL, RX, RZ, RH, rng, sprite, keeper, moonShaft, dado, win, shelfGoods, ironLantern, boards } = ctx;
@@ -23,7 +23,7 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 13.5, RH: 3.3, cam: { z: 0.8, HZ: 480,
     const plaster = M('#9a9488'), wood = M('#4a3422'), timberM = M('#3a281a');
 
     // ---- the shell: flags, whitewashed walls over a stone dado, lancets in the right wall, the roof's two slopes, the end gable
-    const LANCETS = [2.4, 5.4, 8.4, 11.2];
+    const LANCETS = [2.2, 5.0, 7.8, 10.3];   // as the building's right side (town3d.js B.infirmarium)
     const shell = [
       face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a463e'), [0, 1, 0], [ctx.flags('#5a564c', 21), x => { const r = rng(4); let s = ''; for (let k = 0; k < 90; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, a = r() * Math.PI; s += x.line(u, v, u + Math.cos(a) * 0.2, v + Math.sin(a) * 0.2, 0.005, x.lw * 0.7, mix('#8a7440', '#c0a860', r()), 0.5); } return s; }]),
       face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], plaster, [1, 0, 0], [dado(601)]),
@@ -38,26 +38,46 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 13.5, RH: 3.3, cam: { z: 0.8, HZ: 480,
     for (const z of LANCETS) moonShaft(z - 0.27, z + 0.27, 1.25, 2.6);
 
     // ---- the open roof: a truss every 2.25 m, tie-beam, king post, two struts, the purlins between
-    for (const z of [2.0, 4.25, 6.5, 8.75, 11.0, 13.2]) unit(b, [box(-RX, RX, RH - 0.22, RH, z - 0.12, z + 0.12, timberM, { front: [x => x.line(x.umin, 0.08, x.umax, 0.1, 0.005, x.lw * 0.6, '#140c08')] }), box(-0.1, 0.1, RH, RR - 0.05, z - 0.1, z + 0.1, timberM, {})], [], { bias: 30, c: [0, RH, z] });
-    items.push({ d: 40, draw: () => { let o = ''; for (const z of [2.0, 4.25, 6.5, 8.75, 11.0, 13.2]) { const pw = pm([0, RH + 1, z]);
+    for (const z of [2.0, 4.0, 6.0, 8.0, 10.0, 11.85]) unit(b, [box(-RX, RX, RH - 0.22, RH, z - 0.12, z + 0.12, timberM, { front: [x => x.line(x.umin, 0.08, x.umax, 0.1, 0.005, x.lw * 0.6, '#140c08')] }), box(-0.1, 0.1, RH, RR - 0.05, z - 0.1, z + 0.1, timberM, {})], [], { bias: 30, c: [0, RH, z] });
+    items.push({ d: 40, draw: () => { let o = ''; for (const z of [2.0, 4.0, 6.0, 8.0, 10.0, 11.85]) { const pw = pm([0, RH + 1, z]);
       for (const sg of [-1, 1]) o += line3([0, RH + 0.4, z - 0.11], [sg * 1.8, RH + 1.3, z - 0.11], 0.13 * pw + 2, INK) + line3([0, RH + 0.4, z - 0.11], [sg * 1.8, RH + 1.3, z - 0.11], 0.13 * pw, '#3a281a'); }
       for (const t of [0.35, 0.7]) for (const sg of [-1, 1]) { const x = sg * RX * (1 - t), y = RH + (RR - RH) * t; o += line3([x, y - 0.08, 0.3], [x, y - 0.08, RZ], 0.09 * pm([x, y, 5]) + 2, INK) + line3([x, y - 0.08, 0.3], [x, y - 0.08, RZ], 0.09 * pm([x, y, 5]), '#2e2014'); }
       return o; } });
 
     // ---- the beds down both walls: frame, straw tick, blanket, pillow; a sleeper in some; curtains between a few
     const BLK = ['#7a3a2e', '#4a5a6a', '#8a7a5a', '#5a6a4a', '#6a4a5a', '#8a5a3a'];
-    const BEDS = [2.9, 4.6, 6.3, 8.0, 9.7, 11.3];
-    BEDS.forEach((z, i) => [-1, 1].forEach(sd => { const x0 = sd * RX, x1 = sd * (RX - 2.0), xa = Math.min(x0, x1), xb = Math.max(x0, x1), k = i * 2 + (sd > 0 ? 1 : 0), r = rng(300 + k), sleeper = r() < 0.6, col = BLK[k % BLK.length];
-      unit(b, [box(xa + 0.02, xb - 0.02, 0.0, 0.34, z - 0.48, z + 0.48, wood, {}),
-        box(xa + 0.05, xb - 0.05, 0.34, 0.48, z - 0.44, z + 0.44, M('#b8a878'), {}),
-        box(sd < 0 ? xa + 0.05 : xb - 0.5, sd < 0 ? xa + 0.5 : xb - 0.05, 0.48, 0.6, z - 0.32, z + 0.32, M('#d8d0bc'), {}),
-        box(sd < 0 ? xa + 0.48 : xa - 0.03, sd < 0 ? xb + 0.03 : xb - 0.48, 0.2, 0.56, z - 0.51, z + 0.51, M(col), { top: [x => { let s = ''; for (let j = 1; j < 4; j++) s += x.line(x.umin + j * (x.umax - x.umin) / 4, 0, x.umin + j * (x.umax - x.umin) / 4 + 0.05, x.vmax, 0.003, x.lw * 0.7, mix(col, '#000', 0.4), 0.6); return s + x.line(x.umin, x.vmax * 0.5, x.umax, x.vmax * 0.5, 0.004, x.lw * 2, mix(col, '#e8d8b0', 0.4), 0.6); }], front: [x => x.line(x.umin, x.vmax * 0.4, x.umax, x.vmax * 0.4, 0.004, x.lw * 2.5, mix(col, '#e8d8b0', 0.4), 0.7)] }),
-        box(sd < 0 ? xa + 0.02 : xb - 0.1, sd < 0 ? xa + 0.1 : xb - 0.02, 0, 0.95, z - 0.48, z + 0.48, wood, {})], [], { bias: 0.1 });
-      if (sleeper) items.push({ d: dist([sd * (RX - 1.2), 0.7, z]) - 0.12, draw: () => { const pts = [], L0 = sd * (RX - 0.5), L1 = sd * (RX - 1.85);
-        for (let j = 0; j <= 12; j++) { const t = j / 12, x = L0 + (L1 - L0) * t, h = 0.56 + 0.17 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.7) * (t < 0.55 ? 1 : 0.75 + 0.25 * Math.cos((t - 0.55) * 6)); for (const dz of [-0.36, -0.2, 0, 0.2, 0.36]) pts.push([x, 0.56 + (h - 0.56) * Math.sqrt(Math.max(0, 1 - (dz / 0.38) ** 2)), z + dz]); }
-        const q = pts.map(P); if (q.some(v => !v)) return ''; const hl = hullOf(q), ys = hl.map(v => v[1]);
-        return `<path d="M${hl.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, mix(col, '#ffe0b0', 0.25)], [1, mix(col, '#0a0604', 0.35)]])}" stroke="${INK}" stroke-width="1.5"/><path d="M${hl.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="url(#mottle)" opacity="0.5"/>`; } });
-      if (sleeper) items.push({ d: dist([sd * (RX - 0.3), 0.7, z]) - 0.15, draw: () => { const p = P([sd * (RX - 0.3), 0.66, z + (r() - 0.5) * 0.05]), pw = pm([sd * RX, 0.7, z]); if (!p) return ''; const hr = 0.11 * pw;
+    const BEDS = [2.8, 4.35, 5.9, 7.45, 9.0];
+    BEDS.forEach((z, i) => [-1, 1].forEach(sd => { const k = i * 2 + (sd > 0 ? 1 : 0), r = rng(300 + k), sleeper = r() < 0.6, col = BLK[k % BLK.length];
+      const H0 = sd * (RX - 0.05), F0 = sd * (RX - 2.0), zn = z - 0.45, zf = z + 0.45, X = t => H0 + (F0 - H0) * t;   // t 0 at the head (wall), 1 at the foot (aisle)
+      const leg = (x, zz, h) => box(x - 0.04, x + 0.04, 0, h, zz - 0.04, zz + 0.04, wood, {});
+      // the bedstead: legs, side rails, a tall headboard between posts at the wall, a lower footboard
+      unit(b, [leg(X(0.02), zn, 1.15), leg(X(0.02), zf, 1.15), box(Math.min(X(0.02), X(0.05)) - 0.02, Math.max(X(0.02), X(0.05)) + 0.02, 0.3, 1.0, zn, zf, wood, { front: [x => x.line(x.umin, 0.3, x.umax, 0.3, 0.004, x.lw, '#1a100a') + x.line(x.umin, 0.55, x.umax, 0.55, 0.004, x.lw, '#1a100a')], right: [x => x.line(x.umin, 0.3, x.umax, 0.3, 0.004, x.lw, '#1a100a')], left: [x => x.line(x.umin, 0.3, x.umax, 0.3, 0.004, x.lw, '#1a100a')] })], [], { bias: 0.4, c: [X(0.02), 0.6, z] });
+      unit(b, [box(Math.min(X(0.05), X(0.97)), Math.max(X(0.05), X(0.97)), 0.26, 0.36, zn - 0.02, zn + 0.04, wood, {}), box(Math.min(X(0.05), X(0.97)), Math.max(X(0.05), X(0.97)), 0.26, 0.36, zf - 0.04, zf + 0.02, wood, {}), leg(X(0.5), zn, 0.3)], [], { bias: 0.25, c: [X(0.5), 0.3, z] });
+      unit(b, [leg(X(0.98), zn, 0.78), leg(X(0.98), zf, 0.78), box(Math.min(X(0.97), X(0.99)) - 0.01, Math.max(X(0.97), X(0.99)) + 0.01, 0.32, 0.7, zn, zf, wood, { left: [x => x.line(x.umin, x.vmax - 0.06, x.umax, x.vmax - 0.06, 0.004, x.lw, '#1a100a')], right: [x => x.line(x.umin, x.vmax - 0.06, x.umax, x.vmax - 0.06, 0.004, x.lw, '#1a100a')] })], [], { bias: -0.35, c: [X(0.98), 0.5, z] });
+      // the dark under the bed, a pot under the odd one
+      items.push({ d: dist([X(0.5), 0, z]) + 0.6, draw: () => { const q = [[X(0.04), 0.003, zn], [X(0.96), 0.003, zn], [X(0.96), 0.003, zf], [X(0.04), 0.003, zf]].map(P); if (q.some(v => !v)) return ''; return `<g filter="${K.blur(3)}"><path d="M${q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="#05040a" opacity="0.6"/></g>`; } });
+      if (r() < 0.35) unit(b, [prismN(X(0.55), z, 0.12, 9, 0, 0.16, M('#6a6458'), () => [], M('#1a1610'))], [], { bias: 0.3 });
+      // the tick, the bolster, the blanket with the sheet turned down over it, hanging over the near side in folds
+      items.push({ d: dist([X(0.5), 0.5, z]) - 0.05, draw: () => { const pw = pm([X(0.5), 0.5, z]), poly = q => 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
+        const tick = [[X(0.05), 0.36, zn], [X(0.97), 0.36, zn], [X(0.97), 0.48, zn - 0.02], [X(0.97), 0.5, z], [X(0.97), 0.48, zf + 0.02], [X(0.05), 0.48, zf + 0.02], [X(0.05), 0.5, z], [X(0.05), 0.48, zn - 0.02]].map(P); if (tick.some(v => !v)) return '';
+        let o = `<path d="${poly(tick)}" fill="#b8a878" stroke="${INK}" stroke-width="1.3"/>`;
+        const top = []; const NT = 14, bump = t => sleeper ? 0.16 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.2) / 0.78))), 0.7) * (t < 0.62 ? 1 : 0.8) : 0.015 * Math.sin(t * 9);
+        for (let j = 0; j <= NT; j++) { const t = 0.22 + 0.76 * j / NT; top.push([X(t), 0.52 + bump(t), z]); }
+        // the near side: a hanging panel from the top edge down to a wavy hem, with folds
+        const edge = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zn - 0.03]), hem = []; for (let j = 0; j <= NT; j++) { const t = 0.22 + 0.76 * j / NT; hem.push([X(t), 0.27 + 0.035 * Math.sin(j * 1.9 + k), zn - 0.05]); }
+        const back = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zf + 0.03]);
+        const qe = edge.map(P), qh = hem.map(P), qb = back.map(P), qt = top.map(P); if ([...qe, ...qh, ...qb, ...qt].some(v => !v)) return o;
+        const surf = hullOf([...qe, ...qb, ...qt]), ys = surf.map(v => v[1]);
+        o += `<path d="${poly(surf)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, mix(col, '#ffe0b0', 0.22)], [1, mix(col, '#0a0604', 0.25)]])}" stroke="${INK}" stroke-width="1.5"/><path d="${poly(surf)}" fill="url(#mottle)" opacity="0.5"/>`;
+        o += `<path d="${poly([...qe, ...qh.slice().reverse()])}" fill="${mix(col, '#0a0604', 0.3)}" stroke="${INK}" stroke-width="1.5"/>`;
+        for (let j = 1; j < NT; j += 2) o += `<path d="M${f1(qe[j][0])} ${f1(qe[j][1])} Q${f1(qe[j][0] + 2)} ${f1((qe[j][1] + qh[j][1]) / 2)} ${f1(qh[j][0])} ${f1(qh[j][1])}" stroke="${j % 4 === 1 ? '#0a0604' : mix(col, '#ffe8c8', 0.3)}" stroke-width="${j % 4 === 1 ? 1.6 : 1.1}" fill="none" opacity="0.55"/>`;
+        o += `<path d="M${qe.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" stroke="${mix(col, '#ffe8c8', 0.4)}" stroke-width="1.4" fill="none" opacity="0.5"/>`;
+        // the sheet turned down over the blanket's head end, the bolster above it
+        const sh = [[X(0.22), 0.535, zn - 0.035], [X(0.32), 0.54 + bump(0.32) * 0.6, zn - 0.035], [X(0.32), 0.54 + bump(0.32), z], [X(0.32), 0.54 + bump(0.32) * 0.6, zf + 0.035], [X(0.22), 0.535, zf + 0.035]].map(P);
+        if (!sh.some(v => !v)) o += `<path d="${poly(sh)}" fill="#e4dccc" stroke="${INK}" stroke-width="1.2"/>`;
+        const bo = P([X(0.12), 0.56, z]); if (bo) { const a = P([X(0.12), 0.56, zn + 0.02]), c = P([X(0.12), 0.56, zf - 0.02]); if (a && c) o += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(bo[0])} ${f1(bo[1] - 0.16 * pw)} ${f1(c[0])} ${f1(c[1])} Q${f1(bo[0] + 4)} ${f1(bo[1] + 0.05 * pw)} ${f1(a[0])} ${f1(a[1])} Z" fill="#d8d0bc" stroke="${INK}" stroke-width="1.3"/>`; }
+        return o; } });
+      if (sleeper) items.push({ d: dist([X(0.14), 0.7, z]) - 0.15, draw: () => { const p = P([X(0.2), 0.6, z]), hr = 0.12 * pm([X(0.2), 0.6, z]); if (!p) return '';
         const hair = ['#3a2a1e', '#6a5a4a', '#c8c0b0', '#2a2018'][k % 4], cx = p[0], cy = p[1] - hr * 0.6;
         return `<ellipse cx="${f1(cx + hr * 0.3)}" cy="${f1(cy + hr * 0.25)}" rx="${f1(hr * 0.55)}" ry="${f1(hr * 0.5)}" fill="#c89c84" stroke="${INK}" stroke-width="1.2"/><path d="M${f1(cx - hr)} ${f1(cy + hr * 0.4)} Q${f1(cx - hr * 1.05)} ${f1(cy - hr * 0.9)} ${f1(cx)} ${f1(cy - hr)} Q${f1(cx + hr * 0.9)} ${f1(cy - hr * 0.95)} ${f1(cx + hr * 0.85)} ${f1(cy - hr * 0.1)} Q${f1(cx + hr * 0.3)} ${f1(cy - hr * 0.2)} ${f1(cx + hr * 0.1)} ${f1(cy + hr * 0.5)} Z" fill="${hair}" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(cx - hr * 0.6)} ${f1(cy - hr * 0.6)} q${f1(hr * 0.4)} ${f1(-hr * 0.2)} ${f1(hr * 0.8)} 0" stroke="${mix(hair, '#fff', 0.3)}" stroke-width="1" fill="none" opacity="0.6"/><path d="M${f1(cx - hr * 1.3)} ${f1(cy + hr * 0.75)} Q${f1(cx)} ${f1(cy + hr * 0.45)} ${f1(cx + hr * 1.2)} ${f1(cy + hr * 0.8)}" stroke="${col}" stroke-width="${f1(hr * 0.35)}" fill="none" stroke-linecap="round"/>`; } });
       // a stool by some beds with a cup on it; a chamber pot under one
@@ -84,10 +104,10 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 13.5, RH: 3.3, cam: { z: 0.8, HZ: 480,
       const r = rng(3); for (let k = 0; k < 14; k++) { const t = (cam.t * 0.4 + r()) % 1, p = P([BRAZ[0] + (r() - 0.5) * 0.3, 0.9 + t * 1.6, BRAZ[2]]); if (p) o += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.8 + r())}" fill="#ffd890" opacity="${f1(0.8 * (1 - t))}"/>`; }
       o += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(2.4 * pw)}" fill="${rad(c[0], c[1], 2.4 * pw, [[0, '#ff9a40', 0.3], [1, '#ff9a40', 0]])}"/>`;
       return o; } });
-    unit(b, [prismN(0.9, 5.2, 0.15, 8, 0, 0.36, wood, () => [x => x.line(x.umin, 0.1, x.umax, 0.1, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin, 0.3, x.umax, 0.3, 0.01, x.lw * 2, '#2a2a30')], M('#1a2430'))], []);
+    unit(b, [prismN(0.9, 5.0, 0.15, 8, 0, 0.36, wood, () => [x => x.line(x.umin, 0.1, x.umax, 0.1, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin, 0.3, x.umax, 0.3, 0.01, x.lw * 2, '#2a2a30')], M('#1a2430'))], []);
 
     // ---- herbs drying from the tie-beams; a lantern over the near end
-    for (const [x, z, sd] of [[-1.6, 2.0, 2], [-0.9, 2.0, 4], [0.7, 2.0, 2], [1.5, 2.0, 4], [-1.3, 4.25, 4], [0.4, 4.25, 2], [1.4, 4.25, 4], [-0.6, 6.5, 2], [1.0, 6.5, 4], [-1.4, 8.75, 2]]) sprite('onions', [x, RH - 0.24, z], sd, sd % 2 ? 1 : -1);
+    for (const [x, z, sd] of [[-1.6, 2.0, 2], [-0.9, 2.0, 4], [0.7, 2.0, 2], [1.5, 2.0, 4], [-1.3, 4.0, 4], [0.4, 4.0, 2], [1.4, 4.0, 4], [-0.6, 6.0, 2], [1.0, 6.0, 4], [-1.4, 8.0, 2]]) sprite('onions', [x, RH - 0.24, z], sd, sd % 2 ? 1 : -1);
     ironLantern([0.35, 2.55, 3.7]);
 
     // ---- the near left: shelves of jars and bottles, a work table with a mortar, bowls and rolled bandage
