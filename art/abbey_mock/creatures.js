@@ -163,4 +163,26 @@ function hanging(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-module.exports = { mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+// an old yew, clipped long ago and grown shaggy since: a column of ragged foliage, lit on its moon side, a dead patch
+// here and there; every one its own height, lean and shape
+function yew(p, s, t, dir = 1, k = 0, seed = 1) {
+  const r = rng(seed), h = 3.6 + r() * 1.6, w = 0.9 + r() * 0.5, lean = (r() - 0.5) * 0.25;
+  let o = shadow(p, s, w * 1.3, 0.5);
+  o += shape(p, s, 1, [[-0.1, 0], [0.12, 0], [0.09, 0.7], [-0.08, 0.7]], '#2a1e16', 1.2);
+  const tiers = 4 + Math.floor(r() * 3);
+  for (let i = 0; i < tiers; i++) {
+    const v0 = 0.5 + i * (h - 0.6) / tiers, v1 = v0 + (h - 0.6) / tiers * 1.5, ww = w * (1 - i / (tiers + 1.5)) * (0.85 + r() * 0.3), cx = lean * (v0 / h);
+    const n = 22, pts = [];
+    for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2, rr = 1 + (r() - 0.5) * 0.38 + (j % 2 ? -0.12 : 0.08); pts.push([cx + Math.cos(a) * ww * rr, (v0 + v1) / 2 + Math.sin(a) * (v1 - v0) / 2 * rr]); }
+    const base = mixc('#1a2a1e', '#243a28', r());
+    o += shape(p, s, 1, pts, base, 1.4);
+    // the moon side, up and to the left, catching pale
+    const lit = pts.filter(([x, y]) => x < cx - ww * 0.15 && y > (v0 + v1) / 2 - (v1 - v0) * 0.1);
+    if (lit.length > 2) o += shape(p, s, 1, [[cx - ww * 0.1, (v0 + v1) / 2], ...lit], mixc(base, '#7a9a88', 0.28), 0.01, ' opacity="0.8"');
+    for (let q = 0; q < 6; q++) { const x = cx + (r() - 0.5) * ww * 1.4, y = v0 + r() * (v1 - v0); o += line(p, s, 1, [[x, y], [x + (r() - 0.5) * 0.15, y - 0.12]], '#0c140e', 0.012); }
+    if (r() < 0.25) { const x = cx + (r() - 0.3) * ww, y = v0 + r() * (v1 - v0) * 0.8; o += shape(p, s, 1, [[x - 0.15, y], [x + 0.12, y + 0.05], [x + 0.1, y + 0.22], [x - 0.12, y + 0.2]], '#5a4a2a', 0.8, ' opacity="0.85"'); }
+  }
+  return o;
+}
+
+module.exports = { yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };

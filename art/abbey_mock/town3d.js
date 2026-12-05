@@ -273,6 +273,12 @@ module.exports = function Town3D(K, cam, EM) {
   };
   const banner = (u, vt, w, len, col = '#7a2228') => x => { const q = x.proj([[u - w / 2, vt], [u + w / 2, vt], [u + w / 2, vt - len], [u, vt - len + w * 0.45], [u - w / 2, vt - len]], 0.06);
     return (q ? `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : '') + x.line(u - w / 2 - 0.12, vt, u + w / 2 + 0.12, vt, 0.08, x.lw * 1.6) + x.line(u, vt - len * 0.45, u, vt - len * 0.45 + 0.01, 0.07, x.lw * 3, '#e8c070'); };
+  // quoins: the big dressed stones at a wall's corners, long and short in turn, paler than the walling
+  const quoins = (h, seed = 1) => x => { let s = ''; const r = rng(seed);
+    for (let v = 0, k = 0; v < h - 0.05; v += 0.42, k++) for (const sd of [-1, 1]) { const L = (k + (sd > 0 ? 1 : 0)) % 2 ? 0.62 : 0.38, u0 = sd < 0 ? x.umin : x.umax - L, tint = r();
+      const q = x.proj([[u0, v + 0.02], [u0 + L, v + 0.02], [u0 + L, v + 0.4], [u0, v + 0.4]], 0.02); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || STONE, '#d8dce8', 0.12 + tint * 0.06)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; }
+    return s; };
+  const strapHinges = (u, w, vs) => x => vs.map(v => x.line(u - w / 2, v, u + w * 0.3, v, 0.02, x.lw * 2.6, '#2a2a30') + x.line(u + w * 0.3, v - 0.04, u + w * 0.3, v + 0.04, 0.02, x.lw * 2.6, '#2a2a30')).join('');
   // timber framing: posts, rails and braces laid on a plaster face
   const timber = (posts, rails, braces = []) => x => {
     const bw = 0.2; let s = '';
@@ -392,11 +398,38 @@ module.exports = function Town3D(K, cam, EM) {
   B.almonry = (az, r) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
     const b = Building(az, r, 81), w = 3, d = 7, j = 0.4;
     unit(b, [box(-w, w, 0, 3, 0, d, mats.stone, { front: [courses(81), door(-0.4, 3.4, 2.4, { shape: 'rect', leaves: 0, depth: 1.5, inner: (x, off) => { let s = ''; for (const v of [0.9, 1.5, 2.1]) s += x.line(-2, v, 1.3, v, off * 0.98, x.lw * 1.6, '#5a3a22'); for (const [u, v, c] of [[-1.6, 1.05, '#c88a3a'], [-1.2, 1.05, '#d8a84a'], [0.4, 1.65, '#8a5a30'], [0.8, 1.65, '#c88a3a'], [-0.6, 2.25, '#e8d0a0']]) { const p = x.P(u, v, off * 0.98); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.13 * x.pxm)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; } return s; } }),
-      door(2.35, 0.9, 2.1, { shape: 'rect', open: false })], left: [courses(82)], right: [courses(83)], back: [courses(84)] }),
+      door(2.35, 0.9, 2.1, { shape: 'rect', open: false }), strapHinges(2.35, 0.9, [0.45, 1.65]), quoins(3, 85)], left: [courses(82), quoins(3, 86),
+      x => { const q = x.proj([[0.6, 0.4], [1.7, 0.45], [1.68, 1.6], [0.62, 1.55]], 0.03); let s2 = q ? `<path d="${P2(q)}" fill="#4e3a26" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; for (const v of [0.68, 0.96, 1.24]) s2 += x.line(0.62, v, 1.69, v + 0.02, 0.035, x.lw * 0.7); return s2 + x.line(0.75, 0.5, 0.75, 1.5, 0.04, x.lw * 1.4, '#2a2a30') + x.line(1.55, 0.52, 1.55, 1.52, 0.04, x.lw * 1.4, '#2a2a30'); }],
+      right: [courses(83), quoins(3, 87)], back: [courses(84)] }),
     house(-w - 0.1, w + 0.1, 3, 6.4, 2.8, -j, d, mats.plaster, { bottom: true, front: [timber([-3.1, -1.0, 1.0, 3.1], [3.3, 6.2], [[-3.1, 3.3, -1.0, 6.2], [3.1, 3.3, 1.0, 6.2]]), win(-2, 0.8, 0.8, 1.2, { shape: 'rect' }), win(2, 0.8, 0.8, 1.2, { shape: 'rect', lit: false }), win(0, 4.0, 0.6, 0.8)],
       left: [timber([0.5, 3, 5.5], [3.3])], right: [timber([0.5, 3, 5.5], [3.3]), win(0.5, 1, 0.7, 1, { shape: 'rect' })], back: [timber([-1.5, 1.5], [3.3])] })], roof(-w - 0.1, w + 0.1, 6.4, 2.8, -j, d, mats.tile));
     unit(b, [box(-2.2, 1.4, 0, 0.95, -0.7, 0, mats.wood, { front: [x => { let s = ''; for (let u = x.umin + 0.45; u < x.umax; u += 0.45) s += x.line(u, 0, u, 0.95, 0, x.lw * 0.6); return s; }] })], [], { bias: -0.6 });
     unit(b, [], [slab([[-2.4, 2.35, -1.4], [1.6, 2.35, -1.4], [1.6, 2.95, 0], [-2.4, 2.95, 0]], M('#e8dcc0', { tex: false }), [x => { let s = ''; for (let k = 0; k < 8; k += 2) { const q = x.proj([[x.umin + k * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, x.vmax + 1], [x.umin + k * (x.umax - x.umin) / 8, x.vmax + 1]], 0.01); if (q) s += `<path d="${P2(q)}" fill="#9a2a2a"/>`; } return s; }])], { bias: -0.7 });
+    // ---- hand detail (2026-12-05 detail pass): the timbers that carry it, the roof's edges, its chimney, its repairs
+    const grain = x => { let s2 = ''; const r = rng(x.seed || 3); for (let k = 0; k < 4; k++) { const v = 0.03 + r() * Math.max(0.02, x.vmax - 0.06); s2 += x.line(x.umin, v, x.umin + (x.umax - x.umin) * (0.3 + r() * 0.7), v + (r() - 0.5) * 0.02, 0.003, x.lw * 0.5, '#140c06', 0.7); } return s2; };
+    unit(b, [box(-2.25, 1.45, 2.4, 2.64, -0.1, 0.12, mats.timber, { front: [grain], top: [grain] }), box(1.8, 2.9, 2.1, 2.28, -0.07, 0.1, mats.timber, { front: [grain] })], [], { bias: -0.3 });
+    { const parts = [box(-w - 0.2, w + 0.2, 2.86, 3.06, -j - 0.06, -j + 0.14, mats.timber, { front: [grain], bottom: true })];
+      for (let x0 = -w + 0.1; x0 < w - 0.1; x0 += 0.5) parts.push(box(x0, x0 + 0.16, 2.72, 2.88, -j, 0.05, mats.timber, { front: [] }));
+      unit(b, parts, [], { bias: -0.35 }); }
+    { const t = 2.8 / 3.1, zb = -j - 0.47, eL = [-w - 0.55, 6.4 - 0.45 * t], top = 6.4 + 2.8 + 0.08;
+      for (const sd of [-1, 1]) { const f = slab([[sd * -eL[0], eL[1] - 0.24, zb], [0, top - 0.24, zb], [0, top + 0.02, zb], [sd * -eL[0], eL[1] + 0.02, zb]], mats.timber, [grain]); f.n = [0, 0, -1]; f.slabEdge = false;
+        b.units.push({ c: [sd * 1.6, 8, zb - 0.3], bias: -0.2, draw: () => drawFace(b, f, dot(sub(camW, b.W(f.p[0])), b.Wd(f.n)) <= 0) }); } }
+    unit(b, [box(-0.13, 0.13, 6.4 + 2.8 + 0.02, 6.4 + 2.8 + 0.2, -j - 0.48, d + 0.46, mats.tile, { left: [x => { let s2 = ''; for (let u = x.umin; u < x.umax; u += 0.34) s2 += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s2; }], right: [x => { let s2 = ''; for (let u = x.umin; u < x.umax; u += 0.34) s2 += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s2; }] })], [], { c: [0, 9.5, d / 2 - 0.5], bias: -0.05 });
+    unit(b, [box(1.5, 2.25, 0, 10.1, 4.9, 5.6, mats.stone2, { front: [courses(88)], left: [courses(89)], right: [courses(90)], back: [courses(91)] }), box(1.42, 2.33, 10.1, 10.3, 4.82, 5.68, mats.stone, {})], [], { post: smokeAt(b, [1.88, 10.4, 5.25]) });
+    unit(b, [box(-2.42, -2.34, 0, 2.4, -1.44, -1.36, mats.timber, {}), box(1.56, 1.64, 0, 2.4, -1.44, -1.36, mats.timber, {})], [], { bias: -0.8, post: () => { let s2 = ''; for (const xx of [-2.38, 1.6]) { const a = b.W([xx, 2.4, -1.4]), l = lineW(a, b.W([xx, 2.95, 0])); s2 += seg(l, inkW(pxmAt(a)) * 0.8, '#6a5a3a'); } return s2; } });
+    { const f = slab([[-2.4, 2.35, -1.41], [1.6, 2.35, -1.41], [1.6, 2.15, -1.42], [-2.4, 2.15, -1.42]], M('#e8dcc0', { tex: false }), [x => { let s2 = ''; const n = 16; for (let k = 0; k < n; k++) { const u0 = x.umin + k * (x.umax - x.umin) / n, u1 = u0 + (x.umax - x.umin) / n, c = Math.floor(k / 2) % 2 ? '#9a2a2a' : '#e8dcc0';
+        const q = x.proj([[u0, x.vmax + 0.1], [u1, x.vmax + 0.1], [u1, 0.06], [(u0 + u1) / 2, -0.02], [u0, 0.06]], 0.005); if (q) s2 += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; }
+        const tq = x.proj([[x.umin + 2.6, 0.05], [x.umin + 2.75, 0.2], [x.umin + 2.85, 0.04]], 0.01); return s2 + (tq ? `<path d="${P2(tq)}" fill="#1a1410"/>` : ''); }]); f.n = [0, 0, -1]; f.slabEdge = false;
+      b.units.push({ c: [-0.4, 2.25, -1.6], bias: -0.75, draw: () => drawFace(b, f, dot(sub(camW, b.W(f.p[0])), b.Wd(f.n)) <= 0) }); }
+    { const plankS = x => { let s2 = ''; for (let u = x.umin + 0.11; u < x.umax; u += 0.11) s2 += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s2 + x.line(x.umin, x.vmax * 0.25, x.umax, x.vmax * 0.22, 0.004, x.lw * 1.2, '#2a1a0e') + x.line(x.umin, x.vmax * 0.78, x.umax, x.vmax * 0.75, 0.004, x.lw * 1.2, '#2a1a0e'); };
+      const sh1 = slab([[-2.43, 3.8, -j - 0.02], [-2.43, 5.02, -j - 0.02], [-2.88, 5.02, -j - 0.3], [-2.88, 3.8, -j - 0.3]], M('#3e4a3a'), [plankS]); sh1.n = norm(cross(sub(sh1.p[1], sh1.p[0]), sub(sh1.p[2], sh1.p[0]))); if (sh1.n[2] > 0) sh1.n = mul(sh1.n, -1);
+      const sh2 = slab([[1.58, 3.84, -j - 0.04], [2.0, 3.95, -j - 0.05], [2.06, 4.98, -j - 0.06], [1.62, 4.9, -j - 0.05]], M('#3e4a3a'), [plankS]); sh2.n = [0, 0, -1];
+      for (const f of [sh1, sh2]) { f.slabEdge = false; b.units.push({ c: avg(f.p), bias: -0.2, draw: () => drawFace(b, f, dot(sub(camW, b.W(f.p[0])), b.Wd(f.n)) <= 0) }); } }
+    unit(b, [box(-2.55, -1.45, 3.62, 3.84, -j - 0.28, -j, mats.wood, { front: [grain], top: [x => { let s2 = ''; const r = rng(44); for (let k = 0; k < 14; k++) { const p = x.P(x.umin + 0.06 + r() * (x.umax - x.umin - 0.12), 0.05 + r() * 0.15, 0.02); if (p) s2 += `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 0.06 * x.pxm)}" r="${f1(Math.max(1, 0.05 * x.pxm))}" fill="${r() < 0.6 ? '#3a5a2a' : r() < 0.5 ? '#a8323a' : '#c8a040'}" stroke="${INK}" stroke-width="0.6"/>`; } return s2; }] })], [], { bias: -0.3 });
+    unit(b, [box(2.88, 3.06, 2.2, 2.46, -0.42, -0.24, M('#ffd890', { emit: true, tex: false }), {})], [], { bias: -0.5, post: () => { const a = b.W([2.97, 2.62, 0]), l = lineW(a, b.W([2.97, 2.62, -0.33])), l2 = lineW(b.W([2.97, 2.62, -0.33]), b.W([2.97, 2.46, -0.33])), p = ptW(b.W([2.97, 2.33, -0.33])), lw = inkW(pxmAt(a));
+      return seg(l, lw * 1.6, '#2a2a30') + seg(l2, lw, '#2a2a30') + (p ? `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(1.6 * pxmAt(a))}" fill="${rad(p[0], p[1], 1.6 * pxmAt(a), [[0, WARM, 0.4], [1, WARM, 0]])}"/>` : ''); } });
+    { const f = slab([[-w - 1.7, 0, 3.0], [-w - 1.48, 0, 3.0], [-w + 0.02, 2.7, 3.0], [-w + 0.02, 2.95, 3.0]], mats.timber, [grain]); f.slabEdge = false; f.n = [-0.0, 0, -1];
+      b.units.push({ c: [-w - 0.9, 1.3, 2.6], bias: 0, draw: () => drawFace(b, f, false) }); }
     sign(b, w - 0.2, 3.9, 'purse');
     pool(b, -0.4, -1.8, 2.8, 0.45);
     // the day's stock brought out to be counted: crates stacked by the corner (one split, straw spilling), a barrel
