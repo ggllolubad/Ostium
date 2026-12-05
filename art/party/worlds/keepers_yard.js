@@ -163,6 +163,19 @@ function fennYard() {
   return f;
 }
 
+// ------------------------------------------------------------------ MOTHER HILD, THE SMITH, in the yard
+// Her own figure (dirAC2.js smith: the hammer on her shoulder, the tongs holding a bar still glowing from the fire, the
+// apron, the keys), redrawn in the yard's light: the forge mouth beside her warm on the side she faces, the moon cool
+// on her back, her breath in the cold.
+function hildYard(room = false) {
+  const D = require('../dirAC2'), h = Object.values(D).flat().find(q => q && q.key === 'smith');
+  Fig.forceOpts = room ? { light: [0.7, -0.55], keyTint: '#ffb060', shadowTint: '#241414', rim: '#ff9a50', rimDir: [1, -0.3], grimeY: 690 }
+    : { light: [0.6, -0.8], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 690 };
+  try { const f = h.build(); if (!room) breath(f, [354, 306], [1, -0.08]); KK.glow(f, [500, 590], 70, 50, '#ff9a40', room ? 0.4 : 0.3); return f; } finally { Fig.forceOpts = null; }
+}
+// Hild inside her smithy: the same, lit from the forge behind her, mirrored to face back toward it across the anvil
+const hildRoom = () => hildYard(true);
+
 // ------------------------------------------------------------------ BROTHER FENN AT HIS COUNTER (the Almonry inside)
 // The same man indoors, behind the counter that runs across the Almonry: leaning his weight on it, his near hand flat
 // on the day ledger, the quill in the other poised over the next line, and his head come up to whoever has just walked
@@ -249,6 +262,8 @@ function fennCounter() {
 module.exports = {
   heroes: [
     { key: 'fenn', name: 'Brother Fenn, the Almoner (yard)', tier: 'human', w: W, h: H_, build: fennYard },
+    { key: 'hild', name: 'Mother Hild, the Smith (yard)', tier: 'human', w: W, h: H_, build: hildYard },
+    { key: 'hild_room', name: 'Mother Hild in her smithy', tier: 'human', w: W, h: H_, build: hildRoom, flip: true },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };

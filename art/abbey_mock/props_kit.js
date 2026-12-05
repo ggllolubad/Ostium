@@ -512,6 +512,34 @@ function monk(seed, set, dir, frame) {
 }
 function ropeBeltM(s, hab) { const { f, pp } = s; f.line(pp([[-0.17, 0.82], [0.0, 0.8], [0.17, 0.83]]), 5, '#a08860'); f.line(pp([[0.0, 0.8], [0.02, 0.6], [0.0, 0.45]]), 3.4, '#a08860'); f.line(pp([[-0.17, 0.82], [0.17, 0.83]]), 1, '#4a3a20', { dash: '4 3', op: 0.7 }); }
 
+
+// the smith's anvil on its oak stump, side on: the flat face, the horn tapering away to the right, the heel with its
+// hardy and pritchel holes, the waist pinched in above the spread feet, iron bands round the stump; a hammer laid on
+// the face, and (frame 1) a bar just out of the fire lying across the horn
+function anvil(seed, set, dir, frame) {
+  const s = sprite(seed, set, 1.6, 1.1, dir), { f, P, pp, r } = s;
+  const ironC = '#3e3e48', oak = '#6a4a30';
+  // the stump: a short log, bark on its sides, two iron hoops
+  const st = [[-0.34, 0], [0.34, 0], [0.32, 0.54], [0.3, 0.6], [-0.3, 0.6], [-0.33, 0.54]];
+  let bk = ''; for (let k = 0; k < 9; k++) { const a = P(-0.3 + k * 0.075, 0.02), b = P(-0.29 + k * 0.075 + (r() - 0.5) * 0.02, 0.58); bk += `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#24160e" stroke-width="2" opacity="0.6"/>`; }
+  f.part(pp(st), { fill: oak, shade: 0.5, inkW: 1.5, inkHeavy: 3, tex: s.T('wood'), texOp: 0.5, over: bk });
+  for (const y of [0.12, 0.46]) f.part(pp([[-0.345, y], [0.345, y], [0.34, y + 0.05], [-0.34, y + 0.05]]), { fill: '#2a2a32', shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false, sharp: true });
+  // the anvil
+  const body = [[-0.26, 0.6], [0.26, 0.6], [0.2, 0.66], [0.12, 0.7], [0.11, 0.78], [0.2, 0.82], [0.34, 0.83], [0.62, 0.86], [0.7, 0.88, 1], [0.52, 0.92], [0.34, 0.95], [0.3, 0.97], [-0.36, 0.97, 1],
+    [-0.36, 0.89, 1], [-0.24, 0.88], [-0.12, 0.82], [-0.11, 0.72], [-0.2, 0.66]];
+  f.part(pp(body), { fill: ironC, shade: 0.55, hi: 0.15, inkW: 1.6, inkHeavy: 3.4, tex: s.T('mottle'), texOp: 0.35 });
+  f.part(pp([[-0.36, 0.95], [0.3, 0.95], [0.3, 0.97], [-0.36, 0.97]]), { fill: '#8a8a96', shade: 0.2, inkW: 0.8, inkHeavy: 0, cast: false, sharp: true, hatch: false });   // the polished face
+  f.flat(pp([[-0.3, 0.955], [-0.26, 0.955], [-0.26, 0.97], [-0.3, 0.97]]), '#0a0a0e'); f.flat(ell(P(-0.2, 0.962), 2.4, 1.4, 0, 8), '#0a0a0e');   // hardy and pritchel holes
+  f.line(pp([[0.3, 0.96], [0.62, 0.87]]), 2, '#ff9a50', { op: 0.45 }); f.line(pp([[-0.36, 0.97], [0.28, 0.97]]), 2.2, '#ffb060', { op: 0.55 });   // the fire on its edges
+  // the hammer on the face
+  f.part(E.limb(P(-0.28, 1.0), P(0.12, 1.02), 0.035 * s.ppm, 0.03 * s.ppm), { fill: '#6a4a2e', shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false, tex: s.T('wood'), texOp: 0.4 });
+  f.part(pp([[0.1, 0.975], [0.2, 0.975], [0.21, 1.06], [0.09, 1.06]]), { fill: '#4a4a56', shade: 0.45, inkW: 1.2, inkHeavy: 1.8, cast: false, sharp: true });
+  if (frame === 1) { f.part(E.limb(P(0.2, 0.93), P(0.78, 0.86), 0.04 * s.ppm, 0.035 * s.ppm), { fill: '#ffb050', shade: 0.15, inkW: 1, inkHeavy: 0, cast: false, hatch: false, noShade: false });
+    f.line(pp([[0.25, 0.925], [0.76, 0.862]]), 2, '#fff2c0'); KK_glow(f, P(0.55, 0.9), 60, 30); }
+  return s;
+}
+const KK_glow = (f, c, rx, ry) => { const id = f.id('gl'); f.defs.push(`<radialGradient id="${id}"><stop offset="0" stop-color="#ff9a40" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient>`); f.raw(`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`); };
+
 // ------------------------------------------------------------------------------------------------- BAKE LIST
 const KINDS = {
   sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
@@ -524,6 +552,7 @@ const KINDS = {
   crow: { anim: true, n: 1, frames: 2, fn: crow, sets: ['yard'] },
   mule: { anim: true, n: 1, frames: 2, fn: mule, sets: ['yard'] },
   monk: { anim: true, n: 4, frames: 2, fn: monk, sets: ['yard'] },
+  anvil: { anim: true, n: 1, frames: 2, fn: anvil, sets: ['room', 'yard'] },
 };
 function bake(dir) {
   fs.mkdirSync(dir, { recursive: true });

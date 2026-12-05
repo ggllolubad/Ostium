@@ -70,11 +70,11 @@ function camera(shot, i) {
   }
   // the Almonry slice (2026-12-05): from the church, turn left to the Almonry (3.5 s), hold on it (2 s), walk in toward
   // its door (2.4 s), the last half second fading
-  const ALM = RING.find(q => q[0] === 'almonry')[1] * D2R;
+  const SL = RING.find(q => q[0] === (process.env.SLICE || 'almonry')), ALM = SL[1] * D2R, FLY = SL[2] - 4.2;   // the building turned to and walked into (SLICE=smithy ...)
   if (shot === 'slice_turn') { const a = ease(i / 104); return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM * a, cloud: 0, t: 20 + i / 30 }; }
-  if (shot === 'slice_hold') return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM, cloud: 0, t: 23.5 + i / 30, hover: 'almonry' };
-  if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, 11.2, a);
-    return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: 'almonry', fade: Math.max(0, (t - 0.72) / 0.28) }; }
+  if (shot === 'slice_hold') return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM, cloud: 0, t: 23.5 + i / 30, hover: SL[0] };
+  if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, FLY, a);
+    return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: SL[0], fade: Math.max(0, (t - 0.72) / 0.28) }; }
   // the panorama bake (pano.py): 16 narrow views round the middle of the yard, time stopped
   if (shot === 'mask') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true, mask: true };
   if (shot === 'pano') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true };
@@ -244,31 +244,19 @@ function frame(shot, i, extra = {}) {
   // ---- everything that stands up, far to near: the wall's bays, the gate, the houses, trees, brothers, lights
   const items = [];
   const shadeFace = (q, col, dark, stroke = true) => `<path d="${EL.P2(q)}" fill="${col}"/>` + EL.tex(q, 0.4) + `<path d="${EL.P2(q)}" fill="#0a0c14" opacity="${dark}"/>` + (stroke ? `<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : '');
-  const NB = 90;
-  for (let k = 0; k < NB; k++) {
-    const a0 = k * 360 / NB, a1 = (k + 1) * 360 / NB, am = (a0 + a1) / 2;
+  // the curtain wall: each 4-degree bay a solid along its straight run (town3d), ashlar on its yard face, the walk on
+  // top, merlons in pairs with the odd one fallen; stains and grime come with the faces
+  for (let k = 0; k < 90; k++) { const a0 = k * 4, a1 = a0 + 4, am = a0 + 2;
     if (Math.abs(((am - GATE + 540) % 360) - 180) < (GATE_W / 2 / WR) / D2R + 2) continue;
-    const [ix0, iz0] = polar(a0, wallR(a0)), [ix1, iz1] = polar(a1, wallR(a1)), [ox0, oz0] = polar(a0, wallR(a0) + WT), [ox1, oz1] = polar(a1, wallR(a1) + WT), [mx, mz] = polar(am, wallR(am) + WT / 2);
-    items.push({ d: dist(mx, mz), draw: () => {
-      let s = '';
-      const inward = (cx - mx) * -Math.sin(am * D2R) + (cz - mz) * -Math.cos(am * D2R) > 0;
-      const face = inward ? [[ix0, 0, iz0], [ix1, 0, iz1], [ix1, WH, iz1], [ix0, WH, iz0]] : [[ox0, 0, oz0], [ox1, 0, oz1], [ox1, WH, oz1], [ox0, WH, oz0]];
-      const q = clipProj(face); if (q) { s += shadeFace(q, '#565a64', inward ? 0.22 : 0.4, false);
-        const c = face.map(W2C); if (c[2][2] > NEAR && c[3][2] > NEAR) { const a = proj(c[3]), b = proj(c[2]); s += EL.ln(a[0], a[1], b[0], b[1], 2, INK); }
-        if (c[0][2] > NEAR && c[1][2] > NEAR) { const a = proj(c[0]), b = proj(c[1]); s += EL.ln(a[0], a[1], b[0], b[1], 1.6, INK); }
-        // stone courses
-        for (const y of [1.5, 3, 4.5]) { const f = [[face[0][0], y, face[0][2]], [face[1][0], y, face[1][2]]].map(W2C); if (f[0][2] > NEAR && f[1][2] > NEAR) { const a = proj(f[0]), b = proj(f[1]); s += EL.ln(a[0], a[1], b[0], b[1], 1, INK, 0.35); } } }
-      if (E > WH) { const t = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ox1, WH, oz1], [ox0, WH, oz0]]); if (t) s += shadeFace(t, '#6a6e78', 0.05); }
-      if (inward && q) { const rw = rng(k * 13 + 1); for (let j = 0; j < 2; j++) if (rw() < 0.5) { const t = rw(), h0 = WH - rw() * 0.5, len = 1 + rw() * 3; const A = W2C([ix0 + (ix1 - ix0) * t, h0, iz0 + (iz1 - iz0) * t]), B2 = W2C([ix0 + (ix1 - ix0) * t, h0 - len, iz0 + (iz1 - iz0) * t]);
-          if (A[2] > NEAR && B2[2] > NEAR) { const a = proj(A), b = proj(B2), w = 0.3 * FL / A[2]; s += `<path d="M${f1(a[0] - w)} ${f1(a[1])} L${f1(a[0] + w)} ${f1(a[1])} L${f1(b[0] + w * 0.3)} ${f1(b[1])} L${f1(b[0] - w * 0.3)} ${f1(b[1])} Z" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#14120e', 0.4], [1, '#14120e', 0]])}"/>`; } }
-        if (rw() < 0.18) { const t = rw(); const A = W2C([ix0 + (ix1 - ix0) * t, 0.2, iz0 + (iz1 - iz0) * t]); if (A[2] > NEAR) { const a = proj(A), sc = FL / A[2]; for (let j = 0; j < 12; j++) s += `<circle cx="${f1(a[0] + (rw() - 0.5) * 1.6 * sc)}" cy="${f1(a[1] - rw() * 2.6 * sc)}" r="${f1(0.22 * sc * (0.6 + rw()))}" fill="${mix('#1e2a1c', '#34442c', rw())}"/>`; } } }
-      if (k % 2 === 0 && (k * 7) % 11 !== 3 && (k * 5) % 13 !== 4) { const m = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ix1, WH + 0.9, iz1], [ix0, WH + 0.9, iz0]]); if (m) s += shadeFace(m, '#565a64', 0.2); }
-      return s; } });
-  }
+    const p0 = polar(a0, wallR(a0)), p1 = polar(a1, wallR(a1)), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    const t = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], out = [-t[1], t[0]], azm = Math.atan2(mid[0], mid[1]) / D2R, f = Math.atan2(out[0], out[1]) / D2R, yaw = ((f - azm + 540) % 360) - 180;
+    const b = T.Building(azm, Math.hypot(...mid), 900 + k, yaw), parts = [T.box(-L / 2 - 0.03, L / 2 + 0.03, 0, WH, 0, WT, T.mats.stone, { front: [T.courses(900 + k)] })];
+    const rm = rng(950 + k); for (const u of [-L / 4, L / 4]) if (rm() > 0.12) parts.push(T.box(u - 0.34, u + 0.34, WH, WH + 0.85, 0.05, WT, T.mats.stone, {}));
+    T.unit(b, parts, []); houses.push(['wall', { b, noShadow: true }]); }
   // the houses, the gate, the well and the stone: true solids, every unit sorted on its own
   for (const [k, H_] of houses) {
     const b = H_.b;
-    items.push({ d: dist(b.O[0], b.O[2]) + 400, draw: () => T.shadowOf(b), skipMask: true });
+    if (!H_.noShadow) items.push({ d: dist(b.O[0], b.O[2]) + 400, draw: () => T.shadowOf(b), skipMask: true });
     for (const u of b.units) { const wc = b.W(u.c), c = toCam(wc[0], wc[2]); if (c[1] < -12 || (c[1] > 0 && Math.abs(c[0] / c[1]) > 3.2 && c[1] < 40)) continue;
       items.push({ d: dist(wc[0], wc[2]) + u.bias, draw: u.draw, key: k }); }
     // its small life and loose things, and its keeper beside the door

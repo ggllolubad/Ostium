@@ -351,6 +351,29 @@ module.exports = function Town3D(K, cam, EM) {
     if (shape !== 'circle') s += x.line(u - w / 2 - 0.08, v0, u + w / 2 + 0.08, v0, 0.04, x.lw * 2.2);
     return s;
   };
+
+  // the smithy's forge through its mouth: a smoke-black room, the hearth at the back with its bed of coals white at the
+  // heart, flames licking up under the hood, the light thrown up the back wall; the anvil between, rimmed by the fire;
+  // tongs and hammers on the side wall; sparks
+  const forgeInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), dep = -off;
+    const hz = [[-1.75, 0], [0.05, 0], [0.05, 0.9], [-1.75, 0.9]], hb = x.proj(hz, off * 0.92);
+    const gc = P(-0.85, 1.0, off * 0.95); if (gc) { const R = 1.8 * x.pxm; s += `<circle cx="${f1(gc[0])}" cy="${f1(gc[1])}" r="${f1(R)}" fill="${rad(gc[0], gc[1], R, [[0, '#ff9a40', 0.75], [0.35, '#c85a20', 0.35], [1, '#c85a20', 0]])}"/>`; }
+    for (let k = 0; k < 6; k++) { const v = 0.35 + k * 0.42, l = x.proj([[-2.2, v], [1.6, v]], off * 0.99); if (l) s += `<path d="M${f1(l[0][0])} ${f1(l[0][1])} L${f1(l[1][0])} ${f1(l[1][1])}" stroke="#05030a" stroke-width="${f1(x.lw * 0.8)}" opacity="0.6"/>`; }
+    const hood = x.proj([[-1.9, 1.55], [0.2, 1.55], [-0.35, 3.2], [-1.35, 3.2]], off * 0.9); if (hood) s += `<path d="${P2(hood)}" fill="#1e1612" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const hl = x.proj([[-1.9, 1.55], [0.2, 1.55], [0.2, 1.68], [-1.9, 1.68]], off * 0.88); if (hl) s += `<path d="${P2(hl)}" fill="#c86a30" opacity="0.85"/>`;
+    if (hb) s += `<path d="${P2(hb)}" fill="#3a2a22" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(-1.75, 0.45, 0.05, 0.45, off * 0.92, x.lw * 0.7, '#1a0e0a', 0.8);
+    const bed = x.proj([[-1.6, 0.9], [-0.1, 0.9], [-0.25, 1.08], [-1.45, 1.08]], off * 0.93); if (bed) { const [a, b2] = ybox(bed); s += `<path d="${P2(bed)}" fill="${lin(0, a, 0, b2, [[0, '#fff2b0'], [0.5, '#ffb040'], [1, '#c8401a']])}"/>`; }
+    const r = rng(41); for (let k = 0; k < 7; k++) { const u = -1.45 + k * 0.2 + (r() - 0.5) * 0.08, h = 0.25 + r() * 0.35, b0 = P(u, 1.02, off * 0.93), t0 = P(u + (r() - 0.5) * 0.1, 1.02 + h, off * 0.93); if (b0 && t0) { const w = 0.06 * x.pxm; s += `<path d="M${f1(b0[0] - w)} ${f1(b0[1])} Q${f1(b0[0] - w * 0.4)} ${f1((b0[1] + t0[1]) / 2)} ${f1(t0[0])} ${f1(t0[1])} Q${f1(b0[0] + w * 0.5)} ${f1((b0[1] + t0[1]) / 2)} ${f1(b0[0] + w)} ${f1(b0[1])} Z" fill="${k % 2 ? '#ffd070' : '#ff8a30'}" opacity="0.9"/>`; } }
+    for (let k = 0; k < 14; k++) { const p = P(-1.3 + r() * 1.2, 1.2 + r() * 1.6, off * 0.9); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.6, 0.012 * x.pxm))}" fill="#ffe0a0"/>`; }
+    // the anvil on its stump, dark against the fire, its near edges caught by it
+    const an = x.proj([[0.35, 0.55], [1.15, 0.55], [1.25, 0.72], [1.4, 0.74], [1.15, 0.82], [0.3, 0.82], [0.45, 0.72], [0.55, 0.62]], off * 0.45), st = x.proj([[0.5, 0], [1.0, 0], [0.95, 0.55], [0.55, 0.55]], off * 0.45);
+    if (st) s += `<path d="${P2(st)}" fill="#24180f" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    if (an) s += `<path d="${P2(an)}" fill="#1a1a20" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(0.3, 0.82, 1.15, 0.82, off * 0.45, x.lw * 1.6, '#ff9a50', 0.9);
+    // tongs and hammers hanging on the right
+    for (let k = 0; k < 4; k++) { const u = 0.95 + k * 0.17, a = P(u, 2.25, off * 0.95), b2 = P(u + 0.02, 1.45 + (k % 2) * 0.15, off * 0.95); if (a && b2) s += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b2[0])} ${f1(b2[1])}" stroke="#2a2a30" stroke-width="${f1(Math.max(1, 0.03 * x.pxm))}"/>` + (k % 2 ? `<rect x="${f1(b2[0] - 0.05 * x.pxm)}" y="${f1(b2[1] - 0.02 * x.pxm)}" width="${f1(0.1 * x.pxm)}" height="${f1(0.05 * x.pxm)}" fill="#3a3a42"/>` : ''); }
+    return s;
+  };
   // a doorway: the reveal, the lit room behind it, the leaves swung open into the room (or one shut leaf)
   const door = (u, w, h, o = {}) => x => {
     const shape = o.shape || 'round', open = o.open !== false, out = opening(u, 0, w, h, shape), q = x.proj(out, 0);
@@ -360,7 +383,7 @@ module.exports = function Town3D(K, cam, EM) {
     const id = K.id('dr');
     s += `<path d="${P2(q)}" fill="#1a1612"/><clipPath id="${id}"><path d="${P2(q)}"/></clipPath><g clip-path="url(#${id})">`;
     const back = x.proj(out, -dep);
-    if (back) { const [a, bb] = ybox(back); s += `<path d="${P2(back)}" fill="${open ? (o.fire ? lin(0, a, 0, bb, [[0, '#ffcf70'], [0.6, '#ff7a2a'], [1, '#a8301a']]) : lin(0, a, 0, bb, [[0, '#ffefc0'], [1, '#e8923a']])) : WOOD}"/>`; }
+    if (back) { const [a, bb] = ybox(back); s += `<path d="${P2(back)}" fill="${open ? (o.fire === 'forge' ? '#140e0a' : o.fire ? lin(0, a, 0, bb, [[0, '#ffcf70'], [0.6, '#ff7a2a'], [1, '#a8301a']]) : lin(0, a, 0, bb, [[0, '#ffefc0'], [1, '#e8923a']])) : WOOD}"/>`; }
     if (o.inner) s += o.inner(x, -dep);
     const hs = shape === 'rect' ? h : h - w * (shape === 'pointed' ? 0.8 : 0.5);
     const leaves = open ? (o.leaves || 1) : 0;
@@ -493,13 +516,23 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.smithy = (az, r, yaw = 0) => {   // a low stone forge, the furnace mouth glowing, a chimney with sparks, a trough
     const b = Building(az, r, 71, yaw), w = 3.5, h = 4.2, rise = 2.6, d = 7;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(71), door(-0.6, 3.0, 2.9, { fire: true, depth: 1.6, leaves: 0, inner: (x, off) => { const q = x.proj([[-1.5, 0], [0.3, 0], [0.3, 0.7], [-1.5, 0.7]], off * 0.55); return q ? `<path d="${P2(q)}" fill="#2a2a30" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; } }), win(2.4, 1.3, 0.7, 1.0, { shape: 'rect' })],
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(71), door(-0.6, 3.0, 2.9, { fire: 'forge', depth: 3.2, leaves: 0, inner: forgeInside }), win(2.4, 1.3, 0.7, 1.0, { shape: 'rect' })],
       left: [courses(72), win(0, 1.3, 0.7, 1.0, { shape: 'rect' })], right: [courses(73)], back: [courses(74)] })], roof(-w, w, h, rise, 0, d, mats.tile));
     unit(b, [box(w, w + 1.1, 0, 8.4, 2.6, 3.8, mats.stone2, { front: [courses(75)], right: [courses(76)], back: [courses(77)], left: [courses(78)] })], [], { post: smokeAt(b, [w + 0.55, 8.6, 3.2], true) });
     unit(b, [box(-3.2, -1.8, 0, 0.7, -1.6, -0.9, mats.wood, { top: [x => { const q = x.proj([[x.umin + 0.08, 0.08], [x.umax - 0.08, 0.08], [x.umax - 0.08, x.vmax - 0.08], [x.umin + 0.08, x.vmax - 0.08]], 0.01); return q ? `<path d="${P2(q)}" fill="#3a4a5a"/>` : ''; }] })], [], { bias: -0.5 });
     sign(b, 1.2, 3.2, 'anvil');
     pool(b, -0.6, -1.8, 3.2, 0.55);
-    return { b, top: h + rise + 0.3, door: [-0.6, -1.6] };
+    // the yard work: an anvil on its oak stump, the quench barrel, iron bar stock leaning on the wall, a horseshoe nailed
+    // over the forge mouth for luck, charcoal sacks by the chimney, a cart wheel waiting for its tyre
+    const iron = M('#34343c'), ironL = M('#4a4a54');
+    unit(b, [prismN(1.75, -1.6, 0.34, 9, 0, 0.55, mats.wood, () => [x => { let s2 = ''; for (let k = 0; k < 3; k++) s2 += x.line(x.umin, 0.12 + k * 0.15, x.umax, 0.13 + k * 0.15, 0.004, x.lw * 0.6, '#1a120a', 0.6); return s2; }], M('#7a5a3a')),
+      box(1.52, 1.98, 0.55, 0.7, -1.74, -1.46, iron, {}), box(1.42, 2.08, 0.7, 0.84, -1.72, -1.48, ironL, { top: [x => x.line(x.umin + 0.05, x.vmax * 0.5, x.umax - 0.05, x.vmax * 0.5, 0.002, x.lw * 1.2, '#8a8a94', 0.8)] }),
+      box(2.08, 2.32, 0.74, 0.82, -1.66, -1.54, ironL, {})], [], { bias: -0.6 });
+    unit(b, [prismN(-1.25, -1.35, 0.32, 10, 0, 0.78, mats.wood, () => [x => x.line(x.umin, 0.16, x.umax, 0.16, 0.01, x.lw * 3, '#2a2a30') + x.line(x.umin, 0.62, x.umax, 0.62, 0.01, x.lw * 3, '#2a2a30')], M('#1a2430'))], [], { bias: -0.5 });
+    unit(b, [box(2.75, 2.82, 0, 2.3, -0.12, -0.05, iron, {}), box(2.9, 2.96, 0, 2.15, -0.14, -0.06, iron, {}), box(3.04, 3.1, 0, 2.4, -0.1, -0.04, iron, {}), box(3.18, 3.23, 0, 1.9, -0.16, -0.1, iron, {})], [], { bias: -0.2 });
+    // (a horseshoe over the mouth for luck would sit under the name board: it hangs on the chimney instead)
+    const extras = [['sack', [4.2, 0, -0.6], 1, 0], ['sack', [4.65, 0, -0.2], -1, 1], ['sack', [3.95, 0, -1.2], 1, 0], ['crow', [3.5, 4.75, 0.3], -1, 0], ['hen', [0.9, 0, -2.8], -1, '#5a3a24']];
+    return { b, top: h + rise + 0.3, door: [-0.6, -1.6], extras, keeper: { key: 'hild', at: [-2.65, 0, -2.2] } };
   };
   B.almonry = (az, r, yaw = 0) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
     const b = Building(az, r, 81, yaw), w = 3, d = 7, j = 0.4;

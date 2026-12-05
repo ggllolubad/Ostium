@@ -83,6 +83,7 @@ class Fig {
     }, o);
     this.defs = []; this.out = []; this.n = 0; this.r = rng(this.o.seed);
     this.marks = [{ i: 0, bone: 'root' }]; this.joints = {};
+    if (Fig.forceOpts) Object.assign(this.o, Fig.forceOpts);   // relight a figure drawn by another module (worlds/keepers_yard.js: the yard's light)
     if (Fig.forceLight) this.o.light = Fig.forceLight;   // a wrapper module drawing a whole cast for mirroring (keepers_left.js)
     this.L = norm(this.o.light);
   }
