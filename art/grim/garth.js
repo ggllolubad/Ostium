@@ -819,31 +819,59 @@ add(WELL[1], () => {
 });
 // drawn at the end of the script into a slot left in place, so new detail never shifts the random draws of the rest
 const LATER = [];
-// (2026-12-05, Cole: the almonry's open window showed only light) the dole room behind the window: a back wall of
-// planked timber with shelves, the far side wall, the floor, a hanging lamp, so the light comes from somewhere
+// (2026-12-05, Cole: the almonry's open window showed only light; then: it had no depth) the dole room behind the
+// window, inside the hut (X -5.8 .. -9.6, the end wall at z 8.3). Seen from the garth the window looks down and to the
+// left into it: the end wall runs away from us with its shelves in perspective, a table stands just inside with the
+// broth pot, a lamp hangs over it, the far reaches fall into shadow, and the wall's own thickness shows round the hole.
 function almonryRoom() {
-  const BX = -6.6, Z0 = 6.2, Z1 = 9.4, HT = 2.75, DW = -5.8 - BX;   // what the window shows: the back wall z 7.5..8.9
-  a.raw(planks((s2, t) => [BX + s2, 0, Z0 + t], DW, Z1 - Z0, '#4a3624', { board: 0.2, nails: 0 }));   // floor
-  a.raw(planks((s2, t) => [BX, t, Z0 + s2], Z1 - Z0, HT, '#5a4028', { board: 0.24, nails: 6 }));       // back wall
-  shade([[BX, 0, Z0], [BX, 0, Z1], [BX, HT, Z1], [BX, HT, Z0]], { depth: 30, hatch: 70, mottle: 0.4, grime: 0.4, wash: 0.25 });
-  a.raw(planks((s2, t) => [BX + s2, t, Z1], DW, HT, '#4e3822', { board: 0.24, nails: 4 }));          // far side wall
-  shade([[BX, 0, Z1], [BX + DW, 0, Z1], [BX + DW, HT, Z1], [BX, HT, Z1]], { depth: 30, hatch: 70, mottle: 0.4, grime: 0.4, wash: 0.35 });
-  // a ceiling beam and the lamp hanging from it, the room's own light
-  a.raw(seg([BX, 2.6, 8.1], [-5.8, 2.6, 8.1], INK, 9) + seg([BX, 2.6, 8.1], [-5.8, 2.6, 8.1], '#3a2a1a', 6));
-  a.raw(seg([-6.2, 2.6, 8.1], [-6.2, 2.28, 8.1], INK, 1.6));
-  a.raw(lantern(...P(-6.2, 2.15, 8.1), 7, [-6.2, 2.15, 8.1]));
-  // loaves and crocks along the lower shelf
-  for (let i = 0; i < 6; i++) { const z = 7.75 + i * 0.2, [x, y] = P(-6.55, 1.55, z), k = K(z);
+  const XI = -5.8, XB = -9.4, ZE = 8.3, Z0 = 6.0, HT = 2.75;
+  a.raw(planks((s2, t) => [XB + s2, 0, Z0 + t], XI - XB, ZE - Z0, '#3a2a1c', { board: 0.2, nails: 0 }));       // floor
+  a.raw(planks((s2, t) => [XB, t, Z0 + s2], ZE - Z0, HT, '#4a3422', { board: 0.24, nails: 0 }));               // back wall
+  a.raw(planks((s2, t) => [XB + s2, t, ZE], XI - XB, HT, '#5a4028', { across: true, board: 0.22, nails: 8 })); // end wall, boards running away
+  shade([[XB, 0, ZE], [XI, 0, ZE], [XI, HT, ZE], [XB, HT, ZE]], { depth: 26, hatch: 80, mottle: 0.4, grime: 0.4, wash: 0.3 });
+  // the end wall darkens as it runs away from the window and the lamp
+  { const p0 = P(XI, 1.6, ZE), p1 = P(XB + 1.6, 1.6, ZE), id = a.id('ad');
+    a.raw(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(p0[0])}" y1="0" x2="${f(p1[0])}" y2="0"><stop offset="0" stop-color="#0a0604" stop-opacity="0"/><stop offset="1" stop-color="#0a0604" stop-opacity="0.85"/></linearGradient>`);
+    a.raw(`<path d="${pp([[XB, 0, ZE], [XI, 0, ZE], [XI, HT, ZE], [XB, HT, ZE]])}" fill="url(#${id})"/>`); }
+  // the lamp's pool of light on the end wall; away from it the room sinks into dark
+  { const [lx, ly] = P(-6.55, 1.8, ZE), id = a.id('lp'), k = K(ZE);
+    a.raw(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f(lx)}" cy="${f(ly)}" r="${f(k * 1.6)}"><stop offset="0" stop-color="#0a0604" stop-opacity="0"/><stop offset="0.45" stop-color="#0a0604" stop-opacity="0.35"/><stop offset="1" stop-color="#0a0604" stop-opacity="0.9"/></radialGradient>`);
+    a.raw(`<path d="${pp([[XB, 0, ZE], [XI, 0, ZE], [XI, HT, ZE], [XB, HT, ZE]])}" fill="url(#${id})"/>`); }
+  // shelf brackets on the end wall, in perspective
+  for (const X of [-6.2, -6.9, -7.6]) a.raw(seg([X, 1.3, ZE - 0.02], [X, 2.3, ZE - 0.02], '#2a1a0e', 2.2));
+  // loaves and crocks along the lower shelf (the upper one is laid in below with the window's own loaves)
+  for (let i = 0; i < 6; i++) { const X = -6.15 - i * 0.24, [x, y] = P(X, 1.55, ZE - 0.12), k = K(ZE) * (1 - i * 0.02);
     if (i % 3 === 2) a.raw(`<path d="M${f(x - k * 0.04)} ${f(y)} L${f(x - k * 0.045)} ${f(y - k * 0.1)} L${f(x + k * 0.045)} ${f(y - k * 0.1)} L${f(x + k * 0.04)} ${f(y)} Z" fill="#6a5a48" stroke="${INK}" stroke-width="0.9"/><path d="M${f(x - k * 0.05)} ${f(y - k * 0.1)} L${f(x + k * 0.05)} ${f(y - k * 0.1)}" stroke="#a8987a" stroke-width="1.4"/>`);
     else a.raw(`<path d="M${f(x - k * 0.07)} ${f(y)} C${f(x - k * 0.07)} ${f(y - k * 0.07)} ${f(x + k * 0.07)} ${f(y - k * 0.07)} ${f(x + k * 0.07)} ${f(y)} Z" fill="#a8703a" stroke="${INK}" stroke-width="0.9"/><path d="M${f(x - k * 0.03)} ${f(y - k * 0.04)} l${f(k * 0.02)} ${f(-k * 0.015)} M${f(x + k * 0.01)} ${f(y - k * 0.04)} l${f(k * 0.02)} ${f(-k * 0.015)}" stroke="#e0b880" stroke-width="1"/>`); }
-  // a ham and a string of onions hanging from the beam, by the lamp
-  { const [hx, hy] = P(-6.45, 2.2, 8.4), k = K(8.4);
-    a.raw(seg([-6.45, 2.6, 8.4], [-6.45, 2.3, 8.4], INK, 1.2));
-    a.shape({ d: smooth([[hx - k * 0.07, hy], [hx + k * 0.07, hy], [hx + k * 0.12, hy + k * 0.22], [hx, hy + k * 0.34], [hx - k * 0.12, hy + k * 0.22]], true, 0.6), fill: '#8a4a2a', depth: 4, hatch: 70, ink: inkAt(8.4), hlOp: 0.2, mottle: 0.3,
-      lines: [`M${f(hx - k * 0.06)} ${f(hy + k * 0.06)} Q${f(hx)} ${f(hy + k * 0.12)} ${f(hx + k * 0.08)} ${f(hy + k * 0.06)}`], lineCol: '#d8b890', lineW: 1 });
-    const [ox, oy] = P(-6.05, 2.25, 8.6), ko = K(8.6);
-    a.raw(seg([-6.05, 2.6, 8.6], [-6.05, 2.25, 8.6], INK, 1.2));
-    for (let i = 0; i < 5; i++) a.raw(`<ellipse cx="${f(ox + (i % 2 ? 1 : -1) * ko * 0.03)}" cy="${f(oy + i * ko * 0.055)}" rx="${f(ko * 0.035)}" ry="${f(ko * 0.03)}" fill="#c8a060" stroke="${INK}" stroke-width="0.8"/>`); }
+  // the beam, the lamp over the table, a ham hanging by it
+  a.raw(seg([XB, 2.62, 7.6], [XI, 2.62, 7.6], INK, 10) + seg([XB, 2.62, 7.6], [XI, 2.62, 7.6], '#3a2a1a', 7));
+  a.raw(seg([-6.55, 2.62, 7.6], [-6.55, 2.3, 7.6], INK, 1.6));
+  a.raw(lantern(...P(-6.55, 2.15, 7.6), 8, [-6.55, 2.15, 7.6, 0.7, 3.5]));
+  { const [hx, hy] = P(-6.95, 1.92, 7.9), k = K(7.9);
+    a.raw(seg([-6.95, 2.62, 7.9], [-6.95, 2.02, 7.9], INK, 1.2));
+    a.shape({ d: smooth([[hx - k * 0.07, hy], [hx + k * 0.07, hy], [hx + k * 0.12, hy + k * 0.22], [hx, hy + k * 0.34], [hx - k * 0.12, hy + k * 0.22]], true, 0.6), fill: '#7a4026', depth: 4, hatch: 70, ink: inkAt(7.6), hlOp: 0.2, mottle: 0.3,
+      lines: [`M${f(hx - k * 0.06)} ${f(hy + k * 0.06)} Q${f(hx)} ${f(hy + k * 0.12)} ${f(hx + k * 0.08)} ${f(hy + k * 0.06)}`], lineCol: '#d8b890', lineW: 1 }); }
+  // the table just inside the window: its top and near edge, the broth pot steaming, bowls stacked
+  { const T = 1.0, x0 = -6.1, x1 = -7.0, z0 = 6.9, z1 = 8.0;
+    a.shape({ d: pp([[x0, T, z0], [x0, T, z1], [x1, T, z1], [x1, T, z0]]), fill: '#5a4028', tex: 'url(#grain)', texOp: 0.4, depth: 6, ink: inkAt(7) * 1.1, hlOp: 0.18 });
+    a.shape({ d: pp([[x0, T, z0], [x0, T, z1], [x0, T - 0.08, z1], [x0, T - 0.08, z0]]), fill: '#3a2818', depth: 2, ink: inkAt(7) });
+    const [px, py] = P(-6.5, T, 7.3), k = K(7.3);
+    a.shape({ d: `M${f(px - k * 0.16)} ${f(py - k * 0.2)} L${f(px + k * 0.16)} ${f(py - k * 0.2)} C${f(px + k * 0.17)} ${f(py - k * 0.05)} ${f(px + k * 0.12)} ${f(py)} ${f(px)} ${f(py)} C${f(px - k * 0.12)} ${f(py)} ${f(px - k * 0.17)} ${f(py - k * 0.05)} ${f(px - k * 0.16)} ${f(py - k * 0.2)} Z`, fill: '#2e2a26', depth: 5, ink: inkAt(7.3), hlOp: 0.2 });
+    a.raw(`<ellipse cx="${f(px)}" cy="${f(py - k * 0.2)}" rx="${f(k * 0.16)}" ry="${f(k * 0.035)}" fill="#8a5a2a" stroke="${INK}" stroke-width="1"/>`);
+    for (let j = 0; j < 3; j++) a.raw(`<g class="glow"><path d="M${f(px - k * 0.06 + j * k * 0.06)} ${f(py - k * 0.24)} q${f(-k * 0.05)} ${f(-k * 0.12)} ${f(k * 0.01)} ${f(-k * 0.24)} q${f(k * 0.05)} ${f(-k * 0.1)} ${f(-k * 0.02)} ${f(-k * 0.2)}" stroke="#e8e0d0" stroke-width="${f(k * 0.03)}" fill="none" opacity="0.28" stroke-linecap="round"/></g>`);
+    const [bx, by] = P(-6.25, T, 7.75), kb = K(7.75);
+    for (let j = 0; j < 3; j++) a.raw(`<path d="M${f(bx - kb * 0.08)} ${f(by - j * kb * 0.03)} Q${f(bx)} ${f(by - j * kb * 0.03 + kb * 0.05)} ${f(bx + kb * 0.08)} ${f(by - j * kb * 0.03)} Z" fill="#8a6a48" stroke="${INK}" stroke-width="0.9"/>`); }
+}
+// the window's own depth, laid over what is seen through it: the wall's thickness on the far jamb and the sill
+function almonryReveal() {
+  const XI = -5.8, TH = 0.24, z1 = 7.8, z0 = 6.6, y0 = 1.05, y1 = 2.35;
+  a.shape({ d: pp([[XI, y0, z1], [XI - TH, y0, z1], [XI - TH, y1, z1], [XI, y1, z1]]), fill: '#6a5038', tex: 'url(#grain)', texOp: 0.4, depth: 4, ink: inkAt(7.8) * 1.2, hlOp: 0.25,
+    lines: [`M${pp([[XI - 0.12, y0, z1], [XI - 0.12, y1, z1]]).slice(1).replace(' Z', '').replace('L', 'L')}`], lineCol: '#2a1a0e', lineW: 1 });
+  a.shape({ d: pp([[XI, y0, z0], [XI, y0, z1], [XI - TH, y0, z1], [XI - TH, y0, z0]]), fill: '#7a5c40', tex: 'url(#grain)', texOp: 0.4, depth: 3, ink: inkAt(7.2) * 1.2, hlOp: 0.3 });
+  // the soffit's shadow falling into the room from the top of the hole
+  { const p0 = P(XI, y1, 7.2), p1 = P(XI, y1 - 0.5, 7.2), id = a.id('sf');
+    a.raw(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(p0[1])}" x2="0" y2="${f(p1[1])}"><stop offset="0" stop-color="#0a0604" stop-opacity="0.6"/><stop offset="1" stop-color="#0a0604" stop-opacity="0"/></linearGradient>`);
+    a.raw(`<path d="${pp([[XI, y1, z0], [XI, y1, z1], [XI, y1 - 0.5, z1], [XI, y1 - 0.5, z0]])}" fill="url(#${id})"/>`); }
 }
 // ------------------------------------------------------------------ the near huts: Almonry (left), Guesthouse (right)
 const HUTZ = 8.4;
@@ -898,8 +926,9 @@ add(9.05, () => {
   // shelves of loaves and jars inside, a hanging ham, steam off a pot
   through(win, () => {
   LATER.push([a.body.length, almonryRoom]); a.raw('');
-  for (const t of [1.55, 2.0]) a.raw(seg([-6.55, t, 7.6], [-6.55, t, 8.9], '#2a160a', 3));
-  for (let i = 0; i < 6; i++) { const [x, y] = P(-6.55, 2.0, 7.7 + i * 0.2); a.raw(`<path d="${blob(x, y - 4, 4, R, 6, 0.2)}" fill="${i % 2 ? '#8a5a2a' : '#5a4a3a'}" stroke="${INK}" stroke-width="0.8"/>`); }
+  for (const t of [1.55, 2.0]) a.raw(seg([-6.05, t, 8.18], [-7.9, t, 8.18], '#2a160a', 3));   // shelves along the end wall
+  for (let i = 0; i < 6; i++) { const [x, y] = P(-6.2 - i * 0.26, 2.0, 8.18); a.raw(`<path d="${blob(x, y - 4, 4, R, 6, 0.2)}" fill="${i % 2 ? '#8a5a2a' : '#5a4a3a'}" stroke="${INK}" stroke-width="0.8"/>`); }
+  LATER.push([a.body.length, almonryReveal]); a.raw('');
   });
   // the shutter propped up on a stick, a counter with loaves and bowls
   a.raw(planks((s, t) => [-5.8 + t * 0.85, 2.35 + t * 0.45, zw0 + s], zw1 - zw0, 0.9, '#4a3a28', { board: 0.2, nails: 4 }));
