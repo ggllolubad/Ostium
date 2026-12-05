@@ -67,6 +67,9 @@ func _on_added(n: Node) -> void:
 func _pin(c: Control) -> void:
 	if not is_instance_valid(c) or not c.is_inside_tree():
 		return
+	if c.has_meta("stage_bleed"):   # runs out to the window (bleed): pinning it would shrink it back to the stage
+		_apply(c)
+		return
 	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	c.position = Vector2.ZERO
 	c.size = SIZE

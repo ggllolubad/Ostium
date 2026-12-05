@@ -526,7 +526,9 @@ a.layer('bg');
     a.raw(candles(-1.1, z0 - 0.4, 6, 0, 0.7) + candles(1.1, z0 - 0.4, 5, 0, 0.6));
     const ps = [P(-2.1, 0, z0 - 1.6), P(2.1, 0, z0 - 1.6), P(1.9, hG + 0.9, z0), P(-1.9, hG + 0.9, z0)];
     hot('church', 'The abbey church', ps);
-    outline('church', [[door, 1], ...stoneTrace(atP, 0.6, 2.4, 2.2, 0.9, 0.28, [0, 0, -1]), [[[x0 - 0.2, hW, z0], [0, hG + 0.1, z0], [x1 + 0.2, hW, z0]]]]);
+    // one line round the porch: the arch ring's outer edge, its step and the gable (2026-12-05: the doorway traced inside
+    // the ring as well read as a second door)
+    outline('church', [...stoneTrace(atP, 0.6, 2.4, 2.2, 0.9, 0.28, [0, 0, -1]), [[[x0 - 0.2, hW, z0], [0, hG + 0.1, z0], [x1 + 0.2, hW, z0]]]]);
   }
 }
 // ------------------------------------------------------------------ the sacristy: a low stone lean-to against the church, north-east (clickable)
