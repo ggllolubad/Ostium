@@ -82,14 +82,27 @@ strikes, the Old Heron draws its neck into an S before the beak falls. Multi-fig
 Shrouds, Best Families) move their figures together or in waves. Rulers move at 0.82 of normal speed, elites at 0.92.
 A ruler's blow on the whole line uses the `quake` effect: it lands on every hero at once with a shake.
 
-## Conjunctions
+## Course hits and Conjunctions
 
-Each of the fifteen course pairs has its own effect when it goes off (`Vfx.conjunction`, shown by `tests/conj_shot.gd`):
-Drown closes water over the target and pulls inward, Thermal Shock cracks and steams, Plasma throws arcs from a
-white core, Scald is a burst of steam, Combust a fireball with green smoke, Hollow Flame burns dark and inward,
-Lockdown closes bars of lightning, Freeze rings the feet with ice, Cryo-rot settles pale crystals, Absolute Zero pulls
-everything to a point and flashes, Electrocute finds the target from every side, Neurotoxin crawls with green sparks,
-Discharge lets the charge go outward, Toxic Pool spreads and bubbles underfoot, Blight hangs dark spores in the air.
+Both live in `scripts/elem_fx.gd` (`ElemFx`), reached through `Vfx.element`, `Vfx.bolt` and `Vfx.conjunction`. They are
+built from a small kit: soft glows (added light for flashes, plain for dark things), noise puffs for smoke and steam,
+flame tongues that point along their motion, shards thrown on real arcs, forked arcs of lightning (a soft glow under a
+bright core, re-struck a few times), floor pools and rings, cracks, ice spikes and crystals, bubbles. Every piece frees
+itself and stops quietly if the fight scene goes away mid-effect.
+
+A course hit is short, since several can land in one action: fire licks upward in flame tongues with embers and a
+breath of smoke; frost rimes the target in crystals, cracks and throws chips; lightning strikes down and forks; water
+splashes up and falls back; toxin puffs a sick cloud with bubbles; void pulls motes into a dark point that tears.
+
+A Conjunction plays in beats over about a second: Drown brings a weight of water down and sucks it into a hole,
+Thermal Shock freezes, cracks and bursts into steam, Plasma throws arcs off a white-hot core, Scald boils into a
+steam cloud, Combust catches a green haze into a fireball, Hollow Flame burns with black fire that draws light in,
+Lockdown slams bars of lightning down round frozen feet, Freeze grows ice spikes from the floor that hold and shatter,
+Cryo-rot creeps pale crystals and a sour snow, Absolute Zero pulls everything to a point, waits, and flashes,
+Electrocute arcs up from the wet floor, Neurotoxin crawls with green sparks, Discharge gathers the charge and lets it
+go, Toxic Pool spreads, bubbles and fumes underfoot, Blight hangs dark spores and runs veins across the floor.
+
+`tests/fx_shot.gd` renders all of them, every frame, over any background (check a dark and a pale one).
 
 ## Slots
 
