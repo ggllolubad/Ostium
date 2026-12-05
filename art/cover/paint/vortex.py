@@ -122,7 +122,7 @@ def main(storm, rigs, cards, out):
     # mid: the Hexweaver and the Elementalist behind the line, the Anvil Titan's hammer going up
     place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (110, 940), 430, k_haze=0.15, dark=0.1, rot=4)
     place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (540, 950), 480, k_haze=0.08, rot=3)
-    place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (1090, 1090), 700, rot=-6, rim_k=1.1, rim_w=6)
+    place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (1110, 1110), 960, rot=-6, rim_k=1.1, rim_w=6)
     # near: the Duelist turned to lunge back at the Shattered God, the Bulwark driving his door in from the corner
     place(base, R("duelist"), motion_key("hero_duelist", "thrust", i=1, amp=1.25), (990, 1060), 560, flip=True, rot=-10, extra={"upperarm_n": -48, "forearm_n": -10, "hand_n": -20}, rim_k=1.2)
     place(base, R("bulwark"), motion_key("hero_bulwark", "door_bash", i=1, amp=1.3), (190, 1140), 640, rot=5, rim_k=1.2, rim_w=7)
