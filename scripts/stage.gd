@@ -7,7 +7,7 @@ extends Node
 ## Wherever nothing at all has been drawn (a window wider than any art reaches), the window's clear colour is a key
 ## that the fill layer recognises and replaces with a soft, darkened mirror of the stage's own edge.
 const SIZE := Vector2(1600, 1000)
-const KEY := Color(1, 0, 1)   # the clear colour: never used by the art, so the fill can tell "nothing drawn here"
+const KEY := Color(1, 0, 1)   # laid under everything: never used by the art, so the fill can tell "nothing drawn here"
 const FILL := preload("res://shaders/stage_fill.gdshader")
 ## bleed() edges
 const LEFT := 1
@@ -24,11 +24,22 @@ static var vs := SIZE
 var _layer: CanvasLayer
 var _mat: ShaderMaterial
 var _rect: ColorRect
+var _key_layer: CanvasLayer
+var _key: ColorRect
 static var _bleeds: Array = []
 
 func _ready() -> void:
-	RenderingServer.set_default_clear_color(KEY)
+	# The window clears to black; the key is a rect under every layer, the size of the viewport. (2026-12-05: as the
+	# clear colour it showed as a pink rim on Windows, where a fullscreen window runs a pixel past the viewport.)
+	RenderingServer.set_default_clear_color(Color.BLACK)
 	var root := get_tree().root
+	_key_layer = CanvasLayer.new()
+	_key_layer.layer = -128
+	_key = ColorRect.new()
+	_key.color = KEY
+	_key.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_key_layer.add_child(_key)
+	root.add_child.call_deferred(_key_layer)
 	_layer = CanvasLayer.new()
 	_layer.layer = 128
 	_rect = ColorRect.new()
@@ -44,7 +55,7 @@ func _ready() -> void:
 
 ## Overlay layers move with the stage; full-screen controls hung on the window or a layer keep the stage's size.
 func _on_added(n: Node) -> void:
-	if n == _layer or n == _rect:
+	if n == _layer or n == _rect or n == _key_layer or n == _key:
 		return
 	if n is CanvasLayer:
 		(n as CanvasLayer).follow_viewport_enabled = true
@@ -67,6 +78,8 @@ func _fit() -> void:
 	root.canvas_transform = Transform2D(0.0, off)
 	_rect.position = Vector2.ZERO
 	_rect.size = vs
+	_key.position = Vector2.ZERO
+	_key.size = vs
 	_mat.set_shader_parameter("vs", vs)
 	_mat.set_shader_parameter("off", off)
 	_mat.set_shader_parameter("stage", SIZE)
