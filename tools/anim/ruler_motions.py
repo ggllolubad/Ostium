@@ -89,7 +89,7 @@ ruler("bell_below", "foe_mass_rooted", {
     ], impact=0.56, still=0.9, fx="melee"),
     "hum": osc(1.0, "bell", 2, 6, fx="ward", impact=0.4),
 }, {"Swing": "swing", "Toll": "toll", "Knell": "toll", "The Clapper Wakes": "clapper", "Reaching Dead": "reach",
-    "Low Hum": "hum"}, floor_props=False, auto_dyn=False, dyn={"chain_loose": "hang"})
+    "Low Hum": "hum"}, floor_rotate=False, auto_dyn=False, dyn={"chain_loose": "hang"})
 
 ruler("mother_of_brine", "foe_humanoid_rooted", {
     # both arms open and close around the front hero
@@ -1441,10 +1441,7 @@ put(k, "bellow", clip(1.1, [
     K(0.7, "io", sq=1.05, b={"head": -20, "jaw": 18}),
 ], impact=0.45, still=0.9, fx="quake"))
 
-k = "leviathan_ice"
-R[k]["floor_props"] = False
 k = "mire_mother"
-R[k]["floor_props"] = False
 put(k, "gulp", clip(1.1, [
     K(0.4, "out", s={"head": [-6, 12]}, b={"jaw": 10}),
     K(0.58, "snap", s={"head": [40, -20]}, b={"jaw": 0}),
@@ -1514,7 +1511,7 @@ put(k, "turn", clip(1.2, [
 ], impact=0.6, still=0.9, fx="quake"))
 
 k = "stilt_hall"
-R[k]["floor_props"] = False
+R[k]["floor_rotate"] = False
 put(k, "stamp", clip(1.0, [
     K(0.4, "out", s={"pile_5_a": [0, -60], "pile_6_a": [0, -50], "pile_1_a": [0, -30]}, b={"hall": -1.5}),
     K(0.56, "snap", s={"pile_5_a": [0, 4], "pile_6_a": [0, 4]}, b={"hall": 2.5}, sq=0.98),
@@ -1709,7 +1706,7 @@ put(k, "hook", clip(1.0, [
     K(0.78, "out", b=A(k, ("cn", 45, 15, "carter_hook", 30), carter_torso=5)),
 ], impact=0.56, still=0.9, fx="melee"))
 
-R["anvil_titan"]["floor_props"] = False   # his body is the root: it must never be tipped to keep a prop off the floor
+R["anvil_titan"]["floor_rotate"] = False   # his hammer is lifted with him, never turned back by the floor
 for _kk in R["anvil_titan"]["full_blow"]["keys"]:
     _kk.pop("lean", None)
 

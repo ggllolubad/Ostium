@@ -311,3 +311,53 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, "foes.json"), "w") as fh:
         json.dump(assign, fh, indent=1)
     print("wrote foes.json")
+
+
+# ------------------------------------------------------------------ foes whose two-handed hold the arm cannot keep
+# (motion_audit, 2026-12-04): their off hand left the pole by 40-160 px or bent the elbow through itself, so they hold
+# it in one hand. Each gets a set of its own: its archetype with grips turned off.
+NO_GRIPS = ["barrow_chaplain", "eel_catcher", "fleet_marine", "gas_burner", "gravedigger", "hypocaust_stoker",
+            "mole_catcher", "pest_house_watchman", "star_lighter", "stilt_fowler", "thrall", "thunder_seraph",
+            "folk_sweeper"]
+ROOTED = ["floor", "base", "throne", "pool", "hole", "heap", "mound", "nest", "plinth", "pedestal", "shaft", "hull", "sea",
+          "water", "road", "mill", "case", "pier", "stake", "web", "hall", "spire", "disc", "wheel", "stack", "ice",
+          "firebox", "curtain", "lap", "swing"]
+
+
+def plan_of(B):
+    """Motion.body_plan (scripts/motion.gd), the same rules."""
+    words, root = set(), ""
+    for b in B:
+        if B[b]["parent"] is None and not root:
+            root = b
+        for w in b.split("_"):
+            words.add(w.rstrip("0123456789"))
+    has = lambda L: any(w in words for w in L)
+    plan = "mass"
+    if "upperarm" in words:
+        plan = "humanoid"
+    elif has(["wing"]):
+        plan = "flier"
+    elif has(["leg", "claw"]) and not has(["seg", "tentacle"]):
+        plan = "beast"
+    elif has(["seg", "tentacle", "coil", "arm", "neck", "tail"]):
+        plan = "coil"
+    if any(w.rstrip("0123456789") in ROOTED for w in root.split("_")) and plan != "flier":
+        plan += "_rooted"
+    return plan
+
+
+def no_grips():
+    assign = json.load(open(os.path.join(OUT, "foes.json"))).get("rigs", {})
+    for key in NO_GRIPS:
+        if os.path.exists(os.path.join(OUT, f"foe_{key}.json")) and key not in NO_GRIPS:
+            continue
+        B = json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["bones"]
+        base = assign.get(key, "foe_" + plan_of(B))
+        with open(os.path.join(OUT, f"foe_{key}.json"), "w") as f:
+            json.dump({"base": base, "grips": []}, f, indent=1)
+    print("one-handed holds:", len(NO_GRIPS))
+
+
+if __name__ == "__main__":
+    no_grips()

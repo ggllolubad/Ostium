@@ -84,5 +84,5 @@
   "Pulled Inside": "stamp",
   "The Household Reaches": "stamp"
  },
- "floor_props": false
+ "floor_rotate": false
 }

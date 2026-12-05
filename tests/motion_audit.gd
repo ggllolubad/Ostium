@@ -106,7 +106,7 @@ func _audit(key: String, hero: bool, vp: Node) -> Dictionary:
 			if not falling:
 				var low := _lowest(r)
 				for ln in low:
-					var excess: float = low[ln] - max(rest_low.get(ln, 0.0), r.ground()) - (r.offset.y - r.base_offset.y)
+					var excess: float = low[ln] - max(rest_low.get(ln, 0.0), r.ground())
 					if excess > worst.floor:
 						worst.floor = excess
 						at["floor"] = "f%d %s" % [i, ln]
@@ -189,6 +189,8 @@ func _audit(key: String, hero: bool, vp: Node) -> Dictionary:
 	r.queue_free()
 	return res
 
+var _used := {}   # layer name -> opaque rect of its art
+
 ## Lowest point (largest y) each layer reaches, in the rig's drawn space with the root transform (ds = 1).
 func _lowest(r: BoneRig) -> Dictionary:
 	var out := {}
@@ -199,8 +201,16 @@ func _lowest(r: BoneRig) -> Dictionary:
 		if t.is_empty() or t[0] == null or r.hide_layers.has(l.name) or not r.rig.bones.has(l.bone):
 			continue   # (a layer on no bone is the floor shadow, drawn flat on the floor)
 		var xf: Transform2D = root * r.bone_xform(String(l.bone), cache)
-		var p0 := Vector2(l.pos[0], l.pos[1])
-		var sz: Vector2 = t[0].get_size()
+		# the opaque part of the layer, not its transparent margin
+		if not _used.has(t[0]):
+			var img: Image = t[0].get_image()
+			if img != null and img.is_compressed():
+				img = img.duplicate()
+				img.decompress()
+			_used[t[0]] = img.get_used_rect() if img != null else Rect2i(Vector2i.ZERO, Vector2i(t[0].get_size()))
+		var ur: Rect2i = _used[t[0]]
+		var p0 := Vector2(l.pos[0], l.pos[1]) + Vector2(ur.position)
+		var sz := Vector2(ur.size)
 		var low := -INF
 		for c in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
 			low = max(low, (xf * c).y)

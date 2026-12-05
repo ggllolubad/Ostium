@@ -108,5 +108,5 @@
   "Rivet": "tap",
   "Plasma Furnace": "full_blow"
  },
- "floor_props": false
+ "floor_rotate": false
 }

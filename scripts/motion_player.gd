@@ -50,6 +50,15 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 				if B[b].parent == null or _matches(String(b), ["thigh", "shin", "foot", "pelvis", "leg", "toe", "root", "base", "floor", "heap", "mound", "throne"]):
 					continue
 				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
+			for b in B:
+				var lo := -INF
+				for c in _art_corners(rig, String(b)):
+					lo = max(lo, (c as Vector2).y)
+				if lo > -INF:
+					_prop_rest_low[b] = lo
+			for b in _long_props.keys():
+				if not _prop_rest_low.has(b):
+					_long_props.erase(b)
 		for b in set_d.get("floor", []):
 			var lo := -INF
 			for c in _art_corners(rig, String(b)):
@@ -517,27 +526,66 @@ func _limit_elbows(rig: BoneRig) -> void:
 ## A long held thing (a staff, a pole, a spade) that a swing would drive through the floor is turned back up to
 ## rest on it, still in the hand.
 func _floor_props(rig: BoneRig) -> void:
+	# (round two, 2026-12-04) measured on the opaque art, not one far point: any part a pose pushes below the floor
+	# (a ladder's foot, a jaw, a coil's segment) turns about its own joint until it rests on the floor; what still
+	# sinks after that (a crouch driving the shins down) lifts the whole figure. Deaths are left to fall.
 	var B: Dictionary = rig.bones()
-	var root := rig._root()
 	var ground_y: float = rig.offset.y + rig.ground() * rig.ds
 	for b in _long_props:
-		var xf: Transform2D = root * rig.bone_xform(b, {})
-		var piv := xf * Vector2(B[b].pivot[0], B[b].pivot[1])
-		var tip: Vector2 = xf * (_long_props[b] as Vector2)
-		var rest_tip_y: float = rig.offset.y + float((_long_props[b] as Vector2).y) * rig.ds
-		var limit: float = max(ground_y, rest_tip_y)
-		if tip.y <= limit or piv.y >= limit - 2.0:
+		var lim: float = max(ground_y, rig.offset.y + float(_prop_rest_low.get(b, -INF)) * rig.ds)
+		var low := _low_of(rig, b)
+		if low <= lim + 0.5:
+			_prop_fix[b] = move_toward(float(_prop_fix.get(b, 0.0)), 0.0, 25.0)
+			rig.angles[b] = float(rig.angles.get(b, 0.0)) + float(_prop_fix[b])
 			continue
-		var v := tip - piv
-		var want_y := limit - piv.y
-		var ang_now := v.angle()
-		var target := asin(clamp(want_y / v.length(), -1.0, 1.0))
-		var cand := [target, PI - target]
-		var best: float = cand[0]
-		if abs(wrapf(cand[1] - ang_now, -PI, PI)) < abs(wrapf(cand[0] - ang_now, -PI, PI)):
-			best = cand[1]
-		rig.angles[b] = float(rig.angles.get(b, 0.0)) + rad_to_deg(wrapf(best - ang_now, -PI, PI))
+		var piv: Vector2 = rig._root() * rig.bone_xform(b, {}) * Vector2(B[b].pivot[0], B[b].pivot[1])
+		if piv.y >= lim - 2.0:
+			continue
+		var a0: float = float(rig.angles.get(b, 0.0))
+		if not set_d.get("floor_rotate", true):
+			continue
+		rig.angles[b] = a0 + 4.0
+		var up := _low_of(rig, b)
+		rig.angles[b] = a0 - 4.0
+		var dn := _low_of(rig, b)
+		var dir := 1.0 if up < dn else -1.0
+		var lo_t := 0.0
+		var hi_t := 120.0
+		rig.angles[b] = a0 + dir * hi_t
+		if _low_of(rig, b) > lim:
+			rig.angles[b] = a0
+			continue
+		for it in 9:
+			var mid := (lo_t + hi_t) * 0.5
+			rig.angles[b] = a0 + dir * mid
+			if _low_of(rig, b) > lim:
+				lo_t = mid
+			else:
+				hi_t = mid
+		# the turn eases in and out over a few frames rather than flipping the prop in one
+		var fix := dir * hi_t
+		var prev: float = float(_prop_fix.get(b, 0.0))
+		fix = clamp(fix, prev - 25.0, prev + 25.0)
+		_prop_fix[b] = fix
+		rig.angles[b] = a0 + fix
+	if String(act.get("name", "")) != "death" and set_d.get("floor_lift", true):
+		var worst := 0.0
+		for b in _prop_rest_low:
+			var lim2: float = max(ground_y, rig.offset.y + float(_prop_rest_low[b]) * rig.ds)
+			worst = max(worst, _low_of(rig, b) - lim2)
+		if worst > 0.5:
+			rig.offset.y -= worst
 
+## The lowest point of a bone's opaque art on screen, as posed now.
+func _low_of(rig: BoneRig, b: String) -> float:
+	var xf: Transform2D = rig._root() * rig.bone_xform(b, {})
+	var low := -INF
+	for c in _art_corners(rig, b):
+		low = max(low, (xf * (c as Vector2)).y)
+	return low
+
+var _prop_fix := {}       # prop bone -> the turn the floor gave it last frame (so it eases, never flips)
+var _prop_rest_low := {}  # every bone with art -> the lowest point of its art as drawn (rig px)
 var _long_props := {}     # prop bone -> its art's far end at rest (rig px)
 var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without a foot bone
 

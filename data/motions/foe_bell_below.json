@@ -1,6 +1,6 @@
 {
  "base": "foe_mass_rooted",
- "floor_props": false,
+ "floor_rotate": false,
  "auto_dyn": false,
  "dyn": {
   "chain_loose": "hang"
