@@ -12,6 +12,11 @@ const W = 1600, H = 1000, HZ = 430, E = 1.6, FL = 900, CX = 800;
 module.exports = (room, o) => {
   const S = require('./scenekit')({ W, H, HZ, E, FL, CX, seed: o.seed || 77 });
   const { a, R, P, K, pp, PLW, EM, addLight, stones, stones0, shade, planks, archPts, archRing, through, stoneTrace, outline, hot, HOT, PLANES, LIGHTS, render } = S;
+  // painted past the stage on every side (2026-12-04, the game fills any window: scripts/stage.gd). The room's own walls
+  // and ceiling already run past the frame's edges; the floor is carried on toward the eye under the frame's foot
+  // (I.write lays that strip in, drawn last so nothing else in the room changes)
+  const MX = 400, MY = 125;
+  a.bleed(MX, MY);
   const HW = o.width / 2, D0 = 2.5, D1 = o.depth, HT = o.height;
   const I = Object.assign({}, S, { HW, D0, D1, HT, W, H, f, mix, dark, light, G, INK, smooth, poly, blob });
   I.panel = fn => { a.raw('<g class="panel">'); fn(); a.raw('</g>'); };
@@ -147,7 +152,7 @@ module.exports = (room, o) => {
 
   I.shell = () => {
     a.layer('bg');
-    a.raw(`<rect width="${W}" height="${H}" fill="#0e0b09"/>`);
+    a.raw(`<rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="#0e0b09"/>`);
     const wall = o.wall, wo = o.wallOpts || { course: 0.4, block: 0.85, streaks: 8 };
     const atB = (s, t) => [-HW + s, t, D1];
     const SPR = o.vault ? o.spring : HT, CROWN = o.vault ? HT - o.spring : 0;
@@ -318,12 +323,24 @@ module.exports = (room, o) => {
   };
   // ------------------------------------------------------------------ write everything out
   I.write = (keeper, extra = {}) => {
+    { // the floor toward the eye, from AZ to where the room's floor starts, laid in just after the bg's dark ground
+      const n0 = a.body.length, AZ = 1.7;
+      a.layer('bg');
+      const atA = (s2, t) => [-HW + s2, 0, AZ + t];
+      if (o.floor === 'boards') a.raw(I.planks((s2, t) => [-HW + t, 0, AZ + s2], D0 - AZ, 2 * HW, o.floorCol, { across: true, board: 0.24, nails: 12 }));
+      else if (o.floor === 'tiles') a.raw(PLW([atA(0, 0), atA(2 * HW, 0), atA(0, D0 - AZ)], I.tiles(atA, 2 * HW, D0 - AZ, o.tileCols || ['#6a3220', '#7e6236', '#2e2620'])));
+      else if (o.floor === 'earth') a.raw(PLW([atA(0, 0), atA(2 * HW, 0), atA(0, D0 - AZ)], I.earth(atA, 2 * HW, D0 - AZ, o.floorCol)));
+      else a.raw(stones(atA, 2 * HW, D0 - AZ, o.floorCol, { course: 0.42, block: 0.62, vary: 0.16 }));
+      shade([atA(0, 0), atA(2 * HW, 0), atA(2 * HW, D0 - AZ), atA(0, D0 - AZ)], { depth: 16, mottle: 0.5, grime: 0.7, ink: 0, wash: 0.25, hl: false });
+      const body = a.body.splice(n0), tags = a.tags.splice(n0), i0 = a.tags.indexOf('bg') + 1;
+      a.body.splice(i0, 0, ...body); a.tags.splice(i0, 0, ...tags);
+    }
     a.layer('fx');
-    a.raw(`<g class="glow"><rect width="${W}" height="${H}" fill="url(#grimeF)" opacity="0.12"/></g>`);
+    a.raw(`<g class="glow"><rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="url(#grimeF)" opacity="0.12"/></g>`);
     fs.mkdirSync('grim/hub/int', { recursive: true });
     fs.writeFileSync(`grim/hub/int/${room}.svg`, a.svg());
     for (const l of ['bg', 'mid', 'fg', 'fx']) fs.writeFileSync(`grim/hub/int/${room}__${l}.svg`, a.svgLayer(l));
-    fs.writeFileSync(`grim/hub/int/${room}.light.json`, JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
+    fs.writeFileSync(`grim/hub/int/${room}.light.json`, JSON.stringify({ w: W, h: H, origin: [-MX, -MY], camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
     const KP = Object.assign({ feet: P(keeper.X, 0, keeper.Z).map(f), height_px: f(K(keeper.Z) * keeper.h), z: keeper.Z, flip: false, figure: [170, 830] }, keeper);
     if (keeper.cutY !== undefined) KP.over_cut = f(P(0, keeper.cutY, keeper.cutZ)[1]);
     HOT.keeper = { label: keeper.label, poly: [] };

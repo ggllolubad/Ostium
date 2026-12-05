@@ -36,6 +36,7 @@ var field: Control
 var board: Control
 var room_root: Control
 var floor_ext: TextureRect
+var ceil_ext: TextureRect   # the room's top edge carried up to a tall window's top (scripts/stage.gd)
 var room_far: TextureRect
 var room_mid: TextureRect
 var room_fore: TextureRect
@@ -97,6 +98,7 @@ func _build_static() -> void:
 	bg.self_modulate = UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.size = Vector2(1600, 1000)
+	Stage.bleed(bg)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	room_root = Control.new()
@@ -113,6 +115,16 @@ func _build_static() -> void:
 	floor_ext.stretch_mode = TextureRect.STRETCH_SCALE
 	floor_ext.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(floor_ext)
+	Stage.bleed(floor_ext, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
+	ceil_ext = TextureRect.new()
+	ceil_ext.position = Vector2(0, -60)
+	ceil_ext.size = Vector2(1600, 22)   # down to just under the painting's top edge (y -40)
+	ceil_ext.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ceil_ext.stretch_mode = TextureRect.STRETCH_SCALE
+	ceil_ext.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ceil_ext)
+	move_child(ceil_ext, room_root.get_index())   # under the room
+	Stage.bleed(ceil_ext, Stage.LEFT | Stage.RIGHT | Stage.TOP)
 	var shade := TextureRect.new()
 	var gt := GradientTexture2D.new()
 	var gr := Gradient.new()
@@ -127,6 +139,7 @@ func _build_static() -> void:
 	shade.size = Vector2(1600, 360)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
+	Stage.bleed(shade, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
 	var top_shade := TextureRect.new()
 	var gt2 := GradientTexture2D.new()
 	var gr2 := Gradient.new()
@@ -139,6 +152,7 @@ func _build_static() -> void:
 	top_shade.size = Vector2(1600, 150)
 	top_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(top_shade)
+	Stage.bleed(top_shade, Stage.LEFT | Stage.RIGHT | Stage.TOP)
 	board = Control.new()
 	board.size = Vector2(1600, 600)
 	board.scale = Vector2(BOARD_SCALE, BOARD_SCALE)
@@ -380,7 +394,7 @@ var room_glow: ColorRect = null
 ## it off (for before and after comparisons).
 func _light_rooms() -> void:
 	var sh: Shader = load("res://shaders/room_lit.gdshader")
-	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75]]:
+	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75], [ceil_ext, 0.8]]:
 		if not RoomLight.active:
 			(pair[0] as CanvasItem).material = null
 			continue
@@ -422,6 +436,10 @@ func _set_room(room: String) -> void:
 		ft.atlas = room_far.texture
 		ft.region = Rect2(tw * 0.17, th * 0.955, tw * 0.66, th * 0.04)
 		floor_ext.texture = ft
+		var ct := AtlasTexture.new()
+		ct.atlas = room_far.texture
+		ct.region = Rect2(tw * 0.17, th * 0.005, tw * 0.66, th * 0.03)
+		ceil_ext.texture = ct
 	room_mid.texture = load("res://assets/art/rooms/%s_mid.%s" % [room, ext])
 	room_fore.texture = load("res://assets/art/rooms/%s_fore.%s" % [room, ext])
 	RoomLight.load_room(room, room_far)
@@ -526,6 +544,7 @@ func _show_practice() -> void:
 	var dim := ColorRect.new()
 	dim.color = UiStyle.DIM
 	dim.size = overlay.size
+	Stage.bleed(dim)
 	overlay.add_child(dim)
 	var t := UiStyle.label("Ostium", 92, UiStyle.font_bl, UiStyle.RED_D)
 	t.position = Vector2(0, 110)
@@ -2494,6 +2513,7 @@ func _show_result() -> void:
 	var dim := ColorRect.new()
 	dim.color = UiStyle.DIM
 	dim.size = overlay.size
+	Stage.bleed(dim)
 	overlay.add_child(dim)
 	var win: bool = s.outcome == "victory"
 	Sfx.play("victory" if win else "defeat")
@@ -2597,6 +2617,7 @@ func _spoils_step(hi: int, done: Callable) -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(0.06, 0.04, 0.03, 0.86)
 	dim.size = overlay.size
+	Stage.bleed(dim)
 	overlay.add_child(dim)
 	var sheet := Panel.new()
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))

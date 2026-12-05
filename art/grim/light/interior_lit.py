@@ -52,7 +52,14 @@ def keeper_sprite(kp, room):
     return arr, ox, oy
 
 
+ORG = [0.0, 0.0]   # the buffers' top-left in frame coordinates (rooms painted past the frame, 2026-12-04)
+
+
 def place(buf, arr, ox, oy, z, mask_out, ymax=None):
+    """ox, oy, ymax in frame coordinates."""
+    ox, oy = int(round(ox - ORG[0])), int(round(oy - ORG[1]))
+    if ymax is not None:
+        ymax = ymax - ORG[1]
     H, W = buf['albedo'].shape[:2]
     h, w = arr.shape[:2]
     x0, y0, x1, y1 = max(0, ox), max(0, oy), min(W, ox + w), min(H if ymax is None else min(H, int(ymax)), oy + h)
@@ -90,6 +97,7 @@ def sprite_emissive(kp, room, ox, oy, shape):
     out = np.zeros(shape + (3,), np.float32)
     H, W = shape
     h, w = arr.shape[:2]
+    ox, oy = int(round(ox - ORG[0])), int(round(oy - ORG[1]))
     x0, y0, x1, y1 = max(0, ox), max(0, oy), min(W, ox + w), min(H, oy + h)
     out[y0:y1, x0:x1] = arr[y0 - oy:y1 - oy, x0 - ox:x1 - ox, :3] * arr[y0 - oy:y1 - oy, x0 - ox:x1 - ox, 3:4]
     return out
@@ -137,11 +145,12 @@ def hull_poly(vis):
         pts = pts[np.random.default_rng(0).choice(len(pts), 4000, replace=False)]
     from scipy.spatial import ConvexHull
     h = ConvexHull(pts)
-    return [[round(float(pts[i][0]), 1), round(float(pts[i][1]), 1)] for i in h.vertices]
+    return [[round(float(pts[i][0]) + ORG[0], 1), round(float(pts[i][1]) + ORG[1], 1)] for i in h.vertices]
 
 
 def main(room, out, unlit_out=None):
     meta = json.load(open(os.path.join(INT, room + '.light.json')))
+    ORG[:] = LR.origin(meta)
     hp = os.path.join(INT, room + '_hotspots.json')
     J = json.load(open(hp))
     names = [n for n in ('bg', 'mid', 'fg') if os.path.exists(os.path.join(INT, '%s__%s.svg' % (room, n)))]
@@ -192,7 +201,8 @@ def main(room, out, unlit_out=None):
         elif cut is not None:
             # hands and arms resting on the mid layer (a table) come back over it above the cut line
             place(buf, arr, ox, oy, kp['z'] - 0.3, top, ymax=cut)
-            occl[:int(cut)] *= (1 - top[:int(cut)])
+            cy = int(cut - ORG[1])
+            occl[:cy] *= (1 - top[:cy])
     over(buf, L['fg'])
     occl = 1 - (1 - occl) * (1 - L['fg']['albedo'][..., 3])
     if li and li.get('over'):

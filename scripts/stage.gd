@@ -1,15 +1,33 @@
+class_name Stage
 extends Node
-## The game is laid out on a 1600x1000 stage (16:10). The window keeps that stage whole and centred at any shape
-## (stretch aspect "expand"); the strips left over on a wider or taller screen are filled with a soft, darkened mirror
-## of the stage's own edge instead of black bars.
+## The game is laid out on a 1600x1000 stage (16:10): the safe area every screen's content is placed on, kept whole
+## and centred in a window of any shape (stretch aspect "expand"). The window round it belongs to the screens too
+## (Cole, 2026-12-04: no bars, the same look on every screen): backgrounds, dims, the combat room and the painted
+## scenes run out to the window's edges (Stage.bleed, and scenes painted wider than the stage; see art/grim/README).
+## Wherever nothing at all has been drawn (a window wider than any art reaches), the window's clear colour is a key
+## that the fill layer recognises and replaces with a soft, darkened mirror of the stage's own edge.
 const SIZE := Vector2(1600, 1000)
+const KEY := Color(1, 0, 1)   # the clear colour: never used by the art, so the fill can tell "nothing drawn here"
 const FILL := preload("res://shaders/stage_fill.gdshader")
+## bleed() edges
+const LEFT := 1
+const RIGHT := 2
+const TOP := 4
+const BOTTOM := 8
+const ALL := 15
+const SIDES := 3
+
+## the window in stage px: the stage's top-left sits at -off from the window's, and the window is vs across
+static var off := Vector2.ZERO
+static var vs := SIZE
 
 var _layer: CanvasLayer
 var _mat: ShaderMaterial
 var _rect: ColorRect
+static var _bleeds: Array = []
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(KEY)
 	var root := get_tree().root
 	_layer = CanvasLayer.new()
 	_layer.layer = 128
@@ -44,15 +62,67 @@ func _pin(c: Control) -> void:
 
 func _fit() -> void:
 	var root := get_tree().root
-	var vs := root.get_visible_rect().size
-	var off := ((vs - SIZE) * 0.5).floor().max(Vector2.ZERO)
+	vs = root.get_visible_rect().size
+	off = ((vs - SIZE) * 0.5).floor()
 	root.canvas_transform = Transform2D(0.0, off)
 	_rect.position = Vector2.ZERO
 	_rect.size = vs
 	_mat.set_shader_parameter("vs", vs)
 	_mat.set_shader_parameter("off", off)
 	_mat.set_shader_parameter("stage", SIZE)
-	_rect.visible = off.x > 0.0 or off.y > 0.0
 	for c in root.get_children():
 		if c is Control:
 			_pin(c)
+	var keep: Array = []
+	for w in _bleeds:
+		var c: Control = w.get_ref()
+		if c != null:
+			keep.append(w)
+			_apply(c)
+	_bleeds = keep
+
+## Runs a control out to the window's edges (all four by default, or the given LEFT | RIGHT | TOP | BOTTOM), from
+## the rect it has when this is called; it follows the window when it changes shape. For backgrounds, dims, washes,
+## vignettes: anything that covers the stage and should cover the whole window instead. Their content should not
+## depend on their size (a colour, a gradient, a cover-fitted texture).
+static func bleed(c: Control, edges := ALL) -> Control:
+	c.set_meta("stage_bleed", [Rect2(c.position, c.size), edges])
+	_bleeds.append(weakref(c))
+	if c.is_inside_tree():
+		_apply(c)
+	else:
+		c.tree_entered.connect(func(): _apply(c), CONNECT_ONE_SHOT)
+	(func(): _apply(c)).call_deferred()
+	return c
+
+## Sets a TextureRect to its texture's own size, centred on the stage: for art painted wider and taller than the
+## stage (the church, the abbey's scenes), whose middle 1600x1000 is the stage and whose margins fill the window.
+static func centre(t: TextureRect) -> TextureRect:
+	if t.texture != null:
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_SCALE
+		t.size = t.texture.get_size()
+		t.position = ((SIZE - t.size) * 0.5).round()
+	return t
+
+## The window's rect in a canvas item's local coordinates (for drawing or placing things out to the edges).
+static func window_in(ci: CanvasItem) -> Rect2:
+	var inv := ci.get_global_transform().affine_inverse()
+	var a: Vector2 = inv * (-off)
+	var b: Vector2 = inv * (vs - off)
+	return Rect2(a, b - a)
+
+static func _apply(c: Control) -> void:
+	if not is_instance_valid(c) or not c.is_inside_tree() or not c.has_meta("stage_bleed"):
+		return
+	var m: Array = c.get_meta("stage_bleed")
+	var r: Rect2 = m[0]
+	var e: int = m[1]
+	var p := c.get_parent() as CanvasItem
+	var w := window_in(p) if p != null else Rect2(-off, vs)
+	var x0 := w.position.x if e & LEFT else r.position.x
+	var y0 := w.position.y if e & TOP else r.position.y
+	var x1 := w.end.x if e & RIGHT else r.end.x
+	var y1 := w.end.y if e & BOTTOM else r.end.y
+	c.position = Vector2(x0, y0)
+	c.size = Vector2(x1 - x0, y1 - y0)

@@ -37,6 +37,7 @@ class _Shade extends Control:
 			draw_rect(Rect2(Vector2.ZERO, sz), dark)
 			return
 		var h := hole.grow(8)
+		h.position -= position   # the hole is in the stage's coordinates; the shade runs out to the window (Stage.bleed)
 		draw_rect(Rect2(0, 0, sz.x, h.position.y), dark)
 		draw_rect(Rect2(0, h.end.y, sz.x, sz.y - h.end.y), dark)
 		draw_rect(Rect2(0, h.position.y, h.position.x, h.size.y), dark)
@@ -145,6 +146,9 @@ func _ready() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_c.add_child(shade)
+	shade.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	shade.size = Stage.SIZE
+	Stage.bleed(shade)
 	for i in 4:   # four blockers frame the hole: clicks land only on what the step shows
 		var b := Control.new()
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -271,8 +275,9 @@ func _place() -> void:
 	# without a hole (or while only reading) the whole screen is held; a waiting step frees just the hole;
 	# a free step (play more cards, then the Ordo) leaves the whole screen playable and only marks its target
 	var h := hole.grow(8) if (waiting and hole.size != Vector2.ZERO) else Rect2(vs / 2.0, Vector2.ZERO)
-	var rects := [Rect2(0, 0, vs.x, h.position.y), Rect2(0, h.end.y, vs.x, vs.y - h.end.y),
-		Rect2(0, h.position.y, h.position.x, h.size.y), Rect2(h.end.x, h.position.y, vs.x - h.end.x, h.size.y)]
+	var wr := Rect2(-Stage.off, Stage.vs)   # the blockers hold the whole window, its margins too
+	var rects := [Rect2(wr.position.x, wr.position.y, wr.size.x, h.position.y - wr.position.y), Rect2(wr.position.x, h.end.y, wr.size.x, wr.end.y - h.end.y),
+		Rect2(wr.position.x, h.position.y, h.position.x - wr.position.x, h.size.y), Rect2(h.end.x, h.position.y, wr.end.x - h.end.x, h.size.y)]
 	if free:
 		rects = [Rect2(), Rect2(), Rect2(), Rect2()]
 	for i in 4:

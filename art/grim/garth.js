@@ -12,7 +12,10 @@ const f = n => +(+n).toFixed(1);
 fs.mkdirSync('grim/hub', { recursive: true });
 
 const W = 1600, H = 1000, HZ = 300, E = 3.0, FL = 760, CX = 800;
-const a = new Art(W, H, 1209), D = dressing(a), R = a.R;
+// painted past the stage on every side (2026-12-04, the game fills any window: scripts/stage.gd); the scene keeps its
+// coordinates, the canvas takes in a margin round them (MX, MY), so the middle 1600x1000 is the frame it always was
+const MX = 400, MY = 125, X0 = -MX, X1 = W + MX, Y0 = -MY, Y1 = H + MY;
+const a = new Art(W, H, 1209).bleed(MX, MY), D = dressing(a), R = a.R;
 { const g0 = a.glow.bind(a); a.glow = (...q) => `<g class="glow">${g0(...q)}</g>`; const f0 = D.flame, e0 = D.embers; D.flame = (...q) => `<g class="em">${f0(...q)}</g>`; D.embers = (...q) => `<g class="em">${e0(...q)}</g>`; }
 const P = (X, Y, Z) => [CX + FL * X / Z, HZ + FL * (E - Y) / Z];
 const K = Z => FL / Z;                          // px per metre at depth Z
@@ -382,17 +385,17 @@ a.layer('bg');
 // ------------------------------------------------------------------ the Grey: a flat, sunless sky with low strata and falling ash
 {
   a.raw('<g class="em sky">');
-  a.raw(`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e8c87"/><stop offset="0.7" stop-color="${SKY}"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient><rect width="${W}" height="${HZ + 120}" fill="url(#sky)"/><radialGradient id="fireGround"><stop offset="0" stop-color="#ff9a3a" stop-opacity="0.55"/><stop offset="0.5" stop-color="#e07a2a" stop-opacity="0.22"/><stop offset="1" stop-color="#e07a2a" stop-opacity="0"/></radialGradient>`);
+  a.raw(`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e8c87"/><stop offset="0.7" stop-color="${SKY}"/><stop offset="1" stop-color="#b6b3ab"/></linearGradient><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${HZ + 120 - Y0}" fill="url(#sky)"/><radialGradient id="fireGround"><stop offset="0" stop-color="#ff9a3a" stop-opacity="0.55"/><stop offset="0.5" stop-color="#e07a2a" stop-opacity="0.22"/><stop offset="1" stop-color="#e07a2a" stop-opacity="0"/></radialGradient>`);
   for (let i = 0; i < 9; i++) { const y = 20 + i * 30 + R() * 16; a.raw(`<path d="M-20 ${f(y)} C400 ${f(y - 8 + R() * 16)} 900 ${f(y + R() * 14)} 1620 ${f(y - 6)}" stroke="#7a7873" stroke-width="${f(6 + R() * 14)}" fill="none" opacity="${f(0.12 + R() * 0.12)}" filter="url(#rough)"/>`); }
   a.raw('</g>');
 }
 // ------------------------------------------------------------------ the ground: mud, dead grass, flag paths, puddles
 {
   a.raw(`<g class="pl_${planeId([0, 0, 5], [1, 0, 5], [0, 0, 6])}">`);
-  a.raw(`<path d="${pp([[-30, 0, 3.0], [30, 0, 3.0], [30, 0, 40], [-30, 0, 40]])}" fill="${MUD}"/>`);
+  a.raw(`<path d="${pp([[-30, 0, 2.5], [30, 0, 2.5], [30, 0, 40], [-30, 0, 40]])}" fill="${MUD}"/>`);   // from 2.5 m: the margin under the stage (2026-12-04)
   // mottled mud tone
   // (2026-12-02, Cole: the soft dark splotches over the ground read as a filter laid on top: mottle kept low, no grime)
-  a.shape({ d: pp([[-30, 0, 3.0], [30, 0, 3.0], [30, 0, 40], [-30, 0, 40]]), fill: 'rgba(0,0,0,0)', noShade: true, mottle: 0.25, ink: 0 });
+  a.shape({ d: pp([[-30, 0, 2.5], [30, 0, 2.5], [30, 0, 40], [-30, 0, 40]]), fill: 'rgba(0,0,0,0)', noShade: true, mottle: 0.25, ink: 0 });
   // dead grass in the four quarters of the garth, trodden to mud round the edges
   for (const [x0, x1, z0, z1] of [[-6.9, -0.4, 16.8, 28.4], [3.4, 6.9, 16.8, 28.4], [-6.9, -0.4, 8.5, 14.6], [3.4, 6.9, 8.5, 14.6], [-5.8, -0.4, 3.0, 8.0], [3.4, 5.8, 3.0, 8.0]]) {
     const pts = []; for (let i = 0; i <= 8; i++) pts.push(P(x0 + (x1 - x0) * i / 8 + (R() - 0.5) * 0.3, 0, z0 + (R() - 0.5) * 0.4)); for (let i = 0; i <= 8; i++) pts.push(P(x1 - (x1 - x0) * i / 8 + (R() - 0.5) * 0.3, 0, z1 + (R() - 0.5) * 0.4));
@@ -431,8 +434,8 @@ a.layer('bg');
   a.raw(flags(-1.4, 1.4, 3.0, 28.5, 0.75, 0.16) + flags(-5.8, -1.4, 5.9, 7.4, 0.7, 0.2) + flags(1.4, 5.8, 5.9, 7.4, 0.7, 0.2) + flags(-7.0, 0.1, 14.8, 16.4, 0.75, 0.2) + flags(3.0, 7.0, 14.8, 16.4, 0.75, 0.2));
   for (let Z = 3.1; Z < 30; Z *= 1.045) { const y = P(0, 0, Z)[1]; a.raw(`<path d="M0 ${f(y)} C400 ${f(y + (R() - 0.5) * 3)} 1200 ${f(y + (R() - 0.5) * 3)} 1600 ${f(y)}" stroke="${INK}" stroke-width="${f(Math.max(0.5, K(Z) * 0.006))}" opacity="0.18" stroke-dasharray="${f(K(Z) * 0.4)} ${f(K(Z) * 0.25)}"/>`); }
   // near ground: engraved cross-hatch darkening toward the bottom edge, cart ruts curving in from the gate
-  a.raw(`<linearGradient id="nearDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0b08" stop-opacity="0"/><stop offset="1" stop-color="#0e0b08" stop-opacity="0.5"/></linearGradient><rect x="0" y="640" width="${W}" height="${H - 640}" fill="url(#nearDark)"/>`);
-  a.raw(`<rect x="0" y="660" width="${W}" height="${H - 660}" fill="${a.hatchPat(165, 4.2, 0.6)}" opacity="0.3"/><rect x="0" y="760" width="${W}" height="${H - 760}" fill="${a.hatchPat(20, 5, 0.55)}" opacity="0.22"/>`);
+  a.raw(`<linearGradient id="nearDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0b08" stop-opacity="0"/><stop offset="1" stop-color="#0e0b08" stop-opacity="0.5"/></linearGradient><rect x="${X0}" y="640" width="${X1 - X0}" height="${Y1 - 640}" fill="url(#nearDark)"/>`);
+  a.raw(`<rect x="${X0}" y="660" width="${X1 - X0}" height="${Y1 - 660}" fill="${a.hatchPat(165, 4.2, 0.6)}" opacity="0.3"/><rect x="${X0}" y="760" width="${X1 - X0}" height="${Y1 - 760}" fill="${a.hatchPat(20, 5, 0.55)}" opacity="0.22"/>`);
   for (const off of [-0.7, 0.7]) { const pts = [[-4.6 + off * 0.6, 3.0], [-4.4 + off * 0.6, 4.4], [-4.9 + off, 6.0], [-5.4 + off, 7.4]].map(([X, Z]) => P(X, 0, Z)); a.raw(`<path d="${smooth(pts, false, 0.7)}" stroke="#1a140e" stroke-width="14" fill="none" opacity="0.4"/><path d="${smooth(pts, false, 0.7)}" stroke="#6a5e4a" stroke-width="2" fill="none" opacity="0.5" transform="translate(0 -6)"/>`); }
   for (let i = 0; i < 160; i++) { const X = -7 + R() * 14, Z = 3.1 + R() * 9, [x, y] = P(X, 0, Z), sc = K(Z); a.raw(`<path d="M${f(x)} ${f(y)} l${f(sc * (0.05 + R() * 0.1))} ${f((R() - 0.5) * sc * 0.02)}" stroke="${R() < 0.5 ? '#16110c' : '#7a6c54'}" stroke-width="${f(Math.max(0.6, sc * 0.012))}" opacity="0.6"/>`); }
   // footprints in the mud between the gate and the fire
@@ -1053,8 +1056,8 @@ a.raw('<g class="z_340">');
   a.raw('<g class="glow">');
   a.raw(Array.from({ length: 220 }, () => { const x = R() * W, y = R() * H, r = 0.6 + R() * 1.6; return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#d8d4ca" opacity="${f(0.15 + R() * 0.35)}"/>`; }).join(''));
   // vignette: darken the corners and the top, keep the centre warm
-  a.raw(`<radialGradient id="vg" cx="0.5" cy="0.58" r="0.78"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a0806" stop-opacity="0.7"/></radialGradient><rect width="${W}" height="${H}" fill="url(#vg)"/>`);
-  a.raw(`<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1820" stop-opacity="0.3"/><stop offset="0.45" stop-color="#1a1820" stop-opacity="0"/></linearGradient><rect width="${W}" height="${H}" fill="url(#dusk)"/>`);
+  a.raw(`<radialGradient id="vg" cx="0.5" cy="0.58" r="0.78"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a0806" stop-opacity="0.7"/></radialGradient><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="url(#vg)"/>`);
+  a.raw(`<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1820" stop-opacity="0.3"/><stop offset="0.45" stop-color="#1a1820" stop-opacity="0"/></linearGradient><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="url(#dusk)"/>`);
   a.raw('</g>');
 }
 
@@ -1089,5 +1092,5 @@ PARTY.forEach(p => { const [x, y] = p.feet, h = p.height_px, w = h * 0.36; HOT['
 fs.writeFileSync('grim/hub/garth_hotspots.json', JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: E, focal_px: FL }, hotspots: HOT, party: PARTY, monument: { feet: P(CROSS[0], 0, CROSS[1] - 1.15).map(f), z: CROSS[1] - 1.15, layer: 'monument' }, brazier: P(BRAZIER[0], 1.0, BRAZIER[1]).map(f),
   draw_order: 'bg, party slots with z > monument.z, monument, party slots with z < monument.z, light (additive), fg' }, null, 1));
 a.writeRig('grim/hub/garth', {});
-fs.writeFileSync('grim/hub/garth.light.json', JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
+fs.writeFileSync('grim/hub/garth.light.json', JSON.stringify({ w: W, h: H, origin: [X0, Y0], camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
 console.log('ok', Object.keys(HOT).join(','));

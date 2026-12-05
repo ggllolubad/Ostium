@@ -62,6 +62,7 @@ func _ready() -> void:
 	var bg := TextureRect.new()
 	bg.texture = load(UI + "panels/%s.png" % art)
 	bg.size = size
+	Stage.centre(bg)   # painted past the stage: its veil reaches the window's edges
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	_ambience(art)
@@ -172,6 +173,7 @@ func _ambience(art: String) -> void:
 	g.height = 160
 	vig.texture = g
 	vig.size = size
+	Stage.bleed(vig)
 	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(vig)
 	if a.has("light"):

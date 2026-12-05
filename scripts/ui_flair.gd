@@ -175,6 +175,7 @@ static func _ensure_wipe(tree: SceneTree) -> void:
 	_wipe_rect.set_meta("no_flair", true)
 	_wipe_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wipe_rect.size = Vector2(1600, 1000)
+	Stage.bleed(_wipe_rect)   # over the whole window
 	var m := ShaderMaterial.new()
 	m.shader = WIPE
 	m.set_shader_parameter("noise", NOISE)
@@ -186,6 +187,7 @@ static func _ensure_wipe(tree: SceneTree) -> void:
 
 static func _wipe_set(v: float) -> void:
 	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("t", v)
+	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("box", _wipe_rect.size)
 	_wipe_rect.visible = v < 0.999
 
 ## The new screen appears as ink drains off it. `key` names the screen: asking again for the same one does nothing,
@@ -254,6 +256,7 @@ static func death_vignette(parent: Control) -> ColorRect:
 	v.set_meta("no_flair", true)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.size = Vector2(1600, 1000)
+	Stage.bleed(v)
 	var m := ShaderMaterial.new()
 	m.shader = VIGNETTE
 	m.set_shader_parameter("noise", NOISE)

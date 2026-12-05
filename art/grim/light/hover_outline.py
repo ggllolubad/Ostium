@@ -12,9 +12,12 @@ WIDTH = 1.6       # px at 1600x1000
 GLOW = 0.35       # soft halo under the line
 
 
+ORIGIN = (0.0, 0.0)   # the image's top-left in frame coordinates (scenes painted past the frame, 2026-12-04)
+
+
 def project(cam, p):
     E, FL, HZ, CX = cam['eye_m'], cam['focal_px'], cam['horizon'], cam['cx']
-    return CX + FL * p[0] / p[2], HZ + FL * (E - p[1]) / p[2]
+    return CX + FL * p[0] / p[2] - ORIGIN[0], HZ + FL * (E - p[1]) / p[2] - ORIGIN[1]
 
 
 def runs(cam, zbuf, pts, closed):
@@ -56,7 +59,9 @@ def overlay(cam, zbuf, outline):
 
 if __name__ == '__main__':
     hot, lj, zb, out = sys.argv[1:5]
-    J, cam = json.load(open(hot)), json.load(open(lj))['camera']
+    LJ = json.load(open(lj))
+    J, cam = json.load(open(hot)), LJ['camera']
+    ORIGIN = tuple(float(v) for v in LJ.get('origin', [0, 0]))
     zbuf = np.load(zb)
     os.makedirs(out, exist_ok=True)
     for k, h in J['hotspots'].items():

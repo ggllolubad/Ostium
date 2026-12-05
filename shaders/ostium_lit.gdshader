@@ -24,6 +24,7 @@ uniform bool flip_h = false;
 // depth (its bg layer's depth map, screen-aligned) is nearer than the sprite, the scene is in front and the sprite hides
 uniform sampler2D occ_map : filter_nearest, hint_default_black;
 uniform bool has_occ = false;
+uniform vec4 occ_rect = vec4(0.0, 0.0, 1600.0, 1000.0);   // the depth map's place in the frame (xy) and size (zw): scenes are painted past the frame
 uniform int debug_view = 0;      // 1 depth, 2 normals, 3 light only (tools)
 
 // scene camera and lights (set by Lighting)
@@ -72,7 +73,7 @@ vec3 filmic(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.
 void fragment() {
 	vec4 alb = (has_albedo ? texture(albedo_map, UV) : texture(TEXTURE, UV)) * vcol;
 	if (is_sprite && has_occ) {
-		vec3 od = texture(occ_map, (scene_px) / screen).rgb;
+		vec3 od = texture(occ_map, (scene_px - occ_rect.xy) / occ_rect.zw).rgb;
 		if (od.b < 0.5 && (od.r * 255.0 * 256.0 + od.g * 255.0) / 100.0 < sprite_z - 0.5) {
 			discard;
 		}

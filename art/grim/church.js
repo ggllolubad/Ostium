@@ -14,6 +14,9 @@ const f = n => +(+n).toFixed(1);
 fs.mkdirSync('grim/hub', { recursive: true });
 
 const W = 1600, H = 1000, STONE = '#6a6052';
+// painted past the stage on every side (2026-12-04, the game fills any window: scripts/stage.gd); the doors' grid is
+// unchanged, the wall, vault, cornice, plinth and floor run on into the margin, with a saint's niche in each
+const MX = 400, MY = 125, X0 = -MX, X1 = W + MX, Y0 = -MY, Y1 = H + MY, WW = X1 - X0;
 const DOORS = [];
 for (let i = 0; i < 15; i++) { const row = i < 8 ? 0 : 1, col = row ? i - 8 : i; DOORS.push({ row, x: 112 + col * 172 + (row ? 86 : 0), y: 128 + row * 262 }); }
 // the niche round a door at (x, y): a little wider than the door's own frame (x+6..x+144), a flat arch over it
@@ -27,19 +30,19 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
 
 // ------------------------------------------------------------------ the wall, behind the doors
 {
-  const a = new Art(W, H, 4242), D = dressing(a), R = a.R;
-  a.raw(`<rect width="${W}" height="${H}" fill="#120e0a"/>`);
+  const a = new Art(W, H, 4242).bleed(MX, MY), D = dressing(a), R = a.R;
+  a.raw(`<rect x="${X0}" y="${Y0}" width="${WW}" height="${Y1 - Y0}" fill="#120e0a"/>`);
   // the vault above: dark ribs gathering to a boss over the middle, the oculus's grey light falling on the wall top
-  a.raw(`<rect x="0" y="0" width="${W}" height="110" fill="#0e0b08"/>`);
-  for (let i = -7; i < 7; i++) { const xa = 800 + i * 128, xb = xa + 128; a.raw(`<path d="M${f(xa)} 110 Q${f(800 + i * 70)} 40 800 -30 Q${f(800 + (i + 1) * 70)} 40 ${f(xb)} 110 Z" fill="${mix('#2a241c', '#000', R() * 0.5)}"/>`); }
-  for (let i = -7; i <= 7; i++) { const x = 800 + i * 128; a.raw(`<path d="M${f(x)} 110 Q${f(800 + i * 70)} 40 800 -30" stroke="${INK}" stroke-width="11" fill="none"/><path d="M${f(x)} 110 Q${f(800 + i * 70)} 40 800 -30" stroke="#5a5244" stroke-width="6" fill="none"/><path d="M${f(x - 2)} 108 Q${f(800 + i * 70 - 2)} 38 798 -30" stroke="#a89c80" stroke-width="1.2" fill="none" opacity="0.4"/>`); }
-  a.raw(`<rect x="0" y="0" width="${W}" height="110" fill="${a.hatchPat(20, 3.6, 0.6)}" opacity="0.5"/>`);
+  a.raw(`<rect x="${X0}" y="${Y0}" width="${WW}" height="${110 - Y0}" fill="#0e0b08"/>`);
+  for (let i = -11; i < 11; i++) { const xa = 800 + i * 128, xb = xa + 128; a.raw(`<path d="M${f(xa)} 110 Q${f(800 + i * 70)} 40 800 -30 Q${f(800 + (i + 1) * 70)} 40 ${f(xb)} 110 Z" fill="${mix('#2a241c', '#000', R() * 0.5)}"/>`); }
+  for (let i = -11; i <= 11; i++) { const x = 800 + i * 128; a.raw(`<path d="M${f(x)} 110 Q${f(800 + i * 70)} 40 800 -30" stroke="${INK}" stroke-width="11" fill="none"/><path d="M${f(x)} 110 Q${f(800 + i * 70)} 40 800 -30" stroke="#5a5244" stroke-width="6" fill="none"/><path d="M${f(x - 2)} 108 Q${f(800 + i * 70 - 2)} 38 798 -30" stroke="#a89c80" stroke-width="1.2" fill="none" opacity="0.4"/>`); }
+  a.raw(`<rect x="${X0}" y="${Y0}" width="${WW}" height="${110 - Y0}" fill="${a.hatchPat(20, 3.6, 0.6)}" opacity="0.5"/>`);
   a.raw(a.glow(800, 40, 520, '#a8a49a', 0.12));
   // the wall: coursed ashlar from the vault to the floor
-  a.raw(masonry(a, R, 0, 104, W, 660, STONE, { course: 28, block: 86, streaks: 14 }));
+  a.raw(masonry(a, R, X0, 104, X1, 660, STONE, { course: 28, block: 86, streaks: 14 }));
   // a string course under the vault
-  a.shape({ d: `M0 98 L${W} 98 L${W} 118 L0 118 Z`, fill: '#7a705e', depth: 8, hatch: 80, mottle: 0.2, ink: 1.4,
-    lines: Array.from({ length: 40 }, (_, k) => `M${k * 40 + 10} 99 L${k * 40 + 10} 117`), lineCol: '#2a241c', lineW: 0.8 });
+  a.shape({ d: `M${X0} 98 L${X1} 98 L${X1} 118 L${X0} 118 Z`, fill: '#7a705e', depth: 8, hatch: 80, mottle: 0.2, ink: 1.4,
+    lines: Array.from({ length: 60 }, (_, k) => `M${X0 + k * 40 + 10} 99 L${X0 + k * 40 + 10} 117`), lineCol: '#2a241c', lineW: 0.8 });
   // the niches: the cut into the wall, dark inside, the right-hand reveal catching the light from upper left, the
   // left one and the soffit in shadow
   for (const d of DOORS) {
@@ -52,16 +55,16 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
     a.raw(a.glow(d.x + 75, d.y + 120, 110, '#6a7a80', 0.12));
   }
   // the gallery under row 0: its floor's edge as a cornice whose face carries the name plates, the shadow it throws
-  a.raw(`<rect x="0" y="380" width="${W}" height="14" fill="#000" opacity="0.45"/>`);
-  a.shape({ d: `M0 351 L${W} 351 L${W} 359 L0 359 Z`, fill: '#8a806c', depth: 3, hatch: 80, mottle: 0.2, ink: 1.2, hlOp: 0.2 });
-  a.shape({ d: `M0 359 L${W} 359 L${W} 380 L0 380 Z`, fill: '#6e6454', depth: 7, hatch: 80, mottle: 0.25, ink: 1.4,
-    lines: Array.from({ length: 22 }, (_, k) => `M${k * 76 + 30} 360 L${k * 76 + 30} 379`), lineCol: '#2a241c', lineW: 0.8 });
-  a.raw(`<path d="M0 380 L${W} 380 L${W} 384 L0 384 Z" fill="#4a4236" stroke="${INK}" stroke-width="1"/>`);
+  a.raw(`<rect x="${X0}" y="380" width="${WW}" height="14" fill="#000" opacity="0.45"/>`);
+  a.shape({ d: `M${X0} 351 L${X1} 351 L${X1} 359 L${X0} 359 Z`, fill: '#8a806c', depth: 3, hatch: 80, mottle: 0.2, ink: 1.2, hlOp: 0.2 });
+  a.shape({ d: `M${X0} 359 L${X1} 359 L${X1} 380 L${X0} 380 Z`, fill: '#6e6454', depth: 7, hatch: 80, mottle: 0.25, ink: 1.4,
+    lines: Array.from({ length: 32 }, (_, k) => `M${X0 + k * 76 + 30} 360 L${X0 + k * 76 + 30} 379`), lineCol: '#2a241c', lineW: 0.8 });
+  a.raw(`<path d="M${X0} 380 L${X1} 380 L${X1} 384 L${X0} 384 Z" fill="#4a4236" stroke="${INK}" stroke-width="1"/>`);
   // the plinth under row 1, two steps, the name plates on its face
-  a.shape({ d: `M0 613 L${W} 613 L${W} 620 L0 620 Z`, fill: '#8a806c', depth: 3, hatch: 80, mottle: 0.2, ink: 1.2, hlOp: 0.2 });
-  a.shape({ d: `M0 620 L${W} 620 L${W} 642 L0 642 Z`, fill: '#665c4c', depth: 7, hatch: 80, mottle: 0.25, ink: 1.4,
-    lines: Array.from({ length: 22 }, (_, k) => `M${k * 76 + 60} 621 L${k * 76 + 60} 641`), lineCol: '#2a241c', lineW: 0.8 });
-  a.shape({ d: `M0 642 L${W} 642 L${W} 660 L0 660 Z`, fill: '#5a5244', depth: 6, hatch: 80, mottle: 0.25, ink: 1.4 });
+  a.shape({ d: `M${X0} 613 L${X1} 613 L${X1} 620 L${X0} 620 Z`, fill: '#8a806c', depth: 3, hatch: 80, mottle: 0.2, ink: 1.2, hlOp: 0.2 });
+  a.shape({ d: `M${X0} 620 L${X1} 620 L${X1} 642 L${X0} 642 Z`, fill: '#665c4c', depth: 7, hatch: 80, mottle: 0.25, ink: 1.4,
+    lines: Array.from({ length: 32 }, (_, k) => `M${X0 + k * 76 + 60} 621 L${X0 + k * 76 + 60} 641`), lineCol: '#2a241c', lineW: 0.8 });
+  a.shape({ d: `M${X0} 642 L${X1} 642 L${X1} 660 L${X0} 660 Z`, fill: '#5a5244', depth: 6, hatch: 80, mottle: 0.25, ink: 1.4 });
   // name plates: worn bronze-edged slate tablets let into the cornice and the plinth, one under each door
   for (const d of DOORS) {
     const py = d.row ? 617 : 355, px = d.x - 12, pw = 174, ph = 22;
@@ -72,7 +75,7 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
   // the outer bays at row 1's ends: at the left a hooded saint in a tall niche, candles at his feet; at the right the
   // crypt's side door (Cole, 2026-12-03: the crypt reached through the church itself, not a button): a low round-headed
   // opening, its oak door swung back against the reveal, steps going down into the dark, candlelight from below
-  for (const [cx, sg] of [[96, 1]]) {
+  for (const [cx, sg] of [[96, 1], [-190, 1], [1790, 1]]) {
     const x0 = cx - 70, x1 = cx + 70, top = 396, bot = 612;
     a.raw(`<path d="M${x0} ${bot} L${x0} ${top + 50} C${x0} ${top - 6} ${x1} ${top - 6} ${x1} ${top + 50} L${x1} ${bot} Z" fill="#0a0806" stroke="${INK}" stroke-width="2"/>`);
     const sb = bot - 6, sh = 196, sw = 46;
@@ -136,26 +139,26 @@ const nichePath = (d, grow = 0) => { const x0 = d.x + NI.x0 - grow, x1 = d.x + N
     a.shape({ d: `M${px} ${py} L${px + pw} ${py} L${px + pw} ${py + ph} L${px} ${py + ph} Z`, fill: '#2a2622', depth: 4, hatch: 30, mottle: 0.2, ink: 1.2, hlOp: 0.1 });
     a.raw(`<path d="M${px + 2} ${py + 1.5} L${px + pw - 2} ${py + 1.5}" stroke="#a8873e" stroke-width="1.2" opacity="0.6"/><path d="M${px + 2} ${py + ph - 1.5} L${px + pw - 2} ${py + ph - 1.5}" stroke="#5a4a2a" stroke-width="1.2" opacity="0.6"/>`); }
   // the floor: flags running back to the wall, the candle ring and the well's rim showing past the table
-  a.raw(`<rect x="0" y="660" width="${W}" height="${H - 660}" fill="#2e2820"/>`);
-  for (let r = 0; r < 9; r++) {
-    const y0 = 660 + (r * r) * 4.4 + r * 10, y1 = 660 + ((r + 1) * (r + 1)) * 4.4 + (r + 1) * 10, n = 10 + r * 2;
-    for (let k = 0; k < n; k++) { const t0 = (k + (r % 2) * 0.5) / n, t1 = (k + 1 + (r % 2) * 0.5) / n, X = (t, y) => 800 + (t - 0.5) * W * (1.1 + (y - 660) / 260);
+  a.raw(`<rect x="${X0}" y="660" width="${WW}" height="${Y1 - 660}" fill="#2e2820"/>`);
+  for (let r = 0; r < 11; r++) {
+    const y0 = 660 + (r * r) * 4.4 + r * 10, y1 = 660 + ((r + 1) * (r + 1)) * 4.4 + (r + 1) * 10, n = Math.round((10 + r * 2) * WW / W);
+    for (let k = 0; k < n; k++) { const t0 = (k + (r % 2) * 0.5) / n, t1 = (k + 1 + (r % 2) * 0.5) / n, X = (t, y) => 800 + (t - 0.5) * WW * (1.1 + (y - 660) / 260);
       const q = [[X(t0, y0) + 2, y0 + 1], [X(t1, y0) - 2, y0 + 1], [X(t1, y1) - 2, y1 - 1], [X(t0, y1) + 2, y1 - 1]];
       a.raw(`<path d="${poly(q)}" fill="${mix('#3e382e', R() < 0.4 ? '#a89c80' : '#0c0a08', R() * 0.3)}" stroke="${INK}" stroke-width="1.3"/><path d="M${f(q[0][0] + 3)} ${f(q[0][1] + 2)} L${f(q[1][0] - 3)} ${f(q[1][1] + 2)}" stroke="#fff4dc" stroke-width="0.8" opacity="0.12"/>`); }
   }
-  a.raw(`<rect x="0" y="660" width="${W}" height="${H - 660}" fill="${a.hatchPat(160, 3.6, 0.6)}" opacity="0.4"/><linearGradient id="floorD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient><rect x="0" y="660" width="${W}" height="${H - 660}" fill="url(#floorD)"/>`);
+  a.raw(`<rect x="${X0}" y="660" width="${WW}" height="${Y1 - 660}" fill="${a.hatchPat(160, 3.6, 0.6)}" opacity="0.4"/><linearGradient id="floorD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.15"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient><rect x="${X0}" y="660" width="${WW}" height="${Y1 - 660}" fill="url(#floorD)"/>`);
   a.raw(`<ellipse cx="800" cy="900" rx="440" ry="110" fill="none" stroke="${INK}" stroke-width="9"/><ellipse cx="800" cy="900" rx="440" ry="110" fill="none" stroke="#a8873e" stroke-width="5"/>`);
   for (const [x, y] of [[300, 720], [1300, 720], [700, 690], [900, 690]]) for (let i = 0; i < 5; i++) { const cx = x - 24 + i * 12, h = 16 + R() * 30; a.raw(a.drip(cx, y - h, 10, 1.4, '#d8ccb0') + `<rect x="${cx - 4}" y="${f(y - h)}" width="8" height="${f(h)}" fill="#d8ccb0" stroke="${INK}" stroke-width="0.8"/>` + D.flame(cx, y - h, 12, 3.4) + a.glow(cx, y - h - 6, 60, '#ffb060', 0.3)); }
   // light: grey from the vault falling down the wall, warm from the floor candles rising up it, the ends in shadow
-  a.raw(`<linearGradient id="wallFall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.15"/></linearGradient><rect width="${W}" height="${H}" fill="url(#wallFall)"/>`);
-  a.raw(`<linearGradient id="wallEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="0.12" stop-color="#000" stop-opacity="0"/><stop offset="0.88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient><rect width="${W}" height="${H}" fill="url(#wallEnds)"/>`);
+  a.raw(`<linearGradient id="wallFall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.15"/></linearGradient><rect x="${X0}" y="${Y0}" width="${WW}" height="${Y1 - Y0}" fill="url(#wallFall)"/>`);
+  a.raw(`<linearGradient id="wallEnds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="0.12" stop-color="#000" stop-opacity="0"/><stop offset="0.88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient><rect x="${X0}" y="${Y0}" width="${WW}" height="${Y1 - Y0}" fill="url(#wallEnds)"/>`);
   a.raw(a.glow(800, 700, 700, '#ff9a4a', 0.12));
   fs.writeFileSync('grim/hub/church_bg.svg', a.svg());
 }
 
 // ------------------------------------------------------------------ the wall's face, over the doors
 {
-  const a = new Art(W, H, 4343), D = dressing(a), R = a.R;
+  const a = new Art(W, H, 4343).bleed(MX, MY), D = dressing(a), R = a.R;
   const wedge = (cx, cy, rw, rh, t0, t1, k0, k1) => { const P = (t, k) => [cx - Math.cos(t) * (rw + k), cy - Math.sin(t) * (rh + k)]; return [P(t0, k0), P(t1, k0), P(t1, k1), P(t0, k1)]; };
   for (const [i, d] of DOORS.entries()) {
     const x0 = d.x + NI.x0, x1 = d.x + NI.x1, ys = d.y + NI.spring, cx = d.x + 75, rw = (x1 - x0) / 2, rh = ys - archTop(d) - 4, dep = RING(d.row);

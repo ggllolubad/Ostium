@@ -10,12 +10,14 @@ const f = n => +(+n).toFixed(1);
 const OUT = 'grim/panels';
 fs.mkdirSync(OUT, { recursive: true });
 const W = 1600, H = 1000;
+// the panels' dark veil runs past the stage on every side (2026-12-04, the game fills any window: scripts/stage.gd)
+const MX = 400, MY = 125;
 const LAYOUT = {};
 let L_body = {};
 
 // ================================================================== shared kit
 function kit(seed) {
-  const a = new Art(W, H, seed).useGrain(), R = a.R, K = {};
+  const a = new Art(W, H, seed).bleed(MX, MY).useGrain(), R = a.R, K = {};
   const rr = (lo, hi) => lo + R() * (hi - lo);
   K.a = a; K.R = R; K.rr = rr;
   K.defs = () => {
@@ -39,7 +41,7 @@ function kit(seed) {
   // fine grain over a rect: hundreds of tiny dark and light flecks, the texture of a surface rather than a blotch
   K.grain = (x, y, w, h, n, dk = '#000', lt = '#fff', op = 0.18) => { let o = ''; for (let k = 0; k < n; k++) o += `<rect x="${f(x + R() * w)}" y="${f(y + R() * h)}" width="${f(rr(0.8, 2.4))}" height="${f(rr(0.6, 1.4))}" fill="${R() < 0.6 ? dk : lt}" opacity="${f(rr(0.3, 1) * op)}"/>`; return o; };
   // the dimmed room behind: a dark veil the interior shows through
-  K.veil = () => a.raw(`<rect width="${W}" height="${H}" fill="#0a0705" opacity="0.62"/><rect width="${W}" height="${H}" fill="url(#vig)"/>`);
+  K.veil = () => a.raw(`<rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="#0a0705" opacity="0.62"/><rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="url(#vig)"/>`);
   // oak boards with grain, knots and nails, laid horizontally inside a rect
   K.oak = (x, y, w, h, col = '#4a3220', bw = 70) => {
     let o = `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${col}"/>`;

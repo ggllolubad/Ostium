@@ -27,8 +27,12 @@ const blue = s => s.replace(/#7a1e0c/g, '#1e3a7a').replace(/#d8501a/g, '#5a8ad8'
 const bolt = (x0, y0, x1, y1, n = 7, jag = 10) => { let d = `M${f(x0)} ${f(y0)}`; for (let i = 1; i <= n; i++) { const t = i / n; d += ` L${f(x0 + (x1 - x0) * t + (i < n ? (R() - 0.5) * jag * 2 : 0))} ${f(y0 + (y1 - y0) * t + (i < n ? (R() - 0.5) * jag : 0))}`; }
   return `<path d="${d}" stroke="#7fb6ff" stroke-width="5" fill="none" opacity="0.3"/><path d="${d}" stroke="#d8f0ff" stroke-width="1.8" fill="none"/><path d="${d}" stroke="#ffffff" stroke-width="0.7" fill="none"/>`; };
 
+// painted past the stage on every side (2026-12-04, the game fills any window: scripts/stage.gd); the floor is carried
+// on toward the eye under the frame's foot, drawn last and laid in after the dark ground so nothing else changes
+const MX = 400, MY = 125;
+a.bleed(MX, MY);
 a.layer('bg');
-a.raw(`<rect width="${W}" height="${H}" fill="#0e0b09"/>`);
+a.raw(`<rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="#0e0b09"/>`);
 
 // ------------------------------------------------------------------ the vault: a barrel of rough coursed stone; drawn once, then clipped
 // into flat strips so each strip carries its own plane for the lighting
@@ -465,11 +469,18 @@ const KP = { feet: P(KEEPER.X, 0, KEEPER.Z).map(f), height_px: f(K(KEEPER.Z) * K
 HOT.keeper = { label: 'Mother Hild', poly: [] };
 
 // ------------------------------------------------------------------ write
+{ const n0 = a.body.length, AZ0 = 1.7;
+  a.layer('bg');
+  const atA = (s, t) => [-HW + s, 0, AZ0 + t];
+  a.raw(stones(atA, 2 * HW, D0 - AZ0, FLOOR, { course: 0.42, block: 0.62, vary: 0.16 }));
+  shade([atA(0, 0), atA(2 * HW, 0), atA(2 * HW, D0 - AZ0), atA(0, D0 - AZ0)], { depth: 16, mottle: 0.5, grime: 0.7, ink: 0, wash: 0.25, hl: false });
+  const body = a.body.splice(n0), tags = a.tags.splice(n0), i0 = a.tags.indexOf('bg') + 1;
+  a.body.splice(i0, 0, ...body); a.tags.splice(i0, 0, ...tags); }
 a.layer('fx');
-a.raw(`<g class="glow"><rect width="${W}" height="${H}" fill="url(#grimeF)" opacity="0.12"/></g>`);
+a.raw(`<g class="glow"><rect x="${-MX}" y="${-MY}" width="${W + 2 * MX}" height="${H + 2 * MY}" fill="url(#grimeF)" opacity="0.12"/></g>`);
 const full = a.svg();
 fs.writeFileSync('grim/hub/int/smithy.svg', full);
 for (const l of ['bg', 'fg', 'fx']) fs.writeFileSync(`grim/hub/int/smithy__${l}.svg`, a.svgLayer(l));
-fs.writeFileSync('grim/hub/int/smithy.light.json', JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
+fs.writeFileSync('grim/hub/int/smithy.light.json', JSON.stringify({ w: W, h: H, origin: [-MX, -MY], camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
 fs.writeFileSync('grim/hub/int/smithy_hotspots.json', JSON.stringify({ w: W, h: H, room: 'smithy', camera: { horizon: HZ, eye_m: E, focal_px: FL, cx: CX }, hotspots: HOT, keeper: KP, panel: 'anvil', draw_order: ['bg', 'keeper', 'fg'] }, null, 1));
 console.log('smithy', PLANES.length, 'planes', LIGHTS.length, 'lights');

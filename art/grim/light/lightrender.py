@@ -119,10 +119,20 @@ def defringe(albedo, sky, reach=2):
     return out, sky | tosky
 
 
+def origin(meta):
+    """Where the image's top-left pixel sits in the scene's 1600x1000 frame (a scene painted past the frame for wide
+    windows has a negative origin, 2026-12-04); the camera and every position in the json stay in frame coordinates."""
+    o = meta.get('origin', [0, 0])
+    return float(o[0]), float(o[1])
+
+
 def world_positions(meta, kind, val, shape):
     cam = meta['camera']
     H, W = shape
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    ox, oy = origin(meta)
+    xs += ox
+    ys += oy
     E, FL, HZ, CX = cam['eye_m'], cam['focal_px'], cam['horizon'], cam['cx']
     d = np.stack([(xs - CX) / FL, -(ys - HZ) / FL, np.ones_like(xs)], -1)
     camp = np.array([0, E, 0], np.float32)
@@ -178,6 +188,10 @@ def light_scene(albedo, emissive, normal_s, kind, P, meta, pillow, emask=None):
     lit[sky] = srgb_to_lin(albedo[sky]) * LOOK['sky_gain']
     H, W = kind.shape
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    ox, oy = origin(meta)
+    xs += ox
+    ys += oy
+    W, H = meta.get('w', W), meta.get('h', H)   # the vignette is the frame's, as in the game (scene_px / screen)
     r = np.sqrt(((xs - W / 2) / (W * 0.62)) ** 2 + ((ys - H * 0.55) / (H * 0.62)) ** 2)
     vig = 1 - LOOK['vignette'] * np.clip((r - 0.55) / 0.6, 0, 1) ** 1.6
     x = np.clip(lit * LOOK['exposure'] * vig[..., None] - LOOK['toe'], 0, None)

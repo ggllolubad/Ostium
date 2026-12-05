@@ -108,6 +108,13 @@ static func set_shift(v: Vector2) -> void:
 		if m:
 			m.set_shader_parameter("scene_shift", v)
 
+## Where a scene layer or overlay goes so its middle 1600x1000 is the frame: scenes are painted past the frame on every
+## side for wide and tall windows (2026-12-04, scripts/stage.gd), and centred on it; frame-sized art sits at the origin.
+static func frame_offset(t: Texture2D) -> Vector2:
+	if t == null:
+		return Vector2.ZERO
+	return ((Vector2(1600, 1000) - t.get_size()) * 0.5).round()
+
 ## a texture from an imported resource, or straight from a PNG on disk (tools, tests, freshly exported art)
 static func tex_at(path: String) -> Texture2D:
 	if ResourceLoader.exists(path):

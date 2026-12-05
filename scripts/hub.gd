@@ -49,7 +49,7 @@ func _ready() -> void:
 		return Rect2())
 	size = Vector2(1600, 1000)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	clip_contents = true
+	clip_contents = false   # its scenes are painted past the stage, to fill any window (scripts/stage.gd)
 	cam = Node2D.new()
 	add_child(cam)
 	ui = Control.new()
@@ -74,6 +74,7 @@ func _ready() -> void:
 	fade = ColorRect.new()
 	fade.color = Color(0, 0, 0, 0)
 	fade.size = size
+	Stage.bleed(fade)
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fade)
 
@@ -146,7 +147,7 @@ func show_garth() -> void:
 			ol = _outline(op)
 		spots.append({"id": k, "poly": _poly(h.poly), "label": h.label if not str(k).begins_with("company") else "The company", "outline": ol})
 	_signs(true)
-	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
+	UiFlair.motes(world, Rect2(-400, -125, 2400, 1250), 60)   # dust drifting through the Abbey's light, out to the window
 	_hud()
 	if main != null and main.coop != null:
 		main.coop.set_place("the garth")
@@ -246,7 +247,7 @@ func _crow(parent: Node, dir: float, y: float, delay: float) -> void:
 	var k := randf_range(0.42, 0.7)
 	s.scale = Vector2(k, k)
 	s.modulate = Color(0.62, 0.6, 0.58)
-	s.position = Vector2(-60 if dir > 0 else 1660, y)
+	s.position = Vector2(-Stage.off.x - 60 if dir > 0 else 1600 + Stage.off.x + 60, y)   # from the window's edge
 	parent.add_child(s)
 	var speed := randf_range(150.0, 230.0)
 	var dur := 1720.0 / speed
@@ -372,7 +373,7 @@ func show_room(room: String) -> void:
 			lab = "%s, %s" % [g.name, Data.HEROES[g.key].name]
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": lab, "outline": _outline(dir + "hover/%s_outline.png" % k)})
 	_signs(false)
-	UiFlair.motes(world, Rect2(0, 0, 1600, 1000), 40)   # dust drifting through the Abbey's light
+	UiFlair.motes(world, Rect2(-400, -125, 2400, 1250), 60)   # dust drifting through the Abbey's light, out to the window
 	_hud()
 	if main != null and main.coop != null:
 		main.coop.set_place(ROOM_NAMES.get(room, room))
@@ -486,6 +487,7 @@ func _layer(dir: String, name: String) -> void:
 	var s := Sprite2D.new()
 	s.centered = false
 	s.texture = Lighting.tex_at(dir + name + ".png")
+	s.position = Lighting.frame_offset(s.texture)   # painted past the stage: its middle is the frame
 	Lighting.light_layer(s, dir + name)
 	world.add_child(s)
 
@@ -515,6 +517,7 @@ func _outline(path: String) -> Node:
 	var s := Sprite2D.new()
 	s.centered = false
 	s.texture = t
+	s.position = Lighting.frame_offset(t)
 	s.visible = false
 	world.add_child(s)
 	return s
@@ -931,7 +934,7 @@ func _ensure_sky() -> void:
 		sky = Sprite2D.new()
 		sky.centered = false
 		sky.texture = load("res://assets/art/hub/title_sky.png")
-		sky.position = Vector2(0, -SKY_H)
+		sky.position = Vector2(-400, -SKY_H)   # painted 400 px past the frame on each side (scripts/stage.gd)
 		cam.add_child(sky)
 		cam.move_child(sky, 0)
 		# the sky's last rows carried on down behind the courtyard's rooftops, so no seam shows where the two paintings
@@ -940,7 +943,7 @@ func _ensure_sky() -> void:
 		tail.centered = false
 		tail.texture = sky.texture
 		tail.region_enabled = true
-		tail.region_rect = Rect2(0, SKY_H - 4, 1600, 4)
+		tail.region_rect = Rect2(0, SKY_H - 4, sky.texture.get_width(), 4)
 		tail.position = Vector2(0, -2)
 		tail.scale = Vector2(1, 120)
 		sky.add_child(tail)
@@ -969,6 +972,7 @@ func _title_ui() -> void:
 	wg.height = 256
 	wash.texture = wg
 	wash.size = Vector2(1600, 760)
+	Stage.bleed(wash, Stage.LEFT | Stage.RIGHT | Stage.TOP)
 	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_ui.add_child(wash)
@@ -986,6 +990,7 @@ func _title_ui() -> void:
 	low.texture = lg
 	low.position = Vector2(0, 700)
 	low.size = Vector2(1600, 300)
+	Stage.bleed(low, Stage.LEFT | Stage.RIGHT | Stage.BOTTOM)
 	low.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	low.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_ui.add_child(low)
@@ -1001,6 +1006,7 @@ func _title_ui() -> void:
 	dg.height = 16
 	dusk.texture = dg
 	dusk.size = Vector2(980, 1000)
+	Stage.bleed(dusk, Stage.LEFT | Stage.TOP | Stage.BOTTOM)
 	dusk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dusk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_ui.add_child(dusk)
@@ -1066,6 +1072,7 @@ func _title_ui() -> void:
 	vg.height = 160
 	vig.texture = vg
 	vig.size = Vector2(1600, 1000)
+	Stage.bleed(vig)
 	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_ui.add_child(vig)

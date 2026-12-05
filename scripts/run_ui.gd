@@ -195,10 +195,15 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	bg.self_modulate = Color.WHITE if hub else UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.size = size
+	if bgp.ends_with("church_bg.png"):
+		Stage.centre(bg)   # painted wider than the stage, its doors on the stage's grid
+	else:
+		Stage.bleed(bg)
 	screen.add_child(bg)
 	var veil := ColorRect.new()
 	veil.color = Color(0, 0, 0, 0.18) if hub or bare else UiStyle.DIM
 	veil.size = size
+	Stage.bleed(veil)
 	screen.add_child(veil)
 	if title != "":
 		var t := _lbl(title, Vector2(0, 26), Vector2(1600, 60), 44, UiStyle.font_bl, UiStyle.GOLD if hub else UiStyle.RED_D)
@@ -443,6 +448,7 @@ func show_hub() -> void:
 	face.texture = load("res://assets/art/hub/church_front.png")
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.size = Vector2(1600, 1000)
+	Stage.centre(face)
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(face)
 	for n in over_wall:
@@ -501,6 +507,7 @@ func _crypt_offer() -> void:
 	var dim := ColorRect.new()
 	dim.color = UiStyle.DIM
 	dim.size = Vector2(1600, 1000)
+	Stage.bleed(dim)
 	screen.add_child(dim)
 	var p := _panel(Vector2(250, 230), Vector2(1100, 384))
 	# the vignette: the stair down from the top, the Abbot's candle held out over it (a manuscript illustration)
@@ -557,6 +564,7 @@ func show_prepare() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.55)
 	shade.size = size
+	Stage.bleed(shade)
 	screen.add_child(shade)
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	# header cartouche: the world, its door and its two courses
@@ -747,6 +755,7 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.42)
 	shade.size = size
+	Stage.bleed(shade)
 	screen.add_child(shade)
 	if title == "":
 		return   # untitled run screens (the map) bring their own sheet

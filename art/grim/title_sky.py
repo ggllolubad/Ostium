@@ -16,8 +16,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
-W, H = 1600, 1400
-SUN = np.array([1120.0, 760.0])
+W, H = 2400, 1400
+# 2026-12-04: painted 400 px past the frame on each side for wide windows (scripts/stage.gd), and the garth is now
+# painted 125 px above the frame's top: the sky's bottom 125 rows sit behind it and the seam is at row H - TOPM
+OX, TOPM = 400, 125
+SUN = np.array([1120.0 + OX, 760.0])
 rng = np.random.default_rng(1400)
 ART = '/home/claude/ostium-art/grim/'
 
@@ -248,7 +251,7 @@ for y in (1110, 1210, 1300):
 
 # --- forge smoke rising from the smithy stack (its top is at 292,1250): soft puffs drifting east and up
 smk = np.zeros((H, W))
-x, y, r = 292.0, 1240.0, 14.0
+x, y, r = 292.0 + OX, 1240.0, 14.0
 for k in range(30):
     x0 = x + rng.uniform(-5, 5)
     smk = np.maximum(smk, np.exp(-((X - x0) ** 2 + (Y - y) ** 2) / (2 * r * r)) * max(0.15, 0.85 - k / 34))
@@ -272,7 +275,7 @@ is_sky = np.abs(raw[3] - np.array([142, 140, 135])).sum(1) < 18
 xs = np.arange(W)
 tgt = np.stack([np.interp(xs, xs[is_sky], row[is_sky, c]) for c in range(3)], 1)
 tgt = nd.gaussian_filter1d(tgt, 40, axis=0)
-ramp = smooth(H - 320, H - 2, Y)[..., None]
+ramp = smooth(H - TOPM - 320, H - TOPM - 2, Y)[..., None]
 img = img * (1 - ramp) + tgt[None] * ramp
 
 # --- crows wheeling over the bell tower, drawn 4x and reduced
@@ -280,7 +283,7 @@ ss = 4
 cl = Image.new('L', (W * ss, H * ss), 0)
 dr = ImageDraw.Draw(cl)
 for _ in range(16):
-    cx, cy, s = rng.uniform(1130, 1480), rng.uniform(900, 1190), rng.uniform(5, 11)
+    cx, cy, s = rng.uniform(1130 + OX, 1480 + OX), rng.uniform(900, 1140), rng.uniform(5, 11)
     wd = max(1, int(s * 0.32 * ss))
     for sgn in (-1, 1):
         pts = []
@@ -296,7 +299,7 @@ img = mix(img, np.broadcast_to(hexc('#0a0a0c'), img.shape), cl)
 # --- the roofline standing above the garth's top edge (smoke strokes stripped; the sky paints its own)
 s = open(ART + 'hub/garth__bg.svg').read()
 pat = re.compile(r'<g filter="url\(#rough\)"><path d="[^"]*" stroke="#[0-9a-fA-F]+" stroke-width="[\d.]+" fill="none" stroke-linecap="round" opacity="[\d.]+"/><path d="[^"]*" stroke="#[0-9a-fA-F]+" stroke-width="[\d.]+" fill="none" stroke-linecap="round" opacity="[\d.]+"/></g>')
-s = pat.sub('', s).replace('width="1600" height="1000" viewBox="0 0 1600 1000"', 'width="1600" height="440" viewBox="0 -440 1600 440"', 1)
+s = pat.sub('', s).replace('width="2400" height="1250" viewBox="-400 -125 2400 1250"', 'width="2400" height="440" viewBox="-400 -565 2400 440"', 1)
 open('/tmp/claude-0/band.svg', 'w').write(s)
 subprocess.run(['rsvg-convert', '/tmp/claude-0/band.svg', '-o', '/tmp/claude-0/band.png'], check=True)
 band = np.asarray(Image.open('/tmp/claude-0/band.png').convert('RGBA'), float)
@@ -309,7 +312,7 @@ rgb = band[..., :3] * ratio
 # embers and the glowing stack lip keep their own light
 glow = (band[..., 0] > band[..., 2] + 60)[..., None]
 rgb = np.where(glow, band[..., :3] * 0.9, rgb)
-img[H - 440:] = img[H - 440:] * (1 - ba) + rgb * ba
+img[H - TOPM - 440:H - TOPM] = img[H - TOPM - 440:H - TOPM] * (1 - ba) + rgb * ba
 
 Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(sys.argv[3])
 print('sky ok, band grade', ratio.round(3))

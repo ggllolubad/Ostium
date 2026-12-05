@@ -38,6 +38,7 @@ func _layer(parent: Node, name: String) -> void:
 	var s := Sprite2D.new()
 	s.centered = false
 	s.texture = Lighting.tex_at(DIR + name + ".png")
+	s.position = Lighting.frame_offset(s.texture)   # scenes are painted past the frame
 	Lighting.light_layer(s, DIR + name)
 	parent.add_child(s)
 

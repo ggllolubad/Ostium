@@ -18,6 +18,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 HUB = os.path.join(ROOT, 'hub')
 TMP = '/tmp/claude-0/lit'
 os.makedirs(TMP, exist_ok=True)
+META = {}
 HEROES = {0: ('bulwark', False), 1: ('elementalist', True), 2: ('duelist', True), 3: ('oracle', False)}
 
 
@@ -54,6 +55,7 @@ def sprite(buf, J, slot):
         im = im.transpose(Image.FLIP_LEFT_RIGHT)
     bb = im.getchannel('A').getbbox()
     x, y = p['feet']
+    x, y = x - LR.origin(META)[0], y - LR.origin(META)[1]   # frame to image pixels
     ox, oy = int(x - (bb[0] + bb[2]) / 2), int(y - bb[3] + 6)
     H, W = buf['albedo'].shape[:2]
     arr = np.asarray(im, dtype=np.float32) / 255.0
@@ -74,6 +76,7 @@ def sprite(buf, J, slot):
 
 def main(out, unlit_out=None):
     meta = json.load(open(os.path.join(HUB, 'garth.light.json')))
+    META.update(meta)
     J = json.load(open(os.path.join(HUB, 'garth_hotspots.json')))
     cache = TMP + '/buf.npz'
     if os.environ.get('REUSE') and os.path.exists(cache):

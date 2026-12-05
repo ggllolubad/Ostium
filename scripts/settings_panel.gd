@@ -56,6 +56,7 @@ func _build() -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(0.05, 0.03, 0.02, 0.6)
 	dim.size = size
+	Stage.bleed(dim)
 	add_child(dim)
 	var sheet := Panel.new()
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))

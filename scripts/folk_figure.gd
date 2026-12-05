@@ -68,6 +68,7 @@ static func make(_fig: Variant, s: Dictionary, occ: Texture2D = null, off := Vec
 	if occ:
 		(n.spr.material as ShaderMaterial).set_shader_parameter("occ_map", occ)
 		(n.spr.material as ShaderMaterial).set_shader_parameter("has_occ", true)
+		(n.spr.material as ShaderMaterial).set_shader_parameter("occ_rect", Vector4(Lighting.frame_offset(occ).x, Lighting.frame_offset(occ).y, occ.get_width(), occ.get_height()))
 	n.add_child(n.spr)
 	n._place()
 	n._pose(0.0, 0.0)

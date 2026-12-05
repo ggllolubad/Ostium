@@ -62,3 +62,20 @@ Rules for rooms:
 - Doors use the containment rule (`through`).
 - Every hover outline is a single closed loop.
 - People are sprites, not ink in the room layer. They stay animatable and clickable, and the room's lights fall on them.
+
+## Painted past the frame (wide and tall windows)
+
+The game fills windows of any shape (`scripts/stage.gd`): the 1600x1000 frame is the stage, and every painted scene
+runs past it so the window's margins show more of the same place instead of bars.
+
+- `Art.bleed(mx, my)` (gr.js) widens the canvas by `mx`, `my` on every side; the scene keeps its coordinates, so the
+  middle 1600x1000 is unchanged. The garth, the eight interiors, the church and the shop panels use 400 x 125
+  (2400x1250 images: 21:9 and 4:3 windows both covered).
+- Full-frame fills (sky, ground, vignettes, washes) are drawn over the whole canvas; the interiors carry their floor
+  on toward the eye under the frame's foot, drawn last and laid in after the dark ground so nothing else changes.
+- Light files carry `origin` (the image's top-left in frame px, e.g. [-400, -125]). The camera and every position in
+  the json stay in frame px; the renderers (`lightrender.world_positions`, the vignette, `hover_outline`,
+  `garth_lit`, `interior_lit`) turn image pixels into frame px with it.
+- In the game, `Lighting.frame_offset(texture)` centres a wide layer or overlay on the frame, and sprites test their
+  depth against a wide depth map through `occ_rect`.
+- The title sky (`title_sky.py`) is 2400 wide; its seam with the garth is 125 px above the frame, the garth's top.
