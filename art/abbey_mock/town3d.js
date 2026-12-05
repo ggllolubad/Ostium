@@ -456,9 +456,16 @@ module.exports = function Town3D(K, cam, EM) {
     const hs = shape === 'rect' ? h : h - w * (shape === 'pointed' ? 0.8 : 0.5);
     const leaves = open ? (o.leaves ?? 1) : 0;
     for (let k = 0; k < leaves; k++) {   // hinged at the jamb, swung 70 degrees into the room
-      const sg = k === 0 ? 1 : -1, uh = u - sg * w / 2, lw_ = w / (o.leaves || 1), a = 70 * D2R;
+      const sg = k === 0 ? 1 : -1, uh = u - sg * w / 2, lw_ = w / (o.leaves || 1), a = (o.swing || 70) * D2R;
       const fu = uh + sg * lw_ * Math.cos(a), fo = -0.1 - lw_ * Math.sin(a);
       const pts = [x.Wp(uh, 0, -0.1), x.Wp(uh, hs, -0.1), x.Wp(fu, hs, fo), x.Wp(fu, 0, fo)], lq = projW(pts);
+      if (lq && o.plank) { const lp = (t, v) => x.Wp(uh + sg * lw_ * Math.cos(a) * t, v, -0.1 - lw_ * Math.sin(a) * t), [ya, yb] = ybox(lq);
+        s += `<path d="${P2(lq)}" fill="${lin(0, ya, 0, yb, [[0, '#6a4428'], [1, '#3a2414']])}" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/>`;
+        for (let t = 0.2; t < 0.95; t += 0.2) s += seg(lineW(lp(t, 0), lp(t, hs)), x.lw * 0.8, '#1a0e08');
+        for (const v of [hs * 0.18, hs * 0.78]) s += seg(lineW(lp(0, v), lp(0.82, v)), x.lw * 3.2, '#2a2a30') + seg(lineW(lp(0.82, v - 0.04), lp(0.82, v + 0.04)), x.lw * 3.2, '#2a2a30');
+        { const rp = ptW(lp(0.9, hs * 0.48)); if (rp) { const rr = Math.max(2, 0.06 * x.pxm); s += `<circle cx="${f1(rp[0])}" cy="${f1(rp[1])}" r="${f1(rr)}" fill="none" stroke="#2a2a30" stroke-width="${f1(rr * 0.4)}"/>`; } }
+        s += seg(lineW(lp(1, 0), lp(1, hs)), x.lw * 1.6, '#ffc078', 0.5);   // the leaf's edge catching the light from inside
+        continue; }
       if (lq) { s += `<path d="${P2(lq)}" fill="#3a2414" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
         for (const t of [0.33, 0.66]) s += seg(lineW(x.Wp(uh + sg * lw_ * Math.cos(a) * t, 0, -0.1 - lw_ * Math.sin(a) * t), x.Wp(uh + sg * lw_ * Math.cos(a) * t, hs, -0.1 - lw_ * Math.sin(a) * t)), x.lw * 0.6); }
     }
@@ -575,7 +582,7 @@ module.exports = function Town3D(K, cam, EM) {
     const b = Building(az, r, 61, yaw), w = 3.5, h = 3.4, rise = 2.4, d = 12.1;
     const LZ = [2.2, 5.0, 7.8, 10.3];   // the ward's lancets (interior_infirmarium.js), along the right wall
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.white, {
-      front: [band(0, 0.6, STONE3), win(-2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(0, 4.45, 0.75, 0.75, { shape: 'circle' }), door(0, 1.8, 2.75, { leaves: 0, depth: 6, fire: 'forge', inner: wardInside })],
+      front: [band(0, 0.6, STONE3), win(-2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(0, 4.45, 0.75, 0.75, { shape: 'circle' }), door(0, 1.8, 2.75, { leaves: 2, swing: 62, plank: true, depth: 6, fire: 'forge', inner: wardInside })],
       back: [band(0, 0.6, STONE3), win(0, 3.3, 0.9, 0.9, { shape: 'circle' })],
       left: [band(0, 0.6, STONE3)],
       right: [band(0, 0.6, STONE3), ...LZ.map(z => win(z - d / 2, 1.25, 0.55, 1.75, { shape: 'pointed' }))] })],
