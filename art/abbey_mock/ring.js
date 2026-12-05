@@ -17,6 +17,10 @@ const RING = [['church', 0, 18], ['sacristy', 38, 15.5], ['chapter', 66, 15.5], 
   ['smithy', -139, 15.5], ['almonry', -104, 15.5], ['cellarium', -72, 15.5], ['scriptorium', -42, 15.5]];
 const WR = 33, WT = 1.6, WH = 6, GATE = 180, GATE_W = 14;
 const Town3D = require('./town3d');
+const CR = require('./creatures');
+// keepers in the yard, rendered by art/party/render_rig.js worlds/keepers_yard <key> (human canvas 600 x 820, ground 790)
+const KEEPER_PNG = {};
+function keeperImg(key) { if (!(key in KEEPER_PNG)) { const f = path.join(__dirname, '../party/out/rig/worlds/keepers_yard_' + key + '/check.png'); KEEPER_PNG[key] = fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; } return KEEPER_PNG[key]; }
 // fixed scatter: stars, cloud bands, trees outside the wall, brothers in the yard
 const r0 = rng(4242);
 const STARS = Array.from({ length: 320 }, () => [r0() * Math.PI * 2, 0.06 + Math.pow(r0(), 0.8) * 1.1, 0.5 + r0() * 1.1, 0.3 + r0() * 0.6]);
@@ -34,19 +38,26 @@ function camera(shot, i) {
     const t = i / 149, a = ease(t);
     const cz = lerp(-80, 7, a), E = Math.exp(lerp(Math.log(100), Math.log(3), a));
     const ty = lerp(0, 4, a), tz = lerp(0, 18, a);
-    return { cx: 0, cz, E, HZ: 500 - FL * (E - ty) / (tz - cz), th: 0, cloud: Math.max(0, 1 - t / 0.32) };
+    return { cx: 0, cz, E, HZ: 500 - FL * (E - ty) / (tz - cz), th: 0, cloud: Math.max(0, 1 - t / 0.32), t: i / 30 };
   }
   if (shot === 'pullback') {   // 3 s: back from the door to the middle of the yard, the church rising into view
     const a = ease(i / 89);
-    return { cx: 0, cz: lerp(7, 0, a), E: lerp(3, 2.4, a), HZ: lerp(569, 600, a), th: 0, cloud: 0 };
+    return { cx: 0, cz: lerp(7, 0, a), E: lerp(3, 2.4, a), HZ: lerp(569, 600, a), th: 0, cloud: 0, t: 5.7 + i / 30 };
   }
+  // the Almonry slice (2026-12-05): from the church, turn left to the Almonry (3.5 s), hold on it (2 s), walk in toward
+  // its door (2.4 s), the last half second fading
+  const ALM = -104 * D2R;
+  if (shot === 'slice_turn') { const a = ease(i / 104); return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM * a, cloud: 0, t: 20 + i / 30 }; }
+  if (shot === 'slice_hold') return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM, cloud: 0, t: 23.5 + i / 30, hover: 'almonry' };
+  if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, 11.2, a);
+    return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: 'almonry', fade: Math.max(0, (t - 0.72) / 0.28) }; }
   // turn, 14 s: all the way round, to the right, settling on the church again
   const a = ease(i / 419);
-  return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: a * Math.PI * 2, cloud: 0 };
+  return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: a * Math.PI * 2, cloud: 0, t: 8.7 + i / 30 };
 }
 
-function frame(shot, i) {
-  const cam = camera(shot, i), { cx, cz, E, HZ, th } = cam;
+function frame(shot, i, extra = {}) {
+  const cam = Object.assign(camera(shot, i), extra), { cx, cz, E, HZ, th } = cam, TT = cam.t || 0;
   const K = Kit(7373, { W, H, HZ, E, FL });
   const EL = Elev(K);
   const { raw, mix, lin, rad, blur, f1, INK } = K;
@@ -76,6 +87,9 @@ function frame(shot, i) {
   { const p = sky(-28 * D2R, 0.42); if (p) raw(K.glow(p[0], p[1], 150, 150, '#c8d4f0', 0.3) + `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="34" fill="#e8ecf4" stroke="${INK}" stroke-width="2"/><circle cx="${f1(p[0] - 11)}" cy="${f1(p[1] - 8)}" r="8" fill="#c8ccd8" opacity="0.6"/>`); }
   for (const [az, el, len, k] of CLOUDS) { const pts = []; for (let j = 0; j <= 10; j++) { const p = sky(az + len * j / 10, el + Math.sin(j / 10 * Math.PI) * 0.025); if (p) pts.push(p); }
     if (pts.length > 3) raw(`<path d="${K.smooth(pts, false, 0.8)}" stroke="${mix('#3a4460', '#7a8298', k)}" stroke-width="${f1(10 + k * 18)}" fill="none" stroke-linecap="round" opacity="0.55"/>`); }
+  // bats over the wall, flitting
+  { const rb = rng(31); for (let i = 0; i < 5; i++) { const az0 = rb() * Math.PI * 2, sp = (rb() - 0.5) * 0.25, az = az0 + TT * sp + Math.sin(TT * 1.3 + i) * 0.05, el = 0.1 + rb() * 0.16 + Math.sin(TT * 2.2 + i * 2) * 0.02, p = sky(az, el);
+    if (!p) continue; const fl = Math.sin(TT * 14 + i * 3), w = 7 + rb() * 3; raw(`<path d="M${f1(p[0] - w)} ${f1(p[1] - fl * 4)} Q${f1(p[0] - w * 0.5)} ${f1(p[1] - 2)} ${f1(p[0])} ${f1(p[1])} Q${f1(p[0] + w * 0.5)} ${f1(p[1] - 2)} ${f1(p[0] + w)} ${f1(p[1] - fl * 4)}" stroke="#0a0a10" stroke-width="2.2" fill="none" stroke-linecap="round"/>`); } }
   // far hills right round the horizon
   if (HZ > -40) { const pts = [[0, H]]; for (let x = 0; x <= W; x += 16) { const a = Math.atan((x - W / 2) / FL), az = a + th, el = 0.03 + 0.018 * Math.sin(3 * az + 1) + 0.01 * Math.sin(7 * az + 2) + 0.006 * Math.sin(13 * az);
       pts.push([x, HZ - FL * Math.tan(el) / Math.cos(a)]); } pts.push([W, H]);
@@ -91,14 +105,47 @@ function frame(shot, i) {
   raw(poly(disc(WR + 0.2), '#56544e'));
   raw(poly(disc(WR + 0.2), 'url(#mottle)', ' opacity="0.5"'));
   for (let r = 4; r < WR; r += 2) { const q = clipProj(disc(r)); if (q) raw(`<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.16"/>`); }
+  // the yard's wear: grass at the wall's foot and in the corners, cobbles about the middle, puddles holding the moon
+  const rg = rng(909);
+  for (let i = 0; i < 70; i++) { const az = rg() * 360, r = (i < 50 ? WR - 0.4 - rg() * 4 : 15 + rg() * 3), w = 0.8 + rg() * 2.2, [x, z] = polar(az, r);
+    const q = clipProj(Array.from({ length: 8 }, (_, k) => { const a = k / 8 * Math.PI * 2; return [x + Math.cos(a) * w * (0.6 + rg() * 0.5), 0.01, z + Math.sin(a) * w * 0.6 * (0.6 + rg() * 0.5)]; }));
+    if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#26302a', '#34402e', rg())}" opacity="0.75"/>`); }
+  for (let i = 0; i < 360; i++) { const az = rg() * 360, r = 3.6 + Math.pow(rg(), 0.8) * 11, rr = 0.13 + rg() * 0.12, [x, z] = polar(az, r), c = toCam(x, z);
+    if (c[1] < 1 || Math.abs(c[0] / c[1]) > 1.2 || FL / c[1] < 22) continue;
+    const q = clipProj(Array.from({ length: 6 }, (_, k) => { const a = k / 6 * Math.PI * 2 + rg(); return [x + Math.cos(a) * rr, 0.01, z + Math.sin(a) * rr]; }));
+    if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#4a4844', '#6a6660', rg())}" stroke="${INK}" stroke-width="0.7" opacity="0.8"/>`); }
+  for (const [az, r, w] of [[-60, 9, 1.4], [25, 12, 1.1], [150, 6.5, 1.6], [-150, 13, 1.2], [95, 13.5, 0.9], [-95, 6, 1.0]]) { const [x, z] = polar(az, r);
+    const q = clipProj(Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return [x + Math.cos(a) * w * (1 + 0.15 * Math.sin(k * 2.3)), 0.015, z + Math.sin(a) * w * 0.6]; }));
+    if (q) { const [ya, yb] = [Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[1]))]; raw(`<path d="${EL.P2(q)}" fill="${lin(0, ya, 0, yb, [[0, '#4a5a7a'], [1, '#26304a']])}" stroke="${INK}" stroke-width="0.8" opacity="0.85"/>`); } }
+  // mud: churned and wet where feet and wheels go, along the paths and before the doors; the cart's ruts round from the
+  // gate to the stores; straw trodden into it by the Almonry and the Cellarium
+  const blob = (x, z, w, d, n, rr) => Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2; return [x + Math.cos(a) * w * (0.65 + rr() * 0.5), 0.012, z + Math.sin(a) * d * (0.65 + rr() * 0.5)]; });
+  for (let i = 0; i < 90; i++) { const [k, az0, r0_] = [...RING, ['gate', GATE, WR]][i % 10], az = az0 + (rg() - 0.5) * (i < 50 ? 10 : 40), r = 3 + rg() * (r0_ - 3.5), [x, z] = polar(az, r);
+    const q = clipProj(blob(x, z, 0.6 + rg() * 1.8, 0.4 + rg() * 1.2, 10, rg)); if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#1e1a14', '#3a3224', rg())}" opacity="${f1(0.45 + rg() * 0.3)}"/>`); }
+  for (const off of [-0.75, 0.75]) { let prev = null; for (let az = -176; az <= -80; az += 2) { const r = az < -150 ? lerp(WR - 1, 12.5, (az + 176) / 26) : 12.5 + Math.sin(az * 0.1) * 0.3, [x, z] = polar(az, r + off), A = W2C([x, 0.015, z]);
+      if (prev && A[2] > NEAR && prev[2] > NEAR) { const a_ = proj(prev), b_ = proj(A), w = Math.max(1, 0.12 * FL / A[2]); raw(EL.ln(a_[0], a_[1], b_[0], b_[1], w, '#16120c', 0.7)); } prev = A; } }
+  for (let i = 0; i < 160; i++) { const az = (i % 2 ? -104 : -72) + (rg() - 0.5) * 22, r = 9 + rg() * 6, [x, z] = polar(az, r), A = W2C([x, 0.015, z]); if (A[2] < 1.2 || FL / A[2] < 25) continue;
+    const a2 = rg() * Math.PI, B_ = W2C([x + Math.cos(a2) * 0.25, 0.015, z + Math.sin(a2) * 0.25]); if (B_[2] < NEAR) continue; const p1 = proj(A), p2 = proj(B_); raw(EL.ln(p1[0], p1[1], p2[0], p2[1], 1.1, mix('#8a7440', '#c0a860', rg()), 0.7)); }
   // the paths from the middle to every door, flagged; the church's lit and lined with candles
   const DOORS = [...RING, ['gate', GATE, WR]];
   for (const [k, az, r] of DOORS) { const wd = k === 'church' ? 1.8 : 1.1, a = az * D2R, ux = Math.cos(a), uz = -Math.sin(a), [x0, z0] = polar(az, 3.2), [x1, z1] = polar(az, r - 0.2);
     const pts = [[x0 - ux * wd, 0, z0 - uz * wd], [x0 + ux * wd, 0, z0 + uz * wd], [x1 + ux * wd, 0, z1 + uz * wd], [x1 - ux * wd, 0, z1 - uz * wd]];
     raw(poly(pts, k === 'church' ? '#9a8a6c' : '#7a7262', ` stroke="${INK}" stroke-width="1.4"`));
+    for (let d = 3.9, n = 0; d < r - 0.4; d += 0.85, n++) { const [px, pz] = polar(az, d), A = W2C([px - ux * wd, 0.01, pz - uz * wd]), B_ = W2C([px + ux * wd, 0.01, pz + uz * wd]);
+      if (A[2] > NEAR && B_[2] > NEAR && FL / A[2] > 9) { const a_ = proj(A), b_ = proj(B_); raw(EL.ln(a_[0], a_[1], b_[0], b_[1], 0.9, INK, 0.45));
+        if (rg() < 0.22) { const sd = rg() < 0.5 ? -1 : 1, [qx2, qz2] = polar(az, d + 0.8); const q = clipProj([[px, 0.014, pz], [px + ux * wd * sd, 0.014, pz + uz * wd * sd], [qx2 + ux * wd * sd, 0.014, qz2 + uz * wd * sd], [qx2, 0.014, qz2]]); if (q) raw(`<path d="${EL.P2(q)}" fill="${rg() < 0.6 ? '#2e2820' : '#5a564c'}" opacity="0.35"/>`); }
+        const o = n % 2 ? 0.35 : -0.35, [qx, qz] = polar(az, d + 0.85), C = W2C([px + ux * wd * o, 0.01, pz + uz * wd * o]), D = W2C([qx + ux * wd * o, 0.01, qz + uz * wd * o]);
+        if (C[2] > NEAR && D[2] > NEAR) { const c_ = proj(C), d_ = proj(D); raw(EL.ln(c_[0], c_[1], d_[0], d_[1], 0.8, INK, 0.4)); } } }
     if (k === 'church') { const q = clipProj(pts); if (q) raw(`<path d="${EL.P2(q)}" fill="#ffd890" opacity="0.22"/>`); } }
   { const ring = (r0_, r1) => [...disc(r1), ...disc(r0_).reverse()]; raw(poly(disc(3.4), '#7a7262', ` stroke="${INK}" stroke-width="1.6"`)); raw(poly(disc(1.6), '#4a4a4c', ` stroke="${INK}" stroke-width="1.4"`)); }
 
+  // ---- the moon's shadows: the wall's on the moon side reaching into the yard, then each house's (below)
+  { const L = T.MOON, off = [-L[0] / L[1] * WH, -L[2] / L[1] * WH]; let sh = '';
+    for (let k = 0; k < 90; k++) { const a0 = k * 4, a1 = a0 + 4, [x0, z0] = polar(a0, WR), [x1, z1] = polar(a1, WR), am = (a0 + 2) * D2R;
+      if (Math.sin(am) * L[0] + Math.cos(am) * L[2] <= 0) continue;
+      if (Math.abs((((a0 + 2) - GATE + 540) % 360) - 180) < (GATE_W / 2 / WR) / D2R) continue;
+      const q = clipProj([[x0, 0.02, z0], [x1, 0.02, z1], [x1 + off[0], 0.02, z1 + off[1]], [x0 + off[0], 0.02, z0 + off[1]]]); if (q) sh += `<path d="${EL.P2(q)}"/>`; }
+    raw(`<g fill="#03040a" opacity="0.4">${sh}</g>`); }
   // ---- everything that stands up, far to near: the wall's bays, the gate, the houses, trees, brothers, lights
   const items = [];
   const shadeFace = (q, col, dark, stroke = true) => `<path d="${EL.P2(q)}" fill="${col}"/>` + EL.tex(q, 0.4) + `<path d="${EL.P2(q)}" fill="#0a0c14" opacity="${dark}"/>` + (stroke ? `<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : '');
@@ -117,15 +164,26 @@ function frame(shot, i) {
         // stone courses
         for (const y of [1.5, 3, 4.5]) { const f = [[face[0][0], y, face[0][2]], [face[1][0], y, face[1][2]]].map(W2C); if (f[0][2] > NEAR && f[1][2] > NEAR) { const a = proj(f[0]), b = proj(f[1]); s += EL.ln(a[0], a[1], b[0], b[1], 1, INK, 0.35); } } }
       if (E > WH) { const t = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ox1, WH, oz1], [ox0, WH, oz0]]); if (t) s += shadeFace(t, '#6a6e78', 0.05); }
-      if (k % 2 === 0) { const m = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ix1, WH + 0.9, iz1], [ix0, WH + 0.9, iz0]]); if (m) s += shadeFace(m, '#565a64', 0.2); }
+      if (inward && q) { const rw = rng(k * 13 + 1); for (let j = 0; j < 2; j++) if (rw() < 0.5) { const t = rw(), h0 = WH - rw() * 0.5, len = 1 + rw() * 3; const A = W2C([ix0 + (ix1 - ix0) * t, h0, iz0 + (iz1 - iz0) * t]), B2 = W2C([ix0 + (ix1 - ix0) * t, h0 - len, iz0 + (iz1 - iz0) * t]);
+          if (A[2] > NEAR && B2[2] > NEAR) { const a = proj(A), b = proj(B2), w = 0.3 * FL / A[2]; s += `<path d="M${f1(a[0] - w)} ${f1(a[1])} L${f1(a[0] + w)} ${f1(a[1])} L${f1(b[0] + w * 0.3)} ${f1(b[1])} L${f1(b[0] - w * 0.3)} ${f1(b[1])} Z" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#14120e', 0.4], [1, '#14120e', 0]])}"/>`; } }
+        if (rw() < 0.18) { const t = rw(); const A = W2C([ix0 + (ix1 - ix0) * t, 0.2, iz0 + (iz1 - iz0) * t]); if (A[2] > NEAR) { const a = proj(A), sc = FL / A[2]; for (let j = 0; j < 12; j++) s += `<circle cx="${f1(a[0] + (rw() - 0.5) * 1.6 * sc)}" cy="${f1(a[1] - rw() * 2.6 * sc)}" r="${f1(0.22 * sc * (0.6 + rw()))}" fill="${mix('#1e2a1c', '#34442c', rw())}"/>`; } } }
+      if (k % 2 === 0 && (k * 7) % 11 !== 3 && (k * 5) % 13 !== 4) { const m = clipProj([[ix0, WH, iz0], [ix1, WH, iz1], [ix1, WH + 0.9, iz1], [ix0, WH + 0.9, iz0]]); if (m) s += shadeFace(m, '#565a64', 0.2); }
       return s; } });
   }
   // the houses, the gate, the well and the stone: true solids, every unit sorted on its own
-  const houses = [...RING.map(([k, az, r]) => [k, T.B[k](az, r)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['well', T.B.well(119, 10.5)], ['memorial', T.B.memorial(-119, 10.5)]];
+  const houses = [...RING.map(([k, az, r]) => [k, T.B[k](az, r)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['cart', T.B.cart(-88, 12.2)], ['well', T.B.well(119, 10.5)], ['memorial', T.B.memorial(160, 9.5)]];
   for (const [k, H_] of houses) {
     const b = H_.b;
+    items.push({ d: dist(b.O[0], b.O[2]) + 400, draw: () => T.shadowOf(b) });
     for (const u of b.units) { const wc = b.W(u.c), c = toCam(wc[0], wc[2]); if (c[1] < -12 || (c[1] > 0 && Math.abs(c[0] / c[1]) > 3.2 && c[1] < 40)) continue;
       items.push({ d: dist(wc[0], wc[2]) + Math.hypot(0, wc[1] - E) * 0.0 + u.bias, draw: u.draw }); }
+    // its small life and loose things, and its keeper beside the door
+    for (const [kind, at, dir, k2] of H_.extras || []) { const w = b.W(at), c = W2C(w); if (c[2] < 0.8) continue; const p = proj(c); if (p[0] < -200 || p[0] > W + 200) continue;
+      const sdir = (W2C(b.W([at[0] + 1, at[1], at[2]]))[0] - c[0]) >= 0 ? dir : -dir;   // the building's right, as the camera sees it
+      const seed = Math.floor(Math.abs(w[0] * 977 + w[2] * 131 + at[1] * 71)) + 1; items.push({ d: dist(w[0], w[2]) - 0.05, draw: () => CR[kind](p, FL / c[2], TT + at[0] * 3.1, sdir, k2, seed) }); }
+    if (H_.keeper) { const w = b.W(H_.keeper.at), c = W2C(w), img = keeperImg(H_.keeper.key);
+      if (img && c[2] > 0.8) { const p = proj(c), sc = FL / c[2] / 338; if (p[0] > -400 && p[0] < W + 400)
+        items.push({ d: dist(w[0], w[2]), draw: () => `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.45 * FL / c[2])}" ry="${f1(0.1 * FL / c[2])}" fill="#03040a" opacity="0.5"/><image href="${img}" x="${f1(p[0] - 295 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` }); } }
     if (H_.top && k !== 'gate') { const front = b.Wd([0, 0, -1]), o = b.O; if ((cx - o[0]) * front[0] + (cz - o[2]) * front[2] > 0) { const p = T.ptW(b.W([0, H_.top, 0])); if (p) LAYOUT.plaques.push({ key: k, x: p[0], y: p[1], z: toCam(o[0], o[2])[1] }); } }
   }
   // billboards: trees outside, brothers, lantern posts at the doors, candles down the church path, the well and the stone
@@ -133,10 +191,14 @@ function frame(shot, i) {
   for (const [az, r, h, k] of TREES) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(p[1] - h * 0.4 * s)}" stroke="#1a1410" stroke-width="${f1(0.4 * s)}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] - h * 0.62 * s)}" rx="${f1(h * 0.28 * s)}" ry="${f1(h * 0.4 * s)}" fill="${mix('#1a2620', '#2a3a2e', k)}" stroke="${INK}" stroke-width="1.4"/>`, 14); }
   for (const [az, r] of YEWS) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => { let o = `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(1.4 * s)}" ry="${f1(0.35 * s)}" fill="#000" opacity="0.45"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(p[1] - 0.8 * s)}" stroke="#2a1e16" stroke-width="${f1(0.22 * s)}"/>`;
     for (let j = 0; j < 5; j++) o += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - (1.3 + j * 0.95) * s)}" rx="${f1((1.3 - j * 0.2) * s)}" ry="${f1(0.62 * s)}" fill="${mix('#18241c', '#2a3a2e', j / 5)}" stroke="${INK}" stroke-width="1.4"/>`; return o; }); }
-  for (const [az, r, col] of MONKS) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => { const q = s * 1.7 / 50; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(11 * q)}" ry="${f1(3 * q)}" fill="#000" opacity="0.4"/><path d="M${f1(p[0] - 9 * q)} ${f1(p[1])} C${f1(p[0] - 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] - 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] - 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] - 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] + 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] + 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] + 9 * q)} ${f1(p[1])} Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/>`; }); }
+  for (const [az0, r, col] of MONKS) { const az = az0 + TT * (r % 2 ? 1.1 : -0.9), [X, Z] = polar(az, r); bill(X, Z, (p0, s) => { const p = [p0[0], p0[1] - Math.abs(Math.sin(TT * 5 + az0)) * 0.04 * s], q = s * 1.7 / 50; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(11 * q)}" ry="${f1(3 * q)}" fill="#000" opacity="0.4"/><path d="M${f1(p[0] - 9 * q)} ${f1(p[1])} C${f1(p[0] - 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] - 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] - 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] - 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] + 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] + 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] + 9 * q)} ${f1(p[1])} Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/>`; }); }
   for (const [k, az, r] of DOORS) { const a = az * D2R, [X0, Z0] = polar(az, r - 2.6), X = X0 + Math.cos(a) * 2.2, Z = Z0 - Math.sin(a) * 2.2;
-    bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
+    bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s, fl = 0.85 + 0.15 * Math.sin(TT * 7.3 + az) * Math.sin(TT * 3.1 + r); return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35 * fl], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
   for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
+  // mist lying low and drifting round the yard
+  { const rm = rng(4040); for (let i = 0; i < 14; i++) { const az = rm() * 360 + TT * (1.2 + rm()), r = 6 + rm() * 22, [X, Z] = polar(az, r), w = 5 + rm() * 6, op = 0.1 + rm() * 0.08;
+    bill(X, Z, (p, s) => { const g = K.id('mg'); K.DEFS.push(`<radialGradient id="${g}"><stop offset="0" stop-color="#9aa4b8" stop-opacity="${f1(op * 100) / 100}"/><stop offset="1" stop-color="#9aa4b8" stop-opacity="0"/></radialGradient>`);
+      return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - 0.4 * s)}" rx="${f1(w * s)}" ry="${f1(0.9 * s)}" fill="url(#${g})"/>`; }, 2); } }
   for (const it of items.sort((a, b) => b.d - a.d)) raw(it.draw());
 
   // ---- the night: the near ground darker, the edges of the frame falling away; cloud as the camera drops through it
@@ -146,6 +208,7 @@ function frame(shot, i) {
     const rc = rng(77); let s = '';
     for (let k = 0; k < 14; k++) { const x = W / 2 + (rc() - 0.5) * W * 1.3 * gr, y = H / 2 + (rc() - 0.5) * H * 1.2 * gr, r = (220 + rc() * 300) * gr; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${mix('#6a7286', '#a8b0c0', rc())}"/>`; }
     raw(`<g opacity="${f1(Math.min(1, c * 1.25))}" filter="${blur(40)}">${s}</g>`); }
+  if (cam.fade) raw(`<rect width="${W}" height="${H}" fill="#000" opacity="${f1(Math.min(1, cam.fade) * 100) / 100}"/>`);
   return { K, LAYOUT };
 }
 

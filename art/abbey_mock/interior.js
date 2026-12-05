@@ -1,0 +1,117 @@
+// The Almonry inside (Cole, 2026-12-05: the abbey rebuild's first building end to end). We have just come in by the
+// door, which is behind the camera: the room's other three walls, its beams, the counter across it with Brother Fenn
+// behind, shelves of the stock and the belt (jars, tonics, cheese, candles, bandage, bread), sacks and barrels, meat on
+// the beam hooks, a lantern over the counter, the moon through the side window. A slight drift of the view, no turning.
+// Same solids and ink as the yard (town3d.js), lit by the lamps instead of the moon.
+// Usage: node art/abbey_mock/interior.js <out dir> <first> <last>
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const Kit = require('../cover/paint/kit');
+const Elev = require('./elev');
+const Town3D = require('./town3d');
+const CR = require('./creatures');
+const { rng } = require('../party/engine');
+const W = 1600, H = 1000, FL = 860;
+const RX = 3.0, RZ = 7.0, RH = 3.1;   // the room: x -RX..RX, door wall at z 0 (behind us), back wall at RZ, ceiling RH
+const LAMP = [0.2, 2.25, 3.9];
+const KIMG = (() => { const f = path.join(__dirname, '../party/out/rig/worlds/keepers_yard_fenn_counter/check.png'); return fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; })();
+
+function camera(i) {   // 5 s inside: the eye settling after the cut, then drifting a little as if with the mouse
+  const t = i / 30;
+  return { cx: 0.12 * Math.sin(t * 0.45) - 0.05, cz: 1.25 + 0.12 * (1 - Math.min(1, t / 1.2)), E: 1.62, HZ: 505 + 10 * Math.sin(t * 0.33), th: 0.045 * Math.sin(t * 0.38 + 0.6), t: 40 + t, fadeIn: Math.max(0, 1 - t / 0.5) };
+}
+
+function frame(i) {
+  const cam = camera(i);
+  cam.lamps = [{ p: LAMP, k: 2.6 + 0.25 * Math.sin(cam.t * 6.3) * Math.sin(cam.t * 2.2) }, { p: [-1.2, 1.25, 4.2], k: 0.7 }, { p: [2.6, 1.6, 4.2], k: 0.35 }];
+  const K = Kit(5353, { W, H, HZ: cam.HZ, E: cam.E, FL });
+  const EL = Elev(K);
+  const T = Town3D(K, { ...cam, FL }, EL.EM);
+  const { raw, mix, lin, rad, f1, INK } = K;
+  const b = T.Building(0, 0, 77);
+  const { F, unit, box, prismN, slab, mats, win, door, timber, courses } = T;
+  const M = (c, x = {}) => Object.assign({ c }, x);
+  const face = (pts, mat, n, deco = []) => { const f = F(pts, mat, deco); f.n = n; return f; };
+  const items = [];
+  const camW = [cam.cx, cam.E, cam.cz], dist = p => Math.hypot(p[0] - camW[0], p[1] - camW[1], p[2] - camW[2]);
+  const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; items.push({ d: dist(c) + u.bias, draw: u.draw }); } };
+
+  // ---- the shell: floorboards, three walls of old plaster on timber, the ceiling's boards (inner faces only)
+  const boards = x => { let s = ''; const r = rng(5); for (let u = x.umin + 0.22; u < x.umax; u += 0.22) s += x.line(u, -1, u, x.vmax + 1, 0, x.lw * 0.6, INK, 0.55);
+    for (let k = 0; k < 40; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax; s += x.line(u - 0.05, v, u - 0.05, v + 0.15 + r() * 0.5, 0, x.lw * 0.4, INK, 0.3); } return s; };
+  const floorGrit = x => { const r = rng(11); let s = '';
+    for (let k = 0; k < 14; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax * 0.6, w = 0.3 + r() * 0.8; const q = x.proj(Array.from({ length: 9 }, (_, j) => { const a = j / 9 * Math.PI * 2; return [u + Math.cos(a) * w * (0.6 + r() * 0.5), v + Math.sin(a) * w * 0.5 * (0.6 + r() * 0.5)]; }), 0.005); if (q) s += `<path d="${T.P2(q)}" fill="#1e160e" opacity="${f1(0.2 + r() * 0.25)}"/>`; }
+    for (let k = 0; k < 90; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, a = r() * Math.PI; s += x.line(u, v, u + Math.cos(a) * 0.2, v + Math.sin(a) * 0.2, 0.005, x.lw * 0.7, mix('#8a7440', '#c0a860', r()), 0.6); }
+    return s; };
+  const shell = [
+    face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a3a2a'), [0, 1, 0], [boards, floorGrit]),
+    face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [-RX, RH, RZ]], mats.plaster, [0, 0, -1], [timber([-2.9, -1.0, 1.0, 2.9], [2.75], [[1.0, 0.1, 2.9, 2.7]]), door(-2.0, 1.0, 2.1, { shape: 'rect', leaves: 0, depth: 1.2, inner: (x, off) => { const q = x.proj([[-2.5, 0], [-1.5, 0], [-1.5, 2.1], [-2.5, 2.1]], off * 0.3); return q ? `<path d="${T.P2(q)}" fill="#0c0806" opacity="0.85"/>` : ''; } }),
+      x => { const q = x.proj([[-2.5, 0.05], [-1.5, 0.05], [-1.55, 2.08], [-2.45, 2.08]], 0.05); return q ? `<path d="${T.P2(q)}" fill="#5a2a24" opacity="0.92"/>` + x.line(-2.3, 0.05, -2.32, 2.05, 0.06, x.lw * 0.7, '#2a1410') + x.line(-1.8, 0.05, -1.76, 2.05, 0.06, x.lw * 0.7, '#2a1410') : ''; }]),
+    face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], mats.plaster, [1, 0, 0], [timber([0.2, 3.1, 6.4].map(z => RZ / 2 - z), [2.75])]),
+    face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], mats.plaster, [-1, 0, 0], [timber([0.2, 3.1, 6.4].map(z => z - RZ / 2), [2.75]), win(RZ / 2 - 4.2, 1.0, 0.9, 1.25, { shape: 'rect', lit: false, depth: 0.45 }),
+      x => { const q = x.proj([[RZ / 2 - 4.2 - 0.45, 1.0], [RZ / 2 - 4.2 + 0.45, 1.0], [RZ / 2 - 4.2 + 0.45, 2.25], [RZ / 2 - 4.2 - 0.45, 2.25]], -0.44); return q ? `<path d="${T.P2(q)}" fill="#6a7a9a" opacity="0.85"/>` + x.line(RZ / 2 - 4.2, 1.0, RZ / 2 - 4.2, 2.25, -0.43, x.lw * 1.2) + x.line(RZ / 2 - 4.2 - 0.45, 1.6, RZ / 2 - 4.2 + 0.45, 1.6, -0.43, x.lw * 1.2) : ''; }]),
+    face([[-RX, RH, RZ], [RX, RH, RZ], [RX, RH, 0], [-RX, RH, 0]], M('#2e241a'), [0, -1, 0], [boards]),
+  ];
+  for (const f of shell) items.push({ d: 1000, draw: () => T.drawFace(b, f, false) });
+  // the moon through the side window: a pale shaft and its patch on the boards
+  { const d = [-0.72, -0.5, -0.12], pts = [[RX, 1.0, 3.75], [RX, 1.0, 4.65], [RX, 2.25, 4.65], [RX, 2.25, 3.75]].map(p => [p[0] + d[0] * p[1] / -d[1], 0.01, p[2] + d[2] * p[1] / -d[1]]);
+    items.push({ d: 999, draw: () => { const q = T.projW(pts), qb = T.projW([[RX, 1.0, 3.75], [RX, 2.25, 4.65], pts[2], pts[1]]); return (q ? `<path d="${T.P2(q)}" fill="#a8b8e0" opacity="0.22"/>` : '') + (qb ? `<path d="${T.P2(qb)}" fill="#a8b8e0" opacity="0.05"/>` : ''); } }); }
+  // ---- beams across the room and the posts in the back corners
+  for (const z of [2.1, 3.45, 5.2]) unit(b, [box(-RX, RX, RH - 0.28, RH, z - 0.14, z + 0.14, mats.timber, { front: [x => x.line(x.umin, 0.08, x.umax, 0.1, 0.005, x.lw * 0.6, '#1a120a')] })], [], { bias: 20 });
+  for (const x0 of [-RX, RX - 0.24]) unit(b, [box(x0, x0 + 0.24, 0, RH, RZ - 0.24, RZ, mats.timber, {})], [], { bias: 20 });
+  // cobwebs in the top corners
+  items.push({ d: 50, draw: () => { let s = ''; for (const [cx_, cz_, sx, sz] of [[-RX, RZ, 1, -1], [RX, RZ, -1, -1]]) { const c = T.ptW([cx_, RH - 0.28, cz_]); if (!c) continue;
+      for (let k = 1; k <= 4; k++) { const a = T.ptW([cx_ + sx * 0.18 * k, RH - 0.28, cz_]), bb = T.ptW([cx_, RH - 0.28 - 0.16 * k, cz_ + sz * 0.02]), m = T.ptW([cx_ + sx * 0.1 * k, RH - 0.28 - 0.06 * k, cz_]); if (a && bb && m) s += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(m[0])} ${f1(m[1] + 6)} ${f1(bb[0])} ${f1(bb[1])}" fill="none" stroke="#c8c8c8" stroke-width="0.8" opacity="0.35"/>`; }
+      for (let k = 0; k < 4; k++) { const e = T.ptW([cx_ + sx * 0.75 * Math.cos(k * 0.4), RH - 0.28 - 0.7 * Math.sin(k * 0.4 + 0.2), cz_]); if (e) s += `<path d="M${f1(c[0])} ${f1(c[1])} L${f1(e[0])} ${f1(e[1])}" stroke="#c8c8c8" stroke-width="0.7" opacity="0.3"/>`; } } return s; } });
+
+  // ---- shelves: along the back wall right of the store-room door, and down the left wall
+  const shelfGoods = (x0, x1, y, z, seed, along = 'x') => { const r = rng(seed), kinds = ['jar', 'jar', 'bottle', 'bottle', 'cheese', 'candles', 'roll', 'jar', 'bottle'];
+    for (let t = 0.08; t < 0.95; t += 0.06 + r() * 0.08) { if (r() < 0.12) continue; const kind = kinds[Math.floor(r() * kinds.length)], sd = Math.floor(r() * 99991) + 1, p3 = along === 'x' ? [x0 + (x1 - x0) * t, y, z] : [z, y, x0 + (x1 - x0) * t];
+      const c = T.toC(p3); if (c[2] < 0.5) continue; items.push({ d: dist(p3) - 0.02, draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, r() < 0.5 ? 1 : -1, 0, sd) : ''; } }); } };
+  for (const y of [0.85, 1.42, 1.98]) { unit(b, [box(0.15, 2.75, y - 0.04, y, RZ - 0.4, RZ - 0.02, M('#5a4028'), { front: [x => x.line(x.umin, 0.02, x.umax, 0.02, 0.003, x.lw * 0.6, '#2a1a0e')] })], [], { bias: 0.5 }); shelfGoods(0.25, 2.65, y, RZ - 0.22, Math.round(y * 100)); }
+  for (const x0 of [0.12, 2.75]) unit(b, [box(x0, x0 + 0.07, 0, 2.3, RZ - 0.4, RZ - 0.02, M('#4a3420'), {})], [], { bias: 0.5 });
+  for (const y of [0.8, 1.4, 2.0]) { unit(b, [box(-RX + 0.02, -RX + 0.38, y - 0.04, y, 3.6, 5.9, M('#5a4028'), { right: [x => x.line(x.umin, 0.02, x.umax, 0.02, 0.003, x.lw * 0.6, '#2a1a0e')] })], [], { bias: 0.5 }); shelfGoods(3.65, 5.85, y, -RX + 0.2, Math.round(y * 37), 'z'); }
+  // ---- the counter across the room: a boarded front, a worn top; Fenn behind it at the ledger
+  const CZ0 = 4.0, CZ1 = 4.62, CX0 = -1.45, CX1 = 1.55, CHT = 0.97;
+  const planksV = x => { let s = ''; for (let u = x.umin + 0.24; u < x.umax; u += 0.24) s += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s + x.line(x.umin, 0.5, x.umax, 0.5, 0.01, x.lw * 2.2, '#2a2a30'); };
+  unit(b, [box(CX0, CX1, 0, CHT, CZ0, CZ1, M('#5a3e26'), { front: [planksV, x => x.line(0.6 - 0.25, 0.62, 0.6 + 0.25, 0.62, 0.01, x.lw * 6, '#2a2a30') + x.line(0.6, 0.66, 0.6, 0.56, 0.012, x.lw * 2.5, '#0c0a08')], left: [planksV], right: [planksV] })], [], { bias: 0 });
+  // the top (drawn behind Fenn, so his hands lie on it) with what is on it: the day ledger, the dish of ostia, scales, a candle
+  const top = box(CX0 - 0.06, CX1 + 0.06, CHT, CHT + 0.06, CZ0 - 0.06, CZ1 + 0.04, M('#6a4a2e'), { top: [x => { let s = ''; const r = rng(9); for (let k = 0; k < 30; k++) { const u = x.umin + r() * (x.umax - x.umin); s += x.line(u, x.vmax * r(), u + 0.3 + r() * 0.5, x.vmax * r(), 0.002, x.lw * 0.4, '#3a2414', 0.5); } return s; }] });
+  unit(b, [top], [], { c: [0, CHT, CZ1 + 0.5], bias: 0.3, post: () => {
+    let s = '';
+    const ledger = [[0.05, CHT + 0.065, 4.25], [0.75, CHT + 0.065, 4.22], [0.78, CHT + 0.065, 4.58], [0.02, CHT + 0.065, 4.6]], q = T.projW(ledger);
+    if (q) { s += `<path d="${T.P2(q)}" fill="#e2d8be" stroke="${INK}" stroke-width="1.2"/>`; const a = T.ptW([0.4, CHT + 0.066, 4.24]), bb = T.ptW([0.4, CHT + 0.066, 4.59]); if (a && bb) s += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(bb[0])} ${f1(bb[1])}" stroke="#8a7a5a" stroke-width="1.4"/>`;
+      for (let k = 0; k < 7; k++) { const z = 4.28 + k * 0.045; for (const [u0, u1] of [[0.1, 0.36], [0.44, 0.72]]) { const l = T.lineW([u0, CHT + 0.067, z], [u1 - (k % 3) * 0.04, CHT + 0.067, z]); s += T.seg(l, 0.9, k === 3 ? '#7a1e18' : '#2a2420', 0.7); } } }
+    const dish = T.projW(Array.from({ length: 12 }, (_, k) => [-0.85 + Math.cos(k / 12 * Math.PI * 2) * 0.16, CHT + 0.07, 4.3 + Math.sin(k / 12 * Math.PI * 2) * 0.12]));
+    if (dish) { s += `<path d="${T.P2(dish)}" fill="#6a6a66" stroke="${INK}" stroke-width="1.2"/>`; for (let k = 0; k < 6; k++) { const p = T.ptW([-0.93 + (k % 3) * 0.07, CHT + 0.08, 4.26 + Math.floor(k / 3) * 0.07]); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="3.4" fill="#74777b" stroke="${INK}" stroke-width="0.8"/><rect x="${f1(p[0] - 1)}" y="${f1(p[1] - 1)}" width="2" height="3" fill="#1a1818"/>`; } }
+    const sc = (p3) => T.ptW(p3), sb = sc([-0.35, CHT + 0.06, 4.3]), st = sc([-0.35, CHT + 0.42, 4.3]), sl = sc([-0.55, CHT + 0.38, 4.3]), sr = sc([-0.15, CHT + 0.4, 4.3]);
+    if (sb && st && sl && sr) { s += `<path d="M${f1(sb[0])} ${f1(sb[1])} L${f1(st[0])} ${f1(st[1])} M${f1(sl[0])} ${f1(sl[1])} L${f1(sr[0])} ${f1(sr[1])}" stroke="#8a7444" stroke-width="2.4"/>`;
+      for (const [p, dy] of [[sl, 1], [sr, 0.7]]) s += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0] - 10)} ${f1(p[1] + 34 * dy)} M${f1(p[0])} ${f1(p[1])} L${f1(p[0] + 10)} ${f1(p[1] + 34 * dy)}" stroke="#5a5a5a" stroke-width="0.8"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 34 * dy)}" rx="14" ry="3.5" fill="#8a7444" stroke="${INK}" stroke-width="1"/>`; }
+    const cb = sc([-1.2, CHT + 0.06, 4.2]), ct = sc([-1.2, CHT + 0.26, 4.2]); if (cb && ct) s += `<rect x="${f1(cb[0] - 4)}" y="${f1(ct[1])}" width="8" height="${f1(cb[1] - ct[1])}" fill="#e4d8b8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(ct[0])}" cy="${f1(ct[1] - 7)}" r="${f1(28 + Math.sin(cam.t * 9) * 2)}" fill="${rad(ct[0], ct[1] - 7, 30, [[0, '#ffb060', 0.45], [1, '#ffb060', 0]])}"/><path d="M${f1(ct[0])} ${f1(ct[1] - 2)} q4 -6 0 -14 q-4 8 0 14" fill="#ffd27a"/>`;
+    return s; } });
+  // Brother Fenn behind the counter
+  if (KIMG) { const p3 = [0.95, 0, 4.9], c = T.toC(p3); items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / 338; return p ? `<image href="${KIMG}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` : ''; } }); }
+  // ---- sacks and barrels by the walls, a basket on the floor, meat and onions on the beam hooks
+  for (const [kind, p3, sd] of [['sack', [-2.55, 0, 2.4], 11], ['sack', [-2.2, 0, 2.9], 23], ['sack', [-2.65, 0, 3.3], 37], ['basket', [-1.7, 0, 2.3], 41], ['sack', [2.4, 0, 5.6], 53], ['basket', [1.6, 0, 5.9], 61], ['sack', [-2.4, 0, 5.4], 71], ['sack', [-1.9, 0, 5.9], 83],
+     ['hanging', [-1.8, 2.82, 5.2], 95], ['onions', [-0.4, 2.82, 5.2], 96], ['hanging', [0.9, 2.82, 5.2], 97], ['onions', [2.0, 2.82, 3.45], 98], ['hanging', [-2.2, 2.82, 3.45], 99]]) {
+    const c = T.toC(p3); if (c[2] < 0.6) continue; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, sd % 2 ? 1 : -1, 0, sd) : ''; } }); }
+  for (const [x0, z0, sd] of [[2.45, 2.5, 1], [2.5, 3.35, 2], [2.0, 2.95, 3]]) unit(b, [prismN(x0, z0, 0.34 + (sd % 2) * 0.04, 10, 0, 0.82 + sd * 0.04, mats.wood, () => [x => x.line(x.umin - 1, 0.16, x.umax + 1, 0.16, 0.01, x.lw * 1.4, '#2a2a30') + x.line(x.umin - 1, x.vmax - 0.14, x.umax + 1, x.vmax - 0.14, 0.01, x.lw * 1.4, '#2a2a30')], M('#3a2a1a'))], []);
+  // the lantern hanging from the middle beam over the counter
+  unit(b, [box(LAMP[0] - 0.11, LAMP[0] + 0.11, LAMP[1] - 0.16, LAMP[1] + 0.12, LAMP[2] - 0.11, LAMP[2] + 0.11, M('#ffd890', { emit: true, tex: false }), {})], [], { post: () => { const p = T.ptW(LAMP), hk = T.ptW([LAMP[0], RH - 0.28, LAMP[2]]), top = T.ptW([LAMP[0], LAMP[1] + 0.12, LAMP[2]]); if (!p) return ''; const fl = 1 + 0.06 * Math.sin(cam.t * 6.3);
+    return (hk && top ? `<path d="M${f1(hk[0])} ${f1(hk[1])} L${f1(top[0])} ${f1(top[1])}" stroke="#2a2a2a" stroke-width="1.6"/>` : '') + `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(320 * fl)}" fill="${rad(p[0], p[1], 320 * fl, [[0, '#ffc070', 0.32], [0.4, '#ffb060', 0.1], [1, '#ffb060', 0]])}"/>`; } });
+  addUnits();
+  for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());
+  // dust in the lamp light, the corners falling into dark, the cut from black
+  { const p = T.ptW(LAMP), r = rng(3); if (p) for (let k = 0; k < 40; k++) { const a = r() * Math.PI * 2, d = Math.pow(r(), 0.6) * 260, y = ((r() * 300 + cam.t * (6 + r() * 8)) % 300) - 150; raw(`<circle cx="${f1(p[0] + Math.cos(a) * d)}" cy="${f1(p[1] + y + Math.sin(a) * 60)}" r="${f1(0.6 + r() * 1.2)}" fill="#ffe0b0" opacity="${f1(0.2 + r() * 0.4)}"/>`); } }
+  raw(`<rect width="${W}" height="${H}" fill="${rad(W / 2, H * 0.48, W * 0.7, [[0.5, '#000', 0], [1, '#05040a', 0.75]])}"/>`);
+  if (cam.fadeIn > 0) raw(`<rect width="${W}" height="${H}" fill="#000" opacity="${f1(cam.fadeIn * 100) / 100}"/>`);
+  return K;
+}
+
+if (require.main === module) {
+  const [dir, a, b] = process.argv.slice(2);
+  fs.mkdirSync(dir, { recursive: true });
+  for (let i = +a; i <= +b; i++) frame(i).write(path.join(dir, `int_${String(i).padStart(4, '0')}.svg`));
+}
+module.exports = { frame, camera };

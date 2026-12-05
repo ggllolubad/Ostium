@@ -1,0 +1,170 @@
+// The abbey keepers out in the yard (Cole, 2026-12-05: the abbey rebuild; each keeper stands outside beside their own
+// door, doing something). Same people as worlds/keepers.js, redrawn for the night yard: lit warm from their own doorway
+// on the side they face, cool moonlight rimming the other side, breath in the cold. Facing right, toward their door.
+// Human tier canvas 600 x 820, ground line 790. Render with render_rig.js worlds/keepers_yard <key>.
+'use strict';
+const KK = require('./kit_keepers');
+const { K, E, B, INK, P, KB, T, HB, SC, SKN, elb, split, side, ropeBelt, keyRing, badgeOn, restHand, penHand, hoseLegs, bootRig, waistSplit, folds, hemWear, patch, rubric } = KK;
+const { chain, ring } = K;
+const { add, sub, mul, lerp, rot, mix, limb, lp, ell, frame, Fig } = E;
+const W = K.TIERS.human[0], H_ = K.TIERS.human[1];
+// the yard's light: warm key from the door they face, cold blue shadow, a moonlit rim on the far side
+const YB = (seed, o = {}) => KB(seed, Object.assign({ light: [0.6, -0.8], keyTint: '#ffcf90', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 700 }, o));
+const breath = (f, p, dir = [1, -0.15]) => { // a slow cloud of breath in the cold, soft-edged
+  for (const [k, rx, ry, op] of [[0.4, 6, 4, 0.42], [1.2, 10, 6, 0.3], [2.3, 14, 8.5, 0.18], [3.6, 18, 10, 0.09]]) KK.glow(f, add(p, mul(dir, k * 9)), rx, ry, '#e6eef4', op);
+};
+
+// ------------------------------------------------------------------ BROTHER FENN, THE ALMONER, in the yard
+// Round and pleased with himself, out beside his stall in the cold, taking stock: the day ledger open on his near
+// forearm, the quill in his far hand pointing it at the crates as he counts them under his breath. Better wool than
+// anyone's, fur at the cuffs; the fat purse and the counting board at the belt; his spectacles on his nose for once, on
+// their cord; the seal ring; an ink-stained thumb. Glossy tonsure, ruddy round face, double chin.
+function fennYard() {
+  const f = new Fig(YB(1705));
+  const H = 98;
+  const habit = '#5c4838', habitD = '#46362a', skin = '#d29a80', skinS = '#8a4a40', fur = '#7a6450', furD = '#3e3226';
+  const furCuff = (c, a, r) => {
+    const pts = []; for (let i = 0; i < 22; i++) { const t = Math.PI * 2 * i / 22, k = 1 + (f.r() - 0.5) * 0.22; pts.push(add(c, rot([Math.cos(t) * r * 0.5 * k, Math.sin(t) * r * k], a))); }
+    f.part(pts, { fill: fur, shadow: furD, tex: T(f, 'mottle'), texOp: 0.6, shade: 0.45, inkW: 1.1, inkHeavy: 1.6 });
+    f.flat(ell(add(c, rot([r * 0.1, 0], a)), r * 0.28, r * 0.72, a, 12), furD, { op: 0.55 });
+    for (let i = 0; i < 26; i++) { const t = Math.PI * 2 * i / 26, q = add(c, rot([Math.cos(t) * r * 0.5, Math.sin(t) * r], a)), o2 = rot([Math.cos(t) * 1.6, Math.sin(t) * 2.2], a + (f.r() - 0.5) * 0.8); f.line([add(q, mul(o2, -1.2)), add(q, o2)], 1, i % 3 ? mix(fur, '#d8ccb8', 0.25) : furD, { op: 0.6 }); }
+  };
+  const N = [318, 304], HC = [358, 250], hA = 0.1;   // head a little down and forward: reading the crates against the page
+  const SN = [278, 330], EN = [294, 428], WN = [356, 448];
+  const SF = [354, 320], EF = [404, 390], WF = [458, 362];
+  const WB = [300, 504], dW = E.norm([-0.2, 1]), AF = [338, 758], AN = [252, 762];
+  // ---- skeleton
+  f.joint('pelvis', [292, 520]).joint('torso', WB, 'pelvis').joint('head', N, 'torso').joint('skirt', WB, 'pelvis').joint('robe_back', [262, 316], 'torso');
+  f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('ledger', [392, 430], 'forearm_n');
+  f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
+  f.joint('thigh_f', [322, 530], 'pelvis').joint('shin_f', [330, 646], 'thigh_f').joint('foot_f', AF, 'shin_f');
+  f.joint('thigh_n', [262, 530], 'pelvis').joint('shin_n', [256, 648], 'thigh_n').joint('foot_n', AN, 'shin_n');
+  f.joint('purse', [252, 500], 'pelvis').joint('beads', [290, 512], 'pelvis');
+
+  // ---- back panel of the scapular; far upper arm behind the chest
+  f.bone('robe_back');
+  f.part([[264, 312], [236, 340], [220, 440], [214, 560], [208, 700], [218, 742], [230, 736], [236, 700], [242, 560], [248, 440], [272, 340]], SC(f));
+  f.bone('upperarm_f');
+  f.part(chain([add(SF, [-4, -8]), lerp(SF, EF, 0.4), EF], [30, 54, 52]), HB(f, { fill: habitD }));
+  folds(f, [[lp(SF, EF, 0.3, -10), lp(SF, EF, 0.7, -14)]], 1.6);
+  // ---- legs and shoes: a firm stance, weight back on the near foot
+  hoseLegs(f, [['_f', [322, 530], [330, 646], AF], ['_n', [262, 530], [256, 648], AN]], { tw: 50, kw: 42, aw: 36 });
+  bootRig(f, AF, '_f', 52, '#3a2a1c', { shaft: 0.6, tex: T(f, 'mottle'), texOp: 0.3 });
+  bootRig(f, AN, '_n', 52, '#32241a', { shaft: 0.6, tex: T(f, 'mottle'), texOp: 0.3 });
+  // ---- habit: barrel chest, round belly, the belt riding under it; good dark wool; cut at the belt
+  const hab = [[314, 302], [342, 306], [366, 320], [386, 352], [398, 402], [402, 452], [394, 498], [376, 530], [376, 600], [384, 680], [394, 744, 1],
+    [366, 752], [338, 742, 1], [306, 752], [278, 742, 1], [250, 750], [222, 742, 1], [220, 680], [222, 600], [226, 540], [226, 500], [220, 440], [224, 380], [238, 336], [264, 312], [290, 304]];
+  waistSplit(f, () => f.part(hab, HB(f, { fill: habit, texOp: 0.4 })), WB, 'skirt', 'torso', dW);
+  f.bone('skirt');
+  folds(f, [[[236, 560], [232, 650], [230, 742]], [[268, 560], [266, 660], [270, 746]], [[364, 560], [372, 650], [382, 742]], [[318, 600], [322, 700], [326, 748]]], 2);
+  folds(f, [[[296, 560], [292, 640]], [[340, 640], [346, 720]]], 1.3);
+  hemWear(f, 222, 394, 746, { h: 46, op: 0.2 });
+  // mud splashed up the hem from the yard
+  for (let i = 0; i < 14; i++) f.flat(ell([228 + f.r() * 160, 724 + f.r() * 20], 2 + f.r() * 3, 1.4 + f.r() * 2, f.r(), 6), '#2a2014', { op: 0.5 });
+  f.bone('torso');
+  f.stroke([[388, 380], [396, 430], [390, 480]], 2); f.stroke([[240, 360], [232, 420], [232, 480]], 2);
+  f.line([[300, 330], [340, 324]], 1, mix(habit, '#fff', 0.3), { op: 0.4 });
+  // scapular front over the belly, cut at the belt
+  waistSplit(f, () => f.part([[302, 306], [336, 306], [356, 322], [368, 380], [368, 450], [360, 510], [356, 600], [360, 700], [362, 744, 1], [324, 746, 1], [322, 700], [320, 600], [324, 510], [328, 450], [326, 380], [310, 330]], SC(f)), WB, 'skirt', 'torso', dW);
+  f.bone('skirt');
+  f.line([[340, 520], [344, 640], [350, 740]], 1.2, P.scapL, { op: 0.6 });
+  f.bone('torso');
+  f.stroke([[354, 380], [362, 430], [356, 480]], 1.6, P.scapL);
+  // the spectacles' cord round the neck (the spectacles themselves are on his nose)
+  f.line([[300, 312], [304, 340]], 1, '#2a2018'); f.line([[338, 312], [342, 336]], 1, '#2a2018');
+  // rope belt under the belly; the fat purse and the counting board on the near hip; badge; keys
+  ropeBelt(f, [224, 490], [386, 522], 11, { sag: 3, knot: 0.8, ends: [[-2, 40, -2], [4, 54, 2]] });
+  f.bone('purse');
+  f.line([[254, 494], [250, 516]], 2.4, '#2a1c12'); f.line([[262, 496], [264, 516]], 2.4, '#2a1c12');
+  f.part([[240, 518], [272, 514], [284, 540], [282, 574], [262, 588], [238, 582], [228, 556], [232, 530]], { fill: '#5a3a22', shadow: '#2a1810', tex: T(f, 'mottle'), texOp: 0.55, shade: 0.4 });
+  f.part([[238, 514], [276, 510], [278, 522], [240, 526]], { fill: '#4a2e1a', inkW: 1.2, cast: false });
+  for (const x of [246, 256, 266]) f.line([[x, 514], [x + 1, 526]], 1, INK, { op: 0.6 });
+  f.line([[244, 540], [256, 566], [272, 572]], 1, mix('#5a3a22', '#fff', 0.3), { op: 0.5 });
+  f.part(ell([256, 548], 5, 4, 0, 8), { fill: P.lead, inkW: 0.9, cast: false });
+  f.bone('beads');
+  f.line([[292, 510], [294, 530]], 1.6, '#2a1c12');
+  f.part([[280, 530, 1], [318, 528, 1], [320, 586, 1], [282, 588, 1]], { fill: P.oak, tex: T(f, 'wood'), inkW: 1.3 });
+  f.part([[285, 535, 1], [314, 533, 1], [315, 582, 1], [287, 583, 1]], { fill: '#2a1c12', inkW: 0.8, cast: false, hatch: false });
+  for (let r = 0; r < 4; r++) { const y = 542 + r * 11; f.line([[286, y], [315, y - 1]], 1, '#8a8a86'); for (let k = 0; k < 4; k++) { const x = 290 + k * 5 + (k > 1 ? 7 - r * 2 : 0); f.part(ell([x, y - 0.5 * k / 4], 2.6, 3.4, 0, 8), { fill: '#d8ccb0', shade: 0.4, inkW: 0.8, cast: false, hatch: false }); } }
+  f.bone('pelvis');
+  keyRing(f, [334, 522], 11, [[-0.25, 32, 4.4], [0.05, 38, 5], [0.3, 30, 4]], { drop: 16 });
+  badgeOn(f, [312, 514], [316, 540], 9);
+  // ---- near arm, first its sleeve under the ledger, then the hand that carries it
+  split(f, () => f.part(chain([add(SN, [4, -12]), lerp(SN, EN, 0.45), EN, WN], [30, 58, 60, 52], { bp: [[2, 0.5, 0.3, 0.25]] }), HB(f, { fill: habit })), [['upperarm_n', side(EN, mul(elb(SN, EN, WN), -1), 26)], ['forearm_n', side(EN, elb(SN, EN, WN), 26)]]);
+  f.bone('upperarm_n');
+  folds(f, [[lp(SN, EN, 0.2, 12), lp(SN, EN, 0.55, 4), lp(SN, EN, 0.85, 14)]], 1.8);
+  f.bone('forearm_n');
+  folds(f, [[lp(EN, WN, 0.15, 18), lp(EN, WN, 0.5, 22), lp(EN, WN, 0.8, 20)]], 1.8);
+  furCuff(lerp(EN, WN, 0.94), Math.atan2(WN[1] - EN[1], WN[0] - EN[0]), 27);
+  f.bone('hand_n');
+  restHand(f, add(WN, [-2, 0]), -0.12, 30, skin, { sq: 0.7, fw: 1.35, curl: 0.55, shadow: skinS, tex: T(f, 'mottle'), texOp: 0.4, ring: '#7c7c76' }); // under the ledger's spine, fingers curled up round its board
+  // ---- the day ledger, open on his near forearm, tilted up to him: the boards, the page block, two pages of entries
+  f.bone('ledger');
+  const L0 = [334, 448], L1 = [388, 438], L2 = [448, 420], dv = [6, -26]; // near edge: left corner, spine, right corner; dv: up the page
+  f.part([[L0[0] - 4, L0[1] + 6, 1], [L1[0], L1[1] + 8, 1], [L2[0] + 4, L2[1] + 4, 1], [L2[0] + 4, L2[1] - 2], [L1[0], L1[1] + 2], [L0[0] - 4, L0[1]]], { fill: '#4a2a1c', shadow: '#1e100a', shade: 0.4, inkW: 1.2, cast: false }); // the boards' edge below
+  const pgL = [L0, L1, add(L1, dv), add(L0, add(dv, [-2, 2]))], pgR = [L1, L2, add(L2, add(dv, [2, 2])), add(L1, dv)];
+  f.part(pgL.map(q => [q[0], q[1], 1]), { fill: '#e2d8be', shadow: '#a89a78', shade: 0.25, inkW: 1.1, inkHeavy: 1.3, cast: false, hatch: false });
+  f.part(pgR.map(q => [q[0], q[1], 1]), { fill: '#e8dec6', shadow: '#a89a78', shade: 0.2, inkW: 1.1, inkHeavy: 1.3, cast: false, hatch: false });
+  f.line([L1, add(L1, dv)], 1.4, '#8a7a5a'); // the gutter
+  for (let i = 0; i < 6; i++) { const t = 0.16 + i * 0.13;
+    f.line([add(lerp(L0, L1, 0.1), mul(dv, t)), add(lerp(L0, L1, 0.9), mul(dv, t))], 0.9, i === 3 ? rubric : '#2a2420', { op: 0.75, dash: i % 2 ? '4 1.5' : '6 2' });
+    f.line([add(lerp(L1, L2, 0.08), mul(dv, t)), add(lerp(L1, L2, i === 4 ? 0.5 : 0.9), mul(dv, t))], 0.9, i === 1 ? rubric : '#2a2420', { op: 0.75, dash: i % 2 ? '5 1.5' : '3 2' }); }
+  // tally strokes in the margin, the newest still wet
+  for (let k = 0; k < 7; k++) { const a = add(lerp(L1, L2, 0.66 + k * 0.035), mul(dv, 0.72)); f.line([a, add(a, [1, 7])], 1.1, k === 6 ? '#141010' : '#3a3028', { op: 0.85 }); }
+  f.line([add(lerp(L1, L2, 0.65), mul(dv, 0.82)), add(lerp(L1, L2, 0.84), mul(dv, 0.6))], 1.1, '#3a3028', { op: 0.85 }); // the gate across five
+  f.stroke([lerp(L0, L1, 0.6), add(lerp(L0, L1, 0.62), [2, 22]), add(lerp(L0, L1, 0.58), [-2, 40])], 3.2, rubric); // ribbon marker
+  f.flat([add(L0, [6, -6]), add(L1, [-4, -4]), add(L1, [-4, -12]), add(L0, [6, -14])], '#1a120a', { op: 0.08 }); // the shadow of his own hand on the page
+  // the thumb over the page's near edge, holding it down in the wind
+  f.bone('hand_n');
+  f.part(limb(add(L0, [10, 14]), add(L0, [24, -2]), 15, 12, { steps: 5 }), SKN(f, skin, { shadow: skinS, inkW: 1.1 }));
+  f.flat(ell(add(L0, [23, -1]), 4, 3, -0.6, 8), '#3a3040', { op: 0.85 }); // the ink-stained thumbnail
+  // ---- far arm: the forearm raised, fur cuff, the quill held out toward the stock as he counts
+  f.bone('forearm_f');
+  f.part(chain([lerp(SF, EF, 0.6), EF, WF], [52, 52, 44], { bq: [[1, 0.6, 0.3, 0.25]] }), HB(f, { fill: habitD }));
+  folds(f, [[lp(EF, WF, 0.2, -16), lp(EF, WF, 0.6, -18)]], 1.6);
+  furCuff(lerp(EF, WF, 0.9), Math.atan2(WF[1] - EF[1], WF[0] - EF[0]), 25);
+  f.bone('hand_f');
+  penHand(f, add(WF, [2, 0]), [512, 336], 26, skin, { qAng: -2.75, qLen: 2.9, vane: 0.42, qW: 2.2, qCol: '#b8ac94', shadow: skinS, tex: T(f, 'mottle'), texOp: 0.4 });
+  // ---- head: glossy tonsure, ruddy round face, double chin; spectacles on his nose; lips moving on the count
+  f.bone('head');
+  f.part(limb(N, add(HC, [-8, 32]), 56, 52), SKN(f, skin, { shadow: skinS }));
+  f.bone('torso');
+  f.part([[278, 318], [300, 300], [334, 298], [358, 310], [356, 326], [326, 330], [292, 330]], HB(f, { fill: habitD, k: 0.85 })); // cowl
+  f.stroke([[292, 314], [318, 318], [344, 314]], 1.6);
+  f.part([[266, 322], [252, 300], [262, 280], [286, 276], [300, 296], [290, 318]], HB(f, { fill: habitD, k: 0.9, cast: false })); // the hood lying back on his shoulders
+  folds(f, [[[264, 300], [276, 312]], [[272, 286], [284, 300]]], 1.4);
+  f.bone('head');
+  const hf0 = frame(HC, hA, H);
+  f.part(hf0([[0.3, 0.46], [0.27, 0.6], [0.16, 0.7], [0.0, 0.72], [-0.16, 0.66], [-0.3, 0.5], [-0.26, 0.3], [0.0, 0.42]]), SKN(f, skin, { shadow: '#5e4034', hatch: false, inkW: 1.2, inkHeavy: 1.6 }));
+  f.line(hf0([[0.24, 0.62], [0.1, 0.68], [-0.06, 0.66]]), 1, mix(skin, '#000', 0.45), { op: 0.5 });
+  const hf = B.head(f, HC, H, hA, {
+    skin, jaw: 1.34, chin: 0.0, nose: 0.98, hook: -0.25, mouth: 'set', squint: 0.5, browDown: 0.08, lips: true, faceShade: 0.75, jawShade: 0.3, faceHatch: false, glint: true,
+    hairCol: '#6a5a4a', browCol: '#5a4a3a', browW: 0.04,
+    hairBack: [[-0.3, -0.34], [-0.45, -0.16], [-0.47, 0.08], [-0.4, 0.24], [-0.3, 0.16]],
+    hair: [[-0.44, 0.16], [-0.47, -0.1], [-0.42, -0.3], [-0.3, -0.37], [-0.16, -0.37], [-0.15, -0.31], [-0.26, -0.22], [-0.3, -0.08], [-0.3, 0.1], [-0.36, 0.2]],
+  });
+  f.line(hf([[0.08, 0.5], [0.2, 0.53], [0.29, 0.49]]), 1.1, mix(skin, '#000', 0.5), { op: 0.6 });
+  f.flat(hf(ell([0.14, 0.12], 0.12, 0.09, 0.2, 12)), mix(skin, '#fff', 0.25), { op: 0.25 });
+  f.flat(hf(ell([0.12, 0.12], 0.1, 0.07, 0, 10)), '#c0504a', { op: 0.36 }); // cheeks red with the cold
+  f.flat(hf(ell([0.36, 0.1], 0.06, 0.045, 0, 8)), '#c0504a', { op: 0.42 }); // and the nose
+  f.line(hf([[0.17, -0.02], [0.2, 0.02]]), 0.9, INK, { op: 0.5 });
+  f.line(hf([[0.06, -0.18], [0.12, -0.21], [0.18, -0.19]]), 0.9, INK, { op: 0.5 }); // a counting frown
+  f.part(hf([[-0.3, -0.34], [-0.12, -0.39], [0.08, -0.41], [0.28, -0.36], [0.29, -0.3], [0.2, -0.32], [0.1, -0.29], [0.0, -0.32], [-0.12, -0.3], [-0.24, -0.26]]), { fill: '#6a5a4a', tex: T(f, 'mottle'), texOp: 0.4, inkW: 0.9, inkHeavy: 0.8, cast: false, shade: 0.3 });
+  KK.glow(f, hf([[-0.06, -0.49]])[0], H * 0.14, H * 0.05, '#ffe8c8', 0.55); // the crown catching the door's light
+  f.line(hf([[-0.36, -0.36], [-0.44, -0.16], [-0.44, 0.06]]), 1.6, '#b8c8e8', { op: 0.55 }); // and the moon on the back of the head
+  // spectacles on his nose: two iron-rimmed rounds riveted at the bridge, the cord running back to the cowl
+  const l1 = hf([[0.15, -0.04]])[0], l2 = hf([[0.32, -0.045]])[0];
+  ring(f, l1, 7.5, 7, 1.7, '#2a2622', { ang: hA }); ring(f, l2, 3.8, 6.4, 1.5, '#2a2622', { ang: hA });
+  f.flat(ell(l1, 6.4, 6, hA, 12), '#f0e8d8', { op: 0.2 }); f.line([add(l1, [-4, -4]), add(l1, [0, -6])], 1, '#fff', { op: 0.7 });
+  f.line([add(l1, rot([7.5, 0], hA)), add(l2, rot([-3.8, -1], hA))], 1.6, '#2a2622');
+  f.line([add(l1, rot([-7.5, 0], hA)), hf([[-0.12, 0.02]])[0], [302, 316]], 0.9, '#2a2018', { op: 0.8 });
+  // breath in the cold, from the moving lips
+  breath(f, hf([[0.4, 0.27]])[0], [1, -0.05]);
+  return f;
+}
+
+module.exports = {
+  heroes: [
+    { key: 'fenn', name: 'Brother Fenn, the Almoner (yard)', tier: 'human', w: W, h: H_, build: fennYard },
+  ],
+};
