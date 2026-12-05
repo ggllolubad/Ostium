@@ -156,15 +156,45 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
       const hk = P([1.25, 2.27, 4.2]); if (hk) o += `<path d="M${f1(hk[0])} ${f1(hk[1])} q${f1(w * 2)} ${f1(w * 3)} 0 ${f1(w * 5)} q${f1(-w * 2)} 0 ${f1(-w * 2)} ${f1(-w * 2)}" fill="none" stroke="#2a2a32" stroke-width="${f1(w * 0.9)}"/>`;
       for (const [x, z] of [[2.4, 6.2], [-0.85, 6.2]]) { for (let k = 0; k < 4; k++) o += shoe([x + (k - 1.5) * 0.08, 2.15 - (k % 2) * 0.06, z], 0.05, '#3e3e48', (k - 1.5) * 12); }
       return o; } });
-    // a grindstone on its frame in the front right: the wheel in its water trough, the crank, a treadle
-    { const gx = 2.25, gz = 4.55, R0 = 0.32, cy = 0.72;
-      unit(b, [box(gx - 0.35, gx + 0.35, 0.18, 0.4, gz - 0.16, gz + 0.16, M('#4a3420'), { top: [x => { const q = x.proj([[x.umin + 0.04, 0.04], [x.umax - 0.04, 0.04], [x.umax - 0.04, x.vmax - 0.04], [x.umin + 0.04, x.vmax - 0.04]], 0.01); return q ? `<path d="${T.P2(q)}" fill="#1e2a34"/>` : ''; }] }),
-        box(gx - 0.45, gx - 0.39, 0, 0.95, gz - 0.2, gz - 0.14, wood, {}), box(gx + 0.39, gx + 0.45, 0, 0.95, gz - 0.2, gz - 0.14, wood, {}), box(gx - 0.45, gx - 0.39, 0, 0.95, gz + 0.14, gz + 0.2, wood, {}), box(gx + 0.39, gx + 0.45, 0, 0.95, gz + 0.14, gz + 0.2, wood, {})], [], { bias: 0.1 });
-      items.push({ d: dist([gx, cy, gz]) - 0.15, draw: () => { const pts = Array.from({ length: 28 }, (_, k) => { const a = k / 28 * Math.PI * 2; return [gx + Math.cos(a) * R0, cy + Math.sin(a) * R0, gz]; });
-        let o = poly3(pts, '#8a8478') + poly3(pts, 'url(#mottle)', ' opacity="0.6"');
-        for (let k = 1; k < 4; k++) o += poly3(pts.map(([x, y, z]) => [gx + (x - gx) * (1 - k * 0.2), cy + (y - cy) * (1 - k * 0.2), z]), 'none', ' stroke-opacity="0.35"');
-        o += line3([gx - 0.5, cy, gz], [gx + 0.6, cy, gz], 0.03 * pm([gx, cy, gz]), '#2a2a32') + line3([gx + 0.6, cy, gz], [gx + 0.6, cy - 0.25, gz], 0.025 * pm([gx, cy, gz]), '#2a2a32') + line3([gx + 0.6, cy - 0.25, gz], [gx + 0.6, cy - 0.25, gz - 0.15], 0.035 * pm([gx, cy, gz]), '#5a3e26');
-        return o; } }); }
+    // a grindstone in the front left: a thick sandstone wheel on an iron axle running across the room, so we see its
+    // face foreshortened and its rim as a band; two bearing posts, a trestle of four legs, the water trough it dips in,
+    // the crank on our side with its worn handle, a soft shadow under it on the flags
+    { const gx = -1.75, gz = 4.75, R0 = 0.36, th = 0.15, cy = 0.74, near = Math.sign(camW[0] - gx) || 1;
+      const leg = (x0, z0) => box(x0 - 0.04, x0 + 0.04, 0, 0.5, z0 - 0.04, z0 + 0.04, wood, {});
+      unit(b, [leg(gx - 0.3, gz - 0.42), leg(gx + 0.3, gz - 0.42), leg(gx - 0.3, gz + 0.42), leg(gx + 0.3, gz + 0.42),
+        box(gx - 0.34, gx + 0.34, 0.5, 0.58, gz - 0.48, gz + 0.48, wood, { top: [x => x.line(x.umin, 0.2, x.umax, 0.22, 0.003, x.lw * 0.6, '#1a120a', 0.6)] }),
+        box(gx - 0.12, gx + 0.12, 0.58, 0.8, gz - 0.44, gz + 0.44, M('#3e2a1a'), { top: [x => { const q = x.proj([[x.umin + 0.03, 0.03], [x.umax - 0.03, 0.03], [x.umax - 0.03, x.vmax - 0.03], [x.umin + 0.03, x.vmax - 0.03]], 0.01); return q ? `<path d="${T.P2(q)}" fill="#1a2430"/><path d="${T.P2(q)}" fill="url(#mottle)" opacity="0.5"/>` : ''; }] })], [], { bias: 0.4 });
+      // the bearing posts either side of the wheel, the far one first
+      const post = xp => box(xp - 0.035, xp + 0.035, 0.58, cy + 0.06, gz - 0.045, gz + 0.045, wood, {});
+      unit(b, [post(gx - near * (th / 2 + 0.1))], [], { c: [gx - near * 0.3, cy, gz], bias: 0.3 });
+      items.push({ d: dist([gx, 0.01, gz]) + 0.6, draw: () => { const c = P([gx, 0.005, gz]), pw = pm([gx, 0, gz]); return c ? `<g filter="${K.blur(4)}"><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.5 * pw)}" ry="${f1(0.16 * pw)}" fill="#05040a" opacity="0.55"/></g>` : ''; } });
+      items.push({ d: dist([gx, cy, gz]) - 0.05, draw: () => {
+        const ring = (xx, r) => Array.from({ length: 40 }, (_, k) => { const a = k / 40 * Math.PI * 2; return P([xx, cy + Math.sin(a) * r, gz + Math.cos(a) * r]); });
+        const nf = ring(gx + near * th / 2, R0), ff = ring(gx - near * th / 2, R0); if (nf.some(v => !v) || ff.some(v => !v)) return '';
+        const pw = pm([gx, cy, gz]), poly = q => 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
+        // the rim: the band between the two faces (their hull), shaded down and away from the fire, stones in it
+        const pts = [...nf, ...ff].slice().sort((p1, p2) => p1[0] - p2[0] || p1[1] - p2[1]), cr = (o, a2, b2) => (a2[0] - o[0]) * (b2[1] - o[1]) - (a2[1] - o[1]) * (b2[0] - o[0]), lo = [], up = [];
+        for (const q of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+        for (const q of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+        const hull = lo.slice(0, -1).concat(up.slice(0, -1)), ys = hull.map(v => v[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        let o = `<path d="${poly(hull)}" fill="${lin(0, y0, 0, y1, [[0, '#a89a82'], [0.5, '#6a5e4e'], [1, '#2a241c']])}" stroke="${INK}" stroke-width="2"/><path d="${poly(hull)}" fill="url(#mottle)" opacity="0.6"/>`;
+        for (let k = 0; k < 40; k += 3) o += `<path d="M${f1(nf[k][0])} ${f1(nf[k][1])} L${f1(ff[k][0])} ${f1(ff[k][1])}" stroke="#2a241c" stroke-width="1" opacity="0.45"/>`;   // the grit's grain across the rim
+        // the near face: worn hollow toward the middle, concentric wear, a chip out of its edge, the wet line where it dips
+        const cx0 = nf.reduce((a2, v) => a2 + v[0], 0) / 40, cy0 = nf.reduce((a2, v) => a2 + v[1], 0) / 40;
+        o += `<path d="${poly(nf)}" fill="${rad(cx0 - 0.1 * pw, cy0 - 0.15 * pw, R0 * pw * 1.3, [[0, '#b8ac94'], [0.6, '#8a7e68'], [1, '#5a5040']])}" stroke="${INK}" stroke-width="2.2"/><path d="${poly(nf)}" fill="url(#mottle)" opacity="0.55"/>`;
+        for (const k of [0.82, 0.62, 0.42]) o += `<path d="${poly(ring(gx + near * th / 2 + near * 0.002, R0 * k).map(v => v))}" fill="none" stroke="#3a3226" stroke-width="1.1" opacity="0.5"/>`;
+        { const wl = ring(gx + near * th / 2 + near * 0.003, R0).slice(26, 34); o += `<path d="M${wl.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" fill="none" stroke="#2a3440" stroke-width="${f1(0.04 * pw)}" opacity="0.6"/>`; }
+        { const ch = [P([gx + near * th / 2, cy + R0 * 0.93, gz - R0 * 0.28]), P([gx + near * th / 2, cy + R0 * 0.72, gz - R0 * 0.38]), P([gx + near * th / 2, cy + R0 * 0.82, gz - R0 * 0.52])]; if (!ch.some(v => !v)) o += `<path d="${poly(ch)}" fill="#3a3226" stroke="${INK}" stroke-width="1"/>`; }
+        o += `<path d="${poly(nf.slice(4, 14))}" fill="none" stroke="#e8dcc0" stroke-width="1.6" opacity="0.4"/>`;   // the fire's light along its upper edge
+        // the axle through it, its square boss, the crank on our side, the worn wooden handle
+        const ax0 = [gx - near * 0.32, cy, gz], ax1 = [gx + near * 0.34, cy, gz], ck = [gx + near * 0.34, cy - 0.26, gz + 0.04], hd = [gx + near * 0.5, cy - 0.26, gz + 0.04];
+        o += line3(ax0, ax1, 0.04 * pw + 2, INK) + line3(ax0, ax1, 0.04 * pw, '#3a3a44');
+        { const bs = [[0.07, 0.07], [0.07, -0.07], [-0.07, -0.07], [-0.07, 0.07]].map(([dy, dz]) => P([gx + near * (th / 2 + 0.01), cy + dy, gz + dz])); if (!bs.some(v => !v)) o += `<path d="${poly(bs)}" fill="#2e2e36" stroke="${INK}" stroke-width="1.4"/>`; }
+        o += line3(ax1, ck, 0.03 * pw + 2, INK) + line3(ax1, ck, 0.03 * pw, '#3a3a44') + line3(ck, hd, 0.05 * pw + 2, INK) + line3(ck, hd, 0.05 * pw, '#7a5a38') + line3(ck, hd, 0.015 * pw, '#b89868', 0.7);
+        return o; } });
+      // the near bearing post over the wheel's edge, then sparks thrown off it where a blade was last ground
+      unit(b, [post(gx + near * (th / 2 + 0.1))], [], { c: [gx + near * 0.3, cy, gz], bias: -0.3 });
+    }
     // an armour stand by the arms wall: a mail shirt on its cross, a helm with its nasal on top, a coif hanging
     { const ax = 2.75, az = 5.85;
       unit(b, [box(ax - 0.04, ax + 0.04, 0, 1.75, az - 0.04, az + 0.04, wood, {}), box(ax - 0.3, ax + 0.3, 0, 0.06, az - 0.3, az + 0.3, wood, {}), box(ax - 0.42, ax + 0.42, 1.42, 1.5, az - 0.04, az + 0.04, wood, {})], [], { bias: 0.1 });
@@ -176,7 +206,7 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
         const h = P([ax, 1.86, az - 0.02]), hw = 0.15 * pm([ax, 1.86, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>`;
         return o; } }); }
     // on the floor: a slack bucket, a coal shovel and a poker leaning on the hearth, offcuts, dropped shoes, a coil of chain
-    sprite('basket', [-2.6, 0, 4.3], 6, 1);
+    sprite('basket', [-1.05, 0, 3.05], 6, 1);
     unit(b, [prismN(-0.95, 3.2, 0.17, 10, 0, 0.32, M('#4a3420'), () => [x => x.line(x.umin, 0.06, x.umax, 0.06, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin, 0.26, x.umax, 0.26, 0.01, x.lw * 2, '#2a2a30')], M('#1a2430'))], []);
     items.push({ d: dist([-0.6, 0.4, 5.9]) - 0.2, draw: () => { let o = ''; const pw = pm([-0.4, 0.5, 6]);
       o += line3([-0.15, 0.02, 5.85], [-0.4, 1.0, RZ - 1.32], 0.025 * pw, '#5a3e26') + poly3([[-0.08, 0.0, 5.8], [-0.24, 0.0, 5.8], [-0.24, 0.02, 5.6], [-0.08, 0.02, 5.6]], '#3a3a44');   // the shovel
