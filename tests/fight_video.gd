@@ -26,7 +26,7 @@ func _initialize() -> void:
 	for k in 45:
 		await process_frame
 	for r in rounds:
-		if m.overlay != null or m.s.outcome != "":
+		if m.overlay != null or String(m.s.get("outcome", "")) != "":
 			break
 		for h in m.s.heroes.duplicate():
 			m.set_active(h.id)
