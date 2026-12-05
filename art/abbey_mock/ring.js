@@ -70,6 +70,12 @@ function frame(shot, i, extra = {}) {
   const raw = cam.mask ? () => {} : K.raw;
   if (cam.mask) K.raw(`<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#000"/>`);
   // every elevation, every frame, in the same order (their random stonework stays put)
+  // the warm lights that fall across the walls: the lantern posts by the doors, the doorways themselves, the wall lanterns
+  const warm = [];
+  for (const [k, az, r] of [...RING, ['gate', GATE, WR]]) { const a = az * D2R, X0 = (r - 2.6) * Math.sin(a), Z0 = (r - 2.6) * Math.cos(a);
+    warm.push({ p: [X0 + Math.cos(a) * 2.2, 2.35, Z0 - Math.sin(a) * 2.2], r: 4.2, k: 0.36 }, { p: [(r - 0.6) * Math.sin(a), 1.3, (r - 0.6) * Math.cos(a)], r: 2.6, k: 0.22 }); }
+  { const a = -104 * D2R, O = [15.5 * Math.sin(a), 15.5 * Math.cos(a)], Rv = [Math.cos(a), -Math.sin(a)], Bv = [Math.sin(a), Math.cos(a)]; warm.push({ p: [O[0] + Rv[0] * 2.97 + Bv[0] * -0.33, 2.33, O[1] + Rv[1] * 2.97 + Bv[1] * -0.33], r: 3.2, k: 0.4 }); }
+  cam.warm = warm;
   const T = Town3D(K, { ...cam, FL }, EL.EM);
   const cs = Math.cos(th), sn = Math.sin(th);
   const toCam = (X, Z) => { const dx = X - cx, dz = Z - cz; return [dx * cs - dz * sn, dx * sn + dz * cs]; };
@@ -110,18 +116,28 @@ function frame(shot, i, extra = {}) {
   for (let k = 0; k < 8; k++) { const a = k * 45 + 20, [x0, z0] = polar(a, 40), [x1, z1] = polar(a + 22, 90); raw(poly([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], mix('#2e3a30', '#3a4436', k / 8), ' opacity="0.5"')); }
   raw(poly([[-2.6, 0, -WR], [2.6, 0, -WR], [5, 0, -160], [-5, 0, -160]], '#4a4636', ` stroke="${INK}" stroke-width="1.4"`));
   const disc = r => Array.from({ length: 96 }, (_, k) => { const [x, z] = polar(k * 3.75, r); return [x, 0, z]; });
-  raw(poly(disc(WR + 0.2), '#56544e'));
+  raw(poly(disc(WR + 0.2), '#3e3a32'));
   raw(poly(disc(WR + 0.2), 'url(#mottle)', ' opacity="0.5"'));
-  for (let r = 4; r < WR; r += 2) { const q = clipProj(disc(r)); if (q) raw(`<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.16"/>`); }
+  for (let r = 4; r < 0; r += 2) { const q = clipProj(disc(r)); if (q) raw(`<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.16"/>`); }
   // the yard's wear: grass at the wall's foot and in the corners, cobbles about the middle, puddles holding the moon
   const rg = rng(909);
   for (let i = 0; i < 70; i++) { const rg = rng(5000 + i), az = rg() * 360, r = (i < 50 ? WR - 0.4 - rg() * 4 : 15 + rg() * 3), w = 0.8 + rg() * 2.2, [x, z] = polar(az, r);
     const q = clipProj(Array.from({ length: 8 }, (_, k) => { const a = k / 8 * Math.PI * 2; return [x + Math.cos(a) * w * (0.6 + rg() * 0.5), 0.01, z + Math.sin(a) * w * 0.6 * (0.6 + rg() * 0.5)]; }));
     if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#26302a', '#34402e', rg())}" opacity="0.75"/>`); }
-  for (let i = 0; i < 360; i++) { const rg = rng(7000 + i), az = rg() * 360, r = 3.6 + Math.pow(rg(), 0.8) * 11, rr = 0.13 + rg() * 0.12, [x, z] = polar(az, r), c = toCam(x, z);
-    if (c[1] < 1 || Math.abs(c[0] / c[1]) > 1.2 || FL / c[1] < 22) continue;
-    const q = clipProj(Array.from({ length: 6 }, (_, k) => { const a = k / 6 * Math.PI * 2 + rg(); return [x + Math.cos(a) * rr, 0.01, z + Math.sin(a) * rr]; }));
-    if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#4a4844', '#6a6660', rg())}" stroke="${INK}" stroke-width="0.7" opacity="0.8"/>`); }
+  // the yard's floor near us: cobbles bedded in trodden mud, on a fixed world grid (so they stay put as we turn), each its
+  // own size, tone and hue, as the reference rooms' floors; the paths' flags and the mud lie over them
+  { const cell = 0.3, R2 = 13 * 13, base = mix('#4a463e', '#2a2620', 0.3), ccs = [];
+    const onPath = (x, z) => { const az = Math.atan2(x, z) / D2R, r = Math.hypot(x, z); if (r < 3.5) return true; for (const [k, a0] of [...RING, ['gate', GATE]]) { let d = Math.abs(((az - a0 + 540) % 360) - 180) * D2R * r; if (d < (k === 'church' ? 1.85 : 1.15)) return true; } return false; };
+    const x0 = Math.floor((cx - 13) / cell), x1 = Math.ceil((cx + 13) / cell), z0 = Math.floor((cz - 13) / cell), z1 = Math.ceil((cz + 13) / cell);
+    for (let gx = x0; gx <= x1; gx++) for (let gz = z0; gz <= z1; gz++) {
+      const rc = rng(((gx + 500) * 7919 + (gz + 500) * 104729) >>> 0), x = gx * cell + (rc() - 0.5) * cell * 0.5, z = gz * cell + (rc() - 0.5) * cell * 0.5, rr = cell * (0.36 + rc() * 0.2), tone = rc(), hue = rc(), sk = rc();
+      if ((x - cx) ** 2 + (z - cz) ** 2 > R2 || Math.hypot(x, z) > WR - 0.5 || onPath(x, z)) continue;
+      const c = toCam(x, z); if (c[1] < 0.8 || Math.abs(c[0] / c[1]) > 1.25) continue;
+      const q = clipProj(Array.from({ length: 7 }, (_, k) => { const a = k / 7 * Math.PI * 2 + sk * 3; return [x + Math.cos(a) * rr * (0.85 + 0.15 * Math.sin(k * 2.1 + sk * 9)), 0.008, z + Math.sin(a) * rr * (0.85 + 0.15 * Math.cos(k * 1.7 + sk * 7))]; }));
+      if (!q) continue;
+      const c0 = mix('#5a5650', tone < 0.5 ? '#141210' : '#a8a498', Math.abs(tone - 0.5) * 0.7), col = hue < 0.3 ? mix(c0, '#6a5438', 0.3) : hue < 0.55 ? mix(c0, '#3e4a60', 0.28) : c0;
+      ccs.push(`<path d="${EL.P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(Math.max(0.5, Math.min(1.1, 0.06 * FL / c[1])))}" stroke-opacity="0.75"/>`); }
+    raw(ccs.join('')); }
   for (const [az, r, w] of [[-60, 9, 1.4], [25, 12, 1.1], [150, 6.5, 1.6], [-150, 13, 1.2], [95, 13.5, 0.9], [-95, 6, 1.0]]) { const [x, z] = polar(az, r);
     const q = clipProj(Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return [x + Math.cos(a) * w * (1 + 0.15 * Math.sin(k * 2.3)), 0.015, z + Math.sin(a) * w * 0.6]; }));
     if (q) { const [ya, yb] = [Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[1]))]; raw(`<path d="${EL.P2(q)}" fill="${lin(0, ya, 0, yb, [[0, '#4a5a7a'], [1, '#26304a']])}" stroke="${INK}" stroke-width="0.8" opacity="0.85"/>`); } }
@@ -139,12 +155,21 @@ function frame(shot, i, extra = {}) {
   const DOORS = [...RING, ['gate', GATE, WR]];
   for (const [k, az, r] of DOORS) { const wd = k === 'church' ? 1.8 : 1.1, a = az * D2R, ux = Math.cos(a), uz = -Math.sin(a), [x0, z0] = polar(az, 3.2), [x1, z1] = polar(az, r - 0.2);
     const pts = [[x0 - ux * wd, 0, z0 - uz * wd], [x0 + ux * wd, 0, z0 + uz * wd], [x1 + ux * wd, 0, z1 + uz * wd], [x1 - ux * wd, 0, z1 - uz * wd]];
-    raw(poly(pts, k === 'church' ? '#9a8a6c' : '#7a7262', ` stroke="${INK}" stroke-width="1.4"`));
-    for (let d = 3.9, n = 0; d < r - 0.4; d += 0.85, n++) { const [px, pz] = polar(az, d), A = W2C([px - ux * wd, 0.01, pz - uz * wd]), B_ = W2C([px + ux * wd, 0.01, pz + uz * wd]);
-      if (A[2] > NEAR && B_[2] > NEAR && FL / A[2] > 9) { const a_ = proj(A), b_ = proj(B_); raw(EL.ln(a_[0], a_[1], b_[0], b_[1], 0.9, INK, 0.45));
-        const rf = rng(Math.round((az + 400) * 10) * 100 + n + 13000); if (rf() < 0.22) { const sd = rf() < 0.5 ? -1 : 1, [qx2, qz2] = polar(az, d + 0.8); const q = clipProj([[px, 0.014, pz], [px + ux * wd * sd, 0.014, pz + uz * wd * sd], [qx2 + ux * wd * sd, 0.014, qz2 + uz * wd * sd], [qx2, 0.014, qz2]]); if (q) raw(`<path d="${EL.P2(q)}" fill="${rf() < 0.6 ? '#2e2820' : '#5a564c'}" opacity="0.35"/>`); }
-        const o = n % 2 ? 0.35 : -0.35, [qx, qz] = polar(az, d + 0.85), C = W2C([px + ux * wd * o, 0.01, pz + uz * wd * o]), D = W2C([qx + ux * wd * o, 0.01, qz + uz * wd * o]);
-        if (C[2] > NEAR && D[2] > NEAR) { const c_ = proj(C), d_ = proj(D); raw(EL.ln(c_[0], c_[1], d_[0], d_[1], 0.8, INK, 0.4)); } } }
+    // flagged as the reference rooms' floors are: each flag its own cel, its own tone and hue (grey-blue, brown, ochre),
+    // dark joints, the odd crack, sunk or missing ones filled with mud; plain far off
+    raw(poly(pts, k === 'church' ? '#4a4236' : '#3a362e', ` stroke="${INK}" stroke-width="1.4"`));
+    for (let d = 3.25, n = 0; d < r - 0.3; n++) { const rf = rng(Math.round((az + 400) * 10) * 100 + n + 13000), len = 0.65 + rf() * 0.45, [px, pz] = polar(az, d), c = toCam(px, pz);
+      const near = Math.hypot(px - cx, pz - cz) < 26;
+      let o = -wd; const cuts = [-wd]; while (o < wd - 0.3) { o += 0.45 + rf() * 0.7; cuts.push(Math.min(o, wd)); } if (cuts[cuts.length - 1] < wd) cuts.push(wd);
+      for (let j = 0; j + 1 < cuts.length; j++) { const t = (rf() - 0.5) * 0.3, hue = rf(), crack = rf(), sunk = rf(); if (!near) continue;
+        const g = 0.035, a0 = cuts[j] + g, a1 = cuts[j + 1] - g, d0 = d + g, d1 = Math.min(d + len, r - 0.2) - g, [qx0, qz0] = polar(az, d0), [qx1, qz1] = polar(az, d1);
+        const q = clipProj([[qx0 + ux * a0, 0.012, qz0 + uz * a0], [qx0 + ux * a1, 0.012, qz0 + uz * a1], [qx1 + ux * a1, 0.012, qz1 + uz * a1], [qx1 + ux * a0, 0.012, qz1 + uz * a0]]);
+        if (!q) continue;
+        const b0 = k === 'church' ? '#8a7e66' : '#6a665c', c0 = mix(b0, t < 0 ? '#0a0a0e' : '#d8d4c8', Math.abs(t) * 1.5), cc = sunk < 0.08 ? '#2a2418' : hue < 0.3 ? mix(c0, '#7a6040', 0.32) : hue < 0.55 ? mix(c0, '#3e5070', 0.3) : hue < 0.68 ? mix(c0, '#8a7848', 0.3) : c0;
+        raw(`<path d="${EL.P2(q)}" fill="${cc}" stroke="${INK}" stroke-width="0.9" stroke-opacity="0.7"/>`);
+        if (crack < 0.2) { const A = W2C([qx0 + ux * (a0 + a1) / 2, 0.013, qz0 + uz * (a0 + a1) / 2]), B2 = W2C([qx1 + ux * (a0 * 0.3 + a1 * 0.7), 0.013, qz1 + uz * (a0 * 0.3 + a1 * 0.7)]);
+          if (A[2] > NEAR && B2[2] > NEAR) { const pa = proj(A), pb = proj(B2), m = [(pa[0] + pb[0]) / 2 + (rf() - 0.5) * 8, (pa[1] + pb[1]) / 2]; raw(`<path d="M${f1(pa[0])} ${f1(pa[1])} L${f1(m[0])} ${f1(m[1])} L${f1(pb[0])} ${f1(pb[1])}" stroke="${INK}" stroke-width="0.8" fill="none" opacity="0.6"/>`); } } }
+      d += len; }
     if (k === 'church') { const q = clipProj(pts); if (q) raw(`<path d="${EL.P2(q)}" fill="#ffd890" opacity="0.22"/>`); } }
   { const ring = (r0_, r1) => [...disc(r1), ...disc(r0_).reverse()]; raw(poly(disc(3.4), '#7a7262', ` stroke="${INK}" stroke-width="1.6"`)); raw(poly(disc(1.6), '#4a4a4c', ` stroke="${INK}" stroke-width="1.4"`)); }
 
@@ -154,7 +179,7 @@ function frame(shot, i, extra = {}) {
       if (Math.sin(am) * L[0] + Math.cos(am) * L[2] <= 0) continue;
       if (Math.abs((((a0 + 2) - GATE + 540) % 360) - 180) < (GATE_W / 2 / WR) / D2R) continue;
       const q = clipProj([[x0, 0.02, z0], [x1, 0.02, z1], [x1 + off[0], 0.02, z1 + off[1]], [x0 + off[0], 0.02, z0 + off[1]]]); if (q) sh += `<path d="${EL.P2(q)}"/>`; }
-    raw(`<g fill="#03040a" opacity="0.4">${sh}</g>`); }
+    raw(`<g fill="#03040a" opacity="0.36" filter="${K.blur(2)}">${sh}</g>`); }
   // ---- everything that stands up, far to near: the wall's bays, the gate, the houses, trees, brothers, lights
   const items = [];
   const shadeFace = (q, col, dark, stroke = true) => `<path d="${EL.P2(q)}" fill="${col}"/>` + EL.tex(q, 0.4) + `<path d="${EL.P2(q)}" fill="#0a0c14" opacity="${dark}"/>` + (stroke ? `<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : '');
@@ -218,6 +243,7 @@ function frame(shot, i, extra = {}) {
   for (const it of items.sort((a, b) => b.d - a.d)) raw(it.draw());
 
   // ---- the night: the near ground darker, the edges of the frame falling away; cloud as the camera drops through it
+  raw(`<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#121828" opacity="0.14"/>`);   // a lower key, as the reference rooms
   if (!cam.pano) {   // (the game draws its own edge darkening over the panorama)
     if (HZ > 0) raw(`<rect y="${H - 220}" width="${W}" height="220" fill="${lin(0, H - 220, 0, H, [[0, '#05060a', 0], [1, '#05060a', 0.55]])}"/>`);
     raw(`<rect width="${W}" height="${H}" fill="${rad(W / 2, H * 0.5, W * 0.72, [[0.55, '#000', 0], [1, '#05060a', 0.7]])}"/>`); }

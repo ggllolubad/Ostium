@@ -72,7 +72,7 @@ const mixc = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i
 // a sack: stood up, slumped or lying on its side; hessian of different shades, patched, tied high or low, some open with
 // grain or flour spilling, some stencilled with the order's mark
 function sack(p, s, t, dir = 1, k = 0, seed = 1) {
-  const r = rng(seed), kind = r() < 0.25 ? 'lying' : r() < 0.3 ? 'open' : 'stood', cloth = mixc(['#7a6a4a', '#8a7650', '#6a5a40', '#9a8a64'][Math.floor(r() * 4)], '#3a3020', r() * 0.3);
+  const r = rng(seed), kind = r() < 0.25 ? 'lying' : r() < 0.3 ? 'open' : 'stood', cloth = mixc(['#5e5038', '#6a5a3e', '#544630', '#72624a'][Math.floor(r() * 4)], '#1e1810', r() * 0.3);
   const lean = (r() - 0.5) * 0.12, wid = 0.26 + r() * 0.1, h = kind === 'lying' ? 0.34 + r() * 0.06 : 0.55 + r() * 0.3, sag = 0.04 + r() * 0.08;
   let o = shadow(p, s, kind === 'lying' ? 0.5 : wid + 0.06);
   let body;
@@ -85,6 +85,10 @@ function sack(p, s, t, dir = 1, k = 0, seed = 1) {
       const sp = r() < 0.5 ? '#d8cfb8' : '#c8a860'; o += shape(p, s, dir, [[wid - 0.05, 0.02], [wid + 0.3, 0], [wid + 0.25, 0.04], [wid, 0.08]], sp, 0.6, ' opacity="0.85"'); }
     else o += line(p, s, dir, [[-0.1 + lean, top * 0.88], [0.13 + lean, top * 0.9]], '#3a2a18', 0.03) + line(p, s, dir, [[0.12 + lean, top * 0.89], [0.2 + lean, top * 0.8]], '#3a2a18', 0.012);
     for (let i = 0; i < 2 + Math.floor(r() * 3); i++) { const x = -wid + 0.1 + r() * wid * 1.6; o += line(p, s, dir, [[x, 0.06], [x + lean + (r() - 0.5) * 0.1, h * (0.45 + r() * 0.3)]], mixc(cloth, '#000', 0.35), 0.01); } }
+  // its shadow side away from the light, the weave of the hessian, a highlight where it bulges
+  { const hh = kind === 'lying' ? 0.34 : 0.7; o += shape(p, s, dir, [[0.05, 0.02], [0.3, 0.02], [0.33, hh * 0.3], [0.22, hh * 0.75], [0.08, hh * 0.85], [0.12, hh * 0.4]], '#05060a', 0.01, ' opacity="0.32"');
+    for (let i = 0; i < 7; i++) { const y = 0.06 + i * hh * 0.11; o += line(p, s, dir, [[-0.26, y], [0.26, y + 0.01]], '#120e08', 0.004).replace('stroke-linecap', 'opacity="0.35" stroke-linecap'); }
+    o += line(p, s, dir, [[-0.2, hh * 0.25], [-0.14, hh * 0.55]], '#c8b890', 0.016).replace('stroke-linecap', 'opacity="0.45" stroke-linecap'); }
   if (r() < 0.35) { const x = (r() - 0.6) * 0.2, y = 0.12 + r() * 0.2; o += shape(p, s, dir, [[x, y], [x + 0.12, y + 0.01], [x + 0.11, y + 0.12], [x - 0.01, y + 0.11]], mixc(cloth, r() < 0.5 ? '#2a2016' : '#b8a888', 0.35), 0.8) + line(p, s, dir, [[x, y + 0.02], [x + 0.11, y + 0.03]], '#d8c8a0', 0.006); }   // a patch
   if (kind !== 'lying' && r() < 0.3) o += `<circle cx="${f1(p[0] + 0.02 * s * dir)}" cy="${f1(p[1] - h * 0.42 * s)}" r="${f1(0.07 * s)}" fill="none" stroke="#3a2a1a" stroke-width="${f1(Math.max(0.6, 0.012 * s))}" opacity="0.7"/>`;   // the order's ring, stencilled
   o += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - h * 0.5 * s)}" rx="${f1(0.14 * s)}" ry="${f1(0.06 * s)}" fill="#e8e0cc" opacity="${f1(r() * 0.2)}"/>` + line(p, s, dir, [[-wid - 0.04, 0.03], [wid + 0.04, 0.04]], '#2a2016', 0.03);
@@ -205,24 +209,21 @@ function hanging(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-// an old yew, clipped long ago and grown shaggy since: a column of ragged foliage, lit on its moon side, a dead patch
-// here and there; every one its own height, lean and shape
+// an old yew, clipped long ago and grown shaggy since: a column of foliage clumps, the ones on the moon side and up top
+// catching pale, the rest deep in shade; a dead brown patch here and there; every one its own height, girth and lean
 function yew(p, s, t, dir = 1, k = 0, seed = 1) {
-  const r = rng(seed), h = 3.6 + r() * 1.6, w = 0.9 + r() * 0.5, lean = (r() - 0.5) * 0.25;
-  let o = shadow(p, s, w * 1.3, 0.5);
-  o += shape(p, s, 1, [[-0.1, 0], [0.12, 0], [0.09, 0.7], [-0.08, 0.7]], '#2a1e16', 1.2);
-  const tiers = 4 + Math.floor(r() * 3);
-  for (let i = 0; i < tiers; i++) {
-    const v0 = 0.5 + i * (h - 0.6) / tiers, v1 = v0 + (h - 0.6) / tiers * 1.5, ww = w * (1 - i / (tiers + 1.5)) * (0.85 + r() * 0.3), cx = lean * (v0 / h);
-    const n = 22, pts = [];
-    for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2, rr = 1 + (r() - 0.5) * 0.38 + (j % 2 ? -0.12 : 0.08); pts.push([cx + Math.cos(a) * ww * rr, (v0 + v1) / 2 + Math.sin(a) * (v1 - v0) / 2 * rr]); }
-    const base = mixc('#1a2a1e', '#243a28', r());
-    o += shape(p, s, 1, pts, base, 1.4);
-    // the moon side, up and to the left, catching pale
-    const lit = pts.filter(([x, y]) => x < cx - ww * 0.15 && y > (v0 + v1) / 2 - (v1 - v0) * 0.1);
-    if (lit.length > 2) o += shape(p, s, 1, [[cx - ww * 0.1, (v0 + v1) / 2], ...lit], mixc(base, '#7a9a88', 0.28), 0.01, ' opacity="0.8"');
-    for (let q = 0; q < 6; q++) { const x = cx + (r() - 0.5) * ww * 1.4, y = v0 + r() * (v1 - v0); o += line(p, s, 1, [[x, y], [x + (r() - 0.5) * 0.15, y - 0.12]], '#0c140e', 0.012); }
-    if (r() < 0.25) { const x = cx + (r() - 0.3) * ww, y = v0 + r() * (v1 - v0) * 0.8; o += shape(p, s, 1, [[x - 0.15, y], [x + 0.12, y + 0.05], [x + 0.1, y + 0.22], [x - 0.12, y + 0.2]], '#5a4a2a', 0.8, ' opacity="0.85"'); }
+  const r = rng(seed), h = 3.4 + r() * 1.8, w = 0.75 + r() * 0.45, lean = (r() - 0.5) * 0.3;
+  let o = shadow(p, s, w * 1.3, 0.5) + shape(p, s, 1, [[-0.1, 0], [0.12, 0], [0.09, 0.6], [-0.08, 0.6]], '#2a1e16', 1.2);
+  const clumps = [];
+  for (let i = 0; i < 46; i++) { const v = 0.45 + Math.pow(r(), 0.9) * (h - 0.5), env = w * Math.sin(Math.min(1, (v - 0.2) / (h - 0.2)) * Math.PI * 0.92 + 0.12), x = lean * v / h + (r() - 0.5) * 2 * env * 0.8, rr = 0.2 + r() * 0.22;
+    clumps.push([x, v, rr, r(), r()]); }
+  clumps.sort((a, b) => (a[0] - a[1] * 0.4) - (b[0] - b[1] * 0.4)).reverse();   // the shaded back-right first, the lit front-left last
+  for (const [x, v, rr, a1, a2] of clumps) {
+    const n = 12, pts = []; for (let j = 0; j < n; j++) { const a = j / n * Math.PI * 2, q = 1 + (r() - 0.5) * 0.22; pts.push([x + Math.cos(a) * rr * q, v + Math.sin(a) * rr * 0.82 * q]); }
+    const litK = Math.max(0, Math.min(1, (-(x - lean * v / h) / w) * 0.6 + (v / h) * 0.5 + 0.1)), dead = a2 < 0.05;
+    const col = dead ? '#5a4a2a' : mixc(mixc('#142218', '#24382a', a1), '#6a8a78', litK * 0.38);
+    o += shape(p, s, 1, pts, col, 1.0);
+    if (!dead && litK > 0.35) o += line(p, s, 1, [[x - rr * 0.5, v + rr * 0.35], [x + rr * 0.1, v + rr * 0.6]], mixc(col, '#c8dcd0', 0.35), 0.012);
   }
   return o;
 }

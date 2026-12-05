@@ -12,12 +12,12 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) =>
 const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const avg = ps => mul(ps.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / ps.length);
 
-const FOG = '#2e3650', STONE = '#6a6e78', STONE2 = '#72767f', STONE3 = '#666a72', PLASTER = '#b4ac9c', WHITE = '#c4c0b4', SLATE = '#3c4250', TILE = '#6a3e30',
+const FOG = '#2a3048', STONE = '#5e6068', STONE2 = '#666870', STONE3 = '#5a5c62', PLASTER = '#a09888', WHITE = '#aea898', SLATE = '#3c4250', TILE = '#6a3e30',
   TIMBER = '#3a2a22', WOOD = '#4a3424', WARM = '#ffb860';
 
 module.exports = function Town3D(K, cam, EM) {
   const { f1, INK, mix, lin, rad } = K;
-  const FL = cam.FL, NEAR = 0.3, T = cam.t || 0, LAMPS = cam.lamps || null;
+  const FL = cam.FL, NEAR = 0.3, T = cam.t || 0, LAMPS = cam.lamps || null, WARM_LIGHTS = cam.warm || [];
   const cs = Math.cos(cam.th), sn = Math.sin(cam.th), camW = [cam.cx, cam.E, cam.cz];
   const toC = p => { const dx = p[0] - cam.cx, dz = p[2] - cam.cz; return [dx * cs - dz * sn, p[1], dx * sn + dz * cs]; };
   const prj = c => K.S.P(c[0], c[1], c[2]);
@@ -116,7 +116,7 @@ module.exports = function Town3D(K, cam, EM) {
     if (!q) return '';
     const nW = b.Wd(f.n);
     let lit = Math.max(0, dot(nW, MOON)) * (under ? 0 : 1);
-    if (LAMPS) { const cc = avg(wp); lit = 0; for (const L of LAMPS) { const d = sub(L.p, cc), dd = Math.hypot(...d); lit += Math.max(0, dot(nW, mul(d, 1 / dd))) * L.k / (1 + dd * dd * 0.06); } lit = Math.min(1, lit) * (under ? 0.3 : 1); }
+    if (LAMPS) { const cc = avg(wp); lit = 0; for (const L of LAMPS) { const d = sub(L.p, cc), dd = Math.hypot(...d); lit += Math.max(0, dot(nW, mul(d, 1 / dd))) * L.k / (1 + dd * dd * 0.11); } lit = Math.min(1, lit) * (under ? 0.3 : 1); }
     const roofy = f.mat.roof, cW = avg(wp), dist = Math.hypot(cW[0] - camW[0], cW[1] - camW[1], cW[2] - camW[2]);
     let col = f.mat.emit ? f.mat.c : LAMPS ? mix(mix(f.mat.c, '#140c0a', 0.66 - 0.56 * lit), '#ffb060', 0.16 * lit) : mix(f.mat.c, '#0a0e1c', roofy ? 0.42 - 0.3 * lit : 0.5 - 0.4 * lit);
     if (under) col = mix(f.mat.c, '#05060a', 0.72);
@@ -128,17 +128,17 @@ module.exports = function Town3D(K, cam, EM) {
     const x = faceCtx(b, f, q);
     x.col = col; x.seed = Math.floor(Math.abs(cW[0] * 73.1 + cW[1] * 17.3 + cW[2] * 131.7)) + 1;
     const pre = [], post = [];
-    if (!under && f.mat.plaster) pre.push(stains);
+    if (!under && f.mat.plaster) pre.push(mottle, stains);
     const wall = !under && !roofy && Math.abs(f.n[1]) < 0.3 && !f.mat.emit && f.mat.tex !== false;
-    if (wall) post.push(grime);
+    if (wall) post.push(grime, eave, warmPools);
     if (wall && Math.min(...f.p.map(p => p[1])) < 0.05) post.push(LAMPS ? footIn : foot);
     const decos = under ? [] : [...pre, ...f.deco, ...post];
     if (decos.length && x.pxm > 3) {
       const id = K.id('fc');
       s += `<clipPath id="${id}"><path d="${P2(q)}"/></clipPath><g clip-path="url(#${id})">` + decos.map(d => d(x)).join('') + `</g>`;
     }
-    if (!under && lit < 0.15 && !roofy) s += `<g transform="translate(${ax} ${ay})"><path d="${qa}" fill="${K.S.hatchA(3)}" opacity="0.3"/></g>`;
-    s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 1.1)}" stroke-linejoin="round"/>`;
+    if (!under && !f.mat.emit) s += `<g transform="translate(${ax} ${ay})"><path d="${qa}" fill="${K.S.hatchA(3)}" opacity="${lit < 0.15 ? 0.34 : 0.14}"/>${lit < 0.15 && !roofy ? `<path d="${qa}" fill="${K.S.hatchB(3)}" opacity="0.18"/>` : ''}</g>`;
+    s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 1.5)}" stroke-linejoin="round"/>`;
     if (f.slabEdge !== false && roofy && !under) { const l = lineW(wp[0], wp[wp.length - 1]); s += seg(l, x.lw * 2.4, mix(f.mat.c, '#000', 0.5)); }
     return s;
   }
@@ -158,30 +158,75 @@ module.exports = function Town3D(K, cam, EM) {
   const M = (c, extra = {}) => Object.assign({ c }, extra);
   const mats = { stone: M(STONE), stone2: M(STONE2), stone3: M(STONE3), plaster: M(PLASTER, { plaster: true }), white: M(WHITE, { plaster: true }), slate: M(SLATE, { roof: true }), tile: M(TILE, { roof: true }),
     timber: M(TIMBER), wood: M(WOOD), lamp: M('#ffd890', { emit: true, tex: false }), straw: M('#a8904a'), sack: M('#8a7a5a'), step: M('#8a8474'), iron: M('#2a2a30', { tex: false }), cloth: M('#7a2228', { tex: false }), green: M('#2a3a2a') };
+  // ashlar, as in Cole's reference rooms (2026-12-05: nave, crypt_vault, throne...): dark mortar showing between, every
+  // stone its own cel with its own tone and a touch of its own hue (grey-blue, brown, ochre), a lit top edge, the odd
+  // chipped corner; courses of uneven height. Far away, fewer and bigger stones.
   function courses(seed, step = 0.42) {
-    return x => { if (x.pxm < 7) return ''; let s = '';
-      for (let v = step, k = 0; v < x.vmax; v += step, k++) { s += x.line(x.umin - 1, v, x.umax + 1, v, 0, x.lw * 0.55, INK, 0.5);
-        if (x.pxm > 13) { const r = rng(seed * 131 + k * 7 + 1); let u0 = x.umin - 0.5; for (let u = x.umin + (k % 2) * 0.35 + r() * 0.3; u < x.umax + 0.7; u += 0.65 + r() * 0.45) {
-          const ta = r(), tb = r(), tc = r();
-          if (ta < 0.24) { const q = x.proj([[u0 + 0.02, v - step + 0.02], [u - 0.02, v - step + 0.02], [u - 0.02, v - 0.02], [u0 + 0.02, v - 0.02]], 0); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || STONE, tb < 0.55 ? '#05060a' : '#d8dce8', 0.1 + tc * 0.08)}"/>`; }
-          s += x.line(u, v - step, u, v, 0, x.lw * 0.45, INK, 0.4); u0 = u; } } }
-      return s; };
+    return x => {
+      if (x.pxm < 5) return '';
+      const base = x.col || STONE, far = x.pxm < 12; let s = '';
+      const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0);
+      if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#05060a', 0.5)}"/>`;
+      const g = Math.max(0.016, 1.5 / x.pxm), st = far ? step * 1.5 : step;
+      for (let v = 0, k = 0; v < x.vmax; k++) {
+        const rr = rng(seed * 131 + k * 7 + 1), h = st * (0.75 + rr() * 0.5);
+        for (let u = x.umin - rr() * 0.6; u < x.umax;) {
+          const w = (far ? 0.8 : 0.36) + rr() * (far ? 1.0 : 0.95), tr = rr(), t = tr < 0.08 ? 0.3 + rr() * 0.12 : tr > 0.9 ? -0.32 : (rr() - 0.5) * 0.42, hue = rr(), chip = rr(), j = () => (rr() - 0.5) * 0.04;
+          const pts = [[u + g + j(), v + g + j()], [u + w - g + j(), v + g + j()], [u + w - g + j(), v + h - g + j()], [u + g + j(), v + h - g + j()]];
+          if (chip < 0.14) pts.splice(3, 1, [u + g + 0.1, v + h - g], [u + g, v + h - g - 0.1]);
+          const q = x.proj(pts, 0.002);
+          if (q) { const c0 = mix(base, t < 0 ? '#05060a' : '#e8ecf4', Math.abs(t)), c = hue < 0.28 ? mix(c0, '#7a6040', 0.3) : hue < 0.52 ? mix(c0, '#3e5070', 0.16) : hue < 0.64 ? mix(c0, '#8a7848', 0.28) : hue < 0.7 ? mix(c0, '#4a5a40', 0.2) : c0;
+            s += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.45)}" stroke-opacity="0.55"/>`;
+            if (!far) s += x.line(u + g * 2, v + h - g * 1.6, u + w - g * 2, v + h - g * 1.6, 0.003, x.lw * 0.55, mix(c, '#ffffff', 0.2), 0.6); }
+          u += w;
+        }
+        v += h;
+      }
+      return s;
+    };
   }
-  // roof courses: rows of tiles or slates, staggered joints, the odd dark or lifted one, moss creeping up from the eaves
+  // roof courses: slates or tiles each its own cel, every row lapping the one below, dark where one has slipped,
+  // moss creeping up from the eaves; far away just the rows
   function roofLines(x) {
-    if (x.pxm < 5) return ''; let s = '';
-    for (let v = 0.36, k = 0; v < x.vmax + 0.36; v += 0.36, k++) {
-      s += x.line(x.umin - 1, v, x.umax + 1, v, 0, x.lw * 0.5, INK, 0.45);
-      if (x.pxm > 11) { const r = rng((x.seed || 7) * 97 + k * 13 + 3); let u0 = x.umin - 0.3; for (let u = x.umin + (k % 2) * 0.17; u < x.umax + 0.4; u += 0.34) {
-        const rr = r(), rc = r();
-        if (rr < 0.025) { const q = x.proj([[u0, v - 0.36], [u, v - 0.36], [u, v], [u0, v]], -0.05); if (q) s += `<path d="${P2(q)}" fill="#0a0a0e"/>` + x.line(u0, v - 0.18, u, v - 0.18, -0.04, x.lw * 0.8, '#4a3a2a'); }
-        else if (rr < 0.14) { const q = x.proj([[u0, v - 0.36], [u, v - 0.36], [u, v], [u0, v]], 0.01); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || SLATE, rc < 0.6 ? '#05060a' : '#b8c0d8', 0.18)}"/>`; }
-        if (x.pxm > 18) s += x.line(u, v - 0.36, u, v - 0.08, 0, x.lw * 0.35, INK, 0.35); u0 = u; } }
+    if (x.pxm < 5) return ''; const base = x.col || SLATE; let s = '';
+    if (x.pxm < 10) { for (let v = 0.36; v < x.vmax + 0.36; v += 0.36) s += x.line(x.umin - 1, v, x.umax + 1, v, 0, x.lw * 0.5, INK, 0.45); }
+    else {
+      const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0);
+      if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#05060a', 0.55)}"/>`;
+      const g = Math.max(0.012, 1.2 / x.pxm);
+      for (let v = -0.1, k = 0; v < x.vmax + 0.36; v += 0.34, k++) { const r = rng((x.seed || 7) * 97 + k * 13 + 3);
+        for (let u = x.umin - (k % 2) * 0.17 - 0.2; u < x.umax + 0.4; u += 0.34) { const rr = r(), tt = (r() - 0.5) * 0.32, lift = r();
+          if (rr < 0.025) continue;   // slipped: the dark of the battens shows
+          const q = x.proj([[u + g, v - 0.05], [u + 0.34 - g, v - 0.05], [u + 0.34 - g, v + 0.36], [u + g, v + 0.36]], 0.004 + (lift < 0.1 ? 0.03 : 0));
+          if (q) s += `<path d="${P2(q)}" fill="${mix(base, tt < 0 ? '#05060a' : '#c8d0e0', Math.abs(tt))}" stroke="${INK}" stroke-width="${f1(x.lw * 0.4)}" stroke-opacity="0.6"/>`; } }
     }
-    if (x.pxm > 7) { const r = rng((x.seed || 7) + 999); for (let i = 0; i < 6; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * Math.min(1.6, x.vmax * 0.4), rr = 0.25 + r() * 0.5;
-      const q = x.proj(Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2; return [u + Math.cos(a) * rr * (0.7 + r() * 0.5), v + Math.sin(a) * rr * 0.5 * (0.7 + r() * 0.5)]; }), 0.02);
-      if (q) s += `<path d="${P2(q)}" fill="#4a5a38" opacity="0.55"/>`; } }
+    if (x.pxm > 7) { const r = rng((x.seed || 7) + 999); for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * Math.min(1.8, x.vmax * 0.45), rr = 0.25 + r() * 0.55;
+      const q = x.proj(Array.from({ length: 11 }, (_, k) => { const a = k / 11 * Math.PI * 2; return [u + Math.cos(a) * rr * (0.7 + r() * 0.5), v + Math.sin(a) * rr * 0.5 * (0.7 + r() * 0.5)]; }), 0.02);
+      if (q) s += `<path d="${P2(q)}" fill="${mix('#3a4a2e', '#5a6a3a', r())}" opacity="0.6"/>`; } }
     return s;
+  }
+  // plaster: never one even colour; broad soft patches of damp and limewash, darker and lighter
+  function mottle(x) {
+    if (x.pxm < 5) return ''; const r = rng((x.seed || 3) + 31); let s = '';
+    for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, w = 0.6 + r() * 1.6, h = 0.4 + r() * 1.2, t = (r() - 0.5) * 0.18;
+      const q = x.proj(Array.from({ length: 14 }, (_, k) => { const a = k / 14 * Math.PI * 2, j = 0.75 + r() * 0.35; return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; }), 0.003);
+      if (q) s += `<path d="${P2(q)}" fill="${t < 0 ? '#2a2418' : '#e8e4d8'}" opacity="${f1(Math.abs(t) * 1.6 * 100) / 100}"/>`; }
+    return s;
+  }
+  // the light of a lantern or a doorway falling across a wall: a warm pool, strongest nearest the light
+  function warmPools(x) {
+    if (!WARM_LIGHTS.length || x.pxm < 4) return ''; let s = '';
+    const nW = x.b.Wd(x.n), p0 = x.b.W(x.L(0, 0, 0));
+    for (const L of WARM_LIGHTS) { const dn = dot(sub(L.p, p0), nW); if (dn <= 0.05 || dn > L.r) continue;
+      const pp = sub(L.p, mul(nW, dn)), c = ptW(pp); if (!c) continue;
+      const rw = L.r * (1 - dn / L.r * 0.5), rp = rw * pxmAt(pp), op = L.k * (1 - dn / L.r);
+      s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(rp)}" fill="${rad(c[0], c[1], rp, [[0, '#ffb060', f1(op * 100) / 100], [0.5, '#ff9a48', f1(op * 40) / 100], [1, '#ff9a48', 0]])}"/>`; }
+    return s;
+  }
+  // the shadow under the eaves along the top of a wall
+  function eave(x) {
+    if (x.f.p.length !== 4 || x.pxm < 4) return ''; const a = x.P(0, x.vmax, 0), b = x.P(0, x.vmax - 0.9, 0), q = x.proj([[x.umin - 1, x.vmax - 0.9], [x.umax + 1, x.vmax - 0.9], [x.umax + 1, x.vmax + 0.2], [x.umin - 1, x.vmax + 0.2]], 0.01);
+    return a && b && q ? `<path d="${P2(q)}" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#05060a', 0.45], [1, '#05060a', 0]])}"/>` : '';
   }
   // damp and wear on plaster: blotches rising from the foot, a crack or two
   function stains(x) {
@@ -283,7 +328,9 @@ module.exports = function Town3D(K, cam, EM) {
   const timber = (posts, rails, braces = []) => x => {
     const bw = 0.2; let s = '';
     const beam = (u0, v0, u1, v1) => { const d = Math.hypot(u1 - u0, v1 - v0), nu = -(v1 - v0) / d * bw / 2, nv = (u1 - u0) / d * bw / 2, q = x.proj([[u0 + nu, v0 + nv], [u1 + nu, v1 + nv], [u1 - nu, v1 - nv], [u0 - nu, v0 - nv]], 0.03);
-      return q ? `<path d="${P2(q)}" fill="${TIMBER}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>` : ''; };
+      if (!q) return ''; let o = `<path d="${P2(q)}" fill="${mix(TIMBER, '#05060a', 0.15)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.9)}"/>`;
+      if (x.pxm > 12) for (const f of [-0.25, 0.1, 0.3]) o += x.line(u0 + nu * f * 2, v0 + nv * f * 2, u1 + nu * f * 2, v1 + nv * f * 2, 0.032, x.lw * 0.45, f > 0 ? '#5a4030' : '#140c08', 0.7);
+      return o; };
     for (const u of posts) s += beam(u, -1, u, x.vmax + 1);
     for (const v of rails) s += beam(x.umin - 1, v, x.umax + 1, v);
     for (const [u0, v0, u1, v1] of braces) s += beam(u0, v0, u1, v1);
@@ -398,16 +445,16 @@ module.exports = function Town3D(K, cam, EM) {
   B.almonry = (az, r) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
     const b = Building(az, r, 81), w = 3, d = 7, j = 0.4;
     unit(b, [box(-w, w, 0, 3, 0, d, mats.stone, { front: [courses(81), door(-0.4, 3.4, 2.4, { shape: 'rect', leaves: 0, depth: 1.5, inner: (x, off) => { let s = ''; for (const v of [0.9, 1.5, 2.1]) s += x.line(-2, v, 1.3, v, off * 0.98, x.lw * 1.6, '#5a3a22'); for (const [u, v, c] of [[-1.6, 1.05, '#c88a3a'], [-1.2, 1.05, '#d8a84a'], [0.4, 1.65, '#8a5a30'], [0.8, 1.65, '#c88a3a'], [-0.6, 2.25, '#e8d0a0']]) { const p = x.P(u, v, off * 0.98); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.13 * x.pxm)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; } return s; } }),
-      door(2.35, 0.9, 2.1, { shape: 'rect', open: false }), strapHinges(2.35, 0.9, [0.45, 1.65]), quoins(3, 85)], left: [courses(82), quoins(3, 86),
+      door(1.9, 0.8, 2.1, { shape: 'rect', open: false }), strapHinges(1.9, 0.8, [0.45, 1.65]), quoins(3, 85)], left: [courses(82), quoins(3, 86),
       x => { const q = x.proj([[0.6, 0.4], [1.7, 0.45], [1.68, 1.6], [0.62, 1.55]], 0.03); let s2 = q ? `<path d="${P2(q)}" fill="#4e3a26" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; for (const v of [0.68, 0.96, 1.24]) s2 += x.line(0.62, v, 1.69, v + 0.02, 0.035, x.lw * 0.7); return s2 + x.line(0.75, 0.5, 0.75, 1.5, 0.04, x.lw * 1.4, '#2a2a30') + x.line(1.55, 0.52, 1.55, 1.52, 0.04, x.lw * 1.4, '#2a2a30'); }],
       right: [courses(83), quoins(3, 87)], back: [courses(84)] }),
     house(-w - 0.1, w + 0.1, 3, 6.4, 2.8, -j, d, mats.plaster, { bottom: true, front: [timber([-3.1, -1.0, 1.0, 3.1], [3.3, 6.2], [[-3.1, 3.3, -1.0, 6.2], [3.1, 3.3, 1.0, 6.2]]), win(-2, 0.8, 0.8, 1.2, { shape: 'rect' }), win(2, 0.8, 0.8, 1.2, { shape: 'rect', lit: false }), win(0, 4.0, 0.6, 0.8)],
       left: [timber([0.5, 3, 5.5], [3.3])], right: [timber([0.5, 3, 5.5], [3.3]), win(0.5, 1, 0.7, 1, { shape: 'rect' })], back: [timber([-1.5, 1.5], [3.3])] })], roof(-w - 0.1, w + 0.1, 6.4, 2.8, -j, d, mats.tile));
     unit(b, [box(-2.2, 1.4, 0, 0.95, -0.7, 0, mats.wood, { front: [x => { let s = ''; for (let u = x.umin + 0.45; u < x.umax; u += 0.45) s += x.line(u, 0, u, 0.95, 0, x.lw * 0.6); return s; }] })], [], { bias: -0.6 });
-    unit(b, [], [slab([[-2.4, 2.35, -1.4], [1.6, 2.35, -1.4], [1.6, 2.95, 0], [-2.4, 2.95, 0]], M('#e8dcc0', { tex: false }), [x => { let s = ''; for (let k = 0; k < 8; k += 2) { const q = x.proj([[x.umin + k * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, x.vmax + 1], [x.umin + k * (x.umax - x.umin) / 8, x.vmax + 1]], 0.01); if (q) s += `<path d="${P2(q)}" fill="#9a2a2a"/>`; } return s; }])], { bias: -0.7 });
+    unit(b, [], [slab([[-2.4, 2.35, -1.4], [1.6, 2.35, -1.4], [1.6, 2.95, 0], [-2.4, 2.95, 0]], M('#b8ac90', { tex: false }), [x => { let s = ''; for (let k = 0; k < 8; k += 2) { const q = x.proj([[x.umin + k * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, -1], [x.umin + (k + 1) * (x.umax - x.umin) / 8, x.vmax + 1], [x.umin + k * (x.umax - x.umin) / 8, x.vmax + 1]], 0.01); if (q) s += `<path d="${P2(q)}" fill="#6a2824"/>`; } return s; }])], { bias: -0.7 });
     // ---- hand detail (2026-12-05 detail pass): the timbers that carry it, the roof's edges, its chimney, its repairs
     const grain = x => { let s2 = ''; const r = rng(x.seed || 3); for (let k = 0; k < 4; k++) { const v = 0.03 + r() * Math.max(0.02, x.vmax - 0.06); s2 += x.line(x.umin, v, x.umin + (x.umax - x.umin) * (0.3 + r() * 0.7), v + (r() - 0.5) * 0.02, 0.003, x.lw * 0.5, '#140c06', 0.7); } return s2; };
-    unit(b, [box(-2.25, 1.45, 2.4, 2.64, -0.1, 0.12, mats.timber, { front: [grain], top: [grain] }), box(1.8, 2.9, 2.1, 2.28, -0.07, 0.1, mats.timber, { front: [grain] })], [], { bias: -0.3 });
+    unit(b, [box(-2.25, 1.45, 2.4, 2.64, -0.1, 0.12, mats.timber, { front: [grain], top: [grain] }), box(1.42, 2.36, 2.1, 2.28, -0.07, 0.1, mats.timber, { front: [grain] })], [], { bias: -0.3 });
     { const parts = [box(-w - 0.2, w + 0.2, 2.86, 3.06, -j - 0.06, -j + 0.14, mats.timber, { front: [grain], bottom: true })];
       for (let x0 = -w + 0.1; x0 < w - 0.1; x0 += 0.5) parts.push(box(x0, x0 + 0.16, 2.72, 2.88, -j, 0.05, mats.timber, { front: [] }));
       unit(b, parts, [], { bias: -0.35 }); }
@@ -417,7 +464,7 @@ module.exports = function Town3D(K, cam, EM) {
     unit(b, [box(-0.13, 0.13, 6.4 + 2.8 + 0.02, 6.4 + 2.8 + 0.2, -j - 0.48, d + 0.46, mats.tile, { left: [x => { let s2 = ''; for (let u = x.umin; u < x.umax; u += 0.34) s2 += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s2; }], right: [x => { let s2 = ''; for (let u = x.umin; u < x.umax; u += 0.34) s2 += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s2; }] })], [], { c: [0, 9.5, d / 2 - 0.5], bias: -0.05 });
     unit(b, [box(1.5, 2.25, 0, 10.1, 4.9, 5.6, mats.stone2, { front: [courses(88)], left: [courses(89)], right: [courses(90)], back: [courses(91)] }), box(1.42, 2.33, 10.1, 10.3, 4.82, 5.68, mats.stone, {})], [], { post: smokeAt(b, [1.88, 10.4, 5.25]) });
     unit(b, [box(-2.42, -2.34, 0, 2.4, -1.44, -1.36, mats.timber, {}), box(1.56, 1.64, 0, 2.4, -1.44, -1.36, mats.timber, {})], [], { bias: -0.8, post: () => { let s2 = ''; for (const xx of [-2.38, 1.6]) { const a = b.W([xx, 2.4, -1.4]), l = lineW(a, b.W([xx, 2.95, 0])); s2 += seg(l, inkW(pxmAt(a)) * 0.8, '#6a5a3a'); } return s2; } });
-    { const f = slab([[-2.4, 2.35, -1.41], [1.6, 2.35, -1.41], [1.6, 2.15, -1.42], [-2.4, 2.15, -1.42]], M('#e8dcc0', { tex: false }), [x => { let s2 = ''; const n = 16; for (let k = 0; k < n; k++) { const u0 = x.umin + k * (x.umax - x.umin) / n, u1 = u0 + (x.umax - x.umin) / n, c = Math.floor(k / 2) % 2 ? '#9a2a2a' : '#e8dcc0';
+    { const f = slab([[-2.4, 2.35, -1.41], [1.6, 2.35, -1.41], [1.6, 2.15, -1.42], [-2.4, 2.15, -1.42]], M('#b8ac90', { tex: false }), [x => { let s2 = ''; const n = 16; for (let k = 0; k < n; k++) { const u0 = x.umin + k * (x.umax - x.umin) / n, u1 = u0 + (x.umax - x.umin) / n, c = Math.floor(k / 2) % 2 ? '#6a2824' : '#b8ac90';
         const q = x.proj([[u0, x.vmax + 0.1], [u1, x.vmax + 0.1], [u1, 0.06], [(u0 + u1) / 2, -0.02], [u0, 0.06]], 0.005); if (q) s2 += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; }
         const tq = x.proj([[x.umin + 2.6, 0.05], [x.umin + 2.75, 0.2], [x.umin + 2.85, 0.04]], 0.01); return s2 + (tq ? `<path d="${P2(tq)}" fill="#1a1410"/>` : ''); }]); f.n = [0, 0, -1]; f.slabEdge = false;
       b.units.push({ c: [-0.4, 2.25, -1.6], bias: -0.75, draw: () => drawFace(b, f, dot(sub(camW, b.W(f.p[0])), b.Wd(f.n)) <= 0) }); }
@@ -503,7 +550,7 @@ module.exports = function Town3D(K, cam, EM) {
     for (const u of b.units) for (const so of [...(u.parts || []), u.slabs || []]) for (const f of so) for (const p of f.p) { const w = b.W(p); pts.push([w[0] - MOON[0] / MOON[1] * w[1], w[2] - MOON[2] / MOON[1] * w[1]]); }
     if (pts.length < 3) return '';
     const q = projW(hull(pts).map(([x, z]) => [x, 0.02, z]));
-    return q ? `<path d="${P2(q)}" fill="#03040a" opacity="0.42"/>` : '';
+    return q ? `<path d="${P2(q)}" fill="#03040a" opacity="0.38" filter="${K.blur ? '' : ''}"/>` : '';
   }
-  return { drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
+  return { mottle, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
 };

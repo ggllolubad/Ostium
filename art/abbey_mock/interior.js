@@ -39,20 +39,33 @@ function frame(i) {
   const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; items.push({ d: dist(c) + u.bias, draw: u.draw }); } };
 
   // ---- the shell: floorboards, three walls of old plaster on timber, the ceiling's boards (inner faces only)
-  const boards = x => { let s = ''; const r = rng(5); for (let u = x.umin + 0.22; u < x.umax; u += 0.22) s += x.line(u, -1, u, x.vmax + 1, 0, x.lw * 0.6, INK, 0.55);
-    for (let k = 0; k < 40; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax; s += x.line(u - 0.05, v, u - 0.05, v + 0.15 + r() * 0.5, 0, x.lw * 0.4, INK, 0.3); } return s; };
+  // boards as the reference rooms' floors are: each plank its own tone, butt joints staggered, nail heads, knots, dark gaps
+  const boards = x => { let s = ''; const base = x.col || '#4a3a2a', mq = x.proj([[x.umin - 1, -1], [x.umax + 1, -1], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0);
+    if (mq) s += `<path d="${T.P2(mq)}" fill="${mix(base, '#05040a', 0.6)}"/>`;
+    for (let u = x.umin, k = 0; u < x.umax; u += 0.22, k++) { const r = rng(900 + k); let v = -r() * 2;
+      while (v < x.vmax) { const L = 1.2 + r() * 2.2, t = (r() - 0.5) * 0.4, knot = r(), q = x.proj([[u + 0.012, v + 0.01], [u + 0.208, v + 0.01], [u + 0.208, v + L - 0.01], [u + 0.012, v + L - 0.01]], 0.001);
+        if (q) { const c = mix(base, t < 0 ? '#0a0604' : '#c8a878', Math.abs(t)); s += `<path d="${T.P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.4)}" stroke-opacity="0.6"/>`;
+          s += x.line(u + 0.06, v + 0.1, u + 0.07, v + L - 0.1, 0.002, x.lw * 0.35, mix(c, '#000', 0.4), 0.6) + x.line(u + 0.15, v + 0.2, u + 0.14, v + L - 0.3, 0.002, x.lw * 0.35, mix(c, '#000', 0.4), 0.5);
+          for (const vv of [v + 0.06, v + L - 0.06]) { const p = x.P(u + 0.11, vv, 0.002); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.6, 0.012 * x.pxm))}" fill="#1a1410"/>`; }
+          if (knot < 0.25) { const p = x.P(u + 0.1, v + L * 0.5, 0.002); if (p) s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.025 * x.pxm)}" ry="${f1(0.012 * x.pxm)}" fill="${mix(c, '#000', 0.45)}"/>`; } }
+        v += L; } }
+    return s; };
   const floorGrit = x => { const r = rng(11); let s = '';
     for (let k = 0; k < 14; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax * 0.6, w = 0.3 + r() * 0.8; const q = x.proj(Array.from({ length: 9 }, (_, j) => { const a = j / 9 * Math.PI * 2; return [u + Math.cos(a) * w * (0.6 + r() * 0.5), v + Math.sin(a) * w * 0.5 * (0.6 + r() * 0.5)]; }), 0.005); if (q) s += `<path d="${T.P2(q)}" fill="#1e160e" opacity="${f1(0.2 + r() * 0.25)}"/>`; }
     for (let k = 0; k < 90; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, a = r() * Math.PI; s += x.line(u, v, u + Math.cos(a) * 0.2, v + Math.sin(a) * 0.2, 0.005, x.lw * 0.7, mix('#8a7440', '#c0a860', r()), 0.6); }
     return s; };
+  // the walls: a stone dado to waist height (where the sacks and the boots go), old plaster above, a rail between
+  const dado = sd => x => { let o = courses(sd, 0.3)(x); const q = x.proj([[x.umin - 1, 1.05], [x.umax + 1, 1.05], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0.001);
+    if (q) o += `<path d="${T.P2(q)}" fill="${x.col}"/>` + T.mottle(x) + T.stains(x); return o + x.line(x.umin - 1, 1.05, x.umax + 1, 1.05, 0.02, x.lw * 3, '#2a1c12'); };
+  const pl = M('#8a8274');
   const shell = [
     face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a3a2a'), [0, 1, 0], [boards, floorGrit]),
-    face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [-RX, RH, RZ]], mats.plaster, [0, 0, -1], [timber([-2.9, -1.0, 1.0, 2.9], [2.75], [[1.0, 0.1, 2.9, 2.7]]), door(-2.0, 1.0, 2.1, { shape: 'rect', leaves: 0, depth: 1.2, inner: (x, off) => { const q = x.proj([[-2.5, 0], [-1.5, 0], [-1.5, 2.1], [-2.5, 2.1]], off * 0.3); return q ? `<path d="${T.P2(q)}" fill="#0c0806" opacity="0.85"/>` : ''; } }),
+    face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [-RX, RH, RZ]], pl, [0, 0, -1], [dado(301), timber([-2.9, -1.0, 1.0, 2.9], [2.75], [[1.0, 0.1, 2.9, 2.7]]), door(-2.0, 1.0, 2.1, { shape: 'rect', leaves: 0, depth: 1.2, inner: (x, off) => { const q = x.proj([[-2.5, 0], [-1.5, 0], [-1.5, 2.1], [-2.5, 2.1]], off * 0.3); return q ? `<path d="${T.P2(q)}" fill="#0c0806" opacity="0.85"/>` : ''; } }),
       x => { const q = x.proj([[-2.5, 0.05], [-1.5, 0.05], [-1.55, 2.08], [-2.45, 2.08]], 0.05); return q ? `<path d="${T.P2(q)}" fill="#5a2a24" opacity="0.92"/>` + x.line(-2.3, 0.05, -2.32, 2.05, 0.06, x.lw * 0.7, '#2a1410') + x.line(-1.8, 0.05, -1.76, 2.05, 0.06, x.lw * 0.7, '#2a1410') : ''; }]),
-    face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], mats.plaster, [1, 0, 0], [timber([0.2, 3.1, 6.4].map(z => RZ / 2 - z), [2.75])]),
-    face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], mats.plaster, [-1, 0, 0], [timber([0.2, 3.1, 6.4].map(z => z - RZ / 2), [2.75]), win(RZ / 2 - 4.2, 1.0, 0.9, 1.25, { shape: 'rect', lit: false, depth: 0.45 }),
+    face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], pl, [1, 0, 0], [dado(302), timber([0.2, 3.1, 6.4].map(z => RZ / 2 - z), [2.75])]),
+    face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], pl, [-1, 0, 0], [dado(303), timber([0.2, 3.1, 6.4].map(z => z - RZ / 2), [2.75]), win(RZ / 2 - 4.2, 1.0, 0.9, 1.25, { shape: 'rect', lit: false, depth: 0.45 }),
       x => { const q = x.proj([[RZ / 2 - 4.2 - 0.45, 1.0], [RZ / 2 - 4.2 + 0.45, 1.0], [RZ / 2 - 4.2 + 0.45, 2.25], [RZ / 2 - 4.2 - 0.45, 2.25]], -0.44); return q ? `<path d="${T.P2(q)}" fill="#6a7a9a" opacity="0.85"/>` + x.line(RZ / 2 - 4.2, 1.0, RZ / 2 - 4.2, 2.25, -0.43, x.lw * 1.2) + x.line(RZ / 2 - 4.2 - 0.45, 1.6, RZ / 2 - 4.2 + 0.45, 1.6, -0.43, x.lw * 1.2) : ''; }]),
-    face([[-RX, RH, RZ], [RX, RH, RZ], [RX, RH, 0], [-RX, RH, 0]], M('#2e241a'), [0, -1, 0], [boards]),
+    face([[-RX, RH, RZ], [RX, RH, RZ], [RX, RH, 0], [-RX, RH, 0]], M('#1a1410'), [0, -1, 0], [boards]),
   ];
   for (const f of shell) items.push({ d: 1000, draw: () => T.drawFace(b, f, false) });
   // the moon through the side window: a pale shaft and its patch on the boards
@@ -75,9 +88,31 @@ function frame(i) {
   for (const y of [0.8, 1.4, 2.0]) { unit(b, [box(-RX + 0.02, -RX + 0.38, y - 0.04, y, 3.6, 5.9, M('#5a4028'), { right: [x => x.line(x.umin, 0.02, x.umax, 0.02, 0.003, x.lw * 0.6, '#2a1a0e')] })], [], { bias: 0.5 }); shelfGoods(3.65, 5.85, y, -RX + 0.2, Math.round(y * 37), 'z'); }
   // ---- the counter across the room: a boarded front, a worn top; Fenn behind it at the ledger
   const CZ0 = 4.0, CZ1 = 4.62, CX0 = -1.45, CX1 = 1.55, CHT = 0.97;
-  const planksV = x => { let s = ''; for (let u = x.umin + 0.24; u < x.umax; u += 0.24) s += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s + x.line(x.umin, 0.5, x.umax, 0.5, 0.01, x.lw * 2.2, '#2a2a30'); };
+  // the counter's boards: upright planks each its own tone, two ledges nailed across, a scuffed kick at the foot where
+  // the queue's boots have worn it, and the top third warmed by the candle on the counter
+  const planksV = x => { let s = ''; const base = x.col || '#5a3e26', r = rng(Math.round((x.umin + 7) * 97)), W0 = x.umax - x.umin;
+    const mq = x.proj([[x.umin - 1, -1], [x.umax + 1, -1], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0.001);
+    if (mq) s += `<path d="${T.P2(mq)}" fill="${mix(base, '#05040a', 0.65)}"/>`;
+    for (let u = x.umin; u < x.umax - 0.02; u += 0.2) { const t = (r() - 0.5) * 0.5, c = mix(base, t < 0 ? '#0a0604' : '#c8a070', Math.abs(t)), sh = r() * 0.05,
+      q = x.proj([[u + 0.01, 0.02 + sh * 0.3], [Math.min(x.umax, u + 0.19), 0.02], [Math.min(x.umax, u + 0.19), x.vmax - 0.01], [u + 0.01, x.vmax - 0.01 - sh]], 0.002);
+      if (!q) continue;
+      s += `<path d="${T.P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.5)}" stroke-opacity="0.7"/>`;
+      s += x.line(u + 0.06 + r() * 0.03, 0.08, u + 0.07, x.vmax - 0.1, 0.003, x.lw * 0.35, mix(c, '#000', 0.4), 0.55) + x.line(u + 0.14, 0.15, u + 0.13 + r() * 0.03, x.vmax * (0.4 + r() * 0.5), 0.003, x.lw * 0.35, mix(c, '#000', 0.4), 0.45);
+      if (r() < 0.3) { const p = x.P(u + 0.1, 0.2 + r() * 0.6, 0.003); if (p) s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.012 * x.pxm)}" ry="${f1(0.022 * x.pxm)}" fill="${mix(c, '#000', 0.5)}"/>`; } }
+    // ledges across, with nail heads
+    for (const v of [0.18, 0.72]) { const q = x.proj([[x.umin, v - 0.045], [x.umax, v - 0.045], [x.umax, v + 0.045], [x.umin, v + 0.045]], 0.025);
+      if (q) s += `<path d="${T.P2(q)}" fill="${mix(base, '#000', 0.25)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.9)}"/>` + x.line(x.umin, v + 0.045, x.umax, v + 0.045, 0.026, x.lw * 0.8, mix(base, '#e8c898', 0.35), 0.8);
+      for (let u = x.umin + 0.1; u < x.umax; u += 0.2) { const p = x.P(u, v, 0.03); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.7, 0.011 * x.pxm))}" fill="#14100c"/>`; } }
+    // boot scuffs and mud at the foot, worn pale patches at hip height where the sacks are leant
+    for (let k = 0; k < W0 * 3; k++) { const u = x.umin + r() * W0, q = x.proj([[u, 0.02], [u + 0.15 + r() * 0.2, 0.02], [u + 0.1 + r() * 0.15, 0.08 + r() * 0.14], [u - 0.02, 0.06 + r() * 0.1]], 0.004);
+      if (q) s += `<path d="${T.P2(q)}" fill="#2a2016" opacity="${f1(0.4 + r() * 0.3)}"/>`; }
+    for (let k = 0; k < W0 * 1.2; k++) { const u = x.umin + 0.2 + r() * (W0 - 0.4), v = 0.35 + r() * 0.3, q = x.proj([[u, v], [u + 0.2, v + 0.03], [u + 0.18, v + 0.12], [u + 0.02, v + 0.1]], 0.004);
+      if (q) s += `<path d="${T.P2(q)}" fill="#d8b888" opacity="0.13"/>`; }
+    // shadow cast down the front by the top's overhang, and the candle's warmth just under it
+    { const q = x.proj([[x.umin, x.vmax - 0.09], [x.umax, x.vmax - 0.09], [x.umax, x.vmax], [x.umin, x.vmax]], 0.005); if (q) s += `<path d="${T.P2(q)}" fill="#05040a" opacity="0.55"/>`; }
+    return s; };
   // one counter: the boarded body (no top of its own), then its single top board, then the top's front lip over the body
-  unit(b, [box(CX0, CX1, 0, CHT, CZ0, CZ1, M('#5a3e26'), { front: [planksV, x => x.line(0.6 - 0.25, 0.62, 0.6 + 0.25, 0.62, 0.01, x.lw * 6, '#2a2a30') + x.line(0.6, 0.66, 0.6, 0.56, 0.012, x.lw * 2.5, '#0c0a08')], left: [planksV], right: [planksV] }).filter(f => f.n[1] < 0.9)], [], { bias: 0 });
+  unit(b, [box(CX0, CX1, 0, CHT, CZ0, CZ1, M('#86603c'), { front: [planksV, x => x.line(0.6 - 0.25, 0.62, 0.6 + 0.25, 0.62, 0.01, x.lw * 6, '#2a2a30') + x.line(0.6, 0.66, 0.6, 0.56, 0.012, x.lw * 2.5, '#0c0a08')], left: [planksV], right: [planksV] }).filter(f => f.n[1] < 0.9)], [], { bias: 0 });
   // the top (drawn behind Fenn, so his hands lie on it) with what is on it: the day ledger, the dish of ostia, scales, a candle
   const top = box(CX0 - 0.06, CX1 + 0.06, CHT, CHT + 0.06, CZ0 - 0.06, CZ1 + 0.04, M('#6a4a2e'), { top: [x => { let s = ''; const r = rng(9); for (let k = 0; k < 30; k++) { const u = x.umin + r() * (x.umax - x.umin); s += x.line(u, x.vmax * r(), u + 0.3 + r() * 0.5, x.vmax * r(), 0.002, x.lw * 0.4, '#3a2414', 0.5); } return s; }] });
   unit(b, [top.filter(f => f.n[1] < -0.9 || Math.abs(f.n[1]) < 0.9)], [], { c: [0, CHT, CZ0 - 0.2], bias: -0.5 });   // the lip, drawn over the body
