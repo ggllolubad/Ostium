@@ -52,8 +52,8 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
       const tongue = (b0, h, w, sw) => { const pts = [[-w, 0], [-w * 0.8, h * 0.3], [-w * 0.35 + sw * 0.3, h * 0.62], [sw, h], [w * 0.3 + sw * 0.5, h * 0.55], [w * 0.75, h * 0.25], [w, 0]];
         return 'M' + pts.map(([x, y]) => f1(b0[0] + x) + ' ' + f1(b0[1] - y)).join(' L') + ' Z'; };
       let fl = '';
-      for (let k = 0; k < 11; k++) { const u = HX0 + 0.3 + k * (HX1 - HX0 - 0.6) / 10 + (r() - 0.5) * 0.06, zf = HZ0 + 0.3 + r() * 0.7, b0 = P([u, HY + 0.03, zf]); if (!b0) continue; const pw = pm([u, HY, zf]);
-        const h = (0.2 + 0.22 * (0.5 + 0.5 * Math.sin(cam.t * (3.5 + r() * 3) + k * 1.9)) + r() * 0.12) * pw, w = (0.06 + r() * 0.03) * pw, sw = Math.sin(cam.t * 2.3 + k) * w * 0.8;
+      for (let k = 0; k < 8; k++) { const u = HX0 + 0.35 + k * (HX1 - HX0 - 0.7) / 7 + (r() - 0.5) * 0.06, zf = HZ0 + 0.3 + r() * 0.7, b0 = P([u, HY + 0.03, zf]); if (!b0) continue; const pw = pm([u, HY, zf]);
+        const h = (0.22 + 0.2 * (0.5 + 0.5 * Math.sin(cam.t * (3.5 + r() * 3) + k * 1.9)) + r() * 0.12) * pw, w = (0.11 + r() * 0.05) * pw, sw = Math.sin(cam.t * 2.3 + k) * w * 0.8;
         fl += `<path d="${tongue(b0, h, w, sw)}" fill="#d8501e" opacity="0.85"/><path d="${tongue(b0, h * 0.72, w * 0.66, sw * 0.7)}" fill="#ff9a30"/><path d="${tongue(b0, h * 0.42, w * 0.38, sw * 0.4)}" fill="#fff0b0"/>`; }
       s += `<g filter="${K.blur(1.2)}">${fl}</g>`;
       const c = P(FIRE); if (c) s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(420)}" fill="${rad(c[0], c[1], 420, [[0, '#ff9a40', 0.42], [0.3, '#ff7a30', 0.16], [1, '#ff7a30', 0]])}"/>`;
@@ -134,7 +134,67 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     sprite('cat', [0.1, 0, RZ - 1.55], 1, -1);
     unit(b, [prismN(-3.1, RZ - 0.45, 0.3, 10, 0, 0.75, M('#4a3a28'), () => [x => x.line(x.umin, 0.15, x.umax, 0.15, 0.01, x.lw * 2.5, '#2a2a30') + x.line(x.umin, 0.6, x.umax, 0.6, 0.01, x.lw * 2.5, '#2a2a30')], M('#1a1410'))], []);
     items.push({ d: dist([-3.1, 1, RZ - 0.45]) - 0.1, draw: () => { let s = ''; for (let k = 0; k < 6; k++) s += line3([-3.2 + k * 0.04, 0.7, RZ - 0.5 + (k % 2) * 0.08], [-3.25 + k * 0.05, 1.55 + (k % 3) * 0.12, RZ - 0.55], 0.02 * pm([-3.1, 1.2, RZ - 0.45]), '#3a3a42'); return s; } });
-    return { light: FIRE, after: () => { const c = P([FIRE[0], 0.05, FIRE[2] - 1.8]); return c ? `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="520" ry="140" fill="${rad(c[0], c[1], 520, [[0, '#ff8a40', 0.18], [1, '#ff8a40', 0]])}" style="mix-blend-mode:screen"/>` : ''; } };
+
+    // ======== the busy of a working forge ========
+    const ptn = id => { if (!K.S.DEFS.some(d => d.includes(`id="${id}"`))) K.S.DEFS.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="7" height="6"><path d="M0,3 a3.5,3 0 0 1 7,0" fill="none" stroke="#14100c" stroke-width="1.1"/><path d="M-3.5,6 a3.5,3 0 0 1 7,0 M3.5,6 a3.5,3 0 0 1 7,0" fill="none" stroke="#14100c" stroke-width="1.1"/><circle cx="3.5" cy="1.4" r="0.8" fill="#fff" opacity="0.45"/></pattern>`); return `url(#${id})`; };
+    const poly3 = (pts, fill, extra = '') => { const q = pts.map(P); return q.some(v => !v) ? '' : `<path d="M${q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="${fill}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"${extra}/>`; };
+    const shoe = (p3, sz, col = '#4a4a54', ang = 0) => { const p = P(p3); if (!p) return ''; const r2 = sz * pm(p3); return `<path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" transform="rotate(${ang} ${f1(p[0])} ${f1(p[1])})" fill="none" stroke="${INK}" stroke-width="${f1(r2 * 0.5 + 1.6)}"/><path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" transform="rotate(${ang} ${f1(p[0])} ${f1(p[1])})" fill="none" stroke="${col}" stroke-width="${f1(r2 * 0.5)}"/>`; };
+    const chain = (a3, b3, w) => { const A = P(a3), B = P(b3); if (!A || !B) return ''; const L = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(3, Math.round(L / (w * 3))); let o = '';
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t + Math.sin(t * Math.PI) * L * 0.04; o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(k % 2 ? w * 0.35 : w * 0.9)}" ry="${f1(w * 1.6)}" fill="none" stroke="#2a2a32" stroke-width="${f1(Math.max(1, w * 0.5))}"/>`; } return o; };
+    // horseshoes on nails along the back wall over the rune bench, rows of them, a few still bright from the file
+    items.push({ d: dist([2.4, 1.9, RZ]) - 0.05, draw: () => { let o = ''; const r = rng(123);
+      for (let row = 0; row < 3; row++) for (let k = 0; k < 9; k++) { const x = 1.45 + k * 0.21 + (row % 2) * 0.1, y = 2.55 - row * 0.3; if (r() < 0.12) continue; o += shoe([x, y, RZ - 0.03], 0.075, r() < 0.15 ? '#8a8a94' : mix('#3a3a44', '#5a4a3a', r()), (r() - 0.5) * 16); }
+      return o; } });
+    // a tool board on the back wall left of the hood: punches, files, a rasp, a set of swages, each on its pegs
+    unit(b, [box(-3.45, -2.5, 1.35, 2.55, RZ - 0.04, RZ, M('#4a3422'), { front: [x => { let o = ''; const r = rng(7);
+      for (let k = 0; k < 7; k++) { const u = x.umin + 0.12 + k * 0.12, top = x.vmax - 0.1, len = 0.3 + r() * 0.4; o += x.line(u, top, u, top - len, 0.02, Math.max(1, 0.025 * x.pxm), k % 3 ? '#3a3a44' : '#5a3e26') + x.line(u - 0.03, top + 0.02, u + 0.03, top + 0.02, 0.025, x.lw * 2, '#2a2a30'); }
+      for (let k = 0; k < 4; k++) { const u = x.umin + 0.15 + k * 0.2, v = 0.35; o += x.line(u, v, u + 0.1, v, 0.02, Math.max(1.5, 0.06 * x.pxm), '#34343c'); }
+      return o; }] })], [], { bias: 0.5 });
+    // chains, hooks and a cluster of hanging tongs from the tie-beams
+    items.push({ d: dist([0.8, 2.8, 4.2]) - 0.1, draw: () => { let o = ''; const w = 0.012 * pm([0.8, 2.8, 4.2]);
+      o += chain([1.2, RH - 0.3, 4.2], [1.25, 2.3, 4.2], w) + chain([-0.9, RH - 0.3, 6.2], [-0.85, 2.6, 6.2], w * 0.8) + chain([2.4, RH - 0.3, 6.2], [2.4, 2.2, 6.2], w * 0.8);
+      const hk = P([1.25, 2.27, 4.2]); if (hk) o += `<path d="M${f1(hk[0])} ${f1(hk[1])} q${f1(w * 2)} ${f1(w * 3)} 0 ${f1(w * 5)} q${f1(-w * 2)} 0 ${f1(-w * 2)} ${f1(-w * 2)}" fill="none" stroke="#2a2a32" stroke-width="${f1(w * 0.9)}"/>`;
+      for (const [x, z] of [[2.4, 6.2], [-0.85, 6.2]]) { for (let k = 0; k < 4; k++) o += shoe([x + (k - 1.5) * 0.08, 2.15 - (k % 2) * 0.06, z], 0.05, '#3e3e48', (k - 1.5) * 12); }
+      return o; } });
+    // a grindstone on its frame in the front right: the wheel in its water trough, the crank, a treadle
+    { const gx = 2.25, gz = 4.55, R0 = 0.32, cy = 0.72;
+      unit(b, [box(gx - 0.35, gx + 0.35, 0.18, 0.4, gz - 0.16, gz + 0.16, M('#4a3420'), { top: [x => { const q = x.proj([[x.umin + 0.04, 0.04], [x.umax - 0.04, 0.04], [x.umax - 0.04, x.vmax - 0.04], [x.umin + 0.04, x.vmax - 0.04]], 0.01); return q ? `<path d="${T.P2(q)}" fill="#1e2a34"/>` : ''; }] }),
+        box(gx - 0.45, gx - 0.39, 0, 0.95, gz - 0.2, gz - 0.14, wood, {}), box(gx + 0.39, gx + 0.45, 0, 0.95, gz - 0.2, gz - 0.14, wood, {}), box(gx - 0.45, gx - 0.39, 0, 0.95, gz + 0.14, gz + 0.2, wood, {}), box(gx + 0.39, gx + 0.45, 0, 0.95, gz + 0.14, gz + 0.2, wood, {})], [], { bias: 0.1 });
+      items.push({ d: dist([gx, cy, gz]) - 0.15, draw: () => { const pts = Array.from({ length: 28 }, (_, k) => { const a = k / 28 * Math.PI * 2; return [gx + Math.cos(a) * R0, cy + Math.sin(a) * R0, gz]; });
+        let o = poly3(pts, '#8a8478') + poly3(pts, 'url(#mottle)', ' opacity="0.6"');
+        for (let k = 1; k < 4; k++) o += poly3(pts.map(([x, y, z]) => [gx + (x - gx) * (1 - k * 0.2), cy + (y - cy) * (1 - k * 0.2), z]), 'none', ' stroke-opacity="0.35"');
+        o += line3([gx - 0.5, cy, gz], [gx + 0.6, cy, gz], 0.03 * pm([gx, cy, gz]), '#2a2a32') + line3([gx + 0.6, cy, gz], [gx + 0.6, cy - 0.25, gz], 0.025 * pm([gx, cy, gz]), '#2a2a32') + line3([gx + 0.6, cy - 0.25, gz], [gx + 0.6, cy - 0.25, gz - 0.15], 0.035 * pm([gx, cy, gz]), '#5a3e26');
+        return o; } }); }
+    // an armour stand by the arms wall: a mail shirt on its cross, a helm with its nasal on top, a coif hanging
+    { const ax = 2.75, az = 5.85;
+      unit(b, [box(ax - 0.04, ax + 0.04, 0, 1.75, az - 0.04, az + 0.04, wood, {}), box(ax - 0.3, ax + 0.3, 0, 0.06, az - 0.3, az + 0.3, wood, {}), box(ax - 0.42, ax + 0.42, 1.42, 1.5, az - 0.04, az + 0.04, wood, {})], [], { bias: 0.1 });
+      items.push({ d: dist([ax, 1.2, az]) - 0.2, draw: () => { const zf = az - 0.06, sh = [[ax - 0.12, 1.52, zf], [ax + 0.12, 1.52, zf], [ax + 0.32, 1.47, zf], [ax + 0.46, 1.32, zf], [ax + 0.42, 1.18, zf], [ax + 0.3, 1.24, zf], [ax + 0.29, 0.95, zf], [ax + 0.32, 0.72, zf], [ax + 0.18, 0.68, zf], [ax + 0.05, 0.72, zf], [ax - 0.08, 0.67, zf], [ax - 0.22, 0.71, zf], [ax - 0.32, 0.69, zf], [ax - 0.29, 0.95, zf], [ax - 0.3, 1.24, zf], [ax - 0.42, 1.18, zf], [ax - 0.46, 1.32, zf], [ax - 0.32, 1.47, zf]];
+        const sq = sh.map(P); if (sq.some(v => !v)) return ''; const ys = sq.map(v => v[1]), xs = sq.map(v => v[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs), d = 'M' + sq.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
+        let o = `<path d="${d}" fill="${lin(x0, y0, x1, y1, [[0, '#7a808c'], [0.55, '#4a4e58'], [1, '#2a2c34']])}"/><path d="${d}" fill="${ptn('smail')}" opacity="0.85"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        for (const t of [0.35, 0.6, 0.8]) o += `<path d="M${f1(x0 + (x1 - x0) * 0.22)} ${f1(y0 + (y1 - y0) * t)} Q${f1((x0 + x1) / 2)} ${f1(y0 + (y1 - y0) * t + 6)} ${f1(x0 + (x1 - x0) * 0.78)} ${f1(y0 + (y1 - y0) * t)}" fill="none" stroke="#14100c" stroke-width="1.6" opacity="0.5"/>`;
+        o += line3([ax - 0.3, 0.74, az - 0.07], [ax + 0.3, 0.74, az - 0.07], 0.02 * pm([ax, 1, az]), '#8a8a94', 0.8);
+        const h = P([ax, 1.86, az - 0.02]), hw = 0.15 * pm([ax, 1.86, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>`;
+        return o; } }); }
+    // on the floor: a slack bucket, a coal shovel and a poker leaning on the hearth, offcuts, dropped shoes, a coil of chain
+    sprite('basket', [-2.6, 0, 4.3], 6, 1);
+    unit(b, [prismN(-0.95, 3.2, 0.17, 10, 0, 0.32, M('#4a3420'), () => [x => x.line(x.umin, 0.06, x.umax, 0.06, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin, 0.26, x.umax, 0.26, 0.01, x.lw * 2, '#2a2a30')], M('#1a2430'))], []);
+    items.push({ d: dist([-0.6, 0.4, 5.9]) - 0.2, draw: () => { let o = ''; const pw = pm([-0.4, 0.5, 6]);
+      o += line3([-0.15, 0.02, 5.85], [-0.4, 1.0, RZ - 1.32], 0.025 * pw, '#5a3e26') + poly3([[-0.08, 0.0, 5.8], [-0.24, 0.0, 5.8], [-0.24, 0.02, 5.6], [-0.08, 0.02, 5.6]], '#3a3a44');   // the shovel
+      o += line3([-0.55, HY + 0.04, RZ - 0.9], [0.15, 1.25, RZ - 1.6], 0.018 * pw, '#2a2a32') + line3([-0.55, HY + 0.04, RZ - 0.9], [-0.75, HY + 0.02, RZ - 0.8], 0.02 * pw, '#ff9a40');   // a poker in the fire, its end glowing
+      return o; } });
+    items.push({ d: dist([0.4, 0, 3.0]) + 4, draw: () => { let o = ''; const r = rng(808);
+      for (let k = 0; k < 22; k++) { const x = -1.6 + r() * 3.4, z = 2.6 + r() * 3.2, a = r() * Math.PI, L = 0.06 + r() * 0.16; o += line3([x, 0.01, z], [x + Math.cos(a) * L, 0.01, z + Math.sin(a) * L], Math.max(1, 0.018 * pm([x, 0, z])), r() < 0.85 ? '#2a2a32' : '#7a4a2a'); }
+      for (const [x, z, a] of [[0.9, 3.0, 20], [-1.3, 3.6, -40], [1.7, 5.4, 70]]) { const p = P([x, 0.01, z]); if (p) { const r2 = 0.05 * pm([x, 0, z]); o += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(r2)}" ry="${f1(r2 * 0.4)}" transform="rotate(${a} ${f1(p[0])} ${f1(p[1])})" fill="none" stroke="#3a3a44" stroke-width="${f1(r2 * 0.35)}"/>`; } }
+      const cc = P([1.55, 0.02, 4.6]), cr = 0.13 * pm([1.55, 0, 4.6]); if (cc) for (let k = 0; k < 3; k++) o += `<ellipse cx="${f1(cc[0])}" cy="${f1(cc[1] - k * cr * 0.12)}" rx="${f1(cr * (1 - k * 0.2))}" ry="${f1(cr * 0.35 * (1 - k * 0.2))}" fill="none" stroke="#2a2a32" stroke-width="${f1(cr * 0.14)}" stroke-dasharray="${f1(cr * 0.15)} ${f1(cr * 0.06)}"/>`;
+      return o; } });
+    // blades in the making on the rune bench: two half-ground blanks, one still with its scale
+    items.push({ d: dist([2.4, 0.95, RZ - 0.4]) - 0.35, draw: () => line3([1.75, 0.92, RZ - 0.25], [2.45, 0.92, RZ - 0.3], 0.035 * pm([2.1, 0.9, RZ]), '#8a8e98') + line3([1.8, 0.925, RZ - 0.45], [2.5, 0.925, RZ - 0.5], 0.03 * pm([2.1, 0.9, RZ]), '#3a3a42') + line3([2.45, 0.92, RZ - 0.3], [2.6, 0.92, RZ - 0.31], 0.025 * pm([2.5, 0.9, RZ]), '#5a3e26') });
+    // a leather apron and a pair of gauntlets on pegs by the trough; the slack tub's steam rising, and smoke hanging under the rafters
+    items.push({ d: dist([-RX + 0.05, 1.5, 4.7]) - 0.1, draw: () => poly3([[-RX + 0.03, 1.95, 4.55], [-RX + 0.03, 1.95, 4.95], [-RX + 0.03, 1.0, 5.0], [-RX + 0.03, 0.95, 4.5]], '#6a4428') + line3([-RX + 0.03, 1.95, 4.75], [-RX + 0.03, 2.1, 4.75], 0.02 * pm([-RX, 2, 4.75]), '#2a2a30') });
+    items.push({ d: dist([-RX + 0.4, 1.2, RZ - 2.2]) - 0.5, draw: () => { let o = ''; const r = rng(99);
+      for (let k = 0; k < 7; k++) { const t = ((cam.t * 0.25 + k / 7) % 1), p = P([-RX + 0.4 + Math.sin(t * 5 + k) * 0.12, 0.75 + t * 1.3, RZ - 2.2 + (r() - 0.5) * 0.6]); if (!p) continue; const rr = (0.12 + t * 0.3) * pm([-RX, 1, RZ - 2.2]); o += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(rr)}" fill="${rad(p[0], p[1], rr, [[0, '#c8ccd8', 0.22 * (1 - t)], [1, '#c8ccd8', 0]])}"/>`; }
+      return o; } });
+    return { light: FIRE, after: () => { const fg = `<rect x="0" y="720" width="1600" height="280" fill="${lin(0, 720, 0, 1000, [[0, '#05040a', 0], [1, '#05040a', 0.6]])}"/>`; const c = P([FIRE[0], 0.05, FIRE[2] - 1.8]); const hz = P([0, RH - 0.2, 4.5]), hz2 = P([0, RH - 1.1, 4.5]); return (c ? `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="520" ry="140" fill="${rad(c[0], c[1], 520, [[0, '#ff8a40', 0.18], [1, '#ff8a40', 0]])}" style="mix-blend-mode:screen"/>` : '') + fg + (hz && hz2 ? `<rect x="0" y="0" width="1600" height="${f1(hz2[1])}" fill="${lin(0, 0, 0, hz2[1], [[0, '#2a2420', 0.5], [0.6, '#3a2e28', 0.3], [1, '#3a2e28', 0]])}"/>` : ''); } };
   } });
 if (require.main === module) R.main('smithy');
 module.exports = R;

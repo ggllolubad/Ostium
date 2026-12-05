@@ -357,19 +357,35 @@ module.exports = function Town3D(K, cam, EM) {
   // tongs and hammers on the side wall; sparks
   const forgeInside = (x, off) => {
     let s = ''; const P = (u, v, o) => x.P(u, v, o), dep = -off;
-    const hz = [[-1.75, 0], [0.05, 0], [0.05, 0.9], [-1.75, 0.9]], hb = x.proj(hz, off * 0.92);
+    const hz = [[-1.75, 0], [0.05, 0], [0.05, 0.72], [-1.75, 0.72]], hb = x.proj(hz, off * 0.85);
     const gc = P(-0.85, 1.0, off * 0.95); if (gc) { const R = 1.8 * x.pxm; s += `<circle cx="${f1(gc[0])}" cy="${f1(gc[1])}" r="${f1(R)}" fill="${rad(gc[0], gc[1], R, [[0, '#ff9a40', 0.75], [0.35, '#c85a20', 0.35], [1, '#c85a20', 0]])}"/>`; }
+    // the doorway's own depth: its sides going back into the room, the near one lit by the fire, the far one dark
+    for (const [u, lit] of [[-2.1, 0.55], [0.9, 0.15]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.35), x.Wp(u, 1.45, off * 0.35), x.Wp(u, 1.45, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#3a2a22', '#ff8a40', lit * 0.4)], [1, mix('#2a1c14', '#ff9a50', lit)]])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; } }
     for (let k = 0; k < 6; k++) { const v = 0.35 + k * 0.42, l = x.proj([[-2.2, v], [1.6, v]], off * 0.99); if (l) s += `<path d="M${f1(l[0][0])} ${f1(l[0][1])} L${f1(l[1][0])} ${f1(l[1][1])}" stroke="#05030a" stroke-width="${f1(x.lw * 0.8)}" opacity="0.6"/>`; }
     const hood = x.proj([[-1.9, 1.55], [0.2, 1.55], [-0.35, 3.2], [-1.35, 3.2]], off * 0.9); if (hood) s += `<path d="${P2(hood)}" fill="#1e1612" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
     const hl = x.proj([[-1.9, 1.55], [0.2, 1.55], [0.2, 1.68], [-1.9, 1.68]], off * 0.88); if (hl) s += `<path d="${P2(hl)}" fill="#c86a30" opacity="0.85"/>`;
-    if (hb) s += `<path d="${P2(hb)}" fill="#3a2a22" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(-1.75, 0.45, 0.05, 0.45, off * 0.92, x.lw * 0.7, '#1a0e0a', 0.8);
-    const bed = x.proj([[-1.6, 0.9], [-0.1, 0.9], [-0.25, 1.08], [-1.45, 1.08]], off * 0.93); if (bed) { const [a, b2] = ybox(bed); s += `<path d="${P2(bed)}" fill="${lin(0, a, 0, b2, [[0, '#fff2b0'], [0.5, '#ffb040'], [1, '#c8401a']])}"/>`; }
-    const r = rng(41); for (let k = 0; k < 7; k++) { const u = -1.45 + k * 0.2 + (r() - 0.5) * 0.08, h = 0.25 + r() * 0.35, b0 = P(u, 1.02, off * 0.93), t0 = P(u + (r() - 0.5) * 0.1, 1.02 + h, off * 0.93); if (b0 && t0) { const w = 0.06 * x.pxm; s += `<path d="M${f1(b0[0] - w)} ${f1(b0[1])} Q${f1(b0[0] - w * 0.4)} ${f1((b0[1] + t0[1]) / 2)} ${f1(t0[0])} ${f1(t0[1])} Q${f1(b0[0] + w * 0.5)} ${f1((b0[1] + t0[1]) / 2)} ${f1(b0[0] + w)} ${f1(b0[1])} Z" fill="${k % 2 ? '#ffd070' : '#ff8a30'}" opacity="0.9"/>`; } }
+    if (hb) { const [a, b2] = ybox(hb); s += `<path d="${P2(hb)}" fill="${lin(0, a, 0, b2, [[0, '#7a4a30'], [0.25, '#4a3228'], [1, '#2a1e18']])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; for (const v of [0.24, 0.48]) s += x.line(-1.75, v, 0.05, v, off * 0.85, x.lw * 0.7, '#140c08', 0.8); for (let k = 0; k < 5; k++) { const u0 = -1.6 + k * 0.4 + (k % 2) * 0.2; s += x.line(u0, 0.24 + (k % 2) * 0.24, u0, 0.48 + (k % 2) * 0.24, off * 0.85, x.lw * 0.6, '#140c08', 0.7); } s += x.line(-1.75, 0.72, 0.05, 0.72, off * 0.85, x.lw * 2.4, '#ffb060', 0.9); }
+    const bed = x.proj([[-1.65, 0.72], [-0.05, 0.72], [-0.2, 0.92], [-1.5, 0.92]], off * 0.9); if (bed) { const [a, b2] = ybox(bed); s += `<path d="${P2(bed)}" fill="${lin(0, a, 0, b2, [[0, '#fff2b0'], [0.5, '#ffb040'], [1, '#c8401a']])}"/>`; }
+    const r = rng(41); const tg = (b0, h, w, sw) => 'M' + [[-w, 0], [-w * 0.8, h * 0.3], [-w * 0.35 + sw * 0.3, h * 0.62], [sw, h], [w * 0.3 + sw * 0.5, h * 0.55], [w * 0.75, h * 0.25], [w, 0]].map(([a, c]) => f1(b0[0] + a) + ' ' + f1(b0[1] - c)).join(' L') + ' Z'; let fl = '';
+    for (let k = 0; k < 9; k++) { const u = -1.5 + k * 0.17 + (r() - 0.5) * 0.06, b0 = P(u, 0.85, off * 0.92); if (!b0) continue; const h = (0.28 + r() * 0.3) * x.pxm, w = (0.1 + r() * 0.04) * x.pxm, sw = (r() - 0.5) * w * 1.4;
+      fl += `<path d="${tg(b0, h, w, sw)}" fill="#d8501e" opacity="0.85"/><path d="${tg(b0, h * 0.72, w * 0.66, sw * 0.7)}" fill="#ff9a30"/><path d="${tg(b0, h * 0.42, w * 0.38, sw * 0.4)}" fill="#fff0b0"/>`; }
+    s += fl;
     for (let k = 0; k < 14; k++) { const p = P(-1.3 + r() * 1.2, 1.2 + r() * 1.6, off * 0.9); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.6, 0.012 * x.pxm))}" fill="#ffe0a0"/>`; }
     // the anvil on its stump, dark against the fire, its near edges caught by it
-    const an = x.proj([[0.35, 0.55], [1.15, 0.55], [1.25, 0.72], [1.4, 0.74], [1.15, 0.82], [0.3, 0.82], [0.45, 0.72], [0.55, 0.62]], off * 0.45), st = x.proj([[0.5, 0], [1.0, 0], [0.95, 0.55], [0.55, 0.55]], off * 0.45);
+    const an = x.proj([[-1.05, 0.55], [-0.45, 0.55], [-0.35, 0.72], [-0.1, 0.76], [-0.35, 0.84], [-1.15, 0.84], [-1.0, 0.72], [-0.92, 0.62]], off * 0.4), st = x.proj([[-0.95, 0], [-0.5, 0], [-0.55, 0.55], [-0.9, 0.55]], off * 0.4);
     if (st) s += `<path d="${P2(st)}" fill="#24180f" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
-    if (an) s += `<path d="${P2(an)}" fill="#1a1a20" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(0.3, 0.82, 1.15, 0.82, off * 0.45, x.lw * 1.6, '#ff9a50', 0.9);
+    if (an) s += `<path d="${P2(an)}" fill="#1a1a20" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(-1.15, 0.84, -0.35, 0.84, off * 0.4, x.lw * 1.6, '#ff9a50', 0.9);
+    // the floor in the fire's light; a slack tub at the hearth's foot, a poker in the coals
+    { const g0 = P(-0.85, 0.02, off * 0.6); if (g0) { const R = 1.3 * x.pxm; s += `<ellipse cx="${f1(g0[0])}" cy="${f1(g0[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g0[0], g0[1], R, [[0, '#ff8a40', 0.35], [1, '#ff8a40', 0]])}"/>`; } }
+    { const tb = x.proj([[-2.05, 0], [-1.6, 0], [-1.62, 0.55], [-2.03, 0.55]], off * 0.7); if (tb) s += `<path d="${P2(tb)}" fill="#2a1e16" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(-2.05, 0.15, -1.6, 0.15, off * 0.7, x.lw * 2, '#4a4a52') + x.line(-2.04, 0.45, -1.61, 0.45, off * 0.7, x.lw * 2, '#4a4a52') + x.line(-2.03, 0.55, -1.62, 0.55, off * 0.7, x.lw * 1.4, '#ff9a50', 0.7); }
+    s += x.line(-0.3, 1.0, 0.5, 1.55, off * 0.9, Math.max(1, 0.025 * x.pxm), '#1a1a20') + x.line(-0.4, 0.98, -0.3, 1.0, off * 0.9, Math.max(1, 0.03 * x.pxm), '#ffb050');
+    // horseshoes hung along a bar across the back wall, glinting in the fire; chains hanging from the rafter
+    for (let k = 0; k < 8; k++) { const p = P(-1.9 + k * 0.32, 2.35 + (k % 2) * 0.04, off * 0.99); if (!p) continue; const r2 = 0.07 * x.pxm; s += `<path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" fill="none" stroke="#14100c" stroke-width="${f1(r2 * 0.55 + 1.4)}"/><path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" fill="none" stroke="${k % 3 ? '#4a3a34' : '#c87a40'}" stroke-width="${f1(r2 * 0.5)}"/>`; }
+    s += x.line(-2.1, 2.48, 0.9, 2.48, off * 0.99, x.lw * 2.4, '#2a1e16');
+    for (const [u, len] of [[0.55, 0.9], [-2.0, 0.6]]) { const a = P(u, 2.9, off * 0.8), b2 = P(u, 2.9 - len, off * 0.8); if (a && b2) { const n = Math.round(len * 12); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, w = 0.018 * x.pxm; s += `<ellipse cx="${f1(a[0] + (b2[0] - a[0]) * t)}" cy="${f1(a[1] + (b2[1] - a[1]) * t)}" rx="${f1(k % 2 ? w * 0.4 : w)}" ry="${f1(w * 1.6)}" fill="none" stroke="#1a1a20" stroke-width="${f1(Math.max(0.8, w * 0.5))}"/>`; } } }
+    // a mail shirt on its stand at the right, catching the fire; bar stock in a barrel at the left
+    { const ms = x.proj([[0.22, 1.5], [0.52, 1.5], [0.62, 1.36], [0.5, 1.3], [0.5, 0.85], [0.24, 0.85], [0.24, 1.3], [0.12, 1.36]], off * 0.8); if (ms) s += x.line(0.37, 0, 0.37, 0.85, off * 0.8, Math.max(1, 0.03 * x.pxm), '#2a1e16') + `<path d="${P2(ms)}" fill="#3a3c44" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(0.24, 1.42, 0.52, 1.4, off * 0.8, x.lw * 1.4, '#ff9a50', 0.6); }
+    for (let k = 0; k < 6; k++) s += x.line(-1.95 + k * 0.05, 0.55, -2.0 + k * 0.06, 1.25 + (k % 3) * 0.1, off * 0.72, Math.max(1, 0.02 * x.pxm), '#1e1e24');
     // tongs and hammers hanging on the right
     for (let k = 0; k < 4; k++) { const u = 0.95 + k * 0.17, a = P(u, 2.25, off * 0.95), b2 = P(u + 0.02, 1.45 + (k % 2) * 0.15, off * 0.95); if (a && b2) s += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b2[0])} ${f1(b2[1])}" stroke="#2a2a30" stroke-width="${f1(Math.max(1, 0.03 * x.pxm))}"/>` + (k % 2 ? `<rect x="${f1(b2[0] - 0.05 * x.pxm)}" y="${f1(b2[1] - 0.02 * x.pxm)}" width="${f1(0.1 * x.pxm)}" height="${f1(0.05 * x.pxm)}" fill="#3a3a42"/>` : ''); }
     return s;
@@ -386,7 +402,7 @@ module.exports = function Town3D(K, cam, EM) {
     if (back) { const [a, bb] = ybox(back); s += `<path d="${P2(back)}" fill="${open ? (o.fire === 'forge' ? '#140e0a' : o.fire ? lin(0, a, 0, bb, [[0, '#ffcf70'], [0.6, '#ff7a2a'], [1, '#a8301a']]) : lin(0, a, 0, bb, [[0, '#ffefc0'], [1, '#e8923a']])) : WOOD}"/>`; }
     if (o.inner) s += o.inner(x, -dep);
     const hs = shape === 'rect' ? h : h - w * (shape === 'pointed' ? 0.8 : 0.5);
-    const leaves = open ? (o.leaves || 1) : 0;
+    const leaves = open ? (o.leaves ?? 1) : 0;
     for (let k = 0; k < leaves; k++) {   // hinged at the jamb, swung 70 degrees into the room
       const sg = k === 0 ? 1 : -1, uh = u - sg * w / 2, lw_ = w / (o.leaves || 1), a = 70 * D2R;
       const fu = uh + sg * lw_ * Math.cos(a), fo = -0.1 - lw_ * Math.sin(a);

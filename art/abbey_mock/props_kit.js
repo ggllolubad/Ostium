@@ -518,7 +518,7 @@ function ropeBeltM(s, hab) { const { f, pp } = s; f.line(pp([[-0.17, 0.82], [0.0
 // the face, and (frame 1) a bar just out of the fire lying across the horn
 function anvil(seed, set, dir, frame) {
   const s = sprite(seed, set, 1.6, 1.1, dir), { f, P, pp, r } = s;
-  const ironC = '#3e3e48', oak = '#6a4a30';
+  const ironC = '#3e3e48', oak = '#4a3424';
   // the stump: a short log, bark on its sides, two iron hoops
   const st = [[-0.34, 0], [0.34, 0], [0.32, 0.54], [0.3, 0.6], [-0.3, 0.6], [-0.33, 0.54]];
   let bk = ''; for (let k = 0; k < 9; k++) { const a = P(-0.3 + k * 0.075, 0.02), b = P(-0.29 + k * 0.075 + (r() - 0.5) * 0.02, 0.58); bk += `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#24160e" stroke-width="2" opacity="0.6"/>`; }
