@@ -99,6 +99,35 @@ module.exports = function Town3D(K, cam, EM) {
     return solid(g.map((p, k) => { const q = g[(k + 1) % n]; return F([[p[0], y0, p[1]], [q[0], y0, q[1]], apex], mat, [roofLines]); }));
   }
 
+
+  // ---- name boards (Cole, 2026-12-05: "the signs aren't very visible from this perspective"): a flat board on each
+  // house's front, facing the yard, so it reads from the middle: dark oak in a lighter moulded frame, nailed at the
+  // corners, the house's emblem in a roundel at its left and its name in gilt (IM Fell English SC, the game's own
+  // small capitals, embedded in the picture). Board coordinates: u along the front, v up from the ground, z its face.
+  let fontIn = false;
+  const FONT_SC = (() => { try { return require('fs').readFileSync(require('path').join(__dirname, '../../assets/fonts/IMFeENsc28P.ttf')).toString('base64'); } catch (e) { return null; } })();
+  const CROSS = `<path d="M-3 -16 H3 V-6 H12 V0 H3 V16 H-3 V0 H-12 V-6 H-3 Z" fill="#c8a050" stroke="${INK}" stroke-width="1.6"/>`;
+  function boardFace(x, w, h, title, em) {
+    if (x.pxm < 5) return '';
+    if (!fontIn && FONT_SC) { fontIn = true; K.S.DEFS.push(`<style>@font-face{font-family:'FellSC';src:url(data:font/ttf;base64,${FONT_SC}) format('truetype');}</style>`); }
+    const off = 0.003, p0 = x.P(-w / 2, h, off), pu = x.P(-w / 2 + 1, h, off), pv = x.P(-w / 2, h - 1, off); if (!p0 || !pu || !pv) return '';
+    const M_ = `matrix(${(pu[0] - p0[0]).toFixed(3)} ${(pu[1] - p0[1]).toFixed(3)} ${(pv[0] - p0[0]).toFixed(3)} ${(pv[1] - p0[1]).toFixed(3)} ${f1(p0[0])} ${f1(p0[1])})`;
+    const lw = Math.max(0.004, 1.1 / x.pxm), fr = 0.045, gilt = '#e2c27a';
+    let g = `<rect x="${fr}" y="${fr}" width="${w - 2 * fr}" height="${h - 2 * fr}" fill="#1e140c" opacity="0.55" stroke="#8a6a40" stroke-width="${(lw * 2.2).toFixed(4)}"/>`;
+    g += `<rect x="${fr * 1.8}" y="${fr * 1.8}" width="${w - 3.6 * fr}" height="${h - 3.6 * fr}" fill="none" stroke="${INK}" stroke-width="${lw.toFixed(4)}" opacity="0.8"/>`;
+    for (const [cx_, cy_] of [[fr, fr], [w - fr, fr], [fr, h - fr], [w - fr, h - fr]]) g += `<circle cx="${cx_}" cy="${cy_}" r="${(h * 0.035).toFixed(4)}" fill="#5a5a60" stroke="${INK}" stroke-width="${(lw * 0.7).toFixed(4)}"/>`;
+    const rr = h * 0.33, ex = fr * 2.4 + rr;
+    g += `<circle cx="${ex.toFixed(3)}" cy="${(h / 2).toFixed(3)}" r="${rr.toFixed(3)}" fill="#4a3220" stroke="${gilt}" stroke-width="${(lw * 1.8).toFixed(4)}"/>`;
+    const sym = em === 'cross' ? CROSS : (EM && EM[em]) || ''; if (sym) g += `<g transform="translate(${ex.toFixed(3)} ${(h / 2).toFixed(3)}) scale(${(rr * 1.45 / 40).toFixed(5)})">${sym}</g>`;
+    const tx = ex + rr + fr * 1.6, tw = w - tx - fr * 2.6;
+    if (x.pxm > 9) g += `<text x="${tx.toFixed(3)}" y="${(h * 0.7).toFixed(3)}" textLength="${tw.toFixed(3)}" lengthAdjust="spacingAndGlyphs" font-family="FellSC, serif" font-size="${(h * 0.56).toFixed(3)}" fill="${gilt}" stroke="#140c06" stroke-width="${(lw * 1.6).toFixed(4)}" paint-order="stroke">${title}</text>`;
+    return `<g transform="${M_}">${g}</g>`;
+  }
+  function nameBoard(b, u0, v0, w, h, z, title, em) {
+    const f = box(u0 - w / 2, u0 + w / 2, v0, v0 + h, z - 0.07, z, M('#3e2c1c'), { front: [x => boardFace(x, w, h, title, em)] });
+    unit(b, [f], [], { c: [u0, v0 + h / 2, z - 0.1], bias: -0.4 });
+  }
+
   // ---- drawing a face: lit by the moon, mottled, its decoration clipped to it, inked round
   function faceCtx(b, f, q) {
     const n = f.n; const ey = Math.abs(n[1]) < 0.95 ? norm(sub([0, 1, 0], mul(n, n[1]))) : [0, 0, 1];
@@ -600,5 +629,5 @@ module.exports = function Town3D(K, cam, EM) {
     const q = projW(hull(pts).map(([x, z]) => [x, 0.02, z]));
     return q ? `<g filter="${K.blur(3.5)}"><path d="${P2(q)}" fill="#03040a" opacity="0.4"/></g>` : '';   // soft-edged: the moon is not a point
   }
-  return { pyramidN, mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
+  return { nameBoard, pyramidN, mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
 };

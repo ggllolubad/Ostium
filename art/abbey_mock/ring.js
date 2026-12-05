@@ -102,6 +102,11 @@ function frame(shot, i, extra = {}) {
   cam.warm = warm;
   const T = Town3D(K, { ...cam, FL }, EL.EM);
   const houses = [...RING.map(([k, az, r, yaw]) => [k, T.B[k](az, r, yaw)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['cart', T.B.cart(...LY.cart)], ['well', T.B.well(...LY.well)], ['memorial', T.B.memorial(...LY.memorial)]];
+  // every house's name on a flat board on its front, facing the yard: [u, v, width, height, face z], emblem
+  const BOARDS = { church: [0, 5.6, 2.9, 0.72, 0, 'cross'], scriptorium: [0, 5.45, 2.6, 0.66, 0, 'quill'], sacristy: [0, 2.4, 1.95, 0.58, 0, 'relic'], chapter: [0, 2.72, 2.3, 0.62, 0, 'seal'],
+    guesthouse: [0.45, 2.28, 2.3, 0.6, 0, 'bed'], infirmarium: [0, 2.82, 2.6, 0.62, 0, 'mortar'], smithy: [-0.6, 3.02, 2.4, 0.62, 0, 'anvil'], almonry: [0, 3.12, 2.1, 0.58, -0.4, 'purse'], cellarium: [0, 3.2, 2.6, 0.64, 0, 'barrel'] };
+  const TITLES = { church: 'The Church', scriptorium: 'Scriptorium', sacristy: 'Sacristy', chapter: 'Chapter House', guesthouse: 'Guesthouse', infirmarium: 'Infirmarium', smithy: 'Smithy', almonry: 'Almonry', cellarium: 'Cellarium' };
+  for (const [k, H_] of houses) if (BOARDS[k]) { const [u, v, w, h, z, em] = BOARDS[k]; T.nameBoard(H_.b, u, v, w, h, z, TITLES[k], em); }
   // round towers where the wall turns a corner, capped in slate
   LY.wall.forEach(([az], i) => { if (Math.abs(((az - GATE + 540) % 360) - 180) < 14) return; const b = T.Building(az, wallR(az) + 0.7, 700 + i);
     T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], []); houses.push(['tower', { b }]); });
@@ -286,7 +291,7 @@ function frame(shot, i, extra = {}) {
     bill(X, Z, (p, s) => CR.monk(p, s, TT, dir, 0, i)); });
   for (const [k, az, r, yaw = 0] of [...RING, ['gate', GATE, WR, 0]]) { const [X, Z] = onFrame(frameOf(az, r, yaw), DOOR_U[k] + 2.2, -2.6);
     bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s, fl = 0.96 + 0.04 * Math.sin(TT * 2.3 + az); return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35 * fl], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
-  for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
+  for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) if (!POND.some(([px, pz]) => Math.hypot(px - sd * 2.4, pz - z) < 1.0) && !inPoly([sd * 2.4, z], POND)) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
   // mist lying low and drifting round the yard
   { const rm = rng(4040); for (let i = 0; i < 14; i++) { const az = rm() * 360 + TT * (1.2 + rm()), r = 6 + rm() * 22, [X, Z] = polar(az, r), w = 5 + rm() * 6, op = 0.1 + rm() * 0.08;
     const mi = bill(X, Z, (p, s) => { const g = K.id('mg'); K.DEFS.push(`<radialGradient id="${g}"><stop offset="0" stop-color="#9aa4b8" stop-opacity="${f1(op * 100) / 100}"/><stop offset="1" stop-color="#9aa4b8" stop-opacity="0"/></radialGradient>`);
