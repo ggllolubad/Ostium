@@ -1,7 +1,7 @@
 // Cover: The Vortex (Cole, 2026-12-05: our own take on the crowded, explosive layout of the Slay the Spire 2 capsule).
 // The great door of the Abbey stands in the middle of a storm of worlds, blazing white; the sky round it is torn into a
 // whirl of fire, cards of the party's deck whirl out of it; the party bursts in from the lower left (the Bulwark huge in
-// the corner, shield up), the rulers loom in from the right and top (the Anvil Titan swinging, the Antlered Mother, the
+// the corner, shield up), the rulers loom in from the right and top (the Anvil Titan swinging, the Shattered God, the
 // Choir of Eyes). The title is set in the middle afterwards (title.py layout "vortex").
 // The figures are the game's own vector rigs (art/party), drawn at full resolution and rim-lit by the storm; the
 // background, door, cards and storm are new. Usage: node art/cover/paint/c_vortex.js <out.svg>
@@ -69,9 +69,9 @@ for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, r = 60 + R() * 300, 
 raw(motes(160, 0, 0, W, H, '#ffd890', 1.6, 0.85));
 
 // ---- the rulers, looming in from the right and the top
-raw(figure('worlds/world_XIV', 'antlered_mother', 548, 300, 290, { flip: false, lx: -1, ly: 0.2, rim: '#ffa050', rot: -6 }));
+raw(figure('worlds/world_XV', 'shattered_god', 552, 340, 330, { lx: -1, ly: 0.3, rim: '#ffb060', rimW: 2.4, rot: -4 }));   // the Shattered God rising behind the right side
 raw(figure('worlds/world_XV', 'choir_of_eyes', 96, 196, 210, { lx: 1, ly: 0.3, rim: '#ff9a50', rot: 8 }));
-raw(figure('worlds/world_V', 'anvil_titan', 556, 560, 400, { lx: -1, ly: -0.2, rim: '#ffc070', rimW: 3, rot: -4 }));
+raw(figure('worlds/world_V', 'anvil_titan', 566, 560, 350, { lx: -1, ly: -0.2, rim: '#ffc070', rimW: 3, rot: -4 }));
 
 // ---- the party, bursting in from the lower left
 raw(figure('dirAC', 'elementalist', 282, 566, 290, { lx: 1, ly: -0.5, rim: '#ffd090' }));
