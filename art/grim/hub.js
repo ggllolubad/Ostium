@@ -221,7 +221,7 @@ for (const [k, d] of Object.entries(DOORS)) {
   const headCurve = archCurve(d.arch === 'broken' ? 'round' : d.arch, op[0], op[1], op[2]);
   const leafPts = headCurve.length
     ? [[op[0], op[3]]].concat(headCurve.map(swing)).concat([swing([op[2], op[3]])])
-    : [[op[0], op[3]], [op[0], op[1] + 40], [op[0] + 46, op[1] + 56], [op[0] + 46, op[3] - 6]];
+    : [[op[0], op[3]], [op[0], op[1]], swing([op[2], op[1]]), swing([op[2], op[3]])];   // full height, like the doorway (2026-12-04: it stopped short of the lintel)
   const leafTop = Math.min(...leafPts.map(p => p[1]));
   // the leaf swings inward, so the arch's soffit hides whatever of its head rises above the opening: it is drawn inside
   // the doorway only (2026-12-04: drawn over the ring stones it read as pasted on)
