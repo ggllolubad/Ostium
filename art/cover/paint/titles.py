@@ -259,9 +259,47 @@ def vellum(out):
     to_img(page).resize((W, H), Image.LANCZOS).save(out)
 
 
+# the vortex cover's title (c_vortex.js)
+def vortex_title(src, out):
+    """Big chunky gilt fraktur with a heavy ink outline and a drop shadow, over the middle of the vortex painting."""
+    b = Image.open(src).convert("RGB")
+    assert b.size == (WW, HH), b.size
+    base = arr(b)
+    base[:10] = base[10:11]   # the frame's top edge: a stray row of rig marks
+    cy = HH * 0.43
+    m = mask_text("Ostium", BL, 132, cy)
+    ma = arr(m)
+    thick = m.filter(ImageFilter.MaxFilter(2 * 4 + 1)).filter(ImageFilter.MaxFilter(2 * 3 + 1))
+    ta = arr(thick)
+    shadow = arr(ImageChops.offset(thick, 4 * SS, 7 * SS).filter(ImageFilter.GaussianBlur(5 * SS)))
+    glowa = arr(thick.filter(ImageFilter.GaussianBlur(24 * SS)))
+    base = base * (1 - 0.75 * shadow[..., None])
+    base = base + glowa[..., None] * np.array([0.5, 0.3, 0.1]) * 0.6
+    base = base * (1 - ta[..., None]) + np.array([0.06, 0.03, 0.04]) * ta[..., None]
+    y = np.mgrid[0:HH, 0:WW][0].astype(np.float32)
+    t = (y - (cy - 62 * SS)) / (124 * SS)
+    ramp = np.interp(t, [0, 0.25, 0.45, 0.55, 0.8, 1], [1.15, 1.05, 1.2, 0.72, 0.88, 0.6])
+    gold = np.stack([1.0 * ramp, 0.78 * ramp, 0.3 * ramp], -1) * (0.9 + 0.2 * noise(6, 2))[..., None]
+    lit, shd = emboss(m, (-0.5, -1), 1.6)
+    gold = gold + lit[..., None] * 0.8 - shd[..., None] * 0.45
+    base = base * (1 - ma[..., None]) + gold * ma[..., None]
+    # the line beneath on a dark ribbon
+    sm = mask_text("See every blow before it lands", IT, 25, HH * 0.585)
+    st = sm.filter(ImageFilter.MaxFilter(7))
+    base = base * (1 - arr(st.filter(ImageFilter.GaussianBlur(3 * SS)))[..., None] * 0.85)
+    sa = arr(sm)[..., None]
+    base = base * (1 - sa) + np.array([1.0, 0.88, 0.62]) * sa
+    to_img(base).resize((W, H), Image.LANCZOS).save(out)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "vortex":
+        vortex_title(sys.argv[2], sys.argv[3])
+        sys.exit()
     o = sys.argv[1]
     os.makedirs(o, exist_ok=True)
     for fn in (gilt, light, vellum):
         fn(os.path.join(o, f"cover_title_{fn.__name__}.png"))
         print("made", fn.__name__)
+
+
