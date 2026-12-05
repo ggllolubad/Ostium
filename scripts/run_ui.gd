@@ -351,6 +351,12 @@ func show_hub() -> void:
 		var col := i if i < 8 else i - 8
 		var pos := Vector2(x0 + col * 172 + (86 if row == 1 else 0), 128 + row * 262)
 		var open := Run.door_open(wk)
+		var chosen: bool = wk == hub_world
+		# the world beyond, alive behind the door art's open doorway (scripts/door_vista.gd, 2026-12-04)
+		var vista := DoorVista.new()
+		vista.position = pos + Vector2(27, 34)
+		screen.add_child(vista)
+		vista.setup(wk, Vector2(96, 173))
 		var tr := TextureRect.new()
 		tr.texture = load("res://assets/art/hub/door_%s.png" % wk)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -358,8 +364,14 @@ func show_hub() -> void:
 		tr.size = Vector2(150, 225)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		screen.add_child(tr)
+		# the chosen door stands in full light; the rest fall back a little, so the choice reads on any frame colour
+		# (2026-12-04: a gold glow alone vanished on the gold-stone doors)
+		if open and not chosen:
+			tr.modulate = Color(0.74, 0.71, 0.68)
+			vista.modulate = Color(0.74, 0.71, 0.68)
 		if not open:
 			tr.modulate = Color(0.55, 0.52, 0.5)
+			vista.modulate = Color(0.45, 0.43, 0.42)
 			var ch := TextureRect.new()
 			ch.texture = load("res://assets/art/hub/door_chains.png")
 			ch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

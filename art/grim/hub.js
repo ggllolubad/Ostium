@@ -106,29 +106,114 @@ function archPath(kind, x0, y0, x1, y1) {
   if (kind === 'broken') return `M${x0} ${y1} L${x0} ${y0 + w * 0.5} C${x0} ${y0} ${x1 - w * 0.3} ${y0 - 6} ${x1 - w * 0.25} ${y0 + 4} L${x1 - 20} ${y0 + 30} L${x1} ${y0 + 20} L${x1} ${y1} Z`;
   return `M${x0} ${y1} L${x0} ${y0 + w * 0.5} C${x0} ${y0 - 4} ${x1} ${y0 - 4} ${x1} ${y0 + w * 0.5} L${x1} ${y1} Z`;
 }
+// the curved part of an arch as sampled points, left springing to right springing (none for square heads)
+function archCurve(kind, x0, y0, x1, n = 40) {
+  const cx = (x0 + x1) / 2, w = x1 - x0, B = (p0, p1, p2, p3, t) => {
+    const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]];
+  };
+  const pts = [];
+  if (kind === 'pointed') {
+    const s = y0 + w * 0.6, apex = [cx, y0 - 10];
+    for (let i = 0; i <= n / 2; i++) pts.push(B([x0, s], [x0, y0 + w * 0.2], [cx - w * 0.2, y0], apex, i / (n / 2)));
+    for (let i = 1; i <= n / 2; i++) pts.push(B(apex, [cx + w * 0.2, y0], [x1, y0 + w * 0.2], [x1, s], i / (n / 2)));
+  } else if (kind === 'round' || kind === 'roots') {
+    const s = y0 + w * 0.5;
+    for (let i = 0; i <= n; i++) pts.push(B([x0, s], [x0, y0 - 4], [x1, y0 - 4], [x1, s], i / n));
+  }
+  return pts;
+}
+// a ring of wedge stones over the curve, `depth` deep, the middle one a raised keystone; colour from the frame
+function archRing(a, R, pts, depth, col, nStones = 11) {
+  if (pts.length < 3) return '';
+  const N = pts.length - 1, out = [];
+  const cx = (pts[0][0] + pts[N][0]) / 2, cy = Math.max(pts[0][1], pts[N][1]);
+  const off = (p, d) => { const dx = p[0] - cx, dy = p[1] - (cy + 30), L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * d, p[1] + dy / L * d]; };
+  for (let i = 0; i < nStones; i++) {
+    const i0 = Math.round(N * i / nStones), i1 = Math.round(N * (i + 1) / nStones), key = i === Math.floor(nStones / 2);
+    const inner = pts.slice(i0, i1 + 1), outer = inner.map(p => off(p, key ? depth + 7 : depth)).reverse();
+    const poly_ = inner.concat(outer).map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
+    const shade = mix(col, R() < 0.5 ? '#d8cbb0' : '#1a1410', 0.08 + R() * 0.16 + (key ? 0.12 : 0));
+    out.push(`<polygon points="${poly_}" fill="${shade}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`);
+    out.push(`<polygon points="${poly_}" fill="url(#mottleH)" opacity="0.35"/>`);
+    const a0 = inner[0], b0 = off(a0, key ? depth + 7 : depth);   // a lit chamfer on each stone's upper joint
+    out.push(`<path d="M${a0[0].toFixed(1)} ${a0[1].toFixed(1)} L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}" stroke="#fff4dc" stroke-width="1" opacity="0.22"/>`);
+    if (key) {   // the keystone's carved boss: a small door, the order's own sign
+      const m = inner[Math.floor(inner.length / 2)], o = off(m, depth * 0.55);
+      out.push(`<path d="M${(o[0] - 3.5).toFixed(1)} ${(o[1] + 5).toFixed(1)} L${(o[0] - 3.5).toFixed(1)} ${(o[1] - 1).toFixed(1)} A3.5 3.5 0 0 1 ${(o[0] + 3.5).toFixed(1)} ${(o[1] - 1).toFixed(1)} L${(o[0] + 3.5).toFixed(1)} ${(o[1] + 5).toFixed(1)} Z" fill="#14100c" opacity="0.8"/>`);
+    }
+  }
+  return out.join('');
+}
+const LIVE = !process.argv.includes('--baked');   // --baked: the old still view, painted into the door
+const VCOL = fs.existsSync('grim/hub/vista_colors.json') ? JSON.parse(fs.readFileSync('grim/hub/vista_colors.json', 'utf8')) : {};
 for (const [k, d] of Object.entries(DOORS)) {
   let seed = 0; for (const c of k) seed = seed * 31 + c.charCodeAt(0);
   const a = new Art(DW, DH, seed % 9999 + 1), D = dressing(a), R = a.R;
   const op = [44, 70, 196, 330];
   const ap = archPath(d.arch, ...op);
+  const vfile = `grim/hub/vista_${k}.png`, vcol = VCOL[k] || d.sky[0];
+  a.raw(`<filter id="mtH" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="${seed % 97}"/><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 -1.6 1.1"/></filter><pattern id="mottleH" width="${DW}" height="${DH}" patternUnits="userSpaceOnUse"><rect width="${DW}" height="${DH}" filter="url(#mtH)"/></pattern>`);
   // the frame mass, then the opening cut into it
   const framePath = d.arch === 'dolmen' ? `M14 ${DH} L24 46 L216 46 L226 ${DH} Z` : `M10 ${DH} L10 40 C10 10 230 10 230 40 L230 ${DH} Z`;
+  // everything of the frame is cut away inside the opening (evenodd: the frame's outline less the doorway), so in LIVE
+  // mode the doorway stays clear for the world drawn behind it
+  a.raw(`<clipPath id="fo${k}"><path d="${framePath} ${ap}" clip-rule="evenodd"/></clipPath><g clip-path="url(#fo${k})">`);
   a.raw(`<clipPath id="fr${k}"><path d="${framePath}"/></clipPath><g clip-path="url(#fr${k})">` + require('./surfaces').masonry(a, R, 6, 0, 234, DH, d.frame, { course: 22, block: 40, streaks: 4, ink: 0.8 }) + `</g>`);
   a.shape({ d: framePath, fill: 'rgba(0,0,0,0)', depth: 26, mottle: 0, hatch: 70, hlOp: 0.15, decals: a.stain(60, 300, 24, G.black, 0.5) + a.stain(180, 120, 18, G.black, 0.4) + (d.arch === 'roots' ? Array.from({ length: 8 }, () => `<path d="M${f(10 + R() * 220)} 10 C${f(R() * 240)} 100 ${f(R() * 240)} 200 ${f(10 + R() * 220)} ${DH}" stroke="#1a140c" stroke-width="${f(4 + R() * 6)}" fill="none"/>`).join('') : '') });
   if (d.arch === 'dolmen') a.shape({ d: 'M4 20 L236 26 L232 60 L8 56 Z', fill: light(d.frame, 0.1), depth: 12, mottle: 0.8, hatch: 70 });
+  // the world's light on the stone round the opening: the frame warms toward the doorway (2026-12-04)
+  a.raw(`<clipPath id="lf${k}"><path d="${framePath}"/></clipPath><g clip-path="url(#lf${k})">` + a.glow(120, 250, 130, vcol, 0.32) + `</g>`);
+  // the jambs: a recessed order of dressed stone each side of the opening, darker in its shadowed reveal
+  for (const [jx, side] of [[op[0] - 12, -1], [op[2], 1]]) {
+    for (let y = (d.arch === 'square' || d.arch === 'dolmen') ? op[1] : op[1] + (op[2] - op[0]) * (d.arch === 'pointed' ? 0.6 : 0.5); y < op[3] - 4; y += 26) {
+      const h = Math.min(26, op[3] - y);
+      a.raw(`<rect x="${jx}" y="${f(y)}" width="12" height="${f(h)}" fill="${mix(d.frame, side < 0 ? '#1a1410' : '#d8cbb0', 0.12 + R() * 0.12)}" stroke="${INK}" stroke-width="1"/>`);
+    }
+  }
+  a.raw(`</g>`);
+  // the arch: a ring of wedge stones with a keystone over curved heads; a lintel with a carved edge over square ones
+  const curve = archCurve(d.arch, op[0], op[1], op[2]);
+  if (curve.length) a.raw(archRing(a, R, curve, 15, d.frame, d.arch === 'pointed' ? 13 : 11));
+  else if (d.arch === 'square') {
+    a.shape({ d: `M${op[0] - 18} ${op[1] - 22} L${op[2] + 18} ${op[1] - 22} L${op[2] + 18} ${op[1] + 2} L${op[0] - 18} ${op[1] + 2} Z`, fill: light(d.frame, 0.06), depth: 8, mottle: 0.7, hatch: 70, ink: 1.4 });
+    a.raw(`<path d="M${op[0] - 12} ${op[1] - 4} L${op[2] + 12} ${op[1] - 4}" stroke="${INK}" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.6"/>`);
+  }
+  // impost blocks where the arch springs
+  if (curve.length) for (const x of [op[0] - 16, op[2] - 2]) a.shape({ d: `M${x} ${f(curve[0][1] - 5)} L${x + 18} ${f(curve[0][1] - 5)} L${x + 18} ${f(curve[0][1] + 6)} L${x} ${f(curve[0][1] + 6)} Z`, fill: light(d.frame, 0.12), depth: 4, ink: 1.2, mottle: 0.5 });
   const id = 'clip' + k;
-  a.raw(`<clipPath id="${id}"><path d="${ap}"/></clipPath><g clip-path="url(#${id})"><linearGradient id="sky${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.sky[0]}"/><stop offset="1" stop-color="${d.sky[1]}"/></linearGradient><rect x="0" y="0" width="${DW}" height="${DH}" fill="url(#sky${k})"/>`);
-  d.glimpse(a, D, R);
-  a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.25"/></g>`);
-  // a half-open door leaf hinged on the left: planks, iron straps, studs, a ring pull
+  a.raw(`<clipPath id="${id}"><path d="${ap}"/></clipPath><g clip-path="url(#${id})">`);
+  if (LIVE) {
+    // the opening is left open: the game draws the world behind the door art (scripts/door_vista.gd), a living, slowly
+    // moving room of that world that changes now and then; only what sits in the doorway itself is drawn here, as
+    // translucent layers over it: the depth falling to dark at the edges and floor, the wall's thickness, the arch's shadow
+    a.raw(`<radialGradient id="vg${k}" cx="0.5" cy="0.42" r="0.62"><stop offset="0.5" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.6"/></radialGradient><rect x="${op[0]}" y="${op[1] - 14}" width="${op[2] - op[0]}" height="${op[3] - op[1] + 14}" fill="url(#vg${k})"/>`);
+    a.raw(`<linearGradient id="fl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.72" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.5"/></linearGradient><rect x="${op[0]}" y="${op[1]}" width="${op[2] - op[0]}" height="${op[3] - op[1]}" fill="url(#fl${k})"/>`);
+    a.raw(`<path d="${ap}" fill="none" stroke="#0e0a07" stroke-width="16" opacity="0.75"/><path d="${ap}" fill="none" stroke="${vcol}" stroke-width="3" opacity="0.35" transform="translate(-4 0)"/>`);
+    a.raw(`<linearGradient id="top${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="0.25" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="${op[1] - 14}" width="${DW}" height="${op[3] - op[1] + 14}" fill="url(#top${k})"/>`);
+    a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.1"/></g>`);
+  } else if (fs.existsSync(vfile)) {
+    // the view through: the world's own room painting (art/grim/door_vistas.py), the wall's thickness round it
+    const b64 = fs.readFileSync(vfile).toString('base64');
+    a.raw(`<rect x="0" y="0" width="${DW}" height="${DH}" fill="#0a0806"/><image href="data:image/png;base64,${b64}" x="${op[0]}" y="${op[1] - 14}" width="${op[2] - op[0]}" height="${op[3] - op[1] + 14}" preserveAspectRatio="xMidYMid slice"/>`);
+    a.raw(`<path d="${ap}" fill="none" stroke="#0e0a07" stroke-width="16" opacity="0.75"/><path d="${ap}" fill="none" stroke="${vcol}" stroke-width="3" opacity="0.35" transform="translate(-4 0)"/>`);
+    a.raw(`<linearGradient id="top${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="0.25" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="${op[1] - 14}" width="${DW}" height="${op[3] - op[1] + 14}" fill="url(#top${k})"/>`);
+    a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.1"/></g>`);
+  } else {
+    a.raw(`<linearGradient id="sky${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.sky[0]}"/><stop offset="1" stop-color="${d.sky[1]}"/></linearGradient><rect x="0" y="0" width="${DW}" height="${DH}" fill="url(#sky${k})"/>`);
+    d.glimpse(a, D, R);
+    a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.25"/></g>`);
+  }
+  // a half-open door leaf hinged on the left: planks, iron straps, studs, a ring pull; its edge catching the light
   a.raw(require('./surfaces').leaf(a, R, [[op[0], op[3]], [op[0], op[1] + 40], [op[0] + 46, op[1] + 56], [op[0] + 46, op[3] - 6]], op[0], op[0] + 46, [op[1] + 90, op[3] - 70], d.arch === 'square' ? '#4a3a28' : '#3a2e22') + `<circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="${INK}" stroke-width="3.4"/><circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="#6a6660" stroke-width="1.8"/>`);
+  a.raw(`<path d="M${op[0] + 46} ${op[1] + 58} L${op[0] + 46} ${op[3] - 7}" stroke="${vcol}" stroke-width="2.4" opacity="0.7"/>`);
   a.raw(`<path d="${ap}" fill="none" stroke="${INK}" stroke-width="3"/>`);
   // keystone plaque with the pair's sigils
   a.shape({ d: smooth([[70, 6], [170, 6], [176, 40], [64, 40]], true, 0.3), fill: light(d.frame, 0.2), depth: 6, ink: 1.3, mottle: 0.5 });
   a.raw(sig(d.els[0], 102, 23, 14, dark(require('./sigils').COL[d.els[0]], 0.1), 2.6) + sig(d.els[1], 138, 23, 14, dark(require('./sigils').COL[d.els[1]], 0.1), 2.6));
   d.trim(a, D, R);
-  // threshold step
+  // threshold step, the world's light spilling over it from the open half of the doorway
   a.shape({ d: `M0 ${DH} L0 ${DH - 24} L${DW} ${DH - 24} L${DW} ${DH} Z`, fill: '#5a5044', depth: 8, mottle: 0.6, hatch: 80 });
+  a.raw(`<path d="M${op[0] + 46} ${DH - 24} L${op[2]} ${DH - 24} L${op[2] + 26} ${DH} L${op[0] + 30} ${DH} Z" fill="${vcol}" opacity="0.32"/>` + `<path d="M${op[0] + 46} ${DH - 23} L${op[2]} ${DH - 23}" stroke="${vcol}" stroke-width="2" opacity="0.6"/>`);
   fs.writeFileSync(`grim/hub/door_${k}.svg`, a.svg());
 }
 // chains and lock over a sealed door
