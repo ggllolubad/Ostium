@@ -548,32 +548,58 @@ function barrel(seed, set) {
   const s = sprite(seed, set, 1.2, 1.1), { f, P, pp, r } = s, kind = seed % 5;
   const wood = ['#6a4a2e', '#5a3e26', '#7a5636', '#644630', '#4e3622'][seed % 5], dk = mix(wood, '#100804', 0.6), hoop = '#2e2e36';
   if (kind < 3) {
-    const h = 0.86 + r() * 0.12, rb = 0.3 + r() * 0.04, re = rb * 0.82, ey = 0.06;
-    const side = t => re + (rb - re) * Math.sin(t * Math.PI), out = [];
-    for (let k = 0; k <= 12; k++) { const t = k / 12; out.push([side(t), t * h]); } for (let k = 12; k >= 0; k--) { const t = k / 12; out.push([-side(t), t * h]); }
-    let st = ''; for (let j = 1; j < 8; j++) { const u = -1 + j / 4; const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10; pts.push(P(u * side(t), t * h)); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${j % 2 ? dk : mix(wood, '#e8c898', 0.2)}" stroke-width="${j % 2 ? 1.6 : 1}" opacity="0.7"/>`; }
+    const h = 0.86 + r() * 0.12, rb = 0.3 + r() * 0.04, re = rb * 0.82, ey = 0.075;   // ey: how round the ends look from a little above
+    const side = t => re + (rb - re) * Math.sin(t * Math.PI);
+    const arc = (cy, rx, ry, a0, a1, n = 16) => Array.from({ length: n + 1 }, (_, k) => { const a = a0 + (a1 - a0) * k / n; return [Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+    // the body: up the right side, round the back of the top rim, down the left, round the front of the foot
+    const out = [];
+    for (let k = 0; k <= 12; k++) { const t = k / 12; out.push([side(t), t * h]); }
+    out.push(...arc(h, re, ey, 0, Math.PI).slice(1, -1));
+    for (let k = 12; k >= 0; k--) { const t = k / 12; out.push([-side(t), t * h]); }
+    out.push(...arc(0, re, ey, Math.PI, 2 * Math.PI).slice(1, -1));
+    // staves follow the barrel's round: each line bows with the belly and meets the rims on their front arcs
+    let st = ''; for (let j = 1; j < 8; j++) { const ang = Math.PI + j / 8 * Math.PI, cu = Math.cos(ang), pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10, w = side(t); pts.push(P(cu * w, t * h + Math.sin(ang) * ey * (1 - 2 * Math.abs(t - 0.5)) * 0 + (t === 0 ? Math.sin(ang) * ey : t === 1 ? Math.sin(ang) * ey : Math.sin(ang) * ey * 0.5))); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${j % 2 ? dk : mix(wood, '#e8c898', 0.2)}" stroke-width="${j % 2 ? 1.6 : 1}" opacity="0.7"/>`; }
     f.part(pp(out), { fill: wood, shade: 0.55, hi: 0.15, inkW: 1.5, inkHeavy: 3.2, tex: s.T('wood'), texOp: 0.35, over: st });
-    for (const t of [0.07, 0.2, 0.8, 0.93]) { const y = t * h, w = side(t); f.part(pp([[-w - 0.008, y - 0.025], [w + 0.008, y - 0.025], [w + 0.008, y + 0.025], [-w - 0.008, y + 0.025]]), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false, sharp: true }); }
-    // the head: an ellipse seen from a little above
-    const head = Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [Math.cos(a) * re, h + Math.sin(a) * ey * 2]; });
-    if (kind === 2) { f.part(pp(head), { fill: '#1a100a', shade: 0, inkW: 1.3, inkHeavy: 0, cast: false, hatch: false });
-      const fill = ['#c8a050', '#e8e0d0', '#3a2a1a'][seed % 3]; f.part(pp(Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [Math.cos(a) * re * 0.9, h - 0.03 + Math.sin(a) * ey * 1.6]; })), { fill, shade: 0.3, inkW: 0.8, inkHeavy: 0, cast: false, hatch: false }); }
-    else { f.part(pp(head), { fill: mix(wood, '#e8c898', 0.15), shade: 0.3, inkW: 1.3, inkHeavy: 1.6, cast: false, tex: s.T('wood'), texOp: 0.4 }); for (const yy of [-0.33, 0, 0.33]) f.line(pp([[-re * Math.sqrt(1 - yy * yy) * 0.95, h + yy * ey * 2], [re * Math.sqrt(1 - yy * yy) * 0.95, h + yy * ey * 2]]), 1, dk, { op: 0.6 }); }
-    f.line(pp(head.slice(12, 25)), 2.2, mix(wood, '#ffe0b0', 0.5), { op: 0.6 });
+    // the hoops: bands that curve round the front with the barrel, not straight bars
+    for (const t of [0.07, 0.2, 0.8, 0.93]) { const y = t * h, w = side(t) + 0.008, lo = arc(y - 0.025, w, ey, Math.PI, 2 * Math.PI), hi = arc(y + 0.025, w, ey, 2 * Math.PI, Math.PI);
+      f.part(pp([...lo, ...hi]), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false }); }
+    // the top: the chime (staves standing proud of the head) as a ring, its inner wall a dark crescent at the back,
+    // the head set down inside it
+    const rim = arc(h, re, ey, 0, 2 * Math.PI, 28), inner = arc(h, re * 0.9, ey * 0.9, 0, 2 * Math.PI, 28);
+    f.part(pp(rim), { fill: mix(wood, '#e8c898', 0.22), shade: 0.2, inkW: 1.4, inkHeavy: 1.6, cast: false, hatch: false });
+    f.part(pp(inner), { fill: mix(wood, '#0a0604', 0.65), shade: 0, inkW: 1, inkHeavy: 0, cast: false, hatch: false });
+    const headY = h - 0.035, head = arc(headY, re * 0.9, ey * 0.9, 0, Math.PI, 14).concat(arc(h, re * 0.9, ey * 0.9, Math.PI, 0, 14).reverse().slice(0, 0)), headFull = arc(headY, re * 0.88, ey * 0.86, 0, 2 * Math.PI, 28);
+    const clipId = f.id('bh'); f.defs.push(`<clipPath id="${clipId}"><path d="${E.smooth(pp(inner))}"/></clipPath>`);
+    if (kind === 2) { const fill = ['#c8a050', '#e8e0d0', '#3a2a1a'][seed % 3]; let g = `<path d="${E.smooth(pp(arc(h - 0.05, re * 0.9, ey * 0.86, 0, 2 * Math.PI, 28)))}" fill="${fill}"/>`;
+      for (let k = 0; k < 40; k++) { const q = P((r() - 0.5) * re * 1.6, h - 0.05 + (r() - 0.5) * ey * 1.4); g += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(1 + r() * 1.5).toFixed(1)}" fill="${mix(fill, r() < 0.5 ? '#fff4d8' : '#2a1a0c', 0.35)}"/>`; }
+      f.raw(`<g clip-path="url(#${clipId})">${g}</g>`); }
+    else { let g = `<path d="${E.smooth(pp(headFull))}" fill="${mix(wood, '#e8c898', 0.12)}" stroke="#14100c" stroke-width="1.2"/>`;
+      for (const yy of [-0.33, 0, 0.33]) { const xw = re * 0.86 * Math.sqrt(1 - yy * yy), a1 = P(-xw, headY + yy * ey * 0.86), a2 = P(xw, headY + yy * ey * 0.86); g += `<path d="M${a1[0].toFixed(1)} ${a1[1].toFixed(1)} L${a2[0].toFixed(1)} ${a2[1].toFixed(1)}" stroke="${dk}" stroke-width="1" opacity="0.6"/>`; }
+      f.raw(`<g clip-path="url(#${clipId})">${g}</g>`); }
+    f.line(pp(arc(h, re, ey, Math.PI, 2 * Math.PI, 14)), 2.2, mix(wood, '#ffe0b0', 0.5), { op: 0.55 });   // the front of the chime catching the light
     f.flat(ell(P(0.06, h * 0.5), 0.022 * s.ppm, 0.03 * s.ppm, 0, 8), '#140a06');
-    f.line(pp([[-re * 0.98, 0.004], [re * 0.98, 0.004]]), 6, '#0e0a08', { op: 0.5, straight: true });
     return s;
   }
-  // lying on its side: the body as a bulging drum running away from us to the right, its near head an ellipse
-  const L = 0.9, R = 0.32, Re = R * 0.84, hx = -L / 2, sq = 0.55;
-  const body = []; for (let k = 0; k <= 12; k++) { const t = k / 12; body.push([hx + t * L, R + (Re + (R - Re) * Math.sin(t * Math.PI))]); } for (let k = 12; k >= 0; k--) { const t = k / 12; body.push([hx + t * L, R - (Re + (R - Re) * Math.sin(t * Math.PI))]); }
-  let st = ''; for (let j = 1; j < 6; j++) { const v = -1 + j / 3; const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10, rr = Re + (R - Re) * Math.sin(t * Math.PI); pts.push(P(hx + t * L, R + v * rr)); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${dk}" stroke-width="1.3" opacity="0.6"/>`; }
+  // lying on its side, its head to us at an angle: the body a bulging drum running away to the right, the far end
+  // rounding off as the back of an ellipse, the hoops wrapping round toward us, the head set down inside its chime
+  const L = 0.9, R = 0.32, Re = R * 0.84, hx = -L / 2, ex = Re * 0.3;   // ex: the ends' half-width as we see them
+  const rr = t => Re + (R - Re) * Math.sin(t * Math.PI), arcX = (cx, rx, ry, a0, a1, n = 16) => Array.from({ length: n + 1 }, (_, k) => { const a = a0 + (a1 - a0) * k / n; return [cx + Math.cos(a) * rx, R + Math.sin(a) * ry]; });
+  const body = [];
+  for (let k = 0; k <= 12; k++) { const t = k / 12; body.push([hx + t * L, R + rr(t)]); }
+  body.push(...arcX(hx + L, ex, Re, Math.PI / 2, -Math.PI / 2).slice(1, -1));
+  for (let k = 12; k >= 0; k--) { const t = k / 12; body.push([hx + t * L, R - rr(t)]); }
+  let st = ''; for (let j = 1; j < 6; j++) { const v = -1 + j / 3; const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10; pts.push(P(hx + t * L - ex * Math.sqrt(Math.max(0, 1 - v * v)) * (1 - t) * 0.0, R + v * rr(t))); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${dk}" stroke-width="1.3" opacity="0.6"/>`; }
   f.part(pp(body.map(([x, y]) => [x, Math.max(0.005, y)])), { fill: wood, shade: 0.55, hi: 0.15, inkW: 1.5, inkHeavy: 3.2, tex: s.T('wood'), texOp: 0.35, over: st });
-  for (const t of [0.08, 0.22, 0.78, 0.92]) { const x = hx + t * L, rr = Re + (R - Re) * Math.sin(t * Math.PI); f.part(pp([[x - 0.022, R - rr - 0.008], [x + 0.022, R - rr - 0.008], [x + 0.022, R + rr + 0.008], [x - 0.022, R + rr + 0.008]]), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false, sharp: true }); }
-  const head = Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [hx + Math.cos(a) * Re * sq * 0.5, R + Math.sin(a) * Re]; });
-  f.part(pp(head), { fill: mix(wood, '#e8c898', 0.12), shade: 0.35, inkW: 1.4, inkHeavy: 2, cast: false, tex: s.T('wood'), texOp: 0.4 });
-  for (const k of [0.82, 0.55]) f.line(pp(head.map(([x, y]) => [hx + (x - hx) * k, R + (y - R) * k]).concat([[hx + (head[0][0] - hx) * k, R + (head[0][1] - R) * k]])), k > 0.7 ? 2.4 : 1, k > 0.7 ? hoop : dk, { op: 0.7 });
-  f.flat(ell(P(hx - 0.005, R - Re * 0.35), 0.018 * s.ppm, 0.026 * s.ppm, 0, 8), '#140a06');   // the tap hole
+  for (const t of [0.08, 0.22, 0.78, 0.92]) { const x = hx + t * L, r0 = rr(t) + 0.008, a = arcX(x - 0.022, ex, r0, -Math.PI / 2, -3 * Math.PI / 2), c = arcX(x + 0.022, ex, r0, -3 * Math.PI / 2, -Math.PI / 2);
+    f.part(pp([...a, ...c].map(([xx, y]) => [xx, Math.max(0.005, y)])), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false }); }
+  const rim = arcX(hx, ex, Re, 0, 2 * Math.PI, 28), inner = arcX(hx, ex * 0.9, Re * 0.9, 0, 2 * Math.PI, 28);
+  f.part(pp(rim), { fill: mix(wood, '#e8c898', 0.2), shade: 0.25, inkW: 1.4, inkHeavy: 1.8, cast: false, hatch: false });
+  f.part(pp(inner), { fill: mix(wood, '#0a0604', 0.65), shade: 0, inkW: 1, inkHeavy: 0, cast: false, hatch: false });
+  const cid = f.id('lh'); f.defs.push(`<clipPath id="${cid}"><path d="${E.smooth(pp(inner))}"/></clipPath>`);
+  let g = `<path d="${E.smooth(pp(arcX(hx + 0.03, ex * 0.88, Re * 0.88, 0, 2 * Math.PI, 28)))}" fill="${mix(wood, '#e8c898', 0.12)}" stroke="#14100c" stroke-width="1.2"/>`;
+  for (const v of [-0.33, 0, 0.33]) { const yw = Re * 0.86 * Math.sqrt(1 - v * v), a1 = P(hx + 0.03 + v * ex * 0.86, R - yw), a2 = P(hx + 0.03 + v * ex * 0.86, R + yw); g += `<path d="M${a1[0].toFixed(1)} ${a1[1].toFixed(1)} L${a2[0].toFixed(1)} ${a2[1].toFixed(1)}" stroke="${dk}" stroke-width="1" opacity="0.6"/>`; }
+  const th = P(hx + 0.03, R - Re * 0.4); g += `<ellipse cx="${th[0].toFixed(1)}" cy="${th[1].toFixed(1)}" rx="${(0.012 * s.ppm).toFixed(1)}" ry="${(0.026 * s.ppm).toFixed(1)}" fill="#140a06"/>`;
+  f.raw(`<g clip-path="url(#${cid})">${g}</g>`);
   f.part(pp([[hx + 0.12, 0], [hx + 0.3, 0], [hx + 0.22, 0.07]]), { fill: '#7a5a38', shade: 0.4, inkW: 1, inkHeavy: 1.2, cast: false, sharp: true });   // the chock
   f.line(pp([[hx, 0.004], [hx + L, 0.004]]), 6, '#0e0a08', { op: 0.5, straight: true });
   return s;
