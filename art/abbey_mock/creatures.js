@@ -3,6 +3,8 @@
 // the scale in px per metre there (s), the time in seconds (t) and a facing (dir = 1 faces right, -1 left), and returns
 // SVG. Their shapes are given in metres, y up.
 'use strict';
+const fs = require('fs');
+const path = require('path');
 const INK = '#14100c';
 const f1 = v => Math.round(v * 10) / 10;
 function shape(p, s, dir, pts, fill, w = 1.6, extra = '') {
@@ -69,6 +71,42 @@ function crow(p, s, t, dir = 1) {
 // is variety and complexity and not a copy and paste feeling")
 function rng(seed) { let x = (seed * 2654435761) >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 const mixc = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+
+// ---- the figure-kit sprites (props_kit.js, baked by props_bake.py into art/party/out/props). When a scene has bound
+// its defs (bind), each kind below draws its sprite instead of the flat shapes after it: the picture embedded once
+// per frame as an <image> in the defs, placed with <use> at its anchor, scaled from its px-per-metre to the scene's.
+const SPR_DIR = path.join(__dirname, '../party/out/props');
+const SPR = fs.existsSync(path.join(SPR_DIR, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(SPR_DIR, 'manifest.json'), 'utf8')) : {};
+let DEFS = null, USED = new Set(), LIGHT = 'yard';
+function bind(defs, light = 'yard') { DEFS = defs; USED = new Set(); LIGHT = light; }
+function spr(names, p, s, o = {}) {
+  const name = names.find(n => SPR[n]); if (!name || !DEFS) return null; const m = SPR[name];
+  if (!USED.has(name)) { USED.add(name); DEFS.push(`<image id="spr_${name}" width="${m.w}" height="${m.h}" href="data:image/png;base64,${fs.readFileSync(path.join(SPR_DIR, name + '.png')).toString('base64')}"/>`); }
+  if (!USED.has('tone')) { USED.add('tone'); DEFS.push(LIGHT === 'yard' ? '<filter id="spr_tone" color-interpolation-filters="sRGB"><feColorMatrix values="0.7 0.02 0.02 0 0  0.02 0.7 0.04 0 0  0.03 0.05 0.8 0 0.01  0 0 0 1 0"/></filter>'
+    : '<filter id="spr_tone" color-interpolation-filters="sRGB"><feColorMatrix values="0.86 0.04 0 0 0  0.02 0.78 0 0 0  0 0.02 0.68 0 0  0 0 0 1 0"/></filter>'); }
+  const k = s / m.ppm;
+  return (o.shadow ? shadow(p, s, o.shadow, o.shOp ?? 0.5) : '') + `<use href="#spr_${name}" filter="url(#spr_tone)" transform="translate(${f1(p[0])} ${f1(p[1])})${o.rot ? ` rotate(${f1(o.rot)})` : ''} scale(${k.toFixed(4)}) translate(${f1(-m.ax)} ${f1(-m.ay)})"/>`;
+}
+const md = (a, n) => ((Math.round(a) % n) + n) % n;
+const lit = (kind, i) => [`${kind}_${LIGHT}_${i}`, `${kind}_room_${i}`, `${kind}_yard_${i}`];
+const SPRITE = {
+  sack: (p, s, t, dir, k, seed) => spr(lit('sack', md(seed, 8)), p, s, { shadow: 0.3 }),
+  basket: (p, s, t, dir, k, seed) => spr(lit('basket', md(seed, 8)), p, s, { shadow: 0.3 }),
+  onions: (p, s, t, dir, k, seed) => spr(lit('onions', md(seed, 6)), p, s, { rot: Math.sin(t * 0.9 + seed) * 2 }),
+  hanging: (p, s, t, dir, k, seed) => spr(lit('hanging', md(seed, 5)), p, s, { rot: Math.sin(t * 0.7 + seed) * 1.5 }),
+  jar: (p, s, t, dir, k, seed) => spr(lit('jar', md(seed, 6)), p, s, { shadow: 0.08, shOp: 0.4 }),
+  bottle: (p, s, t, dir, k, seed) => spr(lit('bottle', md(seed, 6)), p, s, { shadow: 0.05, shOp: 0.4 }),
+  cheese: (p, s, t, dir, k, seed) => spr(lit('cheese', md(seed, 3)), p, s, { shadow: 0.1, shOp: 0.4 }),
+  candles: (p, s, t, dir, k, seed) => spr(lit('candles', md(seed, 4)), p, s),
+  roll: (p, s, t, dir, k, seed) => spr(lit('roll', md(seed, 4)), p, s, { shadow: 0.15, shOp: 0.4 }),
+  yew: (p, s, t, dir, k, seed) => spr(lit('yew', md(seed, 4)), p, s, { shadow: 0.7, shOp: 0.55 }),
+  hen: (p, s, t, dir, col, seed) => { const pl = { '#8a5a30': ['brown', 'buff', 'speckle'], '#c8b8a0': ['white', 'speckle'], '#5a3a24': ['black', 'brown'] }[col] || ['brown'], r0 = rng(seed);
+    const pick = pl[Math.floor(r0() * pl.length)], pk = Math.sin(t * (1.8 + r0()) + seed) > 0.55 ? 1 : 0;
+    return spr([`hen_${LIGHT}_${pick}_${dir > 0 ? 'r' : 'l'}_${pk}`, `hen_yard_${pick}_${dir > 0 ? 'r' : 'l'}_${pk}`], p, s * (0.9 + r0() * 0.2), { shadow: 0.16 }); },
+  cat: (p, s, t, dir) => spr([`cat_${LIGHT}_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 3.1) > 0.6 ? 1 : 0}`], p, s, { shadow: 0.16 }),
+  crow: (p, s, t, dir) => spr([`crow_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.6 + p[1]) > 0.85 ? 1 : 0}`], p, s, { shadow: 0.1, shOp: 0.3 }),
+  mule: (p, s, t, dir) => spr([`mule_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.9) > 0.7 ? 1 : 0}`], p, s, { shadow: 0.9 }),
+};
 // a sack: stood up, slumped or lying on its side; hessian of different shades, patched, tied high or low, some open with
 // grain or flour spilling, some stencilled with the order's mark
 function sack(p, s, t, dir = 1, k = 0, seed = 1) {
@@ -228,4 +266,7 @@ function yew(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-module.exports = { yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+const FLAT = { yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+const OUT = { bind };
+for (const [k, fn] of Object.entries(FLAT)) OUT[k] = (...a) => (SPRITE[k] && SPRITE[k](...a)) || fn(...a);
+module.exports = OUT;

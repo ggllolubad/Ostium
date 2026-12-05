@@ -128,7 +128,7 @@ module.exports = function Town3D(K, cam, EM) {
     const x = faceCtx(b, f, q);
     x.col = col; x.seed = Math.floor(Math.abs(cW[0] * 73.1 + cW[1] * 17.3 + cW[2] * 131.7)) + 1;
     const pre = [], post = [];
-    if (!under && f.mat.plaster) pre.push(mottle, stains);
+    if (!under && f.mat.plaster) pre.push(mottle, wash, stains);
     const wall = !under && !roofy && Math.abs(f.n[1]) < 0.3 && !f.mat.emit && f.mat.tex !== false;
     if (wall) post.push(grime, eave, warmPools);
     if (wall && Math.min(...f.p.map(p => p[1])) < 0.05) post.push(LAMPS ? footIn : foot);
@@ -213,6 +213,21 @@ module.exports = function Town3D(K, cam, EM) {
       if (q) s += `<path d="${P2(q)}" fill="${t < 0 ? '#2a2418' : '#e8e4d8'}" opacity="${f1(Math.abs(t) * 1.6 * 100) / 100}"/>`; }
     return s;
   }
+  // limewash over limewash: crisp-edged flakes of the older ochre wash showing through the newer white, the newer
+  // flaking off it, rain streaks run down from every sill and rail
+  function wash(x) {
+    if (x.pxm < 5) return ''; const r = rng((x.seed || 3) + 41); let s = '';
+    const n = Math.min(60, Math.round((x.umax - x.umin) * x.vmax * 2.2));
+    for (let i = 0; i < n; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, w = 0.06 + r() * 0.26, h = 0.04 + r() * 0.14, old = r() < 0.55;
+      const sh = Array.from({ length: 6 }, (_, k) => { const a = k / 6 * Math.PI * 2 + r() * 0.5, j = 0.4 + r() * 0.75; return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; });
+      const q = x.proj(sh, 0.002); if (!q) continue;
+      s += `<path d="${P2(q)}" fill="${old ? '#8a7048' : '#e8e2d2'}" opacity="${f1((old ? 0.16 : 0.12) + r() * 0.1)}"/>`;
+      if (!old && x.pxm > 14) { const lo = sh.filter(([, c]) => c < v); for (let k = 0; k < lo.length - 1; k++) s += x.line(lo[k][0], lo[k][1], lo[k + 1][0], lo[k + 1][1], 0.003, x.lw * 0.7, '#2a2216', 0.35); } }
+    for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v0 = 0.6 + r() * Math.max(0.3, x.vmax - 0.6), L = 0.5 + r() * 1.6, w = 0.03 + r() * 0.08;
+      const q = x.proj([[u - w, v0], [u + w, v0], [u + w * 0.4, v0 - L], [u - w * 0.4, v0 - L]], 0.002), a = x.P(u, v0, 0), b2 = x.P(u, v0 - L, 0);
+      if (q && a && b2) s += `<path d="${P2(q)}" fill="${lin(a[0], a[1], b2[0], b2[1], [[0, '#1e1a12', f1(0.25 + r() * 0.2)], [1, '#1e1a12', 0]])}"/>`; }
+    return s;
+  }
   // the light of a lantern or a doorway falling across a wall: a warm pool, strongest nearest the light
   function warmPools(x) {
     if (!WARM_LIGHTS.length || x.pxm < 4) return ''; let s = '';
@@ -234,9 +249,22 @@ module.exports = function Town3D(K, cam, EM) {
     for (let i = 0; i < 5; i++) { const u = x.umin + r() * (x.umax - x.umin), h = 0.4 + r() * 0.9, w = 0.5 + r() * 1.2;
       const q = x.proj([[u - w / 2, -0.1], [u + w / 2, -0.1], [u + w * 0.35, h * 0.7], [u + w * 0.1, h], [u - w * 0.2, h * 0.8], [u - w * 0.4, h * 0.5]], 0.005);
       const op = 0.12 + r() * 0.1; if (q) s += `<path d="${P2(q)}" fill="#3e3626" opacity="${f1(op)}"/>`; }
-    { const r = rng((x.seed || 3) + 6); if (x.pxm > 8 && x.pxm < 140 && r() < 0.7) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.5 + r() * Math.max(0.3, x.vmax - 2.2), w = 0.22 + r() * 0.3, h = 0.18 + r() * 0.22;
-      const jr = Array.from({ length: 14 }, () => 0.6 + r() * 0.55), sh = jr.map((j0, k) => { const a = k / 14 * Math.PI * 2, j = (j0 + jr[(k + 1) % 14] + jr[(k + 13) % 14]) / 3 * (0.92 + r() * 0.16); return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; }), q = x.proj(sh, 0.003), qi = x.proj(sh, -0.03);
-      if (q && qi) { s += `<path d="${P2(q)}" fill="#3a342e"/><path d="${P2(qi)}" fill="#4a4038"/>`; for (let k = -3; k <= 3; k++) s += x.line(u - w, v + k * h * 0.28, u + w, v + k * h * 0.28 + 0.01, -0.02, x.lw * 0.7, '#6a5034', 0.9); s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } } }
+    // where the plaster has come away: the daub behind it, and in the worst places the wattle itself, hazel rods
+    // woven through upright staves; the broken edge of the plaster lit along the bottom, shadowed along the top
+    { const r = rng((x.seed || 3) + 6); const n = x.pxm > 8 && x.pxm < 160 ? (r() < 0.75 ? 1 : 0) + (r() < 0.35 ? 1 : 0) : 0;
+      for (let i = 0; i < n; i++) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.6 + r() * Math.max(0.3, x.vmax - 1.8), w = 0.28 + r() * 0.38, h = 0.2 + r() * 0.3;
+        const sh = Array.from({ length: 16 }, (_, k) => { const a = k / 16 * Math.PI * 2, j = 0.62 + r() * 0.5; return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; });
+        const q = x.proj(sh, 0.003), qi = x.proj(sh.map(([a, c]) => [u + (a - u) * 0.72, v + (c - v) * 0.7]), -0.02); if (!q) continue;
+        s += `<path d="${P2(q)}" fill="#4a3a28"/>`;
+        if (qi && x.pxm > 18) { s += `<path d="${P2(qi)}" fill="#2a1e14"/>`; let wv = '';
+          for (let su = u - w; su <= u + w; su += 0.13) wv += x.line(su, v - h, su + 0.01, v + h, -0.025, Math.max(1, 0.03 * x.pxm), '#3a2a18');
+          for (let k = -3; k <= 3; k++) { const vv = v + k * 0.07; for (let su = u - w, m = 0; su < u + w; su += 0.13, m++) wv += x.line(su, vv + ((m + k) % 2 ? 0.012 : -0.012), su + 0.13, vv + ((m + k) % 2 ? -0.012 : 0.012), -0.022, Math.max(1, 0.034 * x.pxm), mix('#7a5a36', '#a88a5a', ((m * 7 + k * 3) % 5) / 5)); }
+          const cid = 'sp' + Math.floor(r() * 1e9); s += `<clipPath id="${cid}"><path d="${P2(qi)}"/></clipPath><g clip-path="url(#${cid})">${wv}</g><path d="${P2(qi)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; }
+        for (let k = 0; k < 6; k++) { const pu = u + (r() - 0.5) * w, pv = v + (r() - 0.5) * h; const pq = x.proj([[pu, pv], [pu + 0.03, pv + 0.01], [pu + 0.02, pv + 0.03]], -0.01); if (pq) s += `<path d="${P2(pq)}" fill="#6a5238"/>`; }
+        const lo = sh.filter(([, c]) => c < v), hi = sh.filter(([, c]) => c >= v);
+        for (let k = 0; k < lo.length - 1; k++) s += x.line(lo[k][0], lo[k][1], lo[k + 1][0], lo[k + 1][1], 0.006, x.lw * 1.2, '#e0d6c0', 0.55);
+        for (let k = 0; k < hi.length - 1; k++) s += x.line(hi[k][0], hi[k][1], hi[k + 1][0], hi[k + 1][1], 0.006, x.lw * 1.6, '#14100c', 0.6);
+        s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; } }
     { const r = rng((x.seed || 3) + 7); if (x.pxm > 14) for (let i = 0; i < 2; i++) { let u = x.umin + 0.5 + r() * (x.umax - x.umin - 1), v = 0.8 + r() * Math.max(0.5, x.vmax - 2);
       for (let k = 0; k < 4; k++) { const u2 = u + (r() - 0.5) * 0.3, v2 = v + 0.2 + r() * 0.25; s += x.line(u, v, u2, v2, 0.005, x.lw * 0.6, '#3a3226', 0.7); u = u2; v = v2; } } }
     return s;
@@ -517,15 +545,33 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.cart = (az, r) => {   // the hand-cart in its shafts, a mule between them, sacks on the bed
     const b = Building(az, r, 131), bed = M('#5a4430');
-    const plank = x => { let s2 = ''; for (let v = 0.1; v < x.vmax; v += 0.12) s2 += x.line(x.umin - 1, v, x.umax + 1, v, 0.003, x.lw * 0.6); return s2; };
-    unit(b, [box(-1.3, 1.0, 0.62, 0.72, -0.62, 0.62, bed, { top: [plank] }), box(-1.3, 1.0, 0.72, 1.05, -0.66, -0.6, bed, { front: [plank] }), box(-1.3, 1.0, 0.72, 1.05, 0.6, 0.66, bed, { back: [plank] }), box(-1.36, -1.3, 0.72, 1.05, -0.66, 0.66, bed, {})], []);
-    const wheel = zw => { const pts = Array.from({ length: 16 }, (_, k) => { const a = k / 16 * Math.PI * 2; return [-0.15 + Math.cos(a) * 0.55, 0.55 + Math.sin(a) * 0.55, zw]; });
-      return slab(pts, M('#4a3420'), [x => { const c = avg(x.poly2); let s2 = ''; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI; s2 += x.line(c[0] - Math.cos(a) * 0.5, c[1] - Math.sin(a) * 0.5, c[0] + Math.cos(a) * 0.5, c[1] + Math.sin(a) * 0.5, 0.01, x.lw * 0.9); }
-        const q = x.proj(Array.from({ length: 16 }, (_, k) => [c[0] + Math.cos(k / 16 * Math.PI * 2) * 0.44, c[1] + Math.sin(k / 16 * Math.PI * 2) * 0.44]), 0.01); return s2 + (q ? `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/>` : '') + x.line(c[0] - 0.06, c[1], c[0] + 0.06, c[1], 0.02, x.lw * 3, '#2a2a30'); }]); };
-    const wf = wheel(-0.7), wn = wheel(0.7); wf.slabEdge = false; wn.slabEdge = false; wf.n = [0, 0, -1]; wn.n = [0, 0, 1];
-    b.units.push({ c: [-0.15, 0.5, -0.7], bias: 0, draw: () => { const vis = dot(sub(camW, b.W(wf.p[0])), b.Wd(wf.n)) > 0; return drawFace(b, wf, !vis); } });
-    b.units.push({ c: [-0.15, 0.5, 0.7], bias: 0, draw: () => { const vis = dot(sub(camW, b.W(wn.p[0])), b.Wd(wn.n)) > 0; return drawFace(b, wn, !vis); } });
-    b.units.push({ c: [1.6, 0.8, 0], bias: -0.1, draw: () => { let s2 = ''; for (const z of [-0.42, 0.42]) { const a = b.W([0.9, 0.82, z]), l = lineW(a, b.W([2.55, 0.92, z])); s2 += seg(l, inkW(pxmAt(a)) * 2.6, '#3a2818') + seg(l, inkW(pxmAt(a)) * 1.0, '#6a5030'); } return s2; } });
+    // boards each their own tone, nailed at the ends, grain run along them; the bed lit by the stall behind
+    const plank = x => { let s2 = ''; const r = rng(Math.round((x.umin + 5) * 31 + x.vmax * 17)), base = x.col || '#5a4430';
+      for (let v = 0, k = 0; v < x.vmax - 0.01; v += 0.11, k++) { const t = (r() - 0.5) * 0.5, c = mix(base, t < 0 ? '#0a0604' : '#c8a070', Math.abs(t)), q = x.proj([[x.umin, v + 0.006], [x.umax, v + 0.006], [x.umax, Math.min(x.vmax, v + 0.104)], [x.umin, Math.min(x.vmax, v + 0.104)]], 0.002);
+        if (q) s2 += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.5)}" stroke-opacity="0.7"/>`;
+        s2 += x.line(x.umin + 0.1, v + 0.04 + r() * 0.03, x.umin + (x.umax - x.umin) * (0.3 + r() * 0.6), v + 0.05, 0.003, x.lw * 0.4, mix(c, '#000', 0.45), 0.6);
+        for (const u of [x.umin + 0.06, x.umax - 0.06]) { const pn = x.P(u, v + 0.055, 0.004); if (pn) s2 += `<circle cx="${f1(pn[0])}" cy="${f1(pn[1])}" r="${f1(Math.max(0.6, 0.012 * x.pxm))}" fill="#14100c"/>`; } }
+      return s2; };
+    unit(b, [box(-1.3, 1.0, 0.62, 0.72, -0.62, 0.62, bed, { top: [plank], front: [plank], back: [plank] }), box(-1.3, 1.0, 0.72, 1.05, -0.66, -0.6, bed, { front: [plank], top: [plank] }), box(-1.3, 1.0, 0.72, 1.05, 0.6, 0.66, bed, { back: [plank], top: [plank] }), box(-1.36, -1.3, 0.72, 1.05, -0.66, 0.66, bed, { left: [plank] })], []);
+    // the wheels: an iron tyre on a wooden felloe, ten spokes to a banded hub, the yard seen through them
+    const wheel = zw => () => {
+      const C = [-0.15, 0.55, zw], cw = b.W(C), pm = pxmAt(cw), lw = inkW(pm), farW = Math.hypot(...sub(cw, camW)) > Math.hypot(...sub(b.W([C[0], C[1], -zw]), camW));
+      const ringP = rad => { const a = []; for (let k = 0; k < 36; k++) { const t = k / 36 * Math.PI * 2, q = ptW(b.W([C[0] + Math.cos(t) * rad, C[1] + Math.sin(t) * rad, zw])); if (!q) return null; a.push(q); } return a; };
+      const o = ringP(0.55), m = ringP(0.5), i = ringP(0.43), h0 = ringP(0.1), h1 = ringP(0.12); if (!o || !m || !i || !h0) return '';
+      const dk = farW ? 0.45 : 0, wood = mix('#5e4228', '#05040a', 0.15 + dk), iron = mix('#34343c', '#05040a', 0.1 + dk);
+      const band = (A, B2, fill) => `<path d="${P2(A)} ${P2(B2.slice().reverse())}" fill="${fill}" fill-rule="evenodd" stroke="${INK}" stroke-width="${f1(lw)}"/>`;
+      let s2 = '';
+      for (let k = 0; k < 10; k++) { const t = k / 10 * Math.PI * 2 + 0.15, a1 = ptW(b.W([C[0] + Math.cos(t) * 0.11, C[1] + Math.sin(t) * 0.11, zw])), a2 = ptW(b.W([C[0] + Math.cos(t) * 0.45, C[1] + Math.sin(t) * 0.45, zw])); if (!a1 || !a2) continue;
+        const l = lineW(b.W([C[0] + Math.cos(t) * 0.11, C[1] + Math.sin(t) * 0.11, zw]), b.W([C[0] + Math.cos(t) * 0.45, C[1] + Math.sin(t) * 0.45, zw])); s2 += seg(l, 0.055 * pm + lw * 2, INK) + seg(l, 0.055 * pm, mix(wood, '#c8a878', Math.sin(t) > 0 ? 0.12 : 0)); }
+      s2 += band(m, i, wood) + band(o, m, iron);
+      const top = o.slice(4, 15); s2 += `<path d="M${top.map(q => f1(q[0]) + ' ' + f1(q[1])).join(' L')}" fill="none" stroke="${mix('#9aa8c8', '#05040a', dk)}" stroke-width="${f1(lw * 1.4)}" opacity="0.7"/>`;
+      s2 += `<path d="${P2(h1)}" fill="${iron}" stroke="${INK}" stroke-width="${f1(lw)}"/><path d="${P2(h0)}" fill="${mix(wood, '#000', 0.2)}" stroke="${INK}" stroke-width="${f1(lw * 0.8)}"/>`;
+      const ax = ptW(b.W([C[0], C[1], zw + Math.sign(zw) * 0.06])); if (ax) s2 += `<circle cx="${f1(ax[0])}" cy="${f1(ax[1])}" r="${f1(0.035 * pm)}" fill="${iron}" stroke="${INK}" stroke-width="${f1(lw * 0.8)}"/>`;
+      return s2; };
+    b.units.push({ c: [-0.15, 0.5, -0.72], bias: 0, draw: wheel(-0.72) });
+    b.units.push({ c: [-0.15, 0.5, 0.72], bias: 0, draw: wheel(0.72) });
+    // the shafts, each its own unit so the mule stands between them
+    for (const z of [-0.42, 0.42]) b.units.push({ c: [1.9, 0.86, z], bias: 0, draw: () => { const a = b.W([0.9, 0.82, z]), l = lineW(a, b.W([2.75, 0.94, z])); return seg(l, inkW(pxmAt(a)) * 2 + 0.075 * pxmAt(a), INK) + seg(l, 0.075 * pxmAt(a), '#6a4a2c') + seg(l, 0.02 * pxmAt(a), '#9a7a50'); } });
     return { b, extras: [['sack', [-0.8, 0.72, -0.1], 1, 0], ['sack', [-0.2, 0.72, 0.15], -1, 1], ['mule', [2.0, 0, 0.0], 1]] };
   };
   B.well = (az, r) => {
@@ -550,7 +596,7 @@ module.exports = function Town3D(K, cam, EM) {
     for (const u of b.units) for (const so of [...(u.parts || []), u.slabs || []]) for (const f of so) for (const p of f.p) { const w = b.W(p); pts.push([w[0] - MOON[0] / MOON[1] * w[1], w[2] - MOON[2] / MOON[1] * w[1]]); }
     if (pts.length < 3) return '';
     const q = projW(hull(pts).map(([x, z]) => [x, 0.02, z]));
-    return q ? `<path d="${P2(q)}" fill="#03040a" opacity="0.38" filter="${K.blur ? '' : ''}"/>` : '';
+    return q ? `<g filter="${K.blur(3.5)}"><path d="${P2(q)}" fill="#03040a" opacity="0.4"/></g>` : '';   // soft-edged: the moon is not a point
   }
-  return { mottle, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
+  return { mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
 };

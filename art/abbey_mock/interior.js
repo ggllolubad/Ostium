@@ -27,6 +27,7 @@ function frame(i) {
   const cam = camera(i);
   cam.lamps = [{ p: LAMP, k: 2.6 + 0.06 * Math.sin(cam.t * 2.1) }, { p: [-1.2, 1.25, 4.2], k: 0.7 }, { p: [2.6, 1.6, 4.2], k: 0.35 }];
   const K = Kit(5353, { W, H, HZ: cam.HZ, E: cam.E, FL });
+  CR.bind(K.S.DEFS, 'room');
   const EL = Elev(K);
   const T = Town3D(K, { ...cam, FL }, EL.EM);
   const { raw, mix, lin, rad, f1, INK } = K;
@@ -56,8 +57,8 @@ function frame(i) {
     return s; };
   // the walls: a stone dado to waist height (where the sacks and the boots go), old plaster above, a rail between
   const dado = sd => x => { let o = courses(sd, 0.3)(x); const q = x.proj([[x.umin - 1, 1.05], [x.umax + 1, 1.05], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0.001);
-    if (q) o += `<path d="${T.P2(q)}" fill="${x.col}"/>` + T.mottle(x) + T.stains(x); return o + x.line(x.umin - 1, 1.05, x.umax + 1, 1.05, 0.02, x.lw * 3, '#2a1c12'); };
-  const pl = M('#8a8274');
+    if (q) o += `<path d="${T.P2(q)}" fill="${x.col}"/>` + T.mottle(x) + T.wash(x) + T.stains(x); return o + x.line(x.umin - 1, 1.05, x.umax + 1, 1.05, 0.02, x.lw * 3, '#2a1c12'); };
+  const pl = M('#7a7064');
   const shell = [
     face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a3a2a'), [0, 1, 0], [boards, floorGrit]),
     face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [-RX, RH, RZ]], pl, [0, 0, -1], [dado(301), timber([-2.9, -1.0, 1.0, 2.9], [2.75], [[1.0, 0.1, 2.9, 2.7]]), door(-2.0, 1.0, 2.1, { shape: 'rect', leaves: 0, depth: 1.2, inner: (x, off) => { const q = x.proj([[-2.5, 0], [-1.5, 0], [-1.5, 2.1], [-2.5, 2.1]], off * 0.3); return q ? `<path d="${T.P2(q)}" fill="#0c0806" opacity="0.85"/>` : ''; } }),
@@ -68,9 +69,20 @@ function frame(i) {
     face([[-RX, RH, RZ], [RX, RH, RZ], [RX, RH, 0], [-RX, RH, 0]], M('#1a1410'), [0, -1, 0], [boards]),
   ];
   for (const f of shell) items.push({ d: 1000, draw: () => T.drawFace(b, f, false) });
-  // the moon through the side window: a pale shaft and its patch on the boards
-  { const d = [-0.72, -0.5, -0.12], pts = [[RX, 1.0, 3.75], [RX, 1.0, 4.65], [RX, 2.25, 4.65], [RX, 2.25, 3.75]].map(p => [p[0] + d[0] * p[1] / -d[1], 0.01, p[2] + d[2] * p[1] / -d[1]]);
-    items.push({ d: 999, draw: () => { const q = T.projW(pts), qb = T.projW([[RX, 1.0, 3.75], [RX, 2.25, 4.65], pts[2], pts[1]]); return (q ? `<path d="${T.P2(q)}" fill="#a8b8e0" opacity="0.22"/>` : '') + (qb ? `<path d="${T.P2(qb)}" fill="#a8b8e0" opacity="0.05"/>` : ''); } }); }
+  // the ceiling's boards only lit near the lantern; away from it they go up into the dark
+  items.push({ d: 999.5, draw: () => { const q = T.projW([[-RX, RH, RZ], [RX, RH, RZ], [RX, RH, 0.3], [-RX, RH, 0.3]]), c = T.ptW([LAMP[0], RH, LAMP[2]]); if (!q || !c) return '';
+    return `<path d="${T.P2(q)}" fill="${rad(c[0], c[1], 700, [[0.12, '#05040a', 0], [0.55, '#05040a', 0.45], [1, '#05040a', 0.75]])}"/>`; } });
+  // the moon through the side window: a pale shaft, its patch on the boards, the dust turning in it
+  { const d = [-0.72, -0.5, -0.12], win = [[RX, 1.0, 3.75], [RX, 1.0, 4.65], [RX, 2.25, 4.65], [RX, 2.25, 3.75]], pts = win.map(p => [p[0] + d[0] * p[1] / -d[1], 0.01, p[2] + d[2] * p[1] / -d[1]]);
+    items.push({ d: 999, draw: () => { const q = T.projW(pts); return q ? `<g filter="${K.blur(2)}"><path d="${T.P2(q)}" fill="#a8b8e0" opacity="0.26"/></g>` : ''; } });
+    items.push({ d: 4.2, draw: () => { const wq = win.map(T.ptW), fq = pts.map(T.ptW); if (wq.some(v => !v) || fq.some(v => !v)) return '';
+      const all = [...wq, ...fq], cx0 = all.reduce((a2, v) => a2 + v[0], 0) / 8, cy0 = all.reduce((a2, v) => a2 + v[1], 0) / 8, hull = all.slice().sort((p1, p2) => Math.atan2(p1[1] - cy0, p1[0] - cx0) - Math.atan2(p2[1] - cy0, p2[0] - cx0));
+      const wc = [(wq[0][0] + wq[2][0]) / 2, (wq[0][1] + wq[2][1]) / 2], fc = [(fq[0][0] + fq[2][0]) / 2, (fq[0][1] + fq[2][1]) / 2];
+      let o = `<g filter="${K.blur(9)}"><path d="M${hull.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="${lin(wc[0], wc[1], fc[0], fc[1], [[0, '#b8c8f0', 0.34], [1, '#b8c8f0', 0.08]])}"/></g>`;
+      for (let k = 0; k < 9; k++) { const t = (k + 0.5) / 9, a2 = [wq[0][0] + (wq[3][0] - wq[0][0]) * t, wq[0][1] + (wq[3][1] - wq[0][1]) * t], b3 = [fq[0][0] + (fq[3][0] - fq[0][0]) * t, fq[0][1] + (fq[3][1] - fq[0][1]) * t];
+        o += `<path d="M${f1(a2[0])} ${f1(a2[1])} L${f1(b3[0])} ${f1(b3[1])}" stroke="#dce6ff" stroke-width="${f1(1 + (k % 3))}" opacity="${f1(0.06 + (k % 2) * 0.05)}"/>`; }   // rays through the panes
+      const r = rng(17); for (let k = 0; k < 30; k++) { const t = r(), j = r(), p = [wc[0] + (fc[0] - wc[0]) * t + (j - 0.5) * 120 * (1 - t * 0.3), wc[1] + (fc[1] - wc[1]) * t + Math.sin(cam.t * 0.6 + k) * 4]; o += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.5 + r())}" fill="#dce6ff" opacity="${f1(0.2 + r() * 0.4)}"/>`; }
+      return o; } }); }
   // ---- beams across the room and the posts in the back corners
   for (const z of [2.1, 3.45, 5.2]) unit(b, [box(-RX, RX, RH - 0.28, RH, z - 0.14, z + 0.14, mats.timber, { front: [x => x.line(x.umin, 0.08, x.umax, 0.1, 0.005, x.lw * 0.6, '#1a120a')] })], [], { bias: 20 });
   for (const x0 of [-RX, RX - 0.24]) unit(b, [box(x0, x0 + 0.24, 0, RH, RZ - 0.24, RZ, mats.timber, {})], [], { bias: 20 });
@@ -131,8 +143,8 @@ function frame(i) {
   // Brother Fenn behind the counter
   // Brother Fenn behind the counter: his body hidden below the counter's far edge (he stands behind it), his forearms
   // and hands laid over its top
-  if (KBODY) { const p3 = [0.95, 0, 4.8], c = T.toC(p3); items.push({ d: dist(p3), draw: () => {
-    const p = T.ptW(p3), sc = FL / c[2] / 338; if (!p) return '';
+  if (KBODY) { const p3 = [0.95, 0, 4.74], c = T.toC(p3); items.push({ d: dist(p3), draw: () => {
+    const p = T.ptW(p3), sc = FL / c[2] / 325; if (!p) return '';
     const e0 = T.ptW([CX0 - 0.06, CHT + 0.06, CZ1 + 0.04]), e1 = T.ptW([CX1 + 0.06, CHT + 0.06, CZ1 + 0.04]), im = (h) => `<image href="${h}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>`;
     let clip = '';
     if (e0 && e1) { const k = (e1[1] - e0[1]) / (e1[0] - e0[0]), yl = e0[1] + k * (-2000 - e0[0]), yr = e0[1] + k * (W + 2000 - e0[0]), id = K.id('fb');
@@ -150,7 +162,9 @@ function frame(i) {
   for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());
   // dust in the lamp light, the corners falling into dark, the cut from black
   { const p = T.ptW(LAMP), r = rng(3); if (p) for (let k = 0; k < 40; k++) { const a = r() * Math.PI * 2, d = Math.pow(r(), 0.6) * 260, y = ((r() * 300 + cam.t * (6 + r() * 8)) % 300) - 150; raw(`<circle cx="${f1(p[0] + Math.cos(a) * d)}" cy="${f1(p[1] + y + Math.sin(a) * 60)}" r="${f1(0.6 + r() * 1.2)}" fill="#ffe0b0" opacity="${f1(0.2 + r() * 0.4)}"/>`); } }
-  raw(`<rect width="${W}" height="${H}" fill="${rad(W / 2, H * 0.48, W * 0.7, [[0.5, '#000', 0], [1, '#05040a', 0.75]])}"/>`);
+  { const p = T.ptW(LAMP), c0 = T.ptW([CX0 + 0.2, CHT, CZ0 + 0.2]), c1 = T.ptW([CX1 - 0.2, CHT, CZ0 + 0.2]); if (p && c0 && c1)
+    raw(`<g filter="${K.blur(14)}" style="mix-blend-mode:screen"><path d="M${f1(p[0] - 14)} ${f1(p[1])} L${f1(p[0] + 14)} ${f1(p[1])} L${f1(c1[0])} ${f1(c1[1])} L${f1(c0[0])} ${f1(c0[1])} Z" fill="${lin(p[0], p[1], p[0], c0[1], [[0, '#ffc070', 0.22], [1, '#ffc070', 0.02]])}"/></g>`); }
+  { const p = T.ptW(LAMP) || [W / 2, H * 0.4]; raw(`<rect width="${W}" height="${H}" fill="${rad(p[0], p[1] + 140, W * 0.78, [[0.3, '#05040a', 0], [0.75, '#05040a', 0.35], [1, '#05040a', 0.8]])}"/>`); }
   if (cam.fadeIn > 0) raw(`<rect width="${W}" height="${H}" fill="#000" opacity="${f1(cam.fadeIn * 100) / 100}"/>`);
   return K;
 }

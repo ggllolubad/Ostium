@@ -64,6 +64,7 @@ function frame(shot, i, extra = {}) {
   const cam = Object.assign(camera(shot, i), extra), { cx, cz, E, HZ, th } = cam, TT = cam.t || 0;
   W = cam.W || 1600; H = cam.H || 1000; FL = cam.FL || 760;
   const K = Kit(7373, { W, H, HZ, E, FL });
+  CR.bind(K.S.DEFS, 'yard');   // the props and animals as figure-kit sprites, each embedded once in this frame's defs
   const EL = Elev(K);
   const { mix, lin, rad, blur, f1, INK } = K;
   // the hover mask (pano.py --mask): every building flat in its own colour, everything else black
