@@ -746,8 +746,7 @@ func _hover(p: Vector2) -> void:
 			lab = s.label
 			break
 	if hit != hover_id:
-		if hit != "":
-			Sfx.play("hub.hero.hover" if hit.begins_with("hero_") or hit.begins_with("company") else "hub.building.hover")
+		# silent, like every plain button (Cole, 2026-12-04: the hiss over the shop doors)
 		for s in spots:
 			if s.outline:
 				s.outline.visible = s.id == hit
@@ -1113,7 +1112,6 @@ func _title_item(text: String, pos: Vector2, cb: Callable, fs := 30, lead := fal
 	b.add_child(lz)
 	var rest := lz.position
 	b.mouse_entered.connect(func():
-		Sfx.play("ui.hover")
 		var tw := lz.create_tween().set_parallel(true)
 		tw.tween_property(lz, "modulate:a", 1.0, 0.14)
 		tw.tween_property(lz, "position:x", rest.x + (-6.0 if right else 6.0), 0.14))

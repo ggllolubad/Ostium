@@ -14653,9 +14653,7 @@
    "bus": "UI",
    "desc": "hovering a building in the garth (outline appears)",
    "tier": 1,
-   "files": [
-    "hub/building/hover/hover_01.wav"
-   ],
+   "files": [],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14664,7 +14662,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.08,
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "5e571d03a0"
   },
   "hub.building.enter": {
@@ -14906,9 +14904,7 @@
    "bus": "UI",
    "desc": "hovering a hero in the garth",
    "tier": 2,
-   "files": [
-    "hub/hero/hover/hover_02.wav"
-   ],
+   "files": [],
    "vol_db": 0.0,
    "pitch": [
     0.96,
@@ -14918,7 +14914,7 @@
    "max_poly": 4,
    "cooldown": 0.08,
    "fallback": "hub.building.hover",
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "ff5c40b830"
   },
   "hub.building.exit": {

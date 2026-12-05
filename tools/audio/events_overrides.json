@@ -55,6 +55,14 @@
   },
   "element.volatile": {
    "desc": "Volatile course lands (crackle) (not played since 2026-12-04: a Volatile course reacts at once or settles Stable)"
+  },
+  "hub.building.hover": {
+   "files": [],
+   "status": "removed"
+  },
+  "hub.hero.hover": {
+   "files": [],
+   "status": "removed"
   }
  },
  "worlds": {},
