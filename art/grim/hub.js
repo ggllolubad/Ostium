@@ -164,7 +164,11 @@ for (const [k, d] of Object.entries(DOORS)) {
   // mode the doorway stays clear for the world drawn behind it
   a.raw(`<clipPath id="fo${k}"><path d="${framePath} ${ap}" clip-rule="evenodd"/></clipPath><g clip-path="url(#fo${k})">`);
   a.raw(`<clipPath id="fr${k}"><path d="${framePath}"/></clipPath><g clip-path="url(#fr${k})">` + require('./surfaces').masonry(a, R, 6, 0, 234, DH, d.frame, { course: 22, block: 40, streaks: 4, ink: 0.8 }) + `</g>`);
-  a.shape({ d: framePath, fill: 'rgba(0,0,0,0)', depth: 26, mottle: 0, hatch: 70, hlOp: 0.15, decals: a.stain(60, 300, 24, G.black, 0.5) + a.stain(180, 120, 18, G.black, 0.4) + (d.arch === 'roots' ? Array.from({ length: 8 }, () => `<path d="M${f(10 + R() * 220)} 10 C${f(R() * 240)} 100 ${f(R() * 240)} 200 ${f(10 + R() * 220)} ${DH}" stroke="#1a140c" stroke-width="${f(4 + R() * 6)}" fill="none"/>`).join('') : '') });
+  a.shape({ d: framePath, fill: 'rgba(0,0,0,0)', depth: 26, mottle: 0, hatch: 70, hlOp: 0.15, decals: a.stain(60, 300, 24, G.black, 0.5) + a.stain(180, 120, 18, G.black, 0.4) });
+  // the mire's roots grip the frame: solid, inked and lit, not shadows under the hatching (2026-12-04: they read as a
+  // translucent smear over the top of the door)
+  if (d.arch === 'roots') a.raw(Array.from({ length: 6 }, () => { const w = 4 + R() * 5, rp = `M${f(14 + R() * 212)} 12 C${f(R() * 240)} 100 ${f(R() * 240)} 200 ${f(14 + R() * 212)} ${DH}`;
+    return `<path d="${rp}" stroke="${INK}" stroke-width="${f(w + 2.4)}" fill="none" stroke-linecap="round"/><path d="${rp}" stroke="#4a3a26" stroke-width="${f(w)}" fill="none" stroke-linecap="round"/><path d="${rp}" stroke="#7a6444" stroke-width="${f(w * 0.25)}" fill="none" transform="translate(-${f(w * 0.25)} 0)" opacity="0.8"/>`; }).join(''));
   if (d.arch === 'dolmen') a.shape({ d: 'M4 20 L236 26 L232 60 L8 56 Z', fill: light(d.frame, 0.1), depth: 12, mottle: 0.8, hatch: 70 });
   // the world's light on the stone round the opening: the frame warms toward the doorway (2026-12-04)
   a.raw(`<clipPath id="lf${k}"><path d="${framePath}"/></clipPath><g clip-path="url(#lf${k})">` + a.glow(120, 250, 130, vcol, 0.32) + `</g>`);
@@ -209,8 +213,24 @@ for (const [k, d] of Object.entries(DOORS)) {
     a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.25"/></g>`);
   }
   // a half-open door leaf hinged on the left: planks, iron straps, studs, a ring pull; its edge catching the light
-  a.raw(require('./surfaces').leaf(a, R, [[op[0], op[3]], [op[0], op[1] + 40], [op[0] + 46, op[1] + 56], [op[0] + 46, op[3] - 6]], op[0], op[0] + 46, [op[1] + 90, op[3] - 70], d.arch === 'square' ? '#4a3a28' : '#3a2e22') + `<circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="${INK}" stroke-width="3.4"/><circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="#6a6660" stroke-width="1.8"/>`);
-  a.raw(`<path d="M${op[0] + 46} ${op[1] + 58} L${op[0] + 46} ${op[3] - 7}" stroke="${vcol}" stroke-width="2.4" opacity="0.7"/>`);
+  // the leaf is the doorway's own shape swung open on the left jamb (2026-12-04, like the crypt door): the closed door's
+  // outline (jambs and, for arched doors, the arched head) foreshortened to LW wide, its free edge a little shorter as it
+  // swings away; square doors keep their flat head
+  const LW = 46, lcy = (op[1] + op[3]) / 2;
+  const swing = ([x, y]) => { const t = (x - op[0]) / (op[2] - op[0]); return [op[0] + t * LW, lcy + (y - lcy) * (1 - 0.1 * t)]; };
+  const headCurve = archCurve(d.arch === 'broken' ? 'round' : d.arch, op[0], op[1], op[2]);
+  const leafPts = headCurve.length
+    ? [[op[0], op[3]]].concat(headCurve.map(swing)).concat([swing([op[2], op[3]])])
+    : [[op[0], op[3]], [op[0], op[1] + 40], [op[0] + 46, op[1] + 56], [op[0] + 46, op[3] - 6]];
+  const leafTop = Math.min(...leafPts.map(p => p[1]));
+  // the leaf swings inward, so the arch's soffit hides whatever of its head rises above the opening: it is drawn inside
+  // the doorway only (2026-12-04: drawn over the ring stones it read as pasted on)
+  const openY = (x) => { if (!headCurve.length) return op[1]; for (let i = 1; i < headCurve.length; i++) { const [x0, y0] = headCurve[i - 1], [x1, y1] = headCurve[i]; if (x >= x0 && x <= x1) return y0 + (y1 - y0) * (x - x0) / Math.max(1e-6, x1 - x0); } return headCurve[0][1]; };
+  const strapTop = Math.max(leafTop + 34, openY(op[0] + 1) + 14, op[1] + 90);
+  a.raw(`<clipPath id="lc${k}"><path d="${poly(leafPts)}"/></clipPath><g clip-path="url(#${id})">`);
+  a.raw(`<g clip-path="url(#lc${k})">` + require('./surfaces').leaf(a, R, leafPts, op[0], op[0] + LW, [strapTop, op[3] - 70], d.arch === 'square' ? '#4a3a28' : '#3a2e22') + `</g><path d="${poly(leafPts)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></g><circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="${INK}" stroke-width="3.4"/><circle cx="${op[0] + 36}" cy="${(op[1] + op[3]) / 2 + 20}" r="7" fill="none" stroke="#6a6660" stroke-width="1.8"/>`);
+  { const fe = leafPts.filter(p => p[0] > op[0] + LW - 0.5); const ft = Math.max(Math.min(...fe.map(p => p[1])), openY(op[0] + LW) + 3), fb = Math.max(...fe.map(p => p[1]));   // the free edge, lit by the world
+    a.raw(`<path d="M${op[0] + LW} ${f(ft + 2)} L${op[0] + LW} ${f(fb - 1)}" stroke="${vcol}" stroke-width="2.4" opacity="0.7"/>`); }
   a.raw(`<path d="${ap}" fill="none" stroke="${INK}" stroke-width="3"/>`);
   d.trim(a, D, R);
   // the plaque with the pair's sigils, below the church's arch and over the trims that hang behind it
