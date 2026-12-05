@@ -127,21 +127,24 @@ function archRing(a, R, pts, depth, col, nStones = 11) {
   if (pts.length < 3) return '';
   const N = pts.length - 1, out = [];
   const cx = (pts[0][0] + pts[N][0]) / 2, cy = Math.max(pts[0][1], pts[N][1]);
-  const off = (p, d) => { const dx = p[0] - cx, dy = p[1] - (cy + 30), L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * d, p[1] + dy / L * d]; };
+  const off = (p, d) => { const dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1; return [p[0] + dx / L * d, p[1] + dy / L * d]; };
   for (let i = 0; i < nStones; i++) {
     const i0 = Math.round(N * i / nStones), i1 = Math.round(N * (i + 1) / nStones), key = i === Math.floor(nStones / 2);
     const inner = pts.slice(i0, i1 + 1), outer = inner.map(p => off(p, key ? depth + 7 : depth)).reverse();
     const poly_ = inner.concat(outer).map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
-    const shade = mix(col, R() < 0.5 ? '#d8cbb0' : '#1a1410', 0.08 + R() * 0.16 + (key ? 0.12 : 0));
-    out.push(`<polygon points="${poly_}" fill="${shade}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`);
+    const shade = mix(col, i % 2 ? '#d8cbb0' : '#1a1410', 0.18 + R() * 0.2 + (key ? 0.12 : 0));
+    out.push(`<polygon points="${poly_}" fill="${shade}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`);
     out.push(`<polygon points="${poly_}" fill="url(#mottleH)" opacity="0.35"/>`);
     const a0 = inner[0], b0 = off(a0, key ? depth + 7 : depth);   // a lit chamfer on each stone's upper joint
-    out.push(`<path d="M${a0[0].toFixed(1)} ${a0[1].toFixed(1)} L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}" stroke="#fff4dc" stroke-width="1" opacity="0.22"/>`);
+    out.push(`<path d="M${a0[0].toFixed(1)} ${a0[1].toFixed(1)} L${b0[0].toFixed(1)} ${b0[1].toFixed(1)}" stroke="#fff4dc" stroke-width="1.4" opacity="0.45"/>`);
     if (key) {   // the keystone's carved boss: a small door, the order's own sign
       const m = inner[Math.floor(inner.length / 2)], o = off(m, depth * 0.55);
       out.push(`<path d="M${(o[0] - 3.5).toFixed(1)} ${(o[1] + 5).toFixed(1)} L${(o[0] - 3.5).toFixed(1)} ${(o[1] - 1).toFixed(1)} A3.5 3.5 0 0 1 ${(o[0] + 3.5).toFixed(1)} ${(o[1] - 1).toFixed(1)} L${(o[0] + 3.5).toFixed(1)} ${(o[1] + 5).toFixed(1)} Z" fill="#14100c" opacity="0.8"/>`);
     }
   }
+  // a dark line along the ring's outside, so it stands off the church's own arch above
+  const rim = pts.map(p => off(p, depth + 1.5)).map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
+  out.push(`<polyline points="${rim}" fill="none" stroke="#0e0a07" stroke-width="3" opacity="0.5"/>`);
   return out.join('');
 }
 const LIVE = !process.argv.includes('--baked');   // --baked: the old still view, painted into the door
@@ -173,7 +176,7 @@ for (const [k, d] of Object.entries(DOORS)) {
   a.raw(`</g>`);
   // the arch: a ring of wedge stones with a keystone over curved heads; a lintel with a carved edge over square ones
   const curve = archCurve(d.arch, op[0], op[1], op[2]);
-  if (curve.length) a.raw(archRing(a, R, curve, 15, d.frame, d.arch === 'pointed' ? 13 : 11));
+  if (curve.length) a.raw(archRing(a, R, curve, 19, d.frame, d.arch === 'pointed' ? 13 : 11));
   else if (d.arch === 'square') {
     a.shape({ d: `M${op[0] - 18} ${op[1] - 22} L${op[2] + 18} ${op[1] - 22} L${op[2] + 18} ${op[1] + 2} L${op[0] - 18} ${op[1] + 2} Z`, fill: light(d.frame, 0.06), depth: 8, mottle: 0.7, hatch: 70, ink: 1.4 });
     a.raw(`<path d="M${op[0] - 12} ${op[1] - 4} L${op[2] + 12} ${op[1] - 4}" stroke="${INK}" stroke-width="0.9" stroke-dasharray="6 4" opacity="0.6"/>`);
@@ -186,11 +189,11 @@ for (const [k, d] of Object.entries(DOORS)) {
     // the opening is left open: the game draws the world behind the door art (scripts/door_vista.gd), a living, slowly
     // moving room of that world that changes now and then; only what sits in the doorway itself is drawn here, as
     // translucent layers over it: the depth falling to dark at the edges and floor, the wall's thickness, the arch's shadow
-    a.raw(`<radialGradient id="vg${k}" cx="0.5" cy="0.42" r="0.62"><stop offset="0.5" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.6"/></radialGradient><rect x="${op[0]}" y="${op[1] - 14}" width="${op[2] - op[0]}" height="${op[3] - op[1] + 14}" fill="url(#vg${k})"/>`);
-    a.raw(`<linearGradient id="fl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.72" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.5"/></linearGradient><rect x="${op[0]}" y="${op[1]}" width="${op[2] - op[0]}" height="${op[3] - op[1]}" fill="url(#fl${k})"/>`);
-    a.raw(`<path d="${ap}" fill="none" stroke="#0e0a07" stroke-width="16" opacity="0.75"/><path d="${ap}" fill="none" stroke="${vcol}" stroke-width="3" opacity="0.35" transform="translate(-4 0)"/>`);
-    a.raw(`<linearGradient id="top${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="0.25" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="${op[1] - 14}" width="${DW}" height="${op[3] - op[1] + 14}" fill="url(#top${k})"/>`);
-    a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.1"/></g>`);
+    a.raw(`<radialGradient id="vg${k}" cx="0.5" cy="0.42" r="0.62"><stop offset="0.65" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.3"/></radialGradient><rect x="${op[0]}" y="${op[1] - 14}" width="${op[2] - op[0]}" height="${op[3] - op[1] + 14}" fill="url(#vg${k})"/>`);
+    a.raw(`<linearGradient id="fl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0.82" stop-color="#080605" stop-opacity="0"/><stop offset="1" stop-color="#080605" stop-opacity="0.3"/></linearGradient><rect x="${op[0]}" y="${op[1]}" width="${op[2] - op[0]}" height="${op[3] - op[1]}" fill="url(#fl${k})"/>`);
+    a.raw(`<path d="${ap}" fill="none" stroke="#0e0a07" stroke-width="10" opacity="0.6"/><path d="${ap}" fill="none" stroke="${vcol}" stroke-width="3" opacity="0.35" transform="translate(-4 0)"/>`);
+    a.raw(`<linearGradient id="top${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.4"/><stop offset="0.15" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="${op[1] - 14}" width="${DW}" height="${op[3] - op[1] + 14}" fill="url(#top${k})"/>`);
+    a.raw(`<path d="${ap}" fill="${a.hatchPat(30, 3, 0.5)}" opacity="0.05"/></g>`);
   } else if (fs.existsSync(vfile)) {
     // the view through: the world's own room painting (art/grim/door_vistas.py), the wall's thickness round it
     const b64 = fs.readFileSync(vfile).toString('base64');

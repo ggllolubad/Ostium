@@ -368,7 +368,9 @@ func show_hub() -> void:
 		# (2026-12-04: a gold glow alone vanished on the gold-stone doors)
 		if open and not chosen:
 			tr.modulate = Color(0.74, 0.71, 0.68)
-			vista.modulate = Color(0.74, 0.71, 0.68)
+			vista.modulate = Color(0.66, 0.64, 0.62)
+		if chosen:
+			vista.modulate = Color(1.12, 1.1, 1.05)
 		if not open:
 			tr.modulate = Color(0.55, 0.52, 0.5)
 			vista.modulate = Color(0.45, 0.43, 0.42)

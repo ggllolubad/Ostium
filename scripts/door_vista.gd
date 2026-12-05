@@ -10,7 +10,7 @@ extends Control
 const HOLD_MIN := 9.0     # seconds a room is held before the next, at random within these
 const HOLD_MAX := 15.0
 const FADE := 1.6
-const ZOOM := 1.14        # the painting a little larger than the doorway, so it can drift
+const ZOOM := 1.04        # the painting a little larger than the doorway, so it can drift
 const FOG := preload("res://shaders/door_fog.gdshader")
 static var _noise: NoiseTexture2D
 static var _light := {}
@@ -71,7 +71,7 @@ func _room(r: String, alpha: float) -> TextureRect:
 	var s := size.y * ZOOM / 360.0
 	t.size = Vector2(t.texture.get_width() * s, size.y * ZOOM)
 	t.position.y = -size.y * (ZOOM - 1.0) * 0.6
-	t.modulate.a = alpha
+	t.modulate = Color(1.1, 1.06, 1.0, alpha)
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(t)
 	move_child(t, 1)   # over the dark ground, under the haze and the weather
@@ -81,8 +81,8 @@ func _room(r: String, alpha: float) -> TextureRect:
 ## A slow walk across the room's painting, from one side of its middle to the other and back, never resting.
 func _drift(t: TextureRect) -> void:
 	var span := t.size.x
-	var a := -(span * randf_range(0.30, 0.42) - size.x / 2.0)
-	var b := -(span * randf_range(0.58, 0.70) - size.x / 2.0)
+	var a := -(span * randf_range(0.40, 0.46) - size.x / 2.0)   # the middle of the painting stays in the doorway
+	var b := -(span * randf_range(0.54, 0.60) - size.x / 2.0)
 	if randf() < 0.5:
 		var c := a
 		a = b
@@ -126,7 +126,8 @@ func _haze() -> void:
 	m.shader = FOG
 	m.set_shader_parameter("noise", _noise)
 	var col := Color(String(_light.get(world, "#c8c0b0")))
-	m.set_shader_parameter("tint", Color(col.r, col.g, col.b, 0.3 if world == "baths" else 0.15))
+	col = Color.from_hsv(col.h, minf(col.s * 2.5, 0.6), col.v)   # the world's light, not a grey average of it
+	m.set_shader_parameter("tint", Color(col.r, col.g, col.b, 0.18 if world == "baths" else 0.08))
 	m.set_shader_parameter("speed", randf_range(0.010, 0.018))
 	m.set_shader_parameter("seed", randf() * 10.0)
 	fog.material = m
@@ -191,9 +192,9 @@ func _lightning() -> void:
 		if not is_inside_tree():
 			return
 		var tw := fl.create_tween()
-		tw.tween_property(fl, "modulate:a", 0.55, 0.04)
-		tw.tween_property(fl, "modulate:a", 0.1, 0.08)
-		tw.tween_property(fl, "modulate:a", 0.4, 0.05)
+		tw.tween_property(fl, "modulate:a", 0.28, 0.04)
+		tw.tween_property(fl, "modulate:a", 0.05, 0.08)
+		tw.tween_property(fl, "modulate:a", 0.2, 0.05)
 		tw.tween_property(fl, "modulate:a", 0.0, 0.45)
 		get_tree().create_timer(randf_range(4.0, 11.0)).timeout.connect(func(): again.call(again))
 	get_tree().create_timer(randf_range(1.0, 6.0)).timeout.connect(func(): strike.call(strike))
