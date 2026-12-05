@@ -48,10 +48,35 @@ raw(`<path d="${P(outer)}" fill="${lin(CX - dw - 22, 0, CX + dw + 22, 0, [[0, '#
 { const o = K.pointed(CX, dSpr, dw + 22, dApex - 26), n = K.pointed(CX, dSpr, dw, dApex); raw(K.ring(o, n, 15, (x, y, k) => mix(k % 2 ? '#5a4440' : '#6e5650', '#ffb070', 0.25))); }
 for (const sd of [-1, 1]) for (let y = dSpr + 10; y < H; y += 26) raw(cel([[CX + sd * dw, y], [CX + sd * (dw + 22), y + 2], [CX + sd * (dw + 22), y + 24], [CX + sd * dw, y + 24]], { Z: 3, fill: mix('#5a4440', '#ffb070', 0.2), band: 2 }));
 raw(`<path d="${P(inner)}" fill="${rad(CX, CY + 20, 160, [[0, '#ffffff'], [0.4, '#fff6dc'], [1, '#ffd890']])}"/>`);
-// the leaves thrown open, blown back by the light
-for (const sd of [-1, 1]) { const xj = CX + sd * dw, xg = CX + sd * (dw - 30);
-  raw(cel([[xj, dApex + 40], [xg, dApex + 64], [xg, H], [xj, H]], { Z: 3, fill: '#2a1a10', band: 2 }));
-  raw(line([xg, dApex + 64], [xg, H], 2.4, '#fff0c8', 0.9)); }
+// the leaves, swung inward on their hinges (Cole, 2026-12-05: so it reads as a door): each is half the closed door,
+// its arched head and all, turned away from us into the light, foreshortened, its far (free) edge shorter for the
+// distance; planks, iron straps and a ring pull on its outer face, which is in its own shadow, and the light catching
+// its edge and spilling past it
+{ const LW = 50, cyD = (dApex + dFoot) / 2, half = K.pointed(CX, dSpr, dw, dApex);
+  const n = (half.length - 1) / 2;
+  for (const sd of [-1, 1]) {
+    const xj = CX + sd * dw;
+    const sw = ([x, y]) => { const t = Math.abs(x - xj) / dw; return [xj - sd * t * LW, cyD + (y - cyD) * (1 - 0.16 * t)]; };
+    const head = (sd < 0 ? half.slice(0, n + 1) : half.slice(n).reverse()).map(sw);   // jamb springing -> crown, swung
+    const leaf = [[xj, dFoot + 20], ...head, sw([CX, dFoot + 20])];
+    const fx = xj - sd * LW;
+    raw(`<path d="${P(leaf)}" fill="${lin(xj, 0, fx, 0, [[0, '#3a2414'], [0.7, '#24160c'], [1, '#1a0f08']])}" stroke="${INK}" stroke-width="2"/>`);
+    raw(`<path d="${P(leaf)}" fill="url(#mottle)" opacity="0.5"/>`);
+    raw(`<path d="${P(leaf)}" fill="${K.S.hatchA(3)}" opacity="0.35"/>`);
+    // planks: seams running up the leaf, closer together as it turns away
+    for (const t of [0.22, 0.42, 0.6, 0.76, 0.9]) { const top = sw([xj - sd * 0 + (CX - xj) * t, K.pointed(CX, dSpr, dw, dApex).reduce((m, p) => Math.abs(p[0] - (xj + (CX - xj) * t)) < Math.abs(m[0] - (xj + (CX - xj) * t)) ? p : m)[1]]);
+      raw(line([top[0], top[1] + 4], sw([xj + (CX - xj) * t, dFoot + 20]), 1.1, INK, 0.75)); }
+    // iron straps across it, nailed
+    for (const y of [dSpr + 20, dSpr + 150]) { const a = sw([xj, y]), b = sw([CX, y]);
+      raw(`<path d="M${f1(a[0])} ${f1(a[1] - 5)} L${f1(b[0])} ${f1(b[1] - 4)} L${f1(b[0])} ${f1(b[1] + 4)} L${f1(a[0])} ${f1(a[1] + 6)} Z" fill="#2a2a30" stroke="${INK}" stroke-width="1.2"/>`);
+      for (let k = 1; k < 5; k++) { const p = sw([xj + (CX - xj) * k / 5, y]); raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="1.4" fill="#8a8a90"/>`); } }
+    // the ring pull
+    { const p = sw([xj + (CX - xj) * 0.82, dSpr + 90]); raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="3" ry="6" fill="none" stroke="${INK}" stroke-width="3"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="3" ry="6" fill="none" stroke="#8a8a90" stroke-width="1.4"/>`); }
+    // the free edge: the board's thickness, blazing, and the light spilling round it
+    const ft = head[head.length - 1];
+    raw(`<path d="M${f1(fx)} ${f1(ft[1] + 2)} L${f1(fx)} ${H}" stroke="#fff4d8" stroke-width="3.4"/>`);
+    raw(glow(fx - sd * 6, (ft[1] + H) / 2, 14, (H - ft[1]) / 2, '#fff0c0', 0.5));
+  } }
 raw(K.rays(CX, CY + 10, 0, Math.PI * 2, 40, 560, '#fff4d0', 0.1));
 
 // shards of stone and embers whirling with them
