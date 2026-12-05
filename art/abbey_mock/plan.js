@@ -36,8 +36,8 @@ const LAYOUTS = {
     main: [[0, -30], [0, -10], [0, 4], [0, 17]] },
   C: { title: 'C. The green', blurb: 'A rough oval round a village green, the player on the path across it. The west side a run of shopfronts along a straight stretch of wall (smithy, almonry, cellarium), each a step forward or back; the east side looser, houses angled to the paths, gardens before them; an old oak and the well on the green, off the middle; a pond by the scriptorium. A track runs round the green; the doors come off it.',
     ring: [['church', 2, 20, -2], ['sacristy', 34, 16.6, -18], ['scriptorium', -40, 17.4, 8], ['chapter', 70, 17.4, 18], ['guesthouse', 104, 14.4, -20], ['infirmarium', 142, 18.6, 6], ['smithy', -136, 17.6, 18], ['almonry', -108, 15.4, 4], ['cellarium', -76, 17.2, -12]],
-    wall: [[0, 34], [35, 31], [68, 32], [100, 28.5], [138, 31], [180, 29], [215, 28], [238, 27.4], [258, 25.2], [282, 25.4], [305, 28.5], [335, 32.5]], gate: 180, cart: [-155, 12.5, 30], well: [86, 7.5], memorial: [160, 11],
-    yews: [[-58, 19], [52, 18.5], [-18, 19.5], [122, 16.5], [88, 18.5]], trees: [[-165, 8.2, 2.4], [20, 26, 2.8]], green: { r: 9.5, blob: 0.25 }, garden: [142, 13.6, 4.8, 2.2, 6],
+    wall: [[0, 34], [35, 31], [68, 32], [100, 28.5], [138, 31], [180, 29], [215, 28], [238, 27.4], [258, 25.2], [282, 25.4], [305, 28.5], [335, 32.5]], gate: 180, cart: [156, 17.5, 62], well: [86, 7.5], memorial: [160, 11],
+    yews: [[-58, 19], [52, 18.5], [-18, 19.5], [122, 16.5], [88, 18.5]], trees: [[-161, 18, 2.4], [20, 26, 2.8]], green: { r: 9.5, blob: 0.25 }, garden: [142, 13.6, 4.8, 2.2, 6],
     lanes: [[52, 18], [-152, 17], [122, 18]], centre: { r: 2.4, blob: 0.3, off: [0, 0] }, pond: [-22, 8.6, 1.8], loop: 10.6,
     main: [[0, -28], [-0.6, -10], [0, 0], [0.6, 10], [0, 15]] },
 };
@@ -128,4 +128,4 @@ if (require.main === module) {
   const [dir, ...keys] = process.argv.slice(2); fs.mkdirSync(dir, { recursive: true });
   for (const k of keys.length ? keys : Object.keys(LAYOUTS)) { fs.writeFileSync(path.join(dir, `plan_${k}.svg`), plan(k)); console.log('plan', k); }
 }
-module.exports = { LAYOUTS, wallR, plan };
+module.exports = { LAYOUTS, wallR, plan, blobPts, hull };

@@ -443,17 +443,87 @@ function yew(seed, set) {
   return s;
 }
 
+
+// an old oak on the green: a short thick bole flaring into roots, gnarled limbs forking out of it, the crown a heap of
+// lobed leaf masses, each with a scalloped edge and leaf marks, brighter on the moon's side, dark holes between them
+// where the limbs show through
+function oak(seed, set) {
+  const ppm = 110, s = sprite(seed, set, 11, 9.5, 1, { ppm, grime: 0.6 }), { f, P, pp, r } = s;
+  const bark = '#4a3a2e', barkD = '#1e1612', lean = jit(r, 0.4), H = 7.2 + r() * 1.4, Wd = 4.4 + r() * 0.8;
+  const look = c => ({ fill: c, shade: 0.5, inkW: 1.5, inkHeavy: 3.2, tex: s.T('wood'), texOp: 0.45 });
+  // limbs first (the crown laps over them): forking from the top of the bole
+  const fork = [lean * 0.4, 2.6], limbs = [];
+  for (let k = 0; k < 6; k++) { const a = -1.1 + k * 0.44 + jit(r, 0.12), L = 2.2 + r() * 1.8, m = [fork[0] + Math.sin(a) * L * 0.5 + jit(r, 0.3), fork[1] + Math.cos(a) * L * 0.45 + 0.4], e = [fork[0] + Math.sin(a) * L, fork[1] + Math.cos(a) * L * 0.8 + 0.6]; limbs.push(e);
+    f.part(K.chain(pp([fork, m, e]), [0.5, 0.3, 0.12].map(w => w * ppm), { steps: 6 }), look(k % 2 ? bark : mix(bark, '#000', 0.15))); }
+  // the bole: flared roots, a knot hole, bark ridges
+  const bole = [[-0.9, 0], [-0.55, 0.12], [-0.42, 0.6], [-0.4, 1.6], [-0.5, 2.5], [-0.2, 2.9], [0.3, 2.95], [0.6, 2.5], [0.48, 1.6], [0.45, 0.6], [0.62, 0.12], [1.0, 0, 1], [0.3, -0.04], [-0.3, -0.04]].map(([x, y, k]) => [x + lean * 0.15 * y, y, k]);
+  let ridges = ''; for (let k = 0; k < 14; k++) { const x0 = -0.4 + k * 0.065 + jit(r, 0.02), a = P(x0, 0.15), b = P(x0 + jit(r, 0.08) + lean * 0.4, 2.6); ridges += `<path d="M${a[0]} ${a[1]} Q${(a[0] + b[0]) / 2 + jit(r, 8)} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}" stroke="${barkD}" stroke-width="2" fill="none" opacity="0.6"/>`; }
+  f.part(pp(bole), Object.assign(look(bark), { over: ridges, tex: s.T('mottle') }));
+  f.flat(ell(P(0.1 + lean * 0.2, 1.5), 0.1 * ppm, 0.17 * ppm, 0, 12), '#0a0806');
+  // the crown: lobed masses, back to front
+  const masses = [];
+  for (let i = 0; i < 16; i++) { const t = r(), a = (t - 0.5) * Math.PI * 1.05, rr = 0.9 + r() * 0.9, c = [fork[0] + Math.sin(a) * Wd * (0.35 + r() * 0.55), fork[1] + 1.6 + Math.cos(a) * (H - fork[1] - 2) * (0.5 + r() * 0.5)]; masses.push({ c, rr, z: r() }); }
+  for (const e of limbs) masses.push({ c: [e[0], e[1] + 0.3], rr: 0.8 + r() * 0.4, z: 0.6 + r() * 0.4 });
+  masses.sort((a, b) => a.z - b.z);
+  for (const m of masses) { const n = 44, ph = r() * 6, pts = []; for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, bump = 0.9 + 0.12 * Math.abs(Math.sin(a * 5.5 + ph)) + 0.03 * Math.sin(a * 13 + ph); pts.push([m.c[0] + Math.cos(a) * m.rr * bump, m.c[1] + Math.sin(a) * m.rr * 0.8 * bump]); }
+    const moon = m.c[0] > fork[0] ? 0.3 : 0.08; let lv = ''; for (let k = 0; k < 110; k++) { const q = P(m.c[0] + jit(r, m.rr * 0.85), m.c[1] + jit(r, m.rr * 0.7)), up = (q[1] < P(m.c[0], m.c[1])[1]) ? 0.25 : 0;
+      lv += `<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${(2.4 + r() * 1.8).toFixed(1)}" ry="${(1.3 + r() * 0.9).toFixed(1)}" transform="rotate(${(r() * 180).toFixed(0)} ${q[0].toFixed(1)} ${q[1].toFixed(1)})" fill="${mix('#24361e', '#9ab08a', moon + up + r() * 0.12)}" opacity="0.75"/>`; }
+    f.part(pp(pts), { fill: mix('#22341e', '#304a28', m.z), shade: 0.55, inkW: 1.4, inkHeavy: 3, cast: m.z > 0.3, over: lv, tex: s.T('mottle'), texOp: 0.4, k: 0.7 }); }
+  for (let i = 0; i < 3; i++) { const q = P(fork[0] + jit(r, Wd * 0.6), fork[1] + 1.0 + r() * (H - fork[1] - 3)), R0 = 8 + r() * 10; f.flat(Array.from({ length: 7 }, (_, k) => add(q, rot([R0 * (0.5 + r() * 0.8), 0], k / 7 * Math.PI * 2))), '#060a06', { op: 0.5 }); }   // holes in the crown
+  return s;
+}
+// the herb garden's plants: a low clump of sage, rue, lavender or a cabbage, in the yard's light
+function herb(seed, set) {
+  const s = sprite(seed, set, 0.7, 0.6), { f, P, pp, r } = s, kind = seed % 4;
+  const col = ['#6a8a6a', '#4a6a3a', '#7a7aa0', '#5a7a4a'][kind];
+  if (kind === 3) { for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2, c = [Math.cos(a) * 0.08, 0.1 + Math.sin(a) * 0.04 + (k > 3 ? 0.02 : 0)]; f.part(ell(P(...c), 0.09 * s.ppm, 0.06 * s.ppm, a, 12), { fill: mix(col, '#a8c0a0', r() * 0.3), shade: 0.45, inkW: 1.1, inkHeavy: 1.8, cast: false }); }
+    f.part(ell(P(0, 0.14), 0.07 * s.ppm, 0.06 * s.ppm, 0, 12), { fill: '#a8c098', shade: 0.4, inkW: 1, inkHeavy: 1.4, cast: false }); return s; }
+  for (let k = 0; k < 26; k++) { const x = jit(r, 0.16), h = 0.15 + r() * 0.25, a = jit(r, 0.5); const tip = [x + Math.sin(a) * h * 0.6, h];
+    f.stroke(pp([[x * 0.4, 0], [(x + tip[0]) / 2, h * 0.55], tip]), kind === 2 ? 3 : 5.5, mix(col, r() < 0.3 ? '#c8d0b0' : '#1a2414', r() * 0.35), { op: 0.95 });
+    if (kind === 2 && r() < 0.6) f.flat(ell(P(...tip), 3, 6, a, 8), '#8a7ab8', { op: 0.9 }); }
+  f.line(pp([[-0.2, 0.004], [0.2, 0.004]]), 6, '#0e0a08', { op: 0.5, straight: true });
+  return s;
+}
+
+
+// a brother crossing the yard: hood up against the cold, hands folded into his sleeves, rope belt, the habit's hem
+// swinging with his stride (two frames), sandalled feet under it; seen from the side, a little turned to us
+function monk(seed, set, dir, frame) {
+  const s = sprite(seed, set, 0.9, 1.9, dir), { f, P, pp, r } = s;
+  const hab = ['#3e342c', '#4a3e30', '#3a3430', '#5a4a3a'][seed % 4], hd = mix(hab, '#000', 0.3), look = (c, o = {}) => Object.assign({ fill: c, tex: s.T('weave'), texOp: 0.5, shade: 0.45, inkW: 1.4, inkHeavy: 3 }, o);
+  const st = frame ? 0.07 : -0.05;
+  // feet out under the hem, the back one in shadow
+  for (const [x, c] of [[-0.06 - st, mix('#2a2018', '#000', 0.3)], [0.08 + st, '#3a2a1c']]) f.part(pp([[x - 0.06, 0], [x + 0.13, 0, 1], [x + 0.12, 0.04], [x, 0.07], [x - 0.07, 0.05]]), { fill: c, shade: 0.4, inkW: 1.2, inkHeavy: 1.8, cast: false });
+  // the habit: shoulders, the fall of cloth to a swinging hem
+  const body = [[0.02, 1.42], [0.12, 1.38], [0.17, 1.2], [0.17, 0.95], [0.16, 0.7], [0.2 + st * 0.5, 0.3], [0.24 + st, 0.05, 1], [0.06, 0.07], [-0.08, 0.05], [-0.22 - st * 0.4, 0.06, 1], [-0.2, 0.3], [-0.17, 0.7], [-0.18, 1.0], [-0.16, 1.26], [-0.1, 1.4]];
+  f.part(pp(body), look(hab));
+  for (let k = 0; k < 5; k++) { const x = -0.14 + k * 0.07; f.stroke(pp([[x * 0.8, 0.9], [x + st * 0.3, 0.5], [x * 1.2 + st * 0.6, 0.1]]), 2.6, hd, { op: 0.55 }); }
+  ropeBeltM(s, hab);
+  // the sleeves joined in front, hands hidden in them
+  f.part(pp([[0.04, 1.28], [0.18, 1.1], [0.24, 0.92], [0.2, 0.86], [0.04, 0.9], [-0.04, 1.05]]), look(mix(hab, '#000', 0.12), { cast: true }));
+  f.flat(ell(P(0.21, 0.89), 0.04 * s.ppm, 0.03 * s.ppm, 0.3, 10), '#0a0806');
+  // the hood up, the face in its shadow, a glint of the eye and the nose catching the light
+  const hood = [[-0.13, 1.36], [-0.14, 1.52], [-0.08, 1.66], [0.04, 1.72, 1], [0.13, 1.64], [0.16, 1.52], [0.13, 1.4], [0.02, 1.36]];
+  f.part(pp(hood), look(hd, { cast: false }));
+  f.part(pp([[0.04, 1.44], [0.13, 1.47], [0.15, 1.56], [0.1, 1.62], [0.04, 1.58]]), { fill: '#7a5040', shade: 0.6, inkW: 1, inkHeavy: 1.2, cast: false, hatch: true });
+  f.flat(pp([[0.04, 1.46], [0.1, 1.62], [0.03, 1.6]]), '#0a0806', { op: 0.75 });
+  f.line(pp([[0.14, 1.53], [0.16, 1.51]]), 1.6, '#d8a890', { op: 0.8 });
+  return s;
+}
+function ropeBeltM(s, hab) { const { f, pp } = s; f.line(pp([[-0.17, 0.82], [0.0, 0.8], [0.17, 0.83]]), 5, '#a08860'); f.line(pp([[0.0, 0.8], [0.02, 0.6], [0.0, 0.45]]), 3.4, '#a08860'); f.line(pp([[-0.17, 0.82], [0.17, 0.83]]), 1, '#4a3a20', { dash: '4 3', op: 0.7 }); }
+
 // ------------------------------------------------------------------------------------------------- BAKE LIST
 const KINDS = {
   sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
   onions: { n: 6, fn: onions, sets: ['yard', 'room'], top: true }, hanging: { n: 5, fn: hanging, sets: ['room', 'yard'], top: true },
   jar: { n: 6, fn: jar, sets: ['room'] }, bottle: { n: 6, fn: bottle, sets: ['room'] }, cheese: { n: 3, fn: cheese, sets: ['room'] },
   candles: { n: 4, fn: candles, sets: ['room'] }, roll: { n: 4, fn: roll, sets: ['room'] },
-  yew: { n: 4, fn: yew, sets: ['yard'] },
+  yew: { n: 4, fn: yew, sets: ['yard'] }, oak: { n: 3, fn: oak, sets: ['yard'] }, herb: { n: 8, fn: herb, sets: ['yard'] },
   hen: { anim: true, plums: Object.keys(PLUMAGE), frames: 2, fn: hen, sets: ['yard'] },
   cat: { anim: true, n: 2, frames: 2, fn: cat, sets: ['yard', 'room'] },
   crow: { anim: true, n: 1, frames: 2, fn: crow, sets: ['yard'] },
   mule: { anim: true, n: 1, frames: 2, fn: mule, sets: ['yard'] },
+  monk: { anim: true, n: 4, frames: 2, fn: monk, sets: ['yard'] },
 };
 function bake(dir) {
   fs.mkdirSync(dir, { recursive: true });

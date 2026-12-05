@@ -100,11 +100,14 @@ const SPRITE = {
   candles: (p, s, t, dir, k, seed) => spr(lit('candles', md(seed, 4)), p, s),
   roll: (p, s, t, dir, k, seed) => spr(lit('roll', md(seed, 4)), p, s, { shadow: 0.15, shOp: 0.4 }),
   yew: (p, s, t, dir, k, seed) => spr(lit('yew', md(seed, 4)), p, s, { shadow: 0.7, shOp: 0.55 }),
+  oak: (p, s, t, dir, k, seed) => spr(lit('oak', md(seed, 3)), p, s, { shadow: 3.2, shOp: 0.5 }),
+  herb: (p, s, t, dir, k, seed) => spr(lit('herb', md(seed, 8)), p, s, { shadow: 0.2, shOp: 0.4 }),
   hen: (p, s, t, dir, col, seed) => { const pl = { '#8a5a30': ['brown', 'buff', 'speckle'], '#c8b8a0': ['white', 'speckle'], '#5a3a24': ['black', 'brown'] }[col] || ['brown'], r0 = rng(seed);
     const pick = pl[Math.floor(r0() * pl.length)], pk = Math.sin(t * (1.8 + r0()) + seed) > 0.55 ? 1 : 0;
     return spr([`hen_${LIGHT}_${pick}_${dir > 0 ? 'r' : 'l'}_${pk}`, `hen_yard_${pick}_${dir > 0 ? 'r' : 'l'}_${pk}`], p, s * (0.9 + r0() * 0.2), { shadow: 0.16 }); },
   cat: (p, s, t, dir) => spr([`cat_${LIGHT}_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 3.1) > 0.6 ? 1 : 0}`], p, s, { shadow: 0.16 }),
   crow: (p, s, t, dir) => spr([`crow_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.6 + p[1]) > 0.85 ? 1 : 0}`], p, s, { shadow: 0.1, shOp: 0.3 }),
+  monk: (p, s, t, dir, k, seed) => spr([`monk_yard_${md(seed, 4)}_${dir > 0 ? 'r' : 'l'}_${Math.floor(t * 2.2 + seed) % 2}`], p, s, { shadow: 0.3 }),
   mule: (p, s, t, dir) => spr([`mule_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.9) > 0.7 ? 1 : 0}`], p, s, { shadow: 0.9 }),
 };
 // a sack: stood up, slumped or lying on its side; hessian of different shades, patched, tied high or low, some open with
@@ -266,7 +269,7 @@ function yew(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-const FLAT = { yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+const FLAT = { oak: () => '', herb: () => '', monk: () => '', yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
 const OUT = { bind };
 for (const [k, fn] of Object.entries(FLAT)) OUT[k] = (...a) => (SPRITE[k] && SPRITE[k](...a)) || fn(...a);
 module.exports = OUT;

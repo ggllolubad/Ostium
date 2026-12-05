@@ -600,5 +600,5 @@ module.exports = function Town3D(K, cam, EM) {
     const q = projW(hull(pts).map(([x, z]) => [x, 0.02, z]));
     return q ? `<g filter="${K.blur(3.5)}"><path d="${P2(q)}" fill="#03040a" opacity="0.4"/></g>` : '';   // soft-edged: the moon is not a point
   }
-  return { mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
+  return { pyramidN, mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
 };
