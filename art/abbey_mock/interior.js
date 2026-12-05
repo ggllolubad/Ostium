@@ -15,7 +15,8 @@ const { rng } = require('../party/engine');
 const W = 1600, H = 1000, FL = 860;
 const RX = 3.0, RZ = 7.0, RH = 3.1;   // the room: x -RX..RX, door wall at z 0 (behind us), back wall at RZ, ceiling RH
 const LAMP = [0.2, 2.25, 3.9];
-const KIMG = (() => { const f = path.join(__dirname, '../party/out/rig/worlds/keepers_yard_fenn_counter/check.png'); return fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; })();
+const img64 = n => { const f = path.join(__dirname, '../party/out/rig/worlds/keepers_yard_fenn_counter/' + n); return fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null; };
+const KBODY = img64('body.png'), KARMS = img64('arms.png');   // Fenn behind the counter, his body and his arms apart
 
 function camera(i) {   // 5 s inside: the eye settling after the cut, then drifting a little as if with the mouse
   const t = i / 30;
@@ -93,7 +94,15 @@ function frame(i) {
     const cb = sc([-1.2, CHT + 0.06, 4.2]), ct = sc([-1.2, CHT + 0.26, 4.2]); if (cb && ct) s += `<rect x="${f1(cb[0] - 4)}" y="${f1(ct[1])}" width="8" height="${f1(cb[1] - ct[1])}" fill="#e4d8b8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(ct[0])}" cy="${f1(ct[1] - 7)}" r="${f1(28 + Math.sin(cam.t * 3) * 0.6)}" fill="${rad(ct[0], ct[1] - 7, 30, [[0, '#ffb060', 0.45], [1, '#ffb060', 0]])}"/><path d="M${f1(ct[0])} ${f1(ct[1] - 2)} q4 -6 0 -14 q-4 8 0 14" fill="#ffd27a"/>`;
     return s; } });
   // Brother Fenn behind the counter
-  if (KIMG) { const p3 = [0.95, 0, 4.9], c = T.toC(p3); items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / 338; return p ? `<image href="${KIMG}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` : ''; } }); }
+  // Brother Fenn behind the counter: his body hidden below the counter's far edge (he stands behind it), his forearms
+  // and hands laid over its top
+  if (KBODY) { const p3 = [0.95, 0, 4.8], c = T.toC(p3); items.push({ d: dist(p3), draw: () => {
+    const p = T.ptW(p3), sc = FL / c[2] / 338; if (!p) return '';
+    const e0 = T.ptW([CX0 - 0.06, CHT + 0.06, CZ1 + 0.04]), e1 = T.ptW([CX1 + 0.06, CHT + 0.06, CZ1 + 0.04]), im = (h) => `<image href="${h}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>`;
+    let clip = '';
+    if (e0 && e1) { const k = (e1[1] - e0[1]) / (e1[0] - e0[0]), yl = e0[1] + k * (-2000 - e0[0]), yr = e0[1] + k * (W + 2000 - e0[0]), id = K.id('fb');
+      clip = `<clipPath id="${id}"><path d="M-2000 -2000 L${W + 2000} -2000 L${W + 2000} ${f1(yr)} L-2000 ${f1(yl)} Z"/></clipPath>`; return clip + `<g clip-path="url(#${id})">${im(KBODY)}</g>` + (KARMS ? im(KARMS) : ''); }
+    return im(KBODY) + (KARMS ? im(KARMS) : ''); } }); }
   // ---- sacks and barrels by the walls, a basket on the floor, meat and onions on the beam hooks
   for (const [kind, p3, sd] of [['sack', [-2.55, 0, 2.4], 11], ['sack', [-2.2, 0, 2.9], 23], ['sack', [-2.65, 0, 3.3], 37], ['basket', [-1.7, 0, 2.3], 41], ['sack', [2.4, 0, 5.6], 53], ['basket', [1.6, 0, 5.9], 61], ['sack', [-2.4, 0, 5.4], 71], ['sack', [-1.9, 0, 5.9], 83],
      ['hanging', [-1.8, 2.82, 5.2], 95], ['onions', [-0.4, 2.82, 5.2], 96], ['hanging', [0.9, 2.82, 5.2], 97], ['onions', [2.0, 2.82, 3.45], 98], ['hanging', [-2.2, 2.82, 3.45], 99]]) {

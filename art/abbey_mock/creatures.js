@@ -106,13 +106,31 @@ function basket(p, s, t, dir = 1, k = 0, seed = 1) {
     if (load === 'loaf') o += line(p, s, dir, [[x - rx * 0.4, y + ry * 1.4], [x + rx * 0.3, y + ry * 1.6]], '#6a3a18', 0.008); }
   return o;
 }
-// a string of onions or garlic or dried herbs hanging from the awning, each string its own length and swing
+// a string of onions or garlic, or a bunch of herbs drying, hung from a hook: a braided straw cord with the bulbs packed
+// round it (each its own size and turn, papery and lit on one side), or stems tied and fanning down; each its own length
 function onions(p, s, t, dir = 1, k = 0, seed = 1) {
-  const r = rng(seed), kind = ['onion', 'onion', 'garlic', 'herb'][Math.floor(r() * 4)], n = 4 + Math.floor(r() * 5), sway = Math.sin(t * (0.8 + r() * 0.6) + seed) * 0.02;
-  let o = line(p, s, dir, [[0, 0], [sway, -0.12 - n * 0.08]], '#8a7440', 0.012);
-  for (let i = 0; i < n; i++) { const y = -0.12 - i * 0.08, x = sway * (i / n) + (i % 2 ? 0.04 : -0.04) * (0.6 + r() * 0.6), rr = kind === 'garlic' ? 0.035 : 0.045 + r() * 0.015;
-    if (kind === 'herb') o += line(p, s, dir, [[x, y + 0.04], [x + (r() - 0.5) * 0.1, y - 0.06]], mixc('#5a6a3a', '#8a8a4a', r()), 0.02);
-    else o += shape(p, s, dir, [[x - rr, y], [x, y + rr * 1.2], [x + rr, y], [x, y - rr * 1.1]], kind === 'garlic' ? mixc('#e0d8c8', '#b8a8a0', r()) : mixc('#b8823a', '#7a3a2a', r() * 0.7), 0.8); }
+  const r = rng(seed), kind = ['onion', 'onion', 'garlic', 'herb'][Math.floor(r() * 4)], n = 5 + Math.floor(r() * 6), sway = Math.sin(t * (0.8 + r() * 0.6) + seed) * 0.02;
+  let o = line(p, s, dir, [[-0.02, 0.02], [0, -0.06], [0.02, 0.02]], '#2a2a2a', 0.008);   // the hook
+  if (kind === 'herb') {
+    const L = 0.35 + r() * 0.15, c0 = ['#5a6a3a', '#6a6a3a', '#4a5a40'][Math.floor(r() * 3)];
+    o += line(p, s, dir, [[0, -0.06], [sway, -0.12]], '#8a7440', 0.01);
+    for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.09 + (r() - 0.5) * 0.05, l = L * (0.7 + r() * 0.3), x1 = sway + Math.sin(a) * l, y1 = -0.12 - Math.cos(a) * l;
+      o += line(p, s, dir, [[sway, -0.12], [x1, y1]], '#4a4028', 0.008);
+      for (let q = 0; q < 4; q++) { const tq = 0.4 + q * 0.15, x = sway + Math.sin(a) * l * tq, y = -0.12 - Math.cos(a) * l * tq; o += shape(p, s, dir, [[x, y], [x + 0.03, y - 0.015], [x + 0.045, y - 0.04], [x + 0.01, y - 0.02]], mixc(c0, q % 2 ? '#8a8a5a' : '#2a3420', r() * 0.5), 0.4); } }
+    return o + shape(p, s, dir, [[sway - 0.025, -0.1], [sway + 0.025, -0.1], [sway + 0.025, -0.14], [sway - 0.025, -0.14]], '#8a7448', 0.6);
+  }
+  const L = n * 0.075 + 0.1;
+  const cord = []; for (let i = 0; i <= 10; i++) { const y = -0.06 - i / 10 * L; cord.push([sway * (i / 10) + Math.sin(i * 1.7) * 0.008, y]); }
+  o += line(p, s, dir, cord, '#a89050', 0.016) + line(p, s, dir, cord.map(([x, y], i) => [x + (i % 2 ? 0.01 : -0.01), y]), '#6a5a30', 0.006);
+  for (let i = 0; i < n; i++) {
+    const y = -0.14 - i * 0.07, side = i % 2 ? 1 : -1, x = sway * ((i + 1) / n) + side * (0.03 + r() * 0.02), rr = (kind === 'garlic' ? 0.032 : 0.04) * (0.8 + r() * 0.45), tilt = side * (0.2 + r() * 0.3);
+    const col = kind === 'garlic' ? mixc('#e8e0d0', '#c8b8b0', r()) : mixc(['#b8823a', '#a8642a', '#8a3a3a', '#c8a050'][Math.floor(r() * 4)], '#3a2010', r() * 0.2);
+    const pts = []; for (let j = 0; j < 14; j++) { const a = j / 14 * Math.PI * 2; const bulge = a > Math.PI * 1.1 && a < Math.PI * 1.9 ? 0.7 : 1; pts.push([x + Math.cos(a + tilt) * rr * bulge, y + Math.sin(a + tilt) * rr * 1.05]); }
+    o += shape(p, s, dir, pts, col, 0.8);
+    o += line(p, s, dir, [[x - rr * 0.55, y + rr * 0.1], [x - rr * 0.2, y + rr * 0.7]], mixc(col, '#fff4d8', 0.5), 0.006);   // the papery skin catching the light
+    if (kind === 'garlic') for (const dx of [-0.4, 0, 0.4]) o += line(p, s, dir, [[x + dx * rr, y - rr * 0.9], [x + dx * rr * 0.8, y + rr * 0.9]], mixc(col, '#6a5a50', 0.5), 0.004);
+    o += line(p, s, dir, [[x, y + rr], [x - side * 0.02, y + rr + 0.03]], '#8a7a40', 0.006);   // the dried top
+  }
   return o;
 }
 
@@ -155,11 +173,35 @@ function roll(p, s, t, dir = 1, k = 0, seed = 1) {
   if (kind < 0.7) { const w = 0.06 + r() * 0.04; return shape(p, s, dir, [[-w, 0], [w, 0], [w * 1.1, w * 1.2], [w * 0.4, w * 1.6], [w * 0.5, w * 1.9], [-w * 0.4, w * 1.9], [-w * 0.3, w * 1.6], [-w * 1.1, w * 1.2]], mixc('#7a5a3a', '#4a3a28', r()), 0.8) + line(p, s, dir, [[-w * 0.4, w * 1.6], [w * 0.4, w * 1.6]], '#2a1a10', 0.008); }
   const w = 0.1 + r() * 0.05; return shape(p, s, dir, [[-w, 0], [w, 0], ...[...Array(9)].map((_, i) => [Math.cos(i / 8 * Math.PI) * w, Math.sin(i / 8 * Math.PI) * w * 0.7])], mixc('#c8924a', '#8a5a2a', r() * 0.6), 0.9) + line(p, s, dir, [[-w * 0.4, w * 0.4], [w * 0.3, w * 0.55]], '#6a3a18', 0.008);
 }
-// sausages and a ham hanging from a beam hook
+// a ham in its net, or a loop of sausages, or a smoked flitch, hung from a beam hook on twine; each its own
 function hanging(p, s, t, dir = 1, k = 0, seed = 1) {
-  const r = rng(seed), sw = Math.sin(t * 0.7 + seed) * 0.015; let o = line(p, s, dir, [[0, 0], [sw, -0.12]], '#2a2a2a', 0.01);
-  if (r() < 0.4) { const h = 0.35 + r() * 0.15; return o + shape(p, s, dir, [[sw - 0.03, -0.12], [sw + 0.03, -0.12], [sw + 0.12, -0.12 - h * 0.6], [sw + 0.06, -0.12 - h], [sw - 0.08, -0.12 - h * 0.9], [sw - 0.1, -0.12 - h * 0.5]], mixc('#8a3a28', '#5a2a1a', r())) + line(p, s, dir, [[sw - 0.02, -0.2], [sw + 0.06, -0.12 - h * 0.7]], '#c89070', 0.01); }
-  const n = 3 + Math.floor(r() * 4); for (let i = 0; i < n; i++) { const x = sw + (i - n / 2) * 0.04, l = 0.2 + r() * 0.15; o += line(p, s, dir, [[sw, -0.12], [x, -0.14], [x + (r() - 0.5) * 0.03, -0.14 - l]], mixc('#7a3020', '#4a2014', r()), 0.03); }
+  const r = rng(seed), kind = r(), sw = Math.sin(t * 0.7 + seed) * 0.015;
+  let o = line(p, s, dir, [[-0.02, 0.02], [0, -0.05], [0.02, 0.02]], '#2a2a2a', 0.008) + line(p, s, dir, [[0, -0.05], [sw, -0.14]], '#8a7a50', 0.008);
+  if (kind < 0.4) {   // a ham: the hock and its bone to the twine, the round of the leg below, netted
+    const h = 0.42 + r() * 0.12, w = 0.14 + r() * 0.05, col = mixc('#8a3a28', '#5a2414', r() * 0.6), y0 = -0.14;
+    const leg = [[sw - 0.025, y0 - 0.06], [sw + 0.03, y0 - 0.06], [sw + w * 0.7, y0 - h * 0.45], [sw + w, y0 - h * 0.72], [sw + w * 0.55, y0 - h], [sw - w * 0.35, y0 - h * 0.96], [sw - w * 0.85, y0 - h * 0.7], [sw - w * 0.5, y0 - h * 0.38]];
+    o += shape(p, s, dir, leg, col);
+    o += shape(p, s, dir, [[sw + w * 0.1, y0 - h * 0.5], [sw + w * 0.9, y0 - h * 0.72], [sw + w * 0.5, y0 - h * 0.95], [sw + w * 0.1, y0 - h * 0.85]], mixc(col, '#05030a', 0.35), 0.01, ' opacity="0.7"');   // its shadow side
+    o += line(p, s, dir, [[sw - w * 0.55, y0 - h * 0.5], [sw - w * 0.4, y0 - h * 0.8]], mixc(col, '#ffd0a0', 0.4), 0.012);   // the fat catching the lamp
+    o += shape(p, s, dir, [[sw - 0.022, y0], [sw + 0.022, y0], [sw + 0.03, y0 - 0.07], [sw - 0.03, y0 - 0.07]], '#e0d4b8', 0.7);   // the bone end
+    for (let i = 1; i < 5; i++) { const y = y0 - h * (0.2 + i * 0.17); o += line(p, s, dir, [[sw - w * 0.8, y], [sw + w * 0.9, y - 0.04]], '#d8c8a0', 0.004); }
+    for (let i = -2; i <= 2; i++) o += line(p, s, dir, [[sw + i * 0.02, y0 - 0.06], [sw + i * w * 0.38, y0 - h * 0.97]], '#d8c8a0', 0.004);
+    return o;
+  }
+  if (kind < 0.75) {   // a loop of sausages, link to link, hanging in a long U
+    const n = 7 + Math.floor(r() * 5), drop = 0.3 + r() * 0.2, col = mixc('#7a3020', '#4a2014', r());
+    let prev = null;
+    for (let i = 0; i <= n; i++) { const tt = i / n, x = sw + (tt - 0.5) * 0.22, y = -0.14 - Math.sin(tt * Math.PI) * drop;
+      if (prev) { const [px, py] = prev, mx = (px + x) / 2, my = (py + y) / 2, a = Math.atan2(y - py, x - px), L = Math.hypot(x - px, y - py) * 0.55, wd = 0.022;
+        o += shape(p, s, dir, [...Array(12)].map((_, j) => { const b = j / 12 * Math.PI * 2; return [mx + Math.cos(a) * Math.cos(b) * L - Math.sin(a) * Math.sin(b) * wd, my + Math.sin(a) * Math.cos(b) * L + Math.cos(a) * Math.sin(b) * wd]; }), mixc(col, r() < 0.5 ? '#000' : '#a85a40', r() * 0.25), 0.7);
+        o += line(p, s, dir, [[mx - Math.cos(a) * L * 0.5, my - Math.sin(a) * L * 0.5 + 0.008], [mx + Math.cos(a) * L * 0.3, my + Math.sin(a) * L * 0.3 + 0.008]], '#c87a5a', 0.004); }
+      prev = [x, y]; }
+    return o + line(p, s, dir, [[sw, -0.14], [sw - 0.11, -0.14], [sw + 0.11, -0.14]], '#8a7a50', 0.006);
+  }
+  // a smoked flitch of bacon, a slab hung by a corner
+  const w = 0.22 + r() * 0.08, h = 0.3 + r() * 0.1, y0 = -0.14;
+  o += shape(p, s, dir, [[sw - 0.02, y0], [sw + w * 0.6, y0 - 0.06], [sw + w * 0.55, y0 - h], [sw - w * 0.45, y0 - h + 0.04], [sw - w * 0.4, y0 - 0.08]], '#6a3a22');
+  for (let i = 1; i < 4; i++) o += line(p, s, dir, [[sw - w * 0.42, y0 - h * i / 4], [sw + w * 0.55, y0 - h * i / 4 - 0.02]], '#d8b890', 0.012);
   return o;
 }
 

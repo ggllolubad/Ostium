@@ -20,6 +20,12 @@ func _initialize() -> void:
 		await process_frame
 	for h in hs:
 		ring.set_heading(deg_to_rad(h))
+		if OS.get_environment("HOVER") != "":   # hover the middle of the view, then let the plaque fade in
+			var wh := OS.get_environment("HOVER").split(",")
+			ring.hover_at(Vector2(float(wh[0]), float(wh[1])))
+			ring.set_process(true)
+			for k in 30:
+				await process_frame
 		for k in 4:
 			await process_frame
 		var p := "%s_%d.png" % [out, int(h)]

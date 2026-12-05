@@ -53,6 +53,7 @@ function camera(shot, i) {
   if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, 11.2, a);
     return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: 'almonry', fade: Math.max(0, (t - 0.72) / 0.28) }; }
   // the panorama bake (pano.py): 16 narrow views round the middle of the yard, time stopped
+  if (shot === 'mask') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true, mask: true };
   if (shot === 'pano') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true };
   // turn, 14 s: all the way round, to the right, settling on the church again
   const a = ease(i / 419);
@@ -64,7 +65,10 @@ function frame(shot, i, extra = {}) {
   W = cam.W || 1600; H = cam.H || 1000; FL = cam.FL || 760;
   const K = Kit(7373, { W, H, HZ, E, FL });
   const EL = Elev(K);
-  const { raw, mix, lin, rad, blur, f1, INK } = K;
+  const { mix, lin, rad, blur, f1, INK } = K;
+  // the hover mask (pano.py --mask): every building flat in its own colour, everything else black
+  const raw = cam.mask ? () => {} : K.raw;
+  if (cam.mask) K.raw(`<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="#000"/>`);
   // every elevation, every frame, in the same order (their random stonework stays put)
   const T = Town3D(K, { ...cam, FL }, EL.EM);
   const cs = Math.cos(th), sn = Math.sin(th);
@@ -179,20 +183,21 @@ function frame(shot, i, extra = {}) {
   const houses = [...RING.map(([k, az, r]) => [k, T.B[k](az, r)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['cart', T.B.cart(-88, 12.2)], ['well', T.B.well(119, 10.5)], ['memorial', T.B.memorial(160, 9.5)]];
   for (const [k, H_] of houses) {
     const b = H_.b;
-    items.push({ d: dist(b.O[0], b.O[2]) + 400, draw: () => T.shadowOf(b) });
+    items.push({ d: dist(b.O[0], b.O[2]) + 400, draw: () => T.shadowOf(b), skipMask: true });
     for (const u of b.units) { const wc = b.W(u.c), c = toCam(wc[0], wc[2]); if (c[1] < -12 || (c[1] > 0 && Math.abs(c[0] / c[1]) > 3.2 && c[1] < 40)) continue;
-      items.push({ d: dist(wc[0], wc[2]) + Math.hypot(0, wc[1] - E) * 0.0 + u.bias, draw: u.draw }); }
+      items.push({ d: dist(wc[0], wc[2]) + u.bias, draw: u.draw, key: k }); }
     // its small life and loose things, and its keeper beside the door
     for (const [kind, at, dir, k2] of H_.extras || []) { const w = b.W(at), c = W2C(w); if (c[2] < 0.8) continue; const p = proj(c); if (p[0] < -200 || p[0] > W + 200) continue;
       const sdir = (W2C(b.W([at[0] + 1, at[1], at[2]]))[0] - c[0]) >= 0 ? dir : -dir;   // the building's right, as the camera sees it
-      const seed = Math.floor(Math.abs(w[0] * 977 + w[2] * 131 + at[1] * 71)) + 1; items.push({ d: dist(w[0], w[2]) - 0.05, draw: () => CR[kind](p, FL / c[2], TT + at[0] * 3.1, sdir, k2, seed) }); }
+      const seed = Math.floor(Math.abs(w[0] * 977 + w[2] * 131 + at[1] * 71)) + 1; items.push({ key: k, d: dist(w[0], w[2]) - 0.05, draw: () => CR[kind](p, FL / c[2], TT + at[0] * 3.1, sdir, k2, seed) }); }
     if (H_.keeper) { const w = b.W(H_.keeper.at), c = W2C(w), img = keeperImg(H_.keeper.key);
       if (img && c[2] > 0.8) { const p = proj(c), sc = FL / c[2] / 338; if (p[0] > -400 && p[0] < W + 400)
-        items.push({ d: dist(w[0], w[2]), draw: () => `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.45 * FL / c[2])}" ry="${f1(0.1 * FL / c[2])}" fill="#03040a" opacity="0.5"/><image href="${img}" x="${f1(p[0] - 295 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` }); } }
+        items.push({ key: k, d: dist(w[0], w[2]), draw: () => `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.45 * FL / c[2])}" ry="${f1(0.1 * FL / c[2])}" fill="#03040a" opacity="0.5"/><image href="${img}" x="${f1(p[0] - 295 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` }); } }
+    if (H_.top) LAYOUT.anchors = Object.assign(LAYOUT.anchors || {}, { [k]: b.W([0, H_.top, 0]) });
     if (H_.top && k !== 'gate') { const front = b.Wd([0, 0, -1]), o = b.O; if ((cx - o[0]) * front[0] + (cz - o[2]) * front[2] > 0) { const p = T.ptW(b.W([0, H_.top, 0])); if (p) LAYOUT.plaques.push({ key: k, x: p[0], y: p[1], z: toCam(o[0], o[2])[1] }); } }
   }
   // billboards: trees outside, brothers, lantern posts at the doors, candles down the church path, the well and the stone
-  const bill = (X, Z, fn, zmin = NEAR + 0.5) => { const [x, z] = toCam(X, Z); if (z < zmin) return; const p = K.S.P(x, 0, z); if (p[0] < -300 || p[0] > W + 300) return; items.push({ d: dist(X, Z), draw: () => fn(p, FL / z) }); };
+  const bill = (X, Z, fn, zmin = NEAR + 0.5) => { const [x, z] = toCam(X, Z); if (z < zmin) return null; const p = K.S.P(x, 0, z); if (p[0] < -300 || p[0] > W + 300) return null; const it = { d: dist(X, Z), draw: () => fn(p, FL / z) }; items.push(it); return it; };
   for (const [az, r, h, k] of TREES) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(p[1] - h * 0.4 * s)}" stroke="#1a1410" stroke-width="${f1(0.4 * s)}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] - h * 0.62 * s)}" rx="${f1(h * 0.28 * s)}" ry="${f1(h * 0.4 * s)}" fill="${mix('#1a2620', '#2a3a2e', k)}" stroke="${INK}" stroke-width="1.4"/>`, 14); }
   for (const [az, r] of YEWS) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => CR.yew(p, s, TT, 1, 0, Math.round(az * 7 + r * 13) + 500)); }
   for (const [az0, r, col] of MONKS) { const az = az0 + TT * (r % 2 ? 1.1 : -0.9), [X, Z] = polar(az, r); bill(X, Z, (p0, s) => { const p = [p0[0], p0[1] - Math.abs(Math.sin(TT * 5 + az0)) * 0.04 * s], q = s * 1.7 / 50; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(11 * q)}" ry="${f1(3 * q)}" fill="#000" opacity="0.4"/><path d="M${f1(p[0] - 9 * q)} ${f1(p[1])} C${f1(p[0] - 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] - 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] - 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] - 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] + 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] + 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] + 9 * q)} ${f1(p[1])} Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/>`; }); }
@@ -201,8 +206,15 @@ function frame(shot, i, extra = {}) {
   for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
   // mist lying low and drifting round the yard
   { const rm = rng(4040); for (let i = 0; i < 14; i++) { const az = rm() * 360 + TT * (1.2 + rm()), r = 6 + rm() * 22, [X, Z] = polar(az, r), w = 5 + rm() * 6, op = 0.1 + rm() * 0.08;
-    bill(X, Z, (p, s) => { const g = K.id('mg'); K.DEFS.push(`<radialGradient id="${g}"><stop offset="0" stop-color="#9aa4b8" stop-opacity="${f1(op * 100) / 100}"/><stop offset="1" stop-color="#9aa4b8" stop-opacity="0"/></radialGradient>`);
-      return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - 0.4 * s)}" rx="${f1(w * s)}" ry="${f1(0.9 * s)}" fill="url(#${g})"/>`; }, 2); } }
+    const mi = bill(X, Z, (p, s) => { const g = K.id('mg'); K.DEFS.push(`<radialGradient id="${g}"><stop offset="0" stop-color="#9aa4b8" stop-opacity="${f1(op * 100) / 100}"/><stop offset="1" stop-color="#9aa4b8" stop-opacity="0"/></radialGradient>`);
+      return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - 0.4 * s)}" rx="${f1(w * s)}" ry="${f1(0.9 * s)}" fill="url(#${g})"/>`; }, 2); if (mi) mi.mist = true; } }
+  if (cam.mask) {
+    const MASK = { church: '#ff0000', sacristy: '#00ff00', chapter: '#0000ff', guesthouse: '#ffff00', infirmarium: '#ff00ff', smithy: '#00ffff', almonry: '#ff8000', cellarium: '#8000ff', scriptorium: '#00ff80', gate: '#808080' };
+    const flt = {}; for (const [k, c] of Object.entries({ ...MASK, none: '#000000' })) { const id = 'mk_' + k; flt[k] = id;
+      K.DEFS.push(`<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="a" operator="in"/></filter>`); }
+    for (const it of items.sort((a, b) => b.d - a.d)) if (!it.skipMask && !it.mist) K.raw(`<g filter="url(#${flt[MASK[it.key] ? it.key : 'none']})">${it.draw()}</g>`);
+    return { K, LAYOUT };
+  }
   for (const it of items.sort((a, b) => b.d - a.d)) raw(it.draw());
 
   // ---- the night: the near ground darker, the edges of the frame falling away; cloud as the camera drops through it

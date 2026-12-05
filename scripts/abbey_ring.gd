@@ -4,10 +4,17 @@ extends Control
 ## the yard (art/abbey_mock/pano.py -> assets/art/hub/ring/yard.png) shown through shaders/abbey_ring.gdshader, which
 ## turns it into a true perspective view at the current heading. The player turns by dragging, or with the arrow keys
 ## or A and D (the same on Windows and macOS); a turn coasts to a stop.
-## Not wired into the game yet: tests/ring_shot.gd shows it.
+## Hovering a building lifts it, rings it in gold and shows its plaque (the hover mask, yard_mask.png, says which
+## building is under the cursor); clicking it emits building_pressed. Not wired into the game yet: tests/ring_shot.gd.
+
+signal building_pressed(key: String)
 
 const PANO := "res://assets/art/hub/ring/yard.png"
 const META := "res://assets/art/hub/ring/yard.json"
+const MASK := "res://assets/art/hub/ring/yard_mask.png"
+const NAMES := {"church": ["The Church", "Descend"], "almonry": ["Almonry", "Stock & belt"], "smithy": ["Smithy", "Arms & runes"], "cellarium": ["Cellarium", "Provisions"],
+	"infirmarium": ["Infirmarium", "Healing"], "guesthouse": ["Guesthouse", "The roster"], "scriptorium": ["Scriptorium", "The Codex"], "sacristy": ["Sacristy", "Relics & Teeth"],
+	"chapter": ["Chapter House", "Unlocks & vows"]}
 const FL := 760.0          # stage px per radian
 const KEY_SPEED := 1.6     # radians per second with a key held
 const FRICTION := 5.0      # how fast a flung turn settles
@@ -17,6 +24,15 @@ var _vel := 0.0
 var _drag := false
 var _rect: ColorRect
 var _mat: ShaderMaterial
+var _meta: Dictionary
+var _mask: Image
+var _hover := ""
+var _hover_amt := 0.0
+var _plaque: PanelContainer
+var _plaque_name: Label
+var _plaque_sub: Label
+var _press_at := Vector2.ZERO
+var _mouse_seen := false   # the pointer has moved over the view (so hover follows it as the view coasts)
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -30,6 +46,13 @@ func _ready() -> void:
 	var tex: Texture2D = load(PANO)
 	_mat.set_shader_parameter("pano", tex)
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(META))
+	_meta = meta
+	var mtex: Texture2D = load(MASK)
+	_mask = mtex.get_image()
+	if _mask.is_compressed():
+		_mask.decompress()
+	_mat.set_shader_parameter("mask", mtex)
+	_mat.set_shader_parameter("mask_size", Vector2(mtex.get_width(), mtex.get_height()))
 	_mat.set_shader_parameter("pano_fl", float(meta.get("fl", FL)))
 	_mat.set_shader_parameter("pano_hz", float(meta.get("hz", 720.0)))
 	_mat.set_shader_parameter("pano_size", Vector2(tex.get_width(), tex.get_height()))
@@ -39,7 +62,75 @@ func _ready() -> void:
 	_rect.position = Vector2.ZERO
 	_rect.size = Stage.SIZE
 	Stage.bleed(_rect)   # the view runs out to the window's edges on any screen shape
+	_build_plaque()
 	_push()
+
+# ---- hover
+func _build_plaque() -> void:
+	UiStyle.load_fonts()
+	_plaque = PanelContainer.new()
+	_plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_plaque.add_theme_stylebox_override("panel", UiStyle.box(Color(0.086, 0.078, 0.102, 0.92), Color(0.77, 0.63, 0.38), 2, true))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", -2)
+	_plaque_name = UiStyle.label("", 22, UiStyle.font_sc, Color(0.94, 0.89, 0.77))
+	_plaque_sub = UiStyle.label("", 15, UiStyle.font_it, Color(0.77, 0.67, 0.47))
+	for l in [_plaque_name, _plaque_sub]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	_plaque.add_child(v)
+	_plaque.visible = false
+	add_child(_plaque)
+
+## The stage point (x, y) as a point on the panorama: [azimuth in radians, row]
+func _pano_at(p: Vector2) -> Vector2:
+	var t := (p.x - 800.0) / FL
+	var a := heading + atan(t)
+	var v := float(_meta.get("hz", 720.0)) + (p.y - 600.0) / FL * float(_meta.get("fl", FL)) / sqrt(1.0 + t * t)
+	return Vector2(a, v)
+
+## The building under a stage point, or ""
+func building_at(p: Vector2) -> String:
+	var q := _pano_at(p)
+	var mw := _mask.get_width()
+	var mh := _mask.get_height()
+	var x := int(posmod(int(floor(fposmod(q.x / TAU, 1.0) * mw)), mw))
+	var y := int(clamp(q.y / float(_meta.get("height", 1244)) * mh, 0, mh - 1))
+	var c := _mask.get_pixel(x, y)
+	for k in _meta.get("buildings", {}):
+		var col: Array = _meta.buildings[k].colour
+		if absf(c.r * 255.0 - col[0]) < 20 and absf(c.g * 255.0 - col[1]) < 20 and absf(c.b * 255.0 - col[2]) < 20 and (col[0] + col[1] + col[2]) > 0:
+			return k
+	return ""
+
+func hover_at(p: Vector2) -> void:
+	var k := building_at(p)
+	if k == "gate":
+		k = ""
+	if k != _hover:
+		_hover = k
+		if k != "":
+			var col: Array = _meta.buildings[k].colour
+			_mat.set_shader_parameter("hover_col", Vector3(col[0] / 255.0, col[1] / 255.0, col[2] / 255.0))
+			_plaque_name.text = NAMES.get(k, [k, ""])[0]
+			_plaque_sub.text = NAMES.get(k, [k, ""])[1]
+	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _hover != "" else Control.CURSOR_ARROW
+
+func _place_plaque() -> void:
+	_plaque.visible = _hover != "" and _hover_amt > 0.02
+	if not _plaque.visible:
+		return
+	var b: Dictionary = _meta.buildings[_hover]
+	var rel := wrapf(float(b.az) - heading, -PI, PI)
+	if absf(rel) > 1.3:
+		_plaque.visible = false
+		return
+	var t := tan(rel)
+	var x := 800.0 + FL * t
+	var y := 600.0 + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
+	_plaque.reset_size()
+	_plaque.position = Vector2(x - _plaque.size.x * 0.5, max(8.0 - Stage.off.y, y - _plaque.size.y - 10.0)).round()
+	_plaque.modulate.a = _hover_amt
 
 func set_heading(h: float) -> void:
 	heading = h
@@ -55,7 +146,13 @@ func _gui_input(e: InputEvent) -> void:
 		_drag = e.pressed
 		if e.pressed:
 			_vel = 0.0
+			_press_at = e.position
+		elif e.position.distance_to(_press_at) < 6.0 and _hover != "":
+			building_pressed.emit(_hover)   # a click, not the end of a drag
 		accept_event()
+	elif e is InputEventMouseMotion and not _drag:
+		_mouse_seen = true
+		hover_at(e.position)
 	elif e is InputEventMouseMotion and _drag:
 		var d: float = -e.relative.x / FL   # the yard follows the cursor
 		heading += d
@@ -75,4 +172,9 @@ func _process(dt: float) -> void:
 	if not _drag:
 		heading += _vel * dt
 	heading = wrapf(heading, -PI, PI)
+	if _mouse_seen and not _drag and absf(_vel) > 0.001:
+		hover_at(get_local_mouse_position())
+	_hover_amt = move_toward(_hover_amt, 1.0 if _hover != "" else 0.0, dt * 6.0)
+	_mat.set_shader_parameter("hover_amt", _hover_amt)
+	_place_plaque()
 	_push()

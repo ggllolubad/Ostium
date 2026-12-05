@@ -189,7 +189,7 @@ module.exports = function Town3D(K, cam, EM) {
     for (let i = 0; i < 5; i++) { const u = x.umin + r() * (x.umax - x.umin), h = 0.4 + r() * 0.9, w = 0.5 + r() * 1.2;
       const q = x.proj([[u - w / 2, -0.1], [u + w / 2, -0.1], [u + w * 0.35, h * 0.7], [u + w * 0.1, h], [u - w * 0.2, h * 0.8], [u - w * 0.4, h * 0.5]], 0.005);
       const op = 0.12 + r() * 0.1; if (q) s += `<path d="${P2(q)}" fill="#3e3626" opacity="${f1(op)}"/>`; }
-    { const r = rng((x.seed || 3) + 6); if (x.pxm > 8 && r() < 0.7) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.5 + r() * Math.max(0.3, x.vmax - 2.2), w = 0.22 + r() * 0.3, h = 0.18 + r() * 0.22;
+    { const r = rng((x.seed || 3) + 6); if (x.pxm > 8 && x.pxm < 140 && r() < 0.7) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.5 + r() * Math.max(0.3, x.vmax - 2.2), w = 0.22 + r() * 0.3, h = 0.18 + r() * 0.22;
       const jr = Array.from({ length: 14 }, () => 0.6 + r() * 0.55), sh = jr.map((j0, k) => { const a = k / 14 * Math.PI * 2, j = (j0 + jr[(k + 1) % 14] + jr[(k + 13) % 14]) / 3 * (0.92 + r() * 0.16); return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; }), q = x.proj(sh, 0.003), qi = x.proj(sh, -0.03);
       if (q && qi) { s += `<path d="${P2(q)}" fill="#3a342e"/><path d="${P2(qi)}" fill="#4a4038"/>`; for (let k = -3; k <= 3; k++) s += x.line(u - w, v + k * h * 0.28, u + w, v + k * h * 0.28 + 0.01, -0.02, x.lw * 0.7, '#6a5034', 0.9); s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } } }
     { const r = rng((x.seed || 3) + 7); if (x.pxm > 14) for (let i = 0; i < 2; i++) { let u = x.umin + 0.5 + r() * (x.umax - x.umin - 1), v = 0.8 + r() * Math.max(0.5, x.vmax - 2);
