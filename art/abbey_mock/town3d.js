@@ -15,6 +15,7 @@ const avg = ps => mul(ps.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / ps.length);
 const FOG = '#2a3048', STONE = '#5e6068', STONE2 = '#666870', STONE3 = '#5a5c62', PLASTER = '#a09888', WHITE = '#aea898', SLATE = '#3c4250', TILE = '#6a3e30',
   TIMBER = '#3a2a22', WOOD = '#4a3424', WARM = '#ffb860';
 
+const CRE = require('./creatures');
 module.exports = function Town3D(K, cam, EM) {
   const { f1, INK, mix, lin, rad } = K;
   const FL = cam.FL, NEAR = 0.3, T = cam.t || 0, LAMPS = cam.lamps || null, WARM_LIGHTS = cam.warm || [];
@@ -390,6 +391,35 @@ module.exports = function Town3D(K, cam, EM) {
     for (let k = 0; k < 4; k++) { const u = 0.95 + k * 0.17, a = P(u, 2.25, off * 0.95), b2 = P(u + 0.02, 1.45 + (k % 2) * 0.15, off * 0.95); if (a && b2) s += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b2[0])} ${f1(b2[1])}" stroke="#2a2a30" stroke-width="${f1(Math.max(1, 0.03 * x.pxm))}"/>` + (k % 2 ? `<rect x="${f1(b2[0] - 0.05 * x.pxm)}" y="${f1(b2[1] - 0.02 * x.pxm)}" width="${f1(0.1 * x.pxm)}" height="${f1(0.05 * x.pxm)}" fill="#3a3a42"/>` : ''); }
     return s;
   };
+
+  // the cellarium through its great doors: a store going back into the dark in layers at real depths: the doorway's
+  // own sides, sacks and a crate just inside, a lantern on a post, casks lying in tiers on their racks at the back, a
+  // ham and a string of onions from the beam, the lantern's light on the floor
+  const cellarInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm;
+    const L = P(0.5, 2.2, off * 0.55); if (L) { const R = 2.2 * pm; s += `<circle cx="${f1(L[0])}" cy="${f1(L[1])}" r="${f1(R)}" fill="${rad(L[0], L[1], R, [[0, '#ffc070', 0.55], [0.4, '#c88040', 0.22], [1, '#c88040', 0]])}"/>`; }
+    for (const [u, lit] of [[-1.4, 0.15], [1.4, 0.45]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.4), x.Wp(u, 3.0, off * 0.4), x.Wp(u, 3.0, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#2a2018', '#ffb060', lit * 0.35)], [1, mix('#3a2a1e', '#ffb060', lit * 0.5)]])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; } }
+    // the back: two tiers of casks on their racks, ends to us, each its own size and stain, hoops dark, bungs
+    const cask = (u, v, r, o, k) => { const c = P(u, v, o); if (!c) return ''; const R = r * pm, tone = ['#6a4a2e', '#5a3e26', '#7a5636', '#4e3622'][k % 4];
+      let t = `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(R)}" ry="${f1(R)}" fill="${tone}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      for (const kk of [0.82, 0.62]) t += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(R * kk)}" ry="${f1(R * kk)}" fill="none" stroke="${kk > 0.7 ? '#2a2a30' : '#2a1a10'}" stroke-width="${f1(kk > 0.7 ? x.lw * 1.6 : x.lw * 0.6)}" opacity="0.8"/>`;
+      for (let j = -2; j <= 2; j++) t += `<path d="M${f1(c[0] + j * R * 0.3)} ${f1(c[1] - R * 0.78)} L${f1(c[0] + j * R * 0.3)} ${f1(c[1] + R * 0.78)}" stroke="#1a100a" stroke-width="${f1(x.lw * 0.5)}" opacity="0.6"/>`;
+      t += `<circle cx="${f1(c[0] + R * 0.2)}" cy="${f1(c[1] + R * 0.35)}" r="${f1(R * 0.09)}" fill="#1a100a"/><path d="M${f1(c[0] - R * 0.8)} ${f1(c[1] - R * 0.3)} A${f1(R)} ${f1(R)} 0 0 1 ${f1(c[0] - R * 0.1)} ${f1(c[1] - R * 0.98)}" fill="none" stroke="#ffd090" stroke-width="${f1(x.lw * 1.2)}" opacity="0.5"/>`;
+      return t; };
+    for (let row = 0; row < 2; row++) { const v = 0.42 + row * 0.82, o = off * (0.95 - row * 0.02); const rq = x.proj([[-1.8, v - 0.42], [1.8, v - 0.42], [1.8, v - 0.36], [-1.8, v - 0.36]], o); if (rq) s += `<path d="${P2(rq)}" fill="#2a1a10"/>`;
+      for (let k = 0; k < 5; k++) s += cask(-1.4 + k * 0.72 + row * 0.36, v, 0.36, o, k + row * 2); }
+    // the beam with its hooks: a ham, a string of onions, a lantern on its chain
+    s += x.line(-1.8, 2.55, 1.8, 2.55, off * 0.6, Math.max(2, 0.12 * pm), '#2a1c12');
+    { const h = P(-0.6, 2.5, off * 0.6), r2 = 0.12 * pm; if (h) s += `<path d="M${f1(h[0])} ${f1(h[1])} L${f1(h[0])} ${f1(h[1] + r2)} M${f1(h[0] - r2 * 0.8)} ${f1(h[1] + r2 * 1.2)} Q${f1(h[0] - r2 * 1.3)} ${f1(h[1] + r2 * 3.4)} ${f1(h[0])} ${f1(h[1] + r2 * 3.8)} Q${f1(h[0] + r2 * 1.3)} ${f1(h[1] + r2 * 3.4)} ${f1(h[0] + r2 * 0.8)} ${f1(h[1] + r2 * 1.2)} Z" fill="#6a2a1c" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; }
+    for (let k = 0; k < 6; k++) { const p = P(0.15 + (k % 2) * 0.06, 2.4 - k * 0.11, off * 0.62); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.05 * pm)}" fill="${k % 2 ? '#b8783a' : '#c89048'}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; }
+    if (L) { const w = 0.1 * pm; s += `<rect x="${f1(L[0] - w)}" y="${f1(L[1] - w * 1.3)}" width="${f1(w * 2)}" height="${f1(w * 2.6)}" fill="#ffd890" stroke="#2a2a30" stroke-width="${f1(x.lw * 1.6)}"/><path d="M${f1(L[0] - w * 1.2)} ${f1(L[1] - w * 1.3)} L${f1(L[0])} ${f1(L[1] - w * 2.2)} L${f1(L[0] + w * 1.2)} ${f1(L[1] - w * 1.3)} Z" fill="#2a2a30"/>` + x.line(0.5, 2.55, 0.5, 2.45, off * 0.6, x.lw * 1.4, '#2a2a30'); }
+    // the floor in the lantern's light; just inside: a stack of sacks on the left, a crate and a small cask on the right
+    { const g = P(0.3, 0.02, off * 0.5); if (g) { const R = 1.6 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g[0], g[1], R, [[0, '#ffb060', 0.3], [1, '#ffb060', 0]])}"/>`; } }
+    const sackAt = (u, v, w, h, o, col) => { const c = P(u, v, o); if (!c) return ''; const W = w * pm, Hh = h * pm; return `<path d="M${f1(c[0] - W)} ${f1(c[1])} Q${f1(c[0] - W * 1.15)} ${f1(c[1] - Hh * 0.6)} ${f1(c[0] - W * 0.6)} ${f1(c[1] - Hh)} L${f1(c[0] + W * 0.6)} ${f1(c[1] - Hh * 1.02)} Q${f1(c[0] + W * 1.15)} ${f1(c[1] - Hh * 0.6)} ${f1(c[0] + W)} ${f1(c[1])} Z" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw)}"/><path d="M${f1(c[0] - W * 0.5)} ${f1(c[1] - Hh * 0.85)} Q${f1(c[0])} ${f1(c[1] - Hh * 0.5)} ${f1(c[0] + W * 0.3)} ${f1(c[1] - Hh * 0.1)}" fill="none" stroke="#2a2016" stroke-width="${f1(x.lw * 0.7)}" opacity="0.6"/>`; };
+    s += sackAt(-1.05, 0, 0.32, 0.36, off * 0.3, '#8a7458') + sackAt(-0.7, 0, 0.3, 0.32, off * 0.3, '#9a8466') + sackAt(-0.9, 0.34, 0.28, 0.3, off * 0.3, '#7e6a50');
+    { const cq = x.proj([[0.65, 0], [1.2, 0], [1.2, 0.5], [0.65, 0.5]], off * 0.25); if (cq) { s += `<path d="${P2(cq)}" fill="#6a4a2e" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/>`; for (const v of [0.17, 0.34]) s += x.line(0.65, v, 1.2, v, off * 0.25, x.lw * 0.8, '#2a1a10'); s += x.line(0.65, 0, 1.2, 0.5, off * 0.25, x.lw * 1.4, '#3a2414'); } }
+    return s;
+  };
   // a doorway: the reveal, the lit room behind it, the leaves swung open into the room (or one shut leaf)
   const door = (u, w, h, o = {}) => x => {
     const shape = o.shape || 'round', open = o.open !== false, out = opening(u, 0, w, h, shape), q = x.proj(out, 0);
@@ -607,14 +637,23 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.cellarium = (az, r, yaw = 0) => {   // the store: great doors open on barrels, a hoist beam over a loft door, barrels outside
     const b = Building(az, r, 91, yaw), w = 3.75, h = 5, rise = 3, d = 9;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(91), door(0, 2.8, 3.0, { shape: 'rect', leaves: 2, depth: 2.2, inner: (x, off) => { let s = ''; for (const u of [-0.9, -0.2, 0.5, 1.0]) { const q = x.proj(opening(u, 0, 0.6, 0.9, 'rect').map(([a, v]) => [a, v]), off * 0.8); if (q) s += `<path d="${P2(q)}" fill="#8a5a30" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; } return s; } }), win(0, 5.3, 1.0, 1.2, { shape: 'rect', lit: false, depth: 0.4 })],
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(91), door(0, 2.8, 3.0, { shape: 'rect', leaves: 2, depth: 3.6, fire: 'forge', inner: cellarInside }), win(0, 5.3, 1.0, 1.2, { shape: 'rect', lit: false, depth: 0.4 })],
       left: [courses(92), win(-2, 1.6, 0.6, 0.8, { shape: 'rect' })], right: [courses(93)], back: [courses(94)] })], roof(-w, w, h, rise, 0, d, mats.slate));
     unit(b, [box(-0.13, 0.13, 7.0, 7.3, -1.7, 0.4, mats.timber, {})], [], { bias: -0.4, post: () => { const a = b.W([0, 7.0, -1.55]), lw = inkW(pxmAt(a)); return seg(lineW(a, b.W([0, 5.1, -1.55])), lw); } });
     unit(b, [box(-0.35, 0.35, 4.4, 5.1, -1.9, -1.2, mats.wood, {})], [], { bias: -0.45 });
-    for (const [u, z, y] of [[w + 0.7, -0.6, 0], [w + 0.7, -1.6, 0], [w + 1.6, -1.1, 0]]) unit(b, [prismN(u, z, 0.42, 8, y, y + 0.95, mats.wood, () => [x => x.line(x.umin - 1, 0.2, x.umax + 1, 0.2, 0.01, x.lw * 1.4, '#2a2a30') + x.line(x.umin - 1, 0.75, x.umax + 1, 0.75, 0.01, x.lw * 1.4, '#2a2a30')], mats.wood)], []);
+    // (the barrels by the store are figure-kit sprites now: extras)
     sign(b, -w + 0.3, 3.4, 'barrel');
     pool(b, 0, -2, 2.8, 0.45);
-    return { b, top: h + rise + 0.3, door: [0, -1.8] };
+    // a sack hanging from the hoist on its rope, being let down from the loft
+    unit(b, [], [], { c: [0, 4.4, -1.6], bias: -0.6, post: () => { const top = b.W([0, 7.0, -1.55]), bot = b.W([0, 4.2, -1.55]), pt = ptW(top), pb = ptW(bot), pm = pxmAt(bot); if (!pt || !pb) return '';
+      const sk = b.W([0, 3.55, -1.55]), ps = ptW(sk); return seg(lineW(top, bot), Math.max(1.2, 0.025 * pm), '#a08860') + (ps ? CRE.sack(ps, pm, 0, 1, 0, 8) : ''); } });
+    // a stack of casks on their sides by the doors, chocked; a crate on a crate; a pile of firewood under the eaves
+    const _cask = (u, z, y, k) => unit(b, [prismN(u, z, 0.36, 10, y, y + 0.9, M(['#6a4a2e', '#5a3e26', '#7a5636'][k % 3]), () => [x => x.line(x.umin - 1, 0.18, x.umax + 1, 0.18, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin - 1, 0.72, x.umax + 1, 0.72, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin - 1, 0.45, x.umax + 1, 0.45, 0.005, x.lw * 0.6, '#1a100a', 0.6)], M('#3a2818'))], [], { bias: -0.2 });
+    unit(b, [box(1.9, 2.7, 0, 0.6, -1.0, -0.4, M('#6a4a2e'), { front: [x => x.line(x.umin, 0.3, x.umax, 0.3, 0.005, x.lw, '#2a1a10') + x.line(x.umin, 0, x.umax, x.vmax, 0.005, x.lw * 1.4, '#3a2414')] }), box(2.0, 2.55, 0.6, 1.05, -0.95, -0.5, M('#7a5636'), { front: [x => x.line(x.umin, 0, x.umax, x.vmax, 0.005, x.lw * 1.4, '#3a2414')] })], [], { bias: -0.3 });
+    { const logs = []; for (let k = 0; k < 9; k++) { const row = k < 4 ? 0 : k < 7 ? 1 : 2, i = row === 0 ? k : row === 1 ? k - 4 : k - 7, u = -w + 0.45 + i * 0.3 + row * 0.15, y = 0.14 + row * 0.25; logs.push(box(u - 0.12, u + 0.12, y - 0.12, y + 0.12, -0.9, -0.15, M(['#6a5038', '#5a4230', '#7a5a40'][k % 3]), { front: [x => { const c = x.P(0, x.vmax / 2, 0.003); return c ? `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(0.09 * x.pxm)}" fill="#b89868" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(0.04 * x.pxm)}" fill="none" stroke="#6a4a2e" stroke-width="${f1(x.lw * 0.6)}"/>` : ''; }] })); }
+      unit(b, logs, [], { bias: -0.2 }); }
+    const extras = [['barrel', [-2.55, 0, -0.55], 1, 0], ['barrel', [-3.3, 0, -0.75], 1, 0], ['barrel', [-2.6, 0, -1.25], 1, 0], ['barrel', [4.5, 0, -0.7], 1, 0], ['barrel', [5.4, 0, -1.0], -1, 0], ['sack', [3.0, 0, -1.3], 1, 0], ['sack', [3.4, 0, -0.9], -1, 1], ['sack', [3.2, 0, -1.9], 1, 0], ['basket', [1.6, 0, -1.6], 1], ['hen', [-1.3, 0, -2.6], 1, '#8a5a30'], ['cat', [2.3, 1.05, -0.72], -1]];
+    return { b, top: h + rise + 0.3, door: [0, -1.8], extras, keeper: { key: 'godric', at: [-1.9, 0, -1.9] } };
   };
   B.gate = (az, r, yaw = 0) => {   // the gatehouse in the wall's line: two towers, the arch between, the portcullis up
     const b = Building(az, r, 101, yaw);

@@ -90,6 +90,7 @@ function spr(names, p, s, o = {}) {
 const md = (a, n) => ((Math.round(a) % n) + n) % n;
 const lit = (kind, i) => [`${kind}_${LIGHT}_${i}`, `${kind}_room_${i}`, `${kind}_yard_${i}`];
 const SPRITE = {
+  barrel: (p, s, t, dir, k, seed) => spr(lit('barrel', md(seed, 10)), p, s, { shadow: 0.36 }),
   sack: (p, s, t, dir, k, seed) => spr(lit('sack', md(seed, 8)), p, s, { shadow: 0.3 }),
   basket: (p, s, t, dir, k, seed) => spr(lit('basket', md(seed, 8)), p, s, { shadow: 0.3 }),
   onions: (p, s, t, dir, k, seed) => spr(lit('onions', md(seed, 6)), p, s, { rot: Math.sin(t * 0.9 + seed) * 2 }),
@@ -270,7 +271,7 @@ function yew(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-const FLAT = { anvil: () => '', oak: () => '', herb: () => '', monk: () => '', yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+const FLAT = { barrel: () => '', anvil: () => '', oak: () => '', herb: () => '', monk: () => '', yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
 const OUT = { bind };
 for (const [k, fn] of Object.entries(FLAT)) OUT[k] = (...a) => (SPRITE[k] && SPRITE[k](...a)) || fn(...a);
 module.exports = OUT;

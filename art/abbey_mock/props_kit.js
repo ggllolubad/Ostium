@@ -540,9 +540,48 @@ function anvil(seed, set, dir, frame) {
 }
 const KK_glow = (f, c, rx, ry) => { const id = f.id('gl'); f.defs.push(`<radialGradient id="${id}"><stop offset="0" stop-color="#ff9a40" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient>`); f.raw(`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`); };
 
+
+// a barrel: staves bulging out to the belly and in to the chimes, each stave its own tone, iron hoops (two at each end),
+// the head's rim lit, a bung; upright (kinds 0-2, one with its head off and full of something) or lying on its side
+// chocked with a wedge (kinds 3-4), its round head to us at an angle
+function barrel(seed, set) {
+  const s = sprite(seed, set, 1.2, 1.1), { f, P, pp, r } = s, kind = seed % 5;
+  const wood = ['#6a4a2e', '#5a3e26', '#7a5636', '#644630', '#4e3622'][seed % 5], dk = mix(wood, '#100804', 0.6), hoop = '#2e2e36';
+  if (kind < 3) {
+    const h = 0.86 + r() * 0.12, rb = 0.3 + r() * 0.04, re = rb * 0.82, ey = 0.06;
+    const side = t => re + (rb - re) * Math.sin(t * Math.PI), out = [];
+    for (let k = 0; k <= 12; k++) { const t = k / 12; out.push([side(t), t * h]); } for (let k = 12; k >= 0; k--) { const t = k / 12; out.push([-side(t), t * h]); }
+    let st = ''; for (let j = 1; j < 8; j++) { const u = -1 + j / 4; const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10; pts.push(P(u * side(t), t * h)); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${j % 2 ? dk : mix(wood, '#e8c898', 0.2)}" stroke-width="${j % 2 ? 1.6 : 1}" opacity="0.7"/>`; }
+    f.part(pp(out), { fill: wood, shade: 0.55, hi: 0.15, inkW: 1.5, inkHeavy: 3.2, tex: s.T('wood'), texOp: 0.35, over: st });
+    for (const t of [0.07, 0.2, 0.8, 0.93]) { const y = t * h, w = side(t); f.part(pp([[-w - 0.008, y - 0.025], [w + 0.008, y - 0.025], [w + 0.008, y + 0.025], [-w - 0.008, y + 0.025]]), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false, sharp: true }); }
+    // the head: an ellipse seen from a little above
+    const head = Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [Math.cos(a) * re, h + Math.sin(a) * ey * 2]; });
+    if (kind === 2) { f.part(pp(head), { fill: '#1a100a', shade: 0, inkW: 1.3, inkHeavy: 0, cast: false, hatch: false });
+      const fill = ['#c8a050', '#e8e0d0', '#3a2a1a'][seed % 3]; f.part(pp(Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [Math.cos(a) * re * 0.9, h - 0.03 + Math.sin(a) * ey * 1.6]; })), { fill, shade: 0.3, inkW: 0.8, inkHeavy: 0, cast: false, hatch: false }); }
+    else { f.part(pp(head), { fill: mix(wood, '#e8c898', 0.15), shade: 0.3, inkW: 1.3, inkHeavy: 1.6, cast: false, tex: s.T('wood'), texOp: 0.4 }); for (const yy of [-0.33, 0, 0.33]) f.line(pp([[-re * Math.sqrt(1 - yy * yy) * 0.95, h + yy * ey * 2], [re * Math.sqrt(1 - yy * yy) * 0.95, h + yy * ey * 2]]), 1, dk, { op: 0.6 }); }
+    f.line(pp(head.slice(12, 25)), 2.2, mix(wood, '#ffe0b0', 0.5), { op: 0.6 });
+    f.flat(ell(P(0.06, h * 0.5), 0.022 * s.ppm, 0.03 * s.ppm, 0, 8), '#140a06');
+    f.line(pp([[-re * 0.98, 0.004], [re * 0.98, 0.004]]), 6, '#0e0a08', { op: 0.5, straight: true });
+    return s;
+  }
+  // lying on its side: the body as a bulging drum running away from us to the right, its near head an ellipse
+  const L = 0.9, R = 0.32, Re = R * 0.84, hx = -L / 2, sq = 0.55;
+  const body = []; for (let k = 0; k <= 12; k++) { const t = k / 12; body.push([hx + t * L, R + (Re + (R - Re) * Math.sin(t * Math.PI))]); } for (let k = 12; k >= 0; k--) { const t = k / 12; body.push([hx + t * L, R - (Re + (R - Re) * Math.sin(t * Math.PI))]); }
+  let st = ''; for (let j = 1; j < 6; j++) { const v = -1 + j / 3; const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10, rr = Re + (R - Re) * Math.sin(t * Math.PI); pts.push(P(hx + t * L, R + v * rr)); } st += `<path d="M${pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L')}" fill="none" stroke="${dk}" stroke-width="1.3" opacity="0.6"/>`; }
+  f.part(pp(body.map(([x, y]) => [x, Math.max(0.005, y)])), { fill: wood, shade: 0.55, hi: 0.15, inkW: 1.5, inkHeavy: 3.2, tex: s.T('wood'), texOp: 0.35, over: st });
+  for (const t of [0.08, 0.22, 0.78, 0.92]) { const x = hx + t * L, rr = Re + (R - Re) * Math.sin(t * Math.PI); f.part(pp([[x - 0.022, R - rr - 0.008], [x + 0.022, R - rr - 0.008], [x + 0.022, R + rr + 0.008], [x - 0.022, R + rr + 0.008]]), { fill: hoop, shade: 0.45, hi: 0.25, inkW: 1, inkHeavy: 1.4, cast: false, sharp: true }); }
+  const head = Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [hx + Math.cos(a) * Re * sq * 0.5, R + Math.sin(a) * Re]; });
+  f.part(pp(head), { fill: mix(wood, '#e8c898', 0.12), shade: 0.35, inkW: 1.4, inkHeavy: 2, cast: false, tex: s.T('wood'), texOp: 0.4 });
+  for (const k of [0.82, 0.55]) f.line(pp(head.map(([x, y]) => [hx + (x - hx) * k, R + (y - R) * k]).concat([[hx + (head[0][0] - hx) * k, R + (head[0][1] - R) * k]])), k > 0.7 ? 2.4 : 1, k > 0.7 ? hoop : dk, { op: 0.7 });
+  f.flat(ell(P(hx - 0.005, R - Re * 0.35), 0.018 * s.ppm, 0.026 * s.ppm, 0, 8), '#140a06');   // the tap hole
+  f.part(pp([[hx + 0.12, 0], [hx + 0.3, 0], [hx + 0.22, 0.07]]), { fill: '#7a5a38', shade: 0.4, inkW: 1, inkHeavy: 1.2, cast: false, sharp: true });   // the chock
+  f.line(pp([[hx, 0.004], [hx + L, 0.004]]), 6, '#0e0a08', { op: 0.5, straight: true });
+  return s;
+}
+
 // ------------------------------------------------------------------------------------------------- BAKE LIST
 const KINDS = {
-  sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
+  sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, barrel: { n: 10, fn: barrel, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
   onions: { n: 6, fn: onions, sets: ['yard', 'room'], top: true }, hanging: { n: 5, fn: hanging, sets: ['room', 'yard'], top: true },
   jar: { n: 6, fn: jar, sets: ['room'] }, bottle: { n: 6, fn: bottle, sets: ['room'] }, cheese: { n: 3, fn: cheese, sets: ['room'] },
   candles: { n: 4, fn: candles, sets: ['room'] }, roll: { n: 4, fn: roll, sets: ['room'] },

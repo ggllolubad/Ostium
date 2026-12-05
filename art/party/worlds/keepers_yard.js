@@ -176,6 +176,17 @@ function hildYard(room = false) {
 // Hild inside her smithy: the same, lit from the forge behind her, mirrored to face back toward it across the anvil
 const hildRoom = () => hildYard(true);
 
+// ------------------------------------------------------------------ GODRIC, THE CELLARER, in the yard and in his cellar
+// His own figure (worlds/keepers.js godric: the tally post he counts on with his one good finger, the candles hugged to
+// his chest, the great ring of keys), relit: in the yard warm from the store's open doors, the moon on his back, breath
+// in the cold; in the cellar under the lantern, mirrored to face across to his barrels.
+function godricLit(room) {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'godric');
+  Fig.forceOpts = room ? { light: [0.5, -0.85], keyTint: '#ffcf8a', shadowTint: '#22161a', rim: null, grimeY: 640 }
+    : { light: [-0.6, -0.8], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [1, -0.25], grimeY: 640 };
+  try { const f = h.build(); if (!room) breath(f, [356, 300], [1, 0.1]); return f; } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ BROTHER FENN AT HIS COUNTER (the Almonry inside)
 // The same man indoors, behind the counter that runs across the Almonry: leaning his weight on it, his near hand flat
 // on the day ledger, the quill in the other poised over the next line, and his head come up to whoever has just walked
@@ -264,6 +275,8 @@ module.exports = {
     { key: 'fenn', name: 'Brother Fenn, the Almoner (yard)', tier: 'human', w: W, h: H_, build: fennYard },
     { key: 'hild', name: 'Mother Hild, the Smith (yard)', tier: 'human', w: W, h: H_, build: hildYard },
     { key: 'hild_room', name: 'Mother Hild in her smithy', tier: 'human', w: W, h: H_, build: hildRoom, flip: true },
+    { key: 'godric', name: 'Godric, the Cellarer (yard)', tier: 'human', w: W, h: H_, build: () => godricLit(false) },
+    { key: 'godric_room', name: 'Godric in his cellar', tier: 'human', w: W, h: H_, build: () => godricLit(true), flip: true },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };
