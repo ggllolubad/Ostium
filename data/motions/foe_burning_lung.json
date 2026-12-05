@@ -1,0 +1,116 @@
+{
+ "base": "foe_mass_rooted",
+ "inhale": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.5,
+    "e": "io",
+    "sq": 1.08
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "sq": 1.09
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "buff"
+ },
+ "exhale": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "sq": 1.08,
+    "off": [
+     -8,
+     0
+    ]
+   },
+   {
+    "t": 0.48,
+    "e": "snap",
+    "sq": 0.92,
+    "off": [
+     22,
+     0
+    ],
+    "b": {
+     "jaw": 4
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 0.97,
+    "off": [
+     8,
+     0
+    ]
+   }
+  ],
+  "impact": 0.48,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "tongue": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     -14,
+     0
+    ],
+    "sq": 1.03
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "off": [
+     44,
+     0
+    ],
+    "s": {
+     "head": [
+      20,
+      4
+     ]
+    },
+    "sq": 0.96
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "off": [
+     18,
+     0
+    ],
+    "s": {
+     "head": [
+      8,
+      2
+     ]
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "intents": {
+  "Inhale": "inhale",
+  "The Last Inhale": "inhale",
+  "Exhale": "exhale",
+  "Burning Breath": "exhale",
+  "The Last Breath": "exhale",
+  "The Tongue": "tongue",
+  "Crushing Bulk": "tongue"
+ },
+ "sway": 0.3,
+ "floor_rotate": false
+}

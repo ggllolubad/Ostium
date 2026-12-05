@@ -1,0 +1,54 @@
+{
+ "base": "foe_humanoid",
+ "knot": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "upperarm_n": -122.5,
+     "forearm_n": 48.8,
+     "hand_n": -129.2,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -72.5,
+     "forearm_n": 83.8,
+     "hand_n": 120.8,
+     "upperarm_f": -127.9,
+     "forearm_f": 108.3,
+     "head": 4,
+     "torso": 8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "upperarm_n": -67.5,
+     "forearm_n": 83.8,
+     "hand_n": 125.8,
+     "upperarm_f": -122.9,
+     "forearm_f": 108.3,
+     "torso": 5
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "Offshore Gust": "knot",
+  "Onshore Gust": "knot",
+  "Knotted Cord": "knot",
+  "The Third Knot": "knot",
+  "A Bolt on the Rank": "knot",
+  "Bird-Bone Whistle": "knot"
+ }
+}

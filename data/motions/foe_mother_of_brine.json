@@ -1,0 +1,83 @@
+{
+ "base": "foe_humanoid_rooted",
+ "embrace": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_n": 31.3,
+     "forearm_n": -17.6,
+     "upperarm_f": -74.1,
+     "forearm_f": 35.4,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -98.7,
+     "forearm_n": -47.6,
+     "upperarm_f": 0.9,
+     "forearm_f": 100.4,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "upperarm_n": -88.7,
+     "forearm_n": -47.6,
+     "upperarm_f": 10.9,
+     "forearm_f": 100.4
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "lullaby": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "io",
+    "b": {
+     "torso": 6,
+     "head": 10
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "io",
+    "b": {
+     "torso": -4,
+     "head": -4
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "torso": 6,
+     "head": 10
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.8,
+  "fx": "hex_all"
+ },
+ "intents": {
+  "Embrace": "embrace",
+  "Devour the Weak": "embrace",
+  "Lullaby": "lullaby",
+  "Cradle Song": "lullaby",
+  "Eat Her Own": "embrace",
+  "Bear a Daughter": "lullaby"
+ }
+}

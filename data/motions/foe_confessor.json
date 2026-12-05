@@ -1,0 +1,230 @@
+{
+ "base": "foe_coil_rooted",
+ "grasp": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "arm": 8,
+     "hand": 6
+    },
+    "s": {
+     "arm": [
+      -12,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "arm": -14,
+     "hand": -8
+    },
+    "s": {
+     "arm": [
+      34,
+      -26
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "arm": -10,
+     "hand": -5
+    },
+    "s": {
+     "arm": [
+      20,
+      -14
+     ]
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "penance": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "s": {
+     "bell_pull": [
+      0,
+      -10
+     ]
+    },
+    "b": {
+     "head": -6
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "snap",
+    "s": {
+     "bell_pull": [
+      0,
+      40
+     ]
+    },
+    "b": {
+     "head": 8,
+     "lamp": 6
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "s": {
+     "bell_pull": [
+      0,
+      10
+     ]
+    },
+    "b": {
+     "lamp": -4
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "absolve": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "head": 14,
+     "jaw": 8
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "b": {
+     "head": 12,
+     "jaw": 6
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "heal"
+ },
+ "whisper": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "penitent_l": -6,
+     "penitent_l_head": -14,
+     "penitent_r": 6,
+     "penitent_r_head": 14,
+     "jaw": 10
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "b": {
+     "penitent_l": -5,
+     "penitent_l_head": -12,
+     "penitent_r": 5,
+     "penitent_r_head": 12,
+     "jaw": 6
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "burn": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "head": -10,
+     "jaw": 20,
+     "lamp": -8
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "head": 8,
+     "jaw": 30,
+     "lamp": 10
+    },
+    "s": {
+     "arm": [
+      30,
+      0
+     ]
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "grille": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "s": {
+     "head": [
+      20,
+      10
+     ]
+    },
+    "b": {
+     "head": 8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "s": {
+     "head": [
+      16,
+      8
+     ]
+    },
+    "b": {
+     "head": 6
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "intents": {
+  "The Charred Hand": "grasp",
+  "Penance": "penance",
+  "Absolution": "absolve",
+  "The Penitents Whisper": "whisper",
+  "Then Burn": "burn",
+  "To the Grille": "grille",
+  "Call a Penitent": "penance"
+ }
+}

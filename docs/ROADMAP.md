@@ -37,10 +37,19 @@ Decisions still open are under "Open questions".
 - [ ] No dominant deck, no dead cards (redesign plan exit criteria); card list locked at the end
 
 ## 4. Animations
-- [ ] Per-calling motion sets in Godot bone rigs: idle, attack, hit and cast exist in basic form; build per-card timing and effects (Claude)
-- [ ] Card effects: element impacts, block, buffs and debuffs, Conjunctions (Claude)
-- [ ] Enemy intents and abilities animated, rulers' signature moves (Claude)
-- [ ] The Elementalist's hand sign changes with attunement (Claude)
+- [x] Keyframed motion engine for the Living Ink rigs: clips in data, leg IK, cloth trailing, levelled and floor-standing props, per-clip draw order, impact and release timing (docs/ANIMATION.md) (Claude, 2026-12-04)
+- [x] Per-calling motion sets: each calling has its own idle, Death's Door idle, hit, heavy hit, death, step and 6 to 9 action clips; paths share their calling's set (Claude, 2026-12-04)
+- [x] Every card routed to a clip of its calling by what it does and whom it targets; effects timed to the clip (melee on impact, flasks, bolts, sand and light thrown on release, flurries on each hit) (Claude, 2026-12-04)
+- [x] Foe archetype sets by body plan (humanoid, beast, flier, coil, mass) on every foe rig; intents routed the same way (Claude, 2026-12-04)
+- [x] The Elementalist's sign turns over when his course changes (Claude, 2026-12-04)
+- [x] Physics and logic pass (2026-12-04): gravity pendulums on cloth, hair, sleeves and hanging props; planted feet that step; two-handed holds by arm IK; elbow limits; floor contact for robes, doors, props and limbs; two review rounds (logic and art direction) on every hero clip; tools/anim/lint.py and tests/motion_audit.gd (Claude)
+- [ ] Cole's review of the hero motions in a build; next pass on his notes (Cole, then Claude)
+- [x] Rulers' signature moves: all 45 rulers have a set of their own, each named move routed to its clip (Claude, 2026-12-04)
+- [ ] Elites' signature moves (they play their archetype set until then) (Claude)
+- [ ] Foe sets, second pass: beasts walk (four-leg planting), crab claws as the striking chain, distinct strike / heavy / sweep poses for humanoids, mass creatures that scatter and regroup; remaining floor contacts on the largest rulers (Thunder Whale, Leviathan in the Ice, Rift Leviathan) belong to their own sets (Claude)
+- [x] Per-card exceptions where the slot rule picks badly (data/motions/cards.json, 641 cards reviewed) (Claude, 2026-12-04)
+- [ ] Two-handed holds by arm IK (Executioner, Doomsayer and Chronomancer staffs) (Claude)
+- [x] Conjunction effects: a signature effect per course pair (Claude, 2026-12-04)
 
 ## 5. Sound
 - [ ] Sound effects for cards, hits, elements, UI, map and hub (sourcing plan to be agreed with Cole: library, commissioned or generated)

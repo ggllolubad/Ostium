@@ -1,0 +1,71 @@
+{
+ "base": "foe_mass_rooted",
+ "valve": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "b": {
+     "valve": 8
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "valve": -35,
+     "steam_1": 20,
+     "steam_2": -20,
+     "steam_3": 20
+    },
+    "sq": 1.04
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "valve": -10,
+     "steam_1": 10,
+     "steam_2": -10
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "rake": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "door": -10,
+     "stoker_1": -15,
+     "stoker_2": -10
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "door": -16,
+     "stoker_1": 25,
+     "stoker_2": 20
+    }
+   }
+  ],
+  "impact": 0.56,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "intents": {
+  "The Valve Lifts": "valve",
+  "The Seams Split": "valve",
+  "Weeping Seams": "valve",
+  "Rake the Coals": "rake",
+  "Shovel": "rake"
+ }
+}

@@ -30,6 +30,7 @@ var hit_t := -1.0
 var seed_phase := 0.0
 var sprite_size := Vector2(240, 288)
 var bone: BoneRig = null   # Living Ink bone rig, when the unit has one
+var mp: MotionPlayer = null # keyframed motion set (scripts/motion_player.gd); null keeps the procedural motion below
 var li_anim := {}           # the rig's motion hints: hand bone, strike / raise bones (data/rigs_li/<key>.json `anim`)
 var sunk: TextureRect       # a creature's second pose while it holds Block (rigs_li/<key>/full_sunk.webp)
 var body: CanvasGroup        # the rig drawn as one picture, lit by the fight's lights (shaders/unit_lit)
@@ -171,6 +172,12 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 		body.add_child(sunk)
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
+	var m := MotionPlayer.new()
+	if m.setup(Motion.set_name_for(key, String(u.side)), facing, seed_phase, bone):
+		mp = m
+		# rulers move with more weight than their court: slower wind-ups, longer holds (effects stay in sync)
+		var tier := String(Data.ENEMIES.get(String(u.key), {}).get("tier", "")) if u.side != "hero" else ""
+		mp.speed = 0.82 if tier == "boss" else (0.92 if tier == "elite" else 1.0)
 	_setup_info(u)
 
 func _setup_info(u: Dictionary) -> void:
@@ -228,7 +235,10 @@ func feet_y() -> float:
 
 func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 	if bone != null and u.side == "hero":
+		var v_now := bone.variant
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
+		if mp != null and v_now != "" and bone.variant != v_now and not mp.busy() and mp.has_clip("attune"):
+			mp.play("attune")   # the Elementalist's sign turns over to the new course
 	hp = u.hp
 	max_hp = u.max_hp
 	block = u.block
@@ -559,6 +569,10 @@ func _process(delta: float) -> void:
 	_pose()
 
 func _pose() -> void:
+	if mp != null:
+		mp.dd = dd
+		mp.apply(bone, get_process_delta_time())
+		return
 	if bone != null:
 		_pose_bones()
 		return
@@ -682,6 +696,41 @@ func _w(pose: Dictionary, g: String, rot := 0.0, dx := 0.0, dy := 0.0, sx := 1.0
 	var p: Array = pose.get(g, [0.0, 0.0, 0.0, 1.0, 1.0])
 	pose[g] = [p[0] + rot, p[1] + dx, p[2] + dy, p[3] * sx, p[4] * sy]
 
+## Plays a card's motion: {"impact": s, "release": s, "fx": how its effect travels, "hits": [s...], "clip": name}.
+## Empty when this unit has no motion set (the caller falls back to play_action).
+func play_card(card_id: String) -> Dictionary:
+	if mp == null:
+		return {}
+	return play_clip(CardMotion.clip_for(card_id, mp.set_d))
+
+## Plays a clip (or a slot name) from the unit's set; same result shape as play_card.
+func play_clip(n: String) -> Dictionary:
+	if mp == null:
+		return {}
+	if not mp.has_clip(n):
+		var opts: Array = mp.set_d.get("slots", {}).get(n, [])
+		n = String(opts[0]) if not opts.is_empty() else ""
+	if n == "" or not mp.has_clip(n):
+		return {}
+	var c: Dictionary = mp.set_d[n]
+	var hits: Array = []
+	for h in c.get("hits", []):
+		hits.append(float(h) * float(c.dur))
+	var imp := mp.play(n)
+	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits}
+
+## The fall when this unit dies; returns its length (0 when there is none, and the caller just fades it).
+func play_death() -> float:
+	if mp == null or not mp.has_clip("death"):
+		return 0.0
+	mp.play("death")
+	return mp.duration("death")
+
+## A small hop when the unit changes rank.
+func play_step() -> void:
+	if mp != null and mp.has_clip("step") and not mp.busy():
+		mp.play("step")
+
 ## Plays an action; returns the seconds until the blow lands so callers can sync effects.
 func play_action(kind: String, dur := 0.62) -> float:
 	if kind == "":
@@ -692,14 +741,27 @@ func play_action(kind: String, dur := 0.62) -> float:
 func default_attack() -> String:
 	return rig.get("anim", {}).get("attack", "swing")
 
-func play_hit() -> void:
+func play_hit(heavy := false) -> void:
+	if mp != null:
+		mp.play_hit(heavy)
 	hit_t = 0.0
 	var tw := sprite.create_tween()
 	tw.tween_property(sprite, "modulate", Color(1.6, 1.3, 1.3), 0.05)
 	tw.tween_property(sprite, "modulate", Color(1, 1, 1), 0.25)
 
+## The art of a thing this unit holds (the Alchemist's flask), for a thrown copy of it; null when it has none.
+func held_texture(bone_name: String) -> Texture2D:
+	if bone == null:
+		return null
+	for l in bone.rig.get("layers", []):
+		if String(l.bone) == bone_name:
+			return bone.layer_tex.get(l.name, [null])[0]
+	return null
+
 ## Hand point in this view's local coordinates (projectile origin).
 func hand_point() -> Vector2:
+	if mp != null and mp.set_d.has("hand") and bone.bones().has(String(mp.set_d.hand)):
+		return sprite.position + bone.bone_point(String(mp.set_d.hand))
 	if bone != null:
 		for b in [String(li_anim.get("hand", "")), "hand_f", "forearm_f", "hand_n", "head"]:
 			if bone.bones().has(b):

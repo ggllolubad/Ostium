@@ -1,0 +1,15 @@
+{
+ "base": "hero_alchemist",
+ "level": {
+  "cane": 0.7
+ },
+ "floor": [
+  "cane",
+  "skirt"
+ ],
+ "dyn": {
+  "apron": "skirt",
+  "still": "strap",
+  "skirt": "skirt"
+ }
+}

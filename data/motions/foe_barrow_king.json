@@ -1,0 +1,207 @@
+{
+ "base": "foe_humanoid_rooted",
+ "sweep": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.38,
+    "e": "out",
+    "b": {
+     "upperarm_n": 32.7,
+     "forearm_n": 73.9,
+     "hand_n": 64.0,
+     "torso": -2.8,
+     "head": -3
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "upperarm_n": 34.7,
+     "forearm_n": 73.9,
+     "hand_n": 64.0,
+     "torso": -3.1,
+     "head": -3
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -87.3,
+     "forearm_n": 23.9,
+     "hand_n": 59.0,
+     "torso": 3.5,
+     "head": 3
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "upperarm_n": -112.3,
+     "forearm_n": 28.9,
+     "hand_n": 59.0,
+     "torso": 2.8
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "axe": {
+  "dur": 1.15,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "upperarm_n": 132.7,
+     "forearm_n": 63.9,
+     "hand_n": 44.0,
+     "torso": -2.8,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "b": {
+     "upperarm_n": 129.7,
+     "forearm_n": 63.9,
+     "hand_n": 44.0,
+     "torso": -2.8,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "b": {
+     "upperarm_n": -67.3,
+     "forearm_n": 48.9,
+     "hand_n": 59.0,
+     "torso": 4.9,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "b": {
+     "upperarm_n": -65.3,
+     "forearm_n": 49.9,
+     "hand_n": 59.0,
+     "torso": 3.5
+    }
+   }
+  ],
+  "impact": 0.62,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "winter": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "sq": 1.03,
+    "b": {
+     "head": -12,
+     "torso": -4
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "head": 10,
+     "torso": 6,
+     "breath": 10
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "b": {
+     "head": 8,
+     "torso": 4
+    }
+   }
+  ],
+  "impact": 0.55,
+  "release": 0.53,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "shield": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "upperarm_n": -37.3,
+     "forearm_n": -86.1,
+     "hand_n": 34.0,
+     "torso": 6,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "upperarm_n": -35.3,
+     "forearm_n": -90.1,
+     "hand_n": 35.0,
+     "torso": 6,
+     "head": 8
+    }
+   }
+  ],
+  "impact": 0.4,
+  "still": 1.0,
+  "fx": "ward"
+ },
+ "summon": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "upperarm_f": -95.2,
+     "forearm_f": -83.5,
+     "torso": -6,
+     "head": -10
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "upperarm_f": -97.2,
+     "forearm_f": -84.5,
+     "torso": -6,
+     "head": -10
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "buff"
+ },
+ "intents": {
+  "Rotting Sweep": "sweep",
+  "Royal Axe": "axe",
+  "Plague of Kings": "sweep",
+  "The Long Winter": "winter",
+  "The Plague Pours Out": "winter",
+  "Barrow Shield": "shield",
+  "Summon the Court": "summon"
+ }
+}

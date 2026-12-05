@@ -1,0 +1,169 @@
+{
+ "base": "foe_mass_rooted",
+ "idle": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "pendulum": -10,
+     "hand_sec": 0
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "pendulum": 10,
+     "hand_sec": 30
+    }
+   },
+   {
+    "t": 0.999,
+    "e": "io",
+    "b": {
+     "hand_sec": 60
+    }
+   }
+  ],
+  "loop": true
+ },
+ "strike": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "hammer": -60
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "hammer": 25,
+     "bell": 6
+    },
+    "sq": 0.98
+   },
+   {
+    "t": 0.7,
+    "e": "out",
+    "b": {
+     "hammer": 0,
+     "bell": -4
+    }
+   }
+  ],
+  "impact": 0.52,
+  "still": 0.8,
+  "fx": "melee"
+ },
+ "pendulum": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "pendulum": 30
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "pendulum": -40
+    },
+    "sq": 0.98
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "pendulum": 12
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "midnight": {
+  "dur": 1.6,
+  "keys": [
+   {
+    "t": 0.6,
+    "e": "in",
+    "b": {
+     "hand_min": 360,
+     "hand_hour": 90
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "snap",
+    "b": {
+     "hand_min": 360,
+     "hand_hour": 90,
+     "hammer": -60
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "snap",
+    "b": {
+     "hand_min": 360,
+     "hand_hour": 90,
+     "hammer": 25,
+     "bell": 6
+    },
+    "sq": 0.97
+   },
+   {
+    "t": 1.0,
+    "e": "lin",
+    "b": {
+     "hand_min": 360,
+     "hand_hour": 90
+    }
+   }
+  ],
+  "impact": 0.78,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "stop": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "snap",
+    "b": {
+     "pendulum": 0,
+     "hand_sec": -20
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "pendulum": 0,
+     "hand_sec": -20
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 1.0,
+  "fx": "hex_all"
+ },
+ "intents": {
+  "Strike the Hour": "strike",
+  "Pendulum": "pendulum",
+  "Midnight": "midnight",
+  "Stop All Clocks": "stop",
+  "The Chime": "strike"
+ }
+}

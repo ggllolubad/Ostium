@@ -1,0 +1,150 @@
+{
+ "base": "foe_mass",
+ "tips": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "float": -4
+    },
+    "s": {
+     "float": [
+      0,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "float": 9
+    },
+    "s": {
+     "float": [
+      10,
+      -6
+     ]
+    },
+    "off": [
+     14,
+     0
+    ]
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "float": 3
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "swings": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "float": -6
+    },
+    "s": {
+     "float": [
+      0,
+      -16
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "float": 10
+    },
+    "s": {
+     "float": [
+      10,
+      -8
+     ]
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "out",
+    "b": {
+     "float": -3
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "falls": {
+  "dur": 1.4,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "float": -6
+    },
+    "s": {
+     "float": [
+      0,
+      -30
+     ]
+    },
+    "sq": 1.02
+   },
+   {
+    "t": 0.62,
+    "e": "in",
+    "b": {
+     "float": 12
+    },
+    "s": {
+     "float": [
+      24,
+      -40
+     ]
+    },
+    "off": [
+     20,
+     0
+    ],
+    "sq": 0.97
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "b": {
+     "float": 6
+    },
+    "s": {
+     "float": [
+      10,
+      -16
+     ]
+    }
+   }
+  ],
+  "impact": 0.62,
+  "still": 1.0,
+  "fx": "quake"
+ },
+ "intents": {
+  "The Saint Tips": "tips",
+  "The Saint Swings": "swings",
+  "The Saint Falls": "falls",
+  "The Shared Burn": "swings",
+  "The Comb Pours": "tips",
+  "The Comb Spills": "tips"
+ }
+}

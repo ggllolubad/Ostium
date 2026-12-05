@@ -1,0 +1,163 @@
+{
+ "base": "foe_beast",
+ "idle": {
+  "dur": 3.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "neck_1": 0,
+     "neck_2": 0,
+     "head": 0
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "neck_1": -3,
+     "neck_2": 2,
+     "head": 3
+    }
+   }
+  ],
+  "loop": true,
+  "plant": true
+ },
+ "beak": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "neck_1": -15,
+     "neck_2": 40,
+     "neck_3": -30,
+     "head": -5
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "lin",
+    "b": {
+     "neck_1": -16,
+     "neck_2": 42,
+     "neck_3": -32,
+     "head": -5
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "neck_1": 35,
+     "neck_2": -25,
+     "neck_3": -5,
+     "head": 35
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "neck_1": 25,
+     "neck_2": -15,
+     "neck_3": -3,
+     "head": 25
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.95,
+  "fx": "pierce",
+  "plant": true
+ },
+ "two": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "b": {
+     "neck_1": -12,
+     "neck_2": 34,
+     "neck_3": -26
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "snap",
+    "b": {
+     "neck_1": 30,
+     "neck_2": -20,
+     "neck_3": -4,
+     "head": 30
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "out",
+    "b": {
+     "neck_1": -12,
+     "neck_2": 34,
+     "neck_3": -26
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "snap",
+    "b": {
+     "neck_1": 35,
+     "neck_2": -25,
+     "neck_3": -5,
+     "head": 35
+    }
+   }
+  ],
+  "impact": 0.66,
+  "still": 0.95,
+  "fx": "pierce",
+  "hits": [
+   0.4,
+   0.66
+  ],
+  "plant": true
+ },
+ "still": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "io",
+    "b": {
+     "neck_1": -4,
+     "neck_2": 8,
+     "head": -4
+    }
+   },
+   {
+    "t": 0.9,
+    "e": "io",
+    "b": {
+     "neck_1": -4,
+     "neck_2": 8,
+     "head": -4
+    }
+   }
+  ],
+  "impact": 0.3,
+  "still": 1.0,
+  "fx": "buff",
+  "plant": true
+ },
+ "intents": {
+  "The Beak Falls": "beak",
+  "Lift to the Crop": "beak",
+  "Gulp": "beak",
+  "Two Strikes": "two",
+  "Stand Still": "still",
+  "The Crop Splits": "two"
+ }
+}

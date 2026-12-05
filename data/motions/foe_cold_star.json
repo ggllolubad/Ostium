@@ -1,0 +1,192 @@
+{
+ "base": "foe_mass",
+ "sway": 0.0,
+ "idle": {
+  "dur": 6.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "ring_1": -6,
+     "ring_2": 4,
+     "ring_3": -3
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "ring_1": 6,
+     "ring_2": -4,
+     "ring_3": 3
+    }
+   }
+  ],
+  "loop": true
+ },
+ "open": {
+  "dur": 1.4,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "s": {
+     "lid_u": [
+      0,
+      -26
+     ],
+     "lid_l": [
+      0,
+      20
+     ]
+    },
+    "b": {
+     "ring_1": 30,
+     "ring_2": -20
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "s": {
+     "lid_u": [
+      0,
+      -28
+     ],
+     "lid_l": [
+      0,
+      22
+     ]
+    },
+    "b": {
+     "ring_1": 40,
+     "ring_2": -28
+    }
+   }
+  ],
+  "impact": 0.45,
+  "release": 0.42,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "wider": {
+  "dur": 1.4,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "sq": 1.04,
+    "s": {
+     "lid_u": [
+      0,
+      -48
+     ],
+     "lid_l": [
+      0,
+      38
+     ]
+    },
+    "b": {
+     "ring_1": 60,
+     "ring_2": -40,
+     "ring_3": 30
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 1.03,
+    "s": {
+     "lid_u": [
+      0,
+      -48
+     ],
+     "lid_l": [
+      0,
+      38
+     ]
+    },
+    "b": {
+     "ring_1": 70,
+     "ring_2": -46,
+     "ring_3": 34
+    }
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.48,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "lance": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "s": {
+     "lid_u": [
+      0,
+      8
+     ],
+     "lid_l": [
+      0,
+      -6
+     ]
+    },
+    "b": {
+     "ring_1": -20,
+     "ring_2": 14
+    },
+    "sq": 0.97
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "s": {
+     "lid_u": [
+      0,
+      -40
+     ],
+     "lid_l": [
+      0,
+      30
+     ]
+    },
+    "b": {
+     "ring_1": 30,
+     "ring_2": -20,
+     "ring_3": 20
+    },
+    "sq": 1.04
+   },
+   {
+    "t": 0.75,
+    "e": "out",
+    "s": {
+     "lid_u": [
+      0,
+      -10
+     ],
+     "lid_l": [
+      0,
+      8
+     ]
+    }
+   }
+  ],
+  "impact": 0.52,
+  "release": 0.5,
+  "still": 0.9,
+  "fx": "bolt"
+ },
+ "intents": {
+  "Black Gaze": "open",
+  "Stop the Warmth": "open",
+  "The Eye Opens": "open",
+  "It Opens Wider": "wider",
+  "Star Lance": "lance",
+  "Collapse": "wider"
+ }
+}

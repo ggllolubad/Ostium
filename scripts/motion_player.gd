@@ -1,0 +1,926 @@
+class_name MotionPlayer
+extends RefCounted
+## Plays a motion set on one BoneRig: the looping idle (or the Death's Door idle), one action at a time on top of it,
+## a hit recoil, and cloth that trails the body's movement. Shared by the fight (ui_unit.gd) and the motion previews
+## (tests/motion_preview.gd), so what is reviewed is what plays.
+
+const LEGS := [["thigh_n", "shin_n", "foot_n"], ["thigh_f", "shin_f", "foot_f"]]
+
+var set_d: Dictionary = {}
+var facing := 1.0
+var phase := 0.0          # each unit breathes on its own phase
+var t_idle := 0.0
+var act := {}             # {"clip": Dictionary, "name": String, "t": float}
+var hit := {}             # {"clip": Dictionary, "t": float}
+var dd := false           # at Death's Door: the heavier idle
+var speed := 1.0          # the combat-speed option scales actions, not the idle
+
+var dyn := {}             # bone -> {"p": preset, "phi", "w", "L", "rest", "pv"(prev pivot), "v"(prev velocity)}: gravity on loose things
+var feet := {}            # thigh bone -> {"anchor": Vector2, "step": {} }: where a planted foot stands (rig space + figure offset)
+var grips := []           # [{"prop", "side", "local"}]: an off hand held on a two-handed prop
+var _rest_low := {}       # floor bone -> lowest point of its art as drawn (rig px)
+var legs := []            # [thigh, shin, foot] triples this rig plants: a man's two legs, a beast's four, every figure of a crew
+var crew := []            # [{"p": prefix, "lag": seconds, "groups": {}}]: figures of a many-figure rig acting a little out of step
+var groups := {}          # group -> [[bone, weight], ...]: how a clip's "g" channels reach this rig's bones
+var sway := []            # [[bone, amplitude, rate, phase], ...]: the small life every unkeyed bone keeps
+
+func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -> bool:
+	set_d = Motion.load_set(set_name) if set_name != "" else {}
+	facing = f
+	phase = seed_phase
+	if rig != null and not set_d.is_empty():
+		_resolve_groups(rig)
+		_resolve_legs_and_crew(rig)
+		_resolve_dynamics(rig)
+		_resolve_grips(rig)
+		if not grips.is_empty():
+			for bw in groups.get("reach", []):
+				bw[1] = float(bw[1]) * 0.6   # a two-handed swing is a shorter arc: the other hand must keep up
+		if set_d.get("auto_dyn", false):
+			# the set names kinds of thing ("skirt", "cloak"); bind every bone of that kind on this rig
+			var fl := []
+			for b in rig.bones():
+				if rig.bones()[b].parent != null and _matches(String(b), set_d.get("floor", [])):
+					fl.append(b)
+			set_d = set_d.duplicate()
+			set_d["floor"] = fl
+		if set_d.get("floor_props", false):
+			var B: Dictionary = rig.bones()
+			for b in B:
+				if B[b].parent == null or _matches(String(b), ["thigh", "shin", "foot", "pelvis", "leg", "toe", "root", "base", "floor", "heap", "mound", "throne"]):
+					continue
+				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
+			for b in B:
+				var lo := -INF
+				for c in _art_corners(rig, String(b)):
+					lo = max(lo, (c as Vector2).y)
+				if lo > -INF:
+					_prop_rest_low[b] = lo
+			for b in _long_props.keys():
+				if not _prop_rest_low.has(b):
+					_long_props.erase(b)
+		for b in set_d.get("floor", []):
+			var lo := -INF
+			for c in _art_corners(rig, String(b)):
+				lo = max(lo, (c as Vector2).y)
+			_rest_low[b] = lo
+	return not set_d.is_empty()
+
+# ------------------------------------------------------------------ group channels (foes of every shape)
+const REACH := ["claw", "pincer", "jaw", "tentacle", "arm_", "neck", "head", "stinger", "trunk", "tusk", "chelicera",
+	"palp", "tongue", "beak", "horn", "antler", "hand", "fist", "weapon", "sword", "axe", "spear", "hook", "mace",
+	"staff", "blade", "scythe", "hammer", "pole", "whip", "lash", "seg"]
+const SKIP_REACH := ["leg", "thigh", "shin", "foot", "wing", "tail", "eye", "hair", "cape", "cloak", "skirt", "robe"]
+
+## Works out, for this rig, which bones each group channel turns and by how much. Humanoid arms bind to the arm that
+## holds the weapon (W) and the other one (O). "reach", "head" and "jaw" are signed per bone so a positive value
+## always carries the bone's tip toward the foe and down (a blow), whichever way the bone was drawn.
+func _resolve_groups(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	var kids := {}
+	for b in B:
+		var p: Variant = B[b].parent
+		if p != null:
+			if not kids.has(p):
+				kids[p] = []
+			kids[p].append(b)
+	# the weapon side: an extra bone carried by a hand
+	var w_side := "n"
+	var li: Dictionary = rig.rig.get("anim", {}) if rig.rig.get("anim") is Dictionary else {}
+	var strike: Array = li.get("strike", [])
+	if not strike.is_empty():
+		w_side = "f" if String(strike[0]).ends_with("_f") else "n"
+	else:
+		for side in ["n", "f"]:
+			for k in kids.get("hand_" + side, []):
+				if not String(k).begins_with("finger"):
+					w_side = side
+		if not kids.has("hand_n") and not kids.has("hand_f"):
+			for side in ["f", "n"]:
+				if kids.has("forearm_" + side) and kids["forearm_" + side].size() > 1:
+					w_side = side
+	var o_side := "f" if w_side == "n" else "n"
+	for pre in [["w", w_side], ["o", o_side]]:
+		groups[pre[0] + "u"] = [["upperarm_" + pre[1], 1.0]]
+		groups[pre[0] + "f"] = [["forearm_" + pre[1], 1.0]]
+		groups[pre[0] + "h"] = [["hand_" + pre[1], 1.0]]
+	var reach := []
+	if not strike.is_empty():
+		for i in strike.size():
+			reach.append([String(strike[i]), [1.0, 0.45, 0.2, 0.1][min(3, i)] * _sign(rig, String(strike[i]), kids)])
+	elif B.has("upperarm_" + w_side):
+		for i in 3:
+			var nm: String = ["upperarm_", "forearm_", "hand_"][i] + w_side
+			reach.append([nm, [1.0, 0.45, 0.2][i] * _sign(rig, nm, kids)])
+	else:
+		# the head turns with its own channel; it joins the reach only when nothing else can strike
+		for pass_i in 2:
+			for b in B:
+				var nm := String(b)
+				if pass_i == 0 and (nm == "head" or nm.contains("neck")):
+					continue
+				if _matches(nm, REACH) and not _matches(nm, SKIP_REACH) and B[b].parent != null:
+					reach.append([b, pow(0.6, _depth(B, nm, REACH)) * _sign(rig, nm, kids)])
+			if not reach.is_empty():
+				break
+		# a long chain (a worm's segments) would add up to a fold: cap each chain's whole turn (two claws are two chains)
+		var chains := {}
+		var in_reach := {}
+		for bw in reach:
+			in_reach[bw[0]] = true
+		for bw in reach:
+			var top: String = bw[0]
+			var cur: Variant = B[top].parent
+			while cur != null and in_reach.has(cur):
+				top = cur
+				cur = B[cur].parent
+			if not chains.has(top):
+				chains[top] = []
+			chains[top].append(bw)
+		for top in chains:
+			var total := 0.0
+			for bw in chains[top]:
+				total += abs(float(bw[1]))
+			if total > 1.4:
+				for bw in chains[top]:
+					bw[1] = float(bw[1]) * 1.4 / total
+	groups["reach"] = reach
+	var oreach := []
+	if B.has("upperarm_" + o_side):
+		for i in 3:
+			var nm: String = ["upperarm_", "forearm_", "hand_"][i] + o_side
+			if B.has(nm):
+				oreach.append([nm, [1.0, 0.45, 0.2][i] * _sign(rig, nm, kids)])
+	groups["oreach"] = oreach
+	var head := []
+	var jaw := []
+	var wing := []
+	var tail := []
+	var legs := []
+	for b in B:
+		var nm := String(b)
+		if nm.contains("jaw") or nm.contains("chelicera") or nm.contains("mandible") or nm.contains("beak"):
+			jaw.append([nm, _sign(rig, nm, kids)])
+		elif nm == "head" or nm.contains("neck"):
+			head.append([nm, _sign(rig, nm, kids) * (0.6 if nm.contains("neck") else 1.0)])
+		if nm.contains("wing"):
+			wing.append([nm, pow(0.55, _depth(B, nm, ["wing"]))])
+		if nm.contains("tail"):
+			tail.append([nm, pow(0.75, _depth(B, nm, ["tail"]))])
+		if nm.begins_with("leg") or nm.begins_with("thigh"):
+			legs.append([nm, 1.0 if _depth(B, nm, ["leg", "thigh"]) == 0 else 0.0])
+	groups["head"] = head
+	groups["jaw"] = jaw
+	groups["wing"] = wing
+	groups["tail"] = tail
+	groups["legs"] = legs
+	# every bone not otherwise driven keeps a little life of its own
+	var amp: float = float(set_d.get("sway", 0.0))
+	if amp > 0.0:
+		var i := 0
+		for b in B:
+			i += 1
+			if B[b].parent == null:
+				continue
+			var a := amp * (1.8 if _matches(String(b), REACH + ["tail", "wing", "tentacle"]) else 1.0)
+			sway.append([b, a, 0.9 + 0.13 * (i % 5), i * 0.7])
+
+static func _matches(b: String, words: Array) -> bool:
+	for w in words:
+		if b.contains(w):
+			return true
+	return false
+
+## How far down a chain of like bones a bone sits (0 for the first of them).
+static func _depth(B: Dictionary, b: String, words: Array) -> int:
+	var d := 0
+	var cur: Variant = B[b].parent
+	while cur != null and B.has(cur) and _matches(String(cur), words):
+		d += 1
+		cur = B[cur].parent
+	return d
+
+## +1 or -1: which turn carries this bone's tip toward the foe and down, in the authoring (facing right) space.
+func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
+	var B: Dictionary = rig.bones()
+	var p := Vector2(B[b].pivot[0], B[b].pivot[1])
+	var tip := p
+	if kids.has(b):
+		var c: String = kids[b][0]
+		tip = Vector2(B[c].pivot[0], B[c].pivot[1])
+	else:
+		for l in rig.rig.layers:
+			if String(l.bone) == b:
+				var t: Array = rig.layer_tex.get(l.name, [])
+				if not t.is_empty() and t[0] != null:
+					tip = Vector2(l.pos[0], l.pos[1]) + t[0].get_size() * 0.5
+				break
+	var d := (tip - p)
+	d.x *= facing   # foes are drawn mirrored
+	if d.length() < 1.0:
+		return 1.0
+	d = d.normalized()
+	var v := Vector2(-d.y, d.x)   # where a clockwise turn sends the tip
+	return 1.0 if v.dot(Vector2(1.0, 0.6)) >= 0.0 else -1.0
+
+## Turns a sampled pose's group channels into bone angles (and "spread" into shifts: the parts of a swarm or a
+## cluster moving out from its centre, or in toward it).
+func _expand(p: Dictionary, gr: Dictionary = {}) -> Dictionary:
+	if p.g.is_empty():
+		return p
+	var G: Dictionary = groups if gr.is_empty() else gr
+	for g in p.g:
+		if g == "spread":
+			for sv in G.get("_spread", []):
+				p.s[sv[0]] = p.s.get(sv[0], Vector2.ZERO) + (sv[1] as Vector2) * float(p.g[g])
+			continue
+		for bw in G.get(g, []):
+			p.b[bw[0]] = p.b.get(bw[0], 0.0) + float(p.g[g]) * float(bw[1])
+	return p
+
+func has_clip(n: String) -> bool:
+	return set_d.has(n) and set_d[n] is Dictionary and set_d[n].has("_tracks")
+
+## Starts an action; returns seconds until its impact (the moment effects and numbers should land).
+func play(n: String) -> float:
+	if not has_clip(n):
+		return 0.0
+	var c: Dictionary = set_d[n]
+	act = {"clip": c, "name": n, "t": 0.0}
+	return float(c.get("impact", 0.5)) * float(c.dur) / speed
+
+func release_time(n: String) -> float:
+	if not has_clip(n):
+		return 0.0
+	var c: Dictionary = set_d[n]
+	return float(c.get("release", c.get("impact", 0.5))) * float(c.dur) / speed
+
+func duration(n: String) -> float:
+	return float(set_d[n].dur) / speed if has_clip(n) else 0.0
+
+func play_hit(heavy := false) -> void:
+	var n := "hit_heavy" if heavy and has_clip("hit_heavy") else "hit"
+	if has_clip(n):
+		hit = {"clip": set_d[n], "t": 0.0}
+
+func busy() -> bool:
+	return not act.is_empty()
+
+## Advances the clocks and writes the pose into the rig (display offset in px is returned through the rig).
+func apply(rig: BoneRig, delta: float) -> void:
+	t_idle += delta
+	var pose := Motion.empty_pose()
+	var idle_n := "idle_dd" if dd and has_clip("idle_dd") else "idle"
+	var z := {}
+	var hide := {}
+	var plant := false
+	var idle_w := 1.0
+	if not act.is_empty():
+		act.t += delta * speed
+		var c: Dictionary = act.clip
+		var u: float = act.t / float(c.dur)
+		if u >= 1.0 and c.get("hold", false):
+			u = 1.0   # a fall stays down while the figure fades
+		if u >= 1.0 and not c.get("hold", false):
+			act = {}
+		else:
+			# the idle settles under a big action so it does not wobble the blow
+			idle_w = 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
+			Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
+			z = Motion.z_at(c, u)
+			hide = Motion.hidden_at(c, u)
+			plant = c.get("plant", false)
+	var free: bool = not act.is_empty() and act.clip.get("free", false)   # the clip moves the legs itself (a step)
+	if has_clip(idle_n):
+		var ic: Dictionary = set_d[idle_n]
+		Motion.accumulate(pose, _expand(Motion.sample(ic, (t_idle + phase) / float(ic.dur))), idle_w, facing)
+		plant = plant or ic.get("plant", false)
+	for sw in sway:
+		pose.b[sw[0]] = pose.b.get(sw[0], 0.0) + float(sw[1]) * sin((t_idle + phase) * float(sw[2]) + float(sw[3])) * idle_w
+	# every figure of a crew plays the same clip, each a beat behind the last, on its own bones
+	for m in crew:
+		var mp_pose := Motion.empty_pose()
+		if not act.is_empty():
+			var cc: Dictionary = act.clip
+			var uu: float = clamp((float(act.t) - float(m.lag)) / float(cc.dur), 0.0, 1.0)
+			Motion.accumulate(mp_pose, _expand(Motion.sample(cc, uu), m.groups), 1.0, facing)
+		if has_clip(idle_n):
+			var icc: Dictionary = set_d[idle_n]
+			Motion.accumulate(mp_pose, _expand(Motion.sample(icc, (t_idle + phase + float(m.lag) * 7.0) / float(icc.dur)), m.groups), idle_w, facing)
+		for b in mp_pose.b:
+			var nb: String = String(m.p) + String(b)
+			if rig.bones().has(nb):
+				pose.b[nb] = pose.b.get(nb, 0.0) + mp_pose.b[b]
+		if mp_pose.pel != Vector2.ZERO and rig.bones().has(String(m.p) + "pelvis"):
+			pose.s[String(m.p) + "pelvis"] = pose.s.get(String(m.p) + "pelvis", Vector2.ZERO) + mp_pose.pel
+		for b in mp_pose.s:
+			pose.s[b] = pose.s.get(b, Vector2.ZERO) + mp_pose.s[b]
+	if not hit.is_empty():
+		hit.t += delta * speed
+		var hc: Dictionary = hit.clip
+		var hu: float = hit.t / float(hc.dur)
+		if hu >= 1.0:
+			hit = {}
+		else:
+			Motion.accumulate(pose, _expand(Motion.sample(hc, hu)), 1.0, facing)
+			plant = plant or hc.get("plant", false)
+	_level(rig, pose)
+	rig.angles = pose.b
+	var sh: Dictionary = pose.s.duplicate()
+	# a figure grown into its base (the Lady of the Bower is the bed she lies in) keeps that base still
+	if set_d.get("still_base", false):
+		pose.pel = Vector2.ZERO
+		pose.off = Vector2.ZERO
+		pose.lean = 0.0
+		pose.sq = 0.0
+		pose.b.erase("pelvis")
+	if pose.pel != Vector2.ZERO:
+		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
+	rig.shifts = sh
+	rig.offset = rig.base_offset + pose.off * rig.ds
+	rig.lean = pose.lean
+	rig.squash = 1.0 + pose.sq
+	var held: bool = not act.is_empty() and act.clip.get("hold", false)
+	if plant and not free and _shin_ends.is_empty():
+		for leg in legs:
+			var B0: Dictionary = rig.bones()
+			if B0.has(leg[0]) and B0.has(leg[1]) and not B0.has(leg[2]):
+				_shin_ends[leg[0]] = _far_point(rig, leg[1])
+		if _shin_ends.is_empty():
+			_shin_ends["-"] = true
+	if plant and not free:
+		# no catch-up step while a blow lands and is held; the feet settle in the recovery
+		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
+		Motion.plant_feet(rig, legs, _step_feet(rig, pose, delta, mid_action), _shin_ends)
+	else:
+		feet = {}
+	_hold_grips(rig)
+	_limit_elbows(rig)
+	_dynamics(rig, delta)
+	_floor(rig)
+	if set_d.get("floor_props", false):
+		_floor_props(rig)
+	rig.z_over = z
+	rig.hide_layers = hide
+	rig.queue_redraw()
+
+## Things that stand on or hang to the floor (the Bulwark's door, robes and skirts) are lifted when the pose would push
+## them through it, measured on screen so the whole figure's lean counts.
+func _floor(rig: BoneRig) -> void:
+	var fl: Array = set_d.get("floor", [])
+	if fl.is_empty():
+		return
+	var B: Dictionary = rig.bones()
+	var root := rig._root()
+	var ground_y: float = rig.offset.y + rig.ground() * rig.ds
+	for b in fl:
+		if not B.has(b):
+			continue
+		var xf: Transform2D = root * rig.bone_xform(b, {})
+		var low := -INF
+		for c in _art_corners(rig, b):
+			low = max(low, (xf * (c as Vector2)).y)
+		var rest_low: float = _rest_low.get(b, -INF)
+		var limit: float = max(ground_y, rig.offset.y + rest_low * rig.ds)
+		var excess := low - limit
+		if excess > 0.0:
+			var parent: Variant = B[b].parent
+			var pb: Transform2D = root * (rig.bone_xform(String(parent), {}) if parent != null else Transform2D.IDENTITY)
+			rig.shifts[b] = rig.shifts.get(b, Vector2.ZERO) + pb.basis_xform_inv(Vector2(0.0, -excess))
+
+## Hanging and heavy things keep their own angle when what carries them turns: an hourglass on its chain, a sleeve,
+## a door-sized shield. The set's "level" map gives how much of the carrier's turn each one cancels (1 = all); a
+## clip can still turn the bone on purpose (the hourglass flipped over).
+func _level(rig: BoneRig, pose: Dictionary) -> void:
+	var lv: Dictionary = set_d.get("level", {})
+	if lv.is_empty():
+		return
+	var B: Dictionary = rig.bones()
+	for b in lv:
+		if not B.has(b):
+			continue
+		var carried: float = pose.lean
+		var cur: Variant = B[b].parent
+		while cur != null and B.has(cur):
+			carried += float(pose.b.get(cur, 0.0))
+			cur = B[cur].parent
+		pose.b[b] = float(pose.b.get(b, 0.0)) - carried * float(lv[b])
+
+# ------------------------------------------------------------------ legs, crews and swarms (2026-12-04)
+## Which legs this rig plants: the two named legs of a man; every leg chain of three or more bones of a beast (its
+## first two bones bend so the third's joint stays on its spot); the named legs of each figure of a crew.
+## A crew is a rig drawn as several figures with prefixed bones ("m1_torso", "m2_torso"...): each figure plays the
+## clip a beat after the one before, through groups bound to its own arms.
+func _resolve_legs_and_crew(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	for leg in LEGS:
+		if B.has(leg[0]) and B.has(leg[1]):
+			legs.append(leg)
+	var kids := {}
+	for b in B:
+		if B[b].parent != null:
+			if not kids.has(B[b].parent):
+				kids[B[b].parent] = []
+			kids[B[b].parent].append(b)
+	for b in B:
+		var nm := String(b)
+		var par: Variant = B[b].parent
+		if not nm.begins_with("leg") or par == null or String(par).begins_with("leg") or nm.begins_with("leg_n") and B.has("thigh_n"):
+			continue
+		var chain := [nm]
+		var cur := nm
+		while kids.has(cur) and chain.size() < 4:
+			var nxt := ""
+			for k in kids[cur]:
+				if String(k).begins_with("leg") or String(k).contains("foot") or String(k).contains("paw"):
+					nxt = k
+			if nxt == "":
+				break
+			chain.append(nxt)
+			cur = nxt
+		if chain.size() >= 3:
+			legs.append([chain[0], chain[1], chain[2]])
+	# crews
+	var prefixes := {}
+	for b in B:
+		var nm := String(b)
+		for part in ["torso", "head", "upperarm_n", "upperarm_f", "pelvis"]:
+			if nm.ends_with("_" + part) and nm.length() > part.length() + 1:
+				prefixes[nm.substr(0, nm.length() - part.length())] = true
+	var pl := prefixes.keys()
+	pl.sort()
+	if pl.size() >= 2:
+		var i := 0
+		for pfx in pl:
+			var g := {}
+			for side in ["n", "f"]:
+				var chain2 := []
+				for j in 3:
+					var nm2: String = pfx + ["upperarm_", "forearm_", "hand_"][j] + side
+					if B.has(nm2):
+						chain2.append([nm2, [1.0, 0.45, 0.2][j] * _sign(rig, nm2, kids)])
+				g["reach" if side == "n" else "oreach"] = chain2
+			g["head"] = [[pfx + "head", _sign(rig, pfx + "head", kids)]] if B.has(pfx + "head") else []
+			g["_spread"] = []
+			crew.append({"p": pfx, "lag": 0.035 * i, "groups": g})
+			for leg in LEGS:
+				if B.has(pfx + leg[0]) and B.has(pfx + leg[1]) and B.has(pfx + leg[2]):
+					legs.append([pfx + leg[0], pfx + leg[1], pfx + leg[2]])
+			i += 1
+	if not crew.is_empty():
+		groups["reach"] = []    # each figure strikes with its own arm, in turn
+		groups["oreach"] = []
+	# swarms and clusters: the root's direct children move out from its centre on "spread"
+	var sp := []
+	for b in B:
+		var par2: Variant = B[b].parent
+		if par2 != null and B[par2].parent == null:
+			var d := Vector2(B[b].pivot[0], B[b].pivot[1]) - Vector2(B[par2].pivot[0], B[par2].pivot[1])
+			if d.length() > 8.0:
+				sp.append([b, d.normalized()])
+	# a figure made of several loose pieces (the Shattered God) spreads them from their common centre
+	var roots := []
+	for b in B:
+		if B[b].parent == null:
+			roots.append(b)
+	if roots.size() > 2:
+		var c0 := Vector2.ZERO
+		for b in roots:
+			c0 += Vector2(B[b].pivot[0], B[b].pivot[1])
+		c0 /= roots.size()
+		for b in roots:
+			var d2 := Vector2(B[b].pivot[0], B[b].pivot[1]) - c0
+			if d2.length() > 8.0:
+				sp.append([b, d2.normalized()])
+	groups["_spread"] = sp
+
+# ------------------------------------------------------------------ joint and floor limits (2026-12-04)
+const ELBOWS := [["upperarm_n", "forearm_n", "hand_n"], ["upperarm_f", "forearm_f", "hand_f"]]
+var _rest_bend := {}
+
+## An elbow never bends backwards past straight nor folds through its own upper arm: whatever the clip and the
+## group channels add up to, the forearm is held to the range a real elbow has.
+func _limit_elbows(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	for ch in ELBOWS:
+		if not (B.has(ch[0]) and B.has(ch[1]) and B.has(ch[2])):
+			continue
+		if not _rest_bend.has(ch[1]):
+			var a0 := Vector2(B[ch[0]].pivot[0], B[ch[0]].pivot[1])
+			var b0 := Vector2(B[ch[1]].pivot[0], B[ch[1]].pivot[1])
+			var c0 := Vector2(B[ch[2]].pivot[0], B[ch[2]].pivot[1])
+			_rest_bend[ch[1]] = (b0 - a0).angle_to(c0 - b0)
+		var r0: float = _rest_bend[ch[1]]
+		if abs(r0) < 0.07:
+			continue   # an arm drawn straight has no known bend side
+		var cache := {}
+		var a := rig.pivot_now(ch[0], cache)
+		var b := rig.pivot_now(ch[1], cache)
+		var c := rig.pivot_now(ch[2], cache)
+		var bend := (b - a).angle_to(c - b)
+		var sgn := signf(r0)
+		var lo := deg_to_rad(4.0)          # nearly straight
+		var hi := deg_to_rad(165.0)        # fully folded
+		var mag := bend * sgn               # positive while bending the right way
+		var fix := 0.0
+		if mag < lo:
+			fix = (lo - mag) * sgn
+		elif mag > hi:
+			fix = (hi - mag) * sgn
+		if fix != 0.0:
+			rig.angles[ch[1]] = float(rig.angles.get(ch[1], 0.0)) + rad_to_deg(fix)
+
+## A long held thing (a staff, a pole, a spade) that a swing would drive through the floor is turned back up to
+## rest on it, still in the hand.
+func _floor_props(rig: BoneRig) -> void:
+	# (round two, 2026-12-04) measured on the opaque art, not one far point: any part a pose pushes below the floor
+	# (a ladder's foot, a jaw, a coil's segment) turns about its own joint until it rests on the floor; what still
+	# sinks after that (a crouch driving the shins down) lifts the whole figure. Deaths are left to fall.
+	var B: Dictionary = rig.bones()
+	var ground_y: float = rig.offset.y + rig.ground() * rig.ds
+	for b in _long_props:
+		var lim: float = max(ground_y, rig.offset.y + float(_prop_rest_low.get(b, -INF)) * rig.ds)
+		var low := _low_of(rig, b)
+		if low <= lim + 0.5:
+			_prop_fix[b] = move_toward(float(_prop_fix.get(b, 0.0)), 0.0, 25.0)
+			rig.angles[b] = float(rig.angles.get(b, 0.0)) + float(_prop_fix[b])
+			continue
+		var piv: Vector2 = rig._root() * rig.bone_xform(b, {}) * Vector2(B[b].pivot[0], B[b].pivot[1])
+		if piv.y >= lim - 2.0:
+			continue
+		var a0: float = float(rig.angles.get(b, 0.0))
+		if not set_d.get("floor_rotate", true):
+			continue
+		rig.angles[b] = a0 + 4.0
+		var up := _low_of(rig, b)
+		rig.angles[b] = a0 - 4.0
+		var dn := _low_of(rig, b)
+		var dir := 1.0 if up < dn else -1.0
+		var lo_t := 0.0
+		var hi_t := 120.0
+		rig.angles[b] = a0 + dir * hi_t
+		if _low_of(rig, b) > lim:
+			rig.angles[b] = a0
+			continue
+		for it in 9:
+			var mid := (lo_t + hi_t) * 0.5
+			rig.angles[b] = a0 + dir * mid
+			if _low_of(rig, b) > lim:
+				lo_t = mid
+			else:
+				hi_t = mid
+		# the turn eases in and out over a few frames rather than flipping the prop in one
+		var fix := dir * hi_t
+		var prev: float = float(_prop_fix.get(b, 0.0))
+		fix = clamp(fix, prev - 25.0, prev + 25.0)
+		_prop_fix[b] = fix
+		rig.angles[b] = a0 + fix
+	# only parts drawn standing on the floor (feet, a beast's legs, a base) lift the figure, and the lift eases in
+	# and out so it never pops; a raised part reaching the floor (a weapon's tip, a falling sailor) lifts nothing
+	var worst := 0.0
+	if String(act.get("name", "")) != "death" and set_d.get("floor_lift", true):
+		for b in _prop_rest_low:
+			if rig.ground() - float(_prop_rest_low[b]) > 14.0:
+				continue
+			var lim2: float = max(ground_y, rig.offset.y + float(_prop_rest_low[b]) * rig.ds)
+			worst = max(worst, _low_of(rig, b) - lim2)
+	_lift = move_toward(_lift, max(0.0, worst), 3.0 * rig.ds + 0.25 * abs(worst - _lift))
+	if _lift > 0.01:
+		rig.offset.y -= _lift
+
+## The lowest point of a bone's opaque art on screen, as posed now.
+func _low_of(rig: BoneRig, b: String) -> float:
+	var xf: Transform2D = rig._root() * rig.bone_xform(b, {})
+	var low := -INF
+	for c in _art_corners(rig, b):
+		low = max(low, (xf * (c as Vector2)).y)
+	return low
+
+var _lift := 0.0          # how far the floor is holding the whole figure up (eased)
+var _prop_fix := {}       # prop bone -> the turn the floor gave it last frame (so it eases, never flips)
+var _prop_rest_low := {}  # every bone with art -> the lowest point of its art as drawn (rig px)
+var _long_props := {}     # prop bone -> its art's far end at rest (rig px)
+var _shin_ends := {}      # thigh -> the shin's far end, for legs drawn without a foot bone
+
+# ------------------------------------------------------------------ gravity on loose things (2026-12-04)
+## Presets: g = how far gravity pulls the bone back to hanging as drawn (1 = a free pendulum, 0 = carried rigidly),
+## z = damping ratio, max = the farthest it may swing from where it is carried (degrees), i = how strongly the
+## carrier's acceleration throws it, f = stiffness scale (cloth is stiffer than a chain).
+const DYN_PRESETS := {
+	"hang": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.7, "f": 1.0},    # hourglass on its chain, lanterns, chains: free to hang
+	"panel": {"g": 1.0, "z": 0.3, "max": 175.0, "i": 0.8, "f": 1.4},     # a cloth panel held up by its top edge
+	"cape": {"g": 0.55, "z": 0.45, "max": 30.0, "i": 0.7, "f": 1.4},    # capes and cloaks
+	"cloth": {"g": 0.5, "z": 0.35, "max": 32.0, "i": 1.0, "f": 1.6},    # cord tails, rags, banners
+	"sleeve": {"g": 1.0, "z": 0.3, "max": 60.0, "i": 0.8, "f": 1.4},    # hanging sleeves
+	"hair": {"g": 0.6, "z": 0.3, "max": 30.0, "i": 1.0, "f": 1.8},
+	"skirt": {"g": 0.25, "z": 0.55, "max": 12.0, "i": 0.6, "f": 2.6},   # robes and skirts swing a little about the hips
+	"strap": {"g": 0.35, "z": 0.45, "max": 10.0, "i": 0.5, "f": 3.0},   # packs, satchels, aprons, bedrolls
+}
+const GRAVITY := 2200.0   # rig px per s^2 (a figure is about 400 rig px tall)
+const FOE_DYN := [["cape", ["cape", "cloak", "mantle", "shroud"]], ["hair", ["hair", "beard", "mane", "plume"]],
+	["cloth", ["rag", "banner", "sash", "scarf", "veil", "tassel", "streamer", "ribbon", "robe_back", "tabard"]],
+	["skirt", ["skirt", "apron", "kilt"]],
+	["hang", ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys", "sack", "noose", "pendant", "hourglass", "scales", "amulet"]]]
+
+func _resolve_dynamics(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	var spec: Dictionary = set_d.get("dyn", {}).duplicate()
+	if set_d.get("auto_dyn", false):
+		for b in B:
+			if spec.has(b) or B[b].parent == null:
+				continue
+			for pr in FOE_DYN:
+				if _matches(String(b), pr[1]):
+					spec[b] = pr[0]
+					break
+	var kids := {}
+	for b in B:
+		if B[b].parent != null:
+			if not kids.has(B[b].parent):
+				kids[B[b].parent] = []
+			kids[B[b].parent].append(b)
+	var names := spec.keys()
+	# parents before children, so a chain of loose bones swings link by link
+	names.sort_custom(func(x, y): return _chain_depth(B, String(x)) < _chain_depth(B, String(y)))
+	for b in names:
+		if not B.has(b):
+			continue
+		var pr: Variant = spec[b]
+		var p: Dictionary = (DYN_PRESETS.get(pr, DYN_PRESETS.cloth) if pr is String else pr).duplicate()
+		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+		# weight: everything this bone carries (an anchor on its chain) is what swings. The pendulum hangs from
+		# the pivot to the load's centre of mass, so a heavy end swings slower; and the heavier it is, the less
+		# the arm can fling it and the sooner it settles (one or two swings, not a dozen).
+		var m := _mass(rig, String(b), kids)
+		var area: float = m[0]
+		var com: Vector2 = m[1] if area > 0.0 else _tip(rig, String(b), kids)
+		var w: float = clamp(area / 4000.0, 0.0, 12.0)
+		p.z = min(0.9, float(p.z) + 0.09 * log(1.0 + w))
+		p.i = float(p.i) / (1.0 + 0.2 * w)
+		p.max = float(p.max) / (1.0 + 0.08 * w)
+		var L: float = max(12.0, piv.distance_to(com))
+		var tip := _tip(rig, String(b), kids)
+		dyn[b] = {"p": p, "L": L, "w": 0.0, "wt": w, "rest": (tip - piv).angle(), "phi": NAN, "pv": Vector2.INF, "v": Vector2.ZERO}
+
+## [opaque area, centre of mass] of a bone's art and everything it carries (rig px, at rest; sampled every 3 px).
+func _mass(rig: BoneRig, b: String, kids: Dictionary) -> Array:
+	var area := 0.0
+	var sum := Vector2.ZERO
+	var todo := [b]
+	while not todo.is_empty():
+		var cur: String = todo.pop_back()
+		for k in kids.get(cur, []):
+			todo.append(k)
+		for l in rig.rig.layers:
+			if String(l.bone) != cur:
+				continue
+			var t: Array = rig.layer_tex.get(l.name, [])
+			if t.is_empty() or t[0] == null:
+				continue
+			var img: Image = t[0].get_image()
+			if img == null:
+				continue
+			if img.is_compressed():
+				img = img.duplicate()
+				img.decompress()
+			var p0 := Vector2(l.pos[0], l.pos[1])
+			for y in range(0, img.get_height(), 3):
+				for x in range(0, img.get_width(), 3):
+					if img.get_pixel(x, y).a > 0.5:
+						area += 9.0
+						sum += (p0 + Vector2(x, y)) * 9.0
+	return [area, sum / area if area > 0.0 else Vector2.ZERO]
+
+static func _chain_depth(B: Dictionary, b: String) -> int:
+	var d := 0
+	var cur: Variant = B[b].parent
+	while cur != null and B.has(cur):
+		d += 1
+		cur = B[cur].parent
+	return d
+
+## Where a bone's own art reaches: its first child's pivot, else the middle of its layers.
+func _tip(rig: BoneRig, b: String, kids: Dictionary) -> Vector2:
+	var B: Dictionary = rig.bones()
+	if kids.has(b):
+		var c: String = kids[b][0]
+		return Vector2(B[c].pivot[0], B[c].pivot[1])
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	for l in rig.rig.layers:
+		if String(l.bone) == b:
+			var t: Array = rig.layer_tex.get(l.name, [])
+			if t.is_empty() or t[0] == null:
+				continue
+			var p0 := Vector2(l.pos[0], l.pos[1])
+			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
+			var p1: Vector2 = p0 + t[0].get_size()
+			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
+	if lo == Vector2.INF:
+		return Vector2(B[b].pivot[0], B[b].pivot[1]) + Vector2(0, 20)
+	return (lo + hi) * 0.5
+
+var _corners := {}
+
+## The corners of the opaque part of a bone's art (rig px, at rest), so a transparent margin never counts as art.
+func _art_corners(rig: BoneRig, b: String) -> Array:
+	if _corners.has(b):
+		return _corners[b]
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	for l in rig.rig.layers:
+		if String(l.bone) != b:
+			continue
+		var t: Array = rig.layer_tex.get(l.name, [])
+		if t.is_empty() or t[0] == null:
+			continue
+		var p0 := Vector2(l.pos[0], l.pos[1])
+		var img: Image = t[0].get_image()
+		var r := Rect2(Vector2.ZERO, t[0].get_size())
+		if img != null:
+			if img.is_compressed():
+				img = img.duplicate()
+				img.decompress()
+			r = Rect2(img.get_used_rect())
+		lo = Vector2(min(lo.x, p0.x + r.position.x), min(lo.y, p0.y + r.position.y))
+		hi = Vector2(max(hi.x, p0.x + r.end.x), max(hi.y, p0.y + r.end.y))
+	var out := []
+	if lo != Vector2.INF:
+		out = [lo, Vector2(hi.x, lo.y), Vector2(lo.x, hi.y), hi]
+	_corners[b] = out
+	return out
+
+## The point of a bone's art farthest from its pivot (rig px, at rest): a weapon's tip, a staff's foot.
+func _far_point(rig: BoneRig, b: String) -> Vector2:
+	var B: Dictionary = rig.bones()
+	var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+	var best := piv
+	for l in rig.rig.layers:
+		if String(l.bone) != b:
+			continue
+		var t: Array = rig.layer_tex.get(l.name, [])
+		if t.is_empty() or t[0] == null:
+			continue
+		var img: Image = t[0].get_image()
+		var p0 := Vector2(l.pos[0], l.pos[1])
+		var sz: Vector2 = t[0].get_size()
+		if img == null:
+			for c in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
+				if c.distance_to(piv) > best.distance_to(piv):
+					best = c
+			continue
+		var step := 3
+		for y in range(0, img.get_height(), step):
+			for x in range(0, img.get_width(), step):
+				if img.get_pixel(x, y).a > 0.5:
+					var c := p0 + Vector2(x, y)
+					if c.distance_to(piv) > best.distance_to(piv):
+						best = c
+	return best
+
+## Each loose bone is a damped pendulum in the figure's own space: gravity pulls it back toward hanging as drawn
+## (blended with being carried rigidly by its preset's g), and its pivot's acceleration throws it the other way, so a
+## cape lags a lunge and flicks on a hit, an hourglass swings when the arm stops. The clip's own key for the bone
+## still turns it on purpose (the hourglass flipped over).
+func _dynamics(rig: BoneRig, delta: float) -> void:
+	if dyn.is_empty():
+		return
+	var dt: float = clamp(delta, 0.0, 1.0 / 30.0)
+	var root := rig._root()
+	var inv_ds: float = 1.0 / max(0.001, rig.ds)
+	for b in dyn:
+		var st: Dictionary = dyn[b]
+		var p: Dictionary = st.p
+		var keyed := float(rig.angles.get(b, 0.0))
+		var xf := rig.bone_xform(b, {})
+		var B: Dictionary = rig.bones()
+		var piv0 := Vector2(B[b].pivot[0], B[b].pivot[1])
+		var P: Vector2 = (root * (xf * piv0)) * inv_ds
+		var tip_dir: Vector2 = (root * (xf * (piv0 + Vector2.from_angle(float(st.rest)) * float(st.L)))) * inv_ds - P
+		var phi_c := tip_dir.angle()   # where the bone points if carried rigidly (its key included)
+		var phi_t := phi_c + float(p.g) * wrapf(float(st.rest) + deg_to_rad(keyed) - phi_c, -PI, PI)
+		if is_nan(float(st.phi)) or dt <= 0.0:
+			st.phi = phi_t
+			st.w = 0.0
+			st.pv = P
+			st.v = Vector2.ZERO
+		else:
+			var v: Vector2 = (P - st.pv) / dt
+			var a: Vector2 = ((v - st.v) / dt).limit_length(9000.0)
+			st.pv = P
+			st.v = v
+			var L: float = st.L
+			var K: float = GRAVITY / L * float(p.f)
+			var C: float = 2.0 * float(p.z) * sqrt(K)
+			var u := Vector2.from_angle(float(st.phi))
+			var throw: float = u.cross(-a) / L * float(p.i)
+			var alpha: float = -K * wrapf(float(st.phi) - phi_t, -PI, PI) - C * float(st.w) + throw
+			st.w = float(st.w) + alpha * dt
+			st.phi = float(st.phi) + float(st.w) * dt
+			var own := wrapf(float(st.phi) - phi_c, -PI, PI)
+			var lim := deg_to_rad(float(p.max))
+			if abs(own) > lim:
+				own = clamp(own, -lim, lim)
+				st.phi = phi_c + own
+				st.w = float(st.w) * 0.3
+		rig.angles[b] = keyed + rad_to_deg(wrapf(float(st.phi) - phi_c, -PI, PI))
+
+# ------------------------------------------------------------------ planted feet that step (2026-12-04)
+const STEP_AT := 15.0      # rig px a planted foot may lag where it would be carried before it steps
+const STEP_TIME := 0.13
+
+## Where each foot should stand this frame. A planted foot stays put (in the figure's space plus its offset, i.e. on
+## the floor) while the body moves; when it lags too far it lifts and steps to where it belongs, one foot at a time.
+## Airborne moves (the figure lifted) and falls carry the feet.
+func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) -> Dictionary:
+	var B: Dictionary = rig.bones()
+	var out := {}
+	var stepping := 0
+	var max_steps := 1 if legs.size() <= 2 else 2   # a beast moves diagonal pairs
+	for leg in legs:
+		if feet.has(leg[0]) and not feet[leg[0]].step.is_empty():
+			stepping += 1
+	var order := []
+	for leg in legs:
+		if not (B.has(leg[0]) and B.has(leg[2])):
+			continue
+		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
+		var want: Vector2 = a0 + pose.off
+		if not feet.has(leg[0]) or pose.off.y < -6.0:
+			feet[leg[0]] = {"anchor": want, "step": {}}
+		order.append([leg[0], a0, want])
+	# the foot that lags most steps first
+	order.sort_custom(func(x, y): return feet[x[0]].anchor.distance_to(x[2]) > feet[y[0]].anchor.distance_to(y[2]))
+	for o in order:
+		var f: Dictionary = feet[o[0]]
+		var want: Vector2 = o[2]
+		var pos: Vector2 = f.anchor
+		if not f.step.is_empty():
+			f.step.t = float(f.step.t) + delta / STEP_TIME
+			var k: float = clamp(float(f.step.t), 0.0, 1.0)
+			var e := k * k * (3.0 - 2.0 * k)
+			pos = (f.step.from as Vector2).lerp(want, e) + Vector2(0.0, -10.0 * sin(PI * k))
+			if k >= 1.0:
+				f.anchor = want
+				f.step = {}
+				pos = want
+		elif stepping < max_steps and f.anchor.distance_to(want) > (STEP_AT * 3.0 if hold_steps else STEP_AT):
+			f.step = {"from": f.anchor, "t": 0.0}
+			stepping += 1
+		out[o[0]] = pos - pose.off
+	return out
+
+# ------------------------------------------------------------------ two-handed holds (2026-12-04)
+const LONG_PROPS := ["staff", "spear", "pole", "hook", "axe", "hammer", "scythe", "sword", "rapier", "halberd", "pike",
+	"oar", "crook", "pick", "mattock", "club", "maul", "trident", "glaive", "cane", "rake", "shovel", "spade", "fork",
+	"flail", "lance", "harpoon", "gaff", "boathook", "mace", "quarterstaff", "rod", "net", "gun", "musket", "bar", "lever"]
+
+## Finds props held in both hands: a long prop carried by one hand whose art lies under the other hand's grip at
+## rest. That hand is then kept on the prop by arm IK, wherever the prop goes. A set can list "grips" itself, or
+## "grips": [] to turn this off.
+func _resolve_grips(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	if set_d.has("grips"):
+		for g in set_d.grips:
+			if B.has(g.prop) and B.has("hand_" + String(g.side)):
+				var hp: Array = B["hand_" + String(g.side)].pivot
+				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1])})
+		return
+	for side in ["n", "f"]:
+		var other := "f" if side == "n" else "n"
+		if not (B.has("hand_" + other) and B.has("forearm_" + other) and B.has("upperarm_" + other)):
+			continue
+		var hp := Vector2(B["hand_" + other].pivot[0], B["hand_" + other].pivot[1])
+		for b in B:
+			if str(B[b].parent) != "hand_" + side or not _matches(String(b), LONG_PROPS):
+				continue
+			if _covers(rig, String(b), hp):
+				grips.append({"prop": b, "side": other, "local": hp})
+
+## Does a bone's art cover a point at rest (alpha over half)?
+func _covers(rig: BoneRig, b: String, pt: Vector2) -> bool:
+	for l in rig.rig.layers:
+		if String(l.bone) != b:
+			continue
+		var t: Array = rig.layer_tex.get(l.name, [])
+		if t.is_empty() or t[0] == null:
+			continue
+		var img: Image = t[0].get_image()
+		if img == null:
+			continue
+		var q := pt - Vector2(l.pos[0], l.pos[1])
+		for dx in [-4, 0, 4]:
+			for dy in [-4, 0, 4]:
+				var x: int = int(q.x) + dx
+				var y: int = int(q.y) + dy
+				if x >= 0 and y >= 0 and x < img.get_width() and y < img.get_height():
+					if img.get_pixel(x, y).a > 0.5:
+						return true
+	return false
+
+func _hold_grips(rig: BoneRig) -> void:
+	for g in grips:
+		var target: Vector2 = rig.bone_xform(String(g.prop), {}) * (g.local as Vector2)
+		var s := String(g.side)
+		var prop_world := rad_to_deg(rig.world_angle(String(g.prop)))
+		Motion.solve_two_bone(rig, "upperarm_" + s, "forearm_" + s, "hand_" + s, target, prop_world)

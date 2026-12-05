@@ -1,0 +1,112 @@
+{
+ "base": "foe_humanoid",
+ "full_blow": {
+  "dur": 1.25,
+  "keys": [
+   {
+    "t": 0.38,
+    "e": "out",
+    "sq": 1.02,
+    "b": {
+     "upperarm_n": 15.8,
+     "forearm_n": -70.7,
+     "hand_n": 30.2,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "sq": 1.02,
+    "b": {
+     "upperarm_n": 13.8,
+     "forearm_n": -71.7,
+     "hand_n": 36.2,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "sq": 0.97,
+    "off": [
+     12,
+     0
+    ],
+    "b": {
+     "upperarm_n": 170.8,
+     "forearm_n": -65.7,
+     "hand_n": 90.2,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "out",
+    "sq": 0.98,
+    "b": {
+     "upperarm_n": 173.8,
+     "forearm_n": -63.7,
+     "hand_n": 90.2,
+     "head": 4
+    }
+   }
+  ],
+  "impact": 0.62,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "tap": {
+  "dur": 0.9,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "out",
+    "b": {
+     "upperarm_n": 5.8,
+     "forearm_n": -35.7,
+     "hand_n": 20.2
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "snap",
+    "b": {
+     "upperarm_n": 135.8,
+     "forearm_n": -45.7,
+     "hand_n": 100.2
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "out",
+    "b": {
+     "upperarm_n": 5.8,
+     "forearm_n": -35.7,
+     "hand_n": 20.2
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "lean": 2,
+    "b": {
+     "upperarm_n": 140.8,
+     "forearm_n": -45.7,
+     "hand_n": 100.2
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.8,
+  "fx": "melee"
+ },
+ "intents": {
+  "The Full Blow": "full_blow",
+  "Every Blow Is Plasma": "full_blow",
+  "Tap the Anvil": "tap",
+  "Rivet": "tap",
+  "Plasma Furnace": "full_blow"
+ },
+ "floor_rotate": false
+}

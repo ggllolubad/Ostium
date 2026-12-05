@@ -1,0 +1,358 @@
+{
+ "base": "foe_mass_rooted",
+ "idle": {
+  "dur": 5.0,
+  "keys": [
+   {
+    "t": 0.0,
+    "e": "io",
+    "b": {
+     "s0_head": -2,
+     "s1_head": 2,
+     "s2_head": -2,
+     "s3_head": 2,
+     "s4_head": -2,
+     "s5_head": 2,
+     "s6_head": -2,
+     "s7_head": 2,
+     "s8_head": -2,
+     "s9_head": 2,
+     "s10_head": -2,
+     "s11_head": 2,
+     "s12_head": -2,
+     "s13_head": 2,
+     "s14_head": -2,
+     "s15_head": 2,
+     "s16_head": -2,
+     "s17_head": 2,
+     "s18_head": -2
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "b": {
+     "s0_head": 2,
+     "s1_head": -2,
+     "s2_head": 2,
+     "s3_head": -2,
+     "s4_head": 2,
+     "s5_head": -2,
+     "s6_head": 2,
+     "s7_head": -2,
+     "s8_head": 2,
+     "s9_head": -2,
+     "s10_head": 2,
+     "s11_head": -2,
+     "s12_head": 2,
+     "s13_head": -2,
+     "s14_head": 2,
+     "s15_head": -2,
+     "s16_head": 2,
+     "s17_head": -2,
+     "s18_head": 2
+    }
+   }
+  ],
+  "loop": true
+ },
+ "vote": {
+  "dur": 1.3,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "b": {
+     "s0_arm_n": -40,
+     "s2_arm_n": -40,
+     "s4_arm_n": -40,
+     "s6_arm_n": -40,
+     "s8_arm_n": -40,
+     "s10_arm_n": -40,
+     "s12_arm_n": -40,
+     "s14_arm_n": -40,
+     "s16_arm_n": -40,
+     "s18_arm_n": -40
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "out",
+    "b": {
+     "s0_arm_n": -40,
+     "s1_arm_n": -40,
+     "s2_arm_n": -40,
+     "s3_arm_n": -40,
+     "s4_arm_n": -40,
+     "s5_arm_n": -40,
+     "s6_arm_n": -40,
+     "s7_arm_n": -40,
+     "s8_arm_n": -40,
+     "s9_arm_n": -40,
+     "s10_arm_n": -40,
+     "s11_arm_n": -40,
+     "s12_arm_n": -40,
+     "s13_arm_n": -40,
+     "s14_arm_n": -40,
+     "s15_arm_n": -40,
+     "s16_arm_n": -40,
+     "s17_arm_n": -40,
+     "s18_arm_n": -40
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "b": {
+     "s0_arm_n": -36,
+     "s1_arm_n": -36,
+     "s2_arm_n": -36,
+     "s3_arm_n": -36,
+     "s4_arm_n": -36,
+     "s5_arm_n": -36,
+     "s6_arm_n": -36,
+     "s7_arm_n": -36,
+     "s8_arm_n": -36,
+     "s9_arm_n": -36,
+     "s10_arm_n": -36,
+     "s11_arm_n": -36,
+     "s12_arm_n": -36,
+     "s13_arm_n": -36,
+     "s14_arm_n": -36,
+     "s15_arm_n": -36,
+     "s16_arm_n": -36,
+     "s17_arm_n": -36,
+     "s18_arm_n": -36
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "arms": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "b0_arm": -24,
+     "b1_arm": -24,
+     "b2_arm": -24,
+     "b3_arm": -24,
+     "b4_arm": -24,
+     "b5_arm": -24
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "b0_arm": 34,
+     "b1_arm": 34,
+     "b2_arm": 34,
+     "b3_arm": 34,
+     "b4_arm": 34,
+     "b5_arm": 34
+    },
+    "g": {
+     "spread": 8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "b0_arm": 20,
+     "b1_arm": 20,
+     "b2_arm": 20,
+     "b3_arm": 20,
+     "b4_arm": 20,
+     "b5_arm": 20
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "wave": {
+  "dur": 1.3,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "s0_torso": -6,
+     "s1_torso": -6,
+     "s2_torso": -6,
+     "s3_torso": -6,
+     "s4_torso": -6,
+     "s5_torso": -6,
+     "s6_torso": -6,
+     "s7_torso": -6,
+     "s8_torso": -6,
+     "s9_torso": -6,
+     "s10_torso": -6,
+     "s11_torso": -6,
+     "s12_torso": -6,
+     "s13_torso": -6,
+     "s14_torso": -6,
+     "s15_torso": -6,
+     "s16_torso": -6,
+     "s17_torso": -6,
+     "s18_torso": -6
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "s0_torso": 10,
+     "s1_torso": 10,
+     "s2_torso": 10,
+     "s3_torso": 10,
+     "s4_torso": 10,
+     "s5_torso": 10,
+     "s6_torso": 10,
+     "s7_torso": 10,
+     "s8_torso": 10,
+     "s9_torso": 10,
+     "s10_torso": 10,
+     "s11_torso": 10,
+     "s12_torso": 10,
+     "s13_torso": 10,
+     "s14_torso": 10,
+     "s15_torso": 10,
+     "s16_torso": 10,
+     "s17_torso": 10,
+     "s18_torso": 10
+    },
+    "g": {
+     "spread": 12
+    },
+    "off": [
+     20,
+     0
+    ]
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "b": {
+     "s0_torso": 4,
+     "s1_torso": 4,
+     "s2_torso": 4,
+     "s3_torso": 4,
+     "s4_torso": 4,
+     "s5_torso": 4,
+     "s6_torso": 4,
+     "s7_torso": 4,
+     "s8_torso": 4,
+     "s9_torso": 4,
+     "s10_torso": 4,
+     "s11_torso": 4,
+     "s12_torso": 4,
+     "s13_torso": 4,
+     "s14_torso": 4,
+     "s15_torso": 4,
+     "s16_torso": 4,
+     "s17_torso": 4,
+     "s18_torso": 4
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "order": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "mace": -20
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "mace": 16
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "minutes": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "s0_head": 10,
+     "s1_head": 10,
+     "s2_head": 10,
+     "s3_head": 10,
+     "s4_head": 10,
+     "s5_head": 10,
+     "s6_head": 10,
+     "s7_head": 10,
+     "s8_head": 10,
+     "s9_head": 10,
+     "s10_head": 10,
+     "s11_head": 10,
+     "s12_head": 10,
+     "s13_head": 10,
+     "s14_head": 10,
+     "s15_head": 10,
+     "s16_head": 10,
+     "s17_head": 10,
+     "s18_head": 10
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "io",
+    "b": {
+     "s0_head": 10,
+     "s1_head": 10,
+     "s2_head": 10,
+     "s3_head": 10,
+     "s4_head": 10,
+     "s5_head": 10,
+     "s6_head": 10,
+     "s7_head": 10,
+     "s8_head": 10,
+     "s9_head": 10,
+     "s10_head": 10,
+     "s11_head": 10,
+     "s12_head": 10,
+     "s13_head": 10,
+     "s14_head": 10,
+     "s15_head": 10,
+     "s16_head": 10,
+     "s17_head": 10,
+     "s18_head": 10
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 1.0,
+  "fx": "ward"
+ },
+ "intents": {
+  "The Vote": "vote",
+  "The Motion Carried": "vote",
+  "Forest of Arms": "arms",
+  "The Wave Breaks": "wave",
+  "Point of Order": "order",
+  "Enter It in the Minutes": "minutes"
+ }
+}

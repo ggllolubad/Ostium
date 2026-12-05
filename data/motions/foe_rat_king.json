@@ -1,0 +1,53 @@
+{
+ "base": "foe_mass_rooted",
+ "pour": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "g": {
+     "spread": -10
+    },
+    "sq": 0.9,
+    "off": [
+     -10,
+     0
+    ]
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "g": {
+     "spread": 36
+    },
+    "off": [
+     60,
+     0
+    ],
+    "sq": 1.1
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "g": {
+     "spread": 8
+    },
+    "off": [
+     20,
+     0
+    ]
+   }
+  ],
+  "impact": 0.62,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "The Living Pour Over": "pour",
+  "Bury the Front": "pour",
+  "The Knot": "pour",
+  "Roll Forward": "pour",
+  "The Seethe": "pour"
+ }
+}

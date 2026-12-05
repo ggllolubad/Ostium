@@ -1,0 +1,91 @@
+{
+ "base": "foe_mass",
+ "ram": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "off": [
+     -24,
+     0
+    ],
+    "b": {
+     "head": 22
+    },
+    "sq": 0.96
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "off": [
+     -26,
+     0
+    ],
+    "b": {
+     "head": 24
+    },
+    "sq": 0.96
+   },
+   {
+    "t": 0.66,
+    "e": "in",
+    "off": [
+     90,
+     0
+    ],
+    "b": {
+     "head": 26
+    },
+    "sq": 1.03
+   },
+   {
+    "t": 0.86,
+    "e": "out",
+    "off": [
+     60,
+     0
+    ],
+    "b": {
+     "head": 10
+    }
+   }
+  ],
+  "impact": 0.66,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "bellow": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "sq": 1.06,
+    "b": {
+     "head": -24,
+     "jaw": 16
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "sq": 1.05,
+    "b": {
+     "head": -20,
+     "jaw": 18
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "Ram": "ram",
+  "Snapped Horn": "ram",
+  "Iron Weight": "ram",
+  "The Bellow": "bellow",
+  "The Seams Split": "bellow"
+ }
+}

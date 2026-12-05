@@ -1,0 +1,95 @@
+{
+ "base": "foe_beast",
+ "kick": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "spine_2": -12,
+     "neck": -10,
+     "head": -6,
+     "leg_fn_1": -50,
+     "leg_fn_2": 40
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "spine_2": 4,
+     "neck": 6,
+     "head": 4,
+     "leg_fn_1": 10,
+     "leg_fn_2": 0
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "b": {
+     "spine_2": 2,
+     "leg_fn_1": 4
+    }
+   }
+  ],
+  "impact": 0.58,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "turn": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.35,
+    "e": "out",
+    "b": {
+     "neck": 14,
+     "head": 8,
+     "spine_1": 3,
+     "beam": 1.5
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "neck": -10,
+     "head": -8,
+     "spine_1": -4,
+     "beam": -2.5
+    },
+    "s": {
+     "spine_1": [
+      16,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "b": {
+     "neck": -3,
+     "beam": -1
+    },
+    "s": {
+     "spine_1": [
+      6,
+      0
+     ]
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "The Horse Kicks": "kick",
+  "The Full Turn": "turn",
+  "Sparks off the Tyre": "turn",
+  "The Trough Flashes": "kick"
+ }
+}

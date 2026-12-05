@@ -1,0 +1,234 @@
+{
+ "base": "foe_humanoid_rooted",
+ "yard": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "yard": -2
+    },
+    "s": {
+     "yard": [
+      10,
+      -8
+     ]
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "yard": 3
+    },
+    "s": {
+     "yard": [
+      -20,
+      6
+     ]
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "out",
+    "b": {
+     "yard": -1
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "drop": {
+  "dur": 1.2,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "s": {
+     "m1_pelvis": [
+      0,
+      -10
+     ]
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "in",
+    "s": {
+     "m1_pelvis": [
+      80,
+      130
+     ]
+    },
+    "b": {
+     "m1_torso": -14
+    }
+   },
+   {
+    "t": 0.75,
+    "e": "out",
+    "s": {
+     "m1_pelvis": [
+      70,
+      118
+     ]
+    },
+    "b": {
+     "m1_torso": -8
+    }
+   }
+  ],
+  "impact": 0.55,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "icicles": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.2,
+    "e": "io",
+    "s": {
+     "yard": [
+      0,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.35,
+    "e": "io",
+    "s": {
+     "yard": [
+      0,
+      6
+     ]
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "io",
+    "s": {
+     "yard": [
+      0,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.65,
+    "e": "io",
+    "s": {
+     "yard": [
+      0,
+      6
+     ]
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "sail_ho": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "spyglass": -12
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "spyglass": -14
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "hex"
+ },
+ "haul": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "sq": 0.98,
+    "b": {
+     "web": -1.5
+    },
+    "s": {
+     "yard": [
+      0,
+      12
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "sq": 0.98,
+    "b": {
+     "web": -1.5
+    },
+    "s": {
+     "yard": [
+      0,
+      12
+     ]
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.9,
+  "fx": "ward"
+ },
+ "part": {
+  "dur": 1.3,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "g": {
+     "spread": -6
+    },
+    "sq": 0.99
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "g": {
+     "spread": 12
+    },
+    "sq": 1.02
+   },
+   {
+    "t": 0.85,
+    "e": "out",
+    "g": {
+     "spread": 3
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "quake"
+ },
+ "intents": {
+  "The Lower Yard Swings": "yard",
+  "A Topman Drops": "drop",
+  "Icicles Fall": "icicles",
+  "Sail Ho": "sail_ho",
+  "Haul Taut": "haul",
+  "The Web Parts": "part",
+  "Cut Loose": "drop"
+ }
+}

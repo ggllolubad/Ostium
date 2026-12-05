@@ -1,0 +1,61 @@
+{
+ "base": "foe_humanoid_rooted",
+ "sight": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "tube": -6,
+     "finder": 4,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "tube": -8,
+     "finder": 6,
+     "head": 8
+    }
+   }
+  ],
+  "impact": 0.45,
+  "still": 0.8,
+  "fx": "hex"
+ },
+ "counterweight": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "b": {
+     "counterweight": -25
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "counterweight": 30,
+     "tube": 6
+    }
+   }
+  ],
+  "impact": 0.6,
+  "still": 0.9,
+  "fx": "melee"
+ },
+ "intents": {
+  "Sighted: Rank 1": "sight",
+  "Sighted: Rank 2": "sight",
+  "Sighted: Rank 3": "sight",
+  "Sighted: Rank 4": "sight",
+  "Counterweight": "counterweight",
+  "Cracked Lens: Front": "sight",
+  "Cracked Lens: Rear": "sight"
+ }
+}

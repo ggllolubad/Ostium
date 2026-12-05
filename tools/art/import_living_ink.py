@@ -97,7 +97,7 @@ def import_rig(key, src):
     if rig.get("anim"):
         out["anim"] = rig["anim"]
     # swappable layer variants: the Elementalist's book and sign, one set per element
-    if key == "elementalist":
+    if key.split("__")[0] == "elementalist":   # the base and its paths (hero_paths_A.js signs)
         out["variants"] = {}
         base_dir = src
         for el in ELEMENTS:

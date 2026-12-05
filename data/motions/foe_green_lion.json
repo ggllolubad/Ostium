@@ -1,0 +1,96 @@
+{
+ "base": "foe_beast",
+ "swipe": {
+  "dur": 0.95,
+  "keys": [
+   {
+    "t": 0.36,
+    "e": "out",
+    "b": {
+     "arm_n_1": -40,
+     "arm_n_2": -20,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "off": [
+     24,
+     0
+    ],
+    "b": {
+     "arm_n_1": 50,
+     "arm_n_2": 20,
+     "head": 8
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "out",
+    "b": {
+     "arm_f_1": -40,
+     "arm_f_2": -20
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "snap",
+    "off": [
+     30,
+     0
+    ],
+    "b": {
+     "arm_f_1": 50,
+     "arm_f_2": 20,
+     "arm_n_1": 20
+    }
+   }
+  ],
+  "impact": 0.5,
+  "still": 0.9,
+  "fx": "melee",
+  "hits": [
+   0.5,
+   0.74
+  ]
+ },
+ "roar": {
+  "dur": 1.1,
+  "keys": [
+   {
+    "t": 0.4,
+    "e": "out",
+    "sq": 1.03,
+    "g": {
+     "head": -18,
+     "jaw": 30
+    },
+    "b": {
+     "chest": -6
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "sq": 1.02,
+    "g": {
+     "head": -14,
+     "jaw": 34
+    }
+   }
+  ],
+  "impact": 0.5,
+  "release": 0.48,
+  "still": 0.9,
+  "fx": "hex_all"
+ },
+ "intents": {
+  "Thorn Claws": "swipe",
+  "Swipe and Swipe Again": "swipe",
+  "Spore Roar": "roar",
+  "Smoking Mane": "roar",
+  "Stake Teeth": "swipe",
+  "Shed Clippings": "roar"
+ }
+}
