@@ -10,7 +10,8 @@ const Kit = require('../cover/paint/kit');
 const Elev = require('./elev');
 const { rng } = require('../party/engine');
 
-const W = 1600, H = 1000, FL = 760, NEAR = 0.4;
+let W = 1600, H = 1000, FL = 760;
+const NEAR = 0.4;
 const D2R = Math.PI / 180;
 // the houses round the yard: [key, azimuth (deg, 0 = north, + clockwise seen from above), radius m]
 const RING = [['church', 0, 18], ['sacristy', 38, 15.5], ['chapter', 66, 15.5], ['guesthouse', 101, 15.5], ['infirmarium', 139, 15.5],
@@ -51,6 +52,8 @@ function camera(shot, i) {
   if (shot === 'slice_hold') return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: ALM, cloud: 0, t: 23.5 + i / 30, hover: 'almonry' };
   if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, 11.2, a);
     return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: 'almonry', fade: Math.max(0, (t - 0.72) / 0.28) }; }
+  // the panorama bake (pano.py): 16 narrow views round the middle of the yard, time stopped
+  if (shot === 'pano') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true };
   // turn, 14 s: all the way round, to the right, settling on the church again
   const a = ease(i / 419);
   return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: a * Math.PI * 2, cloud: 0, t: 8.7 + i / 30 };
@@ -58,6 +61,7 @@ function camera(shot, i) {
 
 function frame(shot, i, extra = {}) {
   const cam = Object.assign(camera(shot, i), extra), { cx, cz, E, HZ, th } = cam, TT = cam.t || 0;
+  W = cam.W || 1600; H = cam.H || 1000; FL = cam.FL || 760;
   const K = Kit(7373, { W, H, HZ, E, FL });
   const EL = Elev(K);
   const { raw, mix, lin, rad, blur, f1, INK } = K;
@@ -98,7 +102,7 @@ function frame(shot, i, extra = {}) {
   // ---- the land: dark fields to the horizon, the road to the gate, the round yard inside the wall
   const gy = Math.max(HZ, -10);
   raw(`<rect y="${f1(gy)}" width="${W}" height="${f1(H - gy)}" fill="${lin(0, gy, 0, H, [[0, '#2a3230'], [1, '#161a1c']])}"/>`);
-  raw(`<rect y="${f1(gy)}" width="${W}" height="${f1(H - gy)}" fill="url(#mottle)" opacity="0.5"/>`);
+  { const tx = Math.round((-th * FL) % 420 - 420); raw(`<g transform="translate(${tx} 0)"><rect x="${-tx - 1}" y="${f1(gy)}" width="${W + 2}" height="${f1(H - gy)}" fill="url(#mottle)" opacity="0.5"/></g>`); }
   for (let k = 0; k < 8; k++) { const a = k * 45 + 20, [x0, z0] = polar(a, 40), [x1, z1] = polar(a + 22, 90); raw(poly([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], mix('#2e3a30', '#3a4436', k / 8), ' opacity="0.5"')); }
   raw(poly([[-2.6, 0, -WR], [2.6, 0, -WR], [5, 0, -160], [-5, 0, -160]], '#4a4636', ` stroke="${INK}" stroke-width="1.4"`));
   const disc = r => Array.from({ length: 96 }, (_, k) => { const [x, z] = polar(k * 3.75, r); return [x, 0, z]; });
@@ -107,10 +111,10 @@ function frame(shot, i, extra = {}) {
   for (let r = 4; r < WR; r += 2) { const q = clipProj(disc(r)); if (q) raw(`<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.16"/>`); }
   // the yard's wear: grass at the wall's foot and in the corners, cobbles about the middle, puddles holding the moon
   const rg = rng(909);
-  for (let i = 0; i < 70; i++) { const az = rg() * 360, r = (i < 50 ? WR - 0.4 - rg() * 4 : 15 + rg() * 3), w = 0.8 + rg() * 2.2, [x, z] = polar(az, r);
+  for (let i = 0; i < 70; i++) { const rg = rng(5000 + i), az = rg() * 360, r = (i < 50 ? WR - 0.4 - rg() * 4 : 15 + rg() * 3), w = 0.8 + rg() * 2.2, [x, z] = polar(az, r);
     const q = clipProj(Array.from({ length: 8 }, (_, k) => { const a = k / 8 * Math.PI * 2; return [x + Math.cos(a) * w * (0.6 + rg() * 0.5), 0.01, z + Math.sin(a) * w * 0.6 * (0.6 + rg() * 0.5)]; }));
     if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#26302a', '#34402e', rg())}" opacity="0.75"/>`); }
-  for (let i = 0; i < 360; i++) { const az = rg() * 360, r = 3.6 + Math.pow(rg(), 0.8) * 11, rr = 0.13 + rg() * 0.12, [x, z] = polar(az, r), c = toCam(x, z);
+  for (let i = 0; i < 360; i++) { const rg = rng(7000 + i), az = rg() * 360, r = 3.6 + Math.pow(rg(), 0.8) * 11, rr = 0.13 + rg() * 0.12, [x, z] = polar(az, r), c = toCam(x, z);
     if (c[1] < 1 || Math.abs(c[0] / c[1]) > 1.2 || FL / c[1] < 22) continue;
     const q = clipProj(Array.from({ length: 6 }, (_, k) => { const a = k / 6 * Math.PI * 2 + rg(); return [x + Math.cos(a) * rr, 0.01, z + Math.sin(a) * rr]; }));
     if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#4a4844', '#6a6660', rg())}" stroke="${INK}" stroke-width="0.7" opacity="0.8"/>`); }
@@ -120,11 +124,11 @@ function frame(shot, i, extra = {}) {
   // mud: churned and wet where feet and wheels go, along the paths and before the doors; the cart's ruts round from the
   // gate to the stores; straw trodden into it by the Almonry and the Cellarium
   const blob = (x, z, w, d, n, rr) => Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2; return [x + Math.cos(a) * w * (0.65 + rr() * 0.5), 0.012, z + Math.sin(a) * d * (0.65 + rr() * 0.5)]; });
-  for (let i = 0; i < 90; i++) { const [k, az0, r0_] = [...RING, ['gate', GATE, WR]][i % 10], az = az0 + (rg() - 0.5) * (i < 50 ? 10 : 40), r = 3 + rg() * (r0_ - 3.5), [x, z] = polar(az, r);
+  for (let i = 0; i < 90; i++) { const rg = rng(9000 + i), [k, az0, r0_] = [...RING, ['gate', GATE, WR]][i % 10], az = az0 + (rg() - 0.5) * (i < 50 ? 10 : 40), r = 3 + rg() * (r0_ - 3.5), [x, z] = polar(az, r);
     const q = clipProj(blob(x, z, 0.6 + rg() * 1.8, 0.4 + rg() * 1.2, 10, rg)); if (q) raw(`<path d="${EL.P2(q)}" fill="${mix('#1e1a14', '#3a3224', rg())}" opacity="${f1(0.45 + rg() * 0.3)}"/>`); }
   for (const off of [-0.75, 0.75]) { let prev = null; for (let az = -176; az <= -80; az += 2) { const r = az < -150 ? lerp(WR - 1, 12.5, (az + 176) / 26) : 12.5 + Math.sin(az * 0.1) * 0.3, [x, z] = polar(az, r + off), A = W2C([x, 0.015, z]);
       if (prev && A[2] > NEAR && prev[2] > NEAR) { const a_ = proj(prev), b_ = proj(A), w = Math.max(1, 0.12 * FL / A[2]); raw(EL.ln(a_[0], a_[1], b_[0], b_[1], w, '#16120c', 0.7)); } prev = A; } }
-  for (let i = 0; i < 160; i++) { const az = (i % 2 ? -104 : -72) + (rg() - 0.5) * 22, r = 9 + rg() * 6, [x, z] = polar(az, r), A = W2C([x, 0.015, z]); if (A[2] < 1.2 || FL / A[2] < 25) continue;
+  for (let i = 0; i < 160; i++) { const rg = rng(11000 + i), az = (i % 2 ? -104 : -72) + (rg() - 0.5) * 22, r = 9 + rg() * 6, [x, z] = polar(az, r), A = W2C([x, 0.015, z]); if (A[2] < 1.2 || FL / A[2] < 25) continue;
     const a2 = rg() * Math.PI, B_ = W2C([x + Math.cos(a2) * 0.25, 0.015, z + Math.sin(a2) * 0.25]); if (B_[2] < NEAR) continue; const p1 = proj(A), p2 = proj(B_); raw(EL.ln(p1[0], p1[1], p2[0], p2[1], 1.1, mix('#8a7440', '#c0a860', rg()), 0.7)); }
   // the paths from the middle to every door, flagged; the church's lit and lined with candles
   const DOORS = [...RING, ['gate', GATE, WR]];
@@ -133,7 +137,7 @@ function frame(shot, i, extra = {}) {
     raw(poly(pts, k === 'church' ? '#9a8a6c' : '#7a7262', ` stroke="${INK}" stroke-width="1.4"`));
     for (let d = 3.9, n = 0; d < r - 0.4; d += 0.85, n++) { const [px, pz] = polar(az, d), A = W2C([px - ux * wd, 0.01, pz - uz * wd]), B_ = W2C([px + ux * wd, 0.01, pz + uz * wd]);
       if (A[2] > NEAR && B_[2] > NEAR && FL / A[2] > 9) { const a_ = proj(A), b_ = proj(B_); raw(EL.ln(a_[0], a_[1], b_[0], b_[1], 0.9, INK, 0.45));
-        if (rg() < 0.22) { const sd = rg() < 0.5 ? -1 : 1, [qx2, qz2] = polar(az, d + 0.8); const q = clipProj([[px, 0.014, pz], [px + ux * wd * sd, 0.014, pz + uz * wd * sd], [qx2 + ux * wd * sd, 0.014, qz2 + uz * wd * sd], [qx2, 0.014, qz2]]); if (q) raw(`<path d="${EL.P2(q)}" fill="${rg() < 0.6 ? '#2e2820' : '#5a564c'}" opacity="0.35"/>`); }
+        const rf = rng(Math.round((az + 400) * 10) * 100 + n + 13000); if (rf() < 0.22) { const sd = rf() < 0.5 ? -1 : 1, [qx2, qz2] = polar(az, d + 0.8); const q = clipProj([[px, 0.014, pz], [px + ux * wd * sd, 0.014, pz + uz * wd * sd], [qx2 + ux * wd * sd, 0.014, qz2 + uz * wd * sd], [qx2, 0.014, qz2]]); if (q) raw(`<path d="${EL.P2(q)}" fill="${rf() < 0.6 ? '#2e2820' : '#5a564c'}" opacity="0.35"/>`); }
         const o = n % 2 ? 0.35 : -0.35, [qx, qz] = polar(az, d + 0.85), C = W2C([px + ux * wd * o, 0.01, pz + uz * wd * o]), D = W2C([qx + ux * wd * o, 0.01, qz + uz * wd * o]);
         if (C[2] > NEAR && D[2] > NEAR) { const c_ = proj(C), d_ = proj(D); raw(EL.ln(c_[0], c_[1], d_[0], d_[1], 0.8, INK, 0.4)); } } }
     if (k === 'church') { const q = clipProj(pts); if (q) raw(`<path d="${EL.P2(q)}" fill="#ffd890" opacity="0.22"/>`); } }
@@ -193,7 +197,7 @@ function frame(shot, i, extra = {}) {
     for (let j = 0; j < 5; j++) o += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] - (1.3 + j * 0.95) * s)}" rx="${f1((1.3 - j * 0.2) * s)}" ry="${f1(0.62 * s)}" fill="${mix('#18241c', '#2a3a2e', j / 5)}" stroke="${INK}" stroke-width="1.4"/>`; return o; }); }
   for (const [az0, r, col] of MONKS) { const az = az0 + TT * (r % 2 ? 1.1 : -0.9), [X, Z] = polar(az, r); bill(X, Z, (p0, s) => { const p = [p0[0], p0[1] - Math.abs(Math.sin(TT * 5 + az0)) * 0.04 * s], q = s * 1.7 / 50; return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(11 * q)}" ry="${f1(3 * q)}" fill="#000" opacity="0.4"/><path d="M${f1(p[0] - 9 * q)} ${f1(p[1])} C${f1(p[0] - 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] - 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] - 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] - 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 6 * q)} ${f1(p[1] - 50 * q)} ${f1(p[0] + 5 * q)} ${f1(p[1] - 40 * q)} C${f1(p[0] + 8 * q)} ${f1(p[1] - 34 * q)} ${f1(p[0] + 10 * q)} ${f1(p[1] - 20 * q)} ${f1(p[0] + 9 * q)} ${f1(p[1])} Z" fill="${col}" stroke="${INK}" stroke-width="1.6"/>`; }); }
   for (const [k, az, r] of DOORS) { const a = az * D2R, [X0, Z0] = polar(az, r - 2.6), X = X0 + Math.cos(a) * 2.2, Z = Z0 - Math.sin(a) * 2.2;
-    bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s, fl = 0.85 + 0.15 * Math.sin(TT * 7.3 + az) * Math.sin(TT * 3.1 + r); return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35 * fl], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
+    bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s, fl = 0.96 + 0.04 * Math.sin(TT * 2.3 + az); return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35 * fl], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }
   for (let z = 4; z < 15.5; z += 2.2) for (const sd of [-1, 1]) bill(sd * 2.4, z, (p, s) => { const q = s / 40; return `<circle cx="${f1(p[0])}" cy="${f1(p[1] - 8 * q)}" r="${f1(18 * q)}" fill="${rad(p[0], p[1] - 8 * q, 18 * q, [[0, '#ffb860', 0.55], [1, '#ffb860', 0]])}"/><rect x="${f1(p[0] - 2 * q)}" y="${f1(p[1] - 10 * q)}" width="${f1(4 * q)}" height="${f1(10 * q)}" fill="#e8e0c8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0])}" cy="${f1(p[1] - 12 * q)}" r="${f1(2.4 * q)}" fill="#ffd070"/>`; });
   // mist lying low and drifting round the yard
   { const rm = rng(4040); for (let i = 0; i < 14; i++) { const az = rm() * 360 + TT * (1.2 + rm()), r = 6 + rm() * 22, [X, Z] = polar(az, r), w = 5 + rm() * 6, op = 0.1 + rm() * 0.08;
@@ -202,8 +206,9 @@ function frame(shot, i, extra = {}) {
   for (const it of items.sort((a, b) => b.d - a.d)) raw(it.draw());
 
   // ---- the night: the near ground darker, the edges of the frame falling away; cloud as the camera drops through it
-  if (HZ > 0) raw(`<rect y="${H - 220}" width="${W}" height="220" fill="${lin(0, H - 220, 0, H, [[0, '#05060a', 0], [1, '#05060a', 0.55]])}"/>`);
-  raw(`<rect width="${W}" height="${H}" fill="${rad(W / 2, H * 0.5, W * 0.72, [[0.55, '#000', 0], [1, '#05060a', 0.7]])}"/>`);
+  if (!cam.pano) {   // (the game draws its own edge darkening over the panorama)
+    if (HZ > 0) raw(`<rect y="${H - 220}" width="${W}" height="220" fill="${lin(0, H - 220, 0, H, [[0, '#05060a', 0], [1, '#05060a', 0.55]])}"/>`);
+    raw(`<rect width="${W}" height="${H}" fill="${rad(W / 2, H * 0.5, W * 0.72, [[0.55, '#000', 0], [1, '#05060a', 0.7]])}"/>`); }
   if (cam.cloud > 0) { const c = cam.cloud, gr = 1 + (1 - c) * 1.6;
     const rc = rng(77); let s = '';
     for (let k = 0; k < 14; k++) { const x = W / 2 + (rc() - 0.5) * W * 1.3 * gr, y = H / 2 + (rc() - 0.5) * H * 1.2 * gr, r = (220 + rc() * 300) * gr; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${mix('#6a7286', '#a8b0c0', rc())}"/>`; }

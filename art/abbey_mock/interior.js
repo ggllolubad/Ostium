@@ -24,7 +24,7 @@ function camera(i) {   // 5 s inside: the eye settling after the cut, then drift
 
 function frame(i) {
   const cam = camera(i);
-  cam.lamps = [{ p: LAMP, k: 2.6 + 0.25 * Math.sin(cam.t * 6.3) * Math.sin(cam.t * 2.2) }, { p: [-1.2, 1.25, 4.2], k: 0.7 }, { p: [2.6, 1.6, 4.2], k: 0.35 }];
+  cam.lamps = [{ p: LAMP, k: 2.6 + 0.06 * Math.sin(cam.t * 2.1) }, { p: [-1.2, 1.25, 4.2], k: 0.7 }, { p: [2.6, 1.6, 4.2], k: 0.35 }];
   const K = Kit(5353, { W, H, HZ: cam.HZ, E: cam.E, FL });
   const EL = Elev(K);
   const T = Town3D(K, { ...cam, FL }, EL.EM);
@@ -68,17 +68,19 @@ function frame(i) {
   // ---- shelves: along the back wall right of the store-room door, and down the left wall
   const shelfGoods = (x0, x1, y, z, seed, along = 'x') => { const r = rng(seed), kinds = ['jar', 'jar', 'bottle', 'bottle', 'cheese', 'candles', 'roll', 'jar', 'bottle'];
     for (let t = 0.08; t < 0.95; t += 0.06 + r() * 0.08) { if (r() < 0.12) continue; const kind = kinds[Math.floor(r() * kinds.length)], sd = Math.floor(r() * 99991) + 1, p3 = along === 'x' ? [x0 + (x1 - x0) * t, y, z] : [z, y, x0 + (x1 - x0) * t];
-      const c = T.toC(p3); if (c[2] < 0.5) continue; items.push({ d: dist(p3) - 0.02, draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, r() < 0.5 ? 1 : -1, 0, sd) : ''; } }); } };
+      const fd = r() < 0.5 ? 1 : -1, c = T.toC(p3); if (c[2] < 0.5) continue; items.push({ d: dist(p3) - 0.02, draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, fd, 0, sd) : ''; } }); } };
   for (const y of [0.85, 1.42, 1.98]) { unit(b, [box(0.15, 2.75, y - 0.04, y, RZ - 0.4, RZ - 0.02, M('#5a4028'), { front: [x => x.line(x.umin, 0.02, x.umax, 0.02, 0.003, x.lw * 0.6, '#2a1a0e')] })], [], { bias: 0.5 }); shelfGoods(0.25, 2.65, y, RZ - 0.22, Math.round(y * 100)); }
   for (const x0 of [0.12, 2.75]) unit(b, [box(x0, x0 + 0.07, 0, 2.3, RZ - 0.4, RZ - 0.02, M('#4a3420'), {})], [], { bias: 0.5 });
   for (const y of [0.8, 1.4, 2.0]) { unit(b, [box(-RX + 0.02, -RX + 0.38, y - 0.04, y, 3.6, 5.9, M('#5a4028'), { right: [x => x.line(x.umin, 0.02, x.umax, 0.02, 0.003, x.lw * 0.6, '#2a1a0e')] })], [], { bias: 0.5 }); shelfGoods(3.65, 5.85, y, -RX + 0.2, Math.round(y * 37), 'z'); }
   // ---- the counter across the room: a boarded front, a worn top; Fenn behind it at the ledger
   const CZ0 = 4.0, CZ1 = 4.62, CX0 = -1.45, CX1 = 1.55, CHT = 0.97;
   const planksV = x => { let s = ''; for (let u = x.umin + 0.24; u < x.umax; u += 0.24) s += x.line(u, 0, u, x.vmax, 0.003, x.lw * 0.6); return s + x.line(x.umin, 0.5, x.umax, 0.5, 0.01, x.lw * 2.2, '#2a2a30'); };
-  unit(b, [box(CX0, CX1, 0, CHT, CZ0, CZ1, M('#5a3e26'), { front: [planksV, x => x.line(0.6 - 0.25, 0.62, 0.6 + 0.25, 0.62, 0.01, x.lw * 6, '#2a2a30') + x.line(0.6, 0.66, 0.6, 0.56, 0.012, x.lw * 2.5, '#0c0a08')], left: [planksV], right: [planksV] })], [], { bias: 0 });
+  // one counter: the boarded body (no top of its own), then its single top board, then the top's front lip over the body
+  unit(b, [box(CX0, CX1, 0, CHT, CZ0, CZ1, M('#5a3e26'), { front: [planksV, x => x.line(0.6 - 0.25, 0.62, 0.6 + 0.25, 0.62, 0.01, x.lw * 6, '#2a2a30') + x.line(0.6, 0.66, 0.6, 0.56, 0.012, x.lw * 2.5, '#0c0a08')], left: [planksV], right: [planksV] }).filter(f => f.n[1] < 0.9)], [], { bias: 0 });
   // the top (drawn behind Fenn, so his hands lie on it) with what is on it: the day ledger, the dish of ostia, scales, a candle
   const top = box(CX0 - 0.06, CX1 + 0.06, CHT, CHT + 0.06, CZ0 - 0.06, CZ1 + 0.04, M('#6a4a2e'), { top: [x => { let s = ''; const r = rng(9); for (let k = 0; k < 30; k++) { const u = x.umin + r() * (x.umax - x.umin); s += x.line(u, x.vmax * r(), u + 0.3 + r() * 0.5, x.vmax * r(), 0.002, x.lw * 0.4, '#3a2414', 0.5); } return s; }] });
-  unit(b, [top], [], { c: [0, CHT, CZ1 + 0.5], bias: 0.3, post: () => {
+  unit(b, [top.filter(f => f.n[1] < -0.9 || Math.abs(f.n[1]) < 0.9)], [], { c: [0, CHT, CZ0 - 0.2], bias: -0.5 });   // the lip, drawn over the body
+  unit(b, [top.filter(f => f.n[1] > 0.9)], [], { c: [0, CHT, CZ1 + 0.5], bias: 0.3, post: () => {
     let s = '';
     const ledger = [[0.05, CHT + 0.065, 4.25], [0.75, CHT + 0.065, 4.22], [0.78, CHT + 0.065, 4.58], [0.02, CHT + 0.065, 4.6]], q = T.projW(ledger);
     if (q) { s += `<path d="${T.P2(q)}" fill="#e2d8be" stroke="${INK}" stroke-width="1.2"/>`; const a = T.ptW([0.4, CHT + 0.066, 4.24]), bb = T.ptW([0.4, CHT + 0.066, 4.59]); if (a && bb) s += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(bb[0])} ${f1(bb[1])}" stroke="#8a7a5a" stroke-width="1.4"/>`;
@@ -88,7 +90,7 @@ function frame(i) {
     const sc = (p3) => T.ptW(p3), sb = sc([-0.35, CHT + 0.06, 4.3]), st = sc([-0.35, CHT + 0.42, 4.3]), sl = sc([-0.55, CHT + 0.38, 4.3]), sr = sc([-0.15, CHT + 0.4, 4.3]);
     if (sb && st && sl && sr) { s += `<path d="M${f1(sb[0])} ${f1(sb[1])} L${f1(st[0])} ${f1(st[1])} M${f1(sl[0])} ${f1(sl[1])} L${f1(sr[0])} ${f1(sr[1])}" stroke="#8a7444" stroke-width="2.4"/>`;
       for (const [p, dy] of [[sl, 1], [sr, 0.7]]) s += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0] - 10)} ${f1(p[1] + 34 * dy)} M${f1(p[0])} ${f1(p[1])} L${f1(p[0] + 10)} ${f1(p[1] + 34 * dy)}" stroke="#5a5a5a" stroke-width="0.8"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 34 * dy)}" rx="14" ry="3.5" fill="#8a7444" stroke="${INK}" stroke-width="1"/>`; }
-    const cb = sc([-1.2, CHT + 0.06, 4.2]), ct = sc([-1.2, CHT + 0.26, 4.2]); if (cb && ct) s += `<rect x="${f1(cb[0] - 4)}" y="${f1(ct[1])}" width="8" height="${f1(cb[1] - ct[1])}" fill="#e4d8b8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(ct[0])}" cy="${f1(ct[1] - 7)}" r="${f1(28 + Math.sin(cam.t * 9) * 2)}" fill="${rad(ct[0], ct[1] - 7, 30, [[0, '#ffb060', 0.45], [1, '#ffb060', 0]])}"/><path d="M${f1(ct[0])} ${f1(ct[1] - 2)} q4 -6 0 -14 q-4 8 0 14" fill="#ffd27a"/>`;
+    const cb = sc([-1.2, CHT + 0.06, 4.2]), ct = sc([-1.2, CHT + 0.26, 4.2]); if (cb && ct) s += `<rect x="${f1(cb[0] - 4)}" y="${f1(ct[1])}" width="8" height="${f1(cb[1] - ct[1])}" fill="#e4d8b8" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(ct[0])}" cy="${f1(ct[1] - 7)}" r="${f1(28 + Math.sin(cam.t * 3) * 0.6)}" fill="${rad(ct[0], ct[1] - 7, 30, [[0, '#ffb060', 0.45], [1, '#ffb060', 0]])}"/><path d="M${f1(ct[0])} ${f1(ct[1] - 2)} q4 -6 0 -14 q-4 8 0 14" fill="#ffd27a"/>`;
     return s; } });
   // Brother Fenn behind the counter
   if (KIMG) { const p3 = [0.95, 0, 4.9], c = T.toC(p3); items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / 338; return p ? `<image href="${KIMG}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` : ''; } }); }
@@ -98,7 +100,7 @@ function frame(i) {
     const c = T.toC(p3); if (c[2] < 0.6) continue; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, sd % 2 ? 1 : -1, 0, sd) : ''; } }); }
   for (const [x0, z0, sd] of [[2.45, 2.5, 1], [2.5, 3.35, 2], [2.0, 2.95, 3]]) unit(b, [prismN(x0, z0, 0.34 + (sd % 2) * 0.04, 10, 0, 0.82 + sd * 0.04, mats.wood, () => [x => x.line(x.umin - 1, 0.16, x.umax + 1, 0.16, 0.01, x.lw * 1.4, '#2a2a30') + x.line(x.umin - 1, x.vmax - 0.14, x.umax + 1, x.vmax - 0.14, 0.01, x.lw * 1.4, '#2a2a30')], M('#3a2a1a'))], []);
   // the lantern hanging from the middle beam over the counter
-  unit(b, [box(LAMP[0] - 0.11, LAMP[0] + 0.11, LAMP[1] - 0.16, LAMP[1] + 0.12, LAMP[2] - 0.11, LAMP[2] + 0.11, M('#ffd890', { emit: true, tex: false }), {})], [], { post: () => { const p = T.ptW(LAMP), hk = T.ptW([LAMP[0], RH - 0.28, LAMP[2]]), top = T.ptW([LAMP[0], LAMP[1] + 0.12, LAMP[2]]); if (!p) return ''; const fl = 1 + 0.06 * Math.sin(cam.t * 6.3);
+  unit(b, [box(LAMP[0] - 0.11, LAMP[0] + 0.11, LAMP[1] - 0.16, LAMP[1] + 0.12, LAMP[2] - 0.11, LAMP[2] + 0.11, M('#ffd890', { emit: true, tex: false }), {})], [], { post: () => { const p = T.ptW(LAMP), hk = T.ptW([LAMP[0], RH - 0.28, LAMP[2]]), top = T.ptW([LAMP[0], LAMP[1] + 0.12, LAMP[2]]); if (!p) return ''; const fl = 1 + 0.015 * Math.sin(cam.t * 2.1);
     return (hk && top ? `<path d="M${f1(hk[0])} ${f1(hk[1])} L${f1(top[0])} ${f1(top[1])}" stroke="#2a2a2a" stroke-width="1.6"/>` : '') + `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(320 * fl)}" fill="${rad(p[0], p[1], 320 * fl, [[0, '#ffc070', 0.32], [0.4, '#ffb060', 0.1], [1, '#ffb060', 0]])}"/>`; } });
   addUnits();
   for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());

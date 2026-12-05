@@ -40,7 +40,7 @@ module.exports = function Town3D(K, cam, EM) {
     return [prj(A), prj(B)];
   }
   const seg = (l, w, col = INK, op = 1) => l ? `<path d="M${f1(l[0][0])} ${f1(l[0][1])} L${f1(l[1][0])} ${f1(l[1][1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round"${op < 1 ? ` opacity="${op}"` : ''}/>` : '';
-  const pxmAt = w => { const z = toC(w)[2]; return FL / Math.max(z, 0.5); };
+  const pxmAt = w => FL / Math.max(0.5, Math.hypot(w[0] - camW[0], w[1] - camW[1], w[2] - camW[2]));
   const inkW = pxm => Math.max(0.6, Math.min(2.6, pxm * 0.05));
   const ybox = q => { let a = 1e9, b = -1e9; for (const p of q) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } return [a, b]; };
 
@@ -123,7 +123,8 @@ module.exports = function Town3D(K, cam, EM) {
     if (!f.mat.emit) col = mix(col, FOG, Math.max(0, Math.min(0.4, (dist - 22) / 80)));   // the Grey's haze with distance
     const [ya, yb] = ybox(q);
     let s = `<path d="${P2(q)}" fill="${yb - ya > 2 ? lin(0, ya, 0, yb, [[0, mix(col, '#c8d0e8', 0.07)], [1, mix(col, '#05060a', roofy ? 0.12 : 0.32)]]) : col}"/>`;
-    if (!under && f.mat.tex !== false) s += `<path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/><path d="${P2(q)}" fill="url(#speck)" opacity="0.3"/>`;
+    const anc = ptW(b.W(f.p[0])) || q[0], ax = Math.round(anc[0]), ay = Math.round(anc[1]), qa = P2(q.map(p => [p[0] - ax, p[1] - ay]));
+    if (!under && f.mat.tex !== false) s += `<g transform="translate(${ax} ${ay})"><path d="${qa}" fill="url(#mottle)" opacity="0.5"/><path d="${qa}" fill="url(#speck)" opacity="0.3"/></g>`;
     const x = faceCtx(b, f, q);
     x.col = col; x.seed = Math.floor(Math.abs(cW[0] * 73.1 + cW[1] * 17.3 + cW[2] * 131.7)) + 1;
     const pre = [], post = [];
@@ -136,7 +137,7 @@ module.exports = function Town3D(K, cam, EM) {
       const id = K.id('fc');
       s += `<clipPath id="${id}"><path d="${P2(q)}"/></clipPath><g clip-path="url(#${id})">` + decos.map(d => d(x)).join('') + `</g>`;
     }
-    if (!under && lit < 0.15 && !roofy) s += `<path d="${P2(q)}" fill="${K.S.hatchA(3)}" opacity="0.3"/>`;
+    if (!under && lit < 0.15 && !roofy) s += `<g transform="translate(${ax} ${ay})"><path d="${qa}" fill="${K.S.hatchA(3)}" opacity="0.3"/></g>`;
     s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 1.1)}" stroke-linejoin="round"/>`;
     if (f.slabEdge !== false && roofy && !under) { const l = lineW(wp[0], wp[wp.length - 1]); s += seg(l, x.lw * 2.4, mix(f.mat.c, '#000', 0.5)); }
     return s;
@@ -158,27 +159,28 @@ module.exports = function Town3D(K, cam, EM) {
   const mats = { stone: M(STONE), stone2: M(STONE2), stone3: M(STONE3), plaster: M(PLASTER, { plaster: true }), white: M(WHITE, { plaster: true }), slate: M(SLATE, { roof: true }), tile: M(TILE, { roof: true }),
     timber: M(TIMBER), wood: M(WOOD), lamp: M('#ffd890', { emit: true, tex: false }), straw: M('#a8904a'), sack: M('#8a7a5a'), step: M('#8a8474'), iron: M('#2a2a30', { tex: false }), cloth: M('#7a2228', { tex: false }), green: M('#2a3a2a') };
   function courses(seed, step = 0.42) {
-    return x => { if (x.pxm < 7) return ''; const r = rng(seed); let s = '';
+    return x => { if (x.pxm < 7) return ''; let s = '';
       for (let v = step, k = 0; v < x.vmax; v += step, k++) { s += x.line(x.umin - 1, v, x.umax + 1, v, 0, x.lw * 0.55, INK, 0.5);
-        if (x.pxm > 13) { let u0 = x.umin - 0.5; for (let u = x.umin + (k % 2) * 0.35 + r() * 0.3; u < x.umax + 0.7; u += 0.65 + r() * 0.45) {
-          if (r() < 0.24) { const q = x.proj([[u0 + 0.02, v - step + 0.02], [u - 0.02, v - step + 0.02], [u - 0.02, v - 0.02], [u0 + 0.02, v - 0.02]], 0); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || STONE, r() < 0.55 ? '#05060a' : '#d8dce8', 0.1 + r() * 0.08)}"/>`; }
+        if (x.pxm > 13) { const r = rng(seed * 131 + k * 7 + 1); let u0 = x.umin - 0.5; for (let u = x.umin + (k % 2) * 0.35 + r() * 0.3; u < x.umax + 0.7; u += 0.65 + r() * 0.45) {
+          const ta = r(), tb = r(), tc = r();
+          if (ta < 0.24) { const q = x.proj([[u0 + 0.02, v - step + 0.02], [u - 0.02, v - step + 0.02], [u - 0.02, v - 0.02], [u0 + 0.02, v - 0.02]], 0); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || STONE, tb < 0.55 ? '#05060a' : '#d8dce8', 0.1 + tc * 0.08)}"/>`; }
           s += x.line(u, v - step, u, v, 0, x.lw * 0.45, INK, 0.4); u0 = u; } } }
       return s; };
   }
   // roof courses: rows of tiles or slates, staggered joints, the odd dark or lifted one, moss creeping up from the eaves
   function roofLines(x) {
-    if (x.pxm < 5) return ''; const r = rng(x.seed || 7); let s = '';
+    if (x.pxm < 5) return ''; let s = '';
     for (let v = 0.36, k = 0; v < x.vmax + 0.36; v += 0.36, k++) {
       s += x.line(x.umin - 1, v, x.umax + 1, v, 0, x.lw * 0.5, INK, 0.45);
-      if (x.pxm > 11) { let u0 = x.umin - 0.3; for (let u = x.umin + (k % 2) * 0.17; u < x.umax + 0.4; u += 0.34) {
-        const rr = r();
+      if (x.pxm > 11) { const r = rng((x.seed || 7) * 97 + k * 13 + 3); let u0 = x.umin - 0.3; for (let u = x.umin + (k % 2) * 0.17; u < x.umax + 0.4; u += 0.34) {
+        const rr = r(), rc = r();
         if (rr < 0.025) { const q = x.proj([[u0, v - 0.36], [u, v - 0.36], [u, v], [u0, v]], -0.05); if (q) s += `<path d="${P2(q)}" fill="#0a0a0e"/>` + x.line(u0, v - 0.18, u, v - 0.18, -0.04, x.lw * 0.8, '#4a3a2a'); }
-        else if (rr < 0.14) { const q = x.proj([[u0, v - 0.36], [u, v - 0.36], [u, v], [u0, v]], 0.01); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || SLATE, r() < 0.6 ? '#05060a' : '#b8c0d8', 0.18)}"/>`; }
+        else if (rr < 0.14) { const q = x.proj([[u0, v - 0.36], [u, v - 0.36], [u, v], [u0, v]], 0.01); if (q) s += `<path d="${P2(q)}" fill="${mix(x.col || SLATE, rc < 0.6 ? '#05060a' : '#b8c0d8', 0.18)}"/>`; }
         if (x.pxm > 18) s += x.line(u, v - 0.36, u, v - 0.08, 0, x.lw * 0.35, INK, 0.35); u0 = u; } }
     }
-    if (x.pxm > 7) for (let i = 0; i < 6; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * Math.min(1.6, x.vmax * 0.4), rr = 0.25 + r() * 0.5;
+    if (x.pxm > 7) { const r = rng((x.seed || 7) + 999); for (let i = 0; i < 6; i++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * Math.min(1.6, x.vmax * 0.4), rr = 0.25 + r() * 0.5;
       const q = x.proj(Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2; return [u + Math.cos(a) * rr * (0.7 + r() * 0.5), v + Math.sin(a) * rr * 0.5 * (0.7 + r() * 0.5)]; }), 0.02);
-      if (q) s += `<path d="${P2(q)}" fill="#4a5a38" opacity="0.55"/>`; }
+      if (q) s += `<path d="${P2(q)}" fill="#4a5a38" opacity="0.55"/>`; } }
     return s;
   }
   // damp and wear on plaster: blotches rising from the foot, a crack or two
@@ -186,12 +188,12 @@ module.exports = function Town3D(K, cam, EM) {
     if (x.pxm < 6) return ''; const r = rng((x.seed || 3) + 5); let s = '';
     for (let i = 0; i < 5; i++) { const u = x.umin + r() * (x.umax - x.umin), h = 0.4 + r() * 0.9, w = 0.5 + r() * 1.2;
       const q = x.proj([[u - w / 2, -0.1], [u + w / 2, -0.1], [u + w * 0.35, h * 0.7], [u + w * 0.1, h], [u - w * 0.2, h * 0.8], [u - w * 0.4, h * 0.5]], 0.005);
-      if (q) s += `<path d="${P2(q)}" fill="#3e3626" opacity="${f1(0.12 + r() * 0.1)}"/>`; }
-    if (x.pxm > 8 && r() < 0.7) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.5 + r() * Math.max(0.3, x.vmax - 2.2), w = 0.22 + r() * 0.3, h = 0.18 + r() * 0.22;
+      const op = 0.12 + r() * 0.1; if (q) s += `<path d="${P2(q)}" fill="#3e3626" opacity="${f1(op)}"/>`; }
+    { const r = rng((x.seed || 3) + 6); if (x.pxm > 8 && r() < 0.7) { const u = x.umin + 0.6 + r() * (x.umax - x.umin - 1.2), v = 0.5 + r() * Math.max(0.3, x.vmax - 2.2), w = 0.22 + r() * 0.3, h = 0.18 + r() * 0.22;
       const jr = Array.from({ length: 14 }, () => 0.6 + r() * 0.55), sh = jr.map((j0, k) => { const a = k / 14 * Math.PI * 2, j = (j0 + jr[(k + 1) % 14] + jr[(k + 13) % 14]) / 3 * (0.92 + r() * 0.16); return [u + Math.cos(a) * w * j, v + Math.sin(a) * h * j]; }), q = x.proj(sh, 0.003), qi = x.proj(sh, -0.03);
-      if (q && qi) { s += `<path d="${P2(q)}" fill="#3a342e"/><path d="${P2(qi)}" fill="#4a4038"/>`; for (let k = -3; k <= 3; k++) s += x.line(u - w, v + k * h * 0.28, u + w, v + k * h * 0.28 + 0.01, -0.02, x.lw * 0.7, '#6a5034', 0.9); s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } }
-    if (x.pxm > 14) for (let i = 0; i < 2; i++) { let u = x.umin + 0.5 + r() * (x.umax - x.umin - 1), v = 0.8 + r() * Math.max(0.5, x.vmax - 2);
-      for (let k = 0; k < 4; k++) { const u2 = u + (r() - 0.5) * 0.3, v2 = v + 0.2 + r() * 0.25; s += x.line(u, v, u2, v2, 0.005, x.lw * 0.6, '#3a3226', 0.7); u = u2; v = v2; } }
+      if (q && qi) { s += `<path d="${P2(q)}" fill="#3a342e"/><path d="${P2(qi)}" fill="#4a4038"/>`; for (let k = -3; k <= 3; k++) s += x.line(u - w, v + k * h * 0.28, u + w, v + k * h * 0.28 + 0.01, -0.02, x.lw * 0.7, '#6a5034', 0.9); s += `<path d="${P2(q)}" fill="none" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } } }
+    { const r = rng((x.seed || 3) + 7); if (x.pxm > 14) for (let i = 0; i < 2; i++) { let u = x.umin + 0.5 + r() * (x.umax - x.umin - 1), v = 0.8 + r() * Math.max(0.5, x.vmax - 2);
+      for (let k = 0; k < 4; k++) { const u2 = u + (r() - 0.5) * 0.3, v2 = v + 0.2 + r() * 0.25; s += x.line(u, v, u2, v2, 0.005, x.lw * 0.6, '#3a3226', 0.7); u = u2; v = v2; } } }
     return s;
   }
   // the foot of a wall: darker where it meets the ground
@@ -202,7 +204,7 @@ module.exports = function Town3D(K, cam, EM) {
     for (let u = x.umin - 1; u <= x.umax + 1; u += 0.35) pts.push([u, 0.25 + r() * 0.45 + Math.sin(u * 1.7) * 0.08]);
     pts.push([x.umax + 1, -0.1]);
     const m = x.proj(pts, 0.012); if (m) s += `<path d="${P2(m)}" fill="#2a2216" opacity="0.55"/>`;
-    if (x.pxm > 14) for (let i = 0; i < 10; i++) { const p = x.P(x.umin + r() * (x.umax - x.umin), 0.5 + r() * 0.6, 0.012); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.03 * x.pxm * (0.5 + r()))}" fill="#2a2216" opacity="0.6"/>`; }
+    { const r2 = rng((x.seed || 1) + 24); if (x.pxm > 14) for (let i = 0; i < 10; i++) { const uu = x.umin + r2() * (x.umax - x.umin), vv = 0.5 + r2() * 0.6, rr = 0.5 + r2(), p = x.P(uu, vv, 0.012); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.03 * x.pxm * rr)}" fill="#2a2216" opacity="0.6"/>`; } }
     return s; }
   function footIn(x) { const a = x.P(0, 0, 0), b = x.P(0, 0.9, 0), q = x.proj([[x.umin - 1, -0.2], [x.umax + 1, -0.2], [x.umax + 1, 0.9], [x.umin - 1, 0.9]], 0.01);
     return a && b && q ? `<path d="${P2(q)}" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#05040a', 0.55], [1, '#05040a', 0]])}"/>` : ''; }
@@ -212,11 +214,11 @@ module.exports = function Town3D(K, cam, EM) {
     for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v1 = x.vmax - r() * 0.3, len = 0.8 + r() * 2.6, w = 0.12 + r() * 0.35;
       const a = x.P(u, v1, 0.006), b = x.P(u, v1 - len, 0.006), q = x.proj([[u - w, v1 + 0.5], [u + w, v1 + 0.5], [u + w * 0.4, v1 - len], [u - w * 0.4, v1 - len]], 0.006);
       if (a && b && q) s += `<path d="${P2(q)}" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#14120e', 0.32], [1, '#14120e', 0]])}"/>`; }
-    if (!x.f.mat.plaster && x.pxm > 10) for (let i = 0; i < 2; i++) { if (r() < 0.4) continue; const u = x.umin + 0.4 + r() * (x.umax - x.umin - 0.8), v = 0.8 + r() * Math.max(0.2, x.vmax - 2), w = 0.22 + r() * 0.25, h = 0.2 + r() * 0.12;
+    { const r = rng((x.seed || 1) + 12); if (!x.f.mat.plaster && x.pxm > 10) for (let i = 0; i < 2; i++) { if (r() < 0.4) continue; const u = x.umin + 0.4 + r() * (x.umax - x.umin - 0.8), v = 0.8 + r() * Math.max(0.2, x.vmax - 2), w = 0.22 + r() * 0.25, h = 0.2 + r() * 0.12;
       const q = x.proj([[u, v], [u + w, v], [u + w, v + h], [u, v + h]], 0.004), q2 = x.proj([[u, v], [u + w, v], [u + w, v + h], [u, v + h]], -0.18);
-      if (q && q2) s += `<path d="${P2(q)}" fill="#121216"/><path d="${P2(q2)}" fill="#2a2a30"/>` + x.line(u, v, u + w, v, 0.004, x.lw * 0.8, '#8a8e98', 0.5); }
-    if (x.pxm > 9) for (let i = 0; i < 2; i++) { let u = x.umin + 0.3 + r() * (x.umax - x.umin - 0.6), v = x.vmax * (0.4 + r() * 0.5);
-      for (let k = 0; k < 6; k++) { const u2 = u + (r() - 0.5) * 0.35, v2 = v - 0.15 - r() * 0.3; s += x.line(u, v, u2, v2, 0.005, x.lw * 0.7, '#121010', 0.75); u = u2; v = v2; } }
+      if (q && q2) s += `<path d="${P2(q)}" fill="#121216"/><path d="${P2(q2)}" fill="#2a2a30"/>` + x.line(u, v, u + w, v, 0.004, x.lw * 0.8, '#8a8e98', 0.5); } }
+    { const r = rng((x.seed || 1) + 13); if (x.pxm > 9) for (let i = 0; i < 2; i++) { let u = x.umin + 0.3 + r() * (x.umax - x.umin - 0.6), v = x.vmax * (0.4 + r() * 0.5);
+      for (let k = 0; k < 6; k++) { const u2 = u + (r() - 0.5) * 0.35, v2 = v - 0.15 - r() * 0.3; s += x.line(u, v, u2, v2, 0.005, x.lw * 0.7, '#121010', 0.75); u = u2; v = v2; } } }
     return s;
   }
   function opening(u, v0, w, h, shape) {
@@ -234,7 +236,7 @@ module.exports = function Town3D(K, cam, EM) {
   const win = (u, v0, w, h, o = {}) => x => {
     const shape = o.shape || 'round', lit = o.lit !== false, out = opening(u, v0, w, h, shape), q = x.proj(out, 0);
     if (!q) return '';
-    let s = lit ? halo(x, u, v0 + h / 2, Math.max(w, h) * 0.95, WARM, 0.38 * (0.86 + 0.14 * Math.sin(T * 5.3 + u * 7.1 + v0 * 3.3) * Math.sin(T * 2.1 + u))) : '';
+    let s = lit ? halo(x, u, v0 + h / 2, Math.max(w, h) * 0.95, WARM, 0.38 * (0.97 + 0.03 * Math.sin(T * 1.7 + u * 7.1 + v0 * 3.3))) : '';
     const id = K.id('wn');
     s += `<path d="${P2(q)}" fill="#18161c"/><clipPath id="${id}"><path d="${P2(q)}"/></clipPath><g clip-path="url(#${id})">`;
     const gi = x.proj(out, -(o.depth || 0.22));
