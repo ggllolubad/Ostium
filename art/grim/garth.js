@@ -817,6 +817,34 @@ add(WELL[1], () => {
   a.raw(candles(X - 0.55, Z - 0.75, 3, hR, 0.4) + candles(X + 0.05, Z - 0.9, 2, hR, 0.3) + lantern(...P(X + 0.6, 2.35, Z - 0.5), 6, [X + 0.6, 2.35, Z - 0.5, 0.3, 3]));
   a.raw(D.weed(x0 - rx0 * 0.8, y1 + 6, 22) + D.weed(x0 - rx0 * 0.6, y1 + 8, 18));
 });
+// drawn at the end of the script into a slot left in place, so new detail never shifts the random draws of the rest
+const LATER = [];
+// (2026-12-05, Cole: the almonry's open window showed only light) the dole room behind the window: a back wall of
+// planked timber with shelves, the far side wall, the floor, a hanging lamp, so the light comes from somewhere
+function almonryRoom() {
+  const BX = -6.6, Z0 = 6.2, Z1 = 9.4, HT = 2.75, DW = -5.8 - BX;   // what the window shows: the back wall z 7.5..8.9
+  a.raw(planks((s2, t) => [BX + s2, 0, Z0 + t], DW, Z1 - Z0, '#4a3624', { board: 0.2, nails: 0 }));   // floor
+  a.raw(planks((s2, t) => [BX, t, Z0 + s2], Z1 - Z0, HT, '#5a4028', { board: 0.24, nails: 6 }));       // back wall
+  shade([[BX, 0, Z0], [BX, 0, Z1], [BX, HT, Z1], [BX, HT, Z0]], { depth: 30, hatch: 70, mottle: 0.4, grime: 0.4, wash: 0.25 });
+  a.raw(planks((s2, t) => [BX + s2, t, Z1], DW, HT, '#4e3822', { board: 0.24, nails: 4 }));          // far side wall
+  shade([[BX, 0, Z1], [BX + DW, 0, Z1], [BX + DW, HT, Z1], [BX, HT, Z1]], { depth: 30, hatch: 70, mottle: 0.4, grime: 0.4, wash: 0.35 });
+  // a ceiling beam and the lamp hanging from it, the room's own light
+  a.raw(seg([BX, 2.6, 8.1], [-5.8, 2.6, 8.1], INK, 9) + seg([BX, 2.6, 8.1], [-5.8, 2.6, 8.1], '#3a2a1a', 6));
+  a.raw(seg([-6.2, 2.6, 8.1], [-6.2, 2.28, 8.1], INK, 1.6));
+  a.raw(lantern(...P(-6.2, 2.15, 8.1), 7, [-6.2, 2.15, 8.1]));
+  // loaves and crocks along the lower shelf
+  for (let i = 0; i < 6; i++) { const z = 7.75 + i * 0.2, [x, y] = P(-6.55, 1.55, z), k = K(z);
+    if (i % 3 === 2) a.raw(`<path d="M${f(x - k * 0.04)} ${f(y)} L${f(x - k * 0.045)} ${f(y - k * 0.1)} L${f(x + k * 0.045)} ${f(y - k * 0.1)} L${f(x + k * 0.04)} ${f(y)} Z" fill="#6a5a48" stroke="${INK}" stroke-width="0.9"/><path d="M${f(x - k * 0.05)} ${f(y - k * 0.1)} L${f(x + k * 0.05)} ${f(y - k * 0.1)}" stroke="#a8987a" stroke-width="1.4"/>`);
+    else a.raw(`<path d="M${f(x - k * 0.07)} ${f(y)} C${f(x - k * 0.07)} ${f(y - k * 0.07)} ${f(x + k * 0.07)} ${f(y - k * 0.07)} ${f(x + k * 0.07)} ${f(y)} Z" fill="#a8703a" stroke="${INK}" stroke-width="0.9"/><path d="M${f(x - k * 0.03)} ${f(y - k * 0.04)} l${f(k * 0.02)} ${f(-k * 0.015)} M${f(x + k * 0.01)} ${f(y - k * 0.04)} l${f(k * 0.02)} ${f(-k * 0.015)}" stroke="#e0b880" stroke-width="1"/>`); }
+  // a ham and a string of onions hanging from the beam, by the lamp
+  { const [hx, hy] = P(-6.45, 2.2, 8.4), k = K(8.4);
+    a.raw(seg([-6.45, 2.6, 8.4], [-6.45, 2.3, 8.4], INK, 1.2));
+    a.shape({ d: smooth([[hx - k * 0.07, hy], [hx + k * 0.07, hy], [hx + k * 0.12, hy + k * 0.22], [hx, hy + k * 0.34], [hx - k * 0.12, hy + k * 0.22]], true, 0.6), fill: '#8a4a2a', depth: 4, hatch: 70, ink: inkAt(8.4), hlOp: 0.2, mottle: 0.3,
+      lines: [`M${f(hx - k * 0.06)} ${f(hy + k * 0.06)} Q${f(hx)} ${f(hy + k * 0.12)} ${f(hx + k * 0.08)} ${f(hy + k * 0.06)}`], lineCol: '#d8b890', lineW: 1 });
+    const [ox, oy] = P(-6.05, 2.25, 8.6), ko = K(8.6);
+    a.raw(seg([-6.05, 2.6, 8.6], [-6.05, 2.25, 8.6], INK, 1.2));
+    for (let i = 0; i < 5; i++) a.raw(`<ellipse cx="${f(ox + (i % 2 ? 1 : -1) * ko * 0.03)}" cy="${f(oy + i * ko * 0.055)}" rx="${f(ko * 0.035)}" ry="${f(ko * 0.03)}" fill="#c8a060" stroke="${INK}" stroke-width="0.8"/>`); }
+}
 // ------------------------------------------------------------------ the near huts: Almonry (left), Guesthouse (right)
 const HUTZ = 8.4;
 function hut(side, o = {}) {
@@ -869,8 +897,9 @@ add(9.05, () => {
   litHole(win, 7.2, { r: 2.2, op: 0.5, top: '#3a1a08', bot: '#d8843a' });
   // shelves of loaves and jars inside, a hanging ham, steam off a pot
   through(win, () => {
-  for (const t of [1.55, 2.0]) a.raw(seg([-6.3, t, 6.7], [-6.3, t, 7.7], '#2a160a', 3));
-  for (let i = 0; i < 6; i++) { const [x, y] = P(-6.3, 2.0, 6.75 + i * 0.16); a.raw(`<path d="${blob(x, y - 4, 4, R, 6, 0.2)}" fill="${i % 2 ? '#8a5a2a' : '#5a4a3a'}" stroke="${INK}" stroke-width="0.8"/>`); }
+  LATER.push([a.body.length, almonryRoom]); a.raw('');
+  for (const t of [1.55, 2.0]) a.raw(seg([-6.55, t, 7.6], [-6.55, t, 8.9], '#2a160a', 3));
+  for (let i = 0; i < 6; i++) { const [x, y] = P(-6.55, 2.0, 7.7 + i * 0.2); a.raw(`<path d="${blob(x, y - 4, 4, R, 6, 0.2)}" fill="${i % 2 ? '#8a5a2a' : '#5a4a3a'}" stroke="${INK}" stroke-width="0.8"/>`); }
   });
   // the shutter propped up on a stick, a counter with loaves and bowls
   a.raw(planks((s, t) => [-5.8 + t * 0.85, 2.35 + t * 0.45, zw0 + s], zw1 - zw0, 0.9, '#4a3a28', { board: 0.2, nails: 4 }));
@@ -916,26 +945,33 @@ add(9.9, () => { const [x, y] = P(WELL[0] + 0.6, 3.25, WELL[1]); a.raw(crow(x, y
 // the company's camp at the brazier (2026-12-02, Cole: the heroes stood round the cross with nothing to do): a plank
 // bench on trestles to sit at the fire, a bedroll and a pack beside it, a cloak thrown over the bench's end; votive
 // candles where one kneels at the cross. The crate with the map is in the foreground layer.
-add(4.98, () => {
-  const Z = 4.98, s = K(Z), y0 = 0.35, [ax, ay] = P(-3.0, y0, Z), [bx] = P(-1.98, y0, Z), th = s * 0.07;
-  for (const X of [-2.84, -2.12]) { const [lx, ly] = P(X, 0, Z), [, ty] = P(X, y0, Z);
+// (2026-12-05, Cole: the hero on the bench sat on nothing) the bench now stands right under the sitting slot, at its
+// depth and at the rigs' seat height, so the sitter's thighs rest on its top
+add(4.84, () => {
+  const Z = 4.84, s = K(Z), y0 = 0.42, [ax, ay] = P(-2.98, y0, Z), [bx] = P(-1.86, y0, Z), th = s * 0.07;
+  for (const X of [-2.8, -2.02]) { const [lx, ly] = P(X, 0, Z), [, ty] = P(X, y0, Z);
     a.raw(`<path d="M${f(lx - s * 0.1)} ${f(ly)} L${f(lx)} ${f(ty)} L${f(lx + s * 0.1)} ${f(ly)}" stroke="${INK}" stroke-width="${f(s * 0.06 + 2)}" fill="none"/><path d="M${f(lx - s * 0.1)} ${f(ly)} L${f(lx)} ${f(ty)} L${f(lx + s * 0.1)} ${f(ly)}" stroke="${TIMBER}" stroke-width="${f(s * 0.045)}" fill="none"/>`); }
-  a.raw(`<ellipse cx="${f((ax + bx) / 2)}" cy="${f(P(-2.5, 0, Z)[1])}" rx="${f((bx - ax) * 0.6)}" ry="${f(s * 0.05)}" fill="#0e0b08" opacity="0.45"/>`);
+  a.raw(`<ellipse cx="${f((ax + bx) / 2)}" cy="${f(P(-2.42, 0, Z)[1])}" rx="${f((bx - ax) * 0.6)}" ry="${f(s * 0.05)}" fill="#0e0b08" opacity="0.45"/>`);
   a.shape({ d: `M${f(ax)} ${f(ay)} L${f(bx)} ${f(ay)} L${f(bx + s * 0.05)} ${f(ay - s * 0.06)} L${f(ax + s * 0.05)} ${f(ay - s * 0.06)} Z`, fill: '#6a5236', tex: 'url(#grain)', texOp: 0.5, depth: 3, ink: inkAt(Z) * 1.1, mottle: 0.2 });
   a.shape({ d: `M${f(ax)} ${f(ay)} L${f(bx)} ${f(ay)} L${f(bx)} ${f(ay + th)} L${f(ax)} ${f(ay + th)} Z`, fill: '#4a3624', tex: 'url(#grain)', texOp: 0.5, depth: th * 0.5, ink: inkAt(Z) * 1.2, mottle: 0.2 });
   // a cloak thrown over the far end, hanging
   a.shape({ d: smooth([[ax - s * 0.02, ay - s * 0.05], [ax + s * 0.3, ay - s * 0.08], [ax + s * 0.32, ay + s * 0.2], [ax + s * 0.18, ay + s * 0.3], [ax + s * 0.02, ay + s * 0.26], [ax - s * 0.05, ay + s * 0.1]], true, 0.5), fill: '#3a3a2e', tex: 'url(#weave)', texOp: 0.4, depth: s * 0.05, ink: inkAt(Z) * 1.1, hatch: 80,
     lines: [0.1, 0.2].map(k => ({ d: `M${f(ax + s * k)} ${f(ay - s * 0.04)} q${f(s * 0.02)} ${f(s * 0.14)} ${f(-s * 0.01)} ${f(s * 0.3)}`, w: 1 })) });
 });
-add(5.45, () => {
-  // the bedroll and a pack on the ground behind the bench
-  const Z = 5.45, s = K(Z), [x, y] = P(-3.1, 0, Z);
-  a.shape({ d: `M${f(x - s * 0.42)} ${f(y)} L${f(x + s * 0.42)} ${f(y)} A${f(s * 0.1)} ${f(s * 0.14)} 0 0 0 ${f(x + s * 0.42)} ${f(y - s * 0.28)} L${f(x - s * 0.42)} ${f(y - s * 0.28)} A${f(s * 0.1)} ${f(s * 0.14)} 0 0 0 ${f(x - s * 0.42)} ${f(y)} Z`, fill: '#5a4a38', tex: 'url(#weave)', texOp: 0.4, depth: s * 0.08, ink: inkAt(Z) * 1.1, hatch: 80 });
-  a.raw(`<ellipse cx="${f(x + s * 0.42)}" cy="${f(y - s * 0.14)}" rx="${f(s * 0.1)}" ry="${f(s * 0.14)}" fill="#6a5844" stroke="${INK}" stroke-width="${f(inkAt(Z))}"/><path d="M${f(x + s * 0.42)} ${f(y - s * 0.14)} m-${f(s * 0.05)} 0 a${f(s * 0.05)} ${f(s * 0.07)} 0 1 0 ${f(s * 0.1)} 0" stroke="${INK}" stroke-width="1" fill="none"/>`);
-  for (const k of [-0.2, 0.2]) a.raw(`<path d="M${f(x + s * k)} ${f(y - s * 0.3)} L${f(x + s * k)} ${f(y + 1)}" stroke="#2a1e14" stroke-width="${f(s * 0.035)}"/>`);
-  const [px, py] = P(-2.65, 0, Z + 0.1);
-  a.shape({ d: smooth([[px - s * 0.2, py], [px - s * 0.22, py - s * 0.3], [px - s * 0.12, py - s * 0.44], [px + s * 0.1, py - s * 0.44], [px + s * 0.2, py - s * 0.3], [px + s * 0.2, py]], true, 0.5), fill: '#6a5236', tex: 'url(#grain)', texOp: 0.3, depth: s * 0.08, ink: inkAt(Z) * 1.1, mottle: 0.3,
-    lines: [`M${f(px - s * 0.18)} ${f(py - s * 0.28)} Q${f(px)} ${f(py - s * 0.22)} ${f(px + s * 0.18)} ${f(py - s * 0.28)}`], decals: `<rect x="${f(px - s * 0.03)}" y="${f(py - s * 0.3)}" width="${f(s * 0.06)}" height="${f(s * 0.08)}" fill="#8a8680" stroke="${INK}" stroke-width="0.8"/>` });
+add(5.5, () => {
+  // firewood for the brazier, stacked behind the bench (2026-12-05: the bedroll and pack here read as nothing in
+  // particular): split logs lying along the wall of the camp, their cut ends toward us, bark dark, the ends pale
+  const Z = 5.5, s = K(Z), r = 0.085, rows = [[-3.62, -3.44, -3.26, -3.08], [-3.53, -3.35, -3.17], [-3.44, -3.26]];
+  const [gx, gy] = P(-3.35, 0, Z);
+  a.raw(`<ellipse cx="${f(gx)}" cy="${f(gy)}" rx="${f(s * 0.48)}" ry="${f(s * 0.05)}" fill="#0e0b08" opacity="0.45"/>`);
+  rows.forEach((row, k) => row.forEach((X, i) => {
+    const Y = r + k * r * 1.72, [ex, ey] = P(X, Y, Z), [fx2, fy2] = P(X - 0.08, Y + 0.02, Z + 0.95), er = s * r;
+    // the log's length running back from its cut end, then the end itself: pale wood, rings, a split
+    a.shape({ d: `M${f(ex - er)} ${f(ey)} L${f(fx2 - er * 0.8)} ${f(fy2)} L${f(fx2 + er * 0.8)} ${f(fy2 - er * 0.4)} L${f(ex + er)} ${f(ey - er * 0.3)} Z`, fill: (i + k) % 2 ? '#3a2a1c' : '#4a3422', depth: 3, ink: inkAt(Z) * 0.9, hatch: 80, mottle: 0.3,
+      lines: [`M${f(ex - er * 0.4)} ${f(ey - er * 0.6)} L${f(fx2 - er * 0.3)} ${f(fy2 - er * 0.5)}`], lineW: 0.8 });
+    a.shape({ d: `M${f(ex - er)} ${f(ey)} A${f(er)} ${f(er)} 0 1 1 ${f(ex + er)} ${f(ey)} A${f(er)} ${f(er)} 0 1 1 ${f(ex - er)} ${f(ey)} Z`, fill: (i + k) % 3 ? '#b8956a' : '#a8845a', depth: 2, ink: inkAt(Z), hlOp: 0.15,
+      lines: [`M${f(ex - er * 0.55)} ${f(ey)} A${f(er * 0.55)} ${f(er * 0.55)} 0 1 1 ${f(ex + er * 0.55)} ${f(ey)} A${f(er * 0.55)} ${f(er * 0.55)} 0 1 1 ${f(ex - er * 0.55)} ${f(ey)}`, `M${f(ex)} ${f(ey - er * 0.9)} L${f(ex + er * 0.15)} ${f(ey - er * 0.1)}`], lineCol: '#6a4a2a', lineW: 0.9 });
+  }));
 });
 add(6.75, () => {
   // votive candles on the cross's step where the company kneels
@@ -1089,6 +1125,7 @@ const PARTY = [[-2.2, 4.78, 'sit', 1], [2.28, 4.92, 'map', -1], [1.92, 6.95, 'kn
 // clicking any of the company opens the company screen: roster, selection, loadout (one hotspot per slot plus the fire ring)
 PARTY.forEach(p => { const [x, y] = p.feet, h = p.height_px, w = h * 0.36; HOT['company_' + p.slot] = { label: 'The company', action: 'company', slot: p.slot, poly: [[x - w, y + 8], [x + w, y + 8], [x + w * 0.8, y - h * 1.02], [x - w * 0.8, y - h * 1.02]].map(q => q.map(f)) }; });
 { const [x, y] = P(CROSS[0], 0, CROSS[1] - 1.15), s = K(CROSS[1] - 1.15); HOT.company_cross = { label: 'The company', action: 'company', poly: [[x - s * 1.2, y + s * 0.1], [x + s * 1.2, y + s * 0.1], [x + s * 0.6, y - s * 2.3], [x - s * 0.6, y - s * 2.3]].map(q => q.map(f)) }; }
+for (const [i, fn] of LATER) { const n0 = a.body.length; fn(); const body = a.body.splice(n0); a.tags.splice(n0); a.body[i] = body.join('\n'); }
 fs.writeFileSync('grim/hub/garth_hotspots.json', JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: E, focal_px: FL }, hotspots: HOT, party: PARTY, monument: { feet: P(CROSS[0], 0, CROSS[1] - 1.15).map(f), z: CROSS[1] - 1.15, layer: 'monument' }, brazier: P(BRAZIER[0], 1.0, BRAZIER[1]).map(f),
   draw_order: 'bg, party slots with z > monument.z, monument, party slots with z < monument.z, light (additive), fg' }, null, 1));
 a.writeRig('grim/hub/garth', {});
