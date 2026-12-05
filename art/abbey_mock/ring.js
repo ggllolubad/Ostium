@@ -109,7 +109,7 @@ function frame(shot, i, extra = {}) {
   for (const [k, H_] of houses) if (BOARDS[k]) { const [u, v, w, h, z, em] = BOARDS[k]; T.nameBoard(H_.b, u, v, w, h, z, TITLES[k], em); }
   // round towers where the wall turns a corner, capped in slate
   LY.wall.forEach(([az], i) => { if (Math.abs(((az - GATE + 540) % 360) - 180) < 14) return; const b = T.Building(az, wallR(az) + 0.7, 700 + i);
-    T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], []); houses.push(['tower', { b }]); });
+    T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], [], { bias: -1 }); houses.push(['tower', { b }]); });
   const cs = Math.cos(th), sn = Math.sin(th);
   const toCam = (X, Z) => { const dx = X - cx, dz = Z - cz; return [dx * cs - dz * sn, dx * sn + dz * cs]; };
   const W2C = ([X, Y, Z]) => { const [x, z] = toCam(X, Z); return [x, Y, z]; };
@@ -244,15 +244,22 @@ function frame(shot, i, extra = {}) {
   // ---- everything that stands up, far to near: the wall's bays, the gate, the houses, trees, brothers, lights
   const items = [];
   const shadeFace = (q, col, dark, stroke = true) => `<path d="${EL.P2(q)}" fill="${col}"/>` + EL.tex(q, 0.4) + `<path d="${EL.P2(q)}" fill="#0a0c14" opacity="${dark}"/>` + (stroke ? `<path d="${EL.P2(q)}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : '');
-  // the curtain wall: each 4-degree bay a solid along its straight run (town3d), ashlar on its yard face, the walk on
-  // top, merlons in pairs with the odd one fallen; stains and grime come with the faces
-  for (let k = 0; k < 90; k++) { const a0 = k * 4, a1 = a0 + 4, am = a0 + 2;
-    if (Math.abs(((am - GATE + 540) % 360) - 180) < (GATE_W / 2 / WR) / D2R + 2) continue;
-    const p0 = polar(a0, wallR(a0)), p1 = polar(a1, wallR(a1)), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
-    const t = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], out = [-t[1], t[0]], azm = Math.atan2(mid[0], mid[1]) / D2R, f = Math.atan2(out[0], out[1]) / D2R, yaw = ((f - azm + 540) % 360) - 180;
-    const b = T.Building(azm, Math.hypot(...mid), 900 + k, yaw), parts = [T.box(-L / 2 - 0.03, L / 2 + 0.03, 0, WH, 0, WT, T.mats.stone, { front: [T.courses(900 + k)] })];
-    const rm = rng(950 + k); for (const u of [-L / 4, L / 4]) if (rm() > 0.12) parts.push(T.box(u - 0.34, u + 0.34, WH, WH + 0.85, 0.05, WT, T.mats.stone, {}));
-    T.unit(b, parts, []); houses.push(['wall', { b, noShadow: true }]); }
+  // the curtain wall: each straight run between two corners one solid, its ends carried past the corner so the runs
+  // overlap there (a round tower stands over every corner), cut cleanly either side of the gatehouse; ashlar on its yard
+  // face, merlons in pairs along the top with the odd one fallen. (It was 4-degree slabs, which opened into gaps where
+  // the wall turned.)
+  { const V = LY.wall.map(([az]) => polar(az, wallR(az))), gp = polar(GATE, WR);
+    const run = (p0, p1, seed) => { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); if (L < 0.5) return; const t = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], out = [-t[1], t[0]], mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      const azm = Math.atan2(mid[0], mid[1]) / D2R, f = Math.atan2(out[0], out[1]) / D2R, yaw = ((f - azm + 540) % 360) - 180, b = T.Building(azm, Math.hypot(...mid), seed, yaw);
+      const parts = [T.box(-L / 2, L / 2, 0, WH, 0, WT, T.mats.stone, { front: [T.courses(seed)] })], rm = rng(seed + 50);
+      for (let u = -L / 2 + 0.9; u < L / 2 - 0.5; u += 1.9) if (rm() > 0.1) parts.push(T.box(u - 0.36, u + 0.36, WH, WH + 0.85, 0.05, WT, T.mats.stone, {}));
+      T.unit(b, parts, [], { bias: 2 }); houses.push(['wall', { b, noShadow: true }]); };
+    for (let i = 0; i < V.length; i++) { const a = V[i], c = V[(i + 1) % V.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]), t = [(c[0] - a[0]) / L, (c[1] - a[1]) / L], ext = WT * 0.9;
+      const A = [a[0] - t[0] * ext, a[1] - t[1] * ext], C = [c[0] + t[0] * ext, c[1] + t[1] * ext];
+      // does the gate stand on this run? cut the run short of it either side
+      const s0 = (gp[0] - a[0]) * t[0] + (gp[1] - a[1]) * t[1], off = Math.abs((gp[0] - a[0]) * -t[1] + (gp[1] - a[1]) * t[0]);
+      if (s0 > 0 && s0 < L && off < 2) { const h = GATE_W / 2 - 0.4; run(A, [a[0] + t[0] * (s0 - h), a[1] + t[1] * (s0 - h)], 900 + i * 2); run([a[0] + t[0] * (s0 + h), a[1] + t[1] * (s0 + h)], C, 901 + i * 2); }
+      else run(A, C, 900 + i * 2); } }
   // the houses, the gate, the well and the stone: true solids, every unit sorted on its own
   for (const [k, H_] of houses) {
     const b = H_.b;
