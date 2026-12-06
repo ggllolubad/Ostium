@@ -21,7 +21,7 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 | `art/party/` | Living Ink art pipeline (heroes, 285 creatures, rooms, hub), design bible and review notes |
 | `art/legacy_root/` | Older style studies and the shared `gr.js` core |
 | `balance/` | Combat and descent simulators and their reports |
-| `docs/` | Status snapshots, the roadmap, design notes and the README images (`docs/media/`) |
+| `docs/` | Status snapshots, the roadmap, design notes and the README images (`docs/media/`; the banner and social preview are cut from the yard panorama by `tools/banner.py`) |
 
 `art/`, `docs/` and `tools/` carry a `.gdignore`, so Godot does not import them.
 
