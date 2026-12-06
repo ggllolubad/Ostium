@@ -92,7 +92,7 @@ func _ready() -> void:
 ## plaque; clicking it goes in. The company is no longer stood in the yard: it lives in the UI (the Company button).
 var ring: AbbeyRing = null
 var yard_heading := 0.0     # where the player was facing, so leaving a building brings them back facing its door
-var company_btn: Button = null
+var company_btn: Control = null   # the row of company headshots at the foot of the yard view
 const RING_ROOM := {"smithy": "smithy", "almonry": "almonry", "cellarium": "cellarium", "infirmarium": "infirmarium",
 	"guesthouse": "guesthouse", "scriptorium": "scriptorium", "sacristy": "sacristy", "chapter": "chapter"}
 
@@ -134,28 +134,114 @@ func _ring_pressed(key: String) -> void:
 			Sfx.play("hub.church")
 			_go(func(): main.open_church())
 
-## The company, as a carved board at the foot of the view: who will descend; it opens the company panel (it was the
-## party standing at the cross in the old cloister).
+## The company at the foot of the yard view, in the courtyard only (Cole, 2026-12-05: headshots, not a text button):
+## one framed oval portrait per hero who will descend, in marching order with their name beneath, and an empty oval
+## for each place still open. Any of them opens the company panel.
+const FACE_SZ := Vector2(100, 118)
+const FACE_GAP := 20.0
+const FACE_SHADER := """
+shader_type canvas_item;
+// the portrait cut to an oval over a dark ground, a little lifted on hover
+uniform float lift = 0.0;
+uniform float empty = 0.0;
+uniform vec2 box = vec2(100.0, 118.0);
+varying vec2 lp;   // this rect's own pixels (UV is the face's place in its whole sheet)
+void vertex() {
+	lp = VERTEX;
+}
+void fragment() {
+	vec2 q = (lp / box - 0.5) * 2.0;
+	float r = length(q);
+	float inside = 1.0 - smoothstep(0.97, 1.0, r);
+	vec4 t = texture(TEXTURE, UV);
+	vec3 ground = mix(vec3(0.16, 0.13, 0.11), vec3(0.05, 0.04, 0.04), smoothstep(0.0, 1.0, r));
+	vec3 c = mix(ground, t.rgb * (0.92 + 0.22 * lift), t.a * (1.0 - empty));
+	c = mix(c, c * 0.55, smoothstep(0.55, 1.0, r) * 0.6);   // the oval's edge in shadow
+	COLOR = vec4(c, inside);
+}
+"""
+
 func _company_button() -> void:
-	var n: int = Abbey.party_heroes().size()
-	company_btn = Button.new()
-	company_btn.text = "The Company  ·  %d" % n
-	company_btn.add_theme_font_override("font", UiStyle.font_sc)
-	company_btn.add_theme_font_size_override("font_size", 24)
-	company_btn.add_theme_color_override("font_color", Color("2b1d12"))
-	company_btn.add_theme_color_override("font_hover_color", Color("5a2a10"))
-	for st in ["normal", "hover", "pressed", "focus"]:
-		company_btn.add_theme_stylebox_override(st, ShopPanel.sbox("btn", 18))
-	company_btn.size = Vector2(280, 58)
-	company_btn.position = Vector2(800 - 140, 1000 - 58 - 22)
-	company_btn.focus_mode = Control.FOCUS_NONE
-	company_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	company_btn.tooltip_text = "Choose who descends: two to four heroes"
-	company_btn.pressed.connect(func():
-		if input_on and panel == null:
-			Sfx.play("hub.hero.select")
-			open_panel("company"))
-	hud.add_child(company_btn)
+	var heroes: Array = Abbey.party_heroes()
+	var n_max := int(Abbey.A.party_max)
+	var shown: int = clamp(max(heroes.size() + 1, int(Abbey.A.party_min)), 1, n_max)   # the company and one open place
+	var w := shown * FACE_SZ.x + (shown - 1) * FACE_GAP
+	# held to the window's bottom edge, not the stage's (Cole, 2026-12-05: lower): on a window taller than 16:10 the
+	# yard runs on below the stage and the row follows it down
+	var foot := Control.new()
+	foot.position = Vector2(800 - w / 2.0, 0)
+	foot.size = Vector2(w, 1000)
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(foot)
+	Stage.bleed(foot, Stage.BOTTOM)
+	company_btn = Control.new()
+	company_btn.anchor_top = 1.0
+	company_btn.anchor_bottom = 1.0
+	company_btn.anchor_right = 1.0
+	company_btn.offset_top = -(FACE_SZ.y + 30 + 8)
+	company_btn.offset_bottom = -8
+	company_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foot.add_child(company_btn)
+	var sh := Shader.new()
+	sh.code = FACE_SHADER
+	for i in shown:
+		var h: Dictionary = heroes[i] if i < heroes.size() else {}
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.position = Vector2(i * (FACE_SZ.x + FACE_GAP), 0)
+		b.size = FACE_SZ
+		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		var tr := TextureRect.new()
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.size = FACE_SZ
+		tr.pivot_offset = FACE_SZ / 2.0
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.set_shader_parameter("box", FACE_SZ)
+		tr.material = m
+		b.add_child(tr)
+		if h.is_empty():
+			# an open place: an empty dark oval with a small cross of ink in it
+			tr.texture = load("res://assets/art/icons/ostia.png")
+			m.set_shader_parameter("empty", 1.0)
+			tr.modulate = Color(1, 1, 1, 0.75)
+			var plus := _shadow_label("+", 40, UiStyle.font_sc)
+			plus.size = FACE_SZ
+			plus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			plus.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			plus.modulate = Color(1, 1, 1, 0.55)
+			b.add_child(plus)
+			b.tooltip_text = "An open place in the company: up to %d descend" % n_max
+		else:
+			tr.texture = UiFlair.hero_face(h)
+			var hurt := not Array(h.get("injuries", [])).is_empty()
+			b.tooltip_text = "%s\n%s · level %d\nStress %d%s" % [h.name, Data.HEROES[h.key].name, int(h.get("level", 1)), int(h.get("stress", 0)),
+				"\nInjured: " + ", ".join(Array(h.injuries).map(func(k): return Run.C.injuries[k].name if Run.C.injuries.has(k) else String(k).replace("_", " "))) if hurt else ""]
+		var frame := UiFlair.cameo(tr, 1.0, false, true, true, 4.0)
+		if h.is_empty():
+			frame.modulate = Color(1, 1, 1, 0.5)
+		# the name on a line beneath, the first name only (the epithet is in the tooltip)
+		var nl := _shadow_label(String(h.name).split(" ")[0] if not h.is_empty() else "", 19, UiStyle.font_sc)
+		nl.position = Vector2(i * (FACE_SZ.x + FACE_GAP) - 20, FACE_SZ.y + 2)
+		nl.size = Vector2(FACE_SZ.x + 40, 26)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		company_btn.add_child(nl)
+		b.mouse_entered.connect(func():
+			m.set_shader_parameter("lift", 1.0)
+			tr.create_tween().tween_property(tr, "scale", Vector2(1.06, 1.06), 0.14).set_trans(Tween.TRANS_QUAD))
+		b.mouse_exited.connect(func():
+			m.set_shader_parameter("lift", 0.0)
+			tr.create_tween().tween_property(tr, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_QUAD))
+		b.pressed.connect(func():
+			if input_on and panel == null:
+				Sfx.play("hub.hero.select")
+				open_panel("company"))
+		company_btn.add_child(b)
 
 const BRAZIER_AT := Vector2(642, 556)   # the brazier's bowl, from grim/garth.js (BRAZIER at X -1.1, Z 5.3)
 

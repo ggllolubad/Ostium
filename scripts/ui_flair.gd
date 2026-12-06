@@ -44,6 +44,30 @@ static func _on_node(n: Node) -> void:
 		else:
 			_maybe_reveal.call_deferred(n)
 
+# ------------------------------------------------------------------ faces
+## A hero's face: cut from the Living Ink rig around its head bone (the path's rig when it has one), else the old art.
+## Takes a combat hero (`sub`) or a roster hero (`subclass`, no `art`).
+static func hero_face(h: Dictionary) -> Texture2D:
+	var key: String = h.key
+	var sub := String(h.get("sub", h.get("subclass", "")))
+	if sub != "" and BoneRig.has_rig("%s__%s" % [h.key, sub]):
+		key = "%s__%s" % [h.key, sub]
+	var at := AtlasTexture.new()
+	if BoneRig.has_rig(key):
+		var j: Dictionary = Data._load_json(BoneRig.path_for(key))
+		var tex: Texture2D = load("res://assets/art/rigs_li/%s/full.webp" % key)
+		if tex != null and j.bones.has("head"):
+			var hp: Array = j.bones.head.pivot
+			var r := 74.0
+			at.atlas = tex
+			at.region = Rect2(hp[0] - r * 0.9, hp[1] - r * 1.25, r * 1.8, r * 2.0)
+			return at
+	var old: Texture2D = load(h.get("art", Data.HEROES[h.key].art))
+	at.atlas = old
+	var fr: Array = Data.HEROES[h.key].face
+	at.region = Rect2(old.get_width() * fr[0], old.get_height() * fr[1], old.get_width() * fr[2], old.get_height() * fr[3])
+	return at
+
 # ------------------------------------------------------------------ buttons
 static func _button(b: BaseButton) -> void:
 	b.button_down.connect(func(): _press(b, true))

@@ -1297,26 +1297,9 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	b.pressed.connect(func(): set_active(hid))
 	hand_layer.add_child(b)
 
-## A hero's face: cut from the Living Ink rig around its head bone (the path's rig when it has one), else the old art.
+## A hero's face (UiFlair.hero_face).
 func hero_face(h: Dictionary) -> Texture2D:
-	var key: String = h.key
-	if String(h.get("sub", "")) != "" and BoneRig.has_rig("%s__%s" % [h.key, h.sub]):
-		key = "%s__%s" % [h.key, h.sub]
-	var at := AtlasTexture.new()
-	if BoneRig.has_rig(key):
-		var j: Dictionary = Data._load_json(BoneRig.path_for(key))
-		var tex: Texture2D = load("res://assets/art/rigs_li/%s/full.webp" % key)
-		if tex != null and j.bones.has("head"):
-			var hp: Array = j.bones.head.pivot
-			var r := 74.0
-			at.atlas = tex
-			at.region = Rect2(hp[0] - r * 0.9, hp[1] - r * 1.25, r * 1.8, r * 2.0)
-			return at
-	var old: Texture2D = load(h.art)
-	at.atlas = old
-	var fr: Array = Data.HEROES[h.key].face
-	at.region = Rect2(old.get_width() * fr[0], old.get_height() * fr[1], old.get_width() * fr[2], old.get_height() * fr[3])
-	return at
+	return UiFlair.hero_face(h)
 
 ## Only one fan card is lifted at a time.
 func card_hovered(cv: UiCard, on: bool) -> void:
