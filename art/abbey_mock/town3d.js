@@ -593,15 +593,24 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.guesthouse = (az, r, yaw = 0) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
     const b = Building(az, r, 51, yaw), w = 3.2, d = 8, j = 0.45;
+    // the jetty: the upper storeys' floor joists run out over the stone wall, their squared ends showing in a row along
+    // the bottom of the timber front, its underside boarded (only the overhang: the rest sits on the wall), braced at the
+    // corners and once between the door and the window by curved brackets off the stone
+    const jetty = x => { let s2 = ''; for (let u = -3.2; u <= 3.25; u += 0.45) { const q = x.proj([[u - 0.07, 0.03], [u + 0.07, 0.03], [u + 0.07, 0.19], [u - 0.07, 0.19]], 0.04); if (q) s2 += `<path d="${P2(q)}" fill="#3a281a" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; }
+      return s2 + x.line(-3.35, 0.22, 3.35, 0.22, 0.03, x.lw * 1.4, '#2a1c12'); };
     unit(b, [box(-w, w, 0, 2.7, 0, d, mats.stone, { front: [courses(51), door(-1.0, 1.1, 2.2, { shape: 'rect', leaves: 1, hinge: 'right', swing: 85, plank: true, depth: 8, fire: 'forge', inner: guestInside }), win(1.7, 0.9, 0.9, 1.1, { shape: 'rect' })], left: [courses(52)], right: [courses(53), win(-1.5, 0.9, 0.8, 1.0, { shape: 'rect' })], back: [courses(54)] }),
-      house(-w - 0.15, w + 0.15, 2.7, 8.2, 3.6, -j, d, mats.plaster, { bottom: true, front: [timber([-3.3, -1.1, 1.1, 3.3], [2.95, 5.55, 8.0], [[-3.3, 3.0, -1.1, 5.5], [3.3, 3.0, 1.1, 5.5]]), ...[-2.2, 0, 2.2].flatMap(u => [win(u, 0.9, 0.8, 1.1, { shape: 'rect', lit: u !== 2.2 }), win(u, 3.5, 0.8, 1.1, { shape: 'rect' })]), win(0, 6.2, 0.7, 0.9)],
+      house(-w - 0.15, w + 0.15, 2.7, 8.2, 3.6, -j, d, mats.plaster, { front: [jetty, timber([-3.3, -1.1, 1.1, 3.3], [2.95, 5.55, 8.0], [[-3.3, 4.85, -2.85, 5.5], [-1.1, 4.85, -1.55, 5.5], [1.1, 4.85, 1.55, 5.5], [3.3, 4.85, 2.85, 5.5], [-3.3, 7.35, -2.85, 8.0], [3.3, 7.35, 2.85, 8.0]]), ...[-2.2, 0, 2.2].flatMap(u => [win(u, 0.9, 0.8, 1.1, { shape: 'rect' }), win(u, 3.5, 0.8, 1.1, { shape: 'rect' })]), win(0, 6.2, 0.7, 0.9)],
         left: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(-1.2, 1, 0.7, 1, { shape: 'rect' })], right: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(1.2, 1, 0.7, 1, { shape: 'rect' }), win(-1.2, 3.6, 0.7, 1, { shape: 'rect' })], back: [timber([-2, 0, 2], [2.95, 5.55])] })],
       roof(-w - 0.15, w + 0.15, 8.2, 3.6, -j, d, mats.tile));
-    unit(b, [box(-1.95, -1.83, 0, 2.4, -1.0, -0.88, mats.timber, {}), box(-0.17, -0.05, 0, 2.4, -1.0, -0.88, mats.timber, {})], [slab([[-2.15, 2.35, -1.15], [0.15, 2.35, -1.15], [0.15, 2.75, 0], [-2.15, 2.75, 0]], mats.tile)], { bias: -0.3 });
+    const soff = x => { let s2 = ''; for (let k = 0; k < 16; k++) { const t = (k + 0.5) / 16; s2 += x.line(x.umin + t * (x.umax - x.umin), 0, x.umin + t * (x.umax - x.umin), x.vmax, 0.004, x.lw * 0.8, '#140c08', 0.8); } return s2; };
+    unit(b, [], [slab([[-w - 0.15, 2.7, -j], [w + 0.15, 2.7, -j], [w + 0.15, 2.7, 0], [-w - 0.15, 2.7, 0]], mats.timber, [soff]), slab([[-w - 0.15, 2.7, 0], [-w, 2.7, 0], [-w, 2.7, d], [-w - 0.15, 2.7, d]], mats.timber), slab([[w, 2.7, 0], [w + 0.15, 2.7, 0], [w + 0.15, 2.7, d], [w, 2.7, d]], mats.timber)], { bias: -0.05 });
+    unit(b, [], [], { c: [0, 2.4, -0.2], bias: -0.25, post: () => { let s2 = ''; for (const x of [-w + 0.05, 0.55, w - 0.05]) { const pts = [[x, 1.95, 0.01], [x, 2.3, -0.08], [x, 2.55, -0.25], [x, 2.69, -j + 0.04]].map(p => ptW(b.W(p))); if (pts.some(v => !v)) continue; const pw = pxmAt(b.W([x, 2.4, -0.2])), dd = 'M' + pts.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L');
+      s2 += `<path d="${dd}" stroke="${INK}" stroke-width="${f1(0.13 * pw + 2)}" fill="none" stroke-linejoin="round"/><path d="${dd}" stroke="#4a3220" stroke-width="${f1(0.13 * pw)}" fill="none" stroke-linejoin="round"/>`; } return s2; } });
+    unit(b, [box(-1.95, -1.83, 0, 2.3, -1.0, -0.88, mats.timber, {}), box(-0.17, -0.05, 0, 2.3, -1.0, -0.88, mats.timber, {})], [slab([[-2.15, 2.25, -1.15], [0.15, 2.25, -1.15], [0.15, 2.62, -j + 0.02], [-2.15, 2.62, -j + 0.02]], mats.tile)], { bias: -0.3 });
     sign(b, w - 0.2, 3.7, 'bed');
     pool(b, -1, -1.6, 2.2, 0.4);
     // the chimney up the back gable from the hall's hearth (interior_guesthouse.js), smoke going up
-    unit(b, [box(-0.55, 0.55, 0, 12.6, d - 0.1, d + 0.6, mats.stone2, { front: [courses(55)], left: [courses(56)], right: [courses(57)], back: [courses(58)] })], [], { bias: 0.5, post: smokeAt(b, [0, 12.8, d + 0.25], false) });
+    unit(b, [box(-0.15, 0.95, 0, 12.6, d - 0.1, d + 0.6, mats.stone2, { front: [courses(55)], left: [courses(56)], right: [courses(57)], back: [courses(58)] })], [], { bias: 0.5, post: smokeAt(b, [0.4, 12.8, d + 0.25], false) });
     // a bench under the window, travellers' things left by it: a pack, a staff, a shield; a horse-trough, a mounting block
     unit(b, [box(0.9, 2.6, 0.42, 0.5, -0.55, -0.2, mats.wood, {}), box(0.95, 1.05, 0, 0.42, -0.5, -0.25, mats.wood, {}), box(2.45, 2.55, 0, 0.42, -0.5, -0.25, mats.wood, {})], [], { bias: -0.4 });
     unit(b, [box(2.75, 3.25, 0, 0.5, -1.3, -0.8, M('#6a6258'), { front: [courses(59, 0.25)], top: [courses(60, 0.25)] })], [], { bias: -0.3 });

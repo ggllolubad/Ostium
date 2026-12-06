@@ -208,6 +208,73 @@ function hostellerLit(room) {
   try { const f = h.build(); if (!room) breath(f, [418, 246], [1, 0.05]); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ TRAVELLERS AT THE GUESTHOUSE TABLE (seated, side on)
+// The ones waiting to be taken on (Cole, 2026-12-05: at the keepers' quality, not cut-outs). Seated on the bench facing
+// right toward the board: seat 0.46 m, board 0.76 m (325 px/m: seat y 640, board y 543, the bench at x 300). Bones:
+// 'legs' (under the board, drawn before it) and everything else (over it). Variants: the old pilgrim with his
+// scallop-shell hat and cup; a hooded traveller, cup in hand; a bearded soldier in a jerkin over mail, forearms on the
+// board; a young man asleep, his head down on his folded arms.
+function seatedTraveller(v) {
+  const f = new Fig(KB(1800 + v * 7, { light: [0.5, -0.85], keyTint: '#ffcf90', shadowTint: '#221618', rim: '#ff9a50', rimDir: [-1, -0.3], grimeY: 2000 }));
+  const V = [
+    { cloak: '#5a4a32', tunic: '#6a5a44', skin: '#c08a6c', hair: '#c8c4b8', beard: 'full', beardCol: '#d8d4cc', age: true, hat: 'pilgrim', hand: 'cup', H: 90 },
+    { cloak: '#3e5034', tunic: '#5a4a3a', skin: '#d0a084', hair: '#3a2a1e', beard: null, hood: true, hand: 'cup', H: 88 },
+    { cloak: '#5a2e24', tunic: '#5a3e26', skin: '#b07a5e', hair: '#2a2018', beard: 'short', beardCol: '#2a2018', mail: true, hand: 'flat', H: 94 },
+    { cloak: '#3a3e4e', tunic: '#4a4036', skin: '#d8a888', hair: '#8a6a3a', beard: null, sleep: true, H: 88 },
+  ][v];
+  const look = (c, o = {}) => Object.assign({ fill: c, tex: T(f, 'weave'), texOp: 0.5 }, o);
+  const sleep = !!V.sleep, SEAT = 640, TOP = 543;
+  // ---- legs (under the board): far leg, then near; thigh along the bench, shin down, boot
+  f.bone('legs');
+  f.joint('legs', [300, 630]);
+  for (const [dx, dy, c] of [[-10, -6, mix(V.tunic, '#000', 0.35)], [0, 0, V.tunic]]) {
+    const hip = [300 + dx, 628 + dy], knee = [415 + dx, 632 + dy], ank = [420 + dx, 762];
+    f.part(chain([hip, knee, ank], [58, 46, 36]), look(c, { tex: T(f, 'mottle') }));
+    f.part([[ank[0] - 22, 742], [ank[0] + 20, 744], [ank[0] + 54, 772], [ank[0] + 60, 790, 1], [ank[0] - 26, 790, 1], [ank[0] - 26, 760]], { fill: dx ? '#24180f' : '#3a2818', shade: 0.45, hi: 0.15, inkW: 1.4, inkHeavy: 2.4 });
+    f.line([[ank[0] - 20, 752], [ank[0] + 18, 754]], 2, '#14100c', { op: 0.6 }); }
+  // ---- the body
+  f.bone('body');
+  f.joint('body', [300, 620]);
+  const lean = sleep ? 60 : 8, N = [318 + lean, sleep ? 470 : 398], HC = sleep ? [470, 492] : [346 + lean * 0.3, 346], hA = sleep ? 1.15 : 0.12;
+  const SN = [N[0] - 6, N[1] + 22], SF = [N[0] + 14, N[1] + 14];
+  const EN = sleep ? [512, 540] : [372 + lean * 0.3, 520], WN = sleep ? [432, 534] : (V.hand === 'flat' ? [470, 535] : [452, 530]);
+  const EF = sleep ? [440, 540] : [390, 510], WF = sleep ? [540, 530] : [478, 526];
+  // the far arm behind the body
+  f.part(chain([SF, EF, WF], [38, 34, 28]), look(mix(V.cloak, '#000', 0.3)));
+  if (!sleep) tableHand(f, add(WF, [4, 10]), 0, 40, mix(V.skin, '#000', 0.2), { thumbNear: false, fw: 1.1, shadow: '#6a3a2e', tex: T(f, 'mottle'), texOp: 0.4 });
+  // tunic under the cloak, the cloak over the shoulders and down the back to the bench, spreading
+  const torso = [[N[0] - 30, N[1] + 6], [N[0] + 28, N[1] + 4], [N[0] + 46, N[1] + 60], [N[0] + 48 - lean * 0.4, 560], [340, 618], [262, 628], [252, 560], [N[0] - 46, N[1] + 70]];
+  f.part(torso, look(V.tunic));
+  if (V.mail) { f.part([[N[0] + 18, N[1] + 30], [N[0] + 48, N[1] + 60], [N[0] + 46, 560], [N[0] + 20, 556]], { fill: '#5a5e68', tex: T(f, 'mail'), texOp: 0.9, shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false }); f.part([[N[0] - 28, N[1] + 8], [N[0] + 26, N[1] + 6], [N[0] + 36, 560], [N[0] - 30, 580]], look('#6a4a2e', { tex: T(f, 'mottle'), texOp: 0.5 })); f.line([[N[0] - 10, N[1] + 30], [N[0] + 4, 560]], 1.6, '#2a1a10'); }
+  const cloak = [[N[0] - 36, N[1] - 4], [N[0] + 14, N[1] - 10], [N[0] + 30, N[1] + 20], [N[0] - 6, N[1] + 70], [N[0] - 30, 560], [258, 630], [236, 700], [214, 730, 1], [196, 690], [208, 580], [N[0] - 64, N[1] + 70]];
+  f.part(cloak, look(V.cloak));
+  folds(f, [[[N[0] - 30, N[1] + 40], [240, 600], [222, 700]], [[N[0] - 10, N[1] + 50], [262, 610]], [[N[0] - 48, N[1] + 70], [214, 640]]], 1.8);
+  ropeBelt(f, [256, 584], [N[0] + 46 - lean * 0.4, 578], 9, { sag: 2, knot: 0.7, ends: [[0, 30, 0]] });
+  // the near arm over everything: shoulder, sleeve, forearm on the board
+  f.part(chain([SN, EN, WN], [44, 40, 32], { bp: [[1, 0.3, 0.15, 0.25]] }), look(mix(V.cloak, '#000', 0.08)));
+  folds(f, [[lp(SN, EN, 0.3, 10), lp(SN, EN, 0.75, 6)], [lp(EN, WN, 0.3, 8), lp(EN, WN, 0.7, 8)]], 1.6);
+  // ---- the head: hair, face (B.head), beard; hood or hat; or face down on the arms
+  const hf = B.head(f, HC, V.H, hA, { skin: V.skin, jaw: 1.1, chin: 0.02, nose: 1.02, mouth: 'set', squint: sleep ? 1 : 0.25, browDown: -0.03, lips: !sleep, faceShade: 0.6, jawShade: 0.3, faceHatch: false, age: V.age,
+    beard: V.beard, beardCol: V.beardCol, hairCol: V.hair, browCol: mix(V.hair, '#000', 0.2), browW: 0.04,
+    hairBack: [[-0.3, -0.38], [-0.46, -0.16], [-0.48, 0.1], [-0.4, 0.26], [-0.3, 0.16]],
+    hair: [[-0.44, 0.16], [-0.48, -0.12], [-0.42, -0.34], [-0.22, -0.48], [0.08, -0.5], [0.26, -0.42], [0.22, -0.34], [0.0, -0.36], [-0.24, -0.24], [-0.3, -0.06], [-0.32, 0.12], [-0.38, 0.2]] });
+  if (V.hood) { const hd = hf([[-0.52, 0.42], [-0.58, 0.0], [-0.46, -0.42], [-0.16, -0.62], [0.2, -0.6], [0.4, -0.4], [0.34, -0.32], [0.12, -0.46], [-0.14, -0.46], [-0.3, -0.24], [-0.26, 0.14], [-0.14, 0.52], [-0.36, 0.66]]);
+    f.part(hd, look(mix(V.cloak, '#000', 0.06)));
+    f.flat(hf([[0.34, -0.32], [0.12, -0.46], [-0.14, -0.44], [0.1, -0.2], [0.32, -0.18]]), '#140c0a', { op: 0.5 });
+    f.line(hf([[0.4, -0.4], [0.14, -0.5], [-0.14, -0.48], [-0.3, -0.26]]), 1.8, '#ffc078', { op: 0.6 }); }
+  if (V.hat === 'pilgrim') { f.part(hf([[-0.75, -0.3], [-0.2, -0.46], [0.5, -0.4], [0.82, -0.28], [0.6, -0.2], [0.0, -0.28], [-0.6, -0.18]]), look('#4a3a28', { tex: T(f, 'mottle') }));
+    f.part(hf([[-0.32, -0.36], [-0.28, -0.7], [0.0, -0.8], [0.26, -0.7], [0.3, -0.38]]), look('#4a3a28', { tex: T(f, 'mottle') }));
+    const sc = hf([[0.0, -0.56]])[0]; f.part(ell(sc, 9, 8, 0, 10), { fill: '#e8dcc0', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false }); for (let k = -2; k <= 2; k++) f.line([add(sc, [k * 3, 6]), add(sc, [k * 2, -5])], 0.8, '#8a7a5a'); }
+  if (sleep) { // the folded arms under the head: the far forearm across, the near one over it
+    f.part(chain([[452, 528], [540, 524]], [30, 28]), look(mix(V.cloak, '#000', 0.2))); }
+  // the hand and what it holds
+  if (!sleep) { if (V.hand === 'cup') { const c = add(WN, [28, -2]); f.part([[c[0] - 13, c[1] - 30], [c[0] + 13, c[1] - 30], [c[0] + 11, c[1] + 8, 1], [c[0] - 11, c[1] + 8, 1]], { fill: v ? '#7a6a52' : '#8a8478', shade: 0.45, hi: 0.2, inkW: 1.3, inkHeavy: 2, cast: false }); f.part(ell([c[0], c[1] - 30], 13, 4, 0, 10), { fill: '#3a2414', inkW: 1, inkHeavy: 0, cast: false, hatch: false });
+      restHand(f, add(WN, [10, -4]), 0, 30, V.skin, { sq: 0.7, fw: 1.2, curl: 0.7, shadow: '#7a4a3a', tex: T(f, 'mottle'), texOp: 0.4 }); }
+    else tableHand(f, add(WN, [4, 8]), 0, 42, V.skin, { thumbNear: true, fw: 1.2, shadow: '#7a4a3a', tex: T(f, 'mottle'), texOp: 0.4 }); }
+  else f.part(ell([548, 522], 15, 11, 0, 12), SKN(f, V.skin, { shadow: '#7a4a3a' }));
+  return f;
+}
+
 // ------------------------------------------------------------------ BROTHER FENN AT HIS COUNTER (the Almonry inside)
 // The same man indoors, behind the counter that runs across the Almonry: leaning his weight on it, his near hand flat
 // on the day ledger, the quill in the other poised over the next line, and his head come up to whoever has just walked
@@ -302,6 +369,7 @@ module.exports = {
     { key: 'wenna_room', name: 'Sister Wenna in her ward', tier: 'human', w: W, h: H_, build: () => wennaLit(true) },
     { key: 'hosteller', name: 'The Hosteller (yard)', tier: 'human', w: W, h: H_, build: () => hostellerLit(false) },
     { key: 'hosteller_room', name: 'The Hosteller in his hall', tier: 'human', w: W, h: H_, build: () => hostellerLit(true), flip: true },
+    ...[0, 1, 2, 3].map(v => ({ key: 'traveller' + v, name: 'A traveller at the guesthouse table', tier: 'human', w: W, h: H_, build: () => seatedTraveller(v) })),
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };

@@ -650,11 +650,81 @@ function traveller(seed, set, dir) {
 }
 const INK_K = '#14100c';
 
+
+// ---- the guesthouse's table and pegs: bread, bowls of pottage, tankards, a jug; cloaks hung by their hoods
+function loaf(seed, set) {   // a round cob scored across, or a long loaf, or one cut open on its board showing the crumb
+  const s = sprite(seed, set, 0.5, 0.3), { f, P, pp, r } = s, kind = seed % 3, crust = mix('#b07030', '#7a4418', r() * 0.6), crumb = '#e8d8b0';
+  if (kind === 2) { f.part(pp([[-0.2, 0], [0.2, 0], [0.2, 0.025], [-0.2, 0.025]]), { fill: '#7a5636', shade: 0.4, inkW: 1.2, inkHeavy: 1.8, sharp: true, tex: s.T('wood'), texOp: 0.4 }); }
+  const y0 = kind === 2 ? 0.025 : 0, W = kind === 1 ? 0.16 : 0.1, Hh = kind === 1 ? 0.07 : 0.08;
+  const out = Array.from({ length: 22 }, (_, k) => { const a = Math.PI + k / 21 * Math.PI; return [Math.cos(a) * W, y0 + Math.max(0, -Math.sin(a)) * Hh]; });
+  f.part(pp(out), { fill: crust, shade: 0.55, hi: 0.18, inkW: 1.3, inkHeavy: 2.2, tex: s.T('mottle'), texOp: 0.45 });
+  for (let k = -1; k <= 1; k++) { const x = k * W * 0.45; f.stroke(pp([[x - W * 0.12, y0 + Hh * 0.55], [x + W * 0.02, y0 + Hh * 0.95], [x + W * 0.12, y0 + Hh * 0.7]]), 3.4, mix(crust, '#f8e0a8', 0.6), { op: 0.9 }); }
+  f.flat(pp([[-W * 0.5, y0 + Hh * 0.75], [-W * 0.1, y0 + Hh * 0.98], [-W * 0.25, y0 + Hh * 0.6]]), '#f8d898', { op: 0.35 });
+  if (kind === 2) { const cx = W * 0.85; f.part(pp([[cx, y0], [cx + 0.008, y0 + Hh * 0.9], [cx + 0.04, y0 + Hh * 0.6], [cx + 0.045, y0]]), { fill: crumb, shade: 0.25, inkW: 1.1, inkHeavy: 1.2, cast: false, hatch: false });
+    for (let k = 0; k < 8; k++) f.flat(ell(P(cx + 0.012 + r() * 0.025, y0 + 0.01 + r() * Hh * 0.6), 1.4, 1, 0, 5), '#c8b080'); f.part(pp([[0.12, 0.026], [0.19, 0.026], [0.19, 0.034], [0.12, 0.034]]), { fill: '#8a8a94', shade: 0.3, inkW: 0.8, inkHeavy: 1, cast: false, sharp: true }); }
+  return s;
+}
+function bowl(seed, set) {   // a turned wooden bowl of pottage, steam off it, a horn spoon in it
+  const s = sprite(seed, set, 0.4, 0.25), { f, P, pp, r } = s, wood = ['#7a5232', '#6a4428', '#8a6040'][seed % 3], R0 = 0.085, ry = 0.025, h = 0.055;
+  const rim = Array.from({ length: 24 }, (_, k) => { const a = k / 24 * Math.PI * 2; return [Math.cos(a) * R0, h + Math.sin(a) * ry]; });
+  f.part(pp([[-R0, h], [-R0 * 0.8, h * 0.4], [-R0 * 0.45, 0.004, 1], [R0 * 0.45, 0.004, 1], [R0 * 0.8, h * 0.4], [R0, h]]), { fill: wood, shade: 0.5, hi: 0.2, inkW: 1.3, inkHeavy: 2, tex: s.T('wood'), texOp: 0.4 });
+  f.part(pp(rim), { fill: mix(wood, '#ffe0b0', 0.2), shade: 0.2, inkW: 1.2, inkHeavy: 1.4, cast: false, hatch: false });
+  f.part(pp(rim.map(([x, y]) => [x * 0.86, h - 0.004 + (y - h) * 0.82])), { fill: ['#8a5a2a', '#6a6a3a', '#9a6a3a'][seed % 3], shade: 0.3, inkW: 0.9, inkHeavy: 0, cast: false, hatch: false });
+  for (let k = 0; k < 6; k++) f.flat(ell(P((r() - 0.5) * R0 * 1.3, h + (r() - 0.5) * ry * 1.2), 2 + r() * 2, 1.4, 0, 6), ['#c8a050', '#6a8a3a', '#e8d8b8'][k % 3], { op: 0.9 });
+  f.line(pp([[R0 * 0.2, h + 0.004], [R0 * 1.3, h + 0.05]]), 3.2, '#d8c8a0'); f.flat(ell(P(R0 * 0.15, h + 0.002), 4, 2.4, 0, 8), '#d8c8a0');
+  for (let k = 0; k < 2; k++) f.line(pp([[(k - 0.5) * R0 * 0.6, h + 0.03], [(k - 0.5) * R0 * 0.6 + 0.01, h + 0.08], [(k - 0.5) * R0 * 0.6 - 0.005, h + 0.12]]), 2.4, '#e8e4dc', { op: 0.35 });
+  return s;
+}
+function tankard(seed, set) {   // a staved wooden tankard bound with two hoops, or a pewter cup; a handle; ale in it
+  const s = sprite(seed, set, 0.3, 0.3), { f, P, pp, r } = s, pewter = seed % 3 === 2, c = pewter ? '#8a8e96' : ['#7a5232', '#6a4428'][seed % 2], w = 0.045, h = 0.13;
+  f.part(pp([[w + 0.005, h * 0.75], [w + 0.045, h * 0.7], [w + 0.05, h * 0.35], [w + 0.005, h * 0.25], [w + 0.005, h * 0.35], [w + 0.03, h * 0.4], [w + 0.028, h * 0.62], [w + 0.005, h * 0.65]]), { fill: mix(c, '#000', 0.15), shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false });
+  f.part(pp([[-w * 1.08, 0, 1], [w * 1.08, 0, 1], [w, h, 1], [-w, h, 1]]), { fill: c, shade: 0.55, hi: 0.25, inkW: 1.3, inkHeavy: 2.2, tex: s.T(pewter ? 'mottle' : 'wood'), texOp: 0.4 });
+  if (!pewter) { for (const y of [0.025, h - 0.025]) f.line(pp([[-w * 1.06, y], [w * 1.06, y]]), 3, '#2a2a30'); for (let k = -1; k <= 1; k++) f.line(pp([[k * w * 0.5, 0.03], [k * w * 0.48, h - 0.03]]), 0.9, '#1a100a', { op: 0.6 }); }
+  else f.stroke(pp([[-w * 0.6, 0.01], [-w * 0.65, h * 0.5], [-w * 0.55, h - 0.01]]), 3, '#e8ecf4', { op: 0.5 });
+  f.part(ell(P(0, h), w * s.ppm, w * 0.3 * s.ppm, 0, 14), { fill: '#6a4a1e', shade: 0.2, inkW: 1.1, inkHeavy: 0, cast: false, hatch: false });
+  f.flat(ell(P(-w * 0.2, h + 0.002), w * 0.6 * s.ppm, w * 0.16 * s.ppm, 0, 10), '#e8dcc0', { op: 0.7 });
+  return s;
+}
+function jug(seed, set) {   // a glazed earthenware jug, its lip pinched to a spout, a strap handle, the glaze run short of the foot
+  const s = sprite(seed, set, 0.4, 0.45), { f, P, pp, r } = s, gl = ['#5a6a3a', '#8a5a2a'][seed % 2], w = 0.07, h = 0.26;
+  f.part(pp([[w * 0.7, h * 0.85], [w * 1.6, h * 0.78], [w * 1.7, h * 0.4], [w * 0.9, h * 0.28], [w * 0.9, h * 0.38], [w * 1.35, h * 0.45], [w * 1.3, h * 0.7], [w * 0.7, h * 0.72]]), { fill: mix(gl, '#000', 0.15), shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false });
+  // a full belly, a narrow neck, the rim a little flared and pinched out into a short beak on the side away from the handle
+  const out = [[-w * 0.6, 0, 1], [w * 0.6, 0, 1], [w * 0.98, h * 0.2], [w * 1.1, h * 0.42], [w * 0.92, h * 0.64], [w * 0.56, h * 0.78], [w * 0.52, h * 0.9], [w * 0.64, h, 1], [-w * 0.45, h], [-w * 0.98, h * 0.985, 1], [-w * 0.62, h * 0.9], [-w * 0.56, h * 0.78], [-w * 0.92, h * 0.64], [-w * 1.1, h * 0.42], [-w * 0.98, h * 0.2]];
+  f.part(pp(out), { fill: gl, shade: 0.55, hi: 0.25, inkW: 1.3, inkHeavy: 2.4, tex: s.T('mottle'), texOp: 0.35 });
+  // the mouth seen from a little above: a dark oval inside the rim, the rim's far lip lit
+  const mo = []; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; mo.push([0.06 * w + Math.cos(a) * w * 0.5, h - 0.004 + Math.sin(a) * w * 0.16]); }
+  f.part(pp(mo), { fill: '#140c06', shade: 0, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false });
+  f.stroke(pp([[-w * 0.4, h + w * 0.1], [0.06 * w, h + w * 0.16], [w * 0.5, h + w * 0.08]]), 2.4, '#fff4d8', { op: 0.35 });
+  f.stroke(pp([[-w * 0.95, h * 0.62], [w * 0.95, h * 0.62]]), 1.6, mix(gl, '#000', 0.4), { op: 0.5 });   // the throwing ridge
+  f.part(pp([[-w * 0.6, 0.003], [w * 0.6, 0.003], [w * 0.82, h * 0.14], [w * 0.3, h * 0.17], [-w * 0.2, h * 0.12], [-w * 0.82, h * 0.15]]), { fill: '#b8885a', shade: 0.4, inkW: 0, inkHeavy: 0, cast: false, hatch: false });
+  f.stroke(pp([[-w * 0.6, h * 0.25], [-w * 0.75, h * 0.5], [-w * 0.5, h * 0.75]]), 4, '#fff4d8', { op: 0.4 });
+  return s;
+}
+function cloak(seed, set) {   // a cloak hung by its hood on a peg: the hood a deep sagging pocket at the top, the cloth falling in heavy folds to an uneven hem, one edge turned to show the lining
+  const s = sprite(seed, set, 0.9, 1.4, 1, { top: true }), { f, P, pp, r } = s, col = ['#3e5034', '#5a2e24', '#3a3e4e', '#5a4a32', '#4a3a4a'][seed % 5], dk = mix(col, '#0a0806', 0.55), lt = mix(col, '#ffd8a8', 0.3), lin = ['#a89070', '#7a6a50', '#8a3a2a'][seed % 3];
+  const L = 1.0 + r() * 0.2, W0 = 0.2, W1 = 0.34 + r() * 0.06;
+  f.line(pp([[0, 0.02], [0, -0.06]]), 4, '#4a3420');   // the peg
+  const hem = []; for (let k = 0; k <= 10; k++) { const t = k / 10; hem.push([W1 - t * 2 * W1, -L - 0.03 * Math.sin(t * 13 + seed) - (t > 0.8 ? (t - 0.8) * 0.2 : 0)]); }
+  const body = [[-0.05, -0.04], [0.05, -0.04], [W0, -0.2], [W1 * 0.9, -0.6], ...hem, [-W1 * 0.9, -0.6], [-W0, -0.22]];
+  f.part(pp(body), { fill: col, tex: s.T('weave'), texOp: 0.5, shade: 0.5, hi: 0.15, inkW: 1.5, inkHeavy: 3 });
+  // folds: deep troughs from the neck to the hem, lit ridges between
+  for (let k = 0; k < 6; k++) { const t = (k + 0.5) / 6, xb = -W1 + t * 2 * W1, xt = (t - 0.5) * 0.08; f.stroke(pp([[xt, -0.08], [xt + (xb - xt) * 0.5, -L * 0.5], [xb, -L + 0.02]]), k % 2 ? 6 : 4, k % 2 ? dk : lt, { op: k % 2 ? 0.7 : 0.45 }); }
+  // the turned edge showing the lining down one side
+  f.part(pp([[W0 * 0.8, -0.2], [W1 * 0.9, -0.6], [W1, -L * 0.98], [W1 * 0.78, -L * 0.95], [W1 * 0.72, -0.62], [W0 * 0.55, -0.24]]), { fill: lin, shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false, tex: s.T('weave'), texOp: 0.4 });
+  // the hood hanging from the peg: a soft pocket folded flat against the cloak, its rim a lit roll, a crease down it
+  f.part(pp([[-0.1, -0.03], [0.1, -0.03], [0.14, -0.12], [0.11, -0.26], [0.02, -0.34], [-0.07, -0.3], [-0.13, -0.16]]), { fill: mix(col, '#000', 0.08), tex: s.T('weave'), texOp: 0.5, shade: 0.55, inkW: 1.4, inkHeavy: 2.6, cast: true });
+  f.stroke(pp([[-0.09, -0.05], [-0.02, -0.04], [0.08, -0.06], [0.12, -0.12]]), 5, lt, { op: 0.6 });
+  f.stroke(pp([[0.0, -0.08], [0.03, -0.2], [0.02, -0.32]]), 3, dk, { op: 0.7 });
+  f.stroke(pp([[-0.08, -0.12], [-0.06, -0.24]]), 2.4, dk, { op: 0.5 });
+  if (seed % 2) { f.line(pp([[0.02, -0.3], [0.05, -0.55]]), 2.2, '#c8b080'); f.line(pp([[-0.02, -0.3], [-0.06, -0.5]]), 2.2, '#c8b080'); }   // the ties
+  return s;
+}
+
 // ------------------------------------------------------------------------------------------------- BAKE LIST
 const KINDS = {
   sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, barrel: { n: 10, fn: barrel, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
   onions: { n: 6, fn: onions, sets: ['yard', 'room'], top: true }, hanging: { n: 5, fn: hanging, sets: ['room', 'yard'], top: true },
-  jar: { n: 6, fn: jar, sets: ['room'] }, bottle: { n: 6, fn: bottle, sets: ['room'] }, cheese: { n: 3, fn: cheese, sets: ['room'] },
+  jar: { n: 6, fn: jar, sets: ['room'] }, loaf: { n: 3, fn: loaf, sets: ['room'] }, bowl: { n: 3, fn: bowl, sets: ['room'] }, tankard: { n: 3, fn: tankard, sets: ['room'] }, jug: { n: 2, fn: jug, sets: ['room'] }, cloak: { n: 5, fn: cloak, sets: ['room'], top: true }, bottle: { n: 6, fn: bottle, sets: ['room'] }, cheese: { n: 3, fn: cheese, sets: ['room'] },
   candles: { n: 4, fn: candles, sets: ['room'] }, roll: { n: 4, fn: roll, sets: ['room'] },
   yew: { n: 4, fn: yew, sets: ['yard'] }, oak: { n: 3, fn: oak, sets: ['yard'] }, herb: { n: 8, fn: herb, sets: ['yard'] },
   hen: { anim: true, plums: Object.keys(PLUMAGE), frames: 2, fn: hen, sets: ['yard'] },
