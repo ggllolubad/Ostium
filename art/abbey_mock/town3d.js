@@ -544,6 +544,25 @@ module.exports = function Town3D(K, cam, EM) {
     return s;
   };
 
+  // the church through its west doors (interior_church.js): the reveal, then the nave going away in layers: the piers
+  // either side, candles burning at every one, the corona over the middle, and at the far end the screen of doors in
+  // two tiers, each lit by its own world, the great east window over them
+  const churchInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm;
+    for (const [u, lit] of [[-1.3, 0.4], [1.3, 0.2]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.06), x.Wp(u, 3.6, off * 0.06), x.Wp(u, 3.6, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#6a6458', '#ffb060', lit)], [1, '#2a2620']])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } }
+    const ew = x.proj([[-5.6, 0], [5.6, 0], [5.6, 9], [-5.6, 9]], off * 0.99); if (ew) { const [a, b2] = ybox(ew); s += `<path d="${P2(ew)}" fill="${lin(0, a, 0, b2, [[0, '#2a2a34'], [0.5, '#5a5040'], [1, '#3a3428']])}"/>`; }
+    const gw = x.proj([[-1.7, 6.0], [1.7, 6.0], [1.7, 9.5], [0, 11.4], [-1.7, 9.5]], off * 0.985); if (gw) s += `<path d="${P2(gw)}" fill="#4a5a80" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const gal = x.proj([[-5.6, 3.2], [5.6, 3.2], [5.6, 3.55], [-5.6, 3.55]], off * 0.95); if (gal) s += `<path d="${P2(gal)}" fill="#a89c84" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`;
+    const cols = ['#4a7a8a', '#9ab8d8', '#e08a3a', '#d8c890', '#c8b040', '#8a5ad8', '#e8d8a8', '#c8e0f0', '#6a8a5a', '#f0f0f8', '#7a8aa0', '#d8a830', '#a890e8', '#7aa040', '#c88ab8'];
+    for (let k = 0; k < 8; k++) { const u = -4.95 + k * (9.9 / 7), q = x.proj([[u - 0.45, 0], [u + 0.45, 0], [u + 0.45, 2.3], [u, 2.7], [u - 0.45, 2.3]], off * 0.98); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix(cols[k], '#000', 0.5)], [1, cols[k]]])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}" opacity="0.7"/>`; } }
+    for (let k = 0; k < 7; k++) { const u = -4.5 + k * 1.5, q = x.proj([[u - 0.45, 3.6], [u + 0.45, 3.6], [u + 0.45, 5.7], [u, 6.0], [u - 0.45, 5.7]], off * 0.98); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix(cols[8 + k], '#000', 0.5)], [1, cols[8 + k]]])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}" opacity="0.7"/>`; } }
+    for (const k of [0.25, 0.5, 0.75]) for (const sg of [-1, 1]) { const o = off * k, pq = x.proj([[sg * 3.2 - 0.3, 0], [sg * 3.2 + 0.3, 0], [sg * 3.2 + 0.3, 9], [sg * 3.2 - 0.3, 9]], o); if (pq) { const [a, b2] = ybox(pq); s += `<path d="${P2(pq)}" fill="${lin(0, a, 0, b2, [[0, '#5a5448'], [1, '#1e1c18']])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; }
+      const c = P(sg * 2.9, 1.2, o); if (c) { const R = 0.5 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.55], [1, '#ffd890', 0]])}"/>`; } }
+    { const c = P(0, 4.5, off * 0.5); if (c) { const R = 2.4 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffc070', 0.35], [1, '#ffc070', 0]])}"/><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.9 * pm)}" ry="${f1(0.15 * pm)}" fill="none" stroke="#1e1e24" stroke-width="${f1(Math.max(1.2, 0.05 * pm))}"/>`; } }
+    { const g = P(0, 0.02, off * 0.4); if (g) { const R = 2.6 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.25)}" fill="${rad(g[0], g[1], R, [[0, '#ffb060', 0.35], [1, '#ffb060', 0]])}"/>`; } }
+    return s;
+  };
+
   // the chapter house through its porch door (interior_chapter.js): the porch's own sides, then the octagon beyond: the
   // central column with its hoop of candles, the Prior's seat under the far window, the stone bench round the walls
   const chapInside = (x, off) => {
@@ -721,23 +740,104 @@ module.exports = function Town3D(K, cam, EM) {
 
   // ---- the houses
   const B = {};
-  B.church = (az, r, yaw = 0) => {   // nave gable to the yard, a tall tower at its left shoulder, buttresses, steps, the rose window
-    const b = Building(az, r, 11, yaw), w = 5.6, h = 9, rise = 5, d = 14;
+  B.church = (az, r, yaw = 0) => {   // the abbey church: a tall pale ashlar hall gable to the yard, its great portal in four moulded orders with saints in its jambs, a screen of seven saints in niches over it, the rose window in the gable, buttresses with pinnacles at the corners and down the sides, the bell tower and its spire at the left shoulder (interior_church.js is the same hall: three bays of piers, the hammerbeam roof, the doors to the worlds at the east end)
+    const b = Building(az, r, 11, yaw), w = 5.6, h = 11, rise = 6.5, d = 14;
     b.stone = 'ashlar';
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(1), door(0, 3.2, 5.4, { shape: 'pointed', leaves: 2, depth: 1.4 }), win(-3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }), win(3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }),
-      win(0, 10.1, 2.8, 2.8, { shape: 'circle', depth: 0.3 }), banner(-2.15, 6.9, 0.7, 2.6), banner(2.15, 6.9, 0.7, 2.6)],
-      left: [courses(2), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], right: [courses(3), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], back: [courses(4)] })],
+    const SZ = [5.3, 8.8, 12.25];   // the side windows, one in each bay between the piers inside; the right side also has one in the first bay (the tower stands against the left)
+    const pale = (k) => mix('#c8c0a8', '#a89c84', (k * 37 % 10) / 14);
+    // the portal: four orders of pointed arches stepping in, voussoirs pale with a dog-tooth on the second, each order on
+    // its own jamb shaft with a capital; a saint stands on a corbel in each outer jamb under a canopy
+    const statue = (u, v, hh, seed, off = 0.18) => x => { const r = rng(seed), pw = x.pxm, cp = x.P(u, v + hh * 0.89, off); if (!cp) return ''; let s2 = '';
+      const P_ = (du, dv) => x.P(u + du, v + dv, off), poly = pts => { const q = pts.map(([a, c]) => P_(a, c)); return q.some(t => !t) ? '' : 'M' + q.map(t => f1(t[0]) + ' ' + f1(t[1])).join(' L') + ' Z'; };
+      // carved stone, weathered: the lit side warm from the doors, the far side in shadow, lichen at the hem
+      const wd = hh * 0.17, base = mix(scl(x.col || STONE, [1.18, 1.14, 1.05]), '#b0a68e', 0.55), lt = mix(base, '#ffe0b0', 0.25), dk = mix(base, '#14120e', 0.5), g = K.id('st');
+      K.DEFS.push(`<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk}"/><stop offset="0.45" stop-color="${base}"/><stop offset="1" stop-color="${lt}"/></linearGradient>`);
+      // the canopy's shadow on the wall behind
+      s2 += `<path d="${poly([[-wd * 1.5, hh * 0.2], [wd * 1.5, hh * 0.2], [wd * 1.5, hh * 1.05], [-wd * 1.5, hh * 1.05]]).replace(/ /g, ' ')}" fill="#05060a" opacity="0.25"/>`;
+      const robe = [[-wd * 1.25, 0], [-wd * 0.4, -0.02], [wd * 0.5, 0.01], [wd * 1.25, 0], [wd * 1.12, hh * 0.3], [wd * 1.0, hh * 0.62], [wd * 0.85, hh * 0.74], [wd * 0.45, hh * 0.79], [-wd * 0.45, hh * 0.79], [-wd * 0.85, hh * 0.74], [-wd * 1.0, hh * 0.62], [-wd * 1.12, hh * 0.3]];
+      s2 += `<path d="${poly(robe)}" fill="url(#${g})" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/><path d="${poly(robe)}" fill="url(#mottle)" opacity="0.6"/>`;
+      // the mantle drawn across, folds falling, the hands at the breast holding the saint's attribute
+      const fold = (a, c, col, w2, op) => { const A = P_(...a), C = P_(...c); return A && C ? `<path d="M${f1(A[0])} ${f1(A[1])} Q${f1((A[0] + C[0]) / 2 + 2)} ${f1((A[1] + C[1]) / 2)} ${f1(C[0])} ${f1(C[1])}" stroke="${col}" stroke-width="${f1(w2)}" fill="none" opacity="${op}"/>` : ''; };
+      for (const [a0, a1] of [[-0.5, -0.8], [-0.1, -0.2], [0.3, 0.5], [0.7, 1.0]]) s2 += fold([a0 * wd, hh * 0.68], [a1 * wd, hh * 0.04], dk, Math.max(1, 0.014 * pw), 0.75);
+      s2 += fold([-wd * 0.9, hh * 0.62], [wd * 0.8, hh * 0.32], dk, Math.max(1, 0.016 * pw), 0.8) + fold([-wd * 0.85, hh * 0.6], [wd * 0.75, hh * 0.3], lt, Math.max(0.8, 0.01 * pw), 0.6);
+      const hn = P_(wd * 0.05, hh * 0.55); if (hn) s2 += `<ellipse cx="${f1(hn[0])}" cy="${f1(hn[1])}" rx="${f1(wd * 0.3 * pw)}" ry="${f1(wd * 0.2 * pw)}" fill="${base}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`;
+      const kind = Math.floor(r() * 4), at = [[wd * 0.1, hh * 0.5], [wd * 0.25, hh * 1.05]];
+      if (kind === 0) s2 += fold(at[0], at[1], dk, Math.max(1.2, 0.028 * pw), 1);   // a staff
+      if (kind === 1) { const k0 = P_(wd * 0.05, hh * 0.58); if (k0) s2 += `<rect x="${f1(k0[0] - wd * 0.35 * pw)}" y="${f1(k0[1] - wd * 0.4 * pw)}" width="${f1(wd * 0.7 * pw)}" height="${f1(wd * 0.5 * pw)}" fill="${dk}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; }   // a book
+      if (kind === 2) s2 += fold([wd * 0.05, hh * 0.52], [wd * 0.05, hh * 0.98], dk, Math.max(1.2, 0.022 * pw), 1) + fold([-wd * 0.25, hh * 0.85], [wd * 0.35, hh * 0.85], dk, Math.max(1.2, 0.022 * pw), 1);   // a cross
+      if (kind === 3) s2 += fold([wd * 0.05, hh * 0.52], [wd * 0.55, hh * 1.0], dk, Math.max(1.2, 0.024 * pw), 1) + fold([wd * 0.4, hh * 1.0], [wd * 0.75, hh * 0.92], dk, Math.max(1.2, 0.024 * pw), 1);   // keys
+      // the head, hooded or bare, its face worn: brow, the shadow of the eyes, nose, the line of the mouth
+      const hd = P_(0, hh * 0.88), hr = wd * 0.48 * pw; s2 += `<ellipse cx="${f1(hd[0])}" cy="${f1(hd[1])}" rx="${f1(hr)}" ry="${f1(hr * 1.22)}" fill="url(#${g})" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      if (r() < 0.5) s2 += `<path d="M${f1(hd[0] - hr * 1.15)} ${f1(hd[1] + hr * 1.4)} Q${f1(hd[0] - hr * 1.3)} ${f1(hd[1] - hr * 1.2)} ${f1(hd[0])} ${f1(hd[1] - hr * 1.45)} Q${f1(hd[0] + hr * 1.3)} ${f1(hd[1] - hr * 1.2)} ${f1(hd[0] + hr * 1.15)} ${f1(hd[1] + hr * 1.4)} Q${f1(hd[0])} ${f1(hd[1] + hr * 0.2)} ${f1(hd[0] - hr * 1.15)} ${f1(hd[1] + hr * 1.4)} Z" fill="${mix(base, '#000', 0.12)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.9)}"/>`;
+      if (hr > 3) s2 += `<path d="M${f1(hd[0] - hr * 0.55)} ${f1(hd[1] - hr * 0.1)} L${f1(hd[0] + hr * 0.55)} ${f1(hd[1] - hr * 0.1)}" stroke="${dk}" stroke-width="${f1(hr * 0.22)}" opacity="0.7"/><path d="M${f1(hd[0] + hr * 0.05)} ${f1(hd[1] - hr * 0.05)} L${f1(hd[0] + hr * 0.12)} ${f1(hd[1] + hr * 0.4)}" stroke="${dk}" stroke-width="${f1(Math.max(0.8, hr * 0.12))}"/><path d="M${f1(hd[0] - hr * 0.3)} ${f1(hd[1] + hr * 0.65)} L${f1(hd[0] + hr * 0.3)} ${f1(hd[1] + hr * 0.65)}" stroke="${dk}" stroke-width="${f1(Math.max(0.8, hr * 0.1))}"/>`;
+      if (r() < 0.6) s2 += `<ellipse cx="${f1(hd[0])}" cy="${f1(hd[1] - hr * 0.2)}" rx="${f1(hr * 1.75)}" ry="${f1(hr * 1.75)}" fill="none" stroke="#b8963a" stroke-width="${f1(Math.max(0.8, hr * 0.15))}" opacity="0.7"/>`;
+      // the corbel he stands on, carved as a head; the canopy over him, a small gabled hood with crockets
+      s2 += `<path d="${poly([[-wd * 1.5, -0.01], [wd * 1.5, -0.01], [wd * 1.1, -0.16], [wd * 0.5, -0.24], [-wd * 0.5, -0.24], [-wd * 1.1, -0.16]])}" fill="${mix(base, '#000', 0.15)}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      s2 += `<path d="${poly([[-wd * 1.55, hh * 1.06], [wd * 1.55, hh * 1.06], [wd * 1.55, hh * 1.14], [0, hh * 1.32], [-wd * 1.55, hh * 1.14]])}" fill="${mix(base, '#000', 0.08)}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + `<path d="${poly([[-wd * 1.3, hh * 1.06], [wd * 1.3, hh * 1.06], [wd * 1.1, hh * 1.0], [-wd * 1.1, hh * 1.0]])}" fill="#14120e" opacity="0.6"/>`;
+      const ap = P_(0, hh * 1.32); if (ap) s2 += `<circle cx="${f1(ap[0])}" cy="${f1(ap[1])}" r="${f1(Math.max(1, wd * 0.18 * pw))}" fill="${lt}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`;
+      return s2; };
+    const portal = x => { let s2 = ''; const W0 = 2.6, H0 = 4.6, orders = [[0.95, '#a89c84'], [0.7, '#c8c0a8'], [0.45, '#b8ae96'], [0.2, '#d0c8b0']];
+      // the recess's dark behind the orders, so they read stepping back
+      for (const [ex, col] of orders) { const ww = W0 + ex * 2, top = H0 + ex * 0.9, sp = top - ww * 0.62, pts = [[-ww / 2, 0], [-ww / 2, sp]]; for (let k = 0; k <= 14; k++) { const a = Math.PI * k / 14, t2 = 1 - Math.abs(Math.cos(a)); pts.push([-Math.cos(a) * ww / 2, sp + Math.sin(a) * (top - sp)]); } pts.push([ww / 2, 0]);
+        const q = x.proj(pts, 0.05 + ex * 0.25); if (q) s2 += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.45"/>`;
+        // the shaft in the jamb, its capital, voussoir joints round the arch, a dog-tooth on the second order
+        for (const sg of [-1, 1]) { s2 += x.line(sg * (ww / 2 - 0.1), 0.15, sg * (ww / 2 - 0.1), sp, 0.06 + ex * 0.25, Math.max(2, 0.07 * x.pxm), mix(col, '#fff4e0', 0.25)) + x.line(sg * (ww / 2 - 0.13), 0.15, sg * (ww / 2 - 0.13), sp, 0.065 + ex * 0.25, Math.max(0.8, 0.015 * x.pxm), '#2a2620', 0.6);
+          const cq = x.proj([[sg * (ww / 2) - 0.14, sp - 0.05], [sg * (ww / 2) + 0.02, sp - 0.05], [sg * (ww / 2) + 0.05, sp + 0.16], [sg * (ww / 2) - 0.17, sp + 0.16]].map(([a, c]) => [a - (sg > 0 ? 0.0 : 0), c]), 0.07 + ex * 0.25); if (cq) s2 += `<path d="${P2(cq)}" fill="#e0d8c0" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; }
+        for (let k = 1; k < 14; k++) { const a = Math.PI * k / 14; s2 += x.line(-Math.cos(a) * ww / 2, sp + Math.sin(a) * (top - sp), -Math.cos(a) * (ww / 2 - 0.22), sp + Math.sin(a) * (top - sp - 0.22), 0.06 + ex * 0.25, x.lw * 0.7, '#2a2620', 0.6); }
+        if (ex === 0.7) for (let k = 1; k < 14; k++) { const a = Math.PI * k / 14, c = x.P(-Math.cos(a) * (ww / 2 - 0.11), sp + Math.sin(a) * (top - sp - 0.11), 0.06 + ex * 0.25); if (c) { const rr = Math.max(1.2, 0.05 * x.pxm); s2 += `<path d="M${f1(c[0])} ${f1(c[1] - rr)} L${f1(c[0] + rr)} ${f1(c[1])} L${f1(c[0])} ${f1(c[1] + rr)} L${f1(c[0] - rr)} ${f1(c[1])} Z" fill="#e8e0c8" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; } } }
+      // the tympanum: Christ in majesty in a mandorla, an angel either side, under the arch over the doors' lintel
+      const tb = x.proj([[-W0 / 2, H0 - 1.15], [W0 / 2, H0 - 1.15], [W0 / 2, H0 - 1.0], [-W0 / 2, H0 - 1.0]], 0.04); if (tb) s2 += `<path d="${P2(tb)}" fill="#b8ae96" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      return s2; };
+    const tymp = x => { let s2 = ''; const W0 = 2.6, H0 = 4.6, sp = H0 - W0 * 0.62, pts = [[-W0 / 2, H0 - 1.0], [W0 / 2, H0 - 1.0]]; for (let k = 0; k <= 12; k++) { const a = Math.PI * (12 - k) / 12; pts.push([Math.cos(a) * W0 / 2 * -1 * -1, 0]); }
+      const ar = [[-W0 / 2, H0 - 1.0]]; for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12; ar.push([-Math.cos(a) * W0 / 2, Math.max(H0 - 1.0, sp + Math.sin(a) * (H0 - sp))]); } ar.push([W0 / 2, H0 - 1.0]);
+      const q = x.proj(ar, 0.035); if (q) s2 += `<path d="${P2(q)}" fill="#c8c0a8" stroke="${INK}" stroke-width="${f1(x.lw)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`;
+      const mq = []; for (let k = 0; k < 20; k++) { const a = k / 20 * Math.PI * 2; mq.push([Math.cos(a) * 0.32, H0 - 0.55 + Math.sin(a) * 0.42]); } const m = x.proj(mq, 0.045); if (m) s2 += `<path d="${P2(m)}" fill="#d8b860" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      s2 += statue(0, H0 - 0.92, 0.7, 77, 0.05)(x);
+      for (const sg of [-1, 1]) { const wq = x.proj([[sg * 0.45, H0 - 0.9], [sg * 0.95, H0 - 0.75], [sg * 0.75, H0 - 0.35], [sg * 0.5, H0 - 0.45]], 0.045); if (wq) s2 += `<path d="${P2(wq)}" fill="#e0d8c0" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; }
+      return s2; };
+    // the screen of saints over the portal: seven niches with trefoil heads and a saint in each, a string course over
+    const screen = x => { let s2 = ''; const v0 = 6.35, hh = 2.0; const bq = x.proj([[-4.3, v0 - 0.15], [4.3, v0 - 0.15], [4.3, v0 + hh + 0.25], [-4.3, v0 + hh + 0.25]], 0.01); if (bq) s2 += `<path d="${P2(bq)}" fill="#b8b098" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      for (let k = 0; k < 7; k++) { const u = -3.6 + k * 1.2, nq = []; nq.push([u - 0.45, v0], [u + 0.45, v0], [u + 0.45, v0 + hh * 0.78]); for (let j = 0; j <= 8; j++) { const a = Math.PI * j / 8; nq.push([u + Math.cos(a) * 0.45, v0 + hh * 0.78 + Math.sin(a) * 0.35]); }
+        const q = x.proj(nq, -0.02); if (q) s2 += `<path d="${P2(q)}" fill="#3a362e" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+        s2 += statue(u, v0 + 0.08, hh * 0.78, 300 + k, 0.08)(x); }
+      s2 += x.line(-4.4, v0 + hh + 0.27, 4.4, v0 + hh + 0.27, 0.06, Math.max(2, 0.1 * x.pxm), '#c8c0a8') + x.line(-4.4, v0 - 0.18, 4.4, v0 - 0.18, 0.06, Math.max(2, 0.08 * x.pxm), '#c8c0a8');
+      return s2; };
+    // the rose: a wheel of twelve lights, an inner ring of cusped circles, a moulded rim
+    const rose = (v, R0) => x => { let s2 = ''; const lw = Math.max(1.5, 0.07 * x.pxm); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s2 += x.line(Math.cos(a) * R0 * 0.32, v + Math.sin(a) * R0 * 0.32, Math.cos(a) * R0 * 0.98, v + Math.sin(a) * R0 * 0.98, 0.02, lw, '#3a342a');
+        const c = x.P(Math.cos(a + Math.PI / 12) * R0 * 0.7, v + Math.sin(a + Math.PI / 12) * R0 * 0.7, 0.02); if (c) s2 += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R0 * 0.16 * x.pxm)}" fill="none" stroke="#3a342a" stroke-width="${f1(lw * 0.7)}"/>`; }
+      const c0 = x.P(0, v, 0.02); if (c0) s2 += `<circle cx="${f1(c0[0])}" cy="${f1(c0[1])}" r="${f1(R0 * 0.32 * x.pxm)}" fill="#ffd890" stroke="#3a342a" stroke-width="${f1(lw)}"/><circle cx="${f1(c0[0])}" cy="${f1(c0[1])}" r="${f1(R0 * 0.12 * x.pxm)}" fill="#c84a2a" stroke="#3a342a" stroke-width="${f1(lw * 0.6)}"/>`;
+      for (let k = 0; k < 32; k++) { const a0 = k / 32 * Math.PI * 2, a1 = (k + 1) / 32 * Math.PI * 2; s2 += x.line(Math.cos(a0) * (R0 + 0.15), v + Math.sin(a0) * (R0 + 0.15), Math.cos(a1) * (R0 + 0.15), v + Math.sin(a1) * (R0 + 0.15), 0.06, Math.max(2, 0.2 * x.pxm), pale(k)) + x.line(Math.cos(a0) * (R0 + 0.15), v + Math.sin(a0) * (R0 + 0.15), Math.cos(a1) * (R0 + 0.15), v + Math.sin(a1) * (R0 + 0.15), 0.07, x.lw * 0.6, '#2a2620', 0.6); }
+      return s2; };
+    const plinth = band(0, 0.7, '#8a8474');
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(1), plinth, portal, door(0, 2.6, 4.6, { shape: 'pointed', leaves: 2, swing: 70, plank: true, depth: 13.5, fire: 'forge', inner: churchInside }), tymp,
+        statue(-2.75, 0.75, 2.1, 11), statue(2.75, 0.75, 2.1, 12), statue(-3.75, 0.75, 2.1, 13), statue(3.75, 0.75, 2.1, 14), screen, win(0, 9.4, 4.0, 4.0, { shape: 'circle', depth: 0.4 }), rose(11.4, 2.0), banner(-4.6, 10.6, 0.7, 3.2), banner(4.6, 10.6, 0.7, 3.2)],
+      left: [courses(2), plinth, ...SZ.map(z => win(z - d / 2, 3.4, 1.15, 5.2, { shape: 'pointed' }))], right: [courses(3), plinth, ...[1.8, ...SZ].map(z => win(z - d / 2, 3.4, 1.15, 5.2, { shape: 'pointed' }))], back: [courses(4), plinth, win(0, 4.0, 3.4, 7.0, { shape: 'pointed' })] })],
       roof(-w, w, h, rise, 0, d, mats.slate, 0.5));
-    unit(b, [box(w - 0.05, w + 0.75, 0, 3.4, -0.9, 0.4, mats.stone2, { front: [courses(5)], left: [courses(6)], right: [courses(7)] }), box(w + 0.05, w + 0.65, 3.4, 6.6, -0.45, 0.4, mats.stone2, { front: [courses(5)], left: [courses(6)], right: [courses(7)] })], [slab([[w - 0.05, 3.4, -0.95], [w + 0.75, 3.4, -0.95], [w + 0.75, 3.9, -0.45], [w - 0.05, 3.9, -0.45]], mats.slate), slab([[w + 0.05, 6.6, -0.5], [w + 0.65, 6.6, -0.5], [w + 0.65, 7.2, 0.4], [w + 0.05, 7.2, 0.4]], mats.slate)]);
-    const tx0 = -w - 3.8, tx1 = -w + 0.05;
-    unit(b, [box(tx0, tx1, 0, 16, 0.2, 4, mats.stone2, { front: [courses(8), win(0, 6.4, 0.7, 1.4), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 }), door(0, 1.1, 2.3, { open: false })],
-      left: [courses(9), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 }), win(0, 8.4, 0.6, 1.2)], right: [courses(10), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 })], back: [courses(11)] }),
-    pyramidN((tx0 + tx1) / 2, 2.1, 3.1, 4, 16, 7.5, mats.slate)], [], { post: () => { const top = b.W([(tx0 + tx1) / 2, 23.5, 2.1]), l = lineW(top, b.W([(tx0 + tx1) / 2, 24.6, 2.1])); return seg(l, inkW(pxmAt(top)) * 1.4, '#d8b070'); } });
-    soffit(b, (tx0 + tx1) / 2, 2.1, (tx1 - tx0) / 2 * Math.SQRT2, 3.1, 4, 16);
-    for (const [k, dz, hh, ww] of [[0, 1.6, 0.18, 3.4], [1, 1.1, 0.36, 3.0], [2, 0.6, 0.54, 2.6]]) unit(b, [box(-ww, ww, 0, hh, -dz, 0, M(mix('#8a8474', '#ffd890', 0.25 + k * 0.08)), {})], [], { bias: -2 - k });
-    unit(b, [], [], { c: [0, 14.4, 0], post: () => { const a = b.W([0, h + rise + 0.1, -0.1]), lw = inkW(pxmAt(a)) * 1.5; return seg(lineW(a, b.W([0, h + rise + 1.6, -0.1])), lw, '#d8b070') + seg(lineW(b.W([-0.45, h + rise + 1.1, -0.1]), b.W([0.45, h + rise + 1.1, -0.1])), lw, '#d8b070'); } });
-    pool(b, 0, -2.5, 3.4, 0.55);
-    return { b, top: 15.6, door: [0, -2] };
+    ridgeCaps(b, h + rise + 0.08, -0.5, d + 0.5, '#3a3e48', 11);
+    // buttresses: two stepped ones at each front corner rising to crocketed pinnacles over the eaves, and one between each
+    // pair of side windows (drawn only when their wall faces us); the gable's cross
+    const bt = (x0, x1, z0, z1, hh, sd) => box(x0, x1, 0, hh, z0, z1, mats.stone, { front: [courses(sd, 0.36), plinth], left: [courses(sd + 1, 0.36), plinth], right: [courses(sd + 2, 0.36), plinth], back: [courses(sd + 3, 0.36)] });
+    const pin = (cx, cz, y, sd) => { unit(b, [box(cx - 0.32, cx + 0.32, y, y + 1.4, cz - 0.32, cz + 0.32, mats.stone, { front: [courses(sd, 0.35)], left: [courses(sd + 1, 0.35)], right: [courses(sd + 2, 0.35)] }), pyramidN(cx, cz, 0.5, 4, y + 1.4, 2.4, mats.stone)], [], { bias: -0.3, post: () => { let s2 = ''; for (let k = 1; k < 5; k++) { const t = k / 5, yy = y + 1.4 + t * 2.4, rr = 0.42 * (1 - t); for (const sg of [-1, 1]) { const a = ptW(b.W([cx + sg * rr, yy, cz - rr])); if (a) s2 += `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${f1(Math.max(1, 0.07 * pxmAt(b.W([cx, yy, cz]))))}" fill="#c8c0a8" stroke="${INK}" stroke-width="0.8"/>`; } } const f0 = ptW(b.W([cx, y + 3.85, cz])); if (f0) s2 += `<circle cx="${f1(f0[0])}" cy="${f1(f0[1])}" r="${f1(Math.max(1.5, 0.1 * pxmAt(b.W([cx, y + 3.8, cz]))))}" fill="#d8d0b8" stroke="${INK}" stroke-width="1"/>`; return s2; } }); };
+    for (const sg of [-1, 1]) { if (sg < 0) continue;   // (the tower stands at the left corner)
+      unit(b, [bt(w - 0.1, w + 0.9, -1.0, 0.6, 4.5, 31), bt(w - 0.1, w + 0.65, -0.6, 0.6, 9.0, 35), bt(w - 0.4, w + 0.4, -0.4, 0.4, 11.4, 39)], [slab([[w - 0.1, 4.5, -1.0], [w + 0.9, 4.5, -1.0], [w + 0.9, 4.9, -0.6], [w - 0.1, 4.9, -0.6]], mats.slate), slab([[w - 0.1, 9.0, -0.6], [w + 0.65, 9.0, -0.6], [w + 0.65, 9.4, -0.4], [w - 0.1, 9.4, -0.4]], mats.slate)], { bias: -0.2 });
+      pin(w, 0, 11.4, 43); }
+    for (const z of [3.55, 7.05, 10.5]) for (const sg of [-1, 1]) { if (sg < 0 && z < 4) continue; unit(b, [bt(Math.min(sg * w, sg * (w + 0.8)), Math.max(sg * w, sg * (w + 0.8)), z - 0.3, z + 0.3, 6.0, 50 + Math.round(z * 3)), bt(Math.min(sg * w, sg * (w + 0.5)), Math.max(sg * w, sg * (w + 0.5)), z - 0.25, z + 0.25, 10.4, 60 + Math.round(z * 3))], [], { bias: -0.1 }); const u = b.units[b.units.length - 1], d0 = u.draw, p0 = b.W([sg * w, 0, z]), n = b.Wd([sg, 0, 0]); u.draw = () => ((camW[0] - p0[0]) * n[0] + (camW[2] - p0[2]) * n[2] > 0 ? d0() : ''); }
+    // the bell tower at the left shoulder: taller, a clock dial, the belfry's paired openings with louvres and a bell
+    // showing, a corbelled parapet, the spire with its overhang boarded and a gilt cross
+    const tx0 = -w - 4.0, tx1 = -w + 0.05, TH = 13.2;   // (the spire's cross must stay under the top of the yard's panorama)
+    const belfry = x => { let s2 = ''; for (const u of [-0.75, 0.75]) { s2 += win(u, 9.9, 0.9, 2.4, { shape: 'pointed', lit: false, depth: 0.6 })(x); for (let k = 0; k < 5; k++) s2 += x.line(u - 0.42, 10.2 + k * 0.38, u + 0.42, 10.35 + k * 0.38, -0.2, Math.max(1.5, 0.06 * x.pxm), '#2a2018'); }
+      const c = x.P(0, 8.2, 0.02); if (c) { const R0 = 0.8 * x.pxm; s2 += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R0)}" fill="#2a3448" stroke="#c8a040" stroke-width="${f1(Math.max(2, 0.06 * x.pxm))}"/>`; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s2 += `<path d="M${f1(c[0] + Math.cos(a) * R0 * 0.78)} ${f1(c[1] + Math.sin(a) * R0 * 0.78)} L${f1(c[0] + Math.cos(a) * R0 * 0.92)} ${f1(c[1] + Math.sin(a) * R0 * 0.92)}" stroke="#c8a040" stroke-width="${f1(Math.max(1, 0.03 * x.pxm))}"/>`; } s2 += `<path d="M${f1(c[0])} ${f1(c[1])} L${f1(c[0] + R0 * 0.02)} ${f1(c[1] - R0 * 0.7)} M${f1(c[0])} ${f1(c[1])} L${f1(c[0] - R0 * 0.45)} ${f1(c[1] - R0 * 0.1)}" stroke="#d8b050" stroke-width="${f1(Math.max(1.5, 0.05 * x.pxm))}" stroke-linecap="round"/>`; }
+      s2 += x.line(x.umin - 0.1, TH - 0.4, x.umax + 0.1, TH - 0.4, 0.08, Math.max(2, 0.14 * x.pxm), '#b8b098'); for (let u = x.umin + 0.2; u < x.umax; u += 0.45) { const q = x.proj([[u - 0.08, TH - 0.75], [u + 0.08, TH - 0.75], [u + 0.1, TH - 0.45], [u - 0.1, TH - 0.45]], 0.06); if (q) s2 += `<path d="${P2(q)}" fill="#a8a088" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; }
+      return s2; };
+    unit(b, [box(tx0, tx1, 0, TH, 0.2, 4.2, mats.stone2, { front: [courses(8), plinth, win(0, 4.4, 0.6, 1.5, { shape: 'pointed' }), door(0, 1.1, 2.4, { open: false, shape: 'pointed' }), belfry],
+      left: [courses(9), plinth, belfry, win(0, 5.0, 0.6, 1.3)], right: [courses(10), plinth, belfry], back: [courses(11)] }),
+      pyramidN((tx0 + tx1) / 2, 2.2, 3.3, 4, TH, 6.0, mats.slate)], [], { post: () => { const top = b.W([(tx0 + tx1) / 2, TH + 5.9, 2.2]), pw = pxmAt(top); return seg(lineW(top, b.W([(tx0 + tx1) / 2, TH + 7.0, 2.2])), Math.max(2, 0.12 * pw), '#d8b070') + seg(lineW(b.W([(tx0 + tx1) / 2 - 0.4, TH + 6.6, 2.2]), b.W([(tx0 + tx1) / 2 + 0.4, TH + 6.6, 2.2])), Math.max(2, 0.1 * pw), '#d8b070'); } });
+    soffit(b, (tx0 + tx1) / 2, 2.2, (tx1 - tx0) / 2 * Math.SQRT2, 3.3, 4, TH);
+    // the steps up to the portal, worn, warm from the doors
+    for (const [k, dz, hh, ww] of [[0, 1.9, 0.18, 4.2], [1, 1.35, 0.36, 3.8], [2, 0.8, 0.54, 3.4]]) unit(b, [box(-ww, ww, 0, hh, -dz, 0, M(mix('#8a8474', '#ffd890', 0.25 + k * 0.08)), { front: [x => x.line(x.umin + 0.6, x.vmax * 0.5, x.umin + 1.2, x.vmax * 0.5, 0.003, x.lw * 0.6, '#2a2620', 0.5)] })], [], { bias: -2 - k });
+    unit(b, [], [], { c: [0, h + rise, 0], post: () => { const a = b.W([0, h + rise + 0.1, -0.1]), pw = pxmAt(a); return seg(lineW(a, b.W([0, h + rise + 2.2, -0.1])), Math.max(2, 0.14 * pw), '#d8b070') + seg(lineW(b.W([-0.65, h + rise + 1.5, -0.1]), b.W([0.65, h + rise + 1.5, -0.1])), Math.max(2, 0.12 * pw), '#d8b070'); } });
+    pool(b, 0, -2.8, 4.0, 0.6);
+    return { b, top: h + rise + 2.6, door: [0, -2.4] };
   };
   B.scriptorium = (az, r, yaw = 0) => {   // a tall stone hall, gable to the yard: two lancets over the door, three down each side between buttresses, a bellcote on the gable; Lucan writing at his desk under the lantern by the door
     const b = Building(az, r, 21, yaw), w = 3, h = 6.4, rise = 3.2, d = 9;

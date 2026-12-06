@@ -242,6 +242,16 @@ function aldricLit(room) {
   try { const f = h.build(); if (!room) breath(f, [452, 262], [1, 0.05]); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ THE ABBOT, at his vigil in the church
+// His own figure (worlds/keepers.js abbot: kneeling at the rail, seen from behind, the bandaged ear turned to the sealed
+// door), relit by the doors: the candles round his knees warm below, the cold light of the sealed door's cracks on his
+// back and hood.
+function abbotLit() {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'abbot');
+  Fig.forceOpts = { light: [0.7, -0.5], keyTint: '#ffcf9a', shadowTint: '#1a1e2a', rim: '#9ac8ff', rimDir: [1, -0.6], grimeY: 700 };
+  try { return h.build(); } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ TRAVELLERS AT THE GUESTHOUSE TABLE (seated, side on)
 // The ones waiting to be taken on (Cole, 2026-12-05: at the keepers' quality, not cut-outs). Seated on the bench facing
 // right toward the board: seat 0.46 m, board 0.76 m (325 px/m: seat y 640, board y 543, the bench at x 300). Bones:
@@ -414,6 +424,7 @@ module.exports = {
     { key: 'ide_room', name: 'Sister Ide in the sacristy', tier: 'human', w: W, h: H_, build: () => ideLit(true) },
     { key: 'aldric', name: 'Prior Aldric (yard)', tier: 'human', w: W, h: H_, build: () => aldricLit(false) },
     { key: 'aldric_room', name: 'Prior Aldric in the chapter house', tier: 'human', w: W, h: H_, build: () => aldricLit(true) },
+    { key: 'abbot_room', name: 'The Abbot at his vigil in the church', tier: 'human', w: W, h: H_, build: abbotLit },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };
