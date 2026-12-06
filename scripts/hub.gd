@@ -53,6 +53,8 @@ func _ready() -> void:
 				var r := Rect2(sp.poly[0], Vector2.ZERO)
 				for p in sp.poly:
 					r = r.expand(p)
+				if still_room:
+					r.position += world.position
 				return get_global_transform() * r
 		return Rect2())
 	size = Vector2(1600, 1000)
@@ -109,7 +111,6 @@ func show_garth() -> void:
 	ring.set_heading(yard_heading)
 	ring.building_pressed.connect(_ring_pressed)
 	_hud()
-	_company_button()
 	if main != null and main.coop != null:
 		main.coop.set_place("the garth")
 	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
@@ -392,6 +393,9 @@ func show_room(room: String) -> void:
 	Sfx.world("abbey")
 	Sfx.ambience("amb.abbey." + room)
 	Sfx.music("mus.abbey." + room)
+	if FileAccess.file_exists(ROOMS + room + "/room.json"):
+		_still_room(room)
+		return
 	var dir := INT + room + "/"
 	Lighting.load_scene(dir + room + ".light.json")
 	var R: Dictionary = Lighting._json(dir + "room.json")
@@ -463,6 +467,73 @@ func show_room(room: String) -> void:
 		main.coop.set_place(ROOM_NAMES.get(room, room))
 	Tutor.event("room:" + room)
 	Tutor.offer("room_" + room)
+
+## The rebuilt interiors (Cole, 2026-12-05): one ink picture of the room at rest, drawn past the stage on every side
+## (art/abbey_mock/room_bake.py), that drifts a little with the mouse as if you were looking round. The keeper stands
+## in it with their work; hovering rings them in light and clicking them opens their panel. Back to the yard by the
+## sign at the foot of the view, or Esc.
+const ROOMS := "res://assets/art/hub/rooms/"
+const DRIFT := Vector2(34, 22)   # how far the room drifts at the window's edge, px
+var still_room := false
+
+func _still_room(room: String) -> void:
+	var dir := ROOMS + room + "/"
+	var R: Dictionary = Lighting._json(dir + "room.json")
+	still_room = true
+	guests = []
+	keepers = []
+	var pic := Sprite2D.new()
+	pic.centered = false
+	pic.texture = Lighting.tex_at(dir + String(R.still))
+	pic.position = Lighting.frame_offset(pic.texture)
+	world.add_child(pic)
+	var hs: Dictionary = R.hotspots
+	for k in hs:
+		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": String(hs[k].label), "outline": _outline(dir + "hover/%s_outline.png" % k)})
+	panel_spot = String(R.panel)
+	_signs(false)
+	UiFlair.motes(world, Rect2(-400, -125, 2400, 1250), 60)
+	_hud()
+	if main != null and main.coop != null:
+		main.coop.set_place(ROOM_NAMES.get(room, room))
+	Tutor.event("room:" + room)
+	Tutor.offer("room_" + room)
+
+## Out of a rebuilt room: a small board at the foot of the view (the door is behind you), like the yard's company row.
+func _back_sign() -> void:
+	var b := Button.new()
+	b.text = "Back to the yard"
+	b.add_theme_font_override("font", UiStyle.font_sc)
+	b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_color_override("font_color", Color("2b1d12"))
+	b.add_theme_color_override("font_hover_color", Color("5a2a10"))
+	for st in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, ShopPanel.sbox("btn", 16))
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = "Back out into the yard (Esc)"
+	b.size = Vector2(250, 52)
+	var foot := Control.new()
+	foot.position = Vector2(800 - 125, 0)
+	foot.size = Vector2(250, 1000)
+	foot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(foot)
+	Stage.bleed(foot, Stage.BOTTOM)
+	b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_KEEP_SIZE, 18)
+	foot.add_child(b)
+	b.pressed.connect(func():
+		if input_on and panel == null:
+			Sfx.play("hub.building.exit")
+			_go(show_garth))
+
+func _process(dt: float) -> void:
+	if not still_room or world == null:
+		return
+	var want := Vector2.ZERO
+	if input_on and panel == null:
+		var m := (get_local_mouse_position() - Vector2(800, 500)) / Vector2(800, 500)
+		want = -m.clamp(Vector2(-1, -1), Vector2(1, 1)) * DRIFT
+	world.position = world.position.lerp(want, clamp(dt * 2.5, 0.0, 1.0))
 
 ## A keeper drawn in parts, set to work (KeeperFigure). `cut` >= 0 draws only what lies above that screen line (the
 ## hands resting on a counter, drawn again over the counter).
@@ -558,6 +629,7 @@ func _clear_scene() -> void:
 		yard_heading = ring.heading
 	ring = null
 	company_btn = null
+	still_room = false
 	if world:
 		world.queue_free()
 	world = Node2D.new()
@@ -631,6 +703,10 @@ func _hud() -> void:
 	hud.add_child(l)
 	dish.tooltip_text = "Ostia: lead badges of the order"
 	_presence()
+	if place == "garth" and ring != null:
+		_company_button()   # the company's headshots, the yard only
+	elif still_room:
+		_back_sign()   # a rebuilt room's way out
 
 ## Co-op: who is in the abbey and where, painted on a board that hangs from an iron bracket on the garth's wall at the
 ## top left (Cole, 2026-12-02: part of the world, not a floating panel). It sways a little on its chains. For the host
@@ -831,8 +907,9 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 func _hover(p: Vector2) -> void:
 	var hit := ""
 	var lab := ""
+	var q := p - (world.position if still_room else Vector2.ZERO)   # the room's polygons drift with it
 	for s in spots:
-		if Geometry2D.is_point_in_polygon(p, s.poly):
+		if Geometry2D.is_point_in_polygon(q, s.poly):
 			hit = s.id
 			lab = s.label
 			break
@@ -872,7 +949,7 @@ func _click(id: String) -> void:
 	if id == "exit":
 		Sfx.play("hub.building.exit")
 		_go(show_garth)
-	elif id == "keeper":
+	elif id == "keeper" and not still_room:
 		_speak()
 	elif id.begins_with("hero_"):
 		Sfx.play("hub.hero.select")

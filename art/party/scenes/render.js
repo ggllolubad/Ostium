@@ -9,7 +9,7 @@ const fs = require('fs');
   const browser = await chromium.launch();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   for (const j of jobs) {
-    const svg = fs.readFileSync(j.src, 'utf8'), m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/), W = Math.round(+m[1] * j.s), H = Math.round(+m[2] * j.s);
+    const svg = fs.readFileSync(j.src, 'utf8'), m = svg.match(/viewBox="-?[\d.]+ -?[\d.]+ ([\d.]+) ([\d.]+)"/), W = Math.round(+m[1] * j.s), H = Math.round(+m[2] * j.s);
     const sized = svg.replace(/^<svg([^>]*?)width="[^"]*" height="[^"]*"/, `<svg$1width="${W}" height="${H}"`);
     await page.setViewportSize({ width: W, height: H });
     await page.setContent(`<html><body style="margin:0;background:transparent">${sized}</body></html>`);

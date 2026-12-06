@@ -14,9 +14,17 @@ const CR = require('./creatures');
 const { rng } = require('../party/engine');
 
 module.exports = function Room(spec) {
-  const W = 1600, H = 1000, FL = spec.FL || 860;
+  // ROOM_MODE=still (the game's picture of the room: the view at rest, no cut from black) or mask (the same view with the
+  // keeper drawn flat in one colour over black, for the game's hover and clicks);
+  // ROOM_SCALE draws past the stage on every side (1.2: 1920 x 1200 round the same 1600 x 1000 middle), so the
+  // picture fills a wider window and can drift with the mouse (art/abbey_mock/room_bake.py). The scene is drawn as
+  // ever on its 1600 x 1000 stage; only the picture's window is widened, and the washes, fades and filter regions
+  // that were sized to the stage are stretched to the new edges (overscan() below)
+  const MODE = process.env.ROOM_MODE || '', SCL = +(process.env.ROOM_SCALE || 1);
+  const W = 1600, H = 1000, FL = spec.FL || 860, MX = Math.round(800 * (SCL - 1)), MY = Math.round(500 * (SCL - 1));
   function camera(i) {   // 5 s inside: the eye settling after the cut, then drifting a little as if with the mouse
     const t = i / 30, c0 = spec.cam || {};
+    if (MODE) return { cx: -0.05 + (c0.x || 0), cz: c0.z ?? 1.25, E: c0.E || 1.62, HZ: c0.HZ || 505, th: 0.045 * Math.sin(0.6) + (c0.th || 0), t: 41.5, fadeIn: 0 };
     return { cx: 0.12 * Math.sin(t * 0.45) - 0.05 + (c0.x || 0), cz: (c0.z ?? 1.25) + 0.12 * (1 - Math.min(1, t / 1.2)), E: c0.E || 1.62, HZ: (c0.HZ || 505) + 10 * Math.sin(t * 0.33), th: 0.045 * Math.sin(t * 0.38 + 0.6) + (c0.th || 0), t: 40 + t, fadeIn: Math.max(0, 1 - t / 0.5) };
   }
   function frame(i) {
@@ -33,7 +41,7 @@ module.exports = function Room(spec) {
     const face = (pts, mat, n, deco = []) => { const f = F(pts, mat, deco); f.n = n; return f; };
     const items = [];
     const camW = [cam.cx, cam.E, cam.cz], dist = p => Math.hypot(p[0] - camW[0], p[1] - camW[1], p[2] - camW[2]);
-    const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; items.push({ d: dist(c) + u.bias, draw: u.draw }); } };
+const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; items.push({ d: dist(c) + u.bias, draw: u.draw }); } };
     const { RX, RZ, RH } = spec;
 
     // ---- floors: boards as the reference rooms' floors are: each plank its own tone, butt joints staggered, nail heads, knots, dark gaps
@@ -76,7 +84,7 @@ module.exports = function Room(spec) {
     // a figure-kit sprite standing (or hanging) at a point in the room
     const sprite = (kind, p3, sd, dir = 1) => { const c = T.toC(p3); if (c[2] < 0.6) return; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, dir, 0, sd) : ''; } }); };
     // a keeper's picture (human canvas 600 x 820, ground 790) standing at p3; o.clipY(p) cuts it above a line (behind a counter)
-    const keeper = (img, p3, o = {}) => { if (!img) return; const c = T.toC(p3); items.push({ d: dist(p3) + (o.bias || 0), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / (o.ppm || 325); if (!p) return '';
+    const keeper = (img, p3, o = {}) => { if (!img) return; const c = T.toC(p3); items.push({ tag: 'keeper', d: dist(p3) + (o.bias || 0), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / (o.ppm || 325); if (!p) return '';
       return `<image href="${img}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"${o.flip ? ` transform="translate(${f1(2 * p[0])} 0) scale(-1 1)"` : ''}/>`; } }); };
     // the moon through a window in the right wall (z0..z1, y0..y1): a pale shaft, its patch on the floor, rays and dust
     const moonShaft = (z0, z1, y0, y1, x = RX) => {
@@ -144,6 +152,14 @@ module.exports = function Room(spec) {
       boards, floorGrit, flags, dado, sooty, shelfGoods, sprite, keeper, moonShaft, cobwebs, ironLantern };
     const fin = spec.build(ctx) || {};
     addUnits();
+    if (MODE === 'mask') {
+      // everything solid black and the keeper (who has their work with them) magenta, in the same order, so whatever stands in front cuts them
+      K.S.DEFS.push(`<filter id="mk_k" color-interpolation-filters="sRGB"><feFlood flood-color="#ff00ff"/><feComposite in2="SourceAlpha" operator="in"/></filter><filter id="mk_0" color-interpolation-filters="sRGB"><feFlood flood-color="#000000"/><feComposite in2="SourceAlpha" operator="in"/></filter>`);
+      raw(`<rect width="1600" height="1000" fill="#000"/>`);
+      for (const it of items.sort((a, b2) => b2.d - a.d)) raw(`<g filter="url(#${it.tag === 'keeper' ? 'mk_k' : 'mk_0'})">${it.draw()}</g>`);
+      if (fin.after) raw(`<g filter="url(#mk_0)">${fin.after()}</g>`);
+      return K;
+    }
     for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());
     // dust in the light, the room's own last touches, the corners falling into dark, the cut from black
     const L0 = fin.light && T.ptW(fin.light);
@@ -153,10 +169,21 @@ module.exports = function Room(spec) {
     if (cam.fadeIn > 0) raw(`<rect width="${W}" height="${H}" fill="#000" opacity="${f1(cam.fadeIn * 100) / 100}"/>`);
     return K;
   }
+  function overscan(svg) {
+    if (!MX && !MY) return svg;
+    const X0 = -MX, Y0 = -MY, WW = W + 2 * MX, HH = H + 2 * MY;
+    return svg
+      .replace(/viewBox="0 0 1600 1000"/, `viewBox="${X0} ${Y0} ${WW} ${HH}"`)
+      .replace(/^<svg([^>]*?)width="[^"]*" height="[^"]*"/, `<svg$1width="${WW}" height="${HH}"`)
+      .replace(/x="0" y="0" width="1600" height="1000"/g, `x="${X0}" y="${Y0}" width="${WW}" height="${HH}"`)
+      .replace(/<rect width="1600" height="1000"/g, `<rect x="${X0}" y="${Y0}" width="${WW}" height="${HH}"`)
+      .replace(/<rect x="0" y="0" width="1600" height="([\d.]+)"/g, (m, h) => `<rect x="${X0}" y="${Y0}" width="${WW}" height="${+h + MY}"`)
+      .replace(/<rect x="0" y="([\d.]+)" width="1600" height="([\d.]+)"/g, (m, y, h) => `<rect x="${X0}" y="${y}" width="${WW}" height="${+h + MY}"`);
+  }
   function main(prefix) {
     const [dir, a, b] = process.argv.slice(2);
     fs.mkdirSync(dir, { recursive: true });
-    for (let i = +a; i <= +b; i++) frame(i).write(path.join(dir, `${prefix}_${String(i).padStart(4, '0')}.svg`));
+    for (let i = +a; i <= +b; i++) { const f = path.join(dir, `${prefix}_${String(i).padStart(4, '0')}.svg`); frame(i).write(f); if (MODE) fs.writeFileSync(f, overscan(fs.readFileSync(f, 'utf8'))); }
   }
   return { frame, camera, main };
 };

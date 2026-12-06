@@ -5,7 +5,7 @@
  "lessons": {
   "abbey_garth": {"title": "The Garth", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Welcome to the Abbey of the Threshold. Between descents this garth is home, and every building around it does something for the company. Each keeper explains their room the first time you step inside."},
-   {"text": "Everything here is reached by clicking it: a doorway takes you into a building, the cross in the middle is where you choose who descends, and the church at the far end holds the doors to the worlds. Hover a doorway to read its name."},
+   {"text": "Drag the view, or hold the arrow keys or A and D, to look round the yard. Click a building to go in, and hover one to read its name. The portraits at the foot of the view are the company who will descend, and the church holds the doors to the worlds."},
    {"text": "Start with my Guesthouse. Click its door.", "target": "hub:guesthouse", "wait": "room:guesthouse"}
   ]},
   "abbey_tour": {"title": "The Garth, Door by Door", "group": "The Abbey", "speaker": "hosteller", "steps": [
@@ -18,7 +18,7 @@
    {"text": "The Sacristy: Sister Ide names veiled relics, sends relics down with the company and keeps the rulers' Teeth.", "target": "hub:sacristy"},
    {"text": "The Scriptorium: Brother Lucan's Codex holds the Bestiary, the Ledger of locked cards and how to earn them, and every lesson to read again.", "target": "hub:scriptorium"},
    {"text": "The Chapter House: Prior Aldric sanctions new callings and works, and keeps the vows that make descents harder and pay better.", "target": "hub:chapter"},
-   {"text": "The cross: choose who descends and in what order.", "target": "hub:company_cross"},
+   {"text": "The portraits at the foot of the view: choose who descends and in what order.", "target": "hub:company_cross"},
    {"text": "Then the church and its doors. Click it when the company is ready.", "target": "hub:church"}
   ]},
   "room_guesthouse": {"title": "The Guesthouse", "group": "The Abbey", "speaker": "hosteller", "steps": [
@@ -29,7 +29,7 @@
    {"text": "Heroes keep their level, gear, injuries and stress between descents. Their decks do not: every descent starts from the calling's own deck, and the cards taken on the road are lost when it ends."}
   ]},
   "company": {"title": "The Company", "group": "The Abbey", "speaker": "hosteller", "steps": [
-   {"text": "The cross is where you choose who descends: two to four heroes. Click a hero to add them or send them back to rest. A Shattered hero cannot go."},
+   {"text": "The company is chosen here: two to four heroes. Click a hero to add them or send them back to rest. A Shattered hero cannot go."},
    {"text": "Order is rank. The first hero stands in rank I, where most blows land; the last stands at the back. Every card says which ranks it can be played from, so a hero in the wrong rank may find half their hand unplayable. Put your sturdiest in front and drag to reorder."}
   ]},
   "room_smithy": {"title": "The Smithy", "group": "The Abbey", "speaker": "hild", "steps": [
