@@ -796,11 +796,12 @@ module.exports = function Town3D(K, cam, EM) {
       for (const sg of [-1, 1]) { const wq = x.proj([[sg * 0.45, H0 - 0.9], [sg * 0.95, H0 - 0.75], [sg * 0.75, H0 - 0.35], [sg * 0.5, H0 - 0.45]], 0.045); if (wq) s2 += `<path d="${P2(wq)}" fill="#e0d8c0" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; }
       return s2; };
     // the screen of saints over the portal: seven niches with trefoil heads and a saint in each, a string course over
-    const screen = x => { let s2 = ''; const v0 = 6.35, hh = 2.0; const bq = x.proj([[-4.3, v0 - 0.15], [4.3, v0 - 0.15], [4.3, v0 + hh + 0.25], [-4.3, v0 + hh + 0.25]], 0.01); if (bq) s2 += `<path d="${P2(bq)}" fill="#b8b098" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const screen = x => { let s2 = ''; const v0 = 6.35, hh = 2.0; const bq = x.proj([[-4.3, v0 - 0.15], [4.3, v0 - 0.15], [4.3, v0 + hh + 0.25], [-4.3, v0 + hh + 0.25]], 0.01); if (bq) s2 += `<path d="${P2(bq)}" fill="${scl(x.col || STONE, [1.12, 1.1, 1.04])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;   // (the band in the wall's own stone, so the saints sit as the jamb saints do)
+      { const c = x.P(0, 6.0, 0.02); if (c) s2 += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(4.5 * x.pxm)}" ry="${f1(2.2 * x.pxm)}" fill="${rad(c[0], c[1], 4.5 * x.pxm, [[0, '#ffb060', 0.12], [1, '#ffb060', 0]])}"/>`; }
       for (let k = 0; k < 7; k++) { const u = -3.6 + k * 1.2, nq = []; nq.push([u - 0.45, v0], [u + 0.45, v0], [u + 0.45, v0 + hh * 0.78]); for (let j = 0; j <= 8; j++) { const a = Math.PI * j / 8; nq.push([u + Math.cos(a) * 0.45, v0 + hh * 0.78 + Math.sin(a) * 0.35]); }
-        const q = x.proj(nq, -0.02); if (q) s2 += `<path d="${P2(q)}" fill="#3a362e" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+        const q = x.proj(nq, -0.02); if (q) s2 += `<path d="${P2(q)}" fill="${mix(x.col || STONE, '#05060a', 0.35)}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
         s2 += statue(u, v0 + 0.08, hh * 0.78, 300 + k, 0.08)(x); }
-      s2 += x.line(-4.4, v0 + hh + 0.27, 4.4, v0 + hh + 0.27, 0.06, Math.max(2, 0.1 * x.pxm), '#c8c0a8') + x.line(-4.4, v0 - 0.18, 4.4, v0 - 0.18, 0.06, Math.max(2, 0.08 * x.pxm), '#c8c0a8');
+      s2 += x.line(-4.4, v0 + hh + 0.27, 4.4, v0 + hh + 0.27, 0.06, Math.max(2, 0.1 * x.pxm), scl(x.col || STONE, [1.3, 1.26, 1.15])) + x.line(-4.4, v0 - 0.18, 4.4, v0 - 0.18, 0.06, Math.max(2, 0.08 * x.pxm), scl(x.col || STONE, [1.3, 1.26, 1.15]));
       return s2; };
     // the rose: a wheel of twelve lights, an inner ring of cusped circles, a moulded rim
     const rose = (v, R0) => x => { let s2 = ''; const lw = Math.max(1.5, 0.07 * x.pxm); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; s2 += x.line(Math.cos(a) * R0 * 0.32, v + Math.sin(a) * R0 * 0.32, Math.cos(a) * R0 * 0.98, v + Math.sin(a) * R0 * 0.98, 0.02, lw, '#3a342a');
