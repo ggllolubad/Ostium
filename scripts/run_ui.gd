@@ -371,6 +371,14 @@ func show_hub() -> void:
 			# not open yet: the doorway in shadow
 			var sh := _church_img(CHURCH + "fill/door_%s.png" % wk, at, sz)
 			sh.modulate = Color(0.02, 0.015, 0.03, 0.72)
+		if sp.has("open"):
+			# the world beyond, alive behind the doorway the picture leaves open (scripts/door_vista.gd)
+			var vista := DoorVista.new()
+			vista.position = Vector2(sp.open[0], sp.open[1])
+			screen.add_child(vista)
+			screen.move_child(vista, 0)   # behind the church
+			vista.setup(wk, Vector2(sp.open[2], sp.open[3]))
+			vista.modulate = Color(1.1, 1.08, 1.04) if chosen else Color(0.82, 0.8, 0.78)
 		var rim := _church_img(CHURCH + "hover/door_%s.png" % wk, at, sz)
 		rim.visible = chosen
 		if chosen:

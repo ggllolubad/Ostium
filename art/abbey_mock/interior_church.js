@@ -259,6 +259,9 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 600, E: 1.6
         if (top) { const pw2 = 0.42 * pw, ph = 0.14 * pw; o += `<rect x="${f1(top[0] - pw2 / 2)}" y="${f1(top[1] - ph * 1.1)}" width="${f1(pw2)}" height="${f1(ph)}" fill="${mix(D0.st, '#ffffff', 0.3)}" stroke="${INK}" stroke-width="1"/>`;
           for (const [dx, col] of [[-0.28, D0.glow], [0.28, mix(D0.glow, '#000', 0.3)]]) o += `<circle cx="${f1(top[0] + dx * pw2)}" cy="${f1(top[1] - ph * 0.6)}" r="${f1(ph * 0.33)}" fill="${col}" stroke="${INK}" stroke-width="0.8"/>`; }
         return o; } });
+      // (the game's mask of the doorways alone, ROOM_MASK_TAG=opens: the church picture is cut open there and each world's
+      // living vista, scripts/door_vista.gd, shows through from behind; room_bake.py)
+      if (process.env.ROOM_MASK_TAG === 'opens') items.push({ tag: 'opens', d: dist([xc, y0 + h / 2, RZ]) + 0.19, draw: () => { const q = open.map(([u, v]) => P([u, v, zf])); return q.some(v => !v) ? '' : `<path d="${polyD(q)}" fill="#fff"/>`; } });
       items.push({ d: dist([xc, y0 + h / 2, RZ - 0.4]) - 0.2, draw: () => glow([xc, y0 + h * 0.45, RZ - 0.3], 1.3, D0.glow, 0.22) });
       // the leaf stands open inward, into the world (so nothing of it crosses the next door): a dark sliver at the left
       // jamb inside the doorway, its iron straps; a candle burning either side of the door

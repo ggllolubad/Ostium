@@ -9,7 +9,7 @@ room.json (the keeper's click polygon in stage px, their label; scripts/hub.gd s
 """
 import json, os, subprocess, sys, tempfile, glob
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -108,7 +108,11 @@ def bake_church():
     d = os.path.join(OUT, "church")
     for sub in ("hover", "fill"):
         os.makedirs(os.path.join(d, sub), exist_ok=True)
-    pic.save(os.path.join(d, "room.webp"), quality=94, method=6)
+    # the doorways cut open: the picture is transparent where each world's vista shows through from behind
+    opens = magenta(render("church", "mask", work, "opens"))
+    soft = np.asarray(Image.fromarray((opens * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    rgba = np.dstack([np.asarray(pic), ((1 - soft) * 255).astype(np.uint8)])
+    Image.fromarray(rgba, "RGBA").save(os.path.join(d, "room.webp"), quality=94, method=6)
     story = json.load(open(os.path.join(ROOT, "data/story.json")))["order"]
     spots = {}
     for tag in ["door_" + w for w in story] + ["crypt"]:
@@ -116,6 +120,12 @@ def bake_church():
         if m.sum() < 50:
             print("  no", tag)
             continue
+        if tag != "crypt":
+            # a door is an arch: its shape is its outline's hull (the leaf standing in the doorway cut a notch in it)
+            ys, xs = np.nonzero(m)
+            hm = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(hm).polygon([tuple(p) for p in hull(np.stack([xs, ys], 1).tolist())], fill=255)
+            m = np.asarray(hm, np.float32) / 255
         ys, xs = np.nonzero(m)
         x0, y0, x1, y1 = max(0, xs.min() - 14), max(0, ys.min() - 14), min(W, xs.max() + 15), min(H, ys.max() + 15)
         outline(m).crop((x0, y0, x1, y1)).save(os.path.join(d, "hover", tag + ".png"), optimize=True)
@@ -125,6 +135,9 @@ def bake_church():
         sy, sx = np.nonzero(m[::2, ::2])
         poly = [[round(x * 2 - ox, 1), round(y * 2 - oy, 1)] for x, y in hull(np.stack([sx, sy], 1).tolist())]
         spots[tag] = {"poly": poly, "at": [float(x0 - ox), float(y0 - oy)], "size": [int(x1 - x0), int(y1 - y0)]}
+        oy_, ox_ = np.nonzero(opens[y0:y1, x0:x1] * m[y0:y1, x0:x1] if tag != "crypt" else np.zeros((1, 1)))
+        if len(ox_):   # the doorway's box, for the vista behind it
+            spots[tag]["open"] = [float(x0 + ox_.min() - ox - 1), float(y0 + oy_.min() - oy - 1), int(ox_.max() - ox_.min() + 3), int(oy_.max() - oy_.min() + 3)]
         print("  ", tag, int(m.sum()))
     json.dump({"room": "church", "still": "room.webp", "size": [W, H], "spots": spots}, open(os.path.join(d, "room.json"), "w"), indent=1)
     print("baked church", W, "x", H, len(spots), "spots")
