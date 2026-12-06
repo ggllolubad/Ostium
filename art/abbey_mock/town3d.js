@@ -845,7 +845,7 @@ module.exports = function Town3D(K, cam, EM) {
       const stage = (r0, r1, hw, y0, y1, yTop, sd) => { const q = [at(r0, -hw, y0), at(r1, -hw, y0), at(r1, hw, y0), at(r0, hw, y0)], u = [at(r0, -hw, yTop), at(r1, -hw, y1), at(r1, hw, y1), at(r0, hw, yTop)];
         const bm = mats.stone2, edge = x => { let s2 = ''; for (const sg of [-1, 1]) for (let j = 0; j * 0.4 < x.vmax; j++) { const L = j % 2 ? 0.14 : 0.24, u0 = sg > 0 ? x.umax - L : x.umin, qq = x.proj([[u0, j * 0.4 + 0.02], [u0 + L, j * 0.4 + 0.02], [u0 + L, j * 0.4 + 0.38], [u0, j * 0.4 + 0.38]], 0.004); if (qq) s2 += `<path d="${P2(qq)}" fill="${mix('#9a9480', '#c8bca0', ((j * 3 + sd) % 5) / 6)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; } return s2; };
         return solid([F([q[1], q[2], u[2], u[1]], bm, [courses(sd), edge]), F([q[0], q[1], u[1], u[0]], bm, [courses(sd + 1), edge]), F([q[2], q[3], u[3], u[2]], bm, [courses(sd + 2), edge]), F([u[0], u[1], u[2], u[3]], M('#8a8474'), [])]); };
-      unit(b, [stage(R - 0.15, R + 0.65, 0.26, 0, 2.4, 2.75, 400 + k * 7), stage(R - 0.15, R + 0.38, 0.22, 2.75, 4.9, 5.2, 460 + k * 7)], [], { bias: -0.05, c: [rd[0] * (R + 0.4), 2, cz + rd[1] * (R + 0.4)] }); }
+      unit(b, [stage(R - 0.15, R + 0.65, 0.26, 0, 2.4, 2.75, 400 + k * 7), stage(R - 0.15, R + 0.38, 0.22, 2.42, 4.9, 5.2, 460 + k * 7)], [], { bias: -0.05, c: [rd[0] * (R + 0.4), 2, cz + rd[1] * (R + 0.4)] }); }
     // the spire: slate, hip rolls of lead down its eight edges, a gilt cross on top
     unit(b, [pyramidN(0, cz, R + 0.45, n, h, 6.2, mats.slate)], [], { bias: -0.01, post: () => { let s2 = ''; const ap = b.W([0, h + 6.2, cz]);
       // (only the hips between two faces at least one of which faces us: the far ones would show through the slates)
