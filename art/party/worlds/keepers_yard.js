@@ -231,6 +231,17 @@ function ideLit(room) {
   try { const f = h.build(); KK.glow(f, [440, 560], 110, 80, '#ffb060', room ? 0.22 : 0.3); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ PRIOR ALDRIC, in the yard and the chapter house
+// His own figure (worlds/keepers.js aldric: the ledger of the dead under his folded gloved hands, the master keys, the
+// lectern with the order's charter beside him), relit: in the yard at the lectern by the chapter house porch, the porch's
+// light warm on him, the moon on his back, his breath; inside by the hoop of candles round the column.
+function aldricLit(room) {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'aldric');
+  Fig.forceOpts = room ? { light: [0.55, -0.8], keyTint: '#ffcf9a', shadowTint: '#1e1a22', rim: '#8fa4d0', rimDir: [-1, -0.3], grimeY: 730 }
+    : { light: [0.6, -0.75], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 730 };
+  try { const f = h.build(); if (!room) breath(f, [452, 262], [1, 0.05]); return f; } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ TRAVELLERS AT THE GUESTHOUSE TABLE (seated, side on)
 // The ones waiting to be taken on (Cole, 2026-12-05: at the keepers' quality, not cut-outs). Seated on the bench facing
 // right toward the board: seat 0.46 m, board 0.76 m (325 px/m: seat y 640, board y 543, the bench at x 300). Bones:
@@ -401,6 +412,8 @@ module.exports = {
     { key: 'lucan_room', name: 'Brother Lucan in the scriptorium', tier: 'human', w: W, h: H_, build: () => lucanLit(true) },
     { key: 'ide', name: 'Sister Ide, the Sacristan (yard)', tier: 'human', w: W, h: H_, build: () => ideLit(false) },
     { key: 'ide_room', name: 'Sister Ide in the sacristy', tier: 'human', w: W, h: H_, build: () => ideLit(true) },
+    { key: 'aldric', name: 'Prior Aldric (yard)', tier: 'human', w: W, h: H_, build: () => aldricLit(false) },
+    { key: 'aldric_room', name: 'Prior Aldric in the chapter house', tier: 'human', w: W, h: H_, build: () => aldricLit(true) },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };

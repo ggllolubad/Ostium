@@ -530,6 +530,21 @@ module.exports = function Town3D(K, cam, EM) {
     return s;
   };
 
+  // the chapter house through its porch door (interior_chapter.js): the porch's own sides, then the octagon beyond: the
+  // central column with its hoop of candles, the Prior's seat under the far window, the stone bench round the walls
+  const chapInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm;
+    for (const [u, lit] of [[-0.6, 0.3], [0.6, 0.15]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.22), x.Wp(u, 2.6, off * 0.22), x.Wp(u, 2.6, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#5a5448', '#ffb060', lit)], [1, '#1a1612']])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } }
+    const bw = x.proj([[-3, 0], [3, 0], [3, 4.5], [-3, 4.5]], off * 0.99); if (bw) { const [a, b2] = ybox(bw); s += `<path d="${P2(bw)}" fill="${lin(0, a, 0, b2, [[0, '#2a2a30'], [0.6, '#4a4438'], [1, '#2a2620']])}"/>`; }
+    const wq = x.proj([[-0.5, 1.6], [0.5, 1.6], [0.5, 3.6], [0, 4.1], [-0.5, 3.6]], off * 0.985); if (wq) s += `<path d="${P2(wq)}" fill="#4a5a7a" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const ch = x.proj([[-0.45, 0], [0.45, 0], [0.45, 1.6], [-0.45, 1.6]], off * 0.95); if (ch) s += `<path d="${P2(ch)}" fill="#5a2a22" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const bn = x.proj([[-3, 0.45], [3, 0.45], [3, 0.6], [-3, 0.6]], off * 0.97); if (bn) s += `<path d="${P2(bn)}" fill="#8a8270" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`;
+    const co = x.proj([[0.55, 0], [0.95, 0], [0.95, 4.4], [0.55, 4.4]], off * 0.5); if (co) { const [a, b2] = ybox(co); s += `<path d="${P2(co)}" fill="${lin(0, a, 0, b2, [[0, '#6a6458'], [1, '#3a362e']])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; }
+    for (let k = 0; k < 7; k++) { const c = P(0.75 + Math.cos(k) * 0.55, 2.3, off * (0.5 + Math.sin(k) * 0.05)); if (c) { const R = 0.3 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.6], [1, '#ffd890', 0]])}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(Math.max(1, 0.03 * pm))}" fill="#fff0c0"/>`; } }
+    { const g = P(0.6, 0.02, off * 0.5); if (g) { const R = 1.8 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g[0], g[1], R, [[0, '#ffb060', 0.3], [1, '#ffb060', 0]])}"/>`; } }
+    return s;
+  };
+
   // the scriptorium through its door (interior_scriptorium.js): the tall hall going back in layers: the reveal's sides,
   // the book presses filling the far wall, shelves of spines and the ladder against them, a candle burning at each carrel
   // down both sides, the iron corona hung in the middle, the floor lit under it
@@ -787,15 +802,53 @@ module.exports = function Town3D(K, cam, EM) {
     const extras = [['candles', [-0.6, 0.12, -0.25], 1, 3], ['candles', [0.55, 0.12, -0.3], 1, 5], ['crow', [0.3, h + rise + 0.05, 1.2], -1], ['cat', [-1.95, 0, -1.1], 1]];
     return { b, top: h + rise + 0.4, door: [0, -1.3], extras, keeper: { key: 'ide', at: [-1.85, 0, -0.95] } };
   };
-  B.chapter = (az, r, yaw = 0) => {   // the polygonal chapter house, a lancet in every face, the door between two banners, a spire
-    const b = Building(az, r, 41, yaw), R = 3.7, n = 8, h = 6.2, cz = R * Math.cos(Math.PI / n);
+  B.chapter = (az, r, yaw = 0) => {   // the octagonal chapter house of flint and pale ashlar: a tall traceried window in every face, a gabled porch on the front with the door and the banners, a corbel table under the eaves, the slate spire with hip rolls and a gilt cross; Prior Aldric at the charter's lectern by the porch
+    const R = 4.2, n = 8, h = 6.4, cz = R * Math.cos(Math.PI / n), fw = 2 * R * Math.sin(Math.PI / n), b = Building(az, r, 41, yaw), FRONT = 7;   // ngon's face 7 is the one facing the yard
     b.stone = 'flint';
-    unit(b, [prismN(0, cz, R, n, 0, h, mats.stone2, k => k === 0 ? [courses(41 + k), door(0, 1.3, 2.6), banner(-1.05, 4.8, 0.5, 2.0), banner(1.05, 4.8, 0.5, 2.0), win(0, 3.6, 0.6, 1.6, { shape: 'pointed' })] : [courses(41 + k), win(0, 1.8, 0.7, 2.8, { shape: 'pointed' })])],
-      [], {});
-    unit(b, [pyramidN(0, cz, R + 0.45, n, h, 4.6, mats.slate)], [], { bias: -0.01, post: () => { const t = b.W([0, h + 4.6, cz]), lw = inkW(pxmAt(t)); return seg(lineW(t, b.W([0, h + 5.5, cz])), lw * 1.4, '#d8b070'); } });
+    // dressed angles: long-and-short pale quoins up both edges of every face
+    const angles = x => { let s2 = ''; for (const sg of [-1, 1]) for (let k = 0; k * 0.4 < h - 0.1; k++) { const v = k * 0.4, L = k % 2 ? 0.3 : 0.5, u0 = sg * fw / 2, u1 = sg * (fw / 2 - L), q = x.proj([[Math.min(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.38], [Math.min(u0, u1), v + 0.38]], 0.004);
+      if (q) s2 += `<path d="${P2(q)}" fill="${mix('#9a9480', '#c8bca0', ((k * 3) % 5) / 6)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`; } return s2; };
+    // a string course at the sills and a corbel table under the eaves: a row of carved blocks carrying the wall-head
+    const string = v => x => { const q = x.proj([[x.umin - 0.1, v], [x.umax + 0.1, v], [x.umax + 0.1, v + 0.14], [x.umin - 0.1, v + 0.14]], 0.03); return q ? `<path d="${P2(q)}" fill="#a8a088" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(x.umin - 0.1, v + 0.13, x.umax + 0.1, v + 0.13, 0.035, x.lw, '#e0d8c0', 0.5) : ''; };
+    const corbels = x => { let s2 = ''; const q0 = x.proj([[x.umin, h - 0.32], [x.umax, h - 0.32], [x.umax, h], [x.umin, h]], 0.06); if (q0) s2 += `<path d="${P2(q0)}" fill="#a8a088" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+      for (let u = x.umin + 0.2; u < x.umax - 0.1; u += 0.4) { const q = x.proj([[u - 0.08, h - 0.6], [u + 0.08, h - 0.6], [u + 0.1, h - 0.32], [u - 0.1, h - 0.32]], 0.05); if (q) s2 += `<path d="${P2(q)}" fill="#9a9278" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; const sh = x.proj([[u + 0.1, h - 0.6], [u + 0.18, h - 0.6], [u + 0.18, h - 0.32], [u + 0.1, h - 0.32]], 0.004); if (sh) s2 += `<path d="${P2(sh)}" fill="#05060a" opacity="0.35"/>`; }
+      return s2; };
+    // the windows: two pointed lights under a quatrefoil in a pointed head, a hood mould over, lit warm from inside
+    const tracery = (v0, ww, hh) => x => { let s2 = ''; const lw2 = Math.max(1.5, 0.05 * x.pxm), top = v0 + hh, sp = top - ww * 0.62;
+      s2 += x.line(0, v0, 0, sp + ww * 0.05, 0.02, lw2, '#3a3428');
+      for (const sg of [-1, 1]) { const cx = sg * ww / 4; for (let k = 0; k < 8; k++) { const a0 = Math.PI * k / 8, a1 = Math.PI * (k + 1) / 8; s2 += x.line(cx - Math.cos(a0) * ww / 4, sp + Math.sin(a0) * ww * 0.28, cx - Math.cos(a1) * ww / 4, sp + Math.sin(a1) * ww * 0.28, 0.02, lw2 * 0.8, '#3a3428'); } }
+      const fc = [0, sp + ww * 0.42], fr = ww * 0.14; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; const c = x.P(fc[0] + Math.cos(a) * fr * 0.7, fc[1] + Math.sin(a) * fr * 0.7, 0.02), rr = fr * 0.62 * x.pxm; if (c) s2 += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(rr)}" fill="none" stroke="#3a3428" stroke-width="${f1(lw2 * 0.7)}"/>`; }
+      s2 += x.line(-ww / 2, v0 + hh * 0.42, ww / 2, v0 + hh * 0.42, 0.02, lw2 * 0.6, '#3a3428', 0.8);
+      const pts = []; for (let k = 0; k <= 12; k++) { const t = k / 12, a = Math.PI * t; pts.push([-Math.cos(a) * (ww / 2 + 0.12), sp + Math.sin(a) * (ww * 0.72 + 0.1)]); }
+      for (let k = 0; k < 12; k++) s2 += x.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], 0.06, x.lw * 2.6, '#4a4438') + x.line(pts[k][0], pts[k][1] + 0.03, pts[k + 1][0], pts[k + 1][1] + 0.03, 0.07, x.lw, '#d8d0b8', 0.5);
+      return s2; };
+    unit(b, [prismN(0, cz, R, n, 0, h, mats.stone2, k => k === FRONT ? [courses(41 + k), angles, string(1.5), corbels, win(0, 4.6, 0.7, 0.7, { shape: 'circle' })]
+      : [courses(41 + k), angles, string(1.5), win(0, 1.65, 1.1, 3.6, { shape: 'pointed' }), tracery(1.65, 1.1, 3.6), corbels])], [], {});
+    // the spire: slate, hip rolls of lead down its eight edges, a gilt cross on top
+    unit(b, [pyramidN(0, cz, R + 0.45, n, h, 6.2, mats.slate)], [], { bias: -0.01, post: () => { let s2 = ''; const ap = b.W([0, h + 6.2, cz]);
+      // (only the hips between two faces at least one of which faces us: the far ones would show through the slates)
+      const fn = k => { const a0 = -Math.PI / 2 + Math.PI / n + k * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n, m = b.W([Math.cos((a0 + a1) / 2) * R, h + 1, cz + Math.sin((a0 + a1) / 2) * R]), nn = b.Wd([Math.cos((a0 + a1) / 2), 0.7, Math.sin((a0 + a1) / 2)]); return (camW[0] - m[0]) * nn[0] + (camW[1] - m[1]) * nn[1] + (camW[2] - m[2]) * nn[2] > 0; };
+      for (let k = 0; k < n; k++) { if (!fn(k) && !fn((k + n - 1) % n)) continue; const a = -Math.PI / 2 + Math.PI / n + k * 2 * Math.PI / n, e = b.W([Math.cos(a) * (R + 0.45), h, cz + Math.sin(a) * (R + 0.45)]); s2 += seg(lineW(e, ap), Math.max(1.5, 0.08 * pxmAt(e)), '#5a6068'); }
+      const c0 = b.W([0, h + 6.1, cz]), c1 = b.W([0, h + 7.3, cz]), pw = pxmAt(c0); s2 += seg(lineW(c0, c1), Math.max(2, 0.08 * pw), '#d8b070') + seg(lineW(b.W([-0.35, h + 6.9, cz]), b.W([0.35, h + 6.9, cz])), Math.max(2, 0.07 * pw), '#d8b070');
+      return s2; } });
     b.units[b.units.length - 1].c = [0, 2, cz];   // the spire goes on after its walls
-    pool(b, 0, -1.4, 2.2, 0.35);
-    return { b, top: h + 5.6, door: [0, -1.3] };
+    // the porch: a gabled stone vestibule on the front, its pointed door in three moulded orders, the door open on the
+    // chapter beyond, the banners of the house either side, notices pinned by the door, a stone bench inside each side
+    const PW = 1.45, PD = 1.9, PH = 3.7, PR = 1.5;
+    const orders = x => { let s2 = ''; for (const [ex, col] of [[0.32, '#8a8270'], [0.2, '#a8a088'], [0.09, '#c0b8a0']]) { const ww = 1.2 + ex * 2, top = 2.6 + ex, sp = top - ww * 0.55, pts = [[-ww / 2, 0], [-ww / 2, sp]];
+        for (let k = 0; k <= 10; k++) { const a = Math.PI * k / 10; pts.push([-Math.cos(a) * ww / 2, sp + Math.sin(a) * (top - sp)]); } pts.push([ww / 2, 0]);
+        const q = x.proj(pts, 0.01 + ex * 0.02); if (q) s2 += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; }
+      return s2; };
+    const notices = x => { let s2 = ''; const r = rng(44); for (const [u, v, ww, hh] of [[-0.95, 1.45, 0.24, 0.32], [-0.98, 1.05, 0.2, 0.26], [0.92, 1.35, 0.26, 0.3]]) { const q = x.proj([[u - ww / 2, v], [u + ww / 2, v + 0.02], [u + ww / 2, v + hh], [u - ww / 2, v + hh - 0.01]], 0.012); if (!q) continue;
+      s2 += `<path d="${P2(q)}" fill="${mix('#e0d4b0', '#b8a880', r())}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; for (let k = 1; k < 5; k++) s2 += x.line(u - ww * 0.35, v + hh * k / 6, u + ww * (0.1 + r() * 0.25), v + hh * k / 6, 0.013, Math.max(0.7, 0.008 * x.pxm), '#3a2a20', 0.6);
+      const p = x.P(u, v + hh - 0.03, 0.014); if (p) s2 += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(1, 0.012 * x.pxm))}" fill="#3a3a42"/>`; } return s2; };
+    unit(b, [house(-PW, PW, 0, PH, PR, -PD, 0.05, mats.stone2, { front: [courses(49), orders, door(0, 1.2, 2.6, { shape: 'pointed', leaves: 2, swing: 70, plank: true, depth: 6, fire: 'forge', inner: chapInside }), banner(-1.05, 2.9, 0.34, 1.5), banner(1.05, 2.9, 0.34, 1.5, '#2a3a5a'), notices, win(0, PH + 0.55, 0.35, 0.35, { shape: 'circle', lit: false })],
+      left: [courses(48), win(0, 1.2, 0.35, 0.8, { shape: 'pointed' })], right: [courses(47), win(0, 1.2, 0.35, 0.8, { shape: 'pointed' })] })], roof(-PW, PW, PH, PR, -PD, 0.05, mats.slate, 0.3));
+    bargeboards(b, PW, PH, PR, -PD - 0.05, 0.3, '#8a8474', false); ridgeCaps(b, PH + PR + 0.08, -PD - 0.3, 0.1, '#3a3e48', 41);
+    pool(b, 0, -2.9, 2.4, 0.4);
+    // votive stubs either side of the porch step, a crow on the wall-head
+    const extras = [['crow', [2.8, h + 0.05, cz - 2.6], -1], ['candles', [0.85, 0, -2.05], 1, 4], ['candles', [-0.85, 0, -2.05], 1, 6]];
+    return { b, top: h + 7.4, door: [0, -2.7], extras, keeper: { key: 'aldric', at: [-2.65, 0, -1.25] } };
   };
   B.guesthouse = (az, r, yaw = 0) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
     const b = Building(az, r, 51, yaw), w = 3.2, d = 8, j = 0.45;

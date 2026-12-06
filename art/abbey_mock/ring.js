@@ -103,7 +103,7 @@ function frame(shot, i, extra = {}) {
   const T = Town3D(K, { ...cam, FL }, EL.EM);
   const houses = [...RING.map(([k, az, r, yaw]) => [k, T.B[k](az, r, yaw)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['cart', T.B.cart(...LY.cart)], ['well', T.B.well(...LY.well)], ['memorial', T.B.memorial(...LY.memorial)]];
   // every house's name on a flat board on its front, facing the yard: [u, v, width, height, face z], emblem
-  const BOARDS = { church: [0, 5.6, 2.9, 0.72, 0, 'cross'], scriptorium: [0, 5.45, 2.6, 0.66, 0, 'quill'], sacristy: [0, 2.4, 1.95, 0.58, 0, 'relic'], chapter: [0, 2.72, 2.3, 0.62, 0, 'seal'],
+  const BOARDS = { church: [0, 5.6, 2.9, 0.72, 0, 'cross'], scriptorium: [0, 5.45, 2.6, 0.66, 0, 'quill'], sacristy: [0, 2.4, 1.95, 0.58, 0, 'relic'], chapter: [0, 3.1, 2.1, 0.5, -1.9, 'seal'],
     guesthouse: [1.1, 3.0, 2.4, 0.56, -0.45, 'bed'], infirmarium: [0, 3.45, 2.6, 0.6, 0, 'mortar'], smithy: [-0.6, 3.6, 2.4, 0.62, 0, 'anvil'], almonry: [0, 3.12, 2.1, 0.58, -0.4, 'purse'], cellarium: [0, 3.2, 2.6, 0.64, 0, 'barrel'] };
   const TITLES = { church: 'The Church', scriptorium: 'Scriptorium', sacristy: 'Sacristy', chapter: 'Chapter House', guesthouse: 'Guesthouse', infirmarium: 'Infirmarium', smithy: 'Smithy', almonry: 'Almonry', cellarium: 'Cellarium' };
   for (const [k, H_] of houses) if (BOARDS[k]) { const [u, v, w, h, z, em] = BOARDS[k]; T.nameBoard(H_.b, u, v, w, h, z, TITLES[k], em); }
