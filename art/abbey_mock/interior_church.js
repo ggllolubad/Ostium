@@ -64,30 +64,71 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
 
     // ---- the shell: flags with a worn path down the middle, ashlar walls with the windows, the east gable, the roof
     const LW = [5.3, 8.8, 12.25], RW = [1.8, 5.3, 8.8, 12.25];
-    const glass = (sd, zs) => x => zs.map(z => { const u = sd > 0 ? RZ / 2 - z : z - RZ / 2, pts = arch(u - 0.57, u + 0.57, 3.4, 8.6), q = x.proj(pts, -0.04); if (!q) return '';
-      let s = `<path d="${T.P2(q)}" fill="${sd > 0 ? '#6a7aa0' : '#34405c'}" opacity="0.92"/>`; const lw = Math.max(1.5, 0.05 * x.pxm);
-      s += x.line(u, 3.4, u, 7.7, -0.03, lw, '#2a2620'); for (const v of [4.7, 6.0]) s += x.line(u - 0.57, v, u + 0.57, v, -0.03, lw * 0.6, '#2a2620');
-      // stained glass in the lower lights: saints in red and blue, worn by the moon to colourless shapes
-      for (const [du, v, col] of [[-0.29, 3.5, '#8a2a2a'], [0.29, 3.5, '#2a3a7a'], [-0.29, 4.8, '#3a6a4a'], [0.29, 4.8, '#8a6a2a']]) { const pq = x.proj([[u + du - 0.24, v], [u + du + 0.24, v], [u + du + 0.24, v + 1.1], [u + du - 0.24, v + 1.1]], -0.035); if (pq) s += `<path d="${T.P2(pq)}" fill="${col}" opacity="${sd > 0 ? 0.55 : 0.4}"/>`; }
+    // ---- stained glass (Cole, 2026-12-05: "not just sheets of colour"): every light leaded from hundreds of small
+    // pieces, each its own tone; a border of alternating colours; medallions ringed in gold with a saint in each, the
+    // ground between them a deep blue mosaic flecked with red and green; iron saddle bars across; the moonlit side
+    // bright, the shaded side dim. Drawn in the face's own (u, v) metres, clipped to the light's outline.
+    const inPoly = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > p[1]) !== (yj > p[1])) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const LEAD = '#16141a';
+    const tone = (col, br, j) => br >= 0.5 ? mix(col, j < 0 ? '#000000' : '#ffffff', Math.abs(j) * 0.35) : mix(mix(col, '#05060a', 0.5 - br * 0.6), j < 0 ? '#000000' : '#ffffff', Math.abs(j) * 0.2);
+    const stained = (x, outline, off, seed, br, meds = []) => { const r = rng(seed), q = x.proj(outline, off); if (!q) return '';
+      const cid = K.id('sg'); K.S.DEFS.push(`<clipPath id="${cid}"><path d="${T.P2(q)}"/></clipPath>`);
+      const us = outline.map(p => p[0]), vs = outline.map(p => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+      let g = `<path d="${T.P2(q)}" fill="${LEAD}"/>`; const gap = 0.012;
+      for (let v = v0, row = 0; v < v1; row++) { const hh = 0.07 + r() * 0.035; for (let u = u0 - r() * 0.05; u < u1;) { const ww = 0.055 + r() * 0.05, cu = u + ww / 2, cv = v + hh / 2;
+          if (inPoly([cu, cv], outline)) { let col; const md = meds.find(([mu, mv, mr]) => Math.hypot(cu - mu, cv - mv) < mr);
+            if (md) { const d = Math.hypot(cu - md[0], cv - md[1]); col = d > md[2] * 0.8 ? (row % 2 ? '#e0b040' : '#f0e0b0') : md[3] || '#9a2a24'; }
+            else if (cu - u0 < 0.085 || u1 - cu < 0.085 || v1 - cv < 0.06 && false) col = ['#c8302a', '#e0b040', '#2a7a4a', '#e8e0c8'][(((row + Math.round(cu * 13)) % 4) + 4) % 4];
+            else { const t = r(), dia = (Math.floor((cu - u0) / 0.16) + Math.floor((cv - v0) / 0.16)) % 2; col = dia ? (t < 0.08 ? '#8a1a1a' : '#22306e') : (t < 0.06 ? '#2a6a3a' : t < 0.1 ? '#d8a030' : '#2a3a80'); }
+            const jg = (r() - 0.5) * 0.02, qq = x.proj([[u + gap, v + gap + jg], [u + ww - gap, v + gap], [u + ww - gap, v + hh - gap], [u + gap, v + hh - gap + jg]], off);
+            if (qq) g += `<path d="${T.P2(qq)}" fill="${tone(col, br, (r() - 0.5) * 0.9)}"/>`; }
+          u += ww; } v += hh; }
+      // the medallions: a lead ring, and the saint: halo, head, robe, a lifted hand, against the coloured ground
+      for (const [mu, mv, mr, , robe] of meds) { const ring = []; for (let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2; ring.push([mu + Math.cos(a) * mr * 0.8, mv + Math.sin(a) * mr * 0.8]); }
+        const rq = x.proj(ring, off); if (rq) g += `<path d="${T.P2(rq)}" fill="none" stroke="${LEAD}" stroke-width="${f1(Math.max(1, 0.02 * x.pxm))}"/>`;
+        const pl = (pts, col) => { const pq = x.proj(pts, off); return pq ? `<path d="${T.P2(pq)}" fill="${tone(col, br, 0)}" stroke="${LEAD}" stroke-width="${f1(Math.max(0.8, 0.012 * x.pxm))}"/>` : ''; };
+        const circ = (cu, cv, rr) => Array.from({ length: 12 }, (_, k) => [cu + Math.cos(k / 12 * Math.PI * 2) * rr, cv + Math.sin(k / 12 * Math.PI * 2) * rr]);
+        g += pl([[mu - mr * 0.38, mv - mr * 0.62], [mu + mr * 0.38, mv - mr * 0.62], [mu + mr * 0.22, mv + mr * 0.2], [mu - mr * 0.22, mv + mr * 0.2]], robe || '#2a7a4a');
+        g += pl([[mu - mr * 0.04, mv - mr * 0.5], [mu + mr * 0.04, mv - mr * 0.5], [mu + mr * 0.12, mv + mr * 0.15], [mu - mr * 0.12, mv + mr * 0.15]], '#e8e0c8');
+        g += pl(circ(mu, mv + mr * 0.36, mr * 0.24), '#e0b040') + pl(circ(mu, mv + mr * 0.36, mr * 0.13), '#f0d8b8');
+        g += pl([[mu + mr * 0.2, mv + mr * 0.05], [mu + mr * 0.38, mv + mr * 0.3], [mu + mr * 0.32, mv + mr * 0.34], [mu + mr * 0.15, mv + mr * 0.12]], '#f0d8b8'); }
+      // the saddle bars
+      for (let v = v0 + 0.55; v < v1 - 0.2; v += 0.6) g += x.line(u0 - 0.1, v, u1 + 0.1, v, off + 0.004, Math.max(1.2, 0.025 * x.pxm), '#0c0b10');
+      return `<g clip-path="url(#${cid})">${g}</g>`; };
+    // the stone tracery over the glass: bars of pale ashlar, each with a lit edge
+    const bar = (x, pts, off, w = 0.07) => { let s = ''; for (let k = 0; k < pts.length - 1; k++) s += x.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], off, Math.max(2, w * x.pxm) + 2, INK) + x.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], off, Math.max(1.5, w * x.pxm), '#b8b098'); return s; };
+    const arcPts = (cu, cv, rr, a0 = 0, a1 = Math.PI * 2, n = 20) => Array.from({ length: n + 1 }, (_, k) => { const a = a0 + (a1 - a0) * k / n; return [cu + Math.cos(a) * rr, cv + Math.sin(a) * rr]; });
+    // a side window: two pointed lights under the window's arch, a circle in its head, all glazed
+    const glass = (sd, zs) => x => zs.map((z, wi) => { const u = sd > 0 ? RZ / 2 - z : z - RZ / 2, off = -0.04, br = sd > 0 ? 0.85 : 0.35, outline = arch(u - 0.57, u + 0.57, 3.4, 8.6, 18);
+      const ROBES = ['#2a7a4a', '#c8302a', '#e0b040', '#5a2a6a', '#e8e0c8'];
+      let s = stained(x, outline, off, 900 + wi * 7 + (sd > 0 ? 50 : 0), br, [[u - 0.29, 4.5, 0.26, '#9a2a24', ROBES[wi % 5]], [u + 0.29, 4.5, 0.26, '#1e5a8a', ROBES[(wi + 2) % 5]], [u - 0.29, 6.3, 0.26, '#1e5a8a', ROBES[(wi + 1) % 5]], [u + 0.29, 6.3, 0.26, '#9a2a24', ROBES[(wi + 3) % 5]], [u, 8.05, 0.2, '#9a2a24', '#e0b040']]);
+      s += bar(x, [[u, 3.4], [u, 7.45]], off + 0.01);
+      s += bar(x, arch(u - 0.57, u, 7.2, 7.85, 10).slice(1, -1), off + 0.01) + bar(x, arch(u, u + 0.57, 7.2, 7.85, 10).slice(1, -1), off + 0.01);
+      s += bar(x, arcPts(u, 8.1, 0.22), off + 0.01, 0.05);
       return s; }).join('');
     const towerArch = x => { const u = 2.0 - RZ / 2, q = x.proj(arch(u - 0.65, u + 0.65, 0, 2.8), 0.002), qi = x.proj(arch(u - 0.65, u + 0.65, 0, 2.8), -0.6); if (!q) return ''; let s = `<path d="${T.P2(q)}" fill="#0a0806" stroke="${INK}" stroke-width="${f1(x.lw * 1.4)}"/>`;
       for (let k = 0; k < 7; k++) { const pq = x.proj([[u - 0.5 + k * 0.1, k * 0.35], [u + 0.6, k * 0.35], [u + 0.6, k * 0.35 + 0.06], [u - 0.5 + k * 0.1, k * 0.35 + 0.06]], -0.4); if (pq) s += `<path d="${T.P2(pq)}" fill="#3a3028"/>`; } return s; };
-    const cryptDoor = x => { const u = RZ / 2 - 7.9, q = x.proj(arch(u - 0.7, u + 0.7, 0, 2.7), 0.002); if (!q) return ''; let s = `<path d="${T.P2(q)}" fill="#1a0e08" stroke="${INK}" stroke-width="${f1(x.lw * 1.4)}"/>`;
-      for (let k = 0; k < 6; k++) { const pq = x.proj([[u - 0.6, 1.9 - k * 0.32], [u + 0.6, 1.9 - k * 0.32], [u + 0.6, 1.95 - k * 0.32], [u - 0.6, 1.95 - k * 0.32]], -0.3 - k * 0.25); if (pq) s += `<path d="${T.P2(pq)}" fill="${mix('#6a4a2a', '#ffb060', 0.5 - k * 0.07)}"/>`; }
-      const c = x.P(u, 1.0, -1.5); if (c) s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(1.4 * x.pxm)}" fill="${rad(c[0], c[1], 1.4 * x.pxm, [[0, '#ffb060', 0.55], [1, '#ffb060', 0]])}"/>`;
-      for (const v of [0.3, 1.0, 1.7]) { const vq = x.proj(arch(u - 0.82, u + 0.82, v * 0, 2.85), 0.01); if (vq && v === 0.3) s += `<path d="${T.P2(vq)}" fill="none" stroke="#c8c0a8" stroke-width="${f1(Math.max(2, 0.12 * x.pxm))}"/>`; }
-      return s; };
+    const cryptDoor = x => '';   // (drawn as its own item below, in 3D)
     const shell = [
       face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a463e'), [0, 1, 0], [flags('#58544a', 71), x => { let s = ''; const q = x.proj([[-0.9, 0], [0.9, 0], [0.9, x.vmax], [-0.9, x.vmax]], 0.003); if (q) s += `<path d="${T.P2(q)}" fill="#2a2420" opacity="0.25"/>`; return s; }]),
       face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], stone, [1, 0, 0], [courses(801, 0.4), ...LW.map(z => win(z - RZ / 2, 3.4, 1.15, 5.2, { shape: 'pointed', lit: false, depth: 0.8 })), glass(-1, LW), towerArch]),
       face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], stone, [-1, 0, 0], [courses(802, 0.4), ...RW.map(z => win(RZ / 2 - z, 3.4, 1.15, 5.2, { shape: 'pointed', lit: false, depth: 0.8 })), glass(1, RW), cryptDoor]),
-      face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [0, RR, RZ], [-RX, RH, RZ]], stone, [0, 0, -1], [courses(803, 0.4), x => { // the great east window over the gallery: five lights under a wheel of tracery, the moon behind it
-        const pts = arch(-1.75, 1.75, 6.6, 12.8, 18), q = x.proj(pts, -0.05); if (!q) return ''; const [a, b2] = [Math.min(...q.map(p => p[1])), Math.max(...q.map(p => p[1]))];
-        let s = win(0, 6.6, 3.5, 6.2, { shape: 'pointed', lit: false, depth: 0.9 })(x) + `<path d="${T.P2(q)}" fill="${lin(0, a, 0, b2, [[0, '#9ab0d8'], [1, '#4a5a80']])}"/>`; const lw = Math.max(2, 0.07 * x.pxm);
-        for (const u of [-1.05, -0.35, 0.35, 1.05]) s += x.line(u, 6.6, u, 10.6, -0.04, lw, '#2a2620');
-        s += x.line(-1.75, 8.8, 1.75, 8.8, -0.04, lw * 0.7, '#2a2620');
-        const c = x.P(0, 11.3, -0.04); if (c) { const R0 = 1.05 * x.pxm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R0)}" fill="none" stroke="#2a2620" stroke-width="${f1(lw)}"/>`; for (let k = 0; k < 8; k++) { const an = k / 8 * Math.PI * 2; s += `<circle cx="${f1(c[0] + Math.cos(an) * R0 * 0.62)}" cy="${f1(c[1] + Math.sin(an) * R0 * 0.62)}" r="${f1(R0 * 0.3)}" fill="none" stroke="#2a2620" stroke-width="${f1(lw * 0.6)}"/>`; } }
-        for (const [u, v, col] of [[-1.4, 7.0, '#7a2a2a'], [-0.7, 7.0, '#2a3a7a'], [0, 7.0, '#8a6a2a'], [0.7, 7.0, '#2a3a7a'], [1.4, 7.0, '#7a2a2a']]) { const pq = x.proj([[u - 0.3, v], [u + 0.3, v], [u + 0.3, v + 1.6], [u - 0.3, v + 1.6]], -0.045); if (pq) s += `<path d="${T.P2(pq)}" fill="${col}" opacity="0.5"/>`; }
+      face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [0, RR, RZ], [-RX, RH, RZ]], stone, [0, 0, -1], [courses(803, 0.4), x => { // the great east window over the gallery: five pointed lights, their heads and three circles above in bar tracery, every opening glazed
+        const W2 = 1.75, V0 = 6.6, VT = 12.8, VS = 10.3, off = -0.06, lw = 0.065, outline = arch(-W2, W2, V0, VT, 24);
+        let s = win(0, V0, 2 * W2, VT - V0, { shape: 'pointed', lit: false, depth: 0.9 })(x);
+        const LW = (2 * W2) / 5, robes = ['#c8302a', '#2a7a4a', '#e0b040', '#2a7a4a', '#c8302a'];
+        const meds = []; for (let k = 0; k < 5; k++) { const cu = -W2 + LW * (k + 0.5); meds.push([cu, 7.5, 0.28, k % 2 ? '#1e5a8a' : '#9a2a24', robes[k]], [cu, 9.2, 0.28, k % 2 ? '#9a2a24' : '#1e5a8a', robes[4 - k]]); }
+        meds.push([0, 11.55, 0.62, '#9a2a24', '#e8e0c8'], [-1.12, 11.0, 0.28, '#1e5a8a', '#e0b040'], [1.12, 11.0, 0.28, '#1e5a8a', '#e0b040']);
+        s += stained(x, outline, off, 777, 0.7, meds);
+        // mullions from the sill to the springing of the lights' heads; each light's pointed head; the circles in the
+        // head resting on them; the transom of the sill
+        for (let k = 1; k < 5; k++) s += bar(x, [[-W2 + LW * k, V0], [-W2 + LW * k, VS]], off + 0.01, lw);
+        for (let k = 0; k < 5; k++) s += bar(x, arch(-W2 + LW * k, -W2 + LW * (k + 1), VS - 0.3, VS + 0.42, 10).slice(1, -1), off + 0.01, lw * 0.8);
+        s += bar(x, arcPts(0, 11.55, 0.7), off + 0.01, lw) + bar(x, arcPts(-1.12, 11.0, 0.33), off + 0.01, lw * 0.8) + bar(x, arcPts(1.12, 11.0, 0.33), off + 0.01, lw * 0.8);
+        for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + Math.PI / 2; s += bar(x, arcPts(Math.cos(a) * 0.42, 11.55 + Math.sin(a) * 0.42, 0.22, a + Math.PI * 0.55, a + Math.PI * 1.45, 8), off + 0.01, lw * 0.6); }   // the foils inside the great circle
+        s += bar(x, [[-0.7 * 0.6, 11.55 - 0.7 * 0.8], [-LW * 0.5, VS + 0.42]], off + 0.01, lw * 0.8) + bar(x, [[0.7 * 0.6, 11.55 - 0.7 * 0.8], [LW * 0.5, VS + 0.42]], off + 0.01, lw * 0.8);   // the circle's feet on the lights' heads
+        s += bar(x, [[-1.12, 10.67], [-1.12, VS + 0.38]], off + 0.01, lw * 0.7) + bar(x, [[1.12, 10.67], [1.12, VS + 0.38]], off + 0.01, lw * 0.7);
+        s += bar(x, outline.slice(1, -1), off + 0.012, lw * 1.1) + bar(x, [[-W2, V0], [W2, V0]], off + 0.01, lw * 1.2);
         return s; }]),
       face([[-RX, RH, 0], [-RX, RH, RZ], [0, RR, RZ], [0, RR, 0]], M('#2a1e16'), [0.76, -0.65, 0], [ctx.boards]),
       face([[0, RR, 0], [0, RR, RZ], [RX, RH, RZ], [RX, RH, 0]], M('#2a1e16'), [-0.76, -0.65, 0], [ctx.boards]),
@@ -158,18 +199,20 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
     // ---- the east end: the gallery across it on slim shafts, its pierced parapet, stairs up at both sides
     unit(b, [box(-RX, RX, GY - 0.25, GY, GZ, RZ, pale, { front: [x => x.line(x.umin, 0.18, x.umax, 0.18, 0.004, x.lw * 1.2, '#2a2620', 0.6)] })], [], { bias: 0.4, c: [0, GY, GZ + 0.7] });
     items.push({ d: dist([0, GY + 0.5, GZ]) - 0.3, draw: () => { let o = ''; const y0 = GY, y1 = GY + 0.5, z = GZ;
-      o += quad([[-RX, y0, z], [RX, y0, z], [RX, y1, z], [-RX, y1, z]], '#b8b098', 1.4);
-      for (let u = -RX + 0.35; u < RX - 0.2; u += 0.5) { const pts = arch(u - 0.16, u + 0.16, y0 + 0.08, y1 - 0.08, 8).map(([a, c]) => [a, c, z - 0.005]); o += quad(pts, '#1e1a16', 0.9); }
-      o += quad([[-RX, y1, z - 0.06], [RX, y1, z - 0.06], [RX, y1 + 0.12, z - 0.06], [-RX, y1 + 0.12, z - 0.06]], '#c8c0a8', 1.2);
+      const PE = RX - 0.68;   // (the parapet stops short of the walls: the stairs come up through the gaps at its ends)
+      o += quad([[-PE, y0, z], [RX, y0, z], [RX, y1, z], [-PE, y1, z]], '#b8b098', 1.4);
+      for (let u = -PE + 0.3; u < RX - 0.2; u += 0.5) { const pts = arch(u - 0.16, u + 0.16, y0 + 0.08, y1 - 0.08, 8).map(([a, c]) => [a, c, z - 0.005]); o += quad(pts, '#1e1a16', 0.9); }
+      o += quad([[-PE, y1, z - 0.06], [RX, y1, z - 0.06], [RX, y1 + 0.12, z - 0.06], [-PE, y1 + 0.12, z - 0.06]], '#c8c0a8', 1.2);
+      for (const sg of [-1]) { const nx = sg * PE; o += quad([[nx - 0.09, y0, z - 0.09], [nx + 0.09, y0, z - 0.09], [nx + 0.09, y1 + 0.35, z - 0.09], [nx - 0.09, y1 + 0.35, z - 0.09]], '#c8c0a8', 1.4); const cp = P([nx, y1 + 0.42, z - 0.09]); if (cp) o += `<circle cx="${f1(cp[0])}" cy="${f1(cp[1])}" r="${f1(0.1 * pm([nx, y1, z]))}" fill="#d8d0b8" stroke="${INK}" stroke-width="1.2"/>`; }   // the newel posts at the stair heads
       return o; } });
     // the gallery carried on stone corbels let into the east wall between the doors (no posts in front of them)
     for (const x of [-4.92, -4.04, -3.17, -2.3, 2.3, 3.17, 4.04, 4.92, -1.1, 1.1]) items.push({ d: dist([x, GY - 0.4, RZ]) + 0.25, draw: () => { const zf = RZ - 0.01, zb = GZ + 0.08, y0 = GY - 0.26;
       return quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.09, y0, zf], [x - 0.09, y0, zf]], '#6a6456', 1) + quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.05, y0 - 0.42, zf], [x - 0.05, y0 - 0.42, zf]], '#d0c8b0', 1.2) + quad([[x - 0.09, y0, zb], [x - 0.05, y0 - 0.42, zf], [x - 0.09, y0, zf]], '#a8a088', 1); } });
-    for (const sg of [-1, 1]) items.push({ d: dist([sg * (RX - 0.45), 1.7, GZ - 1.6]) + 0.1, draw: () => { let o = ''; const n = 12, z0 = GZ - 3.0, z1 = GZ, x0 = sg * RX, x1 = sg * (RX - 0.6), rise = GY / n, run = (z1 - z0) / n;
+    for (const sg of [-1]) items.push({ d: dist([sg * (RX - 0.45), 1.7, GZ - 1.6]) + 0.1, draw: () => { let o = ''; const n = 12, z0 = GZ - 3.0, z1 = GZ, x0 = sg * RX, x1 = sg * (RX - 0.6), rise = GY / n, run = (z1 - z0) / n;
       const prof = [[x1, 0, z0]]; for (let k = 0; k < n; k++) prof.push([x1, rise * (k + 1), z0 + run * k], [x1, rise * (k + 1), z0 + run * (k + 1)]); prof.push([x1, GY - 0.25, z1], [x1, 0, z1]);
       const q = prof.map(P); if (q.some(v => !v)) return ''; const ys = q.map(v => v[1]); o += `<path d="${polyD(q)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#a8a088'], [1, '#6a6450']])}" stroke="${INK}" stroke-width="1.6"/><path d="${polyD(q)}" fill="url(#mottle)" opacity="0.4"/>`;
       for (let k = 0; k < n; k++) { const y = rise * (k + 1), za = z0 + run * k; o += quad([[x0, y - rise, za], [x1, y - rise, za], [x1, y, za], [x0, y, za]], mix('#8a8270', '#ffd890', 0.05), 1) + line3([x0, y, za], [x1, y, za], 0.02 * pm([x1, y, za]), '#e0d8c0', 0.7); }
-      o += beam([x1, 0.95, z0], [x1, GY + 0.5, z1 - 0.3], 0.05, '#24242c');
+      o += beam([x1, 0.95, z0], [x1, GY + 0.85, z1 - 0.1], 0.05, '#24242c');
       return o; } });
 
     // ---- the doors of the worlds: each its own surround in its world's stone, the doorway on the world beyond (its
@@ -265,7 +308,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       return o + half(true) + half(false); } });
 
     // ---- prickets before the piers, a hanging lamp in each aisle bay, banners from the hammer posts
-    for (const z of PZ) for (const sg of [-1, 1]) items.push({ d: dist([sg * 3.0, 1.0, z - 0.3]), draw: () => { const x = sg * 3.0, zz = z - 0.35, pw = pm([x, 1, zz]); let o = line3([x, 0, zz], [x, 1.25, zz], 0.04 * pw + 2, INK) + line3([x, 0, zz], [x, 1.25, zz], 0.04 * pw, '#24242c');
+    for (const z of PZ) for (const sg of [-1, 1]) items.push({ d: dist([sg * 3.0, 1.0, z - 0.3]), draw: () => { const x = sg * (z > 7 ? 2.6 : 3.0), zz = z - 0.35, pw = pm([x, 1, zz]); let o = line3([x, 0, zz], [x, 1.25, zz], 0.04 * pw + 2, INK) + line3([x, 0, zz], [x, 1.25, zz], 0.04 * pw, '#24242c');
       for (const a of [0.6, 2.7, 4.8]) o += line3([x, 0.25, zz], [x + Math.cos(a) * 0.22, 0, zz + Math.sin(a) * 0.22], 0.03 * pw, '#24242c');
       o += line3([x - 0.3, 1.25, zz], [x + 0.3, 1.25, zz], 0.03 * pw, '#24242c'); for (const dx of [-0.28, -0.14, 0, 0.14, 0.28]) o += candle([x + dx, 1.26, zz], 0.12 + Math.abs(dx) * 0.4);
       return o; } });
@@ -294,6 +337,43 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       for (const dx of [-0.25, 0, 0.25]) o += `<path d="M${f1(p[0] + dx * pw)} ${f1(p[1])} L${f1(p[0] + dx * 0.4 * pw)} ${f1(p[1] - 0.6 * pw)}" stroke="#2a1a10" stroke-width="1.2"/>`;
       return o; } });
 
+    // ---- the crypt's door in the right wall: a low round arch, its stones heavy, a skull and crossed bones carved in
+    // the keystone; the iron gate standing open against the wall; through it a short passage and the stair going DOWN,
+    // its treads lit from below by candles in the crypt, the passage wall warm, a lantern on a bracket by the door
+    { const ZC = 11.45, HW = 0.68, AH = 2.55, XW = RX + 0.9;   // (in the right wall near the east end, clear of the pier: the gallery's one stair is on the left)
+      items.push({ d: dist([RX, 1.2, ZC]) + 0.4, draw: () => { let o = ''; const op = arch(ZC - HW, ZC + HW, 0, AH, 12).map(([z, y]) => [RX - 0.005, y, z]), q = op.map(P); if (q.some(v => !v)) return '';
+        const cid = K.id('cr'); K.S.DEFS.push(`<clipPath id="${cid}"><path d="${polyD(q)}"/></clipPath>`); let g = `<path d="${polyD(q)}" fill="#0a0604"/>`;
+        // the passage: its far side wall (facing us, lit from below by the crypt's candles), its floor, then the stair falling away, each tread's top and nosing lit
+        const sw = [[RX, 0, ZC + HW], [XW + 2.4, -2.4, ZC + HW], [XW + 2.4, 2.6, ZC + HW], [RX, 2.6, ZC + HW]].map(P); if (!sw.some(v => !v)) { const ys = sw.map(v => v[1]); g += `<path d="${polyD(sw)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#1a120c'], [0.55, '#5a3a20'], [1, '#e09040']])}"/>`; for (let y = 0.35; y < 2.6; y += 0.32) g += line3([RX, y, ZC + HW - 0.01], [XW + 2.4, y - 1.2, ZC + HW - 0.01], 0.9, '#2a1a10', 0.5); }
+        g += quad([[RX, 0, ZC - HW], [XW, 0, ZC - HW], [XW, 0, ZC + HW], [RX, 0, ZC + HW]], '#5a4a3a', 0.8);
+        for (let k = 0; k < 7; k++) { const xa = XW + k * 0.45, rs = k < 2 ? 0.12 : 0.22, y = -[0.12, 0.24, 0.46, 0.68, 0.9, 1.12, 1.34][k], lit = Math.min(1, 0.45 + k * 0.12);   // (the first treads shallow, so their nosings show over the threshold)
+          g += quad([[xa, y + rs, ZC - HW], [xa, y + rs, ZC + HW], [xa, y, ZC + HW], [xa, y, ZC - HW]], mix('#2a1c12', '#c87a3a', lit * 0.6), 0.8);   // the riser
+          g += quad([[xa, y, ZC - HW], [xa + 0.45, y, ZC - HW], [xa + 0.45, y, ZC + HW], [xa, y, ZC + HW]], mix('#3a2a1c', '#e09a50', lit * 0.7), 0.8);   // the tread
+          g += line3([xa, y + rs, ZC - HW], [xa, y + rs, ZC + HW], 2, '#ffc078', 0.8 * lit); }
+        { const gl = P([XW + 2.2, -1.2, ZC]); if (gl) g += `<circle cx="${f1(gl[0])}" cy="${f1(gl[1])}" r="${f1(1.6 * pm([XW + 2, -1, ZC]))}" fill="${rad(gl[0], gl[1], 1.6 * pm([XW + 2, -1, ZC]), [[0, '#ffb060', 0.6], [1, '#ffb060', 0]])}"/>`; }
+        // the near reveal of the arch (the wall's thickness), dark
+        g += quad([[RX, 0, ZC - HW], [XW, 0, ZC - HW], [XW, AH - 0.3, ZC - HW], [RX, AH - 0.3, ZC - HW]], '#1a120c', 0.8);
+        o += `<g clip-path="url(#${cid})">${g}</g>`;
+        // the arch's heavy voussoirs, the keystone with its skull and crossbones
+        const n = 9; for (let k = 0; k < n; k++) { const a0 = Math.PI * k / n, a1 = Math.PI * (k + 1) / n, sp = AH - HW * 1.2, Ri = HW, Ro = HW + 0.32 + (k === 4 ? 0.12 : 0), ry = (AH - sp) / HW;
+          const vq = [[ZC - Math.cos(a0) * Ri, sp + Math.sin(a0) * Ri * ry], [ZC - Math.cos(a0) * Ro, sp + Math.sin(a0) * Ro * ry], [ZC - Math.cos(a1) * Ro, sp + Math.sin(a1) * Ro * ry], [ZC - Math.cos(a1) * Ri, sp + Math.sin(a1) * Ri * ry]].map(([z, y]) => [RX - 0.02, y, z]);
+          o += quad(vq, mix('#a89c84', '#c8bca0', (k * 37 % 10) / 12), 1.3); }
+        for (const sg of [-1, 1]) for (let k = 0; k < 4; k++) { const z0 = ZC + sg * HW, z1 = z0 + sg * (k % 2 ? 0.28 : 0.38); o += quad([[RX - 0.02, k * 0.42, z0], [RX - 0.02, k * 0.42, z1], [RX - 0.02, k * 0.42 + 0.4, z1], [RX - 0.02, k * 0.42 + 0.4, z0]], mix('#a89c84', '#c8bca0', ((k + sg + 2) * 3 % 5) / 6), 1.2); }
+        { const kp = P([RX - 0.04, AH + 0.2, ZC]), kw = pm([RX, AH, ZC]); if (kp) { const r0 = 0.13 * kw; o += `<path d="M${f1(kp[0] - r0 * 1.6)} ${f1(kp[1] + r0 * 1.2)} L${f1(kp[0] + r0 * 1.6)} ${f1(kp[1] - r0 * 0.4)} M${f1(kp[0] - r0 * 1.6)} ${f1(kp[1] - r0 * 0.4)} L${f1(kp[0] + r0 * 1.6)} ${f1(kp[1] + r0 * 1.2)}" stroke="#e8e0cc" stroke-width="${f1(Math.max(1.5, r0 * 0.35))}" stroke-linecap="round"/><ellipse cx="${f1(kp[0])}" cy="${f1(kp[1] - r0 * 0.3)}" rx="${f1(r0)}" ry="${f1(r0 * 1.05)}" fill="#e8e0cc" stroke="${INK}" stroke-width="1.2"/><rect x="${f1(kp[0] - r0 * 0.55)}" y="${f1(kp[1] + r0 * 0.5)}" width="${f1(r0 * 1.1)}" height="${f1(r0 * 0.45)}" fill="#e8e0cc" stroke="${INK}" stroke-width="1"/>` + [-1, 1].map(sg => `<ellipse cx="${f1(kp[0] + sg * r0 * 0.4)}" cy="${f1(kp[1] - r0 * 0.25)}" rx="${f1(r0 * 0.26)}" ry="${f1(r0 * 0.3)}" fill="#1a120c"/>`).join('') + `<path d="M${f1(kp[0])} ${f1(kp[1] + r0 * 0.05)} l${f1(-r0 * 0.12)} ${f1(r0 * 0.25)} l${f1(r0 * 0.24)} 0 Z" fill="#1a120c"/>`; } }
+        // CRYPTA cut into the lintel stone over it, the letters gilt
+        { const FONT = (() => { try { return fs.readFileSync(path.join(__dirname, '../../assets/fonts/IMFeENsc28P.ttf')).toString('base64'); } catch (e) { return null; } })();
+          if (FONT && !K.__fell) { K.__fell = true; K.S.DEFS.push(`<style>@font-face{font-family:'FellSC';src:url(data:font/ttf;base64,${FONT}) format('truetype');}</style>`); }
+          const v1 = AH + 0.95, z0 = ZC + 0.75, p0 = P([RX - 0.03, v1, z0]), pu = P([RX - 0.03, v1, z0 - 1]), pv = P([RX - 0.03, v1 - 1, z0]);   // (on the right wall the reading direction runs toward us, -z)
+          o += quad([[RX - 0.025, AH + 0.55, ZC - 0.85], [RX - 0.025, AH + 0.55, ZC + 0.85], [RX - 0.025, AH + 1.0, ZC + 0.85], [RX - 0.025, AH + 1.0, ZC - 0.85]], '#b8ac90', 1.2);
+          if (p0 && pu && pv) o += `<g transform="matrix(${(pu[0] - p0[0]).toFixed(3)} ${(pu[1] - p0[1]).toFixed(3)} ${(pv[0] - p0[0]).toFixed(3)} ${(pv[1] - p0[1]).toFixed(3)} ${f1(p0[0])} ${f1(p0[1])})"><text x="0" y="0.36" textLength="1.5" lengthAdjust="spacingAndGlyphs" font-family="FellSC, serif" font-size="0.34" fill="#d8b860" stroke="#2a1a0c" stroke-width="0.012">CRYPTA</text></g>`; }
+        return o; } });
+      // the iron gate, swung open flat against the wall beside the arch; the lantern on its bracket over it
+      items.push({ d: dist([RX - 0.1, 1.2, ZC + HW + 0.6]) - 0.1, draw: () => { let o = ''; const z0 = ZC + HW + 0.05, z1 = z0 + 1.05, x0 = RX - 0.1, pw = pm([x0, 1.2, z0]);
+        for (let k = 0; k <= 6; k++) { const z = z0 + (z1 - z0) * k / 6; o += line3([x0, 0.05, z], [x0, 2.0, z], 0.03 * pw + 1, '#24242c'); const tp = P([x0, 2.08, z]); if (tp) o += `<path d="M${f1(tp[0])} ${f1(tp[1] - 0.08 * pw)} l${f1(0.025 * pw)} ${f1(0.08 * pw)} l${f1(-0.05 * pw)} 0 Z" fill="#24242c"/>`; }
+        for (const y of [0.15, 1.0, 1.9]) o += line3([x0, y, z0], [x0, y, z1], 0.035 * pw + 1, '#2a2a32');
+        const lp = [RX - 0.4, 2.75, ZC - HW - 0.35]; o += line3([RX, 2.95, ZC - HW - 0.35], [lp[0], 2.95, lp[2]], 0.025 * pw + 1, '#24242c') + glow(lp, 1.2, '#ffc070', 0.35);
+        const c = P(lp); if (c) { const L = 0.09 * pm(lp); o += `<rect x="${f1(c[0] - L)}" y="${f1(c[1] - L * 1.4)}" width="${f1(2 * L)}" height="${f1(2.8 * L)}" fill="#ffd890" stroke="#24242c" stroke-width="${f1(Math.max(1.2, L * 0.25))}"/><path d="M${f1(c[0] - L * 1.3)} ${f1(c[1] - L * 1.4)} L${f1(c[0])} ${f1(c[1] - L * 2.3)} L${f1(c[0] + L * 1.3)} ${f1(c[1] - L * 1.4)} Z" fill="#24242c"/>`; }
+        return o; } }); }
     // ---- the Abbot at his rail by the sealed door, kneeling, his ear to it (his rail and his candles come with him)
     keeper(ABBOT, [-0.55, 0, RZ - 1.05], { bias: -0.3 });   // (in front of the sealed door's left leaf, clear of the open doors)
     // incense hanging in the air of the east end, warm and cold light in it
