@@ -109,7 +109,7 @@ function frame(shot, i, extra = {}) {
   for (const [k, H_] of houses) if (BOARDS[k]) { const [u, v, w, h, z, em] = BOARDS[k]; T.nameBoard(H_.b, u, v, w, h, z, TITLES[k], em); }
   // round towers where the wall turns a corner, capped in slate
   LY.wall.forEach(([az], i) => { if (Math.abs(((az - GATE + 540) % 360) - 180) < 14) return; const b = T.Building(az, wallR(az) + 0.7, 700 + i); b.stone = 'granite';
-    T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], [], { bias: -1 }); houses.push(['tower', { b }]); });
+    T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], [], { bias: -1 }); T.soffit(b, 0, 0, 1.7, 2.0, 12, WH + 1.6); houses.push(['tower', { b }]); });
   const cs = Math.cos(th), sn = Math.sin(th);
   const toCam = (X, Z) => { const dx = X - cx, dz = Z - cz; return [dx * cs - dz * sn, dx * sn + dz * cs]; };
   const W2C = ([X, Y, Z]) => { const [x, z] = toCam(X, Z); return [x, Y, z]; };

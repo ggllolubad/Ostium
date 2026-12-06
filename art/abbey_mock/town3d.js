@@ -95,6 +95,20 @@ module.exports = function Town3D(K, cam, EM) {
     if (top) fs.push(F(g.map(p => [p[0], y1, p[1]]), top, null));
     return solid(fs);
   }
+  // the underside of a pyramid roof's overhang, from the wall top out to the eave, boarded, rafter feet showing, so the
+  // roof sits on its walls instead of floating over a strip of sky (Cole, 2026-12-05). Only the sides whose wall faces
+  // the camera are drawn: the far ones are behind the building. Same ngon as prismN/pyramidN.
+  function soffit(b, cx, cz, rIn, rOut, n, y, col = '#2a1e16', rot = Math.PI / n) {
+    const gi = ngon(cx, cz, rIn, n, rot), go = ngon(cx, cz, rOut, n, rot);
+    unit(b, [], [], { c: [cx, y - 1, cz], bias: -0.008, post: () => { let s2 = ''; for (let k = 0; k < n; k++) { const k1 = (k + 1) % n, mx = (gi[k][0] + gi[k1][0]) / 2, mz = (gi[k][1] + gi[k1][1]) / 2, nn = b.Wd([mx - cx, 0, mz - cz]), mw = b.W([mx, y, mz]);
+      if ((camW[0] - mw[0]) * nn[0] + (camW[2] - mw[2]) * nn[2] <= 0) continue;
+      const q = projW([[gi[k][0], y, gi[k][1]], [gi[k1][0], y, gi[k1][1]], [go[k1][0], y, go[k1][1]], [go[k][0], y, go[k][1]]].map(b.W)); if (!q) continue; const pw = pxmAt(mw);
+      s2 += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(inkW(pw))}"/>`;
+      const m = Math.max(2, Math.round(Math.hypot(gi[k1][0] - gi[k][0], gi[k1][1] - gi[k][1]) / 0.45));
+      for (let j = 1; j < m; j++) { const t = j / m, a = b.W([gi[k][0] + (gi[k1][0] - gi[k][0]) * t, y, gi[k][1] + (gi[k1][1] - gi[k][1]) * t]), c2 = b.W([go[k][0] + (go[k1][0] - go[k][0]) * t, y - 0.06, go[k][1] + (go[k1][1] - go[k][1]) * t]); s2 += seg(lineW(a, c2), Math.max(1.2, 0.06 * pw), '#4a3422'); }
+      s2 += seg(lineW(b.W([go[k][0], y - 0.04, go[k][1]]), b.W([go[k1][0], y - 0.04, go[k1][1]])), Math.max(1.5, 0.09 * pw), '#3a2a1c');   // the fascia
+      s2 += seg(lineW(b.W([gi[k][0], y, gi[k][1]]), b.W([gi[k1][0], y, gi[k1][1]])), Math.max(1.5, 0.12 * pw), '#05060a', 0.5); }   // shadow where it meets the wall
+      return s2; } }); }
   function pyramidN(cx, cz, r, n, y0, rise, mat) {
     const g = ngon(cx, cz, r, n), apex = [cx, y0 + rise, cz];
     return solid(g.map((p, k) => { const q = g[(k + 1) % n]; return F([[p[0], y0, p[1]], [q[0], y0, q[1]], apex], mat, [roofLines]); }));
@@ -718,7 +732,8 @@ module.exports = function Town3D(K, cam, EM) {
     const tx0 = -w - 3.8, tx1 = -w + 0.05;
     unit(b, [box(tx0, tx1, 0, 16, 0.2, 4, mats.stone2, { front: [courses(8), win(0, 6.4, 0.7, 1.4), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 }), door(0, 1.1, 2.3, { open: false })],
       left: [courses(9), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 }), win(0, 8.4, 0.6, 1.2)], right: [courses(10), win(0, 12.4, 1.1, 2.2, { lit: false, depth: 0.5 })], back: [courses(11)] }),
-    pyramidN((tx0 + tx1) / 2, 2.1, 2.75, 4, 16, 7.5, mats.slate)], [], { post: () => { const top = b.W([(tx0 + tx1) / 2, 23.5, 2.1]), l = lineW(top, b.W([(tx0 + tx1) / 2, 24.6, 2.1])); return seg(l, inkW(pxmAt(top)) * 1.4, '#d8b070'); } });
+    pyramidN((tx0 + tx1) / 2, 2.1, 3.1, 4, 16, 7.5, mats.slate)], [], { post: () => { const top = b.W([(tx0 + tx1) / 2, 23.5, 2.1]), l = lineW(top, b.W([(tx0 + tx1) / 2, 24.6, 2.1])); return seg(l, inkW(pxmAt(top)) * 1.4, '#d8b070'); } });
+    soffit(b, (tx0 + tx1) / 2, 2.1, (tx1 - tx0) / 2 * Math.SQRT2, 3.1, 4, 16);
     for (const [k, dz, hh, ww] of [[0, 1.6, 0.18, 3.4], [1, 1.1, 0.36, 3.0], [2, 0.6, 0.54, 2.6]]) unit(b, [box(-ww, ww, 0, hh, -dz, 0, M(mix('#8a8474', '#ffd890', 0.25 + k * 0.08)), {})], [], { bias: -2 - k });
     unit(b, [], [], { c: [0, 14.4, 0], post: () => { const a = b.W([0, h + rise + 0.1, -0.1]), lw = inkW(pxmAt(a)) * 1.5; return seg(lineW(a, b.W([0, h + rise + 1.6, -0.1])), lw, '#d8b070') + seg(lineW(b.W([-0.45, h + rise + 1.1, -0.1]), b.W([0.45, h + rise + 1.1, -0.1])), lw, '#d8b070'); } });
     pool(b, 0, -2.5, 3.4, 0.55);
@@ -824,6 +839,13 @@ module.exports = function Town3D(K, cam, EM) {
       return s2; };
     unit(b, [prismN(0, cz, R, n, 0, h, mats.stone2, k => k === FRONT ? [courses(41 + k), angles, string(1.5), corbels, win(0, 4.6, 0.7, 0.7, { shape: 'circle' })]
       : [courses(41 + k), angles, string(1.5), win(0, 1.65, 1.1, 3.6, { shape: 'pointed' }), tracery(1.65, 1.1, 3.6), corbels])], [], {});
+    // a stepped buttress at every angle, standing out radially, so the eight sides read from the yard (from the front
+    // the porch hides one face and the side faces turn away: without them it read as a hexagon); weathered tops
+    for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + Math.PI / n + k * 2 * Math.PI / n, rd = [Math.cos(a), Math.sin(a)], tg = [-Math.sin(a), Math.cos(a)], at = (r0, t0, y) => [rd[0] * r0 + tg[0] * t0, y, cz + rd[1] * r0 + tg[1] * t0];
+      const stage = (r0, r1, hw, y0, y1, yTop, sd) => { const q = [at(r0, -hw, y0), at(r1, -hw, y0), at(r1, hw, y0), at(r0, hw, y0)], u = [at(r0, -hw, yTop), at(r1, -hw, y1), at(r1, hw, y1), at(r0, hw, yTop)];
+        const bm = mats.stone2, edge = x => { let s2 = ''; for (const sg of [-1, 1]) for (let j = 0; j * 0.4 < x.vmax; j++) { const L = j % 2 ? 0.14 : 0.24, u0 = sg > 0 ? x.umax - L : x.umin, qq = x.proj([[u0, j * 0.4 + 0.02], [u0 + L, j * 0.4 + 0.02], [u0 + L, j * 0.4 + 0.38], [u0, j * 0.4 + 0.38]], 0.004); if (qq) s2 += `<path d="${P2(qq)}" fill="${mix('#9a9480', '#c8bca0', ((j * 3 + sd) % 5) / 6)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; } return s2; };
+        return solid([F([q[1], q[2], u[2], u[1]], bm, [courses(sd), edge]), F([q[0], q[1], u[1], u[0]], bm, [courses(sd + 1), edge]), F([q[2], q[3], u[3], u[2]], bm, [courses(sd + 2), edge]), F([u[0], u[1], u[2], u[3]], M('#8a8474'), [])]); };
+      unit(b, [stage(R - 0.15, R + 0.65, 0.26, 0, 2.4, 2.75, 400 + k * 7), stage(R - 0.15, R + 0.38, 0.22, 2.75, 4.9, 5.2, 460 + k * 7)], [], { bias: -0.05, c: [rd[0] * (R + 0.4), 2, cz + rd[1] * (R + 0.4)] }); }
     // the spire: slate, hip rolls of lead down its eight edges, a gilt cross on top
     unit(b, [pyramidN(0, cz, R + 0.45, n, h, 6.2, mats.slate)], [], { bias: -0.01, post: () => { let s2 = ''; const ap = b.W([0, h + 6.2, cz]);
       // (only the hips between two faces at least one of which faces us: the far ones would show through the slates)
@@ -832,6 +854,7 @@ module.exports = function Town3D(K, cam, EM) {
       const c0 = b.W([0, h + 6.1, cz]), c1 = b.W([0, h + 7.3, cz]), pw = pxmAt(c0); s2 += seg(lineW(c0, c1), Math.max(2, 0.08 * pw), '#d8b070') + seg(lineW(b.W([-0.35, h + 6.9, cz]), b.W([0.35, h + 6.9, cz])), Math.max(2, 0.07 * pw), '#d8b070');
       return s2; } });
     b.units[b.units.length - 1].c = [0, 2, cz];   // the spire goes on after its walls
+    soffit(b, 0, cz, R, R + 0.45, n, h);
     // the porch: a gabled stone vestibule on the front, its pointed door in three moulded orders, the door open on the
     // chapter beyond, the banners of the house either side, notices pinned by the door, a stone bench inside each side
     const PW = 1.45, PD = 1.9, PH = 3.7, PR = 1.5;
@@ -1088,5 +1111,5 @@ module.exports = function Town3D(K, cam, EM) {
     const q = projW(hull(pts).map(([x, z]) => [x, 0.02, z]));
     return q ? `<g filter="${K.blur(3.5)}"><path d="${P2(q)}" fill="#03040a" opacity="0.4"/></g>` : '';   // soft-edged: the moon is not a point
   }
-  return { nameBoard, pyramidN, mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
+  return { soffit, nameBoard, pyramidN, mottle, wash, drawFace, faceCtx, halo, opening, band, roofLines, stains, grime, foot, avg, ybox, B, ptW, toC, camW, projW, lineW, seg, pxmAt, inkW, P2, MOON, shadowOf, mats, unit, box, prismN, slab, Building, sign, pool, F, solid, win, door, courses, timber, emblem };
 };
