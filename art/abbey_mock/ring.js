@@ -49,6 +49,18 @@ function keeperImg(key) { if (!(key in KEEPER_PNG)) { const f = path.join(__dirn
 const r0 = rng(4242);
 const STARS = Array.from({ length: 320 }, () => [r0() * Math.PI * 2, 0.06 + Math.pow(r0(), 0.8) * 1.1, 0.5 + r0() * 1.1, 0.3 + r0() * 0.6]);
 const CLOUDS = Array.from({ length: 16 }, () => [r0() * Math.PI * 2, 0.05 + r0() * 0.28, 0.12 + r0() * 0.22, r0()]);
+// a fuller night (Cole, 2026-12-05: more stars and cloud): fine star dust, a few bright stars with a glint, and banks of
+// cloud lit silver along their tops by the moon; kept under the panorama's top (the shader carries the sky on above it)
+const r1 = rng(5151);
+const DUST = Array.from({ length: 1400 }, () => [r1() * Math.PI * 2, 0.04 + Math.pow(r1(), 0.9) * 0.74, 0.55 + r1() * 0.6, 0.25 + r1() * 0.5, r1()]);
+const BRIGHT = Array.from({ length: 34 }, () => [r1() * Math.PI * 2, 0.1 + r1() * 0.62, 1.4 + r1() * 1.1, r1()]);
+const BANKS = Array.from({ length: 22 }, () => { const az = r1() * Math.PI * 2, el = 0.08 + Math.pow(r1(), 1.3) * 0.48, len = 0.18 + r1() * 0.4, puffs = [];
+  const n = 5 + Math.floor(len * 16); for (let j = 0; j < n; j++) { const u = j / (n - 1), sw = Math.sin(u * Math.PI); puffs.push([az + len * u + (r1() - 0.5) * 0.025, el + (r1() - 0.4) * 0.02 * sw, 0.01 + sw * (0.012 + r1() * 0.034)]); }
+  // billows heaped on the middle of the bank, so its moonlit top is lumpy rather than one smooth line
+  const m = 2 + Math.floor(r1() * 4); for (let j = 0; j < m; j++) { const u = 0.2 + r1() * 0.6, sw = Math.sin(u * Math.PI); puffs.push([az + len * u, el + 0.02 + r1() * 0.03 * sw, 0.012 + r1() * 0.022 * sw]); }
+  return { az, el, puffs, k: r1() }; });
+// thin high wisps, silvered by the moon
+const WISPS = Array.from({ length: 26 }, () => [r1() * Math.PI * 2, 0.3 + r1() * 0.38, 0.15 + r1() * 0.35, r1()]);
 const TREES = []; while (TREES.length < 70) { const a = r0() * 360, r = 39 + r0() * 70; if (Math.abs(((a - 180 + 540) % 360) - 180) < 7) continue; TREES.push([a, r, 6 + r0() * 6, r0()]); }
 const MONKS = [[-20, 10.6, '#3a3430'], [82, 10.9, '#4a3e30'], [160, 10.4, '#3a3430'], [-155, 11.1, '#5a4a3a']];   // walking the track round the green
 // yews and carts in the gaps between the houses, so the ring reads as one town
@@ -76,8 +88,8 @@ function camera(shot, i) {
   if (shot === 'slice_fly') { const t = i / 71, a = t * t * (3 - 2 * t), d = lerp(0, FLY, a);
     return { cx: d * Math.sin(ALM), cz: d * Math.cos(ALM), E: lerp(2.4, 1.75, a), HZ: lerp(600, 560, a), th: ALM, cloud: 0, t: 25.5 + i / 30, hover: SL[0], fade: Math.max(0, (t - 0.72) / 0.28) }; }
   // the panorama bake (pano.py): 16 narrow views round the middle of the yard, time stopped
-  if (shot === 'mask') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true, mask: true };
-  if (shot === 'pano') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 360, H: 1270, FL: 760, pano: true };
+  if (shot === 'mask') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 440, H: 1270, FL: 760, pano: true, mask: true };
+  if (shot === 'pano') return { cx: 0, cz: 0, E: 2.4, HZ: 735, th: i * Math.PI * 2 / 16, cloud: 0, t: 0, W: 440, H: 1270, FL: 760, pano: true };
   // turn, 14 s: all the way round, to the right, settling on the church again
   const a = ease(i / 419);
   return { cx: 0, cz: 0, E: 2.4, HZ: 600, th: a * Math.PI * 2, cloud: 0, t: 8.7 + i / 30 };
@@ -132,6 +144,24 @@ function frame(shot, i, extra = {}) {
   raw(`<rect width="${W}" height="${H}" fill="${lin(0, HZ - 760, 0, HZ, [[0, '#0a0e20'], [0.6, '#232c48'], [1, '#5e6678']])}"/>`);
   for (const [az, el, r, o] of STARS) { const p = sky(az, el); if (p && p[1] > -5 && p[1] < HZ && p[0] > -5 && p[0] < W + 5) raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="#e8ecf8" opacity="${f1(o)}"/>`); }
   { const p = sky(-28 * D2R, 0.42); if (p) raw(K.glow(p[0], p[1], 150, 150, '#c8d4f0', 0.3) + `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="34" fill="#e8ecf4" stroke="${INK}" stroke-width="2"/><circle cx="${f1(p[0] - 11)}" cy="${f1(p[1] - 8)}" r="8" fill="#c8ccd8" opacity="0.6"/>`); }
+  // star dust and bright stars (the dust tinted a little warm or cool), then the cloud banks over them
+  { let o = ''; for (const [az, el, r, op, tint] of DUST) { const p = sky(az, el); if (p && p[1] > -5 && p[1] < HZ - 20 && p[0] > -5 && p[0] < W + 5) o += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="${tint < 0.2 ? '#f0e0c8' : tint > 0.8 ? '#c8d8ff' : '#e8ecf8'}" opacity="${f1(op)}"/>`; } raw(o); }
+  for (const [az, el, r, tw] of BRIGHT) { const p = sky(az, el); if (!p || p[1] < -10 || p[1] > HZ - 40 || p[0] < -10 || p[0] > W + 10) continue;
+    const L = r * (3.2 + tw * 2.5), c = tw < 0.25 ? '#ffe8c8' : '#e8f0ff';
+    raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r * 4)}" fill="${rad(p[0], p[1], r * 4, [[0, c, 0.35], [1, c, 0]])}"/><path d="M${f1(p[0] - L)} ${f1(p[1])} L${f1(p[0] + L)} ${f1(p[1])} M${f1(p[0])} ${f1(p[1] - L)} L${f1(p[0])} ${f1(p[1] + L)}" stroke="${c}" stroke-width="0.7" opacity="0.55"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="#fbfcff"/>`); }
+  for (const [az, el, len, k] of WISPS) { const pts = []; for (let j = 0; j <= 14; j++) { const p = sky(az + len * j / 14, el + Math.sin(j / 14 * Math.PI * 1.3 + k * 3) * 0.012); if (p) pts.push(p); }
+    if (pts.length > 4) { const near = Math.max(0, 1 - Math.abs(Math.atan2(Math.sin(az + len / 2 + 28 * D2R), Math.cos(az + len / 2 + 28 * D2R))) / 1.3);
+      raw(`<path d="${K.smooth(pts, false, 0.8)}" stroke="${mix('#465070', '#a8b4d0', near)}" stroke-width="${f1(12 + k * 16)}" fill="none" stroke-linecap="round" opacity="${f1(0.12 + near * 0.2)}" filter="${blur(5 + k * 4)}"/>`); } }
+  { const MZ = -28 * D2R;
+    // each puff is an ellipse on the sky itself (traced through sky(), not drawn flat), so a bank lines up where two
+    // of the panorama's views meet
+    const puff = (az, el, rx, ry) => { const q = []; for (let j = 0; j < 18; j++) { const t = j / 18 * Math.PI * 2, p = sky(az + Math.cos(t) * rx, el + Math.sin(t) * ry); if (!p) return ''; q.push(p); } return `<path d="${K.smooth(q, true, 0.8)}"/>`; };
+    for (const B of BANKS) { if (!B.puffs.some(([az, el]) => sky(az, el))) continue;
+      const dm = Math.abs(Math.atan2(Math.sin(B.az + 0.15 - MZ), Math.cos(B.az + 0.15 - MZ))), near = Math.max(0, 1 - dm / 1.2);
+      const lit = mix('#4a5470', '#b8c2dc', 0.25 + near * 0.75), body = mix('#1c2236', '#2e3650', B.k), under = '#141828';
+      let rim = '', bod = '', und = '';
+      for (const [az, el, rr] of B.puffs) { rim += puff(az, el + rr * 0.22, rr * 1.5, rr); bod += puff(az, el, rr * 1.5, rr * 0.92); und += puff(az, el - rr * 0.35, rr * 1.6, rr * 0.55); }
+      raw(`<g opacity="${f1(0.72 + B.k * 0.2)}"><g fill="${lit}" filter="${blur(1.8)}">${rim}</g><g fill="${body}" filter="${blur(2.2)}">${bod}</g><g fill="${under}" opacity="0.6" filter="${blur(4)}">${und}</g></g>`); } }
   for (const [az, el, len, k] of CLOUDS) { const pts = []; for (let j = 0; j <= 10; j++) { const p = sky(az + len * j / 10, el + Math.sin(j / 10 * Math.PI) * 0.025); if (p) pts.push(p); }
     if (pts.length > 3) raw(`<path d="${K.smooth(pts, false, 0.8)}" stroke="${mix('#3a4460', '#7a8298', k)}" stroke-width="${f1(10 + k * 18)}" fill="none" stroke-linecap="round" opacity="0.55"/>`); }
   // bats over the wall, flitting

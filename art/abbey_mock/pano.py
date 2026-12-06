@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARTY = os.path.join(HERE, "..", "party")
-N, VW, VH, VHZ, FL0 = 16, 360, 1270, 735, 760.0
+N, VW, VH, VHZ, FL0 = 16, 440, 1270, 735, 760.0   # views wider than their 22.5-degree slice, so soft edges (blurred cloud) are never cut at a seam
 
 
 def bilinear(img, x, y):
