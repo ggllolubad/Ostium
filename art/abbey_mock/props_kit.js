@@ -605,6 +605,51 @@ function barrel(seed, set) {
   return s;
 }
 
+
+// a traveller seated at the guesthouse table, side on, facing the table (dir): cloaked, a hood up or thrown back (face,
+// hair, beard), the near arm forward on the board with a cup (kind 0, 2) or folded (1), or slumped asleep on the
+// arms (3); boots on the floor, the cloak spreading on the bench. Anchor: the floor under the seat; seat 0.46, board 0.76
+const CLOAKS = ['#4a5a3a', '#6a3a2a', '#3a3e4e', '#5a4a32', '#4a3a4a', '#3a4a4a'];
+function traveller(seed, set, dir) {
+  const s = sprite(seed, set, 1.1, 1.6, dir), { f, P, pp, r } = s, kind = seed % 4, col = CLOAKS[seed % CLOAKS.length], dk = mix(col, '#0a0806', 0.5), lt = mix(col, '#ffd8a8', 0.25);
+  const skin = ['#c89474', '#b07a5e', '#d8a888', '#9a6448'][seed % 4], hair = ['#3a2a1e', '#6a5a4a', '#2a2018', '#8a6a3a'][(seed >> 1) % 4], hoodUp = seed % 3 !== 1;
+  const look = (c, o = {}) => Object.assign({ fill: c, tex: s.T('weave'), texOp: 0.45, shade: 0.45, inkW: 1.4, inkHeavy: 2.8 }, o);
+  const slump = kind === 3;
+  // legs, far then near: thigh along the bench, shin down, boot
+  for (const [dx, c, lc] of [[-0.025, '#241a12', mix(col, '#0a0806', 0.7)], [0.03, '#3a2a1c', mix(col, '#0a0806', 0.5)]]) {
+    f.part(K.chain(pp([[-0.08 + dx, 0.48], [0.22 + dx, 0.48], [0.25 + dx, 0.12]]), [0.15, 0.13, 0.1].map(w => w * s.ppm), { steps: 6 }), look(lc, { tex: s.T('mottle'), cast: false }));
+    f.part(pp([[0.18 + dx, 0], [0.38 + dx, 0, 1], [0.37 + dx, 0.05], [0.31 + dx, 0.08], [0.3 + dx, 0.15], [0.2 + dx, 0.15]]), { fill: c, shade: 0.45, hi: 0.15, inkW: 1.2, inkHeavy: 2, cast: false }); }
+  // the torso and the cloak hanging from the shoulders down the back to the bench; a slumped sleeper leans to the board
+  const sh = slump ? [0.16, 0.98] : [0.02, 1.13], back = slump ? [[-0.06, 1.02], [-0.18, 0.75], [-0.22, 0.48]] : [[-0.14, 1.12], [-0.2, 0.82], [-0.21, 0.5]];
+  const body = [[sh[0] - 0.1, sh[1] + 0.02], [sh[0] + 0.1, sh[1] + 0.01], [sh[0] + 0.15, sh[1] - 0.18], slump ? [0.26, 0.72] : [0.15, 0.82], [0.17, 0.6], [0.2, 0.49], [-0.02, 0.44], [-0.2, 0.4], [-0.23, 0.44], ...back.slice().reverse()];
+  f.part(pp(body), look(col));
+  for (let k = 0; k < 3; k++) f.stroke(pp([[sh[0] - 0.05 + k * 0.04, sh[1] - 0.06], [-0.12 + k * 0.05, 0.7], [-0.2 + k * 0.04, 0.36]]), 2.6, dk, { op: 0.5 });
+  f.stroke(pp([[sh[0] + 0.06, sh[1] - 0.04], [sh[0] + 0.12, sh[1] - 0.2], [0.15, 0.66]]), 2.4, lt, { op: 0.45 });
+  // the near arm: forward onto the board; the sleeper's arms folded under his head
+  const hand = slump ? [0.44, 0.82] : kind === 1 ? [0.32, 0.8] : [0.46, 0.83];
+  f.part(K.chain(pp([[sh[0] + 0.02, sh[1] - 0.06], slump ? [0.26, 0.85] : [sh[0] + 0.1, 0.88], hand]), [0.13, 0.11, 0.09].map(w => w * s.ppm), { steps: 6 }), look(mix(col, '#000', 0.12), { cast: true }));
+  f.part(ell(P(hand[0] + 0.035, hand[1] - 0.005), 0.045 * s.ppm, 0.035 * s.ppm, 0, 10), { fill: skin, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: false });
+  if (kind === 0 || kind === 2) { const c = [hand[0] + 0.07, hand[1] + 0.01]; f.part(pp([[c[0] - 0.035, c[1]], [c[0] + 0.035, c[1]], [c[0] + 0.03, c[1] + 0.1], [c[0] - 0.03, c[1] + 0.1]]), { fill: kind ? '#8a8a84' : '#6a5a44', shade: 0.45, inkW: 1.1, inkHeavy: 1.6, cast: false, sharp: true }); }
+  // the head in profile, facing the table: skin, the nose and brow, an eye, a beard on some, hair
+  const hd = slump ? [0.36, 0.95] : [sh[0] + 0.05, sh[1] + 0.16], ang = slump ? 0.9 : 0, H = (x, y) => { const c = Math.cos(ang), sn = Math.sin(ang); return [hd[0] + x * c + y * sn, hd[1] - x * sn + y * c]; };
+  const face = [H(-0.08, -0.09), H(0.05, -0.1), H(0.09, -0.04), H(0.1, -0.01), H(0.125, 0.02), H(0.1, 0.04), H(0.1, 0.09), H(0.04, 0.13), H(-0.06, 0.12), H(-0.1, 0.03)];
+  f.part(pp(face), { fill: skin, shade: 0.45, inkW: 1.3, inkHeavy: 2, cast: false, tex: s.T('mottle'), texOp: 0.4 });
+  if (!slump) { f.flat(ell(P(...H(0.06, 0.04)), 2.2, 1.6, 0, 6), '#0a0806'); f.line(pp([H(0.035, 0.065), H(0.085, 0.07)]), 1.3, mix(skin, '#000', 0.5)); }
+  if (seed % 2 === 0) f.part(pp([H(-0.04, -0.06), H(0.05, -0.1), H(0.1, -0.05), H(0.09, -0.02), H(0.02, -0.03), H(-0.04, 0.0)]), { fill: mix(hair, '#8a8a84', (seed % 5) * 0.12), shade: 0.4, inkW: 1, inkHeavy: 1.4, cast: false });   // a beard
+  if (hoodUp) {
+    // the hood over the back and top of the head, its rim curving down in front of the brow; the upper face in its shadow
+    const hood = [H(-0.16, -0.12), H(-0.17, 0.06), H(-0.09, 0.17, 1), H(0.05, 0.18), H(0.12, 0.12), H(0.09, 0.1), H(0.02, 0.12), H(-0.04, 0.06), H(-0.05, -0.06), H(-0.02, -0.14)];
+    f.part(pp(hood), look(mix(col, '#000', 0.1), { cast: false }));
+    f.flat(pp([H(0.02, 0.1), H(0.11, 0.1), H(0.11, 0.03), H(0.03, 0.04)]), '#0a0806', { op: 0.55 });
+    f.line(pp([H(0.11, 0.115), H(0.03, 0.125), H(-0.04, 0.07)]), 1.6, lt, { op: 0.7 });
+  } else {
+    f.part(pp([H(-0.1, 0.0), H(-0.11, 0.08), H(-0.04, 0.14, 1), H(0.06, 0.14), H(0.1, 0.1), H(0.03, 0.1), H(-0.03, 0.06), H(-0.05, -0.02)]), { fill: hair, shade: 0.4, inkW: 1.1, inkHeavy: 1.6, cast: false });
+    f.part(pp([[sh[0] - 0.13, sh[1] + 0.0], [sh[0] + 0.08, sh[1] + 0.02], [sh[0] + 0.06, sh[1] + 0.09], [sh[0] - 0.14, sh[1] + 0.07]]), look(mix(col, '#000', 0.15), { cast: false }));   // the hood lying back
+  }
+  return s;
+}
+const INK_K = '#14100c';
+
 // ------------------------------------------------------------------------------------------------- BAKE LIST
 const KINDS = {
   sack: { n: 8, fn: sack, sets: ['yard', 'room'] }, barrel: { n: 10, fn: barrel, sets: ['yard', 'room'] }, basket: { n: 8, fn: basket, sets: ['yard', 'room'] },
@@ -617,6 +662,7 @@ const KINDS = {
   crow: { anim: true, n: 1, frames: 2, fn: crow, sets: ['yard'] },
   mule: { anim: true, n: 1, frames: 2, fn: mule, sets: ['yard'] },
   monk: { anim: true, n: 4, frames: 2, fn: monk, sets: ['yard'] },
+  traveller: { anim: true, n: 8, frames: 1, fn: (seed, set, dir) => traveller(seed, set, dir), sets: ['room'] },
   anvil: { anim: true, n: 1, frames: 2, fn: anvil, sets: ['room', 'yard'] },
 };
 function bake(dir) {

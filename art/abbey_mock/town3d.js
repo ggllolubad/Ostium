@@ -442,6 +442,30 @@ module.exports = function Town3D(K, cam, EM) {
     { const lp = P(0, 1.9, off * 0.5); if (lp) { const R = 1.4 * pm; s += `<circle cx="${f1(lp[0])}" cy="${f1(lp[1])}" r="${f1(R)}" fill="${rad(lp[0], lp[1], R, [[0, '#ffc070', 0.45], [1, '#ffc070', 0]])}"/><rect x="${f1(lp[0] - 0.07 * pm)}" y="${f1(lp[1] - 0.09 * pm)}" width="${f1(0.14 * pm)}" height="${f1(0.18 * pm)}" fill="#ffe0a0" stroke="#2a2a30" stroke-width="${f1(x.lw * 1.4)}"/>` + x.line(0, 1.99, 0, 2.6, off * 0.5, x.lw, '#2a2a30'); } }
     return s;
   };
+
+  // the guesthouse through its door: the common room going back in layers: the reveal's sides, the beams of the
+  // ceiling overhead receding, the long table's end with a bench and a traveller sitting at it, a candle, the hearth
+  // glowing on the back wall, the fire's light on the floor
+  const guestInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm, U = u => u - 1.0 + 1.0;   // u: the room's own x
+    const hc = P(0.2, 0.7, off * 0.97); if (hc) { const R = 2.6 * pm; s += `<circle cx="${f1(hc[0])}" cy="${f1(hc[1])}" r="${f1(R)}" fill="${rad(hc[0], hc[1], R, [[0, '#ff9a40', 0.6], [0.35, '#c86a30', 0.25], [1, '#c86a30', 0]])}"/>`; }
+    for (const [u, lit] of [[-1.55, 0.2], [-0.45, 0.5]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.12), x.Wp(u, 2.2, off * 0.12), x.Wp(u, 2.2, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#3a3228', '#ffb060', lit * 0.4)], [1, mix('#4a4236', '#ffb060', lit * 0.5)]])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; } }
+    // the hearth: its stone jambs and lintel, the fire in it, a pot hanging
+    const hj = x.proj([[-0.6, 0], [1.0, 0], [1.0, 1.5], [-0.6, 1.5]], off * 0.98); if (hj) s += `<path d="${P2(hj)}" fill="#4a4038" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    const hm = x.proj([[-0.35, 0], [0.75, 0], [0.75, 1.1], [-0.35, 1.1]], off * 0.985); if (hm) { const [a, b2] = ybox(hm); s += `<path d="${P2(hm)}" fill="${lin(0, a, 0, b2, [[0, '#1a0e08'], [0.6, '#a84a1a'], [1, '#ffb050']])}" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; }
+    const r = rng(5); for (let k = 0; k < 6; k++) { const u = -0.2 + k * 0.17, b0 = P(u, 0.12, off * 0.985), t0 = P(u + (r() - 0.5) * 0.08, 0.4 + r() * 0.3, off * 0.985); if (b0 && t0) { const w = 0.07 * pm; s += `<path d="M${f1(b0[0] - w)} ${f1(b0[1])} Q${f1(b0[0])} ${f1((b0[1] + t0[1]) / 2)} ${f1(t0[0])} ${f1(t0[1])} Q${f1(b0[0] + w * 0.4)} ${f1((b0[1] + t0[1]) / 2)} ${f1(b0[0] + w)} ${f1(b0[1])} Z" fill="${k % 2 ? '#ffd070' : '#ff8a30'}"/>`; } }
+    { const pc = P(0.2, 0.62, off * 0.98); if (pc) { const R = 0.2 * pm; s += `<path d="M${f1(pc[0] - R)} ${f1(pc[1] - R * 0.5)} Q${f1(pc[0])} ${f1(pc[1] + R * 1.2)} ${f1(pc[0] + R)} ${f1(pc[1] - R * 0.5)} Z" fill="#1a1a20" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(0.2, 0.55, 0.2, 1.1, off * 0.98, x.lw * 1.2, '#1a1a20'); } }
+    // the ceiling's joists coming toward us
+    for (let k = 0; k < 6; k++) { const o = off * (0.15 + k * 0.16); s += x.line(-2.2, 2.25, 1.5, 2.25, o, Math.max(1.5, 0.1 * pm * (1 - k * 0.12)), '#24180f'); }
+    // the long table's end and its bench, a traveller sitting at it in a hooded cloak, a candle, a cup
+    const tb = x.proj([[-1.2, 0.75], [-0.05, 0.75], [-0.05, 0.82], [-1.2, 0.82]], off * 0.45), tl = x.proj([[-1.1, 0], [-1.02, 0], [-1.02, 0.75], [-1.1, 0.75]], off * 0.45), tr = x.proj([[-0.22, 0], [-0.14, 0], [-0.14, 0.75], [-0.22, 0.75]], off * 0.45);
+    for (const q of [tl, tr]) if (q) s += `<path d="${P2(q)}" fill="#3a2818" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`;
+    { const tv = P(-1.35, 0.45, off * 0.55); if (tv) { const R = 0.23 * pm; s += `<path d="M${f1(tv[0] - R)} ${f1(tv[1] + R * 1.3)} Q${f1(tv[0] - R * 1.1)} ${f1(tv[1] - R)} ${f1(tv[0])} ${f1(tv[1] - R * 2.6)} Q${f1(tv[0] + R * 1.1)} ${f1(tv[1] - R)} ${f1(tv[0] + R)} ${f1(tv[1] + R * 1.3)} Z" fill="#3a3a2e" stroke="${INK}" stroke-width="${f1(x.lw)}"/><path d="M${f1(tv[0] - R * 0.35)} ${f1(tv[1] - R * 1.6)} Q${f1(tv[0])} ${f1(tv[1] - R * 2.2)} ${f1(tv[0] + R * 0.35)} ${f1(tv[1] - R * 1.6)} Z" fill="#0a0806"/>` + x.line(-1.35, 0.45, -0.95, 0.8, off * 0.55, Math.max(1, 0.05 * pm), '#ffb060', 0.5); } }
+    if (tb) s += `<path d="${P2(tb)}" fill="#6a4a2e" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` + x.line(-1.2, 0.82, -0.05, 0.82, off * 0.45, x.lw * 1.2, '#ffc078', 0.6);
+    { const c = P(-0.55, 0.95, off * 0.45); if (c) { const R = 0.35 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.6], [1, '#ffd890', 0]])}"/>` + x.line(-0.55, 0.82, -0.55, 0.93, off * 0.45, Math.max(1, 0.03 * pm), '#f0e6d0'); } }
+    { const g = P(-0.4, 0.02, off * 0.6); if (g) { const R = 1.6 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g[0], g[1], R, [[0, '#ff9a40', 0.3], [1, '#ff9a40', 0]])}"/>`; } }
+    return s;
+  };
   // a doorway: the reveal, the lit room behind it, the leaves swung open into the room (or one shut leaf)
   const door = (u, w, h, o = {}) => x => {
     const shape = o.shape || 'round', open = o.open !== false, out = opening(u, 0, w, h, shape), q = x.proj(out, 0);
@@ -456,7 +480,7 @@ module.exports = function Town3D(K, cam, EM) {
     const hs = shape === 'rect' ? h : h - w * (shape === 'pointed' ? 0.8 : 0.5);
     const leaves = open ? (o.leaves ?? 1) : 0;
     for (let k = 0; k < leaves; k++) {   // hinged at the jamb, swung 70 degrees into the room
-      const sg = k === 0 ? 1 : -1, uh = u - sg * w / 2, lw_ = w / (o.leaves || 1), a = (o.swing || 70) * D2R;
+      const sg = (k === 0 ? 1 : -1) * (o.hinge === 'right' ? -1 : 1), uh = u - sg * w / 2, lw_ = w / (o.leaves || 1), a = (o.swing || 70) * D2R;
       const fu = uh + sg * lw_ * Math.cos(a), fo = -0.1 - lw_ * Math.sin(a);
       const pts = [x.Wp(uh, 0, -0.1), x.Wp(uh, hs, -0.1), x.Wp(fu, hs, fo), x.Wp(fu, 0, fo)], lq = projW(pts);
       if (lq && o.plank) { const lp = (t, v) => x.Wp(uh + sg * lw_ * Math.cos(a) * t, v, -0.1 - lw_ * Math.sin(a) * t), [ya, yb] = ybox(lq);
@@ -569,14 +593,23 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.guesthouse = (az, r, yaw = 0) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
     const b = Building(az, r, 51, yaw), w = 3.2, d = 8, j = 0.45;
-    unit(b, [box(-w, w, 0, 2.7, 0, d, mats.stone, { front: [courses(51), door(-1.0, 1.1, 2.2, { shape: 'rect' }), win(1.7, 0.9, 0.9, 1.1, { shape: 'rect' })], left: [courses(52)], right: [courses(53), win(-1.5, 0.9, 0.8, 1.0, { shape: 'rect' })], back: [courses(54)] }),
+    unit(b, [box(-w, w, 0, 2.7, 0, d, mats.stone, { front: [courses(51), door(-1.0, 1.1, 2.2, { shape: 'rect', leaves: 1, hinge: 'right', swing: 85, plank: true, depth: 8, fire: 'forge', inner: guestInside }), win(1.7, 0.9, 0.9, 1.1, { shape: 'rect' })], left: [courses(52)], right: [courses(53), win(-1.5, 0.9, 0.8, 1.0, { shape: 'rect' })], back: [courses(54)] }),
       house(-w - 0.15, w + 0.15, 2.7, 8.2, 3.6, -j, d, mats.plaster, { bottom: true, front: [timber([-3.3, -1.1, 1.1, 3.3], [2.95, 5.55, 8.0], [[-3.3, 3.0, -1.1, 5.5], [3.3, 3.0, 1.1, 5.5]]), ...[-2.2, 0, 2.2].flatMap(u => [win(u, 0.9, 0.8, 1.1, { shape: 'rect', lit: u !== 2.2 }), win(u, 3.5, 0.8, 1.1, { shape: 'rect' })]), win(0, 6.2, 0.7, 0.9)],
         left: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(-1.2, 1, 0.7, 1, { shape: 'rect' })], right: [timber([0.5, 3, 5.5, 8], [2.95, 5.55]), win(1.2, 1, 0.7, 1, { shape: 'rect' }), win(-1.2, 3.6, 0.7, 1, { shape: 'rect' })], back: [timber([-2, 0, 2], [2.95, 5.55])] })],
       roof(-w - 0.15, w + 0.15, 8.2, 3.6, -j, d, mats.tile));
     unit(b, [box(-1.95, -1.83, 0, 2.4, -1.0, -0.88, mats.timber, {}), box(-0.17, -0.05, 0, 2.4, -1.0, -0.88, mats.timber, {})], [slab([[-2.15, 2.35, -1.15], [0.15, 2.35, -1.15], [0.15, 2.75, 0], [-2.15, 2.75, 0]], mats.tile)], { bias: -0.3 });
     sign(b, w - 0.2, 3.7, 'bed');
     pool(b, -1, -1.6, 2.2, 0.4);
-    return { b, top: 12.2, door: [-1, -1.5] };
+    // the chimney up the back gable from the hall's hearth (interior_guesthouse.js), smoke going up
+    unit(b, [box(-0.55, 0.55, 0, 12.6, d - 0.1, d + 0.6, mats.stone2, { front: [courses(55)], left: [courses(56)], right: [courses(57)], back: [courses(58)] })], [], { bias: 0.5, post: smokeAt(b, [0, 12.8, d + 0.25], false) });
+    // a bench under the window, travellers' things left by it: a pack, a staff, a shield; a horse-trough, a mounting block
+    unit(b, [box(0.9, 2.6, 0.42, 0.5, -0.55, -0.2, mats.wood, {}), box(0.95, 1.05, 0, 0.42, -0.5, -0.25, mats.wood, {}), box(2.45, 2.55, 0, 0.42, -0.5, -0.25, mats.wood, {})], [], { bias: -0.4 });
+    unit(b, [box(2.75, 3.25, 0, 0.5, -1.3, -0.8, M('#6a6258'), { front: [courses(59, 0.25)], top: [courses(60, 0.25)] })], [], { bias: -0.3 });
+    unit(b, [], [], { c: [2.2, 0.8, -0.3], bias: -0.5, post: () => { const a = b.W([2.25, 0, -0.15]), c = b.W([2.05, 1.7, -0.08]), pw = pxmAt(a); let s2 = seg(lineW(a, c), Math.max(1.5, 0.035 * pw), '#5a3e26');
+      const sc = ptW(b.W([1.45, 0.55, -0.1])); if (sc) { const R = 0.32 * pw; s2 += `<ellipse cx="${f1(sc[0])}" cy="${f1(sc[1])}" rx="${f1(R * 0.8)}" ry="${f1(R)}" fill="#2e4a6a" stroke="${INK}" stroke-width="${f1(inkW(pw) * 1.4)}"/><path d="M${f1(sc[0])} ${f1(sc[1] - R)} L${f1(sc[0])} ${f1(sc[1] + R)} M${f1(sc[0] - R * 0.8)} ${f1(sc[1])} L${f1(sc[0] + R * 0.8)} ${f1(sc[1])}" stroke="#d8c8a0" stroke-width="${f1(R * 0.15)}"/><circle cx="${f1(sc[0])}" cy="${f1(sc[1])}" r="${f1(R * 0.18)}" fill="#6a6a74" stroke="${INK}" stroke-width="1"/>`; }
+      return s2; } });
+    const extras = [['sack', [1.9, 0.5, -0.38], 1, 5], ['sack', [-2.8, 0, -0.6], 1, 3], ['barrel', [-2.7, 0, -1.3], 1, 0], ['hen', [-2.0, 0, -2.7], 1, '#5a3a24'], ['cat', [3.0, 0.5, -1.05], -1]];
+    return { b, top: 12.2, door: [-1, -1.5], extras, keeper: { key: 'hosteller', at: [0.55, 0, -1.55] } };
   };
   B.infirmarium = (az, r, yaw = 0) => {   // the long ward, gable to the yard (the hall inside runs away from the door to its altar): whitewashed, a hooded door, lancets down the right side between buttresses, herb beds
     const b = Building(az, r, 61, yaw), w = 3.5, h = 3.4, rise = 2.4, d = 12.1;

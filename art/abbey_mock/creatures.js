@@ -109,6 +109,7 @@ const SPRITE = {
   cat: (p, s, t, dir) => spr([`cat_${LIGHT}_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 3.1) > 0.6 ? 1 : 0}`], p, s, { shadow: 0.16 }),
   crow: (p, s, t, dir) => spr([`crow_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.6 + p[1]) > 0.85 ? 1 : 0}`], p, s, { shadow: 0.1, shOp: 0.3 }),
   anvil: (p, s, t, dir, k, seed) => spr([`anvil_${LIGHT}_0_${dir > 0 ? 'r' : 'l'}_${k ? 1 : 0}`], p, s, { shadow: 0.42 }),
+  traveller: (p, s, t, dir, k, seed) => spr([`traveller_room_${md(seed, 8)}_${dir > 0 ? 'r' : 'l'}_0`], p, s, { shadow: 0.35, shOp: 0.4 }),
   monk: (p, s, t, dir, k, seed) => spr([`monk_yard_${md(seed, 4)}_${dir > 0 ? 'r' : 'l'}_${Math.floor(t * 2.2 + seed) % 2}`], p, s, { shadow: 0.3 }),
   mule: (p, s, t, dir) => spr([`mule_yard_0_${dir > 0 ? 'r' : 'l'}_${Math.sin(t * 0.9) > 0.7 ? 1 : 0}`], p, s, { shadow: 0.9 }),
 };
@@ -271,7 +272,7 @@ function yew(p, s, t, dir = 1, k = 0, seed = 1) {
   return o;
 }
 
-const FLAT = { barrel: () => '', anvil: () => '', oak: () => '', herb: () => '', monk: () => '', yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
+const FLAT = { traveller: () => '', barrel: () => '', anvil: () => '', oak: () => '', herb: () => '', monk: () => '', yew, mule, cat, hen, crow, sack, basket, onions, jar, bottle, cheese, candles, roll, hanging };
 const OUT = { bind };
 for (const [k, fn] of Object.entries(FLAT)) OUT[k] = (...a) => (SPRITE[k] && SPRITE[k](...a)) || fn(...a);
 module.exports = OUT;
