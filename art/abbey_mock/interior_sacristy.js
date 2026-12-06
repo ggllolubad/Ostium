@@ -13,7 +13,7 @@ const path = require('path');
 const Room = require('./room');
 const img64 = f => fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null;
 const IDE = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_ide_room/check.png'));
-const LAMP = [0.45, 2.55, 5.6];
+const LAMP = [-0.85, 3.0, 5.7];
 
 const R = Room({ seed: 6161, RX: 2.2, RZ: 7.0, RH: 5.0, cam: { z: 0.7, HZ: 520, E: 1.62 },
   lamps: cam => { const fl = 1 + 0.05 * Math.sin(cam.t * 5.7) + 0.03 * Math.sin(cam.t * 9.3); return [{ p: [0.45, 1.35, 6.6], k: 1.2 * fl }, { p: LAMP, k: 0.45 }, { p: [1.55, 1.0, 4.0], k: 0.7 * fl }]; },
@@ -48,36 +48,94 @@ const R = Room({ seed: 6161, RX: 2.2, RZ: 7.0, RH: 5.0, cam: { z: 0.7, HZ: 520, 
     for (const z of [1.8, 4.0, 6.3]) unit(b, [box(-RX, RX, RH - 0.25, RH, z - 0.12, z + 0.12, dark, { front: [x => x.line(x.umin, 0.08, x.umax, 0.1, 0.005, x.lw * 0.6, '#140c08')] }), box(-0.09, 0.09, RH, RR - 0.05, z - 0.09, z + 0.09, dark, {})], [], { bias: 30, c: [0, RH, z] });
 
     // ---- the far wall: the aumbry let into it, grille open; the credence below with frontal and cloth; a painted rood over
-    const AX0 = -0.35, AX1 = 1.25, AY0 = 1.55, AY1 = 2.75;
-    items.push({ d: dist([0.45, 2.1, RZ - 0.05]) + 0.3, draw: () => { let o = '';
-      o += quad([[AX0 - 0.1, AY0 - 0.1, RZ - 0.01], [AX1 + 0.1, AY0 - 0.1, RZ - 0.01], [AX1 + 0.1, AY1 + 0.1, RZ - 0.01], [AX0 - 0.1, AY1 + 0.1, RZ - 0.01]], '#8a7a68', 1.6);   // the dressed surround
-      o += quad([[AX0, AY0, RZ - 0.02], [AX1, AY0, RZ - 0.02], [AX1, AY1, RZ - 0.02], [AX0, AY1, RZ - 0.02]], '#120806', 1.4);
-      o += quad([[AX0, AY0, RZ - 0.02], [AX0, AY0, RZ - 0.4], [AX0, AY1, RZ - 0.4], [AX0, AY1, RZ - 0.02]], '#2a1814', 1);   // its left reveal, lit
-      // the reliquaries: a gilt house-shrine, an arm in silver, a crystal on a foot with a bone in it, a casket
-      const sh = [0.0, AY0 + 0.01, RZ - 0.25], s1 = P(sh), w1 = pm(sh); if (s1) { const a = 0.22 * w1, h = 0.2 * w1;
-        o += `<path d="M${f1(s1[0] - a)} ${f1(s1[1])} L${f1(s1[0] + a)} ${f1(s1[1])} L${f1(s1[0] + a)} ${f1(s1[1] - h)} L${f1(s1[0])} ${f1(s1[1] - h * 1.7)} L${f1(s1[0] - a)} ${f1(s1[1] - h)} Z" fill="#c8982a" stroke="${INK}" stroke-width="1.4"/><path d="M${f1(s1[0] - a)} ${f1(s1[1] - h)} L${f1(s1[0] + a)} ${f1(s1[1] - h)}" stroke="#ffe080" stroke-width="1.2"/>`;
-        for (const dx of [-0.5, 0, 0.5]) o += `<circle cx="${f1(s1[0] + dx * a)}" cy="${f1(s1[1] - h * 0.5)}" r="${f1(0.02 * w1)}" fill="${['#b02020', '#2040b0', '#20a040'][dx + 0.5 | 0] || '#b02020'}"/>`; }
-      const arm = [0.55, AY0 + 0.01, RZ - 0.25], s2 = P(arm), w2 = pm(arm); if (s2) o += `<path d="M${f1(s2[0] - 0.05 * w2)} ${f1(s2[1])} L${f1(s2[0] + 0.05 * w2)} ${f1(s2[1])} L${f1(s2[0] + 0.04 * w2)} ${f1(s2[1] - 0.42 * w2)} L${f1(s2[0] + 0.07 * w2)} ${f1(s2[1] - 0.5 * w2)} L${f1(s2[0] - 0.02 * w2)} ${f1(s2[1] - 0.55 * w2)} L${f1(s2[0] - 0.04 * w2)} ${f1(s2[1] - 0.42 * w2)} Z" fill="#b8b8c4" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(s2[0] - 0.02 * w2)} ${f1(s2[1] - 0.05 * w2)} L${f1(s2[0] - 0.02 * w2)} ${f1(s2[1] - 0.4 * w2)}" stroke="#f0f0ff" stroke-width="1.2" opacity="0.7"/>`;
-      const cry = [0.95, AY0 + 0.01, RZ - 0.25], s3 = P(cry), w3 = pm(cry); if (s3) o += `<path d="M${f1(s3[0] - 0.06 * w3)} ${f1(s3[1])} L${f1(s3[0] + 0.06 * w3)} ${f1(s3[1])} L${f1(s3[0])} ${f1(s3[1] - 0.12 * w3)} Z" fill="#c8982a" stroke="${INK}" stroke-width="1.1"/><ellipse cx="${f1(s3[0])}" cy="${f1(s3[1] - 0.22 * w3)}" rx="${f1(0.06 * w3)}" ry="${f1(0.11 * w3)}" fill="#9ab0c8" opacity="0.7" stroke="${INK}" stroke-width="1.1"/><path d="M${f1(s3[0])} ${f1(s3[1] - 0.15 * w3)} l0 ${f1(-0.14 * w3)}" stroke="#e8dcc0" stroke-width="${f1(0.02 * w3)}" stroke-linecap="round"/>`;
+    const AX0 = -0.45, AX1 = 1.15, AY0 = 1.45, AY1 = 2.95, AYS = 2.2;
+    // reliquary drawing: 2D on the back wall's plane at an anchor, in metres (dx right, dy up), so pixel scale is right
+    const GOLD = (a, b2) => lin(0, a, 0, b2, [[0, '#ffe88a'], [0.45, '#d8a83a'], [1, '#6a4a14']]), SILV = (a, b2) => lin(0, a, 0, b2, [[0, '#f4f6fc'], [0.5, '#a8acb8'], [1, '#4a4e58']]);
+    const rel = (x, y, z, fn) => { const c = P([x, y, z]); if (!c) return ''; const k = pm([x, y, z]), Q = (dx, dy) => [c[0] + dx * k, c[1] - dy * k], D = pts => 'M' + pts.map(([a, b2]) => Q(a, b2)).map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z'; return fn(Q, D, k, c); };
+    const gem = (Q, k, dx, dy, col, r0 = 0.012) => { const p = Q(dx, dy); return `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(1.2, r0 * k))}" fill="${col}" stroke="${INK}" stroke-width="0.8"/><circle cx="${f1(p[0] - r0 * k * 0.3)}" cy="${f1(p[1] - r0 * k * 0.3)}" r="${f1(Math.max(0.5, r0 * k * 0.35))}" fill="#fff" opacity="0.8"/>`; };
+    items.push({ d: dist([0.35, 2.1, RZ - 0.05]) + 0.3, draw: () => { let o = '';
+      o += quad([[AX0 - 0.12, AY0 - 0.12, RZ - 0.01], [AX1 + 0.12, AY0 - 0.12, RZ - 0.01], [AX1 + 0.12, AY1 + 0.12, RZ - 0.01], [AX0 - 0.12, AY1 + 0.12, RZ - 0.01]], '#8a7a68', 1.6);   // the dressed surround
+      o += quad([[AX0, AY0, RZ - 0.02], [AX1, AY0, RZ - 0.02], [AX1, AY1, RZ - 0.02], [AX0, AY1, RZ - 0.02]], '#1a0c08', 1.4);
+      { const c = P([0.35, 2.2, RZ - 0.02]); if (c) o += `<path d="${polyD([[AX0, AY0, RZ - 0.02], [AX1, AY0, RZ - 0.02], [AX1, AY1, RZ - 0.02], [AX0, AY1, RZ - 0.02]].map(P))}" fill="${rad(c[0], c[1], 0.9 * pm([0.35, 2.2, RZ]), [[0, '#8a4a20', 0.55], [1, '#1a0c08', 0]])}"/>`; }   // the candles' warmth inside it
+      o += quad([[AX0, AY0, RZ - 0.02], [AX0, AY0, RZ - 0.4], [AX0, AY1, RZ - 0.4], [AX0, AY1, RZ - 0.02]], '#2a1814', 1);   // its left reveal
+      o += quad([[AX0, AYS, RZ - 0.4], [AX1, AYS, RZ - 0.4], [AX1, AYS - 0.04, RZ - 0.4], [AX0, AYS - 0.04, RZ - 0.4]], '#5a3e26', 1.1);   // the shelf's edge
+      const zr = RZ - 0.22;
+      // the house-shrine: a little gilt church, blue enamel panels under arcades with saints in them, the roof enamelled,
+      // a cresting of knobs along the ridge, crystal finials, four lion feet
+      o += rel(0.02, AY0 + 0.005, zr, (Q, D, k) => { let t = '', y0 = Q(0, 0)[1], y1 = Q(0, 0.42)[1];
+        for (const fx of [-0.2, 0.2]) t += `<path d="${D([[fx - 0.03, 0], [fx + 0.03, 0], [fx + 0.03, 0.03], [fx - 0.03, 0.03]])}" fill="#a87a20" stroke="${INK}" stroke-width="0.9"/>`;
+        t += `<path d="${D([[-0.23, 0.03], [0.23, 0.03], [0.23, 0.2], [-0.23, 0.2]])}" fill="${GOLD(y1, y0)}" stroke="${INK}" stroke-width="1.3"/>`;
+        for (let a = 0; a < 3; a++) { const ax = -0.15 + a * 0.15; t += `<path d="${D([[ax - 0.055, 0.05], [ax + 0.055, 0.05], [ax + 0.055, 0.15], [ax, 0.185], [ax - 0.055, 0.15]])}" fill="#2a4a9a" stroke="#8a6a1a" stroke-width="${f1(Math.max(1, 0.008 * k))}"/>`;
+          const hd = Q(ax, 0.145); t += `<circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(Math.max(1, 0.012 * k))}" fill="#e8dcc0"/><path d="${D([[ax - 0.018, 0.06], [ax + 0.018, 0.06], [ax + 0.012, 0.13], [ax - 0.012, 0.13]])}" fill="#c8b890"/>`; }
+        t += `<path d="${D([[-0.25, 0.2], [0.25, 0.2], [0.18, 0.33], [-0.18, 0.33]])}" fill="#3a5aa8" stroke="${INK}" stroke-width="1.3"/><path d="${D([[-0.25, 0.2], [0.25, 0.2], [0.18, 0.33], [-0.18, 0.33]])}" fill="url(#mottle)" opacity="0.4"/>`;
+        for (let a = 0; a < 5; a++) { const ax = -0.2 + a * 0.1; t += `<path d="${D([[ax - 0.01, 0.21], [ax + 0.01, 0.21], [ax + 0.008, 0.32], [ax - 0.008, 0.32]])}" fill="#d8a83a"/>`; }
+        for (let a = 0; a < 8; a++) { const p = Q(-0.17 + a * 0.0486, 0.35); t += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(1, 0.014 * k))}" fill="#e8c050" stroke="${INK}" stroke-width="0.6"/>`; }
+        t += `<path d="${D([[-0.18, 0.33], [0.18, 0.33], [0.18, 0.345], [-0.18, 0.345]])}" fill="#c8982a" stroke="${INK}" stroke-width="0.8"/>`;
+        for (const fx of [-0.18, 0.18]) t += gem(Q, k, fx, 0.37, '#c8e0f0', 0.022);
+        for (const [gx, col] of [[-0.21, '#b02020'], [0.21, '#20803a'], [0, '#b02020']]) t += gem(Q, k, gx, 0.115, col, 0.013);
+        t += `<path d="${D([[-0.23, 0.19], [0.23, 0.19], [0.23, 0.2], [-0.23, 0.2]])}" fill="#fff0b0" opacity="0.7"/>`;
+        return t; });
+      // the head reliquary: a saint's head and shoulders in silver, gilt hair, a jewelled crown band, on a gilt plinth
+      o += rel(0.74, AY0 + 0.005, zr, (Q, D, k) => { let t = '', y0 = Q(0, 0)[1], y1 = Q(0, 0.6)[1];
+        t += `<path d="${D([[-0.17, 0], [0.17, 0], [0.15, 0.06], [-0.15, 0.06]])}" fill="${GOLD(Q(0, 0.06)[1], y0)}" stroke="${INK}" stroke-width="1.2"/>`;
+        for (const gx of [-0.1, 0, 0.1]) t += gem(Q, k, gx, 0.03, gx ? '#2040b0' : '#b02020', 0.012);
+        t += `<path d="${D([[-0.15, 0.06], [0.15, 0.06], [0.13, 0.2], [0.06, 0.25], [-0.06, 0.25], [-0.13, 0.2]])}" fill="${SILV(Q(0, 0.25)[1], y0)}" stroke="${INK}" stroke-width="1.3"/>`;
+        t += `<path d="${D([[-0.11, 0.17], [0.11, 0.17], [0.1, 0.19], [-0.1, 0.19]])}" fill="#d8a83a"/>`;   // the collar
+        t += `<path d="${D([[-0.03, 0.25], [0.03, 0.25], [0.03, 0.3], [-0.03, 0.3]])}" fill="#b8bcc8" stroke="${INK}" stroke-width="1"/>`;
+        const hc = Q(0, 0.4), hr = 0.085 * k, hh = 0.11 * k; t += `<ellipse cx="${f1(hc[0])}" cy="${f1(hc[1])}" rx="${f1(hr)}" ry="${f1(hh)}" fill="${SILV(hc[1] - hh, hc[1] + hh)}" stroke="${INK}" stroke-width="1.3"/>`;
+        t += `<path d="M${f1(hc[0] - hr)} ${f1(hc[1] - hh * 0.1)} Q${f1(hc[0] - hr * 1.05)} ${f1(hc[1] - hh * 1.1)} ${f1(hc[0])} ${f1(hc[1] - hh * 1.05)} Q${f1(hc[0] + hr * 1.05)} ${f1(hc[1] - hh * 1.1)} ${f1(hc[0] + hr)} ${f1(hc[1] - hh * 0.1)} Q${f1(hc[0])} ${f1(hc[1] - hh * 0.6)} ${f1(hc[0] - hr)} ${f1(hc[1] - hh * 0.1)} Z" fill="#d8a83a" stroke="${INK}" stroke-width="1.1"/>`;   // gilt hair
+        t += `<path d="M${f1(hc[0] - hr * 1.02)} ${f1(hc[1] - hh * 0.55)} L${f1(hc[0] + hr * 1.02)} ${f1(hc[1] - hh * 0.55)}" stroke="#e8c050" stroke-width="${f1(Math.max(1.5, 0.018 * k))}"/>`;
+        for (const gx of [-0.05, 0, 0.05]) t += gem(Q, k, gx, 0.4 + 0.11 * 0.55, gx ? '#20803a' : '#b02020', 0.01);
+        for (const ex of [-0.032, 0.032]) { const e = Q(ex, 0.405); t += `<path d="M${f1(e[0] - 0.016 * k)} ${f1(e[1])} Q${f1(e[0])} ${f1(e[1] - 0.008 * k)} ${f1(e[0] + 0.016 * k)} ${f1(e[1])}" stroke="#2a2e38" stroke-width="${f1(Math.max(1, 0.006 * k))}" fill="none"/>`; }
+        const n0 = Q(0, 0.39), n1 = Q(0.004, 0.35), m0 = Q(-0.02, 0.33), m1 = Q(0.02, 0.33); t += `<path d="M${f1(n0[0])} ${f1(n0[1])} L${f1(n1[0])} ${f1(n1[1])}" stroke="#5a5e68" stroke-width="1"/><path d="M${f1(m0[0])} ${f1(m0[1])} L${f1(m1[0])} ${f1(m1[1])}" stroke="#4a4e58" stroke-width="1"/>`;
+        t += `<ellipse cx="${f1(hc[0] - hr * 0.35)}" cy="${f1(hc[1] - hh * 0.2)}" rx="${f1(hr * 0.2)}" ry="${f1(hh * 0.3)}" fill="#fff" opacity="0.5"/>`;
+        return t; });
+      // the arm reliquary: a silver sleeve banded in gilt, a crystal window on the bone, the hand raised in blessing
+      o += rel(-0.12, AYS + 0.005, zr, (Q, D, k) => { let t = '';
+        t += `<path d="${D([[-0.07, 0], [0.07, 0], [0.06, 0.03], [-0.06, 0.03]])}" fill="#c8982a" stroke="${INK}" stroke-width="1"/>`;
+        t += `<path d="${D([[-0.05, 0.03], [0.05, 0.03], [0.045, 0.42], [-0.045, 0.42]])}" fill="${SILV(Q(0, 0.42)[1], Q(0, 0)[1])}" stroke="${INK}" stroke-width="1.3"/>`;
+        for (const by of [0.1, 0.25, 0.4]) t += `<path d="${D([[-0.052, by - 0.012], [0.052, by - 0.012], [0.05, by + 0.012], [-0.05, by + 0.012]])}" fill="#d8a83a" stroke="${INK}" stroke-width="0.7"/>` + gem(Q, k, 0, by, by === 0.25 ? '#b02020' : '#2040b0', 0.009);
+        t += `<path d="${D([[-0.025, 0.14], [0.025, 0.14], [0.025, 0.22], [-0.025, 0.22]])}" fill="#9ab4cc" stroke="${INK}" stroke-width="0.8"/><path d="${D([[-0.006, 0.145], [0.006, 0.145], [0.006, 0.215], [-0.006, 0.215]])}" fill="#e8dcc0"/>`;
+        t += `<path d="${D([[-0.045, 0.42], [0.045, 0.42], [0.05, 0.47], [-0.04, 0.48]])}" fill="${SILV(Q(0, 0.48)[1], Q(0, 0.42)[1])}" stroke="${INK}" stroke-width="1.1"/>`;   // the hand's palm
+        for (const [fx, fl] of [[-0.03, 0.09], [-0.01, 0.1], [0.012, 0.045], [0.032, 0.04]]) t += `<path d="${D([[fx - 0.009, 0.47], [fx + 0.009, 0.47], [fx + 0.008, 0.47 + fl], [fx - 0.008, 0.47 + fl]])}" fill="#c8ccd8" stroke="${INK}" stroke-width="0.8"/>`;
+        t += `<path d="${D([[0.04, 0.44], [0.065, 0.47], [0.06, 0.49], [0.035, 0.465]])}" fill="#c8ccd8" stroke="${INK}" stroke-width="0.8"/>`;
+        return t; });
+      // the monstrance: a crystal cylinder with a fingerbone in it, held in gilt on a stem with a knop, rays round it, a cross
+      o += rel(0.4, AYS + 0.005, zr, (Q, D, k) => { let t = '', c = Q(0, 0.32);
+        t += `<path d="${D([[-0.09, 0], [0.09, 0], [0.04, 0.04], [0.015, 0.05], [-0.015, 0.05], [-0.04, 0.04]])}" fill="${GOLD(Q(0, 0.05)[1], Q(0, 0)[1])}" stroke="${INK}" stroke-width="1.1"/>`;
+        t += `<path d="${D([[-0.012, 0.05], [0.012, 0.05], [0.012, 0.2], [-0.012, 0.2]])}" fill="#c8982a" stroke="${INK}" stroke-width="0.9"/>`;
+        const kn = Q(0, 0.12); t += `<ellipse cx="${f1(kn[0])}" cy="${f1(kn[1])}" rx="${f1(0.03 * k)}" ry="${f1(0.02 * k)}" fill="#e8c050" stroke="${INK}" stroke-width="0.9"/>`;
+        for (let a = 0; a < 16; a++) { const an = a / 16 * Math.PI * 2, r0 = 0.08, r1 = a % 2 ? 0.14 : 0.17, p0 = [c[0] + Math.cos(an) * r0 * k, c[1] + Math.sin(an) * r0 * k], p1 = [c[0] + Math.cos(an) * r1 * k, c[1] + Math.sin(an) * r1 * k]; t += `<path d="M${f1(p0[0])} ${f1(p0[1])} L${f1(p1[0])} ${f1(p1[1])}" stroke="#d8a83a" stroke-width="${f1(Math.max(1, 0.012 * k))}" stroke-linecap="round"/>`; }
+        t += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(0.085 * k)}" fill="#c8982a" stroke="${INK}" stroke-width="1.1"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(0.06 * k)}" fill="#9ab4cc" stroke="${INK}" stroke-width="0.9"/><path d="M${f1(c[0] - 0.008 * k)} ${f1(c[1] - 0.04 * k)} L${f1(c[0] + 0.008 * k)} ${f1(c[1] + 0.04 * k)}" stroke="#e8dcc0" stroke-width="${f1(Math.max(1.2, 0.014 * k))}" stroke-linecap="round"/><circle cx="${f1(c[0] - 0.025 * k)}" cy="${f1(c[1] - 0.025 * k)}" r="${f1(0.012 * k)}" fill="#fff" opacity="0.7"/>`;
+        t += `<path d="${D([[-0.006, 0.4], [0.006, 0.4], [0.006, 0.5], [-0.006, 0.5]])}" fill="#d8a83a"/><path d="${D([[-0.025, 0.46], [0.025, 0.46], [0.025, 0.472], [-0.025, 0.472]])}" fill="#d8a83a"/>`;
+        return t; });
+      // a casket of carved ivory panels in gilt mounts, its lid with a ring
+      o += rel(0.88, AYS + 0.005, zr, (Q, D, k) => { let t = '';
+        t += `<path d="${D([[-0.14, 0], [0.14, 0], [0.14, 0.12], [-0.14, 0.12]])}" fill="#e0d4b4" stroke="${INK}" stroke-width="1.2"/>`;
+        for (const px of [-0.07, 0.07]) { t += `<path d="${D([[px - 0.055, 0.02], [px + 0.055, 0.02], [px + 0.055, 0.1], [px - 0.055, 0.1]])}" fill="#c8b890" stroke="#8a6a1a" stroke-width="0.9"/>`; const f0 = Q(px, 0.07); t += `<circle cx="${f1(f0[0])}" cy="${f1(f0[1])}" r="${f1(0.012 * k)}" fill="#a89870"/><path d="${D([[px - 0.012, 0.03], [px + 0.012, 0.03], [px + 0.009, 0.06], [px - 0.009, 0.06]])}" fill="#a89870"/>`; }
+        t += `<path d="${D([[-0.15, 0.12], [0.15, 0.12], [0.13, 0.17], [-0.13, 0.17]])}" fill="${GOLD(Q(0, 0.17)[1], Q(0, 0.12)[1])}" stroke="${INK}" stroke-width="1.1"/>`;
+        for (const cx0 of [-0.14, 0.14]) t += `<path d="${D([[cx0 - 0.012, 0], [cx0 + 0.012, 0], [cx0 + 0.012, 0.12], [cx0 - 0.012, 0.12]])}" fill="#c8982a"/>`;
+        const rg = Q(0, 0.185); t += `<circle cx="${f1(rg[0])}" cy="${f1(rg[1])}" r="${f1(0.015 * k)}" fill="none" stroke="#d8a83a" stroke-width="${f1(Math.max(1, 0.006 * k))}"/>`;
+        return t; });
       // the grille, standing open on its hinges at the left: an iron lattice
       const gx = AX0, gz0 = RZ - 0.03, gl = AX1 - AX0, ga = 1.15, ex = gx - Math.cos(ga) * gl * 0.0, ez = gz0 - Math.sin(ga) * gl;
       const gq = [[gx, AY0, gz0], [gx + Math.cos(ga) * gl * 0.35, AY0, ez], [gx + Math.cos(ga) * gl * 0.35, AY1, ez], [gx, AY1, gz0]];
       for (let k = 0; k <= 6; k++) { const t = k / 6; o += line3([gx + (gq[1][0] - gx) * t, AY0, gz0 + (ez - gz0) * t], [gx + (gq[1][0] - gx) * t, AY1, gz0 + (ez - gz0) * t], 0.022 * pm([gx, AY0, gz0]) + 1, '#24242c'); }
       for (let k = 0; k <= 5; k++) { const y = AY0 + (AY1 - AY0) * k / 5; o += line3([gx, y, gz0], [gq[1][0], y, ez], 0.02 * pm([gx, AY0, gz0]) + 1, '#24242c'); }
       // the painted rood over the aumbry: a wooden cross with the figure in faded colour
-      const rc = [0.45, 3.7, RZ - 0.04]; o += line3([0.45, AY1 + 0.25, RZ - 0.04], [0.45, 4.35, RZ - 0.04], 0.11 * pm(rc) + 2, INK) + line3([0.45, AY1 + 0.25, RZ - 0.04], [0.45, 4.35, RZ - 0.04], 0.11 * pm(rc), '#5a3a22') + line3([0.05, 3.95, RZ - 0.04], [0.85, 3.95, RZ - 0.04], 0.1 * pm(rc) + 2, INK) + line3([0.05, 3.95, RZ - 0.04], [0.85, 3.95, RZ - 0.04], 0.1 * pm(rc), '#5a3a22');
-      o += line3([0.45, 3.95, RZ - 0.06], [0.45, 3.35, RZ - 0.06], 0.05 * pm(rc), '#c8a888') + line3([0.15, 3.93, RZ - 0.06], [0.75, 3.93, RZ - 0.06], 0.035 * pm(rc), '#c8a888');
-      const hd = P([0.45, 4.03, RZ - 0.07]); if (hd) o += `<circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(0.05 * pm(rc))}" fill="#c8a888" stroke="${INK}" stroke-width="1"/><circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(0.09 * pm(rc))}" fill="none" stroke="#c8a030" stroke-width="1.6"/>`;
+      const rc = [0.35, 3.7, RZ - 0.04]; o += line3([0.35, AY1 + 0.25, RZ - 0.04], [0.35, 4.35, RZ - 0.04], 0.11 * pm(rc) + 2, INK) + line3([0.35, AY1 + 0.25, RZ - 0.04], [0.35, 4.35, RZ - 0.04], 0.11 * pm(rc), '#5a3a22') + line3([-0.05, 3.95, RZ - 0.04], [0.75, 3.95, RZ - 0.04], 0.1 * pm(rc) + 2, INK) + line3([-0.05, 3.95, RZ - 0.04], [0.75, 3.95, RZ - 0.04], 0.1 * pm(rc), '#5a3a22');
+      o += line3([0.35, 3.95, RZ - 0.06], [0.35, 3.35, RZ - 0.06], 0.05 * pm(rc), '#c8a888') + line3([0.05, 3.93, RZ - 0.06], [0.65, 3.93, RZ - 0.06], 0.035 * pm(rc), '#c8a888');
+      const hd = P([0.35, 4.03, RZ - 0.07]); if (hd) o += `<circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(0.05 * pm(rc))}" fill="#c8a888" stroke="${INK}" stroke-width="1"/><circle cx="${f1(hd[0])}" cy="${f1(hd[1])}" r="${f1(0.09 * pm(rc))}" fill="none" stroke="#c8a030" stroke-width="1.6"/>`;
       return o; } });
     // the credence: a stone shelf on two corbels, its frontal hanging, the cloth over it; candles, chalice, cruets
-    unit(b, [box(-0.8, 1.7, 1.0, 1.1, RZ - 0.55, RZ, M('#7a6a5a'), {}), box(-0.7, -0.5, 0, 1.0, RZ - 0.45, RZ, stone, { front: [courses(741, 0.3)] }), box(1.4, 1.6, 0, 1.0, RZ - 0.45, RZ, stone, { front: [courses(742, 0.3)] })], [], { bias: 0.2 });
+    unit(b, [box(-0.8, 1.3, 1.0, 1.1, RZ - 0.55, RZ, M('#7a6a5a'), {}), box(-0.7, -0.5, 0, 1.0, RZ - 0.45, RZ, stone, { front: [courses(741, 0.3)] }), box(1.0, 1.2, 0, 1.0, RZ - 0.45, RZ, stone, { front: [courses(742, 0.3)] })], [], { bias: 0.2 });
     items.push({ d: dist([0.45, 1.1, RZ - 0.6]) - 0.05, draw: () => { let o = '';
-      o += quad([[-0.82, 1.11, RZ - 0.57], [1.72, 1.11, RZ - 0.57], [1.72, 0.62, RZ - 0.58], [-0.82, 0.62, RZ - 0.58]], '#7a2420', 1.5);   // the frontal
-      for (let k = 1; k < 9; k++) { const x0 = -0.82 + k * 2.54 / 9; o += line3([x0, 1.1, RZ - 0.585], [x0 + 0.02, 0.64, RZ - 0.59], k % 2 ? 1.6 : 1.1, k % 2 ? '#3a0e0c' : '#b0463a', 0.5); }
-      o += line3([-0.82, 1.06, RZ - 0.59], [1.72, 1.06, RZ - 0.59], 0.04 * pm([0.45, 1, RZ]), '#c8a040') + quad([[-0.84, 1.13, RZ - 0.6], [1.74, 1.13, RZ - 0.6], [1.74, 1.08, RZ - 0.6], [-0.84, 1.08, RZ - 0.6]], '#e8e0d0', 1.1);
-      for (const x0 of [-0.55, 1.45]) { const p3 = [x0, 1.13, RZ - 0.3]; o += line3(p3, [x0, 1.32, RZ - 0.3], 0.04 * pm(p3) + 2, INK) + line3(p3, [x0, 1.32, RZ - 0.3], 0.035 * pm(p3), '#c8982a') + candle([x0, 1.32, RZ - 0.3], 0.3); }
-      const ch = P([0.45, 1.13, RZ - 0.3]), cw = pm([0.45, 1.13, RZ - 0.3]); if (ch) o += `<path d="M${f1(ch[0] - 0.07 * cw)} ${f1(ch[1])} L${f1(ch[0] + 0.07 * cw)} ${f1(ch[1])} L${f1(ch[0] + 0.015 * cw)} ${f1(ch[1] - 0.06 * cw)} L${f1(ch[0] + 0.015 * cw)} ${f1(ch[1] - 0.12 * cw)} Q${f1(ch[0] + 0.08 * cw)} ${f1(ch[1] - 0.14 * cw)} ${f1(ch[0] + 0.08 * cw)} ${f1(ch[1] - 0.24 * cw)} L${f1(ch[0] - 0.08 * cw)} ${f1(ch[1] - 0.24 * cw)} Q${f1(ch[0] - 0.08 * cw)} ${f1(ch[1] - 0.14 * cw)} ${f1(ch[0] - 0.015 * cw)} ${f1(ch[1] - 0.12 * cw)} L${f1(ch[0] - 0.015 * cw)} ${f1(ch[1] - 0.06 * cw)} Z" fill="#d8a840" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(ch[0] - 0.05 * cw)} ${f1(ch[1] - 0.22 * cw)} l0 ${f1(0.07 * cw)}" stroke="#fff0b0" stroke-width="1.4"/>`;
-      for (const [x0, col] of [[0.85, '#a8b8c8'], [1.0, '#b8a8a0']]) { const c = P([x0, 1.13, RZ - 0.35]), w2 = pm([x0, 1.13, RZ - 0.35]); if (c) o += `<path d="M${f1(c[0] - 0.035 * w2)} ${f1(c[1])} L${f1(c[0] + 0.035 * w2)} ${f1(c[1])} L${f1(c[0] + 0.02 * w2)} ${f1(c[1] - 0.1 * w2)} L${f1(c[0] + 0.035 * w2)} ${f1(c[1] - 0.13 * w2)} L${f1(c[0] - 0.035 * w2)} ${f1(c[1] - 0.13 * w2)} L${f1(c[0] - 0.02 * w2)} ${f1(c[1] - 0.1 * w2)} Z" fill="${col}" opacity="0.85" stroke="${INK}" stroke-width="1"/>`; }
+      o += quad([[-0.82, 1.11, RZ - 0.57], [1.32, 1.11, RZ - 0.57], [1.32, 0.62, RZ - 0.58], [-0.82, 0.62, RZ - 0.58]], '#7a2420', 1.5);   // the frontal
+      for (let k = 1; k < 8; k++) { const x0 = -0.82 + k * 2.14 / 8; o += line3([x0, 1.1, RZ - 0.585], [x0 + 0.02, 0.64, RZ - 0.59], k % 2 ? 1.6 : 1.1, k % 2 ? '#3a0e0c' : '#b0463a', 0.5); }
+      o += line3([-0.82, 1.06, RZ - 0.59], [1.32, 1.06, RZ - 0.59], 0.04 * pm([0.25, 1, RZ]), '#c8a040') + quad([[-0.84, 1.13, RZ - 0.6], [1.34, 1.13, RZ - 0.6], [1.34, 1.08, RZ - 0.6], [-0.84, 1.08, RZ - 0.6]], '#e8e0d0', 1.1);
+      for (const x0 of [-0.6, 1.1]) { const p3 = [x0, 1.13, RZ - 0.3]; o += line3(p3, [x0, 1.32, RZ - 0.3], 0.04 * pm(p3) + 2, INK) + line3(p3, [x0, 1.32, RZ - 0.3], 0.035 * pm(p3), '#c8982a') + candle([x0, 1.32, RZ - 0.3], 0.3); }
+      const ch = P([0.2, 1.13, RZ - 0.3]), cw = pm([0.2, 1.13, RZ - 0.3]); if (ch) o += `<path d="M${f1(ch[0] - 0.07 * cw)} ${f1(ch[1])} L${f1(ch[0] + 0.07 * cw)} ${f1(ch[1])} L${f1(ch[0] + 0.015 * cw)} ${f1(ch[1] - 0.06 * cw)} L${f1(ch[0] + 0.015 * cw)} ${f1(ch[1] - 0.12 * cw)} Q${f1(ch[0] + 0.08 * cw)} ${f1(ch[1] - 0.14 * cw)} ${f1(ch[0] + 0.08 * cw)} ${f1(ch[1] - 0.24 * cw)} L${f1(ch[0] - 0.08 * cw)} ${f1(ch[1] - 0.24 * cw)} Q${f1(ch[0] - 0.08 * cw)} ${f1(ch[1] - 0.14 * cw)} ${f1(ch[0] - 0.015 * cw)} ${f1(ch[1] - 0.12 * cw)} L${f1(ch[0] - 0.015 * cw)} ${f1(ch[1] - 0.06 * cw)} Z" fill="#d8a840" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(ch[0] - 0.05 * cw)} ${f1(ch[1] - 0.22 * cw)} l0 ${f1(0.07 * cw)}" stroke="#fff0b0" stroke-width="1.4"/>`;
+      for (const [x0, col] of [[0.6, '#a8b8c8'], [0.75, '#b8a8a0']]) { const c = P([x0, 1.13, RZ - 0.35]), w2 = pm([x0, 1.13, RZ - 0.35]); if (c) o += `<path d="M${f1(c[0] - 0.035 * w2)} ${f1(c[1])} L${f1(c[0] + 0.035 * w2)} ${f1(c[1])} L${f1(c[0] + 0.02 * w2)} ${f1(c[1] - 0.1 * w2)} L${f1(c[0] + 0.035 * w2)} ${f1(c[1] - 0.13 * w2)} L${f1(c[0] - 0.035 * w2)} ${f1(c[1] - 0.13 * w2)} L${f1(c[0] - 0.02 * w2)} ${f1(c[1] - 0.1 * w2)} Z" fill="${col}" opacity="0.85" stroke="${INK}" stroke-width="1"/>`; }
       return o; } });
     // the piscina beside it: a pointed niche with its drain basin
     items.push({ d: dist([-1.5, 1.2, RZ]) + 0.2, draw: () => quad([[-1.75, 0.95, RZ - 0.01], [-1.25, 0.95, RZ - 0.01], [-1.25, 1.55, RZ - 0.01], [-1.5, 1.75, RZ - 0.01], [-1.75, 1.55, RZ - 0.01]], '#1a100c', 1.5) + quad([[-1.7, 0.95, RZ - 0.02], [-1.3, 0.95, RZ - 0.02], [-1.35, 1.05, RZ - 0.2], [-1.65, 1.05, RZ - 0.2]], '#8a7a68', 1.2) });
@@ -127,11 +185,32 @@ const R = Room({ seed: 6161, RX: 2.2, RZ: 7.0, RH: 5.0, cam: { z: 0.7, HZ: 520, 
     // the taper table under the window: legs, top, the wax pot steaming on its little brazier, a mould, a hank of wick
     unit(b, [box(RX - 0.75, RX - 0.05, 0.8, 0.86, 3.6, 4.6, oak, {}), ...[[RX - 0.7, 3.65], [RX - 0.1, 3.65], [RX - 0.7, 4.55], [RX - 0.1, 4.55]].map(([x, z]) => box(x - 0.03, x + 0.03, 0, 0.8, z - 0.03, z + 0.03, wood, {}))], [], { bias: 0.1 });
     items.push({ d: dist([RX - 0.4, 1.0, 4.1]) - 0.1, draw: () => { let o = ''; const bp = [RX - 0.4, 0.86, 3.95], c = P(bp), pw = pm(bp); if (!c) return '';
-      o += glow([bp[0], 1.0, bp[2]], 1.1, '#ff9a40', 0.35);
-      for (const a of [0.5, 2.6, 4.7]) o += line3([bp[0] + Math.cos(a) * 0.1, 0.86, bp[2] + Math.sin(a) * 0.1], [bp[0] + Math.cos(a) * 0.07, 0.98, bp[2] + Math.sin(a) * 0.07], 0.02 * pw, '#24242c');
-      const b0 = P([bp[0], 0.98, bp[2]]); if (b0) { const R0 = 0.12 * pw; o += `<ellipse cx="${f1(b0[0])}" cy="${f1(b0[1])}" rx="${f1(R0)}" ry="${f1(R0 * 0.3)}" fill="${rad(b0[0], b0[1], R0, [[0, '#ffd070'], [0.6, '#ff7a30'], [1, '#8a2a10']])}" stroke="${INK}" stroke-width="1.2"/>`;
-        const pt = P([bp[0], 1.04, bp[2]]); if (pt) o += `<path d="M${f1(pt[0] - R0 * 0.9)} ${f1(pt[1] - R0 * 0.1)} L${f1(pt[0] + R0 * 0.9)} ${f1(pt[1] - R0 * 0.1)} L${f1(pt[0] + R0 * 0.8)} ${f1(pt[1] - R0 * 1.3)} L${f1(pt[0] - R0 * 0.8)} ${f1(pt[1] - R0 * 1.3)} Z" fill="#3a3a42" stroke="${INK}" stroke-width="1.3"/><ellipse cx="${f1(pt[0])}" cy="${f1(pt[1] - R0 * 1.3)}" rx="${f1(R0 * 0.8)}" ry="${f1(R0 * 0.22)}" fill="#e8d8a8" stroke="${INK}" stroke-width="1"/>`;
-        for (let k = 0; k < 3; k++) { const t = (cam.t * 0.35 + k / 3) % 1, sp = P([bp[0] + Math.sin(t * 5 + k) * 0.04, 1.2 + t * 0.5, bp[2]]); if (sp) o += `<circle cx="${f1(sp[0])}" cy="${f1(sp[1])}" r="${f1((0.04 + t * 0.08) * pw)}" fill="#d8dce8" opacity="${f1(0.22 * (1 - t))}"/>`; } }
+      o += glow([bp[0], 0.95, bp[2]], 1.0, '#ff9a40', 0.32);
+      // the brazier: a shallow iron dish on three splayed legs on a slate, a heap of charcoal glowing in it, ash and sparks
+      const k = pw, X = (dx, dy) => [c[0] + dx * k, c[1] - dy * k];
+      o += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.16 * k)}" ry="${f1(0.04 * k)}" fill="#3a3a40" stroke="${INK}" stroke-width="1.2"/>`;   // the slate under it
+      for (const [lx, sp] of [[-0.09, -0.035], [0.09, 0.035], [0.01, 0.0]]) { const a = X(lx * 0.7, 0.09), f = X(lx + sp, 0.005); o += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(f[0])} ${f1(f[1])}" stroke="${INK}" stroke-width="${f1(0.022 * k + 2)}" stroke-linecap="round"/><path d="M${f1(a[0])} ${f1(a[1])} L${f1(f[0])} ${f1(f[1])}" stroke="#2a2a32" stroke-width="${f1(0.022 * k)}" stroke-linecap="round"/>`; }
+      { const r0 = X(-0.12, 0.13), r1 = X(0.12, 0.13), bt = X(0, 0.075); o += `<path d="M${f1(r0[0])} ${f1(r0[1])} Q${f1(bt[0] - 0.08 * k)} ${f1(bt[1] + 0.01 * k)} ${f1(bt[0])} ${f1(bt[1])} Q${f1(bt[0] + 0.08 * k)} ${f1(bt[1] + 0.01 * k)} ${f1(r1[0])} ${f1(r1[1])} Z" fill="#2a2a32" stroke="${INK}" stroke-width="1.4"/>`;
+        const cc = X(0, 0.13); o += `<ellipse cx="${f1(cc[0])}" cy="${f1(cc[1])}" rx="${f1(0.12 * k)}" ry="${f1(0.032 * k)}" fill="${rad(cc[0], cc[1], 0.12 * k, [[0, '#fff0a0'], [0.4, '#ff9a30'], [0.8, '#a8301a'], [1, '#3a1a10']])}" stroke="${INK}" stroke-width="1.2"/>`;
+        const r = rng(8); for (let m = 0; m < 9; m++) { const p = X((r() - 0.5) * 0.18, 0.13 + (r() - 0.3) * 0.02); o += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1((0.012 + r() * 0.012) * k)}" ry="${f1(0.008 * k)}" fill="${r() < 0.5 ? '#1a1210' : '#c84a20'}"/>`; }
+        o += `<path d="M${f1(r0[0])} ${f1(r0[1])} Q${f1(cc[0])} ${f1(cc[1] - 0.04 * k)} ${f1(r1[0])} ${f1(r1[1])}" stroke="#ff9a50" stroke-width="1.4" fill="none" opacity="0.7"/>`; }
+      // the trivet ring over the coals and on it the wax pot: a bellied bronze pot, two lug handles, a lip, soot on its
+      // shoulders, the fire's glow on its belly, the melted wax pale in its mouth and a dipping frame resting across it
+      { const t0 = X(-0.1, 0.17), t1 = X(0.1, 0.17); o += `<path d="M${f1(t0[0])} ${f1(t0[1])} L${f1(t1[0])} ${f1(t1[1])}" stroke="#1e1e24" stroke-width="${f1(0.014 * k + 1)}"/>`; }
+      { const base = 0.17, belly = 0.25, sh = 0.32, mo = 0.35, P2_ = pts => 'M' + pts.map(([a, b2]) => X(a, b2)).map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
+        const pot = [[-0.06, base], [0.06, base], [0.105, base + 0.03], [0.115, belly], [0.1, sh - 0.02], [0.075, sh], [0.085, mo], [-0.085, mo], [-0.075, sh], [-0.1, sh - 0.02], [-0.115, belly], [-0.105, base + 0.03]];
+        const yt = X(0, mo)[1], yb = X(0, base)[1];
+        o += `<path d="${P2_(pot)}" fill="${lin(0, yt, 0, yb, [[0, '#1e1a18'], [0.45, '#6a4a2a'], [0.8, '#c8782a'], [1, '#ff9a40']])}" stroke="${INK}" stroke-width="1.5"/><path d="${P2_(pot)}" fill="url(#mottle)" opacity="0.45"/>`;
+        const hl = X(-0.06, belly + 0.02); o += `<ellipse cx="${f1(hl[0])}" cy="${f1(hl[1])}" rx="${f1(0.018 * k)}" ry="${f1(0.04 * k)}" fill="#e8b070" opacity="0.45"/>`;
+        for (const sg of [-1, 1]) { const a = X(sg * 0.085, sh + 0.005), c2 = X(sg * 0.135, sh + 0.03), d2 = X(sg * 0.12, sh - 0.025); o += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(c2[0])} ${f1(c2[1])} ${f1(d2[0])} ${f1(d2[1])}" stroke="#3a2a1a" stroke-width="${f1(0.014 * k + 1)}" fill="none" stroke-linecap="round"/>`; }
+        const m0 = X(0, mo); o += `<ellipse cx="${f1(m0[0])}" cy="${f1(m0[1])}" rx="${f1(0.085 * k)}" ry="${f1(0.022 * k)}" fill="#5a4020" stroke="${INK}" stroke-width="1.2"/><ellipse cx="${f1(m0[0])}" cy="${f1(m0[1] + 0.002 * k)}" rx="${f1(0.07 * k)}" ry="${f1(0.016 * k)}" fill="#f0e0a8"/>`;
+        const lp = X(0.09, mo + 0.004), lq = X(0.115, mo + 0.012); o += `<path d="M${f1(lp[0])} ${f1(lp[1] - 0.01 * k)} L${f1(lq[0])} ${f1(lq[1])} L${f1(lp[0])} ${f1(lp[1] + 0.008 * k)} Z" fill="#6a4a2a" stroke="${INK}" stroke-width="1"/>`;
+        // the dipping frame: a short rod across the mouth, three wicks hanging from it into the wax, half-made tapers on them
+        const d0 = X(-0.12, mo + 0.05), d1 = X(0.12, mo + 0.05); o += `<path d="M${f1(d0[0])} ${f1(d0[1])} L${f1(d1[0])} ${f1(d1[1])}" stroke="#5a3e26" stroke-width="${f1(0.014 * k + 1)}" stroke-linecap="round"/>`;
+        for (const wx of [-0.04, 0, 0.04]) { const a = X(wx, mo + 0.05), e = X(wx, mo - 0.005); o += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(e[0])} ${f1(e[1])}" stroke="#f0e6cc" stroke-width="${f1(0.012 * k + 0.6)}" stroke-linecap="round"/>`; } }
+      // steam off the wax, a hank of wick and two finished tapers lying by
+      for (let m = 0; m < 3; m++) { const t = (cam.t * 0.35 + m / 3) % 1, sp = X(Math.sin(t * 5 + m) * 0.03, 0.4 + t * 0.4); o += `<circle cx="${f1(sp[0])}" cy="${f1(sp[1])}" r="${f1((0.03 + t * 0.07) * k)}" fill="#d8dce8" opacity="${f1(0.2 * (1 - t))}"/>`; }
+      o += line3([RX - 0.6, 0.875, 3.75], [RX - 0.25, 0.875, 3.72], 0.025 * pw, '#f0e6cc') + line3([RX - 0.6, 0.875, 3.8], [RX - 0.22, 0.875, 3.78], 0.025 * pw, '#ece0c4');
       // pairs of new tapers hung by their joined wicks over a rod above the table, to set
       o += line3([RX - 0.05, 1.75, 3.7], [RX - 0.6, 1.75, 3.7], 0.02 * pw, '#3a2818') + line3([RX - 0.05, 1.75, 4.5], [RX - 0.6, 1.75, 4.5], 0.02 * pw, '#3a2818') + line3([RX - 0.55, 1.75, 3.7], [RX - 0.55, 1.75, 4.5], 0.03 * pw + 1, '#5a3e26');
       for (let k = 0; k < 8; k++) { const z = 3.78 + k * 0.1, l = 0.35 + (k % 3) * 0.06; for (const dx of [-0.03, 0.03]) o += line3([RX - 0.55 + dx, 1.74, z], [RX - 0.55 + dx * 1.6, 1.74 - l, z], 0.025 * pw, '#f0e6cc'); }
@@ -150,8 +229,8 @@ const R = Room({ seed: 6161, RX: 2.2, RZ: 7.0, RH: 5.0, cam: { z: 0.7, HZ: 520, 
       return o; } });
     for (const [z, k] of [[1.8, 0], [2.15, 1]]) items.push({ d: dist([-RX + 0.15, 1.6, z]) - 0.1, draw: () => { const top = [-RX + 0.12, 2.3, z], bot = [-RX + 0.15, 1.45 + k * 0.1, z], p = P(bot), pw = pm(bot); if (!p) return ''; const R0 = 0.09 * pw;
       return line3([-RX, 2.3, z], top, 0.025 * pw, '#24242c') + line3(top, [bot[0], bot[1] + 0.12, z], 1.1, '#8a8a94') + `<path d="M${f1(p[0] - R0)} ${f1(p[1])} Q${f1(p[0] - R0)} ${f1(p[1] + R0 * 1.3)} ${f1(p[0])} ${f1(p[1] + R0 * 1.4)} Q${f1(p[0] + R0)} ${f1(p[1] + R0 * 1.3)} ${f1(p[0] + R0)} ${f1(p[1])} Q${f1(p[0])} ${f1(p[1] - R0 * 1.2)} ${f1(p[0] - R0)} ${f1(p[1])} Z" fill="#b89040" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(p[0] - R0 * 0.6)} ${f1(p[1] + R0 * 0.3)} l${f1(R0 * 1.2)} 0" stroke="#3a2a10" stroke-width="1.2"/>`; } });
-    unit(b, [box(1.1, 1.95, 0, 0.5, 6.0, 6.55, oak, { front: [x => { let s = ''; for (const u of [x.umin + 0.08, x.umax - 0.08]) s += x.line(u, 0, u, x.vmax, 0.01, x.lw * 3, '#24242c'); s += x.line(x.umin, 0.4, x.umax, 0.4, 0.012, x.lw * 1.4, '#14100c'); const p = x.P((x.umin + x.umax) / 2, 0.34, 0.015); if (p) s += `<rect x="${f1(p[0] - 0.04 * x.pxm)}" y="${f1(p[1] - 0.05 * x.pxm)}" width="${f1(0.08 * x.pxm)}" height="${f1(0.1 * x.pxm)}" fill="#3a3a42" stroke="${INK}" stroke-width="1"/>`; return s; }], top: [x => x.line(x.umin + 0.1, x.vmax * 0.5, x.umax - 0.1, x.vmax * 0.5, 0.005, x.lw * 2.5, '#24242c')] })], [], { bias: 0.15 });
-    sprite('candles', [1.75, 0, 5.0], 7, -1); sprite('candles', [1.55, 0, 5.2], 3, 1);
+    unit(b, [box(-1.75, -1.0, 0, 0.5, 5.35, 5.85, M('#6a4a2e'), { front: [x => { let s = ''; for (const u of [x.umin + 0.08, x.umax - 0.08]) s += x.line(u, 0, u, x.vmax, 0.01, x.lw * 3, '#24242c'); s += x.line(x.umin, 0.4, x.umax, 0.4, 0.012, x.lw * 1.4, '#14100c'); const p = x.P((x.umin + x.umax) / 2, 0.34, 0.015); if (p) s += `<rect x="${f1(p[0] - 0.04 * x.pxm)}" y="${f1(p[1] - 0.05 * x.pxm)}" width="${f1(0.08 * x.pxm)}" height="${f1(0.1 * x.pxm)}" fill="#3a3a42" stroke="${INK}" stroke-width="1"/>`; return s; }], top: [x => x.line(x.umin + 0.1, x.vmax * 0.5, x.umax - 0.1, x.vmax * 0.5, 0.005, x.lw * 2.5, '#24242c')] })], [], { bias: 0.15 });
+    sprite('candles', [0.3, 0, 5.4], 7, -1); sprite('candles', [1.55, 0, 4.95], 3, 1);
 
     // ---- Sister Ide at her relic case (her own case, glass over the Teeth, comes with her), the sanctus bell at her waist
     keeper(IDE, [-0.75, 0, 3.75]);
