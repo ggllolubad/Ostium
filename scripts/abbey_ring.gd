@@ -5,7 +5,8 @@ extends Control
 ## turns it into a true perspective view at the current heading. The player turns by dragging, or with the arrow keys
 ## or A and D (the same on Windows and macOS); a turn coasts to a stop.
 ## Hovering a building lifts it, rings it in gold and shows its plaque (the hover mask, yard_mask.png, says which
-## building is under the cursor); clicking it emits building_pressed. Not wired into the game yet: tests/ring_shot.gd.
+## building is under the cursor); clicking it emits building_pressed. The abbey's hub (scripts/hub.gd show_garth) since
+## 2026-12-05; tests/ring_shot.gd shoots it at given headings.
 
 signal building_pressed(key: String)
 
@@ -20,6 +21,11 @@ const KEY_SPEED := 1.6     # radians per second with a key held
 const FRICTION := 5.0      # how fast a flung turn settles
 
 var heading := 0.0
+var lift := 0.0: ## the view tilted up, in stage px (the title looks up into the sky; hub.gd _set_pan)
+	set(v):
+		lift = v
+		if _mat:
+			_mat.set_shader_parameter("lift", v)
 var _vel := 0.0
 var _drag := false
 var _rect: ColorRect
@@ -33,6 +39,8 @@ var _plaque_name: Label
 var _plaque_sub: Label
 var _press_at := Vector2.ZERO
 var _mouse_seen := false   # the pointer has moved over the view (so hover follows it as the view coasts)
+## Whether the player may turn and click (the hub holds it off under the title, a panel or a transition)
+var can_input: Callable = func(): return true
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -86,7 +94,7 @@ func _build_plaque() -> void:
 func _pano_at(p: Vector2) -> Vector2:
 	var t := (p.x - 800.0) / FL
 	var a := heading + atan(t)
-	var v := float(_meta.get("hz", 720.0)) + (p.y - 600.0) / FL * float(_meta.get("fl", FL)) / sqrt(1.0 + t * t)
+	var v := float(_meta.get("hz", 720.0)) + (p.y - 600.0 - lift) / FL * float(_meta.get("fl", FL)) / sqrt(1.0 + t * t)
 	return Vector2(a, v)
 
 ## The building under a stage point, or ""
@@ -127,7 +135,7 @@ func _place_plaque() -> void:
 		return
 	var t := tan(rel)
 	var x := 800.0 + FL * t
-	var y := 600.0 + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
+	var y := 600.0 + lift + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
 	_plaque.reset_size()
 	_plaque.position = Vector2(x - _plaque.size.x * 0.5, max(8.0 - Stage.off.y, y - _plaque.size.y - 10.0)).round()
 	_plaque.modulate.a = _hover_amt
@@ -142,6 +150,9 @@ func _push() -> void:
 	_mat.set_shader_parameter("rect_size", _rect.size)
 
 func _gui_input(e: InputEvent) -> void:
+	if not can_input.call():
+		_drag = false
+		return
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
 		_drag = e.pressed
 		if e.pressed:
@@ -161,9 +172,15 @@ func _gui_input(e: InputEvent) -> void:
 
 func _process(dt: float) -> void:
 	var k := 0.0
-	if Input.is_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
+	var live: bool = can_input.call()
+	if not live and _hover != "":
+		_hover = ""
+		mouse_default_cursor_shape = Control.CURSOR_ARROW
+	if not live:
+		pass
+	elif Input.is_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
 		k -= 1.0
-	if Input.is_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
+	if live and (Input.is_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D)):
 		k += 1.0
 	if k != 0.0:
 		_vel = lerp(_vel, k * KEY_SPEED, clamp(dt * 8.0, 0.0, 1.0))
@@ -172,9 +189,37 @@ func _process(dt: float) -> void:
 	if not _drag:
 		heading += _vel * dt
 	heading = wrapf(heading, -PI, PI)
-	if _mouse_seen and not _drag and absf(_vel) > 0.001:
+	if live and _mouse_seen and not _drag and absf(_vel) > 0.001:
 		hover_at(get_local_mouse_position())
 	_hover_amt = move_toward(_hover_amt, 1.0 if _hover != "" else 0.0, dt * 6.0)
 	_mat.set_shader_parameter("hover_amt", _hover_amt)
 	_place_plaque()
 	_push()
+
+## Where a building stands on the stage at the current heading (around its plaque's anchor, down to the ground), or an
+## empty rect when it is behind the player: lessons point at buildings with it (hub.gd)
+func rect_of(key: String) -> Rect2:
+	var b: Dictionary = _meta.get("buildings", {}).get(key, {})
+	if b.is_empty():
+		return Rect2()
+	var rel := wrapf(float(b.az) - heading, -PI, PI)
+	if absf(rel) > 0.75:
+		return Rect2()
+	var t := tan(rel)
+	var x := 800.0 + FL * t
+	var top := 600.0 + lift + (float(b.v) - float(_meta.hz)) * FL / float(_meta.fl) * sqrt(1.0 + t * t)
+	var foot := 600.0 + 90.0
+	return Rect2(x - 130.0, top, 260.0, max(80.0, foot - top))
+
+## Turn smoothly to face a building (a lesson pointing at it)
+var _facing := ""
+func face(key: String, secs := 1.2) -> void:
+	var b: Dictionary = _meta.get("buildings", {}).get(key, {})
+	if b.is_empty() or _facing == key:
+		return
+	_facing = key
+	_vel = 0.0
+	var to := heading + wrapf(float(b.az) - heading, -PI, PI)
+	var tw := create_tween()
+	tw.tween_method(set_heading, heading, to, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func(): _facing = "")

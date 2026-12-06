@@ -40,6 +40,14 @@ func _ready() -> void:
 		if not visible:
 			return Rect2()
 		var want := panel_spot if id == "panel" else id
+		if place == "garth" and ring != null:
+			if want == "company_cross":
+				return company_btn.get_global_rect() if company_btn != null else Rect2()
+			var key: String = {"undercroft": "smithy"}.get(want, want)
+			var r := ring.rect_of(key)
+			if r.size == Vector2.ZERO and ring.has_method("face"):
+				ring.face(key)   # turn to it; the next placement finds it in view
+			return get_global_transform() * r if r.size != Vector2.ZERO else Rect2()
 		for sp in spots:
 			if sp.id == want:
 				var r := Rect2(sp.poly[0], Vector2.ZERO)
@@ -79,86 +87,76 @@ func _ready() -> void:
 	add_child(fade)
 
 # ================================================================== the garth
+## The yard (Cole, 2026-12-05: the abbey rebuild): the whole abbey round a green, seen from its middle (AbbeyRing, the
+## baked 360-degree panorama). Drag or the arrow keys (A and D) turn the view; hovering a building lifts it and shows its
+## plaque; clicking it goes in. The company is no longer stood in the yard: it lives in the UI (the Company button).
+var ring: AbbeyRing = null
+var yard_heading := 0.0     # where the player was facing, so leaving a building brings them back facing its door
+var company_btn: Button = null
+const RING_ROOM := {"smithy": "smithy", "almonry": "almonry", "cellarium": "cellarium", "infirmarium": "infirmarium",
+	"guesthouse": "guesthouse", "scriptorium": "scriptorium", "sacristy": "sacristy", "chapter": "chapter"}
+
 func show_garth() -> void:
 	Run.meta_load()
 	_clear_scene()
 	place = "garth"
-	Lighting.load_scene(GARTH + "garth.light.json")
 	Sfx.world("abbey")
 	Sfx.ambience("amb.abbey")
 	Sfx.music("mus.abbey")
-	var party: Dictionary = Lighting._json(GARTH + "party.json")
-	var mz: float = party.monument_z
-	var n: int = Abbey.party_heroes().size()
-	var slots: Array = party.party.filter(func(p): return int(p.slot) < n)
-	slots.sort_custom(func(a, b): return a.z > b.z)
-	_layer(GARTH, "bg")
-	var company: Array = Abbey.party_heroes()
-	cast = _cast_company(slots, company)
-	# the company and the townsfolk, far to near: whoever stands behind the cross is drawn before it
-	var people: Array = []
-	for p in slots:
-		people.append({"z": float(p.z), "hero": p})
-	var FJ: Dictionary = Lighting._json(GARTH + "folk/folk.json")
-	var occ: Texture2D = Lighting.tex_at(GARTH + "bg_d.png")
-	for s in FJ.get("folk", []):
-		people.append({"z": float(s.Z), "folk": s})
-	people.sort_custom(func(a, b): return a.z > b.z)
-	var placed_monument := false
-	for e in people:
-		if not placed_monument and e.z <= mz:
-			_layer(GARTH, "monument")
-			placed_monument = true
-		if e.has("hero"):
-			_garth_hero(e.hero, company)
-		else:
-			if e.folk.has("clip"):
-				# seen only through an opening (Fenn at the dole hatch, the Hosteller in his door): the painted wall
-				# is not a depth the figure can test against, so the opening itself frames him
-				var r: Array = e.folk.clip
-				var frame := Control.new()
-				frame.clip_contents = true
-				frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				frame.position = Vector2(r[0], r[1])
-				frame.size = Vector2(r[2], r[3])
-				world.add_child(frame)
-				var ff := FolkFigure.make(null, e.folk, null, Vector2(r[0], r[1]))
-				frame.add_child(ff)
-			else:
-				world.add_child(FolkFigure.make(null, e.folk, occ))
-	if not placed_monument:
-		_layer(GARTH, "monument")
-	_layer(GARTH, "fg")
-	_garth_life()
-	var J: Dictionary = Lighting._json(GARTH + "garth_hotspots.json")
-	var hs: Dictionary = J.get("hotspots", {})
-	var order := []
-	for k in hs:
-		if str(k).begins_with("company"):
-			if k == "company_cross" or int(hs[k].get("slot", 0)) < n:
-				order.push_front(k)
-		else:
-			order.append(k)
-	for k in order:
-		var h: Dictionary = hs[k]
-		var ol: Node = null
-		var op := GARTH + "hover/%s_outline.png" % k
-		if Lighting.tex_at(op) != null:
-			ol = _outline(op)
-		spots.append({"id": k, "poly": _poly(h.poly), "label": h.label if not str(k).begins_with("company") else "The company", "outline": ol})
-	_signs(true)
-	UiFlair.motes(world, Rect2(-400, -125, 2400, 1250), 60)   # dust drifting through the Abbey's light, out to the window
+	ring = AbbeyRing.new()
+	ring.can_input = func(): return visible and input_on and panel == null and title_ui == null
+	world.add_child(ring)
+	ring.set_heading(yard_heading)
+	ring.building_pressed.connect(_ring_pressed)
 	_hud()
+	_company_button()
 	if main != null and main.coop != null:
 		main.coop.set_place("the garth")
 	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
 		if Tutor.is_done("room_guesthouse"):
-			# back in the garth after the Guesthouse, before the first descent: every door, one line each; each keeper
+			# back in the yard after the Guesthouse, before the first descent: every door, one line each; each keeper
 			# still explains their room in full the first time it is entered (Cole, 2026-12-02)
 			Tutor.offer("abbey_tour")
 
-# ------------------------------------------------------------------ the garth's own life (2026-12-02)
+func _ring_pressed(key: String) -> void:
+	if not input_on or panel != null:
+		return
+	yard_heading = ring.heading
+	if RING_ROOM.has(key):
+		var room: String = RING_ROOM[key]
+		Sfx.play("hub.building.enter." + room)
+		_go(func(): show_room(room))
+	elif key == "church":
+		if main.coop.session() and not main.coop.is_host:
+			note("%s leads the company through the doors and chooses the descent. You go down with it when it sets out." % main.coop.slot_name(1))
+		else:
+			Sfx.play("hub.church")
+			_go(func(): main.open_church())
+
+## The company, as a carved board at the foot of the view: who will descend; it opens the company panel (it was the
+## party standing at the cross in the old cloister).
+func _company_button() -> void:
+	var n: int = Abbey.party_heroes().size()
+	company_btn = Button.new()
+	company_btn.text = "The Company  ·  %d" % n
+	company_btn.add_theme_font_override("font", UiStyle.font_sc)
+	company_btn.add_theme_font_size_override("font_size", 24)
+	company_btn.add_theme_color_override("font_color", Color("2b1d12"))
+	company_btn.add_theme_color_override("font_hover_color", Color("5a2a10"))
+	for st in ["normal", "hover", "pressed", "focus"]:
+		company_btn.add_theme_stylebox_override(st, ShopPanel.sbox("btn", 18))
+	company_btn.size = Vector2(280, 58)
+	company_btn.position = Vector2(800 - 140, 1000 - 58 - 22)
+	company_btn.focus_mode = Control.FOCUS_NONE
+	company_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	company_btn.tooltip_text = "Choose who descends: two to four heroes"
+	company_btn.pressed.connect(func():
+		if input_on and panel == null:
+			Sfx.play("hub.hero.select")
+			open_panel("company"))
+	hud.add_child(company_btn)
+
 const BRAZIER_AT := Vector2(642, 556)   # the brazier's bowl, from grim/garth.js (BRAZIER at X -1.1, Z 5.3)
 
 ## Embers and smoke rising off the brazier, and crows crossing the sky now and then.
@@ -470,6 +468,10 @@ func _hero_figure(h: Dictionary, feet: Vector2, height: float, z: float, act := 
 
 # ================================================================== shared scene bits
 func _clear_scene() -> void:
+	if ring != null:
+		yard_heading = ring.heading
+	ring = null
+	company_btn = null
 	if world:
 		world.queue_free()
 	world = Node2D.new()
@@ -930,6 +932,8 @@ func back_to_title() -> void:
 	pan.tween_callback(_title_ui)
 
 func _ensure_sky() -> void:
+	if ring != null:
+		return
 	if sky == null:
 		sky = Sprite2D.new()
 		sky.centered = false
@@ -1151,6 +1155,11 @@ func _title_rule(pos: Vector2, w: float) -> Control:
 	return c
 
 func _set_pan(v: float) -> void:
+	if ring != null:   # the yard tilts up into its own sky (the old painted sky is not used with it)
+		ring.lift = v
+		cam.position.y = 0.0
+		Lighting.set_shift(Vector2.ZERO)
+		return
 	cam.position.y = v
 	Lighting.set_shift(Vector2(0, v))
 

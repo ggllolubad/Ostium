@@ -42,8 +42,12 @@ func _initialize() -> void:
 	if only == "" or only == "garth":
 		hub.show_garth()
 		await _shot("garth")
-		hub._hover(Vector2(800, 330))
+		hub.ring.hover_at(Vector2(800, 420))
+		for k in 20:
+			await process_frame
 		await _shot("garth_hover")
+		hub.ring.set_heading(deg_to_rad(104))
+		await _shot("garth_east")
 	for room in ["smithy", "infirmarium", "almonry", "cellarium", "sacristy", "scriptorium", "chapter", "guesthouse"]:
 		if only != "" and only != room and only != "panels":
 			continue
