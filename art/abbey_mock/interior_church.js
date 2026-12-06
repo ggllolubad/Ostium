@@ -199,7 +199,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       items.push({ d: dist([sg * PX, 9.9, 7]) + 0.5, draw: () => beam([sg * (PX - 0.45), 9.95, 0], [sg * (PX - 0.45), 9.95, RZ], 0.16, '#a8a088') }); }
 
     // ---- the east end: the gallery across it on slim shafts, its pierced parapet, stairs up at both sides
-    unit(b, [box(-RX, RX, GY - 0.25, GY, GZ, RZ, pale, { front: [x => x.line(x.umin, 0.18, x.umax, 0.18, 0.004, x.lw * 1.2, '#2a2620', 0.6)] })], [], { bias: 0.4, c: [0, GY, GZ + 0.7] });
+    unit(b, [box(-RX, RX, GY - 0.25, GY, GZ, RZ, pale, { front: [x => x.line(x.umin, 0.18, x.umax, 0.18, 0.004, x.lw * 1.2, '#2a2620', 0.6)] })], [], { bias: -0.6, c: [0, GY, GZ + 0.7] });
     items.push({ d: dist([0, GY + 0.5, GZ]) - 0.3, draw: () => { let o = ''; const y0 = GY, y1 = GY + 0.5, z = GZ;
       const PE = RX - 0.68;   // (the parapet stops short of the walls: the stairs come up through the gaps at its ends)
       o += quad([[-PE, y0, z], [RX, y0, z], [RX, y1, z], [-PE, y1, z]], '#b8b098', 1.4);
@@ -208,8 +208,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       for (const sg of [-1]) { const nx = sg * PE; o += quad([[nx - 0.09, y0, z - 0.09], [nx + 0.09, y0, z - 0.09], [nx + 0.09, y1 + 0.35, z - 0.09], [nx - 0.09, y1 + 0.35, z - 0.09]], '#c8c0a8', 1.4); const cp = P([nx, y1 + 0.42, z - 0.09]); if (cp) o += `<circle cx="${f1(cp[0])}" cy="${f1(cp[1])}" r="${f1(0.1 * pm([nx, y1, z]))}" fill="#d8d0b8" stroke="${INK}" stroke-width="1.2"/>`; }   // the newel posts at the stair heads
       return o; } });
     // the gallery carried on stone corbels let into the east wall between the doors (no posts in front of them)
-    for (const x of [-4.95, -3.71, -2.53, -1.42, 1.42, 2.53, 3.71, 4.95]) items.push({ d: dist([x, GY - 0.4, RZ]) + 0.25, draw: () => { const zf = RZ - 0.01, zb = GZ + 0.08, y0 = GY - 0.26;
-      return quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.09, y0, zf], [x - 0.09, y0, zf]], '#6a6456', 1) + quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.05, y0 - 0.42, zf], [x - 0.05, y0 - 0.42, zf]], '#d0c8b0', 1.2) + quad([[x - 0.09, y0, zb], [x - 0.05, y0 - 0.42, zf], [x - 0.09, y0, zf]], '#a8a088', 1); } });
+    // (the gallery is a stone slab carried in the east wall: its front moulded, a shadow under its lip)
     for (const sg of [-1]) items.push({ d: dist([sg * (RX - 0.45), 1.7, GZ - 1.6]) + 0.1, draw: () => { let o = ''; const n = 12, z0 = GZ - 3.0, z1 = GZ, x0 = sg * RX, x1 = sg * (RX - 0.6), rise = GY / n, run = (z1 - z0) / n;
       const prof = [[x1, 0, z0]]; for (let k = 0; k < n; k++) prof.push([x1, rise * (k + 1), z0 + run * k], [x1, rise * (k + 1), z0 + run * (k + 1)]); prof.push([x1, GY - 0.25, z1], [x1, 0, z1]);
       const q = prof.map(P); if (q.some(v => !v)) return ''; const ys = q.map(v => v[1]); o += `<path d="${polyD(q)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#a8a088'], [1, '#6a6450']])}" stroke="${INK}" stroke-width="1.6"/><path d="${polyD(q)}" fill="url(#mottle)" opacity="0.4"/>`;
@@ -241,9 +240,11 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
         o += `<g clip-path="url(#${cid})">${g}</g><path d="${polyD(q)}" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
         // what the world has done to its door
         const top = P([xc, y0 + h * 1.08, zf - 0.09]), pw = pm([xc, y0 + h, RZ]);
-        if (D0.ex === 'ice') for (let k = 0; k < 9; k++) { const t = (k + 0.5) / 9, a = P([xc - w * 0.62 + t * w * 1.24, y0 + h * (sh === 'rect' ? 1.02 : 0.95 - Math.abs(t - 0.5) * 0.5), zf - 0.1]); if (a) { const L = (0.08 + (k * 37 % 10) / 50) * pw; o += `<path d="M${f1(a[0] - 0.025 * pw)} ${f1(a[1])} L${f1(a[0] + 0.025 * pw)} ${f1(a[1])} L${f1(a[0])} ${f1(a[1] + L)} Z" fill="#e0f0ff" stroke="${INK}" stroke-width="0.8"/>`; } }
-        if (D0.ex === 'vines') { const r = rng(idx + 5); for (let k = 0; k < 3; k++) { let p = [xc + (r() - 0.5) * w * 1.2, y0, zf - 0.1]; for (let j = 0; j < 8; j++) { const p2 = [p[0] + (r() - 0.5) * 0.18, p[1] + h * 0.14, zf - 0.1]; o += line3(p, p2, Math.max(1, 0.025 * pw), '#3a5a2a'); const lf = P(p2); if (lf && r() < 0.6) o += `<ellipse cx="${f1(lf[0])}" cy="${f1(lf[1])}" rx="${f1(0.05 * pw)}" ry="${f1(0.025 * pw)}" fill="#4a7a3a" stroke="${INK}" stroke-width="0.6"/>`; p = p2; } } }
-        if (D0.ex === 'roots') { const r = rng(idx); for (let k = 0; k < 4; k++) { const sx = xc + (r() - 0.5) * w * 1.3; o += line3([sx, y0 + h * 1.08, zf - 0.1], [sx + (r() - 0.5) * 0.3, y0 + h * (0.3 + r() * 0.4), zf - 0.1], Math.max(1.2, 0.04 * pw), '#4a3422'); } }
+        const topAt = du => { if (sh === 'rect') return y0 + h; const r0 = w / 2, a = Math.min(1, Math.abs(du) / r0); return sh === 'round' ? y0 + h - r0 + Math.sqrt(1 - a * a) * r0 : y0 + h - (h - (y0 + h - w * 0.6 - y0)) * 0 - a * w * 0.6; };
+        if (D0.ex === 'ice') for (let k = 0; k < 9; k++) { const du = ((k + 0.5) / 9 - 0.5) * w * 0.92, a = P([xc + du, topAt(du) - 0.01, zf - 0.1]); if (a) { const L = (0.07 + (k * 37 % 10) / 60) * pw; o += `<path d="M${f1(a[0] - 0.022 * pw)} ${f1(a[1])} L${f1(a[0] + 0.022 * pw)} ${f1(a[1])} L${f1(a[0])} ${f1(a[1] + L)} Z" fill="#e0f0ff" stroke="${INK}" stroke-width="0.8"/>`; } }
+        // (vines on the gallery start above the parapet's line)
+        if (D0.ex === 'vines') { const r = rng(idx + 5); for (const sg of [-1, 1]) { const ux = xc + sg * w * 0.6, yb = y0 + (y0 > 0.5 ? 0.45 : 0); let p = [ux, yb, zf - 0.1]; const n = 5 + Math.floor(r() * 3); for (let j = 0; j < n; j++) { const p2 = [ux + (r() - 0.5) * 0.06, yb + (j + 1) * h * 0.1, zf - 0.1]; o += line3(p, p2, Math.max(1, 0.025 * pw), '#3a5a2a'); const lf = P(p2); if (lf) o += `<ellipse cx="${f1(lf[0] + sg * 0.03 * pw)}" cy="${f1(lf[1])}" rx="${f1(0.05 * pw)}" ry="${f1(0.025 * pw)}" fill="#4a7a3a" stroke="${INK}" stroke-width="0.6"/>`; p = p2; } } }
+        if (D0.ex === 'roots') { const r = rng(idx); for (const sg of [-1, 1]) for (let k = 0; k < 2; k++) { const sx = xc + sg * w * (0.55 + k * 0.05); o += line3([sx, topAt(sg * w * 0.45) + 0.05, zf - 0.1], [sx + sg * 0.02, y0 + h * (0.3 + r() * 0.3), zf - 0.1], Math.max(1.2, 0.035 * pw), '#4a3422'); } }
         if (D0.ex === 'comb' && top) for (let k = 0; k < 7; k++) { const hx = top[0] + (k - 3) * 0.075 * pw, hy = top[1] + (k % 2) * 0.04 * pw, r0 = 0.04 * pw; o += `<path d="M${[0, 1, 2, 3, 4, 5].map(j => { const a = j * Math.PI / 3; return f1(hx + Math.cos(a) * r0) + ' ' + f1(hy + Math.sin(a) * r0); }).join(' L')} Z" fill="#d8a830" stroke="${INK}" stroke-width="0.8"/>`; }
         if (D0.ex === 'broken' && top) o += `<path d="M${f1(top[0] - 0.1 * pw)} ${f1(top[1])} L${f1(top[0] + 0.05 * pw)} ${f1(top[1] + 0.12 * pw)} L${f1(top[0] + 0.25 * pw)} ${f1(top[1] + 0.02 * pw)} L${f1(top[0] + 0.35 * pw)} ${f1(top[1] - 0.02 * pw)} Z" fill="#05040a"/>`;
         if (D0.ex === 'ember') o += glow([xc, y0 + h * 0.5, zf - 0.1], 1.3, '#8a50ff', 0.18);
@@ -260,12 +261,15 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       // the leaf stands open inward, into the world (so nothing of it crosses the next door): a dark sliver at the left
       // jamb inside the doorway, its iron straps; a candle burning either side of the door
       items.push({ d: dist([xc, y0 + h / 2, RZ - 0.35]) - 0.05, draw: () => { const lh = (sh === 'rect' ? h : h - w * 0.5) * 0.98, hx = xc - w / 2 + 0.02;
-        let o = glow([xc, y0 + 0.02, RZ - 0.7], 1.6, D0.glow, 0.3) + quad([[hx, y0 + 0.02, RZ - 0.02], [hx + 0.16, y0 + 0.02, RZ + 0.55], [hx + 0.16, y0 + lh * 0.9, RZ + 0.55], [hx, y0 + lh, RZ - 0.02]], mix('#2a1c12', D0.glow, 0.15), 1.2);
-        for (const t of [0.2, 0.7]) o += line3([hx, y0 + lh * t, RZ - 0.025], [hx + 0.14, y0 + lh * t * 0.95, RZ + 0.5], 0.025 * pm([xc, y0, RZ]) + 0.8, '#24242c');
-        for (const sg of [-1, 1]) o += candle([xc + sg * w * 0.78, y0, RZ - 0.3], 0.2 + 0.06 * ((idx + sg) % 2));
+        // (the leaf drawn inside the doorway's outline only: seen from below an upper door's leaf otherwise hung down over the gallery)
+        const q = open.map(([u, v]) => P([u, v, RZ - 0.02])); if (q.some(v => !v)) return ''; const cid = K.id('lf'); K.S.DEFS.push(`<clipPath id="${cid}"><path d="${polyD(q)}"/></clipPath>`);
+        let lf = quad([[hx, y0 + 0.02, RZ - 0.02], [hx + 0.16, y0 + 0.02, RZ + 0.55], [hx + 0.16, y0 + lh * 0.9, RZ + 0.55], [hx, y0 + lh, RZ - 0.02]], mix('#2a1c12', D0.glow, 0.15), 1.2);
+        for (const t of [0.2, 0.7]) lf += line3([hx, y0 + lh * t, RZ - 0.025], [hx + 0.14, y0 + lh * t * 0.95, RZ + 0.5], 0.025 * pm([xc, y0, RZ]) + 0.8, '#24242c');
+        let o = (y0 < 0.5 ? glow([xc, y0 + 0.02, RZ - 0.7], 1.6, D0.glow, 0.3) : '') + `<g clip-path="url(#${cid})">${lf}</g>`;
+        if (y0 < 0.5) for (const sg of [-1, 1]) o += candle([xc + sg * w * 0.8, y0, RZ - 0.3], 0.2 + 0.06 * ((idx + sg) % 2));   // (candles on the floor only: the gallery's would show under its parapet)
         return o; } }); };
-    LOWER.forEach(([wk, x], i) => doorAt(wk, x, 0, 0.82, 2.5, i));
-    UPPER.forEach(([wk, x], i) => doorAt(wk, x, GY + 0.0, 0.76, 2.35, 8 + i));
+    LOWER.forEach(([wk, x], i) => doorAt(wk, x, 0, 0.78, 2.45, i));   // (every world's door the same size, both rows)
+    UPPER.forEach(([wk, x], i) => doorAt(wk, x, GY + 0.0, 0.78, 2.45, 8 + i));
 
     // ---- the sealed door: larger, closed, black oak bound in iron, chained across with a great lock; frost creeping out
     // of its seams onto the stone; a cold light breathing at the cracks
