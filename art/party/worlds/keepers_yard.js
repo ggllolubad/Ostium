@@ -219,6 +219,18 @@ function lucanLit(room) {
   try { const f = h.build(); if (!room) breath(f, [404, 300], [1, 0.2]); KK.glow(f, [470, 300], 90, 70, '#ffb060', room ? 0.3 : 0.35); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ SISTER IDE, THE SACRISTAN, in the yard and the sacristy
+// Her own figure (worlds/keepers.js ide: the relic case under her bare hand, the sanctus bell held silent, the band over
+// her eyes, frost on her breath), relit: in the yard at the case she sets out under the pentice by her door for those who
+// come to see the Teeth, the votive candles warm below her, the moon cold on her back; inside by the candles on the
+// credence and the red of the sanctuary lamp.
+function ideLit(room) {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'ide');
+  Fig.forceOpts = room ? { light: [0.6, -0.7], keyTint: '#ffcf9a', shadowTint: '#241820', rim: '#c86a5a', rimDir: [-1, -0.2], grimeY: 720 }
+    : { light: [0.6, -0.6], keyTint: '#ffc888', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 720 };
+  try { const f = h.build(); KK.glow(f, [440, 560], 110, 80, '#ffb060', room ? 0.22 : 0.3); return f; } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ TRAVELLERS AT THE GUESTHOUSE TABLE (seated, side on)
 // The ones waiting to be taken on (Cole, 2026-12-05: at the keepers' quality, not cut-outs). Seated on the bench facing
 // right toward the board: seat 0.46 m, board 0.76 m (325 px/m: seat y 640, board y 543, the bench at x 300). Bones:
@@ -387,6 +399,8 @@ module.exports = {
     ...[0, 1, 2, 3, 4, 5].map(v => ({ key: 'traveller' + v, name: v > 3 ? 'A brother at his carrel' : 'A traveller at the guesthouse table', tier: 'human', w: W, h: H_, build: () => seatedTraveller(v) })),
     { key: 'lucan', name: 'Brother Lucan, the Armarius (yard)', tier: 'human', w: W, h: H_, build: () => lucanLit(false) },
     { key: 'lucan_room', name: 'Brother Lucan in the scriptorium', tier: 'human', w: W, h: H_, build: () => lucanLit(true) },
+    { key: 'ide', name: 'Sister Ide, the Sacristan (yard)', tier: 'human', w: W, h: H_, build: () => ideLit(false) },
+    { key: 'ide_room', name: 'Sister Ide in the sacristy', tier: 'human', w: W, h: H_, build: () => ideLit(true) },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };

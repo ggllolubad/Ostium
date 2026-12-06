@@ -16,6 +16,7 @@ const WENNA = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_w
 const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480, E: 1.65 },
   lamps: cam => { const fl = 1 + 0.06 * Math.sin(cam.t * 3.7) + 0.03 * Math.sin(cam.t * 6.3); return [{ p: BRAZ, k: 1.7 * fl }, { p: [0, 1.4, 12.9], k: 0.9 }, { p: [-2.4, 2.2, 2.2], k: 0.8 }, { p: [2.6, 1.6, 2.4], k: 0.5 }]; },
   build: ctx => {
+    ctx.b.stone = 'rubble';   // the same stone as the building outside (town3d.js)
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, prismN, mats, courses, M, face, items, cam, camW, dist, FL, RX, RZ, RH, rng, sprite, keeper, moonShaft, dado, win, shelfGoods, ironLantern, boards } = ctx;
     const P = T.ptW, pm = p => T.pxmAt(p), RR = RH + 2.4;   // the ridge
     const line3 = (a, c, w, col, op = 1) => { const A = P(a), B = P(c); return A && B ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };

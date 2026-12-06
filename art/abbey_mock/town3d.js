@@ -193,26 +193,92 @@ module.exports = function Town3D(K, cam, EM) {
   // ashlar, as in Cole's reference rooms (2026-12-05: nave, crypt_vault, throne...): dark mortar showing between, every
   // stone its own cel with its own tone and a touch of its own hue (grey-blue, brown, ochre), a lit top edge, the odd
   // chipped corner; courses of uneven height. Far away, fewer and bigger stones.
-  function courses(seed, step = 0.42) {
+  // ---- stone (Cole, 2026-12-05: "all reads as the same homogenous stone"): each building is built of its own stone,
+  // named on its Building (b.stone) or in the courses() call, and laid its own way. The face's lit colour (x.col) is
+  // tinted per kind, so the moon, the lamps and the haze still shade it.
+  //   grey    the old general walling (default)
+  //   ashlar  pale dressed limestone in long even courses, fine joints (the church)
+  //   sand    honey sandstone, dressed but weathered: bedding lines, eroded faces, rust streaks (the scriptorium)
+  //   red     dark red sandstone, squared, a few pale replacement blocks (the sacristy)
+  //   flint   knapped flints set in lime with bands of pale ashlar lacing every metre (the chapter house)
+  //   rubble  random rubble: irregular stones of every size in thick mortar, pinned with chips (stores, the curtain wall)
+  //   granite big dark grey blocks, speckled (the cellarium, the gate, the towers)
+  // Every kind also gets damp and moss rising from the foot, rain streaks, and sometimes a patch of later repair in a
+  // different stone.
+  const STONES = {
+    grey: { mul: [1, 1, 1], step: 0.42, w: [0.36, 0.95], tv: 0.42, hues: true },
+    ashlar: { mul: [1.28, 1.22, 1.08], step: 0.36, w: [0.6, 1.2], tv: 0.2, even: true, gap: 0.6 },
+    sand: { mul: [1.36, 1.12, 0.82], step: 0.32, w: [0.42, 1.05], tv: 0.3, bed: true, erode: true, rust: true },
+    red: { mul: [1.24, 0.84, 0.74], step: 0.34, w: [0.45, 0.95], tv: 0.26, even: true, spot: '#b8a890' },
+    flint: { mul: [1.15, 1.1, 1.0], flint: true },
+    rubble: { mul: [1.08, 1.02, 0.94], rubble: true },
+    granite: { mul: [0.9, 0.92, 0.98], step: 0.5, w: [0.7, 1.5], tv: 0.4, speck: true, hues: true },
+  };
+  const scl = (col, m) => { const n = parseInt(col.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v, k) => Math.max(0, Math.min(255, Math.round(v * m[k])))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+  function courses(seed, step0, kind0) {
     return x => {
       if (x.pxm < 5) return '';
-      const base = x.col || STONE, far = x.pxm < 12; let s = '';
-      const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0);
-      if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#05060a', 0.5)}"/>`;
-      const g = Math.max(0.016, 1.5 / x.pxm), st = far ? step * 1.5 : step;
-      for (let v = 0, k = 0; v < x.vmax; k++) {
-        const rr = rng(seed * 131 + k * 7 + 1), h = st * (0.75 + rr() * 0.5);
-        for (let u = x.umin - rr() * 0.6; u < x.umax;) {
-          const w = (far ? 0.8 : 0.36) + rr() * (far ? 1.0 : 0.95), tr = rr(), t = tr < 0.08 ? 0.3 + rr() * 0.12 : tr > 0.9 ? -0.32 : (rr() - 0.5) * 0.42, hue = rr(), chip = rr(), j = () => (rr() - 0.5) * 0.04;
-          const pts = [[u + g + j(), v + g + j()], [u + w - g + j(), v + g + j()], [u + w - g + j(), v + h - g + j()], [u + g + j(), v + h - g + j()]];
-          if (chip < 0.14) pts.splice(3, 1, [u + g + 0.1, v + h - g], [u + g, v + h - g - 0.1]);
-          const q = x.proj(pts, 0.002);
-          if (q) { const c0 = mix(base, t < 0 ? '#05060a' : '#e8ecf4', Math.abs(t)), c = hue < 0.28 ? mix(c0, '#7a6040', 0.3) : hue < 0.52 ? mix(c0, '#3e5070', 0.16) : hue < 0.64 ? mix(c0, '#8a7848', 0.28) : hue < 0.7 ? mix(c0, '#4a5a40', 0.2) : c0;
-            s += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.45)}" stroke-opacity="0.55"/>`;
-            if (!far) s += x.line(u + g * 2, v + h - g * 1.6, u + w - g * 2, v + h - g * 1.6, 0.003, x.lw * 0.55, mix(c, '#ffffff', 0.2), 0.6); }
-          u += w;
+      const K0 = STONES[kind0 || (x.b && x.b.stone) || 'grey'] || STONES.grey, far = x.pxm < 12; let s = '';
+      const base = scl(x.col || STONE, K0.mul), step = step0 || K0.step || 0.42;
+      const g = Math.max(0.016, 1.5 / x.pxm) * (K0.gap || 1);
+      const rp = rng(seed * 17 + 3), patch = rp() < 0.55 && x.umax - x.umin > 2.5 ? { u0: x.umin + rp() * (x.umax - x.umin - 1.6), w: 0.9 + rp() * 1.4, v0: rp() * Math.max(0.5, x.vmax - 2), h: 0.8 + rp() * 1.6, c: rp() < 0.6 ? '#8a7a5e' : '#7a7a80' } : null;
+      const inPatch = (u, v) => patch && u > patch.u0 && u < patch.u0 + patch.w && v > patch.v0 && v < patch.v0 + patch.h;
+      const block = (pts, c, u, v, w, h) => { const q = x.proj(pts, 0.002); if (!q) return;
+        s += `<path d="${P2(q)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.45)}" stroke-opacity="0.55"/>`;
+        if (far) return; s += x.line(u + g * 2, v + h - g * 1.6, u + w - g * 2, v + h - g * 1.6, 0.003, x.lw * 0.55, mix(c, '#ffffff', 0.2), 0.6); };
+      if (K0.flint) {   // lime bed, flints in it, ashlar lacing bands
+        const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0); if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#c8c0a8', 0.25)}"/>`;
+        const r = rng(seed * 41 + 9);
+        for (let v = 0; v < x.vmax; v += 1.0) {
+          for (let vv = v; vv < Math.min(v + 0.72, x.vmax); vv += far ? 0.2 : 0.12) for (let u = x.umin + r() * 0.1; u < x.umax; u += (far ? 0.2 : 0.1) + r() * 0.06) {
+            const R0 = (far ? 0.08 : 0.04) + r() * 0.025, pts = []; for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; pts.push([u + Math.cos(a) * R0 * (0.8 + r() * 0.4), vv + 0.06 + Math.sin(a) * R0 * 0.8 * (0.8 + r() * 0.4)]); }
+            const q = x.proj(pts, 0.002); if (q) s += `<path d="${P2(q)}" fill="${mix(scl(x.col || STONE, [0.55, 0.57, 0.62]), r() < 0.3 ? '#e8e4dc' : '#14161c', r() * 0.35)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.35)}" stroke-opacity="0.5"/>`; }
+          // the lacing: two courses of pale squared stone
+          for (let row = 0; row < 2; row++) { const vb = v + 0.72 + row * 0.14, rr = rng(seed * 7 + v * 13 + row); for (let u = x.umin - rr() * 0.4; u < x.umax;) { const w = 0.3 + rr() * 0.4; block([[u + g, vb + g], [u + w - g, vb + g], [u + w - g, vb + 0.14 - g], [u + g, vb + 0.14 - g]], mix(scl(x.col || STONE, [1.3, 1.24, 1.12]), '#05060a', rr() * 0.15), u, vb, w, 0.14); u += w; } }
         }
-        v += h;
+      } else if (K0.rubble) {   // irregular stones of every size, thick mortar, pinned with chips
+        const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0); if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#3a3830', 0.35)}"/>`;
+        for (let v = 0, k = 0; v < x.vmax; k++) { const rr = rng(seed * 131 + k * 7 + 1), h = (far ? 0.5 : 0.22) + rr() * (far ? 0.3 : 0.2);
+          for (let u = x.umin - rr() * 0.5; u < x.umax;) { const big = rr() < 0.12, w = ((far ? 0.6 : 0.18) + rr() * (far ? 0.8 : 0.6)) * (big ? 1.7 : 1), hh = h * (big ? 1.5 : 0.55 + rr() * 0.45), dv = (h - hh) * rr() * (big ? 0 : 1) - (big ? h * 0.25 : 0), n = 5 + Math.floor(rr() * 3), cx = u + w / 2, cy = v + dv + hh / 2, pts = [], a0 = rr() * 6;
+            for (let j = 0; j < n; j++) { const a = a0 + j / n * Math.PI * 2 + (rr() - 0.5) * 0.5, rad2 = 0.7 + rr() * 0.36, sq = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); pts.push([cx + Math.cos(a) / sq * (w / 2 - g * 1.5) * rad2, cy + Math.sin(a) / sq * (hh / 2 - g * 1.5) * rad2]); }
+            const t = (rr() - 0.5) * 0.6, hue = rr(); let c = mix(inPatch(cx, cy) ? scl(x.col || STONE, [1.25, 1.1, 0.9]) : base, t < 0 ? '#05060a' : '#e8ecf4', Math.abs(t));
+            c = hue < 0.3 ? mix(c, '#7a6040', 0.3) : hue < 0.45 ? mix(c, '#3e5070', 0.18) : hue < 0.55 ? mix(c, '#5a4a3a', 0.3) : c;
+            block(pts, c, u, v + dv, w, hh);
+            if (!far && rr() < 0.35) { const p = x.P(u + w + 0.01, v + dv + hh * rr(), 0.003); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.8, 0.025 * x.pxm))}" fill="${mix(base, '#14161c', 0.4)}"/>`; }
+            u += w; }
+          v += h; }
+      } else {   // coursed and squared: ashlar, sandstone, red, granite, grey
+        const mq = x.proj([[x.umin - 1, -0.5], [x.umax + 1, -0.5], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0);
+        if (mq) s += `<path d="${P2(mq)}" fill="${mix(base, '#05060a', 0.5)}"/>`;
+        const st = far ? step * 1.5 : step;
+        for (let v = 0, k = 0; v < x.vmax; k++) {
+          const rr = rng(seed * 131 + k * 7 + 1), h = K0.even ? st : st * (0.75 + rr() * 0.5);
+          for (let u = x.umin - rr() * 0.6; u < x.umax;) {
+            const w = (far ? 0.8 : K0.w[0]) + rr() * (far ? 1.0 : K0.w[1] - K0.w[0] + 0.0), tr = rr(), t = tr < 0.08 ? 0.3 + rr() * 0.12 : tr > 0.9 ? (K0.hues ? -0.32 : -0.2) : (rr() - 0.5) * K0.tv, hue = rr(), chip = rr(), j = () => (rr() - 0.5) * (K0.even ? 0.012 : 0.04);
+            const pts = [[u + g + j(), v + g + j()], [u + w - g + j(), v + g + j()], [u + w - g + j(), v + h - g + j()], [u + g + j(), v + h - g + j()]];
+            if (chip < 0.14) pts.splice(3, 1, [u + g + 0.1, v + h - g], [u + g, v + h - g - 0.1]);
+            const pb = inPatch(u + w / 2, v + h / 2);
+            let c = mix(pb ? mix(base, patch.c, 0.28) : base, t < 0 ? '#05060a' : '#e8ecf4', Math.abs(t));
+            if (K0.hues) c = hue < 0.28 ? mix(c, '#7a6040', 0.3) : hue < 0.52 ? mix(c, '#3e5070', 0.16) : hue < 0.64 ? mix(c, '#8a7848', 0.28) : hue < 0.7 ? mix(c, '#4a5a40', 0.2) : c;
+            else if (K0.spot && hue < 0.06) c = mix(scl(x.col || STONE, [1.4, 1.35, 1.25]), '#05060a', 0.1);   // a pale replacement block
+            else if (hue < 0.2) c = mix(c, '#4a3a2a', 0.18);
+            block(pts, c, u, v, w, h);
+            if (!far) {
+              if (K0.bed && rr() < 0.6) for (let b2 = 1; b2 < 3; b2++) s += x.line(u + g * 3, v + h * b2 / 3 + (rr() - 0.5) * 0.03, u + w - g * 3, v + h * b2 / 3 + (rr() - 0.5) * 0.03, 0.003, x.lw * 0.35, mix(c, '#2a1a10', 0.4), 0.45);
+              if (K0.erode && rr() < 0.12) { const q = x.proj([[u + w * 0.2, v + h * 0.25], [u + w * 0.8, v + h * 0.3], [u + w * 0.7, v + h * 0.7], [u + w * 0.25, v + h * 0.65]], 0.003); if (q) s += `<path d="${P2(q)}" fill="${mix(c, '#14100c', 0.35)}" opacity="0.7"/>`; }
+              if (K0.speck) { const r3 = rng(Math.round(u * 97 + v * 31 + seed)); for (let m = 0; m < 5; m++) { const p = x.P(u + w * r3(), v + h * r3(), 0.003); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.5, 0.012 * x.pxm))}" fill="${r3() < 0.5 ? '#14161c' : '#c8ccd4'}" opacity="0.5"/>`; } }
+            }
+            u += w;
+          }
+          v += h;
+        }
+      }
+      if (!far) {
+        // damp and moss rising from the foot, rain streaks down from the top, rust bleeding from the sandstone
+        const dq = x.proj([[x.umin, 0], [x.umax, 0], [x.umax, 0.9], [x.umin, 0.9]], 0.004); if (dq) { const [a2, b2] = ybox(dq); s += `<path d="${P2(dq)}" fill="${lin(0, b2, 0, a2, [[0, '#1a2414', 0.5], [1, '#1a2414', 0]])}"/>`; }
+        const rm = rng(seed * 3 + 77); for (let k = 0; k < Math.round((x.umax - x.umin) * 1.4); k++) { const u = x.umin + rm() * (x.umax - x.umin), v = rm() * 0.5, p = x.P(u, v, 0.004); if (p) s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1((0.08 + rm() * 0.15) * x.pxm)}" ry="${f1((0.04 + rm() * 0.06) * x.pxm)}" fill="${rm() < 0.5 ? '#3a5a2a' : '#2a3a1e'}" opacity="${f1(0.25 + rm() * 0.25)}"/>`; }
+        for (let k = 0; k < Math.round((x.umax - x.umin) * 0.6); k++) { const u = x.umin + rm() * (x.umax - x.umin), v1 = x.vmax * (0.55 + rm() * 0.45), v0 = v1 - 0.8 - rm() * 2, q = x.proj([[u - 0.04, v0], [u + 0.04, v0], [u + 0.07, v1], [u - 0.07, v1]], 0.004);
+          if (q) { const [a2, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a2, 0, b2, [[0, K0.rust ? '#5a2a10' : '#0a0c10', 0.3], [1, K0.rust ? '#5a2a10' : '#0a0c10', 0]])}"/>`; } }
       }
       return s;
     };
@@ -314,12 +380,12 @@ module.exports = function Town3D(K, cam, EM) {
   function footIn(x) { const a = x.P(0, 0, 0), b = x.P(0, 0.9, 0), q = x.proj([[x.umin - 1, -0.2], [x.umax + 1, -0.2], [x.umax + 1, 0.9], [x.umin - 1, 0.9]], 0.01);
     return a && b && q ? `<path d="${P2(q)}" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#05040a', 0.55], [1, '#05040a', 0]])}"/>` : ''; }
   // grime and decay on a wall: rain streaks down from the top, stones fallen out, cracks
-  function grime(x) {
+  function grime(x) {   // rain streaks; putlog holes (outside only: indoors they read as dark squares); cracks
     if (x.pxm < 5) return ''; const r = rng((x.seed || 1) + 11); let s = '';
     for (let i = 0; i < 7; i++) { const u = x.umin + r() * (x.umax - x.umin), v1 = x.vmax - r() * 0.3, len = 0.8 + r() * 2.6, w = 0.12 + r() * 0.35;
       const a = x.P(u, v1, 0.006), b = x.P(u, v1 - len, 0.006), q = x.proj([[u - w, v1 + 0.5], [u + w, v1 + 0.5], [u + w * 0.4, v1 - len], [u - w * 0.4, v1 - len]], 0.006);
       if (a && b && q) s += `<path d="${P2(q)}" fill="${lin(a[0], a[1], b[0], b[1], [[0, '#14120e', 0.32], [1, '#14120e', 0]])}"/>`; }
-    { const r = rng((x.seed || 1) + 12); if (!x.f.mat.plaster && x.pxm > 10) for (let i = 0; i < 2; i++) { if (r() < 0.4) continue; const u = x.umin + 0.4 + r() * (x.umax - x.umin - 0.8), v = 0.8 + r() * Math.max(0.2, x.vmax - 2), w = 0.22 + r() * 0.25, h = 0.2 + r() * 0.12;
+    { const r = rng((x.seed || 1) + 12); if (!x.f.mat.plaster && x.pxm > 10 && !LAMPS) for (let i = 0; i < 2; i++) { if (r() < 0.4) continue; const u = x.umin + 0.4 + r() * (x.umax - x.umin - 0.8), v = 0.8 + r() * Math.max(0.2, x.vmax - 2), w = 0.22 + r() * 0.25, h = 0.2 + r() * 0.12;
       const q = x.proj([[u, v], [u + w, v], [u + w, v + h], [u, v + h]], 0.004), q2 = x.proj([[u, v], [u + w, v], [u + w, v + h], [u, v + h]], -0.18);
       if (q && q2) s += `<path d="${P2(q)}" fill="#121216"/><path d="${P2(q2)}" fill="#2a2a30"/>` + x.line(u, v, u + w, v, 0.004, x.lw * 0.8, '#8a8e98', 0.5); } }
     { const r = rng((x.seed || 1) + 13); if (x.pxm > 9) for (let i = 0; i < 2; i++) { let u = x.umin + 0.3 + r() * (x.umax - x.umin - 0.6), v = x.vmax * (0.4 + r() * 0.5);
@@ -443,6 +509,27 @@ module.exports = function Town3D(K, cam, EM) {
     return s;
   };
 
+  // the sacristy through its door (interior_sacristy.js): the reveal's sides, the aumbry in the far wall standing open,
+  // gilt in it, two candles on the credence below, the red of the sanctuary lamp, vestments hung down the left wall
+  const sacInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm;
+    for (const [u, lit] of [[-0.55, 0.3], [0.55, 0.15]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.2), x.Wp(u, 2.3, off * 0.2), x.Wp(u, 2.3, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#4a3430', '#ffb060', lit)], [1, '#1a1210']])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } }
+    // the far wall, red stone warmed by the candles; the credence along it, its cloth; the aumbry over it, open, gilt within
+    const bw = x.proj([[-2.1, 0], [2.1, 0], [2.1, 3.5], [-2.1, 3.5]], off * 0.995); if (bw) { const [a, b2] = ybox(bw); s += `<path d="${P2(bw)}" fill="${lin(0, a, 0, b2, [[0, '#3a2420'], [0.6, '#6a3a2a'], [1, '#2a1814']])}"/>`; }
+    for (let v = 0.4; v < 3.4; v += 0.38) s += x.line(-2.1, v, 2.1, v, off * 0.994, Math.max(0.8, 0.02 * pm), '#1a0e0a', 0.6);
+    const am = x.proj([[-0.7, 1.25], [0.7, 1.25], [0.7, 2.3], [-0.7, 2.3]], off * 0.99); if (am) s += `<path d="${P2(am)}" fill="#140a08" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    for (const [u, col] of [[-0.45, '#d8a840'], [-0.05, '#c89030'], [0.35, '#e8c060']]) { const q = x.proj([[u - 0.13, 1.3], [u + 0.13, 1.3], [u + 0.13, 1.62], [u, 1.78], [u - 0.13, 1.62]], off * 0.985); if (q) s += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; }
+    const cr = x.proj([[-1.8, 0.95], [1.8, 0.95], [1.8, 1.05], [-1.8, 1.05]], off * 0.96), cl = x.proj([[-1.8, 0.55], [1.8, 0.55], [1.8, 0.95], [-1.8, 0.95]], off * 0.96);
+    if (cl) s += `<path d="${P2(cl)}" fill="#8a2a22" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`; if (cr) s += `<path d="${P2(cr)}" fill="#e0d8c8" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    for (const u of [-1.2, -0.2, 0.8, 1.5]) { const c = P(u, 1.3, off * 0.96); if (c) { const R = 0.45 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.85], [1, '#ffd890', 0]])}"/>` + x.line(u, 1.05, u, 1.27, off * 0.96, Math.max(1.2, 0.045 * pm), '#efe4c8'); } }
+    // the sanctuary lamp, red, hung in the middle of the room
+    { const c = P(0.1, 2.5, off * 0.6); if (c) { const R = 1.0 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ff3020', 0.45], [1, '#ff3020', 0]])}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(Math.max(1.4, 0.06 * pm))}" fill="#ff6040"/>` + x.line(0.1, 2.5, 0.1, 3.4, off * 0.6, 0.8, '#3a3a44'); } }
+    // vestments hung down the side walls, nearer ones last
+    for (let k = 3; k >= 0; k--) { const o = off * (0.3 + k * 0.14), col = ['#5a2a5a', '#8a2a22', '#2a5a3a', '#d8ccb0'][k]; for (const sd of [-1, 1]) { const u0 = sd * 1.7, q = x.proj([[u0 - 0.28, 0.5], [u0 + 0.28, 0.5], [u0 + 0.18, 1.75], [u0 - 0.18, 1.75]], o); if (q) s += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>` + x.line(u0, 0.55, u0, 1.7, o * 0.99, Math.max(1, 0.04 * pm), '#c8a040', 0.8); } }
+    { const g = P(0, 0.02, off * 0.5); if (g) { const R = 1.4 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g[0], g[1], R, [[0, '#ffb060', 0.3], [1, '#ffb060', 0]])}"/>`; } }
+    return s;
+  };
+
   // the scriptorium through its door (interior_scriptorium.js): the tall hall going back in layers: the reveal's sides,
   // the book presses filling the far wall, shelves of spines and the ladder against them, a candle burning at each carrel
   // down both sides, the iron corona hung in the middle, the floor lit under it
@@ -550,6 +637,40 @@ module.exports = function Town3D(K, cam, EM) {
       `<g transform="matrix(${[(pu[0] - p0[0]) * k, (pu[1] - p0[1]) * k, (pd[0] - p0[0]) * k, (pd[1] - p0[1]) * k, p0[0], p0[1]].map(v => f1(v * 100) / 100).join(' ')})">${EM[em]}</g>`;
   };
   // a board hung from an iron bracket, out from the wall at local (x, y) on the front, square to it
+  // ---- roof and gable dressing (Cole, 2026-12-05: "very plain front facades and roofs")
+  // ridge caps: a row of half-round ridge tiles along the ridge, each its own cel, the odd one slipped
+  function ridgeCaps(b, y, z0, z1, col = '#5a3428', seed = 1) { unit(b, [], [], { c: [0, y, (z0 + z1) / 2], bias: -0.02, post: () => { let s2 = ''; const r = rng(seed);
+    for (let z = z0; z < z1 - 0.05; z += 0.42) { const a = b.W([0, y + 0.02, z]), c2 = b.W([0, y + 0.02, Math.min(z1, z + 0.4)]), m = b.W([0, y + 0.14, z + 0.2]), pa = ptW(a), pc = ptW(c2), pm2 = ptW(m); if (!pa || !pc || !pm2) continue;
+      const pw = pxmAt(m), hh = Math.max(2, 0.12 * pw), cc = mix(col, r() < 0.5 ? '#000' : '#c8a080', r() * 0.25), sl = r() < 0.08 ? hh * 0.6 : 0;
+      s2 += `<path d="M${f1(pa[0])} ${f1(pa[1] + sl)} Q${f1(pm2[0])} ${f1(pm2[1] - hh * 0.4 + sl)} ${f1(pc[0])} ${f1(pc[1] + sl)} L${f1(pc[0])} ${f1(pc[1] + hh * 0.5 + sl)} L${f1(pa[0])} ${f1(pa[1] + hh * 0.5 + sl)} Z" fill="${cc}" stroke="${INK}" stroke-width="${f1(inkW(pw))}"/>` + `<path d="M${f1(pa[0])} ${f1(pa[1] + sl)} Q${f1(pm2[0])} ${f1(pm2[1] - hh * 0.4 + sl)} ${f1(pc[0])} ${f1(pc[1] + sl)}" stroke="${mix(cc, '#e8d8c0', 0.35)}" stroke-width="${f1(Math.max(1, hh * 0.18))}" fill="none" opacity="0.7"/>`; }
+    return s2; } }); }
+  // bargeboards down both rakes of the front gable, standing a little proud of the wall, a finial post at the apex
+  function bargeboards(b, w, h, rise, z = -0.5, ov = 0.45, col = '#3a281a', fin = true) { unit(b, [], [], { c: [0, h + rise * 0.6, z], bias: -0.08, post: () => { let s2 = ''; const t = rise / w;
+    for (const sg of [-1, 1]) { const a = b.W([sg * (w + ov), h - ov * t - 0.05, z]), c2 = b.W([0, h + rise + 0.05, z]), pw = pxmAt(b.W([sg * w * 0.5, h + rise * 0.5, z])), wd = Math.max(2, 0.2 * pw);
+      s2 += seg(lineW(a, c2), wd + 2, INK) + seg(lineW(a, c2), wd, col) + seg(lineW(b.W([sg * (w + ov), h - ov * t - 0.1, z - 0.01]), b.W([0, h + rise, z - 0.01])), Math.max(1, wd * 0.18), '#8a6a4a', 0.6); }
+    if (!fin) return s2; const f0 = b.W([0, h + rise - 0.1, z - 0.02]), f1w = b.W([0, h + rise + 0.75, z - 0.02]), pw = pxmAt(f0); s2 += seg(lineW(f0, f1w), Math.max(2, 0.12 * pw) + 2, INK) + seg(lineW(f0, f1w), Math.max(2, 0.12 * pw), '#4a3220');
+    const tp = ptW(f1w); if (tp) s2 += `<circle cx="${f1(tp[0])}" cy="${f1(tp[1])}" r="${f1(Math.max(2, 0.08 * pw))}" fill="#5a3e26" stroke="${INK}" stroke-width="${f1(inkW(pw))}"/>`;
+    return s2; } }); }
+  // a louvre on the ridge: a little boarded turret with its own gabled cap, smoke or dark between the boards
+  function louvre(b, y, z, smoke = false) { unit(b, [box(-0.45, 0.45, y - 0.3, y + 0.55, z - 0.4, z + 0.4, mats.timber, { front: [x => { let s2 = ''; for (let k = 0; k < 4; k++) { const v = 0.12 + k * 0.17; s2 += x.line(x.umin + 0.05, v, x.umax - 0.05, v + 0.06, 0.01, Math.max(1.5, 0.05 * x.pxm), '#14100c'); } return s2; }] })],
+      [slab([[-0.6, y + 0.5, z - 0.5], [0, y + 0.95, z - 0.5], [0, y + 0.95, z + 0.5], [-0.6, y + 0.5, z + 0.5]], mats.tile), slab([[0.6, y + 0.5, z + 0.5], [0, y + 0.95, z + 0.5], [0, y + 0.95, z - 0.5], [0.6, y + 0.5, z - 0.5]], mats.tile)], { bias: -0.03, post: smoke ? smokeAt(b, [0, y + 1.0, z], false) : undefined }); }
+  // voussoirs round a round-headed opening: wedge stones, paler, a keystone at the crown
+  const voussoirs = (u, w, h, seed = 1, n = 11) => x => { let s2 = ''; const r = rng(seed), R0 = w / 2, cy = h - R0, d = 0.32;
+    for (let k = 0; k < n; k++) { const a0 = Math.PI * k / n, a1 = Math.PI * (k + 1) / n, ext = k === (n - 1) / 2 ? 0.1 : 0, pts = [[u + Math.cos(a0) * R0, cy + Math.sin(a0) * R0], [u + Math.cos(a0) * (R0 + d + ext), cy + Math.sin(a0) * (R0 + d + ext)], [u + Math.cos(a1) * (R0 + d + ext), cy + Math.sin(a1) * (R0 + d + ext)], [u + Math.cos(a1) * R0, cy + Math.sin(a1) * R0]];
+      const q = x.proj(pts.map(([a2, c2], j) => j === 0 || j === 3 ? [a2, c2] : [a2, c2]), 0.006); if (q) s2 += `<path d="${P2(q)}" fill="${mix(mix(scl(x.col || STONE, [1.3, 1.25, 1.12]), '#c8bca0', 0.3), '#05060a', r() * 0.18)}" stroke="${INK}" stroke-width="${f1(x.lw * 1.3)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`; }
+    s2 += x.line(u - R0 - d, cy, u - R0, cy, 0.007, x.lw * 1.6, INK) + x.line(u + R0, cy, u + R0 + d, cy, 0.007, x.lw * 1.6, INK);
+    return s2; };
+  // a pair of plank shutters standing open against the wall either side of an opening, strap hinges, one hanging askew
+  const shutters = (u, v, w, h, col = '#4a3220') => x => { let s2 = ''; for (const sg of [-1, 1]) { const u0 = u + sg * w / 2, u1 = u0 + sg * w / 2 * 0.95, sk = sg > 0 ? 0.06 : 0, q = x.proj([[Math.min(u0, u1), v + (sg > 0 ? sk : 0)], [Math.max(u0, u1), v], [Math.max(u0, u1), v + h - (sg > 0 ? sk : 0)], [Math.min(u0, u1), v + h]], 0.03);
+      if (q) s2 += `<path d="${P2(q)}" fill="${col}" stroke="${INK}" stroke-width="${f1(x.lw)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`;
+      for (let k = 1; k < 3; k++) { const uu = u0 + (u1 - u0) * k / 3; s2 += x.line(uu, v + 0.02, uu, v + h - 0.02, 0.031, x.lw * 0.8, '#1a100a', 0.7); }
+      for (const vv of [v + h * 0.2, v + h * 0.8]) s2 += x.line(u0, vv, u0 + (u1 - u0) * 0.7, vv, 0.032, Math.max(1.4, 0.03 * x.pxm), '#24242c'); }
+    return s2; };
+  // a soot plume licked up the wall over a fire's mouth
+  const soot = (u, v0, w, hgt) => x => { const q = x.proj([[u - w / 2, v0], [u + w / 2, v0], [u + w * 0.25, v0 + hgt], [u - w * 0.3, v0 + hgt]], 0.005); if (!q) return ''; const [a2, b2] = ybox(q); return `<path d="${P2(q)}" fill="${lin(0, b2, 0, a2, [[0, '#0a0806', 0.65], [1, '#0a0806', 0]])}"/>`; };
+  // slit vents: a tall narrow dark slot with splayed reveals
+  const slit = (u, v, h) => x => { const q = x.proj([[u - 0.05, v], [u + 0.05, v], [u + 0.05, v + h], [u - 0.05, v + h]], 0.004), q2 = x.proj([[u - 0.16, v - 0.05], [u + 0.16, v - 0.05], [u + 0.16, v + h + 0.05], [u - 0.16, v + h + 0.05]], 0.004);
+    return (q2 ? `<path d="${P2(q2)}" fill="${mix(x.col || STONE, '#05060a', 0.35)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>` : '') + (q ? `<path d="${P2(q)}" fill="#050406"/>` : ''); };
   function sign(b, x0, y0, em) {
     const arm = [[x0, y0, 0], [x0, y0, -1.25]], brace = [[x0, y0 - 0.6, 0], [x0, y0, -0.7]];
     const board = box(x0 - 0.035, x0 + 0.035, y0 - 0.86, y0 - 0.12, -1.12, -0.28, mats.wood, { left: [emblem(em, 0, 0.37, 0.8)], right: [emblem(em, 0, 0.37, 0.8)] });
@@ -573,6 +694,7 @@ module.exports = function Town3D(K, cam, EM) {
   const B = {};
   B.church = (az, r, yaw = 0) => {   // nave gable to the yard, a tall tower at its left shoulder, buttresses, steps, the rose window
     const b = Building(az, r, 11, yaw), w = 5.6, h = 9, rise = 5, d = 14;
+    b.stone = 'ashlar';
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(1), door(0, 3.2, 5.4, { shape: 'pointed', leaves: 2, depth: 1.4 }), win(-3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }), win(3.3, 2.6, 0.95, 3.6, { shape: 'pointed' }),
       win(0, 10.1, 2.8, 2.8, { shape: 'circle', depth: 0.3 }), banner(-2.15, 6.9, 0.7, 2.6), banner(2.15, 6.9, 0.7, 2.6)],
       left: [courses(2), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], right: [courses(3), ...[2.5, 6, 9.5, 12.5].map(z => win(z - d / 2, 3.2, 0.9, 3.4, { shape: 'pointed' }))], back: [courses(4)] })],
@@ -589,6 +711,7 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.scriptorium = (az, r, yaw = 0) => {   // a tall stone hall, gable to the yard: two lancets over the door, three down each side between buttresses, a bellcote on the gable; Lucan writing at his desk under the lantern by the door
     const b = Building(az, r, 21, yaw), w = 3, h = 6.4, rise = 3.2, d = 9;
+    b.stone = 'sand';
     const LZ = [2, 4.5, 7];   // the side lancets, one over each pair of carrels inside (interior_scriptorium.js)
     // hood moulds over the lancets: a stone label following the arch, lit along its top
     const hood = (u, v0, ww, hh) => x => { const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10, a = Math.PI * t; pts.push([u - Math.cos(a) * (ww / 2 + 0.12), v0 + hh - ww * 0.55 + Math.sin(a) * (ww * 0.75 + 0.1)]); }
@@ -630,17 +753,43 @@ module.exports = function Town3D(K, cam, EM) {
     const extras = [['roll', [1.4, 0.48, -1.38], 1, 0], ['roll', [1.75, 0.48, -1.4], 1, 1], ['candles', [2.2, 0.48, -1.38], 1, 2], ['sack', [-0.95, 0, -0.45], 1, 6], ['cat', [0.55, 0.16, -0.3], -1], ['crow', [-0.3, h + rise + 1.95, 0.5], 1]];
     return { b, top: h + rise + 2, door: [0, -1.5], extras, keeper: { key: 'lucan', at: [-2.3, 0, -1.05] } };
   };
-  B.sacristy = (az, r, yaw = 0) => {   // small and stone, a round window, candles on its step, the relic board
+  B.sacristy = (az, r, yaw = 0) => {   // small, of dark red sandstone with pale quoins: a wheel window, the iron-bound door open on the treasury, Ide at the relic case under a pentice, the votive stand blazing, barred windows down the sides
     const b = Building(az, r, 31, yaw), w = 2.2, h = 5, rise = 2.6, d = 7;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(31), win(0, 3.4, 1.1, 1.1, { shape: 'circle' }), door(0, 1.1, 2.3)], left: [courses(32), win(-1, 1.8, 0.6, 1.5)], right: [courses(33), win(1, 1.8, 0.6, 1.5)], back: [courses(34)] })],
+    b.stone = 'red';
+    const pale = x => { let s2 = ''; for (const sg of [-1, 1]) for (let k = 0; k * 0.4 < h - 0.1; k++) { const v = k * 0.4, L = k % 2 ? 0.34 : 0.56, u0 = sg * w, u1 = sg * (w - L), q = x.proj([[Math.min(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.38], [Math.min(u0, u1), v + 0.38]], 0.004);
+      if (q) s2 += `<path d="${P2(q)}" fill="${mix('#8a8270', '#b8ac90', ((k * 5) % 7) / 10)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`; } return s2; };
+    // a moulded ring round the wheel window, a label over the door, iron bars in the side windows
+    const ring2 = (v, R0) => x => { let s2 = ''; for (let k = 0; k < 24; k++) { const a0 = k / 24 * Math.PI * 2, a1 = (k + 1) / 24 * Math.PI * 2; s2 += x.line(Math.cos(a0) * R0, v + Math.sin(a0) * R0, Math.cos(a1) * R0, v + Math.sin(a1) * R0, 0.05, x.lw * 3, '#3a3028') + (Math.sin(a0) > 0.2 ? x.line(Math.cos(a0) * (R0 + 0.03), v + Math.sin(a0) * (R0 + 0.03), Math.cos(a1) * (R0 + 0.03), v + Math.sin(a1) * (R0 + 0.03), 0.06, x.lw, '#c8b8a0', 0.5) : ''); } return s2; };
+    const bars = (u, v, ww, hh) => x => { let s2 = ''; for (let k = 1; k < 4; k++) s2 += x.line(u - ww / 2 + k * ww / 4, v, u - ww / 2 + k * ww / 4, v + hh, 0.03, Math.max(1.2, 0.025 * x.pxm), '#1e1e24'); return s2 + x.line(u - ww / 2, v + hh * 0.45, u + ww / 2, v + hh * 0.45, 0.03, Math.max(1.2, 0.025 * x.pxm), '#1e1e24'); };
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone, { front: [courses(31), pale, win(0, 3.4, 1.1, 1.1, { shape: 'circle' }), ring2(3.95, 0.66), door(0, 1.1, 2.3, { leaves: 1, swing: 80, plank: true, depth: 6, fire: 'forge', inner: sacInside })],
+      left: [courses(32), win(-1, 1.8, 0.6, 1.5), bars(-1, 1.8, 0.6, 1.5)], right: [courses(33), win(1, 1.8, 0.6, 1.5), bars(1, 1.8, 0.6, 1.5)], back: [courses(34)] })],
       roof(-w, w, h, rise, 0, d, mats.slate));
-    unit(b, [box(-1.0, 1.0, 0, 0.2, -0.6, 0, mats.step, {})], [], { bias: -1 });
     sign(b, w - 0.3, 3.3, 'relic');
-    pool(b, 0, -1.4, 2, 0.4);
-    return { b, top: h + rise + 0.4, door: [0, -1.3] };
+    pool(b, 0.6, -1.3, 2.2, 0.55);
+    // the pentice over the relic case: a slate lean-to on two iron brackets off the wall, left of the door
+    unit(b, [], [slab([[-2.15, 2.25, 0], [-0.68, 2.25, 0], [-0.68, 2.02, -0.75], [-2.15, 2.02, -0.75]], mats.slate)], { bias: -0.35 });
+    unit(b, [], [], { c: [-1.4, 2.1, -0.4], bias: -0.34, post: () => { let s2 = ''; for (const x0 of [-2.0, -0.82]) { const a = b.W([x0, 1.7, 0]), c2 = b.W([x0, 2.06, -0.7]), m2 = b.W([x0, 2.12, 0]), pw = pxmAt(a); s2 += seg(lineW(a, c2), Math.max(1.5, 0.03 * pw), '#1e1e24') + seg(lineW(m2, c2), Math.max(1.2, 0.025 * pw), '#1e1e24'); } return s2; } });
+    // the votive stand right of the door: an iron frame of three tiers of prickets, a candle on most, wax run down
+    // the bars, a box for alms at its foot; its light warm on the red stone; a holy-water stoup on a corbel by the door
+    unit(b, [], [], { c: [1.45, 0.8, -0.55], bias: -0.5, post: () => { let s2 = ''; const P3 = p => ptW(b.W(p)), pw = pxmAt(b.W([1.45, 0.8, -0.55])), r = rng(33), fl = 1 + 0.05 * Math.sin(T * 5);
+      const L = (a, c2, wd, col) => { const A = P3(a), C2 = P3(c2); return A && C2 ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(C2[0])} ${f1(C2[1])}" stroke="${col}" stroke-width="${f1(wd)}" stroke-linecap="round"/>` : ''; };
+      const gc = P3([1.45, 1.0, -0.55]); if (gc) s2 += `<circle cx="${f1(gc[0])}" cy="${f1(gc[1])}" r="${f1(2.4 * pw)}" fill="${rad(gc[0], gc[1], 2.4 * pw, [[0, '#ffc070', 0.4 * fl], [0.4, '#ffa050', 0.14], [1, '#ffa050', 0]])}"/>`;
+      for (const x0 of [0.95, 1.95]) s2 += L([x0, 0, -0.55], [x0, 1.15, -0.55], 0.035 * pw + 2, INK) + L([x0, 0, -0.55], [x0, 1.15, -0.55], 0.035 * pw, '#24242c');
+      const tiers = [[0.6, -0.4], [0.85, -0.55], [1.1, -0.7]];
+      for (const [y, z] of tiers) { s2 += L([0.95, y, z], [1.95, y, z], 0.03 * pw + 2, INK) + L([0.95, y, z], [1.95, y, z], 0.03 * pw, '#2e2e36');
+        for (let k = 0; k < 7; k++) { const x0 = 1.02 + k * 0.145, lit = r() < 0.8, hh = 0.05 + r() * 0.12, p = P3([x0, y, z]), tp = P3([x0, y + hh, z]); if (!p || !tp) continue;
+          s2 += `<path d="M${f1(p[0])} ${f1(p[1])} L${f1(tp[0])} ${f1(tp[1])}" stroke="#efe4c8" stroke-width="${f1(0.025 * pw)}" stroke-linecap="round"/>`;
+          if (r() < 0.5) s2 += `<path d="M${f1(p[0])} ${f1(p[1])} l${f1(0.01 * pw)} ${f1(0.05 * pw)}" stroke="#e8dcc0" stroke-width="${f1(0.012 * pw)}" stroke-linecap="round" opacity="0.8"/>`;
+          if (lit) s2 += `<circle cx="${f1(tp[0])}" cy="${f1(tp[1] - 0.025 * pw)}" r="${f1(0.06 * pw)}" fill="#ffd890" opacity="0.4"/><ellipse cx="${f1(tp[0])}" cy="${f1(tp[1] - 0.025 * pw)}" rx="${f1(0.008 * pw + 0.5)}" ry="${f1(0.022 * pw * (1 + 0.2 * Math.sin(T * 9 + k * 2)))}" fill="#fff0b8"/>`; } }
+      const bx = [[1.25, 0, -0.42], [1.65, 0, -0.42], [1.65, 0.3, -0.42], [1.25, 0.3, -0.42]].map(P3); if (!bx.some(v => !v)) s2 += `<path d="M${bx.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="#4a3220" stroke="${INK}" stroke-width="1.4"/>` + L([1.3, 0.27, -0.43], [1.6, 0.27, -0.43], 1.4, '#24242c');
+      const st = P3([0.82, 1.05, -0.08]); if (st) { const R0 = 0.13 * pw; s2 += `<path d="M${f1(st[0] - R0 * 0.35)} ${f1(st[1] + R0 * 0.5)} L${f1(st[0] + R0 * 0.35)} ${f1(st[1] + R0 * 0.5)} L${f1(st[0])} ${f1(st[1] + R0 * 1.5)} Z" fill="#6a6458" stroke="${INK}" stroke-width="1.2"/><path d="M${f1(st[0] - R0)} ${f1(st[1] - R0 * 0.3)} Q${f1(st[0])} ${f1(st[1] + R0 * 1.1)} ${f1(st[0] + R0)} ${f1(st[1] - R0 * 0.3)} Z" fill="#8a8270" stroke="${INK}" stroke-width="1.4"/><ellipse cx="${f1(st[0])}" cy="${f1(st[1] - R0 * 0.3)}" rx="${f1(R0)}" ry="${f1(R0 * 0.3)}" fill="#2a3448" stroke="${INK}" stroke-width="1.1"/>`; }
+      return s2; } });
+    const extras = [['candles', [-0.6, 0.12, -0.25], 1, 3], ['candles', [0.55, 0.12, -0.3], 1, 5], ['crow', [0.3, h + rise + 0.05, 1.2], -1], ['cat', [-1.95, 0, -1.1], 1]];
+    return { b, top: h + rise + 0.4, door: [0, -1.3], extras, keeper: { key: 'ide', at: [-1.85, 0, -0.95] } };
   };
   B.chapter = (az, r, yaw = 0) => {   // the polygonal chapter house, a lancet in every face, the door between two banners, a spire
     const b = Building(az, r, 41, yaw), R = 3.7, n = 8, h = 6.2, cz = R * Math.cos(Math.PI / n);
+    b.stone = 'flint';
     unit(b, [prismN(0, cz, R, n, 0, h, mats.stone2, k => k === 0 ? [courses(41 + k), door(0, 1.3, 2.6), banner(-1.05, 4.8, 0.5, 2.0), banner(1.05, 4.8, 0.5, 2.0), win(0, 3.6, 0.6, 1.6, { shape: 'pointed' })] : [courses(41 + k), win(0, 1.8, 0.7, 2.8, { shape: 'pointed' })])],
       [], {});
     unit(b, [pyramidN(0, cz, R + 0.45, n, h, 4.6, mats.slate)], [], { bias: -0.01, post: () => { const t = b.W([0, h + 4.6, cz]), lw = inkW(pxmAt(t)); return seg(lineW(t, b.W([0, h + 5.5, cz])), lw * 1.4, '#d8b070'); } });
@@ -650,6 +799,7 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.guesthouse = (az, r, yaw = 0) => {   // stone below, three storeys of timber over a jetty, every window lit, a porch with a lantern
     const b = Building(az, r, 51, yaw), w = 3.2, d = 8, j = 0.45;
+    b.stone = 'rubble';
     // the jetty: the upper storeys' floor joists run out over the stone wall, their squared ends showing in a row along
     // the bottom of the timber front, its underside boarded (only the overhang: the rest sits on the wall), braced at the
     // corners and once between the door and the window by curved brackets off the stone
@@ -679,6 +829,7 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.infirmarium = (az, r, yaw = 0) => {   // the long ward, gable to the yard (the hall inside runs away from the door to its altar): whitewashed, a hooded door, lancets down the right side between buttresses, herb beds
     const b = Building(az, r, 61, yaw), w = 3.5, h = 3.4, rise = 2.4, d = 12.1;
+    b.stone = 'rubble';
     const LZ = [2.2, 5.0, 7.8, 10.3];   // the ward's lancets (interior_infirmarium.js), along the right wall
     unit(b, [house(-w, w, 0, h, rise, 0, d, mats.white, {
       front: [band(0, 0.6, STONE3), win(-2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(2.05, 1.0, 0.6, 1.5, { shape: 'pointed' }), win(0, 4.45, 0.75, 0.75, { shape: 'circle' }), door(0, 1.8, 2.75, { leaves: 2, swing: 62, plank: true, depth: 6, fire: 'forge', inner: wardInside })],
@@ -710,12 +861,17 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.smithy = (az, r, yaw = 0) => {   // a low stone forge, the furnace mouth glowing, a chimney with sparks, a trough
     const b = Building(az, r, 71, yaw), w = 3.5, h = 4.2, rise = 2.6, d = 7;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(71), door(-0.6, 3.0, 2.9, { fire: 'forge', depth: 3.2, leaves: 0, inner: forgeInside }), win(2.4, 1.3, 0.7, 1.0, { shape: 'rect' })],
+    b.stone = 'rubble';
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(71), soot(-0.6, 2.6, 2.2, 1.7), voussoirs(-0.6, 3.0, 2.9, 711, 13), door(-0.6, 3.0, 2.9, { fire: 'forge', depth: 3.2, leaves: 0, inner: forgeInside }), win(2.4, 1.3, 0.7, 1.0, { shape: 'rect' }), win(0, 4.6, 0.8, 0.8, { shape: 'rect', lit: false, depth: 0.3 }), shutters(0, 4.6, 0.8, 0.8)],
       left: [courses(72), win(0, 1.3, 0.7, 1.0, { shape: 'rect' })], right: [courses(73)], back: [courses(74)] })], roof(-w, w, h, rise, 0, d, mats.tile));
     unit(b, [box(w, w + 1.1, 0, 8.4, 2.6, 3.8, mats.stone2, { front: [courses(75)], right: [courses(76)], back: [courses(77)], left: [courses(78)] })], [], { post: smokeAt(b, [w + 0.55, 8.6, 3.2], true) });
     unit(b, [box(-3.2, -1.8, 0, 0.7, -1.6, -0.9, mats.wood, { top: [x => { const q = x.proj([[x.umin + 0.08, 0.08], [x.umax - 0.08, 0.08], [x.umax - 0.08, x.vmax - 0.08], [x.umin + 0.08, x.vmax - 0.08]], 0.01); return q ? `<path d="${P2(q)}" fill="#3a4a5a"/>` : ''; }] })], [], { bias: -0.5 });
     sign(b, 1.2, 3.2, 'anvil');
     pool(b, -0.6, -1.8, 3.2, 0.55);
+    // the roof: ridge tiles, a louvre on the ridge letting the forge's smoke out, bargeboards and a finial on the gable;
+    // a tiled pentice over the window on two posts, sheltering the anvil
+    ridgeCaps(b, h + rise + 0.08, -0.45, d + 0.45, '#6a3a2c', 71); louvre(b, h + rise, 4.6, true); bargeboards(b, w, h, rise, -0.48);
+    unit(b, [box(1.32, 1.44, 0, 2.3, -1.12, -1.0, mats.timber, {}), box(3.5, 3.62, 0, 2.3, -1.12, -1.0, mats.timber, {})], [slab([[1.15, 2.62, 0], [3.75, 2.62, 0], [3.75, 2.28, -1.2], [1.15, 2.28, -1.2]], mats.tile, [roofLines])], { bias: -0.35 });
     // the yard work: an anvil on its oak stump, the quench barrel, iron bar stock leaning on the wall, a horseshoe nailed
     // over the forge mouth for luck, charcoal sacks by the chimney, a cart wheel waiting for its tyre
     const iron = M('#34343c'), ironL = M('#4a4a54');
@@ -730,6 +886,7 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.almonry = (az, r, yaw = 0) => {   // the stall: a counter under a striped awning, shelves lit inside, timber above, the purse board
     const b = Building(az, r, 81, yaw), w = 3, d = 7, j = 0.4;
+    b.stone = 'grey';
     unit(b, [box(-w, w, 0, 3, 0, d, mats.stone, { front: [courses(81), door(-0.4, 3.4, 2.4, { shape: 'rect', leaves: 0, depth: 1.5, inner: (x, off) => { let s = ''; for (const v of [0.9, 1.5, 2.1]) s += x.line(-2, v, 1.3, v, off * 0.98, x.lw * 1.6, '#5a3a22'); for (const [u, v, c] of [[-1.6, 1.05, '#c88a3a'], [-1.2, 1.05, '#d8a84a'], [0.4, 1.65, '#8a5a30'], [0.8, 1.65, '#c88a3a'], [-0.6, 2.25, '#e8d0a0']]) { const p = x.P(u, v, off * 0.98); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.13 * x.pxm)}" fill="${c}" stroke="${INK}" stroke-width="${f1(x.lw * 0.6)}"/>`; } return s; } }),
       door(1.9, 0.8, 2.1, { shape: 'rect', open: false }), strapHinges(1.9, 0.8, [0.45, 1.65]), quoins(3, 85)], left: [courses(82), quoins(3, 86),
       x => { const q = x.proj([[0.6, 0.4], [1.7, 0.45], [1.68, 1.6], [0.62, 1.55]], 0.03); let s2 = q ? `<path d="${P2(q)}" fill="#4e3a26" stroke="${INK}" stroke-width="${f1(x.lw)}"/>` : ''; for (const v of [0.68, 0.96, 1.24]) s2 += x.line(0.62, v, 1.69, v + 0.02, 0.035, x.lw * 0.7); return s2 + x.line(0.75, 0.5, 0.75, 1.5, 0.04, x.lw * 1.4, '#2a2a30') + x.line(1.55, 0.52, 1.55, 1.52, 0.04, x.lw * 1.4, '#2a2a30'); }],
@@ -785,13 +942,23 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.cellarium = (az, r, yaw = 0) => {   // the store: great doors open on barrels, a hoist beam over a loft door, barrels outside
     const b = Building(az, r, 91, yaw), w = 3.75, h = 5, rise = 3, d = 9;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(91), door(0, 2.8, 3.0, { shape: 'rect', leaves: 2, depth: 3.6, fire: 'forge', inner: cellarInside }), win(0, 5.3, 1.0, 1.2, { shape: 'rect', lit: false, depth: 0.4 })],
+    // the great doors' dressed jambs, pale long-and-short stones up both sides, and the oak lintel over them
+    const jambs = x => { let s2 = ''; for (const sg of [-1, 1]) for (let k = 0; k < 7; k++) { const v = k * 0.43, L = k % 2 ? 0.3 : 0.5, u0 = sg * 1.4, u1 = sg * (1.4 + L), q = x.proj([[Math.min(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.41], [Math.min(u0, u1), v + 0.41]], 0.004);
+      if (q) s2 += `<path d="${P2(q)}" fill="${mix(scl(x.col || STONE, [1.35, 1.3, 1.2]), '#05060a', ((k * 3) % 5) / 25)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>`; } return s2; };
+    b.stone = 'granite';
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone3, { front: [courses(91), jambs, slit(-2.6, 1.3, 1.4), slit(2.6, 1.3, 1.4), door(0, 2.8, 3.0, { shape: 'rect', leaves: 2, depth: 3.6, fire: 'forge', inner: cellarInside }), win(0, 5.3, 1.0, 1.2, { shape: 'rect', lit: false, depth: 0.4 }), shutters(0, 5.3, 1.0, 1.2, '#5a3e26'),
+        win(0, 7.0, 0.35, 0.35, { shape: 'circle', lit: false, depth: 0.3 }), slit(-1.3, 5.4, 0.9), slit(1.3, 5.4, 0.9)],
       left: [courses(92), win(-2, 1.6, 0.6, 0.8, { shape: 'rect' })], right: [courses(93)], back: [courses(94)] })], roof(-w, w, h, rise, 0, d, mats.slate));
     unit(b, [box(-0.13, 0.13, 7.0, 7.3, -1.7, 0.4, mats.timber, {})], [], { bias: -0.4, post: () => { const a = b.W([0, 7.0, -1.55]), lw = inkW(pxmAt(a)); return seg(lineW(a, b.W([0, 5.1, -1.55])), lw); } });
     unit(b, [box(-0.35, 0.35, 4.4, 5.1, -1.9, -1.2, mats.wood, {})], [], { bias: -0.45 });
     // (the barrels by the store are figure-kit sprites now: extras)
     sign(b, -w + 0.3, 3.4, 'barrel');
     pool(b, 0, -2, 2.8, 0.45);
+    // the oak lintel over the doors; the roof: stone coping down the gable's rakes, ridge tiles, a boarded louvre to air
+    // the loft; a lean-to of planks over the firewood stacked by the left corner, on two posts
+    unit(b, [box(-1.75, 1.75, 2.98, 3.24, -0.14, 0, mats.timber, { front: [x => x.line(x.umin + 0.1, 0.13, x.umax - 0.1, 0.12, 0.003, x.lw, '#14100c', 0.7) + x.line(x.umin + 0.4, 0.05, x.umin + 1.2, 0.07, 0.003, x.lw * 0.7, '#14100c', 0.5)] })], [], { bias: -0.3 });
+    ridgeCaps(b, h + rise + 0.08, -0.45, d + 0.45, '#3a3e48', 91); louvre(b, h + rise, 6.2, false); bargeboards(b, w, h, rise, -0.08, 0.2, '#6a6a70', false);
+    unit(b, [box(-3.6, -3.5, 0, 1.75, -1.15, -1.05, mats.timber, {}), box(-2.15, -2.05, 0, 1.75, -1.15, -1.05, mats.timber, {})], [slab([[-3.85, 2.1, 0], [-1.95, 2.1, 0], [-1.95, 1.72, -1.25], [-3.85, 1.72, -1.25]], mats.wood, [x => { let s2 = ''; for (let k = 1; k < 8; k++) { const u = x.umin + k * (x.umax - x.umin) / 8; s2 += x.line(u, 0, u, x.vmax, 0.004, x.lw, '#14100c', 0.7); } return s2; }])], { bias: -0.25 });
     // a sack hanging from the hoist on its rope, being let down from the loft
     unit(b, [], [], { c: [0, 4.4, -1.6], bias: -0.6, post: () => { const top = b.W([0, 7.0, -1.55]), bot = b.W([0, 4.2, -1.55]), pt = ptW(top), pb = ptW(bot), pm = pxmAt(bot); if (!pt || !pb) return '';
       const sk = b.W([0, 3.55, -1.55]), ps = ptW(sk); return seg(lineW(top, bot), Math.max(1.2, 0.025 * pm), '#a08860') + (ps ? CRE.sack(ps, pm, 0, 1, 0, 8) : ''); } });
@@ -805,6 +972,7 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.gate = (az, r, yaw = 0) => {   // the gatehouse in the wall's line: two towers, the arch between, the portcullis up
     const b = Building(az, r, 101, yaw);
+    b.stone = 'granite';
     const merl = (x0, x1, y, z0, z1, mat) => { const out = []; for (let x = x0 + 0.15; x < x1 - 0.5; x += 1.3) out.push(box(x, x + 0.7, y, y + 0.9, z0, z1, mat, {})); return out; };
     unit(b, [box(-4.6, 4.6, 0, 7.4, -0.3, 2.2, mats.stone3, { front: [courses(101), door(0, 3.6, 4.8, { leaves: 0, depth: 2.6, inner: (x, off) => { let s = ''; for (let k = -4; k <= 4; k++) s += x.line(k * 0.4, 3.0, k * 0.4, 4.8, -0.4, x.lw * 1.6, '#2a2a30'); return s + x.line(-1.8, 3.0, 1.8, 3.0, -0.4, x.lw * 2, '#2a2a30'); } }), banner(0, 7.0, 0.8, 1.7)] }), ...merl(-4.6, 4.6, 7.4, -0.3, 0.3, mats.stone3)], []);
     for (const s of [-1, 1]) unit(b, [box(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 0, 9.4, -0.9, 2.6, mats.stone2, { front: [courses(102 + s), win(0, 5.5, 0.5, 1.2, { lit: s < 0 })], left: [courses(104)], right: [courses(105)] }), ...merl(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 9.4, -0.9, -0.4, mats.stone2)], []);
@@ -843,12 +1011,14 @@ module.exports = function Town3D(K, cam, EM) {
   };
   B.well = (az, r, yaw = 0) => {
     const b = Building(az, r, 111, yaw);
+    b.stone = 'rubble';
     unit(b, [prismN(0, 0.9, 0.85, 8, 0, 0.9, mats.stone, () => [courses(112, 0.3)], M('#14161c'))], []);
     unit(b, [box(-0.95, -0.8, 0, 2.3, 0.8, 1.0, mats.timber, {}), box(0.8, 0.95, 0, 2.3, 0.8, 1.0, mats.timber, {})], [slab([[-1.2, 2.2, 0.1], [0, 2.75, 0.1], [0, 2.75, 1.7], [-1.2, 2.2, 1.7]], mats.tile), slab([[1.2, 2.2, 1.7], [0, 2.75, 1.7], [0, 2.75, 0.1], [1.2, 2.2, 0.1]], mats.tile)], { bias: -0.1, post: () => { const a = b.W([-0.9, 1.9, 0.9]), lw = inkW(pxmAt(a)); return seg(lineW(a, b.W([0.9, 1.9, 0.9])), lw * 2) + seg(lineW(b.W([0, 1.9, 0.9]), b.W([0, 1.2, 0.9])), lw * 0.8); } });
     return { b };
   };
   B.memorial = (az, r, yaw = 0) => {
     const b = Building(az, r, 121, yaw);
+    b.stone = 'grey';
     unit(b, [box(-0.45, 0.45, 0, 1.5, 0, 0.25, M('#7a7e86'), { front: [x => x.line(0, 0.95, 0, 1.35, 0.01, x.lw * 1.4) + x.line(-0.15, 1.2, 0.15, 1.2, 0.01, x.lw * 1.4)] })], []);
     return { b };
   };

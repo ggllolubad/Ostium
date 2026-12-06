@@ -16,6 +16,7 @@ const HOST = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_ho
 const R = Room({ seed: 9191, RX: 3.2, RZ: 8.0, RH: 2.7, cam: { z: 0.75, HZ: 500, E: 1.6 },
   lamps: cam => { const fl = 1 + 0.07 * Math.sin(cam.t * 4.3) + 0.04 * Math.sin(cam.t * 7.1); return [{ p: FIRE, k: 2.6 * fl }, { p: [-0.1, 1.15, 3.5], k: 0.9 }, { p: [2.05, 1.0, 4.85], k: 0.6 }, { p: [-2.6, 3.0, 7.6], k: 0.6 }]; },
   build: ctx => {
+    ctx.b.stone = 'rubble';   // the same stone as the building outside (town3d.js)
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, prismN, mats, courses, M, face, items, cam, camW, dist, FL, RX, RZ, RH, rng, sprite, keeper, dado, boards, flags, ironLantern, cobwebs } = ctx;
     const P = T.ptW, pm = p => T.pxmAt(p), wood = M('#4a3422'), oak = M('#5a3e26');
     const line3 = (a, c, w, col, op = 1) => { const A = P(a), B = P(c); return A && B ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };

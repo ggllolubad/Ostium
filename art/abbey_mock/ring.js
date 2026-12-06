@@ -104,11 +104,11 @@ function frame(shot, i, extra = {}) {
   const houses = [...RING.map(([k, az, r, yaw]) => [k, T.B[k](az, r, yaw)]), ['gate', T.B.gate(GATE, WR - 0.2)], ['cart', T.B.cart(...LY.cart)], ['well', T.B.well(...LY.well)], ['memorial', T.B.memorial(...LY.memorial)]];
   // every house's name on a flat board on its front, facing the yard: [u, v, width, height, face z], emblem
   const BOARDS = { church: [0, 5.6, 2.9, 0.72, 0, 'cross'], scriptorium: [0, 5.45, 2.6, 0.66, 0, 'quill'], sacristy: [0, 2.4, 1.95, 0.58, 0, 'relic'], chapter: [0, 2.72, 2.3, 0.62, 0, 'seal'],
-    guesthouse: [1.1, 3.0, 2.4, 0.56, -0.45, 'bed'], infirmarium: [0, 3.45, 2.6, 0.6, 0, 'mortar'], smithy: [-0.6, 3.02, 2.4, 0.62, 0, 'anvil'], almonry: [0, 3.12, 2.1, 0.58, -0.4, 'purse'], cellarium: [0, 3.2, 2.6, 0.64, 0, 'barrel'] };
+    guesthouse: [1.1, 3.0, 2.4, 0.56, -0.45, 'bed'], infirmarium: [0, 3.45, 2.6, 0.6, 0, 'mortar'], smithy: [-0.6, 3.6, 2.4, 0.62, 0, 'anvil'], almonry: [0, 3.12, 2.1, 0.58, -0.4, 'purse'], cellarium: [0, 3.2, 2.6, 0.64, 0, 'barrel'] };
   const TITLES = { church: 'The Church', scriptorium: 'Scriptorium', sacristy: 'Sacristy', chapter: 'Chapter House', guesthouse: 'Guesthouse', infirmarium: 'Infirmarium', smithy: 'Smithy', almonry: 'Almonry', cellarium: 'Cellarium' };
   for (const [k, H_] of houses) if (BOARDS[k]) { const [u, v, w, h, z, em] = BOARDS[k]; T.nameBoard(H_.b, u, v, w, h, z, TITLES[k], em); }
   // round towers where the wall turns a corner, capped in slate
-  LY.wall.forEach(([az], i) => { if (Math.abs(((az - GATE + 540) % 360) - 180) < 14) return; const b = T.Building(az, wallR(az) + 0.7, 700 + i);
+  LY.wall.forEach(([az], i) => { if (Math.abs(((az - GATE + 540) % 360) - 180) < 14) return; const b = T.Building(az, wallR(az) + 0.7, 700 + i); b.stone = 'granite';
     T.unit(b, [T.prismN(0, 0, 1.7, 12, 0, WH + 1.6, T.mats.stone, () => [T.courses(700 + i)]), T.pyramidN(0, 0, 2.0, 12, WH + 1.6, 2.2, T.mats.slate)], [], { bias: -1 }); houses.push(['tower', { b }]); });
   const cs = Math.cos(th), sn = Math.sin(th);
   const toCam = (X, Z) => { const dx = X - cx, dz = Z - cz; return [dx * cs - dz * sn, dx * sn + dz * cs]; };
@@ -251,6 +251,7 @@ function frame(shot, i, extra = {}) {
   { const V = LY.wall.map(([az]) => polar(az, wallR(az))), gp = polar(GATE, WR);
     const run = (p0, p1, seed) => { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); if (L < 0.5) return; const t = [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], out = [-t[1], t[0]], mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
       const azm = Math.atan2(mid[0], mid[1]) / D2R, f = Math.atan2(out[0], out[1]) / D2R, yaw = ((f - azm + 540) % 360) - 180, b = T.Building(azm, Math.hypot(...mid), seed, yaw);
+      b.stone = ['rubble', 'rubble', 'granite', 'rubble', 'grey'][seed % 5];   // mostly rubble, a stretch rebuilt in squared granite, one in the old grey
       const parts = [T.box(-L / 2, L / 2, 0, WH, 0, WT, T.mats.stone, { front: [T.courses(seed)] })], rm = rng(seed + 50);
       for (let u = -L / 2 + 0.9; u < L / 2 - 0.5; u += 1.9) if (rm() > 0.1) parts.push(T.box(u - 0.36, u + 0.36, WH, WH + 0.85, 0.05, WT, T.mats.stone, {}));
       T.unit(b, parts, [], { bias: 2 }); houses.push(['wall', { b, noShadow: true }]); };

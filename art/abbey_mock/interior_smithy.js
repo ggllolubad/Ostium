@@ -16,6 +16,7 @@ const HILD = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_hi
 const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 },
   lamps: cam => { const fl = 1 + 0.08 * Math.sin(cam.t * 5.3) + 0.05 * Math.sin(cam.t * 8.1); return [{ p: FIRE, k: 2.3 * fl }, { p: [-1.3, 0.3, 6.2], k: 0.6 * fl }, { p: [3.0, 1.8, 4.6], k: 0.25 }]; },
   build: ctx => {
+    ctx.b.stone = 'rubble';   // the same stone as the building outside (town3d.js)
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, prismN, mats, win, courses, M, face, items, cam, camW, dist, FL, RX, RZ, RH, rng, flags, sooty, sprite, keeper, moonShaft, cobwebs } = ctx;
     const P = T.ptW, iron = M('#30303a'), ironL = M('#4a4a54'), wood = M('#5a3e26');
     const line3 = (a, c, w, col, op = 1) => { const A = P(a), B = P(c); return A && B ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };

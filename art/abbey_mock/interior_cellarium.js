@@ -16,6 +16,7 @@ const GODRIC = img64(path.join(__dirname, '../party/out/rig/worlds/keepers_yard_
 const R = Room({ seed: 7171, RX: 2.9, RZ: 11.5, RH: 4.8, cam: { z: 0.9, HZ: 470 },
   lamps: cam => [{ p: LAMP, k: 2.4 + 0.05 * Math.sin(cam.t * 2.1) }, { p: [0.2, 1.4, 9.6], k: 0.9 }, { p: [0, 0.4, 11.2], k: 0.6 }],
   build: ctx => {
+    ctx.b.stone = 'granite';   // the same stone as the building outside (town3d.js)
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, prismN, mats, courses, M, face, items, cam, camW, dist, FL, RX, RZ, RH, rng, flags, sprite, keeper, ironLantern, cobwebs } = ctx;
     const P = T.ptW, pm = p => T.pxmAt(p), SPR = 2.0, VR = RX;   // the vault springs at SPR, a half circle of radius VR
     const line3 = (a, c, w, col, op = 1) => { const A = P(a), B = P(c); return A && B ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };

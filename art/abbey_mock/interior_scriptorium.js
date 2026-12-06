@@ -19,6 +19,7 @@ const CORONA = [-0.35, 3.15, 5.7];
 const R = Room({ seed: 7171, RX: 3.0, RZ: 9.0, RH: 6.4, cam: { z: 0.75, HZ: 530, E: 1.65 },
   lamps: cam => { const fl = 1 + 0.04 * Math.sin(cam.t * 5.3) + 0.03 * Math.sin(cam.t * 8.1); return [{ p: CORONA, k: 1.5 * fl }, { p: [1.0, 1.55, 4.0], k: 0.7 }, { p: [-2.55, 1.25, 4.5], k: 0.45 }, { p: [2.55, 1.25, 7.0], k: 0.45 }]; },
   build: ctx => {
+    ctx.b.stone = 'sand';   // the same stone as the building outside (town3d.js)
     const { K, T, b, mix, lin, rad, f1, INK, unit, box, slab, prismN, M, face, items, cam, dist, FL, RX, RZ, RH, rng, sprite, keeper, moonShaft, win, flags, courses, cobwebs } = ctx;
     const P = T.ptW, pm = p => T.pxmAt(p), RR = RH + 3.2;   // the ridge
     const line3 = (a, c, w, col, op = 1) => { const A = P(a), B = P(c); return A && B ? `<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" opacity="${op}"/>` : ''; };
