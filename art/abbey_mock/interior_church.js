@@ -48,7 +48,9 @@ const LOWER = [['pyre', -4.3], ['pits', -3.12], ['drowned', -1.94], ['rime', 1.9
 const UPPER = [['spire', -4.48], ['garden', -3.36], ['mire', -2.24], ['sky', -1.12], ['barrow', 0], ['silence', 1.12], ['coast', 2.24], ['hive', 3.36], ['fleet', 4.48]];
 const VSRC = {}; for (const k of Object.keys(DOORS)) VSRC[k] = vista(k);
 
-const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.65 },
+// (HZ 600, Cole 2026-12-05: the doors sit in the upper two thirds of the view, so the chosen door's writ and the buttons
+// fit under the lower row in the game's church screen)
+const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 600, E: 1.65 },
   lamps: cam => { const fl = 1 + 0.05 * Math.sin(cam.t * 4.7) + 0.03 * Math.sin(cam.t * 8.1); return [{ p: [0, 6.3, 5.6], k: 1.7 * fl }, { p: [0, 3.0, 1.2], k: 1.1 }, { p: [0, 2.2, 11.4], k: 1.5 }, { p: [-3.0, 1.6, 3.2], k: 0.6 * fl }, { p: [3.0, 1.6, 3.2], k: 0.6 * fl }, { p: [-3.0, 2.0, 12.0], k: 0.6 * fl }, { p: [3.0, 2.0, 12.0], k: 0.6 * fl }]; },
   build: ctx => {
     ctx.b.stone = 'ashlar';   // the same pale stone as the building outside (town3d.js)
@@ -222,7 +224,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
     const doorAt = (wk, xc, y0, w, h, idx) => { const D0 = DOORS[wk], zf = RZ - 0.02, sh = D0.sh;
       const open = sh === 'rect' ? [[xc - w / 2, y0], [xc + w / 2, y0], [xc + w / 2, y0 + h], [xc - w / 2, y0 + h]] : sh === 'round' ? (() => { const r0 = w / 2, pts = [[xc - r0, y0], [xc - r0, y0 + h - r0]]; for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12; pts.push([xc - Math.cos(a) * r0, y0 + h - r0 + Math.sin(a) * r0]); } pts.push([xc + r0, y0]); return pts; })() : arch(xc - w / 2, xc + w / 2, y0, y0 + h, 12);
       const sur = open.map(([u, v]) => [xc + (u - xc) * 1.22, y0 + (v - y0) * 1.08]);
-      items.push({ d: dist([xc, y0 + h / 2, RZ]) + 0.2, draw: () => { let o = ''; const q = open.map(([u, v]) => P([u, v, zf])), qs = sur.map(([u, v]) => P([u, v, zf - 0.08])); if (q.some(v => !v) || qs.some(v => !v)) return '';
+      items.push({ tag: 'door_' + wk, d: dist([xc, y0 + h / 2, RZ]) + 0.2, draw: () => { let o = ''; const q = open.map(([u, v]) => P([u, v, zf])), qs = sur.map(([u, v]) => P([u, v, zf - 0.08])); if (q.some(v => !v) || qs.some(v => !v)) return '';
         const ys = qs.map(v => v[1]), xs = qs.map(v => v[0]); o += `<path d="${polyD(qs)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, mix(D0.st, '#ffffff', 0.15)], [1, mix(D0.st, '#000000', 0.35)]])}" stroke="${INK}" stroke-width="1.6"/><path d="${polyD(qs)}" fill="url(#mottle)" opacity="0.5"/>`;
         // the surround's blocks: joints round it
         for (let k = 1; k < open.length - 1; k += 2) { const a = P([open[k][0], open[k][1], zf - 0.085]), c = P([sur[k][0], sur[k][1], zf - 0.085]); if (a && c) o += `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(c[0])} ${f1(c[1])}" stroke="${INK}" stroke-width="0.9" opacity="0.6"/>`; }
@@ -347,7 +349,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
     // the keystone; the iron gate standing open against the wall; through it a short passage and the stair going DOWN,
     // its treads lit from below by candles in the crypt, the passage wall warm, a lantern on a bracket by the door
     { const ZC = 11.45, HW = 0.68, AH = 2.55, XW = RX + 0.9;   // (in the right wall near the east end, clear of the pier: the gallery's one stair is on the left)
-      items.push({ d: dist([RX, 1.2, ZC]) + 0.4, draw: () => { let o = ''; const op = arch(ZC - HW, ZC + HW, 0, AH, 12).map(([z, y]) => [RX - 0.005, y, z]), q = op.map(P); if (q.some(v => !v)) return '';
+      items.push({ tag: 'crypt', d: dist([RX, 1.2, ZC]) + 0.4, draw: () => { let o = ''; const op = arch(ZC - HW, ZC + HW, 0, AH, 12).map(([z, y]) => [RX - 0.005, y, z]), q = op.map(P); if (q.some(v => !v)) return '';
         const cid = K.id('cr'); K.S.DEFS.push(`<clipPath id="${cid}"><path d="${polyD(q)}"/></clipPath>`); let g = `<path d="${polyD(q)}" fill="#0a0604"/>`;
         // the passage: its far side wall (facing us, lit from below by the crypt's candles), its floor, then the stair falling away, each tread's top and nosing lit
         const sw = [[RX, 0, ZC + HW], [XW + 2.4, -2.4, ZC + HW], [XW + 2.4, 2.6, ZC + HW], [RX, 2.6, ZC + HW]].map(P); if (!sw.some(v => !v)) { const ys = sw.map(v => v[1]); g += `<path d="${polyD(sw)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#1a120c'], [0.55, '#5a3a20'], [1, '#e09040']])}"/>`; for (let y = 0.35; y < 2.6; y += 0.32) g += line3([RX, y, ZC + HW - 0.01], [XW + 2.4, y - 1.2, ZC + HW - 0.01], 0.9, '#2a1a10', 0.5); }

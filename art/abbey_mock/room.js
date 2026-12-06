@@ -153,10 +153,11 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
     const fin = spec.build(ctx) || {};
     addUnits();
     if (MODE === 'mask') {
-      // everything solid black and the keeper (who has their work with them) magenta, in the same order, so whatever stands in front cuts them
+      // everything solid black and the keeper (who has their work with them; or ROOM_MASK_TAG's item, the church's doors)
+      // magenta, in the same order, so whatever stands in front cuts them
       K.S.DEFS.push(`<filter id="mk_k" color-interpolation-filters="sRGB"><feFlood flood-color="#ff00ff"/><feComposite in2="SourceAlpha" operator="in"/></filter><filter id="mk_0" color-interpolation-filters="sRGB"><feFlood flood-color="#000000"/><feComposite in2="SourceAlpha" operator="in"/></filter>`);
       raw(`<rect width="1600" height="1000" fill="#000"/>`);
-      for (const it of items.sort((a, b2) => b2.d - a.d)) raw(`<g filter="url(#${it.tag === 'keeper' ? 'mk_k' : 'mk_0'})">${it.draw()}</g>`);
+      for (const it of items.sort((a, b2) => b2.d - a.d)) raw(`<g filter="url(#${it.tag === (process.env.ROOM_MASK_TAG || 'keeper') ? 'mk_k' : 'mk_0'})">${it.draw()}</g>`);
       if (fin.after) raw(`<g filter="url(#mk_0)">${fin.after()}</g>`);
       return K;
     }

@@ -3,7 +3,7 @@ grim rooms). For each room its ink script (art/abbey_mock/interior*.js, built on
 the picture, and a mask with the keeper flat magenta over black (whatever stands in front of them cuts it). Both are
 drawn 1.2x the stage on every side (1920 x 1200 round the 1600 x 1000 middle) so the room fills a wider window and can
 drift a little with the mouse.
-    python3 art/abbey_mock/room_bake.py [room ...]        (no rooms: all eight)
+    python3 art/abbey_mock/room_bake.py [room ...]        (no rooms: all eight and the church)
 Writes assets/art/hub/rooms/<room>/: room.webp, hover/keeper_outline.png (the keeper's lit rim, shown on hover), and
 room.json (the keeper's click polygon in stage px, their label; scripts/hub.gd show_room reads it).
 """
@@ -18,13 +18,13 @@ OUT = os.path.join(ROOT, "assets/art/hub/rooms")
 OLD = os.path.join(ROOT, "assets/art/hub/int")
 SCALE = 1.2
 SCRIPT = {"almonry": "interior.js", "smithy": "interior_smithy.js", "cellarium": "interior_cellarium.js", "infirmarium": "interior_infirmarium.js",
-          "guesthouse": "interior_guesthouse.js", "scriptorium": "interior_scriptorium.js", "sacristy": "interior_sacristy.js", "chapter": "interior_chapter.js"}
+          "guesthouse": "interior_guesthouse.js", "scriptorium": "interior_scriptorium.js", "sacristy": "interior_sacristy.js", "chapter": "interior_chapter.js", "church": "interior_church.js"}
 
 
-def render(room, mode, work):
-    d = os.path.join(work, mode)
+def render(room, mode, work, tag="keeper"):
+    d = os.path.join(work, mode + "_" + tag)
     os.makedirs(d, exist_ok=True)
-    env = dict(os.environ, ROOM_MODE=mode, ROOM_SCALE=str(SCALE))
+    env = dict(os.environ, ROOM_MODE=mode, ROOM_SCALE=str(SCALE), ROOM_MASK_TAG=tag)
     subprocess.run(["node", os.path.join(HERE, SCRIPT[room]), d, "0", "0"], check=True, env=env, cwd=HERE, stdout=subprocess.DEVNULL)
     svg = glob.glob(os.path.join(d, "*.svg"))[0]
     png = svg[:-4] + ".png"
@@ -66,15 +66,21 @@ def outline(mask):
     return Image.fromarray(rgba)
 
 
+def magenta(img):
+    """The mask's magenta however the room's washes darkened it (the chapter's haze lies over Aldric)."""
+    msk = np.asarray(img, np.int16)
+    r, g, bl = msk[..., 0], msk[..., 1], msk[..., 2]
+    return ((r - g > 45) & (bl - g > 45) & (np.abs(r - bl) < 0.5 * np.maximum(r, bl))).astype(np.float32)
+
+
 def bake(room):
+    if room == "church":
+        return bake_church()
     work = tempfile.mkdtemp(prefix="room_" + room + "_")
     pic = render(room, "still", work)
-    msk = np.asarray(render(room, "mask", work), np.int16)
+    keeper = magenta(render(room, "mask", work))
     W, H = pic.size
     ox, oy = (W - 1600) / 2, (H - 1000) / 2
-    # magenta however the room's washes darkened it (the chapter's haze lies over Aldric): red and blue well over green
-    r, g, bl = msk[..., 0], msk[..., 1], msk[..., 2]
-    keeper = ((r - g > 45) & (bl - g > 45) & (np.abs(r - bl) < 0.5 * np.maximum(r, bl))).astype(np.float32)
     d = os.path.join(OUT, room)
     os.makedirs(os.path.join(d, "hover"), exist_ok=True)
     pic.save(os.path.join(d, "room.webp"), quality=94, method=6)
@@ -89,6 +95,39 @@ def bake(room):
          "panel": "keeper"}
     json.dump(J, open(os.path.join(d, "room.json"), "w"), indent=1)
     print("baked", room, W, "x", H, "keeper px", int(keeper.sum()))
+
+
+def bake_church():
+    """The church (Cole, 2026-12-05: the screen the door to a world is chosen on): the picture, and for each world's door
+    and the crypt's its own mask, from which its click polygon, its hover rim and its filled shape (a sealed door is
+    darkened with it), each cut to its own box so fifteen of them stay small (scripts/run_ui.gd show_hub)."""
+    work = tempfile.mkdtemp(prefix="room_church_")
+    pic = render("church", "still", work)
+    W, H = pic.size
+    ox, oy = (W - 1600) / 2, (H - 1000) / 2
+    d = os.path.join(OUT, "church")
+    for sub in ("hover", "fill"):
+        os.makedirs(os.path.join(d, sub), exist_ok=True)
+    pic.save(os.path.join(d, "room.webp"), quality=94, method=6)
+    story = json.load(open(os.path.join(ROOT, "data/story.json")))["order"]
+    spots = {}
+    for tag in ["door_" + w for w in story] + ["crypt"]:
+        m = magenta(render("church", "mask", work, tag))
+        if m.sum() < 50:
+            print("  no", tag)
+            continue
+        ys, xs = np.nonzero(m)
+        x0, y0, x1, y1 = max(0, xs.min() - 14), max(0, ys.min() - 14), min(W, xs.max() + 15), min(H, ys.max() + 15)
+        outline(m).crop((x0, y0, x1, y1)).save(os.path.join(d, "hover", tag + ".png"), optimize=True)
+        fill = np.zeros(m.shape + (4,), np.uint8)
+        fill[..., 3] = (np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)))).astype(np.uint8)
+        Image.fromarray(fill).crop((x0, y0, x1, y1)).save(os.path.join(d, "fill", tag + ".png"), optimize=True)
+        sy, sx = np.nonzero(m[::2, ::2])
+        poly = [[round(x * 2 - ox, 1), round(y * 2 - oy, 1)] for x, y in hull(np.stack([sx, sy], 1).tolist())]
+        spots[tag] = {"poly": poly, "at": [float(x0 - ox), float(y0 - oy)], "size": [int(x1 - x0), int(y1 - y0)]}
+        print("  ", tag, int(m.sum()))
+    json.dump({"room": "church", "still": "room.webp", "size": [W, H], "spots": spots}, open(os.path.join(d, "room.json"), "w"), indent=1)
+    print("baked church", W, "x", H, len(spots), "spots")
 
 
 if __name__ == "__main__":

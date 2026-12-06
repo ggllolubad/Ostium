@@ -37,7 +37,7 @@ var watching := false    # a guest's view of the host's church
 var church_page := ""    # the host's church page drawn now: "doors" or "prepare"
 var sugg_key := ""       # set before making a button a guest's click suggests
 var sugg_label := ""
-const LOCAL_BTNS := ["Back to the garth", "Settings"]
+const LOCAL_BTNS := ["Back to the yard", "Settings"]
 
 func _guest_church() -> bool:
 	return main != null and main.coop != null and main.coop.session() and not main.coop.is_host and not main.coop.in_run
@@ -195,7 +195,7 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	bg.self_modulate = Color.WHITE if hub else UiStyle.PAGE_TINT
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.size = size
-	if bgp.ends_with("church_bg.png"):
+	if bgp.ends_with("church_bg.png") or bgp.contains("/rooms/church/"):
 		Stage.centre(bg)   # painted wider than the stage, its doors on the stage's grid
 	else:
 		Stage.bleed(bg)
@@ -344,134 +344,113 @@ func show_hub() -> void:
 	if not Run.door_open(hub_world):
 		hub_world = "drowned"
 	var road_open := Run.all_cleared()
-	# the church wall is built on the door grid below (grim/church.js): each door stands in its own niche and the
-	# wall's face (arch rings, jambs, columns) is laid over the doors, so they read as set into it (Cole, 2026-12-02)
-	_screen("Ostium", "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose.", "res://assets/art/hub/church_bg.png")
-	var over_wall := []   # what goes back on top of the wall's face: names, hit areas, pinned notes
-	var x0 := 112.0
+	# the rebuilt church (Cole, 2026-12-05): its nave as one ink picture (art/abbey_mock/room_bake.py church), every
+	# world's door standing open on its world along the east wall, six below and nine on the gallery, the sealed door
+	# among them and the crypt's door in the right wall. Each door is picked where it stands: hover rings it and names it,
+	# the chosen one is ringed in light, a door not yet open is in shadow.
+	_screen("Ostium", "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose.", CHURCH + "room.webp")
+	var C: Dictionary = Data._load_json(CHURCH + "room.json")
+	var spots: Dictionary = C.get("spots", {})
 	var order: Array = Data.STORY.order
+	var hover_name := _lbl("", Vector2.ZERO, Vector2(260, 26), 18, UiStyle.font_sc, UiStyle.CREAM)
+	hover_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hover_name.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
+	hover_name.add_theme_constant_override("shadow_outline_size", 6)
+	hover_name.visible = false
 	for i in order.size():
 		var wk: String = order[i]
-		var row := 0 if i < 8 else 1
-		var col := i if i < 8 else i - 8
-		var pos := Vector2(x0 + col * 172 + (86 if row == 1 else 0), 128 + row * 262)
+		var sp: Dictionary = spots.get("door_" + wk, {})
+		if sp.is_empty():
+			continue
+		var at := Vector2(sp.at[0], sp.at[1])
+		var sz := Vector2(sp.size[0], sp.size[1])
 		var open := Run.door_open(wk)
 		var chosen: bool = wk == hub_world
-		# the world beyond, alive behind the door art's open doorway (scripts/door_vista.gd, 2026-12-04)
-		var vista := DoorVista.new()
-		vista.position = pos + Vector2(27, 34)
-		screen.add_child(vista)
-		vista.setup(wk, Vector2(96, 173))
-		var tr := TextureRect.new()
-		tr.texture = load("res://assets/art/hub/door_%s.png" % wk)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.position = pos
-		tr.size = Vector2(150, 225)
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		screen.add_child(tr)
-		# the chosen door stands in full light; the rest fall back a little, so the choice reads on any frame colour
-		# (2026-12-04: a gold glow alone vanished on the gold-stone doors)
-		if open and not chosen:
-			tr.modulate = Color(0.74, 0.71, 0.68)
-			vista.modulate = Color(0.66, 0.64, 0.62)
-		if chosen:
-			vista.modulate = Color(1.12, 1.1, 1.05)
-		if not open:
-			tr.modulate = Color(0.55, 0.52, 0.5)
-			vista.modulate = Color(0.45, 0.43, 0.42)
-			var ch := TextureRect.new()
-			ch.texture = load("res://assets/art/hub/door_chains.png")
-			ch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			ch.position = pos
-			ch.size = Vector2(150, 225)
-			ch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			screen.add_child(ch)
-		if wk == hub_world:   # the chosen door: candlelight round its frame and a gilt line
-			var sel := TextureRect.new()
-			sel.texture = load("res://assets/art/hub/door_sel.png")
-			sel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			sel.position = pos
-			sel.size = Vector2(150, 225)
-			sel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			screen.add_child(sel)
-			var stw := sel.create_tween().set_loops()
-			stw.tween_property(sel, "modulate:a", 0.7, 1.3).set_trans(Tween.TRANS_SINE)
-			stw.tween_property(sel, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
 		var w: Dictionary = Data.WORLDS[wk]
-		var nm := _lbl("%s · %s" % [ROMAN[i], w.name.replace("The ", "")], pos + Vector2(-10, 226), Vector2(170, 22), 14, UiStyle.font_sc, UiStyle.GOLD if Run.meta.cleared.has(wk) else UiStyle.CREAM)
-		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		over_wall.append(nm)
+		if not open:
+			# not open yet: the doorway in shadow
+			var sh := _church_img(CHURCH + "fill/door_%s.png" % wk, at, sz)
+			sh.modulate = Color(0.02, 0.015, 0.03, 0.72)
+		var rim := _church_img(CHURCH + "hover/door_%s.png" % wk, at, sz)
+		rim.visible = chosen
+		if chosen:
+			# the chosen door ringed in candlelight, breathing
+			rim.modulate = Color(1.0, 0.78, 0.4)
+			var tw := rim.create_tween().set_loops()
+			tw.tween_property(rim, "modulate:a", 0.55, 1.3).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(rim, "modulate:a", 1.0, 1.3).set_trans(Tween.TRANS_SINE)
 		var prev := Run.prev_on_road(wk)
 		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
 		if not open:
 			tip += "\nSealed. Clear %s to open it." % Data.WORLDS[prev].name
 		sugg_key = "door:" + wk
 		sugg_label = w.name
-		var hit := _btn("", pos, Vector2(150, 225), func(): _pick_door(wk), null, tip)
+		var box := _door_box(sp.poly)
+		var hit := _btn("", box.position, box.size, func(): _pick_door(wk), null, tip)
 		hit.flat = true
-		over_wall.append(hit)
+		var nm := "%s · %s" % [ROMAN[i], String(w.name).replace("The ", "")]
+		hit.mouse_entered.connect(func():
+			rim.visible = true
+			hover_name.text = nm
+			hover_name.add_theme_color_override("font_color", UiStyle.GOLD if Run.meta.cleared.has(wk) else UiStyle.CREAM)
+			hover_name.position = Vector2(box.get_center().x - 130, box.end.y + 4)
+			hover_name.visible = true)
+		hit.mouse_exited.connect(func():
+			rim.visible = chosen
+			hover_name.visible = false)
 		var sg := _suggested("door:" + wk)
 		if sg != "":
 			# a note pinned to the door: who would take it
 			var pin := PanelContainer.new()
 			pin.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(8, 2)))
-			pin.position = pos + Vector2(6, 8)
-			pin.custom_minimum_size = Vector2(138, 0)
+			pin.position = Vector2(box.get_center().x - 60, box.position.y - 34)
+			pin.custom_minimum_size = Vector2(120, 0)
 			pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var pl := UiStyle.label(sg.replace("Suggested by ", ""), 15, UiStyle.font_sc, UiStyle.RED_D)
+			var pl := UiStyle.label(sg.replace("Suggested by ", ""), 14, UiStyle.font_sc, UiStyle.RED_D)
 			pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			pin.add_child(pl)
 			screen.add_child(pin)
-			over_wall.append(pin)
-	# the crypt's side door at row 1's right end (grim/church.js CRYPT): down to the combat tutorial, through the church
-	# itself rather than a button (Cole, 2026-12-03); candlelight round it on hover
-	var cpos := Vector2(1442, 444)
-	var csel := TextureRect.new()
-	csel.texture = load("res://assets/art/hub/crypt_sel.png")
-	csel.position = cpos
-	csel.size = Vector2(124, 168)
-	csel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	csel.visible = false
-	screen.add_child(csel)
-	var cnm := _lbl("Crypt · Tutorial", Vector2(1420, 616), Vector2(168, 22), 14, UiStyle.font_sc, UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
-	cnm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	over_wall.append(cnm)
-	var chit := _btn("", cpos, Vector2(124, 168), _go_crypt, null,
-		"The crypt beneath the church\nCombat tutorial: four short fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist." + ("\nNot open to a guest." if Run.guest else ""))
-	chit.flat = true
-	chit.disabled = Run.guest
-	chit.mouse_entered.connect(func(): csel.visible = true)
-	chit.mouse_exited.connect(func(): csel.visible = false)
-	over_wall.append(chit)
-	var face := TextureRect.new()
-	face.texture = load("res://assets/art/hub/church_front.png")
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.size = Vector2(1600, 1000)
-	Stage.centre(face)
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(face)
-	for n in over_wall:
-		n.move_to_front()
+	# the crypt's door in the right wall: down to the combat tutorial, through the church itself (Cole, 2026-12-03)
+	var cs: Dictionary = spots.get("crypt", {})
+	if not cs.is_empty():
+		var crim := _church_img(CHURCH + "hover/crypt.png", Vector2(cs.at[0], cs.at[1]), Vector2(cs.size[0], cs.size[1]))
+		crim.visible = false
+		var cbox := _door_box(cs.poly)
+		var chit := _btn("", cbox.position, cbox.size, _go_crypt, null,
+			"The crypt beneath the church\nCombat tutorial: four short fights that teach the Ordo, the kits and the courses, with a fixed company of Bulwark, Duelist and Elementalist." + ("\nNot open to a guest." if Run.guest else ""))
+		chit.flat = true
+		chit.disabled = Run.guest
+		var cn := "Crypt · Tutorial"
+		chit.mouse_entered.connect(func():
+			crim.visible = true
+			hover_name.text = cn
+			hover_name.add_theme_color_override("font_color", UiStyle.GOLD if bool(Run.meta.get("crypt_done", false)) else UiStyle.CREAM)
+			hover_name.position = Vector2(cbox.get_center().x - 130, cbox.end.y + 4)
+			hover_name.visible = true)
+		chit.mouse_exited.connect(func():
+			crim.visible = false
+			hover_name.visible = false)
+	hover_name.move_to_front()
 	# the chosen door
 	var w: Dictionary = Data.WORLDS[hub_world]
-	var info := _panel(Vector2(112, 668), Vector2(860, 300))
-	_lbl(w.name, Vector2(136, 680), Vector2(800, 40), 32, UiStyle.font_bl, UiStyle.RED_D)
-	_lbl("Door %s · Act %s, %s · %s + %s · %s%s" % [ROMAN[int(w.story)], ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction, "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(136, 722), Vector2(812, 26), 16, UiStyle.font_sc, UiStyle.BROWN)
-	_lbl(w.blurb, Vector2(136, 750), Vector2(812, 48), 17, UiStyle.font_it)
-	_rich("[color=#7a2a1a]The road: [/color][i]%s[/i]" % w.lead, Vector2(136, 798), Vector2(812, 48), 15)
+	var info := _panel(Vector2(112, 736), Vector2(860, 250))
+	_lbl(w.name, Vector2(136, 742), Vector2(800, 40), 30, UiStyle.font_bl, UiStyle.RED_D)
+	_lbl("Door %s · Act %s, %s · %s + %s · %s%s" % [ROMAN[int(w.story)], ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction, "  ·  cleared" if Run.meta.cleared.has(hub_world) else ""], Vector2(136, 780), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.BROWN)
+	_lbl(w.blurb, Vector2(136, 804), Vector2(812, 44), 16, UiStyle.font_it)
+	_rich("[color=#7a2a1a]The road: [/color][i]%s[/i]" % w.lead, Vector2(136, 846), Vector2(812, 44), 14)
 	var names := []
 	for k in w.foes + w.elites:
 		names.append(Data.ENEMIES[k].name)
 	var bosses := []
 	for k in w.bosses:
 		bosses.append(Data.ENEMIES[k].name)
-	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 848), Vector2(812, 50), 14)
-	_lbl(("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + ".", Vector2(136, 900), Vector2(812, 30), 16, UiStyle.font_sc, UiStyle.RED_D)
-	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 934), Vector2(812, 26), 16, UiStyle.font_sc, UiStyle.GOLD_D)
+	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 890), Vector2(812, 40), 13)
+	_lbl(("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + ".", Vector2(136, 928), Vector2(812, 26), 15, UiStyle.font_sc, UiStyle.RED_D)
+	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 954), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.GOLD_D)
 	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
 	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
-	_go("Prepare the expedition", Vector2(1010, 672), Vector2(480, 80), show_prepare)
+	_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
 	var row := []
 	if Run.has_save():
 		row.append(["Continue the descent", _continue_run, "Back to the descent you left."])
@@ -481,15 +460,15 @@ func show_hub() -> void:
 		row.append(["Practice a room", _practice, "Development builds only."])
 	var rw: float = (480.0 - 10.0 * (row.size() - 1)) / maxf(1.0, row.size())
 	for i in row.size():
-		var b := _btn(String(row[i][0]), Vector2(1010 + i * (rw + 10.0), 768), Vector2(rw, 52), row[i][1], null, String(row[i][2]))
+		var b := _btn(String(row[i][0]), Vector2(1010 + i * (rw + 10.0), 824), Vector2(rw, 50), row[i][1], null, String(row[i][2]))
 		b.add_theme_font_size_override("font_size", 19 if row.size() > 2 else 21)
 	if Run.playtest_all():
-		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(1010, 838), Vector2(480, 24), 15, UiStyle.font_it, UiStyle.GOLD)
+		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(1010, 880), Vector2(480, 24), 15, UiStyle.font_it, UiStyle.GOLD)
 		pt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_quiet(_btn("Settings", Vector2(1010, 900), Vector2(230, 44), func():
+	_quiet(_btn("Settings", Vector2(1010, 936), Vector2(230, 44), func():
 		var sp := SettingsPanel.open(screen)
 		sp.tree_exited.connect(func(): if is_instance_valid(self) and visible: show_hub.call_deferred())), false)
-	_quiet(_btn("Back to the garth", Vector2(1260, 900), Vector2(230, 44), func(): main._show_menu()), true)
+	_quiet(_btn("Back to the yard", Vector2(1260, 936), Vector2(230, 44), func(): main._show_menu()), true)
 	_toast(msg)
 	msg = ""
 	_send_church("doors")
@@ -536,6 +515,25 @@ func _skip_crypt() -> void:
 func _practice() -> void:
 	visible = false
 	main._show_practice()
+
+const CHURCH := "res://assets/art/hub/rooms/church/"
+
+## One of the church's baked overlays (a door's rim or its shadow), cut to its own box, in stage px.
+func _church_img(path: String, at: Vector2, sz: Vector2) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = load(path)
+	t.position = at
+	t.size = sz
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(t)
+	return t
+
+## A door's click box from its outline, a little inset so neighbours never overlap.
+func _door_box(poly: Array) -> Rect2:
+	var r := Rect2(Vector2(poly[0][0], poly[0][1]), Vector2.ZERO)
+	for p in poly:
+		r = r.expand(Vector2(p[0], p[1]))
+	return r.grow(-2.0)
 
 func _pick_door(wk: String) -> void:
 	if not Run.door_open(wk):
@@ -736,7 +734,7 @@ func show_prepare() -> void:
 	go.disabled = go.disabled or party.size() < int(Abbey.A.party_min)
 	_tex("res://assets/art/ui/seal.png", Vector2(1062, 698), Vector2(76, 76))
 	_btn("Back to the doors", Vector2(1094, 790), Vector2(196, 44), show_hub)
-	_btn("Back to the garth", Vector2(1298, 790), Vector2(196, 44), func(): main._show_menu())
+	_btn("Back to the yard", Vector2(1298, 790), Vector2(196, 44), func(): main._show_menu())
 	_toast(msg)
 	msg = ""
 	_send_church("prepare")

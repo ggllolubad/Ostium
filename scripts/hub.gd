@@ -903,6 +903,14 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			_go(show_garth)
 		elif not main.coop.session():
 			back_to_title()   # Esc in the courtyard: the view rises back to the sky and the title (2026-12-03)
+		elif main.coop.is_host and main.coop.players.size() <= 1:
+			# hosting with no one come through the gate yet: close it and go back to the title (Cole, 2026-12-05:
+			# Esc did nothing while the gate stood open and empty)
+			main.coop.leave()
+			_presence()
+			back_to_title()
+		else:
+			note("Your companions are in the abbey. Close the gate (or leave) from the board at the top left first.")
 
 func _hover(p: Vector2) -> void:
 	var hit := ""
