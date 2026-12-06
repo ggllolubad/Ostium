@@ -208,6 +208,17 @@ function hostellerLit(room) {
   try { const f = h.build(); if (!room) breath(f, [418, 246], [1, 0.05]); return f; } finally { Fig.forceOpts = null; }
 }
 
+// ------------------------------------------------------------------ BROTHER LUCAN, THE ARMARIUS, in the yard and the scriptorium
+// His own figure (worlds/keepers.js lucan: stooped over the slanted desk, pen on the Codex, the stopped watch on the
+// desk's cupboard), relit: in the yard at the desk he has carried out under the lantern by his door, the lantern warm on
+// his face and page, the moon on his back, his breath; inside by the candles of his desk and the iron corona overhead.
+function lucanLit(room) {
+  const D = require('./keepers'), h = D.heroes.find(q => q.key === 'lucan');
+  Fig.forceOpts = room ? { light: [0.6, -0.8], keyTint: '#ffcf8a', shadowTint: '#201818', rim: '#8fa4d0', rimDir: [-1, -0.3], grimeY: 690 }
+    : { light: [0.65, -0.75], keyTint: '#ffc078', shadowTint: '#1a1e30', rim: '#9fb0d8', rimDir: [-1, -0.25], grimeY: 690 };
+  try { const f = h.build(); if (!room) breath(f, [404, 300], [1, 0.2]); KK.glow(f, [470, 300], 90, 70, '#ffb060', room ? 0.3 : 0.35); return f; } finally { Fig.forceOpts = null; }
+}
+
 // ------------------------------------------------------------------ TRAVELLERS AT THE GUESTHOUSE TABLE (seated, side on)
 // The ones waiting to be taken on (Cole, 2026-12-05: at the keepers' quality, not cut-outs). Seated on the bench facing
 // right toward the board: seat 0.46 m, board 0.76 m (325 px/m: seat y 640, board y 543, the bench at x 300). Bones:
@@ -221,6 +232,9 @@ function seatedTraveller(v) {
     { cloak: '#3e5034', tunic: '#5a4a3a', skin: '#d0a084', hair: '#3a2a1e', beard: null, hood: true, hand: 'cup', H: 88 },
     { cloak: '#5a2e24', tunic: '#5a3e26', skin: '#b07a5e', hair: '#2a2018', beard: 'short', beardCol: '#2a2018', mail: true, hand: 'flat', H: 94 },
     { cloak: '#3a3e4e', tunic: '#4a4036', skin: '#d8a888', hair: '#8a6a3a', beard: null, sleep: true, H: 88 },
+    // brothers at the scriptorium's carrels (interior_scriptorium.js): a black-habited one writing, a grey old one reading
+    { cloak: '#2e2c34', tunic: '#2e2c34', skin: '#c89a7c', hair: '#4a3a2a', beard: null, hood: true, hand: 'pen', H: 88 },
+    { cloak: '#5e5c56', tunic: '#5e5c56', skin: '#b8866a', hair: '#9a948a', beard: null, age: true, hood: true, hand: 'flat', H: 90 },
   ][v];
   const look = (c, o = {}) => Object.assign({ fill: c, tex: T(f, 'weave'), texOp: 0.5 }, o);
   const sleep = !!V.sleep, SEAT = 640, TOP = 543;
@@ -235,7 +249,7 @@ function seatedTraveller(v) {
   // ---- the body
   f.bone('body');
   f.joint('body', [300, 620]);
-  const lean = sleep ? 60 : 8, N = [318 + lean, sleep ? 470 : 398], HC = sleep ? [470, 492] : [346 + lean * 0.3, 346], hA = sleep ? 1.15 : 0.12;
+  const bend = V.hand === 'pen' || V.hand === 'flat' && V.hood, lean = sleep ? 60 : bend ? 30 : 8, N = [318 + lean, sleep ? 470 : bend ? 410 : 398], HC = sleep ? [470, 492] : bend ? [368 + lean * 0.3, 366] : [346 + lean * 0.3, 346], hA = sleep ? 1.15 : bend ? 0.42 : 0.12;   // the brothers bent to the page
   const SN = [N[0] - 6, N[1] + 22], SF = [N[0] + 14, N[1] + 14];
   const EN = sleep ? [512, 540] : [372 + lean * 0.3, 520], WN = sleep ? [432, 534] : (V.hand === 'flat' ? [470, 535] : [452, 530]);
   const EF = sleep ? [440, 540] : [390, 510], WF = sleep ? [540, 530] : [478, 526];
@@ -270,6 +284,7 @@ function seatedTraveller(v) {
   // the hand and what it holds
   if (!sleep) { if (V.hand === 'cup') { const c = add(WN, [28, -2]); f.part([[c[0] - 13, c[1] - 30], [c[0] + 13, c[1] - 30], [c[0] + 11, c[1] + 8, 1], [c[0] - 11, c[1] + 8, 1]], { fill: v ? '#7a6a52' : '#8a8478', shade: 0.45, hi: 0.2, inkW: 1.3, inkHeavy: 2, cast: false }); f.part(ell([c[0], c[1] - 30], 13, 4, 0, 10), { fill: '#3a2414', inkW: 1, inkHeavy: 0, cast: false, hatch: false });
       restHand(f, add(WN, [10, -4]), 0, 30, V.skin, { sq: 0.7, fw: 1.2, curl: 0.7, shadow: '#7a4a3a', tex: T(f, 'mottle'), texOp: 0.4 }); }
+    else if (V.hand === 'pen') penHand(f, add(WN, [2, 4]), add(WN, [40, 16]), 22, V.skin, { tips: '#2a2420', shadow: '#7a4a3a', tex: T(f, 'mottle'), texOp: 0.4 });
     else tableHand(f, add(WN, [4, 8]), 0, 42, V.skin, { thumbNear: true, fw: 1.2, shadow: '#7a4a3a', tex: T(f, 'mottle'), texOp: 0.4 }); }
   else f.part(ell([548, 522], 15, 11, 0, 12), SKN(f, V.skin, { shadow: '#7a4a3a' }));
   return f;
@@ -369,7 +384,9 @@ module.exports = {
     { key: 'wenna_room', name: 'Sister Wenna in her ward', tier: 'human', w: W, h: H_, build: () => wennaLit(true) },
     { key: 'hosteller', name: 'The Hosteller (yard)', tier: 'human', w: W, h: H_, build: () => hostellerLit(false) },
     { key: 'hosteller_room', name: 'The Hosteller in his hall', tier: 'human', w: W, h: H_, build: () => hostellerLit(true), flip: true },
-    ...[0, 1, 2, 3].map(v => ({ key: 'traveller' + v, name: 'A traveller at the guesthouse table', tier: 'human', w: W, h: H_, build: () => seatedTraveller(v) })),
+    ...[0, 1, 2, 3, 4, 5].map(v => ({ key: 'traveller' + v, name: v > 3 ? 'A brother at his carrel' : 'A traveller at the guesthouse table', tier: 'human', w: W, h: H_, build: () => seatedTraveller(v) })),
+    { key: 'lucan', name: 'Brother Lucan, the Armarius (yard)', tier: 'human', w: W, h: H_, build: () => lucanLit(false) },
+    { key: 'lucan_room', name: 'Brother Lucan in the scriptorium', tier: 'human', w: W, h: H_, build: () => lucanLit(true) },
     { key: 'fenn_counter', name: 'Brother Fenn at his counter (the Almonry inside)', tier: 'human', w: W, h: H_, build: fennCounter, flip: true },
   ],
 };

@@ -443,6 +443,30 @@ module.exports = function Town3D(K, cam, EM) {
     return s;
   };
 
+  // the scriptorium through its door (interior_scriptorium.js): the tall hall going back in layers: the reveal's sides,
+  // the book presses filling the far wall, shelves of spines and the ladder against them, a candle burning at each carrel
+  // down both sides, the iron corona hung in the middle, the floor lit under it
+  const scriptInside = (x, off) => {
+    let s = ''; const P = (u, v, o) => x.P(u, v, o), pm = x.pxm;
+    for (const [u, lit] of [[-0.55, 0.35], [0.55, 0.15]]) { const q = projW([x.Wp(u, 0, 0), x.Wp(u, 0, off * 0.25), x.Wp(u, 2.3, off * 0.25), x.Wp(u, 2.3, 0)]); if (q) { const [a, b2] = ybox(q); s += `<path d="${P2(q)}" fill="${lin(0, a, 0, b2, [[0, mix('#4a443a', '#ffb060', lit)], [1, '#1a1612']])}" stroke="${INK}" stroke-width="${f1(x.lw * 0.7)}"/>`; } }
+    // the far wall: the presses, their open doors, shelves of spines in many colours
+    const pr = x.proj([[-3, 0], [3, 0], [3, 4.2], [-3, 4.2]], off * 0.99); if (pr) s += `<path d="${P2(pr)}" fill="#3a2818" stroke="${INK}" stroke-width="${f1(x.lw)}"/>`;
+    { const r = rng(71); for (let row = 0; row < 7; row++) { const v0 = 0.35 + row * 0.55; s += x.line(-3, v0, 3, v0, off * 0.985, Math.max(1, 0.05 * pm), '#24160c');
+      for (let u = -2.9; u < 2.9;) { const bw = 0.05 + r() * 0.06, bh = 0.3 + r() * 0.17, q = x.proj([[u, v0 + 0.03], [u + bw, v0 + 0.03], [u + bw, v0 + 0.03 + bh], [u, v0 + 0.03 + bh]], off * 0.983);
+        if (q && r() > 0.08) s += `<path d="${P2(q)}" fill="${['#6a2a22', '#3a4a2a', '#5a4a2a', '#2a3a4a', '#7a5a2a', '#4a2a3a', '#8a7a5a'][Math.floor(r() * 7)]}"/>`; u += bw + 0.005; } } }
+    for (const u of [-2.0, -1.0, 0, 1.0, 2.0]) s += x.line(u, 0, u, 4.2, off * 0.98, Math.max(1, 0.06 * pm), '#24160c');
+    s += x.line(-1.3, 0, -0.9, 3.4, off * 0.9, Math.max(1, 0.05 * pm), '#5a3e26') + x.line(-0.9, 0, -0.5, 3.4, off * 0.9, Math.max(1, 0.05 * pm), '#5a3e26');
+    for (let k = 0; k < 7; k++) s += x.line(-1.25 + k * 0.057, 0.4 + k * 0.45, -0.85 + k * 0.057, 0.4 + k * 0.45, off * 0.9, Math.max(1, 0.03 * pm), '#5a3e26');
+    // the carrels' candles down both walls, nearest last; each a little pool of light on a slanted desk
+    for (let k = 2; k >= 0; k--) { const o = off * (0.3 + k * 0.25); for (const sd of [-1, 1]) { const u0 = sd * 2.4, dq = x.proj([[u0 - 0.5, 0.85], [u0 + 0.5, 0.85], [u0 + 0.5, 1.15], [u0 - 0.5, 1.15]], o); if (!dq) continue;
+      s += `<path d="${P2(dq)}" fill="#4a3424" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/>`; const c = P(u0 - sd * 0.3, 1.3, o); if (c) { const R = 0.6 * pm * (1 - k * 0.2); s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffd890', 0.55], [1, '#ffd890', 0]])}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(Math.max(1, 0.03 * pm))}" fill="#fff0c0"/>`; } } }
+    // the corona overhead: an iron ring of candles on chains
+    { const c = P(0, 2.6, off * 0.5); if (c) { const R = 1.6 * pm; s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R)}" fill="${rad(c[0], c[1], R, [[0, '#ffc070', 0.4], [1, '#ffc070', 0]])}"/><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.5 * pm)}" ry="${f1(0.1 * pm)}" fill="none" stroke="#1e1e24" stroke-width="${f1(Math.max(1.2, 0.04 * pm))}"/>`;
+      for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, px = c[0] + Math.cos(a) * 0.5 * pm, py = c[1] + Math.sin(a) * 0.1 * pm; s += `<circle cx="${f1(px)}" cy="${f1(py - 0.06 * pm)}" r="${f1(Math.max(1, 0.025 * pm))}" fill="#fff0c0"/>`; } } }
+    { const g = P(0, 0.02, off * 0.55); if (g) { const R = 1.6 * pm; s += `<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(R)}" ry="${f1(R * 0.3)}" fill="${rad(g[0], g[1], R, [[0, '#ffb060', 0.3], [1, '#ffb060', 0]])}"/>`; } }
+    return s;
+  };
+
   // the guesthouse through its door: the common room going back in layers: the reveal's sides, the beams of the
   // ceiling overhead receding, the long table's end with a bench and a traveller sitting at it, a candle, the hearth
   // glowing on the back wall, the fire's light on the floor
@@ -563,15 +587,48 @@ module.exports = function Town3D(K, cam, EM) {
     pool(b, 0, -2.5, 3.4, 0.55);
     return { b, top: 15.6, door: [0, -2] };
   };
-  B.scriptorium = (az, r, yaw = 0) => {   // stone, two tall lancets glowing where the brothers write, a bellcote on the gable
+  B.scriptorium = (az, r, yaw = 0) => {   // a tall stone hall, gable to the yard: two lancets over the door, three down each side between buttresses, a bellcote on the gable; Lucan writing at his desk under the lantern by the door
     const b = Building(az, r, 21, yaw), w = 3, h = 6.4, rise = 3.2, d = 9;
-    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone2, { front: [courses(21), win(-1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), win(1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), door(0, 1.1, 2.3, { open: false }), win(0, 7.0, 0.8, 0.8, { shape: 'circle' })],
-      left: [courses(22), ...[2, 4.5, 7].map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], right: [courses(23), ...[2, 4.5, 7].map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], back: [courses(24)] })],
+    const LZ = [2, 4.5, 7];   // the side lancets, one over each pair of carrels inside (interior_scriptorium.js)
+    // hood moulds over the lancets: a stone label following the arch, lit along its top
+    const hood = (u, v0, ww, hh) => x => { const pts = []; for (let k = 0; k <= 10; k++) { const t = k / 10, a = Math.PI * t; pts.push([u - Math.cos(a) * (ww / 2 + 0.12), v0 + hh - ww * 0.55 + Math.sin(a) * (ww * 0.75 + 0.1)]); }
+      let s2 = ''; for (let k = 0; k < 10; k++) s2 += x.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], 0.06, x.lw * 2.6, '#3a362e') + x.line(pts[k][0], pts[k][1] + 0.03, pts[k + 1][0], pts[k + 1][1] + 0.03, 0.07, x.lw * 0.9, '#b8b0a0', 0.6);
+      return s2 + x.line(u - ww / 2 - 0.12, v0 + hh - ww * 0.55, u - ww / 2 - 0.22, v0 + hh - ww * 0.55, 0.06, x.lw * 2.6, '#3a362e') + x.line(u + ww / 2 + 0.12, v0 + hh - ww * 0.55, u + ww / 2 + 0.22, v0 + hh - ww * 0.55, 0.06, x.lw * 2.6, '#3a362e'); };
+    // dressed quoins up the front corners: long and short blocks in turn, paler than the walling, a shadowed joint under each
+    const quoins = x => { let s2 = ''; for (const sg of [-1, 1]) for (let k = 0; k * 0.42 < h - 0.1; k++) { const v = 0.5 + k * 0.42, L = k % 2 ? 0.38 : 0.62, u0 = sg * w, u1 = sg * (w - L), q = x.proj([[Math.min(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.02], [Math.max(u0, u1), v + 0.4], [Math.min(u0, u1), v + 0.4]], 0.004);
+      if (q) s2 += `<path d="${P2(q)}" fill="${mix('#8a8678', '#b8a888', ((k * 7) % 5) / 8)}" stroke="${INK}" stroke-width="${f1(x.lw * 0.8)}"/><path d="${P2(q)}" fill="url(#mottle)" opacity="0.5"/>` + x.line(Math.min(u0, u1), v + 0.03, Math.max(u0, u1), v + 0.03, 0.005, x.lw * 1.4, '#14120e', 0.6); } return s2; };
+    const sill = (u, v, ww) => x => x.line(u - ww / 2 - 0.1, v - 0.04, u + ww / 2 + 0.1, v - 0.04, 0.07, x.lw * 3, '#4a463c') + x.line(u - ww / 2 - 0.1, v - 0.01, u + ww / 2 + 0.1, v - 0.01, 0.08, x.lw, '#c8c0b0', 0.5);
+    unit(b, [house(-w, w, 0, h, rise, 0, d, mats.stone2, {
+      front: [courses(21), quoins, band(0, 0.5, STONE3), win(-1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), win(1.6, 1.4, 0.9, 3.8, { shape: 'pointed' }), hood(-1.6, 1.4, 0.9, 3.8), hood(1.6, 1.4, 0.9, 3.8), sill(-1.6, 1.4, 0.9), sill(1.6, 1.4, 0.9),
+        door(0, 1.1, 2.3, { leaves: 1, hinge: 'right', swing: 80, plank: true, depth: 7, fire: 'forge', inner: scriptInside }), hood(0, 0, 1.1, 2.3), win(0, 7.0, 0.8, 0.8, { shape: 'circle' })],
+      left: [courses(22), band(0, 0.5, STONE3), ...LZ.map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], right: [courses(23), band(0, 0.5, STONE3), ...LZ.map(z => win(z - d / 2, 2, 0.8, 2.8, { shape: 'pointed' }))], back: [courses(24), band(0, 0.5, STONE3)] })],
       roof(-w, w, h, rise, 0, d, mats.slate));
-    unit(b, [box(-0.5, 0.5, h + rise - 0.4, h + rise + 1.3, 0.1, 0.9, mats.stone2, { front: [win(0, 0.6, 0.5, 0.9, { lit: false })] })], [slab([[-0.75, h + rise + 1.3, 0], [0, h + rise + 1.9, 0], [0, h + rise + 1.9, 1.0], [-0.75, h + rise + 1.3, 1.0]], mats.slate), slab([[0.75, h + rise + 1.3, 1.0], [0, h + rise + 1.9, 1.0], [0, h + rise + 1.9, 0], [0.75, h + rise + 1.3, 0]], mats.slate)], { bias: -0.5 });
+    // the bellcote: its opening and the bell hanging in it, its rope down the gable
+    unit(b, [box(-0.5, 0.5, h + rise - 0.4, h + rise + 1.3, 0.1, 0.9, mats.stone2, { front: [win(0, 0.6, 0.5, 0.9, { lit: false }), x => { const c = x.P(0, 0.95, 0.15); if (!c) return ''; const R = 0.17 * x.pxm; return `<path d="M${f1(c[0] - R)} ${f1(c[1] + R)} Q${f1(c[0] - R * 0.9)} ${f1(c[1] - R * 0.6)} ${f1(c[0])} ${f1(c[1] - R)} Q${f1(c[0] + R * 0.9)} ${f1(c[1] - R * 0.6)} ${f1(c[0] + R)} ${f1(c[1] + R)} Z" fill="#5a4a2a" stroke="${INK}" stroke-width="${f1(x.lw * 1.2)}"/><path d="M${f1(c[0] - R * 0.6)} ${f1(c[1] - R * 0.3)} Q${f1(c[0] - R * 0.5)} ${f1(c[1] + R * 0.6)} ${f1(c[0] - R * 0.7)} ${f1(c[1] + R * 0.9)}" stroke="#c8b070" stroke-width="${f1(x.lw)}" fill="none" opacity="0.6"/>`; }] })],
+      [slab([[-0.75, h + rise + 1.3, 0], [0, h + rise + 1.9, 0], [0, h + rise + 1.9, 1.0], [-0.75, h + rise + 1.3, 1.0]], mats.slate), slab([[0.75, h + rise + 1.3, 1.0], [0, h + rise + 1.9, 1.0], [0, h + rise + 1.9, 0], [0.75, h + rise + 1.3, 0]], mats.slate)], { bias: -0.5 });
+    // buttresses down both sides between the lancets (each drawn only when its wall faces the camera, else it would sort
+    // over the front)
+    const warm = (op) => x => { const q = x.proj([[x.umin, 0], [x.umax, 0], [x.umax, x.vmax], [x.umin, x.vmax]], 0.002); if (!q) return ''; const [a2, b2] = ybox(q); return `<path d="${P2(q)}" fill="${lin(0, a2, 0, b2, [[0, '#ffb060', op * 0.4], [1, '#ffb060', op]])}"/>`; };   // the lantern and the windows' light on the stone
+    const butt = (x0, x1, z0, z1, hh = 3.4) => box(x0, x1, 0, hh, z0, z1, mats.stone2, { front: [courses(Math.round(x0 * 10 + z0 * 7 + 220), 0.3), warm(0.4)], left: [courses(Math.round(x0 * 7 + z0 * 10 + 320), 0.3), warm(0.3)], right: [courses(Math.round(x0 * 9 + z0 * 3 + 420), 0.3), warm(0.3)], top: [courses(Math.round(x0 * 3 + z0 * 9 + 520))] });
+    for (const z of [0.6, 3.25, 5.75, 8.4]) for (const sg of [-1, 1]) { unit(b, [butt(Math.min(sg * w, sg * (w + 0.5)), Math.max(sg * w, sg * (w + 0.5)), z - 0.25, z + 0.25)], [], { bias: -0.1 }); const u = b.units[b.units.length - 1], d0 = u.draw, p0 = b.W([sg * w, 0, z]), n = b.Wd([sg, 0, 0]);
+      u.draw = () => ((camW[0] - p0[0]) * n[0] + (camW[2] - p0[2]) * n[2] > 0 ? d0() : ''); }
     sign(b, w - 0.4, 3.4, 'quill');
-    pool(b, 0, -1.6, 2.2, 0.3);
-    return { b, top: h + rise + 2, door: [0, -1.5] };
+    pool(b, -1.8, -1.6, 2.2, 0.5);
+    // Lucan's lantern on an iron bracket over his desk, its light down on the page; a parchment frame against the wall
+    // under the right lancet, a skin laced into it scraped pale; a bench with books strapped for carrying, a water butt
+    unit(b, [], [], { c: [-2.1, 1.6, -0.3], bias: -0.6, post: () => { const a = b.W([-2.45, 2.65, 0]), c2 = b.W([-2.0, 2.65, -0.6]), lp = b.W([-2.0, 2.3, -0.6]), pw = pxmAt(lp); let s2 = seg(lineW(a, c2), Math.max(1.5, 0.04 * pw), '#1e1e24') + seg(lineW(b.W([-2.45, 2.3, 0]), b.W([-2.2, 2.65, -0.33])), Math.max(1, 0.025 * pw), '#1e1e24') + seg(lineW(c2, b.W([-2.0, 2.43, -0.6])), Math.max(1, 0.015 * pw), '#1e1e24');
+      const q = ptW(lp); if (q) { const L = 0.13 * pw, H2 = 0.24 * pw; s2 += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(2.2 * pw)}" fill="${rad(q[0], q[1], 2.2 * pw, [[0, '#ffc070', 0.35], [0.4, '#ffa050', 0.12], [1, '#ffa050', 0]])}"/><path d="M${f1(q[0] - L)} ${f1(q[1] - H2 / 2)} L${f1(q[0] + L)} ${f1(q[1] - H2 / 2)} L${f1(q[0] + L * 0.85)} ${f1(q[1] + H2 / 2)} L${f1(q[0] - L * 0.85)} ${f1(q[1] + H2 / 2)} Z" fill="#ffd890" stroke="#1e1e24" stroke-width="${f1(Math.max(1.5, 0.025 * pw))}"/><path d="M${f1(q[0])} ${f1(q[1] - H2 / 2)} L${f1(q[0])} ${f1(q[1] + H2 / 2)}" stroke="#1e1e24" stroke-width="${f1(Math.max(1, 0.015 * pw))}"/><path d="M${f1(q[0] - L * 1.2)} ${f1(q[1] - H2 / 2)} L${f1(q[0])} ${f1(q[1] - H2 * 0.85)} L${f1(q[0] + L * 1.2)} ${f1(q[1] - H2 / 2)} Z" fill="#1e1e24" stroke="${INK}" stroke-width="1"/>`; }
+      return s2; } });
+    unit(b, [], [], { c: [1.75, 0.8, -0.25], bias: -0.55, post: () => { const fr = [[1.05, 0.05, -0.42], [2.35, 0.05, -0.42], [2.25, 1.35, -0.12], [1.15, 1.35, -0.12]].map(p => ptW(b.W(p))); if (fr.some(v => !v)) return ''; const pw = pxmAt(b.W([1.7, 0.7, -0.3])), ln = (a, c, wd, col) => `<path d="M${f1(a[0])} ${f1(a[1])} L${f1(c[0])} ${f1(c[1])}" stroke="${col}" stroke-width="${f1(wd)}" stroke-linecap="round"/>`;
+      const sk = [[1.25, 0.2, -0.38], [1.7, 0.12, -0.4], [2.15, 0.22, -0.37], [2.08, 0.75, -0.26], [2.12, 1.22, -0.16], [1.7, 1.17, -0.17], [1.28, 1.24, -0.16], [1.33, 0.7, -0.27]].map(p => ptW(b.W(p))); let s2 = '';
+      s2 += `<path d="M${sk.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="#e0d4b4" stroke="${INK}" stroke-width="1.4"/><path d="M${sk.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')} Z" fill="url(#mottle)" opacity="0.6"/>`;
+      for (let k = 0; k < 8; k++) { const a = sk[k], c = fr[[0, 0, 1, 1, 2, 2, 3, 3][k]]; s2 += ln(a, [(a[0] * 0.3 + c[0] * 0.7), (a[1] * 0.3 + c[1] * 0.7)], Math.max(1, 0.012 * pw), '#8a7a5a'); }
+      for (let k = 0; k < 4; k++) s2 += ln(fr[k], fr[(k + 1) % 4], 0.07 * pw + 2, INK) + ln(fr[k], fr[(k + 1) % 4], 0.07 * pw, '#5a3e26');
+      return s2; } });
+    unit(b, [box(1.0, 2.5, 0.42, 0.48, -1.55, -1.2, mats.wood, {}), box(1.05, 1.13, 0, 0.42, -1.5, -1.25, mats.wood, {}), box(2.37, 2.45, 0, 0.42, -1.5, -1.25, mats.wood, {})], [], { bias: -0.4 });
+    unit(b, [prismN(2.6, -0.45, 0.34, 10, 0, 0.9, mats.wood, () => [x => x.line(x.umin, 0.15, x.umax, 0.15, 0.01, x.lw * 2, '#2a2a30') + x.line(x.umin, 0.75, x.umax, 0.75, 0.01, x.lw * 2, '#2a2a30')], M('#14181e'))], [], { bias: -0.45 });
+    const extras = [['roll', [1.4, 0.48, -1.38], 1, 0], ['roll', [1.75, 0.48, -1.4], 1, 1], ['candles', [2.2, 0.48, -1.38], 1, 2], ['sack', [-0.95, 0, -0.45], 1, 6], ['cat', [0.55, 0.16, -0.3], -1], ['crow', [-0.3, h + rise + 1.95, 0.5], 1]];
+    return { b, top: h + rise + 2, door: [0, -1.5], extras, keeper: { key: 'lucan', at: [-2.3, 0, -1.05] } };
   };
   B.sacristy = (az, r, yaw = 0) => {   // small and stone, a round window, candles on its step, the relic board
     const b = Building(az, r, 31, yaw), w = 2.2, h = 5, rise = 2.6, d = 7;
