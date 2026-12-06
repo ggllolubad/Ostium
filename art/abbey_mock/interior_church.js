@@ -42,8 +42,10 @@ const DOORS = {
 };
 // where they stand: the lower eight (the sealed door in the middle of them), the upper seven on the gallery
 const GY = 3.4, GZ = RZ - 0.95;   // (the gallery shallow and its parapet low, so the upper doors show nearly whole from the nave: this is the screen where a door is chosen)
-const LOWER = [['spire', -4.47], ['pyre', -3.6], ['pits', -2.73], ['drowned', -1.86], ['rime', 1.86], ['foundry', 2.73], ['baths', 3.6], ['fleet', 4.47]];
-const UPPER = [['garden', -4.5], ['mire', -3.0], ['sky', -1.5], ['barrow', 0], ['silence', 1.5], ['coast', 3.0], ['hive', 4.5]];
+// (six below, three either side of the sealed door, with room between them; nine above along the gallery: Cole,
+// 2026-12-05, the lower eight felt squished together)
+const LOWER = [['pyre', -4.3], ['pits', -3.12], ['drowned', -1.94], ['rime', 1.94], ['foundry', 3.12], ['baths', 4.3]];
+const UPPER = [['spire', -4.48], ['garden', -3.36], ['mire', -2.24], ['sky', -1.12], ['barrow', 0], ['silence', 1.12], ['coast', 2.24], ['hive', 3.36], ['fleet', 4.48]];
 const VSRC = {}; for (const k of Object.keys(DOORS)) VSRC[k] = vista(k);
 
 const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.65 },
@@ -206,7 +208,7 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
       for (const sg of [-1]) { const nx = sg * PE; o += quad([[nx - 0.09, y0, z - 0.09], [nx + 0.09, y0, z - 0.09], [nx + 0.09, y1 + 0.35, z - 0.09], [nx - 0.09, y1 + 0.35, z - 0.09]], '#c8c0a8', 1.4); const cp = P([nx, y1 + 0.42, z - 0.09]); if (cp) o += `<circle cx="${f1(cp[0])}" cy="${f1(cp[1])}" r="${f1(0.1 * pm([nx, y1, z]))}" fill="#d8d0b8" stroke="${INK}" stroke-width="1.2"/>`; }   // the newel posts at the stair heads
       return o; } });
     // the gallery carried on stone corbels let into the east wall between the doors (no posts in front of them)
-    for (const x of [-4.92, -4.04, -3.17, -2.3, 2.3, 3.17, 4.04, 4.92, -1.1, 1.1]) items.push({ d: dist([x, GY - 0.4, RZ]) + 0.25, draw: () => { const zf = RZ - 0.01, zb = GZ + 0.08, y0 = GY - 0.26;
+    for (const x of [-4.95, -3.71, -2.53, -1.42, 1.42, 2.53, 3.71, 4.95]) items.push({ d: dist([x, GY - 0.4, RZ]) + 0.25, draw: () => { const zf = RZ - 0.01, zb = GZ + 0.08, y0 = GY - 0.26;
       return quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.09, y0, zf], [x - 0.09, y0, zf]], '#6a6456', 1) + quad([[x - 0.09, y0, zb], [x + 0.09, y0, zb], [x + 0.05, y0 - 0.42, zf], [x - 0.05, y0 - 0.42, zf]], '#d0c8b0', 1.2) + quad([[x - 0.09, y0, zb], [x - 0.05, y0 - 0.42, zf], [x - 0.09, y0, zf]], '#a8a088', 1); } });
     for (const sg of [-1]) items.push({ d: dist([sg * (RX - 0.45), 1.7, GZ - 1.6]) + 0.1, draw: () => { let o = ''; const n = 12, z0 = GZ - 3.0, z1 = GZ, x0 = sg * RX, x1 = sg * (RX - 0.6), rise = GY / n, run = (z1 - z0) / n;
       const prof = [[x1, 0, z0]]; for (let k = 0; k < n; k++) prof.push([x1, rise * (k + 1), z0 + run * k], [x1, rise * (k + 1), z0 + run * (k + 1)]); prof.push([x1, GY - 0.25, z1], [x1, 0, z1]);
@@ -262,12 +264,12 @@ const R = Room({ seed: 1111, FL: 780, RX, RZ, RH, cam: { z: 2.5, HZ: 760, E: 1.6
         for (const t of [0.2, 0.7]) o += line3([hx, y0 + lh * t, RZ - 0.025], [hx + 0.14, y0 + lh * t * 0.95, RZ + 0.5], 0.025 * pm([xc, y0, RZ]) + 0.8, '#24242c');
         for (const sg of [-1, 1]) o += candle([xc + sg * w * 0.78, y0, RZ - 0.3], 0.2 + 0.06 * ((idx + sg) % 2));
         return o; } }); };
-    LOWER.forEach(([wk, x], i) => doorAt(wk, x, 0, 0.7, 2.45, i));
-    UPPER.forEach(([wk, x], i) => doorAt(wk, x, GY + 0.0, 0.85, 2.35, 8 + i));
+    LOWER.forEach(([wk, x], i) => doorAt(wk, x, 0, 0.82, 2.5, i));
+    UPPER.forEach(([wk, x], i) => doorAt(wk, x, GY + 0.0, 0.76, 2.35, 8 + i));
 
     // ---- the sealed door: larger, closed, black oak bound in iron, chained across with a great lock; frost creeping out
     // of its seams onto the stone; a cold light breathing at the cracks
-    items.push({ d: dist([0, 1.5, RZ]) + 0.15, draw: () => { let o = ''; const w = 1.9, h = 3.1, zf = RZ - 0.03, br = 0.5 + 0.5 * Math.sin(cam.t * 0.7);
+    items.push({ d: dist([0, 1.5, RZ]) + 0.15, draw: () => { let o = ''; const w = 1.6, h = 2.95, zf = RZ - 0.03, br = 0.5 + 0.5 * Math.sin(cam.t * 0.7);
       const sur = arch(-w / 2 - 0.42, w / 2 + 0.42, 0, h + 0.5, 14).map(([u, v]) => [u, v, zf - 0.08]), op = arch(-w / 2, w / 2, 0, h, 14).map(([u, v]) => [u, v, zf - 0.1]);
       o += glow([0, 1.6, RZ - 0.3], 3.4, '#9ac8ff', 0.12 + 0.08 * br);
       o += quad(sur, '#3a3a44', 1.8) + quad(sur, 'url(#mottle)', 0, ' opacity="0.6"');
