@@ -1,0 +1,203 @@
+class_name YardLife
+extends Node2D
+## The abbey yard's people (Cole, 2026-12-06: "people moving around and doing their tasks", drawn at the same detail as
+## the other characters). The townsfolk's Living Ink rigs (data/rigs_li/folk_*.json, the same figures as the company and
+## the keepers) are set out in the yard in metres and drawn over the turning panorama with its own projection
+## (scripts/abbey_ring.gd): a novice carrying water round the track, a porter with a sack, a pilgrim coming up from the
+## gate, a brother sweeping the main way, a sister at prayer by the memorial stone, a crone at the well, a beggar inside
+## the gate. Walkers pace their stretch and turn at its ends; the rest keep at their task (FolkFigure's poses). They are
+## lit by the moon and by the lanterns they pass (the warm lights pano.py writes into yard.json), stand on soft contact
+## shadows, and are sorted by depth. Each is drawn into its own viewport at twice its size, so it stays sharp at 1440p.
+## Their ways keep clear of the well, the memorial and the cart, which the panorama would otherwise have to hide them
+## behind.
+
+const PX_PER_M := 393.0
+const PAD := 30.0
+const SS := 2.0                 # the viewport drawn at twice the figure's size (sharp on large screens)
+const NIGHT := Color(0.74, 0.77, 0.9)
+const WARM := Color(1.0, 0.84, 0.6)
+const LOOP_R := 10.6
+
+var ring: AbbeyRing
+var life: Dictionary
+var eye := 2.4
+var people: Array = []          # {fig: FolkFigure, spr, shadow, path: [Vector2 m], s, dir, speed, pause, at: Vector2, face_to}
+
+static func arc(a0: float, a1: float, r: float = LOOP_R, n: int = 24) -> Array:
+	var out := []
+	for i in n + 1:
+		var a := deg_to_rad(lerpf(a0, a1, float(i) / n))
+		out.append(Vector2(r * sin(a), r * cos(a)))
+	return out
+
+func setup(r: AbbeyRing, meta: Dictionary) -> void:
+	ring = r
+	life = meta.get("life", {})
+	eye = float(life.get("eye", 2.4))
+	var pl: Dictionary = life.get("places", {})
+	var well := Vector2(pl.get("well", [7.48, 0.52])[0], pl.get("well", [7.48, 0.52])[1])
+	var mem := Vector2(pl.get("memorial", [3.76, -10.34])[0], pl.get("memorial", [3.76, -10.34])[1])
+	# the walkers: their stretch of way, their pace (m/s)
+	_add("novice", {"path": arc(-78, -32), "speed": 0.55})
+	_add("porter", {"path": arc(100, 146), "speed": 0.7})
+	_add("pilgrim", {"path": [Vector2(-0.5, -22.0), Vector2(-0.4, -14.0), Vector2(-0.7, -6.5)], "speed": 0.5})
+	_add("sweeper", {"path": [Vector2(0.4, 6.0), Vector2(0.5, 13.0)], "speed": 0.0})
+	# those at a task in one place, facing what they tend
+	_add("kneeler", {"at": mem + (Vector2.ZERO - mem).normalized() * 0.9, "face_to": mem})
+	_add("crone", {"at": well + (Vector2.ZERO - well).normalized() * 1.25, "face_to": well})
+	_add("beggar", {"at": Vector2(2.3, -22.5), "face_to": Vector2(0, -22.5)})
+	_add("novice", {"path": arc(-150, -118), "speed": 0.45, "rig": "folk_novice"})
+
+func _add(kind: String, o: Dictionary) -> void:
+	var key := String(o.get("rig", "folk_" + kind))
+	if not BoneRig.has_rig(key):
+		return
+	var j: Dictionary = Data._load_json(BoneRig.path_for(key))
+	var path: Array = o.get("path", [])
+	var at: Vector2 = o.get("at", path[0] if not path.is_empty() else Vector2.ZERO)
+	# drawn at the size it has at its nearest point (scaled down further off), twice over for sharpness
+	var dmin := 1e9
+	for p in (path if not path.is_empty() else [at]):
+		dmin = minf(dmin, (p as Vector2).length())
+	var k0 := (AbbeyRing.FL / maxf(dmin, 2.0)) / (PX_PER_M * float(j.get("scale", 0.45))) * SS
+	var f := FolkFigure.new()
+	f.spec = {"name": kind}
+	f.kind = kind
+	f.loop = String(FolkFigure.ANIM.get(kind, ""))
+	f.t0 = randf() * 10.0
+	f.set_process(false)   # posed from here
+	var vp := SubViewport.new()
+	vp.transparent_bg = true
+	vp.size = Vector2i(ceili((float(j.canvas[0]) + PAD * 2.0) * k0), ceili((float(j.canvas[1]) + PAD * 2.0) * k0))
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var b := BoneRig.new()
+	b.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k0)
+	b.base_offset = Vector2(PAD, PAD) * k0
+	b.offset = b.base_offset
+	vp.add_child(b)
+	LiKeeper.grade(vp, (float(j.ground) - float(j.ink[1])) * k0)
+	f.add_child(vp)
+	f.bone = b
+	var foot := Vector2((float(j.ink[0]) + float(j.ink[2])) / 2.0, float(j.ground))
+	var spr := Sprite2D.new()
+	spr.centered = false
+	spr.texture = vp.get_texture()
+	spr.position = -(foot + Vector2(PAD, PAD)) * k0
+	f.add_child(spr)
+	var holder := Node2D.new()
+	var shadow := Shadow.new()
+	holder.add_child(shadow)
+	holder.add_child(f)
+	add_child(holder)
+	people.append({"node": holder, "fig": f, "spr": spr, "shadow": shadow, "k0": k0, "rs": float(j.get("scale", 0.45)),
+		"path": path, "s": randf() * maxf(0.01, _len(path)), "dir": 1.0 if randf() < 0.5 else -1.0, "speed": float(o.get("speed", 0.0)),
+		"pause": 0.0, "at": at, "face_to": o.get("face_to", null), "hop": {}})
+	f._pose(0.0, 0.0)
+
+## The contact shadow under a figure's feet.
+class Shadow extends Node2D:
+	var w := 30.0
+	func _draw() -> void:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.28))
+		draw_circle(Vector2.ZERO, w, Color(0.02, 0.02, 0.05, 0.42))
+		draw_circle(Vector2.ZERO, w * 0.6, Color(0.02, 0.02, 0.05, 0.3))
+
+static func _len(path: Array) -> float:
+	var L := 0.0
+	for i in path.size() - 1:
+		L += (path[i] as Vector2).distance_to(path[i + 1])
+	return L
+
+static func _at(path: Array, s: float) -> Vector2:
+	for i in path.size() - 1:
+		var seg: float = (path[i] as Vector2).distance_to(path[i + 1])
+		if s <= seg or i == path.size() - 2:
+			return (path[i] as Vector2).lerp(path[i + 1], clampf(s / maxf(seg, 0.001), 0.0, 1.0))
+		s -= seg
+	return path[0] if not path.is_empty() else Vector2.ZERO
+
+## A yard point (metres, feet on the ground) on screen: [position, px per metre, depth]; depth <= 0 if behind the eye.
+func project(p: Vector2, y := 0.0) -> Array:
+	var d := p.length()
+	var rel := wrapf(atan2(p.x, p.y) - ring.heading, -PI, PI)
+	var zc := d * cos(rel)
+	if zc < 0.5:
+		return [Vector2.ZERO, 0.0, -1.0]
+	return [Vector2(800.0 + AbbeyRing.FL * tan(rel), 600.0 + ring.lift + AbbeyRing.FL * (eye - y) / zc), AbbeyRing.FL / zc, zc]
+
+func _warmth(p: Vector2) -> float:
+	var w := 0.0
+	for l in life.get("warm", []):
+		var dd := Vector2(float(l[0]) - p.x, float(l[2]) - p.y).length()
+		w += float(l[4]) * maxf(0.0, 1.0 - dd / (float(l[3]) * 1.3))
+	return clampf(w * 1.6, 0.0, 0.85)
+
+func _process(delta: float) -> void:
+	if ring == null:
+		return
+	var t := Time.get_ticks_msec() / 1000.0
+	var order := []
+	for P in people:
+		var f: FolkFigure = P.fig
+		var path: Array = P.path
+		var stride := 0.0
+		var bob := 0.0
+		var pos: Vector2 = P.at
+		var heading_to := Vector2.ZERO
+		if not path.is_empty():
+			var L := _len(path)
+			if f.loop == "sweep":
+				# a stroke or two, then a short step along the way; turn at its ends
+				if P.hop.is_empty() and fmod(t + f.t0, 5.0) < delta:
+					var ns: float = P.s + P.dir * 0.35
+					if ns < 0.0 or ns > L:
+						P.dir = -P.dir
+						ns = P.s + P.dir * 0.35
+					P.hop = {"from": P.s, "to": ns, "t": 0.0}
+				if not P.hop.is_empty():
+					P.hop.t += delta / 0.7
+					P.s = lerpf(P.hop.from, P.hop.to, smoothstep(0.0, 1.0, P.hop.t))
+					stride = sin(clampf(P.hop.t, 0.0, 1.0) * PI) * 0.6
+					if P.hop.t >= 1.0:
+						P.hop = {}
+			elif P.pause > 0.0:
+				P.pause -= delta
+			else:
+				P.s += P.dir * float(P.speed) * delta
+				if P.s < 0.0 or P.s > L:
+					P.s = clampf(P.s, 0.0, L)
+					P.dir = -P.dir
+					P.pause = randf_range(1.5, 4.0)
+				var w := (t + f.t0) * TAU * float(P.speed) / 0.7 * 0.5
+				stride = sin(w)
+				bob = absf(sin(w)) * 3.0
+			pos = _at(path, P.s)
+			heading_to = _at(path, clampf(P.s + P.dir * 0.3, 0.0, L)) - pos
+		elif P.face_to != null:
+			heading_to = (P.face_to as Vector2) - pos
+		var pr := project(pos)
+		var node: Node2D = P.node
+		var zc: float = pr[2]
+		var rel := wrapf(atan2(pos.x, pos.y) - ring.heading, -PI, PI)
+		node.visible = zc > 0.5 and absf(rel) < 1.05
+		if not node.visible:
+			continue
+		node.position = pr[0]
+		var pxm: float = pr[1]
+		# which way it faces on screen: toward where it is going (or what it tends)
+		if heading_to.length() > 0.001:
+			var a2: Vector2 = project(pos + heading_to.normalized() * 0.5)[0]
+			if absf(a2.x - node.position.x) > 0.5:
+				f.facing = 1.0 if a2.x > node.position.x else -1.0
+		var sc := pxm / (PX_PER_M * float(P.rs)) / float(P.k0)
+		f.scale = Vector2(-f.facing * sc, sc)
+		(P.shadow as Shadow).w = 0.42 * pxm
+		(P.shadow as Shadow).queue_redraw()
+		f.modulate = NIGHT.lerp(WARM, _warmth(pos))
+		f._pose(t + f.t0, stride)
+		f.bone.offset = f.bone.base_offset + Vector2(0, -bob * float(P.k0) / SS)
+		order.append([zc, node])
+	# far to near
+	order.sort_custom(func(a, b): return a[0] > b[0])
+	for i in order.size():
+		move_child(order[i][1], i)

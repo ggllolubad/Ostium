@@ -22,6 +22,7 @@ const KEY_SPEED := 1.6     # radians per second with a key held
 const FRICTION := 5.0      # how fast a flung turn settles
 
 var heading := 0.0
+var life: YardLife
 var lift := 0.0: ## the view tilted up, in stage px (the title looks up into the sky; hub.gd _set_pan)
 	set(v):
 		lift = v
@@ -72,6 +73,9 @@ func _ready() -> void:
 	_rect.position = Vector2.ZERO
 	_rect.size = Stage.SIZE
 	Stage.bleed(_rect)   # the view runs out to the window's edges on any screen shape
+	life = YardLife.new()   # the people of the yard, over the panorama and under the plaque (scripts/yard_life.gd)
+	add_child(life)
+	life.setup(self, meta)
 	_build_plaque()
 	_push()
 

@@ -139,6 +139,13 @@ function frame(shot, i, extra = {}) {
   const poly = (pts, fill, extra = '') => { const q = clipProj(pts); return q ? `<path d="${EL.P2(q)}" fill="${fill}"${extra}/>` : ''; };
   const sky = (az, el) => { let a = az - th; a = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.cos(a) < 0.2) return null; return [W / 2 + FL * Math.tan(a), HZ - FL * Math.tan(el) / Math.cos(a)]; };
   const LAYOUT = { cam, plaques: [] };
+  // what the game's yard life needs (scripts/yard_life.gd, via pano.py): the eye height, the ways people walk, the doors,
+  // the warm lights that fall on them, the places they work; all in yard metres (X east, Z north, from the yard's centre)
+  { const r2 = v => Math.round(v * 100) / 100, pt = p => [r2(p[0]), r2(p[1])];
+    LAYOUT.life = { eye: cam.E, main: MAIN.filter((_, k) => k % 2 === 0).map(pt), loop: LOOP.filter((_, k) => k % 2 === 0).map(pt), spurs: Object.fromEntries(SPURS.map(sp => [sp.k, sp.pts.map(pt)])),
+      doors: Object.fromEntries([...RING, ['gate', GATE, WR, 0]].map(([k, az, r, yaw = 0]) => [k, pt(onFrame(frameOf(az, r, yaw), DOOR_U[k], -0.6))])),
+      warm: (cam.warm || []).map(w => [r2(w.p[0]), r2(w.p[1]), r2(w.p[2]), w.r, w.k]),
+      places: { well: pt(polar(...LY.well)), memorial: pt(polar(...LY.memorial)), cart: pt(polar(LY.cart[0], LY.cart[1])), pond: pt(polar(LY.pond[0], LY.pond[1])) } }; }
 
   // ---- the sky, its stars, the moon and the cloud bands, all fixed to the heavens as the camera turns
   raw(`<rect width="${W}" height="${H}" fill="${lin(0, HZ - 760, 0, HZ, [[0, '#0a0e20'], [0.6, '#232c48'], [1, '#5e6678']])}"/>`);
@@ -313,7 +320,8 @@ function frame(shot, i, extra = {}) {
   for (const [az, r] of LY.trees || []) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => CR.oak(p, s, TT, 1, 0, Math.round(az * 3 + r * 7))); }
   if (GARDEN) { let n = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const [X, Z] = onFrame(GARDEN.F, -GARDEN.gw / 2 + (i + 0.5) * GARDEN.gw / 4, -GARDEN.gd / 2 + (j + 0.5) * GARDEN.gd / 3), sd = 31 + n++; bill(X, Z, (p, s) => CR.herb(p, s, TT, 1, 0, sd)); } }
   for (const [az, r] of YEWS) { const [X, Z] = polar(az, r); bill(X, Z, (p, s) => CR.yew(p, s, TT, 1, 0, Math.round(az * 7 + r * 13) + 500)); }
-  MONKS.forEach(([az0, r], i) => { const sp = i % 2 ? 1.1 : -0.9, az = az0 + TT * sp, [X, Z] = polar(az, r), [X2, Z2] = polar(az + sp * 0.5, r), c1 = toCam(X, Z), c2 = toCam(X2, Z2), dir = (c2[0] / Math.max(0.1, c2[1]) - c1[0] / Math.max(0.1, c1[1])) >= 0 ? 1 : -1;
+  // (the brothers walking the track are live in the game now, scripts/yard_life.gd: the panorama leaves them out)
+  if (!cam.pano) MONKS.forEach(([az0, r], i) => { const sp = i % 2 ? 1.1 : -0.9, az = az0 + TT * sp, [X, Z] = polar(az, r), [X2, Z2] = polar(az + sp * 0.5, r), c1 = toCam(X, Z), c2 = toCam(X2, Z2), dir = (c2[0] / Math.max(0.1, c2[1]) - c1[0] / Math.max(0.1, c1[1])) >= 0 ? 1 : -1;
     bill(X, Z, (p, s) => CR.monk(p, s, TT, dir, 0, i)); });
   for (const [k, az, r, yaw = 0] of [...RING, ['gate', GATE, WR, 0]]) { const [X, Z] = onFrame(frameOf(az, r, yaw), DOOR_U[k] + 2.2, -2.6);
     bill(X, Z, (p, s) => { const top = p[1] - 2.4 * s, fl = 0.96 + 0.04 * Math.sin(TT * 2.3 + az); return `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(2.4 * s)}" ry="${f1(0.5 * s)}" fill="${rad(p[0], p[1], 2.4 * s, [[0, '#ffb860', 0.35 * fl], [1, '#ffb860', 0]])}"/><path d="M${f1(p[0])} ${f1(p[1])} L${f1(p[0])} ${f1(top)}" stroke="#2a1e16" stroke-width="${f1(Math.max(1.4, 0.09 * s))}"/>` + EL.lantern(p[0], top, Math.max(0.25, s / 40)); }); }

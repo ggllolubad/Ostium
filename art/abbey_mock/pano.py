@@ -86,6 +86,8 @@ def main():
     if "--split" in sys.argv:
         meta["split"] = {"half": WC // 2, "pad": SPLIT_PAD}
     L = json.load(open(os.path.join(work, f"{shot}_0000.json")))
+    if "life" in L:
+        meta["life"] = L["life"]
     meta["buildings"] = {}
     for k, (X, Y, Z) in L.get("anchors", {}).items():
         d = float(np.hypot(X, Z)); meta["buildings"][k] = {"az": float(np.arctan2(X, Z)), "v": float(hzc - fl * (Y - 2.4) / d), "colour": list(PAL.get(k, (0, 0, 0)))}
