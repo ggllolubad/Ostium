@@ -873,7 +873,11 @@ func _held_light() -> void:
 		RoomLight.fx_clear(id)
 		return
 	var c: Color = Vfx.EL.get(bone.variant, Color.WHITE)
-	RoomLight.fx_set(id, get_global_transform() * hand_point(), c, 0.55 if bone.variant != "void" else 0.3, 240.0, 0.0 if bone.variant == "fire" else 5.0)
+	var I := 0.55 if bone.variant != "void" else 0.3
+	if bone.variant == "fire":   # a flame breathes
+		var t := Time.get_ticks_msec() / 1000.0 + float(get_instance_id() % 97)
+		I *= 1.0 + 0.12 * sin(t * 7.3) + 0.07 * sin(t * 13.1)
+	RoomLight.fx_set(id, get_global_transform() * hand_point(), c, I, 240.0)
 
 func _exit_tree() -> void:
 	RoomLight.fx_clear("held%d" % get_instance_id())

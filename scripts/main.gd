@@ -396,8 +396,12 @@ var room_glow: ColorRect = null
 func _light_rooms() -> void:
 	var sh: Shader = load("res://shaders/room_lit.gdshader")
 	var relit := RoomLight.active and RoomLight.ROOMS_RELIT
+	# otherwise the painted room keeps its look and only answers the fight's own light: effects light it up as they
+	# pass, its fires flicker on what is near them (Cole, 2026-12-07; shaders/room_fx)
+	if not relit and RoomLight.active:
+		sh = load("res://shaders/room_fx.gdshader")
 	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75], [ceil_ext, 0.8]]:
-		if not relit:
+		if not RoomLight.active:
 			(pair[0] as CanvasItem).material = null
 			continue
 		var m := RoomLight.material(sh)
