@@ -234,6 +234,7 @@ static func plant_feet(rig: BoneRig, pairs: Array, targets := {}, shin_ends := {
 	var foot := Vector2(rig.rig.canvas[0] * 0.5, rig.ground())
 	var undo := Transform2D(0.0, foot) * Transform2D(0.0, Vector2(1.0, 1.0 / max(0.01, rig.squash)), 0.0, Vector2.ZERO) \
 		* Transform2D(deg_to_rad(-rig.lean), Vector2.ZERO) * Transform2D(0.0, -foot)
+	var knee := _knee_sides(rig, pairs)
 	for leg in pairs:
 		if not (B.has(leg[0]) and B.has(leg[1])):
 			continue
@@ -241,15 +242,42 @@ static func plant_feet(rig: BoneRig, pairs: Array, targets := {}, shin_ends := {
 			# no foot bone: the shin's own far end is the ankle (the MotionPlayer found it)
 			if shin_ends.has(leg[0]):
 				var e: Vector2 = shin_ends[leg[0]]
-				solve_two_bone(rig, leg[0], leg[1], "", undo * e, NAN, e)
+				solve_two_bone(rig, leg[0], leg[1], "", undo * e, NAN, e, float(knee.get(leg[0], 0.0)))
 			continue
 		var a0 := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1])
-		solve_two_bone(rig, leg[0], leg[1], leg[2], undo * (targets.get(leg[0], a0) as Vector2), -rig.lean)
+		solve_two_bone(rig, leg[0], leg[1], leg[2], undo * (targets.get(leg[0], a0) as Vector2), -rig.lean, Vector2.INF, float(knee.get(leg[0], 0.0)))
+
+## A man's two knees bend the same way, forward (Cole, 2026-12-07: the Drowned Thrall's near knee bent backward).
+## Each leg bends the way it sits at rest; but a leg drawn nearly straight (the Thrall's near leg, 3 degrees the wrong
+## way) bent backward as soon as its foot was planted. Such a leg (under 4 degrees) takes the side of the other leg
+## when that one is clearly bent (5 degrees or more). Legs both drawn straight (stilts, robed keepers) and beasts
+## (a hind leg's hock bends the other way from a foreleg) are left as they were. Returns thigh -> side (0: its own).
+static func _knee_sides(rig: BoneRig, pairs: Array) -> Dictionary:
+	if rig.has_meta("knee_sides"):
+		return rig.get_meta("knee_sides")
+	var B: Dictionary = rig.bones()
+	var ang := {}
+	for leg in pairs:
+		if not (String(leg[0]).begins_with("thigh") and B.has(leg[0]) and B.has(leg[1]) and B.has(leg[2])):
+			continue
+		var u := Vector2(B[leg[1]].pivot[0], B[leg[1]].pivot[1]) - Vector2(B[leg[0]].pivot[0], B[leg[0]].pivot[1])
+		var v := Vector2(B[leg[2]].pivot[0], B[leg[2]].pivot[1]) - Vector2(B[leg[1]].pivot[0], B[leg[1]].pivot[1])
+		ang[leg[0]] = rad_to_deg(asin(clampf(u.cross(v) / maxf(u.length() * v.length(), 0.001), -1.0, 1.0)))
+	var out := {}
+	if ang.size() == 2:
+		var k: Array = ang.keys()
+		for i in 2:
+			var me: float = ang[k[i]]
+			var other: float = ang[k[1 - i]]
+			if absf(me) < 4.0 and absf(other) >= 5.0 and me * other <= 0.0:
+				out[k[i]] = signf(other)
+	rig.set_meta("knee_sides", out)
+	return out
 
 ## Bends a two-bone chain (upper, lower) so the pivot of `end` lands on `target` (rig space), keeping the joint
 ## bending the way it bends at rest. `end` is then turned to `end_world` degrees of world turn (0 = as drawn); NAN
 ## leaves it alone. Used for planted feet and for an off hand held on a staff.
-static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, target: Vector2, end_world: float, end_point := Vector2.INF) -> void:
+static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, target: Vector2, end_world: float, end_point := Vector2.INF, bend_side := 0.0) -> void:
 	var B: Dictionary = rig.bones()
 	var h0 := Vector2(B[up].pivot[0], B[up].pivot[1])
 	var k0 := Vector2(B[lo].pivot[0], B[lo].pivot[1])
@@ -263,6 +291,8 @@ static func solve_two_bone(rig: BoneRig, up: String, lo: String, end: String, ta
 	var d: float = clamp(h.distance_to(target), abs(l1 - l2) + 0.01, l1 + l2 - 0.01)
 	var dir := (target - h).normalized()
 	var bend := signf((k0 - h0).cross(a0 - k0))   # which side the joint sits at rest
+	if bend_side != 0.0:
+		bend = bend_side   # the figure's own knee side (plant_feet)
 	if bend == 0.0:
 		bend = 1.0
 	var cos_a: float = clamp((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)

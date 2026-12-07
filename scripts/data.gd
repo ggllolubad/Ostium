@@ -78,6 +78,7 @@ const KEYWORDS := {
 	"Scars": "HP this hero has lost this fight. Healing does not lower it.",
 	"Shatter": "The first physical hit on a Frozen unit deals bonus damage. A frozen foe still loses its turn; a frozen hero is freed.",
 	"Finisher": "Spends all your Momentum for its effect.",
+	"Follow-up": "Happens only if this card strikes the same target as the action just before it in the Ordo, whichever hero played that one.",
 	"Conjoin": "One Stable stack on the target turns Volatile, so its Conjunctions happen now.",
 	"Spectrum": "The number of different courses on a unit.",
 	"Ailment": "Any harmful status or course stack on a hero.",
