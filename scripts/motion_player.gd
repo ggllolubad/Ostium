@@ -542,8 +542,17 @@ func _floor_props(rig: BoneRig) -> void:
 		var lim: float = max(ground_y, rig.offset.y + float(_prop_rest_low.get(b, -INF)) * rig.ds)
 		var low := _low_of(rig, b)
 		if low <= lim + 0.5:
-			_prop_fix[b] = move_toward(float(_prop_fix.get(b, 0.0)), 0.0, 25.0)
-			rig.angles[b] = float(rig.angles.get(b, 0.0)) + float(_prop_fix[b])
+			# the floor lets go of it gently, and only as far as it stays above the floor: easing it all the way back
+			# in one step dropped it through the floor the next frame, and the prop staggered between the two
+			# (Cole, 2026-12-07: the Pearl Diver's stone weight)
+			var a_in := float(rig.angles.get(b, 0.0))
+			var held_fix := float(_prop_fix.get(b, 0.0))
+			var eased := move_toward(held_fix, 0.0, 3.0)
+			rig.angles[b] = a_in + eased
+			if eased != held_fix and _low_of(rig, b) > lim + 0.5:
+				eased = held_fix
+				rig.angles[b] = a_in + eased
+			_prop_fix[b] = eased
 			continue
 		var piv: Vector2 = rig._root() * rig.bone_xform(b, {}) * Vector2(B[b].pivot[0], B[b].pivot[1])
 		if piv.y >= lim - 2.0:
@@ -572,7 +581,7 @@ func _floor_props(rig: BoneRig) -> void:
 		# the turn eases in and out over a few frames rather than flipping the prop in one
 		var fix := dir * hi_t
 		var prev: float = float(_prop_fix.get(b, 0.0))
-		fix = clamp(fix, prev - 25.0, prev + 25.0)
+		fix = clamp(fix, prev - 6.0, prev + 6.0)
 		_prop_fix[b] = fix
 		rig.angles[b] = a0 + fix
 	# only parts drawn standing on the floor (feet, a beast's legs, a base) lift the figure, and the lift eases in
@@ -582,11 +591,31 @@ func _floor_props(rig: BoneRig) -> void:
 		for b in _prop_rest_low:
 			if rig.ground() - float(_prop_rest_low[b]) > 14.0:
 				continue
+			# a thing held in the hand that happens to be drawn down at the floor (the Pearl Diver's knife and its hand,
+			# Cole 2026-12-07) is turned back up by the floor (_long_props), never lifts the figure off it
+			if _held(rig, String(b)):
+				continue
 			var lim2: float = max(ground_y, rig.offset.y + float(_prop_rest_low[b]) * rig.ds)
 			worst = max(worst, _low_of(rig, b) - lim2)
 	_lift = move_toward(_lift, max(0.0, worst), 3.0 * rig.ds + 0.25 * abs(worst - _lift))
 	if _lift > 0.01:
 		rig.offset.y -= _lift
+
+## Whether a bone is an arm or hangs from one (a hand, what it holds): an upperarm, forearm or hand on its chain.
+var _held_cache := {}
+func _held(rig: BoneRig, b: String) -> bool:
+	if _held_cache.has(b):
+		return _held_cache[b]
+	var B: Dictionary = rig.bones()
+	var cur: Variant = b
+	var h := false
+	while cur != null and B.has(cur):
+		if _matches(String(cur), ["upperarm", "forearm", "hand", "arm_"]):
+			h = true
+			break
+		cur = B[cur].parent
+	_held_cache[b] = h
+	return h
 
 ## The lowest point of a bone's opaque art on screen, as posed now.
 func _low_of(rig: BoneRig, b: String) -> float:
@@ -628,6 +657,11 @@ func _resolve_dynamics(rig: BoneRig) -> void:
 	if set_d.get("auto_dyn", false):
 		for b in B:
 			if spec.has(b) or B[b].parent == null:
+				continue
+			# a weight on its cord (the Pearl Diver's stone, the weighman's steelyard weight) swings as it hangs;
+			# a counterweight built into a frame does not, so the name must be the bone's whole name
+			if String(b) == "weight":
+				spec[b] = "hang"
 				continue
 			for pr in FOE_DYN:
 				if _matches(String(b), pr[1]):
