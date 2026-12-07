@@ -103,7 +103,7 @@ def main():
 
 # throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
 WEB_TEXTURES = {"assets/art/cards": 0.8, "assets/art/hub": 0.85, "assets/art/rooms": 0.85}
-WEB_TEXTURE_LIMIT = {"assets/art/hub": 2560}   # the abbey's 3840 px stills; a browser tab rarely shows more
+# no size limit: the church still and the yard panorama are placed by their pixel sizes (door shadows, the view)
 
 
 def web_assets():
@@ -121,8 +121,6 @@ def web_assets():
                     continue
                 t = re.sub(r"compress/mode=[01]\b", "compress/mode=1", t)
                 t = re.sub(r"compress/lossy_quality=[0-9.]+", f"compress/lossy_quality={WEB_TEXTURES[top]}", t)
-                if top in WEB_TEXTURE_LIMIT:
-                    t = re.sub(r"process/size_limit=\d+", f"process/size_limit={WEB_TEXTURE_LIMIT[top]}", t)
                 n_tex += t != old
             elif 'importer="wav"' in t:
                 t = re.sub(r"compress/mode=\d", "compress/mode=2", t)   # QOA: about a fifth of the size
