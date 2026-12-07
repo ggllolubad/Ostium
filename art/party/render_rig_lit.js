@@ -28,7 +28,7 @@ async function main() {
   const { Fig } = require('./engine');
   const h = D[list].find(q => q.key === key);
   const root = `out/rig_lit/${mod}_${key}`;   // the same name as render_rig.js under out/rig
-  const browser = await chromium.launch(LAUNCH); const page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
+  const browser = await chromium.launch(LAUNCH); let page = null;
   for (const [pass, opts0] of Object.entries(PASSES)) {
     // the passes are named for the page: a mirrored figure is drawn with its light mirrored, so its l pass takes the
     // r light (else the shading map of every flipped figure came out lit from the wrong side)
@@ -43,6 +43,9 @@ async function main() {
     const defs = f.sharedDefs() + f.defs.join('\n');
     const wrap = b => h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b;
     const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${defs}</defs>${wrap(b)}</svg>`;
+    // a fresh page for every pass (one page through all five passes of the largest figures crashed)
+    if (page) await page.close();
+    page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
     await page.setViewportSize({ width: W, height: H });
     const runs = f.runs();
     for (let z = 0; z < runs.length; z++) {
