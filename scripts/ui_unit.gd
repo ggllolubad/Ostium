@@ -217,7 +217,7 @@ func _setup_info(u: Dictionary) -> void:
 	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.add_child(name_l)
 	var bar_space := Control.new()
-	bar_space.custom_minimum_size = Vector2(size.x, 54)   # clears the HP bar, its numbers and the stress strip drawn in _draw
+	bar_space.custom_minimum_size = Vector2(size.x, 34)   # clears the HP bar (its numbers ride on it) and the stress strip drawn in _draw
 	bar_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	info.add_child(bar_space)
 	status_r = UiStyle.rich(14)
@@ -500,17 +500,19 @@ func _draw_plate() -> void:
 	var w := size.x * 0.78
 	if room > 0.0:
 		w = min(w, room - 48.0)
-	var tab := Rect2(cx - w / 2 - 18, fy + 2, w + 36, 106)
+	# compact (Cole, 2026-12-06: the plates ran over the tops of the hands and hid the belt): name, the bar with its
+	# numbers on it, the stress strip, then what the unit is, in 80 px
+	var tab := Rect2(cx - w / 2 - 18, fy + 2, w + 36, 80)
 	if TAB_BOX == null:
 		TAB_BOX = UiStyle.tex_box("btn_parch")
 	plate.draw_style_box(TAB_BOX, tab)
-	var r := Rect2(cx - w / 2, fy + 30, w, 14)
+	var r := Rect2(cx - w / 2, fy + 25, w, 16)
 	_hp_rect = r
 	if hp_bar != null:
 		hp_bar.position = r.position
 		hp_bar.size = r.size
 	if side == "hero":
-		_st_rect = Rect2(cx - w / 2, r.end.y + 20, w, 6)
+		_st_rect = Rect2(cx - w / 2, r.end.y + 3, w, 5)
 		if st_bar != null:
 			st_bar.position = _st_rect.position
 			st_bar.size = _st_rect.size
@@ -528,7 +530,10 @@ func _draw_plate_top() -> void:
 		txt = "DEATH'S DOOR · grit %d" % grit
 	if pred_hp >= 0 and pred_hp != hp:
 		txt += "  →  %s" % (str(pred_hp) if pred_hp > 0 else "✝")
-	plate_top.draw_string(f, Vector2(cx - 120, r.end.y + 15), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 15, UiStyle.RED_D if (pred_hp >= 0 and pred_hp < hp) or dd else UiStyle.INK)
+	# the numbers on the bar itself, cream ringed in ink so they read over blood and empty glass alike
+	var tcol := Color("ffb4a0") if (pred_hp >= 0 and pred_hp < hp) or dd else UiStyle.CREAM
+	plate_top.draw_string_outline(f, Vector2(cx - 120, r.position.y + 13), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 14, 4, UiStyle.INK)
+	plate_top.draw_string(f, Vector2(cx - 120, r.position.y + 13), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 14, tcol)
 	if block > 0:
 		var b := Rect2(r.position.x - 30, r.position.y - 6, 26, 26)
 		plate_top.draw_texture_rect(BAR_BLUE, b, false)

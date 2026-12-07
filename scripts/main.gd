@@ -381,6 +381,7 @@ func _layout_overlay(tl: Panel) -> void:
 	summary_panel.clip_contents = true
 	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)
+	kit_box.z_index = 12   # the belt above the foes' plates, never under them (Cole, 2026-12-06)
 	deck_l.visible = false
 	energy_view.position = Vector2(1188, 890)
 	energy_view.scale = Vector2(0.72, 0.72)
