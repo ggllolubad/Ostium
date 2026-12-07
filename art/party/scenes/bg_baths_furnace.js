@@ -52,6 +52,24 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // cracks in the slabs with steam curling down from the rooms above; scale where the drips have run
   for (let k = 0; k < 9; k++) { const X = -9 + R() * 18, Z = 6 + R() * 16, c = P(X, CEIL, Z); raw(S.crack(atC, X + 20, Z - 3, 1.2, R() * 3, { w: 1 }) + G.softSteam(c[0], c[1] + 4, -30 - R() * 30, 10 + R() * 8, { n: 5, op: 0.18, inkOp: 0.2 })); }
 }
+// ---- the hypocaust floor the stacks stand on, running back to the end wall either side of the stair lane (Cole,
+// 2026-12-07: the stacks and the parapets stood on nothing past the near floor); drawn before them, sooted, darkening
+// with depth, the firelight lying on it near the furnace
+for (const [X0, X1] of [[-16, -1.4], [3.4, 16]]) raw(G.flags(X0, X1, 9.6, 30, '#3e3028', { size: 0.8, cracks: 6, vary: 0.2, fog: (c, Z) => mix(fog(c, Z), '#8a4a30', heat(X0 < 0 ? -1.4 : 3.4, 0, Z) * 0.35) }));
+// ---- the praefurnium stair down the lane to the furnace's floor: worn treads, each riser sooted, the fire lighting
+// the lower treads; drawn far to near, with the lane's side walls (the parapets' inner faces) going down beside it
+{
+  const N = 9, Z0 = 9.6, Z1 = FZ - 0.6, Y1 = -1.8;
+  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, Y1 + t, Z0 + s2]; raw(ashlar(at, Z1 - Z0 + 0.6, 0.85 - Y1, fog(STONE, 15), { scale: 0.45, rough: true, vary: 0.25 }) + hatch3(at, 0, Z1 - Z0 + 0.6, 0, 0.85 - Y1, 0.7, { op: X < 0 ? 0.3 : 0.5 })); }
+  for (let i = N - 1; i >= 0; i--) {
+    const za = Z0 + (Z1 - Z0) * i / N, zb = Z0 + (Z1 - Z0) * (i + 1) / N, y = Y1 * (i + 1) / N, ya = Y1 * i / N, ht = heat(FX, y, zb);
+    const tread = [P(-1.4, y, za), P(3.4, y, za), P(3.4, y, zb), P(-1.4, y, zb)];
+    const riser = [P(-1.4, ya, za), P(3.4, ya, za), P(3.4, y, za), P(-1.4, y, za)];
+    raw(cel(chip(tread, 0.3), { Z: zb, fill: mix(fog(tone('#4a3830', 0.15), zb), '#9a5432', ht * 0.6), band: 0.8, tex: 'url(#mottle)', texOp: 0.35, inkW: 0.6 }));
+    raw(cel(riser, { Z: za, fill: mix(fog('#241a16', za), '#6a3a24', ht * 0.4), band: 0.6, inkW: 0.6 }));
+    raw(line([P(-1.4, ya, za), P(3.4, ya, za)], Math.max(0.8, K(za) * 0.02), INK, 0.9));
+  }
+}
 // ---- the relieving arches: low segmental arches spanning between stack rows at intervals, sooted, receding
 for (const z of [12.6, 17.4, 23]) { const op = G.arch(-14, 16, CEIL - 0.55, 'seg', { rise: 0.5, n: 14 }); raw(`<path d="${p2([...op.slice(1, -1).map(([x, y]) => P(x, y, z)), P(16, CEIL, z), P(-14, CEIL, z)])}" fill="${fog('#3a2820', z)}" stroke="${INK}" stroke-width="1"/>` + G.ring(op, z - 0.02, 0.3, fog('#4a3428', z), { v: 0.5 })); }
 // ---- the furnace mouth at the stair's foot: a heavy arch, sooted to black, the fire roaring inside it white-gold
