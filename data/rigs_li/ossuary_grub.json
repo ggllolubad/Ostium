@@ -270,6 +270,7 @@
 ]
 }
 ],
+"relit": true,
 "anim": {
 "idle": "slow breathing ripple down the segments",
 "attack": "dives and bursts out, pincers open (hits the back rank)",

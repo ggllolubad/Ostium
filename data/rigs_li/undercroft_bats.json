@@ -385,6 +385,7 @@
 ]
 }
 ],
+"relit": true,
 "anim": {
 "idle": "the fliers circle, the hanging ones sway",
 "attack": "the swirl dives forward",
