@@ -1159,11 +1159,22 @@ module.exports = function Town3D(K, cam, EM) {
     const extras = [['barrel', [-2.55, 0, -0.55], 1, 0], ['barrel', [-3.3, 0, -0.75], 1, 0], ['barrel', [-2.6, 0, -1.25], 1, 0], ['barrel', [4.5, 0, -0.7], 1, 0], ['barrel', [5.4, 0, -1.0], -1, 0], ['sack', [3.0, 0, -1.3], 1, 0], ['sack', [3.4, 0, -0.9], -1, 1], ['sack', [3.2, 0, -1.9], 1, 0], ['basket', [1.6, 0, -1.6], 1], ['hen', [-1.3, 0, -2.6], 1, '#8a5a30'], ['cat', [2.3, 1.05, -0.72], -1]];
     return { b, top: h + rise + 0.3, door: [0, -1.8], extras, keeper: { key: 'godric', at: [-1.9, 0, -1.9] } };
   };
-  B.gate = (az, r, yaw = 0) => {   // the gatehouse in the wall's line: two towers, the arch between, the portcullis up
+  B.gate = (az, r, yaw = 0) => {   // the gatehouse in the wall's line: two towers, the arch between, the gate shut and the portcullis down
     const b = Building(az, r, 101, yaw);
     b.stone = 'granite';
     const merl = (x0, x1, y, z0, z1, mat) => { const out = []; for (let x = x0 + 0.15; x < x1 - 0.5; x += 1.3) out.push(box(x, x + 0.7, y, y + 0.9, z0, z1, mat, {})); return out; };
-    unit(b, [box(-4.6, 4.6, 0, 7.4, -0.3, 2.2, mats.stone3, { front: [courses(101), door(0, 3.6, 4.8, { leaves: 0, depth: 2.6, inner: (x, off) => { let s = ''; for (let k = -4; k <= 4; k++) s += x.line(k * 0.4, 3.0, k * 0.4, 4.8, -0.4, x.lw * 1.6, '#2a2a30'); return s + x.line(-1.8, 3.0, 1.8, 3.0, -0.4, x.lw * 2, '#2a2a30'); } }), banner(0, 7.0, 0.8, 1.7)] }), ...merl(-4.6, 4.6, 7.4, -0.3, 0.3, mats.stone3)], []);
+    unit(b, [box(-4.6, 4.6, 0, 7.4, -0.3, 2.2, mats.stone3, { front: [courses(101), door(0, 3.6, 4.8, { open: false, depth: 1.2, inner: (x, off) => {
+      // shut for the night (Cole, 2026-12-06: the gate leads only to more of the night outside, so no warm light from it):
+      // two oak leaves meeting in the middle, iron bands and studs, a wicket in the left leaf, the portcullis down in front
+      let s = '';
+      { const q = x.proj(opening(0, 0, 3.6, 4.8, 'round'), off + 0.01); if (q) s += `<path d="${P2(q)}" fill="#141a2c" opacity="0.5"/>`; }   // the oak in moonlight and shadow, not lamplight
+      for (const v of [0.7, 1.9, 3.1]) { s += x.line(-1.8, v, 1.8, v, off + 0.02, x.lw * 3.4, '#24242a'); for (let u = -1.6; u <= 1.65; u += 0.4) { const pn = x.P(u, v, off + 0.03); if (pn) s += `<circle cx="${f1(pn[0])}" cy="${f1(pn[1])}" r="${f1(Math.max(0.8, 0.045 * x.pxm))}" fill="#3a3a42"/>`; } }
+      s += x.line(0, 0, 0, 4.8, off + 0.02, x.lw * 2.2, '#120c08');
+      s += x.line(-1.35, 0.05, -1.35, 1.75, off + 0.02, x.lw * 1.2, '#120c08') + x.line(-0.55, 0.05, -0.55, 1.75, off + 0.02, x.lw * 1.2, '#120c08') + x.line(-1.35, 1.75, -0.55, 1.75, off + 0.02, x.lw * 1.2, '#120c08');
+      for (let k = -4; k <= 4; k++) s += x.line(k * 0.4, 0.15, k * 0.4, 4.8, -0.35, x.lw * 1.8, '#1c1c22');
+      for (const v of [0.6, 1.5, 2.4, 3.3, 4.2]) s += x.line(-1.8, v, 1.8, v, -0.35, x.lw * 2, '#1c1c22');
+      for (let k = -4; k <= 4; k++) { const pn = x.P(k * 0.4, 0.15, -0.35); if (pn) s += `<path d="M${f1(pn[0] - 0.05 * x.pxm)} ${f1(pn[1] - 0.12 * x.pxm)} L${f1(pn[0])} ${f1(pn[1])} L${f1(pn[0] + 0.05 * x.pxm)} ${f1(pn[1] - 0.12 * x.pxm)}" fill="#1c1c22"/>`; }
+      return s; } }), banner(0, 7.0, 0.8, 1.7)] }), ...merl(-4.6, 4.6, 7.4, -0.3, 0.3, mats.stone3)], []);
     for (const s of [-1, 1]) unit(b, [box(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 0, 9.4, -0.9, 2.6, mats.stone2, { front: [courses(102 + s), win(0, 5.5, 0.5, 1.2, { lit: s < 0 })], left: [courses(104)], right: [courses(105)] }), ...merl(s < 0 ? -6.8 : 4.6, s < 0 ? -4.6 : 6.8, 9.4, -0.9, -0.4, mats.stone2)], []);
     return { b, top: 10, door: [0, -1] };
   };

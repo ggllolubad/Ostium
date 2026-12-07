@@ -109,7 +109,7 @@ function frame(shot, i, extra = {}) {
   // the warm lights that fall across the walls: the lantern posts by the doors, the doorways themselves, the wall lanterns
   const warm = [];
   for (const [k, az, r, yaw = 0] of [...RING, ['gate', GATE, WR, 0]]) { const F = frameOf(az, r, yaw), lp = onFrame(F, DOOR_U[k] + 2.2, -2.6), dp = onFrame(F, DOOR_U[k], -0.6);
-    warm.push({ p: [lp[0], 2.35, lp[1]], r: 4.2, k: 0.36 }, { p: [dp[0], 1.3, dp[1]], r: 2.6, k: 0.22 }); }
+    warm.push({ p: [lp[0], 2.35, lp[1]], r: 4.2, k: 0.36 }); if (k !== 'gate') warm.push({ p: [dp[0], 1.3, dp[1]], r: 2.6, k: 0.22 }); }   // the shut gate throws no light
   { const q = RING.find(v => v[0] === 'almonry'), wl = onFrame(frameOf(q[1], q[2], q[3]), 2.97, -0.33); warm.push({ p: [wl[0], 2.33, wl[1]], r: 3.2, k: 0.4 }); }
   cam.warm = warm;
   const T = Town3D(K, { ...cam, FL }, EL.EM);
