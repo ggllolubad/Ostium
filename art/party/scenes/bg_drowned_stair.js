@@ -83,7 +83,7 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
 // wrecked boats lodged on roofs and capsized in the street.
 {
   const fogA = G.fogger(AIR, 14, 75, 0.75), fogM = (c, Z, k = 1) => fogA(mix(c, '#142022', Math.max(0, 0.38 - (Z - 14) * 0.012)), Z, k);   // near houses darker, far ones lift into the water's light
-  const TER = [[13, -1.6, 30], [22, 1.2, 38], [32, 4.8, 48], [44, 8.6, 62]];   // [front Z, ground Y, half-width X]: the town climbs the hill beside the stair (rework)
+  const TER = [[15.5, -0.6, 30], [24, 1.8, 40], [33, 4.8, 50], [44, 8.6, 62]];   // [front Z, ground Y, half-width X]: the town climbs the hill beside the stair (rework)
   const WALLS = [['#7e8c88', 'lime'], ['#58625f', 'stone'], ['#2e3634', 'tar'], ['#9a9e94', 'frame'], ['#6a7470', 'lime']];
   const SIGNS = ['fish', 'boot', 'cup', 'anchor', 'shears'];
   const UPPER = [];
@@ -97,44 +97,102 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
     const c = [b[0], b[1] + k * 0.22], r = k * 0.22; s += line([b, [c[0], c[1] - r]], 0.6, INK, 1);
     const shapes = { fish: [[c[0] - r, c[1]], [c[0] - r * 0.2, c[1] - r * 0.5], [c[0] + r * 0.6, c[1]], [c[0] + r, c[1] - r * 0.4], [c[0] + r, c[1] + r * 0.4], [c[0] + r * 0.6, c[1]], [c[0] - r * 0.2, c[1] + r * 0.5]], boot: [[c[0] - r * 0.4, c[1] - r], [c[0] + r * 0.1, c[1] - r], [c[0] + r * 0.1, c[1] + r * 0.3], [c[0] + r * 0.8, c[1] + r * 0.4], [c[0] + r * 0.8, c[1] + r * 0.8], [c[0] - r * 0.4, c[1] + r * 0.8]], cup: [[c[0] - r * 0.6, c[1] - r], [c[0] + r * 0.6, c[1] - r], [c[0] + r * 0.4, c[1] + r * 0.3], [c[0] + r * 0.1, c[1] + r * 0.4], [c[0] + r * 0.1, c[1] + r * 0.8], [c[0] - r * 0.4, c[1] + r * 0.8], [c[0] - r * 0.1, c[1] + r * 0.4], [c[0] - r * 0.4, c[1] + r * 0.3]], anchor: [[c[0] - r * 0.1, c[1] - r], [c[0] + r * 0.1, c[1] - r], [c[0] + r * 0.1, c[1] + r * 0.5], [c[0] + r * 0.7, c[1] + r * 0.1], [c[0] + r * 0.5, c[1] + r * 0.8], [c[0] - r * 0.5, c[1] + r * 0.8], [c[0] - r * 0.7, c[1] + r * 0.1], [c[0] - r * 0.1, c[1] + r * 0.5]], shears: [[c[0] - r * 0.8, c[1] - r * 0.6], [c[0] + r * 0.8, c[1] + r * 0.6], [c[0] + r * 0.5, c[1] + r * 0.8], [c[0], c[1] + r * 0.1], [c[0] - r * 0.5, c[1] + r * 0.8], [c[0] - r * 0.8, c[1] + r * 0.6], [c[0] + r * 0.8, c[1] - r * 0.6]] };
     return s + cel(shapes[kind], { Z: z, fill: fogM('#4e6a5e', z), band: 0.8, inkW: 0.6 }) + I.barnacles(c[0], c[1], r * 0.4, 3, z); };
-  function townHouse(X0, w, Z0, d, base) {
-    const st = 1 + Math.floor(R() * (base > -1.5 ? 1.8 : 2.6)), h1 = 2.5 + R() * 0.4, h = h1 * st + R() * 0.4, jetty = st >= 2 && R() < 0.55, gz = R() < 0.55, [wc, kind] = WALLS[Math.floor(R() * WALLS.length)];
-    const roofC = ['#283034', '#34383a', '#3e4440', '#24302e'][Math.floor(R() * 4)], X1 = X0 + w, jz = jetty ? 0.4 : 0, zf = Z0 - jz, yT = base + h, rise = (gz ? w : d) / 2 * (0.65 + R() * 0.5), ov = 0.3;
-    let s = '';
-    const frontLower = () => { let o2 = ''; const z = Z0 - 0.01;
-      if (R() < 0.85) { const dx = X0 + 0.4 + R() * (w - 1.6), dq = G.arch(dx, dx + 1.0, base + 1.6, R() < 0.5 ? 'round' : 'point', { n: 5 }).map(([x, y]) => P(x, y === 0 ? base : y, z)); o2 += `<path d="${p2(dq)}" fill="${fogM('#081012', z, 0.5)}" stroke="${INK}" stroke-width="${f1(Math.max(0.6, K(z) * 0.035))}"/>`; if (R() < 0.4) for (let k = 0; k < 3; k++) { const a = P(dx + 0.05, base + 0.3 + k * 0.45, z - 0.02), b = P(dx + 0.95, base + 0.4 + k * 0.42, z - 0.02); o2 += line([a, b], Math.max(1.2, K(z) * 0.1), fogM('#3a3024', z), 1); } }
-      if (w > 3) o2 += win(X1 - 1.4, base + 1.2, z, 0.75, 1.0);
-      o2 += I.barnacles(...P(X0 + w / 2, base + 0.2, z), K(z) * w * 0.4, 6, z);
-      if (kind === 'frame') for (const u of [0, 0.5, 1]) o2 += line([P(X0 + w * u, base, z), P(X0 + w * u, base + h1, z)], Math.max(1, K(z) * 0.1), fogM('#2a241c', z), 1);
-      if (R() < 0.5) o2 += sign(X1 - 0.1, base + h1 - 0.4, z, SIGNS[Math.floor(R() * SIGNS.length)]);
-      return o2; };
-    const frontUpper = (zz, yb) => () => { let o2 = ''; const z = zz - 0.01; for (let k = 0; k < Math.max(1, Math.round(w / 2)); k++) { const x = X0 + 0.5 + k * (w - 1.2) / Math.max(1, Math.round(w / 2) - 0.6 || 1); if (x + 0.7 > X1) break; o2 += win(x, yb + 0.9, z, 0.65, 0.95); UPPER.push([x + 0.3, yb + 1.9, z, Z0]); }
-      if (kind === 'frame') { o2 += line([P(X0 - jz * 0.3, yb + 0.1, z), P(X1 + jz * 0.3, yb + 0.1, z)], Math.max(1, K(z) * 0.1), fogM('#2a241c', z), 1); for (const u of [0, 0.33, 0.66, 1]) o2 += line([P(X0 + w * u, yb, z), P(X0 + w * u, yb + h - h1, z)], Math.max(1, K(z) * 0.08), fogM('#2a241c', z), 1); }
-      if (jetty) for (let k = 0; k <= w / 0.5; k++) { const a = P(X0 + k * 0.5, yb - 0.05, zz), b = P(X0 + k * 0.5, yb - 0.05, Z0); o2 += line([a, b], Math.max(1, K(zz) * 0.08), INK, 1); }
-      return o2; };
-    s += G.solid(G.box(X0, X1, base, base + h1, Z0, Z0 + d, wc, { front: frontLower }), { fog: fogM, stone: true });
-    if (st >= 2) s += G.solid(G.box(X0 - jz * 0.3, X1 + jz * 0.3, base + h1, yT, zf, Z0 + d, wc, { front: frontUpper(zf, base + h1) }), { fog: fogM, stone: true });
-    // the roof, sitting on the walls: gable to the street (ridge along Z) or eaves to the street (ridge along X)
-    const xa = X0 - jz * 0.3 - (gz ? ov : ov * 0.6), xb = X1 + jz * 0.3 + (gz ? ov : ov * 0.6), za = zf - ov, zb = Z0 + d + ov, yE = yT - 0.12;
-    const roofDeco = (ps, n, Z) => { let o2 = ''; const c = ps.reduce((a, p) => [a[0] + p[0] / ps.length, a[1] + p[1] / ps.length], [0, 0]); for (let k = 1; k < 6; k++) { const u = k / 6; o2 += `<path d="M${f1(ps[0][0] + (ps[3][0] - ps[0][0]) * u)} ${f1(ps[0][1] + (ps[3][1] - ps[0][1]) * u)} L${f1(ps[1][0] + (ps[2][0] - ps[1][0]) * u)} ${f1(ps[1][1] + (ps[2][1] - ps[1][1]) * u)}" stroke="${INK}" stroke-width="0.5" opacity="0.5"/>`; }
-      if (R() < 0.5) { const hw = Math.abs(ps[1][0] - ps[0][0]) * 0.12, hh = Math.abs(ps[3][1] - ps[0][1]) * 0.18, cx = c[0] + (R() - 0.5) * hw * 3, cy = c[1] + (R() - 0.5) * hh; o2 += `<path d="M${f1(cx - hw)} ${f1(cy - hh)} L${f1(cx + hw)} ${f1(cy - hh * 0.8)} L${f1(cx + hw * 0.8)} ${f1(cy + hh)} L${f1(cx - hw * 0.9)} ${f1(cy + hh * 0.9)} Z" fill="#080c0e"/>` + line([[cx - hw * 0.4, cy - hh], [cx - hw * 0.4, cy + hh]], 1, '#3a3026', 0.9) + line([[cx + hw * 0.3, cy - hh], [cx + hw * 0.3, cy + hh]], 1, '#3a3026', 0.9); }
-      o2 += stain(c[0] + (R() - 0.5) * 10, c[1], Math.abs(ps[1][0] - ps[0][0]) * 0.15, '#1e2a1c', 0.5); return o2; };
-    let roof;
-    if (gz) roof = [{ pts: [[xa, yE, za], [xa, yE, zb], [(X0 + X1) / 2, yT + rise, zb], [(X0 + X1) / 2, yT + rise, za]], col: roofC, deco: roofDeco, roof: true }, { pts: [[xb, yE, za], [xb, yE, zb], [(X0 + X1) / 2, yT + rise, zb], [(X0 + X1) / 2, yT + rise, za]], col: roofC, deco: roofDeco, roof: true },
-      { pts: [[xa, yE, za], [xb, yE, za], [(X0 + X1) / 2, yT + rise, za]], col: mix(wc, '#000', 0.1), deco: () => R() < 0.6 ? win((X0 + X1) / 2 - 0.3, yT + 0.2, za + 0.02, 0.6, Math.min(0.8, rise * 0.5), { shut: false }) : '' }, { pts: [[xa, yE, zb], [xb, yE, zb], [(X0 + X1) / 2, yT + rise, zb]], col: wc }];
-    else roof = [{ pts: [[xa, yE, za], [xb, yE, za], [xb, yT + rise, (za + zb) / 2], [xa, yT + rise, (za + zb) / 2]], col: roofC, deco: roofDeco, roof: true }, { pts: [[xa, yE, zb], [xb, yE, zb], [xb, yT + rise, (za + zb) / 2], [xa, yT + rise, (za + zb) / 2]], col: roofC, deco: roofDeco, roof: true },
-      { pts: [[xa, yE, za], [xa, yE, zb], [xa, yT + rise, (za + zb) / 2]], col: wc }, { pts: [[xb, yE, za], [xb, yE, zb], [xb, yT + rise, (za + zb) / 2]], col: wc }];
-    s += G.solid(roof, { fog: fogM });
-    // salt crust and weed along the ridge
-    const r0 = gz ? P((X0 + X1) / 2, yT + rise, za) : P(xa, yT + rise, (za + zb) / 2), r1 = gz ? P((X0 + X1) / 2, yT + rise, zb) : P(xb, yT + rise, (za + zb) / 2);
-    s += line([r0, r1], Math.max(1, K(Z0) * 0.07), fogM('#c8ccc0', Z0), 0.6) + I.kelp((X0 + X1) / 2 + (R() - 0.5) * w * 0.6, yE, za - 0.05, 0.4 + R() * 1.0, { w: 0.05, col: fogM('#1e2a1c', Z0) });
-    // a chimney on the roof, stone, one broken off
-    if (R() < 0.75) { const cxx = X0 + w * (0.2 + R() * 0.6), czz = gz ? Z0 + d * (0.3 + R() * 0.4) : (za + zb) / 2 + (R() < 0.5 ? -0.4 : 0.4), top = yT + rise + 0.6 + R() * 1.0;
-      s += G.solid(G.box(cxx - 0.3, cxx + 0.3, yT, top, czz - 0.3, czz + 0.3, fogM('#4a5250', Z0)), { fog: fogM }); if (R() < 0.5) s += G.solid(G.box(cxx - 0.38, cxx + 0.38, top, top + 0.12, czz - 0.38, czz + 0.38, '#3a4240'), { fog: fogM }); }
-    return s;
+  // ---- a drowned town house (rework 2, Cole 2026-12-06: the houses read as bare geometric shapes, some clipping or
+  // floating). Built as one solid on its terrace: every wall face that can be seen is dressed in its own plane (so nothing
+  // floats off it): quoins at the corners, a string course at each floor, windows with stone surrounds, sills and
+  // mullions, shutters lying flat against the wall (one hanging askew on its top hinge), a door with its step on the
+  // ground floor, limewash fallen away in patches to the rubble under it, weed streaking down from every sill, barnacles
+  // crusting the foot, the eaves' shadow along the top. The roof sits on the walls with its overhang's underside dark,
+  // tiles in courses with some slipped, a ridge of capping tiles; the chimney stack is built up the gable wall.
+  const STONE = ['#6c7874', '#5e6a66', '#74807a', '#56625e'];
+  function dressWall(F, len, h, st, h1, wc, Z, rnd, o2 = {}) {
+    // F(u, v) -> [X, Y, Z] in the face's own plane: u along it, v up from the ground
+    const Q = pts => p2(pts.map(([u, v]) => P(...F(u, v)))), k = K(Z), lw = f1(Math.max(0.45, k * 0.028));
+    const lime = o2.lime, stoneC = fogM(STONE[Math.floor(rnd() * 4)], Z);
+    let s2 = '';
+    // limewash fallen away in patches, the rubble showing under it in rough courses
+    if (lime) for (let n = 0; n < 2 + Math.floor(rnd() * 3); n++) { const cu = 0.6 + rnd() * (len - 1.2), cv = 0.4 + rnd() * (h - 1.2), ru = 0.4 + rnd() * 0.9, rv = 0.3 + rnd() * 0.6, pts = [];
+      for (let t = 0; t < 9; t++) { const a = t / 9 * Math.PI * 2, m = 0.7 + rnd() * 0.45; pts.push([Math.max(0.05, Math.min(len - 0.05, cu + Math.cos(a) * ru * m)), Math.max(0.05, Math.min(h - 0.05, cv + Math.sin(a) * rv * m))]); }
+      s2 += `<path d="${Q(pts)}" fill="${stoneC}" stroke="${INK}" stroke-width="${lw}" stroke-opacity="0.6"/>`;
+      for (let v = cv - rv; v < cv + rv; v += 0.22) { const u0 = cu - ru * 0.8, u1 = cu + ru * 0.8; s2 += `<path d="M${Q([[u0, v], [u1, v]]).slice(1)}" stroke="${INK}" stroke-width="${f1(Math.max(0.3, k * 0.012))}" opacity="0.45"/>`; } }
+    // quoins up both corners
+    for (const u0 of [0, len]) for (let v = 0, n = 0; v < h - 0.05; v += 0.3, n++) { const qw = n % 2 ? 0.22 : 0.36, a = u0 === 0 ? 0 : len - qw, b = u0 === 0 ? qw : len;
+      s2 += `<path d="${Q([[a, v + 0.02], [b, v + 0.02], [b, Math.min(h, v + 0.28)], [a, Math.min(h, v + 0.28)]])}" fill="${fogM(mix(STONE[n % 4], '#a8b0a8', 0.2), Z)}" stroke="${INK}" stroke-width="${lw}"/>`; }
+    // string courses at the floors, salt along their tops
+    for (let f = 1; f < st; f++) { const v = f * h1; s2 += `<path d="${Q([[0, v - 0.06], [len, v - 0.06], [len, v + 0.1], [0, v + 0.1]])}" fill="${fogM('#7e8a84', Z)}" stroke="${INK}" stroke-width="${lw}"/>` + `<path d="M${Q([[0.1, v + 0.1], [len - 0.1, v + 0.1]]).slice(1)}" stroke="${fogM('#c8d0c4', Z)}" stroke-width="${f1(Math.max(0.6, k * 0.03))}" opacity="0.6"/>`; }
+    // windows: one or two per floor, each in a stone surround with a sill, dark glass, a mullion and transom
+    const door = o2.door ? 0.5 + rnd() * Math.max(0.1, len - 2.2) : -9;
+    for (let f = 0; f < st; f++) {
+      const nW = Math.max(1, Math.min(3, Math.floor(len / 2.3)));
+      for (let n = 0; n < nW; n++) {
+        const ww = 0.7 + rnd() * 0.15, wh = f === 0 ? 1.0 : 1.15, u = (n + 0.5) * len / nW - ww / 2 + (rnd() - 0.5) * 0.3, v = f * h1 + (f === 0 ? 0.95 : 0.7);
+        if (f === 0 && Math.abs(u + ww / 2 - (door + 0.5)) < 1.2) continue;
+        if (u < 0.45 || u + ww > len - 0.45) continue;
+        s2 += `<path d="${Q([[u - 0.12, v - 0.1], [u + ww + 0.12, v - 0.1], [u + ww + 0.12, v + wh + 0.16], [u - 0.12, v + wh + 0.16]])}" fill="${fogM('#8a948e', Z)}" stroke="${INK}" stroke-width="${lw}"/>`;
+        s2 += `<path d="${Q([[u, v], [u + ww, v], [u + ww, v + wh], [u, v + wh]])}" fill="${fogM('#0a1214', Z, 0.5)}" stroke="${INK}" stroke-width="${lw}"/>`;
+        s2 += `<path d="M${Q([[u + ww / 2, v], [u + ww / 2, v + wh]]).slice(1)} M${Q([[u, v + wh * 0.62], [u + ww, v + wh * 0.62]]).slice(1)}" stroke="${fogM('#6a7470', Z)}" stroke-width="${f1(Math.max(0.6, k * 0.035))}"/>`;
+        s2 += `<path d="${Q([[u - 0.18, v - 0.16], [u + ww + 0.18, v - 0.16], [u + ww + 0.18, v - 0.06], [u - 0.18, v - 0.06]])}" fill="${fogM('#9aa49c', Z)}" stroke="${INK}" stroke-width="${lw}"/>`;
+        // shutters flat to the wall either side, planked; one hanging askew from its top hinge, some gone
+        if (rnd() < 0.7) for (const sd of [-1, 1]) { if (rnd() < 0.2) continue; const ua = sd < 0 ? u - 0.14 - ww / 2 : u + ww + 0.14, ub = ua + ww / 2, ang = rnd() < 0.25 ? sd * (0.18 + rnd() * 0.2) : 0;
+          const rot = ([uu, vv]) => { const pu = sd < 0 ? ub : ua, pv = v + wh; const du = uu - pu, dv = vv - pv; return [pu + du * Math.cos(ang) - dv * Math.sin(ang), pv + du * Math.sin(ang) + dv * Math.cos(ang)]; };
+          const sh = [[ua, v], [ub, v], [ub, v + wh], [ua, v + wh]].map(rot), col = fogM(['#3a4a46', '#4a3a2a', '#2e3e3a', '#4e4436'][Math.floor(rnd() * 4)], Z);
+          s2 += `<path d="${Q(sh)}" fill="${col}" stroke="${INK}" stroke-width="${lw}"/>`;
+          for (const t of [0.33, 0.66]) s2 += `<path d="M${Q([rot([ua + (ub - ua) * t, v + 0.04]), rot([ua + (ub - ua) * t, v + wh - 0.04])]).slice(1)}" stroke="${INK}" stroke-width="${f1(Math.max(0.3, k * 0.015))}" opacity="0.6"/>`; }
+        // weed streaking down from the sill
+        if (rnd() < 0.7) { const su = u + ww * (0.2 + rnd() * 0.6), L = 0.5 + rnd() * 1.1; s2 += `<path d="${Q([[su - 0.12, v - 0.16], [su + 0.12, v - 0.16], [su + 0.03, Math.max(0.05, v - 0.16 - L)], [su - 0.04, Math.max(0.05, v - 0.16 - L * 0.8)]])}" fill="${fogM('#22301e', Z)}" opacity="0.55"/>`; }
+      }
+    }
+    // the door: an arched stone surround, the leaf long gone, dark water within; a worn step before it
+    if (o2.door) { const u = door, dw = 1.0, dh = 2.05, arc = G.arch(u, u + dw, dh - 0.5, rnd() < 0.5 ? 'round' : 'point', { n: 7 }).map(([a, b]) => [a, b === 0 ? 0 : b]);
+      const surround = G.arch(u - 0.18, u + dw + 0.18, dh - 0.5, 'round', { n: 7 }).map(([a, b]) => [a, b === 0 ? 0 : b + 0.18]);
+      s2 += `<path d="${Q(surround)}" fill="${fogM('#8a948e', Z)}" stroke="${INK}" stroke-width="${lw}"/><path d="${Q(arc)}" fill="${fogM('#060c0e', Z, 0.4)}" stroke="${INK}" stroke-width="${lw}"/>`;
+      s2 += `<path d="${Q([[u - 0.25, 0], [u + dw + 0.25, 0], [u + dw + 0.25, 0.14], [u - 0.25, 0.14]])}" fill="${fogM('#7e8a84', Z)}" stroke="${INK}" stroke-width="${lw}"/>`; }
+    // the eaves' shadow along the top, barnacles and silt at the foot
+    s2 += `<path d="${Q([[0, h - 0.45], [len, h - 0.45], [len, h], [0, h]])}" fill="#081014" opacity="0.3"/>`;
+    const bp = P(...F(len * (0.2 + rnd() * 0.6), 0.25)); s2 += I.barnacles(bp[0], bp[1], k * len * 0.3, 6, Z);
+    return s2;
   }
+  function townHouse(X0, w, Z0, d, base, seed) {
+    const rnd = rng(seed), X1 = X0 + w;
+    const st = 2 + Math.floor(rnd() * (base > 3 ? 1.6 : 2.4)), h1 = 2.7, h = h1 * st, yT = base + h, gz = rnd() < 0.55;
+    const [wc, kind] = WALLS[Math.floor(rnd() * WALLS.length)], lime = kind === 'lime' || kind === 'frame';
+    const roofC = ['#2c3436', '#363c3e', '#3e4440', '#28322f'][Math.floor(rnd() * 4)], rise = (gz ? w : d) / 2 * (0.75 + rnd() * 0.45), ov = 0.35;
+    const center = X1 < 0 ? 'right' : 'left';   // the face toward the stair (and the camera)
+    const dress = (F, len, door) => () => dressWall(F, len, h, st, h1, wc, Z0, rnd, { lime, door });
+    let s3 = G.solid(G.box(X0, X1, base, yT, Z0, Z0 + d, wc, {
+      front: dress((u, v) => [X0 + u, base + v, Z0 - 0.02], w, center !== 'left' || rnd() < 0.5),
+      left: dress((u, v) => [X0 - 0.02, base + v, Z0 + d - u], d, center === 'left' && rnd() < 0.6),
+      right: dress((u, v) => [X1 + 0.02, base + v, Z0 + u], d, center === 'right' && rnd() < 0.6) }), { fog: fogM, stone: !lime });
+    // the roof on the walls: two slopes, the gables, the overhang's underside in shadow
+    const xa = X0 - ov, xb = X1 + ov, za = Z0 - ov, zb = Z0 + d + ov, yE = yT - 0.1, xm = (X0 + X1) / 2, zm = Z0 + d / 2;
+    const roofDeco = ps => { let o3 = ''; for (let k2 = 1; k2 < 9; k2++) { const u = k2 / 9; o3 += `<path d="M${f1(ps[0][0] + (ps[3][0] - ps[0][0]) * u)} ${f1(ps[0][1] + (ps[3][1] - ps[0][1]) * u)} L${f1(ps[1][0] + (ps[2][0] - ps[1][0]) * u)} ${f1(ps[1][1] + (ps[2][1] - ps[1][1]) * u)}" stroke="${INK}" stroke-width="0.5" opacity="0.55"/>`; }
+      for (let n = 0; n < 2 + Math.floor(rnd() * 3); n++) { const u = 0.15 + rnd() * 0.7, t = 0.2 + rnd() * 0.6, c = [ps[0][0] + (ps[1][0] - ps[0][0]) * u + (ps[3][0] - ps[0][0]) * t, ps[0][1] + (ps[1][1] - ps[0][1]) * u + (ps[3][1] - ps[0][1]) * t], r2 = Math.max(1.5, Math.abs(ps[1][0] - ps[0][0]) * 0.04);
+        o3 += `<path d="M${f1(c[0] - r2)} ${f1(c[1] - r2 * 0.4)} L${f1(c[0] + r2)} ${f1(c[1] - r2 * 0.5)} L${f1(c[0] + r2 * 0.8)} ${f1(c[1] + r2 * 0.6)} L${f1(c[0] - r2 * 0.9)} ${f1(c[1] + r2 * 0.5)} Z" fill="#0a0e10"/>`; }
+      return o3; };
+    const gableDeco = (u0, v0) => () => { const c = P(...u0), r2 = K(Z0) * 0.22; return `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r2)}" fill="${fogM('#0a1214', Z0)}" stroke="${INK}" stroke-width="0.8"/>`; };
+    let roof;
+    if (gz) roof = [{ pts: [[xa, yE, za], [xa, yE, zb], [xm, yT + rise, zb], [xm, yT + rise, za]], col: roofC, deco: roofDeco, roof: true }, { pts: [[xb, yE, za], [xb, yE, zb], [xm, yT + rise, zb], [xm, yT + rise, za]], col: roofC, deco: roofDeco, roof: true },
+      { pts: [[X0, yT, Z0], [X1, yT, Z0], [xm, yT + rise - 0.1, Z0]], col: wc, deco: gableDeco([xm, yT + rise * 0.4, Z0 - 0.03]) }, { pts: [[X0, yT, Z0 + d], [X1, yT, Z0 + d], [xm, yT + rise - 0.1, Z0 + d]], col: wc }];
+    else roof = [{ pts: [[xa, yE, za], [xb, yE, za], [xb, yT + rise, zm], [xa, yT + rise, zm]], col: roofC, deco: roofDeco, roof: true }, { pts: [[xa, yE, zb], [xb, yE, zb], [xb, yT + rise, zm], [xa, yT + rise, zm]], col: roofC, deco: roofDeco, roof: true },
+      { pts: [[X0, yT, Z0], [X0, yT, Z0 + d], [X0, yT + rise - 0.1, zm]], col: wc, deco: gableDeco([X0 - 0.03, yT + rise * 0.4, zm]) }, { pts: [[X1, yT, Z0], [X1, yT, Z0 + d], [X1, yT + rise - 0.1, zm]], col: wc, deco: gableDeco([X1 + 0.03, yT + rise * 0.4, zm]) }];
+    // the overhang's underside, dark, under the eaves on the faces we see
+    const und = gz ? [[[xa, yE, za], [X0, yT, Z0], [X1, yT, Z0], [xb, yE, za]]] : [[[xa, yE, za], [xb, yE, za], [X1, yT, Z0], [X0, yT, Z0]]];
+    for (const q of und) s3 += `<path d="${p2(q.map(p => P(...p)))}" fill="${fogM('#0a1012', Z0)}" stroke="${INK}" stroke-width="0.5"/>`;
+    s3 += G.solid(roof, { fog: fogM });
+    // the ridge capping, salt-white along its top
+    const r0 = gz ? P(xm, yT + rise, za) : P(xa, yT + rise, zm), r1 = gz ? P(xm, yT + rise, zb) : P(xb, yT + rise, zm);
+    s3 += line([r0, r1], Math.max(1.2, K(Z0) * 0.1), fogM('#4a5250', Z0), 1) + line([r0, r1], Math.max(0.6, K(Z0) * 0.04), fogM('#c8ccc0', Z0), 0.6);
+    // the chimney stack sitting astride the ridge (its foot hidden in the roof), capped with a projecting course
+    if (rnd() < 0.75) { const cw = 0.6, top = yT + rise + 0.9 + rnd() * 0.7, cx2 = gz ? xm : X0 + w * (rnd() < 0.5 ? 0.25 : 0.75), cz2 = gz ? Z0 + d * (0.55 + rnd() * 0.25) : zm;
+      s3 += G.solid(G.box(cx2 - cw / 2, cx2 + cw / 2, yT + rise - 0.3, top, cz2 - cw / 2, cz2 + cw / 2, fogM('#4e5856', Z0)), { fog: fogM, stone: true });
+      s3 += G.solid(G.box(cx2 - cw / 2 - 0.08, cx2 + cw / 2 + 0.08, top, top + 0.14, cz2 - cw / 2 - 0.08, cz2 + cw / 2 + 0.08, fogM('#5e6866', Z0)), { fog: fogM }); }
+    // weed streaming up from the eaves, as everything here does
+    s3 += I.kelp(xm + (rnd() - 0.5) * w * 0.6, yE, za - 0.05, 0.4 + rnd() * 0.8, { w: 0.05, col: fogM('#1e2a1c', Z0) });
+    return s3;
+  }
+  function rng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
   const items = [];
-  TER.forEach(([Zt, base, hw], ti) => { let X = -hw - R() * 3; while (X < hw) { const w = 2.8 + R() * 2.6, d = 4 + R() * 2.5, gap = 0.3 + R() * 1.4; const zOff = R() * 2.5; if (!(X + w > -6.8 - ti * 0.6 && X < 6.8 + ti * 0.6)) items.push(['house', X, w, Zt + 0.5 + zOff, d, base]); X += w + gap; } });
+  let hseed = 700; TER.forEach(([Zt, base, hw], ti) => { let X = -hw - R() * 3; while (X < hw) { const w = 3.6 + R() * 2.6, d = 5 + R() * 2, gap = 0.9 + R() * 1.2; const zOff = R() * 1.6; if (!(X + w > -6.8 - ti * 0.6 && X < 6.8 + ti * 0.6)) items.push(['house', X, w, Zt + 0.8 + zOff, d, base, hseed++]); X += w + gap; } });
   // the parish church: nave and broken spire on the third terrace, left
   items.push(['church', -24, 0, 34, 0, 4.8]);
   items.sort((a, b) => b[3] - a[3]);
@@ -142,6 +200,8 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
   const walls = TER.map(([Zt, base, hw], ti) => [Zt, () => { const at = (s2, t) => [-hw - 10 + s2, base - 3.2 + t, Zt]; let o2 = ''; for (const [x0, x1] of [[-hw - 10, -SW - 1.2], [SW + 1.2, hw + 10]]) { const at = (s2, t) => [x0 + s2, base - 3.2 + t, Zt]; o2 += ashlar(at, x1 - x0, 3.2, mix(fogM('#46524f', Zt), MURK, 0.35), { scale: 1.2, rough: true, vary: 0.2, mortar: 0.55 }) + hatch3(at, 0, x1 - x0, 0, 3.2, 0.7, { op: 0.35 }) + line([P(x0, base, Zt), P(x1, base, Zt)], Math.max(1, K(Zt) * 0.08), fogM('#7a8478', Zt), 0.7); } return o2; }]);
   // each terrace's retaining wall drawn in its place among the houses, far to near: in front of its own terrace's houses,
   // behind the nearer terraces' (rework: the town climbs, so the walls stand behind the houses below them)
+  for (let ti = TER.length - 1; ti >= 0; ti--) { const [Zt, base, hw] = TER[ti], Zn = ti + 1 < TER.length ? TER[ti + 1][0] : Zt + 14;
+    for (const [x0, x1] of [[-hw - 10, -SW - 1.2], [SW + 1.2, hw + 10]]) raw(`<path d="${p2([P(x0, base, Zt), P(x1, base, Zt), P(x1, base, Zn), P(x0, base, Zn)])}" fill="${fogM('#3e4a48', Zt)}"/>`); }
   let wi = walls.length - 1;
   for (const it of items) {
     while (wi >= 0 && walls[wi][0] > it[3]) { raw(walls[wi][1]()); wi--; }
@@ -149,7 +209,7 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
       const tz = Z - 3, tw = [[X + 2, base], [X + 5, base], [X + 5, base + 15], [X + 4.6, base + 17.5], [X + 3.9, base + 21], [X + 3.2, base + 18.2], [X + 2, base + 16]].map(([x, y]) => P(x, y, tz)); raw(cel(tw, { Z: tz, fill: fogM('#4a5654', tz), band: 1, tex: 'url(#mottle)', texOp: 0.4 }) + hatch3((s2, t) => [X + 3.5 + s2, base + t, tz], 0, 1.5, 0, 16, 0.8, { op: 0.35 }));
       raw(`<path d="${p2(G.arch(X + 3, X + 4, base + 12, 'point', { n: 4 }).map(([x, y]) => P(x, y === 0 ? base + 11 : y, tz - 0.01)))}" fill="${fogM('#0e1618', tz)}"/>`);
       raw(BK.tornVoid((s2, t) => [X + 2 + s2, base + t, tz - 0.02], 1.6, 17.6, 0.6, 0.85, { rot: 0.2, lobes: [[0.5, 0.3, 0.6]], fray: [[0.4, 3, 0.3]], depth: 0.4, cut: fogM('#2a3436', tz), fissures: 1 }).svg); continue; }
-    const [, X, w, Z, d, base] = it; raw(townHouse(X, w, Z, d, base));
+    const [, X, w, Z, d, base, sd] = it; raw(townHouse(X, w, Z, d, base, sd));
   }
   while (wi >= 0) { raw(walls[wi][1]()); wi--; }
   // (rework: the small stairs between the terraces went with the old street; the Sea Stair is the way up now)
@@ -159,13 +219,7 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
     const A = P(a[0], a[1], a[2] - 0.1), B = P(b[0], b[1], b[2] - 0.1), sag = K(a[2]) * 0.2; raw(G.hang(A, B, sag, 0.6, fogM('#4a4234', a[2])));
     for (let k = 1; k < 5; k++) { if (R() < 0.3) continue; const u = k / 5, x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u + Math.sin(u * Math.PI) * sag, cw = K(a[2]) * (0.25 + R() * 0.2), ch = K(a[2]) * (0.4 + R() * 0.4), lean = (R() - 0.3) * cw;
       raw(cel([[x - cw / 2, y], [x + cw / 2, y], [x + cw / 2 + lean, y - ch], [x + lean * 0.5, y - ch * 1.15], [x - cw / 2 + lean, y - ch * 0.9]], { Z: a[2], fill: fogM(['#8a9088', '#5a6a72', '#9a9478', '#6a5a4a'][Math.floor(R() * 4)], a[2]), band: 0.8, inkW: 0.5 })); } }
-  // wrecked boats: one lodged across a second-terrace roof, one capsized in the near street
-  for (const [X, Y, Z, l, tilt, cap] of [[13.5, 8.4, 25, 6, -0.25, false], [-12.5, -1.2, 15.5, 5, 0.05, true]]) { const k = K(Z), c = P(X, Y, Z), L2 = l * k / 2, Hh = k * 0.8, ca = Math.cos(tilt), sa = Math.sin(tilt), rot = ([u, v]) => [c[0] + u * ca - v * sa, c[1] + u * sa + v * ca];
-    const hull = cap ? [[-L2, 0], [-L2 * 0.8, -Hh * 0.8], [0, -Hh], [L2 * 0.85, -Hh * 0.8], [L2, 0]] : [[-L2, -Hh * 0.9], [-L2 * 0.7, 0], [L2 * 0.7, 0], [L2, -Hh * 1.1], [L2 * 0.6, -Hh * 0.6], [-L2 * 0.6, -Hh * 0.55]];
-    raw(cel(hull.map(rot), { Z, fill: fogM('#3a3024', Z), band: 1.5, tex: 'url(#mottle)', texOp: 0.5 }));
-    for (let j = 1; j < 4; j++) raw(line([rot([-L2 * (1 - j * 0.1), -Hh * j / 4]), rot([L2 * (1 - j * 0.08), -Hh * j / 4])], 0.7, INK, 0.6));
-    if (!cap) { raw(line([rot([0, -Hh * 0.6]), rot([L2 * 0.1, -Hh * 3.2])], Math.max(1.4, k * 0.12), INK, 1)); raw(I.barnacles(...rot([0, -Hh * 0.3]), L2 * 0.4, 6, Z)); }
-    raw(I.kelp(X + l * 0.3, Y, Z - 0.1, 0.8, { w: 0.05, col: fogM('#1e2a1c', Z) })); }
+  // (rework 2: the boats lodged on roofs went; they read as floating)
 }
 // ---- the Sea Stair: two flights of broad steps rising away behind the landing, a half-landing between them, balustrades
 // either side with a saint on every newel; drawn far to near, step by step, so each tread overlaps the one above it
@@ -212,6 +266,12 @@ const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ce
     // the balustrades rise with the flight
     for (const sd of [-1, 1]) raw(bal(z, y, z + ST, y + SR, sd * (SW + 0.15)));
   }
+  // the landing's parapet either side of the stair's foot: a low wall with a moulded coping over the drop to the town
+  for (const sd of [-1, 1]) { const xa = sd * (SW + 0.75), xb = sd * 16, ys = 0.95, Zp = EDGE + 0.05;
+    const at = (s2, t) => [Math.min(xa, xb) + s2, t, Zp];
+    raw(ashlar(at, Math.abs(xb - xa), ys, sf('#56625f', Zp), { scale: 0.45, rough: true, vary: 0.2, mortar: 0.5 }) + hatch3(at, 0, Math.abs(xb - xa), 0, ys, 0.7, { op: 0.3 }));
+    raw(cel([P(xa, ys, Zp - 0.1), P(xb, ys, Zp - 0.1), P(xb, ys + 0.16, Zp - 0.1), P(xa, ys + 0.16, Zp - 0.1)], { Z: Zp, fill: sf('#76867f', Zp), band: 1, inkW: 0.7 }) + line([P(xa, ys + 0.16, Zp - 0.1), P(xb, ys + 0.16, Zp - 0.1)], 1, sf('#c4ccc0', Zp), 0.6));
+    for (let k = 0; k < 5; k++) raw(I.barnacles(...P(xa + sd * (1 + R() * 10), 0.2 + R() * 0.5, Zp - 0.12), K(Zp) * 0.2, 5, Zp)); }
   // saints on the newels at the foot of each flight (the left one at the landing with its hand raised in blessing)
   for (const sd of [-1, 1]) raw(saint(sd * (SW + 0.25), 28 * SR, FLIGHTS[1][0] - 0.2, 1.9, -sd, sd < 0));
   for (const sd of [-1, 1]) raw(saint(sd * (SW + 0.35), 0, EDGE + 0.1, 2.1, -sd, sd > 0) + (sd < 0 ? BK.tornVoid((s, t) => [sd * (SW + 0.35) - 0.4 + s, 1.3 + t, EDGE + 0.02], 0.5, 0.75, 0.2, 0.24, { rot: -0.4, lobes: [[3.6, 0.12, 0.5]], fray: [[0.3, 3, 0.1]], depth: 0.3, cut: '#26302f', fissures: 1, fissLen: 0.2, violet: true }).svg : ''));
