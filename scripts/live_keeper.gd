@@ -11,28 +11,13 @@ extends Node2D
 
 const SS := 2.0
 const PAD := 24.0
-const MULT_SH := """
-shader_type canvas_item;
-// the keeper times the room's washes where it stands (mult, laid over this rect at mult_rect in its own px)
-uniform sampler2D mult : filter_linear;
-uniform vec4 mult_rect;
-uniform bool has_mult = false;
-varying vec2 lp;
-void vertex() { lp = VERTEX; }
-void fragment() {
-	// (COLOR arrives as the texture times the modulate)
-	if (has_mult) {
-		vec2 u = (lp - mult_rect.xy) / mult_rect.zw;
-		COLOR.rgb *= texture(mult, clamp(u, vec2(0.0), vec2(1.0))).rgb;
-	}
-}
-"""
-static var _sh: Shader
+const INK_SH := preload("res://shaders/figure_ink.gdshader")
 
 var key := ""
 var bone: BoneRig
 var t0 := 0.0
 var rig_bones := {}
+var ink_mat: ShaderMaterial
 
 ## A keeper over `box` (stage px: the rig canvas's rect as the picture drew it), mirrored if `flip`.
 static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = []) -> LiveKeeper:
@@ -64,11 +49,9 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	tr.position = box.position - Vector2(PAD, PAD)
 	tr.flip_h = flip
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if _sh == null:
-		_sh = Shader.new()
-		_sh.code = MULT_SH
 	var m := ShaderMaterial.new()
-	m.shader = _sh
+	m.shader = INK_SH   # drawn into the picture: its contour and hatching (figure_ink), the room's washes over it
+	n.ink_mat = m
 	if mult != null:
 		m.set_shader_parameter("mult", mult)
 		m.set_shader_parameter("has_mult", true)

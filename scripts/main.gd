@@ -1474,6 +1474,9 @@ func _hide_ordo_full() -> void:
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
+	# the belt is drawn above the fight's plates (z 12), so above the abbey too: hide it whenever the abbey is up
+	# (Cole, 2026-12-07: the belt stayed on screen in the yard after leaving the descent)
+	kit_box.visible = hub == null or not hub.visible
 	if ordo_strip == null:
 		return
 	var m := get_global_mouse_position()

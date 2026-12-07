@@ -108,6 +108,8 @@ func _add(kind: String, o: Dictionary) -> void:
 	spr.centered = false
 	spr.texture = vp.get_texture()
 	spr.position = -(foot + Vector2(PAD, PAD)) * k0
+	spr.material = ShaderMaterial.new()
+	spr.material.shader = LiveKeeper.INK_SH   # drawn into the picture (figure_ink)
 	f.add_child(spr)
 	var holder := Node2D.new()
 	var shadow := Shadow.new()
@@ -182,8 +184,55 @@ func _view_dir(v: Vector3) -> Vector3:
 	var a := atan2(v.x, v.z) - ring.heading
 	return Vector3(h * sin(a), -v.y, -h * cos(a)).normalized()
 
+## How lit the ground is where a figure stands, read off the yard's own picture (Cole, 2026-12-07: the figures looked
+## pasted in; a figure standing in a lantern's pool or in the moonlit dark should be as bright, and the colour, the
+## ground round its feet is). The panorama (yard_0/1) at an eighth of its size, kept in memory.
+var _small: Image
+var _small_w := 0
+func _ground_at(p: Vector2) -> Color:
+	if _small == null:
+		var meta: Dictionary = Data._load_json("res://assets/art/hub/ring/yard.json")
+		var pad := int(meta.get("split", {}).get("pad", 0))
+		var halves := []
+		for i in 2:
+			var im: Image = (load("res://assets/art/hub/ring/yard_%d.webp" % i) as Texture2D).get_image()
+			if im.is_compressed():
+				im.decompress()
+			halves.append(im.get_region(Rect2i(pad, 0, im.get_width() - 2 * pad, im.get_height())))
+		var w: int = halves[0].get_width() + halves[1].get_width()
+		var full := Image.create(w, halves[0].get_height(), false, Image.FORMAT_RGB8)
+		for h in halves:
+			h.convert(Image.FORMAT_RGB8)
+		full.blit_rect(halves[0], Rect2i(Vector2i.ZERO, halves[0].get_size()), Vector2i.ZERO)
+		full.blit_rect(halves[1], Rect2i(Vector2i.ZERO, halves[1].get_size()), Vector2i(halves[0].get_width(), 0))
+		full.resize(w / 8, full.get_height() / 8, Image.INTERPOLATE_BILINEAR)
+		_small = full
+		_small_w = w
+		_small.set_meta("fl", float(meta.fl) / 8.0)
+		_small.set_meta("hz", float(meta.hz) / 8.0)
+	var az := fposmod(atan2(p.x, p.y), TAU)
+	var d := maxf(p.length(), 1.0)
+	var cx := az / TAU * _small.get_width()
+	var cy: float = float(_small.get_meta("hz")) + float(_small.get_meta("fl")) * eye / d
+	var acc := Color(0, 0, 0)
+	var n := 0
+	for dx in [-2, -1, 0, 1, 2]:
+		for dy in [0, 1, 2]:
+			var x := posmod(int(cx) + dx, _small.get_width())
+			var y := clampi(int(cy) + dy, 0, _small.get_height() - 1)
+			acc += _small.get_pixel(x, y)
+			n += 1
+	return acc / float(n)
+
+## The ambient a relit figure at `p` takes: the ground's own colour and brightness where it stands.
+func _ambient_at(p: Vector2) -> Array:
+	var g := _ground_at(p)
+	var lum := 0.2126 * g.r + 0.7152 * g.g + 0.0722 * g.b
+	var m := maxf(maxf(g.r, g.g), maxf(g.b, 0.001))
+	return [clampf(lum * 2.4, 0.1, 0.7), Color(g.r / m, g.g / m, g.b / m).lerp(Color(0.8, 0.82, 0.9), 0.35)]
+
 func _lights_at(p: Vector2) -> Array:
-	var out := [{"dir": _view_dir(MOON), "reach": 0.6, "col": MOON_COL, "kind": 3.0}]
+	var out := [{"dir": _view_dir(MOON), "reach": 0.32, "col": MOON_COL, "kind": 3.0}]
 	for l in life.get("warm", []):
 		var v := Vector3(float(l[0]) - p.x, float(l[1]) - 1.1, float(l[2]) - p.y)
 		var r := 2.2 * float(l[4]) * maxf(0.0, 1.0 - v.length() / (float(l[3]) * 1.3))
@@ -192,6 +241,12 @@ func _lights_at(p: Vector2) -> Array:
 	return out
 
 func _process(delta: float) -> void:
+	# the picture's hatching slides with the view as it turns: the figures' hatching with it (figure_ink)
+	var hoff := Vector2(ring.heading * AbbeyRing.FL, 0.0)
+	for P in people:
+		var mm: ShaderMaterial = (P.keeper.ink_mat if P.has("keeper") else P.spr.material)
+		if mm != null:
+			mm.set_shader_parameter("hatch_offset", hoff)
 	if ring == null:
 		return
 	var t := Time.get_ticks_msec() / 1000.0
@@ -205,7 +260,8 @@ func _process(delta: float) -> void:
 			if kn.visible:
 				kn.position = kp[0]
 				if P.has("mat"):
-					LiveKeeper.set_lights(P.mat, P.chest, _lights_at(P.at), false, YARD_AMB, YARD_AMB_COL)
+					var am := _ambient_at(P.at)
+					LiveKeeper.set_lights(P.mat, P.chest, _lights_at(P.at), false, am[0], am[1])
 				var ks: float = (float(kp[1]) / KPPM) / float(P.k0)
 				(P.keeper as Node2D).scale = Vector2(ks, ks)
 				(P.shadow as Shadow).w = 0.45 * float(kp[1])
@@ -268,7 +324,8 @@ func _process(delta: float) -> void:
 		(P.shadow as Shadow).w = 0.42 * pxm
 		(P.shadow as Shadow).queue_redraw()
 		if P.has("mat"):
-			LiveKeeper.set_lights(P.mat, P.chest, _lights_at(pos), f.facing > 0.0, YARD_AMB, YARD_AMB_COL)
+			var am := _ambient_at(pos)
+			LiveKeeper.set_lights(P.mat, P.chest, _lights_at(pos), f.facing > 0.0, am[0], am[1])
 		else:
 			f.modulate = NIGHT.lerp(WARM, _warmth(pos))
 		f._pose(t + f.t0, stride)
