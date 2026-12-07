@@ -3,7 +3,9 @@
 // any heading, so straight walls stay straight as the player turns. Works the same on Forward+ and Compatibility.
 shader_type canvas_item;
 
-uniform sampler2D pano : source_color, filter_linear, repeat_enable;
+uniform sampler2D pano : source_color, filter_linear;    // the strip's first half (with a few wrapped columns either side)
+uniform sampler2D pano1 : source_color, filter_linear;   // and its second (Cole, 2026-12-06: baked at 2x, so in two halves
+uniform float pano_pad = 8.0;                            // to stay under 8192 px a texture; pano.py --split)
 uniform float heading = 0.0;          // radians; 0 faces the church, + turns right
 uniform float fl = 760.0;             // stage px per radian at the middle of the view
 uniform float pano_fl = 760.0;        // panorama px per radian (the cylinder's radius)
@@ -19,6 +21,15 @@ uniform sampler2D mask : filter_nearest, repeat_enable;
 uniform vec2 mask_size = vec2(2388.0, 621.0);
 uniform vec3 hover_col = vec3(-1.0);
 uniform float hover_amt = 0.0;
+
+// the panorama's colour at uv (x in turns, any value; y 0..1), read from whichever half holds it
+vec3 pano_rgb(vec2 uv) {
+	float hw = pano_size.x * 0.5, x = fract(uv.x) * pano_size.x, tw = hw + 2.0 * pano_pad;
+	if (x < hw) {
+		return textureLod(pano, vec2((x + pano_pad) / tw, uv.y), 0.0).rgb;
+	}
+	return textureLod(pano1, vec2((x - hw + pano_pad) / tw, uv.y), 0.0).rgb;
+}
 
 vec2 pano_uv(vec2 sp) {
 	float t = (sp.x - eye.x) / fl;
@@ -42,12 +53,12 @@ float fbm(vec3 p) {
 }
 // the sky point at angle a (radians) and panorama row v (negative above its top) as a point on a cylinder, in units of `px`
 vec3 skyp(float a, float v, float px, float stretch) {
-	float R = pano_fl / px;
+	float R = 760.0 / px;   // (in stage px: the sky above keeps its size whatever the panorama's resolution)
 	return vec3(cos(a) * R, v / (px / stretch), sin(a) * R);
 }
 // one layer of stars: one chance per cell of `cell` px, `p` the odds of a star, `r` its radius in px
 float stars(float a, float v, float cell, float p, float r, float tw) {
-	float n = floor(2.0 * PI * pano_fl / cell);
+	float n = floor(2.0 * PI * 760.0 / cell);
 	vec2 g = vec2(a / (2.0 * PI) * n, v / cell);
 	vec2 id = floor(g);
 	id.x = mod(id.x, n);
@@ -99,7 +110,9 @@ void fragment() {
 	float a = heading + atan(t);
 	float v0 = pano_hz + (sp.y - eye.y - lift) / fl * pano_fl / sqrt(1.0 + t * t);
 	float v = clamp(v0, 0.5, pano_size.y - 0.5);
-	vec3 c = texture(pano, vec2(a / (2.0 * PI), v / pano_size.y)).rgb;
+	vec3 c = pano_rgb(vec2(a / (2.0 * PI), v / pano_size.y));
+	float ps = pano_fl / 760.0;   // panorama px per stage px
+	v0 /= ps;                     // the sky above is worked out in stage px
 	if (v0 < 40.0) {
 		vec3 pc = c;
 		// above the panorama's top the night sky carries on up, darkening as it climbs, with stars that turn with it.
@@ -108,14 +121,14 @@ void fragment() {
 		vec3 top = vec3(0.0);
 		for (int r = 0; r < 3; r++) {
 			for (int i = -16; i <= 16; i++) {
-				vec2 uv = vec2((a + float(i) * 0.0014) / (2.0 * PI), (1.5 + float(r) * 2.0) / pano_size.y);
-				top += min(texture(pano, uv).rgb, vec3(0.16, 0.16, 0.24));
+				vec2 uv = vec2((a + float(i) * 0.0014) / (2.0 * PI), (1.5 + float(r) * 2.0) * ps / pano_size.y);
+				top += min(pano_rgb(uv), vec3(0.16, 0.16, 0.24));
 			}
 		}
 		top /= 99.0;
 		float k = clamp((0.5 - min(v0, 0.5)) / 1100.0, 0.0, 1.0);
 		c = mix(top, vec3(0.012, 0.014, 0.035), k);
-		vec2 px = floor(vec2(a * pano_fl, v0));
+		vec2 px = floor(vec2(a * 760.0, v0));
 		float n = fract(sin(dot(px, vec2(41.31, 289.17))) * 15731.743) - 0.5;
 		c += n * vec3(0.08, 0.065, 0.025) * (1.0 - k);
 		c = high_sky(a, v0, c);

@@ -10,7 +10,8 @@ extends Control
 
 signal building_pressed(key: String)
 
-const PANO := "res://assets/art/hub/ring/yard.png"
+const PANO := "res://assets/art/hub/ring/yard_0.webp"   # and yard_1.webp: the 2x strip in two halves (pano.py --split)
+const PANO1 := "res://assets/art/hub/ring/yard_1.webp"
 const META := "res://assets/art/hub/ring/yard.json"
 const MASK := "res://assets/art/hub/ring/yard_mask.png"
 const NAMES := {"church": ["The Church", "Descend"], "almonry": ["Almonry", "Stock & belt"], "smithy": ["Smithy", "Arms & runes"], "cellarium": ["Cellarium", "Provisions"],
@@ -53,6 +54,7 @@ func _ready() -> void:
 	_mat.shader = preload("res://shaders/abbey_ring.gdshader")
 	var tex: Texture2D = load(PANO)
 	_mat.set_shader_parameter("pano", tex)
+	_mat.set_shader_parameter("pano1", load(PANO1))
 	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(META))
 	_meta = meta
 	var mtex: Texture2D = load(MASK)

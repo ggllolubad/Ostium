@@ -28,6 +28,9 @@ PAL = {"church": (255, 0, 0), "sacristy": (0, 255, 0), "chapter": (0, 0, 255), "
        "almonry": (255, 128, 0), "cellarium": (128, 0, 255), "scriptorium": (0, 255, 128), "gate": (128, 128, 128)}
 
 
+SPLIT_PAD = 8
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     mask = "--mask" in sys.argv
@@ -68,13 +71,25 @@ def main():
         keys = list(PAL); cols = np.array([[0, 0, 0]] + [PAL[k] for k in keys], np.float32)
         d = ((pano[:, :, None, :] - cols[None, None]) ** 2).sum(-1)
         pano = cols[d.argmin(-1)]
-    Image.fromarray(np.clip(pano, 0, 255).astype(np.uint8)).save(out)
+    img = np.clip(pano, 0, 255).astype(np.uint8)
+    if "--split" in sys.argv:
+        # two halves with a few wrapped columns either side (Cole, 2026-12-06: blurred at 2560 x 1440, so the yard is
+        # baked at 2x; a whole 2x strip would be wider than some GPUs' 8192 px texture limit): <out>_0.webp, <out>_1.webp
+        half, pad = WC // 2, SPLIT_PAD
+        for i, x0 in enumerate([0, half]):
+            cols = (np.arange(x0 - pad, x0 + (half if i == 0 else WC - half) + pad)) % WC
+            Image.fromarray(img[:, cols]).save(os.path.splitext(out)[0] + "_%d" % i + os.path.splitext(out)[1], quality=95, method=6)   # (webp: lossy, q 95)
+        print("split", half, "+", WC - half, "pad", pad)
+    else:
+        Image.fromarray(img).save(out)
     meta = {"fl": fl, "hz": hzc, "width": WC, "height": HC, "views": N}
+    if "--split" in sys.argv:
+        meta["split"] = {"half": WC // 2, "pad": SPLIT_PAD}
     L = json.load(open(os.path.join(work, f"{shot}_0000.json")))
     meta["buildings"] = {}
     for k, (X, Y, Z) in L.get("anchors", {}).items():
         d = float(np.hypot(X, Z)); meta["buildings"][k] = {"az": float(np.arctan2(X, Z)), "v": float(hzc - fl * (Y - 2.4) / d), "colour": list(PAL.get(k, (0, 0, 0)))}
-    json.dump(meta, open(out[:-4] + ".json", "w"), indent=1)
+    json.dump(meta, open(os.path.splitext(out)[0] + ".json", "w"), indent=1)
     print("wrote", out, WC, "x", HC)
 
 

@@ -9,15 +9,19 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PANO = os.path.join(ROOT, "assets/art/hub/ring/yard.png")
+PANO = os.path.join(ROOT, "assets/art/hub/ring/yard")   # yard_0.webp + yard_1.webp, the 2x strip in halves
 FONTS = os.path.join(ROOT, "assets/fonts")
 CREAM, GOLD = (243, 230, 200), (226, 196, 120)
 
 
 def strip(church_at, cols, rows):
-    """`cols` panorama columns (wrapping round) with the church's column at the fraction `church_at` across, rows 0..rows."""
-    im = np.asarray(Image.open(PANO).convert("RGB"))
-    meta = json.load(open(PANO[:-4] + ".json"))
+    """`cols` panorama columns (wrapping round) with the church's column at the fraction `church_at` across, rows 0..rows (of
+    the 1x strip: the 2x one is halved)."""
+    meta = json.load(open(PANO + ".json"))
+    pad = meta.get("split", {}).get("pad", 0)
+    im = np.concatenate([np.asarray(Image.open(PANO + "_%d.webp" % i).convert("RGB"))[:, pad:-pad or None] for i in (0, 1)], 1)
+    if meta["fl"] > 1000:   # baked at 2x: back to the 1x scale this cut is sized in
+        im = np.asarray(Image.fromarray(im).resize((im.shape[1] // 2, im.shape[0] // 2), Image.LANCZOS))
     W = im.shape[1]
     c0 = int(round(meta["buildings"]["church"]["az"] / (2 * np.pi) * W))
     idx = (np.arange(cols) + c0 - int(church_at * cols)) % W
