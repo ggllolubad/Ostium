@@ -2348,7 +2348,9 @@ func show_reward() -> void:
 			next_who = _owner(h)
 			_writ("Level %d" % p.level, "%s grows: +4 max HP, and one talent of three." % h.name)
 			_oval(h, Vector2(700, 190), 200)
-			var keys: Array = Run.C.talents.keys()
+			# a talent lasts for good; a deck only for the descent, so taking a card out is no level's worth (Cole,
+			# 2026-12-07): retired talents are never offered
+			var keys: Array = Run.C.talents.keys().filter(func(k): return not Run.C.talents[k].has("retired"))
 			var picks := []
 			while picks.size() < 3:
 				var k: String = Run.pick(keys)

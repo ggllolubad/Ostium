@@ -698,7 +698,8 @@
   "cull": {
    "name": "Cull the Deck",
    "text": "Remove a card from this hero's deck.",
-   "remove": 1
+   "remove": 1,
+   "retired": "Cole, 2026-12-07: a deck lasts one descent, a level for good; no longer offered (kept for heroes who took it)"
   }
  },
  "xp_levels": [
