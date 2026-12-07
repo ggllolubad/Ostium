@@ -485,7 +485,9 @@ func _still_room(room: String) -> void:
 	var pic := Sprite2D.new()
 	pic.centered = false
 	pic.texture = Lighting.tex_at(dir + String(R.still))
-	pic.position = Lighting.frame_offset(pic.texture)
+	var ps := float(R.get("pic_scale", 1.0))   # drawn at 2x, shown at half (sharp at 2560 x 1440)
+	pic.scale = Vector2.ONE / ps
+	pic.position = ((Vector2(1600, 1000) - pic.texture.get_size() / ps) * 0.5).round()
 	world.add_child(pic)
 	var hs: Dictionary = R.hotspots
 	for k in hs:

@@ -197,6 +197,9 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	bg.size = size
 	if bgp.ends_with("church_bg.png") or bgp.contains("/rooms/church/"):
 		Stage.centre(bg)   # painted wider than the stage, its doors on the stage's grid
+		if bgp.contains("/rooms/church/"):   # drawn at 2x, shown at half (sharp at 2560 x 1440; room_bake.py PIC)
+			bg.size = bg.texture.get_size() / 2.0
+			bg.position = ((Stage.SIZE - bg.size) * 0.5).round()
 	else:
 		Stage.bleed(bg)
 	screen.add_child(bg)

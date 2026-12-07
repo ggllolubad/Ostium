@@ -28,8 +28,8 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480,
     const shell = [
       face([[-RX, 0, 0], [RX, 0, 0], [RX, 0, RZ], [-RX, 0, RZ]], M('#4a463e'), [0, 1, 0], [ctx.flags('#5a564c', 21), x => { const r = rng(4); let s = ''; for (let k = 0; k < 90; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax, a = r() * Math.PI; s += x.line(u, v, u + Math.cos(a) * 0.2, v + Math.sin(a) * 0.2, 0.005, x.lw * 0.7, mix('#8a7440', '#c0a860', r()), 0.5); } return s; }]),
       face([[-RX, 0, 0], [-RX, 0, RZ], [-RX, RH, RZ], [-RX, RH, 0]], plaster, [1, 0, 0], [dado(601)]),
-      face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], plaster, [-1, 0, 0], [dado(602), ...LANCETS.map(z => win(RZ / 2 - z, 1.25, 0.55, 1.75, { shape: 'pointed', lit: false, depth: 0.5 })),
-        x => LANCETS.map(z => { const u = RZ / 2 - z, q = x.proj([[u - 0.27, 1.25], [u + 0.27, 1.25], [u + 0.27, 2.6], [u, 3.0], [u - 0.27, 2.6]], -0.49); return q ? `<path d="${T.P2(q)}" fill="#6a7a9a" opacity="0.85"/>` + x.line(u, 1.25, u, 2.9, -0.48, x.lw * 1.2) + x.line(u - 0.27, 2.0, u + 0.27, 2.0, -0.48, x.lw * 1.2) : ''; }).join('')]),
+      face([[RX, 0, RZ], [RX, 0, 0], [RX, RH, 0], [RX, RH, RZ]], plaster, [-1, 0, 0], [dado(602), ...LANCETS.map(z => win(RZ / 2 - z, 1.25, 0.55, 1.75, { shape: 'pointed', lit: false, depth: 0.14 })),
+        x => LANCETS.map(z => { const u = RZ / 2 - z, q = x.proj([[u - 0.27, 1.25], [u + 0.27, 1.25], [u + 0.27, 2.62], [u + 0.2, 2.82], [u, 3.0], [u - 0.2, 2.82], [u - 0.27, 2.62]], -0.12); return q ? `<path d="${T.P2(q)}" fill="#6a7a9a" opacity="0.85"/>` + x.line(u, 1.25, u, 2.95, -0.11, x.lw * 1.2) + x.line(u - 0.27, 2.0, u + 0.27, 2.0, -0.11, x.lw * 1.2) : ''; }).join('')]),
       face([[-RX, 0, RZ], [RX, 0, RZ], [RX, RH, RZ], [0, RR, RZ], [-RX, RH, RZ]], plaster, [0, 0, -1], [dado(603), x => { const c = x.P(0, 3.6, 0.003); if (!c) return ''; const R0 = 0.34 * x.pxm; return `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R0)}" fill="#3a4a6a" stroke="${INK}" stroke-width="${f1(x.lw * 1.4)}"/>` + [0, 1, 2, 3].map(k => x.line(Math.cos(k * Math.PI / 4) * 0.34, 3.6 + Math.sin(k * Math.PI / 4) * 0.34, -Math.cos(k * Math.PI / 4) * 0.34, 3.6 - Math.sin(k * Math.PI / 4) * 0.34, 0.004, x.lw, INK)).join(''); }]),
       face([[-RX, RH, 0], [-RX, RH, RZ], [0, RR, RZ], [0, RR, 0]], M('#2a1e16'), [0.58, -0.81, 0], [boards]),
       face([[0, RR, 0], [0, RR, RZ], [RX, RH, RZ], [RX, RH, 0]], M('#2a1e16'), [-0.58, -0.81, 0], [boards]),
@@ -76,11 +76,34 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480,
         // the sheet turned down over the blanket's head end, the bolster above it
         const sh = [[X(0.22), 0.535, zn - 0.035], [X(0.32), 0.54 + bump(0.32) * 0.6, zn - 0.035], [X(0.32), 0.54 + bump(0.32), z], [X(0.32), 0.54 + bump(0.32) * 0.6, zf + 0.035], [X(0.22), 0.535, zf + 0.035]].map(P);
         if (!sh.some(v => !v)) o += `<path d="${poly(sh)}" fill="#e4dccc" stroke="${INK}" stroke-width="1.2"/>`;
-        const bo = P([X(0.12), 0.56, z]); if (bo) { const a = P([X(0.12), 0.56, zn + 0.02]), c = P([X(0.12), 0.56, zf - 0.02]); if (a && c) o += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(bo[0])} ${f1(bo[1] - 0.16 * pw)} ${f1(c[0])} ${f1(c[1])} Q${f1(bo[0] + 4)} ${f1(bo[1] + 0.05 * pw)} ${f1(a[0])} ${f1(a[1])} Z" fill="#d8d0bc" stroke="${INK}" stroke-width="1.3"/>`; }
+        // the pillow (Cole, 2026-12-06: it read as a sharp shape): a stuffed linen cushion on the tick at the head, its outline
+        // a smooth round-cornered pad, plumper in the middle, shaded down to its underside, a seam round it, a dent where
+        // the head lies
+        { const pil = (yy, sq) => { const q = []; for (let j2 = 0; j2 < 28; j2++) { const a = j2 / 28 * Math.PI * 2, cs = Math.cos(a), sn = Math.sin(a), px = Math.sign(cs) * Math.pow(Math.abs(cs), 0.45), pz = Math.sign(sn) * Math.pow(Math.abs(sn), 0.45);
+              q.push([X(0.13 + 0.07 * px * sq), yy, z + 0.27 * pz * sq]); } return q; };
+          const base = pil(0.5, 1).map(P), rim = pil(0.57, 0.97).map(P), crown = pil(0.62, 0.55).map(P);
+          if (![...base, ...rim, ...crown].some(v => !v)) {
+            const out = hullOf([...base, ...rim, ...crown]), ys = out.map(v => v[1]);
+            const sm = q => { let d = `M${f1((q[0][0] + q[1][0]) / 2)} ${f1((q[0][1] + q[1][1]) / 2)}`; for (let j2 = 1; j2 <= q.length; j2++) { const a = q[j2 % q.length], c = q[(j2 + 1) % q.length]; d += ` Q${f1(a[0])} ${f1(a[1])} ${f1((a[0] + c[0]) / 2)} ${f1((a[1] + c[1]) / 2)}`; } return d + ' Z'; };
+            o += `<path d="${sm(out)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#f0e8d8'], [0.55, '#d8cfbc'], [1, '#8a8070']])}" stroke="${INK}" stroke-width="1.3"/>`;
+            o += `<path d="${sm(rim)}" fill="none" stroke="#a89e88" stroke-width="0.9" opacity="0.8" stroke-dasharray="2 2"/>`;
+            o += `<path d="${sm(crown)}" fill="#fbf6ea" opacity="0.45"/>`;
+            } }
+        // the sleeper's head laid in the pillow's dent (Cole, 2026-12-06: they floated, and hid behind the pillow): drawn here,
+        // after the pillow, so it always lies on it; the face up, eyes shut, the hair toward the headboard, an ear
+        if (sleeper) { const hp = P([X(0.135), 0.635, z]), wp = P([X(0.03), 0.635, z]), hr = 0.115 * pm([X(0.135), 0.635, z]);
+          if (hp && wp) { const dl = Math.hypot(wp[0] - hp[0], wp[1] - hp[1]) || 1, ux = (wp[0] - hp[0]) / dl, uy = (wp[1] - hp[1]) / dl, ang = Math.atan2(uy, ux) * 180 / Math.PI;
+            const hair = ['#3a2a1e', '#6a5a4a', '#c8c0b0', '#2a2018'][k % 4], skin = ['#c89c84', '#b88a6a', '#d8b098', '#a87a5e'][k % 4], cx = hp[0], cy = hp[1] - hr * 0.55;
+            o += `<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(ang)})">` +
+              `<ellipse cx="${f1(hr * 0.15)}" cy="${f1(hr * 0.75)}" rx="${f1(hr * 1.05)}" ry="${f1(hr * 0.25)}" fill="#6a604e" opacity="0.5"/>` +
+              `<ellipse cx="0" cy="0" rx="${f1(hr * 1.0)}" ry="${f1(hr * 0.78)}" fill="${skin}" stroke="${INK}" stroke-width="1.3"/>` +
+              `<path d="M${f1(hr * 0.15)} ${f1(-hr * 0.78)} Q${f1(hr * 1.15)} ${f1(-hr * 0.7)} ${f1(hr * 1.05)} ${f1(0)} Q${f1(hr * 1.1)} ${f1(hr * 0.7)} ${f1(hr * 0.2)} ${f1(hr * 0.78)} Q${f1(hr * 0.55)} 0 ${f1(hr * 0.15)} ${f1(-hr * 0.78)} Z" fill="${hair}" stroke="${INK}" stroke-width="1.2"/>` +
+              `<ellipse cx="${f1(hr * 0.3)}" cy="${f1(hr * 0.05)}" rx="${f1(hr * 0.14)}" ry="${f1(hr * 0.2)}" fill="${skin}" stroke="${INK}" stroke-width="1"/>` +
+              `<path d="M${f1(-hr * 0.35)} ${f1(-hr * 0.3)} q${f1(hr * 0.12)} ${f1(hr * 0.08)} ${f1(hr * 0.24)} 0 M${f1(-hr * 0.35)} ${f1(hr * 0.22)} q${f1(hr * 0.12)} ${f1(-hr * 0.08)} ${f1(hr * 0.24)} 0" stroke="${INK}" stroke-width="1" fill="none"/>` +
+              `<path d="M${f1(-hr * 0.7)} ${f1(-hr * 0.12)} q${f1(-hr * 0.28)} ${f1(hr * 0.12)} 0 ${f1(hr * 0.24)}" stroke="${INK}" stroke-width="1" fill="${skin}"/>` +
+              `</g>`; } }
+
         return o; } });
-      if (sleeper) items.push({ d: dist([X(0.14), 0.7, z]) - 0.15, draw: () => { const p = P([X(0.2), 0.6, z]), hr = 0.12 * pm([X(0.2), 0.6, z]); if (!p) return '';
-        const hair = ['#3a2a1e', '#6a5a4a', '#c8c0b0', '#2a2018'][k % 4], cx = p[0], cy = p[1] - hr * 0.6;
-        return `<ellipse cx="${f1(cx + hr * 0.3)}" cy="${f1(cy + hr * 0.25)}" rx="${f1(hr * 0.55)}" ry="${f1(hr * 0.5)}" fill="#c89c84" stroke="${INK}" stroke-width="1.2"/><path d="M${f1(cx - hr)} ${f1(cy + hr * 0.4)} Q${f1(cx - hr * 1.05)} ${f1(cy - hr * 0.9)} ${f1(cx)} ${f1(cy - hr)} Q${f1(cx + hr * 0.9)} ${f1(cy - hr * 0.95)} ${f1(cx + hr * 0.85)} ${f1(cy - hr * 0.1)} Q${f1(cx + hr * 0.3)} ${f1(cy - hr * 0.2)} ${f1(cx + hr * 0.1)} ${f1(cy + hr * 0.5)} Z" fill="${hair}" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(cx - hr * 0.6)} ${f1(cy - hr * 0.6)} q${f1(hr * 0.4)} ${f1(-hr * 0.2)} ${f1(hr * 0.8)} 0" stroke="${mix(hair, '#fff', 0.3)}" stroke-width="1" fill="none" opacity="0.6"/><path d="M${f1(cx - hr * 1.3)} ${f1(cy + hr * 0.75)} Q${f1(cx)} ${f1(cy + hr * 0.45)} ${f1(cx + hr * 1.2)} ${f1(cy + hr * 0.8)}" stroke="${col}" stroke-width="${f1(hr * 0.35)}" fill="none" stroke-linecap="round"/>`; } });
       // a stool by some beds with a cup on it; a chamber pot under one
       if (r() < 0.5) unit(b, [prismN(sd * (RX - 2.25), z + 0.3, 0.16, 8, 0, 0.42, wood, () => [], M('#6a4a2e'))], [], { bias: 0.05 });
       // a curtain on a rail between this bed and the next, half drawn

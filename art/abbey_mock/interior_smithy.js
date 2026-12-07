@@ -105,15 +105,44 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     // ---- the arms on the right wall: swords upright in their rack, spears, round shields hung above
     unit(b, [box(RX - 0.45, RX - 0.05, 0.6, 0.68, 4.6, 6.6, wood, {}), box(RX - 0.45, RX - 0.05, 0, 0.12, 4.6, 6.6, wood, {})], [], { bias: 0.5 });
     items.push({ d: dist([RX - 0.25, 1.0, 5.6]), draw: () => { let s = ''; const r = rng(55);
-      for (let k = 0; k < 8; k++) { const z = 4.75 + k * 0.24, x = RX - 0.22, tipY = 0.1, hilt = 1.05 + r() * 0.15, pw = pm([x, 0.6, z]), blade = k % 4 === 3;
-        if (blade) { s += line3([x, 0.05, z], [x, 1.9 + r() * 0.3, z], 0.03 * pw, '#5a3e26'); const hd = P([x, 2.0, z]); if (hd) s += `<path d="M${f1(hd[0])} ${f1(hd[1] - 0.18 * pw)} L${f1(hd[0] + 0.05 * pw)} ${f1(hd[1])} L${f1(hd[0] - 0.05 * pw)} ${f1(hd[1])} Z" fill="#8a8a94" stroke="${INK}" stroke-width="1"/>`; continue; }   // a spear
-        s += line3([x, tipY, z], [x, hilt, z], 0.05 * pw + 2, INK) + line3([x, tipY, z], [x, hilt, z], 0.05 * pw, mix('#8a8e98', '#c8ccd8', r() * 0.5)) + line3([x, tipY + 0.05, z], [x, hilt - 0.05, z], 0.01 * pw, '#e8ecf4', 0.6);
-        s += line3([x, hilt, z - 0.1], [x, hilt, z + 0.1], 0.03 * pw, '#4a4a54') + line3([x, hilt, z], [x, hilt + 0.2, z], 0.035 * pw, '#3a2418');
-        const pom = P([x, hilt + 0.22, z]); if (pom) s += `<circle cx="${f1(pom[0])}" cy="${f1(pom[1])}" r="${f1(0.025 * pw)}" fill="#8a7a4a" stroke="${INK}" stroke-width="0.8"/>`; }
-      for (const [z, y, col] of [[5.0, 2.55, '#7a2a22'], [5.85, 2.6, '#2e4a6a'], [6.6, 2.5, '#5a5a3a']]) { const pts = Array.from({ length: 20 }, (_, k) => { const a = k / 20 * Math.PI * 2; return P([RX - 0.06, y + Math.sin(a) * 0.36, z + Math.cos(a) * 0.36]); }); if (pts.some(p => !p)) continue;
-        const d = 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L') + ' Z', c = P([RX - 0.08, y, z]), pw = pm([RX, y, z]);
-        s += `<path d="${d}" fill="${col}" stroke="${INK}" stroke-width="2"/><path d="${d}" fill="url(#mottle)" opacity="0.5"/>` + line3([RX - 0.07, y - 0.36, z], [RX - 0.07, y + 0.36, z], 0.02 * pw, '#d8c8a0', 0.7);
-        s += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.05 * pw)}" ry="${f1(0.09 * pw)}" fill="#6a6a74" stroke="${INK}" stroke-width="1.2"/>`; }
+      // (Cole, 2026-12-06: the arms read flat and plain) each sword a blade in two bevels with its fuller, tapering to the
+      // point, a crossguard with flared quillons, a leather grip bound in cord, a wheel pommel; each shield planked, its
+      // painted device, an iron rim studded round, a domed boss catching the forge light, its shadow on the wall
+      const poly = q => q.some(v => !v) ? '' : 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
+      for (let k = 0; k < 8; k++) { const z = 4.75 + k * 0.24, x = RX - 0.22, tipY = 0.1, hilt = 1.05 + r() * 0.15, pw = pm([x, 0.6, z]), spear = k % 4 === 3;
+        if (spear) { s += line3([x, 0.05, z], [x, 1.9 + r() * 0.3, z], 0.035 * pw + 2, INK) + line3([x, 0.05, z], [x, 1.9 + r() * 0.3, z], 0.035 * pw, '#6a4a2e');
+          const hd = [[x, 2.0, z - 0.035], [x, 2.06, z - 0.05], [x, 2.32, z], [x, 2.06, z + 0.05], [x, 2.0, z + 0.035]].map(P); s += `<path d="${poly(hd)}" fill="#9a9ea8" stroke="${INK}" stroke-width="1.2"/>` + line3([x, 2.02, z], [x, 2.28, z], 0.008 * pw, '#d8dce4', 0.8); continue; }
+        const bw = 0.026 + r() * 0.006, steel = mix('#9aa0ac', '#c8ccd8', r() * 0.4);
+        const L = [[x, tipY, z], [x, tipY + 0.1, z - bw], [x, hilt, z - bw * 1.1], [x, hilt, z]].map(P), Rr = [[x, tipY, z], [x, tipY + 0.1, z + bw], [x, hilt, z + bw * 1.1], [x, hilt, z]].map(P);
+        s += `<path d="${poly([...L, ...Rr.slice(1, 3).reverse()])}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+        s += `<path d="${poly(L)}" fill="${mix(steel, '#ffffff', 0.25)}"/><path d="${poly(Rr)}" fill="${mix(steel, '#1a1c22', 0.35)}"/>`;
+        s += line3([x, tipY + 0.16, z], [x, hilt - 0.03, z], Math.max(0.8, 0.008 * pw), '#3a3e48', 0.7);
+        const cg = [[x, hilt, z - 0.1], [x, hilt + 0.012, z - 0.115], [x, hilt + 0.042, z - 0.11], [x, hilt + 0.035, z], [x, hilt + 0.042, z + 0.11], [x, hilt + 0.012, z + 0.115], [x, hilt, z + 0.1], [x, hilt - 0.01, z]].map(P);
+        s += `<path d="${poly(cg)}" fill="#4a4a54" stroke="${INK}" stroke-width="1.3"/>`;
+        const gp = [[x, hilt + 0.035, z - 0.016], [x, hilt + 0.2, z - 0.014], [x, hilt + 0.2, z + 0.014], [x, hilt + 0.035, z + 0.016]].map(P);
+        s += `<path d="${poly(gp)}" fill="${['#4a2e1a', '#3a2418', '#5a3a22'][k % 3]}" stroke="${INK}" stroke-width="1.1"/>`;
+        for (let w2 = 0; w2 < 5; w2++) s += line3([x, hilt + 0.05 + w2 * 0.03, z - 0.016], [x, hilt + 0.065 + w2 * 0.03, z + 0.016], Math.max(0.6, 0.004 * pw), '#1a100a', 0.7);
+        const pom = P([x, hilt + 0.23, z]); if (pom) s += `<ellipse cx="${f1(pom[0])}" cy="${f1(pom[1])}" rx="${f1(0.028 * pw)}" ry="${f1(0.032 * pw)}" fill="#6a5a3a" stroke="${INK}" stroke-width="1.1"/><ellipse cx="${f1(pom[0] - 0.008 * pw)}" cy="${f1(pom[1] - 0.01 * pw)}" rx="${f1(0.009 * pw)}" ry="${f1(0.009 * pw)}" fill="#c8b070" opacity="0.8"/>`; }
+      const DEV = ['cross', 'chevron', 'quarter'];
+      for (const [z, y, col, col2, i2] of [[5.0, 2.55, '#7a2a22', '#d8c8a0', 0], [5.85, 2.6, '#2e4a6a', '#c8a050', 1], [6.6, 2.5, '#5a5a3a', '#7a2a22', 2]]) {
+        const C = (rr, a, xx = RX - 0.06) => P([xx, y + Math.sin(a) * rr, z + Math.cos(a) * rr]), ring = (rr, xx) => Array.from({ length: 36 }, (_, k) => C(rr, k / 36 * Math.PI * 2, xx));
+        const out = ring(0.36), inn = ring(0.32), sh = ring(0.37, RX - 0.01).map(v => v && [v[0] + 3, v[1] + 5]); if ([...out, ...inn].some(v => !v)) continue;
+        const pw = pm([RX, y, z]), c = P([RX - 0.08, y, z]), xs = out.map(v => v[0]), ys = out.map(v => v[1]);
+        if (!sh.some(v => !v)) s += `<g filter="${K.blur(3)}"><path d="${poly(sh)}" fill="#05040a" opacity="0.5"/></g>`;
+        // the face: the device painted on the planks
+        s += `<path d="${poly(out)}" fill="${col}" stroke="${INK}" stroke-width="2"/>`;
+        const dev = DEV[i2];
+        const D = (dy, dz) => P([RX - 0.065, y + dy, z + dz]);
+        if (dev === 'cross') s += `<path d="${poly([D(-0.32, -0.045), D(-0.32, 0.045), D(-0.045, 0.045), D(-0.045, 0.32), D(0.045, 0.32), D(0.045, 0.045), D(0.32, 0.045), D(0.32, -0.045), D(0.045, -0.045), D(0.045, -0.32), D(-0.045, -0.32), D(-0.045, -0.045)].map((v, n) => v))}" fill="${col2}" opacity="0.92"/>`;
+        if (dev === 'chevron') s += `<path d="${poly([D(-0.24, -0.22), D(0.1, 0), D(-0.24, 0.22), D(-0.13, 0.27), D(0.22, 0), D(-0.13, -0.27)])}" fill="${col2}" opacity="0.92"/>`;
+        if (dev === 'quarter') { for (const q0 of [0, Math.PI]) { const seg = [c, ...Array.from({ length: 10 }, (_, k) => C(0.32, q0 + k / 9 * Math.PI / 2))]; s += `<path d="${poly(seg)}" fill="${col2}" opacity="0.9"/>`; } }
+        for (let k = 0; k < 7; k++) { const zz = z - 0.3 + k * 0.1; s += line3([RX - 0.061, y - Math.sqrt(Math.max(0, 0.32 * 0.32 - (zz - z) ** 2)), zz], [RX - 0.061, y + Math.sqrt(Math.max(0, 0.32 * 0.32 - (zz - z) ** 2)), zz], 0.9, '#14100c', 0.35); }
+        s += `<path d="${poly(out)}" fill="url(#mottle)" opacity="0.45"/><path d="${poly(out)}" fill="${rad(c[0] - 0.12 * pw, c[1] - 0.15 * pw, 0.5 * pw, [[0, '#ffe0b0', 0.22], [0.6, '#ffe0b0', 0], [1, '#05040a', 0.35]])}"/>`;
+        // the iron rim and its studs
+        s += `<path d="${poly(out)} ${poly(inn.slice().reverse())}" fill="#4a4a54" fill-rule="evenodd" stroke="${INK}" stroke-width="1.2"/>`;
+        for (let k = 0; k < 12; k++) { const st = C(0.34, k / 12 * Math.PI * 2); if (st) s += `<circle cx="${f1(st[0])}" cy="${f1(st[1])}" r="${f1(Math.max(1, 0.012 * pw))}" fill="#9a9ea8" stroke="${INK}" stroke-width="0.6"/>`; }
+        // the boss: a dome, lit on its upper side
+        s += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.07 * pw)}" ry="${f1(0.11 * pw)}" fill="${rad(c[0] - 0.02 * pw, c[1] - 0.04 * pw, 0.1 * pw, [[0, '#d8dce4'], [0.5, '#6a6e78'], [1, '#2a2c34']])}" stroke="${INK}" stroke-width="1.4"/>`; }
       return s; } });
     // ---- the rune bench under the window: a scarred bench, chisels, and the carved stones, their cuts faintly alight
     unit(b, [box(1.5, 3.3, 0.82, 0.9, RZ - 0.75, RZ - 0.05, wood, { top: [x => { let s = ''; const r = rng(4); for (let k = 0; k < 14; k++) { const u = x.umin + r() * (x.umax - x.umin), v = r() * x.vmax; s += x.line(u, v, u + 0.15, v + (r() - 0.5) * 0.1, 0.002, x.lw * 0.5, '#2a1a10', 0.7); } return s; }] }),
@@ -142,9 +171,28 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     const shoe = (p3, sz, col = '#4a4a54', ang = 0) => { const p = P(p3); if (!p) return ''; const r2 = sz * pm(p3); return `<path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" transform="rotate(${ang} ${f1(p[0])} ${f1(p[1])})" fill="none" stroke="${INK}" stroke-width="${f1(r2 * 0.5 + 1.6)}"/><path d="M${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.7)} A${f1(r2)} ${f1(r2 * 1.1)} 0 1 1 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.7)}" transform="rotate(${ang} ${f1(p[0])} ${f1(p[1])})" fill="none" stroke="${col}" stroke-width="${f1(r2 * 0.5)}"/>`; };
     const chain = (a3, b3, w) => { const A = P(a3), B = P(b3); if (!A || !B) return ''; const L = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(3, Math.round(L / (w * 3))); let o = '';
       for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t + Math.sin(t * Math.PI) * L * 0.04; o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(k % 2 ? w * 0.35 : w * 0.9)}" ry="${f1(w * 1.6)}" fill="none" stroke="#2a2a32" stroke-width="${f1(Math.max(1, w * 0.5))}"/>`; } return o; };
-    // horseshoes on nails along the back wall over the rune bench, rows of them, a few still bright from the file
-    items.push({ d: dist([2.4, 1.9, RZ]) - 0.05, draw: () => { let o = ''; const r = rng(123);
-      for (let row = 0; row < 3; row++) for (let k = 0; k < 9; k++) { const x = 1.45 + k * 0.21 + (row % 2) * 0.1, y = 2.55 - row * 0.3; if (r() < 0.12) continue; o += shoe([x, y, RZ - 0.03], 0.075, r() < 0.15 ? '#8a8a94' : mix('#3a3a44', '#5a4a3a', r()), (r() - 0.5) * 16); }
+    // over the rune bench (Cole, 2026-12-06: rows of little iron C's read as nothing): a peg rail of the smith's finished
+    // work hung for collection: horseshoes (heels, nail holes), strap hinges, a sickle, a door latch, a ring of keys
+    unit(b, [box(1.4, 3.4, 2.38, 2.48, RZ - 0.06, RZ - 0.01, wood, {})], [], { bias: 0.2 });
+    items.push({ d: dist([2.4, 1.9, RZ]) - 0.05, draw: () => { let o = ''; const pw = pm([2.4, 2.2, RZ]);
+      const peg = (x) => { const p = P([x, 2.43, RZ - 0.07]); return p ? `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.018 * pw)}" fill="#3a2418" stroke="${INK}" stroke-width="1"/>` : ''; };
+      const hs = (x, col) => { const p = P([x, 2.27, RZ - 0.05]); if (!p) return ''; const r2 = 0.075 * pw, t = 0.028 * pw;
+        let s2 = `<path d="M${f1(p[0] - r2)} ${f1(p[1] - r2 * 0.95)} L${f1(p[0] - r2)} ${f1(p[1] + r2 * 0.1)} A${f1(r2)} ${f1(r2)} 0 0 0 ${f1(p[0] + r2)} ${f1(p[1] + r2 * 0.1)} L${f1(p[0] + r2)} ${f1(p[1] - r2 * 0.95)} L${f1(p[0] + r2 - t)} ${f1(p[1] - r2 * 0.95)} L${f1(p[0] + r2 - t)} ${f1(p[1] + r2 * 0.1)} A${f1(r2 - t)} ${f1(r2 - t)} 0 0 1 ${f1(p[0] - r2 + t)} ${f1(p[1] + r2 * 0.1)} L${f1(p[0] - r2 + t)} ${f1(p[1] - r2 * 0.95)} Z" fill="${col}" stroke="${INK}" stroke-width="1.2"/>`;
+        for (const a of [0.5, 1.1, 2.0, 2.6]) s2 += `<circle cx="${f1(p[0] + Math.cos(a) * (r2 - t / 2))}" cy="${f1(p[1] + r2 * 0.1 + Math.sin(a) * (r2 - t / 2))}" r="${f1(Math.max(0.6, t * 0.18))}" fill="#14100c"/>`;
+        return s2 + `<path d="M${f1(p[0] - r2 + t / 2)} ${f1(p[1] - r2 * 0.95)} L${f1(p[0] - r2 * 0.2)} ${f1(p[1] - r2 * 2.0)}" stroke="#2a2a30" stroke-width="1.2"/>`; };
+      const hinge = (x) => { const a = P([x, 2.4, RZ - 0.05]), c = P([x, 1.98, RZ - 0.05]); if (!a || !c) return ''; const w2 = 0.028 * pw;
+        let s2 = `<path d="M${f1(a[0] - w2 * 0.8)} ${f1(a[1])} L${f1(a[0] + w2 * 0.8)} ${f1(a[1])} L${f1(c[0] + w2 * 0.4)} ${f1(c[1] - w2)} Q${f1(c[0])} ${f1(c[1] + w2 * 1.6)} ${f1(c[0] - w2 * 0.4)} ${f1(c[1] - w2)} Z" fill="#3e3e48" stroke="${INK}" stroke-width="1.1"/>`;
+        for (let k = 0; k < 3; k++) s2 += `<circle cx="${f1(a[0] + (c[0] - a[0]) * (0.25 + k * 0.25))}" cy="${f1(a[1] + (c[1] - a[1]) * (0.25 + k * 0.25))}" r="${f1(Math.max(0.6, w2 * 0.2))}" fill="#14100c"/>`;
+        return s2 + `<circle cx="${f1(a[0])}" cy="${f1(a[1] - w2 * 0.6)}" r="${f1(w2 * 0.7)}" fill="none" stroke="#2a2a30" stroke-width="${f1(w2 * 0.4)}"/>`; };
+      const sickle = (x) => { const p = P([x, 2.1, RZ - 0.05]); if (!p) return ''; const r2 = 0.16 * pw;
+        return `<path d="M${f1(p[0] - r2 * 0.1)} ${f1(p[1] + r2 * 0.2)} A${f1(r2)} ${f1(r2)} 0 1 1 ${f1(p[0] + r2 * 0.9)} ${f1(p[1] - r2 * 0.7)} A${f1(r2 * 0.8)} ${f1(r2 * 0.75)} 0 1 0 ${f1(p[0] + r2 * 0.1)} ${f1(p[1] + r2 * 0.25)} Z" fill="#8a8e98" stroke="${INK}" stroke-width="1.2"/>` + line3([x, 2.1, RZ - 0.05], [x + 0.02, 1.88, RZ - 0.05], 0.035 * pw, '#6a4a2e'); };
+      const keys = (x) => { const p = P([x, 2.25, RZ - 0.05]); if (!p) return ''; const r2 = 0.045 * pw; let s2 = `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r2)}" fill="none" stroke="#4a4a54" stroke-width="${f1(r2 * 0.25)}"/>`;
+        for (let k = 0; k < 4; k++) { const a = Math.PI / 2 + (k - 1.5) * 0.35, k0 = [p[0] + Math.cos(a) * r2, p[1] + Math.sin(a) * r2], k1 = [k0[0] + Math.cos(a) * r2 * 2.2, k0[1] + Math.sin(a) * r2 * 2.2]; s2 += `<path d="M${f1(k0[0])} ${f1(k0[1])} L${f1(k1[0])} ${f1(k1[1])}" stroke="#5a5a64" stroke-width="${f1(r2 * 0.3)}"/><rect x="${f1(k1[0] - r2 * 0.2)}" y="${f1(k1[1] - r2 * 0.1)}" width="${f1(r2 * 0.45)}" height="${f1(r2 * 0.35)}" fill="#5a5a64"/>`; }
+        return s2; };
+      const latch = (x) => { const p = P([x, 2.2, RZ - 0.05]); if (!p) return ''; const w2 = 0.2 * pw; return `<path d="M${f1(p[0] - w2 * 0.5)} ${f1(p[1])} L${f1(p[0] + w2 * 0.5)} ${f1(p[1])}" stroke="${INK}" stroke-width="${f1(w2 * 0.12 + 2)}" stroke-linecap="round"/><path d="M${f1(p[0] - w2 * 0.5)} ${f1(p[1])} L${f1(p[0] + w2 * 0.5)} ${f1(p[1])}" stroke="#4a4a54" stroke-width="${f1(w2 * 0.12)}" stroke-linecap="round"/><path d="M${f1(p[0] + w2 * 0.45)} ${f1(p[1])} q${f1(w2 * 0.1)} ${f1(w2 * 0.2)} ${f1(-w2 * 0.05)} ${f1(w2 * 0.3)}" stroke="#4a4a54" stroke-width="${f1(w2 * 0.1)}" fill="none"/>`; };
+      const items2 = [[1.55, 'hs'], [1.75, 'hs'], [1.97, 'hinge'], [2.2, 'sickle'], [2.5, 'hs'], [2.7, 'keys'], [2.92, 'latch'], [3.2, 'hinge']];
+      for (const [x, kind] of items2) { o += peg(kind === 'hs' ? x - 0.015 : x);
+        o += kind === 'hs' ? hs(x, x === 2.5 ? '#8a8e98' : '#4a4a54') : kind === 'hinge' ? hinge(x) : kind === 'sickle' ? sickle(x) : kind === 'keys' ? keys(x) : latch(x); }
       return o; } });
     // a tool board on the back wall left of the hood: punches, files, a rasp, a set of swages, each on its pegs
     unit(b, [box(-3.45, -2.5, 1.35, 2.55, RZ - 0.04, RZ, M('#4a3422'), { front: [x => { let o = ''; const r = rng(7);
@@ -155,19 +203,27 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     items.push({ d: dist([0.8, 2.8, 4.2]) - 0.1, draw: () => { let o = ''; const w = 0.012 * pm([0.8, 2.8, 4.2]);
       o += chain([1.2, RH - 0.3, 4.2], [1.25, 2.3, 4.2], w) + chain([-0.9, RH - 0.3, 6.2], [-0.85, 2.6, 6.2], w * 0.8) + chain([2.4, RH - 0.3, 6.2], [2.4, 2.2, 6.2], w * 0.8);
       const hk = P([1.25, 2.27, 4.2]); if (hk) o += `<path d="M${f1(hk[0])} ${f1(hk[1])} q${f1(w * 2)} ${f1(w * 3)} 0 ${f1(w * 5)} q${f1(-w * 2)} 0 ${f1(-w * 2)} ${f1(-w * 2)}" fill="none" stroke="#2a2a32" stroke-width="${f1(w * 0.9)}"/>`;
-      for (const [x, z] of [[2.4, 6.2], [-0.85, 6.2]]) { for (let k = 0; k < 4; k++) o += shoe([x + (k - 1.5) * 0.08, 2.15 - (k % 2) * 0.06, z], 0.05, '#3e3e48', (k - 1.5) * 12); }
+      // (Cole, 2026-12-06: these read as little iron C's) a bunch of tongs hung by their reins from each chain's hook:
+      // long handles fanning down, the jaws at the bottom
+      for (const [x, z] of [[2.4, 6.2], [-0.85, 6.2]]) for (let k = 0; k < 3; k++) { const dx = (k - 1) * 0.07, top = [x, 2.2, z], j0 = [x + dx - 0.03, 1.62, z], j1 = [x + dx + 0.03, 1.62, z], piv = [x + dx, 1.72, z];
+        o += line3(top, piv, 0.012 * pm(top) + 1.5, INK) + line3(top, piv, 0.012 * pm(top), '#3e3e48') + line3([x + 0.01, 2.2, z], piv, 0.012 * pm(top), '#34343c');
+        o += line3(piv, j0, 0.016 * pm(piv) + 1.5, INK) + line3(piv, j0, 0.016 * pm(piv), '#3e3e48') + line3(piv, j1, 0.016 * pm(piv) + 1.5, INK) + line3(piv, j1, 0.016 * pm(piv), '#3e3e48');
+        const pv = P(piv); if (pv) o += `<circle cx="${f1(pv[0])}" cy="${f1(pv[1])}" r="${f1(Math.max(1, 0.012 * pm(piv)))}" fill="#6a6a74"/>`; }
       return o; } });
     // a grindstone in the front left: a thick sandstone wheel on an iron axle running across the room, so we see its
     // face foreshortened and its rim as a band; two bearing posts, a trestle of four legs, the water trough it dips in,
     // the crank on our side with its worn handle, a soft shadow under it on the flags
-    { const gx = -1.75, gz = 4.75, R0 = 0.36, th = 0.15, cy = 0.74, near = Math.sign(camW[0] - gx) || 1;
+    { const gx = -1.75, gz = 4.75, R0 = 0.36, th = 0.15, cy = 1.04, near = Math.sign(camW[0] - gx) || 1;
       const leg = (x0, z0) => box(x0 - 0.04, x0 + 0.04, 0, 0.5, z0 - 0.04, z0 + 0.04, wood, {});
       unit(b, [leg(gx - 0.3, gz - 0.42), leg(gx + 0.3, gz - 0.42), leg(gx - 0.3, gz + 0.42), leg(gx + 0.3, gz + 0.42),
         box(gx - 0.34, gx + 0.34, 0.5, 0.58, gz - 0.48, gz + 0.48, wood, { top: [x => x.line(x.umin, 0.2, x.umax, 0.22, 0.003, x.lw * 0.6, '#1a120a', 0.6)] }),
         box(gx - 0.12, gx + 0.12, 0.58, 0.8, gz - 0.44, gz + 0.44, M('#3e2a1a'), { top: [x => { const q = x.proj([[x.umin + 0.03, 0.03], [x.umax - 0.03, 0.03], [x.umax - 0.03, x.vmax - 0.03], [x.umin + 0.03, x.vmax - 0.03]], 0.01); return q ? `<path d="${T.P2(q)}" fill="#1a2430"/><path d="${T.P2(q)}" fill="url(#mottle)" opacity="0.5"/>` : ''; }] })], [], { bias: 0.4 });
       // the bearing posts either side of the wheel, the far one first
-      const post = xp => box(xp - 0.035, xp + 0.035, 0.58, cy + 0.06, gz - 0.045, gz + 0.045, wood, {});
-      unit(b, [post(gx - near * (th / 2 + 0.1))], [], { c: [gx - near * 0.3, cy, gz], bias: 0.3 });
+      // (Cole, 2026-12-06: the wheel didn't read as resting in its holder; it also ran through the trestle) the wheel stands
+      // over the trough with its foot in the water (axle 1.04 m); stout bearing posts up to the axle, each capped
+      // with a bearing block the axle lies in; the trough's near wall drawn over the wheel's foot, so it dips into the water
+      const post = xp => [box(xp - 0.05, xp + 0.05, 0.58, cy + 0.05, gz - 0.06, gz + 0.06, wood, {}), box(xp - 0.065, xp + 0.065, cy - 0.06, cy + 0.08, gz - 0.09, gz + 0.09, M('#3e2a1a'), { top: [x => x.line(x.umin, 0.07, x.umax, 0.07, 0.003, x.lw, '#14100c', 0.7)] })];
+      unit(b, post(gx - near * (th / 2 + 0.1)), [], { c: [gx - near * 0.3, cy, gz], bias: 0.3 });
       items.push({ d: dist([gx, 0.01, gz]) + 0.6, draw: () => { const c = P([gx, 0.005, gz]), pw = pm([gx, 0, gz]); return c ? `<g filter="${K.blur(4)}"><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.5 * pw)}" ry="${f1(0.16 * pw)}" fill="#05040a" opacity="0.55"/></g>` : ''; } });
       items.push({ d: dist([gx, cy, gz]) - 0.05, draw: () => {
         const ring = (xx, r) => Array.from({ length: 40 }, (_, k) => { const a = k / 40 * Math.PI * 2; return P([xx, cy + Math.sin(a) * r, gz + Math.cos(a) * r]); });
@@ -194,7 +250,11 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
         o += line3(ax1, ck, 0.03 * pw + 2, INK) + line3(ax1, ck, 0.03 * pw, '#3a3a44') + line3(ck, hd, 0.05 * pw + 2, INK) + line3(ck, hd, 0.05 * pw, '#7a5a38') + line3(ck, hd, 0.015 * pw, '#b89868', 0.7);
         return o; } });
       // the near bearing post over the wheel's edge, then sparks thrown off it where a blade was last ground
-      unit(b, [post(gx + near * (th / 2 + 0.1))], [], { c: [gx + near * 0.3, cy, gz], bias: -0.3 });
+      unit(b, post(gx + near * (th / 2 + 0.1)), [], { c: [gx + near * 0.3, cy, gz], bias: -0.3 });
+      // the trough's near wall and rim, in front of the wheel's lower edge: the stone runs in the water
+      items.push({ d: dist([gx, cy, gz]) - 0.1, draw: () => { const xn = gx + near * 0.12, q = [[xn, 0.58, gz - 0.44], [xn, 0.58, gz + 0.44], [xn, 0.8, gz + 0.44], [xn, 0.8, gz - 0.44]].map(P); if (q.some(v => !v)) return '';
+        const ys = q.map(v => v[1]), d2 = 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z', wl = [[xn - near * 0.01, 0.76, gz - 0.42], [xn - near * 0.01, 0.76, gz + 0.42]].map(P);
+        return `<path d="${d2}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#5a4028'], [1, '#2a1c10']])}" stroke="${INK}" stroke-width="1.6"/><path d="${d2}" fill="url(#mottle)" opacity="0.5"/>` + line3([xn, 0.8, gz - 0.44], [xn, 0.8, gz + 0.44], 0.03 * pm([xn, 0.8, gz]), '#7a5a38') + (wl.some(v => !v) ? '' : `<path d="M${f1(wl[0][0])} ${f1(wl[0][1])} L${f1(wl[1][0])} ${f1(wl[1][1])}" stroke="#4a6a7a" stroke-width="1.2" opacity="0.6"/>`); } });
     }
     // an armour stand by the arms wall: a mail shirt on its cross, a helm with its nasal on top, a coif hanging
     { const ax = 2.75, az = 5.85;
@@ -204,7 +264,18 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
         let o = `<path d="${d}" fill="${lin(x0, y0, x1, y1, [[0, '#7a808c'], [0.55, '#4a4e58'], [1, '#2a2c34']])}"/><path d="${d}" fill="${ptn('smail')}" opacity="0.85"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
         for (const t of [0.35, 0.6, 0.8]) o += `<path d="M${f1(x0 + (x1 - x0) * 0.22)} ${f1(y0 + (y1 - y0) * t)} Q${f1((x0 + x1) / 2)} ${f1(y0 + (y1 - y0) * t + 6)} ${f1(x0 + (x1 - x0) * 0.78)} ${f1(y0 + (y1 - y0) * t)}" fill="none" stroke="#14100c" stroke-width="1.6" opacity="0.5"/>`;
         o += line3([ax - 0.3, 0.74, az - 0.07], [ax + 0.3, 0.74, az - 0.07], 0.02 * pm([ax, 1, az]), '#8a8a94', 0.8);
-        const h = P([ax, 1.86, az - 0.02]), hw = 0.15 * pm([ax, 1.86, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>`;
+        // (Cole, 2026-12-06: the armour read flat) the shirt's weight: shadow down its sides and under the arms, a belt
+        // with its buckle at the waist, sleeve folds, the hem's links catching the light, the cross-arm's ends through it
+        { const pwm = pm([ax, 1.1, az]);
+          o += `<path d="${d}" fill="${lin(x0, 0, x1, 0, [[0, '#05040a', 0.45], [0.25, '#05040a', 0], [0.7, '#05040a', 0], [1, '#05040a', 0.5]])}"/>`;
+          for (const sx of [-1, 1]) { o += line3([ax + sx * 0.3, 1.25, az - 0.07], [ax + sx * 0.4, 1.2, az - 0.07], 0.012 * pwm, '#14100c', 0.6) + line3([ax + sx * 0.33, 1.4, az - 0.07], [ax + sx * 0.44, 1.3, az - 0.07], 0.01 * pwm, '#14100c', 0.5); }
+          o += line3([ax - 0.3, 0.98, az - 0.075], [ax + 0.3, 0.98, az - 0.075], 0.045 * pwm + 2, INK) + line3([ax - 0.3, 0.98, az - 0.075], [ax + 0.3, 0.98, az - 0.075], 0.045 * pwm, '#4a2e1a');
+          const bk = P([ax + 0.04, 0.98, az - 0.08]); if (bk) o += `<rect x="${f1(bk[0] - 0.03 * pwm)}" y="${f1(bk[1] - 0.03 * pwm)}" width="${f1(0.06 * pwm)}" height="${f1(0.06 * pwm)}" fill="none" stroke="#c8a050" stroke-width="${f1(0.012 * pwm)}"/>`;
+          for (let k = 0; k < 9; k++) { const hp = P([ax - 0.28 + k * 0.07, 0.69 + (k % 2) * 0.015, az - 0.07]); if (hp) o += `<circle cx="${f1(hp[0])}" cy="${f1(hp[1])}" r="${f1(0.012 * pwm)}" fill="none" stroke="#c8ccd8" stroke-width="0.8" opacity="0.6"/>`; } }
+        const h = P([ax, 1.86, az - 0.02]), hw = 0.15 * pm([ax, 1.86, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>` +
+          `<path d="M${f1(h[0])} ${f1(h[1] - hw * 1.22)} L${f1(h[0])} ${f1(h[1] + hw * 0.1)} M${f1(h[0] - hw * 0.72)} ${f1(h[1] - hw * 0.8)} Q${f1(h[0] - hw * 0.4)} ${f1(h[1] - hw * 0.3)} ${f1(h[0] - hw * 0.55)} ${f1(h[1] + hw * 0.1)} M${f1(h[0] + hw * 0.72)} ${f1(h[1] - hw * 0.8)} Q${f1(h[0] + hw * 0.4)} ${f1(h[1] - hw * 0.3)} ${f1(h[0] + hw * 0.55)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.09)}" fill="none"/>` +
+          [-0.75, -0.35, 0.35, 0.75].map(t => `<circle cx="${f1(h[0] + t * hw)}" cy="${f1(h[1] + hw * 0.1)}" r="${f1(hw * 0.05)}" fill="#e8d8a0"/>`).join('') +
+          `<path d="M${f1(h[0] + hw * 0.25)} ${f1(h[1] - hw * 1.1)} Q${f1(h[0] + hw * 0.85)} ${f1(h[1] - hw * 0.9)} ${f1(h[0] + hw * 0.95)} ${f1(h[1] + hw * 0.3)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} L${f1(h[0] + hw * 0.6)} ${f1(h[1] + hw * 0.45)} Z" fill="#05040a" opacity="0.35"/>`;
         return o; } }); }
     // on the floor: a slack bucket, a coal shovel and a poker leaning on the hearth, offcuts, dropped shoes, a coil of chain
     sprite('basket', [-1.05, 0, 3.05], 6, 1);

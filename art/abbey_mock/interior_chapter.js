@@ -105,11 +105,13 @@ const R = Room({ seed: 5151, FL: 700, RX: CZ, RZ: 2 * CZ, RH: H, cam: { x: 1.15,
       for (let k = 0; k < 16; k++) { const a = (k + 0.5) / 16 * Math.PI * 2; if (!toCam(a)) continue; o += line3([lo[k][0] * 1.05, 3.64, CZ + (lo[k][2] - CZ) * 1.05], [lo[k + 1][0] * 1.05, 3.64, CZ + (lo[k + 1][2] - CZ) * 1.05], Math.max(2, 0.06 * pm([0, 3.6, CZ])), '#b8b098') + line3(hi[k], hi[k + 1], Math.max(2, 0.07 * pm([0, 3.9, CZ])), '#d8d0b8'); }
       return o; } });
     // the hoop of candles round it, on iron brackets from the shaft
-    items.push({ d: dist([0, HOOP[1], CZ]) - 0.6, draw: () => { let o = glow(HOOP, 3.0, '#ffc070', 0.3); const R0 = 0.85, ring = []; for (let k = 0; k <= 32; k++) { const a = k / 32 * Math.PI * 2; ring.push([Math.cos(a) * R0, HOOP[1], CZ + Math.sin(a) * R0]); }
+    // (Cole, 2026-12-06: the whole hoop showed in front of the column) its far half is its own item, behind the shaft
+    { const R0 = 0.85, ring = []; for (let k = 0; k <= 32; k++) { const a = k / 32 * Math.PI * 2; ring.push([Math.cos(a) * R0, HOOP[1], CZ + Math.sin(a) * R0]); }
       const half = far => { let s = ''; for (let k = 0; k < 32; k++) { const a = (k + 0.5) / 32 * Math.PI * 2; if ((Math.sin(a) > 0) !== far) continue; s += line3(ring[k], ring[k + 1], 0.04 * pm(ring[k]) + 2, INK) + line3(ring[k], ring[k + 1], 0.04 * pm(ring[k]), far ? '#2a2a32' : '#4a4a54'); }
         for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4; if ((Math.sin(a) > 0) !== far) continue; s += line3([Math.cos(a) * 0.3, HOOP[1] + 0.25, CZ + Math.sin(a) * 0.3], [Math.cos(a) * R0, HOOP[1], CZ + Math.sin(a) * R0], 0.025 * pm(HOOP) + 1, '#2a2a32'); }
         for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 + 0.15; if ((Math.sin(a) > 0) !== far) continue; s += candle([Math.cos(a) * R0, HOOP[1] + 0.02, CZ + Math.sin(a) * R0], 0.16 + (k % 3) * 0.04); } return s; };
-      return o + half(true) + half(false); } });
+      items.push({ d: dist([0, HOOP[1], CZ + 0.6]) + 0.3, draw: () => half(true) });
+      items.push({ d: dist([0, HOOP[1], CZ - 0.6]) - 0.3, draw: () => glow(HOOP, 3.0, '#ffc070', 0.3) + half(false) }); }
 
     // ---- the Prior's seat under the east window: a step, the tall oak chair with a carved back and a canopy, a cushion,
     // a tall candle on its pricket either side

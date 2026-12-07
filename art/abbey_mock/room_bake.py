@@ -17,18 +17,19 @@ PARTY = os.path.join(HERE, "..", "party")
 OUT = os.path.join(ROOT, "assets/art/hub/rooms")
 OLD = os.path.join(ROOT, "assets/art/hub/int")
 SCALE = 1.2
+PIC = 2          # the picture's resolution over the stage's (shown at 1 / PIC)
 SCRIPT = {"almonry": "interior.js", "smithy": "interior_smithy.js", "cellarium": "interior_cellarium.js", "infirmarium": "interior_infirmarium.js",
           "guesthouse": "interior_guesthouse.js", "scriptorium": "interior_scriptorium.js", "sacristy": "interior_sacristy.js", "chapter": "interior_chapter.js", "church": "interior_church.js"}
 
 
-def render(room, mode, work, tag="keeper"):
+def render(room, mode, work, tag="keeper", scale=1):
     d = os.path.join(work, mode + "_" + tag)
     os.makedirs(d, exist_ok=True)
     env = dict(os.environ, ROOM_MODE=mode, ROOM_SCALE=str(SCALE), ROOM_MASK_TAG=tag)
     subprocess.run(["node", os.path.join(HERE, SCRIPT[room]), d, "0", "0"], check=True, env=env, cwd=HERE, stdout=subprocess.DEVNULL)
     svg = glob.glob(os.path.join(d, "*.svg"))[0]
     png = svg[:-4] + ".png"
-    subprocess.run(["node", "scenes/render.js", svg, png, "1"], check=True, cwd=PARTY, stdout=subprocess.DEVNULL)
+    subprocess.run(["node", "scenes/render.js", svg, png, str(scale)], check=True, cwd=PARTY, stdout=subprocess.DEVNULL)
     return Image.open(png).convert("RGB")
 
 
@@ -77,9 +78,10 @@ def bake(room):
     if room == "church":
         return bake_church()
     work = tempfile.mkdtemp(prefix="room_" + room + "_")
-    pic = render(room, "still", work)
+    # the picture at 2x (Cole, 2026-12-06: soft at 2560 x 1440; the game shows it at half size), the masks at 1x
+    pic = render(room, "still", work, scale=PIC)
     keeper = magenta(render(room, "mask", work))
-    W, H = pic.size
+    H, W = keeper.shape
     ox, oy = (W - 1600) / 2, (H - 1000) / 2
     d = os.path.join(OUT, room)
     os.makedirs(os.path.join(d, "hover"), exist_ok=True)
@@ -90,7 +92,7 @@ def bake(room):
     old = json.load(open(os.path.join(OLD, room, "room.json")))
     who = old["hotspots"]["keeper"]["label"]
     work_label = old["hotspots"][old["panel"]]["label"]
-    J = {"room": room, "still": "room.webp", "size": [W, H],
+    J = {"room": room, "still": "room.webp", "size": [W, H], "pic_scale": PIC,
          "hotspots": {"keeper": {"label": "%s  ·  %s" % (who, work_label), "poly": poly}},
          "panel": "keeper"}
     json.dump(J, open(os.path.join(d, "room.json"), "w"), indent=1)
@@ -102,15 +104,15 @@ def bake_church():
     and the crypt's its own mask, from which its click polygon, its hover rim and its filled shape (a sealed door is
     darkened with it), each cut to its own box so fifteen of them stay small (scripts/run_ui.gd show_hub)."""
     work = tempfile.mkdtemp(prefix="room_church_")
-    pic = render("church", "still", work)
-    W, H = pic.size
+    pic = render("church", "still", work, scale=PIC)
+    W, H = pic.size[0] // PIC, pic.size[1] // PIC
     ox, oy = (W - 1600) / 2, (H - 1000) / 2
     d = os.path.join(OUT, "church")
     for sub in ("hover", "fill"):
         os.makedirs(os.path.join(d, sub), exist_ok=True)
     # the doorways cut open: the picture is transparent where each world's vista shows through from behind
     opens = magenta(render("church", "mask", work, "opens"))
-    soft = np.asarray(Image.fromarray((opens * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+    soft = np.asarray(Image.fromarray((opens * 255).astype(np.uint8)).resize(pic.size, Image.BILINEAR).filter(ImageFilter.GaussianBlur(0.8 * PIC)), np.float32) / 255
     rgba = np.dstack([np.asarray(pic), ((1 - soft) * 255).astype(np.uint8)])
     Image.fromarray(rgba, "RGBA").save(os.path.join(d, "room.webp"), quality=94, method=6)
     story = json.load(open(os.path.join(ROOT, "data/story.json")))["order"]
@@ -139,7 +141,7 @@ def bake_church():
         if len(ox_):   # the doorway's box, for the vista behind it
             spots[tag]["open"] = [float(x0 + ox_.min() - ox - 1), float(y0 + oy_.min() - oy - 1), int(ox_.max() - ox_.min() + 3), int(oy_.max() - oy_.min() + 3)]
         print("  ", tag, int(m.sum()))
-    json.dump({"room": "church", "still": "room.webp", "size": [W, H], "spots": spots}, open(os.path.join(d, "room.json"), "w"), indent=1)
+    json.dump({"room": "church", "still": "room.webp", "size": [W, H], "pic_scale": PIC, "spots": spots}, open(os.path.join(d, "room.json"), "w"), indent=1)
     print("baked church", W, "x", H, len(spots), "spots")
 
 
