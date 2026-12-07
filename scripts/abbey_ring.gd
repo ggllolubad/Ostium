@@ -69,7 +69,12 @@ func _ready() -> void:
 	_mat.set_shader_parameter("mask_size", Vector2(mtex.get_width(), mtex.get_height()))
 	_mat.set_shader_parameter("pano_fl", float(meta.get("fl", FL)))
 	_mat.set_shader_parameter("pano_hz", float(meta.get("hz", 720.0)))
-	_mat.set_shader_parameter("pano_size", Vector2(tex.get_width(), tex.get_height()))
+	# the whole strip's size, not one half's: the shader finds which half holds a column from it, and a half's own
+	# width (strip / 2 + both pads) put the halves' joins a few columns out, a seam through the church and past the
+	# gatehouse (Cole, 2026-12-06)
+	var split: Dictionary = meta.get("split", {})
+	_mat.set_shader_parameter("pano_size", Vector2(float(meta.get("width", tex.get_width())), float(meta.get("height", tex.get_height()))))
+	_mat.set_shader_parameter("pano_pad", float(split.get("pad", 8)))
 	_mat.set_shader_parameter("fl", FL)
 	_rect.material = _mat
 	add_child(_rect)
