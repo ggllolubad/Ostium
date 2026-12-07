@@ -12265,9 +12265,10 @@
 "if": "moved"
 }
 ],
-"text": "Advance 1. Deal 4. If you have moved this round, deal 4 more and gain 1 Momentum.",
+"text": "Advance 1 (not from rank I). Deal 4. If you have moved this round, deal 4 more and gain 1 Momentum.",
 "cls": "duelist",
 "use": [
+1,
 2,
 3
 ],
@@ -12278,7 +12279,7 @@
 ],
 "art": "du_lunge",
 "up": {
-"text": "Advance 1. Deal 6. If you have moved this round, deal 4 more and gain 1 Momentum.",
+"text": "Advance 1 (not from rank I). Deal 6. If you have moved this round, deal 4 more and gain 1 Momentum.",
 "fx": [
 {
 "t": "advance",

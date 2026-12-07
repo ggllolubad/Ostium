@@ -111,7 +111,7 @@
   "calling_duelist": {"title": "The Duelist", "group": "Callings", "speaker": "abbot", "steps": [
    {"text": "{hero}, the Duelist, wins by acting twice in a row. A hero who acts twice in a row in the Ordo gains Momentum, at most 12; it fades by 1 each round.", "target": "unit:{hero_id}"},
    {"text": "Rapier (1 vigour) Marks a foe and gains 1 Momentum. Finishers spend all of it at once, so build it up and cash it on the foe that matters.", "target": "kitof:du_find_the_gap"},
-   {"text": "Lunge is played from ranks II and III: it steps forward a rank and strikes for 4, or 8 and 1 Momentum if the Duelist has moved this round (the Lunge's own step counts, and so does a Swap). Dodge cards make each stack avoid one hit."}
+   {"text": "Lunge steps forward a rank and strikes for 4, or 8 and 1 Momentum if the Duelist has moved this round (the Lunge's own step counts, and so does a Swap). From rank I there is nowhere to step: it strikes for 4, or 8 if a Swap or an earlier step has moved the Duelist. Dodge cards make each stack avoid one hit."}
   ]},
   "calling_elementalist": {"title": "The Elementalist", "group": "Callings", "speaker": "abbot", "steps": [
    {"text": "{hero}, the Elementalist, works in courses from the back ranks. Attuned cards lay whichever course {hero} is attuned to, shown under the hero; you chose the first one on the Prepare screen.", "target": "unit:{hero_id}"},
