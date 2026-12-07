@@ -53,7 +53,7 @@ def probe(room):
     cells.sort(key=lambda c: -c["w"])
     cells = cells[:MAX_LIGHTS]
     # how bright the room is as a whole sets how brightly its figures are lit (a dark crypt keeps its figures dim)
-    level = float(np.clip((mean / REF) ** 0.5, 0.45, 1.25))
+    level = float(np.clip((mean / REF) ** 0.3, 0.7, 1.2))   # (figures stay legible in the darkest rooms)
     tot = sum(c["w"] for c in cells) or 1.0
     lights = []
     for c in cells:
@@ -65,12 +65,12 @@ def probe(room):
     # light from overhead as well, in the room's own colour: an even room (snow, fog) has no cell brighter than its
     # average and would leave its figures lit by the ambient alone, darker than the room round them
     top = img[:H // 3].reshape(-1, 3).mean(0)
-    lights.append({"u": 0.5, "v": 0.02, "kind": "sky", "col": [round(float(v), 3) for v in top / max(float(top.max()), 1e-4)],
-                   "I": round(0.9 * level, 3), "range": 2400.0})
+    lights.append({"u": 0.5, "v": 0.02, "kind": "sky", "fill": True, "col": [round(float(v), 3) for v in top / max(float(top.max()), 1e-4)],
+                   "I": round(0.5 * level, 3), "range": 2400.0})
     amb = img.reshape(-1, 3).mean(0)
     amb = amb / max(float(amb.max()), 1e-4)
     amb = 0.5 * amb + 0.5 * np.array([0.82, 0.84, 0.9])
-    return {"room": room, "lights": lights, "ambient": {"col": [round(float(v), 3) for v in amb], "level": round(0.5 * level, 3)},
+    return {"room": room, "lights": lights, "ambient": {"col": [round(float(v), 3) for v in amb], "level": round(0.34 * level, 3)},
             "made_by": "tools/art/room_probe.py"}
 
 

@@ -22,6 +22,12 @@ uniform vec2 paint_dir = vec2(-0.664, -0.748);   // toward the painted light, sc
 uniform float baked = 0.4;                        // how strong the painted shading is taken to be
 // a relit rig (shaders/rig_lit.gdshader) is already lit by the scene, layer by layer: here it only gets its rim
 uniform bool relit = false;
+uniform float rim_relit = 0.1;
+// a relit figure's back light (Cole, 2026-12-07): the room's main light, set each frame by UiUnit (toward it, screen
+// axes; colour times how much of the room's light it is), edging the silhouette on that side
+uniform vec2 back_dir = vec2(0.0, -1.0);
+uniform vec3 back_col = vec3(0.0);
+uniform float back_w = 3.0;    // px
 
 varying vec2 world;
 
@@ -67,13 +73,22 @@ void fragment() {
 		float undo = mix(1.0 / B, 1.0, smoothstep(0.3, 0.95, agree));
 		L += light_col[i].rgb * att * lit * undo;
 		// rim: this pixel is on the silhouette's edge facing the light if the figure ends just beyond it
-		vec2 st = ld * SCREEN_PIXEL_SIZE * 1.1;
+		// (a relit figure's rim is wider: the lights in the painting stand behind it and edge it in their colour)
+		vec2 st = ld * SCREEN_PIXEL_SIZE * (relit ? 2.2 : 1.1);
 		float a1 = textureLod(screen_texture, SCREEN_UV + st, 0.0).a;
 		float a2 = textureLod(screen_texture, SCREEN_UV + st * 2.0, 0.0).a;
 		float edge = clamp(c.a - min(a1, a2) * 1.1, 0.0, 1.0);
 		rimc += light_col[i].rgb * min(att, 1.0) * edge;
 	}
 	vec3 Lc = unit_ambient * ambient_col.rgb + (L - unit_ambient * ambient_col.rgb) / (1.0 + (L - unit_ambient * ambient_col.rgb)) * 0.9;
-	vec3 outc = (relit ? lin : lin * Lc * 1.15) + rimc * rim * 0.16 * (0.5 + lin * 2.0);
+	vec3 outc = (relit ? lin : lin * Lc * 1.15) + rimc * rim * (relit ? rim_relit : 0.16) * (0.5 + lin * 2.0);
+	if (relit && dot(back_col, back_col) > 0.0) {
+		vec2 bd = normalize(back_dir) * SCREEN_PIXEL_SIZE;
+		float b1 = textureLod(screen_texture, SCREEN_UV + bd * back_w * 0.5, 0.0).a;
+		float b2 = textureLod(screen_texture, SCREEN_UV + bd * back_w, 0.0).a;
+		float b3 = textureLod(screen_texture, SCREEN_UV + bd * back_w * 1.6, 0.0).a;
+		float be = clamp(c.a - min(min(b1, b2), b3) * 1.05, 0.0, 1.0);
+		outc += back_col * be * (0.08 + lin * 1.4);
+	}
 	COLOR = vec4(to_srgb(outc), c.a);
 }

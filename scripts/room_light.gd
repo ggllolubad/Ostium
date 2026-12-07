@@ -17,7 +17,7 @@ static var active := false        # the current room has a lights file: only the
 const ROOMS_RELIT := false
 static var look := {"ambient": 0.42, "ambient_col": Color(0.78, 0.8, 0.88), "unit_ambient": 0.5, "side": 0.6, "rim": 1.1,
 	"glow": 1.0, "shadow": 0.62,
-	"soft": 0.6}   # how hard a relit figure's brightest light rolls off (shaders/rig_lit): less than 1 keeps the room's contrast
+	"soft": 0.35, "relief": 1.4, "back_k": 0.6, "tint": 0.6, "back_rim": 0.8}   # how hard a relit figure's brightest light rolls off (shaders/rig_lit): less than 1 keeps the room's contrast
 
 ## Places the room's lights on screen. `layer` is a room layer (any; they share the frame) so its transform maps the
 ## painting's coordinates to the canvas.
@@ -37,7 +37,8 @@ static func load_room(room: String, layer: Control) -> void:
 		for l in (d.get("lights", []) if d is Dictionary else []):
 			var p: Vector2 = xf * (Vector2(l.u, l.v) * layer.size)
 			var c: Array = l.col
-			lights.append({"pos": p, "range": float(l.range) * k, "col": Color(c[0], c[1], c[2]), "I": float(l.I), "kind": String(l.kind)})
+			lights.append({"pos": p, "range": float(l.range) * k, "col": Color(c[0], c[1], c[2]), "I": float(l.I), "kind": String(l.kind),
+				"fill": bool(l.get("fill", false))})
 	version += 1
 	refresh()
 
@@ -158,6 +159,8 @@ static func total_reach(at: Vector2) -> float:
 static func strongest(at: Vector2, n := 2) -> Array:
 	var all: Array = []
 	for l in lights:
+		if l.get("fill", false):   # the overhead fill casts no shadow and edges no figure
+			continue
 		var f := reach(l, at)
 		if f > 0.02:
 			all.append({"l": l, "f": f})

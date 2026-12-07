@@ -913,6 +913,15 @@ func _light_tick() -> void:
 	if shadow == null or not is_inside_tree():
 		return
 	shadow.visible = RoomLight.active
+	# the figure's views are made before the fight's room (and its lights) is set: take up the lit material when the
+	# room's lights arrive, drop it when they go
+	if RoomLight.active and body_mat == null and body != null:
+		body_mat = RoomLight.material(UNIT_SH)
+		body_mat.set_shader_parameter("relit", bone != null and bone.relit())
+		body.material = body_mat
+	elif not RoomLight.active and body_mat != null:
+		body.material = null
+		body_mat = null
 	if not RoomLight.active:
 		return
 	var feet_l := sprite.position + Vector2(sprite_size.x * 0.5, sprite_size.y * FEET - 6.0)
@@ -945,3 +954,14 @@ func _light_tick() -> void:
 			s = Vector4(dir.x, dir.y, len_px / gs, clamp(maxf(f * 0.8, 1.6 * f / tot), 0.0, 0.85) * (1.0 if i == 0 else 0.7))
 		shadow_mat.set_shader_parameter("sh%d" % i, s)
 	shadow_mat.set_shader_parameter("strength", RoomLight.look.shadow)
+	# a relit figure is edged by the room's main light, which stands behind it in the painting (unit_lit back_*)
+	if body_mat != null and bone != null and bone.relit():
+		var bc := Color(0, 0, 0)
+		var bdir := Vector2(0, -1)
+		if not top.is_empty():
+			var l0: Dictionary = top[0].l
+			bdir = (l0.pos - mid_g).normalized()
+			var share: float = clampf(1.6 * float(top[0].f) / tot, 0.0, 1.0)
+			bc = l0.col * (0.25 + 0.75 * share) * RoomLight.look.get("back_rim", 0.9)
+		body_mat.set_shader_parameter("back_dir", bdir)
+		body_mat.set_shader_parameter("back_col", Vector3(bc.r, bc.g, bc.b))

@@ -101,6 +101,8 @@ static func lit_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = BoneRig.RIG_LIT
 	m.set_shader_parameter("soft", 0.25)
+	m.set_shader_parameter("relief", 1.4)   # the form reads: the far side falls into shadow
+	m.set_shader_parameter("tint", 0.8)
 	m.set_shader_parameter("light_height", LIGHT_H)
 	return m
 

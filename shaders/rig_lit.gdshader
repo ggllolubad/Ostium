@@ -15,6 +15,9 @@ uniform bool use_scene = false;
 uniform float unit_ambient = 0.5;
 uniform vec4 ambient_col : source_color = vec4(0.78, 0.8, 0.88, 1.0);
 uniform float flicker = 0.07;
+uniform float relief = 1.0;                  // how strongly the shading map turns toward and away from a light (form)
+uniform float back_k = 1.0;                  // how much of a room light (kinds 0-4: in the painting, behind the figures) reaches the side we see
+uniform float tint = 1.0;                    // how much of the lights' colour the figure takes (1 all; less keeps its own colours)
 uniform float soft = 1.0;                    // how hard bright light is rolled off (1: the fight's; lower keeps more of a lamp's contrast)
 uniform float light_height = 180.0;          // how far in front of the figures the scene's lights stand, canvas px
 uniform vec2 key_dir = vec2(-0.6, -0.8);     // the painted look's light, toward it, screen axes
@@ -62,10 +65,11 @@ void fragment() {
 			vec2 lt = ux * l3.x + uy * l3.y;
 			float side = length(l3.xy);
 			lt = lt / max(length(lt), 1e-5);
-			float S = mix(1.0, m + sx * lt.x + sy * lt.y, side);
-			L += light_col[i].rgb * att * max(S, 0.0);
+			float S = mix(1.0, m + relief * (sx * lt.x + sy * lt.y), side);
+			L += light_col[i].rgb * att * max(S, 0.0) * (light_pos[i].w < 4.5 ? back_k : 1.0);
 		}
 		vec3 Lc = amb + (L - amb) / (1.0 + soft * (L - amb)) * 0.9;
+		Lc = mix(vec3(dot(Lc, vec3(0.2126, 0.7152, 0.0722))), Lc, tint);
 		COLOR = vec4(to_srgb(lin * Lc * 1.15), alb.a);
 	}
 }
