@@ -134,12 +134,12 @@
 "bone": "box",
 "z": 0,
 "pos": [
-1.2,
+2.4,
 319.2
 ],
 "size": [
-336,
-169
+335,
+166
 ]
 },
 {
@@ -329,12 +329,12 @@
 "bone": "box",
 "z": 15,
 "pos": [
-1.2,
-366.0
+2.4,
+366.6
 ],
 "size": [
-95,
-122
+91,
+119
 ]
 },
 {
@@ -481,6 +481,7 @@
 ]
 }
 ],
+"relit": true,
 "anim": {
 "idle": "sniff and twitch",
 "attack": "the front rats lunge together",
