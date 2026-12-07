@@ -1,6 +1,19 @@
 {
  "room": "silence_camp",
- "lights": [],
+ "lights": [
+  {
+   "u": 0.5,
+   "v": 0.02,
+   "kind": "sky",
+   "col": [
+    0.967,
+    0.979,
+    1.0
+   ],
+   "I": 1.125,
+   "range": 2400.0
+  }
+ ],
  "ambient": {
   "col": [
    0.884,

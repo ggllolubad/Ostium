@@ -62,6 +62,11 @@ def probe(room):
         kind = "fire" if warm > 0.35 and c["l"] > mean * 2.0 else "sky"
         lights.append({"u": round(c["x"] / W, 4), "v": round(c["y"] / H, 4), "kind": kind,
                        "col": [round(float(v), 3) for v in col], "I": round(1.9 * level * c["w"] / tot, 3), "range": RANGE})
+    # light from overhead as well, in the room's own colour: an even room (snow, fog) has no cell brighter than its
+    # average and would leave its figures lit by the ambient alone, darker than the room round them
+    top = img[:H // 3].reshape(-1, 3).mean(0)
+    lights.append({"u": 0.5, "v": 0.02, "kind": "sky", "col": [round(float(v), 3) for v in top / max(float(top.max()), 1e-4)],
+                   "I": round(0.9 * level, 3), "range": 2400.0})
     amb = img.reshape(-1, 3).mean(0)
     amb = amb / max(float(amb.max()), 1e-4)
     amb = 0.5 * amb + 0.5 * np.array([0.82, 0.84, 0.9])

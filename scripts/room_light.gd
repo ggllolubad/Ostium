@@ -16,7 +16,8 @@ static var active := false        # the current room has a lights file: only the
 ## not relit). True brings back the 2026-11-29 prototype that relit the room layers and laid halos over them.
 const ROOMS_RELIT := false
 static var look := {"ambient": 0.42, "ambient_col": Color(0.78, 0.8, 0.88), "unit_ambient": 0.5, "side": 0.6, "rim": 1.1,
-	"glow": 1.0, "shadow": 0.62}
+	"glow": 1.0, "shadow": 0.62,
+	"soft": 0.6}   # how hard a relit figure's brightest light rolls off (shaders/rig_lit): less than 1 keeps the room's contrast
 
 ## Places the room's lights on screen. `layer` is a room layer (any; they share the frame) so its transform maps the
 ## painting's coordinates to the canvas.
