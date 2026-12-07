@@ -793,6 +793,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	plan = []
 	targeting = {}
 	_hand_seen = {}
+	_hand_round = {}
 	if fresh:
 		Combat.start_round(s)
 	active_hero = s.heroes[0].id
@@ -1143,6 +1144,7 @@ func set_active(hid: int) -> void:
 const FAN_SCALE := 0.62
 const ROW_Y := 924.0
 var _hand_seen := {}   # hero id -> the hand as last drawn, so newly drawn cards can be dealt in
+var _hand_round := {}  # hero id -> the round its hand was last shown in
 func _rebuild_hand() -> void:
 	_clear(kit_box)
 	_clear(hand_layer)
@@ -1188,6 +1190,11 @@ func _rebuild_hand() -> void:
 				idxs.append(i)
 		# cards that were not in this hero's hand last time are dealt in, face down then turned over
 		var fresh_idx := {}
+		# a new round's hand is dealt in whole, but for what Retain kept (Cole, 2026-12-07: a card drawn again the
+		# next round was matched to its twin from the round before and sat there, looking as if it had stayed)
+		if int(s.round) != int(_hand_round.get(h.id, -1)):
+			_hand_round[h.id] = int(s.round)
+			_hand_seen[h.id] = (h.get("kept", []) as Array).duplicate() if int(s.round) > 1 else []
 		var prev: Array = (_hand_seen.get(h.id, []) as Array).duplicate()
 		for i in h.hand.size():
 			var pi := prev.find(h.hand[i])

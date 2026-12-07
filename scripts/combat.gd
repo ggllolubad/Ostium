@@ -2413,6 +2413,7 @@ static func end_round(s: Dictionary) -> void:
 			else:
 				h.discard.append(cid)
 		h.hand = keep
+		h.kept = keep.duplicate()   # what stayed in hand over the round's end (the hand is dealt again round the rest)
 		if h.stress >= 100:
 			_resolve_test(s, h)
 	_check_outcome(s)
