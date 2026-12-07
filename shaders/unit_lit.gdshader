@@ -20,6 +20,8 @@ uniform vec2 unit_half = vec2(80.0, 140.0);  // half its width and height, canva
 // from two directions at once.
 uniform vec2 paint_dir = vec2(-0.664, -0.748);   // toward the painted light, screen axes
 uniform float baked = 0.4;                        // how strong the painted shading is taken to be
+// a relit rig (shaders/rig_lit.gdshader) is already lit by the scene, layer by layer: here it only gets its rim
+uniform bool relit = false;
 
 varying vec2 world;
 
@@ -72,6 +74,6 @@ void fragment() {
 		rimc += light_col[i].rgb * min(att, 1.0) * edge;
 	}
 	vec3 Lc = unit_ambient * ambient_col.rgb + (L - unit_ambient * ambient_col.rgb) / (1.0 + (L - unit_ambient * ambient_col.rgb)) * 0.9;
-	vec3 outc = lin * Lc * 1.15 + rimc * rim * 0.16 * (0.5 + lin * 2.0);
+	vec3 outc = (relit ? lin : lin * Lc * 1.15) + rimc * rim * 0.16 * (0.5 + lin * 2.0);
 	COLOR = vec4(to_srgb(outc), c.a);
 }

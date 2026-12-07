@@ -65,6 +65,7 @@ static func _push(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("light_pos", pos)
 	m.set_shader_parameter("light_col", col)
 	m.set_shader_parameter("light_count", min(lights.size(), MAX))
+	m.set_shader_parameter("use_scene", active)
 	for k in look:
 		m.set_shader_parameter(k, look[k])
 

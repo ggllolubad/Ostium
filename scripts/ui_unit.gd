@@ -873,6 +873,7 @@ func _make_body() -> void:
 	body.clear_margin = 32.0
 	if RoomLight.active:
 		body_mat = RoomLight.material(UNIT_SH)
+		body_mat.set_shader_parameter("relit", bone != null and bone.relit())
 		body.material = body_mat
 	sprite.add_child(body)
 	shadow = ColorRect.new()
