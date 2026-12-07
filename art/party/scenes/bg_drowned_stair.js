@@ -1,4 +1,4 @@
-// World I, the Drowned Kingdom: THE SEA STAIR (room key `stair`), Living Ink, round 2 (group g1).
+// World I, the Drowned Kingdom: THE SEA STAIR (room key `stair`), Living Ink, round 2 (group g1); reworked 2026-12-06.
 // The processional stair from the cathedral's west door down through the drowned lower town to the harbour and the trench.
 // The company stands on the top landing, two paces from where the stair drops away; behind the foes the stair falls through
 // terraces of drowned houses to the harbour, where the masts of the royal fleet still stand, and past it the trench.
@@ -17,7 +17,7 @@ const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain,
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G, I = G.I;
 const AIR = '#4e6a6c', MURK = '#0e171b';
 const fog = G.fogger(AIR, 8, 140, 0.82);
-const EDGE = 8.5;                 // the landing's edge (Z); the stair drops away beyond it
+const EDGE = 8.5;                 // the landing's back edge (Z); the stair climbs away from it
 
 layer('far');
 // ---- the water column above: stepped bands, brightest at the top where the surface is; the surface "window" upper left
@@ -29,19 +29,51 @@ raw(G.sky([[0, '#64807e'], [0.25, '#56726f'], [0.45, '#48625f'], [0.62, '#3a5050
   raw(`<path d="${cn}" stroke="#e0ece4" stroke-width="0.8" fill="none" opacity="0.35"/>`);
 }
 for (const [x, w, len, op] of [[120, 70, 420, 0.24], [300, 110, 440, 0.26], [520, 60, 380, 0.2], [700, 90, 360, 0.16], [980, 50, 330, 0.12]]) raw(G.shaft(x, -5, w, len, 0.55, '#c8dcd4', { op, fill: 0.06, spread: 30 }));
-// ---- distance (Z 90-180): the harbour mouth, the sea wall with its two towers, the masts of the sunken fleet
+// ---- rework (Cole, 2026-12-06: "the flooded stair environment needs a total rework"; it read as a flat street with no
+// stair in it). Now the Sea Stair itself is the room: the company holds a landing partway up, and behind the foes the
+// great processional stair climbs in two flights between saint-crowned balustrades to the parvis and the drowned
+// cathedral's west front, which rises out of the frame. The lower town steps up the hill either side of the stair.
+const SR = 0.17, ST = 0.34, SW = 3.4;                              // a step's rise and tread (m), the stair's half width
+const FLIGHTS = [[EDGE, 0, 28], [EDGE + 28 * ST + 2.6, 28 * SR, 28]];   // [first riser Z, foot Y, steps]
+const TOPZ = FLIGHTS[1][0] + 28 * ST, TOPY = 56 * SR, CATHZ = TOPZ + 9;
+const stairY = Z => Z < EDGE ? 0 : Z < FLIGHTS[1][0] ? Math.min(28 * SR, Math.ceil((Z - EDGE) / ST) * SR) : Math.min(TOPY, 28 * SR + Math.ceil((Z - FLIGHTS[1][0]) / ST) * SR);
+// ---- distance: the hill's upper town against the water's light, and the cathedral's west front at the stair's head
 {
-  const zW = 150, wall = []; for (let X = -160; X <= 160; X += 8 + R() * 10) wall.push(P(X, -16 + Math.sin(X * 0.05) * 1.5 + R(), zW));
-  raw(`<path d="${p2([P(-170, -40, zW), ...wall, P(170, -40, zW)])}" fill="${fog('#3a4a4c', zW)}" stroke="${fog(INK, zW, 0.9)}" stroke-width="0.6"/>`);
-  for (const [X, h, w] of [[-38, 9, 6], [46, 12, 7]]) { const t = [[X, -18], [X + w, -18], [X + w * 0.95, h], [X + w * 0.5, h + 3], [X + w * 0.05, h]].map(([x, y]) => P(x, y, zW)); raw(cel(t, { Z: zW, fill: fog('#3e5052', zW), band: 0.8, inkW: 0.5 })); }
-  // masts of the royal fleet, standing out of the harbour at every lean, yards askew, shrouds gone to threads
-  for (let i = 0; i < 13; i++) { const Z = 48 + R() * 50, X = -55 + R() * 110, base = -12 - R() * 4, top = 3 + R() * 12, lean = (R() - 0.5) * 3;
-    if (Math.abs(X) < 6) continue;
-    const A = P(X, base, Z), B = P(X + lean, top, Z), col = fog('#2a3436', Z);
-    raw(line([A, B], Math.max(1, K(Z) * 0.35), col, 1));
-    for (let k = 0; k < 1 + Math.floor(R() * 3); k++) { const u = 0.45 + k * 0.18 + R() * 0.05, c = [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u], yw = K(Z) * (2 + R() * 2), tl = (R() - 0.5) * yw * 0.5; raw(line([[c[0] - yw, c[1] + tl], [c[0] + yw, c[1] - tl]], Math.max(0.7, K(Z) * 0.18), col, 1)); }
-    raw(line([B, [B[0] + K(Z) * 5, A[1] + (B[1] - A[1]) * 0.3]], 0.5, col, 0.6)); }
-  raw(G.softBank(-10, W + 10, 300, 26, { col: AIR, op: 0.35, ph: 2, below: 20 }));
+  // the upper town's ridge: roofs and gables in silhouette, a bell-tower, the light coming through behind
+  const zR = 70, sil = [P(-140, 6, zR)]; let X = -140;
+  while (X < 140) { const w = 3 + R() * 6, y0 = 10 + R() * 5 + Math.max(0, 12 - Math.abs(X) * 0.12); sil.push(P(X, y0, zR), P(X + w * 0.5, y0 + 2 + R() * 2.5, zR), P(X + w, y0, zR)); if (R() < 0.08) { sil.push(P(X + w, y0 + 9, zR), P(X + w + 2, y0 + 9, zR)); } X += w; }
+  sil.push(P(140, 6, zR));
+  raw(`<path d="${p2(sil)}" fill="${fog('#2e4040', zR)}" stroke="${fog(INK, zR, 0.9)}" stroke-width="0.6"/>`);
+  raw(G.softBank(-10, W + 10, 190, 30, { col: AIR, op: 0.3, ph: 1, below: 30 }));
+  // the cathedral's west front: a gabled nave front between two towers (the left one snapped), a deep portal of five
+  // orders, a rose window gone dark, a row of kings in niches, all of it furred with weed and crusted white with salt
+  const Z = CATHZ, y0 = TOPY, fc = (c, k = 1) => fog(c, Z, k);
+  const front = [[-7, y0], [7, y0], [7, y0 + 18], [0, y0 + 26], [-7, y0 + 18]].map(([x, y]) => P(x, y, Z));
+  raw(cel(front, { Z, fill: fc('#5a6a66'), tex: 'url(#mottle)', texOp: 0.45, band: 1.4 }) + ashlar((s, t) => [-7 + s, y0 + t, Z], 14, 18, fc('#5a6a66'), { scale: 1.4, rough: true, vary: 0.18, mortar: 0.5 }));
+  for (const [x0, x1, top, broken] of [[-12.5, -7, y0 + 34, true], [7, 12.5, y0 + 44, false]]) {
+    const tw = broken ? [[x0, y0], [x1, y0], [x1, top - 3], [x1 - 1.2, top + 1], [x1 - 2.6, top - 1.5], [x0 + 1.4, top + 2], [x0, top - 1]] : [[x0, y0], [x1, y0], [x1, top], [x0, top]];
+    raw(cel(tw.map(([x, y]) => P(x, y, Z - 0.6)), { Z, fill: fc('#526260'), tex: 'url(#mottle)', texOp: 0.45, band: 1.4 }) + ashlar((s, t) => [x0 + s, y0 + t, Z - 0.6], x1 - x0, top - y0 - 2, fc('#526260'), { scale: 1.4, rough: true, vary: 0.18, mortar: 0.5 }));
+    for (let k = 0; k < 3; k++) { const yy = y0 + 9 + k * 9, xm = (x0 + x1) / 2; if (yy + 5 > top - 1) break; raw(`<path d="${p2(G.arch(xm - 0.9, xm + 0.9, yy + 4, 'point', { n: 5 }).map(([x, y]) => P(x, y === 0 ? yy : y, Z - 0.62)))}" fill="${fc('#0c1416')}" stroke="${INK}" stroke-width="0.8"/>`); }
+    // buttress lines and a string course
+    for (const xx of [x0 + 0.3, x1 - 0.3]) raw(line([P(xx, y0, Z - 0.7), P(xx, top - 2, Z - 0.7)], Math.max(1, K(Z) * 0.25), fc('#3e4c4a'), 1));
+  }
+  // the portal: orders stepping in, the doors long gone, only dark water within; a faint cold light deep inside
+  for (let k = 0; k < 5; k++) { const hw = 3.2 - k * 0.42, h = 9.5 - k * 0.6, z = Z - 0.2 + k * 0.25, q = G.arch(-hw, hw, h - hw * 0.6, 'point', { n: 8 }).map(([x, y]) => P(x, y === 0 ? y0 : y0 + y, z));
+    raw(`<path d="${p2(q)}" fill="${k < 4 ? fc(['#4e5e5a', '#465654', '#3e4e4c', '#364644'][k]) : fc('#0a1214')}" stroke="${INK}" stroke-width="${f1(Math.max(0.6, K(Z) * 0.04))}"/>`); }
+  raw(glow(...P(0, y0 + 2.5, Z + 1.5), K(Z) * 2.4, K(Z) * 3.2, '#9ec4bc', 0.18));
+  // the rose: tracery spokes in a dark wheel, weed through it
+  { const c = P(0, y0 + 15.5, Z - 0.05), r = K(Z) * 3.1; raw(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r * 1.12)}" fill="${fc('#4a5a56')}" stroke="${INK}" stroke-width="1"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r)}" fill="${fc('#0e181a')}" stroke="${INK}" stroke-width="0.9"/>`);
+    let sp = ''; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; sp += `M${f1(c[0])} ${f1(c[1])} L${f1(c[0] + Math.cos(a) * r)} ${f1(c[1] + Math.sin(a) * r)} `; }
+    raw(`<path d="${sp}" stroke="${fc('#4a5a56')}" stroke-width="${f1(Math.max(1, r * 0.07))}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r * 0.55)}" fill="none" stroke="${fc('#4a5a56')}" stroke-width="${f1(Math.max(1, r * 0.06))}"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r * 0.16)}" fill="${fc('#4a5a56')}"/>`);
+    raw(I.kelp(1.2, y0 + 13, Z - 0.1, 2.2, { w: 0.1, col: fc('#1e2a1c') })); }
+  // the kings' gallery over the portal: eight crowned figures in niches, two fallen out (their heads lie on the landing)
+  for (let k = 0; k < 8; k++) { const x = -5.6 + k * 1.6; if (k === 2 || k === 6) { raw(`<path d="${p2(G.arch(x - 0.55, x + 0.55, y0 + 12.2, 'round', { n: 5 }).map(([a, b]) => P(a, b === 0 ? y0 + 10.6 : b, Z - 0.05)))}" fill="${fc('#0e181a')}"/>`); continue; }
+    raw(`<path d="${p2(G.arch(x - 0.55, x + 0.55, y0 + 12.2, 'round', { n: 5 }).map(([a, b]) => P(a, b === 0 ? y0 + 10.6 : b, Z - 0.05)))}" fill="${fc('#1a2426')}"/>` + cel([[x - 0.35, y0 + 10.6], [x + 0.35, y0 + 10.6], [x + 0.28, y0 + 11.9], [x + 0.2, y0 + 12.2], [x, y0 + 12.5], [x - 0.2, y0 + 12.2], [x - 0.28, y0 + 11.9]].map(([a, b]) => P(a, b, Z - 0.08)), { Z, fill: fc('#6a7a74'), band: 0.8, inkW: 0.5 })); }
+  // salt crust along the ledges and weed streaming up from them
+  for (const yy of [y0 + 10.4, y0 + 18]) raw(line([P(-7, yy, Z - 0.1), P(7, yy, Z - 0.1)], Math.max(1, K(Z) * 0.18), fc('#c4ccc0'), 0.7));
+  for (let k = 0; k < 9; k++) raw(I.kelp(-6.5 + R() * 13, y0 + 10.4 + (R() < 0.5 ? 0 : 7.6), Z - 0.12, 0.8 + R() * 1.6, { w: 0.06, col: fc('#1e2a1c') }));
+  // the parvis before it: flags, two drowned lamp standards, the light from the surface falling on it
+  raw(G.flags(-14, 14, TOPZ, CATHZ - 0.2, fc('#5e6e6a'), { size: 1.2, long: 1.3, heave: 0.2, cracks: 8, vary: 0.2, Y: TOPY }));
 }
 // ---- middle (Z 14-75), polish round (Cole): the lower town as real houses on four terraces falling away to the harbour.
 // Every house is a solid (walls, an optional jettied upper storey, a pitched roof sitting on its walls, a chimney), each
@@ -51,7 +83,7 @@ for (const [x, w, len, op] of [[120, 70, 420, 0.24], [300, 110, 440, 0.26], [520
 // wrecked boats lodged on roofs and capsized in the street.
 {
   const fogA = G.fogger(AIR, 14, 75, 0.75), fogM = (c, Z, k = 1) => fogA(mix(c, '#142022', Math.max(0, 0.38 - (Z - 14) * 0.012)), Z, k);   // near houses darker, far ones lift into the water's light
-  const TER = [[15.5, -0.9, 30], [25, -3.0, 42], [36.5, -5.8, 56], [51, -9.2, 72]];   // [front Z, ground Y, half-width X]
+  const TER = [[13, -1.6, 30], [22, 1.2, 38], [32, 4.8, 48], [44, 8.6, 62]];   // [front Z, ground Y, half-width X]: the town climbs the hill beside the stair (rework)
   const WALLS = [['#7e8c88', 'lime'], ['#58625f', 'stone'], ['#2e3634', 'tar'], ['#9a9e94', 'frame'], ['#6a7470', 'lime']];
   const SIGNS = ['fish', 'boot', 'cup', 'anchor', 'shears'];
   const UPPER = [];
@@ -102,24 +134,25 @@ for (const [x, w, len, op] of [[120, 70, 420, 0.24], [300, 110, 440, 0.26], [520
     return s;
   }
   const items = [];
-  TER.forEach(([Zt, base, hw], ti) => { let X = -hw - R() * 3; while (X < hw) { const w = 2.8 + R() * 2.6, d = 4 + R() * 2.5, gap = 0.3 + R() * 1.4; const zOff = R() * 2.5; if (!(ti === 0 && X + w > -7.5 && X < 8) && !(ti === 1 && X + w > -4 && X < 4.5)) items.push(['house', X, w, Zt + 0.5 + zOff, d, base]); X += w + gap; } });
+  TER.forEach(([Zt, base, hw], ti) => { let X = -hw - R() * 3; while (X < hw) { const w = 2.8 + R() * 2.6, d = 4 + R() * 2.5, gap = 0.3 + R() * 1.4; const zOff = R() * 2.5; if (!(X + w > -6.8 - ti * 0.6 && X < 6.8 + ti * 0.6)) items.push(['house', X, w, Zt + 0.5 + zOff, d, base]); X += w + gap; } });
   // the parish church: nave and broken spire on the third terrace, left
-  items.push(['church', -22, 0, 38, 0, -5.8]);
+  items.push(['church', -24, 0, 34, 0, 4.8]);
   items.sort((a, b) => b[3] - a[3]);
   // terrace retaining walls (drawn just in front of each terrace's houses) and the stairs between terraces
-  const walls = TER.map(([Zt, base, hw], ti) => [Zt, () => { const at = (s2, t) => [-hw - 10 + s2, base - 3.2 + t, Zt]; return ashlar(at, hw * 2 + 20, 3.2, fogM('#46524f', Zt), { scale: 1.2, rough: true, vary: 0.2, mortar: 0.55 }) + hatch3(at, 0, hw * 2 + 20, 0, 3.2, 0.7, { op: 0.35 }) + line([P(-hw - 10, base, Zt), P(hw + 10, base, Zt)], Math.max(1, K(Zt) * 0.08), fogM('#7a8478', Zt), 0.7); }]);
+  const walls = TER.map(([Zt, base, hw], ti) => [Zt, () => { const at = (s2, t) => [-hw - 10 + s2, base - 3.2 + t, Zt]; let o2 = ''; for (const [x0, x1] of [[-hw - 10, -SW - 1.2], [SW + 1.2, hw + 10]]) { const at = (s2, t) => [x0 + s2, base - 3.2 + t, Zt]; o2 += ashlar(at, x1 - x0, 3.2, mix(fogM('#46524f', Zt), MURK, 0.35), { scale: 1.2, rough: true, vary: 0.2, mortar: 0.55 }) + hatch3(at, 0, x1 - x0, 0, 3.2, 0.7, { op: 0.35 }) + line([P(x0, base, Zt), P(x1, base, Zt)], Math.max(1, K(Zt) * 0.08), fogM('#7a8478', Zt), 0.7); } return o2; }]);
+  // each terrace's retaining wall drawn in its place among the houses, far to near: in front of its own terrace's houses,
+  // behind the nearer terraces' (rework: the town climbs, so the walls stand behind the houses below them)
   let wi = walls.length - 1;
   for (const it of items) {
-    while (wi >= 0 && walls[wi][0] > it[3] - 0.01 + 100) wi--;
+    while (wi >= 0 && walls[wi][0] > it[3]) { raw(walls[wi][1]()); wi--; }
     if (it[0] === 'church') { const [, X, , Z, , base] = it; raw(G.solid(G.box(X, X + 7, base, base + 6, Z, Z + 12, '#4e5a58'), { fog: fogM }) + G.solid([{ pts: [[X - 0.3, base + 5.9, Z - 0.3], [X - 0.3, base + 5.9, Z + 12.3], [X + 3.5, base + 9, Z + 12.3], [X + 3.5, base + 9, Z - 0.3]], col: '#2a3234' }, { pts: [[X + 7.3, base + 5.9, Z - 0.3], [X + 7.3, base + 5.9, Z + 12.3], [X + 3.5, base + 9, Z + 12.3], [X + 3.5, base + 9, Z - 0.3]], col: '#2a3234' }, { pts: [[X - 0.3, base + 5.9, Z - 0.3], [X + 7.3, base + 5.9, Z - 0.3], [X + 3.5, base + 9, Z - 0.3]], col: '#4e5a58' }], { fog: fogM }));
       const tz = Z - 3, tw = [[X + 2, base], [X + 5, base], [X + 5, base + 15], [X + 4.6, base + 17.5], [X + 3.9, base + 21], [X + 3.2, base + 18.2], [X + 2, base + 16]].map(([x, y]) => P(x, y, tz)); raw(cel(tw, { Z: tz, fill: fogM('#4a5654', tz), band: 1, tex: 'url(#mottle)', texOp: 0.4 }) + hatch3((s2, t) => [X + 3.5 + s2, base + t, tz], 0, 1.5, 0, 16, 0.8, { op: 0.35 }));
       raw(`<path d="${p2(G.arch(X + 3, X + 4, base + 12, 'point', { n: 4 }).map(([x, y]) => P(x, y === 0 ? base + 11 : y, tz - 0.01)))}" fill="${fogM('#0e1618', tz)}"/>`);
       raw(BK.tornVoid((s2, t) => [X + 2 + s2, base + t, tz - 0.02], 1.6, 17.6, 0.6, 0.85, { rot: 0.2, lobes: [[0.5, 0.3, 0.6]], fray: [[0.4, 3, 0.3]], depth: 0.4, cut: fogM('#2a3436', tz), fissures: 1 }).svg); continue; }
     const [, X, w, Z, d, base] = it; raw(townHouse(X, w, Z, d, base));
   }
-  walls.slice().reverse().forEach(([, fn]) => raw(fn()));
-  // stairs down between the terraces (left of the processional stair), treads seen from above
-  for (const [x0, za, ya, zb, yb] of [[-7.4, 16, -0.9, 25, -3.0], [-9.5, 25.5, -3.0, 36.5, -5.8], [8.2, 16, -0.9, 25, -3.0]]) { const n = Math.round((ya - yb) / 0.2); for (let k = 0; k < n; k++) { const z = za + (zb - za) * k / n, y = ya - (ya - yb) * k / n, q = [P(x0, y, z), P(x0 + 1.6, y, z), P(x0 + 1.6, y, z + (zb - za) / n), P(x0, y, z + (zb - za) / n)]; raw(`<path d="${p2(q)}" fill="${fogM('#6a7470', z)}" stroke="${fogM(INK, z, 0.6)}" stroke-width="0.6"/>`); } }
+  while (wi >= 0) { raw(walls[wi][1]()); wi--; }
+  // (rework: the small stairs between the terraces went with the old street; the Sea Stair is the way up now)
   // drowned laundry lines between upper windows of neighbours: the washing streams upward, as cloth does under water
   UPPER.sort((a, b) => a[3] - b[3] || a[0] - b[0]);
   for (let i = 0; i < UPPER.length - 1; i++) { const a = UPPER[i], b = UPPER[i + 1]; if (a[3] !== b[3] && Math.abs(a[2] - b[2]) > 3) continue; if (Math.abs(b[0] - a[0]) > 6 || Math.abs(b[0] - a[0]) < 1.2 || R() < 0.45) continue;
@@ -127,37 +160,63 @@ for (const [x, w, len, op] of [[120, 70, 420, 0.24], [300, 110, 440, 0.26], [520
     for (let k = 1; k < 5; k++) { if (R() < 0.3) continue; const u = k / 5, x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u + Math.sin(u * Math.PI) * sag, cw = K(a[2]) * (0.25 + R() * 0.2), ch = K(a[2]) * (0.4 + R() * 0.4), lean = (R() - 0.3) * cw;
       raw(cel([[x - cw / 2, y], [x + cw / 2, y], [x + cw / 2 + lean, y - ch], [x + lean * 0.5, y - ch * 1.15], [x - cw / 2 + lean, y - ch * 0.9]], { Z: a[2], fill: fogM(['#8a9088', '#5a6a72', '#9a9478', '#6a5a4a'][Math.floor(R() * 4)], a[2]), band: 0.8, inkW: 0.5 })); } }
   // wrecked boats: one lodged across a second-terrace roof, one capsized in the near street
-  for (const [X, Y, Z, l, tilt, cap] of [[11.5, 2.6, 27, 6, -0.25, false], [-12.5, -0.9, 18.5, 5, 0.05, true]]) { const k = K(Z), c = P(X, Y, Z), L2 = l * k / 2, Hh = k * 0.8, ca = Math.cos(tilt), sa = Math.sin(tilt), rot = ([u, v]) => [c[0] + u * ca - v * sa, c[1] + u * sa + v * ca];
+  for (const [X, Y, Z, l, tilt, cap] of [[13.5, 8.4, 25, 6, -0.25, false], [-12.5, -1.2, 15.5, 5, 0.05, true]]) { const k = K(Z), c = P(X, Y, Z), L2 = l * k / 2, Hh = k * 0.8, ca = Math.cos(tilt), sa = Math.sin(tilt), rot = ([u, v]) => [c[0] + u * ca - v * sa, c[1] + u * sa + v * ca];
     const hull = cap ? [[-L2, 0], [-L2 * 0.8, -Hh * 0.8], [0, -Hh], [L2 * 0.85, -Hh * 0.8], [L2, 0]] : [[-L2, -Hh * 0.9], [-L2 * 0.7, 0], [L2 * 0.7, 0], [L2, -Hh * 1.1], [L2 * 0.6, -Hh * 0.6], [-L2 * 0.6, -Hh * 0.55]];
     raw(cel(hull.map(rot), { Z, fill: fogM('#3a3024', Z), band: 1.5, tex: 'url(#mottle)', texOp: 0.5 }));
     for (let j = 1; j < 4; j++) raw(line([rot([-L2 * (1 - j * 0.1), -Hh * j / 4]), rot([L2 * (1 - j * 0.08), -Hh * j / 4])], 0.7, INK, 0.6));
     if (!cap) { raw(line([rot([0, -Hh * 0.6]), rot([L2 * 0.1, -Hh * 3.2])], Math.max(1.4, k * 0.12), INK, 1)); raw(I.barnacles(...rot([0, -Hh * 0.3]), L2 * 0.4, 6, Z)); }
     raw(I.kelp(X + l * 0.3, Y, Z - 0.1, 0.8, { w: 0.05, col: fogM('#1e2a1c', Z) })); }
 }
-// ---- near structure (Z 10-16): the stair's drop. Its two balustrades fall away from the newels; on each newel a saint
+// ---- the Sea Stair: two flights of broad steps rising away behind the landing, a half-landing between them, balustrades
+// either side with a saint on every newel; drawn far to near, step by step, so each tread overlaps the one above it
 {
-  // the descending flight seen past the edge: treads as horizontal lips, stepping down and away (only their lips show)
-  for (let k = 0; k < 40; k++) { const Z = EDGE + 0.4 + k * 0.34, Y = -0.17 * (k + 1); const A = P(-2.6, Y, Z), B = P(3.4, Y, Z); if (A[1] > 392) break; raw(`<path d="M${f1(A[0])} ${f1(A[1])} L${f1(B[0])} ${f1(B[1])}" stroke="${fog('#7a8e8a', Z)}" stroke-width="0.8" opacity="0.6"/>`); }
-  for (const [X, side] of [[-3.0, -1], [3.8, 1]]) {
-    // balustrade: a coping rail falling with the stair, squat balusters under it, some gone
-    const rail = []; for (let k = 0; k <= 12; k++) { const Z = EDGE + k * 0.8, Y = 1.0 - 0.5 * k * 0.8; rail.push([X, Y, Z]); }
-    const top = rail.map(p => P(...p)), bot = rail.map(([x, y, z]) => P(x, y - 0.18, z));
-    raw(`<path d="${p2([...top, ...bot.reverse()])}" fill="${fog('#5e6c6a', 12)}" stroke="${INK}" stroke-width="0.8"/>`);
-    for (let k = 0; k < 30; k++) { const Z = EDGE + 0.2 + k * 0.32, Y = 1.0 - 0.5 * (Z - EDGE); if (R() < 0.2) continue; const a = P(X, Y - 0.18, Z), b = P(X, Y - 0.9, Z), w = Math.max(1, K(Z) * 0.06); if (b[1] > 395) break; raw(`<path d="M${f1(a[0])} ${f1(a[1])} C${f1(a[0] - w * 1.6)} ${f1(a[1] + (b[1] - a[1]) * 0.4)} ${f1(a[0] + w * 1.6)} ${f1(a[1] + (b[1] - a[1]) * 0.6)} ${f1(b[0])} ${f1(b[1])}" stroke="${INK}" stroke-width="${f1(w * 1.6)}" fill="none"/><path d="M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])}" stroke="${fog('#56625f', Z)}" stroke-width="${f1(w * 0.9)}"/>`); }
-    // the newel and its saint: a tall plinth, the statue robed, one arm raised in blessing (left) or broken off (right)
-    const Zn = EDGE + 0.3, nb = [[X - 0.45, 0], [X + 0.45, 0], [X + 0.45, 1.5], [X - 0.45, 1.5]].map(([x, y]) => P(x, y, Zn));
-    raw(cel(nb, { Z: Zn, fill: '#4a5654', tex: 'url(#mottle)', texOp: 0.45 }) + hatch3((s, t) => [X - 0.45 + s, t, Zn], 0, 0.9, 0, 1.5, 0.8, { op: 0.4 }) + I.barnacles(...P(X, 0.25, Zn), K(Zn) * 0.3, 9, Zn));
-    // a gothic pinnacle on the newel: a gabled shaft with a niche, then a crocketed spire; the right one snapped off
-    { const top = side < 0 ? 4.3 : 3.15, sh = [[-0.32, 1.5], [0.32, 1.5], [0.32, 2.55], [0.0, 2.85], [-0.32, 2.55]];
-      raw(cel(sh.map(([x, y]) => P(X + x, y, Zn)), { Z: Zn, fill: '#5e6c6a', tex: 'url(#mottle)', texOp: 0.5, band: K(Zn) * 0.08 }) + hatch3((s, t) => [X + s, 1.5 + t, Zn], 0, 0.32, 0, 1.0, 0.8, { op: 0.4 }));
-      raw(`<path d="${p2(G.arch(X - 0.14, X + 0.14, 1.95, 'point', { n: 4 }).map(([x, y]) => P(x, y ? y : 1.7, Zn)))}" fill="#121a1c" stroke="${INK}" stroke-width="0.8"/>`);
-      const sp = side < 0 ? [[-0.24, 2.6], [0.24, 2.6], [0.03, top], [-0.03, top]] : [[-0.24, 2.6], [0.24, 2.6], [0.13, 2.95], [0.08, 3.1], [0.02, 2.98], [-0.05, top], [-0.12, 3.0]];
-      raw(cel(sp.map(([x, y]) => P(X + x, y, Zn)), { Z: Zn, fill: '#667472', tex: 'url(#mottle)', texOp: 0.5, band: K(Zn) * 0.06 }));
-      for (let k = 0; k < (side < 0 ? 5 : 2); k++) for (const sd of [-1, 1]) { const y = 2.75 + k * 0.3, x = sd * 0.24 * (1 - (y - 2.6) / (top - 2.6 + 0.01)), c = P(X + x, y, Zn); raw(`<path d="M${f1(c[0])} ${f1(c[1])} q${f1(sd * 4)} ${f1(-3)} ${f1(sd * 2)} ${f1(-6)} q${f1(-sd * 2)} 2 ${f1(-sd * 2)} 4 Z" fill="#6a7876" stroke="${INK}" stroke-width="0.7"/>`); }
-      if (side < 0) { const f = P(X, top, Zn); raw(`<path d="M${f1(f[0])} ${f1(f[1] + 2)} l0 -10 M${f1(f[0] - 4)} ${f1(f[1] - 5)} l8 0" stroke="${INK}" stroke-width="3.2"/><path d="M${f1(f[0])} ${f1(f[1] + 2)} l0 -10 M${f1(f[0] - 4)} ${f1(f[1] - 5)} l8 0" stroke="#6a7876" stroke-width="1.6"/>`); }
-      raw(I.kelp(X + 0.2, 2.55, Zn - 0.1, 1.0, { w: 0.045 }) + I.kelp(X - 0.15, top - 0.2, Zn - 0.1, 0.7, { w: 0.035 }) + I.barnacles(...P(X + 0.1, 2.5, Zn), 6, 6, Zn)); }
-    if (side < 0) raw(BK.tornVoid((s, t) => [X - 0.4 + s, 1.5 + t, Zn - 0.12], 0.5, 0.75, 0.2, 0.24, { rot: -0.4, lobes: [[3.6, 0.12, 0.5]], fray: [[0.3, 3, 0.1]], depth: 0.3, cut: '#26302f', fissures: 1, fissLen: 0.2, violet: true }).svg);
+  const sf = (c, Z, k = 1) => mix(fog(c, Z, k * 0.9), MURK, Math.max(0, 0.42 - (Z - EDGE) * 0.035));   // the steps nearest the fighters sink toward the murk
+  const steps = [];
+  for (const [z0, y0, n] of FLIGHTS) for (let k = 0; k < n; k++) steps.push([z0 + k * ST, y0 + k * SR]);
+  // the half-landing and the top: flat flags at their level
+  const halfZ = FLIGHTS[0][0] + 28 * ST;
+  const landing = (za, zb, y) => { const q = [P(-SW, y, za), P(SW, y, za), P(SW, y, zb), P(-SW, y, zb)]; return `<path d="${p2(q)}" fill="${sf('#6a7a76', za)}" stroke="${INK}" stroke-width="0.7"/>` + line([P(-SW, y, za), P(SW, y, za)], Math.max(1, K(za) * 0.05), sf('#a8b8b0', za), 0.8); };
+  const bal = (Za, Ya, Zb, Yb, X) => {   // a balustrade run: the inner face of the plinth wall, balusters, the coping rail
+    let s = '';
+    const pl = [P(X, Ya - 0.05, Za), P(X, Yb - 0.05, Zb), P(X, Yb + 0.18, Zb), P(X, Ya + 0.18, Za)];
+    s += `<path d="${p2(pl)}" fill="${sf('#4c5a58', Za)}" stroke="${INK}" stroke-width="0.6"/>`;
+    const n = Math.max(1, Math.round((Zb - Za) / 0.34));
+    for (let k = 0; k < n; k++) { if (R() < 0.12) continue; const u = (k + 0.5) / n, Z = Za + (Zb - Za) * u, Y = Ya + (Yb - Ya) * u, a = P(X, Y + 0.18, Z), b = P(X, Y + 0.82, Z), w = Math.max(0.8, K(Z) * 0.055);
+      s += `<path d="M${f1(a[0] - w)} ${f1(a[1])} C${f1(a[0] - w * 1.9)} ${f1(a[1] + (b[1] - a[1]) * 0.35)} ${f1(a[0] - w * 0.6)} ${f1(a[1] + (b[1] - a[1]) * 0.7)} ${f1(b[0] - w * 0.7)} ${f1(b[1])} L${f1(b[0] + w * 0.7)} ${f1(b[1])} C${f1(a[0] + w * 0.6)} ${f1(a[1] + (b[1] - a[1]) * 0.7)} ${f1(a[0] + w * 1.9)} ${f1(a[1] + (b[1] - a[1]) * 0.35)} ${f1(a[0] + w)} ${f1(a[1])} Z" fill="${sf('#6a7a76', Z)}" stroke="${INK}" stroke-width="0.5"/>`; }
+    const rt = [P(X, Ya + 0.82, Za), P(X, Yb + 0.82, Zb), P(X, Yb + 0.98, Zb), P(X, Ya + 0.98, Za)];
+    s += `<path d="${p2(rt)}" fill="${sf('#76867f', Za)}" stroke="${INK}" stroke-width="0.7"/>` + line([P(X, Ya + 0.98, Za), P(X, Yb + 0.98, Zb)], Math.max(0.8, K(Za) * 0.04), sf('#c4ccc0', Za), 0.6);
+    return s; };
+  const saint = (X, Y, Zn, h, arm, broken) => {   // a newel post and its saint: plinth, robed figure, a hand raised or snapped off
+    let s = cel([[X - 0.42, Y], [X + 0.42, Y], [X + 0.42, Y + 1.3], [X - 0.42, Y + 1.3]].map(([x, y]) => P(x, y, Zn)), { Z: Zn, fill: sf('#4a5654', Zn), tex: 'url(#mottle)', texOp: 0.45, band: 1 });
+    const b = Y + 1.3, fig = [[-0.3, 0], [0.3, 0], [0.26, h * 0.55], [0.2, h * 0.8], [0.12, h * 0.86], [0.14, h * 0.97], [0, h], [-0.14, h * 0.97], [-0.12, h * 0.86], [-0.2, h * 0.8], [-0.27, h * 0.5]];
+    s += cel(fig.map(([x, y]) => P(X + x, b + y, Zn)), { Z: Zn, fill: sf('#66766f', Zn), tex: 'url(#mottle)', texOp: 0.5, band: Math.max(0.8, K(Zn) * 0.05) });
+    for (const u of [0.25, 0.5, 0.7]) s += line([P(X - 0.05 + u * 0.1, b + 0.05, Zn - 0.01), P(X - 0.08 + u * 0.12, b + h * 0.7, Zn - 0.01)], 0.7, INK, 0.6);   // the robe's folds
+    if (!broken) { const sh = P(X + arm * 0.18, b + h * 0.78, Zn - 0.02), hd = P(X + arm * 0.42, b + h * 1.02, Zn - 0.02); s += line([sh, hd], Math.max(1.4, K(Zn) * 0.09), INK, 1) + line([sh, hd], Math.max(0.8, K(Zn) * 0.05), sf('#66766f', Zn), 1); }
+    else { const sh = P(X + arm * 0.18, b + h * 0.78, Zn - 0.02), st = P(X + arm * 0.27, b + h * 0.86, Zn - 0.02); s += line([sh, st], Math.max(1.4, K(Zn) * 0.09), INK, 1); }
+    s += line([P(X - 0.3, b + h, Zn - 0.02), P(X + 0.3, b + h, Zn - 0.02)], 0.6, sf('#c4ccc0', Zn), 0.6) + I.kelp(X + 0.2, b + h * 0.85, Zn - 0.05, 0.4 + R() * 0.5, { w: 0.04 }) + I.barnacles(...P(X, Y + 0.3, Zn), K(Zn) * 0.25, 6, Zn);
+    return s; };
+  // far to near: the top flight, the half-landing, the bottom flight
+  const list = steps.slice().reverse();
+  raw(landing(TOPZ, TOPZ + 1.2, TOPY));
+  for (const sd of [-1, 1]) raw(saint(sd * (SW + 0.2), TOPY, TOPZ + 0.3, 1.9, -sd, sd > 0));
+  for (const [z, y] of list) {
+    if (Math.abs(z - (halfZ - ST)) < 0.01) { raw(landing(halfZ, FLIGHTS[1][0], 28 * SR)); for (const sd of [-1, 1]) raw(bal(halfZ, 28 * SR, FLIGHTS[1][0], 28 * SR, sd * (SW + 0.15))); }
+    // the riser, faced toward us, and the tread on top of it (seen only below the eye); the nosing catches the light
+    const yt = y + SR, rq = [P(-SW, y, z), P(SW, y, z), P(SW, yt, z), P(-SW, yt, z)], tq = [P(-SW, yt, z), P(SW, yt, z), P(SW, yt, z + ST), P(-SW, yt, z + ST)];
+    const worn = 0.5 + 0.5 * Math.sin(z * 2.3);
+    raw(`<path d="${p2(tq)}" fill="${sf(mix('#7a8a84', '#9aaaa2', worn * 0.5), z)}" stroke="${INK}" stroke-width="0.5"/>`);
+    raw(`<path d="${p2(rq)}" fill="${sf('#4a5856', z)}" stroke="${INK}" stroke-width="0.6"/>` + line([P(-SW, yt, z), P(SW, yt, z)], Math.max(0.8, K(z) * 0.03), sf('#b8c8c0', z), 0.75));
+    // silt drifted against the risers' ends, weed and the odd barnacle crust on the treads
+    if (R() < 0.35) { const x = (R() < 0.5 ? -1 : 1) * (SW - 0.3 - R() * 0.8); raw(I.barnacles(...P(x, yt, z + 0.1), K(z) * 0.18, 4, z)); }
+    if (R() < 0.18) raw(I.kelp(-SW + 0.4 + R() * (SW * 2 - 0.8), yt, z + 0.12, 0.25 + R() * 0.4, { w: 0.035, col: sf('#1e2a1c', z) }));
+    // the balustrades rise with the flight
+    for (const sd of [-1, 1]) raw(bal(z, y, z + ST, y + SR, sd * (SW + 0.15)));
   }
+  // saints on the newels at the foot of each flight (the left one at the landing with its hand raised in blessing)
+  for (const sd of [-1, 1]) raw(saint(sd * (SW + 0.25), 28 * SR, FLIGHTS[1][0] - 0.2, 1.9, -sd, sd < 0));
+  for (const sd of [-1, 1]) raw(saint(sd * (SW + 0.35), 0, EDGE + 0.1, 2.1, -sd, sd > 0) + (sd < 0 ? BK.tornVoid((s, t) => [sd * (SW + 0.35) - 0.4 + s, 1.3 + t, EDGE + 0.02], 0.5, 0.75, 0.2, 0.24, { rot: -0.4, lobes: [[3.6, 0.12, 0.5]], fray: [[0.3, 3, 0.1]], depth: 0.3, cut: '#26302f', fissures: 1, fissLen: 0.2, violet: true }).svg : ''));
+  // the surface's light falling down the stair: a soft cold shaft over the upper flight
+  raw(G.shaft(...P(-2, 30, 24), K(24) * 3.6, 260, 0.45, '#c8dcd4', { op: 0.16, fill: 0.08, spread: 40 }));
 }
 // ---- the stepped quiet band behind the fighters, and dark frame edges
 raw(BK.quiet(MURK, 318, 392, { steps: [0.1, 0.12, 0.14, 0.18], hop: 0.14 }));
