@@ -2532,10 +2532,15 @@ class _ChartInk extends Control:
 	var ui: Node
 	var live := PackedVector2Array()
 	var _live_nodes: Array = []
+	## Only the chart's sheet takes the pen (Cole, 2026-12-07: the layer covered the whole screen and swallowed clicks on
+	## The company and Scout above the chart); the rest of the screen's buttons work as ever.
+	const SHEET := Rect2(20, 104, 1560, 812)
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		mouse_default_cursor_shape = Control.CURSOR_CROSS
 		rebuild()
+	func _has_point(p: Vector2) -> bool:
+		return SHEET.has_point(p)
 	func _gui_input(ev: InputEvent) -> void:
 		var co: Coop = ui.main.coop
 		if ev is InputEventMouseButton:
