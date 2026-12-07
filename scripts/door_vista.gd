@@ -188,13 +188,16 @@ func _lightning() -> void:
 	fl.modulate.a = 0.0
 	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fl)
-	var strike := func(again: Callable):
-		if not is_inside_tree():
-			return
+	# the next strike waits on a timer of our own, freed with the view (a scene-tree timer outlived a closed door
+	# screen and called back into it)
+	var wait := Timer.new()
+	wait.one_shot = true
+	add_child(wait)
+	wait.timeout.connect(func():
 		var tw := fl.create_tween()
 		tw.tween_property(fl, "modulate:a", 0.28, 0.04)
 		tw.tween_property(fl, "modulate:a", 0.05, 0.08)
 		tw.tween_property(fl, "modulate:a", 0.2, 0.05)
 		tw.tween_property(fl, "modulate:a", 0.0, 0.45)
-		get_tree().create_timer(randf_range(4.0, 11.0)).timeout.connect(func(): again.call(again))
-	get_tree().create_timer(randf_range(1.0, 6.0)).timeout.connect(func(): strike.call(strike))
+		wait.start(randf_range(4.0, 11.0)))
+	wait.start(randf_range(1.0, 6.0))
