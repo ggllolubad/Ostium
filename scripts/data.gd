@@ -11,7 +11,7 @@ const ELEMENT_COLOR := {
 
 # Conjunction table keyed by sorted pair "a+b" (alphabetical).
 const REACTIONS := {
-	"fire+frost": {"name": "Thermal Shock", "desc": "Shreds Armor and deals damage."},
+	"fire+frost": {"name": "Thermal Shock", "desc": "Shatters the target's Armor plating at once (none left this round, so every hit after goes straight through) and lowers its Armor, then deals damage."},
 	"fire+lightning": {"name": "Plasma", "desc": "Heavy damage; splashes Burn to adjacent ranks."},
 	"fire+water": {"name": "Scald", "desc": "Damage and Vulnerable for 1 round."},
 	"fire+toxin": {"name": "Combust", "desc": "Toxin detonates as damage."},

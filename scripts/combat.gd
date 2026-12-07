@@ -2088,8 +2088,10 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 	_log(s, "%s! (%s on %s, power %d)" % [r.name, key.replace("+", " + "), t.name, p])
 	match key:
 		"fire+frost":
+			# the plating shatters the moment the shock lands (Cole, 2026-12-07): none left this round, so the shock's own
+			# damage and every hit after it go straight through; the Armor it refills from next round is lowered too
 			t.armor = max(0, t.armor - int(ceil(p / 2.0)))
-			t.plate = min(t.plate, armor_cap(t))
+			t.plate = 0
 			_hurt(s, src, t, p, {"magic": true})
 		"fire+lightning":
 			_hurt(s, src, t, 2 * p, {"pierce": true})
