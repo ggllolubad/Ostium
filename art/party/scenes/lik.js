@@ -42,6 +42,11 @@ function hull(pts) {
 }
 
 module.exports = function Scene(cfg) {
+  // LIK_FLAT=1 (Cole, 2026-12-07: rooms lit by their own lights in the game, not painted): every cel drawn in its flat
+  // colour (no shadow band, no lit edge, no heavy ink on the shadow side), no key-light hatching on planes, no light
+  // grading, props drawn flat; the light comes later from the room's lights (LIK_LIGHT_OUT: camera, planes, lights)
+  const FLAT = process.env.LIK_FLAT === '1';
+  if (FLAT) Fig.passOpts = { flat: true, rim: null };
   const { W, H, HZ, E: EYE, FL, CX, seed = 7 } = cfg;
   const UM = cfg.UM || 640 / 1.75;                 // figure px per metre
   const KEY = cfg.keyTint || '#fff3d8', SHT = cfg.shadowTint || '#2a1f2a';
@@ -118,7 +123,7 @@ module.exports = function Scene(cfg) {
     if (o.tex) { if (o.collect) o.collect.tex += p2(ps); else s += `<path d="${p2(ps)}" fill="${o.tex}" opacity="${o.texOp ?? 0.45}"/>`; }
     const bw = o.band ?? Math.max(cfg.minBand ?? 1.5, 0.035 * K(Z)), shC = o.shadow || mix(base, SHT, 0.6), hiC = mix(base, KEY, 0.35);
     let bands = '', heavy = '', hi = '';
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < (FLAT ? 0 : n); i++) {
       const a = ps[i], b = ps[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
       if (L < 0.8) continue;
       let nx = -dy / L, ny = dx / L; const mx = (a[0] + b[0]) / 2 - c[0], my = (a[1] + b[1]) / 2 - c[1];
@@ -184,6 +189,7 @@ module.exports = function Scene(cfg) {
   }
   // the plane's own key-light shading as hatch: lit planes none, mid planes a single hatch, shadow planes crosshatch.
   function planeShade(at, Ls, Lt, n, o = {}) {
+    if (FLAT) return '';
     const l = lam(n) + (o.bias || 0);
     let s = '';
     if (l < 0.05) s += hatch3(at, 0, Ls, 0, Lt, o.angA ?? 0.7, { op: o.op ?? 0.42, ragged: 0.04 }) + hatch3(at, 0, Ls, 0, Lt, o.angB ?? -0.8, { op: (o.op ?? 0.42) * 0.85, ragged: 0.04, gap: 1.1 });
@@ -191,7 +197,7 @@ module.exports = function Scene(cfg) {
     return s;
   }
   // a band of hatching along an edge of a plane (occlusion where two surfaces meet): at(s,t), band from t=0 to t=w
-  const occBand = (at, Ls, w, o = {}) => hatch3(at, 0, Ls, 0, w, o.ang ?? 0.9, { op: o.op ?? 0.45, ragged: 0.5, gap: o.gap || 1 }) + (o.cross ? hatch3(at, 0, Ls, 0, w * 0.55, -0.7, { op: (o.op ?? 0.45) * 0.8, ragged: 0.5 }) : '');
+  const occBand = (at, Ls, w, o = {}) => FLAT ? '' : hatch3(at, 0, Ls, 0, w, o.ang ?? 0.9, { op: o.op ?? 0.45, ragged: 0.5, gap: o.gap || 1 }) + (o.cross ? hatch3(at, 0, Ls, 0, w * 0.55, -0.7, { op: (o.op ?? 0.45) * 0.8, ragged: 0.5 }) : '');
 
   // ---------------------------------------------------------------- materials on a plane at(s,t)
   const tone = (col, v = 0.3) => mix(col, R() < 0.45 ? '#c8b89a' : '#120c08', R() * v);
@@ -375,6 +381,7 @@ module.exports = function Scene(cfg) {
   // ---- zone hatching: hatch laid in a plane at(s,t) only where dk(s,t) passes a threshold; the runs end raggedly, so value
   // steps read as ink density (the Living Ink way to grade a wall), never as a gradient. levels: [threshold, angle, gapMul, opacity]
   function zoneHatch(at, Ls, Lt, dk, o = {}) {
+    if (FLAT) return '';
     const levels = o.levels || [[0.4, 0.75, 1.15, 0.36], [0.62, -0.8, 1.2, 0.34], [0.82, 0.12, 0.9, 0.32]];
     let out = '';
     levels.forEach(([th, ang, gm, op], li) => {
@@ -622,6 +629,17 @@ module.exports = function Scene(cfg) {
 
   // materials v2 (scenes/materials_v2.js): weathered stone. Bound lazily to this scene's own API object.
   function mv2() { return MV2(SELF); }
+  // in the flat render every material laid on a plane carries that plane's tag, so the lighting passes know its normal
+  if (FLAT) {
+    const tagAt = fn => (at, ...a) => PLW([at(0, 0), at(1, 0), at(0, 1)], fn(at, ...a));
+    masonry = tagAt(masonry); boards = tagAt(boards); limewash = tagAt(limewash); ashlar = tagAt(ashlar); strew = tagAt(strew);
+  }
+  if (process.env.LIK_LIGHT_OUT) process.on('exit', () => {
+    require('fs').writeFileSync(process.env.LIK_LIGHT_OUT, JSON.stringify({ w: W, h: H, camera: { horizon: HZ, eye_m: EYE, focal_px: FL, cx: CX }, planes: PLANES, lights: LIGHTS }));
+    // every layer in one picture, for the lighting passes (art/grim/light/passes.py)
+    const all = ['far', 'mid', 'fore'].map(n => (LAY[n] || []).map(e => typeof e === 'string' ? e : (SLOTS[e.slot] || '')).join('\n')).join('\n');
+    require('fs').writeFileSync(process.env.LIK_LIGHT_OUT.replace(/\.json$/, '_all.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${common()}${DEFS.join('\n')}</defs><g filter="url(#wob)">${all}</g></svg>`);
+  });
   const SELF = { W, H, HZ, EYE, FL, CX, R, P, K, sc, UM, pp, p2, f1, INK, KEY, SHT, LW, inkW, inkH, gapFor, hatchA, hatchB, id, layer, raw, DEFS, LAY, svgLayer,
     PLANES, LIGHTS, HOT, planeId, normalOf, PLW, EM, GLOW, addLight, hot, outline, through, clip2, prop, lam, cel, chip, hatch3, planeShade, occBand, tone,
     masonry, mark, boards, stain, limewash, soot, castOn, boxPts, shadowPoly, castBox, figProp, M, glow, hull, mix, smooth, add3, sub3, dot3, norm3,
