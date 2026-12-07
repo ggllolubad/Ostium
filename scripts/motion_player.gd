@@ -49,6 +49,10 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 			for b in B:
 				if B[b].parent == null or _matches(String(b), ["thigh", "shin", "foot", "pelvis", "leg", "toe", "root", "base", "floor", "heap", "mound", "throne"]):
 					continue
+				# robes and skirts that reach the floor are lifted with it (_floor), never swung aside like a held staff
+				# (Cole, 2026-12-07: the Weeping Nun's robe turned 40 degrees and jerked about)
+				if set_d.get("floor", []).has(b):
+					continue
 				_long_props[b] = _far_point(rig, String(b))   # may rest on the floor as drawn: it may not go further
 			for b in B:
 				var lo := -INF
@@ -364,6 +368,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 	rig.hide_layers = hide
 	rig.queue_redraw()
 
+## How far a robe, a prop or a foot's art may sink below the floor before the floor does anything (rig px; Cole,
+## 2026-12-07: a little clipping reads better than robes and weapons being shoved about to avoid it)
+const FLOOR_SLACK := 10.0
+
 ## Things that stand on or hang to the floor (the Bulwark's door, robes and skirts) are lifted when the pose would push
 ## them through it, measured on screen so the whole figure's lean counts.
 func _floor(rig: BoneRig) -> void:
@@ -372,7 +380,7 @@ func _floor(rig: BoneRig) -> void:
 		return
 	var B: Dictionary = rig.bones()
 	var root := rig._root()
-	var ground_y: float = rig.offset.y + rig.ground() * rig.ds
+	var ground_y: float = rig.offset.y + (rig.ground() + FLOOR_SLACK) * rig.ds
 	for b in fl:
 		if not B.has(b):
 			continue
@@ -381,7 +389,7 @@ func _floor(rig: BoneRig) -> void:
 		for c in _art_corners(rig, b):
 			low = max(low, (xf * (c as Vector2)).y)
 		var rest_low: float = _rest_low.get(b, -INF)
-		var limit: float = max(ground_y, rig.offset.y + rest_low * rig.ds)
+		var limit: float = max(ground_y, rig.offset.y + (rest_low + FLOOR_SLACK) * rig.ds)
 		var excess := low - limit
 		if excess > 0.0:
 			var parent: Variant = B[b].parent
@@ -537,9 +545,9 @@ func _floor_props(rig: BoneRig) -> void:
 	# (a ladder's foot, a jaw, a coil's segment) turns about its own joint until it rests on the floor; what still
 	# sinks after that (a crouch driving the shins down) lifts the whole figure. Deaths are left to fall.
 	var B: Dictionary = rig.bones()
-	var ground_y: float = rig.offset.y + rig.ground() * rig.ds
+	var ground_y: float = rig.offset.y + (rig.ground() + FLOOR_SLACK) * rig.ds
 	for b in _long_props:
-		var lim: float = max(ground_y, rig.offset.y + float(_prop_rest_low.get(b, -INF)) * rig.ds)
+		var lim: float = max(ground_y, rig.offset.y + (float(_prop_rest_low.get(b, -INF)) + FLOOR_SLACK) * rig.ds)
 		var low := _low_of(rig, b)
 		if low <= lim + 0.5:
 			# the floor lets go of it gently, and only as far as it stays above the floor: easing it all the way back
@@ -595,7 +603,7 @@ func _floor_props(rig: BoneRig) -> void:
 			# Cole 2026-12-07) is turned back up by the floor (_long_props), never lifts the figure off it
 			if _held(rig, String(b)):
 				continue
-			var lim2: float = max(ground_y, rig.offset.y + float(_prop_rest_low[b]) * rig.ds)
+			var lim2: float = max(ground_y, rig.offset.y + (float(_prop_rest_low[b]) + FLOOR_SLACK) * rig.ds)
 			worst = max(worst, _low_of(rig, b) - lim2)
 	_lift = move_toward(_lift, max(0.0, worst), 3.0 * rig.ds + 0.25 * abs(worst - _lift))
 	if _lift > 0.01:
