@@ -157,6 +157,7 @@
 ]
 }
 ],
+"relit": true,
 "anim": {
 "idle": "bobs on its fire, the candles flicker",
 "attack": "lunges, the jaw snapping, wax spattering",

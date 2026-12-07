@@ -85,6 +85,7 @@ class Fig {
     this.marks = [{ i: 0, bone: 'root' }]; this.joints = {};
     if (Fig.forceOpts) Object.assign(this.o, Fig.forceOpts);   // relight a figure drawn by another module (worlds/keepers_yard.js: the yard's light)
     if (Fig.forceLight) this.o.light = Fig.forceLight;   // a wrapper module drawing a whole cast for mirroring (keepers_left.js)
+    if (Fig.passOpts) Object.assign(this.o, Fig.passOpts);   // a relight pass (render_rig_lit.js) over whatever light the module chose
     this.L = norm(this.o.light);
   }
   id(p) { return `${p}${this.o.seed}_${this.n++}`; }
@@ -120,6 +121,9 @@ class Fig {
     this.defs.push(`<clipPath id="${cid}"><path d="${d}"/></clipPath>`);
     this.defs.push(`<mask id="${mid}" maskUnits="userSpaceOnUse" x="${rx}" y="${ry}" width="${rw}" height="${rh}">${R('#fff')}<path d="${d}" transform="translate(${f1(L[0] * s)},${f1(L[1] * s)})" fill="#000" ${blur}/></mask>`);
     this.defs.push(`<mask id="${mid2}" maskUnits="userSpaceOnUse" x="${rx}" y="${ry}" width="${rw}" height="${rh}">${R('#fff')}<path d="${d}" transform="translate(${f1(L[0] * s * 0.45)},${f1(L[1] * s * 0.45)})" fill="#000"/></mask>`);
+    // relight passes (render_rig.js RELIGHT=1): `flat` draws the colours with no light at all (the game shades them from
+    // the scene's lights); `noHatch` keeps the light but leaves out the hatching, which only the shading pass carries
+    if (this.o.flat) o = Object.assign({}, o, { noShade: true, cast: false });
     let g = '';
     if (o.cast !== false && this.o.cast !== false) g += `<path d="${d}" transform="translate(${f1(-L[0] * 4)},${f1(-L[1] * 5)})" fill="#000" opacity="${o.castOp ?? 0.42}" filter="url(#cast${this.o.seed})"/>`;
     g += `<g clip-path="url(#${cid})">`;

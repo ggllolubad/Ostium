@@ -39,8 +39,37 @@ func setup(k: String, display_size: Vector2) -> void:
 	order = rig.layers.duplicate()
 	order.sort_custom(func(a, b): return a.z < b.z)
 	for l in rig.layers:
-		var t: Texture2D = load("res://assets/art/rigs_li/%s/%s.webp" % [k, l.name])
-		layer_tex[l.name] = [t, Vector2(l.pos[0], l.pos[1])]
+		layer_tex[l.name] = [_layer_texture(String(l.name)), Vector2(l.pos[0], l.pos[1])]
+	if relit():
+		material = RoomLight.material(RIG_LIT)   # lit by the scene's lights (shaders/rig_lit.gdshader)
+
+const RIG_LIT := preload("res://shaders/rig_lit.gdshader")
+
+## Relit rigs (Cole, 2026-12-07) store flat colour layers with a shading map beside each (tools/art/import_living_ink.py).
+func relit() -> bool:
+	return bool(rig.get("relit", false))
+
+## A layer's texture: for a relit rig its flat colour carrying its shading map as the normal texture, which
+## shaders/rig_lit.gdshader reads to light it from each of the scene's lights.
+func _layer_texture(file: String) -> Texture2D:
+	var t: Texture2D = load("res://assets/art/rigs_li/%s/%s.webp" % [key, file])
+	if t == null or not relit():
+		return t
+	var sp := "res://assets/art/rigs_li/%s/%s_s.webp" % [key, file]
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = t
+	# a layer without a map (a variant imported before its relight passes) is lit evenly, not by the default normal
+	# texture, whose blue read as half again as much light
+	ct.normal_texture = load(sp) if ResourceLoader.exists(sp) else _neutral()
+	return ct
+
+static var _neutral_tex: ImageTexture
+static func _neutral() -> ImageTexture:
+	if _neutral_tex == null:
+		var im := Image.create(1, 1, false, Image.FORMAT_RGB8)
+		im.fill(Color(0.5, 0.5, 1.0 / 1.5))
+		_neutral_tex = ImageTexture.create_from_image(im)
+	return _neutral_tex
 
 ## Swaps the layers a variant replaces (the Elementalist's book and sign per element); "" restores the base.
 func set_variant(v: String) -> void:
@@ -48,11 +77,11 @@ func set_variant(v: String) -> void:
 		return
 	variant = v
 	for l in rig.layers:
-		layer_tex[l.name] = [load("res://assets/art/rigs_li/%s/%s.webp" % [key, l.name]), Vector2(l.pos[0], l.pos[1])]
+		layer_tex[l.name] = [_layer_texture(String(l.name)), Vector2(l.pos[0], l.pos[1])]
 	var vs: Dictionary = rig.variants.get(v, {})
 	for ln in vs:
 		var x: Dictionary = vs[ln]
-		layer_tex[ln] = [load("res://assets/art/rigs_li/%s/%s.webp" % [key, x.file]), Vector2(x.pos[0], x.pos[1])]
+		layer_tex[ln] = [_layer_texture(String(x.file)), Vector2(x.pos[0], x.pos[1])]
 	queue_redraw()
 
 func bones() -> Dictionary:

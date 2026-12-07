@@ -562,6 +562,7 @@ func _notification(what: int) -> void:
 ## Idle styles and action profiles are procedural: each layer group is rotated or offset about its pivot.
 func _process(delta: float) -> void:
 	_light_tick()
+	_held_light()
 	t_idle += delta
 	if not act.is_empty():
 		act.t += delta
@@ -862,6 +863,25 @@ func _pose_bones() -> void:
 	bone.squash = squash
 	bone.queue_redraw()
 
+## The Elementalist's attuned course held in the hand lights the hand, the face and whoever stands near (Cole,
+## 2026-12-07): a light of the course's colour that follows the hand (RoomLight fx; fire flickers).
+func _held_light() -> void:
+	if bone == null or not bone.rig.has("variants") or bone.variant == "":
+		return
+	var id := "held%d" % get_instance_id()
+	if not RoomLight.active or not is_visible_in_tree() or hp <= 0:
+		RoomLight.fx_clear(id)
+		return
+	var c: Color = Vfx.EL.get(bone.variant, Color.WHITE)
+	var I := 0.55 if bone.variant != "void" else 0.3
+	if bone.variant == "fire":   # a flame breathes
+		var t := Time.get_ticks_msec() / 1000.0 + float(get_instance_id() % 97)
+		I *= 1.0 + 0.12 * sin(t * 7.3) + 0.07 * sin(t * 13.1)
+	RoomLight.fx_set(id, get_global_transform() * hand_point(), c, I, 240.0)
+
+func _exit_tree() -> void:
+	RoomLight.fx_clear("held%d" % get_instance_id())
+
 # ------------------------------------------------------------------ light and shadow (2026-11-29)
 ## The rig is drawn into one group so the fight's lights can shade it as a single figure, and a shadow node is laid
 ## on the floor behind it.
@@ -873,6 +893,7 @@ func _make_body() -> void:
 	body.clear_margin = 32.0
 	if RoomLight.active:
 		body_mat = RoomLight.material(UNIT_SH)
+		body_mat.set_shader_parameter("relit", bone != null and bone.relit())
 		body.material = body_mat
 	sprite.add_child(body)
 	shadow = ColorRect.new()
@@ -892,6 +913,15 @@ func _light_tick() -> void:
 	if shadow == null or not is_inside_tree():
 		return
 	shadow.visible = RoomLight.active
+	# the figure's views are made before the fight's room (and its lights) is set: take up the lit material when the
+	# room's lights arrive, drop it when they go
+	if RoomLight.active and body_mat == null and body != null:
+		body_mat = RoomLight.material(UNIT_SH)
+		body_mat.set_shader_parameter("relit", bone != null and bone.relit())
+		body.material = body_mat
+	elif not RoomLight.active and body_mat != null:
+		body.material = null
+		body_mat = null
 	if not RoomLight.active:
 		return
 	var feet_l := sprite.position + Vector2(sprite_size.x * 0.5, sprite_size.y * FEET - 6.0)
@@ -906,6 +936,8 @@ func _light_tick() -> void:
 		body_mat.set_shader_parameter("unit_half", Vector2(sprite_size.x * 0.32, hgt / gs * 0.5) * gs)
 	shadow_mat.set_shader_parameter("width", sprite_size.x * 0.2)
 	var top := RoomLight.strongest(mid_g, 2)
+	# a shadow is as dark as its light is the room's main light: one fire throws a hard shadow, an even sky barely any
+	var tot := maxf(RoomLight.total_reach(mid_g), 0.001)
 	for i in 2:
 		var s := Vector4.ZERO
 		if i < top.size():
@@ -919,6 +951,17 @@ func _light_tick() -> void:
 			var len_px: float = hgt * clamp(abs(v.x) / up + 0.35, 0.35, 1.5)
 			if l.kind in ["moon", "sky"]:
 				len_px = hgt * 0.9
-			s = Vector4(dir.x, dir.y, len_px / gs, clamp(f * 0.8, 0.0, 0.85) * (1.0 if i == 0 else 0.7))
+			s = Vector4(dir.x, dir.y, len_px / gs, clamp(maxf(f * 0.8, 1.6 * f / tot), 0.0, 0.85) * (1.0 if i == 0 else 0.7))
 		shadow_mat.set_shader_parameter("sh%d" % i, s)
 	shadow_mat.set_shader_parameter("strength", RoomLight.look.shadow)
+	# a relit figure is edged by the room's main light, which stands behind it in the painting (unit_lit back_*)
+	if body_mat != null and bone != null and bone.relit():
+		var bc := Color(0, 0, 0)
+		var bdir := Vector2(0, -1)
+		if not top.is_empty():
+			var l0: Dictionary = top[0].l
+			bdir = (l0.pos - mid_g).normalized()
+			var share: float = clampf(1.6 * float(top[0].f) / tot, 0.0, 1.0)
+			bc = l0.col * (0.25 + 0.75 * share) * RoomLight.look.get("back_rim", 0.9)
+		body_mat.set_shader_parameter("back_dir", bdir)
+		body_mat.set_shader_parameter("back_col", Vector3(bc.r, bc.g, bc.b))

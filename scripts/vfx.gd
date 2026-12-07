@@ -28,6 +28,11 @@ static func _dot_tex() -> Texture2D:
 
 static var DOT: Texture2D = _dot_tex()
 
+## The light an effect throws on the figures (scripts/room_light.gd fx: Cole, 2026-12-07), at a point in `layer`.
+static func glow(layer: Node, pos: Vector2, col: Color, I: float, rng: float, dur: float) -> void:
+	if layer is CanvasItem and RoomLight.active:
+		RoomLight.fx_flash((layer as CanvasItem).get_global_transform() * pos, col, I, rng, dur)
+
 ## Generic particle burst.
 static func burst(layer: Node, pos: Vector2, col: Color, o := {}) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
@@ -81,6 +86,7 @@ static func ring(layer: Node, pos: Vector2, col: Color, r0: float, r1: float, du
 
 ## Three curved strokes sweeping across the target.
 static func slash(layer: Node, pos: Vector2, col: Color, facing: float, big := false) -> void:
+	glow(layer, pos, Color(1.0, 0.86, 0.62), 0.55 if big else 0.4, 220.0, 0.16)   # the spark of the blow landing
 	for k in 3:
 		var l := Line2D.new()
 		var pts := PackedVector2Array()
@@ -108,6 +114,7 @@ static func slash(layer: Node, pos: Vector2, col: Color, facing: float, big := f
 		_free_after(l, 0.6)
 
 static func bolt(layer: Node, from: Vector2, to: Vector2, col: Color) -> void:
+	glow(layer, to, col.lerp(Color.WHITE, 0.4), 1.6, 420.0, 0.22)
 	for flick in 2:
 		var l := Line2D.new()
 		var pts := PackedVector2Array()
@@ -157,8 +164,12 @@ static func projectile(layer: Node, from: Vector2, to: Vector2, col: Color, dur 
 	n.add_child(trail)
 	var mid := (from + to) / 2 + Vector2(0, -60)
 	var tw := n.create_tween()
-	tw.tween_method(func(t): n.position = from.lerp(mid, t).lerp(mid.lerp(to, t), t), 0.0, 1.0, dur)
-	tw.tween_callback(func(): core.visible = false; hot.visible = false; trail.emitting = false)
+	var lid := "proj%d" % n.get_instance_id()
+	tw.tween_method(func(t):
+		n.position = from.lerp(mid, t).lerp(mid.lerp(to, t), t)
+		if RoomLight.active:
+			RoomLight.fx_set(lid, n.global_position, col, 0.9, 340.0), 0.0, 1.0, dur)   # it lights what it passes
+	tw.tween_callback(func(): core.visible = false; hot.visible = false; trail.emitting = false; RoomLight.fx_clear(lid))
 	_free_after(n, dur + 0.5)
 	await n.get_tree().create_timer(dur).timeout
 
@@ -166,6 +177,8 @@ static func projectile(layer: Node, from: Vector2, to: Vector2, col: Color, dur 
 static func element(layer: Node, pos: Vector2, e: String, big := false) -> void:
 	var c: Color = EL.get(e, EL.physical)
 	var m := 1.6 if big else 1.0
+	# the burst lights those round it in its own colour (void darkens nothing: it throws a dim violet)
+	glow(layer, pos, c, (0.5 if e == "void" else 1.2) * m, 380.0 * m, 0.55)
 	match e:
 		"fire":
 			burst(layer, pos, c, {"amount": int(36 * m), "gravity": Vector2(0, -260), "vmin": 30, "vmax": 160 * m, "dir": Vector2(0, -1), "spread": 70, "smax": 0.9, "life": 0.8})
@@ -196,6 +209,7 @@ static func heal(layer: Node, pos: Vector2) -> void:
 	burst(layer, pos, Color("f6e6a0"), {"amount": 12, "gravity": Vector2(0, -160), "vmin": 10, "vmax": 50, "emit_r": 30.0, "explode": 0.2, "life": 1.0, "smax": 0.3})
 
 static func shield(layer: Node, pos: Vector2, col := Color("93b3da")) -> void:
+	glow(layer, pos, col.lerp(Color.WHITE, 0.5), 0.6, 260.0, 0.3)
 	ring(layer, pos, col, 20, 90, 0.5, 6)
 	ring(layer, pos, Color(1, 1, 1, 0.8), 30, 75, 0.35, 3)
 
@@ -253,6 +267,7 @@ static func pierce(layer: Node, pos: Vector2, col: Color, facing: float) -> void
 	var tw := l.create_tween()
 	tw.tween_property(l, "modulate:a", 0.0, 0.22)
 	_free_after(l, 0.3)
+	glow(layer, pos, Color(1.0, 0.9, 0.7), 0.45, 200.0, 0.15)
 	burst(layer, pos + Vector2(facing * 20, -12), Color("f6e6c0"), {"amount": 10, "vmin": 60.0, "vmax": 200.0, "life": 0.25, "smin": 0.05, "smax": 0.14, "dir": Vector2(facing, 0), "spread": 50.0, "gravity": Vector2(0, 200)})
 
 ## A curse taking hold: a ring of needle marks closing on the target.
@@ -287,6 +302,8 @@ static func light(layer: Node, from: Vector2, to: Vector2, dur := 0.24) -> void:
 	l.width = 10.0
 	l.default_color = Color(1.0, 0.88, 0.55, 0.85)
 	layer.add_child(l)
+	glow(layer, from, Color(1.0, 0.88, 0.55), 1.0, 320.0, dur + 0.3)
+	glow(layer, to, Color(1.0, 0.88, 0.55), 1.2, 360.0, dur + 0.4)
 	var tw := l.create_tween()
 	tw.tween_method(func(t): l.points = PackedVector2Array([from, from.lerp(to, t)]), 0.0, 1.0, dur)
 	tw.tween_property(l, "modulate:a", 0.0, 0.25)

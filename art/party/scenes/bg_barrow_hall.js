@@ -164,6 +164,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // frozen solid, pale ice, each with its cold glare; the light focus of the room
   for (let X = DX0 + 1.2; X < DX1 - 1; X += 1.9 + R() * 0.6) {
     const c = P(X, TY + 0.02, TZ + 0.15), k = K(TZ);
+    if (process.env.LIK_FLAT === '1') S.addLight(X, TY + 0.6, TZ + 0.1, 0.9, 7, [0.82, 0.94, 0.96]);   // the relit prototype (lik.js FLAT)
     raw(GLOW(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1] - k * 0.4)}" rx="${f1(k * 1.3)}" ry="${f1(k * 0.7)}" fill="#e0ece8" opacity="0.16" filter="url(#soft)"/>`));
     raw(glare(c[0], c[1] - k * 0.58, k * 0.08, '#eef4f0', { steps: [[1.6, 0.2], [1.0, 0.3]], sx: 1, sy: 1.3, jag: 0.4 }));
     raw(cel([[c[0] - k * 0.04, c[1]], [c[0] + k * 0.04, c[1]], [c[0] + k * 0.04, c[1] - k * 0.4], [c[0] - k * 0.04, c[1] - k * 0.4]], { Z: TZ, fill: BONE, band: 0.8 }) + BL.icicles([c[0] - k * 0.04, c[1] - k * 0.2], [c[0] + k * 0.04, c[1] - k * 0.2], 2, { max: k * 0.12, col: '#e8ece0' }));
