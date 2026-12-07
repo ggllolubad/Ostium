@@ -146,6 +146,13 @@ static func reach(l: Dictionary, at: Vector2) -> float:
 	var win: float = pow(clamp(1.0 - pow(d / rng, 4.0), 0.0, 1.0), 2.0)
 	return l.I * win / (1.0 + pow(d / (rng * 0.3), 2.0))
 
+## All the room's light at a point (for how much of it one light is).
+static func total_reach(at: Vector2) -> float:
+	var t := 0.0
+	for l in lights:
+		t += reach(l, at)
+	return t
+
 ## The two lights that matter most at a point, strongest first: [{l, f}].
 static func strongest(at: Vector2, n := 2) -> Array:
 	var all: Array = []

@@ -250,6 +250,18 @@ func _initialize() -> void:
 					await process_frame
 			if mode == "target":
 				m.on_card_clicked(h[1].id, 0)
+			if OS.get_environment("FXLIGHT") != "":
+				# an element bursting on the first foe, caught as its light is up (the effects' lights, 2026-12-07)
+				var v = m.unit_views.get(e[0].id)
+				if v != null:
+					Vfx.element(m.fx_layer, v.position + v.body_point(), OS.get_environment("FXLIGHT"), true)
+					var t0 := Time.get_ticks_msec()
+					while Time.get_ticks_msec() - t0 < 120:
+						await process_frame
+					root.get_texture().get_image().save_png(out)
+					print("saved ", out)
+					quit()
+					return
 		if mode == "leave":
 			m._leave()
 			m.open_church()

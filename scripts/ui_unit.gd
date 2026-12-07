@@ -923,6 +923,8 @@ func _light_tick() -> void:
 		body_mat.set_shader_parameter("unit_half", Vector2(sprite_size.x * 0.32, hgt / gs * 0.5) * gs)
 	shadow_mat.set_shader_parameter("width", sprite_size.x * 0.2)
 	var top := RoomLight.strongest(mid_g, 2)
+	# a shadow is as dark as its light is the room's main light: one fire throws a hard shadow, an even sky barely any
+	var tot := maxf(RoomLight.total_reach(mid_g), 0.001)
 	for i in 2:
 		var s := Vector4.ZERO
 		if i < top.size():
@@ -936,6 +938,6 @@ func _light_tick() -> void:
 			var len_px: float = hgt * clamp(abs(v.x) / up + 0.35, 0.35, 1.5)
 			if l.kind in ["moon", "sky"]:
 				len_px = hgt * 0.9
-			s = Vector4(dir.x, dir.y, len_px / gs, clamp(f * 0.8, 0.0, 0.85) * (1.0 if i == 0 else 0.7))
+			s = Vector4(dir.x, dir.y, len_px / gs, clamp(maxf(f * 0.8, 1.6 * f / tot), 0.0, 0.85) * (1.0 if i == 0 else 0.7))
 		shadow_mat.set_shader_parameter("sh%d" % i, s)
 	shadow_mat.set_shader_parameter("strength", RoomLight.look.shadow)
