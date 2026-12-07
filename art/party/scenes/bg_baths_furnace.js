@@ -20,6 +20,12 @@ const MURK = '#120a08', SOOT = '#2a1e1a', STONE = '#5a443a', FIRE = '#ff9a4a', F
 const T = G.III((c, Z, k = 1) => mix(c, MURK, Math.max(0, Math.min(0.75, (Z - 7) / 26)) * k));
 const fog = (c, Z, k = 1) => mix(c, MURK, Math.max(0, Math.min(0.75, (Z - 7) / 26)) * k);
 const FX = 1.0, FZ = 20.5;                                    // the furnace mouth: centre X, depth
+// the stair lane's walls: the same sooted stone as the end wall and the stacks, in the same big rough slabs, warmed by
+// the fire they run down to (Cole, 2026-12-07: in small dark blocks under heavy hatching they read as another wall)
+const LANE = (at, Ls, Lt) => { let o = ''; for (let t = 0; t < Lt - 0.03;) { const h = Math.min(Lt - t, 0.18 + R() * 0.22); for (let u = -R() * 0.4; u < Ls;) { const w = 0.5 + R() * 0.4, a0 = Math.max(0, u), a1 = Math.min(Ls, u + w);
+    if (a1 - a0 > 0.08) { const q3 = [at(a0, t), at(a1, t), at(a1, t + h), at(a0, t + h)], [X, Y, Z] = at((a0 + a1) / 2, t + h / 2), ht = heat(X, Y, Z);
+      o += cel(chip(q3.map(p => P(...p)), 0.5), { Z, fill: mix(fog(tone(STONE, 0.2), Z, 1 - ht * 0.8), '#8a4a30', ht * 0.5), band: Math.max(0.8, K(Z) * 0.05), tex: 'url(#mottle)', texOp: 0.45, inkW: Math.max(0.5, K(Z) * 0.008) }); }
+    u += w; } t += h; } return o; };   // slab by slab, coloured as the stacks are
 const heat = (X, Y, Z) => Math.max(0, 1 - Math.hypot(X - FX, (Y + 0.5) * 0.8, (Z - FZ) * 0.7) / 11);   // firelight reach
 
 // a hypocaust stack: rough stone slabs piled to the floor above, each its own width and lean; the face toward the furnace
@@ -60,7 +66,7 @@ for (const [X0, X1] of [[-16, -1.4], [3.4, 16]]) raw(G.flags(X0, X1, 9.6, 30, '#
 // the lower treads; drawn far to near, with the lane's side walls (the parapets' inner faces) going down beside it
 {
   const N = 9, Z0 = 9.6, Z1 = FZ - 0.6, Y1 = -1.8;
-  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, Y1 + t, Z0 + s2]; raw(ashlar(at, Z1 - Z0 + 0.6, 0.85 - Y1, fog(STONE, 15), { scale: 0.45, rough: true, vary: 0.25 }) + hatch3(at, 0, Z1 - Z0 + 0.6, 0, 0.85 - Y1, 0.7, { op: X < 0 ? 0.3 : 0.5 })); }
+  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, Y1 + t, Z0 + s2]; raw(LANE(at, Z1 - Z0 + 0.6, 0.85 - Y1)); }
   for (let i = N - 1; i >= 0; i--) {
     const za = Z0 + (Z1 - Z0) * i / N, zb = Z0 + (Z1 - Z0) * (i + 1) / N, y = Y1 * (i + 1) / N, ya = Y1 * i / N, ht = heat(FX, y, zb);
     const tread = [P(-1.4, y, za), P(3.4, y, za), P(3.4, y, zb), P(-1.4, y, zb)];
@@ -92,7 +98,7 @@ for (const z of [12.6, 17.4, 23]) { const op = G.arch(-14, 16, CEIL - 0.55, 'seg
 }
 // ---- the stair lane: parapets of rough stone along both sides running down to the furnace; the top step's lip
 {
-  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, t, 9.6 + s2]; raw(ashlar(at, 11, 0.85, fog(STONE, 13), { scale: 0.45, rough: true, vary: 0.25 }) + hatch3(at, 0, 11, 0, 0.85, 0.7, { op: X < 0 ? 0.25 : 0.5 }));
+  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, t, 9.6 + s2]; raw(LANE(at, 11, 0.85));
     const top = [P(X, 0.85, 9.6), P(X, 0.85, 20.6)]; raw(line(top, 3, INK, 1) + EM(line(top.map(([x, y]) => [x, y - 1]), 1, FIRE, 0.4))); }
   const lip = [P(-1.4, 0, 9.6), P(3.4, 0, 9.6)]; raw(line(lip, 3, INK, 1) + EM(line(lip.map(([x, y]) => [x, y - 1.5]), 1.2, FIRE, 0.5)));
 }
