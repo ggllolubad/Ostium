@@ -8,7 +8,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const PASSES = {
-  flat: { flat: true, rim: null, grimeY: null },
+  flat: { flat: true, rim: null },
   l: { light: [-1, 0.0001], keyTint: '#ffffff', shadowTint: '#000000', rim: null },
   r: { light: [1, 0.0001], keyTint: '#ffffff', shadowTint: '#000000', rim: null },
   u: { light: [0.0001, -1], keyTint: '#ffffff', shadowTint: '#000000', rim: null },
@@ -21,15 +21,18 @@ async function main() {
   const h = D[list].find(q => q.key === key);
   const root = `out/rig_lit/${mod}_${key}`;   // the same name as render_rig.js under out/rig
   const browser = await chromium.launch(); const page = await browser.newPage();
-  for (const [pass, opts] of Object.entries(PASSES)) {
-    Fig.forceOpts = opts;
+  for (const [pass, opts0] of Object.entries(PASSES)) {
+    // the passes are named for the page: a mirrored figure is drawn with its light mirrored, so its l pass takes the
+    // r light (else the shading map of every flipped figure came out lit from the wrong side)
+    const opts = h.flip && opts0.light ? Object.assign({}, opts0, { light: [-opts0.light[0], opts0.light[1]] }) : opts0;
+    // passOpts, not forceOpts: modules that relight another's figure (worlds/keepers_yard.js) set forceOpts themselves
+    Fig.passOpts = opts;
     let f;
-    try { f = h.build(); } finally { Fig.forceOpts = null; }
+    try { f = h.build(); } finally { Fig.passOpts = null; }
     const W = h.w || 600, H = h.h || 820;
     const dir = `${root}/${pass}`; fs.mkdirSync(dir, { recursive: true });
     for (const x of fs.readdirSync(dir)) fs.unlinkSync(`${dir}/${x}`);
     const defs = f.sharedDefs() + f.defs.join('\n');
-    // a mirrored figure mirrors its light too: the l pass of a flipped figure is lit from the right on the page
     const wrap = b => h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b;
     const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${defs}</defs>${wrap(b)}</svg>`;
     await page.setViewportSize({ width: W, height: H });

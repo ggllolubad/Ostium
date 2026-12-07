@@ -85,7 +85,7 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
     const sprite = (kind, p3, sd, dir = 1) => { const c = T.toC(p3); if (c[2] < 0.6) return; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, dir, 0, sd) : ''; } }); };
     // a keeper's picture (human canvas 600 x 820, ground 790) standing at p3; o.clipY(p) cuts it above a line (behind a counter)
     const keeper = (img, p3, o = {}) => { if (!img) return; const c = T.toC(p3); items.push({ tag: 'keeper', d: dist(p3) + (o.bias || 0), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / (o.ppm || 325); if (!p) return '';
-      KPLACE.box = [p[0] - 300 * sc, p[1] - 790 * sc, 600 * sc, 820 * sc]; KPLACE.flip = !!o.flip;   // for the game's live keeper (room_bake.py)
+      KPLACE.box = [p[0] - 300 * sc, p[1] - 790 * sc, 600 * sc, 820 * sc]; KPLACE.flip = !!o.flip; KPLACE.p3 = p3;   // for the game's live keeper (room_bake.py)
       return `<image href="${img}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"${o.flip ? ` transform="translate(${f1(2 * p[0])} 0) scale(-1 1)"` : ''}/>`; } }); };
     // the moon through a window in the right wall (z0..z1, y0..y1): a pale shaft, its patch on the floor, rays and dust
     const moonShaft = (z0, z1, y0, y1, x = RX) => {
@@ -167,6 +167,12 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
     const KMODE = process.env.ROOM_KEEPER || '';
     if (KMODE === 'white' && !K.S.DEFS.some(d => d.includes('id="mk_w"'))) K.S.DEFS.push(`<filter id="mk_w" color-interpolation-filters="sRGB"><feFlood flood-color="#ffffff"/><feComposite in2="SourceAlpha" operator="in"/></filter>`);
     for (const it of items.sort((a, b2) => b2.d - a.d)) { if (it.tag === 'keeper' && KMODE === 'hide') { it.draw(); continue; } raw(it.tag === 'keeper' && KMODE === 'white' ? `<g filter="url(#mk_w)">${it.draw()}</g>` : it.draw()); }
+    // the room's lamps as the keeper's chest sees them, for the game's relit keeper (Cole, 2026-12-07: figures lit by the
+    // scene's lights): each lamp's place in the picture, its direction from the chest (camera axes: x right, y down the
+    // screen, z toward us) and how strongly it reaches the keeper by the same falloff the walls are lit with (town3d.js)
+    if (KPLACE.p3) { const ch = [KPLACE.p3[0], KPLACE.p3[1] + 1.1, KPLACE.p3[2]], cc = T.toC(ch);
+      KPLACE.lamps = (cam.lamps || []).map(L => { const lc = T.toC(L.p), d = [lc[0] - cc[0], -(lc[1] - cc[1]), -(lc[2] - cc[2])], dd = Math.hypot(...d), s = T.ptW(L.p);
+        return { at: s ? [+f1(s[0]), +f1(s[1])] : null, dir: d.map(v => +(v / dd).toFixed(3)), dist: +dd.toFixed(2), reach: +(L.k / (1 + dd * dd * 0.11)).toFixed(3) }; }); }
     // dust in the light, the room's own last touches, the corners falling into dark, the cut from black
     const L0 = fin.light && T.ptW(fin.light);
     { const p = L0, r = rng(3); if (p) for (let k = 0; k < 40; k++) { const a = r() * Math.PI * 2, d = Math.pow(r(), 0.6) * 260, y = ((r() * 300 + cam.t * (6 + r() * 8)) % 300) - 150; raw(`<circle cx="${f1(p[0] + Math.cos(a) * d)}" cy="${f1(p[1] + y + Math.sin(a) * 60)}" r="${f1(0.6 + r() * 1.2)}" fill="#ffe0b0" opacity="${f1(0.2 + r() * 0.4)}"/>`); } }

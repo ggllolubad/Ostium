@@ -53,13 +53,23 @@ func relit() -> bool:
 ## shaders/rig_lit.gdshader reads to light it from each of the scene's lights.
 func _layer_texture(file: String) -> Texture2D:
 	var t: Texture2D = load("res://assets/art/rigs_li/%s/%s.webp" % [key, file])
-	var sp := "res://assets/art/rigs_li/%s/%s_s.webp" % [key, file]
-	if t == null or not relit() or not ResourceLoader.exists(sp):
+	if t == null or not relit():
 		return t
+	var sp := "res://assets/art/rigs_li/%s/%s_s.webp" % [key, file]
 	var ct := CanvasTexture.new()
 	ct.diffuse_texture = t
-	ct.normal_texture = load(sp)
+	# a layer without a map (a variant imported before its relight passes) is lit evenly, not by the default normal
+	# texture, whose blue read as half again as much light
+	ct.normal_texture = load(sp) if ResourceLoader.exists(sp) else _neutral()
 	return ct
+
+static var _neutral_tex: ImageTexture
+static func _neutral() -> ImageTexture:
+	if _neutral_tex == null:
+		var im := Image.create(1, 1, false, Image.FORMAT_RGB8)
+		im.fill(Color(0.5, 0.5, 1.0 / 1.5))
+		_neutral_tex = ImageTexture.create_from_image(im)
+	return _neutral_tex
 
 ## Swaps the layers a variant replaces (the Elementalist's book and sign per element); "" restores the base.
 func set_variant(v: String) -> void:

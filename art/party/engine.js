@@ -85,6 +85,7 @@ class Fig {
     this.marks = [{ i: 0, bone: 'root' }]; this.joints = {};
     if (Fig.forceOpts) Object.assign(this.o, Fig.forceOpts);   // relight a figure drawn by another module (worlds/keepers_yard.js: the yard's light)
     if (Fig.forceLight) this.o.light = Fig.forceLight;   // a wrapper module drawing a whole cast for mirroring (keepers_left.js)
+    if (Fig.passOpts) Object.assign(this.o, Fig.passOpts);   // a relight pass (render_rig_lit.js) over whatever light the module chose
     this.L = norm(this.o.light);
   }
   id(p) { return `${p}${this.o.seed}_${this.n++}`; }

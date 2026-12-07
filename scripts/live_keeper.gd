@@ -35,7 +35,7 @@ var t0 := 0.0
 var rig_bones := {}
 
 ## A keeper over `box` (stage px: the rig canvas's rect as the picture drew it), mirrored if `flip`.
-static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2()) -> LiveKeeper:
+static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = null, mult_box := Rect2(), lamps: Array = []) -> LiveKeeper:
 	var n := LiveKeeper.new()
 	n.key = rig_key
 	n.t0 = randf() * 20.0
@@ -54,6 +54,8 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	vp.add_child(b)
 	n.add_child(vp)
 	n.bone = b
+	if b.relit():
+		n._light(box, lamps, flip)
 	var tr := TextureRect.new()
 	tr.texture = vp.get_texture()
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -75,6 +77,42 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	n.add_child(tr)
 	n._pose(0.0)
 	return n
+
+## The room's own lamps on a relit keeper (Cole, 2026-12-07: figures lit by the scene's lights, not their painted light).
+## room.js records each lamp as the keeper's chest sees it: its direction (x right, y down the screen, z toward us) and
+## how strongly it reaches them by the falloff the room's walls are lit with. Each becomes a light in the keeper's own
+## viewport standing off in that direction, far enough that it lights the whole figure about evenly; a lamp behind the
+## keeper reaches less of the side we see.
+const LAMP_COL := Color(1.0, 0.62, 0.34)
+const LAMP_GAIN := 1.8
+const LIGHT_H := 420.0      # how far in front of the figure a lamp straight ahead would stand, viewport px
+func _light(box: Rect2, lamps: Array, flip: bool) -> void:
+	var m := ShaderMaterial.new()
+	m.shader = BoneRig.RIG_LIT
+	var chest := (Vector2(box.size.x * 0.5, box.size.y * (790.0 - 357.0) / 820.0) + Vector2(PAD, PAD)) * SS
+	var pos := PackedVector4Array()
+	var col := PackedVector4Array()
+	for l in lamps:
+		var d: Array = l.dir
+		var dx := float(d[0]) * (-1.0 if flip else 1.0)
+		var front := float(d[2])
+		var at := chest + Vector2(dx, float(d[1])) / maxf(front, 0.25) * LIGHT_H
+		var I := float(l.reach) * LAMP_GAIN * lerpf(0.4, 1.0, clampf(0.5 + 0.5 * front, 0.0, 1.0))
+		pos.append(Vector4(at.x, at.y, 1.0e6, 0.0))
+		col.append(Vector4(LAMP_COL.r, LAMP_COL.g, LAMP_COL.b, I))
+	var n := pos.size()
+	while pos.size() < RoomLight.MAX:
+		pos.append(Vector4.ZERO)
+		col.append(Vector4.ZERO)
+	m.set_shader_parameter("light_pos", pos)
+	m.set_shader_parameter("light_col", col)
+	m.set_shader_parameter("light_count", n)
+	m.set_shader_parameter("use_scene", n > 0)
+	m.set_shader_parameter("unit_ambient", 0.16)
+	m.set_shader_parameter("soft", 0.25)
+	m.set_shader_parameter("ambient_col", Color(0.5, 0.52, 0.66))
+	m.set_shader_parameter("light_height", LIGHT_H)
+	bone.material = m
 
 func _process(_dt: float) -> void:
 	_pose(Time.get_ticks_msec() / 1000.0 + t0)

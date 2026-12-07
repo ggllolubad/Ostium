@@ -94,6 +94,25 @@ def shade_map(flat, passes, box):
     return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGB")
 
 
+BODY_K = 1.0      # how strongly the figure's own roundness turns toward a light (shade_map's slopes, body_normals)
+
+
+def body_normals(alpha, H):
+    """The figure as a rounded body (Cole, 2026-12-07: a lamp to one side should light that side of the whole figure,
+    not only the edges of each part): its silhouette (`alpha`, the rest pose's flat layers together) blown up into a
+    soft dome whose slopes face out from the middle of every limb and of the body. Returns the dome's normal's x and y
+    (screen axes, -1..1) per pixel; H is the canvas height, which sets the dome's reach."""
+    from scipy import ndimage
+    inside = alpha > 0.5
+    D = 0.06 * H
+    d = np.minimum(ndimage.distance_transform_edt(inside), D) / D
+    h = D * np.sqrt(np.clip(1 - (1 - d) ** 2, 0, 1)) * inside
+    h = ndimage.gaussian_filter(h, 0.012 * H)
+    gy, gx = np.gradient(h)
+    n = np.sqrt(gx * gx + gy * gy + 1)
+    return -gx / n, -gy / n
+
+
 def import_rig(key, src):
     rig = json.load(open(os.path.join(src, "rig.json")))
     # relight passes (art/party/render_rig_lit.js): the layers are stored in flat colour with a shading map beside each
@@ -112,7 +131,7 @@ def import_rig(key, src):
         if shaded is None:
             continue
         full.alpha_composite(shaded, (round(spos[0]), round(spos[1])))   # the rest pose keeps the painted light
-        part, pos = shaded, spos
+        part, pos, sm = shaded, spos, None
         if relit:
             flat = Image.open(os.path.join(lit, "flat", L["name"] + ".png")).convert("RGBA")
             bb = flat.getchannel("A").getbbox()
@@ -121,9 +140,26 @@ def import_rig(key, src):
                 part, pos = crop_scale(flat)
                 passes = {p: Image.open(os.path.join(lit, p, L["name"] + ".png")) for p in ("l", "r", "u", "d")}
                 sm = shade_map(flat, passes, box).resize(part.size, Image.LANCZOS)
-                sm.save(os.path.join(dst, L["name"] + "_s.webp"), quality=Q, method=6)
         part.save(os.path.join(dst, L["name"] + ".webp"), quality=Q, method=6)
-        layers.append({"name": L["name"], "bone": L["bone"], "z": L["z"], "pos": pos, "size": [part.width, part.height]})
+        layers.append({"name": L["name"], "bone": L["bone"], "z": L["z"], "pos": pos, "size": [part.width, part.height], "_sm": sm, "_part": part})
+    if relit:
+        # the figure's roundness on top of each part's own shading (body_normals), read where each part lies at rest
+        sil = Image.new("RGBA", full.size)
+        for l in layers:
+            sil.alpha_composite(l["_part"], (round(l["pos"][0]), round(l["pos"][1])))
+        nx, ny = body_normals(np.asarray(sil.getchannel("A"), np.float32) / 255.0, full.height)
+        for l in layers:
+            if l["_sm"] is None:
+                continue
+            x0, y0 = round(l["pos"][0]), round(l["pos"][1])
+            w, h = l["_sm"].size
+            pad = lambda a: np.pad(a, ((0, max(0, y0 + h - a.shape[0])), (0, max(0, x0 + w - a.shape[1]))))[y0:y0 + h, x0:x0 + w]
+            a = np.asarray(l["_sm"], np.float32) / 255.0
+            a[..., 0] = np.clip(a[..., 0] + 0.5 * BODY_K * pad(nx), 0, 1)
+            a[..., 1] = np.clip(a[..., 1] + 0.5 * BODY_K * pad(ny), 0, 1)
+            Image.fromarray((a * 255 + 0.5).astype(np.uint8), "RGB").save(os.path.join(dst, l["name"] + "_s.webp"), quality=Q, method=6)
+    for l in layers:
+        l.pop("_sm"), l.pop("_part")
     bb = full.getchannel("A").getbbox()
     full.save(os.path.join(dst, "full.webp"), quality=Q, method=6)
     bones = {b: {"pivot": [round(v["pivot"][0] * RS, 2), round(v["pivot"][1] * RS, 2)], "parent": v["parent"]} for b, v in rig["bones"].items()}
@@ -151,6 +187,15 @@ def import_rig(key, src):
                     if part is None:
                         continue
                     fn = f"{L['name']}__{el}"
+                    vlit = lit + "_" + el   # the variant's own relight passes (render_rig_lit.js <module> elementalist_<el> signs)
+                    if relit and os.path.isdir(os.path.join(vlit, "flat")):
+                        flat = Image.open(os.path.join(vlit, "flat", L["name"] + ".png")).convert("RGBA")
+                        bb = flat.getchannel("A").getbbox()
+                        if bb:
+                            box = (max(0, bb[0] - 2), max(0, bb[1] - 2), min(flat.width, bb[2] + 2), min(flat.height, bb[3] + 2))
+                            part, pos = crop_scale(flat)
+                            passes = {p: Image.open(os.path.join(vlit, p, L["name"] + ".png")) for p in ("l", "r", "u", "d")}
+                            shade_map(flat, passes, box).resize(part.size, Image.LANCZOS).save(os.path.join(dst, fn + "_s.webp"), quality=Q, method=6)
                     part.save(os.path.join(dst, fn + ".webp"), quality=Q, method=6)
                     vs[L["name"]] = {"file": fn, "pos": pos, "size": [part.width, part.height]}
             out["variants"][el] = vs

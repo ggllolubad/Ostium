@@ -80,7 +80,10 @@ def live_keeper(room, work, pic, visible, d):
     M = np.where(den < 3, np.median(Wm[Am[..., 0] > 0.5], 0) if (Am > 0.5).any() else 1.0, M)
     Image.fromarray(np.clip(M * 255, 0, 255).astype(np.uint8)).save(os.path.join(d, "mult.png"), optimize=True)
     box = [round(bx0 / PIC - ox, 2), round(by0 / PIC - oy, 2), round((bx1 - bx0) / PIC, 2), round((by1 - by0) / PIC, 2)]
-    return {"rig": "ky_" + LIVE[room], "box": [round(x, 2), round(y, 2), round(w, 2), round(h, 2)], "flip": bool(pl.get("flip")), "front": box, "mult": box}
+    out = {"rig": "ky_" + LIVE[room], "box": [round(x, 2), round(y, 2), round(w, 2), round(h, 2)], "flip": bool(pl.get("flip")), "front": box, "mult": box}
+    if pl.get("lamps"):
+        out["lamps"] = pl["lamps"]   # the room's lights as the keeper sees them (room.js), for the relit keeper
+    return out
 
 
 def hull(pts):
