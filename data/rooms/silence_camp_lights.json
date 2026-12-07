@@ -1,0 +1,13 @@
+{
+ "room": "silence_camp",
+ "lights": [],
+ "ambient": {
+  "col": [
+   0.884,
+   0.907,
+   0.95
+  ],
+  "level": 0.625
+ },
+ "made_by": "tools/art/room_probe.py"
+}

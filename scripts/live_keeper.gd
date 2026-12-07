@@ -80,26 +80,46 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 
 ## The room's own lamps on a relit keeper (Cole, 2026-12-07: figures lit by the scene's lights, not their painted light).
 ## room.js records each lamp as the keeper's chest sees it: its direction (x right, y down the screen, z toward us) and
-## how strongly it reaches them by the falloff the room's walls are lit with. Each becomes a light in the keeper's own
-## viewport standing off in that direction, far enough that it lights the whole figure about evenly; a lamp behind the
-## keeper reaches less of the side we see.
+## how strongly it reaches them by the falloff the room's walls are lit with.
 const LAMP_COL := Color(1.0, 0.62, 0.34)
-const LAMP_GAIN := 1.8
 const LIGHT_H := 420.0      # how far in front of the figure a lamp straight ahead would stand, viewport px
 func _light(box: Rect2, lamps: Array, flip: bool) -> void:
-	var m := ShaderMaterial.new()
-	m.shader = BoneRig.RIG_LIT
-	var chest := (Vector2(box.size.x * 0.5, box.size.y * (790.0 - 357.0) / 820.0) + Vector2(PAD, PAD)) * SS
-	var pos := PackedVector4Array()
-	var col := PackedVector4Array()
+	var m := lit_material()
+	var L := []
 	for l in lamps:
 		var d: Array = l.dir
-		var dx := float(d[0]) * (-1.0 if flip else 1.0)
-		var front := float(d[2])
-		var at := chest + Vector2(dx, float(d[1])) / maxf(front, 0.25) * LIGHT_H
-		var I := float(l.reach) * LAMP_GAIN * lerpf(0.4, 1.0, clampf(0.5 + 0.5 * front, 0.0, 1.0))
-		pos.append(Vector4(at.x, at.y, 1.0e6, 0.0))
-		col.append(Vector4(LAMP_COL.r, LAMP_COL.g, LAMP_COL.b, I))
+		L.append({"dir": Vector3(d[0], d[1], d[2]), "reach": float(l.reach), "col": LAMP_COL})
+	set_lights(m, chest_of(box), L, flip, 0.16, Color(0.5, 0.52, 0.66))
+	bone.material = m
+
+## Where a keeper's chest is in its own viewport (the rig canvas is 820 px tall with the feet at 790, 325 px a metre).
+static func chest_of(box: Rect2) -> Vector2:
+	return (Vector2(box.size.x * 0.5, box.size.y * (790.0 - 357.0) / 820.0) + Vector2(PAD, PAD)) * SS
+
+## A relit figure's own lights (not the fight's RoomLight list): shaders/rig_lit with its own parameters.
+static func lit_material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = BoneRig.RIG_LIT
+	m.set_shader_parameter("soft", 0.25)
+	m.set_shader_parameter("light_height", LIGHT_H)
+	return m
+
+## Lights a relit figure drawn in its own viewport. Each light is {dir: Vector3 toward it from the chest (x right, y down
+## the screen, z toward us), reach: how strongly it lights the figure, col}; it becomes a light in the viewport standing
+## off in that direction, far enough that it lights the whole figure about evenly. A light behind the figure reaches
+## less of the side we see. `mirror`: the viewport is shown mirrored, so its lights are too. Also used by the yard
+## (scripts/yard_life.gd: the moon and the lanterns).
+const GAIN := 1.8
+static func set_lights(m: ShaderMaterial, chest: Vector2, lights: Array, mirror: bool, ambient: float, ambient_col: Color) -> void:
+	var pos := PackedVector4Array()
+	var col := PackedVector4Array()
+	for l in lights.slice(0, RoomLight.MAX):
+		var d: Vector3 = l.dir
+		var at := chest + Vector2(d.x * (-1.0 if mirror else 1.0), d.y) / maxf(d.z, 0.25) * LIGHT_H
+		var I := float(l.reach) * GAIN * lerpf(0.4, 1.0, clampf(0.5 + 0.5 * d.z, 0.0, 1.0))
+		var c: Color = l.col
+		pos.append(Vector4(at.x, at.y, 1.0e6, float(l.get("kind", 0.0))))
+		col.append(Vector4(c.r, c.g, c.b, I))
 	var n := pos.size()
 	while pos.size() < RoomLight.MAX:
 		pos.append(Vector4.ZERO)
@@ -108,11 +128,8 @@ func _light(box: Rect2, lamps: Array, flip: bool) -> void:
 	m.set_shader_parameter("light_col", col)
 	m.set_shader_parameter("light_count", n)
 	m.set_shader_parameter("use_scene", n > 0)
-	m.set_shader_parameter("unit_ambient", 0.16)
-	m.set_shader_parameter("soft", 0.25)
-	m.set_shader_parameter("ambient_col", Color(0.5, 0.52, 0.66))
-	m.set_shader_parameter("light_height", LIGHT_H)
-	bone.material = m
+	m.set_shader_parameter("unit_ambient", ambient)
+	m.set_shader_parameter("ambient_col", ambient_col)
 
 func _process(_dt: float) -> void:
 	_pose(Time.get_ticks_msec() / 1000.0 + t0)

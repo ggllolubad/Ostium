@@ -1,0 +1,13 @@
+{
+ "room": "silence_tundra",
+ "lights": [],
+ "ambient": {
+  "col": [
+   0.888,
+   0.908,
+   0.95
+  ],
+  "level": 0.625
+ },
+ "made_by": "tools/art/room_probe.py"
+}

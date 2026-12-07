@@ -395,17 +395,18 @@ var room_glow: ColorRect = null
 ## it off (for before and after comparisons).
 func _light_rooms() -> void:
 	var sh: Shader = load("res://shaders/room_lit.gdshader")
+	var relit := RoomLight.active and RoomLight.ROOMS_RELIT
 	for pair in [[room_far, 0.8], [room_mid, 1.0], [room_fore, 0.7], [floor_ext, 0.75], [ceil_ext, 0.8]]:
-		if not RoomLight.active:
+		if not relit:
 			(pair[0] as CanvasItem).material = null
 			continue
 		var m := RoomLight.material(sh)
 		m.set_shader_parameter("depth_k", pair[1])
 		(pair[0] as CanvasItem).material = m
 	if room_glow != null:
-		room_glow.visible = RoomLight.active
+		room_glow.visible = relit
 		return
-	if not RoomLight.active:
+	if not relit:
 		return
 	room_glow = ColorRect.new()
 	room_glow.size = Vector2(1600, 600)
@@ -1468,6 +1469,7 @@ func _hide_ordo_full() -> void:
 
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
+	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	if ordo_strip == null:
 		return
 	var m := get_global_mouse_position()

@@ -100,6 +100,7 @@ const RING_ROOM := {"smithy": "smithy", "almonry": "almonry", "cellarium": "cell
 	"guesthouse": "guesthouse", "scriptorium": "scriptorium", "sacristy": "sacristy", "chapter": "chapter"}
 
 func show_garth() -> void:
+	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	Run.meta_load()
 	if not Run.guest and not SaveIO.exists(Run.meta_path()):
 		Run.meta_save()   # a new abbey's starting company is kept, so the church shows the heroes the yard did
@@ -399,6 +400,7 @@ func _garth_hero(p: Dictionary, company: Array) -> void:
 
 # ================================================================== an interior
 func show_room(room: String) -> void:
+	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	Run.meta_load()
 	_clear_scene()
 	place = room
@@ -1104,6 +1106,7 @@ func enter() -> void:
 var title_ui: Control
 
 func show_title() -> void:
+	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	visible = true
 	input_on = false
 	show_garth()

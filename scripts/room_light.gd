@@ -11,7 +11,10 @@ const ROOM_SIZE := Vector2(1480, 470)
 static var lights: Array = []     # {pos: Vector2 (canvas px), range: float (canvas px), col: Color, I: float, kind: String}
 static var mats: Array = []       # weakrefs
 static var version := 0
-static var active := false        # the current room has a lights file: only then are rooms and figures relit
+static var active := false        # the current room has a lights file: only then are figures lit by it
+## The rooms keep their painted light (Cole, 2026-12-07: the figures are lit to match the painting; the painting is
+## not relit). True brings back the 2026-11-29 prototype that relit the room layers and laid halos over them.
+const ROOMS_RELIT := false
 static var look := {"ambient": 0.42, "ambient_col": Color(0.78, 0.8, 0.88), "unit_ambient": 0.5, "side": 0.6, "rim": 1.1,
 	"glow": 1.0, "shadow": 0.62}
 
@@ -19,16 +22,29 @@ static var look := {"ambient": 0.42, "ambient_col": Color(0.78, 0.8, 0.88), "uni
 ## painting's coordinates to the canvas.
 static func load_room(room: String, layer: Control) -> void:
 	lights = []
+	fx.clear()
 	var path := "res://data/rooms/%s_lights.json" % room
 	active = FileAccess.file_exists(path) and OS.get_environment("OSTIUM_FLAT") == ""
 	if active:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 		var xf := layer.get_global_transform()
 		var k := xf.get_scale().x * (layer.size.x / ROOM_SIZE.x)
+		var amb: Dictionary = d.get("ambient", {}) if d is Dictionary else {}
+		if not amb.is_empty():   # the room's own average light (tools/art/room_probe.py)
+			look.unit_ambient = float(amb.level)
+			look.ambient_col = Color(amb.col[0], amb.col[1], amb.col[2])
 		for l in (d.get("lights", []) if d is Dictionary else []):
 			var p: Vector2 = xf * (Vector2(l.u, l.v) * layer.size)
 			var c: Array = l.col
 			lights.append({"pos": p, "range": float(l.range) * k, "col": Color(c[0], c[1], c[2]), "I": float(l.I), "kind": String(l.kind)})
+	version += 1
+	refresh()
+
+## No room's lights (out of the fight): lit materials fall back to their painted look.
+static func clear() -> void:
+	lights = []
+	fx.clear()
+	active = false
 	version += 1
 	refresh()
 
@@ -55,19 +71,73 @@ static func refresh() -> void:
 static func _push(m: ShaderMaterial) -> void:
 	var pos := PackedVector4Array()
 	var col := PackedVector4Array()
-	for l in lights.slice(0, MAX):
+	# the effects' lights go in first (at most FX_MAX), the room's fill what is left
+	var now := Time.get_ticks_msec() / 1000.0
+	for id in fx:
+		if pos.size() >= FX_MAX:
+			break
+		var e: Dictionary = fx[id]
+		var I: float = e.I * _fx_fade(e, now)
+		pos.append(Vector4(e.pos.x, e.pos.y, e.range, e.kind))
+		col.append(Vector4(e.col.r, e.col.g, e.col.b, I))
+	for l in lights.slice(0, MAX - pos.size()):
 		var kind_id: float = {"flame": 0.0, "fire": 1.0, "window": 2.0, "moon": 3.0, "sky": 4.0}.get(l.kind, 0.0)
 		pos.append(Vector4(l.pos.x, l.pos.y, l.range, kind_id))
 		col.append(Vector4(l.col.r, l.col.g, l.col.b, l.I))
+	var n := pos.size()
 	while pos.size() < MAX:
 		pos.append(Vector4.ZERO)
 		col.append(Vector4.ZERO)
 	m.set_shader_parameter("light_pos", pos)
 	m.set_shader_parameter("light_col", col)
-	m.set_shader_parameter("light_count", min(lights.size(), MAX))
+	m.set_shader_parameter("light_count", n)
 	m.set_shader_parameter("use_scene", active)
 	for k in look:
 		m.set_shader_parameter(k, look[k])
+
+# ------------------------------------------------------------------ effects' lights (Cole, 2026-12-07)
+## Light thrown by what happens in the fight: the Elementalist's attuned course in the hand, a bolt or a flask in flight,
+## an element bursting on its target, sparks off a blow. Each is one entry in the lights every figure is lit by (kind 5:
+## no flicker, no halo; kind 0 flickers like a flame), set or moved every frame by whatever makes it and dropped when it
+## runs out. They do not move the figures' shadows (strongest() reads the room's lights only).
+const FX_MAX := 8
+static var fx := {}       # id -> {pos: Vector2 (canvas px), col: Color, I, range, kind, t0, life (s; < 0: until cleared)}
+static var _fx_n := 0
+
+## Sets (or moves) an effect's light. `life` < 0 keeps it until fx_clear(id); otherwise it fades out over `life` s.
+static func fx_set(id: String, pos: Vector2, col: Color, I: float, rng: float, kind := 5.0, life := -1.0) -> void:
+	var e: Dictionary = fx.get(id, {})
+	var keep_t := not e.is_empty() and life < 0.0
+	fx[id] = {"pos": pos, "col": col, "I": I, "range": rng, "kind": kind, "life": life,
+		"t0": e.t0 if keep_t else Time.get_ticks_msec() / 1000.0}
+
+## A short flash that fades by itself (an element bursting, sparks off a blow).
+static func fx_flash(pos: Vector2, col: Color, I: float, rng: float, dur := 0.35) -> void:
+	_fx_n += 1
+	fx_set("flash%d" % _fx_n, pos, col, I, rng, 5.0, dur)
+
+static func fx_clear(id: String) -> void:
+	fx.erase(id)
+
+static func _fx_fade(e: Dictionary, now: float) -> float:
+	if float(e.life) < 0.0:
+		return 1.0
+	var u: float = (now - float(e.t0)) / maxf(float(e.life), 0.01)
+	return clampf(1.0 - u, 0.0, 1.0) * clampf(u * 12.0, 0.0, 1.0)   # a quick rise, then fading out
+
+## Every frame while a fight is on (main.gd): drops spent effects and pushes the lights if any effect is lit.
+static var _fx_was := false
+static func tick() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	for id in fx.keys():
+		var e: Dictionary = fx[id]
+		if float(e.life) >= 0.0 and now - float(e.t0) > float(e.life):
+			fx.erase(id)
+	if not active:
+		return
+	if not fx.is_empty() or _fx_was:
+		refresh()
+	_fx_was = not fx.is_empty()
 
 ## How strongly a light reaches a point (the same falloff the shaders use).
 static func reach(l: Dictionary, at: Vector2) -> float:

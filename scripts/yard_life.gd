@@ -59,13 +59,19 @@ func _add_keeper(name: String, at: Vector2) -> void:
 	if not BoneRig.has_rig(key):
 		return
 	var k0 := (AbbeyRing.FL / maxf(at.length(), 2.0)) / KPPM   # stage px per rig px where it stands
-	var lk := LiveKeeper.make(key, Rect2(-KFOOT * k0, Vector2(600, 820) * k0))
+	var box := Rect2(-KFOOT * k0, Vector2(600, 820) * k0)
+	var lk := LiveKeeper.make(key, box)
 	var holder := Node2D.new()
 	var shadow := Shadow.new()
 	holder.add_child(shadow)
 	holder.add_child(lk)
 	add_child(holder)
-	people.append({"node": holder, "keeper": lk, "shadow": shadow, "k0": k0, "path": [], "at": at})
+	var P := {"node": holder, "keeper": lk, "shadow": shadow, "k0": k0, "path": [], "at": at}
+	if lk.bone.relit():
+		P.mat = LiveKeeper.lit_material()
+		P.chest = LiveKeeper.chest_of(box)
+		lk.bone.material = P.mat
+	people.append(P)
 
 func _add(kind: String, o: Dictionary) -> void:
 	var key := String(o.get("rig", "folk_" + kind))
@@ -108,9 +114,15 @@ func _add(kind: String, o: Dictionary) -> void:
 	holder.add_child(shadow)
 	holder.add_child(f)
 	add_child(holder)
-	people.append({"node": holder, "fig": f, "spr": spr, "shadow": shadow, "k0": k0, "rs": float(j.get("scale", 0.45)),
+	var P := {"node": holder, "fig": f, "spr": spr, "shadow": shadow, "k0": k0, "rs": float(j.get("scale", 0.45)),
 		"path": path, "s": randf() * maxf(0.01, _len(path)), "dir": 1.0 if randf() < 0.5 else -1.0, "speed": float(o.get("speed", 0.0)),
-		"pause": 0.0, "at": at, "face_to": o.get("face_to", null), "hop": {}})
+		"pause": 0.0, "at": at, "face_to": o.get("face_to", null), "hop": {}}
+	if b.relit():
+		# lit by the moon and the lanterns it passes (_lights_at), not tinted
+		P.mat = LiveKeeper.lit_material()
+		P.chest = (foot - Vector2(0, 1.1 * PX_PER_M * float(j.get("scale", 0.45))) + Vector2(PAD, PAD)) * k0
+		b.material = P.mat
+	people.append(P)
 	f._pose(0.0, 0.0)
 
 ## The contact shadow under a figure's feet.
@@ -157,6 +169,28 @@ func _warmth(p: Vector2) -> float:
 		w += float(l[4]) * maxf(0.0, 1.0 - dd / (float(l[3]) * 1.3))
 	return clampf(w * 1.6, 0.0, 0.85)
 
+## The lights a relit figure standing at `p` takes (Cole, 2026-12-07: figures lit by the scene's lights): the moon
+## from where it stands in the sky (town3d.js MOON) and every lantern and lit door near enough (yard.json life.warm:
+## x, y, z, reach, strength), each as LiveKeeper.set_lights wants it, turned into the view's axes.
+const MOON := Vector3(-0.43, 0.41, 0.8)
+const MOON_COL := Color(0.62, 0.7, 0.98)
+const LANTERN := Color(1.0, 0.7, 0.42)
+const YARD_AMB := 0.34                       # the night sky's fill: a figure with the moon behind it still reads
+const YARD_AMB_COL := Color(0.5, 0.56, 0.78)
+func _view_dir(v: Vector3) -> Vector3:
+	var h := Vector2(v.x, v.z).length()
+	var a := atan2(v.x, v.z) - ring.heading
+	return Vector3(h * sin(a), -v.y, -h * cos(a)).normalized()
+
+func _lights_at(p: Vector2) -> Array:
+	var out := [{"dir": _view_dir(MOON), "reach": 0.6, "col": MOON_COL, "kind": 3.0}]
+	for l in life.get("warm", []):
+		var v := Vector3(float(l[0]) - p.x, float(l[1]) - 1.1, float(l[2]) - p.y)
+		var r := 2.2 * float(l[4]) * maxf(0.0, 1.0 - v.length() / (float(l[3]) * 1.3))
+		if r > 0.01:
+			out.append({"dir": _view_dir(v), "reach": r, "col": LANTERN})
+	return out
+
 func _process(delta: float) -> void:
 	if ring == null:
 		return
@@ -170,6 +204,8 @@ func _process(delta: float) -> void:
 			kn.visible = kp[2] > 0.5 and absf(krel) < 1.05
 			if kn.visible:
 				kn.position = kp[0]
+				if P.has("mat"):
+					LiveKeeper.set_lights(P.mat, P.chest, _lights_at(P.at), false, YARD_AMB, YARD_AMB_COL)
 				var ks: float = (float(kp[1]) / KPPM) / float(P.k0)
 				(P.keeper as Node2D).scale = Vector2(ks, ks)
 				(P.shadow as Shadow).w = 0.45 * float(kp[1])
@@ -231,7 +267,10 @@ func _process(delta: float) -> void:
 		f.scale = Vector2(-f.facing * sc, sc)
 		(P.shadow as Shadow).w = 0.42 * pxm
 		(P.shadow as Shadow).queue_redraw()
-		f.modulate = NIGHT.lerp(WARM, _warmth(pos))
+		if P.has("mat"):
+			LiveKeeper.set_lights(P.mat, P.chest, _lights_at(pos), f.facing > 0.0, YARD_AMB, YARD_AMB_COL)
+		else:
+			f.modulate = NIGHT.lerp(WARM, _warmth(pos))
 		f._pose(t + f.t0, stride)
 		f.bone.offset = f.bone.base_offset + Vector2(0, -bob * float(P.k0) / SS)
 		order.append([zc, node])

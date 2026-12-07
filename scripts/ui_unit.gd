@@ -562,6 +562,7 @@ func _notification(what: int) -> void:
 ## Idle styles and action profiles are procedural: each layer group is rotated or offset about its pivot.
 func _process(delta: float) -> void:
 	_light_tick()
+	_held_light()
 	t_idle += delta
 	if not act.is_empty():
 		act.t += delta
@@ -861,6 +862,21 @@ func _pose_bones() -> void:
 	bone.lean = lean
 	bone.squash = squash
 	bone.queue_redraw()
+
+## The Elementalist's attuned course held in the hand lights the hand, the face and whoever stands near (Cole,
+## 2026-12-07): a light of the course's colour that follows the hand (RoomLight fx; fire flickers).
+func _held_light() -> void:
+	if bone == null or not bone.rig.has("variants") or bone.variant == "":
+		return
+	var id := "held%d" % get_instance_id()
+	if not RoomLight.active or not is_visible_in_tree() or hp <= 0:
+		RoomLight.fx_clear(id)
+		return
+	var c: Color = Vfx.EL.get(bone.variant, Color.WHITE)
+	RoomLight.fx_set(id, get_global_transform() * hand_point(), c, 0.55 if bone.variant != "void" else 0.3, 240.0, 0.0 if bone.variant == "fire" else 5.0)
+
+func _exit_tree() -> void:
+	RoomLight.fx_clear("held%d" % get_instance_id())
 
 # ------------------------------------------------------------------ light and shadow (2026-11-29)
 ## The rig is drawn into one group so the fight's lights can shade it as a single figure, and a shadow node is laid
