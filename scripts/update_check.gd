@@ -23,7 +23,7 @@ var _hub: Node
 var _shown := false
 
 func _ready() -> void:
-	if OS.has_feature("editor"):
+	if OS.has_feature("editor") or Demo.web():   # the browser always loads the newest build
 		return
 	source = detect_source()
 	var mine := PatchNotes.local_builds()

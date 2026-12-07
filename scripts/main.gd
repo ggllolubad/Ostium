@@ -1853,7 +1853,7 @@ func _toggle_glossary() -> void:
 func _input(ev: InputEvent) -> void:
 	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
 	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
-			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)):
+			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web():
 		SettingsPanel.toggle_display()
 		get_viewport().set_input_as_handled()
 

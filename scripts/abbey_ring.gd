@@ -43,6 +43,9 @@ var _press_at := Vector2.ZERO
 var _mouse_seen := false   # the pointer has moved over the view (so hover follows it as the view coasts)
 ## Whether the player may turn and click (the hub holds it off under the title, a panel or a transition)
 var can_input: Callable = func(): return true
+## Set before the ring enters the tree: the view stays turned to this building and only it can be entered (the browser
+## demo, scripts/demo.gd). The others still name themselves on hover.
+var lock := ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -77,6 +80,8 @@ func _ready() -> void:
 	add_child(life)
 	life.setup(self, meta)
 	_build_plaque()
+	if lock != "" and _meta.get("buildings", {}).has(lock):
+		heading = wrapf(float(_meta.buildings[lock].az), -PI, PI)
 	_push()
 
 # ---- hover
@@ -127,7 +132,7 @@ func hover_at(p: Vector2) -> void:
 			var col: Array = _meta.buildings[k].colour
 			_mat.set_shader_parameter("hover_col", Vector3(col[0] / 255.0, col[1] / 255.0, col[2] / 255.0))
 			_plaque_name.text = NAMES.get(k, [k, ""])[0]
-			_plaque_sub.text = NAMES.get(k, [k, ""])[1]
+			_plaque_sub.text = NAMES.get(k, [k, ""])[1] if lock == "" or k == lock else "In the full game"
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if _hover != "" else Control.CURSOR_ARROW
 
 func _place_plaque() -> void:
@@ -147,6 +152,8 @@ func _place_plaque() -> void:
 	_plaque.modulate.a = _hover_amt
 
 func set_heading(h: float) -> void:
+	if lock != "":
+		return
 	heading = h
 	_push()
 
@@ -170,7 +177,7 @@ func _gui_input(e: InputEvent) -> void:
 	elif e is InputEventMouseMotion and not _drag:
 		_mouse_seen = true
 		hover_at(e.position)
-	elif e is InputEventMouseMotion and _drag:
+	elif e is InputEventMouseMotion and _drag and lock == "":
 		var d: float = -e.relative.x / FL   # the yard follows the cursor
 		heading += d
 		_vel = d / max(get_process_delta_time(), 1.0 / 240.0)
@@ -182,11 +189,11 @@ func _process(dt: float) -> void:
 	if not live and _hover != "":
 		_hover = ""
 		mouse_default_cursor_shape = Control.CURSOR_ARROW
-	if not live:
+	if not live or lock != "":
 		pass
 	elif Input.is_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
 		k -= 1.0
-	if live and (Input.is_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D)):
+	if live and lock == "" and (Input.is_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D)):
 		k += 1.0
 	if k != 0.0:
 		_vel = lerp(_vel, k * KEY_SPEED, clamp(dt * 8.0, 0.0, 1.0))
@@ -221,7 +228,7 @@ func rect_of(key: String) -> Rect2:
 var _facing := ""
 func face(key: String, secs := 1.2) -> void:
 	var b: Dictionary = _meta.get("buildings", {}).get(key, {})
-	if b.is_empty() or _facing == key:
+	if b.is_empty() or _facing == key or lock != "":
 		return
 	_facing = key
 	_vel = 0.0

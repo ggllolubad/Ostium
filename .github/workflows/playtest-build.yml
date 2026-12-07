@@ -128,6 +128,27 @@ jobs:
           /tmp/butler/butler push dist/itch_mac lemoncarton/ostium:mac-playtest --userversion "$v" || \
             echo "::warning::itch.io Mac upload failed (see the butler output above); the GitHub release is unaffected"
 
+      # The browser demo (scripts/demo.gd): the church, the crypt and one Hunt in the first world, played in the itch.io
+      # page. Last, because it repacks the paintings and sound effects smaller in this throwaway checkout (itch takes
+      # files up to 200 MB in a browser game) and reimports; the desktop builds above keep the full-quality files.
+      # Never fails the build. On itch the upload needs "This file will be played in the browser" ticked once.
+      - name: Build the web demo and push it to itch.io
+        continue-on-error: true
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          python3 tools/web_demo_filter.py --web-assets
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+          mkdir -p dist/web
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-release "Web demo" dist/web/index.html
+          test -s dist/web/index.pck
+          ls -la dist/web
+          size=$(stat -c %s dist/web/index.pck)
+          if [ "$size" -gt 199000000 ]; then echo "::warning::web demo pck is $size bytes, over itch's 200 MB file limit"; exit 1; fi
+          if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping the web demo upload"; exit 0; fi
+          [ -x /tmp/butler/butler ] || { curl -sSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default; mkdir -p /tmp/butler && unzip -q -o /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler; }
+          /tmp/butler/butler push dist/web lemoncarton/ostium:web-demo --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+
       # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
       # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
       - name: Post patch notes to Discord

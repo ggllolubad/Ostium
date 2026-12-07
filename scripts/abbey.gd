@@ -721,6 +721,13 @@ static func return_home() -> Dictionary:
 		out.ostia += g
 		out.lines.append("Fenn melts %d gold into %d ostia." % [int(r.gold), g])
 	m.provisions = {"food": 0, "light": 0, "medicine": 0, "tools": 0, "belt": []}
+	if Demo.active():
+		# the browser demo has no Infirmarium, so nothing could ever mend a hurt or Shattered company there
+		for h in m.roster:
+			h.stress = 0
+			h.injuries = []
+			h.shattered = 0
+		out.lines.append("In the demo the company comes home rested and whole. In the full game Sister Wenna's Infirmarium mends them.")
 	refresh_stocks()
 	return out
 

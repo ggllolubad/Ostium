@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Writes the "Web demo" export preset's exclude filter (Cole, 2026-12-06).
+
+The browser demo is the church, the crypt tutorial and one Hunt in the first world (the Drowned Kingdom, after the
+Drowned King). Everything the demo cannot reach is left out of the web build so it loads quickly in an itch.io page:
+every other world's combat rooms, foes' rigs, music and ambience, the other two Drowned rulers, and the abbey's
+buildings other than the church. Everything shared (the yard, heroes, keepers, folk, cards, interface, effects) stays.
+
+The game never loads another world's files in demo mode (its doors stay shut, scripts/demo.gd), and the places that
+could (the bestiary, the audio director) check ResourceLoader.exists first.
+
+Run from the repository root after adding worlds or foes:  python3 tools/web_demo_filter.py
+It rewrites exclude_filter in the preset named "Web demo" in export_presets.cfg and prints the size it leaves out.
+
+itch.io takes files up to 200 MB in a browser game, and the painted art stored losslessly does not fit. Only in a
+throwaway checkout (the playtest workflow's), `--web-assets` also packs the paintings (cards, abbey, combat rooms)
+as smaller lossy WebP and the sound effects as QOA in their .import files; reimport before exporting. Never commit
+that change: the desktop builds keep the full-quality files.
+"""
+import json
+import os
+import re
+import sys
+
+KEEP_WORLDS = {"drowned", "crypt"}
+KEEP_RULER = "drowned_king"      # scripts/demo.gd RULER: the demo's one Hunt
+KEEP_BUILDING = "church"         # scripts/demo.gd BUILDING: the only building of the abbey the demo opens
+BASE = "tests/*, tools/*, balance/*, art/*, docs/*, build/*"
+
+
+def size_of(path):
+    if os.path.isfile(path):
+        return os.path.getsize(path)
+    total = 0
+    for root, _, files in os.walk(path):
+        for f in files:
+            total += os.path.getsize(os.path.join(root, f))
+    return total
+
+
+def main():
+    worlds = json.load(open("data/worlds.json"))
+    enemies = json.load(open("data/enemies.json"))
+    gone_worlds = sorted(k for k in worlds if k not in KEEP_WORLDS)
+    gone_foes = sorted(k for k, e in enemies.items() if e.get("world") not in KEEP_WORLDS
+                       or (e.get("tier") == "boss" and e.get("world") == "drowned" and k != KEEP_RULER))
+
+    pats = []
+    # combat rooms: the drowned rooms have bare names (stair, nave ...), every other world's start with its key
+    rooms = "assets/art/rooms"
+    for w in gone_worlds:
+        if any(f.startswith(w + "_") for f in os.listdir(rooms)):
+            pats.append(f"{rooms}/{w}_*")
+    # foes' rigs (Living Ink and the old sepia drawings), alternates included (<key>__alt)
+    for sub in ("assets/art/rigs_li", "assets/art/rigs"):
+        if not os.path.isdir(sub):
+            continue
+        for d in sorted(os.listdir(sub)):
+            if d.split("__")[0] in gone_foes:
+                pats.append(f"{sub}/{d}/*")
+    # music and ambience: per-world folders under each kind (combat/drowned, camp/barrow ...), one folder per ruler,
+    # and the per-room ambience (amb/room/<room>) named like the rooms above
+    def gone(name, kind):
+        return (name in gone_worlds or any(name.startswith(w + "_") for w in gone_worlds)
+                or (kind == "ruler" and name in gone_foes))
+    for top in ("assets/audio/mus", "assets/audio/amb"):
+        for d in sorted(os.listdir(top)):
+            p = os.path.join(top, d)
+            if not os.path.isdir(p):
+                continue
+            if gone(d, ""):
+                pats.append(f"{top}/{d}/*")
+                continue
+            for sub in sorted(os.listdir(p)):
+                if os.path.isdir(os.path.join(p, sub)) and gone(sub, d):
+                    pats.append(f"{top}/{d}/{sub}/*")
+
+    # the abbey's older lit interiors (hub/int; every room now has its painted still), and the stills, music and
+    # ambience of every building but the church: the demo's yard opens only the church
+    pats.append("assets/art/hub/int/*")
+    for top in ("assets/art/hub/rooms", "assets/audio/mus/abbey", "assets/audio/amb/abbey"):
+        for d in sorted(os.listdir(top)):
+            if os.path.isdir(os.path.join(top, d)) and d != KEEP_BUILDING:
+                pats.append(f"{top}/{d}/*")
+
+    left_out = 0
+    for p in pats:
+        base = p[:-2] if p.endswith("/*") else None
+        if base:
+            left_out += size_of(base)
+        else:
+            d, pre = os.path.split(p[:-1])
+            left_out += sum(size_of(os.path.join(d, f)) for f in os.listdir(d) if f.startswith(pre))
+
+    cfg = open("export_presets.cfg").read()
+    m = re.search(r'(\[preset\.\d+\]\n\nname="Web demo"\n(?:.*\n)*?exclude_filter=")([^"]*)(")', cfg)
+    if not m:
+        sys.exit('No preset named "Web demo" in export_presets.cfg')
+    cfg = cfg[: m.start(2)] + ", ".join([BASE] + pats) + cfg[m.end(2):]
+    open("export_presets.cfg", "w").write(cfg)
+    print(f"{len(pats)} patterns, {left_out / 1e6:.0f} MB of source files left out of the web demo")
+
+
+# throwaway checkouts only (see the docstring): the paintings and sound effects packed smaller for the browser
+WEB_TEXTURES = {"assets/art/cards": 0.8, "assets/art/hub": 0.85, "assets/art/rooms": 0.85}
+WEB_TEXTURE_LIMIT = {"assets/art/hub": 2560}   # the abbey's 3840 px stills; a browser tab rarely shows more
+
+
+def web_assets():
+    n_tex = n_wav = 0
+    for root, _, files in os.walk("assets"):
+        for f in files:
+            if not f.endswith(".import"):
+                continue
+            p = os.path.join(root, f)
+            t = open(p).read()
+            old = t
+            if 'importer="texture"' in t:
+                top = next((d for d in WEB_TEXTURES if root == d or root.startswith(d + "/")), None)
+                if top is None:
+                    continue
+                t = re.sub(r"compress/mode=[01]\b", "compress/mode=1", t)
+                t = re.sub(r"compress/lossy_quality=[0-9.]+", f"compress/lossy_quality={WEB_TEXTURES[top]}", t)
+                if top in WEB_TEXTURE_LIMIT:
+                    t = re.sub(r"process/size_limit=\d+", f"process/size_limit={WEB_TEXTURE_LIMIT[top]}", t)
+                n_tex += t != old
+            elif 'importer="wav"' in t:
+                t = re.sub(r"compress/mode=\d", "compress/mode=2", t)   # QOA: about a fifth of the size
+                n_wav += t != old
+            if t == old:
+                continue
+            for dest in re.findall(r'"res://(\.godot/imported/[^"]+)"', t):
+                for q in (dest, dest.rsplit(".", 1)[0] + ".md5"):
+                    if os.path.exists(q):
+                        os.remove(q)   # so the next --import redoes it
+            open(p, "w").write(t)
+    print(f"web demo: {n_tex} textures and {n_wav} sounds repacked smaller; reimport before exporting")
+
+
+if __name__ == "__main__":
+    main()
+    if "--web-assets" in sys.argv:
+        web_assets()

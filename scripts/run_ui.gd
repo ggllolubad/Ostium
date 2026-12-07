@@ -351,7 +351,10 @@ func show_hub() -> void:
 	# world's door standing open on its world along the east wall, six below and nine on the gallery, the sealed door
 	# among them and the crypt's door in the right wall. Each door is picked where it stands: hover rings it and names it,
 	# the chosen one is ringed in light, a door not yet open is in shadow.
-	_screen("Ostium", "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose.", CHURCH + "room.webp")
+	var sub := "The chamber of doors. The road runs through them in order; each world points to the next." if not road_open else "The road is walked. Every door stands open; cast lots or choose."
+	if Demo.active():
+		sub = "Demo: only the first door opens here. The other fourteen worlds are in the full game, a free download on itch.io."
+	_screen("Ostium", sub, CHURCH + "room.webp")
 	var C: Dictionary = Data._load_json(CHURCH + "room.json")
 	var spots: Dictionary = C.get("spots", {})
 	var order: Array = Data.STORY.order
@@ -393,7 +396,7 @@ func show_hub() -> void:
 		var prev := Run.prev_on_road(wk)
 		var tip := "%s\nAct %s · %s\n%s + %s · %s" % [w.name, ROMAN[int(w.act) - 1], w.act_name, w.pair[0].capitalize(), w.pair[1].capitalize(), w.conjunction]
 		if not open:
-			tip += "\nSealed. Clear %s to open it." % Data.WORLDS[prev].name
+			tip += "\n" + (Demo.LOCKED_NOTE if not Demo.world_in_demo(wk) else "Sealed. Clear %s to open it." % Data.WORLDS[prev].name)
 		sugg_key = "door:" + wk
 		sugg_label = w.name
 		var box := _door_box(sp.poly)
@@ -457,7 +460,10 @@ func show_hub() -> void:
 	for k in w.bosses:
 		bosses.append(Data.ENEMIES[k].name)
 	_rich("[i]Within: " + ", ".join(names) + ".[/i]", Vector2(136, 890), Vector2(812, 40), 13)
-	_lbl(("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + ".", Vector2(136, 928), Vector2(812, 26), 15, UiStyle.font_sc, UiStyle.RED_D)
+	var rl := ("Rulers: " if bosses.size() > 1 else "Ruler: ") + ", ".join(bosses) + "."
+	if Demo.active() and hub_world == Demo.WORLD:
+		rl = "Ruler in the demo: %s. The other %d are in the full game." % [Data.ENEMIES[Demo.RULER].name, bosses.size() - 1]
+	_lbl(rl, Vector2(136, 928), Vector2(812, 26), 15, UiStyle.font_sc, UiStyle.RED_D)
 	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 954), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.GOLD_D)
 	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
 	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
@@ -548,7 +554,7 @@ func _door_box(poly: Array) -> Rect2:
 
 func _pick_door(wk: String) -> void:
 	if not Run.door_open(wk):
-		_toast("Sealed. Clear %s to open it." % Data.WORLDS[Run.prev_on_road(wk)].name)
+		_toast(Demo.LOCKED_NOTE if not Demo.world_in_demo(wk) else "Sealed. Clear %s to open it." % Data.WORLDS[Run.prev_on_road(wk)].name)
 		return
 	hub_world = wk
 	show_hub()
@@ -600,7 +606,9 @@ func show_prepare() -> void:
 	for b in Run.meta.get("board", []):
 		board[String(b.shape)] = String(b.bonus)
 	var sy := 222.0
-	for k in Data.SHAPES.order:
+	if Demo.active():
+		hub_obj = "hunt"   # the demo is one Hunt
+	for k in (["hunt"] if Demo.active() else Data.SHAPES.order):
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
 		var kk: String = k
@@ -623,6 +631,8 @@ func show_prepare() -> void:
 		sy += 62
 	var shp: Dictionary = Data.SHAPES.shapes[hub_obj]
 	var coms: Array = Data.COMMISSIONS.get(hub_world, [])
+	if Demo.active():
+		coms = coms.filter(func(c): return String(c.ruler) == Demo.RULER)
 	var qy := sy + 10
 	if hub_obj == "hunt" and not coms.is_empty():
 		var known := false
@@ -651,6 +661,9 @@ func show_prepare() -> void:
 			if on:
 				_tex("res://assets/art/ui/seal.png", Vector2(500, y + 8), Vector2(38, 38))
 		var wy := qy + coms.size() * 58 + 6
+		if Demo.active():
+			_lbl(Demo.RULER_NOTE, Vector2(110, wy), Vector2(440, 44), 14, UiStyle.font_it, UiStyle.BROWN)
+			wy += 50
 		var q := _panel(Vector2(110, wy), Vector2(440, 836 - wy))
 		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
 		_lbl("The writ", Vector2(126, wy + 8), Vector2(400, 22), 15, UiStyle.font_sc, UiStyle.BROWN)
@@ -2438,12 +2451,16 @@ func show_roster() -> void:
 # ================================================================== end
 func show_end() -> void:
 	var won: bool = Run.r.outcome == "victory"
+	# the browser demo ends when a Drowned ruler falls (Cole, 2026-12-06): checked before end_run() files the result
+	var demo_end := Demo.active() and won and Run.shape_id() == "hunt" and String(Run.r.get("world", "drowned")) == Demo.WORLD
 	Sfx.music("mus.victory" if won else "mus.defeat", 1.0)   # a short cue that ends
 	var depth := Run.current_layer()
 	var o := Run.end_run()
 	_screen("The Door Closes Behind You" if won else "The Deep Keeps Them", "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
 	for wk in Run.r.get("opened", []):
+		if not Demo.world_in_demo(wk):
+			continue   # the demo's next door stays shut; the end-of-demo sheet says why
 		lines.append("[color=#a9822f]A door unseals: %s.[/color]" % Data.WORLDS[wk].name)
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.WORLDS[wk].lead, 38))
 	if Run.r.get("road_done", false):
@@ -2465,6 +2482,41 @@ func show_end() -> void:
 		x += 220
 	_rich("[center]" + "\n".join(lines) + "[/center]", Vector2(250, 400), Vector2(1100, 410), 19)
 	_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; main._show_menu())
+	if demo_end:
+		if not bool(Run.meta.get("demo_done", false)):
+			Run.meta.demo_done = true
+			Run.meta_save()
+			_demo_complete()
+		else:
+			_rich("[center][color=#a9822f]The next door, and thirteen after it, are in the full game.[/color][/center]", Vector2(250, 812), Vector2(1100, 30), 17)
+
+## The end of the browser demo (Cole, 2026-12-06): shown over the homecoming the first time a Drowned ruler falls.
+## Says plainly that this was a slice and where the rest is; the player can keep playing the first world.
+func _demo_complete() -> void:
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.03, 0.02, 0.6)
+	dim.size = Vector2(1600, 1000)
+	Stage.bleed(dim)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	screen.add_child(dim)
+	var p := _panel(Vector2(300, 170), Vector2(1000, 640))
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var parts: Array = [dim, p]
+	parts.append(_lbl("The end of the demo", Vector2(340, 196), Vector2(920, 56), 40, UiStyle.font_bl, UiStyle.RED_D))
+	parts[-1].horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	parts.append(_rich("[center]You cleared the Drowned Kingdom and brought its Tooth home. That was the first world of fifteen.\n\n"
+		+ "The full game opens the abbey around the church, where the keepers fit gear, heal the company and sign recruits, "
+		+ "and the next door with the thirteen after it: rulers, foes and world cards you have not met, the rest of the story, "
+		+ "the callings you have not unlocked yet, and co-op for up to four players. It is free to download for Windows and Mac, "
+		+ "and the itch app keeps it up to date.\n\n"
+		+ "[i]Your progress here stays in this browser. The download starts its own save.[/i][/center]", Vector2(350, 270), Vector2(900, 300), 20))
+	var close := func():
+		for n in parts:
+			if is_instance_valid(n):
+				n.queue_free()
+	parts.append(_go("Get the full game (free)", Vector2(370, 600), Vector2(420, 70), Demo.open_full_game))
+	parts.append(_btn("Join the Discord", Vector2(810, 600), Vector2(420, 70), func(): OS.shell_open(Demo.DISCORD), null, "Bug reports, feedback, co-op partners and every build's patch notes"))
+	parts.append(_btn("Keep playing the demo", Vector2(590, 700), Vector2(420, 56), close, null, "Back to the homecoming. The Drowned Kingdom stays open for more descents."))
 
 
 # ================================================================== co-op: a course drawn on the map

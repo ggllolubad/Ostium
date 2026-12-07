@@ -131,6 +131,8 @@ static func class_unlocked(key: String) -> bool:
 
 ## Debug switch (doors screen): every calling unlocked and every door open. Stored in settings, not in the save.
 static func playtest_all() -> bool:
+	if Demo.active():
+		return false   # the browser demo never unlocks the rest of the game
 	if playtest_override >= 0:
 		return playtest_override == 1
 	return bool(UiStyle.settings.get("playtest_all", false))
@@ -138,6 +140,8 @@ static func playtest_all() -> bool:
 ## Doors follow the road (data/story.json): the Drowned Kingdom is open from the start, and clearing a world
 ## unseals the next door on the road. Once all fifteen are cleared, every door is open and the company may Cast Lots.
 static func door_open(w: String) -> bool:
+	if not Demo.world_in_demo(w):
+		return false
 	return all_cleared() or meta.get("doors", ["drowned"]).has(w)
 
 ## True when every world is cleared, or while the debug switch is on (all doors open, Cast Lots allowed).

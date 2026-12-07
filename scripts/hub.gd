@@ -94,12 +94,15 @@ func _ready() -> void:
 ## plaque; clicking it goes in. The company is no longer stood in the yard: it lives in the UI (the Company button).
 var ring: AbbeyRing = null
 var yard_heading := 0.0     # where the player was facing, so leaving a building brings them back facing its door
+var demo_noted := false   # the browser demo's note about the abbey, shown on the first arrival in the yard
 var company_btn: Control = null   # the row of company headshots at the foot of the yard view
 const RING_ROOM := {"smithy": "smithy", "almonry": "almonry", "cellarium": "cellarium", "infirmarium": "infirmarium",
 	"guesthouse": "guesthouse", "scriptorium": "scriptorium", "sacristy": "sacristy", "chapter": "chapter"}
 
 func show_garth() -> void:
 	Run.meta_load()
+	if not Run.guest and not SaveIO.exists(Run.meta_path()):
+		Run.meta_save()   # a new abbey's starting company is kept, so the church shows the heroes the yard did
 	_clear_scene()
 	place = "garth"
 	Sfx.world("abbey")
@@ -107,13 +110,19 @@ func show_garth() -> void:
 	Sfx.music("mus.abbey")
 	ring = AbbeyRing.new()
 	ring.can_input = func(): return visible and input_on and panel == null and title_ui == null
+	if Demo.active():
+		ring.lock = Demo.BUILDING   # the demo: the yard stays turned to the church
 	world.add_child(ring)
 	ring.set_heading(yard_heading)
 	ring.building_pressed.connect(_ring_pressed)
 	_hud()
 	if main != null and main.coop != null:
 		main.coop.set_place("the garth")
-	if title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
+	if title_ui == null and input_on and Demo.active():
+		if not demo_noted:   # once a visit; clicking another building says it again
+			demo_noted = true
+			note(Demo.ABBEY_NOTE)
+	elif title_ui == null and input_on:   # not behind the title screen: the lesson waits for the player to arrive
 		Tutor.offer("abbey_garth")
 		if Tutor.is_done("room_guesthouse"):
 			# back in the yard after the Guesthouse, before the first descent: every door, one line each; each keeper
@@ -124,6 +133,9 @@ func _ring_pressed(key: String) -> void:
 	if not input_on or panel != null:
 		return
 	yard_heading = ring.heading
+	if Demo.active() and key != Demo.BUILDING:
+		note(Demo.ABBEY_NOTE)
+		return
 	if RING_ROOM.has(key):
 		var room: String = RING_ROOM[key]
 		Sfx.play("hub.building.enter." + room)
@@ -954,7 +966,9 @@ func _hover(p: Vector2) -> void:
 func _click(id: String) -> void:
 	caption.visible = false
 	if place == "garth":
-		if ROOM_OF.has(id):
+		if Demo.active() and ROOM_OF.has(id):
+			note(Demo.ABBEY_NOTE)
+		elif ROOM_OF.has(id):
 			var room: String = ROOM_OF[id]
 			Sfx.play("hub.building.enter." + room)
 			_go(func(): show_room(room))
@@ -1214,15 +1228,29 @@ func _title_ui() -> void:
 	title_ui.add_child(st)
 	title_ui.add_child(_title_rule(Vector2(L, 312), 320.0))
 	var y := 352.0
+	if Demo.active():
+		# the browser demo says what it is before anything else (Cole, 2026-12-06)
+		var dl := _shadow_label("Demo · the first of fifteen worlds", 24, UiStyle.font_it)
+		dl.position = Vector2(L - 2, 324)
+		dl.size = Vector2(700, 34)
+		dl.add_theme_color_override("font_color", UiStyle.GOLD)
+		dl.tooltip_text = Demo.LOCKED_NOTE
+		dl.mouse_filter = Control.MOUSE_FILTER_PASS
+		title_ui.add_child(dl)
+		y += 44.0
 	var items := [["Enter the abbey", _play]]
 	if Run.has_save():
 		items.push_front(["Continue the descent", _continue])
-	items.append(["Play together", func(): CoopGate.open(main)])   # co-op: open your gate or knock at another's (2026-12-02)
+	if Demo.active():
+		items.append(["Get the full game (free)", Demo.open_full_game])
+	elif not Demo.web():
+		items.append(["Play together", func(): CoopGate.open(main)])   # co-op: open your gate or knock at another's (2026-12-02)
 	items.append(["Patch notes", func(): PatchNotes.open_history(title_ui if title_ui != null else self)])   # 2026-12-03
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
-	items.append(["Leave", func(): get_tree().quit()])
+	if not Demo.web():   # a browser tab is closed by the player, not by the game
+		items.append(["Leave", func(): get_tree().quit()])
 	# two tiers: the ways into the game large, then the utilities smaller and quieter after a gap
-	var primary := 3 if Run.has_save() else 2
+	var primary := (3 if Run.has_save() else 2) - (1 if Demo.web() and not Demo.active() else 0)
 	for i in items.size():
 		var it: Array = items[i]
 		if i == primary:
@@ -1236,7 +1264,7 @@ func _title_ui() -> void:
 	title_ui.add_child(dc)
 	# which build this is, quietly, lower left
 	var builds := PatchNotes.local_builds()
-	var stamp := "Playtest"
+	var stamp := "Demo" if Demo.active() else "Playtest"
 	if not builds.is_empty():
 		var d := String(builds[0].get("built", "")).split("T")[0].split("-")
 		if d.size() == 3:
@@ -1358,7 +1386,14 @@ func _play() -> void:
 	tw.tween_callback(tu.queue_free)
 	var pan := create_tween()
 	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	pan.tween_callback(func(): hud.visible = true; input_on = true; Tutor.offer("abbey_garth"))
+	pan.tween_callback(func():
+		hud.visible = true
+		input_on = true
+		if Demo.active():
+			demo_noted = true
+			note(Demo.ABBEY_NOTE)
+		else:
+			Tutor.offer("abbey_garth"))
 
 func _continue() -> void:
 	if title_ui:

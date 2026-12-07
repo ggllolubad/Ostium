@@ -26,7 +26,7 @@ static func display_mode() -> String:
 
 ## Applies the saved display mode to the game window.
 static func apply_display() -> void:
-	if DisplayServer.get_name() == "headless":
+	if DisplayServer.get_name() == "headless" or Demo.web():   # the browser page has its own fullscreen button
 		return
 	if display_mode() == "fullscreen":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -73,7 +73,7 @@ func _build() -> void:
 	r.size = Vector2(480, 30)
 	sheet.add_child(r)
 	var y := 144.0
-	for m in MODES:
+	for m in ([] if Demo.web() else MODES):   # in a browser the page's own fullscreen button does this
 		var b := Button.new()
 		b.text = m[1]
 		b.position = Vector2(40, y)
@@ -89,7 +89,7 @@ func _build() -> void:
 		sheet.add_child(b)
 		y += 58
 	var keys := "Cmd+Ctrl+F or Option+Enter" if OS.has_feature("macos") else "F11 or Alt+Enter"
-	var hint := UiStyle.label(keys + " switches at any time.", 15, UiStyle.font_it, UiStyle.BROWN)
+	var hint := UiStyle.label(keys + " switches at any time." if not Demo.web() else "Use the fullscreen button under the game on its itch.io page.", 15, UiStyle.font_it, UiStyle.BROWN)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.position = Vector2(0, 264)
 	hint.size = Vector2(560, 24)
@@ -155,9 +155,11 @@ func _build() -> void:
 		sheet.add_child(s)
 		sheet.add_child(pct)
 		y += 44
-	# playtest: every calling and door unlocked (was a button on the church screen; moved here 2026-12-04)
+	# playtest: every calling and door unlocked (was a button on the church screen; moved here 2026-12-04);
+	# not in the browser demo, which is only the first world
 	y += 14
 	var pt := Button.new()
+	pt.visible = not Demo.active()
 	pt.text = "Playtest: unlock everything  \u00b7  %s" % ("on" if Run.playtest_all() else "off")
 	pt.tooltip_text = "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched."
 	pt.position = Vector2(40, y)
@@ -188,6 +190,7 @@ func _build() -> void:
 	sf.position = Vector2(220, y + 24)
 	sf.size = Vector2(300, 44)
 	sf.pressed.connect(func(): OS.shell_open(SaveIO.folder()))
+	sf.visible = not Demo.web()   # in a browser the saves live in the browser's own storage
 	sheet.add_child(sf)
 
 ## Ink on parchment: a thin brown groove, the filled part in the sheet's red, a round red grabber.

@@ -161,6 +161,10 @@ func _initialize() -> void:
 					var p := {"kind": OS.get_environment("SCR"), "hero": 0, "level": 5}
 					Run.r.pending.append(p)
 					ui.show_reward()
+				"demoend":   # the browser demo's last screen (run with -- scr out.png --demo)
+					Run.r.outcome = "victory"
+					Run.r.opened = ["rime"]
+					ui.show_end()
 				"end":
 					Run.r.outcome = "defeat"
 					Run.r.heroes[2].dead = true
