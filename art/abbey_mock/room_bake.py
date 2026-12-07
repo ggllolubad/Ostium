@@ -22,15 +22,65 @@ SCRIPT = {"almonry": "interior.js", "smithy": "interior_smithy.js", "cellarium":
           "guesthouse": "interior_guesthouse.js", "scriptorium": "interior_scriptorium.js", "sacristy": "interior_sacristy.js", "chapter": "interior_chapter.js", "church": "interior_church.js"}
 
 
-def render(room, mode, work, tag="keeper", scale=1):
-    d = os.path.join(work, mode + "_" + tag)
+def render(room, mode, work, tag="keeper", scale=1, keeper=""):
+    d = os.path.join(work, mode + "_" + tag + "_" + keeper)
     os.makedirs(d, exist_ok=True)
-    env = dict(os.environ, ROOM_MODE=mode, ROOM_SCALE=str(SCALE), ROOM_MASK_TAG=tag)
+    env = dict(os.environ, ROOM_MODE=mode, ROOM_SCALE=str(SCALE), ROOM_MASK_TAG=tag, ROOM_KEEPER=keeper)
     subprocess.run(["node", os.path.join(HERE, SCRIPT[room]), d, "0", "0"], check=True, env=env, cwd=HERE, stdout=subprocess.DEVNULL)
     svg = glob.glob(os.path.join(d, "*.svg"))[0]
     png = svg[:-4] + ".png"
     subprocess.run(["node", "scenes/render.js", svg, png, str(scale)], check=True, cwd=PARTY, stdout=subprocess.DEVNULL)
     return Image.open(png).convert("RGB")
+
+
+def placement(work, mode="still", tag="keeper", keeper=""):
+    f = glob.glob(os.path.join(work, mode + "_" + tag + "_" + keeper, "*.keeper.json"))
+    return json.load(open(f[0])) if f else {}
+
+
+# each room's keeper as a live rig in the game (Cole, 2026-12-06: the keepers animated in their rooms):
+# tools/art/import_keepers.py imports these from art/party/out/rig/worlds/keepers_yard_<name>
+LIVE = {"almonry": "fenn_counter", "smithy": "hild_room", "cellarium": "godric_room", "infirmarium": "wenna_room", "guesthouse": "hosteller_room",
+        "scriptorium": "lucan_room", "sacristy": "ide_room", "chapter": "aldric_room"}
+
+
+def live_keeper(room, work, pic, visible, d):
+    """The room without its keeper (the game draws the keeper live over it), what stands in front of the keeper (the
+    picture where the keeper is hidden, laid back over the live figure), and the room's washes over the keeper as a
+    multiplier (the keeper drawn flat white). All at the picture's 2x; boxes in stage px."""
+    pl = placement(work, "still", "keeper", "")
+    if not pl.get("box"):
+        return None
+    bare = render(room, "still", work, scale=PIC, keeper="hide")
+    white = np.asarray(render(room, "still", work, scale=PIC, keeper="white"), np.float32)
+    bare.save(os.path.join(d, "room.webp"), quality=94, method=6)
+    W, H = pic.size
+    ox, oy = (W / PIC - 1600) / 2, (H / PIC - 1000) / 2
+    x, y, w, h = pl["box"]
+    # the figure's silhouette where the picture drew it
+    chk = Image.open(os.path.join(HERE, "..", "party", "out", "rig", "worlds", "keepers_yard_" + LIVE[room], "check.png")).convert("RGBA")
+    if pl.get("flip"):
+        chk = chk.transpose(Image.FLIP_LEFT_RIGHT)
+    A = Image.new("L", (W, H), 0)
+    A.paste(chk.getchannel("A").resize((max(1, round(w * PIC)), max(1, round(h * PIC))), Image.LANCZOS), (round((x + ox) * PIC), round((y + oy) * PIC)))
+    A = np.asarray(A, np.float32) / 255
+    V = np.asarray(Image.fromarray((visible * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32) / 255
+    hid = np.clip(A - V, 0, 1)
+    hid = (np.asarray(Image.fromarray((hid * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1)), np.float32) / 255) * (A > 0.02)
+    bx0, by0 = max(0, int((x + ox) * PIC) - 8), max(0, int((y + oy) * PIC) - 8)
+    bx1, by1 = min(W, int((x + w + ox) * PIC) + 8), min(H, int((y + h + oy) * PIC) + 8)
+    front = np.dstack([np.asarray(pic), (hid * 255).astype(np.uint8)])[by0:by1, bx0:bx1]
+    Image.fromarray(front, "RGBA").save(os.path.join(d, "front.webp"), quality=94, method=6, lossless=False)
+    # the washes: the white keeper's value where the keeper is, spread smoothly round it for limbs that move out
+    Wm = white[by0:by1, bx0:bx1] / 255.0
+    Am = A[by0:by1, bx0:bx1][..., None]
+    num = np.stack([np.asarray(Image.fromarray(((Wm[..., c] * Am[..., 0]) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(12)), np.float32) for c in range(3)], -1)
+    den = np.asarray(Image.fromarray((Am[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(12)), np.float32)[..., None]
+    M = np.where(Am > 0.5, Wm, num / np.maximum(den, 1.0))
+    M = np.where(den < 3, np.median(Wm[Am[..., 0] > 0.5], 0) if (Am > 0.5).any() else 1.0, M)
+    Image.fromarray(np.clip(M * 255, 0, 255).astype(np.uint8)).save(os.path.join(d, "mult.png"), optimize=True)
+    box = [round(bx0 / PIC - ox, 2), round(by0 / PIC - oy, 2), round((bx1 - bx0) / PIC, 2), round((by1 - by0) / PIC, 2)]
+    return {"rig": "ky_" + LIVE[room], "box": [round(x, 2), round(y, 2), round(w, 2), round(h, 2)], "flip": bool(pl.get("flip")), "front": box, "mult": box}
 
 
 def hull(pts):
@@ -86,6 +136,7 @@ def bake(room):
     d = os.path.join(OUT, room)
     os.makedirs(os.path.join(d, "hover"), exist_ok=True)
     pic.save(os.path.join(d, "room.webp"), quality=94, method=6)
+    live = live_keeper(room, work, pic, keeper, d) if room in LIVE else None
     outline(keeper).save(os.path.join(d, "hover", "keeper_outline.png"), optimize=True)
     ys, xs = np.nonzero(keeper[::2, ::2])
     poly = [[round(x * 2 - ox, 1), round(y * 2 - oy, 1)] for x, y in hull(np.stack([xs, ys], 1).tolist())]
@@ -95,6 +146,8 @@ def bake(room):
     J = {"room": room, "still": "room.webp", "size": [W, H], "pic_scale": PIC,
          "hotspots": {"keeper": {"label": "%s  ·  %s" % (who, work_label), "poly": poly}},
          "panel": "keeper"}
+    if live:
+        J["live"] = live
     json.dump(J, open(os.path.join(d, "room.json"), "w"), indent=1)
     print("baked", room, W, "x", H, "keeper px", int(keeper.sum()))
 

@@ -62,20 +62,6 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480,
       items.push({ d: dist([X(0.5), 0.5, z]) - 0.05, draw: () => { const pw = pm([X(0.5), 0.5, z]), poly = q => 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
         const tick = [[X(0.05), 0.36, zn], [X(0.97), 0.36, zn], [X(0.97), 0.48, zn - 0.02], [X(0.97), 0.5, z], [X(0.97), 0.48, zf + 0.02], [X(0.05), 0.48, zf + 0.02], [X(0.05), 0.5, z], [X(0.05), 0.48, zn - 0.02]].map(P); if (tick.some(v => !v)) return '';
         let o = `<path d="${poly(tick)}" fill="#b8a878" stroke="${INK}" stroke-width="1.3"/>`;
-        const top = []; const NT = 14, bump = t => sleeper ? 0.16 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.2) / 0.78))), 0.7) * (t < 0.62 ? 1 : 0.8) : 0.015 * Math.sin(t * 9);
-        for (let j = 0; j <= NT; j++) { const t = 0.22 + 0.76 * j / NT; top.push([X(t), 0.52 + bump(t), z]); }
-        // the near side: a hanging panel from the top edge down to a wavy hem, with folds
-        const edge = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zn - 0.03]), hem = []; for (let j = 0; j <= NT; j++) { const t = 0.22 + 0.76 * j / NT; hem.push([X(t), 0.27 + 0.035 * Math.sin(j * 1.9 + k), zn - 0.05]); }
-        const back = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zf + 0.03]);
-        const qe = edge.map(P), qh = hem.map(P), qb = back.map(P), qt = top.map(P); if ([...qe, ...qh, ...qb, ...qt].some(v => !v)) return o;
-        const surf = hullOf([...qe, ...qb, ...qt]), ys = surf.map(v => v[1]);
-        o += `<path d="${poly(surf)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, mix(col, '#ffe0b0', 0.22)], [1, mix(col, '#0a0604', 0.25)]])}" stroke="${INK}" stroke-width="1.5"/><path d="${poly(surf)}" fill="url(#mottle)" opacity="0.5"/>`;
-        o += `<path d="${poly([...qe, ...qh.slice().reverse()])}" fill="${mix(col, '#0a0604', 0.3)}" stroke="${INK}" stroke-width="1.5"/>`;
-        for (let j = 1; j < NT; j += 2) o += `<path d="M${f1(qe[j][0])} ${f1(qe[j][1])} Q${f1(qe[j][0] + 2)} ${f1((qe[j][1] + qh[j][1]) / 2)} ${f1(qh[j][0])} ${f1(qh[j][1])}" stroke="${j % 4 === 1 ? '#0a0604' : mix(col, '#ffe8c8', 0.3)}" stroke-width="${j % 4 === 1 ? 1.6 : 1.1}" fill="none" opacity="0.55"/>`;
-        o += `<path d="M${qe.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" stroke="${mix(col, '#ffe8c8', 0.4)}" stroke-width="1.4" fill="none" opacity="0.5"/>`;
-        // the sheet turned down over the blanket's head end, the bolster above it
-        const sh = [[X(0.22), 0.535, zn - 0.035], [X(0.32), 0.54 + bump(0.32) * 0.6, zn - 0.035], [X(0.32), 0.54 + bump(0.32), z], [X(0.32), 0.54 + bump(0.32) * 0.6, zf + 0.035], [X(0.22), 0.535, zf + 0.035]].map(P);
-        if (!sh.some(v => !v)) o += `<path d="${poly(sh)}" fill="#e4dccc" stroke="${INK}" stroke-width="1.2"/>`;
         // the pillow (Cole, 2026-12-06: it read as a sharp shape): a stuffed linen cushion on the tick at the head, its outline
         // a smooth round-cornered pad, plumper in the middle, shaded down to its underside, a seam round it, a dent where
         // the head lies
@@ -89,19 +75,41 @@ const R = Room({ seed: 8181, RX: 3.4, RZ: 12.0, RH: 3.3, cam: { z: 0.8, HZ: 480,
             o += `<path d="${sm(rim)}" fill="none" stroke="#a89e88" stroke-width="0.9" opacity="0.8" stroke-dasharray="2 2"/>`;
             o += `<path d="${sm(crown)}" fill="#fbf6ea" opacity="0.45"/>`;
             } }
-        // the sleeper's head laid in the pillow's dent (Cole, 2026-12-06: they floated, and hid behind the pillow): drawn here,
-        // after the pillow, so it always lies on it; the face up, eyes shut, the hair toward the headboard, an ear
+        // the sleeper's head in the pillow's dent (Cole, 2026-12-06: floating heads, no body): the pillow, then the head,
+        // then the blanket drawn over them both, pulled up to the chin over the shoulders, so the head joins a body under it
         if (sleeper) { const hp = P([X(0.135), 0.635, z]), wp = P([X(0.03), 0.635, z]), hr = 0.115 * pm([X(0.135), 0.635, z]);
           if (hp && wp) { const dl = Math.hypot(wp[0] - hp[0], wp[1] - hp[1]) || 1, ux = (wp[0] - hp[0]) / dl, uy = (wp[1] - hp[1]) / dl, ang = Math.atan2(uy, ux) * 180 / Math.PI;
             const hair = ['#3a2a1e', '#6a5a4a', '#c8c0b0', '#2a2018'][k % 4], skin = ['#c89c84', '#b88a6a', '#d8b098', '#a87a5e'][k % 4], cx = hp[0], cy = hp[1] - hr * 0.55;
             o += `<g transform="translate(${f1(cx)} ${f1(cy)}) rotate(${f1(ang)})">` +
-              `<ellipse cx="${f1(hr * 0.15)}" cy="${f1(hr * 0.75)}" rx="${f1(hr * 1.05)}" ry="${f1(hr * 0.25)}" fill="#6a604e" opacity="0.5"/>` +
               `<ellipse cx="0" cy="0" rx="${f1(hr * 1.0)}" ry="${f1(hr * 0.78)}" fill="${skin}" stroke="${INK}" stroke-width="1.3"/>` +
               `<path d="M${f1(hr * 0.15)} ${f1(-hr * 0.78)} Q${f1(hr * 1.15)} ${f1(-hr * 0.7)} ${f1(hr * 1.05)} ${f1(0)} Q${f1(hr * 1.1)} ${f1(hr * 0.7)} ${f1(hr * 0.2)} ${f1(hr * 0.78)} Q${f1(hr * 0.55)} 0 ${f1(hr * 0.15)} ${f1(-hr * 0.78)} Z" fill="${hair}" stroke="${INK}" stroke-width="1.2"/>` +
               `<ellipse cx="${f1(hr * 0.3)}" cy="${f1(hr * 0.05)}" rx="${f1(hr * 0.14)}" ry="${f1(hr * 0.2)}" fill="${skin}" stroke="${INK}" stroke-width="1"/>` +
               `<path d="M${f1(-hr * 0.35)} ${f1(-hr * 0.3)} q${f1(hr * 0.12)} ${f1(hr * 0.08)} ${f1(hr * 0.24)} 0 M${f1(-hr * 0.35)} ${f1(hr * 0.22)} q${f1(hr * 0.12)} ${f1(-hr * 0.08)} ${f1(hr * 0.24)} 0" stroke="${INK}" stroke-width="1" fill="none"/>` +
               `<path d="M${f1(-hr * 0.7)} ${f1(-hr * 0.12)} q${f1(-hr * 0.28)} ${f1(hr * 0.12)} 0 ${f1(hr * 0.24)}" stroke="${INK}" stroke-width="1" fill="${skin}"/>` +
               `</g>`; } }
+
+        // a body's shape under the blanket: shoulders up under the chin, the chest, a dip at the waist, the hips, the legs
+        // narrowing to the feet, which tent it at the end
+        const T0 = sleeper ? 0.175 : 0.22, body = [[0.175, 0.1], [0.22, 0.17], [0.32, 0.16], [0.45, 0.12], [0.55, 0.14], [0.68, 0.1], [0.84, 0.08], [0.93, 0.12], [0.98, 0.03]];
+        const bump = t => { if (!sleeper) return 0.015 * Math.sin(t * 9); for (let q = 0; q < body.length - 1; q++) if (t <= body[q + 1][0]) { const u = (t - body[q][0]) / (body[q + 1][0] - body[q][0]); return body[q][1] + (body[q + 1][1] - body[q][1]) * (0.5 - 0.5 * Math.cos(Math.PI * u)); } return 0.03; };
+        const top = []; const NT = 18;
+        for (let j = 0; j <= NT; j++) { const t = T0 + (0.98 - T0) * j / NT; top.push([X(t), 0.52 + bump(t), z]); }
+        // the near side: a hanging panel from the top edge down to a wavy hem, with folds
+        const edge = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zn - 0.03]), hem = []; for (let j = 0; j <= NT; j++) { const t = T0 + (0.98 - T0) * j / NT; hem.push([X(t), 0.27 + 0.035 * Math.sin(j * 1.9 + k), zn - 0.05]); }
+        const back = top.map(([x, y]) => [x, 0.5 + (y - 0.52) * 0.55, zf + 0.03]);
+        const qe = edge.map(P), qh = hem.map(P), qb = back.map(P), qt = top.map(P); if ([...qe, ...qh, ...qb, ...qt].some(v => !v)) return o;
+        const surf = hullOf([...qe, ...qb, ...qt]), ys = surf.map(v => v[1]);
+        o += `<path d="${poly(surf)}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, mix(col, '#ffe0b0', 0.22)], [1, mix(col, '#0a0604', 0.25)]])}" stroke="${INK}" stroke-width="1.5"/><path d="${poly(surf)}" fill="url(#mottle)" opacity="0.5"/>`;
+        o += `<path d="${poly([...qe, ...qh.slice().reverse()])}" fill="${mix(col, '#0a0604', 0.3)}" stroke="${INK}" stroke-width="1.5"/>`;
+        for (let j = 1; j < NT; j += 2) o += `<path d="M${f1(qe[j][0])} ${f1(qe[j][1])} Q${f1(qe[j][0] + 2)} ${f1((qe[j][1] + qh[j][1]) / 2)} ${f1(qh[j][0])} ${f1(qh[j][1])}" stroke="${j % 4 === 1 ? '#0a0604' : mix(col, '#ffe8c8', 0.3)}" stroke-width="${j % 4 === 1 ? 1.6 : 1.1}" fill="none" opacity="0.55"/>`;
+        o += `<path d="M${qe.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" stroke="${mix(col, '#ffe8c8', 0.4)}" stroke-width="1.4" fill="none" opacity="0.5"/>`;
+        // the sheet turned down over the blanket's head end, the bolster above it
+        // the sheet turned down over the blanket's head end: a soft band across the top of it, the same surface as the
+        // blanket (its first stretch), lighter, with the fold's edge drawn along it
+        { const m = Math.max(2, Math.round(0.1 / (0.98 - T0) * NT)), band = hullOf([...qe.slice(0, m + 1), ...qb.slice(0, m + 1), ...qt.slice(0, m + 1)]);
+          const smq = q => { let d = `M${f1((q[0][0] + q[1][0]) / 2)} ${f1((q[0][1] + q[1][1]) / 2)}`; for (let j2 = 1; j2 <= q.length; j2++) { const a2 = q[j2 % q.length], c2 = q[(j2 + 1) % q.length]; d += ` Q${f1(a2[0])} ${f1(a2[1])} ${f1((a2[0] + c2[0]) / 2)} ${f1((a2[1] + c2[1]) / 2)}`; } return d + ' Z'; };
+          o += `<path d="${smq(band)}" fill="#e4dccc" stroke="${INK}" stroke-width="1.2"/>`;
+          o += `<path d="M${f1(qe[m][0])} ${f1(qe[m][1])} Q${f1(qt[m][0])} ${f1(qt[m][1] - 2)} ${f1(qb[m][0])} ${f1(qb[m][1])}" stroke="#9a907c" stroke-width="1.2" fill="none" opacity="0.8"/>`; }
 
         return o; } });
       // a stool by some beds with a cup on it; a chamber pot under one

@@ -69,20 +69,53 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
       for (const f of [hl, hr, hf]) items.push({ d: dist([(HX0 + HX1) / 2, 2.6, HZ0]) - 0.2, draw: () => T.drawFace(b, f, false) });
       // the underside of the hood lip glowing from the fire
       items.push({ d: dist([(HX0 + HX1) / 2, y0, HZ0]) - 0.4, draw: () => line3([HX0 - 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, HZ0 - 0.2], 0.05 * pm([(HX0 + HX1) / 2, y0, HZ0]), '#ff8a40', 0.8) }); }
-    // the great bellows beside the hearth: two teardrop boards with the pleated leather between, the iron nozzle into the
-    // fire, the rocking lever above on its chain; the top board rising and falling with the smith's pull
-    { const bz = RZ - 0.85, bx0 = HX1 + 0.05, by = 0.72, open = 0.2 + 0.1 * Math.sin(cam.t * 1.4);
-      const drop = (y) => Array.from({ length: 16 }, (_, k) => { const a = k / 15 * Math.PI * 2, rx = 0.75, rz = 0.5; const x = Math.cos(a), z = Math.sin(a); return [bx0 + 0.15 + rx * (x + 1) * (1 - 0.35 * Math.max(0, -x)), y, bz + rz * z * (0.5 + 0.5 * (x + 1) / 2)]; });
-      items.push({ d: dist([bx0 + 0.6, by, bz]) - 0.1, draw: () => { const lo = drop(by).map(P), hi = drop(by + open).map(P); if (lo.some(p => !p) || hi.some(p => !p)) return ''; const pw = pm([bx0 + 0.6, by, bz]);
-        const poly = q => 'M' + q.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L') + ' Z';
-        let o = `<path d="${poly(lo)}" fill="#3a2818" stroke="${INK}" stroke-width="2"/>`;
-        const sideL = [...lo.slice(4, 13), ...hi.slice(4, 13).reverse()]; o += `<path d="${poly(sideL)}" fill="#4a2c1c" stroke="${INK}" stroke-width="1.6"/>`;
-        for (let k = 1; k < 4; k++) { const mid = lo.slice(4, 13).map((p, j) => [p[0] + (hi[4 + j][0] - p[0]) * k / 4, p[1] + (hi[4 + j][1] - p[1]) * k / 4 + (k % 2 ? 2 : -2)]); o += `<path d="M${mid.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L')}" fill="none" stroke="#1a0e08" stroke-width="1.4" opacity="0.8"/>`; }
-        o += `<path d="${poly(hi)}" fill="${mix('#6a4a2e', '#ffb060', 0.12)}" stroke="${INK}" stroke-width="2"/><path d="${poly(hi)}" fill="url(#mottle)" opacity="0.5"/>`;
-        o += line3([bx0 + 0.15, by + open / 2, bz], [HX1 - 0.1, by + 0.02, bz - 0.05], 0.06 * pw, '#2e2e36');
-        o += line3([bx0 + 1.5, by + open, bz], [bx0 + 2.0, by + 1.1, bz], 0.05 * pw, '#4a3420') + line3([bx0 + 2.0, by + 1.1, bz], [bx0 + 2.0, RH - 0.3, bz], 0.012 * pw, '#3a3a42');
-        return o; } });
-      unit(b, [box(bx0 + 0.55, bx0 + 0.65, 0, by - 0.02, bz - 0.05, bz + 0.05, wood, {}), box(bx0 + 1.25, bx0 + 1.35, 0, by - 0.02, bz - 0.05, bz + 0.05, wood, {})], [], { bias: 0.2 }); }
+    // the great bellows beside the hearth (Cole, 2026-12-06: it read as sheets of brown circles): on its trestle at waist
+    // height, seen from the side as a bellows is known: the lower board level, the upper board hinged at the nozzle end
+    // and lifted at the back, the leather between folded in pleats that fan from the hinge, iron-studded board edges, the
+    // iron nozzle into the hearth, and the rocking lever on its post above with a chain down to the upper board and a
+    // rope and handle at its other end; the upper board rising and falling with the pull
+    { const bz = RZ - 0.85, x0 = HX1 + 0.08, L = 1.45, y0 = 0.86, open = 0.26 + 0.1 * Math.sin(cam.t * 1.4);
+      const hw = u => 0.3 * (0.28 + 0.72 * Math.sqrt(Math.min(1, u * 1.15))) * (u > 0.9 ? Math.sqrt(Math.max(0, 1 - ((u - 0.9) / 0.1) ** 2)) * 0.5 + 0.5 : 1);
+      const lb = (u, w) => [x0 + u * L, y0, bz + w * hw(u)], ub = (u, w) => [x0 + u * L, y0 + 0.06 + open * u, bz + w * hw(u)];
+      const N = 16, us = Array.from({ length: N + 1 }, (_, k) => k / N);
+      // the trestle under it
+      unit(b, [box(x0 + 0.35, x0 + 0.43, 0, y0 - 0.04, bz - 0.25, bz - 0.17, wood, {}), box(x0 + 0.35, x0 + 0.43, 0, y0 - 0.04, bz + 0.17, bz + 0.25, wood, {}),
+        box(x0 + 1.05, x0 + 1.13, 0, y0 - 0.04, bz - 0.25, bz - 0.17, wood, {}), box(x0 + 1.05, x0 + 1.13, 0, y0 - 0.04, bz + 0.17, bz + 0.25, wood, {}),
+        box(x0 + 0.3, x0 + 1.18, y0 - 0.1, y0 - 0.04, bz - 0.27, bz + 0.27, wood, {})], [], { bias: 0.15 });
+      // the lever's post behind the bellows' far end
+      unit(b, [box(x0 + L + 0.18, x0 + L + 0.28, 0, 2.05, bz + 0.2, bz + 0.3, wood, {})], [], { bias: 0.3 });
+      items.push({ d: dist([x0 + L / 2, y0, bz]) - 0.12, draw: () => { const pw = pm([x0 + L / 2, y0, bz]), Q = pts => { const q = pts.map(P); return q.some(v => !v) ? null : 'M' + q.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z'; };
+        let o = '';
+        // the nozzle: an iron cone from the boards' narrow end into the hearth
+        { const a = [x0 + 0.02, y0 + 0.04, bz], c = [HX1 - 0.12, y0 - 0.02, bz]; o += line3(a, c, 0.1 * pw + 2, INK) + line3(a, c, 0.1 * pw, '#3a3a42') + line3(c, [HX1 - 0.2, y0 - 0.03, bz], 0.05 * pw + 2, INK) + line3(c, [HX1 - 0.2, y0 - 0.03, bz], 0.05 * pw, '#2a2a30') + line3(a, c, 0.025 * pw, '#8a8e98', 0.6); }
+        // the lower board's near edge, a thick plank
+        { const d = Q([...us.map(u => lb(u, -1)), ...us.slice().reverse().map(u => [x0 + u * L, y0 - 0.06, bz - hw(u)])]); if (d) o += `<path d="${d}" fill="#4a3220" stroke="${INK}" stroke-width="1.6"/>`; }
+        // the leather on the near side: dark, a wedge from the hinge to the open back, folds fanning from the hinge
+        { const d = Q([...us.map(u => lb(u, -1)), ...us.slice().reverse().map(u => ub(u, -1))]); if (d) o += `<path d="${d}" fill="#3a2416" stroke="${INK}" stroke-width="1.6"/>`;
+          for (let k = 1; k < 7; k++) { const t = k / 7, h0 = [x0 + 0.08 * L, y0 + 0.03, bz - hw(0.08)], e = [x0 + L * 0.98, y0 + (0.06 + open * 0.98) * t, bz - hw(0.98) * 0.98];
+            const mid = [x0 + L * 0.6, y0 + (0.06 + open * 0.6) * t + (k % 2 ? 0.025 : -0.015), bz - hw(0.6) - 0.03];
+            const a = P(h0), m = P(mid), c = P(e); if (a && m && c) o += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(m[0])} ${f1(m[1])} ${f1(c[0])} ${f1(c[1])}" stroke="${k % 2 ? '#7a5034' : '#120a06'}" stroke-width="${k % 2 ? 1.3 : 1.8}" fill="none" opacity="${k % 2 ? 0.7 : 0.8}"/>`; }
+          // the leather's folds bulging out at the back between the boards
+          for (let k = 1; k < 4; k++) { const t = k / 4, p1 = P([x0 + L * 0.98, y0 + (0.06 + open) * t, bz - hw(0.98)]); if (p1) o += `<path d="M${f1(p1[0] - 0.03 * pw)} ${f1(p1[1])} q${f1(0.05 * pw)} ${f1(0.02 * pw)} ${f1(0.03 * pw)} ${f1(0.05 * pw)}" stroke="#120a06" stroke-width="1.4" fill="none"/>`; } }
+        // the upper board: its top seen from above, a teardrop of planks, an iron strap across, studs round its rim
+        { const top = [...us.map(u => ub(u, -1)), ...us.slice().reverse().map(u => ub(u, 1))], d = Q(top); if (d) {
+          const q = top.map(P), ys = q.map(v => v[1]);
+          o += `<path d="${d}" fill="${lin(0, Math.min(...ys), 0, Math.max(...ys), [[0, '#8a6440'], [1, '#5a3c24']])}" stroke="${INK}" stroke-width="2"/><path d="${d}" fill="url(#mottle)" opacity="0.5"/>`;
+          for (const w of [-0.5, 0, 0.5]) { const g = us.slice(1).map(u => P(ub(u, w))); if (!g.some(v => !v)) o += `<path d="M${g.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" stroke="#3a2414" stroke-width="1" opacity="0.6" fill="none"/>`; }
+          o += line3(ub(0.62, -1), ub(0.62, 1), 0.05 * pw + 2, INK) + line3(ub(0.62, -1), ub(0.62, 1), 0.05 * pw, '#3e3e48');
+          for (let k = 1; k < N; k += 2) for (const w of [-0.9, 0.9]) { const sp = P(ub(us[k], w)); if (sp) o += `<circle cx="${f1(sp[0])}" cy="${f1(sp[1])}" r="${f1(Math.max(1, 0.012 * pw))}" fill="#9a9ea8"/>`; }
+          // its near edge, the plank's thickness
+          const e = Q([...us.map(u => ub(u, -1)), ...us.slice().reverse().map(u => { const p = ub(u, -1); return [p[0], p[1] - 0.05, p[2]]; })]); if (e) o += `<path d="${e}" fill="#4a3220" stroke="${INK}" stroke-width="1.4"/>`;
+          // the forge's light along its edge
+          const lit = us.map(u => P(ub(u, -1))); if (!lit.some(v => !v)) o += `<path d="M${lit.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L')}" stroke="#ffb060" stroke-width="1.4" opacity="0.45" fill="none"/>`; } }
+        // the rocking lever: a beam pivoted on the post, a chain from its near end down to the board's back, a rope and
+        // handle hanging from its far end
+        { const pv = [x0 + L + 0.23, 2.05, bz + 0.25], ne = [x0 + L * 0.92, 2.0 + open * 0.3, bz + 0.05], fe = [x0 + L + 0.85, 2.1 - open * 0.3, bz + 0.3];
+          o += line3(ne, fe, 0.07 * pw + 2, INK) + line3(ne, fe, 0.07 * pw, '#5a3e26') + line3(ne, fe, 0.02 * pw, '#8a6a44', 0.6);
+          const pp = P(pv); if (pp) o += `<circle cx="${f1(pp[0])}" cy="${f1(pp[1])}" r="${f1(0.03 * pw)}" fill="#3a3a42" stroke="${INK}" stroke-width="1"/>`;
+          const ca = P(ne), cb = P(ub(0.92, 0)); if (ca && cb) { const n = 10; for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = ca[0] + (cb[0] - ca[0]) * t, y = ca[1] + (cb[1] - ca[1]) * t; o += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(k % 2 ? 0.006 * pw : 0.014 * pw)}" ry="${f1(0.022 * pw)}" fill="none" stroke="#2a2a32" stroke-width="${f1(Math.max(1, 0.006 * pw))}"/>`; } }
+          const hb = [fe[0] + 0.02, 1.35, fe[2]]; o += line3(fe, hb, 0.012 * pw, '#8a7a58') + line3([hb[0] - 0.12, hb[1], hb[2]], [hb[0] + 0.12, hb[1], hb[2]], 0.045 * pw + 2, INK) + line3([hb[0] - 0.12, hb[1], hb[2]], [hb[0] + 0.12, hb[1], hb[2]], 0.045 * pw, '#7a5a38'); }
+        return o; } }); }
     // coal heap and charcoal sacks by the hearth
     items.push({ d: dist([-2.9, 0.2, RZ - 1.8]), draw: () => { let s = ''; const r = rng(77); const base = P([-2.95, 0, RZ - 1.8]), pmh = pm([-2.95, 0, RZ - 1.8]); if (!base) return '';
       const pts = Array.from({ length: 14 }, (_, k) => { const a = Math.PI + k / 13 * Math.PI; return [base[0] + Math.cos(a) * 0.55 * pmh * (0.85 + r() * 0.25), base[1] + Math.sin(a) * 0.42 * pmh * (0.8 + r() * 0.3)]; });
@@ -258,8 +291,10 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     }
     // an armour stand by the arms wall: a mail shirt on its cross, a helm with its nasal on top, a coif hanging
     { const ax = 2.75, az = 5.85;
-      unit(b, [box(ax - 0.04, ax + 0.04, 0, 1.75, az - 0.04, az + 0.04, wood, {}), box(ax - 0.3, ax + 0.3, 0, 0.06, az - 0.3, az + 0.3, wood, {}), box(ax - 0.42, ax + 0.42, 1.42, 1.5, az - 0.04, az + 0.04, wood, {})], [], { bias: 0.1 });
-      items.push({ d: dist([ax, 1.2, az]) - 0.2, draw: () => { const zf = az - 0.06, sh = [[ax - 0.12, 1.52, zf], [ax + 0.12, 1.52, zf], [ax + 0.32, 1.47, zf], [ax + 0.46, 1.32, zf], [ax + 0.42, 1.18, zf], [ax + 0.3, 1.24, zf], [ax + 0.29, 0.95, zf], [ax + 0.32, 0.72, zf], [ax + 0.18, 0.68, zf], [ax + 0.05, 0.72, zf], [ax - 0.08, 0.67, zf], [ax - 0.22, 0.71, zf], [ax - 0.32, 0.69, zf], [ax - 0.29, 0.95, zf], [ax - 0.3, 1.24, zf], [ax - 0.42, 1.18, zf], [ax - 0.46, 1.32, zf], [ax - 0.32, 1.47, zf]];
+      // (Cole, 2026-12-06: the armour didn't rest on its stand) the cross-arm sits inside the shoulders, shorter than them,
+      // so the shirt hangs from it; the post runs up through the neck to a rounded head-block the helm sits down on
+      unit(b, [box(ax - 0.035, ax + 0.035, 0, 1.6, az - 0.035, az + 0.035, wood, {}), box(ax - 0.3, ax + 0.3, 0, 0.06, az - 0.3, az + 0.3, wood, {}), box(ax - 0.06, ax + 0.06, 0.06, 0.16, az - 0.25, az + 0.25, wood, {}), box(ax - 0.34, ax + 0.34, 1.41, 1.47, az - 0.035, az + 0.035, wood, {})], [], { bias: 0.1 });
+      items.push({ d: dist([ax, 1.2, az]) - 0.2, draw: () => { const zf = az - 0.06, sh = [[ax - 0.1, 1.5, zf], [ax - 0.05, 1.47, zf], [ax + 0.05, 1.47, zf], [ax + 0.1, 1.5, zf], [ax + 0.3, 1.475, zf], [ax + 0.42, 1.36, zf], [ax + 0.45, 1.2, zf], [ax + 0.33, 1.16, zf], [ax + 0.29, 0.95, zf], [ax + 0.31, 0.72, zf], [ax + 0.18, 0.68, zf], [ax + 0.05, 0.72, zf], [ax - 0.08, 0.67, zf], [ax - 0.22, 0.71, zf], [ax - 0.31, 0.69, zf], [ax - 0.29, 0.95, zf], [ax - 0.33, 1.16, zf], [ax - 0.45, 1.2, zf], [ax - 0.42, 1.36, zf], [ax - 0.3, 1.475, zf]];
         const sq = sh.map(P); if (sq.some(v => !v)) return ''; const ys = sq.map(v => v[1]), xs = sq.map(v => v[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs), d = 'M' + sq.map(v => f1(v[0]) + ' ' + f1(v[1])).join(' L') + ' Z';
         let o = `<path d="${d}" fill="${lin(x0, y0, x1, y1, [[0, '#7a808c'], [0.55, '#4a4e58'], [1, '#2a2c34']])}"/><path d="${d}" fill="${ptn('smail')}" opacity="0.85"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
         for (const t of [0.35, 0.6, 0.8]) o += `<path d="M${f1(x0 + (x1 - x0) * 0.22)} ${f1(y0 + (y1 - y0) * t)} Q${f1((x0 + x1) / 2)} ${f1(y0 + (y1 - y0) * t + 6)} ${f1(x0 + (x1 - x0) * 0.78)} ${f1(y0 + (y1 - y0) * t)}" fill="none" stroke="#14100c" stroke-width="1.6" opacity="0.5"/>`;
@@ -272,7 +307,8 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
           o += line3([ax - 0.3, 0.98, az - 0.075], [ax + 0.3, 0.98, az - 0.075], 0.045 * pwm + 2, INK) + line3([ax - 0.3, 0.98, az - 0.075], [ax + 0.3, 0.98, az - 0.075], 0.045 * pwm, '#4a2e1a');
           const bk = P([ax + 0.04, 0.98, az - 0.08]); if (bk) o += `<rect x="${f1(bk[0] - 0.03 * pwm)}" y="${f1(bk[1] - 0.03 * pwm)}" width="${f1(0.06 * pwm)}" height="${f1(0.06 * pwm)}" fill="none" stroke="#c8a050" stroke-width="${f1(0.012 * pwm)}"/>`;
           for (let k = 0; k < 9; k++) { const hp = P([ax - 0.28 + k * 0.07, 0.69 + (k % 2) * 0.015, az - 0.07]); if (hp) o += `<circle cx="${f1(hp[0])}" cy="${f1(hp[1])}" r="${f1(0.012 * pwm)}" fill="none" stroke="#c8ccd8" stroke-width="0.8" opacity="0.6"/>`; } }
-        const h = P([ax, 1.86, az - 0.02]), hw = 0.15 * pm([ax, 1.86, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>` +
+        const hb0 = P([ax, 1.53, az - 0.03]), hb1 = P([ax, 1.74, az - 0.03]), hbw = 0.07 * pm([ax, 1.64, az]); if (hb0 && hb1) o += `<rect x="${f1(hb0[0] - hbw)}" y="${f1(hb1[1])}" width="${f1(hbw * 2)}" height="${f1(hb0[1] - hb1[1])}" rx="${f1(hbw * 0.9)}" fill="#4a3422" stroke="${INK}" stroke-width="1.4"/>`;
+        const h = P([ax, 1.79, az - 0.04]), hw = 0.15 * pm([ax, 1.79, az]); if (h) o += `<path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.5)} Q${f1(h[0] - hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0])} ${f1(h[1] - hw * 1.25)} Q${f1(h[0] + hw)} ${f1(h[1] - hw * 1.2)} ${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} Z" fill="#6a6e78" stroke="${INK}" stroke-width="1.6"/><path d="M${f1(h[0] - hw * 0.9)} ${f1(h[1] - hw * 0.4)} Q${f1(h[0])} ${f1(h[1] - hw * 1.4)} ${f1(h[0] + hw * 0.9)} ${f1(h[1] - hw * 0.4)}" fill="none" stroke="#c8ccd8" stroke-width="1.4" opacity="0.6"/><rect x="${f1(h[0] - hw * 0.1)}" y="${f1(h[1] - hw * 0.1)}" width="${f1(hw * 0.2)}" height="${f1(hw * 0.75)}" fill="#4a4e58" stroke="${INK}" stroke-width="1"/><path d="M${f1(h[0] - hw)} ${f1(h[1] + hw * 0.1)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.12)}"/>` +
           `<path d="M${f1(h[0])} ${f1(h[1] - hw * 1.22)} L${f1(h[0])} ${f1(h[1] + hw * 0.1)} M${f1(h[0] - hw * 0.72)} ${f1(h[1] - hw * 0.8)} Q${f1(h[0] - hw * 0.4)} ${f1(h[1] - hw * 0.3)} ${f1(h[0] - hw * 0.55)} ${f1(h[1] + hw * 0.1)} M${f1(h[0] + hw * 0.72)} ${f1(h[1] - hw * 0.8)} Q${f1(h[0] + hw * 0.4)} ${f1(h[1] - hw * 0.3)} ${f1(h[0] + hw * 0.55)} ${f1(h[1] + hw * 0.1)}" stroke="#8a7a4a" stroke-width="${f1(hw * 0.09)}" fill="none"/>` +
           [-0.75, -0.35, 0.35, 0.75].map(t => `<circle cx="${f1(h[0] + t * hw)}" cy="${f1(h[1] + hw * 0.1)}" r="${f1(hw * 0.05)}" fill="#e8d8a0"/>`).join('') +
           `<path d="M${f1(h[0] + hw * 0.25)} ${f1(h[1] - hw * 1.1)} Q${f1(h[0] + hw * 0.85)} ${f1(h[1] - hw * 0.9)} ${f1(h[0] + hw * 0.95)} ${f1(h[1] + hw * 0.3)} L${f1(h[0] + hw)} ${f1(h[1] + hw * 0.5)} L${f1(h[0] + hw * 0.6)} ${f1(h[1] + hw * 0.45)} Z" fill="#05040a" opacity="0.35"/>`;

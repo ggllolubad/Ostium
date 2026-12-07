@@ -145,7 +145,7 @@ function frame(shot, i, extra = {}) {
     LAYOUT.life = { eye: cam.E, main: MAIN.filter((_, k) => k % 2 === 0).map(pt), loop: LOOP.filter((_, k) => k % 2 === 0).map(pt), spurs: Object.fromEntries(SPURS.map(sp => [sp.k, sp.pts.map(pt)])),
       doors: Object.fromEntries([...RING, ['gate', GATE, WR, 0]].map(([k, az, r, yaw = 0]) => [k, pt(onFrame(frameOf(az, r, yaw), DOOR_U[k], -0.6))])),
       warm: (cam.warm || []).map(w => [r2(w.p[0]), r2(w.p[1]), r2(w.p[2]), w.r, w.k]),
-      places: { well: pt(polar(...LY.well)), memorial: pt(polar(...LY.memorial)), cart: pt(polar(LY.cart[0], LY.cart[1])), pond: pt(polar(LY.pond[0], LY.pond[1])) } }; }
+      keepers: [], places: { well: pt(polar(...LY.well)), memorial: pt(polar(...LY.memorial)), cart: pt(polar(LY.cart[0], LY.cart[1])), pond: pt(polar(LY.pond[0], LY.pond[1])) } }; }
 
   // ---- the sky, its stars, the moon and the cloud bands, all fixed to the heavens as the camera turns
   raw(`<rect width="${W}" height="${H}" fill="${lin(0, HZ - 760, 0, HZ, [[0, '#0a0e20'], [0.6, '#232c48'], [1, '#5e6678']])}"/>`);
@@ -308,7 +308,8 @@ function frame(shot, i, extra = {}) {
     for (const [kind, at, dir, k2] of H_.extras || []) { const w = b.W(at), c = W2C(w); if (c[2] < 0.8) continue; const p = proj(c); if (p[0] < -200 || p[0] > W + 200) continue;
       const sdir = (W2C(b.W([at[0] + 1, at[1], at[2]]))[0] - c[0]) >= 0 ? dir : -dir;   // the building's right, as the camera sees it
       const seed = Math.floor(Math.abs(w[0] * 977 + w[2] * 131 + at[1] * 71)) + 1; items.push({ key: k, d: dist(w[0], w[2]) - 0.05, draw: () => CR[kind](p, FL / c[2], TT + at[0] * 3.1, sdir, k2, seed) }); }
-    if (H_.keeper) { const w = b.W(H_.keeper.at), c = W2C(w), img = keeperImg(H_.keeper.key);
+    if (H_.keeper && cam.pano) { const w = b.W(H_.keeper.at); LAYOUT.keepers = (LAYOUT.keepers || []).concat([{ key: H_.keeper.key, X: Math.round(w[0] * 100) / 100, Z: Math.round(w[2] * 100) / 100 }]); }   // live in the game (yard_life.gd)
+    if (H_.keeper && !cam.pano) { const w = b.W(H_.keeper.at), c = W2C(w), img = keeperImg(H_.keeper.key);
       if (img && c[2] > 0.8) { const p = proj(c), sc = FL / c[2] / 338; if (p[0] > -400 && p[0] < W + 400)
         items.push({ key: k, d: dist(w[0], w[2]), draw: () => `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(0.45 * FL / c[2])}" ry="${f1(0.1 * FL / c[2])}" fill="#03040a" opacity="0.5"/><image href="${img}" x="${f1(p[0] - 295 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>` }); } }
     if (H_.top) LAYOUT.anchors = Object.assign(LAYOUT.anchors || {}, { [k]: b.W([0, H_.top, 0]) });

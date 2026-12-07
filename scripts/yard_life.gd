@@ -47,6 +47,25 @@ func setup(r: AbbeyRing, meta: Dictionary) -> void:
 	_add("crone", {"at": well + (Vector2.ZERO - well).normalized() * 1.25, "face_to": well})
 	_add("beggar", {"at": Vector2(2.3, -22.5), "face_to": Vector2(0, -22.5)})
 	_add("novice", {"path": arc(-150, -118), "speed": 0.45, "rig": "folk_novice"})
+	# the keepers by their doors, at their work (the same rigs as in their rooms; scripts/live_keeper.gd)
+	for kk in life.get("keepers", []):
+		_add_keeper(String(kk.key), Vector2(float(kk.X), float(kk.Z)))
+
+const KPPM := 338.0   # the keepers' rig px per metre, and their feet in the rig canvas, as the yard picture drew them (ring.js)
+const KFOOT := Vector2(295, 790)
+
+func _add_keeper(name: String, at: Vector2) -> void:
+	var key := "ky_" + name
+	if not BoneRig.has_rig(key):
+		return
+	var k0 := (AbbeyRing.FL / maxf(at.length(), 2.0)) / KPPM   # stage px per rig px where it stands
+	var lk := LiveKeeper.make(key, Rect2(-KFOOT * k0, Vector2(600, 820) * k0))
+	var holder := Node2D.new()
+	var shadow := Shadow.new()
+	holder.add_child(shadow)
+	holder.add_child(lk)
+	add_child(holder)
+	people.append({"node": holder, "keeper": lk, "shadow": shadow, "k0": k0, "path": [], "at": at})
 
 func _add(kind: String, o: Dictionary) -> void:
 	var key := String(o.get("rig", "folk_" + kind))
@@ -138,6 +157,19 @@ func _process(delta: float) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
 	var order := []
 	for P in people:
+		if P.has("keeper"):
+			var kp := project(P.at)
+			var kn: Node2D = P.node
+			var krel := wrapf(atan2(P.at.x, P.at.y) - ring.heading, -PI, PI)
+			kn.visible = kp[2] > 0.5 and absf(krel) < 1.05
+			if kn.visible:
+				kn.position = kp[0]
+				var ks: float = (float(kp[1]) / KPPM) / float(P.k0)
+				(P.keeper as Node2D).scale = Vector2(ks, ks)
+				(P.shadow as Shadow).w = 0.45 * float(kp[1])
+				(P.shadow as Shadow).queue_redraw()
+				order.append([kp[2], kn])
+			continue
 		var f: FolkFigure = P.fig
 		var path: Array = P.path
 		var stride := 0.0

@@ -489,6 +489,18 @@ func _still_room(room: String) -> void:
 	pic.scale = Vector2.ONE / ps
 	pic.position = ((Vector2(1600, 1000) - pic.texture.get_size() / ps) * 0.5).round()
 	world.add_child(pic)
+	# the keeper live over the room drawn without them, then what stands in front of them (scripts/live_keeper.gd)
+	if R.has("live") and BoneRig.has_rig(String(R.live.rig)):
+		var L: Dictionary = R.live
+		var bx := Rect2(L.box[0], L.box[1], L.box[2], L.box[3])
+		var mb := Rect2(L.mult[0], L.mult[1], L.mult[2], L.mult[3])
+		world.add_child(LiveKeeper.make(String(L.rig), bx, bool(L.flip), Lighting.tex_at(dir + "mult.png"), mb))
+		var fr := Sprite2D.new()
+		fr.centered = false
+		fr.texture = Lighting.tex_at(dir + "front.webp")
+		fr.scale = Vector2.ONE / ps
+		fr.position = Vector2(L.front[0], L.front[1])
+		world.add_child(fr)
 	var hs: Dictionary = R.hotspots
 	for k in hs:
 		spots.append({"id": k, "poly": _poly(hs[k].poly), "label": String(hs[k].label), "outline": _outline(dir + "hover/%s_outline.png" % k)})

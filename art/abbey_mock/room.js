@@ -20,7 +20,7 @@ module.exports = function Room(spec) {
   // picture fills a wider window and can drift with the mouse (art/abbey_mock/room_bake.py). The scene is drawn as
   // ever on its 1600 x 1000 stage; only the picture's window is widened, and the washes, fades and filter regions
   // that were sized to the stage are stretched to the new edges (overscan() below)
-  const MODE = process.env.ROOM_MODE || '', SCL = +(process.env.ROOM_SCALE || 1);
+  const MODE = process.env.ROOM_MODE || '', SCL = +(process.env.ROOM_SCALE || 1), KPLACE = {};
   const W = 1600, H = 1000, FL = spec.FL || 860, MX = Math.round(800 * (SCL - 1)), MY = Math.round(500 * (SCL - 1));
   function camera(i) {   // 5 s inside: the eye settling after the cut, then drifting a little as if with the mouse
     const t = i / 30, c0 = spec.cam || {};
@@ -85,6 +85,7 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
     const sprite = (kind, p3, sd, dir = 1) => { const c = T.toC(p3); if (c[2] < 0.6) return; items.push({ d: dist(p3), draw: () => { const p = T.ptW(p3); return p ? CR[kind](p, FL / c[2], cam.t, dir, 0, sd) : ''; } }); };
     // a keeper's picture (human canvas 600 x 820, ground 790) standing at p3; o.clipY(p) cuts it above a line (behind a counter)
     const keeper = (img, p3, o = {}) => { if (!img) return; const c = T.toC(p3); items.push({ tag: 'keeper', d: dist(p3) + (o.bias || 0), draw: () => { const p = T.ptW(p3), sc = FL / c[2] / (o.ppm || 325); if (!p) return '';
+      KPLACE.box = [p[0] - 300 * sc, p[1] - 790 * sc, 600 * sc, 820 * sc]; KPLACE.flip = !!o.flip;   // for the game's live keeper (room_bake.py)
       return `<image href="${img}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"${o.flip ? ` transform="translate(${f1(2 * p[0])} 0) scale(-1 1)"` : ''}/>`; } }); };
     // the moon through a window in the right wall (z0..z1, y0..y1): a pale shaft, its patch on the floor, rays and dust
     const moonShaft = (z0, z1, y0, y1, x = RX) => {
@@ -148,7 +149,7 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
     // light through the panes falling in soft bars on the ceiling above
     return o; } });
     };
-    const ctx = { K, T, EL, b, raw, mix, lin, rad, f1, INK, F, unit, box, prismN, slab, mats, win, door, timber, courses, M, face, items, cam, camW, dist, FL, W, H, RX, RZ, RH, CR, rng,
+    const ctx = { KPLACE, K, T, EL, b, raw, mix, lin, rad, f1, INK, F, unit, box, prismN, slab, mats, win, door, timber, courses, M, face, items, cam, camW, dist, FL, W, H, RX, RZ, RH, CR, rng,
       boards, floorGrit, flags, dado, sooty, shelfGoods, sprite, keeper, moonShaft, cobwebs, ironLantern };
     const fin = spec.build(ctx) || {};
     addUnits();
@@ -161,7 +162,11 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
       if (fin.after) raw(`<g filter="url(#mk_0)">${fin.after()}</g>`);
       return K;
     }
-    for (const it of items.sort((a, b2) => b2.d - a.d)) raw(it.draw());
+    // ROOM_KEEPER=hide draws the room without its keeper (the game draws the keeper live over it); =white draws the
+    // keeper flat white, so the room's washes over it can be read off as a multiplier (room_bake.py)
+    const KMODE = process.env.ROOM_KEEPER || '';
+    if (KMODE === 'white' && !K.S.DEFS.some(d => d.includes('id="mk_w"'))) K.S.DEFS.push(`<filter id="mk_w" color-interpolation-filters="sRGB"><feFlood flood-color="#ffffff"/><feComposite in2="SourceAlpha" operator="in"/></filter>`);
+    for (const it of items.sort((a, b2) => b2.d - a.d)) { if (it.tag === 'keeper' && KMODE === 'hide') { it.draw(); continue; } raw(it.tag === 'keeper' && KMODE === 'white' ? `<g filter="url(#mk_w)">${it.draw()}</g>` : it.draw()); }
     // dust in the light, the room's own last touches, the corners falling into dark, the cut from black
     const L0 = fin.light && T.ptW(fin.light);
     { const p = L0, r = rng(3); if (p) for (let k = 0; k < 40; k++) { const a = r() * Math.PI * 2, d = Math.pow(r(), 0.6) * 260, y = ((r() * 300 + cam.t * (6 + r() * 8)) % 300) - 150; raw(`<circle cx="${f1(p[0] + Math.cos(a) * d)}" cy="${f1(p[1] + y + Math.sin(a) * 60)}" r="${f1(0.6 + r() * 1.2)}" fill="#ffe0b0" opacity="${f1(0.2 + r() * 0.4)}"/>`); } }
@@ -184,7 +189,7 @@ const addUnits = () => { for (const u of b.units.splice(0)) { const c = u.c; ite
   function main(prefix) {
     const [dir, a, b] = process.argv.slice(2);
     fs.mkdirSync(dir, { recursive: true });
-    for (let i = +a; i <= +b; i++) { const f = path.join(dir, `${prefix}_${String(i).padStart(4, '0')}.svg`); frame(i).write(f); if (MODE) fs.writeFileSync(f, overscan(fs.readFileSync(f, 'utf8'))); }
+    for (let i = +a; i <= +b; i++) { const f = path.join(dir, `${prefix}_${String(i).padStart(4, '0')}.svg`); frame(i).write(f); if (MODE) { fs.writeFileSync(f, overscan(fs.readFileSync(f, 'utf8'))); fs.writeFileSync(f + '.keeper.json', JSON.stringify(KPLACE)); } }
   }
   return { frame, camera, main };
 };

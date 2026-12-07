@@ -86,6 +86,7 @@ const R = Room({ seed: 5353, RX: 3.0, RZ: 7.0, RH: 3.1,
   // and hands laid over its top
   if (KBODY) { const p3 = [0.95, 0, 4.74], c = T.toC(p3); items.push({ tag: 'keeper', d: dist(p3), draw: () => {
     const p = T.ptW(p3), sc = FL / c[2] / 325; if (!p) return '';
+    ctx.KPLACE.box = [p[0] - 300 * sc, p[1] - 790 * sc, 600 * sc, 820 * sc]; ctx.KPLACE.flip = false;
     const e0 = T.ptW([CX0 - 0.06, CHT + 0.06, CZ1 + 0.04]), e1 = T.ptW([CX1 + 0.06, CHT + 0.06, CZ1 + 0.04]), im = (h) => `<image href="${h}" x="${f1(p[0] - 300 * sc)}" y="${f1(p[1] - 790 * sc)}" width="${f1(600 * sc)}" height="${f1(820 * sc)}" preserveAspectRatio="none"/>`;
     let clip = '';
     if (e0 && e1) { const k = (e1[1] - e0[1]) / (e1[0] - e0[0]), yl = e0[1] + k * (-2000 - e0[0]), yr = e0[1] + k * (W + 2000 - e0[0]), id = K.id('fb');
