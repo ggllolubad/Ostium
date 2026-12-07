@@ -1,13 +1,13 @@
 // World III, the Boiling Baths: THE FURNACE STAIR (room key `baths_furnace`), Living Ink, round 2 (group g1).
 // Under the steam rooms: the hypocaust, where the hot rooms' floors stand on stacks of stone over a crawl of heat, and the
-// praefurnium stair that goes down between parapets to the furnace mouth. The stokers never stopped: the fire still
-// roars at the stair's foot, its light thrown up the stair onto the stacks and the sooted underside of the floor above,
+// praefurnium, the furnace mouth at the end of a level aisle between the stacks. The stokers never stopped: the fire still
+// roars in it, its light thrown down the aisle onto the stacks and the sooted underside of the floor above,
 // which leaks steam and scalding drips through its cracked slabs (the steam rooms are overhead). The bearer comes up this
-// stair with his cauldrons; the nymphs are heard in the steam before they are seen.
+// aisle with his cauldrons; the nymphs are heard in the steam before they are seen.
 // Encounters: "The Steam Rooms" (steam nymphs, scalded attendant), "The Furnace Stair" (kettle crab, cauldron bearer).
 // Space: under-structure, tight and low (the ceiling 2.5 m), a forest of stone stacks receding. Light: firelight from the
 // furnace mouth below and behind the fighters (dark key, hot). Shapes: squat stacks in uneven rows, low segmental
-// relieving arches, the parapets of the stair converging. Palette: soot black, fire orange, boiled red, copper.
+// relieving arches, the aisle converging on the fire. Palette: soot black, fire orange, boiled red, copper.
 // Courses: fire (soot, crazed and split stone, glowing cracks, cinders), water (steam leaking, scalding drips, scale).
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -20,12 +20,6 @@ const MURK = '#120a08', SOOT = '#2a1e1a', STONE = '#5a443a', FIRE = '#ff9a4a', F
 const T = G.III((c, Z, k = 1) => mix(c, MURK, Math.max(0, Math.min(0.75, (Z - 7) / 26)) * k));
 const fog = (c, Z, k = 1) => mix(c, MURK, Math.max(0, Math.min(0.75, (Z - 7) / 26)) * k);
 const FX = 1.0, FZ = 20.5;                                    // the furnace mouth: centre X, depth
-// the stair lane's walls: the same sooted stone as the end wall and the stacks, in the same big rough slabs, warmed by
-// the fire they run down to (Cole, 2026-12-07: in small dark blocks under heavy hatching they read as another wall)
-const LANE = (at, Ls, Lt) => { let o = ''; for (let t = 0; t < Lt - 0.03;) { const h = Math.min(Lt - t, 0.18 + R() * 0.22); for (let u = -R() * 0.4; u < Ls;) { const w = 0.5 + R() * 0.4, a0 = Math.max(0, u), a1 = Math.min(Ls, u + w);
-    if (a1 - a0 > 0.08) { const q3 = [at(a0, t), at(a1, t), at(a1, t + h), at(a0, t + h)], [X, Y, Z] = at((a0 + a1) / 2, t + h / 2), ht = heat(X, Y, Z);
-      o += cel(chip(q3.map(p => P(...p)), 0.5), { Z, fill: mix(fog(tone(STONE, 0.2), Z, 1 - ht * 0.8), '#8a4a30', ht * 0.5), band: Math.max(0.8, K(Z) * 0.05), tex: 'url(#mottle)', texOp: 0.45, inkW: Math.max(0.5, K(Z) * 0.008) }); }
-    u += w; } t += h; } return o; };   // slab by slab, coloured as the stacks are
 const heat = (X, Y, Z) => Math.max(0, 1 - Math.hypot(X - FX, (Y + 0.5) * 0.8, (Z - FZ) * 0.7) / 11);   // firelight reach
 
 // a hypocaust stack: rough stone slabs piled to the floor above, each its own width and lean; the face toward the furnace
@@ -45,7 +39,7 @@ function stack(X, Z, o = {}) {
 
 layer('far');
 raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
-// ---- the end wall far off (Z 30): rough sooted stone with the stair's lane cut down into the floor; dark
+// ---- the end wall far off (Z 30): rough sooted stone; dark
 { const at = (s, t) => [-20 + s, -2 + t, 30]; raw(ashlar(at, 40, 5, fog(STONE, 30), { scale: 0.8, rough: true, vary: 0.2 }) + hatch3(at, 0, 40, 0, 5, 0.8, { op: 0.5 })); }
 // ---- the ceiling overhead: the underside of the steam rooms' floor, big cracked slabs seen from below, sooted black,
 // converging to the far wall; gaps leaking steam; underlit orange near the furnace
@@ -58,49 +52,29 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // cracks in the slabs with steam curling down from the rooms above; scale where the drips have run
   for (let k = 0; k < 9; k++) { const X = -9 + R() * 18, Z = 6 + R() * 16, c = P(X, CEIL, Z); raw(S.crack(atC, X + 20, Z - 3, 1.2, R() * 3, { w: 1 }) + G.softSteam(c[0], c[1] + 4, -30 - R() * 30, 10 + R() * 8, { n: 5, op: 0.18, inkOp: 0.2 })); }
 }
-// ---- the hypocaust floor the stacks stand on, running back to the end wall either side of the stair lane (Cole,
-// 2026-12-07: the stacks and the parapets stood on nothing past the near floor); drawn before them, sooted, darkening
-// with depth, the firelight lying on it near the furnace
-for (const [X0, X1] of [[-16, -1.4], [3.4, 16]]) raw(G.flags(X0, X1, 9.6, 30, '#3e3028', { size: 0.8, cracks: 6, vary: 0.2, fog: (c, Z) => mix(fog(c, Z), '#8a4a30', heat(X0 < 0 ? -1.4 : 3.4, 0, Z) * 0.35) }));
-// ---- the praefurnium stair down the lane to the furnace's floor: worn treads, each riser sooted, the fire lighting
-// the lower treads; drawn far to near, with the lane's side walls (the parapets' inner faces) going down beside it
-{
-  const N = 9, Z0 = 9.6, Z1 = FZ - 0.6, Y1 = -1.8;
-  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, Y1 + t, Z0 + s2]; raw(LANE(at, Z1 - Z0 + 0.6, 0.85 - Y1)); }
-  for (let i = N - 1; i >= 0; i--) {
-    const za = Z0 + (Z1 - Z0) * i / N, zb = Z0 + (Z1 - Z0) * (i + 1) / N, y = Y1 * (i + 1) / N, ya = Y1 * i / N, ht = heat(FX, y, zb);
-    const tread = [P(-1.4, y, za), P(3.4, y, za), P(3.4, y, zb), P(-1.4, y, zb)];
-    const riser = [P(-1.4, ya, za), P(3.4, ya, za), P(3.4, y, za), P(-1.4, y, za)];
-    raw(cel(chip(tread, 0.3), { Z: zb, fill: mix(fog(tone('#4a3830', 0.15), zb), '#9a5432', ht * 0.6), band: 0.8, tex: 'url(#mottle)', texOp: 0.35, inkW: 0.6 }));
-    raw(cel(riser, { Z: za, fill: mix(fog('#241a16', za), '#6a3a24', ht * 0.4), band: 0.6, inkW: 0.6 }));
-    raw(line([P(-1.4, ya, za), P(3.4, ya, za)], Math.max(0.8, K(za) * 0.02), INK, 0.9));
-  }
-}
+// ---- the hypocaust floor, flat all the way back to the end wall and up to the furnace mouth (Cole, 2026-12-07: no
+// stair and no parapets, the aisle between the stacks runs level to the fire); drawn before the stacks, sooted,
+// darkening with depth, the firelight lying on it near the furnace
+raw(G.flags(-16, 16, 9.6, 30, '#3e3028', { size: 0.8, cracks: 6, vary: 0.2, fog: (c, Z) => mix(fog(c, Z), '#8a4a30', heat(FX, 0, Z) * 0.35) }));
 // ---- the relieving arches: low segmental arches spanning between stack rows at intervals, sooted, receding
 for (const z of [12.6, 17.4, 23]) { const op = G.arch(-14, 16, CEIL - 0.55, 'seg', { rise: 0.5, n: 14 }); raw(`<path d="${p2([...op.slice(1, -1).map(([x, y]) => P(x, y, z)), P(16, CEIL, z), P(-14, CEIL, z)])}" fill="${fog('#3a2820', z)}" stroke="${INK}" stroke-width="1"/>` + G.ring(op, z - 0.02, 0.3, fog('#4a3428', z), { v: 0.5 })); }
-// ---- the furnace mouth at the stair's foot: a heavy arch, sooted to black, the fire roaring inside it white-gold
+// ---- the furnace mouth at the aisle's end, set in the floor: a heavy arch, sooted to black, the fire roaring inside it white-gold
 {
-  const op = G.arch(FX - 1.6, FX + 1.6, -0.2, 'round', { rise: 1.2, n: 10 }).map(([x, y]) => [x, y === 0 ? -1.8 : y]);
+  const op = G.arch(FX - 1.6, FX + 1.6, 0.5, 'round', { rise: 1.1, n: 10 }).map(([x, y]) => [x, y === 0 ? 0 : y]);
   const ps = op.map(([x, y]) => P(x, y, FZ));
   raw(`<path d="${p2(ps)}" fill="#ffb060"/>` + EM(`<path d="${p2(ps)}" fill="${FIRE}"/>`));
   // the fire: licks in stepped tongues, coal glowing white at the heart, the iron door hanging open on one hinge
-  { const c = P(FX, -1.0, FZ), k = K(FZ); let fl = ''; for (let i = 0; i < 5; i++) { const x = c[0] + (i - 2) * k * 0.5 + (R() - 0.5) * k * 0.2, h = k * (0.5 + R() * 0.6); fl += `<path d="M${f1(x - k * 0.15)} ${f1(c[1] + k * 0.6)} Q${f1(x - k * 0.1)} ${f1(c[1] - h * 0.4)} ${f1(x + (R() - 0.5) * k * 0.2)} ${f1(c[1] - h)} Q${f1(x + k * 0.15)} ${f1(c[1] - h * 0.3)} ${f1(x + k * 0.15)} ${f1(c[1] + k * 0.6)} Z" fill="${FIREW}" opacity="0.55"/>`; } raw(EM(fl));
-    raw(EM(`<path d="${p2(G.arch(FX - 1.0, FX + 1.0, -1.4, 'seg', { rise: 0.4 }).map(([x, y]) => P(x, y === 0 ? -1.8 : y, FZ + 0.5)))}" fill="#fff4d0" opacity="0.8"/>`)); }
+  { const c = P(FX, 0.45, FZ), k = K(FZ); let fl = ''; for (let i = 0; i < 5; i++) { const x = c[0] + (i - 2) * k * 0.5 + (R() - 0.5) * k * 0.2, h = k * (0.5 + R() * 0.6); fl += `<path d="M${f1(x - k * 0.15)} ${f1(c[1] + k * 0.6)} Q${f1(x - k * 0.1)} ${f1(c[1] - h * 0.4)} ${f1(x + (R() - 0.5) * k * 0.2)} ${f1(c[1] - h)} Q${f1(x + k * 0.15)} ${f1(c[1] - h * 0.3)} ${f1(x + k * 0.15)} ${f1(c[1] + k * 0.6)} Z" fill="${FIREW}" opacity="0.55"/>`; } raw(EM(fl));
+    raw(EM(`<path d="${p2(G.arch(FX - 1.0, FX + 1.0, 0.3, 'seg', { rise: 0.4 }).map(([x, y]) => P(x, y === 0 ? 0.02 : y, FZ + 0.5)))}" fill="#fff4d0" opacity="0.8"/>`)); }
   raw(G.ring(op.map(([x, y]) => [x, y]), FZ - 0.05, 0.55, '#2a1a14', { v: 0.45 }));
-  const d0 = P(FX + 1.6, -1.6, FZ - 0.3), d1 = P(FX + 2.5, 0.6, FZ - 0.9); raw(cel([[d0[0], d0[1]], [d1[0], d0[1] + 6], [d1[0], d1[1]], [d0[0], d1[1] + 4]], { Z: FZ, fill: '#1e1410', band: 2 }) + EM(line([[d0[0] + 1, d0[1]], [d0[0] + 1, d1[1] + 4]], 1.2, FIRE, 0.7)));
-  raw(glow(...P(FX, 0, FZ), 260, 170, FIRE, 0.4) + glow(...P(FX, -0.5, FZ), 110, 70, FIREW, 0.4));
+  const d0 = P(FX + 1.6, 0.05, FZ - 0.3), d1 = P(FX + 2.5, 1.7, FZ - 0.9); raw(cel([[d0[0], d0[1]], [d1[0], d0[1] + 6], [d1[0], d1[1]], [d0[0], d1[1] + 4]], { Z: FZ, fill: '#1e1410', band: 2 }) + EM(line([[d0[0] + 1, d0[1]], [d0[0] + 1, d1[1] + 4]], 1.2, FIRE, 0.7)));
+  raw(glow(...P(FX, 0.6, FZ), 260, 170, FIRE, 0.4) + glow(...P(FX, 0.4, FZ), 110, 70, FIREW, 0.4));
 }
-// ---- the stacks: uneven rows either side of the stair lane, some slumped; nearer rows larger
+// ---- the stacks: uneven rows either side of the aisle to the furnace, some slumped; nearer rows larger
 {
   const ST = [];
   for (let zi = 0; zi < 10; zi++) { const z0 = 8.6 + zi * 2.1; for (let xi = -6; xi <= 6; xi++) { const z = z0 + (R() - 0.5) * 0.9, X = xi * 2.2 + 0.4 + (R() - 0.5) * 0.7; if (X > -1.6 && X < 3.6) continue; if (R() < 0.2) continue; ST.push([X, z, R() < 0.12]); } }
   ST.sort((a, b) => b[1] - a[1]); for (const [X, z, sl] of ST) raw(stack(X, z, { slump: sl }));
-}
-// ---- the stair lane: parapets of rough stone along both sides running down to the furnace; the top step's lip
-{
-  for (const X of [-1.4, 3.4]) { const at = (s2, t) => [X, t, 9.6 + s2]; raw(LANE(at, 11, 0.85));
-    const top = [P(X, 0.85, 9.6), P(X, 0.85, 20.6)]; raw(line(top, 3, INK, 1) + EM(line(top.map(([x, y]) => [x, y - 1]), 1, FIRE, 0.4))); }
-  const lip = [P(-1.4, 0, 9.6), P(3.4, 0, 9.6)]; raw(line(lip, 3, INK, 1) + EM(line(lip.map(([x, y]) => [x, y - 1.5]), 1.2, FIRE, 0.5)));
 }
 const darkVeil = (ops) => { const c = P(FX, 0.3, FZ); for (const [r, op] of ops) { const hole = []; for (let k = 0; k < 22; k++) { const a = k / 22 * 6.283, m = 0.85 + R() * 0.25; hole.push([c[0] + Math.cos(a) * r * m * 1.5, c[1] + Math.sin(a) * r * m * 0.75]); }
   raw(`<path fill-rule="evenodd" d="M-20 -20 H${W + 20} V${H + 20} H-20 Z ${smooth(hole, true, 0.6)}" fill="${MURK}" opacity="${op}"/>`); } };
