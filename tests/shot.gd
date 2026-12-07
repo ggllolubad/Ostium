@@ -75,6 +75,12 @@ func _initialize() -> void:
 		# the title screen as a player first sees it, after the fade-in
 		for k in 150:
 			await process_frame
+		if OS.get_environment("PAN") != "":   # the view part way down from the sky (0 is the yard)
+			m.hub._set_pan(float(OS.get_environment("PAN")))
+			if m.hub.title_ui:
+				m.hub.title_ui.visible = false
+			for k in 4:
+				await process_frame
 		root.get_texture().get_image().save_png(out)
 		print("saved ", out)
 		quit()

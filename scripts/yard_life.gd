@@ -139,10 +139,16 @@ static func _at(path: Array, s: float) -> Vector2:
 func project(p: Vector2, y := 0.0) -> Array:
 	var d := p.length()
 	var rel := wrapf(atan2(p.x, p.y) - ring.heading, -PI, PI)
+	var xc := d * sin(rel)
 	var zc := d * cos(rel)
-	if zc < 0.5:
+	# pitched up by the title's lift, as the yard's shader is (shaders/abbey_ring.gdshader view_dir)
+	var ph := atan(ring.lift / AbbeyRing.FL)
+	var yc := y - eye
+	var yp := yc * cos(ph) - zc * sin(ph)
+	var zp := zc * cos(ph) + yc * sin(ph)
+	if zp < 0.5:
 		return [Vector2.ZERO, 0.0, -1.0]
-	return [Vector2(800.0 + AbbeyRing.FL * tan(rel), 600.0 + ring.lift + AbbeyRing.FL * (eye - y) / zc), AbbeyRing.FL / zc, zc]
+	return [Vector2(800.0 + AbbeyRing.FL * xc / zp, 600.0 - AbbeyRing.FL * yp / zp), AbbeyRing.FL / zp, zp]
 
 func _warmth(p: Vector2) -> float:
 	var w := 0.0
