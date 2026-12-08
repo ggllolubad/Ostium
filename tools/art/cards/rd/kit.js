@@ -81,6 +81,16 @@ class Card {
   // the game's real element effects (element_fx: fire, frost, lightning, water, toxin, void)
   ef(course, p, R, dir = [1, 0]) { return this.raw(`<g class="ef">${require('../element_fx').impact(this.r, course, p, R, { dir })}</g>`); }
   efStroke(course, pts, w, o = {}) { return this.raw(`<g class="ef">${require('../element_fx').stroke(this.r, course, pts, w, o)}</g>`); }
+  // a picture placed on the card: centre `at`, height h (or width w), turned rot degrees, mirrored with flip;
+  // used for the game's own drawings (enemy rigs, the object models cut out by objcut.js)
+  img(file, { at = [W / 2, H / 2], h, w, rot = 0, flip = false, op = 1, filter, dark = 0 } = {}) {
+    const fs = require('fs'), { execFileSync } = require('child_process');
+    const [iw, ih] = execFileSync('python3', ['-c', `from PIL import Image; print(*Image.open('${file}').size)`]).toString().trim().split(' ').map(Number);
+    const sc = h ? h / ih : w ? w / iw : 1, ww = iw * sc, hh = ih * sc, data = fs.readFileSync(file).toString('base64');
+    let s = `<g transform="translate(${f(at[0])},${f(at[1])}) rotate(${f(rot)}) scale(${flip ? -1 : 1},1)"${op < 1 ? ` opacity="${op}"` : ''}${filter ? ` filter="${filter}"` : ''}><image href="data:image/png;base64,${data}" x="${f(-ww / 2)}" y="${f(-hh / 2)}" width="${f(ww)}" height="${f(hh)}"/>`;
+    if (dark) { const mid = 'm' + this.id_(); s = `<mask id="${mid}"><image href="data:image/png;base64,${data}" x="${f(-ww / 2)}" y="${f(-hh / 2)}" width="${f(ww)}" height="${f(hh)}" style="filter:brightness(100)"/></mask>` + s + `<rect x="${f(-ww / 2)}" y="${f(-hh / 2)}" width="${f(ww)}" height="${f(hh)}" fill="#0a0604" opacity="${dark}" mask="url(#${mid})"/>`; }
+    return this.raw(s + '</g>');
+  }
   streaks(o) { if (G.ON()) o = Object.assign({}, o, { op: (o.op || 0.5) * 0.45, col: G.dull(o.col || '#fff', 0.5, 0.9) }); return this.raw(DK.streaks(this.r, o)); }
   burst(p, R, o = {}) { if (G.ON()) return this.raw(G.impact(this.r, p, R, this.pal, o)); return this.raw(DK.impact(this.r, p, R, this.pal, o).replace('__DYNIS__', '1')); }
   // a thick light crescent: a swing's smear from p0 round to p1, bulging by b (positive: left of p0->p1)
