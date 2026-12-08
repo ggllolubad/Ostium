@@ -20,7 +20,7 @@ function card(o = {}) {
     wob: { f: 0.03, s: 1.6 }, gritF: 0.45, minInk: 1.8, minHeavy: 3.4, gaps: [6, 7.5, 9, 11], minHatchW: 1.7, minBand: 3, shadowTint: o.shadowTint || '#1c1610', keyTint: o.keyTint });
   const BK = require(path.join(SC, 'battle_li'))(S), G = require(path.join(SC, 'battle_kit_g1'))(S, BK);
   const { P, K, pp, p2, f1, INK, raw, layer, mix, R, smooth } = S;
-  layer('back');
+  layer(o.float ? 'ground' : 'back');
   // ---- planes: at(s, t) maps metres on the plane to world points
   const wallAt = (X0, Y0, Z) => (s, t) => [X0 + s, Y0 + t, Z];
   const floorAt = (X0, Y, Z0) => (s, t) => [X0 + s, Y, Z0 + t];
@@ -65,10 +65,14 @@ function card(o = {}) {
   }
   // ---- out
   function svg() {
-    const parts = ['back', 'mid', 'front', 'fx'].map(n => S.LAY[n] ? S.svgLayer(n, { plain: n === 'fx' }) : null).filter(Boolean);
-    const inner = parts.map(s => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')).map(s => { const m = /<defs>([\s\S]*?)<\/defs>([\s\S]*)$/.exec(s); return m ? { defs: m[1], body: m[2] } : { defs: '', body: s }; });
+    const order = ['ground', 'back', 'mid', 'front', 'fx'];
+    const parts = order.map(n => S.LAY[n] ? { n, s: S.svgLayer(n, { plain: n === 'fx' || n === 'ground' }) } : null).filter(Boolean);
+    const inner = parts.map(({ n, s }) => { s = s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''); const m = /<defs>([\s\S]*?)<\/defs>([\s\S]*)$/.exec(s); const r2 = m ? { defs: m[1], body: m[2] } : { defs: '', body: s };
+      // a floating object (o.float): the object and its effects throw one soft shadow down and right onto the backdrop
+      if (o.float && n === 'mid') r2.body = `<g filter="url(#kDrop)">${r2.body}</g>`; return r2; });
+    const drop = `<filter id="kDrop" x="-30%" y="-30%" width="160%" height="160%"><feOffset in="SourceAlpha" dx="${o.dropX ?? 26}" dy="${o.dropY ?? 22}" result="o"/><feGaussianBlur in="o" stdDeviation="14" result="b"/><feFlood flood-color="#060403" flood-opacity="0.6"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     const CK = require('./card_kit');   // the element FX (element_fx.js) draw with the card layer's filters
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE.physical)}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
   }
   return Object.assign(S, { S, BK, G, W, H, wallAt, floorAt, sideAt, wall, flags, planksTop, planksFront, timber, pool, edges, castFloor, castWall, contact, prop, svg, SOL });
 }

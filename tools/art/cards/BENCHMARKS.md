@@ -2,12 +2,12 @@
 
 The bar every card picture must meet before Cole sees it. References: the abbey props (art/abbey_mock/props_kit.js) and
 the combat rooms Cole rates as good: nave, ossuary, sky_gate, sky_choir, throne, barrow_tomb, crypt_vault
-(assets/art/rooms). Cropped to the size of one card picture, a reference room holds 30 to 60 distinct readable things,
-each drawn at the abbey props' scale; the old cards blew one prop up to fill the frame and padded it with noise.
+(assets/art/rooms). The detail and polish of the object match the abbey props and the reference rooms' own props.
 
-1. **A small scene, not a blown-up prop.** The prop in a real place with a few things that belong with it. The main prop
-   about 40 to 60% of the picture's height, drawn at the abbey props' scale. Check: as many distinct readable things as a
-   reference room crop of the same size.
+1. **The object alone, large and well rendered** (Cole, 2026-12-07, after pilot 3: "i dont think there needs to be so
+   much scenery ... the item floating by itself helps readability on a card"). The card's room backdrop as before, the
+   object about two thirds of the picture's height, floating, with one soft shadow; no scenery. The fidelity goes into
+   the object: its real parts, construction, materials, wear and readable detail.
 2. **Physical logic.** Hidden parts stay hidden (a clapper inside its bell, a hoop's back half, a shackle's far leg).
    Parts connect (a bell hangs from its headstock, a handle meets its body at rivets). Everything rests on a surface with
    a contact shadow or hangs from a visible support; liquids run downhill, flames rise, drips fall. Nothing passes through

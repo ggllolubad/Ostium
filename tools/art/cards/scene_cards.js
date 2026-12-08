@@ -599,6 +599,7 @@ function shards(o = {}) {
 }
 
 module.exports = {
+  flameColumn, voidHole,
   du_final_judgment: () => bell({ seed: 31 }),
   'el_brass_reservoir~fire': () => reservoir('fire'),
   'el_brass_reservoir~lightning': () => reservoir('lightning'),
