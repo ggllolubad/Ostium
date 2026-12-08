@@ -74,7 +74,7 @@ function card(o = {}) {
       // together; falling and rising things (fx) stay upright and are placed with rotPt
       const turn = o.rot ? ` transform="rotate(${o.rot} ${o.rotC[0].toFixed(1)} ${o.rotC[1].toFixed(1)})"` : '';
       const hole = S.HOLES.length && n === 'mid' ? ' mask="url(#kHoles)"' : '';
-      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}${n === 'mid' ? ` id="kObj" data-hang="${o.hang || ''}"` : ''}><g${hole}>${r2.body}</g></g></g>`;
+      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}${n === 'mid' ? ` id="kObj" data-hang="${o.hang || ''}" data-sky="${o.sky || ''}"` : ''}><g${hole}>${r2.body}</g></g></g>`;
       // fitted into the card's window (scene_render measures the object and sets FIT): everything but the room scaled
       // about one point and moved, so the object and its effects keep together
       if (fit && n !== 'ground' && n !== 'back') r2.body = `<g transform="translate(${fit.dx.toFixed(1)} ${fit.dy.toFixed(1)}) scale(${fit.s.toFixed(4)})">${r2.body}</g>`;

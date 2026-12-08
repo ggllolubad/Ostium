@@ -683,6 +683,7 @@ function mazer(id) {
 }
 
 module.exports = {
+  B3H: { featherAt, ropeAt, inkLine },
   w_pits_gas_pocket: () => crusie('w_pits_gas_pocket'),
   du_counter_time: () => watch('du_counter_time'),
   w_fleet_keelhaul: () => rope('w_fleet_keelhaul'),

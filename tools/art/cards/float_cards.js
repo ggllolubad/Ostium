@@ -34,7 +34,7 @@ function floatSet(id, o = {}) {
   const rot = o.rot ?? side * (5 + (hs >> 3) % 9), shiftX = o.shiftX ?? -side * (40 + (hs >> 7) % 70), shiftY = o.shiftY ?? ((hs >> 11) % 30) - 15;
   const LIGHTC = { physical: '#ffd8a0', fire: '#ffb060', frost: '#cfe4f4', lightning: '#f8f0c0', water: '#9cc4e4', toxin: '#c8d890', void: '#b89ae0' }[course] || '#ffd8a0';
   const rot2 = EP ? (o.rot ?? side * (9 + (hs >> 3) % 10)) : rot, sx2 = EP ? -side * (70 + (hs >> 7) % 60) : shiftX;
-  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], hang: o.hang ? 1 : '', epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
+  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], hang: o.hang ? 1 : '', sky: course === 'lightning' ? 1 : '', epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
   const r = rngOf(seed), c = K.COURSE[course] || K.COURSE.physical;
   if (!EP) C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
   else {
@@ -846,5 +846,7 @@ module.exports = {
   wennas_herbs: () => herbs('wennas_herbs'),
 };
 // the shared helpers for the later batches (float_b3.js ...), which add their cards to these
-module.exports.H = { floatSet, L, part, ellP, STROKE, chainF, spindle, flameColumn, voidHole };
+module.exports.H = { floatSet, L, part, ellP, STROKE, chainF, spindle, flameColumn, voidHole, voidLight };
 Object.assign(module.exports, require('./float_b3'));
+// every other object card, by its kind (float_all.js); a hand-made picture above wins
+{ const ALL = require('./float_all').cards || {}; for (const [k, fn] of Object.entries(ALL)) if (!(k in module.exports) && !Object.keys(module.exports).some(e => e.startsWith(k + '~'))) module.exports[k] = fn; }
