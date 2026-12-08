@@ -10,7 +10,7 @@ const toHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).to
 // a colour pulled toward a dirty sepia and down in brightness
 function dull(c, sat = 0.38, dark = 0.72) { const [r, g, b] = hex(c), l = 0.3 * r + 0.59 * g + 0.11 * b, s = [l * 1.06, l * 0.94, l * 0.78];
   return toHex([r, g, b].map((v, i) => (s[i] + (v - s[i]) * sat) * dark)); }
-const palette = pal => pal && [dull(pal[0], 0.62, 0.78), dull(pal[1], 0.45, 0.6), dull(pal[2], 0.6, 0.8), dull(pal[3], 0.7, 1.0)];
+const palette = pal => pal && [dull(pal[0], 0.62, 0.9), dull(pal[1], 0.45, 0.72), dull(pal[2], 0.6, 0.9), dull(pal[3], 0.7, 1.0)];
 
 // the ground: a murky dark, one dull pool of light where the act lands, smoke drifting across, a few faint shafts
 function backdrop(r, { W, H, focus, pal, seed }) {
@@ -62,17 +62,17 @@ function smear(r, p0, p1, b, w, pal, o = {}) {
 
 // the grade and the wear over the whole picture
 function finish(W, H, seed) {
-  const defs = `<filter id="gGrade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.78"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.02" exponent="1.12" offset="0"/><feFuncG type="gamma" amplitude="0.98" exponent="1.15" offset="0"/><feFuncB type="gamma" amplitude="0.9" exponent="1.2" offset="0"/></feComponentTransfer></filter>`
+  const defs = `<filter id="gGrade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.78"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.12" exponent="0.96" offset="0.01"/><feFuncG type="gamma" amplitude="1.06" exponent="0.99" offset="0.008"/><feFuncB type="gamma" amplitude="0.96" exponent="1.05" offset="0.005"/></feComponentTransfer></filter>`
     + `<filter id="gStain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="4" seed="${seed % 53}"/><feColorMatrix values="0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 -3 1.9"/></filter>`
     + `<filter id="gPaper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="${seed % 31}"/><feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 -1.2 0.95"/></filter>`
-    + `<radialGradient id="gVig" cx="0.5" cy="0.5" r="0.72"><stop offset="0.4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#050302" stop-opacity="0.62"/></radialGradient>`;
+    + `<radialGradient id="gVig" cx="0.5" cy="0.5" r="0.72"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#050302" stop-opacity="0.5"/></radialGradient>`;
   let scratch = '', s = seed;
   const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   for (let i = 0; i < 26; i++) { const x = rnd() * W, y = rnd() * H, l = 30 + rnd() * 160, a = -0.4 + rnd() * 0.8;
     scratch += `<path d="M${f(x)},${f(y)}l${f(Math.cos(a) * l)},${f(Math.sin(a) * l)}" stroke="${i % 3 ? '#e8dcc0' : '#0a0604'}" stroke-width="${f(0.6 + rnd() * 1.2)}" opacity="${(0.1 + rnd() * 0.18).toFixed(2)}"/>`; }
   for (let i = 0; i < 40; i++) scratch += `<circle cx="${f(rnd() * W)}" cy="${f(rnd() * H)}" r="${f(0.6 + rnd() * 2.2)}" fill="${i % 2 ? '#0a0604' : '#e8dcc0'}" opacity="${(0.15 + rnd() * 0.3).toFixed(2)}"/>`;
-  const over = `<rect width="${W}" height="${H}" fill="#3a2414" opacity="0.1" style="mix-blend-mode:multiply"/>`
-    + `<rect width="${W}" height="${H}" filter="url(#gStain)" opacity="0.55" style="mix-blend-mode:multiply"/>`
+  const over = `<rect width="${W}" height="${H}" fill="#3a2414" opacity="0.06" style="mix-blend-mode:multiply"/>`
+    + `<rect width="${W}" height="${H}" filter="url(#gStain)" opacity="0.4" style="mix-blend-mode:multiply"/>`
     + `<rect width="${W}" height="${H}" fill="url(#gVig)"/>` + scratch
     + `<rect width="${W}" height="${H}" filter="url(#gPaper)" opacity="0.5"/>`;
   return { defs, over };
