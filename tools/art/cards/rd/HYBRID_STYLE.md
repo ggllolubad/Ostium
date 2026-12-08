@@ -1,0 +1,101 @@
+# Ostium card art: the hybrid style
+
+The hybrid style is the one Cole chose on 2026-12-08. It takes its camera, poses and effects from the gritty redesign, draws the heroes and objects with the game's own drawings, and shows every enemy as the same faceless silhouette.
+
+Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says what is particular to that card: the hero's pose, which object, which verb, and where the act lands. If a card seems to need to break a rule, change the rule here and in `hy.js` first, never in one card.
+
+## 1. The frame
+
+- The card is 1120 x 612. The game shows only the middle band, y 50 to 562 (the window, 168:86). Nothing that matters goes outside the window.
+- **One subject per card.** The subject is the hero doing the act, or the object doing its verb.
+- **One act per card,** and it reads left to right. The hero or source sits in the left half (its centre at x 250 to 520). The act travels right. The **landing point** (impact, target, where the pour falls) sits at x 680 to 1000, y 150 to 480.
+- **Camera tilt** follows the card type, on top of the pose:
+  - attack: +2 to +8 degrees (default +4), leaning into the act;
+  - guard (skill): -5 to 0 degrees (default -3), braced;
+  - everything else (power): -2 to +2 degrees (default 0).
+  - The tilt goes on the hero, never on the background. `hy.hero` clamps a tilt outside its range and logs it.
+
+## 2. Light and colour
+
+- **One light.** The background's glow sits on the landing point. Nothing else glows except the effect itself and the subject's halo.
+- **Palette by rule** (`hy.courseOf`, `hy.palOf`), in this order:
+  1. an element card takes its element's palette;
+  2. a physical card that applies an element takes that element's (Arc Cut is lightning, Rimed Mace is frost);
+  3. an attuned card shows water, the Elementalist's default ink, unless its file names another element;
+  4. any other physical card takes its type's: attack is oxblood, guard is verdigris, power is tallow-gold.
+  A card never picks colours by hand.
+- **The gritty grade is always on** (`RD_STYLE=grit`): desaturated sepia, grime, a rough ink line, stains, scratches, and a dark border at about 50%.
+- **Value order,** from brightest to darkest: the effect's core, the subject, the background light, the background, the foes. The subject always carries the `fig` halo. Foes never do.
+
+## 3. Heroes
+
+- **Always the game's hero figures** (`hy.hero` / `rigFig`), in a pose made for the card. Never a redrawn hero.
+- **Scale:** the figure's visible part fills 70 to 110% of the window's height. Feet and the back leg may leave the frame. The head and the acting hand may not.
+- **The pose shows the act at its peak,** not before or after: the blade at full reach, the throw just released, the mace at the moment of the hit, the shield set.
+- **Props:** the hand's own prop stays unless the card's object replaces it. A held object is the game's object model, placed in the grip.
+- **No face is ever covered** by an effect, a foe or a prop.
+
+## 4. Foes
+
+- **Every enemy is a silhouette from `hy.foe`.** They are never the game's enemy sprites and never a named monster. The foe is an ambiguous stand-in.
+- **The silhouette:**
+  - a hooded, cloaked figure with a ragged hem, filled with the palette's darkest tone;
+  - a thin rim of the light colour on it (3 px at 55%);
+  - two small eyes in the light colour;
+  - no face, no costume detail, no texture of its own.
+- **Poses**, chosen to answer the act: `stand`, `strike` (an arm raised with a cleaver), `recoil` (struck back, leaning away), `doubled` (bent over a hurt), `pulled` (pitched forward toward the hero), `cower` (hands to the hood), `kneel` (down on one knee).
+- **Facing:** foes face the act that lands on them: left, toward the hero, on hero cards; toward the object on object cards (a foe left of the object is mirrored).
+- **Arms** show only when the pose needs them: the cleaver arm in `strike`, hands to the hood in `cower`, the trailing arm in `pulled`. Every other pose is the bare cloak and hood. Arms that wave about read as ears or as comedy.
+- **Count and size:**
+  - at most three foes;
+  - each 380 to 560 px tall, never taller than the hero on the same card;
+  - a second or third foe is smaller and further back (darker, 85% size, set back up the card).
+- **Foes may be cut by the right edge or by the effect, but their head and eyes stay visible.** `hy.foe` logs a head outside x 70 to 1050, y 80 to 540.
+- **Colour:** the palette's darkest tone, a little of its field colour in it; a rim of the light colour at 60% (30% for a foe further back); eyes of the light colour.
+
+## 5. Objects
+
+- **Always the game's object model** (`rd/objcut.js` cuts it out of the current pipeline with its own effects). Never a hand-drawn object.
+- **Scale:** the longest side is 380 to 600 px, and the whole object is inside the window unless its verb throws it off an edge.
+- **Every object does one verb** from this list, using the template of the same name in `hy.js`:
+  - **thrown:** in flight, turned 30 to 70 degrees, with speed streaks and a faint after-image behind it, landing in the effect at the landing point;
+  - **shatter:** breaking apart, with the effect bursting out from its middle, crack lines across it and shards ringing it;
+  - **crash:** coming down, with a floor line, cracks running from the point of contact, slabs and grit thrown up;
+  - **ring:** swinging, with sound rings off it and a smear along the swing;
+  - **pour:** tipped, its contents running in a stream (the element's own stroke) to the landing point;
+  - **rise:** lifted up, with motes and light rising round it and a glow beneath;
+  - **ward:** standing guard, with a ward ring round it and incoming streaks breaking on the ring in small bursts;
+  - **swing:** on its chain or haft round a pivot, with thin speed arcs behind it and an optional wake (smoke, a spark). The chain is drawn to the object's top unless the model has its own (the Thurible).
+- **Foes appear on object cards only when the verb lands on someone** (thrown, pour, shatter at their feet, ring). They then follow the foe rules.
+
+## 6. Effects
+
+- **Element effects** are the game's own (`element_fx`: fire, frost, lightning, water, toxin, void), through `C.ef` and `C.efStroke`. **A physical hit** is the gritty ink-spray burst (`C.burst`).
+- **One main effect per card,** with radius 100 to 200 at the landing point, through `hy.hit`. At most one secondary effect, at most half its size: a trail, a wake, a small splash.
+- **Equal size across elements.** The game's effects fill their radius differently, so `hy.hit` scales each one: void 0.5 (its black hole reads largest), frost 0.75, fire and the ink burst 0.85, the rest 0.9. Never pass a bigger radius to make up for it.
+- **No effect covers a face or a whole foe head.** Land it on the chest, the shoulder or the weapon's contact point; when the act comes from above (Hailstone, Severance, Cold Star) put the foe beside the line of it, or down on one knee under it.
+- **Swings** leave the dry-brush smear. **Speed** is shown with streaks, at most 14 per card and always behind the motion.
+- **No comic shapes:** no star bursts, no sunburst rays, no white outlines round effects.
+
+## 7. Hero rigs: what the angles do
+
+The six rigs do not share arm conventions; these are the ones tried so far (degrees, `upperarm` / `forearm`):
+
+- **Duelist:** near arm forward level at -86 / -2 (the lunge, the cut); raised for a high cut at -112.
+- **Bulwark:** mace overhead and forward at -120 / -30, `hand_n` 120; level swing at -98 / -14, `hand_n` 150. The door upright at `upperarm_f` -14 / `forearm_f` -6; pushed out upright at -56 / 34, `hand_f` 16.
+- **Elementalist:** the book is held in front of the face at rest, so drop it (`upperarm_f` 60) or hide it. The near hand reaches forward clear of the face at -42 / 46. Any higher and the arm crosses the face.
+- **Alchemist:** the flask hand is by the face at rest; pour forward at -100 / -10, `hand_n` 60.
+- **Oracle:** hide `hourglass` and `robe_front` when the far arm moves. Palm forward at `upperarm_f` -84; hand raised at -150.
+- **Hexweaver:** the near arm forward level at 20 / 0; pin over poppet at `upperarm_n` 0, `upperarm_f` 40 / -30.
+
+`rd/cards/_probe__hy.js` draws any rig in five poses side by side (PROBE_CLS, PROBE_POSES) to try new angles before using them on a card.
+
+## 8. Checks for every card
+
+1. Look at it at full size: the subject, the act and the landing point are all readable, and no face is covered.
+2. Look at it at 170 px wide (game size): it still reads as the card's name in one glance.
+3. Look at the batch side by side:
+   - the same tilt, scale and light rules show across it;
+   - no card is brighter or busier than the rest;
+   - the foes look like one family.
+4. Name test: if the act does not say the card's name, change the act, not the style. If no act can say it, flag the name (see dynamic-art-trial.md).
