@@ -52,16 +52,16 @@ const fname = id => id.replace(/^@/, 'test_').replace(/[\/!~]/g, '_');   // <id>
       await pg.screenshot({ path: path.join(OUT, '_full', fname(id) + '_mask.png'), clip: { x: 0, y: 0, width: S.W, height: S.H }, omitBackground: true });
     }
     if (meta.course || meta.elem) { // an attuned variant's (or any element card's) FX layer alone (the .cfx groups), for the greyscale element check (attuned_check.py, L61)
-      await pg.evaluate(() => { document.body.style.background = 'transparent'; for (const c of document.querySelector('svg').children) if (c.tagName !== 'defs') c.style.display = c.classList && c.classList.contains('cfx') ? '' : 'none'; });   // object cards hid their siblings of #subj above, the cfx layers too: show them again
+      await pg.evaluate(() => { document.body.style.background = 'transparent'; for (const c of [...document.querySelector('svg').children].flatMap(c => c.id === 'zoom' ? [...c.children] : [c])) if (c.tagName !== 'defs') c.style.display = c.classList && c.classList.contains('cfx') ? '' : 'none'; });   // object cards hid their siblings of #subj above, the cfx layers too: show them again
       await pg.screenshot({ path: path.join(OUT, '_full', fname(id) + '_fx.png'), clip: { x: 0, y: 0, width: S.W, height: S.H }, omitBackground: true });
       await pg.evaluate(() => { const st = document.createElement('style'); st.id = 'impOnly'; st.textContent = '.cfx *{visibility:hidden} .cimp, .cimp *{visibility:visible}'; document.head.appendChild(st); });
       await pg.screenshot({ path: path.join(OUT, '_full', fname(id) + '_imp.png'), clip: { x: 0, y: 0, width: S.W, height: S.H }, omitBackground: true });   // the element impact alone (L61 symmetry)
-      await pg.evaluate(() => { document.getElementById('impOnly').remove(); for (const c of document.querySelector('svg').children) c.style.display = ''; });
+      await pg.evaluate(() => { document.getElementById('impOnly').remove(); for (const c of [...document.querySelector('svg').children].flatMap(c => c.id === 'zoom' ? [...c.children] : [c])) c.style.display = ''; });
     }
     if (meta.kind === 'hero' && meta.cue) { // the name cue alone (L67, cue_check.py): its solid pixels, beside the card and the hero mask
-      await pg.evaluate(() => { document.body.style.background = 'transparent'; for (const c of document.querySelector('svg').children) if (c.tagName !== 'defs') c.style.display = c.classList && c.classList.contains('cue') ? '' : 'none'; });
+      await pg.evaluate(() => { document.body.style.background = 'transparent'; for (const c of [...document.querySelector('svg').children].flatMap(c => c.id === 'zoom' ? [...c.children] : [c])) if (c.tagName !== 'defs') c.style.display = c.classList && c.classList.contains('cue') ? '' : 'none'; });
       await pg.screenshot({ path: path.join(OUT, '_full', fname(id) + '_cue.png'), clip: { x: 0, y: 0, width: S.W, height: S.H }, omitBackground: true });
-      await pg.evaluate(() => { for (const c of document.querySelector('svg').children) c.style.display = ''; });
+      await pg.evaluate(() => { for (const c of [...document.querySelector('svg').children].flatMap(c => c.id === 'zoom' ? [...c.children] : [c])) c.style.display = ''; });
     }
     if (meta.kind === 'hero' && meta.frame) { // the hero figure alone, for the silhouette check (herosim.py)
       await pg.evaluate(() => { document.body.style.background = 'transparent'; let n = document.getElementById('hero'); n.removeAttribute('filter'); while (n && n.parentNode && n.tagName !== 'svg') { for (const sib of n.parentNode.children) if (sib !== n && sib.tagName !== 'defs') sib.style.display = 'none'; n = n.parentNode; } });

@@ -1006,8 +1006,11 @@
   "name": "Quicken",
   "cue": "hourglass",
   "why": "Quicken: time running fast (read as Time Shear)",
-  "mode": "none",
-  "label": "an hourglass with its sand pouring fast"
+  "mode": "prop",
+  "label": "an hourglass with its sand pouring fast",
+  "hand": "f",
+  "size": 1.0,
+  "follow": 0
  },
  "blood_for_blood": {
   "name": "Feud",
@@ -1051,8 +1054,11 @@
   "name": "Pin the Poppet",
   "cue": "poppet",
   "why": "Pin the Poppet: a straw poppet with a pin through it",
-  "mode": "none",
-  "label": "a straw poppet with a pin through it"
+  "mode": "prop",
+  "label": "a straw poppet with a pin through it",
+  "hand": "n",
+  "size": 1.0,
+  "follow": 0.3
  },
  "spite": {
   "name": "Spite",

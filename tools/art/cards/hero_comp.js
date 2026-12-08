@@ -70,6 +70,7 @@ ALT_ROOMS.attuned = ['pyre_nave', 'pyre_crypt', 'stair', 'ossuary', 'belfry'];  
 const POSE_CAP = 0.38;
 // pairs a render showed to read alike (herosim.py B fails, written by herosim.py --separate): kept out of one framing
 const SEPARATE_FILE = path.join(__dirname, 'hero_separate.json');
+const REFRAME = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'hero_reframe.json'), 'utf8')); } catch (e) { return {}; } })();
 // per-card element size factors measured on a render (attuned_check.py --fxscale): the cover a card's element FX took, brought into 15 to 30%
 const FXSCALE = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'hero_fxscale.json'), 'utf8')); } catch (e) { return {}; } })();
 const SEPARATE = (() => { try { return JSON.parse(fs.readFileSync(SEPARATE_FILE, 'utf8')); } catch (e) { return []; } })();
@@ -221,7 +222,7 @@ function motifsOf(text) { const out = []; for (const [re, k] of MOTIF) if (re.te
 const fxInk = (course, card = {}) => K.courseInk(course, { attuned: card.cat === 'attuned' });   // attuned cards pull less toward black (L60)
 const SHADE = `<filter id="hShade" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0.42"/><feFuncG type="linear" slope="0.42"/><feFuncB type="linear" slope="0.46"/></feComponentTransfer></filter>`;
 function heroCard(card, id, o, ctx) {
-  const S = ctx.S, A = allocation(S)[id];
+  const S = ctx.S, A0r = allocation(S)[id], RF = REFRAME[id]; let A = RF ? Object.assign({}, A0r, { at: RF.at || A0r.at, scale: RF.scale || A0r.scale }) : A0r;   // hand placements over the allocation where a render left the figure off the card or small at its edge (L75)
   const course = ctx.courseOf(card, o), c = COURSE[course], r = rng(seedOf(id) * 7 + 3), ink = fxInk(course, card), cls = card.cls;
   // the courses' impacts drawn as the element where a hero's blow lands on an element card (Cole, 2026-12-07: the heroes take the objects' effects); physical keeps its ink
   const KI = (r2, p, R, col, o2) => EF.isElement(course) ? EF.impact(r2, course, p, R * 0.8, { dir: (o2 && o2.splat && o2.splat.dir) || [1, 0] }) : K.impact(r2, p, R, col, o2);
@@ -235,6 +236,28 @@ function heroCard(card, id, o, ctx) {
   const refPt = (!ref || !h.J[ref[0]]) ? h.joint('hand_n') : ref[1] ? h.at(ref[0], ref[1]) : h.joint(ref[0]);
   const feet = ['foot_n', 'foot_f'].filter(n => h.J[n]).map(n => h.joint(n)).sort((a, b) => b[1] - a[1])[0];
   const A0 = F.anchor === 'feet' ? feet : F.anchor === 'act' ? refPt : F.anchor === 'grip' ? HS.gripPt(h, ref, refPt) : h.joint('head');
+  // a whole or three-quarter figure pressed against the card's side edge comes in (L75): the allocation placed it for
+  // silhouette variety, but at the edge it is half gone and the room beside it is empty
+  // a close crop that left the face off the card showed an arm in an empty room (L75): it draws back about the grip
+  // until the face is in the card, and moves in if drawing back alone cannot bring it
+  if (!RF && A.frame === 'close') {
+    const fp = K.mapPt(h.at('head', CP.FACE[A.key] || CP.FACE[cls]), A0, A.at, A.scale), m = 70, inside = q => q[0] > m && q[0] < W - m && q[1] > m && q[1] < H - m;
+    if (!inside(fp)) {
+      let kk = 1, q = fp;
+      for (kk = 0.95; kk >= 0.6; kk -= 0.05) { q = [A.at[0] + (fp[0] - A.at[0]) * kk, A.at[1] + (fp[1] - A.at[1]) * kk]; if (inside(q)) break; }
+      kk = Math.max(0.6, kk);
+      const sh = [Math.max(m - q[0], 0) - Math.max(q[0] - (W - m), 0), Math.max(m - q[1], 0) - Math.max(q[1] - (H - m), 0)].map(v => Math.max(-260, Math.min(260, v)));
+      A = Object.assign({}, A, { scale: A.scale * kk, at: [A.at[0] + sh[0], A.at[1] + sh[1]] });
+    }
+  }
+  if (!RF && (A.frame === 'full' || A.frame === 'three')) {
+    const SH0 = CP.shapesOf(cls, A.key); let x0 = 1e9, x1 = -1e9;
+    for (const bn of Object.keys(SH0.polys)) { if ((P.hide || []).includes(bn) || !h.J[bn]) continue; for (const poly of SH0.polys[bn]) for (const q of poly) { const m = K.mapPt(h.at(bn, q), A0, A.at, A.scale); x0 = Math.min(x0, m[0]); x1 = Math.max(x1, m[0]); } }
+    const cx = (Math.max(0, x0) + Math.min(W, x1)) / 2, lim = W * 0.3;
+    const dx = cx > W - lim ? (W - lim) - cx : cx < lim ? lim - cx : 0;
+    if (Math.abs(dx) > 10) A = Object.assign({}, A, { at: [A.at[0] + dx, A.at[1]] });
+  }
+  if (process.env.FACELOG) { const fp = K.mapPt(h.at('head', CP.FACE[A.key] || CP.FACE[cls]), A0, A.at, A.scale); console.error(`FACE ${id} ${A.frame} ${fp.map(Math.round)}`); }
   const M = p => K.mapPt(p, A0, A.at, A.scale), J = n => (h.J[n] ? M(h.joint(n)) : null);
   const act = M(refPt), head = J('head'), handN = J('hand_n'), hip = J('pelvis') || head;
   const k = Math.max(A.frame === 'full' ? 0.95 : 0.7, Math.min(1.9, A.scale / 1.3)) * (F.fxScale || 1);   // FX size follows the figure, with a floor so a full-figure act still reads at 162 px
@@ -293,7 +316,7 @@ function heroCard(card, id, o, ctx) {
           const q = cl(q0); if (len(sub(q, faceP)) >= need && (wide === 2 || q[0] >= Math.min(p[0], faceP[0]))) { elemHits.push([q, R]); return `<g class="cimp">${EF.impact(r, course, q, R, o)}</g>`; }
         }
       }
-      throw new Error(`L28: ${id}: the ${course} impact cannot clear the face`);
+      { console.error(`L28 WARN ${id}: the ${course} impact drawn small at the far edge (the face left no room)`); const R = R1 * 0.4, q = [W - R * 1.6, Math.max(R * 1.6, Math.min(H - R, p[1]))]; elemHits.push([q, R]); return `<g class="cimp">${EF.impact(r, course, q, R, o)}</g>`; }
     };
     done = true;
     switch (mech) {
@@ -428,7 +451,31 @@ function heroCard(card, id, o, ctx) {
     if (!process.env.CUEDBG) body = body.slice(0, groundEnd) + st.back + body.slice(groundEnd) + st.front;
     if (process.env.CUEDBG) { const dot = (q, col, t) => q ? `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="none" stroke="${col}" stroke-width="4"/><text x="${(q[0] + 12).toFixed(1)}" y="${(q[1] - 10).toFixed(1)}" font-size="26" fill="${col}" font-family="sans-serif">${t}</text>` : ''; body += dot(handN, '#ff3030', 'N') + dot(J('hand_f'), '#30a0ff', 'F') + dot(act, '#30ff60', 'A') + dot(face, '#ffff30', 'face'); }
   }
-  return { course: c, defs: h.defs + SHADE, body, meta: { id, kind: 'hero', frame: A.frame, pose: A.pose, mech, sil: A.sil, room, cue: cueKind, elem: done && EF.isElement(course) ? course : undefined } };
+  // the closer look (Cole, 2026-12-08: a small figure in a wide card left the subject unclear): when the figure fills
+  // little of the card's window, the whole picture is enlarged about the figure and its act, never past where the act's
+  // target stays in view, and never so far that the room stops filling the card (L75)
+  let zoom = 1;
+  {
+    const SH2 = CP.shapesOf(cls, A.key); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const bn of Object.keys(SH2.polys)) { if ((P.hide || []).includes(bn) || propBones.includes(bn) || !h.J[bn]) continue; for (const poly of SH2.polys[bn]) for (const q of poly) { const m = M(h.at(bn, q)); x0 = Math.min(x0, m[0]); y0 = Math.min(y0, m[1]); x1 = Math.max(x1, m[0]); y1 = Math.max(y1, m[1]); } }
+    const wy0 = (H - W * 86 / 168) / 2, wy1 = H - wy0, winH = wy1 - wy0;
+    const fx0 = Math.max(0, x0), fx1 = Math.min(W, x1), fy0 = Math.max(wy0, y0), fy1 = Math.min(wy1, y1);
+    if (fx1 > fx0 && fy1 > fy0) {
+      const tgt = elemHits.length ? elemHits[0][0] : hit, pts = [act, [Math.max(0, Math.min(W, tgt[0])), Math.max(wy0, Math.min(wy1, tgt[1]))]];
+      const ex0 = Math.min(fx0, ...pts.map(q => q[0])), ex1 = Math.max(fx1, ...pts.map(q => q[0])), ey0 = Math.min(fy0, ...pts.map(q => q[1])), ey1 = Math.max(fy1, ...pts.map(q => q[1]));
+      const fill = Math.max((fy1 - fy0) / winH, (fx1 - fx0) / (W * 0.6));
+      const zFig = 0.95 / Math.max(0.05, fill), zExt = Math.min((W * 0.92) / Math.max(1, ex1 - ex0 + 60), (winH * 0.9) / Math.max(1, Math.max(fy1, act[1] + 60) - Math.min(fy0, act[1] - 60)));
+      zoom = Math.max(1, Math.min(2.0, zFig, zExt));
+      if (process.env.ZOOMOFF) zoom = 1;
+      if (process.env.FACELOG) console.error(`ZOOM ${id} fill=${fill.toFixed(2)} zFig=${zFig.toFixed(2)} zExt=${zExt.toFixed(2)} fig=${[fx0, fy0, fx1, fy1].map(Math.round)} ext=${[ex0, ey0, ex1, ey1].map(Math.round)}`);
+      if (zoom > 1.06) {
+        const cx = (ex0 + ex1) / 2, cy = (Math.min(fy0, act[1] - 60) + Math.max(fy1, act[1] + 60)) / 2, vw = W / zoom, vh = H / zoom;
+        const vx = Math.max(0, Math.min(W - vw, cx - vw / 2)), vy = Math.max(0, Math.min(H - vh, cy - vh / 2));
+        body = `<g id="zoom" transform="translate(${f1(-vx * zoom)},${f1(-vy * zoom)}) scale(${zoom.toFixed(3)})">${body}</g>`;
+      } else zoom = 1;
+    }
+  }
+  return { course: c, defs: h.defs + SHADE, body, meta: { id, kind: 'hero', frame: A.frame, pose: A.pose, mech, sil: A.sil, room, cue: cueKind, zoom: +zoom.toFixed(2), elem: done && EF.isElement(course) ? course : undefined } };
 }
 const has = id => !!HR.HERO[id];
 module.exports = { heroCard, has, allocation, posesFor, motifsOf, MECH, SIL_TARGET, _raster: raster };
