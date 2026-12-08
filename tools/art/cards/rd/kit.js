@@ -3,6 +3,7 @@
 // hand, as bold cel-shaded shapes with a heavy ink line, a colour field behind, and graphic effects, after the STS2
 // reference (claude/ostium/sts2-card-art-reference.md). Nothing here uses the hero rigs or the object builders.
 const DK = require('../dyn_kit');
+const G = require('./grit');
 const W = 1120, H = 612, INK = '#140a06';
 const f = v => (Math.round(v * 10) / 10).toString();
 
@@ -36,13 +37,16 @@ function capsule(a, b, ra, rb, bulge = 0) {
 // the drawing: one card's SVG built up in layers
 class Card {
   constructor(id, { seed = 1, pal, focus = [W / 2, H / 2], rays = 16, core = 1, back = true } = {}) {
-    this.id = id; this.r = rng(seed); this.defs = []; this.body = []; this.n = 0; this.pal = pal;
+    if (G.ON()) pal = G.palette(pal);
+    this.seed = seed; this.id = id; this.r = rng(seed); this.defs = []; this.body = []; this.n = 0; this.pal = pal;
     this.defs.push(`<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="9" height="9" fill="none"/><line x1="0" y1="0" x2="0" y2="9" stroke="${INK}" stroke-width="2.2"/></pattern>`
       + `<pattern id="hatchX" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="8" stroke="${INK}" stroke-width="1.6"/><line x1="0" y1="0" x2="8" y2="0" stroke="${INK}" stroke-width="1.2"/></pattern>`
       + `<linearGradient id="tone" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><filter id="soft2"><feGaussianBlur stdDeviation="14"/></filter>`
+      + `<filter id="gGrime" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="${seed % 61}"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 -2.4 1.5"/></filter>`
+      + `<filter id="roughG" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="${seed % 89}"/><feDisplacementMap in="SourceGraphic" scale="5.5"/></filter>`
       + `<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed % 89}"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>`);
-    if (pal) this.def(DK.subjectFilter('fig', pal[3], { out: 3.2, halo: 13, haloOp: 0.55 }));
-    if (back && pal) this.raw(DK.backdrop(this.r, { W, H, focus, pal, rays, seed, core }));
+    if (pal) this.def(G.ON() ? DK.subjectFilter('fig', pal[3], { out: 2.8, halo: 11, haloOp: 0.36 }) : DK.subjectFilter('fig', pal[3], { out: 3.2, halo: 13, haloOp: 0.55 }));
+    if (back && pal) this.raw(G.ON() ? G.backdrop(this.r, { W, H, focus, pal, seed }) : DK.backdrop(this.r, { W, H, focus, pal, rays, seed, core }));
   }
   id_() { return this.id.replace(/[^a-z0-9]/gi, '') + (this.n++); }
   raw(s) { this.body.push(s); return this; }
@@ -54,6 +58,7 @@ class Card {
   rad(c0, c1, cx = 0.4, cy = 0.35, r = 0.75) { const id = 'r' + this.id_(); this.def(`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient>`); return `url(#${id})`; }
   // a cel-shaded form: base fill, its shadow and light shapes clipped to it, an ink hatch in the shadow, the ink line on top
   cel(d, fill, { shadow, light, sh = 'rgba(20,8,4,0.42)', li = 'rgba(255,240,210,0.35)', w = 5, hatch = 0.22, line = INK, rough = true, op = 1, rim, rimCol, rimW = 7, tone = 0.22 } = {}) {
+    if (G.ON()) { hatch = Math.min(0.6, (hatch || 0.15) * 2); tone = (tone || 0.1) * 1.6; li = 'rgba(255,236,200,0.16)'; sh = 'rgba(14,6,2,0.55)'; }
     const cid = 'c' + this.id_();
     let s = `<clipPath id="${cid}"><path d="${d}"/></clipPath><g${op < 1 ? ` opacity="${op}"` : ''}><path d="${d}" fill="${fill}"/>`;
     // a soft fall-off across every form, light from the upper left, so flat fills read as volume
@@ -61,25 +66,26 @@ class Card {
     if (shadow) s += `<g clip-path="url(#${cid})"><path d="${shadow}" fill="${sh}"/>${hatch ? `<path d="${shadow}" fill="url(#hatch)" opacity="${hatch}"/>` : ''}</g>`;
     if (light) s += `<g clip-path="url(#${cid})"><path d="${light}" fill="${li}"/></g>`;
     // rim light: the background's light catching the edge that faces it (rim = the direction toward the light)
+    if (G.ON()) s += `<g clip-path="url(#${cid})"><rect x="-1200" y="-1200" width="3600" height="3600" filter="url(#gGrime)" opacity="0.55" style="mix-blend-mode:multiply"/></g>`;
     if (rim) s += `<g clip-path="url(#${cid})"><path d="${d}" fill="none" stroke="${rimCol || (this.pal ? this.pal[3] : '#fff')}" stroke-width="${rimW}" transform="translate(${-rim[0]},${-rim[1]})" opacity="0.7"/></g>`;
-    if (w) s += `<path d="${d}" fill="none" stroke="${line}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${rough ? ' filter="url(#rough)"' : ''}/>`;
+    if (w) s += `<path d="${d}" fill="none" stroke="${line}" stroke-width="${G.ON() ? w * 0.8 : w}" stroke-linejoin="round" stroke-linecap="round"${rough ? ` filter="url(#${G.ON() ? 'roughG' : 'rough'})"` : ''}/>`;
     return this.raw(s + '</g>');
   }
-  line(d, { w = 4, col = INK, op = 1, cap = 'round' } = {}) { return this.raw(`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round" opacity="${op}"/>`); }
+  line(d, { w = 4, col = INK, op = 1, cap = 'round' } = {}) { if (G.ON() && col !== INK && /^#/.test(col)) col = G.dull(col, 0.55, 0.85); return this.raw(`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round" opacity="${op}"/>`); }
   fill(d, col, op = 1, extra = '') { return this.raw(`<path d="${d}" fill="${col}" opacity="${op}" ${extra}/>`); }
-  glow(x, y, r, col, op = 0.8) { const g = this.rad(col, 'rgba(0,0,0,0)', 0.5, 0.5, 0.5); return this.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${g}" opacity="${op}" style="mix-blend-mode:screen"/>`); }
+  glow(x, y, r, col, op = 0.8) { if (G.ON()) { col = G.dull(col, 0.55, 0.9); op *= 0.6; } const g = this.rad(col, 'rgba(0,0,0,0)', 0.5, 0.5, 0.5); return this.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${g}" opacity="${op}" style="mix-blend-mode:screen"/>`); }
   // a group with its own transform
   g(t, fn) { this.raw(`<g transform="${t}">`); fn(this); return this.raw('</g>'); }
-  streaks(o) { return this.raw(DK.streaks(this.r, o)); }
-  burst(p, R, o = {}) { return this.raw(DK.impact(this.r, p, R, this.pal, o).replace('__DYNIS__', '1')); }
+  streaks(o) { if (G.ON()) o = Object.assign({}, o, { op: (o.op || 0.5) * 0.45, col: G.dull(o.col || '#fff', 0.5, 0.9) }); return this.raw(DK.streaks(this.r, o)); }
+  burst(p, R, o = {}) { if (G.ON()) return this.raw(G.impact(this.r, p, R, this.pal, o)); return this.raw(DK.impact(this.r, p, R, this.pal, o).replace('__DYNIS__', '1')); }
   // a thick light crescent: a swing's smear from p0 round to p1, bulging by b (positive: left of p0->p1)
-  smear(p0, p1, b, w, o = {}) { const m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], d = [p1[0] - p0[0], p1[1] - p0[1]], L = Math.hypot(d[0], d[1]), nr = [-d[1] / L, d[0] / L];
+  smear(p0, p1, b, w, o = {}) { if (G.ON()) return this.raw(G.smear(this.r, p0, p1, b, w, this.pal, o)); const m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], d = [p1[0] - p0[0], p1[1] - p0[1]], L = Math.hypot(d[0], d[1]), nr = [-d[1] / L, d[0] / L];
     const c1 = [m[0] + nr[0] * b * 1.33, m[1] + nr[1] * b * 1.33], c2 = [m[0] + nr[0] * (b - w) * 1.33, m[1] + nr[1] * (b - w) * 1.33], c3 = [m[0] + nr[0] * (b - w * 0.35) * 1.33, m[1] + nr[1] * (b - w * 0.35) * 1.33];
     const q = (a, c, b2) => `M${f(p0[0])},${f(p0[1])}Q${f(a[0])},${f(a[1])} ${f(p1[0])},${f(p1[1])}Q${f(c[0])},${f(c[1])} ${f(p0[0])},${f(p0[1])}Z`;
     this.raw(`<path d="${q(c1, c2)}" fill="${o.col || this.pal[2]}" opacity="${o.op ?? 0.9}" stroke="${INK}" stroke-width="3"/><path d="${q(c1, c3)}" fill="${o.core || this.pal[3]}"/>`);
     return this; }
   // drops of liquid: teardrops pointing back along their flight
-  drops(pts, col, { r = 10, dir = [0, 1] } = {}) { const L = Math.hypot(dir[0], dir[1]), u = [dir[0] / L, dir[1] / L];
+  drops(pts, col, { r = 10, dir = [0, 1] } = {}) { if (G.ON()) col = G.dull(col, 0.7, 0.62); const L = Math.hypot(dir[0], dir[1]), u = [dir[0] / L, dir[1] / L];
     for (const p of pts) { const rr = (p[2] || 1) * r, tail = [p[0] - u[0] * rr * 2.6, p[1] - u[1] * rr * 2.6], nrm = [-u[1], u[0]];
       this.raw(`<path d="M${f(tail[0])},${f(tail[1])}Q${f(p[0] + nrm[0] * rr * 1.1)},${f(p[1] + nrm[1] * rr * 1.1 - u[1] * rr * 0.2)} ${f(p[0] + u[0] * rr)},${f(p[1] + u[1] * rr)}Q${f(p[0] - nrm[0] * rr * 1.1)},${f(p[1] - nrm[1] * rr * 1.1)} ${f(tail[0])},${f(tail[1])}Z" fill="${col}" stroke="${INK}" stroke-width="2.5"/><circle cx="${f(p[0] + u[0] * rr * 0.1 - nrm[0] * rr * 0.35)}" cy="${f(p[1] + u[1] * rr * 0.1 - nrm[1] * rr * 0.35)}" r="${f(rr * 0.25)}" fill="#fff" opacity="0.6"/>`); }
     return this; }
@@ -88,6 +94,7 @@ class Card {
     const v = `<radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>`
       + `<filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 -2.2 1.6"/></filter>`
       + `<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0 0.03  0 0 0 -1.6 1.1"/></filter>`;
+    if (G.ON()) { const g = G.finish(W, H, this.seed || 1); return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${this.defs.join('')}${v}${g.defs}</defs><g filter="url(#gGrade)">${this.body.join('')}</g>${g.over}</svg>`; }
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${this.defs.join('')}${v}</defs>${this.body.join('')}${this.pal ? `<rect width="${W}" height="${H}" fill="${this.pal[2]}" opacity="0.28" style="mix-blend-mode:soft-light"/>` : ''}<rect width="${W}" height="${H}" filter="url(#mottle)" opacity="0.22" style="mix-blend-mode:multiply"/><rect width="${W}" height="${H}" fill="url(#vig)"/><rect width="${W}" height="${H}" filter="url(#grain)" opacity="0.35"/></svg>`;
   }
 }

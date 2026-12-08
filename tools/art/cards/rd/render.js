@@ -2,7 +2,7 @@
 // node rd/render.js <id>...   draws each card from rd/cards/<id>.js to build/emblem2/_redesign/<id>.jpg (560x306)
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
-const OUT = '/home/claude/ostium/build/emblem2/_redesign';
+const OUT = '/home/claude/ostium/build/emblem2/_redesign' + (process.env.RD_STYLE === 'grit' ? '_grit' : '');
 (async () => {
   fs.mkdirSync(path.join(OUT, '_full'), { recursive: true });
   const ids = process.argv.slice(2);
