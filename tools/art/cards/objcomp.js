@@ -8,7 +8,9 @@ const O2 = require('./objects2').O;
 const O3 = require('./objects3').O;
 const O4 = require('./objects4').O;
 const O5 = require('./objects5').O;
-const EF = require('./element_fx');   // L61: an element is a shape, not a hue (shared with the hero cards)
+const EF = require('./element_fx');
+const SOL = require('./solid');   // solid props (objects17+): drawn again at their final scale
+const SOLID = new Set();   // L61: an element is a shape, not a hue (shared with the hero cards)
 const { E, W, H, INK, COURSE, INK6, BLOOD, D } = K;
 const { add, sub, mul, lerp, rot, mix, rng, norm, len, ell } = E;
 
@@ -320,10 +322,11 @@ function deviceCard(card, id, o = {}, ctx = {}) {
   const al0 = planOf(id, obj, fitOpts.length ? fitOpts : allOpts, o.style), al = (o.zoom || o.layout) ? { layout: al0.layout, variant: al0.variant, handAng: al0.handAng } : al0, variant = al.variant;
   const holy = card.cls === 'vessel';
   // build the copies; each differs (L19): its own seed, tilt and, for brews, its contents
-  const makeCopies = (turn = 0) => { const cs = [];
+  SOL.S.px = 1;
+  const makeCopies = (turn = 0, extra = {}) => { const cs = []; cs.turn = turn;
     for (let k = 0; k < n; k++) {
       const f = measuredFig(seed + k * 7), a0 = (o.ang ?? ANG[obj] ?? 0) + [-0.14, 0, 0.14][(variant + k) % 3] + turn, da = n > 1 ? (k - (n - 1) / 2) * (long ? 1.0 : 0.22) : 0;
-      const pts = LIB[obj](f, Object.assign({ course, ang: a0 + da, state, variant: variant + k, repeat: !!al.turn, holy, brew: n > 1 ? BREWS[(seed + k) % BREWS.length] : undefined }, o.objOpt || {}));
+      const pts = LIB[obj](f, Object.assign({ course, ang: a0 + da, state, variant: variant + k, repeat: !!al.turn, holy, brew: n > 1 ? BREWS[(seed + k) % BREWS.length] : undefined }, o.objOpt || {}, extra));
       cs.push({ f, pts: pts || {}, bb: f.bb, key: obj + ':' + (variant + k) + ':' + (n > 1 ? BREWS[(seed + k) % BREWS.length] : '') });
     }
     return cs; };
@@ -369,6 +372,10 @@ function deviceCard(card, id, o = {}, ctx = {}) {
 
   // a repeat on a surface is mirrored, so same-object cards in a batch differ in silhouette (L12); never a held one (the hand)
   if ((o.flip ?? al.flip) && lay !== 'hang') flipX = M0([bcx, bcy])[0];   // a mirrored card mirrors its hand too
+  // a solid prop inks at the card's own size, so it is drawn again at its final scale; a mirrored one is drawn mirrored
+  // (mirroring the drawing would put its light on the right) and placed where the mirror would have put it
+  let solidAt = null;
+  if (SOLID.has(obj)) { SOL.S.px = 1 / sc; copies = makeCopies(copies.turn, flipX != null ? { mirror: true } : {}); SOL.S.px = 1; if (flipX != null) solidAt = [at[0] + 2 * bcx * sc, at[1]]; }
   // void holes (L22): seeded per card, 1 or 2, on a solid part of the object, drawn with D.hole so the wall shows,
   // and never within 48 px of a hole already drawn in this batch
   const holes = [];
@@ -383,7 +390,7 @@ function deviceCard(card, id, o = {}, ctx = {}) {
   if (surf) { defs += surf.defs; under += surf.body; }
   under += holeOver;
   // the copies, side by side or crossed
-  const placed = copies.map((cp, k) => { const dx = n > 1 && !long ? (k - (n - 1) / 2) * bw * sc * 0.62 : 0; const s2 = K.figSVG(cp.f); defs += s2.defs; if (cp.pts.heroPart) { const hp = heroPartSVG(cp.pts.heroPart, cp.pts.heroTurn || 0); defs += hp.defs; s2.body += hp.body; } const g = K.place(s2.body, [0, 0], [at[0] + dx, at[1]], sc); return flipX == null ? g : `<g transform="translate(${(2 * flipX).toFixed(1)},0) scale(-1,1)">${g}</g>`; });
+  const placed = copies.map((cp, k) => { const dx = n > 1 && !long ? (k - (n - 1) / 2) * bw * sc * 0.62 : 0; const s2 = K.figSVG(cp.f); defs += s2.defs; if (cp.pts.heroPart) { const hp = heroPartSVG(cp.pts.heroPart, cp.pts.heroTurn || 0); defs += hp.defs; s2.body += hp.body; } if (solidAt) return K.place(s2.body, [0, 0], [solidAt[0] - dx, solidAt[1]], sc); const g = K.place(s2.body, [0, 0], [at[0] + dx, at[1]], sc); return flipX == null ? g : `<g transform="translate(${(2 * flipX).toFixed(1)},0) scale(-1,1)">${g}</g>`; });
   const objBox = (() => { const a = M([bb[0], bb[1]]), b2 = M([bb[2], bb[3]]); let x0 = Math.min(a[0], b2[0]), x1 = Math.max(a[0], b2[0]); if (n > 1 && !long) { x0 -= bw * sc * 0.62 * (n - 1) / 2; x1 += bw * sc * 0.62 * (n - 1) / 2; } return [x0, Math.min(a[1], b2[1]), x1, Math.max(a[1], b2[1])]; })();
   if (surfaceY && lay !== 'water') under += contactShadow(objBox[0], objBox[2], surfaceY);
   // a hand on the grip (L20): the calling's own hand from card_figure
@@ -418,8 +425,9 @@ function deviceCard(card, id, o = {}, ctx = {}) {
   // a soft shadow the other way onto the wall behind (kCast)
   { const lx = -0.75, ly = -0.66, rimc = cool ? '#dfe6ea' : '#f2d7a0';
     defs += `<filter id="kBack" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="22" result="hm"/><feDiffuseLighting in="hm" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="lt"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="lt" operator="arithmetic" k1="1.45" k2="0.12" k3="0" k4="-0.04" result="formed"/><feComposite in="formed" in2="SourceAlpha" operator="in" result="lit"/><feOffset in="SourceAlpha" dx="${-lx * 7}" dy="${-ly * 7}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="1.6" result="eb"/><feFlood flood-color="${rimc}" flood-opacity="0.85"/><feComposite in2="eb" operator="in" result="rim"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rim2"/><feOffset in="SourceAlpha" dx="${-lx * 34}" dy="${-ly * 26}" result="so"/><feGaussianBlur in="so" stdDeviation="16" result="sb"/><feFlood flood-color="#080605" flood-opacity="0.55"/><feComposite in2="sb" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/><feMergeNode in="rim2"/></feMerge></filter>`; }
-  let body = K.ground(r, Object.assign({ room: o.room || ctx.roomOf(card, course, id), x: 500 + (seed % 900), w: 1400 + (seed % 300), c: slate ? (card.cat === 'attuned' ? Object.assign({}, c, { wash: mix(SLATE.wash, c.wash, 0.5), deep: mix(SLATE.deep, c.deep, 0.5), pool: SLATE.pool }) : SLATE) : c, pool: pool || [focus[0] + (r() - 0.5) * 160, focus[1] - 40 - r() * 60, 380 + r() * 140 + (cool ? 160 : 0), 220 + r() * 100 + (cool ? 110 : 0)], dark: cool ? 0.08 : (pale && card.cat === 'attuned' ? 0.42 : 0.3), washOp: cool ? 0.7 : (pale && card.cat === 'attuned' ? 1 : undefined), soot: cool ? 0.45 : undefined, hatchR: 0.9 + r() * 0.3 }, o.ground || {}));
-  body += under + `<g id="subj" filter="url(#kBack)">${placed.slice().reverse().join('')}${extra}</g>` + over + `<g class="cfx">${fx}${(() => { const cm = courseMarks(r, focus, course, objBox, card.cat === 'attuned'); if (cm && cm.pt) { if (course === 'void') holes.push({ card: cm.pt, r: 80 }); return cm.s; } return cm; })()}</g>`;   // cfx: the FX layer alone is read by attuned_check.py (L61)
+  let body = K.ground(r, Object.assign({ room: o.room || ctx.roomOf(card, course, id), x: 500 + (seed % 900), w: 1400 + (seed % 300), c: slate ? (card.cat === 'attuned' ? Object.assign({}, c, { wash: mix(SLATE.wash, c.wash, 0.5), deep: mix(SLATE.deep, c.deep, 0.5), pool: SLATE.pool }) : SLATE) : c, pool: pool || [focus[0] + (r() - 0.5) * 160, focus[1] - 40 - r() * 60, 380 + r() * 140 + (cool ? 160 : 0), 220 + r() * 100 + (cool ? 110 : 0)], dark: cool ? 0.08 : (pale && card.cat === 'attuned' ? 0.42 : 0.3), washOp: cool ? 0.7 : (pale && card.cat === 'attuned' ? 1 : undefined), soot: cool ? 0.45 : undefined, hatchR: 0.9 + r() * 0.3, clean: SOLID.has(obj) || undefined }, o.ground || {}));
+  if (SOLID.has(obj)) defs += `<filter id="kBackS" x="-20%" y="-20%" width="140%" height="140%"><feOffset in="SourceAlpha" dx="26" dy="20" result="so"/><feGaussianBlur in="so" stdDeviation="14" result="sb"/><feFlood flood-color="#080605" flood-opacity="0.5"/><feComposite in2="sb" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  body += under + `<g id="subj" filter="url(#${SOLID.has(obj) ? 'kBackS' : 'kBack'})">${placed.slice().reverse().join('')}${extra}</g>` + over + `<g class="cfx">${fx}${(() => { const cm = courseMarks(r, focus, course, objBox, card.cat === 'attuned'); if (cm && cm.pt) { if (course === 'void') holes.push({ card: cm.pt, r: 80 }); return cm.s; } return cm; })()}</g>`;   // cfx: the FX layer alone is read by attuned_check.py (L61)
   // metadata for the checks
   const sgc = sigCard(), clip = b => [Math.max(0, b[0]), Math.max(0, b[1]), Math.min(W, b[2]), Math.min(H, b[3])];
   const sb = objBox.slice(); if (hand) { const g = M(P0.grip.c), e = hand.elbow, pad = 60 * sc; sb[0] = Math.min(sb[0], g[0] - pad, e[0] - pad); sb[1] = Math.min(sb[1], g[1] - pad, e[1] - pad); sb[2] = Math.max(sb[2], g[0] + pad, e[0] + pad); sb[3] = Math.max(sb[3], g[1] + pad, e[1] + pad); }
@@ -435,4 +443,4 @@ function deviceCard(card, id, o = {}, ctx = {}) {
 }
 
 module.exports = { pickRaw, RETIRED, spread, FAMILY, probe, fillOf, fillOk, SCENE, deviceCard, pickObject, nounOf, allocate, optionsFor, stateOf, STATE_RULES, LIB, WATER_OK, LAYOUTS, measuredFig, seedOf, countOf, NOUNS, AUDIT,
-  ANG, SCALE, LONG, ONLY, NO_TURN, ACT_DEFAULT, GOLD_OBJECTS };   // per-object tables, exported so the variety objects (objects6+, samples.js) can register their defaults
+  ANG, SCALE, LONG, ONLY, NO_TURN, ACT_DEFAULT, GOLD_OBJECTS, SOLID };   // per-object tables, exported so the variety objects (objects6+, samples.js) can register their defaults

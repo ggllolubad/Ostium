@@ -60,6 +60,7 @@ function cardDefs(seed, c) {
 <filter id="kRag" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="${seed + 2}" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="kWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" seed="${seed + 3}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="kRoom" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.6"/><feColorMatrix type="saturate" values="0.25"/><feComponentTransfer><feFuncR type="gamma" amplitude="0.95" exponent="1.25"/><feFuncG type="gamma" amplitude="0.95" exponent="1.25"/><feFuncB type="gamma" amplitude="0.95" exponent="1.25"/></feComponentTransfer></filter>
+<filter id="kRoomC" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.5"/><feColorMatrix type="saturate" values="0.6"/><feComponentTransfer><feFuncR type="gamma" amplitude="0.9" exponent="1.15"/><feFuncG type="gamma" amplitude="0.9" exponent="1.15"/><feFuncB type="gamma" amplitude="0.9" exponent="1.15"/></feComponentTransfer></filter>
 <filter id="kRoomL" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.2"/><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="linear" slope="0.75" intercept="0.3"/><feFuncG type="linear" slope="0.75" intercept="0.3"/><feFuncB type="linear" slope="0.75" intercept="0.3"/></feComponentTransfer></filter>
 <filter id="kSoot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.006" numOctaves="4" seed="${seed + 4}"/><feColorMatrix values="0 0 0 0 0.06  0 0 0 0 0.045  0 0 0 0 0.03  0 0 0 -2.6 1.45"/></filter>
 <filter id="kTide" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="3" seed="${seed + 5}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -0.55" result="n"/><feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1"/></feComponentTransfer><feMorphology in="m" operator="erode" radius="1.2" result="e"/><feComposite in="m" in2="e" operator="out" result="ring"/><feFlood flood-color="${mix(c.deep, '#3a2414', 0.4)}" result="col"/><feComposite in="col" in2="ring" operator="in" result="r1"/><feFlood flood-color="${c.deep}" flood-opacity="0.28"/><feComposite in2="m" operator="in"/><feMerge><feMergeNode/></feMerge></filter>
@@ -86,16 +87,19 @@ function ground(r, o) {
   let g = `<defs><mask id="kPoolM" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#000"/><ellipse cx="${px}" cy="${py}" rx="${prx}" ry="${pry}" fill="#fff" opacity="${pl}" filter="url(#kPool)"/><ellipse cx="${px - prx * 0.12}" cy="${py - pry * 0.12}" rx="${prx * 0.5}" ry="${pry * 0.5}" fill="#fff" filter="url(#kPool)"/></mask></defs>`;
   g += `<rect width="${W}" height="${H}" fill="${c.deep}"/>`;
   // the room in shadow: greyed, darkened, multiplied by the course wash
-  g += `<g filter="url(#kRoom)" opacity="${o.roomOp ?? 0.9}">${img}</g>`;
+  // o.clean (the solid props, 2026-12-07): the room kept nearly as painted, sharp and in its own colour, only darkened
+  // behind the subject and pulled a little toward the course; no soot, tide or specks laid over it
+  if (o.clean) { o = Object.assign({}, o); for (const [k, v] of Object.entries({ washOp: 0.45, soot: 0.25, tide: 0, specks: 0, hatchOp: 0.3, poolOp: 0.6 })) if (o[k] == null) o[k] = v; o.dark = Math.min(o.dark ?? 0.35, 0.25); }
+  g += `<g filter="url(#${o.clean ? 'kRoomC' : 'kRoom'})" opacity="${o.roomOp ?? 0.9}">${img}</g>`;
   g += `<rect width="${W}" height="${H}" fill="${c.wash}" style="mix-blend-mode:multiply" opacity="${o.washOp ?? 0.95}"/>`;
   g += `<rect width="${W}" height="${H}" fill="${c.deep}" opacity="${o.dark ?? 0.35}"/>`;
   // the same room lifted inside the key light pool, so the pool keeps the room's texture instead of a flat glow
   g += `<g mask="url(#kPoolM)"><g style="isolation:isolate"><rect width="${W}" height="${H}" fill="${mix(c.pool, c.wash, 0.35)}"/><g filter="url(#kRoomL)" style="mix-blend-mode:multiply">${img}</g><rect width="${W}" height="${H}" fill="${c.wash}" style="mix-blend-mode:color" opacity="0.6"/></g></g>`;
   // soot and water damage
   g += `<rect width="${W}" height="${H}" filter="url(#kSoot)" opacity="${o.soot ?? 0.85}"/>`;
-  g += `<rect width="${W}" height="${H}" filter="url(#kTide)" opacity="${o.tide ?? 0.3}"/>`;
+  if (o.tide !== 0) g += `<rect width="${W}" height="${H}" filter="url(#kTide)" opacity="${o.tide ?? 0.3}"/>`;
   if (o.shaft) g += lightShaft(r, o.shaft, c);
-  g += `<rect width="${W}" height="${H}" filter="url(#kSpeck)" opacity="0.8"/>`;
+  if (o.specks !== 0) g += `<rect width="${W}" height="${H}" filter="url(#kSpeck)" opacity="0.8"/>`;
   g += edgeHatch(r, [px, py], Math.max(prx, pry) * (o.hatchR ?? 1.0), o.hatchOp ?? 0.6);
   return g;
 }

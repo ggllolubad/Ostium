@@ -223,3 +223,20 @@ Shared, world and foe-added cards have no hero, so their hero kinds become objec
     cards), seeded by the card's id, instead of one room per course; an attuned card's six variants share a room.
   - The niche layout has a ring of dressed stones round its arch (it read as a dark blob).
 - The checks L13, L20 and L54 fail on the pilot batch (it is a small hand-picked set); revisit them on the full run.
+
+## Solid props pilot (2026-12-07)
+
+Cole on the first pilot: the props are "unrefined and not up to the level of detail, quality and polish as the rest
+of the game". The cause: the object builders draw freehand outlines shaded like a figure's limb (one shifted crescent),
+covered in mottle and dozens of marks sized for a 440 px drawing, while the card shows the object at about 60 stage px,
+so ink, hatching and detail land 3 to 6 times finer than on the fight figures and read as felt and noise.
+
+`solid.js` builds props the way the abbey props and battle rooms are built: lathes (true ellipses at every height, cel
+bands laid round the form, hatching on the shadow side, a hard highlight and dark reflection for polished metal), extruded
+slabs (side faces lit by their normals), cel tubes and rivets. All ink, hatch and grain are given in card px and drawn at
+that weight at the prop's final scale (`S.px`): objcomp draws a solid prop again once it knows the scale, and a mirrored
+card draws it mirrored instead of flipping the picture (the light stays upper left). Solid props skip the dome filter
+(kBackS: cast shadow only) and get the clean ground (`ground({ clean })`: the room sharp, less wash, no tide or specks).
+
+`objects17.js`: bell, candle, padlock, bucket (META.<key>.solid). Open before a full rollout: L3 (flatness, tuned to the
+old shading) and L12 (pairs of one object) fail on the pilot cards; the held-hand gauntlet is still the old drawing.
