@@ -73,11 +73,18 @@ function card(o = {}) {
       // together; falling and rising things (fx) stay upright and are placed with rotPt
       const turn = o.rot ? ` transform="rotate(${o.rot} ${o.rotC[0].toFixed(1)} ${o.rotC[1].toFixed(1)})"` : '';
       const hole = S.HOLES.length && n === 'mid' ? ' mask="url(#kHoles)"' : '';
-      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#kDrop)"><g${turn}><g${hole}>${r2.body}</g></g></g>`; return r2; });
+      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}><g${hole}>${r2.body}</g></g></g>`; return r2; });
     const holes = S.HOLES.length ? `<mask id="kHoles" maskUnits="userSpaceOnUse" x="-200" y="-200" width="${W + 400}" height="${H + 400}"><rect x="-200" y="-200" width="${W + 400}" height="${H + 400}" fill="#fff"/>${S.HOLES.map(d => `<path d="${d}" fill="#000"/>`).join('')}</mask>` : '';
+    // the epic look (o.epic, after Magic: The Gathering's artifact art): the object back-lit by a strong light behind it,
+    // a hot rim along its edges on that side, its own shadow thrown forward
+    const ep = o.epic || {}, rx = ep.rimDir ? ep.rimDir[0] : 1, ry = ep.rimDir ? ep.rimDir[1] : -1;
+    const epic = `<filter id="kEpic" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="${-rx * 26}" dy="${-ry * 18 + 14}" result="o"/><feGaussianBlur in="o" stdDeviation="16" result="b"/><feFlood flood-color="#030202" flood-opacity="0.7"/><feComposite in2="b" operator="in" result="sh"/>`
+      + `<feOffset in="SourceAlpha" dx="${-rx * 7}" dy="${-ry * 7}" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation="2.2" result="eb"/><feFlood flood-color="${ep.rim || '#ffe0a8'}" flood-opacity="1"/><feComposite in2="eb" operator="in" result="rim"/><feGaussianBlur in="rim" stdDeviation="9" result="bloom"/>`
+      + `<feComponentTransfer in="SourceGraphic" result="dk"><feFuncR type="linear" slope="0.78"/><feFuncG type="linear" slope="0.76"/><feFuncB type="linear" slope="0.8"/></feComponentTransfer>`
+      + `<feMerge><feMergeNode in="sh"/><feMergeNode in="dk"/><feMergeNode in="bloom"/><feMergeNode in="rim"/></feMerge></filter>`;
     const drop = `<filter id="kDrop" x="-30%" y="-30%" width="160%" height="160%"><feOffset in="SourceAlpha" dx="${o.dropX ?? 26}" dy="${o.dropY ?? 22}" result="o"/><feGaussianBlur in="o" stdDeviation="14" result="b"/><feFlood flood-color="#060403" flood-opacity="0.6"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     const CK = require('./card_kit');   // the element FX (element_fx.js) draw with the card layer's filters
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}${holes}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}${epic}${holes}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
   }
   S.HOLES = [];   // through-holes in a floating object (the void's): cut out of the object layer
   const rotPt = p => { if (!o.rot) return p; const a = o.rot * Math.PI / 180, c = o.rotC, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };

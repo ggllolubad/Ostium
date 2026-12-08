@@ -21,14 +21,31 @@ let SMP = null;
 function floatSet(id, o = {}) {
   SMP = SMP || require('./samples');
   const cid = id.split('~')[0], cd = SMP.CARDS[cid] || {}, course = o.course || SMP.courseOf(cd, {}), seed = o.seed || 7;
+  // EPIC (CARD_EPIC=1; Cole, 2026-12-07: "take inspiration from card games like magic the gathering"): the object bigger
+  // and seen from lower, turned further, off to one side; a dark room behind it with a strong light behind the object
+  // (its colour the element's), shafts of that light, haze and motes in the air, the object rim-lit by it
+  const EP = process.env.CARD_EPIC === '1';
+  if (EP) o = Object.assign({}, o, { fill: (o.fill ?? 0.66) * 1.28, look: (o.look ?? 0.25) - 0.12, rot: o.rot != null ? o.rot * 1.3 : undefined });
   const Z = 2, KZ = (o.fill ?? 0.66) * 612 / o.size, FL = KZ * Z, Yc = o.Yc ?? o.size / 2, EYE = Yc + (o.look ?? 0.25), HZ = 306 - FL * (EYE - Yc) / Z;
   // each card turns its object a little and sets it a little off centre (Cole: not all perfectly centred and upright),
   // seeded by the card so a card always comes out the same
   const hs = [...cid].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7), side = hs % 2 ? 1 : -1;
   const rot = o.rot ?? side * (5 + (hs >> 3) % 9), shiftX = o.shiftX ?? -side * (40 + (hs >> 7) % 70), shiftY = o.shiftY ?? ((hs >> 11) % 30) - 15;
-  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + shiftX, rot, rotC: [560 + shiftX, 306 + shiftY] });
+  const LIGHTC = { physical: '#ffd8a0', fire: '#ffb060', frost: '#cfe4f4', lightning: '#f8f0c0', water: '#9cc4e4', toxin: '#c8d890', void: '#b89ae0' }[course] || '#ffd8a0';
+  const rot2 = EP ? (o.rot ?? side * (9 + (hs >> 3) % 10)) : rot, sx2 = EP ? -side * (70 + (hs >> 7) % 60) : shiftX;
+  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
   const r = rngOf(seed), c = K.COURSE[course] || K.COURSE.physical;
-  C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
+  if (!EP) C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
+  else {
+    // the room darker, the light behind the object and up on the side the rim faces, its shafts falling across the air
+    C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + sx2 + side * 120, 200, 420, 260], dark: 0.55, clean: true, hatchOp: 0.45 }));
+    const lx = 560 + sx2 + side * 150, ly = 150, gid = 'epL' + seed;
+    C.raw(`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="${LIGHTC}" stop-opacity="0.85"/><stop offset="0.35" stop-color="${LIGHTC}" stop-opacity="0.35"/><stop offset="1" stop-color="${LIGHTC}" stop-opacity="0"/></radialGradient><filter id="epB${seed}"><feGaussianBlur stdDeviation="14"/></filter></defs>`);
+    C.raw(`<ellipse cx="${lx}" cy="${ly}" rx="520" ry="380" fill="url(#${gid})" style="mix-blend-mode:screen"/>`);
+    for (let k = 0; k < 6; k++) { const a = (side > 0 ? 2.2 : 0.95) + (k - 2.5) * 0.11 + (r() - 0.5) * 0.05, len = 900, w0 = 18 + r() * 40, x1 = lx + Math.cos(a) * len, y1 = ly + Math.sin(a) * len; C.raw(`<path d="M${lx} ${ly} L${(x1 - w0).toFixed(1)} ${y1.toFixed(1)} L${(x1 + w0).toFixed(1)} ${y1.toFixed(1)} Z" fill="${LIGHTC}" opacity="${(0.06 + r() * 0.07).toFixed(2)}" filter="url(#epB${seed})" style="mix-blend-mode:screen"/>`); }
+    C.raw(`<rect width="1120" height="612" fill="${LIGHTC}" opacity="0.05" style="mix-blend-mode:screen"/>`);
+    for (let k = 0; k < 40; k++) { const x = lx + (r() - 0.5) * 700, y = ly + r() * 460, rr = 0.8 + r() * 2.2; C.raw(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${LIGHTC}" opacity="${(0.25 + r() * 0.5).toFixed(2)}"/>`); }
+  }
   C.layer('mid');
   return Object.assign(C, { Z, KZ, course, r, col: EF.COL[course] });
 }
