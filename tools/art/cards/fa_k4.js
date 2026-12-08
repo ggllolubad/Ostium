@@ -10,6 +10,55 @@ const MATS = { pewter: () => SO.MAT.pewter(), brass: () => SO.MAT.brass(), bronz
 const LIQ = { physical: '#6a2a1a', fire: '#c8541a', frost: '#c8dce8', water: '#3e6a96', lightning: '#d8d0a0', toxin: '#7a8a2a', void: '#1a0c24' };
 const fillOf = (sp, course, v) => sp.fill === false ? null : (course !== 'physical' ? LIQ[course] : (sp.fills || ['#6a2a1a', '#8a6a2a', '#3e5a2a', '#5a0a0a', '#c8b890'])[v % (sp.fills || [0, 0, 0, 0, 0]).length]);
 
+
+// the surface of a turned vessel, by what it is made of (2026-12-07, Cole: nothing may read as a plain shape): thrown clay
+// shows its throwing rings, a glaze runs and pools and stops short of the foot, a painted band goes round the shoulder; metal
+// is hammered, engraved and dented, copper greens and iron rusts; wood shows its grain and horn its growth rings; leather is
+// stitched and scuffed. Every mark is sized from the vessel's own radius, so it holds at any size.
+function surface(f, q, u, b, prof, name, v, sp) {
+  const top = prof[0][1], bot = prof[prof.length - 1][1], H = top - bot, R = Math.max(...prof.map(p => p[0])), d = R * u, W = k => f1(k * d);
+  const rnd = (() => { let s = (v + 3) * 7919 + Math.round(H * 1000); return () => ((s = (s * 9301 + 49297) % 233280) / 233280); })();
+  const ring = (y, col, w, op, x0 = -0.92, x1 = 0.92) => { const pts = []; for (let i = 0; i <= 16; i++) pts.push(b.at(x0 + (x1 - x0) * i / 16, y, 0.0005)); f.raw(`<path d="${SO.sm(pts, false)}" fill="none" stroke="${col}" stroke-width="${W(w)}" opacity="${op}" stroke-linecap="round"/>`); };
+  const yAt = t => bot + H * t, clay = /clay|stoneware|glaze/.test(name), glazed = /glaze|stoneware/.test(name), metal = /pewter|brass|bronze|copper|silver|gold|iron/.test(name);
+  if (clay) {
+    for (let k = 1; k < 9; k++) ring(yAt(0.1 + k * 0.095 + (rnd() - 0.5) * 0.02), mix('#2a1a0e', '#000', 0.2), 0.012, 0.22);   // throwing rings
+    if (glazed) { ring(yAt(0.1), mix('#a8643a', '#2a1a0e', 0.2), 0.08, 0.9);   // the raw clay foot below the glaze
+      for (let k = 0; k < 7; k++) { const x = -0.85 + k * 0.28 + (rnd() - 0.5) * 0.1, y0 = yAt(0.55 + rnd() * 0.2), y1 = yAt(0.13 + rnd() * 0.12), pts = []; for (let j = 0; j <= 6; j++) pts.push(b.at(x + Math.sin(j) * 0.015, y0 + (y1 - y0) * j / 6, 0.001));
+        f.raw(`<path d="${SO.sm(pts, false)}" stroke="#fffaf0" stroke-width="${W(0.03)}" fill="none" opacity="0.28" stroke-linecap="round"/><circle cx="${f1(pts[6][0])}" cy="${f1(pts[6][1])}" r="${W(0.03)}" fill="#fffaf0" opacity="0.3"/>`); } }
+    // a painted band round the shoulder: a wave, a zigzag, a row of dots, or chevrons
+    const by = yAt(0.72), col = ['#2a1a10', '#e8dcc0', '#3a4a7a', '#7a1a12'][(v + (glazed ? 1 : 0)) % 4]; ring(by + H * 0.06, col, 0.02, 0.85); ring(by - H * 0.06, col, 0.02, 0.85);
+    const motif = v % 4, n = 9, pts = []; for (let i = 0; i <= n * 2; i++) { const x = -0.88 + 1.76 * i / (n * 2); if (motif === 0) pts.push(b.at(x, by + Math.sin(i * Math.PI / 2) * H * 0.04)); else if (motif === 1) pts.push(b.at(x, by + (i % 2 ? 1 : -1) * H * 0.04)); }
+    if (pts.length) f.raw(`<path d="${SO.sm(pts, false)}" fill="none" stroke="${col}" stroke-width="${W(0.022)}" opacity="0.85"/>`);
+    if (motif === 2) for (let i = 0; i < n; i++) { const p = b.at(-0.85 + 1.7 * i / (n - 1), by); f.raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${W(0.03)}" fill="${col}" opacity="0.85"/>`); }
+    if (motif === 3) for (let i = 0; i < n - 1; i++) { const x = -0.82 + 1.64 * i / (n - 2), a = b.at(x - 0.07, by + H * 0.035), c = b.at(x, by - H * 0.035), e = b.at(x + 0.07, by + H * 0.035); f.raw(`<path d="M${a.join(' ')} L${c.join(' ')} L${e.join(' ')}" fill="none" stroke="${col}" stroke-width="${W(0.02)}" opacity="0.85"/>`); }
+    // a chip out of the lip, a hairline crack
+    { const p = b.at(0.45 - (v % 3) * 0.3, top, 0.001); f.raw(`<path d="M${f1(p[0] - d * 0.06)} ${f1(p[1] - d * 0.005)} l${W(0.03)} ${W(0.05)} l${W(0.05)} ${W(-0.01)} l${W(0.01)} ${W(-0.045)} Z" fill="${mix('#a8643a', '#e0c8a0', 0.4)}" stroke="${INK}" stroke-width="${W(0.008)}"/>`); }
+    if (v % 3 === 0) { const pts2 = []; for (let j = 0; j <= 5; j++) pts2.push(b.at(-0.3 + (j % 2) * 0.04 + j * 0.02, top - H * 0.05 - j * H * 0.07, 0.001)); f.raw(`<path d="${SO.pd(pts2, false)}" fill="none" stroke="${INK}" stroke-width="${W(0.01)}" opacity="0.8"/>`); }
+  } else if (metal) {
+    // two engraved lines and a band of hatched lozenges between them, on the shoulder
+    const by = yAt(0.7); ring(by + H * 0.05, INK, 0.012, 0.55); ring(by - H * 0.05, INK, 0.012, 0.55);
+    for (let i = 0; i < 8; i++) { const x = -0.8 + i * 0.23, a = b.at(x - 0.1, by), c = b.at(x, by + H * 0.045), e = b.at(x + 0.1, by), g2 = b.at(x, by - H * 0.045); f.raw(`<path d="M${a.join(' ')} L${c.join(' ')} L${e.join(' ')} L${g2.join(' ')} Z" fill="none" stroke="${INK}" stroke-width="${W(0.009)}" opacity="0.5"/>`); }
+    // hammer marks catching the light, a dent or two, a long highlight
+    for (let k = 0; k < 14; k++) { const p = b.at(-0.85 + rnd() * 1.7, yAt(0.15 + rnd() * 0.5), 0.001); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.035)}" ry="${W(0.025)}" fill="${k % 3 ? '#fffaf0' : '#1a120c'}" opacity="${k % 3 ? 0.18 : 0.12}"/>`); }
+    { const pts = []; for (let j = 0; j <= 6; j++) pts.push(b.at(-0.55, yAt(0.18 + j * 0.1), 0.001)); f.raw(`<path d="${SO.sm(pts, false)}" stroke="#fffaf0" stroke-width="${W(0.05)}" fill="none" opacity="0.35" stroke-linecap="round"/>`); }
+    if (/copper|bronze|brass/.test(name)) for (let k = 0; k < 6; k++) { const p = b.at(-0.6 + rnd() * 1.2, yAt(0.04 + rnd() * 0.15), 0.001); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.06 + rnd() * 0.05)}" ry="${W(0.03)}" fill="#5e8a6e" opacity="0.45"/>`); }
+    if (/iron/.test(name)) for (let k = 0; k < 6; k++) { const p = b.at(-0.7 + rnd() * 1.4, yAt(0.1 + rnd() * 0.6), 0.001); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.07)}" ry="${W(0.04)}" fill="#8a4a1e" opacity="0.4"/>`); }
+  } else if (/oak|maple/.test(name)) {
+    for (let k = -5; k <= 5; k++) { const pts = []; for (let j = 0; j <= 8; j++) pts.push(b.at(k / 6 + Math.sin(j * 0.9 + k) * 0.025, yAt(0.04 + j * 0.115), 0.001)); f.raw(`<path d="${SO.sm(pts, false)}" stroke="#2a1a0e" stroke-width="${W(0.01)}" fill="none" opacity="0.35"/>`); }
+    { const p = b.at(0.3, yAt(0.45), 0.001); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.05)}" ry="${W(0.08)}" fill="none" stroke="#2a1a0e" stroke-width="${W(0.012)}" opacity="0.6"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.018)}" ry="${W(0.03)}" fill="#2a1a0e" opacity="0.6"/>`); }
+    ring(yAt(0.85), '#fffaf0', 0.02, 0.25);
+  } else if (/horn/.test(name)) {
+    for (let k = 1; k < 14; k++) ring(yAt(k / 14), k % 3 ? '#3a2a1a' : '#e8d8b0', k % 3 ? 0.01 : 0.02, k % 3 ? 0.35 : 0.3);
+    for (let k = 0; k < 5; k++) { const p = b.at(-0.6 + rnd() * 1.2, yAt(0.2 + rnd() * 0.6), 0.001); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${W(0.08)}" ry="${W(0.12)}" fill="#2a1a0e" opacity="0.18"/>`); }
+  } else if (/leather/.test(name)) {
+    { const pts = []; for (let j = 0; j <= 8; j++) pts.push(b.at(0.15, yAt(0.04 + j * 0.115), 0.001)); f.stitches(pts, '#d8c8a0', 1.4); f.raw(`<path d="${SO.sm(pts, false)}" stroke="#1a0e08" stroke-width="${W(0.012)}" fill="none" opacity="0.5" transform="translate(${W(0.02)},0)"/>`); }
+    for (let k = 0; k < 8; k++) { const p = b.at(-0.8 + rnd() * 1.6, yAt(0.1 + rnd() * 0.7), 0.001); f.raw(`<path d="M${f1(p[0])} ${f1(p[1])} l${W(0.06)} ${W(-0.02)}" stroke="#c8a878" stroke-width="${W(0.012)}" opacity="0.5"/>`); }
+    ring(top - H * 0.04, '#1a0e08', 0.05, 0.3);
+  } else if (/stone/.test(name)) {
+    for (let k = 0; k < 40; k++) { const p = b.at(-0.9 + rnd() * 1.8, yAt(0.05 + rnd() * 0.9), 0.001); f.raw(`<path d="M${f1(p[0])} ${f1(p[1])} l${W(0.03)} ${W(0.012)}" stroke="${k % 2 ? '#2a2620' : '#e8e4d8'}" stroke-width="${W(0.01)}" opacity="0.4"/>`); }
+  }
+}
+
 // an opaque turned vessel with its parts
 function vessel(sp) { return ({ f, u, q, C, v, course }) => {
   const m = MATS[sp.mat[v % sp.mat.length]](), t = sp.t ?? 0.26, prof = sp.prof, top = prof[0][1], R = Math.max(...prof.map(p => p[0]));
@@ -27,6 +76,7 @@ function vessel(sp) { return ({ f, u, q, C, v, course }) => {
   if (sp.dots) for (let k = -4; k <= 4; k++) { const p = b.at(k / 5, sp.dots); f.raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${SO.w(3)}" fill="${sp.dotC || mix(m.lit, '#fff', 0.3)}" stroke="${INK}" stroke-width="${SO.w(1)}"/>`); }
   if (sp.label) { const pts = [b.at(-0.5, sp.label[0]), b.at(0.4, sp.label[0]), b.at(0.4, sp.label[1]), b.at(-0.5, sp.label[1])]; f.raw(`<path d="${SO.pd(pts)}" fill="#d8c8a0" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); for (let k = 1; k < 3; k++) { const y = sp.label[0] + (sp.label[1] - sp.label[0]) * k / 3; f.raw(`<path d="${SO.sm([b.at(-0.4, y), b.at(0, y + 0.002), b.at(0.3, y)], false)}" stroke="#2a1e14" stroke-width="${SO.w(1.6)}" fill="none"/>`); } }
   if (sp.cord) cordLine(f, sp.cord.map(p => q(...p)), SO.w(4), '#a08a5a');
+  if (sp.plain !== true) surface(f, q, u, b, prof, sp.mat[v % sp.mat.length], v, sp);
   if (sp.extra) sp.extra({ f, u, q, C, v, b, m, course });
   SO.line(f, b.ring((top + prof[prof.length - 1][1]) * 0.5, 0.001, 9).slice(1, 5), 2.6, m.lit, { op: 0.4 });   // wear rubbed on the belly
   const lipY = top, e = [-1, -0.5, 0, 0.5, 1].map(x => [x * prof[0][0], lipY + (1 - Math.abs(x)) * prof[0][0] * t * 0.9]);
@@ -43,6 +93,16 @@ function glassV(sp) { return ({ f, u, q, C, v, course }) => {
   const col = course !== 'physical' ? LIQ[course] : (sp.fills || ['#5a0a1a', '#8a6a2a', '#3e5a2a', '#c8b890', '#7a1a12'])[v % (sp.fills || [0, 0, 0, 0, 0]).length], lvY = lbot + (top - lbot) * (sp.level ?? [0.35, 0.55, 0.2, 0.45, 0.65][v % 5]), lv = q(0, lvY), rr = Math.max(0.01, (() => { for (let i = 0; i < prof.length - 1; i++) if (lvY <= prof[i][1] && lvY >= prof[i + 1][1]) return prof[i][0]; return R; })());
   f.raw(`<g ${SO.clipTo(f, dB)}><g transform="rotate(${f1(-turn)} ${f1(lv[0])} ${f1(lv[1])})"><rect x="${f1(lv[0] - 0.5 * u)}" y="${f1(lv[1])}" width="${f1(u)}" height="${f1(0.5 * u)}" fill="${col}" opacity="0.88"/><ellipse cx="${f1(lv[0])}" cy="${f1(lv[1])}" rx="${f1(rr * u)}" ry="${f1(rr * u * 0.2)}" fill="${mix(col, '#ffffff', 0.25)}"/></g></g>`);
   if (sp.extra) sp.extra({ f, u, q, C, v });
+  // old glass: seed bubbles caught in it, the faint mould seam up its side, a sediment at the bottom of the liquid
+  { const rr = (() => { let z = (v + 5) * 4111; return () => ((z = (z * 9301 + 49297) % 233280) / 233280); })(), Wd = k => f1(k * R * u);
+    for (let k = 0; k < 16; k++) { const y = bot + (top - bot) * (0.08 + rr() * 0.8), r0 = (() => { for (let i = 0; i < prof.length - 1; i++) if (y <= prof[i][1] && y >= prof[i + 1][1]) return prof[i][0]; return R; })(), c = q((rr() - 0.5) * 1.6 * r0, y); f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${Wd(0.025 + rr() * 0.02)}" ry="${Wd(0.02)}" fill="none" stroke="#f4f8f0" stroke-width="${Wd(0.008)}" opacity="0.55"/>`); }
+    f.raw(`<path d="M${q(R * 0.12, bot + 0.004).join(' ')} L${q(prof[0][0] * 0.12, top - 0.004).join(' ')}" stroke="#f4f8f0" stroke-width="${Wd(0.01)}" opacity="0.3"/>`);
+    if (col) for (let k = 0; k < 9; k++) { const c = q((rr() - 0.5) * R * 1.1, bot + 0.006 + rr() * 0.008); f.raw(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Wd(0.025)}" fill="${mix(col, '#1a120c', 0.5)}" opacity="0.6"/>`); }
+    // a paper label pasted on, hand-lettered, or a tag tied round the neck
+    if (v % 2 === 0 && !sp.noLabel) { const ly = bot + (top - bot) * 0.32, r0 = (() => { for (let i = 0; i < prof.length - 1; i++) if (ly <= prof[i][1] && ly >= prof[i + 1][1]) return prof[i][0]; return R; })(), lw = r0 * 0.75, lh = Math.min(0.03, (top - bot) * 0.14);
+      const L4 = [q(-lw, ly + lh), q(lw, ly + lh + 0.002), q(lw, ly - lh + 0.002), q(-lw, ly - lh)]; f.raw(`<path d="${SO.pd(L4)}" fill="#d8c8a0" stroke="${INK}" stroke-width="${Wd(0.012)}"/>`);
+      for (let k = 0; k < 2; k++) { const yy = ly + lh * 0.4 - k * lh * 0.8; f.raw(`<path d="${SO.sm([q(-lw * 0.7, yy), q(-lw * 0.2, yy + 0.002), q(lw * 0.3, yy - 0.001), q(lw * (0.6 - k * 0.3), yy + 0.001)], false)}" stroke="#2a1e14" stroke-width="${Wd(0.012)}" fill="none"/>`); } }
+    else if (!sp.noLabel) { const ny = prof[Math.min(2, prof.length - 1)][1], nr = prof[Math.min(2, prof.length - 1)][0]; cordLine(f, [q(-nr * 1.1, ny + 0.004), q(0, ny), q(nr * 1.1, ny + 0.004)], f1(R * u * 0.02), '#8a6a3a'); const tg = q(nr * 1.4, ny - 0.03); cordLine(f, [q(nr * 1.1, ny + 0.004), tg], f1(R * u * 0.012), '#8a6a3a'); f.raw(`<path d="M${f1(tg[0] - R * u * 0.08)} ${f1(tg[1])} l${f1(R * u * 0.16)} ${f1(R * u * 0.03)} l${f1(-R * u * 0.02)} ${f1(R * u * 0.22)} l${f1(-R * u * 0.16)} ${f1(-R * u * 0.03)} Z" fill="#d8c8a0" stroke="${INK}" stroke-width="${Wd(0.01)}"/>`); } }
   f.raw(`<path d="${dO}" fill="none" stroke="${INK}" stroke-width="${SO.w(4)}" stroke-linejoin="round"/>`);
   const mid = prof[Math.floor(prof.length / 2)]; SO.line(f, [q(-mid[0] * 0.75, mid[1] + 0.02), q(-mid[0] * 0.85, mid[1] - 0.01), q(-mid[0] * 0.7, mid[1] - 0.04)], 4, '#f4f8f0', { op: 0.75 });
   SO.line(f, [q(-prof[1][0] * 0.4, top - 0.005), q(-prof[1][0] * 0.45, top - 0.03)], 2.4, '#f4f8f0', { op: 0.6 });
@@ -118,3 +178,4 @@ def('ouroboros', { size: 0.3, Yc: 0.15, look: 0, draw({ f, u, q, C, v }) {
   for (let i = 2; i < 58; i += 2) { const p = pts[i], a = Math.atan2(p[1] - c[1], p[0] - c[0]); f.raw(`<path d="M${f1(p[0] + Math.cos(a) * SO.w(10))} ${f1(p[1] + Math.sin(a) * SO.w(10))} q${f1(-Math.sin(a) * SO.w(6))} ${f1(Math.cos(a) * SO.w(6))} ${f1(-Math.cos(a) * SO.w(8))} ${f1(-Math.sin(a) * SO.w(8))}" stroke="${INK}" stroke-width="${SO.w(1.4)}" fill="none" opacity="0.6"/>`); }
   const h = pts[0], t2 = pts[60]; f.raw(`<path d="${SO.sm([[h[0] - SO.w(4), h[1] - SO.w(16)], [h[0] + SO.w(30), h[1] - SO.w(14)], [h[0] + SO.w(40), h[1] - SO.w(2)], [h[0] + SO.w(34), h[1] + SO.w(12)], [h[0] + SO.w(4), h[1] + SO.w(16)]])}" fill="${m.mid}" stroke="${INK}" stroke-width="${SO.w(3.4)}"/><circle cx="${f1(h[0] + SO.w(20))}" cy="${f1(h[1] - SO.w(6))}" r="${SO.w(3)}" fill="#120c08"/><path d="M${f1(t2[0])} ${f1(t2[1])} L${f1(h[0] + SO.w(30))} ${f1(h[1] + SO.w(2))}" stroke="${INK}" stroke-width="${SO.w(12)}" stroke-linecap="round"/><path d="M${f1(t2[0])} ${f1(t2[1])} L${f1(h[0] + SO.w(30))} ${f1(h[1] + SO.w(2))}" stroke="${m.mid}" stroke-width="${SO.w(7)}" stroke-linecap="round"/>`);
   return { top: [0, 0.26], strike: [0, 0.26], edge: [[-0.11, 0.15], [-0.08, 0.23], [0, 0.26], [0.08, 0.23], [0.11, 0.15]], under: [[-0.08, 0.07], [0.08, 0.07]], drip: [[0, 0.04]], hole: [0.0, 0.26, 0.012, 0.012], cut: m.lit, fireW: 0.5, fireH: 0.6 }; } });
+module.exports = { surface, MATS };

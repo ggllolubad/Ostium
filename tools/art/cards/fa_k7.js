@@ -14,18 +14,6 @@ const STEEL = () => SO.mat('#7a7e84', 'metal', { lit: '#e0e4e8' });
 const grain = (f, q, x0, x1, y0, y1, n = 5) => { for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n; f.raw(`<path d="M${q(x, y1 - 0.005).join(' ')} Q${q(x + 0.004, (y0 + y1) / 2).join(' ')} ${q(x, y0 + 0.005).join(' ')}" stroke="#2a1a0e" stroke-width="${SO.w(1.1)}" fill="none" opacity="0.4"/>`); } };
 const blade = (f, pts, st) => { SO.face(f, pts, st, { lum: 0.86 }); SO.line(f, pts.slice(0, 2), 1.8, '#ffffff', { op: 0.6, straight: true }); };
 
-// ---- a hand, carved or cast: the palm, four fingers and the thumb, upright from its wrist at (x, y); s scales it, curl bends the fingers
-function handAt(f, q, u, x, y, s, m, curl = 0, spread = 1) {
-  const Q = (a, b) => q(x + a * s, y + b * s);
-  SO.tube(f, p => p, [Q(0, 0), Q(0, 0.06)], SO.w(70 * s), m, { straight: true, cap: 'butt' });
-  SO.tube(f, p => p, [Q(0.04, 0.07), Q(0.075, 0.1), Q(0.09, 0.14)], SO.w(30 * s), m);
-  const L4 = [0.075, 0.09, 0.085, 0.065];
-  for (let k = 0; k < 4; k++) { const bx = -0.035 + k * 0.022, a = (k - 1.5) * 0.06 * spread, len = L4[k], b = Q(bx, 0.15), mid = Q(bx + Math.sin(a) * len * 0.55, 0.15 + Math.cos(a) * len * 0.55 * (1 - curl * 0.4)), tip = curl ? Q(bx + Math.sin(a) * len * 0.5 + 0.0, 0.15 + len * (0.9 - curl)) : Q(bx + Math.sin(a) * len, 0.15 + Math.cos(a) * len);
-    SO.tube(f, p => p, [b, mid, tip], SO.w(25 * s), m); }
-  part(f, [Q(-0.048, 0.05), Q(0.045, 0.05), Q(0.05, 0.1), Q(0.04, 0.16), Q(-0.045, 0.16), Q(-0.052, 0.1)], m.mid, { shade: 0.35, hi: 0.18 });
-  for (let k = 0; k < 3; k++) f.raw(`<path d="M${Q(-0.03 + k * 0.022, 0.155).join(' ')} l0 ${f1(SO.w(-10) * s * 3)}" stroke="${INK}" stroke-width="${SO.w(1.2)}" opacity="0.5"/>`);
-  return { tips: [Q(-0.04, 0.24), Q(0, 0.25), Q(0.04, 0.23)] };
-}
 // ---- HAND: a carved hand on its turned stand (a glover's form, a votive hand); the Hand of Glory holds its candle; the Minute Hand is a clock's hand
 def('hand', { size: 0.42, Yc: 0.2, look: 0.05, set: (v, id) => ({ rot: id === 'w_spire_second_hand' ? 32 : [-8, 10, -14, 6][v % 4] }), draw({ f, u, q, v, id }) {
   if (id === 'w_spire_second_hand') { const iron = SO.mat('#2a2a34', 'metal', { lit: '#7a7aa0' });
@@ -34,10 +22,10 @@ def('hand', { size: 0.42, Yc: 0.2, look: 0.05, set: (v, id) => ({ rot: id === 'w
     ring(f, q(0, -0.09), 0.02 * u, 0.02 * u, SO.w(5), iron);
     return A0([0, 0.36], [[-0.02, 0.2], [0, 0.36], [0.02, 0.2]], [[-0.03, 0.0], [0.03, 0.0]], [[0, -0.11]], [0, 0.1, 0.006, 0.02], '#9a9ac0', { fireW: 0.2, fireH: 0.4 }); }
   const glory = id === 'hand_it_back', m = glory ? SO.mat('#5a3e2a', 'matte', { lit: '#9a7a5a' }) : [SO.mat('#b89a70', 'matte', { lit: '#ecd8b0' }), SO.mat('#d8d0c0', 'matte', { lit: '#f8f4ec' }), SO.MAT.bronze(), SO.mat('#7a5a3a', 'matte', { lit: '#c09a70' })][v % 4];
-  turned(f, q, u, [[0.03, 0.06], [0.034, 0.05], [0.03, 0.035], [0.06, 0.015], [0.065, 0.0]], OAK(), { t: 0.3, top: 'flat' });
-  const H = handAt(f, q, u, 0, 0.06, 1, m, glory ? 0.35 : (v % 3 === 2 ? 0.5 : 0), glory ? 0.6 : 1);
-  if (glory) { for (const p of [H.tips[1]]) { const c = [p[0], p[1] - SO.w(4)]; f.raw(`<rect x="${f1(c[0] - SO.w(9))}" y="${f1(c[1] - SO.w(44))}" width="${SO.w(18)}" height="${SO.w(46)}" fill="#d8c49a" stroke="${INK}" stroke-width="${SO.w(2)}"/>`); smallFlame(f, [c[0], c[1] - SO.w(46)], SO.w(34)); } }
-  return A0(glory ? [0, 0.38] : [0, 0.32], [[-0.05, 0.27], [-0.02, 0.31], [0, 0.32], [0.03, 0.3], [0.06, 0.26]], [[-0.052, 0.12], [0.05, 0.12]], [[0, 0.0]], [0, 0.17, 0.02, 0.025], m.lit, { fireW: 0.3, fireH: 0.4 }); } });
+  const stand = () => turned(f, q, u, [[0.035, 0.065], [0.04, 0.055], [0.034, 0.04], [0.065, 0.018], [0.07, 0.0]], OAK(), { t: 0.3, top: 'flat' });
+  stand(); const H = require('./fa_body').handAt(f, q, u, { x: 0, y: 0.06, s: 1, col: m, spread: glory ? 0.25 : [0.4, 0.6, 0.15, 0.5][v % 4], curl: glory ? [0, 0, 0, 0] : [[0, 0, 0, 0], [0, 0, 0, 0], [0.5, 0.6, 0.6, 0.5], [0, 0, 0.5, 0.6]][v % 4] });
+  if (glory) { for (const p of H.tips) { const c = q(p[0], p[1] - 0.004), hw = 0.007 * u, hh = 0.03 * u; f.raw(`<rect x="${f1(c[0] - hw)}" y="${f1(c[1] - hh)}" width="${f1(hw * 2)}" height="${f1(hh)}" rx="${f1(hw * 0.4)}" fill="#d8c49a" stroke="${INK}" stroke-width="${f1(0.0025 * u)}"/><path d="M${f1(c[0] - hw)} ${f1(c[1] - hh + hw)} q${f1(hw * 0.5)} ${f1(hw)} 0 ${f1(hw * 2.4)}" stroke="#f4e6c2" stroke-width="${f1(0.002 * u)}" fill="none"/>`); smallFlame(f, [c[0], c[1] - hh], 0.026 * u); } }
+  return A0(glory ? [H.top[0], H.top[1] + 0.04] : H.top, H.tips.concat([H.thumbTip]).sort((a, b) => a[0] - b[0]), [[-0.045, 0.07], [0.04, 0.07]], [[0, 0.0]], [H.palm[0], H.palm[1], 0.018, 0.02], m.lit, { fireW: 0.3, fireH: 0.4 }); } });
 
 // ---- EYE: an eye amulet of blue glass on its cord; a silver ex-voto eye; a painted eye on a board (eye alone, no face)
 def('eye', { size: 0.3, Yc: 0.14, look: 0, set: (v, id) => (id === 'or_painted_eye' || id === 'du_duellists_eye' ? { rot: [-6, 8][v % 2] } : v % 2 ? { rot: 0, hang: true } : { rot: [-10, 12][v % 2] }), draw({ f, u, q, v, id }) {
@@ -57,17 +45,29 @@ def('eye', { size: 0.3, Yc: 0.14, look: 0, set: (v, id) => (id === 'or_painted_e
   for (let k = 0; k < 18; k++) { const p = out.length && lerp(out[Math.floor(k / 18 * 8)], out[(Math.floor(k / 18 * 8) + 1) % 8], (k * 8 / 18) % 1); f.raw(`<circle cx="${f1(p[0] + (c[0] - p[0]) * 0.1)}" cy="${f1(p[1] + (c[1] - p[1]) * 0.1)}" r="${SO.w(2.2)}" fill="${sil.sh}"/>`); }
   return A0([0, 0.21], [[-0.14, 0.12], [-0.08, 0.19], [0, 0.21], [0.08, 0.19], [0.14, 0.12]], [[-0.1, 0.05], [0.1, 0.05]], [[0, 0.03]], [0.06, 0.1, 0.015, 0.015], '#f0f2f4'); } });
 
-// ---- PALM: a slab of plaster with a hand pressed into it and coloured (red ochre for the Red Hand); the Open Hand is a carved open hand, palm out
-def('palm', { size: 0.36, Yc: 0.17, look: 0.05, set: rot([-8, 10, -4]), draw({ f, u, q, v, id }) {
-  if (id === 've_open_hand') { const m = SO.mat('#b89a70', 'matte', { lit: '#ecd8b0' }); turned(f, q, u, [[0.03, 0.06], [0.034, 0.05], [0.03, 0.035], [0.06, 0.015], [0.065, 0.0]], OAK(), { t: 0.3, top: 'flat' }); handAt(f, q, u, 0, 0.06, 1, m, 0, 1.6);
-    const c = q(0, 0.16); f.raw(`<path d="M${f1(c[0] - SO.w(12))} ${f1(c[1])} q${SO.w(12)} ${SO.w(-14)} ${SO.w(24)} 0" stroke="#5a3e26" stroke-width="${SO.w(2)}" fill="none"/>`);
-    return A0([0, 0.32], [[-0.05, 0.27], [-0.02, 0.31], [0, 0.32], [0.03, 0.3], [0.06, 0.26]], [[-0.052, 0.12], [0.05, 0.12]], [[0, 0.0]], [0, 0.15, 0.02, 0.025], '#ecd8b0', { fireW: 0.3, fireH: 0.4 }); }
-  const pl = SO.mat('#d8d0c0', 'matte', { lit: '#f8f4ec' }), col = id === 'martyrs_pin' ? '#8a1a12' : ['#a8541a', '#2a3a6a'][v % 2];
-  SO.slab(f, [q(-0.14, 0.3), q(0.14, 0.3), q(0.15, 0.0), q(-0.15, 0.0)], [SO.w(12), SO.w(-8)], pl, { frontLum: 0.8 });
-  const Q = (a, b) => q(a * 1.1, 0.03 + b * 1.05), hp = [Q(-0.045, 0.0), Q(0.045, 0.0), Q(0.05, 0.1), Q(0.11, 0.13), Q(0.12, 0.15), Q(0.06, 0.15), Q(0.05, 0.22), Q(0.04, 0.23), Q(0.03, 0.16), Q(0.025, 0.25), Q(0.012, 0.25), Q(0.008, 0.16), Q(-0.004, 0.25), Q(-0.016, 0.25), Q(-0.016, 0.16), Q(-0.03, 0.23), Q(-0.042, 0.22), Q(-0.045, 0.14), Q(-0.05, 0.08)];
-  f.raw(`<path d="${SO.sm(hp)}" fill="${col}" opacity="0.88" stroke="${mix(col, INK, 0.5)}" stroke-width="${SO.w(2)}"/>`);
-  for (let k = 0; k < 6; k++) { const p = q(-0.1 + k * 0.045, 0.27 - (k % 2) * 0.2); f.raw(`<path d="M${f1(p[0])} ${f1(p[1])} l${SO.w(10)} ${SO.w(16)} l${SO.w(-4)} ${SO.w(10)}" stroke="#8a8478" stroke-width="${SO.w(1.4)}" fill="none" opacity="0.7"/>`); }
-  return A0([0, 0.3], edgeLine(-0.14, 0.14, 0.3), [[-0.15, 0.0], [0.15, 0.0]], [[-0.1, 0.0], [0.08, 0.0]], [0.0, 0.14, 0.025, 0.03], '#f8f4ec'); } });
+// ---- PALM: hands shown palm out. Handprint: a leather glove, worn and stitched, the palm stained dark with use; Red Hand: a
+// carved wooden hand with an iron nail driven through its palm and the blood run down it; Open Hand: a bronze votive hand,
+// six coloured stones set in its palm
+def('palm', { size: 0.4, Yc: 0.17, look: 0.05, set: rot([-8, 10, -4]), draw({ f, u, q, v, id }) {
+  const BODY = require('./fa_body'), stand = () => turned(f, q, u, [[0.035, 0.065], [0.04, 0.055], [0.034, 0.04], [0.065, 0.018], [0.07, 0.0]], OAK(), { t: 0.3, top: 'flat' });
+  if (id === 'el_open_palm') { const lea = SO.mat(['#6a4428', '#4a3424'][v % 2], 'matte', { lit: '#b08a5a' });
+    const H = BODY.handAt(f, q, u, { x: 0, y: 0.04, s: 1.05, col: lea, spread: 0.55, glove: true, lines: false });
+    const c = q(H.palm[0], H.palm[1]); f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.034 * u)}" ry="${f1(0.03 * u)}" fill="#1a100a" opacity="0.45"/>`);
+    for (const [x, y] of [[-0.03, 0.09], [0.02, 0.1], [0.0, 0.13]]) f.raw(`<path d="M${q(x, y).join(' ')} l${f1(0.012 * u)} ${f1(-0.004 * u)}" stroke="#d8b888" stroke-width="${f1(0.0018 * u)}" opacity="0.7"/>`);
+    f.stitches([q(-0.045, 0.06), q(-0.046, 0.12), q(-0.044, 0.17)], '#d8c8a0', 1.4); f.stitches([q(0.04, 0.06), q(0.05, 0.1), q(0.06, 0.14)], '#d8c8a0', 1.4);
+    return A0(H.top, H.tips.concat([H.thumbTip]).sort((a, b) => a[0] - b[0]), [[-0.05, 0.005], [0.045, 0.005]], [[0, 0.005]], [H.palm[0], H.palm[1], 0.018, 0.02], '#b08a5a', { fireW: 0.3, fireH: 0.4 }); }
+  if (id === 'martyrs_pin') { const wood = SO.mat('#a88a62', 'matte', { lit: '#e0c8a0' }); stand();
+    const H = BODY.handAt(f, q, u, { x: 0, y: 0.06, s: 1, col: wood, spread: 0.35 }); const c = q(H.palm[0], H.palm[1]);
+    f.raw(`<path d="M${f1(c[0])} ${f1(c[1])} C${f1(c[0] - 0.006 * u)} ${f1(c[1] + 0.03 * u)} ${f1(c[0] + 0.004 * u)} ${f1(c[1] + 0.05 * u)} ${f1(c[0] - 0.004 * u)} ${f1(c[1] + 0.085 * u)}" stroke="#6a0a0a" stroke-width="${f1(0.009 * u)}" fill="none" stroke-linecap="round"/><path d="M${f1(c[0])} ${f1(c[1])} C${f1(c[0] + 0.012 * u)} ${f1(c[1] + 0.02 * u)} ${f1(c[0] + 0.014 * u)} ${f1(c[1] + 0.035 * u)} ${f1(c[0] + 0.02 * u)} ${f1(c[1] + 0.05 * u)}" stroke="#8a1010" stroke-width="${f1(0.006 * u)}" fill="none" stroke-linecap="round"/>`);
+    f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(0.016 * u)}" ry="${f1(0.014 * u)}" fill="#7a0a0a" opacity="0.8"/>`);
+    SO.slab(f, ellP(c, 0.011 * u, 0.009 * u, 0, 12), [+f1(0.003 * u), +f1(-0.003 * u)], IRON(), { frontLum: 0.7, smooth: true }); f.raw(`<path d="M${f1(c[0] - 0.004 * u)} ${f1(c[1] - 0.003 * u)} l${f1(0.005 * u)} ${f1(-0.002 * u)}" stroke="#c8c8c8" stroke-width="${f1(0.002 * u)}"/>`);
+    return A0(H.top, H.tips.concat([H.thumbTip]).sort((a, b) => a[0] - b[0]), [[-0.045, 0.07], [0.04, 0.07]], [[0, 0.0], [H.palm[0], H.palm[1] - 0.09]], [H.palm[0] - 0.02, H.palm[1] + 0.03, 0.014, 0.016], '#e0c8a0', { fireW: 0.3, fireH: 0.4 }); }
+  const br = SO.MAT.bronze(); stand(); const H = BODY.handAt(f, q, u, { x: 0, y: 0.06, s: 1, col: br, spread: 0.7 }); const c = H.palm, cols = ['#c8541a', '#3a6a9a', '#c8a040', '#3e7a3a', '#5a2a8a', '#8a1a12'];
+  // an alms hand: the palm engraved with rays, a string of six coloured beads hung over two fingers and swinging below the wrist
+  { const pc = q(c[0], c[1]); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; f.raw(`<path d="M${f1(pc[0] + Math.cos(a) * 0.008 * u)} ${f1(pc[1] + Math.sin(a) * 0.008 * u)} L${f1(pc[0] + Math.cos(a) * (k % 2 ? 0.018 : 0.026) * u)} ${f1(pc[1] + Math.sin(a) * (k % 2 ? 0.018 : 0.026) * u)}" stroke="#4a3418" stroke-width="${f1(0.0018 * u)}"/>`); } f.raw(`<circle cx="${f1(pc[0])}" cy="${f1(pc[1])}" r="${f1(0.007 * u)}" fill="none" stroke="#4a3418" stroke-width="${f1(0.002 * u)}"/>`); }
+  { const a0 = q(H.tips[1][0] - 0.004, H.tips[1][1] - 0.05), a1 = q(H.tips[2][0] + 0.004, H.tips[2][1] - 0.055), low = q(0.035, 0.04), pts = [a0, q(-0.025, 0.08), q(-0.005, 0.02), low, q(0.04, 0.09), a1]; cordLine(f, pts, f1(0.002 * u), '#8a6a3a');
+    for (let k = 0; k < 6; k++) { const p = lerp(pts[1 + Math.floor(k / 2)], pts[2 + Math.floor(k / 2)], (k % 2) * 0.5 + 0.25), r2 = 0.0065 * u; f.raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r2)}" fill="${cols[k]}" stroke="${INK}" stroke-width="${f1(0.0016 * u)}"/><circle cx="${f1(p[0] - r2 * 0.35)}" cy="${f1(p[1] - r2 * 0.35)}" r="${f1(r2 * 0.28)}" fill="#fff" opacity="0.8"/>`); } }
+  return A0(H.top, H.tips.concat([H.thumbTip]).sort((a, b) => a[0] - b[0]), [[-0.045, 0.07], [0.04, 0.07]], [[0, 0.0]], [c[0], c[1] + 0.035, 0.014, 0.016], '#e2c28a', { fireW: 0.3, fireH: 0.4 }); } });
 
 // ---- FINGER: a hag's finger: a withered finger bone, its long horn nail, tied with red thread on its cord
 def('finger', { size: 0.34, Yc: 0.14, look: 0, set: { rot: 0, hang: true }, draw({ f, u, q, v }) {
@@ -569,7 +569,7 @@ def('armreliquary', { size: 0.66, Yc: 0.32, look: 0.05, set: rot([-4, 4]), draw(
   const g = SO.mat('#a8842e', 'metal', { lit: '#ffe8a0' }), cols = ['#c8541a', '#3a6a9a', '#c8a040', '#3e7a3a', '#5a2a8a', '#8a1a12'];
   const b = turned(f, q, u, [[0.05, 0.46], [0.055, 0.3], [0.06, 0.1], [0.08, 0.04], [0.1, 0.0]], g, { t: 0.3, top: 'flat' });
   for (let k = 0; k < 6; k++) { const y = 0.1 + k * 0.055; hoop(f, q, u, b, [[0.05, 0.46], [0.055, 0.3], [0.06, 0.1], [0.08, 0.04], [0.1, 0.0]], y + 0.006, y - 0.006, g, 0.003); const p = b.at(0.0, y + 0.025); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${SO.w(9)}" ry="${SO.w(7)}" fill="${cols[k]}" stroke="${INK}" stroke-width="${SO.w(2)}"/><circle cx="${f1(p[0] - SO.w(3))}" cy="${f1(p[1] - SO.w(2))}" r="${SO.w(2)}" fill="#fff"/>`); }
-  handAt(f, q, u, 0, 0.44, 0.9, g, 0.0, 0.5);
+  require('./fa_body').handAt(f, q, u, { x: 0, y: 0.44, s: 0.85, col: g, spread: 0.2 });
   return A0([0, 0.66], [[-0.05, 0.6], [-0.02, 0.65], [0, 0.66], [0.03, 0.64], [0.06, 0.6]], [[-0.1, 0.0], [0.1, 0.0]], [[0, 0.0]], [0.03, 0.25, 0.02, 0.03], '#ffe8a0', { fireW: 0.3, fireH: 0.3 }); } });
 
 // ---- MASON'S LEVEL: an A-frame mason's level, its plumb bob on a thread at the mark

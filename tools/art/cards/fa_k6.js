@@ -342,23 +342,46 @@ def('mask', { size: 0.3, Yc: 0.14, look: 0, set: rot([-10, 12]), draw({ f, u, q,
   f.stitches([q(-0.11, 0.1), q(-0.05, 0.035), q(0, 0.025), q(0.05, 0.035), q(0.11, 0.1)], mix(col, '#a08060', 0.5), 1.2);
   return A0([0, 0.25], [[-0.12, 0.2], [-0.06, 0.25], [0, 0.255], [0.06, 0.25], [0.12, 0.2]], [[-0.11, 0.1], [0.11, 0.1]], [[0, 0.02]], [0.0, 0.08, 0.02, 0.02], mix(col, '#e8d8b8', 0.5)); } });
 
-// ---- BIRD SKULL / RAM SKULL / BONE PILE: animal skulls and bones
-def('birdskull', { size: 0.2, Yc: 0.08, look: 0, set: rot([-12, 16]), draw({ f, u, q, v }) {
-  const bone = '#d8ccaa'; part(f, [q(-0.08, 0.06), q(-0.07, 0.11), q(-0.03, 0.13), q(0.02, 0.11), q(0.04, 0.07), q(0.14, 0.05), q(0.18, 0.04), q(0.12, 0.035), q(0.03, 0.03), q(-0.05, 0.02)], bone, { shade: 0.45, hi: 0.15 });
-  f.raw(`<ellipse cx="${q(-0.03, 0.08)[0]}" cy="${q(-0.03, 0.08)[1]}" rx="${f1(0.025 * u)}" ry="${f1(0.022 * u)}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2)}"/><path d="M${q(0.04, 0.05).join(' ')} L${q(0.17, 0.042).join(' ')}" stroke="${INK}" stroke-width="${SO.w(1.4)}" opacity="0.6"/>`);
-  return A0([0, 0.13], [[-0.08, 0.08], [-0.04, 0.125], [0, 0.12], [0.06, 0.07], [0.14, 0.05]], [[-0.05, 0.02], [0.12, 0.035]], [[0.18, 0.04]], [-0.05, 0.05, 0.008, 0.008], '#d8ccaa', { fireW: 0.6, fireH: 0.7 }); } });
-def('ramskull', { size: 0.32, Yc: 0.14, look: 0, draw({ f, u, q }) {
-  const bone = '#d0c4a0', horn = SO.mat('#6a5a42', 'matte', { lit: '#b0a080' });
-  for (const sx of [-1, 1]) { const pts = Array.from({ length: 24 }, (_, i) => { const a = -0.3 + i / 23 * Math.PI * 1.75, rr = 0.11 - i * 0.0032; return q(sx * (0.12 + Math.sin(a) * rr * 0.9), 0.15 + Math.cos(a) * rr); }); pts.unshift(q(sx * 0.04, 0.24)); SO.tube(f, p => p, pts, SO.w(30), horn); for (let k = 2; k < 22; k += 2) f.raw(`<path d="M${f1(pts[k][0] - SO.w(8))} ${f1(pts[k][1])} l${SO.w(16)} ${SO.w(4)}" stroke="${INK}" stroke-width="${SO.w(1.6)}" opacity="0.6"/>`); }
-  part(f, [q(-0.06, 0.25), q(0.06, 0.25), q(0.07, 0.17), q(0.04, 0.08), q(0.025, 0.0), q(-0.025, 0.0), q(-0.04, 0.08), q(-0.07, 0.17)], bone, { shade: 0.45, hi: 0.15 });
-  for (const sx of [-1, 1]) f.raw(`<ellipse cx="${q(sx * 0.04, 0.17)[0]}" cy="${q(sx * 0.04, 0.17)[1]}" rx="${f1(0.018 * u)}" ry="${f1(0.016 * u)}" fill="#120a06"/>`); f.raw(`<path d="${SO.sm([q(-0.012, 0.07), q(0.012, 0.07), q(0.008, 0.03), q(-0.008, 0.03)])}" fill="#120a06"/>`);
-  return A0([0, 0.26], [[-0.07, 0.2], [-0.04, 0.25], [0, 0.25], [0.04, 0.25], [0.07, 0.2]], [[-0.06, 0.1], [0.06, 0.1]], [[0, 0.0]], [0.0, 0.12, 0.012, 0.016], bone); } });
-def('bonepile', { size: 0.22, Yc: 0.09, look: 0.2, draw({ f, u, q, C, v }) {
-  const bone = SO.mat('#d0c4a0', 'matte', { lit: '#f4ecd8' });
-  for (let k = 0; k < 7; k++) { const x = -0.12 + C.r() * 0.24, y = 0.01 + C.r() * 0.08, a = (C.r() - 0.5) * 1.6, L2 = 0.07 + C.r() * 0.05, a0 = q(x - Math.cos(a) * L2, y - Math.sin(a) * L2 * 0.4), a1 = q(x + Math.cos(a) * L2, y + Math.sin(a) * L2 * 0.4);
-    SO.tube(f, p => p, [a0, a1], SO.w(14), bone, { straight: true }); for (const e of [a0, a1]) f.raw(`<circle cx="${f1(e[0])}" cy="${f1(e[1])}" r="${SO.w(10)}" fill="${bone.mid}" stroke="${INK}" stroke-width="${SO.w(2.4)}"/>`); }
-  part(f, [q(-0.03, 0.12), q(0.0, 0.16), q(0.04, 0.15), q(0.05, 0.11), q(0.02, 0.09), q(-0.02, 0.09)], '#d8ccaa', { shade: 0.4 }); f.raw(`<ellipse cx="${q(0.005, 0.125)[0]}" cy="${q(0.005, 0.125)[1]}" rx="${SO.w(6)}" ry="${SO.w(5)}" fill="#120a06"/><ellipse cx="${q(0.03, 0.125)[0]}" cy="${q(0.03, 0.125)[1]}" rx="${SO.w(5)}" ry="${SO.w(5)}" fill="#120a06"/>`);
-  return A0([0, 0.16], [[-0.12, 0.08], [-0.05, 0.11], [0, 0.16], [0.05, 0.13], [0.12, 0.09]], [[-0.12, 0.01], [0.12, 0.01]], [[0, 0.0]], [0.06, 0.05, 0.012, 0.01], '#f4ecd8', { fireW: 0.7, fireH: 0.6 }); } });
+const BODY = () => require('./fa_body');
+// a long bone: the shaft and the knuckled ends (two lobes at one end, a ball at the other), in metres
+const longBone = (f, q, u, a, b, wd, bone) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy), ux = dx / L2, uy = dy / L2, nx = -uy, ny = ux, P = (t, s2) => q(a[0] + ux * t + nx * s2, a[1] + uy * t + ny * s2), w2 = wd / 2;
+  const pts = [P(0, -w2 * 1.5), P(-wd * 0.5, -w2 * 1.3), P(-wd * 0.55, 0), P(-wd * 0.5, w2 * 1.4), P(0, w2 * 1.7), P(wd * 1.2, w2 * 0.6), P(L2 * 0.5, w2 * 0.5), P(L2 - wd * 1.2, w2 * 0.6), P(L2 - wd * 0.2, w2 * 1.5), P(L2 + wd * 0.45, w2 * 1.0), P(L2 + wd * 0.35, w2 * 0.05), P(L2 + wd * 0.5, -w2 * 0.9), P(L2 - wd * 0.1, -w2 * 1.6), P(L2 - wd * 1.2, -w2 * 0.6), P(L2 * 0.5, -w2 * 0.5), P(wd * 1.2, -w2 * 0.6)];
+  BODY().boneShape(f, pts, { bone, ink: 2.4 }); f.raw(`<path d="M${P(L2 + wd * 0.1, w2 * 0.1).join(' ')} L${P(L2 + wd * 0.42, w2 * 0.05).join(' ')}" stroke="#1a120c" stroke-width="${f1(wd * 0.08 * u)}"/>`); };
+
+// ---- BIRD SKULL: a crow's skull side on: the round braincase, the great socket with its ring of little bones, the long beak and its nostril, the lower bill parted from it
+def('birdskull', { size: 0.24, Yc: 0.08, look: 0, set: rot([-12, 16]), draw({ f, u, q, v }) {
+  const bone = ['#ddd2b4', '#cfc29e'][v % 2], W = m => f1(m * u);
+  BODY().boneShape(f, [q(-0.01, 0.06), q(0.06, 0.062), q(0.12, 0.062), q(0.19, 0.056), q(0.2, 0.052), q(0.12, 0.05), q(0.05, 0.048), q(0.0, 0.045)], { bone, ink: 2.4 });
+  BODY().boneShape(f, [q(-0.1, 0.1), q(-0.095, 0.135), q(-0.07, 0.158), q(-0.03, 0.165), q(0.01, 0.155), q(0.04, 0.135), q(0.1, 0.112), q(0.16, 0.09), q(0.205, 0.068), q(0.2, 0.064), q(0.13, 0.072), q(0.06, 0.078), q(0.03, 0.074), q(0.0, 0.07), q(-0.04, 0.062), q(-0.08, 0.07)], { bone, ink: 2.6 });
+  const c = q(-0.005, 0.11); f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${W(0.032)}" ry="${W(0.03)}" fill="#120a06" stroke="#1a120c" stroke-width="${W(0.002)}"/>`);
+  for (let k = 0; k < 14; k++) { const a0 = k / 14 * Math.PI * 2, a1 = a0 + Math.PI * 2 / 14 * 0.8, r0 = 0.014 * u, r1 = 0.022 * u, p = (a, r) => `${f1(c[0] + Math.cos(a) * r)} ${f1(c[1] + Math.sin(a) * r * 0.95)}`; f.raw(`<path d="M${p(a0, r0)} L${p(a0, r1)} L${p(a1, r1)} L${p(a1, r0)} Z" fill="${k < 7 ? '#b8aa88' : '#e8dec4'}" stroke="#1a120c" stroke-width="${W(0.0008)}"/>`); }
+  f.raw(`<ellipse cx="${q(0.07, 0.103)[0]}" cy="${q(0.07, 0.103)[1]}" rx="${W(0.014)}" ry="${W(0.005)}" transform="rotate(14 ${q(0.07, 0.103).join(' ')})" fill="#120a06"/>`);
+  f.raw(`<path d="M${q(0.04, 0.12).join(' ')} Q${q(0.12, 0.098).join(' ')} ${q(0.195, 0.07).join(' ')}" stroke="#7a6a4a" stroke-width="${W(0.0016)}" fill="none"/><path d="M${q(-0.04, 0.072).join(' ')} L${q(0.04, 0.078).join(' ')}" stroke="#1a120c" stroke-width="${W(0.004)}" opacity="0.7"/>`);
+  f.raw(`<path d="M${q(-0.09, 0.14).join(' ')} Q${q(-0.06, 0.162).join(' ')} ${q(-0.02, 0.16).join(' ')}" stroke="#fffaf0" stroke-width="${W(0.005)}" fill="none" opacity="0.6"/><path d="M${q(-0.085, 0.09).join(' ')} Q${q(-0.06, 0.085).join(' ')} ${q(-0.04, 0.09).join(' ')}" stroke="#1a120c" stroke-width="${W(0.0015)}" fill="none"/>`);
+  f.raw(`<ellipse cx="${q(-0.075, 0.085)[0]}" cy="${q(-0.075, 0.085)[1]}" rx="${W(0.006)}" ry="${W(0.005)}" fill="#120a06"/>`);
+  return A0([-0.03, 0.165], [[-0.095, 0.135], [-0.06, 0.16], [-0.02, 0.164], [0.04, 0.135], [0.12, 0.105]], [[-0.04, 0.05], [0.12, 0.05]], [[0.2, 0.05]], [-0.06, 0.13, 0.008, 0.008], '#e8dec4', { fireW: 0.6, fireH: 0.7 }); } });
+
+// ---- RAM SKULL: from the front: the heavy horns curling back and down, the long face tapering to the muzzle, the sockets set out at the sides, the nasal bones down the middle, the nostrils at the foot
+def('ramskull', { size: 0.36, Yc: 0.15, look: 0, draw({ f, u, q }) {
+  const bone = '#d4c8a4', horn = SO.mat('#7a6a4e', 'matte', { lit: '#c0b088' }), W = m => f1(m * u);
+  for (const sx of [-1, 1]) { const pts = Array.from({ length: 26 }, (_, i) => { const a = -0.3 + i / 25 * Math.PI * 1.8, rr = 0.12 - i * 0.0034; return q(sx * (0.13 + Math.sin(a) * rr * 0.9), 0.18 + Math.cos(a) * rr); }); pts.unshift(q(sx * 0.05, 0.27));
+    SO.tube(f, p => p, pts, f1(0.05 * u), horn); for (let k = 2; k < 24; k += 1) { const a = pts[k], b = pts[k + 1], nx = -(b[1] - a[1]), ny = b[0] - a[0], n = Math.hypot(nx, ny) || 1; f.raw(`<path d="M${f1(a[0] - nx / n * 0.022 * u)} ${f1(a[1] - ny / n * 0.022 * u)} Q${f1(a[0] + (b[0] - a[0]) * 0.8)} ${f1(a[1] + (b[1] - a[1]) * 0.8)} ${f1(a[0] + nx / n * 0.022 * u)} ${f1(a[1] + ny / n * 0.022 * u)}" stroke="#3a2e1e" stroke-width="${W(0.0016)}" fill="none" opacity="0.7"/>`); } }
+  const face = [q(-0.075, 0.27), q(-0.03, 0.29), q(0.03, 0.29), q(0.075, 0.27), q(0.1, 0.235), q(0.1, 0.19), q(0.075, 0.16), q(0.05, 0.11), q(0.035, 0.05), q(0.028, 0.005), q(0.012, -0.005), q(-0.012, -0.005), q(-0.028, 0.005), q(-0.035, 0.05), q(-0.05, 0.11), q(-0.075, 0.16), q(-0.1, 0.19), q(-0.1, 0.235)];
+  BODY().boneShape(f, face, { bone, ink: 3 });
+  for (const sx of [-1, 1]) { const c = q(sx * 0.078, 0.205); f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${W(0.022)}" ry="${W(0.026)}" fill="#120a06" stroke="#1a120c" stroke-width="${W(0.003)}"/><path d="M${f1(c[0] - sx * 0.02 * u)} ${f1(c[1] + 0.018 * u)} Q${f1(c[0])} ${f1(c[1] + 0.03 * u)} ${f1(c[0] + sx * 0.022 * u)} ${f1(c[1] + 0.012 * u)}" stroke="#fffaf0" stroke-width="${W(0.004)}" fill="none" opacity="0.6"/>`);
+    f.raw(`<path d="M${q(sx * 0.004, 0.2).join(' ')} Q${q(sx * 0.02, 0.12).join(' ')} ${q(sx * 0.012, 0.05).join(' ')}" stroke="#7a6a4a" stroke-width="${W(0.002)}" fill="none"/>`);
+    f.raw(`<path d="${SO.sm([q(sx * 0.03, 0.085), q(sx * 0.036, 0.05), q(sx * 0.026, 0.015), q(sx * 0.016, 0.04), q(sx * 0.02, 0.075)])}" fill="#120a06"/>`);
+    f.raw(`<circle cx="${q(sx * 0.035, 0.235)[0]}" cy="${q(sx * 0.035, 0.235)[1]}" r="${W(0.004)}" fill="#120a06"/>`); }
+  f.raw(`<path d="M${q(0, 0.27).join(' ')} L${q(0, 0.03).join(' ')}" stroke="#5a4a30" stroke-width="${W(0.002)}" opacity="0.8"/><path d="M${q(-0.06, 0.28).join(' ')} Q${q(0, 0.3).join(' ')} ${q(0.06, 0.28).join(' ')}" stroke="#fffaf0" stroke-width="${W(0.006)}" fill="none" opacity="0.5"/>`);
+  return A0([0, 0.29], [[-0.075, 0.27], [-0.03, 0.29], [0, 0.29], [0.03, 0.29], [0.075, 0.27]], [[-0.05, 0.11], [0.05, 0.11]], [[0, -0.005]], [0.0, 0.15, 0.012, 0.016], bone); } });
+
+// ---- BONE PILE: a heap of bones: long bones with their knuckled ends, a few ribs, and a skull (its jaw lost) set on top
+def('bonepile', { size: 0.3, Yc: 0.1, look: 0.2, draw({ f, u, q, C, v }) {
+  const bone = ['#d4c8a4', '#c8b890'][v % 2];
+  for (const [a, b] of [[[-0.15, 0.02], [0.1, 0.05]], [[-0.05, 0.0], [0.17, -0.01]], [[-0.17, 0.07], [0.05, 0.11]], [[0.02, 0.08], [0.18, 0.05]]]) longBone(f, q, u, a, b, 0.022, bone);
+  for (let k = 0; k < 3; k++) { const pts = [q(-0.12 + k * 0.03, 0.06), q(-0.09 + k * 0.03, 0.1), q(-0.05 + k * 0.03, 0.11), q(-0.02 + k * 0.03, 0.09)]; f.raw(`<path d="${SO.sm(pts, false)}" stroke="#1a120c" stroke-width="${f1(0.011 * u)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="${bone}" stroke-width="${f1(0.007 * u)}" fill="none" stroke-linecap="round"/>`); }
+  const K = BODY().skullAt(f, q, u, { x: 0.03, y: 0.075, s: 0.6, bone, jaw: 'none', missing: [3, 10], seed: 31 + v });
+  return A0(K.crown, K.edge, [[-0.15, 0.0], [0.17, 0.0]], [[0, 0.0]], [K.temple[0], K.temple[1], 0.01, 0.01], '#f4ecd8', { fireW: 0.6, fireH: 0.5 }); } });
 
 // ---- RAVEN / MAGPIE / SWALLOW: a bird perched, its folded wings, its tail
 const bird = (kind) => ({ f, u, q, v }) => { const col = { raven: '#1a1a20', magpie: '#1a1a20', swallow: '#2a2a4a' }[kind], white = kind === 'magpie', lit = kind === 'swallow' ? '#4a5a8a' : '#3a3a4a';

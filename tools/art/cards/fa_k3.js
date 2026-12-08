@@ -215,18 +215,11 @@ def('quill', { size: 0.36, Yc: 0.18, look: 0, set: v => ({ rot: [40, -36, 28][v 
   return { top: [0, 0.34], strike: [0, 0.36], edge: [[0.0, 0.18], [0.015, 0.24], [0.02, 0.3], [0.01, 0.35]], under: [[-0.02, 0.2], [-0.02, 0.32]], drip: [[0, -0.005]], hole: [0.01, 0.27, 0.01, 0.02], cut: '#f0ead8', fireW: 0.3, fireH: 0.4 }; } });
 
 // ---- SKULL: a human skull turned three-quarters: the cranium, sockets, nasal opening, the upper teeth worn and gapped
-def('skull', { size: 0.24, Yc: 0.11, look: 0.06, draw({ f, u, q, C, v }) {
-  const bone = ['#c8b890', '#b8a882', '#d4c8a8', '#a89870'][v % 4];
-  const head = [q(-0.075, 0.07), q(-0.088, 0.115), q(-0.08, 0.16), q(-0.05, 0.195), q(0.0, 0.212), q(0.05, 0.205), q(0.085, 0.18), q(0.1, 0.14), q(0.095, 0.1), q(0.08, 0.075), q(0.06, 0.06)];
-  part(f, [...head, q(0.045, 0.035), q(0.03, 0.012), q(0.012, 0.0), q(-0.03, 0.0), q(-0.052, 0.02), q(-0.065, 0.045)], bone, { shade: 0.45, hi: 0.15, inkW: 1.6, inkHeavy: 3 });
-  f.flat([q(0.05, 0.14), q(0.085, 0.13), q(0.09, 0.095), q(0.06, 0.09)], mix(bone, '#3a2a14', 0.5), { op: 0.45 });
-  SO.line(f, [q(0.02, 0.07), q(0.05, 0.075), q(0.085, 0.07)], 2.6, mix(bone, INK, 0.5), { op: 0.75 });
-  for (const [x, w2, sl] of [[-0.04, 0.022, -0.2], [0.018, 0.019, 0.25]]) { const c = q(x, 0.105), pts = [[-1, -0.7], [0, -1], [1, -0.8], [1.05, 0.3], [0.4, 1], [-0.6, 0.9], [-1.05, 0.2]].map(([a2, b2]) => [c[0] + a2 * w2 * u, c[1] + b2 * 0.02 * u + a2 * sl * w2 * u]); f.raw(`<path d="${SO.sm(pts)}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2.2)}"/><path d="${SO.sm(pts.slice(3, 6), false)}" stroke="#e8dcc0" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.6"/>`); }
-  f.raw(`<path d="${SO.sm([q(-0.01, 0.085), q(-0.002, 0.08), q(0.006, 0.065), q(0.004, 0.05), q(-0.008, 0.048), q(-0.014, 0.062)])}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2)}"/>`);
-  for (let k = 0; k < 9; k++) { if ((k + v) % 4 === 1) continue; const x = -0.038 + k * 0.0085, y0 = 0.028, w3 = 0.007 * (1 - Math.abs(k - 4) * 0.06); f.raw(`<path d="${SO.sm([q(x, y0), q(x + w3, y0), q(x + w3 * 0.9, y0 - 0.014), q(x + w3 * 0.5, y0 - 0.017), q(x + w3 * 0.1, y0 - 0.014)])}" fill="#d8ccaa" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
-  SO.line(f, [q(-0.06, 0.185), q(-0.045, 0.18), q(-0.035, 0.19), q(-0.015, 0.183), q(0.005, 0.195), q(0.02, 0.187), q(0.04, 0.198)], 1.4, mix(bone, INK, 0.55), { op: 0.7 });
-  if (v % 2) SO.line(f, [q(0.03, 0.2), q(0.045, 0.17), q(0.04, 0.15)], 1.6, INK, { op: 0.85 });   // a crack
-  return { top: [0, 0.21], strike: [0, 0.21], edge: [[-0.08, 0.16], [-0.05, 0.195], [0, 0.212], [0.05, 0.205], [0.085, 0.18]], under: [[-0.04, 0.01], [0.04, 0.01]], drip: [[-0.02, 0.0], [0.03, 0.012]], hole: [0.06, 0.15, 0.016, 0.016], cut: '#a89870', fireW: 0.6, fireH: 0.6 }; } });
+def('skull', { size: 0.26, Yc: 0.11, look: 0.06, set: v => ({ rot: [-6, 8, -10, 4, 0, -4, 10][v] }), draw({ f, u, q, C, v }) {
+  // a human skull from its real bones (fa_body): the jaw shut, dropped open, or lost; the teeth each their own shape, some gone
+  const jaw = ['shut', 'open', 'none', 'shut', 'open', 'shut', 'none'][v], bone = ['#cdbf98', '#c2b088', '#d6cbaa', '#b8a47a'][v % 4];
+  const K = require('./fa_body').skullAt(f, q, u, { x: 0.005, y: 0, s: 1, bone, jaw, crack: v % 2 === 1, missing: [[5], [2, 9], [], [11, 24], [6, 22], [3], [8, 26]][v], seed: 11 + v });
+  return { top: K.crown, strike: K.crown, edge: K.edge, under: K.under, drip: [K.teeth, K.chin], hole: [K.temple[0], K.temple[1], 0.016, 0.016], cut: '#d8ccaa', fireW: 0.5, fireH: 0.5 }; } });
 
 // ---- SWORD: an arming sword: the blade's bevels and fuller, the cross guard, the bound grip, the wheel pommel
 def('sword', { size: 0.72, Yc: 0.45, look: 0, set: v => ({ rot: [34, -30, 22, -40][v % 4] }), draw({ f, u, q, C, v }) {

@@ -510,35 +510,22 @@ function lantern(id) {
 // ---- SKULL (void): a drowned skull, wet, weed hanging from it, barnacles on the brow, water running off it; the void
 // has bored a clean hole through the side of the cranium
 function skull(id) {
-  const C = floatSet(id, { seed: 161, size: 0.22, Yc: 0.1, look: 0.06, course: 'void' });
-  const { P, raw } = C;
-  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), bone = '#c8b890';
-    // the cranium (long to the back) and the face, three-quarter, turned to our left
-    const head = [q(-0.075, 0.07), q(-0.088, 0.115), q(-0.08, 0.16), q(-0.05, 0.195), q(0.0, 0.212), q(0.05, 0.205), q(0.085, 0.18), q(0.1, 0.14), q(0.095, 0.1), q(0.08, 0.075), q(0.06, 0.06)];
-    part(f, [...head, q(0.045, 0.035), q(0.03, 0.012), q(0.012, 0.0), q(-0.03, 0.0), q(-0.052, 0.02), q(-0.065, 0.045)], bone, { shade: 0.45, hi: 0.15, inkW: 1.6, inkHeavy: 3 });
-    // the temporal hollow, the zygomatic arch running back from the cheekbone, the brow ridge over the sockets
-    f.flat([q(0.05, 0.14), q(0.085, 0.13), q(0.09, 0.095), q(0.06, 0.09)], '#8a7a58', { op: 0.45 });
-    SO.line(f, [q(0.02, 0.07), q(0.05, 0.075), q(0.085, 0.07)], 2.6, mix(bone, INK, 0.5), { op: 0.75 });
-    SO.line(f, [q(-0.07, 0.13), q(-0.035, 0.137), q(-0.005, 0.13), q(0.02, 0.135), q(0.04, 0.128)], 2.4, mix(bone, INK, 0.5), { op: 0.6 });
-    // the sockets: rounded squares, slanting down outward, deep
-    for (const [x, w2, sl] of [[-0.04, 0.022, -0.2], [0.018, 0.019, 0.25]]) { const c = q(x, 0.105), pts = [[-1, -0.7], [0, -1], [1, -0.8], [1.05, 0.3], [0.4, 1], [-0.6, 0.9], [-1.05, 0.2]].map(([a2, b2]) => [c[0] + a2 * w2 * u, c[1] + b2 * 0.02 * u + a2 * sl * w2 * u]);
-      f.raw(`<path d="${SO.sm(pts)}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2.2)}"/><path d="${SO.sm(pts.slice(3, 6), false)}" stroke="#e8dcc0" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.6"/>`); }
-    // the nasal opening, pear-shaped; the maxilla and the upper teeth (narrow, worn, two gone)
-    f.raw(`<path d="${SO.sm([q(-0.01, 0.085), q(-0.002, 0.08), q(0.006, 0.065), q(0.004, 0.05), q(-0.008, 0.048), q(-0.014, 0.062)])}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2)}"/>`);
-    for (let k = 0; k < 9; k++) { if (k === 2 || k === 7) continue; const x = -0.038 + k * 0.0085, y0 = 0.028, w3 = 0.007 * (1 - Math.abs(k - 4) * 0.06); f.raw(`<path d="${SO.sm([q(x, y0), q(x + w3, y0), q(x + w3 * 0.9, y0 - 0.014), q(x + w3 * 0.5, y0 - 0.017), q(x + w3 * 0.1, y0 - 0.014)])}" fill="#d8ccaa" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
-    SO.line(f, [q(-0.045, 0.03), q(0.0, 0.034), q(0.04, 0.03)], 1.6, mix(bone, INK, 0.5), { op: 0.7 });
-    // the sutures across the crown
-    SO.line(f, [q(-0.06, 0.185), q(-0.045, 0.18), q(-0.035, 0.19), q(-0.015, 0.183), q(0.005, 0.195), q(0.02, 0.187), q(0.04, 0.198)], 1.4, mix(bone, INK, 0.55), { op: 0.7 });
-    // wet: hard highlights on the crown and the cheek, water streaks darkening the bone
-    SO.line(f, [q(-0.06, 0.185), q(-0.03, 0.2), q(0.0, 0.205)], 3, '#f4f4ec', { op: 0.8 }); SO.line(f, [q(-0.08, 0.08), q(-0.08, 0.06)], 2.4, '#f4f4ec', { op: 0.6 });
-    for (const x of [-0.07, 0.04, 0.07]) f.raw(`<path d="M${q(x, 0.17).join(' ')} L${q(x + 0.004, 0.09).join(' ')}" stroke="#6a5a3a" stroke-width="${SO.w(3)}" opacity="0.35"/>`);
-    // barnacles on the brow and weed hanging from the teeth and the cheek
-    for (const [x, y, rr] of [[0.03, 0.17, 0.008], [0.045, 0.16, 0.006], [0.02, 0.18, 0.005], [0.058, 0.172, 0.005]]) { const c = q(x, y); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(rr * u).toFixed(1)}" ry="${(rr * u * 0.8).toFixed(1)}" fill="#a8a698" stroke="${INK}" stroke-width="${SO.w(1.4)}"/><ellipse cx="${c[0].toFixed(1)}" cy="${(c[1] + rr * u * 0.2).toFixed(1)}" rx="${(rr * u * 0.4).toFixed(1)}" ry="${(rr * u * 0.3).toFixed(1)}" fill="${INK}"/>`); }
-    for (const [x, len, sw] of [[-0.03, 0.07, 1], [0.0, 0.1, -1], [0.03, 0.05, 1], [-0.07, 0.09, -1]]) { const a = q(x, x < -0.06 ? 0.05 : 0.012), pts = []; for (let k = 0; k <= 6; k++) pts.push([a[0] + Math.sin(k * 1.1) * SO.w(3) * sw, a[1] + len * u * k / 6]); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(8)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#3e5a34" stroke-width="${SO.w(4.4)}" fill="none" stroke-linecap="round"/>`); }
+  const C = floatSet(id, { seed: 161, size: 0.24, Yc: 0.1, look: 0.06, course: 'void' });
+  const { P, raw } = C; let K;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), f2 = v => (+v).toFixed(1);
+    // a human skull from its bones (fa_body), the jaw lost, darkened and wet from the water
+    K = require('./fa_body').skullAt(f, q, u, { x: 0, y: 0, s: 1, bone: '#b8a67c', jaw: 'none', missing: [4, 9], seed: 23 }); const k = K.k;
+    // wet: hard highlights on the crown and the cheek; water streaks darkening the bone
+    SO.line(f, [q(-0.05, K.crown[1] - 0.01), q(-0.025, K.crown[1] - 0.004), q(0.0, K.crown[1] - 0.005)], 3, '#f4f4ec', { op: 0.8 });
+    for (const x of [-0.06, 0.04, 0.07]) f.raw(`<path d="M${q(x, K.crown[1] - 0.03).join(' ')} L${q(x + 0.004, K.y0 + 0.6 * k).join(' ')}" stroke="#4a3a1a" stroke-width="${f2(0.004 * u)}" opacity="0.3"/>`);
+    // barnacles on the brow and the crown: cones with their dark mouths
+    for (const [x, y, rr] of [[0.025, 1.75, 0.008], [0.04, 1.62, 0.006], [0.012, 1.88, 0.005], [0.055, 1.7, 0.005], [-0.06, 1.5, 0.0045]]) { const c = q(x, K.y0 + y * k); f.raw(`<ellipse cx="${f2(c[0])}" cy="${f2(c[1])}" rx="${f2(rr * u)}" ry="${f2(rr * u * 0.8)}" fill="#8a8678" stroke="${INK}" stroke-width="${f2(0.0012 * u)}"/><ellipse cx="${f2(c[0])}" cy="${f2(c[1] - rr * u * 0.15)}" rx="${f2(rr * u * 0.4)}" ry="${f2(rr * u * 0.3)}" fill="#1a1410"/>`); }
+    // weed hanging from the teeth and the cheek, long and wet
+    for (const [x, y, len, sw] of [[-0.03, 0.1, 0.07, 1], [-0.012, 0.1, 0.1, -1], [0.0, 0.12, 0.05, 1], [-0.075, 0.55, 0.09, -1]]) { const a = q(x, K.y0 + y * k), pts = []; for (let kk = 0; kk <= 7; kk++) pts.push([a[0] + Math.sin(kk * 1.1) * 0.004 * u * sw, a[1] + len * u * kk / 7]); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${f2(0.007 * u)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#3e5a34" stroke-width="${f2(0.0045 * u)}" fill="none" stroke-linecap="round"/>`); }
   });
   // the void's hole through the side of the cranium, and water falling from the jaw line
-  C.layer('fxr'); raw(voidHole(C, 0.055, 0.15, C.Z - 0.001, 0.018, 0.016, '#a89870', 7, true)); voidLight(C, 0.055, 0.15, 0.018, 0.016);
-  C.layer('fx'); for (let k = 0; k < 4; k++) { const p = C.rotPt(P(-0.04 + k * 0.03, -0.012, C.Z)); raw(FX.drop(C.r, [p[0], p[1] + 14 + (k % 2) * 30], 0.9 - (k % 2) * 0.2)); }
+  C.layer('fxr'); raw(voidHole(C, K.temple[0], K.temple[1], C.Z - 0.001, 0.018, 0.016, '#a89870', 7, true)); voidLight(C, K.temple[0], K.temple[1], 0.018, 0.016);
+  C.layer('fx'); for (let k = 0; k < 4; k++) { const p = C.rotPt(P(-0.04 + k * 0.025, K.teeth[1] - 0.01, C.Z)); raw(FX.drop(C.r, [p[0], p[1] + 14 + (k % 2) * 30], 0.9 - (k % 2) * 0.2)); }
   return C.svg();
 }
 
