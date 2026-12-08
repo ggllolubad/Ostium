@@ -21,10 +21,10 @@ let SMP = null;
 function floatSet(id, o = {}) {
   SMP = SMP || require('./samples');
   const cid = id.split('~')[0], cd = SMP.CARDS[cid] || {}, course = o.course || SMP.courseOf(cd, {}), seed = o.seed || 7;
-  // EPIC (CARD_EPIC=1; Cole, 2026-12-07: "take inspiration from card games like magic the gathering"): the object bigger
+  // EPIC (the default; Cole, 2026-12-07: "take inspiration from card games like magic the gathering"): the object bigger
   // and seen from lower, turned further, off to one side; a dark room behind it with a strong light behind the object
   // (its colour the element's), shafts of that light, haze and motes in the air, the object rim-lit by it
-  const EP = process.env.CARD_EPIC === '1';
+  const EP = process.env.CARD_EPIC !== '0';   // the default since Cole chose it (2026-12-07); CARD_EPIC=0 for the plain float
   if (EP) o = Object.assign({}, o, { fill: (o.fill ?? 0.66) * 1.28, look: (o.look ?? 0.25) - 0.12, rot: o.rot != null ? o.rot * 1.3 : undefined });
   const Z = 2, KZ = (o.fill ?? 0.66) * 612 / o.size, FL = KZ * Z, Yc = o.Yc ?? o.size / 2, EYE = Yc + (o.look ?? 0.25), HZ = 306 - FL * (EYE - Yc) / Z;
   // each card turns its object a little and sets it a little off centre (Cole: not all perfectly centred and upright),
@@ -33,7 +33,7 @@ function floatSet(id, o = {}) {
   const rot = o.rot ?? side * (5 + (hs >> 3) % 9), shiftX = o.shiftX ?? -side * (40 + (hs >> 7) % 70), shiftY = o.shiftY ?? ((hs >> 11) % 30) - 15;
   const LIGHTC = { physical: '#ffd8a0', fire: '#ffb060', frost: '#cfe4f4', lightning: '#f8f0c0', water: '#9cc4e4', toxin: '#c8d890', void: '#b89ae0' }[course] || '#ffd8a0';
   const rot2 = EP ? (o.rot ?? side * (9 + (hs >> 3) % 10)) : rot, sx2 = EP ? -side * (70 + (hs >> 7) % 60) : shiftX;
-  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
+  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], hang: o.hang ? 1 : '', epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
   const r = rngOf(seed), c = K.COURSE[course] || K.COURSE.physical;
   if (!EP) C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
   else {
@@ -47,7 +47,7 @@ function floatSet(id, o = {}) {
     for (let k = 0; k < 40; k++) { const x = lx + (r() - 0.5) * 700, y = ly + r() * 460, rr = 0.8 + r() * 2.2; C.raw(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${LIGHTC}" opacity="${(0.25 + r() * 0.5).toFixed(2)}"/>`); }
   }
   C.layer('mid');
-  return Object.assign(C, { Z, KZ, course, r, col: EF.COL[course] });
+  return Object.assign(C, { Z, KZ, course, r, col: EF.COL[course], turn: EP ? rot2 : rot });
 }
 const L = u => (x, y) => [x * u, -y * u];   // metres (y up) to figure px
 const part = (f, pts, fill, o = {}) => f.part(pts, Object.assign({ fill, shade: 0.42, hi: 0.12, inkW: 1.4, inkHeavy: 2.8 }, o));
@@ -433,7 +433,7 @@ function spindle(f, x, y0, y1, w, m, beads = []) { SO.tube(f, p => p, [[x, y0], 
 // ---- HOURGLASS (void): the Oracle's hourglass on its chain, the last grain hanging in the neck; the void has taken
 // a clean piece out of one spindle
 function hourglass(id) {
-  const C = floatSet(id, { seed: 141, size: 0.46, Yc: 0.21, look: 0.2, course: 'void' });
+  const C = floatSet(id, { seed: 141, size: 0.56, Yc: 0.24, look: 0.2, course: 'void', hang: true, rot: 0 });
   C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), oak = SO.MAT.oak(), iron = SO.MAT.darkIron(), t = 0.24;
     const disc = (y0, y1) => SO.lathe(f, p => p, [[0.125, y1], [0.13, (y0 + y1) / 2], [0.125, y0]].map(([rr, y]) => q(rr, y)), { mat: oak, t, top: 'flat' });
     // the back spindle, then the bottom disc
@@ -834,3 +834,6 @@ module.exports = {
   w_barrow_grave_cold: () => knife('w_barrow_grave_cold'),
   wennas_herbs: () => herbs('wennas_herbs'),
 };
+// the shared helpers for the later batches (float_b3.js ...), which add their cards to these
+module.exports.H = { floatSet, L, part, ellP, STROKE, chainF, spindle, flameColumn, voidHole };
+Object.assign(module.exports, require('./float_b3'));

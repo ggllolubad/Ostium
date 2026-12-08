@@ -65,6 +65,7 @@ function card(o = {}) {
   }
   // ---- out
   function svg() {
+    const fit = module.exports.FIT; module.exports.FIT = null;
     const order = ['ground', 'back', 'mid', 'fxr', 'front', 'fx'];
     const parts = order.map(n => S.LAY[n] ? { n, s: S.svgLayer(n, { plain: n === 'fx' || n === 'ground' }) } : null).filter(Boolean);
     const inner = parts.map(({ n, s }) => { s = s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''); const m = /<defs>([\s\S]*?)<\/defs>([\s\S]*)$/.exec(s); const r2 = m ? { defs: m[1], body: m[2] } : { defs: '', body: s };
@@ -73,7 +74,12 @@ function card(o = {}) {
       // together; falling and rising things (fx) stay upright and are placed with rotPt
       const turn = o.rot ? ` transform="rotate(${o.rot} ${o.rotC[0].toFixed(1)} ${o.rotC[1].toFixed(1)})"` : '';
       const hole = S.HOLES.length && n === 'mid' ? ' mask="url(#kHoles)"' : '';
-      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}><g${hole}>${r2.body}</g></g></g>`; return r2; });
+      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}${n === 'mid' ? ` id="kObj" data-hang="${o.hang || ''}"` : ''}><g${hole}>${r2.body}</g></g></g>`;
+      // fitted into the card's window (scene_render measures the object and sets FIT): everything but the room scaled
+      // about one point and moved, so the object and its effects keep together
+      if (fit && n !== 'ground' && n !== 'back') r2.body = `<g transform="translate(${fit.dx.toFixed(1)} ${fit.dy.toFixed(1)}) scale(${fit.s.toFixed(4)})">${r2.body}</g>`;
+      r2.body = `<g data-lay="${n}">${r2.body}</g>`;
+      return r2; });
     const holes = S.HOLES.length ? `<mask id="kHoles" maskUnits="userSpaceOnUse" x="-200" y="-200" width="${W + 400}" height="${H + 400}"><rect x="-200" y="-200" width="${W + 400}" height="${H + 400}" fill="#fff"/>${S.HOLES.map(d => `<path d="${d}" fill="#000"/>`).join('')}</mask>` : '';
     // the epic look (o.epic, after Magic: The Gathering's artifact art): the object back-lit by a strong light behind it,
     // a hot rim along its edges on that side, its own shadow thrown forward
@@ -90,4 +96,4 @@ function card(o = {}) {
   const rotPt = p => { if (!o.rot) return p; const a = o.rot * Math.PI / 180, c = o.rotC, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
   return Object.assign(S, { rotPt, S, BK, G, W, H, wallAt, floorAt, sideAt, wall, flags, planksTop, planksFront, timber, pool, edges, castFloor, castWall, contact, prop, svg, SOL });
 }
-module.exports = { card, W, H };
+module.exports = { card, W, H, FIT: null };
