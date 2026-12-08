@@ -337,6 +337,11 @@ function voidHole(C, cx, cy, Z, rw, rh, cut, seed = 7, thin = false) {
   const r = rngOf(seed), { P, K } = C, ph = [r() * 6, r() * 6, r() * 6], pts = [];
   for (let i = 0; i < 44; i++) { const a = i / 44 * Math.PI * 2 + (r() - 0.5) * 0.05, m = 1 + 0.22 * Math.sin(2 * a + ph[0]) + 0.14 * Math.sin(3 * a + ph[1]) + 0.08 * Math.sin(5 * a + ph[2]) + (r() - 0.5) * 0.06; pts.push(P(cx + Math.cos(a) * rw * m, cy + Math.sin(a) * rh * m, Z)); }
   const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' Z', id = C.id('vh'), k = K(Z), dep = k * 0.03;
+  if (C.HOLES && thin) {   // a floating object: the hole goes clean through, the backdrop behind shows in it
+    C.HOLES.push(d);
+    const lower = pts.filter(p => p[1] > P(cx, cy, Z)[1]).sort((a, b) => a[0] - b[0]);
+    return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7a5a9a" stroke-width="1.6" opacity="0.55" transform="translate(0,2)"/>` + (lower.length > 2 ? `<path d="M${lower.map(p => p[0].toFixed(1) + ' ' + (p[1] - 2).toFixed(1)).join(' L')}" stroke="${cut}" stroke-width="3" fill="none" opacity="0.9"/>` : '');
+  }
   // inside: the cut's lower face in the material's colour (lit from above, fibres or filings along it), then nothing
   let g = `<path d="${d}" fill="${cut}"/>`;
   if (!thin) for (let i = 0; i < 6; i++) g += `<path d="M${(P(cx - rw, cy - rh, Z)[0]).toFixed(1)} ${(P(cx, cy, Z)[1] + (i - 2) * dep * 0.3).toFixed(1)} l${(k * rw * 2).toFixed(1)} 0" stroke="${mix(cut, INK, 0.5)}" stroke-width="2" opacity="0.6"/>`;
