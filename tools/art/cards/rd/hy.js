@@ -5,6 +5,7 @@ const path = require('path'), fs = require('fs');
 const { Card, smooth, poly, capsule, DK, f } = require('./kit');
 const { rigFig } = require('./rig');
 const P = require('./parts');
+const E = require('./elem');
 const OBJ = '/home/claude/ostium/build/emblem2/_objcut';
 const ELEM = ['fire', 'frost', 'lightning', 'water', 'toxin', 'void'];
 
@@ -44,9 +45,13 @@ function heroProbe(C, cls, pose, opts = {}) { const R = hero(C, cls, pose, Objec
 // ---- the hit (rule 6): the element's own effect, or the ink spray for a physical blow
 // the element effects differ in how much of their radius they fill: the void's hole and the frost's shards read far
 // bigger than a fire at the same radius, so each is scaled to look the same size on the card
-const EF_SCALE = { fire: 0.85, frost: 0.75, lightning: 0.9, water: 0.9, toxin: 0.9, void: 0.5, physical: 0.85 };
-function hit(C, p, R = 150, dir = [1, 0]) { if (R < 90 || R > 230) warn(C, `hit radius ${R} outside 100..200`); const k = EF_SCALE[C.course] || 1;
-  if (ELEM.includes(C.course)) C.ef(C.course, p, R * k, dir); else C.burst(p, R * k, { dir }); }
+const EF_SCALE = { fire: 0.8, frost: 0.9, lightning: 0.7, water: 1.0, toxin: 0.9, void: 0.8, physical: 0.85 };
+function hit(C, p, R = 150, dir = [1, 0], { on, el } = {}) { if (R < 90 || R > 230) warn(C, `hit radius ${R} outside 100..200`); const e = el || C.course, k = EF_SCALE[e] || 1;
+  if (on) E.cling(C, e, on);
+  if (ELEM.includes(e)) E.burst(C, e, p, R * k, dir); else C.burst(p, R * k, { dir }); }
+// the element travelling along a path, drawn for that path (rd/elem.js), never a repeated stamp
+function stream(C, el, pts, w, o = {}) { return E.stream(C, el, pts, w, o); }
+function fall(C, el, box, n, o) { return E.fall(C, el, box, n, o); }
 
 // ---- foes (rule 4): one family of hooded silhouettes, posed to answer the act. A smooth pillar of a cloak with the
 // hood rising out of it, two eyes and nothing else; arms only when the pose needs them, thin and dark. Local units:
@@ -89,24 +94,24 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false } = {}
     for (const d of shapes) C2.fill(d, D);
     for (const [x, y, r] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
   });
-  const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530]));
+  const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
   if (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
-  return { head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), s };
+  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), s };
 }
 
 // ---- objects (rule 5): the game's model, cut out; and its verbs
 function objFile(id) { const b = id.replace(/__hy$/, ''), p = path.join(OBJ, b + '.png'); if (!fs.existsSync(p)) throw new Error('no object cut for ' + b + ': run node rd/objcut.js ' + b); return p; }
 function obj(C, id, { at, h = 480, w, rot = 0, flip = false, op = 1, halo = true } = {}) { return C.img(objFile(id), { at, h: w ? undefined : h, w, rot, flip, op, filter: halo ? 'url(#fig)' : undefined }); }
 const V = {
-  thrown(C, id, { at, h = 420, rot = 50, from = [-1, 0.2], land, R = 150 }) {
+  thrown(C, id, { at, h = 420, rot = 50, from = [-1, 0.2], land, R = 150, on }) {
     const d = Math.hypot(from[0], from[1]), u = [from[0] / d, from[1] / d];
     C.streaks({ from: [at[0] + u[0] * 60, at[1] + u[1] * 60], dir: [-u[0], -u[1]], n: 12, len: 420, spread: 120, col: C.pal[3], op: 0.45 });
     obj(C, id, { at: [at[0] + u[0] * 110, at[1] + u[1] * 110], h, rot: rot - 18, op: 0.18, halo: false });
-    if (land) hit(C, land, R, [-u[0], -u[1]]);
+    if (land) hit(C, land, R, [-u[0], -u[1]], { on });
     obj(C, id, { at, h, rot });
   },
-  shatter(C, id, { at, h = 460, rot = -20, R = 210 }) {
-    hit(C, [at[0] + 30, at[1] + 20], R, [1, 0.1]);
+  shatter(C, id, { at, h = 460, rot = -20, R = 210, on }) {
+    hit(C, [at[0] + 30, at[1] + 20], R, [1, 0.1], { on });
     obj(C, id, { at, h, rot });
     const k = h / 460; C.line(`M${f(at[0] - 20 * k)},${f(at[1] - 70 * k)}L${f(at[0] + 18 * k)},${f(at[1] - 10 * k)}L${f(at[0] - 8 * k)},${f(at[1] + 30 * k)}L${f(at[0] + 36 * k)},${f(at[1] + 80 * k)}`, { w: 5, col: '#ffffff', op: 0.9 });
     for (let i = 0; i < 11; i++) { const a = C.r() * Math.PI * 2, d = h * 0.45 + C.r() * 180; P.at(C, at[0] + Math.cos(a) * d, at[1] + Math.sin(a) * d * 0.7, a * 57, 0.6 + C.r() * 0.6, C2 => C2.cel(poly([[-14, -6], [18, -2], [10, 8], [-12, 6]]), 'rgba(215,225,215,0.75)', { w: 2.5 })); }
@@ -126,10 +131,10 @@ const V = {
     C.smear([at[0] - h * 0.6, at[1] + h * 0.5], [at[0] + h * 0.3, at[1] + h * 0.45], -h * 0.3, 50, { op: 0.5 });
     obj(C, id, { at, h, rot });
   },
-  pour(C, id, { at, h = 440, rot = -60, mouth, land, R = 160, w = 60, flip = false }) {
-    if (mouth && land) { const mid = [(mouth[0] + land[0]) / 2, Math.min(mouth[1], land[1]) - 30]; if (ELEM.includes(C.course)) C.efStroke(C.course, [mouth, [mouth[0] + (mid[0] - mouth[0]) * 0.5, mouth[1] - 20], mid, land], w); else C.line(`M${mouth[0]},${mouth[1]}Q${mid[0]},${mid[1]} ${land[0]},${land[1]}`, { w, col: C.pal[2], op: 0.8 }); }
+  pour(C, id, { at, h = 440, rot = -60, mouth, land, R = 160, w = 60, flip = false, on }) {
+    if (mouth && land) { const mid = [(mouth[0] + land[0]) / 2, Math.min(mouth[1], land[1]) - 30]; if (ELEM.includes(C.course)) E.stream(C, C.course, [mouth, [mouth[0] + (mid[0] - mouth[0]) * 0.5, mouth[1] - 20], mid, land], w, { pour: true }); else C.line(`M${mouth[0]},${mouth[1]}Q${mid[0]},${mid[1]} ${land[0]},${land[1]}`, { w, col: C.pal[2], op: 0.8 }); }
     obj(C, id, { at, h, rot, flip });
-    if (land) hit(C, land, R, [1, 0.4]);
+    if (land) hit(C, land, R, [1, 0.4], { on });
   },
   rise(C, id, { at, h = 480, rot = 4 }) {
     C.raw(`<ellipse cx="${at[0]}" cy="${f(at[1] + h * 0.55)}" rx="${f(h * 0.6)}" ry="40" fill="${C.pal[3]}" opacity="0.35" filter="url(#soft2)"/>`);
@@ -155,4 +160,4 @@ const V = {
   },
 };
 
-module.exports = { card, hero, heroProbe, hit, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };
+module.exports = { card, hero, heroProbe, hit, stream, fall, E, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };

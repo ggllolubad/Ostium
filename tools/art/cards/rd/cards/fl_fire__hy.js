@@ -1,11 +1,10 @@
 'use strict';
-// Fire Flask (hybrid): the game's flask model in flight, wick blazing, fire streaming behind, about to land.
-const { Card, DK } = require('../kit');
+// Fire Flask (hybrid): the flask in flight, wick blazing, its fire streaming back along the throw; it lands burning on
+// the foe.
+const hy = require('../hy');
 module.exports = () => {
-  const pal = DK.PAL.fire, C = new Card('ffh', { seed: 229, pal, focus: [900, 430], rays: 18, course: 'fire' });
-  C.streaks({ from: [640, 260], dir: [1, 0.6], n: 12, len: 460, spread: 160, col: pal[3], op: 0.45 });
-  C.efStroke('fire', [[120, 60], [300, 120], [480, 200], [600, 250]], 50);
-  C.img('/home/claude/ostium/build/emblem2/_objcut/fl_fire.png', { at: [700, 320], h: 480, rot: 64, filter: 'url(#fig)' });
-  C.ef('fire', [960, 470], 140, [1, 0.6]);
+  const C = hy.card('fl_fire', { land: [860, 340] }), F = hy.foe(C, 'recoil', { at: [930, 600], h: 520 });
+  hy.stream(C, 'fire', [[80, 120], [260, 170], [420, 230], [520, 270]], 46);
+  hy.V.thrown(C, 'fl_fire', { at: [560, 290], h: 380, rot: 64, from: [-1, -0.3], land: [850, 360], R: 160, on: F });
   return C.svg();
 };

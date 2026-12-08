@@ -70,12 +70,17 @@ Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says w
 
 ## 6. Effects
 
-- **Element effects** are the game's own (`element_fx`: fire, frost, lightning, water, toxin, void), through `C.ef` and `C.efStroke`. **A physical hit** is the gritty ink-spray burst (`C.burst`).
-- **One main effect per card,** with radius 100 to 200 at the landing point, through `hy.hit`. At most one secondary effect, at most half its size: a trail, a wake, a small splash.
-- **Equal size across elements.** The game's effects fill their radius differently, so `hy.hit` scales each one: void 0.5 (its black hole reads largest), frost 0.75, fire and the ink burst 0.85, the rest 0.9. Never pass a bigger radius to make up for it.
+- **Elements are drawn for the moment, never stamped** (Cole, 2026-12-08). `rd/elem.js` builds each one from the act's own geometry; nothing repeats one picture along a path. Four calls, all through `hy`:
+  - `hy.stream(C, el, pts, w)`: the element travelling: one continuous body from the source to the end. Fire is a jet widening from the hand with tongues peeling back off its top, a hot core and smoke behind; water a rope thinning and shedding drops; frost a crystalline lance with forward-raked spikes and mist; lightning a channel torn jagged along the course with forks thrown forward; the void a black seam widest in the middle with lit lips and the air's grit drawn in; toxin a fume swelling as it goes and dripping.
+  - `hy.hit(C, p, R, dir, { on: foe })`: where it lands, shaped by the direction it came from: flames driven along the blow, jets of water fanned forward and curving down into beads, crystals growing out of the struck side, forks earthing out of the contact, a rift torn square across the blow, a cloud billowing up off it. A physical blow is the gritty ink-spray burst.
+  - Passing `on: foe` makes the element take hold of that foe's silhouette: fire licking its shoulders, rime crusting its front, arcs crawling its outline, water running off it, a fume round it, its edge coming apart into motes for the void. Nothing is drawn on the hood, so the eyes stay readable, and the void never punches holes in a foe (holes read as more eyes).
+  - `hy.fall(C, el, box, n)`: the element coming down over an area (hail, falling sparks).
+- **One main effect per card,** with radius 100 to 200 at the landing point. At most one secondary effect, at most half its size: the stream that carries it, a wake, a fall.
+- **Equal size across elements.** `hy.hit` scales each element so they look the same size at the same radius: lightning 0.7; fire and frost 0.8 and 0.9; water 1.0; toxin 0.9; the void 0.8; the ink burst 0.85. Never pass a bigger radius to make up for it.
 - **No effect covers a face or a whole foe head.** Land it on the chest, the shoulder or the weapon's contact point; when the act comes from above (Hailstone, Severance, Cold Star) put the foe beside the line of it, or down on one knee under it.
 - **Swings** leave the dry-brush smear. **Speed** is shown with streaks, at most 14 per card and always behind the motion.
 - **No comic shapes:** no star bursts, no sunburst rays, no white outlines round effects.
+- **The core of the effect is the brightest thing on the card;** its outer form carries the same rough ink line as everything else.
 
 ## 7. Hero rigs: what the angles do
 

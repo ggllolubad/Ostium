@@ -1,11 +1,11 @@
 'use strict';
-// The Brass Reservoir (hybrid): the game's vessel model opened, every course braided up out of it in one spiral.
-const { Card, DK, f } = require('../kit');
+// The Brass Reservoir (hybrid): the vessel opened, and every course it holds braided up out of it at once, each drawn
+// as itself: fire, frost, lightning, water, toxin and the void wound round one another.
+const hy = require('../hy');
 module.exports = () => {
-  const pal = ['#3a2a52', '#0a0612', '#8a6ac0', '#fff4c0'], C = new Card('brh', { seed: 241, pal, focus: [560, 140], rays: 24 });
-  const cols = [['#e8661c', '#ffd27a'], ['#4596d4', '#eef8ff'], ['#f8e040', '#fffbe0'], ['#2c74b6', '#c8eaff'], ['#78a822', '#ecffa0'], ['#8a30aa', '#f0d4ff']];
-  cols.forEach(([c0, c1], i) => { let d = ''; for (let t = 0; t <= 1.001; t += 0.02) { const y = 250 - t * 330, w = 30 + t * 250, x = 560 + Math.sin(t * 9 + i * Math.PI / 3) * w; d += (d ? 'L' : 'M') + f(x) + ',' + f(y); } C.line(d, { w: 22, col: '#140a06' }); C.line(d, { w: 15, col: c0 }); C.line(d, { w: 5, col: c1 }); });
-  C.glow(560, 250, 150, '#fff4c0', 0.9);
-  C.img('/home/claude/ostium/build/emblem2/_objcut/el_brass_reservoir.png', { at: [560, 440], h: 430, rot: 8, filter: 'url(#fig)' });
+  const C = hy.card('el_brass_reservoir', { land: [560, 160], course: 'lightning' });
+  ['void', 'toxin', 'water', 'frost', 'fire', 'lightning'].forEach((el, i) => { const pts = []; for (let t = 0; t <= 1.001; t += 0.1) { const w = 30 + t * 300; pts.push([560 + Math.sin(t * 6 + i * Math.PI / 3) * w, 290 - t * 300]); }
+    hy.stream(C, el, pts, el === 'lightning' ? 16 : 30); });
+  hy.V.rise(C, 'el_brass_reservoir', { at: [560, 440], h: 400, rot: 6 });
   return C.svg();
 };
