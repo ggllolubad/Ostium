@@ -116,7 +116,7 @@ func _initialize() -> void:
 		if mode == "map2":
 			# a company four rooms in, with light spent on scouting: walked roads, rings, the ruler at the end
 			for step in 4:
-				var nx: Array = Run.next_nodes()
+				var nx: Array = Run.next_nodes().filter(func(id): return not Run.back_nodes().has(id))   # forward only
 				Run.move_to(nx[step % nx.size()])
 			Run.r.resolving = ""
 			Run.r.pending = []
@@ -216,6 +216,8 @@ func _initialize() -> void:
 			m.refresh_all()
 			for k in 6:
 				await process_frame
+		if mode == "settings":
+			m._open_settings()   # the settings sheet over a fight (its Settings button, or Esc)
 		if mode == "combat" or mode == "target" or mode == "detail" or mode == "ordo" or mode == "ordolong":
 			var h = m.s.heroes
 			var e = m.s.enemies

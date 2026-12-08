@@ -54,6 +54,7 @@ var hand_layer: Control
 var energy_view: Control
 var commit_btn: Button
 var leave_btn: Button
+var settings_sheet: SettingsPanel   # the settings sheet opened over the fight (Cole, 2026-12-08), while it is open the fight takes no keys
 var hint_l: Label
 var title_l: Label
 var round_l: Label
@@ -219,6 +220,10 @@ func _build_static() -> void:
 	round_l = UiStyle.label("", 15, UiStyle.font_it, UiStyle.BROWN)
 	round_l.position = Vector2(620, 8)
 	add_child(round_l)
+	var set_btn := _button("Settings", Vector2(1052, 4), Vector2(104, 28))
+	set_btn.add_theme_font_size_override("font_size", 15)
+	set_btn.tooltip_text = "Volume, display and combat pacing, without leaving the fight (Esc)."
+	set_btn.pressed.connect(_open_settings)
 	var conj_btn := _button("Conjunctions (G)", Vector2(1166, 4), Vector2(154, 28))
 	conj_btn.add_theme_font_size_override("font_size", 15)
 	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
@@ -1873,7 +1878,21 @@ func _input(ev: InputEvent) -> void:
 		SettingsPanel.toggle_display()
 		get_viewport().set_input_as_handled()
 
+## The settings sheet over the fight: volume, display and pacing change while the fight waits underneath.
+func _open_settings() -> void:
+	if settings_sheet != null and is_instance_valid(settings_sheet):
+		return
+	cancel_targeting()
+	settings_sheet = SettingsPanel.open(self, true)
+
 func _unhandled_input(ev: InputEvent) -> void:
+	if settings_sheet != null and is_instance_valid(settings_sheet):
+		return   # Enter or Space on the sheet must never play the Ordo underneath
+	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null and ev.keycode == KEY_ESCAPE \
+			and (glossary == null or not is_instance_valid(glossary)) and targeting.is_empty():
+		_open_settings()   # Esc with nothing to close or cancel opens the settings
+		get_viewport().set_input_as_handled()
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null:
 		match ev.keycode:
 			KEY_1, KEY_2, KEY_3, KEY_4:

@@ -1,7 +1,7 @@
 class_name SettingsPanel
 extends Control
 ## The settings sheet: a textured parchment panel over a dimmed screen. It holds the display mode, combat pacing and
-## the volume of each kind of sound. Opened from the title menu, the doors screen, or F11 / Alt+Enter toggles
+## the volume of each kind of sound. Opened from the title menu, the doors screen, the fight (its Settings button or Esc), or F11 / Alt+Enter toggles
 ## the display mode directly. Settings are saved with UiStyle.save_settings().
 
 const MODES := [["windowed", "Windowed"], ["fullscreen", "Fullscreen (borderless)"]]
@@ -41,9 +41,13 @@ static func set_display(mode: String) -> void:
 static func toggle_display() -> void:
 	set_display("windowed" if display_mode() == "fullscreen" else "fullscreen")
 
-## Opens the sheet on top of `host`.
-static func open(host: Node) -> SettingsPanel:
+## Opens the sheet on top of `host`. In a fight (`in_fight`) the playtest unlock is left off the sheet: it changes the
+## church and the doors, not the fight under it.
+var in_fight := false
+
+static func open(host: Node, in_fight := false) -> SettingsPanel:
 	var p := SettingsPanel.new()
+	p.in_fight = in_fight
 	p.z_index = 90
 	host.add_child(p)
 	p._build()
@@ -159,7 +163,7 @@ func _build() -> void:
 	# not in the browser demo, which is only the first world
 	y += 14
 	var pt := Button.new()
-	pt.visible = not Demo.active()
+	pt.visible = not Demo.active() and not in_fight
 	pt.text = "Playtest: unlock everything  \u00b7  %s" % ("on" if Run.playtest_all() else "off")
 	pt.tooltip_text = "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched."
 	pt.position = Vector2(40, y)
@@ -176,7 +180,7 @@ func _build() -> void:
 		UiStyle.save_settings()
 		_rebuild())
 	sheet.add_child(pt)
-	y += 44
+	y += 44.0 if pt.visible else -14.0
 	var c := Button.new()
 	c.text = "Close"
 	c.position = Vector2(40, y + 24)
@@ -223,6 +227,8 @@ func _rebuild() -> void:
 	_build()
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev is InputEventKey and ev.pressed and ev.keycode == KEY_ESCAPE:
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
 		queue_free()
 		get_viewport().set_input_as_handled()
+	elif ev is InputEventKey and in_fight:
+		get_viewport().set_input_as_handled()   # the fight under the sheet takes no keys while it is open
