@@ -785,8 +785,28 @@ static func node(id: String) -> Dictionary:
 static func current_layer() -> int:
 	return int(node(r.at).get("layer", 0))
 
+## Where the company may go from here: along its roads forward, or back along a road to a room it has not been in
+## (Cole, 2026-12-08: a road that branches off behind you can still be taken). A room once entered is never entered
+## again, so there is no walking back over the same ground.
 static func next_nodes() -> Array:
-	return node(r.at).get("links", [])
+	var out := []
+	for id in node(r.at).get("links", []):
+		if not bool(node(id).get("visited", false)):
+			out.append(id)
+	out.append_array(back_nodes())
+	return out
+
+## The rooms behind the company that a road joins to where it stands, and that it has not entered.
+static func back_nodes() -> Array:
+	var out := []
+	var L := current_layer()
+	if r.is_empty() or not r.has("map") or L <= 0:
+		return out
+	for id in r.map.layers[L - 1]:
+		var n: Dictionary = r.map.nodes[id]
+		if not bool(n.get("visited", false)) and n.links.has(r.at):
+			out.append(id)
+	return out
 
 static func _reveal(extra := 0) -> void:
 	var L := current_layer()

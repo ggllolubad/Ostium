@@ -1175,7 +1175,7 @@ func show_map() -> void:
 						roads.draw_circle(part[part.size() - 1], 3.2, MAP_INK)
 					else:
 						roads.draw_polyline(pts, MAP_INK, 3.4, true)
-				elif id == Run.r.at:
+				elif id == Run.r.at or (l == Run.r.at and nexts.has(id)):   # the roads open from here, a road back included
 					_dashes(roads, pts, MAP_RUB, 3.0, 11.0, 7.0)
 				elif seen and (m.revealed or m.visited):
 					_dashes(roads, pts, Color(MAP_INK, 0.62), 2.0, 6.0, 7.0)
@@ -1226,7 +1226,8 @@ func show_map() -> void:
 			b.modulate = Color(1, 1, 1, 0.42)
 		elif not shown:
 			b.modulate = Color(1, 1, 1, 0.7)
-		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) if shown else "Unscouted"
+		var back_tip: String = "  (back along the road)" if nexts.has(id) and int(n.layer) < Run.current_layer() else ""
+		b.tooltip_text = (("The ruler: " + Data.ENEMIES[ruler].name) if n.type == "boss" and ruler != "" and Data.ENEMIES.has(ruler) else "") + ("%s%s%s" % [info[0] if not (n.type == "boss" and ruler != "") else "", (" (%s)" % n.final_name) if n.get("final", false) else "", " · corrupted by the rising water" if n.get("corrupted", false) else ""]) + back_tip if shown else "Unscouted" + back_tip
 		if not b.disabled:
 			b.mouse_entered.connect(func(): b.scale = Vector2(1.14, 1.14))
 			b.mouse_exited.connect(func(): b.scale = Vector2.ONE)
@@ -1286,7 +1287,7 @@ func show_map() -> void:
 		t.position = Vector2(lx + 40, 851)
 		t.size = Vector2(float(e[2]) + 4.0, 26)
 		lx += 34.0 + 6.0 + float(e[2]) + 16.0
-	var how := "Choose the next room (ringed in red). Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
+	var how := "Choose the next room (ringed in red), ahead or back along a road to a room not yet entered. Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
 	if _lock():
 		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
 	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 17, UiStyle.font_it, Color("cdbf9e"))   # on the dark table, not the sheet

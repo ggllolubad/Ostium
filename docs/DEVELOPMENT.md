@@ -62,7 +62,7 @@ godot --headless --path . --import
 godot --headless --path . --script res://tests/abbey_test.gd
 ```
 
-Also: `road_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
+Also: `road_test`, `map_back_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
 
 Store and README screenshots come from `tests/shot.gd` (`NOLESSONS=1` hides lesson boxes):
 

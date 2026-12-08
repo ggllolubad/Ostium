@@ -69,7 +69,7 @@ func _init() -> void:
 						var it := Run.gear_drop()
 						Run.r.stash.append(it)
 						Run.equip(Run.living()[0], it)
-			var nx := Run.next_nodes()
+			var nx := Run.next_nodes().filter(func(id): return not Run.back_nodes().has(id))   # the sim walks forward
 			if nx.is_empty():
 				break
 			var n := Run.move_to(nx[steps % nx.size()])
