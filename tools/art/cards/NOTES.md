@@ -207,3 +207,19 @@ Shared, world and foe-added cards have no hero, so their hero kinds become objec
 - Rooms named in a note that the course does not give (`OVR`: belfry for Two-Step, nave for Ink Bolt).
 - Pose and FX anchor fixes for any path variant whose weapon sits away from the base figure's.
 - A card whose words pick the wrong object: set `OVR[id].device`.
+
+## Pilot, 2026-12-07 (Cole: the card art lacked quality and variety; the Elementalist's arc was everywhere)
+
+- Run: these modules expect to sit in `art/party/cards` (they require `../engine`). Copy the folder there and run
+  `cd art/party && node cards/render.js -t -force <ids>` (ids like `el_brass_reservoir~fire` for an attuned variant).
+- Object cards keep their one prop in the middle (Cole: the composition is fine). Changed:
+  - No pale halo round the object (`kBack` was a dilated white glow): the object is shaded as a rounded body lit from
+    the upper left (its silhouette blurred into a dome and lit with feDiffuseLighting), edged by a thin lit rim on the
+    light's side, and throws a soft shadow down and right.
+  - Attuned variants no longer draw the course as an arc from the object to a splash: the course is on the object
+    (fire licking off it or bursting from its side, icicles and rime, a wave breaking against it, a fume rising off
+    it, a charge crawling over it, a hole bored through it).
+  - Rooms: `roomOf` picks per card from the rooms that suit its course (or any of 25 rooms for physical and attuned
+    cards), seeded by the card's id, instead of one room per course; an attuned card's six variants share a room.
+  - The niche layout has a ring of dressed stones round its arch (it read as a dark blob).
+- The checks L13, L20 and L54 fail on the pilot batch (it is a small hand-picked set); revisit them on the full run.

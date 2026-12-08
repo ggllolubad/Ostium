@@ -150,7 +150,11 @@ function surface(seed, kind, y) {
     f.part(wall, { fill: '#5e5a52', shade: 0.3, tex: 'mottle' + seed, texOp: 0.8 });
     for (let i = 0; i < 8; i++) f.line([[-40, 40 + i * 80], [1160, 40 + i * 80]], 1.6, INK, { op: 0.5 });
     const cx = 560, niche = [[cx - 300, y], [cx - 300, 120], [cx - 220, 40], [cx - 100, 10], [cx + 100, 10], [cx + 220, 40], [cx + 300, 120], [cx + 300, y]];
-    f.part(niche, { fill: '#1e1a16', shade: 0.2, inkW: 2.4, hatch: false, cast: false });
+    f.part(niche, { fill: '#2c2620', shade: 0.45, inkW: 2.4, hatch: true, cast: false });
+    // the niche reads as cut into the wall: a ring of dressed stones round its arch, chipped (a bare dark shape read as a blob)
+    for (let i = 0; i < niche.length - 1; i++) { const a = niche[i], b = niche[i + 1], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 70));
+      for (let k = 0; k < n; k++) { const p0 = lerp(a, b, k / n), p1 = lerp(a, b, (k + 1) / n), o0 = [p0[0] + (p0[0] - cx) * 0.12, p0[1] - (y - p0[1]) * 0.1 - 6], o1 = [p1[0] + (p1[0] - cx) * 0.12, p1[1] - (y - p1[1]) * 0.1 - 6];
+        f.part([p0, p1, o1, o0], { fill: k % 2 ? '#857f72' : '#7a7468', shade: 0.4, inkW: 1.8, tex: 'mottle' + seed, texOp: 0.6, cast: false }); if (r() < 0.4) D.chip(f, lerp(o0, o1, 0.5), 7 + r() * 6, 0); } }
     f.part([[cx - 320, y], [cx + 320, y], [cx + 340, y + 40], [cx - 340, y + 40]], { fill: '#7a766c', shade: 0.35, inkW: 1.6, tex: 'mottle' + seed, texOp: 0.6 });
     D.dress(f, wall, { op: 0.3 });
   }
@@ -225,11 +229,26 @@ function actFX(r, act, M, pts, course, place, state) {
 // course marks in the air round the object (no stray dots: void holes are D.hole on the object, L22)
 function courseMarks(r, focus, course, box, att) {
   let s = '';
-  if (box && att && EF.isElement(course)) {   // L60/L61: an attuned card writes its course: ink leaves the object and lands, big, as the element (void as its one bored hole)
-    const roomL = box[0], roomR = W - box[2], side = roomR >= roomL ? 1 : -1, room = side > 0 ? roomR : roomL;
-    const land = [room > 220 ? (side > 0 ? (box[2] + W) / 2 : box[0] / 2) : (side > 0 ? W - 150 : 150), H * 0.56], start = [side > 0 ? box[2] - 50 : box[0] + 50, box[1] + (box[3] - box[1]) * 0.3];
-    const mid = [lerp(start, land, 0.5)[0], Math.min(start[1], land[1]) - 70];
-    return { s: `<g data-fx="course">${EF.stroke(r, course, [start, mid, land], 22, { inkPart: 0.3 })}${EF.impact(r, course, land, 104, { floorY: Math.min(H - 25, land[1] + 120), dir: [side, -0.3] })}</g>`, pt: land };
+  if (box && att && EF.isElement(course)) {
+    // an attuned card shows its course on the thing itself (Cole, 2026-12-07: the same arc and splash on every
+    // Elementalist card): fire licking up off its top, rime and icicles on it, a wave breaking against it, a fume
+    // rising off it, a bolt cracking down onto it, a hole bored through it; each from its own side and size by the card
+    const bw = box[2] - box[0], bh = box[3] - box[1], cx = (box[0] + box[2]) / 2, top = box[1], side = r() < 0.5 ? -1 : 1;
+    const R = Math.max(70, Math.min(140, Math.max(bw, bh) * 0.32)), C = EF.COL[course];
+    const at = [cx + side * bw * (0.15 + r() * 0.25), top + bh * (0.1 + r() * 0.25)];
+    let g = '';
+    if (course === 'fire') g = top > R * 1.1 && r() < 0.6 ? EF.tongues(r, [at[0], top + bh * 0.1], Math.min(R * 1.3, top * 0.9), 4 + Math.floor(r() * 3), C) : EF.fireBurst(r, [cx + side * bw * 0.42, top + bh * (0.35 + r() * 0.3)], R * 0.95, C, [side, -0.5]);
+    else if (course === 'frost') { const ly = top + bh * (0.5 + r() * 0.2), pts = []; for (let i = 0; i < 6; i++) pts.push([box[0] + bw * (0.18 + i * 0.13 + (r() - 0.5) * 0.05), ly + (r() - 0.5) * 10]); g = EF.spurs(r, pts, R * 0.5, C) + EF.hoar(r, at, R * 0.7, 6, C); }
+    else if (course === 'water') g = EF.waterCurl(r, [cx - side * bw * 0.45, box[3] - bh * 0.2], R * 1.05, [side, -0.4], C);
+    else if (course === 'toxin') g = EF.fumeCloud(r, [cx + side * bw * 0.15, top + Math.min(bh * 0.2, R * 0.6)], R * 1.35, C, [side, -0.6]) + EF.ooze(r, [cx - side * bw * 0.3, box[3] + 8], R * 0.6, C);
+    else if (course === 'lightning') {   // the charge crawling over it: jagged arcs from edge to edge across its face, sparks shed where they leave it
+      for (let i = 0; i < 3; i++) { const y0 = top + bh * (0.2 + i * 0.25 + (r() - 0.5) * 0.1), a = [box[0] + bw * (0.05 + r() * 0.15), y0], b = [box[2] - bw * (0.05 + r() * 0.15), y0 + (r() - 0.5) * bh * 0.3];
+        const P = EF.jag(r, i % 2 ? b : a, i % 2 ? a : b, 6 + Math.floor(r() * 3), 22);
+        g += `<polyline points="${P.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="#fff2b0" stroke-width="${22 - i * 4}" stroke-linejoin="round" opacity="0.35" filter="url(#kSoft)" style="mix-blend-mode:screen"/>` + EF.bolt(r, P, 14 - i * 3, C); }
+      for (let i = 0; i < 14; i++) { const p0 = [side > 0 ? box[2] - bw * 0.05 : box[0] + bw * 0.05, top + bh * (0.2 + r() * 0.6)], a = (side > 0 ? 0 : Math.PI) + (r() - 0.5) * 1.6, l = 8 + r() * 26;
+        g += `<path d="M${p0[0].toFixed(1)},${p0[1].toFixed(1)}l${(Math.cos(a) * l).toFixed(1)},${(Math.sin(a) * l).toFixed(1)}" stroke="${r() < 0.5 ? '#fff6c8' : '#e8d070'}" stroke-width="${(1.2 + r() * 1.6).toFixed(1)}" stroke-linecap="round"/>`; } }
+    else if (course === 'void') { g = EF.hole(r, [cx + side * bw * 0.12, top + bh * 0.45], R * 0.42, C); return { s: `<g data-fx="course">${g}</g>`, pt: [cx + side * bw * 0.12, top + bh * 0.45] }; }
+    return `<g data-fx="course">${g}</g>`;
   }
   if (box && EF.isElement(course) && course !== 'void') { const side = (focus[0] < W / 2) ? 1 : -1, x = side > 0 ? Math.min(W - 90, box[2] + 40) : Math.max(90, box[0] - 40), y = Math.min(H - 70, Math.max(box[1] + 120, (box[1] + box[3]) / 2 + 80)); return `<g data-fx="course">${course === 'water' ? EF.waterCurl(r, [x, y], 54, [-side, -0.3], EF.COL.water) : EF.impact(r, course, [x, y], 42, { floorY: Math.min(H - 20, y + 60), dir: [-side, -0.3] })}</g>`; }   // L61: the element's own shape beside the object, not coloured specks; water as one wave curl (a small water impact's spray read as limbs)
   if (course === 'fire') for (let i = 0; i < 24; i++) { const p = [focus[0] - 260 + r() * 520, 80 + r() * 300]; s += `<path d="M${p[0].toFixed(1)},${p[1].toFixed(1)}l${(2 + r() * 4).toFixed(1)},${(-3 - r() * 5).toFixed(1)}" stroke="${r() < 0.6 ? '#2a2020' : '#b8642a'}" stroke-width="${(1.5 + r() * 2).toFixed(1)}" stroke-linecap="round"/>`; }
@@ -393,9 +412,14 @@ function deviceCard(card, id, o = {}, ctx = {}) {
   const slate = (o.slate ?? (warm || !!P0.heroPart)) && ['physical', 'fire', 'toxin'].includes(course) && !o.ground;
   const paleDflt = (!!av && av[2] > 0.62) || ['scroll', 'book', 'initial', 'charter', 'laundry'].includes(obj), pale = (o.pale && typeof o.pale === 'object') ? (o.pale[course] ?? paleDflt) : (o.pale ?? paleDflt);   // pick override: true/false, or per course for attuned variants ({ frost: false })   // a pale subject (paper, linen) keeps a dark ground: lifting the pool behind it would sink it (L49)
   const cool = !pale && (slate || ['water', 'frost', 'void', 'lightning'].includes(course));   // L49: on the cool grounds the pool is lifted and the subject is back-lit
-  if (cool) defs += '<filter id="kBack" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="22" result="d"/><feGaussianBlur in="d" stdDeviation="14" result="b"/><feFlood flood-color="#d8dce0" flood-opacity="0.62"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+  // (Cole, 2026-12-07: the pale glow round every object read as a sticker; the objects read flat) the thing is shaded
+  // as a rounded body lit from the upper left (its silhouette blurred into a dome, lit by feDiffuseLighting), with no halo: edged on the side the
+  // light comes from (kBack: its own silhouette shifted away from the light, what is left a thin lit rim), and it throws
+  // a soft shadow the other way onto the wall behind (kCast)
+  { const lx = -0.75, ly = -0.66, rimc = cool ? '#dfe6ea' : '#f2d7a0';
+    defs += `<filter id="kBack" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="22" result="hm"/><feDiffuseLighting in="hm" surfaceScale="9" diffuseConstant="1" lighting-color="#fff" result="lt"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="lt" operator="arithmetic" k1="1.45" k2="0.12" k3="0" k4="-0.04" result="formed"/><feComposite in="formed" in2="SourceAlpha" operator="in" result="lit"/><feOffset in="SourceAlpha" dx="${-lx * 7}" dy="${-ly * 7}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="1.6" result="eb"/><feFlood flood-color="${rimc}" flood-opacity="0.85"/><feComposite in2="eb" operator="in" result="rim"/><feComposite in="rim" in2="SourceAlpha" operator="in" result="rim2"/><feOffset in="SourceAlpha" dx="${-lx * 34}" dy="${-ly * 26}" result="so"/><feGaussianBlur in="so" stdDeviation="16" result="sb"/><feFlood flood-color="#080605" flood-opacity="0.55"/><feComposite in2="sb" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/><feMergeNode in="rim2"/></feMerge></filter>`; }
   let body = K.ground(r, Object.assign({ room: o.room || ctx.roomOf(card, course, id), x: 500 + (seed % 900), w: 1400 + (seed % 300), c: slate ? (card.cat === 'attuned' ? Object.assign({}, c, { wash: mix(SLATE.wash, c.wash, 0.5), deep: mix(SLATE.deep, c.deep, 0.5), pool: SLATE.pool }) : SLATE) : c, pool: pool || [focus[0] + (r() - 0.5) * 160, focus[1] - 40 - r() * 60, 380 + r() * 140 + (cool ? 160 : 0), 220 + r() * 100 + (cool ? 110 : 0)], dark: cool ? 0.08 : (pale && card.cat === 'attuned' ? 0.42 : 0.3), washOp: cool ? 0.7 : (pale && card.cat === 'attuned' ? 1 : undefined), soot: cool ? 0.45 : undefined, hatchR: 0.9 + r() * 0.3 }, o.ground || {}));
-  body += under + `<g id="subj"${cool ? ' filter="url(#kBack)"' : ''}>${placed.slice().reverse().join('')}${extra}</g>` + over + `<g class="cfx">${fx}${(() => { const cm = courseMarks(r, focus, course, objBox, card.cat === 'attuned'); if (cm && cm.pt) { if (course === 'void') holes.push({ card: cm.pt, r: 80 }); return cm.s; } return cm; })()}</g>`;   // cfx: the FX layer alone is read by attuned_check.py (L61)
+  body += under + `<g id="subj" filter="url(#kBack)">${placed.slice().reverse().join('')}${extra}</g>` + over + `<g class="cfx">${fx}${(() => { const cm = courseMarks(r, focus, course, objBox, card.cat === 'attuned'); if (cm && cm.pt) { if (course === 'void') holes.push({ card: cm.pt, r: 80 }); return cm.s; } return cm; })()}</g>`;   // cfx: the FX layer alone is read by attuned_check.py (L61)
   // metadata for the checks
   const sgc = sigCard(), clip = b => [Math.max(0, b[0]), Math.max(0, b[1]), Math.min(W, b[2]), Math.min(H, b[3])];
   const sb = objBox.slice(); if (hand) { const g = M(P0.grip.c), e = hand.elbow, pad = 60 * sc; sb[0] = Math.min(sb[0], g[0] - pad, e[0] - pad); sb[1] = Math.min(sb[1], g[1] - pad, e[1] - pad); sb[2] = Math.max(sb[2], g[0] + pad, e[0] + pad); sb[3] = Math.max(sb[3], g[1] + pad, e[1] + pad); }

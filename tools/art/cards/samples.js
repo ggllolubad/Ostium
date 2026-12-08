@@ -41,7 +41,21 @@ function heroOf(card, course) {
 }
 // world cards, foe-added cards and afflictions use their own world's room; the world is in the cls or the id
 const worldOf = (card, id = '') => { const m = /^(?:aff|t|w)_([a-z]+)/.exec(id); return card.cls && card.cls.startsWith('world_') ? card.cls.slice(6) : m ? m[1] : null; };
-const roomOf = (card, course, id) => ROOM_BY_WORLD['world_' + worldOf(card, id)] || ROOM_BY_COURSE[card.cat] || ROOM_BY_COURSE[course];
+// Rooms (Cole, 2026-12-07: the cards lacked variety; eight rooms held 1,200 cards): a world's card keeps its world's
+// room; every other card takes one of the game's rooms that suits its course, picked by its id, so neighbours differ.
+// An attuned card picks by its id alone, so its six course variants share one room and differ only in their course.
+const ROOMS_BY_COURSE = {
+  fire: ['pyre_nave', 'pyre_crypt', 'pyre_stake', 'baths_furnace', 'foundry_floor', 'foundry_mould', 'pits_vent'],
+  frost: ['rime_hall', 'rime_glacier', 'rime_crevasse', 'rime_breach', 'fleet_ice', 'silence_tundra', 'silence_camp'],
+  water: ['brine_grotto', 'baths_pool', 'baths_cistern', 'coast_cove', 'coast_cliffs', 'mire_drown', 'fleet_hold', 'stair'],
+  toxin: ['mire_hut', 'mire_bog', 'hive_comb', 'hive_brood', 'garden_grove', 'garden_heart', 'pits_shaft'],
+  lightning: ['foundry_roof', 'spire_orrery', 'spire_dome', 'spire_top', 'sky_ruins', 'coast_light', 'fleet_deck'],
+  void: ['throne', 'silence_rift', 'silence_shrine', 'sky_throne', 'spire_stair', 'crypt_vault', 'ossuary'],
+};
+const ROOMS_ANY = ['nave', 'belfry', 'crypt_stair', 'crypt_vault', 'ossuary', 'barrow_hall', 'barrow_tomb', 'barrow_mound', 'pits_chapel', 'garden_walk', 'garden_hedge',
+  'hive_road', 'coast_light', 'fleet_deck', 'fleet_hold', 'foundry_floor', 'baths_cistern', 'spire_stair', 'sky_gate', 'sky_choir', 'silence_camp', 'rime_hall', 'pyre_crypt', 'mire_hut', 'stair'];
+const idSeed = id => { let h = 2166136261; for (const ch of String(id).replace(/~.*$/, '')) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h; };
+const roomOf = (card, course, id) => ROOM_BY_WORLD['world_' + worldOf(card, id)] || (list => list[idSeed(id) % list.length])(card.cat === 'attuned' || course === 'physical' || !ROOMS_BY_COURSE[course] ? ROOMS_ANY : ROOMS_BY_COURSE[course]);
 
 // ==== shared composition pieces
 // No foes on any card (Cole, 2026-11-25): the hero acts on empty air and the ink FX carry the blow.
