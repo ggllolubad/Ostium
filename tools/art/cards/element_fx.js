@@ -374,7 +374,7 @@ function impact(r, course, c0, R, o = {}) {
 // ---- poured: the stream leaves the mouth as ink and falls as the element, landing as the element
 function pour(r, course, mouth, floor, w) {
   const mid = [lerp(mouth, floor, 0.45)[0] + w * 2, lerp(mouth, floor, 0.45)[1]], pts = [mouth, add(mouth, [w * 2.5, w * 1.6]), mid, floor];
-  const land = course === 'fire' ? puddle(r, floor, w * 9, { dark: '#5a2a10', core: '#eab45a' }) + fireBurst(r, add(floor, [w * 0.5, -w * 3.2]), w * 6.5, COL.fire) : impact(r, course, add(floor, [0, -w * 5]), w * 7, { floorY: floor[1], dir: [1, -0.3] });   // landed high enough that the frame edge does not clip it
+  const land = course === 'fire' ? impact(r, 'fire', add(floor, [w * 0.5, -w * 3.2]), w * 6.5, { floorY: floor[1], dir: [1, -0.3] }) : impact(r, course, add(floor, [0, -w * 5]), w * 7, { floorY: floor[1], dir: [1, -0.3] });   // landed high enough that the frame edge does not clip it
   return stroke(r, course, pts, w) + `<g class="cimp">${land}</g>`;   // cimp: the landing alone, for the L61 symmetry check   // the whole fall is the element; fire lands as a burning pool
 }
 module.exports = { COL, ELEMENTS, isElement, stroke, impact, pour, hole, crest, hoar, spurs, tongues, bolt, jag, mould, fireMass, fumeMass, fireBurst, flameJet, waterCurl, fumeCloud, ooze };

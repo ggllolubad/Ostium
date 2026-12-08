@@ -807,6 +807,7 @@ function herbs(id) {
 
 module.exports = {
   du_final_judgment: () => bell('du_final_judgment'),
+  el_brass_reservoir: () => reservoir('el_brass_reservoir', (SMP || require('./samples')).courseOf((SMP || require('./samples')).CARDS.el_brass_reservoir, {})),
   'el_brass_reservoir~fire': () => reservoir('el_brass_reservoir', 'fire'),
   'el_brass_reservoir~lightning': () => reservoir('el_brass_reservoir', 'lightning'),
   bw_scourged_back: () => bandage('bw_scourged_back'),
