@@ -381,6 +381,10 @@ Every piece of feedback becomes a rule here, so the next input starts from it in
   - Keep the tone: a broom read as slapstick against the grim ink, and a white flag means surrender, not a coup de grace.
   - Check: the text pretest, packaged per calling by the hero-card agent (labels.txt and names.txt; keys only in the scratchpad) and run by the coordinator. Round 12: 152 of 152, then 27 of 27 on the strengthened labels.
 
+- **L73. Size an object's details in metres, not in stroke widths** (object sheets, 2026-12-07). The fit scales each object to fill the card, so a detail sized in fixed figure pixels (`SO.w`) shrinks to nothing on a small object drawn big: the rats' ears, eyes and feet vanished and they read as slugs; caltrops, nails, a crown of thorns and a thorn branch read as hairlines.
+  - Rule: give ears, eyes, thorns, berries, leaves, stones in a setting and the thickness of rods and spikes in metres times `u` (or scale them with the object); keep `SO.w` for ink outlines and hatching only.
+  - Check: look at each new kind at full size and at 200 px before it goes on a sheet.
+
 ## Checks to run before reporting
 
 1. The build (render.js runs checks.js before rendering and pixchecks.py after, and writes checks.txt): pose limits, props, pour mouths and two-hand turns (L4, L24 to L27, rig.js on load), pose shares, block hits, grips, pose words, frame, hand FX points, face clearance, drape and joint cover (L5, L6, L24, L28 to L31, L33, check_poses.js), object counts and per-batch uniqueness (L12), layout shares, repeats and subject size (L13), hue clusters and colour roles (L14), water allow-list (L15), signature crops (L16), hook points (L17), FX source (L18), count variants (L19), act and hand shares (L20), state words (L21), void holes (L22), name nouns (L23), flatness (L3), ellipse ratios and contact (L9), visible mass (L45), object mass (L46), planks (L47), same-object silhouettes (L12), dark on cool grounds (L49), hand against object (L53), brown on brown (L54), one object (L56), and alone equals batch (L57). All must pass.
