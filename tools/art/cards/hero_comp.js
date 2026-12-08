@@ -411,7 +411,7 @@ function heroCard(card, id, o, ctx) {
     if (mk === 'water' && mech !== 'wade') front += water(r, H - 90, 0, W);
     if (mk === 'glass' && mech !== 'flung' && mech !== 'drink') front += shards(r, mp, 120 * k, fwd, '#b8c4a8', 7, 7 * k);
     if (mk === 'shards') front += shards(r, mp, 170 * k, fwd, '#c0c4d0', 10, 8 * k);
-    if (mk === 'flame') front += K.inkFlame(r, add(mp, [40 * k, 40 * k]), 120 * k, INK6.fire);
+    if (mk === 'flame' && !EF.isElement(course)) front += EF.impact(r, 'fire', add(mp, [40 * k, 40 * k]), 70 * k, { dir: [1, 0] });   /* Cole, 2026-12-08: the old cartoon flame read as a stray red object (Pour Out, Hair Trigger, Transmute); an element card's own FX is its flare */
   }
   if (!(done && (course === 'void' || course === 'toxin' || course === 'fire'))) front += courseMarks(r, course, mp, feet ? M(feet)[1] : H - 40, k);   // one hole only (L38): the element impact already bored it
   // the hero: the figure layer alone is the hero mask render.js writes for herosim.py (L66)
