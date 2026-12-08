@@ -279,7 +279,7 @@ const LIBCUE = {
   anchor: ['anchor'], banner: ['banner'], barrel: ['keg', { state: { broken: true } }], belltower: ['belfry'], candle: ['candle'], coins: ['coins'], droppedpack: ['sack'], drum: ['drum'],
   effigy: ['twinpoppet'], furnace: ['athanor'], gibbet: ['gallows'], helm: ['greathelm'], knocker: ['knocker'], ledger: ['book'], nail: ['coffin'], nettle: ['bramble'], notches: ['tallystick'],
   pillar: ['column'], ruin: ['column', { state: { broken: true } }], scales: ['scales'], spade: ['spade'], vise: ['screwpress'], weight: ['weights'], curtain: ['tapestry'], noose: ['noose'], pendulum: ['pendulum'], scourge: ['scourge'],
-  bomb: ['bomb'], claypot: ['firepot'], plumedhat: ['plumedhat'], raisedhand: ['hand'], dice: ['astragali'], spikeboss: ['buckler'],
+  shears: ['shears'], bomb: ['bomb'], claypot: ['firepot'], plumedhat: ['plumedhat'], raisedhand: ['hand'], dice: ['astragali'], spikeboss: ['buckler'],
   crown: ['crown'], cup: ['cup'], dagger: ['maingauche'], dividers: ['dividers'], goblet: ['drinkinghorn'], hourglass: ['hourglass'], lancet: ['lancet'], mirror: ['mirror'], nib: ['quill'], pincers: ['pincers'], poppet: ['poppet'], scroll: ['scroll'], siphon: ['jar'], stone: ['hagstone'], yarn: ['skein'],
   chaser: ['tankard', {}, [['cup', 0.45, [0.62, 0.3], 0, false]]], brimjug: ['tankard'], frozenwatch: ['pocketwatch'], headsblock: ['block', {}, [['basket', 0.55, [0.55, 0.25], 0, false]]],
   maskknife: ['mask', {}, [['knife', 0.85, [0.35, -0.15], -25, true]]], shearsclock: ['clock', {}, [['shears', 0.85, [0.1, 0.05], 30, false]]], tippedpot: ['crock', { ang: 1.35 }], stormcandle: ['candle'], meltflask: ['flask'],
@@ -291,11 +291,12 @@ const ROOM = { furnace: 0.55, belltower: 0.8, pillar: 0.85, ruin: 0.7, gibbet: 0
   fencingmask: 0.3, fightring: 0.45, grassswath: 0.35, greatsword: 0.65, headsblock: 0.3, horn: 0.2, meltflask: 0.45, propbeam: 0.6, rake: 0.7, rift: 0.8, setsquare: 0.3, sheaf: 0.45, splitlog: 0.25, stage: 0.65, stamps: 0.3, threshold: 0.9, tippedpot: 0.25, tortoise: 0.16, ventsteam: 0.6, footprints: 0.3, stride: 0.45, misericorde: 0.65, dusttrail: 0.25, thinice: 0.18, sigil: 0.25 };
 function libLocal(kind, c, seed) {   // a library cue in the S = 100 space (about 200 tall, centred), with its own defs
   const [key, opts = {}, parts = []] = LIBCUE[kind], OC = require('./objcomp');
-  const one = (k, sd, o2) => { const f = OC.measuredFig(sd); OC.LIB[k](f, Object.assign({ course: 'physical', ang: OC.ANG[k] ?? 0, state: {}, variant: 0, holy: c.holy }, o2)); const s = K.figSVG(f); return { s, bb: f.bb }; };
+  const one = (k, sd, o2) => { const f = OC.measuredFig(sd), pts = OC.LIB[k](f, Object.assign({ course: 'physical', ang: OC.ANG[k] ?? 0, state: {}, variant: 0, holy: c.holy }, o2)) || {}; const s = K.figSVG(f); return { s, bb: f.bb, pts }; };
   const main = one(key, seed, opts), bb = main.bb, h = Math.max(1, bb[3] - bb[1]), sn = 200 / h, cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2, w = (bb[2] - bb[0]) * sn;
   let defs = main.s.defs, front = '', back = '';
   parts.forEach(([k, sc, [dx, dy], ang, behind], i) => { const p = one(k, seed + 31 + i, {}), pb = p.bb, ph = Math.max(1, pb[3] - pb[1]), ps = 200 * sc / ph, pcx = (pb[0] + pb[2]) / 2, pcy = (pb[1] + pb[3]) / 2; defs += p.s.defs; const g = `<g transform="translate(${f1(dx * w)},${f1(dy * 200)}) rotate(${ang}) scale(${f1(ps)}) translate(${f1(-pcx)},${f1(-pcy)})">${p.s.body}</g>`; if (behind) back += g; else front += g; });
-  return { svg: `<defs>${defs}</defs>${back}<g transform="scale(${f1(sn)}) translate(${f1(-cx)},${f1(-cy)})">${main.s.body}</g>${front}`, box: [-w / 2, -100, w / 2, 100] };
+  const g0 = main.pts.grip && main.pts.grip.c, grip = g0 ? [(g0[0] - cx) * sn, (g0[1] - cy) * sn] : null;
+  return { svg: `<defs>${defs}</defs>${back}<g transform="scale(${f1(sn)}) translate(${f1(-cx)},${f1(-cy)})">${main.s.body}</g>${front}`, box: [-w / 2, -100, w / 2, 100], grip };
 }
 // overlays drawn on a library cue, in the same S = 100 space
 const OVER = {
@@ -369,12 +370,41 @@ function stage(kind, mode, r, c) {
   if (mode === 'hang') svg = L([[at[0] + (b[0] + b[2]) / 2, -4], [at[0] + (b[0] + b[2]) / 2, at[1] + b[1] + bh * 0.25]], 3, INK) + svg;
   return layer === 'back' ? { back: wrap(svg, 'back'), front: '' } : { back: '', front: wrap(svg, 'front') };
 }
-module.exports = { CUE, SCENE, stage, bbox, FLAT, LIBCUE };
+// a cue in a hand (Cole, 2026-12-08: a name cue beside the figure, not held, read as a thing pasted on the card): the
+// object's grip goes on the hand's grip point and hero_comp draws the hand over it, so the fingers close on it.
+// spec: { size (head heights, the object's longest side) | len (times the hand's own prop), up: hand turn applied to an
+// upright object (follow 0..1, ang deg) or axis: the object's grip-to-tip line (oax deg, in its drawing) laid on the prop's }
+const NO_OVER_HELD = new Set(['frozenwatch']);
+// where each long cue is held and where its tip is, as fractions of its drawing's box (measured on the drawings)
+const HOLDS = { barbedwrap: { grip: [0.03, 0.97], tip: [0.97, 0.03] }, billhook: { grip: [0.02, 0.98], tip: [0.85, 0.1] }, rake: { grip: [0.03, 0.98], tip: [0.75, 0.05] },
+  forkedsword: { grip: [0.12, 0.88], tip: [1, 0] }, crosier: { grip: [0.12, 0.75], tip: [0.12, 0] }, crossbow: { grip: [0.05, 0.6], tip: [1, 0.55] }, spyglass: { grip: [0.2, 0.85], tip: [1, 0] },
+  dagger: { tip: [0.15, 0.05] }, plumedhat: { grip: [0.95, 0.75] } };
+function hold(kind, r, c, spec0) {
+  const seed = c.seed || 1, spec = Object.assign({}, HOLDS[kind] || {}, spec0);
+  let local, b0, grip = null;
+  if (LIBCUE[kind]) { const L1 = libLocal(kind, c, seed); local = L1.svg + (OVER[kind] && !NO_OVER_HELD.has(kind) ? OVER[kind](r, L1.box) : ''); b0 = L1.box; grip = L1.grip; }
+  else { const f = CUE[kind]; if (!f) throw new Error('L67: no cue drawer for ' + kind); local = INKF(seed) + `<g filter="url(#cueInk)">${f(r, 100)}</g>`; b0 = bbox(f(E.rng(seed), 100)); }
+  if (spec.grip) grip = [b0[0] + spec.grip[0] * (b0[2] - b0[0]), b0[1] + spec.grip[1] * (b0[3] - b0[1])];
+  if (!grip) grip = [(b0[0] + b0[2]) / 2, b0[1] + 0.85 * (b0[3] - b0[1])];
+  if (spec.tip) { const tp = [b0[0] + spec.tip[0] * (b0[2] - b0[0]), b0[1] + spec.tip[1] * (b0[3] - b0[1])]; spec.oax = Math.atan2(tp[1] - grip[1], tp[0] - grip[0]) * 180 / Math.PI; }
+  let th, sc;
+  if (spec.axis != null || spec.len) {
+    const oax = (spec.oax ?? -90) * Math.PI / 180, u = [Math.cos(oax), Math.sin(oax)];
+    const reach = Math.max(...[[b0[0], b0[1]], [b0[2], b0[1]], [b0[0], b0[3]], [b0[2], b0[3]]].map(q => (q[0] - grip[0]) * u[0] + (q[1] - grip[1]) * u[1]));
+    sc = (c.axLen * (spec.len || 1)) / Math.max(1, reach); th = c.axis - (spec.oax ?? -90);
+  } else {
+    sc = (c.headH * (spec.size || 1.1)) / Math.max(b0[2] - b0[0], b0[3] - b0[1]); th = c.rot * (spec.follow ?? 1) + (spec.ang || 0);
+  }
+  if (spec.flipX) local = `<g transform="scale(-1,1)">${local}</g>`, grip = [-grip[0], grip[1]];
+  const svg = `<g transform="translate(${f1(c.G[0])},${f1(c.G[1])}) rotate(${f1(th)}) scale(${f1(sc)}) translate(${f1(-grip[0])},${f1(-grip[1])})">${local}</g>`;
+  return `<g class="cue" data-cue="${kind}" data-mode="prop" data-layer="front">${svg}</g>`;
+}
+module.exports = { CUE, SCENE, stage, hold, bbox, FLAT, LIBCUE };
 if (require.main === module) {
   // the cue table: every hero card has a cue and a mode, every cue has a drawer, and no two hero cards of a calling share one
   const T = require('./hero_cues.json'), HR = require('./hero_routes'), C = require('/home/claude/ostium/data/cards.json');
-  const bad = [], seen = {}, MODES = ['held', 'effect', 'ground', 'hang', 'weather'];
-  for (const id of Object.keys(HR.HERO)) { const t = T[id]; if (!t) { bad.push(`${id}: no cue`); continue; } if (!CUE[t.cue] && !SCENE[t.cue] && !LIBCUE[t.cue]) bad.push(`${id}: no drawer for ${t.cue}`); if (!MODES.includes(t.mode)) bad.push(`${id}: mode ${t.mode}`); if (SCENE[t.cue] && t.mode !== 'weather' && t.mode !== 'effect') bad.push(`${id}: scene cue ${t.cue} needs mode effect or weather`); const k = C[id].cls + '|' + t.cue; if (seen[k]) bad.push(`${id} and ${seen[k]} share the cue ${t.cue}`); seen[k] = id; }
+  const bad = [], seen = {}, MODES = ['held', 'effect', 'ground', 'hang', 'weather', 'prop', 'none'];
+  for (const id of Object.keys(HR.HERO)) { const t = T[id]; if (!t) { bad.push(`${id}: no cue`); continue; } if (!CUE[t.cue] && !SCENE[t.cue] && !LIBCUE[t.cue]) bad.push(`${id}: no drawer for ${t.cue}`); if (!MODES.includes(t.mode)) bad.push(`${id}: mode ${t.mode}`); if (SCENE[t.cue] && !['weather', 'effect', 'none'].includes(t.mode)) bad.push(`${id}: scene cue ${t.cue} needs mode effect or weather`); const k = C[id].cls + '|' + t.cue; if (seen[k]) bad.push(`${id} and ${seen[k]} share the cue ${t.cue}`); seen[k] = id; }
   require('./samples');   // registers the variety objects (objects6+) in the object library
   const ctx = { W: 1120, H: 612, act: [500, 300], hit: [800, 320], head: [420, 150], face: [440, 150], handN: [500, 300], handF: [380, 330], hip: [430, 380], floor: 580, occ: new Uint8Array(64 * 35), GW: 64, GH: 35, headH: 80, foreL: 120, FH: 480, course: 'fire', seed: 7 };
   for (const k of Object.keys(LIBCUE)) { try { stage(k, 'held', E.rng(1), ctx); } catch (e) { bad.push(`library cue ${k}: ${e.message}`); } }

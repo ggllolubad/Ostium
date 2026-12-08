@@ -227,7 +227,10 @@ function heroCard(card, id, o, ctx) {
   const KI = (r2, p, R, col, o2) => EF.isElement(course) ? EF.impact(r2, course, p, R * 0.8, { dir: (o2 && o2.splat && o2.splat.dir) || [1, 0] }) : K.impact(r2, p, R, col, o2);
   const pc = posesFor(cls).find(p => p.name === A.pose), P = pc.P, F = HS.FRAMES[A.frame];
   const fig = ctx.heroOf(card, course);
-  const h = K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { hide: P.hide });
+  // a name cue held in a hand (mode prop): the hand's own prop goes and the cue takes its place in the grip
+  const cueT0 = CUE_TABLE[id], propHand = cueT0 && cueT0.mode === 'prop' ? 'hand_' + (cueT0.hand || 'f') : null;
+  let h = K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { hide: P.hide }), propBones = [];
+  if (propHand) { propBones = Object.keys(h.J).filter(b => h.J[b].parent === propHand && b !== 'robe_front' && !(P.hide || []).includes(b)); if (cueT0.prop) propBones = [cueT0.prop].concat(propBones.filter(b => b !== cueT0.prop)); if (propBones.length && !cueT0.keep) h = K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { hide: (P.hide || []).concat(propBones) }); }
   const ref = P.weapon || P.hand || P.face;
   const refPt = (!ref || !h.J[ref[0]]) ? h.joint('hand_n') : ref[1] ? h.at(ref[0], ref[1]) : h.joint(ref[0]);
   const feet = ['foot_n', 'foot_f'].filter(n => h.J[n]).map(n => h.joint(n)).sort((a, b) => b[1] - a[1])[0];
@@ -408,8 +411,22 @@ function heroCard(card, id, o, ctx) {
     const SH = CP.shapesOf(cls, A.key), bbOf = bones => { let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9; for (const bn of bones) for (const poly of (SH.polys[bn] || [])) for (const q of poly) { if (!h.J[bn]) continue; const m = M(h.at(bn, q)); y0 = Math.min(y0, m[1]); y1 = Math.max(y1, m[1]); x0 = Math.min(x0, m[0]); x1 = Math.max(x1, m[0]); } return [x0, y0, x1, y1]; };
     const hb = bbOf(['head']), fb = bbOf(Object.keys(SH.polys).filter(bn => !(P.hide || []).includes(bn))), headH = hb[3] > hb[1] ? hb[3] - hb[1] : 60 * A.scale;
     const foreL = J('forearm_n') && handN ? len(sub(J('forearm_n'), handN)) : headH * 1.6, FH = fb[3] > fb[1] ? fb[3] - fb[1] : H * 0.8;
-    const st = CUES.stage(cueKind, cueT.mode, rng(seedOf(id) * 13 + 5), { W, H, act, hit: elemHits.length ? elemHits[0][0] : hit, head, face, handN, handF: J('hand_f'), hip, floor: fl, occ, GW, GH, frame: A.frame, headH, foreL: Math.max(foreL, headH * 1.2), FH, course, cls, seed: seedOf(id), holy: cls === 'vessel' });
-    body = body.slice(0, groundEnd) + st.back + body.slice(groundEnd) + st.front;
+    if (cueT.mode === 'prop') {
+      const hb = propHand, pb = propBones[0], deg = a => a * 180 / Math.PI, wrapD = a => ((a + 540) % 360) - 180;
+      const handC = () => { const ps = (SH.polys[hb] || []).flat(); if (!ps.length) return J(hb); const c0 = ps.reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]).map(v => v / ps.length); return M(h.at(hb, c0)); };
+      const G = pb ? M(h.at(pb, h.J[pb].pivot)) : handC();
+      let axis = 0, axLen = headH * 2;
+      if (pb && (SH.polys[pb] || []).length) { const pv = h.J[pb].pivot; let far = pv, fd = 0; for (const q of SH.polys[pb].flat()) { const d = Math.hypot(q[0] - pv[0], q[1] - pv[1]); if (d > fd) { fd = d; far = q; } } const tip = M(h.at(pb, far)); axis = deg(Math.atan2(tip[1] - G[1], tip[0] - G[0])); axLen = len(sub(tip, G)); }
+      const pv0 = h.J[hb].pivot, v = sub(M(h.at(hb, add(pv0, [100, 0]))), M(h.at(hb, pv0))), rotH = wrapD(deg(Math.atan2(v[1], v[0])) - (h.flip ? 180 : 0));
+      const held = CUES.hold(cueKind, rng(seedOf(id) * 13 + 5), { G, rot: rotH, axis, axLen, headH, seed: seedOf(id), holy: cls === 'vessel' }, cueT);
+      const hh = K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { only: [hb] });
+      if (G[0] < 20 || G[0] > W - 20 || G[1] < 20 || G[1] > H - 20) console.error(`CUE-OFFFRAME ${id} ${hb} ${G.map(Math.round)}`);
+      if (process.env.CUEG) body += `<circle cx="${G[0]}" cy="${G[1]}" r="10" fill="none" stroke="#f0f" stroke-width="5"/><circle cx="${J(hb)[0]}" cy="${J(hb)[1]}" r="10" fill="none" stroke="#0ff" stroke-width="5"/>`;
+      body += held + `<g class="cuehand"${F.shade ? ' filter="url(#hShade)"' : ''}>${K.place(hh.body, A0, A.at, A.scale)}</g>`;
+    }
+    const st = cueT.mode === 'prop' || cueT.mode === 'none' ? { back: '', front: '' } : CUES.stage(cueKind, cueT.mode, rng(seedOf(id) * 13 + 5), { W, H, act, hit: elemHits.length ? elemHits[0][0] : hit, head, face, handN, handF: J('hand_f'), hip, floor: fl, occ, GW, GH, frame: A.frame, headH, foreL: Math.max(foreL, headH * 1.2), FH, course, cls, seed: seedOf(id), holy: cls === 'vessel' });
+    if (!process.env.CUEDBG) body = body.slice(0, groundEnd) + st.back + body.slice(groundEnd) + st.front;
+    if (process.env.CUEDBG) { const dot = (q, col, t) => q ? `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="none" stroke="${col}" stroke-width="4"/><text x="${(q[0] + 12).toFixed(1)}" y="${(q[1] - 10).toFixed(1)}" font-size="26" fill="${col}" font-family="sans-serif">${t}</text>` : ''; body += dot(handN, '#ff3030', 'N') + dot(J('hand_f'), '#30a0ff', 'F') + dot(act, '#30ff60', 'A') + dot(face, '#ffff30', 'face'); }
   }
   return { course: c, defs: h.defs + SHADE, body, meta: { id, kind: 'hero', frame: A.frame, pose: A.pose, mech, sil: A.sil, room, cue: cueKind, elem: done && EF.isElement(course) ? course : undefined } };
 }

@@ -10,21 +10,24 @@
   "name": "Barbed Haft",
   "cue": "barbedwrap",
   "why": "Barbed Haft: the haft itself, wound with barbed wire (the wire coil alone read as Repel)",
-  "mode": "effect",
-  "label": "barbed wire wound round a weapon handle"
+  "mode": "prop",
+  "label": "barbed wire wound round a weapon handle",
+  "hand": "n",
+  "len": 1.0,
+  "oax": -90
  },
  "bw_barbed_shove": {
   "name": "Repel",
   "cue": "glanceblade",
   "why": "Repel: a blow turned aside (blown dust fitted no name)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a sword blade glancing off the door, with a curved deflection arc"
  },
  "bw_barbs_left_in": {
   "name": "Wrench",
   "cue": "pincers",
   "why": "Wrench: the barb wrenched out with pincers (flying barbs read as Vengeance)",
-  "mode": "held",
+  "mode": "none",
   "label": "pincers yanking a barbed spike out"
  },
  "bw_break_the_ice": {
@@ -59,21 +62,24 @@
   "name": "Rimed Mace",
   "cue": "rimefur",
   "why": "Rimed Mace: a thick fur of rime on the mace head, shown big",
-  "mode": "effect",
+  "mode": "none",
   "label": "a mace head furred thick with rime"
  },
  "bw_hook_and_drag": {
   "name": "Billhook",
   "cue": "billhook",
   "why": "Billhook: the hooked polearm blade",
-  "mode": "ground",
-  "label": "a hooked polearm blade"
+  "mode": "prop",
+  "label": "a hooked polearm blade",
+  "hand": "n",
+  "len": 1.1,
+  "oax": -90
  },
  "bw_mace_blow": {
   "name": "Mace Blow",
   "cue": "macehead",
   "why": "Mace Blow: a flanged mace head, big",
-  "mode": "effect",
+  "mode": "none",
   "label": "a big flanged mace head"
  },
  "bw_over_the_rim": {
@@ -94,8 +100,11 @@
   "name": "Rake",
   "cue": "rake",
   "why": "Rake: the tool of the name (the claw gouges read as welts, Penance)",
-  "mode": "ground",
-  "label": "a garden rake leaning on the wall"
+  "mode": "prop",
+  "label": "a garden rake leaning on the wall",
+  "hand": "n",
+  "len": 1.1,
+  "oax": -90
  },
  "bw_ring_the_helm": {
   "name": "Ring the Helm",
@@ -115,22 +124,25 @@
   "name": "Shatterguard",
   "cue": "shieldburst",
   "why": "Shatterguard: the guard itself shatters (the split shield read as Brittle)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a shield bursting into shards that fly outward"
  },
  "bw_shield_rim": {
   "name": "Shield Rim",
   "cue": "rimband",
   "why": "Shield Rim: an iron rim band throwing sparks",
-  "mode": "effect",
+  "mode": "none",
   "label": "an iron rim band throwing sparks"
  },
  "bw_spiked_boss": {
   "name": "Spiked Boss",
   "cue": "spikeboss",
   "why": "Spiked Boss: drawn as a shield, not a barrel lid (read as Stave In)",
-  "mode": "effect",
-  "label": "a round shield with one long spike in its centre"
+  "mode": "prop",
+  "label": "a round shield with one long spike in its centre",
+  "hand": "f",
+  "size": 2.6,
+  "follow": 0
  },
  "bw_the_door_swings": {
   "name": "Stave In",
@@ -157,14 +169,14 @@
   "name": "Vengeance",
   "cue": "bloodydagger",
   "why": "Vengeance: the blood repaid (the upright sword read as Last Stand or Penance)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a raised fist gripping a bloody dagger"
  },
  "bw_weight_of_the_door": {
   "name": "Battering Ram",
   "cue": "ramlog",
   "why": "Battering Ram: an iron-capped ram log driven ahead of the door (no beast head: no foes)",
-  "mode": "effect",
+  "mode": "none",
   "label": "an iron-capped ram log driven ahead of the door"
  },
  "bw_brace": {
@@ -192,7 +204,7 @@
   "name": "Interpose",
   "cue": "shelteredhelm",
   "why": "Interpose: the door put between the shot and what it shelters (no second figure: hero only)",
-  "mode": "effect",
+  "mode": "none",
   "label": "arrows stuck in the door, a dropped helm sheltered behind it"
  },
  "bw_still_here": {
@@ -220,7 +232,7 @@
   "name": "Answering Steel",
   "cue": "crossedblades",
   "why": "Answering Steel: steel met by steel",
-  "mode": "effect",
+  "mode": "none",
   "label": "two swords meeting edge to edge with a spark"
  },
  "du_arc_cut": {
@@ -241,14 +253,14 @@
   "name": "Blade Wheel",
   "cue": "wheel",
   "why": "Blade Wheel: a wheel ringed with blades",
-  "mode": "effect",
+  "mode": "none",
   "label": "a wheel ringed with blades"
  },
  "du_bled_pale": {
   "name": "Pallor",
   "cue": "lily",
   "why": "Pallor: readers tied the pale lily to Pallor",
-  "mode": "held",
+  "mode": "none",
   "label": "a white lily"
  },
  "du_carry_out_the_sentence": {
@@ -262,15 +274,17 @@
   "name": "Charged Point",
   "cue": "crackle",
   "why": "Charged Point: lightning crackling off a point",
-  "mode": "effect",
+  "mode": "none",
   "label": "lightning crackling off a point"
  },
  "du_close_the_measure": {
   "name": "Close the Measure",
   "cue": "dividers",
   "why": "Close the Measure: dividers (the folding rule clashed with Square Tip's set-square)",
-  "mode": "held",
-  "label": "a pair of measuring dividers closing"
+  "mode": "none",
+  "label": "a pair of measuring dividers closing",
+  "hand": "f",
+  "size": 1.5
  },
  "du_closing_whirl": {
   "name": "Closing Whirl",
@@ -290,8 +304,11 @@
   "name": "Bravado",
   "cue": "plumedhat",
   "why": "Bravado: swagger (the tipped bottle was weak)",
-  "mode": "effect",
-  "label": "a plumed hat tipped at a jaunty angle"
+  "mode": "prop",
+  "label": "a plumed hat tipped at a jaunty angle",
+  "hand": "f",
+  "size": 1.5,
+  "follow": 0.3
  },
  "du_echo_of_steel": {
   "name": "Reprise",
@@ -304,21 +321,23 @@
   "name": "Encore",
   "cue": "rose",
   "why": "Encore: a thrown rose",
-  "mode": "effect",
-  "label": "a thrown rose"
+  "mode": "prop",
+  "label": "a thrown rose",
+  "hand": "f",
+  "size": 1.6
  },
  "du_feather_cut": {
   "name": "Flourish",
   "cue": "flourish",
   "why": "Flourish: the flourish itself (the plumed hat now goes to Bravado)",
-  "mode": "effect",
+  "mode": "none",
   "label": "an elaborate curling flourish written in ink"
  },
  "du_first_touch": {
   "name": "First Touch",
   "cue": "firstblood",
   "why": "First Touch: the first touch scored (the glove read as a challenge, like Bout and En Garde)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a single drop of blood on a sword tip"
  },
  "du_follow_through": {
@@ -332,21 +351,24 @@
   "name": "Forked Blade",
   "cue": "forkedsword",
   "why": "Forked Blade: the fork in the blade (the lightning fork read as Two-Step)",
-  "mode": "effect",
-  "label": "a sword blade split into two prongs at the tip"
+  "mode": "prop",
+  "label": "a sword blade split into two prongs at the tip",
+  "hand": "n",
+  "len": 1.0,
+  "oax": -90
  },
  "du_foul_blood": {
   "name": "Foul Blood",
   "cue": "greenblood",
   "why": "Foul Blood: green-black blood drops",
-  "mode": "effect",
+  "mode": "none",
   "label": "green-black blood drops"
  },
  "du_haul_forward": {
   "name": "Haul Forward",
   "cue": "grapnel",
   "why": "Haul Forward: a grapnel hauled in (redrawn: the first read as antlers)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a grappling hook on a taut rope"
  },
  "du_heading_stroke": {
@@ -437,22 +459,28 @@
   "name": "Gore",
   "cue": "horn",
   "why": "Gore: what gores (the handprint read as a red crown)",
-  "mode": "ground",
+  "mode": "none",
   "label": "a bull's horn with a bloody tip"
  },
  "du_second_blade": {
   "name": "Main-Gauche",
   "cue": "dagger",
   "why": "Main-Gauche: the left-hand dagger",
-  "mode": "held",
-  "label": "a parrying dagger held in the left hand"
+  "mode": "prop",
+  "label": "a parrying dagger held in the left hand",
+  "hand": "f",
+  "len": 0.8,
+  "oax": -90
  },
  "du_second_intention": {
   "name": "Second Intention",
   "cue": "maskknife",
   "why": "Second Intention: the real aim behind the show (the chess knight was weak)",
-  "mode": "held",
-  "label": "a smiling mask held up, a knife hidden behind it"
+  "mode": "prop",
+  "label": "a smiling mask held up, a knife hidden behind it",
+  "hand": "f",
+  "size": 1.2,
+  "follow": 0
  },
  "du_second_stroke": {
   "name": "Hew",
@@ -479,7 +507,7 @@
   "name": "Slip",
   "cue": "cloak",
   "why": "Slip: an empty cloak left falling",
-  "mode": "effect",
+  "mode": "none",
   "label": "an empty cloak left falling"
  },
  "du_square_tip": {
@@ -514,7 +542,7 @@
   "name": "Supple Wrist",
   "cue": "willow",
   "why": "Supple Wrist: supple (the loop would now compete with Flourish)",
-  "mode": "held",
+  "mode": "none",
   "label": "a willow switch bending without breaking"
  },
  "du_two_step": {
@@ -542,29 +570,38 @@
   "name": "Ink Bolt",
   "cue": "inkbolt",
   "why": "Ink Bolt: the ink and the bolt (the quill pulled it to Ink Dart)",
-  "mode": "held",
-  "label": "an inkpot with a bolt of ink leaping out of it"
+  "mode": "prop",
+  "label": "an inkpot with a bolt of ink leaping out of it",
+  "hand": "n",
+  "size": 0.8,
+  "follow": 0.5
  },
  "el_ink_dart": {
   "name": "Ink Dart",
   "cue": "dart",
   "why": "Ink Dart: a feathered dart",
-  "mode": "effect",
+  "mode": "none",
   "label": "a feathered dart"
  },
  "el_sigil_flick": {
   "name": "Sigil Flick",
   "cue": "sigilslip",
   "why": "Sigil Flick: a sigil slip flicked off the fingertips, spinning (the action)",
-  "mode": "effect",
-  "label": "a small card marked with a sigil, flicked spinning off the fingertips"
+  "mode": "prop",
+  "label": "a small card marked with a sigil, flicked spinning off the fingertips",
+  "hand": "n",
+  "size": 1.2,
+  "follow": 0.5
  },
  "el_spectrum_bolt": {
   "name": "Refraction",
   "cue": "prism",
   "why": "Refraction: a prism",
-  "mode": "held",
-  "label": "a prism"
+  "mode": "prop",
+  "label": "a prism",
+  "hand": "n",
+  "size": 1.3,
+  "follow": 0.5
  },
  "el_heavy_pour": {
   "name": "Deluge",
@@ -577,14 +614,17 @@
   "name": "Full Measure",
   "cue": "brimjug",
   "why": "Full Measure: brim-full (the jug alone read as Pour Out)",
-  "mode": "held",
-  "label": "a jug filled exactly to the brim"
+  "mode": "prop",
+  "label": "a jug filled exactly to the brim",
+  "hand": "n",
+  "size": 1.0,
+  "follow": 1
  },
  "el_pour_out": {
   "name": "Pour Out",
   "cue": "tippedpot",
   "why": "Pour Out: tipped and pouring (drawn as a pot this time)",
-  "mode": "ground",
+  "mode": "none",
   "label": "a pot tipped over, spilling out"
  },
  "el_weight_of_the_vessel": {
@@ -605,15 +645,21 @@
   "name": "Hair Trigger",
   "cue": "crossbow",
   "why": "Hair Trigger: the trigger",
-  "mode": "held",
-  "label": "a cocked crossbow whose trigger is a single hair"
+  "mode": "prop",
+  "label": "a cocked crossbow whose trigger is a single hair",
+  "hand": "n",
+  "size": 1.6,
+  "follow": 1
  },
  "el_split_nib": {
   "name": "Split Nib",
   "cue": "nib",
   "why": "Split Nib: a split pen nib, big",
-  "mode": "held",
-  "label": "a big pen nib split down the middle"
+  "mode": "prop",
+  "label": "a big pen nib split down the middle",
+  "hand": "n",
+  "size": 1.2,
+  "follow": 1
  },
  "el_strike_across": {
   "name": "Strike Across",
@@ -640,7 +686,7 @@
   "name": "Backlash",
   "cue": "rebound",
   "why": "Backlash has no object to draw: the effect is the cue, the cast bouncing off and coming back at the caster",
-  "mode": "effect",
+  "mode": "none",
   "label": "a cast bouncing off and flying back at the caster"
  },
  "el_full_ring": {
@@ -654,8 +700,11 @@
   "name": "Siphon",
   "cue": "siphon",
   "why": "Siphon: a siphon tube from a jar",
-  "mode": "held",
-  "label": "a siphon tube drawing liquid out of a jar"
+  "mode": "prop",
+  "label": "a siphon tube drawing liquid out of a jar",
+  "hand": "n",
+  "size": 1.0,
+  "follow": 0.5
  },
  "el_weight_and_measure": {
   "name": "Assay",
@@ -668,22 +717,28 @@
   "name": "Prism Lance",
   "cue": "lance",
   "why": "Prism Lance: a lance with its pennon",
-  "mode": "effect",
+  "mode": "none",
   "label": "a lance with its pennon"
  },
  "el_ring_turn": {
   "name": "Corona",
   "cue": "crown",
   "why": "Corona: a crown",
-  "mode": "held",
-  "label": "a crown"
+  "mode": "prop",
+  "label": "a crown",
+  "hand": "n",
+  "size": 1.1,
+  "follow": 0.5
  },
  "el_blotting_sand": {
   "name": "Blotting Sand",
   "cue": "shaker",
   "why": "Blotting Sand: a sand shaker",
-  "mode": "held",
-  "label": "a sand shaker"
+  "mode": "prop",
+  "label": "a sand shaker",
+  "hand": "n",
+  "size": 0.9,
+  "follow": 1
  },
  "el_steady_nerves": {
   "name": "Steady Nerves",
@@ -710,22 +765,35 @@
   "name": "Chaser",
   "cue": "chaser",
   "why": "Chaser: the small drink after the drink (the bottle read as Overarm Throw)",
-  "mode": "held",
-  "label": "a tankard and a small shot glass after it"
+  "mode": "prop",
+  "label": "a tankard and a small shot glass after it",
+  "hand": "f",
+  "size": 1.0,
+  "follow": 1
  },
  "al_overarm_throw": {
   "name": "Overarm Throw",
   "cue": "claypot",
   "why": "Overarm Throw: the throw itself (read as Alkahest)",
-  "mode": "effect",
-  "label": "a clay pot hurled in a high arc overhead"
+  "mode": "prop",
+  "label": "a clay pot hurled in a high arc overhead",
+  "hand": "f",
+  "size": 1.1,
+  "follow": 1,
+  "grip": [
+   0.5,
+   0.55
+  ]
  },
  "al_powder_charge": {
   "name": "Powder Charge",
   "cue": "bomb",
   "why": "Powder Charge: a round bomb with a lit fuse",
-  "mode": "effect",
-  "label": "a round bomb with a lit fuse"
+  "mode": "prop",
+  "label": "a round bomb with a lit fuse",
+  "hand": "f",
+  "size": 0.8,
+  "follow": 1
  },
  "al_black_bile": {
   "name": "Black Bile",
@@ -745,15 +813,21 @@
   "name": "Bezoar",
   "cue": "stone",
   "why": "Bezoar: a bezoar stone",
-  "mode": "held",
-  "label": "a bezoar stone"
+  "mode": "prop",
+  "label": "a bezoar stone",
+  "hand": "f",
+  "size": 0.6,
+  "follow": 1
  },
  "al_lance_the_boil": {
   "name": "Lance the Boil",
   "cue": "lancet",
   "why": "Lance the Boil: a lancet",
-  "mode": "held",
-  "label": "a lancet"
+  "mode": "prop",
+  "label": "a lancet",
+  "hand": "f",
+  "size": 1.3,
+  "follow": 1
  },
  "al_transmute": {
   "name": "Transmute",
@@ -773,7 +847,7 @@
   "name": "Hitch",
   "cue": "hitchknot",
   "why": "Hitch: the knot of the name (the snapped pendulum was weak)",
-  "mode": "held",
+  "mode": "none",
   "label": "a thread tied in a hitch knot"
  },
  "or_pendulum": {
@@ -794,29 +868,35 @@
   "name": "Void Lance",
   "cue": "lance",
   "why": "Void Lance: a lance",
-  "mode": "effect",
+  "mode": "none",
   "label": "a lance"
  },
  "or_time_shear": {
   "name": "Time Shear",
-  "cue": "shearsclock",
+  "cue": "shears",
   "why": "Time Shear: time cut (the shears alone read as Severed Thread)",
-  "mode": "effect",
-  "label": "shears cutting a clock face in half"
+  "mode": "prop",
+  "label": "shears cutting a clock face in half",
+  "hand": "n",
+  "size": 1.3,
+  "follow": 1
  },
  "or_severance": {
   "name": "Severance",
   "cue": "brokenchain",
   "why": "Severance: a bond parted",
-  "mode": "effect",
+  "mode": "none",
   "label": "a chain with one link snapped"
  },
  "or_pull_the_thread": {
   "name": "Unravel",
   "cue": "yarn",
   "why": "Unravel: a ball of yarn unravelling",
-  "mode": "held",
-  "label": "a ball of yarn unravelling"
+  "mode": "prop",
+  "label": "a ball of yarn unravelling",
+  "hand": "n",
+  "size": 0.9,
+  "follow": 0.5
  },
  "or_red_harvest": {
   "name": "Red Harvest",
@@ -836,7 +916,7 @@
   "name": "Cast Lots",
   "cue": "dice",
   "why": "Cast Lots: dice cast",
-  "mode": "effect",
+  "mode": "none",
   "label": "dice cast"
  },
  "or_foretold_ruin": {
@@ -857,7 +937,7 @@
   "name": "Rebuke",
   "cue": "raisedhand",
   "why": "Rebuke: the gesture of rebuke (the falling stars read as Portent)",
-  "mode": "effect",
+  "mode": "none",
   "label": "a raised open hand, palm out, saying stop"
  },
  "or_void_glimpse": {
@@ -885,8 +965,11 @@
   "name": "Stop Time",
   "cue": "frozenwatch",
   "why": "Stop Time: time stopped (a clock face is Time Shear's now)",
-  "mode": "held",
-  "label": "a pocket watch frozen in a block of ice"
+  "mode": "prop",
+  "label": "a pocket watch frozen in a block of ice",
+  "hand": "n",
+  "size": 0.8,
+  "follow": 0.5
  },
  "or_repetition": {
   "name": "Repetition",
@@ -906,8 +989,11 @@
   "name": "Seen Coming",
   "cue": "spyglass",
   "why": "Seen Coming: a spyglass",
-  "mode": "held",
-  "label": "a spyglass"
+  "mode": "prop",
+  "label": "a spyglass",
+  "hand": "n",
+  "size": 1.5,
+  "follow": 1
  },
  "or_drawn_veil": {
   "name": "Drawn Veil",
@@ -920,14 +1006,14 @@
   "name": "Quicken",
   "cue": "hourglass",
   "why": "Quicken: time running fast (read as Time Shear)",
-  "mode": "held",
+  "mode": "none",
   "label": "an hourglass with its sand pouring fast"
  },
  "blood_for_blood": {
   "name": "Feud",
   "cue": "crossedknives",
   "why": "Feud: two bone knives crossed",
-  "mode": "effect",
+  "mode": "none",
   "label": "two bone knives crossed"
  },
  "blood_moon": {
@@ -941,8 +1027,11 @@
   "name": "Drink Deep",
   "cue": "goblet",
   "why": "Drink Deep: a goblet",
-  "mode": "held",
-  "label": "a goblet"
+  "mode": "prop",
+  "label": "a goblet",
+  "hand": "f",
+  "size": 1.4,
+  "follow": 1
  },
  "knock_at_the_door": {
   "name": "Knock",
@@ -962,7 +1051,7 @@
   "name": "Pin the Poppet",
   "cue": "poppet",
   "why": "Pin the Poppet: a straw poppet with a pin through it",
-  "mode": "held",
+  "mode": "none",
   "label": "a straw poppet with a pin through it"
  },
  "spite": {
@@ -983,15 +1072,21 @@
   "name": "Canker",
   "cue": "rottenapple",
   "why": "Canker: a rotten apple",
-  "mode": "held",
-  "label": "a rotten apple"
+  "mode": "prop",
+  "label": "a rotten apple",
+  "hand": "f",
+  "size": 0.8,
+  "follow": 0.3
  },
  "rotting_word": {
   "name": "Rotting Word",
   "cue": "scroll",
   "why": "Rotting Word: a rotting scroll",
-  "mode": "held",
-  "label": "a rotting scroll"
+  "mode": "prop",
+  "label": "a rotting scroll",
+  "hand": "n",
+  "size": 1.1,
+  "follow": 0.5
  },
  "hasten_the_end": {
   "name": "Coffin Nail",
@@ -1011,8 +1106,11 @@
   "name": "Drain",
   "cue": "cup",
   "why": "Drain: a cup filling",
-  "mode": "held",
-  "label": "a cup filling from a trickle"
+  "mode": "prop",
+  "label": "a cup filling from a trickle",
+  "hand": "n",
+  "size": 0.9,
+  "follow": 0.5
  },
  "glass_splinters": {
   "name": "Glass Splinters",
@@ -1025,7 +1123,7 @@
   "name": "Recoil",
   "cue": "mirror",
   "why": "Recoil: a cracked mirror",
-  "mode": "held",
+  "mode": "none",
   "label": "a cracked mirror"
  },
  "salt_the_threshold": {
@@ -1060,7 +1158,11 @@
   "name": "Crosier",
   "cue": "crosier",
   "why": "Crosier: a crosier",
-  "mode": "held",
-  "label": "a crosier"
+  "mode": "none",
+  "label": "a crosier",
+  "hand": "n",
+  "size": 3.0,
+  "follow": 0,
+  "keep": true
  }
 }
