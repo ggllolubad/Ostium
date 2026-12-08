@@ -164,7 +164,7 @@ function face(f, pts, m, o = {}) {
   const d = o.smooth ? sm(pts) : pd(pts), lum = o.lum ?? 0.7, D = defs(f); note(f, pts); colour(f, m.base);
   const col = lum > 0.75 ? mix(m.mid, m.lit, (lum - 0.75) * 3) : lum > 0.4 ? mix(m.sh, m.mid, (lum - 0.4) / 0.35) : mix(m.deep, m.sh, lum / 0.4);
   const gid = uid(f, 'g'), b = E.bbox(pts);
-  f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f1(b[0])}" y1="${f1(b[1])}" x2="${f1(b[2])}" y2="${f1(b[3])}"><stop offset="0" stop-color="${mix(col, m.lit, 0.25)}"/><stop offset="0.55" stop-color="${col}"/><stop offset="0.56" stop-color="${mix(col, m.sh, 0.3)}"/><stop offset="1" stop-color="${mix(col, m.sh, 0.55)}"/></linearGradient>`);
+  f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f1(b[0])}" y1="${f1(b[1])}" x2="${f1(b[2])}" y2="${f1(b[3])}"><stop offset="0" stop-color="${mix(col, m.lit, 0.25)}"/><stop offset="0.5" stop-color="${col}"/><stop offset="1" stop-color="${mix(col, m.sh, 0.4)}"/></linearGradient>`);
   let g = `<path d="${d}" fill="url(#${gid})"/>`;
   if (lum < 0.55) g += `<path d="${d}" fill="${D.hatch}" opacity="${f1((0.6 - lum) * m.hatch * 1.6 * 100) / 100}"/>`;
   g += grainOver(f, d, pts, m.grain);

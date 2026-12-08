@@ -25,11 +25,11 @@ function bell(o = {}) {
   for (const [x0, x1] of OPEN) {
     const xc = (x0 + x1) / 2, hw = (x1 - x0) / 2, top = []; for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12; top.push([xc - Math.cos(a) * hw, OY1 - 0.35 + Math.sin(a) * 0.35, ZB]); }
     const outline = [[x0, OY0, ZB], ...top, [x1, OY0, ZB]];
-    raw(`<path d="${C.pp(outline)}" fill="#1c2630"/>`);
+    raw(`<path d="${C.pp(outline)}" fill="#10161e"/>`);
     // the night through the louvres: a cold sky, a few stars, then the slats across it, each tilted down to shed rain
     for (let k = 0; k < 6; k++) { const q = P(xc + (R() - 0.5) * hw * 1.6, OY0 + 0.3 + R() * 1.3, ZB + 2); raw(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.6" fill="#c8d0d8" opacity="0.6"/>`); }
-    C.through(outline, () => { for (let y = OY0 + 0.08; y < OY1; y += 0.17) { const a = [x0 - 0.05, y, ZB + 0.05], b = [x1 + 0.05, y, ZB + 0.05], c = [x1 + 0.05, y - 0.1, ZB - 0.06], d = [x0 - 0.05, y - 0.1, ZB - 0.06];
-      raw(C.cel([a, b, c, d].map(p => P(...p)), { Z: ZB, fill: mx('#5a4632', '#000', R() * 0.2), band: 3 })); raw(`<path d="${C.pp([a, b])}" stroke="${mx('#8a7458', '#c8d0d8', 0.3)}" stroke-width="2.2" opacity="0.6"/>`); } });
+    C.through(outline, () => { for (let y = OY0 + 0.08; y < OY1; y += 0.2) { const a = [x0 - 0.05, y, ZB + 0.05], b = [x1 + 0.05, y, ZB + 0.05], c = [x1 + 0.05, y - 0.07, ZB - 0.06], d = [x0 - 0.05, y - 0.07, ZB - 0.06];
+      raw(C.cel([a, b, c, d].map(p => P(...p)), { Z: ZB, fill: mx('#3e3022', '#000', R() * 0.2), band: 3 })); raw(`<path d="${C.pp([a, b])}" stroke="${mx('#8a7458', '#c8d0d8', 0.3)}" stroke-width="2.2" opacity="0.6"/>`); } });
     // the reveal: the wall's thickness on the inner side of each jamb, and the sill
     raw(C.cel([[x0, OY0, ZB], [x0, OY0, ZB - 0.28], [x0, OY1 - 0.35, ZB - 0.28], [x0, OY1 - 0.35, ZB]].map(p => P(...p)), { Z: ZB, fill: xc < 0 ? '#3e3830' : '#7a7062', band: 3 }));
     raw(C.cel([[x1, OY0, ZB], [x1, OY0, ZB - 0.28], [x1, OY1 - 0.35, ZB - 0.28], [x1, OY1 - 0.35, ZB]].map(p => P(...p)), { Z: ZB, fill: '#3a342c', band: 3 }));
@@ -40,11 +40,9 @@ function bell(o = {}) {
   // ---- the bell frame: two side timbers running back, each on its post, carrying the headstock's bearings
   for (const sx of [-1, 1]) {
     const x0 = sx < 0 ? -0.95 : 0.73, x1 = x0 + 0.22;
-    C.timber(x0 + 0.03, x1 - 0.03, 0.2, 2.12, ZF + 0.05, ZF + 0.27, '#563c26');   // the post
-    C.timber(x0, x1, 2.12, 2.32, ZF - 0.25, ZF + 0.45, '#634630');                // the side timber, end on
-    // the bearing: an iron block bolted on the timber's top, the gudgeon resting in it
-    const a = [x0 + 0.04, 2.32, ZF - 0.02], b = [x1 - 0.04, 2.32, ZF - 0.02], c = [x1 - 0.06, 2.37, ZF - 0.02], d = [x0 + 0.06, 2.37, ZF - 0.02];
-    raw(C.cel([a, b, c, d].map(p => P(...p)), { Z: ZF, fill: '#3e3f44', band: 3 }));
+    C.timber(x0 + 0.03, x1 - 0.03, 0.2, 2.1, ZF + 0.05, ZF + 0.27, '#563c26');   // the post
+    C.timber(x0, x1, 2.1, 2.3, ZF - 0.06, ZF + 0.5, '#634630');                // the side timber, end on
+    void x1;
   }
   // the bell's shadow on the wall (cast by the key from the upper left: down and to the right)
   C.castWall([[BX - 0.36, 1.58, ZF], [BX + 0.36, 1.58, ZF], [BX - 0.14, 2.28, ZF], [BX + 0.14, 2.28, ZF], [BX - 0.66, 2.37, ZF], [BX + 0.66, 2.37, ZF]], ZB - 0.01, { op: 0.5, hop: 0.5 });
@@ -59,7 +57,7 @@ function bell(o = {}) {
     SO.slab(f, F(hs), [10, -9], oak, { frontLum: 0.8, frontO: { over: () => { let s = ''; for (let k = 0; k < 4; k++) { const a = F([q(-0.6, 0.05 - k * 0.035)])[0], b = F([q(0.6, 0.05 - k * 0.035 + 0.008)])[0]; s += `<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="#2a1a0e" stroke-width="${SO.w(1.6)}" opacity="0.55"/>`; } return s; } } });
     for (const sx of [-1, 1]) SO.tube(f, F, [q(sx * 0.6, 0), q(sx * 0.84, 0)], SO.w(11), iron, { straight: true, cap: 'butt' });
     // the stay lever at the right end, and the rope tied through its eye
-    SO.tube(f, F, [q(0.46, -0.03), q(0.6, -0.24)], SO.w(8), iron, { straight: true });
+    SO.tube(f, F, [q(0.46, -0.03), q(0.6, -0.24)], SO.w(8), iron, { straight: true }); SO.slab(f, F([q(0.41, 0.03), q(0.51, 0.03), q(0.51, -0.06), q(0.41, -0.06)]), [3, -3], iron, { frontLum: 0.55 }); SO.rivet(f, F([q(0.43, 0.0)])[0], SO.w(3), iron); SO.rivet(f, F([q(0.49, -0.03)])[0], SO.w(3), iron);
     // the bell: crown, shoulder, waist, sound bow, lip (local y down for the lathe: crown at the headstock's foot)
     const L = (x, y) => [x * u, y * u];   // lathe frame: x right, y down from the axis
     const prof = [[0.12, 0.11], [0.2, 0.13], [0.255, 0.2], [0.268, 0.32], [0.28, 0.46], [0.31, 0.58], [0.36, 0.68], [0.395, 0.745], [0.4, 0.775]].map(([r, y]) => L(r, y));
@@ -90,8 +88,12 @@ function bell(o = {}) {
     // the lip worn bright where the clapper has struck it for centuries
     { const pts = []; for (let k = 0; k <= 10; k++) { const th = Math.PI * (0.15 + 0.7 * k / 10); pts.push(L(0.392 * Math.cos(th), 0.775 + 0.392 * Math.abs(t) * Math.sin(th))); } f.raw(`<path d="${SO.sm(F(pts), false)}" stroke="#f0d8a0" stroke-width="${SO.w(2.4)}" fill="none" opacity="0.75"/>`); }
   }, { fig: { wobble: 0.8 } });
+  // the bearings: an iron cap strap over each gudgeon, bolted down into the side timber either side of it
+  for (const sx of [-1, 1]) C.prop(BX + sx * 0.83, HY, ZF - 0.02, (f, m, u) => { const iron = SO.MAT.darkIron(), L = (x, y) => [x * u, -y * u];
+    SO.face(f, [L(-0.07, -0.06), L(-0.045, -0.06), L(-0.045, 0.01), L(-0.03, 0.035), L(0.03, 0.035), L(0.045, 0.01), L(0.045, -0.06), L(0.07, -0.06), L(0.07, -0.045), L(0.06, -0.045), L(0.06, 0.02), L(0.035, 0.05), L(-0.035, 0.05), L(-0.06, 0.02), L(-0.06, -0.045), L(-0.07, -0.045)], iron, { lum: 0.6 });
+    SO.rivet(f, L(-0.055, -0.052), SO.w(3.4), iron); SO.rivet(f, L(0.055, -0.052), SO.w(3.4), iron); });
   // the rope from the stay's eye down out of the frame, taut as it is pulled
-  { const lx = 0.6 * Math.cos(swing) - 0.24 * Math.sin(swing), ly = -(0.6 * Math.sin(swing) + 0.24 * Math.cos(swing)), a = P(BX + lx, HY + ly, ZF), bb = P(BX + lx + 0.02, 0.6, ZF);
+  { const lx = 0.6 * Math.cos(swing) - 0.24 * Math.sin(swing), ly = -(0.6 * Math.sin(swing) + 0.24 * Math.cos(swing)), a = P(BX + lx, HY + ly, ZF), bb = P(BX + lx - 0.18, 0.2, ZF - 0.5);
     raw(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${bb[0].toFixed(1)} ${bb[1].toFixed(1)}" stroke="${INK}" stroke-width="10"/><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${bb[0].toFixed(1)} ${bb[1].toFixed(1)}" stroke="#a08a60" stroke-width="6"/><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${bb[0].toFixed(1)} ${bb[1].toFixed(1)}" stroke="#5a4628" stroke-width="6" stroke-dasharray="2 5" opacity="0.7"/><path d="M${(a[0] - 2).toFixed(1)} ${a[1].toFixed(1)} L${(bb[0] - 2).toFixed(1)} ${bb[1].toFixed(1)}" stroke="#d8c8a0" stroke-width="1.8" opacity="0.6"/>`); }
   // dust and old mortar shaken off the rail by the swing, falling straight down in the moonlight
   C.layer('fx');
@@ -128,7 +130,7 @@ function flameColumn(r, base, wd, h, col, o = {}) {
     body += `<path d="${E.smooth(tongue(b, w, hh, lean), true, 1)}" fill="${col.body}" stroke="${col.dark}" stroke-width="5" stroke-linejoin="round"/>`;
     core += `<path d="${E.smooth(tongue([b[0] + w * 0.04, b[1] - 4], w * 0.45, hh * 0.6, lean * 0.6), true, 1)}" fill="${col.core}"/>`; }
   let s = `<g>${body}${core}</g>`;
-  for (let i = 0; i < 22; i++) { const q = [base[0] + (r() - 0.5) * wd * 1.6 + drift * h * 0.6, base[1] - h * (0.5 + r() * 0.8)]; s += `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)} l${(1 + r() * 3).toFixed(1)} ${(-4 - r() * 6).toFixed(1)}" stroke="${r() < 0.6 ? col.core : '#2a2020'}" stroke-width="${(2.4 + r() * 2).toFixed(1)}" stroke-linecap="round"/>`; }
+  for (let i = 0; i < (o.embers ?? 22); i++) { const q = [base[0] + (r() - 0.5) * wd * 1.6 + drift * h * 0.6, base[1] - h * (0.5 + r() * 0.8)]; s += `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)} l${(1 + r() * 3).toFixed(1)} ${(-4 - r() * 6).toFixed(1)}" stroke="${col.core}" stroke-width="${(2.4 + r() * 2).toFixed(1)}" stroke-linecap="round"/>`; }
   return s;
 }
 
@@ -171,10 +173,13 @@ function reservoir(course = 'fire', o = {}) {
     for (const x of [-0.1, 0.04, 0.12]) { const p = b.front(x / 0.17, 0.165 * u, -0.1 * u); f.raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${(p[1] + SO.w(4)).toFixed(1)}" rx="${SO.w(6)}" ry="${SO.w(3)}" fill="#5e8a6e" opacity="0.55"/>`); }
   });
   // the stopper set down on the top beside it, a turned brass plug
-  C.prop(X - 0.3, Y, Z, (f, m, u) => {
+  C.prop(X - 0.36, Y, Z - 0.05, (f, m, u) => {
     const br = SO.MAT.brass(), L = (x, y) => [x * u, -y * u];
-    SO.lathe(f, p => p, [[0.03, 0.06], [0.05, 0.055], [0.052, 0.035], [0.04, 0.03], [0.042, 0.0]].map(([rr, y]) => L(rr, y)), { mat: br, t: 0.24, top: 'flat' });
+    SO.lathe(f, p => p, [[0.06, 0.075], [0.086, 0.068], [0.088, 0.045], [0.068, 0.038], [0.07, 0.0]].map(([rr, y]) => L(rr, y)), { mat: br, t: 0.24, top: 'flat' });   // sized to the mouth it came out of
   });
+  // the course's own light on the vessel: from above, on the shoulder, the neck and the lip
+  C.prop(X, Y, Z, (f, m, u) => { const L = (x, y) => [x * u, -y * u], lc = course === 'fire' ? '#ffb050' : '#f4f0d0';
+    for (const [rr, y, w2, op] of [[0.084, 0.41, 5, 0.9], [0.13, 0.335, 7, 0.55], [0.158, 0.29, 6, 0.35]]) { const pts = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * (1.05 + 0.9 * i / 16); pts.push(L(rr * Math.cos(a), y - rr * 0.2 * Math.sin(a))); } SO.line(f, pts, w2, lc, { op }); } });
   // the course out of the mouth
   C.layer('fx');
   const mouth = P(X, Y + 0.43, Z), k = K(Z);
@@ -182,14 +187,21 @@ function reservoir(course = 'fire', o = {}) {
     // soot blackening the wall above, the column of flame roaring up out of the mouth, its glow on wall and top
     C.raw(C.soot((s2, t2) => [X - 0.6 + s2, Y + 0.5 + t2, ZB - 0.01], 0, 1.2, 0, 2.0, { op: 0.4 }));
     C.pool(X, Y + 0.6, ZB - 0.05, 0.9, 0.8, '#ff9a40', 0.35); C.pool(X, Y + 0.02, Z, 0.5, 0.12, '#ff9a40', 0.3);
-    raw(flameColumn(r, [mouth[0], mouth[1] + 4], k * 0.16, k * 0.42, col, { n: 6 }));
+    raw(flameColumn(r, [mouth[0], mouth[1] + 2], k * 0.13, k * 0.42, col, { n: 6 }));
+    C.pool(X, Y + 0.5, ZB - 0.05, 1.3, 1.0, '#ff9a40', 0.28);
+    // the mouth's front lip in front of the flame's foot: the fire comes up out of the opening
+    { let lip = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * i / 16; lip.push(P(X + Math.cos(a) * 0.08, Y + 0.415, Z - Math.sin(a) * 0.08)); } raw(`<path d="${E.smooth(lip, false, 1)}" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${E.smooth(lip, false, 1)}" stroke="#e8c070" stroke-width="5" fill="none" stroke-linecap="round"/>`); }
   } else {
     // the bolt climbing out of the mouth to the top of the frame, branching; its scar burnt into the boards round the foot
     const top = [mouth[0] + 40, -20], pts = EF.jag(r, mouth, top, 9, 40);
-    // its scar burnt into the boards round the foot: branching black strokes radiating along the top, flattened by it
-    { let sc2 = ''; for (let i = 0; i < 9; i++) { let a = Math.PI * (0.05 + r() * 0.9) * (r() < 0.5 ? 1 : -1) + (r() < 0.5 ? 0 : Math.PI), q = [X + Math.cos(a) * 0.17, Z + Math.sin(a) * 0.12]; const pts2 = [P(q[0], Y + 0.001, q[1])];
-        for (let j = 0; j < 5; j++) { a += (r() - 0.5) * 0.9; q = [q[0] + Math.cos(a) * 0.05, q[1] + Math.sin(a) * 0.04]; pts2.push(P(q[0], Y + 0.001, q[1])); if (r() < 0.35) { const b2 = [q[0] + Math.cos(a + 0.8) * 0.05, q[1] + Math.sin(a + 0.8) * 0.04]; sc2 += `<path d="M${pts2[pts2.length - 1].map(v => v.toFixed(1)).join(' ')} L${P(b2[0], Y + 0.001, b2[1]).map(v => v.toFixed(1)).join(' ')}" stroke="#0e0a06" stroke-width="3" stroke-linecap="round"/>`; } }
-        sc2 += `<path d="${E.smooth(pts2, false, 0.5)}" stroke="#0e0a06" stroke-width="${(6 - i * 0.3).toFixed(1)}" fill="none" stroke-linecap="round" opacity="0.85"/>`; } C.layer('mid'); raw(sc2); C.layer('fx'); }
+    // its burn on the boards round the foot: a blackened scorch, then short forked tracks burnt into the grain
+    { const sp = []; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, rr = 0.27 * (0.75 + r() * 0.35); sp.push(P(X + Math.cos(a) * rr, Y + 0.001, Z + Math.sin(a) * rr * 0.7)); }
+      let sc2 = '';
+      for (let i = 0; i < 7; i++) { let a = i / 7 * Math.PI * 2 + r() * 0.4, q = [X + Math.cos(a) * 0.18, Z + Math.sin(a) * 0.13]; const pts2 = [P(q[0], Y + 0.001, q[1])];
+        for (let j = 0; j < 3; j++) { a += (r() - 0.5) * 0.6; q = [q[0] + Math.cos(a) * 0.05, q[1] + Math.sin(a) * 0.035]; pts2.push(P(q[0], Y + 0.001, q[1])); }
+        sc2 += 'M' + pts2.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L') + ' '; }
+      C.layer('back'); raw(`<path d="${E.smooth(sp, true, 0.7)}" fill="#120c08" opacity="0.5"/><path d="${sc2}" stroke="#0e0a06" stroke-width="4" fill="none" stroke-linejoin="miter"/>`); C.layer('fx'); }
+    C.pool(X, Y + 0.45, Z, 0.25, 0.18, '#faf4d8', 0.5);
     raw(EF.bolt(r, pts, 30, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] - 170, pts[3][1] - 80], 5, 26), 16, col) + EF.bolt(r, EF.jag(r, pts[5], [pts[5][0] + 160, pts[5][1] - 40], 5, 24), 14, col));
     // small arcs jumping from the rim down to the lifting rings, the charge running over the brass
     for (const sx of [-1, 1]) { const a2 = P(X + sx * 0.07, Y + 0.42, Z), b2 = P(X + sx * 0.2, Y + 0.27, Z); raw(EF.bolt(r, EF.jag(r, a2, b2, 4, 14), 7, col)); }
@@ -233,15 +245,15 @@ function bandage(o = {}) {
     for (let i = 1; i < 8; i += 2) f.line([rim[i], [rim[i][0] + SO.w(2), rim[i][1] + hang * 0.8]], 1.8, '#8a7e68', { op: 0.6 });
     f.flat(ellP([rim[5][0], rim[5][1] + hang * 0.5], 0.025 * u, 0.02 * u), '#8a3a2e', { op: 0.5 });
   });
-  // the roll: lying on its side, its axis running back to the right; the near end shows the wound layers
+  // the roll: lying on its side, its axis running left and right; the end toward the middle of the picture shows its wound layers
   C.layer('mid');
-  C.castFloor([[-0.32, Y, Z - 0.02], [-0.12, Y, Z + 0.05], [-0.32, Y + 0.12, Z - 0.02], [-0.12, Y + 0.12, Z + 0.05]], Y, { op: 0.35, Z });
+  C.castFloor([[-0.36, Y, Z], [-0.2, Y, Z], [-0.36, Y + 0.12, Z], [-0.2, Y + 0.12, Z]], Y, { op: 0.35, Z });
   C.prop(-0.25, Y, Z, (f, m, u) => { const lin = '#ddd2bc', L = (x, y) => [x * u, -y * u];
-    const e0 = L(-0.03, 0.06), e1 = L(0.12, 0.075), rx = 0.035 * u, ry = 0.06 * u;
+    const e0 = L(0.05, 0.06), e1 = L(-0.1, 0.06), rx = 0.03 * u, ry = 0.06 * u;
     // the body: from the near end back to the far end, lit along the top, shaded underneath
-    const body = [[e0[0], e0[1] - ry], [e1[0], e1[1] - ry], [e1[0] + rx * 0.4, e1[1]], [e1[0], e1[1] + ry], [e0[0], e0[1] + ry]];
+    const body = [[e0[0], e0[1] - ry], [e1[0], e1[1] - ry], [e1[0] - rx * 0.4, e1[1]], [e1[0], e1[1] + ry], [e0[0], e0[1] + ry]];
     part(f, body, lin, { tex: 'weave' + f.o.seed, texOp: 0.35, shade: 0.5 });
-    for (let k = 1; k < 4; k++) f.line([[e0[0] + k * 0.035 * u, e0[1] - ry * 0.96 + k * 1.5], [e0[0] + k * 0.035 * u + 3, e0[1] + ry * 0.96 + k * 1.5]], 1.2, '#9a8e78', { op: 0.6 });
+    for (let k = 1; k < 4; k++) f.line([[e0[0] - k * 0.035 * u, e0[1] - ry * 0.96], [e0[0] - k * 0.035 * u - 3, e0[1] + ry * 0.96]], 1.2, '#9a8e78', { op: 0.6 });
     // the near end: the wound layers as a spiral, the core a dark hole, a brown ring of old blood soaked through the edge
     part(f, ellP(e0, rx, ry, 0, 28), mix(lin, '#fff8e8', 0.25), { shade: 0.3, cast: false });
     let sp = []; for (let k = 0; k <= 60; k++) { const a = k / 60 * Math.PI * 2 * 4, rr = 0.25 + 0.75 * k / 60; sp.push([e0[0] + Math.cos(a) * rx * rr, e0[1] + Math.sin(a) * ry * rr]); } f.line(sp, 1.3, '#8a7e68', { op: 0.8 });
@@ -261,12 +273,13 @@ function bandage(o = {}) {
       st += `<path d="${E.smooth(pts2, true, 0.8)}" fill="#8a1e14" opacity="0.7" stroke="#4a0e08" stroke-width="2.4"/>`; }
     for (const [t0, t1, dz] of [[0.2, 0.45, 0.012], [0.5, 0.72, -0.015]]) { const a = at(t0), b = at(t1); const p0 = P(a[0], Y + 0.006, a[1] + dz), p1 = P(b[0], Y + 0.006, b[1] - dz); st += `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q${((p0[0] + p1[0]) / 2).toFixed(1)} ${((p0[1] + p1[1]) / 2 + 4).toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" stroke="#6a140c" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>`; }
     raw(`<clipPath id="${cid}"><path d="${E.smooth(rb, true, 0.4)}"/></clipPath><g clip-path="url(#${cid})">${st}<path d="${E.smooth(rb, true, 0.4)}" fill="${C.hatchA(Z)}" opacity="0.15"/></g>`); }
-  // the shears, lying open on the top to the left
-  C.prop(-0.62, Y, Z - 0.1, (f, m, u) => { const iron = SO.MAT.iron(), L = (x, y) => [x * u, -y * u];
-    SO.face(f, [L(-0.02, 0.004), L(0.2, 0.012), L(0.21, 0.018), L(0.0, 0.016)], iron, { lum: 0.8 });
-    SO.face(f, [L(-0.01, 0.006), L(0.17, -0.03), L(0.18, -0.022), L(0.0, 0.016)], iron, { lum: 0.6 });
-    SO.tube(f, q => q, [L(-0.02, 0.01), L(-0.08, 0.03), L(-0.1, 0.0), L(-0.06, -0.02), L(-0.02, 0.0)], SO.w(4), iron);
-  });
+  // the shears, lying open on the top to the left: two blades crossed at their rivet, a bow at each grip
+  { const T = (x, z) => P(x, Y + 0.004, z), pv = [-0.02, Z + 0.1], st = (pts) => `<path d="${C.p2(pts)}" fill="#7a7c80" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>`;
+    raw(st([T(pv[0] - 0.01, pv[1] + 0.01), T(pv[0] + 0.2, pv[1] + 0.05), T(pv[0] + 0.21, pv[1] + 0.035), T(pv[0] + 0.01, pv[1] - 0.008)]) + `<path d="M${T(pv[0], pv[1] + 0.006).join(' ')} L${T(pv[0] + 0.19, pv[1] + 0.045).join(' ')}" stroke="#d8dade" stroke-width="2" opacity="0.8"/>`);
+    raw(st([T(pv[0] - 0.01, pv[1] - 0.01), T(pv[0] + 0.19, pv[1] - 0.07), T(pv[0] + 0.2, pv[1] - 0.055), T(pv[0] + 0.01, pv[1] + 0.008)]));
+    for (const [dx, dz] of [[-0.11, 0.05], [-0.11, -0.05]]) { const c = [pv[0] + dx, pv[1] + dz], ring = []; for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; ring.push(T(c[0] + Math.cos(a) * 0.04, c[1] + Math.sin(a) * 0.025)); }
+      raw(`<path d="M${T(pv[0], pv[1]).join(' ')} L${T(c[0] + 0.035, c[1]).join(' ')}" stroke="${INK}" stroke-width="10"/><path d="M${T(pv[0], pv[1]).join(' ')} L${T(c[0] + 0.035, c[1]).join(' ')}" stroke="#6a6c70" stroke-width="5"/><path d="${E.smooth(ring, true, 1)}" fill="none" stroke="${INK}" stroke-width="10"/><path d="${E.smooth(ring, true, 1)}" fill="none" stroke="#6a6c70" stroke-width="5"/>`); }
+    const c = T(pv[0], pv[1]); raw(`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="6" fill="${INK}"/><circle cx="${(c[0] - 1).toFixed(1)}" cy="${(c[1] - 1).toFixed(1)}" r="3.4" fill="#b8bab8"/>`); }
   C.edges('#080605', { l: 110, r: 110, t: 30 });
   return C.svg();
 }
@@ -310,7 +323,7 @@ function greathelm(o = {}) {
     f.raw(`<ellipse cx="${b.front(-0.55, 0.14 * u, -0.13 * u)[0].toFixed(1)}" cy="${b.front(-0.55, 0.14 * u, -0.13 * u)[1].toFixed(1)}" rx="${SO.w(14)}" ry="${SO.w(9)}" fill="#2a2a2e" opacity="0.5"/>`);
     SO.line(f, [b.front(-0.78, 0.14 * u, -0.16 * u), b.front(-0.3, 0.14 * u, -0.11 * u)], 1.8, '#e8eae8', { op: 0.7 });
     // the rim notched where it met the gorget, rust in the notches, and blood dark on the rim's front
-    SO.line(f, [b.front(-0.5, 0.145 * u, 0), b.front(0.4, 0.145 * u, 0)], 4.5, '#4a0c08', { op: 0.85 });
+    SO.line(f, Array.from({ length: 11 }, (_, i) => b.front(-0.6 + i * 0.1, 0.145 * u, -0.004 * u)), 4.5, '#4a0c08', { op: 0.85 });
   });
   C.edges('#080605', { l: 110, r: 110, t: 40 });
   return C.svg();
@@ -320,14 +333,14 @@ function greathelm(o = {}) {
 // A clean hole the void has taken out of a face that looks at us (Z): irregular but smooth-rimmed, nothing behind it.
 // The eye is above it, so the cut's lower face shows inside the rim in the material's own colour (cut), and its rim
 // is inked; a faint violet in the dark.
-function voidHole(C, cx, cy, Z, rw, rh, cut, seed = 7) {
+function voidHole(C, cx, cy, Z, rw, rh, cut, seed = 7, thin = false) {
   const r = rngOf(seed), { P, K } = C, ph = [r() * 6, r() * 6, r() * 6], pts = [];
   for (let i = 0; i < 44; i++) { const a = i / 44 * Math.PI * 2 + (r() - 0.5) * 0.05, m = 1 + 0.22 * Math.sin(2 * a + ph[0]) + 0.14 * Math.sin(3 * a + ph[1]) + 0.08 * Math.sin(5 * a + ph[2]) + (r() - 0.5) * 0.06; pts.push(P(cx + Math.cos(a) * rw * m, cy + Math.sin(a) * rh * m, Z)); }
   const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + ' Z', id = C.id('vh'), k = K(Z), dep = k * 0.03;
   // inside: the cut's lower face in the material's colour (lit from above, fibres or filings along it), then nothing
   let g = `<path d="${d}" fill="${cut}"/>`;
-  for (let i = 0; i < 6; i++) g += `<path d="M${(P(cx - rw, cy - rh, Z)[0]).toFixed(1)} ${(P(cx, cy, Z)[1] + (i - 2) * dep * 0.3).toFixed(1)} l${(k * rw * 2).toFixed(1)} 0" stroke="${mix(cut, INK, 0.5)}" stroke-width="2" opacity="0.6"/>`;
-  g += `<path d="${d}" transform="translate(${(dep * 0.1).toFixed(1)},${(-dep * 0.35).toFixed(1)})" fill="#050307"/>`;
+  if (!thin) for (let i = 0; i < 6; i++) g += `<path d="M${(P(cx - rw, cy - rh, Z)[0]).toFixed(1)} ${(P(cx, cy, Z)[1] + (i - 2) * dep * 0.3).toFixed(1)} l${(k * rw * 2).toFixed(1)} 0" stroke="${mix(cut, INK, 0.5)}" stroke-width="2" opacity="0.6"/>`;
+  g += `<path d="${d}" transform="translate(${(dep * 0.1).toFixed(1)},${(-dep * (thin ? 0.12 : 0.35)).toFixed(1)})" fill="#050307"/>`;
   // splinters and hairline cracks running out from the rim into the face round it
   let sp = ''; for (let i = 0; i < 7; i++) { const q = pts[Math.floor(r() * pts.length)], a = Math.atan2(q[1] - P(cx, cy, Z)[1], q[0] - P(cx, cy, Z)[0]) + (r() - 0.5) * 0.6, l = k * (0.02 + r() * 0.05); sp += `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)} l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}" stroke="${INK}" stroke-width="${(1.5 + r() * 2).toFixed(1)}" stroke-linecap="round"/>`; }
   return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${g}</g><path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${sp}`;
@@ -380,7 +393,7 @@ function dial(o = {}) {
     SO.line(f, ellP([0, 0], R0 * 0.95 * u, R0 * 0.95 * u, 0, 40).slice(23, 33), 3, '#fff0c0', { op: 0.6 });
   });
   // the void's bite where IIII was: clean through the brass and the boards, nothing behind it
-  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fx'); raw(voidHole(C, cx + Math.cos(a) * R0 * 0.71, cy - Math.sin(a) * R0 * 0.71, Z - 0.013, 0.042, 0.038, '#a8843e', 9)); }
+  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fx'); raw(voidHole(C, cx + Math.cos(a) * R0 * 0.71, cy - Math.sin(a) * R0 * 0.71, Z - 0.013, 0.042, 0.038, '#e0c070', 9, true)); }
   C.edges('#060408', { l: 130, r: 130, t: 40 });
   return C.svg();
 }
@@ -403,10 +416,10 @@ function cutpurse(o = {}) {
     + `<ellipse cx="${P(gc[0] - 0.03, Y, gc[1])[0].toFixed(1)}" cy="${P(gc[0] - 0.03, Y, gc[1])[1].toFixed(1)}" rx="${(K(Z) * 0.07).toFixed(1)}" ry="${(K(Z) * 0.025).toFixed(1)}" fill="#08050c"/>`
     + [0, 1, 2].map(i => { const q = P(gc[0] - 0.03, Y + 0.013, gc[1]); return `<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${(K(Z) * (0.08 + i * 0.022)).toFixed(1)}" ry="${(K(Z) * (0.028 + i * 0.008)).toFixed(1)}" fill="none" stroke="#5e4a72" stroke-width="2" opacity="${(0.7 - i * 0.2).toFixed(2)}"/>`; }).join('') + `</g><path d="${E.smooth(inner, true, 1)}" fill="none" stroke="${INK}" stroke-width="3.4"/>`);
   // coins: a trail from the purse's slit to the glass; those over the glass half sunk (only their upper part showing)
-  const coin = (x, z, tilt, sunk) => { const c = P(x, Y + 0.004, z), k = K(z), rx = k * 0.022, ry = k * 0.022 * (0.35 + tilt);
+  const coin = (x, z, tilt, sunk) => { const c = P(x, Y + 0.004, z), k = K(z), rx = k * 0.022, ry = k * 0.022 * (0.2 + tilt);
     if (sunk) return `<path d="M${(c[0] - rx).toFixed(1)} ${c[1].toFixed(1)} A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${(c[0] + rx).toFixed(1)} ${c[1].toFixed(1)} Z" fill="#a8862e" stroke="${INK}" stroke-width="2.4"/>`;
     return `<ellipse cx="${(c[0] + 2).toFixed(1)}" cy="${(c[1] + 3).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#0a0604" opacity="0.5"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#b8963e" stroke="${INK}" stroke-width="2.6"/><ellipse cx="${(c[0] - 1).toFixed(1)}" cy="${(c[1] - 1).toFixed(1)}" rx="${(rx * 0.62).toFixed(1)}" ry="${(ry * 0.62).toFixed(1)}" fill="none" stroke="#7a5e1e" stroke-width="1.6"/><path d="M${(c[0] - rx * 0.7).toFixed(1)} ${(c[1] - ry * 0.4).toFixed(1)} A${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${(c[0] + rx * 0.2).toFixed(1)} ${(c[1] - ry * 0.9).toFixed(1)}" stroke="#f4e0a0" stroke-width="2" fill="none"/>`; };
-  let coins = ''; for (const [x, z, t, sk] of [[-0.02, Z - 0.02, 0.1, 0], [0.03, Z - 0.06, 0.05, 0], [0.06, Z + 0.0, 0.3, 0], [0.1, Z - 0.08, 0.08, 0], [0.15, Z - 0.03, 0.05, 1], [0.2, Z - 0.07, 0.05, 1], [-0.1, Z - 0.1, 0.12, 0]]) coins += coin(x, z, t, sk);
+  let coins = ''; for (const [x, z, t, sk] of [[-0.09, Z + 0.0, 0.25, 0], [-0.05, Z - 0.02, 0.0, 0], [-0.01, Z - 0.05, 0.02, 0], [0.04, Z - 0.03, 0.0, 0], [0.08, Z - 0.06, 0.03, 0], [0.18, Z - 0.04, 0.0, 1], [0.23, Z - 0.02, 0.0, 1]]) coins += coin(x, z, t, sk);
   raw(coins);
   // the purse: soft leather, gathered at the neck with a drawstring, slit along its belly; it slumps where it lies
   C.layer('mid');
@@ -420,8 +433,8 @@ function cutpurse(o = {}) {
     // fold creases, a seam stitched up its side, the slit gaping with the dark inside and a coin at its lip
     for (const [a, b] of [[L(-0.08, 0.1), L(-0.05, 0.03)], [L(0.0, 0.12), L(0.02, 0.05)], [L(0.07, 0.1), L(0.06, 0.04)]]) f.line([a, b], 2, mix(lea, '#0a0604', 0.6), { op: 0.7 });
     f.stitches([L(0.12, 0.03), L(0.11, 0.08), L(0.06, 0.115)], '#c8b088', 1.6);
-    f.flat([L(-0.1, 0.035), L(-0.02, 0.05), L(0.07, 0.04), L(-0.01, 0.065)], '#0e0806');
-    f.line([L(-0.1, 0.033), L(-0.02, 0.048), L(0.07, 0.038)], 1.8, '#c89868', { op: 0.8 });
+    f.flat([L(0.06, 0.015), L(0.1, 0.03), L(0.125, 0.06), L(0.113, 0.068), L(0.09, 0.045), L(0.07, 0.03)], '#0e0806');   // the slit, along its lower side toward the coins
+    f.line([L(0.06, 0.012), L(0.1, 0.027), L(0.127, 0.058)], 1.6, '#c89868', { op: 0.8 });
   });
   C.edges('#060408', { l: 110, r: 110, t: 30 });
   return C.svg();
@@ -436,12 +449,17 @@ function beakMask(o = {}) {
   // the mortar behind, left: a stone bowl with its pestle leaning in it
   C.prop(-0.42, Y, 2.4, (f, m, u) => { const st = SO.mat('#7a766c', 'matte', { lit: '#b0aa9c' }), L = (x, y) => [x * u, -y * u];
     SO.lathe(f, q => q, [[0.09, 0.1], [0.085, 0.07], [0.07, 0.02], [0.075, 0.0]].map(([rr, y]) => L(rr, y)), { mat: st, t: 0.3, top: 'open', lip: 0.012 * u, inside: '#2a261e', fill: { d: 0.03 * u, k: 0.9, col: '#5a6236', hi: '#8a9060' } });
-    SO.tube(f, q => q, [L(0.0, 0.07), L(0.08, 0.2)], SO.w(14), SO.mat('#8a8476', 'matte'), { straight: true });
+    // the pestle standing in the bowl: drawn only above the bowl's near rim (its foot is down in the herbs)
+    { const rimY = -0.1 * u + 0.09 * u * 0.3, cid = SO.clipTo(f, SO.pd([[-0.3 * u, -0.4 * u], [0.3 * u, -0.4 * u], [0.3 * u, rimY - SO.w(2)], ...Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12; return [0.078 * u * Math.cos(a), -0.1 * u + 0.078 * u * 0.3 * Math.sin(a)]; }), [-0.3 * u, rimY - SO.w(2)]]));
+      f.raw(`<g ${cid}>`); SO.tube(f, q => q, [L(0.01, 0.06), L(0.08, 0.21)], SO.w(14), SO.mat('#8a8476', 'matte'), { straight: true }); f.raw('</g>'); }
   });
   // herbs strewn from the beak's tip across the top: crumbled lavender heads, cloves, dry leaves
   const tip = [0.36, Z - 0.06];
-  let hb = ''; for (let i = 0; i < 40; i++) { const x = tip[0] - 0.02 + r() * 0.2, z = tip[1] - 0.1 + r() * 0.14, q = P(x, Y + 0.003, z), k = K(z), c = ['#6a5a7a', '#5a6236', '#7a6a3a', '#3e2a1a'][i % 4], sz = k * (0.006 + r() * 0.008);
-    hb += i % 4 === 3 ? `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)} l${(sz * 2).toFixed(1)} ${(-sz).toFixed(1)}" stroke="${c}" stroke-width="${(sz * 0.8).toFixed(1)}" stroke-linecap="round"/>` : `<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${(sz * 1.3).toFixed(1)}" ry="${(sz * 0.6).toFixed(1)}" fill="${c}" stroke="${INK}" stroke-width="1.2"/>`; }
+  let hb = ''; for (let i = 0; i < 46; i++) { const x = tip[0] - 0.02 + Math.pow(r(), 1.4) * 0.22, z = tip[1] - 0.08 + r() * 0.12, q = P(x, Y + 0.002, z), k = K(z), sz = k * (0.005 + r() * 0.007), kind = i % 5, ang = r() * Math.PI;
+    if (kind === 0) hb += `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)} l${(Math.cos(ang) * sz * 3).toFixed(1)} ${(Math.sin(ang) * sz * 0.8).toFixed(1)}" stroke="#5a4a2a" stroke-width="2" stroke-linecap="round"/>`;   // a stalk
+    else if (kind === 1) { const pts = [0, 1, 2, 3, 4].map(j => [q[0] + Math.cos(ang + j * 1.25) * sz * (0.8 + r() * 0.8) * 1.6, q[1] + Math.sin(ang + j * 1.25) * sz * (0.8 + r()) * 0.5]); hb += `<path d="M${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')} Z" fill="${['#5a6236', '#6a6a3a', '#4e5a30'][i % 3]}" stroke="${INK}" stroke-width="1.4"/>`; }   // a torn leaf bit
+    else if (kind === 2) for (let j = 0; j < 4; j++) hb += `<circle cx="${(q[0] + j * sz * 0.9).toFixed(1)}" cy="${(q[1] - j * sz * 0.15).toFixed(1)}" r="${(sz * 0.45).toFixed(1)}" fill="#6a5a7a" stroke="${INK}" stroke-width="1"/>`;   // a lavender head
+    else hb += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(sz * 0.35).toFixed(1)}" fill="#7a6a4a" opacity="0.8"/>`; }   // dust
   raw(hb);
   C.castFloor([[-0.2, Y, Z], [0.34, Y, Z - 0.05], [-0.2, Y + 0.18, Z], [0.0, Y + 0.18, Z]], Y, { op: 0.35, Z });
   // the mask: the hood (a rounded leather cap) on the left, the long curved beak off to the right
@@ -461,8 +479,8 @@ function beakMask(o = {}) {
     { const c = L(0.06, 0.13), rr = 0.034 * u; f.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="${(rr + SO.w(5)).toFixed(1)}" fill="${INK}"/>`); SO.lathe(f, q => q.map(z => [z[0] + c[0], z[1] + c[1]]), [[rr * 1.15, -SO.w(4)], [rr * 1.2, 0]], { mat: br, t: 0.9, top: 'flat', noInk: true });
       f.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="${(rr * 0.8).toFixed(1)}" fill="#2a3a30" stroke="${INK}" stroke-width="${SO.w(2.4)}"/><path d="M${(c[0] - rr * 0.5).toFixed(1)} ${(c[1] - rr * 0.15).toFixed(1)} L${(c[0] + rr * 0.1).toFixed(1)} ${(c[1] - rr * 0.6).toFixed(1)}" stroke="#d8e8d0" stroke-width="${SO.w(3)}" stroke-linecap="round" opacity="0.8"/>`); }
     // the straps, buckled, lying loose off the back of the hood
-    SO.tube(f, q => q, [L(-0.12, 0.12), L(-0.2, 0.08), L(-0.24, 0.02), L(-0.22, 0.0)], SO.w(9), SO.mat('#4a3020', 'matte'));
-    SO.face(f, [L(-0.215, 0.06), L(-0.185, 0.06), L(-0.185, 0.035), L(-0.215, 0.035)], br, { lum: 0.7 });
+    SO.tube(f, q => q, [L(-0.13, 0.03), L(-0.17, 0.006), L(-0.24, 0.004), L(-0.31, 0.006)], SO.w(9), SO.mat('#4a3020', 'matte'));   // the strap, fallen flat on the table
+    { const c = L(-0.25, 0.006); f.raw(`<rect x="${(c[0] - SO.w(9)).toFixed(1)}" y="${(c[1] - SO.w(8)).toFixed(1)}" width="${SO.w(18)}" height="${SO.w(16)}" rx="${SO.w(3)}" fill="none" stroke="${INK}" stroke-width="${SO.w(7)}"/><rect x="${(c[0] - SO.w(9)).toFixed(1)}" y="${(c[1] - SO.w(8)).toFixed(1)}" width="${SO.w(18)}" height="${SO.w(16)}" rx="${SO.w(3)}" fill="none" stroke="#c8a050" stroke-width="${SO.w(3)}"/><path d="M${c[0].toFixed(1)} ${(c[1] - SO.w(7)).toFixed(1)} L${(c[0] + SO.w(3)).toFixed(1)} ${(c[1] + SO.w(7)).toFixed(1)}" stroke="#c8a050" stroke-width="${SO.w(2.4)}"/>`); }
   });
   C.edges('#080605', { l: 110, r: 110, t: 30 });
   return C.svg();
@@ -493,18 +511,18 @@ function chalkStep(o = {}) {
     let out = `<path d="${st}" stroke="#e8e4d8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>`;
     if (strike) { const a = P(x0 - 0.01, y0 + h * 0.45, Z - 0.002), b = P(x + 0.0, y0 + h * 0.6, Z - 0.002); out += `<path d="M${a.join(' ')} L${b.join(' ')}" stroke="#e8e4d8" stroke-width="5" opacity="0.85" stroke-linecap="round"/>`; }
     return out; };
-  raw(chalk(-0.4, 0.15, 'ODO', true) + chalk(-0.17, 0.15, 'WALTER', true) + chalk(0.2, 0.15, 'AGNES', false) + chalk(-0.42, 0.05, 'HUGH', true) + chalk(-0.12, 0.05, 'ISOLDE', false) + chalk(0.24, 0.05, 'BRA', false));
+  raw(chalk(-0.4, 0.15, 'ODO', true) + chalk(-0.17, 0.15, 'WALTER', true) + chalk(0.2, 0.15, 'AGNES', false) + chalk(-0.42, 0.05, 'HUGH', true) + chalk(-0.12, 0.05, 'ISOLDE', false) + chalk(0.24, 0.05, 'EDMU', false));
   // the newest name, half written, chalk dust fallen below it on the tread of the step beneath (the floor)
   // the chalk stub on the tread, its dust
   C.prop(0.06, RH, Z + 0.08, (f, m, u) => { const L = (x, y) => [x * u, -y * u]; part(f, [L(-0.035, 0.0), L(0.03, 0.004), L(0.034, 0.018), L(-0.03, 0.016)], '#ece8dc', { shade: 0.35, inkW: 1.2 }); f.flat(ellP(L(-0.04, 0.002), 0.03 * u, 0.006 * u), '#d8d4c8', { op: 0.5 }); });
   // a candle end burning at the right on the tread, its wax run onto the stone, its light on the riser above
   const cx2 = 0.34, cz = Z + 0.12;
-  C.pool(cx2, RH + 0.15, Z + TD, 0.6, 0.4, '#ffb060', 0.3); C.pool(cx2 - 0.1, 0.12, Z - 0.01, 0.5, 0.25, '#ffb060', 0.25);
+  C.pool(cx2, RH + 0.15, Z + TD, 0.6, 0.4, '#ffb060', 0.3); C.layer('fx'); C.pool(cx2 - 0.05, 0.13, Z - 0.01, 0.45, 0.22, '#ffb060', 0.3); C.layer('mid');
   C.prop(cx2, RH, cz, (f, m, u) => { const L = (x, y) => [x * u, -y * u], wax = SO.MAT.tallow();
     SO.lathe(f, q => q, [[0.03, 0.11], [0.032, 0.08], [0.034, 0.0]].map(([rr, y]) => L(rr, y)), { mat: wax, t: 0.3, top: 'open', lip: 0.006 * u, inside: '#8a7a58', fill: { d: 0.005 * u, k: 0.9, col: '#f4e6c0' } });
     f.flat([L(-0.07, 0.0), L(0.07, 0.0), L(0.05, 0.008), L(-0.05, 0.009)], '#d6c49a'); f.line([L(0.0, 0.11), L(0.003, 0.128)], 2.4, INK);
   });
-  C.layer('fx'); { const b2 = P(cx2 + 0.003, RH + 0.125, cz); raw(flameColumn(r, b2, K(cz) * 0.025, K(cz) * 0.08, EF.COL.fire, { n: 2, drift: 0.05 })); }
+  C.layer('fx'); { const b2 = P(cx2 + 0.003, RH + 0.125, cz); raw(flameColumn(r, b2, K(cz) * 0.025, K(cz) * 0.08, EF.COL.fire, { n: 2, drift: 0.05, embers: 0 })); }
   C.edges('#080605', { l: 120, r: 120, t: 40 });
   return C.svg();
 }
@@ -519,7 +537,7 @@ function silence(o = {}) {
   C.flags(-2.4, 2.4, 1.2, 2.6, '#3e3a32', { size: 0.4, cracks: 2 });
   chest(C, -0.6, 0.6, 0, 0.6, Z, { bands: [0.1] });
   // the void: a hollow eaten in the front boards beside the hasp, spreading out from under the lock's plate
-  raw(voidHole(C, 0.17, 0.24, Z - 0.006, 0.13, 0.1, '#8a6a46', 12));
+  raw(voidHole(C, 0.2, 0.34, Z - 0.006, 0.12, 0.09, '#8a6a46', 12));
   // the hasp: an iron strap hinged on the lid's edge, hanging down over the staple, the padlock through the staple
   C.layer('mid');
   C.prop(0, 0.56, Z - 0.03, (f, m, u) => { const iron = SO.MAT.darkIron(), L = (x, y) => [x * u, -y * u];
@@ -549,32 +567,33 @@ function silence(o = {}) {
 function shards(o = {}) {
   const C = table({ seed: 131, FL: 2200, HZ: -40, EYE: 1.3, wallCol: '#4a443c' });
   const { P, K, raw, R, Y } = C, r = rngOf(131), Z = 2.0;
-  const shard = (pts3, refl) => { const q = pts3.map(p => P(...p)), cid = C.id('sh');
-    return `<path d="${C.p2(q)}" fill="#5a5650" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><clipPath id="${cid}"><path d="${C.p2(q)}"/></clipPath><g clip-path="url(#${cid})">${refl(q)}</g><path d="${C.p2(q)}" fill="none" stroke="#e0e4e8" stroke-width="2.4" opacity="0.65" transform="translate(-2,-2)"/>`; };
-  // a candle at the right of the bench, behind the pieces (it lights them; a mirror facing us cannot show it)
+  // a mirror's glass seen face on shows what is in front of it: here only dim room tones, darker below, and a soft
+  // band where the light from the right glances off it; nothing in it tilts with the glass
+  const shard = (pts3, lit) => { const q = pts3.map(p => P(...p)), cid = C.id('sh'), b = E.bbox(q);
+    let g = `<rect x="${b[0].toFixed(1)}" y="${b[1].toFixed(1)}" width="${(b[2] - b[0]).toFixed(1)}" height="${(b[3] - b[1]).toFixed(1)}" fill="url(#${cid}g)"/>`;
+    g += `<path d="M${(b[0] + (b[2] - b[0]) * 0.55).toFixed(1)} ${b[1].toFixed(1)} L${(b[0] + (b[2] - b[0]) * 0.8).toFixed(1)} ${b[1].toFixed(1)} L${(b[0] + (b[2] - b[0]) * 0.45).toFixed(1)} ${b[3].toFixed(1)} L${(b[0] + (b[2] - b[0]) * 0.25).toFixed(1)} ${b[3].toFixed(1)} Z" fill="#eef0f4" opacity="0.35"/>`;
+    return `<defs><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a4a6ae"/><stop offset="0.6" stop-color="#6a6c74"/><stop offset="1" stop-color="#3a3a42"/></linearGradient><clipPath id="${cid}"><path d="${C.p2(q)}"/></clipPath></defs>`
+      + `<path d="${C.p2(q)}" fill="#3a383e" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${cid})">${g}<path d="${C.p2(q)}" fill="none" stroke="#d8dce2" stroke-width="7" opacity="0.5"/></g><path d="${C.p2(q)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`
+      + `<path d="M${q[lit[0]].join(' ')} L${q[lit[1]].join(' ')}" stroke="#f0d8a0" stroke-width="3" opacity="0.85"/>`; };
+  // the splits in the top each stands in
+  for (const [x0, x1, z] of [[-0.24, 0.0, Z], [-0.04, 0.22, Z + 0.07]]) raw(`<path d="M${P(x0, Y + 0.001, z).join(' ')} L${P(x1, Y + 0.001, z + 0.004).join(' ')}" stroke="#0a0604" stroke-width="5" stroke-linecap="round"/>`);
+  // a candle at the right of the bench, behind the pieces: it lights their right-hand edges
   const CX = 0.42, CZ = Z + 0.15;
   C.prop(CX, Y, CZ, (f, m, u) => { const L = (x, y) => [x * u, -y * u]; SO.lathe(f, q => q, [[0.022, 0.16], [0.024, 0.1], [0.025, 0.0]].map(([rr, y]) => L(rr, y)), { mat: SO.MAT.tallow(), t: 0.25, top: 'open', lip: 0.005 * u, inside: '#8a7a58', fill: { d: 0.004 * u, k: 0.9, col: '#f4e6c0' } }); f.line([L(0, 0.16), L(0.002, 0.175)], 2.4, INK); });
   C.pool(CX, Y + 0.3, 3.0, 0.7, 0.6, '#ffb060', 0.22);
-  // the hex scratched into the top: a ring of short cuts and a crossed line
-  { const pts = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; pts.push(P(0.02 + Math.cos(a) * 0.17, Y + 0.001, Z - 0.12 + Math.sin(a) * 0.06)); } raw(`<path d="${C.p2(pts)}" fill="none" stroke="#2a1a10" stroke-width="3" stroke-dasharray="14 6"/><path d="M${P(-0.12, Y, Z - 0.12).join(' ')} L${P(0.16, Y, Z - 0.12).join(' ')}" stroke="#2a1a10" stroke-width="3"/>`); }
-  // the split in the top they stand in
-  raw(`<path d="M${P(-0.3, Y + 0.001, Z).join(' ')} L${P(0.3, Y + 0.001, Z + 0.01).join(' ')}" stroke="#0a0604" stroke-width="6"/>`);
-  C.castFloor([[-0.1, Y, Z], [0.12, Y, Z], [-0.25, Y + 0.32, Z], [0.24, Y + 0.3, Z]], Y, { op: 0.3, Z });
+  // the hex scratched into the top before them: a ring of short cuts and a line across it
+  { let sc = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, p0 = P(Math.cos(a) * 0.15, Y + 0.001, Z - 0.14 + Math.sin(a) * 0.055), p1 = P(Math.cos(a) * 0.19, Y + 0.001, Z - 0.14 + Math.sin(a) * 0.07); sc += `M${p0.join(' ')} L${p1.join(' ')} `; }
+    raw(`<path d="${sc}" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/><path d="${sc}" stroke="#a07a50" stroke-width="1.6" stroke-linecap="round" transform="translate(-1,-1)"/>`); }
+  C.castFloor([[-0.2, Y, Z], [0.16, Y, Z + 0.07], [-0.15, Y + 0.32, Z], [0.1, Y + 0.32, Z + 0.07]], Y, { op: 0.3, Z });
   C.layer('mid');
-  // each shard's reflection: the wall's stones tipped at an angle, a pale band where the light falls, violet in its depth
-  const refl = (ang, shift) => q => { const cx = (q[0][0] + q[1][0] + q[2][0]) / 3, cy = (q[0][1] + q[1][1] + q[2][1]) / 3, T = `transform="rotate(${ang} ${cx.toFixed(1)} ${cy.toFixed(1)})"`;
-    // silvered glass shows the room: the wall's stones and mortar seen askew in it, a little lighter than the room
-    let s2 = `<rect x="${(cx - 300).toFixed(1)}" y="${(cy - 300).toFixed(1)}" width="600" height="600" fill="#46423e" ${T}/>`;
-    for (let k = -8; k <= 8; k++) { s2 += `<rect x="${(cx - 300).toFixed(1)}" y="${(cy + k * 46 + shift).toFixed(1)}" width="600" height="4" fill="#1e1c1a" opacity="0.6" ${T}/>`; for (let j = -6; j <= 6; j++) s2 += `<rect x="${(cx + j * 90 + (k % 2) * 45 + ((j * 7 + k * 3) % 5) * 9).toFixed(1)}" y="${(cy + k * 46 + shift).toFixed(1)}" width="4" height="46" fill="#1e1c1a" opacity="0.6" ${T}/>`; }
-    s2 += `<rect x="${(cx - 300).toFixed(1)}" y="${(cy - 300).toFixed(1)}" width="600" height="600" fill="#a8acb4" opacity="0.14" ${T}/>`;
-    s2 += `<rect x="${(cx - 22).toFixed(1)}" y="${(cy - 300).toFixed(1)}" width="16" height="600" fill="#f0f2f4" opacity="0.55" transform="rotate(${ang + 28} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
-    s2 += `<ellipse cx="${cx.toFixed(1)}" cy="${(cy + 60).toFixed(1)}" rx="50" ry="110" fill="#3a1e4a" opacity="0.3"/>`; return s2; };
-  const flameIn = (q, fx, fy) => { const cx = (q[0][0] + q[1][0] + q[2][0]) / 3 + fx, cy = (q[0][1] + q[1][1] + q[2][1]) / 3 + fy; return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="9" ry="18" fill="#f4d088" opacity="0.85"/><ellipse cx="${cx.toFixed(1)}" cy="${(cy + 30).toFixed(1)}" rx="10" ry="26" fill="#e8dcc0" opacity="0.5"/>`; };
-  raw(shard([[-0.2, Y, Z], [-0.04, Y, Z], [0.02, Y + 0.12, Z - 0.01], [0.13, Y + 0.31, Z - 0.03], [0.06, Y + 0.3, Z - 0.03], [0.02, Y + 0.36, Z - 0.03], [-0.08, Y + 0.18, Z - 0.015]], q => refl(14, 0)(q)));
-  raw(shard([[0.0, Y, Z + 0.005], [0.17, Y, Z + 0.005], [0.05, Y + 0.16, Z - 0.01], [-0.1, Y + 0.33, Z - 0.03], [-0.14, Y + 0.28, Z - 0.03], [-0.2, Y + 0.27, Z - 0.03], [-0.05, Y + 0.12, Z - 0.01]], q => refl(-18, 12)(q)));
-  C.layer('fx'); { const b2 = P(CX + 0.002, Y + 0.17, CZ); raw(flameColumn(r, b2, K(CZ) * 0.02, K(CZ) * 0.065, EF.COL.fire, { n: 2, drift: 0.04 })); } C.layer('mid');
+  // the far one first (it stands 7 cm further back, in its own split), then the near one across it; the near one's
+  // shadow falls on the far one's face
+  raw(shard([[0.0, Y, Z + 0.07], [0.18, Y, Z + 0.07], [0.07, Y + 0.15, Z + 0.06], [-0.1, Y + 0.33, Z + 0.05], [-0.15, Y + 0.29, Z + 0.05], [-0.04, Y + 0.12, Z + 0.06]], [1, 2]));
+  raw(`<path d="${C.p2([P(-0.04, Y + 0.05, Z + 0.065), P(0.1, Y + 0.22, Z + 0.06), P(0.14, Y + 0.18, Z + 0.06), P(0.02, Y + 0.03, Z + 0.065)])}" fill="#0a0806" opacity="0.4"/>`);
+  raw(shard([[-0.23, Y, Z], [-0.05, Y, Z], [0.0, Y + 0.12, Z - 0.005], [0.12, Y + 0.31, Z - 0.01], [0.05, Y + 0.34, Z - 0.01], [-0.1, Y + 0.18, Z - 0.005]], [2, 3]));
+  C.layer('fx'); { const b2 = P(CX + 0.002, Y + 0.17, CZ); raw(flameColumn(r, b2, K(CZ) * 0.02, K(CZ) * 0.065, EF.COL.fire, { n: 2, drift: 0.04, embers: 0 })); } C.layer('mid');
   // a third piece lying flat by them
-  raw(`<path d="${C.p2([P(0.3, Y + 0.003, Z - 0.15), P(0.45, Y + 0.003, Z - 0.1), P(0.36, Y + 0.003, Z - 0.05)])}" fill="#2a2832" stroke="${INK}" stroke-width="4"/><path d="M${P(0.32, Y + 0.004, Z - 0.13).join(' ')} L${P(0.42, Y + 0.004, Z - 0.1).join(' ')}" stroke="#c8ccd0" stroke-width="2.4" opacity="0.6"/>`);
+  raw(`<path d="${C.p2([P(0.26, Y + 0.003, Z - 0.15), P(0.4, Y + 0.003, Z - 0.1), P(0.31, Y + 0.003, Z - 0.05)])}" fill="#4a4a50" stroke="${INK}" stroke-width="4"/><path d="M${P(0.32, Y + 0.004, Z - 0.13).join(' ')} L${P(0.42, Y + 0.004, Z - 0.1).join(' ')}" stroke="#c8ccd0" stroke-width="2.4" opacity="0.6"/>`);
   C.edges('#060408', { l: 110, r: 110, t: 30 });
   return C.svg();
 }
