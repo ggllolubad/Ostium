@@ -36,9 +36,11 @@ function capsule(a, b, ra, rb, bulge = 0) {
 
 // the drawing: one card's SVG built up in layers
 class Card {
-  constructor(id, { seed = 1, pal, focus = [W / 2, H / 2], rays = 16, core = 1, back = true } = {}) {
+  constructor(id, { seed = 1, pal, focus = [W / 2, H / 2], rays = 16, core = 1, back = true, course } = {}) {
     if (G.ON()) pal = G.palette(pal);
-    this.seed = seed; this.id = id; this.r = rng(seed); this.defs = []; this.body = []; this.n = 0; this.pal = pal;
+    this.seed = seed; this.id = id; this.r = rng(seed); this.course = course;
+    this.defs = []; this.body = []; this.n = 0; this.pal = pal;
+    if (course) { const K = require('../card_kit'); this.defs.push(K.cardDefs(seed % 97, K.COURSE[course] || K.COURSE.physical)); }
     this.defs.push(`<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="9" height="9" fill="none"/><line x1="0" y1="0" x2="0" y2="9" stroke="${INK}" stroke-width="2.2"/></pattern>`
       + `<pattern id="hatchX" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="8" stroke="${INK}" stroke-width="1.6"/><line x1="0" y1="0" x2="8" y2="0" stroke="${INK}" stroke-width="1.2"/></pattern>`
       + `<linearGradient id="tone" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><filter id="soft2"><feGaussianBlur stdDeviation="14"/></filter>`
@@ -76,6 +78,9 @@ class Card {
   glow(x, y, r, col, op = 0.8) { if (G.ON()) { col = G.dull(col, 0.55, 0.9); op *= 0.6; } const g = this.rad(col, 'rgba(0,0,0,0)', 0.5, 0.5, 0.5); return this.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${g}" opacity="${op}" style="mix-blend-mode:screen"/>`); }
   // a group with its own transform
   g(t, fn) { this.raw(`<g transform="${t}">`); fn(this); return this.raw('</g>'); }
+  // the game's real element effects (element_fx: fire, frost, lightning, water, toxin, void)
+  ef(course, p, R, dir = [1, 0]) { return this.raw(`<g class="ef">${require('../element_fx').impact(this.r, course, p, R, { dir })}</g>`); }
+  efStroke(course, pts, w, o = {}) { return this.raw(`<g class="ef">${require('../element_fx').stroke(this.r, course, pts, w, o)}</g>`); }
   streaks(o) { if (G.ON()) o = Object.assign({}, o, { op: (o.op || 0.5) * 0.45, col: G.dull(o.col || '#fff', 0.5, 0.9) }); return this.raw(DK.streaks(this.r, o)); }
   burst(p, R, o = {}) { if (G.ON()) return this.raw(G.impact(this.r, p, R, this.pal, o)); return this.raw(DK.impact(this.r, p, R, this.pal, o).replace('__DYNIS__', '1')); }
   // a thick light crescent: a swing's smear from p0 round to p1, bulging by b (positive: left of p0->p1)
