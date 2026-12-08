@@ -274,9 +274,11 @@ const CLING = {
   fire(C, foe, c, o) { const F = front(foe), r = C.r; for (const q of F.upper.concat(F.edge).filter(() => r() < 0.45)) { const h = 26 + r() * 50; inked(C, tongue(q, 16 + r() * 10, h, [0, -1], [foe.facing * -6, -4], (r() - 0.5) * 2), c.outer, 2.2, 0.95, c.ink); flat(C, tongue(q, 7, h * 0.55, [0, -1], [0, 0], 0), c.core); }
     for (let k = 0; k < 10; k++) { const q = F.upper[Math.floor(r() * F.upper.length)]; lobe(C, add(q, [0, -60 - r() * 60]), 24 + r() * 20, c.smoke, 0.25); } },
   frost(C, foe, c, o) { const F = front(foe), r = C.r, e = F.edge.sort((a, b) => a[1] - b[1]);
-    if (e.length > 2) { C.raw(`<path d="${curve(e)}" stroke="${c.ink}" stroke-width="13" fill="none" stroke-linecap="round" opacity="0.8"/><path d="${curve(e)}" stroke="${c.mid}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${curve(e)}" stroke="${c.hot}" stroke-width="3" fill="none" opacity="0.9"/>`); }
-    for (const q of e.filter(() => r() < 0.5)) prism(C, q, norm([foe.facing * 0.8, -0.3 + r() * 0.8]), 18 + r() * 30, 8, c);
-    for (const q of F.upper.filter(q => r() < 0.3)) prism(C, q, [0, 1], 20 + r() * 26, 7, c); },
+    // rime in patches along the struck edge, not one line: short crusts with gaps, icicles hanging off them
+    for (let i = 0; i + 2 < e.length; i += 3 + Math.floor(r() * 3)) { const seg = e.slice(i, i + 2 + Math.floor(r() * 2)); if (seg.length < 2) continue;
+      const d = seg.length > 2 ? curve(seg) : P(seg); C.raw(`<path d="${d}" stroke="${c.ink}" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.75"/><path d="${d}" stroke="${c.mid}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c.hot}" stroke-width="2.5" fill="none" opacity="0.9"/>`);
+      prism(C, seg[0], norm([foe.facing * 0.5, 1]), 14 + r() * 22, 6, c); }
+    for (const q of F.upper.filter(q => r() < 0.25)) prism(C, q, [0, 1], 16 + r() * 20, 6, c); },
   lightning(C, foe, c, o) { const F = front(foe), r = C.r, pts = F.edge.concat(F.upper);
     for (let k = 0; k < 5; k++) { const a = pts[Math.floor(r() * pts.length)], b = pts[Math.floor(r() * pts.length)]; if (len(sub(a, b)) < 40) continue; const q = jag(r, a, b, 0.5, 4);
       C.raw(`<path d="${P(q)}" stroke="${c.ink}" stroke-width="5" fill="none"/><path d="${P(q)}" stroke="${c.mid}" stroke-width="2.6" fill="none"/><path d="${P(q)}" stroke="${c.hot}" stroke-width="1" fill="none"/>`); } },

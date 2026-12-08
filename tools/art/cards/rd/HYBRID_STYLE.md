@@ -82,12 +82,23 @@ Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says w
 - **No comic shapes:** no star bursts, no sunburst rays, no white outlines round effects.
 - **The core of the effect is the brightest thing on the card;** its outer form carries the same rough ink line as everything else.
 
-## 7. Hero rigs: what the angles do
+## 7. Logic: every card has to make physical sense
+
+A card that looks good but couldn't happen is wrong (Cole, 2026-12-08, on Hailstone's mace). Check each of these before anything else:
+
+- **Grip.** A weapon leaves the fist the way a hand can hold it. A mace or blade continues the line of the forearm, or bends off it at the wrist by no more than a right angle. It never points back past the arm, and the fist never wraps the head end.
+- **Contact.** What lands, lands on something. The weapon's head, the blade's point, the door's face or the effect's root touches the foe at the hit point. `hy.hit` logs a hit that lands in the air when it is given `on: foe`. Use `hy.foeAt(C, pose, part, point)` to put the foe's head, chest, front, hand or blade exactly where the act needs it, rather than guessing a position.
+- **One moment.** The weapon, the smear and the hit agree. A smear ends at the weapon's head or point, never somewhere the weapon isn't. A cut mark lies along the smear. A blade held high doesn't land a hit at the waist.
+- **The face stays clear.** The rigs draw the near arm over the head, so any near arm raised to head height hides the face. `hy.hero` logs an arm that crosses the face. The Bulwark's mace arm must go up past the helm (`upperarm_n` -165 to -175, `forearm_n` 50 to 60), not across it.
+- **Cause and source.** An effect starts at its source: the hand, the blade's point, the flask's mouth, the raven's beak. A thrown thing doesn't fly with what it rests on (the Raven stays on its perch). A falling thing falls onto something.
+- **The foe answers the act.** Its pose is the one that act would cause: struck back (`recoil`), cut down (`kneel`), dragged (`pulled`), deafened or soaked (`cower`), struck in the gut (`doubled`). An attacking foe (`strike`, `chop`) reaches what it attacks: the cleaver comes down on the door's edge.
+
+## 8. Hero rigs: what the angles do
 
 The six rigs do not share arm conventions; these are the ones tried so far (degrees, `upperarm` / `forearm`):
 
-- **Duelist:** near arm forward level at -86 / -2 (the lunge, the cut); raised for a high cut at -112.
-- **Bulwark:** mace overhead and forward at -120 / -30, `hand_n` 120; level swing at -98 / -14, `hand_n` 150. The door upright at `upperarm_f` -14 / `forearm_f` -6; pushed out upright at -56 / 34, `hand_f` 16.
+- **Duelist:** the blade's angle is the torso plus `upperarm_n`: a level blade needs the two to add up to about -31 (the Lunge is torso 35, `upperarm_n` -66; with torso 10 use -42). A rising cut ends with the blade up and right at about -92 with torso 20.
+- **Bulwark:** the mace arm crosses the helm at any height between chest and head, so blows go up past it: coming down at `upperarm_n` -175, `forearm_n` 60, `hand_n` 175; overhead at -165 / 50 / 180; high and level at -165 / 50 / 145. (The old -98 / -14 / 150 and -120 / -30 hid the face.) The door upright at `upperarm_f` -14 / `forearm_f` -6; pushed out upright at -56 / 34, `hand_f` 16.
 - **Elementalist:** the book is held in front of the face at rest, so drop it (`upperarm_f` 60) or hide it. The near hand reaches forward clear of the face at -42 / 46. Any higher and the arm crosses the face.
 - **Alchemist:** the flask hand is by the face at rest; pour forward at -100 / -10, `hand_n` 60.
 - **Oracle:** hide `hourglass` and `robe_front` when the far arm moves. Palm forward at `upperarm_f` -84; hand raised at -150.
@@ -95,7 +106,7 @@ The six rigs do not share arm conventions; these are the ones tried so far (degr
 
 `rd/cards/_probe__hy.js` draws any rig in five poses side by side (PROBE_CLS, PROBE_POSES) to try new angles before using them on a card.
 
-## 8. Checks for every card
+## 9. Checks for every card
 
 1. Look at it at full size: the subject, the act and the landing point are all readable, and no face is covered.
 2. Look at it at 170 px wide (game size): it still reads as the card's name in one glance.

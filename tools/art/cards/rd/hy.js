@@ -35,7 +35,12 @@ function card(id, { land, course } = {}) {
 function hero(C, cls, pose, { at, scale = 1.1, rot, hide = [], probe = false, hand } = {}) {
   const o = { at, scale, rot: tiltOf(C.cardId || C.id, rot, probe ? null : C), hide };
   const R = rigFig(probe ? new Card('x', { back: false }) : C, cls, pose, Object.assign({}, o, probe ? {} : { filter: 'url(#fig)' }));
-  if (!probe) { const hd = R.J('head'); if (hd[1] < 60 || hd[1] > 560 || hd[0] < 20 || hd[0] > 1100) warn(C, `head at ${hd.map(Math.round)} outside the window`);
+  if (!probe) { let hb; try { hb = R.bbox('head'); } catch (e) { const j = R.J('head'); hb = [j[0], j[1], j[0], j[1]]; }
+    if (hb[1] < 50 || hb[3] > 562 || hb[0] < 0 || hb[2] > 1120) warn(C, `head ${hb.map(Math.round)} not wholly in the window`);
+    // the near arm drawn across the face hides it (the rigs draw the near arm over the head)
+    const face = [hb[0] + (hb[2] - hb[0]) * 0.3, hb[1] + (hb[3] - hb[1]) * 0.25, hb[2] - (hb[2] - hb[0]) * 0.1, hb[3] - (hb[3] - hb[1]) * 0.25];
+    for (const b of ['upperarm_n', 'forearm_n', 'hand_n']) { let q; try { q = R.pts(b); } catch (e) { continue; } const inF = q.filter(p => p[0] > face[0] && p[0] < face[2] && p[1] > face[1] && p[1] < face[3]).length;
+      if (q.length && inF / q.length > 0.2) { warn(C, `${b} crosses the face`); break; } }
     if (hand) { const p = R.J(hand); if (p[1] < 50 || p[1] > 562 || p[0] < 0 || p[0] > 1120) warn(C, `${hand} at ${p.map(Math.round)} outside the window`); } }
   return R;
 }
@@ -46,7 +51,8 @@ function heroProbe(C, cls, pose, opts = {}) { const R = hero(C, cls, pose, Objec
 // the element effects differ in how much of their radius they fill: the void's hole and the frost's shards read far
 // bigger than a fire at the same radius, so each is scaled to look the same size on the card
 const EF_SCALE = { fire: 0.8, frost: 0.9, lightning: 0.7, water: 1.0, toxin: 0.9, void: 0.8, physical: 0.85 };
-function hit(C, p, R = 150, dir = [1, 0], { on, el } = {}) { if (R < 90 || R > 230) warn(C, `hit radius ${R} outside 100..200`); const e = el || C.course, k = EF_SCALE[e] || 1;
+function hit(C, p, R = 150, dir = [1, 0], { on, el } = {}) { if (R < 90 || R > 230) warn(C, `hit radius ${R} outside 100..200`);
+  if (on && on.outline) { const xs = on.outline.map(q => q[0]), ys = on.outline.map(q => q[1]); if (p[0] < Math.min(...xs) - 40 || p[0] > Math.max(...xs) + 40 || p[1] < Math.min(...ys) - 40 || p[1] > Math.max(...ys) + 40) warn(C, `the hit at ${p.map(Math.round)} lands in the air, not on its foe`); } const e = el || C.course, k = EF_SCALE[e] || 1;
   if (on) E.cling(C, e, on);
   if (ELEM.includes(e)) E.burst(C, e, p, R * k, dir); else C.burst(p, R * k, { dir }); }
 // the element travelling along a path, drawn for that path (rd/elem.js), never a repeated stamp
@@ -60,6 +66,7 @@ function fall(C, el, box, n, o) { return E.fall(C, el, box, n, o); }
 const FOE_POSES = {
   stand: { lean: 3, head: 0 },
   strike: { lean: -6, head: -6, F: [[-40, -540], [-62, -650]], cleaver: true },
+  chop: { lean: 16, head: 8, F: [[-120, -480], [-200, -420]], cleaver: true },
   recoil: { lean: -18, head: -26 },
   doubled: { lean: 20, head: 46, squash: 0.86 },
   pulled: { lean: 28, head: 4, B: [[80, -360], [140, -290]], stagger: true },
@@ -67,7 +74,10 @@ const FOE_POSES = {
   kneel: { lean: 10, head: 4, kneel: true },
   fallen: { lean: 82, head: -10, kneel: true },
 };
-function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false } = {}) {
+const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], mul2 = (a, k) => [a[0] * k, a[1] * k], norm2 = a => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
+// place a foe so that a point of it (head, hand, blade, chest) lands on a target point; returns the foe drawn there
+function foeAt(C, pose, part, target, o = {}) { const m = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); const q = m[part]; return foe(C, pose, Object.assign({}, o, { at: [target[0] - q[0], (o.feet ?? target[1] - q[1])] })); }
+function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measure = false } = {}) {
   const Q = FOE_POSES[pose]; if (!Q) throw new Error('no foe pose ' + pose); if (h < 360 || h > 580) warn(C, `foe height ${h} outside 380..560`);
   const pal = C.pal, s = h / 600 * (back ? 0.85 : 1);
   const D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', back ? 0.4 : 0.1), hip = [0, -200], th = -Q.lean * Math.PI / 180;
@@ -88,15 +98,15 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false } = {}
   if (Q.cleaver) { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
     shapes.push(poly([[w[0] - n[0] * 7, w[1] - n[1] * 7], [w[0] + u[0] * 100 - n[0] * 7, w[1] + u[1] * 100 - n[1] * 7], [w[0] + u[0] * 112 + n[0] * 44, w[1] + u[1] * 112 + n[1] * 44], [w[0] + u[0] * 34 + n[0] * 40, w[1] + u[1] * 34 + n[1] * 40], [w[0] + n[0] * 8, w[1] + n[1] * 8]])); }
   const rimOp = back ? 0.3 : 0.6, eyeOp = back ? 0.6 : 0.95, er = pose === 'cower' || pose === 'fallen' ? 0.55 : 1;
-  C.g(`translate(${f(at[0])},${f(at[1])}) scale(${f(flip ? -s : s)},${f(s)})`, C2 => {
+  if (!measure) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${f(flip ? -s : s)},${f(s)})`, C2 => {
     // the rim first, every shape stroked, then the fills over it, so only the outline of the whole figure shows
     for (const d of shapes) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(5 / s)}" stroke-opacity="${rimOp}" stroke-linejoin="round"`);
     for (const d of shapes) C2.fill(d, D);
     for (const [x, y, r] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
   });
   const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
-  if (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
-  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), s };
+  if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
+  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), s };
 }
 
 // ---- objects (rule 5): the game's model, cut out; and its verbs
@@ -160,4 +170,4 @@ const V = {
   },
 };
 
-module.exports = { card, hero, heroProbe, hit, stream, fall, E, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };
+module.exports = { card, hero, heroProbe, hit, stream, fall, E, foeAt, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };
