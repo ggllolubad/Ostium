@@ -7,7 +7,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const FLOAT = process.argv.includes('-float');   // the object alone on the card's backdrop (float_cards.js)
-const OUT = '/home/claude/ostium/build/emblem2/' + (FLOAT ? (process.env.CARD_EPIC === '0' ? '_float' : '_epic') : '_scene');
+const OUT = '/home/claude/ostium/build/emblem2/' + (FLOAT ? (process.env.DYN ? '_dyn' : process.env.CARD_EPIC === '0' ? '_float' : '_epic') : '_scene');
 (async () => {
   const SCN0 = require(FLOAT ? './float_cards' : './scene_cards'), SCN = Object.fromEntries(Object.entries(SCN0).filter(([k, v]) => typeof v === 'function' && !/^[a-z]+[A-Z]/.test(k) && k !== 'voidHole'));
   const ids = process.argv.slice(2).filter(a => !a.startsWith('-'));

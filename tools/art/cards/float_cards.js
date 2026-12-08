@@ -26,17 +26,25 @@ function floatSet(id, o = {}) {
   // and seen from lower, turned further, off to one side; a dark room behind it with a strong light behind the object
   // (its colour the element's), shafts of that light, haze and motes in the air, the object rim-lit by it
   const EP = process.env.CARD_EPIC !== '0';   // the default since Cole chose it (2026-12-07); CARD_EPIC=0 for the plain float
-  if (EP) o = Object.assign({}, o, { fill: (o.fill ?? 0.66) * 1.28, look: (o.look ?? 0.25) - 0.12, rot: o.rot != null ? o.rot * 1.3 : undefined });
+  if (EP) o = Object.assign({}, o, { fill: (o.fill ?? 0.66) * (process.env.DYN ? 1.45 : 1.28), look: (o.look ?? 0.25) - 0.12, rot: o.rot != null ? o.rot * 1.3 : undefined });
   const Z = 2, KZ = (o.fill ?? 0.66) * 612 / o.size, FL = KZ * Z, Yc = o.Yc ?? o.size / 2, EYE = Yc + (o.look ?? 0.25), HZ = 306 - FL * (EYE - Yc) / Z;
   // each card turns its object a little and sets it a little off centre (Cole: not all perfectly centred and upright),
   // seeded by the card so a card always comes out the same
   const hs = [...cid].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7), side = hs % 2 ? 1 : -1;
   const rot = o.rot ?? side * (5 + (hs >> 3) % 9), shiftX = o.shiftX ?? -side * (40 + (hs >> 7) % 70), shiftY = o.shiftY ?? ((hs >> 11) % 30) - 15;
   const LIGHTC = { physical: '#ffd8a0', fire: '#ffb060', frost: '#cfe4f4', lightning: '#f8f0c0', water: '#9cc4e4', toxin: '#c8d890', void: '#b89ae0' }[course] || '#ffd8a0';
-  const rot2 = EP ? (o.rot ?? side * (9 + (hs >> 3) % 10)) : rot, sx2 = EP ? -side * (70 + (hs >> 7) % 60) : shiftX;
-  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], hang: o.hang ? 1 : '', sky: course === 'lightning' ? 1 : '', epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
+  const DYN = !!process.env.DYN, DKk = DYN ? require('./dyn_kit') : null, dpal = DYN ? DKk.palOf(cd, course) : null;
+  const rot2 = DYN ? (o.rot != null ? o.rot * 1.6 : side * (16 + (hs >> 3) % 14)) : EP ? (o.rot ?? side * (9 + (hs >> 3) % 10)) : rot, sx2 = DYN ? -side * (30 + (hs >> 7) % 50) : EP ? -side * (70 + (hs >> 7) % 60) : shiftX;
+  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + sx2, rot: rot2, rotC: [560 + sx2, 306 + shiftY], hang: o.hang ? 1 : '', sky: course === 'lightning' ? 1 : '', dyn: DYN ? { light: dpal[3] } : null, epic: EP ? { rim: LIGHTC, rimDir: [side, -1] } : null });
   const r = rngOf(seed), c = K.COURSE[course] || K.COURSE.physical;
-  if (!EP) C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
+  if (DYN) { const rr = rngOf(seed * 5 + 1); C.raw(DKk.backdrop(rr, { focus: [560 + sx2 * 0.6, 290], pal: dpal, rays: 14 + hs % 6, seed: hs % 9973, core: 1.3 }));
+    // the object in motion: an attack's thing hurled (a trail behind it), a guard's thing struck (rings off it), the rest rising (a lift beneath)
+    const tp = DKk.typeOf(cd), ox = 560 + sx2, oy = 300;
+    if (tp === 'attack') C.raw(DKk.streaks(rr, { from: [ox - side * 60, oy + 20], dir: [-side * 1, 0.35], n: 12, len: 520, spread: 200, col: dpal[3], op: 0.5 }).replace(/dir/, 'dir'));
+    else if (tp === 'skill') { for (let i = 0; i < 3; i++) { const R = 250 + i * 70; C.raw(`<path d="M${ox - R},${oy}A${R},${R * 0.9} 0 0 1 ${ox + R},${oy}" fill="none" stroke="${dpal[3]}" stroke-width="${10 - i * 3}" stroke-linecap="round" opacity="${0.55 - i * 0.15}" transform="rotate(${-side * 18} ${ox} ${oy})"/>`); } }
+    else for (let i = 0; i < 26; i++) { const a = rr() * Math.PI * 2, d = 180 + rr() * 260, x = ox + Math.cos(a) * d, y = oy + Math.sin(a) * d * 0.7, q = 2 + rr() * 5; C.raw(`<path d="M${x.toFixed(1)},${(y - q * 2.2).toFixed(1)}L${(x + q * 0.6).toFixed(1)},${y.toFixed(1)}L${x.toFixed(1)},${(y + q * 2.2).toFixed(1)}L${(x - q * 0.6).toFixed(1)},${y.toFixed(1)}Z" fill="${dpal[3]}" opacity="${(0.4 + rr() * 0.5).toFixed(2)}"/>`); }
+  }
+  else if (!EP) C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
   else {
     // the room darker, the light behind the object and up on the side the rim faces, its shafts falling across the air
     C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + sx2 + side * 120, 200, 420, 260], dark: 0.55, clean: true, hatchOp: 0.45 }));

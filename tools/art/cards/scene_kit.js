@@ -74,7 +74,7 @@ function card(o = {}) {
       // together; falling and rising things (fx) stay upright and are placed with rotPt
       const turn = o.rot ? ` transform="rotate(${o.rot} ${o.rotC[0].toFixed(1)} ${o.rotC[1].toFixed(1)})"` : '';
       const hole = S.HOLES.length && n === 'mid' ? ' mask="url(#kHoles)"' : '';
-      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}${n === 'mid' ? ` id="kObj" data-hang="${o.hang || ''}" data-sky="${o.sky || ''}"` : ''}><g${hole}>${r2.body}</g></g></g>`;
+      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#${o.dyn && n === 'mid' ? 'dynFig' : o.epic && n === 'mid' ? 'kEpic' : 'kDrop'})"><g${turn}${n === 'mid' ? ` id="kObj" data-hang="${o.hang || ''}" data-sky="${o.sky || ''}"` : ''}><g${hole}>${r2.body}</g></g></g>`;
       // fitted into the card's window (scene_render measures the object and sets FIT): everything but the room scaled
       // about one point and moved, so the object and its effects keep together
       if (fit && n !== 'ground' && n !== 'back') r2.body = `<g transform="translate(${fit.dx.toFixed(1)} ${fit.dy.toFixed(1)}) scale(${fit.s.toFixed(4)})">${r2.body}</g>`;
@@ -90,7 +90,7 @@ function card(o = {}) {
       + `<feMerge><feMergeNode in="sh"/><feMergeNode in="dk"/><feMergeNode in="bloom"/><feMergeNode in="rim"/></feMerge></filter>`;
     const drop = `<filter id="kDrop" x="-30%" y="-30%" width="160%" height="160%"><feOffset in="SourceAlpha" dx="${o.dropX ?? 26}" dy="${o.dropY ?? 22}" result="o"/><feGaussianBlur in="o" stdDeviation="14" result="b"/><feFlood flood-color="#060403" flood-opacity="0.6"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     const CK = require('./card_kit');   // the element FX (element_fx.js) draw with the card layer's filters
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}${epic}${holes}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}${epic}${o.dyn ? require('./dyn_kit').subjectFilter('dynFig', o.dyn.light, { out: 3.5, halo: 16, haloOp: 0.6 }) : ''}${holes}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
   }
   S.HOLES = [];   // through-holes in a floating object (the void's): cut out of the object layer
   const rotPt = p => { if (!o.rot) return p; const a = o.rot * Math.PI / 180, c = o.rotC, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };

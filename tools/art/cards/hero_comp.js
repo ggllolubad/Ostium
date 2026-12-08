@@ -11,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const K = require('./card_kit');
+const DK = require('./dyn_kit');
+const DYNSHOTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'dyn_shots.json'), 'utf8')); } catch (e) { return {}; } })();
 const HR = require('./hero_routes');
 const HS = require('./hero_staging');
 const CP = require('./check_poses');
@@ -225,7 +227,7 @@ function heroCard(card, id, o, ctx) {
   const S = ctx.S, A0r = allocation(S)[id], RF = REFRAME[id]; let A = RF ? Object.assign({}, A0r, { at: RF.at || A0r.at, scale: RF.scale || A0r.scale }) : A0r;   // hand placements over the allocation where a render left the figure off the card or small at its edge (L75)
   const course = ctx.courseOf(card, o), c = COURSE[course], r = rng(seedOf(id) * 7 + 3), ink = fxInk(course, card), cls = card.cls;
   // the courses' impacts drawn as the element where a hero's blow lands on an element card (Cole, 2026-12-07: the heroes take the objects' effects); physical keeps its ink
-  const KI = (r2, p, R, col, o2) => EF.isElement(course) ? EF.impact(r2, course, p, R * 0.8, { dir: (o2 && o2.splat && o2.splat.dir) || [1, 0] }) : K.impact(r2, p, R, col, o2);
+  const KI = (r2, p, R, col, o2) => EF.isElement(course) ? EF.impact(r2, course, p, R * 0.8, { dir: (o2 && o2.splat && o2.splat.dir) || [1, 0] }) : DK.ON() ? DK.impact(r2, p, R * 1.15, DK.palOf(card, course), { dir: (o2 && o2.splat && o2.splat.dir) || [1, 0] }) : K.impact(r2, p, R, col, o2);
   const pc = posesFor(cls).find(p => p.name === A.pose), P = pc.P, F = HS.FRAMES[A.frame];
   const fig = ctx.heroOf(card, course);
   // a name cue held in a hand (mode prop): the hand's own prop goes and the cue takes its place in the grip
@@ -266,9 +268,10 @@ function heroCard(card, id, o, ctx) {
   // the ground: this card's own view of its room (allocated), the pool where the act is (low: behind the head)
   const room = card.cat === 'attuned' ? ((course === 'fire' && A.view.room) || ctx.roomOf(card, course, id)) : A.view.room || ctx.roomOf(card, course, id);   // an attuned card's room follows its course (L60)
   const pool = A.frame === 'low' ? [head[0] + 60, head[1] + 80, 520, 330] : A.frame === 'ots' ? [Math.min(900, act[0] + 120), act[1], 460, 280] : A.frame === 'full' ? [lerp(hip, act, 0.5)[0], 320, 520, 300] : [act[0] + 40, act[1], 440, 280];
-  let body = K.ground(r, Object.assign({ room, x: A.view.x, y: A.view.y, w: A.view.w, c, pool, dark: A.frame === 'ots' ? 0.18 : 0.3 }, o.ground || {}));
+  const DYN = DK.ON();   // the trial look (dyn_kit.js): no room, a colour field drawn last behind everything
+  let body = DYN ? '' : K.ground(r, Object.assign({ room, x: A.view.x, y: A.view.y, w: A.view.w, c, pool, dark: A.frame === 'ots' ? 0.18 : 0.3 }, o.ground || {}));
   // a full figure standing above the bottom edge stands on something: a stone ledge (a stair edge of the room) at its feet
-  if (A.frame === 'full' && feet) { const fy = M(feet)[1] + 6; if (fy < H - 24) { const x0 = -20, x1 = W + 20, edge = [[x0, fy + 4], [W * 0.5, fy - 2], [x1, fy + 6]];
+  if (!DYN && A.frame === 'full' && feet) { const fy = M(feet)[1] + 6; if (fy < H - 24) { const x0 = -20, x1 = W + 20, edge = [[x0, fy + 4], [W * 0.5, fy - 2], [x1, fy + 6]];
     body += `<path d="M${x0},${f1(fy)}L${x1},${f1(fy + 4)}L${x1},${H + 10}L${x0},${H + 10}Z" fill="${mix(c.deep, c.wash, 0.35)}" opacity="0.92"/>`;
     body += K.motionHatch(r, [[x0, fy + 30], [W * 0.5, fy + 26], [x1, fy + 32]], Math.min(80, H - fy), INK, { lw: 1.6, op: 0.55, grow: false, slant: 0.6, step: 7 });
     body += K.drybrush(r, edge, 7, mix(c.pool, c.wash, 0.4), { dry: 0.8, op: 0.8, body: false, bristles: 4 });
@@ -277,7 +280,7 @@ function heroCard(card, id, o, ctx) {
   // where the act lands: a point ahead of the anchor, out in the room for the ots view
   const hit = A.frame === 'ots' ? [Math.min(W - 120, act[0] + 260), act[1] + 30] : add(act, mul(fwd, 70 * k));
   let back = '', front = '';
-  const swingArc = (piv, head2, sweep, w) => { const R = len(sub(head2, piv)), a1 = Math.atan2(head2[1] - piv[1], head2[0] - piv[0]), a0 = a1 - sweep * Math.PI / 180, pts = []; for (let i = 0; i <= 12; i++) { const a = a0 + (a1 - a0) * i / 12; pts.push(add(piv, [Math.cos(a) * R, Math.sin(a) * R])); } return K.drybrush(r, pts, w, INK, { profile: t => 0.12 + 0.88 * Math.pow(t, 1.6) * (t > 0.93 ? (1 - t) * 14 : 1), dry: 1, bodyLen: 0, body: false, op: 0.85, ragStart: 0, bristles: 16 }) + K.motionHatch(r, pts.map(p => add(piv, mul(sub(p, piv), 0.8))), w * 0.9, INK, { lw: 2.2, op: 0.7 }); };
+  const swingArc = (piv, head2, sweep, w) => { const R = len(sub(head2, piv)), a1 = Math.atan2(head2[1] - piv[1], head2[0] - piv[0]), a0 = a1 - sweep * Math.PI / 180, pts = []; for (let i = 0; i <= 12; i++) { const a = a0 + (a1 - a0) * i / 12; pts.push(add(piv, [Math.cos(a) * R, Math.sin(a) * R])); } if (DK.ON()) return DK.smear(pts.slice(Math.floor(pts.length * 0.45)), piv, w * 0.7, DK.palOf(card, course)); return K.drybrush(r, pts, w, INK, { profile: t => 0.12 + 0.88 * Math.pow(t, 1.6) * (t > 0.93 ? (1 - t) * 14 : 1), dry: 1, bodyLen: 0, body: false, op: 0.85, ragStart: 0, bristles: 16 }) + K.motionHatch(r, pts.map(p => add(piv, mul(sub(p, piv), 0.8))), w * 0.9, INK, { lw: 2.2, op: 0.7 }); };
   const incoming = (g) => { let s = ''; for (let i = 0; i < 3; i++) { const y = g[1] - 90 * k + i * 80 * k; s += K.motionHatch(r, [[g[0] + 330 * k, y + 30], [g[0] + 190 * k, y + 10], [g[0] + 50 * k, y]], 32 * k, INK, { lw: 2.4, op: 0.75, slant: 0.35 }); } return s + KI(r, add(g, [8, 0]), 56 * k, ink, { rays: 7, a0: 1.7, fan: 0.55, core: false, splat: { dir: [0.3, -1], spread: 2.6 } }); };
   const piv = J(P.pivot) || J('upperarm_n') || J('torso') || head;
   // an element is a shape, not a hue (L61): on a course card the stroke leaves the hand as ink and becomes the element
@@ -415,10 +418,13 @@ function heroCard(card, id, o, ctx) {
   }
   if (!(done && (course === 'void' || course === 'toxin' || course === 'fire'))) front += courseMarks(r, course, mp, feet ? M(feet)[1] : H - 40, k);   // one hole only (L38): the element impact already bored it
   // the hero: the figure layer alone is the hero mask render.js writes for herosim.py (L66)
-  const figSvg = K.place(h.body, A0, A.at, A.scale);
+  // the limb shot (DYN trial): only the acting arm and what it holds, thrust in from the frame's edge
+  const LIMB = DYN && (process.env.DYNSHOT === 'limb' || (DYNSHOTS[id] || '') === 'limb'), limbSide = [['n', J('hand_n')], ['f', J('hand_f')]].filter(x => x[1]).sort((a, b) => len(sub(a[1], act)) - len(sub(b[1], act)))[0][0];
+  const limbBones = ['upperarm_' + limbSide, 'forearm_' + limbSide, 'hand_' + limbSide].concat(Object.keys(h.J).filter(b => h.J[b].parent === 'hand_' + limbSide));
+  const figSvg = LIMB ? K.place(K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { hide: (P.hide || []).concat(cueT0 && cueT0.mode === 'prop' && !cueT0.keep ? propBones : []), only: limbBones }).body, A0, A.at, A.scale) : K.place(h.body, A0, A.at, A.scale);
   let echo = '';
-  if (mech === 'echo' || motifs.includes('echo')) for (const [dx, op] of [[-90, 0.22], [-46, 0.34]]) echo += `<g opacity="${op}">${K.place(h.body, A0, add(A.at, [dx * k, -6]), A.scale)}</g>`;
-  body += `<g class="cfx">${back}</g>` + echo + `<g id="hero"${F.shade ? ' filter="url(#hShade)"' : ''}>${figSvg}</g>` + `<g class="cfx">${front}</g>`;
+  if (!LIMB && mech === 'echo' || motifs.includes('echo')) for (const [dx, op] of [[-90, 0.22], [-46, 0.34]]) echo += `<g opacity="${op}">${K.place(h.body, A0, add(A.at, [dx * k, -6]), A.scale)}</g>`;
+  body += `<g class="cfx">${back}</g>` + echo + (DYN ? '<g filter="url(#dynFig)">' : '') + `<g id="hero"${F.shade && !DYN ? ' filter="url(#hShade)"' : ''}>${figSvg}</g>` + (DYN ? '</g>' : '') + `<g class="cfx">${front}</g>`;
   // the name cue (L67): one object, state, setting or action a reader ties to the card's final name (hero_cues.json). It lives
   // in the scene (hero_cues.js stage: held, effect, ground, hang or weather), outside cfx so the element checks never see it
   const cueT = CUE_TABLE[id]; let cueKind;
@@ -445,7 +451,7 @@ function heroCard(card, id, o, ctx) {
       const hh = K.hero(fig[0], fig[1], P.pose, fig[2] || 'heroes', { only: [hb] });
       if (G[0] < 20 || G[0] > W - 20 || G[1] < 20 || G[1] > H - 20) console.error(`CUE-OFFFRAME ${id} ${hb} ${G.map(Math.round)}`);
       if (process.env.CUEG) body += `<circle cx="${G[0]}" cy="${G[1]}" r="10" fill="none" stroke="#f0f" stroke-width="5"/><circle cx="${J(hb)[0]}" cy="${J(hb)[1]}" r="10" fill="none" stroke="#0ff" stroke-width="5"/>`;
-      body += held + `<g class="cuehand"${F.shade ? ' filter="url(#hShade)"' : ''}>${K.place(hh.body, A0, A.at, A.scale)}</g>`;
+      body += (DYN ? '<g filter="url(#dynFig)">' : '') + held + `<g class="cuehand"${F.shade && !DYN ? ' filter="url(#hShade)"' : ''}>${K.place(hh.body, A0, A.at, A.scale)}</g>` + (DYN ? '</g>' : '');
     }
     const st = cueT.mode === 'prop' || cueT.mode === 'none' ? { back: '', front: '' } : CUES.stage(cueKind, cueT.mode, rng(seedOf(id) * 13 + 5), { W, H, act, hit: elemHits.length ? elemHits[0][0] : hit, head, face, handN, handF: J('hand_f'), hip, floor: fl, occ, GW, GH, frame: A.frame, headH, foreL: Math.max(foreL, headH * 1.2), FH, course, cls, seed: seedOf(id), holy: cls === 'vessel' });
     if (!process.env.CUEDBG) body = body.slice(0, groundEnd) + st.back + body.slice(groundEnd) + st.front;
@@ -454,7 +460,7 @@ function heroCard(card, id, o, ctx) {
   // the closer look (Cole, 2026-12-08: a small figure in a wide card left the subject unclear): when the figure fills
   // little of the card's window, the whole picture is enlarged about the figure and its act, never past where the act's
   // target stays in view, and never so far that the room stops filling the card (L75)
-  let zoom = 1;
+  let zoom = 1, dynDefs = '';
   {
     const SH2 = CP.shapesOf(cls, A.key); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const bn of Object.keys(SH2.polys)) { if ((P.hide || []).includes(bn) || propBones.includes(bn) || !h.J[bn]) continue; for (const poly of SH2.polys[bn]) for (const q of poly) { const m = M(h.at(bn, q)); x0 = Math.min(x0, m[0]); y0 = Math.min(y0, m[1]); x1 = Math.max(x1, m[0]); y1 = Math.max(y1, m[1]); } }
@@ -467,15 +473,44 @@ function heroCard(card, id, o, ctx) {
       const zFig = 0.95 / Math.max(0.05, fill), zExt = Math.min((W * 0.92) / Math.max(1, ex1 - ex0 + 60), (winH * 0.9) / Math.max(1, Math.max(fy1, act[1] + 60) - Math.min(fy0, act[1] - 60)));
       zoom = Math.max(1, Math.min(2.0, zFig, zExt));
       if (process.env.ZOOMOFF) zoom = 1;
+      if (DYN) {   // the trial camera: in close on the figure's upper body and its act, tilted into the act, the field behind
+        const tp = DK.typeOf(card), hs = seedOf(id), sg = hs % 2 ? 1 : -1;
+        const tilt = tp === 'attack' ? 7 + hs % 7 : tp === 'skill' ? -(5 + hs % 6) : sg * (2 + hs % 4);
+        const tg = [Math.max(-200, Math.min(W + 200, tgt[0])), Math.max(-100, Math.min(H + 100, tgt[1]))];
+        const figC = [(fx0 + fx1) / 2, fy0 + (fy1 - fy0) * 0.38], mid2 = lerp(act, tg, 0.5);
+        let cc = lerp(figC, mid2, 0.5), SA = [W / 2, H / 2], tiltL = null, zL = null;
+        if (LIMB) {   // shoulder off the frame's lower corner, the hand and its weapon reaching up across the card
+          const sh = J('upperarm_' + limbSide), SHl = CP.shapesOf(cls, A.key); let tip = J('hand_' + limbSide), td = 0;
+          for (const bn of limbBones) for (const poly of (SHl.polys[bn] || [])) for (const q of poly) { const m = M(h.at(bn, q)); const d = len(sub(m, sh)); if (d > td) { td = d; tip = m; } }
+          const v = sub(tip, sh), want = tp === 'attack' ? -24 : -12;
+          tiltL = want - Math.atan2(v[1], v[0]) * 180 / Math.PI; while (tiltL > 180) tiltL -= 360; while (tiltL < -180) tiltL += 360;
+          zL = (W * 0.95) / Math.max(60, len(v)); cc = tip; SA = [W * 0.74, H * 0.36];
+        }
+        let z = Math.max(1.0, Math.min({ full: 2.4, three: 2.0, close: 1.35, low: 1.5, ots: 1.6 }[A.frame] || 1.6, (A.frame === 'full' ? 1.1 : 1.25) * winH / Math.max(60, fy1 - fy0)));
+        const tiltA = LIMB ? tiltL : tilt; if (LIMB) z = zL;
+        const th = tiltA * Math.PI / 180, T = (q, zz) => { const dx = (q[0] - cc[0]) * zz, dy = (q[1] - cc[1]) * zz; return [SA[0] + dx * Math.cos(th) - dy * Math.sin(th), SA[1] + dx * Math.sin(th) + dy * Math.cos(th)]; };
+        const fits = zz => LIMB || [act, tg, head].every(q => { const m = T(q, zz); return m[0] > 70 && m[0] < W - 70 && m[1] > wy0 + 40 && m[1] < wy1 - 30; });
+        while (z > 1.0 && !fits(z)) z -= 0.05;
+        body = body.replace(/__DYNIS__/g, LIMB ? (1.5 / z).toFixed(3) : '1');
+        if (LIMB) body = body.replace(/<g class="dynslash">.*?<\/g>/g, '');
+        const pal = DK.palOf(card, course), rr = rng(hs * 7 + 3), dir = sub(tg, act);
+        const sl = DK.streaks(rr, { from: act, dir: len(dir) > 20 ? dir : [1, 0], n: 10, len: 380 / z, spread: 160 / z, col: pal[3], op: tp === 'attack' ? 0.45 : 0.25 });
+        body = sl + body;
+        body = DK.backdrop(rr, { W, H, focus: T(tg, z).map(v => Math.round(v)), pal, rays: 14 + hs % 6, seed: hs % 9973, core: tp === 'attack' ? 1.1 : 0.8 })
+          + `<g id="zoom" transform="translate(${f1(SA[0])},${f1(SA[1])}) rotate(${f1(tiltA)}) scale(${z.toFixed(3)}) translate(${f1(-cc[0])},${f1(-cc[1])})">${body}</g>`;
+        dynDefs = DK.subjectFilter('dynFig', pal[3], { out: 3.2 / z * 1.6, halo: 12 / z * 1.4, haloOp: 0.55 });
+        zoom = -1;
+      }
       if (process.env.FACELOG) console.error(`ZOOM ${id} fill=${fill.toFixed(2)} zFig=${zFig.toFixed(2)} zExt=${zExt.toFixed(2)} fig=${[fx0, fy0, fx1, fy1].map(Math.round)} ext=${[ex0, ey0, ex1, ey1].map(Math.round)}`);
-      if (zoom > 1.06) {
+      if (zoom > 1.06 && zoom !== -1) {
         const cx = (ex0 + ex1) / 2, cy = (Math.min(fy0, act[1] - 60) + Math.max(fy1, act[1] + 60)) / 2, vw = W / zoom, vh = H / zoom;
         const vx = Math.max(0, Math.min(W - vw, cx - vw / 2)), vy = Math.max(0, Math.min(H - vh, cy - vh / 2));
         body = `<g id="zoom" transform="translate(${f1(-vx * zoom)},${f1(-vy * zoom)}) scale(${zoom.toFixed(3)})">${body}</g>`;
-      } else zoom = 1;
+      } else if (zoom !== -1) zoom = 1;
     }
   }
-  return { course: c, defs: h.defs + SHADE, body, meta: { id, kind: 'hero', frame: A.frame, pose: A.pose, mech, sil: A.sil, room, cue: cueKind, zoom: +zoom.toFixed(2), elem: done && EF.isElement(course) ? course : undefined } };
+  body = body.replace(/__DYNIS__/g, '1');
+  return { course: c, defs: h.defs + SHADE + dynDefs, body, meta: { id, kind: 'hero', frame: A.frame, pose: A.pose, mech, sil: A.sil, room, cue: cueKind, zoom: +zoom.toFixed(2), elem: done && EF.isElement(course) ? course : undefined } };
 }
 const has = id => !!HR.HERO[id];
 module.exports = { heroCard, has, allocation, posesFor, motifsOf, MECH, SIL_TARGET, _raster: raster };
