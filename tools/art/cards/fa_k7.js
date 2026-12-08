@@ -82,9 +82,9 @@ def('finger', { size: 0.34, Yc: 0.14, look: 0, set: { rot: 0, hang: true }, draw
 def('stigmata', { size: 0.3, Yc: 0.13, look: 0, set: rot([-6, 8]), draw({ f, u, q, v }) {
   const iron = IRON();
   for (const [x, a, k] of [[-0.06, -0.25, 0], [0.0, 0.05, 1], [0.06, 0.3, 2]]) { const t = q(x + Math.sin(a) * 0.0, 0.26), b = q(x + Math.sin(a) * 0.2, 0.26 - Math.cos(a) * 0.24);
-    f.raw(`<path d="M${f1(t[0] - SO.w(7))} ${f1(t[1])} L${f1(b[0])} ${f1(b[1])} L${f1(t[0] + SO.w(7))} ${f1(t[1])} Z" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(2.4)}"/><path d="M${f1(t[0] - SO.w(3))} ${f1(t[1])} L${f1(b[0])} ${f1(b[1])}" stroke="${iron.lit}" stroke-width="${SO.w(2)}" opacity="0.6"/>`);
-    SO.slab(f, ellP(t, SO.w(18), SO.w(8), 0, 14), [SO.w(3), SO.w(-3)], iron, { frontLum: 0.7, smooth: true });
-    if (k === 1) f.raw(`<path d="M${f1(lerp(t, b, 0.5)[0])} ${f1(lerp(t, b, 0.5)[1])} L${f1(b[0])} ${f1(b[1])}" stroke="#7a0a0a" stroke-width="${SO.w(8)}" stroke-linecap="round" opacity="0.85"/>`); }
+    f.raw(`<path d="M${f1(t[0] - SO.w(15))} ${f1(t[1])} L${f1(b[0] - SO.w(2))} ${f1(b[1])} L${f1(b[0] + SO.w(2))} ${f1(b[1])} L${f1(t[0] + SO.w(15))} ${f1(t[1])} Z" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(2.4)}"/><path d="M${f1(t[0] - SO.w(3))} ${f1(t[1])} L${f1(b[0])} ${f1(b[1])}" stroke="${iron.lit}" stroke-width="${SO.w(2)}" opacity="0.6"/>`);
+    SO.slab(f, ellP(t, SO.w(32), SO.w(13), 0, 14), [SO.w(3), SO.w(-3)], iron, { frontLum: 0.7, smooth: true });
+    if (k === 1) f.raw(`<path d="M${f1(lerp(t, b, 0.5)[0])} ${f1(lerp(t, b, 0.5)[1])} L${f1(b[0])} ${f1(b[1])}" stroke="#7a0a0a" stroke-width="${SO.w(16)}" stroke-linecap="round" opacity="0.85"/>`); }
   return A0([0, 0.27], [[-0.08, 0.26], [-0.03, 0.27], [0, 0.27], [0.03, 0.27], [0.08, 0.26]], [[-0.08, 0.26], [0.08, 0.26]], [[0.0, 0.02]], [0.0, 0.15, 0.006, 0.02], '#8e9090', { fireW: 0.4, fireH: 0.5 }); },
   after(C, A, course) { if (course === 'physical') { C.layer('fx'); const p = C.rotPt(C.P(0.0, 0.02, C.Z)); C.raw(FX.drop(C.r, [p[0], p[1] + 14], 1, 'blood')); } } });
 
@@ -93,10 +93,10 @@ def('pentecost', { size: 0.44, Yc: 0.2, look: 0.3, set: { rot: 0, hang: true }, 
   const br = SO.MAT.bronze(), t = 0.3, c = q(0, 0.1);
   for (const sx of [-1, 0, 1]) chainF(f, q(sx * 0.15, 0.12), q(0, 0.6), 14, SO.w(5), IRON());
   for (let k = 0; k < 7; k++) { const a = Math.PI + k / 6 * Math.PI, p = [c[0] + Math.cos(a) * 0.15 * u, c[1] + Math.sin(a) * 0.15 * u * t]; if (k > 0 && k < 6) continue; }
-  ring(f, c, 0.17 * u, 0.17 * u * t, SO.w(12), br); ring(f, c, 0.08 * u, 0.08 * u * t, SO.w(8), br);
+  ring(f, c, 0.17 * u, 0.17 * u * t, SO.w(20), br); ring(f, c, 0.08 * u, 0.08 * u * t, SO.w(8), br);
   for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2, p0 = [c[0] + Math.cos(a) * 0.08 * u, c[1] + Math.sin(a) * 0.08 * u * t], p1 = [c[0] + Math.cos(a) * 0.17 * u, c[1] + Math.sin(a) * 0.17 * u * t]; SO.tube(f, p => p, [p0, p1], SO.w(6), br, { straight: true }); }
   const lamps = [0.5, 1.2, 1.9, 2.6, 0, 3.14].map(a => [c[0] + Math.cos(a + 0.2) * 0.125 * u, c[1] + Math.sin(a + 0.2) * 0.125 * u * t]).concat([c]).sort((a, b) => a[1] - b[1]);
-  for (const p of lamps) { f.raw(`<path d="M${f1(p[0] - SO.w(14))} ${f1(p[1] - SO.w(10))} Q${f1(p[0] - SO.w(14))} ${f1(p[1] + SO.w(24))} ${f1(p[0])} ${f1(p[1] + SO.w(30))} Q${f1(p[0] + SO.w(14))} ${f1(p[1] + SO.w(24))} ${f1(p[0] + SO.w(14))} ${f1(p[1] - SO.w(10))} Z" fill="#8aa89a" opacity="0.6" stroke="${INK}" stroke-width="${SO.w(2)}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] - SO.w(10))}" rx="${SO.w(14)}" ry="${SO.w(4)}" fill="#c8a040" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); smallFlame(f, [p[0], p[1] - SO.w(12)], SO.w(30)); }
+  for (const p of lamps) { f.raw(`<path d="M${f1(p[0] - SO.w(26))} ${f1(p[1] - SO.w(16))} Q${f1(p[0] - SO.w(26))} ${f1(p[1] + SO.w(44))} ${f1(p[0])} ${f1(p[1] + SO.w(56))} Q${f1(p[0] + SO.w(26))} ${f1(p[1] + SO.w(44))} ${f1(p[0] + SO.w(26))} ${f1(p[1] - SO.w(16))} Z" fill="#8aa89a" opacity="0.6" stroke="${INK}" stroke-width="${SO.w(2)}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] - SO.w(16))}" rx="${SO.w(26)}" ry="${SO.w(7)}" fill="#c8a040" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); smallFlame(f, [p[0], p[1] - SO.w(18)], SO.w(56)); }
   return A0([0, 0.18], [[-0.17, 0.1], [-0.1, 0.13], [0, 0.14], [0.1, 0.13], [0.17, 0.1]], [[-0.15, 0.06], [0.15, 0.06]], [[0, 0.04]], [0.08, 0.1, 0.02, 0.01], '#e2c28a', { fireW: 0.5, fireH: 0.4 }); } });
 
 // ---- WAX HEART: a red wax heart stuck with pins, a thread wound about it
@@ -215,9 +215,9 @@ def('pomegranate', { size: 0.26, Yc: 0.11, look: 0.1, set: rot([-10, 12]), draw(
 
 // ---- THORN HEDGE: a hawthorn branch, its long thorns and small leaves, white may flowers
 def('barbs', { size: 0.42, Yc: 0.18, look: 0, set: rot([-16, 20]), draw({ f, u, q, v }) {
-  const st = [q(-0.2, 0.0), q(-0.08, 0.1), q(0.04, 0.16), q(0.2, 0.3)]; f.raw(`<path d="${SO.sm(st, false)}" stroke="${INK}" stroke-width="${SO.w(14)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(st, false)}" stroke="#4a3a2a" stroke-width="${SO.w(9)}" fill="none" stroke-linecap="round"/>`);
-  for (let k = 0; k < 10; k++) { const p = lerp(st[Math.floor(k / 3.4)], st[Math.floor(k / 3.4) + 1], (k % 3.4) / 3.4), sd = k % 2 ? 1 : -1, e = [p[0] + SO.w(10) * sd, p[1] - SO.w(36) * sd]; f.raw(`<path d="M${f1(p[0] - SO.w(4))} ${f1(p[1])} L${f1(e[0])} ${f1(e[1])} L${f1(p[0] + SO.w(4))} ${f1(p[1])} Z" fill="#3a2a1e" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
-  for (const [i, tt] of [[0, 0.5], [1, 0.4], [2, 0.6]]) { const p = lerp(st[i], st[i + 1], tt); for (let j = 0; j < 3; j++) f.raw(`<ellipse cx="${f1(p[0] + (j - 1) * SO.w(16))}" cy="${f1(p[1] - SO.w(16))}" rx="${SO.w(10)}" ry="${SO.w(7)}" fill="#4a6a34" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); for (let j = 0; j < 2; j++) dot(f, [p[0] + (j - 0.5) * SO.w(22), p[1] - SO.w(30)], SO.w(6), '#f0ece0', 1.2); }
+  const st = [q(-0.2, 0.0), q(-0.08, 0.1), q(0.04, 0.16), q(0.2, 0.3)]; f.raw(`<path d="${SO.sm(st, false)}" stroke="${INK}" stroke-width="${SO.w(30)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(st, false)}" stroke="#4a3a2a" stroke-width="${SO.w(22)}" fill="none" stroke-linecap="round"/>`);
+  for (let k = 0; k < 10; k++) { const p = lerp(st[Math.floor(k / 3.4)], st[Math.floor(k / 3.4) + 1], (k % 3.4) / 3.4), sd = k % 2 ? 1 : -1, e = [p[0] + SO.w(20) * sd, p[1] - SO.w(70) * sd]; f.raw(`<path d="M${f1(p[0] - SO.w(9))} ${f1(p[1])} L${f1(e[0])} ${f1(e[1])} L${f1(p[0] + SO.w(9))} ${f1(p[1])} Z" fill="#3a2a1e" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
+  for (const [i, tt] of [[0, 0.5], [1, 0.4], [2, 0.6]]) { const p = lerp(st[i], st[i + 1], tt); for (let j = 0; j < 3; j++) f.raw(`<ellipse cx="${f1(p[0] + (j - 1) * SO.w(34))}" cy="${f1(p[1] - SO.w(34))}" rx="${SO.w(22)}" ry="${SO.w(15)}" fill="#4a6a34" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); for (let j = 0; j < 2; j++) dot(f, [p[0] + (j - 0.5) * SO.w(46), p[1] - SO.w(62)], SO.w(13), '#f0ece0', 2); }
   return A0([0.2, 0.3], [[-0.08, 0.1], [0.04, 0.16], [0.12, 0.23], [0.2, 0.3]], [[-0.08, 0.1], [0.1, 0.2]], [[-0.2, 0.0]], [0.04, 0.16, 0.01, 0.01], '#c8a878', { fireW: 0.4, fireH: 0.5 }); } });
 
 // ---- MITTEN: a pair of thick wool mittens, their cuffs and the cord between them
@@ -232,7 +232,7 @@ def('mitten', { size: 0.34, Yc: 0.15, look: 0, set: rot([-10, 8]), draw({ f, u, 
 // ---- CALTROP: four iron spikes forged so one always stands up, a couple more scattered
 def('caltrops', { size: 0.24, Yc: 0.09, look: 0.2, draw({ f, u, q, v }) {
   const iron = IRON(); for (const [x, y, s, a] of [[0, 0.03, 1, 0], [-0.12, 0.0, 0.6, 0.6], [0.12, 0.01, 0.55, -0.4]]) { const c = q(x, y + 0.04 * s);
-    for (const [dx, dy] of [[0, -1], [-0.9, 0.45], [0.9, 0.45], [0.2, 0.3]].map(([a1, b1]) => [a1 * Math.cos(a) - b1 * Math.sin(a), a1 * Math.sin(a) + b1 * Math.cos(a)])) { const e = [c[0] + dx * 0.07 * u * s, c[1] + dy * 0.07 * u * s]; f.raw(`<path d="M${f1(c[0] - SO.w(5) * s)} ${f1(c[1])} L${f1(e[0])} ${f1(e[1])} L${f1(c[0] + SO.w(5) * s)} ${f1(c[1])} Z" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(2)}"/><path d="M${f1(c[0])} ${f1(c[1])} L${f1(e[0])} ${f1(e[1])}" stroke="${iron.lit}" stroke-width="${SO.w(1.4)}" opacity="0.6"/>`); } dot(f, c, SO.w(6) * s, iron.mid); }
+    for (const [dx, dy] of [[0, -1], [-0.9, 0.45], [0.9, 0.45], [0.2, 0.3]].map(([a1, b1]) => [a1 * Math.cos(a) - b1 * Math.sin(a), a1 * Math.sin(a) + b1 * Math.cos(a)])) { const e = [c[0] + dx * 0.085 * u * s, c[1] + dy * 0.085 * u * s]; f.raw(`<path d="M${f1(c[0] - SO.w(12) * s)} ${f1(c[1])} L${f1(e[0])} ${f1(e[1])} L${f1(c[0] + SO.w(12) * s)} ${f1(c[1])} Z" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(3)}"/><path d="M${f1(c[0])} ${f1(c[1])} L${f1(e[0])} ${f1(e[1])}" stroke="${iron.lit}" stroke-width="${SO.w(3)}" opacity="0.6"/>`); } dot(f, c, SO.w(13) * s, iron.mid, 2.4); }
   return A0([0, 0.1], [[-0.06, 0.04], [-0.02, 0.08], [0, 0.1], [0.03, 0.07], [0.06, 0.04]], [[-0.06, 0.04], [0.06, 0.04]], [[0, 0.0]], [0.0, 0.05, 0.006, 0.006], '#8e9090', { fireW: 0.6, fireH: 0.6 }); } });
 
 // ---- SAINT'S BANNER: a painted banner on its crossbar and staff, swallow-tailed, fringed
@@ -320,8 +320,8 @@ def('yulelog', { size: 0.5, Yc: 0.16, look: 0.15, set: rot([-6, 6]), draw({ f, u
 
 // ---- CROWN OF THORNS: a ring of plaited thorn branches
 def('crown', { size: 0.34, Yc: 0.12, look: 0.35, set: rot([-8, 8]), draw({ f, u, q, v }) {
-  const c = q(0, 0.1), t = 0.4; for (let s = 0; s < 3; s++) { const pts = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * Math.PI * 2; return [c[0] + Math.cos(a) * 0.14 * u + Math.sin(a * 6 + s * 2) * SO.w(6), c[1] + Math.sin(a) * 0.14 * u * t + Math.cos(a * 5 + s) * SO.w(6)]; }); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(11)}" fill="none"/><path d="${SO.sm(pts, false)}" stroke="${['#4a3a2a', '#5a4630', '#3a2e22'][s]}" stroke-width="${SO.w(7)}" fill="none"/>`); }
-  for (let k = 0; k < 30; k++) { const a = k / 30 * Math.PI * 2, p = [c[0] + Math.cos(a) * 0.14 * u, c[1] + Math.sin(a) * 0.14 * u * t], d = [Math.cos(a + 0.8 * (k % 2 ? 1 : -1)), Math.sin(a + 0.8) * 0.6 - 0.6]; f.raw(`<path d="M${f1(p[0])} ${f1(p[1])} l${f1(d[0] * SO.w(22))} ${f1(d[1] * SO.w(22))}" stroke="${INK}" stroke-width="${SO.w(4)}" stroke-linecap="round"/><path d="M${f1(p[0])} ${f1(p[1])} l${f1(d[0] * SO.w(20))} ${f1(d[1] * SO.w(20))}" stroke="#7a6448" stroke-width="${SO.w(2)}" stroke-linecap="round"/>`); }
+  const c = q(0, 0.1), t = 0.4; for (let s = 0; s < 3; s++) { const pts = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * Math.PI * 2; return [c[0] + Math.cos(a) * 0.14 * u + Math.sin(a * 6 + s * 2) * SO.w(12), c[1] + Math.sin(a) * 0.14 * u * t + Math.cos(a * 5 + s) * SO.w(12)]; }); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(22)}" fill="none"/><path d="${SO.sm(pts, false)}" stroke="${['#4a3a2a', '#5a4630', '#3a2e22'][s]}" stroke-width="${SO.w(15)}" fill="none"/>`); }
+  for (let k = 0; k < 30; k++) { const a = k / 30 * Math.PI * 2, p = [c[0] + Math.cos(a) * 0.14 * u, c[1] + Math.sin(a) * 0.14 * u * t], d = [Math.cos(a + 0.8 * (k % 2 ? 1 : -1)), Math.sin(a + 0.8) * 0.6 - 0.6]; f.raw(`<path d="M${f1(p[0])} ${f1(p[1])} l${f1(d[0] * SO.w(40))} ${f1(d[1] * SO.w(40))}" stroke="${INK}" stroke-width="${SO.w(8)}" stroke-linecap="round"/><path d="M${f1(p[0])} ${f1(p[1])} l${f1(d[0] * SO.w(37))} ${f1(d[1] * SO.w(37))}" stroke="#7a6448" stroke-width="${SO.w(4)}" stroke-linecap="round"/>`); }
   return A0([0, 0.16], [[-0.14, 0.1], [-0.1, 0.14], [0, 0.156], [0.1, 0.14], [0.14, 0.1]], [[-0.13, 0.08], [0.13, 0.08]], [[0, 0.044]], [0.09, 0.08, 0.012, 0.01], '#a88a5a', { fireW: 0.6, fireH: 0.5 }); } });
 
 // ---- TOURNIQUET: a field tourniquet: the linen band, its windlass stick and brass buckle
@@ -378,7 +378,7 @@ def('talisman', { size: 0.3, Yc: 0.13, look: 0, set: { rot: 0, hang: true }, dra
   const pb = SO.mat(['#6a6a70', '#a8842e'][v % 2], 'metal', { lit: ['#c0c0c8', '#ffe8a0'][v % 2] }), c = q(0, 0.11);
   cordLine(f, [q(-0.02, 0.2), q(0, 0.6)], SO.w(4), '#4a3020'); ring(f, q(0, 0.21), 0.015 * u, 0.015 * u, SO.w(5), pb);
   SO.slab(f, ellP(c, 0.09 * u, 0.09 * u, 0, 40), [SO.w(4), SO.w(-3)], pb, { frontLum: 0.8, smooth: true });
-  for (const a0 of [0, Math.PI]) f.raw(`<path d="${SO.pd([0, 1, 2].map(k => { const a = a0 + Math.PI / 2 + k * Math.PI * 2 / 3; return [c[0] + Math.cos(a) * 0.055 * u, c[1] - Math.sin(a) * 0.055 * u]; }))}" stroke="${INK}" stroke-width="${SO.w(2.4)}" fill="none"/>`);
+  for (const a0 of [0, Math.PI / 4]) f.raw(`<path d="${SO.pd([0, 1, 2, 3].map(k => { const a = a0 + k * Math.PI / 2; return [c[0] + Math.cos(a) * 0.055 * u, c[1] - Math.sin(a) * 0.055 * u]; }))}" stroke="${INK}" stroke-width="${SO.w(2.4)}" fill="none"/>`);
   ring(f, c, 0.075 * u, 0.075 * u, SO.w(2), pb); for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; f.raw(`<path d="M${f1(c[0] + Math.cos(a) * 0.078 * u)} ${f1(c[1] + Math.sin(a) * 0.078 * u)} l${SO.w(3)} ${SO.w(4)}" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); }
   return A0([0, 0.2], [[-0.09, 0.11], [-0.064, 0.174], [0, 0.2], [0.064, 0.174], [0.09, 0.11]], [[-0.07, 0.05], [0.07, 0.05]], [[0, 0.02]], [0.03, 0.1, 0.015, 0.015], '#c0c0c8'); } });
 
@@ -410,7 +410,7 @@ def('bellwheel', { size: 0.62, Yc: 0.3, look: 0, set: { rot: 0 }, draw({ f, u, q
 
 // ---- HORSESHOE: an iron horseshoe nailed up, points up to hold the luck, its nails
 def('horseshoe', { size: 0.28, Yc: 0.12, look: 0, set: rot([0, 6, -6]), draw({ f, u, q, v }) {
-  const iron = SO.mat('#4a4a4e', 'metal', { lit: '#9a9a9e' }), pts = Array.from({ length: 22 }, (_, i) => { const a = Math.PI * (1.15 + i / 21 * 1.7); return q(Math.cos(a) * 0.09, 0.13 + Math.sin(a) * 0.11); });
+  const iron = SO.mat('#4a4a4e', 'metal', { lit: '#9a9a9e' }), pts = Array.from({ length: 22 }, (_, i) => { const a = Math.PI * (2 / 3 + i / 21 * 5 / 3); return q(Math.cos(a) * 0.09, 0.12 + Math.sin(a) * 0.11); });
   SO.tube(f, p => p, pts.reverse(), SO.w(30), iron); for (let k = 0; k < 7; k++) { const p = pts[2 + k * 3]; f.raw(`<rect x="${f1(p[0] - SO.w(3))}" y="${f1(p[1] - SO.w(3))}" width="${SO.w(6)}" height="${SO.w(6)}" fill="#0a0806"/>`); }
   for (const i of [0, 21]) f.raw(`<path d="M${pts[i].join(' ')} l${SO.w(12)} ${SO.w(-2)}" stroke="#d8a070" stroke-width="${SO.w(3)}" opacity="0.5"/>`);
   return A0([0, 0.24], [[-0.09, 0.15], [-0.06, 0.2], [0, 0.22], [0.06, 0.2], [0.09, 0.15]], [[-0.06, 0.03], [0.06, 0.03]], [[0, 0.02]], [0.08, 0.12, 0.01, 0.015], '#9a9a9e'); } });
