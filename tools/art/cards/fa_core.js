@@ -58,10 +58,11 @@ function courseFx(C, course, A, sz) {
 
 // ---- a card from its kind's builder
 function make(id, type) {
-  const sp = TYPES[type], hs = hashOf(id), v = hs % 7;
-  const C = floatSet(id, Object.assign({ seed: 300 + hs % 600, size: sp.size, Yc: sp.Yc ?? sp.size / 2, look: sp.look ?? 0.2 }, typeof sp.set === 'function' ? sp.set(v, id) : sp.set || {}));
+  // an attuned card's course variant is <id>~<course>: the same object (its hash from the card's own id), that course's effect and room
+  const [cid, cv] = id.split('~'), sp = TYPES[type], hs = hashOf(cid), v = hs % 7;
+  const C = floatSet(id, Object.assign({ seed: 300 + hs % 600, size: sp.size, Yc: sp.Yc ?? sp.size / 2, look: sp.look ?? 0.2 }, cv ? { course: cv } : {}, typeof sp.set === 'function' ? sp.set(v, cid) : sp.set || {}));
   C.seedN = hs % 50; let A = {};
-  C.prop(0, 0, C.Z, (f, m, u) => { A = sp.draw({ f, u, q: L(u), C, r: C.r, course: C.course, v, id }) || {}; }, sp.fig ? { fig: sp.fig } : undefined);
+  C.prop(0, 0, C.Z, (f, m, u) => { A = sp.draw({ f, u, q: L(u), C, r: C.r, course: C.course, v, id: cid }) || {}; }, sp.fig ? { fig: sp.fig } : undefined);
   if (sp.after) sp.after(C, A, C.course, v);
   if (!A.noFx) courseFx(C, C.course, A, sp.size);
   return C.svg();

@@ -196,7 +196,7 @@ function shard(r, p, d, z, c) {   // an angular ice splinter pointing along d, i
   const n = [-d[1], d[0]], tip = add(p, mul(d, z)), tail = add(p, mul(d, -z * 0.55)), a = add(p, mul(n, z * 0.22)), b = add(add(p, mul(n, -z * 0.16)), mul(d, z * 0.1));
   return `<path d="M${f1(tail[0])},${f1(tail[1])}L${f1(a[0])},${f1(a[1])}L${f1(tip[0])},${f1(tip[1])}L${f1(b[0])},${f1(b[1])}Z" fill="${c.body}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="miter"/><path d="M${f1(a[0])},${f1(a[1])}L${f1(tip[0])},${f1(tip[1])}" stroke="${c.core}" stroke-width="1.4"/><path d="M${f1(tail[0])},${f1(tail[1])}L${f1(b[0])},${f1(b[1])}" stroke="${c.dark}" stroke-width="1.6"/>`;
 }
-function stroke(r, course, pts, w, o = {}) {
+function stroke0(r, course, pts, w, o = {}) {
   const c = COL[course], P = K.catmull(pts, 10), L = K.plen(P);
   const at = t => { const i = Math.min(P.length - 2, Math.floor(t * (P.length - 1))); return [P[i], norm(sub(P[i + 1], P[i]))]; };
   if (!c) return K.drybrush(r, P.filter((q, i) => i % 3 === 0 || i === P.length - 1), w, INK, { profile: t => 0.15 + 0.85 * t, dry: 0.8, body: false, op: 0.85, bristles: 10 });
@@ -235,7 +235,7 @@ function stroke(r, course, pts, w, o = {}) {
   return `<g data-fx="element-path-${course}">${s}</g>`;
 }
 // ---- where it lands
-function impact(r, course, c0, R, o = {}) {
+function impact0(r, course, c0, R, o = {}) {
   const c = COL[course], floorY = o.floorY;
   if (!c) return K.impact(r, c0, R, INK, { rays: 7, core: false });
   let s = '';
@@ -268,6 +268,109 @@ function impact(r, course, c0, R, o = {}) {
   else if (course === 'void') { s += hole(r, c0, R * 1.15, c); }
   return `<g data-fx="element-${course}">${s}</g>`;
 }
+
+// ---- the realistic courses (Cole, 2026-12-07: the object cards' effects (fx_real.js) are "pretty much perfect"; the heroes'
+// cards keep their scenes and take the same effects). stroke() is the course travelling along the throw, impact() where it
+// lands. Same places, same sizes as before (L61's coverage), drawn as fx_real draws them: flame coloured from a white root
+// to red tips under its smoke, clear ice, a forked bolt with its glow, clear water breaking into drops, layered fume, a
+// dark that pulls the light in.
+const FX = require('./fx_real');
+const fxId = (r, p) => p + Math.floor(r() * 1e9).toString(36);
+// a splinter of clear ice flying along d: white at its root fading to pale blue, a facet line, a lit edge, a fine blue-grey contour
+function iceShard(r, p, d, z) { const n = [-d[1], d[0]], tip = add(p, mul(d, z)), tail = add(p, mul(d, -z * 0.5)), a = add(p, mul(n, z * 0.2)), b = add(add(p, mul(n, -z * 0.15)), mul(d, z * 0.1)), id = fxId(r, 'is');
+  return `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(tail[0])}" y1="${f1(tail[1])}" x2="${f1(tip[0])}" y2="${f1(tip[1])}"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d8eef8"/><stop offset="1" stop-color="#9ac8e4" stop-opacity="0.85"/></linearGradient></defs>`
+    + `<path d="M${f1(tail[0])},${f1(tail[1])}L${f1(a[0])},${f1(a[1])}L${f1(tip[0])},${f1(tip[1])}L${f1(b[0])},${f1(b[1])}Z" fill="url(#${id})" stroke="#4a6a80" stroke-width="1.3" stroke-linejoin="round"/>`
+    + `<path d="M${f1(a[0])},${f1(a[1])}L${f1(tip[0])},${f1(tip[1])}" stroke="#ffffff" stroke-width="1.4" opacity="0.9"/><path d="M${f1(lerp(tail, a, 0.5)[0])},${f1(lerp(tail, a, 0.5)[1])}L${f1(lerp(p, tip, 0.6)[0])},${f1(lerp(p, tip, 0.6)[1])}" stroke="#7aa8c8" stroke-width="0.9" opacity="0.8"/>`; }
+// a clear column of water along P (from the hand, widening), lit down its upper edge, with flow lines
+function bead(r, p, rad) { const id = fxId(r, 'bd'); return `<defs><radialGradient id="${id}" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#f4faff" stop-opacity="0.95"/><stop offset="0.45" stop-color="#8ab8d8" stop-opacity="0.75"/><stop offset="1" stop-color="#2e5a80" stop-opacity="0.85"/></radialGradient></defs><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(rad)}" fill="url(#${id})" stroke="#12263a" stroke-width="${f1(Math.max(0.7, rad * 0.12))}"/><ellipse cx="${f1(p[0] - rad * 0.35)}" cy="${f1(p[1] - rad * 0.38)}" rx="${f1(rad * 0.28)}" ry="${f1(rad * 0.18)}" fill="#ffffff" transform="rotate(-30 ${f1(p[0] - rad * 0.35)} ${f1(p[1] - rad * 0.38)})"/><path d="M${f1(p[0] - rad * 0.4)} ${f1(p[1] + rad * 0.5)} Q${f1(p[0])} ${f1(p[1] + rad * 0.75)} ${f1(p[0] + rad * 0.45)} ${f1(p[1] + rad * 0.45)}" stroke="#e8f4fa" stroke-width="${f1(Math.max(0.6, rad * 0.12))}" fill="none" opacity="0.8"/>`; }
+// a wave rising and turning over (as waterCurl, the shape the checks know as water) drawn as clear water: deep blue in its
+// belly, pale and see-through toward the lip, a white broken foam along the crest, beads thrown off the curl, mist
+function waveCurl(r, c0, R, dir) { const sx = (dir && dir[0] < 0) ? -1 : 1, id = fxId(r, 'wc');
+  const spine = [[-1.1, 0.35], [-0.6, 0.2], [-0.15, -0.25], [0.2, -0.7], [0.62, -0.85], [0.9, -0.62], [0.82, -0.32], [0.55, -0.3]].map(([x, y]) => add(c0, [sx * x * R, y * R]));
+  const sp = K.catmull(spine, 8), N = K.normals(sp), A = [], B = [];
+  sp.forEach((q, i) => { const t = i / (sp.length - 1), th = R * (0.06 + 0.2 * Math.sin(Math.PI * Math.min(1, t * 1.08))); A.push(add(q, mul(N[i], th))); B.push(add(q, mul(N[i], -th))); });
+  let s = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(c0[0])}" y1="${f1(c0[1] + R * 0.4)}" x2="${f1(c0[0] + sx * R * 0.5)}" y2="${f1(c0[1] - R * 0.9)}"><stop offset="0" stop-color="#1e4468" stop-opacity="0.95"/><stop offset="0.5" stop-color="#4a82b0" stop-opacity="0.85"/><stop offset="1" stop-color="#d8eef8" stop-opacity="0.8"/></linearGradient><filter id="${id}m" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${f1(R * 0.1)}"/></filter></defs>`;
+  s += `<ellipse cx="${f1(c0[0] + sx * R * 0.4)}" cy="${f1(c0[1] - R * 0.5)}" rx="${f1(R * 0.9)}" ry="${f1(R * 0.6)}" fill="#e8f4fa" opacity="0.3" filter="url(#${id}m)"/>`;
+  const body = [...A, ...B.slice().reverse()]; s += `<path d="${FX.S(body)}" fill="url(#${id})" stroke="#12263a" stroke-width="1.6" stroke-linejoin="round"/>`;
+  for (let k = 0; k < 4; k++) { const seg = sp.slice(Math.floor(sp.length * (0.08 + 0.08 * k)), Math.floor(sp.length * (0.55 + 0.08 * k))).map((q, i) => add(q, mul(N[0], 0))).map((q, i, arr) => add(q, [0, R * (-0.1 + k * 0.06)])); if (seg.length > 2) s += `<path d="${FX.S(seg, false)}" stroke="${k % 2 ? '#a8d0e8' : '#2a5880'}" stroke-width="1.4" fill="none" opacity="0.65"/>`; }
+  // the foam along the crest: broken white, thick and thin, beads thrown off it
+  const top = (A[Math.floor(A.length / 2)][1] < B[Math.floor(B.length / 2)][1]) ? A : B, a0 = Math.floor(top.length * 0.3), a1 = Math.floor(top.length * 0.92);
+  for (let i = a0; i < a1; i += 3) { const seg = top.slice(i, Math.min(a1, i + 2 + Math.floor(r() * 3))); if (seg.length > 1 && r() < 0.8) s += `<path d="${FX.S(seg, false)}" stroke="#ffffff" stroke-width="${f1(R * (0.03 + r() * 0.04))}" fill="none" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 9; i++) { const q = top[a0 + Math.floor(r() * (a1 - a0))]; s += bead(r, add(q, [(r() - 0.5) * R * 0.2, -R * (0.05 + r() * 0.2)]), R * (0.025 + r() * 0.035)); }
+  for (let i = 0; i < 6; i++) { const q = add(spine[6], [(r() - 0.5) * R * 0.5, (r() - 0.2) * R * 0.4]); s += bead(r, q, R * (0.03 + r() * 0.04)); }
+  for (let i = 0; i < 14; i++) { const a = -Math.PI * (0.1 + r() * 0.8), dd = R * (0.8 + r() * 0.7), q = add(c0, [Math.cos(a) * dd * sx, Math.sin(a) * dd * 0.8]); s += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(R * (0.012 + r() * 0.018))}" fill="#f4faff" opacity="0.85"/>`; }
+  return s; }
+function waterBody(r, P, w) { const N = K.normals(P), A = [], B = []; P.forEach((q, i) => { const t = i / (P.length - 1), ww = w * (0.35 + 0.65 * t); A.push(add(q, mul(N[i], -ww))); B.push(add(q, mul(N[i], ww))); });
+  const id = fxId(r, 'wb'); let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f2"/><stop offset="0.45" stop-color="#6a9cc4" stop-opacity="0.9"/><stop offset="1" stop-color="#2a5078" stop-opacity="0.9"/></linearGradient></defs>`;
+  s += `<path d="${FX.S([...A, ...B.slice().reverse()])}" fill="url(#${id})" stroke="#1a3450" stroke-width="1.6"/>`;
+  s += `<path d="${FX.S(A.slice(1, -1), false)}" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.8"/>`;
+  for (let i = 2; i < P.length - 2; i += 3) { const q = P[i], d = norm(sub(P[i + 1], q)), f = add(q, mul(N[i], (r() - 0.5) * w * 0.6)); s += `<path d="M${f1(f[0])},${f1(f[1])}l${f1(d[0] * w * 1.1)},${f1(d[1] * w * 1.1)}" stroke="#e8f4fa" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>`; }
+  return s; }
+function stroke(r, course, pts, w, o = {}) {
+  const c = COL[course], P = K.catmull(pts, 10), L = K.plen(P);
+  const at = t => { const i = Math.min(P.length - 2, Math.floor(t * (P.length - 1))); return [P[i], norm(sub(P[i + 1], P[i]))]; };
+  if (!c) return stroke0(r, course, pts, w, o);
+  let s = '';
+  if (course === 'fire') {   // the flame carried along the throw: masses of fire growing as they go, leaning with the throw, smoke off the far end
+    const n = Math.max(4, Math.round(L / (w * 2.2)));
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, [q, d] = at(t), Wf = w * (0.8 + 1.1 * t), Hf = w * (1.1 + 1.5 * t); s += FX.fire(r, [q[0], q[1] + Hf * 0.3], Wf, Hf, { n: 3, drift: Math.max(-0.9, Math.min(0.9, d[0] * 0.7)), smoke: t > 0.65 ? 0.4 : 0, bare: i % 2 === 1 }); }
+  } else if (course === 'frost') {   // a stream of clear ice splinters flying along the path in the cold breath, flakes
+    s += FX.coldWisps(r, P[0], at(0.5)[1], L, 8);
+    const n = Math.max(8, Math.round(L / (w * 0.9)));
+    for (let i = 0; i < n; i++) { const t = i / (n - 1), [q, d] = at(t), nn = [-d[1], d[0]], j = add(q, mul(nn, (r() - 0.5) * w * 1.6)), dd = norm(add(d, mul(nn, (r() - 0.5) * 0.5))); s += iceShard(r, j, dd, w * (0.9 + r() * 0.8) * (1.1 - 0.3 * t)); }
+    for (let i = 0; i < 22; i++) { const [q] = at(r()); s += FX.flake(r, add(q, [(r() - 0.5) * w * 3, (r() - 0.5) * w * 2.4]), 2.4 + r() * 3); }
+  } else if (course === 'lightning') {   // the bolt itself, forked, its white channel in its glow, from the hand to the target
+    s += FX.bolt(r, P[0], P[P.length - 1], { w: Math.max(3, w * 0.22), forks: 4, amp: 0.22, impact: false });
+    for (let k = 3; k < 9; k += 3) { const [q] = at(k / 10); s += FX.bolt(r, q, add(q, [(r() - 0.3) * w * 5, (r() < 0.5 ? -1 : 1) * w * (2 + r() * 2.5)]), { w: Math.max(2, w * 0.12), forks: 1, amp: 0.3, impact: false }); }
+  } else if (course === 'water') {   // a clear jet that breaks apart: the column from the hand, then spray and drops
+    const cut = Math.round(P.length * 0.62); s += waterBody(r, P.slice(0, cut + 1), w * 1.1);
+    for (let i = 0; i < 14; i++) { const t = 0.6 + r() * 0.4, [q, dd] = at(t); s += bead(r, add(q, [(r() - 0.5) * w * 3 * t, (r() - 0.5) * w * 2.2 * t]), w * (0.08 + r() * 0.16)); }
+    for (let i = 0; i < 30; i++) { const [q] = at(0.55 + r() * 0.45); const p = add(q, [(r() - 0.5) * w * 4, (r() - 0.5) * w * 3]); s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.8 + r() * 1.6)}" fill="#e8f4fa" opacity="0.8"/>`; }
+  } else if (course === 'toxin') {   // a see-through fume drifting along the path, ooze dripping off it
+    const n = Math.max(4, Math.round(L / (w * 2.6)));
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, [q, d] = at(t); s += FX.fume(r, add(q, [0, w * 0.5]), w * (1.4 + t * 1.1), { rise: w * (2 + t * 1.6), n: 4, drift: d[0] * 0.3 }); }
+    for (let i = 0; i < 4; i++) { const [q] = at(0.25 + r() * 0.7); s += FX.drop(r, add(q, [(r() - 0.5) * w * 2, w * 0.9]), 0.7 + r() * 0.4, 'toxin'); }
+  } else if (course === 'void') {   // a dark rift travelling along the path: ragged, black, its lips lit violet, the light pulled in to it
+    const A2 = [], B2 = [], N = K.normals(P);
+    P.forEach((q, i) => { const t = i / (P.length - 1), ww = w * 1.5 * Math.sin(Math.PI * Math.min(1, t * 1.05)) * (0.7 + r() * 0.5); A2.push(add(q, mul(N[i], ww))); B2.push(add(q, mul(N[i], -ww * 0.7))); });
+    const d = FX.S([...A2, ...B2.slice().reverse()]);
+    s += FX.voidAura(r, P[Math.floor(P.length / 2)], w * 2.2, d);
+    s += `<path d="${d}" fill="#06030a" stroke="#1a0c28" stroke-width="2"/><path d="${FX.S(A2, false)}" stroke="#b48ae8" stroke-width="1.8" fill="none" opacity="0.85"/><path d="${FX.S(B2, false)}" stroke="#6a4a9a" stroke-width="1.2" fill="none" opacity="0.7"/>`;
+    for (let i = 0; i < 4; i++) { const [q, dd] = at(0.2 + i * 0.2), nn = [-dd[1], dd[0]], sg = i % 2 ? 1 : -1; s += FX.vein(r, [q, add(q, mul(nn, sg * w * 1.6)), add(add(q, mul(nn, sg * w * 2.8)), mul(dd, w * 0.8))], 2.4); }
+  }
+  return `<g data-fx="element-path-${course}">${s}</g>`;
+}
+function impact(r, course, c0, R, o = {}) {
+  const c = COL[course], floorY = o.floorY;
+  if (!c) return impact0(r, course, c0, R, o);
+  let s = '';
+  if (course === 'fire') { const by = floorY ? Math.min(floorY, c0[1] + R * 0.9) : c0[1] + R * 0.9;
+    s += FX.fire(r, [c0[0], by], R * 1.15, R * 1.7, { n: 5, smoke: 0.6, drift: (o.dir || [1, 0])[0] * 0.25 + 0.12 });
+    if (floorY) s += `<g filter="url(#kRag)"><ellipse cx="${f1(c0[0])}" cy="${f1(floorY)}" rx="${f1(R * 1.3)}" ry="${f1(R * 0.2)}" fill="#1a0e06" opacity="0.45"/></g>`; }
+  else if (course === 'frost') { const d = norm(o.dir || [1, 0]), fy = floorY || c0[1] + R * 0.8; let sh = '';
+    for (let i = 0; i < 22; i++) { const p = add(c0, [(r() - 0.35) * R * 1.1, (r() - 0.2) * R * 0.6]), a = (r() < 0.7 ? Math.atan2(d[1], d[0]) + (r() - 0.4) * 2.2 : -Math.PI / 2 + (r() - 0.5) * 1.4), z = R * (i % 4 === 0 ? 0.7 + r() * 0.6 : 0.4 + r() * 0.5); sh += iceShard(r, add(p, [Math.cos(a) * z * 0.45, Math.sin(a) * z * 0.45]), [Math.cos(a), Math.sin(a)], z); }
+    s += FX.iceSheath(r, [[c0[0] - R * 1.1, fy - 2], [c0[0] - R * 0.3, fy - 6], [c0[0] + R * 0.5, fy - 3], [c0[0] + R * 1.4, fy - 5]], 7);
+    s += FX.rime(r, [[c0[0] - R * 1.1, fy - 4], [c0[0] - R * 0.3, fy - 8], [c0[0] + R * 0.5, fy - 5], [c0[0] + R * 1.4, fy - 7]], { w: 3, len: R * 0.35 });
+    s += FX.coldWisps(r, c0, d, R * 2.2, 6) + sh;
+    for (let i = 0; i < 18; i++) s += FX.flake(r, add(c0, [(r() - 0.4) * R * 3, (r() - 0.6) * R * 2.2]), 2.4 + r() * 3.4); }
+  else if (course === 'lightning') { s += FX.strike(r, c0, R * 0.7);
+    for (let k = 0; k < 5; k++) { const a = -2.6 + k * 0.8 + (r() - 0.5) * 0.4; s += FX.bolt(r, c0, add(c0, [Math.cos(a) * R * 1.9, Math.sin(a) * R * 1.5]), { w: Math.max(2, R * 0.05), forks: 2, amp: 0.3, impact: false }); }
+    if (floorY) s += scar(r, [c0[0], floorY], R * 1.6, c); }
+  else if (course === 'water') { const d = norm(o.dir || [1, 0]);
+    { const id = fxId(r, 'wm'); s += `<defs><filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${f1(R * 0.12)}"/></filter></defs><ellipse cx="${f1(c0[0])}" cy="${f1(c0[1])}" rx="${f1(R * 1.3)}" ry="${f1(R * 0.9)}" fill="#d8ecf6" opacity="0.35" filter="url(#${id})"/>`; }
+    s += waveCurl(r, c0, R * 0.98, d);
+    if (floorY) { const id = fxId(r, 'pd'); s += `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#cfe6f2" stop-opacity="0.9"/><stop offset="0.7" stop-color="#4a7aa8" stop-opacity="0.85"/><stop offset="1" stop-color="#1a3450" stop-opacity="0.8"/></radialGradient></defs><ellipse cx="${f1(c0[0] + R * 0.3)}" cy="${f1(floorY)}" rx="${f1(R * 1.6)}" ry="${f1(R * 0.24)}" fill="url(#${id})" stroke="#1a3450" stroke-width="1.4"/><path d="M${f1(c0[0] - R * 0.6)},${f1(floorY - 2)} q${f1(R * 0.5)},-4 ${f1(R)},0" stroke="#ffffff" stroke-width="1.6" fill="none" opacity="0.8"/>`; } }
+  else if (course === 'toxin') { const py = floorY ? Math.max(c0[1] + R * 0.6, floorY - R * 0.05) : c0[1] + R * 0.8;
+    s += FX.fume(r, add(c0, [0, R * 0.3]), R * 1.5, { rise: R * 2.3, n: 7, drift: (o.dir || [1, 0])[0] * 0.35 + 0.1 });
+    for (const dx of [-0.35, 0.1, 0.45]) s += FX.drop(r, add(c0, [R * dx, R * (0.45 + r() * 0.3)]), 0.8 + r() * 0.5, 'toxin');
+    const id = fxId(r, 'tp'); s += `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#b8c860" stop-opacity="0.9"/><stop offset="1" stop-color="#3a4a14" stop-opacity="0.85"/></radialGradient></defs><ellipse cx="${f1(c0[0] + R * 0.1)}" cy="${f1(py)}" rx="${f1(R * 1.1)}" ry="${f1(R * 0.2)}" fill="url(#${id})" stroke="#1e2410" stroke-width="1.4"/>`;
+    for (let i = 0; i < 5; i++) s += FX.bubble(r, [c0[0] + R * (-0.8 + r() * 1.7), py - R * 0.04], R * (0.05 + r() * 0.07)); }
+  else if (course === 'void') { const d = `M${f1(c0[0] - R * 1.15)},${f1(c0[1])} A${f1(R * 1.15)},${f1(R * 0.72)} 0 1 1 ${f1(c0[0] + R * 1.15)},${f1(c0[1])} A${f1(R * 1.15)},${f1(R * 0.72)} 0 1 1 ${f1(c0[0] - R * 1.15)},${f1(c0[1])} Z`;
+    s += FX.voidAura(r, c0, R * 1.3, d) + hole(r, c0, R * 1.15, c);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + r(), p0 = add(c0, [Math.cos(a) * R * 1.2, Math.sin(a) * R * 0.75]); s += FX.vein(r, [p0, add(p0, [Math.cos(a) * R * 0.5, Math.sin(a) * R * 0.35]), add(p0, [Math.cos(a + 0.3) * R * 0.9, Math.sin(a + 0.3) * R * 0.6])], 2.2); } }
+  return `<g data-fx="element-${course}">${s}</g>`;
+}
+
 // ---- poured: the stream leaves the mouth as ink and falls as the element, landing as the element
 function pour(r, course, mouth, floor, w) {
   const mid = [lerp(mouth, floor, 0.45)[0] + w * 2, lerp(mouth, floor, 0.45)[1]], pts = [mouth, add(mouth, [w * 2.5, w * 1.6]), mid, floor];
