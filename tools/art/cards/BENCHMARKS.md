@@ -1,0 +1,28 @@
+# Card art benchmarks (Cole, 2026-12-07)
+
+The bar every card picture must meet before Cole sees it. References: the abbey props (art/abbey_mock/props_kit.js) and
+the combat rooms Cole rates as good: nave, ossuary, sky_gate, sky_choir, throne, barrow_tomb, crypt_vault
+(assets/art/rooms). Cropped to the size of one card picture, a reference room holds 30 to 60 distinct readable things,
+each drawn at the abbey props' scale; the old cards blew one prop up to fill the frame and padded it with noise.
+
+1. **A small scene, not a blown-up prop.** The prop in a real place with a few things that belong with it. The main prop
+   about 40 to 60% of the picture's height, drawn at the abbey props' scale. Check: as many distinct readable things as a
+   reference room crop of the same size.
+2. **Physical logic.** Hidden parts stay hidden (a clapper inside its bell, a hoop's back half, a shackle's far leg).
+   Parts connect (a bell hangs from its headstock, a handle meets its body at rivets). Everything rests on a surface with
+   a contact shadow or hangs from a visible support; liquids run downhill, flames rise, drips fall. Nothing passes through
+   anything unless meant to. Highlights and shadows agree with the one key light; a flame lights what is near it. Scale
+   agrees between things.
+3. **Real objects in real proportions.** Period objects built from their real parts; no invented contraptions, toy
+   shapes or faces on objects. Check: could it stand in the abbey's cellarium or smithy?
+4. **Correct construction.** One viewpoint; rims and bases true ellipses at one tilt; parts joined; symmetric things
+   symmetric. No wobbly outlines.
+5. **Texture from real parts, not noise.** Staves, blocks, flags, planks, rivets, letters, stitches, each its own tone
+   with dark gaps. No mottle, felt or speckle; no mark too small to read at 200 px.
+6. **Signs of use.** Contents visible; wear where hands and use put it (rust at rivets, a worn lip, soot over a flame).
+7. **The references' light.** One key from the upper left, flat shadow side with fine crosshatch, one crisp highlight on
+   glossy things; low-key desaturated palette, warm pools only at flames; strong colour only for the element or blood.
+8. **Ink and focus like the rooms.** Clean outlines at the rooms' weight at the same size; no blur, fog or haze.
+9. **Element effects act on the object.** Ice forms on it, fire burns it, rot grows on it. No overlay stamps.
+10. **Checked before Cole sees it.** Full size and 200 px, beside a reference crop, against this list; then a separate
+    reviewer who did not make the card looks only for logic errors (2).

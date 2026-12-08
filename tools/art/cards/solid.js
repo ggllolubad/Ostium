@@ -81,7 +81,11 @@ function lathe(f, F, prof, o = {}) {
   const arcDn = (r, y, a, b, k = 20) => Array.from({ length: k + 1 }, (_, i) => { const th = a + (b - a) * i / k; return [r * Math.cos(th), y + r * at * Math.sin(th)]; });
   const outline = [...prof.map(([r, y]) => [r, y]), ...arcDn(rb, yb, 0, Math.PI).slice(1, -1), ...prof.slice().reverse().map(([r, y]) => [-r, y]), ...arcUp(r0, y0, Math.PI, 0).slice(1, -1).reverse().reverse()];
   // arcUp from PI to 0 runs left to right over the top
-  const out = F(outline), dOut = pd(out);
+  // a band wrapped on a body (o.frontOnly): only its front shows, between the front curves at its top and bottom;
+  // its back half is behind the body it wraps (the earlier full silhouette showed through: Cole, 2026-12-07)
+  const FU = Array.from({ length: 21 }, (_, i) => -1 + 2 * i / 20);
+  const outline2 = o.frontOnly ? [...prof.map(([r, y]) => [sx * r, y]), ...FU.slice().reverse().map(u => front(u, rb, yb)).slice(1, -1), ...prof.slice().reverse().map(([r, y]) => [-sx * r, y]), ...FU.map(u => front(u, r0, y0)).slice(1, -1)] : outline;
+  const out = F(outline2), dOut = pd(out);
   note(f, out); colour(f, m.base);
   let g = `<path d="${dOut}" fill="${m.bands[0][1]}"/>`;
   // the cel bands, each a strip between two of the front curves, following the profile
@@ -137,7 +141,7 @@ function endFace(f, F, r, y, at, m, o, which, sx = 1) {
 function band(f, F, prof, ya, yb, o = {}) {
   const rAt = y => { for (let i = 0; i < prof.length - 1; i++) { const [r0, y0] = prof[i], [r1, y1] = prof[i + 1]; if (y >= y0 && y <= y1) return r0 + (r1 - r0) * (y - y0) / Math.max(1e-6, y1 - y0); } return y < prof[0][1] ? prof[0][0] : prof[prof.length - 1][0]; };
   const k = 4, pr = []; for (let i = 0; i <= k; i++) { const y = ya + (yb - ya) * i / k; pr.push([rAt(y) + (o.dr || 6), y]); }
-  return lathe(f, F, pr, Object.assign({ top: null }, o, { mat: o.mat }));
+  return lathe(f, F, pr, Object.assign({ top: null, frontOnly: true }, o, { mat: o.mat }));
 }
 // a tube along a path (handle, shackle, wire, bail): ink, shadow colour, the base set toward the light, a lit line and
 // a highlight, all clipped to the tube

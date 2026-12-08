@@ -240,3 +240,15 @@ card draws it mirrored instead of flipping the picture (the light stays upper le
 
 `objects17.js`: bell, candle, padlock, bucket (META.<key>.solid). Open before a full rollout: L3 (flatness, tuned to the
 old shading) and L12 (pairs of one object) fail on the pilot cards; the held-hand gauntlet is still the old drawing.
+
+## Scene cards, pilot 3 (2026-12-07)
+
+Cole on pilot 2: props cleaner but emptier, "not a step up", and small logic errors (the bell's clapper rod drawn over
+its outside) are what people notice. The bar is now BENCHMARKS.md. A card is built as a small set with the battle
+rooms' own kit (`scene_kit.js` on scenes/lik.js and the battle kits): stone walls, flags, boards, light pools, cast
+shadows and the edge darkening exactly as the reference rooms draw them, the prop standing in it at the abbey props'
+scale (figure-engine props through `prop()`, the solid kit inside them inking at card px). `scene_cards.js` holds one
+builder per card; `node cards/scene_render.js [ids]` (run from art/party) writes build/emblem2/_scene/<id>.jpg.
+Pilot 3: the bell, the brass reservoir (fire, lightning), stained bandage, great helm, dial, cutpurse, beak mask,
+chalk the names, silence, bewilder. `solid.js` band(): front only (the full ring showed through the body it wraps).
+Not wired into render.js or samples.js yet; nothing in assets/art/cards is replaced.
