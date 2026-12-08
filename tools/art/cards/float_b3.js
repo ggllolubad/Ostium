@@ -283,9 +283,9 @@ function inkpot(id) {
     { const a = F.rach(0.0), b2 = F.rach(0.06); f.raw(`<path d="M${f1(a[0])} ${f1(a[1])} L${f1(b2[0])} ${f1(b2[1])}" stroke="#a02010" stroke-width="${SO.w(5)}" stroke-linecap="round"/>`); }
   });
   // the stream from the void's hole in the belly, straight down, breaking into drops
-  C.layer('fx'); const k = C.K(C.Z), h = C.rotPt(P(HOLE[0], HOLE[1] - 0.012, C.Z));
-  raw(`<path d="M${f1(h[0] - 5)} ${f1(h[1])} Q${f1(h[0] - 3)} ${f1(h[1] + 24)} ${f1(h[0] - 2.4)} ${f1(h[1] + k * 0.05)} L${f1(h[0] + 2.4)} ${f1(h[1] + k * 0.05)} Q${f1(h[0] + 3)} ${f1(h[1] + 24)} ${f1(h[0] + 5)} ${f1(h[1])} Z" fill="#a02010" stroke="${INK}" stroke-width="2.4"/><path d="M${f1(h[0] - 2)} ${f1(h[1] + 4)} L${f1(h[0] - 1.4)} ${f1(h[1] + k * 0.045)}" stroke="#f07858" stroke-width="1.4" opacity="0.8"/>`);
-  for (let j = 0; j < 2; j++) raw(drop([h[0], h[1] + k * 0.05 + 14 + j * 20], '#a02010', 1 - j * 0.2));
+  C.layer('fx'); const k = C.K(C.Z), h = C.rotPt(P(HOLE[0], HOLE[1] - 0.03, C.Z));
+  raw(FX.stream(r, h, k * 0.05, 9, 'ink'));
+  { const c = C.rotPt(P(HOLE[0], HOLE[1] - 0.02, C.Z)), d = FX.S(Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return [c[0] + Math.cos(a) * k * 0.016, c[1] + Math.sin(a) * k * 0.014]; })); raw(FX.voidAura(r, c, k * 0.016, d)); }
   return C.svg();
 }
 
@@ -543,7 +543,7 @@ function arcWeld(id) {
 // top; the void eating its silvering from within, in spreading black blots edged violet.
 function witchBall(id) {
   const C = floatSet(id, { seed: 431, size: 0.29, Yc: 0.13, look: 0.0, course: 'void', hang: true, rot: 0 });
-  const { r } = C;
+  const { r, P, raw } = C;
   C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), br = SO.MAT.brass(), c = q(0, 0.09), R = 0.09 * u;
     { const lw = SO.w(9), a = q(0, 0.215), b = q(0, 0.6); chainF(f, a, b, Math.round(Math.abs(b[1] - a[1]) / (lw * 2.3)), lw, SO.MAT.darkIron()); }
     SO.tube(f, p => p, ellP(q(0, 0.205), 0.009 * u, 0.012 * u, 0, 18).concat([ellP(q(0, 0.205), 0.009 * u, 0.012 * u, 0, 18)[0]]), SO.w(4.4), br);
@@ -567,6 +567,7 @@ function witchBall(id) {
     SO.lathe(f, p => p, [[0.016, 0.2], [0.018, 0.195], [0.018, 0.18], [0.022, 0.176], [0.02, 0.17]].map(([rr, y]) => q(rr, y)), { mat: br, t: 0.2, top: 'flat' });
     SO.line(f, Array.from({ length: 7 }, (_, i) => q(-0.015 + i * 0.005, 0.186)), 1.4, INK, { op: 0.6 });
   });
+  C.layer('fx'); { const k = C.K(C.Z); for (const [x, y, rr] of [[0.42, 0.5, 0.26], [0.05, 0.72, 0.16]]) { const c = C.rotPt(P(x * 0.09, 0.09 - y * 0.09, C.Z)); raw(FX.voidAura(r, c, k * 0.09 * rr, null)); } }
   return C.svg();
 }
 
@@ -607,7 +608,7 @@ function basin(id) {
     SO.line(f, outerP.filter(p => Math.hypot(p[0] - N[0], p[1] - N[1]) < RN + 0.002).map(([x, z]) => plan(x, z)), 3, '#fff2c4', { op: 0.6 });
   });
   // a drop of it gathering under the notch and falling
-  C.layer('fx'); { const e = C.rotPt(P(Math.cos(NA) * 0.142, 0.06 - Math.sin(NA) * 0.142 * 0.55 - 0.008, C.Z)); raw(drop([e[0], e[1] + 18], '#5a0a0a') + drop([e[0], e[1] + 52], '#5a0a0a', 0.85)); }
+  C.layer('fx'); { const e = C.rotPt(P(Math.cos(NA) * 0.142, 0.06 - Math.sin(NA) * 0.142 * 0.55 - 0.008, C.Z)); raw(FX.drop(r, [e[0], e[1] + 18], 1.1, 'blood') + FX.drop(r, [e[0], e[1] + 54], 0.85, 'blood')); }
   return C.svg();
 }
 

@@ -23,6 +23,12 @@ the combat rooms Cole rates as good: nave, ossuary, sky_gate, sky_choir, throne,
 7. **The references' light.** One key from the upper left, flat shadow side with fine crosshatch, one crisp highlight on
    glossy things; low-key desaturated palette, warm pools only at flames; strong colour only for the element or blood.
 8. **Ink and focus like the rooms.** Clean outlines at the rooms' weight at the same size; no blur, fog or haze.
-9. **Element effects act on the object.** Ice forms on it, fire burns it, rot grows on it. No overlay stamps.
+9. **Element effects act on the object, drawn as the real thing** (Cole, 2026-12-07: "more detailed and realistic but
+   still matching the game style"; approved on the fx_real.js pilot). Ice forms on it, fire burns it, rot grows on it.
+   No overlay stamps. Effects keep the game's ink (fine dark contours, ragged woodcut edges) but are built from what the
+   real thing shows (cards/fx_real.js): fire as layered bodies white at the root to red at the tips, with smoke and
+   embers; lightning forked with a white core and its glow; frost as clear ice, ringed icicles and rime crystals; water
+   as clear drops and streams that catch the light; toxin as rising vapour and glossy ooze; the void with a lit rim and
+   motes drawn in. The effects alone may glow (rule 8's no-blur rule is for the object and the room).
 10. **Checked before Cole sees it.** Full size and 200 px, beside a reference crop, against this list; then a separate
     reviewer who did not make the card looks only for logic errors (2).

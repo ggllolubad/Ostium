@@ -51,6 +51,8 @@ function floatSet(id, o = {}) {
   return Object.assign(C, { Z, KZ, course, r, col: EF.COL[course], turn: EP ? rot2 : rot });
 }
 const L = u => (x, y) => [x * u, -y * u];   // metres (y up) to figure px
+// the light round a void hole bored at (cx, cy) metres, rw by rh: its lit rim, filaments, motes drawn in (fx_real)
+function voidLight(C, cx, cy, rw, rh) { C.layer('fx'); const c = C.rotPt(C.P(cx, cy, C.Z)), d = FX.S(Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return C.rotPt(C.P(cx + Math.cos(a) * rw * 1.08, cy + Math.sin(a) * rh * 1.08, C.Z)); })); C.raw(FX.voidAura(C.r, c, C.K(C.Z) * Math.max(rw, rh), d)); }
 const part = (f, pts, fill, o = {}) => f.part(pts, Object.assign({ fill, shade: 0.42, hi: 0.12, inkW: 1.4, inkHeavy: 2.8 }, o));
 const ellP = (c, rx, ry, a = 0, n = 24) => E.ell(c, rx, ry, a, n);
 const flameColumn = (...a) => require('./scene_cards').flameColumn(...a);
@@ -142,11 +144,11 @@ function reservoir(id, course, o = {}) {
     { const lc = course === 'fire' ? '#ffb050' : '#f4f0d0'; for (const [yy, w2, op] of [[0.41, 5, 0.9], [0.335, 7, 0.5], [0.29, 6, 0.3]]) { const rr = rAt(yy), pts = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.05 + 0.6 * i / 16); pts.push(b.front(-Math.cos(a), rr * u, -yy * u)); } SO.line(f, pts, w2, lc, { op }); } }   // on the front, toward the light's side
   });
   const mouth = C.rotPt(P(0, 0.425, C.Z)), k = C.K(C.Z);
-  if (course === 'fire') { C.layer('fx'); raw(flameColumn(r, [mouth[0], mouth[1] + 2], k * 0.13, k * 0.26, col, { n: 6 }));
+  if (course === 'fire') { C.layer('fx'); raw(FX.fire(r, [mouth[0], mouth[1] + 4], k * 0.15, k * 0.3, { n: 5, drift: 0.05, smoke: 0.6 }));
     // the mouth's front lip over the flame's foot (it turns with the vessel)
     C.layer('fxr'); let lip = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * i / 16; lip.push(P(Math.cos(a) * 0.08, 0.417, C.Z - Math.sin(a) * 0.08)); } raw(`<path d="${E.smooth(lip, false, 1)}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${E.smooth(lip, false, 1)}" stroke="#c8a050" stroke-width="3" fill="none" stroke-linecap="round"/>`); }
-  else { C.layer('fx'); const pts = EF.jag(r, mouth, [mouth[0] + 40, -20], 9, 40); raw(EF.bolt(r, pts, 30, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] - 170, pts[3][1] - 80], 5, 26), 16, col) + EF.bolt(r, EF.jag(r, pts[5], [pts[5][0] + 160, pts[5][1] - 40], 5, 24), 14, col));
-    C.layer('fxr'); for (const sx of [-1, 1]) raw(EF.bolt(r, EF.jag(r, P(sx * 0.07, 0.42, C.Z), P(sx * 0.2, 0.27, C.Z), 4, 14), 7, col)); }
+  else { C.layer('fx'); raw(FX.bolt(r, mouth, [mouth[0] + 60, Math.min(-40, mouth[1] - 320)], { w: 8, forks: 6, impact: false }) + FX.strike(r, mouth, 34));
+    for (const sx of [-1, 1]) raw(FX.bolt(r, C.rotPt(P(sx * 0.07, 0.42, C.Z)), C.rotPt(P(sx * 0.19, 0.27, C.Z)), { w: 2.4, forks: 2, amp: 0.3, impact: false })); }
   return C.svg();
 }
 
@@ -251,7 +253,7 @@ function dial(id, o = {}) {
     SO.line(f, [q(-0.15, 0.06), q(-0.05, 0.1)], 1.4, '#fff4d0', { op: 0.6 });
   });
   // the void's bite where IIII was: through the plate, nothing behind it
-  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fxr'); raw(voidHole(C, Math.cos(a) * R0 * 0.72, -Math.sin(a) * R0 * 0.72, C.Z - 0.001, 0.042, 0.038, '#e0c070', 9, true)); }
+  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fxr'); raw(voidHole(C, Math.cos(a) * R0 * 0.72, -Math.sin(a) * R0 * 0.72, C.Z - 0.001, 0.042, 0.038, '#e0c070', 9, true)); voidLight(C, Math.cos(a) * R0 * 0.72, -Math.sin(a) * R0 * 0.72, 0.042, 0.038); }
   return C.svg();
 }
 
@@ -294,6 +296,8 @@ function cutpurse(id, o = {}) {
     f.line([q(0.03, -0.003), q(0.08, 0.002), q(0.112, 0.022)], 1.6, '#c89868', { op: 0.85 });
     { const c = q(0.07, 0.008); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(13)}" ry="${SO.w(5)}" fill="#b8963e" stroke="${INK}" stroke-width="${SO.w(2)}"/>`); }
   });
+  // the glass's black water lit violet round its rim, the void's motes drawn down into it
+  C.layer('fx'); { const c = C.rotPt(P(0.02, -0.06, C.Z)), k = C.K(C.Z), d = FX.S(Array.from({ length: 28 }, (_, i) => { const a = i / 28 * Math.PI * 2; return C.rotPt(P(0.02 + Math.cos(a) * 0.092, -0.06 + Math.sin(a) * 0.036, C.Z)); })); raw(FX.voidAura(r, c, k * 0.045, d)); }
   return C.svg();
 }
 
@@ -394,7 +398,7 @@ function padlock(id, o = {}) {
     SO.line(f, [q(-0.1, 0.036), q(-0.104, -0.035)], 4, '#e8e8e4', { op: 0.5 });
   });
   // the void's hole through the body beside the keyhole
-  C.layer('fxr'); C.raw(voidHole(C, -0.052, -0.05, C.Z - 0.001, 0.03, 0.028, '#8a8c90', 12, true));
+  C.layer('fxr'); C.raw(voidHole(C, -0.052, -0.05, C.Z - 0.001, 0.03, 0.028, '#8a8c90', 12, true)); voidLight(C, -0.052, -0.05, 0.03, 0.028);
   return C.svg();
 }
 
@@ -417,8 +421,10 @@ function shards(id, o = {}) {
   // the near shard's shadow on the far one, then the near one
   raw(`<path d="${C.p2([[-0.06, -0.06, 0.059], [0.06, 0.08, 0.059], [0.09, 0.05, 0.059], [-0.03, -0.09, 0.059]].map(p => P(p[0], p[1], C.Z + p[2])))}" fill="#0a0806" opacity="0.4"/>`);
   raw(shard(near, true));
-  // where they cross, the dark of the void deep in the near glass
-  
+  // where they cross, the void has opened in the near glass: a black rift, its rim lit violet, cracks starred from it
+  { const c = P(0.005, 0.0, C.Z + 0.06), k0 = C.K(C.Z), pts = []; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, m = 1 + 0.3 * Math.sin(a * 3 + 1) + 0.15 * Math.sin(a * 5); pts.push([c[0] + Math.cos(a) * k0 * 0.022 * m, c[1] + Math.sin(a) * k0 * 0.03 * m]); }
+    raw(`<path d="${FX.S(pts)}" fill="#08040c" stroke="${INK}" stroke-width="3"/>`); for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + 0.3, e = [c[0] + Math.cos(a) * k0 * 0.07, c[1] + Math.sin(a) * k0 * 0.07]; raw(`<path d="M${c[0].toFixed(1)} ${c[1].toFixed(1)} L${e[0].toFixed(1)} ${e[1].toFixed(1)}" stroke="#e8eef4" stroke-width="1.2" opacity="0.6"/>`); }
+    C.layer('fx'); raw(FX.voidAura(C.r, C.rotPt(c), k0 * 0.028, FX.S(pts.map(C.rotPt)))); }
   return C.svg();
 }
 
@@ -463,6 +469,7 @@ function hourglass(id) {
     // wear: the discs' edges rubbed pale, a crack in the top disc
     SO.line(f, [q(-0.12, 0.402), q(-0.04, 0.41)], 2.4, '#c8a878', { op: 0.6 }); SO.line(f, [q(0.06, 0.4), q(0.09, 0.37)], 1.6, INK, { op: 0.8 });
   });
+  voidLight(C, -0.105, 0.205, 0.014, 0.034);
   return C.svg();
 }
 
@@ -496,7 +503,7 @@ function lantern(id) {
     // rust run down from the roof's seam, soot on the top plate's underside
   });
   // a few flakes falling past it
-  C.layer('fx'); for (let i = 0; i < 16; i++) { const p = P(-0.3 + C.r() * 0.6, -0.05 + C.r() * 0.6, C.Z - 0.2); raw(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(1.6 + C.r() * 2).toFixed(1)}" fill="#f0f4f6" opacity="${(0.4 + C.r() * 0.4).toFixed(2)}"/>`); }
+  C.layer('fx'); for (let i = 0; i < 22; i++) { const p = P(-0.32 + C.r() * 0.64, -0.05 + C.r() * 0.62, C.Z - 0.2); raw(FX.flake(C.r, p, 3 + C.r() * 4)); }
   return C.svg();
 }
 
@@ -530,8 +537,8 @@ function skull(id) {
     for (const [x, len, sw] of [[-0.03, 0.07, 1], [0.0, 0.1, -1], [0.03, 0.05, 1], [-0.07, 0.09, -1]]) { const a = q(x, x < -0.06 ? 0.05 : 0.012), pts = []; for (let k = 0; k <= 6; k++) pts.push([a[0] + Math.sin(k * 1.1) * SO.w(3) * sw, a[1] + len * u * k / 6]); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(8)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#3e5a34" stroke-width="${SO.w(4.4)}" fill="none" stroke-linecap="round"/>`); }
   });
   // the void's hole through the side of the cranium, and water falling from the jaw line
-  C.layer('fxr'); raw(voidHole(C, 0.055, 0.15, C.Z - 0.001, 0.018, 0.016, '#a89870', 7, true));
-  C.layer('fx'); for (let k = 0; k < 4; k++) { const p = C.rotPt(P(-0.04 + k * 0.03, -0.02 - (k % 2) * 0.03, C.Z)); raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="3.4" ry="5.2" fill="#8aa8b8" stroke="${INK}" stroke-width="1.6"/>`); }
+  C.layer('fxr'); raw(voidHole(C, 0.055, 0.15, C.Z - 0.001, 0.018, 0.016, '#a89870', 7, true)); voidLight(C, 0.055, 0.15, 0.018, 0.016);
+  C.layer('fx'); for (let k = 0; k < 4; k++) { const p = C.rotPt(P(-0.04 + k * 0.03, -0.012, C.Z)); raw(FX.drop(C.r, [p[0], p[1] + 14 + (k % 2) * 30], 0.9 - (k % 2) * 0.2)); }
   return C.svg();
 }
 
@@ -583,7 +590,7 @@ function chalice(id) {
     { const c = q(0.01, 0.3 - SO.w(10) / u); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(0.052 * u).toFixed(1)}" ry="${(0.052 * u * t).toFixed(1)}" fill="none" stroke="#5e3a72" stroke-width="${SO.w(1.6)}" opacity="0.6"/>`); }
     SO.line(f, [q(-0.088, 0.26), q(-0.075, 0.215)], 3.4, '#f4f4ec', { op: 0.7 });
   });
-  C.layer('fx'); { const p0 = C.rotPt(P(-0.04, 0.22, C.Z)), p = [p0[0], p0[1] + 46]; raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="4" ry="6.5" fill="#6a1008" stroke="${INK}" stroke-width="1.6"/>`); }
+  C.layer('fx'); { const p0 = C.rotPt(P(-0.04, 0.22, C.Z)); raw(FX.drop(C.r, [p0[0], p0[1] + 46], 1.1, 'blood') + FX.drop(C.r, [p0[0], p0[1] + 96], 0.8, 'blood')); }
   return C.svg();
 }
 
@@ -635,7 +642,7 @@ function ledger(id) {
     f.raw(`<path d="${SO.sm(cord, false)}" stroke="${INK}" stroke-width="${SO.w(5)}" fill="none"/><path d="${SO.sm(cord, false)}" stroke="#8a2418" stroke-width="${SO.w(2.6)}" fill="none"/>`);
     for (const t2 of [0.35, 0.55, 0.75, 0.95]) { const p = lerp(cord[Math.floor(t2 * 5)], cord[Math.min(5, Math.floor(t2 * 5) + 1)], (t2 * 5) % 1); f.raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${SO.w(4.4)}" ry="${SO.w(3.6)}" fill="#8a2418" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); }
   });
-  C.layer('fxr'); raw(voidHole(C, 0.12, 0.1, C.Z - 0.001, 0.03, 0.022, '#c8b890', 21, true));
+  C.layer('fxr'); raw(voidHole(C, 0.12, 0.1, C.Z - 0.001, 0.03, 0.022, '#c8b890', 21, true)); voidLight(C, 0.12, 0.1, 0.03, 0.022);
   return C.svg();
 }
 
@@ -713,9 +720,9 @@ function frostCandles(id) {
   });
   // the flames, bent hard over by the wind (from the left), and the rime: on the dish's lip, icicles of frozen wax under it
   C.layer('fx'); const k = C.K(C.Z);
-  for (const [x, h] of cs) { const b = C.rotPt(P(x + 0.004, 0.045 + h + 0.012, C.Z)); raw(`<path d="M${b[0].toFixed(1)} ${b[1].toFixed(1)} q${(k * 0.01).toFixed(1)} ${(-k * 0.035).toFixed(1)} ${(k * 0.045).toFixed(1)} ${(-k * 0.03).toFixed(1)} q${(-k * 0.02).toFixed(1)} ${(k * 0.025).toFixed(1)} ${(-k * 0.045).toFixed(1)} ${(k * 0.03).toFixed(1)} Z" fill="#f4c060" stroke="#7a3a10" stroke-width="2"/>`); }
-  C.layer('fxr'); const lip = []; for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.05 + 0.9 * i / 12); lip.push(P(-Math.cos(a) * 0.14, 0.05, C.Z - Math.sin(a) * 0.14)); }
-  raw(C.BK.rimeEdge(lip.slice(0, 7), { w: 6 })); raw(C.BK.icicles(P(-0.12, 0.03, C.Z), P(0.1, 0.03, C.Z), 8, { max: 34 }));
+  for (const [x, h] of cs) { const b = C.rotPt(P(x + 0.004, 0.045 + h + 0.012, C.Z)); raw(`<g transform="rotate(62 ${b[0].toFixed(1)} ${b[1].toFixed(1)})">${FX.fire(r, b, k * 0.022, k * 0.06, { n: 2, drift: 0.2, smoke: 0.25, embers: 3, lets: 0 })}</g>`); }
+  { const lip = []; for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.05 + 0.9 * i / 12); lip.push(C.rotPt(P(-Math.cos(a) * 0.14, 0.05, C.Z - Math.sin(a) * 0.14))); } raw(FX.rime(r, lip.slice(0, 7), { w: 5, len: 18 })); }
+  raw(FX.icicles(r, C.rotPt(P(-0.12, 0.03, C.Z)), C.rotPt(P(0.1, 0.03, C.Z)), 8, 46));
   return C.svg();
 }
 
@@ -782,7 +789,7 @@ function knife(id) {
     for (let k = 0; k < 9; k++) { const y = 0.08 + Math.pow(r(), 0.6) * 0.2, x = (r() - 0.5) * 0.02, rr = (0.008 + r() * 0.01) * u, c = q(x, y), pts = []; for (let j = 0; j < 14; j++) { const a = j / 14 * Math.PI * 2, m2 = 0.7 + r() * 0.5; pts.push([c[0] + Math.cos(a) * rr * m2, c[1] + Math.sin(a) * rr * m2 * 1.4]); }
       f.raw(`<path d="${SO.sm(pts)}" fill="#7a8a5a" stroke="#c8ccb0" stroke-width="${SO.w(1.4)}" opacity="0.92"/>`); for (const p of pts) { const d = [p[0] - c[0], p[1] - c[1]], l = Math.hypot(...d) || 1; f.raw(`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} l${(d[0] / l * SO.w(5)).toFixed(1)} ${(d[1] / l * SO.w(5)).toFixed(1)}" stroke="#c8ccb0" stroke-width="${SO.w(1)}" opacity="0.8"/>`); } for (let j = 0; j < 4; j++) f.raw(`<circle cx="${(c[0] + (r() - 0.5) * rr).toFixed(1)}" cy="${(c[1] + (r() - 0.5) * rr).toFixed(1)}" r="${SO.w(1.2)}" fill="#2a3418"/>`); }
   });
-  C.layer('fx'); const tip = C.rotPt(P(0, 0.0, C.Z)), k = C.K(C.Z); raw(FX.ooze(r, tip, 18, 7) + `<g>${FX.drop(r, [tip[0], tip[1] + 58], 0.9, '#7a8a2a')}</g>` + FX.fume(r, C.rotPt(P(0, 0.18, C.Z)), k * 0.06, { rise: k * 0.2, n: 6, drift: 0.12 }));
+  C.layer('fx'); const tip = C.rotPt(P(0, 0.0, C.Z)), k = C.K(C.Z); raw(FX.ooze(r, tip, 18, 7) + `<g>${FX.drop(r, [tip[0], tip[1] + 58], 0.9, 'toxin')}</g>` + FX.fume(r, C.rotPt(P(0, 0.18, C.Z)), k * 0.06, { rise: k * 0.2, n: 6, drift: 0.12 }));
   return C.svg();
 }
 

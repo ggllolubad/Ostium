@@ -156,17 +156,22 @@ function flake(r, p, R) { const a0 = r() * Math.PI; let d = ''; for (let k = 0; 
 // ============================================================================================ WATER
 // a clear drop: dark at its rim where the glass of water bends the light away, lighter in its body, a sharp highlight
 // to the upper left and a bright caustic in its lower belly; a fine dark-blue contour. s: size (its height in px / 14)
-function drop(r, p, s = 1, col = '#5f9ac8') {
-  const id = uid(r, 'dr'), h = 14 * s, w = h * 0.62, pts = [[p[0], p[1] - h * 0.6], [p[0] + w * 0.28, p[1] - h * 0.12], [p[0] + w * 0.5, p[1] + h * 0.18], [p[0] + w * 0.36, p[1] + h * 0.38], [p[0], p[1] + h * 0.45], [p[0] - w * 0.36, p[1] + h * 0.38], [p[0] - w * 0.5, p[1] + h * 0.18], [p[0] - w * 0.28, p[1] - h * 0.12]];
-  return `<defs><radialGradient id="${id}" cx="0.45" cy="0.62" r="0.6"><stop offset="0" stop-color="${col === '#5f9ac8' ? '#d8ecf8' : '#eef4b0'}"/><stop offset="0.55" stop-color="${col}"/><stop offset="1" stop-color="${col === '#5f9ac8' ? '#1e3a58' : '#2a3010'}"/></radialGradient></defs><path d="${S(pts, true, 0.9)}" fill="url(#${id})" stroke="${col === '#5f9ac8' ? '#12263a' : '#1e2410'}" stroke-width="${f1(Math.max(0.9, s))}"/><ellipse cx="${f1(p[0] - w * 0.18)}" cy="${f1(p[1] - h * 0.02)}" rx="${f1(w * 0.1)}" ry="${f1(h * 0.12)}" fill="#ffffff" opacity="0.95"/><path d="M${f1(p[0] - w * 0.22)} ${f1(p[1] + h * 0.3)} Q${f1(p[0])} ${f1(p[1] + h * 0.4)} ${f1(p[0] + w * 0.25)} ${f1(p[1] + h * 0.25)}" stroke="#e8f6ff" stroke-width="${f1(Math.max(0.8, s * 1.2))}" fill="none" opacity="0.8"/>`;
+// the liquids a drop or a stream can be: water, blood, the red ink, a toxin; each its light, body, rim and contour
+const LIQ = { water: { hi: '#d8ecf8', mid: '#5f9ac8', rim: '#1e3a58', ink: '#12263a', glint: '#e8f6ff', band: '#7aa8cc' }, blood: { hi: '#e06a58', mid: '#8a160e', rim: '#3a0604', ink: '#1a0604', glint: '#f4b0a0', band: '#b03020' },
+  ink: { hi: '#f08a6a', mid: '#b02818', rim: '#4a0a04', ink: '#1a0604', glint: '#f8c0a8', band: '#d04830' }, toxin: { hi: '#eef4b0', mid: '#7a8a2a', rim: '#2a3010', ink: '#1e2410', glint: '#f4f8c8', band: '#a8b850' } };
+const liq = col => LIQ[col] || (col === '#7a8a2a' ? LIQ.toxin : LIQ.water);
+function drop(r, p, s = 1, col = 'water') {
+  const L = liq(col), id = uid(r, 'dr'), h = 14 * s, w = h * 0.62, pts = [[p[0], p[1] - h * 0.6], [p[0] + w * 0.28, p[1] - h * 0.12], [p[0] + w * 0.5, p[1] + h * 0.18], [p[0] + w * 0.36, p[1] + h * 0.38], [p[0], p[1] + h * 0.45], [p[0] - w * 0.36, p[1] + h * 0.38], [p[0] - w * 0.5, p[1] + h * 0.18], [p[0] - w * 0.28, p[1] - h * 0.12]];
+  return `<defs><radialGradient id="${id}" cx="0.45" cy="0.62" r="0.6"><stop offset="0" stop-color="${L.hi}"/><stop offset="0.55" stop-color="${L.mid}"/><stop offset="1" stop-color="${L.rim}"/></radialGradient></defs><path d="${S(pts, true, 0.9)}" fill="url(#${id})" stroke="${L.ink}" stroke-width="${f1(Math.max(0.9, s))}"/><ellipse cx="${f1(p[0] - w * 0.18)}" cy="${f1(p[1] - h * 0.02)}" rx="${f1(w * 0.1)}" ry="${f1(h * 0.12)}" fill="#ffffff" opacity="0.95"/><path d="M${f1(p[0] - w * 0.22)} ${f1(p[1] + h * 0.3)} Q${f1(p[0])} ${f1(p[1] + h * 0.4)} ${f1(p[0] + w * 0.25)} ${f1(p[1] + h * 0.25)}" stroke="${L.glint}" stroke-width="${f1(Math.max(0.8, s * 1.2))}" fill="none" opacity="0.8"/>`;
 }
 // a stream falling from a: a clear band, narrowing as it falls, catching the light down its edge, breaking into drops
-function stream(r, a, len, w, col = '#5f9ac8') {
-  const id = uid(r, 'sw'), b = [a[0] + (r() - 0.5) * 3, a[1] + len], wb = w * 0.42, pts = [[a[0] - w / 2, a[1]], [a[0] - w * 0.36, a[1] + len * 0.35], [b[0] - wb * 0.5 - 1, b[1] - wb * 1.6], [b[0] - wb * 0.62, b[1] - wb * 0.4], [b[0], b[1] + wb * 0.5], [b[0] + wb * 0.62, b[1] - wb * 0.4], [b[0] + wb * 0.5 + 1, b[1] - wb * 1.6], [a[0] + w * 0.36, a[1] + len * 0.35], [a[0] + w / 2, a[1]]];
-  let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16304a" stop-opacity="0.9"/><stop offset="0.35" stop-color="${col}" stop-opacity="0.75"/><stop offset="0.55" stop-color="#7aa8cc" stop-opacity="0.8"/><stop offset="1" stop-color="#1e3a58" stop-opacity="0.9"/></linearGradient></defs><path d="${S(pts, true, 0.7)}" fill="url(#${id})" stroke="#12263a" stroke-width="1.2"/><path d="M${f1(a[0] - w * 0.15)} ${f1(a[1] + 3)} L${f1(b[0] - w * 0.05)} ${f1(b[1] - 8)}" stroke="#e8f4fa" stroke-width="${f1(Math.max(0.8, w * 0.1))}" opacity="0.7"/>`;
-  for (let j = 0; j < 3; j++) s += drop(r, [b[0] + (r() - 0.5) * w * 0.4, b[1] + wb + 12 + j * (12 + w * 1.1)], Math.max(0.4, w / 11 * (1 - j * 0.22)), col);
+function stream(r, a, len, w, col = 'water') {
+  const L = liq(col), id = uid(r, 'sw'), b = [a[0] + (r() - 0.5) * 3, a[1] + len], wb = w * 0.42, pts = [[a[0] - w / 2, a[1]], [a[0] - w * 0.36, a[1] + len * 0.35], [b[0] - wb * 0.5 - 1, b[1] - wb * 1.6], [b[0] - wb * 0.62, b[1] - wb * 0.4], [b[0], b[1] + wb * 0.5], [b[0] + wb * 0.62, b[1] - wb * 0.4], [b[0] + wb * 0.5 + 1, b[1] - wb * 1.6], [a[0] + w * 0.36, a[1] + len * 0.35], [a[0] + w / 2, a[1]]];
+  let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L.rim}" stop-opacity="0.9"/><stop offset="0.35" stop-color="${L.mid}" stop-opacity="0.8"/><stop offset="0.55" stop-color="${L.band}" stop-opacity="0.85"/><stop offset="1" stop-color="${L.rim}" stop-opacity="0.9"/></linearGradient></defs><path d="${S(pts, true, 0.7)}" fill="url(#${id})" stroke="${L.ink}" stroke-width="1.2"/><path d="M${f1(a[0] - w * 0.15)} ${f1(a[1] + 3)} L${f1(b[0] - w * 0.05)} ${f1(b[1] - 8)}" stroke="${L.glint}" stroke-width="${f1(Math.max(0.8, w * 0.1))}" opacity="0.7"/>`;
+  for (let j = 0; j < (o2(len) ? 3 : 2); j++) s += drop(r, [b[0] + (r() - 0.5) * w * 0.4, b[1] + wb + 12 + j * (12 + w * 1.1)], Math.max(0.4, w / 11 * (1 - j * 0.22)), col);
   return s;
 }
+const o2 = len => len > 40;
 // spray thrown from c along dir: drops of many sizes, the fast ones streaked along their flight, white foam where it
 // breaks, a fine mist of beads
 function spray(r, c, dir, R, n = 30) { const id = uid(r, 'sp'); let s = `<defs>${blurF(id, R * 0.06)}</defs>`;
@@ -217,4 +222,4 @@ function voidAura(r, c, R, d) {
 // violet-black veins spreading through a surface from a point (screen pts per vein given by the caller), lit inside
 function vein(r, pts, w = 3.4) { const id = uid(r, 'vn'); return `<defs>${blurF(id, 1.6)}</defs><path d="${S(pts, false)}" stroke="#1a0c28" stroke-width="${f1(w)}" fill="none" stroke-linecap="round"/><path d="${S(pts, false)}" stroke="#a07ae0" stroke-width="${f1(w * 0.4)}" fill="none" opacity="0.85" filter="url(#${id})"/>`; }
 
-module.exports = { fire, bolt, strike, zig, icicle, icicles, rime, iceSheath, coldWisps, flake, drop, stream, spray, fume, bubble, ooze, voidAura, vein, S };
+module.exports = { LIQ, fire, bolt, strike, zig, icicle, icicles, rime, iceSheath, coldWisps, flake, drop, stream, spray, fume, bubble, ooze, voidAura, vein, S };
