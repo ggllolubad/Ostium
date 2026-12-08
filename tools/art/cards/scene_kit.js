@@ -65,15 +65,19 @@ function card(o = {}) {
   }
   // ---- out
   function svg() {
-    const order = ['ground', 'back', 'mid', 'front', 'fx'];
+    const order = ['ground', 'back', 'mid', 'fxr', 'front', 'fx'];
     const parts = order.map(n => S.LAY[n] ? { n, s: S.svgLayer(n, { plain: n === 'fx' || n === 'ground' }) } : null).filter(Boolean);
     const inner = parts.map(({ n, s }) => { s = s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''); const m = /<defs>([\s\S]*?)<\/defs>([\s\S]*)$/.exec(s); const r2 = m ? { defs: m[1], body: m[2] } : { defs: '', body: s };
       // a floating object (o.float): the object and its effects throw one soft shadow down and right onto the backdrop
-      if (o.float && n === 'mid') r2.body = `<g filter="url(#kDrop)">${r2.body}</g>`; return r2; });
+      // the object turned a little off upright (o.rot degrees about o.rotC): it and the effects fixed to it (fxr) turn
+      // together; falling and rising things (fx) stay upright and are placed with rotPt
+      const turn = o.rot ? ` transform="rotate(${o.rot} ${o.rotC[0].toFixed(1)} ${o.rotC[1].toFixed(1)})"` : '';
+      if (o.float && (n === 'mid' || n === 'fxr')) r2.body = `<g filter="url(#kDrop)"><g${turn}>${r2.body}</g></g>`; return r2; });
     const drop = `<filter id="kDrop" x="-30%" y="-30%" width="160%" height="160%"><feOffset in="SourceAlpha" dx="${o.dropX ?? 26}" dy="${o.dropY ?? 22}" result="o"/><feGaussianBlur in="o" stdDeviation="14" result="b"/><feFlood flood-color="#060403" flood-opacity="0.6"/><feComposite in2="b" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     const CK = require('./card_kit');   // the element FX (element_fx.js) draw with the card layer's filters
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${inner[0].defs}${CK.cardDefs((o.seed || 11) % 97, CK.COURSE[o.course] || CK.COURSE.physical)}${drop}</defs><rect width="${W}" height="${H}" fill="#0c0907"/>${inner.map(x => x.body).join('\n')}</svg>`;
   }
-  return Object.assign(S, { S, BK, G, W, H, wallAt, floorAt, sideAt, wall, flags, planksTop, planksFront, timber, pool, edges, castFloor, castWall, contact, prop, svg, SOL });
+  const rotPt = p => { if (!o.rot) return p; const a = o.rot * Math.PI / 180, c = o.rotC, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+  return Object.assign(S, { rotPt, S, BK, G, W, H, wallAt, floorAt, sideAt, wall, flags, planksTop, planksFront, timber, pool, edges, castFloor, castWall, contact, prop, svg, SOL });
 }
 module.exports = { card, W, H };

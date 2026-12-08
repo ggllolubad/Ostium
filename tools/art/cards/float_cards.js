@@ -21,10 +21,14 @@ let SMP = null;
 function floatSet(id, o = {}) {
   SMP = SMP || require('./samples');
   const cid = id.split('~')[0], cd = SMP.CARDS[cid] || {}, course = o.course || SMP.courseOf(cd, {}), seed = o.seed || 7;
-  const Z = 2, KZ = (o.fill ?? 0.68) * 612 / o.size, FL = KZ * Z, Yc = o.Yc ?? o.size / 2, EYE = Yc + (o.look ?? 0.25), HZ = 306 - FL * (EYE - Yc) / Z + (o.shiftY || 0);
-  const C = card({ seed, float: true, course, FL, EYE, HZ, UM: KZ / 2.2, CX: 560 + (o.shiftX || 0) });
+  const Z = 2, KZ = (o.fill ?? 0.66) * 612 / o.size, FL = KZ * Z, Yc = o.Yc ?? o.size / 2, EYE = Yc + (o.look ?? 0.25), HZ = 306 - FL * (EYE - Yc) / Z;
+  // each card turns its object a little and sets it a little off centre (Cole: not all perfectly centred and upright),
+  // seeded by the card so a card always comes out the same
+  const hs = [...cid].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7), side = hs % 2 ? 1 : -1;
+  const rot = o.rot ?? side * (5 + (hs >> 3) % 9), shiftX = o.shiftX ?? -side * (40 + (hs >> 7) % 70), shiftY = o.shiftY ?? ((hs >> 11) % 30) - 15;
+  const C = card({ seed, float: true, course, FL, EYE, HZ: HZ + shiftY, UM: KZ / 2.2, CX: 560 + shiftX, rot, rotC: [560 + shiftX, 306 + shiftY] });
   const r = rngOf(seed), c = K.COURSE[course] || K.COURSE.physical;
-  C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + (o.shiftX || 0), 280, 470, 290], dark: 0.3, clean: true }));
+  C.raw(K.ground(r, { room: o.room || SMP.roomOf(cd, course, cid), x: 500 + (seed * 37) % 900, w: 1450 + (seed * 13) % 300, c, pool: [560 + shiftX, 280, 470, 290], dark: 0.3, clean: true }));
   C.layer('mid');
   return Object.assign(C, { Z, KZ, course, r, col: EF.COL[course] });
 }
@@ -117,12 +121,12 @@ function reservoir(id, course, o = {}) {
     // the course's light on it from above: on the lip, the shoulder
     { const lc = course === 'fire' ? '#ffb050' : '#f4f0d0'; for (const [yy, w2, op] of [[0.41, 5, 0.9], [0.335, 7, 0.5], [0.29, 6, 0.3]]) { const rr = rAt(yy), pts = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * (0.05 + 0.6 * i / 16); pts.push(b.front(-Math.cos(a), rr * u, -yy * u)); } SO.line(f, pts, w2, lc, { op }); } }   // on the front, toward the light's side
   });
-  C.layer('fx');
-  const mouth = P(0, 0.425, C.Z), k = C.K(C.Z);
-  if (course === 'fire') { raw(flameColumn(r, [mouth[0], mouth[1] + 2], k * 0.13, k * 0.26, col, { n: 6 }));
-    let lip = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * i / 16; lip.push(P(Math.cos(a) * 0.08, 0.417, C.Z - Math.sin(a) * 0.08)); } raw(`<path d="${E.smooth(lip, false, 1)}" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${E.smooth(lip, false, 1)}" stroke="#e8c070" stroke-width="5" fill="none" stroke-linecap="round"/>`); }
-  else { const pts = EF.jag(r, mouth, [mouth[0] + 40, -20], 9, 40); raw(EF.bolt(r, pts, 30, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] - 170, pts[3][1] - 80], 5, 26), 16, col) + EF.bolt(r, EF.jag(r, pts[5], [pts[5][0] + 160, pts[5][1] - 40], 5, 24), 14, col));
-    for (const sx of [-1, 1]) raw(EF.bolt(r, EF.jag(r, P(sx * 0.07, 0.42, C.Z), P(sx * 0.2, 0.27, C.Z), 4, 14), 7, col)); }
+  const mouth = C.rotPt(P(0, 0.425, C.Z)), k = C.K(C.Z);
+  if (course === 'fire') { C.layer('fx'); raw(flameColumn(r, [mouth[0], mouth[1] + 2], k * 0.13, k * 0.26, col, { n: 6 }));
+    // the mouth's front lip over the flame's foot (it turns with the vessel)
+    C.layer('fxr'); let lip = []; for (let i = 0; i <= 16; i++) { const a = Math.PI * i / 16; lip.push(P(Math.cos(a) * 0.08, 0.417, C.Z - Math.sin(a) * 0.08)); } raw(`<path d="${E.smooth(lip, false, 1)}" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${E.smooth(lip, false, 1)}" stroke="#e8c070" stroke-width="5" fill="none" stroke-linecap="round"/>`); }
+  else { C.layer('fx'); const pts = EF.jag(r, mouth, [mouth[0] + 40, -20], 9, 40); raw(EF.bolt(r, pts, 30, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] - 170, pts[3][1] - 80], 5, 26), 16, col) + EF.bolt(r, EF.jag(r, pts[5], [pts[5][0] + 160, pts[5][1] - 40], 5, 24), 14, col));
+    C.layer('fxr'); for (const sx of [-1, 1]) raw(EF.bolt(r, EF.jag(r, P(sx * 0.07, 0.42, C.Z), P(sx * 0.2, 0.27, C.Z), 4, 14), 7, col)); }
   return C.svg();
 }
 
@@ -227,7 +231,7 @@ function dial(id, o = {}) {
     SO.line(f, [q(-0.15, 0.06), q(-0.05, 0.1)], 1.4, '#fff4d0', { op: 0.6 });
   });
   // the void's bite where IIII was: through the plate, nothing behind it
-  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fx'); raw(voidHole(C, Math.cos(a) * R0 * 0.72, -Math.sin(a) * R0 * 0.72, C.Z - 0.001, 0.042, 0.038, '#e0c070', 9, true)); }
+  { const a = -Math.PI / 2 + 4 * Math.PI / 6; C.layer('fxr'); raw(voidHole(C, Math.cos(a) * R0 * 0.72, -Math.sin(a) * R0 * 0.72, C.Z - 0.001, 0.042, 0.038, '#e0c070', 9, true)); }
   return C.svg();
 }
 
@@ -252,7 +256,7 @@ function cutpurse(id, o = {}) {
   });
   // the coins falling from the slit to the glass: each a disc turning as it falls, the lowest about to enter
   C.layer('fx');
-  for (const [x, y, ang] of [[0.03, 0.06, 0.3], [0.04, 0.025, 1.2], [0.05, -0.01, 0.1]]) { const c = P(x, y, C.Z), k = C.K(C.Z), rr = k * 0.022, ry = rr * Math.abs(Math.cos(ang)) + rr * 0.12;
+  for (const [x, y, ang] of [[0.03, 0.06, 0.3], [0.04, 0.025, 1.2], [0.05, -0.01, 0.1]]) { const c = C.rotPt(P(x, y, C.Z)), k = C.K(C.Z), rr = k * 0.022, ry = rr * Math.abs(Math.cos(ang)) + rr * 0.12;
     raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${rr.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#b8963e" stroke="${INK}" stroke-width="3"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(rr * 0.65).toFixed(1)}" ry="${(ry * 0.65).toFixed(1)}" fill="none" stroke="#7a5e1e" stroke-width="1.8"/><path d="M${(c[0] - rr * 0.6).toFixed(1)} ${(c[1] - ry * 0.4).toFixed(1)} A${rr.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${(c[0] + rr * 0.2).toFixed(1)} ${(c[1] - ry * 0.85).toFixed(1)}" stroke="#f4e0a0" stroke-width="2.2" fill="none"/>`); }
   C.layer('mid');
   // the purse: soft leather gathered at the neck, its drawstring knotted, slit low on its right side
@@ -301,8 +305,8 @@ function beakMask(id, o = {}) {
   });
   // herbs crumbling out of the open tip and falling: torn leaf bits, lavender heads, stalks, dust, thinning as they fall
   C.layer('fx');
-  const tip = [0.38, 0.02]; let hb = '';
-  for (let i = 0; i < 40; i++) { const fall = Math.pow(r(), 0.8), x = tip[0] + (r() - 0.3) * 0.04 + fall * 0.02, y = tip[1] - fall * 0.16, q0 = P(x, y, C.Z), k = C.K(C.Z), sz = k * (0.004 + r() * 0.005) * (1 - fall * 0.4), kind = i % 5, ang = r() * Math.PI;
+  const tip = [0.38, 0.02], tipS = C.rotPt(P(tip[0], tip[1], C.Z)), k0 = C.K(C.Z); let hb = '';
+  for (let i = 0; i < 40; i++) { const fall = Math.pow(r(), 0.8), q0 = [tipS[0] + ((r() - 0.3) * 0.04 + fall * 0.02) * k0, tipS[1] + fall * 0.16 * k0], k = C.K(C.Z), sz = k * (0.004 + r() * 0.005) * (1 - fall * 0.4), kind = i % 5, ang = r() * Math.PI;
     if (kind === 0) hb += `<path d="M${q0[0].toFixed(1)} ${q0[1].toFixed(1)} l${(Math.cos(ang) * sz * 3).toFixed(1)} ${(Math.sin(ang) * sz * 3).toFixed(1)}" stroke="#5a4a2a" stroke-width="2.4" stroke-linecap="round"/>`;
     else if (kind === 1) { const pts = [0, 1, 2, 3, 4].map(j => [q0[0] + Math.cos(ang + j * 1.25) * sz * (0.8 + r() * 0.8) * 1.6, q0[1] + Math.sin(ang + j * 1.25) * sz * (0.8 + r()) * 1.2]); hb += `<path d="M${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')} Z" fill="${['#5a6236', '#6a6a3a', '#4e5a30'][i % 3]}" stroke="${INK}" stroke-width="1.4"/>`; }
     else if (kind === 2) for (let j = 0; j < 4; j++) hb += `<circle cx="${(q0[0] + j * sz * 0.7 * Math.cos(ang)).toFixed(1)}" cy="${(q0[1] + j * sz * 0.7 * Math.sin(ang)).toFixed(1)}" r="${(sz * 0.42).toFixed(1)}" fill="#6a5a7a" stroke="${INK}" stroke-width="1"/>`;
@@ -367,7 +371,7 @@ function padlock(id, o = {}) {
     SO.line(f, [q(-0.1, 0.036), q(-0.104, -0.035)], 4, '#e8e8e4', { op: 0.5 });
   });
   // the void's hole through the body beside the keyhole
-  C.layer('fx'); C.raw(voidHole(C, -0.052, -0.05, C.Z - 0.001, 0.03, 0.028, '#8a8c90', 12, true));
+  C.layer('fxr'); C.raw(voidHole(C, -0.052, -0.05, C.Z - 0.001, 0.03, 0.028, '#8a8c90', 12, true));
   return C.svg();
 }
 
@@ -395,6 +399,392 @@ function shards(id, o = {}) {
   return C.svg();
 }
 
+// ============================================================================================ BATCH 2 (2026-12-07)
+// helpers: an iron chain of links from a to b (figure px), each link an ellipse turned along the chain, alternate
+// links seen edge on
+function chainF(f, a, b, n, lw, iron) { for (let k = 0; k <= n; k++) { const p = lerp(a, b, k / n), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  f.raw(k % 2 ? `<rect x="${(p[0] - lw * 1.4).toFixed(1)}" y="${(p[1] - lw * 0.35).toFixed(1)}" width="${(lw * 2.8).toFixed(1)}" height="${(lw * 0.7).toFixed(1)}" rx="${(lw * 0.3).toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)})" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(2)}"/>`
+    : `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(lw * 1.6).toFixed(1)}" ry="${(lw * 0.95).toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)})" fill="none" stroke="${INK}" stroke-width="${(lw * 0.75).toFixed(1)}"/><ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(lw * 1.6).toFixed(1)}" ry="${(lw * 0.95).toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)})" fill="none" stroke="${iron.lit}" stroke-width="${(lw * 0.35).toFixed(1)}"/>`); } }
+// a turned spindle from y0 to y1 at x (figure px), with beads
+function spindle(f, x, y0, y1, w, m, beads = []) { SO.tube(f, p => p, [[x, y0], [x, y1]], w, m, { straight: true, cap: 'butt' }); for (const t of beads) { const y = y0 + (y1 - y0) * t; f.raw(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(w * 0.85).toFixed(1)}" ry="${(w * 0.32).toFixed(1)}" fill="${m.mid}" stroke="${INK}" stroke-width="${SO.w(2)}"/><ellipse cx="${(x - w * 0.25).toFixed(1)}" cy="${(y - w * 0.08).toFixed(1)}" rx="${(w * 0.35).toFixed(1)}" ry="${(w * 0.1).toFixed(1)}" fill="${m.lit}" opacity="0.8"/>`); } }
+
+// ---- HOURGLASS (void): the Oracle's hourglass on its chain, the last grain hanging in the neck; the void has taken
+// a clean piece out of one spindle
+function hourglass(id) {
+  const C = floatSet(id, { seed: 141, size: 0.46, Yc: 0.21, look: 0.2, course: 'void' });
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), oak = SO.MAT.oak(), iron = SO.MAT.darkIron(), t = 0.24;
+    const disc = (y0, y1) => SO.lathe(f, p => p, [[0.125, y1], [0.13, (y0 + y1) / 2], [0.125, y0]].map(([rr, y]) => q(rr, y)), { mat: oak, t, top: 'flat' });
+    // the back spindle, then the bottom disc
+    spindle(f, q(0, 0)[0] + 0.02 * u, q(0, 0.4)[1], q(0, 0.04)[1], SO.w(9), oak, [0.2, 0.5, 0.8]);
+    disc(0.0, 0.045);
+    // the sand: a heap in the lower bulb, a funnel of what is left in the upper, the thread run out; the last grain
+    const sandC = '#c8a870';
+    SO.lathe(f, p => p, [[0.004, 0.13], [0.03, 0.1], [0.07, 0.065], [0.078, 0.05]].map(([rr, y]) => q(rr, y)), { mat: SO.mat(sandC, 'matte'), t, top: null });
+    SO.lathe(f, p => p, [[0.03, 0.235], [0.012, 0.215], [0.006, 0.205]].map(([rr, y]) => q(rr, y)), { mat: SO.mat(sandC, 'matte'), t, top: 'flat' });
+    { const a = q(0, 0.205), b = q(0, 0.19); f.raw(`<path d="M${a.join(' ')} L${b.join(' ')}" stroke="${sandC}" stroke-width="${SO.w(1.6)}"/><circle cx="${b[0].toFixed(1)}" cy="${(b[1] + SO.w(10)).toFixed(1)}" r="${SO.w(2.2)}" fill="${sandC}" stroke="${INK}" stroke-width="${SO.w(1)}"/>`); }
+    // the glass: two bulbs and the neck, seen through; edges and highlights only, a faint green in the glass
+    const gl = [[0.03, 0.36], [0.075, 0.33], [0.09, 0.29], [0.075, 0.25], [0.02, 0.21], [0.009, 0.2], [0.02, 0.19], [0.075, 0.15], [0.09, 0.11], [0.075, 0.07], [0.03, 0.045]];
+    const right = gl.map(([rr, y]) => q(rr, y)), left = gl.slice().reverse().map(([rr, y]) => q(-rr, y)), out = [...right, ...left];
+    f.raw(`<path d="${SO.sm(out)}" fill="#a8c0a8" opacity="0.18" stroke="${INK}" stroke-width="${SO.w(3.4)}"/>`);
+    for (const pts of [[q(-0.07, 0.32), q(-0.085, 0.29), q(-0.07, 0.26)], [q(-0.07, 0.14), q(-0.085, 0.11), q(-0.072, 0.08)]]) SO.line(f, pts, 4, '#f4f8f0', { op: 0.75 });
+    SO.line(f, [q(0.07, 0.31), q(0.08, 0.28)], 2.2, '#f4f8f0', { op: 0.5 });
+    disc(0.36, 0.405);
+    // the front spindles: the left one eaten through by the void (a clean gap, its ends cut flat), the right whole
+    spindle(f, q(0.105, 0)[0], q(0, 0.36)[1], q(0, 0.045)[1], SO.w(10), oak, [0.15, 0.5, 0.85]);
+    spindle(f, q(-0.105, 0)[0], q(0, 0.36)[1], q(0, 0.24)[1], SO.w(10), oak, [0.25]);
+    spindle(f, q(-0.105, 0)[0], q(0, 0.17)[1], q(0, 0.045)[1], SO.w(10), oak, [0.6]);
+    for (const y of [0.24, 0.17]) { const c = q(-0.105, y); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(5)}" ry="${SO.w(2)}" fill="#2a1a10" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); }
+    // the ring on the top disc and the chain up out of the picture
+    SO.tube(f, p => p, [q(-0.02, 0.405), q(-0.022, 0.43), q(0, 0.445), q(0.022, 0.43), q(0.02, 0.405)], SO.w(6), iron);
+    chainF(f, q(0, 0.45), q(0.02, 0.75), 10, SO.w(7), iron);
+    // wear: the discs' edges rubbed pale, a crack in the top disc
+    SO.line(f, [q(-0.12, 0.402), q(-0.04, 0.41)], 2.4, '#c8a878', { op: 0.6 }); SO.line(f, [q(0.06, 0.4), q(0.09, 0.37)], 1.6, INK, { op: 0.8 });
+  });
+  return C.svg();
+}
+
+// ---- LANTERN (physical): the Ironwarden's storm lantern, snow on its roof and its base, the candle in it burning
+// down behind horn panes
+function lantern(id) {
+  const C = floatSet(id, { seed: 151, size: 0.48, Yc: 0.22, look: 0.25 });
+  const { P, raw } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), iron = SO.MAT.darkIron(), wax = SO.MAT.tallow(), W2 = 0.09, H1 = 0.32;
+    // inside first: the glow, the candle on its pricket, its flame
+    f.raw(`<ellipse cx="${q(0, 0.17)[0]}" cy="${q(0, 0.17)[1]}" rx="${(0.1 * u).toFixed(1)}" ry="${(0.14 * u).toFixed(1)}" fill="#ffb050" opacity="0.5"/>`);
+    SO.lathe(f, p => p, [[0.02, 0.14], [0.022, 0.1], [0.024, 0.04]].map(([rr, y]) => q(rr, y)), { mat: wax, t: 0.2, top: 'open', lip: SO.w(3), inside: '#a89060', fill: { d: SO.w(2), k: 0.9, col: '#f4e6c0' } });
+    { const b = q(0, 0.145); f.raw(`<path d="M${b[0]} ${b[1]} q${SO.w(-7)} ${SO.w(-12)} 0 ${SO.w(-30)} q${SO.w(7)} ${SO.w(18)} 0 ${SO.w(30)} Z" fill="#f4c060" stroke="#7a3a10" stroke-width="${SO.w(1.6)}"/><path d="M${b[0]} ${b[1]} q${SO.w(-3)} ${SO.w(-6)} 0 ${SO.w(-15)} q${SO.w(3)} ${SO.w(9)} 0 ${SO.w(15)} Z" fill="#fff4c8"/>`); }
+    // the panes: horn, amber, translucent, its laminations showing as faint streaks, lit from within
+    const pane = (x0, x1, lum) => { const pts = [q(x0, 0.05), q(x1, 0.05), q(x1, H1 - 0.03), q(x0, H1 - 0.03)]; f.raw(`<path d="${SO.pd(pts)}" fill="#e8b860" opacity="${lum}" stroke="${INK}" stroke-width="${SO.w(2)}"/>`); for (let k = 0; k < 5; k++) { const x = x0 + (x1 - x0) * (k + 0.5) / 5; f.raw(`<path d="M${q(x, 0.06).join(' ')} L${q(x + 0.004, H1 - 0.04).join(' ')}" stroke="#a87830" stroke-width="${SO.w(1)}" opacity="0.4"/>`); } };
+    pane(-W2, W2, 0.42);
+    // the frame: the base, four corner posts, the top plate and the roof, the ring
+    SO.slab(f, [q(-W2 - 0.015, 0.05), q(W2 + 0.015, 0.05), q(W2 + 0.015, 0.0), q(-W2 - 0.015, 0.0)], [SO.w(10), SO.w(-8)], iron, { frontLum: 0.6 });
+    for (const x of [-W2, W2]) SO.tube(f, p => p, [q(x, 0.05), q(x, H1)], SO.w(7), iron, { straight: true, cap: 'butt' });
+    for (const y of [0.13, 0.22]) SO.tube(f, p => p, [q(-W2, y), q(W2, y)], SO.w(4), iron, { straight: true });   // the guard wires across the pane
+    SO.slab(f, [q(-W2 - 0.012, H1 + 0.015), q(W2 + 0.012, H1 + 0.015), q(W2 + 0.012, H1), q(-W2 - 0.012, H1)], [SO.w(10), SO.w(-8)], iron, { frontLum: 0.6 });
+    SO.face(f, [q(-W2 - 0.012, H1 + 0.015), q(W2 + 0.012, H1 + 0.015), q(0.01, H1 + 0.1), q(-0.01, H1 + 0.1)], iron, { lum: 0.72 });
+    SO.face(f, [q(W2 + 0.012, H1 + 0.015), q(W2 + 0.012 + SO.w(10) / u, H1 + 0.015 + SO.w(8) / u), q(0.012, H1 + 0.1), q(0.01, H1 + 0.1)], iron, { lum: 0.4 });
+    for (let k = 0; k < 4; k++) { const c = q(-0.05 + k * 0.033, H1 + 0.045); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(3)}" ry="${SO.w(2)}" fill="#120c08"/>`); }   // the vent holes, soot round them
+    SO.tube(f, p => p, [q(-0.03, H1 + 0.1), q(-0.035, H1 + 0.14), q(0, H1 + 0.16), q(0.035, H1 + 0.14), q(0.03, H1 + 0.1)], SO.w(7), iron);
+    // the door's hinge and latch on the right post
+    for (const y of [0.09, 0.26]) SO.face(f, [q(W2 - 0.012, y + 0.012), q(W2 + 0.01, y + 0.012), q(W2 + 0.01, y - 0.012), q(W2 - 0.012, y - 0.012)], iron, { lum: 0.55 });
+    SO.tube(f, p => p, [q(-W2 - 0.002, 0.18), q(-W2 + 0.03, 0.17)], SO.w(5), iron, { straight: true });
+    // snow: lying on the roof's slopes and along the base, a lip of it overhanging
+    f.raw(`<path d="${SO.sm([q(-W2 - 0.02, H1 + 0.02), q(-0.05, H1 + 0.06), q(-0.01, H1 + 0.105), q(0.02, H1 + 0.09), q(0.06, H1 + 0.05), q(W2 + 0.02, H1 + 0.02), q(W2, H1 + 0.005), q(-W2, H1 + 0.005)])}" fill="#eef2f4" stroke="${INK}" stroke-width="${SO.w(2.4)}"/>`);
+    f.raw(`<path d="${SO.sm([q(-W2 - 0.02, 0.05), q(-0.03, 0.065), q(0.05, 0.06), q(W2 + 0.02, 0.05), q(W2 + 0.01, 0.045), q(-W2 - 0.01, 0.045)])}" fill="#eef2f4" stroke="${INK}" stroke-width="${SO.w(2.2)}"/>`);
+    // rust run down from the roof's seam, soot on the top plate's underside
+    SO.line(f, [q(0.05, H1), q(0.052, H1 - 0.05)], 3, '#7a3a18', { op: 0.5 });
+  });
+  // a few flakes falling past it
+  C.layer('fx'); for (let i = 0; i < 16; i++) { const p = P(-0.3 + C.r() * 0.6, -0.05 + C.r() * 0.6, C.Z - 0.2); raw(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(1.6 + C.r() * 2).toFixed(1)}" fill="#f0f4f6" opacity="${(0.4 + C.r() * 0.4).toFixed(2)}"/>`); }
+  return C.svg();
+}
+
+// ---- SKULL (void): a drowned skull, wet, weed hanging from it, barnacles on the brow, water running off it; the void
+// has bored a clean hole through the side of the cranium
+function skull(id) {
+  const C = floatSet(id, { seed: 161, size: 0.22, Yc: 0.1, look: 0.06, course: 'void' });
+  const { P, raw } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), bone = '#c8b890';
+    // the cranium (long to the back) and the face, three-quarter, turned to our left
+    const head = [q(-0.075, 0.07), q(-0.088, 0.115), q(-0.08, 0.16), q(-0.05, 0.195), q(0.0, 0.212), q(0.05, 0.205), q(0.085, 0.18), q(0.1, 0.14), q(0.095, 0.1), q(0.08, 0.075), q(0.06, 0.06)];
+    part(f, [...head, q(0.045, 0.035), q(0.03, 0.012), q(0.012, 0.0), q(-0.03, 0.0), q(-0.052, 0.02), q(-0.065, 0.045)], bone, { shade: 0.45, hi: 0.15, inkW: 1.6, inkHeavy: 3 });
+    // the temporal hollow, the zygomatic arch running back from the cheekbone, the brow ridge over the sockets
+    f.flat([q(0.05, 0.14), q(0.085, 0.13), q(0.09, 0.095), q(0.06, 0.09)], '#8a7a58', { op: 0.45 });
+    SO.line(f, [q(0.02, 0.07), q(0.05, 0.075), q(0.085, 0.07)], 2.6, mix(bone, INK, 0.5), { op: 0.75 });
+    SO.line(f, [q(-0.07, 0.13), q(-0.035, 0.137), q(-0.005, 0.13), q(0.02, 0.135), q(0.04, 0.128)], 2.4, mix(bone, INK, 0.5), { op: 0.6 });
+    // the sockets: rounded squares, slanting down outward, deep
+    for (const [x, w2, sl] of [[-0.04, 0.022, -0.2], [0.018, 0.019, 0.25]]) { const c = q(x, 0.105), pts = [[-1, -0.7], [0, -1], [1, -0.8], [1.05, 0.3], [0.4, 1], [-0.6, 0.9], [-1.05, 0.2]].map(([a2, b2]) => [c[0] + a2 * w2 * u, c[1] + b2 * 0.02 * u + a2 * sl * w2 * u]);
+      f.raw(`<path d="${SO.sm(pts)}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2.2)}"/><path d="${SO.sm(pts.slice(3, 6), false)}" stroke="#e8dcc0" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.6"/>`); }
+    // the nasal opening, pear-shaped; the maxilla and the upper teeth (narrow, worn, two gone)
+    f.raw(`<path d="${SO.sm([q(-0.01, 0.085), q(-0.002, 0.08), q(0.006, 0.065), q(0.004, 0.05), q(-0.008, 0.048), q(-0.014, 0.062)])}" fill="#120a06" stroke="${INK}" stroke-width="${SO.w(2)}"/>`);
+    for (let k = 0; k < 9; k++) { if (k === 2 || k === 7) continue; const x = -0.038 + k * 0.0085, y0 = 0.028, w3 = 0.007 * (1 - Math.abs(k - 4) * 0.06); f.raw(`<path d="${SO.sm([q(x, y0), q(x + w3, y0), q(x + w3 * 0.9, y0 - 0.014), q(x + w3 * 0.5, y0 - 0.017), q(x + w3 * 0.1, y0 - 0.014)])}" fill="#d8ccaa" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
+    SO.line(f, [q(-0.045, 0.03), q(0.0, 0.034), q(0.04, 0.03)], 1.6, mix(bone, INK, 0.5), { op: 0.7 });
+    // the sutures across the crown
+    SO.line(f, [q(-0.06, 0.185), q(-0.045, 0.18), q(-0.035, 0.19), q(-0.015, 0.183), q(0.005, 0.195), q(0.02, 0.187), q(0.04, 0.198)], 1.4, mix(bone, INK, 0.55), { op: 0.7 });
+    // wet: hard highlights on the crown and the cheek, water streaks darkening the bone
+    SO.line(f, [q(-0.06, 0.185), q(-0.03, 0.2), q(0.0, 0.205)], 3, '#f4f4ec', { op: 0.8 }); SO.line(f, [q(-0.08, 0.08), q(-0.08, 0.06)], 2.4, '#f4f4ec', { op: 0.6 });
+    for (const x of [-0.07, 0.04, 0.07]) f.raw(`<path d="M${q(x, 0.17).join(' ')} L${q(x + 0.004, 0.09).join(' ')}" stroke="#6a5a3a" stroke-width="${SO.w(3)}" opacity="0.35"/>`);
+    // barnacles on the brow and weed hanging from the teeth and the cheek
+    for (const [x, y, rr] of [[0.03, 0.17, 0.008], [0.045, 0.16, 0.006], [0.02, 0.18, 0.005], [0.058, 0.172, 0.005]]) { const c = q(x, y); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(rr * u).toFixed(1)}" ry="${(rr * u * 0.8).toFixed(1)}" fill="#a8a698" stroke="${INK}" stroke-width="${SO.w(1.4)}"/><ellipse cx="${c[0].toFixed(1)}" cy="${(c[1] + rr * u * 0.2).toFixed(1)}" rx="${(rr * u * 0.4).toFixed(1)}" ry="${(rr * u * 0.3).toFixed(1)}" fill="${INK}"/>`); }
+    for (const [x, len, sw] of [[-0.03, 0.07, 1], [0.0, 0.1, -1], [0.03, 0.05, 1], [-0.07, 0.09, -1]]) { const a = q(x, x < -0.06 ? 0.05 : 0.012), pts = []; for (let k = 0; k <= 6; k++) pts.push([a[0] + Math.sin(k * 1.1) * SO.w(6) * sw, a[1] + len * u * k / 6]); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(8)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#3e5a34" stroke-width="${SO.w(4.4)}" fill="none" stroke-linecap="round"/>`); }
+  });
+  // the void's hole through the side of the cranium, and water falling from the jaw line
+  C.layer('fxr'); raw(voidHole(C, 0.055, 0.15, C.Z - 0.001, 0.018, 0.016, '#a89870', 7, true));
+  C.layer('fx'); for (let k = 0; k < 4; k++) { const p = C.rotPt(P(-0.04 + k * 0.03, -0.02 - (k % 2) * 0.03, C.Z)); raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="3.4" ry="5.2" fill="#8aa8b8" stroke="${INK}" stroke-width="1.6"/>`); }
+  return C.svg();
+}
+
+// ---- ANCHOR (water): a ship's anchor, its oak stock banded with iron, barnacled and rusted; a sea breaking over it
+function anchor(id) {
+  const C = floatSet(id, { seed: 171, size: 0.8, Yc: 0.38, look: 0.0, course: 'water' });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), iron = SO.mat('#4e4c4a', 'metal', { lit: '#9a968e' }), oak = SO.MAT.oak();
+    // the arms and flukes first: a curve from fluke to fluke through the crown, the palms broad and pointed
+    const arm = [q(-0.26, 0.2), q(-0.25, 0.12), q(-0.2, 0.05), q(-0.1, 0.0), q(0, -0.01), q(0.1, 0.0), q(0.2, 0.05), q(0.25, 0.12), q(0.26, 0.2)];
+    SO.tube(f, p => p, arm, SO.w(24), iron);
+    for (const sx of [-1, 1]) { const tip = q(sx * 0.27, 0.25); SO.face(f, [q(sx * 0.255, 0.12), [tip[0] + sx * SO.w(30), tip[1] + SO.w(30)], tip, [tip[0] - sx * SO.w(26), tip[1] + SO.w(26)]], iron, { lum: sx < 0 ? 0.75 : 0.45 }); }
+    // the shank up to the eye, the ring through the eye
+    SO.tube(f, p => p, [q(0, 0.0), q(0, 0.68)], SO.w(22), iron, { straight: true });
+    SO.lathe(f, p => p.map(z => [z[0] + q(0, 0.7)[0], z[1] + q(0, 0.7)[1]]), [[SO.w(14), -SO.w(10)], [SO.w(16), 0], [SO.w(14), SO.w(10)]], { mat: iron, t: 0.6, top: 'flat' });
+    { const c = q(0, 0.79), rr = 0.07 * u; SO.tube(f, p => p, ellP(c, rr, rr * 1.1, 0, 30).concat([ellP(c, rr, rr * 1.1, 0, 30)[0]]), SO.w(12), iron); }
+    // the oak stock across the shank below the eye, bound with two iron bands
+    SO.slab(f, [q(-0.3, 0.63), q(0.3, 0.6), q(0.3, 0.56), q(-0.3, 0.59)], [SO.w(10), SO.w(-8)], oak, { frontLum: 0.78 });
+    for (const x of [-0.04, 0.04]) SO.face(f, [q(x - 0.012, 0.635), q(x + 0.012, 0.633), q(x + 0.012, 0.555), q(x - 0.012, 0.557)], iron, { lum: 0.55 });
+    for (let k = 0; k < 4; k++) SO.line(f, [q(-0.28, 0.605 - k * 0.008), q(0.28, 0.58 - k * 0.008)], 1.4, '#2a1a0e', { op: 0.5 });
+    // rust bloom and barnacle crust low on the arms and crown, weed caught on a fluke
+    for (const [x, y] of [[-0.12, 0.01], [-0.05, -0.005], [0.08, 0.0], [0.15, 0.03], [0.0, 0.1], [0.0, 0.3]]) { const c = q(x, y); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(12)}" ry="${SO.w(7)}" fill="#7a3a18" opacity="0.5"/>`); }
+    for (let k = 0; k < 14; k++) { const t2 = r(), a = lerp(arm[2], arm[6], t2), rr = SO.w(3 + r() * 4); f.raw(`<ellipse cx="${(a[0] + (r() - 0.5) * SO.w(14)).toFixed(1)}" cy="${(a[1] + (r() - 0.5) * SO.w(10)).toFixed(1)}" rx="${rr.toFixed(1)}" ry="${(rr * 0.8).toFixed(1)}" fill="#a8a698" stroke="${INK}" stroke-width="${SO.w(1.2)}"/>`); }
+    { const a = q(-0.26, 0.22), pts = []; for (let k = 0; k <= 6; k++) pts.push([a[0] - SO.w(4) + Math.sin(k) * SO.w(6), a[1] + k * 0.025 * u]); f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(6)}" fill="none"/><path d="${SO.sm(pts, false)}" stroke="#3e5a34" stroke-width="${SO.w(3)}" fill="none"/>`); }
+  });
+  // the sea breaking over it from the left, water streaming off the flukes
+  C.layer('fx'); const k = C.K(C.Z), c0 = C.rotPt(P(-0.1, 0.6, C.Z));
+  // the sea breaking on it from the left: spray thrown up off the stock and the shank, water sheeting off the stock's
+  // ends and the crown in streams, beading as it falls
+  for (let i = 0; i < 26; i++) { const a = -Math.PI * (0.55 + r() * 0.55), d = k * (0.05 + r() * 0.2), p = [c0[0] + Math.cos(a) * d, c0[1] + Math.sin(a) * d * 0.8], rr = 3 + r() * 5; raw(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="${r() < 0.5 ? '#eef4f6' : '#a8c4d4'}" stroke="${INK}" stroke-width="1.2"/>`); }
+  for (const [x, y, len] of [[-0.3, 0.59, 0.22], [0.3, 0.56, 0.18], [-0.05, 0.0, 0.12], [0.08, 0.005, 0.1], [-0.27, 0.15, 0.1]]) { const a = C.rotPt(P(x, y, C.Z)), b = [a[0] + 3, a[1] + len * k]; raw(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(a[0] - 4).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(a[0] - 4).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#6a94b8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${(a[0] - 1).toFixed(1)} ${a[1].toFixed(1)} L${(a[0] - 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}" stroke="#d8e8f0" stroke-width="1.8"/><ellipse cx="${(b[0] + 1).toFixed(1)}" cy="${(b[1] + 14).toFixed(1)}" rx="4" ry="6" fill="#6a94b8" stroke="${INK}" stroke-width="1.6"/>`); }
+  return C.svg();
+}
+
+// ---- CHALICE (void): a pewter chalice brimming with blood that has run over its lip and down the bowl; in the blood
+// the void's dark
+function chalice(id) {
+  const C = floatSet(id, { seed: 181, size: 0.32, Yc: 0.15, look: 0.2, course: 'void' });
+  const { P, raw } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), pw = SO.mat('#8a8c86', 'metal', { lit: '#dcdcd4' }), t = 0.22;
+    const b = SO.lathe(f, p => p, [[0.1, 0.3], [0.098, 0.27], [0.085, 0.22], [0.055, 0.185], [0.02, 0.17], [0.016, 0.15], [0.03, 0.13], [0.016, 0.11], [0.018, 0.04], [0.05, 0.02], [0.08, 0.008], [0.082, 0.0]].map(([rr, y]) => q(rr, y)), { mat: pw, t, top: 'open', lip: SO.w(6), inside: '#2a1a1a', fill: { d: SO.w(10), k: 0.97, col: '#5a0c0a', hi: '#c84838' } });
+    // the knop's lobes, a band of engraved crosses round the bowl, the foot's rim
+    for (let k = -3; k <= 3; k++) { const p = b.front(k / 3.6, 0.03 * u, -0.13 * u); f.raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${SO.w(4)}" ry="${SO.w(6)}" fill="${pw.mid}" stroke="${INK}" stroke-width="${SO.w(1.4)}"/>`); }
+    for (let k = -5; k <= 5; k++) { const x = k / 6, a = b.front(x, 0.097 * u, -0.255 * u), s2 = SO.w(5) * Math.sqrt(1 - x * x); f.raw(`<path d="M${a[0]} ${a[1] - s2} L${a[0]} ${a[1] + s2} M${a[0] - s2 * 0.7} ${a[1] - s2 * 0.2} L${a[0] + s2 * 0.7} ${a[1] - s2 * 0.2}" stroke="${INK}" stroke-width="${SO.w(1.6)}" opacity="0.7"/>`); }
+    for (const y of [0.24, 0.27]) SO.line(f, Array.from({ length: 21 }, (_, i) => b.front(-1 + i / 10, 0.096 * u, -y * u)), 1.4, INK, { op: 0.6 });
+    // blood over the lip and down the bowl in two runs, gathering in drops at the bowl's base; a drop falling
+    for (const [x, len] of [[-0.35, 0.08], [0.22, 0.05]]) { const pts = []; for (let k = 0; k <= 6; k++) { const yy = 0.3 - len * k / 6, rr = yy > 0.27 ? 0.1 : 0.098 - (0.27 - yy) * 0.3; pts.push(b.front(x + k * 0.01, rr * u, -yy * u)); } f.raw(`<path d="${SO.sm(pts, false)}" stroke="${INK}" stroke-width="${SO.w(8)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#6a1008" stroke-width="${SO.w(5)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts.slice(0, 3), false)}" stroke="#c85040" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.7"/>`); }
+    // the dark of the void deep in the blood's surface
+    { const c = q(0.01, 0.3 - SO.w(10) / u); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(0.04 * u).toFixed(1)}" ry="${(0.04 * u * t).toFixed(1)}" fill="#0a0410" opacity="0.8"/><ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(0.052 * u).toFixed(1)}" ry="${(0.052 * u * t).toFixed(1)}" fill="none" stroke="#5e3a72" stroke-width="${SO.w(1.6)}" opacity="0.6"/>`); }
+    SO.line(f, [q(-0.088, 0.26), q(-0.075, 0.215)], 3.4, '#f4f4ec', { op: 0.7 });
+  });
+  C.layer('fx'); { const p = C.rotPt(P(-0.035, 0.12, C.Z)); raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="4" ry="6.5" fill="#6a1008" stroke="${INK}" stroke-width="1.6"/>`); }
+  return C.svg();
+}
+
+// ---- KEYS (physical): two great iron keys on one ring, crossed as they hang
+function keys(id) {
+  const C = floatSet(id, { seed: 191, size: 0.36, Yc: 0.16, look: 0.0 });
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), iron = SO.mat('#55534e', 'metal', { lit: '#a8a49a' });
+    const key = (top, ang, len, bitLeft) => { const d = [Math.sin(ang), Math.cos(ang)], P0 = q(...top), at = k2 => [P0[0] + d[0] * len * u * k2, P0[1] + d[1] * len * u * k2], n = [-d[1], d[0]];
+      // the bow: a ring of iron with a trefoil inside
+      const bc = at(0.12), br = 0.04 * u; SO.tube(f, p => p, ellP(bc, br, br, 0, 28).concat([ellP(bc, br, br, 0, 28)[0]]), SO.w(9), iron);
+      SO.tube(f, p => p, [at(0.21), at(0.98)], SO.w(10), iron, { straight: true });   // the shank
+      for (const k2 of [0.24, 0.3]) f.raw(`<ellipse cx="${at(k2)[0].toFixed(1)}" cy="${at(k2)[1].toFixed(1)}" rx="${SO.w(9)}" ry="${SO.w(4)}" transform="rotate(${(ang * 180 / Math.PI).toFixed(1)} ${at(k2)[0].toFixed(1)} ${at(k2)[1].toFixed(1)})" fill="${iron.mid}" stroke="${INK}" stroke-width="${SO.w(2)}"/>`);   // the collars
+      // the bit: a plate off the shank's end, cut with its wards
+      const sgn = bitLeft ? -1 : 1, b0 = at(0.8), b1 = at(0.97), off = [n[0] * sgn * 0.06 * u, n[1] * sgn * 0.06 * u];
+      SO.face(f, [b0, b1, [b1[0] + off[0], b1[1] + off[1]], [b0[0] + off[0], b0[1] + off[1]]], iron, { lum: 0.7 });
+      for (const k2 of [0.85, 0.91]) { const w0 = at(k2), w1 = [w0[0] + off[0] * 0.55, w0[1] + off[1] * 0.55]; f.raw(`<path d="M${w0.join(' ')} L${w1.join(' ')}" stroke="#120c08" stroke-width="${SO.w(4)}"/>`); }
+      f.raw(`<ellipse cx="${at(0.5)[0].toFixed(1)}" cy="${at(0.5)[1].toFixed(1)}" rx="${SO.w(8)}" ry="${SO.w(4)}" fill="#7a3a18" opacity="0.5"/>`); return bc; };
+    // the ring they hang from
+    { const c = q(0, 0.33), rr = 0.05 * u; SO.tube(f, p => p, ellP(c, rr, rr * 0.9, 0, 30).concat([ellP(c, rr, rr * 0.9, 0, 30)[0]]), SO.w(7), iron); }
+    key([-0.02, 0.33], 0.45, 0.32, true); key([0.02, 0.33], -0.5, 0.3, false);
+    // the ring passes back over the front of the first key's bow: draw its front arc again
+    { const c = q(0, 0.33), rr = 0.05 * u; SO.tube(f, p => p, ellP(c, rr, rr * 0.9, 0, 30).slice(3, 12), SO.w(7), iron); }
+  });
+  return C.svg();
+}
+
+// ---- LEDGER (void): the Doomsayer's ledger open, columns of names and tallies, its knotted cord marker hanging out;
+// the void has taken a clean hole through the right-hand page
+function ledger(id) {
+  const C = floatSet(id, { seed: 201, size: 0.3, Yc: 0.08, look: 0.35, course: 'void' });
+  const { raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), lea = SO.mat('#4a2a1e', 'matte'), pg = '#dccfb0';
+    // the boards (the cover) under the pages, showing at the edges, its corners capped with brass
+    SO.face(f, [q(-0.22, 0.02), q(0.22, 0.02), q(0.215, 0.16), q(-0.215, 0.16)], lea, { lum: 0.6, ink: 5 });
+    for (const [x, y] of [[-0.21, 0.025], [0.21, 0.025]]) SO.face(f, [q(x - 0.012, y + 0.016), q(x + 0.012, y + 0.016), q(x + 0.012, y - 0.004), q(x - 0.012, y - 0.004)], SO.MAT.brass(), { lum: 0.7 });
+    // the two pages, curving up from the gutter, the page edges stacked below them
+    for (const sx of [-1, 1]) { const pts = [q(0, 0.035), q(sx * 0.09, 0.05), q(sx * 0.19, 0.045), q(sx * 0.205, 0.04), q(sx * 0.2, 0.15), q(sx * 0.19, 0.156), q(sx * 0.09, 0.162), q(0, 0.15)];
+      part(f, pts, pg, { shade: 0.3, hi: 0.06, inkW: 1.2, inkHeavy: 2 });
+      for (let k = 0; k < 3; k++) f.line([q(sx * 0.2, 0.04 - k * 0.004), q(sx * 0.09, 0.046 - k * 0.004), q(0, 0.032 - k * 0.004)], 1, '#8a7e60', { op: 0.6 });
+      // the ruling and the entries: names in brown ink, a red rule, tallies in fives
+      f.line([q(sx * 0.03, 0.148), q(sx * 0.03, 0.045)], 1.2, '#9a2a1e', { op: 0.7 });
+      for (let row = 0; row < 8; row++) { const y = 0.14 - row * 0.012, x0 = sx * 0.04, len = 0.05 + r() * 0.06; f.line([q(x0, y), q(x0 + sx * len, y + 0.001)], 1.8, '#3a2418', { op: 0.8, dash: '4 1.6 7 2 3 1.4' });
+        const tx = sx * 0.15; let st = ''; const nT = 1 + Math.floor(r() * 5); for (let k = 0; k < nT; k++) { const a = q(tx + sx * k * 0.006, y + 0.004), b2 = q(tx + sx * k * 0.006, y - 0.004); st += `M${a.join(' ')} L${b2.join(' ')} `; } if (nT === 5) { const a = q(tx - sx * 0.002, y - 0.003), b2 = q(tx + sx * 0.028, y + 0.004); st += `M${a.join(' ')} L${b2.join(' ')}`; } f.raw(`<path d="${st}" stroke="#3a2418" stroke-width="${SO.w(1.6)}"/>`); }
+    }
+    // the gutter's shadow and the spine's sewing thread
+    f.raw(`<path d="M${q(0, 0.15).join(' ')} L${q(0, 0.035).join(' ')}" stroke="#5a4a30" stroke-width="${SO.w(6)}" opacity="0.4"/>`);
+    // the knotted cord: laid in the gutter, its knotted tail hanging out over the bottom edge
+    const cord = [q(0.005, 0.14), q(0.004, 0.06), q(0.006, 0.03), q(0.01, -0.01), q(0.004, -0.05), q(0.01, -0.09)];
+    f.raw(`<path d="${SO.sm(cord, false)}" stroke="${INK}" stroke-width="${SO.w(5)}" fill="none"/><path d="${SO.sm(cord, false)}" stroke="#8a2418" stroke-width="${SO.w(2.6)}" fill="none"/>`);
+    for (const t2 of [0.35, 0.55, 0.75, 0.95]) { const p = lerp(cord[Math.floor(t2 * 5)], cord[Math.min(5, Math.floor(t2 * 5) + 1)], (t2 * 5) % 1); f.raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${SO.w(4.4)}" ry="${SO.w(3.6)}" fill="#8a2418" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); }
+  });
+  C.layer('fxr'); raw(voidHole(C, 0.12, 0.1, C.Z - 0.001, 0.03, 0.022, '#c8b890', 21, true));
+  return C.svg();
+}
+
+// ---- SWORD (frost): an arming sword, point down, rimed with frost along its edges, icicles hanging off the guard
+function sword(id) {
+  const C = floatSet(id, { seed: 211, size: 0.72, Yc: 0.45, look: 0.0, course: 'frost', rot: 34 });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), st = SO.mat('#7a7e84', 'metal', { lit: '#dfe4e8' }), iron = SO.MAT.darkIron();
+    // the blade: two bevels either side of a fuller, tapering to the point
+    const bl = [q(-0.025, 0.7), q(0.025, 0.7), q(0.02, 0.15), q(0, 0.02), q(-0.02, 0.15)];
+    SO.face(f, [bl[0], q(0, 0.7), q(0, 0.02), bl[4]], st, { lum: 0.85, ink: 4 }); SO.face(f, [q(0, 0.7), bl[1], bl[2], q(0, 0.02)], st, { lum: 0.5, ink: 4 });
+    f.raw(`<path d="${SO.pd([q(-0.005, 0.69), q(0.005, 0.69), q(0.003, 0.3), q(-0.003, 0.3)])}" fill="#3a3e44" opacity="0.6"/>`);   // the fuller
+    f.raw(`<path d="${SO.pd(bl)}" fill="none" stroke="${INK}" stroke-width="${SO.w(6)}" stroke-linejoin="round"/>`);
+    SO.line(f, [q(-0.022, 0.65), q(-0.016, 0.2)], 2.4, '#f4f8fa', { op: 0.7 });
+    // the guard, the grip bound in leather and wire, the wheel pommel
+    SO.slab(f, [q(-0.11, 0.725), q(0.11, 0.725), q(0.1, 0.7), q(-0.1, 0.7)], [SO.w(6), SO.w(-5)], iron, { frontLum: 0.65 });
+    SO.tube(f, p => p, [q(0, 0.725), q(0, 0.86)], SO.w(18), SO.mat('#4a3020', 'matte'), { straight: true, cap: 'butt' });
+    for (let k = 0; k < 9; k++) { const y = 0.735 + k * 0.014; f.raw(`<path d="M${q(-0.012, y).join(' ')} L${q(0.012, y + 0.008).join(' ')}" stroke="#8a8a84" stroke-width="${SO.w(2)}"/>`); }
+    SO.lathe(f, p => p.map(z => [z[0] + q(0, 0.88)[0], z[1] + q(0, 0.88)[1]]), [[0.028 * u, -0.02 * u], [0.034 * u, 0], [0.028 * u, 0.02 * u]], { mat: iron, t: 0.9, top: 'flat' });
+    // nicks in the edges
+    for (const y of [0.45, 0.32]) f.flat([q(0.02, y), q(0.013, y - 0.008), q(0.02, y - 0.016)], '#1a1a1e');
+  });
+  // the frost: a rind of rime along both edges, feathers growing off it; icicles hanging under the guard
+  C.layer('fxr');
+  for (const sx of [-1, 1]) { const pts = []; for (let k = 0; k <= 10; k++) { const y = 0.66 - k * 0.05; pts.push(P(sx * (0.025 - (0.66 - y) * 0.008) + sx * 0.002, y, C.Z)); } raw(C.BK.rimeEdge(sx < 0 ? pts : pts.reverse(), { w: 7, col: '#e8f0f4' })); }
+  raw(C.BK.icicles(P(-0.1, 0.7, C.Z), P(0.1, 0.7, C.Z), 7, { max: 40 }));
+  return C.svg();
+}
+
+// ---- CAULDRON (fire): an iron cauldron on its three legs, the grey paste in it with the spoon, fire under it
+function cauldron(id) {
+  const C = floatSet(id, { seed: 221, size: 0.44, Yc: 0.2, look: 0.25, course: 'fire' });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), iron = SO.mat('#38383c', 'metal', { lit: '#7a7a7c' }), t = 0.24;
+    for (const x of [-0.11, 0.1, 0.0]) SO.tube(f, p => p, [q(x * 1.05, 0.06), q(x * 1.25, 0.0)], SO.w(12), iron);   // the legs
+    const b = SO.lathe(f, p => p, [[0.15, 0.3], [0.158, 0.29], [0.14, 0.275], [0.17, 0.22], [0.18, 0.16], [0.16, 0.09], [0.1, 0.055], [0.04, 0.045]].map(([rr, y]) => q(rr, y)), { mat: iron, t, top: 'open', lip: SO.w(8), inside: '#1a1410', fill: { d: SO.w(16), k: 0.95, col: '#8a867a', hi: '#c8c4b4' } });
+    // the ears and the bail, the casting seam, soot thick on the belly from the fire
+    for (const sx of [-1, 1]) SO.slab(f, [q(sx * 0.15, 0.3), q(sx * 0.175, 0.31), q(sx * 0.175, 0.275), q(sx * 0.15, 0.27)], [SO.w(4), SO.w(-3)], iron, { frontLum: 0.55 });
+    SO.tube(f, p => p, [q(-0.17, 0.3), q(-0.14, 0.42), q(0, 0.47), q(0.14, 0.42), q(0.17, 0.3)], SO.w(7), iron);
+    SO.line(f, [q(0.02, 0.275), q(0.025, 0.06)], 1.6, '#8a8a88', { op: 0.5 });
+    f.raw(`<g ${SO.clipTo(f, SO.pd(b.out))}><ellipse cx="${q(0, 0.07)[0]}" cy="${q(0, 0.07)[1]}" rx="${(0.2 * u).toFixed(1)}" ry="${(0.09 * u).toFixed(1)}" fill="#0a0806" opacity="0.55"/></g>`);
+    // the paste: grey, lumpy, a skin on it; the wooden spoon standing in it, leaning on the rim
+    for (let k = 0; k < 6; k++) { const c = q(-0.08 + r() * 0.16, 0.3 - SO.w(16) / u - 0.005 + (r() - 0.5) * 0.01); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(7)}" ry="${SO.w(3)}" fill="#6a665c" opacity="0.6"/>`); }
+    SO.tube(f, p => p, [q(0.03, 0.285), q(0.16, 0.44)], SO.w(9), SO.MAT.oak(), { straight: true });
+    // flecks of every colour on the paste, flaring
+    for (const [x, c2] of [[-0.05, '#b8341f'], [-0.01, '#8fb2c9'], [0.04, '#c9a43a'], [0.07, '#7d9a3a']]) { const c = q(x, 0.282); f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(5)}" ry="${SO.w(2.2)}" fill="${c2}"/>`); }
+  });
+  // the fire under it, licking up its belly; its light on the iron
+  C.layer('fx'); const k = C.K(C.Z), base = C.rotPt(P(0, 0.0, C.Z));
+  raw(flameColumn(r, [base[0], base[1] + 6], k * 0.26, k * 0.14, EF.COL.fire, { n: 7, drift: 0.05 }));
+  return C.svg();
+}
+
+// ---- CANDLES (frost): three tallow candles on an iron pricket dish, their flames bent flat by the cold wind, rime on
+// the dish and the wax runs frozen
+function frostCandles(id) {
+  const C = floatSet(id, { seed: 231, size: 0.4, Yc: 0.17, look: 0.25, course: 'frost' });
+  const { P, raw, r } = C;
+  const cs = [[-0.06, 0.2, 0.024], [0.015, 0.29, 0.028], [0.08, 0.14, 0.022]];
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), iron = SO.MAT.darkIron(), wax = SO.MAT.tallow();
+    SO.lathe(f, p => p, [[0.04, 0.03], [0.025, 0.015], [0.05, 0.0]].map(([rr, y]) => q(rr, y)), { mat: iron, t: 0.26, top: null });
+    SO.lathe(f, p => p, [[0.14, 0.05], [0.135, 0.04], [0.11, 0.03]].map(([rr, y]) => q(rr, y)), { mat: iron, t: 0.26, top: 'open', lip: SO.w(5), inside: '#16120e', fill: { d: SO.w(4), k: 0.92, col: '#c8b890' } });
+    for (const [x, h, rad] of cs) { const Fx = p => p.map(z => [z[0] + x * u, z[1]]);
+      const c = SO.lathe(f, Fx, [[rad * 0.95, 0.045 + h], [rad, 0.045 + h - 0.006], [rad * 1.03, 0.045]].map(([rr, y]) => q(rr, y)), { mat: wax, t: 0.26, top: 'open', lip: SO.w(4), inside: '#a89060', fill: { d: SO.w(2), k: 0.85, col: '#f4e6c0' } });
+      // wax run down the side and frozen there, a frost rind on the windward (left) side
+      const p0 = c.front(-0.4, rad * u, -(0.045 + h - 0.01) * u); f.raw(`<path d="M${(p0[0] + x * u).toFixed(1)} ${p0[1].toFixed(1)} q${SO.w(-3)} ${(h * u * 0.3).toFixed(1)} ${SO.w(1)} ${(h * u * 0.55).toFixed(1)}" stroke="${INK}" stroke-width="${SO.w(7)}" fill="none" stroke-linecap="round"/><path d="M${(p0[0] + x * u).toFixed(1)} ${p0[1].toFixed(1)} q${SO.w(-3)} ${(h * u * 0.3).toFixed(1)} ${SO.w(1)} ${(h * u * 0.55).toFixed(1)}" stroke="#ece0c0" stroke-width="${SO.w(4)}" fill="none" stroke-linecap="round"/>`);
+      SO.line(f, Array.from({ length: 6 }, (_, k) => [(-rad * u + x * u) + SO.w(2), q(0, 0.06 + h * k / 6)[1]]), 3, '#e8f2f6', { op: 0.85 });
+      f.line([q(x, 0.045 + h), q(x + 0.004, 0.045 + h + 0.014)], 2.2, INK); }
+  });
+  // the flames, bent hard over by the wind (from the left), and the rime: on the dish's lip, icicles of frozen wax under it
+  C.layer('fx'); const k = C.K(C.Z);
+  for (const [x, h] of cs) { const b = C.rotPt(P(x + 0.004, 0.045 + h + 0.012, C.Z)); raw(`<path d="M${b[0].toFixed(1)} ${b[1].toFixed(1)} q${(k * 0.01).toFixed(1)} ${(-k * 0.035).toFixed(1)} ${(k * 0.045).toFixed(1)} ${(-k * 0.03).toFixed(1)} q${(-k * 0.02).toFixed(1)} ${(k * 0.025).toFixed(1)} ${(-k * 0.045).toFixed(1)} ${(k * 0.03).toFixed(1)} Z" fill="#f4c060" stroke="#7a3a10" stroke-width="2"/>`); }
+  C.layer('fxr'); const lip = []; for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.05 + 0.9 * i / 12); lip.push(P(-Math.cos(a) * 0.14, 0.05, C.Z - Math.sin(a) * 0.14)); }
+  raw(C.BK.rimeEdge(lip.slice(0, 7), { w: 6 })); raw(C.BK.icicles(P(-0.12, 0.03, C.Z), P(0.1, 0.03, C.Z), 8, { max: 34 }));
+  return C.svg();
+}
+
+// ---- SHIELD (physical): a heater shield of pine boards in an iron rim, its old painted chevron worn to the wood,
+// gouged and split; snow crusted along its top edge from the wind
+function shield(id) {
+  const C = floatSet(id, { seed: 241, size: 0.66, Yc: 0.3, look: 0.0 });
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), pine = SO.mat('#7a5a36', 'matte', { lit: '#b08a5a' }), iron = SO.MAT.darkIron();
+    const out = [q(-0.24, 0.62), q(0.24, 0.62), q(0.245, 0.4), q(0.2, 0.22), q(0.12, 0.09), q(0, 0.0), q(-0.12, 0.09), q(-0.2, 0.22), q(-0.245, 0.4)];
+    SO.slab(f, out, [SO.w(12), SO.w(-10)], pine, { frontLum: 0.76, smooth: true });
+    const clip = SO.clipTo(f, SO.sm(out)); let g = '';
+    for (let k = 1; k < 5; k++) { const x = -0.24 + k * 0.096; g += `<path d="M${q(x, 0.63).join(' ')} L${q(x + 0.002, -0.01).join(' ')}" stroke="${INK}" stroke-width="${SO.w(2.6)}"/>`; for (let j = 0; j < 3; j++) g += `<path d="M${q(x - 0.08 + j * 0.025, 0.6).join(' ')} Q${q(x - 0.07 + j * 0.025, 0.35).join(' ')} ${q(x - 0.075 + j * 0.025, 0.05).join(' ')}" stroke="#5a3e22" stroke-width="${SO.w(1.2)}" fill="none" opacity="0.5"/>`; }
+    // the painted chevron, worn through to the wood in patches
+    g += `<path d="${SO.pd([q(-0.25, 0.3), q(0, 0.5), q(0.25, 0.3), q(0.25, 0.2), q(0, 0.4), q(-0.25, 0.2)])}" fill="#3e5662" opacity="0.85"/>`;
+    for (let k = 0; k < 9; k++) { const c = q(-0.2 + C.r() * 0.4, 0.22 + C.r() * 0.26); g += `<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(6 + C.r() * 10)}" ry="${SO.w(3 + C.r() * 5)}" fill="#7a5a36" opacity="0.9"/>`; }
+    // gouges with their raw wood showing, a split up from the point
+    for (const [x, y, a] of [[-0.1, 0.48, 0.4], [0.12, 0.33, -0.6], [-0.04, 0.2, 0.9]]) { const c = q(x, y); g += `<path d="M${(c[0] - SO.w(18) * Math.cos(a)).toFixed(1)} ${(c[1] - SO.w(18) * Math.sin(a)).toFixed(1)} L${(c[0] + SO.w(18) * Math.cos(a)).toFixed(1)} ${(c[1] + SO.w(18) * Math.sin(a)).toFixed(1)}" stroke="#1c120a" stroke-width="${SO.w(5)}"/><path d="M${(c[0] - SO.w(16) * Math.cos(a)).toFixed(1)} ${(c[1] - SO.w(16) * Math.sin(a) + SO.w(3)).toFixed(1)} L${(c[0] + SO.w(16) * Math.cos(a)).toFixed(1)} ${(c[1] + SO.w(16) * Math.sin(a) + SO.w(3)).toFixed(1)}" stroke="#c8a070" stroke-width="${SO.w(1.6)}"/>`; }
+    g += `<path d="M${q(0.0, 0.01).join(' ')} L${q(-0.01, 0.1).join(' ')} L${q(0.005, 0.16).join(' ')}" stroke="${INK}" stroke-width="${SO.w(3)}" fill="none"/>`;
+    f.raw(`<g ${clip}>${g}</g>`);
+    // the iron rim round its edge, riveted through to the boards
+    SO.tube(f, p => p, [...out, out[0]], SO.w(10), iron);
+    for (let i = 0; i < out.length; i++) SO.rivet(f, lerp(out[i], out[(i + 1) % out.length], 0.5), SO.w(4), iron);
+    // snow crusted along the top edge, blown against it
+    f.raw(`<path d="${SO.sm([q(-0.25, 0.62), q(-0.12, 0.645), q(0.02, 0.638), q(0.16, 0.65), q(0.25, 0.625), q(0.24, 0.605), q(0.1, 0.612), q(-0.1, 0.608), q(-0.24, 0.6)])}" fill="#eef2f4" stroke="${INK}" stroke-width="${SO.w(2.4)}"/>`);
+  });
+  return C.svg();
+}
+
+// ---- HAMMER (lightning): a smith's hammer, the bolt striking down onto its head, the face burnt white-hot, the haft
+// scorched where the bolt ran down it
+function hammer(id) {
+  const C = floatSet(id, { seed: 251, size: 0.55, Yc: 0.25, look: 0.0, course: 'lightning', rot: -18, shiftY: 40 });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), oak = SO.mat('#7a5634', 'matte', { lit: '#b08a5a' }), iron = SO.mat('#4a4a4e', 'metal', { lit: '#9a9a9c' });
+    SO.tube(f, p => p, [q(0, 0.0), q(0.004, 0.46)], SO.w(26), oak, { straight: true });   // the haft
+    for (let k = 0; k < 4; k++) SO.line(f, [q(-0.006 + k * 0.004, 0.03), q(-0.004 + k * 0.004, 0.44)], 1.2, '#4a3018', { op: 0.5 });
+    // the scorch down the haft where the bolt ran to earth
+    SO.line(f, [q(0.004, 0.44), q(-0.002, 0.33), q(0.005, 0.22), q(0.0, 0.12)], 6, '#1a120a', { op: 0.6 });
+    // the head: a block with a square face on the left and a cross peen on the right, the wedge in the eye
+    SO.slab(f, [q(-0.1, 0.53), q(0.05, 0.53), q(0.1, 0.515), q(0.13, 0.5), q(0.1, 0.485), q(0.05, 0.47), q(-0.1, 0.47)], [SO.w(12), SO.w(-10)], iron, { frontLum: 0.7 });
+    SO.slab(f, [q(-0.13, 0.545), q(-0.1, 0.545), q(-0.1, 0.455), q(-0.13, 0.455)], [SO.w(12), SO.w(-10)], iron, { frontLum: 0.66 });
+    SO.face(f, [q(-0.01, 0.535), q(0.02, 0.535), q(0.02, 0.53), q(-0.01, 0.53)], SO.MAT.oak(), { lum: 0.8 });
+    // the face burnt white-hot, cooling to straw and blue round it
+    { const c = q(-0.13, 0.5); f.raw(`<ellipse cx="${(c[0] - SO.w(2)).toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(9)}" ry="${(0.04 * u).toFixed(1)}" fill="#fff8e0"/><ellipse cx="${(c[0] + 0.02 * u).toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(0.03 * u).toFixed(1)}" ry="${(0.05 * u).toFixed(1)}" fill="#c8902a" opacity="0.4"/>`); }
+    for (const x of [-0.06, 0.0, 0.07]) SO.line(f, [q(x, 0.528), q(x + 0.02, 0.475)], 1.2, '#c8c8c4', { op: 0.5 });
+  });
+  C.layer('fx'); const col = EF.COL.lightning, hit = C.rotPt(P(-0.12, 0.53, C.Z));
+  const pts = EF.jag(r, [hit[0] - 60, -20], hit, 8, 40); raw(EF.bolt(r, pts, 26, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] + 160, pts[3][1] + 40], 4, 22), 12, col));
+  for (let i = 0; i < 10; i++) { const a = -Math.PI * (0.1 + r() * 0.8), d = 30 + r() * 50; raw(`<path d="M${(hit[0] + Math.cos(a) * d * 0.4).toFixed(1)} ${(hit[1] + Math.sin(a) * d * 0.4).toFixed(1)} l${(Math.cos(a) * d * 0.5).toFixed(1)} ${(Math.sin(a) * d * 0.5).toFixed(1)}" stroke="#faf4d8" stroke-width="3" stroke-linecap="round"/>`); }
+  return C.svg();
+}
+
+// ---- KNIFE (toxin): a dagger drawn from a draugr, its blade furred with grey-green mould, a drop of foulness falling
+function knife(id) {
+  const C = floatSet(id, { seed: 261, size: 0.36, Yc: 0.22, look: 0.0, course: 'toxin', rot: -36 });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u), st = SO.mat('#7a7c7e', 'metal', { lit: '#d8dadc' }), iron = SO.MAT.darkIron();
+    SO.face(f, [q(-0.02, 0.3), q(0, 0.3), q(0, 0.0), q(-0.015, 0.06)], st, { lum: 0.85, ink: 4 }); SO.face(f, [q(0, 0.3), q(0.02, 0.3), q(0.015, 0.06), q(0, 0.0)], st, { lum: 0.5, ink: 4 });
+    f.raw(`<path d="${SO.pd([q(-0.02, 0.3), q(0.02, 0.3), q(0.015, 0.06), q(0, 0.0), q(-0.015, 0.06)])}" fill="none" stroke="${INK}" stroke-width="${SO.w(5)}" stroke-linejoin="round"/>`);
+    SO.slab(f, [q(-0.06, 0.32), q(0.06, 0.32), q(0.05, 0.3), q(-0.05, 0.3)], [SO.w(5), SO.w(-4)], iron, { frontLum: 0.6 });
+    SO.tube(f, p => p, [q(0, 0.32), q(0, 0.43)], SO.w(16), SO.mat('#3e2a1a', 'matte'), { straight: true, cap: 'butt' });
+    for (let k = 0; k < 7; k++) { const y = 0.33 + k * 0.014; f.raw(`<path d="M${q(-0.01, y).join(' ')} L${q(0.01, y + 0.007).join(' ')}" stroke="#7a6a4a" stroke-width="${SO.w(2.2)}"/>`); }
+    SO.lathe(f, p => p.map(z => [z[0] + q(0, 0.445)[0], z[1] + q(0, 0.445)[1]]), [[0.018 * u, -0.016 * u], [0.022 * u, 0], [0.018 * u, 0.016 * u]], { mat: iron, t: 0.6, top: 'flat' });
+    // the mould: soft furred colonies along the blade, grey-green with paler rims and spore specks, thickest near the guard
+    for (let k = 0; k < 9; k++) { const y = 0.08 + Math.pow(r(), 0.6) * 0.2, x = (r() - 0.5) * 0.02, rr = (0.008 + r() * 0.01) * u, c = q(x, y), pts = []; for (let j = 0; j < 14; j++) { const a = j / 14 * Math.PI * 2, m2 = 0.7 + r() * 0.5; pts.push([c[0] + Math.cos(a) * rr * m2, c[1] + Math.sin(a) * rr * m2 * 1.4]); }
+      f.raw(`<path d="${SO.sm(pts)}" fill="#7a8a5a" stroke="#c8ccb0" stroke-width="${SO.w(1.4)}" opacity="0.92"/>`); for (let j = 0; j < 4; j++) f.raw(`<circle cx="${(c[0] + (r() - 0.5) * rr).toFixed(1)}" cy="${(c[1] + (r() - 0.5) * rr).toFixed(1)}" r="${SO.w(1.2)}" fill="#2a3418"/>`); }
+  });
+  C.layer('fx'); const tip = C.rotPt(P(0, 0.0, C.Z)); raw(`<ellipse cx="${tip[0].toFixed(1)}" cy="${(tip[1] + 26).toFixed(1)}" rx="4.4" ry="7" fill="#7d9a3a" stroke="${INK}" stroke-width="1.8"/>`);
+  return C.svg();
+}
+
+// ---- HERBS (physical): Wenna's herb bundle: sage, lavender and rosemary gathered at their cut stems and bound with
+// twine, some leaves bruised dark where they were crushed, a leaf falling
+function herbs(id) {
+  const C = floatSet(id, { seed: 271, size: 0.3, Yc: 0.15, look: 0.0 });
+  const { P, raw, r } = C;
+  C.prop(0, 0, C.Z, (f, m, u) => { const q = L(u);
+    // the stems: fanning from the binding up into the leaves, cut flat at the bottom
+    const stems = []; for (let k = 0; k < 11; k++) { const a = -0.5 + k * 0.1, top = q(Math.sin(a) * 0.15, 0.25 + Math.cos(a) * 0.08 + r() * 0.04); stems.push(top); f.line([q((k - 5) * 0.004, 0.0), q((k - 5) * 0.005, 0.1), top], 4, k % 3 ? '#5a6a3a' : '#6a5a3a'); }
+    for (let k = 0; k < 11; k++) { const b = q((k - 5) * 0.004, 0.0); f.raw(`<ellipse cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" rx="${SO.w(3)}" ry="${SO.w(1.6)}" fill="#a8b080" stroke="${INK}" stroke-width="${SO.w(1)}"/>`); }
+    // sage leaves: soft grey-green ovals with a mid vein; lavender spikes; rosemary sprigs
+    // leaves all along the upper stems, not only at their tips: paired sage leaves, rosemary needles, lavender heads
+    stems.forEach((top, k) => { const base = q((k - 5) * 0.005, 0.1); for (const t2 of [0.35, 0.55, 0.75]) { const c = lerp(base, top, t2), side = (k + Math.round(t2 * 10)) % 2 ? 1 : -1, a = side * (35 + r() * 25);
+      if (k % 3 === 1) f.raw(`<ellipse cx="${(c[0] + side * SO.w(10)).toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(7)}" ry="${SO.w(15)}" transform="rotate(${a.toFixed(0)} ${(c[0] + side * SO.w(10)).toFixed(1)} ${c[1].toFixed(1)})" fill="${r() < 0.25 ? '#4a5a3a' : '#8a9a78'}" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`);
+      else if (k % 3 === 2) for (let j = 0; j < 3; j++) f.raw(`<path d="M${c[0].toFixed(1)} ${(c[1] + j * SO.w(5)).toFixed(1)} l${SO.w(side * 8)} ${SO.w(-3)}" stroke="#3e5a3a" stroke-width="${SO.w(2.2)}" stroke-linecap="round"/>`); } });
+    stems.forEach((top, k) => { if (k % 3 === 0) { for (let j = 0; j < 5; j++) { const c = [top[0] + Math.sin(j * 1.3) * SO.w(6), top[1] + j * SO.w(9)]; f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(3.4)}" ry="${SO.w(5)}" fill="#7a6a9a" stroke="${INK}" stroke-width="${SO.w(1.2)}"/>`); } }
+      else if (k % 3 === 1) { for (let j = 0; j < 3; j++) { const c = [top[0] + (j - 1) * SO.w(14), top[1] + j * SO.w(16) + SO.w(6)], a = (j - 1) * 30 + (r() - 0.5) * 20, bruised = r() < 0.3; f.raw(`<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(9)}" ry="${SO.w(18)}" transform="rotate(${a.toFixed(0)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})" fill="${bruised ? '#4a5a3a' : '#8a9a78'}" stroke="${INK}" stroke-width="${SO.w(1.8)}"/><path d="M${c[0].toFixed(1)} ${(c[1] - SO.w(15)).toFixed(1)} L${c[0].toFixed(1)} ${(c[1] + SO.w(15)).toFixed(1)}" transform="rotate(${a.toFixed(0)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})" stroke="#4a5a3a" stroke-width="${SO.w(1.2)}"/>`); } }
+      else { for (let j = 0; j < 8; j++) { const c = [top[0], top[1] + j * SO.w(6)]; f.raw(`<path d="M${c[0].toFixed(1)} ${c[1].toFixed(1)} l${SO.w(j % 2 ? 7 : -7)} ${SO.w(-3)}" stroke="#3e5a3a" stroke-width="${SO.w(2.2)}" stroke-linecap="round"/>`); } } });
+    // the twine binding: turns round the gathered stems, the knot and its loose end
+    for (let k = 0; k < 5; k++) { const y = 0.05 + k * 0.008; f.raw(`<path d="M${q(-0.026, y).join(' ')} Q${q(0, y - 0.006).join(' ')} ${q(0.026, y).join(' ')}" stroke="${INK}" stroke-width="${SO.w(5)}" fill="none"/><path d="M${q(-0.026, y).join(' ')} Q${q(0, y - 0.006).join(' ')} ${q(0.026, y).join(' ')}" stroke="#b89a68" stroke-width="${SO.w(2.6)}" fill="none"/>`); }
+    f.raw(`<circle cx="${q(0.026, 0.07)[0]}" cy="${q(0.026, 0.07)[1]}" r="${SO.w(5)}" fill="#b89a68" stroke="${INK}" stroke-width="${SO.w(2)}"/><path d="M${q(0.028, 0.068).join(' ')} Q${q(0.06, 0.04).join(' ')} ${q(0.05, -0.02).join(' ')}" stroke="${INK}" stroke-width="${SO.w(5)}" fill="none"/><path d="M${q(0.028, 0.068).join(' ')} Q${q(0.06, 0.04).join(' ')} ${q(0.05, -0.02).join(' ')}" stroke="#b89a68" stroke-width="${SO.w(2.6)}" fill="none"/>`);
+  });
+  C.layer('fx'); { const p = C.rotPt(P(0.12, -0.04, C.Z)); raw(`<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="9" ry="18" transform="rotate(60 ${p[0].toFixed(1)} ${p[1].toFixed(1)})" fill="#8a9a78" stroke="${INK}" stroke-width="2"/>`); }
+  return C.svg();
+}
+
 module.exports = {
   du_final_judgment: () => bell('du_final_judgment'),
   'el_brass_reservoir~fire': () => reservoir('el_brass_reservoir', 'fire'),
@@ -407,4 +797,18 @@ module.exports = {
   chalk_the_names: () => slate('chalk_the_names'),
   ve_keep_her_quiet: () => padlock('ve_keep_her_quiet'),
   crossed_glass: () => shards('crossed_glass'),
+  or_hourglass: () => hourglass('or_hourglass'),
+  bw_hold_through_the_night: () => lantern('bw_hold_through_the_night'),
+  w_drowned_undertow: () => skull('w_drowned_undertow'),
+  w_coast_breaking_sea: () => anchor('w_coast_breaking_sea'),
+  blood_offering: () => chalice('blood_offering'),
+  swap: () => keys('swap'),
+  deaths_ledger: () => ledger('deaths_ledger'),
+  el_frost_the_swing: () => sword('el_frost_the_swing'),
+  al_prima_materia: () => cauldron('al_prima_materia'),
+  bw_winter_vigil: () => frostCandles('bw_winter_vigil'),
+  bw_windward_shield: () => shield('bw_windward_shield'),
+  w_coast_call_the_bolt: () => hammer('w_coast_call_the_bolt'),
+  w_barrow_grave_cold: () => knife('w_barrow_grave_cold'),
+  wennas_herbs: () => herbs('wennas_herbs'),
 };
