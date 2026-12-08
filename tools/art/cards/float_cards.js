@@ -11,6 +11,7 @@ const SO = require('./solid');
 const K = require('./card_kit');
 const E = require('../engine');
 const EF = require('./element_fx');
+const FX = require('./fx_real');
 const { mix, add, lerp } = E;
 const INK = '#1a120c';
 const rngOf = seed => E.rng(seed);
@@ -560,8 +561,8 @@ function anchor(id) {
   C.layer('fx'); const k = C.K(C.Z), c0 = C.rotPt(P(-0.1, 0.6, C.Z));
   // the sea breaking on it from the left: spray thrown up off the stock and the shank, water sheeting off the stock's
   // ends and the crown in streams, beading as it falls
-  for (let i = 0; i < 26; i++) { const a = -Math.PI * (0.55 + r() * 0.55), d = k * (0.05 + r() * 0.2), p = [c0[0] + Math.cos(a) * d, c0[1] + Math.sin(a) * d * 0.8], rr = 3 + r() * 5; raw(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="${r() < 0.5 ? '#eef4f6' : '#a8c4d4'}" stroke="${INK}" stroke-width="1.2"/>`); }
-  for (const [x, y, len] of [[-0.3, 0.59, 0.22], [0.3, 0.56, 0.18], [-0.05, 0.0, 0.12], [0.08, 0.005, 0.1], [-0.27, 0.15, 0.1]]) { const a = C.rotPt(P(x, y, C.Z)), b = [a[0] + 3, a[1] + len * k]; raw(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(a[0] - 4).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${(a[0] - 4).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#6a94b8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${(a[0] - 1).toFixed(1)} ${a[1].toFixed(1)} L${(a[0] - 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}" stroke="#d8e8f0" stroke-width="1.8"/><ellipse cx="${(b[0] + 1).toFixed(1)}" cy="${(b[1] + 14).toFixed(1)}" rx="4" ry="6" fill="#6a94b8" stroke="${INK}" stroke-width="1.6"/>`); }
+  raw(FX.spray(r, c0, [-0.55, -0.85], k * 0.3, 50) + FX.spray(r, C.rotPt(P(-0.3, 0.6, C.Z)), [-0.9, -0.5], k * 0.16, 24));
+  for (const [x, y, len, w] of [[-0.3, 0.59, 0.2, 14], [-0.2, 0.6, 0.12, 9], [0.3, 0.56, 0.16, 12], [-0.05, 0.0, 0.1, 10], [0.08, 0.005, 0.08, 8], [-0.27, 0.15, 0.08, 8], [0.26, 0.15, 0.07, 7]]) raw(FX.stream(r, C.rotPt(P(x, y, C.Z)), len * k, w));
   return C.svg();
 }
 
@@ -658,9 +659,9 @@ function sword(id) {
     for (const y of [0.45, 0.32]) f.flat([q(0.02, y), q(0.013, y - 0.008), q(0.02, y - 0.016)], '#1a1a1e');
   });
   // the frost: a rind of rime along both edges, feathers growing off it; icicles hanging under the guard
-  C.layer('fxr');
-  for (const sx of [-1, 1]) { const pts = []; for (let k = 0; k <= 10; k++) { const y = 0.66 - k * 0.05; pts.push(P(sx * (0.025 - (0.66 - y) * 0.008) + sx * 0.002, y, C.Z)); } raw(C.BK.rimeEdge(sx < 0 ? pts : pts.reverse(), { w: 7, col: '#e8f0f4' })); }
-  C.layer('fx'); raw(C.BK.icicles(C.rotPt(P(-0.1, 0.7, C.Z)), C.rotPt(P(0.1, 0.7, C.Z)), 7, { max: 40 }));
+  C.layer('fx');
+  for (const sx of [-1, 1]) { const pts = []; for (let k = 0; k <= 10; k++) { const y = 0.66 - k * 0.05; pts.push(C.rotPt(P(sx * (0.025 - (0.66 - y) * 0.008) + sx * 0.002, y, C.Z))); } const P2 = sx < 0 ? pts : pts.reverse(); raw(FX.iceSheath(r, P2, 11) + FX.rime(r, P2.slice(1, 8), { w: 3, len: 18 })); }
+  raw(FX.icicles(r, C.rotPt(P(-0.1, 0.698, C.Z)), C.rotPt(P(0.1, 0.698, C.Z)), 6, 80));
   return C.svg();
 }
 
@@ -684,8 +685,12 @@ function cauldron(id) {
   });
   // the fire under it, licking up its belly; its light on the iron
   C.layer('fx'); const k = C.K(C.Z), base = C.rotPt(P(0, 0.0, C.Z));
-  let coals = ''; for (let i = 0; i < 14; i++) { const x = base[0] + (r() - 0.5) * k * 0.34, y = base[1] + 18 + (r() - 0.5) * 12, rr = 6 + r() * 7; coals += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(rr * 1.4).toFixed(1)}" ry="${rr.toFixed(1)}" fill="${r() < 0.4 ? '#e8742c' : '#2a1a12'}" stroke="${INK}" stroke-width="2"/>`; }
-  raw(coals + flameColumn(r, [base[0], base[1] + 14], k * 0.26, k * 0.16, EF.COL.fire, { n: 7, drift: 0.05 }));
+  // the bed of coals in front of the flames' roots: broken lumps of charcoal, black crusted, glowing in their cracks
+  let coals = ''; for (let i = 0; i < 16; i++) { const x = base[0] + (r() - 0.5) * k * 0.36, y = base[1] + 20 + (r() - 0.5) * 12 + Math.abs(x - base[0]) * 0.05, rr = 8 + r() * 9, pts = []; for (let j = 0; j < 7; j++) { const a = j / 7 * Math.PI * 2 + r() * 0.4, m = 0.7 + r() * 0.45; pts.push([x + Math.cos(a) * rr * 1.3 * m, y + Math.sin(a) * rr * 0.8 * m]); }
+    const hot = r() < 0.55; coals += `<path d="${FX.S(pts, true, 0.4)}" fill="${hot ? '#3a1a0e' : '#1e1612'}" stroke="${INK}" stroke-width="2"/>`;
+    if (hot) { coals += `<path d="M${(x - rr * 0.8).toFixed(1)} ${(y - rr * 0.1).toFixed(1)} L${(x - rr * 0.1).toFixed(1)} ${(y + rr * 0.2).toFixed(1)} L${(x + rr * 0.3).toFixed(1)} ${(y - rr * 0.3).toFixed(1)} M${(x - rr * 0.1).toFixed(1)} ${(y + rr * 0.2).toFixed(1)} L${(x + rr * 0.1).toFixed(1)} ${(y + rr * 0.6).toFixed(1)}" stroke="#ff8a2c" stroke-width="2.6" fill="none"/><path d="M${(x - rr * 0.8).toFixed(1)} ${(y - rr * 0.1).toFixed(1)} L${(x - rr * 0.1).toFixed(1)} ${(y + rr * 0.2).toFixed(1)}" stroke="#ffe6a0" stroke-width="1.2"/><path d="${FX.S(pts.slice(3, 6), false)}" stroke="#e8742c" stroke-width="2" fill="none" opacity="0.8"/>`; }
+    else coals += `<path d="${FX.S(pts.slice(4, 7), false)}" stroke="#8a8078" stroke-width="1.6" fill="none" opacity="0.7"/>`; }
+  raw(FX.fire(r, [base[0], base[1] + 22], k * 0.32, k * 0.21, { n: 5, drift: 0.05, smoke: 0.45 }) + coals);
   return C.svg();
 }
 
@@ -757,9 +762,8 @@ function hammer(id) {
     { const c = q(-0.13, 0.5); f.raw(`<ellipse cx="${(c[0] - SO.w(2)).toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${SO.w(9)}" ry="${(0.04 * u).toFixed(1)}" fill="#fff8e0"/><ellipse cx="${(c[0] + 0.02 * u).toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${(0.03 * u).toFixed(1)}" ry="${(0.05 * u).toFixed(1)}" fill="#c8902a" opacity="0.4"/>`); }
     for (const x of [-0.06, 0.0, 0.07]) SO.line(f, [q(x, 0.528), q(x + 0.02, 0.475)], 1.2, '#c8c8c4', { op: 0.5 });
   });
-  C.layer('fx'); const col = EF.COL.lightning, hit = C.rotPt(P(-0.12, 0.53, C.Z));
-  const pts = EF.jag(r, [hit[0] - 90, -30], hit, 16, 26); raw(EF.bolt(r, pts, 26, col) + EF.bolt(r, EF.jag(r, pts[3], [pts[3][0] + 160, pts[3][1] + 40], 4, 22), 12, col));
-  for (let i = 0; i < 10; i++) { const a = -Math.PI * (0.1 + r() * 0.8), d = 30 + r() * 50; raw(`<path d="M${(hit[0] + Math.cos(a) * d * 0.4).toFixed(1)} ${(hit[1] + Math.sin(a) * d * 0.4).toFixed(1)} l${(Math.cos(a) * d * 0.5).toFixed(1)} ${(Math.sin(a) * d * 0.5).toFixed(1)}" stroke="#faf4d8" stroke-width="3" stroke-linecap="round"/>`); }
+  C.layer('fx'); const hit = C.rotPt(P(-0.135, 0.5, C.Z));
+  raw(FX.bolt(r, [hit[0] - 150, -60], hit, { w: 7, forks: 5, R: 42 }));
   return C.svg();
 }
 
@@ -778,7 +782,7 @@ function knife(id) {
     for (let k = 0; k < 9; k++) { const y = 0.08 + Math.pow(r(), 0.6) * 0.2, x = (r() - 0.5) * 0.02, rr = (0.008 + r() * 0.01) * u, c = q(x, y), pts = []; for (let j = 0; j < 14; j++) { const a = j / 14 * Math.PI * 2, m2 = 0.7 + r() * 0.5; pts.push([c[0] + Math.cos(a) * rr * m2, c[1] + Math.sin(a) * rr * m2 * 1.4]); }
       f.raw(`<path d="${SO.sm(pts)}" fill="#7a8a5a" stroke="#c8ccb0" stroke-width="${SO.w(1.4)}" opacity="0.92"/>`); for (const p of pts) { const d = [p[0] - c[0], p[1] - c[1]], l = Math.hypot(...d) || 1; f.raw(`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} l${(d[0] / l * SO.w(5)).toFixed(1)} ${(d[1] / l * SO.w(5)).toFixed(1)}" stroke="#c8ccb0" stroke-width="${SO.w(1)}" opacity="0.8"/>`); } for (let j = 0; j < 4; j++) f.raw(`<circle cx="${(c[0] + (r() - 0.5) * rr).toFixed(1)}" cy="${(c[1] + (r() - 0.5) * rr).toFixed(1)}" r="${SO.w(1.2)}" fill="#2a3418"/>`); }
   });
-  C.layer('fx'); const tip = C.rotPt(P(0, 0.0, C.Z)); raw(`<ellipse cx="${tip[0].toFixed(1)}" cy="${(tip[1] + 26).toFixed(1)}" rx="4.4" ry="7" fill="#7d9a3a" stroke="${INK}" stroke-width="1.8"/>`);
+  C.layer('fx'); const tip = C.rotPt(P(0, 0.0, C.Z)), k = C.K(C.Z); raw(FX.ooze(r, tip, 18, 7) + `<g>${FX.drop(r, [tip[0], tip[1] + 58], 0.9, '#7a8a2a')}</g>` + FX.fume(r, C.rotPt(P(0, 0.18, C.Z)), k * 0.06, { rise: k * 0.2, n: 6, drift: 0.12 }));
   return C.svg();
 }
 

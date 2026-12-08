@@ -7,6 +7,7 @@ const FC = require('./float_cards');
 const SO = require('./solid');
 const E = require('../engine');
 const EF = require('./element_fx');
+const FX = require('./fx_real');
 const { mix, lerp } = E;
 const INK = '#1a120c';
 const { floatSet, L, part, ellP, STROKE, chainF, flameColumn, voidHole } = FC.H;
@@ -121,7 +122,7 @@ function crusie(id) {
     SO.rivet(f, q(0.119, Y + 0.008), SO.w(5), iron);
   });
   C.layer('fx'); const k = C.K(C.Z), tip = C.rotPt(P(-0.197, Y + 0.003, C.Z));
-  raw(gasFlare(r, tip, k * 0.11));
+  raw(FX.fire(r, [tip[0] - 2, tip[1] + 2], k * 0.085, k * 0.27, { n: 3, drift: 0.06, smoke: 0.55, embers: 14 }));
   return C.svg();
 }
 
@@ -197,9 +198,9 @@ function rope(id) {
   s += inkLine(hk, 13, '#4a4a4e', { ink: 5 }) + `<path d="${SO.sm(hk.slice(0, 4), false)}" transform="translate(-3,-1)" stroke="#9a9a9a" stroke-width="3" fill="none" opacity="0.7"/>`;
   s += `<path d="M${f1(h0[0] - k * 0.052)} ${f1(h0[1] + k * 0.052)} L${f1(h0[0] - k * 0.046)} ${f1(h0[1] + k * 0.03)} L${f1(h0[0] - k * 0.04)} ${f1(h0[1] + k * 0.05)} Z" fill="#4a4a4e" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
   // water off the coil's foot and the hook's bend, falling
-  for (const [x, y, n] of [[-0.09, 0.0, 2], [0.0, -0.025, 3], [0.11, 0.01, 1]]) { const p = C.rotPt(P(x, y, C.Z)); for (let j = 0; j < n; j++) s += drop([p[0] + j * 2, p[1] + 14 + j * 26], '#7aa4c4'); }
+  for (const [x, y, n] of [[-0.09, 0.0, 2], [0.0, -0.025, 3], [0.11, 0.01, 1]]) { const p = C.rotPt(P(x, y, C.Z)); for (let j = 0; j < n; j++) s += FX.drop(r, [p[0] + j * 2, p[1] + 14 + j * 26], 0.9 - j * 0.15); }
   { const wd0 = C.rotPt(P(-0.06, 0.005, C.Z)); s += inkLine([wd0, [wd0[0] + 3, wd0[1] + 30], [wd0[0], wd0[1] + 62]], 5, '#3e5a34', { ink: 3 }); }
-  s += drop([h0[0] - k * 0.006, h0[1] + k * 0.105], '#7aa4c4') + drop([h0[0] - k * 0.006, h0[1] + k * 0.14], '#7aa4c4', 0.8);
+  s += FX.drop(r, [h0[0] - k * 0.006, h0[1] + k * 0.105], 1) + FX.drop(r, [h0[0] - k * 0.006, h0[1] + k * 0.14], 0.8);
   raw(s);
   return C.svg();
 }
@@ -252,6 +253,7 @@ function lookingGlass(id) {
   for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + r() * 0.4, pts = [P(hx + Math.cos(a) * 0.03, hy + Math.sin(a) * 0.034, C.Z)]; let x = hx + Math.cos(a) * 0.03, y = hy + Math.sin(a) * 0.034;
     for (let j = 0; j < 4; j++) { const a2 = a + (r() - 0.5) * 0.5, st = 0.02 + r() * 0.02, nx = x + Math.cos(a2) * st, ny = y + Math.sin(a2) * st; if (((nx - cx) / (RX * 0.74)) ** 2 + ((ny - cy) / (RY * 0.78)) ** 2 > 1) break; x = nx; y = ny; pts.push(P(x, y, C.Z)); }
     if (pts.length > 1) raw(`<path d="${SO.pd(pts, false)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="${SO.pd(pts.map(p => [p[0] - 1.5, p[1] - 1.5]), false)}" fill="none" stroke="#e8f0f0" stroke-width="1.2" opacity="0.7"/>`); }
+  C.layer('fx'); { const c = C.rotPt(P(hx, hy, C.Z)), k = C.K(C.Z), d = FX.S(Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return C.rotPt(P(hx + Math.cos(a) * 0.027, hy + Math.sin(a) * 0.031, C.Z)); })); raw(FX.voidAura(r, c, k * 0.03, d)); }
   return C.svg();
 }
 
@@ -443,8 +445,9 @@ function letter(id) {
   // the void out of the seal: veins darkening the paper, branching, and a hole eaten through it beside the seal
   C.layer('fxr'); let s = '';
   for (let i = 0; i < 7; i++) { let a = -0.4 + i * 0.95 + r() * 0.3, x = Math.cos(a) * 0.036, y = 0.088 + Math.sin(a) * 0.036; const pts = [P(x, y, C.Z)]; for (let j = 0; j < 5; j++) { a += (r() - 0.5) * 0.7; x += Math.cos(a) * 0.012; y += Math.sin(a) * 0.012; if (Math.abs(x) > 0.14 || y < 0.01 || y > 0.19) break; pts.push(P(x, y, C.Z)); }
-    s += `<path d="${SO.sm(pts, false)}" stroke="#2a1838" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="${SO.sm(pts, false)}" stroke="#6a4a8a" stroke-width="1.4" fill="none" opacity="0.7"/>`; }
+    s += FX.vein(r, pts, 3.8); }
   raw(s + voidHole(C, 0.06, 0.06, C.Z - 0.001, 0.02, 0.018, '#b8a47a', 17, true));
+  C.layer('fx'); { const c = C.rotPt(P(0.06, 0.06, C.Z)), k = C.K(C.Z), d = FX.S(Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2; return C.rotPt(P(0.06 + Math.cos(a) * 0.022, 0.06 + Math.sin(a) * 0.02, C.Z)); })); raw(FX.voidAura(r, c, k * 0.022, d)); }
   return C.svg();
 }
 
@@ -486,14 +489,12 @@ function oliphant(id) {
     { const c = Q(B(0)); f.raw(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${SO.w(4)}" fill="#120c08" stroke="${INK}" stroke-width="${SO.w(1.6)}"/>`); }
   });
   // frost: rime grown along the horn's top; icicles off its underside and the bell's lip
-  C.layer('fxr'); raw(C.BK.rimeEdge(Array.from({ length: 16 }, (_, i) => { const p = side(0.08 + i * 0.055, 1); return P(p[0], p[1], C.Z); }), { w: 7, col: '#e8f0f4' }));
-  C.layer('fx'); const lo = [0.36, 0.5, 0.66, 0.84].map(s => { const p = side(s, -1); return C.rotPt(P(p[0], p[1], C.Z)); });
-  for (let i = 0; i < lo.length - 1; i++) raw(C.BK.icicles(lo[i], lo[i + 1], 3, { max: 30 }));
-  { const p = side(0.99, -1), a = C.rotPt(P(p[0], p[1], C.Z)), b = C.rotPt(P(...side(0.97, -0.2), C.Z)); raw(C.BK.icicles(a, b, 3, { max: 34 })); }
-  // the north wind out of the bell: snow driven in streaks and flakes, down and away
-  const k = C.K(C.Z), m0 = C.rotPt(P(...B(1), C.Z)), dir = [0.75, 0.66];
-  for (let i = 0; i < 9; i++) { const o = (r() - 0.5) * 50, a = [m0[0] + 20 + r() * 40 - dir[1] * o * 0.5, m0[1] + o], l = 40 + r() * 80; raw(`<path d="M${f1(a[0])} ${f1(a[1])} q${f1(dir[0] * l * 0.5)} ${f1(dir[1] * l * 0.3)} ${f1(dir[0] * l)} ${f1(dir[1] * l)}" stroke="#eef4f8" stroke-width="${f1(1.6 + r() * 1.6)}" fill="none" opacity="0.6" stroke-linecap="round"/>`); }
-  for (let i = 0; i < 26; i++) { const d = 20 + r() * k * 0.3, p = [m0[0] + dir[0] * d + (r() - 0.5) * d * 0.6, m0[1] + dir[1] * d + (r() - 0.5) * d * 0.6]; raw(`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(1.6 + r() * 2.4)}" fill="#f4f8fa" stroke="${INK}" stroke-width="0.8"/>`); }
+  C.layer('fx'); { const top = Array.from({ length: 16 }, (_, i) => { const p = side(0.08 + i * 0.055, 1); return C.rotPt(P(p[0], p[1], C.Z)); }); raw(FX.iceSheath(r, top, 12) + FX.rime(r, top, { w: 4, len: 24 })); }
+  const lo = [0.36, 0.5, 0.66, 0.84].map(s => { const p = side(s, -1); return C.rotPt(P(p[0], p[1], C.Z)); });
+  for (let i = 0; i < lo.length - 1; i++) raw(FX.icicles(r, lo[i], lo[i + 1], 3, 70));
+  { const p = side(0.99, -1), a = C.rotPt(P(p[0], p[1], C.Z)), b = C.rotPt(P(...side(0.97, -0.2), C.Z)); raw(FX.icicles(r, a, b, 3, 80)); }
+  // the north wind out of the bell: cold breath driven down and away, snow in it
+  const k = C.K(C.Z), m0 = C.rotPt(P(...B(1), C.Z)); raw(FX.coldWisps(r, [m0[0] + 10, m0[1]], [0.75, 0.66], k * 0.3, 7));
   return C.svg();
 }
 
@@ -528,11 +529,12 @@ function arcWeld(id) {
   C.layer('fxr'); const col = EF.COL.lightning;
   // the weld: the seam white-hot across the bar, a halo of its heat; two arcs jumping over it
   { const c = P(JX, 0.115, C.Z), k0 = C.K(C.Z), h = 0.013 * k0; raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(h * 2.6)}" ry="${f1(h * 1.9)}" fill="#ffd070" opacity="0.35"/><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(h * 1.2)}" ry="${f1(h * 1.2)}" fill="#fff4c0" opacity="0.8"/><path d="M${f1(c[0] - 2)} ${f1(c[1] - h * 1.1)} Q${f1(c[0] + 3)} ${f1(c[1])} ${f1(c[0] - 1)} ${f1(c[1] + h * 1.1)}" stroke="#ffffff" stroke-width="${f1(h * 0.35)}" fill="none" stroke-linecap="round"/>`); }
-  for (let i = 0; i < 2; i++) { const a = P(JX - 0.025 - i * 0.012, 0.129, C.Z), b = P(JX + 0.025 + i * 0.015, 0.129, C.Z), m2 = [(a[0] + b[0]) / 2, a[1] - 28 - i * 14]; raw(EF.bolt(r, [a, ...EF.jag(r, [(a[0] + m2[0]) / 2, (a[1] + m2[1]) / 2 - 4], m2, 2, 5), ...EF.jag(r, m2, [(m2[0] + b[0]) / 2, (m2[1] + b[1]) / 2 - 4], 2, 5).slice(1), b], 5, col)); }
   C.layer('fx'); const hit = C.rotPt(P(JX, 0.13, C.Z)), k = C.K(C.Z);
-  raw(EF.bolt(r, EF.jag(r, [hit[0] + 90, Math.min(-30, hit[1] - 260)], hit, 14, 30), 24, col));
-  for (let i = 0; i < 22; i++) { let vx = (r() - 0.5) * 9, vy = -3 - r() * 7, x = hit[0], y = hit[1]; const pts = [], T = 4 + r() * 12; for (let tt = 0; tt < T; tt++) { x += vx; y += vy; vy += 1.1; if (tt > T - 4) pts.push([x, y]); }
-    if (pts.length > 1) raw(`<path d="${SO.pd(pts, false)}" stroke="#fff0b0" stroke-width="${f1(2 + r() * 1.6)}" stroke-linecap="round" fill="none"/>`); }
+  raw(FX.bolt(r, [hit[0] + 110, Math.min(-40, hit[1] - 280)], hit, { w: 6, forks: 4, R: 30 }));
+  for (let i = 0; i < 2; i++) { const a = C.rotPt(P(JX - 0.03 - i * 0.012, 0.129, C.Z)), b = C.rotPt(P(JX + 0.03 + i * 0.015, 0.128, C.Z)); raw(FX.bolt(r, a, b, { w: 1.8, forks: 1, amp: 0.35, impact: false })); }
+  // sparks thrown out of the weld, arcing over and falling, each a bright head and a fading trail
+  for (let i = 0; i < 26; i++) { let vx = (r() - 0.5) * 10, vy = -3 - r() * 8, x = hit[0], y = hit[1]; const pts = [], T = 5 + r() * 14; for (let tt = 0; tt < T; tt++) { x += vx; y += vy; vy += 1.1; if (tt > T - 5) pts.push([x, y]); }
+    if (pts.length > 1) { const e = pts[pts.length - 1]; raw(`<path d="${SO.pd(pts, false)}" stroke="#ff9a40" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.6"/><path d="${SO.pd(pts.slice(-2), false)}" stroke="#fff6d0" stroke-width="2" stroke-linecap="round"/><circle cx="${f1(e[0])}" cy="${f1(e[1])}" r="1.8" fill="#ffffff"/>`); } }
   return C.svg();
 }
 
@@ -671,10 +673,11 @@ function mazer(id) {
     { const text = '+ BIBE +'; let x = -0.62; for (const ch of text) { if (ch === ' ') { x += 0.06; continue; } const a = band.front(x, 0.123 * u, -0.0925 * u), h = 0.007 * u, wd = 0.006 * u * Math.sqrt(Math.max(0.1, 1 - x * x)); for (const st of STROKE[ch] || []) f.raw(`<path d="${SO.pd(st.map(([gx, gy]) => [a[0] - wd / 2 + gx * wd, a[1] - h / 2 + gy * h]), false)}" stroke="${INK}" stroke-width="${SO.w(1.6)}" fill="none" stroke-linecap="round"/>`); x += 0.16 * Math.sqrt(Math.max(0.3, 1 - x * x)); } }
     for (const [x, w2] of [[-0.45, 0.18], [0.12, 0.12], [0.55, 0.1]]) { const pts = [band.front(x - w2, 0.1235 * u, -0.099 * u), band.front(x + w2, 0.1235 * u, -0.099 * u), band.front(x + w2 * 0.6, 0.122 * u, -0.086 * u), band.front(x - w2 * 0.7, 0.122 * u, -0.086 * u)]; f.raw(`<path d="${SO.sm(pts)}" fill="#24261e" opacity="0.8"/>`); }
     // the bubbles on the drink: rings with a lit edge, and a skin between them
-    const sc = q(0, 0.1 - SO.w(8) / u); for (let k = 0; k < 9; k++) { const p = [sc[0] + (r() - 0.5) * 0.17 * u, sc[1] + (r() - 0.5) * 0.17 * u * t * 0.8], rr = SO.w(4 + r() * 6); f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rr)}" ry="${f1(rr * 0.75)}" fill="#8a9a3a" stroke="#2a3410" stroke-width="${SO.w(1.6)}"/><path d="M${f1(p[0] - rr * 0.6)} ${f1(p[1] - rr * 0.2)} q${f1(rr * 0.4)} ${f1(-rr * 0.5)} ${f1(rr)} ${f1(-rr * 0.4)}" stroke="#e8f0a0" stroke-width="${SO.w(1.4)}" fill="none"/>`); }
+    const sc = q(0, 0.1 - SO.w(8) / u); for (let k = 0; k < 9; k++) { const p = [sc[0] + (r() - 0.5) * 0.17 * u, sc[1] + (r() - 0.5) * 0.17 * u * t * 0.8], rr = SO.w(4 + r() * 6); f.raw(FX.bubble(r, p, rr * 1.2)); }
     // the boss in the well, seen through the drink's edge? no: the drink fills it. The foot's ring
     SO.line(f, Array.from({ length: 21 }, (_, i) => body.front(-1 + i / 10, 0.056 * u, -0.012 * u)), 2.2, INK, { op: 0.7 });
   });
+  C.layer('fx'); { const k = C.K(C.Z); raw(FX.fume(r, C.rotPt(P(0.0, 0.098, C.Z)), k * 0.06, { rise: k * 0.18, n: 7, drift: 0.12 })); }
   return C.svg();
 }
 
