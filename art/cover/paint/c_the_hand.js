@@ -390,7 +390,7 @@ function title(o = {}) {
 // ---------------------------------------------------------------- compose
 // the right hand holds a fan of three; the left lifts one card, ready to play it
 const GR = [888, 866], FAN = [['el_sixfold_ring', -38], ['el_painted_sky', -12], ['el_grand_conjunction', 14]], REACH = CH / 2 + 8;
-const PLAY = ['el_brass_reservoir', [360, 626], -13];   // card, centre, turn
+const PLAY = ['el_brass_reservoir', [360, 626], -6];   // card, centre, turn
 const K = king(), CR = crown();
 const fan = FAN.map(([cid, a]) => card(cid, [GR[0] + rotv([0, -REACH], a)[0], GR[1] + rotv([0, -REACH], a)[1]], a));
 const play = card(PLAY[0], PLAY[1], PLAY[2], { hot: true });
@@ -407,7 +407,7 @@ const scene = layer('background', background()) +
     dark + CR.rim + K.eyes + `<g filter="url(#wob)">${K.eyeInk}</g>` + `<g opacity="0.55">${dark}</g>`.replace(/^/, '').slice(0, 0)) +
   layer('haze', `<rect x="-400" y="600" width="2060" height="600" fill="${lin(0, 600, 0, 1000, [[0, '#0b1520', 0], [0.5, '#0b1520', 0.45], [1, '#06090e', 0.8]])}"/>`) +
   layer('card light', bloom([GR[0], GR[1] - 200], 380, 0.3) + bloom([PLAY[1][0], PLAY[1][1]], 330, 0.34) + fan.map(c => c.glow).join('') + play.glow) +
-  layer('left hand', handB(GL, PLAY[2] - 4, false) + play.s + handT(GL, PLAY[2] - 4, false)) +
+  layer('left hand', handB(GL, PLAY[2] - 2, false) + play.s + handT(GL, PLAY[2] - 2, false)) +
   layer('right hand', handB(GR, 0, true) + fan.map(c => c.s).join('') + handT(GR, 0, true)) +
   layer('embers', embers(GR[0], GR[1] - 60, 34, 240) + embers(PLAY[1][0], PLAY[1][1] + 100, 30, 220)) +
   layer('grade', `<rect x="-400" y="-200" width="2060" height="1400" fill="${rad(640, 560, 820, [[0.45, '#000', 0], [1, '#020305', 0.8]], 0.85)}"/><rect x="-400" y="-200" width="2060" height="1400" fill="url(#grit)" opacity="0.35"/>`);
