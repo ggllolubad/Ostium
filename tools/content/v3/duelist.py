@@ -80,11 +80,12 @@ card("du_close_the_measure", "Close the Measure", 2, "S", "enemy",
      up={"text": "Finisher. Deal 4, plus 1 per Momentum spent. If the target is Marked, hit it again for the same.", "cost": 1})
 
 # ------------------------------------------------------------------ common: Bladedancer
-card("du_feather_cut", "Feather Cut", 0, "C", "enemy", [D(1), SELF("momentum", 1)],
-     "Deal 1. Gain 1 Momentum.", hit=THRUST, arch=BD,
+# Sly (2026-12-08): was a word-for-word copy of the starter First Touch
+card("du_feather_cut", "Feather Cut", 1, "C", "enemy", [D(2), SELF("momentum", 2)],
+     "Sly. Deal 2. Gain 2 Momentum.", hit=THRUST, arch=BD, kw=["Sly"],
      flavour="Held back for the beat when it matters. Then light as a feather.",
      note="The Duelist's point barely grazes a foe's cheek in passing.",
-     up={"text": "Deal 2. Gain 1 Momentum.", "fx": [D(2), SELF("momentum", 1)]})
+     up={"text": "Sly. Deal 3. Gain 2 Momentum.", "fx": [D(3), SELF("momentum", 2)]})
 card("du_two_step", "Two-Step", 1, "C", "enemy", [D(3, times=2), SELF("momentum", 1, if_="same_target")],
      "Deal 3 twice. Follow-up: gain 1 Momentum.", arch=BD,
      flavour="One for the guard, one for what the guard was hiding.",
@@ -173,12 +174,13 @@ card("du_bloodmist", "Bloodmist", -1, "C", "all_enemies", [ST("bleed", 0, per="x
      note="The Bloodletter whirls through the line and a red mist hangs over the nave.",
      up={"text": "Apply X+1 Bleed to every foe. At X 4 or more, apply 2 more.",
          "fx": [ST("bleed", 1, per="x", k=1), ST("bleed", 2, if_="x>=4")]})
-card("du_cupping_glass", "Cupping Glass", 1, "C", "enemy", [H(1, per="m.bleed", k=1, to="lowest_ally")],
-     "The most wounded hero heals 1, plus 1 per Bleed on the target (not spent).", hit=ALL, arch=BL,
+# grows (2026-12-08): was nearly the kit skill Staunch
+card("du_cupping_glass", "Cupping Glass", 1, "C", "enemy", [H(1, per="m.bleed", k=1, grow=2, to="lowest_ally")],
+     "The most wounded hero heals 1, plus 1 per Bleed on the target (not spent). Heals 2 more each time it has resolved this fight.", hit=ALL, arch=BL,
      flavour="Draw the bad blood out of them. Put the good back into us.",
      note="A warm glass cup set on a hero's wound fills with light while a foe bleeds.",
-     up={"text": "The most wounded hero heals 3, plus 1 per Bleed on the target (not spent).",
-         "fx": [H(3, per="m.bleed", k=1, to="lowest_ally")]})
+     up={"text": "The most wounded hero heals 3, plus 1 per Bleed on the target (not spent). Heals 2 more each time it has resolved this fight.",
+         "fx": [H(3, per="m.bleed", k=1, grow=2, to="lowest_ally")]})
 card("du_deep_cut", "Deep Cut", 1, "C", "enemy", [ST("bleed", 2), ST("vulnerable", 1, if_="t.bleed>=6")],
      "Apply 2 Bleed. Then, if the target has 6 or more Bleed, it becomes Vulnerable.", hit=THRUST, arch=BL,
      flavour="Past a certain depth the body stops defending itself.",
@@ -489,11 +491,13 @@ card("du_square_tip", "The Square Tip", 2, "X", "enemy", [D(11, per="t.mark", k=
      note="The broad square-tipped blade comes down two-handed on a Marked foe.",
      up={"text": "Deal 15, or 20 if the target is Marked. Last in the Ordo: then Execute 8.",
          "fx": [D(15, per="t.mark", k=5, max=20), EXEC(8, if_="last")]})
-card("du_drag_them_up", "Drag Them Up", 1, "X", "enemy", [PULL(2), ST("mark", 2)],
-     "Pull the target forward 2. Mark it for 2 rounds.", hit=FAR, sub=EX, arch=EX,
+# Laid Open (2026-12-08): was the kit skill Drag to the Block plus one
+card("du_drag_them_up", "Drag Them Up", 1, "X", "enemy", [PULL(2), ST("mark", 1), ST("twice", 1)],
+     "Pull the target forward 2. Mark it. It is Laid Open: the next hero action against it this round resolves twice.", hit=FAR, sub=EX, arch=EX,
      flavour="Up the steps. Kneel. Hood or no hood, they all kneel.",
      note="The Executioner drags a back-rank foe by the hair to the front of the throne room.",
-     up={"text": "Pull the target forward 2. Mark it for 3 rounds.", "fx": [PULL(2), ST("mark", 3)]})
+     up={"text": "Pull the target forward 2. Mark it for 2 rounds. It is Laid Open: the next hero action against it this round resolves twice.",
+         "fx": [PULL(2), ST("mark", 2), ST("twice", 1)]})
 card("du_hanging_day", "Hanging Day", 1, "X", "all_enemies", [FIN(), EXEC(4, per="consumed", k=2, if_="t.mark>0")],
      "Finisher. Execute 4, plus 2 per Momentum spent, on every Marked foe.", hit=ALL,
      kw=["Finisher", "Execute"], sub=EX, arch=EX,

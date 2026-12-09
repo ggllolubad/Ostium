@@ -46,7 +46,7 @@ static func _blank_unit(s: Dictionary) -> Dictionary:
 	return {"id": id, "hp": 1, "max_hp": 1, "block": 0, "armor": 0, "plate": 0, "ward": 0, "dead": false, "elements": el, "fresh": fr,
 		"st": {"bleed": 0, "stun": 0, "mark": 0, "vulnerable": 0, "might": 0, "focus": 0, "momentum": 0, "riposte": 0,
 			"taunt": 0, "tenacity": 0, "freeze": 0, "freeze_bonus": 0, "neuro": 0, "silence": 0, "blight": 0, "lockdown": 0,
-			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0},
+			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0},
 		"hollow": false, "moved": false, "guarded_by": -1, "postponed": false, "turned": -1, "omen": 0, "scars": 0,
 		"held": {"fire": 0, "frost": 0, "lightning": 0, "water": 0, "toxin": 0, "void": 0}}
 
@@ -240,6 +240,7 @@ static func start_round(s: Dictionary) -> void:
 				_exec(s, h, {"name": nd.name, "cat": "physical", "fx": nd.on_draw}, [h], {"x": 0, "half": false, "prime": 0}, false)
 			else:
 				h.hand.append(cid)
+				card_stat(s, h, cid, 0)
 		h.next_hand = []
 		h.prev_played = h.get("played_last", 0)
 	choose_intents(s)
@@ -285,6 +286,7 @@ static func _draw(s: Dictionary, h: Dictionary, n: int) -> void:
 			_log(s, "%s's wound festers (2 HP)." % h.name)
 			continue
 		h.hand.append(c)
+		card_stat(s, h, c, 0)
 		drawn += 1
 
 static func choose_intents(s: Dictionary) -> void:
@@ -620,6 +622,7 @@ static func commit_cards(s: Dictionary, plan: Array) -> void:
 		else:
 			var h := find(s, a.hero)
 			h.kit_used[a.card] = true
+			card_stat(s, h, a.card, 1)
 	for hid in used:
 		var h := find(s, hid)
 		var idxs: Array = used[hid]
@@ -628,6 +631,7 @@ static func commit_cards(s: Dictionary, plan: Array) -> void:
 		for i in idxs:
 			var cid: String = h.hand[i]
 			h.hand.remove_at(i)
+			card_stat(s, h, cid, 1)
 			var ckw: Array = card(cid).get("kw", [])
 			if ckw.has("Exhaust") or ckw.has("Rite") or ckw.has("Temporary"):
 				h.exhaust.append(cid)   # a Temporary card is gone once played
@@ -679,7 +683,28 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		var fi: int = s.get("fresh_on_belt", []).find(a.card)
 		if fi >= 0:
 			s.fresh_on_belt.remove_at(fi)
+	var grow_key := "%d:%s" % [h.id, String(a.card).trim_suffix("+")]
+	ctx.grown = int(s.get("grown", {}).get(grow_key, 0))
+	var opened := {}
+	if not a.get("echo", false) and c.get("target", "") == "enemy" and not c.get("kw", []).has("Rite"):
+		var tu := find(s, a.get("target", -1))
+		if not tu.is_empty() and int(tu.st.get("twice", 0)) > 0:
+			opened = tu   # Laid Open: this action against it resolves twice
+			tu.st.twice = 0
 	_exec(s, h, c, targets, ctx, neuro)
+	if not a.get("echo", false):
+		_grew(s, grow_key)
+	if not opened.is_empty() and not opened.dead and not h.dead and s.outcome == "":
+		_ev(s, {"t": "status", "unit": opened.id, "text": "Laid Open: again"})
+		_log(s, "%s's %s strikes again (Laid Open)." % [h.name, c.name])
+		var ctx2 := ctx.duplicate()
+		ctx2.prime = 0
+		ctx2.consumed = 0
+		ctx2.dealt = 0
+		ctx2.erase("main")
+		ctx2.grown = int(s.get("grown", {}).get(grow_key, 0))
+		_exec(s, h, c, _targets_for(s, h, c, a), ctx2, false)
+		_grew(s, grow_key)
 	if not a.get("echo", false) and int(ctx.get("prime", 0)) > 0:
 		s.prime += int(ctx.prime)   # Prime this action could not use carries to the next one (Gate 3)
 	s.last_target = a.get("target", -1)
@@ -721,6 +746,60 @@ static func resolve_echoes(s: Dictionary) -> void:
 		_exec(s, h, c, targets, {"x": e.get("x", 0), "half": true, "prime": 0, "cost": int(e.get("cost", 0)),
 			"base_cost": max(0, int(c.cost)), "echo_pos": e.get("echo_pos", 0), "echo_spent_before": e.get("echo_spent_before", 0)}, false)
 	s.echoes = []
+	resolve_sly(s)
+
+## Sly (2026-12-08): a hero who took no action this round plays the Sly cards in their hand for free once the Ordo
+## and its Echoes are done, each at the foremost foe it can reach. Called from resolve_echoes, so every caller (the
+## fight, the preview, the sims) gets it.
+static func resolve_sly(s: Dictionary) -> void:
+	for h in s.heroes.duplicate():
+		if h.dead or int(h.get("played", 0)) > 0 or s.outcome != "" or int(h.st.get("freeze", 0)) > 0:
+			continue   # a Frozen hero plays kit and flasks only, so no Sly card either
+		var i := 0
+		while i < h.hand.size():
+			var cid: String = h.hand[i]
+			var c := card(cid)
+			if not c.get("kw", []).has("Sly"):
+				i += 1
+				continue
+			var a := {"hero": h.id, "card": cid, "source": "sly", "cost": 0, "target": -1}
+			if c.target == "enemy":
+				for e in s.enemies:
+					if not e.dead:
+						a.target = e.id
+						if check_action(s, a) == "":
+							break
+						a.target = -1
+				if a.target == -1:
+					i += 1
+					continue   # nothing it can reach: it stays in hand and goes out with the rest
+			elif c.target in ["ally", "ally_other", "adjacent_ally"]:
+				i += 1
+				continue
+			h.hand.remove_at(i)
+			h.discard.append(cid)
+			card_stat(s, h, cid, 4)
+			_ev(s, {"t": "status", "unit": h.id, "text": "Sly: " + c.name})
+			resolve_player_action(s, a)
+			if s.outcome != "":
+				return
+
+static func _grew(s: Dictionary, key: String) -> void:
+	if not s.has("grown"):
+		s.grown = {}
+	s.grown[key] = int(s.grown.get(key, 0)) + 1
+
+## Play data (2026-12-08): per card, how often it was drawn, played, left unplayed at round end, kept by Retain and
+## played by Sly, keyed "<calling>:<card id>". Read by Telemetry when the fight ends; the sims ignore it.
+static func card_stat(s: Dictionary, h: Dictionary, cid: String, i: int) -> void:
+	if s.get("sim", false):
+		return
+	if not s.has("cstats"):
+		s.cstats = {}
+	var k := "%s:%s" % [String(h.get("key", "?")), cid]
+	var row: Array = s.cstats.get(k, [0, 0, 0, 0, 0])
+	row[i] = int(row[i]) + 1
+	s.cstats[k] = row
 
 static func _targets_for(s: Dictionary, h: Dictionary, c: Dictionary, a: Dictionary) -> Array:
 	match c.target:
@@ -1102,6 +1181,8 @@ static func _amt(s: Dictionary, actor: Dictionary, t: Dictionary, fx: Dictionary
 	var n: float = fx.get("n", 0)
 	if fx.has("per"):
 		n += float(fx.get("k", 1)) * q(s, actor, t, fx.per, ctx)
+	if fx.has("grow"):
+		n += float(fx.grow) * int(ctx.get("grown", 0))   # grows by this much each time the card has resolved this fight
 	if fx.has("max"):
 		n = min(n, float(fx.max))
 	var v := int(floor(n))
@@ -1398,7 +1479,12 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			s.bonus_energy += n
 			_ev(s, {"t": "status", "unit": actor.id, "text": "+%d vigour next round" % n})
 		"add":
-			if t.side == "hero":
+			if t.side == "hero" and String(fx.get("pile", "")) == "draw":
+				for i in max(1, n):   # shuffled into the draw pile, for this fight only
+					t.draw.insert(_rand(s) % (t.draw.size() + 1), fx.card)
+				_ev(s, {"t": "status", "unit": t.id, "text": "+ " + Data.CARDS[fx.card].name})
+				_log(s, "%s shuffles %s into their draw pile." % [t.name, Data.CARDS[fx.card].name])
+			elif t.side == "hero":
 				for i in max(1, n):
 					t.next_hand.append(fx.card)
 				_ev(s, {"t": "status", "unit": t.id, "text": "+ " + Data.CARDS[fx.card].name})
@@ -1959,13 +2045,16 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st.fortify = max(t.st.fortify, n)
 		"momentum":
 			t.st.momentum = min(MOMENTUM_CAP, int(t.st.momentum) + n)   # a long build-up pays off, never a one-shot
+		"twice":
+			t.st.twice = 1   # Laid Open: a flag, not a count
 		_:
 			t.st[name] = t.st.get(name, 0) + n
 	if src.get("side", "") == "hero":
 		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
-		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [name.capitalize(), ("+%d" % n) if n > 1 else ""], "sfx": "status." + name})
-		_log(s, "%s gains %s %d." % [t.name, name.capitalize(), n])
+		var label: String = {"twice": "Laid Open"}.get(name, name.capitalize())
+		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [label, ("+%d" % n) if n > 1 and name != "twice" else ""], "sfx": "status." + name})
+		_log(s, "%s gains %s %d." % [t.name, label, n])
 
 static func _move(s: Dictionary, u: Dictionary, delta: int) -> void:
 	if u.st.get("anchor", 0) > 0 or u.get("flags", []).has("immovable"):
@@ -2388,6 +2477,7 @@ static func end_round(s: Dictionary) -> void:
 		if not fs.has("taunt"):
 			u.st.taunt = 0
 		u.st.tenacity = 0
+		u.st.twice = 0   # Laid Open lasts the round it was laid
 		if not fs.has("mark"):
 			u.st.mark = max(0, u.st.mark - 1)
 		if not fs.has("blight"):
@@ -2408,10 +2498,13 @@ static func end_round(s: Dictionary) -> void:
 		for cid in h.hand:
 			if card(cid).get("kw", []).has("Retain") and keep.size() < int(RULES.hand_cap):
 				keep.append(cid)
+				card_stat(s, h, cid, 3)
 			elif card(cid).get("kw", []).has("Temporary"):
 				h.exhaust.append(cid)   # a Temporary card left unplayed fades at round end
+				card_stat(s, h, cid, 2)
 			else:
 				h.discard.append(cid)
+				card_stat(s, h, cid, 2)
 		h.hand = keep
 		h.kept = keep.duplicate()   # what stayed in hand over the round's end (the hand is dealt again round the rest)
 		if h.stress >= 100:

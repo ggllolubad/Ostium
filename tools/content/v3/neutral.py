@@ -24,6 +24,13 @@ card("festering", "Festering Wound", 0, "Curse", "none", [],
      use=[], kw=["Curse", "Unplayable"], on_draw=[LOSE_HP(2)],
      flavour='"I\'ve had worse in my bed than you. Most of them died."',
      note="A bandaged forearm laid on Sister Wenna's table, the linen stained through and spreading.")
+# Weld Burn (2026-12-08): what Welded Barbs costs. An affliction for the fight it is made in (Unbind lifts it, it is
+# not carried home); it shares the Festering Wound art.
+card("weld_burn", "Weld Burn", 0, "A", "none", [],
+     "Unplayable. When drawn: lose 2 HP, then draw a replacement. Gone when the fight ends.",
+     use=[], kw=["Affliction", "Unplayable"], on_draw=[LOSE_HP(2)], art="festering",
+     flavour="Hot iron on the plate, and the plate on him.",
+     note="Shares the Festering Wound art.")
 
 # afflictions (one per world; rules v2 rule 12)
 # Names and effects: combat_rules_v2.md and art/party/bible/afflictions.md. Flavour is the world's rising doom line.

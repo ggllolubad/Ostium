@@ -558,13 +558,14 @@ card("bw_barbed_haft", "Barbed Haft", 1, "X", "enemy", [SELF("thorns", 2, if_="t
      note="The Thornguard's wire-wrapped mace strikes twice, the second blow tearing.",
      up={"text": "If the target has Hex, gain 3 Thorns first. Deal 1, plus your Thorns, twice.",
          "fx": [SELF("thorns", 3, if_="t.hex"), D(1, per="thorns", k=1, times=2)]})
-card("bw_welded_barbs", "Welded Barbs", 1, "X", "self", [SELFDMG(4), SELF("thorns", 5, per="lost", k=1, max=9)],
-     "Lose 4 HP. Gain 5 Thorns, plus 1 for each HP lost this way.",
+# a Weld Burn in the draw pile (2026-12-08): was the kit skill Scourge with bigger numbers
+card("bw_welded_barbs", "Welded Barbs", 1, "X", "self", [SELFDMG(2), SELF("thorns", 7, per="lost", k=1, max=9), ADD("weld_burn", pile="draw", to="self")],
+     "Lose 2 HP. Gain 7 Thorns, plus 1 for each HP lost this way. Shuffle a Weld Burn into your draw pile.",
      use=ALL, sub=TG, arch=TG,
      flavour="Mother Hild welded the first barb. He did the rest, still wearing the plate.",
      note="Sparks fly as the Thornguard welds a new barb to his arm, the plate still on him.",
-     up={"text": "Lose 2 HP. Gain 7 Thorns, plus 1 for each HP lost this way.",
-         "fx": [SELFDMG(2), SELF("thorns", 7, per="lost", k=1, max=9)]})
+     up={"text": "Lose 1 HP. Gain 9 Thorns, plus 1 for each HP lost this way. Shuffle a Weld Burn into your draw pile.",
+         "fx": [SELFDMG(1), SELF("thorns", 9, per="lost", k=1, max=10), ADD("weld_burn", pile="draw", to="self")]})
 card("bw_scourged_back", "Scourged Back", 1, "X", "self", [SELF("thorns", 2, per="scars", k=0.3334)],
      "Gain 2 Thorns, plus 1 for every 3 Scars.", use=ALL, sub=TG, arch=TG + "+" + SB,
      flavour="His back is a ledger of penance. Every line of it bites.",

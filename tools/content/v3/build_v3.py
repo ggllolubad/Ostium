@@ -93,13 +93,14 @@ QG = {"x", "consumed", "dealt", "killed", "prime_count", "reactions", "enemies",
       "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",
       "handoff", "first", "last", "lost", "carried", "base_cost"}
 STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
-          "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift"}
+          "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
+          "twice"}   # twice: Laid Open (2026-12-08)
 ELS = {"fire", "frost", "lightning", "water", "toxin", "void"}
 QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "played", "resolve", "missing_hp", "hp_pct", "dd", "rank",
       "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "discard", "hand",
       "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
       "held_min"} | ELS | STATUS | {"held_" + e for e in ELS}
-KW = {"Exhaust", "Retain", "Echo", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
+KW = {"Exhaust", "Retain", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
       "Unplayable", "Temporary"}
 RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
 TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
@@ -152,6 +153,10 @@ def check_fx(where, fxs, enemy=False):
             err(where, f"unknown 'to' target '{f['to']}'")
         if "if" in f:
             check_cond(where, f["if"])
+        if t == "add" and f.get("pile", "draw") != "draw":
+            err(where, f"add: unknown pile '{f.get('pile')}' (only 'draw', or none for the next hand)")
+        if "grow" in f and t not in ("dmg", "block", "heal", "ward", "status", "apply"):
+            err(where, f"grow on '{t}' is not supported")
         if t == "add" and f.get("card") not in dsl.CARDS:
             err(where, f"adds unknown card '{f.get('card')}'")
         if t == "brew" and dsl.CARDS.get(f.get("card"), {}).get("rarity") != "F":

@@ -819,6 +819,7 @@ static func checksum(s: Dictionary) -> int:
 	var c := s.duplicate(true)
 	c.erase("events")
 	c.erase("log")
+	c.erase("cstats")   # play-data counts, not game state
 	return JSON.stringify(c, "", true).hash()   # keys sorted: the order keys were added in can differ harmlessly
 
 @rpc("any_peer", "reliable")

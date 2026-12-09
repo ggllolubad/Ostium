@@ -312,10 +312,10 @@ func _effect_list(u: Dictionary) -> Array:
 			var nm: String = Data.ELEMENT_STATUS[e]
 			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s\nSits Stable: a Volatile course landing on it sets off a Conjunction." % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, "")], Data.ELEMENT_COLOR[e]])
 	var st: Dictionary = u.st
-	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify"]
-	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown"]:
+	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify", "twice"]
+	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown", "twice"]:
 		if st.get(k, 0) > 0:
-			var nm: String = {"neuro": "Neurotoxin", "freeze": "Frozen", "silence": "Drowned", "anchor": "Anchored"}.get(k, k.capitalize())
+			var nm: String = {"neuro": "Neurotoxin", "freeze": "Frozen", "silence": "Drowned", "anchor": "Anchored", "twice": "Laid Open"}.get(k, k.capitalize())
 			var col: Color = {"hex": Color("6d5a8a"), "doom": Color("4a3a5a"), "bleed": Color("9c3d2b"), "regen": Color("62804f"), "thorns": Color("6f5036")}.get(k, UiStyle.INK)
 			out.append(["s_" + k, nm, -1 if k in FLAGS else int(st[k]), _status_tip(k, nm, u), col])
 	if u.get("omen", 0) > 0:
@@ -369,6 +369,8 @@ func _status_tip(k: String, nm: String, u: Dictionary) -> String:
 			return "Regen %d\nHeals %d at round end, then -1." % [n, n]
 		"anchor":
 			return "Anchored\n" + String(Data.KEYWORDS.get("Anchor", ""))
+		"twice":
+			return "Laid Open\n" + String(Data.KEYWORDS.get("Laid Open", ""))
 	var head: String = nm + ("" if n <= 1 and k in ["stun", "taunt", "fortify"] else " %d" % n)
 	return head + ("\n" + String(Data.KEYWORDS[nm]) if Data.KEYWORDS.has(nm) else "")
 

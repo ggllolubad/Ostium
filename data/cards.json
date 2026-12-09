@@ -80,6 +80,35 @@
 }
 ]
 },
+"weld_burn": {
+"name": "Weld Burn",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: lose 2 HP, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "festering",
+"flavour": "Hot iron on the plate, and the plate on him.",
+"note": "Shares the Festering Wound art.",
+"on_draw": [
+{
+"t": "lose_hp",
+"n": 2
+}
+]
+},
 "aff_drowned": {
 "name": "Drowning",
 "cost": 0,
@@ -11369,19 +11398,26 @@
 "fx": [
 {
 "t": "self_dmg",
-"n": 4
+"n": 2
 },
 {
 "t": "status",
-"n": 5,
+"n": 7,
 "s": "thorns",
 "to": "self",
 "per": "lost",
 "k": 1,
 "max": 9
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
 }
 ],
-"text": "Lose 4 HP. Gain 5 Thorns, plus 1 for each HP lost this way.",
+"text": "Lose 2 HP. Gain 7 Thorns, plus 1 for each HP lost this way. Shuffle a Weld Burn into your draw pile.",
 "cls": "bulwark",
 "use": [
 1,
@@ -11393,20 +11429,27 @@
 "sub": "thornguard",
 "art": "bw_welded_barbs",
 "up": {
-"text": "Lose 2 HP. Gain 7 Thorns, plus 1 for each HP lost this way.",
+"text": "Lose 1 HP. Gain 9 Thorns, plus 1 for each HP lost this way. Shuffle a Weld Burn into your draw pile.",
 "fx": [
 {
 "t": "self_dmg",
-"n": 2
+"n": 1
 },
 {
 "t": "status",
-"n": 7,
+"n": 9,
 "s": "thorns",
 "to": "self",
 "per": "lost",
 "k": 1,
-"max": 9
+"max": 10
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
 }
 ]
 },
@@ -12458,22 +12501,22 @@
 },
 "du_feather_cut": {
 "name": "Flourish",
-"cost": 0,
+"cost": 1,
 "rarity": "C",
 "target": "enemy",
 "fx": [
 {
 "t": "dmg",
-"n": 1
+"n": 2
 },
 {
 "t": "status",
-"n": 1,
+"n": 2,
 "s": "momentum",
 "to": "self"
 }
 ],
-"text": "Deal 1. Gain 1 Momentum.",
+"text": "Sly. Deal 2. Gain 2 Momentum.",
 "cls": "duelist",
 "use": [
 1,
@@ -12488,15 +12531,15 @@
 ],
 "art": "du_feather_cut",
 "up": {
-"text": "Deal 2. Gain 1 Momentum.",
+"text": "Sly. Deal 3. Gain 2 Momentum.",
 "fx": [
 {
 "t": "dmg",
-"n": 2
+"n": 3
 },
 {
 "t": "status",
-"n": 1,
+"n": 2,
 "s": "momentum",
 "to": "self"
 }
@@ -12504,7 +12547,10 @@
 },
 "flavour": "Held back for the beat when it matters. Then light as a feather.",
 "note": "The Duelist's point barely grazes a foe's cheek in passing.",
-"arch": "bladedancer"
+"arch": "bladedancer",
+"kw": [
+"Sly"
+]
 },
 "du_two_step": {
 "name": "Two-Step",
@@ -13253,10 +13299,11 @@
 "n": 1,
 "per": "m.bleed",
 "k": 1,
+"grow": 2,
 "to": "lowest_ally"
 }
 ],
-"text": "The most wounded hero heals 1, plus 1 per Bleed on the target (not spent).",
+"text": "The most wounded hero heals 1, plus 1 per Bleed on the target (not spent). Heals 2 more each time it has resolved this fight.",
 "cls": "duelist",
 "use": [
 1,
@@ -13272,13 +13319,14 @@
 ],
 "art": "du_cupping_glass",
 "up": {
-"text": "The most wounded hero heals 3, plus 1 per Bleed on the target (not spent).",
+"text": "The most wounded hero heals 3, plus 1 per Bleed on the target (not spent). Heals 2 more each time it has resolved this fight.",
 "fx": [
 {
 "t": "heal",
 "n": 3,
 "per": "m.bleed",
 "k": 1,
+"grow": 2,
 "to": "lowest_ally"
 }
 ]
@@ -15813,11 +15861,16 @@
 },
 {
 "t": "status",
-"n": 2,
+"n": 1,
 "s": "mark"
+},
+{
+"t": "status",
+"n": 1,
+"s": "twice"
 }
 ],
-"text": "Pull the target forward 2. Mark it for 2 rounds.",
+"text": "Pull the target forward 2. Mark it. It is Laid Open: the next hero action against it this round resolves twice.",
 "cls": "duelist",
 "use": [
 1,
@@ -15833,7 +15886,7 @@
 "sub": "executioner",
 "art": "du_drag_them_up",
 "up": {
-"text": "Pull the target forward 2. Mark it for 3 rounds.",
+"text": "Pull the target forward 2. Mark it for 2 rounds. It is Laid Open: the next hero action against it this round resolves twice.",
 "fx": [
 {
 "t": "pull",
@@ -15841,8 +15894,13 @@
 },
 {
 "t": "status",
-"n": 3,
+"n": 2,
 "s": "mark"
+},
+{
+"t": "status",
+"n": 1,
+"s": "twice"
 }
 ]
 },

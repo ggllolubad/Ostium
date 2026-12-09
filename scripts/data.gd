@@ -62,6 +62,8 @@ const KEYWORDS := {
 	"Guard": "Attacks aimed at the guarded ally hit the guardian instead.",
 	"Prime": "Empowers the next action in the queue, from any hero.",
 	"Echo": "Replays at half power at the end of your plan.",
+	"Sly": "If this hero takes no action this round, it plays for free at the end of the Ordo, at the foremost foe it can reach.",
+	"Laid Open": "The next hero action against this foe this round resolves twice.",
 	"Exhaust": "Removed for the rest of the fight when played.",
 	"Retain": "Stays in hand at round end.",
 	"Death's Door": "At 0 HP. Each further hit spends 1 Grit; at 0 Grit the next hit is fatal.",
