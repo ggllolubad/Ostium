@@ -43,9 +43,9 @@ Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says w
   - a thin rim of the light colour on it (3 px at 55%);
   - two small eyes in the light colour;
   - no face, no costume detail, no texture of its own.
-- **Poses**, chosen to answer the act: `stand`, `strike` (an arm raised with a cleaver), `recoil` (struck back, leaning away), `doubled` (bent over a hurt), `pulled` (pitched forward toward the hero), `cower` (hands to the hood), `kneel` (down on one knee).
+- **Poses**, chosen to answer the act: `stand`, `strike` (an arm raised with a cleaver), `chop` (the cleaver driven forward and down), `hack` (the cleaver coming down from above onto a guard held high), `recoil` (struck back, leaning away), `doubled` (bent over a hurt), `pulled` (pitched forward toward the hero), `cower` (hands to the hood), `kneel` (down on one knee).
 - **Facing:** foes face the act that lands on them: left, toward the hero, on hero cards; toward the object on object cards (a foe left of the object is mirrored).
-- **Arms** show only when the pose needs them: the cleaver arm in `strike`, hands to the hood in `cower`, the trailing arm in `pulled`. Every other pose is the bare cloak and hood. Arms that wave about read as ears or as comedy.
+- **Arms** show only when the pose needs them: the cleaver arm in `strike`, `chop` and `hack`, hands to the hood in `cower`, the trailing arm in `pulled`. Every other pose is the bare cloak and hood. Arms that wave about read as ears or as comedy.
 - **Count and size:**
   - at most three foes;
   - each 330 to 560 px tall (`hy.foeAt` with `fit` sizes it to meet the weapon), never taller than the hero on the same card;
@@ -84,6 +84,8 @@ Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says w
 
 ## 7. Logic: every card has to make physical sense
 
+The general principles are in `art/party/LOGIC_PASS.md` (the logic pass): model the motion and choose the frame; bodies move as bodies do; tools behave as what they are; every act runs as a chain of source, path, contact and reaction; attachments ride their bone; prove a shared change before rolling it out. What follows applies them to the hybrid cards. `hy.hero(..., { act, weapon })` runs the measurable ones: extension on a strike, a blunt weapon held upright and cocked, a blade in line on a thrust.
+
 A card that looks good but couldn't happen is wrong (Cole, 2026-12-08, on Hailstone's mace). Check each of these before anything else:
 
 - **Grip and arc.** A weapon leaves the fist the way a hand can hold it, and it lands where the arm's swing would carry it. A mace or blade continues the line of the forearm, or bends off it at the wrist by no more than about 50 degrees. So the head lands level with the fist or the forearm's line, never well below it: a raised fist with the head dropped to the foe's waist is a broken wrist (Cole, 2026-12-08). Move the foe to meet the weapon, not the weapon to meet the foe. A mace or hammer is always held upright and swung with the arm; it never swings inverted, head below the fist.
@@ -92,6 +94,9 @@ A card that looks good but couldn't happen is wrong (Cole, 2026-12-08, on Hailst
 - **One moment.** The weapon, the smear and the hit agree. A smear ends at the weapon's head or point, never somewhere the weapon isn't. A cut mark lies along the smear. A blade held high doesn't land a hit at the waist.
 - **The face stays clear.** The rigs draw the near arm over the head, so any near arm raised to head height hides the face. `hy.hero` logs an arm that crosses the face. The Bulwark's mace arm must go up past the helm (`upperarm_n` -165 to -175, `forearm_n` 50 to 60), not across it.
 - **Cause and source.** An effect starts at its source: the hand, the blade's point, the flask's mouth, the raven's beak. A thrown thing doesn't fly with what it rests on (the Raven stays on its perch). A falling thing falls onto something.
+- **The picture follows the card** (LOGIC_PASS §4). Damage shows a blow landing, no damage shows none, and a drain runs from the foe into the hand. The composers enforce it from the card's effects, whatever the art route says.
+- **Guards show their blow.** Every guard, hero or object, draws a foe bringing a cleaver down (`hack`) onto the guard: the door's edge a hand below the rim, the rapier's forte, or the ward's leading curve at shoulder height and well clear of the face. `foeAt(..., { fit: true })` solves the foe's height so the cleaver meets the contact.
+- **Long objects work from their working end.** In `hy_objects.js`, ladles, spoons and sprinklers pour from the bowl or head; bottles and droppers from the neck; lamps, horns, pipes and feathers send from the narrow end, aimed at the foe; shears lead with the blades.
 - **The foe answers the act.** Its pose is the one that act would cause: struck back (`recoil`), cut down (`kneel`), dragged (`pulled`), deafened or soaked (`cower`), struck in the gut (`doubled`). An attacking foe (`strike`, `chop`) reaches what it attacks: the cleaver comes down on the door's edge.
 
 ## 8. Hero rigs: what the angles do

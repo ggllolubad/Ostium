@@ -4,7 +4,7 @@
 const hy = require('../hy');
 module.exports = () => {
   const C = hy.card('du_thunder_lunge', { land: [920, 280], course: 'lightning' }), pal = C.pal;
-  const pose = { torso: 35, head: -25, thigh_n: -70, shin_n: 75, thigh_f: 55, shin_f: 5, foot_f: -20, upperarm_n: -70, forearm_n: -4, hand_n: -6, upperarm_f: 125, forearm_f: 35, cape: -38 };
+  const pose = { torso: 35, head: -25, thigh_n: -70, shin_n: 75, thigh_f: 40, shin_f: 0, upperarm_n: -70, forearm_n: -4, hand_n: -6, upperarm_f: -20, forearm_f: -150, cape: -38 };
   const R0 = hy.heroProbe(C, 'duelist', pose, { at: [300, 450], scale: 1.08, rot: 2, hand: 'hand_n' }), hand = R0.J('hand_n'), tip = R0.tip('rapier');
   C.streaks({ from: [hand[0] - 100, hand[1]], dir: [1, -0.05], n: 12, len: 460, spread: 200, col: pal[3], op: 0.35 });
   const F = hy.foe(C, 'recoil', { at: [930, 600], h: 520 });

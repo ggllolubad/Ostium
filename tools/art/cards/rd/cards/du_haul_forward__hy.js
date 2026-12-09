@@ -6,7 +6,7 @@ const P = require('../parts');
 module.exports = () => {
   const C = hy.card('du_haul_forward', { land: [860, 280] }), pal = C.pal;
   const F = hy.foe(C, 'pulled', { at: [900, 600], h: 540 });
-  const pose = { torso: -24, head: 10, upperarm_n: -84, forearm_n: -6, upperarm_f: -74, forearm_f: -10, thigh_n: -50, shin_n: 20, thigh_f: 40, shin_f: 10, cape: -20 };
+  const pose = { torso: -24, head: 10, upperarm_n: -84, forearm_n: -6, upperarm_f: -74, forearm_f: -10, thigh_n: -50, shin_n: 20, thigh_f: 10, shin_f: 0, cape: -20 };
   const o = { at: [330, 470], scale: 1.12, rot: 2, hide: ['rapier', 'dagger'], hand: 'hand_n' };
   const R0 = hy.heroProbe(C, 'duelist', pose, o), a = R0.J('hand_n'), b = [F.head[0] + 20, F.head[1] + 70];
   C.streaks({ from: [b[0] - 40, b[1] + 40], dir: [-1, 0.2], n: 10, len: 300, spread: 160, col: pal[3], op: 0.35 });

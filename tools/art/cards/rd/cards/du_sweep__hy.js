@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('du_sweep', { land: [860, 300] });
   hy.foe(C, 'stand', { at: [1010, 560], h: 470, back: true });
   hy.foe(C, 'doubled', { at: [800, 590], h: 520 });
-  const pose = { torso: 20, head: -10, upperarm_n: -92, forearm_n: -8, hand_n: 10, upperarm_f: 100, forearm_f: 40, thigh_n: -52, shin_n: 60, thigh_f: 46, cape: -50 };
+  const pose = { torso: 20, head: -10, upperarm_n: -92, forearm_n: -8, hand_n: 10, upperarm_f: -20, forearm_f: -150, thigh_n: -52, shin_n: 60, thigh_f: 40, cape: -50 };
   const R = hy.heroProbe(C, 'duelist', pose, { at: [300, 470], scale: 1.08, rot: 6, hand: 'hand_n' }), tip = R.tip('rapier');
   C.smear([1060, 470], tip, -120, 80);
   R.draw();

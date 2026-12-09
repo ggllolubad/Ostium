@@ -32,7 +32,7 @@ function card(id, { land, course } = {}) {
 }
 
 // ---- heroes (rule 3): the game's figure, halo on, tilted by the card's type; the head and acting hand checked in frame
-function hero(C, cls, pose, { at, scale = 1.1, rot, hide = [], probe = false, hand } = {}) {
+function hero(C, cls, pose, { at, scale = 1.1, rot, hide = [], probe = false, hand, act, weapon } = {}) {
   const o = { at, scale, rot: tiltOf(C.cardId || C.id, rot, probe ? null : C), hide };
   const R = rigFig(probe ? new Card('x', { back: false }) : C, cls, pose, Object.assign({}, o, probe ? {} : { filter: 'url(#fig)' }));
   if (!probe) { let hb; try { hb = R.bbox('head'); } catch (e) { const j = R.J('head'); hb = [j[0], j[1], j[0], j[1]]; }
@@ -41,8 +41,63 @@ function hero(C, cls, pose, { at, scale = 1.1, rot, hide = [], probe = false, ha
     const face = [hb[0] + (hb[2] - hb[0]) * 0.3, hb[1] + (hb[3] - hb[1]) * 0.2, hb[2] - (hb[2] - hb[0]) * 0.1, hb[1] + (hb[3] - hb[1]) * 0.55];   // the eyes' band; the chin and gorget may sit behind a forward arm
     for (const b of ['upperarm_n', 'forearm_n', 'hand_n']) { let q; try { q = R.pts(b); } catch (e) { continue; } const inF = q.filter(p => p[0] > face[0] && p[0] < face[2] && p[1] > face[1] && p[1] < face[3]).length;
       if (q.length && inF / q.length > 0.2) { warn(C, `${b} crosses the face`); break; } }
+    anatomy(C, R, pose);
+    if (act || weapon) logicChecks(C, R, act, weapon, hand || 'hand_n');
     if (hand) { const p = R.J(hand); if (p[1] < 50 || p[1] > 562 || p[0] < 0 || p[0] > 1120) warn(C, `${hand} at ${p.map(Math.round)} outside the window`); } }
   return R;
+}
+// the logic pass's measurable rules (art/party/LOGIC_PASS.md §2, §3): a strike lands with the arm near full extension;
+// a blunt weapon is held upright and cocked, never inverted; a blade on a thrust runs on from the forearm
+const BLUNT = { mace: 1, hammer: 1, flail: 1 }, BLADE = { rapier: 1, dagger: 1, pin: 1, knife: 1 };
+function logicChecks(C, R, act, weapon, hand) {
+  const side = hand.endsWith('_f') ? '_f' : '_n', sh = R.J('upperarm' + side), el = R.J('forearm' + side), wr = R.J('hand' + side);
+  const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, diff = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+  const fore = ang(el, wr), bend = diff(ang(sh, el), fore);
+  if ((act === 'strike' || act === 'thrust') && bend > 45) warn(C, `${act}: elbow bent ${Math.round(bend)} degrees at contact (extend the arm)`);
+  if (weapon) { let tip; try { tip = R.tip(weapon); } catch (e) { return; } const haft = diff(ang(wr, tip), fore);
+    if (BLUNT[weapon]) { if (tip[1] > wr[1] + 10) warn(C, `${weapon} inverted: head below the fist`); if (haft < 15 || haft > 110) warn(C, `${weapon} at ${Math.round(haft)} degrees to the forearm (hold it 15..110)`); }
+    if (BLADE[weapon] && act === 'thrust' && haft > 30) warn(C, `${weapon} ${Math.round(haft)} degrees off the forearm on a thrust`); }
+}
+// joints and anatomy (LOGIC_PASS.md §2): every joint bends the way and as far as a body's does. The figures face right
+// unmirrored, so a joint's bend is measured on the card: the signed angle from the bone above to the bone below
+// (negative turns toward the front of a limb hanging down). Elbows only flex forward and knees only back, neither past
+// about 155 degrees; neither runs more than 10 degrees past straight. The shoulder raises an arm forward and up past the
+// head but swings it back no more than about 70 degrees behind the body; the hip lifts a thigh forward to about 135 and
+// back to about 60. The head keeps within 50 degrees of the torso's line, the torso within -40..70 of the pelvis's,
+// and a foot stays within 50 degrees of square to its shin.
+const JOINT = {
+  elbow: [-160, 12], knee: [-12, 160], shoulder: [-75, 190], hip: [-65, 140], neck: [-50, 50], waist: [-45, 75], ankle: [-55, 55],
+};
+// the joints' angles at rest, per rig: a three-quarter far arm or a figure facing the viewer (the Vessel) projects
+// onto the card with bends a side view would not allow, so each joint's range is widened to take in its own rest
+// angle (and a foot is measured against its own rest set, since its drawing's far point may be the heel)
+const REST = {};
+const FRONT = { vessel: 1 };
+function jointAngles(R) {
+  const J = n => { try { return R.J(n); } catch (e) { return null; } }, ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  const wrap = d => ((d % 360) + 540) % 360 - 180, rel = (a0, a1) => wrap(a1 - a0), has = b => !!(R.h && R.h.J[b]);
+  const head = J('head'), tor = J('torso'); if (!head || !tor) return {};
+  const down = ang(head, tor), out = {};
+  for (const s of ['n', 'f']) {
+    if (has('upperarm_' + s) && has('forearm_' + s) && has('hand_' + s)) { const sh = J('upperarm_' + s), el = J('forearm_' + s), wr = J('hand_' + s), au = ang(sh, el); out['elbow_' + s] = rel(au, ang(el, wr)); out['shoulder_' + s] = -rel(down, au); }
+    if (has('thigh_' + s) && has('shin_' + s) && has('foot_' + s)) { const hp = J('thigh_' + s), kn = J('shin_' + s), an = J('foot_' + s), at = ang(hp, kn), as = ang(kn, an); out['knee_' + s] = rel(at, as); out['hip_' + s] = -rel(down, at);
+      let toe; try { toe = R.tip('foot_' + s); } catch (e) { toe = null; } if (toe) out['ankle_' + s] = rel(as, ang(an, toe)); }
+  }
+  return out;
+}
+function anatomy(C, R, pose = {}) {
+  const key = R.key || '?', base = key.split('_')[0];
+  if (!REST[key]) { const { Card: Cd } = require('./kit'); REST[key] = jointAngles(rigFig(new Cd('x', { back: false }), key, {}, { at: [400, 500] })); }
+  const now = jointAngles(R), rest = REST[key], wrap = d => ((d % 360) + 540) % 360 - 180;
+  for (const [j, v] of Object.entries(now)) {
+    const kind = j.replace(/_[nf]$/, ''), r0 = rest[j];
+    let [lo, hi] = FRONT[base] && (kind === 'elbow' || kind === 'knee') ? [-165, 165] : JOINT[kind];
+    if (kind === 'ankle') { const dv = wrap(v - r0); if (Math.abs(dv) > 50) warn(C, `anatomy: ${j} turned ${Math.round(dv)} degrees from rest (allowed -50..50)`); continue; }
+    if (r0 != null) { lo = Math.min(lo, r0 - 15); hi = Math.max(hi, r0 + 15); }
+    if (v < lo || v > hi) warn(C, `anatomy: ${j} at ${Math.round(v)} degrees (allowed ${Math.round(lo)}..${Math.round(hi)})`);
+  }
+  // the neck and waist turn from the rig's upright rest, so they are read from the pose itself
+  for (const [j, k] of [['neck', 'head'], ['waist', 'torso']]) { const v = pose[k] || 0, [lo, hi] = JOINT[j]; if (v < lo || v > hi) warn(C, `anatomy: ${j} at ${v} degrees (allowed ${lo}..${hi})`); }
 }
 // measure a pose before drawing it (to aim effects at the hand or the blade's tip); draw() then puts it on the card
 function heroProbe(C, cls, pose, opts = {}) { const R = hero(C, cls, pose, Object.assign({}, opts, { probe: true })); R.draw = () => hero(C, cls, pose, opts); return R; }
@@ -56,7 +111,7 @@ function hit(C, p, R = 150, dir = [1, 0], { on, el } = {}) { if (R < 90 || R > 2
   if (on) E.cling(C, e, on);
   if (ELEM.includes(e)) E.burst(C, e, p, R * k, dir); else C.burst(p, R * k, { dir }); }
 // the element travelling along a path, drawn for that path (rd/elem.js), never a repeated stamp
-function stream(C, el, pts, w, o = {}) { return E.stream(C, el, pts, w, o); }
+function stream(C, el, pts, w, o = {}) { if (o.source && Math.hypot(pts[0][0] - o.source[0], pts[0][1] - o.source[1]) > 60) warn(C, `${el} trail starts ${Math.round(Math.hypot(pts[0][0] - o.source[0], pts[0][1] - o.source[1]))} px from its source`); return E.stream(C, el, pts, w, o); }
 function fall(C, el, box, n, o) { return E.fall(C, el, box, n, o); }
 
 // ---- foes (rule 4): one family of hooded silhouettes, posed to answer the act. A smooth pillar of a cloak with the
@@ -67,6 +122,7 @@ const FOE_POSES = {
   stand: { lean: 3, head: 0 },
   strike: { lean: -6, head: -6, F: [[-40, -540], [-62, -650]], cleaver: true },
   chop: { lean: 16, head: 8, F: [[-120, -480], [-200, -420]], cleaver: true },
+  hack: { lean: 8, head: 6, F: [[-100, -580], [-170, -520]], cleaver: true },   // the cleaver coming down from above onto a guard held high
   recoil: { lean: -18, head: -26 },
   doubled: { lean: 20, head: 46, squash: 0.86 },
   pulled: { lean: 28, head: 4, B: [[80, -360], [140, -290]], stagger: true },
@@ -144,8 +200,8 @@ const V = {
     C.smear([at[0] - h * 0.6, at[1] + h * 0.5], [at[0] + h * 0.3, at[1] + h * 0.45], -h * 0.3, 50, { op: 0.5 });
     obj(C, id, { at, h, rot });
   },
-  pour(C, id, { at, h = 440, rot = -60, mouth, land, R = 160, w = 60, flip = false, on }) {
-    if (mouth && land) { const mid = [(mouth[0] + land[0]) / 2, Math.min(mouth[1], land[1]) - 30]; if (ELEM.includes(C.course)) E.stream(C, C.course, [mouth, [mouth[0] + (mid[0] - mouth[0]) * 0.5, mouth[1] - 20], mid, land], w, { pour: true }); else C.line(`M${mouth[0]},${mouth[1]}Q${mid[0]},${mid[1]} ${land[0]},${land[1]}`, { w, col: C.pal[2], op: 0.8 }); }
+  pour(C, id, { at, h = 440, rot = -60, mouth, land, R = 160, w = 60, flip = false, on, col }) {
+    if (mouth && land) { const mid = [(mouth[0] + land[0]) / 2, Math.min(mouth[1], land[1]) - 30]; if (ELEM.includes(C.course)) E.stream(C, C.course, [mouth, [mouth[0] + (mid[0] - mouth[0]) * 0.5, mouth[1] - 20], mid, land], w, { pour: true }); else { const d = `M${mouth[0]},${mouth[1]}Q${mid[0]},${mid[1]} ${land[0]},${land[1]}`; C.line(d, { w: w + 8, col: '#140a06', op: 0.85 }); C.line(d, { w, col: col || C.pal[3], op: 0.9 }); C.line(d, { w: w * 0.25, col: '#ffffff', op: 0.25 }); } }
     obj(C, id, { at, h, rot, flip });
     if (land) hit(C, land, R, [1, 0.4], { on });
   },
@@ -155,10 +211,14 @@ const V = {
     obj(C, id, { at, h, rot });
     for (let i = 0; i < 34; i++) { const x = at[0] + (C.r() - 0.5) * h * 1.6, y = at[1] - h * 0.6 + C.r() * h * 1.1; C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.5 + C.r() * 3)}" fill="${C.pal[3]}" opacity="${(0.3 + C.r() * 0.6).toFixed(2)}"/>`); }
   },
-  ward(C, id, { at, h = 460, rot = -3, R = 300, from = [1, 0] }) {
+  ward(C, id, { at, h = 460, rot = -3, R = 300, from = [1, 0], foe: withFoe = true }) {
+    // the blow that the ward stops: a foe's cleaver coming down on its leading curve (source, contact, reaction)
+    const wp = [at[0] + Math.cos(-0.35) * R * from[0], at[1] + Math.sin(-0.35) * R * 0.82];
+    if (withFoe) foeAt(C, 'hack', 'blade', [wp[0] + 8 * from[0], wp[1] - 6], { h: 500, feet: 610, fit: true, flip: from[0] < 0 });
     C.raw(`<ellipse cx="${at[0]}" cy="${at[1]}" rx="${R}" ry="${f(R * 0.82)}" fill="none" stroke="${C.pal[3]}" stroke-width="10" opacity="0.32"/><ellipse cx="${at[0]}" cy="${at[1]}" rx="${R - 14}" ry="${f((R - 14) * 0.82)}" fill="none" stroke="${C.pal[3]}" stroke-width="3" opacity="0.6" stroke-dasharray="26 16"/>`);
-    for (const a of [-0.5, 0, 0.45]) { const p = [at[0] + Math.cos(a) * R * from[0], at[1] + Math.sin(a) * R * 0.82]; C.streaks({ from: [p[0] + 40 * from[0], p[1]], dir: [-from[0], 0], n: 2, len: 220, spread: 8, col: C.pal[3], op: 0.5 }); C.burst(p, 60, { dir: from }); }
     obj(C, id, { at, h, rot });
+    if (withFoe) hit(C, wp, 100, [from[0], -0.3]);
+    else for (const a of [-0.5, 0, 0.45]) { const p = [at[0] + Math.cos(a) * R * from[0], at[1] + Math.sin(a) * R * 0.82]; C.streaks({ from: [p[0] + 40 * from[0], p[1]], dir: [-from[0], 0], n: 2, len: 220, spread: 8, col: C.pal[3], op: 0.5 }); C.burst(p, 60, { dir: from }); }
   },
   swing(C, id, { at, h = 440, rot = 24, pivot, wake, flip = false, chain = true }) {
     // the chain from the pivot to the object's top, and the swing's arc trailing behind it round the pivot

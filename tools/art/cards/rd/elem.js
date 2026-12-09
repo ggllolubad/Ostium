@@ -254,7 +254,7 @@ const BURST = {
   // climbs; spatter thrown along the blow, drops running off its underside
   toxin(C, p, R, d, c, o) {
     const r = C.r, lobes = [];
-    for (let k = 0; k < 13; k++) { const t = r(), q = add(p, [(r() - 0.5) * R * (1.5 - t * 0.6) + d[0] * R * 0.25 * t, -t * R * 1.1 + R * 0.15]); lobes.push([q, R * (0.42 - t * 0.18) * (0.8 + r() * 0.4), t]); }
+    for (let k = 0; k < 13; k++) { const t = r(), q = add(p, [(r() - 0.5) * R * (1.7 - t * 0.6) + d[0] * R * 0.35 * t, -t * R * 0.55 + R * 0.12]); lobes.push([q, R * (0.42 - t * 0.18) * (0.8 + r() * 0.4), t]); }   // spread wide and low over the struck: a heavy fume, never a column over a foe's head
     lobes.sort((x, y) => y[2] - x[2]);
     for (const [q, RR, t] of lobes) { const bl = []; for (let j = 0; j < 9; j++) { const a = j / 9 * Math.PI * 2; bl.push(add(q, [Math.cos(a) * RR * (0.85 + r() * 0.3), Math.sin(a) * RR * (0.75 + r() * 0.3)])); }
       inked(C, curve(bl, true, 1), t > 0.55 ? c.mid : c.outer, 2.4, 0.72, c.ink);
