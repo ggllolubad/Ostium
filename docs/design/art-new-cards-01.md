@@ -1,0 +1,81 @@
+# Art work order: new card art, batch 1 (2026-12-09)
+
+For the art chat. Eight cards need their own art: three already in the game that borrow another card's picture, and five new starting-deck cards from the path rework (design doc "Ostium: paths that claim the deck").
+
+## How to draw them
+- Hybrid style, as every card: `tools/art/cards/rd/HYBRID_STYLE.md` and the logic pass (`art/party/LOGIC_PASS.md`). One composer per card, `tools/art/cards/rd/cards/<id>__hy.js`, exported to `assets/art/cards/<id>.jpg` like the rest.
+- Palette by the kit's rule (`hy.courseOf` / `hy.palOf`), never by hand. The course listed below is what the rule should give; if it gives something else, the rule wins and tell Claude.
+- Each card must read differently from the cards listed under "Not like". Several of these sit next to cards with similar ideas.
+- The five starting-deck cards are not in `data/cards.json` yet (they go in once Cole signs off the path rework). Their ids below are the ones they will get; draw them now.
+
+## Already in the game (borrowing art)
+
+### 1. Weld Burn (`weld_burn`)
+- **Who:** shared Affliction. Welded Barbs (Bulwark, Thornguard) shuffles it into the draw pile.
+- **Card:** Unplayable. When drawn: lose 2 HP, then draw a replacement. Gone when the fight ends.
+- **Course:** physical (affliction).
+- **Picture:** a still life of the hurt, like Festering Wound. The Bulwark's forearm, the barbed plate welded onto the gauntlet's cuff. The weld seam still glows orange; the skin just above the cuff is blistered and red; a thin wisp of smoke rises from the seam. No foe.
+- **Not like:** Festering Wound (bandaged forearm on the infirmary table, linen stained through). No bandage, no table: this is fresh heat, not an old wound.
+- **Logic:** the glow comes only from the seam; the burn sits where hot metal touches skin.
+
+### 2. Hold the Hour (`or_hold_the_hour`)
+- **Who:** Oracle, Chronomancer. Starting-deck card.
+- **Card:** Delay the target. Upgraded: also gain 3 Block.
+- **Course:** void.
+- **Picture:** the Oracle's hand pins the minute hand of a great clock face, fingers flat on the iron hand, stopping it. Beyond the clock, on the right, a foe is caught mid-stride, frozen in `strike` with the cleaver up. Falling dust or sand hangs still in the air between them.
+- **Not like:** Stall (the Oracle raises one palm and a foe's swing hangs in the air). Here the subject is the hand on the clock, not the raised palm.
+- **Logic:** the hand presses the clock hand against its travel; the frozen foe shows no motion blur.
+
+### 3. Black Crape (`black_crape`)
+- **Who:** Hexweaver, Doomsayer. Starting-deck card.
+- **Card:** Apply 2 Doom and 1 Hex. Upgraded: 3 Doom.
+- **Course:** void.
+- **Picture:** the Doomsayer casts a long length of black mourning crape. It flies out from the hand in a falling arc and settles over a foe's hood like a widow's veil. The foe is in `cower`, hands rising to the hood.
+- **Not like:** Bell-Cote (the bell on the staff tolls) and Handbell (the handbell swung high). No bell anywhere on this card.
+- **Logic:** cloth thrown from the hand travels in an arc and drapes under gravity; the far end of the crape is still in the hand or just released.
+
+## New starting-deck cards (path rework)
+
+### 4. Misericorde (`du_misericorde`)
+- **Who:** Duelist, Executioner. Starting-deck card. (Its working name was Mercy Stroke, but a Duelist and Hexweaver hybrid card already has that name and art, so it is renamed.)
+- **Card:** Cost 1. Deal 3. If the target is Marked, Execute 5. Upgraded: Execute 7.
+- **Course:** physical attack (oxblood).
+- **Picture:** the hooded Executioner drives a thin misericorde dagger down through the gap at a kneeling foe's collar. The foe is in `kneel`, already beaten. One quick, small blow, not a great swing.
+- **Not like:** Behead (the heading sword rising over a kneeling, Marked foe) and Mercy Stroke (a Marked foe sagging to its knees as the hooded figure ends it). Show the short blade and the downward thrust; no sword.
+- **Logic:** the blade continues the line of the forearm for a thrust; weight on the front foot; contact at the collar with no gap.
+
+### 5. Nick (`du_nick`)
+- **Who:** Duelist, Bloodletter. Starting-deck card.
+- **Card:** Cost 0. Apply 1 Bleed. Follow-up: apply 2 more. Upgraded: apply 2 Bleed, then 2 more.
+- **Course:** physical attack (oxblood).
+- **Picture:** a backhand flick of the rapier's edge across a foe's raised cleaver forearm as the Duelist slips past. The foe is in `strike`. A short fan of blood drops flies off to the right, the way the edge travelled.
+- **Not like:** Thorn (a lancet's tip touches a foe's wrist; a bead of red) and First Touch (the rapier's point against a foe's guard; a white-gold spark). This is the edge, at speed, on the forearm, with flying drops.
+- **Logic:** a cut meets the target edge-on at the end of its arc; the drops leave along the arc's path.
+
+### 6. Bloodied Oath (`bw_bloodied_oath`)
+- **Who:** Bulwark, Last Bastion. Starting-deck card.
+- **Card:** Cost 0. Retain. Lose 2 HP. Gain 2 Block, plus 1 for every 3 Scars. Upgraded: lose 1 HP.
+- **Course:** physical guard (verdigris).
+- **Picture:** the Bulwark grips the iron rim of his set shield bare-handed, so hard the edge cuts his palm; blood runs down the shield's face. A foe's cleaver hacks down onto the shield's top edge (`hack`). The guard holds.
+- **Not like:** Tempering (the Bulwark draws his palm across the breastplate's lead patch, a red smear). The blood here is on the shield and comes from the gripping hand, and there is a blow being stopped.
+- **Logic:** a guard shows the blow it stops: cleaver contact on the shield edge; the shield is set, braced, tilt -3; the cut is on the hand that grips the rim.
+
+### 7. Corked Bottle (`al_corked_bottle`)
+- **Who:** Alchemist, Apothecary. Starting-deck card.
+- **Card:** Cost 1. Deal 5. Dosed: apply 2 Fire. Upgraded: deal 7.
+- **Course:** fire (a physical card that applies Fire).
+- **Picture:** the Apothecary swings a heavy corked stoneware bottle by its neck like a club. It cracks against a foe's hood; the cork shoots out and the spirit inside flares alight. The foe is in `recoil`, knocked back to the right.
+- **Not like:** Chaser (the Alchemist hurls the empty bottle) and Hurled Pitch (a burning pot thrown overarm). This bottle is swung and never leaves the hand.
+- **Logic:** a blunt weapon: the heavy body sits beyond the fist and is swung with the arm, never inverted; the flame starts at the crack.
+
+### 8. Spill the Well (`el_spill_the_well`)
+- **Who:** Elementalist, Accumulator. Starting-deck card.
+- **Card:** Cost 1. Deal 2 per stack of your attuned course on the target, at most 12. Remove half of it. Upgraded: at most 16.
+- **Course:** attuned. Water by default, plus the course variants every attuned card has (`<id>_fire`, `_frost`, `_lightning`, `_toxin`, `_void`, `_water`).
+- **Picture:** the course the Accumulator has piled on a foe hangs over it as a heavy, swollen well of ink. The Accumulator's raised fist closes, and the well bursts and comes down over the foe in one crushing spill. The foe is in `doubled`, bent under the weight.
+- **Not like:** Sigil Flick (a spark of ink cracks against a foe) and Stopper the Jar (a wax stopper pressed into the brass vessel on the Accumulator's back). Here the build-up is already on the foe and comes down all at once.
+- **Logic:** the spill falls under gravity from where the well hung; the fist's closing is the cause, so the hero faces the foe and the effect starts at the well, not the hand.
+
+## After the art arrives (code side, Claude)
+- Point `weld_burn`, `or_hold_the_hour` and `black_crape` at their own art keys and replace their "Shares the ... art" notes with the picture lines above.
+- Add the five new cards with these ids and art keys when the path rework is built.
