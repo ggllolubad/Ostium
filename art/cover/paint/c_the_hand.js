@@ -302,7 +302,8 @@ const band = (y0, y1, x0 = -400, x1 = 400) => `M${x0} ${y0} L${x1} ${y0} L${x1} 
 // wrist). Seen from the palm's side, as a player holds his own hand of cards: the fingers are behind the cards and do
 // not show; the thumb lies on the cards' faces; below the cards' foot the leather palm's heel, the mail at the wrist
 // and the flared cuff, the forearm coming toward us out of the frame. Drawn for a right hand at the origin (the grip:
-// where the cards' feet sit in the crook of the thumb), cards above; a left hand is the same drawn mirrored.
+// where the cards' feet sit in the crook of the thumb), cards above. Palm toward us, the thumb is on the hand's own side:
+// drawn as a LEFT hand (thumb at our left); the right hand is the same drawn mirrored.
 // back(): palm, wrist and cuff, under the cards; thumb(): over them.
 function handBack() {
   let s = '', inkS = '';
@@ -396,8 +397,8 @@ const scene = layer('background', background()) +
     dark + K.eyes + `<g filter="url(#wob)">${K.eyeInk}</g>` + `<g opacity="0.55">${dark}</g>`.replace(/^/, '').slice(0, 0)) +
   layer('haze', `<rect x="-400" y="600" width="2060" height="600" fill="${lin(0, 600, 0, 1000, [[0, '#0b1520', 0], [0.5, '#0b1520', 0.45], [1, '#06090e', 0.8]])}"/>`) +
   layer('card light', bloom([GR[0], GR[1] - 200], 380, 0.3) + bloom([PLAY[1][0], PLAY[1][1]], 330, 0.34) + fan.map(c => c.glow).join('') + play.glow) +
-  layer('left hand', handB(GL, PLAY[2] - 4, true) + play.s + handT(GL, PLAY[2] - 4, true)) +
-  layer('right hand', handB(GR, 0, false) + fan.map(c => c.s).join('') + handT(GR, 0, false)) +
+  layer('left hand', handB(GL, PLAY[2] - 4, false) + play.s + handT(GL, PLAY[2] - 4, false)) +
+  layer('right hand', handB(GR, 0, true) + fan.map(c => c.s).join('') + handT(GR, 0, true)) +
   layer('embers', embers(GR[0], GR[1] - 60, 34, 240) + embers(PLAY[1][0], PLAY[1][1] + 100, 30, 220)) +
   layer('grade', `<rect x="-400" y="-200" width="2060" height="1400" fill="${rad(640, 560, 820, [[0.45, '#000', 0], [1, '#020305', 0.8]], 0.85)}"/><rect x="-400" y="-200" width="2060" height="1400" fill="url(#grit)" opacity="0.35"/>`);
 let body;
