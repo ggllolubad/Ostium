@@ -17,6 +17,7 @@ import titles as T
 
 DX = 840                       # the cover's frame sits in the middle of the banner's, 840 px in (2x)
 BW, BH = 3000, 1000
+SIZES = [(1280, 427), (2560, 853), (960, 320), (1920, 640)]
 V.DOOR = (V.DOOR[0] + DX, V.DOOR[1])
 # the sky's glow on the figures, by palette
 V.SKY = {"night": (120, 150, 255), "ink": (255, 206, 140), "ember": (255, 130, 110), "dusk": (255, 200, 130), "storm": (170, 200, 255), "venom": (200, 240, 120)}.get(os.environ.get("PALETTE", "ember"))
@@ -85,8 +86,9 @@ def main(storm, rigs, cards, out_dir):
     v = np.sqrt(((xx - BW / 2) / (BW * 0.6)) ** 2 + ((yy - BH * 0.42) / (BH * 0.7)) ** 2)
     k = 1 - 0.55 * np.clip(v - 0.45, 0, 1) ** 1.3
     bare = Image.fromarray(np.clip(np.asarray(base.convert("RGB"), np.float32) * k[..., None], 0, 255).astype(np.uint8))
-    bare.resize((1920, 640), Image.LANCZOS).save(os.path.join(out_dir, "ostium_banner_notitle_1920x640.png"))
-    bare.resize((960, 320), Image.LANCZOS).save(os.path.join(out_dir, "ostium_banner_notitle_960x320.png"))
+    # itch's page column is 960 wide by default and 1280 at its widest setting; each at 1x and 2x
+    for w, h in SIZES:
+        bare.resize((w, h), Image.LANCZOS).save(os.path.join(out_dir, f"ostium_banner_notitle_{w}x{h}.png"))
     # the title, set as on the cover (titles.vortex_title), centred over the door
     b = T.arr(bare)
     b[:10] = b[10:11]
@@ -100,8 +102,8 @@ def main(storm, rigs, cards, out_dir):
     b = b * (1 - 0.6 * sh[..., None]) * (1 - 0.8 * ha[..., None])
     b = b * (1 - ma[..., None]) + np.array([0.925, 0.875, 0.76]) * 0.96 * ma[..., None]
     full = T.to_img(b)
-    full.resize((1920, 640), Image.LANCZOS).save(os.path.join(out_dir, "ostium_banner_1920x640.png"))
-    full.resize((960, 320), Image.LANCZOS).save(os.path.join(out_dir, "ostium_banner_960x320.png"))
+    for w, h in SIZES:
+        full.resize((w, h), Image.LANCZOS).save(os.path.join(out_dir, f"ostium_banner_{w}x{h}.png"))
 
 
 if __name__ == "__main__":
