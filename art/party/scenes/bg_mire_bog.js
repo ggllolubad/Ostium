@@ -130,6 +130,42 @@ raw(BK.quiet(MURK, 300, 390, { steps: [0.04, 0.05, 0.06, 0.08], hop: 0.06 }));
     raw(`<path d="${smooth([[c[0] - w, c[1]], [c[0] - w * (0.5 + R() * 0.3), c[1] - h * (0.6 + R() * 0.4)], [c[0] + (R() - 0.5) * w * 0.4, c[1] - h], [c[0] + w * (0.5 + R() * 0.3), c[1] - h * (0.5 + R() * 0.4)], [c[0] + w, c[1]], [c[0] + w * 0.3, c[1] + h * 0.15], [c[0] - w * 0.4, c[1] + h * 0.12]], true, 0.5)}" fill="${fog(R() < 0.5 ? '#36361e' : '#30301c', Z)}" opacity="0.9"/>` + line([[c[0] - w * 0.6, c[1] - h * 0.7], [c[0], c[1] - h * 1.02], [c[0] + w * 0.5, c[1] - h * 0.75]], Math.max(0.6, k * 0.015), fog(Math.abs(c[0] - SUNX) < 300 ? '#6a5a36' : '#4a4a2c', Z), 0.5));
     if (R() < 0.3) raw(II.reeds(c[0], c[1] - h * 0.5, k * 0.3, 3, fog('#3e3e24', Z), { heads: 0 })); if (R() < 0.1) raw(cotton(c[0], c[1] - h, k * 0.35, 2)); }
 }
+// ---- the firm bank the company stands on (Cole, 2026-12-09: "so it doesn't look like we're all just standing on water"):
+// a broad raised bank of trodden peat and short moor turf, warmer and lighter than the bog behind; its back a cut lip
+// with a dark peat face dropping to the wet moss; tufts and heather along the lip, stones, roots, boot prints. The
+// trackway starts on it and runs off its back over the bog.
+const EDGE = []; for (let X = -24; X <= 24.01; X += 0.5) EDGE.push([X, 8.6 + Math.sin(X * 0.37) * 0.45 + Math.sin(X * 1.3) * 0.15 + (R() - 0.5) * 0.08]);
+const edgeZ = X => { const i = Math.max(0, Math.min(EDGE.length - 2, Math.floor((X + 24) / 0.5))), u = (X + 24) / 0.5 - i; return EDGE[i][1] + (EDGE[i + 1][1] - EDGE[i][1]) * u; };
+{
+  const lip = EDGE.map(([X, Z]) => P(X, 0, Z));
+  // beyond the lip the bog lies lower: the black wet peat at the bank's foot, in its shadow, is what shows the drop
+  raw(`<path d="${p2([...lip, ...EDGE.slice().reverse().map(([X, Z]) => P(X, 0, Z + 0.9 + Math.sin(X * 0.8) * 0.2))])}" fill="#0e0c06" opacity="0.85"/>`);
+  for (let i = 0; i < 70; i++) { const X = -22 + R() * 44, Z = edgeZ(X) + 0.2 + R() * 0.6, q = P(X, 0.001, Z), ww = K(Z) * (0.2 + R() * 0.6); raw(`<path d="M${f1(q[0])} ${f1(q[1])} l${f1(ww)} 0" stroke="${R() < 0.5 ? '#5a5240' : '#8a6c44'}" stroke-width="0.9" opacity="${f1(0.25 + R() * 0.35)}"/>`); }   // wet, catching the sky
+  const top = [...lip, P(24, 0, 3.0), P(-24, 0, 3.0)];
+  raw(`<path d="${p2(top)}" fill="#54462e"/><path d="${p2(top)}" fill="url(#mottle)" opacity="0.55"/>`);
+  // the bank's skin: short turf, bare trodden peat, a few wet hollows, each a patch with its own edge
+  for (let i = 0; i < 60; i++) { const X = -20 + R() * 40, Z = 3.4 + R() * 5.0, w = 0.8 + R() * 2.6, d = 0.3 + R() * 0.8, kind = R(), pts = [];
+    for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, m = 0.75 + R() * 0.4, x = X + Math.cos(a) * w / 2 * m; pts.push(P(x, 0.001, Math.min(edgeZ(x) - 0.08, Z + Math.sin(a) * d / 2 * m))); }
+    const col = kind < 0.5 ? tone('#5c5a32', 0.15) : kind < 0.92 ? tone('#5e4630', 0.15) : '#2a2012';
+    raw(`<path d="${smooth(pts, true, 0.5)}" fill="${col}" opacity="0.85" stroke="${mix(col, INK, 0.5)}" stroke-width="0.6" stroke-opacity="0.5"/>`); }
+  // grass blades all over it, thicker toward the lip, a few catching the dusk
+  for (let i = 0; i < 1400; i++) { const X = -20 + R() * 40, Z = 3.4 + Math.pow(R(), 0.7) * 5.2; if (Z > edgeZ(X) - 0.05) continue;
+    const [x, y] = P(X, 0, Z), k = K(Z), l = k * (0.03 + R() * 0.05), lean = (R() - 0.5) * l * 0.6, lit = R() < 0.18;
+    raw(`<path d="M${f1(x)} ${f1(y)} q${f1(lean * 0.3)} ${f1(-l * 0.6)} ${f1(lean)} ${f1(-l)}" stroke="${lit ? '#9a8a56' : R() < 0.5 ? '#6a6838' : '#44401e'}" stroke-width="${f1(Math.max(0.5, k * 0.004))}" fill="none" opacity="0.8"/>`); }
+  // stones pressed into the bank, half sunk
+  for (let i = 0; i < 34; i++) { const X = -16 + R() * 32, Z = 5.4 + R() * 3; if (Z > edgeZ(X) - 0.2) continue; const c = P(X, 0, Z), k = K(Z), w = k * (0.06 + R() * 0.08), h = w * (0.45 + R() * 0.3);
+    raw(cel(chip([[c[0] - w, c[1]], [c[0] + w, c[1]], [c[0] + w * 0.7, c[1] - h], [c[0] - w * 0.6, c[1] - h * 1.1]], 0.5), { Z, fill: tone('#6a6454', 0.2), band: 0.8, inkW: 0.7 })); }
+  // boot prints along the worn way, each holding a little water and a glint of the sky
+  for (let i = 0; i < 9; i++) { const Z = 4.5 + R() * 3.5, X = -1 + Math.sin(Z * 0.6) * 1.5 + (R() - 0.5) * 1.6, c = P(X, 0.002, Z), k = K(Z);
+    raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(k * 0.07)}" ry="${f1(k * 0.018)}" fill="#1e160c" opacity="0.5"/>`); }
+  // the lip: lit along its top by the afterglow, tufts of moor grass, cotton-grass and heather standing on it, roots hanging
+  raw(line(lip, 1.6, INK, 1) + line(lip.map(([x, y]) => [x, y - 0.8]), 1.1, '#7a6a42', 0.8));
+  for (const [X, Z] of EDGE) { const c = P(X + (R() - 0.5) * 0.4, 0, Z - 0.05), k = K(Z);
+    if (R() < 0.9) raw(II.reeds(c[0], c[1], k * (0.16 + R() * 0.2), 5 + Math.floor(R() * 5), R() < 0.5 ? '#4a4a28' : '#5a5430', { heads: 0.05 }));
+    if (R() < 0.35) { for (let j = 0; j < 5; j++) raw(`<circle cx="${f1(c[0] + (R() - 0.5) * k * 0.2)}" cy="${f1(c[1] - k * (0.02 + R() * 0.05))}" r="${f1(Math.max(0.8, k * 0.015))}" fill="${R() < 0.4 ? '#6a3a48' : '#3a2a22'}" stroke="${INK}" stroke-width="0.4"/>`); }   // heather
+    if (R() < 0.2) raw(cotton(c[0], c[1], k * 0.22, 2));
+    if (R() < 0.5) { const r0 = P(X, -0.02, Z + 0.02); raw(line([r0, [r0[0] + (R() - 0.5) * 3, r0[1] + K(Z) * (0.06 + R() * 0.12)]], 0.7, '#3a2a18', 0.8)); } }
+}
 // ---- the middle: peat hags standing out of the bog, black pools between them, turf clamps, the trackway and its bridge
 {
   const T = [];
@@ -190,8 +226,8 @@ for (const [X, Z, n] of [[-3, 12, 14], [7, 15, 18], [-12, 18, 16], [15, 23, 20],
 {
   for (let i = 0; i < 20; i++) { const X = -12 + R() * 24, Z = 4 + R() * 6, [x, y] = P(X, 0.003, Z), l = K(Z) * (0.3 + R() * 0.8); raw(`<path d="M${f1(x - l / 2)} ${f1(y)} l${f1(l)} 0" stroke="#1e1a10" stroke-width="${f1(Math.max(0.8, K(Z) * 0.03))}" opacity="0.4"/>`); }
   for (let i = 0; i < 90; i++) { const X = -14 + R() * 28, Z = 3.4 + Math.pow(R(), 1.3) * 7, c = P(X, 0, Z), k = K(Z); if (R() < 0.5) raw(II.reeds(c[0], c[1], k * (0.12 + R() * 0.18), 4 + Math.floor(R() * 4), R() < 0.5 ? '#3e3e22' : '#34301c', { heads: 0.05 })); else raw(stain(c[0], c[1], k * (0.2 + R() * 0.4), R() < 0.5 ? '#1e1c10' : '#2a2c16', 0.3)); }
-  const wp = []; for (let z = 3.2; z < 9.5; z += 0.5) wp.push([-1 + Math.sin(z * 0.6) * 1.5, z]); raw(`<path d="${p2([...wp.map(([x, z]) => P(x - 1.2, 0.002, z)), ...wp.slice().reverse().map(([x, z]) => P(x + 1.2, 0.002, z))])}" fill="#2a2216" opacity="0.6"/>`);
-  for (const [X, Z, w] of [[-6.5, 6.8, 1.6], [4.6, 7.6, 1.8], [-1.5, 8.6, 1.2], [8.5, 5.5, 1.4]]) raw(G.puddle(X, Z, w, 0.5, '#0e120a', '#8a7a52'));
+  const wp = []; for (let z = 3.2; z < 9.5; z += 0.5) wp.push([-1 + Math.sin(z * 0.6) * 1.5, z]); raw(`<path d="${p2([...wp.map(([x, z]) => P(x - 1.2, 0.002, z)), ...wp.slice().reverse().map(([x, z]) => P(x + 1.2, 0.002, z))])}" fill="#33261a" opacity="0.55"/>`);
+  for (const [X, Z, w] of [[-6.5, 7.6, 0.8], [5.2, 7.9, 0.9]]) raw(G.puddle(X, Z, w, 0.3, '#0e120a', '#8a7a52'));
   for (let i = 0; i < 12; i++) { const X = -10 + R() * 20, Z = 4 + R() * 5, c = P(X, 0, Z), k = K(Z); raw(cel(chip([[c[0] - k * 0.18, c[1]], [c[0] + k * 0.18, c[1]], [c[0] + k * 0.16, c[1] - k * 0.1], [c[0] - k * 0.17, c[1] - k * 0.1]], 0.5), { Z, fill: tone('#2e2216', 0.2), band: 1 })); }
   raw(S.occBand((s2, t) => [-20 + s2, 0, 3 + t], 40, 1.0, { op: 0.3 }));
 }
