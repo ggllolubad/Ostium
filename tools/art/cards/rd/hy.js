@@ -76,7 +76,10 @@ const FOE_POSES = {
 };
 const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], mul2 = (a, k) => [a[0] * k, a[1] * k], norm2 = a => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
 // place a foe so that a point of it (head, hand, blade, chest) lands on a target point; returns the foe drawn there
-function foeAt(C, pose, part, target, o = {}) { const m = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); const q = m[part]; return foe(C, pose, Object.assign({}, o, { at: [target[0] - q[0], (o.feet ?? target[1] - q[1])] })); }
+// with fit (and feet), the foe's height is chosen so the part reaches the target while its feet stay on the floor
+function foeAt(C, pose, part, target, o = {}) { o = Object.assign({ h: 500 }, o);
+  if (o.fit && o.feet != null) { const m0 = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); o.h = Math.round(o.h * (o.feet - target[1]) / -m0[part][1]); }
+  const m = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); const q = m[part]; return foe(C, pose, Object.assign({}, o, { at: [target[0] - q[0], (o.feet ?? target[1] - q[1])] })); }
 function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measure = false } = {}) {
   const Q = FOE_POSES[pose]; if (!Q) throw new Error('no foe pose ' + pose); if (h < 360 || h > 580) warn(C, `foe height ${h} outside 380..560`);
   const pal = C.pal, s = h / 600 * (back ? 0.85 : 1);
