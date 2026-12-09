@@ -532,8 +532,33 @@ func open_church() -> void:
 	if not run_ui.crypt_offer_open:   # the crypt's offer comes first; the doors lesson after it
 		Tutor.offer("church")
 
+## Co-op (Cole, 2026-12-08): when the host walks into the church, every other player in the abbey is brought there
+## too, onto the host's page (the doors, then the expedition's writ), so the whole company can talk the descent over.
+## Once per visit of the host's: a guest who steps back out to the garth stays out until the host leaves the church
+## and comes in again. A guest in a fight, the crypt or a descent is left where they are.
+var _gathered := false
+
+func _coop_gather() -> void:
+	if coop == null or coop.is_host or not coop.session() or coop.in_run:
+		return
+	if String(coop.church.get("page", "away")) == "away":
+		_gathered = false   # the host left the church: the next visit gathers everyone again
+		return
+	if _gathered:
+		return
+	_gathered = true
+	if run_ui != null and run_ui.visible and run_ui.watching:
+		return   # already there
+	if run_mode or crypt or resolving or hub == null or not hub.visible:
+		return
+	hub.close_panel()
+	open_church()
+	var host_name: String = coop.slot_name(1)
+	run_ui._toast("%s has gone into the church: the company gathers to plan the descent." % host_name)
+
 ## Co-op: the host's church changed (another page, door, shape or ruler), or someone suggested something.
 func coop_church_changed() -> void:
+	_coop_gather()
 	if run_ui == null or not run_ui.visible or coop.in_run:
 		return
 	if coop.is_host:
