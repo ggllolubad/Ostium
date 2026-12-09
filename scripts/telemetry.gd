@@ -212,6 +212,18 @@ static func _ok() -> bool:
 static func _save() -> void:
 	SaveIO.write_json(SaveIO.path(CURRENT), cur)
 
+## A card unlocked (the locked pool, 2026-12-09): which, its tier, and how many descents this save has begun, so the
+## tiers can be tuned against real progress.
+static func unlock(cid: String, tier: String) -> void:
+	var rec := {"card": cid, "tier": tier, "runs": int(Run.meta.get("runs", 0)), "guest": Run.guest}
+	if _ok():
+		if not cur.has("unlocks"):
+			cur.unlocks = []
+		cur.unlocks.append(rec)
+		_save()
+	else:
+		event("unlock", "%s %s" % [cid, tier])
+
 ## A choice of cards: kind "card" or "legendary"; picked is "" when the hero took none.
 static func offer(h: Dictionary, kind: String, cards: Array, picked: String) -> void:
 	if not _ok():

@@ -134,6 +134,7 @@ func leave() -> void:
 	if was_guest or Run.guest:
 		Run.guest = false
 		Run.r = {}
+		Unlocks.own = {}
 		Run.meta_load()
 
 func _hook() -> void:
@@ -224,6 +225,8 @@ func _abbey_pkg() -> Dictionary:
 @rpc("authority", "reliable")
 func _s_welcome(slot: int, pkg: Dictionary) -> void:
 	my_slot = slot
+	if not Run.guest:
+		Unlocks.own = Run.meta.duplicate(true)   # unlock progress is shared: the guest's own save keeps counting (2026-12-09)
 	Run.guest = true
 	Run.r = {}
 	Run.playtest_override = int(pkg.playtest)

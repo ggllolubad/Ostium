@@ -5,7 +5,7 @@ extends RefCounted
 ## so it saves to JSON as-is. Randomness is seeded from the run seed and a step counter.
 
 ## Save format version. Bump it when the shape of run.json or meta.json changes, and teach _migrate_* the step.
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const LAYERS := 13
 const SLOTS := ["weapon", "armor", "trinket1", "trinket2"]
 
@@ -82,6 +82,10 @@ static func meta_load() -> void:
 		meta.merge(_migrate_meta(Data._ints(v)), true)
 	meta.version = SAVE_VERSION
 	Abbey.ensure()
+	if meta.get("unlock_recheck", false):
+		meta.erase("unlock_recheck")
+		Unlocks.recheck_save()   # the locked pool (2026-12-09): whatever this save has already earned opens
+		SaveIO.write_json(meta_path(), meta)
 
 static func meta_save() -> void:
 	meta.version = SAVE_VERSION
@@ -109,6 +113,10 @@ static func _migrate_meta(v: Dictionary) -> Dictionary:
 				if kept.size() < start.size():
 					kept = start.duplicate() + kept.filter(func(c): return Data.CARDS[c].get("rarity", "") in ["Curse", "Affliction", "A"])
 				h.deck = kept
+	# 2 -> 3: the locked card pool (2026-12-09). The save is checked against it once when it loads (see meta_load):
+	# whatever it has already earned opens, the rest locks.
+	if ver < 3 and not v.is_empty():
+		v["unlock_recheck"] = true
 	return v
 
 ## Brings an older run save up to SAVE_VERSION. Returns {} if the run cannot be carried forward.
@@ -1320,6 +1328,12 @@ static func end_run() -> int:
 			keys[h.key] = true
 		for k in keys:
 			Unlocks.add("wins_" + String(k))
+		var subs := {}
+		for h in r.heroes:
+			if String(h.get("subclass", "")) != "":
+				subs[String(h.subclass)] = true
+		for sk in subs:
+			Unlocks.add("pathruns_" + sk)   # a descent won with this path in the company: its locked legendary (2026-12-09)
 		if not r.get("visited_camp", false):
 			Unlocks.feat("no_camp")
 		if r.heroes.all(func(h): return not h.get("dead", false)):
@@ -1363,6 +1377,10 @@ static func end_run() -> int:
 	meta.ostia = int(meta.ostia) + o
 	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
 	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
+	# cards earned outside this descent's fights (an older save checked against the locked pool) are shown with these
+	var pend: Array = Unlocks.take_pending().filter(func(id): return not r.get("new_cards", []).has(id) and Data.CARDS.has(id))
+	if not pend.is_empty():
+		r.new_cards = pend + r.get("new_cards", [])
 	meta_save()
 	if not guest:
 		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
@@ -1405,10 +1423,7 @@ static func _board_payout() -> float:
 				if not h.is_empty():
 					lines.append("The Prior's posting pays: %s, a level 2 %s, waits at the gate." % [h.name, Data.HEROES[h.key].name])
 			"card":
-				var locked := []
-				for id in Unlocks.tasks():
-					if Unlocks.is_locked(id) and r.heroes.any(func(hh): return hh.key == String(Unlocks.tasks()[id].cls)):
-						locked.append(id)
+				var locked := Unlocks.posting_pool(r.heroes)   # early and steady cards only, never a legendary (2026-12-09)
 				if not locked.is_empty():
 					var cid: String = pick(locked)
 					Unlocks._meta().cards_unlocked.append(cid)

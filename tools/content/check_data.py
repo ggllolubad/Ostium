@@ -1,7 +1,7 @@
 """Checks the game's content files in data/ for mistakes. The files in data/ are the only source of the game's content
 (Cole, 2026-12-09): edit them directly, then run this.
 
-  python3 tools/content/check_data.py            check cards, heroes, starting decks, foes and encounters
+  python3 tools/content/check_data.py            check cards, heroes, starting decks, foes, encounters, paths and card unlocks
   python3 tools/content/check_data.py --budget   also list every card more than 20% off its budget
 
 Exits 1 when it finds a problem. The vocabulary below is the closed list the combat engine (scripts/combat.gd)
@@ -263,12 +263,56 @@ for key, hy in PATHS.get("hybrids", {}).items():
 if len(PATHS.get("hybrids", {})) != 6 * len(HEROES):
     err("paths", f"{len(PATHS.get('hybrids', {}))} hybrids (want 6 per calling)")
 
+# ------------------------------------------------------------------ card unlocks (the locked pool, 2026-12-09)
+UNLOCKS = load("card_unlocks.json")
+SHAPES = set(load("shapes.json")["shapes"])
+SUBS = {k: cls for cls, H in HEROES.items() for k in H.get("subclasses", {})}
+FEATS = {"one_round", "flawless", "last_stand", "deaths_door", "conj5", "elite_quick", "no_camp", "full_company"} | {"shape_" + k for k in SHAPES}
+COUNT = re.compile(r"^(status|buff)_[a-z]+$|^apply_(fire|frost|lightning|water|toxin|void|any)$|^(dmg|block|kills|cards)_[a-z]+$|"
+                   r"^(conj|flasks|prime|omen|heal|ward|given|taken_heroes|self_hp|execute|whole|spectrum6|delay|turned|convert)$")
+RUNKEY = re.compile(r"^(wins|rulers)_[a-z]+$|^(pathwins|pathruns)_[a-z_]+$")
+in_decks = {c for d in DECKS.values() for c in d.get("cards", [])} | {c for H in HEROES.values() for c in H.get("deck", [])}
+for cid, t in UNLOCKS.items():
+    w = "unlock " + cid
+    c = CARDS.get(cid)
+    if c is None:
+        err(w, "no such card")
+        continue
+    if c.get("cls") != t.get("cls"):
+        err(w, f"cls '{t.get('cls')}' but the card is {c.get('cls')}")
+    if cid in in_decks:
+        err(w, "is in a starting deck, which stays open")
+    if t.get("tier") not in ("early", "progress", "hard"):
+        err(w, f"tier '{t.get('tier')}' (early, progress or hard)")
+    if not isinstance(t.get("need"), int) or t["need"] < 1:
+        err(w, "need must be a whole number of 1 or more")
+    k, kind = str(t.get("key", "")), t.get("kind")
+    ok = {"tally": lambda: bool(COUNT.match(k) or RUNKEY.match(k) or k.startswith("hit_")),
+          "fight": lambda: bool(COUNT.match(k)),
+          "feat": lambda: k in FEATS,
+          "progress": lambda: k in ("cleared_n", "ostia_peak") or (k.startswith("cleared:") and k[8:] in WORLDS)
+          or (k.startswith("vows:") and k[5:].isdigit()) or (k.startswith("level:") and k[6:] in HEROES)
+          or (k.startswith("pathlevel:") and k[10:] in SUBS)}.get(kind)
+    if ok is None:
+        err(w, f"kind '{kind}' (tally, fight, feat or progress)")
+    elif not ok():
+        err(w, f"{kind} key '{k}' is not one the game counts")
+    sub = k.split("_", 1)[1] if k.startswith(("pathwins_", "pathruns_")) else (k[10:] if k.startswith("pathlevel:") else "")
+    if sub and SUBS.get(sub) != c.get("cls"):
+        err(w, f"path '{sub}' is not a {c.get('cls')} path")
+    check_text(w, "task text", t.get("text"))
+for cls, H in HEROES.items():
+    for sub in H.get("subclasses", {}):
+        legs = [k for k, c in CARDS.items() if c.get("rarity") == "L" and c.get("cls") == cls and c.get("sub") == sub and not k.endswith("+")]
+        if legs and all(k in UNLOCKS for k in legs):
+            err("unlocks", f"every {sub} legendary is locked; the midpoint guardian needs one open")
+
 # ------------------------------------------------------------------ report
 rows = budget.report(CARDS)
 flagged = [r for r in rows if r["flag"]]
 if "--budget" in sys.argv[1:]:
     budget.print_rows(rows)
-print(f"{len(CARDS)} cards, {len(HEROES)} callings, {len(DECKS)} starting decks, {len(ENEMIES)} foes, {len(rooms)} encounters")
+print(f"{len(CARDS)} cards, {len(HEROES)} callings, {len(DECKS)} starting decks, {len(ENEMIES)} foes, {len(rooms)} encounters, {len(UNLOCKS)} locked cards")
 print(f"budget: {len(flagged)} of {len(rows)} budgeted cards more than 20% off" + (" (--budget lists them)" if flagged else ""))
 if bad:
     print(f"{len(bad)} problems:")

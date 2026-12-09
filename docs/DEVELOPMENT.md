@@ -58,13 +58,13 @@ The files in `data/` are the only source of the game's content (Cole, 2026-12-09
 After an edit, check the files:
 
 ```
-python3 tools/content/check_data.py            # effects, keywords, statuses, card text, decks, foes, encounters
+python3 tools/content/check_data.py            # effects, keywords, statuses, card text, decks, foes, encounters, paths, unlocks
 python3 tools/content/check_data.py --budget   # also lists cards more than 20% off their budget
 ```
 
 Paths (Cole, 2026-12-09): `data/paths.json` holds each path's rider (its text and the effects run each time a card of the path is played), its mastery and the 42 deck-into-path hybrids; `scripts/paths.gd` holds the rules, called from `scripts/combat.gd` at each hook. The claim, riders, masteries and hybrids are switches in `Combat.RULES` (`path_claim`, `path_riders`, `path_masteries`, `path_hybrids`) for the simulators; `balance/descent.gd` takes `party=duelist@bladedancer>executioner` (deck, then the path walked) or `duelist@std>executioner`. Tests: `tests/paths_test.gd`.
 
-`tools/content/card_unlocks.py` still builds `data/card_unlocks.json` (which cards are locked, and their tasks) from `data/cards.json`. It rewrites that file whole, so review its diff before committing.
+The locked card pool (Cole, 2026-12-09): `data/card_unlocks.json` lists every card that starts locked, edited by hand like the rest of `data/` (its old generator, `tools/content/card_unlocks.py`, was removed). Each entry has the calling (`cls`), a `tier` (`early`, `progress` shown as Steady, or `hard`), and a task: `kind` `tally` (a lifetime count such as `status_bleed` or `pathruns_thornguard`), `fight` (the best count in one fight, kept as `fight_<key>`), `feat` (done once) or `progress` (levels, worlds, vows), with its `key`, `need` and player-facing `text`. A card not listed is open from the start; every starting-deck card stays open, and each path keeps one legendary open so the midpoint guardian always has one to offer (`check_data.py` checks both). The rules are in `scripts/unlocks.gd`. An older save is checked against the list once when it loads (save version 3) and what it has earned is shown at the end of its next descent; a co-op guest's own save earns from the same counts. The full design and its second pass: the "Ostium: the locked card pool" doc. Tests: `tests/unlocks_test.gd`.
 
 ## Tests (headless)
 

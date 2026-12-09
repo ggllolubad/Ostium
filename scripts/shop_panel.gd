@@ -1594,7 +1594,7 @@ func _codex_ledger() -> void:
 		var locked := Unlocks.is_locked(id)
 		var right := "earned"
 		if locked:
-			right = "?" if t.get("mystery", false) else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)]
+			right = "?" if t.get("mystery", false) else ("best %d / %d" if String(t.kind) == "fight" else "%d / %d") % [min(Unlocks.progress(t), int(t.need)), int(t.need)]
 		return [Data.CARDS[id].name, BROWN if locked else INK, right],
 		func(id): sel = {"kind": "card", "id": id}; refresh(), func(id): return sel.get("id", "") == id, 11)
 	if sel.get("kind", "") != "card":
@@ -1605,7 +1605,8 @@ func _codex_ledger() -> void:
 	var locked := Unlocks.is_locked(id)
 	var mystery: bool = locked and t.get("mystery", false)
 	_head(Data.CARDS[id].name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
-	_lbl("%s · %s" % [Data.HEROES[t.cls].name, "earned" if not locked else "not yet earned"], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var tier: String = {"early": "Early", "progress": "Steady", "hard": "Hard"}.get(String(t.get("tier", "")), "")
+	_lbl("%s · %s%s" % [Data.HEROES[t.cls].name, (tier + " task · ") if tier != "" else "", "earned" if not locked else "not yet earned"], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var cv := UiCard.new()
 	cv.setup(self, -1, -1, id)
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1623,6 +1624,8 @@ func _codex_ledger() -> void:
 		_rich("[center]%s[/center]" % t.text, Vector2(rp[0] + 20, ty), Vector2(rp[2] - 40, 50), 19)
 		var p: int = min(Unlocks.progress(t), int(t.need))
 		var line := "Earned." if not locked else ("Done once: not yet." if int(t.need) == 1 else "%d of %d · %d to go" % [p, int(t.need), int(t.need) - p])
+		if locked and String(t.kind) == "fight":
+			line = "Best in one fight so far: %d of %d" % [p, int(t.need)]   # the record to beat, not a running total
 		_lbl(line, Vector2(rp[0] + 20, ty + 52), Vector2(rp[2] - 40, 26), 17, UiStyle.font_sc, RUBRIC if locked else INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _codex_worlds() -> void:

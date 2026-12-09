@@ -2840,7 +2840,12 @@ func show_end() -> void:
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
 	var fresh: Array = Run.r.get("new_cards", [])
 	if not fresh.is_empty():
-		lines.append("[color=#a9822f]%s unsealed in Lucan's Ledger. Each is shown before you go home.[/color]" % ("A new card is" if fresh.size() == 1 else "%d new cards are" % fresh.size()))
+		var whose := "Lucan's Ledger" if not Run.guest else "%s's Ledger" % main.coop.slot_name(1)
+		lines.append("[color=#a9822f]%s unsealed in %s. Each is shown before you go home.[/color]" % ["A new card is" if fresh.size() == 1 else "%d new cards are" % fresh.size(), whose])
+	if Run.guest and not Unlocks.own.get("pending_unlocks", []).is_empty():
+		# co-op shares unlock progress (2026-12-09): the guest's own save earns its own cards, shown at home
+		var n: int = Unlocks.own.pending_unlocks.size()
+		lines.append("[color=#a9822f]Your own Ledger: %s. You will see %s after your next descent at home.[/color]" % ["1 new card" if n == 1 else "%d new cards" % n, "it" if n == 1 else "them"])
 	lines += Run.r.get("gift_lines", [])
 	lines += Run.r.get("home_lines", [])
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
