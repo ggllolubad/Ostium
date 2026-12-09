@@ -50,6 +50,11 @@ card("evil_eye", "Evil Eye", 1, "S", "enemy", [ST("hex", 4)],
      flavour="A look is cheap. This one will cost it.",
      note="Sharp watchful eyes under the ragged hood fix on a foe.",
      up={"text": "Apply 5 Hex.", "fx": [ST("hex", 5)]})
+# starting-deck card (2026-12-08): the Doomsayer deck's plain Doom (tools/content/starter_decks.py); in no reward pool
+card("black_crape", "Black Crape", 1, "S", "enemy", [ST("doom", 2), ST("hex", 1)], "Apply 2 Doom and 1 Hex.", cat=V, art="knell",
+     arch="doomsayer", flavour="Hung on the door before the death, not after.",
+     note="Shares the Knell art until its own is drawn: black mourning crape tied to a door knocker.",
+     up={"text": "Apply 3 Doom and 1 Hex.", "fx": [ST("doom", 3), ST("hex", 1)]})
 card("graveyard_dirt", "Graveyard Dirt", 1, "S", "enemy", [A(T, 3), A(V, 1)],
      "Apply 3 Toxin and 1 Void.", cat=T, attr="stable", hit=TOUCH, arch="core",
      flavour="Taken from a fresh grave at midnight. It remembers.",

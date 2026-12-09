@@ -269,7 +269,7 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 			h.gear.armor = {"id": pick(["a_padded_jack", "a_brigandine", "a_oilskin"]), "runes": []}
 		# Rules v2, rule 17: each descent starts on the calling's starter deck; curses and afflictions carried home stay
 		var carried: Array = h.deck.filter(func(c): return Data.CARDS.get(c, {}).get("rarity", "") in ["Curse", "Affliction", "A"])
-		h.deck = Data.HEROES[h.key].deck.duplicate() + carried
+		h.deck = StarterDecks.cards_for(h) + carried   # the standard starter, or the path deck the hero brings (2026-12-08)
 		h.hp = max_hp(h)
 		r.heroes.append(h)
 	_gen_map()

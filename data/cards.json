@@ -21947,6 +21947,57 @@
 "note": "Sharp watchful eyes under the ragged hood fix on a foe.",
 "arch": "core"
 },
+"black_crape": {
+"name": "Black Crape",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "doom"
+},
+{
+"t": "status",
+"n": 1,
+"s": "hex"
+}
+],
+"text": "Apply 2 Doom and 1 Hex.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"hit": [
+1,
+2,
+3,
+4
+],
+"art": "knell",
+"arch": "doomsayer",
+"up": {
+"text": "Apply 3 Doom and 1 Hex.",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "doom"
+},
+{
+"t": "status",
+"n": 1,
+"s": "hex"
+}
+]
+},
+"flavour": "Hung on the door before the death, not after.",
+"note": "Shares the Knell art until its own is drawn: black mourning crape tied to a door knocker."
+},
 "graveyard_dirt": {
 "name": "Graveyard Dirt",
 "cost": 1,
@@ -26773,6 +26824,47 @@
 "flavour": "Not yet.",
 "note": "The Oracle raises one palm; a foe's swing hangs in the air.",
 "arch": "chronomancer"
+},
+"or_hold_the_hour": {
+"name": "Hold the Hour",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [
+{
+"t": "delay"
+}
+],
+"text": "Delay the target.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"hit": [
+1,
+2,
+3,
+4
+],
+"art": "or_stall",
+"arch": "chronomancer",
+"up": {
+"text": "Delay the target. Gain 3 Block.",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "block",
+"n": 3
+}
+]
+},
+"flavour": "The hand on the dial does not move. Neither does the foe.",
+"note": "Shares the Stall art until its own is drawn: a hand pinning the hand of a clock."
 },
 "or_drawn_veil": {
 "name": "Drawn Veil",

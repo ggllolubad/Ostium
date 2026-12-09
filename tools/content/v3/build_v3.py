@@ -239,6 +239,8 @@ for cid, c in dsl.CARDS.items():
 WANT = {"S": 5, "C": 24, "U": 20, "R": 12, "X": 18, "L": 6}
 for h, H in heroes.items():
     cards = {cid: c for cid, c in dsl.CARDS.items() if c["cls"] == h}
+    # starting-deck cards (2026-12-08, tools/content/starter_decks.py) are S cards outside the standard five
+    cards = {cid: c for cid, c in cards.items() if not (c["rarity"] == "S" and cid in ("or_hold_the_hour", "black_crape"))}
     subs = H.get("subclasses", {})
     for r, n in WANT.items():
         got = sum(1 for c in cards.values() if c["rarity"] == r)

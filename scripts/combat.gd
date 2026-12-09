@@ -679,6 +679,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	if a.get("source", "") == "belt":
 		h.flask_round = true
 		s.flasks_used = int(s.get("flasks_used", 0)) + 1
+		tally(s, "flasks")   # starting-deck task (Apothecary)
 		s.belt_used.append(a.card)
 		var fi: int = s.get("fresh_on_belt", []).find(a.card)
 		if fi >= 0:
@@ -891,6 +892,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		e.turned = -1
 		if not v.is_empty() and not v.dead and intent.kind == "attack":
 			targets = [v]
+			tally(s, "turned")   # starting-deck task: a foe's attack turned on its own
 	var tids := []
 	for tt in targets:
 		tids.append(tt.id)
@@ -1434,6 +1436,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_ev(s, {"t": "status", "unit": best.id, "text": "Guarded"})
 		"prime":
 			s.prime += n
+			if actor.side == "hero":
+				tally(s, "prime", n)
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Prime +%d" % n})
 			_log(s, "%s primes the next action (+%d)." % [actor.name, n])
 		"bash_stun":
@@ -1460,6 +1464,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				var room: int = max(0, int(actor.hp) - 1)
 				if room > 0:
 					_hurt(s, null, actor, min(n, room), {"pure": true})
+					tally(s, "self_hp", min(n, room))   # starting-deck task: HP paid to your own cards
 				ctx["lost"] = int(ctx.get("lost", 0)) + min(n, room)   # what the card really cost: later effects can read "lost"
 			else:
 				_hurt(s, null, actor, n, {"pure": true})
@@ -1535,6 +1540,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			if amount > 0:
 				t.elements[fx.e] += amount
 				t.fresh[fx.e] = true
+				if actor.side == "hero":
+					tally(s, "convert")   # starting-deck task: one course turned into another
 				_ev(s, {"t": "element", "unit": t.id, "e": fx.e, "n": amount})
 		"cleanse":
 			var left: int = max(1, n)
@@ -1593,6 +1600,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_log(s, "%s is executed." % t.name)
 				_kill(s, t)
 				ctx.killed = true
+				if actor.side == "hero":
+					tally(s, "execute")   # starting-deck task
 				_rite_fire(s, "execute", {})
 		"delay":
 			_delay(s, t)
@@ -1617,6 +1626,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_gain_block(s, actor, amount)
 		"omen":
 			actor.omen = actor.get("omen", 0) + n
+			if actor.side == "hero":
+				tally(s, "omen", n)
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Omen +%d" % n})
 		"cap":
 			actor.st.cap = actor.st.get("cap", 0) + n
@@ -1664,6 +1675,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				took += amt
 				_hold(s, actor, el, amt)
 			ctx.consumed += took
+			if t.side == "hero" and took > 0:
+				tally(s, "taken_heroes", took)   # starting-deck task: stacks taken off the company
 		"give":
 			# move held stacks onto the target, Stable unless the card says Volatile
 			var els: Array = Data.ELEMENTS if fx.get("e", "") == "all" else [fx.get("e", "") if fx.get("e", "") not in ["", "largest"] else _largest(actor, true)]
@@ -1676,6 +1689,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				gave += amt
 				_apply_element(s, actor, t, el, amt, fx.get("attr", "stable"))
 			ctx.consumed += gave
+			if t.side == "enemy" and gave > 0:
+				tally(s, "given", gave)   # starting-deck task: stacks given to foes
 		"even":
 			# even out held stacks across the courses held (The Weighing)
 			var kinds := []
@@ -1768,6 +1783,7 @@ static func _delay(s: Dictionary, t: Dictionary) -> void:
 		return
 	s.lockdown_used[t.id] = true
 	t.delayed_round = s.round
+	tally(s, "delay")   # starting-deck task (only heroes Delay foes)
 	var q: Array = s.enemy_queue
 	if q.has(t.id):
 		if t.get("postponed_last", false):
@@ -1918,6 +1934,8 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			u.hp = 0
 			u.deaths_door = true
 			u.was_dd = true
+			if u.side == "hero":
+				tally(s, "deaths_door_" + String(u.get("key", "")))   # starting-deck task (Last Bastion)
 			u.stress = min(200, u.stress + 10)
 			_ev(s, {"t": "dd", "unit": u.id})
 			_log(s, "%s is at Death's Door!" % u.name)
@@ -2128,6 +2146,9 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 			return
 	t.elements[e] += n
 	t.fresh[e] = true
+	if t.side == "enemy" and src.get("side", "") == "hero" and not t.get("rainbow", false) and elements_on(t) >= 6:
+		t.rainbow = true
+		tally(s, "spectrum6")   # starting-deck task: a foe bearing all six courses
 	# a Volatile stack that met nothing to react with settles like any other: every stack on a unit sits Stable
 	_ev(s, {"t": "element", "unit": t.id, "e": e, "n": n, "vol": attr == "volatile"})
 	_log(s, "%s gains %d %s." % [t.name, n, Data.ELEMENT_STATUS[e]])
@@ -2139,7 +2160,10 @@ const HOLD_CAP := 6
 
 static func _hold(s: Dictionary, v: Dictionary, e: String, n: int) -> void:
 	var before: int = v.held[e]
+	var was_whole := Data.ELEMENTS.all(func(x): return int(v.held[x]) > 0)
 	v.held[e] = min(HOLD_CAP, before + n)
+	if not was_whole and Data.ELEMENTS.all(func(x): return int(v.held[x]) > 0):
+		tally(s, "whole")   # starting-deck task: the Vessel becomes Whole
 	v.held_fresh = v.get("held_fresh", {})
 	v.held_fresh[e] = true
 	_ev(s, {"t": "element", "unit": v.id, "e": e, "n": v.held[e] - before})

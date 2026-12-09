@@ -1687,7 +1687,33 @@ func _codex_chronicle() -> void:
 		y += 52
 
 # ================================================================== Chapter House: the charter
+var chapter_tab := "charter"
+var deck_cls := ""
+
+## Two tabs beside the book, as the Codex has: the charter (works, callings and vows) and the starting decks.
+func _chapter_tabs() -> void:
+	var tb: Array = L.get("tabs", [1360, 170, 140, 640])
+	var tabs := [["charter", "The Charter"], ["decks", "Starting Decks"]]
+	for i in tabs.size():
+		var t: Array = tabs[i]
+		var b := TextureButton.new()
+		b.texture_normal = load(UI + ("tab_sel" if chapter_tab == t[0] else "tab") + ".png")
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_SCALE
+		b.position = Vector2(tb[0] - 30, tb[1] + i * 70)
+		b.size = Vector2(170, 62)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var key: String = t[0]
+		b.pressed.connect(func(): chapter_tab = key; page = 0; sel = {}; refresh())
+		body.add_child(b)
+		var l := _lbl(t[1], Vector2(6, 0), Vector2(150, 58), 17, UiStyle.font_sc, Color("f4e4c4"), HORIZONTAL_ALIGNMENT_CENTER, b)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
 func _build_chapter() -> void:
+	_chapter_tabs()
+	if chapter_tab == "decks":
+		_chapter_decks()
+		return
 	var lp: Array = L.left
 	var rp: Array = L.right
 	_head("Works and Callings", Vector2(lp[0], lp[1] - 10), lp[2], RUBRIC, 30)
@@ -1739,3 +1765,79 @@ func _build_chapter() -> void:
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
 		y += 37
 
+## Starting decks (Cole, 2026-12-08): a deck for each path. The left page lists them by calling with how far each
+## one's task has come; the right page shows the chosen deck's ten cards, its task, and Aldric's seal to buy it once
+## the task is done (StarterDecks). Bought decks are chosen per hero on the Prepare screen.
+func _chapter_decks() -> void:
+	var lp: Array = L.left
+	var rp: Array = L.right
+	_head("Starting Decks", Vector2(lp[0], lp[1] - 10), lp[2], RUBRIC, 30)
+	var ids := []
+	for k in Data.CLASS_ORDER:
+		if deck_cls == "" or deck_cls == k:
+			ids += StarterDecks.for_calling(k)
+	var have := ids.filter(func(id): return StarterDecks.owned(id)).size()
+	_lbl("%d of %d in the charter" % [have, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var opts := [""] + Data.CLASS_ORDER.filter(func(k): return not StarterDecks.for_calling(k).is_empty())
+	var per_row := 4
+	var bw: float = lp[2] / float(per_row)
+	for i in opts.size():
+		var key: String = opts[i]
+		var nm: String = "All" if key == "" else String(Data.HEROES[key].name).trim_prefix("The ")
+		var b := _btn(nm, Vector2(lp[0] + (i % per_row) * bw, lp[1] + 50 + (i / per_row) * 34), Vector2(bw - 6, 30), func(): deck_cls = key; page = 0; sel = {}; refresh(), deck_cls != key, "", 14)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var lp2: Array = [lp[0], lp[1] + 72, lp[2], lp[3]]
+	_list_page(lp2, ids, func(id):
+		var d := StarterDecks.deck(id)
+		var t := StarterDecks.task(id)
+		var right := "in the charter" if StarterDecks.owned(id) else ("%d ostia" % int(d.cost) if StarterDecks.task_done(id) else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)])
+		var who: String = String(Data.HEROES[d.cls].name).trim_prefix("The ")
+		return ["%s · %s" % [who, StarterDecks.name_of(id)], INK if StarterDecks.owned(id) or StarterDecks.task_done(id) else BROWN, right],
+		func(id): sel = {"kind": "deck", "id": id}; refresh(), func(id): return sel.get("id", "") == id, 11)
+	if sel.get("kind", "") != "deck":
+		_lbl("Each path has its own way into the deep. Earn a deck by the deed written against it, then have Aldric sign it into the charter. Choose a deck.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 110), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		return
+	var id: String = sel.id
+	var d := StarterDecks.deck(id)
+	var t := StarterDecks.task(id)
+	var owned := StarterDecks.owned(id)
+	var done := StarterDecks.task_done(id)
+	_head(StarterDecks.name_of(id), Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
+	_lbl("%s · starting deck of ten" % Data.HEROES[d.cls].name, Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	# the deck's cards, one of each with its count, in two rows
+	var uniq := []
+	var count := {}
+	for c in d.cards:
+		if not count.has(c):
+			uniq.append(c)
+			count[c] = 0
+		count[c] += 1
+	var per := int(ceil(uniq.size() / 2.0))
+	var gap := 10.0
+	var k: float = min(0.62, (rp[2] - gap * (per - 1)) / (per * UiCard.W))
+	for i in uniq.size():
+		var row := i / per
+		var col := i % per
+		var in_row: int = per if row == 0 else uniq.size() - per
+		var x0: float = rp[0] + (rp[2] - (in_row * UiCard.W * k + (in_row - 1) * gap)) / 2.0
+		var cv := UiCard.new()
+		cv.setup(self, -1, -1, String(uniq[i]))
+		cv.scale = Vector2(k, k)
+		cv.position = Vector2(x0 + col * (UiCard.W * k + gap), rp[1] + 92 + row * (UiCard.H * k + 28))
+		cv.tooltip_text = "%s%s" % [("%d copies. " % count[uniq[i]]) if count[uniq[i]] > 1 else "", Data.CARDS[uniq[i]].text]
+		body.add_child(cv)
+		if int(count[uniq[i]]) > 1:   # copies: the count in rubric just above the card's corner
+			_lbl("\u00d7%d" % count[uniq[i]], cv.position + Vector2(UiCard.W * k - 44, -24), Vector2(44, 22), 19, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+	var ty: float = rp[1] + 92 + 2 * (UiCard.H * k + 28) - 10
+	_rich("[center]%s[/center]" % String(t.get("text", "")), Vector2(rp[0] + 20, ty), Vector2(rp[2] - 40, 30), 19)
+	var p: int = min(Unlocks.progress(t), int(t.need))
+	var line := "In the charter: any %s may bring it, chosen on the Prepare screen." % String(Data.HEROES[d.cls].name).trim_prefix("The ") if owned else \
+		("Earned. Aldric will sign it in for %d ostia." % int(d.cost) if done else ("Done once: not yet." if int(t.need) == 1 else "%d of %d · %d to go" % [p, int(t.need), int(t.need) - p]))
+	_lbl(line, Vector2(rp[0] + 20, ty + 34), Vector2(rp[2] - 40, 26), 16, UiStyle.font_sc, INK if owned else RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	if not owned and done:
+		_seal(Vector2(rp[0] + rp[2] / 2.0, ty + 104), str(int(d.cost)), func(): _buy_deck(id),
+			int(Run.meta.ostia) >= int(d.cost), "Have Aldric sign it into the charter for %d ostia." % int(d.cost), 60)
+
+func _buy_deck(id: String) -> void:
+	var why := StarterDecks.buy(id)
+	act(why if why != "" else "Aldric signs the %s deck into the charter." % StarterDecks.name_of(id))

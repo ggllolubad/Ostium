@@ -1,0 +1,488 @@
+{
+ "_doc": "Alternate starting decks, one per path. Written by tools/content/starter_decks.py; edit that, not this.",
+ "decks": {
+  "duelist:bladedancer": {
+   "cls": "duelist",
+   "path": "bladedancer",
+   "cards": [
+    "du_first_touch",
+    "du_first_touch",
+    "du_two_step",
+    "du_two_step",
+    "du_light_feet",
+    "du_light_feet",
+    "du_turn_of_the_wrist",
+    "du_parry",
+    "du_close_the_measure",
+    "du_close_the_measure"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "buff_momentum",
+    "kind": "tally",
+    "need": 150,
+    "text": "Gain 150 Momentum"
+   }
+  },
+  "duelist:executioner": {
+   "cls": "duelist",
+   "path": "executioner",
+   "cards": [
+    "du_sighting_cut",
+    "du_sighting_cut",
+    "du_parry",
+    "du_parry",
+    "du_lunge",
+    "du_haul_forward",
+    "du_pronounce_sentence",
+    "du_weigh_the_wound",
+    "du_heading_stroke",
+    "du_close_the_measure"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "execute",
+    "kind": "tally",
+    "need": 15,
+    "text": "Execute 15 foes"
+   }
+  },
+  "duelist:bloodletter": {
+   "cls": "duelist",
+   "path": "bloodletter",
+   "cards": [
+    "du_lancet",
+    "du_letting_cut",
+    "du_cupping_glass",
+    "du_parry",
+    "du_parry",
+    "du_lunge",
+    "du_sighting_cut",
+    "du_sighting_cut",
+    "du_first_touch",
+    "du_first_touch"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "status_bleed",
+    "kind": "tally",
+    "need": 300,
+    "text": "Inflict 300 Bleed"
+   }
+  },
+  "bulwark:ironwarden": {
+   "cls": "bulwark",
+   "path": "ironwarden",
+   "cards": [
+    "bw_brace",
+    "bw_brace",
+    "bw_hold_the_line",
+    "bw_interpose",
+    "bw_hoarfrost_blow",
+    "bw_mace_blow",
+    "bw_cold_iron",
+    "bw_cold_iron",
+    "bw_rime_coat",
+    "bw_over_the_rim"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "apply_frost",
+    "kind": "tally",
+    "need": 150,
+    "text": "Lay 150 Frost on foes"
+   }
+  },
+  "bulwark:thornguard": {
+   "cls": "bulwark",
+   "path": "thornguard",
+   "cards": [
+    "bw_brace",
+    "bw_brace",
+    "bw_hold_the_line",
+    "bw_hold_the_line",
+    "bw_interpose",
+    "bw_barbed_plate",
+    "bw_barbed_plate",
+    "bw_penitents_blow",
+    "bw_spiked_boss",
+    "bw_mace_blow"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "buff_thorns",
+    "kind": "tally",
+    "need": 250,
+    "text": "Gain 250 Thorns"
+   }
+  },
+  "bulwark:last_bastion": {
+   "cls": "bulwark",
+   "path": "last_bastion",
+   "cards": [
+    "bw_brace",
+    "bw_brace",
+    "bw_hold_the_line",
+    "bw_interpose",
+    "bw_interpose",
+    "bw_scar_tissue",
+    "bw_still_standing",
+    "bw_blood_for_iron",
+    "bw_toll_of_the_tower",
+    "bw_mace_blow"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "deaths_door_bulwark",
+    "kind": "tally",
+    "need": 10,
+    "text": "Fall to Death's Door 10 times with the Bulwark"
+   }
+  },
+  "alchemist:apothecary": {
+   "cls": "alchemist",
+   "path": "apothecary",
+   "cards": [
+    "al_clean_linen",
+    "al_clean_linen",
+    "al_decant",
+    "al_decant",
+    "al_chaser",
+    "al_waxed_apron",
+    "al_hurled_pitch",
+    "al_hurled_pitch",
+    "al_quicklime",
+    "al_field_dressing"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "flasks",
+    "kind": "tally",
+    "need": 40,
+    "text": "Use 40 flasks"
+   }
+  },
+  "alchemist:plaguewright": {
+   "cls": "alchemist",
+   "path": "plaguewright",
+   "cards": [
+    "al_plague_flask",
+    "al_plague_flask",
+    "al_black_bile",
+    "al_miasma_jar",
+    "al_sour_wick",
+    "al_fume_hood",
+    "al_clean_linen",
+    "al_clean_linen",
+    "al_decant",
+    "al_hurled_pitch"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "apply_toxin",
+    "kind": "tally",
+    "need": 300,
+    "text": "Lay 300 Toxin on foes"
+   }
+  },
+  "alchemist:transmuter": {
+   "cls": "alchemist",
+   "path": "transmuter",
+   "cards": [
+    "al_brine_splash",
+    "al_brine_splash",
+    "al_quicklime",
+    "al_quicklime",
+    "al_greek_fire",
+    "al_base_to_gold",
+    "al_salt_spray",
+    "al_reagent",
+    "al_clean_linen",
+    "al_waxed_apron"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "convert",
+    "kind": "tally",
+    "need": 25,
+    "text": "Turn one course into another 25 times"
+   }
+  },
+  "elementalist:accumulator": {
+   "cls": "elementalist",
+   "path": "accumulator",
+   "cards": [
+    "el_ink_bolt",
+    "el_ink_bolt",
+    "el_ward_sigil",
+    "el_ward_sigil",
+    "el_wet_the_nib",
+    "el_lay_the_ground",
+    "el_sigil_flick",
+    "el_steep",
+    "el_hold_the_breath",
+    "el_seal_the_jar"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "buff_focus",
+    "kind": "tally",
+    "need": 150,
+    "text": "Gain 150 Focus"
+   }
+  },
+  "elementalist:catalyst": {
+   "cls": "elementalist",
+   "path": "catalyst",
+   "cards": [
+    "el_sigil_flick",
+    "el_sigil_flick",
+    "el_strike_across",
+    "el_strike_across",
+    "el_ward_sigil",
+    "el_ward_sigil",
+    "el_spark",
+    "el_twin_sigil",
+    "el_reaction_shield",
+    "el_flung_ink"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "conj",
+    "kind": "tally",
+    "need": 120,
+    "text": "Set off 120 Conjunctions"
+   }
+  },
+  "elementalist:prismatic": {
+   "cls": "elementalist",
+   "path": "prismatic",
+   "cards": [
+    "el_ink_bolt",
+    "el_ink_bolt",
+    "el_ward_sigil",
+    "el_ward_sigil",
+    "el_sigil_flick",
+    "el_spectrum_bolt",
+    "el_second_ink",
+    "el_split_nib",
+    "el_count_the_colours",
+    "el_strike_across"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "spectrum6",
+    "kind": "tally",
+    "need": 3,
+    "text": "Leave a foe bearing all six courses, 3 times"
+   }
+  },
+  "hexweaver:pactbound": {
+   "cls": "hexweaver",
+   "path": "pactbound",
+   "cards": [
+    "blood_price",
+    "blood_price",
+    "knotted_cord",
+    "knotted_cord",
+    "pin_the_poppet",
+    "evil_eye",
+    "spite",
+    "martyrs_pin",
+    "drain",
+    "tithe_of_blood"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "self_hp",
+    "kind": "tally",
+    "need": 150,
+    "text": "Lose 150 HP to your own cards"
+   }
+  },
+  "hexweaver:doomsayer": {
+   "cls": "hexweaver",
+   "path": "doomsayer",
+   "cards": [
+    "evil_eye",
+    "evil_eye",
+    "knotted_cord",
+    "knotted_cord",
+    "pin_the_poppet",
+    "graveyard_dirt",
+    "handbell",
+    "knell",
+    "hasten_the_end",
+    "black_crape"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "status_doom",
+    "kind": "tally",
+    "need": 200,
+    "text": "Lay 200 Doom on foes"
+   }
+  },
+  "hexweaver:mirrorhex": {
+   "cls": "hexweaver",
+   "path": "mirrorhex",
+   "cards": [
+    "knotted_cord",
+    "knotted_cord",
+    "pin_the_poppet",
+    "pin_the_poppet",
+    "evil_eye",
+    "mirror_mirror",
+    "silver_lie",
+    "echoing_hex",
+    "mirror_shard",
+    "cracked_glass"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "turned",
+    "kind": "tally",
+    "need": 20,
+    "text": "Turn 20 foes' attacks onto their own"
+   }
+  },
+  "oracle:augur": {
+   "cls": "oracle",
+   "path": "augur",
+   "cards": [
+    "or_drawn_veil",
+    "or_drawn_veil",
+    "or_foretelling",
+    "or_void_glimpse",
+    "or_void_glimpse",
+    "or_ill_omen",
+    "or_knucklebones",
+    "or_omen_bolt",
+    "or_forewarn",
+    "or_time_shear"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "omen",
+    "kind": "tally",
+    "need": 100,
+    "text": "Gain 100 Omen"
+   }
+  },
+  "oracle:chronomancer": {
+   "cls": "oracle",
+   "path": "chronomancer",
+   "cards": [
+    "or_drawn_veil",
+    "or_drawn_veil",
+    "or_foretelling",
+    "or_stall",
+    "or_hold_the_hour",
+    "or_late_blow",
+    "or_stutter",
+    "or_hourglass",
+    "or_void_glimpse",
+    "or_time_shear"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "delay",
+    "kind": "tally",
+    "need": 60,
+    "text": "Delay 60 foes"
+   }
+  },
+  "oracle:fatebinder": {
+   "cls": "oracle",
+   "path": "fatebinder",
+   "cards": [
+    "or_drawn_veil",
+    "or_drawn_veil",
+    "or_foretelling",
+    "or_foretelling",
+    "or_knot",
+    "or_red_letter",
+    "or_bind_fate",
+    "or_woven_shield",
+    "or_void_glimpse",
+    "or_time_shear"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "prime",
+    "kind": "tally",
+    "need": 400,
+    "text": "Prime 400 damage"
+   }
+  },
+  "vessel:hearth": {
+   "cls": "vessel",
+   "path": "hearth",
+   "cards": [
+    "ve_bear_it",
+    "ve_bear_it",
+    "ve_take_into_me",
+    "ve_take_into_me",
+    "ve_open_hand",
+    "ve_lift",
+    "ve_warm_hands",
+    "ve_stand_near",
+    "ve_weight_of_it",
+    "ve_come_to_me"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "taken_heroes",
+    "kind": "tally",
+    "need": 200,
+    "text": "Take 200 course stacks off your company"
+   }
+  },
+  "vessel:mouth": {
+   "cls": "vessel",
+   "path": "mouth",
+   "cards": [
+    "ve_give_back",
+    "ve_give_back",
+    "ve_open_hand",
+    "ve_open_hand",
+    "ve_bear_it",
+    "ve_take_into_me",
+    "ve_spit",
+    "ve_retch",
+    "ve_swallow",
+    "ve_second_mouthful"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "given",
+    "kind": "tally",
+    "need": 200,
+    "text": "Give 200 course stacks to foes"
+   }
+  },
+  "vessel:whole": {
+   "cls": "vessel",
+   "path": "whole",
+   "cards": [
+    "ve_six_breaths",
+    "ve_six_breaths",
+    "ve_open_hand",
+    "ve_open_hand",
+    "ve_bear_it",
+    "ve_bear_it",
+    "ve_rule_line",
+    "ve_ink_band",
+    "ve_nimbus",
+    "ve_balance_the_scale"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "whole",
+    "kind": "tally",
+    "need": 15,
+    "text": "Become Whole 15 times"
+   }
+  }
+ }
+}

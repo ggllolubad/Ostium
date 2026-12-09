@@ -57,6 +57,7 @@ Finished records wait in `playdata/outbox/` in the save folder and are POSTed to
 cd tools/content
 python3 build.py        # cards, heroes, enemies, encounters, worlds, story
 python3 run_content.py  # run.json (gear, relics, events, talents ...)
+python3 starter_decks.py  # starter_decks.json (a starting deck per path, its task and price)
 ```
 
 The outputs are checked in. Running these on `main` reproduces the committed `data/*.json` exactly.

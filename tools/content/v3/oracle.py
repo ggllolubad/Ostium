@@ -45,6 +45,11 @@ card("or_stall", "Stall", 2, "S", "enemy", [DELAY(), D(4)], "Delay the target. D
      flavour="Not yet.",
      note="The Oracle raises one palm; a foe's swing hangs in the air.",
      arch=CH, up={"text": "Delay the target. Deal 6.", "fx": [DELAY(), D(6)]})
+# starting-deck card (2026-12-08): the Chronomancer deck's plain Delay (tools/content/starter_decks.py); in no reward pool
+card("or_hold_the_hour", "Hold the Hour", 1, "S", "enemy", [DELAY()], "Delay the target.", cat=V, art="or_stall",
+     flavour="The hand on the dial does not move. Neither does the foe.",
+     note="Shares the Stall art until its own is drawn: a hand pinning the hand of a clock.",
+     arch=CH, up={"text": "Delay the target. Gain 3 Block.", "fx": [DELAY(), B(3)]})
 card("or_drawn_veil", "Drawn Veil", 1, "S", "ally", [B(5), W(1)], "A hero gains 5 Block and 1 Ward.", cat=V,
      flavour="The linen over my eyes keeps out more than light.",
      note="A fold of violet-black robe drawn across an ally like a curtain.",

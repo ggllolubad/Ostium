@@ -27,6 +27,7 @@ var BUILDS = {
 var level_name = "look"
 var plan_of = {}   # hero key index -> build name
 var attune_of = {}   # hero index -> element index it starts attuned to
+var deck_of = {}     # hero index -> starting deck id ("duelist@bladedancer" in party=; 2026-12-08)
 var foe_mult = 1.0
 var foe_might = 0
 var foe_dmg = 1.0
@@ -55,6 +56,10 @@ func _init() -> void:
 	var party: Array = arg("party", "bulwark,duelist,elementalist").split(",")
 	# "elementalist:frost" sets the course a hero starts the descent attuned to (the world sweep, 2026-12-02)
 	for i in party.size():
+		if String(party[i]).contains("@"):   # a path starting deck: duelist@bladedancer (data/starter_decks.json)
+			var p2 := String(party[i]).get_slice("@", 1)
+			party[i] = String(party[i]).get_slice("@", 0)
+			deck_of[i] = "%s:%s" % [String(party[i]).get_slice(":", 0), p2]
 		if String(party[i]).contains(":"):
 			attune_of[i] = Data.ELEMENTS.find(String(party[i]).get_slice(":", 1))
 			party[i] = String(party[i]).get_slice(":", 0)
@@ -148,6 +153,13 @@ func make_company(party: Array, door: int, seed: int) -> void:
 		var subs: Array = Data.HEROES[key].subclasses.keys()
 		if h.level >= 4:
 			h.subclass = subs[seed % subs.size()]
+		if deck_of.has(m.roster.size()):
+			h.start_deck = deck_of[m.roster.size()]
+			if not m.has("decks_owned"):
+				m.decks_owned = []
+			m.decks_owned.append(h.start_deck)
+			if h.level >= 4:
+				h.subclass = String(h.start_deck).get_slice(":", 1)   # a hero who brought a path's deck walks that path
 		if plan_of.has(m.roster.size()):
 			h.build = plan_of[m.roster.size()]
 			if h.level >= 4:
@@ -269,11 +281,14 @@ func choose_node(nx: Array) -> String:
 	hpf /= max(1, Run.living().size())
 	var best = ""
 	var best_v = -999.0
+	var back: Array = Run.back_nodes()
 	for id in nx:
 		var t: String = Run.node(id).type
 		var v: float = {"combat": 3.0, "elite": 4.0 if hpf > 0.75 else -3.0, "camp": 6.0 if hpf < 0.6 else 1.0, "event": 2.0,
 			"merchant": 2.0, "shrine": 1.5, "hidden": 2.5, "waypoint": 5.0, "boss": 9.0}.get(t, 0.0)
 		v += float(hash(id + str(Run.r.seed)) % 100) / 1000.0
+		if back.has(id):
+			v -= 20.0   # walking back (2026-12-08 map change) only when nothing lies ahead; the bot pressed on before
 		if v > best_v:
 			best_v = v
 			best = id
@@ -437,7 +452,7 @@ func take_rewards() -> void:
 					h.deck.append(pick)
 					stats["legendaries"] = stats.get("legendaries", 0) + 1
 			"subclass":
-				h.subclass = Data.HEROES[h.key].subclasses.keys()[int(Run.r.seed) % 3]
+				h.subclass = String(h.start_deck).get_slice(":", 1) if String(h.get("start_deck", "")) != "" else Data.HEROES[h.key].subclasses.keys()[int(Run.r.seed) % 3]
 				if h.get("build", "") != "":
 					h.subclass = BUILDS[h.build].sub
 			"talent":

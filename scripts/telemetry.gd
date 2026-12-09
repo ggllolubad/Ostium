@@ -174,7 +174,8 @@ static func run_start() -> void:
 		_to_outbox(old)
 	var heroes := []
 	for h in Run.r.get("heroes", []):
-		heroes.append({"key": String(h.key), "sub": String(h.get("subclass", "")), "level": int(h.get("level", 1))})
+		heroes.append({"key": String(h.key), "sub": String(h.get("subclass", "")), "level": int(h.get("level", 1)),
+			"deck": String(h.get("start_deck", "")) if StarterDecks.owned(String(h.get("start_deck", ""))) else ""})
 	cur = _stamp()
 	cur.merge({"kind": "descent", "seed": int(Run.r.get("seed", 0)), "started": _now(), "world": String(Run.r.get("world", "")),
 		"shape": String(Run.r.get("shape", "")), "threat": int(Run.r.get("threat", 0)), "vows": Run.r.get("asc", []).duplicate(),

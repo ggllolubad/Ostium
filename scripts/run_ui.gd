@@ -779,8 +779,11 @@ func show_prepare() -> void:
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(x, y + 190), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var rs := _lbl("walks for %s" % String(h.reason).to_lower(), Vector2(x, y + 212), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
-		rs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if StarterDecks.choices(h).size() > 1:
+			_deck_pick(h, Vector2(x, y + 212))   # the starting deck takes the line where the reason they walk sits
+		else:
+			var rs := _lbl("walks for %s" % String(h.reason).to_lower(), Vector2(x, y + 212), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
+			rs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_icon_count("s_stress", "Stress %d" % int(h.stress), Vector2(x + 30, y + 244), UiStyle.RED_D)
 		var inj: Array = h.get("injuries", [])
 		if inj.is_empty():
@@ -1004,6 +1007,58 @@ func _attune_row(h: Dictionary, pos: Vector2) -> void:
 		if may:
 			b.pressed.connect(func(): _set_attune(hid, ii))
 		screen.add_child(b)
+
+## The starting deck a hero brings (Cole, 2026-12-08): the standard starter or a path deck bought at the Chapter
+## House. One ruled line under the hero; a click moves to the next deck it owns, and the tooltip lists the ten cards.
+## Kept on the hero for the next descent; in co-op the hero's own player chooses.
+func _deck_pick(h: Dictionary, pos: Vector2) -> void:
+	var ids := StarterDecks.choices(h)
+	var now := String(h.get("start_deck", ""))
+	if not ids.has(now):
+		now = ""
+	var may := true
+	var co: Coop = main.coop
+	if co != null and co.session() and not co.is_host:
+		may = co.owner_of_hero(h) == co.my_slot
+	var b := Button.new()
+	b.text = "deck: %s  \u203a" % StarterDecks.name_of(now)
+	b.flat = true
+	b.position = pos + Vector2(21, -2)
+	b.size = Vector2(180, 26)
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_color_override("font_color", UiStyle.RED_D if now != "" else UiStyle.BROWN)
+	b.add_theme_color_override("font_hover_color", UiStyle.RED_D)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if may else Control.CURSOR_ARROW
+	var names := {}
+	var cards: Array = StarterDecks.deck(now).get("cards", Data.HEROES[h.key].deck) if now != "" else Data.HEROES[h.key].deck
+	for c in cards:
+		names[Data.CARDS[c].name] = int(names.get(Data.CARDS[c].name, 0)) + 1
+	var lines := []
+	for n in names:
+		lines.append(("%d\u00d7 %s" % [names[n], n]) if names[n] > 1 else String(n))
+	b.tooltip_text = "Starting deck: %s\n%s\n\n%s" % [StarterDecks.name_of(now), ", ".join(lines),
+		"Click for the next deck this hero may bring (%d)." % ids.size() if may else "%s chooses for this hero." % co.slot_name(co.owner_of_hero(h))]
+	var hid := int(h.id)
+	var nxt: String = ids[(ids.find(now) + 1) % ids.size()]
+	if may:
+		b.pressed.connect(func(): _set_deck(hid, nxt))
+	screen.add_child(b)
+	var rule := ColorRect.new()   # a hairline under it, so it reads as a choice and not a caption
+	rule.color = Color(UiStyle.RED_D if now != "" else UiStyle.INK, 0.35)
+	rule.position = pos + Vector2(51, 23)
+	rule.size = Vector2(120, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(rule)
+
+func _set_deck(hid: int, id: String) -> void:
+	for rh in Run.meta.roster:
+		if int(rh.id) == hid:
+			rh.start_deck = id
+	Abbey.save()
+	Sfx.play("ui.press")
+	show_prepare()
 
 func _set_attune(hid: int, el: int) -> void:
 	for rh in Run.meta.roster:
