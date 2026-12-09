@@ -136,6 +136,8 @@ const FOE_POSES = {
   chop: { lean: 16, head: 8, F: [[-120, -480], [-200, -420]], cleaver: true },
   hack: { lean: 8, head: 6, F: [[-100, -580], [-170, -520]], cleaver: true },   // the cleaver coming down from above onto a guard held high
   recoil: { lean: -18, head: -26 },
+  rebound: { lean: -16, head: -22, F: [[-110, -470], [-196, -430]], cleaver: true },   // thrown back by its own blow, the arm still out
+  reach: { lean: 4, head: 2, F: [[-110, -450], [-200, -420]] },   // an empty hand reaching out (to grab, to touch)
   doubled: { lean: 20, head: 46, squash: 0.86 },
   pulled: { lean: 28, head: 4, B: [[80, -360], [140, -290]], stagger: true },
   cower: { lean: 12, head: 20, F: [[-90, -420], [-56, -520]], B: [[70, -420], [44, -528]] },
@@ -148,8 +150,11 @@ const add2 = (a, b) => [a[0] + b[0], a[1] + b[1]], sub2 = (a, b) => [a[0] - b[0]
 function foeAt(C, pose, part, target, o = {}) { o = Object.assign({ h: 500 }, o);
   if (o.fit && o.feet != null) { const m0 = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); o.h = Math.round(o.h * (o.feet - target[1]) / -m0[part][1]); }
   const m = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); const q = m[part]; return foe(C, pose, Object.assign({}, o, { at: [target[0] - q[0], (o.feet ?? target[1] - q[1])] })); }
-function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measure = false } = {}) {
-  const Q = FOE_POSES[pose]; if (!Q) throw new Error('no foe pose ' + pose); if (h < 320 || h > 580) warn(C, `foe height ${h} outside 330..560`);
+function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measure = false, F: armF, weapon } = {}) {
+  // o.F overrides the pose's near arm ([elbow, hand] in the foe's frame); o.weapon: 'cleaver' (the pose's own), 'hammer',
+  // 'sword' or 'none'
+  const Q0 = FOE_POSES[pose];
+  const Q = Q0 && Object.assign({}, Q0, armF ? { F: armF } : {}, weapon ? { cleaver: weapon !== 'none', weapon } : {}); if (!Q) throw new Error('no foe pose ' + pose); if (h < 320 || h > 580) warn(C, `foe height ${h} outside 330..560`);
   const pal = C.pal, s = h / 600 * (back ? 0.85 : 1);
   const D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', back ? 0.4 : 0.1), hip = [0, -200], th = -Q.lean * Math.PI / 180;
   const rot = (p, t, o) => { const d = [p[0] - o[0], p[1] - o[1]]; return [o[0] + d[0] * Math.cos(t) - d[1] * Math.sin(t), o[1] + d[0] * Math.sin(t) + d[1] * Math.cos(t)]; };
@@ -166,7 +171,12 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   if (Q.B) shapes.push(capsule(T([40, -430]), T(Q.B[0]), 17, 15) + capsule(T(Q.B[0]), T(Q.B[1]), 15, 13));
   shapes.push(smooth(outline, true, 0.75));
   if (Q.F) shapes.push(capsule(T([-40, -430]), T(Q.F[0]), 17, 15) + capsule(T(Q.F[0]), T(Q.F[1]), 15, 13));
-  if (Q.cleaver) { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
+  if (Q.cleaver && Q.weapon === 'hammer') { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]], hd = [w[0] + u[0] * 96, w[1] + u[1] * 96];
+    shapes.push(poly([[w[0] - n[0] * 6, w[1] - n[1] * 6], [hd[0] - n[0] * 6, hd[1] - n[1] * 6], [hd[0] + n[0] * 6, hd[1] + n[1] * 6], [w[0] + n[0] * 6, w[1] + n[1] * 6]]));
+    shapes.push(poly([[hd[0] - n[0] * 40 - u[0] * 18, hd[1] - n[1] * 40 - u[1] * 18], [hd[0] + n[0] * 40 - u[0] * 18, hd[1] + n[1] * 40 - u[1] * 18], [hd[0] + n[0] * 40 + u[0] * 18, hd[1] + n[1] * 40 + u[1] * 18], [hd[0] - n[0] * 40 + u[0] * 18, hd[1] - n[1] * 40 + u[1] * 18]])); }
+  else if (Q.cleaver && Q.weapon === 'sword') { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
+    shapes.push(poly([[w[0] - n[0] * 22, w[1] - n[1] * 22], [w[0] + n[0] * 22, w[1] + n[1] * 22], [w[0] + n[0] * 22 + u[0] * 8, w[1] + n[1] * 22 + u[1] * 8], [w[0] + n[0] * 7 + u[0] * 8, w[1] + n[1] * 7 + u[1] * 8], [w[0] + u[0] * 190, w[1] + u[1] * 190], [w[0] - n[0] * 7 + u[0] * 8, w[1] - n[1] * 7 + u[1] * 8], [w[0] - n[0] * 22 + u[0] * 8, w[1] - n[1] * 22 + u[1] * 8]])); }
+  else if (Q.cleaver) { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
     shapes.push(poly([[w[0] - n[0] * 7, w[1] - n[1] * 7], [w[0] + u[0] * 100 - n[0] * 7, w[1] + u[1] * 100 - n[1] * 7], [w[0] + u[0] * 112 + n[0] * 44, w[1] + u[1] * 112 + n[1] * 44], [w[0] + u[0] * 34 + n[0] * 40, w[1] + u[1] * 34 + n[1] * 40], [w[0] + n[0] * 8, w[1] + n[1] * 8]])); }
   const rimOp = back ? 0.3 : 0.6, eyeOp = back ? 0.6 : 0.95, er = pose === 'cower' || pose === 'fallen' ? 0.55 : 1;
   if (!measure) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${f(flip ? -s : s)},${f(s)})`, C2 => {
@@ -177,7 +187,7 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   });
   const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
   if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
-  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
+  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), Q.weapon === 'sword' ? 190 : Q.weapon === 'hammer' ? 96 : 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
 }
 
 // ---- objects (rule 5): the game's model, cut out; and its verbs

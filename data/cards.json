@@ -40524,7 +40524,7 @@
 4
 ],
 "cat": "physical",
-"art": "al_the_physick_garden",
+"art": "al_leech_book",
 "flavour": "A cure for every week of the year, and a leech for most of them.",
 "note": "The Apothecary reads aloud from a fat herbal by the camp lamp; a jar of leeches sits open at her elbow.",
 "up": {
@@ -40588,7 +40588,7 @@
 4
 ],
 "cat": "toxin",
-"art": "al_marsh_lights",
+"art": "al_plague_pyre",
 "flavour": "Burn the sick, the old rule says. The Plaguewright lets the sick do the burning.",
 "note": "Fumes rise green off the foes' line and catch alight in little blue tongues where the sickness is thickest.",
 "up": {
@@ -40676,7 +40676,7 @@
 4
 ],
 "cat": "fire",
-"art": "al_athanor",
+"art": "al_chymical_wedding",
 "flavour": "The red king weds the white queen, and every guest goes home burned and soaked.",
 "note": "Two great flasks, one red and one clear, pour together over the foes' line; steam and flame rise where they meet.",
 "up": {
@@ -40751,7 +40751,7 @@
 4
 ],
 "cat": "physical",
-"art": "bw_weight_of_the_door",
+"art": "bw_the_anvil",
 "flavour": "Strike it all you like. The anvil does not move, and every blow comes back.",
 "note": "The Ironwarden sets his shield on the ground like an anvil; a foe's hammer rings off it and the shock runs back up the haft.",
 "up": {
@@ -40822,7 +40822,7 @@
 4
 ],
 "cat": "physical",
-"art": "bw_aegis_of_the_door",
+"art": "bw_sanctuary",
 "flavour": "Behind him is holy ground. Nothing that means them harm gets past the door.",
 "note": "The Last Bastion stands in a church doorway, arms spread across it; the company shelters in the nave behind him.",
 "up": {
@@ -40891,7 +40891,7 @@
 4
 ],
 "cat": "frost",
-"art": "bw_rime_coat",
+"art": "bw_rime_briar",
 "flavour": "Frost on the thorn makes the barb sharper. Ask any shepherd.",
 "note": "The Thornguard's mail is grown over with briars rimed white; a frosted foe that struck him reels back, torn twice over.",
 "up": {
@@ -40947,7 +40947,7 @@
 4
 ],
 "cat": "physical",
-"art": "du_ride_the_lightning",
+"art": "du_st_elmos_fire",
 "flavour": "Sailors call it a blessing. The foes call it something else.",
 "note": "Blue fire crawls along the Bladedancer's blade and leaps to each foe she touches; her eyes catch the same light.",
 "up": {
@@ -41010,7 +41010,7 @@
 4
 ],
 "cat": "physical",
-"art": "du_answering_steel",
+"art": "du_blood_for_blood",
 "flavour": "Every cut she takes, she gives back opened.",
 "note": "The Bloodletter turns a blow on her blade's edge and lets the foe's own swing draw the steel across its wrist.",
 "up": {
@@ -41075,7 +41075,7 @@
 3
 ],
 "cat": "physical",
-"art": "du_weigh_the_wound",
+"art": "du_found_wanting",
 "flavour": "Weighed in the balance. The balance is a blade.",
 "note": "The hooded Executioner holds up a small brass scale toward a wounded foe; in one pan, a drop of its blood outweighs the other, and his blade is already drawn.",
 "up": {
@@ -41123,7 +41123,7 @@
 4
 ],
 "cat": "attuned",
-"art": "el_second_ink",
+"art": "el_bottomless_inkwell",
 "flavour": "Dip the pen once. Write until the fight ends.",
 "note": "The Accumulator's inkwell brims and never empties; ink runs down its sides and creeps across the floor toward the foes.",
 "up": {
@@ -41171,7 +41171,7 @@
 4
 ],
 "cat": "attuned",
-"art": "el_backdraft",
+"art": "el_grand_conjunction",
 "flavour": "Once in a lifetime the planets line up. The Catalyst lines them up every round.",
 "note": "Six inks wheel in the air above the foes like planets in an orrery; where two cross, the whole sky flashes.",
 "up": {
@@ -41226,7 +41226,7 @@
 4
 ],
 "cat": "attuned",
-"art": "el_full_ring",
+"art": "el_painted_sky",
 "flavour": "Every colour the world has, poured from one sky onto one field.",
 "note": "The Prismatic raises both hands and the sky above the field breaks into bands of colour that rain down on the foes.",
 "up": {
@@ -41282,7 +41282,7 @@
 4
 ],
 "cat": "toxin",
-"art": "rotting_word",
+"art": "charnel_house",
 "flavour": "The sick go in at the front. The bones come out at the back.",
 "note": "Behind the foes stands a bone-house, its door open; the sickness on them draws them toward it a step at a time.",
 "up": {
@@ -41374,7 +41374,7 @@
 4
 ],
 "cat": "void",
-"art": "martyrs_pin",
+"art": "hags_bargain",
 "flavour": "A drop for every curse. She has plenty of both.",
 "note": "The Pactbound presses her cut palm to a hag-stone; every foe in the line flinches as if the blood were theirs.",
 "up": {
@@ -41450,7 +41450,7 @@
 4
 ],
 "cat": "void",
-"art": "mirror_shard",
+"art": "briar_mirror",
 "flavour": "Strike them and you strike the glass. The glass has thorns in its frame.",
 "note": "The Mirrorhex stands forward, a hand mirror framed in briars held up before her; a foe's blow lands on the glass and the briars close on its arm.",
 "up": {
@@ -41521,7 +41521,7 @@
 4
 ],
 "cat": "void",
-"art": "or_void_lance",
+"art": "or_hollow_hour",
 "flavour": "An hour taken out of the day leaves a hole. Something has to fill it.",
 "note": "A great hourglass hangs empty over the foes; where its sand should be, darkness pours down onto the ones held still.",
 "up": {
@@ -41592,7 +41592,7 @@
 4
 ],
 "cat": "void",
-"art": "or_quiet_hour",
+"art": "or_watch_fire",
 "flavour": "Someone must keep watch. The Augur has never needed sleep.",
 "note": "The Augur sits by a small fire at the camp's edge, staring into the dark; the company sleeps easy around it.",
 "up": {
@@ -41656,7 +41656,7 @@
 4
 ],
 "cat": "void",
-"art": "or_red_letter",
+"art": "or_measured_thread",
 "flavour": "She measures it out a span at a time. Nobody gets more than they are due.",
 "note": "The Fatebinder draws a red thread from a spindle and measures it against each companion in turn, arm's length by arm's length.",
 "up": {
@@ -41712,7 +41712,7 @@
 4
 ],
 "cat": "physical",
-"art": "ve_hearth_kept",
+"art": "ve_common_table",
 "flavour": "Sit, eat. Whatever you brought in with you, leave it with me.",
 "note": "The Hearth Vessel sets bread on a long table in the Guesthouse; the company eat, and the inks on their skin drain into the Vessel's.",
 "up": {
@@ -41770,7 +41770,7 @@
 3
 ],
 "cat": "physical",
-"art": "ve_unclench",
+"art": "ve_last_word",
 "flavour": "She has held her tongue all fight. Now she speaks.",
 "note": "The Mouth Vessel speaks one word at a foe and her inks pour out with it; afterwards every foe's markings smoulder.",
 "up": {
@@ -41828,7 +41828,7 @@
 4
 ],
 "cat": "physical",
-"art": "ve_six_seals",
+"art": "ve_unbroken_circle",
 "flavour": "Six inks, one skin, no beginning and no end.",
 "note": "The Whole Vessel stands in a ring of six coloured lights that turn slowly about her; the company stand inside the ring with her.",
 "up": {
@@ -41919,7 +41919,7 @@
 4
 ],
 "cat": "frost",
-"art": "bw_rime_coat",
+"art": "bw_hoarfrost_barbs",
 "flavour": "Frozen barbs do not bend. They break off in the wound.",
 "note": "Ice has formed along every spike of the Bulwark's armour, long and sharp as nails; a foe's sword arm catches on them.",
 "up": {
@@ -41980,7 +41980,7 @@
 2
 ],
 "cat": "frost",
-"art": "bw_penitents_blow",
+"art": "bw_icebound_retort",
 "flavour": "The cold made the foe brittle. The barbs did the rest.",
 "note": "The Bulwark slams his spiked, frosted shield into a foe already white with rime; shards of ice and blood fly together.",
 "up": {
@@ -42042,7 +42042,7 @@
 4
 ],
 "cat": "void",
-"art": "bad_tidings",
+"art": "mourning_pin",
 "flavour": "Pricked on her own pin, she counts her griefs, and gives each one away.",
 "note": "The Hexweaver draws a long black mourning pin from her hood, pricks her thumb on it and drives it into a foe's cloak.",
 "up": {
@@ -42095,7 +42095,7 @@
 4
 ],
 "cat": "void",
-"art": "mirror_mirror",
+"art": "knell_glass",
 "flavour": "It sees its own blow coming in the glass, and the bell begins to toll.",
 "note": "A foe with its arm raised to strike sees itself in a dark hand mirror; behind its reflection, a funeral bell swings.",
 "up": {
