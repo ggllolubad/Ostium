@@ -241,6 +241,8 @@ func _advance() -> void:
 	_show()
 
 func _finish(_skipped: bool) -> void:
+	if lesson_id != "":
+		Telemetry.event("lesson_ended" if _skipped else "lesson_done", "%s@%d" % [lesson_id, step])   # where players give up on a lesson
 	if lesson_id != "" and not done_list().has(lesson_id):
 		done_list().append(lesson_id)
 		Run.meta_save()

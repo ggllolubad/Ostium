@@ -339,6 +339,7 @@ const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI
 
 ## The Ostium: fifteen doors laid out along the road (data/story.json), five acts of three.
 func show_hub() -> void:
+	Telemetry.where("church: doors")
 	Sfx.ambience("amb.doors")   # the church of doors
 	Sfx.music("mus.doors")
 	if not Run.guest:
@@ -568,6 +569,7 @@ func _cast_lots() -> void:
 	show_prepare()
 
 func show_prepare() -> void:
+	Telemetry.where("church: prepare")
 	Run.meta_load()
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var room: String = w.rooms[1]
@@ -992,6 +994,7 @@ func _continue_run() -> void:
 	if not Run.load_run():
 		_toast("The save could not be read.")
 		return
+	Telemetry.run_resume()
 	if main.coop.session():
 		if main.coop.is_host:
 			main.coop.set_out(true)   # the company goes down again together, where the host left off
@@ -1096,6 +1099,7 @@ void fragment() {
 	return m
 
 func show_map() -> void:
+	Telemetry.where("descent: map")
 	if _lock() and main.coop.is_host:
 		main.coop.at_crossroads()   # anyone waiting to come down joins here, before anything is drawn or rolled
 	if Run.r.outcome != "":
@@ -1423,6 +1427,7 @@ func after_fight(s: Dictionary) -> void:
 
 # ================================================================== events
 func show_event(n: Dictionary) -> void:
+	Telemetry.where("descent: event")
 	Sfx.play("event.open")
 	_place_music("event")
 	var e := Run.event_for(n)
@@ -1566,6 +1571,7 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 ## wares, belt flasks and services, every line with its icon, what it does and its price. Gold you cannot cover reads
 ## in red.
 func show_merchant() -> void:
+	Telemetry.where("descent: merchant")
 	_place_music("merchant")
 	var st := Run.merchant_stock()
 	next_who = 0   # co-op: anyone may buy (first click wins); a card goes to its hero's player
@@ -1748,6 +1754,7 @@ func _buy_card(c: Dictionary) -> void:
 		_no_gold()
 		return
 	Run.r.heroes[c.hero].deck.append(c.card)
+	Telemetry.bought(Run.r.heroes[c.hero], c.card)
 	c.sold = true
 	Sfx.play("shop.buy")
 	show_merchant()
@@ -1849,6 +1856,7 @@ func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 
 # ================================================================== shrine and camps
 func show_shrine() -> void:
+	Telemetry.where("descent: shrine")
 	_place_music("shrine")
 	_writ("A Shrine", Run.world_name(), "", "shrine")
 	Tutor.offer.call_deferred("shrine")
@@ -1869,6 +1877,7 @@ func show_shrine() -> void:
 	_btn("Leave", FOOT_R, Vector2(220, 52), func(): _done_node(""))
 
 func show_field_camp() -> void:
+	Telemetry.where("descent: field camp")
 	_place_music("camp")
 	_writ("Field Camp", Run.world_name(), "", "camp")
 	Tutor.offer.call_deferred("camp")
@@ -2088,6 +2097,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 			Run.r.gold -= cost   # paid only when the upgrade is confirmed
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
+			Telemetry.upgrade(h, cid)
 		Run.save()
 		after.call())
 	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
@@ -2096,6 +2106,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 ## applies to them, greyed when it would do nothing or cannot be paid; hovering a treatment shows its result on that
 ## hero's bars ("34 -> 48"). The chapter house's services stand beneath as four tiles with their icons.
 func show_waypoint() -> void:
+	Telemetry.where("descent: waypoint")
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
 	Tutor.offer.call_deferred("waypoint")
@@ -2173,6 +2184,7 @@ func _tile(title: String, sub: String, icon_id: String, pos: Vector2, sz: Vector
 	return b
 
 func show_forge() -> void:
+	Telemetry.where("descent: forge")
 	_writ("The Forge", "Set runes into gear sockets. A set rune stays for the run.", "", "forge")
 	_section("Runes held", Vector2(SHEET_L, 178), SHEET_R - SHEET_L)
 	var rx := SHEET_L
@@ -2255,6 +2267,7 @@ func _reward_icon(icon_id: String, name: String, text: String) -> void:
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func show_reward() -> void:
+	Telemetry.where("descent: reward")
 	var p: Dictionary = Run.r.pending[0]
 	if p.kind == "subclass":
 		Tutor.offer.call_deferred("path")
@@ -2273,7 +2286,8 @@ func show_reward() -> void:
 				next.call()
 				return
 			var picks := Run.card_choices(h)
-			_spoils_pick(h, picks, false, func(cid): h.deck.append(cid); next.call(), next)
+			_spoils_pick(h, picks, false, func(cid): Telemetry.offer(h, "card", picks, cid); h.deck.append(cid); next.call(),
+				func(): Telemetry.offer(h, "card", picks, ""); next.call())
 		"waypoint":
 			Run.r.pending.pop_front()
 			Run.save()
@@ -2284,7 +2298,8 @@ func show_reward() -> void:
 				next.call()
 				return
 			var picks := Run.legendary_choices(h)
-			_spoils_pick(h, picks, true, func(cid): h.deck.append(cid); next.call(), next)
+			_spoils_pick(h, picks, true, func(cid): Telemetry.offer(h, "legendary", picks, cid); h.deck.append(cid); next.call(),
+				func(): Telemetry.offer(h, "legendary", picks, ""); next.call())
 		"relic":
 			var rl := Run.relic_drop()
 			if rl == "" or Run.r.relics.size() >= Run.relic_cap():
@@ -2379,13 +2394,14 @@ func show_reward() -> void:
 			var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
 			for i in ids.size():
 				var cc: String = ids[i]
-				_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); next.call())
+				_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); Telemetry.removed(h, cc, "cull"); next.call())
 			_btn("Keep them all", FOOT_R, Vector2(220, 52), next)
 		_:
 			next.call()
 
 # ================================================================== roster
 func show_roster() -> void:
+	Telemetry.where("descent: roster")
 	_writ("The Company", "")
 	_header(screen, Vector2(SHEET_L, 132))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
@@ -2453,6 +2469,7 @@ func show_roster() -> void:
 
 # ================================================================== end
 func show_end() -> void:
+	Telemetry.where("descent: end")
 	var won: bool = Run.r.outcome == "victory"
 	# the browser demo ends when a Drowned ruler falls (Cole, 2026-12-06): checked before end_run() files the result
 	var demo_end := Demo.active() and won and Run.shape_id() == "hunt" and String(Run.r.get("world", "drowned")) == Demo.WORLD

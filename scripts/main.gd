@@ -91,6 +91,9 @@ func _ready() -> void:
 	_ensure_run_ui()
 	run_ui.visible = false
 	hub.show_title()
+	Telemetry.session_start(get_tree())
+	Telemetry.where("title")
+	get_tree().create_timer(8.0).timeout.connect(func(): Telemetry.flush())   # play data left from earlier sessions
 
 # ================================================================== static layout
 func _build_static() -> void:
@@ -515,6 +518,7 @@ func _show_menu() -> void:
 
 ## The church: the fifteen doors, then the purpose and the descent.
 func open_church() -> void:
+	Telemetry.where("church")
 	_ensure_run_ui()
 	hub.visible = false
 	run_ui.visible = true
@@ -684,6 +688,7 @@ func _start_encounter(idx: int) -> void:
 
 ## The crypt beneath the church: four easy fights with a fixed company, each lesson in its place.
 func start_crypt() -> void:
+	Telemetry.where("fight: crypt")
 	gauntlet = false
 	crypt = true
 	crypt_pos = 0
@@ -751,6 +756,7 @@ func _crypt_leave() -> void:
 
 ## Run mode: the run supplies heroes, gear, relics and scaling.
 func start_run_fight(idx: int, setup: Dictionary, seed: int, lineup: Array = []) -> void:
+	Telemetry.where("fight: " + String(Data.ENCOUNTERS[idx].get("tier", "foe")))
 	_clear_overlay()
 	run_mode = true
 	encounter_idx = idx

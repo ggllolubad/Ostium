@@ -1,0 +1,4 @@
+name = "ostium-playdata"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# the GitHub key is a secret, never in this file: wrangler secret put GITHUB_TOKEN

@@ -277,6 +277,7 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 	meta.runs = int(meta.get("runs", 0)) + 1
 	meta_save()
 	save()
+	Telemetry.run_start()
 
 static func living() -> Array:
 	var o := []
@@ -394,6 +395,7 @@ static func rank_order() -> Array:
 
 ## Writes the fight's outcome back into the run. Returns a summary for the reward screen.
 static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
+	Telemetry.fight(s, node)
 	Abbey.record_fight(s)
 	Unlocks.merge(s.get("tally", {}))   # lifetime counts for the card unlocks, won or lost
 	# every foe slain pays Ostia at the end of the descent, elites and rulers more, so fighting is worth the risk
@@ -1017,6 +1019,7 @@ static func remove_card(h: Dictionary, cid: String, cost: int) -> String:
 	if not h.deck.has(cid): return ""
 	r.gold -= cost
 	h.deck.erase(cid)
+	Telemetry.removed(h, cid, "shop")
 	save()
 	return "%s is struck from %s's deck." % [Data.CARDS[cid].name, h.name]
 
@@ -1059,6 +1062,7 @@ static func merchant_stock() -> Dictionary:
 		var it := gear_drop()
 		gear.append({"item": it, "price": price({"C": 50, "U": 85, "R": 140}[C.gear[it.id].rarity])})
 	var relic := relic_drop()
+	Telemetry.shop_stock(cards)
 	var stock := {"cards": cards, "gear": gear, "relic": {"id": relic, "price": price(150)} if relic != "" else {}, "rune": {"id": pick(C.runes.keys()), "price": price(60)},
 		"flasks": [{"card": pick(C.consumables), "price": price(25)}, {"card": pick(C.consumables), "price": price(25)}],
 		"supplies": {"food": price(10), "light": price(12), "medicine": price(30), "tools": price(25)}}
@@ -1240,6 +1244,7 @@ static func hidden_cache() -> String:
 
 # ------------------------------------------------------------------ end of run, save and load
 static func end_run() -> int:
+	Telemetry.run_end()
 	var depth := current_layer()
 	var o := 4 * depth + 20 * int(r.elites_won) + (60 if r.outcome == "victory" else 0)
 	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12

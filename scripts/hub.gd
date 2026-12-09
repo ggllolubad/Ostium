@@ -100,6 +100,7 @@ const RING_ROOM := {"smithy": "smithy", "almonry": "almonry", "cellarium": "cell
 	"guesthouse": "guesthouse", "scriptorium": "scriptorium", "sacristy": "sacristy", "chapter": "chapter"}
 
 func show_garth() -> void:
+	Telemetry.where("abbey: garth")
 	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	Run.meta_load()
 	if not Run.guest and not SaveIO.exists(Run.meta_path()):
@@ -400,6 +401,7 @@ func _garth_hero(p: Dictionary, company: Array) -> void:
 
 # ================================================================== an interior
 func show_room(room: String) -> void:
+	Telemetry.where("abbey: " + room)
 	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	Run.meta_load()
 	_clear_scene()
@@ -1106,6 +1108,7 @@ func enter() -> void:
 var title_ui: Control
 
 func show_title() -> void:
+	Telemetry.where("title")
 	RoomLight.clear()   # the last fight's lights are not the abbey's (relit figures fall back to their painted key)
 	visible = true
 	input_on = false
@@ -1251,7 +1254,7 @@ func _title_ui() -> void:
 	items.append(["Patch notes", func(): PatchNotes.open_history(title_ui if title_ui != null else self)])   # 2026-12-03
 	items.append(["Settings", func(): SettingsPanel.open(title_ui if title_ui != null else self)])
 	if not Demo.web():   # a browser tab is closed by the player, not by the game
-		items.append(["Leave", func(): get_tree().quit()])
+		items.append(["Leave", func(): Telemetry.session_end("quit"); get_tree().quit()])
 	# two tiers: the ways into the game large, then the utilities smaller and quieter after a gap
 	var primary := (3 if Run.has_save() else 2) - (1 if Demo.web() and not Demo.active() else 0)
 	for i in items.size():

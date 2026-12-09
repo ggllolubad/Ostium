@@ -45,6 +45,12 @@ It is the "Web demo" export preset (Web, single-threaded, custom feature `demo`)
 
 To try demo mode in the editor or a desktop build, pass `-- --demo`.
 
+## Play data
+
+Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12-08): one record per descent (cards offered and taken, cards drawn, played, left unplayed, kept and played by Sly in each fight, upgrades, removals, decks and outcome) and one per launch (time per place, active and idle, the path between places, where the session ended, lessons left early). Only the solo player or co-op host records descents; the editor, tests and sims never record; players can turn it off in Settings ("Share anonymous play data").
+
+Finished records wait in `playdata/outbox/` in the save folder and are POSTed to the relay at `Telemetry.RELAY_URL`, a Cloudflare Worker (`tools/playdata/relay/`) that files them in the private repo `ggllolubad/ostium-playdata` (`descents/` and `sessions/`). The GitHub key lives only on the Worker; the game ships no secret. With `RELAY_URL` empty, records stay on players' machines until a build that has it. Tally with `python3 tools/playdata/collect.py` (pulls the data repo; `--since`, `--build`, `--min`, `--dir`). Test: `tests/playdata_test.gd`.
+
 ## Regenerating data
 
 ```

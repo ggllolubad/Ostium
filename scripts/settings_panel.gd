@@ -46,6 +46,7 @@ static func toggle_display() -> void:
 var in_fight := false
 
 static func open(host: Node, in_fight := false) -> SettingsPanel:
+	Telemetry.event("settings")
 	var p := SettingsPanel.new()
 	p.in_fight = in_fight
 	p.z_index = 90
@@ -64,8 +65,8 @@ func _build() -> void:
 	add_child(dim)
 	var sheet := Panel.new()
 	sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14))
-	sheet.position = Vector2(520, 70)
-	sheet.size = Vector2(560, 860)
+	sheet.position = Vector2(520, 50)
+	sheet.size = Vector2(560, 900)   # taller for the play-data switch (2026-12-08)
 	add_child(sheet)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -181,6 +182,27 @@ func _build() -> void:
 		_rebuild())
 	sheet.add_child(pt)
 	y += 44.0 if pt.visible else -14.0
+	# play data (2026-12-08): anonymous card picks and plays, sent to help balance the cards; on unless turned off
+	y += 8
+	var pd := Button.new()
+	var sharing := bool(UiStyle.settings.get("share_play_data", true))
+	pd.text = "Share anonymous play data  \u00b7  %s" % ("on" if sharing else "off")
+	pd.tooltip_text = "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here."
+	pd.position = Vector2(40, y)
+	pd.size = Vector2(480, 44)
+	pd.add_theme_font_override("font", UiStyle.font_sc)
+	pd.add_theme_font_size_override("font_size", 18)
+	if sharing:
+		pd.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+		pd.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		pd.add_theme_color_override("font_color", UiStyle.RED_D)
+	pd.disabled = Run.guest
+	pd.pressed.connect(func():
+		UiStyle.settings["share_play_data"] = not sharing
+		UiStyle.save_settings()
+		_rebuild())
+	sheet.add_child(pd)
+	y += 44.0
 	var c := Button.new()
 	c.text = "Close"
 	c.position = Vector2(40, y + 24)
