@@ -216,6 +216,10 @@ function crown() {
     inkS += ink(d, LW);
     for (let k = 1; k < pts.length - 1; k++) { inkS += ink(P([lerp(pts[k - 1], pts[k], 0.3), lerp(pts[k - 1], pts[k], 0.62)]), 1.6, 0.6); if (R() < 0.6) { const q = lerp(pts[k - 1], pts[k], 0.5 + R() * 0.3); inkS += `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="${f1(w0 * 0.16)}" ry="${f1(w0 * 0.1)}" fill="#1a1814" stroke="${INK}" stroke-width="1.6"/>`; } }   // grain and knots
   }
+  // the cold light from above catching only the tops of the tines: drawn over the dark laid on him, so the crown
+  // reads as his even where nothing else of it does
+  let rim = '';
+  for (const [pts, w0] of tines) rim += ink(smooth(pts.map(p => [p[0] + 2, p[1] - w0 * 0.36]), false), 4, 0.9, C.rim) + `<path d="${smooth(pts.map(p => [p[0] + 2, p[1] - w0 * 0.36]), false)}" fill="none" stroke="${C.rim}" stroke-width="14" opacity="0.32" filter="${blurF(5)}"/>`;
   const back = s, backInk = inkS; s = ''; inkS = '';
   // the band: twisted wood round the brow, bowed up at the front (seen from below)
   const top = T([[-252, -170], [-140, -198], [0, -210], [140, -198], [252, -170]]), bot = T([[250, -122], [140, -146], [0, -156], [-140, -146], [-250, -122]]);
@@ -238,7 +242,8 @@ function crown() {
     s += `<circle cx="${f1(p[0] + dx)}" cy="${f1(p[1] + L + 12 + R() * 20)}" r="2.6" fill="#9fc0d0" opacity="0.6"/>`;
   }
   for (const t of [0.04, 0.1, 0.9, 0.97]) { const p = lerp(bot[0], bot[4], t), L = 70 + R() * 110; const d = smooth([[p[0] - 4, p[1]], [p[0] - 8, p[1] + L * 0.5], [p[0] + 2, p[1] + L], [p[0] + 6, p[1] + L * 0.5], [p[0] + 4, p[1]]], true, 0.8); s += fill(d, C.weed, 0.9); inkS += ink(d, 1.6, 0.8); }
-  return { back, backInk, s, inkS };
+  rim += ink(smooth(top, false), 3.5, 0.6, C.rim);
+  return { back, backInk, s, inkS, rim };
 }
 
 // bubbles rising off him: out of the open mouth and the nostrils, and up past the crown
@@ -258,11 +263,14 @@ function card(cid, c, a, o = {}) {
   const img = path.join(CARDS, cid + '.png');
   const href = fs.existsSync(img) ? 'data:image/png;base64,' + fs.readFileSync(img).toString('base64') : '';
   const g = `transform="translate(${f1(c[0])} ${f1(c[1])}) rotate(${a})"`;
-  const glow = `<g ${g}><rect x="${f1(-CW / 2 - 16)}" y="${f1(-CH / 2 - 16)}" width="${f1(CW + 32)}" height="${f1(CH + 32)}" rx="22" fill="${C.fire}" opacity="${o.hot ? 0.8 : 0.5}" filter="${blurF(o.hot ? 24 : 18)}"/></g>`;
+  let glow = `<g ${g}><rect x="${f1(-CW / 2 - 16)}" y="${f1(-CH / 2 - 16)}" width="${f1(CW + 32)}" height="${f1(CH + 32)}" rx="22" fill="${C.fire}" opacity="${o.hot ? 0.85 : 0.5}" filter="${blurF(o.hot ? 30 : 18)}"/>`;
+  // the card about to be played: a tight white-gold halo hugging its edge, as the game rings a card in hand that is lifted
+  if (o.hot) glow += `<rect x="${f1(-CW / 2 - 7)}" y="${f1(-CH / 2 - 7)}" width="${f1(CW + 14)}" height="${f1(CH + 14)}" rx="14" fill="none" stroke="#ffe8b0" stroke-width="9" opacity="0.9" filter="${blurF(5)}"/>`;
+  glow += '</g>';
   let sv = `<g ${g}>`;
   sv += href ? `<image href="${href}" x="${f1(-CW / 2 - PAD)}" y="${f1(-CH / 2 - PAD)}" width="${f1(CW + PAD * 2)}" height="${f1(CH + PAD * 2)}"/>` : `<rect x="${f1(-CW / 2)}" y="${f1(-CH / 2)}" width="${f1(CW)}" height="${f1(CH)}" rx="8" fill="#e8d8b0" stroke="${INK}" stroke-width="3"/>`;
   sv += `<rect x="${f1(-CW / 2 + 4)}" y="${f1(-CH / 2 + 4)}" width="${f1(CW - 8)}" height="${f1(CH - 8)}" rx="8" fill="${lin(0, -CH / 2, 0, CH / 2, [[0, C.fireL, 0.0], [0.6, C.fire, 0.12], [1, C.fire, 0.36]])}" style="mix-blend-mode:screen"/>`;
-  sv += `<rect x="${f1(-CW / 2 + 1)}" y="${f1(-CH / 2 + 1)}" width="${f1(CW - 2)}" height="${f1(CH - 2)}" rx="9" fill="none" stroke="${C.fireL}" stroke-width="${o.hot ? 3.5 : 2.2}" opacity="0.85"/>`;
+  sv += `<rect x="${f1(-CW / 2 + 1)}" y="${f1(-CH / 2 + 1)}" width="${f1(CW - 2)}" height="${f1(CH - 2)}" rx="9" fill="none" stroke="${o.hot ? '#fff1cc' : C.fireL}" stroke-width="${o.hot ? 4 : 2.2}" opacity="${o.hot ? 1 : 0.85}"/>`;
   return { glow, s: sv + '</g>' };
 }
 function embers(cx, cy, n, spread) {
@@ -305,15 +313,18 @@ function handBack() {
   const cuff = smooth([[-118, 150], [0, 140], [120, 150], [196, 330], [-196, 330]], true, 0.7);
   s += plate(cuff, { topF: band(-400, 172), under: smooth([[30, 200], [220, 200], [220, 340], [60, 340]]), spec: smooth([[-108, 160], [0, 150], [110, 160]], false), cross: true });
   for (let k = 0; k < 6; k++) { const t = k / 5; s += rivet(-112 + t * 226, 186 - Math.sin(t * Math.PI) * 8, 6); }
+  s += `<path d="${smooth([[-126, 160], [-162, 240], [-200, 330]], false)}" fill="none" stroke="${ST.rim}" stroke-width="16" opacity="0.35" filter="${blurF(5)}"/>` + ink(smooth([[-126, 160], [-162, 240], [-200, 330]], false), 7, 1, ST.rim) + ink(smooth([[128, 162], [164, 240], [200, 330]], false), 3, 0.35, ST.rim);
+  s += ink(smooth([[-108, 150], [0, 140], [110, 150]], false), 5, 0.6, '#ffc46a');
   inkS += ink(cuff, HW) + ink(smooth([[-120, 170], [0, 160], [122, 170]], false), LW, 0.85);
   // mail at the wrist
   const mail = smooth([[-88, 104], [86, 100], [108, 150], [-112, 154]], true, 0.6);
   s += fill(mail, '#454a54') + fill(mail, 'url(#mail)', 0.95) + fill(mail, lin(0, 100, 0, 154, [[0, '#ffb45a', 0.25], [0.5, '#000', 0.25], [1, '#000', 0.6]]));
+  s += ink(smooth([[-112, 108], [-118, 150]], false), 5, 0.8, ST.rim);
   inkS += ink(mail, LW);
   // the palm: brown leather, its heel and the ball of the thumb showing under the cards' foot; a plate strapped over
   // the heel, as the Bulwark's gauntlets have
   const palm = smooth([[-116, -40], [80, -54], [104, 10], [92, 70], [58, 112], [-30, 122], [-90, 100], [-128, 40]], true, 0.8);
-  s += plate(palm, { col: '#5a3e2c', topF: band(-400, 14), topCol: '#9a6a40', rim: smooth([[-124, 30], [-96, 96], [-40, 120]], false), under: smooth([[-140, 70], [120, 60], [120, 140], [-140, 140]]), underCol: '#1e140e' });
+  s += plate(palm, { col: '#5a3e2c', topF: band(-400, 24), topCol: '#b07a46', spec: smooth([[-110, 22], [-20, 18], [70, 16]], false), rim: smooth([[-124, 30], [-96, 96], [-40, 120]], false), under: smooth([[-140, 70], [120, 60], [120, 140], [-140, 140]]), underCol: '#1e140e' });
   for (let k = 0; k < 9; k++) s += `<path d="M${f1(-100 + k * 22)} ${f1(46 + Math.sin(k) * 4)} l6 0" stroke="#c8a070" stroke-width="2" opacity="0.6"/>`;   // stitching
   inkS += ink(palm, HW) + ink(smooth([[-112, 30], [-60, 60], [-20, 112]], false), LW * 0.8, 0.8);   // the crease of the thumb's ball
   const heel = smooth([[-10, 60], [74, 52], [88, 94], [52, 118], [-6, 110]], true, 0.8);
@@ -345,8 +356,13 @@ function handThumb() {
     `<path d="${thumb}" fill="url(#mottle)" opacity="0.75"/><path d="${thumb}" fill="url(#grit)" opacity="0.65"/>` + ink(smooth(cl.map((_, i) => off(i, 0.3)), false), 3.4, 0.9, ST.spec);
   // the plates' overlapping edges, each casting a sliver of shadow toward the base
   for (const i of [4, 8]) { const a = off(i, 1.1), b = off(i, -1.1), a2 = off(i - 1, 1.1), b2 = off(i - 1, -1.1); s += fill(smooth([a, b, b2, a2], true, 0.2), '#000', 0.35); inkS += ink(smooth([a, lerp(a, b, 0.5).map((v, k) => v + (cl[i + 1][k] - cl[i][k]) * 0.4), b], false), LW + 0.4); }
-  s += '</g>' + rivet(cl[2][0], cl[2][1], 6);
-  inkS += ink(thumb, HW);
+  s += '</g>' + rivet(cl[2][0], cl[2][1], 6) + rivet(off(5, 0.45)[0], off(5, 0.45)[1], 4.5) + rivet(off(9, 0.4)[0], off(9, 0.4)[1], 4);
+  // the tip: its own rounded plate, like a nail, over the last joint
+  const capB = off(10, 0), cap = smooth([off(10, 0.8), off(11, 0.85), off(12, 0.8), [Tp[0] + uT[0] * wT * 0.8, Tp[1] + uT[1] * wT * 0.8], off(12, -0.6), off(11, -0.6), off(10, -0.55), [capB[0] - uT[0] * 6, capB[1] - uT[1] * 6]], true, 0.8);
+  s += fill(cap, '#7a808a') + `<g clip-path="${clip(cap)}">` + fill(smooth([off(10, 0.9), off(12, 0.9), [Tp[0] + uT[0] * wT, Tp[1] + uT[1] * wT], off(12, 0.1), off(10, 0.1)], true, 0.6), ST.top) + `<path d="${cap}" fill="url(#grit)" opacity="0.6"/></g>` + ink(smooth([off(10, 0.5), off(11, 0.55), off(12, 0.5)], false), 3, 0.9, ST.spec);
+  inkS += ink(thumb, HW) + ink(cap, LW + 0.6);
+  // the bend at the knuckle: a crease across the plate where the thumb turns onto the cards
+  inkS += ink(smooth([off(6, 1.05), lerp(off(6, 1), off(6, -1), 0.5).map((v, k) => v + (cl[7][k] - cl[6][k]) * 0.6), off(6, -1.05)], false), LW, 0.8);
   for (let k = 0; k < 6; k++) { const p = cl[1 + Math.floor(R() * 10)]; inkS += ink(P([[p[0] - 8 + R() * 10, p[1]], [p[0] + 4 + R() * 10, p[1] - 3 - R() * 4]]), 1.4, 0.45); }
   return { s, inkS };
 }
@@ -373,7 +389,7 @@ function title(o = {}) {
 
 // ---------------------------------------------------------------- compose
 // the right hand holds a fan of three; the left lifts one card, ready to play it
-const GR = [888, 866], FAN = [['el_sixfold_ring', -30], ['el_painted_sky', -7], ['el_grand_conjunction', 16]], REACH = CH / 2 + 8;
+const GR = [888, 866], FAN = [['el_sixfold_ring', -38], ['el_painted_sky', -12], ['el_grand_conjunction', 14]], REACH = CH / 2 + 8;
 const PLAY = ['el_brass_reservoir', [360, 626], -13];   // card, centre, turn
 const K = king(), CR = crown();
 const fan = FAN.map(([cid, a]) => card(cid, [GR[0] + rotv([0, -REACH], a)[0], GR[1] + rotv([0, -REACH], a)[1]], a));
@@ -388,7 +404,7 @@ const dark = `<rect x="-400" y="-200" width="2060" height="1400" fill="${rad(640
 const bloom = (c, r, op) => `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${r}" ry="${f1(r * 0.75)}" fill="${rad(c[0], c[1], r, [[0, C.fire, op], [0.5, '#c0501c', op * 0.4], [1, '#c0501c', 0]], 0.75)}" style="mix-blend-mode:screen"/>`;
 const scene = layer('background', background()) +
   layer('king', CR.back + `<g filter="url(#wob)">${CR.backInk}</g>` + K.head + `<g filter="url(#wob)">${K.ink1}</g>` + K.wet + K.s + `<g filter="url(#wob)">${K.inkS}</g>` + CR.s + `<g filter="url(#wob)">${CR.inkS}</g>` + bubbles() +
-    dark + K.eyes + `<g filter="url(#wob)">${K.eyeInk}</g>` + `<g opacity="0.55">${dark}</g>`.replace(/^/, '').slice(0, 0)) +
+    dark + CR.rim + K.eyes + `<g filter="url(#wob)">${K.eyeInk}</g>` + `<g opacity="0.55">${dark}</g>`.replace(/^/, '').slice(0, 0)) +
   layer('haze', `<rect x="-400" y="600" width="2060" height="600" fill="${lin(0, 600, 0, 1000, [[0, '#0b1520', 0], [0.5, '#0b1520', 0.45], [1, '#06090e', 0.8]])}"/>`) +
   layer('card light', bloom([GR[0], GR[1] - 200], 380, 0.3) + bloom([PLAY[1][0], PLAY[1][1]], 330, 0.34) + fan.map(c => c.glow).join('') + play.glow) +
   layer('left hand', handB(GL, PLAY[2] - 4, false) + play.s + handT(GL, PLAY[2] - 4, false)) +
