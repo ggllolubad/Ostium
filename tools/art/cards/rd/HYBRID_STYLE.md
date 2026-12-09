@@ -48,7 +48,7 @@ Every rule below is enforced or defaulted in `rd/hy.js`. A card file only says w
 - **Arms** show only when the pose needs them: the cleaver arm in `strike`, hands to the hood in `cower`, the trailing arm in `pulled`. Every other pose is the bare cloak and hood. Arms that wave about read as ears or as comedy.
 - **Count and size:**
   - at most three foes;
-  - each 380 to 560 px tall, never taller than the hero on the same card;
+  - each 330 to 560 px tall (`hy.foeAt` with `fit` sizes it to meet the weapon), never taller than the hero on the same card;
   - a second or third foe is smaller and further back (darker, 85% size, set back up the card).
 - **Foes may be cut by the right edge or by the effect, but their head and eyes stay visible.** `hy.foe` logs a head outside x 70 to 1050, y 80 to 540.
 - **Colour:** the palette's darkest tone, a little of its field colour in it; a rim of the light colour at 60% (30% for a foe further back); eyes of the light colour.
@@ -99,7 +99,7 @@ A card that looks good but couldn't happen is wrong (Cole, 2026-12-08, on Hailst
 The six rigs do not share arm conventions; these are the ones tried so far (degrees, `upperarm` / `forearm`):
 
 - **Duelist:** the blade's angle is the torso plus `upperarm_n`: a level blade needs the two to add up to about -31 (the Lunge is torso 35, `upperarm_n` -66; with torso 10 use -42). A rising cut ends with the blade up and right at about -92 with torso 20.
-- **Bulwark (Cole, 2026-12-08):** a mace is always swung upright, head above the fist and above the elbow, never inverted. He stands upright, leaning slightly forward (`torso` 12). His elbow is just below chest height and his fist is at the chest, with the haft rising forward from it: `upperarm_n` -50, `forearm_n` -20 to -25, `hand_n` 60 to 65. The mace head lands on top of the foe's hood: place the foe with `hy.foeAt(C, pose, 'head', [head[0] + 30 to 34, head[1] + 60 to 74], { feet: 612, fit: true })` and spray the hit upward. Any trail, smear or frost follows the head's arc over from behind the shoulder: `hy.swingArc(fist, head, 115 to 120)`.
+- **Bulwark (Cole, 2026-12-08):** a mace blow at the moment of impact is struck the way a real one-handed blow lands: the body upright and leaning slightly into it (`torso` 12); the arm driven out straight from the shoulder for leverage, at about shoulder height (`upperarm_n` -104 to -112, `forearm_n` 100 straightens the elbow); the wrist cocked so the haft rises forward from the fist and the head sits above the fist and the elbow (`hand_n` 4 to 10, about 35 degrees above the forearm). A mace is never swung inverted. The head lands on top of the foe's hood: `hy.foeAt(C, pose, 'head', [head[0] + 30 to 34, head[1] + 60 to 74], { feet: 612, fit: true })`, with the hit sprayed upward. A trail or smear follows the head's path down from above as the elbow and wrist snap through: `hy.swingArc(R.J('forearm_n'), head, 75 to 80)`. Arms bent with the fist tucked at the chest read as scrunched and weak; never use them for a blow.
 - **Elementalist:** the book is held in front of the face at rest, so drop it (`upperarm_f` 60) or hide it. The near hand reaches forward clear of the face at -42 / 46. Any higher and the arm crosses the face.
 - **Alchemist:** the flask hand is by the face at rest; pour forward at -100 / -10, `hand_n` 60.
 - **Oracle:** hide `hourglass` and `robe_front` when the far arm moves. Palm forward at `upperarm_f` -84; hand raised at -150.

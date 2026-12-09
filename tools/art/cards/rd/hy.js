@@ -38,7 +38,7 @@ function hero(C, cls, pose, { at, scale = 1.1, rot, hide = [], probe = false, ha
   if (!probe) { let hb; try { hb = R.bbox('head'); } catch (e) { const j = R.J('head'); hb = [j[0], j[1], j[0], j[1]]; }
     if (hb[1] < 50 || hb[3] > 562 || hb[0] < 0 || hb[2] > 1120) warn(C, `head ${hb.map(Math.round)} not wholly in the window`);
     // the near arm drawn across the face hides it (the rigs draw the near arm over the head)
-    const face = [hb[0] + (hb[2] - hb[0]) * 0.3, hb[1] + (hb[3] - hb[1]) * 0.25, hb[2] - (hb[2] - hb[0]) * 0.1, hb[3] - (hb[3] - hb[1]) * 0.25];
+    const face = [hb[0] + (hb[2] - hb[0]) * 0.3, hb[1] + (hb[3] - hb[1]) * 0.2, hb[2] - (hb[2] - hb[0]) * 0.1, hb[1] + (hb[3] - hb[1]) * 0.55];   // the eyes' band; the chin and gorget may sit behind a forward arm
     for (const b of ['upperarm_n', 'forearm_n', 'hand_n']) { let q; try { q = R.pts(b); } catch (e) { continue; } const inF = q.filter(p => p[0] > face[0] && p[0] < face[2] && p[1] > face[1] && p[1] < face[3]).length;
       if (q.length && inF / q.length > 0.2) { warn(C, `${b} crosses the face`); break; } }
     if (hand) { const p = R.J(hand); if (p[1] < 50 || p[1] > 562 || p[0] < 0 || p[0] > 1120) warn(C, `${hand} at ${p.map(Math.round)} outside the window`); } }
@@ -81,7 +81,7 @@ function foeAt(C, pose, part, target, o = {}) { o = Object.assign({ h: 500 }, o)
   if (o.fit && o.feet != null) { const m0 = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); o.h = Math.round(o.h * (o.feet - target[1]) / -m0[part][1]); }
   const m = foe(C, pose, Object.assign({}, o, { at: [0, 0], measure: true })); const q = m[part]; return foe(C, pose, Object.assign({}, o, { at: [target[0] - q[0], (o.feet ?? target[1] - q[1])] })); }
 function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measure = false } = {}) {
-  const Q = FOE_POSES[pose]; if (!Q) throw new Error('no foe pose ' + pose); if (h < 360 || h > 580) warn(C, `foe height ${h} outside 380..560`);
+  const Q = FOE_POSES[pose]; if (!Q) throw new Error('no foe pose ' + pose); if (h < 320 || h > 580) warn(C, `foe height ${h} outside 330..560`);
   const pal = C.pal, s = h / 600 * (back ? 0.85 : 1);
   const D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', back ? 0.4 : 0.1), hip = [0, -200], th = -Q.lean * Math.PI / 180;
   const rot = (p, t, o) => { const d = [p[0] - o[0], p[1] - o[1]]; return [o[0] + d[0] * Math.cos(t) - d[1] * Math.sin(t), o[1] + d[0] * Math.sin(t) + d[1] * Math.cos(t)]; };
