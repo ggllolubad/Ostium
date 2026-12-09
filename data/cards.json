@@ -16155,7 +16155,7 @@
 4
 ],
 "sub": "bloodletter",
-"art": "du_nick_the_vein",
+"art": "du_nick",
 "up": {
 "text": "Apply 2 Bleed. Follow-up: apply 1 more.",
 "fx": [
@@ -16173,7 +16173,7 @@
 ]
 },
 "flavour": "A barber can bleed a man without him feeling it.",
-"note": "A lancet's tip touches a foe's wrist in passing; a bead of red follows.",
+"note": "The Duelist flicks the rapier's edge across a foe's raised arm while slipping past; a fan of blood drops flies off.",
 "arch": "bloodletter"
 },
 "du_bleed_the_line": {
