@@ -1,8 +1,8 @@
 """The Vortex as the itch page banner (Cole, 2026-12-09: "make the card vortex swirl cover art the banner and expand
 it"). The cover's storm repainted 3:1 (c_vortex.js with BANNER=1), its figures and cards laid exactly as on the cover
 but shifted so the door stands in the middle, and the new width either side filled: the rest of the callings join
-the party on the left (the Alchemist, the Oracle), two more rulers loom on the right (the Drowned King on his throne,
-the Barrow King), more of the deck whirls out to the edges. The title in the middle, as on the cover.
+the party (the Alchemist on the left, the Oracle on the right), two more rulers sit enthroned at the two edges (the Barrow
+King far left, the Drowned King right), more of the deck whirls out to the edges. The title in the middle, as on the cover.
     python3 art/cover/paint/vortex_banner.py <storm.png: c_vortex.js BANNER=1 at 3000x1000> <rigs dir> <cards dir> <out dir>
 PALETTE=night (or any c_vortex.js palette) must match the storm's.
 Writes ostium_banner_1920x640.png, ostium_banner_960x320.png and the same without the title."""
@@ -18,6 +18,8 @@ import titles as T
 DX = 840                       # the cover's frame sits in the middle of the banner's, 840 px in (2x)
 BW, BH = 3000, 1000
 V.DOOR = (V.DOOR[0] + DX, V.DOOR[1])
+# the sky's glow on the figures, by palette
+V.SKY = {"night": (120, 150, 255), "ink": (255, 206, 140), "ember": (255, 130, 110), "dusk": (255, 200, 130), "storm": (170, 200, 255), "venom": (200, 240, 120)}.get(os.environ.get("PALETTE", "ember"))
 
 
 def main(storm, rigs, cards, out_dir):
@@ -41,12 +43,12 @@ def main(storm, rigs, cards, out_dir):
         card(base, C(cid), (x(cx), cy), h, r, blur_len=h * 0.45, k_haze=0.1)
     # far figures: the Shattered God (cover); the Barrow King deep on the right
     place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (x(180), 720), 660, flip=True, k_haze=0.22, rim_k=0.8)
-    place(base, R("barrow_king"), motion_key("foe_barrow_king", "axe", i=1), (x(1980), 820), 640, k_haze=0.24, rim_k=0.8)
+    place(base, R("barrow_king"), motion_key("foe_barrow_king", "axe", i=1), (x(-640), 830), 640, flip=True, k_haze=0.24, rim_k=0.8)   # the far left edge, facing in
     # mid: the Hexweaver and the Elementalist (cover), the Oracle beside them; the Anvil Titan (cover)
-    place(base, R("oracle"), motion_key("hero_oracle", "omen", i=1), (x(-250), 950), 540, k_haze=0.12, dark=0.06, rot=3)
     place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (x(110), 940), 430, k_haze=0.15, dark=0.1, rot=4)
     place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (x(540), 950), 480, k_haze=0.08, rot=3)
     place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (x(1110), 1110), 960, rot=-6, rim_k=1.1, rim_w=6)
+    place(base, R("oracle"), motion_key("hero_oracle", "omen", i=1), (x(1470), 1000), 560, flip=True, k_haze=0.06, dark=0.0, rot=-3)   # the right side, facing in
     # near: the Drowned King on his throne at the right edge; the Duelist and the Bulwark (cover); the Alchemist
     # throwing from the far left
     place(base, R("drowned_king"), motion_key("foe_drowned_king", "decree", i=1), (x(1860), 1130), 780, rim_k=1.1, rim_w=6)

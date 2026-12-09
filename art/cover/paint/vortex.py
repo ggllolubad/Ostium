@@ -20,11 +20,19 @@ HAZES = {"ember": [150, 60, 70], "dusk": [90, 80, 70], "storm": [80, 100, 130], 
 HAZE = np.array(HAZES.get(os.environ.get("PALETTE", "ember"), HAZES["ember"]), np.float32)
 
 
-def rim(fig, at, strength=1.0, col=(255, 214, 150), w=5):
-    """A rim of the door's light on the side of fig facing it (fig placed with its top-left at `at`)."""
+# SKY: the storm's own colour, glowing on every figure from the side away from the door and haloing it (set by the
+# banner; None on the cover)
+SKY = None
+
+
+def rim(fig, at, strength=1.0, col=(255, 214, 150), w=5, away=False):
+    """A rim of the door's light on the side of fig facing it (fig placed with its top-left at `at`); away: from the
+    side facing away from the door instead (the sky's light)."""
     a = np.asarray(fig.getchannel("A"), np.float32) / 255
     cx, cy = at[0] + fig.width / 2, at[1] + fig.height / 2
     dx, dy = DOOR[0] - cx, DOOR[1] - cy
+    if away:
+        dx, dy = -dx, -dy - 400
     L = math.hypot(dx, dy) or 1
     ox, oy = int(round(-dx / L * w)), int(round(-dy / L * w))
     sh = np.roll(np.roll(a, oy, 0), ox, 1)
@@ -66,6 +74,18 @@ def place(base, rig_dir, key, foot, h, flip=False, rot=0, extra=None, k_haze=0.0
     if k_haze or dark:
         fig = haze(fig, k_haze, dark)
     fig = rim(fig, at, rim_k, w=rim_w)
+    if SKY:   # the sky glowing on them: a tint of its colour, a rim of it on the far side, a halo round the silhouette
+        rgb = np.asarray(fig.convert("RGB"), np.float32)
+        rgb = rgb + (255 - rgb) * np.array(SKY, np.float32) / 255 * 0.14
+        t = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA"); t.putalpha(fig.getchannel("A")); fig = t
+        fig = rim(fig, at, 1.0, col=SKY, w=rim_w + 2, away=True)
+        halo = Image.new("RGBA", fig.size, SKY + (0,))
+        pad = 40
+        big = Image.new("L", (fig.width + 2 * pad, fig.height + 2 * pad), 0)
+        big.paste(fig.getchannel("A"), (pad, pad))
+        big = big.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.75))
+        halo = Image.new("RGBA", big.size, SKY + (0,)); halo.putalpha(big)
+        base.alpha_composite(halo, (at[0] - pad, at[1] - pad))
     # a contact shadow of the figure's own shape, thrown down and away from the door
     if shadow:
         sh = Image.new("RGBA", fig.size, (12, 4, 10, 0))
