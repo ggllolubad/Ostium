@@ -173,4 +173,8 @@ const V = {
   },
 };
 
-module.exports = { card, hero, heroProbe, hit, stream, fall, E, foeAt, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };
+// the path a swung weapon's head travels: an arc round the pivot (the fist, or the shoulder) from angle a0 to a1
+// (degrees, screen: -90 is straight up), ending where the head is now; for trails and smears that follow the swing
+function swingArc(pivot, head, back = 110, n = 9) { const r = Math.hypot(head[0] - pivot[0], head[1] - pivot[1]), a1 = Math.atan2(head[1] - pivot[1], head[0] - pivot[0]), a0 = a1 - back * Math.PI / 180, pts = [];
+  for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, rr = r * (0.92 + 0.08 * i / n); pts.push([pivot[0] + Math.cos(a) * rr, pivot[1] + Math.sin(a) * rr]); } return pts; }
+module.exports = { card, hero, heroProbe, hit, stream, fall, E, foeAt, swingArc, foe, obj, V, palOf, typeOf, courseOf, FOE_POSES, ELEM };

@@ -1,14 +1,15 @@
 'use strict';
-// Hailstone (hybrid): the mace comes over from high above the helm like the hail falling round it, held square to the
-// raised forearm, and lands rimed on the head of a foe cowering under the ice.
+// Hailstone (hybrid): the mace, held head up above the elbow, comes over from behind the shoulder like the hail falling
+// round it, frost streaming off its head along the arc, and lands rimed on the head of a foe cowering under the ice.
 const hy = require('../hy');
 module.exports = () => {
-  const C = hy.card('bw_frostbite_bash', { land: [800, 330] }), pal = C.pal;
-  const pose = { torso: 24, head: 6, upperarm_n: -165, forearm_n: 50, hand_n: 132, thigh_n: -40, shin_n: 44, thigh_f: 36 };
-  const R = hy.heroProbe(C, 'bulwark', pose, { at: [330, 600], scale: 1.0, rot: 4, hand: 'hand_n' }), head = R.tip('mace'), hand = R.J('hand_n');
-  hy.fall(C, 'frost', [520, 40, 1100, 520], 20, { slant: 0.35 });
-  const F = hy.foeAt(C, 'cower', 'head', [head[0] + 36, head[1] + 68], { h: 520, feet: 612, fit: true });
+  const C = hy.card('bw_frostbite_bash', { land: [740, 240] }), pal = C.pal;
+  const pose = { torso: 12, head: 4, upperarm_n: -50, forearm_n: -25, hand_n: 65, thigh_n: -36, shin_n: 40, thigh_f: 30 };
+  const R = hy.heroProbe(C, 'bulwark', pose, { at: [290, 545], scale: 1.12, rot: 4, hand: 'hand_n' }), head = R.tip('mace'), fist = R.J('hand_n');
+  hy.fall(C, 'frost', [560, 30, 1100, 520], 18, { slant: 0.35 });
+  const F = hy.foeAt(C, 'cower', 'head', [head[0] + 34, head[1] + 64], { h: 520, feet: 612, fit: true });
+  hy.stream(C, 'frost', hy.swingArc(fist, head, 120).slice(0, -1), 18);
   R.draw();
-  hy.hit(C, [head[0] + 6, head[1] + 4], 100, [0.25, -1], { on: F });
+  hy.hit(C, [head[0] + 6, head[1] + 4], 100, [0.3, -1], { on: F });
   return C.svg();
 };

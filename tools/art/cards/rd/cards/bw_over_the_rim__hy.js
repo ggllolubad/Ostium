@@ -1,14 +1,16 @@
 'use strict';
-// Overhand (hybrid): the bulwark's arm high over the helm and the rim of the door; the mace, held square to the
-// raised forearm, comes over and lands on the foe's head.
+// Overhand (hybrid): the bulwark stands over the door's rim, slightly forward, elbow just below the chest and the mace
+// held up the way a mace is held, head above the elbow; it has come over from behind the shoulder and lands on top of
+// the foe's hood. The smear follows the head's arc round the fist.
 const hy = require('../hy');
 module.exports = () => {
-  const C = hy.card('bw_over_the_rim', { land: [800, 320] }), pal = C.pal;
-  const pose = { torso: 24, head: 6, upperarm_n: -175, forearm_n: 60, hand_n: 128, thigh_n: -40, shin_n: 44, thigh_f: 36 };
-  const R = hy.heroProbe(C, 'bulwark', pose, { at: [330, 600], scale: 1.0, rot: 4, hand: 'hand_n' }), head = R.tip('mace'), hand = R.J('hand_n');
-  const F = hy.foeAt(C, 'stand', 'head', [head[0] + 38, head[1] + 62], { h: 520, feet: 612, fit: true });
-  C.smear([hand[0] - 140, hand[1] - 150], [head[0] + 4, head[1] - 4], -90, 60, { op: 0.5 });
+  const C = hy.card('bw_over_the_rim', { land: [740, 240] }), pal = C.pal;
+  const pose = { torso: 12, head: 4, upperarm_n: -50, forearm_n: -25, hand_n: 65, thigh_n: -36, shin_n: 40, thigh_f: 30 };
+  const R = hy.heroProbe(C, 'bulwark', pose, { at: [290, 545], scale: 1.12, rot: 4, hand: 'hand_n' }), head = R.tip('mace'), fist = R.J('hand_n');
+  const F = hy.foeAt(C, 'stand', 'head', [head[0] + 30, head[1] + 74], { h: 520, feet: 612, fit: true });
+  const arc = hy.swingArc(fist, head, 120);
+  C.smear(arc[0], arc[arc.length - 1], -Math.hypot(head[0] - fist[0], head[1] - fist[1]) * 0.55, 60, { op: 0.5 });
   R.draw();
-  hy.hit(C, [head[0] + 6, head[1] + 4], 100, [0.25, -1], { on: F });
+  hy.hit(C, [head[0] + 4, head[1] - 2], 100, [0.3, -1], { on: F });
   return C.svg();
 };

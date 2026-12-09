@@ -1,14 +1,14 @@
 'use strict';
-// Rimed Mace (hybrid): a high flat swing over the door, the mace square to the raised forearm, frost trailing off its
-// head and rime bursting where it lands on the foe's head
+// Rimed Mace (hybrid): the mace held head up above the elbow swings over from behind the shoulder, a rime trail
+// following its head round the arc, and bursts in frost on top of the foe's hood.
 const hy = require('../hy');
 module.exports = () => {
-  const C = hy.card('bw_hoarfrost_blow', { land: [830, 260] }), pal = C.pal;
-  const pose = { torso: 24, head: 6, upperarm_n: -165, forearm_n: 50, hand_n: 136, thigh_n: -38, shin_n: 42, thigh_f: 34 };
-  const R = hy.heroProbe(C, 'bulwark', pose, { at: [320, 600], scale: 1.0, rot: 4, hand: 'hand_n' }), head = R.tip('mace');
-  const F = hy.foeAt(C, 'stand', 'head', [head[0] + 38, head[1] + 62], { h: 500, feet: 612, fit: true });
-  hy.stream(C, 'frost', [[head[0] - 440, head[1] + 60], [head[0] - 240, head[1] + 10], [head[0] - 40, head[1]]], 22);
+  const C = hy.card('bw_hoarfrost_blow', { land: [740, 240] }), pal = C.pal;
+  const pose = { torso: 12, head: 4, upperarm_n: -50, forearm_n: -20, hand_n: 60, thigh_n: -36, shin_n: 40, thigh_f: 30 };
+  const R = hy.heroProbe(C, 'bulwark', pose, { at: [290, 545], scale: 1.12, rot: 4, hand: 'hand_n' }), head = R.tip('mace'), fist = R.J('hand_n');
+  const F = hy.foeAt(C, 'stand', 'head', [head[0] + 34, head[1] + 60], { h: 500, feet: 612, fit: true });
+  hy.stream(C, 'frost', hy.swingArc(fist, head, 115, 10).slice(0, -1), 26);
   R.draw();
-  hy.hit(C, [head[0] + 6, head[1] + 4], 100, [0.25, -1], { on: F });
+  hy.hit(C, [head[0] + 6, head[1] + 4], 100, [0.3, -1], { on: F });
   return C.svg();
 };
