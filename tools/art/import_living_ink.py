@@ -5,6 +5,7 @@ Rooms:  out/scenes/battle/<world>/<room>_{far,mid,fore}.png (2x of the 1480x480 
 Rigs:   out/rig/**/<rig>/NN_<part>.png full-canvas bone layers + rig.json
         -> assets/art/rigs_li/<key>/<layer>.webp, cropped to the ink and scaled by RS
            data/rigs_li/<key>.json: canvas, ground, flip, bones {pivot, parent}, layers [{name, bone, z, pos, size}],
+           ink (the drawing's bounds, may reach past the canvas), full_box (where full.webp sits on the canvas),
            variants (swappable layers, e.g. the Elementalist's sign per element), all in the scaled space
         -> assets/art/rigs_li/<key>/full.webp, the rest pose, for portraits, the bestiary and previews
 
@@ -123,7 +124,12 @@ def import_rig(key, src):
     for f in glob.glob(os.path.join(dst, "*.webp")):
         os.remove(f)
     W, H = rig["canvas"]
-    full = Image.new("RGBA", (round(W * RS), round(H * RS)))
+    # the layer images may reach past the canvas (render_rig.js pad [left, top, right, bottom], Cole, 2026-12-09: no art
+    # cut off by its box): worked in that padded space here, then every position is put back on the canvas's own
+    # grid, so a part past the edge simply has a negative or overlong position
+    pl, pt, pr, pb = rig.get("pad") or [0, 0, 0, 0]
+    ox, oy = pl * RS, pt * RS
+    full = Image.new("RGBA", (round((W + pl + pr) * RS), round((H + pt + pb) * RS)))
     layers = []
     for L in rig["layers"]:
         im = Image.open(os.path.join(src, L["name"] + ".png")).convert("RGBA")
@@ -147,7 +153,7 @@ def import_rig(key, src):
         sil = Image.new("RGBA", full.size)
         for l in layers:
             sil.alpha_composite(l["_part"], (round(l["pos"][0]), round(l["pos"][1])))
-        nx, ny = body_normals(np.asarray(sil.getchannel("A"), np.float32) / 255.0, full.height)
+        nx, ny = body_normals(np.asarray(sil.getchannel("A"), np.float32) / 255.0, round(H * RS))
         for l in layers:
             if l["_sm"] is None:
                 continue
@@ -160,12 +166,18 @@ def import_rig(key, src):
             Image.fromarray((a * 255 + 0.5).astype(np.uint8), "RGB").save(os.path.join(dst, l["name"] + "_s.webp"), quality=Q, method=6)
     for l in layers:
         l.pop("_sm"), l.pop("_part")
+        l["pos"] = [round(l["pos"][0] - ox, 2), round(l["pos"][1] - oy, 2)]
+    # the rest pose: the canvas, grown to take in any ink past it; full_box is where it sits on the canvas's grid
     bb = full.getchannel("A").getbbox()
-    full.save(os.path.join(dst, "full.webp"), quality=Q, method=6)
+    cx0, cy0, cx1, cy1 = round(ox), round(oy), round(ox) + round(W * RS), round(oy) + round(H * RS)
+    ub = (min(cx0, bb[0]), min(cy0, bb[1]), max(cx1, bb[2]), max(cy1, bb[3])) if bb else (cx0, cy0, cx1, cy1)
+    full.crop(ub).save(os.path.join(dst, "full.webp"), quality=Q, method=6)
+    full_box = [ub[0] - cx0, ub[1] - cy0, ub[2] - ub[0], ub[3] - ub[1]]
+    bb = (bb[0] - cx0, bb[1] - cy0, bb[2] - cx0, bb[3] - cy0) if bb else None
     bones = {b: {"pivot": [round(v["pivot"][0] * RS, 2), round(v["pivot"][1] * RS, 2)], "parent": v["parent"]} for b, v in rig["bones"].items()}
     out = {"key": key, "source": os.path.relpath(src, os.path.dirname(os.path.dirname(src))), "scale": RS,
            "canvas": [round(W * RS), round(H * RS)], "ground": round(rig["ground"] * RS, 2), "flip": rig["flip"],
-           "ink": list(bb) if bb else None, "bones": bones, "layers": layers}
+           "ink": list(bb) if bb else None, "full_box": full_box, "bones": bones, "layers": layers}
     if relit:
         out["relit"] = True   # flat layers with <layer>_s.webp shading maps: drawn through shaders/rig_lit.gdshader
     # the creature's motion hints (render_rig passes the figure's `anim`): hand bone, strike / raise bones, notes
@@ -179,6 +191,8 @@ def import_rig(key, src):
             vdir = f"{base_dir}_{el}"
             if not os.path.isdir(vdir):
                 continue
+            vpad = json.load(open(os.path.join(vdir, "rig.json"))).get("pad") or [0, 0, 0, 0]   # its own margin
+            vox, voy = vpad[0] * RS, vpad[1] * RS
             vs = {}
             for L in rig["layers"]:
                 a, b = os.path.join(base_dir, L["name"] + ".png"), os.path.join(vdir, L["name"] + ".png")
@@ -197,7 +211,7 @@ def import_rig(key, src):
                             passes = {p: Image.open(os.path.join(vlit, p, L["name"] + ".png")) for p in ("l", "r", "u", "d")}
                             shade_map(flat, passes, box).resize(part.size, Image.LANCZOS).save(os.path.join(dst, fn + "_s.webp"), quality=Q, method=6)
                     part.save(os.path.join(dst, fn + ".webp"), quality=Q, method=6)
-                    vs[L["name"]] = {"file": fn, "pos": pos, "size": [part.width, part.height]}
+                    vs[L["name"]] = {"file": fn, "pos": [round(pos[0] - vox, 2), round(pos[1] - voy, 2)], "size": [part.width, part.height]}
             out["variants"][el] = vs
     os.makedirs(os.path.join(ROOT, "data", "rigs_li"), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, "data", "rigs_li", key + ".json"), "w"), indent=0)

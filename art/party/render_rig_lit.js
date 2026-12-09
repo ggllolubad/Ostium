@@ -41,17 +41,20 @@ async function main() {
     const dir = `${root}/${pass}`; fs.mkdirSync(dir, { recursive: true });
     for (const x of fs.readdirSync(dir)) fs.unlinkSync(`${dir}/${x}`);
     const defs = f.sharedDefs() + f.defs.join('\n');
-    const wrap = b => h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b;
-    const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${defs}</defs>${wrap(b)}</svg>`;
+    // the same margin past the canvas as the painted layers (render_rig.js measures it and keeps it in rig.json)
+    const rj = path.resolve(`out/rig/${mod}_${key}/rig.json`), pad = (fs.existsSync(rj) && JSON.parse(fs.readFileSync(rj, 'utf8')).pad) || [0, 0, 0, 0];
+    const PW = W + pad[0] + pad[2], PH = H + pad[1] + pad[3];
+    const wrap = b => `<g transform="translate(${pad[0]},${pad[1]})">${h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b}</g>`;
+    const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}"><defs>${defs}</defs>${wrap(b)}</svg>`;
     // a fresh page for every pass (one page through all five passes of the largest figures crashed)
     if (page) await page.close();
     page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
-    await page.setViewportSize({ width: W, height: H });
+    await page.setViewportSize({ width: PW, height: PH });
     const runs = f.runs();
     for (let z = 0; z < runs.length; z++) {
       const name = `${String(z).padStart(2, '0')}_${runs[z].bone}`;
       await show(page, svgOf(runs[z].body), path.resolve(dir, '_layer.svg'));
-      await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: W, height: H } });
+      await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
     }
     fs.rmSync(path.resolve(dir, '_layer.svg'), { force: true });
     console.log(`${key} ${pass}: ${runs.length} layers`);

@@ -59,8 +59,10 @@ static func hero_face(h: Dictionary) -> Texture2D:
 		if tex != null and j.bones.has("head"):
 			var hp: Array = j.bones.head.pivot
 			var r := 74.0
+			# full.webp can reach past the canvas (data/rigs_li full_box): the head's pivot is on the canvas's grid
+			var fb: Array = j.get("full_box", [0, 0, 0, 0])
 			at.atlas = tex
-			at.region = Rect2(hp[0] - r * 0.9, hp[1] - r * 1.25, r * 1.8, r * 2.0)
+			at.region = Rect2(hp[0] - fb[0] - r * 0.9, hp[1] - fb[1] - r * 1.25, r * 1.8, r * 2.0)
 			return at
 	var old: Texture2D = load(h.get("art", Data.HEROES[h.key].art))
 	at.atlas = old

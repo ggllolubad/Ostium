@@ -1176,7 +1176,12 @@ func _ruler_thumb(key: String, pos: Vector2, sz: Vector2) -> void:
 	var tex: Texture2D = load(path)
 	var at := AtlasTexture.new()
 	at.atlas = tex
-	at.region = Rect2(tex.get_width() * 0.12, tex.get_height() * 0.08, tex.get_width() * 0.76, tex.get_height() * 0.62)
+	# the head and shoulders, framed on the rig's own canvas (full.webp can reach past it: data/rigs_li full_box)
+	var j: Dictionary = Data._load_json(BoneRig.path_for(key)) if BoneRig.has_rig(key) else {}
+	var cw := float(j.canvas[0]) if j.has("canvas") else float(tex.get_width())
+	var ch := float(j.canvas[1]) if j.has("canvas") else float(tex.get_height())
+	var fb: Array = j.get("full_box", [0, 0, 0, 0])
+	at.region = Rect2(cw * 0.12 - float(fb[0]), ch * 0.08 - float(fb[1]), cw * 0.76, ch * 0.62)
 	var tr := TextureRect.new()
 	tr.texture = at
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

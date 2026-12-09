@@ -19,15 +19,28 @@ async function main() {
   const dir = `out/rig/${mod}_${key}`; fs.mkdirSync(dir, { recursive: true });
   for (const x of fs.readdirSync(dir)) fs.unlinkSync(`${dir}/${x}`);
   const defs = f.sharedDefs() + f.defs.join('\n');
-  const wrap = b => h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b;
-  const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${defs}</defs>${wrap(b)}</svg>`;
-  const browser = await chromium.launch(LAUNCH); const page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
-  await page.setViewportSize({ width: W, height: H });
   const runs = f.runs(), layers = [];
+  const browser = await chromium.launch(LAUNCH); const page = await browser.newPage(); page.setDefaultTimeout(0);   // the largest layers take minutes
+  // the figure's own extent (Cole, 2026-12-09: no art cut off by its box): parts drawn past the rig's canvas (a crown, a
+  // halo, a raised weapon) get a margin of their own, so the layers hold the whole drawing. Measured on the geometry
+  // alone (no defs: nothing is painted from it, and the full defs with every layer at once crashed the largest rulers).
+  // The canvas, pivots and ground stay as drawn; rig.json's pad [left, top, right, bottom] says how far the layer
+  // images reach past it.
+  const flipG = b => h.flip ? `<g transform="translate(${W},0) scale(-1,1)">${b}</g>` : b;
+  await page.setViewportSize({ width: W, height: H });
+  await show(page, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><g id="__all">${flipG(runs.map(r => r.body).join(''))}</g></svg>`, path.resolve(dir, '_measure.svg'));
+  const bb = await page.evaluate(() => { const r = document.getElementById('__all').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+  fs.rmSync(path.resolve(dir, '_measure.svg'), { force: true });
+  const M = 32, over = v => v > 0.5 ? Math.ceil(v) + M : 0;
+  const pad = [over(-bb[0]), over(-bb[1]), over(bb[2] - W), over(bb[3] - H)];
+  const PW = W + pad[0] + pad[2], PH = H + pad[1] + pad[3];
+  const wrap = b => `<g transform="translate(${pad[0]},${pad[1]})">${flipG(b)}</g>`;
+  const svgOf = b => `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}"><defs>${defs}</defs>${wrap(b)}</svg>`;
+  await page.setViewportSize({ width: PW, height: PH });
   for (let z = 0; z < runs.length; z++) {
     const name = `${String(z).padStart(2, '0')}_${runs[z].bone}`;
     await show(page, svgOf(runs[z].body), path.resolve(dir, '_layer.svg'));
-    await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: W, height: H } });
+    await page.screenshot({ path: `${dir}/${name}.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
     layers.push({ name, bone: runs[z].bone, z });
   }
   fs.rmSync(path.resolve(dir, '_layer.svg'), { force: true });
@@ -35,13 +48,13 @@ async function main() {
   const html = path.resolve(dir, '_check.html');
   fs.writeFileSync(html, `<html><body style="margin:0;background:transparent">${layers.map(l => `<img src="${l.name}.png" style="position:absolute;left:0;top:0">`).join('')}</body></html>`);
   await page.goto('file://' + html);
-  await page.screenshot({ path: `${dir}/check.png`, omitBackground: true, clip: { x: 0, y: 0, width: W, height: H } });
+  await page.screenshot({ path: `${dir}/check.png`, omitBackground: true, clip: { x: 0, y: 0, width: PW, height: PH } });
   fs.unlinkSync(html);
   await browser.close();
   const mirror = p => h.flip ? [W - p[0], p[1]] : p;
   const bones = Object.fromEntries(Object.entries(f.joints).map(([k, v]) => [k, { pivot: mirror(v.pivot), parent: v.parent }]));
   const missing = [...new Set(layers.map(l => l.bone))].filter(b => b !== 'root' && !bones[b]);
-  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], ground: f.o.groundY, flip: !!h.flip, bones, layers, anim: h.anim }, null, 1));
-  console.log(`${key}: ${layers.length} layers, ${Object.keys(bones).length} bones${missing.length ? ', MISSING JOINTS: ' + missing.join(',') : ''}`);
+  fs.writeFileSync(`${dir}/rig.json`, JSON.stringify({ key, module: mod, canvas: [W, H], pad, ground: f.o.groundY, flip: !!h.flip, bones, layers, anim: h.anim }, null, 1));
+  console.log(`${key}: ${layers.length} layers, ${Object.keys(bones).length} bones${pad.some(v => v) ? ', pad ' + pad.join(',') : ''}${missing.length ? ', MISSING JOINTS: ' + missing.join(',') : ''}`);
 }
 main().catch(e => { console.error(e); process.exit(1); });
