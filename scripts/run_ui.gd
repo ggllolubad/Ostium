@@ -1883,6 +1883,7 @@ func show_field_camp() -> void:
 	Tutor.offer.call_deferred("camp")
 	_story_art(_vignette("field_camp"), STORY_ART_POS, Vector2(STORY_ART_SIZE.x, 300))
 	_counter("food", str(Run.r.supplies.food), Vector2(1330, 150))
+	_counter("tools", str(Run.r.supplies.get("tools", 0)), Vector2(1330, 196))
 	# the company round the fire, under the picture: how each stands before the night
 	var hs := Run.living()
 	var cw: float = STORY_ART_SIZE.x / maxf(1.0, hs.size())
@@ -1908,6 +1909,15 @@ func show_field_camp() -> void:
 			return
 		Run.r.supplies.food -= 2
 		_upgrade_each(Run.living().duplicate(), func(): _done_node("The company hones its craft by the fire.")), can)
+	y += 96.0
+	# deck thinning (Cole, 2026-12-08): the night spent mending the kit, one card struck per hero, for 1 tools
+	_slip("Mend the kit: each hero strikes one card · 1 tools", Vector2(STORY_X, y), STORY_W, func():
+		var why := Run.camp_strike()
+		if why != "":
+			_toast(why)
+			return
+		_strike_each(Run.living().duplicate(), func(): _done_node("By the fire the company mends its kit and leaves the dead weight behind.")),
+		can and int(Run.r.supplies.get("tools", 0)) >= 1 and Run.living().any(func(h): return Run.can_strike(h)))
 	_btn("Press on", FOOT_R, Vector2(220, 52), func(): _done_node(""))
 
 ## A screen's own illustration if it has one (assets/art/ui/vignettes/<name>.png), else the current room's painting.
@@ -2229,7 +2239,7 @@ func show_forge() -> void:
 
 # ================================================================== rewards queue
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
-func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable) -> void:
+func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable, strike := Callable()) -> void:
 	next_who = _owner(h)   # co-op: each player picks for their own heroes
 	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s, or none." if legendary else "One card into %s's deck, or none.") % h.name)
 	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(140, 300), Vector2(200, 240)), h)
@@ -2255,7 +2265,45 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		_card(cid, Vector2(x, 228), sc, func(): take.call(cid))
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)
 	nb.add_theme_font_size_override("font_size", 22)
-	_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
+	if strike.is_valid():
+		# deck thinning (Cole, 2026-12-08): the reward can be a card struck instead of a card taken
+		var ok := Run.can_strike(h)
+		var sb := _btn("Strike one instead", Vector2(790, 838), Vector2(300, 56), strike, null,
+			"Take no card; remove one card from %s's deck instead." % h.name if ok else "%s's deck is down to %d cards: nothing more can be struck." % [h.name, Run.MIN_DECK])
+		sb.add_theme_font_size_override("font_size", 22)
+		sb.disabled = not ok
+		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(370, 30), 19, UiStyle.font_it, UiStyle.BROWN)
+	else:
+		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
+
+## One card struck from `h`'s deck: every card shown once, a click removes one copy and calls `picked(card id)`;
+## the footer button (`pass_label`) calls `pass_cb` instead.
+func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, pass_label: String, pass_cb: Callable) -> void:
+	next_who = _owner(h)
+	_writ(title, sub)
+	_oval(h, Vector2(SHEET_L + 80, 196), 90)
+	var dk := _lbl("%d cards" % h.deck.size(), Vector2(SHEET_L + 40, 300), Vector2(170, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var ids := []
+	for cid in h.deck:
+		if not ids.has(cid):
+			ids.append(cid)
+	var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
+	for i in ids.size():
+		var cc: String = ids[i]
+		_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); Run.save(); picked.call(cc))
+	_btn(pass_label, FOOT_R + Vector2(-60, 0) if pass_label.length() > 14 else FOOT_R, Vector2(280 if pass_label.length() > 14 else 220, 52), pass_cb)
+
+## Each hero in turn strikes one card (or passes), then `done`. Heroes at the smallest deck are passed over.
+func _strike_each(hs: Array, done: Callable) -> void:
+	while not hs.is_empty() and not Run.can_strike(hs[0]):
+		hs.pop_front()
+	if hs.is_empty():
+		done.call()
+		return
+	var h: Dictionary = hs.pop_front()
+	_strike_pick(h, "Mend the Kit", "%s: strike one card from the deck, or pass." % h.name,
+		func(cc): Telemetry.removed(h, cc, "camp"); _strike_each(hs, done), "Pass", func(): _strike_each(hs, done))
 
 ## A reward shown as an object: its icon large on a parchment slip, the name beneath, then what it does.
 func _reward_icon(icon_id: String, name: String, text: String) -> void:
@@ -2285,9 +2333,17 @@ func show_reward() -> void:
 			if h.dead:
 				next.call()
 				return
-			var picks := Run.card_choices(h)
+			var picks: Array = p.get("picks", [])
+			if picks.is_empty():
+				picks = Run.card_choices(h)
+				p.picks = picks   # the same choices after a reload or coming Back from striking
+				Run.save()
 			_spoils_pick(h, picks, false, func(cid): Telemetry.offer(h, "card", picks, cid); h.deck.append(cid); next.call(),
-				func(): Telemetry.offer(h, "card", picks, ""); next.call())
+				func(): Telemetry.offer(h, "card", picks, ""); next.call(),
+				func():
+					Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
+					Run.save()
+					show_reward())
 		"waypoint":
 			Run.r.pending.pop_front()
 			Run.save()
@@ -2384,18 +2440,18 @@ func show_reward() -> void:
 				tb.add_theme_font_size_override("font_size", 19)
 		"remove":
 			var h: Dictionary = Run.r.heroes[p.hero]
-			next_who = _owner(h)
-			_writ("Cull the Deck", "Remove one card from %s's deck." % h.name)
-			_oval(h, Vector2(SHEET_L + 80, 196), 90)
-			var ids := []
-			for cid in h.deck:
-				if not ids.has(cid):
-					ids.append(cid)
-			var pts: Array = _grid(ids.size(), Rect2(SHEET_L + 270.0, 190.0, SHEET_R - SHEET_L - 270.0, FOOT_Y - 210.0))
-			for i in ids.size():
-				var cc: String = ids[i]
-				_card(cc, pts[i], pts[-1].x, func(): h.deck.erase(cc); Telemetry.removed(h, cc, "cull"); next.call())
-			_btn("Keep them all", FOOT_R, Vector2(220, 52), next)
+			if p.has("instead"):
+				# struck instead of a card reward: Back returns to the same three cards
+				var picks: Array = p.instead
+				_strike_pick(h, "Strike a Card", "Instead of a new card, remove one from %s's deck." % h.name,
+					func(cc): Telemetry.offer(h, "card", picks, "!strike"); Telemetry.removed(h, cc, "reward"); next.call(),
+					"Back to the cards", func():
+						Run.r.pending[0] = {"kind": "card", "hero": p.hero, "picks": picks}
+						Run.save()
+						show_reward())
+			else:
+				_strike_pick(h, "Cull the Deck", "Remove one card from %s's deck." % h.name,
+					func(cc): Telemetry.removed(h, cc, "cull"); next.call(), "Keep them all", next)
 		_:
 			next.call()
 

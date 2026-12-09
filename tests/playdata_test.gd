@@ -157,6 +157,15 @@ func _init() -> void:
 	ok(unclean == 1, "a session left open is sent as unclean at the next launch")
 	Telemetry.session_end("quit")
 	ok(Telemetry.RELAY_URL == "" or Telemetry.RELAY_URL.begins_with("https://"), "the relay address is https or unset")
+	# --- deck thinning: never below the smallest deck; mending the kit costs 2 food and 1 tools
+	var hh := {"deck": ["a", "b", "c", "d", "e", "f", "g", "h"]}
+	ok(Run.can_strike(hh), "an 8-card deck can be struck")
+	hh.deck.pop_back()
+	ok(not Run.can_strike(hh), "a %d-card deck cannot" % Run.MIN_DECK)
+	Run.r.supplies = {"food": 2, "tools": 0}
+	ok(Run.camp_strike() != "" and Run.r.supplies.food == 2, "no tools: the camp cannot mend the kit, and no food is spent")
+	Run.r.supplies.tools = 1
+	ok(Run.camp_strike() == "" and Run.r.supplies.food == 0 and Run.r.supplies.tools == 0, "mending the kit spends 2 food and 1 tools")
 	print("outbox: " + SaveIO.path("playdata/outbox"))
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

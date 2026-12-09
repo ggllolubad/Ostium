@@ -982,6 +982,26 @@ static func field_camp(choice: String) -> String:
 	save()
 	return "The company sleeps. Wounds close and nerves settle a little." if choice == "rest" else "The company talks through the night. Stress eases."
 
+## Deck thinning (Cole, 2026-12-08): a card reward may be traded for striking a card ("Strike one instead"), and a
+## field camp may be spent striking one card per hero for 1 tools. Neither takes a deck below MIN_DECK cards, so a
+## hero never draws their whole deck every round.
+const MIN_DECK := 7
+
+static func can_strike(h: Dictionary) -> bool:
+	return h.get("deck", []).size() > MIN_DECK
+
+## The night spent mending the kit: costs the camp's 2 food and 1 tools; each hero then strikes one card (or passes).
+static func camp_strike() -> String:
+	if int(r.supplies.food) < 2:
+		return "Not enough food to make camp (2 needed)."
+	if int(r.supplies.get("tools", 0)) < 1:
+		return "No tools to mend the kit with."
+	r.supplies.food -= 2
+	r.supplies.tools -= 1
+	r.visited_camp = true
+	save()
+	return ""
+
 static func infirmary_heal(h: Dictionary) -> String:
 	var cost := price(20)
 	if r.gold < cost: return "Not enough gold."

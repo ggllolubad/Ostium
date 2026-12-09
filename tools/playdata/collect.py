@@ -18,7 +18,8 @@ Cards, for every card, by calling,
   drawn / played / play%       in fights; play% = played / drawn
   unplayed / retained / sly    left in hand at round end, kept by Retain, played by Sly
   decks / win% / vs calling    descents that ended with it in the deck, their win rate, and that minus the calling's
-  upgraded / removed
+  upgraded / removed           removed counts every strike (merchant, cull, reward "Strike one instead", camp)
+The "(struck instead)" row per calling is how often a reward was traded for striking a card.
 
 Usage (from the repo root):
   python3 tools/playdata/collect.py                    # pull, tally everything
@@ -113,7 +114,7 @@ def tally(recs, cards):
         cw = wins / runs if runs else 0.0
         pct = lambda a, b: round(100.0 * a / b, 1) if b else ""
         out.append({
-            "calling": h, "card": c, "name": cd.get("name", c), "rarity": cd.get("rarity", "?"), "cost": cd.get("cost", ""),
+            "calling": h, "card": c, "name": "(struck instead)" if c == "!strike" else cd.get("name", c), "rarity": cd.get("rarity", "?"), "cost": cd.get("cost", ""),
             "offered": v["offered"], "picked": v["picked"], "pick%": pct(v["picked"], v["offered"]),
             "shop": v["shop"], "bought": v["bought"],
             "drawn": v["drawn"], "played": v["played"], "play%": pct(v["played"], v["drawn"]),
