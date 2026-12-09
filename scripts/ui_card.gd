@@ -458,6 +458,16 @@ func remote_hover(on: bool, col: Color) -> void:
 		modulate = Color(0.62, 0.6, 0.57, 0.92)
 		unlift()
 
+## Another player's hover on a card that is not in a hand (a reward, an upgrade, a card for sale): lifted as if hovered
+## here; the colour of the player's ink is shown by the ring and name the screen puts round it.
+func remote_lift(on: bool) -> void:
+	if fanned:
+		return
+	_set_hover_fx(on)
+	var tw := create_tween().set_trans(Tween.TRANS_BACK if on else Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "position:y", base_y - 18 if on else base_y, 0.22 if on else 0.16)
+	z_index = 5 if on else 0
+
 func unlift() -> void:
 	_hover = false
 	z_index = 0

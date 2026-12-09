@@ -25,6 +25,7 @@
   "recruits": {"count": 3, "price": [24, 46], "veteran_chance": 0.25},
   "rest_stress": 12,
   "shattered_runs": 2,
+  "abandon": {"_doc": "A descent given up from the church while it is saved (Cole, 2026-12-08): every hero who went comes home with this much more stress, and the descent pays this share of its Ostia.", "stress": 20, "ostia_mult": 0.5},
   "gold_rate": 10,
   "infirmarium": {
     "treat": {"name": "Set and stitch", "price": 20, "text": "Treat one injury."},

@@ -1263,6 +1263,27 @@ static func hidden_cache() -> String:
 	return "You pry the cache open: %d gold, a %s%s." % [g, C.runes[rn].name, extra]
 
 # ------------------------------------------------------------------ end of run, save and load
+## A descent saved and left can be given up from the church (Cole, 2026-12-08): the company turns back. It ends as a
+## loss, every hero who went comes home with extra stress, and the descent pays only a share of its Ostia
+## (data/abbey.json "abandon"). Loads the saved descent first; false if there is none.
+static func abandon() -> bool:
+	if r.is_empty() and not load_run():
+		return false
+	var ab: Dictionary = Abbey.A.get("abandon", {})
+	r.erase("fight")
+	r.outcome = "abandoned"
+	for h in r.heroes:
+		if not h.get("dead", false):
+			h.stress = min(200, int(h.stress) + int(ab.get("stress", 20)))
+	say("The company turns back before the descent is done.")
+	save()
+	return true
+
+## True while a descent of your own is saved and not finished: the company is still below, so the abbey keeps its
+## hands off them (no changing the company, healing, re-arming or recruiting) until it is finished or given up.
+static func descent_underway() -> bool:
+	return not guest and has_save()
+
 static func end_run() -> int:
 	Telemetry.run_end()
 	var depth := current_layer()
@@ -1307,6 +1328,8 @@ static func end_run() -> int:
 		meta.stats = st
 	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
 	o = int(round(o * vow_mult("ostia")))
+	if r.outcome == "abandoned":
+		o = int(round(o * float(Abbey.A.get("abandon", {}).get("ostia_mult", 0.5))))
 	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn
 	if not r.heroes.is_empty() and r.heroes[0].has("id"):
 		var home := Abbey.return_home()

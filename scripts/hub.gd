@@ -1028,7 +1028,14 @@ func _speak() -> void:
 	tw.tween_callback(box.queue_free)
 
 # ================================================================== panels
+## The rooms that act on the company's heroes. While a descent of your own is saved and unfinished the company is still
+## below, so these keep their hands off them until it is finished or given up at the church (Cole, 2026-12-08).
+const AWAY_SHUT := ["company", "guesthouse", "infirmarium", "smithy"]
+
 func open_panel(shop: String, focus := -1) -> void:
+	if AWAY_SHUT.has(shop) and Run.descent_underway():
+		note("The company is still below, where you left them. Continue the descent from the church, or abandon it there, before you change the company, tend them or re-arm them.")
+		return
 	if panel != null:
 		panel.queue_free()
 	caption.visible = false
@@ -1394,6 +1401,9 @@ func _play() -> void:
 	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	pan.tween_callback(func():
 		hud.visible = true
+		# the company board, now: the garth's HUD was built before the gate opened or the host's abbey arrived, so the
+		# board only appeared after a building was entered and left (Cole, 2026-12-08)
+		_presence()
 		input_on = true
 		if Demo.active():
 			demo_noted = true

@@ -33,6 +33,8 @@ var tags: Array = []     # what each is ("btn:Onward", "card:strike", "node:12")
 var who := 1             # who may press the buttons being made now
 var next_who := 1        # who decides the next screen (set before building it)
 # the church in co-op: guests watch the host's preparations and suggest
+var shown: Array = []    # co-op: this screen's cards and buttons in the order made, so a hover can be named by number
+var remote_marks := {}   # co-op: slot -> what that player's hover put up here (a magnified card, a ring, a name tag)
 var watching := false    # a guest's view of the host's church
 var church_page := ""    # the host's church page drawn now: "doors" or "prepare"
 var sugg_key := ""       # set before making a button a guest's click suggests
@@ -133,6 +135,79 @@ func press(prefix: String) -> bool:
 			return true
 	return false
 
+## Co-op: every player sees the screen of whoever is choosing (Cole, 2026-12-08). The screens are built the same on
+## every machine, so a card or button is named by its number on the screen; hovering one here shows it on the others'
+## screens, lifted and ringed in this player's ink with their name over it, and a card magnified as it is here.
+func _share_hover(n: Control) -> void:
+	if not _lock():
+		return
+	var i := shown.size()
+	shown.append(n)
+	var sr := serial
+	n.mouse_entered.connect(func(): main.coop.run_hover(sr, i, true))
+	n.mouse_exited.connect(func(): main.coop.run_hover(sr, i, false))
+
+## Another player's hover arrived: put up (or take down) its marks on this screen.
+func remote_hover(slot: int, sr: int, i: int, on: bool) -> void:
+	var old: Array = remote_marks.get(slot, [])
+	for m in old:
+		if not is_instance_valid(m):
+			continue
+		if shown.has(m):
+			(m as UiCard).remote_lift(false)
+		else:
+			m.queue_free()
+	remote_marks.erase(slot)
+	if not on or sr != serial or i < 0 or i >= shown.size() or not is_instance_valid(shown[i]):
+		return
+	var col: Color = Coop.COLORS[(slot - 1) % 4]
+	var n: Control = shown[i]
+	var marks := []
+	var r := n.get_global_rect()
+	if n is UiCard:
+		var cv := n as UiCard
+		cv.remote_lift(true)
+		marks.append(cv)
+		if cv.scale.x < 1.2:
+			var big := UiCard.new()
+			big.setup(main, -1, -1, cv.card_id)
+			big.scale = Vector2(MAGNIFY, MAGNIFY)
+			var w := UiCard.W * MAGNIFY
+			var hgt := UiCard.H * MAGNIFY
+			var x := r.end.x + 14.0 if r.end.x + 14.0 + w < 1560.0 else r.position.x - 14.0 - w
+			big.position = Vector2(x, clampf(r.get_center().y - hgt / 2.0, 172.0, 1000.0 - 30.0 - hgt)) - screen.global_position
+			big.base_y = big.position.y
+			big.z_index = 60
+			screen.add_child(big)
+			_no_mouse(big)
+			_no_mouse.call_deferred(big)
+			marks.append(big)
+	# a ring of the player's ink round the card or button
+	var ring := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.draw_center = false
+	sb.border_color = col
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(6)
+	ring.add_theme_stylebox_override("panel", sb)
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.position = r.position - Vector2(5, 5) - screen.global_position
+	ring.size = r.size + Vector2(10, 10)
+	ring.z_index = 55
+	screen.add_child(ring)
+	marks.append(ring)
+	var tag := UiStyle.label(main.coop.slot_name(slot), 16, UiStyle.font_sc, col)
+	tag.add_theme_constant_override("outline_size", 6)
+	tag.add_theme_color_override("font_outline_color", UiStyle.CREAM)
+	tag.position = Vector2(r.get_center().x - 80, r.end.y + 8) - screen.global_position   # under it, clear of titles above
+	tag.size = Vector2(160, 22)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.z_index = 61
+	screen.add_child(tag)
+	marks.append(tag)
+	remote_marks[slot] = marks
+
 ## Co-op: who decides on this screen, on a slip at the foot of the sheet, in their ink.
 func _coop_banner(who: int) -> void:
 	var co: Coop = main.coop
@@ -182,6 +257,8 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	acts = []
 	perms = []
 	tags = []
+	shown = []
+	remote_marks = {}
 	who = next_who
 	next_who = 1
 	if _lock():
@@ -257,6 +334,7 @@ func _btn(text: String, pos: Vector2, sz: Vector2, cb: Callable, parent: Node = 
 	sugg_key = ""
 	sugg_label = ""
 	b.pressed.connect(_act(cb, "btn:" + text))
+	_share_hover(b)
 	if not _may(who):
 		b.disabled = true
 		b.tooltip_text = ("%s chooses." % main.coop.slot_name(who)) + ("\n" + tip if tip != "" else "")
@@ -287,6 +365,7 @@ func _card(cid: String, pos: Vector2, sc := 0.7, cb := Callable(), parent: Node 
 	cv.scale = Vector2(sc, sc)
 	cv.position = pos
 	cv.base_y = pos.y
+	_share_hover(cv)
 	if cb.is_valid():
 		cv.reward_cb = _act(cb, "card:" + cid)
 		if not _may(who):
@@ -468,11 +547,16 @@ func show_hub() -> void:
 	_lbl("Ostia %d  ·  doors open %d of 15  ·  worlds cleared %d" % [Run.meta.ostia, 15 if road_open else Run.meta.doors.size(), Run.meta.cleared.size()], Vector2(136, 954), Vector2(812, 24), 15, UiStyle.font_sc, UiStyle.GOLD_D)
 	# one large action, the rest beneath it only when they apply, then the way out set quietly at the foot
 	# (2026-12-04: seven equal buttons crowded this corner; "unlock all" moved to Settings as a playtest option)
-	_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
+	# a descent saved and left is still going (Cole, 2026-12-08): it is continued or given up from here, and no new one
+	# sets out over it
+	var underway := Run.has_save() and not Run.guest
 	var row := []
-	if Run.has_save():
-		row.append(["Continue the descent", _continue_run, "Back to the descent you left."])
-	if road_open:
+	if underway:
+		_go("Continue the descent", Vector2(1010, 736), Vector2(480, 76), _continue_run)
+		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, and the descent pays only half its Ostia."])
+	else:
+		_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
+	if road_open and not underway:
 		row.append(["Cast lots", _cast_lots, "Choose a random door."])
 	if OS.is_debug_build():
 		row.append(["Practice a room", _practice, "Development builds only."])
@@ -1000,6 +1084,36 @@ func _continue_run() -> void:
 			main.coop.set_out(true)   # the company goes down again together, where the host left off
 		return
 	resume_screen()
+
+## Giving up a saved descent (Cole, 2026-12-08): asked once, with the cost spelt out, then the homecoming as a loss.
+func _abandon_ask() -> void:
+	var ab: Dictionary = Abbey.A.get("abandon", {})
+	var dim := ColorRect.new()
+	dim.color = UiStyle.DIM
+	dim.size = Vector2(1600, 1000)
+	Stage.bleed(dim)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	screen.add_child(dim)
+	var p := _panel(Vector2(400, 300), Vector2(800, 380))
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var parts: Array = [dim, p]
+	var t := _lbl("Abandon the descent?", Vector2(440, 330), Vector2(720, 50), 34, UiStyle.font_bl, UiStyle.RED_D)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	parts.append(t)
+	parts.append(_rich("[center]The company turns back and climbs home. The descent ends as a loss: nothing more is won below, every hero who went comes home with %d more stress, and the order pays only %d%% of the Ostia it would have paid. Those who fell stay fallen.[/center]" % [int(ab.get("stress", 20)), int(round(float(ab.get("ostia_mult", 0.5)) * 100))],
+		Vector2(450, 396), Vector2(700, 150), 19))
+	var close := func():
+		for n in parts:
+			if is_instance_valid(n):
+				n.queue_free()
+	var turn := func():
+		close.call()
+		if Run.abandon():
+			show_end()
+		else:
+			_toast("The save could not be read.")
+	parts.append(_btn("Turn back", Vector2(450, 580), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
+	parts.append(_btn("Keep the descent", Vector2(810, 580), Vector2(340, 60), close, null, "Leave it saved, to continue later."))
 
 ## Where a saved descent picks up: the room being resolved, or the map.
 func resume_screen() -> void:
@@ -1676,7 +1790,12 @@ func show_merchant() -> void:
 			_pick_upgrade(hh, show_merchant, Run.price(60)), "See every copy in the deck, hover to preview, confirm before paying.")
 		y += rh
 	who = 1
-	_go("Leave", FOOT_R, Vector2(220, 56), func(): _done_node(""))
+	# the camp's market (Cole, 2026-12-08): a way back to the camp's other tents, besides leaving the camp altogether
+	if String(Run.node(Run.r.at).get("type", "")) == "waypoint":
+		_btn("Back to the camp", Vector2(SHEET_L, FOOT_Y), Vector2(260, 52), show_waypoint, null, "The forge, the infirmary and the rest of the camp.")
+		_go("Leave the camp", FOOT_R, Vector2(220, 56), func(): _done_node(""))
+	else:
+		_go("Leave", FOOT_R, Vector2(220, 56), func(): _done_node(""))
 	Run.save()
 
 const SLOT_WORD := {"weapon": "weapon", "armor": "armour", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
@@ -1908,7 +2027,10 @@ func show_field_camp() -> void:
 			_toast("Not enough food to make camp (2 needed).")
 			return
 		Run.r.supplies.food -= 2
-		_upgrade_each(Run.living().duplicate(), func(): _done_node("The company hones its craft by the fire.")), can)
+		var back := func():
+			Run.r.supplies.food += 2   # nothing honed yet: the food goes back in the pack
+			show_field_camp()
+		_upgrade_each(Run.living().duplicate(), func(): _done_node("The company hones its craft by the fire."), back), can)
 	y += 96.0
 	# deck thinning (Cole, 2026-12-08): the night spent mending the kit, one card struck per hero, for 1 tools
 	_slip("Mend the kit: each hero strikes one card · 1 tools", Vector2(STORY_X, y), STORY_W, func():
@@ -1926,17 +2048,19 @@ func _vignette(name: String) -> String:
 	return p if ResourceLoader.exists(p) else _room_art()
 
 ## One upgrade for each hero in turn, then `done`. A hero may pass.
-func _upgrade_each(hs: Array, done: Callable) -> void:
+## `back` (Cole, 2026-12-08) returns to the screen this came from; it is offered only on the first hero's screen, before
+## any card has been changed.
+func _upgrade_each(hs: Array, done: Callable, back := Callable()) -> void:
 	if hs.is_empty():
 		done.call()
 		return
 	var h: Dictionary = hs.pop_front()
-	_pick_upgrade(h, func(): _upgrade_each(hs, done))
+	_pick_upgrade(h, func(): _upgrade_each(hs, done), 0, back)
 
 ## Upgrading (playtest 2026-12-01): every card in the deck is shown, duplicates included, and an upgrade changes only
 ## the one copy picked. Hovering a card shows its upgraded face beside it; picking one asks for confirmation with the
 ## card as it is and as it will be, side by side.
-func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
+func _pick_upgrade(h: Dictionary, after: Callable, cost := 0, back := Callable()) -> void:
 	var can := 0
 	for cid in h.deck:
 		if _upgradable(String(cid)):
@@ -1977,14 +2101,17 @@ func _pick_upgrade(h: Dictionary, after: Callable, cost := 0) -> void:
 		var y: float = pts[k].y
 		var up := _upgradable(cid)
 		var idx := i
-		var cv := _card(cid, Vector2(x, y), sc, (func(): _confirm_upgrade(h, idx, after, cost)) if up else Callable())
+		var cv := _card(cid, Vector2(x, y), sc, (func(): _confirm_upgrade(h, idx, after, cost, back)) if up else Callable())
 		_magnify(cv)
 		if not up:
 			cv.modulate = Color(0.7, 0.66, 0.6, 0.75)
 			cv.tooltip_text = "Already upgraded." if cid.ends_with("+") else "This card has no upgrade."
 		else:
 			cv.mouse_entered.connect(func(): _upgrade_preview(pv, pv_l, cid))
-	_btn("Pass", FOOT_R, Vector2(220, 52), after)
+	if back.is_valid():
+		_btn("Back", Vector2(SHEET_L, FOOT_Y), Vector2(220, 52), back, null, "Back to the last screen. Nothing has been upgraded yet.")
+	# at the market an upgrade is bought one at a time, so passing is going back to the stall
+	_btn("Back to the market" if cost > 0 else "Pass", FOOT_R, Vector2(220, 52), after)
 
 ## A small card on a crowded screen (Strike a Card, Upgrade a Card) shows a full-size copy beside it while hovered, so
 ## its text can be read (2026-12-04: up to fifteen cards at half size were hard to read). The copy sits to the right of
@@ -2085,7 +2212,7 @@ func _upgrade_diff(cid: String) -> String:
 		return ""
 	return ("Upgrade: " + ", ".join(parts) + ".") if not parts.is_empty() else ""
 
-func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> void:
+func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back := Callable()) -> void:
 	var cid: String = h.deck[idx]
 	next_who = _owner(h)
 	_writ("Upgrade %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name)
@@ -2110,7 +2237,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int) -> vo
 			Telemetry.upgrade(h, cid)
 		Run.save()
 		after.call())
-	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost))
+	_btn("Back", Vector2(800 + 180 - 96, FOOT_Y), Vector2(200, 52), func(): _pick_upgrade(h, after, cost, back))
 
 ## The Camp (2026-12-04: rows of identical small buttons over empty parchment). Each hero's row offers only what
 ## applies to them, greyed when it would do nothing or cannot be paid; hovering a treatment shows its result on that
@@ -2532,7 +2659,8 @@ func show_end() -> void:
 	Sfx.music("mus.victory" if won else "mus.defeat", 1.0)   # a short cue that ends
 	var depth := Run.current_layer()
 	var o := Run.end_run()
-	_screen("The Door Closes Behind You" if won else "The Deep Keeps Them", "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
+	var turned := String(Run.r.outcome) == "abandoned"
+	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
 	for wk in Run.r.get("opened", []):
 		if not Demo.world_in_demo(wk):

@@ -1317,11 +1317,7 @@ function mireMother() {
   // crow's feet fanning back from the outer corner
   for (let i = 0; i < 7; i++) { const a = Math.PI - 0.55 + i * 0.18, p = add(O, [-14, 0]), l = 60 + f.r() * 60; W.crease(f, [p, add(p, rot([l * 0.5, (f.r() - 0.5) * 6], a)), add(p, rot([l, (f.r() - 0.5) * 10], a))], 4 + f.r() * 3, { lip: 3 }); }
 
-  // ---- the far eye, foreshortened behind the bridge: a sliver of green under a heavy lid
-  f.flat(ell([1388, 692], 28, 22, 0, 12), '#0e0604', { op: 0.7 });
-  const efD = f.part([[1370, 694], [1388, 686], [1404, 690], [1408, 702], [1392, 708], [1374, 702]], { fill: '#a08c62', shade: 0.4, inkW: 1.4, inkHeavy: 1.6, cast: false, hatch: false });
-  clipped(efD, () => { f.flat(ell([1394, 698], 9, 11, 0, 10), P.bileD); f.flat(ell([1396, 699], 4, 6, 0, 8), '#060402'); f.flat(ell([1398, 694], 2, 1.5, 0, 6), '#f4f0d8', { op: 0.8 }); });
-  f.stroke([[1374, 704], [1390, 710], [1408, 704]], 4, '#2e140c');
+  // (no far eye: in this profile the bridge hides it; the sliver that showed read as a second, smaller eye. Cole, 2026-12-08)
 
   // ---- the nose: pressed flat by the peat and pushed aside, but still a nose: bridge, bulb, wing, nostrils from below
   const noseD = f.part([[1352, 652], [1384, 700], [1420, 758], [1452, 818], [1480, 862], [1498, 902], [1490, 930], [1466, 946], [1440, 952], [1414, 954], [1388, 950], [1360, 940], [1342, 916], [1346, 884], [1358, 840], [1356, 770], [1344, 700]], { fill: skin, shadow: '#2a1810', shade: 0, hi: 0, inkW: 0, cast: false, tex: 'mottle' + seed, texOp: 0.75 });
@@ -1363,9 +1359,8 @@ function mireMother() {
     const tip = add(p, rot([l, 0], a)); f.stroke([add(p, [-2, -2]), add(add(p, rot([l * 0.55, 0], a)), [0, 2]), tip], 4.6, INK); // lashes stuck together in wet clumps
   }
   f.bone('lid_f');
-  f.part([[1368, 696], [1370, 676], [1390, 664], [1406, 672], [1410, 694], [1392, 690]], { fill: mix(skin, '#3a2018', 0.1), shade: 0.4, maxShade: 12, inkW: 1.2, inkHeavy: 2, cast: false, tex: 'mottle' + seed, texOp: 0.6 });
-  f.stroke([[1368, 696], [1390, 690], [1410, 694]], 6, INK);
-  for (let i = 0; i < 4; i++) { const p = lerp([1372, 695], [1406, 693], i / 3); f.stroke([p, add(p, [6, 10]), add(p, [12, 16])], 2.6, INK); }
+  // the far lid keeps its bone for the rig, drawn now as a faint fold of brow skin with no lashes or lid line
+  f.part([[1368, 696], [1370, 676], [1390, 664], [1406, 672], [1410, 694], [1392, 690]], { fill: skin, shade: 0.2, maxShade: 8, inkW: 0, cast: false, tex: 'mottle' + seed, texOp: 0.6 });
 
   // ---- hair: bog-dyed, in wet matted clumps from under the moss, plastered round the skull and hanging plumb into the
   // water behind the ear. Many strands per clump, converging to the wet points; a few loose strays.

@@ -1413,7 +1413,16 @@ var ordo_strip: Panel = null
 
 ## Hovering the Ordo strip opens the whole plan as full cards in order, each with exactly what it does underneath,
 ## then the foes' turn (Cole, 2026-11-25).
-func _show_ordo_full() -> void:
+## The dropped-down Ordo's cards can be picked up and moved (Cole, 2026-12-08): press on a card's picture and it lifts
+## and follows the hand, the others part to show where it will go, and letting go sets it there (move_slot).
+var ordo_slots: Array = []
+var ordo_step := 0.0
+var ordo_cw := 0.0
+var ordo_drag := -1
+var ordo_drag_to := -1
+var ordo_drag_off := Vector2.ZERO
+
+func _show_ordo_full(animate := true) -> void:
 	# Hovering the Ordo strip drops the queued cards down from it, enlarged, in play order:
 	# no parchment sheet, just the cards with their order, their target and any fizzle.
 	if plan.is_empty() or resolving:
@@ -1436,6 +1445,12 @@ func _show_ordo_full() -> void:
 	ordo_full.mouse_filter = Control.MOUSE_FILTER_STOP
 	ordo_full.position = Vector2((1600.0 - total) / 2.0, 112)
 	ordo_full.size = Vector2(total, ch + 40)
+	ordo_full.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	ordo_full.tooltip_text = "Pick a card up and move it to change the order."
+	ordo_full.gui_input.connect(_ordo_full_input)
+	ordo_slots = []
+	ordo_step = cw + gap
+	ordo_cw = cw
 	add_child(ordo_full)
 	for i in n:
 		var a: Dictionary = plan[i]
@@ -1444,14 +1459,20 @@ func _show_ordo_full() -> void:
 		var slot := Control.new()
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var final_pos := Vector2(i * (cw + gap), 30)
-		slot.position = final_pos - Vector2(0, 70)
-		slot.modulate = Color(1, 1, 1, 0)
+		slot.position = final_pos - Vector2(0, 70) if animate else final_pos
+		slot.modulate = Color(1, 1, 1, 0) if animate else Color.WHITE
+		slot.pivot_offset = Vector2(cw / 2.0, ch / 2.0)
 		ordo_full.add_child(slot)
+		ordo_slots.append(slot)
 		var cv := UiCard.new()
 		cv.setup(self, a.hero, -1, a.card)
 		cv.scale = Vector2(k, k)
 		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.size = Vector2(cw, ch)
 		slot.add_child(cv)
+		# the card's own parts would take the press; the dropped-down view picks cards up itself (_ordo_full_input)
+		RunUI._no_mouse(cv)
+		RunUI._no_mouse.call_deferred(cv)
 		# order and target on a small inked tag across the card's top edge
 		var oi: int = preview.get("ordered", plan).find(a)
 		var why: String = preview.reasons[oi] if oi >= 0 and oi < preview.reasons.size() else ""
@@ -1479,22 +1500,77 @@ func _show_ordo_full() -> void:
 			fl.custom_minimum_size = Vector2(cw - 8, 0)
 			fz.add_child(fl)
 			slot.add_child(fz)
-		var tw := create_tween().set_parallel(true)
-		tw.tween_property(slot, "position", final_pos, 0.22).set_delay(i * 0.04).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tw.tween_property(slot, "modulate", Color.WHITE, 0.16).set_delay(i * 0.04)
+		if animate:
+			var tw := create_tween().set_parallel(true)
+			tw.tween_property(slot, "position", final_pos, 0.22).set_delay(i * 0.04).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(slot, "modulate", Color.WHITE, 0.16).set_delay(i * 0.04)
 	slot_detail.visible = false
 
 func _hide_ordo_full() -> void:
 	if ordo_full != null and is_instance_valid(ordo_full):
 		ordo_full.queue_free()
 	ordo_full = null
+	ordo_slots = []
+	ordo_drag = -1
+
+## A press on one of the dropped-down cards picks it up.
+func _ordo_full_input(ev: InputEvent) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or resolving or ordo_drag >= 0:
+		return
+	var lp: Vector2 = ordo_full.get_local_mouse_position()
+	var i := int(floor(lp.x / maxf(1.0, ordo_step)))
+	if i < 0 or i >= ordo_slots.size() or lp.x - i * ordo_step > ordo_cw:
+		return   # the gap between two cards
+	ordo_drag = i
+	ordo_drag_to = i
+	var sl: Control = ordo_slots[i]
+	ordo_drag_off = lp - sl.position
+	sl.z_index = 5
+	ordo_full.mouse_default_cursor_shape = Control.CURSOR_DRAG
+	ordo_full.tooltip_text = ""   # no hint box over the card being carried
+	var tw := sl.create_tween().set_parallel(true)
+	tw.tween_property(sl, "scale", Vector2(1.08, 1.08), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sl, "rotation_degrees", -3.0, 0.12)
+	Sfx.play("card.pick")
+	ordo_full.accept_event()
+
+## While a card is held: it follows the hand, the rest close up round the place it would go; on release it is set there.
+func _ordo_drag_tick() -> void:
+	var n := ordo_slots.size()
+	if ordo_drag < 0 or ordo_drag >= n:
+		ordo_drag = -1
+		return
+	var lp: Vector2 = ordo_full.get_local_mouse_position()
+	var held: Control = ordo_slots[ordo_drag]
+	held.position = Vector2(clampf(lp.x - ordo_drag_off.x, -ordo_cw * 0.5, (n - 0.5) * ordo_step), clampf(lp.y - ordo_drag_off.y, -10.0, 90.0))
+	ordo_drag_to = clampi(int(floor((held.position.x + ordo_cw * 0.5) / maxf(1.0, ordo_step))), 0, n - 1)
+	var k := 0
+	for j in n:
+		if j == ordo_drag:
+			continue
+		if k == ordo_drag_to:
+			k += 1
+		var sl: Control = ordo_slots[j]
+		sl.position = sl.position.lerp(Vector2(k * ordo_step, 30), 0.35)
+		k += 1
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var from := ordo_drag
+		var to := ordo_drag_to
+		ordo_drag = -1
+		_hide_ordo_full()
+		if from != to:
+			move_slot(from, to)
+		else:
+			Sfx.play("card.reorder")
+		_show_ordo_full(false)   # the cards stay down, in their new order
 
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
-	# the belt is drawn above the fight's plates (z 12), so above the abbey too: hide it whenever the abbey is up
-	# (Cole, 2026-12-07: the belt stayed on screen in the yard after leaving the descent)
-	kit_box.visible = hub == null or not hub.visible
+	# the belt is drawn above the fight's plates (z 12), so above every other screen too: it shows only while a fight is
+	# being played (Cole, 2026-12-07 and 12-08: it stayed on screen in the yard, then on the chart and the other screens)
+	kit_box.visible = board.visible and not s.is_empty() and String(s.get("outcome", "")) == "" \
+		and (hub == null or not hub.visible) and (run_ui == null or not run_ui.visible)
 	if ordo_strip == null:
 		return
 	var m := get_global_mouse_position()
@@ -1505,6 +1581,8 @@ func _process(dt: float) -> void:
 		if ordo_hover_t >= 0.4:
 			ordo_hover_t = -1.0
 			_show_ordo_full()
+	elif ordo_drag >= 0:
+		_ordo_drag_tick()   # a held card keeps the dropped-down Ordo open wherever the hand goes
 	elif not on_strip and not ordo_full.get_global_rect().grow(6).has_point(m):
 		_hide_ordo_full()
 

@@ -90,6 +90,8 @@ func host(name: String) -> String:
 	Tutor.quiet = true
 	_hook()
 	roster_changed.emit()
+	if main != null:
+		main.coop_roster_changed()   # the board goes up in the garth at once, not after the next room
 	return ""
 
 ## A companion: knock at a host's gate. On welcome the host's abbey is sent and walked into.
@@ -850,6 +852,28 @@ func fight_done() -> void:
 	in_fight = false
 	ready_slots = []
 	last_checks = {}
+
+# ------------------------------------------------------------------ presence on the descent's screens
+## A card or button on a descent screen hovered here (Cole, 2026-12-08): everyone else sees it on their copy of the
+## screen, so a player choosing a reward or an upgrade is watched choosing it.
+func run_hover(sr: int, idx: int, on: bool) -> void:
+	if not in_run or in_fight:
+		return
+	if is_host:
+		_s_run_hover.rpc(1, sr, idx, on)
+	else:
+		_c_run_hover.rpc_id(1, sr, idx, on)
+
+@rpc("any_peer", "unreliable_ordered")
+func _c_run_hover(sr: int, idx: int, on: bool) -> void:
+	if is_host:
+		_s_run_hover.rpc(_slot_of(multiplayer.get_remote_sender_id()), sr, idx, on)
+
+@rpc("authority", "call_local", "unreliable_ordered")
+func _s_run_hover(slot: int, sr: int, idx: int, on: bool) -> void:
+	if slot == my_slot or main == null or main.run_ui == null or not in_run:
+		return
+	main.run_ui.remote_hover(slot, sr, idx, on)
 
 # ------------------------------------------------------------------ presence in a fight: hovering cards, pings, callouts
 ## The hand card a player's mouse is on, so the others see it lift in their greyed copy of that hand.
