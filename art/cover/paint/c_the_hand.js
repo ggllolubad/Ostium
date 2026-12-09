@@ -357,10 +357,7 @@ function handThumb() {
   // the plates' overlapping edges, each casting a sliver of shadow toward the base
   for (const i of [4, 8]) { const a = off(i, 1.1), b = off(i, -1.1), a2 = off(i - 1, 1.1), b2 = off(i - 1, -1.1); s += fill(smooth([a, b, b2, a2], true, 0.2), '#000', 0.35); inkS += ink(smooth([a, lerp(a, b, 0.5).map((v, k) => v + (cl[i + 1][k] - cl[i][k]) * 0.4), b], false), LW + 0.4); }
   s += '</g>' + rivet(cl[2][0], cl[2][1], 6) + rivet(off(5, 0.45)[0], off(5, 0.45)[1], 4.5) + rivet(off(9, 0.4)[0], off(9, 0.4)[1], 4);
-  // the tip: its own rounded plate, like a nail, over the last joint
-  const capB = off(10, 0), cap = smooth([off(10, 0.8), off(11, 0.85), off(12, 0.8), [Tp[0] + uT[0] * wT * 0.8, Tp[1] + uT[1] * wT * 0.8], off(12, -0.6), off(11, -0.6), off(10, -0.55), [capB[0] - uT[0] * 6, capB[1] - uT[1] * 6]], true, 0.8);
-  s += fill(cap, '#7a808a') + `<g clip-path="${clip(cap)}">` + fill(smooth([off(10, 0.9), off(12, 0.9), [Tp[0] + uT[0] * wT, Tp[1] + uT[1] * wT], off(12, 0.1), off(10, 0.1)], true, 0.6), ST.top) + `<path d="${cap}" fill="url(#grit)" opacity="0.6"/></g>` + ink(smooth([off(10, 0.5), off(11, 0.55), off(12, 0.5)], false), 3, 0.9, ST.spec);
-  inkS += ink(thumb, HW) + ink(cap, LW + 0.6);
+  inkS += ink(thumb, HW);
   // the bend at the knuckle: a crease across the plate where the thumb turns onto the cards
   inkS += ink(smooth([off(6, 1.05), lerp(off(6, 1), off(6, -1), 0.5).map((v, k) => v + (cl[7][k] - cl[6][k]) * 0.6), off(6, -1.05)], false), LW, 0.8);
   for (let k = 0; k < 6; k++) { const p = cl[1 + Math.floor(R() * 10)]; inkS += ink(P([[p[0] - 8 + R() * 10, p[1]], [p[0] + 4 + R() * 10, p[1] - 3 - R() * 4]]), 1.4, 0.45); }
