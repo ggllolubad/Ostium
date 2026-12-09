@@ -106,7 +106,7 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   });
   const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
   if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
-  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), s };
+  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), s };
 }
 
 // ---- objects (rule 5): the game's model, cut out; and its verbs

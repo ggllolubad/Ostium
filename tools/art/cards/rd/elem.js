@@ -275,7 +275,9 @@ const CLING = {
     for (let k = 0; k < 10; k++) { const q = F.upper[Math.floor(r() * F.upper.length)]; lobe(C, add(q, [0, -60 - r() * 60]), 24 + r() * 20, c.smoke, 0.25); } },
   frost(C, foe, c, o) { const F = front(foe), r = C.r, e = F.edge.sort((a, b) => a[1] - b[1]);
     // rime in patches along the struck edge, not one line: short crusts with gaps, icicles hanging off them
-    for (let i = 0; i + 2 < e.length; i += 3 + Math.floor(r() * 3)) { const seg = e.slice(i, i + 2 + Math.floor(r() * 2)); if (seg.length < 2) continue;
+    for (let i = 0; i + 2 < e.length; i += 3 + Math.floor(r() * 3)) { let seg = e.slice(i, i + 2 + Math.floor(r() * 2)); if (seg.length < 2) continue;
+      // a crust is short: cut a long run between two far outline points down to its first 40 px
+      { const a = seg[0], b = seg[1], L = len(sub(b, a)); if (L > 45) seg = [a, add(a, mul(sub(b, a), 40 / L))]; }
       const d = seg.length > 2 ? curve(seg) : P(seg); C.raw(`<path d="${d}" stroke="${c.ink}" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.75"/><path d="${d}" stroke="${c.mid}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c.hot}" stroke-width="2.5" fill="none" opacity="0.9"/>`);
       prism(C, seg[0], norm([foe.facing * 0.5, 1]), 14 + r() * 22, 6, c); }
     for (const q of F.upper.filter(q => r() < 0.25)) prism(C, q, [0, 1], 16 + r() * 20, 6, c); },
