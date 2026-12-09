@@ -379,8 +379,8 @@ function title(o = {}) {
 
 // ---------------------------------------------------------------- compose
 // the right hand holds a fan of three; the left lifts one card, ready to play it
-const GR = [846, 866], FAN = [['el_sixfold_ring', -30], ['el_painted_sky', -7], ['el_grand_conjunction', 16]], REACH = CH / 2 + 8;
-const PLAY = ['el_brass_reservoir', [404, 592], -13];   // card, centre, turn
+const GR = [888, 866], FAN = [['el_sixfold_ring', -30], ['el_painted_sky', -7], ['el_grand_conjunction', 16]], REACH = CH / 2 + 8;
+const PLAY = ['el_brass_reservoir', [360, 626], -13];   // card, centre, turn
 const K = king(), CR = crown();
 const fan = FAN.map(([cid, a]) => card(cid, [GR[0] + rotv([0, -REACH], a)[0], GR[1] + rotv([0, -REACH], a)[1]], a));
 const play = card(PLAY[0], PLAY[1], PLAY[2], { hot: true });
