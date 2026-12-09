@@ -86,9 +86,9 @@ def main(storm, rigs, cards, out_dir):
     b[:10] = b[10:11]
     m = Image.new("L", (BW, BH), 0)
     from PIL import ImageFont
-    ImageDraw.Draw(m).text((BW / 2, BH * 0.45), "Ostium", font=ImageFont.truetype(T.BL, int(128 * T.SS)), fill=255, anchor="mm")
+    ImageDraw.Draw(m).text((BW / 2, BH * 0.45), "Ostium", font=ImageFont.truetype(T.BL, int(160 * T.SS)), fill=255, anchor="mm")
     ma = T.arr(m)
-    halo = m.filter(ImageFilter.MaxFilter(11))
+    halo = m.filter(ImageFilter.MaxFilter(13))
     ha = T.arr(halo.filter(ImageFilter.GaussianBlur(10)))
     sh = T.arr(ImageChops.offset(halo, 6, 12).filter(ImageFilter.GaussianBlur(20)))
     b = b * (1 - 0.6 * sh[..., None]) * (1 - 0.8 * ha[..., None])
