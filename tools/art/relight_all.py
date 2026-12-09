@@ -38,7 +38,9 @@ def main():
 
     def render(d):
         mod, lst, key = mp[d]
-        if not force and os.path.exists(os.path.join(OUT, "rig_lit", d, "passes.json")) and os.path.exists(os.path.join(OUT, "rig", d, "rig.json")):
+        rj = os.path.join(OUT, "rig", d, "rig.json")
+        # kept only if drawn since rigs carry their margin past the canvas (render_rig.js pad, 2026-12-09)
+        if not force and os.path.exists(os.path.join(OUT, "rig_lit", d, "passes.json")) and os.path.exists(rj) and "pad" in json.load(open(rj)):
             return d, "kept"
         for script in ("render_rig.js", "render_rig_lit.js"):
             r = subprocess.run(["node", script, mod, key, lst], cwd=PARTY, capture_output=True, text=True)
