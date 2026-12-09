@@ -458,6 +458,9 @@ function bulwark(path, seed) {
     for (const q of [lp(SN, EN, 0.62, 12), lp(SN, EN, 0.7, 28), S.at(-0.95, 0.62), S.at(-1.12, 0.56)]) f.stroke([add(q, [2, -16]), add(q, [0, -6]), add(q, [1, 2])], 3, '#30281f');
     rime(f, [S.at(-1.02, 0.08), S.at(-0.85, -0.06), S.at(-0.6, -0.1)], 8, [0.3, -1]);
   }
+  // the pauldron caps the shoulder: bound to the torso, drawn over the upper arm, so it stays put when the arm lifts
+  // instead of swinging up into the helm with it (Cole, 2026-12-08)
+  f.bone('torso');
   G.pauldron(f, add(SN, [6, -4]), 42, -0.28, steel, steelD, LB ? 2 : 3);
   if (LB) { leadPatch(f, add(SN, [-10, -2]), 16, 11, -0.3, seed); f.flat(add(SN, [14, 14]) && ell(add(SN, [16, 14]), 8, 5, -0.3, 8), '#1b1c1f', { op: 0.7 }); }
   if (TG) { const PF = frame(add(SN, [6, -4]), -0.28, 42); for (const [u, v, a] of [[-0.95, 0.2, [-1, -0.5]], [-0.6, -0.4, [-0.6, -1]], [-0.05, -0.66, [0, -1]], [0.5, -0.55, [0.6, -1]], [0.95, 0.0, [1, -0.5]]]) barb(f, PF([[u, v]])[0], a, 15, 8, barbC); }

@@ -191,6 +191,9 @@ function bulwark() {
   f.bone('upperarm_n');
   f.part(limb(SN, EN, 46, 38, { p: [[0.45, 0.15, 0.2]] }), { fill: gamb, tex: 'quilt11' });
   f.part(plate(SN, EN, 0.25, 0.85, 46, 40, { bow: 3 }), { fill: steel });
+  // the pauldron caps the shoulder: bound to the torso, drawn over the upper arm, so it stays put when the arm lifts
+  // instead of swinging up into the helm with it (Cole, 2026-12-08)
+  f.bone('torso');
   G.pauldron(f, add(SN, [6, -4]), 42, -0.28, steel, steelD, 3);
   f.scratches(add(SN, [0, -8]), 18, 5);
   f.spatter(add(SN, [20, 4]), 18, 10);

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dccrqeo8q232v"
-path="res://.godot/imported/14_forearm_n.webp-81d9955de3ca626b02b5287d486b4421.ctex"
+uid="uid://bkktfmcmvrt8e"
+path="res://.godot/imported/18_hand_n.webp-67b681bec444f54f9f2c968fd81b7d25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/bulwark/14_forearm_n.webp"
-dest_files=["res://.godot/imported/14_forearm_n.webp-81d9955de3ca626b02b5287d486b4421.ctex"]
+source_file="res://assets/art/rigs_li/bulwark__ironwarden/18_hand_n.webp"
+dest_files=["res://.godot/imported/18_hand_n.webp-67b681bec444f54f9f2c968fd81b7d25.ctex"]
 
 [params]
 

@@ -334,14 +334,27 @@
 118.8
 ],
 "size": [
-84,
-71
+43,
+58
 ]
 },
 {
-"name": "15_forearm_n",
-"bone": "forearm_n",
+"name": "15_torso",
+"bone": "torso",
 "z": 15,
+"pos": [
+133.2,
+133.2
+],
+"size": [
+56,
+56
+]
+},
+{
+"name": "16_forearm_n",
+"bone": "forearm_n",
+"z": 16,
 "pos": [
 136.8,
 232.2
@@ -352,9 +365,9 @@
 ]
 },
 {
-"name": "16_mace",
+"name": "17_mace",
 "bone": "mace",
-"z": 16,
+"z": 17,
 "pos": [
 178.8,
 121.8
@@ -365,9 +378,9 @@
 ]
 },
 {
-"name": "17_hand_n",
+"name": "18_hand_n",
 "bone": "hand_n",
-"z": 17,
+"z": 18,
 "pos": [
 174.0,
 219.0

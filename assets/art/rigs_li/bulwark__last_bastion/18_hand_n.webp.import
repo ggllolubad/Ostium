@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1h1fy0enrwrr"
-path="res://.godot/imported/15_forearm_n.webp-98aae1fb1982a548b4ce4359aa2804dc.ctex"
+uid="uid://ddhwjndkpbhxr"
+path="res://.godot/imported/18_hand_n.webp-14228ccc855b0e75650f71d0d869ead1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/bulwark__last_bastion/15_forearm_n.webp"
-dest_files=["res://.godot/imported/15_forearm_n.webp-98aae1fb1982a548b4ce4359aa2804dc.ctex"]
+source_file="res://assets/art/rigs_li/bulwark__last_bastion/18_hand_n.webp"
+dest_files=["res://.godot/imported/18_hand_n.webp-14228ccc855b0e75650f71d0d869ead1.ctex"]
 
 [params]
 

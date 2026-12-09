@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://defd250w0gw4n"
-path="res://.godot/imported/17_hand_n.webp-bfbfc9631a8f1838e85351b0bd64527b.ctex"
+uid="uid://ctd1bmwe7d7v0"
+path="res://.godot/imported/15_torso_s.webp-63187f19c5c9777d372627fcf8e48220.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/bulwark__last_bastion/17_hand_n.webp"
-dest_files=["res://.godot/imported/17_hand_n.webp-bfbfc9631a8f1838e85351b0bd64527b.ctex"]
+source_file="res://assets/art/rigs_li/bulwark__last_bastion/15_torso_s.webp"
+dest_files=["res://.godot/imported/15_torso_s.webp-63187f19c5c9777d372627fcf8e48220.ctex"]
 
 [params]
 

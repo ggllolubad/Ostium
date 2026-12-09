@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvskxkjtns681"
-path="res://.godot/imported/15_mace.webp-795d83d4395ab0a9e8f088ac62af256f.ctex"
+uid="uid://ddsvm8ow1b1du"
+path="res://.godot/imported/17_hand_n.webp-8d4dca65d5876ecf10f69cfe3fe67db5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/bulwark/15_mace.webp"
-dest_files=["res://.godot/imported/15_mace.webp-795d83d4395ab0a9e8f088ac62af256f.ctex"]
+source_file="res://assets/art/rigs_li/bulwark/17_hand_n.webp"
+dest_files=["res://.godot/imported/17_hand_n.webp-8d4dca65d5876ecf10f69cfe3fe67db5.ctex"]
 
 [params]
 
