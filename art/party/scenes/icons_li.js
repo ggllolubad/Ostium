@@ -40,8 +40,8 @@ if (ic.includes("P.D.eyes(72, 54")) throw new Error('lens patch did not apply');
 // node's rubric '?', blood drops and the rage draught keep red). The medicine chest keeps its red cross and tincture:
 // medicine is blood's business (Cole, 2026-12-09)
 ic = ic.replace('I.a_brigandine = (a, P) => P.torso(G.redD,', "I.a_brigandine = (a, P) => P.torso('#5a4632',");
-// eyes only in the void: Focus was an open eye; it is now a slim taper whose flame stands dead still, the attention drawn
-// to it by three ink strokes converging on the flame
+// eyes only in the void: Focus was an open eye; this patch makes it a taper, and icons_li_fix.js redraws it again as an
+// ink nib (Cole, 2026-12-09)
 ic = ic.replace(/I\.s_focus = \(a, P\) => \{[^\n]*\n/, "I.s_focus = (a, P) => { P.S(poly([[60, 50], [68, 50], [69, 104], [59, 104]]), '#d8ccb0', { depth: 4 }); P.S(smooth([[38, 104], [90, 104], [82, 116], [46, 116]], true, 0.3), '#4a4440', { depth: 6 }); a.raw(P.D.flame(64, 48, 34, 8) + '<path d=\"M20 22 L52 38 M108 22 L76 38 M64 4 L64 14\" stroke=\"#16110d\" stroke-width=\"3.4\" stroke-linecap=\"round\"/>'); };\n");
 if (!ic.includes("I.s_focus = (a, P) => { P.S(poly([[60, 50]")) throw new Error('focus patch did not apply');
 if (ic.includes("P.torso(G.redD")) throw new Error('red patch did not apply');

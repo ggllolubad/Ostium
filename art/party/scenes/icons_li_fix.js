@@ -138,3 +138,31 @@ I.t_pearl_of_ysolde = (a, P) => {
     `<path d="${smooth(arc(24.5, 0.1, 1.2), false, 1)}" stroke="#c8d8e0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>` +
     `<ellipse cx="52" cy="53" rx="6.5" ry="4" fill="#fbf8f0" transform="rotate(-35 52 53)"/><ellipse cx="60" cy="49" rx="2" ry="1.4" fill="#fbf8f0" opacity="0.8"/>`);
 };
+// ---- Focus (Cole, 2026-12-09): an ink nib, not an eye (eyes only in the void) and not the candle. Focus is the
+// Elementalist's charge for her next application, so: a pen loaded and about to mark.
+I.s_focus = (a, P) => {
+  // a steel pen nib in a short wooden holder, point down to the left, one heavy bead of ink swelling at the point,
+  // about to fall. Local frame: the nib's axis along +y, turned 45 degrees
+  const T = (x, y) => [70 + (x * 0.7071 - y * 0.7071), 52 + (x * 0.7071 + y * 0.7071)], pt = q => q.map(f).join(' ');
+  P.S(smooth([[-15, -70], [15, -70], [14, -34], [-14, -34]].map(p => T(...p)), true, 0.2), '#6e4e34', { depth: 6, outline: 5, lines: [{ d: `M${pt(T(-14, -48))} L${pt(T(14, -48))}`, w: 1.4 }] });
+  P.S(smooth([[-16, -36], [16, -36], [16, -26], [-16, -26]].map(p => T(...p)), true, 0.2), '#7e848c', { depth: 3, outline: 4 });
+  const nib = [[-15, -27], [15, -27], [15, -4], [9, 2], [9, 12], [0, 44], [-9, 12], [-9, 2], [-15, -4]];
+  P.S('M' + nib.map(p => pt(T(...p))).join(' L') + ' Z', '#9aa0a6', { depth: 6, outline: 5, core: false, spec: [`M${pt(T(-10, -22))} L${pt(T(-10, -4))}`], specOp: 0.85 });
+  a.raw(`<path d="M${pt(T(0, 6))} L${pt(T(0, 44))}" stroke="${INK}" stroke-width="2.4"/><circle cx="${f(T(0, 4)[0])}" cy="${f(T(0, 4)[1])}" r="4.2" fill="${INK}"/>`);
+  // the bead: hanging from the point on a short neck, swollen, a hard highlight
+  const tip = T(0, 44), b = [tip[0] - 2, tip[1] + 24];
+  a.raw(`<path d="M${pt(tip)} C${f(tip[0] - 1)} ${f(tip[1] + 6)} ${f(b[0] + 1)} ${f(b[1] - 14)} ${f(b[0])} ${f(b[1] - 8)}" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M${pt(tip)} C${f(tip[0] - 1)} ${f(tip[1] + 6)} ${f(b[0] + 1)} ${f(b[1] - 14)} ${f(b[0])} ${f(b[1] - 8)}" stroke="#1a2440" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  P.S(smooth([[b[0], b[1] - 12], [b[0] + 13, b[1] - 2], [b[0] + 14, b[1] + 12], [b[0], b[1] + 22], [b[0] - 14, b[1] + 12], [b[0] - 13, b[1] - 2]], true, 0.8), '#1a2440', { depth: 5, outline: 5, core: false });
+  a.raw(`<ellipse cx="${f(b[0] - 5)}" cy="${f(b[1] + 2)}" rx="3.4" ry="5" fill="#e8eef8" opacity="0.9" transform="rotate(20 ${f(b[0] - 5)} ${f(b[1] + 2)})"/>`);
+};
+// ---- Thrift (2026-12-09): a leather purse drawn tight, its neck gathered and bound with a knotted hemp cord, the ends
+// hanging; no coin shows, so it never reads as the gold supply icon
+I.s_thrift = (a, P) => {
+  P.S(smooth([[50, 54], [78, 54], [94, 64], [110, 84], [108, 104], [92, 117], [64, 120], [36, 117], [20, 104], [18, 84], [34, 64]], true, 0.55), G.leather, { depth: 16, mottle: 0.6, hatch: 70, outline: 5,
+    lines: ['M52 60 C44 76 40 94 42 114', 'M64 60 L64 118', 'M76 60 C84 76 88 94 86 114'], decals: a.stain(84, 98, 10, G.umber, 0.45) });
+  P.S(smooth([[46, 56], [38, 40], [46, 24], [56, 34], [64, 20], [72, 34], [82, 24], [90, 40], [82, 56]], true, 0.5), G.leatherD, { depth: 6, outline: 4, lines: ['M52 52 L49 34', 'M64 52 L64 28', 'M76 52 L79 34'] });
+  P.bar(40, 56, 88, 56, 9, '#c8b48a');
+  P.S(blob(64, 58, 9, P.R, 7, 0.2), '#d6c29a', { depth: 3 });
+  for (const d of ['M60 64 C56 78 52 88 44 98', 'M68 64 C72 78 76 86 82 96']) a.raw(`<path d="${d}" stroke="${INK}" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#c8b48a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`);
+  a.raw('<path d="M44 98 l-3 5 M44 98 l1 6 M82 96 l4 5 M82 96 l-1 6" stroke="#c8b48a" stroke-width="1.6" stroke-linecap="round"/>');
+};
