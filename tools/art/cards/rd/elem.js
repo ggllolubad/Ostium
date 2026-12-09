@@ -300,8 +300,9 @@ const FALL = {
 };
 
 const ELS = Object.keys(RAW);
-function stream(C, el, pts, w, o = {}) { if (!ELS.includes(el)) return C.line(curve(pts), { w: w * 0.4, col: C.pal[3], op: 0.7 }); STREAM[el](C, sample(pts, o.step || 12), w, col(el), o); return C; }
-function burst(C, el, p, R, dir = [1, 0], o = {}) { if (!ELS.includes(el)) return C.burst(p, R, { dir }); BURST[el](C, p, R, norm(dir), col(el), o); return C; }
-function cling(C, el, foe, o = {}) { if (ELS.includes(el) && foe && foe.outline) CLING[el](C, foe, col(el), o); return C; }
+// o.col: the element's drawing in other colours (a blue corpse-fire drawn as fire), same keys as col()
+function stream(C, el, pts, w, o = {}) { if (!ELS.includes(el)) return C.line(curve(pts), { w: w * 0.4, col: C.pal[3], op: 0.7 }); STREAM[el](C, sample(pts, o.step || 12), w, o.col || col(el), o); return C; }
+function burst(C, el, p, R, dir = [1, 0], o = {}) { if (!ELS.includes(el)) return C.burst(p, R, { dir }); BURST[el](C, p, R, norm(dir), o.col || col(el), o); return C; }
+function cling(C, el, foe, o = {}) { if (ELS.includes(el) && foe && foe.outline) CLING[el](C, foe, o.col || col(el), o); return C; }
 function fall(C, el, box, n = 16, o = {}) { (FALL[el] || FALL.fire)(C, box, n, col(el), o); return C; }
-module.exports = { stream, burst, cling, fall, sample, curve, col, ELS };
+module.exports = { stream, burst, cling, fall, sample, curve, col, ELS, tongue, inked, flat };

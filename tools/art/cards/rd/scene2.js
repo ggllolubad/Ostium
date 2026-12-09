@@ -118,6 +118,63 @@ function flame(C, p, h = 60, col = ['#2a5ad8', '#8ad0ff', '#1a2c80'], lean = 0) 
   tongue(0, h * 0.62, w * 0.5, col[1], -w * 0.4); tongue(w * 1.1, h * 0.4, w * 0.35, col[1], w * 0.4);
   C.raw(`<ellipse cx="${f(x)}" cy="${f(y - 2)}" rx="${f(w * 1.8)}" ry="${f(w * 0.5)}" fill="${col[1]}" opacity="0.7"/>`);
 }
+// a sheet of flame burning along a contour (base: points left to right on the body): a body of fire hugging the
+// contour, broken at the top into rounded tongues of uneven height whose tips lean and curl with the draught, a paler
+// core inside and a soft glow round it; no ink line (it turns small flames into shards), only a darker edge
+function flameSheet(C, base, { h = 80, seed = 1, drift = 0.35, gap = 34, col = ['#2f4cd0', '#5ca4f4', '#121a58', '#b8e6ff'] } = {}) {
+  const S = []; for (let i = 1; i < base.length; i++) { const a = base[i - 1], b = base[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 4)); for (let k = 0; k < n; k++) S.push(lerp(a, b, k / n)); }
+  S.push(base[base.length - 1]);
+  const rnd = k => { const x = Math.sin(k * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const len = S.length, step = Math.max(3, Math.round(gap / 4)), peaks = [];
+  for (let i = Math.round(step / 2); i < len - 1; i += step + Math.round(rnd(i) * step * 0.6)) peaks.push(i);
+  const env = i => 0.35 + 0.65 * Math.sin(Math.PI * (i + 0.5) / len) ** 0.7;
+  const layer = (scale, fill, edge, op, blur) => {
+    const top = [];
+    S.forEach((p, i) => { let hh = h * scale * env(i) * 0.32;   // the body of the fire
+      for (const k of peaks) { const d = (i - k) / (step * 0.62), tip = h * scale * env(k) * (0.62 + 0.5 * rnd(k)); hh = Math.max(hh, tip * Math.max(0, 1 - d * d) ** 0.85); }
+      const lean = hh * drift + Math.sin(hh / (h * scale + 1) * 3.2 + seed) * hh * 0.12;
+      top.push([p[0] + lean, p[1] - hh]); });
+    const pts = top.concat(S.slice().reverse().map(p => [p[0], p[1] + 8]));
+    C.fill(smooth(pts, true, 0.5), fill, op, (edge ? `stroke="${edge}" stroke-width="2.4" stroke-linejoin="round"` : '') + (blur ? ` filter="url(#soft)"` : ''));
+    return top; };
+  layer(1.15, col[1], '', 0.45, true);
+  layer(1, col[0], col[2], 0.92); layer(0.62, col[1], '', 0.88); layer(0.26, col[3], '', 0.85);
+  // a few dark flecks of soot lifting off the tongues
+  peaks.forEach(k => { if (rnd(k + 11) > 0.6) { const p = S[k]; C.raw(`<circle cx="${f(p[0] + h * 0.2)}" cy="${f(p[1] - h * (0.9 + rnd(k) * 0.4))}" r="${f(1.6 + rnd(k + 2) * 1.8)}" fill="#0e0c14" opacity="0.8"/>`); } });
+  // a few tongues torn loose above the tallest peaks
+  peaks.filter((k, j) => rnd(k + 3) > 0.5).forEach(k => { const p = S[k], hh = h * env(k) * (0.62 + 0.5 * rnd(k)), q = [p[0] + hh * drift * 1.2 + 6, p[1] - hh - 10 - rnd(k) * 16], w = 4 + rnd(k + 1) * 4;
+    C.fill(`M${f(q[0] - w)},${f(q[1])}Q${f(q[0] - w)},${f(q[1] - w * 2.4)} ${f(q[0] + w * 0.8)},${f(q[1] - w * 3.2)}Q${f(q[0] + w * 0.2)},${f(q[1] - w * 1.4)} ${f(q[0] + w)},${f(q[1])}Q${f(q[0])},${f(q[1] + w * 0.8)} ${f(q[0] - w)},${f(q[1])}Z`, col[0], 0.85, `stroke="${col[2]}" stroke-width="1.6"`); });
+}
+// a mass of fire standing on a short base (a to b, on a body): several S-curved tongues of uneven height and lean merged
+// into one silhouette (every tongue stroked first, then every tongue filled, so only the outer contour carries the
+// line), a middle tone and a hot core inside, and a lick or two torn off the top. Seeded, so no two are alike.
+function fireMass(C, a, b, { h = 110, seed = 1, lean = 0.25, n = 5, col = ['#2c46c4', '#5c9ff0', '#9fe4ff', '#0c1238'] } = {}) {
+  const rnd = k => { const x = Math.sin(k * 12.9898 + seed * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const W = Math.hypot(b[0] - a[0], b[1] - a[1]), tongues = [];
+  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = lerp(a, b, t), mid = 1 - Math.abs(t - 0.4) * 1.3;
+    tongues.push({ p, w: W / n * (0.8 + rnd(i) * 0.5), hh: h * (0.35 + 0.65 * mid) * (0.7 + rnd(i + 7) * 0.45), curl: (rnd(i + 13) - 0.5) * 30 }); }
+  const path = (T, k) => { const { p, w } = T, hh = T.hh * k, ww = w * (0.4 + 0.6 * k), tx = p[0] + hh * lean + T.curl * k, ty = p[1] - hh;
+    return `M${f(p[0] - ww)},${f(p[1])}C${f(p[0] - ww * 1.4)},${f(p[1] - hh * 0.35)} ${f(tx - ww * 1.1 + T.curl * 0.3)},${f(ty + hh * 0.45)} ${f(tx - ww * 0.2)},${f(ty + hh * 0.15)}Q${f(tx - ww * 0.15)},${f(ty + hh * 0.05)} ${f(tx)},${f(ty)}C${f(tx + ww * 0.35)},${f(ty + hh * 0.3)} ${f(p[0] + ww * 1.4)},${f(p[1] - hh * 0.45)} ${f(p[0] + ww)},${f(p[1])}Q${f(p[0])},${f(p[1] + ww * 0.5)} ${f(p[0] - ww)},${f(p[1])}Z`; };
+  glow(C, [lerp(a, b, 0.5)[0] + h * lean * 0.5, lerp(a, b, 0.5)[1] - h * 0.45], h * 1.1, col[1], 0.4);
+  // the root: a low swell of fire hugging the body along the base, part of the same silhouette
+  const m = lerp(a, b, 0.5), u = [(b[0] - a[0]) / W, (b[1] - a[1]) / W], nn = [u[1], -u[0]];
+  const root = smooth([[a[0] - u[0] * 8, a[1] - u[1] * 8 + 6], [a[0] + nn[0] * h * 0.16, a[1] + nn[1] * h * 0.16], [m[0] + nn[0] * h * 0.24, m[1] + nn[1] * h * 0.24], [b[0] + nn[0] * h * 0.14, b[1] + nn[1] * h * 0.14], [b[0] + u[0] * 8, b[1] + u[1] * 8 + 6], [m[0] - nn[0] * 8, m[1] - nn[1] * 8 + 4]], true, 0.6);
+  C.raw(`<path d="${root}" fill="none" stroke="${col[3]}" stroke-width="5" stroke-linejoin="round"/>`);
+  for (const T of tongues) C.raw(`<path d="${path(T, 1)}" fill="none" stroke="${col[3]}" stroke-width="5" stroke-linejoin="round"/>`);
+  C.fill(root, col[0]); for (const T of tongues) C.fill(path(T, 1), col[0]);
+  // one middle tone through the tall tongues and one hot core low in the mass, not a copy in every tongue
+  const tall = tongues.slice().sort((x, y) => y.hh - x.hh);
+  for (const T of tall.slice(0, Math.min(3, tall.length))) C.fill(path(T, 0.62), col[1]);
+  // the ink's grit: a broken inner contour in each tongue, and short hatches at the root
+  for (const T of tongues) C.raw(`<path d="${path(T, 0.84)}" fill="none" stroke="${col[3]}" stroke-width="1.6" stroke-dasharray="${f(10 + rnd(T.hh) * 14)} ${f(6 + rnd(T.w) * 8)}" opacity="0.55"/>`);
+  for (let i = 0; i < 6; i++) { const p = lerp(a, b, 0.1 + i * 0.16); C.raw(`<path d="M${f(p[0] - 4)},${f(p[1] - 4)}l${f(6 + rnd(i + 40) * 6)},${f(-10 - rnd(i + 41) * 8)}" stroke="${col[3]}" stroke-width="1.6" opacity="0.5"/>`); }
+  C.fill(smooth([[m[0] - W * 0.2, m[1] + 2], [m[0] - W * 0.14 + nn[0] * h * 0.18, m[1] + nn[1] * h * 0.18], [tall[0].p[0] + tall[0].hh * lean * 0.25 - 6, tall[0].p[1] - tall[0].hh * 0.36], [tall[0].p[0] + tall[0].hh * lean * 0.3 + 6, tall[0].p[1] - tall[0].hh * 0.3], [m[0] + W * 0.14 + nn[0] * h * 0.16, m[1] + nn[1] * h * 0.16], [m[0] + W * 0.2, m[1] + 2]], true, 0.6), col[2], 0.9);
+  glow(C, [m[0], m[1] - h * 0.2], h * 0.5, col[2], 0.35);
+  // a lick torn from the tallest tongue, and a few sparks
+  const top = tongues.reduce((m, T) => T.hh > m.hh ? T : m), q = [top.p[0] + top.hh * lean * 1.2 + top.curl + 6, top.p[1] - top.hh - 14 - rnd(3) * 12], w = 5 + rnd(4) * 3;
+  C.raw(`<path d="M${f(q[0] - w)},${f(q[1])}Q${f(q[0] - w)},${f(q[1] - w * 2.4)} ${f(q[0] + w * 0.8)},${f(q[1] - w * 3.2)}Q${f(q[0] + w * 0.2)},${f(q[1] - w * 1.4)} ${f(q[0] + w)},${f(q[1])}Q${f(q[0])},${f(q[1] + w * 0.8)} ${f(q[0] - w)},${f(q[1])}Z" fill="${col[0]}" stroke="${col[3]}" stroke-width="2.5"/>`);
+  for (let i = 0; i < 4; i++) { const sp = [top.p[0] + (rnd(i + 20) - 0.3) * h * 0.8, top.p[1] - h * (0.9 + rnd(i + 30) * 0.6)]; C.raw(`<circle cx="${f(sp[0])}" cy="${f(sp[1])}" r="${f(1.8 + rnd(i) * 1.6)}" fill="${col[2]}"/>`); }
+}
 // two-joint reach by search: the pose's upperarm/forearm for one side (n or f) that puts that wrist nearest target,
 // keeping the elbow inside the anatomy check's range (it bends one way only). Returns the pose; pose._miss is the gap
 function ik(C, rig, base, O, side, target, { u = [-200, 200], fo = [-140, 160], step = 5, off = [0, 0] } = {}) {
@@ -132,4 +189,4 @@ function ik(C, rig, base, O, side, target, { u = [-200, 200], fo = [-140, 160], 
   Object.defineProperty(pose, '_miss', { value: best.d, enumerable: false });
   return pose;
 }
-module.exports = { ik, fume, flame, night, glow, fire, foes, bandage, book, balance, hourglass, handMirror, briar, pt, lerp, unit, P, hy };
+module.exports = { fireMass, flameSheet, ik, fume, flame, night, glow, fire, foes, bandage, book, balance, hourglass, handMirror, briar, pt, lerp, unit, P, hy };
