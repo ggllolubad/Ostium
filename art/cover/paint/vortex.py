@@ -16,7 +16,7 @@ from titles import vortex_title, WW, HH
 
 DOOR = (630, 400)   # the light, in 2x px
 # the haze the far figures sink into, per storm palette (c_vortex.js PALETTE)
-HAZES = {"ember": [150, 60, 70], "dusk": [90, 80, 70], "storm": [80, 100, 130], "venom": [80, 100, 60], "ink": [110, 85, 60]}
+HAZES = {"ember": [150, 60, 70], "dusk": [90, 80, 70], "storm": [80, 100, 130], "venom": [80, 100, 60], "ink": [110, 85, 60], "night": [60, 70, 150]}
 HAZE = np.array(HAZES.get(os.environ.get("PALETTE", "ember"), HAZES["ember"]), np.float32)
 
 

@@ -4,6 +4,7 @@ but shifted so the door stands in the middle, and the new width either side fill
 the party on the left (the Alchemist, the Oracle), two more rulers loom on the right (the Drowned King on his throne,
 the Barrow King), more of the deck whirls out to the edges. The title in the middle, as on the cover.
     python3 art/cover/paint/vortex_banner.py <storm.png: c_vortex.js BANNER=1 at 3000x1000> <rigs dir> <cards dir> <out dir>
+PALETTE=night (or any c_vortex.js palette) must match the storm's.
 Writes ostium_banner_1920x640.png, ostium_banner_960x320.png and the same without the title."""
 import math, os, sys
 import numpy as np
@@ -42,15 +43,15 @@ def main(storm, rigs, cards, out_dir):
     place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (x(180), 720), 660, flip=True, k_haze=0.22, rim_k=0.8)
     place(base, R("barrow_king"), motion_key("foe_barrow_king", "axe", i=1), (x(1980), 820), 640, k_haze=0.24, rim_k=0.8)
     # mid: the Hexweaver and the Elementalist (cover), the Oracle beside them; the Anvil Titan (cover)
-    place(base, R("oracle"), motion_key("hero_oracle", "omen", i=1), (x(-240), 920), 440, k_haze=0.15, dark=0.08, rot=3)
+    place(base, R("oracle"), motion_key("hero_oracle", "omen", i=1), (x(-250), 950), 540, k_haze=0.12, dark=0.06, rot=3)
     place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (x(110), 940), 430, k_haze=0.15, dark=0.1, rot=4)
     place(base, R("elementalist"), motion_key("hero_elementalist", "invoke", i=0, amp=1.1), (x(540), 950), 480, k_haze=0.08, rot=3)
     place(base, R("anvil_titan"), motion_key("foe_anvil_titan", "full_blow", i=1, amp=1.1), (x(1110), 1110), 960, rot=-6, rim_k=1.1, rim_w=6)
     # near: the Drowned King on his throne at the right edge; the Duelist and the Bulwark (cover); the Alchemist
     # throwing from the far left
-    place(base, R("drowned_king"), motion_key("foe_drowned_king", "decree", i=1), (x(1840), 1130), 820, rim_k=1.1, rim_w=6)
+    place(base, R("drowned_king"), motion_key("foe_drowned_king", "decree", i=1), (x(1860), 1130), 780, rim_k=1.1, rim_w=6)
     place(base, R("duelist"), motion_key("hero_duelist", "thrust", i=1, amp=1.25), (x(990), 1060), 560, flip=True, rot=-10, extra={"upperarm_n": -48, "forearm_n": -10, "hand_n": -20}, rim_k=1.2)
-    place(base, R("alchemist"), motion_key("hero_alchemist", "throw", i=1), (x(-560), 1090), 560, rot=4, rim_k=1.2)
+    place(base, R("alchemist"), motion_key("hero_alchemist", "throw", i=1), (x(-600), 1190), 730, rot=4, rim_k=1.2, rim_w=6)
     place(base, R("bulwark"), motion_key("hero_bulwark", "door_bash", i=1, amp=1.3), (x(190), 1140), 640, rot=5, rim_k=1.2, rim_w=7)
     for cid, cx, cy, h, r in [("bw_vengeance", 960, 250, 180, 18), ("witching_hour", 1215, 300, 160, -28), ("du_counter_time", 760, 270, 120, 40),
                               ("deaths_ledger", -330, 330, 170, -22), ("el_spark_shower", 1640, 330, 170, 26)]:
@@ -62,6 +63,8 @@ def main(storm, rigs, cards, out_dir):
     card(base, C("du_ride_the_lightning"), (x(1240), 940), 300, -36, dof=6)
     card(base, C("bw_shatterguard"), (x(-760), 60), 300, -30, blur_len=70, dof=5)
     card(base, C("du_final_judgment"), (x(2060), 980), 300, 22, dof=6)
+    card(base, C("el_spark_shower"), (x(-640), 990), 300, -24, dof=6)
+    card(base, C("witching_hour"), (x(1990), 50), 300, 32, blur_len=70, dof=5)
     # embers streaking past
     rng = np.random.default_rng(3)
     ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
@@ -72,7 +75,8 @@ def main(storm, rigs, cards, out_dir):
         ex, ey = V.DOOR[0] + math.cos(a) * r * 1.6, V.DOOR[1] + math.sin(a) * r * 0.5
         tx, ty = -math.sin(a), math.cos(a)
         l = rng.uniform(8, 30)
-        d.line([(ex, ey), (ex - tx * l, ey - ty * l)], fill=(255, 210, 130, int(rng.uniform(120, 230))), width=int(rng.uniform(2, 4)))
+        col = (255, 210, 130) if os.environ.get('PALETTE') != 'night' or rng.uniform() < 0.35 else (200, 230, 255)
+        d.line([(ex, ey), (ex - tx * l, ey - ty * l)], fill=col + (int(rng.uniform(120, 230)),), width=int(rng.uniform(2, 4)))
     base.alpha_composite(ov.filter(ImageFilter.GaussianBlur(0.8)))
     # the edges sink into dark, the foot darkest
     yy, xx = np.mgrid[0:BH, 0:BW].astype(np.float32)

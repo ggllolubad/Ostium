@@ -23,6 +23,9 @@ const PALETTES = {
   storm: { ramp: ['#f4f8ff', '#c8daf0', '#6a8ab0', '#2a3a5a', '#141c30', '#080a14'], near: ['#ffffff', '#a8c4e8'], far: ['#3a5070', '#161e36'], dark: '#080a18', foot: '#080a14' },
   venom: { ramp: ['#f8ffd0', '#d8e080', '#7a9a3a', '#2a3a22', '#141c14', '#080a08'], near: ['#fcffe0', '#c8d860'], far: ['#3a5a2a', '#1a2a1e'], dark: '#0a120a', foot: '#080c08' },
   ink: { ramp: ['#fff4dc', '#e8c890', '#9a7448', '#4a3424', '#22180e', '#0c0806'], near: ['#fff6e0', '#d8a868'], far: ['#5a4030', '#2a1c12'], dark: '#120a06', foot: '#0c0806' },
+  // a vibrant night sky (Cole, 2026-12-09, for the banner): the door's warm light at the heart, then cyan and electric
+  // blue, violet and magenta out into deep indigo, stars thick in it
+  night: { ramp: ['#fff6e0', '#9ff0ff', '#3a8cff', '#6a2ad0', '#24124e', '#07061a'], near: ['#e8fbff', '#5ac8ff'], far: ['#b03ad8', '#2a1a6a'], dark: '#0a0824', foot: '#05041a', mote: '#e8f2ff', stars: 900 },
 };
 const PAL = PALETTES[process.env.PALETTE || 'ember'];
 raw(`<rect width="${W}" height="${H}" fill="${rad(CX, CY, BANNER ? 760 : 520, [0, 0.12, 0.3, 0.55, 0.8, 1].map((o, i) => [o, PAL.ramp[i]]))}"/>`);
@@ -84,7 +87,8 @@ raw(K.rays(CX, CY + 10, 0, Math.PI * 2, BANNER ? 64 : 40, BANNER ? 1000 : 560, '
 // shards of stone and embers whirling with them
 for (let i = 0; i < (BANNER ? 70 : 40); i++) { const a = R() * Math.PI * 2, r = 60 + R() * 300, x = CX + Math.cos(a) * r * XS, y = CY + Math.sin(a) * r * 0.8, s = 3 + R() * 7;
   raw(`<path d="M${f1(x)} ${f1(y - s)} L${f1(x + s * 0.8)} ${f1(y)} L${f1(x + s * 0.2)} ${f1(y + s * 0.7)} L${f1(x - s * 0.7)} ${f1(y + s * 0.1)} Z" fill="#3a2a2a" stroke="${INK}" stroke-width="0.8" transform="rotate(${f1(R() * 360)} ${f1(x)} ${f1(y)})"/>`); }
-raw(motes(BANNER ? 380 : 160, 0, 0, W, H, '#ffd890', 1.6, 0.85));
+raw(motes(BANNER ? 380 : 160, 0, 0, W, H, PAL.mote || '#ffd890', 1.6, 0.85));
+if (PAL.stars) { raw(motes(PAL.stars, 0, 0, W, H, '#ffffff', 1.1, 0.9)); for (let i = 0; i < 26; i++) { const x = R() * W, y = R() * H * 0.9, r = 2 + R() * 3; raw(`<path d="M${f1(x - r * 2.4)} ${f1(y)} L${f1(x + r * 2.4)} ${f1(y)} M${f1(x)} ${f1(y - r * 2.4)} L${f1(x)} ${f1(y + r * 2.4)}" stroke="#ffffff" stroke-width="0.9" opacity="0.8"/>` + glow(x, y, r * 2.2, r * 2.2, '#cfe6ff', 0.7)); } }
 
 // ---- fire at the edges of the frame, dark corners, a pool of shadow behind the title
 // (the figures and the real cards are laid on in vortex.py)
