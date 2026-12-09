@@ -1,6 +1,6 @@
 # Art work order: new card art, batch 1 (2026-12-09)
 
-For the art chat. Eight cards need their own art: three already in the game that borrow another card's picture, and five new starting-deck cards from the path rework (design doc "Ostium: paths that claim the deck").
+For the art chat. Ten cards need their own art: three already in the game that borrow another card's picture, five new starting-deck cards from the path rework, and two new Bloodletter reward cards (design doc "Ostium: paths that claim the deck").
 
 ## How to draw them
 - Hybrid style, as every card: `tools/art/cards/rd/HYBRID_STYLE.md` and the logic pass (`art/party/LOGIC_PASS.md`). One composer per card, `tools/art/cards/rd/cards/<id>__hy.js`, exported to `assets/art/cards/<id>.jpg` like the rest.
@@ -76,6 +76,24 @@ For the art chat. Eight cards need their own art: three already in the game that
 - **Not like:** Sigil Flick (a spark of ink cracks against a foe) and Stopper the Jar (a wax stopper pressed into the brass vessel on the Accumulator's back). Here the build-up is already on the foe and comes down all at once.
 - **Logic:** the spill falls under gravity from where the well hung; the fist's closing is the cause, so the hero faces the foe and the effect starts at the well, not the hand.
 
+## New Bloodletter reward cards
+
+### 9. Opened Seam (`du_opened_seam`)
+- **Who:** Duelist, Bloodletter. Common reward card.
+- **Card:** Cost 1. Apply 2 Bleed. If the target is Marked, apply 3 more. Upgraded: apply 3 Bleed, then 3 more if Marked.
+- **Course:** physical (no damage, so by the kit's type rule; tell Claude if the rule gives something odd).
+- **Picture:** the Bloodletter's lancet opens a cut along a seam of chalk already drawn on a foe's cloak at the shoulder (the Mark), and blood wells along the chalk line. The foe is in `doubled`, a hand going to the shoulder.
+- **Not like:** Lancet, Open the Vein and Thorn (a lancet's tip touches a foe's wrist; a bead of red). The chalk line is what tells this card: the cut follows a mark that was there first.
+- **Logic:** the blade's edge travels along the chalk line; blood starts at the cut and runs down under gravity.
+
+### 10. Telltale (`du_telltale`)
+- **Who:** Duelist, Bloodletter. Uncommon reward card.
+- **Card:** Cost 1. Mark the target. This round, every hit on it applies 1 Bleed. Upgraded: the Mark lasts 2 rounds.
+- **Course:** physical (no damage; type rule as above).
+- **Picture:** the Bloodletter flicks a red ribbon or a smear of blood onto a foe's hood with two fingers, a sign for the company to aim at. Thin red threads hang from the mark, as if waiting to be pulled. The foe is in `stand`, unaware.
+- **Not like:** Sighting Cut and Find the Gap (the Duelist's Mark cards, a blade settling on a foe). No blade here and no blow: this card marks, and the bleeding comes later from other hits.
+- **Logic:** no impact, so no burst; the mark is placed, not struck.
+
 ## After the art arrives (code side, Claude)
 - Point `weld_burn`, `or_hold_the_hour` and `black_crape` at their own art keys and replace their "Shares the ... art" notes with the picture lines above.
-- Add the five new cards with these ids and art keys when the path rework is built.
+- Add the five new starting-deck cards and the two reward cards with these ids and art keys when the path rework is built.
