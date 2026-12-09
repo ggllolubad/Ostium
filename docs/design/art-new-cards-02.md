@@ -55,9 +55,9 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 6. The Rime Briar (`bw_rime_briar`)
 - **Who:** Bulwark, Thornguard.
-- **Card:** Gain 4 Thorns. Rite: the first 3 times each round a foe strikes you, apply 1 Frost to it, then deal 1 to it for each Frost it carries, up to 6.
+- **Card:** Gain 4 Thorns. Rite: the first 3 times each round a foe carrying Frost strikes you, deal damage equal to your Thorns to it again.
 - **Course:** frost.
-- **Picture:** the Thornguard's mail is grown over with briars rimed white; a foe that grabbed at him pulls back a hand torn and frosted.
+- **Picture:** the Thornguard's mail is grown over with briars rimed white; a frost-covered foe that struck him reels back, torn twice over, ice and blood on the thorns.
 - **Not like:** Crown of Thorns (a crown of welded barbs) and Rime Coat (frost forming on plain armour). Living briar, frozen.
 - **Logic:** the frost sits on the thorns' tips; the torn hand is the one that touched them.
 
@@ -79,23 +79,23 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 9. Found Wanting (`du_found_wanting`)
 - **Who:** Duelist, Executioner.
-- **Card:** Mark the target. Rite: for the rest of the fight, each card you play on a foe also deals 1 to it for every 5 HP it is missing, up to 6.
+- **Card:** Retain. Deal 5, plus 1 for every 4 HP the target is missing, up to 25.
 - **Course:** physical.
-- **Picture:** the hooded Executioner holds up a small brass scale toward a wounded, Marked foe; in one pan, a single drop of the foe's blood outweighs the other pan.
+- **Picture:** the hooded Executioner holds up a small brass scale toward a badly wounded foe, blade already drawn in the other hand; in one pan, a single drop of the foe's blood outweighs the other pan.
 - **Not like:** Weigh the Wound (the Duelist sizing up a wound). The scale is the subject.
 - **Logic:** the heavy pan is down; the scale hangs from his fingers.
 
-### 10. The Bottomless Inkwell (`el_bottomless_inkwell`)
+### 10. Bottomless Inkwell (`el_bottomless_inkwell`)
 - **Who:** Elementalist, Accumulator.
-- **Card:** Gain 2 Focus. Rite: at the start of each round, gain 1 Focus and apply 1 of your attuned course to every foe.
+- **Card:** Gain 3 Focus. Rite: at the start of each round, apply 1 of your attuned course to every foe, plus 1 more for every 3 Focus you hold, up to 3.
 - **Course:** attuned (the kit's rule picks the colour).
 - **Picture:** the Accumulator's inkwell brims and runs over; the ink creeps across the floor in fine rivulets toward the foes' feet.
 - **Not like:** Inkhorn (a horn of ink at the belt). The well overflows; the ink travels.
 - **Logic:** ink flows downhill and along the floor's cracks.
 
-### 11. The Grand Conjunction (`el_grand_conjunction`)
+### 11. Grand Conjunction (`el_grand_conjunction`)
 - **Who:** Elementalist, Catalyst.
-- **Card:** Rite: the first time each round the company sets off a Conjunction, every foe takes 3, and next round you gain 1 vigour.
+- **Card:** Rite: the first time each round the company sets off a Conjunction, every foe takes 4.
 - **Course:** attuned.
 - **Picture:** six inks wheel in the air above the foes like planets in an orrery; where two cross, the whole sky flashes white and every foe flinches.
 - **Not like:** Backdraft (a burst of fire back down the foes' line). A sky of turning colours.
@@ -111,7 +111,7 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 13. The Charnel House (`charnel_house`)
 - **Who:** Hexweaver, Doomsayer.
-- **Card:** Apply 3 Toxin. Rite: at the end of each round, every foe gains 1 Doom per 2 Toxin on it, up to 4.
+- **Card:** Apply 3 Toxin. Rite: at the start of each round, every foe with Toxin gains 1 more Toxin and 1 Doom.
 - **Course:** toxin.
 - **Picture:** behind the foes stands a bone-house with its door open; the sick foes lean toward it, one step at a time, as if pulled. The Doomsayer stands aside, holding the door's key.
 - **Not like:** Rotting Word (a curse spoken at one foe). A building and its pull.
@@ -127,11 +127,11 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 15. The Briar Mirror (`briar_mirror`)
 - **Who:** Hexweaver, Mirrorhex.
-- **Card:** Gain 3 Thorns. Rite: the first 3 times each round a foe hits another hero, it gains Hex equal to your Thorns, up to 3.
+- **Card:** Taunt. Gain 3 Thorns. Rite: the first 3 times each round a foe strikes you, it gains 2 Hex.
 - **Course:** void.
-- **Picture:** a hand mirror framed in briars hangs at the Mirrorhex's belt; in it shows a foe's blow landing on the Bulwark, and in the real scene that foe's arm is caught in briars.
-- **Not like:** Mirror Shard (a shard of glass) and Looking Glass. The frame's briars are the point.
-- **Logic:** the mirror shows the scene reversed.
+- **Picture:** the Mirrorhex stands forward, holding up a hand mirror framed in briars; a foe's blow lands on the glass and the briars close round its arm, leaving dark Hex marks.
+- **Not like:** Mirror Shard (a shard of glass) and Looking Glass. She takes the blow herself; the frame's briars are the point.
+- **Logic:** the arm is caught where it met the glass.
 
 ### 16. The Hollow Hour (`or_hollow_hour`)
 - **Who:** Oracle, Chronomancer.
@@ -143,9 +143,9 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 17. The Watch-Fire (`or_watch_fire`)
 - **Who:** Oracle, Augur.
-- **Card:** Every hero gains 2 Ward. Rite: at the start of each round, every hero sheds 2 stress and you gain 1 Omen.
+- **Card:** Every hero sheds 5 stress. Rite: at the start of each round, every hero sheds 2 stress, and each hero left with no stress gains 1 Ward.
 - **Course:** void.
-- **Picture:** the Augur sits by a small fire at the camp's edge, staring into the dark; the company sleep easy around it.
+- **Picture:** the Augur sits by a small fire at the camp's edge, staring into the dark; the company sleep easy around it, faces calm.
 - **Not like:** Vigil Candles (candles in a chapel). An open fire under the sky.
 - **Logic:** firelight on the near side of every figure; the dark beyond is deep.
 
@@ -167,17 +167,17 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 20. The Last Word (`ve_last_word`)
 - **Who:** Vessel, Mouth.
-- **Card:** Give everything you hold to the target, Volatile. Deal 1 per stack given, up to 20.
+- **Card:** Give up to 3 stacks of your largest held course to the target, Volatile. Rite: at the end of each round, every foe takes 1 for each course on it.
 - **Course:** physical.
-- **Picture:** the Mouth Vessel opens her mouth and every ink on her skin pours out at once in a single roaring stream at one foe, who is in `recoil`.
-- **Not like:** Almsgiving (inks given gently from open hands). One violent stream from the mouth.
-- **Logic:** the stream widens as it travels; her skin is bare of colour where it came from.
+- **Picture:** the Mouth Vessel speaks one word at a foe and a stream of her largest ink pours out with it; behind that foe, every other foe's painted markings smoulder and smoke.
+- **Not like:** Almsgiving (inks given gently from open hands) and The Whole Conjunction (everything given at once). One word, one ink, and the smouldering marks.
+- **Logic:** the stream comes from her mouth; the smoke rises from the colours already on the foes.
 
 ### 21. The Unbroken Circle (`ve_unbroken_circle`)
 - **Who:** Vessel, Whole.
-- **Card:** Hold 1 stack of each course you do not hold. Rite: at the start of each round, if you are Whole, every hero gains 2 Block and 1 Ward.
+- **Card:** Gain 4 Block. Rite: at the start of each round, if you are Whole, every hero gains 2 Block and 1 Ward, and you Prime 2.
 - **Course:** physical.
-- **Picture:** the Whole Vessel stands in a ring of six coloured lights that turn slowly about her; the company stand inside the ring with her.
+- **Picture:** the Whole Vessel, every ink on her skin at once, stands in a ring of six coloured lights that turn slowly about her; the company stand inside the ring with her, shielded.
 - **Not like:** Six Seals (six seals on a page). A ring of light around people.
 - **Logic:** each light colours the figures nearest it.
 
@@ -209,8 +209,8 @@ None of these needs a new animation or effect. Each card picks its motion from w
 
 ### 25. Knell Glass (`knell_glass`)
 - **Who:** Hexweaver, uncommon (Mirrorhex and Doomsayer).
-- **Card:** Apply 2 Hex. If the target means to attack, it gains Doom equal to its Hex, up to 8.
+- **Card:** If the target means to attack, its attack strikes a foe beside it instead, and each foe beside it gains 2 Doom.
 - **Course:** void.
-- **Picture:** a foe with its arm raised to strike sees itself in a dark hand mirror held up by the Hexweaver; behind its reflection, a funeral bell swings.
-- **Not like:** Looking Glass (a foe's blow turned aside) and Handbell. The bell is only in the reflection.
-- **Logic:** the bell appears in the glass, not in the room.
+- **Picture:** a foe swings at the company, but the Hexweaver's dark hand mirror turns the blow into the foe beside it; in the glass, a funeral bell swings over both foes' heads.
+- **Not like:** Looking Glass (a foe's blow turned aside, no bell) and Handbell. The bell is only in the reflection.
+- **Logic:** the turned blow lands on the neighbour; the bell appears in the glass, not in the room.

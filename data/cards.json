@@ -16069,6 +16069,12 @@
 "target": "enemy",
 "fx": [
 {
+"t": "status",
+"n": 3,
+"s": "doom",
+"if": "t.mark"
+},
+{
 "t": "dmg",
 "n": 4,
 "per": "t.doom",
@@ -16076,7 +16082,7 @@
 "max": 20
 }
 ],
-"text": "Deal 4, plus 1 per Doom on the target, up to 20.",
+"text": "If the target is Marked, it gains 3 Doom. Deal 4, plus 1 per Doom on the target, up to 20.",
 "cls": "duelist",
 "use": [
 1,
@@ -16091,8 +16097,14 @@
 "sub": "executioner",
 "art": "du_heavy_sentence",
 "up": {
-"text": "Deal 6, plus 1 per Doom on the target, up to 22.",
+"text": "If the target is Marked, it gains 3 Doom. Deal 6, plus 1 per Doom on the target, up to 22.",
 "fx": [
+{
+"t": "status",
+"n": 3,
+"s": "doom",
+"if": "t.mark"
+},
 {
 "t": "dmg",
 "n": 6,
@@ -25968,7 +25980,7 @@
 "if": "t.attacking&handoff"
 }
 ],
-"text": "Apply 2 Hex to every foe that means to attack. Handoff: apply 2 more to each of them.",
+"text": "Every foe that means to attack gains 2 Hex. Handoff: each of them gains 2 more.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -25985,7 +25997,7 @@
 "sub": "mirrorhex",
 "art": "mirrored_curse",
 "up": {
-"text": "Apply 3 Hex to every foe that means to attack. Handoff: apply 3 more to each of them.",
+"text": "Every foe that means to attack gains 3 Hex. Handoff: each of them gains 3 more.",
 "fx": [
 {
 "t": "status",
@@ -29892,10 +29904,13 @@
 },
 "or_accelerate": {
 "name": "Whip",
-"cost": 1,
+"cost": 2,
 "rarity": "X",
 "target": "enemy",
 "fx": [
+{
+"t": "delay"
+},
 {
 "t": "dmg",
 "n": 3
@@ -29904,11 +29919,10 @@
 "t": "status",
 "n": 1,
 "s": "momentum",
-"to": "allies_other",
-"if": "m.delayed"
+"to": "allies_other"
 }
 ],
-"text": "Deal 3. If the target was Delayed this round, every other hero gains 1 Momentum.",
+"text": "Delay the target. Deal 3. Every other hero gains 1 Momentum.",
 "cls": "oracle",
 "use": [
 2,
@@ -29919,18 +29933,26 @@
 "sub": "chronomancer",
 "art": "or_accelerate",
 "up": {
-"text": "Deal 5. If the target was Delayed this round, every other hero gains 1 Momentum.",
+"text": "Delay the target. Deal 6. Every other hero gains 1 Momentum and 1 Thrift.",
 "fx": [
 {
+"t": "delay"
+},
+{
 "t": "dmg",
-"n": 5
+"n": 6
 },
 {
 "t": "status",
 "n": 1,
 "s": "momentum",
-"to": "allies_other",
-"if": "m.delayed"
+"to": "allies_other"
+},
+{
+"t": "status",
+"n": 1,
+"s": "thrift",
+"to": "allies_other"
 }
 ]
 },
@@ -40860,7 +40882,7 @@
 "to": "self"
 }
 ],
-"text": "Gain 4 Thorns. Rite: the first 3 times each round a foe strikes you, apply 1 Frost to it, then deal 1 to it for each Frost it carries, up to 6. Exhaust.",
+"text": "Gain 4 Thorns. Rite: the first 3 times each round a foe carrying Frost strikes you, deal damage equal to your Thorns to it again. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -40871,7 +40893,7 @@
 "cat": "frost",
 "art": "bw_rime_coat",
 "flavour": "Frost on the thorn makes the barb sharper. Ask any shepherd.",
-"note": "The Thornguard's mail is grown over with briars rimed white; a foe's hand that grasped it comes away frozen and torn.",
+"note": "The Thornguard's mail is grown over with briars rimed white; a frosted foe that struck him reels back, torn twice over.",
 "up": {
 "text": "Gain 6 Thorns. Rite: the first 3 times each round a foe strikes you, apply 1 Frost to it, then deal 1 to it for each Frost it carries, up to 6. Exhaust.",
 "fx": [
@@ -40888,19 +40910,13 @@
 "rite": {
 "on": "hit",
 "per_round": 3,
+"if": "t.frost>=1",
 "fx": [
-{
-"t": "apply",
-"n": 1,
-"e": "frost",
-"attr": "stable"
-},
 {
 "t": "dmg",
 "n": 0,
-"per": "t.frost",
-"k": 1,
-"max": 6
+"per": "thorns",
+"k": 1
 }
 ]
 },
@@ -41039,17 +41055,19 @@
 },
 "du_found_wanting": {
 "name": "Found Wanting",
-"cost": 1,
+"cost": 2,
 "rarity": "L",
 "target": "enemy",
 "fx": [
 {
-"t": "status",
-"n": 1,
-"s": "mark"
+"t": "dmg",
+"n": 5,
+"per": "t.missing_hp",
+"k": 0.25,
+"max": 25
 }
 ],
-"text": "Mark the target. Rite: for the rest of the fight, each card you play on a foe also deals 1 to it for every 5 HP it is missing, up to 6. Exhaust.",
+"text": "Retain. Deal 5, plus 1 for every 4 HP the target is missing, up to 25.",
 "cls": "duelist",
 "use": [
 1,
@@ -41059,21 +41077,18 @@
 "cat": "physical",
 "art": "du_weigh_the_wound",
 "flavour": "Weighed in the balance. The balance is a blade.",
-"note": "The hooded Executioner holds up a small brass scale; in one pan, a drop of the Marked foe's blood outweighs the other.",
+"note": "The hooded Executioner holds up a small brass scale toward a wounded foe; in one pan, a drop of its blood outweighs the other, and his blade is already drawn.",
 "up": {
-"text": "Mark the target. Rite: for the rest of the fight, each card you play on a foe also deals 1 to it for every 4 HP it is missing, up to 8. Exhaust.",
-"rite": {
-"on": "play",
+"text": "Retain. Deal 7, plus 1 for every 3 HP the target is missing, up to 30.",
 "fx": [
 {
 "t": "dmg",
-"n": 0,
+"n": 7,
 "per": "t.missing_hp",
-"k": 0.25,
-"max": 8
+"k": 0.34,
+"max": 30
 }
 ]
-}
 },
 "arch": "executioner+core",
 "hit": [
@@ -41083,37 +41098,24 @@
 4
 ],
 "sub": "executioner",
-"rite": {
-"on": "play",
-"fx": [
-{
-"t": "dmg",
-"n": 0,
-"per": "t.missing_hp",
-"k": 0.2,
-"max": 6
-}
-]
-},
 "kw": [
-"Rite",
-"Exhaust"
+"Retain"
 ]
 },
 "el_bottomless_inkwell": {
-"name": "The Bottomless Inkwell",
+"name": "Bottomless Inkwell",
 "cost": 1,
 "rarity": "L",
 "target": "self",
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "focus",
 "to": "self"
 }
 ],
-"text": "Gain 2 Focus. Rite: at the start of each round, gain 1 Focus and apply 1 of your attuned course to every foe. Exhaust.",
+"text": "Gain 3 Focus. Rite: at the start of each round, apply 1 of your attuned course to every foe, plus 1 more for every 3 Focus you hold, up to 3. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -41125,11 +41127,11 @@
 "flavour": "Dip the pen once. Write until the fight ends.",
 "note": "The Accumulator's inkwell brims and never empties; ink runs down its sides and creeps across the floor toward the foes.",
 "up": {
-"text": "Gain 3 Focus. Rite: at the start of each round, gain 1 Focus and apply 1 of your attuned course to every foe. Exhaust.",
+"text": "Gain 4 Focus. Rite: at the start of each round, apply 1 of your attuned course to every foe, plus 1 more for every 3 Focus you hold, up to 3. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "focus",
 "to": "self"
 }
@@ -41141,14 +41143,11 @@
 "on": "round_start",
 "fx": [
 {
-"t": "status",
-"n": 1,
-"s": "focus",
-"to": "self"
-},
-{
 "t": "apply_attuned",
 "n": 1,
+"per": "focus",
+"k": 0.34,
+"max": 3,
 "to": "all_enemies"
 }
 ]
@@ -41159,12 +41158,12 @@
 ]
 },
 "el_grand_conjunction": {
-"name": "The Grand Conjunction",
-"cost": 2,
+"name": "Grand Conjunction",
+"cost": 1,
 "rarity": "L",
 "target": "self",
 "fx": [],
-"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 3, and next round you gain 1 vigour. Exhaust.",
+"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 4. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -41176,19 +41175,15 @@
 "flavour": "Once in a lifetime the planets line up. The Catalyst lines them up every round.",
 "note": "Six inks wheel in the air above the foes like planets in an orrery; where two cross, the whole sky flashes.",
 "up": {
-"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 5, and next round you gain 1 vigour. Exhaust.",
+"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 6. Exhaust.",
 "rite": {
 "on": "conjunction",
 "per_round": 1,
 "fx": [
 {
 "t": "dmg",
-"n": 5,
+"n": 6,
 "to": "all_enemies"
-},
-{
-"t": "energy",
-"n": 1
 }
 ]
 }
@@ -41201,12 +41196,8 @@
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 4,
 "to": "all_enemies"
-},
-{
-"t": "energy",
-"n": 1
 }
 ]
 },
@@ -41283,7 +41274,7 @@
 "attr": "stable"
 }
 ],
-"text": "Apply 3 Toxin. Rite: at the end of each round, every foe gains 1 Doom per 2 Toxin on it, up to 4. Exhaust.",
+"text": "Apply 3 Toxin. Rite: at the start of each round, every foe with Toxin gains 1 more Toxin and 1 Doom. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -41295,7 +41286,7 @@
 "flavour": "The sick go in at the front. The bones come out at the back.",
 "note": "Behind the foes stands a bone-house, its door open; the sickness on them draws them toward it a step at a time.",
 "up": {
-"text": "Apply 4 Toxin. Rite: at the end of each round, every foe gains 1 Doom per 2 Toxin on it, up to 6. Exhaust.",
+"text": "Apply 4 Toxin. Rite: at the start of each round, every foe with Toxin gains 1 more Toxin and 2 Doom. Exhaust.",
 "fx": [
 {
 "t": "apply",
@@ -41305,16 +41296,22 @@
 }
 ],
 "rite": {
-"on": "round_end",
+"on": "round_start",
 "fx": [
 {
+"t": "apply",
+"n": 1,
+"e": "toxin",
+"attr": "stable",
+"to": "all_enemies",
+"if": "t.toxin>=1"
+},
+{
 "t": "status",
-"n": 0,
+"n": 2,
 "s": "doom",
 "to": "all_enemies",
-"per": "t.toxin",
-"k": 0.5,
-"max": 6
+"if": "t.toxin>=1"
 }
 ]
 }
@@ -41328,16 +41325,22 @@
 ],
 "sub": "doomsayer",
 "rite": {
-"on": "round_end",
+"on": "round_start",
 "fx": [
 {
+"t": "apply",
+"n": 1,
+"e": "toxin",
+"attr": "stable",
+"to": "all_enemies",
+"if": "t.toxin>=1"
+},
+{
 "t": "status",
-"n": 0,
+"n": 1,
 "s": "doom",
 "to": "all_enemies",
-"per": "t.toxin",
-"k": 0.5,
-"max": 4
+"if": "t.toxin>=1"
 }
 ]
 },
@@ -41428,12 +41431,18 @@
 "fx": [
 {
 "t": "status",
+"n": 1,
+"s": "taunt",
+"to": "self"
+},
+{
+"t": "status",
 "n": 3,
 "s": "thorns",
 "to": "self"
 }
 ],
-"text": "Gain 3 Thorns. Rite: the first 3 times each round a foe hits another hero, it gains Hex equal to your Thorns, up to 3. Exhaust.",
+"text": "Taunt. Gain 3 Thorns. Rite: the first 3 times each round a foe strikes you, it gains 2 Hex. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -41443,10 +41452,16 @@
 "cat": "void",
 "art": "mirror_shard",
 "flavour": "Strike them and you strike the glass. The glass has thorns in its frame.",
-"note": "A hand mirror framed in briars hangs at the Mirrorhex's belt; a foe's blow on the Bulwark shows in it, and the thorns close on the foe.",
+"note": "The Mirrorhex stands forward, a hand mirror framed in briars held up before her; a foe's blow lands on the glass and the briars close on its arm.",
 "up": {
-"text": "Gain 5 Thorns. Rite: the first 3 times each round a foe hits another hero, it gains Hex equal to your Thorns, up to 4. Exhaust.",
+"text": "Taunt. Gain 5 Thorns. Rite: the first 3 times each round a foe strikes you, it gains 3 Hex. Exhaust.",
 "fx": [
+{
+"t": "status",
+"n": 1,
+"s": "taunt",
+"to": "self"
+},
 {
 "t": "status",
 "n": 5,
@@ -41455,16 +41470,13 @@
 }
 ],
 "rite": {
-"on": "ally_hit",
+"on": "hit",
 "per_round": 3,
 "fx": [
 {
 "t": "status",
-"n": 0,
-"s": "hex",
-"per": "thorns",
-"k": 1,
-"max": 4
+"n": 3,
+"s": "hex"
 }
 ]
 }
@@ -41472,16 +41484,13 @@
 "arch": "mirrorhex+core",
 "sub": "mirrorhex",
 "rite": {
-"on": "ally_hit",
+"on": "hit",
 "per_round": 3,
 "fx": [
 {
 "t": "status",
-"n": 0,
-"s": "hex",
-"per": "thorns",
-"k": 1,
-"max": 3
+"n": 2,
+"s": "hex"
 }
 ]
 },
@@ -41570,12 +41579,12 @@
 "target": "self",
 "fx": [
 {
-"t": "ward",
-"n": 2,
+"t": "stress",
+"n": -5,
 "to": "all_allies"
 }
 ],
-"text": "Every hero gains 2 Ward. Rite: at the start of each round, every hero sheds 2 stress and you gain 1 Omen. Exhaust.",
+"text": "Every hero sheds 5 stress. Rite: at the start of each round, every hero sheds 2 stress, and each hero left with no stress gains 1 Ward. Exhaust.",
 "cls": "oracle",
 "use": [
 2,
@@ -41587,7 +41596,7 @@
 "flavour": "Someone must keep watch. The Augur has never needed sleep.",
 "note": "The Augur sits by a small fire at the camp's edge, staring into the dark; the company sleeps easy around it.",
 "up": {
-"text": "Every hero gains 2 Ward. Rite: at the start of each round, every hero sheds 3 stress and you gain 1 Omen. Exhaust.",
+"text": "Every hero sheds 5 stress. Rite: at the start of each round, every hero sheds 3 stress, and each hero left with no stress gains 1 Ward. Exhaust.",
 "rite": {
 "on": "round_start",
 "fx": [
@@ -41597,8 +41606,10 @@
 "to": "all_allies"
 },
 {
-"t": "omen",
-"n": 1
+"t": "ward",
+"n": 1,
+"to": "all_allies",
+"if": "t.stress<=0"
 }
 ]
 }
@@ -41614,8 +41625,10 @@
 "to": "all_allies"
 },
 {
-"t": "omen",
-"n": 1
+"t": "ward",
+"n": 1,
+"to": "all_allies",
+"if": "t.stress<=0"
 }
 ]
 },
@@ -41739,25 +41752,18 @@
 },
 "ve_last_word": {
 "name": "The Last Word",
-"cost": 2,
+"cost": 1,
 "rarity": "L",
 "target": "enemy",
 "fx": [
 {
 "t": "give",
-"n": 0,
-"e": "all",
+"n": 3,
+"e": "largest",
 "attr": "volatile"
-},
-{
-"t": "dmg",
-"n": 0,
-"per": "consumed",
-"k": 1,
-"max": 20
 }
 ],
-"text": "Give everything you hold to the target, Volatile. Deal 1 per stack given, up to 20. Exhaust.",
+"text": "Give up to 3 stacks of your largest held course to the target, Volatile. Rite: at the end of each round, every foe takes 1 for each course on it. Exhaust.",
 "cls": "vessel",
 "use": [
 2,
@@ -41766,22 +41772,15 @@
 "cat": "physical",
 "art": "ve_unclench",
 "flavour": "She has held her tongue all fight. Now she speaks.",
-"note": "The Mouth Vessel opens her mouth and every ink on her skin pours out at once in a single roaring stream at one foe.",
+"note": "The Mouth Vessel speaks one word at a foe and her inks pour out with it; afterwards every foe's markings smoulder.",
 "up": {
-"text": "Give everything you hold to the target, Volatile. Deal 2, plus 1 per stack given, up to 24. Exhaust.",
+"text": "Give up to 4 stacks of your largest held course to the target, Volatile. Rite: at the end of each round, every foe takes 1 for each course on it. Exhaust.",
 "fx": [
 {
 "t": "give",
-"n": 0,
-"e": "all",
+"n": 4,
+"e": "largest",
 "attr": "volatile"
-},
-{
-"t": "dmg",
-"n": 2,
-"per": "consumed",
-"k": 1,
-"max": 24
 }
 ]
 },
@@ -41793,8 +41792,21 @@
 ],
 "sub": "mouth",
 "kw": [
+"Rite",
 "Exhaust"
+],
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "t.spectrum",
+"k": 1,
+"to": "all_enemies"
+}
 ]
+}
 },
 "ve_unbroken_circle": {
 "name": "The Unbroken Circle",
@@ -41803,55 +41815,11 @@
 "target": "self",
 "fx": [
 {
-"t": "apply",
-"n": 1,
-"e": "fire",
-"attr": "stable",
-"to": "self",
-"if": "!held_fire"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "frost",
-"attr": "stable",
-"to": "self",
-"if": "!held_frost"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "lightning",
-"attr": "stable",
-"to": "self",
-"if": "!held_lightning"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "water",
-"attr": "stable",
-"to": "self",
-"if": "!held_water"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "toxin",
-"attr": "stable",
-"to": "self",
-"if": "!held_toxin"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "void",
-"attr": "stable",
-"to": "self",
-"if": "!held_void"
+"t": "block",
+"n": 4
 }
 ],
-"text": "Hold 1 stack of each course you do not hold. Rite: at the start of each round, if you are Whole, every hero gains 2 Block and 1 Ward. Exhaust.",
+"text": "Gain 4 Block. Rite: at the start of each round, if you are Whole, every hero gains 2 Block and 1 Ward, and you Prime 2. Exhaust.",
 "cls": "vessel",
 "use": [
 1,
@@ -41864,7 +41832,13 @@
 "flavour": "Six inks, one skin, no beginning and no end.",
 "note": "The Whole Vessel stands in a ring of six coloured lights that turn slowly about her; the company stand inside the ring with her.",
 "up": {
-"text": "Hold 1 stack of each course you do not hold. Rite: at the start of each round, if you are Whole, every hero gains 3 Block and 1 Ward. Exhaust.",
+"text": "Gain 6 Block. Rite: at the start of each round, if you are Whole, every hero gains 3 Block and 1 Ward, and you Prime 2. Exhaust.",
+"fx": [
+{
+"t": "block",
+"n": 6
+}
+],
 "rite": {
 "on": "round_start",
 "if": "held_kinds>=6",
@@ -41878,6 +41852,10 @@
 "t": "ward",
 "n": 1,
 "to": "all_allies"
+},
+{
+"t": "prime",
+"n": 2
 }
 ]
 }
@@ -41897,6 +41875,10 @@
 "t": "ward",
 "n": 1,
 "to": "all_allies"
+},
+{
+"t": "prime",
+"n": 2
 }
 ]
 },
@@ -42095,21 +42077,17 @@
 "target": "enemy",
 "fx": [
 {
-"t": "status",
-"n": 2,
-"s": "hex"
+"t": "turn"
 },
 {
 "t": "status",
-"n": 0,
+"n": 2,
 "s": "doom",
-"per": "t.hex",
-"k": 1,
-"max": 8,
-"if": "t.attacking"
+"to": "adjacent",
+"if": "m.attacking"
 }
 ],
-"text": "Apply 2 Hex. If the target means to attack, it gains Doom equal to its Hex, up to 8.",
+"text": "If the target means to attack, its attack strikes a foe beside it instead, and each foe beside it gains 2 Doom.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -42121,21 +42099,17 @@
 "flavour": "It sees its own blow coming in the glass, and the bell begins to toll.",
 "note": "A foe with its arm raised to strike sees itself in a dark hand mirror; behind its reflection, a funeral bell swings.",
 "up": {
-"text": "Apply 3 Hex. If the target means to attack, it gains Doom equal to its Hex, up to 10.",
+"text": "If the target means to attack, its attack strikes a foe beside it instead, and each foe beside it gains 3 Doom.",
 "fx": [
 {
-"t": "status",
-"n": 3,
-"s": "hex"
+"t": "turn"
 },
 {
 "t": "status",
-"n": 0,
+"n": 3,
 "s": "doom",
-"per": "t.hex",
-"k": 1,
-"max": 10,
-"if": "t.attacking"
+"to": "adjacent",
+"if": "m.attacking"
 }
 ]
 },

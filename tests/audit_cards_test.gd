@@ -118,8 +118,11 @@ func _init() -> void:
 	s = fresh(["bulwark", "duelist", "oracle"])
 	bw = s.heroes[0]
 	act(s, bw, "bw_rime_briar")
+	for e in s.enemies:
+		e.elements.frost = 1
+	before = hp(s.enemies)
 	next_round(s)
-	ok(sum_el(s.enemies, "frost") >= 1, "The Rime Briar: a foe that strikes the Thornguard gains Frost (%d)" % sum_el(s.enemies, "frost"))
+	ok(before - hp(s.enemies) >= 24, "The Rime Briar: a frosted foe that strikes the Thornguard takes its Thorns twice (%d)" % (before - hp(s.enemies)))
 
 	s = fresh(["duelist", "bulwark", "oracle"])
 	var du: Dictionary = s.heroes[0]
@@ -135,22 +138,17 @@ func _init() -> void:
 
 	s = fresh(["duelist", "bulwark", "oracle"])
 	du = s.heroes[0]
-	s.enemies[0].hp = 200   # 100 missing
+	s.enemies[0].hp = 220   # 80 missing
 	act(s, du, "du_found_wanting", s.enemies[0].id)
-	before = int(s.enemies[0].hp)
-	act(s, du, "du_lunge", s.enemies[0].id)
-	var plain := fresh(["duelist", "bulwark", "oracle"])
-	plain.enemies[0].hp = 200
-	act(plain, plain.heroes[0], "du_lunge", plain.enemies[0].id)
-	ok(before - int(s.enemies[0].hp) == 200 - int(plain.enemies[0].hp) + 6, "Found Wanting: 6 more on a foe missing 100 HP")
+	ok(220 - int(s.enemies[0].hp) == 25, "Found Wanting: 5 plus 1 per 4 HP missing, up to 25 (%d)" % (220 - int(s.enemies[0].hp)))
 
 	s = fresh(["bulwark", "elementalist", "oracle"])
 	var el: Dictionary = s.heroes[1]
 	act(s, el, "el_bottomless_inkwell")
-	var f0 := int(el.st.focus)
-	next_round(s, false)
 	var att: String = Data.ELEMENTS[int(el.get("attuned", 0))]
-	ok(int(el.st.focus) >= f0 and sum_el(s.enemies, att) >= 3, "The Bottomless Inkwell: the attuned course on every foe each round")
+	var a0 := sum_el(s.enemies, att)
+	Combat.start_round(s)
+	ok(sum_el(s.enemies, att) - a0 >= 6, "Bottomless Inkwell: the attuned course on every foe each round")
 
 	s = fresh(["bulwark", "elementalist", "alchemist"])
 	el = s.heroes[1]
@@ -159,7 +157,7 @@ func _init() -> void:
 	s.enemies[0].elements.fire = 2
 	s.enemies[0].elements.water = 2
 	act(s, s.heroes[2], "al_reagent", s.enemies[0].id)   # Conjoin 2
-	ok(hp(s.enemies) < before - 6, "The Grand Conjunction: every foe takes 3 on the first Conjunction")
+	ok(hp(s.enemies) <= before - 12, "Grand Conjunction: every foe takes 4 on the first Conjunction (%d)" % (before - hp(s.enemies)))
 
 	s = fresh(["bulwark", "elementalist", "oracle"])
 	act(s, s.heroes[1], "el_painted_sky")
@@ -172,13 +170,19 @@ func _init() -> void:
 
 	s = fresh(["bulwark", "hexweaver", "oracle"])
 	act(s, s.heroes[1], "charnel_house", s.enemies[0].id)
-	Combat.end_round(s)
-	ok(int(s.enemies[0].st.get("doom", 0)) >= 1, "The Charnel House: Toxin becomes Doom at round end")
+	var tx := int(s.enemies[0].elements.toxin)
+	next_round(s, false)
+	ok(int(s.enemies[0].st.get("doom", 0)) >= 1 and int(s.enemies[1].st.get("doom", 0)) == 0, "The Charnel House: a foe with Toxin gains Doom each round, the others none")
 
-	s = fresh(["bulwark", "hexweaver", "oracle"])
+	s = fresh(["oracle", "hexweaver", "bulwark"])
 	act(s, s.heroes[1], "briar_mirror")
+	ok(int(s.heroes[1].st.get("taunt", 0)) >= 1, "The Briar Mirror: Taunt")
+	s.heroes[1].st.taunt = 0
+	var hxm: Dictionary = s.heroes[1]
+	s.heroes.erase(hxm)
+	s.heroes.insert(0, hxm)   # stand her in front so the foes strike her
 	next_round(s)
-	ok(sum_st(s.enemies, "hex") >= 3, "The Briar Mirror: a foe that hits another hero gains Hex (%d)" % sum_st(s.enemies, "hex"))
+	ok(sum_st(s.enemies, "hex") >= 2, "The Briar Mirror: a foe that strikes her gains Hex (%d)" % sum_st(s.enemies, "hex"))
 
 	s = fresh(["bulwark", "oracle", "duelist"])
 	var orc: Dictionary = s.heroes[1]
@@ -194,7 +198,7 @@ func _init() -> void:
 	s.heroes[0].stress = 20
 	act(s, orc, "or_watch_fire")
 	next_round(s, false)
-	ok(int(s.heroes[0].stress) < 20 and int(orc.get("omen", 0)) >= 1, "The Watch-Fire: stress shed and an Omen each round")
+	ok(int(s.heroes[0].stress) < 20 and int(s.heroes[2].ward) >= 1, "The Watch-Fire: stress shed, and Ward for a hero with none left")
 
 	s = fresh(["bulwark", "oracle", "duelist"])
 	act(s, s.heroes[1], "or_measured_thread")
@@ -212,15 +216,18 @@ func _init() -> void:
 
 	s = fresh(["bulwark", "vessel", "duelist"])
 	ve = s.heroes[1]
-	act(s, ve, "ve_unbroken_circle")
-	var whole := true
 	for e in Data.ELEMENTS:
-		if int(ve.held[e]) < 1:
-			whole = false
-	ok(whole, "The Unbroken Circle: the Vessel holds every course")
-	before = int(s.enemies[0].hp)
+		ve.held[e] = 1
+	act(s, ve, "ve_unbroken_circle")
+	Combat.start_round(s)
+	ok(int(s.heroes[0].ward) >= 1 and int(s.prime) >= 2, "The Unbroken Circle: while Whole, Ward for all and Prime each round")
+	for e in s.enemies:
+		e.elements.fire = 1
+		e.elements.frost = 1
+	before = hp(s.enemies)
 	act(s, ve, "ve_last_word", s.enemies[0].id)
-	ok(int(s.enemies[0].hp) < before, "The Last Word: deals per stack given")
+	Combat.end_round(s)
+	ok(hp(s.enemies) <= before - 6, "The Last Word: every foe takes 1 per course on it at round end (%d)" % (before - hp(s.enemies)))
 
 	s = fresh(["bulwark", "alchemist", "duelist"])
 	s.enemies[0].elements.toxin = 3
@@ -257,7 +264,7 @@ func _init() -> void:
 	act(s, hx, "mourning_pin", s.enemies[0].id)
 	ok(int(s.enemies[0].st.doom) == 4, "Mourning Pin: 2 Doom plus 1 per ailment (%d)" % int(s.enemies[0].st.doom))
 	act(s, hx, "knell_glass", s.enemies[1].id)
-	ok(int(s.enemies[1].st.doom) == int(s.enemies[1].st.hex), "Knell Glass: Doom equal to Hex on a foe that means to attack")
+	ok(int(s.enemies[0].st.doom) >= 6 and int(s.enemies[2].st.get("doom", 0)) >= 2, "Knell Glass: the attack turns and each foe beside it gains 2 Doom")
 
 	print("audit cards: %s" % ("all passed" if fails == 0 else "%d failed" % fails))
 	quit(1 if fails > 0 else 0)
