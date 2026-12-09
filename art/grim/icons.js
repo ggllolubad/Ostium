@@ -221,6 +221,17 @@ I.s_vulnerable = (a, P) => { P.shield(64, 64, 1.2, G.steelD); a.raw(`<path d="M6
 I.s_might = I.i_buff;
 I.s_focus = (a, P) => { a.raw(`<path d="M16 64 C36 32 92 32 112 64 C92 96 36 96 16 64 Z" fill="#e8dcc0" stroke="${INK}" stroke-width="3"/><circle cx="64" cy="64" r="18" fill="#c8a040" stroke="${INK}" stroke-width="2"/><circle cx="64" cy="64" r="8" fill="${G.black}"/><circle cx="58" cy="58" r="3" fill="#fff"/>`); };
 I.s_momentum = (a, P) => a.raw([0, 1, 2].map(i => `<path d="M${24 + i * 22} 30 L${56 + i * 22} 64 L${24 + i * 22} 98" stroke="${INK}" stroke-width="13" fill="none"/><path d="M${24 + i * 22} 30 L${56 + i * 22} 64 L${24 + i * 22} 98" stroke="${G.goldL}" stroke-width="8" fill="none"/>`).join(''));
+I.s_thrift = (a, P) => {
+  // a leather purse drawn tight: a round-bellied pouch, its neck gathered and bound with a hemp cord knotted at the front,
+  // the cord's ends hanging. Held shut, nothing spent; no coin shows, so it never reads as the gold supply icon
+  P.S(smooth([[50, 54], [78, 54], [94, 64], [110, 84], [108, 104], [92, 117], [64, 120], [36, 117], [20, 104], [18, 84], [34, 64]], true, 0.55), G.leather, { depth: 16, mottle: 0.6, hatch: 70,
+    lines: ['M52 60 C44 76 40 94 42 114', 'M64 60 L64 118', 'M76 60 C84 76 88 94 86 114'], decals: a.stain(84, 98, 10, G.umber, 0.45) });
+  P.S(smooth([[46, 56], [38, 40], [46, 24], [56, 34], [64, 20], [72, 34], [82, 24], [90, 40], [82, 56]], true, 0.5), G.leatherD, { depth: 6, lines: ['M52 52 L49 34', 'M64 52 L64 28', 'M76 52 L79 34'] });
+  P.bar(40, 56, 88, 56, 9, '#c8b48a');
+  P.S(blob(64, 58, 9, P.R, 7, 0.2), '#d6c29a', { depth: 3 });
+  for (const d of ['M60 64 C56 78 52 88 44 98', 'M68 64 C72 78 76 86 82 96']) a.raw(`<path d="${d}" stroke="${INK}" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#c8b48a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`);
+  a.raw('<path d="M44 98 l-3 5 M44 98 l1 6 M82 96 l4 5 M82 96 l-1 6" stroke="#c8b48a" stroke-width="1.6" stroke-linecap="round"/>');
+};
 I.s_riposte = (a, P) => { P.sword(20, 100, 100, 20, 7); P.sword(108, 92, 40, 28, 6, G.steelL, { blood: true }); };
 I.s_thorns = (a, P) => { a.raw(`<path d="M10 70 C30 40 50 100 70 60 C86 30 104 70 118 50" stroke="${INK}" stroke-width="10" fill="none"/><path d="M10 70 C30 40 50 100 70 60 C86 30 104 70 118 50" stroke="#4a5a2a" stroke-width="6" fill="none"/>` + P.D.spikes(30, 56, 3, 14, -1.2, 2, '#d8ccaa') + P.D.spikes(70, 60, 3, 14, 1.4, 2, '#d8ccaa') + P.D.spikes(100, 54, 3, 14, -1.4, 2, '#d8ccaa')); };
 I.s_dodge = (a, P) => {
