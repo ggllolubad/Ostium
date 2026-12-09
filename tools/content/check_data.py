@@ -36,7 +36,7 @@ QG = {"x", "consumed", "dealt", "killed", "prime_count", "reactions", "enemies",
       "incoming", "incoming_me", "attackers", "elements_all", "total_bleed", "total_frost", "total_hex", "total_doom", "ally_hurt",
       "ally_hurt75", "hero_dd", "hero_stress", "flasks", "flasks_used",
       "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",
-      "handoff", "first", "last", "lost", "carried", "base_cost", "grown"}
+      "handoff", "first", "last", "lost", "carried", "base_cost", "grown", "foes_frosted"}
 STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
           "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
           "twice", "telltale"}   # twice: Laid Open (2026-12-08); telltale: Telltale (2026-12-09)
@@ -44,7 +44,7 @@ ELS = {"fire", "frost", "lightning", "water", "toxin", "void"}
 QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "played", "resolve", "missing_hp", "hp_pct", "dd", "rank",
       "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "discard", "hand",
       "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
-      "held_min"} | ELS | STATUS | {"held_" + e for e in ELS}
+      "held_min", "lost_round"} | ELS | STATUS | {"held_" + e for e in ELS}
 KW = {"Exhaust", "Retain", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
       "Unplayable", "Temporary"}
 RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
@@ -239,6 +239,29 @@ for enc in rooms:
             err(where, f"unknown foe '{k}'")
     if enc.get("room") not in ROOMS:
         err(where, f"room '{enc.get('room')}' does not exist")
+
+# ------------------------------------------------------------------ paths (riders, masteries, hybrids)
+PATHS = load("paths.json")
+pathkeys = {k for H in HEROES.values() for k in H.get("subclasses", {})}
+for k in pathkeys:
+    pd = PATHS["paths"].get(k)
+    if not pd:
+        err("paths", f"path '{k}' has no entry")
+        continue
+    rd = pd.get("rider", {})
+    if rd.get("aim") not in ("foe", "hero", "self"):
+        err("path " + k, f"rider aim '{rd.get('aim')}' (foe, hero or self)")
+    check_fx("path " + k + " rider", rd.get("fx", []))
+    check_text("path " + k, "rider text", rd.get("text"))
+    check_text("path " + k, "mastery name", pd.get("mastery", {}).get("name"))
+    check_text("path " + k, "mastery text", pd.get("mastery", {}).get("text"))
+for key, hy in PATHS.get("hybrids", {}).items():
+    a, _, b = key.partition(">")
+    if a not in pathkeys or b not in pathkeys or a == b or PATHS["paths"].get(a, {}).get("cls") != PATHS["paths"].get(b, {}).get("cls"):
+        err("hybrid " + key, "must be 'deckpath>path', two paths of one calling")
+    check_text("hybrid " + key, "text", hy.get("text"))
+if len(PATHS.get("hybrids", {})) != 6 * len(HEROES):
+    err("paths", f"{len(PATHS.get('hybrids', {}))} hybrids (want 6 per calling)")
 
 # ------------------------------------------------------------------ report
 rows = budget.report(CARDS)

@@ -245,6 +245,10 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	if sh >= 0 and _reads_scars(c):
 		scars_line = "carrying %d Scar%s" % [sh, "" if sh == 1 else "s"]
 		plain += "\n" + scars_line
+	# the path's rider (2026-12-09): one more line on every card of the hero's path, in the path's ink
+	var rider := _rider_of_hero()
+	if rider[0] != "":
+		plain += "\n" + String(rider[0])
 	if UiStyle.font_rm != null:
 		while rules_fs > 10:
 			var need := UiStyle.font_rm.get_multiline_string_size(plain, HORIZONTAL_ALIGNMENT_CENTER, W - 22, rules_fs).y * 1.15
@@ -256,7 +260,8 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 				continue
 			rules_fs -= 1
 	var rules := UiStyle.rich(rules_fs)
-	rules.text = "[center]" + UiStyle.rules_links(c.text) + ("\n[i][color=#8a1a14]%s[/color][/i]" % scars_line if scars_line != "" else "") + "[/center]"
+	rules.text = "[center]" + UiStyle.rules_links(c.text) + ("\n[i][color=#8a1a14]%s[/color][/i]" % scars_line if scars_line != "" else "") \
+		+ ("\n[color=#%s]%s[/color]" % [rider[1], UiStyle.rules_links(String(rider[0]))] if rider[0] != "" else "") + "[/center]"
 	rules.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rules.mouse_filter = Control.MOUSE_FILTER_PASS
 	rules.meta_underlined = true
@@ -342,6 +347,21 @@ func _scars_of_hero() -> int:
 		return -1
 	var h := Combat.find(st, hero_id)
 	return int(h.get("scars", 0)) if not h.is_empty() and h.get("side", "") == "hero" else -1
+
+## The rider this card carries for its hero in the fight: [text, ink], or ["", ""].
+func _rider_of_hero() -> Array:
+	if hero_id < 0 or main == null or not ("s" in main) or card_id == "":
+		return ["", ""]
+	var st = main.get("s")
+	if typeof(st) != TYPE_DICTIONARY or st.is_empty() or not st.has("heroes"):
+		return ["", ""]
+	var h := Combat.find(st, hero_id)
+	if h.is_empty() or h.get("side", "") != "hero":
+		return ["", ""]
+	var rd := Paths.rider_of(h, card_id)
+	if rd.is_empty():
+		return ["", ""]
+	return [String(rd.get("text", "")), String(Paths.path(String(h.path)).get("ink", "5a3a2a"))]
 
 ## Whether a card's numbers read Scars.
 static func _reads_scars(c: Dictionary) -> bool:

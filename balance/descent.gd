@@ -28,6 +28,7 @@ var level_name = "look"
 var plan_of = {}   # hero key index -> build name
 var attune_of = {}   # hero index -> element index it starts attuned to
 var deck_of = {}     # hero index -> starting deck id ("duelist@bladedancer" in party=; 2026-12-08)
+var path_of = {}     # hero index -> the path it walks ("duelist@bladedancer>executioner", "duelist@std>executioner"; 2026-12-09)
 var foe_mult = 1.0
 var foe_might = 0
 var foe_dmg = 1.0
@@ -59,7 +60,11 @@ func _init() -> void:
 		if String(party[i]).contains("@"):   # a path starting deck: duelist@bladedancer (data/starter_decks.json)
 			var p2 := String(party[i]).get_slice("@", 1)
 			party[i] = String(party[i]).get_slice("@", 0)
-			deck_of[i] = "%s:%s" % [String(party[i]).get_slice(":", 0), p2]
+			if p2.contains(">"):
+				path_of[i] = p2.get_slice(">", 1)   # crossing: the deck's path, then the path walked
+				p2 = p2.get_slice(">", 0)
+			if p2 != "std":
+				deck_of[i] = "%s:%s" % [String(party[i]).get_slice(":", 0), p2]
 		if String(party[i]).contains(":"):
 			attune_of[i] = Data.ELEMENTS.find(String(party[i]).get_slice(":", 1))
 			party[i] = String(party[i]).get_slice(":", 0)
@@ -164,6 +169,10 @@ func make_company(party: Array, door: int, seed: int) -> void:
 			h.build = plan_of[m.roster.size()]
 			if h.level >= 4:
 				h.subclass = BUILDS[h.build].sub
+		if path_of.has(m.roster.size()):
+			h.walk = path_of[m.roster.size()]
+			if h.level >= 4:
+				h.subclass = h.walk
 		for lv in range(2, h.level + 1):
 			if lv != 4:
 				h.talents.append(TALENTS[(lv + seed) % TALENTS.size()])
@@ -455,6 +464,9 @@ func take_rewards() -> void:
 				h.subclass = String(h.start_deck).get_slice(":", 1) if String(h.get("start_deck", "")) != "" else Data.HEROES[h.key].subclasses.keys()[int(Run.r.seed) % 3]
 				if h.get("build", "") != "":
 					h.subclass = BUILDS[h.build].sub
+				if h.get("walk", "") != "":
+					h.subclass = h.walk
+				Run.path_taken(h)
 			"talent":
 				h.talents.append(TALENTS[(int(p.get("level", 2)) + int(Run.r.seed)) % TALENTS.size()])
 			"relic":

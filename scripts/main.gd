@@ -227,6 +227,10 @@ func _build_static() -> void:
 	set_btn.add_theme_font_size_override("font_size", 15)
 	set_btn.tooltip_text = "Volume, display and combat pacing, without leaving the fight (Esc)."
 	set_btn.pressed.connect(_open_settings)
+	var path_btn := _button("Paths (P)", Vector2(942, 4), Vector2(100, 28))
+	path_btn.add_theme_font_size_override("font_size", 15)
+	path_btn.tooltip_text = "Each path's rider and mastery, and the hybrids your company has found."
+	path_btn.pressed.connect(_toggle_paths)
 	var conj_btn := _button("Conjunctions (G)", Vector2(1166, 4), Vector2(154, 28))
 	conj_btn.add_theme_font_size_override("font_size", 15)
 	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
@@ -1980,6 +1984,59 @@ func _toggle_glossary() -> void:
 	glossary.reset_size()
 	glossary.position = ((Vector2(1600, 1000) - glossary.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
 
+## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
+## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
+var paths_sheet: Control = null
+func _toggle_paths() -> void:
+	if paths_sheet != null and is_instance_valid(paths_sheet):
+		paths_sheet.queue_free()
+		paths_sheet = null
+		return
+	paths_sheet = PanelContainer.new()
+	paths_sheet.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(22, 16)))
+	paths_sheet.z_index = 60
+	paths_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
+	paths_sheet.gui_input.connect(func(ev): if ev is InputEventMouseButton and ev.pressed: _toggle_paths())
+	add_child(paths_sheet)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	paths_sheet.add_child(col)
+	col.add_child(UiStyle.label("Paths", 30, UiStyle.font_bl, UiStyle.RED_D))
+	var how := UiStyle.rich(15)
+	how.fit_content = true
+	how.custom_minimum_size = Vector2(1180, 0)
+	how.text = "[i]At level 4 a hero takes a path: the path upgrades its cards in the deck and prints its rider on every card of the path. A deck that matches the path runs the passive a tier ahead and earns the mastery at level 10; a deck of another path gives a hybrid passive instead. Click anywhere or press P to close.[/i]"
+	col.add_child(how)
+	var seen: Array = Run.meta.get("hybrids_seen", []) if not Run.meta.is_empty() else []
+	var done := {}
+	for h in s.get("heroes", []):
+		var cls := String(h.get("key", ""))
+		if done.has(cls) or not Data.HEROES.has(cls):
+			continue
+		done[cls] = true
+		var subs: Dictionary = Data.HEROES[cls].subclasses
+		var t := UiStyle.rich(14)
+		t.fit_content = true
+		t.custom_minimum_size = Vector2(1180, 0)
+		var txt := "[b]%s[/b]" % Data.HEROES[cls].name
+		for sk in subs:
+			var pd := Paths.path(sk)
+			var md: Dictionary = pd.get("mastery", {})
+			txt += "\n[b]%s[/b]: [color=#%s]%s[/color]  [i]Mastery, %s:[/i] %s" % [subs[sk], pd.get("ink", "5a3a2a"),
+				UiStyle.rules_links(String(pd.get("rider", {}).get("text", ""))), md.get("name", ""), md.get("text", "")]
+		var hy := []
+		for a in subs:
+			for b in subs:
+				if a != b:
+					var hk := "%s>%s" % [a, b]
+					hy.append("%s deck walking %s: %s" % [subs[a], subs[b], Paths.hybrid_text(hk) if seen.has(hk) else "[i]not yet found[/i]"])
+		for k in range(0, hy.size(), 2):   # two to a line, so four callings still fit on the sheet
+			txt += "\n" + "    \u00b7    ".join(hy.slice(k, k + 2))
+		t.text = txt
+		col.add_child(t)
+	paths_sheet.reset_size()
+	paths_sheet.position = ((Vector2(1600, 1000) - paths_sheet.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
+
 func _input(ev: InputEvent) -> void:
 	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
 	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
@@ -2018,11 +2075,15 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_ESCAPE:
 				if glossary != null and is_instance_valid(glossary):
 					_toggle_glossary()
+				if paths_sheet != null and is_instance_valid(paths_sheet):
+					_toggle_paths()
 				cancel_targeting()
 			KEY_L:
 				_toggle_log()
 			KEY_G:
 				_toggle_glossary()
+			KEY_P:
+				_toggle_paths()
 
 ## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
 ## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.

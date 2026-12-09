@@ -62,6 +62,8 @@ python3 tools/content/check_data.py            # effects, keywords, statuses, ca
 python3 tools/content/check_data.py --budget   # also lists cards more than 20% off their budget
 ```
 
+Paths (Cole, 2026-12-09): `data/paths.json` holds each path's rider (its text and the effects run each time a card of the path is played), its mastery and the 42 deck-into-path hybrids; `scripts/paths.gd` holds the rules, called from `scripts/combat.gd` at each hook. The claim, riders, masteries and hybrids are switches in `Combat.RULES` (`path_claim`, `path_riders`, `path_masteries`, `path_hybrids`) for the simulators; `balance/descent.gd` takes `party=duelist@bladedancer>executioner` (deck, then the path walked) or `duelist@std>executioner`. Tests: `tests/paths_test.gd`.
+
 `tools/content/card_unlocks.py` still builds `data/card_unlocks.json` (which cards are locked, and their tasks) from `data/cards.json`. It rewrites that file whole, so review its diff before committing.
 
 ## Tests (headless)

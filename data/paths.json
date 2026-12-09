@@ -1,0 +1,588 @@
+{
+ "_doc": "The paths' level-4 riders, level-10 masteries and the 42 deck-into-path hybrids (design doc 'Ostium: paths that claim the deck', Cole 2026-12-09). This file is the source: edit it here. Rider fx run each time a card of the path is played: 'aim' foe = the card's foe or the front foe, hero = the card's hero or the most wounded, self = the player. Masteries and hybrids are rules in scripts/paths.gd keyed by these names.",
+ "paths": {
+  "apothecary": {
+   "cls": "alchemist",
+   "name": "Apothecary",
+   "ink": "6b7a32",
+   "rider": {
+    "text": "Dosed: gain 2 Block.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 2,
+      "to": "self",
+      "if": "flasks_used>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Well-Stocked",
+    "text": "Fresh flasks no longer spoil when the fight ends."
+   }
+  },
+  "plaguewright": {
+   "cls": "alchemist",
+   "name": "Plaguewright",
+   "ink": "6b7a32",
+   "rider": {
+    "text": "Apply 1 Toxin to its foe.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "apply",
+      "e": "toxin",
+      "n": 1,
+      "attr": "stable"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Endemic",
+    "text": "Toxin on foes no longer fades."
+   }
+  },
+  "transmuter": {
+   "cls": "alchemist",
+   "name": "Transmuter",
+   "ink": "6b7a32",
+   "rider": {
+    "text": "If its foe carries 2 or more courses, that foe takes 2.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 2,
+      "if": "t.spectrum>=2"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Philosopher's Stone",
+    "text": "turning one course into another adds 1 more stack."
+   }
+  },
+  "last_bastion": {
+   "cls": "bulwark",
+   "name": "Last Bastion",
+   "ink": "4f6a74",
+   "rider": {
+    "text": "Gain 1 Block for every 5 Scars you carry.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 0,
+      "per": "scars",
+      "k": 0.2,
+      "to": "self",
+      "if": "scars>=5"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Unbreakable",
+    "text": "the first time each fight you reach Death's Door, gain 2 Grit."
+   }
+  },
+  "ironwarden": {
+   "cls": "bulwark",
+   "name": "Ironwarden",
+   "ink": "4f6a74",
+   "rider": {
+    "text": "Gain 1 Block for each foe carrying Frost, at most 3.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 0,
+      "per": "foes_frosted",
+      "k": 1,
+      "max": 3,
+      "to": "self",
+      "if": "foes_frosted>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Permafrost",
+    "text": "Frost on foes does not fade while you have Block."
+   }
+  },
+  "thornguard": {
+   "cls": "bulwark",
+   "name": "Thornguard",
+   "ink": "4f6a74",
+   "rider": {
+    "text": "Gain 1 Thorns.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "status",
+      "s": "thorns",
+      "n": 1,
+      "to": "self"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Iron Maiden",
+    "text": "your Thorns no longer halve at round end."
+   }
+  },
+  "bladedancer": {
+   "cls": "duelist",
+   "name": "Bladedancer",
+   "ink": "8a3a2a",
+   "rider": {
+    "text": "If you have already played a card this round, gain 1 Momentum.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "status",
+      "s": "momentum",
+      "n": 1,
+      "to": "self",
+      "if": "played>=2"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Unbroken Measure",
+    "text": "a Finisher counts all your Momentum but takes away only half of it, rounded down, and Momentum may build to 20 instead of 12."
+   }
+  },
+  "bloodletter": {
+   "cls": "duelist",
+   "name": "Bloodletter",
+   "ink": "8a3a2a",
+   "rider": {
+    "text": "Apply 1 Bleed to its foe.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "status",
+      "s": "bleed",
+      "n": 1
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Open Veins",
+    "text": "Bleed on foes no longer falls by 1 when it ticks."
+   }
+  },
+  "executioner": {
+   "cls": "duelist",
+   "name": "Executioner",
+   "ink": "8a3a2a",
+   "rider": {
+    "text": "If its foe is Marked, that foe takes 2.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 2,
+      "if": "t.mark>0"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "The Headsman's Due",
+    "text": "a Marked foe at 15% of its max HP or less dies after any hero's action."
+   }
+  },
+  "accumulator": {
+   "cls": "elementalist",
+   "name": "Accumulator",
+   "ink": "2f5f8a",
+   "rider": {
+    "text": "Apply 1 of your attuned course to its foe.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "apply_attuned",
+      "n": 1,
+      "attr": "stable"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Deep Well",
+    "text": "your attuned course on foes no longer fades."
+   }
+  },
+  "catalyst": {
+   "cls": "elementalist",
+   "name": "Catalyst",
+   "ink": "2f5f8a",
+   "rider": {
+    "text": "If a Conjunction has been set off this round, gain 1 Focus.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "status",
+      "s": "focus",
+      "n": 1,
+      "to": "self",
+      "if": "reactions>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Chain Reaction",
+    "text": "your first Conjunction each round also goes off on each foe beside its target, as it does on the target."
+   }
+  },
+  "prismatic": {
+   "cls": "elementalist",
+   "name": "Prismatic",
+   "ink": "2f5f8a",
+   "rider": {
+    "text": "Gain 1 Ward per different course on its foe, at most 3.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "ward",
+      "n": 0,
+      "per": "m.spectrum",
+      "k": 1,
+      "max": 3,
+      "to": "self",
+      "if": "m.spectrum>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Six Inks",
+    "text": "a foe bearing all six courses takes 6 at the start of each of its turns."
+   }
+  },
+  "pactbound": {
+   "cls": "hexweaver",
+   "name": "Pactbound",
+   "ink": "5e3f78",
+   "rider": {
+    "text": "Its foe takes 1, plus 1 if you lost HP this round, plus 1 if you carry an ailment.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 1
+     },
+     {
+      "t": "dmg",
+      "n": 1,
+      "bonus": true,
+      "if": "lost_round>=1"
+     },
+     {
+      "t": "dmg",
+      "n": 1,
+      "bonus": true,
+      "if": "ailments>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Blood Compact",
+    "text": "HP you lose to your own cards comes back when the fight ends, and ailments you carry no longer hurt you (they still count for your cards)."
+   }
+  },
+  "doomsayer": {
+   "cls": "hexweaver",
+   "name": "Doomsayer",
+   "ink": "5e3f78",
+   "rider": {
+    "text": "If its foe has 4 or more Hex, that foe gains 1 Doom.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "status",
+      "s": "doom",
+      "n": 1,
+      "if": "t.hex>=4"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "The Ripening",
+    "text": "at the end of each round, every foe gains 1 Doom per 3 Hex on it (the Hex stays)."
+   }
+  },
+  "mirrorhex": {
+   "cls": "hexweaver",
+   "name": "Mirrorhex",
+   "ink": "5e3f78",
+   "rider": {
+    "text": "If its foe means to attack this round, apply 1 Hex to it.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "status",
+      "s": "hex",
+      "n": 1,
+      "if": "t.attacking>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Hall of Mirrors",
+    "text": "the first attack aimed at you each round strikes the foe beside its attacker instead."
+   }
+  },
+  "augur": {
+   "cls": "oracle",
+   "name": "Augur",
+   "ink": "8a6a2a",
+   "rider": {
+    "text": "If its foe means to attack, gain 1 Omen.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "omen",
+      "n": 1,
+      "if": "m.attacking>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Certain Sight",
+    "text": "cards that spend all your Omen spend only half, rounded up."
+   }
+  },
+  "chronomancer": {
+   "cls": "oracle",
+   "name": "Chronomancer",
+   "ink": "8a6a2a",
+   "rider": {
+    "text": "If its foe was Delayed this round, that foe takes 3.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 3,
+      "if": "t.delayed>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Stopped Clock",
+    "text": "Delay may hold the same foe two rounds in a row."
+   }
+  },
+  "fatebinder": {
+   "cls": "oracle",
+   "name": "Fatebinder",
+   "ink": "8a6a2a",
+   "rider": {
+    "text": "Prime 1.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "prime",
+      "n": 1
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Woven Fate",
+    "text": "Prime left unspent at the end of a round carries into the next."
+   }
+  },
+  "hearth": {
+   "cls": "vessel",
+   "name": "Hearth",
+   "ink": "7a4a5a",
+   "rider": {
+    "text": "Its hero gains 1 Block per course you hold, at most 4.",
+    "aim": "hero",
+    "fx": [
+     {
+      "t": "block",
+      "n": 0,
+      "per": "held_kinds",
+      "k": 1,
+      "max": 4,
+      "if": "held_kinds>=1"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Open Door",
+    "text": "each stack you take off a hero heals them 1."
+   }
+  },
+  "mouth": {
+   "cls": "vessel",
+   "name": "Mouth",
+   "ink": "7a4a5a",
+   "rider": {
+    "text": "Give 1 stack of your largest held course to its foe.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "give",
+      "n": 1,
+      "e": "largest",
+      "attr": "stable"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Bottomless",
+    "text": "you may hold 9 stacks of each course instead of 6."
+   }
+  },
+  "whole": {
+   "cls": "vessel",
+   "name": "Whole",
+   "ink": "7a4a5a",
+   "rider": {
+    "text": "If you hold 4 or more courses, gain 2 Block.",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 2,
+      "to": "self",
+      "if": "held_kinds>=4"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Always Whole",
+    "text": "while you hold all six courses, your held stacks do not fade."
+   }
+  }
+ },
+ "hybrids": {
+  "bladedancer>executioner": {
+   "text": "Spending Momentum on a Finisher Marks the target."
+  },
+  "bladedancer>bloodletter": {
+   "text": "Gaining Momentum by acting twice in a row applies 1 Bleed to your last target."
+  },
+  "executioner>bladedancer": {
+   "text": "Killing a foe gives 2 Momentum."
+  },
+  "executioner>bloodletter": {
+   "text": "Execute checks count a foe's Bleed as Doom."
+  },
+  "bloodletter>bladedancer": {
+   "text": "Hitting a foe with 5 or more Bleed gives 1 Momentum, once per action."
+  },
+  "bloodletter>executioner": {
+   "text": "Marking a bleeding foe doubles its Bleed, once a round."
+  },
+  "ironwarden>thornguard": {
+   "text": "A foe takes 1 more from your Thorns for every 2 Frost on it."
+  },
+  "ironwarden>last_bastion": {
+   "text": "At Death's Door, your Block cards also apply 1 Frost to every foe."
+  },
+  "thornguard>ironwarden": {
+   "text": "When your Thorns hit a foe, apply 1 Frost to it, once per foe a round."
+  },
+  "thornguard>last_bastion": {
+   "text": "Each HP you lose to your own cards gives 1 Thorns."
+  },
+  "last_bastion>ironwarden": {
+   "text": "At the start of each round, apply 1 Frost to every foe that hit you last round."
+  },
+  "last_bastion>thornguard": {
+   "text": "Your Thorns deal 1 more for every 10 Scars you carry."
+  },
+  "apothecary>plaguewright": {
+   "text": "Each flask the company uses applies 1 Toxin to every foe."
+  },
+  "apothecary>transmuter": {
+   "text": "The first flask brewed each round arrives Improved."
+  },
+  "plaguewright>apothecary": {
+   "text": "Healing a hero removes 1 Toxin from them and lays it on the front foe."
+  },
+  "plaguewright>transmuter": {
+   "text": "Turning a course into another on a foe with Toxin also applies 1 Toxin to the foes beside it."
+  },
+  "transmuter>apothecary": {
+   "text": "Each Conjunction you set off heals the most wounded hero 1."
+  },
+  "transmuter>plaguewright": {
+   "text": "Fire on a foe with Toxin burns 1 more when it ticks."
+  },
+  "accumulator>catalyst": {
+   "text": "Your Conjunctions grow 1 for every 3 stacks of your attuned course they use up."
+  },
+  "accumulator>prismatic": {
+   "text": "When you Attune, apply 1 of the new course to the front foe."
+  },
+  "catalyst>accumulator": {
+   "text": "A Volatile stack of your attuned course that meets nothing to react with lands as 2."
+  },
+  "catalyst>prismatic": {
+   "text": "Each Conjunction you set off gives you 1 Focus."
+  },
+  "prismatic>accumulator": {
+   "text": "Your attuned course applies 1 more for each different course on the target, at most 3."
+  },
+  "prismatic>catalyst": {
+   "text": "Conjunctions on a foe bearing 4 or more courses are 3 stronger."
+  },
+  "pactbound>doomsayer": {
+   "text": "HP you lose to your own cards puts that much Doom on the front foe, at most 3 a round."
+  },
+  "pactbound>mirrorhex": {
+   "text": "At the start of each round, gain 1 Thorns per ailment you carry."
+  },
+  "doomsayer>pactbound": {
+   "text": "When a foe dies of Doom, heal 3 and gain 1 Might for the fight."
+  },
+  "doomsayer>mirrorhex": {
+   "text": "A turned attack gives its attacker 2 Doom."
+  },
+  "mirrorhex>pactbound": {
+   "text": "When a foe's attack is turned, move 1 ailment you carry onto it."
+  },
+  "mirrorhex>doomsayer": {
+   "text": "Taking a foe's Block gives it 1 Doom per 3 Block taken."
+  },
+  "augur>chronomancer": {
+   "text": "Delaying a foe that means to attack gives 2 Omen."
+  },
+  "augur>fatebinder": {
+   "text": "Spending Omen Primes the next action 1 per Omen spent."
+  },
+  "chronomancer>augur": {
+   "text": "Each vigour banked gives 1 Omen."
+  },
+  "chronomancer>fatebinder": {
+   "text": "An Echo keeps the Prime of the action it echoes."
+  },
+  "fatebinder>augur": {
+   "text": "A Primed action that kills gives 2 Omen."
+  },
+  "fatebinder>chronomancer": {
+   "text": "A Prime card played last in the Ordo Delays the front foe, once a round."
+  },
+  "hearth>mouth": {
+   "text": "Stacks you took off heroes this round are given Volatile."
+  },
+  "hearth>whole": {
+   "text": "Taking a course you do not hold off a hero gives 1 more stack of it."
+  },
+  "mouth>hearth": {
+   "text": "Giving 3 or more stacks to a foe gives the most wounded hero 2 Block."
+  },
+  "mouth>whole": {
+   "text": "Giving away the last stack of a course leaves 1 held."
+  },
+  "whole>hearth": {
+   "text": "While Whole, each hero beside you gains 1 Ward at the start of the round."
+  },
+  "whole>mouth": {
+   "text": "While Whole, every stack you give is Volatile."
+  }
+ }
+}

@@ -2578,24 +2578,34 @@ func show_reward() -> void:
 		"subclass":
 			var h: Dictionary = Run.r.heroes[p.hero]
 			next_who = _owner(h)
-			_writ("A Calling", "%s reaches level 4. The calling unlocks its cards in spoils and grants a passive that grows at levels 7 and 10." % h.name)
+			_writ("A Calling", "%s reaches level 4. The path upgrades its cards in the deck, prints its rider on every card of the path, and grants a passive that grows at levels 7 and 10." % h.name)
 			var subs: Dictionary = Data.HEROES[h.key].subclasses
+			var dp := String(h.get("run_deck_path", ""))
 			var i := 0
 			var x0 := 800 - subs.size() * 235
 			for sk in subs:
 				var x := x0 + i * 470
 				_panel(Vector2(x, 210), Vector2(440, 600))
 				_lbl(subs[sk], Vector2(x, 228), Vector2(440, 44), 30, UiStyle.font_bl, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				var tx: Array = Run.C.subclass_text[sk]
-				_rich("[b]Level 4:[/b] %s\n[b]Level 7:[/b] %s\n[b]Level 10:[/b] %s" % tx, Vector2(x + 24, 284), Vector2(392, 160), 16)
+				var tx: Array = Run.C.subclass_text.get(sk, ["no passive", "no passive", "no passive"])
+				var pd := Paths.path(sk)
+				var more := "\n[b]Rider:[/b] [color=#%s]%s[/color]" % [pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))]
+				if dp == "" or dp == sk:
+					var md: Dictionary = pd.get("mastery", {})
+					more += "\n[b]Matches your deck:[/b] the passive runs a tier ahead, and at level 10, [i]%s[/i]: %s" % [md.get("name", ""), md.get("text", "")]
+				else:
+					var hk: String = dp + ">" + String(sk)
+					var seen: bool = Run.meta.get("hybrids_seen", []).has(hk)
+					more += "\n[b]With your %s deck:[/b] %s" % [Paths.path(dp).get("name", dp), Paths.hybrid_text(hk) if seen else "a hybrid passive, found by walking it."]
+				_rich("[b]Level 4:[/b] %s\n[b]Level 7:[/b] %s\n[b]Level 10:[/b] %s" % tx + more, Vector2(x + 24, 280), Vector2(392, 250), 14)
 				var cards := []
 				for cid in Data.CARDS:
 					if Data.CARDS[cid].get("sub", "") == sk:
 						cards.append(cid)
 				for j in min(3, cards.size()):
-					_card(cards[j], Vector2(x + 26 + j * 132, 456), 0.66)
+					_card(cards[j], Vector2(x + 40 + j * 122, 540), 0.6)
 				var key: String = sk
-				_go("Become " + subs[sk], Vector2(x + 60, 732), Vector2(320, 60), func(): h.subclass = key; next.call())
+				_go("Become " + subs[sk], Vector2(x + 60, 732), Vector2(320, 60), func(): h.subclass = key; Run.path_taken(h); next.call())
 				i += 1
 		"talent":
 			var h: Dictionary = Run.r.heroes[p.hero]

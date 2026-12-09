@@ -270,8 +270,11 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		# Rules v2, rule 17: each descent starts on the calling's starter deck; curses and afflictions carried home stay
 		var carried: Array = h.deck.filter(func(c): return Data.CARDS.get(c, {}).get("rarity", "") in ["Curse", "Affliction", "A"])
 		h.deck = StarterDecks.cards_for(h) + carried   # the standard starter, or the path deck the hero brings (2026-12-08)
+		h.run_deck_path = Paths.deck_path(h)   # the path of the deck it brings this descent ("" for the standard)
 		h.hp = max_hp(h)
 		r.heroes.append(h)
+		if String(h.get("subclass", "")) != "" and int(h.level) >= 4:
+			path_taken(h)
 	_gen_map()
 	meta.provisions = {"food": 0, "light": 0, "medicine": 0, "tools": 0, "belt": []}
 	meta.runs = int(meta.get("runs", 0)) + 1
@@ -330,12 +333,26 @@ static func full_deck(h: Dictionary) -> Array:
 static func passives(h: Dictionary) -> Array:
 	if h.subclass == "":
 		return []
-	var tiers: Array = C.subclass_passives[h.subclass]
+	var tiers: Array = C.subclass_passives.get(h.subclass, [[], [], []])   # the Vessel's paths have no passive yet
+	var lv := Paths.passive_level(h)   # a hero whose deck matches its path runs a tier ahead (2026-12-09)
 	var o := []
 	for i in 3:
-		if int(h.level) >= [4, 7, 10][i]:
+		if lv >= [4, 7, 10][i]:
 			o += tiers[i]
 	return o
+
+## A hero walks its path this descent (chosen at level 4, or brought from earlier descents): the path claims its cards
+## in the deck, a hero on the standard deck upgrades one card of its choice, and the deck-into-path pairing is seen.
+static func path_taken(h: Dictionary) -> void:
+	Paths.claim(h)
+	if Paths.relation(h) == "match" and String(h.get("run_deck_path", "")) == "":
+		r.pending.append({"kind": "upgrade", "hero": r.heroes.find(h)})
+	var hk := Paths.hybrid_key(h)
+	if hk != "":
+		if not meta.has("hybrids_seen"):
+			meta.hybrids_seen = []
+		if not meta.hybrids_seen.has(hk):
+			meta.hybrids_seen.append(hk)   # the glossary shows a hybrid once its pairing has been played
 
 # ------------------------------------------------------------------ combat setup and results
 static func combat_setup() -> Dictionary:
@@ -357,7 +374,9 @@ static func combat_setup() -> Dictionary:
 		var st := stats(h)
 		energy += int(st.get("energy", 0))
 		var row := {"index": i, "key": h.key, "max_hp": max_hp(h), "hp": min(h.hp, max_hp(h)), "stress": h.stress, "resolve": h.resolve,
-			"deck": full_deck(h), "grit": grit(h), "armor": max(0, int(Data.HEROES[h.key].armor) + int(st.get("armor", 0))), "stats": st, "passives": passives(h), "sub": h.get("subclass", "")}
+			"deck": full_deck(h), "grit": grit(h), "armor": max(0, int(Data.HEROES[h.key].armor) + int(st.get("armor", 0))), "stats": st, "passives": passives(h), "sub": h.get("subclass", ""),
+			"level": int(h.get("level", 1))}
+		row.merge(Paths.setup_row(h))
 		if h.has("attuned"):
 			row.attuned = int(h.attuned)
 		hs.append(row)
@@ -407,7 +426,11 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	# the belt (Gate 2 decision 8): used flasks are gone, Fresh (brewed or refilled) ones spoil, Improved ones revert
 	if s.has("belt"):
 		var left: Array = s.belt.duplicate() + s.get("belt_next", [])
-		for f in s.get("fresh_on_belt", []):
+		var stocked := false   # Well-Stocked (the Apothecary's mastery): Fresh flasks no longer spoil
+		for ch in s.get("heroes", []):
+			if String(ch.get("mastery", "")) == "apothecary" and Combat.RULES.get("path_masteries", true):
+				stocked = true
+		for f in ([] if stocked else s.get("fresh_on_belt", [])):
 			left.erase(f)
 		for i in left.size():
 			if String(left[i]).ends_with("+"):
@@ -443,6 +466,8 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 		var ch: Dictionary = alive_ids[i]
 		h.attuned = int(ch.get("attuned", h.get("attuned", 3)))
 		h.hp = max(1, ch.hp)
+		if String(ch.get("mastery", "")) == "pactbound" and Combat.RULES.get("path_masteries", true):
+			h.hp = min(max_hp(h), int(h.hp) + int(ch.get("self_lost", 0)))   # Blood Compact: what your own cards cost comes back
 		h.stress = ch.stress
 		h.resolve = ch.resolve
 		# curses picked up in the fight join the deck

@@ -225,6 +225,25 @@ func _initialize() -> void:
 			m.refresh_all()
 			for k in 6:
 				await process_frame
+		if mode == "rider" or mode == "paths":
+			# a Pactbound with its path's longest rider on the cards of its path (2026-12-09), or the paths glossary
+			var hs = m.s.heroes
+			var hx = null
+			for u in hs:
+				if u.key == "hexweaver":
+					hx = u
+			if hx == null:
+				hx = hs[0]
+			hx.path = "pactbound"
+			hx.level = 4
+			hx.rider_paths = ["pactbound"]
+			hx.hand = ["martyrs_pin", "spite", "blood_price", "knotted_cord", "take_the_rot"]
+			m.set_active(hx.id)
+			m.refresh_all()
+			if mode == "paths":
+				m._toggle_paths()
+			for k in 6:
+				await process_frame
 		if mode == "settings":
 			m._open_settings()   # the settings sheet over a fight (its Settings button, or Esc)
 		if mode == "combat" or mode == "target" or mode == "detail" or mode == "ordo" or mode == "ordolong":

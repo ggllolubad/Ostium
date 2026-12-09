@@ -97,6 +97,13 @@ static func new_state_run(setup: Dictionary, enemy_keys: Array, seed: int) -> Di
 		h.passives = hs.get("passives", [])
 		h.run_index = int(hs.get("index", i))
 		h.sub = String(hs.get("sub", ""))
+		# paths that claim the deck (2026-12-09, scripts/paths.gd)
+		h.level = int(hs.get("level", 1))
+		h.path = String(hs.get("path", ""))
+		h.deck_path = String(hs.get("deck_path", ""))
+		h.rider_paths = hs.get("rider_paths", []).duplicate()
+		h.mastery = String(hs.get("mastery", ""))
+		h.hybrid = String(hs.get("hybrid", ""))
 		h.st.might += int(hs.stats.get("might", 0))
 		if hs.has("attuned"):
 			h.attuned = int(hs.attuned)   # the course the hero ended the last fight on (playtest 2026-12-01)
@@ -191,6 +198,7 @@ static func elements_on(u: Dictionary) -> int:
 # ------------------------------------------------------------------ round flow
 static func start_round(s: Dictionary) -> void:
 	s.round += 1
+	var prime_kept: int = int(s.get("prime", 0))
 	s.prime = 0
 	s.foes_ticked = false
 	s.first_actor_prev = s.get("first_actor", -1)
@@ -217,6 +225,8 @@ static func start_round(s: Dictionary) -> void:
 		h.kit_used = {}
 		h.played = 0
 		h.flask_round = false
+		h.lost_round = 0
+		h.took_round = {}
 	s.flasks_used = 0
 	s.belt += s.get("belt_next", [])
 	s.belt_next = []
@@ -247,6 +257,7 @@ static func start_round(s: Dictionary) -> void:
 	if RULES.traits:
 		for e in s.enemies.duplicate():
 			_trait(s, e, "round_start", [e])
+	Paths.round_start(s, prime_kept)
 	_rite_fire(s, "round_start", {})
 	_log(s, "— Round %d —" % s.round)
 	if not setup.is_empty():
@@ -659,6 +670,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		return "actor fell"
 	if s.last_actor == h.id:
 		_add_status(s, h, h, "momentum", 1, true)
+		Paths.momentum_chain(s, h)
 	if s.last_actor == -1:
 		s.first_actor = h.id
 	s.last_actor = h.id
@@ -680,6 +692,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		h.flask_round = true
 		s.flasks_used = int(s.get("flasks_used", 0)) + 1
 		tally(s, "flasks")   # starting-deck task (Apothecary)
+		Paths.flask_used(s)
 		s.belt_used.append(a.card)
 		var fi: int = s.get("fresh_on_belt", []).find(a.card)
 		if fi >= 0:
@@ -692,6 +705,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		if not tu.is_empty() and int(tu.st.get("twice", 0)) > 0:
 			opened = tu   # Laid Open: this action against it resolves twice
 			tu.st.twice = 0
+	var prime0: int = int(ctx.get("prime", 0))
 	_exec(s, h, c, targets, ctx, neuro)
 	if not a.get("echo", false):
 		_grew(s, grow_key)
@@ -727,9 +741,15 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		s.rites.append({"uid": s.next_id, "owner": h.id, "rite": c.rite, "name": c.name, "cat": c.get("cat", "physical"), "from_round": s.round})
 		s.next_id += 1
 		_ev(s, {"t": "status", "unit": h.id, "text": "Rite: " + c.name})
+	if a.get("source", "") != "belt" and not a.get("echo", false):
+		Paths.after_play(s, h, c, a, ctx, targets, prime0)
+	else:
+		Paths.after_action(s)
 	if c.get("kw", []).has("Echo") and not a.get("echo", false):
 		var e: Dictionary = a.duplicate()
 		e.echo = true
+		if Paths.echo_keeps_prime(h):
+			e.prime = prime0   # the Chronomancer deck into Fatebinder: the Echo keeps its Prime
 		e.echo_pos = int(s.get("ordo_pos", 0))
 		e.echo_spent_before = int(s.get("ordo_spent_before", 0)) - int(a.get("cost", 0))
 		s.echoes.append(e)
@@ -744,7 +764,7 @@ static func resolve_echoes(s: Dictionary) -> void:
 		_ev(s, {"t": "act", "unit": h.id, "target": e.get("target", -1), "text": c.name + " (Echo)", "card": e.card})
 		_log(s, "%s's %s echoes." % [h.name, c.name])
 		var targets := _targets_for(s, h, c, e)
-		_exec(s, h, c, targets, {"x": e.get("x", 0), "half": true, "prime": 0, "cost": int(e.get("cost", 0)),
+		_exec(s, h, c, targets, {"x": e.get("x", 0), "half": true, "prime": int(e.get("prime", 0)), "cost": int(e.get("cost", 0)),
 			"base_cost": max(0, int(c.cost)), "echo_pos": e.get("echo_pos", 0), "echo_spent_before": e.get("echo_spent_before", 0)}, false)
 	s.echoes = []
 	resolve_sly(s)
@@ -827,6 +847,9 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	if e.postponed:
 		_ev(s, {"t": "status", "unit": e.id, "text": "Waits"})
 		return
+	Paths.foe_turn(s, e)
+	if e.dead or s.outcome != "":
+		return
 	if e.st.stun > 0:
 		e.st.stun = 0
 		e.st.tenacity = 1
@@ -886,6 +909,11 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 				t = s.heroes[0] if intent.target == "front" else s.heroes[-1]
 			if intent.kind == "attack":
 				t = _redirect_hero_target(s, t)
+				var mt := Paths.mirror(s, e, t)
+				if not mt.is_empty():
+					t = mt   # Hall of Mirrors: the blow strikes the foe beside its attacker
+					tally(s, "turned")
+					Paths.turned(s, e)
 			targets = [t]
 	if e.turned != -1:
 		var v := find(s, e.turned)
@@ -893,6 +921,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		if not v.is_empty() and not v.dead and intent.kind == "attack":
 			targets = [v]
 			tally(s, "turned")   # starting-deck task: a foe's attack turned on its own
+			Paths.turned(s, e)
 	var tids := []
 	for tt in targets:
 		tids.append(tt.id)
@@ -928,7 +957,7 @@ static func _redirect_enemy_target(s: Dictionary, t: Dictionary) -> Dictionary:
 
 static func _static_tick(s: Dictionary, u: Dictionary) -> void:
 	var st: int = u.elements.lightning
-	if st > 0:
+	if st > 0 and Paths.ailments_hurt(u):
 		_ev(s, {"t": "status", "unit": u.id, "text": "Static"})
 		_hurt(s, null, u, st, {"magic": true})   # a course: past Block, into Armor
 
@@ -1031,6 +1060,12 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 				n += e.st.doom
 			return n
 		"flasks": return s.get("belt", []).size()
+		"foes_frosted":
+			var n := 0
+			for e in s.enemies:
+				if not e.dead and e.elements.frost > 0:
+					n += 1
+			return n
 		"flasks_used": return s.get("flasks_used", 0)
 	if u.is_empty():
 		return 0
@@ -1052,6 +1087,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 					n += 1
 			return n
 		"scars": return u.get("scars", 0)
+		"lost_round": return u.get("lost_round", 0)
 		"held_total", "held_kinds", "held_max", "held_min":
 			var tot := 0
 			var kinds := 0
@@ -1330,7 +1366,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					_heal(s, actor, int(ceil(dealt * float(fx.lifesteal) / 100.0)))
 		"coup":
 			var d: int = 4 + 4 * actor.st.momentum
-			actor.st.momentum = 0
+			actor.st.momentum = Paths.momentum_kept(actor, int(actor.st.momentum))
 			if t.st.mark > 0:
 				d *= 2
 				t.st.mark = 0
@@ -1368,7 +1404,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			if ctx.x > 0:
 				_apply_element(s, actor, t, fx.e, ctx.x if not ctx.half else int(ceil(ctx.x / 2.0)), fx.get("attr", "volatile"))
 		"apply_attuned":
-			_apply_element(s, actor, t, Data.ELEMENTS[actor.get("attuned", 0)], n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
+			_apply_element(s, actor, t, Data.ELEMENTS[actor.get("attuned", 0)], n + _take_prime(s, ctx, true) + Paths.attuned_bonus(actor, t), fx.get("attr", c.get("attr", "stable")))
 		"apply_next":
 			var pick: int = int(ctx.get("course", -1))   # the course the player chose when queuing the card
 			var el: String = Data.ELEMENTS[pick] if pick >= 0 and pick < Data.ELEMENTS.size() else Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6]
@@ -1396,9 +1432,11 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					actor.attuned = (actor.attuned + 1) % Data.ELEMENTS.size()
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Attuned: " + Data.ELEMENTS[actor.attuned].capitalize()})
 			_log(s, "%s attunes to %s." % [actor.name, Data.ELEMENTS[actor.attuned]])
+			Paths.attuned_to(s, actor)
 		"attune_to":
 			actor.attuned = Data.ELEMENTS.find(fx.e)
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Attuned: " + fx.e.capitalize()})
+			Paths.attuned_to(s, actor)
 		"push":
 			_move(s, t, max(1, n))
 		"pull":
@@ -1445,6 +1483,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_add_status(s, actor, t, "stun", 1, false)
 		"heal":
 			_heal(s, t, n + _take_prime(s, ctx, false))
+			Paths.healed(s, actor, t)
 		"stress":
 			if t.side == "hero":
 				if n > 0:
@@ -1465,6 +1504,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				if room > 0:
 					_hurt(s, null, actor, min(n, room), {"pure": true})
 					tally(s, "self_hp", min(n, room))   # starting-deck task: HP paid to your own cards
+					Paths.self_paid(s, actor, min(n, room))
 				ctx["lost"] = int(ctx.get("lost", 0)) + min(n, room)   # what the card really cost: later effects can read "lost"
 			else:
 				_hurt(s, null, actor, n, {"pure": true})
@@ -1480,6 +1520,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				s.bonus_energy += kept
 				s.banked = int(s.get("banked", 0)) + kept
 				_ev(s, {"t": "status", "unit": actor.id, "text": "%d vigour banked" % kept})
+				Paths.banked(s, actor, kept)
 		"energy":
 			s.bonus_energy += n
 			_ev(s, {"t": "status", "unit": actor.id, "text": "+%d vigour next round" % n})
@@ -1505,14 +1546,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.elements[ce] -= amt
 			elif fx.s in ["block", "ward", "omen"]:
 				amt = t.get(fx.s, 0)
-				t[fx.s] = 0
+				t[fx.s] = Paths.omen_spent(s, t, amt) if fx.s == "omen" else 0
 			elif fx.s == "elements":
 				for el in Data.ELEMENTS:
 					amt += t.elements[el]
 					t.elements[el] = 0
 			else:
 				amt = t.st.get(fx.s, 0)
-				t.st[fx.s] = 0
+				t.st[fx.s] = Paths.momentum_kept(t, amt) if fx.s == "momentum" else 0
 			ctx.consumed += amt
 		"double":
 			if fx.has("e"):
@@ -1546,6 +1587,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.fresh[fx.e] = true
 				if actor.side == "hero":
 					tally(s, "convert")   # starting-deck task: one course turned into another
+					Paths.converted(s, actor, t, fx.e)
 				_ev(s, {"t": "element", "unit": t.id, "e": fx.e, "n": amount})
 		"cleanse":
 			var left: int = max(1, n)
@@ -1592,7 +1634,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_log(s, "%s transfers %d afflictions onto %s." % [actor.name, moved, t.name])
 		"execute":
 			n += _take_prime(s, ctx, false)   # Prime raises the execute threshold
-			var eff_hp: int = t.hp - int(t.st.get("doom", 0))   # Doom lowers every execute check
+			var eff_hp: int = t.hp - int(t.st.get("doom", 0)) - Paths.execute_doom(actor, t)   # Doom lowers every execute check
 			if t.side == "enemy" and not t.dead and eff_hp <= n and _next_threshold_hp(t) > 0:
 				# a boss with phases left is driven down to its next threshold instead
 				t.hp = _next_threshold_hp(t)
@@ -1608,7 +1650,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					tally(s, "execute")   # starting-deck task
 				_rite_fire(s, "execute", {})
 		"delay":
-			_delay(s, t)
+			_delay(s, t, actor)
 		"turn":
 			if t.side == "enemy":
 				var arr: Array = s.enemies
@@ -1628,6 +1670,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			t.block = 0
 			if amount > 0:
 				_gain_block(s, actor, amount)
+				Paths.block_taken(s, actor, t, amount)
 		"omen":
 			actor.omen = actor.get("omen", 0) + n
 			if actor.side == "hero":
@@ -1677,7 +1720,9 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				var amt: int = t.elements[el] if n <= 0 else min(n, t.elements[el])
 				t.elements[el] -= amt
 				took += amt
+				var held_before: int = int(actor.get("held", {}).get(el, 0))
 				_hold(s, actor, el, amt)
+				Paths.took(s, actor, t, el, amt, held_before)
 			ctx.consumed += took
 			if t.side == "hero" and took > 0:
 				tally(s, "taken_heroes", took)   # starting-deck task: stacks taken off the company
@@ -1689,9 +1734,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				if el == "" or actor.held[el] <= 0:
 					continue
 				var amt: int = actor.held[el] if n <= 0 else min(n, actor.held[el])
+				amt = Paths.give_amount(actor, el, amt)
+				if amt <= 0:
+					continue
 				actor.held[el] -= amt
 				gave += amt
-				_apply_element(s, actor, t, el, amt, fx.get("attr", "stable"))
+				_apply_element(s, actor, t, el, amt, Paths.give_attr(actor, el, fx.get("attr", "stable")))
+				Paths.gave(s, actor, t, el, amt, 0)
+			Paths.gave(s, actor, t, "", 0, gave)
 			ctx.consumed += gave
 			if t.side == "enemy" and gave > 0:
 				tally(s, "given", gave)   # starting-deck task: stacks given to foes
@@ -1709,8 +1759,9 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_hurt(s, null, t, n, {"pure": true})   # the target loses HP through Block and Armor (afflictions, curses)
 		"brew":
 			for i in max(1, n):
-				s.belt_next.append(fx.card)
-				s.fresh_on_belt.append(fx.card)
+				var bid := Paths.brewed_id(s, actor, String(fx.card))
+				s.belt_next.append(bid)
+				s.fresh_on_belt.append(bid)
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Brews " + Data.CARDS[fx.card].name})
 			_log(s, "%s brews %s (on the belt next round)." % [actor.name, Data.CARDS[fx.card].name])
 		"refill":
@@ -1779,7 +1830,7 @@ static func _take_prime(s: Dictionary, ctx: Dictionary, half: bool) -> int:
 	s.primes_consumed = s.get("primes_consumed", 0) + 1
 	return int(ceil(p / 2.0)) if half else p
 
-static func _delay(s: Dictionary, t: Dictionary) -> void:
+static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	if t.side != "enemy" or t.dead:
 		return
 	if s.lockdown_used.get(t.id, false) or t.st.tenacity > 0:
@@ -1788,9 +1839,10 @@ static func _delay(s: Dictionary, t: Dictionary) -> void:
 	s.lockdown_used[t.id] = true
 	t.delayed_round = s.round
 	tally(s, "delay")   # starting-deck task (only heroes Delay foes)
+	Paths.delayed(s, actor, t)
 	var q: Array = s.enemy_queue
 	if q.has(t.id):
-		if t.get("postponed_last", false):
+		if t.get("postponed_last", false) and not Paths.delay_repeats(actor):
 			q.erase(t.id)
 			q.append(t.id)
 			_ev(s, {"t": "status", "unit": t.id, "text": "Will not wait again"})
@@ -1835,6 +1887,10 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter", "sfx": "shatter"})
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
 	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false), "magic": not physical})
+	if dealt > 0 and t.side == "hero" and src.get("side", "") == "enemy":
+		var hb: Dictionary = t.get("hit_by", {})
+		hb[src.id] = true   # the Last Bastion deck into Ironwarden reads who hit it this round
+		t.hit_by = hb
 	if not t.dead and int(t.st.get("telltale", 0)) > 0 and src.get("side", "") == "hero" and t.side == "enemy":
 		_add_status(s, src, t, "bleed", 1, false)   # Telltale: every hero hit on it this round bleeds it
 	if not t.dead and not src.dead:
@@ -1846,7 +1902,8 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		if not src.dead and t.st.get("thorns", 0) > 0 and _trigger(s, "thorns_%d" % t.id):
 			_ev(s, {"t": "status", "unit": src.id, "text": "Thorns", "sfx": "thorns"})
 			_log(s, "%s is pierced by thorns." % src.name)
-			_hurt(s, t, src, t.st.thorns, {})
+			_hurt(s, t, src, t.st.thorns + Paths.thorns_bonus(s, t, src), {})
+			Paths.thorns_hit(s, t, src)
 	return dealt
 
 ## Lifetime tallies for the card unlocks (Unlocks): what the company did in this fight, merged into the save after it.
@@ -1935,6 +1992,7 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 				_kill(s, u)
 			return
 		u.scars = min(int(u.max_hp), int(u.get("scars", 0)) + min(d, int(u.hp)))
+		u.lost_round = int(u.get("lost_round", 0)) + min(d, int(u.hp))
 		u.hp -= d
 		if u.hp <= 0:
 			u.hp = 0
@@ -1945,6 +2003,7 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			u.stress = min(200, u.stress + 10)
 			_ev(s, {"t": "dd", "unit": u.id})
 			_log(s, "%s is at Death's Door!" % u.name)
+			Paths.at_deaths_door(s, u)
 	else:
 		u.hp -= d
 		_check_phase(s, u)
@@ -2068,13 +2127,15 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 		"fortify":
 			t.st.fortify = max(t.st.fortify, n)
 		"momentum":
-			t.st.momentum = min(MOMENTUM_CAP, int(t.st.momentum) + n)   # a long build-up pays off, never a one-shot
+			t.st.momentum = min(Paths.momentum_cap(t), int(t.st.momentum) + n)   # a long build-up pays off, never a one-shot
 		"twice":
 			t.st.twice = 1   # Laid Open: a flag, not a count
 		"telltale":
 			t.st.telltale = 1   # Telltale (Cole, 2026-12-09): a flag for the round; each hit on it applies 1 Bleed
 		_:
 			t.st[name] = t.st.get(name, 0) + n
+	if name == "mark" and src.get("side", "") == "hero":
+		Paths.marked(s, src, t)
 	if src.get("side", "") == "hero":
 		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
@@ -2148,10 +2209,11 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 			var consumed: int = min(n * 2, t.elements[o])
 			t.elements[o] -= consumed
 			s.reactions_round = s.get("reactions_round", 0) + 1
-			_reaction(s, src, t, e, o, min(MAX_REACTION_POWER + src.get("st", {}).get("cap", 0), n + consumed))
+			_reaction(s, src, t, e, o, min(MAX_REACTION_POWER + src.get("st", {}).get("cap", 0), n + consumed) + Paths.used_up_bonus(src, o, consumed))
 			reacted = true
 		if reacted:
 			return
+		n = Paths.lone_volatile(src, e, n)
 	t.elements[e] += n
 	t.fresh[e] = true
 	if t.side == "enemy" and src.get("side", "") == "hero" and not t.get("rainbow", false) and elements_on(t) >= 6:
@@ -2169,7 +2231,7 @@ const HOLD_CAP := 6
 static func _hold(s: Dictionary, v: Dictionary, e: String, n: int) -> void:
 	var before: int = v.held[e]
 	var was_whole := Data.ELEMENTS.all(func(x): return int(v.held[x]) > 0)
-	v.held[e] = min(HOLD_CAP, before + n)
+	v.held[e] = min(Paths.hold_cap(v), before + n)
 	if not was_whole and Data.ELEMENTS.all(func(x): return int(v.held[x]) > 0):
 		tally(s, "whole")   # starting-deck task: the Vessel becomes Whole
 	v.held_fresh = v.get("held_fresh", {})
@@ -2202,6 +2264,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		p = max(1, p / 2)
 	elif res.get(a, "") == "weak" or res.get(b, "") == "weak":
 		p = int(ceil(p * 1.5))
+	p = Paths.reaction_power(s, src, t, p)
 	_ev(s, {"t": "reaction", "unit": t.id, "text": r.name, "sfx": "conj." + key})
 	if src.get("side", "") == "hero":
 		add_resolve(src, 8)
@@ -2296,6 +2359,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 				_ev(s, {"t": "stress", "unit": t.id, "n": sn})
 		"toxin+void":
 			t.st.blight = 2
+	Paths.reacted(s, src, t, a, b, p)
 
 # ------------------------------------------------------------------ rites (Gate 3: lasting card effects)
 ## Fires every rite listening for `on`. subject: the trigger's target (empty for none). owner/mode filter by owner:
@@ -2407,14 +2471,18 @@ static func _tick_dots(s: Dictionary, units: Array, late: bool) -> void:
 				continue
 			var burn: int = max(0, u.elements.fire - u.elements.water)
 			if burn > 0:
+				burn += Paths.burn_bonus(s, u)
 				_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
 				_log(s, "%s burns." % u.name)
-				_hurt(s, null, u, burn, {"magic": true})   # a course: past Block, into Armor; Ward is the answer as it lands
+				if Paths.ailments_hurt(u):
+					_hurt(s, null, u, burn, {"magic": true})   # a course: past Block, into Armor; Ward is the answer as it lands
 			if not u.dead and u.st.bleed > 0:
 				_ev(s, {"t": "status", "unit": u.id, "text": "Bleed"})
 				_log(s, "%s bleeds." % u.name)
-				_hurt(s, null, u, u.st.bleed, {"pure": true})   # Bleed is the body failing: nothing stops it
-				u.st.bleed -= 1
+				if Paths.ailments_hurt(u):
+					_hurt(s, null, u, u.st.bleed, {"pure": true})   # Bleed is the body failing: nothing stops it
+				if not Paths.bleed_holds(s, u):
+					u.st.bleed -= 1
 		return
 	for u in units:
 		if u.dead:
@@ -2434,6 +2502,7 @@ static func _tick_dots(s: Dictionary, units: Array, late: bool) -> void:
 				_ev(s, {"t": "reaction", "unit": u.id, "text": "Doom"})
 				_log(s, "Doom claims %s." % u.name)
 				_kill(s, u)
+				Paths.doom_death(s)
 
 ## The foes' turn opens: their statuses tick once, before any of them acts.
 static func _foes_turn_start(s: Dictionary) -> void:
@@ -2477,8 +2546,10 @@ static func end_round(s: Dictionary) -> void:
 		_tick_dots(s, s.enemies.duplicate(), true)
 	if s.outcome != "":
 		return
+	Paths.ripening(s)
 	for u in s.heroes + s.enemies:
-		u.st.thorns = int(u.st.thorns / 2)
+		if not Paths.thorns_keep(u):
+			u.st.thorns = int(u.st.thorns / 2)
 		u.st.momentum = max(0, int(u.st.momentum) - MOMENTUM_FADE)   # carries across rounds (playtest 2026-12-01)
 		u.st.riposte = int(u.st.riposte / 2)
 		u.st.focus = int(u.st.focus / 2)
@@ -2492,7 +2563,7 @@ static func end_round(s: Dictionary) -> void:
 		for e in Data.ELEMENTS:
 			if u.fresh[e]:
 				u.fresh[e] = false
-			elif u.elements[e] > 0 and not (e == "fire" and u.hollow):
+			elif u.elements[e] > 0 and not (e == "fire" and u.hollow) and not Paths.keeps_course(s, u, e):
 				u.elements[e] -= 1
 		if u.elements.fire == 0:
 			u.hollow = false
@@ -2501,7 +2572,7 @@ static func end_round(s: Dictionary) -> void:
 			for e in Data.ELEMENTS:
 				if hf.get(e, false):
 					hf[e] = false
-				elif u.held[e] > 0 and RULES.get("hold_decay", true):
+				elif u.held[e] > 0 and RULES.get("hold_decay", true) and not Paths.hold_keeps(u):
 					u.held[e] -= 1
 		# statuses laid in the foes' phase (fs) skip this round's decay, so they last through the next round
 		if not fs.has("vulnerable"):
@@ -2529,7 +2600,7 @@ static func end_round(s: Dictionary) -> void:
 		h.played_last = h.played
 		var keep := []
 		for cid in h.hand:
-			if card(cid).get("kw", []).has("Retain") and keep.size() < int(RULES.hand_cap):
+			if (card(cid).get("kw", []).has("Retain") or Paths.retains(h, cid)) and keep.size() < int(RULES.hand_cap):
 				keep.append(cid)
 				card_stat(s, h, cid, 3)
 			elif card(cid).get("kw", []).has("Temporary"):
