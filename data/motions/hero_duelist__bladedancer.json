@@ -1,0 +1,114 @@
+{
+ "base": "hero_duelist",
+ "dagger_stab": {
+  "dur": 0.7,
+  "keys": [
+   {
+    "t": 0.3,
+    "e": "out",
+    "pel": [
+     -6,
+     4
+    ],
+    "lean": -2,
+    "b": {
+     "torso": -6,
+     "head": 2,
+     "upperarm_f": -18,
+     "forearm_f": -20,
+     "hand_f": 55,
+     "upperarm_n": 10,
+     "forearm_n": 8
+    }
+   },
+   {
+    "t": 0.41,
+    "e": "lin",
+    "pel": [
+     4,
+     8
+    ],
+    "off": [
+     10,
+     0
+    ],
+    "lean": 1,
+    "b": {
+     "torso": 2,
+     "head": 3,
+     "upperarm_f": 75,
+     "forearm_f": -100,
+     "hand_f": 30
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "out",
+    "pel": [
+     20,
+     12
+    ],
+    "off": [
+     24,
+     0
+    ],
+    "lean": 5,
+    "b": {
+     "torso": 10,
+     "head": 4,
+     "upperarm_f": 179.9,
+     "forearm_f": -119.9,
+     "hand_f": 89.5,
+     "upperarm_n": 4,
+     "hand_n": -15
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "out",
+    "pel": [
+     16,
+     10
+    ],
+    "off": [
+     20,
+     0
+    ],
+    "lean": 3,
+    "b": {
+     "torso": 8,
+     "head": 3,
+     "upperarm_f": 189.9,
+     "forearm_f": -114.9,
+     "hand_f": 89.5,
+     "hand_n": -12
+    }
+   },
+   {
+    "t": 0.9,
+    "e": "io",
+    "b": {
+     "upperarm_f": 75,
+     "forearm_f": -100,
+     "hand_f": 30
+    }
+   }
+  ],
+  "impact": 0.5,
+  "plant": true,
+  "still": 0.8,
+  "fx": "melee",
+  "z": [
+   [
+    0.44,
+    0.78,
+    {
+     "00_upperarm_f": 21.5,
+     "01_forearm_f": 21.6,
+     "02_dagger": 21.7,
+     "03_hand_f": 21.8
+    }
+   ]
+  ]
+ }
+}

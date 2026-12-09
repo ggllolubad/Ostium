@@ -10,7 +10,8 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 | `data/motions/hero_<calling>.json` | A calling's motion set: idle, Death's Door idle, hit, heavy hit, death, step and its action clips, plus `slots` (which clips play which kind of card) |
 | `data/motions/foe_<plan>.json` | Archetype sets for foes: `humanoid`, `beast`, `flier`, `coil`, `mass` (picked from the rig's bone names by `Motion.body_plan`) |
 | `data/motions/foe_<key>.json` | Optional: one foe's own set (`"base": "foe_<plan>"` plus the clips it overrides). Every ruler has one: its signature moves plus `intents` (`{"Sceptre Backhand": "backhand"}`), which picks the clip for each of its named moves; moves it does not name play their kind's archetype clip |
-| `data/motions/cards.json` | Optional: a clip named for one card (`{"card_id": "clip"}`) where the slot rule picks badly |
+| `data/motions/hero_<calling>__<path>.json` | A path's set (`"base": "hero_<calling>"` plus what it changes). Written by `hero_motions.py` for every path figure whose layers are numbered differently from its calling's: clips that redraw the arm behind the head or hide a thrown flask are copied with their layer names rewritten for that figure, so they work on it too |
+| `data/motions/cards.json` | Optional: a clip named for one card (`{"card_id": "clip"}`) where the slot rule picks badly (Corked Bottle plays the Alchemist's `bottle_swing`, a blow that keeps hold of the bottle, not a throw) |
 | `tools/anim/hero_motions.py`, `tools/anim/foe_motions.py`, `tools/anim/ruler_motions.py` | The sources the JSON is generated from (edit these, then run them) |
 | `scripts/motion.gd` | Loads sets, samples clips, two-bone leg IK |
 | `scripts/motion_player.gd` | Plays a set on one rig: idle under one action, hit recoil, cloth that trails movement, levelled and floor-standing props, group channels for foes |

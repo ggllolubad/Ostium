@@ -444,6 +444,16 @@ def alchemist():
         K(0.74, "out", pel=[4, 0], lean=-1, b=dict(arm("alchemist", "f", 0, -50), torso=-5, head=-10)),
     ], impact=0.56, release=0.5, plant=True, still=0.9, fx="flask_high", hide=[[0.51, 0.92, ["31_flask"]]])
     d["drink"]["impact"] = 0.5
+    # ---- a swing that keeps hold (Corked Bottle, 2026-12-09): the bottle gripped by the neck, cocked up behind the
+    # shoulder, brought down onto the foe with a step, and carried through low. It never leaves the hand (no release,
+    # nothing hidden), so the card lands as a blow, not a throw.
+    d["bottle_swing"] = clip(0.85, [
+        K(0.3, "out", pel=[-12, 8], off=[-8, 0], lean=-6, sq=0.99, b=dict(arm("alchemist", "f", -140, -165, "flask", -170), torso=-12, head=-4)),
+        K(0.4, "lin", pel=[-12, 8], off=[-8, 0], lean=-6, b=dict(arm("alchemist", "f", -142, -167, "flask", -172), torso=-13, head=-4)),
+        K(0.5, "snap", pel=[16, 8], off=[26, 0], lean=5, sq=0.99, b=dict(arm("alchemist", "f", -10, -30, "flask", -20), torso=8, head=2)),
+        K(0.66, "out", pel=[14, 10], off=[24, 0], lean=5, b=dict(arm("alchemist", "f", 60, 40, "flask", 80), torso=14, head=4)),
+        K(0.8, "io", pel=[8, 6], off=[14, 0], lean=3, b=dict(arm("alchemist", "f", 50, 32, "flask", 70), torso=8, head=2)),
+    ], impact=0.5, plant=True, still=0.9, fx="melee", z=[[0.1, 0.46, behind_head]])
     save("alchemist", d)
 
 
@@ -816,13 +826,65 @@ PATHS = {
 }
 
 
+def _layers(key):
+    return json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["layers"]
+
+
+def _remap_layers(base_key, key):
+    """A path's figure has its own layer list (the Apothecary's bandage and herb bag shift every number after them), so
+    a clip's draw order and hidden layers, written against the calling's layers, are rewritten for the path's: each
+    layer goes to the path's layer of the same bone (the same one of that bone's layers), and a draw-order value keeps
+    its place just under the same layer it sat under. Returns {clip: {z, hide}} for the clips that need it."""
+    BL, PL = _layers(base_key), _layers(key)
+    def by_bone(L):
+        out = {}
+        for l in L:
+            out.setdefault(l["bone"], []).append(l)
+        return out
+    bb, pb = by_bone(BL), by_bone(PL)
+    def twin(l):
+        same = [x for x in bb[l["bone"]]]
+        k = same.index(l)
+        there = pb.get(l["bone"], [])
+        return there[min(k, len(there) - 1)] if there else None
+    names = {l["name"]: l for l in BL}
+    pnames = {l["name"] for l in PL}
+    def z_at(v):
+        above = min((l for l in BL if l["z"] > v), key=lambda l: l["z"], default=None)
+        t = twin(above) if above else None
+        return round(t["z"] - (above["z"] - v), 2) if t else v
+    base = json.load(open(os.path.join(OUT, "hero_" + base_key + ".json")))
+    out = {}
+    for c, d in base.items():
+        if not isinstance(d, dict) or "dur" not in d or not (d.get("z") or d.get("hide")):
+            continue
+        if all(n in pnames for w in d.get("z", []) for n in w[2]) and all(n in pnames for w in d.get("hide", []) for n in w[2]):
+            continue   # the path's layers already match
+        e = json.loads(json.dumps(d))
+        for w in e.get("z", []):
+            w[2] = {twin(names[n])["name"]: z_at(v) for n, v in w[2].items() if n in names and twin(names[n])}
+        for w in e.get("hide", []):
+            w[2] = [twin(names[n])["name"] for n in w[2] if n in names and twin(names[n])]
+        out[c] = e
+    return out
+
+
 def paths():
     ex = json.load(open(os.path.join(OUT, "hero_duelist.json")))["sweep_cut"]
     ex["keys"][1]["b"].update(arm("duelist__executioner", "n", 15, 0, "rapier", 10))
     ex["keys"][2]["b"].update(arm("duelist__executioner", "n", 55, 70, "rapier", 75))
     PATHS["duelist__executioner"]["sweep_cut"] = ex
-    for key, extra in PATHS.items():
+    callings = ("duelist", "bulwark", "alchemist", "elementalist", "hexweaver", "oracle", "vessel")
+    rigs = sorted(f[:-5] for f in os.listdir(os.path.join(OUT, "..", "rigs_li")) if "__" in f and f.split("__")[0] in callings)
+    for key in rigs:
+        extra = PATHS.get(key, {})
+        remap = _remap_layers(key.split("__")[0], key)
+        if not extra and not remap:
+            continue
         d = {"base": "hero_" + key.split("__")[0]}
+        for c, e in remap.items():
+            if c not in extra and c not in extra.get("swap", {}):
+                d[c] = e
         d.update(extra)
         with open(os.path.join(OUT, f"hero_{key}.json"), "w") as f:
             json.dump(d, f, indent=1)
