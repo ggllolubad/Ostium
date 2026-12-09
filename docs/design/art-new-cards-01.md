@@ -1,6 +1,6 @@
 # Art work order: new card art, batch 1 (2026-12-09)
 
-For the art chat. Nine cards need their own art: three already in the game that borrow another card's picture, four new starting-deck cards from the path rework, and two new Bloodletter reward cards. (A fifth starting-deck card, Nick, was dropped: it nearly repeated Thorn, which goes in the deck instead and already has art.) Design doc: "Ostium: paths that claim the deck".
+For the art chat. Nine cards need their own art: three already in the game that borrow another card's picture, four new starting-deck cards from the path rework, and two new Bloodletter reward cards. (A fifth new card, Nick, was dropped: it nearly repeated the existing Thorn, which goes in the deck instead, already has art, and is now itself named Nick so it is not read as a Thorns card.) Design doc: "Ostium: paths that claim the deck".
 
 ## How to draw them
 - Hybrid style, as every card: `tools/art/cards/rd/HYBRID_STYLE.md` and the logic pass (`art/party/LOGIC_PASS.md`). One composer per card, `tools/art/cards/rd/cards/<id>__hy.js`, exported to `assets/art/cards/<id>.jpg` like the rest.
@@ -75,7 +75,7 @@ For the art chat. Nine cards need their own art: three already in the game that 
 - **Card:** Cost 1. Apply 2 Bleed. If the target is Marked, apply 3 more. Upgraded: apply 3 Bleed, then 3 more if Marked.
 - **Course:** physical (no damage, so by the kit's type rule; tell Claude if the rule gives something odd).
 - **Picture:** the Bloodletter's lancet opens a cut along a seam of chalk already drawn on a foe's cloak at the shoulder (the Mark), and blood wells along the chalk line. The foe is in `doubled`, a hand going to the shoulder.
-- **Not like:** Lancet, Open the Vein and Thorn (a lancet's tip touches a foe's wrist; a bead of red). The chalk line is what tells this card: the cut follows a mark that was there first.
+- **Not like:** Lancet, Open the Vein and Nick, formerly Thorn (a lancet's tip touches a foe's wrist; a bead of red). The chalk line is what tells this card: the cut follows a mark that was there first.
 - **Logic:** the blade's edge travels along the chalk line; blood starts at the cut and runs down under gravity.
 
 ### 9. Telltale (`du_telltale`)
