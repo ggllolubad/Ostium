@@ -168,13 +168,7 @@ function king() {
   inkS += ink(P(fang) + ' Z', LW * 0.8) + ink(smooth(lipU, false), HW) + ink(smooth(lipL, false), LW);
   for (const sx of [1, -1]) inkS += ink(smooth(M([[sx > 0 ? 92 : 86, sx > 0 ? 146 : 168], [sx > 0 ? 112 : 104, sx > 0 ? 128 : 160], [sx > 0 ? 120 : 110, sx > 0 ? 108 : 146]], sx), false), LW, 0.8);
   const head1 = s, ink1 = inkS + ink(headD, HW); s = ''; inkS = '';
-  // moustache: wet ropes drooping past the mouth's corners
-  for (const sx of [1, -1]) {
-    const m = smooth(M([[6, 134], [44, 132], [88, 150], [116, 196], [122, 262], [110, 316], [104, 258], [96, 200], [64, 160], [10, 148]], sx));
-    s += fill(m, '#6b746f') + hatch(m, m, { op: 0.4, pat: 'hD' });
-    inkS += ink(m, LW);
-    for (let k = 0; k < 3; k++) inkS += ink(smooth(M([[22 + k * 16, 138 + k * 3], [80 + k * 8, 160 + k * 8], [108 + k * 4, 240 + k * 14]], sx), false), LW * 0.6, 0.6);
-  }
+  // no moustache: as in the game, his lip is bare and the beard hangs from the jaw and chin
   // the beard: grey, hanging in wet strands, going down into the dark behind the cards
   const beard = smooth(T([[-200, 170], [-150, 250], [-110, 300], [-60, 322], [0, 330], [60, 322], [110, 300], [150, 250], [200, 170], [214, 300], [196, 430], [160, 540], [100, 620], [36, 660], [-20, 630], [-86, 650], [-146, 566], [-194, 446], [-218, 300]]));
   s += fill(beard, '#47514d') + `<g clip-path="${clip(beard)}">`;
