@@ -40198,7 +40198,7 @@
 "kw": [
 "Execute"
 ],
-"art": "du_mercy_stroke",
+"art": "du_misericorde",
 "up": {
 "text": "Deal 3. If the target is Marked, Execute 7.",
 "fx": [
@@ -40214,7 +40214,7 @@
 ]
 },
 "flavour": "A thin blade for the gap in the collar. Mercy, of a kind.",
-"note": "Shares the Mercy Stroke art until its own is drawn: the hooded Executioner drives a thin dagger down at a kneeling foe's collar.",
+"note": "The hooded Executioner drives a thin misericorde down through the gap at a kneeling foe's collar.",
 "arch": "executioner"
 },
 "bw_bloodied_oath": {
@@ -40246,7 +40246,7 @@
 "kw": [
 "Retain"
 ],
-"art": "bw_blood_for_iron",
+"art": "bw_bloodied_oath",
 "up": {
 "text": "Lose 2 HP. Gain 2 Thrift.",
 "fx": [
@@ -40263,7 +40263,7 @@
 ]
 },
 "flavour": "Sworn on the shield's edge. The edge took its due.",
-"note": "Shares the Tempering art until its own is drawn: the Bulwark, rising, grips his shield's iron rim until it cuts his palm.",
+"note": "The Bulwark, rising from one knee, grips his shield's iron rim until it cuts his palm; blood runs down the shield.",
 "arch": "last_bastion"
 },
 "al_corked_bottle": {
@@ -40301,7 +40301,7 @@
 "kw": [
 "Dosed"
 ],
-"art": "al_chaser",
+"art": "al_corked_bottle",
 "up": {
 "text": "Deal 7. Dosed: apply 2 Fire.",
 "fx": [
@@ -40319,7 +40319,7 @@
 ]
 },
 "flavour": "Stoneware, full, and swung by the neck. The cork goes first.",
-"note": "Shares the Chaser art until its own is drawn: the Apothecary swings a corked stoneware bottle by the neck into a foe's hood.",
+"note": "The Apothecary swings a corked stoneware bottle by the neck; it cracks on a foe's hood and the spirit flares.",
 "arch": "apothecary"
 },
 "el_spill_the_well": {
@@ -40355,7 +40355,7 @@
 3,
 4
 ],
-"art": "el_steep",
+"art": "el_spill_the_well",
 "up": {
 "text": "Deal 2 per stack of your attuned course on the target, up to 16. Remove half of it.",
 "fx": [
@@ -40374,7 +40374,7 @@
 ]
 },
 "flavour": "What you poured in all fight comes down at once.",
-"note": "Shares the Black Cauldron art until its own is drawn: the swollen well of ink over a foe bursts down on it as the Accumulator's fist closes.",
+"note": "The swollen well of ink piled on a foe bursts and comes down on it as the Accumulator's fist closes.",
 "arch": "accumulator"
 },
 "du_opened_seam": {
@@ -40408,7 +40408,7 @@
 2,
 3
 ],
-"art": "du_lancet",
+"art": "du_opened_seam",
 "up": {
 "text": "Apply 3 Bleed. If the target is Marked, apply 3 more.",
 "fx": [
@@ -40426,7 +40426,7 @@
 ]
 },
 "flavour": "The chalk shows where. The lancet only follows.",
-"note": "Shares the Lancet art until its own is drawn: the lancet opens a cut along a chalk line already on a foe's cloak.",
+"note": "The lancet opens a cut along a chalk line already drawn on a foe's cloak; blood wells along the chalk.",
 "arch": "bloodletter"
 },
 "du_telltale": {
@@ -40461,7 +40461,7 @@
 3,
 4
 ],
-"art": "du_sighting_cut",
+"art": "du_telltale",
 "up": {
 "text": "Mark the target for 2 rounds. This round, every hit on it applies 1 Bleed.",
 "fx": [
@@ -40478,7 +40478,7 @@
 ]
 },
 "flavour": "A red thread on the hood. Everyone knows where to cut.",
-"note": "Shares the Sighting Cut art until its own is drawn: two fingers smear a red mark on a foe's hood, threads hanging from it.",
+"note": "Two fingers smear a red mark on a foe's hood, thin red threads hanging from it.",
 "arch": "bloodletter"
 }
 }
