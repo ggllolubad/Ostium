@@ -54,7 +54,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 
 ### 6. Bloodied Oath (`bw_bloodied_oath`)
 - **Who:** Bulwark, Last Bastion. Starting-deck card.
-- **Card:** Cost 0. Retain. Lose 2 HP. Gain 1 Thrift (the next card costs 1 less vigour). Upgraded: lose 1 HP.
+- **Card:** Cost 0. Retain. Lose 2 HP. Gain 1 Thrift (the next card costs 1 less vigour). Upgraded: gain 2 Thrift.
 - **Course:** by the kit's type rule (a skill with no Block and no damage).
 - **Picture:** the Bulwark, rising from one knee, closes his bare hand on the iron rim of his shield so hard the edge cuts his palm; blood runs down the shield's face. He is already coming up into the next action: weight shifting forward, the shield lifting. No foe.
 - **Not like:** Tempering (the Bulwark draws his palm across the breastplate's lead patch, a red smear). The blood here is on the shield and comes from the gripping hand, and the pose is of a man getting up to act, not of a vow made standing still.
