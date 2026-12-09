@@ -2133,6 +2133,7 @@ func _card_play_fx(a: Dictionary) -> void:
 	cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H / 2.0)
 	cv.scale = Vector2(k, k) * 0.6
 	cv.modulate.a = 0.0
+	cv.z_index = 40   # over the status chips above the heads (z 11), so the played card can be read (Cole, 2026-12-09)
 	fx_layer.add_child(cv)
 	var tw := cv.create_tween().set_parallel(true)
 	tw.tween_property(cv, "scale", Vector2(k, k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

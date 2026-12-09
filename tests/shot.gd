@@ -216,6 +216,15 @@ func _initialize() -> void:
 			m.refresh_all()
 			for k in 6:
 				await process_frame
+		if mode == "scars":
+			# a hero carrying Scars with two cards that read them in hand: each says how many (2026-12-09)
+			var hs = m.s.heroes
+			hs[0].scars = 14
+			hs[0].hand = ["bw_scar_tissue", "bw_toll_of_the_tower", "bw_brace"] + hs[0].hand.slice(0, 1)
+			m.set_active(hs[0].id)
+			m.refresh_all()
+			for k in 6:
+				await process_frame
 		if mode == "settings":
 			m._open_settings()   # the settings sheet over a fight (its Settings button, or Esc)
 		if mode == "combat" or mode == "target" or mode == "detail" or mode == "ordo" or mode == "ordolong":

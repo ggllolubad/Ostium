@@ -238,6 +238,13 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	if fl != "" and UiStyle.font_it != null:
 		flav_h = UiStyle.font_it.get_multiline_string_size(fl, HORIZONTAL_ALIGNMENT_CENTER, W - 22, 12).y + 3.0
 	var plain: String = c.text
+	# a card that scales with Scars says how many the hero carries (Cole, 2026-12-09: Scars show nowhere else, and only
+	# the cards that read them need the number, so it lives on those cards rather than as another chip over the head)
+	var scars_line := ""
+	var sh := _scars_of_hero()
+	if sh >= 0 and _reads_scars(c):
+		scars_line = "carrying %d Scar%s" % [sh, "" if sh == 1 else "s"]
+		plain += "\n" + scars_line
 	if UiStyle.font_rm != null:
 		while rules_fs > 10:
 			var need := UiStyle.font_rm.get_multiline_string_size(plain, HORIZONTAL_ALIGNMENT_CENTER, W - 22, rules_fs).y * 1.15
@@ -249,7 +256,7 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 				continue
 			rules_fs -= 1
 	var rules := UiStyle.rich(rules_fs)
-	rules.text = "[center]" + UiStyle.rules_links(c.text) + "[/center]"
+	rules.text = "[center]" + UiStyle.rules_links(c.text) + ("\n[i][color=#8a1a14]%s[/color][/i]" % scars_line if scars_line != "" else "") + "[/center]"
 	rules.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rules.mouse_filter = Control.MOUSE_FILTER_PASS
 	rules.meta_underlined = true
@@ -325,6 +332,25 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	badge_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	badge_node.draw.connect(_draw_badge)
 	add_child(badge_node)
+
+## The Scars of the hero holding this card in a fight, or -1 (not in a hand, or no fight).
+func _scars_of_hero() -> int:
+	if hero_id < 0 or main == null or not ("s" in main):
+		return -1
+	var st = main.get("s")
+	if typeof(st) != TYPE_DICTIONARY or st.is_empty() or not st.has("heroes"):
+		return -1
+	var h := Combat.find(st, hero_id)
+	return int(h.get("scars", 0)) if not h.is_empty() and h.get("side", "") == "hero" else -1
+
+## Whether a card's numbers read Scars.
+static func _reads_scars(c: Dictionary) -> bool:
+	if str(c.get("cost_less", {})).contains("scars"):
+		return true
+	for f in c.get("fx", []):
+		if String(f.get("per", "")).contains("scars") or String(f.get("if", "")).contains("scars"):
+			return true
+	return false
 
 ## Which frame metal a card wears.
 static func _metal_for(c: Dictionary) -> String:
