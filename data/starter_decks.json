@@ -1,5 +1,5 @@
 {
- "_doc": "Alternate starting decks, one per path. Written by tools/content/starter_decks.py; edit that, not this.",
+ "_doc": "Alternate starting decks, one per path. This file is the source: edit it here, then run python3 tools/content/check_data.py.",
  "decks": {
   "duelist:bladedancer": {
    "cls": "duelist",

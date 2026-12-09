@@ -1,0 +1,255 @@
+"""Checks the game's content files in data/ for mistakes. The files in data/ are the only source of the game's content
+(Cole, 2026-12-09): edit them directly, then run this.
+
+  python3 tools/content/check_data.py            check cards, heroes, starting decks, foes and encounters
+  python3 tools/content/check_data.py --budget   also list every card more than 20% off its budget
+
+Exits 1 when it finds a problem. The vocabulary below is the closed list the combat engine (scripts/combat.gd)
+understands; add to it here when the engine learns something new."""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import budget  # noqa: E402
+
+
+def load(name):
+    return json.load(open(os.path.join(ROOT, "data", name)))
+
+
+CARDS = load("cards.json")
+HEROES = load("heroes.json")
+DECKS = load("starter_decks.json")["decks"]
+ENEMIES = load("enemies.json")
+ENCOUNTERS = load("encounters.json")
+WORLDS = load("worlds.json")
+ROOMS = {f[:-5] for f in os.listdir(os.path.join(ROOT, "data", "rooms")) if f.endswith(".json")}
+
+# ------------------------------------------------------------------ vocabulary
+FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "armor", "ward", "status", "self_status", "clear",
+      "apply", "apply_x", "apply_attuned", "apply_next", "apply_missing", "react", "attune", "attune_to", "push", "pull", "advance",
+      "retreat", "to_front", "swap", "guard", "guard_weakest", "prime", "bash_stun", "heal", "stress", "self_stress", "self_dmg",
+      "draw", "energy", "bank", "add", "consume", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
+      "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
+      "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp"}
+QG = {"x", "consumed", "dealt", "killed", "prime_count", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",
+      "incoming", "incoming_me", "attackers", "elements_all", "total_bleed", "total_frost", "total_hex", "total_doom", "ally_hurt",
+      "ally_hurt75", "hero_dd", "hero_stress", "flasks", "flasks_used",
+      "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",
+      "handoff", "first", "last", "lost", "carried", "base_cost", "grown"}
+STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
+          "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
+          "twice"}   # twice: Laid Open (2026-12-08)
+ELS = {"fire", "frost", "lightning", "water", "toxin", "void"}
+QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "played", "resolve", "missing_hp", "hp_pct", "dd", "rank",
+      "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "discard", "hand",
+      "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
+      "held_min"} | ELS | STATUS | {"held_" + e for e in ELS}
+KW = {"Exhaust", "Retain", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
+      "Unplayable", "Temporary"}
+RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
+TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
+TO = {"self", "target", "all_enemies", "all_allies", "allies_other", "adjacent", "behind", "in_front", "front_enemy",
+      "lowest_ally", "attackers", "front2", "self_adjacent", "killer"}
+RITE_ON = {"round_start", "round_end", "play", "flask", "conjunction", "kill", "hit", "ally_hit", "execute"}
+CATS = {"physical", "attuned"} | ELS
+DASH = re.compile("—|–|--")
+PLAYER = {"S", "C", "U", "R", "X", "L", "K", "N", "W", "F"}
+
+bad = []
+
+
+def err(where, msg):
+    bad.append(f"{where}: {msg}")
+
+
+def qok(name):
+    n = name.lstrip("!")
+    if n.startswith("t.") or n.startswith("m."):
+        return n[2:] in QU
+    return n in QG or n in QU
+
+
+def check_cond(where, c):
+    for part in c.split("&"):
+        part = part.strip()
+        if not part:
+            continue
+        for side in re.split(r">=|<=|==|!=|>|<", part):
+            side = side.strip()
+            if side and not re.match(r"^-?\d+(\.\d+)?$", side) and not qok(side):
+                err(where, f"unknown quantity '{side}' in condition '{c}'")
+
+
+def check_fx(where, fxs, enemy=False):
+    for f in fxs:
+        t = f.get("t")
+        if t not in FX:
+            err(where, f"unknown effect '{t}'")
+            continue
+        if "per" in f and not qok(f["per"]):
+            err(where, f"unknown quantity '{f['per']}'")
+        if "times_per" in f and not qok(f["times_per"]):
+            err(where, f"unknown quantity '{f['times_per']}'")
+        if t in ("status", "self_status", "clear") and f.get("s") not in STATUS:
+            err(where, f"unknown status '{f.get('s')}'")
+        if t in ("apply", "consume", "double", "spread", "convert", "take", "give") and f.get("e") and f["e"] not in ELS | {"all", "largest"}:
+            err(where, f"unknown course '{f['e']}'")
+        if "to" in f and f["to"] not in TO:
+            err(where, f"unknown 'to' target '{f['to']}'")
+        if "if" in f:
+            check_cond(where, f["if"])
+        if t == "add" and f.get("pile", "draw") != "draw":
+            err(where, f"add: unknown pile '{f.get('pile')}' (only 'draw', or none for the next hand)")
+        if "grow" in f and t not in ("dmg", "block", "heal", "ward", "status", "apply"):
+            err(where, f"grow on '{t}' is not supported")
+        if t == "add" and f.get("card") not in CARDS:
+            err(where, f"adds unknown card '{f.get('card')}'")
+        if t == "brew" and CARDS.get(f.get("card"), {}).get("rarity") != "F":
+            err(where, f"brews '{f.get('card')}', which is not a flask (rarity F)")
+        if t == "summon":
+            if not enemy:
+                err(where, "only foes summon")
+            elif f.get("e") not in ENEMIES:
+                err(where, f"summons unknown foe '{f.get('e')}'")
+
+
+def check_text(where, label, s, limit=None):
+    if not isinstance(s, str) or not s.strip():
+        err(where, f"missing {label}")
+        return
+    if DASH.search(s):
+        err(where, f"{label} uses a dash (style rule)")
+    if limit and len(s) > limit:
+        err(where, f"{label} is {len(s)} characters (limit {limit})")
+
+
+# ------------------------------------------------------------------ cards
+for cid, c in CARDS.items():
+    if c.get("rarity") not in RAR:
+        err(cid, f"unknown rarity '{c.get('rarity')}'")
+    if c.get("target") not in TGT:
+        err(cid, f"unknown target '{c.get('target')}'")
+    if c.get("cat", "physical") not in CATS:
+        err(cid, f"unknown cat '{c.get('cat')}'")
+    for k in c.get("kw", []):
+        if k not in KW:
+            err(cid, f"keyword '{k}' is not on the closed list")
+    check_fx(cid, c.get("fx", []))
+    check_text(cid, "text", c.get("text"))
+    r = c.get("rarity")
+    if r in PLAYER | {"A"}:
+        check_text(cid, "flavour", c.get("flavour"), 90)
+    if r in PLAYER - {"F", "K"} or (r == "K" and c.get("cls") != "shared"):
+        check_text(cid, "art note", c.get("note"))
+        if not c.get("arch"):
+            err(cid, "missing arch")
+        up = c.get("up")
+        if not up:
+            err(cid, "missing upgrade")
+        else:
+            check_text(cid, "upgrade text", up.get("text"))
+            if "fx" in up:
+                check_fx(cid + "+", up["fx"])
+            for k in up.get("kw", []):
+                if k not in KW:
+                    err(cid, f"upgrade keyword '{k}' is not on the closed list")
+    if r in ("X", "L") and not c.get("sub"):
+        err(cid, "path and legendary cards need sub")
+    if r == "W" and c.get("world") not in WORLDS:
+        err(cid, f"world card needs world, one of {list(WORLDS)}")
+    if r == "A" and not c.get("on_draw"):
+        err(cid, "afflictions need on_draw")
+    if c.get("on_draw"):
+        check_fx(cid, c["on_draw"])
+    if c.get("cost_less"):
+        cl = c["cost_less"]
+        if cl.get("per") not in {"ordo", "heroes", "others", "attacks"} | QU:
+            err(cid, "cost_less reads an unknown quantity: %s" % cl.get("per"))
+        if not isinstance(c.get("cost"), int) or c["cost"] < 1:
+            err(cid, "cost_less needs a card that costs 1 or more")
+    if "Rite" in c.get("kw", []):
+        rt = c.get("rite")
+        if not rt or rt.get("on") not in RITE_ON:
+            err(cid, f"Rite card needs rite: {{'on': one of {sorted(RITE_ON)}, 'fx': [...]}}")
+        else:
+            check_fx(cid, rt.get("fx", []))
+            if "if" in rt:
+                check_cond(cid, rt["if"])
+    elif c.get("rite"):
+        err(cid, "has rite but not the Rite keyword")
+    if c.get("art") is None and r in PLAYER - {"F"}:
+        err(cid, "missing art key")
+
+# ------------------------------------------------------------------ callings and starting decks
+for h, H in HEROES.items():
+    for k in ("name", "hp", "armor", "grit", "color", "subclasses", "blurb", "kit", "deck"):
+        if k not in H:
+            err("hero " + h, f"missing '{k}'")
+    for cid in H.get("kit", []):
+        if CARDS.get(cid, {}).get("rarity") != "K":
+            err("hero " + h, f"kit card '{cid}' is not a kit card (rarity K)")
+    deck = H.get("deck", [])
+    if len(deck) != 10:
+        err("hero " + h, f"standard deck has {len(deck)} cards (want 10)")
+    for cid in deck:
+        if cid not in CARDS:
+            err("hero " + h, f"standard deck holds unknown card '{cid}'")
+    for cid, c in CARDS.items():
+        if c.get("cls") == h and c.get("sub") and c["sub"] not in H.get("subclasses", {}):
+            err(cid, f"sub '{c['sub']}' is not one of {list(H.get('subclasses', {}))}")
+for key, d in DECKS.items():
+    where = "starting deck " + key
+    if d.get("cls") not in HEROES:
+        err(where, f"unknown calling '{d.get('cls')}'")
+    elif d.get("path") not in HEROES[d["cls"]].get("subclasses", {}):
+        err(where, f"path '{d.get('path')}' is not one of the {d['cls']}'s")
+    if len(d.get("cards", [])) != 10:
+        err(where, f"{len(d.get('cards', []))} cards (want 10)")
+    for cid in d.get("cards", []):
+        c = CARDS.get(cid)
+        if not c:
+            err(where, f"unknown card '{cid}'")
+        elif c.get("cls") != d.get("cls"):
+            err(where, f"'{cid}' belongs to {c.get('cls')}, not {d.get('cls')}")
+
+# ------------------------------------------------------------------ foes and encounters
+for k, e in ENEMIES.items():
+    w = "foe " + k
+    intents = e.get("intents", {})
+    if not intents:
+        err(w, "no intents")
+    for iid, it in intents.items():
+        check_fx(w + "." + iid, it.get("fx", []), enemy=True)
+    for tr in e.get("traits", []):
+        check_fx(w + " trait", tr.get("fx", []), enemy=True)
+    for rules in [e.get("ai", [])] + [p.get("ai", []) for p in e.get("phases", [])]:
+        for rl in rules:
+            if rl.get("use") not in intents:
+                err(w, f"AI uses unknown intent '{rl.get('use')}'")
+            if "if" in rl:
+                check_cond(w, rl["if"])
+    if not e.get("ai"):
+        err(w, "no AI rules")
+rooms = ENCOUNTERS.get("rooms", [])
+for enc in rooms:
+    where = f"encounter {enc.get('world')}/{enc.get('key')}"
+    for k in enc.get("enemies", []):
+        if k not in ENEMIES:
+            err(where, f"unknown foe '{k}'")
+    if enc.get("room") not in ROOMS:
+        err(where, f"room '{enc.get('room')}' does not exist")
+
+# ------------------------------------------------------------------ report
+rows = budget.report(CARDS)
+flagged = [r for r in rows if r["flag"]]
+if "--budget" in sys.argv[1:]:
+    budget.print_rows(rows)
+print(f"{len(CARDS)} cards, {len(HEROES)} callings, {len(DECKS)} starting decks, {len(ENEMIES)} foes, {len(rooms)} encounters")
+print(f"budget: {len(flagged)} of {len(rows)} budgeted cards more than 20% off" + (" (--budget lists them)" if flagged else ""))
+if bad:
+    print(f"{len(bad)} problems:")
+    for b in bad:
+        print("  " + b)
+    sys.exit(1)
+print("problems: none")

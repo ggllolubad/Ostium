@@ -1,7 +1,7 @@
 class_name StarterDecks
 extends RefCounted
 ## Alternate starting decks (Cole, 2026-12-08): one per path for every calling, beside the standard starter.
-## data/starter_decks.json (written by tools/content/starter_decks.py) holds each deck's ten cards, its Ostia price
+## data/starter_decks.json (edited by hand, checked by tools/content/check_data.py) holds each deck's ten cards, its Ostia price
 ## and its own task (the card-unlock kinds in scripts/unlocks.gd: tally, feat, progress). A deck whose task is done
 ## can be bought at the Chapter House (Run.meta.decks_owned); a hero then brings it on the Prepare screen
 ## (roster hero "start_deck", kept for the next descent like the Elementalist's course). The playtest unlock-all

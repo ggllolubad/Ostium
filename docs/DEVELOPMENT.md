@@ -15,7 +15,7 @@ A turn-based roguelike in Godot 4.3 by Grey Lantern Productions. This repository
 | `project.godot`, `scripts/`, `scenes/`, `shaders/`, `tests/` | The Godot project (open this folder in Godot 4.3) |
 | `data/` | Game data the engine reads: cards, heroes, enemies, encounters, worlds, story, run layer, abbey, rigs, lighting |
 | `assets/` | Game-ready art and fonts (PNG/JPG plus Godot `.import` files) |
-| `tools/content/` | Python sources that generate `data/*.json` (`build.py`, `run_content.py`) |
+| `tools/content/` | `check_data.py`, which checks the content files in `data/`, and a few one-off data passes |
 | `tools/art/`, `tools/audio/` | Art helpers (card art, UI textures, icons) and the sound and music toolchain |
 | `art/grim/` | Legacy ("grim") art pipeline that produced the earlier in-game art |
 | `art/party/` | Living Ink art pipeline (heroes, 285 creatures, rooms, hub), design bible and review notes |
@@ -51,16 +51,18 @@ Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12
 
 Finished records wait in `playdata/outbox/` in the save folder and are POSTed to the relay at `Telemetry.RELAY_URL`, a Cloudflare Worker (`tools/playdata/relay/`) that files them in the private repo `ggllolubad/ostium-playdata` (`descents/` and `sessions/`). The GitHub key lives only on the Worker; the game ships no secret. With `RELAY_URL` empty, records stay on players' machines until a build that has it. Tally with `python3 tools/playdata/collect.py` (pulls the data repo; `--since`, `--build`, `--min`, `--dir`). Test: `tests/playdata_test.gd`.
 
-## Regenerating data
+## Editing content
+
+The files in `data/` are the only source of the game's content (Cole, 2026-12-09). Cards, heroes, starting decks, foes, encounters, worlds, story and the run layer are all edited there by hand. The old generators had drifted far behind the live files and could overwrite them, so they were removed; git history keeps them. Those generators were `tools/content/build.py`, `run_content.py`, `bestiary.py`, `starter_decks.py` and the Gate 3 `tools/content/v3/` modules.
+
+After an edit, check the files:
 
 ```
-cd tools/content
-python3 build.py        # cards, heroes, enemies, encounters, worlds, story
-python3 run_content.py  # run.json (gear, relics, events, talents ...)
-python3 starter_decks.py  # starter_decks.json (a starting deck per path, its task and price)
+python3 tools/content/check_data.py            # effects, keywords, statuses, card text, decks, foes, encounters
+python3 tools/content/check_data.py --budget   # also lists cards more than 20% off their budget
 ```
 
-The outputs are checked in. Running these on `main` reproduces the committed `data/*.json` exactly.
+`tools/content/card_unlocks.py` still builds `data/card_unlocks.json` (which cards are locked, and their tasks) from `data/cards.json`. It rewrites that file whole, so review its diff before committing.
 
 ## Tests (headless)
 
