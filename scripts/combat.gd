@@ -911,7 +911,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 				t = _redirect_hero_target(s, t)
 				var mt := Paths.mirror(s, e, t)
 				if not mt.is_empty():
-					t = mt   # Hall of Mirrors: the blow strikes the foe beside its attacker
+					t = mt   # The Silvered Room: the blow strikes the foe beside its attacker
 					tally(s, "turned")
 					Paths.turned(s, e)
 			targets = [t]

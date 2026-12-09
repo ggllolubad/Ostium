@@ -328,7 +328,7 @@
     ]
    },
    "mastery": {
-    "name": "Hall of Mirrors",
+    "name": "The Silvered Room",
     "text": "the first attack aimed at you each round strikes the foe beside its attacker instead."
    }
   },
@@ -410,7 +410,7 @@
     ]
    },
    "mastery": {
-    "name": "Open Door",
+    "name": "Ever Open",
     "text": "each stack you take off a hero heals them 1."
    }
   },

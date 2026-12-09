@@ -1412,7 +1412,12 @@ static func _board_payout() -> float:
 				if not locked.is_empty():
 					var cid: String = pick(locked)
 					Unlocks._meta().cards_unlocked.append(cid)
-					lines.append("The Prior's posting pays: %s is unsealed in the Ledger." % Data.CARDS[cid].name)
+					if not r.has("new_cards"):
+						r.new_cards = []
+					r.new_cards.append(cid)   # shown on the unlock screen, with the posting as how it was earned
+					var why: Dictionary = r.get("new_card_why", {})
+					why[cid] = "The Prior's posting paid it"
+					r.new_card_why = why
 		r["gift_lines"] = lines
 		return mult
 	return 1.0

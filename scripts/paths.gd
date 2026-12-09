@@ -313,7 +313,7 @@ static func retains(h: Dictionary, cid: String) -> bool:
 			return true
 	return false
 
-## A turned attack (Looking Glass, Hall of Mirrors): the hybrids that answer it.
+## A turned attack (Looking Glass, The Silvered Room): the hybrids that answer it.
 static func turned(s: Dictionary, e: Dictionary) -> void:
 	var dm := hybrid(s, "doomsayer>mirrorhex")
 	if not dm.is_empty():
@@ -334,7 +334,7 @@ static func _move_one_ailment(s: Dictionary, from: Dictionary, to: Dictionary) -
 			Combat._add_status(s, from, to, k, 1, false)
 			return
 
-## Hall of Mirrors: the first attack aimed at the Mirrorhex each round strikes a foe beside its attacker instead.
+## The Silvered Room: the first attack aimed at the Mirrorhex each round strikes a foe beside its attacker instead.
 static func mirror(s: Dictionary, e: Dictionary, t: Dictionary) -> Dictionary:
 	if not has_m(t, "mirrorhex") or not _once(s, "mirrors_%d" % t.id):
 		return {}
@@ -342,7 +342,7 @@ static func mirror(s: Dictionary, e: Dictionary, t: Dictionary) -> Dictionary:
 	if nb.is_empty():
 		s.triggers.erase("mirrors_%d" % t.id)   # nothing beside it to strike: the mirror waits for another attack
 		return {}
-	Combat._ev(s, {"t": "status", "unit": t.id, "text": "Hall of Mirrors"})
+	Combat._ev(s, {"t": "status", "unit": t.id, "text": "The Silvered Room"})
 	Combat._log(s, "%s's blow is caught in the mirror and strikes %s." % [e.name, nb[0].name])
 	return nb[0]
 
@@ -502,7 +502,7 @@ static func omen_spent(s: Dictionary, h: Dictionary, amt: int) -> int:
 static func momentum_kept(h: Dictionary, amt: int) -> int:
 	return amt - int(amt / 2) if has_m(h, "bladedancer") else 0
 
-## Stacks taken off a hero or foe onto the Vessel (Open Door; Hearth deck into Mouth and into Whole).
+## Stacks taken off a hero or foe onto the Vessel (Ever Open; Hearth deck into Mouth and into Whole).
 static func took(s: Dictionary, v: Dictionary, from: Dictionary, el: String, amt: int, held_before: int) -> void:
 	if from.get("side", "") != "hero" or amt <= 0:
 		return

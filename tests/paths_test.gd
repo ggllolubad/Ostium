@@ -157,7 +157,7 @@ func _init() -> void:
 	walk(hx, "mirrorhex", "mirrorhex")
 	var before := int(s.enemies[1].hp)
 	Combat.resolve_enemy_action(s, s.enemies[0].id)
-	ok(int(s.enemies[1].hp) < before and int(hx.hp) == int(hx.max_hp), "Hall of Mirrors: the first blow at the Mirrorhex strikes the foe beside its attacker")
+	ok(int(s.enemies[1].hp) < before and int(hx.hp) == int(hx.max_hp), "The Silvered Room: the first blow at the Mirrorhex strikes the foe beside its attacker")
 
 	s = fresh(["hexweaver", "bulwark", "oracle"])
 	hx = s.heroes[0]

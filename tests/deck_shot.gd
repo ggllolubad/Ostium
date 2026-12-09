@@ -1,7 +1,7 @@
 extends SceneTree
 # Screenshots for the starting decks (2026-12-08): the Chapter House's Starting Decks tab, a deck selected, and the
 # Prepare screen with a hero bringing a path deck.
-# Usage: godot --path . --rendering-driver opengl3 --script res://tests/deck_shot.gd -- <chapter|chapter_sel|prepare|chooser|spoils|camp> <out.png>
+# Usage: godot --path . --rendering-driver opengl3 --script res://tests/deck_shot.gd -- <chapter|chapter_sel|prepare|chooser|unlocks|spoils|camp> <out.png>
 func _initialize() -> void:
 	SaveIO.dir = "user://test_saves_decks"
 	var args := OS.get_cmdline_user_args()
@@ -49,6 +49,14 @@ func _initialize() -> void:
 					m.run_ui.deck_view = {"hero": int(h.id), "sel": "duelist:bladedancer"}
 			Run.meta_save()   # show_prepare reloads the meta from disk
 		m.run_ui.show_prepare()
+	elif mode == "unlocks":
+		# the card unlock screen after a descent (2026-12-09): a path card earned by ten wins
+		m.hub.visible = false
+		m.run_ui.visible = true
+		m.run_ui.hub_world = "drowned"
+		Run.meta.stats["pathwins_bladedancer"] = 10
+		var card := OS.get_environment("CARD") if OS.get_environment("CARD") != "" else "du_encore"
+		m.run_ui.show_unlocks([card, "bw_church_door"], {}, 0)
 	elif mode == "spoils" or mode == "camp":
 		m.hub.visible = false
 		m.run_ui.visible = true

@@ -2838,10 +2838,9 @@ func show_end() -> void:
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
-	if not Run.r.get("new_cards", []).is_empty():
-		Tutor.offer.call_deferred("ledger")
-	for cid in Run.r.get("new_cards", []):
-		lines.append("[color=#a9822f]A new card can now be found: %s (%s). Lucan has entered it in the Ledger.[/color]" % [Data.CARDS[cid].name, Data.HEROES[Data.CARDS[cid].cls].name])
+	var fresh: Array = Run.r.get("new_cards", [])
+	if not fresh.is_empty():
+		lines.append("[color=#a9822f]%s unsealed in Lucan's Ledger. Each is shown before you go home.[/color]" % ("A new card is" if fresh.size() == 1 else "%d new cards are" % fresh.size()))
 	lines += Run.r.get("gift_lines", [])
 	lines += Run.r.get("home_lines", [])
 	lines += Run.r.log.slice(max(0, Run.r.log.size() - 6))
@@ -2851,7 +2850,12 @@ func show_end() -> void:
 		_oval(h, Vector2(x + 40, 190), 140)
 		x += 220
 	_rich("[center]" + "\n".join(lines) + "[/center]", Vector2(250, 400), Vector2(1100, 410), 19)
-	_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; main._show_menu())
+	if fresh.is_empty():
+		_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; main._show_menu())
+	else:
+		var seen := fresh.duplicate()
+		var why: Dictionary = Run.r.get("new_card_why", {})
+		_go("See the new cards  \u203a", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
 	if demo_end:
 		if not bool(Run.meta.get("demo_done", false)):
 			Run.meta.demo_done = true
@@ -2859,6 +2863,51 @@ func show_end() -> void:
 			_demo_complete()
 		else:
 			_rich("[center][color=#a9822f]The next door, and thirteen after it, are in the full game.[/color][/center]", Vector2(250, 812), Vector2(1100, 30), 17)
+
+## The card unlock screen (Cole, 2026-12-09): after a descent, each card it unsealed is shown one at a time, full size,
+## with what the company did to earn it. Then home.
+const RARITY_NAME := {"C": "Common", "U": "Uncommon", "R": "Rare", "X": "Path card", "L": "Legendary", "S": "Starter"}
+
+func show_unlocks(cards: Array, why: Dictionary, i: int) -> void:
+	if i >= cards.size():
+		Tutor.offer.call_deferred("ledger")
+		main._show_menu()
+		return
+	Telemetry.where("descent: unlocks")
+	var cid: String = cards[i]
+	var c: Dictionary = Data.CARDS[cid]
+	_writ("Unsealed in the Ledger", "A new card can now be found" + (" · %d of %d" % [i + 1, cards.size()] if cards.size() > 1 else ""))
+	Sfx.play("card.pick")
+	# the card itself, full size, on the left of the sheet
+	var cv := _card(cid, Vector2(250, 210), 2.35)
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# what it is, and what was done to earn it
+	var cls := String(c.get("cls", ""))
+	var kind := String(RARITY_NAME.get(c.get("rarity", ""), ""))
+	var sub := String(c.get("sub", ""))
+	if sub != "" and Data.HEROES.has(cls) and Data.HEROES[cls].subclasses.has(sub):
+		kind += ", " + String(Data.HEROES[cls].subclasses[sub])
+	var who := String(Data.HEROES[cls].name) if Data.HEROES.has(cls) else ""
+	_lbl(c.name, Vector2(760, 220), Vector2(700, 52), 40, UiStyle.font_sc, UiStyle.RED_D)
+	_lbl("%s · %s" % [who, kind], Vector2(760, 276), Vector2(700, 28), 19, UiStyle.font_it, UiStyle.BROWN)
+	var rule := ColorRect.new()
+	rule.color = Color(UiStyle.RED_D, 0.45)
+	rule.position = Vector2(760, 322)
+	rule.size = Vector2(640, 1)
+	screen.add_child(rule)
+	_lbl("How it was earned", Vector2(760, 342), Vector2(700, 30), 20, UiStyle.font_sc, UiStyle.INK)
+	var t: Dictionary = Unlocks.tasks().get(Unlocks.base_id(cid), {})
+	var earned := String(why.get(cid, t.get("text", "")))
+	_lbl(earned, Vector2(760, 378), Vector2(660, 96), 30, UiStyle.font_bl, UiStyle.INK)
+	if not why.has(cid) and not t.is_empty() and int(t.get("need", 1)) > 1:
+		_lbl("%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], Vector2(760, 476), Vector2(660, 30), 20, UiStyle.font_it, UiStyle.GOLD)
+	var up: Dictionary = c.get("up", {})
+	var info := "It can now turn up among the spoils and in the merchant's stock for the %s." % who
+	if String(up.get("text", "")) != "":
+		info += "\n\n[b]Upgraded:[/b] " + UiStyle.rules_links(String(up.text))
+	_rich(info, Vector2(760, 530), Vector2(660, 200), 19)
+	var last := i + 1 >= cards.size()
+	_go("Return to the abbey" if last else "Next card  \u203a", Vector2(860, FOOT_Y - 6), Vector2(440, 62), func(): show_unlocks(cards, why, i + 1))
 
 ## The end of the browser demo (Cole, 2026-12-06): shown over the homecoming the first time a Drowned ruler falls.
 ## Says plainly that this was a slice and where the rest is; the player can keep playing the first world.
