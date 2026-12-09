@@ -54,11 +54,11 @@ For the art chat. Ten cards need their own art: three already in the game that b
 
 ### 6. Bloodied Oath (`bw_bloodied_oath`)
 - **Who:** Bulwark, Last Bastion. Starting-deck card.
-- **Card:** Cost 0. Retain. Lose 2 HP. Gain 2 Block, plus 1 for every 3 Scars. Upgraded: lose 1 HP.
-- **Course:** physical guard (verdigris).
-- **Picture:** the Bulwark grips the iron rim of his set shield bare-handed, so hard the edge cuts his palm; blood runs down the shield's face. A foe's cleaver hacks down onto the shield's top edge (`hack`). The guard holds.
-- **Not like:** Tempering (the Bulwark draws his palm across the breastplate's lead patch, a red smear). The blood here is on the shield and comes from the gripping hand, and there is a blow being stopped.
-- **Logic:** a guard shows the blow it stops: cleaver contact on the shield edge; the shield is set, braced, tilt -3; the cut is on the hand that grips the rim.
+- **Card:** Cost 0. Retain. Lose 2 HP. Gain 1 Thrift (the next card costs 1 less vigour). Upgraded: lose 1 HP.
+- **Course:** by the kit's type rule (a skill with no Block and no damage).
+- **Picture:** the Bulwark, rising from one knee, closes his bare hand on the iron rim of his shield so hard the edge cuts his palm; blood runs down the shield's face. He is already coming up into the next action: weight shifting forward, the shield lifting. No foe.
+- **Not like:** Tempering (the Bulwark draws his palm across the breastplate's lead patch, a red smear). The blood here is on the shield and comes from the gripping hand, and the pose is of a man getting up to act, not of a vow made standing still.
+- **Logic:** the cut is on the hand that grips the rim; the blood runs from the palm down the shield under gravity; no burst, since nothing is struck.
 
 ### 7. Corked Bottle (`al_corked_bottle`)
 - **Who:** Alchemist, Apothecary. Starting-deck card.
