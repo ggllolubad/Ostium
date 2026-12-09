@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/banner.jpg" alt="Ostium: The Abbey of the Threshold" width="100%">
+  <img src="docs/media/banner.jpg" alt="Ostium: the abbey door blazing in a storm of cards, the party and the rulers round it" width="100%">
 </p>
 
 <p align="center">
