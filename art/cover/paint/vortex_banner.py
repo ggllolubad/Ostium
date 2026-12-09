@@ -42,7 +42,7 @@ def main(storm, rigs, cards, out_dir):
     for cid, cx, cy, h, r in MID + MID_NEW:
         card(base, C(cid), (x(cx), cy), h, r, blur_len=h * 0.45, k_haze=0.1)
     # far figures: the Shattered God (cover); the Barrow King deep on the right
-    place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (x(20), 720), 660, flip=True, k_haze=0.22, rim_k=0.8)
+    place(base, R("shattered_god"), motion_key("foe_shattered_god", "shatter", i=1, amp=0.75), (x(20), 850), 660, flip=True, k_haze=0.22, rim_k=0.8)
     place(base, R("barrow_king"), motion_key("foe_barrow_king", "axe", i=1), (x(-640), 830), 640, flip=True, k_haze=0.24, rim_k=0.8)   # the far left edge, facing in
     # mid: the Hexweaver and the Elementalist (cover), the Oracle beside them; the Anvil Titan (cover)
     place(base, R("hexweaver"), motion_key("hero_hexweaver", "raise_poppet", i=1), (x(110), 940), 430, k_haze=0.15, dark=0.1, rot=4)
