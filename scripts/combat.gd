@@ -1505,6 +1505,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					_hurt(s, null, actor, min(n, room), {"pure": true})
 					tally(s, "self_hp", min(n, room))   # starting-deck task: HP paid to your own cards
 					Paths.self_paid(s, actor, min(n, room))
+					_rite_fire(s, "self_hp", actor, actor.id, "only")   # rites that answer HP paid to your own cards
 				ctx["lost"] = int(ctx.get("lost", 0)) + min(n, room)   # what the card really cost: later effects can read "lost"
 			else:
 				_hurt(s, null, actor, n, {"pure": true})
@@ -1588,6 +1589,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				if actor.side == "hero":
 					tally(s, "convert")   # starting-deck task: one course turned into another
 					Paths.converted(s, actor, t, fx.e)
+					_rite_fire(s, "convert", t)   # rites that answer a course turned into another, on that foe
 				_ev(s, {"t": "element", "unit": t.id, "e": fx.e, "n": amount})
 		"cleanse":
 			var left: int = max(1, n)

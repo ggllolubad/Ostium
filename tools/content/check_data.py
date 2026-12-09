@@ -51,7 +51,7 @@ RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # 
 TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
 TO = {"self", "target", "all_enemies", "all_allies", "allies_other", "adjacent", "behind", "in_front", "front_enemy",
       "lowest_ally", "attackers", "front2", "self_adjacent", "killer"}
-RITE_ON = {"round_start", "round_end", "play", "flask", "conjunction", "kill", "hit", "ally_hit", "execute"}
+RITE_ON = {"round_start", "round_end", "play", "flask", "conjunction", "kill", "hit", "ally_hit", "execute", "convert", "self_hp"}
 CATS = {"physical", "attuned"} | ELS
 DASH = re.compile("—|–|--")
 PLAYER = {"S", "C", "U", "R", "X", "L", "K", "N", "W", "F"}

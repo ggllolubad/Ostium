@@ -4,7 +4,8 @@ extends RefCounted
 ##
 ## A hero chooses a path at level 4. From then on:
 ##  - the claim: every card of that path in the hero's deck is upgraded at the start of each descent;
-##  - the rider: every card of that path carries one more line (data/paths.json), run each time it is played;
+##  - the rider: every card of that path carries one more line (data/paths.json), run each time it is played; so does
+##    every reward card of the hero's calling that belongs to no path (the card audit, 2026-12-09: Paths.flexible);
 ##  - matching (the deck brought is that path's, or the standard deck): the passive runs a tier ahead, and at level
 ##    10 the hero gains the path's mastery, one rule only that path breaks;
 ##  - crossing (the deck is another of the calling's paths): the deck's own path cards take the rider too, and the
@@ -170,7 +171,18 @@ static func rider_of(h: Dictionary, cid: String) -> Dictionary:
 	for p in card_paths(base):
 		if h.get("rider_paths", []).has(p):
 			return path(String(h.path)).get("rider", {})
+	if flexible(base, String(h.get("key", ""))):
+		return path(String(h.path)).get("rider", {})
 	return {}
+
+## A reward card of the hero's own calling that belongs to no path (Cole, 2026-12-09, the card audit): it takes the
+## rider of whatever path the hero walks, so a card that fits any build is never a cost to a path hero. The claim
+## still upgrades path cards only.
+static func flexible(cid: String, cls: String) -> bool:
+	if not on("flex_riders") or cls == "":
+		return false
+	var c: Dictionary = Data.CARDS.get(cid, {})
+	return String(c.get("cls", "")) == cls and String(c.get("rarity", "")) in ["C", "U", "R"] and card_paths(cid).is_empty()
 
 # ------------------------------------------------------------------ hooks (called from Combat)
 ## After a hero's card resolves (not an Echo, not a flask): the rider, then the post-play hybrids and masteries.

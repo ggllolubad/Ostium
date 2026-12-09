@@ -6047,7 +6047,7 @@
 "al_quintessence": {
 "name": "Fifth Phial",
 "cost": 1,
-"rarity": "X",
+"rarity": "U",
 "target": "self",
 "fx": [
 {
@@ -6069,7 +6069,6 @@
 4
 ],
 "cat": "physical",
-"sub": "transmuter",
 "art": "al_quintessence",
 "up": {
 "text": "Brew a Eyebright. Improve 2 flasks on the belt.",
@@ -6087,7 +6086,7 @@
 },
 "flavour": "The fifth essence, drawn off the top. It sharpens whoever drinks it.",
 "note": "The Transmuter lifts a thin clear flask from the alembic's beak and holds it to the light.",
-"arch": "transmuter+apothecary"
+"arch": "apothecary"
 },
 "al_calcination": {
 "name": "Calcination",
@@ -6260,7 +6259,7 @@
 "al_beak_mask": {
 "name": "Beak Mask",
 "cost": 1,
-"rarity": "X",
+"rarity": "U",
 "target": "self",
 "fx": [
 {
@@ -6282,7 +6281,6 @@
 4
 ],
 "cat": "physical",
-"sub": "plaguewright",
 "art": "al_beak_mask",
 "up": {
 "text": "Gain 4 Ward. Remove 2 ailments from every hero.",
@@ -6300,7 +6298,7 @@
 },
 "flavour": "Herbs in the beak, glass in the eyes. The plague never sees your face.",
 "note": "The Plaguewright pulls the beaked mask down; dried herbs crumble from the beak.",
-"arch": "plaguewright"
+"arch": "core"
 },
 "al_diagnosis": {
 "name": "Diagnosis",
@@ -6890,11 +6888,11 @@
 },
 "al_the_great_work": {
 "name": "Philosopher's Egg",
-"cost": 2,
+"cost": 1,
 "rarity": "L",
 "target": "self",
 "fx": [],
-"text": "Rite: the first two times each round the company sets off a Conjunction, Conjoin that foe 2 and Improve 1 flask on the belt. Exhaust.",
+"text": "Rite: whenever a hero turns one course into another, that foe takes 3 and you Improve 1 flask on the belt, at most 3 times a round. Exhaust.",
 "cls": "alchemist",
 "use": [
 1,
@@ -6910,30 +6908,18 @@
 "sub": "transmuter",
 "art": "al_the_great_work",
 "up": {
-"text": "Rite: the first two times each round the company sets off a Conjunction, Conjoin that foe 2, Improve 1 flask on the belt, then apply 1 Fire and 1 Water to that foe. Exhaust.",
+"text": "Rite: whenever a hero turns one course into another, that foe takes 5 and you Improve 1 flask on the belt, at most 3 times a round. Exhaust.",
 "rite": {
-"on": "conjunction",
-"per_round": 2,
+"on": "convert",
+"per_round": 3,
 "fx": [
 {
-"t": "react",
-"n": 2
+"t": "dmg",
+"n": 5
 },
 {
 "t": "improve",
 "n": 1
-},
-{
-"t": "apply",
-"n": 1,
-"e": "fire",
-"attr": "stable"
-},
-{
-"t": "apply",
-"n": 1,
-"e": "water",
-"attr": "stable"
 }
 ]
 }
@@ -6942,12 +6928,12 @@
 "note": "In the throne room the Transmuter's crucible blazes gold as one reaction births the next.",
 "arch": "transmuter+apothecary",
 "rite": {
-"on": "conjunction",
-"per_round": 2,
+"on": "convert",
+"per_round": 3,
 "fx": [
 {
-"t": "react",
-"n": 2
+"t": "dmg",
+"n": 3
 },
 {
 "t": "improve",
@@ -10742,7 +10728,7 @@
 "bw_bound_with_rope": {
 "name": "Grapnel",
 "cost": 1,
-"rarity": "X",
+"rarity": "C",
 "target": "self",
 "fx": [
 {
@@ -10766,7 +10752,6 @@
 4
 ],
 "cat": "physical",
-"sub": "last_bastion",
 "art": "bw_bound_with_rope",
 "up": {
 "text": "Heal 5. Gain 3 Block, plus 1 per vigour left unspent, up to 7.",
@@ -10786,7 +10771,7 @@
 },
 "flavour": "Rope for the door, linen for the man. Both hold, mostly.",
 "note": "The Last Bastion lashes the cracked door together with rope between blows.",
-"arch": "last_bastion"
+"arch": "core"
 },
 "bw_still_here": {
 "name": "Endure",
@@ -15971,7 +15956,7 @@
 "du_wipe_the_blade": {
 "name": "Sheathe",
 "cost": 1,
-"rarity": "X",
+"rarity": "U",
 "target": "self",
 "fx": [
 {
@@ -15997,7 +15982,6 @@
 4
 ],
 "cat": "physical",
-"sub": "executioner",
 "art": "du_wipe_the_blade",
 "up": {
 "text": "Gain 5 Block. Every hero sheds 3 stress. Bank 1.",
@@ -16019,7 +16003,7 @@
 },
 "flavour": "The apron takes the blood. The company takes a breath.",
 "note": "The Executioner wipes the heading sword on the leather apron, unhurried.",
-"arch": "executioner"
+"arch": "core"
 },
 "du_mercy_stroke": {
 "name": "Mercy Stroke",
@@ -16232,7 +16216,7 @@
 "du_let_the_fever_out": {
 "name": "Purge",
 "cost": 1,
-"rarity": "X",
+"rarity": "U",
 "target": "ally",
 "fx": [
 {
@@ -16259,7 +16243,6 @@
 4
 ],
 "cat": "physical",
-"sub": "bloodletter",
 "art": "du_let_the_fever_out",
 "up": {
 "text": "If the target hero has 3 or more ailment stacks, they gain 1 Thrift. They lose 3 ailment stacks and heal 4.",
@@ -16282,7 +16265,7 @@
 },
 "flavour": "Bad humours out, good blood in. The oldest cure there is.",
 "note": "The Bloodletter opens a vein in a fevered hero's arm over the bowl, gently.",
-"arch": "bloodletter"
+"arch": "core"
 },
 "du_arterial_cut": {
 "name": "Jugular",
@@ -21438,7 +21421,7 @@
 "to": "self"
 }
 ],
-"text": "Gain 1 Focus. Rite: the first two times each round the company sets off a Conjunction, gain 1 Thrift. Exhaust.",
+"text": "Gain 1 Focus. Rite: the first two times each round the company sets off a Conjunction, gain 1 Focus and draw 1 more card next round. Exhaust.",
 "cls": "elementalist",
 "use": [
 1,
@@ -21454,24 +21437,15 @@
 "sub": "catalyst",
 "art": "el_quickened_hand",
 "up": {
-"text": "Gain 1 Focus. Rite: the first two times each round the company sets off a Conjunction, gain 1 Thrift and draw 1 more next round. Exhaust.",
-"rite": {
-"on": "conjunction",
-"per_round": 2,
+"text": "Gain 2 Focus. Rite: the first two times each round the company sets off a Conjunction, gain 1 Focus and draw 1 more card next round. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 1,
-"s": "thrift",
-"to": "self"
-},
-{
-"t": "draw",
-"n": 1,
+"n": 2,
+"s": "focus",
 "to": "self"
 }
 ]
-}
 },
 "flavour": "Faster than the eye. Faster than the chapter can object.",
 "note": "The Catalyst's hands blur; cards and sigils leave them faster than the flares can follow.",
@@ -21483,7 +21457,12 @@
 {
 "t": "status",
 "n": 1,
-"s": "thrift",
+"s": "focus",
+"to": "self"
+},
+{
+"t": "draw",
+"n": 1,
 "to": "self"
 }
 ]
@@ -25972,22 +25951,24 @@
 "name": "Reflection",
 "cost": 1,
 "rarity": "X",
-"target": "enemy",
+"target": "all_enemies",
 "fx": [
 {
 "t": "status",
-"n": 3,
-"s": "hex"
+"n": 2,
+"s": "hex",
+"to": "all_enemies",
+"if": "t.attacking"
 },
 {
 "t": "status",
-"n": 3,
+"n": 2,
 "s": "hex",
-"to": "adjacent",
-"if": "handoff"
+"to": "all_enemies",
+"if": "t.attacking&handoff"
 }
 ],
-"text": "Apply 3 Hex. Handoff: also apply 3 Hex to each foe beside the target.",
+"text": "Apply 2 Hex to every foe that means to attack. Handoff: apply 2 more to each of them.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -26004,19 +25985,21 @@
 "sub": "mirrorhex",
 "art": "mirrored_curse",
 "up": {
-"text": "Apply 4 Hex. Handoff: also apply 4 Hex to each foe beside the target.",
+"text": "Apply 3 Hex to every foe that means to attack. Handoff: apply 3 more to each of them.",
 "fx": [
 {
 "t": "status",
-"n": 4,
-"s": "hex"
+"n": 3,
+"s": "hex",
+"to": "all_enemies",
+"if": "t.attacking"
 },
 {
 "t": "status",
-"n": 4,
+"n": 3,
 "s": "hex",
-"to": "adjacent",
-"if": "handoff"
+"to": "all_enemies",
+"if": "t.attacking&handoff"
 }
 ]
 },
@@ -26026,25 +26009,18 @@
 },
 "thiefs_glass": {
 "name": "Cutpurse",
-"cost": 2,
+"cost": 1,
 "rarity": "X",
 "target": "enemy",
 "fx": [
 {
-"t": "steal_block"
+"t": "steal_block",
+"if": "t.attacking"
 },
 {
 "t": "consume",
-"s": "might"
-},
-{
-"t": "status",
-"n": 0,
 "s": "might",
-"to": "self",
-"per": "consumed",
-"k": 1,
-"max": 1
+"if": "t.attacking"
 },
 {
 "t": "status",
@@ -26053,7 +26029,7 @@
 "to": "self"
 }
 ],
-"text": "Take the target's Block. The target loses all its Might, and you gain 1 Might if it had any. Gain 1 Thrift.",
+"text": "If the target means to attack, take its Block, and it loses all its Might. Gain 1 Thrift.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -26070,14 +26046,16 @@
 "sub": "mirrorhex",
 "art": "thiefs_glass",
 "up": {
-"text": "Take the target's Block. The target loses all its Might, and you gain that much Might, at most 2. Gain 1 Thrift.",
+"text": "If the target means to attack, take its Block, and it loses all its Might; you gain 1 Might if it had any. Gain 1 Thrift.",
 "fx": [
 {
-"t": "steal_block"
+"t": "steal_block",
+"if": "t.attacking"
 },
 {
 "t": "consume",
-"s": "might"
+"s": "might",
+"if": "t.attacking"
 },
 {
 "t": "status",
@@ -26086,7 +26064,7 @@
 "to": "self",
 "per": "consumed",
 "k": 1,
-"max": 2
+"max": 1
 },
 {
 "t": "status",
@@ -26118,11 +26096,12 @@
 {
 "t": "status",
 "n": 1,
-"s": "dodge",
-"if": "t.taunt"
+"s": "hex",
+"to": "all_enemies",
+"if": "t.attacking"
 }
 ],
-"text": "A hero gains 1 Dodge and 2 Ward. If they Taunt, they gain 1 more Dodge.",
+"text": "A hero gains 1 Dodge and 2 Ward. Every foe that means to attack gains 1 Hex.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -26133,7 +26112,7 @@
 "sub": "mirrorhex",
 "art": "doubled_image",
 "up": {
-"text": "A hero gains 1 Dodge and 3 Ward. If they Taunt, they gain 1 more Dodge.",
+"text": "A hero gains 1 Dodge and 3 Ward. Every foe that means to attack gains 2 Hex.",
 "fx": [
 {
 "t": "status",
@@ -26146,9 +26125,10 @@
 },
 {
 "t": "status",
-"n": 1,
-"s": "dodge",
-"if": "t.taunt"
+"n": 2,
+"s": "hex",
+"to": "all_enemies",
+"if": "t.attacking"
 }
 ]
 },
@@ -26222,7 +26202,7 @@
 "to": "self"
 }
 ],
-"text": "Gain 1 Grit. Rite: at the start of each round, if you are at Death's Door, gain 2 Thrift and 1 Grit. Exhaust.",
+"text": "Gain 1 Grit. Rite: the first time each round you lose HP to your own card, gain 1 Thrift, plus 1 per ailment you carry, at most 3. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -26237,7 +26217,7 @@
 "sub": "pactbound",
 "art": "the_open_door",
 "up": {
-"text": "Gain 1 Grit. Next round, +1 vigour. Rite: at the start of each round, if you are at Death's Door, gain 2 Thrift and 1 Grit. Exhaust.",
+"text": "Gain 1 Grit. Next round, +1 vigour. Rite: the first time each round you lose HP to your own card, gain 1 Thrift, plus 1 per ailment you carry, at most 3. Exhaust.",
 "fx": [
 {
 "t": "grit",
@@ -26254,19 +26234,17 @@
 "note": "The Pactbound stands in a doorway of black light, poppets ablaze.",
 "arch": "pactbound+core",
 "rite": {
-"on": "round_start",
-"if": "dd",
+"on": "self_hp",
+"per_round": 1,
 "fx": [
 {
 "t": "status",
-"n": 2,
-"s": "thrift",
-"to": "self"
-},
-{
-"t": "grit",
 "n": 1,
-"to": "self"
+"s": "thrift",
+"to": "self",
+"per": "ailments",
+"k": 1,
+"max": 3
 }
 ]
 }
@@ -29916,20 +29894,21 @@
 "name": "Whip",
 "cost": 1,
 "rarity": "X",
-"target": "ally_other",
+"target": "enemy",
 "fx": [
 {
-"t": "status",
-"n": 1,
-"s": "thrift"
+"t": "dmg",
+"n": 3
 },
 {
 "t": "status",
 "n": 1,
-"s": "momentum"
+"s": "momentum",
+"to": "allies_other",
+"if": "m.delayed"
 }
 ],
-"text": "Another hero gains 1 Thrift and 1 Momentum.",
+"text": "Deal 3. If the target was Delayed this round, every other hero gains 1 Momentum.",
 "cls": "oracle",
 "use": [
 2,
@@ -29940,41 +29919,48 @@
 "sub": "chronomancer",
 "art": "or_accelerate",
 "up": {
-"text": "Another hero gains 1 Thrift and 2 Momentum.",
+"text": "Deal 5. If the target was Delayed this round, every other hero gains 1 Momentum.",
 "fx": [
 {
-"t": "status",
-"n": 1,
-"s": "thrift"
+"t": "dmg",
+"n": 5
 },
 {
 "t": "status",
-"n": 2,
-"s": "momentum"
+"n": 1,
+"s": "momentum",
+"to": "allies_other",
+"if": "m.delayed"
 }
 ]
 },
 "flavour": "Your next breath, now.",
 "note": "The Chronomancer taps an ally's shoulder; their outline blurs forward.",
-"arch": "chronomancer+duelist_momentum"
+"arch": "chronomancer+duelist_momentum",
+"hit": [
+1,
+2,
+3,
+4
+]
 },
 "or_clock_face": {
 "name": "Dial",
 "cost": 1,
 "rarity": "X",
-"target": "self",
+"target": "enemy",
 "fx": [
 {
-"t": "energy",
-"n": 1
+"t": "dmg",
+"n": 2
 },
 {
-"t": "ward",
-"n": 2,
-"if": "vigour_left"
+"t": "energy",
+"n": 1,
+"if": "m.delayed"
 }
 ],
-"text": "Next round, +1 vigour. If any vigour is left unspent this round, gain 2 Ward.",
+"text": "Deal 2. If the target was Delayed this round, next round +1 vigour.",
 "cls": "oracle",
 "use": [
 2,
@@ -29985,26 +29971,33 @@
 "sub": "chronomancer",
 "art": "or_clock_face",
 "up": {
-"text": "Gain 1 Ward. Next round, +1 vigour. If any vigour is left unspent this round, gain 2 more Ward.",
+"text": "Deal 3. If the target was Delayed this round, next round +1 vigour. Gain 2 Ward.",
 "fx": [
 {
-"t": "ward",
-"n": 1
+"t": "dmg",
+"n": 3
 },
 {
 "t": "energy",
-"n": 1
+"n": 1,
+"if": "m.delayed"
 },
 {
 "t": "ward",
 "n": 2,
-"if": "vigour_left"
+"to": "self"
 }
 ]
 },
 "flavour": "Twelve hours on the brass. I keep one back for us.",
 "note": "The brass clock face on the chest glows; one numeral is missing.",
-"arch": "chronomancer"
+"arch": "chronomancer",
+"hit": [
+1,
+2,
+3,
+4
+]
 },
 "or_repetition": {
 "name": "Repetition",
@@ -30068,19 +30061,20 @@
 "name": "Sand Funnel",
 "cost": 1,
 "rarity": "X",
-"target": "ally",
+"target": "enemy",
 "fx": [
 {
-"t": "heal",
+"t": "dmg",
 "n": 3
 },
 {
-"t": "add",
-"n": 1,
-"card": "or_borrowed_time"
+"t": "heal",
+"n": 5,
+"to": "lowest_ally",
+"if": "m.delayed"
 }
 ],
-"text": "A hero heals 3. Next round, a Night Lamp is added to their hand.",
+"text": "Deal 3. If the target was Delayed this round, the most wounded hero heals 5.",
 "cls": "oracle",
 "use": [
 2,
@@ -30091,22 +30085,29 @@
 "sub": "chronomancer",
 "art": "or_run_back_the_sand",
 "up": {
-"text": "A hero heals 5. Next round, a Night Lamp is added to their hand.",
+"text": "Deal 4. If the target was Delayed this round, the most wounded hero heals 7.",
 "fx": [
 {
-"t": "heal",
-"n": 5
+"t": "dmg",
+"n": 4
 },
 {
-"t": "add",
-"n": 1,
-"card": "or_borrowed_time"
+"t": "heal",
+"n": 7,
+"to": "lowest_ally",
+"if": "m.delayed"
 }
 ]
 },
 "flavour": "A minute ago you were whole. Go back there.",
 "note": "Grains of sand rise from an ally's wound back into the hourglass.",
-"arch": "chronomancer"
+"arch": "chronomancer",
+"hit": [
+1,
+2,
+3,
+4
+]
 },
 "or_read_the_signs": {
 "name": "Weathercock",
@@ -30602,7 +30603,7 @@
 "or_woven_mantle": {
 "name": "Woven Mantle",
 "cost": 2,
-"rarity": "X",
+"rarity": "U",
 "target": "all_allies",
 "fx": [
 {
@@ -30622,7 +30623,6 @@
 4
 ],
 "cat": "void",
-"sub": "fatebinder",
 "art": "or_woven_mantle",
 "up": {
 "text": "Every hero gains 4 Block, plus 3 per other hero who has acted before this in the Ordo, at most 8 each.",
@@ -30639,7 +30639,7 @@
 },
 "flavour": "A cloak of every fate we have bent today.",
 "note": "A red-script mantle settles over the whole company.",
-"arch": "fatebinder"
+"arch": "core"
 },
 "or_scarlet_line": {
 "name": "Scarlet Line",
@@ -40480,5 +40480,1671 @@
 "flavour": "A red thread on the hood. Everyone knows where to cut.",
 "note": "Two fingers smear a red mark on a foe's hood, thin red threads hanging from it.",
 "arch": "bloodletter"
+},
+"al_leech_book": {
+"name": "The Leech-Book",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "heal",
+"n": 3,
+"to": "all_allies"
+}
+],
+"text": "Every hero heals 3. Rite: at the end of each round, the most wounded hero heals 2 and every hero sheds 2 stress. Exhaust.",
+"cls": "alchemist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "al_the_physick_garden",
+"flavour": "A cure for every week of the year, and a leech for most of them.",
+"note": "The Apothecary reads aloud from a fat herbal by the camp lamp; a jar of leeches sits open at her elbow.",
+"up": {
+"text": "Every hero heals 3. Rite: at the end of each round, the most wounded hero heals 3 and every hero sheds 3 stress. Exhaust.",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "heal",
+"n": 3,
+"to": "lowest_ally"
+},
+{
+"t": "stress",
+"n": -3,
+"to": "all_allies"
+}
+]
+}
+},
+"arch": "apothecary+core",
+"sub": "apothecary",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "heal",
+"n": 2,
+"to": "lowest_ally"
+},
+{
+"t": "stress",
+"n": -2,
+"to": "all_allies"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"al_plague_pyre": {
+"name": "The Plague Pyre",
+"cost": 1,
+"rarity": "L",
+"target": "enemy",
+"fx": [
+{
+"t": "apply",
+"n": 3,
+"e": "toxin",
+"attr": "stable"
+}
+],
+"text": "Apply 3 Toxin. Rite: at the end of each round, each foe with 3 or more Toxin gains 1 Volatile Fire. Exhaust.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"cat": "toxin",
+"art": "al_marsh_lights",
+"flavour": "Burn the sick, the old rule says. The Plaguewright lets the sick do the burning.",
+"note": "Fumes rise green off the foes' line and catch alight in little blue tongues where the sickness is thickest.",
+"up": {
+"text": "Apply 4 Toxin. Rite: at the end of each round, each foe with 3 or more Toxin gains 1 Volatile Fire and takes 2. Exhaust.",
+"fx": [
+{
+"t": "apply",
+"n": 4,
+"e": "toxin",
+"attr": "stable"
+}
+],
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "fire",
+"attr": "volatile",
+"to": "all_enemies",
+"if": "t.toxin>=3"
+},
+{
+"t": "dmg",
+"n": 2,
+"to": "all_enemies",
+"if": "t.toxin>=3"
+}
+]
+}
+},
+"arch": "plaguewright+transmuter",
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "plaguewright",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "fire",
+"attr": "volatile",
+"to": "all_enemies",
+"if": "t.toxin>=3"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"al_chymical_wedding": {
+"name": "The Chymical Wedding",
+"cost": 2,
+"rarity": "L",
+"target": "all_enemies",
+"fx": [
+{
+"t": "apply",
+"n": 2,
+"e": "fire",
+"attr": "stable",
+"to": "all_enemies"
+},
+{
+"t": "apply",
+"n": 2,
+"e": "water",
+"attr": "stable",
+"to": "all_enemies"
+}
+],
+"text": "Apply 2 Fire and 2 Water to every foe. Rite: the first two times each round the company sets off a Conjunction on a foe, apply 1 Fire and 1 Water to it again. Exhaust.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "al_athanor",
+"flavour": "The red king weds the white queen, and every guest goes home burned and soaked.",
+"note": "Two great flasks, one red and one clear, pour together over the foes' line; steam and flame rise where they meet.",
+"up": {
+"text": "Apply 2 Fire and 2 Water to every foe. Rite: the first three times each round the company sets off a Conjunction on a foe, apply 1 Fire and 1 Water to it again. Exhaust.",
+"rite": {
+"on": "conjunction",
+"per_round": 3,
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "water",
+"attr": "stable"
+}
+]
+}
+},
+"arch": "transmuter+elementalist_conjunction",
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "transmuter",
+"rite": {
+"on": "conjunction",
+"per_round": 2,
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "water",
+"attr": "stable"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"bw_the_anvil": {
+"name": "The Anvil",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 6
+}
+],
+"text": "Gain 6 Block. Rite: at the end of each round, deal half your Block to the front foe, up to 15. Exhaust.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_weight_of_the_door",
+"flavour": "Strike it all you like. The anvil does not move, and every blow comes back.",
+"note": "The Ironwarden sets his shield on the ground like an anvil; a foe's hammer rings off it and the shock runs back up the haft.",
+"up": {
+"text": "Gain 10 Block. Rite: at the end of each round, deal half your Block to the front foe, up to 20. Exhaust.",
+"fx": [
+{
+"t": "block",
+"n": 10
+}
+],
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "block",
+"k": 0.5,
+"max": 20,
+"to": "front_enemy"
+}
+]
+}
+},
+"arch": "ironwarden+core",
+"sub": "ironwarden",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "block",
+"k": 0.5,
+"max": 15,
+"to": "front_enemy"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"bw_sanctuary": {
+"name": "Sanctuary",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "taunt",
+"to": "self"
+},
+{
+"t": "block",
+"n": 5
+}
+],
+"text": "Taunt. Gain 5 Block. Rite: at the start of each round, Taunt, and every other hero gains 1 Ward, or 2 while you are at Death's Door. Exhaust.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_aegis_of_the_door",
+"flavour": "Behind him is holy ground. Nothing that means them harm gets past the door.",
+"note": "The Last Bastion stands in a church doorway, arms spread across it; the company shelters in the nave behind him.",
+"up": {
+"text": "Taunt. Gain 8 Block. Rite: at the start of each round, Taunt, and every other hero gains 1 Ward, or 2 while you are at Death's Door. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "taunt",
+"to": "self"
+},
+{
+"t": "block",
+"n": 8
+}
+]
+},
+"arch": "last_bastion+core",
+"sub": "last_bastion",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "taunt",
+"to": "self"
+},
+{
+"t": "ward",
+"n": 1,
+"to": "allies_other"
+},
+{
+"t": "ward",
+"n": 1,
+"to": "allies_other",
+"if": "dd"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"bw_rime_briar": {
+"name": "The Rime Briar",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 4,
+"s": "thorns",
+"to": "self"
+}
+],
+"text": "Gain 4 Thorns. Rite: the first 3 times each round a foe strikes you, apply 1 Frost to it, then deal 1 to it for each Frost it carries, up to 6. Exhaust.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "frost",
+"art": "bw_rime_coat",
+"flavour": "Frost on the thorn makes the barb sharper. Ask any shepherd.",
+"note": "The Thornguard's mail is grown over with briars rimed white; a foe's hand that grasped it comes away frozen and torn.",
+"up": {
+"text": "Gain 6 Thorns. Rite: the first 3 times each round a foe strikes you, apply 1 Frost to it, then deal 1 to it for each Frost it carries, up to 6. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 6,
+"s": "thorns",
+"to": "self"
+}
+]
+},
+"arch": "thornguard+ironwarden",
+"sub": "thornguard",
+"rite": {
+"on": "hit",
+"per_round": 3,
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "frost",
+"attr": "stable"
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "t.frost",
+"k": 1,
+"max": 6
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"du_st_elmos_fire": {
+"name": "Saint Elmo's Fire",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self"
+}
+],
+"text": "Gain 1 Momentum. Rite: three times a round, a physical card you play on a foe applies 1 Lightning to it; at 3 or more Lightning, you also gain 1 Momentum. Exhaust.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "du_ride_the_lightning",
+"flavour": "Sailors call it a blessing. The foes call it something else.",
+"note": "Blue fire crawls along the Bladedancer's blade and leaps to each foe she touches; her eyes catch the same light.",
+"up": {
+"text": "Gain 2 Momentum. Rite: three times a round, a physical card you play on a foe applies 1 Lightning to it; at 3 or more Lightning, you also gain 1 Momentum. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "momentum",
+"to": "self"
+}
+]
+},
+"arch": "bladedancer+elementalist_static",
+"sub": "bladedancer",
+"rite": {
+"on": "play",
+"cat": "physical",
+"per_round": 3,
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "lightning",
+"attr": "stable"
+},
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self",
+"if": "m.lightning>=3"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"du_blood_for_blood": {
+"name": "Blood for Blood",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "riposte",
+"to": "self"
+}
+],
+"text": "Gain Riposte 3. Rite: the first 3 times each round a foe strikes you, apply 2 Bleed to it. Exhaust.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "du_answering_steel",
+"flavour": "Every cut she takes, she gives back opened.",
+"note": "The Bloodletter turns a blow on her blade's edge and lets the foe's own swing draw the steel across its wrist.",
+"up": {
+"text": "Gain Riposte 4. Rite: the first 3 times each round a foe strikes you, apply 3 Bleed to it. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 4,
+"s": "riposte",
+"to": "self"
+}
+],
+"rite": {
+"on": "hit",
+"per_round": 3,
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "bleed"
+}
+]
+}
+},
+"arch": "bloodletter+core",
+"sub": "bloodletter",
+"rite": {
+"on": "hit",
+"per_round": 3,
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "bleed"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"du_found_wanting": {
+"name": "Found Wanting",
+"cost": 1,
+"rarity": "L",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "mark"
+}
+],
+"text": "Mark the target. Rite: for the rest of the fight, each card you play on a foe also deals 1 to it for every 5 HP it is missing, up to 6. Exhaust.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "du_weigh_the_wound",
+"flavour": "Weighed in the balance. The balance is a blade.",
+"note": "The hooded Executioner holds up a small brass scale; in one pan, a drop of the Marked foe's blood outweighs the other.",
+"up": {
+"text": "Mark the target. Rite: for the rest of the fight, each card you play on a foe also deals 1 to it for every 4 HP it is missing, up to 8. Exhaust.",
+"rite": {
+"on": "play",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "t.missing_hp",
+"k": 0.25,
+"max": 8
+}
+]
+}
+},
+"arch": "executioner+core",
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "executioner",
+"rite": {
+"on": "play",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "t.missing_hp",
+"k": 0.2,
+"max": 6
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"el_bottomless_inkwell": {
+"name": "The Bottomless Inkwell",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "focus",
+"to": "self"
+}
+],
+"text": "Gain 2 Focus. Rite: at the start of each round, gain 1 Focus and apply 1 of your attuned course to every foe. Exhaust.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_second_ink",
+"flavour": "Dip the pen once. Write until the fight ends.",
+"note": "The Accumulator's inkwell brims and never empties; ink runs down its sides and creeps across the floor toward the foes.",
+"up": {
+"text": "Gain 3 Focus. Rite: at the start of each round, gain 1 Focus and apply 1 of your attuned course to every foe. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "focus",
+"to": "self"
+}
+]
+},
+"arch": "accumulator",
+"sub": "accumulator",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "focus",
+"to": "self"
+},
+{
+"t": "apply_attuned",
+"n": 1,
+"to": "all_enemies"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"el_grand_conjunction": {
+"name": "The Grand Conjunction",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 3, and next round you gain 1 vigour. Exhaust.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_backdraft",
+"flavour": "Once in a lifetime the planets line up. The Catalyst lines them up every round.",
+"note": "Six inks wheel in the air above the foes like planets in an orrery; where two cross, the whole sky flashes.",
+"up": {
+"text": "Rite: the first time each round the company sets off a Conjunction, every foe takes 5, and next round you gain 1 vigour. Exhaust.",
+"rite": {
+"on": "conjunction",
+"per_round": 1,
+"fx": [
+{
+"t": "dmg",
+"n": 5,
+"to": "all_enemies"
+},
+{
+"t": "energy",
+"n": 1
+}
+]
+}
+},
+"arch": "catalyst",
+"sub": "catalyst",
+"rite": {
+"on": "conjunction",
+"per_round": 1,
+"fx": [
+{
+"t": "dmg",
+"n": 3,
+"to": "all_enemies"
+},
+{
+"t": "energy",
+"n": 1
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"el_painted_sky": {
+"name": "The Painted Sky",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "ward",
+"n": 1,
+"to": "all_allies"
+}
+],
+"text": "Every hero gains 1 Ward. Rite: at the start of each round, every foe gains 1 of a course it lacks. Exhaust.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_full_ring",
+"flavour": "Every colour the world has, poured from one sky onto one field.",
+"note": "The Prismatic raises both hands and the sky above the field breaks into bands of colour that rain down on the foes.",
+"up": {
+"text": "Every hero gains 1 Ward. Rite: at the start of each round, every foe gains 1 each of two courses it lacks. Exhaust.",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "apply_missing",
+"n": 1,
+"up_to": 2,
+"to": "all_enemies"
+}
+]
+}
+},
+"arch": "prismatic+alchemist_throws",
+"sub": "prismatic",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "apply_missing",
+"n": 1,
+"up_to": 1,
+"to": "all_enemies"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"charnel_house": {
+"name": "The Charnel House",
+"cost": 1,
+"rarity": "L",
+"target": "enemy",
+"fx": [
+{
+"t": "apply",
+"n": 3,
+"e": "toxin",
+"attr": "stable"
+}
+],
+"text": "Apply 3 Toxin. Rite: at the end of each round, every foe gains 1 Doom per 2 Toxin on it, up to 4. Exhaust.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "toxin",
+"art": "rotting_word",
+"flavour": "The sick go in at the front. The bones come out at the back.",
+"note": "Behind the foes stands a bone-house, its door open; the sickness on them draws them toward it a step at a time.",
+"up": {
+"text": "Apply 4 Toxin. Rite: at the end of each round, every foe gains 1 Doom per 2 Toxin on it, up to 6. Exhaust.",
+"fx": [
+{
+"t": "apply",
+"n": 4,
+"e": "toxin",
+"attr": "stable"
+}
+],
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "status",
+"n": 0,
+"s": "doom",
+"to": "all_enemies",
+"per": "t.toxin",
+"k": 0.5,
+"max": 6
+}
+]
+}
+},
+"arch": "doomsayer+core",
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "doomsayer",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "status",
+"n": 0,
+"s": "doom",
+"to": "all_enemies",
+"per": "t.toxin",
+"k": 0.5,
+"max": 4
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"hags_bargain": {
+"name": "The Hag's Bargain",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "self_dmg",
+"n": 3
+},
+{
+"t": "status",
+"n": 2,
+"s": "hex",
+"to": "all_enemies"
+}
+],
+"text": "Lose 3 HP. Apply 2 Hex to every foe. Rite: the first two times each round you lose HP to your own card, apply 2 Hex to every foe. Exhaust.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "martyrs_pin",
+"flavour": "A drop for every curse. She has plenty of both.",
+"note": "The Pactbound presses her cut palm to a hag-stone; every foe in the line flinches as if the blood were theirs.",
+"up": {
+"text": "Lose 3 HP. Apply 3 Hex to every foe. Rite: the first two times each round you lose HP to your own card, apply 3 Hex to every foe. Exhaust.",
+"fx": [
+{
+"t": "self_dmg",
+"n": 3
+},
+{
+"t": "status",
+"n": 3,
+"s": "hex",
+"to": "all_enemies"
+}
+],
+"rite": {
+"on": "self_hp",
+"per_round": 2,
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "hex",
+"to": "all_enemies"
+}
+]
+}
+},
+"arch": "pactbound+core",
+"sub": "pactbound",
+"rite": {
+"on": "self_hp",
+"per_round": 2,
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "hex",
+"to": "all_enemies"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"briar_mirror": {
+"name": "The Briar Mirror",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "thorns",
+"to": "self"
+}
+],
+"text": "Gain 3 Thorns. Rite: the first 3 times each round a foe hits another hero, it gains Hex equal to your Thorns, up to 3. Exhaust.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "mirror_shard",
+"flavour": "Strike them and you strike the glass. The glass has thorns in its frame.",
+"note": "A hand mirror framed in briars hangs at the Mirrorhex's belt; a foe's blow on the Bulwark shows in it, and the thorns close on the foe.",
+"up": {
+"text": "Gain 5 Thorns. Rite: the first 3 times each round a foe hits another hero, it gains Hex equal to your Thorns, up to 4. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 5,
+"s": "thorns",
+"to": "self"
+}
+],
+"rite": {
+"on": "ally_hit",
+"per_round": 3,
+"fx": [
+{
+"t": "status",
+"n": 0,
+"s": "hex",
+"per": "thorns",
+"k": 1,
+"max": 4
+}
+]
+}
+},
+"arch": "mirrorhex+core",
+"sub": "mirrorhex",
+"rite": {
+"on": "ally_hit",
+"per_round": 3,
+"fx": [
+{
+"t": "status",
+"n": 0,
+"s": "hex",
+"per": "thorns",
+"k": 1,
+"max": 3
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"or_hollow_hour": {
+"name": "The Hollow Hour",
+"cost": 1,
+"rarity": "L",
+"target": "all_enemies",
+"fx": [
+{
+"t": "apply",
+"n": 2,
+"e": "void",
+"attr": "stable",
+"to": "all_enemies"
+}
+],
+"text": "Apply 2 Void to every foe. Rite: at the end of each round, each foe that was Delayed this round gains 2 Void. Exhaust.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_void_lance",
+"flavour": "An hour taken out of the day leaves a hole. Something has to fill it.",
+"note": "A great hourglass hangs empty over the foes; where its sand should be, darkness pours down onto the ones held still.",
+"up": {
+"text": "Apply 2 Void to every foe. Rite: at the end of each round, each foe that was Delayed this round gains 2 Void and takes 3. Exhaust.",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "apply",
+"n": 2,
+"e": "void",
+"attr": "stable",
+"to": "all_enemies",
+"if": "t.delayed"
+},
+{
+"t": "dmg",
+"n": 3,
+"to": "all_enemies",
+"if": "t.delayed"
+}
+]
+}
+},
+"arch": "chronomancer+core",
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "chronomancer",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "apply",
+"n": 2,
+"e": "void",
+"attr": "stable",
+"to": "all_enemies",
+"if": "t.delayed"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"or_watch_fire": {
+"name": "The Watch-Fire",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "ward",
+"n": 2,
+"to": "all_allies"
+}
+],
+"text": "Every hero gains 2 Ward. Rite: at the start of each round, every hero sheds 2 stress and you gain 1 Omen. Exhaust.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_quiet_hour",
+"flavour": "Someone must keep watch. The Augur has never needed sleep.",
+"note": "The Augur sits by a small fire at the camp's edge, staring into the dark; the company sleeps easy around it.",
+"up": {
+"text": "Every hero gains 2 Ward. Rite: at the start of each round, every hero sheds 3 stress and you gain 1 Omen. Exhaust.",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "stress",
+"n": -3,
+"to": "all_allies"
+},
+{
+"t": "omen",
+"n": 1
+}
+]
+}
+},
+"arch": "augur+core",
+"sub": "augur",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "stress",
+"n": -2,
+"to": "all_allies"
+},
+{
+"t": "omen",
+"n": 1
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"or_measured_thread": {
+"name": "The Measured Thread",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "prime",
+"n": 3
+}
+],
+"text": "Prime 3. Rite: at the start of each round, Prime 2, and every other hero gains 1 Focus. Exhaust.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_red_letter",
+"flavour": "She measures it out a span at a time. Nobody gets more than they are due.",
+"note": "The Fatebinder draws a red thread from a spindle and measures it against each companion in turn, arm's length by arm's length.",
+"up": {
+"text": "Prime 4. Rite: at the start of each round, Prime 2, and every other hero gains 1 Focus. Exhaust.",
+"fx": [
+{
+"t": "prime",
+"n": 4
+}
+]
+},
+"arch": "fatebinder+elementalist_focus",
+"sub": "fatebinder",
+"rite": {
+"on": "round_start",
+"fx": [
+{
+"t": "prime",
+"n": 2
+},
+{
+"t": "status",
+"n": 1,
+"s": "focus",
+"to": "allies_other"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"ve_common_table": {
+"name": "The Common Table",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "take",
+"n": 0,
+"e": "all",
+"to": "allies_other"
+}
+],
+"text": "Take every course stack from every other hero. Rite: at the end of each round, every other hero heals 1 per 2 stacks you hold, up to 3. Exhaust.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_hearth_kept",
+"flavour": "Sit, eat. Whatever you brought in with you, leave it with me.",
+"note": "The Hearth Vessel sets bread on a long table in the Guesthouse; the company eat, and the inks on their skin drain into the Vessel's.",
+"up": {
+"text": "Take every course stack from every other hero. Gain 4 Block. Rite: at the end of each round, every other hero heals 1 per 2 stacks you hold, up to 3. Exhaust.",
+"fx": [
+{
+"t": "take",
+"n": 0,
+"e": "all",
+"to": "allies_other"
+},
+{
+"t": "block",
+"n": 4
+}
+]
+},
+"arch": "hearth",
+"sub": "hearth",
+"rite": {
+"on": "round_end",
+"fx": [
+{
+"t": "heal",
+"n": 0,
+"per": "held_total",
+"k": 0.5,
+"max": 3,
+"to": "allies_other"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"ve_last_word": {
+"name": "The Last Word",
+"cost": 2,
+"rarity": "L",
+"target": "enemy",
+"fx": [
+{
+"t": "give",
+"n": 0,
+"e": "all",
+"attr": "volatile"
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "consumed",
+"k": 1,
+"max": 20
+}
+],
+"text": "Give everything you hold to the target, Volatile. Deal 1 per stack given, up to 20. Exhaust.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "ve_unclench",
+"flavour": "She has held her tongue all fight. Now she speaks.",
+"note": "The Mouth Vessel opens her mouth and every ink on her skin pours out at once in a single roaring stream at one foe.",
+"up": {
+"text": "Give everything you hold to the target, Volatile. Deal 2, plus 1 per stack given, up to 24. Exhaust.",
+"fx": [
+{
+"t": "give",
+"n": 0,
+"e": "all",
+"attr": "volatile"
+},
+{
+"t": "dmg",
+"n": 2,
+"per": "consumed",
+"k": 1,
+"max": 24
+}
+]
+},
+"arch": "mouth+whole",
+"hit": [
+1,
+2,
+3
+],
+"sub": "mouth",
+"kw": [
+"Exhaust"
+]
+},
+"ve_unbroken_circle": {
+"name": "The Unbroken Circle",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [
+{
+"t": "apply",
+"n": 1,
+"e": "fire",
+"attr": "stable",
+"to": "self",
+"if": "!held_fire"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "frost",
+"attr": "stable",
+"to": "self",
+"if": "!held_frost"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "lightning",
+"attr": "stable",
+"to": "self",
+"if": "!held_lightning"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "water",
+"attr": "stable",
+"to": "self",
+"if": "!held_water"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "toxin",
+"attr": "stable",
+"to": "self",
+"if": "!held_toxin"
+},
+{
+"t": "apply",
+"n": 1,
+"e": "void",
+"attr": "stable",
+"to": "self",
+"if": "!held_void"
+}
+],
+"text": "Hold 1 stack of each course you do not hold. Rite: at the start of each round, if you are Whole, every hero gains 2 Block and 1 Ward. Exhaust.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_six_seals",
+"flavour": "Six inks, one skin, no beginning and no end.",
+"note": "The Whole Vessel stands in a ring of six coloured lights that turn slowly about her; the company stand inside the ring with her.",
+"up": {
+"text": "Hold 1 stack of each course you do not hold. Rite: at the start of each round, if you are Whole, every hero gains 3 Block and 1 Ward. Exhaust.",
+"rite": {
+"on": "round_start",
+"if": "held_kinds>=6",
+"fx": [
+{
+"t": "block",
+"n": 3,
+"to": "all_allies"
+},
+{
+"t": "ward",
+"n": 1,
+"to": "all_allies"
+}
+]
+}
+},
+"arch": "whole",
+"sub": "whole",
+"rite": {
+"on": "round_start",
+"if": "held_kinds>=6",
+"fx": [
+{
+"t": "block",
+"n": 2,
+"to": "all_allies"
+},
+{
+"t": "ward",
+"n": 1,
+"to": "all_allies"
+}
+]
+},
+"kw": [
+"Rite",
+"Exhaust"
+]
+},
+"bw_hoarfrost_barbs": {
+"name": "Hoarfrost Barbs",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "thorns",
+"to": "self",
+"per": "foes_frosted",
+"k": 1,
+"max": 5
+},
+{
+"t": "apply",
+"n": 1,
+"e": "frost",
+"attr": "stable",
+"to": "attackers"
+}
+],
+"text": "Gain 2 Thorns, plus 1 for each foe carrying Frost, up to 5. Apply 1 Frost to each foe that means to strike you.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "frost",
+"art": "bw_rime_coat",
+"flavour": "Frozen barbs do not bend. They break off in the wound.",
+"note": "Ice has formed along every spike of the Bulwark's armour, long and sharp as nails; a foe's sword arm catches on them.",
+"up": {
+"text": "Gain 3 Thorns, plus 1 for each foe carrying Frost, up to 6. Apply 1 Frost to each foe that means to strike you.",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "thorns",
+"to": "self",
+"per": "foes_frosted",
+"k": 1,
+"max": 6
+},
+{
+"t": "apply",
+"n": 1,
+"e": "frost",
+"attr": "stable",
+"to": "attackers"
+}
+]
+},
+"arch": "ironwarden+thornguard"
+},
+"bw_icebound_retort": {
+"name": "Icebound Retort",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "thorns",
+"k": 1,
+"max": 12
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "t.frost",
+"k": 1,
+"max": 8,
+"bonus": true
+},
+{
+"t": "apply",
+"n": 2,
+"e": "frost",
+"attr": "stable"
+}
+],
+"text": "Deal damage equal to your Thorns, up to 12, plus 1 for each Frost on the target, up to 8 more. Apply 2 Frost.",
+"cls": "bulwark",
+"use": [
+1,
+2
+],
+"cat": "frost",
+"art": "bw_penitents_blow",
+"flavour": "The cold made the foe brittle. The barbs did the rest.",
+"note": "The Bulwark slams his spiked, frosted shield into a foe already white with rime; shards of ice and blood fly together.",
+"up": {
+"text": "Deal damage equal to your Thorns, up to 15, plus 1 for each Frost on the target, up to 10 more. Apply 2 Frost.",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "thorns",
+"k": 1,
+"max": 15
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "t.frost",
+"k": 1,
+"max": 10,
+"bonus": true
+},
+{
+"t": "apply",
+"n": 2,
+"e": "frost",
+"attr": "stable"
+}
+]
+},
+"arch": "thornguard+ironwarden",
+"hit": [
+1,
+2
+]
+},
+"mourning_pin": {
+"name": "Mourning Pin",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [
+{
+"t": "self_dmg",
+"n": 2
+},
+{
+"t": "status",
+"n": 2,
+"s": "doom",
+"per": "ailments",
+"k": 1,
+"max": 5
+}
+],
+"text": "Lose 2 HP. Apply 2 Doom, plus 1 per ailment you carry, up to 5.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "bad_tidings",
+"flavour": "Pricked on her own pin, she counts her griefs, and gives each one away.",
+"note": "The Hexweaver draws a long black mourning pin from her hood, pricks her thumb on it and drives it into a foe's cloak.",
+"up": {
+"text": "Lose 2 HP. Apply 3 Doom, plus 1 per ailment you carry, up to 6.",
+"fx": [
+{
+"t": "self_dmg",
+"n": 2
+},
+{
+"t": "status",
+"n": 3,
+"s": "doom",
+"per": "ailments",
+"k": 1,
+"max": 6
+}
+]
+},
+"arch": "doomsayer+pactbound",
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"knell_glass": {
+"name": "Knell Glass",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 0,
+"s": "doom",
+"per": "t.hex",
+"k": 1,
+"max": 8,
+"if": "t.attacking"
+}
+],
+"text": "Apply 2 Hex. If the target means to attack, it gains Doom equal to its Hex, up to 8.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "mirror_mirror",
+"flavour": "It sees its own blow coming in the glass, and the bell begins to toll.",
+"note": "A foe with its arm raised to strike sees itself in a dark hand mirror; behind its reflection, a funeral bell swings.",
+"up": {
+"text": "Apply 3 Hex. If the target means to attack, it gains Doom equal to its Hex, up to 10.",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 0,
+"s": "doom",
+"per": "t.hex",
+"k": 1,
+"max": 10,
+"if": "t.attacking"
+}
+]
+},
+"arch": "mirrorhex+doomsayer",
+"hit": [
+1,
+2,
+3,
+4
+]
 }
 }

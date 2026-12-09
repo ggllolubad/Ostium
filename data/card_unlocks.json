@@ -39,14 +39,6 @@
   "text": "Win a descent with a Plaguewright Alchemist in the company",
   "tier": "hard"
  },
- "al_black_work": {
-  "cls": "alchemist",
-  "key": "pathwins_transmuter",
-  "kind": "tally",
-  "need": 5,
-  "text": "Win 5 fights with a Transmuter Alchemist in the company",
-  "tier": "progress"
- },
  "al_boiling_flood": {
   "cls": "alchemist",
   "key": "shape_road",
@@ -79,13 +71,13 @@
   "text": "Use 4 flasks in a single fight",
   "tier": "hard"
  },
- "al_diagnosis": {
+ "al_chymical_wedding": {
   "cls": "alchemist",
-  "key": "pathwins_plaguewright",
-  "kind": "tally",
-  "need": 5,
-  "text": "Win 5 fights with a Plaguewright Alchemist in the company",
-  "tier": "progress"
+  "key": "conj",
+  "kind": "fight",
+  "need": 6,
+  "text": "Set off 6 Conjunctions in a single fight",
+  "tier": "hard"
  },
  "al_draw_the_venom": {
   "cls": "alchemist",
@@ -168,6 +160,14 @@
   "text": "Raise a Plaguewright Alchemist to level 4",
   "tier": "early"
  },
+ "al_leech_book": {
+  "cls": "alchemist",
+  "key": "heal",
+  "kind": "fight",
+  "need": 80,
+  "text": "Heal heroes for 80 in a single fight",
+  "tier": "hard"
+ },
  "al_leech_jar": {
   "cls": "alchemist",
   "hint": "Walk the whole road without rest.",
@@ -225,6 +225,14 @@
   "need": 1,
   "text": "Clear The Storm Foundry",
   "tier": "progress"
+ },
+ "al_plague_pyre": {
+  "cls": "alchemist",
+  "key": "apply_toxin",
+  "kind": "fight",
+  "need": 15,
+  "text": "Apply 15 Toxin in a single fight",
+  "tier": "hard"
  },
  "al_poultice": {
   "cls": "alchemist",
@@ -426,14 +434,6 @@
   "text": "Apply 80 Toxin to foes",
   "tier": "progress"
  },
- "backed_with_silver": {
-  "cls": "hexweaver",
-  "key": "shape_purge",
-  "kind": "feat",
-  "need": 1,
-  "text": "Win a Purge",
-  "tier": "progress"
- },
  "bad_tidings": {
   "cls": "hexweaver",
   "key": "status_doom",
@@ -516,6 +516,14 @@
   "text": "Apply 300 Hex to foes",
   "tier": "progress"
  },
+ "briar_mirror": {
+  "cls": "hexweaver",
+  "key": "status_hex",
+  "kind": "fight",
+  "need": 40,
+  "text": "Apply 40 Hex in a single fight",
+  "tier": "hard"
+ },
  "buried_bottle": {
   "cls": "hexweaver",
   "key": "status_doom",
@@ -584,11 +592,11 @@
  },
  "bw_bound_with_rope": {
   "cls": "bulwark",
-  "key": "pathwins_last_bastion",
+  "key": "block_bulwark",
   "kind": "tally",
-  "need": 5,
-  "text": "Win 5 fights with a Last Bastion Bulwark in the company",
-  "tier": "progress"
+  "need": 200,
+  "text": "Gain 200 Block with the Bulwark",
+  "tier": "early"
  },
  "bw_bramble_wall": {
   "cls": "bulwark",
@@ -718,6 +726,14 @@
   "text": "Gain 45 Thorns across the company",
   "tier": "early"
  },
+ "bw_hoarfrost_barbs": {
+  "cls": "bulwark",
+  "key": "buff_thorns",
+  "kind": "tally",
+  "need": 60,
+  "text": "Gain 60 Thorns across the company",
+  "tier": "early"
+ },
  "bw_hold_through_the_night": {
   "cls": "bulwark",
   "key": "buff_fortify",
@@ -725,6 +741,14 @@
   "need": 3,
   "text": "Gain 3 Fortify across the company",
   "tier": "early"
+ },
+ "bw_icebound_retort": {
+  "cls": "bulwark",
+  "key": "apply_frost",
+  "kind": "tally",
+  "need": 200,
+  "text": "Apply 200 Frost to foes",
+  "tier": "progress"
  },
  "bw_into_the_breach": {
   "cls": "bulwark",
@@ -782,6 +806,14 @@
   "text": "Deal 2500 damage with the Bulwark",
   "tier": "progress"
  },
+ "bw_rime_briar": {
+  "cls": "bulwark",
+  "key": "apply_frost",
+  "kind": "fight",
+  "need": 25,
+  "text": "Apply 25 Frost in a single fight",
+  "tier": "hard"
+ },
  "bw_ring_the_helm": {
   "cls": "bulwark",
   "key": "status_mark",
@@ -798,6 +830,14 @@
   "need": 25,
   "text": "Deal 25 or more damage in one hit with the Bulwark",
   "tier": "progress"
+ },
+ "bw_sanctuary": {
+  "cls": "bulwark",
+  "key": "deaths_door",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight with a hero on Death's Door",
+  "tier": "hard"
  },
  "bw_scourged_back": {
   "cls": "bulwark",
@@ -846,6 +886,14 @@
   "need": 6,
   "text": "Raise a Last Bastion Bulwark to level 6",
   "tier": "progress"
+ },
+ "bw_the_anvil": {
+  "cls": "bulwark",
+  "key": "block_bulwark",
+  "kind": "fight",
+  "need": 80,
+  "text": "Gain 80 Block with the Bulwark in a single fight",
+  "tier": "hard"
  },
  "bw_the_door_does_not_fall": {
   "cls": "bulwark",
@@ -960,6 +1008,14 @@
   "need": 45,
   "text": "Apply 45 Frost to foes",
   "tier": "early"
+ },
+ "charnel_house": {
+  "cls": "hexweaver",
+  "key": "status_doom",
+  "kind": "fight",
+  "need": 40,
+  "text": "Apply 40 Doom in a single fight",
+  "tier": "hard"
  },
  "contagion": {
   "cls": "hexweaver",
@@ -1083,6 +1139,14 @@
   "text": "Raise a Bloodletter Duelist to level 5",
   "tier": "progress"
  },
+ "du_blood_for_blood": {
+  "cls": "duelist",
+  "key": "status_bleed",
+  "kind": "fight",
+  "need": 40,
+  "text": "Apply 40 Bleed in a single fight",
+  "tier": "hard"
+ },
  "du_bloodmist": {
   "cls": "duelist",
   "key": "status_bleed",
@@ -1204,6 +1268,14 @@
   "text": "Apply 150 Lightning to foes",
   "tier": "progress"
  },
+ "du_found_wanting": {
+  "cls": "duelist",
+  "key": "status_mark",
+  "kind": "fight",
+  "need": 12,
+  "text": "Apply 12 Mark in a single fight",
+  "tier": "hard"
+ },
  "du_full_letting": {
   "cls": "duelist",
   "key": "pathlevel:bloodletter",
@@ -1270,11 +1342,11 @@
  },
  "du_let_the_fever_out": {
   "cls": "duelist",
-  "key": "pathwins_bloodletter",
+  "key": "heal",
   "kind": "tally",
-  "need": 10,
-  "text": "Win 10 fights with a Bloodletter Duelist in the company",
-  "tier": "progress"
+  "need": 100,
+  "text": "Heal heroes for 100",
+  "tier": "early"
  },
  "du_make_an_example": {
   "cls": "duelist",
@@ -1404,13 +1476,13 @@
   "text": "Slay 8 foes with the Duelist",
   "tier": "early"
  },
- "du_square_tip": {
+ "du_st_elmos_fire": {
   "cls": "duelist",
-  "key": "pathlevel:executioner",
-  "kind": "progress",
-  "need": 6,
-  "text": "Raise an Executioner Duelist to level 6",
-  "tier": "progress"
+  "key": "apply_lightning",
+  "kind": "fight",
+  "need": 15,
+  "text": "Apply 15 Lightning in a single fight",
+  "tier": "hard"
  },
  "du_sweep": {
   "cls": "duelist",
@@ -1499,6 +1571,14 @@
   "need": 15,
   "text": "Give heroes 15 Ward",
   "tier": "early"
+ },
+ "el_bottomless_inkwell": {
+  "cls": "elementalist",
+  "key": "buff_focus",
+  "kind": "fight",
+  "need": 20,
+  "text": "Gain 20 Focus in a single fight",
+  "tier": "hard"
  },
  "el_brass_bands": {
   "cls": "elementalist",
@@ -1620,14 +1700,6 @@
   "text": "Win an Escort",
   "tier": "progress"
  },
- "el_fill_the_gaps": {
-  "cls": "elementalist",
-  "key": "apply_any",
-  "kind": "tally",
-  "need": 600,
-  "text": "Apply 600 course stacks to foes",
-  "tier": "progress"
- },
  "el_frost_the_swing": {
   "cls": "elementalist",
   "key": "apply_frost",
@@ -1661,6 +1733,14 @@
   "text": "Apply 10 Toxin to foes",
   "tier": "early"
  },
+ "el_grand_conjunction": {
+  "cls": "elementalist",
+  "key": "conj",
+  "kind": "fight",
+  "need": 10,
+  "text": "Set off 10 Conjunctions in a single fight",
+  "tier": "hard"
+ },
  "el_ground_the_arc": {
   "cls": "elementalist",
   "key": "apply_water",
@@ -1693,6 +1773,14 @@
   "text": "Deal 150 damage with the Elementalist",
   "tier": "early"
  },
+ "el_painted_sky": {
+  "cls": "elementalist",
+  "key": "spectrum6",
+  "kind": "tally",
+  "need": 3,
+  "text": "Lay all six courses on one foe 3 times",
+  "tier": "hard"
+ },
  "el_pour_out": {
   "cls": "elementalist",
   "key": "conj",
@@ -1716,14 +1804,6 @@
   "need": 5,
   "text": "Win 5 fights with a Prismatic Elementalist in the company",
   "tier": "progress"
- },
- "el_prism_ward": {
-  "cls": "elementalist",
-  "key": "ward",
-  "kind": "tally",
-  "need": 45,
-  "text": "Give heroes 45 Ward",
-  "tier": "early"
  },
  "el_quickened_hand": {
   "cls": "elementalist",
@@ -1909,6 +1989,14 @@
   "text": "Win a fight with a hero on Death's Door",
   "tier": "hard"
  },
+ "hags_bargain": {
+  "cls": "hexweaver",
+  "key": "self_hp",
+  "kind": "fight",
+  "need": 25,
+  "text": "Pay 25 HP to your own cards in a single fight",
+  "tier": "hard"
+ },
  "hags_finger": {
   "cls": "hexweaver",
   "key": "status_hex",
@@ -1949,6 +2037,14 @@
   "text": "Apply 500 Hex to foes",
   "tier": "progress"
  },
+ "knell_glass": {
+  "cls": "hexweaver",
+  "key": "status_doom",
+  "kind": "tally",
+  "need": 60,
+  "text": "Apply 60 Doom to foes",
+  "tier": "early"
+ },
  "knock_at_the_door": {
   "cls": "hexweaver",
   "key": "pathlevel:pactbound",
@@ -1981,6 +2077,14 @@
   "text": "Win 5 fights with a Mirrorhex Hexweaver in the company",
   "tier": "progress"
  },
+ "mourning_pin": {
+  "cls": "hexweaver",
+  "key": "status_doom",
+  "kind": "tally",
+  "need": 30,
+  "text": "Apply 30 Doom to foes",
+  "tier": "early"
+ },
  "nine_tailors": {
   "cls": "hexweaver",
   "key": "status_hex",
@@ -2012,14 +2116,6 @@
   "need": 30,
   "text": "Give heroes 30 Ward",
   "tier": "early"
- },
- "or_broken_pendulum": {
-  "cls": "oracle",
-  "key": "pathlevel:chronomancer",
-  "kind": "progress",
-  "need": 10,
-  "text": "Raise a Chronomancer Oracle to level 10",
-  "tier": "hard"
  },
  "or_clock_face": {
   "cls": "oracle",
@@ -2126,6 +2222,14 @@
   "text": "Apply 8 Mark to foes",
   "tier": "early"
  },
+ "or_hollow_hour": {
+  "cls": "oracle",
+  "key": "apply_void",
+  "kind": "fight",
+  "need": 20,
+  "text": "Apply 20 Void in a single fight",
+  "tier": "hard"
+ },
  "or_knucklebone_charm": {
   "cls": "oracle",
   "key": "pathlevel:augur",
@@ -2133,6 +2237,14 @@
   "need": 5,
   "text": "Raise an Augur Oracle to level 5",
   "tier": "progress"
+ },
+ "or_measured_thread": {
+  "cls": "oracle",
+  "key": "prime",
+  "kind": "fight",
+  "need": 30,
+  "text": "Prime 30 in a single fight",
+  "tier": "hard"
  },
  "or_pendulum": {
   "cls": "oracle",
@@ -2318,14 +2430,6 @@
   "text": "Gain 12 Omen in a single fight",
   "tier": "hard"
  },
- "or_stopped_sand": {
-  "cls": "oracle",
-  "key": "status_mark",
-  "kind": "tally",
-  "need": 12,
-  "text": "Apply 12 Mark to foes",
-  "tier": "early"
- },
  "or_tapestry": {
   "cls": "oracle",
   "key": "prime",
@@ -2382,6 +2486,14 @@
   "text": "Apply 100 Void to foes",
   "tier": "progress"
  },
+ "or_watch_fire": {
+  "cls": "oracle",
+  "key": "ward",
+  "kind": "fight",
+  "need": 20,
+  "text": "Give heroes 20 Ward in a single fight",
+  "tier": "hard"
+ },
  "or_wheel_turns": {
   "cls": "oracle",
   "key": "omen",
@@ -2400,11 +2512,11 @@
  },
  "or_woven_mantle": {
   "cls": "oracle",
-  "key": "pathwins_fatebinder",
+  "key": "block_oracle",
   "kind": "tally",
-  "need": 15,
-  "text": "Win 15 fights with a Fatebinder Oracle in the company",
-  "tier": "progress"
+  "need": 150,
+  "text": "Gain 150 Block with the Oracle",
+  "tier": "early"
  },
  "or_written_ahead": {
   "cls": "oracle",
@@ -2542,14 +2654,6 @@
   "text": "Deal 2500 damage with the Hexweaver",
   "tier": "progress"
  },
- "turn_the_glass": {
-  "cls": "hexweaver",
-  "key": "status_hex",
-  "kind": "tally",
-  "need": 120,
-  "text": "Apply 120 Hex to foes",
-  "tier": "early"
- },
  "twist_the_pin": {
   "cls": "hexweaver",
   "key": "status_hex",
@@ -2605,6 +2709,14 @@
   "need": 5,
   "text": "Win 5 fights with a Mouth Vessel in the company",
   "tier": "progress"
+ },
+ "ve_common_table": {
+  "cls": "vessel",
+  "key": "taken_heroes",
+  "kind": "fight",
+  "need": 10,
+  "text": "Take 10 course stacks off the company in a single fight",
+  "tier": "hard"
  },
  "ve_conduit": {
   "cls": "vessel",
@@ -2758,6 +2870,14 @@
   "need": 20,
   "text": "Deal 20 or more damage in one hit with the Vessel",
   "tier": "progress"
+ },
+ "ve_last_word": {
+  "cls": "vessel",
+  "key": "given",
+  "kind": "fight",
+  "need": 25,
+  "text": "Give 25 course stacks to foes in a single fight",
+  "tier": "hard"
  },
  "ve_lay_it_down": {
   "cls": "vessel",
@@ -2942,6 +3062,14 @@
   "need": 2500,
   "text": "Deal 2500 damage with the Vessel",
   "tier": "progress"
+ },
+ "ve_unbroken_circle": {
+  "cls": "vessel",
+  "key": "whole",
+  "kind": "fight",
+  "need": 2,
+  "text": "Become Whole 2 times in a single fight",
+  "tier": "hard"
  },
  "ve_unclench": {
   "cls": "vessel",
