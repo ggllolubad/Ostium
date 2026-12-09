@@ -5,10 +5,12 @@
 // Grim stays in the palette (oxblood, bruise, verdigris, tallow) and the ink grain; the brightness goes to the subject.
 // Opt-in only (DYN=1): nothing shipped uses it until Cole picks a direction.
 
-// type of card from its effects: an attack deals damage, a power is a lasting rule, the rest are skills
+// type of card from its effects, as the game counts them (Cole, 2026-12-09: the art follows the game): an attack is
+// aimed at foes and deals damage (scripts/combat.gd _deals_damage: dmg, coup, dmg_per_element, execute), so a card that
+// only applies Bleed or Mark, or only pushes or pulls, is not one; block and the like make a skill; the rest are powers
 function typeOf(card) {
   const fx = (card && card.fx) || [], t = new Set(fx.map(f => f.t));
-  if (['dmg', 'execute', 'bash_stun'].some(x => t.has(x)) || (card && card.target === 'enemy' && ['apply', 'apply_attuned', 'push', 'pull'].some(x => t.has(x)))) return 'attack';
+  if (card && ['enemy', 'all_enemies'].includes(card.target) && ['dmg', 'coup', 'dmg_per_element', 'execute'].some(x => t.has(x))) return 'attack';
   if (['block', 'ward', 'guard', 'armor', 'steal_block'].some(x => t.has(x))) return 'skill';
   return 'power';   // a mending, a draw, a rite: the amber field
 }
