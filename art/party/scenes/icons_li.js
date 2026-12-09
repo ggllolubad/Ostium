@@ -36,15 +36,15 @@ fs.copyFileSync(path.join(GRIM, 'anatomy.js'), path.join(st, 'grim', 'anatomy.js
 let ic = fs.readFileSync(path.join(GRIM, 'icons.js'), 'utf8');
 ic = ic.replace("P.D.eyes(72, 54, 4, 1, '#8a6ab8')", "`<path d=\"M60 46 C66 42 76 42 82 48\" stroke=\"#f4f0e4\" stroke-width=\"2\" fill=\"none\" opacity=\"0.6\"/>`");
 if (ic.includes("P.D.eyes(72, 54")) throw new Error('lens patch did not apply');
-// red only for blood, doom and rubric: the brigandine's cloth is a brown dyed cover, the medicine chest's cross and
-// tincture ochre and amber (the Templar hammer's cross, the event node's rubric '?', blood drops and the rage draught keep red)
+// red only for blood, doom and rubric: the brigandine's cloth is a brown dyed cover (the Templar hammer's cross, the event
+// node's rubric '?', blood drops and the rage draught keep red). The medicine chest keeps its red cross and tincture:
+// medicine is blood's business (Cole, 2026-12-09)
 ic = ic.replace('I.a_brigandine = (a, P) => P.torso(G.redD,', "I.a_brigandine = (a, P) => P.torso('#5a4632',");
-ic = ic.replace("Z\" fill=\"${G.red}\"/>` }); P.bottle(92, 42, 'vial', '#c83a2a'", "Z\" fill=\"#7a5a32\" stroke=\"#16110d\" stroke-width=\"1.2\"/>` }); P.bottle(92, 42, 'vial', '#a8641e'");
 // eyes only in the void: Focus was an open eye; it is now a slim taper whose flame stands dead still, the attention drawn
 // to it by three ink strokes converging on the flame
 ic = ic.replace(/I\.s_focus = \(a, P\) => \{[^\n]*\n/, "I.s_focus = (a, P) => { P.S(poly([[60, 50], [68, 50], [69, 104], [59, 104]]), '#d8ccb0', { depth: 4 }); P.S(smooth([[38, 104], [90, 104], [82, 116], [46, 116]], true, 0.3), '#4a4440', { depth: 6 }); a.raw(P.D.flame(64, 48, 34, 8) + '<path d=\"M20 22 L52 38 M108 22 L76 38 M64 4 L64 14\" stroke=\"#16110d\" stroke-width=\"3.4\" stroke-linecap=\"round\"/>'); };\n");
 if (!ic.includes("I.s_focus = (a, P) => { P.S(poly([[60, 50]")) throw new Error('focus patch did not apply');
-if (ic.includes("P.torso(G.redD") || ic.includes("'vial', '#c83a2a'")) throw new Error('red patches did not apply');
+if (ic.includes("P.torso(G.redD")) throw new Error('red patch did not apply');
 // the render loop: write to OUT, set gold per icon (holy keeps gold), keep the grim ids and the umber ground shadow
 ic = ic.replace("fs.mkdirSync('grim/icons', { recursive: true });", "fs.mkdirSync(process.env.ICON_OUT, { recursive: true });");
 ic = ic.replace("const a = new Art(N, N, seed % 9999 + 1), P = kit(a);", "G.gold = HOLY.has(id) || id === 'gold' ? '#a8873e' : '#7a5a32'; G.goldL = HOLY.has(id) || id === 'gold' ? '#d8b860' : '#a8845a'; const a = new Art(N, N, seed % 9999 + 1), P = kit(a);");

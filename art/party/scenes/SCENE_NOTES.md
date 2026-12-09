@@ -491,7 +491,7 @@ One signature room per world for I to VII, plus the nave's void fixed. Each room
 
 ### Icons
 - 132 ids (126 items, statuses, nodes, supplies + 6 element sigils), 128 x 128, grim's names. Every grim shape is a figure-engine part; grim's raw linework passes through.
-- Ruling patches (in the staged copy only): lightning effect and sigil are Lichtenberg burns (no bolts or arcs); `s_focus` (was an open eye) is a taper with a still flame; the Seer's Lens has no eyes in it; gold is bronze except on holy icons (reliquary, saint's finger, saint's plate, rosary, shrine node, pilgrim badge, Templar hammer, ward rune and status); `a_brigandine` cloth brown, `medicine` cross ochre and tincture amber.
+- Ruling patches (in the staged copy only): lightning effect and sigil are Lichtenberg burns (no bolts or arcs); `s_focus` (was an open eye) is a taper with a still flame; the Seer's Lens has no eyes in it; gold is bronze except on holy icons (reliquary, saint's finger, saint's plate, rosary, shrine node, pilgrim badge, Templar hammer, ward rune and status); `a_brigandine` cloth brown. (`medicine` was ochre and amber; it went back to its red cross and tincture on 2026-12-09, Cole: medicine belongs with blood.)
 - Readability at 32 px: silhouettes hold for nearly all. Weakest: `t_rosary`, `t_hangmans_knot`, `quick`, `s_blight` (thin linework). The smallest export size is not on disk; 32 px was assumed.
 
 ### Almonry
