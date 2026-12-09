@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8cjiecwy2mfh"
-path="res://.godot/imported/14_torso.webp-ba2ae021c6b7047983b5ce6d893d3c36.ctex"
+uid="uid://cy2nof7xe7u4w"
+path="res://.godot/imported/16_mace.webp-452bd47789e4099921140e0b17a48d1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/bulwark/14_torso.webp"
-dest_files=["res://.godot/imported/14_torso.webp-ba2ae021c6b7047983b5ce6d893d3c36.ctex"]
+source_file="res://assets/art/rigs_li/bulwark__ironwarden/16_mace.webp"
+dest_files=["res://.godot/imported/16_mace.webp-452bd47789e4099921140e0b17a48d1c.ctex"]
 
 [params]
 
