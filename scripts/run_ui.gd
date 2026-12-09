@@ -848,6 +848,8 @@ func show_prepare() -> void:
 	_tex("res://assets/art/ui/seal.png", Vector2(1062, 698), Vector2(76, 76))
 	_btn("Back to the doors", Vector2(1094, 790), Vector2(196, 44), show_hub)
 	_btn("Back to the yard", Vector2(1298, 790), Vector2(196, 44), func(): main._show_menu())
+	if not deck_view.is_empty():
+		_deck_chooser()
 	_toast(msg)
 	msg = ""
 	_send_church("prepare")
@@ -1039,11 +1041,9 @@ func _deck_pick(h: Dictionary, pos: Vector2) -> void:
 	for n in names:
 		lines.append(("%d\u00d7 %s" % [names[n], n]) if names[n] > 1 else String(n))
 	b.tooltip_text = "Starting deck: %s\n%s\n\n%s" % [StarterDecks.name_of(now), ", ".join(lines),
-		"Click for the next deck this hero may bring (%d)." % ids.size() if may else "%s chooses for this hero." % co.slot_name(co.owner_of_hero(h))]
+		"Click to look through the decks this hero may bring (%d)." % ids.size() if may else "%s chooses for this hero. Click to look." % co.slot_name(co.owner_of_hero(h))]
 	var hid := int(h.id)
-	var nxt: String = ids[(ids.find(now) + 1) % ids.size()]
-	if may:
-		b.pressed.connect(func(): _set_deck(hid, nxt))
+	b.pressed.connect(func(): deck_view = {"hero": hid, "sel": now}; Sfx.play("ui.press"); show_prepare())
 	screen.add_child(b)
 	var rule := ColorRect.new()   # a hairline under it, so it reads as a choice and not a caption
 	rule.color = Color(UiStyle.RED_D if now != "" else UiStyle.INK, 0.35)
@@ -1051,6 +1051,107 @@ func _deck_pick(h: Dictionary, pos: Vector2) -> void:
 	rule.size = Vector2(120, 1)
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(rule)
+
+## The deck chooser (Cole, 2026-12-09): a hero's decks side by side, each one's ten cards laid out to look at
+## before it is brought. {"hero": roster id, "sel": the deck on show}; empty when closed.
+var deck_view := {}
+
+func _deck_chooser() -> void:
+	var h: Dictionary = {}
+	for rh in Run.meta.roster:
+		if int(rh.id) == int(deck_view.hero):
+			h = rh
+	if h.is_empty():
+		deck_view = {}
+		return
+	var ids := StarterDecks.choices(h)
+	var now := String(h.get("start_deck", ""))
+	if not ids.has(now):
+		now = ""
+	var sel := String(deck_view.get("sel", now))
+	if not ids.has(sel):
+		sel = now
+	var may := true
+	var co: Coop = main.coop
+	if co != null and co.session() and not co.is_host:
+		may = co.owner_of_hero(h) == co.my_slot
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.03, 0.02, 0.72)
+	dim.size = size
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	Stage.bleed(dim)
+	screen.add_child(dim)
+	_panel(Vector2(170, 90), Vector2(1260, 820)).mouse_filter = Control.MOUSE_FILTER_STOP
+	_lbl("%s%s starting deck" % [h.name, "'" if String(h.name).ends_with("s") else "'s"], Vector2(170, 110), Vector2(1260, 44), 32, UiStyle.font_bl, UiStyle.RED_D).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl("%s · level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(170, 154), Vector2(1260, 24), 16, UiStyle.font_it, UiStyle.BROWN).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# the decks this hero may bring, down the left
+	for i in ids.size():
+		var id: String = ids[i]
+		var nm := StarterDecks.name_of(id) + ("  (bringing)" if id == now else "")
+		var db := Button.new()
+		db.text = nm
+		db.position = Vector2(206, 206 + i * 54)
+		db.size = Vector2(250, 44)
+		db.focus_mode = Control.FOCUS_NONE
+		db.add_theme_font_override("font", UiStyle.font_sc)
+		db.add_theme_font_size_override("font_size", 17)
+		if id == sel:
+			UiStyle.red_button(db)
+		var did := id
+		db.pressed.connect(func(): deck_view.sel = did; Sfx.play("ui.press"); show_prepare())
+		screen.add_child(db)
+	# the deck on show: its theme, what it means for the hero's path, its cards
+	var theme := String(StarterDecks.deck(sel).get("theme", "")) if sel != "" else "The calling's own starter: a little of each path."
+	_lbl(StarterDecks.name_of(sel), Vector2(490, 200), Vector2(900, 40), 28, UiStyle.font_sc, UiStyle.RED_D)
+	var info := "[i]%s.[/i]" % theme
+	var walk := String(h.get("subclass", ""))
+	if walk != "" and int(h.level) >= 4:
+		var dp := String(StarterDecks.deck(sel).get("path", "")) if sel != "" else ""
+		var pn := String(Paths.path(walk).get("name", walk))
+		if dp == "" or dp == walk:
+			var md: Dictionary = Paths.path(walk).get("mastery", {})
+			info += "\n%s walks the %s path. This deck [b]matches[/b] it: the passive runs a tier ahead, and at level 10, [i]%s[/i]: %s" % [h.name, pn, md.get("name", ""), md.get("text", "")]
+		else:
+			var hk := dp + ">" + walk
+			var seen: bool = Run.meta.get("hybrids_seen", []).has(hk)
+			info += "\n%s walks the %s path. This deck [b]crosses[/b] it: %s" % [h.name, pn,
+				Paths.hybrid_text(hk) if seen else "a hybrid passive, found by walking it."]
+	_rich(info, Vector2(490, 244), Vector2(900, 74), 16)
+	var cards: Array = StarterDecks.deck(sel).get("cards", []) if sel != "" else Data.HEROES[h.key].deck
+	var order := []
+	var count := {}
+	for c in cards:
+		if not count.has(c):
+			order.append(c)
+		count[c] = int(count.get(c, 0)) + 1
+	for j in order.size():
+		var cx := 500.0 + (j % 5) * 178.0
+		var cy := 330.0 + int(j / 5) * 262.0
+		_card(order[j], Vector2(cx, cy), 0.92)
+		if count[order[j]] > 1:
+			_lbl("\u00d7%d" % count[order[j]], Vector2(cx + 120, cy - 22), Vector2(60, 22), 18, UiStyle.font_sc, UiStyle.RED_D)
+	# bring it, or leave
+	if may:
+		var bring := Button.new()
+		bring.text = "Bring this deck" if sel != now else "Bringing this deck"
+		bring.disabled = sel == now
+		bring.position = Vector2(206, 840)
+		bring.size = Vector2(250, 56)
+		bring.focus_mode = Control.FOCUS_NONE
+		bring.add_theme_font_size_override("font_size", 20)
+		UiStyle.red_button(bring)
+		var hid := int(h.id)
+		bring.pressed.connect(func(): deck_view = {}; _set_deck(hid, sel))
+		screen.add_child(bring)
+	else:
+		_lbl("%s chooses for this hero." % co.slot_name(co.owner_of_hero(h)), Vector2(206, 850), Vector2(250, 40), 16, UiStyle.font_it, UiStyle.BROWN)
+	var close := Button.new()
+	close.text = "Close"
+	close.position = Vector2(1250, 840)
+	close.size = Vector2(150, 56)
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(func(): deck_view = {}; Sfx.play("ui.press"); show_prepare())
+	screen.add_child(close)
 
 func _set_deck(hid: int, id: String) -> void:
 	for rh in Run.meta.roster:

@@ -1,7 +1,7 @@
 extends SceneTree
 # Screenshots for the starting decks (2026-12-08): the Chapter House's Starting Decks tab, a deck selected, and the
 # Prepare screen with a hero bringing a path deck.
-# Usage: godot --path . --rendering-driver opengl3 --script res://tests/deck_shot.gd -- <chapter|chapter_sel|prepare|spoils|camp> <out.png>
+# Usage: godot --path . --rendering-driver opengl3 --script res://tests/deck_shot.gd -- <chapter|chapter_sel|prepare|chooser|spoils|camp> <out.png>
 func _initialize() -> void:
 	SaveIO.dir = "user://test_saves_decks"
 	var args := OS.get_cmdline_user_args()
@@ -35,10 +35,19 @@ func _initialize() -> void:
 		if mode == "chapter_sel":
 			p.sel = {"kind": "deck", "id": "duelist:executioner" if OS.get_environment("DECK") == "" else OS.get_environment("DECK")}
 		p.refresh()
-	elif mode == "prepare":
+	elif mode == "prepare" or mode == "chooser":
 		m.hub.visible = false
 		m.run_ui.visible = true
 		m.run_ui.hub_world = "drowned"
+		if mode == "chooser":
+			# the deck chooser (2026-12-09): the Duelist, level 5 on the Executioner path, looking at the Bladedancer deck
+			Run.meta.decks_owned = ["duelist:bladedancer", "duelist:executioner"]
+			for h in Run.meta.roster:
+				if h.key == "duelist":
+					h.level = 5
+					h.subclass = "executioner"
+					m.run_ui.deck_view = {"hero": int(h.id), "sel": "duelist:bladedancer"}
+			Run.meta_save()   # show_prepare reloads the meta from disk
 		m.run_ui.show_prepare()
 	elif mode == "spoils" or mode == "camp":
 		m.hub.visible = false

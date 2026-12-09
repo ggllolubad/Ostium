@@ -22,7 +22,8 @@
     "kind": "tally",
     "need": 150,
     "text": "Gain 150 Momentum"
-   }
+   },
+   "theme": "Never still: several cheap actions a round, then one Finisher"
   },
   "duelist:executioner": {
    "cls": "duelist",
@@ -45,7 +46,8 @@
     "kind": "tally",
     "need": 15,
     "text": "Execute 15 foes"
-   }
+   },
+   "theme": "Mark, drag forward, end it"
   },
   "duelist:bloodletter": {
    "cls": "duelist",
@@ -68,7 +70,8 @@
     "kind": "tally",
     "need": 300,
     "text": "Inflict 300 Bleed"
-   }
+   },
+   "theme": "Open them up and outlast them"
   },
   "bulwark:ironwarden": {
    "cls": "bulwark",
@@ -91,7 +94,8 @@
     "kind": "tally",
     "need": 150,
     "text": "Lay 150 Frost on foes"
-   }
+   },
+   "theme": "A wall that freezes what hits it"
   },
   "bulwark:thornguard": {
    "cls": "bulwark",
@@ -114,7 +118,8 @@
     "kind": "tally",
     "need": 250,
     "text": "Gain 250 Thorns"
-   }
+   },
+   "theme": "Wants to be hit"
   },
   "bulwark:last_bastion": {
    "cls": "bulwark",
@@ -137,7 +142,8 @@
     "kind": "tally",
     "need": 10,
     "text": "Fall to Death's Door 10 times with the Bulwark"
-   }
+   },
+   "theme": "Bleeds on purpose and grows stronger for it"
   },
   "alchemist:apothecary": {
    "cls": "alchemist",
@@ -160,7 +166,8 @@
     "kind": "tally",
     "need": 40,
     "text": "Use 40 flasks"
-   }
+   },
+   "theme": "A medic whose flasks are weapons"
   },
   "alchemist:plaguewright": {
    "cls": "alchemist",
@@ -183,7 +190,8 @@
     "kind": "tally",
     "need": 300,
     "text": "Lay 300 Toxin on foes"
-   }
+   },
+   "theme": "Spread the rot down the line"
   },
   "alchemist:transmuter": {
    "cls": "alchemist",
@@ -206,7 +214,8 @@
     "kind": "tally",
     "need": 25,
     "text": "Turn one course into another 25 times"
-   }
+   },
+   "theme": "Change what is on the foe into something worse"
   },
   "elementalist:accumulator": {
    "cls": "elementalist",
@@ -229,7 +238,8 @@
     "kind": "tally",
     "need": 150,
     "text": "Gain 150 Focus"
-   }
+   },
+   "theme": "Pile one course high, then cash it in"
   },
   "elementalist:catalyst": {
    "cls": "elementalist",
@@ -252,7 +262,8 @@
     "kind": "tally",
     "need": 120,
     "text": "Set off 120 Conjunctions"
-   }
+   },
+   "theme": "Set off Conjunctions every round"
   },
   "elementalist:prismatic": {
    "cls": "elementalist",
@@ -275,7 +286,8 @@
     "kind": "tally",
     "need": 3,
     "text": "Leave a foe bearing all six courses, 3 times"
-   }
+   },
+   "theme": "Every course on the same foe"
   },
   "hexweaver:pactbound": {
    "cls": "hexweaver",
@@ -298,7 +310,8 @@
     "kind": "tally",
     "need": 150,
     "text": "Lose 150 HP to your own cards"
-   }
+   },
+   "theme": "Pay in blood and carry the company's hurt, then turn both into power"
   },
   "hexweaver:doomsayer": {
    "cls": "hexweaver",
@@ -321,7 +334,8 @@
     "kind": "tally",
     "need": 200,
     "text": "Lay 200 Doom on foes"
-   }
+   },
+   "theme": "Hex that ripens into Doom"
   },
   "hexweaver:mirrorhex": {
    "cls": "hexweaver",
@@ -344,7 +358,8 @@
     "kind": "tally",
     "need": 20,
     "text": "Turn 20 foes' attacks onto their own"
-   }
+   },
+   "theme": "Their strength turned on them"
   },
   "oracle:augur": {
    "cls": "oracle",
@@ -367,7 +382,8 @@
     "kind": "tally",
     "need": 100,
     "text": "Gain 100 Omen"
-   }
+   },
+   "theme": "Read the foe's intent and punish it"
   },
   "oracle:chronomancer": {
    "cls": "oracle",
@@ -390,7 +406,8 @@
     "kind": "tally",
     "need": 60,
     "text": "Delay 60 foes"
-   }
+   },
+   "theme": "Hold foes back and spend time well"
   },
   "oracle:fatebinder": {
    "cls": "oracle",
@@ -413,7 +430,8 @@
     "kind": "tally",
     "need": 400,
     "text": "Prime 400 damage"
-   }
+   },
+   "theme": "Every action makes the next one stronger"
   },
   "vessel:hearth": {
    "cls": "vessel",
@@ -436,7 +454,8 @@
     "kind": "tally",
     "need": 200,
     "text": "Take 200 course stacks off your company"
-   }
+   },
+   "theme": "Take the company's burdens"
   },
   "vessel:mouth": {
    "cls": "vessel",
@@ -459,7 +478,8 @@
     "kind": "tally",
     "need": 200,
     "text": "Give 200 course stacks to foes"
-   }
+   },
+   "theme": "Take courses in, spit them back"
   },
   "vessel:whole": {
    "cls": "vessel",
@@ -482,7 +502,8 @@
     "kind": "tally",
     "need": 15,
     "text": "Become Whole 15 times"
-   }
+   },
+   "theme": "Hold all six courses and keep them"
   }
  }
 }
