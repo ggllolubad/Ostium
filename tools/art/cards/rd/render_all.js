@@ -19,7 +19,7 @@ const S = require('../samples');
     const hand = path.join(__dirname, 'cards', id + '__hy.js');
     let svg; warns.length = 0;
     try {
-      if (!course && !process.env.AUTO && fs.existsSync(hand)) { delete require.cache[require.resolve(hand)]; svg = require(hand)(); }
+      if (!process.env.AUTO && fs.existsSync(hand) && (!course || (delete require.cache[require.resolve(hand)], require(hand).courses))) { delete require.cache[require.resolve(hand)]; svg = require(hand)(course); }
       else if (['attack', 'cast', 'block'].includes(S.describe(id).split(' ')[0])) svg = H.heroCard(id, { course });
       else svg = O.objCard(id, { course });
     } catch (e) { realWarn('FAIL ' + name + ': ' + e.message.split('\n')[0]); continue; }

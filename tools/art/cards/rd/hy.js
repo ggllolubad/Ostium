@@ -10,7 +10,18 @@ const OBJ = '/home/claude/ostium/build/emblem2/_objcut';
 const ELEM = ['fire', 'frost', 'lightning', 'water', 'toxin', 'void'];
 
 // ---- card, palette, tilt (rules 1, 2)
-const CARDS = JSON.parse(fs.readFileSync('/home/claude/ostium/data/cards.json', 'utf8'));
+// cards drawn ahead of their data (docs/design/art-new-cards-01.md): the effects their work order describes, so the
+// palette rule can read them; the real entry in data/cards.json wins as soon as it exists
+const DRAFTS = {
+  du_misericorde: { cls: 'duelist', target: 'enemy', cat: 'physical', fx: [{ t: 'dmg', n: 3 }, { t: 'execute', n: 5, if: 't.mark>0' }] },
+  du_nick: { cls: 'duelist', target: 'enemy', cat: 'physical', fx: [{ t: 'status', n: 1, s: 'bleed' }, { t: 'status', n: 2, s: 'bleed', if: 'same_target' }] },
+  bw_bloodied_oath: { cls: 'bulwark', target: 'self', cat: 'physical', fx: [{ t: 'self_dmg', n: 2 }, { t: 'status', n: 1, s: 'thrift', to: 'self' }] },
+  al_corked_bottle: { cls: 'alchemist', target: 'enemy', cat: 'physical', fx: [{ t: 'dmg', n: 5 }, { t: 'apply', n: 2, e: 'fire', if: 'dosed' }] },
+  el_spill_the_well: { cls: 'elementalist', target: 'enemy', cat: 'attuned', fx: [{ t: 'dmg', n: 2, per: 't.attuned', max: 12 }] },
+  du_opened_seam: { cls: 'duelist', target: 'enemy', cat: 'physical', fx: [{ t: 'status', n: 2, s: 'bleed' }, { t: 'status', n: 3, s: 'bleed', if: 't.mark>0' }] },
+  du_telltale: { cls: 'duelist', target: 'enemy', cat: 'physical', fx: [{ t: 'status', n: 1, s: 'mark' }] },
+};
+const CARDS = Object.assign({}, DRAFTS, JSON.parse(fs.readFileSync('/home/claude/ostium/data/cards.json', 'utf8')));
 const cardOf = id => CARDS[id.replace(/__hy$/, '')] || {};
 const seedOf = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973 + 1;
 function typeOf(id) { return DK.typeOf(cardOf(id)); }
@@ -121,6 +132,7 @@ function fall(C, el, box, n, o) { return E.fall(C, el, box, n, o); }
 const FOE_POSES = {
   stand: { lean: 3, head: 0 },
   strike: { lean: -6, head: -6, F: [[-40, -540], [-62, -650]], cleaver: true },
+  raise: { lean: -4, head: -4, F: [[-126, -500], [-186, -612]], cleaver: true },   // the strike wound up with the forearm clear of the hood (Nick cuts across it)
   chop: { lean: 16, head: 8, F: [[-120, -480], [-200, -420]], cleaver: true },
   hack: { lean: 8, head: 6, F: [[-100, -580], [-170, -520]], cleaver: true },   // the cleaver coming down from above onto a guard held high
   recoil: { lean: -18, head: -26 },
@@ -165,7 +177,7 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   });
   const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
   if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
-  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), s };
+  return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
 }
 
 // ---- objects (rule 5): the game's model, cut out; and its verbs

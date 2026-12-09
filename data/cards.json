@@ -99,9 +99,9 @@
 "Affliction",
 "Unplayable"
 ],
-"art": "festering",
+"art": "weld_burn",
 "flavour": "Hot iron on the plate, and the plate on him.",
-"note": "Shares the Festering Wound art.",
+"note": "Own art: the bulwark's forearm with the barbed plate welded onto the gauntlet's cuff, the seam glowing orange, the skin above the cuff blistered red, a wisp of smoke off the seam.",
 "on_draw": [
 {
 "t": "lose_hp",
@@ -21978,7 +21978,7 @@
 3,
 4
 ],
-"art": "knell",
+"art": "black_crape",
 "arch": "doomsayer",
 "up": {
 "text": "Apply 3 Doom and 1 Hex.",
@@ -21996,7 +21996,7 @@
 ]
 },
 "flavour": "Hung on the door before the death, not after.",
-"note": "Shares the Knell art until its own is drawn: black mourning crape tied to a door knocker."
+"note": "Own art: a length of black mourning crape flung from the doomsayer's hand in a falling arc, settling over a cowering foe's hood like a widow's veil."
 },
 "graveyard_dirt": {
 "name": "Graveyard Dirt",
@@ -26849,7 +26849,7 @@
 3,
 4
 ],
-"art": "or_stall",
+"art": "or_hold_the_hour",
 "arch": "chronomancer",
 "up": {
 "text": "Delay the target. Gain 3 Block.",
@@ -26864,7 +26864,7 @@
 ]
 },
 "flavour": "The hand on the dial does not move. Neither does the foe.",
-"note": "Shares the Stall art until its own is drawn: a hand pinning the hand of a clock."
+"note": "Own art: the oracle's hand flat on a great clock face, pinning the minute hand against its travel; a foe on the right caught mid-stride, cleaver up, the dust hanging still."
 },
 "or_drawn_veil": {
 "name": "Drawn Veil",

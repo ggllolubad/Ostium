@@ -23939,6 +23939,51 @@
     52.174,
     62.609
    ]
+  },
+  "card.weld_burn": {
+   "bus": "SFX",
+   "desc": "card: Weld Burn",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "card.play"
+  },
+  "card.or_hold_the_hour": {
+   "bus": "SFX",
+   "desc": "card: Hold the Hour",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "card.play.oracle"
+  },
+  "card.black_crape": {
+   "bus": "SFX",
+   "desc": "card: Black Crape",
+   "tier": 4,
+   "files": [],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "card.play.hexweaver"
   }
  },
  "hero_voices": {
