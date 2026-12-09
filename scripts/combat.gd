@@ -46,7 +46,7 @@ static func _blank_unit(s: Dictionary) -> Dictionary:
 	return {"id": id, "hp": 1, "max_hp": 1, "block": 0, "armor": 0, "plate": 0, "ward": 0, "dead": false, "elements": el, "fresh": fr,
 		"st": {"bleed": 0, "stun": 0, "mark": 0, "vulnerable": 0, "might": 0, "focus": 0, "momentum": 0, "riposte": 0,
 			"taunt": 0, "tenacity": 0, "freeze": 0, "freeze_bonus": 0, "neuro": 0, "silence": 0, "blight": 0, "lockdown": 0,
-			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0},
+			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0, "telltale": 0},
 		"hollow": false, "moved": false, "guarded_by": -1, "postponed": false, "turned": -1, "omen": 0, "scars": 0,
 		"held": {"fire": 0, "frost": 0, "lightning": 0, "water": 0, "toxin": 0, "void": 0}}
 
@@ -1497,8 +1497,12 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 		"consume":
 			var amt := 0
 			if fx.has("e"):
-				amt = t.elements[fx.e]
-				t.elements[fx.e] = 0
+				# "attuned" is the actor's attuned course; "frac" takes only that share, rounded down (Spill the Well: half)
+				var ce: String = Data.ELEMENTS[actor.get("attuned", 0)] if fx.e == "attuned" else String(fx.e)
+				amt = t.elements[ce]
+				if fx.has("frac"):
+					amt = int(floor(amt * float(fx.frac)))
+				t.elements[ce] -= amt
 			elif fx.s in ["block", "ward", "omen"]:
 				amt = t.get(fx.s, 0)
 				t[fx.s] = 0
@@ -1831,6 +1835,8 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter", "sfx": "shatter"})
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
 	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false), "magic": not physical})
+	if not t.dead and int(t.st.get("telltale", 0)) > 0 and src.get("side", "") == "hero" and t.side == "enemy":
+		_add_status(s, src, t, "bleed", 1, false)   # Telltale: every hero hit on it this round bleeds it
 	if not t.dead and not src.dead:
 		if t.st.riposte > 0 and _trigger(s, "riposte_%d" % t.id):
 			_ev(s, {"t": "status", "unit": t.id, "text": "Riposte", "sfx": "riposte"})
@@ -2065,13 +2071,15 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st.momentum = min(MOMENTUM_CAP, int(t.st.momentum) + n)   # a long build-up pays off, never a one-shot
 		"twice":
 			t.st.twice = 1   # Laid Open: a flag, not a count
+		"telltale":
+			t.st.telltale = 1   # Telltale (Cole, 2026-12-09): a flag for the round; each hit on it applies 1 Bleed
 		_:
 			t.st[name] = t.st.get(name, 0) + n
 	if src.get("side", "") == "hero":
 		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
 		var label: String = {"twice": "Laid Open"}.get(name, name.capitalize())
-		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [label, ("+%d" % n) if n > 1 and name != "twice" else ""], "sfx": "status." + name})
+		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [label, ("+%d" % n) if n > 1 and not name in ["twice", "telltale"] else ""], "sfx": "status." + name})
 		_log(s, "%s gains %s %d." % [t.name, label, n])
 
 static func _move(s: Dictionary, u: Dictionary, delta: int) -> void:
@@ -2502,6 +2510,7 @@ static func end_round(s: Dictionary) -> void:
 			u.st.taunt = 0
 		u.st.tenacity = 0
 		u.st.twice = 0   # Laid Open lasts the round it was laid
+		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):
 			u.st.mark = max(0, u.st.mark - 1)
 		if not fs.has("blight"):

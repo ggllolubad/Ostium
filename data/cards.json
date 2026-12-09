@@ -40166,5 +40166,319 @@
 "max": 1
 },
 "world": "spire"
+},
+"du_misericorde": {
+"name": "Misericorde",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "execute",
+"n": 5,
+"if": "t.mark>0"
+}
+],
+"text": "Deal 3. If the target is Marked, Execute 5.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"hit": [
+1,
+2
+],
+"kw": [
+"Execute"
+],
+"art": "du_mercy_stroke",
+"up": {
+"text": "Deal 3. If the target is Marked, Execute 7.",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "execute",
+"n": 7,
+"if": "t.mark>0"
+}
+]
+},
+"flavour": "A thin blade for the gap in the collar. Mercy, of a kind.",
+"note": "Shares the Mercy Stroke art until its own is drawn: the hooded Executioner drives a thin dagger down at a kneeling foe's collar.",
+"arch": "executioner"
+},
+"bw_bloodied_oath": {
+"name": "Bloodied Oath",
+"cost": 0,
+"rarity": "S",
+"target": "self",
+"fx": [
+{
+"t": "self_dmg",
+"n": 2
+},
+{
+"t": "status",
+"n": 1,
+"s": "thrift",
+"to": "self"
+}
+],
+"text": "Lose 2 HP. Gain 1 Thrift.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Retain"
+],
+"art": "bw_blood_for_iron",
+"up": {
+"text": "Lose 2 HP. Gain 2 Thrift.",
+"fx": [
+{
+"t": "self_dmg",
+"n": 2
+},
+{
+"t": "status",
+"n": 2,
+"s": "thrift",
+"to": "self"
+}
+]
+},
+"flavour": "Sworn on the shield's edge. The edge took its due.",
+"note": "Shares the Tempering art until its own is drawn: the Bulwark, rising, grips his shield's iron rim until it cuts his palm.",
+"arch": "last_bastion"
+},
+"al_corked_bottle": {
+"name": "Corked Bottle",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "apply",
+"n": 2,
+"e": "fire",
+"attr": "stable",
+"if": "flasks_used"
+}
+],
+"text": "Deal 5. Dosed: apply 2 Fire.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Dosed"
+],
+"art": "al_chaser",
+"up": {
+"text": "Deal 7. Dosed: apply 2 Fire.",
+"fx": [
+{
+"t": "dmg",
+"n": 7
+},
+{
+"t": "apply",
+"n": 2,
+"e": "fire",
+"attr": "stable",
+"if": "flasks_used"
+}
+]
+},
+"flavour": "Stoneware, full, and swung by the neck. The cork goes first.",
+"note": "Shares the Chaser art until its own is drawn: the Apothecary swings a corked stoneware bottle by the neck into a foe's hood.",
+"arch": "apothecary"
+},
+"el_spill_the_well": {
+"name": "Spill the Well",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "t.attuned",
+"k": 2,
+"max": 12
+},
+{
+"t": "consume",
+"e": "attuned",
+"frac": 0.5
+}
+],
+"text": "Deal 2 per stack of your attuned course on the target, up to 12. Remove half of it.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"cat": "attuned",
+"hit": [
+1,
+2,
+3,
+4
+],
+"art": "el_steep",
+"up": {
+"text": "Deal 2 per stack of your attuned course on the target, up to 16. Remove half of it.",
+"fx": [
+{
+"t": "dmg",
+"n": 0,
+"per": "t.attuned",
+"k": 2,
+"max": 16
+},
+{
+"t": "consume",
+"e": "attuned",
+"frac": 0.5
+}
+]
+},
+"flavour": "What you poured in all fight comes down at once.",
+"note": "Shares the Black Cauldron art until its own is drawn: the swollen well of ink over a foe bursts down on it as the Accumulator's fist closes.",
+"arch": "accumulator"
+},
+"du_opened_seam": {
+"name": "Opened Seam",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "bleed"
+},
+{
+"t": "status",
+"n": 3,
+"s": "bleed",
+"if": "t.mark>0"
+}
+],
+"text": "Apply 2 Bleed. If the target is Marked, apply 3 more.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"hit": [
+1,
+2,
+3
+],
+"art": "du_lancet",
+"up": {
+"text": "Apply 3 Bleed. If the target is Marked, apply 3 more.",
+"fx": [
+{
+"t": "status",
+"n": 3,
+"s": "bleed"
+},
+{
+"t": "status",
+"n": 3,
+"s": "bleed",
+"if": "t.mark>0"
+}
+]
+},
+"flavour": "The chalk shows where. The lancet only follows.",
+"note": "Shares the Lancet art until its own is drawn: the lancet opens a cut along a chalk line already on a foe's cloak.",
+"arch": "bloodletter"
+},
+"du_telltale": {
+"name": "Telltale",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "mark"
+},
+{
+"t": "status",
+"n": 1,
+"s": "telltale"
+}
+],
+"text": "Mark the target. This round, every hit on it applies 1 Bleed.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"hit": [
+1,
+2,
+3,
+4
+],
+"art": "du_sighting_cut",
+"up": {
+"text": "Mark the target for 2 rounds. This round, every hit on it applies 1 Bleed.",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "mark"
+},
+{
+"t": "status",
+"n": 1,
+"s": "telltale"
+}
+]
+},
+"flavour": "A red thread on the hood. Everyone knows where to cut.",
+"note": "Shares the Sighting Cut art until its own is drawn: two fingers smear a red mark on a foe's hood, threads hanging from it.",
+"arch": "bloodletter"
 }
 }

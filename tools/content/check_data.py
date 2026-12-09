@@ -39,7 +39,7 @@ QG = {"x", "consumed", "dealt", "killed", "prime_count", "reactions", "enemies",
       "handoff", "first", "last", "lost", "carried", "base_cost", "grown"}
 STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
           "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
-          "twice"}   # twice: Laid Open (2026-12-08)
+          "twice", "telltale"}   # twice: Laid Open (2026-12-08); telltale: Telltale (2026-12-09)
 ELS = {"fire", "frost", "lightning", "water", "toxin", "void"}
 QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "played", "resolve", "missing_hp", "hp_pct", "dd", "rank",
       "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "discard", "hand",
@@ -93,7 +93,7 @@ def check_fx(where, fxs, enemy=False):
             err(where, f"unknown quantity '{f['times_per']}'")
         if t in ("status", "self_status", "clear") and f.get("s") not in STATUS:
             err(where, f"unknown status '{f.get('s')}'")
-        if t in ("apply", "consume", "double", "spread", "convert", "take", "give") and f.get("e") and f["e"] not in ELS | {"all", "largest"}:
+        if t in ("apply", "consume", "double", "spread", "convert", "take", "give") and f.get("e") and f["e"] not in ELS | {"all", "largest", "attuned"}:
             err(where, f"unknown course '{f['e']}'")
         if "to" in f and f["to"] not in TO:
             err(where, f"unknown 'to' target '{f['to']}'")

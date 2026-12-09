@@ -12,6 +12,7 @@ PTS = {"dmg": 1, "block": 0.85, "self_block": 0.85, "block_target": 0.85, "armor
 STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thorns": 1.3, "taunt": 3, "dodge": 3,
           "regen": 1.5, "hex": 1.2, "doom": 1.4, "focus": 1, "momentum": 1.5, "riposte": 1.2, "fortify": 2, "anchor": 1,
           "tenacity": 2,
+          "telltale": 4,   # every hero hit on the foe this round adds 1 Bleed: about three hits
           "thrift": 5}   # one Thrift is one vigour off a later card: about a vigour, a little less as it can go unused
 TYPICAL = {"momentum": 3, "consumed": 4, "missing_hp": 14, "scars": 12, "hp_pct": 60, "armor": 3, "block": 8,
            "spectrum": 2, "elements": 2, "el_total": 4, "hex": 4, "doom": 4, "bleed": 4, "mark": 1, "x": 2, "omen": 2,

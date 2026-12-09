@@ -1,12 +1,12 @@
 # Art work order: new card art, batch 1 (2026-12-09)
 
-For the art chat. Ten cards need their own art: three already in the game that borrow another card's picture, five new starting-deck cards from the path rework, and two new Bloodletter reward cards (design doc "Ostium: paths that claim the deck").
+For the art chat. Nine cards need their own art: three already in the game that borrow another card's picture, four new starting-deck cards from the path rework, and two new Bloodletter reward cards. (A fifth starting-deck card, Nick, was dropped: it nearly repeated Thorn, which goes in the deck instead and already has art.) Design doc: "Ostium: paths that claim the deck".
 
 ## How to draw them
 - Hybrid style, as every card: `tools/art/cards/rd/HYBRID_STYLE.md` and the logic pass (`art/party/LOGIC_PASS.md`). One composer per card, `tools/art/cards/rd/cards/<id>__hy.js`, exported to `assets/art/cards/<id>.jpg` like the rest.
 - Palette by the kit's rule (`hy.courseOf` / `hy.palOf`), never by hand. The course listed below is what the rule should give; if it gives something else, the rule wins and tell Claude.
 - Each card must read differently from the cards listed under "Not like". Several of these sit next to cards with similar ideas.
-- The five starting-deck cards are not in `data/cards.json` yet (they go in once Cole signs off the path rework). Their ids below are the ones they will get; draw them now.
+- The new cards are in `data/cards.json` (2026-12-09) and borrow a near card's art until theirs arrives; each card's `art` key then points at its own picture.
 
 ## Already in the game (borrowing art)
 
@@ -44,15 +44,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 - **Not like:** Behead (the heading sword rising over a kneeling, Marked foe) and Mercy Stroke (a Marked foe sagging to its knees as the hooded figure ends it). Show the short blade and the downward thrust; no sword.
 - **Logic:** the blade continues the line of the forearm for a thrust; weight on the front foot; contact at the collar with no gap.
 
-### 5. Nick (`du_nick`)
-- **Who:** Duelist, Bloodletter. Starting-deck card.
-- **Card:** Cost 0. Apply 1 Bleed. Follow-up: apply 2 more. Upgraded: apply 2 Bleed, then 2 more.
-- **Course:** physical attack (oxblood).
-- **Picture:** a backhand flick of the rapier's edge across a foe's raised cleaver forearm as the Duelist slips past. The foe is in `strike`. A short fan of blood drops flies off to the right, the way the edge travelled.
-- **Not like:** Thorn (a lancet's tip touches a foe's wrist; a bead of red) and First Touch (the rapier's point against a foe's guard; a white-gold spark). This is the edge, at speed, on the forearm, with flying drops.
-- **Logic:** a cut meets the target edge-on at the end of its arc; the drops leave along the arc's path.
-
-### 6. Bloodied Oath (`bw_bloodied_oath`)
+### 5. Bloodied Oath (`bw_bloodied_oath`)
 - **Who:** Bulwark, Last Bastion. Starting-deck card.
 - **Card:** Cost 0. Retain. Lose 2 HP. Gain 1 Thrift (the next card costs 1 less vigour). Upgraded: gain 2 Thrift.
 - **Course:** by the kit's type rule (a skill with no Block and no damage).
@@ -60,7 +52,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 - **Not like:** Tempering (the Bulwark draws his palm across the breastplate's lead patch, a red smear). The blood here is on the shield and comes from the gripping hand, and the pose is of a man getting up to act, not of a vow made standing still.
 - **Logic:** the cut is on the hand that grips the rim; the blood runs from the palm down the shield under gravity; no burst, since nothing is struck.
 
-### 7. Corked Bottle (`al_corked_bottle`)
+### 6. Corked Bottle (`al_corked_bottle`)
 - **Who:** Alchemist, Apothecary. Starting-deck card.
 - **Card:** Cost 1. Deal 5. Dosed: apply 2 Fire. Upgraded: deal 7.
 - **Course:** fire (a physical card that applies Fire).
@@ -68,7 +60,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 - **Not like:** Chaser (the Alchemist hurls the empty bottle) and Hurled Pitch (a burning pot thrown overarm). This bottle is swung and never leaves the hand.
 - **Logic:** a blunt weapon: the heavy body sits beyond the fist and is swung with the arm, never inverted; the flame starts at the crack.
 
-### 8. Spill the Well (`el_spill_the_well`)
+### 7. Spill the Well (`el_spill_the_well`)
 - **Who:** Elementalist, Accumulator. Starting-deck card.
 - **Card:** Cost 1. Deal 2 per stack of your attuned course on the target, at most 12. Remove half of it. Upgraded: at most 16.
 - **Course:** attuned. Water by default, plus the course variants every attuned card has (`<id>_fire`, `_frost`, `_lightning`, `_toxin`, `_void`, `_water`).
@@ -78,7 +70,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 
 ## New Bloodletter reward cards
 
-### 9. Opened Seam (`du_opened_seam`)
+### 8. Opened Seam (`du_opened_seam`)
 - **Who:** Duelist, Bloodletter. Common reward card.
 - **Card:** Cost 1. Apply 2 Bleed. If the target is Marked, apply 3 more. Upgraded: apply 3 Bleed, then 3 more if Marked.
 - **Course:** physical (no damage, so by the kit's type rule; tell Claude if the rule gives something odd).
@@ -86,7 +78,7 @@ For the art chat. Ten cards need their own art: three already in the game that b
 - **Not like:** Lancet, Open the Vein and Thorn (a lancet's tip touches a foe's wrist; a bead of red). The chalk line is what tells this card: the cut follows a mark that was there first.
 - **Logic:** the blade's edge travels along the chalk line; blood starts at the cut and runs down under gravity.
 
-### 10. Telltale (`du_telltale`)
+### 9. Telltale (`du_telltale`)
 - **Who:** Duelist, Bloodletter. Uncommon reward card.
 - **Card:** Cost 1. Mark the target. This round, every hit on it applies 1 Bleed. Upgraded: the Mark lasts 2 rounds.
 - **Course:** physical (no damage; type rule as above).
@@ -96,4 +88,4 @@ For the art chat. Ten cards need their own art: three already in the game that b
 
 ## After the art arrives (code side, Claude)
 - Point `weld_burn`, `or_hold_the_hour` and `black_crape` at their own art keys and replace their "Shares the ... art" notes with the picture lines above.
-- Add the five new starting-deck cards and the two reward cards with these ids and art keys when the path rework is built.
+- Point each new card's `art` key at its own picture (they borrow Mercy Stroke, Tempering, Chaser, Black Cauldron, Lancet and Sighting Cut until then), and replace their "Shares the ... art" notes.

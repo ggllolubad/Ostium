@@ -312,8 +312,8 @@ func _effect_list(u: Dictionary) -> Array:
 			var nm: String = Data.ELEMENT_STATUS[e]
 			out.append(["e_" + e, nm, u.elements[e], "%s %d (%s)\n%s\nSits Stable: a Volatile course landing on it sets off a Conjunction." % [nm, u.elements[e], e.capitalize(), Data.KEYWORDS.get(nm, "")], Data.ELEMENT_COLOR[e]])
 	var st: Dictionary = u.st
-	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify", "twice"]
-	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown", "twice"]:
+	const FLAGS := ["stun", "taunt", "freeze", "neuro", "silence", "lockdown", "anchor", "fortify", "twice", "telltale"]
+	for k in ["bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "thorns", "dodge", "regen", "hex", "doom", "taunt", "fortify", "anchor", "freeze", "neuro", "silence", "blight", "lockdown", "twice", "telltale"]:
 		if st.get(k, 0) > 0:
 			var nm: String = {"neuro": "Neurotoxin", "freeze": "Frozen", "silence": "Drowned", "anchor": "Anchored", "twice": "Laid Open"}.get(k, k.capitalize())
 			var col: Color = {"hex": Color("6d5a8a"), "doom": Color("4a3a5a"), "bleed": Color("9c3d2b"), "regen": Color("62804f"), "thorns": Color("6f5036")}.get(k, UiStyle.INK)
@@ -371,6 +371,8 @@ func _status_tip(k: String, nm: String, u: Dictionary) -> String:
 			return "Anchored\n" + String(Data.KEYWORDS.get("Anchor", ""))
 		"twice":
 			return "Laid Open\n" + String(Data.KEYWORDS.get("Laid Open", ""))
+		"telltale":
+			return "Telltale\n" + String(Data.KEYWORDS.get("Telltale", ""))
 	var head: String = nm + ("" if n <= 1 and k in ["stun", "taunt", "fortify"] else " %d" % n)
 	return head + ("\n" + String(Data.KEYWORDS[nm]) if Data.KEYWORDS.has(nm) else "")
 
