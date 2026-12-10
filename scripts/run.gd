@@ -280,6 +280,7 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		h.deck = StarterDecks.cards_for(h) + carried   # the standard starter, or the path deck the hero brings (2026-12-08)
 		h.run_deck_path = Paths.deck_path(h)   # the path of the deck it brings this descent ("" for the standard)
 		h.hp = max_hp(h)
+		h.gear_start = h.gear.duplicate(true)   # what a company that turns back still has (see abandon)
 		r.heroes.append(h)
 		if String(h.get("subclass", "")) != "" and int(h.level) >= 4:
 			path_taken(h)
@@ -1299,18 +1300,96 @@ static func hidden_cache() -> String:
 ## A descent saved and left can be given up from the church (Cole, 2026-12-08): the company turns back. It ends as a
 ## loss, every hero who went comes home with extra stress, and the descent pays only a share of its Ostia
 ## (data/abbey.json "abandon"). Loads the saved descent first; false if there is none.
-static func abandon() -> bool:
+## Turning back always costs more than finishing (Cole, 2026-12-10; before this it cost 20 stress and half the Ostia and
+## kept everything else, so leaving a lost fight beat losing it). Between rooms: the stress, half the descent's Ostia,
+## half the gold's worth, no vow pay, and of everything found below only one thing of the player's choice comes home
+## (`keep`, an index into finds(); -1 for nothing). In a fight it is a rout: the foes' shown intents land first, heroes
+## left at Death's Door come home Shattered, the stress is higher and nothing found comes home. Experience stays.
+static func abandon(keep := -1) -> bool:
 	if r.is_empty() and not load_run():
 		return false
 	var ab: Dictionary = Abbey.A.get("abandon", {})
+	var rout := in_fight()
+	var found := finds()
+	var kept: Dictionary = found[keep] if not rout and keep >= 0 and keep < found.size() else {}
+	if rout:
+		_rout(saved_fight().s)
 	r.erase("fight")
 	r.outcome = "abandoned"
+	r.rout = rout
 	for h in r.heroes:
+		if h.has("gear_start"):
+			h.gear = h.gear_start.duplicate(true)   # the kit they set out in; what they put on below is a find
+			h.hp = min(int(h.hp), max_hp(h))
 		if not h.get("dead", false):
-			h.stress = min(200, int(h.stress) + int(ab.get("stress", 20)))
-	say("The company turns back before the descent is done.")
+			h.stress = min(200, int(h.stress) + int(ab.get("rout_stress", 35) if rout else ab.get("stress", 20)))
+	r.stash = [kept.item] if String(kept.get("kind", "")) == "gear" else []
+	r.runes = [kept.id] if String(kept.get("kind", "")) == "rune" else []
+	r.relics = r.get("relics", []).filter(func(id): return meta.get("carried", []).has(id) or (String(kept.get("kind", "")) == "relic" and id == kept.id))
+	say("The company breaks and runs from the fight." if rout else "The company turns back before the descent is done.")
+	if not kept.is_empty():
+		say("It brings home %s and leaves the rest." % String(kept.name))
 	save()
 	return true
+
+## True while the saved descent stands in a fight: turning back now is a rout.
+static func in_fight() -> bool:
+	return not r.is_empty() and not saved_fight().is_empty()
+
+## What the company found below and would carry home: gear in the pack, loose runes, and relics it did not carry
+## down. A hero's own starting piece taken off below and lying in the pack is theirs, not a find. Each entry:
+## {kind: gear | rune | relic, name, item | id}.
+static func finds() -> Array:
+	var out := []
+	if r.is_empty():
+		return out
+	var mine := []
+	for h in r.get("heroes", []):
+		if not h.has("gear_start"):
+			continue
+		for slot in SLOTS:
+			var a: Dictionary = h.gear_start[slot]
+			if not a.is_empty() and _gear_key(a) != _gear_key(h.gear[slot]):
+				mine.append(_gear_key(a))
+	for it in r.get("stash", []):
+		var k := _gear_key(it)
+		if mine.has(k):
+			mine.erase(k)
+			continue
+		out.append({"kind": "gear", "item": it, "name": Abbey.item_name(it)})
+	for rn in r.get("runes", []):
+		out.append({"kind": "rune", "id": rn, "name": String(C.runes[rn].name)})
+	for id in r.get("relics", []):
+		if not meta.get("carried", []).has(id):
+			out.append({"kind": "relic", "id": id, "name": String(C.relics[id].name)})
+	return out
+
+static func _gear_key(it: Dictionary) -> String:
+	return "" if it.is_empty() else "%s:%d" % [String(it.id), int(it.get("temper", 0))]
+
+## The rout: the foes strike as the company flees (every intent they were showing resolves), then the fight's wounds
+## and stress go back onto the heroes. One who falls is dead; one left at Death's Door is carried home Shattered.
+static func _rout(s: Dictionary) -> void:
+	if String(s.get("outcome", "")) == "":
+		for id in s.get("enemy_queue", []).duplicate():
+			Combat.resolve_enemy_action(s, id)
+	var alive := {}
+	for ch in s.get("heroes", []):
+		alive[int(ch.get("run_index", -1))] = ch
+	for i in r.heroes.size():
+		var h: Dictionary = r.heroes[i]
+		if h.get("dead", false):
+			continue
+		if not alive.has(i):
+			h.dead = true
+			say("%s fell as the company fled." % h.name)
+			continue
+		var ch: Dictionary = alive[i]
+		h.hp = max(1, int(ch.hp))
+		h.stress = int(ch.stress)
+		if ch.get("deaths_door", false):
+			h.routed = true
+			say("%s was carried out from Death's Door." % h.name)
 
 ## True while a descent of your own is saved and not finished: the company is still below, so the abbey keeps its
 ## hands off them (no changing the company, healing, re-arming or recruiting) until it is finished or given up.
@@ -1366,7 +1445,8 @@ static func end_run() -> int:
 		st["best_vows_clear"] = max(int(st.get("best_vows_clear", 0)), r.get("asc", []).size())
 		meta.stats = st
 	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
-	o = int(round(o * vow_mult("ostia")))
+	if r.outcome != "abandoned":
+		o = int(round(o * vow_mult("ostia")))   # no vow is honoured on a descent given up (2026-12-10)
 	if r.outcome == "abandoned":
 		o = int(round(o * float(Abbey.A.get("abandon", {}).get("ostia_mult", 0.5))))
 	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn

@@ -25,7 +25,7 @@
   "recruits": {"count": 3, "price": [24, 46], "veteran_chance": 0.25},
   "rest_stress": 12,
   "shattered_runs": 2,
-  "abandon": {"_doc": "A descent given up from the church while it is saved (Cole, 2026-12-08): every hero who went comes home with this much more stress, and the descent pays this share of its Ostia.", "stress": 20, "ostia_mult": 0.5},
+  "abandon": {"_doc": "A descent given up from the church while it is saved (Cole, 2026-12-08; costs raised 2026-12-10 so that turning back always costs more than finishing). Between rooms: every hero who went comes home with `stress` more stress, the descent pays `ostia_mult` of its Ostia and its gold is melted at `gold_mult` of the usual rate, no vow pays, and one find of the player's choice comes home. In a fight it is a rout: the foes' shown intents land first, the stress is `rout_stress`, heroes left at Death's Door are Shattered for `rout_shattered` descents, and no find comes home.", "stress": 20, "ostia_mult": 0.5, "gold_mult": 0.5, "rout_stress": 35, "rout_shattered": 1},
   "gold_rate": 10,
   "infirmarium": {
     "treat": {"name": "Set and stitch", "price": 20, "text": "Treat one injury."},

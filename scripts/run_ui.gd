@@ -553,7 +553,7 @@ func show_hub() -> void:
 	var row := []
 	if underway:
 		_go("Continue the descent", Vector2(1010, 736), Vector2(480, 76), _continue_run)
-		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, and the descent pays only half its Ostia."])
+		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
 	else:
 		_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
 	if road_open and not underway:
@@ -1249,32 +1249,59 @@ func _continue_run() -> void:
 ## Giving up a saved descent (Cole, 2026-12-08): asked once, with the cost spelt out, then the homecoming as a loss.
 func _abandon_ask() -> void:
 	var ab: Dictionary = Abbey.A.get("abandon", {})
+	# the saved descent is read to say what turning back costs: a rout if it stands in a fight, and what it has found
+	var loaded_here: bool = Run.r.is_empty()
+	if loaded_here and not Run.load_run():
+		_toast("The save could not be read.")
+		return
+	var rout := Run.in_fight()
+	var found: Array = [] if rout else Run.finds()
+	var keep := [0 if not found.is_empty() else -1]   # which find comes home (boxed, so the buttons below share it)
 	var dim := ColorRect.new()
 	dim.color = UiStyle.DIM
 	dim.size = Vector2(1600, 1000)
 	Stage.bleed(dim)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	screen.add_child(dim)
-	var p := _panel(Vector2(400, 300), Vector2(800, 380))
+	var p := _panel(Vector2(360, 250), Vector2(880, 500))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var parts: Array = [dim, p]
-	var t := _lbl("Abandon the descent?", Vector2(440, 330), Vector2(720, 50), 34, UiStyle.font_bl, UiStyle.RED_D)
+	var t := _lbl("Break and run?" if rout else "Abandon the descent?", Vector2(400, 280), Vector2(800, 50), 34, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	parts.append(t)
-	parts.append(_rich("[center]The company turns back and climbs home. The descent ends as a loss: nothing more is won below, every hero who went comes home with %d more stress, and the order pays only %d%% of the Ostia it would have paid. Those who fell stay fallen.[/center]" % [int(ab.get("stress", 20)), int(round(float(ab.get("ostia_mult", 0.5)) * 100))],
-		Vector2(450, 396), Vector2(700, 150), 19))
+	var pct := int(round(float(ab.get("ostia_mult", 0.5)) * 100))
+	var body := ""
+	if rout:
+		body = "The company is in a fight, and leaving it is a rout. The foes strike as it flees: every blow they are about to deal lands first. Any hero left at Death's Door comes home Shattered, and one who falls stays fallen. Every hero who lives comes home with %d more stress, and everything found below is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them." % [int(ab.get("rout_stress", 35)), pct]
+	else:
+		body = "The company turns back and climbs home. The descent ends as a loss: nothing more is won below, and every hero who went comes home with %d more stress. Of everything found below, one thing comes home and the rest is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them, and those who fell stay fallen." % [int(ab.get("stress", 20)), pct]
+	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 19))
 	var close := func():
 		for n in parts:
 			if is_instance_valid(n):
 				n.queue_free()
+	if not found.is_empty():
+		# one find comes home: the button names it, and each press moves on to the next
+		var kb := _btn("", Vector2(450, 580), Vector2(700, 48), func(): pass, null, "The one thing the company carries home. Press to choose another.")
+		var name_it := func():
+			kb.text = "Bring home: %s  (%d of %d)" % [String(found[keep[0]].name), keep[0] + 1, found.size()]
+		name_it.call()
+		kb.pressed.connect(func():
+			keep[0] = (keep[0] + 1) % found.size()
+			name_it.call())
+		parts.append(kb)
 	var turn := func():
 		close.call()
-		if Run.abandon():
+		if Run.abandon(keep[0]):
 			show_end()
 		else:
 			_toast("The save could not be read.")
-	parts.append(_btn("Turn back", Vector2(450, 580), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
-	parts.append(_btn("Keep the descent", Vector2(810, 580), Vector2(340, 60), close, null, "Leave it saved, to continue later."))
+	var keep_on := func():
+		close.call()
+		if loaded_here:
+			Run.r = {}   # the descent stays saved and unread, as it was before this sheet opened
+	parts.append(_btn("Break and run" if rout else "Turn back", Vector2(450, 660), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
+	parts.append(_btn("Keep the descent", Vector2(810, 660), Vector2(340, 60), keep_on, null, "Leave it saved, to continue later."))
 
 ## Where a saved descent picks up: the room being resolved, or the map.
 func resume_screen() -> void:
