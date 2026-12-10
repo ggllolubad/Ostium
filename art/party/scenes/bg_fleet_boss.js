@@ -132,9 +132,8 @@ layer('fore');
   raw(BL.icicles([26, 2], [58, 130], 5, { max: 30, col: RIME }));
   { const a = [50, 150], b = [-10, 110]; raw(line([a, b], 6, INK) + line([a, b], 3.6, '#4a4844') + fillP([[b[0], b[1] - 5], [b[0] + 22, b[1] - 12], [b[0] + 4, b[1] + 6]], '#5a6068') + inkP([[b[0], b[1] - 5], [b[0] + 22, b[1] - 12], [b[0] + 4, b[1] + 6]], 1.2));
     raw(line([a, [66, 260], [40, 380], [80, H + 6]], 3.6, INK) + line([a, [66, 260], [40, 380], [80, H + 6]], 2, '#7a8694')); }
-  // the stage's foot: heaved plates banked against the boss's ice at its left and along the bottom, so the boss's own ice
-  // grows out of the room's (the boss is mostly beneath the ice)
-  raw(plates([[985, H + 6], [990, 420], [1000, 340], [1004, 280]], 12, { size: [26, 62], cols: ['#eef4f8', '#8a9cac', '#2a3440'], rime: SNOW, Z: 6, ink: 1.2 }));
+  // the stage's foot: heaved plates banked along the bottom, so the boss's own ice grows out of the room's. (The stack
+  // that stood at the boss's left went 2026-12-09, Cole: it covered the Leviathan's open jaw.)
   raw(plates([[960, H + 2], [1200, H], [1490, H + 2]], 16, { size: [30, 58], cols: ['#e4ecf0', '#8a9cac', '#2a3440'], rime: SNOW, Z: 5, ink: 1.2 }));
   // bottom right: broken plates at the stage's foot, low, so the boss's own ice reads in front of them
   raw(wedges([[W - 220, H + 10], [W - 120, H + 6], [W + 20, H + 8]], 8, { size: [14, 36], cols: ['#8a9aaa', '#3e4a58', '#161c24'], rime: SNOW, Z: 3.6 }));
