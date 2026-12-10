@@ -42,6 +42,15 @@ The target is Slay the Spire: a short, concrete name that says what the card doe
 - Check picks.json just before naming. The art agent changes objects, and a name should follow the current object.
 - renames.csv has a picture column: the object the name points to, for the art agent.
 
+### Lessons from round 3 (renames_round3.csv, 2026-12-09)
+
+- An object name has to pass rule 3 as well as rule 2. Naming whatever the art shows is not enough when the object says the wrong thing: Shield gave no Block, Breastplate took the foe's Block, Stained Bandage healed nothing, a Watering Can poured fire, a Sea Anchor spread bleeding. Pick an object that hints at the effect (Pack Ice, Divining Rod, Razor Shield, Midnight Oil), or name the act (Find the Gap, Late Blow), or redraw.
+- Two cards with the same object read as one card even across callings: Cauldron and Black Cauldron, Plumb and Plummet, Shatter and Shatterguard. Check the art as well as the name.
+- Several containers in one mechanic blur together (Blood Cup, Bleeding Bowl, Bleeding Basin, Blood Pail, Cupping Glass). Keep one or two vessels and give the rest action names.
+- New cards must follow these rules too: the December legendaries had broken rule 5 in five callings, and Blood for Blood is a Slay the Spire name.
+- The card face shows at most 20 characters of a name in full; The Whole Conjunction (21) and Something Leans Closer (22) were cut off.
+- `tools/content/check_data.py` now fails on a name over 20 characters, a name used twice (Temporary tokens excepted), a "The ..." name below rare, and more than two "The ..." names in a calling. Rules 4, 6 and 11 still need a person.
+
 ## Vocabulary per calling
 
 For future cards. Words already taken are marked *(used)*.

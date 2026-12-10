@@ -1,0 +1,48 @@
+id,was,now,why,art
+ve_whole_conjunction,The Whole Conjunction,Orrery,cut off on the card face; Conjunction clashed with Grand Conjunction; the art is an orrery,keep
+w_sky_something_leans_closer,Something Leans Closer,Watching Eye,cut off on the card face; pronoun phrase; the art is a watching eye charm,keep
+el_twin_sigil,Shield,Twin Glyphs,Shield promised Block it does not give; Sigil is taken by Ward Sigil; the art is two lettered stones,keep
+or_unmaking,Breastplate,Unmaking,Breastplate read as defence; the card takes the foe's Block and hits,keep
+bw_glacier_wall,Ice Shard,Pack Ice,Ice Shard read as an attack; the card is a wall of Block,keep
+bw_scourged_back,Stained Bandage,Lash Scars,a bandage read as healing; the card turns Scars into Thorns,new art (art-renames-03.md)
+bw_bound_with_rope,Grapnel,Bound Fast,Grapnel read as a pull; the card heals and holds,keep
+du_turn_the_parry,Round Shield,Razor Shield,a plain shield said nothing of bleeding; Parry is taken,keep
+du_red_tide,Sea Anchor,Red Tide,an anchor said nothing of bleeding that spreads,new art (art-renames-03.md)
+bw_grit_your_teeth,Iron Gauntlet,Clenched Gauntlet,a plain gauntlet said nothing of stress; Grit Your Teeth is a pronoun phrase,keep
+or_late_blow,Smith's Hammer,Late Blow,a smith's hammer said nothing of Delay,keep
+du_find_the_gap,Rapier,Find the Gap,Rapier read as an attack; the card deals no damage,keep
+or_fulfil_the_omen,Swift,Shrike,Swift reads as an adjective; the shrike kills,keep
+or_cassandra,Antlers,Divining Rod,antlers fit nothing; the art is a forked divining rod,keep
+al_ripen,Pomegranate,Overripe,pomegranate said nothing of doubling,keep
+bw_the_door_does_not_fall,Lion Knocker,Last Door,a knocker said nothing of the last stand; no third The name in the Bulwark,keep
+el_lay_the_ground,Watering Can,Ground Coat,a watering can that pours fire,new art (art-renames-03.md)
+el_rime_and_brine,Sprinkler,Rime and Brine,Sprinkler reads as modern,keep
+or_borrowed_time,Night Lamp,Midnight Oil,a lamp said nothing of the trade; Borrowed Time is a Slay the Spire name,keep
+or_wring_the_bird,Sacrifice,Blood Feather,Sacrifice was generic; the art is a feather,keep
+mirror_skin,Cowl,Mirrored Cowl,Cowl said nothing of mirrors,keep
+du_drain_the_bowl,Bleeding Bowl,Drain the Bowl,five bleed cards named after containers,keep
+du_full_letting,Bleeding Basin,Full Letting,five bleed cards named after containers,keep
+du_haemorrhage,Blood Pail,Haemorrhage,five bleed cards named after containers,keep
+el_steep,Black Cauldron,Dye Vat,"Black Cauldron beside the Alchemist's Cauldron, with the same art",new art (art-renames-03.md)
+bw_shatter_the_line,Shatter,Shatter the Line,"Shatter beside Shatterguard, with the same art",new art (art-renames-03.md)
+ve_lend_weight,Plummet,Sinker,"Plummet beside Plumb, both plumb bobs",new art (art-renames-03.md)
+or_stopped_sand,Stilled Pendulum,Stilled Shadow,Stilled Pendulum beside Pendulum; the art is a sundial,keep
+or_knucklebone_charm,Knucklebone Charm,Omen Stone,Knucklebone Charm beside Knucklebones,keep
+or_the_last_hour,Snuffer,Last Light,"Snuffer beside Snuff Out; Hour is the Oracle's signature word, already used three times",keep
+bloodletting,Bloodletting,Blood Pact,"a Slay the Spire name, and the Duelist's Bloodletter path",keep
+el_nervous_hands,Guttering Candles,Guttering Candle,the art shows one candle,keep
+al_plague_pyre,The Plague Pyre,Plague Pyre,more than two The names in the calling,keep
+bw_the_anvil,The Anvil,Anvil,more than two The names in the calling,keep
+bw_rime_briar,The Rime Briar,Rime Briar,more than two The names in the calling,keep
+el_painted_sky,The Painted Sky,Painted Sky,more than two The names in the calling,keep
+charnel_house,The Charnel House,Charnel House,more than two The names in the calling,keep
+hags_bargain,The Hag's Bargain,Hag's Bargain,more than two The names in the calling,keep
+briar_mirror,The Briar Mirror,Witch's Briar,more than two The names; Mirror is taken by Hall of Mirrors,keep
+knell_glass,Knell Glass,Obsidian,"Glass is taken by Looking Glass, Mirror by Hall of Mirrors; the art is a dark round mirror",keep
+or_hollow_hour,The Hollow Hour,Hollow Sand,more than two The names; Hour already used three times,keep
+or_watch_fire,The Watch-Fire,Watch-Fire,more than two The names in the calling,keep
+or_measured_thread,The Measured Thread,Fate's Skein,more than two The names; Thread is taken by Severed Thread,keep
+ve_common_table,The Common Table,Common Table,more than two The names in the calling,keep
+ve_unbroken_circle,The Unbroken Circle,Unbroken Circle,more than two The names in the calling,keep
+bw_hoarfrost_barbs,Hoarfrost Barbs,Barbed Pavise,Barbs is taken by Welded Barbs; the art is a spiked pavise,keep
+du_blood_for_blood,Blood for Blood,Turned Edge,a Slay the Spire name; the art is a blade turned on the foe's own swing,keep

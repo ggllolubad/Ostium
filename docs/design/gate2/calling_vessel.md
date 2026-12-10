@@ -51,7 +51,7 @@ The 14 cards named in `hero_vessel.md` become the starter and signature cards. T
 | Mantle | Rare (Hearth) | This round, every course a foe lays on another hero lands on you instead. |
 | The Weighing | Rare (Whole) | Even out your held stacks, then deal damage for each different course you hold, doubled if you hold all six. |
 | Keep Her Quiet | Path (Whole) | Spend all held Void: the target's next action is only a basic blow and lays no courses. |
-| The Whole Conjunction | Legendary (Whole) | If you hold all six, pour them into one foe: every course pair goes off as its Conjunction. |
+| Orrery (was The Whole Conjunction) | Legendary (Whole) | If you hold all six, pour them into one foe: every course pair goes off as its Conjunction. |
 
 ### The three paths
 

@@ -5206,7 +5206,7 @@
   },
   "card.al_ripen": {
    "bus": "SFX",
-   "desc": "card: Pomegranate",
+   "desc": "card: Overripe",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -5656,7 +5656,7 @@
   },
   "card.bw_grit_your_teeth": {
    "bus": "SFX",
-   "desc": "card: Iron Gauntlet",
+   "desc": "card: Clenched Gauntlet",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6046,7 +6046,7 @@
   },
   "card.bw_glacier_wall": {
    "bus": "SFX",
-   "desc": "card: Ice Shard",
+   "desc": "card: Pack Ice",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6451,7 +6451,7 @@
   },
   "card.bw_bound_with_rope": {
    "bus": "SFX",
-   "desc": "card: Grapnel",
+   "desc": "card: Bound Fast",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6541,7 +6541,7 @@
   },
   "card.bw_shatter_the_line": {
    "bus": "SFX",
-   "desc": "card: Shatter",
+   "desc": "card: Shatter the Line",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6646,7 +6646,7 @@
   },
   "card.bw_scourged_back": {
    "bus": "SFX",
-   "desc": "card: Stained Bandage",
+   "desc": "card: Lash Scars",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6691,7 +6691,7 @@
   },
   "card.bw_the_door_does_not_fall": {
    "bus": "SFX",
-   "desc": "card: Lion Knocker",
+   "desc": "card: Last Door",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -6781,7 +6781,7 @@
   },
   "card.du_find_the_gap": {
    "bus": "SFX",
-   "desc": "card: Rapier",
+   "desc": "card: Find the Gap",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -7426,7 +7426,7 @@
   },
   "card.du_drain_the_bowl": {
    "bus": "SFX",
-   "desc": "card: Bleeding Bowl",
+   "desc": "card: Drain the Bowl",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -7441,7 +7441,7 @@
   },
   "card.du_haemorrhage": {
    "bus": "SFX",
-   "desc": "card: Blood Pail",
+   "desc": "card: Haemorrhage",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -7996,7 +7996,7 @@
   },
   "card.du_turn_the_parry": {
    "bus": "SFX",
-   "desc": "card: Round Shield",
+   "desc": "card: Razor Shield",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8011,7 +8011,7 @@
   },
   "card.du_full_letting": {
    "bus": "SFX",
-   "desc": "card: Bleeding Basin",
+   "desc": "card: Full Letting",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8086,7 +8086,7 @@
   },
   "card.du_red_tide": {
    "bus": "SFX",
-   "desc": "card: Sea Anchor",
+   "desc": "card: Red Tide",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8251,7 +8251,7 @@
   },
   "card.el_lay_the_ground": {
    "bus": "SFX",
-   "desc": "card: Watering Can",
+   "desc": "card: Ground Coat",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8281,7 +8281,7 @@
   },
   "card.el_steep": {
    "bus": "SFX",
-   "desc": "card: Black Cauldron",
+   "desc": "card: Dye Vat",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8341,7 +8341,7 @@
   },
   "card.el_twin_sigil": {
    "bus": "SFX",
-   "desc": "card: Shield",
+   "desc": "card: Twin Glyphs",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -8851,7 +8851,7 @@
   },
   "card.el_rime_and_brine": {
    "bus": "SFX",
-   "desc": "card: Sprinkler",
+   "desc": "card: Rime and Brine",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -9226,7 +9226,7 @@
   },
   "card.el_nervous_hands": {
    "bus": "SFX",
-   "desc": "card: Guttering Candles",
+   "desc": "card: Guttering Candle",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -9466,7 +9466,7 @@
   },
   "card.bloodletting": {
    "bus": "SFX",
-   "desc": "card: Bloodletting",
+   "desc": "card: Blood Pact",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -10606,7 +10606,7 @@
   },
   "card.mirror_skin": {
    "bus": "SFX",
-   "desc": "card: Cowl",
+   "desc": "card: Mirrored Cowl",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -10966,7 +10966,7 @@
   },
   "card.or_late_blow": {
    "bus": "SFX",
-   "desc": "card: Smith's Hammer",
+   "desc": "card: Late Blow",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -10996,7 +10996,7 @@
   },
   "card.or_stopped_sand": {
    "bus": "SFX",
-   "desc": "card: Stilled Pendulum",
+   "desc": "card: Stilled Shadow",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11251,7 +11251,7 @@
   },
   "card.or_unmaking": {
    "bus": "SFX",
-   "desc": "card: Breastplate",
+   "desc": "card: Unmaking",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11311,7 +11311,7 @@
   },
   "card.or_borrowed_time": {
    "bus": "SFX",
-   "desc": "card: Night Lamp",
+   "desc": "card: Midnight Oil",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11356,7 +11356,7 @@
   },
   "card.or_fulfil_the_omen": {
    "bus": "SFX",
-   "desc": "card: Swift",
+   "desc": "card: Shrike",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11866,7 +11866,7 @@
   },
   "card.or_wring_the_bird": {
    "bus": "SFX",
-   "desc": "card: Sacrifice",
+   "desc": "card: Blood Feather",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11896,7 +11896,7 @@
   },
   "card.or_knucklebone_charm": {
    "bus": "SFX",
-   "desc": "card: Knucklebone Charm",
+   "desc": "card: Omen Stone",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -12031,7 +12031,7 @@
   },
   "card.or_the_last_hour": {
    "bus": "SFX",
-   "desc": "card: Snuffer",
+   "desc": "card: Last Light",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -12061,7 +12061,7 @@
   },
   "card.or_cassandra": {
    "bus": "SFX",
-   "desc": "card: Antlers",
+   "desc": "card: Divining Rod",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -13126,7 +13126,7 @@
   },
   "card.ve_lend_weight": {
    "bus": "SFX",
-   "desc": "card: Plummet",
+   "desc": "card: Sinker",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -13426,7 +13426,7 @@
   },
   "card.ve_whole_conjunction": {
    "bus": "SFX",
-   "desc": "card: The Whole Conjunction",
+   "desc": "card: Orrery",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -14416,7 +14416,7 @@
   },
   "card.w_sky_something_leans_closer": {
    "bus": "SFX",
-   "desc": "card: Something Leans Closer",
+   "desc": "card: Watching Eye",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,

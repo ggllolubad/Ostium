@@ -6366,7 +6366,7 @@
 "arch": "plaguewright"
 },
 "al_ripen": {
-"name": "Pomegranate",
+"name": "Overripe",
 "cost": 1,
 "rarity": "X",
 "target": "enemy",
@@ -7915,7 +7915,7 @@
 "arch": "last_bastion"
 },
 "bw_grit_your_teeth": {
-"name": "Iron Gauntlet",
+"name": "Clenched Gauntlet",
 "cost": 1,
 "rarity": "C",
 "target": "self",
@@ -9236,7 +9236,7 @@
 "arch": "ironwarden"
 },
 "bw_glacier_wall": {
-"name": "Ice Shard",
+"name": "Pack Ice",
 "cost": 2,
 "rarity": "U",
 "target": "self",
@@ -10726,7 +10726,7 @@
 "arch": "last_bastion"
 },
 "bw_bound_with_rope": {
-"name": "Grapnel",
+"name": "Bound Fast",
 "cost": 1,
 "rarity": "C",
 "target": "self",
@@ -11051,7 +11051,7 @@
 "arch": "ironwarden+elementalist_water"
 },
 "bw_shatter_the_line": {
-"name": "Shatter",
+"name": "Shatter the Line",
 "cost": 2,
 "rarity": "X",
 "target": "all_enemies",
@@ -11443,7 +11443,7 @@
 "arch": "thornguard"
 },
 "bw_scourged_back": {
-"name": "Stained Bandage",
+"name": "Lash Scars",
 "cost": 1,
 "rarity": "X",
 "target": "self",
@@ -11581,7 +11581,7 @@
 "arch": "thornguard"
 },
 "bw_the_door_does_not_fall": {
-"name": "Lion Knocker",
+"name": "Last Door",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -11995,7 +11995,7 @@
 }
 },
 "du_find_the_gap": {
-"name": "Rapier",
+"name": "Find the Gap",
 "cost": 1,
 "rarity": "K",
 "target": "enemy",
@@ -14234,7 +14234,7 @@
 "arch": "executioner+bloodletter"
 },
 "du_drain_the_bowl": {
-"name": "Bleeding Bowl",
+"name": "Drain the Bowl",
 "cost": 2,
 "rarity": "U",
 "target": "enemy",
@@ -14298,7 +14298,7 @@
 "arch": "bloodletter"
 },
 "du_haemorrhage": {
-"name": "Blood Pail",
+"name": "Haemorrhage",
 "cost": 1,
 "rarity": "U",
 "target": "enemy",
@@ -16321,7 +16321,7 @@
 "arch": "bloodletter"
 },
 "du_turn_the_parry": {
-"name": "Round Shield",
+"name": "Razor Shield",
 "cost": 1,
 "rarity": "X",
 "target": "enemy",
@@ -16376,7 +16376,7 @@
 "arch": "bloodletter+core"
 },
 "du_full_letting": {
-"name": "Bleeding Basin",
+"name": "Full Letting",
 "cost": 2,
 "rarity": "X",
 "target": "enemy",
@@ -16704,7 +16704,7 @@
 }
 },
 "du_red_tide": {
-"name": "Sea Anchor",
+"name": "Red Tide",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -17306,7 +17306,7 @@
 "arch": "core"
 },
 "el_lay_the_ground": {
-"name": "Watering Can",
+"name": "Ground Coat",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -17409,7 +17409,7 @@
 "arch": "accumulator"
 },
 "el_steep": {
-"name": "Black Cauldron",
+"name": "Dye Vat",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -17614,7 +17614,7 @@
 }
 },
 "el_twin_sigil": {
-"name": "Shield",
+"name": "Twin Glyphs",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -19360,7 +19360,7 @@
 "arch": "core+foe_armor"
 },
 "el_rime_and_brine": {
-"name": "Sprinkler",
+"name": "Rime and Brine",
 "cost": 1,
 "rarity": "U",
 "target": "enemy",
@@ -20740,7 +20740,7 @@
 "arch": "catalyst"
 },
 "el_nervous_hands": {
-"name": "Guttering Candles",
+"name": "Guttering Candle",
 "cost": 0,
 "rarity": "X",
 "target": "self",
@@ -21660,7 +21660,7 @@
 "arch": "core"
 },
 "bloodletting": {
-"name": "Bloodletting",
+"name": "Blood Pact",
 "cost": 1,
 "rarity": "K",
 "target": "enemy",
@@ -25785,7 +25785,7 @@
 "arch": "doomsayer"
 },
 "mirror_skin": {
-"name": "Cowl",
+"name": "Mirrored Cowl",
 "cost": 2,
 "rarity": "X",
 "target": "all_allies",
@@ -27103,7 +27103,7 @@
 "arch": "chronomancer"
 },
 "or_late_blow": {
-"name": "Smith's Hammer",
+"name": "Late Blow",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -27197,7 +27197,7 @@
 "arch": "chronomancer+duelist_momentum"
 },
 "or_stopped_sand": {
-"name": "Stilled Pendulum",
+"name": "Stilled Shadow",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -28002,7 +28002,7 @@
 "arch": "core"
 },
 "or_unmaking": {
-"name": "Breastplate",
+"name": "Unmaking",
 "cost": 1,
 "rarity": "C",
 "target": "enemy",
@@ -28215,7 +28215,7 @@
 "arch": "chronomancer"
 },
 "or_borrowed_time": {
-"name": "Night Lamp",
+"name": "Midnight Oil",
 "cost": 0,
 "rarity": "U",
 "target": "self",
@@ -28359,7 +28359,7 @@
 "arch": "chronomancer+duelist_momentum"
 },
 "or_fulfil_the_omen": {
-"name": "Swift",
+"name": "Shrike",
 "cost": 2,
 "rarity": "U",
 "target": "enemy",
@@ -30198,7 +30198,7 @@
 "arch": "augur"
 },
 "or_wring_the_bird": {
-"name": "Sacrifice",
+"name": "Blood Feather",
 "cost": 0,
 "rarity": "X",
 "target": "self",
@@ -30305,7 +30305,7 @@
 "arch": "augur"
 },
 "or_knucklebone_charm": {
-"name": "Knucklebone Charm",
+"name": "Omen Stone",
 "cost": 1,
 "rarity": "X",
 "target": "ally",
@@ -30768,7 +30768,7 @@
 "arch": "fatebinder"
 },
 "or_the_last_hour": {
-"name": "Snuffer",
+"name": "Last Light",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -30898,7 +30898,7 @@
 }
 },
 "or_cassandra": {
-"name": "Antlers",
+"name": "Divining Rod",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -35018,7 +35018,7 @@
 "arch": "hearth+whole"
 },
 "ve_lend_weight": {
-"name": "Plummet",
+"name": "Sinker",
 "cost": 1,
 "rarity": "X",
 "target": "self",
@@ -36190,7 +36190,7 @@
 }
 },
 "ve_whole_conjunction": {
-"name": "The Whole Conjunction",
+"name": "Orrery",
 "cost": 2,
 "rarity": "L",
 "target": "enemy",
@@ -38490,7 +38490,7 @@
 "attr": "stable"
 }
 ],
-"text": "Libation it up: gain 1 Toxin. Exhaust. Until it is played it comes back with every reshuffle; removed at fight end.",
+"text": "Drink it down: gain 1 Toxin. Exhaust. Until it is played it comes back with every reshuffle; removed at fight end.",
 "cls": "world_mire",
 "use": [
 1,
@@ -39914,7 +39914,7 @@
 "world": "sky"
 },
 "w_sky_something_leans_closer": {
-"name": "Something Leans Closer",
+"name": "Watching Eye",
 "cost": 1,
 "rarity": "W",
 "target": "self",
@@ -40568,7 +40568,7 @@
 ]
 },
 "al_plague_pyre": {
-"name": "The Plague Pyre",
+"name": "Plague Pyre",
 "cost": 1,
 "rarity": "L",
 "target": "enemy",
@@ -40732,7 +40732,7 @@
 ]
 },
 "bw_the_anvil": {
-"name": "The Anvil",
+"name": "Anvil",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -40870,7 +40870,7 @@
 ]
 },
 "bw_rime_briar": {
-"name": "The Rime Briar",
+"name": "Rime Briar",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -40989,7 +40989,7 @@
 ]
 },
 "du_blood_for_blood": {
-"name": "Blood for Blood",
+"name": "Turned Edge",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41207,7 +41207,7 @@
 ]
 },
 "el_painted_sky": {
-"name": "The Painted Sky",
+"name": "Painted Sky",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41262,7 +41262,7 @@
 ]
 },
 "charnel_house": {
-"name": "The Charnel House",
+"name": "Charnel House",
 "cost": 1,
 "rarity": "L",
 "target": "enemy",
@@ -41350,7 +41350,7 @@
 ]
 },
 "hags_bargain": {
-"name": "The Hag's Bargain",
+"name": "Hag's Bargain",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41424,7 +41424,7 @@
 ]
 },
 "briar_mirror": {
-"name": "The Briar Mirror",
+"name": "Witch's Briar",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41500,7 +41500,7 @@
 ]
 },
 "or_hollow_hour": {
-"name": "The Hollow Hour",
+"name": "Hollow Sand",
 "cost": 1,
 "rarity": "L",
 "target": "all_enemies",
@@ -41573,7 +41573,7 @@
 ]
 },
 "or_watch_fire": {
-"name": "The Watch-Fire",
+"name": "Watch-Fire",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41638,7 +41638,7 @@
 ]
 },
 "or_measured_thread": {
-"name": "The Measured Thread",
+"name": "Fate's Skein",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41691,7 +41691,7 @@
 ]
 },
 "ve_common_table": {
-"name": "The Common Table",
+"name": "Common Table",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41809,7 +41809,7 @@
 }
 },
 "ve_unbroken_circle": {
-"name": "The Unbroken Circle",
+"name": "Unbroken Circle",
 "cost": 1,
 "rarity": "L",
 "target": "self",
@@ -41888,7 +41888,7 @@
 ]
 },
 "bw_hoarfrost_barbs": {
-"name": "Hoarfrost Barbs",
+"name": "Barbed Pavise",
 "cost": 1,
 "rarity": "U",
 "target": "self",
@@ -42071,7 +42071,7 @@
 ]
 },
 "knell_glass": {
-"name": "Knell Glass",
+"name": "Obsidian",
 "cost": 1,
 "rarity": "U",
 "target": "enemy",

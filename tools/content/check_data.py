@@ -124,6 +124,27 @@ def check_text(where, label, s, limit=None):
         err(where, f"{label} is {len(s)} characters (limit {limit})")
 
 
+# ------------------------------------------------------------------ card names
+# The hard rules of docs/design/names/NAMING.md that a script can check (2026-12-09).
+# 20 characters is the most the card face shows in full ("The Whole Conjunction", 21, was cut off).
+_seen = {}
+_the = {}
+CALLINGS_SEVEN = {"alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel"}  # world, neutral and affliction cards are outside the rule
+for cid, c in CARDS.items():
+    n = c.get("name", "")
+    check_text(cid, "name", n, 20)
+    if c.get("rarity") != "T":  # a Temporary token may share the name of the card it copies
+        if n.lower() in _seen:
+            err(cid, f"name '{n}' is also used by {_seen[n.lower()]}")
+        _seen[n.lower()] = cid
+    if n.startswith("The ") and c.get("cls") in CALLINGS_SEVEN:
+        _the.setdefault(c.get("cls"), []).append(n)
+        if c.get("rarity") not in ("R", "L"):
+            err(cid, f"'{n}': only rares and legendaries may be named 'The ...'")
+for cls, ns in _the.items():
+    if len(ns) > 2:
+        err(cls, f"{len(ns)} 'The ...' names, at most 2 per calling: {ns}")
+
 # ------------------------------------------------------------------ cards
 for cid, c in CARDS.items():
     if c.get("rarity") not in RAR:
