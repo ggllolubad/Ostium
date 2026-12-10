@@ -666,8 +666,7 @@ function magmaHound() {
   for (let i = 0; i < 5; i++) { const q = HF(jR([[-4 + i * 20, 60 + (i % 2) * 3]]))[0]; f.stroke([q, add(q, [2, 10]), add(q, [-1, 18])], 4, mix(P.ice, '#2e2a2c', 0.62)); } // the wiry beard, frozen stiff
   f.bone('head');
   V.glow(f, HF([[70, 34]])[0], 64, 22, P.lamp, 0.5, false, hA);
-  f.flat(HF([[-4, 26], [60, 28], [112, 30], [128, 34], ...jR([[110, 44], [56, 38], [0, 32]])]), '#3a0e06'); // the gape
-  f.flat(HF([[10, 30], [60, 32], [100, 34], ...jR([[96, 40], [56, 36], [14, 32]])]), P.lamp); f.flat(HF([[40, 33], [80, 35], ...jR([[76, 38], [40, 35]])]), P.hot); // the molten heat inside
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws); its heat shows as the glow round the jaws
   const skull = HF([[-72, -12], [-64, -44], [-38, -64], [-4, -68], [22, -58], [36, -42], [46, -28], [88, -20], [124, -12], [140, 0], [138, 16], [124, 26], [92, 30], [56, 30], [20, 28], [-6, 30], [-30, 34], [-58, 22]]);
   body(skull, { nLava: 1, nFrost: 2, riftW: 2 });
   V.clipDraw(f, E.smooth(skull), () => {

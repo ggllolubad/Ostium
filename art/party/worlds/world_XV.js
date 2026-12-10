@@ -1048,8 +1048,7 @@ function riftLeviathan() {
   f.part(J([[80, 30], [200, 38], [340, 40], [350, 50], [200, 50], [80, 42]]), X.GL(f, { maxShade: 3, cast: false, inkW: 1.2 })); // the gum line, gilt
   for (let i = 0; i < 10; i++) { const q = J([[96 + i * 25, 32 + i * 0.6]])[0]; tooth(q, hA + jA - Math.PI / 2 + 0.2 + R(f, -0.12, 0.12), R(f, 22, 40) * (i % 3 === 1 ? 1.3 : 1), R(f, 8, 11)); }
   f.bone('head');
-  f.flat(HF([[40, 0], [200, 20], [350, 30], [320, 90], [180, 150], [60, 120]]).map(q => add(jp, rot(sub(q, jp), jA * 0.5))), '#000'); // the gape: deeper than the body, no stars
-  f.flat(ell(HF([[90, 40]])[0], 50, 30, hA + 0.4, 14), P.vioS, { op: 0.9 }); // the throat
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   const skull = HF([[-60, -110], [40, -128], [160, -118], [280, -86], [370, -40], [392, 4], [360, 20], [240, 24], [120, 30], [40, 36], [-60, 60]]);
   f.line([...skull, skull[0]], 6, P.vioD, { op: 0.95 }); f.line([...skull, skull[0]], 1.8, P.vioL, { op: 0.85 }); f.flat(skull, P.void);
   X.clipDraw(f, E.smooth(skull), () => { X.starfield(f, E.smooth(skull), E.bbox(skull), 70); f.raw(`<path d="${E.smooth(skull)}" fill="none" stroke="${P.void}" stroke-width="50" opacity="0.8" filter="url(#smkL${seed})"/>`); f.line(HF([[60, -120], [160, -96], [300, -60]]), 1.4, P.vio, { op: 0.45 }); });

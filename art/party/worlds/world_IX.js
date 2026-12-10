@@ -748,7 +748,7 @@ function plagueWolf() {
   f.stroke(hF([[0, -36], [22, -42], [44, -34]]), 4, '#161412');
   f.line(hF([[8, -29], [22, -34], [36, -30]]), 1, P.hoar, { op: 0.7 });
   // the snarl: the upper lip curled off the front teeth only, the gum showing; fangs stained green to the root
-  f.flat(hF([[56, 18], [140, 12], [142, 24], [120, 30], [84, 32], [58, 28]]), '#0e0c0c');
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.part(hF([[88, 12], [140, 8], [142, 16], [120, 22], [92, 20]]), { fill: mix(P.bruise, P.skin, 0.25), shadow: P.bruiseD, shade: 0.35, inkW: 1, cast: false, hatch: false });
   const tooth = (x, y, l, w, up) => { const s2 = up ? -1 : 1; f.part(hF([[x - w, y], [x + w, y], [x + w * 0.25, y + l * s2], [x - w * 0.3, y + l * 0.85 * s2]]), { fill: P.bone, shadow: P.boneS, shade: 0.35, inkW: 0.9, inkHeavy: 1.2, cast: false, hatch: false }); f.flat(hF([[x - w, y], [x + w, y], [x + w * 0.8, y + l * 0.4 * s2], [x - w * 0.8, y + l * 0.4 * s2]]), P.mouldD, { op: 0.7 }); };
   for (const [x, l, w] of [[136, 8, 2.6], [130, 8, 2.6], [118, 24, 5], [100, 9, 4.5], [86, 10, 5]]) tooth(x, 18, l, w, false);

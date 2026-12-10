@@ -745,8 +745,7 @@ function fenLurker() {
 
   // ---- head, layer 1: the inside of the mouth, pale gums and a dark gullet (seen when the jaw drops)
   f.bone('head');
-  f.part([hinge, [700, 1030], [780, 1026], [860, 1022], [866, 1040], [780, 1060], [700, 1066], [650, 1060]], { fill: gum, shadow: '#6a4a3a', shade: 0.4, inkW: 1.2, cast: false });
-  f.flat([[646, 1040], [690, 1036], [700, 1056], [656, 1060]], '#140806', { op: 0.9 });
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   // ---- lower jaw: long, its peg teeth rising outside the upper lip (crocodile-style), the rest under the surface
   f.bone('jaw');
   f.part([[640, 1032], [700, 1034], [780, 1032], [860, 1028], [874, 1034], [860, 1050], [780, 1068], [690, 1072], [646, 1064]], BK({ fill: mix(bark, '#a8946a', 0.2) }));

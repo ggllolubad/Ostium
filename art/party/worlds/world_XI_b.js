@@ -1029,7 +1029,7 @@ function gateMastiff() {
   for (let i = 0; i < 6; i++) W.icicle(f, HF(jR([[50 + i * 28, 104 + i * 1]]))[0], 18 + f.r() * 22, 5); // the frozen breath from the lower jaw
   f.bone('head');
   // the gape: dark, from the upper teeth line to the lower jaw's top, the tongue lying in it
-  f.flat(HF([[-6, 40], [60, 48], [140, 52], [190, 40], [214, 22], ...jR([[208, 78], [150, 68], [60, 54], [0, 46]])]), '#1c0e10');
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.flat(HF([[70, 54], [140, 56], ...jR([[170, 70], [110, 62]])]), '#4a3438', { op: 0.7 });
   // the upper head: skull, stop and muzzle, with the flews hanging from the sides of the muzzle over the jaw
   const skull = HF([[-64, -10], [-64, -62], [-46, -108], [0, -138], [60, -148], [106, -138], [134, -120], [142, -100], [148, -76], [156, -58], [186, -54], [218, -54], [234, -48], [240, -30], [238, -6], [230, 8], [220, 14], [210, 18], [200, 26], [196, 50], [196, 84], [186, 106], [160, 110], [134, 92], [110, 64], [70, 62], [20, 64], [-26, 50], [-54, 24]]);

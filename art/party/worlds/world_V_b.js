@@ -1281,7 +1281,7 @@ function hearthCat() {
   f.part(jaw, FUR({ fill: '#6a6258' }));
   for (const x of [8, 16, 24]) f.part(hF([[x, 22], [x + 3, 15], [x + 5, 23]]), { fill: '#e0d6c4', shade: 0.2, inkW: 0.8, cast: false }); // lower teeth
   f.bone('head');
-  f.flat(hF([[-6, 6], [34, 6], [40, 14], [34, 28], [6, 20]]), '#3a0e0a'); // the open mouth
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.flat(hF([[6, 16], [26, 18], [30, 24], [10, 22]]), '#8a3a32', { op: 0.8 }); // the tongue
   const skull = hF([[-30, -4], [-24, -22], [-6, -30], [14, -26], [28, -16], [40, -8], [46, 0], [42, 8], [30, 8], [14, 6], [-8, 12], [-26, 10]]);
   f.part(skull, FUR());

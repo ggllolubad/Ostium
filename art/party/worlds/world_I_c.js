@@ -298,7 +298,7 @@ function eelKinBiter() {
   f.flat(hF(ell([-0.28, 0.0], 0.03, 0.06, 0, 8)), '#06080a');
   for (const q of [[-0.3, -0.34], [-0.1, -0.46], [0.1, -0.5]]) f.line(hF([q, [q[0] - 0.06, q[1] + 0.2], [q[0] - 0.1, q[1] + 0.34]]), 1.2, '#46524a', { op: 0.8 }); // last hair plastered flat
   for (let i = 0; i < 9; i++) { const x = 0.42 + i * 0.12, y = 0.16 - i * 0.004; f.flat(hF([[x, y], [x + 0.07, y - 0.005], [x - 0.04, y + 0.15 + (i % 2) * 0.04]]), '#d8d4c2'); } // upper teeth hooked back
-  f.flat(hF([[0.1, 0.26], [0.6, 0.2], [1.2, 0.17], [1.1, 0.4], [0.5, 0.5], [0.0, 0.44]]), '#1a0a10');
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.bone('jaw');
   const jF = pts => hF(pts).map(q => add(hinge, rot(sub(q, hinge), 0.42)));
   f.part(jF([[-0.18, 0.22], [0.3, 0.26], [0.9, 0.24], [1.36, 0.22], [1.44, 0.3], [1.36, 0.4], [0.9, 0.46], [0.4, 0.5], [0.0, 0.48], [-0.2, 0.36]]), BL({ fill: mix(belly, skin, 0.35), maxShade: 18 }));

@@ -1077,7 +1077,7 @@ function pondSwan() {
   f.part(hF([[148, -7], [160, -3], [158, 4], [148, 4]]), { fill: '#1a181c', shade: 0.3, inkW: 0.8, cast: false, hatch: false }); // the nail
   f.flat(hF([[102, 0], [108, -6], [114, 1]]), '#0c0a0c'); // the notch
   f.line(hF([[76, -28], [112, -15], [142, -5]]), 1.2, P.pinkL, { op: 0.5 }); f.flat(hF(ell([84, -17], 4, 2, 0.3, 6)), '#0c0a0c', { op: 0.8 }); // the culmen's light, the nostril
-  f.flat(hF([[52, 4], [112, 2], [142, 6], [122, 24], [72, 26], [52, 14]]), '#120c10'); // the open mouth
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.part(hF([[60, 10], [102, 12], [118, 14], [98, 20], [66, 20]]), { fill: '#5a5660', shadow: '#2a2830', shade: 0.35, inkW: 0.8, cast: false, hatch: false }); // the grey tongue
   f.bone('jaw');
   f.part(hF([[42, 14], [72, 22], [112, 18], [142, 10], [146, 16], [122, 28], [76, 34], [46, 28]]), { fill: mix(P.pinkD, P.loamB, 0.5), shadow: P.pinkS, shade: 0.4, tex: 'mottle' + seed, texOp: 0.5, inkW: 1.2, inkHeavy: 1.8, cast: false });
@@ -1280,7 +1280,7 @@ function truffleBoar() {
   // the lower jaw (its own bone, hinged under the cheek): the open mouth, crushed truffles, a froth of spore
   f.bone('jaw');
   { const jaw = hF([[300, 132], [420, 96], [540, 72], [566, 84], [552, 112], [440, 140], [330, 176], [230, 210], [200, 180]]);
-    f.flat(hF([[360, 92], [540, 66], [556, 90], [380, 124]]), '#100808'); // the gape
+    // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
     f.part(jaw, LOOK({ maxShade: 10, fill: mix(coat, coatD, 0.35), hi: 0 }));
     X.bristles(f, jaw, 80, 20, { dir: () => [0.1, 1], lit: () => 0.1, w: 2.2, dark: coatD, mid: coatM, lite: coatL });
     for (const [x, r] of [[430, 20], [490, 16], [530, 12]]) truffle(hF([[x, 98]])[0], r, mix(P.loamB, P.pinkD, 0.4)); // crushed truffles in the jaws

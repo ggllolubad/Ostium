@@ -714,7 +714,7 @@ function iceEel() {
   // ---- the lower jaw first, behind the cheek, dropped on its hinge
   const jA = 0.5, J = pts => pts.map(p => { const q = add(hinge, rot(sub(hF([p])[0], hinge), jA)); return p[2] ? [...q, 1] : q; });
   f.bone('jaw');
-  f.flat(J([[104, 34], [132, 22], [200, 16], [254, 14]]).concat(hF([[256, -2], [200, 8], [150, 14], [112, 22]])), '#1a2230'); // the mouth, riding on the jaw and reaching up past the lip line so no gap opens when it swings
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws) // the mouth, riding on the jaw and reaching up past the lip line so no gap opens when it swings
   f.flat(J([[120, 26], [180, 18], [240, 16], [236, 4], [180, 4], [126, 16]]), '#56606e', { op: 0.8 }); // the pale floor of the mouth
   const jaw = J([[86, 30], [120, 24], [170, 22], [222, 22], [262, 20, 1], [272, 30], [264, 44], [236, 52], [190, 56], [140, 60], [104, 60], [82, 48]]);
   f.part(jaw, EL({ fill: mix(sk, bel, 0.4), maxShade: 16 }));
@@ -1406,6 +1406,39 @@ function leviathan() {
   const BN = (o = {}) => Object.assign({ fill: boneC, shadow: '#262a30', light: boneL, tex: 'mottle700', texOp: 0.45, shade: 0.38, maxShade: 40, inkW: 1.8, cast: false }, o);
   const hj = k => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
   const along = (pts, t) => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const d = t * L[L.length - 1]; let i = 1; while (i < pts.length - 1 && L[i] < d) i++; return lerp(pts[i - 1], pts[i], (d - L[i - 1]) / (L[i] - L[i - 1] || 1)); }; // a point a fraction t along a polyline
+  // a drowned sailor seen through skin or ice: the whole figure as a dark shape with its anatomy readable (skull and
+  // slack jaw, neck, shoulders, a coat over the ribs, bent arms ending in hands, bent legs with knees and boots), the
+  // face and hands pale where they show, hair and coat-tails lifted by the water they drowned in. c: the chest; a: the
+  // body's turn; k: scale (k = 1 is about 170 px head to foot); op: how clearly it shows; v: 0..3, which way it hangs
+  const sailor = (c, a, k, op, v = 0, bg = '#7d8994') => {
+    // drawn solid in colours already mixed toward what it is seen through, so where the limbs overlap the figure stays
+    // one even shape instead of darkening at every joint like a jointed doll
+    const Q = p => add(c, rot([p[0] * k, p[1] * k], a)), dk = mix('#18202a', bg, 1 - op), sk = mix('#8e9ca6', bg, 1 - op * 0.75), dkF = mix('#18202a', bg, 1 - op * 0.8), ink = mix('#0a0e14', bg, 1 - op);
+    op = 1;
+    const L = (pts, w0, w1, col = dk, o = op) => { for (let i = 0; i < pts.length - 1; i++) f.flat(limb(Q(pts[i]), Q(pts[i + 1]), (i ? w1 + (w0 - w1) * 0.4 : w0) * k, w1 * k, { steps: 6, p: [[0.4, 0.12, 0.2]], q: [[0.5, 0.08, 0.2]] }), col, { op: o }); };
+    const arm = [[[-22, -34], [-50, -6], [-70, 20]], [[-22, -34], [-48, -64], [-40, -96]], [[-22, -34], [-36, 4], [-20, 30]], [[-22, -34], [-58, -46], [-84, -40]]][v % 4];
+    const arm2 = [[[20, -36], [48, -66], [44, -100]], [[20, -36], [52, -10], [64, 18]], [[20, -36], [46, -60], [72, -70]], [[20, -36], [30, 0], [52, 20]]][v % 4];
+    const legA = [[[-10, 36], [-26, 80], [-10, 120]], [[-10, 36], [-8, 84], [-34, 116]], [[-10, 36], [-30, 76], [-50, 110]], [[-10, 36], [0, 82], [14, 122]]][v % 4];
+    const legB = [[[10, 36], [30, 72], [54, 96]], [[10, 36], [24, 82], [16, 124]], [[10, 36], [16, 84], [6, 124]], [[10, 36], [34, 70], [36, 112]]][v % 4];
+    // the far limbs first, a shade fainter
+    L(arm2, 12, 8, dkF); L(legB, 17, 12, dkF);
+    f.flat(ell(Q(legB[2]), 11 * k, 7 * k, a + 0.3, 8), dkF); // a boot
+    // the coat: the torso under it, shoulders broad, the skirts lifted and parted by the water
+    f.flat([Q([-26, -40]), Q([-12, -48]), Q([12, -48]), Q([26, -40]), Q([24, -6]), Q([18, 30]), Q([26, 58]), Q([10, 50]), Q([2, 34]), Q([-6, 52]), Q([-24, 62]), Q([-20, 28]), Q([-24, -6])], dk, { op });
+    f.line([Q([-20, 18]), Q([0, 22]), Q([20, 18])], 3 * k, ink); // the belt
+    f.line([Q([-24, -6]), Q([-20, 28]), Q([-24, 62])], 1.6 * k, sk, { op: 0.5 }); f.line([Q([-10, -46]), Q([-4, -20]), Q([2, 30])], 1.4 * k, ink, { op: 0.8 }); // the coat's edge, its opening
+    for (let i = 0; i < 3; i++) f.line([Q([-18, -30 + i * 8]), Q([-8, -26 + i * 8])], 1.2 * k, ink, { op: 0.5 }); // ribs pressing through the wet shirt
+    for (const y of [-26, -10, 6]) f.flat(ell(Q([2, y]), 2.2 * k, 2.2 * k, 0, 6), sk, { op: op * 0.6 }); // the coat's buttons
+    L(legA, 18, 12); f.flat(ell(Q(legA[2]), 12 * k, 7 * k, a - 0.2, 8), dk, { op }); // the near leg, knee bent, a boot
+    // the neck and the head: the skull's shape, the brow, the jaw dropped open; the face pale, eyes and mouth dark
+    L([[0, -46], [2, -60]], 12, 10);
+    f.flat([Q([-12, -64]), Q([-8, -80]), Q([6, -84]), Q([16, -76]), Q([16, -64]), Q([12, -56]), Q([8, -48]), Q([-2, -50]), Q([-10, -56])], dk, { op });
+    f.flat([Q([4, -76]), Q([14, -72]), Q([14, -62]), Q([10, -54]), Q([6, -52]), Q([2, -60])], sk); // the face, swollen and pale
+    f.flat(ell(Q([9, -69]), 2.2 * k, 1.6 * k, a, 6), ink); f.flat(ell(Q([10, -57]), 2.6 * k, 3.2 * k, a, 6), ink); f.line([Q([4, -72]), Q([8, -66]), Q([6, -62])], 1.2 * k, ink, { op: 0.7 }); // eye, nose, the mouth fallen open
+    for (let i = 0; i < 4; i++) f.line([Q([-8 + i * 5, -80]), Q([-12 + i * 4, -94 - (i % 2) * 6]), Q([-6 + i * 5, -104])], 1.6 * k, dkF); // hair lifted by the water
+    L(arm, 13, 9); // the near arm
+    for (const h of [arm[2], arm2[2]]) { f.flat(ell(Q(h), 7 * k, 5 * k, a + 0.5, 8), sk); for (let i = 0; i < 4; i++) f.line([Q(h), Q(add(h, rot([12, 0], i * 0.45 - 0.7)))], 1.6 * k, sk); } // the hands, pale, fingers splayed
+  };
   const hinge = [640, 1000], eyeC = [690, 800], lureR = [790, 600];
   f.joint('ice', [800, GY]).joint('back', [220, 1000], 'ice').joint('skull', [520, 1400], 'ice').joint('jaw', hinge, 'skull').joint('eye', eyeC, 'skull').joint('lure', lureR, 'skull').joint('plates', [700, 1500], 'ice');
   f.bone('ice');
@@ -1470,8 +1503,7 @@ function leviathan() {
   const sack = [[610, 1040], [760, 1066], [900, 1064], [1040, 1040], [1110, 1050], [1140, 1120], [1120, 1230], [1040, 1330], [920, 1410], [790, 1440], [680, 1410], [600, 1320], [570, 1190]];
   f.part(sack, { fill: '#7d8994', shadow: '#2c343c', light: '#b0bac2', shade: 0.42, maxShade: 60, opacity: 0.86, tex: 'mottle700', texOp: 0.55, inkW: 1.6, inkHeavy: 2.4 });
   clipDraw(f, sack, () => {
-    const drownedIn = (c, a, k) => { const Q = v => add(c, rot([v[0] * k, v[1] * k], a)); f.flat([Q([-10, -44]), Q([12, -44]), Q([18, -16]), Q([22, 36]), Q([8, 40]), Q([2, 14]), Q([-6, 40]), Q([-18, 36]), Q([-14, -16])], '#1e2630', { op: 0.55 }); f.flat(ell(Q([0, -58]), 11 * k, 12 * k, a, 10), '#1e2630', { op: 0.55 }); f.line([Q([12, -30]), Q([36, -62]), Q([40, -80])], 6 * k, '#1e2630', { op: 0.5 }); f.line([Q([-12, -30]), Q([-34, -4]), Q([-40, 12])], 6 * k, '#1e2630', { op: 0.5 }); };
-    drownedIn([760, 1250], 0.5, 1.7); drownedIn([930, 1210], -0.9, 1.5); drownedIn([1050, 1140], 1.6, 1.1); drownedIn([660, 1180], -0.2, 1.0);
+sailor([770, 1260], 0.4, 1.25, 0.6, 0); sailor([950, 1200], -0.8, 1.1, 0.55, 1); sailor([1060, 1140], 1.5, 0.8, 0.5, 2); sailor([650, 1180], -0.15, 0.75, 0.45, 3);
     for (let i = 0; i < 7; i++) { const y = 1100 + i * 44; f.line([[590, y - 10], [700, y + 22 + i * 4], [860, y + 30 + i * 3], [1010, y + 6], [1130, y - 40]], 2, '#3a444e', { op: 0.4 }); } // the stretched pleats of the gullet, sagging
     for (let i = 0; i < 4; i++) { const x0 = 700 + i * 110 + hj(i) * 30; f.line([[x0, 1066], [x0 - 20 + hj(i + 9) * 40, 1170], [x0 + 10, 1260], [x0 - 30, 1380 - i * 20]], 1.6, '#1e2630', { op: 0.45 }); } // veins standing out on the stretched skin
     f.flat([[560, 1300], [760, 1340], [1000, 1280], [1120, 1200], [1100, 1260], [900, 1400], [700, 1440], [560, 1400]], '#141a20', { op: 0.5 }); // the weight sagging into its bottom
@@ -1577,17 +1609,16 @@ function leviathan() {
 
   // ---- the pressure ice: slabs shoved up on edge round the neck, broken, thick, snowed on, translucent where thin
   f.bone('plates');
-  const drowned = (c, k, op) => { const Q = v => add(c, [v[0] * k, v[1] * k]); f.flat([Q([-8, -40]), Q([8, -40]), Q([14, -20]), Q([18, 30]), Q([6, 34]), Q([2, 10]), Q([-4, 34]), Q([-14, 30]), Q([-12, -20])], '#2e3846', { op }); f.flat(ell(Q([0, -50]), 9 * k, 10 * k, 0, 10), '#2e3846', { op }); f.line([Q([10, -26]), Q([30, -56]), Q([34, -70])], 5 * k, '#2e3846', { op: op * 0.9 }); f.line([Q([-10, -26]), Q([-24, -6])], 5 * k, '#2e3846', { op: op * 0.9 }); };
   const rubble = (c, w, n) => { for (let k = 0; k < n; k++) { const q = add(c, [(f.r() - 0.5) * w, (f.r() - 0.3) * 24]), r = 10 + f.r() * 22, a = f.r() * 3; f.part([add(q, rot([-r, r * 0.3], a)), add(q, rot([-r * 0.3, -r * 0.7], a)), add(q, rot([r * 0.8, -r * 0.4], a)), add(q, rot([r, r * 0.5], a)), add(q, rot([0, r * 0.7], a))].map(v => [...v, 1]), X.IC({ fill: f.r() > 0.5 ? '#d6e0e6' : '#9fb1bf', shade: 0.35, inkW: 1.2, inkHeavy: 2 })); } };
   const drift = (pts) => { f.part(pts, X.IC({ fill: '#e8eef2', shade: 0.15, maxShade: 10, inkW: 1.4, inkHeavy: 2, texOp: 0.4 })); f.line(pts.slice(1, -1).map(q => add(q, [0, 8])), 1.2, '#9fb1bf', { op: 0.5 }); };
   const R2 = (pts, ang) => { const c = pts.reduce((s0, q) => add(s0, mul(q, 1 / pts.length)), [0, 0]); return pts.map(q => add(c, rot(sub(q, c), ang))); };
   // back row: thin slabs heaved up against the neck and under the sack; a drowned sailor in the clear one
-  X.slab2(R2([[200, 1260], [330, 1200], [470, 1230], [500, 1400], [460, 1500], [220, 1520]], -0.08), [30, -24], { op: 0.55, fill: '#c4d2dc', maxShade: 18, step: 56, rag: 0.09, snow: 16, bubbles: 24, layers: 4, cracks: 5, tilt: -0.15, inside: () => drowned([340, 1400], 1.4, 0.4) });
+  X.slab2(R2([[200, 1260], [330, 1200], [470, 1230], [500, 1400], [460, 1500], [220, 1520]], -0.08), [30, -24], { op: 0.55, fill: '#c4d2dc', maxShade: 18, step: 56, rag: 0.09, snow: 16, bubbles: 24, layers: 4, cracks: 5, tilt: -0.15, inside: () => sailor([340, 1390], 0.25, 0.9, 0.55, 1, '#c4d2dc') });
   X.slab2(R2([[1060, 1260], [1170, 1150], [1290, 1150], [1340, 1320], [1290, 1470], [1100, 1500]], -0.38), [-30, -24], { step: 60, rag: 0.1, snow: 18, bubbles: 22, layers: 4, cracks: 4, tilt: -0.3 });
   X.slab2(R2([[1360, 1300], [1470, 1230], [1580, 1250], [1600, 1520], [1400, 1560], [1370, 1420]], 0.2), [24, -18], { step: 60, rag: 0.08, snow: 14, bubbles: 22, layers: 4, cracks: 3, tilt: -0.15 });
   X.slab2(R2([[1240, 1440], [1360, 1400], [1420, 1480], [1380, 1560], [1250, 1540]], -0.6), [18, -16], { step: 40, rag: 0.1, snow: 10, bubbles: 8, layers: 2, cracks: 2 });
   // front left: a big slab shoved up and leaning hard over, a smaller one jammed against it the other way
-  X.slab2(R2([[0, 1240], [120, 1150], [300, 1170], [360, 1320], [330, 1500], [0, 1520]], 0.22), [28, -24], { step: 64, rag: 0.09, snow: 18, bubbles: 26, layers: 4, cracks: 5, tilt: 0.25, inside: () => drowned([170, 1380], 1.5, 0.35) });
+  X.slab2(R2([[0, 1240], [120, 1150], [300, 1170], [360, 1320], [330, 1500], [0, 1520]], 0.22), [28, -24], { step: 64, rag: 0.09, snow: 18, bubbles: 26, layers: 4, cracks: 5, tilt: 0.25, inside: () => sailor([170, 1370], -0.3, 0.95, 0.5, 2, '#b8c6d0') });
   X.slab2(R2([[520, 1380], [640, 1340], [700, 1420], [670, 1520], [540, 1530]], -0.5), [-20, -18], { step: 40, rag: 0.1, snow: 12, bubbles: 10, layers: 2, cracks: 2 });
   rubble([380, 1490], 180, 8); rubble([1000, 1530], 160, 7); rubble([840, 1440], 90, 4); rubble([1260, 1560], 120, 5);
   drift([[0, 1600], [0, 1530], [120, 1510], [300, 1500], [420, 1520], [560, 1510], [700, 1530], [880, 1550], [1100, 1560], [1300, 1576], [1500, 1566], [1600, 1584], [1600, 1600]]);

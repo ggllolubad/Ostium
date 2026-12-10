@@ -854,7 +854,7 @@ function lapdog() {
   f.raw(`<path d="${E.smooth(F([[-36, -10], [-10, 0], [-6, 20], [-30, 16]]))}" fill="${hideS}" opacity="0.35" filter="url(#steamblur${seed})"/>`); // the cheek turning away
   f.raw(`<path d="${E.smooth(F([[-20, -46], [10, -52], [20, -40], [-10, -36]]))}" fill="#fff8f2" opacity="0.4" filter="url(#steamblur${seed})"/>`); // the lit dome
   // the mouth open on the bark: the dark gape, the upper lip (flews) peeled up off the teeth, a front tooth missing
-  f.flat(F([[24, 12], [60, 10], [58, 18], [28, 20]]), '#3a0e14');
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   for (let i = 0; i < 5; i++) { if (i === 2) continue; f.part(F([[36 + i * 4.4, 9], [38 + i * 4.4, 15], [40 + i * 4.4, 9]]), { fill: '#efe2cc', shade: 0.3, inkW: 0.6, inkHeavy: 0.8, cast: false, hatch: false }); }
   f.part(F([[30, 9], [33, 19], [36, 9]]), { fill: '#efe2cc', shade: 0.3, inkW: 0.7, inkHeavy: 0.9, cast: false, hatch: false }); // the upper canine
   f.part(F([[20, 4], [40, 0], [60, 2], [66, 6], [58, 11], [40, 10], [22, 12]]), SK({ fill: '#e4a49c', cast: false, inkW: 1.1, maxShade: 3 })); // the upper lip, peeled

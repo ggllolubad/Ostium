@@ -1126,7 +1126,7 @@ function leadDog() {
   f.flat(hF([[-46, -44], [-48, -70], [-40, -76], [-30, -50]]), PAL.furD, { op: 0.5 });
   f.bone('jaw');
   const jaw = hF([[-20, 30], [20, 30], [56, 28], [92, 30], [100, 40], [86, 50], [44, 54], [0, 50], [-30, 44]]);
-  f.part(hF([[30, 16], [100, 14], [96, 32], [40, 30]]), { fill: '#161618', shadow: '#060608', shade: 0.2, inkW: 1.2, cast: false, hatch: false }); // the dark of the open mouth
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.part(hF([[52, 24], [86, 22], [92, 30], [70, 34], [52, 32]]), { fill: '#8a8e96', shadow: '#3a3c42', light: '#c0c4ca', shade: 0.35, inkW: 1, cast: false, hatch: false }); // the grey tongue's tip, inside the teeth
   f.part(jaw, COAT({ maxShade: 8 }));
   crease(f, hF([[30, 30], [64, 32], [94, 32]]), 1.8, { col: '#141416', op: 0.9 }); // the black lower lip
@@ -2233,10 +2233,10 @@ function unspokenBear() {
 
   // ---- the head: a long skull, the brow over a defined stop, a long straight muzzle to the black nose; the snarl:
   // black lips drawn back off the canines, the upper lip lifted at the front with the muzzle wrinkled over it, a narrow
-  // black gap with no tongue and no throat; the small dark eye sunk under the brow; the notched ear behind, at the frame
+  // open gap with no tongue and no throat; the small dark eye sunk under the brow; the notched ear behind, at the frame
   f.bone('jaw');
   const jaw = HF([[50, 74], [170, 78], [270, 74], [356, 58], [368, 78], [346, 108], [260, 132], [140, 146], [20, 144], [-60, 126], [-30, 90]]); // a deep lower jaw and chin
-  X.voidPatch(HF([[150, 70], [220, 64], [290, 50], [364, 32], [362, 62], [300, 76], [220, 84], [150, 82]]), { w: 2.4, rim: false }); // no tongue, no throat: only black
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows in the gap between the jaws)
   f.part(jaw, COAT({ maxShade: 22 }));
   clipDraw(f, jaw, () => { softTone(f, E.smooth(jaw), [[HF([[-40, 100], [370, 90], [370, 140], [-40, 140]]), PAL.furD, 0.55, 14]]); X.furField(jaw, 16, 26, { dir: () => [-1, 0.3], w: 3.4 }); });
   crease(f, HF([[60, 80], [180, 82], [280, 74], [360, 56]]), 9, { col: '#141416', op: 0.95 }); // the black lower lip

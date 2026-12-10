@@ -964,7 +964,7 @@ function pitAdder() {
   f.part(jaw, Object.assign({}, SCI, { tex: 'scales829', texOp: 0.5 }));
   f.part(HF([[30, 14], [36, 6], [38, 16]]), { fill: P.bone, shade: 0.3, inkW: 0.9, cast: false }); // lower fang tip
   f.bone('head');
-  f.flat(HF([[-24, 0], [10, 4], [38, 8], [36, 14], [8, 12], [-22, 8]]), '#2a0a0a'); // the gape
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   const head = HF([[-40, -8], [-32, -22], [-6, -26], [24, -20], [44, -12], [52, -2], [46, 6], [20, 4], [-10, 2], [-34, 8]]);
   const dh = V.iced(f, head, SCI, { nFacets: 3, fs: 0.5 });
   V.clipDraw(f, dh, () => { f.line(HF([[-30, -14], [-10, -10], [10, -16], [30, -12]]), 5, '#141216'); f.line(HF([[-6, -24], [6, -10], [20, -20]]), 1, INK, { op: 0.6 }); });
@@ -1079,7 +1079,7 @@ function glacierWolverine() {
   V.burnt(f, jaw, FURC, { seams: 1 });
   for (const [u, l] of [[48, 12], [36, 8], [26, 7], [16, 7]]) { const q = HF(jR([[u, 24]]))[0]; f.part([add(q, rot([-3.5, 0], hA)), add(q, rot([3.5, 0], hA)), add(q, rot([0, -l], hA))], { fill: '#d8d0bc', shade: 0.3, inkW: 0.9, cast: false }); }
   f.bone('head');
-  f.flat(HF([[-24, 10], [26, 16], [54, 18], ...jR([[54, 26], [26, 24], [-20, 18]])]), '#2a0a06'); // the gape
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   V.glow(f, HF([[30, 20]])[0], 20, 8, P.lamp, 0.4, false, hA);
   const skull = HF([[-52, -4], [-48, -32], [-22, -48], [8, -46], [32, -34], [50, -24], [62, -12], [64, 4], [54, 14], [30, 16], [6, 16], [-22, 20], [-48, 14]]);
   V.burnt(f, skull, FURC, { seams: 2, after: () => f.raw(`<path d="${E.smooth(HF([[-30, -20], [10, -30], [20, 0], [-20, 6]]))}" fill="#ffffff" opacity="0.08" filter="url(#smk830)"/>`) });

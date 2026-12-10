@@ -350,8 +350,7 @@ function lionHead(f, c, s, a, o = {}) {
   const hinge = [-0.16, 0.1], ja = op * 0.42, JF = pts => F(pts.map(q => { const v = rot(sub(q, hinge), ja); return [hinge[0] + v[0], hinge[1] + v[1], q[2] || 0]; }));
   // ---- the mouth's inside (head bone), then the lower jaw (jaw bone) over it
   if (o.head) f.bone(o.head);
-  f.flat(F([[-0.12, 0.06], [0.18, 0.1], [0.44, 0.2], [0.54, 0.22]]).concat(JF([[0.5, 0.3], [0.1, 0.24], [-0.14, 0.16]])), '#0c0604');
-  f.flat(F([[0.0, 0.12], [0.3, 0.18]]).concat(JF([[0.3, 0.27], [0.02, 0.24]])), '#2a1408', { op: 0.6 }); // the palate's ridges in the dark
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   if (o.jaw) f.bone(o.jaw);
   const jaw = JF([[-0.26, 0.1], [0.06, 0.2], [0.34, 0.26], [0.5, 0.3], [0.52, 0.38], [0.44, 0.47], [0.2, 0.49], [-0.06, 0.42], [-0.22, 0.3]]);
   f.part(JF([[0.02, 0.24], [0.36, 0.26], [0.32, 0.3], [0.04, 0.29]]), { fill: mix(fill, '#000', 0.55), shade: 0.3, inkW: 1, cast: false, maxShade: 3 }); // the tongue, dark gold

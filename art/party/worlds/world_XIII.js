@@ -654,7 +654,7 @@ function cinderHound() {
   // ---- head: a sighthound's long skull carried low, the nose down on the floor; the jaw closed on its hinge
   const HF = frame(HC, hA, 1);
   f.bone('head');
-  f.flat(HF([[-30, 20], [20, 26], [80, 30], [126, 30], [120, 50], [60, 56], [0, 52], [-34, 40]]), '#0a0709'); // the gape behind the jaw, dark
+  // (Cole, 2026-12-09: no backdrop in an open mouth; the room shows between the jaws)
   f.line(HF([[0, 40], [60, 44], [110, 40]]), 1.6, P.vioD, { op: 0.8 });
   f.bone('jaw');
   const jaw = HF([[-34, 22], [0, 34], [56, 40], [104, 40], [120, 44], [112, 54], [80, 58], [30, 56], [-12, 50], [-38, 36]]);
