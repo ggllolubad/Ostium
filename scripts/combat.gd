@@ -321,6 +321,8 @@ static func _draw(s: Dictionary, h: Dictionary, n: int) -> void:
 	var guard := 0
 	while drawn < n and guard < 40:
 		guard += 1
+		if h.hand.size() >= int(RULES.hand_cap):
+			return   # a full hand draws no more (the cap used to hold for Retain only, 2026-12-10)
 		if h.draw.is_empty():
 			if h.discard.is_empty():
 				return
@@ -367,36 +369,9 @@ static func choose_intents(s: Dictionary) -> void:
 			e.intent_target = _intent_target(s, e, Data.ENEMIES[e.key].intents[e.intent])
 			q.append(e.id)
 			continue
-		var pick := "grasp"
-		match e.personality:
-			"mindless":
-				var cyc := ["grasp", "hook", "gurgle"]
-				pick = cyc[(s.round + i) % 3]
-				for h in s.heroes:
-					if h.deaths_door:
-						pick = "grasp"
-			"protector":
-				var wounded := false
-				for o in s.enemies:
-					if o != e and float(o.hp) / o.max_hp < 0.5:
-						wounded = true
-				if wounded and e.last_intent != "bulwark":
-					pick = "bulwark"
-				elif s.round % 3 == 0:
-					pick = "sweep"
-				else:
-					pick = "trident"
-			"cunning":
-				var hurt := false
-				for o in s.enemies:
-					if float(o.hp) / o.max_hp <= 0.75:
-						hurt = true
-				if hurt and e.last_intent != "mend":
-					pick = "mend"
-				elif s.round % 2 == 1:
-					pick = "song"
-				else:
-					pick = "lure"
+		# every foe has an "ai" list (the three hard-coded personalities that once chose moves here are gone, 2026-12-10);
+		# one without it falls back on its first move
+		var pick: String = Data.ENEMIES[e.key].intents.keys()[0]
 		e.intent = pick
 		e.last_intent = pick
 		e.intent_target = _intent_target(s, e, Data.ENEMIES[e.key].intents[pick])
@@ -715,8 +690,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	if reason != "":
 		_ev(s, {"t": "fizzle", "unit": a.hero, "text": "%s fizzles: %s" % [c.name, reason]})
 		_log(s, "%s's %s fizzles (%s)." % [h.get("name", "?"), c.name, reason])
-		s.prime = 0
-		return reason
+		return reason   # the Prime waiting for it stays for the next action (it used to be wiped, 2026-12-10)
 	_ev(s, {"t": "act", "unit": h.id, "target": a.get("target", -1), "text": c.name, "card": a.card})
 	_log(s, "%s uses %s." % [h.name, c.name])
 	if not a.get("echo", false):
@@ -2284,12 +2258,6 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if t.get("key", "") == "vessel":
 		_hold(s, t, e, n)   # the body rule: courses settle on the Vessel's skin and wait
 		return
-	# the Vessel's Tithe (Cole, 2026-12-02): a course another hero lays on a foe also settles 1 stack on the Vessel,
-	# so he fills from the company's own play (usage study: rounds starting empty-handed 64% -> 31%)
-	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
-		for hv in s.heroes:
-			if hv.get("key", "") == "vessel" and not hv.dead:
-				_hold(s, hv, e, 1)
 	if src.side == "hero" and src.st.focus > 0 and int(s.get("rite_depth", 0)) == 0:
 		n += src.st.focus   # a rite firing does not spend the hero's Focus
 		src.st.focus = 0
@@ -2312,6 +2280,13 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 		_ev(s, {"t": "status", "unit": t.id, "text": "Ward absorbs %d" % w, "sfx": "ward.negate"})
 		if n <= 0:
 			return
+	# the Vessel's Tithe (Cole, 2026-12-02): a course another hero lays on a foe also settles 1 stack on the Vessel,
+	# so he fills from the company's own play (usage study: rounds starting empty-handed 64% -> 31%). It is paid on
+	# what lands (2026-12-10): a course the foe is immune to, resists away or Wards off gives him nothing
+	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
+		for hv in s.heroes:
+			if hv.get("key", "") == "vessel" and not hv.dead:
+				_hold(s, hv, e, 1)
 	if src.get("side", "") == "hero" and t.side == "enemy":
 		tally(s, "apply_" + e, n)
 		tally(s, "apply_any", n)
