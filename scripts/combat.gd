@@ -10,7 +10,8 @@ const SINGLE_TARGETS := ["front", "back", "rank2", "rank3", "random", "weakest",
 	"healthiest", "most_burn", "most_played", "acted_last", "first_actor"]
 ## Combat Rules v2 switches (2026-11-25). The balance sim flips these to compare variants; the game uses the defaults.
 static var RULES := {"vigour_per": 2, "vigour_flat": 0, "draw": 4, "hand_cap": 10, "hex": true, "az_v2": true, "drown_cap": 20,
-	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3}
+	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3,
+	"phase_cap": true, "enrage": true, "enrage_might": 1, "enrage_from": 10, "enrage_from_ruler": 15}
 const VIRTUES := ["steadfast", "stalwart", "vigilant", "rallying", "unbowed"]
 ## Momentum (playtest 2026-12-01): physical play builds it over several rounds for one big finisher. It loses only
 ## MOMENTUM_FADE a round (it used to halve) and never passes MOMENTUM_CAP.
@@ -266,6 +267,7 @@ static func start_round(s: Dictionary) -> void:
 	if RULES.traits:
 		for e in s.enemies.duplicate():
 			_trait(s, e, "round_start", [e])
+	_enrage(s)
 	Paths.round_start(s, prime_kept)
 	_rite_fire(s, "round_start", {})
 	_log(s, "— Round %d —" % s.round)
@@ -276,6 +278,36 @@ static func start_round(s: Dictionary) -> void:
 			for h in s.heroes.duplicate():
 				_exec(s, h, {"name": "relic", "cat": "physical", "fx": [fx]}, [h], {"x": 0, "half": false, "prime": 0}, false)
 		s.events = [] if s.get("sim", false) else s.events
+
+## The round from which the foes grow bolder: later against a ruler or a midpoint guardian, whose fights run longer
+## (the run layer names it in setup.enrage_from; other fights go by the tiers on the field). 0: never.
+static func enrage_round(s: Dictionary) -> int:
+	if not RULES.get("enrage", true) or s.get("no_enrage", false):
+		return 0
+	var setup: Dictionary = s.get("setup", {})
+	if setup.has("enrage_from"):
+		return int(setup.enrage_from)
+	for k in s.get("met", []):
+		if String(Data.ENEMIES.get(k, {}).get("tier", "foe")) == "boss":
+			return int(RULES.enrage_from_ruler)
+	return int(RULES.enrage_from)
+
+## The enrage round for a fight of this tier (foe, elite, guardian, boss), for whoever builds the fight's setup.
+static func enrage_from_for(tier: String) -> int:
+	return int(RULES.enrage_from_ruler) if tier in ["guardian", "boss"] else int(RULES.enrage_from)
+
+## Soft enrage (Cole, 2026-12-10): no fight had anything forcing it to end, and stalemates past 40 rounds happened
+## (a lone hero who could neither die nor kill). From enrage_round() on, every foe gains Might at each round's start.
+static func _enrage(s: Dictionary) -> void:
+	var from := enrage_round(s)
+	if from <= 0 or int(s.round) < from or s.enemies.is_empty():
+		return
+	var n := int(RULES.get("enrage_might", 1))
+	for e in s.enemies:
+		if not e.dead:
+			e.st.might += n
+	_ev(s, {"t": "status", "unit": s.enemies[0].id, "text": "The foes grow bolder", "sfx": "phase"})
+	_log(s, "The fight has gone on too long: every foe gains %d Might." % n)
 
 static func _draw(s: Dictionary, h: Dictionary, n: int) -> void:
 	var drawn := 0
@@ -1964,6 +1996,7 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 		t.plate = int(t.get("plate", 0)) - soaked
 		d -= soaked
 		blocked += soaked
+	d = min(d, _phase_room(t))   # a ruler's phase holds: no one blow passes its next threshold
 	_ev(s, {"t": "dmg", "unit": t.id, "n": d, "blocked": blocked, "plate": soaked, "magic": opts.get("magic", false) or opts.get("pure", false)})
 	if d > 0:
 		_log(s, "%s takes %d%s." % [t.name, d, (" (%d blocked)" % blocked) if blocked > 0 else ""])
@@ -2016,13 +2049,25 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			_log(s, "%s is at Death's Door!" % u.name)
 			Paths.at_deaths_door(s, u)
 	else:
-		u.hp -= d
+		u.hp -= min(d, _phase_room(u))
 		_check_phase(s, u)
 		if u.hp <= 0:
 			u.hp = 0
 			_kill(s, u)
 
-## Bosses change their rules at HP thresholds. Damage carries through a threshold; executes stop at it.
+## Bosses change their rules at HP thresholds. Nothing passes a threshold in one go (Cole, 2026-12-10): a blow, a
+## Conjunction or a tick that would carry a ruler past its next threshold stops there, the rest is lost, and the
+## phase begins. Before this only executes stopped at a threshold, and one large hit could kill a ruler with every
+## phase left unseen. Each hit of a many-hit card is its own blow, so the next one goes on from the threshold.
+## RULES.phase_cap turns it off for the simulators.
+static func _phase_room(u: Dictionary) -> int:
+	if not RULES.get("phase_cap", true) or u.get("side", "") != "enemy":
+		return 1 << 30
+	var floor_hp := _next_threshold_hp(u)
+	if floor_hp <= 0 or int(u.hp) <= floor_hp:
+		return 1 << 30
+	return int(u.hp) - floor_hp
+
 static func _check_phase(s: Dictionary, u: Dictionary) -> void:
 	var phases: Array = Data.ENEMIES[u.key].get("phases", [])
 	while u.phase < phases.size() and u.hp > 0 and float(u.hp) / u.max_hp * 100.0 <= float(phases[u.phase].at):

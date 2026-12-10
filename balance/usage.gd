@@ -279,6 +279,7 @@ func fight(n: Dictionary, idx: int, kind: String, hp_mult = 1.0) -> void:
 	var enc: Dictionary = Data.ENCOUNTERS[idx]
 	n.tier = "guardian" if kind == "guardian" else enc.tier
 	var setup = Run.combat_setup()
+	setup.enrage_from = Combat.enrage_from_for(String(n.tier))   # as in the game (run_ui._fight)
 	setup.foe_hp = float(setup.foe_hp) * hp_mult * foe_mult
 	setup.foe_might = int(setup.foe_might) + foe_might
 	setup.foe_dmg = (1.0 if threat_off else float(setup.get("foe_dmg", 1.0))) * foe_dmg

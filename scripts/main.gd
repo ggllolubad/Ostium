@@ -735,6 +735,7 @@ func _start_crypt_fight() -> void:
 	for o in f.enemies:
 		keys.append(o.key)
 	s = Combat.new_state(party, keys, 4000 + crypt_pos * 17 + attempt * 131)
+	s.no_enrage = true   # the crypt teaches: a slow learner is never punished for taking their time
 	s.foe_dmg = float(Data.CRYPT.get("dmg", 0.6))
 	for i in s.enemies.size():
 		var o: Dictionary = f.enemies[i]

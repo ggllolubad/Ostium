@@ -1662,6 +1662,8 @@ func _fight(n: Dictionary) -> void:
 		return
 	Run.save()
 	var setup := Run.combat_setup()
+	# the round the foes begin to grow bolder (Combat._enrage): later for the long fights, guardians and rulers
+	setup.enrage_from = Combat.enrage_from_for(String(n.get("tier", "")))
 	if n.get("tier", "") == "guardian":
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):

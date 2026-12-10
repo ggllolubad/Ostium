@@ -55,6 +55,7 @@ const KEYWORDS := {
 	"Mark": "On a foe: mark cards do more to it. On a hero: a foe has singled them out, and its marked strikes go to them or hit them harder. Wears off by 1 each round.",
 	"Vulnerable": "Takes 50% more damage.",
 	"Might": "Each stack adds 1 damage to hits.",
+	"Enrage": "A fight that runs long turns against the company: from round 10 (round 15 against a midpoint guardian or a ruler) every foe gains 1 Might at the start of each round.",
 	"Focus": "Each stack adds 1 to the next element application, then is spent.",
 	"Momentum": "Gained when the same hero acts twice in a row. Spent by finishers. Loses 1 each round end; at most 12.",
 	"Riposte": "When hit by an attack, strike back for its stacks; -1 per trigger.",
