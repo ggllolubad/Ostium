@@ -1406,38 +1406,22 @@ function leviathan() {
   const BN = (o = {}) => Object.assign({ fill: boneC, shadow: '#262a30', light: boneL, tex: 'mottle700', texOp: 0.45, shade: 0.38, maxShade: 40, inkW: 1.8, cast: false }, o);
   const hj = k => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
   const along = (pts, t) => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const d = t * L[L.length - 1]; let i = 1; while (i < pts.length - 1 && L[i] < d) i++; return lerp(pts[i - 1], pts[i], (d - L[i - 1]) / (L[i] - L[i - 1] || 1)); }; // a point a fraction t along a polyline
-  // a drowned sailor seen through skin or ice: the whole figure as a dark shape with its anatomy readable (skull and
-  // slack jaw, neck, shoulders, a coat over the ribs, bent arms ending in hands, bent legs with knees and boots), the
-  // face and hands pale where they show, hair and coat-tails lifted by the water they drowned in. c: the chest; a: the
-  // body's turn; k: scale (k = 1 is about 170 px head to foot); op: how clearly it shows; v: 0..3, which way it hangs
+  // a drowned sailor seen through skin or ice: a plain dark shape, one even tone, no features (Cole, 2026-12-09: the
+  // detailed faces, hair and fingers read badly; keep them simple). A head, shoulders and a coat, bent arms and legs
+  // with weight to them, so it reads as a body and not a stick figure. c: the chest; a: the body's turn; k: scale (k = 1
+  // is about 170 px head to foot); op: how clearly it shows; v: 0..3, which way it hangs; bg: what it is seen through
   const sailor = (c, a, k, op, v = 0, bg = '#7d8994') => {
-    // drawn solid in colours already mixed toward what it is seen through, so where the limbs overlap the figure stays
-    // one even shape instead of darkening at every joint like a jointed doll
-    const Q = p => add(c, rot([p[0] * k, p[1] * k], a)), dk = mix('#18202a', bg, 1 - op), sk = mix('#8e9ca6', bg, 1 - op * 0.75), dkF = mix('#18202a', bg, 1 - op * 0.8), ink = mix('#0a0e14', bg, 1 - op);
-    op = 1;
-    const L = (pts, w0, w1, col = dk, o = op) => { for (let i = 0; i < pts.length - 1; i++) f.flat(limb(Q(pts[i]), Q(pts[i + 1]), (i ? w1 + (w0 - w1) * 0.4 : w0) * k, w1 * k, { steps: 6, p: [[0.4, 0.12, 0.2]], q: [[0.5, 0.08, 0.2]] }), col, { op: o }); };
+    const Q = p => add(c, rot([p[0] * k, p[1] * k], a)), dk = mix('#18202a', bg, 1 - op), dkF = mix('#18202a', bg, 1 - op * 0.8);
+    const L = (pts, w0, w1, col) => { for (let i = 0; i < pts.length - 1; i++) f.flat(limb(Q(pts[i]), Q(pts[i + 1]), (i ? w1 + (w0 - w1) * 0.4 : w0) * k, w1 * k, { steps: 6, p: [[0.4, 0.12, 0.2]], q: [[0.5, 0.08, 0.2]] }), col); f.flat(ell(Q(pts[1]), (w1 + (w0 - w1) * 0.4) * k * 0.5, (w1 + (w0 - w1) * 0.4) * k * 0.5, 0, 10), col); };
     const arm = [[[-22, -34], [-50, -6], [-70, 20]], [[-22, -34], [-48, -64], [-40, -96]], [[-22, -34], [-36, 4], [-20, 30]], [[-22, -34], [-58, -46], [-84, -40]]][v % 4];
     const arm2 = [[[20, -36], [48, -66], [44, -100]], [[20, -36], [52, -10], [64, 18]], [[20, -36], [46, -60], [72, -70]], [[20, -36], [30, 0], [52, 20]]][v % 4];
     const legA = [[[-10, 36], [-26, 80], [-10, 120]], [[-10, 36], [-8, 84], [-34, 116]], [[-10, 36], [-30, 76], [-50, 110]], [[-10, 36], [0, 82], [14, 122]]][v % 4];
     const legB = [[[10, 36], [30, 72], [54, 96]], [[10, 36], [24, 82], [16, 124]], [[10, 36], [16, 84], [6, 124]], [[10, 36], [34, 70], [36, 112]]][v % 4];
-    // the far limbs first, a shade fainter
-    L(arm2, 12, 8, dkF); L(legB, 17, 12, dkF);
-    f.flat(ell(Q(legB[2]), 11 * k, 7 * k, a + 0.3, 8), dkF); // a boot
-    // the coat: the torso under it, shoulders broad, the skirts lifted and parted by the water
-    f.flat([Q([-26, -40]), Q([-12, -48]), Q([12, -48]), Q([26, -40]), Q([24, -6]), Q([18, 30]), Q([26, 58]), Q([10, 50]), Q([2, 34]), Q([-6, 52]), Q([-24, 62]), Q([-20, 28]), Q([-24, -6])], dk, { op });
-    f.line([Q([-20, 18]), Q([0, 22]), Q([20, 18])], 3 * k, ink); // the belt
-    f.line([Q([-24, -6]), Q([-20, 28]), Q([-24, 62])], 1.6 * k, sk, { op: 0.5 }); f.line([Q([-10, -46]), Q([-4, -20]), Q([2, 30])], 1.4 * k, ink, { op: 0.8 }); // the coat's edge, its opening
-    for (let i = 0; i < 3; i++) f.line([Q([-18, -30 + i * 8]), Q([-8, -26 + i * 8])], 1.2 * k, ink, { op: 0.5 }); // ribs pressing through the wet shirt
-    for (const y of [-26, -10, 6]) f.flat(ell(Q([2, y]), 2.2 * k, 2.2 * k, 0, 6), sk, { op: op * 0.6 }); // the coat's buttons
-    L(legA, 18, 12); f.flat(ell(Q(legA[2]), 12 * k, 7 * k, a - 0.2, 8), dk, { op }); // the near leg, knee bent, a boot
-    // the neck and the head: the skull's shape, the brow, the jaw dropped open; the face pale, eyes and mouth dark
-    L([[0, -46], [2, -60]], 12, 10);
-    f.flat([Q([-12, -64]), Q([-8, -80]), Q([6, -84]), Q([16, -76]), Q([16, -64]), Q([12, -56]), Q([8, -48]), Q([-2, -50]), Q([-10, -56])], dk, { op });
-    f.flat([Q([4, -76]), Q([14, -72]), Q([14, -62]), Q([10, -54]), Q([6, -52]), Q([2, -60])], sk); // the face, swollen and pale
-    f.flat(ell(Q([9, -69]), 2.2 * k, 1.6 * k, a, 6), ink); f.flat(ell(Q([10, -57]), 2.6 * k, 3.2 * k, a, 6), ink); f.line([Q([4, -72]), Q([8, -66]), Q([6, -62])], 1.2 * k, ink, { op: 0.7 }); // eye, nose, the mouth fallen open
-    for (let i = 0; i < 4; i++) f.line([Q([-8 + i * 5, -80]), Q([-12 + i * 4, -94 - (i % 2) * 6]), Q([-6 + i * 5, -104])], 1.6 * k, dkF); // hair lifted by the water
-    L(arm, 13, 9); // the near arm
-    for (const h of [arm[2], arm2[2]]) { f.flat(ell(Q(h), 7 * k, 5 * k, a + 0.5, 8), sk); for (let i = 0; i < 4; i++) f.line([Q(h), Q(add(h, rot([12, 0], i * 0.45 - 0.7)))], 1.6 * k, sk); } // the hands, pale, fingers splayed
+    L(arm2, 13, 9, dkF); f.flat(ell(Q(arm2[2]), 7 * k, 6 * k, a, 8), dkF); L(legB, 18, 12, dkF); f.flat(ell(Q(legB[2]), 11 * k, 7 * k, a + 0.3, 8), dkF); // the far limbs, a shade fainter
+    f.flat([Q([-26, -40]), Q([-12, -48]), Q([12, -48]), Q([26, -40]), Q([24, -6]), Q([18, 30]), Q([24, 54]), Q([8, 46]), Q([0, 36]), Q([-8, 48]), Q([-24, 56]), Q([-20, 28]), Q([-24, -6])], dk); // the body in its coat
+    L(legA, 19, 12, dk); f.flat(ell(Q(legA[2]), 12 * k, 7 * k, a - 0.2, 8), dk);
+    L([[0, -46], [2, -58]], 13, 11, dk); f.flat(ell(Q([3, -68]), 13 * k, 15 * k, a + 0.15, 14), dk); // the neck and the head
+    L(arm, 14, 9, dk); f.flat(ell(Q(arm[2]), 7 * k, 6 * k, a, 8), dk); // the near arm and its hand
   };
   const hinge = [640, 1000], eyeC = [690, 800], lureR = [790, 600];
   f.joint('ice', [800, GY]).joint('back', [220, 1000], 'ice').joint('skull', [520, 1400], 'ice').joint('jaw', hinge, 'skull').joint('eye', eyeC, 'skull').joint('lure', lureR, 'skull').joint('plates', [700, 1500], 'ice');
