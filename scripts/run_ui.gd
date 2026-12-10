@@ -875,17 +875,18 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	# the writ is laid on the table and its contents set out on it, a beat apart (2026-12-02)
 	UiFlair.settle.call_deferred(screen, 2)
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
-	_tex("res://assets/art/map/cartouche.png", Vector2(470, 40), Vector2(660, 94))
+	# the title's cartouche sits wholly inside the sheet's ruled border (2026-12-10: it rode up over the torn top edge)
+	_tex("res://assets/art/map/cartouche.png", Vector2(480, 64), Vector2(640, 86))
 	if ink != "":
-		for x in [370, 1140]:
-			var em := _tex("res://assets/art/map/ink_%s.png" % ink, Vector2(x, 42), Vector2(90, 90))
+		for x in [384, 1136]:
+			var em := _tex("res://assets/art/map/ink_%s.png" % ink, Vector2(x, 66), Vector2(80, 80))
 			em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			em.modulate = Color(1, 1, 1, 0.85)
-	var t := _lbl(title, Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
+	var t := _lbl(title, Vector2(480, 72), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if sub != "":
-		var sl := _lbl(sub, Vector2(240, 136), Vector2(1120, 26), 17, UiStyle.font_it, UiStyle.BROWN)
+		var sl := _lbl(sub, Vector2(240, 150), Vector2(1120, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 ## A counter with its icon, for gold, food and the like: icon then value, in small caps.
