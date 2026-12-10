@@ -180,21 +180,32 @@ I.rl_pilgrim_badge = (a, P) => {
 // it, a crested roof ridge and a cross at the gable
 I.rl_reliquary = (a, P) => {
   a.raw(R2.shadow(66, 114, 42, 5));
-  for (const [x, y] of [[30, 104], [76, 110], [102, 98]]) P.S(`M${x - 5} ${y} a5 4.4 0 1 0 10 0 a5 4.4 0 1 0 -10 0`, G.gold, { depth: 2, ink: 1.6, outline: 2.4 });
-  // body: front and side
-  P.S(poly([[24, 58], [80, 66], [80, 108], [24, 100]]), G.goldL, { depth: 8, mottle: 0.6, ink: 1.8, outline: 4.4, decals: a.stain(34, 96, 8, '#5a4220', 0.6) });
-  P.S(poly([[80, 66], [106, 54], [106, 96], [80, 108]]), G.gold, { depth: 6, mottle: 0.6, ink: 1.8, outline: 4.4,
-    lines: [{ d: 'M86 70 L100 64 L100 90 L86 98 Z', w: 1.2, op: 0.8 }], decals: a.stain(94, 82, 7, '#5a4220', 0.5) });
+  // one box in two-point view: every edge runs along the front direction (56, 8), the depth direction (26, -12) or straight
+  // down, and the window, side panel, ridge and roof seams are all laid out on those same lines
+  const F = [[24, 58], [80, 66], [80, 108], [24, 100]], S = [[80, 66], [106, 54], [106, 96], [80, 108]];
+  const at = (q, u, v) => { const top = [q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1] + (q[1][1] - q[0][1]) * u], bot = [q[3][0] + (q[2][0] - q[3][0]) * u, q[3][1] + (q[2][1] - q[3][1]) * u]; return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v]; };
+  const inset = (q, u0, u1, v0, v1) => [at(q, u0, v0), at(q, u1, v0), at(q, u1, v1), at(q, u0, v1)];
+  const pth = pts => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + ' Z';
+  for (const [x, y] of [at(F, 0.08, 1), at(F, 0.92, 1), at(S, 0.9, 1)]) P.S(`M${f(x - 5)} ${f(y + 2)} a5 4.4 0 1 0 10 0 a5 4.4 0 1 0 -10 0`, G.gold, { depth: 2, ink: 1.6, outline: 2.4 });
+  // body: front and side, the side with a sunk panel
+  P.S(poly(F), G.goldL, { depth: 8, mottle: 0.6, ink: 1.8, outline: 4.4, decals: a.stain(34, 96, 8, '#5a4220', 0.6) });
+  P.S(poly(S), G.gold, { depth: 6, mottle: 0.6, ink: 1.8, outline: 4.4, lines: [{ d: pth(inset(S, 0.2, 0.8, 0.16, 0.84)), w: 1.2, op: 0.8 }], decals: a.stain(94, 82, 7, '#5a4220', 0.5) });
   // the crystal window and the skull behind it
-  P.S(poly([[36, 70], [68, 74], [68, 98], [36, 94]]), '#16120e', { depth: 2, hatch: 0, ink: 1.8 });
-  P.skull(52, 84, 10);
-  a.raw(`<path d="M38 72 L66 76 L66 96 L38 92 Z" fill="#c8e0e8" opacity="0.14"/><path d="M42 74 L52 76 M40 80 L46 81" stroke="#f4fbff" stroke-width="1.6" opacity="0.7"/>`);
-  // the roof: front gable, long slope, ridge cresting, cross
-  P.S(poly([[18, 60], [50, 30], [104, 20], [112, 54], [80, 68]]), G.gold, { depth: 6, mottle: 0.6, ink: 1.8, outline: 4.4,
-    lines: [0, 1, 2, 3].map(i => ({ d: `M${38 + i * 14} ${42 - i * 2.4 + i * 4} L${54 + i * 14} ${58 - i * 2}`, w: 1, op: 0.6 })) });
-  P.S(poly([[18, 60], [50, 30], [80, 68]]), G.goldL, { depth: 4, mottle: 0.6, ink: 1.8, outline: 3, decals: `<circle cx="50" cy="52" r="5" fill="none" stroke="${INK}" stroke-width="1.4"/>` });
-  a.raw(Array.from({ length: 6 }, (_, i) => { const x = 52 + i * 9, y = 29 - i * 1.7; return `<path d="M${x} ${f(y)} l2 -5 l2 5" fill="${G.goldL}" stroke="${INK}" stroke-width="1.2"/>`; }).join(''));
-  P.S(poly([[47, 16], [53, 16], [53, 22], [58, 22], [58, 27], [53, 27], [53, 32], [47, 32], [47, 27], [42, 27], [42, 22], [47, 22]]), G.goldL, { depth: 2, ink: 1.6, outline: 3 });
+  const win = inset(F, 0.2, 0.8, 0.26, 0.86);
+  P.S(poly(win), '#16120e', { depth: 2, hatch: 0, ink: 1.8 });
+  const wc = at(F, 0.5, 0.57); P.skull(wc[0], wc[1] + 1, 10);
+  const g1 = at(F, 0.26, 0.34), g2 = at(F, 0.44, 0.34), g3 = at(F, 0.24, 0.46), g4 = at(F, 0.33, 0.46);
+  a.raw(`<path d="${pth(inset(F, 0.22, 0.78, 0.29, 0.83))}" fill="#c8e0e8" opacity="0.14"/><path d="M${f(g1[0])} ${f(g1[1])} L${f(g2[0])} ${f(g2[1])} M${f(g3[0])} ${f(g3[1])} L${f(g4[0])} ${f(g4[1])}" stroke="#f4fbff" stroke-width="1.6" opacity="0.7"/>`);
+  // the roof: a front gable over the window, the ridge running back in the depth direction, the slope's eave over the side
+  const dx = 28, dy = -13, apex = [50, 28], eL = [18, 58], eR = [84, 67];
+  const ridgeB = [apex[0] + dx, apex[1] + dy], eaveB = [eR[0] + dx, eR[1] + dy];
+  P.S(poly([apex, ridgeB, eaveB, eR]), G.gold, { depth: 6, mottle: 0.6, ink: 1.8, outline: 4.4,
+    lines: [0.2, 0.4, 0.6, 0.8].map(t => { const x = apex[0] + dx * t, y = apex[1] + dy * t; return { d: `M${f(x)} ${f(y)} L${f(x + eR[0] - apex[0])} ${f(y + eR[1] - apex[1])}`, w: 1, op: 0.6 }; }) });
+  P.S(poly([eL, apex, eR]), G.goldL, { depth: 4, mottle: 0.6, ink: 1.8, outline: 3, decals: `<circle cx="${apex[0]}" cy="${apex[1] + 22}" r="5" fill="none" stroke="${INK}" stroke-width="1.4"/>` });
+  // cresting along the ridge, and the cross on the gable
+  a.raw([0.2, 0.4, 0.6, 0.8].map(t => { const x = apex[0] + dx * t, y = apex[1] + dy * t; return `<path d="M${f(x - 3)} ${f(y + 1)} l3 -7 l3 7 Z" fill="${G.goldL}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`; }).join(''));
+  const cx = apex[0], cy = apex[1] - 6;
+  P.S(poly([[cx - 3, cy - 10], [cx + 3, cy - 10], [cx + 3, cy - 5], [cx + 8, cy - 5], [cx + 8, cy], [cx + 3, cy], [cx + 3, cy + 6], [cx - 3, cy + 6], [cx - 3, cy], [cx - 8, cy], [cx - 8, cy - 5], [cx - 3, cy - 5]]), G.goldL, { depth: 2, ink: 1.6, outline: 3 });
 };
 
 // ---- Saint's Finger: a dried saint's finger, knuckled and long-nailed, a gold ring on it, laid on a small red cushion
