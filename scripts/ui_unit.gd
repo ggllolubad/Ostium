@@ -333,7 +333,7 @@ func _effect_list(u: Dictionary) -> Array:
 	if int(st.get("tenacity", 0)) > 0:
 		out.append(["", "Tenacity", -1, "Tenacity\n%s" % Data.KEYWORDS.get("Tenacity", ""), UiStyle.INK])
 	if u.get("postponed", false):
-		out.append(["", "Postponed", -1, "Postponed: it acts later.", Color("6d5a8a")])
+		out.append(["", "Delayed", -1, "Delayed: its action comes next round, on top of that round's own.", Color("6d5a8a")])
 	if u.guarded_by != -1:
 		var g := Combat.find(main.s, u.guarded_by)
 		out.append(["s_block", "Guarded", -1, "Guarded%s: single-target attacks on this hero strike the guard instead." % ((" by " + String(g.name)) if not g.is_empty() else ""), UiStyle.INK])

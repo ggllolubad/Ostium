@@ -126,7 +126,7 @@
   "calling_oracle": {"title": "The Oracle", "group": "Callings", "speaker": "abbot", "steps": [
    {"text": "{hero}, the Oracle, works on the Ordo itself: who acts when, and how hard.", "target": "unit:{hero_id}"},
    {"text": "Hasten (1 vigour, from ranks II to IV) Primes 3: the next action in the Ordo, whichever hero plays it, is empowered. Set it just before your best card. Played straight after another hero's card (a Handoff), it Primes 2 more.", "target": "kitof:or_hasten"},
-   {"text": "Delay makes a foe act last this round; if it already acts last, its blow waits until next round (never twice in a row). Delay the blow that would kill, and kill the foe before it lands."}
+   {"text": "Delay puts a foe's action off to the next round, when it comes on top of that round's own (never twice in a row). Delay the blow that would kill, and kill the foe before it lands."}
   ]},
   "calling_hexweaver": {"title": "The Hexweaver", "group": "Callings", "speaker": "abbot", "steps": [
    {"text": "{hero}, the Hexweaver, blunts and dooms. Hex never fades: every 2 Hex on a foe takes 1 off each of its hits, and Hexweaver cards spend it for payoffs.", "target": "unit:{hero_id}"},

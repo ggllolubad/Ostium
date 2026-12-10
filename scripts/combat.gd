@@ -353,11 +353,15 @@ static func choose_intents(s: Dictionary) -> void:
 	for i in s.enemies.size():
 		var e: Dictionary = s.enemies[i]
 		if e.postponed:
+			# the Delayed action is owed (Cole, 2026-12-10): it comes this round, before the action the foe now chooses,
+			# so Delay buys a round and never takes an action away (it used to replace this round's action)
 			e.postponed = false
-			q.append(e.id)
-			continue
+			var ow: Array = e.get("owed", [])
+			ow.append({"intent": e.intent, "target": e.intent_target, "lock": e.get("intent_lock", false)})
+			e.owed = ow
+		for k in e.get("owed", []).size():
+			q.append(e.id)   # one place in the queue for each owed action, ahead of the foe's own
 		if Data.ENEMIES[e.key].has("ai"):
-			e.postponed_last = false
 			e.intent = EnemyAI.pick(s, e, i)
 			e.last_intent = e.intent
 			e.intent_target = _intent_target(s, e, Data.ENEMIES[e.key].intents[e.intent])
@@ -661,7 +665,11 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 			for k in range(n0, c.events.size()):
 				var ev: Dictionary = c.events[k]
 				if ev.get("t", "") == "act" and ev.get("unit", -1) == id:
-					victims[id] = ev.get("targets", [])
+					var vs: Array = victims.get(id, [])
+					for tid in ev.get("targets", []):
+						if not vs.has(tid):
+							vs.append(tid)   # a foe paying an owed action acts twice: both its marks
+					victims[id] = vs
 					break
 	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims}
 
@@ -884,7 +892,47 @@ static func _targets_for(s: Dictionary, h: Dictionary, c: Dictionary, a: Diction
 				return []
 			return [t]
 
+## One place in the foes' queue. A foe that was Delayed last round holds a place for each action it owes, ahead of
+## its own: the owed action is taken under the intent and target it had when it was Delayed, then the foe's own.
 static func resolve_enemy_action(s: Dictionary, id: int) -> void:
+	var e := find(s, id)
+	if e.is_empty() or e.dead or e.get("postponed", false) or e.get("owed", []).is_empty():
+		_enemy_act(s, id)
+		return
+	var o: Dictionary = e.owed.pop_front()
+	var own := [e.intent, e.intent_target, e.get("intent_lock", false)]
+	e.intent = String(o.intent)
+	e.intent_target = int(o.target)
+	e.intent_lock = bool(o.lock)
+	_enemy_act(s, id)
+	e.intent = own[0]
+	e.intent_target = own[1]
+	e.intent_lock = own[2]
+
+## The unit as the foes' queue shows it at place `i`: the foe itself, or, for a place that holds an owed action, a
+## copy carrying that action's intent and target (for intent_of, victim_of and the interface; never to be changed).
+static func queue_view(s: Dictionary, i: int) -> Dictionary:
+	var q: Array = s.get("enemy_queue", [])
+	if i < 0 or i >= q.size():
+		return {}
+	var e := find(s, q[i])
+	if e.is_empty() or e.get("postponed", false):
+		return e
+	var k := 0   # which of this foe's places this is
+	for j in i:
+		if q[j] == q[i]:
+			k += 1
+	var ow: Array = e.get("owed", [])
+	if k >= ow.size():
+		return e
+	var v: Dictionary = e.duplicate()
+	v.intent = String(ow[k].intent)
+	v.intent_target = int(ow[k].target)
+	v.intent_lock = bool(ow[k].lock)
+	v.owed_place = true
+	return v
+
+static func _enemy_act(s: Dictionary, id: int) -> void:
 	_foes_turn_start(s)
 	var e := find(s, id)
 	if e.is_empty() or e.dead or s.outcome != "":
@@ -901,6 +949,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	if e.st.stun > 0:
 		e.st.stun = 0
 		e.st.tenacity = TENACITY_FOE
+		e.ten_delay = false
 		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned", "sfx": "stun"})
 		_log(s, "%s is stunned and loses its action." % e.name)
 		if RULES.traits:
@@ -909,6 +958,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	if e.st.freeze > 0:
 		e.st.freeze = 0
 		e.st.tenacity = TENACITY_FOE
+		e.ten_delay = false
 		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen", "sfx": "frozen"})
 		_log(s, "%s is frozen solid and loses its action." % e.name)
 		if RULES.traits:
@@ -1880,29 +1930,28 @@ static func _take_prime(s: Dictionary, ctx: Dictionary, half: bool) -> int:
 	s.primes_consumed = s.get("primes_consumed", 0) + 1
 	return int(ceil(p / 2.0)) if half else p
 
+## Delay (Cole, 2026-12-10): the foe's action is put off to the next round and is owed: it comes then, ahead of that
+## round's own action (choose_intents), so a Delay buys time and never takes an action away. The Delayed foe gains
+## Tenacity, so it cannot be Delayed, Stunned or Frozen in the round it pays. The Chronomancer's Stopped Clock may Delay
+## a foe that only a Delay is holding; what it owes then comes together, a round later.
 static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	if t.side != "enemy" or t.dead:
 		return
-	if s.lockdown_used.get(t.id, false) or t.st.tenacity > 0:
+	var again: bool = Paths.delay_repeats(actor) and t.get("ten_delay", false)
+	if s.lockdown_used.get(t.id, false) or (t.st.tenacity > 0 and not again):
 		_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
 		return
 	s.lockdown_used[t.id] = true
 	t.delayed_round = s.round
 	tally(s, "delay")   # starting-deck task (only heroes Delay foes)
 	Paths.delayed(s, actor, t)
-	var q: Array = s.enemy_queue
-	if q.has(t.id):
-		if t.get("postponed_last", false) and not Paths.delay_repeats(actor):
-			q.erase(t.id)
-			q.append(t.id)
-			_ev(s, {"t": "status", "unit": t.id, "text": "Will not wait again"})
-			_log(s, "%s already waited a round; it acts last instead." % t.name)
-		else:
-			# Gate 3 review: a Delayed foe's action waits until next round, where it acts first (never twice in a row)
-			t.postponed = true
-			t.postponed_last = true
-			_ev(s, {"t": "status", "unit": t.id, "text": "Postponed"})
-			_log(s, "%s's action is postponed to next round." % t.name)
+	if s.enemy_queue.has(t.id):
+		t.postponed = true
+		if int(t.st.tenacity) == 0 or again:
+			t.ten_delay = true   # held by a Delay alone, not by a lost turn
+		t.st.tenacity = max(int(t.st.tenacity), TENACITY_FOE)
+		_ev(s, {"t": "status", "unit": t.id, "text": "Delayed"})
+		_log(s, "%s's action is put off to next round, when it comes on top of that round's own." % t.name)
 
 static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, physical: bool, opts: Dictionary) -> int:
 	if t.is_empty() or t.dead:
@@ -2645,6 +2694,8 @@ static func end_round(s: Dictionary) -> void:
 		if not fs.has("taunt"):
 			u.st.taunt = 0
 		u.st.tenacity = max(0, int(u.st.tenacity) - 1)   # lasts through the unit's next round (see TENACITY_FOE)
+		if int(u.st.tenacity) == 0:
+			u.ten_delay = false
 		u.st.twice = 0   # Laid Open lasts the round it was laid
 		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):

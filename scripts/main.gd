@@ -1144,16 +1144,20 @@ func _rebuild_timeline() -> void:
 		e.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		timeline_plan.add_child(e)
 	for i in s.enemy_queue.size():
-		var en := Combat.find(s, s.enemy_queue[i])
+		var en := Combat.queue_view(s, i)   # the foe, or its owed (Delayed) action for a place that holds one
 		if en.is_empty():
 			continue
 		var it := Combat.intent_of(en)
 		var fo := foe_outcome(en.id)
 		var sub: String
-		if fo.lost != "":
+		if fo.lost == "Waits":
+			sub = "Delayed · comes next round"   # owed, not lost (2026-12-10)
+		elif fo.lost != "":
 			sub = "%s · loses its turn" % fo.lost
 		else:
 			sub = intent_tail(en).trim_prefix("· ")
+			if en.get("owed_place", false):
+				sub = (sub + " · " if sub != "" else "") + "owed"
 			if fo.note != "":
 				sub = (sub + " · " if sub != "" else "") + fo.note
 		var kind_col := {"attack": UiStyle.RED, "heal": UiStyle.GREEN, "debuff": UiStyle.VIOLET, "defend": UiStyle.BLUE}
@@ -1164,7 +1168,9 @@ func _rebuild_timeline() -> void:
 			slot.tooltip_text += "\nWith this Ordo: " + fo.note
 		if fo.lost != "":
 			slot.modulate = Color(0.62, 0.66, 0.74, 0.8)   # the ice greys it out: this blow will not come
-			slot.tooltip_text += "\n%s: it loses this turn." % fo.lost
+			slot.tooltip_text += "\nDelayed: this comes next round, on top of that round's own action." if fo.lost == "Waits" else "\n%s: it loses this turn." % fo.lost
+		if en.get("owed_place", false):
+			slot.tooltip_text += "\nDelayed last round: it comes now, ahead of this round's own action."
 		if String(it.get("target", "")) in Combat.RANK_TARGETS and not en.get("intent_lock", false):
 			slot.tooltip_text += "\nHits whoever stands in that rank."
 		timeline_enemy.add_child(slot)
