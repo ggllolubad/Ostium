@@ -20,10 +20,10 @@ module.exports = () => {
   // the arc of the turned blow, from toward the company round to the neighbour
   C.smear([A.head[0] - 160, A.head[1] + 20], [A.blade[0], A.blade[1]], -80, 30);
   // the dark glass with the bell in it, swinging over two small hooded heads
-  S.handMirror(C, M, 76, -6, { frame: '#2a1e18', glass: '#2a2234' });
+  S.handMirror(C, M, 76, -6, { frame: '#2a1e18', glass: '#08070c' });   // black glass (touch-up 2026-12-09)
   C.raw(`<clipPath id="kg"><circle cx="${M[0]}" cy="${M[1]}" r="74"/></clipPath><g clip-path="url(#kg)">`);
-  for (const dx of [-26, 26]) C.raw(`<path d="M${M[0] + dx - 18},${M[1] + 80}L${M[0] + dx - 14},${M[1] + 40}Q${M[0] + dx},${M[1] + 22} ${M[0] + dx + 14},${M[1] + 40}L${M[0] + dx + 18},${M[1] + 80}Z" fill="#0a0810"/><circle cx="${M[0] + dx - 5}" cy="${M[1] + 42}" r="2.4" fill="${C.pal[3]}"/><circle cx="${M[0] + dx + 4}" cy="${M[1] + 42}" r="2.4" fill="${C.pal[3]}"/>`);
-  C.raw(`<g transform="rotate(16 ${M[0]} ${M[1] - 60})"><path d="M${M[0]},${M[1] - 70}L${M[0]},${M[1] - 40}" stroke="#a89870" stroke-width="3"/><path d="M${M[0] - 26},${M[1] + 8}Q${M[0] - 24},${M[1] - 40} ${M[0]},${M[1] - 44}Q${M[0] + 24},${M[1] - 40} ${M[0] + 26},${M[1] + 8}Z" fill="#a89870" stroke="#16120e" stroke-width="3"/><circle cx="${M[0]}" cy="${M[1] + 12}" r="6" fill="#16120e"/></g>`);
-  C.raw(`<path d="M${M[0] - 60},${M[1] - 30}a70,70 0 0,1 30,-30" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.35"/></g>`);
+  for (const dx of [-26, 26]) C.raw(`<path d="M${M[0] + dx - 18},${M[1] + 80}L${M[0] + dx - 14},${M[1] + 40}Q${M[0] + dx},${M[1] + 22} ${M[0] + dx + 14},${M[1] + 40}L${M[0] + dx + 18},${M[1] + 80}Z" fill="#2c2638"/><circle cx="${M[0] + dx - 5}" cy="${M[1] + 42}" r="2.4" fill="${C.pal[3]}"/><circle cx="${M[0] + dx + 4}" cy="${M[1] + 42}" r="2.4" fill="${C.pal[3]}"/>`);
+  C.raw(`<g transform="rotate(16 ${M[0]} ${M[1] - 60})"><path d="M${M[0]},${M[1] - 70}L${M[0]},${M[1] - 40}" stroke="#a89870" stroke-width="3"/><path d="M${M[0] - 26},${M[1] + 8}Q${M[0] - 24},${M[1] - 40} ${M[0]},${M[1] - 44}Q${M[0] + 24},${M[1] - 40} ${M[0] + 26},${M[1] + 8}Z" fill="#6a6052" stroke="#16120e" stroke-width="3" opacity="0.8"/><circle cx="${M[0]}" cy="${M[1] + 12}" r="6" fill="#16120e"/></g>`);
+  C.raw(`<path d="M${M[0] - 60},${M[1] - 30}a70,70 0 0,1 30,-30" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.5"/></g>`);
   return C.svg();
 };
