@@ -100,6 +100,67 @@ static func write_text(p: String, text: String) -> bool:
 		DirAccess.remove_absolute(_abs(bak))
 	return true
 
+# ------------------------------------------------------------------ dated backups (2026-12-10)
+## write_text keeps the old file only until the new one is in place, so a save damaged later (a disk fault, a sync
+## tool, a hand edit) had nothing behind it, and a save that would not read was silently replaced by a new abbey.
+## A save that reads whole is now copied into backups/ under a dated name at each launch (and when a co-op gate
+## opens); the newest KEEP_BACKUPS of each kind are kept.
+const BACKUPS := "backups"
+const KEEP_BACKUPS := 3
+static var _backed := {}
+
+static func backup(file: String, tag := "launch", again := false) -> void:
+	var src := path(file)
+	var key := src + "|" + tag
+	if (_backed.has(key) and not again) or not FileAccess.file_exists(src):
+		return
+	_backed[key] = true
+	var text := FileAccess.get_file_as_string(src)
+	if typeof(JSON.parse_string(text)) != TYPE_DICTIONARY:
+		return   # never set an unreadable file among the good backups
+	var stamp := Time.get_datetime_string_from_system(false, false).replace("-", "").replace(":", "").replace("T", "_")
+	write_text(dir.path_join(BACKUPS).path_join("%s_%s_%s.json" % [file.get_basename(), stamp, tag]), text)
+	var mine := backups_of(file).filter(func(n): return String(n).ends_with("_%s.json" % tag))
+	for n in mine.slice(KEEP_BACKUPS):
+		remove(dir.path_join(BACKUPS).path_join(n))
+
+## The backups of a save file, newest first (their names sort by date).
+static func backups_of(file: String) -> Array:
+	var out := []
+	var d := dir.path_join(BACKUPS)
+	if not DirAccess.dir_exists_absolute(_abs(d)):
+		return out
+	for n in DirAccess.get_files_at(d):
+		if n.begins_with(file.get_basename() + "_") and n.ends_with(".json"):
+			out.append(n)
+	out.sort()
+	out.reverse()
+	return out
+
+## The newest backup of a save file that still reads: {v: its contents, name: the backup's file name}, or {} if none.
+static func read_backup(file: String) -> Dictionary:
+	for n in backups_of(file):
+		var v = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(BACKUPS).path_join(n)))
+		if typeof(v) == TYPE_DICTIONARY and not v.is_empty():
+			return {"v": v, "name": n}
+	return {}
+
+## Moves a save that will not read out of the way (as <file>.unreadable) so nothing writes over it, and clears the
+## leftovers beside it. Returns false if there was nothing to move.
+static func set_aside(p: String) -> bool:
+	var moved := false
+	for cand in [p, p + ".bak", p + ".tmp"]:
+		if not FileAccess.file_exists(cand):
+			continue
+		if not moved:
+			var dest := p + ".unreadable"
+			if FileAccess.file_exists(dest):
+				DirAccess.remove_absolute(_abs(dest))
+			moved = DirAccess.rename_absolute(_abs(cand), _abs(dest)) == OK
+		if FileAccess.file_exists(cand):
+			DirAccess.remove_absolute(_abs(cand))
+	return moved
+
 static func write_json(p: String, v: Variant) -> bool:
 	return write_text(p, JSON.stringify(v))
 

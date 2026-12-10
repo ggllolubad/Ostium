@@ -79,6 +79,8 @@ func host(name: String) -> String:
 		return "Could not open port %d (error %d). Another copy may be hosting already." % [PORT, err]
 	multiplayer.multiplayer_peer = peer
 	is_host = true
+	# companions change this abbey from their own machines (_c_meta), so a dated copy is kept from before they could
+	SaveIO.backup("meta.json", "coop", true)
 	my_name = name if name != "" else "Player 1"
 	my_slot = 1
 	players = [{"peer": 1, "slot": 1, "name": my_name}]

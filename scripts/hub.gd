@@ -877,7 +877,8 @@ func _leave_company() -> void:
 		main.coop_lost()
 
 ## A short line on a parchment slip at the foot of the view, fading after a while.
-func note(text: String) -> void:
+## `hold`: seconds it stays before it fades (longer for something the player must not miss).
+func note(text: String, hold := 4.0) -> void:
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", ShopPanel.sbox("btn", 18))
 	var l := Label.new()
@@ -895,7 +896,7 @@ func note(text: String) -> void:
 	box.reset_size()
 	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - 40)
 	var tw := box.create_tween()
-	tw.tween_interval(4.0)
+	tw.tween_interval(hold)
 	tw.tween_property(box, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(box.queue_free)
 
@@ -1110,6 +1111,9 @@ func enter() -> void:
 	input_on = true
 	hud.visible = true
 	show_garth()
+	if Run.save_notice != "":
+		note(Run.save_notice, 16.0)   # a save that would not read: said once, where the player will see it
+		Run.save_notice = ""
 
 # ================================================================== title
 var title_ui: Control

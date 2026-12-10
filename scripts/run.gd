@@ -15,6 +15,8 @@ static var meta: Dictionary = {}
 ## disk are never touched; the host's are the ones written. meta_hook (set by Coop) hears every meta save.
 static var guest := false
 static var meta_hook: Callable = Callable()
+## Set when the abbey's save would not read at load: what happened, for the yard to tell the player once.
+static var save_notice := ""
 static var playtest_override := -1   # a guest follows the host's Debug switch: -1 own setting, 0 off, 1 on
 static var C: Dictionary = Data._load_json("res://data/run.json")
 
@@ -77,7 +79,20 @@ static func meta_load() -> void:
 	if guest:
 		return   # a guest keeps the host's abbey it was sent
 	meta = {"ostia": 0, "unlocked": [], "wins": 0, "runs": 0, "best_depth": 0, "doors": ["drowned"], "cleared": []}
+	SaveIO.backup("meta.json")   # a dated copy of a save that reads, once a launch, before anything writes over it
 	var v := SaveIO.read_json(meta_path())
+	if v.is_empty() and SaveIO.exists(meta_path()):
+		# the save is there and will not read (2026-12-10: this used to begin a new abbey without a word, and the next
+		# save wrote over the damaged file). It is set aside untouched, and the newest backup that reads takes its place.
+		var b := SaveIO.read_backup("meta.json")
+		SaveIO.set_aside(meta_path())
+		if not b.is_empty():
+			v = b.v
+			SaveIO.write_json(meta_path(), v)
+			save_notice = "Your save could not be read. The abbey has been restored from the last backup that could (%s). The unreadable file is kept beside your saves as meta.json.unreadable." % String(b.name).get_basename()
+		else:
+			save_notice = "Your save could not be read and no backup was found, so a new abbey has been begun. The unreadable file is kept beside your saves as meta.json.unreadable."
+		push_warning("Run.meta_load: " + save_notice)
 	if not v.is_empty():
 		meta.merge(_migrate_meta(Data._ints(v)), true)
 	meta.version = SAVE_VERSION
