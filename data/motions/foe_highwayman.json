@@ -1,0 +1,35 @@
+{
+ "base": "foe_grip_polearm",
+ "slots": {
+  "strike": [
+   "shoot"
+  ],
+  "heavy": [
+   "shoot"
+  ],
+  "sweep": [
+   "shoot"
+  ],
+  "hex": [
+   "hex"
+  ],
+  "guard": [
+   "guard"
+  ],
+  "protect": [
+   "protect"
+  ],
+  "aid": [
+   "rouse"
+  ],
+  "self": [
+   "rouse"
+  ],
+  "focus": [
+   "rouse"
+  ],
+  "dodge": [
+   "guard"
+  ]
+ }
+}

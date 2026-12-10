@@ -13,6 +13,7 @@ rulers get their signature moves that way.
 """
 import json, os, copy
 from hero_motions import K, clip
+import foe_grips
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
 
@@ -289,31 +290,6 @@ def scaled(d, lean=1.0, reach=1.0, off=1.0, head=1.0):
 HANGING = ["chain", "rope", "lantern", "lamp", "censer", "cage", "bucket", "keys", "sack", "hourglass", "scales", "noose", "pendant"]
 
 
-if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
-    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.15, head=0.7, off=1.0), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
-            "coil": scaled(coil(), lean=0.15, reach=0.45, head=0.7), "mass": scaled(mass(), lean=0.15)}
-    # rooted: seated on a throne, lying on a tail, growing from the floor. The body acts, the base never moves.
-    for plan in ("humanoid", "coil", "mass", "beast"):
-        sets[plan + "_rooted"] = scaled(copy.deepcopy(sets[plan]), lean=0.0, off=0.0)
-        sets[plan + "_rooted"]["floor_lift"] = False   # a base fixed to the world is never lifted off it
-    for name, d in sets.items():
-        d = copy.deepcopy(d)
-        d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity
-        d["floor_props"] = True   # a staff or pole swung into the floor comes to rest on it
-        d["floor"] = ["skirt", "robe", "cloak", "apron", "tabard", "hem", "dress", "gown", "throne", "chair", "seat"]
-        with open(os.path.join(OUT, f"foe_{name}.json"), "w") as fh:
-            json.dump(d, fh, indent=1)
-        print("wrote foe_" + name)
-    assign = {"rigs": {
-        "drowned_king": "foe_humanoid_rooted", "siren": "foe_humanoid_rooted", "kraken_arm": "foe_coil_rooted",
-        "crucible": "foe_mass", "green_lion": "foe_beast", "best_families": "foe_mass", "burning_lung": "foe_mass_rooted",
-    }}
-    with open(os.path.join(OUT, "foes.json"), "w") as fh:
-        json.dump(assign, fh, indent=1)
-    print("wrote foes.json")
-
-
 # ------------------------------------------------------------------ foes whose two-handed hold the arm cannot keep
 # (motion_audit, 2026-12-04): their off hand left the pole by 40-160 px or bent the elbow through itself, so they hold
 # it in one hand. Each gets a set of its own: its archetype with grips turned off.
@@ -348,17 +324,63 @@ def plan_of(B):
     return plan
 
 
-def no_grips():
+def figure_files():
+    """A set of its own for each foe that changes something on top of its archetype or grip: a hold the arm cannot keep
+    (NO_GRIPS), a seated, kneeling or mounted pose (the grip's rooted set), shooting (draw and loose for every blow), a
+    weapon in each hand (both arms swing)."""
     assign = json.load(open(os.path.join(OUT, "foes.json"))).get("rigs", {})
+    E = json.load(open(os.path.join(OUT, "..", "enemies.json")))
+    extra = foe_grips.specials(E)
     for key in NO_GRIPS:
-        if os.path.exists(os.path.join(OUT, f"foe_{key}.json")) and key not in NO_GRIPS:
-            continue
+        extra.setdefault(key, {})["grips"] = []
+    for key, x in sorted(extra.items()):
         B = json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["bones"]
-        base = assign.get(key, "foe_" + plan_of(B))
+        d = {"base": assign.get(key, "foe_" + plan_of(B))}
+        if x.get("seated") and not d["base"].endswith("_rooted"):
+            d["base"] += "_rooted"
+        if "grips" in x:
+            d["grips"] = []
+        if x.get("dual"):
+            d["dual"] = True
+        if "slots" in x:
+            d["slots"] = dict(SLOTS, **x["slots"])
         with open(os.path.join(OUT, f"foe_{key}.json"), "w") as f:
-            json.dump({"base": base, "grips": []}, f, indent=1)
-    print("one-handed holds:", len(NO_GRIPS))
+            json.dump(d, f, indent=1)
+    print("figures with a set of their own on top of their grip:", len(extra))
+
+
+def write_sets():
+    os.makedirs(OUT, exist_ok=True)
+    sets = {"humanoid": humanoid(), "beast": scaled(beast(), lean=0.15, head=0.7, off=1.0), "flier": scaled(flier(), lean=0.35, off=1.2, head=0.7),
+            "coil": scaled(coil(), lean=0.15, reach=0.45, head=0.7), "mass": scaled(mass(), lean=0.15)}
+    # rooted: seated on a throne, lying on a tail, growing from the floor. The body acts, the base never moves.
+    for plan in ("humanoid", "coil", "mass", "beast"):
+        sets[plan + "_rooted"] = scaled(copy.deepcopy(sets[plan]), lean=0.0, off=0.0)
+        sets[plan + "_rooted"]["floor_lift"] = False   # a base fixed to the world is never lifted off it
+    # the human-bodied regular foes and elites play their grip's set (foe_grips.py); hits, death and step are shared
+    shared = base()
+    shared["idle_dd"] = sets["humanoid"]["idle_dd"]
+    sets.update(foe_grips.sets(shared, scaled))
+    for name, d in sets.items():
+        d = copy.deepcopy(d)
+        d["auto_dyn"] = True   # capes, hair, rags, skirts and hanging props found by name swing under gravity
+        d["floor_props"] = True   # a staff or pole swung into the floor comes to rest on it
+        d["floor"] = ["skirt", "robe", "cloak", "apron", "tabard", "hem", "dress", "gown", "throne", "chair", "seat"]
+        with open(os.path.join(OUT, f"foe_{name}.json"), "w") as fh:
+            json.dump(d, fh, indent=1)
+        print("wrote foe_" + name)
+    assign = {"rigs": {
+        "drowned_king": "foe_humanoid_rooted", "siren": "foe_humanoid_rooted", "kraken_arm": "foe_coil_rooted",
+        "crucible": "foe_mass", "green_lion": "foe_beast", "best_families": "foe_mass", "burning_lung": "foe_mass_rooted",
+    }}
+    E = json.load(open(os.path.join(OUT, "..", "enemies.json")))
+    rig_plan = lambda k: plan_of(json.load(open(os.path.join(OUT, "..", "rigs_li", k + ".json")))["bones"])
+    assign["rigs"].update(foe_grips.assign(E, rig_plan))
+    with open(os.path.join(OUT, "foes.json"), "w") as fh:
+        json.dump(assign, fh, indent=1)
+    print("wrote foes.json")
 
 
 if __name__ == "__main__":
-    no_grips()
+    write_sets()
+    figure_files()
