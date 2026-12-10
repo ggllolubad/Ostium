@@ -1737,7 +1737,7 @@ func show_event(n: Dictionary) -> void:
 	var e := Run.event_for(n)
 	_writ(e.title, Run.world_name(), "", "event")
 	Tutor.offer.call_deferred("event")
-	_story_art(_room_art(), STORY_ART_POS, STORY_ART_SIZE)
+	_story_art(_event_art(e), STORY_ART_POS, STORY_ART_SIZE)
 	# the event opens with an illuminated initial, and is written onto the page
 	var t := _rich("[i]" + UiFlair.initial(e.text, 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 230), 24)
 	UiFlair.write_in(t, 1.1, 0.25)
@@ -1745,13 +1745,16 @@ func show_event(n: Dictionary) -> void:
 	var y := 468.0
 	for o in e.options:
 		var ok := Run.option_ok(o)
-		_slip(String(o.label), Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
+		var label := String(o.label)
+		if Run.option_relic_lost(o):
+			label += ": the company can carry no more relics"
+		_slip(label, Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
 		y += 96.0
 
 func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 	var res := Run.apply_option(o)
 	_writ(Run.event_for(n).title, Run.world_name(), "", "event")
-	_story_art(_room_art(), STORY_ART_POS, STORY_ART_SIZE)
+	_story_art(_event_art(Run.event_for(n)), STORY_ART_POS, STORY_ART_SIZE)
 	var t := _rich("[i]" + String(res.text) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 260), 24)
 	UiFlair.write_in(t, 0.9, 0.1)
 	if not res.notes.is_empty():
@@ -1773,6 +1776,16 @@ const STORY_ART_POS := Vector2(140, 186)
 const STORY_ART_SIZE := Vector2(600, 540)
 const STORY_X := 790.0
 const STORY_W := 680.0
+
+## An event's own illustration when it has one (assets/art/events/<id>.webp or .png, 600 x 540 or the same shape
+## larger), else the room's far painting, as every event used before 2026-12-10. Drop a picture in under the event's
+## id and the page shows it; nothing else needs changing.
+func _event_art(e: Dictionary) -> String:
+	for ext in ["webp", "png"]:
+		var p := "res://assets/art/events/%s.%s" % [String(e.get("id", "")), ext]
+		if ResourceLoader.exists(p):
+			return p
+	return _room_art()
 
 ## The current room's far painting (the world's own art), for the story page.
 func _room_art() -> String:

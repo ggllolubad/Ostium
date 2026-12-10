@@ -1235,6 +1235,8 @@ static func event_for(n: Dictionary) -> Dictionary:
 	return {}
 
 static func option_ok(o: Dictionary) -> bool:
+	if option_relic_lost(o):
+		return false
 	var req: Dictionary = o.get("req", {})
 	for k in req:
 		if k == "gold":
@@ -1243,6 +1245,14 @@ static func option_ok(o: Dictionary) -> bool:
 		elif r.supplies.get(k, 0) < req[k]:
 			return false
 	return true
+
+## True when the option would give a relic and the company can carry no more (2026-12-10: such an option used to take
+## its price and give nothing). The event page shuts the option and says why.
+static func option_relic_lost(o: Dictionary) -> bool:
+	for x in o.get("outcome", []):
+		if x.get("t", "") == "relic":
+			return not relic_left()
+	return false
 
 ## Applies an event option. Returns {text, fight?, card_for?, remove?}.
 static func apply_option(o: Dictionary) -> Dictionary:
