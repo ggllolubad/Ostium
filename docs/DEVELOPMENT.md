@@ -66,6 +66,33 @@ Paths (Cole, 2026-12-09): `data/paths.json` holds each path's rider (its text an
 
 The locked card pool (Cole, 2026-12-09): `data/card_unlocks.json` lists every card that starts locked, edited by hand like the rest of `data/` (its old generator, `tools/content/card_unlocks.py`, was removed). Each entry has the calling (`cls`), a `tier` (`early`, `progress` shown as Steady, or `hard`), and a task: `kind` `tally` (a lifetime count such as `status_bleed` or `pathruns_thornguard`), `fight` (the best count in one fight, kept as `fight_<key>`), `feat` (done once) or `progress` (levels, worlds, vows), with its `key`, `need` and player-facing `text`. A card not listed is open from the start; every starting-deck card stays open, and each path keeps one legendary open so the midpoint guardian always has one to offer (`check_data.py` checks both). The rules are in `scripts/unlocks.gd`. An older save is checked against the list once when it loads (save version 3) and what it has earned is shown at the end of its next descent; a co-op guest's own save earns from the same counts. The full design and its second pass: the "Ostium: the locked card pool" doc. Tests: `tests/unlocks_test.gd`.
 
+## Release gate
+
+`tools/run_tests.sh` runs `check_data.py` and the headless tests, and the playtest workflow runs it after the import and before any export: a failing test stops the build, so nothing untested is published (2026-12-10; before this every push published unchecked). Run it yourself before pushing to `living-ink`:
+
+```
+godot --headless --path . --import
+GODOT=/path/to/godot bash tools/run_tests.sh
+```
+
+The gate reads what each test prints, not its exit code: a test that loads the main scene aborts as the engine shuts down (a crash on exit, still being traced), with its checks already passed. Add a new test's name to the list in the script. Left out on purpose: `sim_test` and `ui_play` (minutes long), `coop_test` (two processes), and `dec08_check`, which drives the mouse and so needs a display (`xvfb-run`).
+
+## Saves
+
+Saves are written through `SaveIO` (atomic write, read back before it replaces anything). A save that reads is also copied to `backups/` in the save folder under a dated name at each launch, and when a co-op gate opens; the newest 3 of each kind are kept. If `meta.json` will not read, it is set aside as `meta.json.unreadable`, the newest backup that reads takes its place and the yard tells the player (`Run.save_notice`). Test: `tests/save_backup_test.gd`.
+
+## Combat rules settled 2026-12-10
+
+Rulings from the 2026-12-09 review, each with a test:
+
+- **Tenacity** (`tenacity_test`): a unit that loses its turn to Stun or Freeze cannot be Stunned, Frozen or Delayed again until the end of its next round. One rule for heroes and foes.
+- **Delay** (`delay_test`): the Delayed action is owed. Next round the foe holds a place in the queue for it ahead of its own action (`Combat.queue_view` shows it to the interface). The Delayed foe gains Tenacity.
+- **Ruler phases** (`phase_enrage_test`): no single blow, Conjunction or tick passes a ruler's next HP threshold (`RULES.phase_cap`).
+- **Enrage** (`phase_enrage_test`): every foe gains 1 Might a round from round 10, or round 15 against a guardian or a ruler (`RULES.enrage*`; the fight's setup names the round, `Combat.enrage_from_for`). The crypt never enrages.
+- **Threat** (`review_fixes_test`): follows the worlds cleared, on every descent, not the descents won.
+- **Turning back** (`abandon_test`): `Run.abandon(keep)`; out of a fight it is a rout. Figures in `data/abbey.json` "abandon".
+- **Fight rolls**: `Combat._rand` is a 64-bit step with mixed output. Never take `% n` of a raw linear generator: its low bits cycle.
+
 ## Tests (headless)
 
 ```
@@ -73,7 +100,7 @@ godot --headless --path . --import
 godot --headless --path . --script res://tests/abbey_test.gd
 ```
 
-Also: `road_test`, `map_back_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
+Also: `road_test`, `map_back_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`, and the rest of `tests/` (the release gate above runs most of them). `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
 
 Store and README screenshots come from `tests/shot.gd` (`NOLESSONS=1` hides lesson boxes):
 
