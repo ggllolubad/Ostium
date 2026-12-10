@@ -1176,7 +1176,8 @@ function hiveQueen() {
   // ---- the spire wall: chewed hive paper in bands, ribbed, its broken edge torn open on the right; brood comb with
   // grubs, scorched strike channels, fruiting stalks and mould; the floor of paper debris
   f.bone('spire');
-  const WL = [[0, 0], [1030, 0], [1070, 160], [1010, 330], [1090, 560], [1030, 760], [1110, 980], [1050, 1200], [1120, 1400], [1080, 1570], [0, 1570]];
+  // its back and top round off past the old box rather than ending on it (Cole, 2026-12-09: nothing cut off in a box)
+  const WL = [[-30, 1570], [-56, 1100], [-40, 600], [-10, 260], [60, 90], [200, 10], [420, -24], [700, -20], [900, -6], [1030, 0], [1070, 160], [1010, 330], [1090, 560], [1030, 760], [1110, 980], [1050, 1200], [1120, 1400], [1080, 1570]];
   f.part(WL, X.PAP(f, { maxShade: 20, shade: 0.2 }));
   X.clipDraw(f, WL, () => {
     for (let i = 0; i < 34; i++) { const y = i * 48 + R2(f, -10, 10), w = R2(f, 4, 22), pts = []; for (let k = 0; k <= 8; k++) pts.push([k * 140, y + Math.sin(k * 0.9 + i) * 14 + (k - 4) * (k - 4) * 1.2]); f.stroke(pts, w, f.r() < 0.5 ? mix(P.paper, '#000', 0.3) : P.paperL, { op: 0.35 }); } // pulp bands, scallops of chewed wood laid course by course

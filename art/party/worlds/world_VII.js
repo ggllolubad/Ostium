@@ -1402,19 +1402,13 @@ function leviathan() {
   const hinge = [760, 1080], eyeC = [590, 970];
   f.joint('ice', [800, GY]).joint('back', [200, 1000], 'ice').joint('skull', [560, 1300], 'ice').joint('jaw', hinge, 'skull').joint('eye', eyeC, 'skull').joint('plates', [700, 1500], 'ice');
 
-  // ---- the frozen sea behind: flat pack to the horizon, a far hull locked in it with a mast leaning
+  // (Cole, 2026-12-09: no frozen sea or far hull painted behind it any more; the room's own ice and fleet show round it,
+  // and a backdrop the width of the old box showed as a pale panel with straight edges once the box was gone)
   f.bone('ice');
-  f.part([[0, 1110], [1600, 1060], [1600, 1600], [0, 1600]], X.IC({ fill: '#aebcc6', shade: 0.1, inkW: 1.4, texOp: 0.6 }));
-  for (let i = 0; i < 6; i++) f.line([[0, 1130 + i * 22], [400, 1120 + i * 24], [900, 1110 + i * 26], [1600, 1080 + i * 28]], 1.2, '#8a9cab', { op: 0.5 - i * 0.05 }); // pressure ridges far off
-  f.part([[1190, 1110], [1330, 1056], [1520, 1056], [1600, 1072], [1600, 1150], [1250, 1160]], { fill: PAL.hull, shadow: '#040405', tex: 'wood700', shade: 0.2, inkW: 1.6 });
-  for (let i = 0; i < 4; i++) f.line([[1210 + i * 10, 1112 + i * 10], [1600, 1078 + i * 12]], 1.4, '#3a3e46', { op: 0.6 });
-  f.part(limb([1420, 1066], [1480, 640], 18, 12, { steps: 6 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700' });
-  rope(f, [[1478, 670], [1540, 840], [1600, 1000]], 3, PAL.rope); rope(f, [[1474, 720], [1400, 900], [1330, 1056]], 3, PAL.rope);
-  X.rime([[1330, 1056], [1520, 1056], [1600, 1070]], 16, -1); X.icicles([[1250, 1160], [1600, 1150]], 8, 40, 9);
 
   // ---- the back: a long black hump arching out of the ice behind the head, the fleet's wreckage frozen into it
   f.bone('back');
-  const back = [[0, 1110], [0, 860], [60, 810], [160, 780], [270, 786], [350, 820], [400, 900], [414, 1000], [414, 1110]];
+  const back = [[-20, 1110], [-46, 1000], [-36, 910], [0, 852], [60, 810], [160, 780], [270, 786], [350, 820], [400, 900], [414, 1000], [414, 1110]];
   f.part(back, HD());
   clipDraw(f, back, () => {
     f.flat([[0, 850], [80, 806], [180, 782], [280, 792], [350, 830], [250, 826], [140, 834], [40, 876]], hideL, { op: 0.5 }); // the lit top of the hump
@@ -1443,16 +1437,12 @@ function leviathan() {
   // ---- the far side of the upper jaw's teeth, seen across the open gape (on the skull, behind the lower jaw)
   f.bone('skull');
   for (let i = 0; i < 7; i++) { const b0 = lerp([1150, 520], [1500, 330], i / 6), tip = add(b0, rot([0, 40 + (i % 2) * 14], 0.6)); f.part([add(b0, [-10, -4]), add(b0, [10, 4]), [...tip, 1]], { fill: '#9aa6ae', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); }
-  // ---- the mouth, riding on the jaw and reaching up past the upper gum so no gap opens when it swings
+  // ---- the mouth: open, no cavity, tongue or throat drawn in it, the room behind shows through (Cole, 2026-12-09); the
+  // lower teeth ride on the jaw
   f.bone('jaw');
   const lowTop = [[770, 1060], [900, 990], [1060, 900], [1230, 800], [1390, 712], [1480, 670], [1524, 660]];
   const upGum = [[1528, 304], [1440, 334], [1330, 392], [1170, 492], [1010, 600], [880, 708], [790, 826], [745, 934], [730, 1040]];
-  f.flat([[770, 1060], [900, 990], [1060, 900], [1130, 858], [1090, 540], [1010, 570], [880, 678], [790, 796], [745, 904], [726, 1040]], gum); // the cavity behind the cheeks
-  f.flat([[1060, 900], [1130, 858], [1200, 816], [1160, 500], [1090, 540]], gum, { op: 0.6 });
   for (let i = 0; i < 6; i++) { const b0 = lerp([1200, 790], [1500, 640], i / 5), tip = add(b0, rot([0, -40 - (i % 2) * 12], -0.45)); f.part([add(b0, [-10, 4]), add(b0, [10, -4]), [...tip, 1]], { fill: '#9aa6ae', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); }
-  for (let k = 0; k < 5; k++) { const q = lerp([840, 860], [1080, 600], k / 5); f.line([add(q, [-20, 30]), add(q, [10, 6]), add(q, [40, 20])], 3, '#3e3a44', { op: 0.7 }); } // ridges on the palate
-  f.flat([[800, 1050], [960, 980], [1100, 900], [1080, 930], [940, 1010]], '#3a3640', { op: 0.9 }); // the tongue, lying in the floor of the mouth
-  f.flat([[740, 1050], [790, 1000], [800, 930], [760, 900], [736, 980]], '#08080c', { op: 0.9 }); // the throat going down into the dark
   // the lower jaw: long and deep, the throat pleats running along its underside
   const jaw = [...lowTop, [1540, 680], [1538, 730], [1500, 796], [1380, 890], [1220, 1004], [1060, 1110], [930, 1196], [862, 1262], [832, 1320], [760, 1320], [742, 1150]];
   f.part(jaw, HD());

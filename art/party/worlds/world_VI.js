@@ -1109,13 +1109,11 @@ function thunderWhale() {
   const H0 = [50, 268], jawA = deg(13), jw = (u, v) => add(H0, rot([u - H0[0], v - H0[1]], jawA));
   const jawUp = [[20, 262], [200, 250], [400, 240], [600, 230], [760, 222], [850, 216]], jawE = u => tab(jawUp, u);
   f.joint('water', [W / 2, wl]).joint('body', L(-300, 0), 'water').joint('jaw', L(...H0), 'body').joint('fin', [700, 1390], 'body').joint('ropes', L(300, -380), 'body').joint('arcs', L(400, -620), 'body');
-  // ---- the sea behind the breach
-  f.bone('water');
-  f.part([[0, wl - 10], [W, wl - 30], [W, Hh], [0, Hh]], { fill: P.sea, shadow: P.seaD, shade: 0.2, inkW: 0, cast: false, tex: 'mottle' + s, texOp: 0.5 });
+  // (Cole, 2026-12-09: no sea painted behind the breach; the room's own sea shows round it, and a patch the width of the
+  // old box showed straight edges once the box was gone)
 
-  // ---- the gape: dark throat between the upper lip and the dropped jaw (on the jaw bone, so a wider gape stays closed)
-  f.bone('jaw');
-  f.flat(F([...jawUp.map(q => jw(...q)), jw(884, 218), [884, 186], ...lip.slice(1), [80, 258]]), '#1c1418');
+  // ---- the gape: open between the upper lip and the dropped jaw
+  // (Cole, 2026-12-09: no dark fill in the gape; the room behind shows through the open mouth)
   // ---- the palate under the upper lip: pale, ridged, a row of sockets the lower teeth close into
   f.bone('body');
   const pal = [[124, 246], [340, 220], [520, 207], [700, 195], [872, 184], [868, 214], [700, 226], [520, 240], [340, 256], [150, 280]];

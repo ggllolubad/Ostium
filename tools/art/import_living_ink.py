@@ -114,6 +114,16 @@ def body_normals(alpha, H):
     return -gx / n, -gy / n
 
 
+def _floor(im, y):
+    """`im` with everything from row `y` down cleared."""
+    y = round(y)
+    if y >= im.height or im.getchannel("A").crop((0, max(0, y), im.width, im.height)).getbbox() is None:
+        return im
+    im = im.copy()
+    im.paste((0, 0, 0, 0), (0, max(0, y), im.width, im.height))
+    return im
+
+
 def import_rig(key, src):
     rig = json.load(open(os.path.join(src, "rig.json")))
     # relight passes (art/party/render_rig_lit.js): the layers are stored in flat colour with a shading map beside each
@@ -129,17 +139,21 @@ def import_rig(key, src):
     # grid, so a part past the edge simply has a negative or overlong position
     pl, pt, pr, pb = rig.get("pad") or [0, 0, 0, 0]
     ox, oy = pl * RS, pt * RS
+    # but not below the floor: what is drawn under the canvas's foot (a whale's body under the water, a shadow's far
+    # rim) is meant to stay hidden, as the canvas edge hid it before; a figure standing below its canvas keeps down to its feet
+    floor_y = pt + max(H, rig["ground"])
+    floor = lambda im: _floor(im, floor_y)
     full = Image.new("RGBA", (round((W + pl + pr) * RS), round((H + pt + pb) * RS)))
     layers = []
     for L in rig["layers"]:
-        im = Image.open(os.path.join(src, L["name"] + ".png")).convert("RGBA")
+        im = floor(Image.open(os.path.join(src, L["name"] + ".png")).convert("RGBA"))
         shaded, spos = crop_scale(im)
         if shaded is None:
             continue
         full.alpha_composite(shaded, (round(spos[0]), round(spos[1])))   # the rest pose keeps the painted light
         part, pos, sm = shaded, spos, None
         if relit:
-            flat = Image.open(os.path.join(lit, "flat", L["name"] + ".png")).convert("RGBA")
+            flat = floor(Image.open(os.path.join(lit, "flat", L["name"] + ".png")).convert("RGBA"))
             bb = flat.getchannel("A").getbbox()
             if bb:
                 box = (max(0, bb[0] - 2), max(0, bb[1] - 2), min(flat.width, bb[2] + 2), min(flat.height, bb[3] + 2))
@@ -193,17 +207,18 @@ def import_rig(key, src):
                 continue
             vpad = json.load(open(os.path.join(vdir, "rig.json"))).get("pad") or [0, 0, 0, 0]   # its own margin
             vox, voy = vpad[0] * RS, vpad[1] * RS
+            vfloor = lambda im: _floor(im, vpad[1] + max(H, rig["ground"]))
             vs = {}
             for L in rig["layers"]:
                 a, b = os.path.join(base_dir, L["name"] + ".png"), os.path.join(vdir, L["name"] + ".png")
                 if os.path.exists(b) and open(a, "rb").read() != open(b, "rb").read():
-                    part, pos = crop_scale(Image.open(b).convert("RGBA"))
+                    part, pos = crop_scale(vfloor(Image.open(b).convert("RGBA")))
                     if part is None:
                         continue
                     fn = f"{L['name']}__{el}"
                     vlit = lit + "_" + el   # the variant's own relight passes (render_rig_lit.js <module> elementalist_<el> signs)
                     if relit and os.path.isdir(os.path.join(vlit, "flat")):
-                        flat = Image.open(os.path.join(vlit, "flat", L["name"] + ".png")).convert("RGBA")
+                        flat = vfloor(Image.open(os.path.join(vlit, "flat", L["name"] + ".png")).convert("RGBA"))
                         bb = flat.getchannel("A").getbbox()
                         if bb:
                             box = (max(0, bb[0] - 2), max(0, bb[1] - 2), min(flat.width, bb[2] + 2), min(flat.height, bb[3] + 2))

@@ -157,6 +157,9 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	bone = BoneRig.new()
 	bone.setup(key, Vector2(j.canvas[0], j.canvas[1]) * k)
 	bone.base_offset = Vector2(-x0, -y0) * k
+	# the rig's own rect is what the body's CanvasGroup draws inside (plus its margin): the whole ink, not just the
+	# canvas, or art reaching past the canvas's right or bottom edge is cut off in a box (Cole, 2026-12-09)
+	bone.size = Vector2(x1 - x0, y1 - y0) * k
 	_make_body()
 	body.add_child(bone)
 	li_anim = j.get("anim", {}) if j.get("anim") is Dictionary else {}
