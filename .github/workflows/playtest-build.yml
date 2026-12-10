@@ -62,6 +62,13 @@ jobs:
         run: |
           ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
  
+      # Nothing is exported or published unless the content checker and the headless tests pass (tools/run_tests.sh).
+      # The second import is quick and makes sure the script class cache from the first is in place.
+      - name: Check the content and run the tests
+        run: |
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --import || true
+          GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 bash tools/run_tests.sh
+ 
       # Godot on Linux cannot set the exe's icon or version details itself (that needs rcedit under Wine), so the engine
       # template gets them first with resedit (pure JavaScript) and the export uses it as its custom template
       - name: Brand the Windows template (icon, version details)
