@@ -60,6 +60,9 @@ func _initialize() -> void:
 		if room == "smithy":
 			hub.panel.sel = {"kind": "armoury", "item": Run.meta.armoury[0]}
 			hub.panel.refresh()
+		if room == "sacristy" and OS.get_environment("CASE_TRAY") != "":
+			hub.panel.case_tray = int(OS.get_environment("CASE_TRAY"))
+			hub.panel.refresh()
 		if room == "scriptorium":
 			hub.panel.sel = {"kind": "foe", "key": Data.WORLDS.drowned.foes[0]}
 			hub.panel.refresh()
@@ -101,6 +104,9 @@ func _seed_state() -> void:
 	m.runes = ["r_iron", "r_blood", "r_wrath"]
 	m.relics = {"rl_bell_clapper": "known", "rl_saints_finger": "known", "rl_drowned_lantern": "veiled"}
 	m.carried = ["rl_bell_clapper"]
+	if OS.get_environment("ALL_RELICS") != "":   # every relic known, to check the case holds them all
+		for id in Run.C.relics:
+			m.relics[id] = "known"
 	m.provisions.food = 3
 	m.provisions.light = 2
 	m.provisions.belt = ["fl_heal", "fl_fire"]

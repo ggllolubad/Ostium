@@ -15,6 +15,7 @@ var sel_hero := -1
 var sel: Dictionary = {}       # the selected thing: {kind: armoury|worn|rune|relic|foe|world|page, ...}
 var tab := "bestiary"
 var page := 0
+var case_tray := 0              # which tray of the relic case is showing (eighteen compartments each)
 var msg := ""
 var press_at := Vector2.ZERO      # where the last control was pressed (coins fly from or to it)
 var ostia_before := -1            # the purse when it was pressed
@@ -312,6 +313,10 @@ static func make_button(text: String, pos: Vector2, sz: Vector2, cb: Callable, f
 	b.clip_text = true
 	b.pressed.connect(cb)
 	return b
+
+func _turn_tray(d: int) -> void:
+	case_tray += d
+	refresh()
 
 func _btn(text: String, pos: Vector2, sz: Vector2, cb: Callable, enabled := true, tip := "", fs := 17) -> Button:
 	# a price ends the label ("Temper · 45"): it is shown as a number beside an ostia wafer, not as text
@@ -1353,12 +1358,25 @@ func _build_sacristy() -> void:
 	var stock: Array = Run.meta.stock.get("relics", [])
 	for i in stock.size():
 		cells.append({"id": stock[i].id, "state": "sale", "price": stock[i].price, "i": i})
-	var cw: float = cs[2] / 6.0
+	# the case's eighteen compartments are drawn into its art, so a case holding more (24 relics since 2026-12-10) turns
+	# to a second tray of eighteen rather than squeezing the cushions
+	var cols := 6
+	var slots := 18
+	var cw: float = cs[2] / float(cols)
 	var chh: float = cs[3] / 3.0
-	for i in min(cells.size(), 18):
+	var trays: int = max(1, ceili(cells.size() / float(slots)))
+	case_tray = clampi(case_tray, 0, trays - 1)
+	cells = cells.slice(case_tray * slots, case_tray * slots + slots)
+	if trays > 1:
+		var lab: String = ROMAN[case_tray] + " of " + ROMAN[trays - 1]
+		_btn("<", Vector2(cs[0] - 52, cs[1] + cs[3] / 2 - 24), Vector2(44, 48), _turn_tray.bind(-1), case_tray > 0, "The tray before.", 22)
+		_btn(">", Vector2(cs[0] + cs[2] + 8, cs[1] + cs[3] / 2 - 24), Vector2(44, 48), _turn_tray.bind(1), case_tray < trays - 1, "The next tray.", 22)
+		var tl := _lbl("Tray " + lab, Vector2(cs[0] + cs[2] - 200, cs[1] - 30), Vector2(200, 26), 17, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+		_shadow(tl)
+	for i in min(cells.size(), slots):
 		var c: Dictionary = cells[i]
-		var x: float = cs[0] + (i % 6) * cw
-		var y: float = cs[1] + int(i / 6) * chh
+		var x: float = cs[0] + (i % cols) * cw
+		var y: float = cs[1] + int(i / cols) * chh
 		var id: String = c.id
 		var rl: Dictionary = Run.C.relics[id]
 		var carried: bool = Run.meta.carried.has(id)
@@ -1377,15 +1395,18 @@ func _build_sacristy() -> void:
 			_seal(Vector2(x + cw - 34, y + 30), str(c.price), func(): act(Abbey.buy_relic(idx)), int(Run.meta.ostia) >= int(c.price), "Buy %s for %d ostia." % [rl.name, c.price], 50)
 		else:
 			_slot(Vector2(x + cw / 2 - 44, y + 8), 88, id, func(): act(Abbey.toggle_carry(id)), "sel" if carried else "", tip + ("\nCarried into the next descent. Click to leave it in the case." if carried else "\nClick to carry it into the next descent."), false, true)
-		var nl := _lbl(rl.name, Vector2(x + 4, y + 102), Vector2(cw - 8, 24), 16, UiStyle.font_sc, Color("f4d890") if carried else CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+		var nfs := 16
+		while nfs > 12 and UiStyle.font_sc.get_string_size(rl.name, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x > cw - 10:
+			nfs -= 1   # a long name in a narrow compartment steps down rather than losing its end to an ellipsis
+		var nl := _lbl(rl.name, Vector2(x + 4, y + 102), Vector2(cw - 8, 24), nfs, UiStyle.font_sc, Color("f4d890") if carried else CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(nl)
 		var sub := "for sale" if c.state == "sale" else ("carried" if carried else "in the case")
 		var sl := _lbl(sub, Vector2(x + 4, y + 124), Vector2(cw - 8, 24), 16, UiStyle.font_it, Color("f0e2c4") if carried else Color("e0d2b6"), HORIZONTAL_ALIGNMENT_CENTER)
 		_shadow(sl)
 	# the empty compartments lie under a dust sheet, so what is in the case is what the eye finds (review: 13 bare cushions)
-	for i in range(min(cells.size(), 18), 18):
-		var ex: float = cs[0] + (i % 6) * cw
-		var ey: float = cs[1] + int(i / 6) * chh
+	for i in range(min(cells.size(), slots), slots):
+		var ex: float = cs[0] + (i % cols) * cw
+		var ey: float = cs[1] + int(i / cols) * chh
 		var dust := ColorRect.new()
 		dust.color = Color(0.07, 0.03, 0.04, 0.55)
 		dust.position = Vector2(ex + 6, ey + 6)
