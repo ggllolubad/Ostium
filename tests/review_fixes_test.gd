@@ -26,6 +26,10 @@ func _init() -> void:
 	Abbey.start_descent("delve", "drowned", 5)
 	ok(int(Run.r.threat) == 2, "an earlier door, and another shape, are fought at the furthest world's level")
 
+	# ---- the relic cap follows the worlds cleared too (the Delve begun above has no cap bonus of its own)
+	Run.meta.wins = 9
+	ok(Run.relic_cap() == 4 + 2 + int(Run.shape().get("relic_cap_bonus", 0)), "two worlds cleared: a company holds 6 relics, whatever its wins (%d)" % Run.relic_cap())
+
 	# ---- afflictions count as Dread and are lifted like it
 	var h: Dictionary = Run.r.heroes[0]
 	h.deck += ["dread", "aff_drowned"]

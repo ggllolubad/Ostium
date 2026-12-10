@@ -722,8 +722,11 @@ static func relic_left() -> bool:
 			return true
 	return false
 
+## How many relics a company can hold at once on a descent (carried down and found). It grows with the worlds cleared
+## (Cole, 2026-12-10), as Threat does; it used to grow with every won descent of any shape, so a company could hold 10
+## while still at Door I.
 static func relic_cap() -> int:
-	return 4 + min(6, int(meta.get("wins", 0))) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
+	return 4 + min(6, meta.get("cleared", []).size()) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
 
 # ------------------------------------------------------------------ map
 static func _gen_map() -> void:
