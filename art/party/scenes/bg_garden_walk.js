@@ -45,6 +45,8 @@ function foliage(x0, y0, x1, y1, n, o = {}) { let s = ''; for (let k = 0; k < n;
 // ======================================================================== FAR
 layer('far');
 raw(B.skyBands(['#cfc6d2', '#c6bccb', '#bdb2c2', '#b4a8b8', '#ab9eae'], [60, 120, 170, 215], { wav: 5 }));
+// the low sun, sick yellow, sitting behind the hedge's gap: the room's light, everything over the hedge stands against it
+raw(S.glow(752, 240, 760, 250, '#f0d890', 0.75) + S.glow(752, 270, 260, 100, '#fbf0c8', 0.8));
 // spore hanging in the sky: pale motes, and a haze of fine hatch
 { let m = ''; for (let k = 0; k < 160; k++) m += `<circle cx="${f1(R() * W)}" cy="${f1(R() * 230)}" r="${f1(0.5 + R() * 1.2)}" fill="${R() < 0.5 ? YEL : '#f0e8f0'}" opacity="${f1(0.3 + R() * 0.4)}"/>`; raw(m + `<rect width="${W}" height="80" fill="${S.hatchA(30)}" opacity="0.08"/>`); }
 // distant topiary over the hedge: clipped shapes gone shaggy (a ball on a stem, a cone, a peacock lost its tail)
@@ -53,7 +55,7 @@ for (const [X, Z, kind] of [[-16, 40, 'ball'], [-6, 45, 'cone'], [9, 42, 'ball']
   if (kind === 'cone') raw(cel([[b[0] - k * 1.6, b[1] - k * 2], [b[0], b[1] - k * 8], [b[0] + k * 1.7, b[1] - k * 2]].concat(blob(b[0], b[1] - k * 2, k * 1.6, k * 0.5, 8, 0.3).slice(1, 4)), { Z, fill: mix(YEW, '#9a90a0', 0.45), band: k * 0.4 }));
   if (kind === 'tier') for (const [dy, r] of [[2.5, 1.5], [5, 1.1], [7, 0.7]]) raw(cel(blob(b[0], b[1] - k * dy, k * r, k * r * 0.6, 12, 0.3), { Z, fill: mix(YEW, '#9a90a0', 0.45), band: k * 0.3 })); }
 // ---- over the hedge, the garden beyond: great dead trees hung with bloom and shelved with fungus, and huge pale caps
-for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-9, 44, 22, 'cap'], [2, 38, 18, 'tree'], [14, 46, 26, 'cap'], [24, 36, 15, 'tree'], [-30, 48, 20, 'cap']]) { const b = P(X, 0, Z), k = K(Z), col = mix('#6a6070', '#cfc6d2', 0.35);
+for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-11, 44, 20, 'tree'], [9, 42, 17, 'tree'], [24, 36, 15, 'tree'], [-31, 46, 18, 'tree']]) { const b = P(X, 0, Z), k = K(Z), col = mix('#6a6070', '#cfc6d2', 0.35);
   if (kind === 'cap') { const st = [[b[0] - k * 0.8, b[1]], [b[0] + k * 0.8, b[1]], [b[0] + k * 0.5, b[1] - k * h * 0.8], [b[0] - k * 0.5, b[1] - k * h * 0.8]]; raw(cel(st, { Z, fill: mix(BONE, '#cfc6d2', 0.4), band: k * 0.3 }));
     const cw = k * h * 0.3, cy = b[1] - k * h * 0.8, dome = [];
     for (let i = 0; i <= 16; i++) { const t = i / 16, a = Math.PI * t; dome.push([b[0] - cw * Math.cos(a) * (1 + (R() - 0.5) * 0.06), cy - Math.sin(a) * cw * 0.55 * (1 + 0.1 * Math.sin(t * 9))]); }
@@ -79,6 +81,23 @@ for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-9, 44, 22, 'cap'], [2, 3
   raw(hatch3((s, t) => [-30 + s, t, ZH], 0, 60, 0, 4.4, 0.8, { op: 0.35, ragged: 0.3 }));
   raw('</g>');
   raw(`<path d="${smooth(top, false, 0.4)}" fill="none" stroke="${INK}" stroke-width="1.4"/>`); { const tf = []; for (let k = 0; k < 400; k++) { const i = Math.floor(R() * (top.length - 1)), u = R(), x = top[i][0] + (top[i + 1][0] - top[i][0]) * u, y = top[i][1] + (top[i + 1][1] - top[i][1]) * u + R() * 6, a = -1.6 + (R() - 0.5) * 1.4, l = 3 + R() * 4; tf.push(`M${f1(x)} ${f1(y)} l${f1(Math.cos(a) * l)} ${f1(Math.sin(a) * l)}`); } raw(`<path d="${tf.join(' ')}" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>`); }
+  // the light along the hedge's shaggy crown (the sun is behind it)
+  raw(line(top.map(([x, y]) => [x, y + 1]), 2, '#e8dcb0', 0.35));
+  // the gap: an archway clipped through the yew, the old way into the inner garden; the lawn beyond lies in the sun
+  { const gx0 = -1.15, gx1 = 1.55, gh = 3.0, arch = []; for (let i = 0; i <= 20; i++) { const a = Math.PI * i / 20; arch.push(P((gx0 + gx1) / 2 - (gx1 - gx0) / 2 * Math.cos(a), gh + Math.sin(a) * 0.55 + (R() - 0.5) * 0.06, ZH)); }
+    const hole = [P(gx0, 0, ZH), ...arch, P(gx1, 0, ZH)];
+    const cg = S.id('gap'); raw(`<clipPath id="${cg}"><path d="${smooth(hole, true, 0.3)}"/></clipPath><g clip-path="url(#${cg})">`);
+    raw(`<rect x="0" y="0" width="${W}" height="${H}" fill="#e6dcbc"/>` + S.glow(752, 262, 120, 70, '#fff6d8', 0.9));
+    // the inner lawn going away, a far yew wall, a stone seat in the light
+    raw(`<path d="${pp([[-6, 0, ZH + 0.1], [6, 0, ZH + 0.1], [6, 0, 60], [-6, 0, 60]])}" fill="#a8a488"/>` + `<path d="${pp([[-6, 0, ZH + 0.1], [6, 0, ZH + 0.1], [6, 0, 22], [-6, 0, 22]])}" fill="#7a7a64" opacity="0.6"/>`);
+    raw(`<path d="${pp([[-8, 0, 34], [8, 0, 34], [8, 3.2, 34], [-8, 3.2, 34]])}" fill="#8a8a78"/>` + line([P(-8, 3.2, 34), P(8, 3.2, 34)], 1.2, INK, 0.5));
+    { const c = P(0.6, 0, 26), k = K(26); raw(cel([[c[0] - k * 0.8, c[1] - k * 0.45], [c[0] + k * 0.8, c[1] - k * 0.45], [c[0] + k * 0.8, c[1] - k * 0.32], [c[0] - k * 0.8, c[1] - k * 0.32]], { Z: 26, fill: '#9a96a0', band: 1 }) + line([[c[0] - k * 0.6, c[1] - k * 0.32], [c[0] - k * 0.6, c[1]]], 2, INK, 0.8) + line([[c[0] + k * 0.6, c[1] - k * 0.32], [c[0] + k * 0.6, c[1]]], 2, INK, 0.8)); }
+    raw('</g>');
+    // the arch's yew thickness: the clipped return of the hedge inside the gap, in shadow, ragged at the rim
+    raw(`<path d="${smooth(hole, true, 0.3)}" fill="none" stroke="${YEWD}" stroke-width="9"/><path d="${smooth(hole, true, 0.3)}" fill="none" stroke="${INK}" stroke-width="1.6"/>`);
+    raw(foliage(hole[0][0] - 6, arch[10][1] - 8, hole[hole.length - 1][0] + 6, hole[0][1], 140, { l: 3.5, lit: 0.35, w: 1 }).replace(/<path /g, '<path opacity="0.9" '));
+    // the light falling out of the gap onto the walk
+    raw(S.glow(...P(0.2, 0, 15), 160, 26, '#efe2b0', 0.45)); }
   // the void's clipping: irregular absences cut out of the hedge, clean-rimmed, foliage thinning into nothing at the rim
   for (const [X, Y, w, h, ey] of [[-12.5, 2.9, 1.6, 1.3, [[0.1, 0, 0.3]]], [3.4, 3.3, 1.2, 1.0, []], [20.5, 2.6, 1.8, 1.5, [[-0.2, 0.1, 0.28], [0.35, -0.2, 0.18]]]]) {
     raw(tornVoid((s2, t2) => [X + s2, Y + t2, ZH - 0.05], 0, 0, w, h, { depth: 0.8, cut: '#2a3226', mat: YEW, tears: 4, teeth: 3, slivers: 8, flecks: 10, halo: false, eyes: ey, eyeO: { white: '#ddd4c4', iris: '#6a5a7a', open: 0.45 } }).svg);
@@ -143,6 +162,20 @@ for (const X of [-8.6, -3.3, 4.2, 9.6]) {
   // the box edging along the hedge foot, dead
   for (let X = -28; X < 28; X += 0.5) { const c = P(X, 0.3, ZH - 0.6); raw(fillS(blob(c[0], c[1], K(ZH) * 0.3, K(ZH) * 0.22, 8, 0.4), YEWD, 0.9)); }
   raw(S.occBand((s, t) => [-60 + s, 0, ZH - t], 120, 1.2, { op: 0.4, cross: true }) + hatch3((s, t) => [-60 + s, 0, 3.8 + t], 0, 120, 0, 1.4, 0.25, { op: 0.35, ragged: 0.3 }));
+}
+// the lawns either side of the cross-walk that runs from us to the gap: dark turf, moss and loam, gone to seed; the
+// cross-walk between them, gravel edged with stone kerbs that run straight to the hedge (the room's perspective)
+{
+  const kx0 = -2.0, kx1 = 2.4, zA = 3.8, zB = 10.4;
+  for (const [x0, x1] of [[-40, kx0], [kx1, 40]]) { const q = [[x0, 0.004, zA], [x1, 0.004, zA], [x1, 0.004, zB], [x0, 0.004, zB]]; raw(`<path d="${pp(q)}" fill="#363a2a"/><path d="${pp(q)}" fill="url(#mottle)" opacity="0.5"/>`);
+    let g = ''; for (let k = 0; k < 900; k++) { const X = x0 + R() * (x1 - x0), Z = zA + Math.pow(R(), 0.9) * (zB - zA), c = P(X, 0, Z), l = K(Z) * (0.05 + R() * 0.07); if (c[0] < -20 || c[0] > W + 20) continue; g += `M${f1(c[0])} ${f1(c[1])} l${f1((R() - 0.5) * l * 0.6)} ${f1(-l)} `; } raw(`<path d="${g}" stroke="#5c6242" stroke-width="1.1" fill="none" opacity="0.85"/>`);
+    let g2 = ''; for (let k = 0; k < 300; k++) { const X = x0 + R() * (x1 - x0), Z = zA + R() * (zB - zA), c = P(X, 0, Z), l = K(Z) * (0.04 + R() * 0.06); if (c[0] < -20 || c[0] > W + 20) continue; g2 += `M${f1(c[0])} ${f1(c[1])} l${f1((R() - 0.5) * l * 0.6)} ${f1(-l)} `; } raw(`<path d="${g2}" stroke="#a4a06e" stroke-width="0.9" fill="none" opacity="0.6"/>`);
+    for (let k = 0; k < 12; k++) { const c = P(x0 + R() * (x1 - x0), 0, zA + R() * (zB - zA)); raw(fillS(blob(c[0], c[1], 14 + R() * 20, 3 + R() * 3, 10, 0.5), LOAM, 0.55)); } }
+  // the kerbs: stone edging, chipped, sunk in places, the lawn spilling over it
+  for (const x of [kx0, kx1]) { for (let z = zA; z < zB + 0.5; z += 0.9) { const q = [P(x - 0.09, 0.1, z), P(x + 0.09, 0.1, z), P(x + 0.09, 0.1, z + 0.85), P(x - 0.09, 0.1, z + 0.85)]; raw(cel(chip(q, 0.4), { Z: z, fill: mix(STONE, MURK, 0.25), band: 1 })); } }
+  // the long walk under the arches meets the cross-walk: a kerb along its front edge, left and right of the junction
+  for (const [x0, x1] of [[-40, kx0], [kx1, 40]]) raw(line([P(x0, 0.1, zB), P(x1, 0.1, zB)], 3.4, INK, 0.9) + line([P(x0, 0.1, zB), P(x1, 0.1, zB)], 2, mix(STONE, MURK, 0.25), 1));
+  for (let k = 0; k < 6; k++) { const c = P(kx0 + 0.6 + R() * 3, 0, 4 + R() * 6); let pt = ''; for (let j = 0; j < 14; j++) pt += `<ellipse cx="${f1(c[0] + (R() - 0.5) * 30)}" cy="${f1(c[1] + (R() - 0.5) * 4)}" rx="1.8" ry="1" fill="${R() < 0.5 ? PINK : LILAC}" opacity="0.8"/>`; raw(pt); }
 }
 raw(quiet([[234, 0.14], [266, 0.14], [300, 0.12], [345, 0.12]], { hop: 0.17 }));
 

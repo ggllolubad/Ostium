@@ -139,7 +139,11 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 }
 // ---- the lamp: a carter's horn lantern hooked on a root, still burning; its warm light the one source in the dark
 {
-  raw(pool(LP[0], LP[1] + 30, 360, 210, AMB, { n: 6, op: 0.045, jag: 0.3 }) + pool(LP[0], LP[1] + 4, 110, 90, LAMP, { n: 4, op: 0.08 }));
+  raw(pool(LP[0], LP[1] + 30, 420, 240, AMB, { n: 6, op: 0.07, jag: 0.3 }) + pool(LP[0], LP[1] + 4, 140, 110, LAMP, { n: 4, op: 0.12 }) + S.glow(LP[0], LP[1] + 20, 520, 260, AMB, 0.35));
+  // the silk round the lamp takes its light: strands and sheets drawn over again in lamp-gold where the light reaches
+  for (let i = 0; i < 70; i++) { const a = R() * 6.283, r = 40 + R() * 300, x0 = LP[0] + Math.cos(a) * r, y0 = LP[1] + Math.sin(a) * r * 0.5, l = 20 + R() * 70, b = a + (R() - 0.5) * 2.4; raw(line([[x0, y0], [x0 + Math.cos(b) * l, y0 + Math.sin(b) * l * 0.4]], 0.8, '#f0d8a0', Math.max(0.08, 0.45 - r / 700))); }
+  // a crack in the road above: a thin cold blade of day down through the dust, onto the floor left of the lamp
+  { const a = P(-4.6, CEIL, 15), b = P(-3.6, 0, 13); raw(line([a, b], 26, '#c8ccd4', 0.06) + line([a, b], 12, '#dce0e8', 0.08) + line([a, b], 3, '#f0f2f6', 0.2) + S.glow(b[0], b[1], 70, 16, '#dce0e8', 0.4) + line([[a[0] - 18, a[1] + 1], [a[0] + 14, a[1] - 1]], 2, '#e8ecf0', 0.7)); }
   raw(pool(LP[0], P(LX, 0, LZ)[1], 230, 26, AMB, { n: 4, op: 0.08 })); // its pool on the floor below
   const hook = P(LX, CEIL, LZ), k = K(LZ), x = LP[0], y = LP[1];
   raw(line([hook, [hook[0] + 3, hook[1] + 10], [x + 1, y - k * 0.24]], 2.2, INK) + line([hook, [hook[0] + 3, hook[1] + 10], [x + 1, y - k * 0.24]], 1.1, '#5a4430'));

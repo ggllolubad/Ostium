@@ -199,7 +199,10 @@ func _initialize() -> void:
 	elif mode != "menu":
 		if OS.get_environment("PARTY") != "":
 			m.party = Array(OS.get_environment("PARTY").split(","))
-		m._start_encounter(int(OS.get_environment("ENC")) if OS.get_environment("ENC") != "" else 3)
+		var enc_i := int(OS.get_environment("ENC")) if OS.get_environment("ENC") != "" else 3
+		if OS.get_environment("ROOM") != "":   # any room by name, behind the encounter's foes (e.g. the crypt rooms)
+			Data.ENCOUNTERS[enc_i]["room"] = OS.get_environment("ROOM")
+		m._start_encounter(enc_i)
 		m.hub.visible = false
 		for k in 20:
 			await process_frame

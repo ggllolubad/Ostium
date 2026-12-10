@@ -48,8 +48,9 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   raw(`<g opacity="0.3">${G.builtWall((s, t) => [HX0 + s, t, ZH + 4], HX1 - HX0, 9, '#8a3a14', { ashlar: { scale: 0.6, rough: false } })}</g>`);
   // the coal bed: a heap of coke along the hearth floor, black lumps with white-gold between
   for (let i = 0; i < 120; i++) { const X = HX0 + 0.5 + R() * (HX1 - HX0 - 1), Z = ZH + 0.5 + R() * 3, Y = 0.3 + R() * 0.9 * (1 - Math.abs(X - (HX0 + HX1) / 2) / 7), [x, y] = P(X, Y, Z), r = K(Z) * (0.06 + R() * 0.1); raw(cel(chip(ell([x, y], r, r * 0.7, R(), 7), 0.5), { Z, fill: R() < 0.3 ? '#fff0c0' : R() < 0.5 ? '#f0a040' : '#1a1410', band: 0.8, inkW: 0.5 })); }
-  G.fireAt((HX0 + HX1) / 2 - 1.5, 1.0, ZH + 2, 3.0, 3.2, { n: 9, licks: 9, gop: 0.25, gcol: HOT });
-  G.fireAt((HX0 + HX1) / 2 + 2.2, 1.0, ZH + 2.5, 2.2, 2.4, { n: 7, gop: 0.2, gcol: HOT });
+  const HF = { ink: '#7a3a10', outer: '#e8842a', mid: '#fcc870', core: '#fff0c8', hot: '#ffffff', smoke: '#6a3414' };
+  G.inkFire((HX0 + HX1) / 2 - 1.2, 0.8, ZH + 2, 4.4, 5.6, { col: HF, n: 9, licks: 9, gop: 0.25, gcol: HOT });
+  G.inkFire((HX0 + HX1) / 2 + 2.6, 0.8, ZH + 2.5, 3.0, 4.0, { col: HF, n: 7, gop: 0.2, gcol: HOT }); G.inkFire((HX0 + HX1) / 2 - 4.4, 0.6, ZH + 2.2, 2.0, 2.8, { col: HF, n: 6, gop: 0.15, gcol: HOT });
   raw(G.sparks(60, core[0] - 260, core[0] + 260, core[1] - 300, core[1] - 40, [WG, HOT, '#ffffff'], { len: 8 }));
   raw('</g>');
   // the hearth wall round it: huge rough-coursed stone, soot fanned up from the arch

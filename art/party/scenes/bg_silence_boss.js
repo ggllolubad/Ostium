@@ -43,7 +43,7 @@ layer('far');
 raw(`<rect width="${W}" height="${H}" fill="${SKY0}"/>` + G.sky([[0, '#121418'], [0.5, '#1c1f24'], [0.8, '#30343b'], [1, '#62666e']]));
 raw(stars(0, 0, 760, 200, 90, { col: '#c8ccd4', op: 0.6 }));
 // the light the corona throws on the sky round it, in stepped rounds (the figure draws the disc, corona and rings)
-for (const [k, op] of [[2.9, 0.035], [2.4, 0.045], [1.95, 0.06], [1.6, 0.08]]) raw(`<circle cx="${SC[0]}" cy="${SC[1]}" r="${f1(SR * k)}" fill="#c8ccd4" opacity="${op}"/>`);
+raw(S.glow(SC[0], SC[1], SR * 3.4, SR * 3.4, '#c8ccd4', 0.22));   // the corona's light on the sky round it, falling off softly
 // frost crystals hanging still in the air everywhere, thickest round the star
 { let m = ''; for (let k = 0; k < 260; k++) { const near = R() < 0.6, a = R() * 6.28, d = near ? SR * (1.2 + R() * 2.6) : R() * 900, x = near ? SC[0] + Math.cos(a) * d : R() * W, y = near ? SC[1] + Math.sin(a) * d : R() * 290, l = 1 + R() * 2.4; if (y > 296) continue; m += `M${f1(x - l)} ${f1(y)} L${f1(x + l)} ${f1(y)} M${f1(x)} ${f1(y - l)} L${f1(x)} ${f1(y + l)} `; } raw(`<path d="${m}" stroke="#dce0e6" stroke-width="0.6" opacity="0.6"/>`); }
 // ---- the far shore: a low white line of land with the camp on it, tiny; its smoke frozen and cut off clean
@@ -61,7 +61,7 @@ for (const [k, op] of [[2.9, 0.035], [2.4, 0.045], [1.95, 0.06], [1.6, 0.08]]) r
   // the reflected rings (mirrored about the horizon), and the reflected corona glow; no disc in the middle of them
   const ck = S.id('lk'); raw(`<clipPath id="${ck}"><rect x="0" y="299" width="${W}" height="${H}"/></clipPath><g clip-path="url(#${ck})">`);
   const MC = [SC[0], 600 - SC[1]];
-  for (const [k, op, w] of [[2.7, 0.12, 12], [2.15, 0.15, 9], [1.72, 0.18, 7], [1.12, 0.3, 3]]) { let d = ''; const N = 120, g0 = Math.floor(R() * N), g1 = Math.floor(R() * N); for (let i = 0; i < N; i++) { if (k > 1.5 && (Math.abs(i - g0) < 6 || Math.abs(i - g1) < 4)) continue; const a0 = i / N * 6.283, a1 = (i + 1.02) / N * 6.283, rr = SR * k; d += `M${f1(MC[0] + Math.cos(a0) * rr)} ${f1(MC[1] + Math.sin(a0) * rr)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(MC[0] + Math.cos(a1) * rr)} ${f1(MC[1] + Math.sin(a1) * rr)} `; } raw(`<path d="${d}" stroke="#e8ecf0" stroke-width="${w}" fill="none" opacity="${op}"/>`); }
+  for (const [k, op, w] of [[2.7, 0.06, 12], [2.15, 0.08, 9], [1.72, 0.1, 7], [1.12, 0.18, 3]]) { let d = ''; const N = 120, g0 = Math.floor(R() * N), g1 = Math.floor(R() * N); for (let i = 0; i < N; i++) { if (k > 1.5 && (Math.abs(i - g0) < 6 || Math.abs(i - g1) < 4)) continue; const a0 = i / N * 6.283, a1 = (i + 1.02) / N * 6.283, rr = SR * k; d += `M${f1(MC[0] + Math.cos(a0) * rr)} ${f1(MC[1] + Math.sin(a0) * rr)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(MC[0] + Math.cos(a1) * rr)} ${f1(MC[1] + Math.sin(a1) * rr)} `; } raw(`<path d="${d}" stroke="#e8ecf0" stroke-width="${w}" fill="none" opacity="${op}"/>`); }
   // the place the disc would be mirrored: only the mirrored sky, a faint ink ring where its edge would fall
   raw(`<circle cx="${MC[0]}" cy="${MC[1]}" r="${SR}" fill="none" stroke="${INK}" stroke-width="0.8" stroke-dasharray="2 9" opacity="0.18"/>`);
   // fine horizontal ripple-less streaks in the ice (polish marks, scratches of skates, wind-glaze), converging lines

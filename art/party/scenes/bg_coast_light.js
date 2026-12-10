@@ -38,19 +38,20 @@ raw(G.skyGrad(0, 320, [[0, '#06080c'], [0.5, '#10161c'], [1, '#1c242a']]));
 for (const [x, y, w, h] of [[260, 60, 520, 70], [1160, 40, 560, 80], [720, 150, 380, 40]]) raw(G.softMass(x, y, w, h, '#1a2228', { lit: '#5a5a48', dark: '#06080a', op: 0.85, litOp: 0.35 }));
 // ---- plane 3: far below and away: the sea under the beam, the reef breaking white, and a ship standing in for the light
 {
-  raw(G.sea(-200, 200, 60, 900, '#141c22', { y: -42, lit: '#5a6a70', foam: 0.06, amp: 0.4, step: 0.05 }));
+  raw(G.sea(-200, 200, 60, 900, '#18222a', { y: -42, lit: '#7a8a90', foam: 0.3, amp: 0.5, step: 0.05 }));
+  for (let i = 0; i < 70; i++) { const x = R() * W, y = 301 + Math.pow(R(), 1.6) * 24, l = 6 + R() * 22 * (y - 298) / 10; raw(line([[x, y], [x + l, y + 0.3]], 0.8 + (y - 300) * 0.05, SURF, 0.25 + R() * 0.35)); }   // white water far below: wind-torn crests, more of them nearer the tower's foot
   // the beam laid on the water to the left, a pale wedge of the sea lit lamp yellow
   raw(`<path d="M${f1(LC[0])} 302 L120 306 L-20 330 L-20 340 L${f1(LC[0])} 304 Z" fill="${LAMPY}" opacity="0.12"/>`);
   for (let i = 0; i < 40; i++) { const u = R(), x = LC[0] - u * 760, y = 303 + u * 30 + (R() - 0.5) * 6; raw(`<path d="M${f1(x)} ${f1(y)} l${f1(-6 - u * 20)} 0" stroke="${LAMPY}" stroke-width="${f1(0.6 + u)}" opacity="${f1(0.2 + R() * 0.3)}"/>`); }
   // the reef and its breakers, and a ship coming in under sail toward them, her stern lantern lit
   for (const [x, w] of [[300, 60], [420, 34], [520, 50]]) raw(`<path d="M${x - w / 2} 316 q${w / 4} -5 ${w / 2} -6 q${w / 4} 1 ${w / 2} 6 Z" fill="#0a0e12"/>` + line([[x - w / 2 - 8, 316], [x + w / 2 + 6, 315]], 1.4, SURF, 0.6));
   { const sx = 230, sy = 312; raw(`<path d="M${sx - 18} ${sy} L${sx + 16} ${sy} L${sx + 12} ${sy + 4} L${sx - 14} ${sy + 4} Z" fill="#0a0c0e"/>` + `<path d="M${sx - 6} ${sy} L${sx - 6} ${sy - 26} L${sx + 6} ${sy - 4} Z M${sx + 6} ${sy} L${sx + 6} ${sy - 20} L${sx + 14} ${sy - 3} Z" fill="#3a4044" stroke="#0a0c0e" stroke-width="0.6"/>` + EM(`<circle cx="${sx + 15}" cy="${sy - 2}" r="1.2" fill="${LAMPY}"/>`) + glow(sx + 15, sy - 2, 8, 6, LAMPY, 0.5)); }
-  raw(G.veil(296, 340, 0.3, AIR, { amp: 2 }));
+  raw(G.veil(296, 340, 0.12, AIR, { amp: 2 }));
 }
 // ---- the beams: two broad wedges of lamp light thrown from the lens through the rain, stepped, with the rain lit in them
 {
   const beam = (x1, y1a, y1b, op) => { const g = S.id('bm'); S.DEFS.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${f1(LC[0])}" y1="0" x2="${f1(x1)}" y2="0"><stop offset="0" stop-color="${LAMPW}" stop-opacity="${op * 3}"/><stop offset="0.5" stop-color="${LAMPY}" stop-opacity="${op * 1.2}"/><stop offset="1" stop-color="${LAMPY}" stop-opacity="0"/></linearGradient>`); for (const w of [1, 0.6]) { const ym = (y1a + y1b) / 2, h = (y1b - y1a) / 2 * w; raw(`<path d="M${f1(LC[0])} ${f1(LC[1] - 8 * w)} L${f1(x1)} ${f1(ym - h)} L${f1(x1)} ${f1(ym + h)} L${f1(LC[0])} ${f1(LC[1] + 8 * w)} Z" fill="url(#${g})" filter="url(#${G.blurId(6)})"/>`); } };
-  beam(-40, 40, 230, 0.06); beam(W + 40, 20, 150, 0.05);
+  beam(-40, 40, 230, 0.13); beam(W + 40, 20, 150, 0.11);
   raw(BK.rain(500, { x0: 0, x1: W, y0: 0, y1: 300, slant: 0.18, len: 16, col: LAMPW, op: 0.45, dens: (x, y) => { const u = (x - LC[0]) / (x < LC[0] ? -LC[0] : W - LC[0]), ya = x < LC[0] ? LC[1] + (135 - LC[1]) * u : LC[1] + (85 - LC[1]) * u, hh = (x < LC[0] ? 95 : 65) * u + 10; return Math.abs(y - ya) < hh ? 0.9 : 0.06; } }));
 }
 // ---- plane 1: the gallery's far rail curving round behind the lantern (seen either side of it), wet iron

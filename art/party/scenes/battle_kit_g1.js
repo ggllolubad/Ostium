@@ -91,6 +91,9 @@ module.exports = (S, BK) => {
   }
   // ---------------------------------------------------------------- floor in perspective at height Y (default 0)
   // o.size: slab size m; o.skip(X,Z) -> true to leave a hole; o.fog(col,Z); o.cracks: count; o.Y
+  // a slab's own tone: lighter or darker within the floor's own hue (the old tone() pulled some slabs to tan and read as a
+  // patchwork quilt); draws R() twice, as tone() did, so the rest of each room is unchanged
+  const ftone = (col, v) => { const a = R(), b = R(); return mix(col, a < 0.45 ? mix(col, '#e6e2da', 0.55) : '#0e0c0c', b * v * 0.8); };
   function flags(X0, X1, Z0, Z1, col, o = {}) {
     const Y = o.Y || 0, fog = o.fog || (c => c), sz = o.size || 1.1; let s = `<path d="${pp([[X0, Y, Z0], [X1, Y, Z0], [X1, Y, Z1], [X0, Y, Z1]])}" fill="${mix(col, INK, 0.5)}"/>`;
     const WX = require('./materials_v2')(S).begin((s2, t2) => [X0 + s2, Y, Z0 + t2], X1 - X0, Z1 - Z0, o.wx);   // materials v2: weathered slabs
@@ -100,7 +103,7 @@ module.exports = (S, BK) => {
       while (X < X1) { const w = sz * (0.6 + R() * 1.1) * (o.long || 1), Xc = X + w / 2, Zc = Z + dz / 2;
         if (!(o.skip && o.skip(Xc, Zc))) { const g = 0.025 + (o.gap || 0), drop = o.heave ? (R() < o.heave ? (R() - 0.5) * 0.06 : 0) : 0;
           const q = [[X + g, Y + drop, Z + dz - g], [X + w - g, Y + drop, Z + dz - g], [X + w - g, Y, Z + g], [X + g, Y, Z + g]].map(p => P(...p));
-          if (q[1][0] > -10 && q[0][0] < W + 10) { const cq = chip(q, 0.3), fl = fog(tone(col, o.vary ?? 0.14), Z); s += cel(cq, { Z, fill: fl, band: Math.max(0.6, K(Z) * 0.015), tex: 'url(#mottle)', texOp: 0.35, inkW: Math.max(0.4, inkW(Z) * 0.6), heavy: Math.max(0.6, inkW(Z)), hi: Z < 9 }); s += WX.stoneNow(cq, Z, fl, [[X, Y, Z + dz], [X + w, Y, Z + dz], [X + w, Y, Z], [X, Y, Z]], { joint: mix(col, INK, 0.5) }); } }
+          if (q[1][0] > -10 && q[0][0] < W + 10) { const cq = chip(q, 0.3), fl = fog(ftone(col, o.vary ?? 0.14), Z); s += cel(cq, { Z, fill: fl, band: Math.max(0.6, K(Z) * 0.015), tex: 'url(#mottle)', texOp: 0.35, inkW: Math.max(0.4, inkW(Z) * 0.6), heavy: Math.max(0.6, inkW(Z)), hi: Z < 9 }); s += WX.stoneNow(cq, Z, fl, [[X, Y, Z + dz], [X + w, Y, Z + dz], [X + w, Y, Z], [X, Y, Z]], { joint: mix(col, INK, 0.5) }); } }
         X += w; }
       Z += dz; r++;
     }

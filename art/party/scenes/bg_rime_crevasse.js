@@ -53,7 +53,7 @@ raw(`<rect width="${W}" height="${H}" fill="${DEEP}"/>`);
   raw(fillP([P(-8, 0, Z), P(8, 0, Z), P(8, 40, Z), P(-8, 40, Z)], air(ICE4, Z, { max: 0.4, z0: 8, z1: 60 })));
   for (let k = 0; k < 14; k++) { const Y = 1 + k * 2.2 + R(), pts = []; for (let i = 0; i <= 12; i++) pts.push(P(-8 + 16 * i / 12, Y + Math.sin(i * 0.8 + k) * 0.3, Z)); raw(line(pts, 1, air(ICE4, Z, { max: 0.5 }), 0.45)); }
   // the glow of the vent on the ice round it (painted), and the cleft
-  raw(GLOW(`<ellipse cx="${f1(P(0.4, 1.5, Z)[0])}" cy="${f1(P(0, 1.5, Z)[1])}" rx="190" ry="80" fill="${OR}" opacity="0.35" filter="url(#soft)"/>`));
+  raw(S.glow(f1(P(0.4, 1.5, Z)[0]), f1(P(0, 1.5, Z)[1]), (190) * 1.5, (80) * 1.5, OR, 0.63));
   const cl = [P(-1.6, 0, Z - 0.5), P(-0.9, 2.4, Z - 0.5), P(-0.2, 3.4, Z - 0.5), P(0.7, 2.9, Z - 0.5), P(1.9, 0, Z - 0.5)];
   raw(EM(fillP(cl, '#c24e14') + fillP([P(-0.9, 0, Z - 0.5), P(-0.4, 2.0, Z - 0.5), P(0.3, 2.4, Z - 0.5), P(1.1, 0, Z - 0.5)], OR) + fillP([P(-0.3, 0, Z - 0.5), P(0, 1.4, Z - 0.5), P(0.5, 0, Z - 0.5)], HOT)) + inkP(cl, 1.2));
   // the obsidian tongue: slumped lobes, each overlapping the one below, crust plates, rime on the windward flanks
@@ -87,6 +87,11 @@ function walls() {
   for (const sg of [-1, 1]) { const pts = []; for (let Z = 3.8; Z <= ZEND; Z += 0.6) pts.push(P(Xw(Z, 5.0, sg), 5.0, Z)); raw(icicles(pts.filter(p => p[0] > -20 && p[0] < W + 20), 12, { len: 26, dens: 0.8, col: '#e8f6fa', shadow: '#5a8aa4' })); const pts2 = []; for (let Z = 6; Z <= ZEND; Z += 0.8) pts2.push(P(Xw(Z, 11, sg), 11, Z)); raw(icicles(pts2.filter(p => p[1] > 0), 16, { len: 22, dens: 0.6, col: '#eef8fa', shadow: '#6a9ab4', ph: 2 })); }
 }
 walls();
+// the vent's heat thrown up the slot: the ice at the far end and low on both walls flushed orange, fading toward us and
+// upward; a sheen of meltwater catching it on the floor (ties the room's two colours together)
+{ const v = P(0.4, 0.6, 40); raw(S.glow(v[0], v[1], 260, 160, '#ff8a3a', 0.45) + S.glow(v[0], v[1] - 30, 520, 230, '#e8743a', 0.18));
+  for (const sg of [-1, 1]) { const pts = []; for (let Z = 6; Z <= 40; Z += 2) pts.push(P(Xw(Z, 0.8, sg), 0.8, Z)); raw(line(pts, 8, '#ff9a4a', 0.12) + line(pts, 3, '#ffb070', 0.18)); }
+  for (let i = 0; i < 30; i++) { const Z = 8 + R() * 30, X = (R() - 0.5) * 1.6, a = P(X, 0.02, Z), l = K(Z) * (0.3 + R() * 0.6); raw(line([a, [a[0] + l, a[1]]], 1, '#ffb070', 0.18 + R() * 0.2)); } }
 // ---- the miners' traces on the walls: iron spikes driven in, a knotted rope and a rope ladder hanging from them; the
 // winch's chain hanging out of the sky strip far above with its bucket, rimed
 {

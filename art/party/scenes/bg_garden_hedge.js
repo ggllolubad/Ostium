@@ -71,11 +71,11 @@ for (const [cx, cy, w, h, col] of [[300, 60, 620, 60, '#c4bccc'], [1150, 44, 700
 { let m = ''; for (let k = 0; k < 140; k++) m += `<circle cx="${f1(R() * W)}" cy="${f1(R() * 260)}" r="${f1(0.5 + R() * 1.2)}" fill="${R() < 0.5 ? YEL : '#f4eef4'}" opacity="${f1(0.3 + R() * 0.4)}"/>`; raw(m); }
 // ---- the distance: the great dead trees and pale caps of the wild garden beyond the maze, faded in the haze
 for (const [X, Z, h] of [[-34, 75, 22], [-12, 90, 26], [20, 80, 22], [44, 95, 18]]) { const b = P(X, 0, Z); raw(`<g opacity="0.5">${tree(b[0], b[1], K(Z) * h, Z, { col: '#8a8092', tw: K(Z) * 1.2, depth: 2 }).svg}</g>`); }
-for (const [X, Z, h] of [[-22, 85, 14], [6, 100, 20], [33, 72, 11]]) { const b = P(X, 0, Z); raw(`<g opacity="0.55">${bigCap(b[0], b[1], K(Z) * h, Z, { col: '#c4b6cc', stem: '#b8acb4' }).svg}</g>`); }
+for (const [X, Z, h] of []) { const b = P(X, 0, Z); raw(`<g opacity="0.55">${bigCap(b[0], b[1], K(Z) * h, Z, { col: '#c4b6cc', stem: '#b8acb4' }).svg}</g>`); }
 // ---- the maze's tall outer wall of yew at the back (tall: we see its face only), clipped topiary on it, eyes
 {
-  const ZO = 50, at = (s, t) => [-50 + s, t, ZO], top = []; for (let k = 0; k <= 100; k++) top.push(P(-50 + k, FLR + 4.8 + Math.sin(k * 0.8) * 0.1 + (R() - 0.5) * 0.15, ZO));
-  const poly = [P(-50, FLR, ZO), ...top, P(50, FLR, ZO)]; raw(fillP(poly, air(mix(YEW, YEWL, 0.2), ZO, 0.7)) + foliage(0, top[0][1] - 6, W, P(0, FLR, ZO)[1], 1400, { l: K(ZO) * 0.12, lit: 0.25, w: 0.7, litCol: air('#6a7a5a', ZO, 0.5), dkOp: 0.35 }) + line(top, 1, INK, 0.6));
+  const ZO = 50, at = (s, t) => [-50 + s, t, ZO], top = []; for (let k = 0; k <= 180; k++) top.push(P(-90 + k, FLR + 4.8 + Math.sin(k * 0.8) * 0.1 + (R() - 0.5) * 0.15, ZO));
+  const poly = [P(-90, FLR, ZO), ...top, P(90, FLR, ZO)]; raw(fillP(poly, air(mix(YEW, YEWL, 0.25), ZO, 0.38)) + foliage(0, top[0][1] - 6, W, P(0, FLR, ZO)[1], 1400, { l: K(ZO) * 0.12, lit: 0.25, w: 0.7, litCol: air('#7a8a64', ZO, 0.3), dkOp: 0.45 }) + line(top, 1, INK, 0.6) + line(top.map(([x, y]) => [x, y + 2]), 2, '#c8ccb0', 0.35));
   for (const [X, kind] of [[-20, 'ball'], [-4, 'cone'], [11, 'peacock'], [27, 'ball']]) { const b = P(X, FLR + 4.8, ZO), k = K(ZO), c = air(mix(YEW, YEWL, 0.3), ZO, 0.6);
     if (kind === 'ball') raw(line([b, [b[0], b[1] - k * 0.6]], k * 0.12, INK) + cel(blob(b[0], b[1] - k * 1.2, k * 0.75, k * 0.7, 14, 0.15), { Z: ZO, fill: c, band: k * 0.15 }));
     if (kind === 'cone') raw(fillS([[b[0] - k * 0.8, b[1]], [b[0] - k * 0.3, b[1] - k * 1.8], [b[0] + k * 0.05, b[1] - k * 3.0], [b[0] + k * 0.4, b[1] - k * 1.7], [b[0] + k * 0.9, b[1]]], c, 1, 0.5) + inkS([[b[0] - k * 0.8, b[1]], [b[0] - k * 0.3, b[1] - k * 1.8], [b[0] + k * 0.05, b[1] - k * 3.0], [b[0] + k * 0.4, b[1] - k * 1.7], [b[0] + k * 0.9, b[1]]], 0.8, 0.5));
@@ -154,6 +154,7 @@ const archway = () => {
   const outer = [P(xa, F, Z), P(xa, F + 4.0, Z), P(0, F + 4.8, Z), P(xb, F + 4.0, Z), P(xb, F, Z)];
   const inner = []; for (let k = 0; k <= 14; k++) { const a = Math.PI - k / 14 * Math.PI; inner.push(P(Math.cos(a) * ow, F + 2.2 + Math.sin(a) * ow * 0.9, Z)); }
   const holeP = [P(-ow, F, Z), ...inner, P(ow, F, Z)];
+  { const c = P(0, F + 1.6, Z + 1); raw(`<path d="${p2(holeP)}" fill="#e8e2cc"/>` + S.glow(c[0], c[1], K(Z) * 2.6, K(Z) * 1.8, '#f4eccc', 0.8)); }   // the lit turning beyond the arch: the room's focus
   const cid = S.id('ha'); raw(`<clipPath id="${cid}"><path clip-rule="evenodd" d="${p2(outer)} ${p2(holeP)}"/></clipPath><g clip-path="url(#${cid})">`);
   raw(fillP(outer, mix(YEW, YEWL, 0.2)) + foliage(P(xa, F, Z)[0], P(0, F + 4.9, Z)[1], P(xb, F, Z)[0], P(0, F, Z)[1], 900, { l: K(Z) * 0.1, lit: 0.25, w: 0.8 }) + hatch3((u, t) => [u, F + t, Z], xa, xb, 0, 4.9, 0.8, { op: 0.18 }));
   raw(fillS(blob(P(-1.9, F + 3.0, Z)[0], P(-1.9, F + 3.0, Z)[1], K(Z) * 0.6, K(Z) * 0.5, 12, 0.3), YEWD, 0.95));

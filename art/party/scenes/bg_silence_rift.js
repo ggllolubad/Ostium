@@ -80,17 +80,22 @@ const NZ = X => 11.5 + X * 0.12 + Math.sin(X * 0.8) * 0.4 + Math.sin(X * 2.1) * 
   for (let k = 0; k < 18; k++) { const X = -15 + R() * 30, Z = NZ(X), a = P(X - 0.2, 0, Z), b = P(X + 0.3, 0, Z), t = P(X + (R() - 0.5) * 0.4, 0, Z + 0.6 + R() * 1.6); raw(fillP([a, t, b], SNOW) + inkP([a, t, b], 0.6)); }
   for (let k = 0; k < 40; k++) { const X = -15 + R() * 30, u = R(), Z = NZ(X) + 1 + u * 20, p = P(X, -u * 3, Z), r = Math.max(0.8, K(Z) * 0.06); raw(fillP([[p[0] - r, p[1]], [p[0] + r * 0.4, p[1] - r * 0.8], [p[0] + r, p[1] + r * 0.3]], SNOW, Math.max(0.12, 0.8 - u)) + inkP([[p[0] - r, p[1]], [p[0] + r * 0.4, p[1] - r * 0.8], [p[0] + r, p[1] + r * 0.3]], 0.4)); }
 }
+// ---- cold breathing up out of the absence: a low, slow mist lying in the rift, thick in places and torn in others, so
+// the black reads as depth and not as a painted band; the near rim's lip in shadow above it
+{ const rim = []; for (let X = -16; X <= 16; X += 0.5) rim.push(P(X, 0, NZ(X)));
+  for (let i = 0; i < 18; i++) { const x = R() * W, y = 300 + R() * 30; raw(S.glow(x, y, 90 + R() * 160, 10 + R() * 14, '#b8bcc6', 0.18 + R() * 0.18)); }
+  raw(line(rim.map(([x, y]) => [x, y + 6]), 10, '#9aa0a8', 0.35)); }
 // ---- the last herd on the far rim, frozen: shaggy white mammoths facing into the rift; one cut clean in half by the rim
 {
   const mam = (X, Z, s, cut) => { const b = P(X, TOPY(X) + 1.6 * s, Z), k = K(Z) * s; let o = '';
     // facing right toward the rift: low rump, the back rising to a high shoulder hump, the domed head with its high crown,
     // the trunk hanging and curling, the tusks sweeping out and up; a skirt of long hair hanging to the knees, ragged
     const T = (u, v) => [b[0] + u * k, b[1] + v * k];
-    const leg = (u) => cel([T(u - 0.16, 0.3), T(u + 0.16, 0.3), T(u + 0.15, 1.6), T(u + 0.2, 1.62), T(u - 0.2, 1.62), T(u - 0.15, 1.6)], { Z, fill: '#b8bcc2', band: 1.5 });
+    const leg = (u) => { const q = [T(u - 0.2, 0.2), T(u + 0.2, 0.2), T(u + 0.17, 0.9), T(u + 0.15, 1.45), T(u + 0.22, 1.62), T(u - 0.22, 1.62), T(u - 0.15, 1.45), T(u - 0.18, 0.9)]; return `<path d="${smooth(q, true, 0.4)}" fill="#b8bcc2" stroke="${INK}" stroke-width="${f1(Math.max(1, k * 0.04))}"/>` + line([T(u - 0.18, 0.6), T(u - 0.16, 1.2)], Math.max(0.6, k * 0.02), INK, 0.4); };   // thick, columnar, hair to the knee
     o += leg(-0.95) + leg(0.75);
     const skirt = []; for (let i = 0; i <= 16; i++) { const u = 1.15 - i * 0.15; skirt.push(T(u, 0.85 + (i % 2) * 0.18 + R() * 0.1)); }
     const body = [T(-1.32, 0.3), T(-1.38, -0.3), T(-1.1, -0.82), T(-0.4, -1.08), T(0.3, -1.42), T(0.75, -1.58), T(1.05, -1.5), T(1.22, -1.78), T(1.5, -1.72), T(1.7, -1.35), T(1.72, -0.9), T(1.58, -0.45), T(1.3, 0.2), ...skirt];
-    o += cel(body, { Z, fill: mix('#d8dade', BAND, 0.2), band: k * 0.18, shadow: '#7a7e86' }) + `<path d="${p2(body)}" fill="url(#mottle)" opacity="0.3"/>`;
+    o += `<path d="${smooth(body, true, 0.55)}" fill="${mix('#d8dade', BAND, 0.2)}" stroke="${INK}" stroke-width="${f1(Math.max(1, k * 0.05))}"/>` + `<path d="${smooth(body.map(([x, y]) => [x + (x - b[0]) * -0.04 + k * 0.12, y + k * 0.12]), true, 0.55)}" fill="#8a8e96" opacity="0.35"/>` + `<path d="${smooth(body, true, 0.55)}" fill="url(#mottle)" opacity="0.3"/>`;   // a round, shaggy bulk, never a box
     for (let i = 0; i < 22; i++) { const u = -1.25 + i * 0.12, top = -1.0 - 0.5 * Math.sin(Math.max(0, (u + 1.2) / 2.4) * Math.PI) * 0.9; o += line([T(u, top + 0.35), T(u + 0.03, 0.2), T(u + 0.01, 0.85 + R() * 0.15)], 0.6, INK, 0.45); }
     o += leg(-0.6) + leg(1.0);
     const eyeP = T(1.42, -1.18); o += pline([[eyeP[0] - 1.5, eyeP[1]], [eyeP[0] + 1.5, eyeP[1] + 0.4]], 0.8, INK);

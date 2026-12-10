@@ -67,7 +67,9 @@ for (const [X, Z, kind, h, lean] of mids) { const b = P(X, 0, Z);
   for (const [pts] of t.limbs.slice(0, 18)) { const p = pts[pts.length - 1]; if (p[1] > 250) continue; raw(rose(p[0], p[1] + 4, k * (0.1 + R() * 0.06), R() < 0.5 ? PINK : LILAC)); }
 }
 // ---- the low sun's beams slanting through the gaps, stepped; spore turning in them
-for (const [x0, w, x1, w1] of [[180, 60, 620, 140], [420, 40, 980, 120], [700, 50, 1300, 150]]) raw(G.shaftG([[x0, -5], [x0 + w, -5], [x1 + w1, 440], [x1, 440]], '#fff6d8', 0.22));
+for (const [x0, w, x1, w1] of [[180, 60, 620, 140], [420, 40, 980, 120], [700, 50, 1300, 150]]) raw(G.shaftG([[x0, -5], [x0 + w, -5], [x1 + w1, 440], [x1, 440]], '#fff6d8', 0.32));
+// where the beams land the meadow lights up in long warm strips across the glade (sun and shadow in turns)
+for (const [x1, w1] of [[620, 140], [980, 120], [1300, 150]]) raw(G.glow(x1 + w1 / 2, 400, w1 * 1.6, 26, '#fff0c0', 0.45));
 raw(quiet([[236, 0.1], [272, 0.12], [306, 0.12], [350, 0.12]], { hop: 0.14 }));
 
 // ======================================================================== MID

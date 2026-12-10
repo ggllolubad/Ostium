@@ -22,6 +22,29 @@ const TH0 = Math.PI * 0.99, TH1 = Math.PI * 1.99;     // the visible arc, left (
 const wallAt = (s, t) => { const th = TH0 + s / RAD; return [XC + RAD * Math.cos(th), t, ZC - RAD * Math.sin(th)]; };
 const ARC = (TH1 - TH0) * RAD;
 // facing of the wall at arc position s: lit where it faces the key light (from the left), dark where it faces away
+// a bronze bell drawn on screen: centre (cx, cy), height h px, rot (rad: 0 = mouth down), Z for ink weights.
+// o.mouth: draw the open mouth (lying bells), o.clapper, o.verd (verdigris amount)
+function bell(cx, cy, h, rot, Z, o = {}) {
+  const prof = [[0, 0.2], [0.05, 0.29], [0.18, 0.32], [0.42, 0.33], [0.62, 0.37], [0.78, 0.44], [0.9, 0.54], [1, 0.6]];
+  const ca = Math.cos(rot), sa = Math.sin(rot), T = (u, v) => [cx + u * ca - v * sa, cy + u * sa + v * ca];
+  const right = prof.map(([t, w]) => T(w * h, -h / 2 + t * h)), left = prof.map(([t, w]) => T(-w * h, -h / 2 + t * h)).reverse();
+  const col = o.col || '#4e5240', body = [...right, ...left];
+  let s = cel(body, { Z, fill: col, band: Math.max(2, h * 0.09), tex: 'url(#mottle)', texOp: 0.4 });
+  // the sound-bow wires and the waist line, following the swell
+  for (const t of [0.2, 0.8, 0.86]) { const w = prof.reduce((a, [tt, ww], i) => (tt <= t ? ww : a), 0.3) + 0.01; const a = T(-w * h, -h / 2 + t * h), b = T(w * h, -h / 2 + t * h), m = T(0, -h / 2 + t * h + h * 0.04); s += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(m[0])} ${f1(m[1])} ${f1(b[0])} ${f1(b[1])}" fill="none" stroke="${INK}" stroke-width="${f1(Math.max(0.8, h * 0.012))}" opacity="0.8"/>`; }
+  // a lit stripe down the side toward the key light, verdigris runs
+  const L0 = T(-0.2 * h, -h * 0.4), L1 = T(-0.34 * h, h * 0.35); s += line([L0, L1], Math.max(1.2, h * 0.035), '#a8b098', 0.25);
+  for (let i = 0; i < (o.verd ?? 6); i++) { const u = (R() - 0.5) * 0.5, v0 = -0.4 + R() * 0.5, A = T(u * h, v0 * h), B = T((u + (R() - 0.5) * 0.06) * h, (v0 + 0.15 + R() * 0.3) * h); s += line([A, B], Math.max(1, h * (0.015 + R() * 0.02)), I.VERD, 0.35 + R() * 0.2); }
+  // the crown's canons: loops on the head
+  for (const u of [-0.12, 0, 0.12]) { const a = T(u * h - h * 0.04, -h / 2), b = T(u * h + h * 0.04, -h / 2), c = T(u * h, -h / 2 - h * 0.1); s += `<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(c[0] * 2 - (a[0] + b[0]) / 2)} ${f1(c[1] * 2 - (a[1] + b[1]) / 2)} ${f1(b[0])} ${f1(b[1])}" fill="none" stroke="${INK}" stroke-width="${f1(Math.max(1.6, h * 0.045))}"/><path d="M${f1(a[0])} ${f1(a[1])} Q${f1(c[0] * 2 - (a[0] + b[0]) / 2)} ${f1(c[1] * 2 - (a[1] + b[1]) / 2)} ${f1(b[0])} ${f1(b[1])}" fill="none" stroke="${col}" stroke-width="${f1(Math.max(0.8, h * 0.025))}"/>`; }
+  if (o.mouth) { // the open mouth seen at a slant: dark inside, the lip's thickness lit, the clapper lying in it
+    const m = T(0, h / 2), rx = 0.6 * h, ry = 0.2 * h, deg = rot * 180 / Math.PI;
+    s += `<ellipse cx="${f1(m[0])}" cy="${f1(m[1])}" rx="${f1(rx)}" ry="${f1(ry)}" transform="rotate(${f1(deg)} ${f1(m[0])} ${f1(m[1])})" fill="${mix(o.col || '#4e5240', '#c8ccb0', 0.18)}" stroke="${INK}" stroke-width="${f1(Math.max(1, h * 0.02))}"/>`;
+    s += `<ellipse cx="${f1(m[0] - Math.sin(rot) * -h * 0.01)}" cy="${f1(m[1])}" rx="${f1(rx * 0.88)}" ry="${f1(ry * 0.7)}" transform="rotate(${f1(deg)} ${f1(m[0])} ${f1(m[1])})" fill="#07100f"/>`;
+    if (o.clapper) { const a = T(0.05 * h, h * 0.15), b = T(0.18 * h, h * 0.5); s += line([a, b], Math.max(2, h * 0.06), INK, 1) + `<circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${f1(h * 0.07)}" fill="#2a2e24" stroke="${INK}" stroke-width="1"/>`; }
+  }
+  return s;
+}
 const faceLit = s => { const th = TH0 + s / RAD, nx = -Math.cos(th); return nx; };   // inward normal x: >0 faces right (away from the light)
 
 layer('far');
@@ -62,6 +85,37 @@ for (const [X, Z, end, sally] of [[-5.2, 11, 2.2, true], [-3.1, 12.5, 3.4, false
   raw(line([a0, a1], 3.4, INK, 1) + line([a0, a1], 1.8, '#3a3026', 1) + line([b0, b1], 3.4, INK, 1) + line([b0, b1], 1.8, '#3a3026', 1));
   for (let k = 1; k < 14; k++) { if (k === 5 || k === 9 || k === 10) continue; const u = k / 14; raw(line([[a0[0] + (a1[0] - a0[0]) * u, a0[1] + (a1[1] - a0[1]) * u], [b0[0] + (b1[0] - b0[0]) * u, b0[1] + (b1[1] - b0[1]) * u]], 2.4, INK, 1)); }
 }
+// ---- what is left of the bell frame: its lowest beam still spans the tower, the old bell's headstock under it with the
+// gudgeon straps torn open, and the bell's wheel hanging off one end, spokes broken, its rope run off the rim to the floor
+{
+  const ZB = 12.4, y0 = 5.25, y1 = 5.85;
+  const beam = [P(-9, y1, ZB), P(8, y1 + 0.15, ZB), P(8, y0 + 0.15, ZB), P(-9, y0, ZB)];
+  raw(cel(beam, { Z: ZB, fill: '#2a241c', tex: 'url(#mottle)', texOp: 0.5, band: 5 }) + `<path d="${p2(beam)}" fill="${S.hatchA(4)}" opacity="0.35"/>`);
+  for (let k = 0; k < 7; k++) { const X = -8 + k * 2.4 + R() * 0.8, A = P(X, y1 - 0.05, ZB), B = P(X + 0.9 + R(), y1 - 0.12, ZB); raw(line([A, B], 1, '#4a3e2e', 0.7)); }
+  // braces down to the wall sockets
+  for (const [x0, x1] of [[-9.5, -7.2], [8.4, 6.2]]) { const q = [P(x0, 3.6, ZB + 0.2), P(x1, y0 + 0.05, ZB), P(x1 + (x1 > 0 ? -0.5 : 0.5), y0 + 0.05, ZB), P(x0 + (x1 > 0 ? -0.3 : 0.3), 3.6, ZB + 0.2)]; raw(cel(q, { Z: ZB, fill: '#241e18', band: 3 })); }
+  // the headstock: a short heavy block under the beam, its iron straps hanging open, nothing in them
+  const hs = [P(-1.4, y0, ZB - 0.3), P(0.9, y0, ZB - 0.3), P(0.9, y0 - 0.55, ZB - 0.3), P(-1.4, y0 - 0.55, ZB - 0.3)];
+  raw(cel(hs, { Z: ZB, fill: '#30281e', band: 4, tex: 'url(#mottle)', texOp: 0.5 }));
+  for (const [X, a] of [[-1.0, -0.25], [-0.2, 0.15], [0.55, 0.32]]) { const A = P(X, y0 - 0.5, ZB - 0.35), B = P(X + Math.sin(a) * 0.9, y0 - 0.5 - Math.cos(a) * 0.9, ZB - 0.35); raw(line([A, B], 4.2, INK, 1) + line([A, B], 2.4, '#3c4a40', 1)); raw(`<circle cx="${f1(B[0])}" cy="${f1(B[1])}" r="2.6" fill="#3c4a40" stroke="${INK}" stroke-width="1"/>`); }
+  // the wheel: a timber rim in a vertical plane, turned to us at a slant; spokes, two broken; the rope groove on the rim
+  const WC = [1.7, 3.55, ZB - 0.6], WR = 1.65, ph = 0.8, at = (u, v) => [WC[0] + u * Math.cos(ph), WC[1] + v, WC[2] + u * Math.sin(ph)];
+  const ring = (r, a0 = 0, a1 = Math.PI * 2, n = 64) => { const o = []; for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; o.push(P(...at(Math.cos(a) * r, Math.sin(a) * r))); } return o; };
+  const outer = ring(WR), inner = ring(WR * 0.86).reverse();
+  // a gap in the rim (broken out, lower left): draw the rim as an arc band
+  const g0 = 3.55, g1 = 4.15, arcO = ring(WR, g1, g0 + Math.PI * 2, 70), arcI = ring(WR * 0.86, g1, g0 + Math.PI * 2, 70).reverse();
+  raw(cel([...arcO, ...arcI], { Z: ZB, fill: '#3a2e20', band: 3, hi: true }));
+  raw(`<path d="${smooth(ring(WR * 0.93, g1, g0 + Math.PI * 2, 70), false, 0.3)}" fill="none" stroke="${INK}" stroke-width="1" opacity="0.7"/>`);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + 0.2; if (k === 3) continue; const len = k === 6 ? 0.5 : 0.86; const A = P(...at(Math.cos(a) * 0.14, Math.sin(a) * 0.14)), B = P(...at(Math.cos(a) * WR * len, Math.sin(a) * WR * len)); raw(line([A, B], 4.6, INK, 1) + line([A, B], 2.8, '#33291d', 1)); }
+  const hub = ring(0.2); raw(cel(hub, { Z: ZB, fill: '#2a2218', band: 2 }));
+  // the stock arm from the hub up to the headstock's end
+  { const A = P(...at(0, 0)), B = P(0.85, y0 - 0.3, ZB - 0.3); raw(line([A, B], 6, INK, 1) + line([A, B], 4, '#2c2418', 1)); }
+  // its rope: off the rim at the bottom right, hanging to the silt and coiled there
+  const rs = P(...at(Math.cos(0.9) * WR, -Math.sin(0.9) * WR)), re = P(3.2, 0.05, ZB - 0.6);
+  raw(`<path d="M${f1(rs[0])} ${f1(rs[1])} Q${f1(rs[0] + 4)} ${f1((rs[1] + re[1]) / 2)} ${f1(re[0])} ${f1(re[1])}" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M${f1(rs[0])} ${f1(rs[1])} Q${f1(rs[0] + 4)} ${f1((rs[1] + re[1]) / 2)} ${f1(re[0])} ${f1(re[1])}" fill="none" stroke="#5a4a34" stroke-width="1.4"/>`);
+  for (let k = 0; k < 3; k++) raw(`<ellipse cx="${f1(re[0] + 6 + k * 2)}" cy="${f1(re[1] - 1 - k * 1.5)}" rx="${f1(14 - k * 3)}" ry="${f1(3.5 - k * 0.6)}" fill="none" stroke="${INK}" stroke-width="2.2"/><ellipse cx="${f1(re[0] + 6 + k * 2)}" cy="${f1(re[1] - 1 - k * 1.5)}" rx="${f1(14 - k * 3)}" ry="${f1(3.5 - k * 0.6)}" fill="none" stroke="#5a4a34" stroke-width="1.1"/>`);
+  for (let i = 0; i < 4; i++) raw(I.kelp(-6 + i * 3.6 + R(), y0 - 0.1, ZB - 0.2, -(0.5 + R() * 1.1), { w: 0.05, col: '#162016' }));
+}
 raw(`<rect width="${W}" height="${H}" fill="${MURK}" opacity="0.34"/>` + G.edges(MURK, { l: 380, t: 140, steps: [0.14, 0.14, 0.16, 0.18] }));
 // ---- the shafts from the bell openings above the left: hard, cold, crossing the tower to the right wall and the stage
 for (const [x, w, len, op, sk] of [[180, 70, 520, 0.32, 1.25], [320, 110, 560, 0.36, 1.2], [470, 60, 520, 0.26, 1.15], [40, 40, 420, 0.2, 1.3]]) raw(G.shaft(x, -10, w, len, sk, SH, { op, fill: 0.09, spread: 40, gap: 4 }));
@@ -72,6 +126,10 @@ raw(G.edges(MURK, { l: 240, r: 60, t: 50, steps: [0.16, 0.18, 0.2, 0.22] }));
 // ---- the floor: flags under drifted silt; the toll's rings pressed into the silt round the bell's lip; rope ends, a fallen sally
 {
   raw(G.flags(-12, 16, 3.2, 14, '#4a5250', { size: 0.95, cracks: 14, vary: 0.18 }));
+  // drifted silt: soft banks over most of the flags, thick against the wall and round the heap, thin where feet have
+  // scuffed it; only a few flags still show clean
+  for (let i = 0; i < 34; i++) { const X = -12 + R() * 28, Z = 3.4 + Math.pow(R(), 0.8) * 11, rx = 1.2 + R() * 2.8, rz = 0.5 + R() * 1.4, pts = []; for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, m = 0.75 + R() * 0.45; pts.push(P(X + Math.cos(a) * rx * m, 0.01, Z + Math.sin(a) * rz * m)); } const c = R() < 0.5 ? '#525a52' : '#5e6458'; raw(`<path d="${smooth(pts, true, 0.6)}" fill="${c}" opacity="${f1(0.45 + R() * 0.3)}"/>`); raw(`<path d="${smooth(pts.slice(9, 15), false, 0.5)}" fill="none" stroke="#a8b4a8" stroke-width="1" opacity="0.3"/>`); }
+  raw(`<path d="${pp([[-12, 0.005, 11.5], [16, 0.005, 11.5], [16, 0.005, 16], [-12, 0.005, 16]])}" fill="#5a6058" opacity="0.55"/>`);
   // silt over most of it, thinning toward the front, its surface rippled in rings round the bell's stage (X 9, Z 6.6)
   const bx = 9.2, bz = 6.8;
   for (let r = 1.2; r < 9; r += 0.55 + r * 0.06) { const pts = []; for (let k = 0; k <= 48; k++) { const a = Math.PI * 0.95 + k / 48 * Math.PI * 1.1, X = bx + Math.cos(a) * r * 1.4, Z = bz - Math.sin(a) * r * 0.8; if (Z < 3.4) continue; pts.push(P(X, 0.01, Z)); } if (pts.length > 3) raw(line(pts, Math.max(0.8, 2.2 - r * 0.15), INK, 0.45) + line(pts.map(([x, y]) => [x, y - 1.2]), 1, '#a8b8b0', 0.35)); }
@@ -88,6 +146,8 @@ layer('mid');
   raw(`<path d="${smooth([P(-8.3, 0, Z), ...pts, P(-0.8, 0, Z)], true, 0.4)}" fill="#1a1c1a" stroke="${INK}" stroke-width="1"/>`);
   for (let k = 0; k < 9; k++) { const X = -7.8 + R() * 6, Y = R() * 0.6, l = 1.5 + R() * 2.5, a = (R() - 0.5) * 0.9, A = P(X, Y, Z - 0.3), B = P(X + Math.cos(a) * l, Y + Math.sin(a) * l * 0.4 + 0.2, Z - 0.3 + R()); raw(line([A, B], K(Z) * 0.2, INK, 1) + line([A, B], K(Z) * 0.13, '#2e2820', 1)); }
   raw(I.kelp(-5, 0.5, Z - 0.4, -0.5, { w: 0.05, col: '#141c14' }) + I.barnacles(...P(-4, 0.3, Z - 0.5), 12, 8, Z, '#5a5c54'));
+  // a lesser bell of the ring, fallen with the floor: on its side in the silt at the heap's end, mouth to us, clapper in it
+  { const c = P(-8.4, 0.5, 10.6), k = K(10.6); raw(bell(c[0], c[1] - 2, k * 1.15, -1.95, 10.6, { mouth: true, clapper: true, verd: 7, col: '#34382a' })); raw(`<path d="${smooth([[c[0] - k * 1.0, c[1] + k * 0.5], [c[0] - k * 0.6, c[1] + k * 0.18], [c[0], c[1] + k * 0.26], [c[0] + k * 0.7, c[1] + k * 0.3], [c[0] + k * 1.1, c[1] + k * 0.52]], false, 0.5)} Z" fill="#3c443e" stroke="${INK}" stroke-width="1"/>`); }
   // a ringer's hand bell dropped in the silt, verdigris; a coil of rope
   const c = P(-0.6, 0.1, 9.0), k = K(9); raw(cel([[c[0] - k * 0.12, c[1]], [c[0] + k * 0.12, c[1]], [c[0] + k * 0.08, c[1] - k * 0.18], [c[0], c[1] - k * 0.22], [c[0] - k * 0.08, c[1] - k * 0.18]], { Z: 9, fill: '#2e4a40', band: 1 }));
 }

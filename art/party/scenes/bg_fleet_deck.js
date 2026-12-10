@@ -160,6 +160,12 @@ raw(BL.quiet(MURK, 238, 370, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.16 }));
   raw(crack((s, t) => [s, 0.005, t], -16, 7.8, 7, 0.02, { w: 1, lip: '#9aaabc', op: 0.75, branch: 1 }));
   raw(occBand((s, t) => [-30 + s, 0, 4.2 + t], 60, 1.0, { op: 0.35 }));
 }
+// the moon laid on the iced deck in a broad pale road toward us, and the watch's lantern still lit on the mainmast's fife
+// rail: one warm point against all that blue (the room's two lights)
+{ const m = P(-3, 0.02, 8.5); raw(S.glow(m[0], m[1], 420, 46, '#c8d8e8', 0.32) + S.glow(m[0] - 40, m[1] + 30, 300, 30, '#c8d8e8', 0.22));
+  const L = P(MX + 0.9, 1.6, MZ - 0.5), k = K(MZ - 0.5);
+  raw(S.glow(L[0], L[1], k * 3.2, k * 2.6, '#f0b050', 0.35) + S.glow(L[0], P(0, 0, MZ - 0.5)[1], k * 2.6, k * 0.4, '#f0b050', 0.3));
+  raw(line([[L[0], L[1] - k * 0.6], [L[0], L[1] - k * 0.2]], 1.4, INK) + `<path d="M${f1(L[0] - k * 0.12)} ${f1(L[1] - k * 0.2)} L${f1(L[0] + k * 0.12)} ${f1(L[1] - k * 0.2)} L${f1(L[0] + k * 0.14)} ${f1(L[1] + k * 0.16)} L${f1(L[0] - k * 0.14)} ${f1(L[1] + k * 0.16)} Z" fill="#ffd890" stroke="${INK}" stroke-width="1.4"/>`); }
 // falling snow over the far (fine, slanted)
 raw(snowfall(160, { len: 2.2, slant: 0.45, op: 0.5, y1: 300, col: '#c8d4e0' }));
 

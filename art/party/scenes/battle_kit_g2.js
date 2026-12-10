@@ -180,6 +180,35 @@ module.exports = (S, BK, cfg = {}) => {
     S.figProp(X, Y, Z, (f, u) => { if (o.recol) { const of = f.flat.bind(f); f.flat = (pts, c, oo) => of(pts, o.recol[c] || c, oo); PR.fire(f, w * u, h * u, { n: o.n || 7, licks: o.licks }); f.flat = of; } else PR.fire(f, w * u, h * u, { n: o.n || 7, licks: o.licks }); }, { em: true });
     if (o.glow !== false) { const [x, y] = P(X, Y + h * 0.4, Z), k = K(Z); S.raw(glow(x, y, k * w * (o.gr || 3), k * h * (o.gr || 3) * 0.8, o.gcol || '#f09a30', o.gop ?? 0.3)); }
   }
+  // inkFire: a standing fire drawn with the card art's flame tongues (rd/elem): inked outer tongues in a fan, mid tongues,
+  // a hot core and a white root, embers; smoke as soft gradients. For fires that should read as fire, not as an icon.
+  // (X, Y, Z) the root on the ground; w, h in metres; o.lean (px per px of height), o.gop glow opacity, o.col palette
+  let IFN = 0;
+  // one flame lick as a smooth path: rising from base b, width w, height h, its body swaying and its tip hooked over
+  const lick = (b, w, h, up, lean, curl) => { const ph = R() * 6.28, L = [], Rt = [], sx = -up[1], sy = up[0];
+    for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.85 * Math.pow(1 - t, 0.9) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * w * 0.22 * t + curl * w * 0.4 * Math.pow(t, 3);
+      const cx = b[0] + up[0] * h * t + off, cy = b[1] + up[1] * h * t; L.push([cx - sx * ww, cy - sy * ww]); Rt.push([cx + sx * ww, cy + sy * ww]); }
+    return smooth([...L, ...Rt.reverse().slice(1)], true, 0.85); };
+  function inkFire(X, Y, Z, w, h, o = {}) {
+    const E = require('../cards/rd/elem'), [x, y] = P(X, Y, Z), k = K(Z), Rr = Math.max(4, k * h * 0.62), c = o.col || E.col('fire');
+    if (!S.DEFS.some(d => d.includes('id="rough"'))) S.DEFS.push(`<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>`);
+    const up = [o.lean || 0, -1], n = Math.max(5, Math.round(w / h * 9)), wide = Math.max(0.5, w / h);
+    let out = '';
+    const C = { r: R, raw: str => { out += str; }, def: d => S.DEFS.push(d), id_: () => 'if' + (IFN++) };
+    if (o.glow !== false) S.raw(glow(x, y - Rr * 0.5, k * w * (o.gr || 3), k * h * (o.gr || 3) * 0.8, o.gcol || '#f09a30', o.gop ?? 0.3));
+    for (let i = 0; i < 2; i++) S.raw(glow(x + (R() - 0.5) * Rr * 0.4, y - Rr * (1.6 + i * 0.6), Rr * (0.9 - i * 0.2), Rr * 0.7, c.smoke, 0.3));
+    // outer tongues: tallest in the middle, short and leaning out at the edges, each curling its own way; overlapping
+    const ord = []; for (let i = 0; i < n; i++) ord.push(i); ord.sort((p1, p2) => Math.abs(p2 - (n - 1) / 2) - Math.abs(p1 - (n - 1) / 2));
+    for (const i of ord) { const t = i / (n - 1) - 0.5, a = t * 0.9 * wide + (R() - 0.5) * 0.25, uu = [Math.sin(a) + (o.lean || 0), -Math.cos(a)], L = Math.hypot(...uu), u2 = [uu[0] / L, uu[1] / L], hh = Rr * (1.6 - Math.abs(t) * 1.6) * (0.6 + R() * 0.55), b = [x + t * k * w * 0.7, y + Math.abs(t) * Rr * 0.1];
+      E.inked(C, lick(b, Rr * (0.42 + R() * 0.16), hh, u2, [(R() - 0.5) * hh * 0.5 + hh * (o.lean || 0) * 0.4, 0], (R() - 0.5) * 3), c.outer, Math.max(0.8, Rr * 0.014), 0.92, mix(c.outer, '#2a0a02', 0.55)); }
+    for (let i = 0; i < n - 2; i++) { const t = (i + 0.5) / (n - 2) - 0.5, b = [x + t * k * w * 0.5, y], hh = Rr * (1.1 - Math.abs(t) * 1.1) * (0.7 + R() * 0.4); E.flat(C, lick(b, Rr * 0.3, hh, [t * 0.5, -1], [(R() - 0.5) * hh * 0.4, 0], (R() - 0.5) * 3), c.mid); }
+    E.flat(C, lick([x, y], Math.max(Rr * 0.34, k * w * 0.3), Rr * 0.7, [0, -1], [(R() - 0.5) * Rr * 0.2, 0], (R() - 0.5)), c.core);
+    E.flat(C, lick([x, y], Math.max(Rr * 0.18, k * w * 0.18), Rr * 0.32, [0, -1], [0, 0], 0), c.hot);
+    // flame torn off the top: small tongues riding up free of the fire
+    for (let i = 0; i < 3; i++) { const fx = x + (R() - 0.5) * Rr * 0.6, fy = y - Rr * (1.15 + R() * 0.3), fh = Rr * (0.2 + R() * 0.2); E.inked(C, lick([fx, fy], fh * 0.5, fh, [0, -1], [(R() - 0.5) * fh, 0], (R() - 0.5) * 2), c.outer, Math.max(0.6, Rr * 0.012), 0.8, mix(c.outer, '#2a0a02', 0.55)); }
+    for (let i = 0; i < 10; i++) { const ex = x + (R() - 0.5) * Rr * 1.4, ey = y - Rr * (1 + R() * 1.4); out += `<path d="M${f1(ex)} ${f1(ey)} l${f1((R() - 0.5) * 3)} ${f1(-4 - R() * 5)}" stroke="${R() < 0.6 ? c.core : c.mid}" stroke-width="${f1(1 + R() * 1.6)}" stroke-linecap="round"/>`; }
+    S.raw(EM(out));
+  }
   // sparks: short hot streaks rising (never arcs)
   function sparks(n, x0, x1, y0, y1, cols = ['#ffe6a8', '#ff9a3a'], o = {}) { let s = ''; for (let i = 0; i < n; i++) { const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), l = (o.len || 5) * (0.5 + R()), a = (o.ang ?? -1.4) + (R() - 0.5) * 0.8; s += `<path d="M${f1(x)} ${f1(y)} l${f1(Math.cos(a) * l)} ${f1(Math.sin(a) * l)}" stroke="${cols[i % cols.length]}" stroke-width="${f1((o.w || 0.8) * (0.6 + R() * 0.6))}" stroke-linecap="round" opacity="${f1(0.6 + R() * 0.4)}"/>`; } return EM(s); }
   // a canary cage: domed wire cage on a hook, a bird inside (dead: on its back, or alive: on the perch)
@@ -385,5 +414,5 @@ module.exports = (S, BK, cfg = {}) => {
     return out;
   }
   const cloudSoft = (cx, cy, w, h, col, o = {}) => softMass(cx, cy, w, h, col, { lit: o.lit, dark: o.dark, op: o.op ?? 0.92, n: o.n, litOp: o.litOp, wisps: o.wisps ?? 2 });
-  return { blurId, cloudSoft, softMass, steam, bank, skyGrad, radial, hewnRock, builtWall, blob, frameDark, smoothRock, fireAt, lightTint, voronoi, strataSeeds, breakEdge, stoneCells, rockMass, timber, oilLamp, flame, sparks, cage, keg, lantern, cloudMass: cloudSoft, veil, floorCracks, puddle, sea, dim, line, polyS };
+  return { blurId, cloudSoft, softMass, steam, bank, skyGrad, radial, hewnRock, builtWall, blob, frameDark, smoothRock, fireAt, inkFire, lightTint, voronoi, strataSeeds, breakEdge, stoneCells, rockMass, timber, oilLamp, flame, sparks, cage, keg, lantern, cloudMass: cloudSoft, veil, floorCracks, puddle, sea, dim, line, polyS };
 };

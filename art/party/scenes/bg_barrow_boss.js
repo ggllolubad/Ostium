@@ -39,14 +39,21 @@ const dk = (c, Z) => mix(c, '#2a302a', Math.max(0, Math.min(0.35, (Z - 8) / 30))
 function spiral(x, y, r, o = {}) { let d = ''; const turns = 2.6 + R(), n = 60, dir = R() < 0.5 ? 1 : -1, a0 = R() * 6; for (let i = 0; i <= n; i++) { const t = i / n, a = a0 + dir * t * turns * Math.PI * 2, rr = r * (0.1 + t * 0.9); d += (i ? 'L' : 'M') + f1(x + Math.cos(a) * rr) + ' ' + f1(y + Math.sin(a) * rr * (o.sy || 1)) + ' '; } return `<path d="${d}" stroke="${INK}" stroke-width="${f1(Math.max(0.8, r * 0.09))}" fill="none" opacity="0.75"/><path d="${d}" stroke="${FROST}" stroke-width="${f1(Math.max(0.4, r * 0.04))}" fill="none" opacity="0.4" transform="translate(0.8,0.8)"/>`; }
 function lozenges(x0, y0, x1, y1, n) { let d = ''; for (let i = 0; i < n; i++) { const t = i / n, t2 = (i + 1) / n, xa = x0 + (x1 - x0) * t, xb = x0 + (x1 - x0) * t2, ym = (y0 + y1) / 2; d += `M${f1(xa)} ${f1(ym)} L${f1((xa + xb) / 2)} ${f1(y0)} L${f1(xb)} ${f1(ym)} L${f1((xa + xb) / 2)} ${f1(y1)} Z `; } return `<path d="${d}" stroke="${INK}" stroke-width="1" fill="none" opacity="0.6"/>`; }
 // a great upright slab on the plane at(s,t): its face, chipped edges, carving, mould low, rime
+let s_side = '';
 function slab(at, s0, s1, h, col, o = {}) {
-  const q = [at(s0, 0), at(s1, 0), at(s1 - 0.04, h * (0.97 + R() * 0.03)), at(s0 + (s1 - s0) * (0.3 + R() * 0.4), h * (0.99 + R() * 0.02)), at(s0 + 0.04, h * (0.95 + R() * 0.04))].map(p => P(...p));
+  // a raw standing stone: tapering a little, its top broken and sloped, never a clean rectangle; its thickness shows on
+  // the side toward the middle of the frame
+  const tp = s0 + (s1 - s0) * (0.25 + R() * 0.5), hL = h * (0.78 + R() * 0.16), hR = h * (0.74 + R() * 0.2);
+  const q = [at(s0, 0), at(s1, 0), at(s1 - 0.08, hR * 0.6), at(s1 - 0.12, hR), at(tp + 0.2, h * (0.94 + R() * 0.06)), at(tp, h), at(s0 + 0.1, hL), at(s0 + 0.06, hL * 0.55)].map(p => P(...p));
+  { const m0 = at((s0 + s1) / 2, 0), side = m0[0] < 0 ? s1 : s0, dz = 0.45, e = side === s1 ? -0.1 : 0.08; const hs = side === s1 ? hR : hL;
+    const f = [at(side, 0), at(side + e, hs), [at(side + e, hs)[0], hs, at(side, 0)[2] + dz], [at(side, 0)[0], 0, at(side, 0)[2] + dz]].map(p => P(...p));
+    s_side = cel(f, { Z: m0[2], fill: dk(mix(col, MURK, side === s1 ? 0.55 : 0.3), m0[2]), band: 1, tex: 'url(#mottle)', texOp: 0.5 }); }
   const mid = at((s0 + s1) / 2, h / 2), k = K(mid[2]);
   const cq = chip(q, 0.4), fl = lit(dk(tone(col, 0.12), mid[2]), mid);
-  let s = cel(cq, { Z: mid[2], fill: fl, band: Math.max(1.5, k * 0.08), tex: 'url(#mottle)', texOp: 0.5 }) + G.stoneV2(cq, mid[2], fl);
+  let s = s_side + cel(cq, { Z: mid[2], fill: fl, band: Math.max(1.5, k * 0.08), tex: 'url(#mottle)', texOp: 0.5 }) + G.stoneV2(cq, mid[2], fl);
   const c = P(...at((s0 + s1) / 2, h * 0.6)); if (o.spirals !== false) { s += spiral(c[0] - k * 0.25, c[1], k * 0.32) + (s1 - s0 > 1.4 ? spiral(c[0] + k * 0.4, c[1] + k * 0.3, k * 0.26) : ''); const l0 = P(...at(s0 + 0.15, h * 0.22)), l1 = P(...at(s1 - 0.15, h * 0.32)); s += lozenges(l0[0], l0[1], l1[0], l1[1], Math.max(3, Math.round((s1 - s0) * 3))); }
   s += mould(P(...at((s0 + s1) / 2, 0.4))[0], P(...at(0, 0.4))[1], k * (s1 - s0) * 0.35, k * 0.3, { col: dk(MOULD, mid[2]) });
-  s += rime([q[4], q[3], q[2]], mid[2], { th: Math.max(1.2, k * 0.05), col: FROST, op: 0.7 });
+  s += rime([q[6], q[5], q[4], q[3]], mid[2], { th: Math.max(1.2, k * 0.05), col: FROST, op: 0.7 });
   return s;
 }
 
@@ -84,13 +91,13 @@ const RING = []; for (let i = 0; i < 9; i++) { const a = Math.PI * (0.95 - i * 0
 {
   // the floor first: flags under drifted snow, frost in the joints
   raw(BK.flags(-16, 16, 3.6, 30, STONED, { depth: 1.1, width: 1.4, missing: 0.03, cracks: 0.2, vary: 0.2, fogK: 0.3 }));
-  for (let i = 0; i < 40; i++) { const Z = 4 + Math.pow(R(), 0.8) * 22, X = (R() - 0.5) * 28, c = P(X, 0.01, Z), k = K(Z); raw(fillS(blob(c[0], c[1], k * (0.6 + R() * 1.2), k * 0.08, 10, 0.5), '#c8ccc0', 0.75)); }
+  for (let i = 0; i < 40; i++) { const Z = 4 + Math.pow(R(), 0.8) * 22, X = (R() - 0.5) * 28, c = P(X, 0.01, Z), k = K(Z); raw(fillS(blob(c[0], c[1], k * (0.6 + R() * 1.2), k * 0.06, 10, 0.7), '#b8bcb0', 0.45)); }
   // the shadows: from each slab's foot, away from the sun, long and soft-edged, darker near the slab
-  for (const [X, Z, h, w] of RING) { const dx = X - SUNW[0], dz = Z - SUNW[2], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, len = h * 3.2;
+  for (const [X, Z, h, w] of RING) { const dx = X - SUNW[0], dz = Z - SUNW[2], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, len = h * 4.4;
     const q = [[X - uz * w * 0.5, 0.01, Z + ux * w * 0.5], [X + uz * w * 0.5, 0.01, Z - ux * w * 0.5], [X + uz * w * 0.6 + ux * len, 0.01, Z - ux * w * 0.6 + uz * len], [X - uz * w * 0.6 + ux * len, 0.01, Z + ux * w * 0.6 + uz * len]].map(p => P(...p));
-    raw(`<path d="${p2(q)}" fill="#1a2018" opacity="0.4" filter="url(#soft)"/>`); }
+    raw(`<path d="${p2(q)}" fill="#141a14" opacity="0.62" filter="url(#soft)"/>`); }
   // the slabs, far ones first
-  for (const [X, Z, h, w, lean] of RING.slice().sort((a, b) => b[1] - a[1])) { const at = (s2, t) => [X - w / 2 + s2 + lean * t, t, Z]; raw(slab(at, 0, w, h, STONE, { spirals: R() < 0.7 })); const tp = [P(X - w / 2 + lean * h, h, Z), P(X + w / 2 + lean * h, h, Z)]; raw(line(tp.map(([x, y]) => [x, y - 2]), 4, '#e4e8dc', 0.95)); }
+  for (const [X, Z, h, w, lean] of RING.slice().sort((a, b) => b[1] - a[1])) { const at = (s2, t) => [X - w / 2 + s2 + lean * t, t, Z]; raw(slab(at, 0, w, h, STONE, { spirals: R() < 0.7 })); }
   // capstones fallen in: great slabs lying tipped against the ring
   for (const [X, Z, a] of [[-7.5, 19, -0.5], [12.5, 20.5, 0.6]]) { const c = P(X, 1.2, Z), k = K(Z), q = [[c[0] - k * 2.2 * Math.cos(a), c[1] + k * 1.0], [c[0] - k * 2.0 * Math.cos(a), c[1] + k * 0.6 - k * 1.2 * Math.sin(-a)], [c[0] + k * 2.0 * Math.cos(a), c[1] - k * 1.4 * Math.sin(-a) - k * 0.6], [c[0] + k * 2.2 * Math.cos(a), c[1] - k * 1.4 * Math.sin(-a) - k * 0.2]]; raw(cel(chip(q, 0.3), { Z, fill: tone('#4e5248', 0.1), band: k * 0.12, tex: 'url(#mottle)', texOp: 0.5 }) + line([q[1], q[2]].map(([x, y]) => [x, y - 2]), 3, '#e4e8dc', 0.9)); }
   // the king's recess behind the throne: two tall slabs and a carved lintel (its top shows above the throne's posts)

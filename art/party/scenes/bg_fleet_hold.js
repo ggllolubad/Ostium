@@ -124,7 +124,7 @@ side(-1); side(1);
   // the hole in the lining (screen outline on the wall plane), ragged with splintered plank ends
   const hole = []; for (let i = 0; i <= 14; i++) { const t = i / 14, Y = YC * (0.05 + 0.9 * Math.sin(t * Math.PI)) + (R() - 0.5) * 0.15, Z = z0 + (z1 - z0) * t; hole.push([Xs(Y) - 0.05, Math.min(YC, Y), Z]); }
   const holeP = [...hole.map(p => P(...p)), P(Xs(0), 0, z1), P(Xs(0), 0, z0)];
-  raw(GLOW(`<ellipse cx="${f1(P(Xs(1), 1, 14.5)[0])}" cy="${f1(P(0, 1, 14.5)[1])}" rx="300" ry="140" fill="${ICEG}" opacity="0.22" filter="url(#soft)"/>`));
+  raw(S.glow(P(Xs(1), 1, 14.5)[0], P(0, 1, 14.5)[1], 340, 160, ICEG, 0.3));
   raw(fillP(holeP, ICED));
   // the ice mass: plates and lobes of sea ice, translucent, lit from behind (the outside day): pale at the top, deeper
   // blue-green in the body, dark cracks; lobes bulging in over the deck
@@ -150,7 +150,11 @@ for (const Z of BZ.reverse()) {
   const fl = [P(x0, YB, Z), P(x1, YB, Z)];
   if (Z < 18) raw(BL.rimeEdge([[fl[0][0], fl[0][1] - 0.6], [fl[1][0], fl[1][1] - 0.6]], { w: Math.max(0.8, K(Z) * 0.03), col: dk(RIME, Z) }) );
   if (Z < 14) raw(BL.icicles([fl[0][0], fl[0][1] + 1], [fl[1][0], fl[1][1] + 1], Math.round(18 - Z), { max: K(Z) * 0.12, col: dk(RIME, Z), wk: 0.12 }));
-  for (const sg of [-1, 1]) { const a = P(sg * (Xs(YB) - 0.05), YB, Z + 0.15), b = P(sg * (Xs(YB) - 0.6), YB, Z + 0.15), c = P(sg * (Xs(1.0) - 0.15), 1.0, Z + 0.15); raw(fillS([a, b, [b[0] + (c[0] - b[0]) * 0.3, b[1] + (c[1] - b[1]) * 0.15], c, [c[0] + sg * 3, c[1]]], dk(TIMD, Z), 1, 0.4) + inkP([a, b, c], Math.max(0.6, S.inkW(Z)), 0.8)); }
+  // hanging knees: L-shaped timbers, one arm under the beam, one down the hull, the throat between them cut in a curve
+  for (const sg of [-1, 1]) { const a = P(sg * (Xs(YB) - 0.05), YB, Z + 0.15), b = P(sg * (Xs(YB) - 0.55), YB, Z + 0.15), b2 = P(sg * (Xs(YB) - 0.55), YB - 0.14, Z + 0.15), c2 = P(sg * (Xs(YB - 0.75) - 0.2), YB - 0.75, Z + 0.15), c = P(sg * (Xs(YB - 0.75) - 0.05), YB - 0.75, Z + 0.15);
+    const ctl = [a[0] + (b2[0] - a[0]) * 0.2 + (c2[0] - a[0]) * 0.1, a[1] + (c2[1] - a[1]) * 0.25];
+    const d = `M${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L${f1(b2[0])} ${f1(b2[1])} Q${f1(ctl[0])} ${f1(ctl[1])} ${f1(c2[0])} ${f1(c2[1])} L${f1(c[0])} ${f1(c[1])} Z`;
+    raw(`<path d="${d}" fill="${dk(TIM, Z)}" stroke="${INK}" stroke-width="${f1(Math.max(0.6, S.inkW(Z)))}" stroke-linejoin="round"/>` + `<path d="M${f1(b2[0])} ${f1(b2[1])} Q${f1(ctl[0])} ${f1(ctl[1])} ${f1(c2[0])} ${f1(c2[1])}" fill="none" stroke="${dk(RIME, Z)}" stroke-width="${f1(Math.max(0.5, K(Z) * 0.012))}" opacity="0.5"/>`); }
 }
 for (const Z of [12.7, 17.0, 21.2]) raw(post(0.9, Z, 0.13, 0, YB, dk(TIM, Z), { shadeOp: 0.5 }));
 // ---- the sailmaker's work: the dead sewn in their hammocks hung from the beams along the larboard side, two round shot

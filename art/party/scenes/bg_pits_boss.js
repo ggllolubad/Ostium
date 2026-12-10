@@ -49,7 +49,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // the ribs: ridges of rock arching round the core like the inside of a lung, each a dark band with a lit inner lip,
   // narrowing and paling as they go in; between them, blisters (alveoli of gas) and glowing seams
   for (let i = 0; i < 9; i++) {
-    const r = 120 + i * 62 + R() * 30, a0 = -3.0 + R() * 0.9, a1 = a0 + 1.6 + R() * 2.2, w = 8 + i * 2.6 * (0.6 + R() * 0.8), pts = [], pts2 = [], ox = (R() - 0.5) * 60, oy = (R() - 0.5) * 30, ph = R() * 6;
+    const r = 110 + i * 58 + R() * 30, a0 = -3.0 + R() * 0.9, a1 = a0 + 2.2 + R() * 2.2, w = 20 + i * 6 * (0.6 + R() * 0.8), pts = [], pts2 = [], ox = (R() - 0.5) * 60, oy = (R() - 0.5) * 30, ph = R() * 6;
     for (let a = a0; a <= a1; a += 0.08) { const rr = r * (1 + Math.sin(a * 2.3 + ph) * 0.12 + Math.sin(a * 5 + i) * 0.03), ww = w * (0.5 + 0.5 * Math.sin((a - a0) / (a1 - a0) * Math.PI)); pts.push([CC[0] + ox + Math.cos(a) * rr, CC[1] + oy + Math.sin(a) * rr * 0.6]); pts2.push([CC[0] + ox + Math.cos(a) * (rr + ww), CC[1] + oy + Math.sin(a) * (rr + ww) * 0.6]); }
     const col = mix('#3a1a0a', '#a84a1a', Math.max(0, 1 - i / 8) * 0.7);
     raw(`<path d="${smooth([...pts, ...pts2.reverse()], true, 0.5)}" fill="${col}" stroke="${INK}" stroke-width="${f1(0.8 + i * 0.12)}"/>` + line(pts, 1 + i * 0.12, '#ffd080', 0.6 - i * 0.04));

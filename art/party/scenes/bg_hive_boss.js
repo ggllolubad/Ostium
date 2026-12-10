@@ -50,7 +50,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 {
   const sA = -24, sB = 24;
   for (let t = -0.5; t < 30; t += 0.4 + R() * 0.5) { const lo = [], hi = []; for (let k = 0; k <= 60; k++) { const s = sA + (sB - sA) * k / 60; lo.push(P(...wallAt(s, t - Math.abs(Math.sin(s * 2.2 + t)) * 0.12))); hi.push(P(...wallAt(s, t + 0.9))); }
-    const c = lo[30]; raw(fillP([...lo, ...hi.reverse()], mix(tint(S.tone(PAPERD, 0.1), c[0], c[1], 0.9), MURK, 0.1)) + line(lo, 0.7, INK, 0.6)); }
+    const c = lo[30], pc = [PAPERD, mix(PAPERD, '#8a7456', 0.45), mix(PAPERD, '#6e6c70', 0.4), mix(PAPERD, '#a08a66', 0.3)][Math.floor(R() * 4)]; raw(fillP([...lo, ...hi.reverse()], mix(tint(S.tone(pc, 0.1), c[0], c[1], 0.9), MURK, 0.1)) + line(lo, 0.8, INK, 0.65) + line(lo.map(([x, y]) => [x, y - 1.2]), 0.8, mix(pc, '#e8dcc0', 0.4), 0.3)); }   // wasp paper: bands of every tone the queen's workers chewed
   for (const [t0, h] of [[3.2, 1.6], [7.8, 1.9], [12.8, 2.2], [18.2, 2.6]]) {
     const ck = S.id('ga'), band = []; for (let k = 0; k <= 60; k++) band.push(P(...wallAt(sA + (sB - sA) * k / 60, t0))); for (let k = 60; k >= 0; k--) band.push(P(...wallAt(sA + (sB - sA) * k / 60, t0 + h)));
     raw(fillP(band, '#0a0908') + `<clipPath id="${ck}"><path d="${p2(band)}"/></clipPath><g clip-path="url(#${ck})">`);

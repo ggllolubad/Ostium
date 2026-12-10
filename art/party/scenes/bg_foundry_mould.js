@@ -181,7 +181,8 @@ const ZW = 18;
 {
   const pts = []; for (let u = 0; u <= 1.001; u += 0.1) pts.push(P(11.4 + (2.9 - 11.4) * u, 0.02, 16.4 + (12.4 - 16.4) * u + Math.sin(u * 3) * 0.4));
   raw(line(pts, 6, '#2a1c12', 1) + line(pts, 3.2, INK, 1) + EM(line(pts, 1.6, HOT, 0.7)) + line(pts.map(([x, y]) => [x, y - 2.5]), 0.8, '#8a6a48', 0.5));
-  G.fireAt(11.4, 6.0, 16.5, 1.2, 1.1, { n: 6, gr: 2.5, gop: 0.3, gcol: HOT });
+  G.inkFire(11.4, 6.0, 16.5, 1.4, 1.8, { gr: 2.5, gop: 0.35, gcol: HOT });
+  raw(glow(...P(7, 0.3, 14.4), 360, 60, HOT, 0.28) + glow(...P(11.4, 3, 16.6), 260, 220, HOT, 0.2));   // the runner's heat and the furnace's light on the floor and the wall
 }
 // ---- rain falling in through the broken roof in sheets, wet light on it; splashes and puddles where it lands
 raw(BK.rain(900, { x0: 300, x1: 1300, y0: 0, y1: 360, slant: 0.18, len: 16, col: WET, op: 0.3, dens: (x, y) => (0.35 + 0.65 * Math.max(0, Math.sin((x - 300) / 1000 * Math.PI * 3))) * (y < 230 ? 1 : 0.45) }));
