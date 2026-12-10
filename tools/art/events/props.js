@@ -173,4 +173,12 @@ function darkSky(C, y, { col = '#0c0e12', op = 0.8 } = {}) {
   C.raw(`<rect x="0" y="0" width="1200" height="${y}" fill="url(#${g})"/>`); return C;
 }
 
-module.exports = { flame, rain, darkSky, add, sub, mul, lerp, norm, perp, place, box, shR, hood, robe, arm, handAt, standing, kneeling, candle, chain, bowl, boxAt, snowGround, coins, blockWall, smoke, skull, iceOver };
+// billowing steam or smoke: soft overlapping puffs rising in a column from (x, y) to height h, widening as it climbs
+function puffs(C, x, y, h, w, { col = '#f4f4f2', op = 0.55, n = 14, drift = 60 } = {}) {
+  const id = 'pf' + C.id_(); C.def(`<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>`);
+  let s = ''; for (let i = 0; i < n; i++) { const t = i / (n - 1), cx = x + drift * t * t + (C.r() - 0.5) * w * (0.3 + t), cy = y - h * t, r = w * (0.25 + t * 0.6) * (0.7 + C.r() * 0.5);
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${col}" opacity="${(op * (1 - t * 0.6)).toFixed(2)}"/>`; }
+  C.raw(`<g filter="url(#${id})">${s}</g>`); return C;
+}
+
+module.exports = { puffs, flame, rain, darkSky, add, sub, mul, lerp, norm, perp, place, box, shR, hood, robe, arm, handAt, standing, kneeling, candle, chain, bowl, boxAt, snowGround, coins, blockWall, smoke, skull, iceOver };
