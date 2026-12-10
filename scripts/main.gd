@@ -488,6 +488,13 @@ func _ensure_run_ui() -> void:
 		add_child(run_ui)
 		move_child(hub, get_child_count() - 1)
 
+## Static Callables must not outlive the nodes they point at (2026-12-10). Tutor.providers holds callbacks into this
+## scene's screens and Run.meta_hook one into Coop; left in place, the engine frees them after their owners as it shuts
+## down, and the game aborted with heap corruption on every exit ("double free or corruption", exit code 134).
+func _exit_tree() -> void:
+	Tutor.providers = {}
+	Run.meta_hook = Callable()
+
 ## The Leave button. Never mid-round: the round in play must finish first.
 func _leave() -> void:
 	if resolving:

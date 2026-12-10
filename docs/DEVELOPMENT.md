@@ -75,7 +75,9 @@ godot --headless --path . --import
 GODOT=/path/to/godot bash tools/run_tests.sh
 ```
 
-The gate reads what each test prints, not its exit code: a test that loads the main scene aborts as the engine shuts down (a crash on exit, still being traced), with its checks already passed. Add a new test's name to the list in the script. Left out on purpose: `sim_test` and `ui_play` (minutes long), `coop_test` (two processes), and `dec08_check`, which drives the mouse and so needs a display (`xvfb-run`).
+A test fails the gate if it prints a FAIL line or a script error, prints no passing line, or exits with anything but 0. Add a new test's name to the list in the script.
+
+Static Callables must be cleared when their nodes leave the tree. `Tutor.providers` and `Run.meta_hook` were left pointing into the main scene, the engine freed them after their owners at shutdown, and the game aborted with heap corruption on every exit (found with valgrind, 2026-12-10; fixed in `main._exit_tree`). A new static that holds a Callable, a node or a lambda needs the same care. Left out on purpose: `sim_test` and `ui_play` (minutes long), `coop_test` (two processes), and `dec08_check`, which drives the mouse and so needs a display (`xvfb-run`).
 
 ## Saves
 
