@@ -106,6 +106,24 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 
+## Settings, keys and controllers (2026-12-10)
+
+The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.
+
+- **Display.** Windowed or fullscreen as before, plus a window size for the windowed mode (`win_size`: `"max"` or `"1600x900"`; only sizes the screen has room for are offered), v-sync (`vsync`) and a frame limit (`fps_cap`). `SettingsPanel.apply_display()` applies all four at launch and on every change. None of this touches the stage: the layout is still the 1600 x 1000 stage fitted to whatever window there is (`scripts/stage.gd`), so a window size is only a window size. There is no render-resolution setting; fullscreen draws at the screen's own resolution.
+- **Game.** Fight pacing as before; `read_size` (`"large"`: the lifted card and every tooltip 1.25x, `UiStyle.read_scale()`); `reduced_motion` (`UiStyle.reduced_motion()`: no screen shake, no judder on a struck figure, no sway on cards in hand). A new effect that shakes or sways should ask `UiStyle.reduced_motion()` first.
+- **Controls: keys.** The shortcuts a player can change are listed in `scripts/keys.gd` (`Keys.ACTIONS`: id, name, starting key). Code asks `Keys.pressed(ev, "log")` and shows `Keys.name_of("log")`; never compare a key code for one of these. Giving a shortcut a key another one holds swaps the two. Esc, Enter, Ctrl/Cmd+Z, Alt+Enter and Cmd+Ctrl+F are fixed. A lesson names a key as `{key_glossary}` so it follows a change.
+- **Controls: controller.** `scripts/pad.gd` (autoload `Pad`) turns a controller into the pointer: left stick or D-pad moves it, A left click, X right click, B and Start Esc, Y the play key, LB/RB step from hand to hand (`main.pad_step_hand`), right stick scrolls. It does nothing until a controller is connected. Not tried on real hardware (the buttons were checked with synthetic events; the stick's movement needs a device).
+- Tests: `tests/settings_test.gd`.
+
+## Events (2026-12-10)
+
+68 events in `data/run.json`: 8 for the Drowned Kingdom, 4 for each other world, 4 that turn up anywhere. An event may have its own picture at `assets/art/events/<id>.webp` (or `.png`; the frame is 600 x 540); without one the page shows the room's far painting (`RunUI._event_art`). An option whose outcome includes a relic is shut when the company can carry no more (`Run.option_relic_lost`), instead of taking its price for nothing. An option with two effects on "one hero" names that hero with `highest` or `lowest`, never `random` twice, so both land on the same hero. Test: `tests/events_test.gd` takes every option of every event in a real descent.
+
+## Version
+
+`PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.
+
 ## Tests (headless)
 
 ```

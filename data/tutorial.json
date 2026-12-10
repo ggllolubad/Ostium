@@ -146,7 +146,7 @@
   "combat_conj": {"title": "Conjunctions", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} carries {elem}. {card} lays {elem2} Volatile. When two different courses meet on one target they form a Conjunction, a burst with its own effect. Click {card}.", "target": "card:{card_id}", "wait": "card_clicked"},
    {"text": "Aim it at {foe}.", "target": "unit:{foe_id}", "wait": "queued"},
-   {"text": "Volatile stacks set off a Conjunction the moment they land, with every other course on the target. Stable stacks pile up and wait for a Volatile course. Fifteen pairs, fifteen effects: press G, or the Conjunctions button, to read them all."}
+   {"text": "Volatile stacks set off a Conjunction the moment they land, with every other course on the target. Stable stacks pile up and wait for a Volatile course. Fifteen pairs, fifteen effects: press {key_glossary}, or the Conjunctions button, to read them all."}
   ]},
   "combat_defences": {"title": "Block, Armor and Ward", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} is guarded. Block stops physical blows only, and a foe's Block lasts until it next acts (Fortify keeps it longer). Courses and magical hits go past Block.", "target": "unit:{foe_id}"},

@@ -146,9 +146,12 @@ static func _tooltip(l: Label) -> void:
 	var longest := 0
 	for line in l.text.split("\n"):
 		longest = max(longest, line.length())
+	var big := UiStyle.read_scale()
+	if big > 1.0:   # Settings: the large reading size
+		l.add_theme_font_size_override("font_size", roundi(l.get_theme_font_size("font_size") * big))
 	if longest > 60:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = 420.0   # long tips wrap instead of running a single line off the screen
+		l.custom_minimum_size.x = 420.0 * big   # long tips wrap instead of running a single line off the screen
 	l.visible_ratio = 0.0
 	var tw := l.create_tween()
 	tw.tween_property(l, "visible_ratio", 1.0, clamp(l.text.length() / 260.0, 0.12, 0.35))

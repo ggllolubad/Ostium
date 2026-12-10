@@ -507,7 +507,7 @@ func remote_hover(on: bool, col: Color) -> void:
 	if on:
 		_hover = true
 		z_index = 40
-		_go(lift_pos, 0.0, 1.0, true)
+		_go(_lift_at(), 0.0, UiStyle.read_scale(), true)
 		self_modulate = Color(1, 1, 1, 1)
 		modulate = Color(0.85, 0.83, 0.8, 1.0).lerp(col, 0.12)   # a touch of the player's ink
 	else:
@@ -524,6 +524,15 @@ func remote_lift(on: bool) -> void:
 	tw.tween_property(self, "position:y", base_y - 18 if on else base_y, 0.22 if on else 0.16)
 	z_index = 5 if on else 0
 
+## Where the lifted card stands. At the large reading size it is a quarter bigger, so it is kept clear of the
+## window's side edges (it grows from the middle of its bottom edge).
+func _lift_at() -> Vector2:
+	var k := UiStyle.read_scale()
+	if k <= 1.0:
+		return lift_pos
+	var over := W * (k - 1.0) / 2.0
+	return Vector2(clamp(lift_pos.x, 4.0 + over, 1596.0 - W - over), lift_pos.y)
+
 func unlift() -> void:
 	_hover = false
 	z_index = 0
@@ -533,6 +542,10 @@ func unlift() -> void:
 ## Idle sway in the fan: a slow breath of rotation and height, each card on its own phase.
 func _process(_dt: float) -> void:
 	if not fanned or _hover or _dealing or (_tw != null and _tw.is_valid() and _tw.is_running()):
+		return
+	if UiStyle.reduced_motion():   # Settings: cards in hand hold still
+		rotation = rest_rot
+		position = rest_pos
 		return
 	var t := Time.get_ticks_msec() / 1000.0
 	rotation = rest_rot + sin(t * 0.85 + _sway_phase) * 0.011
@@ -601,7 +614,7 @@ func _notification(what: int) -> void:
 			if main.has_method("card_hovered"):
 				main.card_hovered(self, true)
 			_set_hover_fx(true)
-			_go(lift_pos, 0.0, 1.0, true)
+			_go(_lift_at(), 0.0, UiStyle.read_scale(), true)
 		elif what == NOTIFICATION_MOUSE_EXIT:
 			if not _hover:
 				return

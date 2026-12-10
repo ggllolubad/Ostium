@@ -227,15 +227,15 @@ func _build_static() -> void:
 	set_btn.add_theme_font_size_override("font_size", 15)
 	set_btn.tooltip_text = "Volume, display and combat pacing, without leaving the fight (Esc)."
 	set_btn.pressed.connect(_open_settings)
-	var path_btn := _button("Paths (P)", Vector2(942, 4), Vector2(100, 28))
+	var path_btn := _button("Paths (%s)" % Keys.name_of("paths"), Vector2(942, 4), Vector2(100, 28))
 	path_btn.add_theme_font_size_override("font_size", 15)
 	path_btn.tooltip_text = "Each path's rider and mastery, and the hybrids your company has found."
 	path_btn.pressed.connect(_toggle_paths)
-	var conj_btn := _button("Conjunctions (G)", Vector2(1166, 4), Vector2(154, 28))
+	var conj_btn := _button("Conjunctions (%s)" % Keys.name_of("glossary"), Vector2(1166, 4), Vector2(154, 28))
 	conj_btn.add_theme_font_size_override("font_size", 15)
 	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
 	conj_btn.pressed.connect(_toggle_glossary)
-	var log_btn := _button("Chronicle (L)", Vector2(1330, 4), Vector2(130, 28))
+	var log_btn := _button("Chronicle (%s)" % Keys.name_of("log"), Vector2(1330, 4), Vector2(130, 28))
 	log_btn.add_theme_font_size_override("font_size", 15)
 	log_btn.pressed.connect(_toggle_log)
 	leave_btn = _button("Leave", Vector2(1470, 4), Vector2(110, 28))
@@ -1460,6 +1460,24 @@ func _hand_hover_tick(dt: float) -> void:
 	_hand_away = 0.0
 	_open_hand(want, m.x)
 
+## A controller's shoulder buttons: the pointer goes to the hand to the left (-1) or right (+1) of the open one,
+## which opens it.
+func pad_step_hand(dir: int) -> void:
+	if s.is_empty() or resolving or overlay != null or _hand_cx.is_empty():
+		return
+	var order := []
+	for hi in range(s.heroes.size() - 1, -1, -1):
+		if int(_hand_n.get(s.heroes[hi].id, 0)) > 0:
+			order.append(s.heroes[hi].id)
+	if order.is_empty():
+		return
+	var at := order.find(hand_open)
+	var to: int = order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1]
+	var c := hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
+	var pad := get_node_or_null("/root/Pad")
+	if pad != null:
+		pad.move_pointer(c - get_viewport().get_mouse_position())
+
 ## Opens one hero's hand (or none, with -1): every fan glides to its new place.
 func _open_hand(hid: int, at_x := -1.0) -> void:
 	var was := hand_open
@@ -2242,8 +2260,8 @@ func _toggle_paths() -> void:
 
 func _input(ev: InputEvent) -> void:
 	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
-	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
-			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web():
+	if ev is InputEventKey and ev.pressed and not ev.echo and (Keys.pressed(ev, "fullscreen") or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
+			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web() and not SettingsPanel.capturing:
 		SettingsPanel.toggle_display()
 		get_viewport().set_input_as_handled()
 
@@ -2263,30 +2281,27 @@ func _unhandled_input(ev: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null:
-		match ev.keycode:
-			KEY_1, KEY_2, KEY_3, KEY_4:
-				var r: int = ev.keycode - KEY_1
-				if r < s.heroes.size():
-					set_active(s.heroes[r].id)
-			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-				_commit()
-			KEY_BACKSPACE:
-				take_back_last()
-			KEY_Z:
-				if ev.ctrl_pressed or ev.meta_pressed:
-					take_back_last()
-			KEY_ESCAPE:
-				if glossary != null and is_instance_valid(glossary):
-					_toggle_glossary()
-				if paths_sheet != null and is_instance_valid(paths_sheet):
-					_toggle_paths()
-				cancel_targeting()
-			KEY_L:
-				_toggle_log()
-			KEY_G:
+		# the shortcuts a player can change are asked of Keys (scripts/keys.gd); Enter, Ctrl/Cmd+Z and Esc are fixed
+		for r in 4:
+			if Keys.pressed(ev, "hero_%d" % (r + 1)) and r < s.heroes.size():
+				set_active(s.heroes[r].id)
+				return
+		if Keys.pressed(ev, "play") or ev.keycode == KEY_ENTER or ev.keycode == KEY_KP_ENTER:
+			_commit()
+		elif Keys.pressed(ev, "take_back") or (ev.keycode == KEY_Z and (ev.ctrl_pressed or ev.meta_pressed)):
+			take_back_last()
+		elif ev.keycode == KEY_ESCAPE:
+			if glossary != null and is_instance_valid(glossary):
 				_toggle_glossary()
-			KEY_P:
+			if paths_sheet != null and is_instance_valid(paths_sheet):
 				_toggle_paths()
+			cancel_targeting()
+		elif Keys.pressed(ev, "log"):
+			_toggle_log()
+		elif Keys.pressed(ev, "glossary"):
+			_toggle_glossary()
+		elif Keys.pressed(ev, "paths"):
+			_toggle_paths()
 
 ## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
 ## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.
@@ -2889,6 +2904,8 @@ func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := fa
 	tw.chain().tween_callback(l.queue_free)
 
 func _shake(v: UiUnit) -> void:
+	if UiStyle.reduced_motion():
+		return
 	var p := v.sprite.position
 	var tw := v.create_tween()
 	for i in 4:

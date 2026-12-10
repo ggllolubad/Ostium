@@ -207,6 +207,9 @@ func _cur() -> Dictionary:
 func _fill(t: String) -> String:
 	for k in ctx:
 		t = t.replace("{%s}" % k, str(ctx[k]))
+	if t.contains("{key_"):   # a lesson names a shortcut by its id, so it follows a key the player changed
+		for a in Keys.ACTIONS:
+			t = t.replace("{key_%s}" % a[0], Keys.name_of(a[0]))
 	return t
 
 func _start(id: String, c: Dictionary) -> void:

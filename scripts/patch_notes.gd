@@ -19,6 +19,26 @@ static func local_builds() -> Array:
 		return []
 	return d.builds
 
+## Which build this is, in one line, for the title screen, the settings sheet and bug reports (2026-12-10):
+## "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6". The number is the project's version; the date and the short
+## commit id come from the notes the playtest workflow packs into each build, so a copy run from the editor or a local
+## export says "local build" instead.
+static func version_line() -> String:
+	var parts := ["Ostium " + String(ProjectSettings.get_setting("application/config/version", ""))]
+	parts.append("Demo" if Demo.active() else "Playtest")
+	var builds := local_builds()
+	if builds.is_empty():
+		parts.append("local build")
+	else:
+		var d := String(builds[0].get("built", "")).split("T")[0].split("-")
+		if d.size() == 3:
+			var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+			parts.append("%d %s %s" % [int(d[2]), months[clampi(int(d[1]) - 1, 0, 11)], d[0]])
+		var c := String(builds[0].get("commit", ""))
+		if c != "":
+			parts.append(c.substr(0, 7))
+	return " \u00b7 ".join(parts)
+
 ## The title's Patch Notes page.
 static func open_history(host: Control) -> PatchNotes:
 	var p := PatchNotes.new()

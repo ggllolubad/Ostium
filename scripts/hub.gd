@@ -1287,14 +1287,8 @@ func _title_ui() -> void:
 	var dc := _title_item("Join the Discord", Vector2(1600 - 64 - 300, 944 - 21), func(): OS.shell_open(DISCORD_INVITE), 20, false, true, true)
 	dc.tooltip_text = "The Ostium community: bug reports, feedback, co-op partners and every build's patch notes"
 	title_ui.add_child(dc)
-	# which build this is, quietly, lower left
-	var builds := PatchNotes.local_builds()
-	var stamp := "Demo" if Demo.active() else "Playtest"
-	if not builds.is_empty():
-		var d := String(builds[0].get("built", "")).split("T")[0].split("-")
-		if d.size() == 3:
-			var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-			stamp += " \u00b7 %d %s %s" % [int(d[2]), months[clampi(int(d[1]) - 1, 0, 11)], d[0]]
+	# which build this is, quietly, lower left: version, build date and commit (PatchNotes.version_line)
+	var stamp := PatchNotes.version_line()
 	var sl := _shadow_label(stamp, 20, UiStyle.font_it)
 	sl.position = Vector2(L, 944 - 15)
 	sl.size = Vector2(500, 30)
