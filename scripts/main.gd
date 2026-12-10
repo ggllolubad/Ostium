@@ -220,7 +220,7 @@ func _build_static() -> void:
 	title_l = UiStyle.label("Of the Drowned Kingdom", 18, UiStyle.font_sc)
 	title_l.position = Vector2(20, 6)
 	add_child(title_l)
-	round_l = UiStyle.label("", 15, UiStyle.font_it, UiStyle.BROWN)
+	round_l = UiStyle.label("", 16, UiStyle.font_it, Color("d8c9a4"))   # brown on the dark room read faint (2026-12-10)
 	round_l.position = Vector2(620, 8)
 	add_child(round_l)
 	var set_btn := _button("Settings", Vector2(1052, 4), Vector2(104, 28))
@@ -1333,6 +1333,11 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	b.add_child(tr)
 	UiFlair.cameo(tr, float(h.hp) / max(1, h.max_hp), h.get("deaths_door", false))
 	var nl := UiStyle.label("%s · %s" % [_roman(i + 1), h.name], 15, UiStyle.font_sc)
+	# the plate has 88 px for the name: a long one is set smaller instead of cut off ("III · ELEMENTA", 2026-12-10)
+	var nfs := 15
+	while nfs > 10 and UiStyle.font_sc.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x > 88.0:
+		nfs -= 1
+	nl.add_theme_font_size_override("font_size", nfs)
 	if coop_on():
 		# co-op: the name in the ink of the player who plays this hero
 		var ps: int = coop.owner_of_hero(h)

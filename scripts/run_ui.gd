@@ -709,7 +709,7 @@ func show_prepare() -> void:
 			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
-		_lbl(sg if sg != "" else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus], Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
 			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 14, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -1596,7 +1596,7 @@ func show_map() -> void:
 	var how := "Choose the next room (ringed in red), ahead or back along a road to a room not yet entered. Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
 	if _lock():
 		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
-	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 17, UiStyle.font_it, Color("cdbf9e"))   # on the dark table, not the sheet
+	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 18, UiStyle.font_it, Color("e9dcba"))   # on the dark table, not the sheet (brighter and a size up: it read faint)
 	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.8))
 	hl.add_theme_constant_override("outline_size", 4)
@@ -2577,7 +2577,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		var c: Dictionary = Data.CARDS[cid]
 		var x := x0 + i * (cw + gap)
 		var rar := String(c.get("rarity", "C"))
-		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
+		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_card(cid, Vector2(x, 228), sc, func(): take.call(cid))
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)

@@ -54,6 +54,20 @@ static func open(host: Node, in_fight := false) -> SettingsPanel:
 	p._build()
 	return p
 
+## The lessons draw on their own layer above everything (Tutor is a CanvasLayer), so a lesson's spotlight and box lay
+## across this sheet and covered part of it (2026-12-10). They step back while the sheet is open and return with it.
+var _lesson_hidden := false
+
+func _enter_tree() -> void:
+	if Tutor.inst != null and is_instance_valid(Tutor.inst) and Tutor.inst.visible:
+		Tutor.inst.visible = false
+		_lesson_hidden = true
+
+func _exit_tree() -> void:
+	if _lesson_hidden and Tutor.inst != null and is_instance_valid(Tutor.inst):
+		Tutor.inst.visible = true
+	_lesson_hidden = false
+
 func _build() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	size = Vector2(1600, 1000)

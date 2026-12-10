@@ -725,13 +725,15 @@ func _hud() -> void:
 	dish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dish.size = Vector2(54, 54)
 	dish.position = Vector2(1460, 16)
-	dish.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dish.mouse_filter = Control.MOUSE_FILTER_PASS   # so its tooltip shows (it ignored the mouse, and the count had no name, 2026-12-10)
 	hud.add_child(dish)
 	var l := _shadow_label("%d" % int(Run.meta.ostia), 26)
 	l.position = Vector2(1516, 24)
 	l.size = Vector2(80, 40)
 	hud.add_child(l)
-	dish.tooltip_text = "Ostia: lead badges of the order"
+	dish.tooltip_text = "Ostia: lead badges of the order. The abbey's coin: spent in its rooms, earned by descents."
+	l.tooltip_text = dish.tooltip_text
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
 	_presence()
 	if place == "garth" and ring != null:
 		_company_button()   # the company's headshots, the yard only
@@ -1111,6 +1113,12 @@ func enter() -> void:
 	input_on = true
 	hud.visible = true
 	show_garth()
+	if Telemetry.on() and not bool(UiStyle.settings.get("play_data_told", false)):
+		# said once, the first time the yard is entered (2026-12-10: sharing was on from the start with only a toggle
+		# in Settings to say so)
+		UiStyle.settings["play_data_told"] = true
+		UiStyle.save_settings()
+		note("Ostium shares anonymous play data to help balance the game: the cards offered, taken and played, and the time spent in each place. No names and nothing from your machine. You can turn it off in Settings.", 14.0)
 	if Run.save_notice != "":
 		note(Run.save_notice, 16.0)   # a save that would not read: said once, where the player will see it
 		Run.save_notice = ""
