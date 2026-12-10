@@ -1328,7 +1328,7 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	stripe.size = Vector2(4, 48)
 	stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(stripe)
-	b.tooltip_text = "%s · %d/%d HP · %d stress%s" % [h.name, h.hp, h.max_hp, h.stress, "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
+	b.tooltip_text = "%s's hand: %d in hand, %d to draw, %d discarded, %d out of the fight.\nClick to play from this hand.%s" % [h.name, h.hand.size(), h.draw.size(), h.discard.size(), h.exhaust.size(), "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
 	var tr := TextureRect.new()
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -1359,12 +1359,13 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(sl)
 	else:
-		var hb := InkBar.make("hp", Vector2(56, 28), Vector2(84, 12), float(h.hp) / max(1, h.max_hp), false, h.get("deaths_door", false))
-		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(hb)
-		var sb2 := InkBar.make("stress", Vector2(56, 43), Vector2(84, 8), clamp(float(h.stress) / 100.0, 0.0, 1.0), false)
-		sb2.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(sb2)
+		# whose hand this is, and how their cards stand (Cole, 2026-12-10): HP, stress and statuses are read on the plate
+		# under the figure, so this one no longer repeats them as small bars and counts the piles instead
+		for row in [["draw %d" % h.draw.size(), 26], ["discard %d" % h.discard.size(), 41]]:
+			var pl := UiStyle.label(String(row[0]), 13, UiStyle.font_it, UiStyle.BROWN)
+			pl.position = Vector2(56, int(row[1]))
+			pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(pl)
 	var hid: int = h.id
 	b.pressed.connect(func(): set_active(hid))
 	hand_layer.add_child(b)
