@@ -146,9 +146,16 @@ static func _apply_start_setup(s: Dictionary, setup: Dictionary) -> void:
 		s.events = []
 
 # ------------------------------------------------------------------ helpers
+## The fight's random numbers: a 64-bit step, then mixed so that every bit of the result moves (as Run.rnd does).
+## Until 2026-12-10 this was a 31-bit linear step returned whole and used as `_rand(s) % n`: its low bits ran in
+## short cycles, so a 50% roll alternated 0, 1, 0, 1, `% 4` went 2, 3, 0, 1 and every shuffle leaned on them.
 static func _rand(s: Dictionary) -> int:
-	s.rng = int((s.rng * 1103515245 + 12345) % 2147483648)
-	return s.rng
+	s.rng = (int(s.rng) * 0x5851F42D4C957F2D + 0x14057B7EF767814F) & 0x7FFFFFFFFFFFFFFF
+	var z: int = s.rng
+	z = (z ^ (z >> 30)) * 0x3C79AC492BA7B653
+	z = (z ^ (z >> 27)) * 0x1C69B3F74AC4AE35
+	z = z ^ (z >> 31)
+	return z & 0x7fffffff
 
 static func _shuffle(s: Dictionary, arr: Array) -> void:
 	for i in range(arr.size() - 1, 0, -1):
@@ -2707,8 +2714,9 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 		if RULES.afflictions and Data.CARDS.has("aff_" + str(s.get("world", ""))):
 			aff = "aff_" + str(s.world)
 		h.discard.append(aff)
-		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: Dread", "sfx": "affliction"})
-		_log(s, "%s's resolve is tested... Dread takes hold (a Dread curse joins the deck)." % h.name)
+		var aff_name := String(Data.CARDS.get(aff, {}).get("name", "Dread"))
+		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: " + aff_name, "sfx": "affliction"})
+		_log(s, "%s's resolve is tested... %s takes hold (it joins the deck)." % [h.name, aff_name])
 
 ## Most resolve a hero can earn in one fight, so a long fight cannot be stalled out to farm it.
 const RESOLVE_PER_FIGHT := 30

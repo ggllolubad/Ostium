@@ -210,8 +210,12 @@ const CONTENT_DMG := 1.1
 const PARTY_HP := [1.0, 0.5, 0.68, 1.0, 1.3]
 const PARTY_DMG := [1.0, 0.7, 0.82, 1.0, 1.15]
 
+## Threat follows the furthest world reached (Cole, 2026-12-10): the worlds cleared, which on the road is the last door
+## opened. It used to count every won descent of any shape, so a company that walked the safe shapes (the Delve, the
+## Long Road) raised every world's foes while its doors stood still, and outran the curve the sweeps were tuned on.
+## It holds on every descent, whichever door or shape is taken: an earlier door is fought at the furthest world's level.
 static func threat() -> int:
-	return clamp(int(meta.get("wins", 0)), 0, THREAT_HP.size() - 1)
+	return clamp(meta.get("cleared", []).size(), 0, THREAT_HP.size() - 1)
 
 static func asc_max() -> int:
 	return min(15, int(meta.get("wins", 0)) + 1)
@@ -694,6 +698,15 @@ static func relic_drop() -> String:
 			cand.append(id)
 	return pick(cand) if cand.size() > 0 else ""
 
+## True while the company can be given a relic: under its cap, and one is left that it does not hold.
+static func relic_left() -> bool:
+	if r.relics.size() >= relic_cap():
+		return false
+	for id in C.relics:
+		if not r.relics.has(id):
+			return true
+	return false
+
 static func relic_cap() -> int:
 	return 4 + min(6, int(meta.get("wins", 0))) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
 
@@ -1057,16 +1070,37 @@ static func treat_injury(h: Dictionary, use_medicine: bool) -> String:
 	save()
 	return "%s's %s is treated." % [h.name, C.injuries[inj].name]
 
+## Dread and the worlds' afflictions (aff_<world>, what a broken resolve leaves in a deck since Rules v2): every place
+## that counts or lifts "Dread" means both. Before 2026-12-10 only the card named dread was counted, so an affliction
+## could never be lifted at the Infirmarium or by a respite, and came back on every descent.
+static func is_dread(cid: String) -> bool:
+	return cid == "dread" or cid.begins_with("aff_")
+
+static func dread_count(deck: Array) -> int:
+	var n := 0
+	for cid in deck:
+		if is_dread(String(cid)):
+			n += 1
+	return n
+
+## Takes one Dread or affliction out of a deck (an affliction first: it is the worse card). Returns its id, or "".
+static func lift_dread(deck: Array) -> String:
+	for want_aff in [true, false]:
+		for i in deck.size():
+			var cid := String(deck[i])
+			if is_dread(cid) and (cid != "dread") == want_aff:
+				deck.remove_at(i)
+				return cid
+	return ""
+
 static func respite(h: Dictionary) -> String:
 	var cost := price(15)
 	if r.gold < cost: return "Not enough gold."
 	r.gold -= cost
 	h.stress = max(0, h.stress - 40)
-	var n: int = h.deck.count("dread")
-	if n > 0:
-		h.deck.erase("dread")
+	var gone := lift_dread(h.deck)
 	save()
-	return "%s finds some peace%s." % [h.name, " and sheds a Dread curse" if n > 0 else ""]
+	return "%s finds some peace%s." % [h.name, (" and sheds %s" % String(Data.CARDS[gone].name)) if gone != "" else ""]
 
 static func remove_card(h: Dictionary, cid: String, cost: int) -> String:
 	if r.gold < cost: return "Not enough gold."
@@ -1132,6 +1166,8 @@ static func spend(n: int) -> bool:
 static func shrine(choice: String) -> String:
 	match choice:
 		"blood":
+			if not relic_left():
+				return "The saint has nothing left to give, and asks for nothing."   # no blood taken (2026-12-10)
 			var h: Dictionary = living().reduce(func(a, b): return a if a.hp >= b.hp else b)
 			h.base_hp = int(h.base_hp) - 6
 			h.hp = min(h.hp, max_hp(h))

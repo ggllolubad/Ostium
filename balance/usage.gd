@@ -162,7 +162,8 @@ func make_company(party: Array, door: int, seed: int) -> void:
 			h.attuned = int(attune_of[m.roster.size()])
 		m.roster.append(h)
 		m.party.append(h.id)
-	m.wins = door - 1   # progress tier: Threat follows descents cleared
+	m.wins = door - 1
+	m.cleared = Data.STORY.order.slice(0, door - 1)   # progress tier: Threat follows the worlds cleared (Run.threat)
 	m.carried = []
 	var rl: Array = Run.C.relics.keys()
 	for k in int(ref[3]):

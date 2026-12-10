@@ -2175,7 +2175,7 @@ func show_shrine() -> void:
 		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
 	UiFlair.write_in(t, 0.9, 0.2)
 	_page_rule(Vector2(STORY_X, 410))
-	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic", "blood", true],
+	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic" if Run.relic_left() else "Offer blood: the company can carry no more relics", "blood", Run.relic_left()],
 		["Gaze into the font: every hero gains 18 stress; receive gear", "fear", true],
 		["Pray (%d gold): heal 10 and shed 10 stress" % Run.price(30), "prayer", Run.r.gold >= Run.price(30)]]
 	var y := 440.0
@@ -2455,7 +2455,7 @@ func show_waypoint() -> void:
 			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
 		var bx := SHEET_R - 16 - 2 * 320 - 12
 		who = _owner(h)
-		var dread: int = h.deck.count("dread")
+		var dread: int = Run.dread_count(h.deck)
 		var heal := _btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
 		heal.disabled = int(h.hp) >= mhp or Run.r.gold < Run.price(20)
 		_preview_on(heal, hp_l, "%d \u2192 %d" % [int(h.hp), mhp], "%d / %d" % [int(h.hp), mhp])

@@ -215,13 +215,13 @@ static func ease(h: Dictionary) -> String:
 	return "Vinegar and smoke. %s breathes easier." % h.name
 
 static func lift_dread(h: Dictionary) -> String:
-	if not h.deck.has("dread"):
+	if Run.dread_count(h.deck) == 0:
 		return "%s carries no Dread." % h.name
 	if not _pay(int(A.infirmarium.dread.price)):
 		return "Not enough ostia."
-	h.deck.erase("dread")
+	var gone := Run.lift_dread(h.deck)   # an affliction as readily as Dread itself (2026-12-10)
 	save()
-	return "Wenna draws the Dread out of %s." % h.name
+	return "Wenna draws %s out of %s." % [String(Data.CARDS[gone].name), h.name]
 
 static func mend(h: Dictionary) -> String:
 	if can_descend(h):

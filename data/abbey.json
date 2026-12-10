@@ -30,7 +30,7 @@
   "infirmarium": {
     "treat": {"name": "Set and stitch", "price": 20, "text": "Treat one injury."},
     "ease": {"name": "Vinegar and smoke", "price": 12, "n": 35, "text": "Ease 35 stress."},
-    "dread": {"name": "Lift the Dread", "price": 18, "text": "Remove one Dread card from the deck."},
+    "dread": {"name": "Lift the Dread", "price": 18, "text": "Remove one Dread or affliction card from the deck."},
     "mend": {"name": "Mend the Shattered", "price": 40, "text": "A Shattered hero may descend again."}
   },
   "smithy": {
