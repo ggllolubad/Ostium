@@ -87,19 +87,39 @@ func _init() -> void:
 	var ro := foes_then_next(s, other.id)
 	ok(ro.size() == 1 and s.outcome == "", "a foe slain while it owes an action: the other acts once and nothing breaks")
 
-	# ---- Stopped Clock (the Chronomancer's mastery): a foe held by a Delay alone can be held again
-	s = fresh()
-	foe = s.enemies[0]
-	hero = s.heroes[2]
-	hero.mastery = "chronomancer"
-	ok(Paths.delay_repeats(hero), "the Chronomancer's mastery is read")
-	Combat._delay(s, foe, hero)
-	var c1 := foes_then_next(s, foe.id)
-	Combat._delay(s, foe, hero)
-	ok(foe.postponed, "Stopped Clock Delays the same foe two rounds in a row")
-	var c2 := foes_then_next(s, foe.id)
-	var c3 := foes_then_next(s, foe.id)
-	ok(c1.is_empty() and c2.is_empty() and c3.size() == 3, "and what it owes comes together: three actions in the third round (%s)" % str(c3))
+	# ---- Stopped Clock (the Chronomancer's mastery): the owed action deals 25% less, and no one Delays twice running
+	Data.ENEMIES["t_hard"] = {"name": "Hard", "hp": 400, "armor": 0, "tier": "foe", "art": "", "resist": {},
+		"intents": {"hit": {"name": "Hit", "kind": "attack", "target": "front", "fx": [{"t": "dmg", "n": 8}], "text": ""}}, "ai": [{"use": "hit"}]}
+	var lost := {}
+	for mastery in ["", "chronomancer"]:
+		s = Combat.new_state(["bulwark", "duelist", "oracle"], ["t_hard"], 11)
+		Combat.start_round(s)
+		foe = s.enemies[0]
+		hero = s.heroes[2]
+		hero.mastery = mastery
+		var front: Dictionary = s.heroes[0]
+		front.armor = 0
+		front.plate = 0
+		front.max_hp = 200
+		front.hp = 200
+		Combat._delay(s, foe, hero)
+		foes_then_next(s, foe.id)
+		front.block = 0
+		front.plate = 0
+		if mastery != "":
+			Combat._delay(s, foe, hero)
+			ok(not foe.postponed, "Stopped Clock no longer Delays the same foe two rounds in a row")
+		var hp0: int = int(front.hp)
+		Combat.resolve_echoes(s)
+		s.events = []
+		Combat.resolve_enemy_action(s, s.enemy_queue[0])   # the owed action only
+		lost[mastery] = hp0 - int(front.hp)
+		var hp1: int = int(front.hp)
+		Combat.resolve_enemy_action(s, s.enemy_queue[1])   # the round's own
+		if mastery != "":
+			ok(hp1 - int(front.hp) == int(lost[""]), "the round's own action is not weakened (%d)" % (hp1 - int(front.hp)))
+	ok(Paths.delay_weakens({"side": "hero", "mastery": "chronomancer"}), "the Chronomancer's mastery is read")
+	ok(int(lost[""]) == 8 and int(lost["chronomancer"]) == 6, "an action Stopped Clock put off deals 25%% less (%d against %d)" % [int(lost["chronomancer"]), int(lost[""])])
 
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

@@ -359,7 +359,8 @@ static func choose_intents(s: Dictionary) -> void:
 			# so Delay buys a round and never takes an action away (it used to replace this round's action)
 			e.postponed = false
 			var ow: Array = e.get("owed", [])
-			ow.append({"intent": e.intent, "target": e.intent_target, "lock": e.get("intent_lock", false)})
+			ow.append({"intent": e.intent, "target": e.intent_target, "lock": e.get("intent_lock", false), "weak": e.get("delay_weak", false)})
+			e.delay_weak = false
 			e.owed = ow
 		for k in e.get("owed", []).size():
 			q.append(e.id)   # one place in the queue for each owed action, ahead of the foe's own
@@ -878,7 +879,9 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 	e.intent = String(o.intent)
 	e.intent_target = int(o.target)
 	e.intent_lock = bool(o.lock)
+	e.owed_weak = bool(o.get("weak", false))   # Stopped Clock: this owed action's hits deal less (see _attack)
 	_enemy_act(s, id)
+	e.owed_weak = false
 	e.intent = own[0]
 	e.intent_target = own[1]
 	e.intent_lock = own[2]
@@ -923,7 +926,6 @@ static func _enemy_act(s: Dictionary, id: int) -> void:
 	if e.st.stun > 0:
 		e.st.stun = 0
 		e.st.tenacity = TENACITY_FOE
-		e.ten_delay = false
 		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned", "sfx": "stun"})
 		_log(s, "%s is stunned and loses its action." % e.name)
 		if RULES.traits:
@@ -932,7 +934,6 @@ static func _enemy_act(s: Dictionary, id: int) -> void:
 	if e.st.freeze > 0:
 		e.st.freeze = 0
 		e.st.tenacity = TENACITY_FOE
-		e.ten_delay = false
 		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen", "sfx": "frozen"})
 		_log(s, "%s is frozen solid and loses its action." % e.name)
 		if RULES.traits:
@@ -1906,13 +1907,14 @@ static func _take_prime(s: Dictionary, ctx: Dictionary, half: bool) -> int:
 
 ## Delay (Cole, 2026-12-10): the foe's action is put off to the next round and is owed: it comes then, ahead of that
 ## round's own action (choose_intents), so a Delay buys time and never takes an action away. The Delayed foe gains
-## Tenacity, so it cannot be Delayed, Stunned or Frozen in the round it pays. The Chronomancer's Stopped Clock may Delay
-## a foe that only a Delay is holding; what it owes then comes together, a round later.
+## Tenacity, so it cannot be Delayed, Stunned or Frozen in the round it pays; no one is exempt from that. The
+## Chronomancer's Stopped Clock weakens what its Delay puts off: that owed action deals STOPPED_CLOCK less.
+const STOPPED_CLOCK := 0.25
+
 static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	if t.side != "enemy" or t.dead:
 		return
-	var again: bool = Paths.delay_repeats(actor) and t.get("ten_delay", false)
-	if s.lockdown_used.get(t.id, false) or (t.st.tenacity > 0 and not again):
+	if s.lockdown_used.get(t.id, false) or t.st.tenacity > 0:
 		_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
 		return
 	s.lockdown_used[t.id] = true
@@ -1921,8 +1923,7 @@ static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	Paths.delayed(s, actor, t)
 	if s.enemy_queue.has(t.id):
 		t.postponed = true
-		if int(t.st.tenacity) == 0 or again:
-			t.ten_delay = true   # held by a Delay alone, not by a lost turn
+		t.delay_weak = Paths.delay_weakens(actor)
 		t.st.tenacity = max(int(t.st.tenacity), TENACITY_FOE)
 		_ev(s, {"t": "status", "unit": t.id, "text": "Delayed"})
 		_log(s, "%s's action is put off to next round, when it comes on top of that round's own." % t.name)
@@ -1941,6 +1942,8 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		src.st.empower = 0
 	if src.get("side", "") == "enemy" and float(s.get("foe_dmg", 1.0)) != 1.0:
 		d = int(round(d * float(s.foe_dmg)))   # Threat (Rules v2): foes hit harder with every descent cleared
+	if src.get("owed_weak", false):
+		d = int(floor(d * (1.0 - STOPPED_CLOCK)))   # an action the Chronomancer's Stopped Clock put off
 	if RULES.hex:
 		d -= min(int(src.st.get("hex", 0) / 2), int(d / 2))   # Hex: 1 less per 2 stacks, never more than half the blow
 	d = max(0, d)
@@ -2669,8 +2672,6 @@ static func end_round(s: Dictionary) -> void:
 		if not fs.has("taunt"):
 			u.st.taunt = 0
 		u.st.tenacity = max(0, int(u.st.tenacity) - 1)   # lasts through the unit's next round (see TENACITY_FOE)
-		if int(u.st.tenacity) == 0:
-			u.ten_delay = false
 		u.st.twice = 0   # Laid Open lasts the round it was laid
 		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):

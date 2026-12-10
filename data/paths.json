@@ -369,7 +369,7 @@
    },
    "mastery": {
     "name": "Stopped Clock",
-    "text": "Delay may hold the same foe two rounds in a row. What it owes then comes together."
+    "text": "A foe you Delay deals 25% less with the action it owes."
    }
   },
   "fatebinder": {
