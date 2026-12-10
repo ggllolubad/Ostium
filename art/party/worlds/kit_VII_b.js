@@ -227,7 +227,12 @@ function sailor(f, X, o) {
   const arm = (Sx, Ex, Wx, side_, hand, dark) => {
     const bU = nm('upperarm_' + side_), bF = nm('forearm_' + side_), bH = nm('hand_' + side_);
     const sl = o.sleeve || 'full', cloth = jk ? JK(dark ? { fill: jk.colD || mix(jk.col, '#000', 0.25) } : {}) : SH(dark ? { fill: mix(shirtCol, '#4a5260', 0.3) } : {});
-    const [cU, cF] = jcut(Sx, Ex, Wx, W(19));
+    // the cut between the upper arm's and the forearm's layers: jcut's two perpendicular half-planes overlap once the
+    // elbow bends, so a sharply bent arm (the Ship's Surgeon's, folded up at the elbow) came out whole in both layers and
+    // showed twice in motion; past 35 degrees of bend the cut is the one line bisecting the elbow (Cole, 2026-12-10)
+    const dU = E.norm(sub(Ex, Sx)), dF = E.norm(sub(Wx, Ex)), bent = Math.acos(Math.max(-1, Math.min(1, dU[0] * dF[0] + dU[1] * dF[1]))) > deg(35);
+    const jb = E.norm(add(dU, dF));
+    const [cU, cF] = bent ? [side(Ex, mul(jb, -1), W(19)), side(Ex, jb, W(19))] : jcut(Sx, Ex, Wx, W(19));
     const wsA = [W(48), W(40), W(32)].map(v => v * (o.armW || 1));
     const mdl = o.model !== false, bld = o.build || 1; // consistency pass: modelled limbs for every sailor
     split(f, () => {

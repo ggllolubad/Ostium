@@ -13,6 +13,8 @@ Keys: enemy keys from data/enemies.json (matched by name), heroes by calling, pa
 Usage: python3 tools/art/import_living_ink.py /path/to/party/out [--only key,key] [--rooms-only|--rigs-only]
 """
 import json, os, re, sys, unicodedata, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import limb_dedupe
 from PIL import Image
 import numpy as np
 
@@ -263,3 +265,4 @@ if __name__ == "__main__":
             if only and k not in only:
                 continue
             print(k, import_rig(k, m[k]), flush=True)
+            limb_dedupe.dedupe(k)   # limb art clipped into two bones' layers keeps one copy (tools/art/limb_dedupe.py)

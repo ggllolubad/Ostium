@@ -9,6 +9,7 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 |---|---|
 | `data/motions/hero_<calling>.json` | A calling's motion set: idle, Death's Door idle, hit, heavy hit, death, step and its action clips, plus `slots` (which clips play which kind of card) |
 | `data/motions/foe_<plan>.json` | Archetype sets for foes: `humanoid`, `beast`, `flier`, `coil`, `mass` (picked from the rig's bone names by `Motion.body_plan`) |
+| `data/motions/foe_grip_<grip>.json` | The human-bodied regular foes and elites play their grip's set (`onehand`, `polearm`, `shield`, `caster`, `unarmed`, `load`, each with a `_rooted` version); `tools/anim/foe_grips.py` lists who holds what |
 | `data/motions/foe_<key>.json` | Optional: one foe's own set (`"base": "foe_<plan>"` plus the clips it overrides). Every ruler has one: its signature moves plus `intents` (`{"Sceptre Backhand": "backhand"}`), which picks the clip for each of its named moves; moves it does not name play their kind's archetype clip |
 | `data/motions/hero_<calling>__<path>.json` | A path's set (`"base": "hero_<calling>"` plus what it changes). Written by `hero_motions.py` for every path figure whose layers are numbered differently from its calling's: clips that redraw the arm behind the head or hide a thrown flask are copied with their layer names rewritten for that figure, so they work on it too |
 | `data/motions/cards.json` | Optional: a clip named for one card (`{"card_id": "clip"}`) where the slot rule picks badly (Corked Bottle plays the Alchemist's `bottle_swing`, a blow that keeps hold of the bottle, not a throw) |
@@ -40,6 +41,13 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 - `z` changes draw order for a while (an arm crossing the face); `hide` hides layers (a thrown flask).
 - Foe clips use group channels (`"g": {"reach": 80, "head": 10}`): `reach` is the striking chain, signed per bone so
   positive always carries the tip toward the heroes and down; also `oreach`, `head`, `jaw`, `wing`, `tail`, `legs`.
+- A key can point the arms instead of turning them (`"aim": {"w": [-60, -140, -150], "o": [70, 40]}`): directions for
+  the weapon arm's upper arm, forearm and the working end of what it holds, and for the other arm, in degrees (0
+  toward the foe, 90 down, -90 up, 180 back). Each figure's own rest angles turn them into bone angles when it is set
+  up (`MotionPlayer._resolve_aims`), so one clip suits every figure that holds things the same way: a halberd is
+  levelled at the heroes whether it was drawn upright or across the body. The key's own body turn is allowed for, an
+  elbow bends to the side its art was drawn bent, a shield is never the weapon, and a hand at the middle of a shaft
+  points the heavier end (the head, the blade), not the butt.
 
 Set-level keys: `dyn` (bone -> gravity preset, below), `level` (bone -> how much of its carrier's turn it cancels:
 the Bulwark's door, the Elementalist's sign so its flame burns upward), `floor` (bones lifted so they never sink through
@@ -72,6 +80,43 @@ A clip can also set `free` (it moves the legs itself: the step) and `hits` (each
   clip reviewed by a logic pass and an art-direction pass, before a set ships.
 - **Authoring aid.** `tools/anim/fk.py` places bones and props under a pose, so key poses are checked before they are
   rendered.
+
+## Grips (2026-12-10)
+
+The 156 human-bodied regular foes and elites used to share one set written for a one-handed swing. Each now has a
+grip, by what it holds and how (`tools/anim/foe_grips.py`, checked against every figure at full size), and each grip
+its own idle and seven actions, written once with `aim` keys; hits, death and the step stay shared:
+
+- One-handed (45): a short draw over the shoulder and a straight blow; the heavy one from over the head.
+- Polearm (40): a thrust from the hip with the shaft levelled, a short heavy chop, a level sweep with the body turning;
+  the butt struck on the floor to curse; the shaft held upright in front to guard.
+- Shield-bearer (5): the shield stays forward through every blow, which comes round or over it; guarding plants it.
+- Caster (35): no step in; the held thing (or the hand) is thrust out and the effect flies from it.
+- Unarmed (14): a lunge with a claw or a grab; both arms for the heavy blow; forearms up to guard.
+- Load-bearer (17): the body heaves and the load is the blow; guarding is a crouch behind it.
+
+Every clip keeps the old length and the moment its blow lands. On top of its grip a figure may have a small set of its
+own (`foe_<key>.json`, written by `foe_motions.py`): kneeling, sitting, mounted or on all fours (the grip's rooted set,
+no lunge), shooting (Frozen Whaler, Highwayman, Putto, the Pale Hunter play one shared draw-and-loose for every blow,
+`shoot`), a weapon in each hand (`"dual": true`, both arms swing), or a hold the arm cannot keep (`"grips": []`).
+
+Once the aims are turned into a figure's angles, `MotionPlayer` checks two more things per figure. `_clear_head`: at
+each pose a clip holds, a held thing whose far end would sit in the face turns at the hand (the least it takes, up to
+60 degrees) to clear it. `_settle_aims`: an arm that swung right round ends its clip a whole turn on, so the way back to
+rest is the short way (the held thing by the short way on screen, whatever the arm does), and a stretch where the held
+thing would turn more than 60 degrees in one frame gets a gentler ease over the same time. The audit counts frames with
+a tip in the head (`skull` is now a frame count).
+
+## Limb layers (2026-12-10)
+
+The art pipeline draws a limb once and clips a copy for each bone; where a builder's clips overlapped (square cuts at a
+bent elbow or knee), a whole segment sat in its own layer and its parent's and showed twice once the bones turned apart.
+`tools/art/limb_dedupe.py` keeps one copy of each pixel drawn in both layers of an upper arm / forearm, forearm / hand,
+thigh / shin or shin / foot pair (the side of the line bisecting the joint decides which; a disk round the joint keeps
+both), clears small pieces left wholly on the wrong side, and puts back anything whose loss would change the rest pose
+except thin ink lines. `import_living_ink.py` runs it on every rig it imports. Run alone: `python3
+tools/art/limb_dedupe.py [key ...]` (`--dry` lists). `sailor()` in `art/party/worlds/kit_VII_b.js` also cuts a bent
+elbow on its bisector at the source.
 
 ## Rulers (2026-12-04)
 
