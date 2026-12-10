@@ -138,6 +138,8 @@ func _initialize() -> void:
 			Run.r.heroes[0].hp = int(Run.max_hp(Run.r.heroes[0]) * 0.6)
 			Run.r.heroes[2].stress = 45
 			var n: Dictionary = Run.node(Run.next_nodes()[0])
+			if OS.get_environment("EVENT") != "":   # a named event, e.g. to check its picture
+				n.event = OS.get_environment("EVENT")
 			match OS.get_environment("SCR"):
 				"event": ui.show_event(n)
 				"resolve":
