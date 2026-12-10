@@ -23,6 +23,20 @@ var legs := []            # [thigh, shin, foot] triples this rig plants: a man's
 var crew := []            # [{"p": prefix, "lag": seconds, "groups": {}}]: figures of a many-figure rig acting a little out of step
 var groups := {}          # group -> [[bone, weight], ...]: how a clip's "g" channels reach this rig's bones
 var sway := []            # [[bone, amplitude, rate, phase], ...]: the small life every unkeyed bone keeps
+## A ruler's pose for its later phases (the set's "phase_rest": {"<phase>": {bone: [dx, dy]}}): bones held shifted from
+## then on, eased in over RISE_TIME (Cole, 2026-12-09: the Leviathan rises further out of the ice at half health)
+var rest_target := {}
+var rest_now := {}
+const RISE_TIME := 1.6
+
+## Sets the held pose for phase `n` (0 is the figure as drawn).
+func set_phase(n: int) -> void:
+	var pr: Dictionary = set_d.get("phase_rest", {})
+	rest_target = {}
+	for k in pr:
+		if int(k) <= n:
+			for b in pr[k]:
+				rest_target[b] = Vector2(float(pr[k][b][0]), float(pr[k][b][1]))
 
 func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -> bool:
 	set_d = Motion.load_set(set_name) if set_name != "" else {}
@@ -331,6 +345,12 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_level(rig, pose)
 	rig.angles = pose.b
 	var sh: Dictionary = pose.s.duplicate()
+	for b in rest_target.keys() + rest_now.keys():
+		var tgt: Vector2 = rest_target.get(b, Vector2.ZERO)
+		var cur: Vector2 = rest_now.get(b, Vector2.ZERO)
+		cur = cur.move_toward(tgt, max(tgt.length(), cur.length(), 1.0) * delta / RISE_TIME)
+		rest_now[b] = cur
+		sh[b] = sh.get(b, Vector2.ZERO) + Vector2(cur.x * facing, cur.y)
 	# a figure grown into its base (the Lady of the Bower is the bed she lies in) keeps that base still
 	if set_d.get("still_base", false):
 		pose.pel = Vector2.ZERO

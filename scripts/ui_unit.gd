@@ -28,6 +28,7 @@ var t_idle := 0.0
 var act := {}            # current action animation: {kind, t, dur}
 var hit_t := -1.0
 var seed_phase := 0.0
+var _phase_shown := 0   # the ruler phase whose held pose is showing
 var sprite_size := Vector2(240, 288)
 var bone: BoneRig = null   # Living Ink bone rig, when the unit has one
 var mp: MotionPlayer = null # keyframed motion set (scripts/motion_player.gd); null keeps the procedural motion below
@@ -150,8 +151,11 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	sprite = Control.new()
 	sprite.size = sprite_size
-	sprite.position = Vector2((size.x - sprite_size.x) / 2, 0)
-	sprite.pivot_offset = sprite_size * Vector2(0.5, FEET)
+	# the drawing's own canvas is centred on the unit, not all its ink: art reaching past the canvas (a tail trailing
+	# off, a raised arm) runs out to that side without shoving the figure over (Cole, 2026-12-09)
+	var mid := (float(j.canvas[0]) / 2.0 - x0) * k
+	sprite.position = Vector2(size.x / 2.0 - mid, 0)
+	sprite.pivot_offset = Vector2(mid, sprite_size.y * FEET)
 	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sprite)
 	bone = BoneRig.new()
@@ -242,6 +246,9 @@ func refresh(u: Dictionary, pred: Dictionary, s: Dictionary) -> void:
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
 		if mp != null and v_now != "" and bone.variant != v_now and not mp.busy() and mp.has_clip("attune"):
 			mp.play("attune")   # the Elementalist's sign turns over to the new course
+	if mp != null and u.side != "hero" and int(u.get("phase", 0)) != _phase_shown:
+		_phase_shown = int(u.get("phase", 0))
+		mp.set_phase(_phase_shown)   # a ruler's later phases may hold it in a new pose (motion set "phase_rest")
 	hp = u.hp
 	max_hp = u.max_hp
 	block = u.block

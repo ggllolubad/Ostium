@@ -8,14 +8,16 @@ A war fleet that sailed north to kill a leviathan. The sea froze mid-battle and 
 
 #### The Leviathan in the Ice
 
+(Redrawn 2026-12-09, Cole: the serpent-whale read too close to the Thunder Whale, too round and cartoonish, and not frightening.)
+
 - **Lore line:** "The fleet sailed to kill it. It froze the sea around them all."
-- **Was:** the leviathan itself.
-- **Scale and stance:** Ruler, 6, mostly beneath the ice: a vast head and one eye visible through a broken sheet of sea-ice.
-- **Body:** a serpent-whale of black hide and white scars, frozen into the sea with the ships around it. Broken masts, harpoons and boarding nets are embedded in its back. **The Tooth** is one of its teeth, the only one that is pale stone.
-- **Head:** a long jaw lined with ice-white teeth, one huge eye looking up through the ice.
-- **Signature shape:** the jaw and eye rising through cracked ice.
-- **Colour:** black hide, white ice, grey-blue.
-- **Motion:** idle is the eye following the company; cracks spread. Attack is a jaw breaking up through the ice and freezing a hero.
+- **Was:** the leviathan itself, a thing from the trench the fleet sailed over.
+- **Scale and stance:** Ruler, 6. The head and neck break up through the pack ice with the jaw thrown open at the company; behind it the body arches out of the ice in thick coils, each further off and paler, the tail's end curling up at the back. At half health it rises further out of the ice.
+- **Body:** an abyssal predator the size of a ship: a long gaunt skull of bone plates under thin black hide, ridged and hollowed, never smooth; the coils heavy and round, ringed with scales, a ridge of needle spines with torn frozen fin along every coil. Broken masts, harpoons and a boarding net are caught in the nearest coil. **Water** has bloated the throat into a hanging sack of thin grey skin, the drowned men it swallowed showing through it. **Frost** rimes every upward plate and freezes icicles from every fang, gill and fin.
+- **Head:** the lower jaw longer than the upper and hinged back past the eye; both lined with needle fangs of clear ice, the front ones crossing outside the lips. **The Tooth** is one of the lower fangs, the only one of pale stone. One eye, deep in a bony socket, milky, turned up at the company. A spine of the brow grown into a long jointed rod arches over the gape and ends in a bulb of its own flesh lit from inside with a cold light, trailing feelers.
+- **Signature shape:** the open jaw full of ice needles under the hanging light, the coils running off behind.
+- **Colour:** black hide, ice white, grey-blue; the light cold blue-white.
+- **Motion:** idle is the eye following the company and the light swaying; cracks spread. Attack is the jaw snapping up through the ice. At half health the head and neck rise higher out of the ice.
 
 #### The Broadside
 

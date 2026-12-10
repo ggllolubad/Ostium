@@ -1384,194 +1384,219 @@ function frostSelkie() {
 }
 
 // ------------------------------------------------------------------ THE LEVIATHAN IN THE ICE (Ruler 6)
-// Cropped like a cathedral seen from inside: the serpent-whale's head breaking up through the pack ice, the long jaw open
-// and rising at the heroes. The head is built as a whale's skull under black hide: a long rostrum with a ridge down it,
-// the forehead swelling over a heavy brow, the great cheek mass of the jaw muscles behind the eye, the gape cutting back
-// past it into folded hide, the lower jaw deep and pleated underneath. The top planes take the light and the rime; the
-// sides turn down into black; scars, barnacles and old harpoons cover it. Teeth ice-white, one of them pale stone (the
-// Tooth). The huge eye sits low behind the brow, half under an upended slab of sea-ice, looking up through it. The ice
-// is pressure ice: broken slabs shoved up on edge, each with its thickness, a snowy top and a ragged broken edge,
-// translucent where it is thin, with drowned sailors frozen in it. Behind, the hump of its back carries the fleet's broken
-// masts, harpoons and a boarding net. Bones: the ice and plates on the root, the back, the skull, the jaw, the eye.
+// Reimagined 2026-12-09 (Cole: the serpent-whale read too close to the Thunder Whale, too round and too cartoonish, and
+// not frightening): a thing from the trench the fleet sailed over, an abyssal predator the size of a ship, breaking up
+// through the pack ice with its jaw thrown open at the company. Everything about it is spare and angular: a long gaunt
+// skull of bone plates under hide stretched thin and black, ridges and hollows where a whale would be smooth; the lower
+// jaw longer than the upper and hinged back past the eye, both lined with needle fangs of clear ice, the front ones so
+// long they cross outside the lips. Water's mark, pushed hard: the throat under the jaw has bloated into a hanging sack
+// of thin grey skin, and the drowned it swallowed show through it, frozen where they lie. Frost's mark: rime on every
+// upward plate, icicles from every fang and gill, the fin membrane frozen into torn sheets. A spine on its brow arches
+// out over the gape and has caught one of the fleet's lanterns, which still burns, cold, over the open mouth. One eye,
+// deep in a socket of bone, milky, turned up at the company. Behind, the ridge of its back breaks the ice with the fleet's
+// broken masts, harpoons and a boarding net in it. Bones: the ice and plates on the root, the back, the skull (with the
+// neck, drawn long under the ice so it can rise at half health), the jaw (with the throat sack), the eye, the lure.
 function leviathan() {
   const [Wc, Hc] = TIERS.ruler, GY = Hc - 30;
   const f = new Fig(foeBase(700, Object.assign({}, WORLD, { groundY: GY, grimeY: null, inkW: 2, inkHeavy: 4.4 })));
   const X = fx(f, 2.4);
-  const hide = '#1d2026', hideL = '#4e5664', hideS = '#07080a', hideM = '#2c313a', scar = '#c8ccd0', tooth = '#e6ecee', stone = '#b4b2aa', gum = '#2a282e';
+  const hide = '#191c21', hideL = '#4a525e', hideS = '#060709', hideM = '#2a2f37', boneC = '#6c7480', boneL = '#9aa3ad', scar = '#c8ccd0';
+  const fang = '#dfe8ee', fangS = '#7f93a3', stone = '#b4b2aa', memb = '#8e9ba6', membS = '#3e4852';
   const HD = (o = {}) => Object.assign({ fill: hide, shadow: hideS, light: hideL, tex: 'mottle700', texOp: 0.5, shade: 0.3, maxShade: 90 }, o);
-  const hinge = [760, 1080], eyeC = [590, 970];
-  f.joint('ice', [800, GY]).joint('back', [200, 1000], 'ice').joint('skull', [560, 1300], 'ice').joint('jaw', hinge, 'skull').joint('eye', eyeC, 'skull').joint('plates', [700, 1500], 'ice');
-
-  // (Cole, 2026-12-09: no frozen sea or far hull painted behind it any more; the room's own ice and fleet show round it,
-  // and a backdrop the width of the old box showed as a pale panel with straight edges once the box was gone)
+  const BN = (o = {}) => Object.assign({ fill: boneC, shadow: '#262a30', light: boneL, tex: 'mottle700', texOp: 0.45, shade: 0.38, maxShade: 40, inkW: 1.8, cast: false }, o);
+  const hj = k => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  const along = (pts, t) => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const d = t * L[L.length - 1]; let i = 1; while (i < pts.length - 1 && L[i] < d) i++; return lerp(pts[i - 1], pts[i], (d - L[i - 1]) / (L[i] - L[i - 1] || 1)); }; // a point a fraction t along a polyline
+  const hinge = [640, 1000], eyeC = [690, 800], lureR = [790, 600];
+  f.joint('ice', [800, GY]).joint('back', [220, 1000], 'ice').joint('skull', [520, 1400], 'ice').joint('jaw', hinge, 'skull').joint('eye', eyeC, 'skull').joint('lure', lureR, 'skull').joint('plates', [700, 1500], 'ice');
   f.bone('ice');
 
-  // ---- the back: a long black hump arching out of the ice behind the head, the fleet's wreckage frozen into it
+  // ---- the body: the serpent's coils arching up out of the ice behind the head and away into the distance, each
+  // smaller and paler than the last, the tail's end flicking up at the back with its torn fin (Cole, 2026-12-09: read as
+  // a serpent's body trailing off, not a lump). The fleet's broken mast, harpoons and a boarding net are caught in the
+  // nearest coil; a ridge of needle spines with torn frozen fin runs along every coil's top.
   f.bone('back');
-  const back = [[-20, 1110], [-46, 1000], [-36, 910], [0, 852], [60, 810], [160, 780], [270, 786], [350, 820], [400, 900], [414, 1000], [414, 1110]];
-  f.part(back, HD());
-  clipDraw(f, back, () => {
-    f.flat([[0, 850], [80, 806], [180, 782], [280, 792], [350, 830], [250, 826], [140, 834], [40, 876]], hideL, { op: 0.5 }); // the lit top of the hump
-    f.flat([[0, 960], [200, 900], [420, 940], [420, 1120], [0, 1120]], hideS, { op: 0.45 });
-    X.scars([200, 860], 160, 70, 9, -0.2, scar); X.barnacles([120, 820], 90, 30, 12, 9); X.cracks([260, 900], 70, 5, 0.4);
-    for (let i = 0; i < 6; i++) f.stroke([[30 + i * 60, 900 + (i % 2) * 20], [60 + i * 60, 940], [40 + i * 64, 1000]], 5, hideS, { op: 0.5 }); // folds of hide
-  });
-  // broken masts, a crossed yard, a frozen rag of sail, slack rigging, harpoons in to the iron with lines hanging
+  const fog = (k) => mix(hide, '#8796a4', k);   // the far coils fade into the snow-light
+  // one coil: an arch of body rising out of the ice at a, over its crest, and back down at b; th: its thickness at the
+  // crest; dist: 0 near, 1 far
+  const coil = (a, b, hgt, th, dist, spines) => {
+    // the body's centre line is an arch from a over the crest to b; the outline is that line thickened along its normal,
+    // so where it goes down into the ice the body is its full width, round and heavy, never a point
+    const N = 16, C = [], top = [], bot = [];
+    for (let i = 0; i <= N; i++) { const t = i / N; C.push([lerp(a, b, t)[0], lerp(a, b, t)[1] + th * 0.25 - Math.sin(Math.PI * t) ** 0.85 * hgt]); }
+    for (let i = 0; i <= N; i++) { const p0 = C[Math.max(0, i - 1)], p1 = C[Math.min(N, i + 1)], d = E.norm(sub(p1, p0)), nn = [d[1], -d[0]], w = th * (0.5 + 0.08 * Math.sin(Math.PI * i / N)); top.push(add(C[i], mul(nn, w))); bot.push(add(C[i], mul(nn, -w))); }
+    top[0] = add(top[0], [0, 40]); bot[0] = add(bot[0], [0, 40]); top[N] = add(top[N], [0, 40]); bot[N] = add(bot[N], [0, 40]);   // down into the ice
+    const outline = [...top, ...bot.slice().reverse()];
+    // the spines first, behind the body: needles raked back along the crest, the frozen fin torn between them
+    if (spines) {
+      const sp = []; for (let i = 3; i < N - 2; i += 2) { const q = top[i], n0 = lerp(q, bot[i], 0.12), tip = add(q, rot([0, -(hgt * 0.3 + th * 0.35) * (1 - dist * 0.3)], -0.45)); sp.push([n0, tip]); }
+      sp.forEach(([n0, tip], i) => { if (i < sp.length - 1) { const [c, d] = sp[i + 1], m1 = lerp(n0, tip, i % 2 ? 0.55 : 0.8), m2 = lerp(c, d, 0.7); f.part([n0, [...m1, 1], add(lerp(m1, m2, 0.4), [0, 22]), [...add(lerp(m1, m2, 0.65), [-4, 44]), 1], [...m2, 1], c], { fill: mix(memb, '#b7c2cb', dist * 0.6), shadow: membS, shade: 0.3, opacity: 0.6, inkW: 1, cast: false, hatch: false }); } });
+      sp.forEach(([n0, tip]) => { f.part(limb(n0, tip, 12 - dist * 4, 3, { steps: 5 }), BN({ fill: mix('#3c424a', '#8796a4', dist * 0.7), maxShade: 24, inkW: 1.2 })); X.rime([lerp(n0, tip, 0.2), lerp(n0, tip, 0.7)], 5, -1); });
+    }
+    f.part(outline, HD({ fill: fog(dist * 0.55), shadow: mix(hideS, '#56636e', dist * 0.6), light: mix(hideL, '#b0bcc6', dist * 0.5), inkW: 2 - dist * 0.8 }));
+    clipDraw(f, outline, () => {
+      f.flat([...top, ...top.map((q, i) => lerp(q, bot[i], 0.3)).reverse()], mix(hideL, '#c2ccd4', dist * 0.6), { op: 0.35 }); // the lit top of the coil
+      f.flat([...bot, ...bot.map((q, i) => lerp(q, top[i], 0.35)).reverse()], mix(hideS, '#56636e', dist * 0.6), { op: 0.55 }); // its underside, turned from the light
+      for (let i = 1; i < N; i++) { const q = top[i], r = bot[i], m = lerp(q, r, 0.5), bulge = mul(E.norm(sub(C[Math.min(N, i + 1)], C[Math.max(0, i - 1)])), -th * 0.12); f.line([lerp(q, r, 0.04), add(lerp(q, r, 0.3), mul(bulge, 0.8)), add(m, bulge), add(lerp(q, r, 0.7), mul(bulge, 0.8)), lerp(q, r, 0.96)], 1.8, mix(hideS, '#56636e', dist * 0.6), { op: 0.55 }); } // the scale rings round the body, bowed to show it is round
+      X.scars(top[Math.round(N * 0.45)], hgt * 0.4, th * 0.3, 5 - Math.round(dist * 3), -0.2, scar);
+    });
+    X.rime(top.slice(2, N - 1), 18 - dist * 10, -1);
+    // where it goes into the ice and comes out: a collar of broken ice and slush
+    for (const e of [a, b]) for (let k = 0; k < 6; k++) { const q = add(e, [(k - 2.5) * th * 0.26, th * 0.25 + 30 + (k % 2) * 10]), r = th * (0.14 + 0.05 * (k % 3)), an = k * 1.3; f.part([add(q, rot([-r, r * 0.3], an)), add(q, rot([-r * 0.3, -r * 0.7], an)), add(q, rot([r * 0.8, -r * 0.4], an)), add(q, rot([r, r * 0.5], an))].map(v => [...v, 1]), X.IC({ fill: mix('#d6e0e6', '#eef3f6', dist), shade: 0.3, inkW: 1, inkHeavy: 1.6 })); }
+    return { top, bot };
+  };
+  // far to near: the tail's end, the far coil, the middle coil, the near coil
+  // the tail: thick where it leaves the ice, tapering up and curling over at the end, its fin torn
+  const tail = [[-600, 1060], [-612, 940], [-590, 830], [-546, 740], [-490, 680], [-436, 660], [-410, 690, 1], [-446, 704], [-486, 740], [-516, 820], [-526, 930], [-500, 1060]];
+  const finT = [[-596, 860], [-680, 800, 1], [-650, 770], [-690, 690, 1], [-620, 720], [-610, 620, 1], [-560, 700], [-520, 610, 1], [-500, 690]];
+  f.part(finT, { fill: mix(memb, '#c2ccd4', 0.5), shadow: membS, shade: 0.3, opacity: 0.72, inkW: 1.2, cast: false, hatch: false });
+  f.part(tail, HD({ fill: fog(0.5), shadow: mix(hideS, '#56636e', 0.5), light: '#a6b2bc', inkW: 1.4 }));
+  clipDraw(f, tail, () => { f.flat([[-612, 940], [-590, 830], [-546, 740], [-490, 680], [-500, 720], [-550, 790], [-580, 880], [-592, 960]], '#b0bcc6', { op: 0.35 }); for (let i = 0; i < 8; i++) { const q = lerp([-600, 1000], [-470, 690], i / 8); f.line([q, add(q, [46 - i * 3, 14]), add(q, [86 - i * 6, 8])], 1.6, '#3a4450', { op: 0.5 }); } });
+  X.rime([[-590, 830], [-546, 740], [-490, 680], [-436, 660]], 12, -1);
+  // the far hump, sunk half in the ice, and the near one, the great arch of the body behind the head
+  coil([-470, 1060], [-150, 1050], 250, 200, 0.42, true);
+  const near = coil([-110, 1150], [330, 1130], 400, 300, 0.08, true);
+  // the fleet's wreckage caught in the near coil: a broken mast through it, harpoons, the boarding net over its crest
   const mast = (a, b, w) => { f.part(limb(a, b, w, w * 0.7, { steps: 8 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', light: PAL.woodL, inkW: 1.8 }); f.flat(ell(a, w * 0.9, w * 0.5, 0, 10), '#0a0a0c'); f.line([b, add(b, [-8, -14]), add(b, [6, -26]), add(b, [-4, -40])], 4, PAL.woodL); X.rime([a, lerp(a, b, 0.5), b], 10, -1); };
-  mast([120, 790], [40, -30], 34); mast([270, 788], [380, 120], 28);
-  f.part(limb([350, 360], [210, 330], 14, 12, { steps: 4 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', inkW: 1.4 });
-  const sail = [[210, 330], [350, 360], [356, 420], [326, 500], [290, 460], [256, 520], [214, 420]];
-  f.part(sail, X.IC({ fill: '#b8c0c4', shade: 0.35, tex: 'weave700', texOp: 0.5, inkW: 1.6 }));
-  for (const q of [[[230, 350], [226, 460]], [[290, 356], [290, 480]]]) f.stroke(q, 5, '#7a8690', { op: 0.6 });
-  X.icicles([[214, 420], [256, 520], [290, 460], [326, 500]], 7, 40, 9);
-  for (const [a, b] of [[[60, 160], [330, 240]], [[380, 140], [470, 400]]]) rope(f, [a, lerp(a, b, 0.5).map((v, j) => j ? v + 40 : v), b], 3, PAL.rope);
-  // the boarding net, draped over the hump: its cords follow the hump's curve and sag between the knots
-  clipDraw(f, back, () => {
-    const NP = (u, v) => { const x = 60 + u * 300, top = 790 - 26 * Math.sin(Math.PI * Math.min(1, x / 380)); return [x + Math.sin(v * 6 + u * 9) * 10 + v * 30, top + 14 + v * 150 * (0.6 + 0.4 * Math.sin(u * Math.PI)) + Math.sin(u * 14 + v * 3) * 10]; };
-    for (let i = 0; i <= 8; i++) { if (i === 5) continue; const A = [], Bq = []; for (let k = 0; k <= 10; k++) { A.push(NP(i / 8, k / 10)); Bq.push(NP(k / 10, i / 8)); } f.line(A.slice(0, i % 3 === 1 ? 6 : 11), 3, PAL.rope, { op: 0.8 }); f.line(Bq.slice(i === 3 ? 4 : 0, i === 6 ? 5 : 11), 3, PAL.rope, { op: 0.8 }); for (let k = 0; k <= 10; k += 2) f.flat(ell(NP(i / 8, k / 10), 4, 4, 0, 6), PAL.ropeD); }
-  });
-  for (const [a, b] of [[[300, 860], [440, 700]], [[180, 900], [120, 700]], [[360, 960], [500, 900]]]) { f.part(limb(a, b, 10, 9, { steps: 4 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', inkW: 1.4 }); f.part([add(a, [-6, -6]), add(a, [12, -8]), add(a, [6, 8])], { fill: PAL.iron, shade: 0.3, inkW: 1, cast: false }); rope(f, [b, add(b, [20, 60]), add(b, [10, 140])], 2.4, PAL.rope); }
-  X.rime([[0, 860], [60, 810], [160, 780], [270, 786], [350, 820]], 26, -1);
-  X.icicles([[350, 820], [400, 900]], 4, 40, 9);
+  mast([170, 800], [80, 300], 26);
+  rope(f, [[80, 330], [-20, 500], [-120, 700], [-150, 900]], 3, PAL.rope); rope(f, [[86, 390], [220, 540], [300, 760]], 3, PAL.rope);
+  const NT = near.top, NP = (u, v) => add(NT[Math.min(14, Math.max(0, Math.round(3 + u * 8)))], [v * 10, 14 + v * 90 + Math.sin(u * 11 + v * 3) * 6]);
+  for (let i = 0; i <= 6; i++) { const A = [], Bq = []; for (let k = 0; k <= 6; k++) { A.push(NP(i / 6, k / 6)); Bq.push(NP(k / 6, i / 6)); } f.line(A.slice(0, i % 3 === 1 ? 4 : 7), 3, PAL.rope, { op: 0.8 }); f.line(Bq, 3, PAL.rope, { op: 0.75 }); }
+  for (const [a, b] of [[[250, 820], [340, 660]], [[-200, 900], [-250, 780]]]) { f.part(limb(a, b, 10, 9, { steps: 4 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', inkW: 1.4 }); f.part([add(a, [-6, -6]), add(a, [12, -8]), add(a, [6, 8])], { fill: PAL.iron, shade: 0.3, inkW: 1, cast: false }); rope(f, [b, add(b, [20, 60]), add(b, [10, 150])], 2.4, PAL.rope); }
 
-  // ---- the far side of the upper jaw's teeth, seen across the open gape (on the skull, behind the lower jaw)
-  f.bone('skull');
-  for (let i = 0; i < 7; i++) { const b0 = lerp([1150, 520], [1500, 330], i / 6), tip = add(b0, rot([0, 40 + (i % 2) * 14], 0.6)); f.part([add(b0, [-10, -4]), add(b0, [10, 4]), [...tip, 1]], { fill: '#9aa6ae', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); }
-  // ---- the mouth: open, no cavity, tongue or throat drawn in it, the room behind shows through (Cole, 2026-12-09); the
-  // lower teeth ride on the jaw
+  // ---- the throat sack: water's mark. The gullet under the jaw has bloated into a hanging bag of thin grey skin, and
+  // what it swallowed shows through: drowned men of the fleet, frozen where they lie. On the jaw bone, so it swings
+  // with the bite. Drawn before the skull so the cheek and neck overlap its root.
   f.bone('jaw');
-  const lowTop = [[770, 1060], [900, 990], [1060, 900], [1230, 800], [1390, 712], [1480, 670], [1524, 660]];
-  const upGum = [[1528, 304], [1440, 334], [1330, 392], [1170, 492], [1010, 600], [880, 708], [790, 826], [745, 934], [730, 1040]];
-  for (let i = 0; i < 6; i++) { const b0 = lerp([1200, 790], [1500, 640], i / 5), tip = add(b0, rot([0, -40 - (i % 2) * 12], -0.45)); f.part([add(b0, [-10, 4]), add(b0, [10, -4]), [...tip, 1]], { fill: '#9aa6ae', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); }
-  // the lower jaw: long and deep, the throat pleats running along its underside
-  const jaw = [...lowTop, [1540, 680], [1538, 730], [1500, 796], [1380, 890], [1220, 1004], [1060, 1110], [930, 1196], [862, 1262], [832, 1320], [760, 1320], [742, 1150]];
-  f.part(jaw, HD());
+  const sack = [[610, 1040], [760, 1066], [900, 1064], [1040, 1040], [1110, 1050], [1140, 1120], [1120, 1230], [1040, 1330], [920, 1410], [790, 1440], [680, 1410], [600, 1320], [570, 1190]];
+  f.part(sack, { fill: '#7d8994', shadow: '#2c343c', light: '#b0bac2', shade: 0.42, maxShade: 60, opacity: 0.86, tex: 'mottle700', texOp: 0.55, inkW: 1.6, inkHeavy: 2.4 });
+  clipDraw(f, sack, () => {
+    const drownedIn = (c, a, k) => { const Q = v => add(c, rot([v[0] * k, v[1] * k], a)); f.flat([Q([-10, -44]), Q([12, -44]), Q([18, -16]), Q([22, 36]), Q([8, 40]), Q([2, 14]), Q([-6, 40]), Q([-18, 36]), Q([-14, -16])], '#1e2630', { op: 0.55 }); f.flat(ell(Q([0, -58]), 11 * k, 12 * k, a, 10), '#1e2630', { op: 0.55 }); f.line([Q([12, -30]), Q([36, -62]), Q([40, -80])], 6 * k, '#1e2630', { op: 0.5 }); f.line([Q([-12, -30]), Q([-34, -4]), Q([-40, 12])], 6 * k, '#1e2630', { op: 0.5 }); };
+    drownedIn([760, 1250], 0.5, 1.7); drownedIn([930, 1210], -0.9, 1.5); drownedIn([1050, 1140], 1.6, 1.1); drownedIn([660, 1180], -0.2, 1.0);
+    for (let i = 0; i < 7; i++) { const y = 1100 + i * 44; f.line([[590, y - 10], [700, y + 22 + i * 4], [860, y + 30 + i * 3], [1010, y + 6], [1130, y - 40]], 2, '#3a444e', { op: 0.4 }); } // the stretched pleats of the gullet, sagging
+    for (let i = 0; i < 4; i++) { const x0 = 700 + i * 110 + hj(i) * 30; f.line([[x0, 1066], [x0 - 20 + hj(i + 9) * 40, 1170], [x0 + 10, 1260], [x0 - 30, 1380 - i * 20]], 1.6, '#1e2630', { op: 0.45 }); } // veins standing out on the stretched skin
+    f.flat([[560, 1300], [760, 1340], [1000, 1280], [1120, 1200], [1100, 1260], [900, 1400], [700, 1440], [560, 1400]], '#141a20', { op: 0.5 }); // the weight sagging into its bottom
+    X.frost([900, 1110], 200, 30, 20, 2);
+  });
+  X.icicles([[1120, 1220], [1010, 1330], [880, 1400], [760, 1420]], 9, 80, 11);
+  // the lower jaw: long, thin and bony, thrust out past the snout; the gum ridge studded with fang sockets
+  const lowTop = [[660, 980], [780, 990], [960, 968], [1160, 920], [1340, 860], [1470, 812], [1530, 790]];
+  const jaw = [[600, 1030], ...lowTop, [1560, 800, 1], [1540, 840], [1460, 886], [1300, 952], [1120, 1012], [940, 1050], [780, 1068], [640, 1074, 1]];
+  f.part(jaw, BN({ fill: '#2a2f36', light: '#68717c', maxShade: 60 }));
   clipDraw(f, jaw, () => {
-    f.flat([[770, 1066], [900, 996], [1060, 906], [1230, 806], [1390, 714], [1500, 660], [1500, 690], [1380, 750], [1220, 840], [1060, 940], [900, 1030], [780, 1100]], hideM, { op: 0.9 }); // the lip, turned toward the light
-    f.line([[780, 1070], [900, 1002], [1060, 912], [1230, 812], [1390, 720], [1490, 668]], 3, hideL, { op: 0.6 });
-    for (let k = 0; k < 8; k++) { const o = 70 + k * 24; f.line([[800, 1120 + o * 0.6], [930, 1030 + o * 0.62], [1060, 930 + o * 0.6], [1220, 830 + o * 0.5], [1380, 740 + o * 0.38], [1480, 690 + o * 0.25]], 2.4, hideS, { op: 0.7 }); f.line([[800, 1116 + o * 0.6], [930, 1026 + o * 0.62], [1060, 926 + o * 0.6], [1220, 826 + o * 0.5], [1380, 736 + o * 0.38]], 1.4, hideL, { op: 0.35 }); } // throat pleats
-    f.flat([[740, 1240], [1000, 1110], [1300, 910], [1540, 740], [1540, 860], [740, 1340]], hideS, { op: 0.5 }); // the underside, turned away
-    X.scars([1060, 960], 200, 60, 9, -0.6, scar); X.barnacles([1350, 760], 70, 24, 8, 9); X.barnacles([920, 1080], 60, 30, 8, 10);
-    X.frost([1200, 840], 220, 40, 18, 2);
+    f.flat([...lowTop, [1530, 806], [1470, 836], [1340, 884], [1160, 946], [960, 994], [780, 1016], [660, 1006]], boneC, { op: 0.6 }); // the bony gum ridge
+    for (let i = 0; i < 14; i++) { const q = lerp([700, 1000], [1500, 812], i / 13); f.flat(ell(add(q, [0, 14]), 7, 4, -0.3, 8), hideS, { op: 0.7 }); }
+    f.flat([[600, 1050], [900, 1040], [1200, 980], [1560, 820], [1560, 900], [600, 1100]], hideS, { op: 0.55 }); // the underside, turned from the light
+    X.scars([1150, 960], 220, 30, 10, -0.35, scar); X.cracks([900, 1020], 80, 4, -0.2);
   });
-  // the lower teeth, up into the mouth; the Tooth, pale stone, near the front
-  const lowT = []; for (let i = 0; i < 12; i++) lowT.push(lerp([810, 1040], [1490, 668], i / 11));
-  lowT.forEach((b0, i) => {
-    if (i === 9) return;
-    const h = (52 + 30 * Math.sin(i * 1.9) ** 2 + (i < 3 ? -14 : 0)) * (i === 5 ? 0.45 : 1), d = rot([0, -1], -0.45), tip = add(b0, mul(d, h));
-    f.part([add(b0, [-18, 7]), add(lerp(b0, tip, 0.5), [-10, 0]), [...add(tip, [-8, 2]), 1], add(lerp(b0, tip, 0.45), [12, -4]), add(b0, [18, -7])], { fill: tooth, shadow: '#7a8a96', shade: 0.35, inkW: 1.4, inkHeavy: 2, cast: false, hatch: false });
-    f.line([add(b0, [5, -6]), lerp(b0, tip, 0.8)], 1.4, '#ffffff', { op: 0.7 });
-    if (i === 5) f.line([lerp(b0, tip, 0.9), add(lerp(b0, tip, 0.9), [10, 2])], 1.6, INK); // a broken one
+  // the lower fangs: clear ice, long and curved back, the front three long enough to rise past the upper lip; the Tooth
+  // (pale stone, the one the fleet's chaplain swore by) the fifth from the front
+  const needle = (b0, d, h, w, col, shd, crack, hook = 0.18) => { const nn = [d[1], -d[0]], tip = add(add(b0, mul(d, h)), mul(nn, -h * hook * 0.35)), m1 = add(lerp(b0, tip, 0.35), mul(nn, h * hook * 0.12)), m2 = add(lerp(b0, tip, 0.7), mul(nn, h * hook * 0.08)); f.part([[...add(b0, mul(nn, w)), 1], [...add(m1, mul(nn, w * 0.62)), 1], [...add(m2, mul(nn, w * 0.3)), 1], [...tip, 1], [...add(m2, mul(nn, -w * 0.22)), 1], [...add(m1, mul(nn, -w * 0.5)), 1], [...add(b0, mul(nn, -w)), 1]], { fill: col, shadow: shd, shade: 0.45, inkW: 1.2, inkHeavy: 1.8, cast: false, hatch: false, opacity: col === fang ? 0.9 : 1 }); f.line([add(b0, mul(nn, w * 0.25)), add(m1, mul(nn, w * 0.15)), m2], 1.2, '#ffffff', { op: 0.6 }); if (crack) f.line([lerp(b0, tip, 0.4), add(lerp(b0, tip, 0.45), mul(nn, w * 0.6))], 1.4, INK, { op: 0.7 }); return tip; };
+  const NL = 19, lowF = []; for (let i = 0; i < NL; i++) lowF.push(add(along(lowTop, 0.05 + 0.92 * i / (NL - 1)), [0, 10]));   // set in the gum, just inside the jaw's top edge
+  lowF.forEach((b0, i) => {
+    const front = i >= NL - 3, h = front ? [260, 340, 300][i - NL + 3] : 50 + 110 * hj(i + 3) ** 1.5, bend = front ? -0.5 : -0.2 - hj(i + 7) * 0.3;
+    if (i === NL - 6) { needle(b0, rot([0, -1], -0.3), 200, 15, stone, '#5a5850', true, 0.1); return; } // the Tooth
+    if (i === 5 || i === 11) { needle(b0, rot([0, -1], bend), 30, 9, fang, fangS, true); return; } // snapped short
+    const tip = needle(b0, rot([0, -1], bend), h, front ? 13 : 7 + h * 0.03, fang, fangS, i % 7 === 3, front ? 0.3 : 0.2);
+    if (front || h > 130) X.icicle(lerp(b0, tip, 0.5), 26, 4);
   });
-  const TB = lowT[9], TT = add(TB, [-44, -176]);
-  f.part([add(TB, [-30, 14]), add(TB, [30, -8]), add(lerp(TB, TT, 0.6), [18, 0]), [...TT, 1], add(lerp(TB, TT, 0.5), [-26, 2])], { fill: stone, shadow: '#5a5850', shade: 0.4, inkW: 2, inkHeavy: 3, tex: 'mottle700', texOp: 0.6, hatch: false }); // the Tooth
-  for (let i = 1; i < 5; i++) f.line([add(lerp(TB, TT, i / 5), [-20 + i * 3, 2]), add(lerp(TB, TT, i / 5), [15 - i * 2, -6])], 1.4, '#6a6860', { op: 0.7 });
-  f.line([add(lerp(TB, TT, 0.2), [4, 0]), add(lerp(TB, TT, 0.5), [-6, 0]), add(lerp(TB, TT, 0.62), [2, 0])], 1.6, '#2a2a26', { op: 0.8 });
-  X.rime([[1230, 800], [1390, 712], [1524, 660], [1540, 680]], 18, -1);
-  X.icicles([[1500, 796], [1380, 890], [1220, 1004], [1060, 1110]], 12, 70, 12);
+  X.icicles([[1540, 840], [1300, 952], [1120, 1012], [940, 1050]], 10, 70, 10);
 
-  // ---- the skull: the upper jaw rising to the snout at the top right, the forehead and brow swelling back over the
-  // eye, the cheek mass behind it running down into the ice
+  // ---- the skull and neck: one long gaunt shape rising out of the ice, bone plates under hide pulled tight, the brow
+  // crest and cheekbone hard ridges with hollows between; the neck runs on down under the ice (it shows when it rises)
   f.bone('skull');
-  const topP = [[300, 1100], [326, 960], [372, 830], [440, 716], [530, 620], [640, 548], [780, 466], [940, 370], [1100, 282], [1260, 204], [1380, 156], [1462, 138], [1522, 156], [1552, 198], [1552, 252]];
-  const skull = [[300, 1340], ...topP, [1528, 304], ...upGum.slice(1), [746, 1130], [780, 1220], [800, 1340]];
+  const topP = [[330, 1060], [350, 930], [400, 830, 1], [480, 760], [580, 700], [700, 640, 1], [820, 600], [960, 540], [1100, 470, 1], [1220, 418], [1330, 380], [1400, 364, 1], [1440, 380, 1]];
+  const upLip = [[1430, 410], [1380, 430], [1260, 476], [1120, 540], [980, 620], [860, 710], [760, 820], [690, 920], [650, 990]];
+  const skull = [[260, 1640], [300, 1300], ...topP, ...upLip, [640, 1060], [700, 1200], [760, 1400], [820, 1640]];
   f.part(skull, HD());
   clipDraw(f, skull, () => {
-    // planes: the top of the rostrum and forehead lit, the side black, turning darker toward the gum and down the
-    // cheek; a ridge runs the length of the snout where the top plane turns into the side
-    const offT = (d, dy = 1) => topP.map((q, i) => add(q, [d * 0.35, d * dy]));
-    f.flat([...topP, ...offT(110).reverse()], hideL, { op: 0.42 });
-    f.flat([...topP.slice(3), ...offT(46).slice(3).reverse()], '#7a8492', { op: 0.35 }); // the lit top plane
-    f.line(offT(62).slice(3, 14), 6, '#6a7482', { op: 0.6 }); // the rostral ridge where the top turns into the side
-    f.line(offT(70).slice(3, 14), 3, hideS, { op: 0.5 });
-    f.flat([...upGum, [746, 1130], [780, 1220], [800, 1340], [680, 1340], [660, 1100], [690, 880], [790, 720], [920, 600], [1080, 480], [1250, 380], [1420, 300]], hideS, { op: 0.45 }); // the side darkening toward the gum
-    // the side plane bulges over the long maxilla: a soft lit swell and the shadow under it
-    f.stroke([[900, 520], [1080, 420], [1260, 330], [1420, 250]], 40, hideM, { op: 0.7 }); f.stroke([[900, 500], [1080, 400], [1260, 312], [1420, 236]], 10, hideL, { op: 0.35 });
-    // the brow: a heavy ridge of bone and hide over the eye, lit on top, throwing a shadow down onto the eye
-    f.stroke([[430, 900], [520, 864], [620, 866], [720, 900]], 34, hideM, { op: 0.9 }); f.stroke([[440, 890], [530, 852], [620, 852], [710, 884]], 10, hideL, { op: 0.6 });
-    f.flat([[450, 920], [540, 890], [640, 892], [720, 930], [700, 960], [620, 930], [520, 930]], hideS, { op: 0.7 });
-    // the cheek: the jaw muscles' mass behind and below the eye, swelling over the hinge, its folds packed at the gape
-    f.flat([[360, 1040], [460, 1010], [560, 1050], [680, 1060], [740, 1100], [740, 1240], [600, 1280], [420, 1240], [340, 1160]], hideM, { op: 0.8 });
-    f.stroke([[380, 1050], [480, 1030], [600, 1060], [700, 1080]], 8, hideL, { op: 0.45 });
-    for (let i = 0; i < 6; i++) f.stroke([[700 - i * 4, 980 + i * 34], [730 - i * 10, 1000 + i * 36], [760 - i * 14, 1030 + i * 34]], 6, hideS, { op: 0.7 }); // folds at the corner of the gape
-    for (let i = 0; i < 5; i++) f.stroke([[400 + i * 60, 1120 + (i % 2) * 20], [440 + i * 60, 1160], [430 + i * 64, 1220]], 5, hideS, { op: 0.5 });
-    // wrinkles radiating from the eye
-    for (let i = 0; i < 7; i++) { const a = 2.2 + i * 0.42, p0 = add(eyeC, rot([150, 0], a)), p1 = add(eyeC, rot([200 + (i % 3) * 24, 0], a + 0.12)); f.stroke([p0, lerp(p0, p1, 0.5), p1], 8, hideS, { op: 0.55 }); } // folds of hide gathered behind the eye
-    // the fleet's marks: rake scars, the round scars of grapnels, barnacles crusting the snout, frost cracks
-    X.scars([1000, 460], 280, 120, 18, -0.6, scar); X.scars([560, 1100], 120, 80, 6, -1.1, scar);
-    // eye audit 2026-11-23: these were closed concentric rings (ring within ring) that could read as eyes. Now each is a
-    // cluster of broken, overlapping scar arcs of different sizes, off-centre to each other and never closed. The
-    // jitter is a fixed hash (not f.r()) so nothing else on the figure moves.
-    const hj = k => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
-    [[[860, 600], 18], [[1200, 400], 14], [[520, 1150], 22], [[1060, 560], 12]].forEach(([c, r], n) => {
-      for (let m = 0; m < 3; m++) {
-        const k = n * 7 + m, rr = r * (0.55 + 0.5 * hj(k)), cc = add(c, [r * (hj(k + 1) - 0.5) * 1.8 + (m - 1) * r * 0.5, r * (hj(k + 2) - 0.5) * 1.2]);
-        const a0 = hj(n + 3) * 6.28 + m * 2.3, span = 1.6 + hj(k + 4) * 1.6, pts = []; // each arc turned a different way, so none nest
-        for (let t = 0; t <= 8; t++) { const a = a0 + span * t / 8, w = 1 + (hj(k * 3 + t) - 0.5) * 0.35; pts.push(add(cc, [Math.cos(a) * rr * w, Math.sin(a) * rr * 0.75 * w])); }
-        f.line(pts, m ? 1.6 : 3, scar, { op: m ? 0.5 : 0.7 });
-      }
-    });
-    X.barnacles([1420, 250], 80, 30, 16, 10); X.barnacles([640, 720], 90, 40, 16, 12); X.barnacles([1060, 440], 70, 24, 10, 9); X.barnacles([1250, 340], 50, 20, 6, 8);
-    X.cracks([1120, 440], 120, 8, -0.6); X.cracks([560, 800], 80, 5, -0.4);
-    X.frost([960, 460], 400, 60, 30, 2.2);
+    // the planes: the top of the skull lit and rimed, the side black, a hard ridge where they meet
+    const offT = (d) => topP.map(q => add(q, [d * 0.32, d]));
+    f.flat([...topP, ...offT(90).reverse()], hideL, { op: 0.35 });
+    f.line(offT(54).slice(2, 12), 5, boneL, { op: 0.5 }); f.line(offT(60).slice(2, 12), 3, hideS, { op: 0.6 });
+    // the snout's bone plates: long overlapping scutes along the upper jaw, each with its edge catching the light
+    for (let i = 0; i < 7; i++) { const a = lerp([860, 600], [1400, 400], i / 7), b = lerp([860, 600], [1400, 400], (i + 1) / 7); f.part([add(a, [0, 18]), [...add(a, [6, -10]), 1], add(b, [4, -6]), [...add(b, [0, 26]), 1], add(lerp(a, b, 0.5), [0, 44])], BN({ maxShade: 24, inkW: 1.4 })); f.line([add(a, [8, -8]), add(b, [2, -4])], 2, boneL, { op: 0.7 }); }
+    // the cheekbone: a hard bar of bone under the eye, back to the hinge; the hollow above it sunk into black
+    f.part([[560, 900], [640, 880, 1], [800, 830], [960, 760], [1000, 760, 1], [960, 800], [800, 880], [660, 940, 1], [580, 960]], BN({ maxShade: 30 }));
+    f.flat([[470, 830], [560, 780], [660, 760], [760, 760], [700, 840], [560, 880], [480, 900]], hideS, { op: 0.85 }); // the temple hollow
+    f.flat([[860, 720], [980, 660], [1100, 610], [1060, 660], [940, 730], [870, 760]], hideS, { op: 0.7 }); // under the scutes
+    // the brow crest: a saw of bony knobs over the eye, rimed on top
+    for (let i = 0; i < 5; i++) { const c = lerp([520, 740], [800, 620], i / 4); f.part([add(c, [-26, 18]), [...add(c, [-6, -30 - (i % 2) * 14]), 1], add(c, [22, 12])], BN({ fill: '#545c66', maxShade: 20, inkW: 1.4 })); }
+    // the gills: four ragged slits behind the hinge, frozen frills of membrane in each
+    for (let i = 0; i < 4; i++) { const a = [420 + i * 52, 980 + i * 22], b = add(a, [40, 200 - i * 20]); f.part([add(a, [-8, 0]), [...a, 1], add(lerp(a, b, 0.5), [18, 0]), [...b, 1], add(lerp(a, b, 0.5), [-6, 6])], { fill: hideS, shadow: hideS, shade: 0, inkW: 1.6, cast: false, hatch: false }); for (let k = 1; k < 5; k++) { const q = lerp(a, b, k / 5); f.flat([add(q, [-2, -8]), add(q, [22, 4]), add(q, [-2, 10])], '#5e6c78', { op: 0.75 }); } }
+    // the neck: hide in deep folds, the throat's ridges, gone black down under the ice
+    for (let i = 0; i < 8; i++) f.stroke([[300 + i * 40, 1250 + i * 30], [380 + i * 40, 1230 + i * 34], [460 + i * 44, 1260 + i * 30]], 7, hideS, { op: 0.6 });
+    f.flat([[260, 1420], [500, 1380], [800, 1460], [820, 1640], [260, 1640]], hideS, { op: 0.55 });
+    X.scars([1100, 520], 260, 60, 16, -0.45, scar); X.scars([520, 1100], 100, 60, 6, -1.2, scar);
+    X.barnacles([1300, 420], 60, 20, 8, 8); X.barnacles([600, 1000], 60, 30, 9, 9);
+    X.cracks([980, 580], 110, 7, -0.5); X.frost([1000, 520], 360, 50, 26, 2.2);
   });
-  // the upper teeth, down from the gum, raked back
-  for (let i = 0; i < 11; i++) { const t = i / 10, b0 = lerp([810, 820], [1480, 318], t), h = (56 + 34 * Math.sin(i * 2.3) ** 2) * (i === 4 ? 0.5 : 1), d = rot([0, 1], 0.7), tip = add(b0, mul(d, h)); f.part([add(b0, [-18, -8]), add(lerp(b0, tip, 0.45), [-12, 2]), [...add(tip, [-4, -2]), 1], add(lerp(b0, tip, 0.5), [10, -2]), add(b0, [18, 8])], { fill: tooth, shadow: '#7a8a96', shade: 0.35, inkW: 1.4, inkHeavy: 2, cast: false, hatch: false }); f.line([add(b0, [3, 4]), lerp(b0, tip, 0.8)], 1.4, '#ffffff', { op: 0.7 }); }
-  for (const [a, b] of [[[880, 740], [930, 980]], [[1120, 556], [1170, 850]], [[1300, 400], [1350, 730]]]) { f.line([a, lerp(a, b, 0.5).map((v, j) => j ? v : v + 10), b], 3.4, '#dfe8ec', { op: 0.75 }); X.icicle(lerp(a, b, 0.6), 30, 6); } // frozen strings of spittle hung across the gape
-  // a blowhole on top, frozen over; two harpoons still in the forehead, lines frozen down its side
-  f.flat(ell([640, 570], 46, 14, -0.55, 14), '#06070a'); f.part(ell([640, 570], 42, 10, -0.55, 14), X.IC({ fill: '#c8d4dc', opacity: 0.6 }));
-  for (const [a, b] of [[[880, 500], [960, 250]], [[520, 720], [520, 470]]]) { f.part(limb(a, b, 12, 10, { steps: 4 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', inkW: 1.4 }); f.part([add(a, [-8, -4]), add(a, [12, -10]), add(a, [6, 10])], { fill: PAL.iron, shade: 0.3, inkW: 1, cast: false }); rope(f, [lerp(a, b, 0.5), add(a, [-30, 80]), add(a, [-60, 200])], 2.6, PAL.rope); X.rime([a, b], 7, -1); }
-  // rime on every windward and upward face, icicles under every overhang
-  X.rime(topP.slice(4), 40, -1);
-  X.rime(topP.slice(2, 5), 18, -1);
-  X.rime([[440, 870], [530, 834], [620, 836], [710, 868]], 14, -1); // snow on the brow
-  X.icicles([[1440, 320], [1330, 380], [1170, 480], [1010, 590], [880, 700]], 12, 60, 11);
-  X.icicles([[470, 930], [700, 940]], 6, 34, 8); // off the brow
+  // the upper fangs: clear ice raking down and back; the two at the front longest, hanging outside the lower lip
+  const NU = 18;
+  for (let i = 0; i < NU; i++) {
+    const t = i / (NU - 1), b0 = add(along([...upLip].reverse(), 0.04 + 0.92 * t), [0, -10]), front = i >= NU - 2, h = front ? [250, 300][i - NU + 2] : 46 + 120 * hj(i + 31) ** 1.5;
+    const tip = needle(b0, rot([0, 1], 0.6 - t * 0.3 + (hj(i + 50) - 0.5) * 0.3), i === 7 ? 36 : h, front ? 13 : 7 + h * 0.03, fang, fangS, i === 7, front ? 0.32 : 0.22);
+    if (h > 120 && !front) X.icicle(lerp(b0, tip, 0.6), 22, 4);
+  }
+  for (const [a, b] of [[[900, 700], [960, 960]], [[1140, 530], [1200, 900]], [[1320, 440], [1380, 820]]]) { f.line([a, lerp(a, b, 0.5).map((v, j) => j ? v : v + 12), b], 3, '#dfe8ec', { op: 0.7 }); X.icicle(lerp(a, b, 0.62), 28, 5); } // frozen strings of spittle across the gape
+  // harpoons still in the skull, their lines frozen down its side
+  for (const [a, b] of [[[1020, 520], [1120, 250]], [[560, 780], [500, 520]]]) { f.part(limb(a, b, 12, 10, { steps: 4 }), { fill: PAL.wood, shadow: '#0c0c0e', tex: 'wood700', inkW: 1.4 }); f.part([add(a, [-8, -4]), add(a, [12, -10]), add(a, [6, 10])], { fill: PAL.iron, shade: 0.3, inkW: 1, cast: false }); rope(f, [lerp(a, b, 0.5), add(a, [-30, 90]), add(a, [-70, 220])], 2.6, PAL.rope); X.rime([a, b], 7, -1); }
+  X.rime(topP.slice(3, 12), 34, -1); X.rime(topP.slice(1, 4), 16, -1);
+  X.icicles([[1380, 430], [1120, 540], [860, 710]], 8, 50, 9);
 
-  // ---- the eye: huge, low behind the brow, filmed, the pupil turned up at the company
+  // ---- the eye: one, deep in a socket of bone under the crest, milky, the slit turned up at the company
   f.bone('eye');
-  // consistency pass 2026-11-25 (was a big round eye with a pale iris and a catchlight): a deep bony orbit, a small
-  // filmed eye sunk in its shadow under heavy lids, the pupil a dull slit turned up at the company; no white glint
-  const EA = -0.35, EQ = pts => pts.map(([u, v]) => add(eyeC, rot([u, v], EA)));
-  f.flat(EQ(ell([0, 4], 128, 80, 0, 26)), '#0c0d11', { op: 0.75 }); // the orbit's hollow
-  f.part(EQ([[-128, 14], [-96, 58], [-30, 86], [50, 84], [118, 52], [138, 14], [112, 34], [50, 60], [-30, 62], [-92, 40]]), HD({ fill: '#3a3f48', maxShade: 16, inkW: 1.6 })); // the orbit's lower bony rim
-  f.line(EQ([[-110, 30], [-40, 66], [40, 66], [110, 38]]), 3, hideL, { op: 0.5 });
-  for (const [u, v] of [[-80, 52], [-10, 72], [70, 66]]) f.line(EQ([[u, v - 8], [u + 6, v + 8]]), 2, '#0c0d11', { op: 0.7 }); // cracks in the bone
-  f.part(EQ([[-62, 6], [-30, -20], [20, -26], [60, -12], [70, 8], [36, 26], [-20, 28], [-56, 20]]), { fill: '#2e3640', shadow: '#101418', light: '#4c5864', shade: 0.45, maxShade: 16, inkW: 1.4, cast: false, hatch: false }); // the eyeball, filmed
-  f.flat(EQ(ell([16, -6], 18, 15, 0, 14)), '#5c6a78', { op: 0.6 }); // the clouded iris, rolled up toward the heroes
-  f.flat(EQ(ell([18, -8], 4, 11, 0.3, 10)), '#0a0b0e'); // the slit pupil
-  f.flat(EQ(ell([8, -14], 6, 3, 0, 8)), '#9aa6b0', { op: 0.35 }); // a dull wet sheen, no catchlight
-  for (let i = 0; i < 4; i++) f.line(EQ([[-46 + i * 22, 14 - i * 2], [-34 + i * 22, -6 - i * 4]]), 1, '#2a3440', { op: 0.45 }); // film streaks
-  f.part(EQ([[-76, 10], [-58, -30], [-10, -46], [44, -42], [84, -18], [88, 10], [66, -6], [30, -20], [-16, -22], [-56, -6]]), HD({ fill: '#2a2e36', maxShade: 12, inkW: 1.8 })); // the heavy upper lid, down over the top of the eye
-  f.line(EQ([[-60, -16], [-12, -34], [40, -32], [78, -12]]), 2, hideL, { op: 0.4 });
-  f.part(EQ([[-66, 18], [-24, 34], [30, 34], [74, 14], [70, 26], [28, 44], [-26, 44], [-66, 28]]), HD({ fill: '#2e323a', maxShade: 8, inkW: 1.3, cast: false })); // the sagging lower lid
-  for (let i = 0; i < 5; i++) f.line(EQ([[-90 + i * 40, -40 - (i % 2) * 6], [-84 + i * 40, -62 - (i % 2) * 8]]), 3, hideS, { op: 0.55 }); // folds of hide crowding the lid
+  const EA = -0.3, EQ = pts => pts.map(([u, v]) => add(eyeC, rot([u * 0.8, v * 0.8], EA)));
+  f.flat(EQ(ell([0, 2], 96, 62, 0, 24)), '#08090c', { op: 0.85 }); // the socket's hollow
+  f.part(EQ([[-100, 4], [-80, -40, 1], [-20, -64], [50, -60], [100, -24, 1], [110, 10], [80, -12], [20, -34], [-40, -34], [-80, -10]]), BN({ fill: '#4a525c', maxShade: 18 })); // the bony ridge over it
+  f.part(EQ([[-96, 18], [-60, 54], [0, 70, 1], [60, 58], [104, 24], [70, 36], [0, 48], [-60, 38]]), BN({ fill: '#3a414a', maxShade: 14 })); // the rim under it
+  f.part(EQ([[-50, 4], [-22, -18], [20, -22], [52, -8], [56, 8], [26, 22], [-18, 24], [-46, 16]]), { fill: '#6e7c88', shadow: '#232a32', light: '#9eabb6', shade: 0.55, maxShade: 18, inkW: 1.4, cast: false, hatch: false }); // the eyeball, milky, sunk in shadow
+  f.flat(EQ(ell([12, -4], 15, 12, 0, 14)), '#3c4854', { op: 0.6 }); // the clouded iris, rolled up toward the company
+  f.flat(EQ(ell([14, -6], 3, 10, 0.2, 10)), '#0a0b0e'); // the slit
+  for (let i = 0; i < 5; i++) f.line(EQ([[-40 + i * 18, 14 - i * 2], [-30 + i * 18, -4 - i * 3]]), 1, '#4c5864', { op: 0.5 }); // the film
+  f.part(EQ([[-60, 6], [-40, -26], [0, -34], [44, -28], [64, -2], [44, -8], [0, -12], [-40, -4]]), HD({ fill: '#22262c', maxShade: 10, inkW: 1.6 })); // the lid, down over the top half of it
+  f.flat(EQ([[-50, 10], [0, 0], [56, 6], [52, 18], [0, 12], [-48, 20]]), '#05060a', { op: 0.45 }); // the lid's shadow across it
+  X.icicles(EQ([[-90, 30], [90, 30]]), 3, 26, 6);
 
-  // ---- the pressure ice: slabs shoved up on edge, broken, thick, snowed on, translucent where they are thin
+  // ---- the lure: a spine of the brow grown into a long jointed rod arching out over the gape, and at its end the
+  // bait: a bulb of its own flesh, thin as a bladder, lit from inside with a cold light, trailing feelers
+  f.bone('lure');
+  const lureP = [lureR, [860, 420], [980, 270], [1130, 200], [1270, 220], [1340, 300]];
+  for (let i = 0; i < lureP.length - 1; i++) f.part(limb(lureP[i], lureP[i + 1], 18 - i * 2.4, 15 - i * 2.4, { steps: 5 }), BN({ fill: '#3c424a', maxShade: 26 }));
+  lureP.slice(1, -1).forEach(q => f.part(ell(q, 15, 11, 0.6, 10), BN({ maxShade: 10, inkW: 1.4 }))); // the joints
+  lureP.slice(1, -1).forEach((q, i) => f.part([add(q, [-6, -8]), [...add(q, [-30 - i * 4, -44]), 1], add(q, [8, -4])], BN({ fill: '#545c66', inkW: 1.2 }))); // barbs
+  X.rime(lureP.slice(0, 5), 10, -1); X.icicles([lureP[2], lureP[3], lureP[4]], 5, 40, 6);
+  const LC = [1352, 392];
+  for (const [r, op] of [[170, 0.05], [120, 0.07], [84, 0.1], [56, 0.15]]) f.flat(ell(LC, r, r * 0.9, 0, 28), '#cfeaf4', { op }); // the cold light round it
+  f.part([[1330, 300], [1356, 312], [1366, 340], [1384, 360], [1392, 396], [1380, 428], [1352, 442], [1322, 432], [1308, 400], [1318, 360], [1336, 336]], { fill: '#d8eef6', shadow: '#7fa6b8', light: '#ffffff', shade: 0.35, maxShade: 20, inkW: 1.4, inkHeavy: 2, cast: false, hatch: false, opacity: 0.95 }); // the bulb: a bladder of thin skin
+  f.flat(ell([1352, 396], 20, 26, 0.2, 16), '#ffffff', { op: 0.8 }); // the light inside it
+  for (let i = 0; i < 5; i++) f.line([[1330 + i * 8, 340 + i * 14], [1344 + i * 4, 380 + i * 6], [1360 - i * 4, 420]], 1.2, '#6f97aa', { op: 0.55 }); // veins across the bulb
+  f.flat([[1336, 316], [1346, 300], [1352, 318]], '#3c424a'); // where the rod's flesh grows into it
+  // the feelers: thin filaments trailing from the bulb, each with a speck of light on its end, frozen in their sway
+  for (const [d, l] of [[[-30, 1], 120], [[-10, 1], 170], [[14, 1], 140], [[34, 1], 90], [[-46, 0.6], 80]]) { const a0 = [1352 + d[0] * 0.6, 436], pts = [a0]; for (let k = 1; k <= 4; k++) pts.push(add(a0, [d[0] * k * 0.45 + Math.sin(k * 1.7 + d[0]) * 10, l * d[1] * k / 4])); f.line(pts, 2, '#9fc2d2', { op: 0.75 }); f.flat(ell(pts[4], 5, 5, 0, 8), '#e8f6fc', { op: 0.9 }); }
+  X.rime([[1330, 300], [1356, 312], [1366, 340]], 6, -1);
+
+  // ---- the pressure ice: slabs shoved up on edge round the neck, broken, thick, snowed on, translucent where thin
   f.bone('plates');
   const drowned = (c, k, op) => { const Q = v => add(c, [v[0] * k, v[1] * k]); f.flat([Q([-8, -40]), Q([8, -40]), Q([14, -20]), Q([18, 30]), Q([6, 34]), Q([2, 10]), Q([-4, 34]), Q([-14, 30]), Q([-12, -20])], '#2e3846', { op }); f.flat(ell(Q([0, -50]), 9 * k, 10 * k, 0, 10), '#2e3846', { op }); f.line([Q([10, -26]), Q([30, -56]), Q([34, -70])], 5 * k, '#2e3846', { op: op * 0.9 }); f.line([Q([-10, -26]), Q([-24, -6])], 5 * k, '#2e3846', { op: op * 0.9 }); };
-  // the thin slab over the eye: you see the eye's lower half and a drowned sailor through it
   const rubble = (c, w, n) => { for (let k = 0; k < n; k++) { const q = add(c, [(f.r() - 0.5) * w, (f.r() - 0.3) * 24]), r = 10 + f.r() * 22, a = f.r() * 3; f.part([add(q, rot([-r, r * 0.3], a)), add(q, rot([-r * 0.3, -r * 0.7], a)), add(q, rot([r * 0.8, -r * 0.4], a)), add(q, rot([r, r * 0.5], a)), add(q, rot([0, r * 0.7], a))].map(v => [...v, 1]), X.IC({ fill: f.r() > 0.5 ? '#d6e0e6' : '#9fb1bf', shade: 0.35, inkW: 1.2, inkHeavy: 2 })); } };
   const drift = (pts) => { f.part(pts, X.IC({ fill: '#e8eef2', shade: 0.15, maxShade: 10, inkW: 1.4, inkHeavy: 2, texOp: 0.4 })); f.line(pts.slice(1, -1).map(q => add(q, [0, 8])), 1.2, '#9fb1bf', { op: 0.5 }); };
   const R2 = (pts, ang) => { const c = pts.reduce((s0, q) => add(s0, mul(q, 1 / pts.length)), [0, 0]); return pts.map(q => add(c, rot(sub(q, c), ang))); };
-  // back row: a thin slab heaved against the cheek; the eye's lower half shows through it
-  X.slab2(R2([[410, 1050], [560, 1010], [780, 1030], [820, 1220], [790, 1370], [470, 1400], [430, 1250]], -0.06), [36, -26], { op: 0.5, fill: '#c4d2dc', maxShade: 18, step: 60, rag: 0.09, snow: 18, bubbles: 30, layers: 4, cracks: 6, tilt: -0.15, inside: () => drowned([700, 1260], 1.5, 0.4) });
-  X.slab2(R2([[850, 1200], [940, 1120], [1010, 1160], [1040, 1330], [890, 1370]], 0.42), [-22, -20], { step: 44, rag: 0.1, snow: 14, bubbles: 12, layers: 3, cracks: 3 });
+  // back row: thin slabs heaved up against the neck and under the sack; a drowned sailor in the clear one
+  X.slab2(R2([[200, 1260], [330, 1200], [470, 1230], [500, 1400], [460, 1500], [220, 1520]], -0.08), [30, -24], { op: 0.55, fill: '#c4d2dc', maxShade: 18, step: 56, rag: 0.09, snow: 16, bubbles: 24, layers: 4, cracks: 5, tilt: -0.15, inside: () => drowned([340, 1400], 1.4, 0.4) });
   X.slab2(R2([[1060, 1260], [1170, 1150], [1290, 1150], [1340, 1320], [1290, 1470], [1100, 1500]], -0.38), [-30, -24], { step: 60, rag: 0.1, snow: 18, bubbles: 22, layers: 4, cracks: 4, tilt: -0.3 });
-  X.slab2(R2([[1360, 1300], [1470, 1230], [1600, 1250], [1620, 1520], [1400, 1560], [1370, 1420]], 0.2), [24, -18], { step: 60, rag: 0.08, snow: 14, bubbles: 22, layers: 4, cracks: 3, tilt: -0.15 });
+  X.slab2(R2([[1360, 1300], [1470, 1230], [1580, 1250], [1600, 1520], [1400, 1560], [1370, 1420]], 0.2), [24, -18], { step: 60, rag: 0.08, snow: 14, bubbles: 22, layers: 4, cracks: 3, tilt: -0.15 });
   X.slab2(R2([[1240, 1440], [1360, 1400], [1420, 1480], [1380, 1560], [1250, 1540]], -0.6), [18, -16], { step: 40, rag: 0.1, snow: 10, bubbles: 8, layers: 2, cracks: 2 });
   // front left: a big slab shoved up and leaning hard over, a smaller one jammed against it the other way
-  X.slab2(R2([[0, 1200], [120, 1100], [300, 1120], [380, 1290], [340, 1480], [0, 1500]], 0.22), [28, -24], { step: 64, rag: 0.09, snow: 18, bubbles: 26, layers: 4, cracks: 5, tilt: 0.25, inside: () => drowned([170, 1350], 1.5, 0.35) });
-  X.slab2(R2([[300, 1300], [400, 1260], [470, 1330], [440, 1460], [320, 1470]], -0.5), [-20, -18], { step: 40, rag: 0.1, snow: 12, bubbles: 10, layers: 2, cracks: 2 });
-  rubble([380, 1480], 180, 8); rubble([1000, 1530], 160, 7); rubble([840, 1380], 90, 4); rubble([1260, 1560], 120, 5);
+  X.slab2(R2([[0, 1240], [120, 1150], [300, 1170], [360, 1320], [330, 1500], [0, 1520]], 0.22), [28, -24], { step: 64, rag: 0.09, snow: 18, bubbles: 26, layers: 4, cracks: 5, tilt: 0.25, inside: () => drowned([170, 1380], 1.5, 0.35) });
+  X.slab2(R2([[520, 1380], [640, 1340], [700, 1420], [670, 1520], [540, 1530]], -0.5), [-20, -18], { step: 40, rag: 0.1, snow: 12, bubbles: 10, layers: 2, cracks: 2 });
+  rubble([380, 1490], 180, 8); rubble([1000, 1530], 160, 7); rubble([840, 1440], 90, 4); rubble([1260, 1560], 120, 5);
   drift([[0, 1600], [0, 1530], [120, 1510], [300, 1500], [420, 1520], [560, 1510], [700, 1530], [880, 1550], [1100, 1560], [1300, 1576], [1500, 1566], [1600, 1584], [1600, 1600]]);
-  // front row: low broken plates tipped toward us at odd angles, their snowy tops showing
-  X.slab2(R2([[260, 1510], [500, 1450], [760, 1470], [840, 1600], [240, 1600]], 0.08), [16, -18], { step: 70, rag: 0.08, snow: 16, bubbles: 18, layers: 3, cracks: 4 });
-  X.slab2(R2([[880, 1500], [1020, 1450], [1140, 1490], [1160, 1600], [860, 1600]], -0.18), [-18, -14], { step: 60, rag: 0.09, snow: 12, bubbles: 10, layers: 2, cracks: 3 });
-  X.icicles([[480, 1400], [790, 1370]], 8, 40, 9); X.icicles([[1080, 1540], [1300, 1500]], 5, 30, 8); X.icicles([[0, 1500], [340, 1480]], 6, 30, 8);
+  // front row: low broken plates tipped toward us at odd angles, covering where the neck goes down into the sea
+  X.slab2(R2([[220, 1490], [480, 1430], [800, 1450], [880, 1600], [200, 1600]], 0.08), [16, -18], { step: 70, rag: 0.08, snow: 16, bubbles: 18, layers: 3, cracks: 4 });
+  X.slab2(R2([[880, 1480], [1040, 1420], [1160, 1470], [1180, 1600], [860, 1600]], -0.18), [-18, -14], { step: 60, rag: 0.09, snow: 12, bubbles: 10, layers: 2, cracks: 3 });
+  X.icicles([[220, 1490], [480, 1430]], 6, 36, 8); X.icicles([[1080, 1540], [1300, 1500]], 5, 30, 8); X.icicles([[0, 1520], [330, 1500]], 6, 30, 8);
   X.frost([800, 1540], 500, 40, 40, 2.4);
-  // dark slush in the gaps and cracks spreading across the floe from the head
-  for (let i = 0; i < 9; i++) { const a = -0.4 + i * 0.12, p0 = [760, 1560], p1 = add(p0, rot([300 + (i % 3) * 120, 0], a + Math.PI * (i % 2))); f.line([p0, lerp(p0, p1, 0.4).map((v, j) => j ? v + 6 : v), p1], 2.4, '#2a3846', { op: 0.7, straight: true }); }
+  for (let i = 0; i < 9; i++) { const a = -0.4 + i * 0.12, p0 = [700, 1560], p1 = add(p0, rot([300 + (i % 3) * 120, 0], a + Math.PI * (i % 2))); f.line([p0, lerp(p0, p1, 0.4).map((v, j) => j ? v + 6 : v), p1], 2.4, '#2a3846', { op: 0.7, straight: true }); } // dark slush in the cracks spreading from the neck
   return f;
 }
 
