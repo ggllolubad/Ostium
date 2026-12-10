@@ -51,7 +51,7 @@ const KEYWORDS := {
 	"Erode": "Void. Reduces Block and Ward gained by its stacks.",
 	"Bleed": "Takes damage equal to stacks at the start of its turn, then -1. Nothing stops it.",
 	"Stun": "Skips its next action. Grants Tenacity after.",
-	"Tenacity": "Immune to Stun and Freeze for this round.",
+	"Tenacity": "Cannot be Stunned, Frozen or Delayed until the end of its next round. Gained by any hero or foe that loses its turn to Stun or Freeze.",
 	"Mark": "On a foe: mark cards do more to it. On a hero: a foe has singled them out, and its marked strikes go to them or hit them harder. Wears off by 1 each round.",
 	"Vulnerable": "Takes 50% more damage.",
 	"Might": "Each stack adds 1 damage to hits.",

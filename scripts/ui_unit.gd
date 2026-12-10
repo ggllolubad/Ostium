@@ -330,6 +330,8 @@ func _effect_list(u: Dictionary) -> Array:
 			out.append(["s_" + k, nm, -1 if k in FLAGS else int(st[k]), _status_tip(k, nm, u), col])
 	if u.get("omen", 0) > 0:
 		out.append(["", "Omen", u.omen, tip.call("Omen"), Color("6d5a8a")])
+	if int(st.get("tenacity", 0)) > 0:
+		out.append(["", "Tenacity", -1, "Tenacity\n%s" % Data.KEYWORDS.get("Tenacity", ""), UiStyle.INK])
 	if u.get("postponed", false):
 		out.append(["", "Postponed", -1, "Postponed: it acts later.", Color("6d5a8a")])
 	if u.guarded_by != -1:

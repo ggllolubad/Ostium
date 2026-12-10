@@ -16,6 +16,13 @@ const VIRTUES := ["steadfast", "stalwart", "vigilant", "rallying", "unbowed"]
 ## MOMENTUM_FADE a round (it used to halve) and never passes MOMENTUM_CAP.
 const MOMENTUM_CAP := 12
 const MOMENTUM_FADE := 1
+## Tenacity (Cole, 2026-12-10): a unit that loses its turn to Stun or Freeze cannot be Stunned, Frozen or Delayed again
+## until the end of its next round, so no unit loses two rounds running. The same rule holds for heroes and foes.
+## A foe gains it as it loses its action (in the foes' phase) and one comes off at each round's end, so it still
+## holds through the heroes' next turn. A hero gains it as it starts the round it loses, so it holds through that
+## round's foes' phase, which is when the next Stun or Freeze would land.
+const TENACITY_FOE := 2
+const TENACITY_HERO := 1
 const MAX_REACTION_POWER := 12
 
 # ------------------------------------------------------------------ construction
@@ -222,6 +229,8 @@ static func start_round(s: Dictionary) -> void:
 		else:
 			u.block = 0
 	for h in s.heroes:
+		if int(h.st.stun) > 0 or int(h.st.freeze) > 0:
+			h.st.tenacity = max(int(h.st.tenacity), TENACITY_HERO)   # this round is lost: the next one cannot be
 		h.kit_used = {}
 		h.played = 0
 		h.flask_round = false
@@ -852,7 +861,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		return
 	if e.st.stun > 0:
 		e.st.stun = 0
-		e.st.tenacity = 1
+		e.st.tenacity = TENACITY_FOE
 		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned", "sfx": "stun"})
 		_log(s, "%s is stunned and loses its action." % e.name)
 		if RULES.traits:
@@ -860,7 +869,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		return
 	if e.st.freeze > 0:
 		e.st.freeze = 0
-		e.st.tenacity = 1
+		e.st.tenacity = TENACITY_FOE
 		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen", "sfx": "frozen"})
 		_log(s, "%s is frozen solid and loses its action." % e.name)
 		if RULES.traits:
@@ -2112,15 +2121,17 @@ static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
 static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: String, n: int, quiet: bool) -> void:
 	if t.dead:
 		return
+	# a Stun that Tenacity turns away must leave no trace: marking it fresh (below) would keep the hero's old Stun
+	# through the round's end and cost them a second round
+	if name == "stun" and (t.st.tenacity > 0 or t.get("flags", []).has("unstunnable")):
+		_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
+		return
 	if s.get("enemy_phase", false):
 		if not t.has("fresh_st"):
 			t.fresh_st = {}
 		t.fresh_st[name] = true
 	match name:
 		"stun":
-			if t.st.tenacity > 0 or t.get("flags", []).has("unstunnable"):
-				_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
-				return
 			t.st.stun = 1
 		"taunt":
 			t.st.taunt = 1
@@ -2581,7 +2592,7 @@ static func end_round(s: Dictionary) -> void:
 			u.st.vulnerable = max(0, u.st.vulnerable - 1)
 		if not fs.has("taunt"):
 			u.st.taunt = 0
-		u.st.tenacity = 0
+		u.st.tenacity = max(0, int(u.st.tenacity) - 1)   # lasts through the unit's next round (see TENACITY_FOE)
 		u.st.twice = 0   # Laid Open lasts the round it was laid
 		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):
