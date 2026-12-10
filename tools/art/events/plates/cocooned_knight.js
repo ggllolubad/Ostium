@@ -26,8 +26,9 @@ module.exports = () => {
   C.raw(`<path d="M${K[0] - 90},${K[1] + 220}Q${K[0] + 6},${K[1] + 180} ${K[0] + 100},${K[1] + 220}L${K[0] + 80},${K[1] + 380}Q${K[0] + 6},${K[1] + 410} ${K[0] - 70},${K[1] + 380}Z" fill="#6a7480" opacity="0.4"/><path d="M${K[0] + 6},${K[1] + 200}L${K[0] + 6},${K[1] + 400}" stroke="#c8d0d8" stroke-width="4" opacity="0.5"/>`);
   // the silk wound round him in bands, slanting, curving round the body
   const ck = 'ck' + C.id_(); C.def(`<clipPath id="${ck}"><path d="${smooth(sh, true, 0.6)}"/></clipPath>`); C.raw(`<g clip-path="url(#${ck})">`);
-  for (let i = 0; i < 22; i++) { const y = K[1] + 40 + i * 36, w = 70 + Math.sin(i / 21 * Math.PI) * 90 - (i > 15 ? (i - 15) * 10 : 0);
-    C.raw(`<path d="M${f(K[0] - w - 60 + i * 2)},${f(y + 14)}Q${f(K[0])},${f(y + 30 + (i % 2) * 8)} ${f(K[0] + w + 60 + i * 2)},${f(y - 10)}" stroke="#f4f0e4" stroke-width="3" fill="none" opacity="0.7"/><path d="M${f(K[0] - w - 60 + i * 2)},${f(y + 18)}Q${f(K[0])},${f(y + 34 + (i % 2) * 8)} ${f(K[0] + w + 60 + i * 2)},${f(y - 6)}" stroke="#8a826e" stroke-width="2" fill="none" opacity="0.6"/>`); }
+  // wound round and round him: each band dips across the front, the turns slanting the same way like a spool
+  for (let i = 0; i < 24; i++) { const y = K[1] + 30 + i * 34, w = 220, a = [K[0] - w, y + 26], b = [K[0] + w, y - 26], m = [K[0], y + 46];
+    C.raw(`<path d="M${f(a[0])},${f(a[1])}Q${f(m[0])},${f(m[1])} ${f(b[0])},${f(b[1])}" stroke="#f4f0e4" stroke-width="3.5" fill="none" opacity="0.75"/><path d="M${f(a[0])},${f(a[1] + 5)}Q${f(m[0])},${f(m[1] + 5)} ${f(b[0])},${f(b[1] + 5)}" stroke="#7a725e" stroke-width="2.4" fill="none" opacity="0.6"/>`); }
   C.raw('</g>');
   // breath: the silk over the mouth puffed out, a faint mist through it
   C.raw(`<ellipse cx="${K[0] + 62}" cy="${K[1] + 124}" rx="16" ry="12" fill="#e8e2d0" stroke="${INK}" stroke-width="3"/>`);

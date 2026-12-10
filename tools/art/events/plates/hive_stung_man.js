@@ -21,7 +21,7 @@ module.exports = () => {
   // the traveller, sat against the comb, legs out toward us, hood up, face in its shadow; one hand lifted, open, as a
   // man lifts it to make a point; the other loose in his lap
   const J = F.pose('slump', [300, 930], 760, { mod: { head: [10, -20], el1: [110, -40], ha1: [150, -250], el0: [0, 10], ha0: [40, 20] } });
-  F.fig(C, J, { top: '#8a7a5a', legs: '#4a4030', robe: { hem: 0.42 }, hood: { col: '#6a5a3e' }, hands: ['limp', 'open'], chin: true, rimCol: '#ffc870', belt: '#2a1e14' });
+  F.fig(C, J, { top: '#8a7a5a', legs: '#4a4030', robe: { hem: 0.42 }, cloak: { col: '#6a5a3e', len: 0.9 }, hood: { col: '#6a5a3e' }, hands: ['limp', 'open'], chin: true, rimCol: '#ffc870', belt: '#2a1e14' });
   // the sting: a black barb as long as his hand, driven into the chest, a bead of blood where it went in
   const ch = [J.neck[0] + (J.pelvis[0] - J.neck[0]) * 0.4 + 40, J.neck[1] + (J.pelvis[1] - J.neck[1]) * 0.4], tip = [ch[0] + 190, ch[1] + 120];
   C.raw(`<path d="M${f(ch[0] + 10)},${f(ch[1] - 20)}L${f(tip[0])},${f(tip[1])}L${f(ch[0] - 14)},${f(ch[1] + 30)}Z" fill="#0c0806" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${f(ch[0] + 4)},${f(ch[1] - 8)}L${f(tip[0] - 6)},${f(tip[1] + 2)}" stroke="#a89878" stroke-width="3" opacity="0.7"/>`);

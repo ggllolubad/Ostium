@@ -36,7 +36,7 @@ module.exports = () => {
   // the one still moving: its wrapping pushed up from within, a grey hand out through a split, fingers spread on the stone
   shroud([520, 760], [920, 780], 66, '#c8c0aa');
   C.raw(`<path d="M780,720q20,-30 40,-10q10,-30 30,-6" stroke="${INK}" stroke-width="5" fill="none"/>`);
-  T.arm(C, [800, 740], [880, 640], { el: [850, 700], w: 30, col: '#c8c0aa', skin: '#7a8a84' });
+  { const a = FG.limb([800, 744], [850, 680], 26, 22), b = FG.limb([850, 680], [900, 600], 22, 18); for (const p of [a, b]) C.cel(smooth(p, true, 0.7), '#c8c0aa', { w: 5, shadow: FG.crescent(p, 10), rim: [-3, -3] }); FG.hand(C, [900, 600], [0.5, -1], 90, { mode: 'claw', skin: '#7a8a84', face: 1 }); }
   C.raw(`<path d="M600,700q40,-20 80,0M620,720q30,-14 60,0" stroke="#d8e0dc" stroke-width="2" fill="none" opacity="0.5"/>`);
   C.safe('hand', 880, 640);
   return C.svg();

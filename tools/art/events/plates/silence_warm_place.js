@@ -37,10 +37,10 @@ module.exports = () => {
   // our own tracks: boot prints coming in from the bottom edge and stopping short; none on the far side
   for (let i = 0; i < 5; i++) { const x = 240 + i * 36 + (i % 2) * 40, y = 1080 - i * 34, s2 = 1 - i * 0.08; C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(26 * s2)}" ry="${f(12 * s2)}" fill="#7a8894" opacity="0.8" transform="rotate(-24 ${f(x)} ${f(y)})"/><ellipse cx="${f(x - 2)}" cy="${f(y - 2)}" rx="${f(18 * s2)}" ry="${f(7 * s2)}" fill="#5a6672" opacity="0.8" transform="rotate(-24 ${f(x)} ${f(y)})"/>`); }
   // warmth: a dull glow in the ground, lighting the vapour from beneath
-  C.lightPool(O[0], O[1] - 10, 360, '#d88a50', 0.32); C.glow(O[0] - 40, O[1] - 20, 220, '#c87040', 0.35);
-  T.puffs(C, O[0] - 220, O[1] - 30, 300, 90, { op: 0.18, n: 10, drift: 10, col: '#f0e8e0' });
-  T.puffs(C, O[0] + 40, O[1] - 40, 360, 110, { op: 0.2, n: 12, drift: -10, col: '#f0e8e0' });
-  T.puffs(C, O[0] + 240, O[1] - 30, 280, 80, { op: 0.18, n: 9, drift: 20, col: '#f0e8e0' });
+  C.lightPool(O[0], O[1] - 10, 380, '#d88a50', 0.45); C.lightPool(O[0], O[1] - 200, 300, '#d88a50', 0.2); C.glow(O[0] - 40, O[1] - 20, 220, '#c87040', 0.35);
+  T.puffs(C, O[0] - 220, O[1] - 30, 300, 90, { op: 0.34, n: 10, drift: 10, col: '#f0e8e0' });
+  T.puffs(C, O[0] + 40, O[1] - 40, 360, 110, { op: 0.38, n: 12, drift: -10, col: '#f0e8e0' });
+  T.puffs(C, O[0] + 240, O[1] - 30, 280, 80, { op: 0.32, n: 9, drift: 20, col: '#f0e8e0' });
   C.safe('patch', O[0], O[1]);
   return C.svg();
 };

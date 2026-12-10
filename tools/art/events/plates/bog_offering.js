@@ -60,6 +60,9 @@ module.exports = () => {
   C.cel(poly([[984, 540], [1050, 534], [1058, 640], [994, 648]]), '#5a5a58', { w: 5, shadow: poly([[1024, 520], [1080, 520], [1080, 660], [1024, 660]]) });
   // turves stacked to dry on the bank at the left
   for (const [x, y] of [[80, 470], [150, 470], [115, 438], [220, 474]]) T.boxAt(C, [[x, y - 30], [x + 60, y - 32], [x + 60, y], [x, y + 2]], [18, -12], { col: '#3a2818', top: '#4a3420', side: '#24180e', grain: false });
+  // bog cotton nodding on the bank close in front of us, white heads on thin stalks
+  for (let i = 0; i < 22; i++) { const x = 40 + C.r() * 1120, yb = 1090, h = 120 + C.r() * 160, lean = (C.r() - 0.5) * 40; if (x > 300 && x < 900 && C.r() < 0.7) continue;
+    C.raw(`<path d="M${f(x)},${yb}q${f(lean)},${f(-h * 0.6)} ${f(lean * 1.6)},${f(-h)}" stroke="#3a3a24" stroke-width="4" fill="none"/>`); C.raw(`<circle cx="${f(x + lean * 1.6)}" cy="${f(yb - h - 10)}" r="${f(12 + C.r() * 8)}" fill="#eeeee4" stroke="#6a6a5a" stroke-width="2"/>`); }
   C.safe('torc', tc[0], tc[1]);
   return C.svg();
 };

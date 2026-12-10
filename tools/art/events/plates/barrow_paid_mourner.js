@@ -42,7 +42,7 @@ module.exports = () => {
   for (const sx of [-1, 1]) C.cel(smooth([[HX + sx * 60 - 30, FL + 10], [HX + sx * 60 - 26, FL - 26], [HX + sx * 60 + 26, FL - 28], [HX + sx * 60 + 30, FL + 8]], true, 0.6), '#141010', { w: 4.5 });
   for (const x of [-140, -60, 30, 120]) C.line(`M${HX + x * 0.4},${HY + 190}Q${HX + x * 0.9},${FL - 80} ${HX + x * 1.3},${FL + 10}`, { w: 3, op: 0.6 });
   // the forearms up on the door, in dark sleeves, the hands pale and flat on the stone
-  for (const sx of [-1, 1]) { const sh = [HX + sx * 90, HY + 70], el = [HX + sx * 150, HY + 150], ha = [HX + sx * 130, HY - 30];
+  for (const sx of [-1, 1]) { const sh = [HX + sx * 90, HY + 70], el = [HX + sx * 140, HY + 60], ha = [HX + sx * 78, HY - 70];
     const u = F.limb(sh, el, 32, 28), fo = F.limb(el, ha, 28, 22); cl(u, '#262224', 14, 0.7); cl(fo, '#262224', 12, 0.7);
     const h = [[ha[0] - 22, ha[1] + 10], [ha[0] - 22, ha[1] - 40], [ha[0] - 10, ha[1] - 60], [ha[0] + 10, ha[1] - 62], [ha[0] + 22, ha[1] - 40], [ha[0] + 22, ha[1] + 10]];
     cl(h, '#b0a092', 8, 0.6, { w: 4.5, rim: undefined });

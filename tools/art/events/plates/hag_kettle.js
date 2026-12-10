@@ -3,7 +3,7 @@
 // it, the porch boards slick; the hut's door ajar and dark, the hag away; bunches of drying herbs and bones hung from
 // the eaves.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
   const C = plate('hag_kettle', { room: 'mire_hut', crop: { cx: 0.28, zoom: 1.5, cy: 0.42, dim: 0.45 }, light: '#ffb060' });
   // seen from out on the bog: the whole porch and hut raised on stilts, a little to the right
@@ -19,6 +19,12 @@ module.exports = () => {
   // the porch boards
   C.raw(`<path d="M-10,760L1210,760L1210,1090L-10,1090Z" fill="#3a2e22" stroke="${INK}" stroke-width="5"/>`);
   for (let i = 0; i < 6; i++) C.raw(`<path d="M-10,${790 + i * 52}L1210,${786 + i * 54}" stroke="#1a120a" stroke-width="3"/>`);
+  // her chair by the door, empty, a shawl left over its back: she is away
+  { const X = 860, Y = 760; for (const [a, b] of [[[X, Y], [X + 6, Y - 120]], [[X + 120, Y], [X + 114, Y - 120]], [[X + 20, Y - 110], [X + 30, Y - 330]], [[X + 120, Y - 110], [X + 128, Y - 330]]]) C.raw(`<path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="#4a3a28" stroke-width="8"/>`);
+    C.cel(poly([[X - 10, Y - 120], [X + 130, Y - 120], [X + 140, Y - 100], [X - 20, Y - 100]]), '#5a4630', { w: 5 });
+    for (const y of [Y - 300, Y - 240, Y - 180]) C.raw(`<path d="M${X + 26},${y}L${X + 126},${y}" stroke="${INK}" stroke-width="10"/><path d="M${X + 26},${y}L${X + 126},${y}" stroke="#4a3a28" stroke-width="5"/>`);
+    C.raw(`<path d="M${X - 30},${Y + 10}Q${X + 60},${Y + 40} ${X + 150},${Y + 10}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${X - 30},${Y + 10}Q${X + 60},${Y + 40} ${X + 150},${Y + 10}" stroke="#4a3a28" stroke-width="6" fill="none"/>`);
+    const sh = [[X + 20, Y - 340], [X + 140, Y - 336], [X + 150, Y - 230], [X + 120, Y - 160], [X + 90, Y - 210], [X + 60, Y - 150], [X + 30, Y - 220]]; C.cel(smooth(sh, true, 0.5), '#5a2a2a', { w: 5, shadow: F.crescent(sh, 20), hatch: 0.3 }); }
   // the fire in its ring of stones and the kettle on its trivet
   const K = [430, 760];
   T.flame(C, K[0], K[1] + 60, 110, 70, { light: '#ff9a3a' });

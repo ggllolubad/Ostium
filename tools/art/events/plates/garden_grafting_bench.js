@@ -35,6 +35,7 @@ module.exports = () => {
   const leaf = (p, a, s) => C.raw(`<path d="M${f(p[0])},${f(p[1])}q${f(Math.cos(a) * 30 * s - Math.sin(a) * 14 * s)},${f(Math.sin(a) * 30 * s + Math.cos(a) * 14 * s)} ${f(Math.cos(a) * 54 * s)},${f(Math.sin(a) * 54 * s)}q${f(-Math.cos(a) * 24 * s + Math.sin(a) * 14 * s)},${f(-Math.sin(a) * 24 * s - Math.cos(a) * 14 * s)} ${f(-Math.cos(a) * 54 * s)},${f(-Math.sin(a) * 54 * s)}Z" fill="#6a7a42" stroke="${INK}" stroke-width="3"/>`);
   const bind = (p, s) => { for (let i = 0; i < 4; i++) C.raw(`<path d="M${f(p[0] - 14 * s)},${f(p[1] - 10 * s + i * 7 * s)}l${f(28 * s)},${f(4 * s)}" stroke="${INK}" stroke-width="${f(6 * s)}"/><path d="M${f(p[0] - 14 * s)},${f(p[1] - 10 * s + i * 7 * s)}l${f(28 * s)},${f(4 * s)}" stroke="#c8b488" stroke-width="${f(3 * s)}"/>`); };
   const skin = '#c8a490';
+  C.raw('<g transform="translate(820 760) scale(1.35) translate(-920 -720)">');
   // 1: a finger, growing out of the cut where a branch should be
   pot(760, 700, 0.9); stem([[760, 590], [756, 460], [770, 330], [760, 230]], 14); leaf([764, 300], -2.4, 0.8); leaf([762, 250], -0.6, 0.7);
   bind([757, 440], 1); { const a = [760, 434], b = [850, 380]; cel(F.limb(a, b, 16, 13, { bulge: 0.05 }), skin, 6, 0.7); C.raw(`<path d="M${b[0] - 6},${b[1] - 12}l16,-4l6,14l-14,6Z" fill="#e8d8c8" stroke="${INK}" stroke-width="3"/>`); C.line(`M${800},${404}q4,8 10,2`, { w: 2.5 }); }
@@ -44,6 +45,7 @@ module.exports = () => {
   // 3: a hank of long dark hair, hanging from the graft
   pot(1090, 740, 0.95); stem([[1090, 626], [1086, 500], [1100, 380], [1092, 270]], 14); leaf([1094, 330], -2.3, 0.75); leaf([1096, 290], -0.7, 0.75);
   bind([1088, 480], 1); for (let i = 0; i < 10; i++) C.raw(`<path d="M${1088 + (i - 5) * 3},${484}q${f(10 + (i - 5) * 4)},60 ${f(-4 + (i - 5) * 6)},${f(150 + (i % 3) * 20)}" stroke="#2a1a10" stroke-width="5" fill="none" stroke-linecap="round"/>`);
-  C.safe('ear', 970, 440); C.safe('finger', 850, 380);
+  C.raw('</g>');
+  C.safe('ear', 970, 300);
   return C.svg();
 };

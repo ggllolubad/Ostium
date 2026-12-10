@@ -27,7 +27,7 @@ module.exports = () => {
   // the ice the ship is locked in
   C.raw(`<path d="M-10,930Q600,900 1210,940L1210,1090L-10,1090Z" fill="#b8c8d0" stroke="${INK}" stroke-width="5"/>`);
   for (let i = 0; i < 7; i++) C.raw(`<path d="M${f(C.r() * 1200)},${f(960 + C.r() * 110)}l${f(60 + C.r() * 120)},${f((C.r() - 0.5) * 30)}" stroke="#7a8c96" stroke-width="2.5"/>`);
-  C.raw('<g transform="translate(-150,-110) scale(1.22)">');
+  C.raw('<g transform="translate(-300,-230) scale(1.48)">');
   // her: leaning out from the stem under the bowsprit, oak, the hair flowing back into a scroll on the stem
   const oak = '#8a6440';
   // the hair: carved locks streaming back from the brow and down over the stem

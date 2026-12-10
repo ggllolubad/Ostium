@@ -26,7 +26,7 @@ module.exports = () => {
   C.raw(`<path d="M612,-10L606,560" stroke="${INK}" stroke-width="10"/><path d="M612,-10L606,560" stroke="#9a8a6a" stroke-width="5"/>`);
   // the climber in furs, hanging limp from the rope at his chest: head dropped, arms and legs hanging, toes down
   const J = { face: 1, k: 1, head: [680, 500], neck: [622, 476], pelvis: [596, 700], sh: [[568, 484], [626, 486]], el: [[548, 600], [640, 610]], ha: [[556, 712], [650, 714]], hip: [[574, 700], [620, 700]], kn: [[582, 842], [640, 836]], ft: [[576, 962], [654, 952]] };
-  F.fig(C, J, { top: '#6a5238', legs: '#4a3a2a', robe: { hem: 0.3, col: '#7a6244' }, hood: { col: '#8a6e48', turn: 1 }, hands: ['limp', 'limp'], toes: 'down', rimCol: '#ff9a4a', light: [0, 1], belt: '#7a2a1a' });
+  F.fig(C, J, { top: '#6a5238', legs: '#4a3a2a', robe: { hem: 0.3, col: '#7a6244' }, cloak: { col: '#7a6244', len: 0.4, ragged: 14 }, hood: { col: '#8a6e48', turn: 1 }, hands: ['limp', 'limp'], toes: 'down', rimCol: '#ff9a4a', light: [0, 1], belt: '#7a2a1a' });
   C.raw(`<path d="M574,560L640,566" stroke="${INK}" stroke-width="9"/><path d="M574,560L640,566" stroke="#7a2a1a" stroke-width="5"/>`);
   C.safe('climber', 612, 900);
   // the warm haze rising

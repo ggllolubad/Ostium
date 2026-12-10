@@ -14,8 +14,8 @@ module.exports = () => {
     C.cel(smooth(st, true, 0.5), '#6a6c70', { w: 3.5, shadow: F.crescent(st, w * 0.4), hatch: 0.2 }); C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w * 1.6}" ry="${w * 0.3}" fill="#d8dce0"/>`); }
   // the stone: tall, leaning a little, rounded by weather, its foot buried
   const S = [420, 960];
-  const st = [[S[0] - 190, S[1]], [S[0] - 210, S[1] - 300], [S[0] - 180, S[1] - 600], [S[0] - 110, S[1] - 760], [S[0] - 10, S[1] - 800], [S[0] + 90, S[1] - 760], [S[0] + 150, S[1] - 560], [S[0] + 180, S[1] - 260], [S[0] + 200, S[1]]];
-  C.cel(smooth(st, true, 0.6), '#7a7a74', { w: 7, shadow: F.crescent(st, 110), hatch: 0.3, rim: [-5, -4], rimW: 8 });
+  const st = [[S[0] - 190, S[1]], [S[0] - 232, S[1] - 210], [S[0] - 196, S[1] - 430], [S[0] - 172, S[1] - 640], [S[0] - 96, S[1] - 790], [S[0] - 20, S[1] - 826], [S[0] + 44, S[1] - 784], [S[0] + 112, S[1] - 660], [S[0] + 128, S[1] - 480], [S[0] + 176, S[1] - 300], [S[0] + 204, S[1]]];
+  C.cel(smooth(st, true, 0.4), '#7a7a74', { w: 7, shadow: F.crescent(st, 110), hatch: 0.3, rim: [-5, -4], rimW: 8 });
   // weathering: pits, a few long cracks, lichen in grey-green and rust
   for (let i = 0; i < 26; i++) C.raw(`<ellipse cx="${f(S[0] - 160 + C.r() * 320)}" cy="${f(S[1] - 760 + C.r() * 720)}" rx="${f(3 + C.r() * 6)}" ry="${f(2 + C.r() * 4)}" fill="#3a3a36" opacity="0.6"/>`);
   for (const [x, y, r, c] of [[S[0] - 120, S[1] - 640, 40, '#8a9a6a'], [S[0] + 90, S[1] - 300, 50, '#9a7a4a'], [S[0] - 140, S[1] - 200, 46, '#8a9a6a'], [S[0] + 40, S[1] - 720, 30, '#9a7a4a']]) {
@@ -36,7 +36,7 @@ module.exports = () => {
   C.raw(`<path d="${smooth(outer, false, 0.7)}" fill="none" stroke="#c8c8c0" stroke-width="5" opacity="0.7" transform="translate(-4 -4)"/>`);
   // snow drifted up round the stone's foot and lying on its shoulders
   C.raw(`<path d="M${S[0] - 300},${S[1] + 20}Q${S[0] - 200},${S[1] - 70} ${S[0] - 90},${S[1] - 40}Q${S[0]},${S[1] - 80} ${S[0] + 120},${S[1] - 50}Q${S[0] + 260},${S[1] - 40} ${S[0] + 340},${S[1] + 20}Z" fill="#dce0e4" stroke="${INK}" stroke-width="4"/>`);
-  C.raw(`<path d="M${S[0] - 110},${S[1] - 756}Q${S[0] - 40},${S[1] - 800} ${S[0] + 70},${S[1] - 770}Q${S[0]},${S[1] - 750} ${S[0] - 110},${S[1] - 740}Z" fill="#eef2f4" stroke="${INK}" stroke-width="3"/>`);
+  C.raw(`<path d="M${S[0] - 96},${S[1] - 786}Q${S[0] - 30},${S[1] - 830} ${S[0] + 44},${S[1] - 780}Q${S[0] - 10},${S[1] - 770} ${S[0] - 96},${S[1] - 770}Z" fill="#eef2f4" stroke="${INK}" stroke-width="3"/>`);
   C.shadowAt(S[0] + 160, S[1] - 10, 260, 30, 0.4);
   // the snow that was falling, stopped in the air: flakes hanging in place, no streaks, each with its own faint shadow
   // on the ground far below

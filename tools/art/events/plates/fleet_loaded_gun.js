@@ -43,7 +43,7 @@ module.exports = () => {
   const J = F.pose('bend', [170, 900], 640, { mod: { head: [-20, 10], ha: [-40, 10], el: [-20, 0] } });
   const L1 = [V[0] - 8, V[1] - 26], L0 = [J.ha[0][0] - 120, J.ha[0][1] + 110];
   C.raw(`<path d="M${f(L0[0])},${f(L0[1])}L${L1[0]},${L1[1]}" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M${f(L0[0])},${f(L0[1])}L${L1[0]},${L1[1]}" stroke="#7a6a58" stroke-width="10" stroke-linecap="round"/>`);
-  F.fig(C, J, { top: frost, legs: '#8a96a0', robe: { hem: 0.45 }, hood: false, hat: 'brim', hatCol: '#5a5450', hair: '#c8d0d6', skin: '#d0dae0', hands: ['grip', 'grip'], rimCol: '#ffffff' });
+  F.fig(C, J, { top: frost, legs: '#8a96a0', robe: { hem: 0.45 }, cloak: { col: '#a8b4bc', len: 0.9 }, hood: false, hat: 'brim', hatCol: '#5a5450', hair: '#c8d0d6', skin: '#d0dae0', hands: ['grip', 'grip'], rimCol: '#ffffff' });
   for (let i = 0; i < 6; i++) { const p = [J.pelvis[0] - 60 + i * 26, J.pelvis[1] + 130 + (i % 2) * 8]; C.raw(`<path d="M${f(p[0] - 4)},${f(p[1])}L${f(p[0])},${f(p[1] + 18 + (i % 2) * 12)}L${f(p[0] + 4)},${f(p[1])}Z" fill="#eef6fa" stroke="${INK}" stroke-width="2"/>`); }
   // the match: a coil of slow-match at the staff's head, its end a live red coal, smoke curling off it
   C.raw(`<path d="M${L1[0] - 16},${L1[1] - 10}q20,-10 26,8q-4,14 -14,20" stroke="#3a2e22" stroke-width="8" fill="none"/>`);

@@ -25,9 +25,12 @@ module.exports = () => {
   // eels: a tapered body along a curve, dark and wet, a fin along the back, a pale throat; nosing out of or back into
   // the water, each break ringed with ripples
   const eel = (cl, w, { jaw = false, prof } = {}) => {
-    const n = cl.length, L = [], R = [];
+    const n = cl.length, L = [], R = [], FN = [];
     for (let i = 0; i < n; i++) { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(n - 1, i + 1)], u = F.limb ? [b[0] - a[0], b[1] - a[1]] : 0, l = Math.hypot(u[0], u[1]) || 1, v = [-u[1] / l, u[0] / l], t = i / (n - 1), ww = w * (prof === 'arch' ? 0.85 + Math.sin(t * Math.PI) * 0.15 : t < 0.15 ? 0.7 + t * 2 : 1 - (t - 0.15) * 0.95);
-      L.push([cl[i][0] + v[0] * ww, cl[i][1] + v[1] * ww]); R.push([cl[i][0] - v[0] * ww, cl[i][1] - v[1] * ww]); }
+      L.push([cl[i][0] + v[0] * ww, cl[i][1] + v[1] * ww]); R.push([cl[i][0] - v[0] * ww, cl[i][1] - v[1] * ww]); FN.push([cl[i][0] + v[0] * ww * (1.7 + 0.25 * Math.sin(i * 2.3)), cl[i][1] + v[1] * ww * (1.7 + 0.25 * Math.sin(i * 2.3))]); }
+    // the long fin along the back, thin and dark, its edge rippling
+    const fin = FN.slice(1, -1).concat(L.slice(1, -1).reverse()); C.raw(`<path d="${smooth(fin, true, 0.6)}" fill="#2e3a24" opacity="0.85" stroke="${INK}" stroke-width="2.5"/>`);
+    for (let i = 1; i < n - 1; i++) C.raw(`<path d="M${f(L[i][0])},${f(L[i][1])}L${f(FN[i][0])},${f(FN[i][1])}" stroke="#101608" stroke-width="1.6" opacity="0.7"/>`);
     const out = L.concat(R.reverse());
     C.cel(smooth(out, true, 0.7), '#1c2416', { w: 5, shadow: F.crescent(out, w * 0.5), hatch: 0.2, rim: [-4, -4], rimW: 5 });
     C.line(smooth(L.slice(1), false, 0.7), { w: 4, col: '#9ab0a0', op: 0.7 });
@@ -39,12 +42,13 @@ module.exports = () => {
       for (let k = 0; k < 4; k++) { const p = [h[0] + u[0] * w * (0.5 + k * 0.28) + v[0] * w * 0.5, h[1] + u[1] * w * (0.5 + k * 0.28) + v[1] * w * 0.5]; C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(-v[0] * 9)},${f(-v[1] * 9)}" stroke="#e8e0cc" stroke-width="3"/>`); } }
   };
   const ring = (x, y, r) => { for (const k of [1, 1.6]) C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(r * k)}" ry="${f(r * k * 0.3)}" fill="none" stroke="#7a9a92" stroke-width="2.5" opacity="${0.8 / k}"/>`); };
-  const arc = (x0, x1, y, h, w) => { const cl = []; for (let i = 0; i <= 10; i++) { const t = i / 10; cl.push([x0 + (x1 - x0) * t, y - Math.sin(t * Math.PI) * h]); } eel(cl, w, { prof: 'arch' }); ring(x0, y, w * 1.4); ring(x1, y, w); };
-  // the far ones small, the near ones large
-  arc(600, 680, 600, 30, 9); arc(700, 790, 620, 40, 10); arc(520, 640, 680, 50, 13); arc(720, 870, 700, 60, 14);
-  arc(380, 560, 800, 70, 20); arc(820, 1020, 790, 80, 22); arc(620, 760, 860, 60, 18);
-  arc(60, 330, 960, 110, 30); arc(900, 1180, 1000, 90, 32);
-  for (let i = 0; i < 16; i++) { const y = 620 + C.r() * 420, half = 120 + (y - 530) * 0.9, x0 = 690 - half + C.r() * half * 1.6, sc = (y - 500) / 560; arc(x0, x0 + 60 + sc * 160, y, 20 + sc * 70, 6 + sc * 22); }
+  // eels writhing on the surface: long bodies in S-curves, head first, tapering to the tail, a ring where each breaks
+  // the water; the far ones small, the near ones large, knotted over each other
+  const eelS = (x, y, len, ang, w, ph) => { const cl = [], a = ang * Math.PI / 180, u = [Math.cos(a), Math.sin(a) * 0.45], v = [-u[1], u[0]];
+    for (let i = 0; i <= 14; i++) { const t = i / 14, s = Math.sin(t * Math.PI * 2.2 + ph) * len * 0.12 * (0.4 + t); cl.push([x + u[0] * len * t + v[0] * s, y + u[1] * len * t + v[1] * s * 0.5]); }
+    eel(cl, w); const h = cl[0]; C.raw(`<path d="M${f(h[0] - w * 0.3)},${f(h[1] - w * 0.1)}l${f(-u[0] * w * 0.9)},${f(-u[1] * w * 0.9 - w * 0.15)}" stroke="#5a1a14" stroke-width="3"/>`); ring(cl[14][0], cl[14][1], w * 1.2); };
+  for (let i = 0; i < 30; i++) { const y = 600 + Math.pow(i / 30, 1.1) * 460 + (C.r() - 0.5) * 30, sc = (y - 520) / 560, half = 130 + (y - 530) * 0.95, x = 690 - half + C.r() * half * 1.5;
+    eelS(x, y, 120 + sc * 380, (C.r() - 0.5) * 300, 5 + sc * 24, C.r() * 6); }
   // the one rearing at us out of the middle, jaw open
   const cl = []; for (let i = 0; i <= 14; i++) { const t = i / 14; cl.push([560 + Math.sin(t * 5) * 50 * (1 - t) + t * 40, 560 + t * 440]); }
   eel(cl, 36, { jaw: true }); ring(600, 1000, 80);

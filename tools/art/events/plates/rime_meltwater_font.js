@@ -30,7 +30,7 @@ module.exports = () => {
   C.raw('</g>');
   blocks(0, Math.PI, 11);
   // icicles hanging from the right half of the front lip in clumps, long and short together
-  for (let i = 0; i < 16; i++) { const t = 0.04 + Math.pow(i / 16, 0.9) * 0.5 + (C.r() - 0.5) * 0.02, x = c[0] + Math.cos(t * Math.PI) * rx * 1.06, y = c[1] + Math.sin(t * Math.PI) * ry * 1.06 + 34, l = (i % 4 === 0 ? 110 : 20) + C.r() * 60, w = 5 + C.r() * 8;
+  for (let i = 0; i < 9; i++) { const t = 0.05 + Math.pow(i / 9, 0.8) * 0.48 + (C.r() - 0.5) * 0.03, x = c[0] + Math.cos(t * Math.PI) * rx * 1.06, y = c[1] + Math.sin(t * Math.PI) * ry * 1.06 + 34, l = [150, 60, 90, 30, 130, 50, 70, 110, 40][i], w = 8 + C.r() * 8;
     C.raw(`<path d="M${f(x - w)},${f(y)}Q${f(x - w * 0.3)},${f(y + l * 0.5)} ${f(x + (C.r() - 0.5) * 6)},${f(y + l)}Q${f(x + w * 0.3)},${f(y + l * 0.5)} ${f(x + w)},${f(y)}Z" fill="#d8ecf4" stroke="${INK}" stroke-width="3"/><path d="M${f(x - w * 0.4)},${f(y + 4)}L${f(x - w * 0.1)},${f(y + l * 0.6)}" stroke="#ffffff" stroke-width="2" opacity="0.8"/>`); }
   // the near floor: ridged, cracked, a blue shadow pooling toward us
   const ng = 'nf' + C.id_(); C.def(`<linearGradient id="${ng}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4a5e" stop-opacity="0"/><stop offset="1" stop-color="#2a4a5e" stop-opacity="0.55"/></linearGradient>`);

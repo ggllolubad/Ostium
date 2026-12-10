@@ -25,7 +25,7 @@ module.exports = () => {
   bone([150, 960], [270, 940]); bone([560, 975], [690, 950], 12); bone([210, 985], [250, 945], 10);
   // the man: sitting against the recess's back wall, knees up, gaunt, the near arm out toward us
   const J = F.pose('slump', [230, 950], 800, { mod: { kn: [-170, -200], ft: [-260, -40], head: [50, -30], el1: [120, 90], ha1: [330, -30], el0: [-90, -10], ha0: [-170, 30] } });
-  F.fig(C, J, { top: '#5a4c3a', robe: { hem: 0.45, ragged: 30 }, gaunt: 0.85, hands: ['grip', 'beg'], skin: '#b8a68c', bareFeet: true });
+  F.fig(C, J, { top: '#5a4c3a', robe: { hem: 0.45, ragged: 30 }, cloak: { col: '#4a3e30', len: 0.9, ragged: 30 }, gaunt: 0.85, hands: ['grip', 'beg'], skin: '#b8a68c', bareFeet: true });
   // the sharpened bone in the hand he keeps behind him, its point catching the light
   C.raw(`<path d="M${f(J.ha[0][0] - 20)},${f(J.ha[0][1] + 10)}L${f(J.ha[0][0] - 120)},${f(J.ha[0][1] + 60)}" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M${f(J.ha[0][0] - 20)},${f(J.ha[0][1] + 10)}L${f(J.ha[0][0] - 120)},${f(J.ha[0][1] + 60)}" stroke="#ddd2b4" stroke-width="9" stroke-linecap="round"/>`);
   // the empty bowl he has set out, licked clean

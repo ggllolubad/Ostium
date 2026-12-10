@@ -43,7 +43,7 @@ const dark = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (
 // ---------- preset skeletons (local units: standing height 1000, feet on y 0, facing +x) ----------
 const P = {
   // upright, weight on the back foot, arms hanging
-  stand: { head: [8, -918], neck: [0, -846], pelvis: [0, -500], sh: [[-44, -822], [48, -818]], el: [[-62, -650], [66, -644]], ha: [[-56, -486], [70, -478]], hip: [[-36, -508], [40, -500]], kn: [[-34, -262], [50, -258]], ft: [[-40, -24], [64, -20]] },
+  stand: { head: [8, -918], neck: [0, -846], pelvis: [0, -500], sh: [[-44, -822], [48, -818]], el: [[-62, -650], [66, -644]], ha: [[-50, -486], [96, -488]], hip: [[-36, -508], [40, -500]], kn: [[-34, -262], [50, -258]], ft: [[-40, -24], [64, -20]] },
   // bent at the hips over something in front (a table, a basin), both hands reaching down to it
   bend: { head: [250, -760], neck: [190, -730], pelvis: [0, -520], sh: [[150, -740], [200, -716]], el: [[220, -600], [270, -590]], ha: [[300, -500], [350, -490]], hip: [[-30, -520], [30, -512]], kn: [[-10, -270], [60, -268]], ft: [[-40, -24], [40, -20]] },
   // kneeling upright, shins on the ground behind
@@ -84,15 +84,15 @@ function hand(C, p, dir, s, { mode = 'open', skin = '#a89482', face = 1, line = 
   C.cel(out[0], skin, { w: line, shadow: crescent(mode === 'grip' ? [at(-0.1, -0.24), at(0.3, -0.34), at(0.62, -0.2), at(0.64, 0.18), at(0.3, 0.3), at(-0.1, 0.22)] : palm, s * 0.14), hatch: 0.1 });
   const fing = (b, d, w) => { const e = add(b, d); C.raw(`<path d="M${f(b[0])},${f(b[1])}L${f(e[0])},${f(e[1])}" stroke="${INK}" stroke-width="${f(w + line)}" stroke-linecap="round"/><path d="M${f(b[0])},${f(b[1])}L${f(e[0])},${f(e[1])}" stroke="${skin}" stroke-width="${f(w)}" stroke-linecap="round"/>`); };
   const w = s * 0.13;
-  if (mode === 'open' || mode === 'claw' || mode === 'limp') {
-    const spread = mode === 'open' ? 0.16 : mode === 'claw' ? 0.1 : 0.04, L = mode === 'limp' ? 0.42 : 0.48;
-    for (let i = 0; i < 4; i++) { const b = at(0.48, -0.2 + i * 0.13), dd = norm(add(u, mul(v, (i - 1.5) * spread))), l = L - Math.abs(i - 1.2) * 0.06;
-      if (mode === 'claw') { const m = add(b, mul(dd, s * l * 0.55)); fing(b, mul(dd, s * l * 0.55), w); fing(m, mul(norm(add(dd, mul(v, -0.9))), s * l * 0.4), w * 0.9); }
-      else fing(b, mul(dd, s * l), w); }
-    fing(at(0.1, 0.24), mul(norm(add(mul(u, 0.7), mul(v, 0.7))), s * 0.32), w * 1.1);
-  } else if (mode === 'beg') {
-    for (let i = 0; i < 4; i++) { const b = at(0.5, -0.2 + i * 0.13); fing(b, mul(norm(add(u, mul(v, 0.9))), s * 0.22), w); }
-    fing(at(0.1, -0.26), mul(norm(add(u, mul(v, -0.6))), s * 0.28), w * 1.1);
+  if (mode !== 'grip') {
+    // each finger in two joints, curling by the mode: open a little, limp more, claw and beg (palm up, cupped) most;
+    // the segments taper, so a hand does not read as a bunch of sausages
+    const curl = { open: 0.12, limp: 0.45, claw: 1.0, beg: 1.25 }[mode] ?? 0.3, spread = mode === 'open' ? 0.16 : 0.06;
+    const rot = (d, a) => [d[0] * Math.cos(a) - d[1] * Math.sin(a), d[0] * Math.sin(a) + d[1] * Math.cos(a)];
+    for (let i = 0; i < 4; i++) { const b0 = at(0.5, -0.2 + i * 0.13), d0 = norm(add(u, mul(v, (i - 1.5) * spread))), l = 1 - Math.abs(i - 1.2) * 0.12, sgn = face;
+      const d1 = rot(d0, curl * 0.5 * sgn), b1 = add(b0, mul(d1, s * 0.24 * l)), d2 = rot(d0, curl * 1.2 * sgn), b2 = add(b1, mul(d2, s * 0.2 * l));
+      fing(b0, sub(b1, b0), w); fing(b1, sub(b2, b1), w * 0.8); }
+    const th = norm(add(mul(u, 0.7), mul(v, 0.7))); fing(at(0.1, 0.24), mul(th, s * 0.2), w * 1.1); fing(add(at(0.1, 0.24), mul(th, s * 0.2)), mul(rot(th, -0.5 * face), s * 0.14), w * 0.9);
   } else {
     C.line(`M${f(at(0.36, -0.3)[0])},${f(at(0.36, -0.3)[1])}L${f(at(0.4, 0.2)[0])},${f(at(0.4, 0.2)[1])}`, { w: 2.4, op: 0.7 });
     fing(at(0.2, -0.3), mul(u, s * 0.22), w * 1.1);
@@ -175,6 +175,17 @@ function fig(C, J, o = {}) {
         fold(a, b2, mul(v, 0.04 * U * (i % 2 ? 1 : -1))); } } });
     body.push({ pts: torso, col: top, k: U * 0.22, t: 0.65 });
   }
+  // a cloak or long coat over the shoulders, hanging down the back and open at the front: it hides the joints of the
+  // back and gives the figure one cloth silhouette instead of a jointed one
+  if (o.cloak) {
+    const cl = o.cloak, bk = mul(v, -face), fr = mul(v, face), up = sp, gy = Math.max(J.ft[0][1], J.ft[1][1]) + 6;
+    const hemY = Math.min(gy, J.pelvis[1] + (cl.len ?? 0.9) * U), P = (b, a, w, u = 0) => add(add(lerp(J.neck, J.pelvis, a), mul(b, w * U)), mul(up, u * U));
+    const hb = [J.pelvis[0] + bk[0] * 0.62 * U, hemY], hf = [J.pelvis[0] + fr[0] * (cl.open ? 0.15 : 0.45) * U, hemY];
+    const pts = [P(bk, -0.05, 0.08, 0.06), P(bk, 0.08, 0.42, 0.02), P(bk, 0.4, 0.46), P(bk, 0.8, 0.5), hb, lerp(hb, hf, 0.5), hf, P(fr, 0.75, cl.open ? 0.05 : 0.2), P(fr, 0.35, 0.1), add(J.sh[1], add(mul(fr, 0.12 * U), mul(up, 0.06 * U)))];
+    let cp = pts; if (cl.ragged) { cp = []; for (let i = 0; i < pts.length; i++) { cp.push(pts[i]); if (i === 4 || i === 5) { const m = lerp(pts[i], pts[i + 1], 0.5); cp.push(add(m, [0, -cl.ragged * (0.5 + C.r())])); } } }
+    body.push({ pts: cp, col: cl.col || dark(top, 0.85), k: U * 0.24, t: 0.55, hatch: 0.3, after: () => {
+      for (let i = 0; i < 4; i++) { const a = P(bk, 0.15 + i * 0.05, 0.1 + i * 0.1), b = lerp(hb, hf, 0.78 - i * 0.22); fold(a, lerp(a, b, 0.92), mul(bk, 0.03 * U)); } } });
+  }
   // the head
   const hr = 0.24 * U, hd = J.head, hu = norm(sub(hd, J.neck)), hv = mul(perp(hu), face);
   const H = (a, b) => add(add(hd, mul(hu, a * hr)), mul(hv, b * hr));
@@ -195,8 +206,15 @@ function fig(C, J, o = {}) {
     // the face, turned toward the face side, in shadow (eyes belong only to the void): a dark profile with the jaw lit
     const shadeFace = () => { const op = [H(0.75, 0.25), H(0.45, 1.02), H(-0.2, 1.08), H(-0.75, 0.7), H(-0.6, 0.25), H(0.1, 0.15)]; C.fill(smooth(op, true, 0.8), '#0c0807', 0.88); C.fill(smooth([H(-0.72, 0.68), H(-0.5, 0.95), H(-0.3, 0.6)], true, 0.8), skin, 0.6); };
     headAfter = o.faceLit ? null : shadeFace;
-    if (o.hat === 'brim') headAfter = () => { if (!o.faceLit) shadeFace(); const b = [H(0.35, -1.9), H(0.6, 0), H(0.35, 1.9), H(0.15, 1.8), H(0.4, 0), H(0.15, -1.8)]; C.cel(smooth(b, true, 0.5), o.hatCol || '#1e1a16', { w: 5 });
-      const c = [H(0.4, -0.85), H(1.5, -0.7), H(1.6, 0.6), H(0.4, 0.85)]; C.cel(smooth(c, true, 0.5), o.hatCol || '#1e1a16', { w: 5, shadow: crescent(c, hr * 0.3, L) }); };
+    if (o.hat) headAfter = () => { if (!o.faceLit) shadeFace();
+      // a hat seen a little from above: the brim an ellipse round the head, its ends drooping, the crown rising out
+      // of it, a band round the crown's foot; 'wide' is the physician's broad hat
+      const bw = o.hat === 'wide' ? 2.5 : 1.9, hc = o.hatCol || '#1e1a16', U2 = hu;
+      const brim = [H(0.25, -bw), H(0.5, -bw * 0.6), H(0.62, 0), H(0.5, bw * 0.6), H(0.25, bw), H(0.12, bw * 0.95), H(0.3, bw * 0.5), H(0.32, 0), H(0.3, -bw * 0.5), H(0.12, -bw * 0.95)];
+      C.cel(smooth(brim, true, 0.6), hc, { w: 5, shadow: crescent(brim, hr * 0.2, L), hatch: 0.2, rim, rimCol, rimW: 5 });
+      const crown = [H(0.45, -0.9), H(1.2, -0.85), H(1.6, -0.4), H(1.65, 0.3), H(1.3, 0.8), H(0.45, 0.9)];
+      C.cel(smooth(crown, true, 0.6), hc, { w: 5, shadow: crescent(crown, hr * 0.35, L), hatch: 0.2, rim, rimCol, rimW: 5 });
+      C.line(smooth([H(0.62, -0.9), H(0.7, 0), H(0.62, 0.9)], false), { w: 7, col: '#0c0a08', op: 0.8 }); };
   }
   group(body);
   if (o.belt) { const a = waist(0), b = waist(1); C.line(`M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}`, { w: 8, col: o.belt }); }

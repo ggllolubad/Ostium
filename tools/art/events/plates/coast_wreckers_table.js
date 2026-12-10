@@ -29,9 +29,9 @@ module.exports = () => {
   C.cel(smooth([[M[0] - 120, M[1] - 30], [M[0], M[1] - 60], [M[0] + 120, M[1] - 30], [M[0] + 110, M[1] - 10], [M[0], M[1] - 30], [M[0] - 110, M[1] - 10]], true, 0.6), oilD, { w: 5.5 });
   // the side ones, crouched at the ends of the table, turned toward us
   const J1 = F.pose('kneel', [170, 880], 560, { mod: { el1: [30, -30], ha1: [150, -40], head: [-10, 0] } });
-  F.fig(C, J1, { top: oil, legs: '#2a2620', robe: { hem: 0.5 }, hood: { col: oilD }, hands: ['limp', 'open'], rimCol: '#d8e0e4' });
+  F.fig(C, J1, { top: oil, legs: '#2a2620', robe: { hem: 0.5 }, cloak: { col: oilD, len: 0.8 }, hood: { col: oilD }, hands: ['limp', 'open'], rimCol: '#d8e0e4' });
   const J2 = F.pose('stand', [1010, 880], 640, { face: -1, mod: { el1: [0, 10], ha1: [30, 30], head: [-6, 0] } });
-  F.fig(C, J2, { top: '#5a5430', legs: '#2a2620', robe: { hem: 0.55 }, hood: { col: '#3a3620' }, hands: ['grip', 'grip'], rimCol: '#d8e0e4', belt: '#1a1612' });
+  F.fig(C, J2, { top: '#5a5430', legs: '#2a2620', robe: { hem: 0.55 }, cloak: { col: '#4a4428', len: 0.9, open: true }, hood: { col: '#3a3620' }, hands: ['grip', 'grip'], rimCol: '#d8e0e4', belt: '#1a1612' });
   // his knife, half drawn at his hip, hand on the hilt
   C.raw(`<path d="M${f(J2.ha[1][0])},${f(J2.ha[1][1])}L${f(J2.ha[1][0] + 10)},${f(J2.ha[1][1] + 70)}" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${f(J2.ha[1][0])},${f(J2.ha[1][1])}L${f(J2.ha[1][0] + 10)},${f(J2.ha[1][1] + 70)}" stroke="#c8ccc8" stroke-width="7" stroke-linecap="round"/>`);
   // the table: a ship's hatch cover on two barrels, seen from our side, its planks and iron straps

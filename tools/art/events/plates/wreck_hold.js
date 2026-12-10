@@ -18,7 +18,11 @@ module.exports = () => {
     for (const xx of [x + 14, x + w - 14]) C.raw(`<path d="M${xx},${y}L${xx},${y + h}" stroke="${INK}" stroke-width="14"/><path d="M${xx},${y}L${xx},${y + h}" stroke="#3a3836" stroke-width="7"/>`);
     C.raw(`<path d="M${x},${y + h - 30}L${x + w},${y + h - 30}L${x + w},${y + h}L${x},${y + h}Z" fill="#0e1416" opacity="0.5"/>`); };
   crate(60, 640, 300, 230); crate(120, 450, 230, 190); crate(380, 700, 200, 150); crate(900, 660, 220, 170);
-  for (const [x, y, k] of [[760, 790, 1.2], [1080, 820, 1]]) { const b = [[x - 90 * k, y + 80 * k], [x - 110 * k, y - 10 * k], [x - 70 * k, y - 70 * k], [x + 70 * k, y - 76 * k], [x + 110 * k, y - 10 * k], [x + 90 * k, y + 80 * k]]; C.cel(smooth(b, true, 0.6), '#7a6a4a', { w: 5, shadow: F.crescent(b, 40 * k), rim: [-3, -3] }); for (const dx of [-40, 30]) C.line(`M${x + dx * k},${y - 70 * k}Q${x + dx * k + 10},${y} ${x + dx * k},${y + 80 * k}`, { w: 7, col: '#3a2a18' }); C.line(`M${x - 60 * k},${y - 60 * k}l${20 * k},${10 * k}l${-6 * k},${14 * k}`, { w: 3, op: 0.6 }); }
+  // casks lashed among the crates, staves and iron hoops, one stove in and leaking dark
+  for (const [x, y, r] of [[760, 790, 90], [1060, 820, 74]]) { const b = [[x - r, y - r * 1.2], [x + r, y - r * 1.2], [x + r * 1.15, y], [x + r, y + r * 1.2], [x - r, y + r * 1.2], [x - r * 1.15, y]];
+    C.cel(smooth(b, true, 0.45), '#5a3e26', { w: 5, shadow: F.crescent(b, r * 0.6, undefined, 0.45), rim: [-3, -3] });
+    for (let i = 1; i < 5; i++) { const xx = x - r + i * r * 0.4; C.raw(`<path d="M${f(xx)},${f(y - r * 1.18)}Q${f(xx + (xx - x) * 0.15)},${y} ${f(xx)},${f(y + r * 1.18)}" stroke="#24180e" stroke-width="3" fill="none"/>`); }
+    for (const dy of [-0.8, 0.8]) C.raw(`<path d="M${f(x - r * 1.1)},${f(y + dy * r)}Q${x},${f(y + dy * r + 12)} ${f(x + r * 1.1)},${f(y + dy * r)}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${f(x - r * 1.1)},${f(y + dy * r)}Q${x},${f(y + dy * r + 12)} ${f(x + r * 1.1)},${f(y + dy * r)}" stroke="#4a4642" stroke-width="6" fill="none"/>`); }
   
   // the water slopping round everything
   C.raw(`<path d="M-10,860Q300,840 600,870T1210,850L1210,1090L-10,1090Z" fill="#0e1618" opacity="0.92"/>`);

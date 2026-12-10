@@ -30,7 +30,10 @@ module.exports = () => {
   // the officer, seated on the chest, turned to the desk: a long coat and a bicorne whose brim shades his face; frost
   // all over him; the quill raised over the book and stopped there
   const J = { face: 1, k: 1, head: [600, 340], neck: [580, 400], pelvis: [540, 690], sh: [[540, 420], [610, 420]], el: [[560, 560], [680, 520]], ha: [[640, 610], [760, 470]], hip: [[520, 690], [580, 690]], kn: [[700, 700], [740, 690]], ft: [[700, 880], [760, 870]] };
-  F.fig(C, J, { top: '#3a4652', legs: '#2a323a', robe: { hem: 0.55, col: '#34404c' }, hood: false, hat: 'brim', hatCol: '#1e2228', hair: '#4a5058', hands: ['grip', 'grip'], skin: '#b8c4cc', rimCol: '#e8f0f4', belt: '#1a1e22' });
+  F.fig(C, J, { top: '#3a4652', legs: '#2a323a', robe: { hem: 0.55, col: '#34404c' }, cloak: { col: '#2a3440', len: 0.75 }, hood: false, hat: 'brim', hatCol: '#1e2228', hair: '#4a5058', hands: ['grip', 'grip'], skin: '#b8c4cc', rimCol: '#e8f0f4', belt: '#1a1e22' });
+  // the frozen fringe of an epaulette on his near shoulder, buttons down the coat front
+  { const e = J.sh[1]; C.raw(`<ellipse cx="${e[0] + 6}" cy="${e[1] - 6}" rx="34" ry="12" fill="#a8a490" stroke="${INK}" stroke-width="4"/>`); for (let i = 0; i < 7; i++) C.raw(`<path d="M${e[0] - 22 + i * 8},${e[1] + 2}l-2,22" stroke="#d8d8cc" stroke-width="3.5"/>`);
+    for (let i = 0; i < 4; i++) C.raw(`<circle cx="${f(J.neck[0] + 30 + i * -4)}" cy="${f(J.neck[1] + 60 + i * 50)}" r="6" fill="#a8a490" stroke="${INK}" stroke-width="2.5"/>`); }
   const Q = [J.ha[1][0] + 10, J.ha[1][1] - 6];
   C.raw(`<path d="M${Q[0]},${Q[1] + 20}L${Q[0] + 70},${Q[1] - 110}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${Q[0] + 20},${Q[1] - 26}C${Q[0] + 30},${Q[1] - 80} ${Q[0] + 80},${Q[1] - 120} ${Q[0] + 90},${Q[1] - 130}C${Q[0] + 80},${Q[1] - 80} ${Q[0] + 60},${Q[1] - 40} ${Q[0] + 20},${Q[1] - 26}Z" fill="#e8e4dc" stroke="${INK}" stroke-width="3"/>`);
   for (let i = 0; i < 70; i++) C.raw(`<circle cx="${f(470 + C.r() * 260)}" cy="${f(300 + C.r() * 420)}" r="${f(1.5 + C.r() * 3)}" fill="#f0f6fa" opacity="0.6"/>`);

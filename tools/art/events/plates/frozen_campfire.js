@@ -15,7 +15,7 @@ module.exports = () => {
     C.cel(smooth([[x - 40, y + 10], [x - 30, y - 24], [x + 30, y - 26], [x + 42, y + 8], [x, y + 24]], true, 0.6), '#5a5854', { w: 5, rim: [-3, -3] }); }
   // the logs and the fire inside the ice
   for (const [a, b] of [[[F[0] - 160, F[1] + 30], [F[0] + 100, F[1] - 40]], [[F[0] + 160, F[1] + 30], [F[0] - 100, F[1] - 40]]]) C.cel(require('../plate').capsule(a, b, 26, 22), '#3a2e22', { w: 5 });
-  T.flame(C, F[0], F[1] - 20, 360, 160, { light: '#ffb060' });
+  C.lightPool(F[0], F[1] - 120, 420, '#ffb060', 0.4); { const iceP = [[F[0] - 250, F[1] + 40], [F[0] - 270, F[1] - 120], [F[0] - 220, F[1] - 250], [F[0] - 200, F[1] - 360], [F[0] - 120, F[1] - 330], [F[0] - 80, F[1] - 470], [F[0] - 10, F[1] - 400], [F[0] + 40, F[1] - 500], [F[0] + 110, F[1] - 380], [F[0] + 180, F[1] - 420], [F[0] + 210, F[1] - 280], [F[0] + 270, F[1] - 170], [F[0] + 250, F[1] + 40], [F[0], F[1] + 70]]; const ci = 'ci' + C.id_(); C.def(`<clipPath id="${ci}"><path d="${poly(iceP)}"/></clipPath>`); C.raw(`<g clip-path="url(#${ci})">`); require('../../cards/rd/elem').burst(C, 'fire', [F[0], F[1] - 120], 190, [0, -1]); C.raw('</g>'); }
   // the ice: a rough block grown up round the fire, not a dome: broken facets, a jagged crown where the flames' tips
   // stood, cracks and trapped bubbles, frosted white at its foot
   const ice = [[F[0] - 250, F[1] + 40], [F[0] - 270, F[1] - 120], [F[0] - 220, F[1] - 250], [F[0] - 200, F[1] - 360], [F[0] - 120, F[1] - 330], [F[0] - 80, F[1] - 470], [F[0] - 10, F[1] - 400], [F[0] + 40, F[1] - 500], [F[0] + 110, F[1] - 380], [F[0] + 180, F[1] - 420], [F[0] + 210, F[1] - 280], [F[0] + 270, F[1] - 170], [F[0] + 250, F[1] + 40], [F[0], F[1] + 70]];

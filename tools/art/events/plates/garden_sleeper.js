@@ -8,7 +8,7 @@ module.exports = () => {
   const C = plate('garden_sleeper', { room: 'garden_grove', crop: { cx: 0.2, zoom: 1.4, cy: 0.5, dim: 0.62 }, light: '#f0e6c8' });
   C.raw(`<path d="M-10,440L1210,420L1210,1090L-10,1090Z" fill="#3a3a2a" stroke="${INK}" stroke-width="4"/>`);
   for (let i = 0; i < 60; i++) { const x = C.r() * 1200, y = 450 + C.r() * 200; C.raw(`<path d="M${f(x)},${f(y)}l-4,-${f(8 + C.r() * 12)}M${f(x)},${f(y)}l5,-${f(10 + C.r() * 12)}" stroke="#5a5a40" stroke-width="2"/>`); }
-  C.raw('<g transform="translate(680 840) scale(1.42) translate(-620 -900)">');
+  C.raw('<g transform="translate(570 850) scale(1.2) translate(-620 -900)">');
   // the hollow, and the pale roots knotting round it
   C.cel(smooth([[140, 860], [260, 720], [600, 680], [980, 700], [1110, 840], [900, 980], [400, 1000]], true, 0.6), '#2a261c', { w: 5, hatch: 0.3 });
   // a pale root: tapering from w to a thread along pts
@@ -30,7 +30,9 @@ module.exports = () => {
   
   C.cel(smooth([[H[0] - 30, H[1] - 110], [H[0] + 40, H[1] - 90], [H[0] + 60, H[1] - 10], [H[0] + 40, H[1] + 60], [H[0] - 10, H[1] + 30], [H[0] - 40, H[1] - 40]], true, 0.6), '#c8a858', { w: 5.5, shadow: F.crescent([[H[0] - 30, H[1] - 110], [H[0] + 60, H[1] - 10], [H[0] + 40, H[1] + 60], [H[0] - 40, H[1] - 40]], 20), rim: [-3, -3] });
   C.cel(smooth([[H[0] - 10, H[1] - 60], [H[0] + 50, H[1] - 50], [H[0] + 70, H[1] + 10], [H[0] + 20, H[1] + 10]], true, 0.6), '#b89848', { w: 5 });
-  C.raw(`<path d="M${f(Hs[0] + 14)},${f(Hs[1] - 40)}q14,-12 30,-2" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  // below the brim, his chin and mouth turned up: smiling
+  C.cel(smooth([[Hs[0] - 4, Hs[1] - 36], [Hs[0] + 46, Hs[1] - 66], [Hs[0] + 86, Hs[1] - 30], [Hs[0] + 72, Hs[1] + 10], [Hs[0] + 16, Hs[1] + 8]], true, 0.8), '#c8a084', { w: 4.5, rim: [-3, -3] });
+  C.raw(`<path d="M${f(Hs[0] + 22)},${f(Hs[1] - 26)}q20,18 44,-4" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${f(Hs[0] + 18)},${f(Hs[1] - 24)}l-4,-6M${f(Hs[0] + 56)},${f(Hs[1] - 30)}l4,-6" stroke="${INK}" stroke-width="3"/>`);
   for (let i = 0; i < 6; i++) C.raw(`<path d="M${f(H[0] - 20 + i * 12)},${f(H[1] - 90 + i * 22)}l30,8" stroke="#8a6a2a" stroke-width="2" opacity="0.6"/>`);
   // the dropped trowel by his hand
   C.raw(`<path d="M820,990L900,966" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M820,990L900,966" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>`);

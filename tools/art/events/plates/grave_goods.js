@@ -44,9 +44,9 @@ module.exports = () => {
   C.raw(`<path d="M${S[0] - 20},${S[1] - 20}l40,0l0,40l-40,0Z M${S[0]},${S[1] - 20}l0,40" stroke="#34363a" stroke-width="4" fill="none"/>`);
   // frost furred along every edge and thick on the seal: a soft white rime, crystals standing out of it
   const bl = 'fb' + C.id_(); C.def(`<filter id="${bl}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>`);
-  C.raw(`<path d="M300,900L300,276L920,262L920,540" stroke="#e8f2f6" stroke-width="34" fill="none" opacity="0.55" filter="url(#${bl})"/><path d="${smooth(seal, true, 0.7)}" stroke="#e8f2f6" stroke-width="20" fill="none" opacity="0.5" filter="url(#${bl})"/>`);
+  C.raw(`<path d="M300,900L300,276L920,262L920,540" stroke="#e8f2f6" stroke-width="44" fill="none" opacity="0.32" filter="url(#${bl})"/><path d="${smooth(seal, true, 0.7)}" stroke="#e8f2f6" stroke-width="20" fill="none" opacity="0.5" filter="url(#${bl})"/>`);
   let cr = ''; for (let i = 0; i < 60; i++) { const t = C.r(), p = t < 0.45 ? [300 + 620 * (t / 0.45), 276 - 14 * (t / 0.45)] : t < 0.75 ? [300, 276 + 620 * ((t - 0.45) / 0.3)] : [920, 262 + 280 * ((t - 0.75) / 0.25)]; cr += `M${f(p[0] + (C.r() - 0.5) * 16)},${f(p[1] + (C.r() - 0.5) * 16)}l${f((C.r() - 0.5) * 10)},${f(-4 - C.r() * 8)}`; }
-  C.raw(`<path d="${cr}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`);
+  C.raw(`<path d="${cr}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>`);
   C.haze(610, 300, 760, 120, '#e8f2f6', 0.2);
   C.safe('goods', 840, 840);
   return C.svg();

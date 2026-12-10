@@ -25,12 +25,12 @@ module.exports = () => {
   C.lightPool(600, 1000, 600, '#d8d0b8', 0.3);
   // the heap: a slope of dust and small stuff, then the blocks lying on it, broken and tilted
   const heap = [[300, 640], [380, 420], [470, 300], [560, 250], [700, 260], [760, 300], [790, 360], [880, 560], [960, 720], [700, 760], [420, 740]];
-  C.cel(smooth(heap, true, 0.5), '#4a4438', { w: 5, shadow: F.crescent(heap, 70, undefined, 0.5), hatch: 0.35 });
+  C.cel(smooth(heap, true, 0.5), '#3a352c', { w: 5, shadow: F.crescent(heap, 70, undefined, 0.5), hatch: 0.35 });
   for (let i = 0; i < 120; i++) { const x = 330 + C.r() * 600, y = 300 + C.r() * 440, r = 3 + C.r() * 9; C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(r)}" ry="${f(r * 0.7)}" fill="${C.r() < 0.5 ? '#6a6252' : '#2a261e'}" stroke="${INK}" stroke-width="1.5"/>`); }
   // blocks: each a cut stone with a broken face, set at a tilt on the slope, the bigger ones lower and nearer
   const block = (c, w, h, a, d = 0.35) => { const r = a * Math.PI / 180, R = (x, y) => [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)];
     const Fr = [R(-w, -h), R(w, -h), R(w, h), R(-w, h)], dv = [w * d * Math.cos(r - 0.9), -h * d * 1.2];
-    T.boxAt(C, Fr, dv, { col: '#5a564c', top: '#7a7466', side: '#33302a', grain: false });
+    T.boxAt(C, Fr, dv, { col: '#5e5a50', top: '#8e887a', side: '#2e2b26', grain: false });
     const k = C.r() < 0.5 ? 1 : 2, q = Fr[k]; C.raw(`<path d="M${f(q[0])},${f(q[1])}L${f(q[0] + (Fr[k ^ 1][0] - q[0]) * 0.35)},${f(q[1] + (Fr[k ^ 1][1] - q[1]) * 0.35)}L${f(q[0] + (Fr[3 - k][0] - q[0]) * 0.4 + (Fr[k ^ 1][0] - q[0]) * 0.1)},${f(q[1] + (Fr[3 - k][1] - q[1]) * 0.4)}Z" fill="#2a2620" stroke="${INK}" stroke-width="3"/>`);
     C.shadowAt(c[0], c[1] + h + 6, w * 1.2, h * 0.3, 0.6); };
   for (const [c, w, h, a] of [[[520, 280], 50, 28, -10], [[650, 300], 56, 30, 14], [[460, 380], 64, 34, 18], [[600, 400], 80, 40, -6], [[720, 430], 60, 36, 24], [[400, 520], 84, 44, -14], [[560, 560], 96, 48, 8], [[760, 580], 80, 42, -20], [[860, 690], 70, 34, 12], [[340, 660], 70, 36, 20], [[640, 690], 110, 52, -4]]) block(c, w, h, a);

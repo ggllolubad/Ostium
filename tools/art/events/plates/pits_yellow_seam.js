@@ -30,12 +30,12 @@ module.exports = () => {
   C.raw(`<path d="M${hd[0] - 12},${hd[1] + 10}L${hd[0] - 160},${hd[1] + 470}" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M${hd[0] - 12},${hd[1] + 10}L${hd[0] - 160},${hd[1] + 470}" stroke="#7a5a3a" stroke-width="22" stroke-linecap="round"/><path d="M${hd[0] - 18},${hd[1] + 14}L${hd[0] - 164},${hd[1] + 460}" stroke="#b8946a" stroke-width="4" opacity="0.6"/>`);
   // the floor and the dropped glove
   C.raw(`<path d="M-10,890L1210,870L1210,1090L-10,1090Z" fill="#241a12" stroke="${INK}" stroke-width="4"/>`);
-  C.shadowAt(830, 1010, 200, 26, 0.6);
-  C.raw('<g transform="translate(830 970) scale(1.9) translate(-830 -970)">');
-  C.cel(smooth([[740, 990], [760, 940], [820, 930], [880, 946], [910, 970], [880, 1000], [800, 1004]], true, 0.5), '#6a4a2c', { w: 5, shadow: T.shO([830, 940]), rim: [-3, -3] });
-  for (const [a, b] of [[[880, 950], [930, 928]], [[890, 962], [946, 950]], [[886, 976], [940, 980]]]) C.raw(`<path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="#6a4a2c" stroke-width="11" stroke-linecap="round"/>`);
-  C.cel(smooth([[720, 960], [760, 940], [770, 1000], [730, 1010]], true, 0.5), '#5a3e24', { w: 5 });
-  C.raw('</g>');
+  
+  // slabs of brimstone already broken out of the seam, lying on the floor where they fell, bright yellow and clean
+  for (const [x, y, w, a] of [[720, 980, 90, -8], [860, 1000, 70, 14], [600, 1010, 54, 4], [960, 960, 46, -20]]) C.g(`rotate(${a} ${x} ${y})`, () => {
+    const sl = [[x - w, y + 20], [x - w * 0.8, y - 20], [x + w * 0.6, y - 26], [x + w, y + 6], [x + w * 0.7, y + 28]]; C.cel(poly(sl), '#e0b828', { w: 5, shadow: F.crescent(sl, w * 0.3, undefined, 0.2), hatch: 0.1, rim: [-3, -3], rimCol: '#fff8c8' });
+    C.raw(`<path d="M${x - w * 0.8},${y - 20}L${x + w * 0.6},${y - 26}L${x + w * 0.3},${y - 6}L${x - w * 0.6},${y}Z" fill="#fff0a0" opacity="0.6"/>`); });
+  C.glow(780, 990, 200, '#ffd040', 0.3);
   // heat haze: the air over the seam wavering, columns of shimmer rising off it
   for (let i = 0; i < 12; i++) { const t = 0.1 + i * 0.07, x = 760 + (180 - 760) * t + 40, y = -20 + 920 * t; let d = `M${f(x)},${f(y)}`; for (let j = 0; j < 5; j++) d += `q${f(12)},${f(-20)} 0,${f(-40)}q${f(-12)},${f(-20)} 0,${f(-40)}`;
     C.raw(`<path d="${d}" stroke="#fff4c8" stroke-width="3" fill="none" opacity="0.4"/>`); }

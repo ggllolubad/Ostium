@@ -21,13 +21,13 @@ module.exports = () => {
   // the full cell: honey to the brim, nearly black, a glossy meniscus and a bead running over the lip
   const rim = hexAt(M[0], M[1], R - 4), fill = hexAt(M[0], M[1], R * 0.8);
   C.raw(`<path d="${poly(rim)}" fill="#a07838" stroke="${INK}" stroke-width="6"/>`);
-  const hg = 'hg' + C.id_(); C.def(`<radialGradient id="${hg}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#9a5a14"/><stop offset="0.45" stop-color="#4a2008"/><stop offset="1" stop-color="#160802"/></radialGradient>`);
+  const hg = 'hg' + C.id_(); C.def(`<radialGradient id="${hg}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#d08a2a"/><stop offset="0.45" stop-color="#6a3008"/><stop offset="1" stop-color="#160802"/></radialGradient>`);
   C.raw(`<path d="${poly(fill)}" fill="url(#${hg})" stroke="${INK}" stroke-width="4"/><path d="M${M[0] - 40},${M[1] - 36}q30,-20 64,-8" stroke="#ffe8b0" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.85"/><circle cx="${M[0] + 30}" cy="${M[1] + 26}" r="6" fill="#ffd890" opacity="0.6"/>`);
   C.raw(`<path d="M${M[0] + 14},${M[1] + R * 0.78}q-10,40 0,90a16,16 0 1,0 20,0q8,-50 -2,-90Z" fill="#3a1606" stroke="${INK}" stroke-width="4"/><path d="M${M[0] + 14},${M[1] + R * 0.84}l2,70" stroke="#c88a40" stroke-width="3" opacity="0.7"/>`);
-  C.glow(M[0], M[1], 200, '#ffc870', 0.35);
+  C.glow(M[0], M[1], 260, '#ffc870', 0.6); C.lightPool(M[0], M[1], 300, '#ffb050', 0.35);
   // the static's burns: blackened wax round the cell and branching scorch running out over the walls
   const sc = 'sc' + C.id_(); C.def(`<filter id="${sc}"><feGaussianBlur stdDeviation="14"/></filter>`);
-  C.raw(`<circle cx="${M[0]}" cy="${M[1]}" r="${R * 1.7}" fill="#140804" opacity="0.55" filter="url(#${sc})"/>`);
+  C.raw(`<path d="M${M[0] - R * 1.8},${M[1]}a${R * 1.8},${R * 1.8} 0 1,0 ${R * 3.6},0a${R * 1.8},${R * 1.8} 0 1,0 ${-R * 3.6},0Z M${M[0] - R},${M[1]}a${R},${R} 0 1,1 ${R * 2},0a${R},${R} 0 1,1 ${-R * 2},0Z" fill-rule="evenodd" fill="#140804" opacity="0.55" filter="url(#${sc})"/>`);
   C.raw(`<path d="${poly(rim)}" fill="none" stroke="#1a0c04" stroke-width="10" opacity="0.6"/>`);
   const burn = (x, y, a, L, w) => { const q = [[x, y]]; for (let k = 0; k < 6; k++) { const p = q[q.length - 1], b = a + (C.r() - 0.5) * 1.3; q.push([p[0] + Math.cos(b) * L / 6, p[1] + Math.sin(b) * L / 6]); if (C.r() < 0.35 && w > 2.5) burn(q[q.length - 1][0], q[q.length - 1][1], b + (C.r() - 0.5) * 1.6, L * 0.5, w * 0.6); }
     const d = 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L'); C.raw(`<path d="${d}" stroke="#3a1a06" stroke-width="${f(w * 3)}" fill="none" stroke-linecap="round" opacity="0.45"/><path d="${d}" stroke="#0a0402" stroke-width="${f(w)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`); };

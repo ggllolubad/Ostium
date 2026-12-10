@@ -15,12 +15,13 @@ module.exports = () => {
   const N = 7, hot = 4, cold = 1, ts = Array.from({ length: N }, (_, i) => 0.1 + i * 0.13);
   const H0 = at(ts[hot]);
   // scorch on the wall behind the hot blade, and its glow on wall and floor
-  // the scorch on the wall: soot thrown up the planks above where the hot one hangs, black at the root, feathering out
-  { const sc = 'sc' + C.id_(); C.def(`<filter id="${sc}" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/><feGaussianBlur stdDeviation="4"/></filter>`);
-    C.raw(`<path d="M${H0[0] - 120},${H0[1] + 300}Q${H0[0] - 160},${H0[1] - 40} ${H0[0] - 60},${-10}L${H0[0] + 120},${-10}Q${H0[0] + 200},${H0[1] - 40} ${H0[0] + 130},${H0[1] + 300}Z" fill="#050302" opacity="0.75" filter="url(#${sc})"/>`); }
   C.lightPool(H0[0], 520, 460, '#ff7a22', 0.55);
   C.lightPool(H0[0], floorY(ts[hot]) + 10, 300, '#ff6a12', 0.5);
   C.shadowAt(560, 900, 560, 40, 0.65);
+  // the scorch on the wall: soot thrown up the planks above where the hot one hangs, black at the root, feathering out
+  { const sc = 'sc' + C.id_(); C.def(`<filter id="${sc}" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/><feGaussianBlur stdDeviation="4"/></filter>`);
+    C.raw(`<path d="M${H0[0] - 120},${H0[1] + 300}Q${H0[0] - 160},${H0[1] - 40} ${H0[0] - 60},${-10}L${H0[0] + 120},${-10}Q${H0[0] + 200},${H0[1] - 40} ${H0[0] + 130},${H0[1] + 300}Z" fill="#050302" opacity="0.85" filter="url(#${sc})"/>`); }
+
   // uprights at the two ends, splayed feet
   for (const t of [0.02, 0.98]) { const [x, y] = at(t), s = sc(t), fy = floorY(t);
     C.cel(poly([[x - 16 * s, y + 6], [x + 16 * s, y + 6], [x + 20 * s, fy], [x - 20 * s, fy]]), '#2c2826', { shadow: poly([[x, y], [x + 40, y], [x + 40, fy], [x, fy]]), w: 6 });
