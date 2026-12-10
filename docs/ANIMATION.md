@@ -100,6 +100,24 @@ own (`foe_<key>.json`, written by `foe_motions.py`): kneeling, sitting, mounted 
 no lunge), shooting (Frozen Whaler, Highwayman, Putto, the Pale Hunter play one shared draw-and-loose for every blow,
 `shoot`), a weapon in each hand (`"dual": true`, both arms swing), or a hold the arm cannot keep (`"grips": []`).
 
+Once the aims are turned into a figure's angles, `MotionPlayer` checks two more things per figure. `_clear_head`: at
+each pose a clip holds, a held thing whose far end would sit in the face turns at the hand (the least it takes, up to
+60 degrees) to clear it. `_settle_aims`: an arm that swung right round ends its clip a whole turn on, so the way back to
+rest is the short way (the held thing by the short way on screen, whatever the arm does), and a stretch where the held
+thing would turn more than 60 degrees in one frame gets a gentler ease over the same time. The audit counts frames with
+a tip in the head (`skull` is now a frame count).
+
+## Limb layers (2026-12-10)
+
+The art pipeline draws a limb once and clips a copy for each bone; where a builder's clips overlapped (square cuts at a
+bent elbow or knee), a whole segment sat in its own layer and its parent's and showed twice once the bones turned apart.
+`tools/art/limb_dedupe.py` keeps one copy of each pixel drawn in both layers of an upper arm / forearm, forearm / hand,
+thigh / shin or shin / foot pair (the side of the line bisecting the joint decides which; a disk round the joint keeps
+both), clears small pieces left wholly on the wrong side, and puts back anything whose loss would change the rest pose
+except thin ink lines. `import_living_ink.py` runs it on every rig it imports. Run alone: `python3
+tools/art/limb_dedupe.py [key ...]` (`--dry` lists). `sailor()` in `art/party/worlds/kit_VII_b.js` also cuts a bent
+elbow on its bisector at the source.
+
 ## Rulers (2026-12-04)
 
 All 45 rulers have a set of their own (`tools/anim/ruler_motions.py`), built on their body plan's archetype: the Drowned

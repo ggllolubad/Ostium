@@ -326,9 +326,171 @@ func _resolve_aims(rig: BoneRig) -> void:
 					cum += rot
 					key.b[bone] = float(key.b.get(bone, 0.0)) + rot * facing
 			key.erase("aim")
+		_clear_head(rig, c, keys, parts)
+		if not c.get("loop", false) and not c.get("hold", false):
+			_settle_aims(c, keys, prev, parts)
 		c["keys"] = keys
 		c.erase("_tracks")
 		set_d[n] = Motion._prepare(c)
+
+## A held thing's far end kept out of the face at each pose a clip holds (Cole, 2026-12-10: the audit's prop through
+## the skull). An aim is written once for every figure of a grip, and on a figure with a short arm or a long haft the
+## pose can put the tip in the head; the hand turns the least it takes (up to 60 degrees) to clear it. A tip that sits
+## over the head as drawn (a pick shouldered behind it) is left alone.
+func _clear_head(rig: BoneRig, c: Dictionary, keys: Array, parts: Dictionary) -> void:
+	var B: Dictionary = rig.bones()
+	if not B.has("head") or rig.layer_tex.is_empty():
+		return
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	for l in rig.rig.layers:
+		if String(l.bone) == "head":
+			var t: Array = rig.layer_tex.get(l.name, [])
+			if t.is_empty() or t[0] == null:
+				continue
+			var p0 := Vector2(l.pos[0], l.pos[1])
+			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
+			var p1: Vector2 = p0 + t[0].get_size()
+			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
+	if lo == Vector2.INF:
+		return
+	var box := Rect2(lo, hi - lo)
+	var inner := box.grow(-box.size.x * 0.18)
+	var saved := rig.angles
+	for s in parts:
+		var list: Array = parts[s].list
+		if list.size() < 3:
+			continue
+		var H: String = list[2][0]
+		# the held thing: the longest child of the hand, and the far corner of its art
+		var prop := ""
+		var tip := Vector2.ZERO
+		var best := 0.0
+		for b in B:
+			if B[b].parent == H and not String(b).begins_with("finger"):
+				var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+				for l in rig.rig.layers:
+					if String(l.bone) == String(b):
+						var t: Array = rig.layer_tex.get(l.name, [])
+						if t.is_empty() or t[0] == null:
+							continue
+						var p0 := Vector2(l.pos[0], l.pos[1])
+						var sz: Vector2 = t[0].get_size()
+						for cnr in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
+							if cnr.distance_to(piv) > best:
+								best = cnr.distance_to(piv)
+								prop = String(b)
+								tip = cnr
+		if prop == "" or inner.has_point(tip):
+			continue
+		# the pose as it plays at each key: the clip's channels (groups too) over the idle, which a big action damps
+		var tmp := c.duplicate()
+		tmp["keys"] = keys
+		var prep := Motion._prepare(tmp)
+		var idle_b := {}
+		if set_d.has("idle") and set_d.idle is Dictionary and set_d.idle.has("_tracks"):
+			idle_b = _expand(Motion.sample(set_d.idle, 0.0)).b
+		var still := float(c.get("still", 0.6))
+		for key in keys:
+			if not key.has("b"):
+				continue
+			var u := float(key.get("t", 0.0))
+			var w := 1.0 - still * sin(PI * u)
+			var pb: Dictionary = _expand(Motion.sample(prep, u)).b
+			var ang := {}
+			for b in pb:
+				ang[b] = float(pb[b]) * facing
+			for b in idle_b:
+				ang[b] = float(ang.get(b, 0.0)) + float(idle_b[b]) * w * facing
+			var cache := {}
+			rig.angles = ang
+			var q: Vector2 = rig.bone_xform("head", cache).affine_inverse() * (rig.bone_xform(prop, cache) * tip)
+			if not inner.has_point(q):
+				continue
+			var base: float = float(ang.get(H, 0.0))
+			for step in range(1, 9):
+				var done := false
+				for sg in [1.0, -1.0]:
+					ang[H] = base + sg * 7.5 * step
+					cache = {}
+					rig.angles = ang
+					q = rig.bone_xform("head", cache).affine_inverse() * (rig.bone_xform(prop, cache) * tip)
+					if not box.grow(box.size.x * 0.05).has_point(q):
+						key.b[H] = float(key.b.get(H, 0.0)) + sg * 7.5 * step * facing
+						done = true
+						break
+				if done:
+					break
+	rig.angles = saved
+
+## Two fixes on a clip whose arm angles were just resolved from aims (Cole, 2026-12-10: the audit's prop snaps).
+## The way back: an arm that swung right round (a sweep wound past half a turn) ends the clip at a whole turn, not at 0,
+## so the return to rest is the short way and not the whole turn unwound in a few frames. The speed: a stretch where the
+## held thing would turn more than 60 degrees in a frame at 30 fps gets a gentler ease (io, then lin) over the same
+## time, so the blow keeps its timing without a one-frame jump.
+func _settle_aims(c: Dictionary, keys: Array, prev: Dictionary, parts: Dictionary) -> void:
+	var end := {}
+	var last_of := func(bone: String) -> float:
+		var last := 0.0
+		for key in keys:
+			if key.has("b") and key.b.has(bone) and float(key.get("t", 0.0)) < 1.0:
+				last = float(key.b[bone])
+		return last
+	for s in parts:
+		var list: Array = parts[s].list
+		var sum_last := 0.0
+		var sum_end := 0.0
+		for i in list.size():
+			var bone: String = list[i][0]
+			var last: float = last_of.call(bone)
+			sum_last += last
+			var e: float = 360.0 * round(last / 360.0)
+			if i == 2:
+				# the held thing ends a whole number of turns from where it was, by the short way on screen, whatever
+				# the arm above it does (a pole held level while the arms come down stays level)
+				e = 360.0 * round(sum_last / 360.0) - sum_end
+			sum_end += e
+			if abs(e) > 0.01:
+				end[bone] = e
+	if not end.is_empty():
+		keys.append({"t": 1.0, "b": end, "e": "io"})
+	var chains := []
+	for s in parts:
+		chains.append((parts[s].list as Array).map(func(p): return String(p[0])))
+	var slope := {"lin": 1.0, "io": 1.5, "out": 3.0, "in": 3.0, "snap": 4.0, "back": 2.9, "hold": 0.0}
+	var frames_per_u := float(c.get("dur", 1.0)) * 30.0
+	var last_val := {}   # bone -> value at the previous key (0 at the start)
+	var t0 := 0.0
+	var seg := func(key: Dictionary, vals: Dictionary, t: float, t_from: float) -> void:   # (a lambda copies t0: passed in)
+		var worst := 0.0
+		for ch in chains:
+			var d := 0.0
+			for b in ch:
+				d += float(vals.get(b, last_val.get(b, 0.0))) - float(last_val.get(b, 0.0))
+			worst = max(worst, abs(d))
+		var frames: float = max(0.5, (t - t_from) * frames_per_u)
+		var e := String(key.get("e", "io"))
+		if worst * float(slope.get(e, 1.5)) / frames > 60.0 and e != "lin" and e != "hold":
+			key["e"] = "io" if worst * 1.5 / frames <= 60.0 else "lin"
+	for key in keys:
+		var t := float(key.get("t", 0.0))
+		seg.call(key, key.get("b", {}), t, t0)
+		if key.has("b"):
+			for b in key.b:
+				last_val[b] = float(key.b[b])
+		t0 = t
+	# the way back to rest after the last key (the clip's own implicit end) is held to the same speed
+	if t0 < 1.0:
+		var back := {}
+		for ch in chains:
+			for b in ch:
+				if abs(float(last_val.get(b, 0.0))) > 0.01:
+					back[b] = 0.0
+		if not back.is_empty():
+			var k_end := {"t": 1.0, "b": back, "e": "io"}
+			seg.call(k_end, back, 1.0, t0)
+			if k_end.e != "io":
+				keys.append(k_end)
 
 static func _matches(b: String, words: Array) -> bool:
 	for w in words:

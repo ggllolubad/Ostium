@@ -160,8 +160,9 @@ func _audit(key: String, hero: bool, vp: Node) -> Dictionary:
 					var box: Rect2 = head_r.box
 					var inner := box.grow(-box.size.x * 0.18)
 					if inner.has_point(q) and not head_r.rest_inside.has(b):
-						worst.skull = max(worst.skull, 1.0)
-						at["skull"] = "f%d %s" % [i, b]
+						worst.skull += 1.0   # frames with a tip in the head (a one-frame pass in a fast swing is 1)
+						if not at.has("skull"):
+							at["skull"] = "f%d %s" % [i, b]
 			# aim at the moment a blow lands
 			if i == impact_i and String(c.get("fx", "")) in ["melee", "pierce"] and hero:
 				var body_x: float = r.pivot_now("torso", {}).x if B.has("torso") else j.canvas[0] * 0.5
