@@ -478,6 +478,16 @@ func fan(pos: Vector2, rot: float, sc: float, lift: Vector2) -> void:
 	scale = Vector2(sc, sc)
 	set_process(true)
 
+## The card's place in its fan has changed (its hand opened, drew in, or made room for a neighbour): it glides there
+## unless it is lifted or still being dealt.
+func repose(pos: Vector2, rot: float, sc: float, lift: Vector2) -> void:
+	rest_pos = pos
+	rest_rot = rot
+	rest_scale = sc
+	lift_pos = lift
+	if not _hover and not _dealing:
+		_go(pos, rot, sc)
+
 ## Spring-eased moves: the lift overshoots a touch and settles, the drop back is quick and soft.
 func _go(pos: Vector2, rot: float, sc: float, up := false) -> void:
 	if _tw != null and _tw.is_valid():
@@ -632,7 +642,11 @@ func deal_in(delay: float) -> void:
 	tw.tween_property(body, "scale:x", 0.02, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func(): back_face.visible = false)
 	tw.tween_property(body, "scale:x", 1.0, 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_callback(func(): _dealing = false)
+	tw.tween_callback(func():
+		_dealing = false
+		# its hand may have opened or drawn in while it was being dealt
+		if fanned and (position.distance_to(rest_pos) > 2.0 or absf(scale.x - rest_scale) > 0.01):
+			_go(rest_pos, rest_rot, rest_scale))
 
 ## Played: a short thrust up with an ink splatter, element motes and a flare.
 func play_burst(layer: Node) -> void:

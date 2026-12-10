@@ -1193,10 +1193,31 @@ func set_active(hid: int) -> void:
 	refresh_all()
 
 ## The bottom of the screen (Cole, 2026-11-25): one headshot per hero in a row, each hero's drawn cards fanned above
-## their head, kit skill and Swap beside it. Sweeping the mouse along the row passes every playable card; hovering lifts
-## a card to full size. A queued card leaves its fan for the Ordo.
-const FAN_SCALE := 0.62
+## their head, kit skill and Swap beside it. A queued card leaves its fan for the Ordo.
+## Hands open on hover (Cole, 2026-12-10): every hand rests as a small tight fan; the hand the mouse is on opens out,
+## card beside card, and its neighbours draw in and step aside just far enough to stay in view, so one sweep of the
+## mouse along the row opens each hand in turn. Hovering a card in the open hand lifts it to full size. No list and no
+## panel: the cards are the menu.
+const REST_SCALE := 0.5
+const OPEN_SCALE := 0.7     # an open hand; a long hand opens smaller, down to OPEN_SCALE_MIN, before its cards overlap
+const OPEN_SCALE_MIN := 0.62
+const REST_W := 172.0       # how wide a resting fan may be
+const HAND_X0 := 20.0
+const HAND_X1 := 1164.0     # the vigour dial stands to the right of the row
 const ROW_Y := 924.0
+var hand_open := -1         # hero id whose hand is open
+var hand_pointer := Vector2(-9, -9)   # tests: where the pointer is taken to be (x below -1: the real mouse)
+var _hand_cards := {}       # hero id -> its fan cards, left to right
+var _hand_cx := {}          # hero id -> centre of its column, under its headshot
+var _hand_colw := 386.0
+var _hand_n := {}           # hero id -> cards in its fan
+var _hand_c := {}           # hero id -> where its fan is centred now
+var _hand_open_sp := 0.0    # the open hand's spacing and scale
+var _hand_open_sc := OPEN_SCALE
+var _hand_anchor := -1.0    # the pointer's x when the hand opened: the open hand stays under it
+var _hand_away := 0.0
+var _hand_lesson := -1      # a lesson is pointing at a card in this hero's hand: it is held open
+var _hand_lesson_frame := -10
 var _hand_seen := {}   # hero id -> the hand as last drawn, so newly drawn cards can be dealt in
 var _hand_round := {}  # hero id -> the round its hand was last shown in
 func _rebuild_hand() -> void:
@@ -1209,10 +1230,26 @@ func _rebuild_hand() -> void:
 	var x0 := 20.0
 	var x1 := 1180.0
 	var colw := (x1 - x0) / n_h
+	_hand_cards = {}
+	_hand_cx = {}
+	_hand_n = {}
+	_hand_colw = colw
+	if Combat.find(s, hand_open).is_empty():
+		hand_open = -1
+	for hi in n_h:
+		var hh: Dictionary = s.heroes[hi]
+		_hand_cx[hh.id] = x0 + colw * (n_h - 1 - hi + 0.5)
+		var left: int = hh.hand.size()
+		for a in plan:
+			if a.hero == hh.id and a.source == "hand":
+				left -= 1
+		_hand_n[hh.id] = max(0, left)
+	_layout_hands()
 	for hi in n_h:
 		var h: Dictionary = s.heroes[hi]
 		# hands sit under their heroes: rank I stands rightmost on the board, so its hand is rightmost too
 		var cx := x0 + colw * (n_h - 1 - hi + 0.5)
+		_hand_cards[h.id] = []
 		_headshot(h, hi, Vector2(cx - 112, ROW_Y))
 		# kit skill and Swap beside the head
 		var ky := ROW_Y
@@ -1259,17 +1296,14 @@ func _rebuild_hand() -> void:
 		_hand_seen[h.id] = h.hand.duplicate()
 		var dealt := 0
 		var n := idxs.size()
-		var cw := UiCard.W * FAN_SCALE
-		var spacing: float = min(cw * 0.78, (colw - cw - 16) / max(1, n - 1))
 		for k in n:
 			var i: int = idxs[k]
-			var off := k - (n - 1) / 2.0
 			var cv := UiCard.new()
 			cv.setup(self, h.id, i, h.hand[i])
 			cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H)
-			var px := cx + off * spacing - UiCard.W / 2.0
-			var py: float = ROW_Y - 8 - UiCard.H + off * off * 3.0
-			cv.fan(Vector2(px, py), deg_to_rad(off * 4.0), FAN_SCALE, Vector2(clamp(cx + off * spacing - UiCard.W / 2.0, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H))
+			var pose := _hand_pose(h.id, k, n, h.id == hand_open)
+			cv.fan(pose[0], pose[1], pose[2], pose[3])
+			(_hand_cards[h.id] as Array).append(cv)
 			var c: Dictionary = Data.CARDS[h.hand[i]]
 			var ps: Dictionary = preview.state if not preview.is_empty() else s
 			var cost: int = Combat.cost_of(ps, Combat.find(ps, h.id), h.hand[i]) if c.cost >= 0 else 1
@@ -1277,9 +1311,11 @@ func _rebuild_hand() -> void:
 				cv.set_cost(cost)
 			cv.set_state(-1, cost <= energy_left() and c.target != "none" and h.st.freeze == 0)
 			if not owns_hero(h.id):
-				# a partner's hand: shown so you can plan together, greyed and not yours to click
+				# a partner's hand: shown so you can plan together (it opens like your own), greyed and not yours to click
 				cv.modulate = Color(0.62, 0.6, 0.57, 0.92)
 				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			elif h.id != hand_open:
+				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE   # a resting hand opens first; then its cards answer
 			hand_layer.add_child(cv)
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
@@ -1309,6 +1345,152 @@ func _rebuild_hand() -> void:
 	for h in s.heroes:
 		dl += "%s: draw %d · discard %d\n" % [h.name, h.draw.size(), h.discard.size()]
 	deck_l.text = dl
+
+## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
+func _rest_spacing(n: int, squeezed: bool) -> float:
+	var cw := UiCard.W * REST_SCALE
+	var sp: float = min(cw * 0.3, (min(REST_W, _hand_colw * 0.55) - cw) / max(1, n - 1))
+	return max(8.0, sp * 0.6) if squeezed else sp
+
+func _rest_width(hid: int, squeezed: bool) -> float:
+	var n: int = _hand_n.get(hid, 0)
+	return 0.0 if n == 0 else UiCard.W * REST_SCALE + (n - 1) * _rest_spacing(n, squeezed)
+
+## Where each fan is centred. Resting fans sit under their heroes; an open hand takes the room its cards need, and
+## its neighbours step aside just far enough to stay in view.
+func _layout_hands() -> void:
+	var order := []   # hero ids, left to right on screen
+	for hi in range(s.heroes.size() - 1, -1, -1):
+		order.append(s.heroes[hi].id)
+	_hand_c = {}
+	if order.is_empty():
+		return
+	var opened: bool = order.has(hand_open) and int(_hand_n.get(hand_open, 0)) > 0
+	var w := {}
+	var rest_total := 0.0
+	for id in order:
+		w[id] = _rest_width(id, opened) + 16.0
+		_hand_c[id] = _hand_cx[id]
+		if id != hand_open:
+			rest_total += w[id]
+	if opened:
+		var n: int = _hand_n[hand_open]
+		var room: float = HAND_X1 - HAND_X0 - rest_total - 16.0
+		_hand_open_sc = clamp((room - (n - 1) * 6.0) / (n * UiCard.W), OPEN_SCALE_MIN, OPEN_SCALE)
+		var cw := UiCard.W * _hand_open_sc
+		_hand_open_sp = min(cw + 6.0, (room - cw) / max(1, n - 1))
+		w[hand_open] = cw + (n - 1) * _hand_open_sp + 16.0
+		var half: float = w[hand_open] / 2.0
+		var cc: float = clamp(_hand_cx[hand_open], HAND_X0 + half, HAND_X1 - half)
+		if _hand_anchor > -1.0:
+			cc = clamp(cc, _hand_anchor - half + 30.0, _hand_anchor + half - 30.0)
+			cc = clamp(cc, HAND_X0 + half, HAND_X1 - half)
+		_hand_c[hand_open] = cc
+		var k := order.find(hand_open)
+		for j in range(k - 1, -1, -1):
+			_hand_c[order[j]] = min(_hand_c[order[j]], _hand_c[order[j + 1]] - (w[order[j + 1]] + w[order[j]]) / 2.0)
+		for j in range(k + 1, order.size()):
+			_hand_c[order[j]] = max(_hand_c[order[j]], _hand_c[order[j - 1]] + (w[order[j - 1]] + w[order[j]]) / 2.0)
+	# keep the row on the table
+	if _hand_c[order[0]] - w[order[0]] / 2.0 < HAND_X0:
+		_hand_c[order[0]] = HAND_X0 + w[order[0]] / 2.0
+		for j in range(1, order.size()):
+			_hand_c[order[j]] = max(_hand_c[order[j]], _hand_c[order[j - 1]] + (w[order[j - 1]] + w[order[j]]) / 2.0)
+	var last: int = order.size() - 1
+	if _hand_c[order[last]] + w[order[last]] / 2.0 > HAND_X1:
+		_hand_c[order[last]] = HAND_X1 - w[order[last]] / 2.0
+		for j in range(last - 1, -1, -1):
+			_hand_c[order[j]] = min(_hand_c[order[j]], _hand_c[order[j + 1]] - (w[order[j + 1]] + w[order[j]]) / 2.0)
+
+## Where card k of n sits in a hero's fan, resting or opened out: [rest position, rotation, scale, lifted position].
+func _hand_pose(hid: int, k: int, n: int, open: bool) -> Array:
+	var c: float = _hand_c.get(hid, _hand_cx[hid])
+	var off := k - (n - 1) / 2.0
+	var sc := _hand_open_sc if open else REST_SCALE
+	var spacing := _hand_open_sp if open else _rest_spacing(n, hand_open >= 0 and int(_hand_n.get(hand_open, 0)) > 0)
+	# a resting fan is held like cards in a hand; its whole spread stays within 18 degrees, and its outer cards dip
+	# only a little, so a long hand never hangs over the buttons below it
+	var rot := deg_to_rad(off * (1.2 if open else min(5.0, 18.0 / max(1, n - 1))))
+	var dip: float = off * off * 0.8 if open else min(off * off * 2.0, 5.0)
+	var px := c + off * spacing - UiCard.W / 2.0
+	var py: float = ROW_Y - (8.0 if open else 16.0) - UiCard.H + dip
+	return [Vector2(px, py), rot, sc, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
+
+## The strip of screen a hero's fan covers, resting or opened out (with a little margin).
+func _hand_rect(hid: int, open: bool) -> Rect2:
+	var n: int = _hand_n.get(hid, 0)
+	if n == 0 or not _hand_cx.has(hid):
+		return Rect2()
+	var sc := _hand_open_sc if open else REST_SCALE
+	var a: Vector2 = _hand_pose(hid, 0, n, open)[0]
+	var b: Vector2 = _hand_pose(hid, n - 1, n, open)[0]
+	var l := a.x + UiCard.W / 2.0 - UiCard.W * sc / 2.0
+	var r := b.x + UiCard.W / 2.0 + UiCard.W * sc / 2.0
+	var top := ROW_Y - 8 - UiCard.H * sc
+	return Rect2(l - 10.0, top - 10.0, r - l + 20.0, UiCard.H * sc + 16.0)
+
+## Each frame: the hand under the mouse opens; a hand the mouse has left draws in after a moment.
+func _hand_hover_tick(dt: float) -> void:
+	if s.is_empty() or hand_layer == null or not hand_layer.is_visible_in_tree() or _hand_cx.is_empty():
+		return
+	if resolving or String(s.get("outcome", "")) != "":
+		if hand_open >= 0:
+			_open_hand(-1)
+		return
+	var lesson: bool = Engine.get_process_frames() - _hand_lesson_frame <= 2 and _hand_n.has(_hand_lesson)
+	if overlay != null and not lesson:
+		return
+	var m := hand_layer.get_local_mouse_position() if hand_pointer.x < -1.0 else hand_pointer
+	var want := -1
+	if hand_open >= 0 and (_hand_rect(hand_open, true).has_point(m) or (hovered_card != null and is_instance_valid(hovered_card) and hovered_card.hero_id == hand_open)):
+		want = hand_open
+	else:
+		for hid in _hand_n:
+			if hid != hand_open and _hand_rect(hid, false).has_point(m):
+				want = hid
+	if want < 0 and lesson:
+		want = _hand_lesson   # a lesson is pointing at a card: its hand stays open to be read
+	if want == hand_open:
+		_hand_away = 0.0
+		return
+	if want < 0:
+		_hand_away += dt
+		if _hand_away < 0.16:
+			return
+	_hand_away = 0.0
+	_open_hand(want, m.x)
+
+## Opens one hero's hand (or none, with -1): every fan glides to its new place.
+func _open_hand(hid: int, at_x := -1.0) -> void:
+	var was := hand_open
+	hand_open = hid
+	_hand_anchor = at_x if hid >= 0 else -1.0
+	_layout_hands()
+	if hovered_card != null and is_instance_valid(hovered_card):
+		hovered_card.unlift()
+	hovered_card = null
+	for id in _hand_cards:
+		var cards: Array = _hand_cards[id]
+		for k in cards.size():
+			var cv: UiCard = cards[k]
+			if not is_instance_valid(cv):
+				continue
+			var pose := _hand_pose(id, k, cards.size(), id == hand_open)
+			cv.repose(pose[0], pose[1], pose[2], pose[3])
+			cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if hid < 0 or not owns_hero(hid):
+		return
+	if was != hid:
+		Sfx.play("card.hover")
+	# its cards answer the mouse once they have spread, so the one under the pointer does not jump up mid-move
+	get_tree().create_timer(0.14).timeout.connect(func():
+		if hand_open != hid:
+			return
+		for cv in _hand_cards.get(hid, []):
+			if is_instance_valid(cv):
+				cv.mouse_filter = Control.MOUSE_FILTER_STOP
+		if get_viewport().has_method("update_mouse_cursor_state"):
+			get_viewport().call("update_mouse_cursor_state"))   # the card already under a still pointer lifts
 
 ## One hero's headshot: portrait, name, HP and stress; frozen heroes say so.
 func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
@@ -1616,6 +1798,7 @@ func _ordo_drag_tick() -> void:
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
+	_hand_hover_tick(dt)
 	# the belt is drawn above the fight's plates (z 12), so above every other screen too: it shows only while a fight is
 	# being played (Cole, 2026-12-07 and 12-08: it stayed on screen in the yard, then on the chart and the other screens)
 	kit_box.visible = board.visible and not s.is_empty() and String(s.get("outcome", "")) == "" \
@@ -2938,6 +3121,9 @@ func _tutor_targets() -> void:
 	Tutor.provide("card", func(cid: String) -> Rect2:
 		for c in hand_layer.get_children():
 			if c is UiCard and c.card_id == cid and c.visible:
+				# the lesson is about this card: its hand is held open so the card can be read and clicked
+				_hand_lesson = (c as UiCard).hero_id
+				_hand_lesson_frame = Engine.get_process_frames()
 				return c.get_global_rect()
 		return Rect2())
 	Tutor.provide("unit", func(id: String) -> Rect2:

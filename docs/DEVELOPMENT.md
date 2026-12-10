@@ -95,6 +95,17 @@ Rulings from the 2026-12-09 review, each with a test:
 - **Turning back** (`abandon_test`): `Run.abandon(keep)`; out of a fight it is a rout. Figures in `data/abbey.json` "abandon".
 - **Fight rolls**: `Combat._rand` is a 64-bit step with mixed output. Never take `% n` of a raw linear generator: its low bits cycle.
 
+## The hand row (2026-12-10)
+
+Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). The hand the pointer is on opens out, card beside card (`OPEN_SCALE` 0.7, down to 0.62 for a long hand before cards overlap); the other fans draw in and step aside just far enough to stay in view, so one sweep along the row opens each hand in turn. A card in the open hand lifts to full size on hover, as before. There is no list or panel: the cards are the menu (Cole: "your menu is the cards").
+
+- `main.gd`: `_layout_hands` (where each fan is centred), `_hand_pose` (one card's place), `_hand_rect` (a fan's strip of screen), `_hand_hover_tick` (which hand the pointer is on; a hand left behind draws in after 0.16 s), `_open_hand`.
+- A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
+- The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
+- A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- Hands are drawn in while the Ordo plays out.
+- `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
+
 ## Tests (headless)
 
 ```
