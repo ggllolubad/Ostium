@@ -186,7 +186,7 @@ module.exports = (S, BK, cfg = {}) => {
   let IFN = 0;
   // one flame lick as a smooth path: rising from base b, width w, height h, its body swaying and its tip hooked over
   const lick = (b, w, h, up, lean, curl) => { const ph = R() * 6.28, L = [], Rt = [], sx = -up[1], sy = up[0];
-    for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.85 * Math.pow(1 - t, 0.9) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * w * 0.22 * t + curl * w * 0.4 * Math.pow(t, 3);
+    for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.75 * Math.pow(Math.sin(Math.PI * (0.18 + t * 0.82)), 0.7) * Math.pow(1 - t, 0.35) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * w * 0.22 * t + curl * w * 0.4 * Math.pow(t, 3);
       const cx = b[0] + up[0] * h * t + off, cy = b[1] + up[1] * h * t; L.push([cx - sx * ww, cy - sy * ww]); Rt.push([cx + sx * ww, cy + sy * ww]); }
     return smooth([...L, ...Rt.reverse().slice(1)], true, 0.85); };
   function inkFire(X, Y, Z, w, h, o = {}) {

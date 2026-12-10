@@ -2,26 +2,29 @@
  "room": "silence_camp",
  "lights": [
   {
-   "u": 0.5,
-   "v": 0.02,
-   "kind": "sky",
-   "fill": true,
+   "u": 0.9679,
+   "v": 0.6375,
+   "kind": "flame",
    "col": [
-    0.967,
-    0.979,
-    1.0
+    1.0,
+    0.83,
+    0.667
    ],
-   "I": 0.6,
-   "range": 2400.0
+   "I": 0.886,
+   "range": 189.2
+  },
+  {
+   "u": 0.6486,
+   "v": 0.525,
+   "kind": "flame",
+   "col": [
+    1.0,
+    0.826,
+    0.666
+   ],
+   "I": 0.665,
+   "range": 180.4
   }
  ],
- "ambient": {
-  "col": [
-   0.884,
-   0.907,
-   0.95
-  ],
-  "level": 0.408
- },
- "made_by": "tools/art/room_probe.py"
+ "made_by": "tools/art/room_lights.py"
 }
