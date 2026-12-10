@@ -1,30 +1,63 @@
 'use strict';
-// The Weeping Figurehead (Icebound Fleet): the carved oak figurehead under a ship's bow, a woman with her hands at her
-// breast and her face lifted, worn smooth; real tears run from under her lowered lids and freeze in icicles off her
-// chin.
+// The Weeping Figurehead (Icebound Fleet): "A ship's figurehead, a woman carved in oak. She is crying real tears, and
+// they freeze." The bow of a ship locked in the ice, seen from the side and a little ahead: its planked hull sweeping
+// up to the stem, the bowsprit running out overhead. Under it she leans out from the stem, carved in brown oak, hair
+// streaming back into the hull's carving, hands crossed on her breast, her carved lids closed. Real tears run glassy
+// down her cheek and hang in an icicle off her chin; the ones that fell lie on the ice below as pearls.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
-  const C = plate('figurehead', { room: 'fleet_ice', crop: { cx: 0.2, zoom: 1.6, cy: 0.42, dim: 0.75 }, light: '#e0e8ee' });
-  // the bow seen from the side and a little ahead: the hull's planking sweeping up from the ice to the stem on the left,
-  // the bowsprit running out over her
-  C.cel(smooth([[1210, 300], [900, 330], [700, 360], [560, 420], [520, 560], [600, 760], [760, 900], [1210, 960]], true, 0.4), '#3a2a1c', { w: 7, rim: [-4, -4], hatch: 0.2 });
-  for (let i = 0; i < 9; i++) { const t = i / 9; C.raw(`<path d="M${f(1210)},${f(330 + t * 600)}C${f(900)},${f(350 + t * 560)} ${f(640 + t * 40)},${f(420 + t * 380)} ${f(560 + t * 160)},${f(430 + t * 440)}" stroke="#1a120a" stroke-width="3" fill="none"/>`); }
-  C.raw(`<path d="M560,420Q500,560 600,760" stroke="#5a4430" stroke-width="18" fill="none"/>`);
-  for (let i = 0; i < 8; i++) C.raw(`<path d="M${f(620 + i * 70)},${f(880 + i * 8)}l5,${30 + (i % 3) * 20}l5,-${30 + (i % 3) * 20}Z" fill="#e0f0f8" stroke="${INK}" stroke-width="2.5"/>`);
-  C.raw(`<path d="M720,330L80,150" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M720,330L80,150" stroke="#4a3424" stroke-width="32" stroke-linecap="round"/><path d="M720,318L80,138" stroke="#e8f0f4" stroke-width="7" opacity="0.6"/>`);
-  // the figurehead: a woman leaning out from the stem under the bowsprit, carved oak gone grey, hands at her breast
-  C.cel(smooth([[580, 420], [500, 380], [400, 420], [330, 520], [320, 660], [380, 760], [520, 800], [590, 740], [560, 600]], true, 0.6), '#7a6a56', { w: 7, shadow: T.shR([470, 380]), rim: [-5, -4], rimW: 8 });
-  for (let i = 0; i < 5; i++) C.line(`M${400 + i * 30},${440 + i * 10}q-20,170 20,${320 - i * 26}`, { w: 3, col: '#3a2e22', op: 0.7 });
-  C.cel(smooth([[360, 520], [420, 480], [490, 520], [460, 570], [390, 572]], true, 0.6), '#8a7a64', { w: 5 });
-  // her head lifted, the face worn smooth, the lids lowered, the tears running down and freezing off her chin
-  const H = [380, 330];
-  C.cel(smooth([[H[0] - 70, H[1] + 20], [H[0] - 60, H[1] - 50], [H[0] - 10, H[1] - 80], [H[0] + 50, H[1] - 60], [H[0] + 70, H[1]], [H[0] + 40, H[1] + 60], [H[0] - 20, H[1] + 70]], true, 0.7), '#8a7a64', { w: 6, shadow: T.shR([H[0] + 10, H[1] - 80]) });
-  C.cel(smooth([[H[0] + 10, H[1] - 80], [H[0] + 80, H[1] - 70], [H[0] + 140, H[1] - 10], [H[0] + 180, H[1] + 120], [H[0] + 120, H[1] + 80], [H[0] + 70, H[1] + 10]], true, 0.6), '#6a5a48', { w: 6, rim: [-3, -3] });
-  C.raw(`<path d="M${H[0] - 46},${H[1] - 10}q14,8 28,0M${H[0] - 4},${H[1] - 14}q14,8 28,0" stroke="#2a2016" stroke-width="4" fill="none"/><path d="M${H[0] - 20},${H[1]}l-6,22l10,2" stroke="#2a2016" stroke-width="3" fill="none"/><path d="M${H[0] - 26},${H[1] + 40}q12,4 24,0" stroke="#2a2016" stroke-width="3.5" fill="none"/>`);
-  for (const [x, l] of [[H[0] - 36, 110], [H[0] + 8, 120]]) C.raw(`<path d="M${x},${H[1] - 4}q-4,${l * 0.5} 2,${l}" stroke="#d8ecf8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9"/>`);
-  for (let i = 0; i < 5; i++) C.raw(`<path d="M${H[0] - 40 + i * 14},${H[1] + 66}l5,${40 + (i % 3) * 26}l5,-${40 + (i % 3) * 26}Z" fill="#e8f6fc" stroke="${INK}" stroke-width="2.5"/>`);
-  C.glow(H[0] - 14, H[1] + 100, 60, '#e8f6fc', 0.5);
-  C.safe('face', H[0], H[1]);
+  const C = plate('figurehead', { room: 'fleet_ice', crop: { cx: 0.2, zoom: 1.6, cy: 0.42, dim: 0.7 }, light: '#e0e8ee' });
+  const L = '#e0e8ee', cel = (pts, col, k, t = 0.6, o = {}) => C.cel(smooth(pts, true, t), col, Object.assign({ w: 6, shadow: F.crescent(pts, k, undefined, t), hatch: 0.25, rim: [-4, -4], rimW: 6, rimCol: L }, o));
+  // the bowsprit overhead, running out to the upper left
+  C.raw(`<path d="M760,190L-20,40" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M760,190L-20,40" stroke="#4a3624" stroke-width="34" stroke-linecap="round"/><path d="M760,178L-20,28" stroke="#8a7a68" stroke-width="5" opacity="0.6"/>`);
+  for (const x of [200, 420]) C.raw(`<path d="M${x},${f(40 + (x + 20) * 0.19)}L${x + 60},${f(260)}" stroke="${INK}" stroke-width="7"/>`);
+  // the hull: the stem a long curve, planks following it, the rail along the top, frozen into the ice at the foot
+  // the bow: the stem a long curve, the planks running back from it and opening out along the hull, like a fan
+  const stem = t => { const a = [720, 70], c = [470, 420], b = [600, 980]; return [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]]; };
+  const sp = []; for (let i = 0; i <= 12; i++) sp.push(stem(i / 12));
+  const hull = [[1210, 50], [1210, 1000]].concat(sp.slice().reverse());
+  cel(hull, '#3a2a1c', 90, 0.3, { hatch: 0.2 });
+  for (let i = 1; i < 12; i++) { const p = stem(i / 12); C.raw(`<path d="M${f(p[0])},${f(p[1])}Q${f(p[0] + 260)},${f(p[1] + 10 - i * 4)} 1210,${f(60 + i * 82)}" stroke="#140c06" stroke-width="4" fill="none"/>`); }
+  // the stem post itself, a heavy timber down the leading edge
+  C.raw(`<path d="M720,70Q470,420 600,980" stroke="${INK}" stroke-width="44" fill="none"/><path d="M720,70Q470,420 600,980" stroke="#5a4028" stroke-width="32" fill="none"/>`);
+  C.raw(`<path d="M690,112L1210,72" stroke="${INK}" stroke-width="30"/><path d="M690,112L1210,72" stroke="#5a4430" stroke-width="20"/>`);
+  // frost on the planking, heaviest low down
+  C.haze(900, 880, 700, 200, '#e8f0f4', 0.45);
+  // the ice the ship is locked in
+  C.raw(`<path d="M-10,930Q600,900 1210,940L1210,1090L-10,1090Z" fill="#b8c8d0" stroke="${INK}" stroke-width="5"/>`);
+  for (let i = 0; i < 7; i++) C.raw(`<path d="M${f(C.r() * 1200)},${f(960 + C.r() * 110)}l${f(60 + C.r() * 120)},${f((C.r() - 0.5) * 30)}" stroke="#7a8c96" stroke-width="2.5"/>`);
+  C.raw('<g transform="translate(-150,-110) scale(1.22)">');
+  // her: leaning out from the stem under the bowsprit, oak, the hair flowing back into a scroll on the stem
+  const oak = '#8a6440';
+  // the hair: carved locks streaming back from the brow and down over the stem
+  for (const [dx, dy, col] of [[60, 20, '#5a3e24'], [30, 0, '#6a4a2c'], [0, -10, '#7a5634']]) {
+    const lock = [[480, 250 + dy], [540, 236 + dy], [610 + dx, 290 + dy], [650 + dx, 400 + dy], [620 + dx, 520 + dy], [640 + dx, 580 + dy], [590 + dx, 560 + dy], [580 + dx, 470 + dy], [560 + dx * 0.5, 380 + dy], [500, 320 + dy]];
+    cel(lock, col, 18, 0.7);
+    C.line(`M${500},${270 + dy}Q${600 + dx},${330 + dy} ${610 + dx},${500 + dy}`, { w: 2.6, op: 0.55 }); }
+  const body = [[470, 410], [520, 420], [560, 500], [572, 580], [620, 640], [680, 650], [690, 700], [600, 700], [520, 650], [470, 590], [440, 520], [430, 460]];
+  cel(body, oak, 34, 0.65);
+  for (let i = 0; i < 3; i++) C.line(`M${470 + i * 14},${560 + i * 18}Q${520 + i * 10},${650 + i * 6} ${620 + i * 10},${672 + i * 6}`, { w: 2.6, op: 0.55 });
+  C.raw('<path d="M690,676a22,22 0 1,1 -30,-20a12,12 0 1,1 14,12" fill="none" stroke="#1a120a" stroke-width="6"/>');
+  // the head in profile, facing out over the ice: brow, nose, lips, chin; the lid carved closed
+  const head = [[482, 258], [516, 250], [544, 290], [542, 350], [520, 400], [480, 420], [454, 408], [446, 392], [436, 386], [440, 372], [430, 366], [436, 356], [420, 340], [438, 326], [436, 300], [450, 272]];
+  cel(head, oak, 22, 0.55);
+  C.line('M456,316q12,6 24,-2', { w: 3 }); C.line('M462,318l-2,6M470,320l-1,7', { w: 2 });
+  C.line('M446,384q8,4 14,0', { w: 2.5 });
+  // the neck down into the breast, the hands crossed on it
+  cel([[478, 396], [506, 392], [524, 432], [500, 448], [474, 432]], oak, 8, 0.9, { rim: false });
+  for (const [a, b] of [[[540, 470], [460, 510]], [[530, 500], [470, 470]]]) { const pts = F.limb(a, b, 22, 18); cel(pts, oak, 10, 0.7); }
+  F.hand(C, [462, 510], [-1, 0.4], 48, { mode: 'limp', skin: oak, face: -1 });
+  F.hand(C, [472, 470], [-1, -0.4], 48, { mode: 'limp', skin: oak, face: -1 });
+  // the tears: glassy runnels from under the lid down the cheek, an icicle hanging off the chin
+  C.raw(`<path d="M462,324Q458,350 452,378" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M462,324Q458,350 452,378" stroke="#d8eef8" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  C.raw(`<path d="M446,404L452,404L449,480Z" fill="#d8eef8" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M440,406L444,406L442,440Z" fill="#d8eef8" stroke="${INK}" stroke-width="3"/>`);
+  C.glow(450, 420, 60, '#ffffff', 0.6);
+  C.raw('</g>');
+  // the tears that fell: frozen pearls in a scatter on the ice under her
+  for (let i = 0; i < 16; i++) { const x = 340 + C.r() * 260, y = 960 + C.r() * 70, r = 7 + C.r() * 6;
+    C.raw(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#e8f0f2" stroke="${INK}" stroke-width="3"/><circle cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.3)}" r="${f(r * 0.3)}" fill="#ffffff"/>`); }
+  C.glow(460, 1000, 160, '#e8f4ff', 0.35);
+  C.safe('face', 450, 340);
   return C.svg();
 };

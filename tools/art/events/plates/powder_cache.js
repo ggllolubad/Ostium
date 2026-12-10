@@ -13,7 +13,7 @@ module.exports = () => {
   C.cel(poly([[140, 110], [1060, 100], [1060, 150], [140, 160]]), '#3a2a1c', { w: 6 });
   C.floor(900, '#1a140e');
   // the kegs: a pyramid of barrels lying on their sides, heads toward us
-  const keg = (x, y, r) => { C.cel(`M${x - r},${y}a${r},${r * 1.08} 0 1,0 ${2 * r},0a${r},${r * 1.08} 0 1,0 ${-2 * r},0Z`, '#6a4a2e', { w: 6, shadow: T.shR([x + r * 0.2, y - r]), rim: [-3, -3], rimCol: '#ffc070' });
+  const keg = (x, y, r) => { C.cel(`M${x - r},${y}a${r},${r * 1.08} 0 1,0 ${2 * r},0a${r},${r * 1.08} 0 1,0 ${-2 * r},0Z`, '#6a4a2e', { w: 6, shadow: T.shO([x + r * 0.2, y - r]), rim: [-3, -3], rimCol: '#ffc070' });
     for (const k of [0.82, 0.6]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${f(r * k)}" ry="${f(r * k * 1.08)}" fill="none" stroke="#2a1a0e" stroke-width="3"/>`);
     C.raw(`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * 1.08)}" fill="none" stroke="#3a3632" stroke-width="12"/>`); };
   for (const [x, y] of [[380, 800], [560, 800], [740, 800], [920, 800], [470, 640], [650, 640], [830, 640], [560, 480], [740, 480]]) keg(x, y, 92);

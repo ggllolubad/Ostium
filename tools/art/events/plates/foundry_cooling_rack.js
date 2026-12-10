@@ -3,6 +3,7 @@
 // shop at an angle. One went cold long ago and is dull grey; one has never cooled and glows orange, lighting the blades
 // beside it and the scorched wall behind.
 const { plate, smooth, poly, f, INK } = require('../plate');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
   const C = plate('foundry_cooling_rack', { room: 'foundry_floor', crop: { cx: 0.47, zoom: 1.25, cy: 0.42, dim: 0.5 }, light: '#ffa04a' });
   C.shade(480, 1080, 0.65);
@@ -14,7 +15,9 @@ module.exports = () => {
   const N = 7, hot = 4, cold = 1, ts = Array.from({ length: N }, (_, i) => 0.1 + i * 0.13);
   const H0 = at(ts[hot]);
   // scorch on the wall behind the hot blade, and its glow on wall and floor
-  C.shadowAt(H0[0] + 30, 330, 230, 300, 0.6);
+  // the scorch on the wall: soot thrown up the planks above where the hot one hangs, black at the root, feathering out
+  { const sc = 'sc' + C.id_(); C.def(`<filter id="${sc}" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="60"/><feGaussianBlur stdDeviation="4"/></filter>`);
+    C.raw(`<path d="M${H0[0] - 120},${H0[1] + 300}Q${H0[0] - 160},${H0[1] - 40} ${H0[0] - 60},${-10}L${H0[0] + 120},${-10}Q${H0[0] + 200},${H0[1] - 40} ${H0[0] + 130},${H0[1] + 300}Z" fill="#050302" opacity="0.75" filter="url(#${sc})"/>`); }
   C.lightPool(H0[0], 520, 460, '#ff7a22', 0.55);
   C.lightPool(H0[0], floorY(ts[hot]) + 10, 300, '#ff6a12', 0.5);
   C.shadowAt(560, 900, 560, 40, 0.65);
@@ -47,13 +50,23 @@ module.exports = () => {
     } else {
       const base = isCold ? '#8e8e8c' : '#4c4642', near = Math.max(0, 1 - Math.abs(i - hot) / 2.5);
       C.cel(tang, '#3a3632', { w: 4 });
-      C.cel(blade, base, { shadow: right, sh: isCold ? 'rgba(40,40,44,0.45)' : undefined, w: 5, rim: near ? [i < hot ? -6 : 6, 0] : null, rimCol: '#ffa04a', rimW: 6 + near * 12 });
+      // forged steel: dark flats either side of a bright ground edge, not a plank
+      const stl = isCold ? C.lin('#6a6a68', '#6a6a68', 0, [[0, '#5a5a58'], [0.45, '#a8a8a4'], [0.55, '#7a7a78'], [1, '#4a4a48']]) : C.lin('#2a2624', '#2a2624', 0, [[0, '#2a2624'], [0.45, '#6a625a'], [0.55, '#3a3430'], [1, '#1e1a18']]);
+      C.cel(blade, stl, { shadow: right, sh: isCold ? 'rgba(40,40,44,0.35)' : 'rgba(10,6,4,0.35)', hatch: 0, tone: 0, w: 5, rim: near ? [i < hot ? -6 : 6, 0] : null, rimCol: '#ffa04a', rimW: 6 + near * 12 });
+      C.line(`M${f(x - w / 2 + 4)},${f(sh + 6)}L${f(x - w / 2 + 5)},${f(sh + len * 0.6)}L${f(x - 2)},${f(pt - 8)}`, { w: 2.5, col: isCold ? '#e0e0dc' : '#c8b8a0', op: 0.7 });
       // the bevel: a ridge down the middle, its lit side lighter
       C.line(`M${f(x)},${f(sh + 10)}L${f(x)},${f(pt - 20)}`, { w: 2.5, col: isCold ? '#5e5e5c' : '#1e1a16', op: 0.9 });
       if (!isCold) C.line(`M${f(x - w * 0.3)},${f(sh + 24)}L${f(x - w * 0.24)},${f(sh + len * 0.6)}`, { w: 3, col: '#e8dcc8', op: 0.4 });
       if (near) C.raw(`<path d="${blade}" fill="#ff8a2a" opacity="${(near * 0.28).toFixed(2)}" style="mix-blend-mode:screen"/>`);
-      for (let k = 0; k < 7; k++) C.raw(`<ellipse cx="${f(x + (C.r() - 0.5) * w * 0.6)}" cy="${f(sh + C.r() * len * 0.85)}" rx="${f(2 + C.r() * 4)}" ry="${f(1 + C.r() * 2)}" fill="${isCold ? '#6a645e' : '#16100c'}" opacity="0.75"/>`);
+      for (let k = 0; k < 3; k++) C.raw(`<ellipse cx="${f(x + (C.r() - 0.5) * w * 0.6)}" cy="${f(sh + C.r() * len * 0.85)}" rx="${f(2 + C.r() * 4)}" ry="${f(1 + C.r() * 2)}" fill="${isCold ? '#6a645e' : '#16100c'}" opacity="0.75"/>`);
     }
   });
+  // in front, on the floor: the quench tub, its water steaming where a blade went in, and a pair of tongs left on the rim
+  const QX = 300, QY = 1000;
+  C.cel(smooth([[QX - 200, QY - 110], [QX + 200, QY - 120], [QX + 180, QY + 80], [QX - 180, QY + 90]], true, 0.3), '#3a2a1c', { w: 6, shadow: F.crescent([[QX - 200, QY - 110], [QX + 200, QY - 120], [QX + 180, QY + 80], [QX - 180, QY + 90]], 50), rim: [6, -4], rimCol: '#ffa04a' });
+  for (const y of [QY - 60, QY + 30]) C.raw(`<path d="M${QX - 196},${y}Q${QX},${y + 14} ${QX + 194},${y - 6}" stroke="${INK}" stroke-width="14" fill="none"/><path d="M${QX - 196},${y}Q${QX},${y + 14} ${QX + 194},${y - 6}" stroke="#3a3632" stroke-width="7" fill="none"/>`);
+  C.raw(`<ellipse cx="${QX}" cy="${QY - 114}" rx="198" ry="34" fill="#141210" stroke="${INK}" stroke-width="6"/><ellipse cx="${QX + 40}" cy="${QY - 112}" rx="120" ry="16" fill="#ff8a2a" opacity="0.18"/>`);
+  T.puffs(C, QX + 20, QY - 120, 300, 70, { op: 0.3, n: 9, drift: 40, col: '#e8e0d8' });
+  C.raw(`<path d="M${QX + 60},${QY - 150}L${QX + 330},${QY - 40}M${QX + 70},${QY - 130}L${QX + 336},${QY - 20}" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path d="M${QX + 60},${QY - 150}L${QX + 330},${QY - 40}M${QX + 70},${QY - 130}L${QX + 336},${QY - 20}" stroke="#4a4642" stroke-width="7" stroke-linecap="round"/>`);
   return C.svg();
 };

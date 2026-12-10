@@ -1,31 +1,55 @@
 'use strict';
-// An Eel Nest (Drowned Kingdom): the passage narrows to a pool thick with eels, knotting and turning at the surface; on
-// the ledge across the pool, a glint of gold.
+// An Eel Nest (anywhere): "The passage narrows to a pool thick with eels. On the far side, a glint of gold." Down a
+// stone passage that closes in toward its far end, the floor is all black water, and the water is all eels: wet backs
+// arching out of it, one rearing with its jaw open, the rest a knot under the surface. Beyond them a dry step with a
+// spill of coins catching the only light.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
-  const C = plate('eel_nest', { room: 'belfry', crop: { cx: 0.5, zoom: 1.5, cy: 0.42, dim: 0.5 }, light: '#a8c8c0' });
-  // the narrowing passage: two walls closing in toward the far ledge
-  C.cel(poly([[-10, -10], [420, 120], [460, 560], [300, 760], [-10, 1090]]), '#2a3230', { w: 6, hatch: 0.3 });
-  C.cel(poly([[1210, -10], [800, 120], [760, 560], [920, 760], [1210, 1090]]), '#263030', { w: 6, hatch: 0.35 });
-  // the far ledge and the glint on it
-  C.cel(poly([[420, 470], [800, 470], [790, 540], [430, 540]]), '#4a524e', { w: 5 });
-  C.glow(640, 466, 70, '#e8c870', 0.9);
-  T.coins(C, [[620, 470], [646, 462], [664, 474], [636, 480]], 0, 4, { col: '#a88a4a', hi: '#f0d890', size: 11 });
-  // the pool, black-green, filling the floor of the passage
-  C.raw(`<path d="M430,540L790,540L1120,1090L80,1090Z" fill="#0c1614" stroke="${INK}" stroke-width="4"/>`);
-  // the eels: dark sinuous bodies over and under one another, pale bellies turning up
-  const eel = (pts, w) => { const P = require('../plate'); const L = [], R = [];
-    for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1, n = [-d[1] / l, d[0] / l], ww = w / 2 * (i === 0 ? 0.25 : 1 - 0.15 * (i / pts.length));
-      L.push([pts[i][0] + n[0] * ww, pts[i][1] + n[1] * ww]); R.push([pts[i][0] - n[0] * ww, pts[i][1] - n[1] * ww]); }
-    C.cel(smooth([...L, ...R.slice().reverse()], true, 0.7), '#1c2620', { w: 5, hatch: 0, tone: 0.25, rim: [-2, -4], rimCol: '#9ab8a8', rimW: 5, shadow: smooth([...pts, ...R.slice().reverse()], true, 0.7) });
-    C.raw(`<path d="${smooth(pts.slice(1), false, 0.7)}" stroke="#7a8a60" stroke-width="${f(w * 0.12)}" fill="none" opacity="0.5" transform="translate(0 ${f(w * 0.28)})"/>`); };
-  // few but big: long thick bodies in S-curves, crossing over and under, heads lifted, tails trailing into the dark
-  const bodies = [[[260, 1060], [420, 960], [380, 860], [520, 780], [640, 820], [700, 760]], [[980, 1060], [820, 980], [880, 880], [760, 820], [660, 700], [580, 640]],
-    [[460, 1080], [560, 990], [700, 1000], [800, 920], [900, 960]], [[300, 900], [420, 860], [520, 900], [600, 860], [560, 760], [480, 700]], [[880, 800], [780, 740], [720, 660], [640, 600]]];
-  bodies.forEach((pts, i) => { const w = 48 - i * 4; eel(pts, w); const e = pts[pts.length - 1], q = pts[pts.length - 2], a = Math.atan2(e[1] - q[1], e[0] - q[0]) * 180 / Math.PI;
-    C.raw(`<g transform="translate(${e[0]},${e[1]}) rotate(${f(a)})"><path d="M-10,${-w * 0.45}C${w * 0.5},${-w * 0.55} ${w * 0.9},${-w * 0.2} ${w},0C${w * 0.85},${w * 0.25} ${w * 0.4},${w * 0.45} -10,${w * 0.45}Z" fill="#1c2620" stroke="${INK}" stroke-width="5"/><path d="M${w * 0.3},${w * 0.1}l${w * 0.6},-2" stroke="${INK}" stroke-width="3"/></g>`); });
-  for (let i = 0; i < 20; i++) C.raw(`<path d="M${f(380 + C.r() * 440)},${f(580 + C.r() * 480)}q15,-6 30,0" stroke="#a8c8c0" stroke-width="2" fill="none" opacity="0.4"/>`);
-  C.safe('gold', 640, 470);
+  const C = plate('eel_nest', { room: 'belfry', crop: { cx: 0.5, zoom: 1.5, cy: 0.42, dim: 0.4 }, light: '#a8c8c0' });
+  // the passage in perspective: walls closing toward a far arch at the upper right of centre
+  const V = [690, 360];
+  C.raw(`<path d="M-10,-10L560,250L560,560L-10,1090Z" fill="#26241e"/><path d="M1210,-10L820,250L820,560L1210,1090Z" fill="#1e1c18"/><path d="M-10,-10L1210,-10L820,250L560,250Z" fill="#141210"/>`);
+  // coursed stone: the bed joints running to the far end, the joints between stones staggered course by course
+  for (let j = 0; j < 10; j++) { const y = -10 + j * 115; C.raw(`<path d="M-10,${y}L560,${f(250 + (y - 250) * 0.4)}" stroke="#0e0c0a" stroke-width="4"/><path d="M1210,${y}L820,${f(250 + (y - 250) * 0.4)}" stroke="#0a0908" stroke-width="4"/>`);
+    for (let i = 0; i < 6; i++) { const t = Math.pow((i + (j % 2) * 0.5) / 6, 1.4), y2 = y + 115; if (t > 0.98) continue;
+      const xl = -10 + 570 * t, a1 = -10 + 260 * t + (y + 10) * (1 - t * 0.6) / 1, ya = y + (250 - y) * t * 0.6, yb = y2 + (250 - y2) * t * 0.6;
+      C.raw(`<path d="M${f(xl)},${f(ya)}L${f(xl)},${f(yb)}" stroke="#0e0c0a" stroke-width="${f(4 - t * 2)}"/><path d="M${f(1210 - 390 * t)},${f(ya)}L${f(1210 - 390 * t)},${f(yb)}" stroke="#0a0908" stroke-width="${f(4 - t * 2)}"/>`); } }
+  // the far step, dry, and the coins on it in a cold shaft of light
+  C.raw(`<path d="M560,250L820,250L820,520L560,520Z" fill="#0a0808"/><path d="M590,470L800,470L820,530L560,530Z" fill="#4a4438" stroke="${INK}" stroke-width="4"/>`);
+  C.raw(`<path d="M640,250L760,250L790,500L610,500Z" fill="#c8dcd8" opacity="0.12"/>`);
+  T.coins(C, [[640, 486], [672, 492], [700, 484], [730, 494], [690, 500], [655, 500], [756, 488], [716, 470]], 0, 8, { col: '#b8a060', hi: '#f0e0a0', size: 13 });
+  C.glow(698, 488, 110, '#f0dca0', 0.8); C.lightPool(698, 488, 200, '#f0dca0', 0.4);
+  // the water filling the floor from wall to wall
+  C.raw(`<path d="M560,530L820,530L1210,1090L-10,1090Z" fill="#0c1412" stroke="${INK}" stroke-width="4"/>`);
+  // eels: a tapered body along a curve, dark and wet, a fin along the back, a pale throat; nosing out of or back into
+  // the water, each break ringed with ripples
+  const eel = (cl, w, { jaw = false, prof } = {}) => {
+    const n = cl.length, L = [], R = [];
+    for (let i = 0; i < n; i++) { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(n - 1, i + 1)], u = F.limb ? [b[0] - a[0], b[1] - a[1]] : 0, l = Math.hypot(u[0], u[1]) || 1, v = [-u[1] / l, u[0] / l], t = i / (n - 1), ww = w * (prof === 'arch' ? 0.85 + Math.sin(t * Math.PI) * 0.15 : t < 0.15 ? 0.7 + t * 2 : 1 - (t - 0.15) * 0.95);
+      L.push([cl[i][0] + v[0] * ww, cl[i][1] + v[1] * ww]); R.push([cl[i][0] - v[0] * ww, cl[i][1] - v[1] * ww]); }
+    const out = L.concat(R.reverse());
+    C.cel(smooth(out, true, 0.7), '#1c2416', { w: 5, shadow: F.crescent(out, w * 0.5), hatch: 0.2, rim: [-4, -4], rimW: 5 });
+    C.line(smooth(L.slice(1), false, 0.7), { w: 4, col: '#9ab0a0', op: 0.7 });
+    C.line(smooth(R.slice(1, -1).map((p, i) => p), false, 0.7), { w: 3, col: '#a8a070', op: 0.5 });
+    if (jaw) { const h = cl[0], d = [cl[0][0] - cl[1][0], cl[0][1] - cl[1][1]], l = Math.hypot(d[0], d[1]), u = [d[0] / l, d[1] / l], v = [-u[1], u[0]];
+      const tip = [h[0] + u[0] * w * 1.6, h[1] + u[1] * w * 1.6], up = [tip[0] + v[0] * w * 0.9, tip[1] + v[1] * w * 0.9], lo = [tip[0] - v[0] * w * 0.5 + u[0] * -w * 0.3, tip[1] - v[1] * w * 0.5 + u[1] * -w * 0.3];
+      C.cel(poly([[h[0] + v[0] * w * 0.7, h[1] + v[1] * w * 0.7], up, [h[0] + u[0] * w * 0.4, h[1] + u[1] * w * 0.4], lo, [h[0] - v[0] * w * 0.7, h[1] - v[1] * w * 0.7]]), '#26301e', { w: 5 });
+      C.fill(poly([[h[0] + u[0] * w * 0.3, h[1] + u[1] * w * 0.3], [up[0] - u[0] * 8, up[1] - u[1] * 8], [lo[0] + v[0] * 6, lo[1] + v[1] * 6]]), '#5a1a14', 0.9);
+      for (let k = 0; k < 4; k++) { const p = [h[0] + u[0] * w * (0.5 + k * 0.28) + v[0] * w * 0.5, h[1] + u[1] * w * (0.5 + k * 0.28) + v[1] * w * 0.5]; C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(-v[0] * 9)},${f(-v[1] * 9)}" stroke="#e8e0cc" stroke-width="3"/>`); } }
+  };
+  const ring = (x, y, r) => { for (const k of [1, 1.6]) C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(r * k)}" ry="${f(r * k * 0.3)}" fill="none" stroke="#7a9a92" stroke-width="2.5" opacity="${0.8 / k}"/>`); };
+  const arc = (x0, x1, y, h, w) => { const cl = []; for (let i = 0; i <= 10; i++) { const t = i / 10; cl.push([x0 + (x1 - x0) * t, y - Math.sin(t * Math.PI) * h]); } eel(cl, w, { prof: 'arch' }); ring(x0, y, w * 1.4); ring(x1, y, w); };
+  // the far ones small, the near ones large
+  arc(600, 680, 600, 30, 9); arc(700, 790, 620, 40, 10); arc(520, 640, 680, 50, 13); arc(720, 870, 700, 60, 14);
+  arc(380, 560, 800, 70, 20); arc(820, 1020, 790, 80, 22); arc(620, 760, 860, 60, 18);
+  arc(60, 330, 960, 110, 30); arc(900, 1180, 1000, 90, 32);
+  for (let i = 0; i < 16; i++) { const y = 620 + C.r() * 420, half = 120 + (y - 530) * 0.9, x0 = 690 - half + C.r() * half * 1.6, sc = (y - 500) / 560; arc(x0, x0 + 60 + sc * 160, y, 20 + sc * 70, 6 + sc * 22); }
+  // the one rearing at us out of the middle, jaw open
+  const cl = []; for (let i = 0; i <= 14; i++) { const t = i / 14; cl.push([560 + Math.sin(t * 5) * 50 * (1 - t) + t * 40, 560 + t * 440]); }
+  eel(cl, 36, { jaw: true }); ring(600, 1000, 80);
+  // the knot of them under the surface, seen as darker coils
+  for (let i = 0; i < 14; i++) { const x = 200 + C.r() * 800, y = 760 + C.r() * 300; C.raw(`<path d="M${f(x)},${f(y)}q40,-20 80,0t80,0" stroke="#050806" stroke-width="${f(10 + C.r() * 12)}" fill="none" opacity="0.5" stroke-linecap="round"/>`); }
+  C.safe('gold', 698, 488);
   return C.svg();
 };

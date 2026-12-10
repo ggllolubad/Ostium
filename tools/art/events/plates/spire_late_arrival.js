@@ -1,40 +1,51 @@
 'use strict';
-// The Late Arrival (Stilled Spire): a spiral stair of stone, rimed with frost, climbing round its column; one line of
-// bootprints going up it, crisp at the bottom and fading with age toward the top; a clock face in the wall with ice
-// over its hands.
+// The Late Arrival (Stilled Spire): "Footprints in the frost lead up the stair ahead of you. They are your own, and
+// they are older than you are." From the foot of a spiral stair: wedge-shaped treads winding up and round a central
+// column, every tread white with frost, and up them one line of bootprints, sharp on the first steps and fading as
+// they climb. In the curved wall a clock face, iced over, its hands stopped under the ice.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
-  const C = plate('spire_late_arrival', { room: 'spire_stair', crop: { cx: 0.55, zoom: 1.4, cy: 0.42, dim: 0.55 }, light: '#dce8f0' });
-  // the curved wall of the stair well
-  T.blockWall(C, -10, -10, 1210, 1090, { col: '#34323a', course: 90 });
-  const vg = 'vg' + C.id_(); C.def(`<radialGradient id="${vg}" cx="0.45" cy="0.55" r="0.7"><stop offset="0.4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient>`);
-  C.raw(`<rect width="1200" height="1080" fill="url(#${vg})"/>`);
-  // the clock face in the wall, upper right, iced over
-  const K = [900, 250], R = 120;
-  C.cel(`M${K[0] - R - 20},${K[1]}a${R + 20},${R + 20} 0 1,0 ${2 * R + 40},0a${R + 20},${R + 20} 0 1,0 ${-2 * R - 40},0Z`, '#4a4640', { w: 6, rim: [-3, -3] });
-  C.cel(`M${K[0] - R},${K[1]}a${R},${R} 0 1,0 ${2 * R},0a${R},${R} 0 1,0 ${-2 * R},0Z`, '#c8c0a8', { w: 5, hatch: 0 });
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; C.raw(`<path d="M${f(K[0] + Math.cos(a) * R * 0.78)},${f(K[1] + Math.sin(a) * R * 0.78)}L${f(K[0] + Math.cos(a) * R * 0.92)},${f(K[1] + Math.sin(a) * R * 0.92)}" stroke="${INK}" stroke-width="${i % 3 ? 3 : 6}"/>`); }
-  C.raw(`<path d="M${K[0]},${K[1]}L${K[0] - 4},${K[1] - 78}M${K[0]},${K[1]}L${K[0] + 50},${K[1] - 30}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle cx="${K[0]}" cy="${K[1]}" r="8" fill="${INK}"/>`);
-  T.iceOver(C, `M${K[0] - R + 10},${K[1] - 20}C${K[0] - 60},${K[1] - 130} ${K[0] + 70},${K[1] - 120} ${K[0] + R - 10},${K[1] - 40}C${K[0] + 90},${K[1] + 40} ${K[0] - 60},${K[1] + 60} ${K[0] - R + 10},${K[1] - 20}Z`, { op: 0.45 });
-  for (let i = 0; i < 9; i++) C.raw(`<path d="M${f(K[0] - 60 + i * 15)},${f(K[1] + R + 16)}l4,${f(16 + (i % 3) * 12)}l4,${f(-16 - (i % 3) * 12)}" fill="#d8ecf4" stroke="${INK}" stroke-width="2.5"/>`);
-  // the stair: wedge treads winding up from the near bottom left, round the column on the left and away up the right
-  // the treads climb round the column: each a wedge, narrow at the column and deep at the wall, with its riser below its
-  // front edge; higher steps are shorter as they turn away round the curve, until the stair passes out of sight
-  const N = 10, treads = [];
-  for (let i = 0; i < N; i++) { const t = i / (N - 1), y = 1000 - t * 820, W = 820 * Math.cos(t * 1.25) + 40, dIn = 26 - t * 8, dOut = 110 - t * 50, rise = 56 - t * 22, sk = 40 * t;
-    treads.push({ t, front: [[300, y], [300 + W, y - sk]], back: [[300, y - dIn], [300 + W + 30 - t * 40, y - sk - dOut]], rise }); }
-  for (let i = N - 1; i >= 0; i--) { const { t, front, back, rise } = treads[i];
-    const top = [front[0], back[0], back[1], front[1]];
-    C.cel(poly([front[0], front[1], [front[1][0], front[1][1] + rise], [front[0][0], front[0][1] + rise]]), '#2a2830', { w: 4.5, hatch: 0.3 });
-    C.cel(poly(top), '#5e5c66', { w: 5, rim: [-2, -3] });
-    C.raw(`<path d="${poly(top)}" fill="#e8f0f4" opacity="0.5"/><path d="M${f(front[0][0])},${f(front[0][1])}L${f(front[1][0])},${f(front[1][1])}" stroke="#f4f8fa" stroke-width="4" opacity="0.7"/>`);
-    // a pair of bootprints on each tread, fading with age toward the top
-    const m = [300 + (front[1][0] - 300) * 0.42, (front[0][1] + back[1][1]) / 2 - 2], op = Math.max(0.05, 0.95 - t * 1.05), k = 1 - t * 0.4;
-    C.raw(`<ellipse cx="${f(m[0])}" cy="${f(m[1])}" rx="${f(24 * k)}" ry="${f(9 * k)}" fill="#24242c" opacity="${op.toFixed(2)}" transform="rotate(-8 ${f(m[0])} ${f(m[1])})"/><ellipse cx="${f(m[0] + 34 * k)}" cy="${f(m[1] - 1)}" rx="${f(12 * k)}" ry="${f(8 * k)}" fill="#24242c" opacity="${op.toFixed(2)}"/>`);
-  }
-  C.cel(poly([[150, -10], [310, -10], [310, 1090], [150, 1090]]), '#3e3c44', { w: 6, shadow: T.shR([250, 0]), rim: [-3, 0] });
-  C.haze(600, 980, 900, 160, '#e0ecf4', 0.25);
+  const C = plate('spire_late_arrival', { room: 'spire_stair', crop: { cx: 0.55, zoom: 1.4, cy: 0.42, dim: 0.42 }, light: '#dce8f0' });
+  // the curved wall of the stairwell
+  C.raw(`<rect x="0" y="0" width="1200" height="1080" fill="#20262c" opacity="0.7"/>`);
+  for (let j = 0; j < 12; j++) { const y = j * 96; C.raw(`<path d="M-10,${y}Q600,${y + 40} 1210,${y}" stroke="#0e1216" stroke-width="4" fill="none"/>`);
+    for (let i = 0; i < 9; i++) { const x = (i + (j % 2) * 0.5) * 150; C.raw(`<path d="M${x},${y + 4 + 40 * (1 - Math.pow((x - 600) / 620, 2)) * 0.9}l0,90" stroke="#0e1216" stroke-width="3"/>`); } }
+  // the clock in the wall at the upper right, iced over
+  const K = [940, 250];
+  C.raw(`<circle cx="${K[0]}" cy="${K[1]}" r="118" fill="#3a3430" stroke="${INK}" stroke-width="8"/><circle cx="${K[0]}" cy="${K[1]}" r="96" fill="#c8c0a8" stroke="${INK}" stroke-width="5"/>`);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; C.raw(`<path d="M${f(K[0] + Math.cos(a) * 80)},${f(K[1] + Math.sin(a) * 80)}L${f(K[0] + Math.cos(a) * 92)},${f(K[1] + Math.sin(a) * 92)}" stroke="${INK}" stroke-width="${i % 3 ? 3 : 6}"/>`); }
+  C.raw(`<path d="M${K[0]},${K[1]}L${K[0] - 40},${K[1] - 50}M${K[0]},${K[1]}L${K[0] + 66},${K[1] + 10}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><circle cx="${K[0]}" cy="${K[1]}" r="9" fill="${INK}"/>`);
+  C.raw(`<circle cx="${K[0]}" cy="${K[1]}" r="100" fill="#d8eef8" opacity="0.5" stroke="#f0faff" stroke-width="4"/><path d="M${K[0] - 70},${K[1] - 50}L${K[0] - 10},${K[1] + 10}L${K[0] + 50},${K[1] - 20}M${K[0] - 10},${K[1] + 10}L${K[0] + 10},${K[1] + 80}" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.8"/>`);
+  for (let i = 0; i < 7; i++) { const x = K[0] - 80 + i * 26; C.raw(`<path d="M${x - 6},${K[1] + 104 + Math.sin(i) * 6}L${x + 6},${K[1] + 104}L${x},${K[1] + 116 + ((i * 7) % 5) * 9}Z" fill="#e8f4fa" stroke="${INK}" stroke-width="2.5"/>`); }
+  // the stair: treads round a central column, climbing a step at a time
+  const N = [520, 0], ry = 0.36, r0 = 70, R = 560, h = 66, dA = -26 * Math.PI / 180, A0 = 118 * Math.PI / 180, base = 1080;
+  const P = (r, a, i) => [N[0] + r * Math.cos(a), base - i * h + r * Math.sin(a) * ry];
+  const steps = [];
+  for (let i = 0; i < 11; i++) { const a0 = A0 + i * dA, a1 = a0 + dA; steps.push({ i, a0, a1, front: Math.sin((a0 + a1) / 2) > -0.05 }); }
+  const drawStep = s => {
+    const { i, a0, a1 } = s, arc = (r, from, to, k) => { const out = []; for (let j = 0; j <= 6; j++) { const a = from + (to - from) * j / 6; out.push(P(r, a, k)); } return out; };
+    const tread = arc(R, a0, a1, i + 1).concat(arc(r0, a1, a0, i + 1));
+    const fade = Math.max(0, 1 - i / 11);
+    // the riser at the leading edge, where it faces us
+    if (Math.cos(a0) < 0.3) { const q = [P(r0, a0, i + 1), P(R, a0, i + 1), P(R, a0, i), P(r0, a0, i)]; C.raw(`<path d="${poly(q)}" fill="#3a4048" stroke="${INK}" stroke-width="4"/>`); }
+    // the outer edge's face, curving under the tread
+    const ed = arc(R, a0, a1, i + 1).concat(arc(R, a1, a0, i).map(p => [p[0], p[1]]));
+    if (Math.sin((a0 + a1) / 2) > 0) C.raw(`<path d="${poly(ed)}" fill="#2a3038" stroke="${INK}" stroke-width="3"/>`);
+    C.raw(`<path d="${poly(tread)}" fill="${i < 6 ? '#c8d4dc' : '#a8b4bc'}" stroke="${INK}" stroke-width="4"/>`);
+    C.raw(`<path d="${poly(arc(R, a0, a1, i + 1).concat([P(R - 30, a1, i + 1), P(R - 30, a0, i + 1)]))}" fill="#e8f4fa" opacity="0.6"/>`);
+    // a bootprint pressed through the frost to the dark stone, sharp low down, faint by the top
+    const am = (a0 + a1) / 2, rm = i % 2 ? 230 : 340, c = P(rm, am, i + 1), tg = [-Math.sin(am) * Math.sign(dA), Math.cos(am) * ry * Math.sign(dA)], ang = Math.atan2(tg[1], tg[0]) * 180 / Math.PI;
+    const sc = 0.8 + 0.7 * (1 - i / 11), op = (0.95 * fade).toFixed(2);
+    if (fade > 0.05) C.raw(`<g transform="translate(${f(c[0])},${f(c[1])}) rotate(${f(ang)}) scale(${f(sc)},${f(sc * 0.55)})" opacity="${op}"><ellipse cx="22" cy="0" rx="34" ry="20" fill="#3a3e44"/><ellipse cx="-34" cy="0" rx="20" ry="16" fill="#3a3e44"/><path d="M10,-12l0,24M24,-14l0,28M38,-12l0,24" stroke="#5a6068" stroke-width="4"/></g>`);
+  };
+  for (const s of steps.filter(s => !s.front).reverse()) drawStep(s);
+  // the column the stair winds round
+  C.raw(`<path d="M${N[0] - r0},-10L${N[0] - r0},${base}L${N[0] + r0},${base}L${N[0] + r0},-10Z" fill="#4a5058" stroke="${INK}" stroke-width="6"/><path d="M${N[0] + 20},-10L${N[0] + 20},${base}L${N[0] + r0},${base}L${N[0] + r0},-10Z" fill="#2a3036" opacity="0.8"/><path d="M${N[0] - r0 + 10},-10L${N[0] - r0 + 10},${base}" stroke="#a8b8c4" stroke-width="5" opacity="0.6"/>`);
+  for (const s of steps.filter(s => s.front).reverse()) drawStep(s);
+  // frost breathing off the steps, the cold light from above
+  C.haze(700, 700, 1000, 300, '#e8f0f4', 0.2);
+  C.lightPool(700, 300, 500, '#dce8f0', 0.25);
   C.safe('clock', K[0], K[1]);
   return C.svg();
 };

@@ -13,6 +13,9 @@ const place = (pts, p, a = 0, s = 1, flip = false) => { const r = a * Math.PI / 
 const box = (p, w, h) => poly([[p[0] - w, p[1] - h], [p[0] + w, p[1] - h], [p[0] + w, p[1] + h], [p[0] - w, p[1] + h]]);
 // the shadow half of a form lit from the upper left: everything right of / below a line through c
 const shR = (c, R = 600) => poly([[c[0], c[1] - R], [c[0] + R, c[1] - R], [c[0] + R, c[1] + R], [c[0], c[1] + R]]);
+// the same for a round thing (review 2026-12-10: a straight cut reads as a flat half-tone rectangle on round forms):
+// the terminator is the edge of a large circle, so it curves round the form
+const shO = (c, r = 300) => { const x = c[0] - 20 + r, y = c[1] + 140; return `M${x - r},${y}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`; };
 
 // ---------- people ----------
 // a hood seen from the side or behind: the head inside it never shows a face (the opening is a dark shadow); h the
@@ -181,4 +184,4 @@ function puffs(C, x, y, h, w, { col = '#f4f4f2', op = 0.55, n = 14, drift = 60 }
   C.raw(`<g filter="url(#${id})">${s}</g>`); return C;
 }
 
-module.exports = { puffs, flame, rain, darkSky, add, sub, mul, lerp, norm, perp, place, box, shR, hood, robe, arm, handAt, standing, kneeling, candle, chain, bowl, boxAt, snowGround, coins, blockWall, smoke, skull, iceOver };
+module.exports = { shO, puffs, flame, rain, darkSky, add, sub, mul, lerp, norm, perp, place, box, shR, hood, robe, arm, handAt, standing, kneeling, candle, chain, bowl, boxAt, snowGround, coins, blockWall, smoke, skull, iceOver };

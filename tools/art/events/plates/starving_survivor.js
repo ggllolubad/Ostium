@@ -1,26 +1,36 @@
 'use strict';
-// A Survivor (anywhere): a starving man huddled in a dry alcove, all bones under his rags, one thin hand held out to beg;
-// his face lost in the shadow of his hood, turned up toward you.
+// A Survivor (anywhere): "A starving man in a dry alcove begs for food. His eyes keep going to your throats."
+// He sits in an arched recess cut in the wall, all bone under rags, one thin hand out, palm up, toward us; the other
+// is behind his back on a sharpened bone. His face is lost in the hood, turned up at us. Gnawed bones in the straw and
+// an empty bowl say how long he has been hungry and what he has been eating.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
-  const C = plate('starving_survivor', { room: 'ossuary', crop: { cx: 0.3, zoom: 1.4, cy: 0.45, dim: 0.5 }, light: '#c8c0a8' });
+  const C = plate('starving_survivor', { room: 'ossuary', crop: { cx: 0.3, zoom: 1.4, cy: 0.45, dim: 0.45 }, light: '#d8c8a0' });
   T.blockWall(C, -10, -10, 1210, 1090, { col: '#2a2622', course: 96 });
-  // the alcove: an arched recess cut into the wall, dry, a little straw in it
-  C.raw(`<path d="M260,980L260,420Q260,170 560,160Q860,170 860,420L860,980Z" fill="#100c0a" stroke="${INK}" stroke-width="10"/><path d="M280,980L280,424Q280,196 560,186Q840,196 840,424L840,980" fill="none" stroke="#4a4036" stroke-width="12"/>`);
-  C.raw(`<path d="M290,980L830,980L830,940L290,940Z" fill="#4a3e28"/>`);
-  for (let i = 0; i < 30; i++) C.raw(`<path d="M${f(300 + C.r() * 520)},${f(940 + C.r() * 40)}l${f((C.r() - 0.5) * 50)},${f(-4 - C.r() * 10)}" stroke="#a8925a" stroke-width="2.5"/>`);
-  C.raw(`<path d="M-10,980L1210,980L1210,1090L-10,1090Z" fill="#1a1612" stroke="${INK}" stroke-width="4"/>`);
-  C.lightPool(560, 700, 360, '#c8b890', 0.3);
-  // the man: knees drawn up, rags hanging off sharp shoulders, the hood lifted toward us with the face in its dark
-  C.cel(smooth([[380, 960], [360, 800], [400, 640], [480, 560], [640, 560], [720, 640], [750, 800], [740, 960]], true, 0.6), '#4a4236', { w: 6, shadow: T.shR([580, 560]), rim: [-4, -4], rimW: 7 });
-  for (let i = 0; i < 6; i++) C.raw(`<path d="M${400 + i * 60},${940}l${(i % 2 ? 10 : -10)},${30 + (i % 3) * 10}l${(i % 2 ? 10 : -6)},-${20 + (i % 3) * 6}" stroke="${INK}" stroke-width="4" fill="#4a4236"/>`);
-  C.cel(smooth([[440, 760], [520, 690], [600, 700], [610, 780], [540, 820], [450, 820]], true, 0.6), '#3a342a', { w: 5 });
-  T.hood(C, [560, 500], 130, { col: '#4a4236', turn: 0, tilt: 0 });
-  C.raw(`<ellipse cx="560" cy="512" rx="36" ry="44" fill="#080606"/><path d="M536,548q24,10 48,0" stroke="#2a2420" stroke-width="3" fill="none"/>`);
-  // the hand held out, palm up, all knuckle and tendon
-  T.arm(C, [640, 640], [820, 700], { el: [760, 740], w: 26, col: '#4a4236', skin: '#a8987e' });
-  C.raw(`<path d="M790,690l20,-6M796,704l22,-4" stroke="#6a5a48" stroke-width="2"/>`);
-  C.safe('hand', 820, 700);
+  // the alcove, set left of centre and seen a little from the side: its far jamb in light, the recess deep
+  C.raw(`<path d="M90,930L90,400Q90,150 420,140Q760,150 760,400L760,930Z" fill="#0c0908" stroke="${INK}" stroke-width="10"/>`);
+  C.raw(`<path d="M760,930L760,400Q760,150 420,140L452,170Q730,186 730,410L730,930Z" fill="#4a4034" stroke="${INK}" stroke-width="5"/>`);
+  C.raw(`<path d="M108,930L108,404Q108,170 420,160" fill="none" stroke="#3a3228" stroke-width="10"/>`);
+  // the floor: straw in the recess, flags outside it
+  C.raw(`<path d="M-10,930L1210,930L1210,1090L-10,1090Z" fill="#1c1814" stroke="${INK}" stroke-width="4"/>`);
+  for (let i = 0; i < 6; i++) C.raw(`<path d="M${-10 + i * 230},930L${-60 + i * 260},1090" stroke="#0c0a08" stroke-width="4" opacity="0.7"/>`);
+  C.raw(`<path d="M100,936Q300,900 740,930L760,980Q400,996 80,984Z" fill="#5a4a2c" stroke="${INK}" stroke-width="4"/>`);
+  for (let i = 0; i < 60; i++) C.raw(`<path d="M${f(100 + C.r() * 660)},${f(930 + C.r() * 50)}l${f((C.r() - 0.5) * 60)},${f(-4 - C.r() * 12)}" stroke="${C.r() < 0.5 ? '#b09a5e' : '#7a6838'}" stroke-width="2.6"/>`);
+  // our light from the front left, his alcove dark behind him
+  C.lightPool(620, 760, 520, '#d8c090', 0.35);
+  // gnawed bones in the straw: long bones split for the marrow
+  const bone = (a, b, w = 14) => { C.raw(`<path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="${INK}" stroke-width="${w + 8}" stroke-linecap="round"/><path d="M${a[0]},${a[1]}L${b[0]},${b[1]}" stroke="#cfc4a6" stroke-width="${w}" stroke-linecap="round"/>`);
+    for (const p of [a, b]) C.raw(`<circle cx="${p[0]}" cy="${p[1]}" r="${w * 0.9}" fill="#cfc4a6" stroke="${INK}" stroke-width="4"/>`); };
+  bone([150, 960], [270, 940]); bone([560, 975], [690, 950], 12); bone([210, 985], [250, 945], 10);
+  // the man: sitting against the recess's back wall, knees up, gaunt, the near arm out toward us
+  const J = F.pose('slump', [230, 950], 800, { mod: { kn: [-170, -200], ft: [-260, -40], head: [50, -30], el1: [120, 90], ha1: [330, -30], el0: [-90, -10], ha0: [-170, 30] } });
+  F.fig(C, J, { top: '#5a4c3a', robe: { hem: 0.45, ragged: 30 }, gaunt: 0.85, hands: ['grip', 'beg'], skin: '#b8a68c', bareFeet: true });
+  // the sharpened bone in the hand he keeps behind him, its point catching the light
+  C.raw(`<path d="M${f(J.ha[0][0] - 20)},${f(J.ha[0][1] + 10)}L${f(J.ha[0][0] - 120)},${f(J.ha[0][1] + 60)}" stroke="${INK}" stroke-width="18" stroke-linecap="round"/><path d="M${f(J.ha[0][0] - 20)},${f(J.ha[0][1] + 10)}L${f(J.ha[0][0] - 120)},${f(J.ha[0][1] + 60)}" stroke="#ddd2b4" stroke-width="9" stroke-linecap="round"/>`);
+  // the empty bowl he has set out, licked clean
+  T.bowl(C, [860, 960], 86, 50, { col: '#5a4a3a', inner: '#2a2018' });
+  C.shadowAt(860, 1000, 120, 16, 0.6);
+  C.safe('hand', J.ha[1][0], J.ha[1][1]); C.safe('head', J.head[0], J.head[1]);
   return C.svg();
 };

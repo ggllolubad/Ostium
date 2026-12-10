@@ -3,29 +3,33 @@
 // beaked mask, the lenses of the mask dark and dull (glass, not eyes); his bag of cures still clutched in his lap, a
 // stoppered bottle and his notes spilled beside him.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), F = require('../figure');
 module.exports = () => {
   const C = plate('plague_doctor', { room: 'barrow_hall', crop: { cx: 0.3, zoom: 1.5, cy: 0.5, dim: 0.45 }, light: '#c8d0c0' });
-  T.blockWall(C, -10, -10, 1210, 880, { col: '#2e2c26', course: 90 });
+  // the barrow wall here is rubble, rough stones packed with earth, not dressed blocks
+  C.raw(`<rect x="0" y="0" width="1200" height="880" fill="#221e18"/>`);
+  for (let r = 0; r < 12; r++) for (let i = 0; i < 12; i++) { const x = i * 110 + (r % 2) * 50 + (C.r() - 0.5) * 30, y = r * 76 + (C.r() - 0.5) * 20, w = 46 + C.r() * 30, h = 28 + C.r() * 14;
+    const st = [[x - w, y], [x - w * 0.6, y - h], [x + w * 0.5, y - h * 1.1], [x + w, y - h * 0.1], [x + w * 0.7, y + h], [x - w * 0.6, y + h * 0.9]];
+    C.cel(smooth(st, true, 0.7), ['#2a2722', '#24211c', '#302c26'][(r + i) % 3], { w: 2.5, shadow: F.crescent(st, h * 0.5), hatch: 0.2 }); }
   C.floor(860, '#16140e');
-  // the physician, sitting slumped, legs out, the coat spread on the floor
-  const S = [560, 860];
-  C.cel(smooth([[S[0] - 260, S[1] + 60], [S[0] - 200, S[1] - 40], [S[0] - 140, S[1] - 300], [S[0] - 40, S[1] - 400], [S[0] + 90, S[1] - 380], [S[0] + 160, S[1] - 260], [S[0] + 220, S[1] - 40], [S[0] + 300, S[1] + 60]], true, 0.6), '#2a2622', { w: 7, shadow: T.shR([S[0] + 20, S[1] - 400]), rim: [-4, -4], rimW: 8 });
-  for (let i = 0; i < 5; i++) C.line(`M${S[0] - 120 + i * 60},${S[1] - 300}q${(i - 2) * 20},200 ${(i - 2) * 50},${340}`, { w: 3, col: '#0a0808', op: 0.7 });
-  // the bag in his lap, hands on it
-  C.cel(smooth([[S[0] - 110, S[1] - 120], [S[0] - 90, S[1] - 220], [S[0] + 90, S[1] - 220], [S[0] + 120, S[1] - 120], [S[0] + 80, S[1] - 80], [S[0] - 80, S[1] - 80]], true, 0.4), '#4a3020', { w: 6, rim: [-3, -3] });
-  C.raw(`<path d="M${S[0] - 70},${S[1] - 220}q70,-60 140,0" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${S[0] - 70},${S[1] - 220}q70,-60 140,0" stroke="#5a3e28" stroke-width="6" fill="none"/>`);
-  for (const [x, d] of [[S[0] - 120, [-1, 0.3]], [S[0] + 110, [1, 0.4]]]) T.handAt(C, [x, S[1] - 180], d, 46, { skin: '#2a2622', fist: false });
-  // the head slumped forward on his chest, the broad hat, the long beak of the mask, its round dull lenses
-  const H = [S[0] - 10, S[1] - 440];
-  C.cel(smooth([[H[0] - 60, H[1] + 40], [H[0] - 56, H[1] - 30], [H[0], H[1] - 56], [H[0] + 56, H[1] - 30], [H[0] + 60, H[1] + 40], [H[0], H[1] + 70]], true, 0.7), '#3a3028', { w: 6 });
-  C.cel(smooth([[H[0] - 20, H[1] + 10], [H[0] + 40, H[1] + 6], [H[0] + 150, H[1] + 150], [H[0] + 130, H[1] + 166], [H[0] - 10, H[1] + 70]], true, 0.4), '#6a5a42', { w: 6, shadow: T.shR([H[0] + 40, H[1]]), rim: [-3, -3] });
-  for (const dx of [-30, 26]) C.raw(`<circle cx="${H[0] + dx}" cy="${H[1] + 2}" r="20" fill="#1e2420" stroke="${INK}" stroke-width="7"/><circle cx="${H[0] + dx}" cy="${H[1] + 2}" r="20" fill="none" stroke="#6a6450" stroke-width="3"/><path d="M${H[0] + dx - 10},${H[1] - 6}l10,-4" stroke="#a8b0a0" stroke-width="3" opacity="0.6"/>`);
-  C.cel(smooth([[H[0] - 140, H[1] - 30], [H[0] - 60, H[1] - 70], [H[0] + 70, H[1] - 74], [H[0] + 150, H[1] - 34], [H[0] + 60, H[1] - 44], [H[0] - 60, H[1] - 40]], true, 0.5), '#1e1c1a', { w: 6, rim: [-3, -4] });
-  C.cel(smooth([[H[0] - 60, H[1] - 56], [H[0] - 40, H[1] - 150], [H[0] + 50, H[1] - 150], [H[0] + 70, H[1] - 60]], true, 0.4), '#1e1c1a', { w: 6, rim: [-3, -4] });
-  // a stoppered bottle and his notes spilled on the floor
-  C.cel(smooth([[S[0] + 340, S[1] + 40], [S[0] + 340, S[1] - 40], [S[0] + 356, S[1] - 70], [S[0] + 372, S[1] - 40], [S[0] + 372, S[1] + 40]], true, 0.3), '#3a5a4a', { w: 4.5, rim: [-2, -2] });
-  for (const [x, y, a] of [[S[0] - 380, S[1] + 70, -12], [S[0] - 300, S[1] + 110, 8]]) C.raw(`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-60" y="-40" width="120" height="80" fill="#c8bea0" stroke="${INK}" stroke-width="4"/><path d="M-48,-24l90,0M-48,-10l80,0M-48,4l92,0M-48,18l60,0" stroke="#4a4030" stroke-width="2.5"/></g>`);
-  C.safe('mask', H[0], H[1]);
+  C.lightPool(520, 620, 420, '#c8c0a8', 0.25);
+  // the physician, dead where he sat down against the wall: legs out, head fallen forward, the bag still in his lap
+  const J = { face: 1, k: 1, pelvis: [330, 880], neck: [300, 570], head: [372, 590], sh: [[262, 596], [326, 588]], el: [[250, 730], [372, 726]], ha: [[340, 830], [440, 806]], hip: [[306, 880], [352, 884]], kn: [[560, 852], [590, 866]], ft: [[790, 880], [820, 896]] };
+  F.fig(C, J, { top: '#4a443c', legs: '#2e2a24', robe: { hem: 0.9, col: '#504840' }, hood: false, hat: 'brim', hatCol: '#1a1816', hair: '#1a1816', skin: '#2a2622', hands: ['limp', 'limp'], rimCol: '#c8d0c0' });
+  // the mask's long beak hanging down over his chest from under the hat, its glass lenses dull
+  const H = J.head, bk = [[H[0] + 20, H[1] - 10], [H[0] + 56, H[1] + 6], [H[0] + 190, H[1] + 160], [H[0] + 176, H[1] + 176], [H[0] + 10, H[1] + 60]];
+  C.cel(smooth(bk, true, 0.4), '#7a6a50', { w: 6, shadow: F.crescent(bk, 20), rim: [-3, -3] });
+  C.line(`M${H[0] + 40},${H[1] + 30}L${H[0] + 176},${H[1] + 166}`, { w: 2.5, op: 0.6 });
+  C.raw(`<circle cx="${H[0] + 26}" cy="${H[1] + 4}" r="18" fill="#2a3430" stroke="${INK}" stroke-width="7"/><circle cx="${H[0] + 26}" cy="${H[1] + 4}" r="18" fill="none" stroke="#8a7a5a" stroke-width="3"/><path d="M${H[0] + 18},${H[1] - 4}l8,-4" stroke="#a8b8b0" stroke-width="3"/>`);
+  // the bag of cures in his lap, its mouth open, bottles spilled out of it onto the floor
+  const BG = [J.pelvis[0] + 150, J.pelvis[1] - 40], bag = [[BG[0] - 110, BG[1] + 50], [BG[0] - 96, BG[1] - 50], [BG[0] + 96, BG[1] - 50], [BG[0] + 116, BG[1] + 50], [BG[0] + 76, BG[1] + 84], [BG[0] - 80, BG[1] + 84]];
+  C.cel(smooth(bag, true, 0.4), '#5a3a22', { w: 6, shadow: F.crescent(bag, 30), rim: [-3, -3] });
+  C.raw(`<path d="M${BG[0] - 70},${BG[1] - 50}q70,-70 140,0" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${BG[0] - 70},${BG[1] - 50}q70,-70 140,0" stroke="#6a4a2c" stroke-width="6" fill="none"/><ellipse cx="${BG[0]}" cy="${BG[1] - 50}" rx="90" ry="16" fill="#0a0806"/>`);
+  const bottle = (x, y, a, col, s = 1) => C.g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, () => { const b = [[-20, 40], [-22, -10], [-10, -30], [-8, -60], [8, -60], [10, -30], [22, -10], [20, 40]]; C.cel(smooth(b, true, 0.3), col, { w: 4.5, shadow: F.crescent(b, 8), hatch: 0.1 }); C.raw(`<rect x="-10" y="-74" width="20" height="16" fill="#8a6a40" stroke="${INK}" stroke-width="3"/><path d="M-12,-6L-10,30" stroke="#ffffff" stroke-width="3" opacity="0.5"/>`); });
+  bottle(BG[0] + 150, J.ft[1][1] - 10, 80, '#3a5a4a', 1.3); bottle(BG[0] + 230, J.ft[1][1] + 20, -10, '#5a3a3a', 1.3); bottle(BG[0] - 20, BG[1] - 70, -20, '#4a4a6a', 1.1);
+  // his notes spilled on the floor
+  for (const [x, y, a] of [[160, 960, -12], [260, 1000, 8]]) C.raw(`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-70" y="-46" width="140" height="92" fill="#c8bea0" stroke="${INK}" stroke-width="4"/><path d="M-50,-24h90M-50,-6h100M-50,12h80M-50,30h96" stroke="#5a4e3a" stroke-width="3"/></g>`);
+  const S = J.pelvis;
+  C.safe('mask', J.head[0], J.head[1]);
   return C.svg();
 };

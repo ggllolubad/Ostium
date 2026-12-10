@@ -2,31 +2,30 @@
 // The Frozen Scout (Sundered Rime): a scout frozen mid-stride on the ice, her pack still on her back, rime over her
 // hood so no face shows; round her feet the ice has gone wet and dark, steaming, hot to the touch.
 const { plate, smooth, poly, f, INK } = require('../plate');
-const T = require('../props');
+const T = require('../props'), FG = require('../figure');
 module.exports = () => {
   const C = plate('frozen_scout', { room: 'rime_glacier', crop: { cx: 0.5, zoom: 1.35, cy: 0.45, dim: 0.8 }, light: '#e8f2f8' });
+  // a cold sky over the glacier, not the room's warm haze
+  C.raw(`<rect x="0" y="0" width="1200" height="640" fill="#5a7484" opacity="0.45" style="mix-blend-mode:color"/><rect x="0" y="0" width="1200" height="640" fill="#8aa4b4" opacity="0.25"/>`);
   C.raw(`<path d="M-10,640Q600,600 1210,640L1210,1090L-10,1090Z" fill="#b8ccd8" stroke="${INK}" stroke-width="4"/>`);
   for (let i = 0; i < 12; i++) C.raw(`<path d="M${f(C.r() * 1200)},${f(660 + C.r() * 400)}l${f(60 + C.r() * 140)},${f((C.r() - 0.5) * 30)}" stroke="#7a98a8" stroke-width="2.5" opacity="0.6"/>`);
   // the wet dark patch round her feet, steaming
   const F = [600, 930];
   C.raw(`<ellipse cx="${F[0]}" cy="${F[1]}" rx="230" ry="50" fill="#3a5a6a" stroke="${INK}" stroke-width="4"/><ellipse cx="${F[0] - 20}" cy="${F[1] - 4}" rx="150" ry="28" fill="#1e3644"/>`);
   C.lightPool(F[0], F[1], 220, '#ffb070', 0.25);
-  for (let i = 0; i < 5; i++) T.smoke(C, [F[0] - 160 + i * 80, F[1] - 10], 200, { col: '#eef4f6', op: 0.4, w: 4 });
-  // the scout mid-stride: the back leg pushing off, the front foot planted, leaning into the walk; all of her whitened
+  // the scout mid-stride, frozen there: back foot pushing off, front foot planted, leaning into the walk, arms
+  // swinging; all of her whitened with frost, her pack on her back, a fur ruff round the hood
   const ice = '#b8c8d0';
-  for (const [h, k, ft] of [[[560, 700], [470, 820], [430, 920]], [[630, 700], [680, 810], [700, 930]]]) { C.cel(require('../plate').capsule(h, k, 34, 30), ice, { w: 6, rim: [-3, -3], rimCol: '#ffffff' }); C.cel(require('../plate').capsule(k, ft, 30, 26), ice, { w: 6, rim: [-3, -3], rimCol: '#ffffff' });
-    C.cel(smooth([[ft[0] - 30, ft[1] - 20], [ft[0] + 34, ft[1] - 22], [ft[0] + 40, ft[1] + 14], [ft[0] - 30, ft[1] + 14]], true, 0.4), '#8a9ca8', { w: 5 }); }
-  C.cel(smooth([[520, 720], [530, 560], [580, 440], [660, 420], [720, 470], [720, 600], [690, 730]], true, 0.6), ice, { w: 6, shadow: T.shR([640, 420]), rim: [-4, -4], rimCol: '#ffffff', rimW: 8 });
-  // the pack on her back
-  C.cel(smooth([[470, 450], [560, 430], [580, 600], [550, 680], [470, 670], [450, 560]], true, 0.4), '#a8b4bc', { w: 6, rim: [-3, -3], rimCol: '#ffffff' });
-  C.cel(require('../plate').capsule([460, 440], [580, 420], 26, 26), '#98a8b0', { w: 5 });
-  // her arms swinging, the hood with its frozen fur ruff
-  T.arm(C, [640, 470], [760, 590], { el: [720, 520], w: 34, col: ice, skin: '#a8b8c0', fist: true });
-  T.arm(C, [600, 480], [520, 600], { el: [540, 540], w: 34, col: ice, skin: '#a8b8c0', fist: true });
-  T.hood(C, [672, 380], 110, { col: '#c8d4dc', turn: 1, tilt: 10 });
-  C.raw(`<path d="M620,360q60,-30 110,24" stroke="#f0f6fa" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M620,360q60,-30 110,24" stroke="${INK}" stroke-width="3" fill="none" opacity="0.5"/>`);
-  // icicles off her elbows and the pack
-  for (const [x, y] of [[720, 530], [540, 560], [480, 680], [520, 690], [760, 600]]) C.raw(`<path d="M${x - 6},${y}L${x},${y + 34}L${x + 6},${y}Z" fill="#eaf6fa" stroke="${INK}" stroke-width="2.5"/>`);
-  C.safe('hood', 672, 380);
+  const J = FG.pose('stand', [600, 930], 600, { mod: { ft0: [-150, 0], kn0: [-80, 0], ft1: [90, 0], kn1: [50, 0], pelvis: [0, 20], hip: [0, 20], ha0: [-80, -10], el0: [-40, 0], ha1: [90, -40], el1: [40, -10], head: [16, 0] } });
+  // the pack first, behind the shoulders
+  const bk = [J.sh[0][0] - 50, J.sh[0][1] + 40], pk = [[bk[0] - 60, bk[1] - 40], [bk[0] + 40, bk[1] - 60], [bk[0] + 50, bk[1] + 120], [bk[0] - 50, bk[1] + 130]];
+  C.cel(smooth(pk, true, 0.4), '#9aa8b0', { w: 6, shadow: FG.crescent(pk, 30), rim: [-3, -3], rimCol: '#ffffff' });
+  C.cel(require('../plate').capsule([bk[0] - 70, bk[1] - 60], [bk[0] + 50, bk[1] - 76], 24, 24), '#8a9aa4', { w: 5 });
+  FG.fig(C, J, { top: ice, legs: '#a0b0b8', robe: { hem: 0.5 }, hood: { col: '#c8d4dc' }, hands: ['grip', 'grip'], skin: '#a8b8c0', rimCol: '#ffffff', belt: '#7a8a94' });
+  C.raw(`<path d="M${f(J.sh[0][0])},${f(J.sh[0][1] - 10)}q50,-50 110,-10" stroke="#f0f6fa" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M${f(J.sh[0][0])},${f(J.sh[0][1] - 10)}q50,-50 110,-10" stroke="${INK}" stroke-width="3" fill="none" opacity="0.5"/>`);
+  for (const p of [J.el[0], J.el[1], [bk[0], bk[1] + 130], [bk[0] - 30, bk[1] + 126], [J.pelvis[0] - 40, J.pelvis[1] + 90], [J.pelvis[0] + 40, J.pelvis[1] + 96]]) { const l = 20 + C.r() * 24; C.raw(`<path d="M${f(p[0] - 6)},${f(p[1] + 14)}L${f(p[0])},${f(p[1] + 14 + l)}L${f(p[0] + 6)},${f(p[1] + 14)}Z" fill="#eaf6fa" stroke="${INK}" stroke-width="2.5"/>`); }
+  // steam off the hot ice at her feet, over everything
+  for (let i = 0; i < 5; i++) T.puffs(C, 440 + i * 80, 930, 240, 50, { op: 0.32, n: 7, drift: (i - 2) * 10, col: '#eef4f6' });
+  C.safe('hood', J.head[0], J.head[1]);
   return C.svg();
 };
