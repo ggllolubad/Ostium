@@ -604,6 +604,113 @@
      "to": "self"
     }
    ]
+  },
+  "rl_censer_chain": {
+   "name": "Censer Chain",
+   "text": "Each hero's first card of a fight costs 1 less.",
+   "start": [
+    {
+     "t": "status",
+     "n": 1,
+     "s": "thrift",
+     "to": "self"
+    }
+   ]
+  },
+  "rl_smoked_glass": {
+   "name": "Smoked Glass",
+   "text": "Every hero begins each fight with 1 Dodge.",
+   "start": [
+    {
+     "t": "status",
+     "n": 1,
+     "s": "dodge",
+     "to": "self"
+    }
+   ]
+  },
+  "rl_whetstone_psalter": {
+   "name": "Whetstone Psalter",
+   "text": "Every hero's first hit of a fight deals 4 more.",
+   "start": [
+    {
+     "t": "status",
+     "n": 4,
+     "s": "empower",
+     "to": "self"
+    }
+   ]
+  },
+  "rl_knotted_cord": {
+   "name": "Knotted Cord",
+   "text": "Every hero begins each fight with 1 more Grit.",
+   "start": [
+    {
+     "t": "grit",
+     "n": 1
+    }
+   ]
+  },
+  "rl_thurible": {
+   "name": "Thurible",
+   "text": "Each fight opens with Prime 1 for each hero in the company.",
+   "start": [
+    {
+     "t": "prime",
+     "n": 1
+    }
+   ]
+  },
+  "rl_warding_salt": {
+   "name": "Warding Salt",
+   "text": "Every hero gains 1 Ward at the start of each round.",
+   "round": [
+    {
+     "t": "ward",
+     "n": 1
+    }
+   ]
+  },
+  "rl_barbed_rosary": {
+   "name": "Barbed Rosary",
+   "text": "Every hero begins each fight with 2 Riposte.",
+   "start": [
+    {
+     "t": "status",
+     "n": 2,
+     "s": "riposte",
+     "to": "self"
+    }
+   ]
+  },
+  "rl_door_wedge": {
+   "name": "Door Wedge",
+   "text": "Block gained in the first round of a fight is kept through the second.",
+   "start": [
+    {
+     "t": "status",
+     "n": 1,
+     "s": "fortify",
+     "to": "self"
+    }
+   ]
+  },
+  "rl_tithe_box": {
+   "name": "Tithe Box",
+   "text": "The company has +2 vigour on the first round of each fight. Every hero begins each fight with 5 stress.",
+   "energy": 2,
+   "start": [
+    {
+     "t": "stress",
+     "n": 5
+    }
+   ]
+  },
+  "rl_beggars_bowl": {
+   "name": "Beggar's Bowl",
+   "text": "Gain 40% more gold. Heroes gain 10% more stress.",
+   "gold_mult": 1.4,
+   "stress_res": -10
   }
  },
  "consumables": [

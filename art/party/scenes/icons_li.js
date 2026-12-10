@@ -49,10 +49,10 @@ if (ic.includes("P.torso(G.redD")) throw new Error('red patch did not apply');
 ic = ic.replace("fs.mkdirSync('grim/icons', { recursive: true });", "fs.mkdirSync(process.env.ICON_OUT, { recursive: true });");
 ic = ic.replace("const a = new Art(N, N, seed % 9999 + 1), P = kit(a);", "G.gold = HOLY.has(id) || id === 'gold' ? '#a8873e' : '#7a5a32'; G.goldL = HOLY.has(id) || id === 'gold' ? '#d8b860' : '#a8845a'; const a = new Art(N, N, seed % 9999 + 1), P = kit(a);");
 ic = ic.replace("fs.writeFileSync(`grim/icons/${id}.svg`, a.svg());", "fs.writeFileSync(`${process.env.ICON_OUT}/${id}.svg`, a.svg());");
-ic = ic.replace("const only = process.argv.slice(2);", "const only = (process.env.ICON_ONLY || '').split(',').filter(Boolean); const HOLY = new Set(['rl_reliquary', 'rl_saints_finger', 'a_saints_plate', 't_rosary', 'n_shrine', 'rl_pilgrim_badge', 'w_templar_hammer', 'r_ward', 's_ward']);");
+ic = ic.replace("const only = process.argv.slice(2);", "const only = (process.env.ICON_ONLY || '').split(',').filter(Boolean); const HOLY = new Set(['rl_reliquary', 'rl_saints_finger', 'a_saints_plate', 't_rosary', 'n_shrine', 'rl_pilgrim_badge', 'w_templar_hammer', 'r_ward', 's_ward', 'rl_thurible', 'rl_censer_chain']);");
 for (const k of ['ICON_OUT', 'HOLY.has(id)', 'ICON_ONLY']) if (!ic.includes(k)) throw new Error('icons.js loop patch did not apply: ' + k);
 // redraws (coordinator's look 2026-11-24, and 22 px legibility): injected before the render loop, so they replace grim's
-const FIX = fs.readFileSync(path.join(__dirname, 'icons_li_fix.js'), 'utf8');
+const FIX = fs.readFileSync(path.join(__dirname, 'icons_li_fix.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'icons_relics_r2.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'icons_relics_redraw.js'), 'utf8');
 if (!ic.includes('// ------------------------------------------------------------------ render')) throw new Error('render marker missing');
 ic = ic.replace('// ------------------------------------------------------------------ render', FIX + '\n// ------------------------------------------------------------------ render');
 fs.writeFileSync(path.join(st, 'grim', 'icons.js'), ic);
