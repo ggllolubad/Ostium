@@ -221,7 +221,9 @@ static func _wipe_set(v: float) -> void:
 
 ## The new screen appears as ink drains off it. `key` names the screen: asking again for the same one does nothing,
 ## so a screen that redraws itself in place (scouting the map) does not wipe.
-static func wipe(tree: SceneTree, key: String, dur := 0.6) -> void:
+## `settle`: frames the ink stays whole before it starts to drain. A screen that is heavy to draw the first time (a
+## fight: every figure and card at once) spends those frames under the ink, so the drain itself runs smoothly.
+static func wipe(tree: SceneTree, key: String, dur := 0.6, settle := 0) -> void:
 	if key == _last_key:
 		return
 	_last_key = key
@@ -230,8 +232,30 @@ static func wipe(tree: SceneTree, key: String, dur := 0.6) -> void:
 		_wipe_tw.kill()
 	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("origin", Vector2(randf_range(0.35, 0.65), randf_range(0.35, 0.6)))
 	_wipe_set(0.0)
+	for i in settle:
+		await tree.process_frame
+		if key != _last_key:
+			return   # another screen has taken over
+	if _wipe_tw != null and _wipe_tw.is_valid():
+		_wipe_tw.kill()
 	_wipe_tw = _wipe_rect.create_tween()
 	_wipe_tw.tween_method(_wipe_set, 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+## Ink floods in over `dur` and stays, covering the screen, until the next wipe() drains it off whatever is there
+## then. For a change of screen that has to wait for something (a fight's pictures loading in the background).
+static func cover(tree: SceneTree, dur := 0.28) -> void:
+	_ensure_wipe(tree)
+	if _wipe_tw != null and _wipe_tw.is_valid():
+		_wipe_tw.kill()
+	_last_key = "cover:%d" % Time.get_ticks_msec()
+	(_wipe_rect.material as ShaderMaterial).set_shader_parameter("origin", Vector2(randf_range(0.35, 0.65), randf_range(0.35, 0.6)))
+	_wipe_tw = _wipe_rect.create_tween()
+	_wipe_tw.tween_method(_wipe_set, 1.0, 0.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+## True while the ink covers the whole screen.
+static func covered() -> bool:
+	return _wipe_rect != null and is_instance_valid(_wipe_rect) and _wipe_rect.visible \
+		and float((_wipe_rect.material as ShaderMaterial).get_shader_parameter("t")) <= 0.001
 
 ## Ink floods in over dur, then `then` runs, then it drains away: for transitions that can wait (the Abbey's rooms).
 static func ink_through(tree: SceneTree, then: Callable, key := "", dur_in := 0.28, dur_out := 0.45, done := Callable()) -> void:

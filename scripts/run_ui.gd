@@ -602,8 +602,7 @@ func _go_crypt() -> void:
 	Run.meta.crypt_offered = true
 	Run.meta_save()
 	crypt_offer_open = false
-	visible = false
-	main.start_crypt()
+	main.start_crypt()   # this screen stays up under the ink while the crypt's pictures load; the fight hides it
 
 func _skip_crypt() -> void:
 	Run.meta.crypt_offered = true
@@ -1407,6 +1406,7 @@ func show_map() -> void:
 	if Run.r.outcome != "":
 		show_end()
 		return
+	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
 	Tutor.offer.call_deferred("map")
 	var wk: String = String(Run.r.get("world", "drowned"))
 	Sfx.world(wk)
@@ -1655,10 +1655,14 @@ func _fight(n: Dictionary) -> void:
 	n.room_name = Data.ENCOUNTERS[idx].name
 	if not n.has("tier"):
 		n.tier = Data.ENCOUNTERS[idx].tier
-	visible = false
+	var room := String(Data.ENCOUNTERS[idx].get("room", "nave"))
 	var saved := Run.saved_fight()
 	if not saved.is_empty() and int(saved.idx) == idx:
-		main.resume_run_fight(saved)
+		# the fight's pictures load in the background under ink, then the fight is built (main.enter_fight)
+		var foes0 := []
+		for u in saved.s.get("enemies", []):
+			foes0.append(u.key)
+		main.enter_fight(FightLoad.for_fight(room, foes0, saved.s.get("heroes", [])), func(): main.resume_run_fight(saved))
 		return
 	Run.save()
 	var setup := Run.combat_setup()
@@ -1668,7 +1672,9 @@ func _fight(n: Dictionary) -> void:
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):
 		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
-	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))
+	var line: Array = Run.lineup(n, idx)
+	var fseed: int = int(Run.r.seed) + Run.r.nodes_moved * 97
+	main.enter_fight(FightLoad.for_fight(room, line, setup.heroes), func(): main.start_run_fight(idx, setup, fseed, line))
 
 func after_fight(s: Dictionary) -> void:
 	# the fight is over: drop it from the save first, so its spoils can never be taken twice

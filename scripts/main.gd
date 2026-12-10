@@ -531,6 +531,9 @@ func _show_menu() -> void:
 func open_church() -> void:
 	Telemetry.where("church")
 	_ensure_run_ui()
+	if Run.r.is_empty():   # no descent under way: nothing needs holding in memory for the next fight
+		company_paths = []
+		FightLoad.keep([])
 	hub.visible = false
 	run_ui.visible = true
 	coop.set_place("the church")
@@ -733,7 +736,63 @@ func start_crypt() -> void:
 	party = ["bulwark", "duelist", "elementalist"]
 	_start_crypt_fight()
 
+## Entering a fight without freezing the screen (2026-12-10). The fight's pictures (`paths`, from FightLoad) load on
+## background threads while ink floods the screen, which keeps drawing; once they are in and the ink is whole, `build`
+## builds the fight under it, and the fight's own wipe drains the ink off. Before this the pictures were loaded one by
+## one as the fight was built and the screen stood frozen on the map for a second or two.
+## In co-op and without a window (tests) the fight is built at once, as before: nothing about its timing changes there.
+var entering_fight := false
+var entered_under_ink := false   # the last fight entered this way was built with the ink whole (tests read this)
+var _fight_stop: Control = null
+func enter_fight(paths: Array, build: Callable) -> void:
+	if entering_fight:
+		return
+	if not FightLoad.background or coop_on() or (coop != null and coop.in_run):
+		build.call()
+		return
+	entering_fight = true
+	# nothing can be clicked while the ink comes in
+	_fight_stop = Control.new()
+	_fight_stop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fight_stop.size = Vector2(1600, 1000)
+	_fight_stop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_fight_stop.z_index = 200
+	add_child(_fight_stop)
+	Stage.bleed(_fight_stop)
+	FightLoad.want(paths)
+	UiFlair.cover(get_tree(), 0.28)
+	var t0 := Time.get_ticks_msec()
+	# wait for the pictures and the ink; a picture that will not come in 8 seconds is left for the fight to load itself
+	while (not FightLoad.ready(paths) or not UiFlair.covered()) and Time.get_ticks_msec() - t0 < 8000:
+		await get_tree().process_frame
+	if is_instance_valid(_fight_stop):
+		_fight_stop.queue_free()
+	_fight_stop = null
+	entering_fight = false
+	entered_under_ink = UiFlair.covered()
+	build.call()
+	FightLoad.keep(company_paths)
+
+## The pictures every fight of this descent needs (the heroes and their decks' art), warmed while the map is up and
+## held until the descent ends.
+var company_paths: Array = []
+func warm_company() -> void:
+	if not FightLoad.background or Run.r.is_empty():
+		return
+	company_paths = FightLoad.for_fight("", [], Run.combat_setup().heroes)
+	FightLoad.want(company_paths)
+
 func _start_crypt_fight() -> void:
+	var f0: Dictionary = Data.CRYPT.fights[crypt_pos]
+	var foes := []
+	for o in f0.enemies:
+		foes.append(o.key)
+	var rows := []
+	for k in party:
+		rows.append({"key": k, "deck": (carry[k].deck if carry.has(k) else Data.HEROES[k].get("deck", []))})
+	enter_fight(FightLoad.for_fight(String(f0.get("room", "nave")), foes, rows), _build_crypt_fight)
+
+func _build_crypt_fight() -> void:
 	_clear_overlay()
 	var f: Dictionary = Data.CRYPT.fights[crypt_pos]
 	encounter_idx = -1
@@ -849,7 +908,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
 	if crypt:
 		title_l.text = "Beneath the Church · " + String(e.name)
-	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()])
+	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()], 0.6, 2 if FightLoad.background else 0)
 	_last_np = 0
 	_set_room(e.get("room", "nave"))
 	var wk: String = e.get("world", "drowned")
@@ -2259,6 +2318,9 @@ func _toggle_paths() -> void:
 	paths_sheet.position = ((Vector2(1600, 1000) - paths_sheet.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
 
 func _input(ev: InputEvent) -> void:
+	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
+		get_viewport().set_input_as_handled()   # the ink is coming in over the map: no key or click acts on it
+		return
 	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
 	if ev is InputEventKey and ev.pressed and not ev.echo and (Keys.pressed(ev, "fullscreen") or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
 			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web() and not SettingsPanel.capturing:

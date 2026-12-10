@@ -120,6 +120,17 @@ The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound,
 
 68 events in `data/run.json`: 8 for the Drowned Kingdom, 4 for each other world, 4 that turn up anywhere. An event may have its own picture at `assets/art/events/<id>.webp` (or `.png`; the frame is 600 x 540); without one the page shows the room's far painting (`RunUI._event_art`). An option whose outcome includes a relic is shut when the company can carry no more (`Run.option_relic_lost`), instead of taking its price for nothing. An option with two effects on "one hero" names that hero with `highest` or `lowest`, never `random` twice, so both land on the same hero. Test: `tests/events_test.gd` takes every option of every event in a real descent.
 
+## Entering a fight (2026-12-10)
+
+A fight needs its room's three paintings and every figure's layers and shading maps (200 to 370 files). They used to be loaded one by one as the fight was built, and the screen stood frozen on the map meanwhile. Now:
+
+- `FightLoad.for_fight(room, foes, hero rows)` (`scripts/fight_load.gd`) lists every picture the fight will load, before anything is built. `tests/fight_load_test.gd` builds a fight and checks that every picture its figures hold was on the list; a new kind of picture a fight loads belongs in that list too.
+- `main.enter_fight(paths, build)` asks for them on loader threads, floods the screen with ink (`UiFlair.cover`), waits until they are in and the ink is whole, then calls `build`, whose `load()` calls are all answered from memory. The fight's own wipe drains the ink, after two frames spent under it (`UiFlair.wipe(..., settle)`), so the heavy first frames of a new fight are not seen either.
+- It is used from the map (`RunUI._fight`, new fights and fights resumed from the save) and for the crypt's fights.
+- On the map, `main.warm_company()` starts loading what every fight of the descent needs (the heroes' figures and their cards' art) and holds it until the descent ends.
+- In co-op and without a window (the headless tests) a fight is built at once, exactly as before: `FightLoad.background` is false without a window, and co-op is left alone so that every machine still begins a fight on the same message.
+- What is still done on the main thread, under the ink: building the figures, the hand and the Ordo. In the container (software rendering) that was 0.25 to 0.45 s of an original 1.1 to 1.9 s; the pictures were the rest.
+
 ## Version
 
 `PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.
