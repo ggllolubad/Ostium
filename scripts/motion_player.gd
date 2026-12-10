@@ -44,6 +44,7 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 	phase = seed_phase
 	if rig != null and not set_d.is_empty():
 		_resolve_groups(rig)
+		_resolve_aims(rig)
 		_resolve_legs_and_crew(rig)
 		_resolve_dynamics(rig)
 		_resolve_grips(rig)
@@ -117,7 +118,18 @@ func _resolve_groups(rig: BoneRig) -> void:
 			for side in ["f", "n"]:
 				if kids.has("forearm_" + side) and kids["forearm_" + side].size() > 1:
 					w_side = side
+	# a shield is never the weapon: the hand that carries one is the other hand
+	if strike.is_empty():
+		var shield_in := func(side: String) -> bool:
+			for k in kids.get("hand_" + side, []):
+				if String(k).contains("shield"):
+					return true
+			return false
+		var other := "f" if w_side == "n" else "n"
+		if shield_in.call(w_side) and kids.has("hand_" + other) and not shield_in.call(other):
+			w_side = other
 	var o_side := "f" if w_side == "n" else "n"
+	_sides = {"w": w_side, "o": o_side}
 	for pre in [["w", w_side], ["o", o_side]]:
 		groups[pre[0] + "u"] = [["upperarm_" + pre[1], 1.0]]
 		groups[pre[0] + "f"] = [["forearm_" + pre[1], 1.0]]
@@ -202,6 +214,283 @@ func _resolve_groups(rig: BoneRig) -> void:
 				continue
 			var a := amp * (1.8 if _matches(String(b), REACH + ["tail", "wing", "tentacle"]) else 1.0)
 			sway.append([b, a, 0.9 + 0.13 * (i % 5), i * 0.7])
+
+var _sides := {"w": "n", "o": "f"}
+
+## A clip may point a figure's arms in directions instead of turning them by amounts: a key's "aim" is
+## {"w": [upper arm, forearm, held thing], "o": [...]} for the weapon arm and the other one, in degrees of the authoring
+## space (0 toward the foe, 90 down, -90 up, 180 back); null, or a list cut short, leaves that part following its
+## parent. "Held thing" is the longest prop in that hand (its far end), else the hand itself. Each figure's own rest
+## angles turn the directions into bone angles here, once, so one clip written for a whole grip of figures levels a
+## halberd at the heroes whether it was drawn upright or carried across the body. "rest" in place of a direction keeps
+## that part pointing as drawn. The key's own body turn (lean,
+## torso) is allowed for, so a direction is where the part points on screen. A set with "dual" swings the other arm
+## the same way wherever a key aims only the weapon arm (a weapon in each hand).
+func _resolve_aims(rig: BoneRig) -> void:
+	var names := []
+	for k in set_d:
+		if set_d[k] is Dictionary and set_d[k].has("keys"):
+			for key in set_d[k].keys:
+				if key is Dictionary and key.has("aim"):
+					names.append(k)
+					break
+	if names.is_empty():
+		return
+	var B: Dictionary = rig.bones()
+	var piv := func(b: String) -> Vector2: return Vector2(B[b].pivot[0], B[b].pivot[1])
+	var parts := {}   # "w" / "o" -> [[bone, rest screen angle] x up to 3], plus the bones above the arm
+	for s in ["w", "o"]:
+		var side: String = _sides[s]
+		var U := "upperarm_" + side
+		var F := "forearm_" + side
+		var H := "hand_" + side
+		if not (B.has(U) and B.has(F)):
+			continue
+		var list := []
+		list.append([U, rad_to_deg((piv.call(F) - piv.call(U)).angle())])
+		var ftip: Vector2 = piv.call(H) if B.has(H) else _far_point(rig, F)
+		list.append([F, rad_to_deg((ftip - piv.call(F)).angle())])
+		if B.has(H):
+			var best := ""
+			var bd := 0.0
+			for b in B:
+				if B[b].parent == H and not String(b).begins_with("finger"):
+					var d: float = _far_point(rig, String(b)).distance_to(piv.call(String(b)))
+					if d > bd:
+						bd = d
+						best = String(b)
+			var tip: Vector2 = _business_end(rig, best) if best != "" and bd > 16.0 else _far_point(rig, H)
+			var from: Vector2 = piv.call(best) if best != "" and bd > 16.0 else piv.call(H)
+			if tip.distance_to(from) > 4.0:
+				list.append([H, rad_to_deg((tip - from).angle())])
+		var up := []
+		var cur: Variant = B[U].parent
+		while cur != null:
+			up.append(String(cur))
+			cur = B[cur].parent
+		# the side this figure's elbow was drawn bent to: an aim bent the other way is mirrored about the upper arm
+		# (the same bend, on the side the art allows; the elbow guard would straighten it otherwise)
+		var r0: float = wrapf(float(list[1][1]) - float(list[0][1]), -180.0, 180.0)
+		parts[s] = {"list": list, "up": up, "bend": r0}
+	set_d = set_d.duplicate()
+	for n in names:
+		var c: Dictionary = set_d[n].duplicate()
+		var keys: Array = []
+		for key in c.keys:
+			keys.append((key as Dictionary).duplicate(true))
+		keys.sort_custom(func(a, b): return float(a.get("t", 0.0)) < float(b.get("t", 0.0)))
+		var prev := {}
+		for key in keys:
+			if not key.has("aim"):
+				continue
+			var aim: Dictionary = key.aim
+			if set_d.get("dual", false) and aim.has("w") and not aim.has("o"):
+				aim["o"] = aim.w
+			if not key.has("b"):
+				key["b"] = {}
+			for s in aim:
+				if not parts.has(s):
+					continue
+				var inh := float(key.get("lean", 0.0))
+				for a in parts[s].up:
+					inh += float(key.b.get(a, 0.0))
+				var acc := inh * facing   # turn already given to the arm by the body above it, on screen
+				var cum := 0.0   # what the arm's own bones have turned so far, down to this part
+				var want: Array = (aim[s] as Array).duplicate()
+				var list: Array = parts[s].list
+				if want.size() > 1 and want[0] is float and want[1] is float and abs(float(parts[s].bend)) > 4.0:
+					var su: float = float(want[0]) if facing > 0.0 else 180.0 - float(want[0])
+					var sf: float = float(want[1]) if facing > 0.0 else 180.0 - float(want[1])
+					var tb: float = wrapf(sf - su, -180.0, 180.0)
+					if abs(tb) > 4.0 and signf(tb) != signf(float(parts[s].bend)):
+						sf = su - tb
+						want[1] = sf if facing > 0.0 else 180.0 - sf
+				for i in list.size():
+					if i >= want.size() or want[i] == null:
+						continue
+					var bone: String = list[i][0]
+					# "rest": the part keeps pointing where it was drawn whatever the arm and body do (a tower shield
+					# stays upright)
+					var screen: float = float(list[i][1]) if want[i] is String else (float(want[i]) if facing > 0.0 else 180.0 - float(want[i]))
+					# the same way round as the last key (rest, for the first): the upper arm and the forearm turn the short
+					# way at their own joints; the held thing the short way on screen, so it never spins through the floor
+					var rot: float = wrapf(screen - float(list[i][1]) - acc - cum, -180.0, 180.0)
+					var p0: float = prev.get(bone, 0.0)
+					var v: float = rot + (cum if i == 2 else 0.0)
+					while v - p0 > 180.0:
+						v -= 360.0
+					while v - p0 < -180.0:
+						v += 360.0
+					prev[bone] = v
+					rot = v - (cum if i == 2 else 0.0)
+					cum += rot
+					key.b[bone] = float(key.b.get(bone, 0.0)) + rot * facing
+			key.erase("aim")
+		_clear_head(rig, c, keys, parts)
+		if not c.get("loop", false) and not c.get("hold", false):
+			_settle_aims(c, keys, prev, parts)
+		c["keys"] = keys
+		c.erase("_tracks")
+		set_d[n] = Motion._prepare(c)
+
+## A held thing's far end kept out of the face at each pose a clip holds (Cole, 2026-12-10: the audit's prop through
+## the skull). An aim is written once for every figure of a grip, and on a figure with a short arm or a long haft the
+## pose can put the tip in the head; the hand turns the least it takes (up to 60 degrees) to clear it. A tip that sits
+## over the head as drawn (a pick shouldered behind it) is left alone.
+func _clear_head(rig: BoneRig, c: Dictionary, keys: Array, parts: Dictionary) -> void:
+	var B: Dictionary = rig.bones()
+	if not B.has("head") or rig.layer_tex.is_empty():
+		return
+	var lo := Vector2.INF
+	var hi := -Vector2.INF
+	for l in rig.rig.layers:
+		if String(l.bone) == "head":
+			var t: Array = rig.layer_tex.get(l.name, [])
+			if t.is_empty() or t[0] == null:
+				continue
+			var p0 := Vector2(l.pos[0], l.pos[1])
+			lo = Vector2(min(lo.x, p0.x), min(lo.y, p0.y))
+			var p1: Vector2 = p0 + t[0].get_size()
+			hi = Vector2(max(hi.x, p1.x), max(hi.y, p1.y))
+	if lo == Vector2.INF:
+		return
+	var box := Rect2(lo, hi - lo)
+	var inner := box.grow(-box.size.x * 0.18)
+	var saved := rig.angles
+	for s in parts:
+		var list: Array = parts[s].list
+		if list.size() < 3:
+			continue
+		var H: String = list[2][0]
+		# the held thing: the longest child of the hand, and the far corner of its art
+		var prop := ""
+		var tip := Vector2.ZERO
+		var best := 0.0
+		for b in B:
+			if B[b].parent == H and not String(b).begins_with("finger"):
+				var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+				for l in rig.rig.layers:
+					if String(l.bone) == String(b):
+						var t: Array = rig.layer_tex.get(l.name, [])
+						if t.is_empty() or t[0] == null:
+							continue
+						var p0 := Vector2(l.pos[0], l.pos[1])
+						var sz: Vector2 = t[0].get_size()
+						for cnr in [p0, p0 + Vector2(sz.x, 0), p0 + Vector2(0, sz.y), p0 + sz]:
+							if cnr.distance_to(piv) > best:
+								best = cnr.distance_to(piv)
+								prop = String(b)
+								tip = cnr
+		if prop == "" or inner.has_point(tip):
+			continue
+		# the pose as it plays at each key: the clip's channels (groups too) over the idle, which a big action damps
+		var tmp := c.duplicate()
+		tmp["keys"] = keys
+		var prep := Motion._prepare(tmp)
+		var idle_b := {}
+		if set_d.has("idle") and set_d.idle is Dictionary and set_d.idle.has("_tracks"):
+			idle_b = _expand(Motion.sample(set_d.idle, 0.0)).b
+		var still := float(c.get("still", 0.6))
+		for key in keys:
+			if not key.has("b"):
+				continue
+			var u := float(key.get("t", 0.0))
+			var w := 1.0 - still * sin(PI * u)
+			var pb: Dictionary = _expand(Motion.sample(prep, u)).b
+			var ang := {}
+			for b in pb:
+				ang[b] = float(pb[b]) * facing
+			for b in idle_b:
+				ang[b] = float(ang.get(b, 0.0)) + float(idle_b[b]) * w * facing
+			var cache := {}
+			rig.angles = ang
+			var q: Vector2 = rig.bone_xform("head", cache).affine_inverse() * (rig.bone_xform(prop, cache) * tip)
+			if not inner.has_point(q):
+				continue
+			var base: float = float(ang.get(H, 0.0))
+			for step in range(1, 9):
+				var done := false
+				for sg in [1.0, -1.0]:
+					ang[H] = base + sg * 7.5 * step
+					cache = {}
+					rig.angles = ang
+					q = rig.bone_xform("head", cache).affine_inverse() * (rig.bone_xform(prop, cache) * tip)
+					if not box.grow(box.size.x * 0.05).has_point(q):
+						key.b[H] = float(key.b.get(H, 0.0)) + sg * 7.5 * step * facing
+						done = true
+						break
+				if done:
+					break
+	rig.angles = saved
+
+## Two fixes on a clip whose arm angles were just resolved from aims (Cole, 2026-12-10: the audit's prop snaps).
+## The way back: an arm that swung right round (a sweep wound past half a turn) ends the clip at a whole turn, not at 0,
+## so the return to rest is the short way and not the whole turn unwound in a few frames. The speed: a stretch where the
+## held thing would turn more than 60 degrees in a frame at 30 fps gets a gentler ease (io, then lin) over the same
+## time, so the blow keeps its timing without a one-frame jump.
+func _settle_aims(c: Dictionary, keys: Array, prev: Dictionary, parts: Dictionary) -> void:
+	var end := {}
+	var last_of := func(bone: String) -> float:
+		var last := 0.0
+		for key in keys:
+			if key.has("b") and key.b.has(bone) and float(key.get("t", 0.0)) < 1.0:
+				last = float(key.b[bone])
+		return last
+	for s in parts:
+		var list: Array = parts[s].list
+		var sum_last := 0.0
+		var sum_end := 0.0
+		for i in list.size():
+			var bone: String = list[i][0]
+			var last: float = last_of.call(bone)
+			sum_last += last
+			var e: float = 360.0 * round(last / 360.0)
+			if i == 2:
+				# the held thing ends a whole number of turns from where it was, by the short way on screen, whatever
+				# the arm above it does (a pole held level while the arms come down stays level)
+				e = 360.0 * round(sum_last / 360.0) - sum_end
+			sum_end += e
+			if abs(e) > 0.01:
+				end[bone] = e
+	if not end.is_empty():
+		keys.append({"t": 1.0, "b": end, "e": "io"})
+	var chains := []
+	for s in parts:
+		chains.append((parts[s].list as Array).map(func(p): return String(p[0])))
+	var slope := {"lin": 1.0, "io": 1.5, "out": 3.0, "in": 3.0, "snap": 4.0, "back": 2.9, "hold": 0.0}
+	var frames_per_u := float(c.get("dur", 1.0)) * 30.0
+	var last_val := {}   # bone -> value at the previous key (0 at the start)
+	var t0 := 0.0
+	var seg := func(key: Dictionary, vals: Dictionary, t: float, t_from: float) -> void:   # (a lambda copies t0: passed in)
+		var worst := 0.0
+		for ch in chains:
+			var d := 0.0
+			for b in ch:
+				d += float(vals.get(b, last_val.get(b, 0.0))) - float(last_val.get(b, 0.0))
+			worst = max(worst, abs(d))
+		var frames: float = max(0.5, (t - t_from) * frames_per_u)
+		var e := String(key.get("e", "io"))
+		if worst * float(slope.get(e, 1.5)) / frames > 60.0 and e != "lin" and e != "hold":
+			key["e"] = "io" if worst * 1.5 / frames <= 60.0 else "lin"
+	for key in keys:
+		var t := float(key.get("t", 0.0))
+		seg.call(key, key.get("b", {}), t, t0)
+		if key.has("b"):
+			for b in key.b:
+				last_val[b] = float(key.b[b])
+		t0 = t
+	# the way back to rest after the last key (the clip's own implicit end) is held to the same speed
+	if t0 < 1.0:
+		var back := {}
+		for ch in chains:
+			for b in ch:
+				if abs(float(last_val.get(b, 0.0))) > 0.01:
+					back[b] = 0.0
+		if not back.is_empty():
+			var k_end := {"t": 1.0, "b": back, "e": "io"}
+			seg.call(k_end, back, 1.0, t0)
+			if k_end.e != "io":
+				keys.append(k_end)
 
 static func _matches(b: String, words: Array) -> bool:
 	for w in words:
@@ -839,6 +1128,55 @@ func _far_point(rig: BoneRig, b: String) -> Vector2:
 					if c.distance_to(piv) > best.distance_to(piv):
 						best = c
 	return best
+
+## The end of a held thing that does the work: a hand near one end (a sword, an axe, a musket at the stock) points
+## at the far end; a hand at the middle of a shaft (a halberd, a crosier, a spade carried upright) at the heavier end,
+## the head or the blade, not the butt.
+func _business_end(rig: BoneRig, b: String) -> Vector2:
+	var B: Dictionary = rig.bones()
+	var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
+	var pts := []
+	for l in rig.rig.layers:
+		if String(l.bone) != b:
+			continue
+		var t: Array = rig.layer_tex.get(l.name, [])
+		if t.is_empty() or t[0] == null:
+			continue
+		var img: Image = t[0].get_image()
+		if img == null:
+			continue
+		if img.is_compressed():
+			img = img.duplicate()
+			img.decompress()
+		var p0 := Vector2(l.pos[0], l.pos[1])
+		for y in range(0, img.get_height(), 3):
+			for x in range(0, img.get_width(), 3):
+				if img.get_pixel(x, y).a > 0.5:
+					pts.append(p0 + Vector2(x, y))
+	if pts.is_empty():
+		return _far_point(rig, b)
+	var a: Vector2 = pts[0]
+	for p in pts:
+		if (p as Vector2).distance_to(piv) > a.distance_to(piv):
+			a = p
+	var ax := (a - piv).normalized()
+	var la := a.distance_to(piv)
+	var c := piv
+	for p in pts:
+		if ((p as Vector2) - piv).dot(ax) < 0.0 and (p as Vector2).distance_to(piv) > c.distance_to(piv):
+			c = p
+	var lc := c.distance_to(piv)
+	if lc < 0.6 * la:
+		return a
+	var ma := 0
+	var mc := 0
+	for p in pts:
+		var d: float = ((p as Vector2) - piv).dot(ax)
+		if d > la * 0.66:
+			ma += 1
+		elif d < -lc * 0.66:
+			mc += 1
+	return a if ma >= mc else c
 
 ## Each loose bone is a damped pendulum in the figure's own space: gravity pulls it back toward hanging as drawn
 ## (blended with being carried rigidly by its preset's g), and its pivot's acceleration throws it the other way, so a
