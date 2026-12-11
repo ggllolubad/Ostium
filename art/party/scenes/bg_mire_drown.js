@@ -104,6 +104,10 @@ raw(G.edges(MURK, { l: 200, r: 240, t: 90, steps: [0.18, 0.2, 0.22, 0.24] }));
   raw(`<path d="${pp([[-30, WY + 0.03, 3], [30, WY + 0.03, 3], [30, WY + 0.03, 6], [-30, WY + 0.03, 6]])}" fill="${MURK}" opacity="0.3"/>`);
 }
 
+// the B pass: the hurdles lie under the water, not on it: a film of black water over the whole trackway quiets their
+// weave, and the moon's road lies on top of it, bright, broken, running out along the way to the moon
+{ const half = z => 6.6 - (z - 3.2) * 0.42, Ls = [], Rs = []; for (let z = 3.0; z <= 13.5; z += 0.5) { Ls.push(P(-half(z) - 0.5, WY + 0.04, z)); Rs.push(P(half(z) + 0.5, WY + 0.04, z)); } raw(`<path d="${smooth([...Ls, ...Rs.reverse()], true, 0.4)}" fill="${WATER}" opacity="0.42"/>`);
+  for (let k = 0; k < 90; k++) { const Z = 3.3 + Math.pow(R(), 1.1) * 10, X = (MX - 740) * Z / 652 + (R() - 0.5) * (0.6 + Z * 0.08), [x, y] = P(X, WY + 0.04, Z), l = K(Z) * (0.2 + R() * 0.7); raw(`<path d="M${f1(x - l / 2)} ${f1(y)} l${f1(l)} 0" stroke="${MOON}" stroke-width="${f1(Math.max(0.7, K(Z) * 0.012))}" opacity="${f1(0.35 + R() * 0.35)}"/>`); } }
 // ======================================================================== MID: low things on the trackway behind the fighters
 layer('mid');
 {

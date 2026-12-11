@@ -106,6 +106,14 @@ raw(BL.quiet(MURK, 240, 360, { steps: [0.1, 0.12, 0.15, 0.17], hop: 0.14 }));
     raw(EM(line([sh, tip], Math.max(1, k * 0.03), OR, 0.75) + line([b1, sh], Math.max(0.8, k * 0.02), OR, 0.45)));
     raw(EM(seam(jag([b0[0] - k * 0.3, b0[1] + 1], [b1[0] + k * 0.4, b1[1] + 2], 4, 1.5), 1, { glowOp: 0.12 })));
   }
+  // the jarl's hall where it fell: its double row of great posts still standing on the burned side, charred, split and
+  // glazed in black glass where the fire froze on them; the roof-tree and rafters fallen across; embers in the cracks
+  for (const [Z, xs] of [[13.5, [-19, -15.2, -11.4, -7.6]], [19.5, [-21, -16.4, -11.8, -7.2, -2.6]]]) for (const X of xs) {
+    const h = 2.2 + R() * 2.4, k = K(Z), b = P(X, 0, Z), t = P(X + (R() - 0.5) * 0.3, h, Z), w = Math.max(3, k * 0.36), top = [[t[0] - w / 2, t[1] + w * 0.6], [t[0] - w * 0.1, t[1] - w * 0.2], [t[0] + w * 0.2, t[1] + w * 0.5], [t[0] + w / 2, t[1] + w * 0.1]];
+    const post = [[b[0] - w / 2, b[1]], [b[0] + w / 2, b[1]], top[3], top[2], top[1], top[0]]; raw(cel(post, { Z, fill: '#1a1416', band: w * 0.35, tex: 'url(#mottle)', texOp: 0.5 }) + EM(line([[b[0] + w * 0.35, b[1] - 2], [t[0] + w * 0.3, t[1] + w]], Math.max(1, w * 0.07), OR, 0.65)));
+    for (let j = 0; j < 3; j++) { const y = b[1] - (b[1] - t[1]) * (0.2 + j * 0.25); raw(line([[b[0] - w / 2, y], [b[0] + w / 2, y + w * 0.15]], 0.8, INK, 0.7)); }
+    raw(EM(seam(jag([b[0] - w, b[1] + 1], [b[0] + w, b[1] + 2], 3, 1.2), 0.9, { glowOp: 0.12 }))); }
+  for (const [X0, Y0, Z0, X1, Y1, Z1] of [[-19, 3.6, 13.6, -8, 0.2, 14.5], [-21, 0.1, 19.6, -12, 3.2, 19.6], [-16, 2.6, 13.6, -14.5, 0, 19.5], [-7.6, 3.0, 13.6, -4, 0.1, 17]]) { const a = P(X0, Y0, Z0), b2 = P(X1, Y1, Z1), w = Math.max(3, K((Z0 + Z1) / 2) * 0.3); raw(line([a, b2], w + 2, INK) + line([a, b2], w, '#241c1c') + EM(line([[a[0], a[1] + w * 0.3], [b2[0], b2[1] + w * 0.3]], Math.max(0.8, w * 0.12), OR, 0.5))); }
   // steam breathing from the seams on the burned side, lit from below
   for (const [X, Z] of [[-14, 12], [-3, 16], [-19, 20]]) { const p = P(X, 0, Z); raw(G.softSteam(p[0], p[1] - 10, 50, 40, { n: 5, op: 0.22 })); }
   raw(ash(40, 0, 900, 330, 470, { r: 1.6, op: 0.45 }));

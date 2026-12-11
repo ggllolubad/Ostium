@@ -15,6 +15,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIII');
 const { S, B, G } = require('./battle_kit_g5').make(13501, '#0c0a0d', '#1a161c', '#2a262c');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, box, seam, ash, char, chain, tornVoid, quiet } = B;
 const { W, H, air, blackFlame, shaft, pointed } = G;
 const VIO = '#9a6ad8', VIOD = '#4a2e6a', IRON = '#2a2628', WAX = '#d0c8b4', GLARE = '#f2f0ea', MURK = B.MURK;
@@ -139,6 +140,8 @@ raw(quiet([[232, 0.16], [266, 0.16], [300, 0.14], [345, 0.14]], { hop: 0.18, x1:
 raw(quiet([[300, 0.12], [345, 0.12]], { hop: 0.1, x0: 900 }));
 
 // ======================================================================== MID
+// the B pass: the crossing tower's shaft lands on the pyre and pales the inlay round it
+raw(PB.pool(4.8, 8.4, 3.6, 2, '#f0eee8', 0.3));
 layer('mid');
 { // a pew of the crossing knocked over in the panic, lying on its back, charred (a familiar size: 2.4 m long)
   const Z = 9.8, X = -3.0, k = K(Z); raw(B.box(X - 1.2, X + 1.2, 0, 0.12, Z - 0.25, Z + 0.25, { col: mix('#2a2224', MURK, 0.2), shadeOp: 0.5 }) + B.box(X - 1.2, X + 1.2, 0.12, 0.55, Z + 0.15, Z + 0.25, { col: mix('#3a3032', MURK, 0.2), shadeOp: 0.5 })); for (const dx of [-1.0, 1.0]) raw(line([P(X + dx, 0.15, Z - 0.1), P(X + dx + 0.1, 0.45, Z - 0.5)], 3, INK) + line([P(X + dx, 0.15, Z - 0.1), P(X + dx + 0.1, 0.45, Z - 0.5)], 1.6, '#3a3032')); raw(B.char(P(X, 0.3, Z)[0], P(X, 0.3, Z)[1], k * 0.6, k * 0.12, { Z })); }

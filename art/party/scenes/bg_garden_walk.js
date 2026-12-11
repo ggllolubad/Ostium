@@ -26,6 +26,7 @@ const W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 14101, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#2a2230' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#141016' });
 const { fog, line, pline, fillP, fillS, inkP, inkS, blob, jag, lump, box, beam, mould, bracket, caps, pustules, tornVoid, eye, quiet } = B;
 
@@ -55,7 +56,7 @@ for (const [X, Z, kind] of [[-16, 40, 'ball'], [-6, 45, 'cone'], [9, 42, 'ball']
   if (kind === 'cone') raw(cel([[b[0] - k * 1.6, b[1] - k * 2], [b[0], b[1] - k * 8], [b[0] + k * 1.7, b[1] - k * 2]].concat(blob(b[0], b[1] - k * 2, k * 1.6, k * 0.5, 8, 0.3).slice(1, 4)), { Z, fill: mix(YEW, '#9a90a0', 0.45), band: k * 0.4 }));
   if (kind === 'tier') for (const [dy, r] of [[2.5, 1.5], [5, 1.1], [7, 0.7]]) raw(cel(blob(b[0], b[1] - k * dy, k * r, k * r * 0.6, 12, 0.3), { Z, fill: mix(YEW, '#9a90a0', 0.45), band: k * 0.3 })); }
 // ---- over the hedge, the garden beyond: great dead trees hung with bloom and shelved with fungus, and huge pale caps
-for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-11, 44, 20, 'tree'], [9, 42, 17, 'tree'], [24, 36, 15, 'tree'], [-31, 46, 18, 'tree']]) { const b = P(X, 0, Z), k = K(Z), col = mix('#6a6070', '#cfc6d2', 0.35);
+for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-12, 46, 21, 'tree'], [9, 41, 17, 'tree'], [24, 37, 14, 'tree'], [-33, 50, 18, 'tree'], [15, 60, 20, 'tree']]) { const b = P(X, 0, Z), k = K(Z), col = mix('#6a6070', '#cfc6d2', 0.35);
   if (kind === 'cap') { const st = [[b[0] - k * 0.8, b[1]], [b[0] + k * 0.8, b[1]], [b[0] + k * 0.5, b[1] - k * h * 0.8], [b[0] - k * 0.5, b[1] - k * h * 0.8]]; raw(cel(st, { Z, fill: mix(BONE, '#cfc6d2', 0.4), band: k * 0.3 }));
     const cw = k * h * 0.3, cy = b[1] - k * h * 0.8, dome = [];
     for (let i = 0; i <= 16; i++) { const t = i / 16, a = Math.PI * t; dome.push([b[0] - cw * Math.cos(a) * (1 + (R() - 0.5) * 0.06), cy - Math.sin(a) * cw * 0.55 * (1 + 0.1 * Math.sin(t * 9))]); }
@@ -65,8 +66,13 @@ for (const [X, Z, h, kind] of [[-22, 34, 16, 'tree'], [-11, 44, 20, 'tree'], [9,
     for (let i = 0; i < 8; i++) raw(`<circle cx="${f1(b[0] + (R() - 0.5) * cw * 1.4)}" cy="${f1(cy - cw * 0.35 * R() - 4)}" r="${f1(1 + R() * 2.4)}" fill="${mix(PINK, '#ffffff', 0.3)}" stroke="${INK}" stroke-width="0.4" opacity="0.85"/>`);
     raw(mould(b[0], cy + cw * 0.12, cw * 0.4, cw * 0.06, { col: MOULD, n: 30 })); }
   else { const tr = [[b[0] - k * 0.7, b[1]], [b[0] + k * 0.7, b[1]], [b[0] + k * 0.35, b[1] - k * h * 0.6], [b[0] - k * 0.35, b[1] - k * h * 0.6]]; raw(cel(tr, { Z, fill: col, band: k * 0.3 }));
-    const br = (x, y, a, l, w, d) => { const ex = x + Math.cos(a) * l, ey = y + Math.sin(a) * l; raw(line([[x, y], [ex, ey]], w + 1.2, INK) + line([[x, y], [ex, ey]], w, col)); if (d > 0) { br(ex, ey, a - 0.4 - R() * 0.3, l * 0.7, w * 0.65, d - 1); br(ex, ey, a + 0.35 + R() * 0.3, l * 0.65, w * 0.65, d - 1); } else for (let i = 0; i < 3; i++) raw(fillS(blob(ex + (R() - 0.5) * 8, ey + 4 + R() * 6, 3 + R() * 3, 3, 7, 0.4), R() < 0.5 ? PINK : LILAC, 0.8)); };
-    br(b[0], b[1] - k * h * 0.6, -Math.PI / 2 - 0.3, k * h * 0.25, k * 0.5, 3); br(b[0], b[1] - k * h * 0.55, -Math.PI / 2 + 0.4, k * h * 0.22, k * 0.45, 3);
+    // the crown grown as a tree grows (the B pass): limbs bending as they go, two or three children of their own lengths
+    // and angles at each fork, thinning to twigs, blossom gone over caught at the tips
+    const br = (x, y, a, l, w, d) => { const bend = (R() - 0.5) * 0.5, mx = x + Math.cos(a) * l * 0.5, my = y + Math.sin(a) * l * 0.5, ex = x + Math.cos(a + bend) * l, ey = y + Math.sin(a + bend) * l;
+      raw(`<path d="M${f1(x)} ${f1(y)} Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" stroke="${INK}" stroke-width="${f1(w + 1.2)}" fill="none" stroke-linecap="round"/><path d="M${f1(x)} ${f1(y)} Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}" stroke="${col}" stroke-width="${f1(w)}" fill="none" stroke-linecap="round"/>`);
+      if (d > 0) { const n = R() < 0.4 ? 3 : 2; for (let i = 0; i < n; i++) br(ex, ey, a + bend + (i - (n - 1) / 2) * (0.5 + R() * 0.4) + (R() - 0.5) * 0.3, l * (0.55 + R() * 0.25), w * (0.55 + R() * 0.15), d - 1); }
+      else for (let i = 0; i < 3; i++) raw(fillS(blob(ex + (R() - 0.5) * 8, ey + 4 + R() * 6, 2.5 + R() * 3, 2.5, 7, 0.4), R() < 0.5 ? PINK : LILAC, 0.8)); };
+    br(b[0], b[1] - k * h * 0.58, -Math.PI / 2 - 0.25 - R() * 0.3, k * h * 0.24, k * 0.55, 4); br(b[0], b[1] - k * h * 0.5, -Math.PI / 2 + 0.3 + R() * 0.3, k * h * 0.22, k * 0.48, 4); if (R() < 0.6) br(b[0], b[1] - k * h * 0.4, -Math.PI / 2 + (R() < 0.5 ? -1 : 1) * 0.9, k * h * 0.16, k * 0.35, 3);
     for (let i = 0; i < 3; i++) raw(bracket(b[0] + k * 0.4, b[1] - k * h * (0.15 + i * 0.15), k * 1.2, Z, { col: mix(YEL, '#cfc6d2', 0.3) })); } }
 // ---- the great yew hedge: a long wall of dark foliage, once clipped flat, now shaggy; dead stretches furred with mould
 {
@@ -180,6 +186,12 @@ for (const X of [-8.6, -3.3, 4.2, 9.6]) {
 raw(quiet([[234, 0.14], [266, 0.14], [300, 0.12], [345, 0.12]], { hop: 0.17 }));
 
 // ======================================================================== MID: low, dark things behind the fighters
+// the B pass: the sun behind the hedge throws everything's shadow toward us: the hedge's own shade lying across the
+// walk, each rose arch's shadow, the fountain's; the hedge face darkening to its foot; the gap's light on the walk
+raw(`<path d="${pp([[-40, 0.01, ZH - 0.6], [40, 0.01, ZH - 0.6], [40, 0.01, 11.6], [-40, 0.01, 11.6]])}" fill="#140f12" opacity="0.3"/>`);
+for (const X of [-8.6, -3.3, 4.2, 9.6]) raw(PB.shadow(X, 11.2, 2.4, 0, -1, 5, { op: 0.35 }));
+raw(PB.pool(0.2, 9, 2.2, 5, '#f6eccc', 0.3));
+{ const top = [], bot = []; for (let X = -30; X <= 30; X += 1) { top.push(P(X, 1.6, ZH - 0.05)); bot.push(P(X, 0, ZH - 0.05)); } const g = S.id('hd'); S.DEFS.push(`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c08" stop-opacity="0"/><stop offset="1" stop-color="#0a0c08" stop-opacity="0.5"/></linearGradient>`); raw(`<path d="${p2([...top, ...bot.reverse()])}" fill="url(#${g})"/>`); }
 layer('mid');
 // a fairy ring of caps on the walk, a dropped pair of shears, a heap of dead clippings (low, dark)
 { const Z = 9.6, c = P(-5.0, 0, Z); for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283, p = P(-5.0 + Math.cos(a) * 0.9, 0, Z + Math.sin(a) * 0.5); raw(caps(p[0], p[1], K(Z) * (0.08 + R() * 0.06), Z, { col: mix(BONE, MURK, 0.35), n: 2 })); } }

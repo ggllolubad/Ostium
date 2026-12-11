@@ -186,26 +186,31 @@ module.exports = (S, BK, cfg = {}) => {
   let IFN = 0;
   // one flame lick as a smooth path: rising from base b, width w, height h, its body swaying and its tip hooked over
   const lick = (b, w, h, up, lean, curl) => { const ph = R() * 6.28, L = [], Rt = [], sx = -up[1], sy = up[0];
-    for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.75 * Math.pow(Math.sin(Math.PI * (0.18 + t * 0.82)), 0.7) * Math.pow(1 - t, 0.35) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * w * 0.22 * t + curl * w * 0.4 * Math.pow(t, 3);
+    for (let i = 0; i <= 10; i++) { const t = i / 10, ww = w * 0.75 * Math.pow(Math.sin(Math.PI * (0.18 + t * 0.82)), 0.7) * Math.pow(1 - t, 0.35) * (1 + 0.18 * Math.sin(t * 9 + ph)), off = lean[0] * t * t + Math.sin(t * 3.2 + ph) * (w * 0.22 + h * 0.07) * t + curl * w * 0.4 * Math.pow(t, 3);
       const cx = b[0] + up[0] * h * t + off, cy = b[1] + up[1] * h * t; L.push([cx - sx * ww, cy - sy * ww]); Rt.push([cx + sx * ww, cy + sy * ww]); }
     return smooth([...L, ...Rt.reverse().slice(1)], true, 0.85); };
   function inkFire(X, Y, Z, w, h, o = {}) {
     const E = require('../cards/rd/elem'), [x, y] = P(X, Y, Z), k = K(Z), Rr = Math.max(4, k * h * 0.62), c = o.col || E.col('fire');
     if (!S.DEFS.some(d => d.includes('id="rough"'))) S.DEFS.push(`<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>`);
-    const up = [o.lean || 0, -1], n = Math.max(5, Math.round(w / h * 9)), wide = Math.max(0.5, w / h);
+    const up = [o.lean || 0, -1], n = o.licks2 || Math.max(7, Math.round(w / h * 14)), wide = Math.max(0.5, w / h);
     let out = '';
     const C = { r: R, raw: str => { out += str; }, def: d => S.DEFS.push(d), id_: () => 'if' + (IFN++) };
     if (o.glow !== false) S.raw(glow(x, y - Rr * 0.5, k * w * (o.gr || 3), k * h * (o.gr || 3) * 0.8, o.gcol || '#f09a30', o.gop ?? 0.3));
-    for (let i = 0; i < 2; i++) S.raw(glow(x + (R() - 0.5) * Rr * 0.4, y - Rr * (1.6 + i * 0.6), Rr * (0.9 - i * 0.2), Rr * 0.7, c.smoke, 0.3));
-    // outer tongues: tallest in the middle, short and leaning out at the edges, each curling its own way; overlapping
+    if (o.smoke !== false) for (let i = 0; i < 2; i++) S.raw(glow(x + (R() - 0.5) * Rr * 0.4, y - Rr * (1.6 + i * 0.6), Rr * (0.9 - i * 0.2), Rr * 0.7, c.smoke, 0.3));
+    // (the B pass: wide inked wedges read as paper) each lick a nested teardrop, as the hub forge draws them: a red skin, an
+    // orange body two thirds its height, a yellow-white heart; tallest in the middle, leaning out at the edges, each with
+    // its own sway and hooked tip; overlapping; the outermost thinly inked so the fire keeps the card art's line
     const ord = []; for (let i = 0; i < n; i++) ord.push(i); ord.sort((p1, p2) => Math.abs(p2 - (n - 1) / 2) - Math.abs(p1 - (n - 1) / 2));
-    for (const i of ord) { const t = i / (n - 1) - 0.5, a = t * 0.9 * wide + (R() - 0.5) * 0.25, uu = [Math.sin(a) + (o.lean || 0), -Math.cos(a)], L = Math.hypot(...uu), u2 = [uu[0] / L, uu[1] / L], hh = Rr * (1.6 - Math.abs(t) * 1.6) * (0.6 + R() * 0.55), b = [x + t * k * w * 0.7, y + Math.abs(t) * Rr * 0.1];
-      E.inked(C, lick(b, Rr * (0.42 + R() * 0.16), hh, u2, [(R() - 0.5) * hh * 0.5 + hh * (o.lean || 0) * 0.4, 0], (R() - 0.5) * 3), c.outer, Math.max(0.8, Rr * 0.014), 0.92, mix(c.outer, '#2a0a02', 0.55)); }
-    for (let i = 0; i < n - 2; i++) { const t = (i + 0.5) / (n - 2) - 0.5, b = [x + t * k * w * 0.5, y], hh = Rr * (1.1 - Math.abs(t) * 1.1) * (0.7 + R() * 0.4); E.flat(C, lick(b, Rr * 0.3, hh, [t * 0.5, -1], [(R() - 0.5) * hh * 0.4, 0], (R() - 0.5) * 3), c.mid); }
-    E.flat(C, lick([x, y], Math.max(Rr * 0.34, k * w * 0.3), Rr * 0.7, [0, -1], [(R() - 0.5) * Rr * 0.2, 0], (R() - 0.5)), c.core);
-    E.flat(C, lick([x, y], Math.max(Rr * 0.18, k * w * 0.18), Rr * 0.32, [0, -1], [0, 0], 0), c.hot);
-    // flame torn off the top: small tongues riding up free of the fire
-    for (let i = 0; i < 3; i++) { const fx = x + (R() - 0.5) * Rr * 0.6, fy = y - Rr * (1.15 + R() * 0.3), fh = Rr * (0.2 + R() * 0.2); E.inked(C, lick([fx, fy], fh * 0.5, fh, [0, -1], [(R() - 0.5) * fh, 0], (R() - 0.5) * 2), c.outer, Math.max(0.6, Rr * 0.012), 0.8, mix(c.outer, '#2a0a02', 0.55)); }
+    const outer = mix(c.outer, c.mid, 0.25), inkC = mix(c.outer, '#2a0a02', 0.45);
+    let fl = '';
+    for (const i of ord) { const t = n > 1 ? i / (n - 1) - 0.5 : 0, a = t * 0.7 * wide + (R() - 0.5) * 0.2, uu = [Math.sin(a) + (o.lean || 0), -Math.cos(a)], L = Math.hypot(...uu), u2 = [uu[0] / L, uu[1] / L], hh = Rr * (1.55 - Math.abs(t) * 1.5) * (0.6 + R() * 0.5), ww = Rr * (0.2 + R() * 0.1) * (1 - Math.abs(t) * 0.4), b = [x + t * k * w * 0.8 + (R() - 0.5) * Rr * 0.1, y + Math.abs(t) * Rr * 0.08], sw = (R() - 0.5) * hh * 0.45 + hh * (o.lean || 0) * 0.4, cu = (R() - 0.5) * 3;
+      const d1 = lick(b, ww, hh, u2, [sw, 0], cu), d2 = lick([b[0], b[1] + 1], ww * 0.66, hh * 0.7, u2, [sw * 0.7, 0], cu * 0.7), d3 = lick([b[0], b[1] + 1], ww * 0.38, hh * 0.4, u2, [sw * 0.4, 0], cu * 0.4);
+      fl += `<path d="${d1}" fill="${outer}" opacity="0.9"/><path d="${d1}" fill="none" stroke="${inkC}" stroke-width="${f1(Math.max(0.6, Rr * 0.01))}" opacity="0.7"/><path d="${d2}" fill="${c.mid}"/><path d="${d3}" fill="${c.core}"/>`; }
+    // the white root along the bed
+    fl += `<path d="${lick([x, y + 1], Math.max(Rr * 0.16, k * w * 0.22), Rr * 0.28, [0, -1], [0, 0], 0)}" fill="${c.hot}" opacity="0.9"/>`;
+    // flame torn off the top: small teardrops riding up free of the fire
+    for (let i = 0; i < 3; i++) { const fx = x + (R() - 0.5) * Rr * 0.6, fy = y - Rr * (1.2 + R() * 0.35), fh = Rr * (0.16 + R() * 0.16); fl += `<path d="${lick([fx, fy], fh * 0.35, fh, [0, -1], [(R() - 0.5) * fh, 0], (R() - 0.5) * 2)}" fill="${outer}" opacity="0.85"/>`; }
+    out += `<g filter="url(#${blurId(Math.max(0.4, Rr * 0.006))})">${fl}</g>`;
     for (let i = 0; i < 10; i++) { const ex = x + (R() - 0.5) * Rr * 1.4, ey = y - Rr * (1 + R() * 1.4); out += `<path d="M${f1(ex)} ${f1(ey)} l${f1((R() - 0.5) * 3)} ${f1(-4 - R() * 5)}" stroke="${R() < 0.6 ? c.core : c.mid}" stroke-width="${f1(1 + R() * 1.6)}" stroke-linecap="round"/>`; }
     S.raw(EM(out));
   }

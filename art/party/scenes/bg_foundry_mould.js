@@ -29,6 +29,7 @@ const W = 1480, H = 480, ROOM = 'foundry_mould';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2705, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141018' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, glow, stain, smooth, chip, tone, EM, crack, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const { line, polyS } = BK;
 const G = require('./battle_kit_g2')(S, BK, { murk: '#100e0e', air: '#16141a', air0: 8, airD: 24, airMax: 0.5 });
@@ -239,6 +240,8 @@ raw(BK.quiet(MURK, 230, 350, { steps: [0.22, 0.22, 0.24, 0.26], hop: 0.2 }));
 }
 
 // ======================================================================== MID: low things behind the fighters
+// the B pass: the furnace and the runner light the floor plates; the puddles take the glow
+raw(PB.pool(9, 15, 8, 3, '#f0a050', 0.28) + PB.pool(4, 12, 5, 2, '#f0a050', 0.18));
 layer('mid');
 {
   // the anvil line at the left: two anvils on their blocks, the slaves' neck chains run to a ring in the floor; one hammer

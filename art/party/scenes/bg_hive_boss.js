@@ -29,6 +29,7 @@ const ROOM = 'hive_boss', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 10501, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1a1820' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#08080b' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, lump, burn, fused, quiet } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#08080b' });
@@ -125,6 +126,8 @@ raw(quiet([[236, 0.12], [266, 0.12], [300, 0.1], [350, 0.08]], { hop: 0.14 }));
 raw(frame('#040406', { sides: [[160, 0.2], [90, 0.22], [40, 0.25]], top: [[120, 0.25], [70, 0.25], [30, 0.25]], bottom: [[30, 0.3]] }));
 
 // ======================================================================== MID
+// the B pass: the beam's light lying on the church slabs and the hive's litter where it lands
+raw(PB.pool(2, 11, 4, 2, '#e8e0f4', 0.3) + PB.pool(2, 11, 1.6, 0.8, '#ffffff', 0.2));
 layer('mid');
 { // a heap of dead drones and spent comb against the tower foot
   const Z = 11, c = P(-6.2, 0, Z), k = K(Z); raw(lump([[c[0] - k * 1.3, c[1]], [c[0] - k * 0.6, c[1] - k * 0.5], [c[0] + k * 0.4, c[1] - k * 0.6], [c[0] + k * 1.2, c[1]]], Z, '#1a1816', { band: 4 }));

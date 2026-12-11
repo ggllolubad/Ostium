@@ -24,6 +24,7 @@ const W = 1480, H = 480, ROOM = 'rime_crevasse';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 8202, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#eef8fc', shadowTint: '#102030' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack, GLOW, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#4a7a98', murk: '#0c1822' });
 const { BK, BL, air, glare, plates, snowfall } = G;
 const { line, pline, fillP, fillS, inkP, blob, jag, lump, seam, seamTree, ash, steam, icicles, rime } = BK;
@@ -121,6 +122,8 @@ raw(BL.quiet(MURK, 238, 360, { steps: [0.1, 0.12, 0.15, 0.17], hop: 0.15 }));
 raw(snowfall(140, { len: 2, slant: 0.1, op: 0.5, col: '#eef8fc', y1: 330 }));
 
 // ======================================================================== MID: low, dark things on the slot's floor
+// the B pass: the slot's floor: old packed snow cut by the draught into crests, blue in the lees
+raw(PB.snow(-2.5, 2.5, 4, 36, { n: 90, shade: '#3a6a8a', lit: '#e8f6fa', drifts: 5, streaks: 20 }));
 layer('mid');
 {
   // the hounds' nest by the vent side: a bed of warm ash in a hollow, gnawed bones, a miner's split boot (low, dark)

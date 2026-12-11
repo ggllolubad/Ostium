@@ -22,6 +22,7 @@ const W = 1480, H = 480, ROOM = 'coast_cove';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2816, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#10161a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const MURK = '#0a0e10', AIR = '#2a3438';
 const G = require('./battle_kit_g2')(S, BK, { murk: MURK, air: AIR, air0: 8, airD: 30, airMax: 0.5 });
@@ -123,6 +124,9 @@ raw(BK.quiet(MURK, 238, 352, { steps: [0.12, 0.16, 0.2, 0.24], hop: 0.16 }));
   raw(S.occBand((s2, t) => [-30 + s2, 0, 3.6 + Lz - t], 60, 0.6, { op: 0.25 }));
 }
 
+// the B pass: the shingle bar given its light: the glare from the mouth laid across the wet pebbles toward us, the bar's
+// wet margin, wrack lines
+raw(PB.sand(-26, 26, 3.8, 10.5, { wet: '#1a1e20', sheen: '#c8d4d8', wrack: '#0e1210', ripples: 30 }) + PB.pool(1.5, 9, 6, 1.6, '#c8d4d8', 0.25));
 // ======================================================================== MID: the wreckers' cache, low and dark
 layer('mid');
 {

@@ -22,6 +22,7 @@ const W = 1480, H = 480, ROOM = 'fleet_hold';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 7303, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#dce8ee', shadowTint: '#06090c' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack, GLOW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#0a0e12', murk: '#06080b' });
 const { BK, BL, air, glare, wedges, snowfall } = G;
 const { line, pline, fillP, fillS, inkP, blob, box, post, beam } = BK;
@@ -117,6 +118,12 @@ side(-1); side(1);
   raw(line([lb, lt], 4, INK) + line([lb, lt], 2.6, '#3a4048') + line([lb2, lt2], 4, INK) + line([lb2, lt2], 2.6, '#3a4048'));
   for (let i = 1; i < 8; i++) { const t = i / 8, a = [lb[0] + (lt[0] - lb[0]) * t, lb[1] + (lt[1] - lb[1]) * t], b = [lb2[0] + (lt2[0] - lb2[0]) * t, lb2[1] + (lt2[1] - lb2[1]) * t]; raw(pline([a, b], 3, INK) + pline([a, b], 1.6, '#5a646e') + BL.rimeEdge([[b[0], b[1] - 1.5], [a[0], a[1] - 1.5]], { w: 1.2, col: '#dce6ec' })); }
 }
+// (the B pass) the day lying where the shaft lands: a pale pool on the heap and the planks round it, frost on the boards
+// in the light, the lantern's small warm ring on the far side, the breach's cold light thrown along the glaze
+{ const hx = (HX0 + HX1) / 2 + 1.9, hz = (HZ0 + HZ1) / 2 + 2.0;
+  raw(PB.pool(hx, hz, 2.6, 1.2, DAY, 0.3) + PB.pool(hx, hz, 1.2, 0.6, '#e4eef4', 0.25));
+  raw(`<g opacity="0.5">${PB.snow(hx - 2.5, hx + 2.5, Math.max(6, hz - 1), hz + 2.5, { n: 30, shade: '#5a6a78', lit: '#cfdbe4', drifts: 0, streaks: 8 })}</g>`);
+  raw(PB.pool(4.0, 12.0, 3.0, 1.6, '#7ac8c0', 0.14)); }
 // ---- THE BREACH: the starboard side stove in by the ice; a wall of sea ice standing in the orlop, glowing blue-green with
 // the day outside; the planks burst inward round it, splintered, a rib snapped; ice spilled across the deck
 {

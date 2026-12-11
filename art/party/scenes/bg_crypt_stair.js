@@ -13,6 +13,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'crypt_stair';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 3111, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c1610' });
 const { P, K, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G;
 const C = require('./crypt_kit')(S, G);
 const { MURK, LIME, LIMED, BONE, WAX, AMBER, RED, IRON, WOOD } = C;
@@ -135,6 +136,8 @@ for (let i = BAYS.length - 1; i >= 0; i--) {
 raw(C.veils(LTS.map(([X, Y, Z, I, r]) => [X, Y, Z, I, r]), [[0.18, 1.6], [0.15, 1.1], [0.12, 0.75]]));
 
 // ======================================================================== MID
+// the B pass: the lantern light from the stair at the vault's end runs down the floor toward us
+raw(PB.pool(0, 15, 2.6, 7, '#f0b870', 0.28) + PB.pool(0, 19, 1.6, 2, '#ffd8a0', 0.3));
 layer('mid');
 // a low cluster of candle ends on the flags beside the fallen bones, in the far bay (nothing tall in the fighters' band)
 { const c = P(-4.6, 0, 17.2), k = K(17.2); raw(glow(c[0], c[1] - k * 0.15, k * 0.9, k * 0.5, AMBER, 0.24)); for (const [dx, h] of [[-0.14, 0.12], [0.0, 0.2], [0.12, 0.1], [0.24, 0.16]]) { const q = P(-4.6 + dx, 0, 17.2 + dx * 0.3); raw(C.candle(q[0], q[1], k * h, k * 0.04, { Z: 17.2 })); } }

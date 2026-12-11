@@ -50,22 +50,32 @@ const R = Room({ seed: 6161, RX: 3.6, RZ: 7.8, RH: 3.7, cam: { z: 1.3, HZ: 500 }
     // flames licking up off the coals, in time with the fire
     items.push({ d: dist([-1.3, 1.0, RZ - 0.6]) - 0.3, draw: () => { let s = ''; const r = rng(31);
       // each tongue three nested layers (red, orange, near-white), swaying, its tip curling off
-      const tongue = (b0, h, w, sw) => { const pts = [[-w, 0], [-w * 0.8, h * 0.3], [-w * 0.35 + sw * 0.3, h * 0.62], [sw, h], [w * 0.3 + sw * 0.5, h * 0.55], [w * 0.75, h * 0.25], [w, 0]];
-        return 'M' + pts.map(([x, y]) => f1(b0[0] + x) + ' ' + f1(b0[1] - y)).join(' L') + ' Z'; };
+      // each lick a smooth, swaying teardrop with its tip hooked over (the B pass: the old ones were straight-sided
+      // wedges in a row and read as an icon), of its own height; three nested layers, red, orange, near-white
+      const tongue = (b0, h, w, sw) => { const L = [], Rr = []; for (let i = 0; i <= 8; i++) { const t = i / 8, ww = w * Math.pow(Math.sin(Math.PI * (0.15 + t * 0.85)), 0.7) * Math.pow(1 - t, 0.3), off = sw * t * t; L.push([b0[0] + off - ww, b0[1] - h * t]); Rr.push([b0[0] + off + ww, b0[1] - h * t]); }
+        const pts = [...L, ...Rr.reverse().slice(1)]; let d = 'M' + f1(pts[0][0]) + ' ' + f1(pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2]; d += ' Q' + f1(pts[i][0]) + ' ' + f1(pts[i][1]) + ' ' + f1(m[0]) + ' ' + f1(m[1]); } return d + ' Z'; };
       let fl = '';
-      for (let k = 0; k < 8; k++) { const u = HX0 + 0.35 + k * (HX1 - HX0 - 0.7) / 7 + (r() - 0.5) * 0.06, zf = HZ0 + 0.3 + r() * 0.7, b0 = P([u, HY + 0.03, zf]); if (!b0) continue; const pw = pm([u, HY, zf]);
-        const h = (0.22 + 0.2 * (0.5 + 0.5 * Math.sin(cam.t * (3.5 + r() * 3) + k * 1.9)) + r() * 0.12) * pw, w = (0.11 + r() * 0.05) * pw, sw = Math.sin(cam.t * 2.3 + k) * w * 0.8;
-        fl += `<path d="${tongue(b0, h, w, sw)}" fill="#d8501e" opacity="0.85"/><path d="${tongue(b0, h * 0.72, w * 0.66, sw * 0.7)}" fill="#ff9a30"/><path d="${tongue(b0, h * 0.42, w * 0.38, sw * 0.4)}" fill="#fff0b0"/>`; }
+      const NF = 13; for (let k = 0; k < NF; k++) { const u = HX0 + 0.3 + k * (HX1 - HX0 - 0.6) / (NF - 1) + (r() - 0.5) * 0.1, zf = HZ0 + 0.3 + r() * 0.7, b0 = P([u, HY + 0.03, zf]); if (!b0) continue; const pw = pm([u, HY, zf]), mid = 1 - Math.abs(k / (NF - 1) - 0.5) * 1.2;
+        const h = (0.16 + 0.32 * mid * (0.6 + 0.4 * Math.sin(cam.t * (3.5 + r() * 3) + k * 1.9)) + r() * 0.12) * pw, w = (0.07 + r() * 0.05) * pw, sw = (Math.sin(cam.t * 2.3 + k) + (r() - 0.5)) * w * 1.2;
+        fl += `<path d="${tongue(b0, h, w, sw)}" fill="#c8441a" opacity="0.85"/><path d="${tongue(b0, h * 0.72, w * 0.66, sw * 0.7)}" fill="#ff9a30" opacity="0.95"/><path d="${tongue(b0, h * 0.4, w * 0.4, sw * 0.4)}" fill="#fff0b0"/>`; }
       s += `<g filter="${K.blur(1.2)}">${fl}</g>`;
       const c = P(FIRE); if (c) s += `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(420)}" fill="${rad(c[0], c[1], 420, [[0, '#ff9a40', 0.42], [0.3, '#ff7a30', 0.16], [1, '#ff7a30', 0]])}"/>`;
       // sparks going up into the hood
       for (let k = 0; k < 26; k++) { const t = ((cam.t * (0.3 + r() * 0.5) + r()) % 1), p = P([HX0 + 0.4 + r() * (HX1 - HX0 - 0.8) + Math.sin(t * 6 + k) * 0.08, HY + 0.2 + t * 2.4, HZ0 + 0.3 + r() * 0.7]); if (p) s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(1 + r() * 1.4)}" fill="#ffd890" opacity="${f1(0.9 * (1 - t))}"/>`; }
       return s; } });
     // the hood: four faces narrowing from over the hearth up into the chimney at the ceiling
-    { const y0 = 1.85, a = [[HX0 - 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, HZ0 - 0.2], [HX1 - 0.55, RH, RZ - 0.55], [HX0 + 0.55, RH, RZ - 0.55]], sootM = M('#2a2420');
-      const hf = face(a, sootM, (() => { const n = [0, 0.37, -0.93]; return n; })(), [courses(421, 0.3), x => { const q = x.proj([[x.umin - 1, 0.4], [x.umax + 1, 0.4], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0.004), a2 = x.P(0, 0.4, 0), b2 = x.P(0, x.vmax, 0); return (q && a2 && b2 ? `<path d="${T.P2(q)}" fill="${lin(a2[0], a2[1], b2[0], b2[1], [[0, '#05030a', 0.2], [1, '#05030a', 0.85]])}"/>` : '') + x.line(x.umin - 1, 0.08, x.umax + 1, 0.08, 0.02, x.lw * 3, '#c86a30', 0.7); }]);
-      const hl = face([[HX0 - 0.15, y0, RZ], [HX0 - 0.15, y0, HZ0 - 0.2], [HX0 + 0.55, RH, RZ - 0.55], [HX0 + 0.55, RH, RZ]], sootM, [-0.87, 0.5, 0], [courses(422, 0.3)]);
-      const hr = face([[HX1 + 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, RZ], [HX1 - 0.55, RH, RZ], [HX1 - 0.55, RH, RZ - 0.55]], sootM, [0.87, 0.5, 0], [courses(423, 0.3)]);
+    // (the B pass: it read as a flat green trapezoid) a plastered hood black with soot: an opaque skin dark at the top,
+    // warming to the fire's red at the lip, soot runs down it, two iron straps with rivets, a lit rim at its foot
+    { const y0 = 1.85, a = [[HX0 - 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, HZ0 - 0.2], [HX1 - 0.55, RH, RZ - 0.55], [HX0 + 0.55, RH, RZ - 0.55]], sootM = M('#1c1614');
+      const skin = (sd, lit) => x => { const q = x.proj([[x.umin - 1, -0.01], [x.umax + 1, -0.01], [x.umax + 1, x.vmax + 1], [x.umin - 1, x.vmax + 1]], 0.004), a2 = x.P(0, 0, 0), b2 = x.P(0, x.vmax, 0); if (!q || !a2 || !b2) return '';
+        let o = `<path d="${T.P2(q)}" fill="${lin(a2[0], a2[1], b2[0], b2[1], [[0, lit ? '#6a3018' : '#3a2016', 1], [0.12, lit ? '#3e2018' : '#24160f', 1], [0.45, '#17110e', 1], [1, '#070505', 1]])}"/>`;
+        const r = rng(sd); for (let k = 0; k < 22; k++) { const u = x.umin + r() * (x.umax - x.umin), v0 = 0.15 + r() * (x.vmax - 0.3), v1 = Math.min(x.vmax, v0 + 0.3 + r() * 0.9); o += x.line(u, v0, u + (r() - 0.5) * 0.04, v1, 0.003, x.lw * (1 + r() * 2.5), r() < 0.7 ? '#050404' : '#3a2a22', 0.25 + r() * 0.35); }
+        for (const v of [0.22, x.vmax * 0.62]) { o += x.line(x.umin - 1, v, x.umax + 1, v, 0.008, x.lw * 4, '#0c0a0a', 0.95) + x.line(x.umin - 1, v - 0.025, x.umax + 1, v - 0.025, 0.009, x.lw * 1.2, lit && v < 0.5 ? '#c8602a' : '#4a3a32', 0.7);
+          for (let u = Math.ceil((x.umin) / 0.3) * 0.3; u < x.umax; u += 0.3) { const p = x.P(u, v, 0.01); if (p) o += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(Math.max(0.8, 0.018 * x.pxm))}" fill="${lit && v < 0.5 ? '#b0582a' : '#3a3434'}"/>`; } }
+        return o + x.line(x.umin - 1, 0.04, x.umax + 1, 0.04, 0.012, x.lw * 3.5, '#ff8a40', lit ? 0.85 : 0.4); };
+      const hf = face(a, sootM, [0, 0.37, -0.93], [skin(421, true)]);
+      const hl = face([[HX0 - 0.15, y0, RZ], [HX0 - 0.15, y0, HZ0 - 0.2], [HX0 + 0.55, RH, RZ - 0.55], [HX0 + 0.55, RH, RZ]], sootM, [-0.87, 0.5, 0], [skin(422, false)]);
+      const hr = face([[HX1 + 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, RZ], [HX1 - 0.55, RH, RZ], [HX1 - 0.55, RH, RZ - 0.55]], sootM, [0.87, 0.5, 0], [skin(423, false)]);
       for (const f of [hl, hr, hf]) items.push({ d: dist([(HX0 + HX1) / 2, 2.6, HZ0]) - 0.2, draw: () => T.drawFace(b, f, false) });
       // the underside of the hood lip glowing from the fire
       items.push({ d: dist([(HX0 + HX1) / 2, y0, HZ0]) - 0.4, draw: () => line3([HX0 - 0.15, y0, HZ0 - 0.2], [HX1 + 0.15, y0, HZ0 - 0.2], 0.05 * pm([(HX0 + HX1) / 2, y0, HZ0]), '#ff8a40', 0.8) }); }

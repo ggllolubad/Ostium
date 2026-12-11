@@ -20,6 +20,7 @@ const W = 1480, H = 480, ROOM = 'mire_hut';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2402, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c1a10' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, glow, stain, smooth, chip, tone, boards, EM, crack } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK);
 const { line, polyS } = BK;
 const { ell } = require('../engine');
@@ -280,6 +281,8 @@ raw(BK.quiet(MURK, 232, 372, { steps: [0.12, 0.14, 0.16, 0.2], hop: 0.14 }));
 }
 
 // ======================================================================== MID: low things on the stage behind the fighters
+// the B pass: the hag's door light and the porch lantern laid on the wet planks of the landing stage
+raw(PB.pool(6, 12, 7, 3, '#f0b050', 0.2) + PB.pool(-6, 7, 4, 2, '#f0b050', 0.14));
 layer('mid');
 {
   // the eel-catchers' gear: a heap of willow traps and a leister (eel spear) laid on them; a creel; a peat stack under a

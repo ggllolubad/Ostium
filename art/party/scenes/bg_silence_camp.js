@@ -27,6 +27,7 @@ const W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 12101, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#6a7078', keyTint: '#ffffff' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#b8bcc4' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, lump, box, beam, icicles, rime, tornVoid, eye, quiet } = B;
 
@@ -146,6 +147,8 @@ raw(quiet([[240, 0.1], [275, 0.1], [310, 0.08], [350, 0.08]], { col: '#a8aeb8', 
 { let m = ''; for (let k = 0; k < 200; k++) { const x = R() * W, y = R() * 420, r = 0.6 + R() * 1.4; m += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#ffffff" stroke="${GREY}" stroke-width="0.4" opacity="${f1(0.5 + R() * 0.4)}"/>`; } raw(m); }
 
 // ======================================================================== MID: low things behind the fighters
+// the B pass: the white given its form: wind-cut crests with grey lees, drifts banked against the tents' windward side
+raw(PB.snow(-28, 28, 4.2, 30, { n: 160, shade: '#aab0ba', lit: '#ffffff', drifts: 9, streaks: 50 }));
 layer('mid');
 // a sledge left standing, its load lashed under hide, frozen; a broken spear shaft (low, light, low contrast)
 { const Z = 9.6, X = -7.8; raw(box(X - 1.1, X + 1.0, 0.18, 0.5, Z - 0.35, Z + 0.35, { col: '#cfc8ba', shadeOp: 0.3 })); const r0 = P(X - 1.3, 0.05, Z - 0.35), r1 = P(X + 1.1, 0.05, Z - 0.35); raw(line([[r0[0], r0[1] - 8], [r0[0] + 4, r0[1]], r1], 2.4, INK) + line([[r0[0], r0[1] - 8], [r0[0] + 4, r0[1]], r1], 1.2, '#e8e2d4'));

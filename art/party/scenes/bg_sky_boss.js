@@ -18,6 +18,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XV');
 const { S, B, G, X } = require('./battle_kit_xv').make(15511, '#1a1620', '#2a2232', '#6a5e70');
 const { P, K, p2, f1, INK, raw, layer, cel, chip, mix, R, smooth, inkW, hatchA, hatchB } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, blob, jag, fused, quiet } = B;
 const { W, H, GOLD, GOLDL, GOLDD, BLACK } = G;
 const { fade, burnV, grad, rgrad, blurF, glowE, sky, softCloud, stormWall, cloudSea, shaftG, weather, stone, giltW, tearS, island, halo, colossus, column, celSil, driftSeq } = X;
@@ -130,6 +131,9 @@ raw(shaftG([[MC[0] - 80, -10], [MC[0] + 80, -10], [MC[0] + 120, 470], [MC[0] - 1
 raw(quiet([[262, 0.08], [300, 0.1], [345, 0.08]], { hop: 0.08, col: '#1a1620' }));
 
 // ======================================================================== MID
+// the B pass: the summit's marble takes the blaze through the gilded ring: a broad pale road of light across the floor
+// to the fighters, the cracks in the marble dark in it
+raw(PB.pool(8, 10, 9, 4, '#fff4dc', 0.38) + PB.pool(5, 8, 4, 1.6, '#ffffff', 0.25) + PB.ice(-20, 20, 4, 18, { n: 18, patches: 0, crack: '#4a4050', glaze: '#fff8ec' }));
 layer('mid');
 { // low near the heroes: a broken drum of a column fallen and split, a scatter of gold leaf, a cracked halo ring
   const c = P(-6.4, 0.5, 8.8), k2 = K(8.8); raw(stone([[c[0] - k2 * 1.0, c[1] - k2 * 0.5], [c[0] + k2 * 0.8, c[1] - k2 * 0.52], [c[0] + k2 * 0.9, c[1] + k2 * 0.5], [c[0] - k2 * 1.0, c[1] + k2 * 0.5]], 8.8, '#6a6268', { band: 3, w: { op: 0.6 } }) + `<ellipse cx="${f1(c[0] + k2 * 0.86)}" cy="${f1(c[1])}" rx="${f1(k2 * 0.2)}" ry="${f1(k2 * 0.5)}" fill="#4a4248" stroke="${INK}" stroke-width="1"/>`);

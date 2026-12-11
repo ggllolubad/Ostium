@@ -15,6 +15,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'belfry';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2331, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141c22' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G, I = G.I;
 const MURK = '#0a1216', STONE = '#4e5a5c', SH = '#d4e8e0';
 const XC = 1.5, ZC = 11, RAD = 14;                 // the tower: centre and radius (m)
@@ -120,7 +121,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}" opacity="0.34"/>` + G.edges
 // ---- the shafts from the bell openings above the left: hard, cold, crossing the tower to the right wall and the stage
 for (const [x, w, len, op, sk] of [[180, 70, 520, 0.32, 1.25], [320, 110, 560, 0.36, 1.2], [470, 60, 520, 0.26, 1.15], [40, 40, 420, 0.2, 1.3]]) raw(G.shaft(x, -10, w, len, sk, SH, { op, fill: 0.09, spread: 40, gap: 4 }));
 // where the shafts strike the curved wall: pale lit patches, stepped
-for (const [s, y, w, h] of [[ARC * 0.62, 3.6, 2.4, 2.2], [ARC * 0.72, 2.4, 3.0, 2.0], [ARC * 0.9, 1.4, 2.2, 1.6]]) { const pts = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, m = 0.8 + R() * 0.3; pts.push(P(...wallAt(s + Math.cos(a) * w / 2 * m + Math.sin(a) * 0.5, y + Math.sin(a) * h / 2 * m))); } raw(S.GLOW(`<path d="${smooth(pts, true, 0.5)}" fill="${SH}" opacity="0.14"/>`)); }
+for (const [s, y, w, h] of [[ARC * 0.62, 3.6, 2.4, 2.2], [ARC * 0.72, 2.4, 3.0, 2.0], [ARC * 0.9, 1.4, 2.2, 1.6]]) { const pts = []; for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, m = 0.8 + R() * 0.3; pts.push(P(...wallAt(s + Math.cos(a) * w / 2 * m + Math.sin(a) * 0.5, y + Math.sin(a) * h / 2 * m))); } const c = P(...wallAt(s, y)); raw(S.glow(c[0], c[1], K(wallAt(s, y)[2]) * w * 0.7, K(wallAt(s, y)[2]) * h * 0.6, SH, 0.2)); }   // soft, not cut-out blobs
 raw(I.motes(220, 0, 400, '#c8dcd4') + I.bubbles(26, 0, W, 20, 300, 1.4));
 raw(G.edges(MURK, { l: 240, r: 60, t: 50, steps: [0.16, 0.18, 0.2, 0.22] }));
 // ---- the floor: flags under drifted silt; the toll's rings pressed into the silt round the bell's lip; rope ends, a fallen sally
@@ -140,6 +141,8 @@ raw(G.edges(MURK, { l: 240, r: 60, t: 50, steps: [0.16, 0.18, 0.2, 0.22] }));
 }
 
 // ======================================================================== MID: the fallen ringing floor heaped low at the left
+// the B pass: where the shafts strike the silt they lie on it in pale bars, the ripples catching the light
+raw(PB.pool(1, 9, 5, 1.8, '#d4e8e0', 0.42) + PB.pool(5, 7.5, 4, 1.4, '#d4e8e0', 0.35) + PB.pool(-3, 11, 4, 1.4, '#d4e8e0', 0.3));
 layer('mid');
 {
   const Z = 10.2; const pts = []; for (let k = 0; k <= 12; k++) { const t = k / 12; pts.push(P(-8 + t * 7, Math.sin(t * Math.PI) * (0.9 - t * 0.4) + (R() - 0.5) * 0.06, Z)); }

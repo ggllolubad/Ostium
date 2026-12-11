@@ -13,6 +13,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'throne';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2341, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141a2a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G, I = G.I;
 const MURK = '#0b1018', STONE = '#4a5458', VEL = '#24305a', WIN = '#cfe4dc', GOLD = I.GOLD, CORAL = '#6e6c62';
 const fog = G.fogger('#1a2430', 8, 40, 0.6);
@@ -121,6 +122,8 @@ raw(G.edges(MURK, { l: 280, r: 90, t: 70, steps: [0.16, 0.18, 0.2, 0.22] }));
 }
 
 // ======================================================================== MID: low, dark things before the dais
+// the B pass: the window's light lying down the dais and along the runner toward us
+raw(PB.pool(1.6, 11, 3.5, 3, '#cfe4dc', 0.3) + PB.pool(1.6, 7.5, 2.2, 2.4, '#cfe4dc', 0.18));
 layer('mid');
 {
   // a fallen candle-stand of the royal chapel, verdigris bronze, across the floor; a dropped gauntlet; silt

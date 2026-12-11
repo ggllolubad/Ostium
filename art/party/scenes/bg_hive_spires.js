@@ -22,6 +22,7 @@ const ROOM = 'hive_spires', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 10201, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#22202a' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#121216' });
 const { fog, line, pline, fillP, fillS, inkP, inkS, blob, box, burn, fused, quiet, skyBands } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#8c84a0' });
@@ -122,6 +123,10 @@ raw(frame('#0c0b10', { sides: [[110, 0.16], [60, 0.18], [26, 0.2]], top: [[70, 0
 for (let k = 0; k < 60; k++) { const near = R() < 0.6, x = near ? (R() < 0.5 ? 300 + R() * 220 : 960 + R() * 260) : R() * W, y = 40 + R() * 180; raw(wasp(x, y, 1.1 + R() * 2.2, (R() - 0.5) * 1)); }
 
 // ======================================================================== MID: low, dark things behind the fighters
+// the B pass: the old paving wet from the storm, taking the pale band under the cloud base in a long sheen up the road;
+// the swarm's dead and torn web lying in the joints
+raw(PB.pool(0, 16, 6, 7, '#c8c4dc', 0.28) + PB.litter(-20, 20, 4, 16, { n: 160, cols: ['#14121a', '#3a3444', '#8a8498'] }));
+for (let i = 0; i < 60; i++) { const Z = 4.5 + Math.pow(R(), 1.2) * 14, X = (R() - 0.5) * 3, a = P(X, 0.01, Z), l = K(Z) * (0.3 + R() * 0.9); raw(line([a, [a[0] + l, a[1]]], Math.max(0.6, K(Z) * 0.01), '#dcd8ec', 0.25 + R() * 0.2)); }
 layer('mid');
 // the toppled milestone, its numbers half legible, its iron waymark torn away (taken for a crown)
 { const Z = 10.6, X = -5.2, c = P(X, 0.2, Z), k = K(Z);

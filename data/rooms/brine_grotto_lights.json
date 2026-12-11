@@ -2,16 +2,16 @@
  "room": "brine_grotto",
  "lights": [
   {
-   "u": 0.7061,
-   "v": 0.1375,
-   "kind": "moon",
+   "u": 0.7595,
+   "v": 0.2354,
+   "kind": "sky",
    "col": [
-    0.942,
+    0.937,
     1.0,
-    0.99
+    0.993
    ],
-   "I": 0.9,
-   "range": 1300.0
+   "I": 0.6,
+   "range": 1100.0
   }
  ],
  "made_by": "tools/art/room_lights.py"

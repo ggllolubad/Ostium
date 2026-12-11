@@ -21,6 +21,7 @@ const W = 1480, H = 480, ROOM = 'rime_glacier';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 8303, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#f4f8fc', shadowTint: '#1a2a3a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack, GLOW, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#8a9cb0', murk: '#1c2834' });
 const { BK, BL, air, clouds, glare, ridge, plates, wedges, snowfall } = G;
 const { line, pline, fillP, fillS, inkP, blob, jag, lump, seam, seamTree, ash, steam, icicles, rime, box, post, beam, char } = BK;
@@ -90,6 +91,8 @@ raw(BL.quiet(MURK, 244, 350, { steps: [0.05, 0.07, 0.09, 0.11], hop: 0.1 }));
     for (const X of [-9.8, 1.6]) { const a = P(X, 0, z0 + 0.4), b = P(X + 0.3, 0.9, z0 + 0.3); raw(line([a, b], 2.4, INK) + line([a, b], 1.3, '#4a3a2a') + pline([[b[0] - 5, b[1] + 3], [b[0], b[1]], [b[0] + 6, b[1] + 2]], 3, INK) + pline([[b[0] - 5, b[1] + 3], [b[0], b[1]], [b[0] + 6, b[1] + 2]], 1.6, '#3a3838')); } }
   raw(occBand((s, t) => [-30 + s, 0, 4 + t], 60, 1.0, { op: 0.25 }));
 }
+// the B pass: the floe's surface: snow cut by the wind into crests with blue lees, drifts against the plates, cracks
+raw(PB.snow(-26, 26, 4.2, 34, { n: 200, shade: '#8aa0b8', drifts: 9 }) + PB.ice(-26, 26, 4.2, 30, { n: 14, patches: 8, bare: '#9ab4c8' }));
 // ---- the seeress's rune-stone at the left: a tall standing stone, its windward face frosted white, its other face
 // charred black with a glowing seam in the cut runes; the split between them steaming
 {

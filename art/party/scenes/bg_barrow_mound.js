@@ -19,6 +19,7 @@ const W = 1480, H = 480, ROOM = 'barrow_mound';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 9202, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#f4f6ee', shadowTint: '#2a3228' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack, GLOW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#aab2a6', murk: '#3a4238' });
 const { BK, BL, air, glare, plates, snowfall } = G;
 const { line, pline, fillP, fillS, inkP, blob, jag, lump, box, post, beam, icicles, rime, mould, bracket, caps } = BK;
@@ -180,6 +181,8 @@ raw(BL.quiet('#5a6256', 250, 350, { steps: [0.06, 0.08, 0.1, 0.12], hop: 0.08 })
 }
 raw(snowfall(160, { len: 2, slant: 0.3, op: 0.5, col: '#f0f2ec', y1: 340 }));
 
+// the B pass: the near snow given its form: wind crust cut into crests with blue-grey lees, drifts banked by the wind
+raw(PB.snow(-26, 26, 4.2, 18, { n: 150, shade: '#8a948a', lit: '#f4f6ee', drifts: 7 }));
 // ======================================================================== MID: the plague cart and the dead horse, in the gap between the lines
 layer('mid');
 {

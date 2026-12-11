@@ -69,14 +69,16 @@ layer('far');
 raw(G.gradSky([[0, '#b4aabc'], [0.35, '#c8c0ce'], [0.62, '#ddd6e2'], [1, '#ece6ee']]));
 for (const [cx, cy, w, h, col] of [[300, 60, 620, 60, '#c4bccc'], [1150, 44, 700, 70, '#beb4c6'], [760, 150, 420, 34, '#d4cedc'], [1340, 180, 300, 26, '#dad4e0']]) raw(G.softCloud(cx, cy, w, h, col, { lit: '#fbf8fc', litK: 0.5, dark: '#8a7e92', darkK: 0.25, op: 0.85 }));
 { let m = ''; for (let k = 0; k < 140; k++) m += `<circle cx="${f1(R() * W)}" cy="${f1(R() * 260)}" r="${f1(0.5 + R() * 1.2)}" fill="${R() < 0.5 ? YEL : '#f4eef4'}" opacity="${f1(0.3 + R() * 0.4)}"/>`; raw(m); }
+// the sun low behind the maze's far wall, over the turning: the room's light
+raw(G.glow(740, 236, 700, 220, '#f6ecc8', 0.6) + G.glow(740, 250, 220, 90, '#fff8e2', 0.7));
 // ---- the distance: the great dead trees and pale caps of the wild garden beyond the maze, faded in the haze
 for (const [X, Z, h] of [[-34, 75, 22], [-12, 90, 26], [20, 80, 22], [44, 95, 18]]) { const b = P(X, 0, Z); raw(`<g opacity="0.5">${tree(b[0], b[1], K(Z) * h, Z, { col: '#8a8092', tw: K(Z) * 1.2, depth: 2 }).svg}</g>`); }
 for (const [X, Z, h] of []) { const b = P(X, 0, Z); raw(`<g opacity="0.55">${bigCap(b[0], b[1], K(Z) * h, Z, { col: '#c4b6cc', stem: '#b8acb4' }).svg}</g>`); }
 // ---- the maze's tall outer wall of yew at the back (tall: we see its face only), clipped topiary on it, eyes
 {
-  const ZO = 50, at = (s, t) => [-50 + s, t, ZO], top = []; for (let k = 0; k <= 180; k++) top.push(P(-90 + k, FLR + 4.8 + Math.sin(k * 0.8) * 0.1 + (R() - 0.5) * 0.15, ZO));
-  const poly = [P(-90, FLR, ZO), ...top, P(90, FLR, ZO)]; raw(fillP(poly, air(mix(YEW, YEWL, 0.25), ZO, 0.38)) + foliage(0, top[0][1] - 6, W, P(0, FLR, ZO)[1], 1400, { l: K(ZO) * 0.12, lit: 0.25, w: 0.7, litCol: air('#7a8a64', ZO, 0.3), dkOp: 0.45 }) + line(top, 1, INK, 0.6) + line(top.map(([x, y]) => [x, y + 2]), 2, '#c8ccb0', 0.35));
-  for (const [X, kind] of [[-20, 'ball'], [-4, 'cone'], [11, 'peacock'], [27, 'ball']]) { const b = P(X, FLR + 4.8, ZO), k = K(ZO), c = air(mix(YEW, YEWL, 0.3), ZO, 0.6);
+  const ZO = 50, at = (s, t) => [-50 + s, t, ZO], top = []; for (let k = 0; k <= 360; k++) { const X = -90 + k * 0.5, u = ((X + 90) % 9) / 9, sw = u < 0.16 ? 0.9 + 0.7 * Math.sin(Math.PI * u / 0.16) : 0.55 + 0.25 * Math.cos(Math.PI * 2 * (u - 0.16) / 0.84); top.push(P(X, FLR + 6.2 + sw + (R() - 0.5) * 0.12, ZO)); }   // clipped in swags between tall piers
+  const poly = [P(-90, FLR, ZO), ...top, P(90, FLR, ZO)]; raw(fillP(poly, air(mix(YEW, YEWL, 0.25), ZO, 0.22)) + foliage(0, top[0][1] - 6, W, P(0, FLR, ZO)[1], 1400, { l: K(ZO) * 0.12, lit: 0.25, w: 0.7, litCol: air('#7a8a64', ZO, 0.3), dkOp: 0.45 }) + line(top, 1, INK, 0.6) + line(top.map(([x, y]) => [x, y + 2]), 2, '#c8ccb0', 0.35));
+  for (const [X, kind] of [[-20, 'ball'], [-4, 'cone'], [11, 'peacock'], [27, 'ball']]) { const b = P(X, FLR + 6.7, ZO), k = K(ZO), c = air(mix(YEW, YEWL, 0.3), ZO, 0.4);
     if (kind === 'ball') raw(line([b, [b[0], b[1] - k * 0.6]], k * 0.12, INK) + cel(blob(b[0], b[1] - k * 1.2, k * 0.75, k * 0.7, 14, 0.15), { Z: ZO, fill: c, band: k * 0.15 }));
     if (kind === 'cone') raw(fillS([[b[0] - k * 0.8, b[1]], [b[0] - k * 0.3, b[1] - k * 1.8], [b[0] + k * 0.05, b[1] - k * 3.0], [b[0] + k * 0.4, b[1] - k * 1.7], [b[0] + k * 0.9, b[1]]], c, 1, 0.5) + inkS([[b[0] - k * 0.8, b[1]], [b[0] - k * 0.3, b[1] - k * 1.8], [b[0] + k * 0.05, b[1] - k * 3.0], [b[0] + k * 0.4, b[1] - k * 1.7], [b[0] + k * 0.9, b[1]]], 0.8, 0.5));
     if (kind === 'peacock') raw(cel(blob(b[0], b[1] - k * 0.6, k * 0.8, k * 0.5, 12, 0.3), { Z: ZO, fill: c, band: 2 }) + cel(blob(b[0] + k * 0.5, b[1] - k * 1.4, k * 0.2, k * 0.5, 10, 0.3), { Z: ZO, fill: c, band: 1 })); }
@@ -101,7 +103,7 @@ function leaves(at, Ls, Lt, Z, col, n, o = {}) {
 }
 function hedgeBox(x0, x1, z0, z1, o = {}) {
   const yb = FLR, h = o.h || HM, yt = yb + h, Zc = (z0 + z1) / 2, fogk = 0.45;
-  const TOP = air('#6a7e50', z0, fogk), FRONT = air('#2e3a26', z0, fogk), LITS = air('#46583a', z0, fogk), SHAD = air('#161c12', z0, fogk);
+  const TOP = air('#93a868', z0, fogk), FRONT = air('#34422a', z0, fogk), LITS = air('#56693f', z0, fogk), SHAD = air('#161c12', z0, fogk);
   let s = '';
   const face = (pts3, at, Ls, Lt, col, Z, extra = '') => { const poly = pts3.map(p => P(...p)), cid = S.id('hb'); s += `<path d="${p2(poly)}" fill="${col}"/><clipPath id="${cid}"><path d="${p2(poly)}"/></clipPath><g clip-path="url(#${cid})"><path d="${p2(poly)}" fill="url(#mottle)" opacity="0.45"/>${leaves(at, Ls, Lt, Z, col, Math.min(900, Math.round(Ls * Lt * 120 * Math.max(0.3, 14 / Z))))}${extra}</g>` + inkP(poly, Math.max(0.5, inkW(Z) * 0.7), 0.8); };
   if (x0 > 0.05) face([[x0, yb, z0], [x0, yb, z1], [x0, yt, z1], [x0, yt, z0]], (s2, t) => [x0, yb + t, z0 + s2], z1 - z0, h, LITS, Zc);
@@ -208,6 +210,12 @@ layer('fore');
   raw(fillS(pts, '#1a2018', 1, 0.3) + foliage(-10, -5, 85, H, 700, { l: 7, lit: 0.12, w: 1.6 }));
   raw(eye(40, 210, 14, { white: '#d0c8b8', iris: '#7a6a8a', open: 0.4 }) + mould(30, 330, 30, 40, { col: MOULD, n: 60 }));
   raw(pline([[60, 120], [86, 128]], 1, '#6a6664') + cel([[84, 124], [112, 128], [110, 140], [82, 137]], { Z: 4, fill: '#8a8a88', band: 1.5 }) + pline([[88, 132], [104, 133]], 0.8, '#3a3a3a'));
+}
+{ // overhead: a limb of a dead oak reaching in over the top of the frame from the right, hung with rose canes gone over
+  const limb = (pts, w) => line(pts, w + 3, INK) + line(pts, w, '#5a5058') + line(pts.map(([x, y]) => [x, y - w * 0.3]), Math.max(1, w * 0.25), '#8a8090', 0.6);
+  const main = [[W + 20, 40], [1300, 52], [1150, 46], [990, 64], [860, 58], [760, 76]]; raw(limb(main, 16));
+  for (const [i, dx, dy, w] of [[1, -60, 40, 7], [2, -40, -30, 6], [3, -90, 30, 6], [3, -50, -36, 5], [4, -70, 24, 5], [5, -50, 14, 4]]) { const a = main[i], b = [a[0] + dx, a[1] + dy], c = [b[0] + dx * 0.6, b[1] + dy * 0.5 + 10]; raw(limb([a, b, c], w)); }
+  for (let i = 0; i < 9; i++) { const x = 800 + R() * 560, y = 60 + R() * 20, l = 40 + R() * 90; raw(line([[x, y], [x + (R() - 0.5) * 14, y + l * 0.5], [x + (R() - 0.5) * 20, y + l]], 1.6, '#4a4a32') + rose(x + (R() - 0.5) * 14, y + l, 9 + R() * 6, R() < 0.5 ? PINK : LILAC)); }
 }
 { // right: a clipped yew ball on a stem in a cracked stone planter, gone shaggy and half dead, an eye open in it
   const c = [W - 40, 120], r = 88; raw(line([[W - 44, 230], [W - 40, H + 5]], 18, INK) + line([[W - 44, 230], [W - 40, H + 5]], 13, '#3a3028'));

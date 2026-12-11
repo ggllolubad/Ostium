@@ -12,6 +12,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIV');
 const { S, B, G } = require('./battle_kit_g5').make(14401, '#0c0a0c', '#1a1420', '#1c1820');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, box, mould, bracket, caps, pustules, tornVoid, eye, quiet } = B;
 const { W, H, air, rose, foliage, bigCap, shaft } = G;
 const MV = require('./materials_v2')(S);
@@ -101,6 +102,8 @@ for (const [X, Z, w] of [[-6.5, 7.5, 1.2], [5.5, 6.8, 1.6], [-1, 12.5, 0.9]]) { 
 { let m = ''; for (let k = 0; k < 80; k++) m += `<circle cx="${f1(knS[0] + (R() - 0.5) * 600)}" cy="${f1(knS[1] - R() * 260)}" r="${f1(0.5 + R())}" fill="${FOX}" opacity="${f1(0.3 + R() * 0.5)}"/>`; raw(m); }
 
 // ======================================================================== MID
+// the B pass: the heart's glow lying on the root-floor of the hollow below it, violet and pink, the roots catching it
+raw(PB.pool(-4, 12, 7, 3, '#d8a8d0', 0.3) + PB.pool(-4, 12, 2.6, 1.2, '#f0d0e8', 0.25));
 layer('mid');
 { // a root breaking up out of the floor behind the fighters, its rootlets clutching a skull; low and dark
   const Z = 9.6, a = P(-2.8, 0, Z), b = P(-1.6, 0.6, Z), c = P(-0.4, 0, Z - 0.3), k = K(Z); raw(root([a, [a[0] + k * 0.3, a[1] - k * 0.4], b, [b[0] + k * 0.4, b[1] + k * 0.2], c], k * 0.18, k * 0.1, { col: '#1a1416' }));

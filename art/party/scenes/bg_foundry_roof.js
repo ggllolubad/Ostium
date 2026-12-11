@@ -22,6 +22,7 @@ const W = 1480, H = 480, ROOM = 'foundry_roof';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2725, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141820' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, EM, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const MURK = '#1a1e26', AIR = '#7a8494';
 const G = require('./battle_kit_g2')(S, BK, { murk: MURK, air: AIR, air0: 12, airD: 70, airMax: 0.72 });
@@ -151,6 +152,14 @@ raw(G.frameDark(GL[0] - 160, GL[1] + 60, 900, 380, [[1.0, 0.16], [0.82, 0.12]]))
 raw(BK.quiet('#3a4250', 236, 352, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.1 }));
 
 // ======================================================================== MID
+// the B pass: the lead flats streaming: puddles in every bay holding the glare over the city, the wet sheen in long
+// strokes along the seams toward us
+raw(PB.sand(-24, 24, 4, 16, { wet: '#2a3038', sheen: '#c8d4e0', wrack: '#1a1e24', ripples: 20 }) + PB.pool(5, 14, 10, 4, '#c8d0dc', 0.22));
+// the B pass: the value plan pulled together on the glare: the storm darker at the frame's edges and top, the glare
+// breaking through brighter, and its road of light laid on the wet lead toward us
+raw(glow(GL[0], GL[1] + 10, 300, 130, '#f4f8fc', 0.45));
+for (const [cx, cy, r] of [[0, 0, 700], [W, 0, 600], [0, H, 460]]) raw(glow(cx, cy, r, r * 0.75, '#141820', 0.5));
+for (let i = 0; i < 90; i++) { const Z = 5 + Math.pow(R(), 1.2) * 12, X = (GL[0] - 740) * Z / 652 + (R() - 0.5) * (0.8 + Z * 0.12), a = P(X, 0.01, Z), l = K(Z) * (0.2 + R() * 0.8); raw(line([a, [a[0] + l, a[1]]], Math.max(0.7, K(Z) * 0.012), '#f0f4f8', 0.25 + R() * 0.3)); }
 layer('mid');
 {
   // a dropped bellows-pole, a leather bucket, a coil of rope, a bronze nozzle off its bellows: low and dark

@@ -26,6 +26,7 @@ const ROOM = 'silence_tundra', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 12201, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#6a7078', keyTint: '#ffffff' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#b8bcc4' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, lump, box, icicles, rime, tornVoid, eye, quiet } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#e6e8ec' });
@@ -128,6 +129,8 @@ raw(frame('#9aa0aa', { sides: [[80, 0.1], [36, 0.1]], top: [[50, 0.08]] }));
 { let m = ''; for (let k = 0; k < 160; k++) m += `<circle cx="${f1(R() * W)}" cy="${f1(R() * 400)}" r="${f1(0.4 + R() * 1)}" fill="${R() < 0.5 ? '#ffffff' : GREY}" opacity="${f1(0.4 + R() * 0.4)}"/>`; raw(m); }
 
 // ======================================================================== MID
+// the B pass: the bare white given its form: wind-cut crests with grey lees, drifts banked by the wind, blown streaks
+raw(PB.snow(-30, 30, 4.2, 40, { n: 170, shade: '#a8aeb8', lit: '#ffffff', drifts: 8, streaks: 60 }));
 layer('mid');
 { const Z = 10.5, a = P(-6.4, 0.04, Z), b = P(-4.8, 0.06, Z - 0.4); raw(line([a, b], 2.6, INK) + line([a, b], 1.4, POLE) + cel([[b[0], b[1] - 4], [b[0] + 10, b[1] - 2], [b[0] + 1, b[1] + 2]], { Z, fill: '#c8c4bc', band: 1 })); }
 { const Z = 9.4, p = P(3.6, 0.05, Z), k = K(Z); raw(cel(blob(p[0], p[1], k * 0.1, k * 0.06, 9, 0.3), { Z, fill: HIDE2, band: 1.5 }));

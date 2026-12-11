@@ -16,6 +16,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'baths_cistern';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2523, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#2a2a2a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G;
 const HAZE = '#c8ccc4', SKY = '#dfe2da', SLUDGE = '#5e6252', MURK = '#2a2c26';
 const fog = G.fogger(HAZE, 12, 120, 0.7);
@@ -121,6 +122,8 @@ raw(G.edges('#3a3c34', { l: 160, r: 120, t: 0, steps: [0.12, 0.14, 0.16, 0.18] }
 }
 
 // ======================================================================== MID: the brute's trough, a broken sluice gate, low and dark
+// the B pass: the sludge has form: drying ridges with a pale crust on their crests, wetter dark troughs taking the sky
+raw(PB.snow(-14, 14, 3.4, 20, { n: 140, lit: '#c8ccb8', shade: '#3a4232', drifts: 6, streaks: 30, ang: 0.4 }) + PB.sand(-14, 14, 3.4, 12, { wet: '#2a3226', sheen: '#e4e8de', wrack: '#232a1e', ripples: 40 }));
 layer('mid');
 {
   // the feeding trough: a marble sarcophagus-like trough sunk in the sludge, bones and offal crusted in it, leeches on its lip

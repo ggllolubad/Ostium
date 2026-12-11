@@ -21,6 +21,7 @@ const W = 1480, H = 480, ROOM = 'barrow_hall';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 9101, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1e2620' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW, GLOW, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#141a16', murk: '#0d100e' });
 const { BK, BL, air, glare, plates } = G;
 const { fog, line, pline, fillP, fillS, inkP, blob, jag, lump, box, post, beam, icicles, rime, mould, bracket, caps, pustules, steam, quiet } = BK;
@@ -196,6 +197,8 @@ for (const [cx, cy, r] of [[0, 0, 520], [W, 0, 480], [0, H, 380]]) for (const k 
 { let m = ''; for (let k = 0; k < 110; k++) { const x = R() * W, y = R() * 300; m += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(0.4 + R() * 0.9)}" fill="${R() < 0.6 ? FROST : '#a8b88a'}" opacity="${f1(0.12 + R() * 0.3)}"/>`; } raw(m); }
 
 // ======================================================================== MID: low, dark things behind the fighters
+// the B pass: the candles on the high table throw a dim warm light down the dais and over the hearth's kerbs
+raw(PB.pool(0, 12.6, 12, 1.6, '#e8d8a8', 0.22) + PB.pool(-2.4, 10, 2, 3, '#e8d8a8', 0.15));
 layer('mid');
 {
   // the hearth's cauldron fallen on its side, frozen contents spilled; a bench overturned; the mason's lime bucket

@@ -20,6 +20,7 @@ const W = 1480, H = 480, ROOM = 'coast_light';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2826, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#0c1014' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const MURK = '#080a0e', AIR = '#141a20';
 const G = require('./battle_kit_g2')(S, BK, { murk: MURK, air: AIR, air0: 8, airD: 30, airMax: 0.5 });
@@ -117,6 +118,9 @@ raw(BK.quiet(MURK, 244, 352, { steps: [0.14, 0.16, 0.2, 0.24], hop: 0.18 }));
 }
 
 // ======================================================================== MID: the keeper's things, low and dark
+// the B pass: the lamp's light lying on the streaming gallery slabs, broken by the rain, brightest under the glazing
+raw(PB.pool(0, 10, 7, 3, '#e8c860', 0.3) + PB.pool(0, 9, 3, 1.4, '#fff0b8', 0.25));
+for (let i = 0; i < 80; i++) { const Z = 6 + Math.pow(R(), 1.2) * 8, X = (R() - 0.5) * 12, a = P(X, 0.01, Z), l = K(Z) * (0.2 + R() * 0.6); raw(line([a, [a[0] + l, a[1]]], Math.max(0.6, K(Z) * 0.01), '#e8c860', 0.2 + R() * 0.3)); }
 layer('mid');
 {
   const Z = 9.4, k = K(Z);

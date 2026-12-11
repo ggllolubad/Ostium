@@ -14,6 +14,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIII');
 const { S, B, G } = require('./battle_kit_g5').make(13301, '#141114', '#2a2224', '#a89c8c');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, box, seam, ash, char, chain, tornVoid, quiet, skyBands } = B;
 const { W, H, air, blackFlame, cloud, pointed } = G;
 const VIO = '#9a6ad8', VIOD = '#4a2e6a', RUB = '#8a2a1e', IRON = '#2e2a2a', MURK = B.MURK, SKYL = '#e2d6bc';
@@ -86,6 +87,9 @@ for (const [X, Z, h] of [[-40, 70, 130], [62, 90, 100]]) { const c = P(X, 0, Z);
   for (const [x, z] of fz) { const c = P(x, 0.15, z), r = K(z) * 0.4; raw(fillS(blob(c[0], c[1] - r * 0.3, r * 1.8, r * 0.4, 10, 0.5), '#5a5250', 0.8) + line([[c[0] - r * 1.6, c[1] - r * 0.2], [c[0], c[1] - r * 0.6], [c[0] + r * 1.7, c[1] - r * 0.1]], 1, INK, 0.6)); }
   { const c = P(0.4, 0, 12.6), r = K(12.6) * 1.6; raw(fillS(blob(c[0], c[1], r * 1.3, r * 0.22, 14, 0.25), '#0e0c0e') + fillS(blob(c[0] - r * 0.2, c[1] - r * 0.1, r * 1.6, r * 0.32, 14, 0.25), '#4a4240', 0.6)); }
 }
+// the B pass: the ash lies in wind ripples, grey crests and dark lees, with embers still red in the deeper drifts
+raw(PB.snow(-30, 30, 4.2, 30, { n: 150, shade: '#24201e', lit: '#a8a29a', drifts: 6, streaks: 40 }));
+for (let i = 0; i < 14; i++) { const X = -20 + R() * 40, Z = 5 + Math.pow(R(), 1.3) * 18, c = P(X, 0, Z); raw(S.EM ? S.EM(S.glow(c[0], c[1], K(Z) * 0.6, K(Z) * 0.12, '#c05a2a', 0.5)) : S.glow(c[0], c[1], K(Z) * 0.6, K(Z) * 0.12, '#c05a2a', 0.5)); }
 // ---- the middle rows of stakes, irregular, receding; some burning black, some holding remains, some snapped by the fall
 const rows = [];
 // the rows were planted in lines once, but nine hundred years have broken them: gaps, doubled stakes, stakes leaning or down

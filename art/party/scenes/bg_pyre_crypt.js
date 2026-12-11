@@ -13,6 +13,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIII');
 const { S, B, G } = require('./battle_kit_g5').make(13401, '#0a090b', '#18141a', '#1a181c');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, box, seam, ash, char, chain, tornVoid, quiet } = B;
 const { W, H, air, blackFlame, shaft } = G;
 const MV = require('./materials_v2')(S);
@@ -145,6 +146,8 @@ raw(quiet([[232, 0.14], [262, 0.14], [300, 0.14], [345, 0.14]], { hop: 0.2 }));
 raw(ash(30, 400, 760, 60, 220, { r: 1.4, op: 0.5, col: '#c8c8c4' }));
 
 // ======================================================================== MID
+// the B pass: the grille's light pooled on the flags before the altar, and the candles' warmth along the aisle
+raw(PB.pool(0, 14, 4, 2.5, '#e8e4f0', 0.3) + PB.pool(-8, 8, 3, 1.4, '#f0c890', 0.18));
 layer('mid');
 { // the iron-bound door of the stair up to the choir, in the left bay, ajar on black (a familiar size: 1.9 m)
   const Z = 11.2, X = -10.8; const d = [P(X, 0, Z), P(X + 1.0, 0, Z), P(X + 1.0, 1.9, Z), P(X + 0.5, 2.15, Z), P(X, 1.9, Z)]; raw(fillP(d, '#050405') + inkP(d, 1.2)); const lf = [P(X + 1.0, 0, Z), P(X + 1.5, 0, Z - 0.6), P(X + 1.5, 1.9, Z - 0.6), P(X + 1.0, 1.9, Z)]; raw(cel(lf, { Z, fill: mix('#3a2e26', MURK, 0.4), band: 1.5 })); for (const y of [0.4, 1.0, 1.6]) raw(pline([P(X + 1.0, y, Z), P(X + 1.5, y, Z - 0.6)], 1.6, mix(IRON, MURK, 0.2))); }

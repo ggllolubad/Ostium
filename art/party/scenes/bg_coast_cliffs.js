@@ -28,6 +28,7 @@ const W = 1480, H = 480, ROOM = 'coast_cliffs';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2806, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141a20' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, glow, stain, smooth, chip, tone, EM, crack } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const { line, polyS } = BK;
 const G = require('./battle_kit_g2')(S, BK, { murk: '#121619', air: '#6a747a', air0: 10, airD: 90, airMax: 0.7 });
@@ -164,6 +165,8 @@ raw(BK.quiet(MURK, 236, 330, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.1 }));
   for (let i = 0; i < 18; i++) { const X = -14 + R() * 28, Z = 4 + R() * 6, [x, y] = P(X, 0, Z); raw(stain(x, y, K(Z) * (0.2 + R() * 0.4), '#2a3034', 0.35)); }
   raw(occBand((s, t) => [-30 + s, 0, 3.6 + t], 60, 1.2, { op: 0.25 }));
 }
+// the B pass: the strand under the surf: bands of wet sand mirroring the glare, wrack lines, ripples, shell
+raw(PB.sand(-30, 30, 3.8, 13.4, { wet: '#3a3630', sheen: '#c8d0d4', wrack: '#1e221c' }));
 // ---- the wreck behind the company (round 2: it must read as a ship, not as ribs): a merchantman broken on the strand, her
 // bow gone, lying heeled toward us. The stern stands whole: planked strakes following her sheer, a heavy wale, a gunport,
 // the raked stern post with its rudder hanging on one pintle, the transom with its windows stove in, the mizzen's stump

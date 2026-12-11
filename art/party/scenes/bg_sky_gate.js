@@ -15,6 +15,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XV');
 const { S, B, G, X } = require('./battle_kit_xv').make(15311, '#2a2a36', '#3a3a4c', '#c6cad8');
 const { P, K, p2, f1, INK, raw, layer, cel, chip, mix, R, smooth, inkW, hatchA, hatchB } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, blob, jag, fused, quiet } = B;
 const { W, H, GOLD, GOLDL, GOLDD, BLACK } = G;
 const { fade, burnV, grad, rgrad, blurF, glowE, sky, softCloud, cloudSea, shaftG, weather, stone, giltW, tearS, island, halo, colossus, chainC, driftSeq } = X;
@@ -213,6 +214,10 @@ function grille(pts, Z, op = 1) {
 raw(quiet([[250, 0.14], [292, 0.14], [330, 0.1]], { hop: 0.06, col: AIRC }));
 
 // ======================================================================== MID
+// the B pass: the light in the gate's arch falls along the causeway toward us; cloud spills over its open edge in
+// low soft tongues; the paving cracked where the storm struck
+raw(PB.pool(0, 14, 5, 6, '#f0e8f8', 0.32) + PB.ice(-12, 12, 4, 18, { n: 14, patches: 0, crack: '#5a5068', glaze: '#ffffff' }));
+for (let i = 0; i < 8; i++) { const Z = 5 + R() * 12, c = P(-7.5 - R() * 2, 0, Z); raw(S.glow(c[0], c[1], K(Z) * (2 + R() * 2), K(Z) * 0.35, '#e8e4f0', 0.4)); }
 layer('mid');
 { // the porter's great key fallen on the paving (low), a dropped grille bar, the chip of a voussoir
   const a = P(-3.5, 0.06, 8.6), b = P(-1.2, 0.06, 9.4); raw(line([a, b], 3.2, INK, 0.8) + line([a, b], 1.8, mix(GOLDD, '#6a6070', 0.4), 0.9));
