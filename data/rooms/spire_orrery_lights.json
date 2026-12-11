@@ -7,11 +7,11 @@
    "kind": "fire",
    "col": [
     1.0,
-    0.809,
-    0.586
+    0.808,
+    0.585
    ],
-   "I": 1.241,
-   "range": 345.8
+   "I": 1.242,
+   "range": 345.7
   }
  ],
  "made_by": "tools/art/room_lights.py"

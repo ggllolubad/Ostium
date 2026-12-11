@@ -38,12 +38,23 @@ module.exports = function BK(S, cfg = {}) {
   // an axis-aligned box in metres; o.front/top/side colours, o.tex, o.shadeOp. Visible faces only, back to front.
   function box(x0, x1, y0, y1, z0, z1, o = {}) {
     const col = o.col || '#6a6a6a', fz = (z0 + z1) / 2, EYE = S.EYE; let s = '';
-    const face = (pts3, at, Ls, Lt, n, fill) => { s += cel(pts3.map(p => P(...p)), { Z: fz, fill, tex: o.tex === false ? undefined : (o.tex || 'url(#mottle)'), texOp: o.texOp ?? 0.35, band: o.band, hi: o.hi }); if (o.shade !== false) s += faceShade(at, Ls, Lt, n, { op: o.shadeOp ?? 0.42 }); };
+    // (after review: perfect boxes read as nothing.) Every box is weathered unless o.worn === false: each face's edges
+    // wander a little and its corners are knocked off, the top front arris is worn pale, grime rises from the foot, a
+    // chip or two is out of the front's upper edge and the box sits in its own contact shadow
+    const worn = o.worn !== false, wp = ps => { if (!worn) return ps; const out = []; for (let i = 0; i < ps.length; i++) { const p = ps[i], q = ps[(i + 1) % ps.length], a0 = ps[(i + ps.length - 1) % ps.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / L, ny = (q[0] - p[0]) / L, amp = Math.min(2.2, Math.max(0.4, L * 0.012));
+      if (R() < 0.6) { const u = 0.02 + R() * 0.05; out.push([p[0] + (a0[0] - p[0]) * u, p[1] + (a0[1] - p[1]) * u], [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]); } else out.push(p);
+      for (const t of [0.3 + R() * 0.1, 0.62 + R() * 0.1]) { const d = (R() - 0.5) * 2 * amp; out.push([p[0] + (q[0] - p[0]) * t + nx * d, p[1] + (q[1] - p[1]) * t + ny * d]); } } return out; };
+    if (worn && o.shadow !== false) { const c0 = P((x0 + x1) / 2, Math.max(0, y0), z0), k0 = K(z0); s += `<ellipse cx="${f1(c0[0])}" cy="${f1(c0[1] + 1)}" rx="${f1(k0 * (x1 - x0) * 0.62)}" ry="${f1(Math.max(1.5, k0 * 0.06))}" fill="#000" opacity="0.28" filter="url(#soft)"/>`; }
+    const face = (pts3, at, Ls, Lt, n, fill) => { s += cel(wp(pts3.map(p => P(...p))), { Z: fz, fill, tex: o.tex === false ? undefined : (o.tex || 'url(#mottle)'), texOp: o.texOp ?? 0.35, band: o.band, hi: o.hi }); if (o.shade !== false) s += faceShade(at, Ls, Lt, n, { op: o.shadeOp ?? 0.42 }); };
     if (y1 < EYE && o.top !== false) face([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], (a, b) => [x0 + a, y1, z0 + b], x1 - x0, z1 - z0, [0, 1, 0], o.topCol || mix(col, KEY, 0.12));
     if (y0 > EYE && o.bottom !== false) face([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], (a, b) => [x0 + a, y0, z0 + b], x1 - x0, z1 - z0, [0, -1, 0], mix(col, INK, 0.5));
     if (x0 > 0 && o.sides !== false) face([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], (a, b) => [x0, y0 + b, z0 + a], z1 - z0, y1 - y0, [-1, 0, 0], o.sideCol || mix(col, KEY, 0.05));
     if (x1 < 0 && o.sides !== false) face([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], (a, b) => [x1, y0 + b, z0 + a], z1 - z0, y1 - y0, [1, 0, 0], o.sideCol || mix(col, INK, 0.35));
     if (o.front !== false) face([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], (a, b) => [x0 + a, y0 + b, z0], x1 - x0, y1 - y0, [0, 0, -1], o.frontCol || col);
+    if (worn && o.front !== false) { const fA = P(x0, y0, z0), fB = P(x1, y1, z0), w = fB[0] - fA[0], h = fA[1] - fB[1];
+      if (h > 4 && w > 4) { const g = S.id('bg'); S.DEFS.push(`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.3"/></linearGradient>`); s += `<rect x="${f1(fA[0])}" y="${f1(fB[1])}" width="${f1(w)}" height="${f1(h)}" fill="url(#${g})"/>`; }
+      if (y1 < S.EYE + 3) { const e = []; for (let i = 0; i <= 6; i++) e.push(P(x0 + (x1 - x0) * (0.04 + i * 0.92 / 6), y1 - (R() < 0.3 ? 0.01 : 0), z0)); s += line(e, Math.max(0.6, K(z0) * 0.012), mix(col, '#ffffff', 0.35), 0.55); }
+      for (let i = 0; i < (w > 30 ? 2 : 1); i++) { const u = 0.15 + R() * 0.7, c = P(x0 + (x1 - x0) * u, y1, z0), r = Math.max(1.2, K(z0) * 0.03 * (0.6 + R())); s += `<path d="M${f1(c[0] - r)} ${f1(c[1] - 0.3)} L${f1(c[0] + r * 0.2)} ${f1(c[1] + r * 0.9)} L${f1(c[0] + r)} ${f1(c[1] - 0.3)} Z" fill="${mix(col, INK, 0.55)}"/>`; } }
     return s;
   }
   // a timber or post of square section r (m) from y0 to y1 at (x, z), with grain

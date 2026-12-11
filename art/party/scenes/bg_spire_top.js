@@ -168,7 +168,12 @@ raw(aurora(300, 1300, 120, 90, { n: 2, amp: 18, dy: 22, op: 0.06, col: '#a8f0d0'
   for (let k = 0; k < 9; k++) { const p = cop[6 + Math.floor(R() * 48)], L = 6 + R() * 10; raw(fillP([[p[0], p[1] + 1], [p[0] + L, p[1] - L * 0.2], [p[0] + L * 0.9, p[1] + L * 0.25], [p[0] + 1, p[1] + 3]], ['#a8b8c4', '#c8c0a0', '#8aa0b0'][k % 3]) + inkP([[p[0], p[1] + 1], [p[0] + L, p[1] - L * 0.2], [p[0] + L * 0.9, p[1] + L * 0.25], [p[0] + 1, p[1] + 3]], 0.5)); }
   // the transit instrument on its iron stand by the parapet, fused at its trunnions
   { const X = 3.6, Z = PAR(0.3)[2] - 0.8, base = P(X, 0, Z), top = P(X, 1.5, Z), k = K(Z);
-    raw(post(X, Z, 0.08, 0, 1.3, '#2e3640', { grain: false }));
+    // (after review: a square post read as a plain rectangle) an iron tripod: three splayed legs with feet, a turned
+    // column rising from their crown with a collar and a clamp screw
+    { const cr = P(X, 0.75, Z); for (const [dx, dz] of [[-0.42, -0.1], [0.4, -0.18], [0.05, 0.35]]) { const f = P(X + dx, 0, Z + dz); raw(line([cr, f], Math.max(2, k * 0.05) + 1.5, INK) + line([cr, f], Math.max(1.4, k * 0.05), '#3a424c') + `<ellipse cx="${f1(f[0])}" cy="${f1(f[1])}" rx="${f1(k * 0.05)}" ry="${f1(k * 0.02)}" fill="#2a3038" stroke="${INK}" stroke-width="0.8"/>`); }
+      const c1 = P(X, 1.32, Z); raw(line([cr, c1], k * 0.07 + 1.5, INK) + line([cr, c1], k * 0.07, '#3a424c') + line([[cr[0] - k * 0.015, cr[1]], [c1[0] - k * 0.015, c1[1]]], Math.max(0.6, k * 0.015), '#8a96a2', 0.6));
+      for (const yy of [0.75, 1.05]) { const c = P(X, yy, Z); raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(k * 0.07)}" ry="${f1(k * 0.025)}" fill="#2e3640" stroke="${INK}" stroke-width="0.9"/>`); }
+      const sc = P(X + 0.06, 1.05, Z); raw(line([sc, [sc[0] + k * 0.1, sc[1] - k * 0.02]], Math.max(1, k * 0.02), '#4a525c')); }
     raw(line([[top[0] - k * 0.6, top[1] + k * 0.25], [top[0] + k * 0.5, top[1] - k * 0.3]], k * 0.12, INK) + line([[top[0] - k * 0.6, top[1] + k * 0.25], [top[0] + k * 0.5, top[1] - k * 0.3]], k * 0.08, BRASS));
     raw(fused(top[0], top[1], k * 0.07, '#6a5a3a', Z) + rime([[top[0] - k * 0.6, top[1] + k * 0.18], [top[0] + k * 0.5, top[1] - k * 0.37]], Z, { th: 2, col: FROST })); }
 }

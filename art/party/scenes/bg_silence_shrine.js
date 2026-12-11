@@ -61,7 +61,12 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // the arch: a rounded opening into the inner chamber, its rim of clearer ice
   { const pts = []; for (let k = 0; k <= 20; k++) { const a = Math.PI * k / 20; pts.push(P(Math.cos(a) * 2.6 - 6.4, 2.4 + Math.sin(a) * 2.2, Z)); }
     const arch = [P(-3.8, -0.5, Z), ...pts, P(-9, -0.5, Z)], ck = S.id('ar');
-    raw(`<clipPath id="${ck}"><path d="${p2(arch)}"/></clipPath><g clip-path="url(#${ck})">${fillP(arch, '#4a515c', 0.65)}</g>` + inkP(arch, 1.6) + line(pts.slice(2, 10).map(([x, y]) => [x + 2, y + 2]), 2, ICEL, 0.6)); }
+    // (after review: a flat grey arch) through it the inner chamber: its dim far wall and icicles, a second light low in
+    // it, the floor running in; the arch's ice reveal on the right, thick, lit at its edge
+    const Zi = 28, inner = fillP([P(-20, -1, Zi), P(1, -1, Zi), P(1, 10, Zi), P(-20, 10, Zi)], '#59606a') + `<path d="${pp([[-20, 0, 16], [1, 0, 16], [1, 0, Zi], [-20, 0, Zi]])}" fill="#6a727c"/>` + Array.from({ length: 26 }, () => { const X = -16 + R() * 12, top = P(X, 5.6 + R() * 0.8, Zi), L2 = K(Zi) * (0.4 + R() * 1.4); return fillP([[top[0] - 2, top[1]], [top[0] + 2, top[1]], [top[0], top[1] + L2]], '#7a828c'); }).join('') + S.glow(...P(-6.4, 1.2, Zi), 140, 70, '#c8d0d8', 0.3);
+    const rev = [...pts.slice(0, 11), ...pts.slice(0, 11).reverse().map(([x, y], i) => [x - K(Z) * 0.35 * (1 - i / 22), y + K(Z) * 0.08])];
+    const jamb = [P(-3.8, -0.5, Z), pts[0], [pts[0][0] - K(Z) * 0.35, pts[0][1] + K(Z) * 0.08], [P(-3.8, -0.5, Z)[0] - K(Z) * 0.3, P(-3.8, -0.5, Z)[1]]];
+    raw(`<clipPath id="${ck}"><path d="${p2(arch)}"/></clipPath><g clip-path="url(#${ck})">${inner}${fillP(rev, '#8a96a2')}${fillP(jamb, '#7e8a96')}${pline(rev.slice(11), 1.2, ICEL, 0.7)}</g>` + inkP(arch, 1.6) + line(pts.slice(2, 10).map(([x, y]) => [x + 2, y + 2]), 2, ICEL, 0.6)); }
   // niches: rounded recesses cut in the ice, each with a kneeling dead votary (low, dim), a black halo frosted above
   for (const [X, w, top] of [[2.6, 1.1, 2.0], [5.4, 1.5, 2.4], [8.5, 1.0, 1.7], [-11.4, 1.4, 2.2], [11.3, 1.25, 2.1]]) {
     const pts = []; for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12; pts.push(P(X + Math.cos(a) * w / 2 * (1 + (R() - 0.5) * 0.1), top + Math.sin(a) * w / 2 * (0.8 + R() * 0.4), Z)); }
@@ -128,7 +133,15 @@ raw(frame('#0c0e12', { sides: [[420, 0.14], [280, 0.16], [160, 0.18], [70, 0.22]
 
 // ======================================================================== MID
 layer('mid');
-{ const Z = 10.6; for (const [X, l, a] of [[-5.4, 1.1, 0.1], [-4.0, 0.7, -0.2], [-3.2, 0.5, 0.4]]) { const p = P(X, 0.2, Z), k = K(Z); raw(cel([[p[0] - k * l / 2, p[1] + k * 0.18], [p[0] + k * l / 2, p[1] + k * 0.2 + a * 6], [p[0] + k * l / 2, p[1] - k * 0.2 + a * 6], [p[0] - k * l / 2, p[1] - k * 0.22]], { Z, fill: mix(ICE, MURK, 0.4), band: 2 })); } }
+// a fallen ice column broken in pieces (after review: three flat rectangles): each piece a round drum lying on its side,
+// its sawn end showing its rings, its other end snapped and jagged, lit along its top, dark beneath, in its own shadow
+{ const Z = 10.6, k = K(Z); for (const [X, l, a] of [[-5.4, 1.1, 0.1], [-4.0, 0.7, -0.2], [-3.2, 0.5, 0.4]]) { const p = P(X, 0.2, Z), L = k * l, rr = k * 0.2, an = a * 0.12, ca = Math.cos(an), sa = Math.sin(an), Q = (u, v) => [p[0] + u * ca - v * sa, p[1] + u * sa + v * ca];
+  raw(`<ellipse cx="${f1(p[0] + k * 0.05)}" cy="${f1(p[1] + rr * 0.95)}" rx="${f1(L * 0.6)}" ry="${f1(rr * 0.25)}" fill="#0a0c10" opacity="0.4" filter="url(#soft)"/>`);
+  const brk = []; for (let j = 0; j <= 6; j++) brk.push(Q(-L / 2 + (R() - 0.5) * rr * 0.5, rr - j * rr * 2 / 6));
+  const body = [Q(L / 2, -rr), ...brk.slice().reverse(), Q(L / 2, rr)], g = S.id('cg'), g0 = Q(0, -rr), g1 = Q(0, rr);
+  S.DEFS.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${f1(g0[0])}" y1="${f1(g0[1])}" x2="${f1(g1[0])}" y2="${f1(g1[1])}"><stop offset="0" stop-color="${mix(ICEL, '#ffffff', 0.2)}"/><stop offset="0.45" stop-color="${mix(ICE, MURK, 0.25)}"/><stop offset="1" stop-color="${mix(ICE, MURK, 0.7)}"/></linearGradient>`);
+  raw(`<path d="${p2(body)}" fill="url(#${g})" stroke="${INK}" stroke-width="1"/>` + pline([Q(-L / 2 + rr * 0.3, -rr * 0.65), Q(L / 2 - rr * 0.2, -rr * 0.65)], Math.max(1, rr * 0.08), '#ffffff', 0.55) + pline([Q(-L * 0.1, -rr * 0.2), Q(L * 0.05, rr * 0.3), Q(-L * 0.02, rr * 0.8)], 0.8, '#3a4a58', 0.5));
+  const e = Q(L / 2, 0); raw(`<ellipse cx="${f1(e[0])}" cy="${f1(e[1])}" rx="${f1(rr * 0.4)}" ry="${f1(rr)}" transform="rotate(${f1(an * 57.3)} ${f1(e[0])} ${f1(e[1])})" fill="${mix(ICEL, '#ffffff', 0.1)}" stroke="${INK}" stroke-width="1"/><ellipse cx="${f1(e[0])}" cy="${f1(e[1])}" rx="${f1(rr * 0.22)}" ry="${f1(rr * 0.55)}" transform="rotate(${f1(an * 57.3)} ${f1(e[0])} ${f1(e[1])})" fill="none" stroke="#8a9aa8" stroke-width="0.8"/>`); } }
 { const Z = 9.4, p = P(3.4, 0.08, Z), k = K(Z); raw(cel([[p[0] - k * 0.14, p[1]], [p[0] + k * 0.1, p[1] - k * 0.04], [p[0] + k * 0.14, p[1] - k * 0.14], [p[0] - k * 0.1, p[1] - k * 0.12]], { Z, fill: mix(BONE, MURK, 0.35), band: 1.5 }));
   for (let i = 0; i < 4; i++) { const q = P(4.6 + i * 0.3, 0.01, Z + 0.6 + R() * 0.4); raw(pline([q, [q[0] + 6, q[1] - 1]], 2, mix('#c8c4b8', MURK, 0.3))); } }
 

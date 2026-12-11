@@ -63,14 +63,21 @@ function cloud(cx, cy, w, h, col) {
 }
 // a column drum of heaven floating (or standing): a cylinder, gilt over black, fluted, its broken top, burns, fused edge
 function drum(x, y, r, h, Z, o = {}) {
-  const tilt = o.tilt || 0, q = [[x - r, y - h], [x + r, y - h + tilt], [x + r, y + tilt], [x - r, y]];
-  let s = gilt(q, Z, { rows: Math.max(2, Math.round(h / r * 1.5)), cols: 6, dim: o.dim || 0 });
-  s += `<path d="${p2([[x + r * 0.35, y - h], [x + r, y - h + tilt], [x + r, y + tilt], [x + r * 0.35, y]])}" fill="${S.hatchA(Z)}" opacity="0.5"/>`;
-  for (let k = 1; k < 6; k++) { const xx = x - r + 2 * r * k / 6; s += pline([[xx, y - h + tilt * k / 6], [xx, y + tilt * k / 6]], 0.7, INK, 0.6); }
-  // broken top: a jagged break, black inside
-  const top = jag([x - r, y - h], [x + r, y - h + tilt], 7, r * 0.15); s += fillP([...top, [x + r, y - h + tilt + r * 0.12], [x - r, y - h + r * 0.12]], BLACK) + inkP(top, 1);
-  const bot = [[x - r, y], [x + r, y + tilt], [x + r, y + tilt + r * 0.25], [x - r, y + r * 0.22]]; s += cel(bot, { Z, fill: STONEK, band: 2 });
-  const cl = S.id('dc'); s += `<clipPath id="${cl}"><path d="${p2(q)}"/></clipPath><g clip-path="url(#${cl})">${burnV(x - r * 0.6, y - h * 0.9, 1.2, h * 0.9, Math.max(1, r * 0.08), { depth: 3 })}</g>`;
+  // (after review: drawn as flat quads they read as floating gold rectangles) a column drum as a cylinder seen from
+  // below: the round side between the broken top and the underside, fluted, the leaf lit on the left and shadowed round
+  // to the right; the underside's stone disc showing beneath it; the top a jagged break
+  const tilt = o.tilt || 0, ry = r * 0.3, N = 16, rot = ([px, py]) => [px, py + (px - x) / r * tilt * 0.5];
+  const top = [], back = []; for (let i = 0; i <= N; i++) { const t = Math.PI * i / N, cx = x - Math.cos(t) * r; top.push(rot([cx, y - h + Math.sin(t) * ry + (i && i < N ? (R() - 0.5) * r * 0.18 : 0)])); back.push(rot([cx, y - Math.sin(t) * ry])); }
+  const body = [...top, ...back.slice().reverse()], cl = S.id('dc');
+  let s = `<clipPath id="${cl}"><path d="${p2(body)}"/></clipPath><g clip-path="url(#${cl})">` + gilt([[x - r, y - h - ry], [x + r, y - h - ry + tilt], [x + r, y + ry + tilt], [x - r, y + ry]], Z, { rows: Math.max(2, Math.round(h / r * 1.5)), cols: 6, dim: o.dim || 0 });
+  s += `<rect x="${f1(x + r * 0.3)}" y="${f1(y - h - r)}" width="${f1(r * 0.75)}" height="${f1(h + r * 2)}" fill="${S.hatchA(Z)}" opacity="0.45"/><rect x="${f1(x + r * 0.65)}" y="${f1(y - h - r)}" width="${f1(r * 0.4)}" height="${f1(h + r * 2)}" fill="#0a0810" opacity="0.4"/><rect x="${f1(x - r * 0.75)}" y="${f1(y - h - r)}" width="${f1(r * 0.25)}" height="${f1(h + r * 2)}" fill="#fff4d0" opacity="0.18"/>`;
+  for (let k = 1; k < 8; k++) { const t = Math.PI * k / 8, xx = x - Math.cos(t) * r; s += pline([rot([xx, y - h + Math.sin(t) * ry]), rot([xx, y - Math.sin(t) * ry])], 0.7, INK, 0.5 * Math.sin(t) + 0.15); }
+  s += burnV(x - r * 0.6, y - h * 0.9, 1.2, h * 0.9, Math.max(1, r * 0.08), { depth: 3 }) + '</g>' + inkP(body, 1);
+  // the broken top: black in the break, a few torn flakes of leaf at its lip
+  const brk = [...top, ...top.slice().reverse().map(([px, py]) => [px, py + r * 0.1])]; s += fillP(brk, BLACK) + pline(top, 1.2, mix(GOLDD, '#fff0c0', 0.3), 0.7);
+  // the underside: a stone disc, darker toward its far edge
+  const und = []; for (let i = 0; i < 20; i++) { const t = i / 20 * 6.283; und.push(rot([x + Math.cos(t) * r, y + Math.sin(t) * ry])); }
+  s += `<path d="${smooth(und, true, 0.4)}" fill="${STONEK}" stroke="${INK}" stroke-width="1"/>` + `<path d="${smooth(und.slice(0, 11), false, 0.4)}" stroke="#0a0810" stroke-width="${f1(Math.max(1, ry * 0.4))}" fill="none" opacity="0.5"/>`;
   if (o.fuse) s += fused(x + r * 0.9, y - h * 0.5, r * 0.25, mix(GOLDD, '#2a2030', 0.3), Z);
   return s;
 }

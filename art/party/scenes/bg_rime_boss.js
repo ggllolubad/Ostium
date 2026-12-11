@@ -145,9 +145,8 @@ layer('fore');
   // bottom right (the frozen side): ice plates at the foot of the stage, rimed, low (they meet the throne's own ground)
   // bottom right (the frozen side): slabs of ice heaved up and tipped at the foot of the stage, each a block with its
   // lit top and its shadowed face, rimed on the edges, overlapping (they meet the throne's own ground)
-  for (const [x, w, h, tilt, d] of [[930, 120, 34, -0.25, 26], [1050, 150, 22, 0.15, 30], [1185, 110, 44, -0.35, 22], [1290, 160, 28, 0.2, 34], [1420, 120, 40, -0.15, 28]]) {
-    const y = H + 8, f0 = [x, y], f1p = [x + w, y + w * tilt * 0.2], f2 = [x + w + d * 0.3, y - h + w * tilt * 0.2], f3 = [x + d * 0.3, y - h], t2 = [f2[0] - d, f2[1] - d * 0.55], t3 = [f3[0] - d, f3[1] - d * 0.55];
-    raw(cel([f0, f1p, f2, f3], { Z: 3.8, fill: '#6a88a0', band: 2, tex: 'url(#mottle)', texOp: 0.3 }) + cel([f3, f2, t2, t3], { Z: 3.8, fill: '#dce8f0', band: 1 }) + rime([t3, f3, f2], 3.8, { th: 1.6 }) + line([[f0[0] + w * 0.3, f0[1] - 2], [f3[0] + w * 0.35, f3[1] + h * 0.4]], 1, '#a8c0d0', 0.6)); }
+  // (after review: hand-cut parallelograms read as cut stone) broken ice slabs from the shared kit, glassy and fractured
+  raw(plates([[880, H + 8], [1100, H + 4], [1300, H + 8], [1500, H + 6]], 8, { size: [26, 54], cols: ['#e4eef4', '#6a88a0', '#2a3a4a'], rime: '#f2f7fa', Z: 3.8, ink: 1.1, ice: true }));
   raw(ash(30, 0, 700, 0, H, { r: 2.4, op: 0.5 }));
 }
 

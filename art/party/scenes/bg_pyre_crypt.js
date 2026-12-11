@@ -28,7 +28,7 @@ const tint = (col, X, Z, k = 0.35) => { const l = litK(X, Z); return mix(mix(col
 
 // a round arch band in a plane at(s,t): s from a to b, springing t0; ring depth d (m); voussoirs
 function roundArch(at, a, b, t0, d, col, Z, o = {}) {
-  const r = (b - a) / 2, c = (a + b) / 2, n = 7 + Math.floor(R() * 5), drop = R() < (o.drop ?? 0.25) ? 1 + Math.floor(R() * (n - 2)) : -1, sag = R() < 0.3 ? r * 0.05 : 0; let s = '';
+  const r = (b - a) / 2, c = (a + b) / 2, n = 7 + Math.floor(R() * 5), drop = R() < (o.drop ?? 0) ? 1 + Math.floor(R() * (n - 2)) : -1, sag = R() < 0.3 && o.drop ? r * 0.05 : 0; let s = '';   // complete rings (missing voussoirs read as broken hoops)
   for (let i = 0; i < n; i++) { if (i === drop) { const a0 = Math.PI - i / n * Math.PI, q = P(...at(c + Math.cos(a0) * r, t0 + Math.sin(a0) * r)); s += fillP([q, P(...at(c + Math.cos(a0 - Math.PI / n) * r, t0 + Math.sin(a0 - Math.PI / n) * r)), P(...at(c + Math.cos(a0 - Math.PI / n) * (r + d), t0 + Math.sin(a0 - Math.PI / n) * (r + d))), P(...at(c + Math.cos(a0) * (r + d), t0 + Math.sin(a0) * (r + d)))], '#050406'); continue; } const a0 = Math.PI - i / n * Math.PI, a1 = Math.PI - (i + 1) / n * Math.PI, Q = (ang, rr) => P(...at(c + Math.cos(ang) * rr, t0 + Math.sin(ang) * rr - sag * Math.sin(ang) * Math.sin(ang)));
     { const q = chip([Q(a0, r), Q(a1, r), Q(a1, r + d), Q(a0, r + d)], 0.3), fl = S.tone(col, 0.18); s += cel(q, { Z, fill: fl, band: 1, tex: 'url(#mottle)', texOp: 0.4 }) + MV.stoneMarks(q, Z, fl, { wy0: t0 + 1 }); } }
   return s;
@@ -77,7 +77,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
     const cr = [xm, top, zm], cs = [[xa, SPR, za], [xb, SPR, za], [xb, SPR, zb], [xa, SPR, zb]];
     const tn = [0.25, 0.4, 0.15, 0.55];
     for (let k = 0; k < 4; k++) { const p0 = cs[k], p1 = cs[(k + 1) % 4], mid = [(p0[0] + p1[0]) / 2, k % 2 ? SPR + (zb - za) / 2 : SPR + (xb - xa) / 2, (p0[2] + p1[2]) / 2]; const poly = [p0, mid, p1, cr].map(p => P(...p));
-      raw(cel(poly, { Z: zm, fill: tint(mix('#4a4644', '#080608', tn[k]), xm, zm, 0.4), band: 1, hi: false }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${0.35 + tn[k] * 0.6}"/>`);
+      { const l = litK(xm, zm), base = mix('#6e6862', '#2a2628', tn[k] * 0.8); raw(cel(poly, { Z: zm, fill: mix(mix(base, MURK, 0.5 * (1 - l)), '#c8ccd0', l * l * 0.35), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${0.15 + tn[k] * 0.35}"/>`); }   // (after review: the webs were near black, so the arches seemed to hold up nothing) a stone ceiling, lit toward the grating
       for (let j = 1; j < 5; j++) { const u = j / 5, A = [p0[0] + (cr[0] - p0[0]) * u, p0[1] + (cr[1] - p0[1]) * u, p0[2] + (cr[2] - p0[2]) * u], Bq = [p1[0] + (cr[0] - p1[0]) * u, p1[1] + (cr[1] - p1[1]) * u, p1[2] + (cr[2] - p1[2]) * u], M = [(A[0] + Bq[0]) / 2 + (mid[0] - (p0[0] + p1[0]) / 2) * (1 - u), (A[1] + Bq[1]) / 2 + (mid[1] - SPR) * (1 - u) * 0.9, (A[2] + Bq[2]) / 2 + (mid[2] - (p0[2] + p1[2]) / 2) * (1 - u)]; raw(line([P(...A), P(...M), P(...Bq)], 0.6, INK, 0.45)); } }
     // groins: the diagonal arrises
     for (const p of cs) raw(line([P(...p), P((p[0] + cr[0]) / 2, (SPR + top) / 2 + 0.25, (p[2] + cr[2]) / 2), P(...cr)], 0.8, '#3a3638', 0.7));
@@ -105,8 +105,16 @@ for (const sx of [-1, 1]) for (const z of [10, 15, 20]) { const X = sx * 13.5; f
 // ---- the piers, far to near
 for (let zi = ZS.length - 2; zi >= 1; zi--) for (const X of XS) { if (Math.abs(X) > 12) continue; raw(pier(X, ZS[zi], 0.48, '#7a7670')); }
 // ---- arches: across (in Z planes) and along (in X planes), on the capitals
-for (let zi = ZS.length - 2; zi >= 1; zi--) { const z = ZS[zi]; for (let xi = 0; xi < XS.length - 1; xi++) { const xa = XS[xi] + 0.35, xb = XS[xi + 1] - 0.35; raw(roundArch((s, t) => [s, t, z - 0.25], xa, xb, SPR, 0.38, tint('#5a5652', (xa + xb) / 2, z, 0.5), z)); } }
-for (const X of [-7, -2.9, 2.9, 7]) for (let zi = ZS.length - 2; zi >= 1; zi--) { const za = ZS[zi] + 0.35, zb = ZS[zi + 1] - 0.35; if (zb > ZB - 0.5) continue; raw(roundArch((s, t) => [X, t, s], za, zb, SPR, 0.3, tint('#4a4644', X, (za + zb) / 2, 0.4), (za + zb) / 2)); }
+// each arch a solid ring of stone with depth: its far face, the soffit (the underside you see between its two faces,
+// shaded as the curve turns), then its near face; the ring meets the vault's webs above, the capitals below
+function soffit(atF, atN, a, b, t0, col, Z) { const r = (b - a) / 2, c = (a + b) / 2; let o = '';
+  for (let i = 0; i < 16; i++) { const a0 = Math.PI - i / 16 * Math.PI, a1 = Math.PI - (i + 1) / 16 * Math.PI, q = [P(...atF(c + Math.cos(a0) * r, t0 + Math.sin(a0) * r)), P(...atF(c + Math.cos(a1) * r, t0 + Math.sin(a1) * r)), P(...atN(c + Math.cos(a1) * r, t0 + Math.sin(a1) * r)), P(...atN(c + Math.cos(a0) * r, t0 + Math.sin(a0) * r))];
+    o += fillP(q, mix(col, i < 8 ? '#c8c4bc' : '#0a080a', Math.abs(i - 7.5) / 7.5 * 0.35)); }
+  return o; }
+for (let zi = ZS.length - 2; zi >= 1; zi--) { const z = ZS[zi]; for (let xi = 0; xi < XS.length - 1; xi++) { const xa = XS[xi] + 0.35, xb = XS[xi + 1] - 0.35, col = tint('#5a5652', (xa + xb) / 2, z, 0.5);
+  raw(roundArch((s, t) => [s, t, z + 0.25], xa, xb, SPR, 0.38, mix(col, MURK, 0.3), z) + soffit((s, t) => [s, t, z + 0.25], (s, t) => [s, t, z - 0.25], xa, xb, SPR, mix(col, MURK, 0.15), z) + roundArch((s, t) => [s, t, z - 0.25], xa, xb, SPR, 0.38, col, z)); } }
+for (const X of [-7, -2.9, 2.9, 7]) for (let zi = ZS.length - 2; zi >= 1; zi--) { const za = ZS[zi] + 0.35, zb = ZS[zi + 1] - 0.35; if (zb > ZB - 0.5) continue; const col = tint('#4a4644', X, (za + zb) / 2, 0.4), sd = X < 0 ? -1 : 1;
+  raw(roundArch((s, t) => [X + 0.22 * sd, t, s], za, zb, SPR, 0.3, mix(col, MURK, 0.3), (za + zb) / 2) + soffit((s, t) => [X + 0.22 * sd, t, s], (s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, mix(col, MURK, 0.15), (za + zb) / 2) + roundArch((s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, 0.3, col, (za + zb) / 2)); }
 // ---- the floor: worn flags, tomb slabs, a puddle under the grating holding the light, wax heaps
 {
   raw(B.flags(-14, 14, 3.8, ZB, '#3a3638', { depth: 0.8, width: 1.0, vary: 0.16, cracks: 0.3, fogK: 0.3, joint: 0.65 }));

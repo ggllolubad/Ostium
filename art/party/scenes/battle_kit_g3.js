@@ -119,27 +119,63 @@ module.exports = function G3(S, cfg = {}) {
     }
     return s;
   }
-  // a band of heaved plates (sea ice, slabs) standing along a screen polyline: each a broad tilted slab (a quadrilateral, not
-  // a spike) with its face, its lit top edge with rime, and its thickness showing on the side away from the light
+  // a band of heaved plates (sea ice, slabs) standing along a screen polyline. (The B pass, after review: the old ones
+  // were tilted quadrilaterals with flat fill and read as perfectly cut stone.) Each is now a broken slab: an irregular
+  // outline (a chipped, stepped top of three to five facets, a chamfered shoulder, a ragged foot sunk in the snow), split
+  // into a lit face and a shadowed flank by a fracture line, its thickness showing as a facet. Ice (o.ice, or pale blue
+  // colours) is glassy: deep blue-green low in the face going pale toward the lit top, a translucent refraction band
+  // inside the lit edge, long glints and dark cracks through it, a soft lumpy cap of snow. Stone keeps the cel fill.
   function plates(path, n, o = {}) {
     let s = ''; const [smin, smax] = o.size || [20, 60], cols = o.cols || ['#c8d4dc', '#7e92a2', '#3a4a58'];
     const segs = []; let tot = 0; for (let i = 0; i < path.length - 1; i++) { const l = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]); segs.push([path[i], path[i + 1], l]); tot += l; }
     const at = u => { let d = u * tot; for (const [a, b, l] of segs) { if (d <= l) return [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l]; d -= l; } return path[path.length - 1]; };
     const list = []; for (let i = 0; i < n; i++) list.push([R(), smin + Math.pow(R(), 1.4) * (smax - smin)]);
     list.sort((a, b) => a[1] - b[1]);
+    const lum = c => { const v = parseInt(c.slice(1), 16); return ((v >> 16) * 0.3 + ((v >> 8) & 255) * 0.5 + (v & 255) * 0.2) / 255; };
+    const isIce = o.ice ?? (lum(cols[0]) > 0.7 && parseInt(cols[1].slice(5, 7), 16) >= parseInt(cols[1].slice(1, 3), 16));
+    const fogc = c => o.fog ? mix(c, o.fog, o.fogK || 0.3) : c;
+    const DEEP = fogc(o.deep || mix(cols[2], '#1e5a6e', 0.45)), MIDC = fogc(mix(cols[1], '#6aa4b8', isIce ? 0.35 : 0)), PALE = fogc(mix(cols[0], '#d8f0f4', isIce ? 0.3 : 0));
     for (const [u, sz] of list) {
-      const [x, y] = at(u), w = sz * (0.9 + R() * 1.1), h = sz * (0.45 + R() * 0.7), tilt = (R() - 0.5) * 0.9, th = sz * (0.08 + R() * 0.1);
+      const [x, y] = at(u), w = sz * (0.8 + R() * 1.0), h = sz * (0.5 + R() * 0.75), tilt = (R() - 0.5) * 0.8;
       const ct = Math.cos(tilt), st = Math.sin(tilt), Q = (a, b) => [x + a * ct - b * st, y + a * st + b * ct];
-      const face = [Q(-w / 2, 4), Q(-w / 2 + w * 0.06, -h), Q(w / 2 - w * 0.1 * R(), -h * (0.8 + R() * 0.2)), Q(w / 2, 4)];
-      const side = tilt > 0 ? [face[2], face[3], [face[3][0] + th, face[3][1]], [face[2][0] + th, face[2][1] - th * 0.3]] : [face[1], face[0], [face[0][0] - th, face[0][1]], [face[1][0] - th, face[1][1] - th * 0.3]];
-      const fc = o.fog ? mix(cols[1], o.fog, o.fogK || 0.3) : cols[1];
-      s += fillP(side, o.fog ? mix(cols[2], o.fog, o.fogK || 0.3) : cols[2]) + inkP(side, o.ink || 0.8, 0.9);
-      s += cel(face, { Z: o.Z || 20, fill: S.tone(fc, 0.1), band: Math.max(1, sz * 0.08), tex: 'url(#mottle)', texOp: 0.3, hi: false });
-      if (o.hatch !== false) s += `<path d="${p2(face)}" fill="${hatchA(o.Z || 20)}" opacity="${o.hatchOp ?? 0.25}"/>`;
-      for (let k = 1; k < 3; k++) s += pline([Q(-w / 2 + 2, -h * k / 3), Q(w / 2 - 2, -h * k / 3 + (R() - 0.5) * 3)], 0.6, mix(fc, INK, 0.4), 0.5);
-      s += pline([face[1], face[2]], Math.max(1, sz * 0.05), o.lit || cols[0], 0.9);
-      if (o.rime) s += BL.rimeEdge([face[1], face[2]], { w: Math.max(1, sz * 0.07), col: o.rime });
-      if (o.icicles) s += BL.icicles(face[0][1] > face[3][1] ? face[3] : face[0], face[1], 2, { max: sz * 0.3, col: o.rime || '#e4ecf0' });
+      // the outline: foot (ragged, sunk), left shoulder chamfer, a broken top of 3-5 facets, the right side
+      const nt = 3 + Math.floor(R() * 3), top = [];
+      const lh = h * (0.55 + R() * 0.3), rh = h * (0.5 + R() * 0.35);
+      for (let k = 0; k <= nt; k++) { const t = k / nt, a = -w / 2 + w * 0.08 + w * 0.84 * t + (k && k < nt ? (R() - 0.5) * w * 0.12 : 0);
+        const env = k === 0 ? lh : k === nt ? rh : h * (0.75 + R() * 0.3) * (R() < 0.25 ? 0.82 : 1); top.push([a, -env]); }
+      const lsh = [-w / 2, -lh * (0.35 + R() * 0.3)], rsh = [w / 2 - w * R() * 0.05, -rh * (0.3 + R() * 0.35)];
+      const foot = []; for (let k = 0; k <= 4; k++) foot.push([w / 2 - w * k / 4 + (k && k < 4 ? (R() - 0.5) * w * 0.08 : 0), 3 + R() * 3]);
+      const outL = [...foot, lsh, ...top, rsh].map(([a, b]) => Q(a, b));
+      // the fracture dividing the lit face from the flank (light from the upper left: the flank is to the right)
+      const ki = Math.max(1, Math.min(nt - 1, Math.round(nt * (0.55 + R() * 0.2)))), fT = Q(...top[ki]), fB = Q(top[ki][0] + w * (0.05 + R() * 0.1), 4), fM = Q(top[ki][0] + w * (0.02 + R() * 0.06), -h * 0.45);
+      const flank = [fT, ...top.slice(ki + 1).map(p => Q(...p)), Q(...rsh), Q(w / 2, 4), fB, fM];
+      // the thickness: a narrow facet along the top from the lit edge, seen from a little above
+      const th = sz * (0.06 + R() * 0.06), topF = [...top.slice(0, ki + 1).map(p => Q(...p)), ...top.slice(0, ki + 1).reverse().map(([a, b]) => Q(a + th * 0.6, b + th))];
+      if (isIce) {
+        const g = S.id('ig'), a0 = Q(0, -h), a1 = Q(0, 4);
+        S.DEFS.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${f1(a0[0])}" y1="${f1(a0[1])}" x2="${f1(a1[0])}" y2="${f1(a1[1])}"><stop offset="0" stop-color="${PALE}"/><stop offset="0.35" stop-color="${MIDC}"/><stop offset="1" stop-color="${DEEP}"/></linearGradient>`);
+        s += `<path d="${p2(outL)}" fill="url(#${g})"/>`;
+        s += `<path d="${p2(flank)}" fill="${fogc(mix(cols[2], '#14303c', 0.3))}" opacity="0.72"/>`;
+        // glints: long thin lights running down the face parallel to the lit shoulder, and a refraction band inside the edge
+        for (let k = 0; k < 2 + Math.floor(R() * 2); k++) { const aa = -w / 2 + w * (0.12 + R() * 0.35), bb = -h * (0.3 + R() * 0.5); s += pline([Q(aa, bb), Q(aa + w * (0.08 + R() * 0.1), bb + h * (0.3 + R() * 0.3))], Math.max(0.6, sz * 0.025), '#eefaff', 0.35 + R() * 0.25); }
+        s += pline([Q(lsh[0] + sz * 0.05, lsh[1]), ...top.slice(0, ki + 1).map(([a, b]) => Q(a + sz * 0.04, b + sz * 0.07))], Math.max(1.2, sz * 0.07), '#a8e4ee', 0.35);
+        // cracks: dark, forking down from the top
+        for (let k = 0; k < 1 + Math.floor(R() * 2); k++) { let ca = -w / 2 + w * (0.2 + R() * 0.5), cb = -h * (0.7 + R() * 0.2); const cp = [Q(ca, cb)]; for (let j = 0; j < 4; j++) { ca += (R() - 0.5) * w * 0.15; cb += h * (0.12 + R() * 0.1); cp.push(Q(ca, Math.min(2, cb))); } s += pline(cp, Math.max(0.5, sz * 0.02), fogc('#0c1c26'), 0.6); }
+        s += `<path d="${p2(topF)}" fill="${fogc(mix(cols[0], '#ffffff', 0.4))}" opacity="0.95"/>`;
+      } else {
+        s += cel(outL, { Z: o.Z || 20, fill: S.tone(fogc(cols[1]), 0.1), band: Math.max(1, sz * 0.08), tex: 'url(#mottle)', texOp: 0.3, hi: false });
+        s += `<path d="${p2(flank)}" fill="${fogc(cols[2])}" opacity="0.75"/>`;
+        if (o.hatch !== false) s += `<path d="${p2(flank)}" fill="${hatchA(o.Z || 20)}" opacity="${o.hatchOp ?? 0.3}"/>`;
+        s += `<path d="${p2(topF)}" fill="${fogc(o.lit || cols[0])}" opacity="0.7"/>`;
+        for (let k = 0; k < 2; k++) { let ca = -w / 2 + w * (0.2 + R() * 0.5), cb = -h * (0.6 + R() * 0.2); const cp = [Q(ca, cb)]; for (let j = 0; j < 3; j++) { ca += (R() - 0.5) * w * 0.15; cb += h * 0.15; cp.push(Q(ca, cb)); } s += pline(cp, 0.6, mix(cols[1], INK, 0.5), 0.5); }
+      }
+      s += pline([fT, fM, fB], Math.max(0.6, sz * 0.02), INK, 0.55);
+      s += inkP(outL, o.ink || 0.8, 0.9);
+      s += pline([Q(lsh[0], lsh[1]), ...top.slice(0, ki + 1).map(p => Q(...p))], Math.max(1, sz * 0.045), fogc(o.lit || cols[0]), 0.9);
+      // snow lying on the top: a soft lumpy cap following the lit facets, thicker in the hollows, its shadow under it
+      if (o.rime) { const cap = [], base = []; for (let k = 0; k <= ki; k++) { const [a, b] = top[k], hh = sz * (0.05 + R() * 0.07); cap.push(Q(a, b - hh)); base.push(Q(a + sz * 0.02, b + hh * 0.6)); }
+        if (cap.length > 1) { const poly = [Q(lsh[0] + sz * 0.02, lsh[1] + sz * 0.05), ...cap, ...base.reverse()]; s += `<path d="${smooth(poly, true, 0.5)}" fill="${fogc(o.rime)}"/>` + `<path d="${smooth(base.slice().reverse(), false, 0.5)}" stroke="${fogc('#7a90a4')}" stroke-width="${f1(Math.max(0.6, sz * 0.02))}" fill="none" opacity="0.6"/>`; } }
+      if (o.icicles) { const a = Q(...rsh), b = Q(...top[nt]); s += BL.icicles(b, a, 2, { max: sz * 0.25, col: o.rime || '#e4ecf0' }); }
     }
     return s;
   }

@@ -29,7 +29,12 @@ function root(pts, w0, w1, o = {}) {
   for (let j = 0; j < n; j++) { const a = pts[Math.max(0, j - 1)], b = pts[Math.min(n - 1, j + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, ww = (w0 + (w1 - w0) * j / (n - 1)) / 2 * (1 + 0.15 * Math.sin(j * 2.1));
     Lp.push([pts[j][0] + nx * ww, pts[j][1] + ny * ww]); Rp.push([pts[j][0] - nx * ww, pts[j][1] - ny * ww]);
     const tx = knS[0] - pts[j][0], ty = knS[1] - pts[j][1], side = tx * nx + ty * ny > 0 ? 1 : -1; rim.push([pts[j][0] + side * nx * ww * 0.7, pts[j][1] + side * ny * ww * 0.7, near(pts[j][0], pts[j][1])]); }
-  let s = MV.strand(pts, w0, w1, KN[2], { col, bark: w0 > 6 ? 1 : 0 });   // materials v2: smooth tapered tube, shaded, barked
+  // (after review: the strand drew only a pale outline here, so roots read as wire) a filled tube on a smooth path through
+  // the points, dark underside, bark streaks; the foxfire rim is added below
+  const cp = []; for (let i = 0; i < n - 1; i++) for (let j = 0; j < 6; j++) { const t = j / 6, p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2_ = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)]; cp.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2_[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2_[d] - p3[d]) * t * t + (-p0[d] + 3 * p1[d] - 3 * p2_[d] + p3[d]) * t * t * t))); } cp.push(pts[n - 1]);
+  const [td, TL, TR] = G.tube(cp, w0, w1);
+  let s = `<path d="${td}" fill="${INK}" stroke="${INK}" stroke-width="${f1(Math.max(1, w0 * 0.06))}"/><path d="${td}" fill="${col}"/><path d="${td}" fill="url(#mottle)" opacity="0.4"/>`;
+  if (w0 > 6) for (let q = 0; q < 2; q++) { const f = 0.3 + q * 0.35, seg = cp.map((p, i) => [TL[i][0] + (TR[i][0] - TL[i][0]) * f, TL[i][1] + (TR[i][1] - TL[i][1]) * f]).filter((_, i) => i % 2 === 0); s += `<path d="${smooth(seg, false, 0.5)}" stroke="${mix(col, INK, 0.6)}" stroke-width="${f1(Math.max(0.6, w0 * 0.04))}" fill="none" opacity="0.6"/>`; }
   const lm = Math.max(...rim.map(r => r[2])); if (lm > 0.08 && w0 > 3) s += `<path d="${smooth(rim.map(r => [r[0], r[1]]), false, 0.5)}" stroke="${FOX}" stroke-width="${f1(Math.max(0.6, w0 * 0.08))}" fill="none" opacity="${f1(Math.min(0.55, lm * 0.8))}" stroke-linecap="round"/>`;
   return s;
 }
@@ -62,7 +67,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   const back = [[-10, 0], [W + 10, 0], [W + 10, 380], [P(5, 0, 15.5)[0] + 60, 330], P(2.8, 1.7, 15.5), P(2.0, 3.6, 15.5), P(0, 4.5, 15.5), P(-2.0, 3.6, 15.5), P(-2.8, 1.7, 15.5), [P(-5, 0, 15.5)[0] - 60, 330], [-10, 380]];
   raw(fillP(back, '#241e1c') + `<path d="${p2(back)}" fill="url(#mottle)" opacity="0.5"/>` + `<path d="${p2(back)}" fill="${S.hatchA(14)}" opacity="0.45"/>`);
   // stones of the old foundation in the loam, round the mouth
-  for (let k = 0; k < 26; k++) { const a = Math.PI * (0.05 + R() * 0.9), r = 3.4 + R() * 2.5, X = Math.cos(a) * r * 1.3, Y = Math.sin(a) * r * 0.8 + 0.5, c = P(X, Y, 15.6); if (c[1] < -10) continue; raw(cel(chip(blob(c[0], c[1], 6 + R() * 10, 4 + R() * 6, 7, 0.3), 0.4), { Z: 15, fill: mix('#2e2826', '#8a84a0', near(c[0], c[1]) * 0.5), band: 1.5, inkW: 0.6 })); }
+  for (let k = 0; k < 26; k++) { const a = Math.PI * (0.05 + R() * 0.9), r = 3.4 + R() * 2.5, X = Math.cos(a) * r * 1.3, Y = Math.sin(a) * r * 0.8 + 0.5, c = P(X, Y, 15.6); if (c[1] < -10) continue; const w = 6 + R() * 10, h = 4 + R() * 6, bp = S.blobST(c[0], c[1], w, h, 9, 0.3); raw(`<path d="${smooth(bp, true, 0.4)}" fill="${mix('#2a2422', '#6a6480', near(c[0], c[1]) * 0.35)}" stroke="#141010" stroke-width="0.8"/>` + `<path d="${smooth(bp.slice(1, 5), false, 0.4)}" stroke="#0e0a0a" stroke-width="${f1(Math.max(1, h * 0.25))}" fill="none" opacity="0.6"/>` + `<path d="${smooth(bp.slice(6, 9), false, 0.4)}" stroke="#8a84a0" stroke-width="0.8" fill="none" opacity="${f1(0.2 + near(c[0], c[1]) * 0.4)}"/>`); }   // set in the loam: shadowed under, lit on top, low contrast (they floated)
   // roots crossing the loam wall, arcing down into the floor
   for (let k = 0; k < 11; k++) { const x0 = R() * W, a = [x0, -10], b = [x0 + (R() - 0.5) * 300, 260 + R() * 80]; raw(root(wander(a, b, 5, 0.08), 10 + R() * 12, 4 + R() * 4, { col: '#1a1416' })); }
 }
@@ -80,15 +85,21 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 {
   const k = K(KN[2]), c = P(KN[0], 1.2, KN[2]);
   // the stepped halo of the foxfire (cold lilac-white; a soft light, not a neon glow)
-  raw(G.glow(c[0], c[1] - k * 0.8, 520, 300, '#cfc4e6', 0.55) + G.glow(c[0], c[1] - k * 1.1, 200, 130, '#f2eefa', 0.6));
+  raw(S.glow(c[0], c[1] - k * 0.8, 520, 300, '#cfc4e6', 0.55) + S.glow(c[0], c[1] - k * 1.1, 200, 130, '#f2eefa', 0.6));   // soft (the stepped rings read as drawn circles)
   // the roots twisting down into the knot from the vault and the earth
   for (let i = 0; i < 12; i++) { const a = [c[0] + (R() - 0.5) * k * 8, -10], b = [c[0] + (R() - 0.5) * k * 1.6, c[1] + k * 0.6]; raw(root(wander(a, [c[0] + (b[0] - c[0]) * 0.5 + (R() - 0.5) * k, c[1] - k * 1.2], 4, 0.06).concat([b]), k * (0.45 + R() * 0.3), k * 0.35, { col: '#241c1e' })); }
-  const mass = blob(c[0], c[1], k * 2.0, k * 1.4, 16, 0.3); raw(cel(mass, { Z: KN[2], fill: '#2e2628', band: k * 0.3, tex: 'url(#mottle)', texOp: 0.5 }));
+  // the mass (after review: one faceted polygon, a geometric rock): swollen lobes of root grown together, smooth and
+  // bulging, each lit on its crown by the caps and dark beneath, fissured where they meet, sunk into heaped loam
+  { const g = S.id('kg'); S.DEFS.push(`<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4e5c"/><stop offset="0.45" stop-color="#2e2628"/><stop offset="1" stop-color="#141012"/></linearGradient>`);
+    const lobes = [[-0.55, -0.15, 1.2, 1.25], [0.5, -0.25, 1.15, 1.2], [0.05, 0.25, 1.6, 0.95], [-0.95, 0.35, 0.8, 0.7], [1.0, 0.35, 0.8, 0.65], [0.1, -0.55, 0.9, 0.7]];
+    raw(`<path d="${smooth(S.blobST(c[0], c[1] + k * 0.95, k * 4.4, k * 0.6, 12, 0.3), true, 0.5)}" fill="#1a1416"/>`);
+    for (const [dx, dy, w, h] of lobes) { const pts = S.blobST(c[0] + dx * k * 1.25, c[1] + dy * k * 1.1, k * w * 1.6, k * h * 1.5, 12, 0.18), d = smooth(pts, true, 0.55); raw(`<path d="${d}" fill="url(#${g})" stroke="${INK}" stroke-width="${f1(Math.max(1, k * 0.04))}"/><path d="${d}" fill="url(#mottle)" opacity="0.4"/>` + `<path d="${smooth(pts.slice(8, 12).concat([pts[0]]), false, 0.5)}" stroke="#cfc4e6" stroke-width="${f1(Math.max(1, k * 0.035))}" fill="none" opacity="0.5"/>`); }
+    raw(`<path d="${smooth(S.blobST(c[0], c[1] + k * 1.0, k * 3.8, k * 0.4, 11, 0.4), true, 0.5)}" fill="#241c1e"/>`); }
   for (let i = 0; i < 9; i++) { const a = [c[0] - k * 1.4 + R() * k * 2.8, c[1] - k * 1], b = [a[0] + (R() - 0.5) * k, c[1] + k * 0.9]; raw(line(wander(a, b, 4, 0.15), Math.max(1, k * 0.06), '#141012', 0.8)); }
   raw(mouth(c[0] + k * 0.25, c[1] + k * 0.1, k * 0.55, KN[2]));
   for (const [dx, dy, r] of [[-1.0, -0.5, 0.16], [1.1, -0.7, 0.12], [-0.6, 0.6, 0.1]]) raw(eye(c[0] + dx * k, c[1] + dy * k, k * r, { white: '#d8d0c4', iris: '#7a6a8a', open: 0.4 }));
   for (const [dx, dy, h] of [[-1.2, -1.0, 0.9], [0.7, -1.2, 0.75], [1.6, -0.4, 0.55], [-1.8, 0.1, 0.5], [0.1, -1.35, 0.6]]) raw(caps(c[0] + dx * k, c[1] + dy * k, k * h, KN[2], { col: '#fbf9ff', stem: '#e8e4f2', n: 5, spots: '#ffffff' }));
-  for (let i = 0; i < 10; i++) { const p = [c[0] + (R() - 0.5) * k * 7, c[1] - k * (1.5 + R() * 4)]; raw(caps(p[0], p[1], k * (0.2 + R() * 0.2), KN[2], { col: FOX, n: 2 })); }
+  for (let i = 0; i < 10; i++) R(); R(); R();   // (after review: the small caps hung in the air on nothing; removed, the stream kept)
   raw(pustules(c[0] - k * 0.3, c[1] - k * 0.5, k * 0.4, 7, PINK, KN[2]));
 }
 // ---- the earth overhead: a low ragged ceiling of loam and rootlets across the top
@@ -105,9 +116,22 @@ for (const [X, Z, w] of [[-6.5, 7.5, 1.2], [5.5, 6.8, 1.6], [-1, 12.5, 0.9]]) { 
 // the B pass: the heart's glow lying on the root-floor of the hollow below it, violet and pink, the roots catching it
 raw(PB.pool(-4, 12, 7, 3, '#d8a8d0', 0.3) + PB.pool(-4, 12, 2.6, 1.2, '#f0d0e8', 0.25));
 layer('mid');
-{ // a root breaking up out of the floor behind the fighters, its rootlets clutching a skull; low and dark
-  const Z = 9.6, a = P(-2.8, 0, Z), b = P(-1.6, 0.6, Z), c = P(-0.4, 0, Z - 0.3), k = K(Z); raw(root([a, [a[0] + k * 0.3, a[1] - k * 0.4], b, [b[0] + k * 0.4, b[1] + k * 0.2], c], k * 0.18, k * 0.1, { col: '#1a1416' }));
-  const sk = [b[0] - k * 0.1, a[1] - k * 0.12]; raw(cel(blob(sk[0], sk[1], k * 0.11, k * 0.09, 10, 0.1), { Z, fill: mix(BONE, MURK, 0.5), band: 2 }) + fillS(blob(sk[0] - k * 0.04, sk[1], k * 0.025, k * 0.02, 6, 0.2), '#050405'));
+{ // a root breaking up out of the floor behind the fighters, its rootlets clutching a skull; low. (After review: it was
+  // drawn black with a white edge, lit by nothing, on a floor the heart's glow lights lilac.) Now in the same light as
+  // the floor round it: its back in the glow, its top catching the lilac, its underside dark, the loam heaped where
+  // it leaves the ground and where it goes back in, its shadow on the floor away from the heart
+  const Z = 9.6, a = P(-2.8, 0, Z), b = P(-1.6, 0.6, Z), c = P(-0.4, 0, Z - 0.3), k = K(Z);
+  const ctl = [a, [a[0] + k * 0.3, a[1] - k * 0.4], b, [b[0] + k * 0.4, b[1] + k * 0.2], c], pts = []; for (let i = 0; i < ctl.length - 1; i++) for (let j = 0; j < 8; j++) { const t = j / 8, p0 = ctl[Math.max(0, i - 1)], p1 = ctl[i], p2_ = ctl[i + 1], p3 = ctl[Math.min(ctl.length - 1, i + 2)]; pts.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2_[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2_[d] - p3[d]) * t * t + (-p0[d] + 3 * p1[d] - 3 * p2_[d] + p3[d]) * t * t * t))); } pts.push(c);
+  raw(S.glow((a[0] + c[0]) / 2 + k * 0.3, a[1] + k * 0.03, k * 0.9, k * 0.08, '#0a080c', 0.6));
+  const [d, Lt, Rt] = G.tube(pts.map((p, i) => [p[0], p[1] + Math.sin(i * 1.3) * k * 0.02]), k * 0.26, k * 0.07), body = mix('#3a2e36', '#9a88a8', 0.18);
+  raw(`<path d="${d}" fill="${INK}" stroke="${INK}" stroke-width="1.4"/><path d="${d}" fill="${body}"/><path d="${d}" fill="url(#mottle)" opacity="0.45"/>`);
+  const up = Lt[Math.floor(Lt.length / 2)][1] < Rt[Math.floor(Rt.length / 2)][1] ? Lt : Rt, dn = up === Lt ? Rt : Lt;
+  raw(`<path d="${smooth(dn.map((p, i) => [(p[0] * 3 + pts[i][0]) / 4, (p[1] * 3 + pts[i][1]) / 4]), false, 0.5)}" stroke="#120e12" stroke-width="${f1(k * 0.06)}" fill="none" opacity="0.6"/>`);
+  raw(`<path d="${smooth(up.map((p, i) => [(p[0] * 4 + pts[i][0]) / 5, (p[1] * 4 + pts[i][1]) / 5]), false, 0.5)}" stroke="#d8b8d8" stroke-width="${f1(Math.max(1, k * 0.03))}" fill="none" opacity="0.55"/>`);
+  for (let i = 0; i < 3; i++) { const i0 = 2 + Math.floor(R() * 10), seg = pts.slice(i0, i0 + 10).map((p, j) => [p[0] + (Lt[i0 + j][0] - p[0]) * (0.3 - i * 0.25), p[1] + (Lt[i0 + j][1] - p[1]) * (0.3 - i * 0.25)]); if (seg.length > 2) raw(`<path d="${smooth(seg, false, 0.5)}" stroke="#1a141a" stroke-width="1" fill="none" opacity="0.6"/>`); }
+  for (let i = 0; i < 5; i++) { const p0 = pts[pts.length - 6 + i], l = k * (0.15 + R() * 0.2), an = 0.3 + R() * 2.4; raw(line([p0, [p0[0] + Math.cos(an) * l, p0[1] + Math.abs(Math.sin(an)) * l * 0.4 + 2]], Math.max(1, k * 0.012), '#2a2228', 0.9)); }
+  for (const e of [a, c]) raw(`<path d="${smooth(S.blobST(e[0], e[1] + 1, k * 0.36, k * 0.1, 9, 0.35), true, 0.5)}" fill="#2a2228"/><path d="${smooth(S.blobST(e[0], e[1] - k * 0.01, k * 0.26, k * 0.05, 7, 0.3), true, 0.5)}" fill="#5a4a5a" opacity="0.6"/>`);
+  const sk = [b[0] - k * 0.1, a[1] - k * 0.12]; raw(cel(blob(sk[0], sk[1], k * 0.11, k * 0.09, 10, 0.1), { Z, fill: mix(BONE, '#8a7a9a', 0.35), band: 2 }) + fillS(blob(sk[0] - k * 0.04, sk[1], k * 0.025, k * 0.02, 6, 0.2), '#050405'));
 }
 
 // ======================================================================== FORE

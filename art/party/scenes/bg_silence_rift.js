@@ -62,22 +62,8 @@ const NR = ZS.map(Z => P(nearRim(Z), 0, Z)), FT = ZS.map(Z => P(farRim(Z), HB(Z)
 raw(fillP([...FT, P(900, HB(600), 600), P(900, 0, 900), [W + 40, 300], [W + 40, FT[0][1]]], mix(SNOW, BAND, 0.5)));
 // the gulf: black from our rim across to the foot of the far face
 raw(fillP([...NR, [NR[NR.length - 1][0], 300], ...FB.slice().reverse(), [W + 40, H + 10], [NR[0][0], H + 10]], VOID));
-// the far face, far to near: strata bands following the bank's top, darkening down into the gulf and with distance
-{ const bands = [[0, 0.35, '#c4c8d0'], [0.35, 1.2, '#5a564e'], [1.2, 2.0, '#7a8894'], [2.0, 3.0, '#46443e'], [3.0, 3.9, '#2a2b30'], [3.9, 4.8, '#141518'], [4.8, 18, '#050506']];
-  for (let i = ZS.length - 2; i >= 0; i--) { const Z0 = ZS[i], Z1 = ZS[i + 1], X0 = farRim(Z0), X1 = farRim(Z1), h0 = HB(Z0), h1 = HB(Z1);
-    for (const [d0, d1, col] of bands) { const q = [P(X0, h0 - d0, Z0), P(X1, h1 - d0, Z1), P(X1, h1 - d1, Z1), P(X0, h0 - d1, Z0)]; raw(fillP(q, mix(col, mix(SNOW, BAND, 0.4), Math.min(0.7, Z0 / 400) * (d0 < 2.5 ? 1 : d0 < 5 ? 0.4 : 0.05)))); }
-    if (i % 2 === 0 && Z0 < 120) { const a = P(X0, h0 - 0.3, Z0), d = P(X0, h0 - 7, Z0); raw(line([a, d], 0.6, INK, 0.3)); } }
-  // bones of old herds in the peat and gravel: tusks, ribs, a skull, pale
-  for (let k = 0; k < 46; k++) { const Z = 9 + Math.pow(R(), 1.6) * 70, X = farRim(Z), Y = HB(Z) - (0.6 + R() * 3.4), p = P(X, Y, Z), r = Math.max(1.2, K(Z) * (0.22 + R() * 0.35)), c = mix(BONE, VOID, Math.min(0.7, Z / 120 + (HB(Z) - Y) / 10));
-    raw(R() < 0.5 ? line([[p[0] - r, p[1]], [p[0] + r, p[1] - r * 0.25]], Math.max(1, r * 0.22), c) : `<path d="M${f1(p[0] - r)} ${f1(p[1])} q${f1(r)} ${f1(-r * 1.1)} ${f1(r * 2)} ${f1(-r * 0.1)}" stroke="${c}" stroke-width="${f1(Math.max(1, r * 0.2))}" fill="none"/>`); }
-  raw(line(FT, 1.6, INK) + line(FT.map(([x, y]) => [x, y + 1.2]), 1, '#e8ecf2', 0.55));
-  // cold breathing up out of the absence: mist lying in the gulf, torn
-  for (let k = 0; k < 18; k++) { const Z = 9 + Math.pow(R(), 1.4) * 80, X = (nearRim(Z) + farRim(Z)) / 2 + (R() - 0.5) * 8, c = P(X, -1.5, Z); raw(S.glow(c[0], c[1], K(Z) * (4 + R() * 5), K(Z) * 0.9, '#a8aeb8', 0.14 + R() * 0.12)); }
-}
-// our rim: a clean cut, the snow simply stopping; slivers of the land thinning into nothing and drifting over the gulf
-raw(line(NR, 1.8, INK) + line(NR.map(([x, y]) => [x, y - 1.2]), 1, SNOWL, 0.5));
-for (let k = 0; k < 24; k++) { const Z = 8 + Math.pow(R(), 1.5) * 40, X = nearRim(Z) + 0.5 + R() * 3, Y = -R() * 1.2 + R() * 1.0, p = P(X, Y, Z), r = Math.max(1, K(Z) * (0.08 + R() * 0.16));
-  const q = [[p[0] - r, p[1]], [p[0] + r * (0.3 + R() * 0.6), p[1] - r * (0.4 + R() * 0.5)], [p[0] + r, p[1] + r * 0.2]]; raw(fillP(q, SNOW, 0.9) + inkP(q, 0.6)); }
+// (after review: they stood on the bank's top in plain view, which from below cannot be seen; drawn now before the
+// cut face, so the near rim hides their legs as the bank hides anything standing back from its edge)
 // ---- the last herd on the far rim, frozen, facing into the rift; one stands with its forefeet over the edge
 {
   function mam(X, Z, s, cut) { const b = P(X, (mam.Y0 || 0) + 1.6 * s, Z), k = K(Z) * s; let o = '';
@@ -97,8 +83,24 @@ for (let k = 0; k < 24; k++) { const Z = 8 + Math.pow(R(), 1.5) * 40, X = nearRi
     o += rime(body.slice(2, 8), Z, { th: Math.max(1.5, k * 0.08), col: '#ffffff' });
     if (cut) { const ck = S.id('mc'); return `<clipPath id="${ck}"><rect x="${f1(b[0] - k * 2)}" y="${f1(b[1] - k * 3)}" width="${f1(k * 2.2)}" height="${f1(k * 6)}"/></clipPath><g clip-path="url(#${ck})">${o}</g>` + line([[b[0] + k * 0.2, b[1] - k * 1.3], [b[0] + k * 0.2, b[1] + k * 1.7]], 1.4, INK) + fillP([[b[0] + k * 0.12, b[1] - k * 1.2], [b[0] + k * 0.2, b[1] - k * 1.2], [b[0] + k * 0.2, b[1] + k * 0.6], [b[0] + k * 0.12, b[1] + k * 0.6]], '#9a8e86'); }
     return o; }
-  for (const [Z, s, off, flip] of [[70, 1.0, 3.5, true], [58, 0.65, 2.4, true], [50, 1.05, 4.6, false], [40, 0.95, 1.6, true], [31, 1.05, 0.9, true]]) { const X = farRim(Z) + off + s * 1.6; mam.Y0 = HB(Z); const o = mam(X, Z, s, false), c = P(X, 0, Z); raw(flip ? `<g transform="translate(${f1(c[0] * 2)} 0) scale(-1 1)">${o}</g>` : o); }   // on the far bank's edge, facing into the rift
+  for (const [Z, s, off, flip] of [[70, 1.0, 1.4, true], [58, 0.65, 1.0, true], [50, 1.05, 1.8, false], [40, 0.95, 0.8, true], [31, 1.05, 0.5, true]]) { const X = farRim(Z) + off + s * 1.6; mam.Y0 = HB(Z); const o = mam(X, Z, s, false), c = P(X, 0, Z); raw(flip ? `<g transform="translate(${f1(c[0] * 2)} 0) scale(-1 1)">${o}</g>` : o); }   // on the far bank's edge, facing into the rift
 }
+// the far face, far to near: strata bands following the bank's top, darkening down into the gulf and with distance
+{ const bands = [[0, 0.35, '#c4c8d0'], [0.35, 1.2, '#5a564e'], [1.2, 2.0, '#7a8894'], [2.0, 3.0, '#46443e'], [3.0, 3.9, '#2a2b30'], [3.9, 4.8, '#141518'], [4.8, 18, '#050506']];
+  for (let i = ZS.length - 2; i >= 0; i--) { const Z0 = ZS[i], Z1 = ZS[i + 1], X0 = farRim(Z0), X1 = farRim(Z1), h0 = HB(Z0), h1 = HB(Z1);
+    for (const [d0, d1, col] of bands) { const q = [P(X0, h0 - d0, Z0), P(X1, h1 - d0, Z1), P(X1, h1 - d1, Z1), P(X0, h0 - d1, Z0)]; raw(fillP(q, mix(col, mix(SNOW, BAND, 0.4), Math.min(0.7, Z0 / 400) * (d0 < 2.5 ? 1 : d0 < 5 ? 0.4 : 0.05)))); }
+    if (i % 2 === 0 && Z0 < 120) { const a = P(X0, h0 - 0.3, Z0), d = P(X0, h0 - 7, Z0); raw(line([a, d], 0.6, INK, 0.3)); } }
+  // bones of old herds in the peat and gravel: tusks, ribs, a skull, pale
+  for (let k = 0; k < 46; k++) { const Z = 9 + Math.pow(R(), 1.6) * 70, X = farRim(Z), Y = HB(Z) - (0.6 + R() * 3.4), p = P(X, Y, Z), r = Math.max(1.2, K(Z) * (0.22 + R() * 0.35)), c = mix(BONE, VOID, Math.min(0.7, Z / 120 + (HB(Z) - Y) / 10));
+    raw(R() < 0.5 ? line([[p[0] - r, p[1]], [p[0] + r, p[1] - r * 0.25]], Math.max(1, r * 0.22), c) : `<path d="M${f1(p[0] - r)} ${f1(p[1])} q${f1(r)} ${f1(-r * 1.1)} ${f1(r * 2)} ${f1(-r * 0.1)}" stroke="${c}" stroke-width="${f1(Math.max(1, r * 0.2))}" fill="none"/>`); }
+  raw(line(FT, 1.6, INK) + line(FT.map(([x, y]) => [x, y + 1.2]), 1, '#e8ecf2', 0.55));
+  // cold breathing up out of the absence: mist lying in the gulf, torn
+  for (let k = 0; k < 18; k++) { const Z = 9 + Math.pow(R(), 1.4) * 80, X = (nearRim(Z) + farRim(Z)) / 2 + (R() - 0.5) * 8, c = P(X, -1.5, Z); raw(S.glow(c[0], c[1], K(Z) * (4 + R() * 5), K(Z) * 0.9, '#a8aeb8', 0.14 + R() * 0.12)); }
+}
+// our rim: a clean cut, the snow simply stopping; slivers of the land thinning into nothing and drifting over the gulf
+raw(line(NR, 1.8, INK) + line(NR.map(([x, y]) => [x, y - 1.2]), 1, SNOWL, 0.5));
+for (let k = 0; k < 24; k++) { const Z = 8 + Math.pow(R(), 1.5) * 40, X = nearRim(Z) + 0.5 + R() * 3, Y = -R() * 1.2 + R() * 1.0, p = P(X, Y, Z), r = Math.max(1, K(Z) * (0.08 + R() * 0.16));
+  const q = [[p[0] - r, p[1]], [p[0] + r * (0.3 + R() * 0.6), p[1] - r * (0.4 + R() * 0.5)], [p[0] + r, p[1] + r * 0.2]]; raw(fillP(q, SNOW, 0.9) + inkP(q, 0.6)); }
 // the near snow up to the near rim: trodden, drifted, the fighters' ground
 raw(G.bandFloor(-14, 14, { col: SNOW, wear: SNOWL, debrisCol: '#9aa0a8', wearOp: 0.3, scuff: SNOWD, z1: 8.4 }));
 // ---- the shades: human outlines lying flat on the near snow, cast by nothing; one beginning to peel up at its head

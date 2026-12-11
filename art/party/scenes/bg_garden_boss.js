@@ -23,7 +23,16 @@ const SUN = [1010, 96];
 function colossus(fx, fy, tx, ty, w0, w1, o = {}) {
   const n = 10, L = [], Rr = []; for (let i = 0; i <= n; i++) { const u = i / n, x = fx + (tx - fx) * u + Math.sin(u * 3 + (o.ph || 0)) * w0 * 0.15, y = fy + (ty - fy) * u, w = w0 + (w1 - w0) * Math.pow(u, 0.7) + (i === 0 ? w0 * 0.5 : i === 1 ? w0 * 0.15 : 0); L.push([x - w / 2, y]); Rr.push([x + w / 2, y]); }
   const poly = [...L, ...Rr.slice().reverse()], col = o.col || BARK;
-  let s = cel(poly, { Z: o.Z || 14, fill: col, band: w0 * 0.12, tex: 'url(#mottle)', texOp: 0.5 });
+  // (after review: the trunks ended in a flat cut above the ground and stood on their roots like stilts) the foot: a
+  // contact shadow pooled on the loam, then the trunk flaring out into buttresses that run down into the soil, the loam
+  // heaped against them
+  let s = S.glow(fx, fy + w0 * 0.06, w0 * 1.9, w0 * 0.22, '#0e0a0c', 0.75);
+  s += cel(poly, { Z: o.Z || 14, fill: col, band: w0 * 0.12, tex: 'url(#mottle)', texOp: 0.5 });
+  const fl = [L[2], [fx - w0 * 0.75, fy - w0 * 0.3], [fx - w0 * 1.15, fy - w0 * 0.05], [fx - w0 * 1.5, fy + w0 * 0.07], [fx - w0 * 0.6, fy + w0 * 0.1], [fx, fy + w0 * 0.12], [fx + w0 * 0.6, fy + w0 * 0.1], [fx + w0 * 1.45, fy + w0 * 0.07], [fx + w0 * 1.1, fy - w0 * 0.06], [fx + w0 * 0.72, fy - w0 * 0.32], Rr[2]];
+  s += `<path d="${smooth(fl, true, 0.45)}" fill="${col}"/><path d="${smooth(fl, true, 0.45)}" fill="url(#mottle)" opacity="0.5"/>`;
+  for (const [a, b] of [[-0.55, -1.3], [-0.2, -0.6], [0.25, 0.7], [0.5, 1.25]]) s += `<path d="${smooth([[fx + w0 * a * 0.6, fy - w0 * 0.55], [fx + w0 * (a + b) * 0.45, fy - w0 * 0.12], [fx + w0 * b, fy + w0 * 0.07]], false, 0.5)}" stroke="${mix(col, INK, 0.7)}" stroke-width="${f1(Math.max(1, w0 * 0.025))}" fill="none" opacity="0.8"/>`;
+  s += `<path d="${smooth(fl.slice(1, 10), false, 0.45)}" stroke="${INK}" stroke-width="${f1(Math.max(1, w0 * 0.015))}" fill="none" opacity="0.7"/>`;
+  for (let k = 0; k < 7; k++) { const u = (k / 6 - 0.5) * 2.6, x = fx + u * w0, r = w0 * (0.12 + R() * 0.12); s += `<path d="${smooth(S.blobST(x, fy + w0 * 0.09, r, r * 0.22, 7, 0.3), true, 0.5)}" fill="#1e1618" opacity="0.9"/>`; }
   // bark: deep furrows wandering up the trunk in broken runs, plates between them, burls and moss
   for (let k = 0; k < 9; k++) { const u = 0.06 + k * 0.11 + (R() - 0.5) * 0.04; let i0 = Math.floor(R() * 3); while (i0 < n) { const i1 = Math.min(n, i0 + 2 + Math.floor(R() * 4)); const seg = []; for (let i = i0; i <= i1; i++) seg.push([L[i][0] + (Rr[i][0] - L[i][0]) * (u + Math.sin(i * 1.7 + k * 2.3) * 0.03), L[i][1]]); s += line(seg, Math.max(1, w0 * (0.01 + R() * 0.015)), mix(col, INK, 0.7), 0.8); i0 = i1 + 1 + Math.floor(R() * 2); } }
   for (let k = 0; k < 3; k++) { const i = 2 + Math.floor(R() * 6), u = 0.25 + R() * 0.5, c = [L[i][0] + (Rr[i][0] - L[i][0]) * u, L[i][1]], r = w0 * (0.12 + R() * 0.1); s += cel(blob(c[0], c[1], r, r * 1.3, 12, 0.3), { Z: o.Z || 14, fill: mix(col, '#6a5a5a', 0.15), band: r * 0.3 }) + `<path d="M${f1(c[0] - r * 0.5)} ${f1(c[1])} q${f1(r * 0.5)} ${f1(-r * 0.6)} ${f1(r)} 0" stroke="${INK}" stroke-width="1" fill="none" opacity="0.7"/>`; }
@@ -33,10 +42,18 @@ function colossus(fx, fy, tx, ty, w0, w1, o = {}) {
   const away = toSun === Rr ? L : Rr; s += `<path d="${p2([...away, ...away.map((p, i) => [(p[0] + (toSun === Rr ? Rr : L)[i][0]) / 2, p[1]]).reverse()])}" fill="${S.hatchA(10)}" opacity="0.5"/>`;
   return { svg: s, L, R: Rr };
 }
-// a root: smooth tapering body (screen)
-function root(pts, w0, w1, col = BARK) {   // materials v2 strand, with the sunset rim kept on its upper edge
-  const n = pts.length, Lp = []; for (let j = 0; j < n; j++) { const a = pts[Math.max(0, j - 1)], b = pts[Math.min(n - 1, j + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ww = (w0 + (w1 - w0) * j / (n - 1)) / 2 * 0.8; Lp.push([pts[j][0] - dy / l * ww, pts[j][1] + dx / l * ww]); }
-  return MV.strand(pts, w0, w1, 12, { col, bark: w0 > 8 ? 1 : 0 }) + `<path d="${smooth(Lp, false, 0.5)}" stroke="#e8c8b8" stroke-width="${f1(Math.max(0.6, w0 * 0.05))}" fill="none" opacity="0.45"/>`;
+// a root: a smooth, solid, tapering body (screen). (After review: the strand version drew only its pale rim here, so the
+// roots read as wire outlines and the trees stood on stilts.) A Catmull-Rom path through the points, a filled tube on it,
+// bark streaks along it, the sunset rim on its upper edge, and the loam heaped where it dives in at its end.
+function crPath(pts, m = 14) { const o = []; const n = pts.length; for (let i = 0; i < n - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2_ = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+  for (let j = 0; j < m; j++) { const t = j / m, t2 = t * t, t3 = t2 * t; o.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2_[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2_[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2_[d] + p3[d]) * t3))); } } o.push(pts[n - 1]); return o; }
+function root(pts, w0, w1, col = BARK) {
+  const cp = crPath(pts), [d, Lt, Rt] = G.tube(cp, w0, w1), up = Lt[Math.floor(Lt.length / 2)][1] < Rt[Math.floor(Rt.length / 2)][1] ? Lt : Rt, dn = up === Lt ? Rt : Lt;
+  let o = `<path d="${d}" fill="${INK}" stroke="${INK}" stroke-width="${f1(Math.max(1.2, w0 * 0.04))}"/><path d="${d}" fill="${col}"/><path d="${d}" fill="url(#mottle)" opacity="0.45"/>`;
+  o += `<path d="${smooth(dn.map((p, i) => [(p[0] * 2 + cp[i][0]) / 3, (p[1] * 2 + cp[i][1]) / 3]), false, 0.5)}" stroke="${INK}" stroke-width="${f1(Math.max(1, w0 * 0.05))}" fill="none" opacity="0.35"/>`;
+  for (let k = 0; k < 3; k++) { const f = 0.25 + k * 0.25, i0 = Math.floor(R() * cp.length * 0.3), i1 = Math.min(cp.length - 1, i0 + Math.floor(cp.length * (0.3 + R() * 0.4))); const seg = []; for (let i = i0; i <= i1; i++) seg.push([Lt[i][0] + (Rt[i][0] - Lt[i][0]) * f, Lt[i][1] + (Rt[i][1] - Lt[i][1]) * f]); if (seg.length > 1) o += `<path d="${smooth(seg, false, 0.5)}" stroke="${mix(col, INK, 0.6)}" stroke-width="${f1(Math.max(0.8, w0 * 0.03))}" fill="none" opacity="0.7"/>`; }
+  o += `<path d="${smooth(up.map((p, i) => [(p[0] * 5 + cp[i][0]) / 6, (p[1] * 5 + cp[i][1]) / 6]), false, 0.5)}" stroke="#e8c8b8" stroke-width="${f1(Math.max(0.8, w0 * 0.06))}" fill="none" opacity="0.5"/>`;
+  return o;
 }
 
 // ======================================================================== FAR
@@ -60,7 +77,7 @@ for (const [z0, col] of [[45, '#6a5658'], [24, '#4a3c3e'], [14, '#2e2628'], [8.5
   raw(root(arcL, 50, 18) + root(arcR, 54, 18) + root([[930, 24], [990, 6], [1040, -10]], 18, 6) + root([[1230, 26], [1180, 8], [1130, -10]], 18, 6));
   raw(gl.svg + gr.svg);
   // their buttress roots spreading out over the glade toward us and toward her
-  for (const [fx, fy, sgn] of [[690, 330, 1], [1450, 336, -1]]) for (let k = 0; k < 4; k++) { const ang = (k / 3 - 0.5) * 1.6, pts = [[fx + sgn * 30 * Math.cos(ang), fy - 30], [fx + 90 * Math.sin(ang) + sgn * 30, fy + 14 + k * 6], [fx + 200 * Math.sin(ang) + sgn * 20, fy + 40 + k * 14]]; raw(root(pts, 34 - k * 4, 8)); }
+  for (const [fx, fy, sgn] of [[690, 330, 1], [1450, 336, -1]]) for (let k = 0; k < 4; k++) { const ang = (k / 3 - 0.5) * 1.6, pts = [[fx + sgn * 30 * Math.cos(ang), fy - 30], [fx + 90 * Math.sin(ang) + sgn * 30, fy + 14 + k * 6], [fx + 200 * Math.sin(ang) + sgn * 20, fy + 40 + k * 14]]; raw(root(pts, 46 - k * 5, 6) + S.glow(pts[2][0], pts[2][1] + 4, 26, 6, '#0e0a0c', 0.6)); }   // thick at the trunk, sinking into the loam at the end
   // brackets and blooms on the trunks, eyes opened in the bark
   for (const g of [gl, gr]) { for (let i = 0; i < 6; i++) { const j = 2 + Math.floor(R() * 7), p = g.L[j], q = g.R[j], u = R(); raw(bracket(p[0] + (q[0] - p[0]) * u, p[1], 22 + R() * 20, 14, { col: R() < 0.5 ? YEL : mix(BONE, PINK, 0.35) })); }
     for (let i = 0; i < 1; i++) { const j = 1 + Math.floor(R() * 8), p = g.L[j], q = g.R[j]; raw(eye(p[0] + (q[0] - p[0]) * (0.3 + R() * 0.4), p[1], 7 + R() * 6, { white: '#e0d8c8', iris: '#7a6a8a', open: 0.35 })); }
@@ -83,13 +100,19 @@ for (const [z0, col] of [[45, '#6a5658'], [24, '#4a3c3e'], [14, '#2e2628'], [8.5
 // ---- the roots running from where she stands out across the loam toward us, eyes in them, blooms along them
 {
   const C = P(13.0, 0, 8.0);
-  for (let k = 0; k < 11; k++) { const ang = Math.PI * (0.55 + k / 10 * 0.9), far = [C[0] + Math.cos(ang) * 40, C[1] - 6], end = P(13 + Math.cos(ang) * 16, 0, 8 + Math.sin(ang) * 4.2 - 2.4); if (end[1] < 300) continue; const mid = [(far[0] + end[0]) / 2 + (R() - 0.5) * 40, (far[1] + end[1]) / 2 + 6]; raw(root([far, mid, end], 14 + R() * 8, 5 + R() * 4)); if (R() < 0.5) raw(eye(mid[0], mid[1] - 2, 4 + R() * 3, { white: '#d8d0c0', iris: '#7a6a8a', open: 0.35 })); }
+  // (after review: drawn long and straight they read as floor boards) surface roots snaking out from her over the loam,
+  // each bending its own way, thick where they leave her, thinning into the soil
+  for (let k = 0; k < 8; k++) { const ang = Math.PI * (0.58 + k / 7 * 0.85) + (R() - 0.5) * 0.1, Ln = 5 + R() * 6, pts = [[C[0] + Math.cos(ang) * 30, C[1] - 4]];
+    for (let j = 1; j <= 4; j++) { const t = j / 4, wig = Math.sin(t * 5 + k * 1.7) * 0.9 * t; pts.push(P(13 + Math.cos(ang) * Ln * t - Math.sin(ang) * wig, 0, 8 + Math.sin(ang) * Ln * 0.45 * t + Math.cos(ang) * wig * 0.4)); }
+    if (pts[4][1] < 300) continue; raw(root(pts, 20 + R() * 8, 3) + S.glow(pts[4][0], pts[4][1] + 2, 14, 4, '#0e0a0c', 0.5)); const mid = pts[2]; if (R() < 0.5) raw(eye(mid[0], mid[1] - 2, 4 + R() * 3, { white: '#d8d0c0', iris: '#7a6a8a', open: 0.35 })); }
   for (let k = 0; k < 18; k++) { const c = P((R() - 0.4) * 30, 0, 7 + R() * 16), w = 20 + R() * 40; let pt = ''; for (let j = 0; j < 24; j++) { const x = c[0] + (R() - 0.5) * w, y = c[1] + (R() - 0.5) * 4, col = R() < 0.5 ? PINK : LILAC; pt += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(1 + R() * 1.6)}" ry="${f1(0.5 + R() * 0.6)}" fill="${mix(col, '#5a4040', R() * 0.4)}" opacity="0.75"/>`; } raw(pt); }
 }
 // the sunset pouring through the gate onto the glade (stepped, from behind her toward us)
 raw(G.shaftG([[1000, 60], [1290, 60], [1460, 440], [820, 440]], '#fbe8d0', 0.2));
-raw(quiet([[236, 0.14], [270, 0.14], [306, 0.12], [350, 0.12]], { hop: 0.16, x1: 860 }));
-raw(quiet([[306, 0.08], [350, 0.1]], { hop: 0.08, x0: 860 }));
+// the two quiet bands meet in a soft blend (after review: they met in a hard vertical edge at x 860)
+{ const g = S.id('qg'), m1 = S.id('qm'), m2 = S.id('qm');
+  S.DEFS.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="740" y1="0" x2="980" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="${g}b" gradientUnits="userSpaceOnUse" x1="740" y1="0" x2="980" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${m1}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#${g})"/></mask><mask id="${m2}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#${g}b)"/></mask>`);
+  raw(`<g mask="url(#${m1})">${quiet([[236, 0.14], [270, 0.14], [306, 0.12], [350, 0.12]], { hop: 0.16 })}</g><g mask="url(#${m2})">${quiet([[306, 0.08], [350, 0.1]], { hop: 0.08 })}</g>`); }
 
 // ======================================================================== MID
 // the B pass: the wood floor under the gate: leaf litter and fallen petals over the black loam, and the low sun laid
@@ -97,8 +120,16 @@ raw(quiet([[306, 0.08], [350, 0.1]], { hop: 0.08, x0: 860 }));
 raw(PB.litter(-26, 26, 3.8, 18, { n: 360, cols: ['#2a2024', '#4a3a3e', '#7a5a6a', '#b89aa8'] }) + PB.pool(4, 12, 9, 3.5, '#f4d8c8', 0.3) + PB.pool(4, 10, 3.5, 1.4, '#fff0e4', 0.25));
 for (const [X, Z] of [[-6, 9], [9, 10.5], [-1, 13]]) raw(PB.shadow(X, Z, 1.2, -0.6, -1, 6, { op: 0.35 }));
 layer('mid');
-{ // the hind's offering stone: a worn stone bowl on a knee-high pillar, old offerings rotted in it (a familiar size)
-  const Z = 9.2, X = -1.6, k = K(Z); raw(B.box(X - 0.18, X + 0.18, 0, 0.55, Z - 0.18, Z + 0.18, { col: mix('#6a6064', MURK, 0.35), shadeOp: 0.5 })); const c = P(X, 0.62, Z); raw(cel([[c[0] - k * 0.38, c[1] - k * 0.07], [c[0] + k * 0.38, c[1] - k * 0.07], [c[0] + k * 0.25, c[1] + k * 0.1], [c[0] - k * 0.25, c[1] + k * 0.1]], { Z, fill: mix('#7a7074', MURK, 0.3), band: 2 }) + `<ellipse cx="${f1(c[0])}" cy="${f1(c[1] - k * 0.07)}" rx="${f1(k * 0.36)}" ry="${f1(k * 0.05)}" fill="#1a1414" stroke="${INK}" stroke-width="0.8"/>` + rose(c[0] - 4, c[1] - k * 0.1, k * 0.06, PINK) + mould(c[0], c[1] + k * 0.3, k * 0.12, k * 0.2, { col: mix(MOULD, MURK, 0.3), n: 14 })); }
+{ // the hind's offering stone (after review: a perfect box): a rough hewn pillar, knee high, tapering, its corners broken
+  // and rounded by weather, moss up its foot, a worn stone bowl on it, old offerings rotted in it (a familiar size)
+  const Z = 9.2, X = -1.6, k = K(Z), b = P(X, 0, Z), t = P(X, 0.56, Z), col = mix('#6a6064', MURK, 0.35);
+  raw(S.glow(b[0] + k * 0.1, b[1] + 1, k * 0.45, k * 0.06, '#0e0a0c', 0.7));
+  const pil = [[b[0] - k * 0.2, b[1] + 2], [b[0] - k * 0.21, b[1] - k * 0.18], [b[0] - k * 0.17, t[1] + k * 0.1], [b[0] - k * 0.14, t[1] + k * 0.02], [b[0] - k * 0.05, t[1]], [b[0] + k * 0.1, t[1] + k * 0.01], [b[0] + k * 0.15, t[1] + k * 0.06], [b[0] + k * 0.17, b[1] - k * 0.25], [b[0] + k * 0.21, b[1] + 2]];
+  raw(cel(pil, { Z, fill: col, band: 2, tex: 'url(#mottle)', texOp: 0.55 }) + `<path d="${smooth([[b[0] + k * 0.04, t[1] + k * 0.03], [b[0] + k * 0.07, b[1] - k * 0.2], [b[0] + k * 0.05, b[1] + 1], [b[0] + k * 0.21, b[1] + 2], [b[0] + k * 0.17, b[1] - k * 0.25], [b[0] + k * 0.15, t[1] + k * 0.06]], true, 0.3)}" fill="${MURK}" opacity="0.4"/>`);
+  raw(`<path d="${smooth([[b[0] - k * 0.22, b[1] + 2], [b[0] - k * 0.2, b[1] - k * 0.12], [b[0] - k * 0.05, b[1] - k * 0.17], [b[0] + k * 0.12, b[1] - k * 0.1], [b[0] + k * 0.22, b[1] + 2]], true, 0.5)}" fill="#3e4436" opacity="0.8"/>`);
+  raw(line([[b[0] - k * 0.08, t[1] + k * 0.08], [b[0] - k * 0.11, t[1] + k * 0.25], [b[0] - k * 0.06, b[1] - k * 0.3]], 1, INK, 0.5));
+  const c = P(X, 0.62, Z), bowl = [[c[0] - k * 0.36, c[1] - k * 0.06], [c[0] - k * 0.3, c[1] + k * 0.03], [c[0] - k * 0.12, c[1] + k * 0.08], [c[0] + k * 0.14, c[1] + k * 0.08], [c[0] + k * 0.32, c[1] + k * 0.02], [c[0] + k * 0.37, c[1] - k * 0.06], [c[0] + k * 0.2, c[1] - k * 0.1], [c[0] - k * 0.2, c[1] - k * 0.1]];
+  raw(cel(bowl, { Z, fill: mix(col, '#8a8088', 0.2), band: 1.5, tex: 'url(#mottle)', texOp: 0.4 }) + `<ellipse cx="${f1(c[0])}" cy="${f1(c[1] - k * 0.07)}" rx="${f1(k * 0.3)}" ry="${f1(k * 0.035)}" fill="#2a2024"/>` + rose(c[0] - k * 0.05, c[1] - k * 0.09, k * 0.05, PINK) + `<ellipse cx="${f1(c[0] + k * 0.12)}" cy="${f1(c[1] - k * 0.08)}" rx="${f1(k * 0.06)}" ry="${f1(k * 0.02)}" fill="#5a4a3a"/>`); }
 { // fallen petals and a shed antler tine grown with coral fungus, low behind the heroes; a dead hare under blooms
   const Z = 9.4, a = P(-3.6, 0.05, Z), k = K(Z); raw(line([a, [a[0] + k * 0.6, a[1] - k * 0.15], [a[0] + k * 1.0, a[1] - k * 0.05]], 4, INK) + line([a, [a[0] + k * 0.6, a[1] - k * 0.15], [a[0] + k * 1.0, a[1] - k * 0.05]], 2.2, mix(BONE, MURK, 0.4)) + caps(a[0] + k * 0.6, a[1] - k * 0.14, k * 0.14, Z, { col: mix(PINK, MURK, 0.3), n: 3 }));
   const h = P(1.8, 0.08, 10.2), kk = K(10.2); raw(cel(blob(h[0], h[1], kk * 0.18, kk * 0.07, 10, 0.2), { Z: 10.2, fill: mix('#8a7a6a', MURK, 0.4), band: 1.5 }) + rose(h[0] + 3, h[1] - 4, kk * 0.06, PINK) + rose(h[0] - 5, h[1] - 3, kk * 0.05, LILAC));

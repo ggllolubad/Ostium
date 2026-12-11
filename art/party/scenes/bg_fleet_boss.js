@@ -94,7 +94,7 @@ raw(BL.quiet(MURK, 240, 360, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.16 }));
   const at = (s, t) => [-30 + s, 0, 4 + t], Lz = 30;
   raw(`<path d="${pp([at(0, 0), at(60, 0), at(60, Lz), at(0, Lz)])}" fill="#5e6c7a"/><path d="${pp([at(0, 0), at(60, 0), at(60, Lz), at(0, Lz)])}" fill="url(#mottle)" opacity="0.2"/>`);
   // ice plates: big flat plates of their own tones, ink between, tilted a little
-  for (let i = 0; i < 70; i++) { const X = -22 + R() * 44, Z = 4.4 + Math.pow(R(), 0.8) * 22, w = 1 + R() * 3, d = 0.6 + R() * 2, q = [[X, 0.01, Z], [X + w, 0.01, Z + (R() - 0.5) * 0.3], [X + w * 0.9, 0.01, Z + d], [X + 0.1, 0.01, Z + d * 0.9]].map(p => P(...p)); raw(cel(chip(q, 0.4), { Z, fill: mix(tone('#62707e', 0.12), '#a8b6c2', Math.max(0, Math.min(0.6, (q[0][0] - 500) / 900))), band: Math.max(0.6, K(Z) * 0.02), hi: false, inkW: 0.5, heavy: 0.8 })); }
+  for (let i = 0; i < 70; i++) { const X = -22 + R() * 44, Z = 4.4 + Math.pow(R(), 0.8) * 22, w = 1 + R() * 3, d = 0.6 + R() * 2, q = Array.from({ length: 7 }, (_, j) => { const a = j / 7 * 6.283 + R() * 0.5, m = 0.75 + R() * 0.3; return [X + w / 2 + Math.cos(a) * w / 2 * m, 0.01, Z + d / 2 + Math.sin(a) * d / 2 * m]; }).map(p => P(...p)); raw(cel(chip(q, 0.4), { Z, fill: mix(tone('#62707e', 0.12), '#a8b6c2', Math.max(0, Math.min(0.6, (q[0][0] - 500) / 900))), band: Math.max(0.6, K(Z) * 0.02), hi: false, inkW: 0.5, heavy: 0.8 })); }
   // the glaze: the tear's light lying on the ice in broken streaks, brighter toward the right (under the light)
   for (let i = 0; i < 120; i++) { const Z = 6 + Math.pow(R(), 0.8) * 22, X = -10 + R() * 30, a = P(X, 0.01, Z), l = K(Z) * (0.3 + R() * 1.2), br = Math.max(0, Math.min(1, (a[0] - 500) / 700)); raw(`<path d="M${f1(a[0] - l / 2)} ${f1(a[1])} l${f1(l)} 0" stroke="#d8e4ec" stroke-width="${f1(Math.max(0.6, K(Z) * 0.012))}" opacity="${f1(0.08 + br * 0.5 * R())}"/>`); }
   // the radiating cracks: from the stage out across the ice toward the company, black water frozen in them, white lips
@@ -116,9 +116,15 @@ layer('mid');
 {
   // a harpoon boat thrown up on its side by the heave, its harpoons scattered, a coil of whale line frozen in a snarl
   const Z = 11.5, k = K(Z), c = P(-8.6, 0, Z);
-  const hull = [[c[0] - k * 1.4, c[1]], [c[0] - k * 1.2, c[1] - k * 0.6], [c[0] + k * 0.6, c[1] - k * 0.75], [c[0] + k * 1.5, c[1] - k * 0.3], [c[0] + k * 1.3, c[1]]];
-  raw(cel(hull, { Z, fill: '#22282e', band: 3, tex: 'url(#mottle)', texOp: 0.4 }) + BL.rimeEdge(hull.slice(1, 4), { w: 2, col: SNOW }) + BL.icicles(hull[0], hull[4], 9, { max: k * 0.3, col: RIME }));
-  for (let i = 0; i < 4; i++) raw(pline([[c[0] - k * 1.0 + i * k * 0.6, c[1] - k * 0.6], [c[0] - k * 0.9 + i * k * 0.6, c[1] - k * 0.05]], 0.8, INK, 0.6));
+  // (after review: a five-sided slab) the boat lies keel up on its side: a long curved hull, the stem and stern rising to
+  // points, clinker strakes following its curve, the keel a lit line along the top, snow lying on it, icicles at the gunwale
+  const hp = t => { const x = c[0] - k * 1.5 + k * 3.0 * t, e = Math.sin(Math.PI * t); return [x, c[1] - k * (0.12 + 0.62 * Math.pow(e, 0.7)) + k * 0.25 * Math.pow(Math.abs(t - 0.5) * 2, 3)]; };
+  const keel = Array.from({ length: 21 }, (_, i) => hp(i / 20)), gun = Array.from({ length: 21 }, (_, i) => { const t = i / 20; return [c[0] - k * 1.45 + k * 2.9 * t, c[1] + k * 0.02 - k * 0.18 * Math.pow(Math.abs(t - 0.5) * 2, 2)]; });
+  const hull = [...keel, ...gun.slice().reverse()];
+  raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1] + 2)}" rx="${f1(k * 1.6)}" ry="${f1(k * 0.08)}" fill="#000" opacity="0.35" filter="url(#soft)"/>`);
+  raw(`<path d="${smooth(hull, true, 0.4)}" fill="#22282e" stroke="${INK}" stroke-width="${f1(Math.max(1, k * 0.03))}"/><path d="${smooth(hull, true, 0.4)}" fill="url(#mottle)" opacity="0.4"/>`);
+  for (let j = 1; j < 5; j++) { const f = j / 5, st = keel.map((p, i) => [p[0] + (gun[i][0] - p[0]) * f, p[1] + (gun[i][1] - p[1]) * f]); raw(`<path d="${smooth(st.slice(1, 20), false, 0.4)}" stroke="${INK}" stroke-width="${f1(Math.max(0.6, k * 0.012))}" fill="none" opacity="0.7"/><path d="${smooth(st.slice(1, 20).map(([x, y]) => [x, y - 1]), false, 0.4)}" stroke="#4a5866" stroke-width="0.6" fill="none" opacity="0.5"/>`); }
+  raw(`<path d="${smooth(keel.slice(2, 19), false, 0.4)}" stroke="${SNOW}" stroke-width="${f1(Math.max(2, k * 0.06))}" fill="none" stroke-linecap="round"/>` + BL.icicles(gun[3], gun[17], 9, { max: k * 0.25, col: RIME }));
   for (let i = 0; i < 3; i++) { const a = P(-4.5 + i * 1.6, 0.03, 10.6 + i * 0.4), b = P(-3.1 + i * 1.6, 0.04, 10.3 + i * 0.5); raw(line([a, b], 2.4, INK) + line([a, b], 1.2, '#4a4a48')); }
   // the walrus haul-out is not here: low slabs and a broken spar only
   { const a = P(3.0, 0.1, 12.8), b = P(6.4, 0.2, 12.0); raw(line([a, b], K(12) * 0.12 + 2, INK) + line([a, b], K(12) * 0.12, '#2a3038') + BL.rimeEdge([a, b], { w: 2, col: SNOW })); }

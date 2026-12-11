@@ -74,7 +74,7 @@ raw(BL.quiet(MURK, 244, 350, { steps: [0.05, 0.07, 0.09, 0.11], hop: 0.1 }));
 {
   const at = (s, t) => [-30 + s, 0, 4 + t], Lz = 34;
   raw(`<path d="${pp([at(0, 0), at(60, 0), at(60, Lz), at(0, Lz)])}" fill="#c4d4de"/>`);
-  for (let i = 0; i < 80; i++) { const X = -24 + R() * 48, Z = 4.4 + Math.pow(R(), 0.85) * 30, w = 1.2 + R() * 3.6, d = 0.8 + R() * 2.4, q = [[X, 0.01, Z], [X + w, 0.01, Z + (R() - 0.5) * 0.4], [X + w * 0.92, 0.01, Z + d], [X + 0.08, 0.01, Z + d * 0.92]].map(p => P(...p)); raw(cel(chip(q, 0.4), { Z, fill: air(tone(R() < 0.5 ? '#dce8ee' : '#b8ccd8', 0.06), Z, { z0: 10, z1: 60, max: 0.3 }), band: Math.max(0.6, K(Z) * 0.025), shadow: '#7a9aae', hi: false, inkW: 0.5, heavy: 0.8 })); }
+  for (let i = 0; i < 80; i++) { const X = -24 + R() * 48, Z = 4.4 + Math.pow(R(), 0.85) * 30, w = 1.2 + R() * 3.6, d = 0.8 + R() * 2.4, q = Array.from({ length: 7 }, (_, j) => { const a = j / 7 * 6.283 + R() * 0.5, m = 0.72 + R() * 0.32; return [X + w / 2 + Math.cos(a) * w / 2 * m, 0.01, Z + d / 2 + Math.sin(a) * d / 2 * m]; }).map(p => P(...p)); raw(cel(chip(q, 0.4), { Z, fill: air(tone(R() < 0.5 ? '#dce8ee' : '#b8ccd8', 0.06), Z, { z0: 10, z1: 60, max: 0.3 }), band: Math.max(0.6, K(Z) * 0.025), shadow: '#7a9aae', hi: false, inkW: 0.5, heavy: 0.8 })); }
   // sastrugi running with the wind toward the mountains (converge)
   for (let i = 0; i < 50; i++) { const X = -18 + R() * 36, Z = 4.4 + Math.pow(R(), 0.9) * 14, dz = 1 + R() * 2.4, A = P(X, 0, Z), B2 = P(X, 0, Z + dz), h = Math.max(0.8, K(Z) * 0.045); raw(`<path d="M${f1(A[0] - h)} ${f1(A[1])} L${f1(B2[0])} ${f1(B2[1])} L${f1(A[0] + h)} ${f1(A[1])} Z" fill="${SNOW}" opacity="0.85"/><path d="M${f1(A[0] + h * 0.3)} ${f1(A[1])} L${f1(B2[0])} ${f1(B2[1])}" stroke="#7a94a6" stroke-width="${f1(Math.max(0.5, h * 0.5))}" opacity="0.6"/>`); }
   // the long cracks of the floe running away, black water frozen in them, a warm seam in one (fire under the ice)
@@ -83,11 +83,15 @@ raw(BL.quiet(MURK, 244, 350, { steps: [0.05, 0.07, 0.09, 0.11], hop: 0.1 }));
   // the thralls' cutting: a trench hacked across the floe behind the fighters, its far wall faceted with pick scars, ice
   // blocks stacked at its lip, picks and a wedge left in it
   { const z0 = 13.2, z1 = 14.4, x0 = -15, x1 = 9, dep = 1.1;
-    raw(fillP([P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)], '#2a4658'));
-    raw(fillP([P(x0, -dep, z1), P(x1, -dep, z1), P(x1, 0, z1), P(x0, 0, z1)], '#7aa0b6') + hatch3((s, t) => [x0 + s, -dep + t, z1], 0, x1 - x0, 0, dep, 0.9, { op: 0.3 }));
-    for (let i = 0; i < 14; i++) { const X = x0 + 1 + R() * (x1 - x0 - 2), c = P(X, -dep * 0.5, z1); raw(BK.pickScars(c[0], c[1] - 3, K(z1) * 0.25, 3 + Math.floor(R() * 3), 1.2 + (R() - 0.5) * 0.5, { w: 0.9, op: 0.6 })); }
-    raw(pline([P(x0, 0, z0), P(x1, 0, z0)], 1.4, INK) + pline([P(x0, 0, z1), P(x1, 0, z1)], 1.0, INK, 0.7) + BL.rimeEdge([P(x0, 0.02, z0), P(x1, 0.02, z0)], { w: 1.4, col: SNOW }));
-    for (const [X, n] of [[-13, 3], [-6.5, 2], [5.5, 3]]) for (let j = 0; j < n; j++) { const bx = X + j * 0.75, by = (j % 2) * 0.4; raw(BK.box(bx, bx + 0.7, by, by + 0.4, z0 - 0.9, z0 - 0.4, { col: '#a8c4d4', shadeOp: 0.35 })); }
+    // (after review: the cutting was a ruled rectangle) its lips hacked and broken, wider here and narrower there
+    const lipN = [], lipF = []; for (let i = 0; i <= 24; i++) { const X = x0 + (x1 - x0) * i / 24; lipN.push(P(X, 0, z0 + (R() - 0.5) * 0.18 + Math.sin(i * 0.9) * 0.08)); lipF.push(P(X, 0, z1 + (R() - 0.5) * 0.15)); }
+    // what shows of the trench from here: its far wall between the two lips, darkening to its foot under the near lip
+    raw(fillP([...lipN, ...lipF.slice().reverse()], '#7aa0b6'));
+    raw(fillP([...lipN, ...lipN.map(([x, y], i) => [x, y + (lipF[i][1] - y) * 0.45]).reverse()], '#2a4658', 0.85));
+    // (the old ruled face and its hatch removed: from here the far wall shows only between the lips)
+    for (let i = 0; i < 14; i++) { const X = x0 + 1 + R() * (x1 - x0 - 2), c = P(X, 0, z1 - 0.25); raw(BK.pickScars(c[0], c[1], K(z1) * 0.1, 3 + Math.floor(R() * 3), 1.2 + (R() - 0.5) * 0.5, { w: 0.9, op: 0.6 })); }
+    raw(pline(lipN, 1.4, INK) + pline(lipF, 1.0, INK, 0.7) + BL.rimeEdge(lipN.map(([x, y]) => [x, y - 0.5]), { w: 1.4, col: SNOW }));
+    for (const [X, n] of [[-13, 3], [-6.5, 2], [5.5, 3]]) raw(G.plates([P(X, 0, z0 - 0.6), P(X + n * 0.75, 0, z0 - 0.6)], n + 1, { size: [K(z0) * 0.35, K(z0) * 0.6], cols: ['#e4eef4', '#7aa0b6', '#2a4658'], rime: '#f2f7fa', Z: z0, ink: 0.9, ice: true }));   // the cut blocks, broken in the cutting
     for (const X of [-9.8, 1.6]) { const a = P(X, 0, z0 + 0.4), b = P(X + 0.3, 0.9, z0 + 0.3); raw(line([a, b], 2.4, INK) + line([a, b], 1.3, '#4a3a2a') + pline([[b[0] - 5, b[1] + 3], [b[0], b[1]], [b[0] + 6, b[1] + 2]], 3, INK) + pline([[b[0] - 5, b[1] + 3], [b[0], b[1]], [b[0] + 6, b[1] + 2]], 1.6, '#3a3838')); } }
   raw(occBand((s, t) => [-30 + s, 0, 4 + t], 60, 1.0, { op: 0.25 }));
 }
@@ -124,7 +128,7 @@ layer('mid');
   // the thralls' sledge, low, with a block of ice and a coil of rope, rimed
   const Z2 = 11, k2 = K(Z2), s0 = P(-6.4, 0, Z2);
   raw(line([[s0[0] - k2 * 0.9, s0[1]], [s0[0] + k2 * 0.9, s0[1]], [s0[0] + k2 * 1.05, s0[1] - k2 * 0.15]], 2.6, INK) + line([[s0[0] - k2 * 0.9, s0[1]], [s0[0] + k2 * 0.9, s0[1]], [s0[0] + k2 * 1.05, s0[1] - k2 * 0.15]], 1.4, '#5a4a36'));
-  raw(BK.box(-7.2, -6.0, 0.2, 0.62, Z2 - 0.3, Z2 + 0.3, { col: '#a8c4d4', shadeOp: 0.35 }) + BK.box(-7.3, -5.9, 0.12, 0.2, Z2 - 0.35, Z2 + 0.35, { col: '#4a3c2c', shadeOp: 0.5 }));
+  raw(BK.box(-7.3, -5.9, 0.12, 0.2, Z2 - 0.35, Z2 + 0.35, { col: '#4a3c2c', shadeOp: 0.5 }) + G.plates([P(-7.1, 0.2, Z2), P(-6.1, 0.2, Z2)], 1, { size: [k2 * 0.55, k2 * 0.6], cols: ['#e4eef4', '#7aa0b6', '#2a4658'], rime: '#f2f7fa', Z: Z2, ice: true }));
 }
 
 // ======================================================================== FORE: framing
@@ -133,11 +137,14 @@ layer('fore');
   // left: a serac leaning in at the frame edge, its face blue, its edge toward the light white, icicles, a pick driven in
   const sl = [[-10, 120], [26, 96], [56, 180], [64, 330], [52, H + 10], [-10, H + 10]];
   raw(cel(sl, { Z: 4, fill: '#6a94ac', band: 12, shadow: '#2a4a5e' }) + fillP(sl, S.hatchA(4), 0.25) + BL.rimeEdge([[26, 96], [56, 180], [64, 330]], { w: 5, col: SNOW }) + rime([[-10, 120], [26, 96]], 4, { th: 6 }));
-  for (let i = 0; i < 5; i++) { const y = 160 + i * 60; raw(line([[0, y], [44, y + 8 + R() * 10]], 1.4, '#3a6078', 0.6)); }
+  // (after review: a flat slab) the serac's face fractured into facets of their own blues, glints and a dark crack down it
+  { const fc = [[[-10, 130], [24, 104], [40, 200], [-10, 230]], [[-10, 230], [40, 200], [58, 300], [20, 360], [-10, 340]], [[20, 360], [58, 300], [62, 380], [54, H + 10], [10, H + 10]]]; const cols = ['#8ab4c8', '#4a7890', '#6a98b0'];
+    fc.forEach((q, i) => raw(fillP(q, cols[i], 0.85) + pline(q.slice(1, 3), 1, '#1e3a4c', 0.6)));
+    raw(pline([[30, 140], [22, 220], [34, 300], [26, 420]], 1.6, '#16303e', 0.7) + pline([[8, 160], [16, 240]], 2, '#e4f4fa', 0.5) + pline([[4, 280], [14, 350]], 2, '#e4f4fa', 0.4)); }
   raw(BL.icicles([26, 98], [-10, 122], 4, { max: 30, col: SNOW }));
   // bottom right: the thralls' second sledge, loaded with cut blocks, its runner curling up at the front, low in the corner
   const by = H + 2; raw(line([[W - 300, by + 10], [W + 10, by + 6]], 8, INK) + line([[W - 300, by + 10], [W + 10, by + 6]], 5, '#4a3a28') + line([[W - 300, by + 10], [W - 330, by - 8], [W - 318, by - 20]], 8, INK) + line([[W - 300, by + 10], [W - 330, by - 8], [W - 318, by - 20]], 5, '#4a3a28'));
-  for (let j = 0; j < 3; j++) { const x = W - 200 + j * 70, q = [[x, by + 2], [x + 64, by + 2], [x + 62, by - 30 - (j % 2) * 6], [x + 4, by - 28 - (j % 2) * 6]]; raw(cel(q, { Z: 3.6, fill: tone('#a8c4d4', 0.08), band: 6, shadow: '#5a7c90' }) + BL.rimeEdge([q[3], q[2]], { w: 3, col: SNOW }) + BK.pickScars(x + 20, by - 30, 30, 3, 1.2, { w: 1.2, op: 0.5 })); }
+  raw(G.plates([[W - 210, by + 2], [W + 10, by]], 3, { size: [40, 62], cols: ['#e4eef4', '#7aa0b6', '#2a4658'], rime: SNOW, Z: 3.6, ink: 1.2, ice: true }));   // the cut blocks, broken in the cutting (they were drawn as cut quads)
   // a wind-drift across the bottom left
   { const bank = []; for (let k = 0; k <= 10; k++) bank.push([k * 34 - 10, H - 8 - Math.sin(k / 10 * Math.PI) * 18 - R() * 5]); raw(cel([[-10, H + 4], ...bank, [330, H + 4]], { Z: 3.6, fill: '#d0dde6', band: 4, shadow: '#8aa4b6' }) + BL.rimeEdge(bank, { w: 3, col: '#ffffff' })); }
   raw(ash(26, 600, W, 0, 300, { r: 2.4, op: 0.5 }) + snowfall(80, { len: 4, slant: 0.5, op: 0.5, w: 1.6 }));

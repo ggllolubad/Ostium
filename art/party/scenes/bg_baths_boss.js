@@ -50,10 +50,22 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   const op = G.arch(ex - w, ex + w, CH - 2.2, 'round', { rise: w, n: 14 }); const ops = op.map(([x, y]) => P(x, y, ez));
   raw(`<path d="${p2(ops)}" fill="${fog('#3a2220', 28)}"/>`);
   { const cid = S.id('ex'); raw(`<clipPath id="${cid}"><path d="${p2(ops)}"/></clipPath><g clip-path="url(#${cid})">`);
-    // the half-dome's gilded waves: concentric scalloped bands round its crown
-    const c = P(ex, CH - 2.2, ez + 3), k = K(ez + 1.5);
-    for (let j = 0; j < 7; j++) { const r = k * (0.6 + j * 0.7), pts = []; for (let a = 0; a <= 24; a++) { const t = Math.PI - a / 24 * Math.PI; pts.push([c[0] + Math.cos(t) * r * 1.05 + Math.sin(a * 2.1) * k * 0.08, c[1] - Math.sin(t) * r * 0.95]); } raw(line(pts, Math.max(2, k * 0.25), j % 2 ? T.GILT : mix(T.GILT, '#5a4020', 0.5), 0.9)); }
-    for (let j = 0; j < 11; j++) { const a = Math.PI * (j + 0.5) / 11; raw(line([c, [c[0] + Math.cos(a) * k * 5.2, c[1] - Math.sin(a) * k * 5]], 1.4, INK, 0.5)); }
+    // the half-dome as a conch (after review: concentric gold bands on a flat arch read as nothing): a scallop shell
+    // spreading from a hinge at the springing, its flutes alternately catching the beam's light and falling into shadow,
+    // each flute hollowed (lit on one flank), the rim scalloped; the gold only as thin light along the ribs. The shell
+    // is shaded as a hollow: darkest deep in it at the hinge, lighter toward the rim where the hall's light reaches.
+    const c = P(ex, CH - 2.2, ez + 0.6), R0 = Math.hypot(ops[0][0] - c[0], 0) * 0.98, RY = Math.abs(P(ex, CH - 2.2 + w, ez)[1] - c[1]) * 0.98, NF = 13;
+    { const g = S.id('cg'); S.DEFS.push(`<radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R0)}" gradientTransform="translate(${f1(c[0])} ${f1(c[1])}) scale(1 ${f1(RY / R0)}) translate(${f1(-c[0])} ${f1(-c[1])})"><stop offset="0" stop-color="${fog('#1a0e0c', 28)}"/><stop offset="0.7" stop-color="${fog('#4a2e28', 28)}"/><stop offset="1" stop-color="${fog('#6a4a40', 28)}"/></radialGradient>`); raw(`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#${g})"/>`); }
+    const E = (a, r) => [c[0] + Math.cos(a) * R0 * r, c[1] - Math.sin(a) * RY * r];
+    for (let j = 0; j < NF; j++) { const a0 = Math.PI * j / NF, a1 = Math.PI * (j + 1) / NF, am = (a0 + a1) / 2, lit = Math.cos(am) < 0.25;   // the beam comes from the left of the exedra
+      const fl = [E(a0, 0.06), E(a0, 0.5), E(a0, 0.98), E(am, 1.04), E(a1, 0.98), E(a1, 0.5), E(a1, 0.06)];
+      raw(`<path d="${smooth(fl, true, 0.35)}" fill="${fog(lit ? '#6a4c36' : '#2e1c18', 28)}" opacity="0.85"/>`);
+      const half = [E(a0, 0.08), E(a0, 0.5), E(a0, 0.97), E(am, 1.0), E(am, 0.5), E(am, 0.1)];
+      raw(`<path d="${smooth(half, true, 0.35)}" fill="${fog(lit ? mix(T.GILT, '#4a3020', 0.45) : '#1a100e', 28)}" opacity="${lit ? 0.55 : 0.6}"/>`);
+      raw(`<path d="${smooth([E(a0, 0.05), E(a0, 0.55), E(a0, 0.99)], false, 0.4)}" stroke="${INK}" stroke-width="1.2" fill="none" opacity="0.7"/>`);
+      if (lit) raw(`<path d="${smooth([E(a0 + 0.02, 0.3), E(a0 + 0.02, 0.7), E(a0 + 0.02, 0.96)], false, 0.4)}" stroke="${T.GILT}" stroke-width="${f1(Math.max(1, K(ez) * 0.06))}" fill="none" opacity="0.55"/>`); }
+    // the hinge: a small boss where the flutes meet; the scalloped rim
+    raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(R0 * 0.09)}" ry="${f1(RY * 0.07)}" fill="${fog('#3a2a1e', 28)}" stroke="${INK}" stroke-width="1"/>`);
     raw(`<rect x="0" y="${f1(P(0, CH - 2.2, ez)[1])}" width="${W}" height="${H}" fill="${fog('#2a1616', 28)}"/>` + hatch3((s2, t) => [ex - w + s2, t, ez + 2], 0, w * 2, 0, CH - 2.2, 0.8, { op: 0.45 }));
     raw('</g>'); }
   raw(`<path d="${p2(ops)}" fill="none" stroke="${INK}" stroke-width="1.6"/>` + G.ring(op, ez - 0.05, 0.6, fog('#a48c86', 28), { v: 0.6 }));

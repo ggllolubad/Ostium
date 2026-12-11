@@ -137,8 +137,23 @@ layer('mid');
 { const Z = 12.4, X = -8.6; raw(B.post(X, Z, 0.11, 0, 1.5, mix('#5a4a36', MURK, 0.4), { shadeOp: 0.5 })); const t = P(X, 1.5, Z); for (let k = 0; k < 7; k++) { const y = t[1] + 6 + k * 4.5 + R() * 2; raw(pline([[t[0] - 3, y], [t[0] + 3, y + 1.5]], 0.7, INK, 0.7)); } }
 // the overturned cart, its load wrapped in comb, one wheel up
 { const Z = 11.4, X = 6.6;
-  raw(box(X - 1.2, X + 1.2, 0.3, 0.9, Z - 0.5, Z + 0.5, { col: mix(fog('#4a3e2e', Z), MURK, 0.45), shadeOp: 0.5 }));
+  // (after review: it was a plain box.) The cart lies tipped on its side, its bed's underside toward us: planks of their
+  // own lengths with gaps and split ends, two bearers across them, the axle standing up at the right end with the upper
+  // wheel on it; the side board's top edge showing its thickness; the shafts sticking up out of the far side
+  { const col = mix(fog('#4a3e2e', Z), MURK, 0.45), zf = Z - 0.5, k = K(zf);
+    raw(`<ellipse cx="${f1(P(X, 0, zf)[0])}" cy="${f1(P(X, 0, zf)[1] + 2)}" rx="${f1(k * 1.5)}" ry="${f1(k * 0.07)}" fill="#000" opacity="0.35" filter="url(#soft)"/>`);
+    for (const [ax, ay, bx, by] of [[-0.6, 0.9, -1.6, 2.0], [0.2, 0.9, -0.5, 2.15]]) raw(line([P(X + ax, ay, Z + 0.2), P(X + bx, by, Z + 0.4)], k * 0.07 + 2, INK) + line([P(X + ax, ay, Z + 0.2), P(X + bx, by, Z + 0.4)], k * 0.07, mix(col, '#8a7a5a', 0.15)));
+    raw(cel([P(X - 1.15, 0.92, zf), P(X + 1.1, 0.95, zf), P(X + 1.08, 0.95, zf + 0.12), P(X - 1.12, 0.92, zf + 0.12)], { Z: zf, fill: mix(col, '#8a7a5a', 0.2), band: 1 }));
+    let y = 0.02; for (let i = 0; i < 4; i++) { const h = 0.2 + R() * 0.03, x0 = X - 1.2 + R() * 0.08, x1 = X + 1.2 - R() * 0.12 - (i === 2 ? 0.35 : 0);
+      const pl = [P(x0, y, zf), P(x1, y + 0.01, zf), P(x1 + 0.03, y + h * 0.5, zf), P(x1 - 0.02, y + h, zf), P(x0 + 0.02, y + h - 0.01, zf)];
+      raw(cel(pl, { Z: zf, fill: S.tone(col, 0.12), band: 1.2, tex: 'url(#mottle)', texOp: 0.5 }));
+      for (let g = 0; g < 2; g++) { const yy = y + h * (0.3 + g * 0.35), pts = []; for (let j = 0; j <= 8; j++) pts.push(P(x0 + (x1 - x0) * j / 8, yy + Math.sin(j * 1.4 + i + g) * 0.012, zf)); raw(pline(pts, 0.6, mix(col, INK, 0.5), 0.6)); }
+      y += h + 0.012; }
+    for (const bx of [X - 0.75, X + 0.35]) raw(cel([P(bx - 0.07, -0.02, zf - 0.03), P(bx + 0.07, -0.02, zf - 0.03), P(bx + 0.06, 0.93, zf - 0.03), P(bx - 0.08, 0.93, zf - 0.03)], { Z: zf, fill: mix(col, INK, 0.3), band: 1 }));
+    raw(line([P(X + 0.9, -0.05, zf - 0.06), P(X + 0.9, 1.15, Z - 0.6)], k * 0.06 + 2, INK) + line([P(X + 0.9, -0.05, zf - 0.06), P(X + 0.9, 1.15, Z - 0.6)], k * 0.06, '#3a3430')); }
   const c = P(X + 0.9, 1.15, Z - 0.6), r = K(Z) * 0.45; raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * 0.35)}" ry="${f1(r)}" fill="none" stroke="${INK}" stroke-width="${f1(r * 0.2)}"/><ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * 0.35)}" ry="${f1(r)}" fill="none" stroke="${mix('#5a4a34', MURK, 0.4)}" stroke-width="${f1(r * 0.11)}"/>`);
+  for (let q = 0; q < 8; q++) { const a = q / 8 * 6.283; raw(line([c, [c[0] + Math.cos(a) * r * 0.33, c[1] + Math.sin(a) * r * 0.94]], Math.max(1, r * 0.06), mix('#5a4a34', MURK, 0.4), 0.9)); }
+  raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(r * 0.1)}" ry="${f1(r * 0.2)}" fill="${mix('#5a4a34', MURK, 0.3)}" stroke="${INK}" stroke-width="1"/>`);   // spokes and hub: a wheel, not a ring
   for (let k = 0; k < 6; k++) { const p = P(X - 2 + R() * 1.4, 0.12, Z - 0.8 + R() * 0.6); raw(cel(blob(p[0], p[1] - 3, 8 + R() * 6, 4 + R() * 2, 10, 0.3, (R() - 0.5) * 0.4), { Z, fill: mix(PAPER, MURK, 0.45), band: 1.5 })); if (R() < 0.5) raw(fillS(blob(p[0], p[1] - 3, 4, 2, 7, 0.4), VEND, 0.6)); } }
 { const Z = 9.2, a = P(-1.8, 0.03, Z), b = P(-0.4, 0.04, Z - 0.3); raw(line([a, b], 2.6, INK) + line([a, b], 1.3, mix('#6a5638', MURK, 0.4)) + `<ellipse cx="${f1(b[0] + 6)}" cy="${f1(b[1] - 3)}" rx="5" ry="3.6" fill="${mix('#8a7a4e', MURK, 0.45)}" stroke="${INK}" stroke-width="0.8"/>`); }
 

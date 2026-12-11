@@ -136,8 +136,10 @@ raw(`<rect x="560" y="-5" width="420" height="490" fill="${G.radGrad('#0a080c', 
 raw(G.shaftG([[640, -5], [820, -5], [1250, 440], [1040, 440]], '#f0eee8', 0.3, 1));
 raw(ash(70, 600, 1300, 0, 400, { r: 1.6, op: 0.6, col: '#e4e2dc' }));
 // the hero side kept dark and quiet; the stage behind the boss left clear
-raw(quiet([[232, 0.16], [266, 0.16], [300, 0.14], [345, 0.14]], { hop: 0.18, x1: 900 }));
-raw(quiet([[300, 0.12], [345, 0.12]], { hop: 0.1, x0: 900 }));
+// the two quiet bands meet in a soft blend (after review: they met in a hard vertical edge at x 900)
+{ const g = S.id('qg'), m1 = S.id('qm'), m2 = S.id('qm');
+  S.DEFS.push(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="780" y1="0" x2="1020" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="${g}b" gradientUnits="userSpaceOnUse" x1="780" y1="0" x2="1020" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${m1}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#${g})"/></mask><mask id="${m2}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#${g}b)"/></mask>`);
+  raw(`<g mask="url(#${m1})">${quiet([[232, 0.16], [266, 0.16], [300, 0.14], [345, 0.14]], { hop: 0.18 })}</g><g mask="url(#${m2})">${quiet([[300, 0.12], [345, 0.12]], { hop: 0.1 })}</g>`); }
 
 // ======================================================================== MID
 // the B pass: the crossing tower's shaft lands on the pyre and pales the inlay round it

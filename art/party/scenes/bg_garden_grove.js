@@ -89,9 +89,9 @@ layer('mid');
 layer('fore');
 { // the underside of a giant cap overhead: its stem at the left edge, the gills radiating out across the top-left
   const st = [[-10, H + 5], [58, H + 5], [48, 300], [56, 120], [44, -5], [-10, -5]]; raw(cel(st, { Z: 3.6, fill: '#bfb2a8', band: 10, tex: 'url(#mottle)', texOp: 0.5 }) + `<path d="${p2([[30, H + 5], [58, H + 5], [48, 300], [56, 120], [44, -5], [26, -5]])}" fill="${S.hatchA(4)}" opacity="0.45"/>`);
-  const rimPts = []; for (let k = 0; k <= 24; k++) { const u = k / 24, x = -10 + u * 760, y = 30 + Math.pow(u, 1.6) * 30 + Math.sin(u * 19) * 5 + (k === 15 ? 22 : 0); rimPts.push([x, y]); }
-  const under = [[-10, -10], [760, -10], ...rimPts.slice().reverse()]; raw(cel(under, { Z: 3.6, fill: '#8a6e7e', band: 4 }));
-  let gl = ''; for (let k = 0; k < 70; k++) { const u = k / 70, e = [-10 + u * 760, 30 + Math.pow(u, 1.6) * 30], o = [40, -40]; gl += `M${f1(o[0] + (e[0] - o[0]) * 0.05)} ${f1(o[1] + (e[1] - o[1]) * 0.05)} L${f1(e[0])} ${f1(e[1] + Math.sin(u * 19) * 5)} `; } raw(`<path d="${gl}" stroke="${INK}" stroke-width="1" opacity="0.6"/>`);
+  const rimPts = []; for (let k = 0; k <= 30; k++) { const u = k / 30, x = -10 + u * 800, env = u < 0.78 ? 1 : Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.78) / 0.22, 2))), y = -12 + (42 + Math.pow(u, 1.6) * 30 + Math.sin(u * 19) * 5 + (k === 18 ? 22 : 0)) * env; rimPts.push([x, y]); }   // (after review: it ended in a straight cut) the cap's edge curls round and up out of frame
+  const under = [[-10, -14], [800, -14], ...rimPts.slice().reverse()]; raw(cel(under, { Z: 3.6, fill: '#8a6e7e', band: 4 }));
+  let gl = ''; for (let k = 0; k < 70; k++) { const u = k / 70, ri = rimPts[Math.min(30, Math.round(u * 30))], e = [ri[0], ri[1] - 2], o = [40, -40]; gl += `M${f1(o[0] + (e[0] - o[0]) * 0.05)} ${f1(o[1] + (e[1] - o[1]) * 0.05)} L${f1(e[0])} ${f1(e[1])} `; } raw(`<path d="${gl}" stroke="${INK}" stroke-width="1" opacity="0.6"/>`);
   raw(line(rimPts, 2.4, INK) + line(rimPts.map(([x, y]) => [x, y - 3]), 1.2, '#d8b8c8', 0.6));
   // the torn margin drips; a few eyes have opened in the gills
   for (let k = 0; k < 9; k++) { const p = rimPts[2 + Math.floor(R() * 20)], l = 8 + R() * 22; raw(fillP([[p[0] - 3, p[1]], [p[0] + 3, p[1]], [p[0] + 0.5, p[1] + l]], '#8a6e7e') + inkP([[p[0] - 3, p[1]], [p[0] + 0.5, p[1] + l], [p[0] + 3, p[1]]], 0.8)); }
