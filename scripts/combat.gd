@@ -633,9 +633,11 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 	var reasons := []
 	var primes := []   # the Prime waiting as each queued action begins (what it will take, if it lands)
 	var kept := []     # for each queued action: 1 a Kept card that will be kept, -1 one that will exhaust, 0 any other card
+	var gone := []     # for each queued action: true when the card will go to the exhausted pile
 	for a in ordered:
 		primes.append(int(c.get("prime", 0)))
 		kept.append(0 if String(card(a.card).get("keep", "")) == "" or String(a.get("source", "")) != "hand" else (1 if keeps(c, a) else -1))
+		gone.append(exhausts(c, a))
 		reasons.append(resolve_player_action(c, a))
 	var prime_next: int = int(c.get("prime", 0))   # the Prime the next card queued would take
 	var victims := {}
@@ -653,7 +655,7 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 							vs.append(tid)   # a foe paying an owed action acts twice: both its marks
 					victims[id] = vs
 					break
-	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims, "primes": primes, "prime_next": prime_next, "kept": kept}
+	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims, "primes": primes, "prime_next": prime_next, "kept": kept, "gone": gone}
 
 ## Removes played cards from hands at commit; they go to discard or exhaust.
 static func commit_cards(s: Dictionary, plan: Array) -> void:
@@ -701,6 +703,14 @@ static func keeps(s: Dictionary, a: Dictionary) -> bool:
 		"last": return pos >= int(s.get("ordo_len", 0))
 		"handoff": return int(s.get("prev_actor", -1)) != -1 and int(s.get("prev_actor", -1)) != int(a.hero)
 	return false
+
+## True when the action about to resolve is a card that will go to its hero's exhausted pile: a Rite, a Temporary
+## card, or an Exhaust card that its place in the Ordo does not keep. A flask is used up, not exhausted.
+static func exhausts(s: Dictionary, a: Dictionary) -> bool:
+	if a.get("echo", false) or String(a.get("source", "")) != "hand":
+		return false
+	var kw: Array = card(a.card).get("kw", [])
+	return kw.has("Rite") or kw.has("Temporary") or (kw.has("Exhaust") and not keeps(s, a))
 
 # ------------------------------------------------------------------ resolution
 static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:

@@ -128,6 +128,40 @@ def charred(img):
     return Image.fromarray(out, "RGBA")
 
 
+def burnt_edge():
+    """A charred rim for a chip on the Ordo strip whose card will exhaust (scripts/ui_slot.gd mark_gone): a nine-patch,
+    clear in the middle. Outside in: the rim eaten away unevenly (painted the strip's parchment, since an overlay cannot
+    cut the chip), ember in runs where the burning stopped, then char fading to scald. The same colours as charred()."""
+    w, h = 160, 120
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+
+    def noise(falloff, seed, zoom):
+        n = (periodic_noise(256, falloff, seed) * 255).astype(np.uint8)
+        return np.asarray(Image.fromarray(n).resize((256 * zoom, 256 * zoom)).crop((0, 0, w, h))).astype(float) / 255
+
+    fine, mid = noise(1.6, 51, 1), noise(2.0, 53, 1)
+
+    def smooth(lo, hi, v):
+        t = np.clip((v - lo) / (hi - lo), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    edge = np.minimum(np.minimum(xx, yy), np.minimum(w - 1 - xx, h - 1 - yy))   # px from the rim
+    b = edge + (fine - 0.5) * 7.0 + (mid - 0.5) * 3.0
+    gone = 3.2
+    eaten = 1 - smooth(gone - 0.8, gone + 0.8, b)
+    char = 1 - smooth(gone + 1.0, gone + 13.0, b + (fine - 0.5) * 5.0)
+    scald = (1 - smooth(gone + 6.0, gone + 19.0, b + (mid - 0.5) * 6.0)) * (1 - char)
+    em = smooth(gone - 0.3, gone + 0.6, b) * (1 - smooth(gone + 1.0, gone + 3.0, b))
+    em *= 1.0 - 0.92 * smooth(0.60, 0.68, fine) * smooth(0.40, 0.55, mid)
+    rgb = np.zeros((h, w, 3))
+    alpha = np.zeros((h, w))
+    for col, a_ in [((58.0, 34.0, 18.0), scald * 0.55), ((18.0, 9.0, 5.0), char * 0.95), ((178.0, 86.0, 26.0), em * 0.9), ((229.0, 215.0, 185.0), eaten)]:
+        a_ = np.clip(a_, 0, 1)
+        rgb = rgb * (1 - a_[..., None]) + np.array(col) * a_[..., None]
+        alpha = alpha * (1 - a_) + a_
+    Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(alpha, 0, 1) * 255]).astype(np.uint8), "RGBA").save(os.path.join(OUT, "burnt_edge.png"))
+
+
 def card_back(pile=False, belt=False):
     """The card back. pile=True writes pile_back.png for the draw deck and the exhausted cards beside the order
     summary (scripts/ui_pile.gd, 2026-12-11): the same back with the keyhole left out of the door, where the game
@@ -273,6 +307,7 @@ if __name__ == "__main__":
     card_back()
     card_back(pile=True)
     card_back(pile=True, belt=True)
+    burnt_edge()
     rubric()
     blots()
     print("wrote", sorted(os.listdir(OUT)))
