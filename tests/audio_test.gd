@@ -46,7 +46,7 @@ func _initialize() -> void:
 		ok(not A.resolve("mus.%s.drowned" % p).is_empty(), "mus.%s.drowned resolves" % p)
 	ok(not A.resolve("mus.elite.rime").is_empty() and not A.resolve("mus.abbey.smithy").is_empty(), "elite and shop music resolve")
 	# ambience for everything: every fight room and every stop has its own id, falling back to the world's bed
-	var rooms: Array = Array(DirAccess.get_files_at("res://data/rooms")).filter(func(f): return f.ends_with(".json"))
+	var rooms: Array = Array(DirAccess.get_files_at("res://data/rooms")).filter(func(f): return f.ends_with(".json") and not f.ends_with("_lights.json"))
 	ok(rooms.all(func(f): return A.events.has("amb.room." + f.get_basename())), "every fight room has an ambience id (%d)" % rooms.size())
 	ok(rooms.all(func(f): return not A.resolve("amb.room." + f.get_basename()).is_empty()), "every fight room's ambience resolves")
 	for st in ["merchant", "shrine", "camp"]:

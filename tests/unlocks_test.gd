@@ -26,7 +26,7 @@ func _init() -> void:
 	var T := Unlocks.tasks()
 
 	# --- the pool
-	ok(T.size() == 389, "389 cards are locked (%d)" % T.size())
+	ok(T.size() == 390, "390 cards are locked (%d)" % T.size())
 	var tiers := {}
 	for id in T:
 		tiers[T[id].tier] = int(tiers.get(T[id].tier, 0)) + 1

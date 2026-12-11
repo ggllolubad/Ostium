@@ -36,6 +36,14 @@ static func load_settings() -> void:
 static func save_settings() -> void:
 	SaveIO.write_json(SaveIO.path(SETTINGS_FILE), settings)
 
+## Settings, Game page: the screen does not shake, struck figures do not judder and cards in hand do not sway.
+static func reduced_motion() -> bool:
+	return bool(settings.get("reduced_motion", false))
+
+## Settings, Game page: "large" makes a hovered card and every tooltip a quarter bigger.
+static func read_scale() -> float:
+	return 1.25 if String(settings.get("read_size", "normal")) == "large" else 1.0
+
 static func apply_theme(is_dark: bool) -> void:
 	dark = is_dark
 	settings["theme"] = "dark" if is_dark else "light"

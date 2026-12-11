@@ -574,8 +574,10 @@ static func bleed_holds(s: Dictionary, u: Dictionary) -> bool:
 static func burn_bonus(s: Dictionary, u: Dictionary) -> int:
 	return 1 if u.get("side", "") == "enemy" and int(u.elements.toxin) > 0 and not hybrid(s, "transmuter>plaguewright").is_empty() else 0
 
-## Delay can hold the same foe two rounds in a row (Stopped Clock).
-static func delay_repeats(h: Dictionary) -> bool:
+## Stopped Clock (the Chronomancer's mastery; Cole, 2026-12-10): a foe it Delays deals less with the action it owes
+## (Combat.STOPPED_CLOCK). It used to let Delay hold the same foe two rounds in a row, which Tenacity now forbids
+## for everyone.
+static func delay_weakens(h: Dictionary) -> bool:
 	return has_m(h, "chronomancer")
 
 ## An Echo keeps the Prime of the action it echoes (Chronomancer deck into Fatebinder).

@@ -725,13 +725,15 @@ func _hud() -> void:
 	dish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dish.size = Vector2(54, 54)
 	dish.position = Vector2(1460, 16)
-	dish.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dish.mouse_filter = Control.MOUSE_FILTER_PASS   # so its tooltip shows (it ignored the mouse, and the count had no name, 2026-12-10)
 	hud.add_child(dish)
 	var l := _shadow_label("%d" % int(Run.meta.ostia), 26)
 	l.position = Vector2(1516, 24)
 	l.size = Vector2(80, 40)
 	hud.add_child(l)
-	dish.tooltip_text = "Ostia: lead badges of the order"
+	dish.tooltip_text = "Ostia: lead badges of the order. The abbey's coin: spent in its rooms, earned by descents."
+	l.tooltip_text = dish.tooltip_text
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
 	_presence()
 	if place == "garth" and ring != null:
 		_company_button()   # the company's headshots, the yard only
@@ -877,7 +879,8 @@ func _leave_company() -> void:
 		main.coop_lost()
 
 ## A short line on a parchment slip at the foot of the view, fading after a while.
-func note(text: String) -> void:
+## `hold`: seconds it stays before it fades (longer for something the player must not miss).
+func note(text: String, hold := 4.0) -> void:
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", ShopPanel.sbox("btn", 18))
 	var l := Label.new()
@@ -895,7 +898,7 @@ func note(text: String) -> void:
 	box.reset_size()
 	box.position = Vector2(800 - box.size.x / 2, 1000 - box.size.y - 40)
 	var tw := box.create_tween()
-	tw.tween_interval(4.0)
+	tw.tween_interval(hold)
 	tw.tween_property(box, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(box.queue_free)
 
@@ -1110,6 +1113,15 @@ func enter() -> void:
 	input_on = true
 	hud.visible = true
 	show_garth()
+	if Telemetry.on() and not bool(UiStyle.settings.get("play_data_told", false)):
+		# said once, the first time the yard is entered (2026-12-10: sharing was on from the start with only a toggle
+		# in Settings to say so)
+		UiStyle.settings["play_data_told"] = true
+		UiStyle.save_settings()
+		note("Ostium shares anonymous play data to help balance the game: the cards offered, taken and played, and the time spent in each place. No names and nothing from your machine. You can turn it off in Settings.", 14.0)
+	if Run.save_notice != "":
+		note(Run.save_notice, 16.0)   # a save that would not read: said once, where the player will see it
+		Run.save_notice = ""
 
 # ================================================================== title
 var title_ui: Control
@@ -1275,14 +1287,8 @@ func _title_ui() -> void:
 	var dc := _title_item("Join the Discord", Vector2(1600 - 64 - 300, 944 - 21), func(): OS.shell_open(DISCORD_INVITE), 20, false, true, true)
 	dc.tooltip_text = "The Ostium community: bug reports, feedback, co-op partners and every build's patch notes"
 	title_ui.add_child(dc)
-	# which build this is, quietly, lower left
-	var builds := PatchNotes.local_builds()
-	var stamp := "Demo" if Demo.active() else "Playtest"
-	if not builds.is_empty():
-		var d := String(builds[0].get("built", "")).split("T")[0].split("-")
-		if d.size() == 3:
-			var months := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-			stamp += " \u00b7 %d %s %s" % [int(d[2]), months[clampi(int(d[1]) - 1, 0, 11)], d[0]]
+	# which build this is, quietly, lower left: version, build date and commit (PatchNotes.version_line)
+	var stamp := PatchNotes.version_line()
 	var sl := _shadow_label(stamp, 20, UiStyle.font_it)
 	sl.position = Vector2(L, 944 - 15)
 	sl.size = Vector2(500, 30)

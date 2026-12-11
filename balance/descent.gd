@@ -195,7 +195,8 @@ func make_company(party: Array, door: int, seed: int) -> void:
 			h.attuned = int(attune_of[m.roster.size()])
 		m.roster.append(h)
 		m.party.append(h.id)
-	m.wins = door - 1   # progress tier: Threat follows descents cleared
+	m.wins = door - 1
+	m.cleared = Data.STORY.order.slice(0, door - 1)   # progress tier: Threat follows the worlds cleared (Run.threat)
 	m.carried = []
 	var rl: Array = Run.C.relics.keys()
 	for k in int(ref[3]):
@@ -308,6 +309,7 @@ func fight(n: Dictionary, idx: int, kind: String, hp_mult = 1.0) -> void:
 	var enc: Dictionary = Data.ENCOUNTERS[idx]
 	n.tier = "guardian" if kind == "guardian" else enc.tier
 	var setup = Run.combat_setup()
+	setup.enrage_from = Combat.enrage_from_for(String(n.tier))   # as in the game (run_ui._fight)
 	setup.foe_hp = float(setup.foe_hp) * hp_mult * foe_mult
 	setup.foe_might = int(setup.foe_might) + foe_might
 	setup.foe_dmg = (1.0 if threat_off else float(setup.get("foe_dmg", 1.0))) * foe_dmg

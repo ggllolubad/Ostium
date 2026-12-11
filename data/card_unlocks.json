@@ -434,6 +434,14 @@
   "text": "Apply 80 Toxin to foes",
   "tier": "progress"
  },
+ "backed_with_silver": {
+  "cls": "hexweaver",
+  "key": "shape_escort",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an Escort",
+  "tier": "progress"
+ },
  "bad_tidings": {
   "cls": "hexweaver",
   "key": "status_doom",

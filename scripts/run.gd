@@ -15,6 +15,8 @@ static var meta: Dictionary = {}
 ## disk are never touched; the host's are the ones written. meta_hook (set by Coop) hears every meta save.
 static var guest := false
 static var meta_hook: Callable = Callable()
+## Set when the abbey's save would not read at load: what happened, for the yard to tell the player once.
+static var save_notice := ""
 static var playtest_override := -1   # a guest follows the host's Debug switch: -1 own setting, 0 off, 1 on
 static var C: Dictionary = Data._load_json("res://data/run.json")
 
@@ -77,7 +79,20 @@ static func meta_load() -> void:
 	if guest:
 		return   # a guest keeps the host's abbey it was sent
 	meta = {"ostia": 0, "unlocked": [], "wins": 0, "runs": 0, "best_depth": 0, "doors": ["drowned"], "cleared": []}
+	SaveIO.backup("meta.json")   # a dated copy of a save that reads, once a launch, before anything writes over it
 	var v := SaveIO.read_json(meta_path())
+	if v.is_empty() and SaveIO.exists(meta_path()):
+		# the save is there and will not read (2026-12-10: this used to begin a new abbey without a word, and the next
+		# save wrote over the damaged file). It is set aside untouched, and the newest backup that reads takes its place.
+		var b := SaveIO.read_backup("meta.json")
+		SaveIO.set_aside(meta_path())
+		if not b.is_empty():
+			v = b.v
+			SaveIO.write_json(meta_path(), v)
+			save_notice = "Your save could not be read. The abbey has been restored from the last backup that could (%s). The unreadable file is kept beside your saves as meta.json.unreadable." % String(b.name).get_basename()
+		else:
+			save_notice = "Your save could not be read and no backup was found, so a new abbey has been begun. The unreadable file is kept beside your saves as meta.json.unreadable."
+		push_warning("Run.meta_load: " + save_notice)
 	if not v.is_empty():
 		meta.merge(_migrate_meta(Data._ints(v)), true)
 	meta.version = SAVE_VERSION
@@ -210,8 +225,12 @@ const CONTENT_DMG := 1.1
 const PARTY_HP := [1.0, 0.5, 0.68, 1.0, 1.3]
 const PARTY_DMG := [1.0, 0.7, 0.82, 1.0, 1.15]
 
+## Threat follows the furthest world reached (Cole, 2026-12-10): the worlds cleared, which on the road is the last door
+## opened. It used to count every won descent of any shape, so a company that walked the safe shapes (the Delve, the
+## Long Road) raised every world's foes while its doors stood still, and outran the curve the sweeps were tuned on.
+## It holds on every descent, whichever door or shape is taken: an earlier door is fought at the furthest world's level.
 static func threat() -> int:
-	return clamp(int(meta.get("wins", 0)), 0, THREAT_HP.size() - 1)
+	return clamp(meta.get("cleared", []).size(), 0, THREAT_HP.size() - 1)
 
 static func asc_max() -> int:
 	return min(15, int(meta.get("wins", 0)) + 1)
@@ -280,6 +299,7 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		h.deck = StarterDecks.cards_for(h) + carried   # the standard starter, or the path deck the hero brings (2026-12-08)
 		h.run_deck_path = Paths.deck_path(h)   # the path of the deck it brings this descent ("" for the standard)
 		h.hp = max_hp(h)
+		h.gear_start = h.gear.duplicate(true)   # what a company that turns back still has (see abandon)
 		r.heroes.append(h)
 		if String(h.get("subclass", "")) != "" and int(h.level) >= 4:
 			path_taken(h)
@@ -693,8 +713,20 @@ static func relic_drop() -> String:
 			cand.append(id)
 	return pick(cand) if cand.size() > 0 else ""
 
+## True while the company can be given a relic: under its cap, and one is left that it does not hold.
+static func relic_left() -> bool:
+	if r.relics.size() >= relic_cap():
+		return false
+	for id in C.relics:
+		if not r.relics.has(id):
+			return true
+	return false
+
+## How many relics a company can hold at once on a descent (carried down and found). It grows with the worlds cleared
+## (Cole, 2026-12-10), as Threat does; it used to grow with every won descent of any shape, so a company could hold 10
+## while still at Door I.
 static func relic_cap() -> int:
-	return 4 + min(6, int(meta.get("wins", 0))) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
+	return 4 + min(6, meta.get("cleared", []).size()) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
 
 # ------------------------------------------------------------------ map
 static func _gen_map() -> void:
@@ -1056,16 +1088,37 @@ static func treat_injury(h: Dictionary, use_medicine: bool) -> String:
 	save()
 	return "%s's %s is treated." % [h.name, C.injuries[inj].name]
 
+## Dread and the worlds' afflictions (aff_<world>, what a broken resolve leaves in a deck since Rules v2): every place
+## that counts or lifts "Dread" means both. Before 2026-12-10 only the card named dread was counted, so an affliction
+## could never be lifted at the Infirmarium or by a respite, and came back on every descent.
+static func is_dread(cid: String) -> bool:
+	return cid == "dread" or cid.begins_with("aff_")
+
+static func dread_count(deck: Array) -> int:
+	var n := 0
+	for cid in deck:
+		if is_dread(String(cid)):
+			n += 1
+	return n
+
+## Takes one Dread or affliction out of a deck (an affliction first: it is the worse card). Returns its id, or "".
+static func lift_dread(deck: Array) -> String:
+	for want_aff in [true, false]:
+		for i in deck.size():
+			var cid := String(deck[i])
+			if is_dread(cid) and (cid != "dread") == want_aff:
+				deck.remove_at(i)
+				return cid
+	return ""
+
 static func respite(h: Dictionary) -> String:
 	var cost := price(15)
 	if r.gold < cost: return "Not enough gold."
 	r.gold -= cost
 	h.stress = max(0, h.stress - 40)
-	var n: int = h.deck.count("dread")
-	if n > 0:
-		h.deck.erase("dread")
+	var gone := lift_dread(h.deck)
 	save()
-	return "%s finds some peace%s." % [h.name, " and sheds a Dread curse" if n > 0 else ""]
+	return "%s finds some peace%s." % [h.name, (" and sheds %s" % String(Data.CARDS[gone].name)) if gone != "" else ""]
 
 static func remove_card(h: Dictionary, cid: String, cost: int) -> String:
 	if r.gold < cost: return "Not enough gold."
@@ -1131,6 +1184,8 @@ static func spend(n: int) -> bool:
 static func shrine(choice: String) -> String:
 	match choice:
 		"blood":
+			if not relic_left():
+				return "The saint has nothing left to give, and asks for nothing."   # no blood taken (2026-12-10)
 			var h: Dictionary = living().reduce(func(a, b): return a if a.hp >= b.hp else b)
 			h.base_hp = int(h.base_hp) - 6
 			h.hp = min(h.hp, max_hp(h))
@@ -1180,6 +1235,8 @@ static func event_for(n: Dictionary) -> Dictionary:
 	return {}
 
 static func option_ok(o: Dictionary) -> bool:
+	if option_relic_lost(o):
+		return false
 	var req: Dictionary = o.get("req", {})
 	for k in req:
 		if k == "gold":
@@ -1188,6 +1245,14 @@ static func option_ok(o: Dictionary) -> bool:
 		elif r.supplies.get(k, 0) < req[k]:
 			return false
 	return true
+
+## True when the option would give a relic and the company can carry no more (2026-12-10: such an option used to take
+## its price and give nothing). The event page shuts the option and says why.
+static func option_relic_lost(o: Dictionary) -> bool:
+	for x in o.get("outcome", []):
+		if x.get("t", "") == "relic":
+			return not relic_left()
+	return false
 
 ## Applies an event option. Returns {text, fight?, card_for?, remove?}.
 static func apply_option(o: Dictionary) -> Dictionary:
@@ -1299,18 +1364,96 @@ static func hidden_cache() -> String:
 ## A descent saved and left can be given up from the church (Cole, 2026-12-08): the company turns back. It ends as a
 ## loss, every hero who went comes home with extra stress, and the descent pays only a share of its Ostia
 ## (data/abbey.json "abandon"). Loads the saved descent first; false if there is none.
-static func abandon() -> bool:
+## Turning back always costs more than finishing (Cole, 2026-12-10; before this it cost 20 stress and half the Ostia and
+## kept everything else, so leaving a lost fight beat losing it). Between rooms: the stress, half the descent's Ostia,
+## half the gold's worth, no vow pay, and of everything found below only one thing of the player's choice comes home
+## (`keep`, an index into finds(); -1 for nothing). In a fight it is a rout: the foes' shown intents land first, heroes
+## left at Death's Door come home Shattered, the stress is higher and nothing found comes home. Experience stays.
+static func abandon(keep := -1) -> bool:
 	if r.is_empty() and not load_run():
 		return false
 	var ab: Dictionary = Abbey.A.get("abandon", {})
+	var rout := in_fight()
+	var found := finds()
+	var kept: Dictionary = found[keep] if not rout and keep >= 0 and keep < found.size() else {}
+	if rout:
+		_rout(saved_fight().s)
 	r.erase("fight")
 	r.outcome = "abandoned"
+	r.rout = rout
 	for h in r.heroes:
+		if h.has("gear_start"):
+			h.gear = h.gear_start.duplicate(true)   # the kit they set out in; what they put on below is a find
+			h.hp = min(int(h.hp), max_hp(h))
 		if not h.get("dead", false):
-			h.stress = min(200, int(h.stress) + int(ab.get("stress", 20)))
-	say("The company turns back before the descent is done.")
+			h.stress = min(200, int(h.stress) + int(ab.get("rout_stress", 35) if rout else ab.get("stress", 20)))
+	r.stash = [kept.item] if String(kept.get("kind", "")) == "gear" else []
+	r.runes = [kept.id] if String(kept.get("kind", "")) == "rune" else []
+	r.relics = r.get("relics", []).filter(func(id): return meta.get("carried", []).has(id) or (String(kept.get("kind", "")) == "relic" and id == kept.id))
+	say("The company breaks and runs from the fight." if rout else "The company turns back before the descent is done.")
+	if not kept.is_empty():
+		say("It brings home %s and leaves the rest." % String(kept.name))
 	save()
 	return true
+
+## True while the saved descent stands in a fight: turning back now is a rout.
+static func in_fight() -> bool:
+	return not r.is_empty() and not saved_fight().is_empty()
+
+## What the company found below and would carry home: gear in the pack, loose runes, and relics it did not carry
+## down. A hero's own starting piece taken off below and lying in the pack is theirs, not a find. Each entry:
+## {kind: gear | rune | relic, name, item | id}.
+static func finds() -> Array:
+	var out := []
+	if r.is_empty():
+		return out
+	var mine := []
+	for h in r.get("heroes", []):
+		if not h.has("gear_start"):
+			continue
+		for slot in SLOTS:
+			var a: Dictionary = h.gear_start[slot]
+			if not a.is_empty() and _gear_key(a) != _gear_key(h.gear[slot]):
+				mine.append(_gear_key(a))
+	for it in r.get("stash", []):
+		var k := _gear_key(it)
+		if mine.has(k):
+			mine.erase(k)
+			continue
+		out.append({"kind": "gear", "item": it, "name": Abbey.item_name(it)})
+	for rn in r.get("runes", []):
+		out.append({"kind": "rune", "id": rn, "name": String(C.runes[rn].name)})
+	for id in r.get("relics", []):
+		if not meta.get("carried", []).has(id):
+			out.append({"kind": "relic", "id": id, "name": String(C.relics[id].name)})
+	return out
+
+static func _gear_key(it: Dictionary) -> String:
+	return "" if it.is_empty() else "%s:%d" % [String(it.id), int(it.get("temper", 0))]
+
+## The rout: the foes strike as the company flees (every intent they were showing resolves), then the fight's wounds
+## and stress go back onto the heroes. One who falls is dead; one left at Death's Door is carried home Shattered.
+static func _rout(s: Dictionary) -> void:
+	if String(s.get("outcome", "")) == "":
+		for id in s.get("enemy_queue", []).duplicate():
+			Combat.resolve_enemy_action(s, id)
+	var alive := {}
+	for ch in s.get("heroes", []):
+		alive[int(ch.get("run_index", -1))] = ch
+	for i in r.heroes.size():
+		var h: Dictionary = r.heroes[i]
+		if h.get("dead", false):
+			continue
+		if not alive.has(i):
+			h.dead = true
+			say("%s fell as the company fled." % h.name)
+			continue
+		var ch: Dictionary = alive[i]
+		h.hp = max(1, int(ch.hp))
+		h.stress = int(ch.stress)
+		if ch.get("deaths_door", false):
+			h.routed = true
+			say("%s was carried out from Death's Door." % h.name)
 
 ## True while a descent of your own is saved and not finished: the company is still below, so the abbey keeps its
 ## hands off them (no changing the company, healing, re-arming or recruiting) until it is finished or given up.
@@ -1366,7 +1509,8 @@ static func end_run() -> int:
 		st["best_vows_clear"] = max(int(st.get("best_vows_clear", 0)), r.get("asc", []).size())
 		meta.stats = st
 	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
-	o = int(round(o * vow_mult("ostia")))
+	if r.outcome != "abandoned":
+		o = int(round(o * vow_mult("ostia")))   # no vow is honoured on a descent given up (2026-12-10)
 	if r.outcome == "abandoned":
 		o = int(round(o * float(Abbey.A.get("abandon", {}).get("ostia_mult", 0.5))))
 	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn

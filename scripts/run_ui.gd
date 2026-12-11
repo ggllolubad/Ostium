@@ -553,7 +553,7 @@ func show_hub() -> void:
 	var row := []
 	if underway:
 		_go("Continue the descent", Vector2(1010, 736), Vector2(480, 76), _continue_run)
-		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, and the descent pays only half its Ostia."])
+		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
 	else:
 		_go("Prepare the expedition", Vector2(1010, 736), Vector2(480, 76), show_prepare)
 	if road_open and not underway:
@@ -602,8 +602,7 @@ func _go_crypt() -> void:
 	Run.meta.crypt_offered = true
 	Run.meta_save()
 	crypt_offer_open = false
-	visible = false
-	main.start_crypt()
+	main.start_crypt()   # this screen stays up under the ink while the crypt's pictures load; the fight hides it
 
 func _skip_crypt() -> void:
 	Run.meta.crypt_offered = true
@@ -709,7 +708,7 @@ func show_prepare() -> void:
 			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
-		_lbl(sg if sg != "" else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus], Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
 			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 14, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -1250,32 +1249,59 @@ func _continue_run() -> void:
 ## Giving up a saved descent (Cole, 2026-12-08): asked once, with the cost spelt out, then the homecoming as a loss.
 func _abandon_ask() -> void:
 	var ab: Dictionary = Abbey.A.get("abandon", {})
+	# the saved descent is read to say what turning back costs: a rout if it stands in a fight, and what it has found
+	var loaded_here: bool = Run.r.is_empty()
+	if loaded_here and not Run.load_run():
+		_toast("The save could not be read.")
+		return
+	var rout := Run.in_fight()
+	var found: Array = [] if rout else Run.finds()
+	var keep := [0 if not found.is_empty() else -1]   # which find comes home (boxed, so the buttons below share it)
 	var dim := ColorRect.new()
 	dim.color = UiStyle.DIM
 	dim.size = Vector2(1600, 1000)
 	Stage.bleed(dim)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	screen.add_child(dim)
-	var p := _panel(Vector2(400, 300), Vector2(800, 380))
+	var p := _panel(Vector2(360, 250), Vector2(880, 500))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var parts: Array = [dim, p]
-	var t := _lbl("Abandon the descent?", Vector2(440, 330), Vector2(720, 50), 34, UiStyle.font_bl, UiStyle.RED_D)
+	var t := _lbl("Break and run?" if rout else "Abandon the descent?", Vector2(400, 280), Vector2(800, 50), 34, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	parts.append(t)
-	parts.append(_rich("[center]The company turns back and climbs home. The descent ends as a loss: nothing more is won below, every hero who went comes home with %d more stress, and the order pays only %d%% of the Ostia it would have paid. Those who fell stay fallen.[/center]" % [int(ab.get("stress", 20)), int(round(float(ab.get("ostia_mult", 0.5)) * 100))],
-		Vector2(450, 396), Vector2(700, 150), 19))
+	var pct := int(round(float(ab.get("ostia_mult", 0.5)) * 100))
+	var body := ""
+	if rout:
+		body = "The company is in a fight, and leaving it is a rout. The foes strike as it flees: every blow they are about to deal lands first. Any hero left at Death's Door comes home Shattered, and one who falls stays fallen. Every hero who lives comes home with %d more stress, and everything found below is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them." % [int(ab.get("rout_stress", 35)), pct]
+	else:
+		body = "The company turns back and climbs home. The descent ends as a loss: nothing more is won below, and every hero who went comes home with %d more stress. Of everything found below, one thing comes home and the rest is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them, and those who fell stay fallen." % [int(ab.get("stress", 20)), pct]
+	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 19))
 	var close := func():
 		for n in parts:
 			if is_instance_valid(n):
 				n.queue_free()
+	if not found.is_empty():
+		# one find comes home: the button names it, and each press moves on to the next
+		var kb := _btn("", Vector2(450, 580), Vector2(700, 48), func(): pass, null, "The one thing the company carries home. Press to choose another.")
+		var name_it := func():
+			kb.text = "Bring home: %s  (%d of %d)" % [String(found[keep[0]].name), keep[0] + 1, found.size()]
+		name_it.call()
+		kb.pressed.connect(func():
+			keep[0] = (keep[0] + 1) % found.size()
+			name_it.call())
+		parts.append(kb)
 	var turn := func():
 		close.call()
-		if Run.abandon():
+		if Run.abandon(keep[0]):
 			show_end()
 		else:
 			_toast("The save could not be read.")
-	parts.append(_btn("Turn back", Vector2(450, 580), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
-	parts.append(_btn("Keep the descent", Vector2(810, 580), Vector2(340, 60), close, null, "Leave it saved, to continue later."))
+	var keep_on := func():
+		close.call()
+		if loaded_here:
+			Run.r = {}   # the descent stays saved and unread, as it was before this sheet opened
+	parts.append(_btn("Break and run" if rout else "Turn back", Vector2(450, 660), Vector2(340, 60), turn, null, "End the descent now, with the cost above."))
+	parts.append(_btn("Keep the descent", Vector2(810, 660), Vector2(340, 60), keep_on, null, "Leave it saved, to continue later."))
 
 ## Where a saved descent picks up: the room being resolved, or the map.
 func resume_screen() -> void:
@@ -1381,6 +1407,7 @@ func show_map() -> void:
 	if Run.r.outcome != "":
 		show_end()
 		return
+	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
 	Tutor.offer.call_deferred("map")
 	var wk: String = String(Run.r.get("world", "drowned"))
 	Sfx.world(wk)
@@ -1570,7 +1597,7 @@ func show_map() -> void:
 	var how := "Choose the next room (ringed in red), ahead or back along a road to a room not yet entered. Each step costs food and advances the doom clock; light burns every %s. Scouting reveals %d more columns for %d light." % ["step" if int(Run.shape().get("light_every", 2)) == 1 else "second step", int(Run.shape().get("scout_reveal", 3)), Run.scout_cost()]
 	if _lock():
 		how = "Drag across the chart to draw a course in your ink; right-click to wipe your lines. %s the next room." % ("You choose" if main.coop.is_host else main.coop.slot_name(1) + " chooses")
-	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 17, UiStyle.font_it, Color("cdbf9e"))   # on the dark table, not the sheet
+	var hl := _lbl(how, Vector2(60, 930), Vector2(1480, 40), 18, UiStyle.font_it, Color("e9dcba"))   # on the dark table, not the sheet (brighter and a size up: it read faint)
 	hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hl.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.8))
 	hl.add_theme_constant_override("outline_size", 4)
@@ -1629,18 +1656,26 @@ func _fight(n: Dictionary) -> void:
 	n.room_name = Data.ENCOUNTERS[idx].name
 	if not n.has("tier"):
 		n.tier = Data.ENCOUNTERS[idx].tier
-	visible = false
+	var room := String(Data.ENCOUNTERS[idx].get("room", "nave"))
 	var saved := Run.saved_fight()
 	if not saved.is_empty() and int(saved.idx) == idx:
-		main.resume_run_fight(saved)
+		# the fight's pictures load in the background under ink, then the fight is built (main.enter_fight)
+		var foes0 := []
+		for u in saved.s.get("enemies", []):
+			foes0.append(u.key)
+		main.enter_fight(FightLoad.for_fight(room, foes0, saved.s.get("heroes", [])), func(): main.resume_run_fight(saved))
 		return
 	Run.save()
 	var setup := Run.combat_setup()
+	# the round the foes begin to grow bolder (Combat._enrage): later for the long fights, guardians and rulers
+	setup.enrage_from = Combat.enrage_from_for(String(n.get("tier", "")))
 	if n.get("tier", "") == "guardian":
 		setup.foe_hp = float(setup.foe_hp) * 1.1   # the guardian is an elite fight at 1.1x HP, and brings an ally too (Cole, 2026-12-02)
 	if n.get("final", false):
 		setup.foe_hp = float(setup.foe_hp) * 1.15   # a shape's end room (reliquary, gauntlet, cache, gate) is a cut above
-	main.start_run_fight(idx, setup, int(Run.r.seed) + Run.r.nodes_moved * 97, Run.lineup(n, idx))
+	var line: Array = Run.lineup(n, idx)
+	var fseed: int = int(Run.r.seed) + Run.r.nodes_moved * 97
+	main.enter_fight(FightLoad.for_fight(room, line, setup.heroes), func(): main.start_run_fight(idx, setup, fseed, line))
 
 func after_fight(s: Dictionary) -> void:
 	# the fight is over: drop it from the save first, so its spoils can never be taken twice
@@ -1717,7 +1752,10 @@ func show_event(n: Dictionary) -> void:
 	var y := 468.0
 	for o in e.options:
 		var ok := Run.option_ok(o)
-		_slip(String(o.label), Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
+		var label := String(o.label)
+		if Run.option_relic_lost(o):
+			label += ": the company can carry no more relics"
+		_slip(label, Vector2(STORY_X, y), STORY_W, func(): _resolve_option(n, o), ok)
 		y += 96.0
 
 func _resolve_option(n: Dictionary, o: Dictionary) -> void:
@@ -2158,7 +2196,7 @@ func show_shrine() -> void:
 		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
 	UiFlair.write_in(t, 0.9, 0.2)
 	_page_rule(Vector2(STORY_X, 410))
-	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic", "blood", true],
+	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic" if Run.relic_left() else "Offer blood: the company can carry no more relics", "blood", Run.relic_left()],
 		["Gaze into the font: every hero gains 18 stress; receive gear", "fear", true],
 		["Pray (%d gold): heal 10 and shed 10 stress" % Run.price(30), "prayer", Run.r.gold >= Run.price(30)]]
 	var y := 440.0
@@ -2438,7 +2476,7 @@ func show_waypoint() -> void:
 			_lbl("Injured: " + ", ".join(h.injuries.map(func(k): return Run.C.injuries[k].name)), Vector2(L + 440, y + 14), Vector2(200, 90), 16, UiStyle.font_it, UiStyle.RED_D)
 		var bx := SHEET_R - 16 - 2 * 320 - 12
 		who = _owner(h)
-		var dread: int = h.deck.count("dread")
+		var dread: int = Run.dread_count(h.deck)
 		var heal := _btn("Infirmary: full heal \u00b7 %d gold" % Run.price(20), Vector2(bx, y + 14), Vector2(320, 42), func(): _toast(Run.infirmary_heal(hh)); show_waypoint())
 		heal.disabled = int(h.hp) >= mhp or Run.r.gold < Run.price(20)
 		_preview_on(heal, hp_l, "%d \u2192 %d" % [int(h.hp), mhp], "%d / %d" % [int(h.hp), mhp])
@@ -2560,7 +2598,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		var c: Dictionary = Data.CARDS[cid]
 		var x := x0 + i * (cw + gap)
 		var rar := String(c.get("rarity", "C"))
-		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
+		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_card(cid, Vector2(x, 228), sc, func(): take.call(cid))
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)

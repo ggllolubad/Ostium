@@ -66,6 +66,75 @@ Paths (Cole, 2026-12-09): `data/paths.json` holds each path's rider (its text an
 
 The locked card pool (Cole, 2026-12-09): `data/card_unlocks.json` lists every card that starts locked, edited by hand like the rest of `data/` (its old generator, `tools/content/card_unlocks.py`, was removed). Each entry has the calling (`cls`), a `tier` (`early`, `progress` shown as Steady, or `hard`), and a task: `kind` `tally` (a lifetime count such as `status_bleed` or `pathruns_thornguard`), `fight` (the best count in one fight, kept as `fight_<key>`), `feat` (done once) or `progress` (levels, worlds, vows), with its `key`, `need` and player-facing `text`. A card not listed is open from the start; every starting-deck card stays open, and each path keeps one legendary open so the midpoint guardian always has one to offer (`check_data.py` checks both). The rules are in `scripts/unlocks.gd`. An older save is checked against the list once when it loads (save version 3) and what it has earned is shown at the end of its next descent; a co-op guest's own save earns from the same counts. The full design and its second pass: the "Ostium: the locked card pool" doc. Tests: `tests/unlocks_test.gd`.
 
+## Release gate
+
+`tools/run_tests.sh` runs `check_data.py` and the headless tests, and the playtest workflow runs it after the import and before any export: a failing test stops the build, so nothing untested is published (2026-12-10; before this every push published unchecked). Run it yourself before pushing to `living-ink`:
+
+```
+godot --headless --path . --import
+GODOT=/path/to/godot bash tools/run_tests.sh
+```
+
+A test fails the gate if it prints a FAIL line or a script error, prints no passing line, or exits with anything but 0. Add a new test's name to the list in the script.
+
+Static Callables must be cleared when their nodes leave the tree. `Tutor.providers` and `Run.meta_hook` were left pointing into the main scene, the engine freed them after their owners at shutdown, and the game aborted with heap corruption on every exit (found with valgrind, 2026-12-10; fixed in `main._exit_tree`). A new static that holds a Callable, a node or a lambda needs the same care. Left out on purpose: `sim_test` and `ui_play` (minutes long), `coop_test` (two processes), and `dec08_check`, which drives the mouse and so needs a display (`xvfb-run`).
+
+## Saves
+
+Saves are written through `SaveIO` (atomic write, read back before it replaces anything). A save that reads is also copied to `backups/` in the save folder under a dated name at each launch, and when a co-op gate opens; the newest 3 of each kind are kept. If `meta.json` will not read, it is set aside as `meta.json.unreadable`, the newest backup that reads takes its place and the yard tells the player (`Run.save_notice`). Test: `tests/save_backup_test.gd`.
+
+## Combat rules settled 2026-12-10
+
+Rulings from the 2026-12-09 review, each with a test:
+
+- **Tenacity** (`tenacity_test`): a unit that loses its turn to Stun or Freeze cannot be Stunned, Frozen or Delayed again until the end of its next round. One rule for heroes and foes.
+- **Delay** (`delay_test`): the Delayed action is owed. Next round the foe holds a place in the queue for it ahead of its own action (`Combat.queue_view` shows it to the interface). The Delayed foe gains Tenacity.
+- **Ruler phases** (`phase_enrage_test`): no single blow, Conjunction or tick passes a ruler's next HP threshold (`RULES.phase_cap`).
+- **Enrage** (`phase_enrage_test`): every foe gains 1 Might a round from round 10, or round 15 against a guardian or a ruler (`RULES.enrage*`; the fight's setup names the round, `Combat.enrage_from_for`). The crypt never enrages.
+- **Threat** (`review_fixes_test`): follows the worlds cleared, on every descent, not the descents won.
+- **Turning back** (`abandon_test`): `Run.abandon(keep)`; out of a fight it is a rout. Figures in `data/abbey.json` "abandon".
+- **Fight rolls**: `Combat._rand` is a 64-bit step with mixed output. Never take `% n` of a raw linear generator: its low bits cycle.
+
+## The hand row (2026-12-10)
+
+Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). The hand the pointer is on opens out, card beside card (`OPEN_SCALE` 0.7, down to 0.62 for a long hand before cards overlap); the other fans draw in and step aside just far enough to stay in view, so one sweep along the row opens each hand in turn. A card in the open hand lifts to full size on hover, as before. There is no list or panel: the cards are the menu (Cole: "your menu is the cards").
+
+- `main.gd`: `_layout_hands` (where each fan is centred), `_hand_pose` (one card's place), `_hand_rect` (a fan's strip of screen), `_hand_hover_tick` (which hand the pointer is on; a hand left behind draws in after 0.16 s), `_open_hand`.
+- A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
+- The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
+- A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- Hands are drawn in while the Ordo plays out.
+- `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
+
+## Settings, keys and controllers (2026-12-10)
+
+The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.
+
+- **Display.** Windowed or fullscreen as before, plus a window size for the windowed mode (`win_size`: `"max"` or `"1600x900"`; only sizes the screen has room for are offered), v-sync (`vsync`) and a frame limit (`fps_cap`). `SettingsPanel.apply_display()` applies all four at launch and on every change. None of this touches the stage: the layout is still the 1600 x 1000 stage fitted to whatever window there is (`scripts/stage.gd`), so a window size is only a window size. There is no render-resolution setting; fullscreen draws at the screen's own resolution.
+- **Game.** Fight pacing as before; `read_size` (`"large"`: the lifted card and every tooltip 1.25x, `UiStyle.read_scale()`); `reduced_motion` (`UiStyle.reduced_motion()`: no screen shake, no judder on a struck figure, no sway on cards in hand). A new effect that shakes or sways should ask `UiStyle.reduced_motion()` first.
+- **Controls: keys.** The shortcuts a player can change are listed in `scripts/keys.gd` (`Keys.ACTIONS`: id, name, starting key). Code asks `Keys.pressed(ev, "log")` and shows `Keys.name_of("log")`; never compare a key code for one of these. Giving a shortcut a key another one holds swaps the two. Esc, Enter, Ctrl/Cmd+Z, Alt+Enter and Cmd+Ctrl+F are fixed. A lesson names a key as `{key_glossary}` so it follows a change.
+- **Controls: controller.** `scripts/pad.gd` (autoload `Pad`) turns a controller into the pointer: left stick or D-pad moves it, A left click, X right click, B and Start Esc, Y the play key, LB/RB step from hand to hand (`main.pad_step_hand`), right stick scrolls. It does nothing until a controller is connected. Not tried on real hardware (the buttons were checked with synthetic events; the stick's movement needs a device).
+- Tests: `tests/settings_test.gd`.
+
+## Events (2026-12-10)
+
+68 events in `data/run.json`: 8 for the Drowned Kingdom, 4 for each other world, 4 that turn up anywhere. An event may have its own picture at `assets/art/events/<id>.webp` (or `.png`; the frame is 600 x 540); without one the page shows the room's far painting (`RunUI._event_art`). An option whose outcome includes a relic is shut when the company can carry no more (`Run.option_relic_lost`), instead of taking its price for nothing. An option with two effects on "one hero" names that hero with `highest` or `lowest`, never `random` twice, so both land on the same hero. Test: `tests/events_test.gd` takes every option of every event in a real descent.
+
+## Entering a fight (2026-12-10)
+
+A fight needs its room's three paintings and every figure's layers and shading maps (200 to 370 files). They used to be loaded one by one as the fight was built, and the screen stood frozen on the map meanwhile. Now:
+
+- `FightLoad.for_fight(room, foes, hero rows)` (`scripts/fight_load.gd`) lists every picture the fight will load, before anything is built. `tests/fight_load_test.gd` builds a fight and checks that every picture its figures hold was on the list; a new kind of picture a fight loads belongs in that list too.
+- `main.enter_fight(paths, build)` asks for them on loader threads, floods the screen with ink (`UiFlair.cover`), waits until they are in and the ink is whole, then calls `build`, whose `load()` calls are all answered from memory. The fight's own wipe drains the ink, after two frames spent under it (`UiFlair.wipe(..., settle)`), so the heavy first frames of a new fight are not seen either.
+- It is used from the map (`RunUI._fight`, new fights and fights resumed from the save) and for the crypt's fights.
+- On the map, `main.warm_company()` starts loading what every fight of the descent needs (the heroes' figures and their cards' art) and holds it until the descent ends.
+- In co-op and without a window (the headless tests) a fight is built at once, exactly as before: `FightLoad.background` is false without a window, and co-op is left alone so that every machine still begins a fight on the same message.
+- What is still done on the main thread, under the ink: building the figures, the hand and the Ordo. In the container (software rendering) that was 0.25 to 0.45 s of an original 1.1 to 1.9 s; the pictures were the rest.
+
+## Version
+
+`PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.
+
 ## Tests (headless)
 
 ```
@@ -73,7 +142,7 @@ godot --headless --path . --import
 godot --headless --path . --script res://tests/abbey_test.gd
 ```
 
-Also: `road_test`, `map_back_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`. `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
+Also: `road_test`, `map_back_test`, `phase1_test`, `flow_test`, `card_test`, `run_test`, `sim_test`, `ui_play`, and the rest of `tests/` (the release gate above runs most of them). `phase1_test` prints two engine errors on purpose: it feeds broken saves to the loader to check recovery.
 
 Store and README screenshots come from `tests/shot.gd` (`NOLESSONS=1` hides lesson boxes):
 

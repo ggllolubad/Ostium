@@ -215,13 +215,13 @@ static func ease(h: Dictionary) -> String:
 	return "Vinegar and smoke. %s breathes easier." % h.name
 
 static func lift_dread(h: Dictionary) -> String:
-	if not h.deck.has("dread"):
+	if Run.dread_count(h.deck) == 0:
 		return "%s carries no Dread." % h.name
 	if not _pay(int(A.infirmarium.dread.price)):
 		return "Not enough ostia."
-	h.deck.erase("dread")
+	var gone := Run.lift_dread(h.deck)   # an affliction as readily as Dread itself (2026-12-10)
 	save()
-	return "Wenna draws the Dread out of %s." % h.name
+	return "Wenna draws %s out of %s." % [String(Data.CARDS[gone].name), h.name]
 
 static func mend(h: Dictionary) -> String:
 	if can_descend(h):
@@ -692,6 +692,10 @@ static func return_home() -> Dictionary:
 		if rh.dead:
 			h.shattered = int(A.shattered_runs)
 			out.lines.append("%s comes home Shattered." % h.name)
+		elif rh.get("routed", false):
+			# carried out of a rout from Death's Door (2026-12-10): Shattered, for fewer descents than one who fell
+			h.shattered = max(int(h.get("shattered", 0)), int(A.get("abandon", {}).get("rout_shattered", 1)))
+			out.lines.append("%s comes home Shattered." % h.name)
 		else:
 			var debt := int(A.reasons.get(h.reason, {}).get("ostia", 0))
 			if debt > 0:
@@ -717,6 +721,8 @@ static func return_home() -> Dictionary:
 			out.lines.append("A veiled relic is brought to Sister Ide.")
 	m.carried = m.carried.filter(func(id): return m.relics.has(id))
 	var g := int(r.get("gold", 0)) / int(A.gold_rate)
+	if String(r.get("outcome", "")) == "abandoned":
+		g = int(g * float(A.get("abandon", {}).get("gold_mult", 0.5)))   # a descent given up: Fenn gives half
 	if g > 0:
 		out.ostia += g
 		out.lines.append("Fenn melts %d gold into %d ostia." % [int(r.gold), g])

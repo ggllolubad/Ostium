@@ -190,6 +190,8 @@ static func buff(layer: Node, pos: Vector2, col: Color) -> void:
 	burst(layer, pos, col, {"amount": 14, "gravity": Vector2(0, -150), "vmin": 10, "vmax": 70, "emit_r": 35.0, "explode": 0.5, "life": 0.7, "smax": 0.4})
 
 static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
+	if UiStyle.reduced_motion():   # Settings: the screen holds still
+		return
 	var base := node.position
 	var tw := node.create_tween()
 	var steps := int(dur / 0.03)

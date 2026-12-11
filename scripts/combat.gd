@@ -10,12 +10,20 @@ const SINGLE_TARGETS := ["front", "back", "rank2", "rank3", "random", "weakest",
 	"healthiest", "most_burn", "most_played", "acted_last", "first_actor"]
 ## Combat Rules v2 switches (2026-11-25). The balance sim flips these to compare variants; the game uses the defaults.
 static var RULES := {"vigour_per": 2, "vigour_flat": 0, "draw": 4, "hand_cap": 10, "hex": true, "az_v2": true, "drown_cap": 20,
-	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3}
+	"virtues": true, "afflictions": true, "traits": true, "armor_k": 3,
+	"phase_cap": true, "enrage": true, "enrage_might": 1, "enrage_from": 10, "enrage_from_ruler": 15}
 const VIRTUES := ["steadfast", "stalwart", "vigilant", "rallying", "unbowed"]
 ## Momentum (playtest 2026-12-01): physical play builds it over several rounds for one big finisher. It loses only
 ## MOMENTUM_FADE a round (it used to halve) and never passes MOMENTUM_CAP.
 const MOMENTUM_CAP := 12
 const MOMENTUM_FADE := 1
+## Tenacity (Cole, 2026-12-10): a unit that loses its turn to Stun or Freeze cannot be Stunned, Frozen or Delayed again
+## until the end of its next round, so no unit loses two rounds running. The same rule holds for heroes and foes.
+## A foe gains it as it loses its action (in the foes' phase) and one comes off at each round's end, so it still
+## holds through the heroes' next turn. A hero gains it as it starts the round it loses, so it holds through that
+## round's foes' phase, which is when the next Stun or Freeze would land.
+const TENACITY_FOE := 2
+const TENACITY_HERO := 1
 const MAX_REACTION_POWER := 12
 
 # ------------------------------------------------------------------ construction
@@ -138,9 +146,16 @@ static func _apply_start_setup(s: Dictionary, setup: Dictionary) -> void:
 		s.events = []
 
 # ------------------------------------------------------------------ helpers
+## The fight's random numbers: a 64-bit step, then mixed so that every bit of the result moves (as Run.rnd does).
+## Until 2026-12-10 this was a 31-bit linear step returned whole and used as `_rand(s) % n`: its low bits ran in
+## short cycles, so a 50% roll alternated 0, 1, 0, 1, `% 4` went 2, 3, 0, 1 and every shuffle leaned on them.
 static func _rand(s: Dictionary) -> int:
-	s.rng = int((s.rng * 1103515245 + 12345) % 2147483648)
-	return s.rng
+	s.rng = (int(s.rng) * 0x5851F42D4C957F2D + 0x14057B7EF767814F) & 0x7FFFFFFFFFFFFFFF
+	var z: int = s.rng
+	z = (z ^ (z >> 30)) * 0x3C79AC492BA7B653
+	z = (z ^ (z >> 27)) * 0x1C69B3F74AC4AE35
+	z = z ^ (z >> 31)
+	return z & 0x7fffffff
 
 static func _shuffle(s: Dictionary, arr: Array) -> void:
 	for i in range(arr.size() - 1, 0, -1):
@@ -222,6 +237,8 @@ static func start_round(s: Dictionary) -> void:
 		else:
 			u.block = 0
 	for h in s.heroes:
+		if int(h.st.stun) > 0 or int(h.st.freeze) > 0:
+			h.st.tenacity = max(int(h.st.tenacity), TENACITY_HERO)   # this round is lost: the next one cannot be
 		h.kit_used = {}
 		h.played = 0
 		h.flask_round = false
@@ -257,6 +274,7 @@ static func start_round(s: Dictionary) -> void:
 	if RULES.traits:
 		for e in s.enemies.duplicate():
 			_trait(s, e, "round_start", [e])
+	_enrage(s)
 	Paths.round_start(s, prime_kept)
 	_rite_fire(s, "round_start", {})
 	_log(s, "— Round %d —" % s.round)
@@ -268,11 +286,43 @@ static func start_round(s: Dictionary) -> void:
 				_exec(s, h, {"name": "relic", "cat": "physical", "fx": [fx]}, [h], {"x": 0, "half": false, "prime": 0}, false)
 		s.events = [] if s.get("sim", false) else s.events
 
+## The round from which the foes grow bolder: later against a ruler or a midpoint guardian, whose fights run longer
+## (the run layer names it in setup.enrage_from; other fights go by the tiers on the field). 0: never.
+static func enrage_round(s: Dictionary) -> int:
+	if not RULES.get("enrage", true) or s.get("no_enrage", false):
+		return 0
+	var setup: Dictionary = s.get("setup", {})
+	if setup.has("enrage_from"):
+		return int(setup.enrage_from)
+	for k in s.get("met", []):
+		if String(Data.ENEMIES.get(k, {}).get("tier", "foe")) == "boss":
+			return int(RULES.enrage_from_ruler)
+	return int(RULES.enrage_from)
+
+## The enrage round for a fight of this tier (foe, elite, guardian, boss), for whoever builds the fight's setup.
+static func enrage_from_for(tier: String) -> int:
+	return int(RULES.enrage_from_ruler) if tier in ["guardian", "boss"] else int(RULES.enrage_from)
+
+## Soft enrage (Cole, 2026-12-10): no fight had anything forcing it to end, and stalemates past 40 rounds happened
+## (a lone hero who could neither die nor kill). From enrage_round() on, every foe gains Might at each round's start.
+static func _enrage(s: Dictionary) -> void:
+	var from := enrage_round(s)
+	if from <= 0 or int(s.round) < from or s.enemies.is_empty():
+		return
+	var n := int(RULES.get("enrage_might", 1))
+	for e in s.enemies:
+		if not e.dead:
+			e.st.might += n
+	_ev(s, {"t": "status", "unit": s.enemies[0].id, "text": "The foes grow bolder", "sfx": "phase"})
+	_log(s, "The fight has gone on too long: every foe gains %d Might." % n)
+
 static func _draw(s: Dictionary, h: Dictionary, n: int) -> void:
 	var drawn := 0
 	var guard := 0
 	while drawn < n and guard < 40:
 		guard += 1
+		if h.hand.size() >= int(RULES.hand_cap):
+			return   # a full hand draws no more (the cap used to hold for Retain only, 2026-12-10)
 		if h.draw.is_empty():
 			if h.discard.is_empty():
 				return
@@ -305,46 +355,24 @@ static func choose_intents(s: Dictionary) -> void:
 	for i in s.enemies.size():
 		var e: Dictionary = s.enemies[i]
 		if e.postponed:
+			# the Delayed action is owed (Cole, 2026-12-10): it comes this round, before the action the foe now chooses,
+			# so Delay buys a round and never takes an action away (it used to replace this round's action)
 			e.postponed = false
-			q.append(e.id)
-			continue
+			var ow: Array = e.get("owed", [])
+			ow.append({"intent": e.intent, "target": e.intent_target, "lock": e.get("intent_lock", false), "weak": e.get("delay_weak", false)})
+			e.delay_weak = false
+			e.owed = ow
+		for k in e.get("owed", []).size():
+			q.append(e.id)   # one place in the queue for each owed action, ahead of the foe's own
 		if Data.ENEMIES[e.key].has("ai"):
-			e.postponed_last = false
 			e.intent = EnemyAI.pick(s, e, i)
 			e.last_intent = e.intent
 			e.intent_target = _intent_target(s, e, Data.ENEMIES[e.key].intents[e.intent])
 			q.append(e.id)
 			continue
-		var pick := "grasp"
-		match e.personality:
-			"mindless":
-				var cyc := ["grasp", "hook", "gurgle"]
-				pick = cyc[(s.round + i) % 3]
-				for h in s.heroes:
-					if h.deaths_door:
-						pick = "grasp"
-			"protector":
-				var wounded := false
-				for o in s.enemies:
-					if o != e and float(o.hp) / o.max_hp < 0.5:
-						wounded = true
-				if wounded and e.last_intent != "bulwark":
-					pick = "bulwark"
-				elif s.round % 3 == 0:
-					pick = "sweep"
-				else:
-					pick = "trident"
-			"cunning":
-				var hurt := false
-				for o in s.enemies:
-					if float(o.hp) / o.max_hp <= 0.75:
-						hurt = true
-				if hurt and e.last_intent != "mend":
-					pick = "mend"
-				elif s.round % 2 == 1:
-					pick = "song"
-				else:
-					pick = "lure"
+		# every foe has an "ai" list (the three hard-coded personalities that once chose moves here are gone, 2026-12-10);
+		# one without it falls back on its first move
+		var pick: String = Data.ENEMIES[e.key].intents.keys()[0]
 		e.intent = pick
 		e.last_intent = pick
 		e.intent_target = _intent_target(s, e, Data.ENEMIES[e.key].intents[pick])
@@ -613,7 +641,11 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 			for k in range(n0, c.events.size()):
 				var ev: Dictionary = c.events[k]
 				if ev.get("t", "") == "act" and ev.get("unit", -1) == id:
-					victims[id] = ev.get("targets", [])
+					var vs: Array = victims.get(id, [])
+					for tid in ev.get("targets", []):
+						if not vs.has(tid):
+							vs.append(tid)   # a foe paying an owed action acts twice: both its marks
+					victims[id] = vs
 					break
 	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims}
 
@@ -659,8 +691,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	if reason != "":
 		_ev(s, {"t": "fizzle", "unit": a.hero, "text": "%s fizzles: %s" % [c.name, reason]})
 		_log(s, "%s's %s fizzles (%s)." % [h.get("name", "?"), c.name, reason])
-		s.prime = 0
-		return reason
+		return reason   # the Prime waiting for it stays for the next action (it used to be wiped, 2026-12-10)
 	_ev(s, {"t": "act", "unit": h.id, "target": a.get("target", -1), "text": c.name, "card": a.card})
 	_log(s, "%s uses %s." % [h.name, c.name])
 	if not a.get("echo", false):
@@ -836,7 +867,49 @@ static func _targets_for(s: Dictionary, h: Dictionary, c: Dictionary, a: Diction
 				return []
 			return [t]
 
+## One place in the foes' queue. A foe that was Delayed last round holds a place for each action it owes, ahead of
+## its own: the owed action is taken under the intent and target it had when it was Delayed, then the foe's own.
 static func resolve_enemy_action(s: Dictionary, id: int) -> void:
+	var e := find(s, id)
+	if e.is_empty() or e.dead or e.get("postponed", false) or e.get("owed", []).is_empty():
+		_enemy_act(s, id)
+		return
+	var o: Dictionary = e.owed.pop_front()
+	var own := [e.intent, e.intent_target, e.get("intent_lock", false)]
+	e.intent = String(o.intent)
+	e.intent_target = int(o.target)
+	e.intent_lock = bool(o.lock)
+	e.owed_weak = bool(o.get("weak", false))   # Stopped Clock: this owed action's hits deal less (see _attack)
+	_enemy_act(s, id)
+	e.owed_weak = false
+	e.intent = own[0]
+	e.intent_target = own[1]
+	e.intent_lock = own[2]
+
+## The unit as the foes' queue shows it at place `i`: the foe itself, or, for a place that holds an owed action, a
+## copy carrying that action's intent and target (for intent_of, victim_of and the interface; never to be changed).
+static func queue_view(s: Dictionary, i: int) -> Dictionary:
+	var q: Array = s.get("enemy_queue", [])
+	if i < 0 or i >= q.size():
+		return {}
+	var e := find(s, q[i])
+	if e.is_empty() or e.get("postponed", false):
+		return e
+	var k := 0   # which of this foe's places this is
+	for j in i:
+		if q[j] == q[i]:
+			k += 1
+	var ow: Array = e.get("owed", [])
+	if k >= ow.size():
+		return e
+	var v: Dictionary = e.duplicate()
+	v.intent = String(ow[k].intent)
+	v.intent_target = int(ow[k].target)
+	v.intent_lock = bool(ow[k].lock)
+	v.owed_place = true
+	return v
+
+static func _enemy_act(s: Dictionary, id: int) -> void:
 	_foes_turn_start(s)
 	var e := find(s, id)
 	if e.is_empty() or e.dead or s.outcome != "":
@@ -852,7 +925,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		return
 	if e.st.stun > 0:
 		e.st.stun = 0
-		e.st.tenacity = 1
+		e.st.tenacity = TENACITY_FOE
 		_ev(s, {"t": "status", "unit": e.id, "text": "Stunned", "sfx": "stun"})
 		_log(s, "%s is stunned and loses its action." % e.name)
 		if RULES.traits:
@@ -860,7 +933,7 @@ static func resolve_enemy_action(s: Dictionary, id: int) -> void:
 		return
 	if e.st.freeze > 0:
 		e.st.freeze = 0
-		e.st.tenacity = 1
+		e.st.tenacity = TENACITY_FOE
 		_ev(s, {"t": "status", "unit": e.id, "text": "Frozen", "sfx": "frozen"})
 		_log(s, "%s is frozen solid and loses its action." % e.name)
 		if RULES.traits:
@@ -1832,6 +1905,12 @@ static func _take_prime(s: Dictionary, ctx: Dictionary, half: bool) -> int:
 	s.primes_consumed = s.get("primes_consumed", 0) + 1
 	return int(ceil(p / 2.0)) if half else p
 
+## Delay (Cole, 2026-12-10): the foe's action is put off to the next round and is owed: it comes then, ahead of that
+## round's own action (choose_intents), so a Delay buys time and never takes an action away. The Delayed foe gains
+## Tenacity, so it cannot be Delayed, Stunned or Frozen in the round it pays; no one is exempt from that. The
+## Chronomancer's Stopped Clock weakens what its Delay puts off: that owed action deals STOPPED_CLOCK less.
+const STOPPED_CLOCK := 0.25
+
 static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	if t.side != "enemy" or t.dead:
 		return
@@ -1842,19 +1921,12 @@ static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 	t.delayed_round = s.round
 	tally(s, "delay")   # starting-deck task (only heroes Delay foes)
 	Paths.delayed(s, actor, t)
-	var q: Array = s.enemy_queue
-	if q.has(t.id):
-		if t.get("postponed_last", false) and not Paths.delay_repeats(actor):
-			q.erase(t.id)
-			q.append(t.id)
-			_ev(s, {"t": "status", "unit": t.id, "text": "Will not wait again"})
-			_log(s, "%s already waited a round; it acts last instead." % t.name)
-		else:
-			# Gate 3 review: a Delayed foe's action waits until next round, where it acts first (never twice in a row)
-			t.postponed = true
-			t.postponed_last = true
-			_ev(s, {"t": "status", "unit": t.id, "text": "Postponed"})
-			_log(s, "%s's action is postponed to next round." % t.name)
+	if s.enemy_queue.has(t.id):
+		t.postponed = true
+		t.delay_weak = Paths.delay_weakens(actor)
+		t.st.tenacity = max(int(t.st.tenacity), TENACITY_FOE)
+		_ev(s, {"t": "status", "unit": t.id, "text": "Delayed"})
+		_log(s, "%s's action is put off to next round, when it comes on top of that round's own." % t.name)
 
 static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, physical: bool, opts: Dictionary) -> int:
 	if t.is_empty() or t.dead:
@@ -1870,6 +1942,8 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		src.st.empower = 0
 	if src.get("side", "") == "enemy" and float(s.get("foe_dmg", 1.0)) != 1.0:
 		d = int(round(d * float(s.foe_dmg)))   # Threat (Rules v2): foes hit harder with every descent cleared
+	if src.get("owed_weak", false):
+		d = int(floor(d * (1.0 - STOPPED_CLOCK)))   # an action the Chronomancer's Stopped Clock put off
 	if RULES.hex:
 		d -= min(int(src.st.get("hex", 0) / 2), int(d / 2))   # Hex: 1 less per 2 stacks, never more than half the blow
 	d = max(0, d)
@@ -1955,6 +2029,7 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 		t.plate = int(t.get("plate", 0)) - soaked
 		d -= soaked
 		blocked += soaked
+	d = min(d, _phase_room(t))   # a ruler's phase holds: no one blow passes its next threshold
 	_ev(s, {"t": "dmg", "unit": t.id, "n": d, "blocked": blocked, "plate": soaked, "magic": opts.get("magic", false) or opts.get("pure", false)})
 	if d > 0:
 		_log(s, "%s takes %d%s." % [t.name, d, (" (%d blocked)" % blocked) if blocked > 0 else ""])
@@ -2007,13 +2082,25 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			_log(s, "%s is at Death's Door!" % u.name)
 			Paths.at_deaths_door(s, u)
 	else:
-		u.hp -= d
+		u.hp -= min(d, _phase_room(u))
 		_check_phase(s, u)
 		if u.hp <= 0:
 			u.hp = 0
 			_kill(s, u)
 
-## Bosses change their rules at HP thresholds. Damage carries through a threshold; executes stop at it.
+## Bosses change their rules at HP thresholds. Nothing passes a threshold in one go (Cole, 2026-12-10): a blow, a
+## Conjunction or a tick that would carry a ruler past its next threshold stops there, the rest is lost, and the
+## phase begins. Before this only executes stopped at a threshold, and one large hit could kill a ruler with every
+## phase left unseen. Each hit of a many-hit card is its own blow, so the next one goes on from the threshold.
+## RULES.phase_cap turns it off for the simulators.
+static func _phase_room(u: Dictionary) -> int:
+	if not RULES.get("phase_cap", true) or u.get("side", "") != "enemy":
+		return 1 << 30
+	var floor_hp := _next_threshold_hp(u)
+	if floor_hp <= 0 or int(u.hp) <= floor_hp:
+		return 1 << 30
+	return int(u.hp) - floor_hp
+
 static func _check_phase(s: Dictionary, u: Dictionary) -> void:
 	var phases: Array = Data.ENEMIES[u.key].get("phases", [])
 	while u.phase < phases.size() and u.hp > 0 and float(u.hp) / u.max_hp * 100.0 <= float(phases[u.phase].at):
@@ -2112,15 +2199,17 @@ static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
 static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: String, n: int, quiet: bool) -> void:
 	if t.dead:
 		return
+	# a Stun that Tenacity turns away must leave no trace: marking it fresh (below) would keep the hero's old Stun
+	# through the round's end and cost them a second round
+	if name == "stun" and (t.st.tenacity > 0 or t.get("flags", []).has("unstunnable")):
+		_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
+		return
 	if s.get("enemy_phase", false):
 		if not t.has("fresh_st"):
 			t.fresh_st = {}
 		t.fresh_st[name] = true
 	match name:
 		"stun":
-			if t.st.tenacity > 0 or t.get("flags", []).has("unstunnable"):
-				_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
-				return
 			t.st.stun = 1
 		"taunt":
 			t.st.taunt = 1
@@ -2172,12 +2261,6 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if t.get("key", "") == "vessel":
 		_hold(s, t, e, n)   # the body rule: courses settle on the Vessel's skin and wait
 		return
-	# the Vessel's Tithe (Cole, 2026-12-02): a course another hero lays on a foe also settles 1 stack on the Vessel,
-	# so he fills from the company's own play (usage study: rounds starting empty-handed 64% -> 31%)
-	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
-		for hv in s.heroes:
-			if hv.get("key", "") == "vessel" and not hv.dead:
-				_hold(s, hv, e, 1)
 	if src.side == "hero" and src.st.focus > 0 and int(s.get("rite_depth", 0)) == 0:
 		n += src.st.focus   # a rite firing does not spend the hero's Focus
 		src.st.focus = 0
@@ -2200,6 +2283,13 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 		_ev(s, {"t": "status", "unit": t.id, "text": "Ward absorbs %d" % w, "sfx": "ward.negate"})
 		if n <= 0:
 			return
+	# the Vessel's Tithe (Cole, 2026-12-02): a course another hero lays on a foe also settles 1 stack on the Vessel,
+	# so he fills from the company's own play (usage study: rounds starting empty-handed 64% -> 31%). It is paid on
+	# what lands (2026-12-10): a course the foe is immune to, resists away or Wards off gives him nothing
+	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
+		for hv in s.heroes:
+			if hv.get("key", "") == "vessel" and not hv.dead:
+				_hold(s, hv, e, 1)
 	if src.get("side", "") == "hero" and t.side == "enemy":
 		tally(s, "apply_" + e, n)
 		tally(s, "apply_any", n)
@@ -2581,7 +2671,7 @@ static func end_round(s: Dictionary) -> void:
 			u.st.vulnerable = max(0, u.st.vulnerable - 1)
 		if not fs.has("taunt"):
 			u.st.taunt = 0
-		u.st.tenacity = 0
+		u.st.tenacity = max(0, int(u.st.tenacity) - 1)   # lasts through the unit's next round (see TENACITY_FOE)
 		u.st.twice = 0   # Laid Open lasts the round it was laid
 		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):
@@ -2651,8 +2741,9 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 		if RULES.afflictions and Data.CARDS.has("aff_" + str(s.get("world", ""))):
 			aff = "aff_" + str(s.world)
 		h.discard.append(aff)
-		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: Dread", "sfx": "affliction"})
-		_log(s, "%s's resolve is tested... Dread takes hold (a Dread curse joins the deck)." % h.name)
+		var aff_name := String(Data.CARDS.get(aff, {}).get("name", "Dread"))
+		_ev(s, {"t": "status", "unit": h.id, "text": "AFFLICTION: " + aff_name, "sfx": "affliction"})
+		_log(s, "%s's resolve is tested... %s takes hold (it joins the deck)." % [h.name, aff_name])
 
 ## Most resolve a hero can earn in one fight, so a long fight cannot be stalled out to farm it.
 const RESOLVE_PER_FIGHT := 30

@@ -220,22 +220,22 @@ func _build_static() -> void:
 	title_l = UiStyle.label("Of the Drowned Kingdom", 18, UiStyle.font_sc)
 	title_l.position = Vector2(20, 6)
 	add_child(title_l)
-	round_l = UiStyle.label("", 15, UiStyle.font_it, UiStyle.BROWN)
+	round_l = UiStyle.label("", 16, UiStyle.font_it, Color("d8c9a4"))   # brown on the dark room read faint (2026-12-10)
 	round_l.position = Vector2(620, 8)
 	add_child(round_l)
 	var set_btn := _button("Settings", Vector2(1052, 4), Vector2(104, 28))
 	set_btn.add_theme_font_size_override("font_size", 15)
 	set_btn.tooltip_text = "Volume, display and combat pacing, without leaving the fight (Esc)."
 	set_btn.pressed.connect(_open_settings)
-	var path_btn := _button("Paths (P)", Vector2(942, 4), Vector2(100, 28))
+	var path_btn := _button("Paths (%s)" % Keys.name_of("paths"), Vector2(942, 4), Vector2(100, 28))
 	path_btn.add_theme_font_size_override("font_size", 15)
 	path_btn.tooltip_text = "Each path's rider and mastery, and the hybrids your company has found."
 	path_btn.pressed.connect(_toggle_paths)
-	var conj_btn := _button("Conjunctions (G)", Vector2(1166, 4), Vector2(154, 28))
+	var conj_btn := _button("Conjunctions (%s)" % Keys.name_of("glossary"), Vector2(1166, 4), Vector2(154, 28))
 	conj_btn.add_theme_font_size_override("font_size", 15)
 	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
 	conj_btn.pressed.connect(_toggle_glossary)
-	var log_btn := _button("Chronicle (L)", Vector2(1330, 4), Vector2(130, 28))
+	var log_btn := _button("Chronicle (%s)" % Keys.name_of("log"), Vector2(1330, 4), Vector2(130, 28))
 	log_btn.add_theme_font_size_override("font_size", 15)
 	log_btn.pressed.connect(_toggle_log)
 	leave_btn = _button("Leave", Vector2(1470, 4), Vector2(110, 28))
@@ -488,6 +488,13 @@ func _ensure_run_ui() -> void:
 		add_child(run_ui)
 		move_child(hub, get_child_count() - 1)
 
+## Static Callables must not outlive the nodes they point at (2026-12-10). Tutor.providers holds callbacks into this
+## scene's screens and Run.meta_hook one into Coop; left in place, the engine frees them after their owners as it shuts
+## down, and the game aborted with heap corruption on every exit ("double free or corruption", exit code 134).
+func _exit_tree() -> void:
+	Tutor.providers = {}
+	Run.meta_hook = Callable()
+
 ## The Leave button. Never mid-round: the round in play must finish first.
 func _leave() -> void:
 	if resolving:
@@ -524,6 +531,9 @@ func _show_menu() -> void:
 func open_church() -> void:
 	Telemetry.where("church")
 	_ensure_run_ui()
+	if Run.r.is_empty():   # no descent under way: nothing needs holding in memory for the next fight
+		company_paths = []
+		FightLoad.keep([])
 	hub.visible = false
 	run_ui.visible = true
 	coop.set_place("the church")
@@ -726,7 +736,63 @@ func start_crypt() -> void:
 	party = ["bulwark", "duelist", "elementalist"]
 	_start_crypt_fight()
 
+## Entering a fight without freezing the screen (2026-12-10). The fight's pictures (`paths`, from FightLoad) load on
+## background threads while ink floods the screen, which keeps drawing; once they are in and the ink is whole, `build`
+## builds the fight under it, and the fight's own wipe drains the ink off. Before this the pictures were loaded one by
+## one as the fight was built and the screen stood frozen on the map for a second or two.
+## In co-op and without a window (tests) the fight is built at once, as before: nothing about its timing changes there.
+var entering_fight := false
+var entered_under_ink := false   # the last fight entered this way was built with the ink whole (tests read this)
+var _fight_stop: Control = null
+func enter_fight(paths: Array, build: Callable) -> void:
+	if entering_fight:
+		return
+	if not FightLoad.background or coop_on() or (coop != null and coop.in_run):
+		build.call()
+		return
+	entering_fight = true
+	# nothing can be clicked while the ink comes in
+	_fight_stop = Control.new()
+	_fight_stop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fight_stop.size = Vector2(1600, 1000)
+	_fight_stop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_fight_stop.z_index = 200
+	add_child(_fight_stop)
+	Stage.bleed(_fight_stop)
+	FightLoad.want(paths)
+	UiFlair.cover(get_tree(), 0.28)
+	var t0 := Time.get_ticks_msec()
+	# wait for the pictures and the ink; a picture that will not come in 8 seconds is left for the fight to load itself
+	while (not FightLoad.ready(paths) or not UiFlair.covered()) and Time.get_ticks_msec() - t0 < 8000:
+		await get_tree().process_frame
+	if is_instance_valid(_fight_stop):
+		_fight_stop.queue_free()
+	_fight_stop = null
+	entering_fight = false
+	entered_under_ink = UiFlair.covered()
+	build.call()
+	FightLoad.keep(company_paths)
+
+## The pictures every fight of this descent needs (the heroes and their decks' art), warmed while the map is up and
+## held until the descent ends.
+var company_paths: Array = []
+func warm_company() -> void:
+	if not FightLoad.background or Run.r.is_empty():
+		return
+	company_paths = FightLoad.for_fight("", [], Run.combat_setup().heroes)
+	FightLoad.want(company_paths)
+
 func _start_crypt_fight() -> void:
+	var f0: Dictionary = Data.CRYPT.fights[crypt_pos]
+	var foes := []
+	for o in f0.enemies:
+		foes.append(o.key)
+	var rows := []
+	for k in party:
+		rows.append({"key": k, "deck": (carry[k].deck if carry.has(k) else Data.HEROES[k].get("deck", []))})
+	enter_fight(FightLoad.for_fight(String(f0.get("room", "nave")), foes, rows), _build_crypt_fight)
+
+func _build_crypt_fight() -> void:
 	_clear_overlay()
 	var f: Dictionary = Data.CRYPT.fights[crypt_pos]
 	encounter_idx = -1
@@ -735,6 +801,7 @@ func _start_crypt_fight() -> void:
 	for o in f.enemies:
 		keys.append(o.key)
 	s = Combat.new_state(party, keys, 4000 + crypt_pos * 17 + attempt * 131)
+	s.no_enrage = true   # the crypt teaches: a slow learner is never punished for taking their time
 	s.foe_dmg = float(Data.CRYPT.get("dmg", 0.6))
 	for i in s.enemies.size():
 		var o: Dictionary = f.enemies[i]
@@ -841,7 +908,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
 	if crypt:
 		title_l.text = "Beneath the Church · " + String(e.name)
-	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()])
+	UiFlair.wipe(get_tree(), "fight:%s:%d" % [e.name, Time.get_ticks_msec()], 0.6, 2 if FightLoad.background else 0)
 	_last_np = 0
 	_set_room(e.get("room", "nave"))
 	var wk: String = e.get("world", "drowned")
@@ -1143,16 +1210,20 @@ func _rebuild_timeline() -> void:
 		e.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		timeline_plan.add_child(e)
 	for i in s.enemy_queue.size():
-		var en := Combat.find(s, s.enemy_queue[i])
+		var en := Combat.queue_view(s, i)   # the foe, or its owed (Delayed) action for a place that holds one
 		if en.is_empty():
 			continue
 		var it := Combat.intent_of(en)
 		var fo := foe_outcome(en.id)
 		var sub: String
-		if fo.lost != "":
+		if fo.lost == "Waits":
+			sub = "Delayed · comes next round"   # owed, not lost (2026-12-10)
+		elif fo.lost != "":
 			sub = "%s · loses its turn" % fo.lost
 		else:
 			sub = intent_tail(en).trim_prefix("· ")
+			if en.get("owed_place", false):
+				sub = (sub + " · " if sub != "" else "") + "owed"
 			if fo.note != "":
 				sub = (sub + " · " if sub != "" else "") + fo.note
 		var kind_col := {"attack": UiStyle.RED, "heal": UiStyle.GREEN, "debuff": UiStyle.VIOLET, "defend": UiStyle.BLUE}
@@ -1163,7 +1234,9 @@ func _rebuild_timeline() -> void:
 			slot.tooltip_text += "\nWith this Ordo: " + fo.note
 		if fo.lost != "":
 			slot.modulate = Color(0.62, 0.66, 0.74, 0.8)   # the ice greys it out: this blow will not come
-			slot.tooltip_text += "\n%s: it loses this turn." % fo.lost
+			slot.tooltip_text += "\nDelayed: this comes next round, on top of that round's own action." if fo.lost == "Waits" else "\n%s: it loses this turn." % fo.lost
+		if en.get("owed_place", false):
+			slot.tooltip_text += "\nDelayed last round: it comes now, ahead of this round's own action."
 		if String(it.get("target", "")) in Combat.RANK_TARGETS and not en.get("intent_lock", false):
 			slot.tooltip_text += "\nHits whoever stands in that rank."
 		timeline_enemy.add_child(slot)
@@ -1179,10 +1252,31 @@ func set_active(hid: int) -> void:
 	refresh_all()
 
 ## The bottom of the screen (Cole, 2026-11-25): one headshot per hero in a row, each hero's drawn cards fanned above
-## their head, kit skill and Swap beside it. Sweeping the mouse along the row passes every playable card; hovering lifts
-## a card to full size. A queued card leaves its fan for the Ordo.
-const FAN_SCALE := 0.62
+## their head, kit skill and Swap beside it. A queued card leaves its fan for the Ordo.
+## Hands open on hover (Cole, 2026-12-10): every hand rests as a small tight fan; the hand the mouse is on opens out,
+## card beside card, and its neighbours draw in and step aside just far enough to stay in view, so one sweep of the
+## mouse along the row opens each hand in turn. Hovering a card in the open hand lifts it to full size. No list and no
+## panel: the cards are the menu.
+const REST_SCALE := 0.5
+const OPEN_SCALE := 0.7     # an open hand; a long hand opens smaller, down to OPEN_SCALE_MIN, before its cards overlap
+const OPEN_SCALE_MIN := 0.62
+const REST_W := 172.0       # how wide a resting fan may be
+const HAND_X0 := 20.0
+const HAND_X1 := 1164.0     # the vigour dial stands to the right of the row
 const ROW_Y := 924.0
+var hand_open := -1         # hero id whose hand is open
+var hand_pointer := Vector2(-9, -9)   # tests: where the pointer is taken to be (x below -1: the real mouse)
+var _hand_cards := {}       # hero id -> its fan cards, left to right
+var _hand_cx := {}          # hero id -> centre of its column, under its headshot
+var _hand_colw := 386.0
+var _hand_n := {}           # hero id -> cards in its fan
+var _hand_c := {}           # hero id -> where its fan is centred now
+var _hand_open_sp := 0.0    # the open hand's spacing and scale
+var _hand_open_sc := OPEN_SCALE
+var _hand_anchor := -1.0    # the pointer's x when the hand opened: the open hand stays under it
+var _hand_away := 0.0
+var _hand_lesson := -1      # a lesson is pointing at a card in this hero's hand: it is held open
+var _hand_lesson_frame := -10
 var _hand_seen := {}   # hero id -> the hand as last drawn, so newly drawn cards can be dealt in
 var _hand_round := {}  # hero id -> the round its hand was last shown in
 func _rebuild_hand() -> void:
@@ -1195,10 +1289,26 @@ func _rebuild_hand() -> void:
 	var x0 := 20.0
 	var x1 := 1180.0
 	var colw := (x1 - x0) / n_h
+	_hand_cards = {}
+	_hand_cx = {}
+	_hand_n = {}
+	_hand_colw = colw
+	if Combat.find(s, hand_open).is_empty():
+		hand_open = -1
+	for hi in n_h:
+		var hh: Dictionary = s.heroes[hi]
+		_hand_cx[hh.id] = x0 + colw * (n_h - 1 - hi + 0.5)
+		var left: int = hh.hand.size()
+		for a in plan:
+			if a.hero == hh.id and a.source == "hand":
+				left -= 1
+		_hand_n[hh.id] = max(0, left)
+	_layout_hands()
 	for hi in n_h:
 		var h: Dictionary = s.heroes[hi]
 		# hands sit under their heroes: rank I stands rightmost on the board, so its hand is rightmost too
 		var cx := x0 + colw * (n_h - 1 - hi + 0.5)
+		_hand_cards[h.id] = []
 		_headshot(h, hi, Vector2(cx - 112, ROW_Y))
 		# kit skill and Swap beside the head
 		var ky := ROW_Y
@@ -1245,17 +1355,14 @@ func _rebuild_hand() -> void:
 		_hand_seen[h.id] = h.hand.duplicate()
 		var dealt := 0
 		var n := idxs.size()
-		var cw := UiCard.W * FAN_SCALE
-		var spacing: float = min(cw * 0.78, (colw - cw - 16) / max(1, n - 1))
 		for k in n:
 			var i: int = idxs[k]
-			var off := k - (n - 1) / 2.0
 			var cv := UiCard.new()
 			cv.setup(self, h.id, i, h.hand[i])
 			cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H)
-			var px := cx + off * spacing - UiCard.W / 2.0
-			var py: float = ROW_Y - 8 - UiCard.H + off * off * 3.0
-			cv.fan(Vector2(px, py), deg_to_rad(off * 4.0), FAN_SCALE, Vector2(clamp(cx + off * spacing - UiCard.W / 2.0, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H))
+			var pose := _hand_pose(h.id, k, n, h.id == hand_open)
+			cv.fan(pose[0], pose[1], pose[2], pose[3])
+			(_hand_cards[h.id] as Array).append(cv)
 			var c: Dictionary = Data.CARDS[h.hand[i]]
 			var ps: Dictionary = preview.state if not preview.is_empty() else s
 			var cost: int = Combat.cost_of(ps, Combat.find(ps, h.id), h.hand[i]) if c.cost >= 0 else 1
@@ -1263,9 +1370,11 @@ func _rebuild_hand() -> void:
 				cv.set_cost(cost)
 			cv.set_state(-1, cost <= energy_left() and c.target != "none" and h.st.freeze == 0)
 			if not owns_hero(h.id):
-				# a partner's hand: shown so you can plan together, greyed and not yours to click
+				# a partner's hand: shown so you can plan together (it opens like your own), greyed and not yours to click
 				cv.modulate = Color(0.62, 0.6, 0.57, 0.92)
 				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			elif h.id != hand_open:
+				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE   # a resting hand opens first; then its cards answer
 			hand_layer.add_child(cv)
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
@@ -1296,6 +1405,170 @@ func _rebuild_hand() -> void:
 		dl += "%s: draw %d · discard %d\n" % [h.name, h.draw.size(), h.discard.size()]
 	deck_l.text = dl
 
+## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
+func _rest_spacing(n: int, squeezed: bool) -> float:
+	var cw := UiCard.W * REST_SCALE
+	var sp: float = min(cw * 0.3, (min(REST_W, _hand_colw * 0.55) - cw) / max(1, n - 1))
+	return max(8.0, sp * 0.6) if squeezed else sp
+
+func _rest_width(hid: int, squeezed: bool) -> float:
+	var n: int = _hand_n.get(hid, 0)
+	return 0.0 if n == 0 else UiCard.W * REST_SCALE + (n - 1) * _rest_spacing(n, squeezed)
+
+## Where each fan is centred. Resting fans sit under their heroes; an open hand takes the room its cards need, and
+## its neighbours step aside just far enough to stay in view.
+func _layout_hands() -> void:
+	var order := []   # hero ids, left to right on screen
+	for hi in range(s.heroes.size() - 1, -1, -1):
+		order.append(s.heroes[hi].id)
+	_hand_c = {}
+	if order.is_empty():
+		return
+	var opened: bool = order.has(hand_open) and int(_hand_n.get(hand_open, 0)) > 0
+	var w := {}
+	var rest_total := 0.0
+	for id in order:
+		w[id] = _rest_width(id, opened) + 16.0
+		_hand_c[id] = _hand_cx[id]
+		if id != hand_open:
+			rest_total += w[id]
+	if opened:
+		var n: int = _hand_n[hand_open]
+		var room: float = HAND_X1 - HAND_X0 - rest_total - 16.0
+		_hand_open_sc = clamp((room - (n - 1) * 6.0) / (n * UiCard.W), OPEN_SCALE_MIN, OPEN_SCALE)
+		var cw := UiCard.W * _hand_open_sc
+		_hand_open_sp = min(cw + 6.0, (room - cw) / max(1, n - 1))
+		w[hand_open] = cw + (n - 1) * _hand_open_sp + 16.0
+		var half: float = w[hand_open] / 2.0
+		var cc: float = clamp(_hand_cx[hand_open], HAND_X0 + half, HAND_X1 - half)
+		if _hand_anchor > -1.0:
+			cc = clamp(cc, _hand_anchor - half + 30.0, _hand_anchor + half - 30.0)
+			cc = clamp(cc, HAND_X0 + half, HAND_X1 - half)
+		_hand_c[hand_open] = cc
+		var k := order.find(hand_open)
+		for j in range(k - 1, -1, -1):
+			_hand_c[order[j]] = min(_hand_c[order[j]], _hand_c[order[j + 1]] - (w[order[j + 1]] + w[order[j]]) / 2.0)
+		for j in range(k + 1, order.size()):
+			_hand_c[order[j]] = max(_hand_c[order[j]], _hand_c[order[j - 1]] + (w[order[j - 1]] + w[order[j]]) / 2.0)
+	# keep the row on the table
+	if _hand_c[order[0]] - w[order[0]] / 2.0 < HAND_X0:
+		_hand_c[order[0]] = HAND_X0 + w[order[0]] / 2.0
+		for j in range(1, order.size()):
+			_hand_c[order[j]] = max(_hand_c[order[j]], _hand_c[order[j - 1]] + (w[order[j - 1]] + w[order[j]]) / 2.0)
+	var last: int = order.size() - 1
+	if _hand_c[order[last]] + w[order[last]] / 2.0 > HAND_X1:
+		_hand_c[order[last]] = HAND_X1 - w[order[last]] / 2.0
+		for j in range(last - 1, -1, -1):
+			_hand_c[order[j]] = min(_hand_c[order[j]], _hand_c[order[j + 1]] - (w[order[j + 1]] + w[order[j]]) / 2.0)
+
+## Where card k of n sits in a hero's fan, resting or opened out: [rest position, rotation, scale, lifted position].
+func _hand_pose(hid: int, k: int, n: int, open: bool) -> Array:
+	var c: float = _hand_c.get(hid, _hand_cx[hid])
+	var off := k - (n - 1) / 2.0
+	var sc := _hand_open_sc if open else REST_SCALE
+	var spacing := _hand_open_sp if open else _rest_spacing(n, hand_open >= 0 and int(_hand_n.get(hand_open, 0)) > 0)
+	# a resting fan is held like cards in a hand; its whole spread stays within 18 degrees, and its outer cards dip
+	# only a little, so a long hand never hangs over the buttons below it
+	var rot := deg_to_rad(off * (1.2 if open else min(5.0, 18.0 / max(1, n - 1))))
+	var dip: float = off * off * 0.8 if open else min(off * off * 2.0, 5.0)
+	var px := c + off * spacing - UiCard.W / 2.0
+	var py: float = ROW_Y - (8.0 if open else 16.0) - UiCard.H + dip
+	return [Vector2(px, py), rot, sc, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
+
+## The strip of screen a hero's fan covers, resting or opened out (with a little margin).
+func _hand_rect(hid: int, open: bool) -> Rect2:
+	var n: int = _hand_n.get(hid, 0)
+	if n == 0 or not _hand_cx.has(hid):
+		return Rect2()
+	var sc := _hand_open_sc if open else REST_SCALE
+	var a: Vector2 = _hand_pose(hid, 0, n, open)[0]
+	var b: Vector2 = _hand_pose(hid, n - 1, n, open)[0]
+	var l := a.x + UiCard.W / 2.0 - UiCard.W * sc / 2.0
+	var r := b.x + UiCard.W / 2.0 + UiCard.W * sc / 2.0
+	var top := ROW_Y - 8 - UiCard.H * sc
+	return Rect2(l - 10.0, top - 10.0, r - l + 20.0, UiCard.H * sc + 16.0)
+
+## Each frame: the hand under the mouse opens; a hand the mouse has left draws in after a moment.
+func _hand_hover_tick(dt: float) -> void:
+	if s.is_empty() or hand_layer == null or not hand_layer.is_visible_in_tree() or _hand_cx.is_empty():
+		return
+	if resolving or String(s.get("outcome", "")) != "":
+		if hand_open >= 0:
+			_open_hand(-1)
+		return
+	var lesson: bool = Engine.get_process_frames() - _hand_lesson_frame <= 2 and _hand_n.has(_hand_lesson)
+	if overlay != null and not lesson:
+		return
+	var m := hand_layer.get_local_mouse_position() if hand_pointer.x < -1.0 else hand_pointer
+	var want := -1
+	if hand_open >= 0 and (_hand_rect(hand_open, true).has_point(m) or (hovered_card != null and is_instance_valid(hovered_card) and hovered_card.hero_id == hand_open)):
+		want = hand_open
+	else:
+		for hid in _hand_n:
+			if hid != hand_open and _hand_rect(hid, false).has_point(m):
+				want = hid
+	if want < 0 and lesson:
+		want = _hand_lesson   # a lesson is pointing at a card: its hand stays open to be read
+	if want == hand_open:
+		_hand_away = 0.0
+		return
+	if want < 0:
+		_hand_away += dt
+		if _hand_away < 0.16:
+			return
+	_hand_away = 0.0
+	_open_hand(want, m.x)
+
+## A controller's shoulder buttons: the pointer goes to the hand to the left (-1) or right (+1) of the open one,
+## which opens it.
+func pad_step_hand(dir: int) -> void:
+	if s.is_empty() or resolving or overlay != null or _hand_cx.is_empty():
+		return
+	var order := []
+	for hi in range(s.heroes.size() - 1, -1, -1):
+		if int(_hand_n.get(s.heroes[hi].id, 0)) > 0:
+			order.append(s.heroes[hi].id)
+	if order.is_empty():
+		return
+	var at := order.find(hand_open)
+	var to: int = order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1]
+	var c := hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
+	var pad := get_node_or_null("/root/Pad")
+	if pad != null:
+		pad.move_pointer(c - get_viewport().get_mouse_position())
+
+## Opens one hero's hand (or none, with -1): every fan glides to its new place.
+func _open_hand(hid: int, at_x := -1.0) -> void:
+	var was := hand_open
+	hand_open = hid
+	_hand_anchor = at_x if hid >= 0 else -1.0
+	_layout_hands()
+	if hovered_card != null and is_instance_valid(hovered_card):
+		hovered_card.unlift()
+	hovered_card = null
+	for id in _hand_cards:
+		var cards: Array = _hand_cards[id]
+		for k in cards.size():
+			var cv: UiCard = cards[k]
+			if not is_instance_valid(cv):
+				continue
+			var pose := _hand_pose(id, k, cards.size(), id == hand_open)
+			cv.repose(pose[0], pose[1], pose[2], pose[3])
+			cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if hid < 0 or not owns_hero(hid):
+		return
+	if was != hid:
+		Sfx.play("card.hover")
+	# its cards answer the mouse once they have spread, so the one under the pointer does not jump up mid-move
+	get_tree().create_timer(0.14).timeout.connect(func():
+		if hand_open != hid:
+			return
+		for cv in _hand_cards.get(hid, []):
+			if is_instance_valid(cv):
+				cv.mouse_filter = Control.MOUSE_FILTER_STOP
+		if get_viewport().has_method("update_mouse_cursor_state"):
+			get_viewport().call("update_mouse_cursor_state"))   # the card already under a still pointer lifts
+
 ## One hero's headshot: portrait, name, HP and stress; frozen heroes say so.
 func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	var b := Button.new()
@@ -1314,7 +1587,7 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	stripe.size = Vector2(4, 48)
 	stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(stripe)
-	b.tooltip_text = "%s · %d/%d HP · %d stress%s" % [h.name, h.hp, h.max_hp, h.stress, "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
+	b.tooltip_text = "%s's hand: %d in hand, %d to draw, %d discarded, %d out of the fight.\nClick to play from this hand.%s" % [h.name, h.hand.size(), h.draw.size(), h.discard.size(), h.exhaust.size(), "\nFrozen: kit only this round." if h.st.freeze > 0 else ""]
 	var tr := TextureRect.new()
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -1326,6 +1599,11 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 	b.add_child(tr)
 	UiFlair.cameo(tr, float(h.hp) / max(1, h.max_hp), h.get("deaths_door", false))
 	var nl := UiStyle.label("%s · %s" % [_roman(i + 1), h.name], 15, UiStyle.font_sc)
+	# the plate has 88 px for the name: a long one is set smaller instead of cut off ("III · ELEMENTA", 2026-12-10)
+	var nfs := 15
+	while nfs > 10 and UiStyle.font_sc.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x > 88.0:
+		nfs -= 1
+	nl.add_theme_font_size_override("font_size", nfs)
 	if coop_on():
 		# co-op: the name in the ink of the player who plays this hero
 		var ps: int = coop.owner_of_hero(h)
@@ -1340,12 +1618,13 @@ func _headshot(h: Dictionary, i: int, pos: Vector2) -> void:
 		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(sl)
 	else:
-		var hb := InkBar.make("hp", Vector2(56, 28), Vector2(84, 12), float(h.hp) / max(1, h.max_hp), false, h.get("deaths_door", false))
-		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(hb)
-		var sb2 := InkBar.make("stress", Vector2(56, 43), Vector2(84, 8), clamp(float(h.stress) / 100.0, 0.0, 1.0), false)
-		sb2.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(sb2)
+		# whose hand this is, and how their cards stand (Cole, 2026-12-10): HP, stress and statuses are read on the plate
+		# under the figure, so this one no longer repeats them as small bars and counts the piles instead
+		for row in [["draw %d" % h.draw.size(), 26], ["discard %d" % h.discard.size(), 41]]:
+			var pl := UiStyle.label(String(row[0]), 13, UiStyle.font_it, UiStyle.BROWN)
+			pl.position = Vector2(56, int(row[1]))
+			pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(pl)
 	var hid: int = h.id
 	b.pressed.connect(func(): set_active(hid))
 	hand_layer.add_child(b)
@@ -1596,6 +1875,7 @@ func _ordo_drag_tick() -> void:
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
+	_hand_hover_tick(dt)
 	# the belt is drawn above the fight's plates (z 12), so above every other screen too: it shows only while a fight is
 	# being played (Cole, 2026-12-07 and 12-08: it stayed on screen in the yard, then on the chart and the other screens)
 	kit_box.visible = board.visible and not s.is_empty() and String(s.get("outcome", "")) == "" \
@@ -2038,9 +2318,12 @@ func _toggle_paths() -> void:
 	paths_sheet.position = ((Vector2(1600, 1000) - paths_sheet.get_combined_minimum_size()) / 2.0).max(Vector2(8, 8))
 
 func _input(ev: InputEvent) -> void:
+	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
+		get_viewport().set_input_as_handled()   # the ink is coming in over the map: no key or click acts on it
+		return
 	# F11 or Alt+Enter (and the Mac's Cmd+Ctrl+F): windowed / borderless fullscreen, anywhere in the game
-	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
-			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web():
+	if ev is InputEventKey and ev.pressed and not ev.echo and (Keys.pressed(ev, "fullscreen") or (ev.keycode == KEY_ENTER and ev.alt_pressed) \
+			or (ev.keycode == KEY_F and ev.meta_pressed and ev.ctrl_pressed)) and not Demo.web() and not SettingsPanel.capturing:
 		SettingsPanel.toggle_display()
 		get_viewport().set_input_as_handled()
 
@@ -2060,30 +2343,27 @@ func _unhandled_input(ev: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null:
-		match ev.keycode:
-			KEY_1, KEY_2, KEY_3, KEY_4:
-				var r: int = ev.keycode - KEY_1
-				if r < s.heroes.size():
-					set_active(s.heroes[r].id)
-			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-				_commit()
-			KEY_BACKSPACE:
-				take_back_last()
-			KEY_Z:
-				if ev.ctrl_pressed or ev.meta_pressed:
-					take_back_last()
-			KEY_ESCAPE:
-				if glossary != null and is_instance_valid(glossary):
-					_toggle_glossary()
-				if paths_sheet != null and is_instance_valid(paths_sheet):
-					_toggle_paths()
-				cancel_targeting()
-			KEY_L:
-				_toggle_log()
-			KEY_G:
+		# the shortcuts a player can change are asked of Keys (scripts/keys.gd); Enter, Ctrl/Cmd+Z and Esc are fixed
+		for r in 4:
+			if Keys.pressed(ev, "hero_%d" % (r + 1)) and r < s.heroes.size():
+				set_active(s.heroes[r].id)
+				return
+		if Keys.pressed(ev, "play") or ev.keycode == KEY_ENTER or ev.keycode == KEY_KP_ENTER:
+			_commit()
+		elif Keys.pressed(ev, "take_back") or (ev.keycode == KEY_Z and (ev.ctrl_pressed or ev.meta_pressed)):
+			take_back_last()
+		elif ev.keycode == KEY_ESCAPE:
+			if glossary != null and is_instance_valid(glossary):
 				_toggle_glossary()
-			KEY_P:
+			if paths_sheet != null and is_instance_valid(paths_sheet):
 				_toggle_paths()
+			cancel_targeting()
+		elif Keys.pressed(ev, "log"):
+			_toggle_log()
+		elif Keys.pressed(ev, "glossary"):
+			_toggle_glossary()
+		elif Keys.pressed(ev, "paths"):
+			_toggle_paths()
 
 ## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
 ## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.
@@ -2686,6 +2966,8 @@ func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := fa
 	tw.chain().tween_callback(l.queue_free)
 
 func _shake(v: UiUnit) -> void:
+	if UiStyle.reduced_motion():
+		return
 	var p := v.sprite.position
 	var tw := v.create_tween()
 	for i in 4:
@@ -2918,6 +3200,9 @@ func _tutor_targets() -> void:
 	Tutor.provide("card", func(cid: String) -> Rect2:
 		for c in hand_layer.get_children():
 			if c is UiCard and c.card_id == cid and c.visible:
+				# the lesson is about this card: its hand is held open so the card can be read and clicked
+				_hand_lesson = (c as UiCard).hero_id
+				_hand_lesson_frame = Engine.get_process_frames()
 				return c.get_global_rect()
 		return Rect2())
 	Tutor.provide("unit", func(id: String) -> Rect2:

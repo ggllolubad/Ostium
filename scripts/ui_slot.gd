@@ -18,7 +18,7 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 	size = custom_minimum_size
 	add_theme_stylebox_override("panel", UiStyle.tex_box("slip_sel" if (why != "" or not player) else "btn_parch", 10, Vector2(4, 4)))
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	tooltip_text = (title + "\n" + sub + (("\nWill fizzle: " + why) if why != "" else "") + ("\nRight-click to take this card back · drag to reorder\n(Backspace or Ctrl+Z takes back your last card)" if player else ""))
+	tooltip_text = (title + "\n" + sub + (("\nWill fizzle: " + why) if why != "" else "") + ("\nRight-click to take this card back · drag to reorder\n(%s or %s takes back your last card)" % [Keys.name_of("take_back"), "Cmd+Z" if OS.has_feature("macos") else "Ctrl+Z"] if player else ""))
 	var compact := w < 150.0
 	var x := 6.0
 	if player and art != "" and ResourceLoader.exists(art):

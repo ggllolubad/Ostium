@@ -706,7 +706,7 @@ func _hero_sheet(rp: Array, hgt: float) -> void:
 	var notes := []
 	for inj in h.injuries:
 		notes.append(Run.C.injuries[inj].name)
-	var dr: int = h.deck.count("dread")
+	var dr: int = Run.dread_count(h.deck)
 	if dr > 0:
 		notes.append("%d Dread" % dr)
 	if not Abbey.can_descend(h):
@@ -1076,7 +1076,7 @@ func _build_infirmarium() -> void:
 		_lbl(h.name, Vector2(pa[0] + 54, y + 2), Vector2(pa[2] - 60, 24), 18, UiStyle.font_sc, INK)
 		var marks := ["stress %d" % int(h.stress)]
 		if not h.injuries.is_empty(): marks.append("%d injur%s" % [h.injuries.size(), "y" if h.injuries.size() == 1 else "ies"])
-		if h.deck.has("dread"): marks.append("%d Dread" % h.deck.count("dread"))
+		if Run.dread_count(h.deck) > 0: marks.append("%d Dread" % Run.dread_count(h.deck))
 		if not Abbey.can_descend(h): marks.append("Shattered")
 		_lbl(" · ".join(marks), Vector2(pa[0] + 54, y + 28), Vector2(pa[2] - 60, 22), 15, UiStyle.font_it, RUBRIC if _need(h) > 0 else BROWN)
 	# Wenna's daybook under the list: the state of the house in her words
@@ -1128,8 +1128,8 @@ func _build_infirmarium() -> void:
 			tb.mouse_entered.connect(func(): wn.self_modulate = Color(1.6, 1.25, 1.2))
 			tb.mouse_exited.connect(func(): wn.self_modulate = Color.WHITE)
 		y += 62 if tight else 92
-	var dr: int = h.deck.count("dread")
-	_lbl("Dread in the deck: %d" % dr, Vector2(ch[0], y + 6), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if dr > 0 else INK)
+	var dr: int = Run.dread_count(h.deck)
+	_lbl("Dread and afflictions in the deck: %d" % dr, Vector2(ch[0], y + 6), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if dr > 0 else INK)
 	_lbl(("Shattered. %d descent%s of rest, or mending." % [int(h.shattered), "" if int(h.shattered) == 1 else "s"]) if not Abbey.can_descend(h) else "Fit to descend.", Vector2(ch[0], y + 36), Vector2(ch[2], 24), 17, UiStyle.font_sc, RUBRIC if not Abbey.can_descend(h) else Color("3a5a2a"))
 	# Wenna's services
 	var sv: Array = L.services
@@ -1252,7 +1252,7 @@ static func _pts(flat: Array) -> PackedVector2Array:
 	return p
 
 func _need(h: Dictionary) -> int:
-	return int(h.stress) + 50 * h.injuries.size() + 40 * h.deck.count("dread") + (200 if not Abbey.can_descend(h) else 0)
+	return int(h.stress) + 50 * h.injuries.size() + 40 * Run.dread_count(h.deck) + (200 if not Abbey.can_descend(h) else 0)
 
 func _infirm(k: String, h: Dictionary) -> String:
 	match k:

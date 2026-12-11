@@ -3258,6 +3258,1212 @@
     }
    ],
    "world": "garden"
+  },
+  {
+   "id": "rime_meltwater_font",
+   "title": "The Meltwater Font",
+   "text": "A basin worn into the ice. Meltwater runs into it scalding from one lip and freezes solid at the other. Coins lie at the bottom, under a skin of ice.",
+   "options": [
+    {
+     "label": "Reach in on the hot side",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 45
+      },
+      {
+       "t": "hp",
+       "n": -6,
+       "who": "random"
+      }
+     ],
+     "after": "The coins are real. So is the water."
+    },
+    {
+     "label": "Fill the flasks (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "supply",
+       "s": "medicine",
+       "n": 2
+      }
+     ],
+     "after": "Boiled water, clean and still warm. Wounds like it.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Leave the coins",
+     "outcome": [],
+     "after": "Somebody wished on every one of them."
+    }
+   ],
+   "world": "rime"
+  },
+  {
+   "id": "rime_hanging_climber",
+   "title": "The Hanging Climber",
+   "text": "A crack in the glacier glows from below. A dead climber hangs in it on his own rope, turning slowly in the heat.",
+   "options": [
+    {
+     "label": "Haul him up",
+     "outcome": [
+      {
+       "t": "gear"
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "all"
+      }
+     ],
+     "after": "His harness is sound. The rest of him comes apart on the way."
+    },
+    {
+     "label": "Lower a lamp and read his marks (1 Light)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": -1
+      },
+      {
+       "t": "xp",
+       "n": 30
+      }
+     ],
+     "after": "He chalked every hold on the way down. He was nearly through.",
+     "req": {
+      "light": 1
+     }
+    },
+    {
+     "label": "Leave him to the heat",
+     "outcome": [],
+     "after": "The rope will not last much longer."
+    }
+   ],
+   "world": "rime"
+  },
+  {
+   "id": "foundry_shift_bell",
+   "title": "The Shift Bell",
+   "text": "A bell hangs over the line, its rope worn to threads. Nobody has rung the end of the shift in a hundred years. The smiths keep glancing at it.",
+   "options": [
+    {
+     "label": "Ring it",
+     "outcome": [
+      {
+       "t": "doom",
+       "n": -2
+      },
+      {
+       "t": "stress",
+       "n": 10,
+       "who": "all"
+      }
+     ],
+     "after": "The hammers stop for one breath. Every smith turns to look at you. Then they start again."
+    },
+    {
+     "label": "Cut it down for its bronze (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "gold",
+       "n": 50
+      }
+     ],
+     "after": "It rings once, hitting the floor. Nobody stops for that either.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Leave the rope alone",
+     "outcome": [],
+     "after": "The shift goes on."
+    }
+   ],
+   "world": "foundry"
+  },
+  {
+   "id": "foundry_cooling_rack",
+   "title": "The Cooling Rack",
+   "text": "Blades hang on a rack to cool, each still ticking. One went cold long ago. One has not cooled in years and glows as if just drawn.",
+   "options": [
+    {
+     "label": "Take the cold one",
+     "outcome": [
+      {
+       "t": "gear"
+      }
+     ],
+     "after": "Plain work, well made. It has waited a long time for a hand."
+    },
+    {
+     "label": "Take the one that glows",
+     "outcome": [
+      {
+       "t": "rune"
+      },
+      {
+       "t": "hp",
+       "n": -8,
+       "who": "random"
+      }
+     ],
+     "after": "It brands the hand that takes it. The brand is a letter."
+    },
+    {
+     "label": "Leave them to cool",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "foundry"
+  },
+  {
+   "id": "baths_anointing_room",
+   "title": "The Anointing Room",
+   "text": "Shelves of stoppered oils, each labelled for a different sin. Most have boiled dry. Three have not.",
+   "options": [
+    {
+     "label": "Anoint the worst hurt among you",
+     "outcome": [
+      {
+       "t": "hp",
+       "n": 14,
+       "who": "lowest"
+      }
+     ],
+     "after": "The label says Wrath. It works on burns."
+    },
+    {
+     "label": "Drink the one marked Sloth (one hero)",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -20,
+       "who": "highest"
+      },
+      {
+       "t": "hp",
+       "n": -5,
+       "who": "highest"
+      }
+     ],
+     "after": "Nothing matters very much for a while. That is the cure."
+    },
+    {
+     "label": "Leave the shelves",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "baths"
+  },
+  {
+   "id": "baths_scalding_font",
+   "title": "The Scalding Font",
+   "text": "A font for washing the newborn, the water at a rolling boil. A child's silver cup floats in it, turning.",
+   "options": [
+    {
+     "label": "Snatch the cup",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 45
+      },
+      {
+       "t": "hp",
+       "n": -6,
+       "who": "random"
+      }
+     ],
+     "after": "Fast hands. Not fast enough."
+    },
+    {
+     "label": "Wash in it (one hero)",
+     "outcome": [
+      {
+       "t": "maxhp",
+       "n": 5,
+       "who": "highest"
+      },
+      {
+       "t": "hp",
+       "n": -10,
+       "who": "highest"
+      }
+     ],
+     "after": "The font takes skin and gives back something harder."
+    },
+    {
+     "label": "Leave it boiling",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "baths"
+  },
+  {
+   "id": "pits_lamp_room",
+   "title": "The Lamp Room",
+   "text": "Rows of numbered pegs for the miners' lamps. Every peg is empty but four, and those four lamps are still lit.",
+   "options": [
+    {
+     "label": "Take the lamps",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": 3
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "all"
+      }
+     ],
+     "after": "Four men are still down there in the dark, then. Or were."
+    },
+    {
+     "label": "Hang a tally of your own",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -12,
+       "who": "all"
+      }
+     ],
+     "after": "If nobody comes back for it, someone will know you were here."
+    },
+    {
+     "label": "Pass by",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "pits"
+  },
+  {
+   "id": "pits_yellow_seam",
+   "title": "The Yellow Seam",
+   "text": "A seam of pure brimstone, bright as butter, with a pick still standing in it. The air around it shimmers.",
+   "options": [
+    {
+     "label": "Dig it out (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "gold",
+       "n": 55
+      }
+     ],
+     "after": "It comes away in clean yellow slabs. The assayers pay well for it.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Burn a little and breathe it",
+     "outcome": [
+      {
+       "t": "hp",
+       "n": -6,
+       "who": "all"
+      },
+      {
+       "t": "stress",
+       "n": -18,
+       "who": "all"
+      }
+     ],
+     "after": "It scours the lungs. The fear goes out with the breath."
+    },
+    {
+     "label": "Back away",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "pits"
+  },
+  {
+   "id": "pyre_ash_reader",
+   "title": "The Ash Reader",
+   "text": "An old man sifts the ash of the stakes through a sieve and reads what stays behind. He offers to read yours, though you have not burned yet.",
+   "options": [
+    {
+     "label": "Let him read (30 gold)",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": -30
+      },
+      {
+       "t": "xp",
+       "n": 40
+      }
+     ],
+     "after": "He tells you what the fire will find hardest to take. It is worth knowing.",
+     "req": {
+      "gold": 30
+     }
+    },
+    {
+     "label": "Give him a lock of hair to burn",
+     "outcome": [
+      {
+       "t": "card"
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "random"
+      }
+     ],
+     "after": "He reads the smoke instead. One of you learns something from it."
+    },
+    {
+     "label": "Leave him to his sieve",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "pyre"
+  },
+  {
+   "id": "pyre_unfinished_saint",
+   "title": "The Unfinished Saint",
+   "text": "A saint stands at her stake, burned to the waist and no further. She has been waiting for someone to bring more wood.",
+   "options": [
+    {
+     "label": "Feed the fire (1 Light)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": -1
+      },
+      {
+       "t": "relic"
+      }
+     ],
+     "after": "She finishes. What is left in the ash is warm, and wants carrying.",
+     "req": {
+      "light": 1
+     }
+    },
+    {
+     "label": "Cut her down",
+     "outcome": [
+      {
+       "t": "fight"
+      }
+     ],
+     "after": "She did not want cutting down."
+    },
+    {
+     "label": "Kneel with her a while",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -15,
+       "who": "all"
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "She does not speak. It helps anyway. The fire outside grows."
+    }
+   ],
+   "world": "pyre"
+  },
+  {
+   "id": "spire_astronomers_supper",
+   "title": "The Astronomers' Supper",
+   "text": "A table laid for twelve. The soup is steaming and the steam is not moving. It has been about to be eaten for a very long time.",
+   "options": [
+    {
+     "label": "Eat",
+     "outcome": [
+      {
+       "t": "hp",
+       "n": 10,
+       "who": "all"
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "It is still hot. Time notices you taking it."
+    },
+    {
+     "label": "Pocket the silver",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 40
+      }
+     ],
+     "after": "Twelve spoons. Nobody at this table will miss them."
+    },
+    {
+     "label": "Leave the table as it is",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "spire"
+  },
+  {
+   "id": "spire_late_arrival",
+   "title": "The Late Arrival",
+   "text": "Footprints in the frost lead up the stair ahead of you. They are your own, and they are older than you are.",
+   "options": [
+    {
+     "label": "Follow them exactly",
+     "outcome": [
+      {
+       "t": "xp",
+       "n": 35
+      },
+      {
+       "t": "stress",
+       "n": 12,
+       "who": "all"
+      }
+     ],
+     "after": "You learn where you put your feet wrong last time."
+    },
+    {
+     "label": "Step where they do not",
+     "outcome": [
+      {
+       "t": "remove_card"
+      }
+     ],
+     "after": "You do one thing differently. Something you learned never happens."
+    },
+    {
+     "label": "Wait for them to come back down",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -10,
+       "who": "all"
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "They do not. Waiting was restful, all the same."
+    }
+   ],
+   "world": "spire"
+  },
+  {
+   "id": "fleet_loaded_gun",
+   "title": "The Loaded Gun",
+   "text": "A cannon run out and primed, the gunner frozen with the match an inch from the touch-hole. It is aimed at the ship you need to cross.",
+   "options": [
+    {
+     "label": "Fire it (1 Light)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": -1
+      },
+      {
+       "t": "doom",
+       "n": -2
+      }
+     ],
+     "after": "The far ship opens like a door. The way across is shorter now.",
+     "req": {
+      "light": 1
+     }
+    },
+    {
+     "label": "Take the match from his hand",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": 2
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "random"
+      }
+     ],
+     "after": "His fingers do not want to give it up."
+    },
+    {
+     "label": "Leave the gun alone",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "fleet"
+  },
+  {
+   "id": "fleet_paymaster",
+   "title": "The Paymaster's Chest",
+   "text": "The paymaster sits frozen on the fleet's wages, pen in hand, the muster book open before him. Your names are not in it.",
+   "options": [
+    {
+     "label": "Sign on",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 50
+      },
+      {
+       "t": "curse",
+       "who": "random"
+      }
+     ],
+     "after": "He pays a month in advance. The fleet does not release its crew."
+    },
+    {
+     "label": "Break the chest (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "gold",
+       "n": 35
+      }
+     ],
+     "after": "He does not look up. The ink in his pen has been frozen for years.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Leave him his books",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "fleet"
+  },
+  {
+   "id": "barrow_paid_mourner",
+   "title": "The Paid Mourner",
+   "text": "A woman kneels at a sealed tomb and weeps. She was paid to weep until the family returned. The family is inside.",
+   "options": [
+    {
+     "label": "Pay her to stop (25 gold)",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": -25
+      },
+      {
+       "t": "stress",
+       "n": -20,
+       "who": "all"
+      }
+     ],
+     "after": "She dries her face and thanks you. The quiet is worth the coin.",
+     "req": {
+      "gold": 25
+     }
+    },
+    {
+     "label": "Open the tomb for her",
+     "outcome": [
+      {
+       "t": "fight"
+      }
+     ],
+     "after": "The family returns."
+    },
+    {
+     "label": "Leave her to it",
+     "outcome": [],
+     "after": "The weeping follows you down the passage."
+    }
+   ],
+   "world": "barrow"
+  },
+  {
+   "id": "barrow_quicklime_pit",
+   "title": "The Quicklime Pit",
+   "text": "A pit of quicklime, white and dry, with a ladder down. The plague dead were meant for it and never arrived. It is the cleanest place in the barrow.",
+   "options": [
+    {
+     "label": "Burn something off in the lime",
+     "outcome": [
+      {
+       "t": "remove_card"
+      }
+     ],
+     "after": "It stings, and then that part of you is gone."
+    },
+    {
+     "label": "Carry some away (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "supply",
+       "s": "medicine",
+       "n": 2
+      }
+     ],
+     "after": "Nothing festers under lime.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Climb back out",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "barrow"
+  },
+  {
+   "id": "silence_tongueless_bell",
+   "title": "The Bell With No Tongue",
+   "text": "A bell hangs from a frame of whalebone. Its clapper has been cut out and buried at its foot.",
+   "options": [
+    {
+     "label": "Dig at its foot (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "gear"
+      },
+      {
+       "t": "gold",
+       "n": 20
+      }
+     ],
+     "after": "Whoever buried the clapper buried their valuables with it.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Swing the bell anyway",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -15,
+       "who": "all"
+      }
+     ],
+     "after": "It makes no sound. You all hear it."
+    },
+    {
+     "label": "Walk on",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "silence"
+  },
+  {
+   "id": "silence_warm_place",
+   "title": "The Warm Place",
+   "text": "A circle of bare ground in the snow, the size of a sleeping body. It is warm to the hand. Nothing warm has ever lived here.",
+   "options": [
+    {
+     "label": "Sleep in it (one hero)",
+     "outcome": [
+      {
+       "t": "curse",
+       "who": "lowest"
+      },
+      {
+       "t": "hp",
+       "n": 15,
+       "who": "lowest"
+      }
+     ],
+     "after": "They wake rested. They dream of it afterwards, every night."
+    },
+    {
+     "label": "Dig beneath it",
+     "outcome": [
+      {
+       "t": "fight"
+      }
+     ],
+     "after": "It was not the ground that was warm."
+    },
+    {
+     "label": "Keep off it",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "silence"
+  },
+  {
+   "id": "coast_false_light",
+   "title": "The False Light",
+   "text": "A lantern on a pole, swinging at the cliff's edge, lit and untended. Out in the dark a ship's bell answers it.",
+   "options": [
+    {
+     "label": "Put it out",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -12,
+       "who": "all"
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "The bell turns away. The wreckers will want to know who did that."
+    },
+    {
+     "label": "Take the lantern",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "light",
+       "n": 3
+      },
+      {
+       "t": "stress",
+       "n": 10,
+       "who": "all"
+      }
+     ],
+     "after": "The bell comes closer for a while. Then it stops."
+    },
+    {
+     "label": "Leave it burning",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "coast"
+  },
+  {
+   "id": "coast_wreckers_table",
+   "title": "The Wreckers' Table",
+   "text": "Three wreckers have laid a drowned captain's goods out on a hatch cover and are dicing for them. They look up. One pushes the dice toward you.",
+   "options": [
+    {
+     "label": "Throw the dice (30 gold)",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": -30
+      },
+      {
+       "t": "gear"
+      },
+      {
+       "t": "rune"
+      }
+     ],
+     "after": "You win twice. They pay up, counting your fingers as you go.",
+     "req": {
+      "gold": 30
+     }
+    },
+    {
+     "label": "Take the lot by force",
+     "outcome": [
+      {
+       "t": "fight"
+      }
+     ],
+     "after": "They were hoping you would."
+    },
+    {
+     "label": "Walk on",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "coast"
+  },
+  {
+   "id": "hive_queens_portion",
+   "title": "The Queen's Portion",
+   "text": "A sealed cell larger than the rest, its wax stamped with a crown. Inside, something pale and thick, still warm.",
+   "options": [
+    {
+     "label": "Eat it (one hero)",
+     "outcome": [
+      {
+       "t": "maxhp",
+       "n": 5,
+       "who": "lowest"
+      },
+      {
+       "t": "stress",
+       "n": 10,
+       "who": "lowest"
+      }
+     ],
+     "after": "They grow. Not much. Enough to notice in the fit of a coat."
+    },
+    {
+     "label": "Carry the cell away",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 50
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "Heavy, and the tower knows it is gone."
+    },
+    {
+     "label": "Leave the seal unbroken",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "hive"
+  },
+  {
+   "id": "hive_stung_man",
+   "title": "The Stung Man",
+   "text": "A man sits against the comb with a sting the length of a hand still in his chest. His heart has stopped. He is explaining this to you, calmly.",
+   "options": [
+    {
+     "label": "Pull the sting",
+     "outcome": [
+      {
+       "t": "card"
+      },
+      {
+       "t": "stress",
+       "n": 10,
+       "who": "all"
+      }
+     ],
+     "after": "He thanks you and dies properly. One of you keeps the sting."
+    },
+    {
+     "label": "Ask what he saw",
+     "outcome": [
+      {
+       "t": "xp",
+       "n": 30
+      }
+     ],
+     "after": "He saw the brood chamber. He draws you the way in the dust."
+    },
+    {
+     "label": "Leave him talking",
+     "outcome": [],
+     "after": "He is still explaining when you are out of earshot."
+    }
+   ],
+   "world": "hive"
+  },
+  {
+   "id": "sky_scales",
+   "title": "The Scales",
+   "text": "A pair of bronze scales as tall as a door hangs from nothing at all. One pan holds a feather. The other is empty, and level with it.",
+   "options": [
+    {
+     "label": "Weigh your gold (40 gold)",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": -40
+      },
+      {
+       "t": "relic"
+      }
+     ],
+     "after": "The pan sinks. Something is set down beside you in exchange.",
+     "req": {
+      "gold": 40
+     }
+    },
+    {
+     "label": "Step onto the empty pan",
+     "outcome": [
+      {
+       "t": "xp",
+       "n": 40
+      },
+      {
+       "t": "stress",
+       "n": 15,
+       "who": "all"
+      }
+     ],
+     "after": "It weighs each of you. It does not say what it found."
+    },
+    {
+     "label": "Do not be weighed",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "sky"
+  },
+  {
+   "id": "sky_unfinished_chord",
+   "title": "The Unfinished Chord",
+   "text": "Six stone angels stand with their mouths open. Five are singing one note each. The sixth is silent, and the chord sounds wrong without it.",
+   "options": [
+    {
+     "label": "Sing the missing note",
+     "outcome": [
+      {
+       "t": "hp",
+       "n": 10,
+       "who": "all"
+      },
+      {
+       "t": "stress",
+       "n": -10,
+       "who": "all"
+      },
+      {
+       "t": "doom",
+       "n": 1
+      }
+     ],
+     "after": "The chord closes. Something far above stops to listen."
+    },
+    {
+     "label": "Break the silent one open (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "rune"
+      },
+      {
+       "t": "gold",
+       "n": 25
+      }
+     ],
+     "after": "It was hollow. Someone hid their best work inside and stopped its mouth.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Listen, and move on",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "sky"
+  },
+  {
+   "id": "mire_punt",
+   "title": "The Punt",
+   "text": "A flat boat waits at the edge of the black water with a pole laid across it. A coin has been left on the seat, face down.",
+   "options": [
+    {
+     "label": "Take the punt",
+     "outcome": [
+      {
+       "t": "doom",
+       "n": -2
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "all"
+      }
+     ],
+     "after": "It knows the way. It does not take you by the pleasant route."
+    },
+    {
+     "label": "Take the coin",
+     "outcome": [
+      {
+       "t": "gold",
+       "n": 30
+      },
+      {
+       "t": "curse",
+       "who": "random"
+      }
+     ],
+     "after": "It was somebody's fare. It is yours now."
+    },
+    {
+     "label": "Wade",
+     "outcome": [],
+     "after": "Cold to the thigh, and slow."
+    }
+   ],
+   "world": "mire"
+  },
+  {
+   "id": "mire_hags_washing",
+   "title": "The Hag's Washing",
+   "text": "A line of washing strung between two dead alders. Shirts, shifts, and one whole skin, pegged out with the rest.",
+   "options": [
+    {
+     "label": "Take the shirts",
+     "outcome": [
+      {
+       "t": "gear"
+      }
+     ],
+     "after": "One of them is mail, under the mud."
+    },
+    {
+     "label": "Unpeg the skin",
+     "outcome": [
+      {
+       "t": "relic"
+      },
+      {
+       "t": "stress",
+       "n": 12,
+       "who": "all"
+      }
+     ],
+     "after": "It folds small. It is warmer than it should be."
+    },
+    {
+     "label": "Touch nothing",
+     "outcome": [],
+     "after": "She counts her pegs."
+    }
+   ],
+   "world": "mire"
+  },
+  {
+   "id": "garden_sleeper",
+   "title": "The Sleeper in the Roots",
+   "text": "A gardener lies asleep in a bed of white roots that have grown in at his ears. He is smiling. His lips move with someone else's words.",
+   "options": [
+    {
+     "label": "Cut him free (1 Tools)",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "tools",
+       "n": -1
+      },
+      {
+       "t": "xp",
+       "n": 35
+      },
+      {
+       "t": "stress",
+       "n": 8,
+       "who": "all"
+      }
+     ],
+     "after": "He wakes screaming, and tells you everything it told him.",
+     "req": {
+      "tools": 1
+     }
+    },
+    {
+     "label": "Lie down beside him (one hero)",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -25,
+       "who": "highest"
+      },
+      {
+       "t": "curse",
+       "who": "highest"
+      }
+     ],
+     "after": "Only a moment. They get up humming a tune none of you know."
+    },
+    {
+     "label": "Let him sleep",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "garden"
+  },
+  {
+   "id": "garden_grafting_bench",
+   "title": "The Grafting Bench",
+   "text": "A potting bench with the knives laid out in order of size. Beside it stands a row of saplings, each grafted with something that was not a plant.",
+   "options": [
+    {
+     "label": "Take the knives",
+     "outcome": [
+      {
+       "t": "gear"
+      }
+     ],
+     "after": "Good steel, kept very sharp."
+    },
+    {
+     "label": "Graft cuttings onto one another",
+     "outcome": [
+      {
+       "t": "card"
+      },
+      {
+       "t": "hp",
+       "n": -4,
+       "who": "all"
+      }
+     ],
+     "after": "They take. One of you knows something now that the garden knows."
+    },
+    {
+     "label": "Leave the bench",
+     "outcome": [],
+     "after": ""
+    }
+   ],
+   "world": "garden"
   }
  ],
  "objectives": {
