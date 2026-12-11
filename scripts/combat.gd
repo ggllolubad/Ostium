@@ -514,7 +514,7 @@ static func order_plan(s: Dictionary, plan: Array) -> Array:
 		if burns > 0:
 			pend[a.hero] = int(pend.get(a.hero, 0)) + burns
 	s.pending_burn = pend
-	if s.get("sim", false):
+	if s.get("preview", false):
 		# what committing this plan would move, per hero: out of hand, into discard or exhaust (see q, pile reads)
 		var po := {}
 		for a in plan:
@@ -609,7 +609,7 @@ const OFFER_FLOOR := 6
 ## state during a round or the preview's; cards later in the Ordo that will burn are still counted (pending_burn).
 static func deck_left(s: Dictionary, h: Dictionary) -> int:
 	var n: int = h.get("hand", []).size() + h.get("draw", []).size() + h.get("discard", []).size()
-	if s.get("sim", false):
+	if s.get("preview", false):
 		var po: Dictionary = s.get("planned_out", {}).get(h.id, {})
 		n += int(po.get("hand", 0)) + int(po.get("discard", 0))
 	return n + int(s.get("pending_burn", {}).get(h.id, 0))
@@ -694,6 +694,8 @@ static func _ranks_text(arr: Array) -> String:
 static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dictionary:
 	var c: Dictionary = s.duplicate(true)
 	c.sim = true
+	c.preview = true   # an uncommitted plan: pile reads go through planned_out. (The balance tools run real fights with
+	# sim set to skip logs; those commit their cards, so they must not be read as previews.)
 	c.events = []
 	var ordered := order_plan(c, plan)
 	var reasons := []
@@ -792,7 +794,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	var c := card(a.card)
 	if keeps(s, a):
 		# commit_cards put it with the exhausted cards, as it does every Exhaust card: kept, it goes to the discards
-		if s.get("sim", false):
+		if s.get("preview", false):
 			var po: Dictionary = s.get("planned_out", {}).get(a.hero, {})
 			if not po.is_empty():
 				po.exhaust = int(po.get("exhaust", 0)) - 1
@@ -1349,7 +1351,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 			var n: int = u.get(key, []).size()
 			# the Ordo preview (simulate) never commits the planned cards, so it sees them still in hand and not yet
 			# in discard or exhaust; correct it so the preview reads what the real round will read
-			if s.get("sim", false) and u.get("side", "") == "hero":
+			if s.get("preview", false) and u.get("side", "") == "hero":
 				var pl: Dictionary = s.get("planned_out", {}).get(u.id, {})
 				n += int(pl.get(key, 0))
 			return max(0, n)
@@ -1357,7 +1359,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 			# "your exhausted cards": the pile as it stands when this card is played. Cards later in the Ordo have not
 			# burnt yet, and the card being played does not count itself.
 			var ex: int = u.get("exhaust", []).size()
-			if s.get("sim", false) and u.get("side", "") == "hero":
+			if s.get("preview", false) and u.get("side", "") == "hero":
 				ex += int(s.get("planned_out", {}).get(u.id, {}).get("exhaust", 0))
 			ex -= int(s.get("pending_burn", {}).get(u.get("id", -1), 0))
 			if ctx.get("burning", false) and u == actor:
