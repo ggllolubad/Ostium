@@ -141,7 +141,7 @@ func _init() -> void:
 		if not (c.get("kw", []).has("Exhaust") and String(c.text).contains("Exhaust unless") and up.get("kw", []).has("Exhaust")
 				and String(up.get("keep", "")) == String(c.keep) and String(up.get("text", "")).contains("Exhaust unless")):
 			ok(false, "%s: a Kept card and its upgrade both say and carry Exhaust and the same keep" % c.name)
-	ok(kept == 15, "15 Kept cards in the data (%d)" % kept)
+	ok(kept == 21, "21 Kept cards in the data (%d)" % kept)
 	for id in ["bw_spiteful_guard", "du_the_crowd_watches", "ve_spit_through", "al_cauterize", "hand_it_back", "or_starlit_ward", "el_blot_spread"]:
 		var c: Dictionary = Data.CARDS[id]
 		if c.get("kw", []).has("Exhaust") and not c.has("keep") and String(c.text).ends_with(" Exhaust.") and Data.CARDS[id + "+"].get("kw", []).has("Exhaust"):

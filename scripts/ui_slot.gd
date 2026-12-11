@@ -95,21 +95,35 @@ func mark_primed(p: int, c: Dictionary) -> void:
 	add_child(l)
 	tooltip_text = "Primed +%d: %s\n%s" % [p, UiStyle.prime_plain(UiStyle.primed_text(String(c.get("text", "")), p)), tooltip_text]
 
-## A Kept card's chip ("Exhaust unless ..."): whether its place in this Ordo keeps it in the deck or burns it. The word
-## stands across the foot of the card's picture, clear of the name, the target line and the Primed mark.
+## A Kept card's chip ("Exhaust unless ..."): whether its place in this Ordo keeps it in the deck or burns it. No words
+## on the picture (Cole, 2026-12-11: they sat badly over the art): a card that will be kept looks like any other chip,
+## and one that will exhaust carries a small burnt card on the corner of its picture, the same burnt card the exhausted
+## pile is made of. The tooltip says which and why.
 func mark_kept(kept: bool, cond: String) -> void:
-	var l := UiStyle.label("kept" if kept else "exhausts", 13, UiStyle.font_it, UiStyle.BROWN if kept else Color(UiStyle.PRIME_INK))
-	l.name = "Kept"
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.position = Vector2(6, 38)
-	l.size = Vector2(min(70.0, size.x - 12.0), 16)
-	l.z_index = 1
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_theme_color_override("font_outline_color", UiStyle.PARCH_L)
-	l.add_theme_constant_override("outline_size", 6)
-	add_child(l)
 	var want: String = {"first": "first in the Ordo", "last": "last in the Ordo", "handoff": "played straight after another hero's card"}.get(cond, cond)
 	tooltip_text = ("Kept: it is %s, so it goes back to the deck." % want if kept else "Exhausts here: it is kept only when %s." % want) + "\n" + tooltip_text
+	if kept:
+		return
+	# a pale card under the burnt one, so its ragged ember edge shows against a dark picture
+	var back := ColorRect.new()
+	back.name = "Kept"
+	back.color = Color(UiStyle.PARCH_L.r, UiStyle.PARCH_L.g, UiStyle.PARCH_L.b, 0.92)
+	back.size = Vector2(22, 30)
+	back.position = Vector2(min(76.0, size.x - 6.0) - 24.0, 25)
+	back.pivot_offset = back.size / 2.0
+	back.rotation = 0.14
+	back.z_index = 1
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
+	var t := TextureRect.new()
+	t.texture = UiPile.CHARRED
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.position = Vector2(1, 1)
+	t.size = back.size - Vector2(2, 2)
+	t.modulate = Color(1.5, 1.4, 1.3)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	back.add_child(t)
 
 ## The largest font size from `hi` down to `lo` at which `text` fits in `w` pixels (`lo` if none does).
 static func _fit(text: String, font: Font, hi: int, lo: int, w: float) -> int:

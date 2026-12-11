@@ -3938,15 +3938,15 @@
 "fx": [
 {
 "t": "block",
-"n": 5
+"n": 6
 },
 {
 "t": "block",
-"n": 3,
+"n": 4,
 "if": "incoming_me"
 }
 ],
-"text": "Gain 5 Block, and 3 more if a foe means to strike you.",
+"text": "Gain 6 Block, and 4 more if a foe means to strike you. Exhaust unless this is last in the Ordo.",
 "cls": "alchemist",
 "use": [
 1,
@@ -3957,22 +3957,26 @@
 "cat": "physical",
 "art": "al_waxed_apron",
 "up": {
-"text": "Gain 6 Block, and 5 more if a foe means to strike you.",
+"text": "Gain 7 Block, and 6 more if a foe means to strike you. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "block",
-"n": 6
+"n": 7
 },
 {
 "t": "block",
-"n": 5,
+"n": 6,
 "if": "incoming_me"
 }
 ]
 },
 "flavour": "Waxed leather to the shin. Acid runs off it. So do most things.",
 "note": "The Alchemist turns a shoulder and a claw skids off the long waxed apron.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "al_overarm_throw": {
 "name": "Overarm Throw",
@@ -8442,32 +8446,6 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
-},
-{
-"t": "status",
-"n": 1,
-"s": "thorns",
-"to": "self",
-"per": "attackers",
-"k": 1
-}
-],
-"text": "Deal 4. Gain 1 Thorns, plus 1 for each foe that means to strike you.",
-"cls": "bulwark",
-"use": [
-1
-],
-"cat": "physical",
-"hit": [
-1
-],
-"art": "bw_spiked_boss",
-"up": {
-"text": "Deal 5. Gain 2 Thorns, plus 1 for each foe that means to strike you.",
-"fx": [
-{
-"t": "dmg",
 "n": 5
 },
 {
@@ -8478,11 +8456,41 @@
 "per": "attackers",
 "k": 1
 }
+],
+"text": "Deal 5. Gain 2 Thorns, plus 1 for each foe that means to strike you. Exhaust unless this is last in the Ordo.",
+"cls": "bulwark",
+"use": [
+1
+],
+"cat": "physical",
+"hit": [
+1
+],
+"art": "bw_spiked_boss",
+"up": {
+"text": "Deal 6. Gain 3 Thorns, plus 1 for each foe that means to strike you. Exhaust unless this is last in the Ordo.",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "status",
+"n": 3,
+"s": "thorns",
+"to": "self",
+"per": "attackers",
+"k": 1
+}
 ]
 },
 "flavour": "The ring handle is still on the door. Now there is a spike through it.",
 "note": "The Thornguard rams the spiked door into the front foe from rank 1.",
-"arch": "thornguard"
+"arch": "thornguard",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "bw_thorn_hedge": {
 "name": "Thorn Hedge",
@@ -8673,16 +8681,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "block",
-"n": 3,
+"n": 4,
 "to": "self",
 "if": "m.targeting_me"
 }
 ],
-"text": "Deal 4. If the target means to strike you, gain 3 Block.",
+"text": "Deal 6. If the target means to strike you, gain 4 Block. Exhaust unless it is played on a Handoff.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8695,26 +8703,30 @@
 ],
 "art": "bw_shield_rim",
 "up": {
-"text": "Deal 4. If the target means to strike you, gain 4 Block, plus 1 for each Hex on it, up to 9.",
+"text": "Deal 6. If the target means to strike you, gain 5 Block, plus 1 for each Hex on it, up to 10. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "block",
-"n": 4,
+"n": 5,
 "to": "self",
 "per": "m.hex",
 "k": 1,
-"max": 9,
+"max": 10,
 "if": "m.targeting_me"
 }
 ]
 },
 "flavour": "Meet the blow with the edge, not the face. A cursed arm swings slow.",
 "note": "The door's iron-bound edge cracks into a foe's raised arm mid-swing.",
-"arch": "core+hexweaver_hex"
+"arch": "core+hexweaver_hex",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "bw_ring_the_helm": {
 "name": "Ring the Helm",
@@ -17646,11 +17658,11 @@
 "fx": [
 {
 "t": "apply_attuned",
-"n": 1,
+"n": 2,
 "attr": "volatile"
 }
 ],
-"text": "Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned course.",
+"text": "Costs 1 less if another hero is already in the Ordo. Apply 2 Volatile of your attuned course. Exhaust unless it is played on a Handoff.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17666,9 +17678,10 @@
 ],
 "art": "el_spark",
 "up": {
-"text": "Retain. Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned course.",
+"text": "Retain. Costs 1 less if another hero is already in the Ordo. Apply 2 Volatile of your attuned course. Exhaust unless it is played on a Handoff.",
 "kw": [
-"Retain"
+"Retain",
+"Exhaust"
 ]
 },
 "flavour": "A spark is cheap. What it lands on is not.",
@@ -17678,7 +17691,11 @@
 "per": "others",
 "k": 1,
 "max": 1
-}
+},
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "el_twin_sigil": {
 "name": "Twin Glyphs",
@@ -23090,12 +23107,12 @@
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 5,
 "per": "t.doom",
 "k": 0.5
 }
 ],
-"text": "Deal 3, plus 1 per 2 Doom on the target.",
+"text": "Deal 5, plus 1 per 2 Doom on the target. Exhaust unless this is last in the Ordo.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -23111,11 +23128,11 @@
 ],
 "art": "hasten_the_end",
 "up": {
-"text": "Deal 5, plus 1 per 2 Doom on the target.",
+"text": "Deal 7, plus 1 per 2 Doom on the target. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 5,
+"n": 7,
 "per": "t.doom",
 "k": 0.5
 }
@@ -23123,7 +23140,11 @@
 },
 "flavour": "It was always going to happen. Why wait?",
 "note": "The Doomsayer brings the bell staff down on a doomed foe's head.",
-"arch": "doomsayer"
+"arch": "doomsayer",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "mirror_shard": {
 "name": "Mirror Shard",
@@ -31935,13 +31956,13 @@
 "fx": [
 {
 "t": "dmg",
-"n": 2,
+"n": 4,
 "per": "held_total",
 "k": 1,
-"max": 9
+"max": 12
 }
 ],
-"text": "Deal 2, plus 1 per stack you hold, at most 9 in all.",
+"text": "Deal 4, plus 1 per stack you hold, at most 12 in all. Exhaust unless this is last in the Ordo.",
 "cls": "vessel",
 "use": [
 2,
@@ -31955,20 +31976,24 @@
 ],
 "art": "ve_weight_of_it",
 "up": {
-"text": "Deal 3, plus 1 per stack you hold, at most 12 in all.",
+"text": "Deal 5, plus 1 per stack you hold, at most 15 in all. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 5,
 "per": "held_total",
 "k": 1,
-"max": 12
+"max": 15
 }
 ]
 },
 "flavour": "You laid all of this on them. Feel what it weighs.",
 "note": "The Vessel lowers one open palm onto a foe and the foe sags as if under a millstone.",
-"arch": "hearth"
+"arch": "hearth",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "ve_hearthstone": {
 "name": "Fireside",
