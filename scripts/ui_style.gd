@@ -73,6 +73,18 @@ static func load_fonts() -> void:
 	font_it = load("res://assets/fonts/IMFeENit28P.ttf")
 	font_sc = load("res://assets/fonts/IMFeENsc28P.ttf")
 	font_bl = load("res://assets/fonts/UnifrakturMaguntia-Book.ttf")
+	if OS.has_feature("web"):
+		add_symbol_fallback()
+
+## None of the game fonts carry arrows or marks such as → ▸ ✓ ✝ −. The desktop game borrows them
+## from the system's own fonts (Windows and macOS both have them); a browser has none to lend, so the
+## web demo showed boxes with codes in them (2026-12-10). There, and only there, a small DejaVu Sans
+## subset goes on the end of every game font's fallbacks.
+static func add_symbol_fallback() -> void:
+	var sym: FontFile = load("res://assets/fonts/SymbolsFallback-DejaVuSans.ttf")
+	for f in [font_rm, font_it, font_sc, font_bl]:
+		if not f.fallbacks.has(sym):
+			f.fallbacks = f.fallbacks + [sym]
 
 static func make_theme() -> Theme:
 	load_fonts()
