@@ -116,9 +116,10 @@ def charred(img):
     sc = (1 - smooth(gone + 0.16, gone + 0.50, b + (mid - 0.5) * 0.20)) * (1 - k)
     arr = arr * (1 - 0.45 * sc[..., None]) + np.array([58.0, 34.0, 18.0]) * (0.45 * sc[..., None])
     ember = np.array([168.0, 80.0, 24.0])          # the shader's ember, burnt low
-    e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.012, gone + 0.036, b))
-    # in runs: some of the rim, and only a glint on a hole (a ring of ember round each one read as a drawn circle)
-    e *= np.where(by_hole, smooth(0.56, 0.68, mid) * 0.8, smooth(0.45, 0.62, mid))
+    e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.014, gone + 0.040, b))
+    # the ember runs all the way round the rim, broken only by short stretches of plain char, so no side is left
+    # black (Cole, 2026-12-11); a hole gets only a glint (a ring of ember round each one read as a drawn circle)
+    e *= np.where(by_hole, smooth(0.56, 0.68, mid) * 0.8, 1.0 - 0.92 * smooth(0.60, 0.68, fine) * smooth(0.40, 0.55, mid))
     arr = arr * (1 - 0.85 * e[..., None]) + ember * (0.85 * e[..., None])
     # grey ash where the char is deepest and the ember has gone out
     ash = k * smooth(0.60, 0.78, fine) * (1 - e)
