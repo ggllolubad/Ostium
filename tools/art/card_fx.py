@@ -71,36 +71,58 @@ def lit_frame(alpha, height, base_a, base_b, grain):
 
 def charred(img):
     """A card back after the Exhaust burn (shaders/card_fx.gdshader: a charred band and an ember edge eat the card from
-    its edges inward): the same back with its edges eaten away unevenly, scorched black toward them, sooted all over, and
-    a dull line of ember where the burning stopped. For the exhausted pile (scripts/ui_pile.gd, Cole 2026-12-11)."""
+    its edges inward), for the exhausted pile (scripts/ui_pile.gd, Cole 2026-12-11). The card keeps its shape; what the
+    fire did to it is in the damage: notches bitten out of the rim, holes burnt through the face, scorch spreading
+    from each, the colour sooted out of it, and ember still showing in runs where the burning stopped. The door in the
+    middle is left whole, because the pile's count is written there."""
     w, h = img.size
     arr = np.asarray(img.convert("RGB")).astype(float)
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
-    edge = np.minimum(np.minimum(xx, yy), np.minimum(w - 1 - xx, h - 1 - yy)) / (w * 0.5)   # 0 at the rim, 1 mid-card
+    half = w * 0.5
     side = max(w, h)
-    fine = np.asarray(Image.fromarray((periodic_noise(256, 1.6, 41) * 255).astype(np.uint8)).resize((side, side)).crop((0, 0, w, h))).astype(float) / 255
-    broad = np.asarray(Image.fromarray((periodic_noise(256, 2.4, 43) * 255).astype(np.uint8)).resize((side * 2, side * 2)).crop((0, 0, w, h))).astype(float) / 255
-    # the card keeps its shape: the flame nibbled the rim all round and took a little more at two corners, no more
-    # (Cole, 2026-12-11: a corner burnt right off made the pile read as a slope, not a card)
-    bite = 0.07 * np.exp(-np.hypot(xx - (w - 1), yy) / (w * 0.16)) + 0.05 * np.exp(-np.hypot(xx, yy - (h - 1)) / (w * 0.14))
-    b = edge + (fine - 0.5) * 0.11 + (broad - 0.5) * 0.04 - bite
+
+    def noise(falloff, seed, zoom):
+        n = (periodic_noise(256, falloff, seed) * 255).astype(np.uint8)
+        return np.asarray(Image.fromarray(n).resize((side * zoom, side * zoom)).crop((0, 0, w, h))).astype(float) / 255
+
+    fine, broad, mid = noise(1.6, 41, 1), noise(2.4, 43, 2), noise(2.0, 47, 1)
 
     def smooth(lo, hi, v):
         t = np.clip((v - lo) / (hi - lo), 0, 1)
         return t * t * (3 - 2 * t)
 
+    # the rim: nibbled all round, with a few notches bitten deeper (x, y on the rim; how far in; how wide)
+    edge = np.minimum(np.minimum(xx, yy), np.minimum(w - 1 - xx, h - 1 - yy)) / half
+    b = edge + (fine - 0.5) * 0.11 + (broad - 0.5) * 0.04
+    for nx, ny, depth, width in [(w - 1, 6, 0.20, 0.17), (44, 0, 0.15, 0.10), (w - 1, 118, 0.13, 0.09),
+                                 (0, 160, 0.17, 0.13), (88, h - 1, 0.12, 0.08), (0, 52, 0.09, 0.07)]:
+        b = b - depth * np.exp(-(np.hypot(xx - nx, yy - ny) / (w * width)) ** 2)
+    # holes burnt through the face (centre, radius), clear of the door; each has a ragged rim of its own
+    holes = np.full_like(b, 9.0)
+    for hx, hy, hr, sx in [(110, 44, 8.5, 1.35), (27, 128, 6.0, 0.75), (113, 157, 4.0, 1.2), (37, 31, 3.0, 0.8), (97, 177, 2.6, 1.5)]:
+        d = (np.hypot((xx - hx) / sx, yy - hy) - hr) / half + (fine - 0.5) * 0.22 + (mid - 0.5) * 0.12
+        holes = np.minimum(holes, d + 0.052)
+    by_hole = holes < b                           # this part of the burn belongs to a hole, not the rim
+    b = np.minimum(b, holes)
     gone = 0.052                                  # eaten through below this
     alpha = smooth(gone - 0.012, gone + 0.012, b)
     grey = arr.mean(axis=2, keepdims=True)
-    arr = (arr * 0.55 + grey * 0.45) * 0.74        # soot: colour drained, everything darker
-    arr *= (1 - 0.35 * smooth(0.55, 0.75, broad))[..., None]   # scorch patches across the face
+    arr = (arr * 0.55 + grey * 0.45) * 0.76        # soot: colour drained, everything darker
+    arr *= (1 - 0.40 * smooth(0.52, 0.74, broad))[..., None]   # scorch patches across the face
     char = np.array([18.0, 9.0, 5.0])              # the shader's char colour
-    k = 1 - smooth(gone + 0.02, gone + 0.36, b + (fine - 0.5) * 0.14)
+    k = 1 - smooth(gone + 0.02, gone + 0.30, b + (fine - 0.5) * 0.16)
     arr = arr * (1 - 0.94 * k[..., None]) + char * (0.94 * k[..., None])
-    ember = np.array([150.0, 72.0, 22.0])          # the shader's ember, burnt low
-    e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.012, gone + 0.034, b))
-    e *= smooth(0.44, 0.62, broad)               # the ember shows in runs along the edge, not all round it
-    arr = arr * (1 - 0.8 * e[..., None]) + ember * (0.8 * e[..., None])
+    # brown scald between the black and the untouched card, so the burn has depth and is not a dark outline
+    sc = (1 - smooth(gone + 0.16, gone + 0.50, b + (mid - 0.5) * 0.20)) * (1 - k)
+    arr = arr * (1 - 0.45 * sc[..., None]) + np.array([58.0, 34.0, 18.0]) * (0.45 * sc[..., None])
+    ember = np.array([168.0, 80.0, 24.0])          # the shader's ember, burnt low
+    e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.012, gone + 0.036, b))
+    # in runs: some of the rim, and only a glint on a hole (a ring of ember round each one read as a drawn circle)
+    e *= np.where(by_hole, smooth(0.56, 0.68, mid) * 0.8, smooth(0.45, 0.62, mid))
+    arr = arr * (1 - 0.85 * e[..., None]) + ember * (0.85 * e[..., None])
+    # grey ash where the char is deepest and the ember has gone out
+    ash = k * smooth(0.60, 0.78, fine) * (1 - e)
+    arr = arr * (1 - 0.30 * ash[..., None]) + np.array([96.0, 92.0, 88.0]) * (0.30 * ash[..., None])
     out = np.dstack([np.clip(arr, 0, 255), alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
