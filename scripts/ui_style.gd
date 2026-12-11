@@ -241,8 +241,80 @@ static func rules_links(text: String) -> String:
 	out = out.replace("[url=Stable]Stable[/url]", "[url=Stable][color=#4d5a66]Stable[/color][/url]")
 	return out
 
-static func keyword_tip(card: Dictionary) -> String:
+## ---- Prime on a card (Cole, 2026-12-11) ----
+## A card about to take Prime shows the numbers it raises, raised, in PRIME_INK: burnt orange, apart from the rubric's
+## red (blood, doom) and from gold (holy things). The numbers are found in the card's own words: the base of a hit,
+## Block, healing, course stacks, a Conjoin and an Execute. "N more" clauses and "N per ..." rates are left as they
+## are (Prime adds once to the part, not to its rate), and nothing after "Rite:" changes (a Rite firing takes no Prime).
+const PRIME_INK := "c2560f"
+const PRIME_OPEN := "\u0001"
+const PRIME_CLOSE := "\u0002"
+const _COURSE_RE := "(?:Fire|Frost|Lightning|Water|Toxin|Void)"
+static var _prime_res: Array = []
+static var _prime_alt: RegEx = null
+
+static func _prime_patterns() -> Array:
+	if _prime_res.is_empty():
+		for p in [
+			"\\b[Dd]eals? (\\d+)\\b(?! (?:more|per|for each|for every|times)\\b)(?! to (?:every|each) foe per\\b)",
+			"\\btakes? (\\d+)\\b(?! (?:more|per|for each|for every|times|stacks?|stress|of)\\b)(?=[ ,.])",
+			"(?<!per )\\b(\\d+) Block\\b(?! (?:per|for each|for every)\\b)",
+			"\\b[Hh]eals? (\\d+)\\b(?! (?:more|per|for each)\\b)",
+			"\\b(?:[Aa]pply|[Hh]old) (\\d+) (?:Volatile |Stable )?(?:" + _COURSE_RE + "\\b|of your attuned course|of a course|of each course|of another course|of the one|stack)",
+			"\\b(?:and|then) (\\d+) (?:Volatile |Stable )?(?:" + _COURSE_RE + "\\b|of another course|of it\\b)",
+			_COURSE_RE + "\\b[^.\\d]{0,40}?\\band (\\d+) to (?:the|each) foes? (?:beside|behind)\\b",
+			"\\bExecute (\\d+)\\b(?! times)",
+			"\\bConjoin (\\d+)\\b",
+		]:
+			_prime_res.append(RegEx.create_from_string(p))
+		# "Deal 3, or 8 if ...": the other value of the same part, in the same sentence
+		_prime_alt = RegEx.create_from_string(PRIME_CLOSE + "[^.\\d" + PRIME_OPEN + "]{0,60}?, or (\\d+)\\b")
+	return _prime_res
+
+## The card's words with every number Prime raises replaced by the raised number between two marks (see prime_marks).
+static func primed_text(text: String, prime: int) -> String:
+	if prime <= 0:
+		return text
+	var cut := text.find("Rite:")
+	var head := text if cut < 0 else text.substr(0, cut)
+	var tail := "" if cut < 0 else text.substr(cut)
+	var spans := []
+	for re in _prime_patterns():
+		for m in (re as RegEx).search_all(head):
+			spans.append([m.get_start(1), m.get_end(1)])
+	spans.sort_custom(func(a, b): return a[0] < b[0])
+	var out := ""
+	var last := 0
+	for sp in spans:
+		if sp[0] < last:
+			continue
+		out += head.substr(last, sp[0] - last) + PRIME_OPEN + str(int(head.substr(sp[0], sp[1] - sp[0])) + prime) + PRIME_CLOSE
+		last = sp[1]
+	out += head.substr(last)
+	var out2 := ""
+	last = 0
+	for m in _prime_alt.search_all(out):
+		out2 += out.substr(last, m.get_start(1) - last) + PRIME_OPEN + str(int(m.get_string(1)) + prime) + PRIME_CLOSE
+		last = m.get_end(1)
+	out2 += out.substr(last)
+	return out2 + tail
+
+## For a RichTextLabel: the marked numbers in PRIME_INK, and a size larger when `big` (a font size) is given, so a
+## raised number stands out of its line at hand size.
+static func prime_marks(bb: String, big := 0) -> String:
+	if big > 0:
+		return bb.replace(PRIME_OPEN, "[color=#%s][font_size=%d]" % [PRIME_INK, big]).replace(PRIME_CLOSE, "[/font_size][/color]")
+	return bb.replace(PRIME_OPEN, "[color=#%s]" % PRIME_INK).replace(PRIME_CLOSE, "[/color]")
+
+## For a plain tooltip: the marks dropped.
+static func prime_plain(text: String) -> String:
+	return text.replace(PRIME_OPEN, "").replace(PRIME_CLOSE, "")
+
+static func keyword_tip(card: Dictionary, prime := 0) -> String:
 	var lines := [card.name + (" · cost X" if card.cost < 0 else " · cost %d" % card.cost), card.text]
+	if prime > 0:
+		lines[1] = prime_plain(primed_text(card.text, prime))
+		lines.insert(2, "Primed +%d: every number it raises is shown raised." % prime)
 	var seen := {}
 	var probe: String = card.text + " " + " ".join(card.get("kw", []))
 	if card.get("attr", "") == "stable":

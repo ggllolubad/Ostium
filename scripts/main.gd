@@ -1200,6 +1200,10 @@ func _rebuild_timeline() -> void:
 		var slot := UiSlot.new()
 		var nm: String = c.name + ((" (X=%d)" % a.x) if c.cost < 0 else "")
 		slot.setup(self, i, true, nm, sub, _roman(i + 1), Color(h.get("color", "ecdfc2")), UiStyle.INK, why, pw, "res://assets/art/cards/%s.jpg" % c.art)
+		# Prime (2026-12-11): a card that will take Prime says so on its chip
+		var pr: Array = preview.get("primes", [])
+		if why == "" and oi >= 0 and oi < pr.size() and int(pr[oi]) > 0 and Combat.takes_prime(c):
+			slot.mark_primed(int(pr[oi]), c)
 		timeline_plan.add_child(slot)
 		if i == plan.size() - 1 and plan.size() > _last_np and not resolving:
 			UiFlair.ribbon(slot, Color(h.get("color", "9c3d2b")).darkened(0.15))
@@ -1279,6 +1283,12 @@ var _hand_lesson := -1      # a lesson is pointing at a card in this hero's hand
 var _hand_lesson_frame := -10
 var _hand_seen := {}   # hero id -> the hand as last drawn, so newly drawn cards can be dealt in
 var _hand_round := {}  # hero id -> the round its hand was last shown in
+## The Prime the next card queued would take: what the plan so far leaves waiting (0 while a round resolves).
+func prime_next() -> int:
+	if resolving or preview.is_empty():
+		return 0
+	return int(preview.get("prime_next", 0))
+
 func _rebuild_hand() -> void:
 	_clear(kit_box)
 	_clear(hand_layer)
@@ -1320,7 +1330,12 @@ func _rebuild_hand() -> void:
 			b.size = Vector2(min(colw / 2 - 44, 124), 28)
 			b.add_theme_font_size_override("font_size", 14)
 			b.focus_mode = Control.FOCUS_NONE
-			b.tooltip_text = UiStyle.keyword_tip(c) + "\nKit: once per round."
+			var kp: int = prime_next() if Combat.takes_prime(c) else 0
+			b.tooltip_text = UiStyle.keyword_tip(c, kp) + "\nKit: once per round."
+			if kp > 0:
+				b.text += "  +%d" % kp
+				b.add_theme_color_override("font_color", Color(UiStyle.PRIME_INK))
+				b.add_theme_color_override("font_hover_color", Color(UiStyle.PRIME_INK))
 			var used: bool = _kit_queued(h.id, kid) or h.kit_used.get(kid, false)
 			b.disabled = resolving or used or c.cost > energy_left() or not owns_hero(h.id)
 			var k: String = kid
@@ -1358,6 +1373,7 @@ func _rebuild_hand() -> void:
 		for k in n:
 			var i: int = idxs[k]
 			var cv := UiCard.new()
+			cv.prime = prime_next()   # Prime waiting in the Ordo: the next card played takes it, so each shows it
 			cv.setup(self, h.id, i, h.hand[i])
 			cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H)
 			var pose := _hand_pose(h.id, k, n, h.id == hand_open)
@@ -1390,7 +1406,7 @@ func _rebuild_hand() -> void:
 		bb.custom_minimum_size = Vector2(0, 30)
 		bb.add_theme_font_size_override("font_size", 14)
 		bb.focus_mode = Control.FOCUS_NONE
-		bb.tooltip_text = UiStyle.keyword_tip(fc) + "\nBelt: used up when played. Costs no vigour. The front hero uses it."
+		bb.tooltip_text = UiStyle.keyword_tip(fc, prime_next() if Combat.takes_prime(fc) else 0) + "\nBelt: used up when played. Costs no vigour. The front hero uses it."
 		bb.set_meta("belt", fid)
 		var queued_belt := 0
 		for a in plan:

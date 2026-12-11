@@ -34,6 +34,7 @@ var rest_scale := 1.0
 var lift_pos := Vector2.ZERO
 var _tw: Tween
 var badge := ""
+var prime := 0   # the Prime this card would take if it were played next (set before setup); its numbers show raised
 var cost_label: Label = null
 const RARITY_COL := {"S": Color("6f5036"), "K": Color("6f5036"), "C": Color("2b1d12"), "U": Color("3f6fa0"), "R": Color("a9822f"), "X": Color("6d5a8a"), "F": Color("62804f"), "Curse": Color("9c3d2b")}
 
@@ -237,7 +238,11 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	var flav_h := 0.0
 	if fl != "" and UiStyle.font_it != null:
 		flav_h = UiStyle.font_it.get_multiline_string_size(fl, HORIZONTAL_ALIGNMENT_CENTER, W - 22, 12).y + 3.0
-	var plain: String = c.text
+	var primed: int = prime if prime > 0 and Combat.takes_prime(c) else 0
+	var shown: String = UiStyle.primed_text(c.text, primed)
+	var plain: String = UiStyle.prime_plain(shown)
+	if primed > 0:
+		plain += "\nPrimed +%d" % primed
 	# a card that scales with Scars says how many the hero carries (Cole, 2026-12-09: Scars show nowhere else, and only
 	# the cards that read them need the number, so it lives on those cards rather than as another chip over the head)
 	var scars_line := ""
@@ -260,7 +265,9 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 				continue
 			rules_fs -= 1
 	var rules := UiStyle.rich(rules_fs)
-	rules.text = "[center]" + UiStyle.rules_links(c.text) + ("\n[i][color=#8a1a14]%s[/color][/i]" % scars_line if scars_line != "" else "") \
+	rules.text = "[center]" + UiStyle.prime_marks(UiStyle.rules_links(shown), rules_fs + 3) \
+		+ ("\n[color=#%s]Primed +%d[/color]" % [UiStyle.PRIME_INK, primed] if primed > 0 else "") \
+		+ ("\n[i][color=#8a1a14]%s[/color][/i]" % scars_line if scars_line != "" else "") \
 		+ ("\n[color=#%s]%s[/color]" % [rider[1], UiStyle.rules_links(String(rider[0]))] if rider[0] != "" else "") + "[/center]"
 	rules.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rules.mouse_filter = Control.MOUSE_FILTER_PASS

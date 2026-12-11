@@ -32,7 +32,7 @@ FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "
       "draw", "energy", "bank", "add", "consume", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
       "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
       "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp"}
-QG = {"x", "consumed", "dealt", "killed", "prime_count", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",
+QG = {"x", "consumed", "dealt", "killed", "prime_count", "primed_actions", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",
       "incoming", "incoming_me", "attackers", "elements_all", "total_bleed", "total_frost", "total_hex", "total_doom", "ally_hurt",
       "ally_hurt75", "hero_dd", "hero_stress", "flasks", "flasks_used",
       "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",

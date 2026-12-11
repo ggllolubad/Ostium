@@ -61,7 +61,7 @@ const KEYWORDS := {
 	"Riposte": "When hit by an attack, strike back for its stacks; -1 per trigger.",
 	"Taunt": "Enemy single-target attacks must target this hero.",
 	"Guard": "Attacks aimed at the guarded ally hit the guardian instead.",
-	"Prime": "Empowers the next action in the queue, from any hero.",
+	"Prime": "Adds to every number on the next card in the Ordo, whichever hero plays it: each hit, Block, healing, course stacks, a Conjoin and an Execute. Hex, Bleed and other statuses are not raised.",
 	"Echo": "Replays at half power at the end of your plan.",
 	"Sly": "If this hero takes no action this round, it plays for free at the end of the Ordo, at the foremost foe it can reach.",
 	"Laid Open": "The next hero action against this foe this round resolves twice.",

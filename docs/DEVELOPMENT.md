@@ -131,6 +131,31 @@ A fight needs its room's three paintings and every figure's layers and shading m
 - In co-op and without a window (the headless tests) a fight is built at once, exactly as before: `FightLoad.background` is false without a window, and co-op is left alone so that every machine still begins a fight on the same message.
 - What is still done on the main thread, under the ink: building the figures, the hand and the Ordo. In the container (software rendering) that was 0.25 to 0.45 s of an original 1.1 to 1.9 s; the pictures were the rest.
 
+## Prime (2026-12-11)
+
+Ruled by Cole on 2026-12-11. Before it, Prime went to the first effect of the next card that could use it, on the first hit
+and first target only, and at half on course stacks. That put it on a card's small opening number and never on the part
+the player had in mind (13 of the 15 Execute cards deal damage first).
+
+- **Every part.** The whole Prime adds to every effect of the next card that has a number to raise: each hit on each
+  target, Block, healing, course stacks, a Conjoin and an Execute's mark (`Combat.PRIME_FX`, `Combat._take_prime`).
+  Nothing is halved.
+- **Once per kind per target, hits apart.** A hit is raised every time it lands. Every other part is raised once for
+  each target and kind of number (and course), so "Apply 3 Toxin, and 2 more if ..." takes the Prime once.
+- **Not raised.** Statuses (Hex, Doom, Bleed, Thorns, Might and the rest), anything a Rite fires, the second resolution
+  from Laid Open, an Echo (unless the hybrid keeps its Prime), and a course a hero's card lays on another hero
+  (`Combat._course_prime`). The Vessel's held stacks are raised.
+- **The count.** "Per Prime spent this round" (`prime_count`) counts points, once per action: Prime 3 used by a
+  three-part card counts 3. "Each primed action" (`primed_actions`, Powder Charge) counts actions.
+- **On screen.** `Combat.simulate` returns `primes` (what each queued action will take) and `prime_next` (what the next
+  card queued would take). A hand card, kit button or belt flask that would take Prime shows its raised numbers in
+  `UiStyle.PRIME_INK` with a "Primed +N" line, and a queued card's chip carries "+N" (`UiCard.prime`,
+  `UiSlot.mark_primed`). The numbers are found in the card's own words by `UiStyle.primed_text`: bases are raised,
+  "N more" clauses and "N per ..." rates are left alone.
+- **Not measured.** No sweep has run with this rule. The content budget tool (`tools/content/check_data.py --budget`)
+  now counts eight Fatebinder cards as over budget, because they read the points.
+- Test: `tests/prime_test.gd`.
+
 ## Version
 
 `PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.

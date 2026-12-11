@@ -5137,7 +5137,7 @@
 {
 "t": "dmg",
 "n": 4,
-"per": "prime_count",
+"per": "primed_actions",
 "k": 3
 }
 ],
@@ -5162,7 +5162,7 @@
 {
 "t": "dmg",
 "n": 6,
-"per": "prime_count",
+"per": "primed_actions",
 "k": 3
 }
 ]

@@ -16,7 +16,7 @@ STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thor
           "thrift": 5}   # one Thrift is one vigour off a later card: about a vigour, a little less as it can go unused
 TYPICAL = {"momentum": 3, "consumed": 4, "missing_hp": 14, "scars": 12, "hp_pct": 60, "armor": 3, "block": 8,
            "spectrum": 2, "elements": 2, "el_total": 4, "hex": 4, "doom": 4, "bleed": 4, "mark": 1, "x": 2, "omen": 2,
-           "played": 2, "prime_count": 1, "reactions": 1, "enemies": 3, "allies": 4, "total_bleed": 6, "total_hex": 6,
+           "played": 2, "prime_count": 3, "primed_actions": 1, "reactions": 1, "enemies": 3, "allies": 4, "total_bleed": 6, "total_hex": 6,
            "total_doom": 6, "total_frost": 3, "ailments": 3, "flasks": 2, "flasks_used": 1, "stress": 40, "thorns": 3,
            "dealt": 8, "incoming": 15, "incoming_me": 8, "attackers": 1, "ward": 2, "focus": 1, "riposte": 2,
            # vigour and Ordo reads, for a 3-hero company with 6 vigour and about 4 cards a round
