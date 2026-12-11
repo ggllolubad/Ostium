@@ -69,7 +69,9 @@ def lit_frame(alpha, height, base_a, base_b, grain):
     return np.clip(rgb, 0, 255), alpha
 
 
-def card_back():
+def card_back(door=True, name="back.png"):
+    """The card back. door=False leaves the ring empty and dark for a number: the pile counters beside the order
+    summary write how many cards the pile holds there (back_count.png, 2026-12-11)."""
     img = Image.new("RGB", (W, H), (33, 22, 14))
     d = ImageDraw.Draw(img)
     # crosshatch, two passes like the Living Ink shading
@@ -82,16 +84,20 @@ def card_back():
     cx, cy = W / 2, 250
     d.ellipse([cx - 112, cy - 112, cx + 112, cy + 112], outline=PARCH, width=3)
     d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=1)
-    # the door (ostium): a round arch with a keyhole
-    d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
-    d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
-    d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3)
-    d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3)
-    d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=1)
-    d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=1)
-    d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=1)
-    d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
-    d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
+    if door:
+        # the door (ostium): a round arch with a keyhole
+        d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
+        d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
+        d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3)
+        d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3)
+        d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=1)
+        d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=1)
+        d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=1)
+        d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
+        d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
+    else:
+        d.ellipse([cx - 99, cy - 99, cx + 99, cy + 99], fill=(24, 15, 9))
+        d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=1)
     # the six courses round the ring
     cols = [(196, 87, 63), (90, 120, 166), (169, 130, 47), (63, 111, 160), (98, 128, 79), (109, 90, 138)]
     for i, c in enumerate(cols):
@@ -116,7 +122,7 @@ def card_back():
     # edge falloff inside the frame
     inner = np.clip((e - 12) / 40, 0, 1)
     arr *= (0.7 + 0.3 * inner)[..., None]
-    Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").save(os.path.join(OUT, "back.png"))
+    Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").save(os.path.join(OUT, name))
 
 
 def leaf(d, x, y, sx, sy, s):
@@ -179,6 +185,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     noise_pack()
     card_back()
+    card_back(False, "back_count.png")
     rubric()
     blots()
     print("wrote", sorted(os.listdir(OUT)))

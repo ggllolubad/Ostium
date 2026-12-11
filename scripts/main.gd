@@ -63,6 +63,12 @@ var log_r: RichTextLabel
 var overlay: Control
 var deck_l: Label
 var summary_panel: PanelContainer
+## The open hand's draw deck and exhausted cards, as two stacks beside the order summary (Cole, 2026-12-11)
+var pile_draw: UiPile
+var pile_exhaust: UiPile
+var pile_cap: Label
+var pile_labels: Array = []
+var pile_hid := -1
 var summary_r: RichTextLabel
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
@@ -301,6 +307,24 @@ func _build_static() -> void:
 	summary_r.scroll_active = true
 	summary_r.mouse_filter = Control.MOUSE_FILTER_PASS
 	summary_panel.add_child(summary_r)
+	# the two piles: whose they are above, what each is beneath
+	pile_cap = UiStyle.label("", 13, UiStyle.font_sc, UiStyle.CREAM)
+	pile_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pile_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(pile_cap)
+	pile_draw = UiPile.new("draw")
+	add_child(pile_draw)
+	pile_exhaust = UiPile.new("exhaust")
+	add_child(pile_exhaust)
+	for word in ["draw", "exhausted"]:
+		var wl := UiStyle.label(word, 13, UiStyle.font_it, UiStyle.CREAM)
+		wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		wl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(wl)
+		pile_labels.append(wl)
+	for l in [pile_cap] + pile_labels:
+		l.add_theme_color_override("font_outline_color", UiStyle.INK)
+		l.add_theme_constant_override("outline_size", 4)
 	# the detail of one Ordo slot, shown while it is hovered
 	slot_detail = PanelContainer.new()
 	slot_detail.add_theme_stylebox_override("panel", ssb.duplicate())
@@ -388,8 +412,18 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_constant_override("outline_size", 5)
 	# the summary ends above the vigour disc and Play (playtest 2026-12-01: they hid its foot);
 	# a long Ordo scrolls inside it instead of growing the panel down over them
-	summary_panel.position = Vector2(1196, 768)
-	summary_r.custom_minimum_size = Vector2(370, 108)
+	# and it stands to the right of the two piles (Cole, 2026-12-11: the summary smaller and to the side, the draw
+	# deck and the exhausted cards beside it where the eye already goes before Play)
+	summary_panel.position = Vector2(1344, 768)
+	summary_r.custom_minimum_size = Vector2(222, 108)
+	pile_cap.position = Vector2(1192, 760)
+	pile_cap.size = Vector2(150, 18)
+	pile_draw.position = Vector2(1194, 778)
+	pile_exhaust.position = Vector2(1268, 778)
+	pile_labels[0].position = Vector2(1194, 870)
+	pile_labels[0].size = Vector2(72, 18)
+	pile_labels[1].position = Vector2(1266, 870)
+	pile_labels[1].size = Vector2(76, 18)
 	summary_panel.clip_contents = true
 	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)
@@ -1420,6 +1454,7 @@ func _rebuild_hand() -> void:
 	for h in s.heroes:
 		dl += "%s: draw %d · discard %d\n" % [h.name, h.draw.size(), h.discard.size()]
 	deck_l.text = dl
+	_refresh_piles()
 
 ## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
 func _rest_spacing(n: int, squeezed: bool) -> float:
@@ -1553,10 +1588,54 @@ func pad_step_hand(dir: int) -> void:
 	if pad != null:
 		pad.move_pointer(c - get_viewport().get_mouse_position())
 
+## Whose piles the two stacks show: the hero whose hand is open; with no hand open, the one shown last, then the
+## hero chosen, then the first of the company.
+func pile_hero() -> Dictionary:
+	if s.is_empty():
+		return {}
+	for id in [hand_open, pile_hid, active_hero]:
+		for h in s.heroes:
+			if h.id == id:
+				return h
+	return s.heroes[0] if not s.heroes.is_empty() else {}
+
+## The two stacks beside the order summary: the draw deck and the exhausted cards of pile_hero().
+func _refresh_piles() -> void:
+	if pile_draw == null:
+		return
+	var h := pile_hero()
+	var on: bool = not h.is_empty() and String(s.get("outcome", "")) == ""
+	for c in [pile_draw, pile_exhaust, pile_cap] + pile_labels:
+		c.visible = on
+	if not on:
+		return
+	var same: bool = pile_hid == h.id
+	pile_hid = h.id
+	pile_cap.text = h.name
+	pile_draw.set_count(h.draw.size(), same)
+	pile_exhaust.set_count(h.exhaust.size(), same)
+	var per: int = int(Combat.RULES.draw) + int(h.get("stats", {}).get("draw", 0)) + (1 if h.get("virtue", "") == "vigilant" else 0)
+	var dt := "%s's draw deck: %d %s. Draws %d a round." % [h.name, h.draw.size(), "card" if h.draw.size() == 1 else "cards", per]
+	var left := UiPile.rounds_left(h.draw.size(), per)
+	if left == 0:
+		dt += "\nEmpty: the %d discarded are shuffled back in at the next draw." % h.discard.size()
+	else:
+		dt += "\nIt lasts %d more %s of drawing; then the discarded cards (%d now) are shuffled back in." % [left, "round" if left == 1 else "rounds", h.discard.size()]
+		dt += "\nIn it, in no order: " + UiPile.names(h.draw) + "."
+	pile_draw.tooltip_text = dt
+	var et := "%s's exhausted cards: %d, out of the fight until it ends." % [h.name, h.exhaust.size()]
+	if not h.exhaust.is_empty():
+		et += "\n" + UiPile.names(h.exhaust) + "."
+	var soon: int = int(preview.get("state", {}).get("planned_out", {}).get(h.id, {}).get("exhaust", 0)) if not resolving else 0
+	if soon > 0:
+		et += "\n%d more when this Ordo is played." % soon
+	pile_exhaust.tooltip_text = et
+
 ## Opens one hero's hand (or none, with -1): every fan glides to its new place.
 func _open_hand(hid: int, at_x := -1.0) -> void:
 	var was := hand_open
 	hand_open = hid
+	_refresh_piles()
 	_hand_anchor = at_x if hid >= 0 else -1.0
 	_layout_hands()
 	if hovered_card != null and is_instance_valid(hovered_card):
