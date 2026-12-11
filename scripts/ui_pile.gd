@@ -10,8 +10,12 @@ extends Control
 ## An empty pile is the inked outline of where its cards would lie.
 
 const BACK := preload("res://assets/art/ui/card/pile_back.png")   # the card back, keyhole left out (tools/art/card_fx.py)
-const W := 70.0
-const H := 95.0
+const W0 := 70.0
+const H0 := 95.0
+## this pile's card size: W0 x H0 times the scale it was made with
+var W := W0
+var H := H0
+var k_size := 1.0
 const DOOR_Y := 263.0 / 504.0   # the middle of the door's opening, down the card
 
 var kind := "draw"
@@ -19,8 +23,11 @@ var count := -1
 var _blot: Texture2D = null
 var _tw: Tween = null
 
-func _init(k := "draw") -> void:
+func _init(k := "draw", scale_by := 1.0) -> void:
 	kind = k
+	k_size = scale_by
+	W = W0 * scale_by
+	H = H0 * scale_by
 	custom_minimum_size = Vector2(W + 10.0, H + 12.0)
 	size = custom_minimum_size
 	pivot_offset = Vector2(W / 2.0 + 4.0, H + 4.0)
@@ -62,7 +69,7 @@ func _draw() -> void:
 	var base := Vector2(5.0, 9.0)
 	var k := layers(n)
 	var txt := str(n)
-	var fs := 21 if n < 10 else 15   # two figures still stand inside the door
+	var fs := int(round((21.0 if n < 10 else 15.0) * k_size))   # two figures still stand inside the door
 	var ink := UiStyle.CREAM
 	if k == 0:
 		# nothing here: the place is marked in ink, dashed, like a space left on the page
@@ -128,3 +135,14 @@ static func rounds_left(cards: int, per_round: int) -> int:
 	if cards <= 0 or per_round <= 0:
 		return 0
 	return int(ceil(float(cards) / float(per_round)))
+
+## The same names one to a line for the wide layout, at most max_lines of them; the rest are counted on the last line.
+static func lines(ids: Array, max_lines: int) -> String:
+	var all: PackedStringArray = names(ids).split(", ", false)
+	if all.size() <= max_lines:
+		return "\n".join(all)
+	var out: Array = []
+	for i in max_lines - 1:
+		out.append(all[i])
+	out.append("and %d more" % (all.size() - (max_lines - 1)))
+	return "\n".join(out)

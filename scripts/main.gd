@@ -69,6 +69,11 @@ var pile_exhaust: UiPile
 var pile_cap: Label
 var pile_labels: Array = []
 var pile_hid := -1
+## MOCK (2026-12-11): the order summary taken off the fight screen and the two piles given its room, larger, each
+## with what is in it written beside it. PILES_WIDE false is the layout with the summary.
+const PILES_WIDE := true
+const PILE_K := 88.0 / 70.0
+var pile_lists: Array = []
 var summary_r: RichTextLabel
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
@@ -312,10 +317,21 @@ func _build_static() -> void:
 	pile_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pile_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pile_cap)
-	pile_draw = UiPile.new("draw")
+	pile_draw = UiPile.new("draw", PILE_K if PILES_WIDE else 1.0)
 	add_child(pile_draw)
-	pile_exhaust = UiPile.new("exhaust")
+	pile_exhaust = UiPile.new("exhaust", PILE_K if PILES_WIDE else 1.0)
 	add_child(pile_exhaust)
+	for i in 2:
+		var ll := UiStyle.label("", 13, UiStyle.font_it, UiStyle.CREAM)
+		ll.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ll.clip_text = true
+		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		ll.add_theme_constant_override("line_spacing", -2)
+		ll.add_theme_color_override("font_outline_color", UiStyle.INK)
+		ll.add_theme_constant_override("outline_size", 4)
+		ll.visible = false
+		add_child(ll)
+		pile_lists.append(ll)
 	for word in ["draw", "exhausted"]:
 		var wl := UiStyle.label(word, 13, UiStyle.font_it, UiStyle.CREAM)
 		wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -425,6 +441,27 @@ func _layout_overlay(tl: Panel) -> void:
 	pile_labels[0].size = Vector2(80, 18)
 	pile_labels[1].position = Vector2(1267, 876)
 	pile_labels[1].size = Vector2(80, 18)
+	if PILES_WIDE:
+		# each pile with its own column of writing to its right: whose and what it is, then the cards in it
+		summary_panel.visible = false
+		pile_draw.position = Vector2(1188, 760)
+		pile_exhaust.position = Vector2(1390, 760)
+		pile_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pile_cap.add_theme_font_size_override("font_size", 15)
+		pile_cap.position = Vector2(1292, 766)
+		pile_cap.size = Vector2(96, 20)
+		pile_labels[0].horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pile_labels[0].position = Vector2(1292, 784)
+		pile_labels[0].size = Vector2(96, 18)
+		pile_labels[1].horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pile_labels[1].add_theme_font_override("font", UiStyle.font_sc)
+		pile_labels[1].add_theme_font_size_override("font_size", 15)
+		pile_labels[1].position = Vector2(1494, 766)
+		pile_labels[1].size = Vector2(96, 20)
+		pile_lists[0].position = Vector2(1292, 802)
+		pile_lists[0].size = Vector2(96, 86)
+		pile_lists[1].position = Vector2(1494, 786)
+		pile_lists[1].size = Vector2(96, 102)
 	summary_panel.clip_contents = true
 	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)
@@ -1606,8 +1643,8 @@ func _refresh_piles() -> void:
 		return
 	var h := pile_hero()
 	var on: bool = not h.is_empty() and String(s.get("outcome", "")) == ""
-	for c in [pile_draw, pile_exhaust, pile_cap] + pile_labels:
-		c.visible = on
+	for c in [pile_draw, pile_exhaust, pile_cap] + pile_labels + pile_lists:
+		c.visible = on and (PILES_WIDE or not pile_lists.has(c))
 	if not on:
 		return
 	var same: bool = pile_hid == h.id
@@ -1631,6 +1668,14 @@ func _refresh_piles() -> void:
 	if soon > 0:
 		et += "\n%d more when this Ordo is played." % soon
 	pile_exhaust.tooltip_text = et
+	if PILES_WIDE:
+		var left_n := UiPile.rounds_left(h.draw.size(), per)
+		pile_labels[0].text = "reshuffles now" if left_n == 0 else ("lasts 1 round" if left_n == 1 else "lasts %d rounds" % left_n)
+		pile_labels[1].text = "Exhausted"
+		pile_lists[0].visible = true
+		pile_lists[1].visible = true
+		pile_lists[0].text = UiPile.lines(h.draw, 5)
+		pile_lists[1].text = UiPile.lines(h.exhaust, 6) if not h.exhaust.is_empty() else "none yet"
 
 ## Opens one hero's hand (or none, with -1): every fan glides to its new place.
 func _open_hand(hid: int, at_x := -1.0) -> void:
