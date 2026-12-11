@@ -36,16 +36,16 @@ QG = {"x", "consumed", "dealt", "killed", "prime_count", "primed_actions", "reac
       "incoming", "incoming_me", "attackers", "elements_all", "total_bleed", "total_frost", "total_hex", "total_doom", "ally_hurt",
       "ally_hurt75", "hero_dd", "hero_stress", "flasks", "flasks_used",
       "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",
-      "handoff", "first", "last", "lost", "carried", "base_cost", "grown", "foes_frosted"}
+      "handoff", "first", "last", "lost", "burnt", "carried", "base_cost", "grown", "foes_frosted"}
 STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
           "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
           "twice", "telltale"}   # twice: Laid Open (2026-12-08); telltale: Telltale (2026-12-09)
 ELS = {"fire", "frost", "lightning", "water", "toxin", "void"}
 QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "played", "resolve", "missing_hp", "hp_pct", "dd", "rank",
-      "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "discard", "hand",
+      "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "exhausted", "discard", "hand",
       "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
       "held_min", "lost_round"} | ELS | STATUS | {"held_" + e for e in ELS}
-KW = {"Exhaust", "Retain", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
+KW = {"Exhaust", "Retain", "Wake", "Kindled", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
       "Unplayable", "Temporary"}
 RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
 TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
@@ -169,6 +169,15 @@ for cid, c in CARDS.items():
                 err(cid, f"{label} of a Kept card must say 'Exhaust unless ...'")
     elif "Exhaust unless" in c.get("text", ""):
         err(cid, "text says 'Exhaust unless' but the card has no keep")
+    # Wake and Kindled (2026-12-11): the keyword, the wording and the data agree
+    for label, cc in (("card", c), ("upgrade", {**c, **c.get("up", {})})):
+        kws = cc.get("kw", [])
+        if ("Wake" in kws) != (cc.get("cost_less", {}).get("per") == "burnt"):
+            err(cid, f"{label}: Wake and cost_less per 'burnt' go together")
+        if "Wake" in kws and (cc["cost_less"].get("max") != 2 or not cc.get("text", "").startswith("Wake. ")):
+            err(cid, f"{label}: a Wake card takes at most 2 off and its text starts 'Wake. '")
+        if ("Kindled" in kws) != cc.get("text", "").startswith("Kindled. "):
+            err(cid, f"{label}: the Kindled keyword and text starting 'Kindled. ' go together")
     # "Pay N HP:" cards (2026-12-11): the price is paid first and in full, or the card fizzles (Combat.check_action)
     if "pay" in c:
         n = c["pay"]

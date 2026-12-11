@@ -21,7 +21,9 @@ TYPICAL = {"momentum": 3, "consumed": 4, "missing_hp": 14, "scars": 12, "hp_pct"
            "dealt": 8, "incoming": 15, "incoming_me": 8, "attackers": 1, "ward": 2, "focus": 1, "riposte": 2,
            # vigour and Ordo reads, for a 3-hero company with 6 vigour and about 4 cards a round
            "vigour_left": 1, "vigour_spent": 5, "vigour_pool": 6, "cost": 1, "ordo_pos": 2.5, "ordo_len": 4, "ordo_after": 1.5,
-           "spent_before": 2.5, "heroes_before": 1, "handoff": 0.6, "first": 0.25, "last": 0.25, "lost": 3, "carried": 1, "base_cost": 1.5}
+           "spent_before": 2.5, "heroes_before": 1, "handoff": 0.6, "first": 0.25, "last": 0.25, "lost": 3, "carried": 1, "base_cost": 1.5,
+           # the exhaust update: typical cards exhausted earlier in the Ordo, and a hero's exhausted pile mid-fight
+           "burnt": 1, "exhausted": 3}
 MULT = {"S": 0.95, "C": 1.0, "U": 1.15, "R": 1.3, "X": 1.2, "K": 0.7, "N": 1.0, "W": 1.1, "F": 1.0}
 
 
@@ -89,7 +91,7 @@ def report(cards):
             pts *= 1.5   # an Echo replays the card at half value after the Ordo
         if c.get("cost_less"):
             cl = c["cost_less"]
-            off = float(cl.get("k", 1)) * {"ordo": 2, "heroes": 1.5, "others": 1, "attacks": 1}.get(cl.get("per"), _qty(cl.get("per", "")))
+            off = float(cl.get("k", 1)) * {"ordo": 2, "heroes": 1.5, "others": 1, "attacks": 1, "burnt": 1}.get(cl.get("per"), _qty(cl.get("per", "")))
             off = min(off, float(cl.get("max", off)), float(cost) if isinstance(cost, int) else 0)
             pts += 6 * off * 0.7   # vigour it saves, counted like a condition
         if r == "F":

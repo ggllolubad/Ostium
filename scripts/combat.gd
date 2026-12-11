@@ -220,7 +220,8 @@ static func start_round(s: Dictionary) -> void:
 	s.first_actor = -1
 	s.last_actor = -1
 	s.prev_actor = -1
-	for k in ["ordo_pos", "ordo_len", "ordo_spent_before", "ordo_attacks", "vigour_spent", "vigour_left", "banked"]:
+	s.pending_burn = {}
+	for k in ["ordo_pos", "ordo_len", "ordo_spent_before", "ordo_attacks", "ordo_burnt", "vigour_spent", "vigour_left", "banked"]:
 		s[k] = 0
 	s.ordo_heroes = []
 	s.echoes = []
@@ -500,6 +501,16 @@ static func order_plan(s: Dictionary, plan: Array) -> Array:
 	s.ordo_spent_before = 0
 	s.ordo_heroes = []
 	s.ordo_attacks = 0
+	# the burn ledger (exhaust update, 2026-12-11). ordo_burnt: cards that have gone to an exhausted pile so far in this
+	# Ordo, any hero's (Wake and Kindled read it). pending_burn: per hero, this plan's exhausting cards that have not
+	# resolved yet. commit_cards puts every played card in its pile at once, so the pile count a card reads
+	# ("exhausted") takes these back out: a card burns when it is played, not when the Ordo is.
+	s.ordo_burnt = 0
+	var pend := {}
+	for a in plan:
+		if a.get("source", "") == "hand" and _burn_kw(a.card):
+			pend[a.hero] = int(pend.get(a.hero, 0)) + 1
+	s.pending_burn = pend
 	if s.get("sim", false):
 		# what committing this plan would move, per hero: out of hand, into discard or exhaust (see q, pile reads)
 		var po := {}
@@ -508,8 +519,7 @@ static func order_plan(s: Dictionary, plan: Array) -> Array:
 				continue
 			var d: Dictionary = po.get(a.hero, {"hand": 0, "discard": 0, "exhaust": 0})
 			d.hand -= 1
-			var kw: Array = card(a.card).get("kw", [])
-			if kw.has("Exhaust") or kw.has("Rite"):
+			if _burn_kw(a.card):   # as commit_cards files it (a Temporary card too: it used to be counted as a discard here)
 				d.exhaust += 1
 			else:
 				d.discard += 1
@@ -524,6 +534,11 @@ static func order_plan(s: Dictionary, plan: Array) -> Array:
 		else:
 			first.append(a)
 	return first + last
+
+## True for a card that commit_cards files with the exhausted cards when it is played from the hand.
+static func _burn_kw(cid: String) -> bool:
+	var kw: Array = card(cid).get("kw", [])
+	return kw.has("Exhaust") or kw.has("Rite") or kw.has("Temporary")
 
 static func _deals_damage(c: Dictionary) -> bool:
 	for f in c.get("fx", []):
@@ -559,6 +574,7 @@ static func cost_of(s: Dictionary, h: Dictionary, cid: String) -> int:
 			"heroes": v = s.get("ordo_heroes", []).size()
 			"others": v = s.get("ordo_heroes", []).size() - (1 if s.get("ordo_heroes", []).has(h.id) else 0)
 			"attacks": v = int(s.get("ordo_attacks", 0))
+			"burnt": v = int(s.get("ordo_burnt", 0))   # Wake: cards exhausted before this one in the Ordo, any hero's
 			_: v = q(s, h, h, String(cl.get("per", "")), {})
 		var off := int(floor(v * float(cl.get("k", 1))))
 		if cl.has("max"):
@@ -582,6 +598,9 @@ static func check_action(s: Dictionary, a: Dictionary) -> String:
 		return "stunned this round"
 	if a.source == "belt" and h.get("flask_round", false):
 		return "one flask per hero a round"
+	# Kindled: plays only when a card has been exhausted before it in this Ordo, by any hero
+	if a.source == "hand" and c.get("kw", []).has("Kindled") and not a.get("echo", false) and int(s.get("ordo_burnt", 0)) < 1:
+		return "Kindled: no card has been exhausted before it in the Ordo"
 	# "Pay N HP:" (Cole, 2026-12-11): a hero's own cards never take him below 1 HP, so a price he cannot pay in full
 	# is not paid at all and the card does nothing
 	if int(c.get("pay", 0)) > 0 and int(h.hp) - 1 < int(c.pay):
@@ -734,6 +753,13 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 				h.exhaust.remove_at(at)
 				h.discard.append(a.card)
 				_log(s, "%s keeps %s." % [h.get("name", "?"), c.name])
+	var burning: bool = exhausts(s, a)   # judged before its place is counted, as keeps() is
+	var burnt_before: int = int(s.get("ordo_burnt", 0))
+	if a.get("source", "") == "hand" and not a.get("echo", false) and _burn_kw(a.card):
+		var pb: Dictionary = s.get("pending_burn", {})
+		pb[a.hero] = max(0, int(pb.get(a.hero, 0)) - 1)
+	if burning:
+		s.ordo_burnt = burnt_before + 1   # a fizzled card burns too: it is in the pile either way
 	if not a.get("echo", false):
 		s.ordo_pos = int(s.get("ordo_pos", 0)) + 1   # a fizzled card still holds its place, so the true last reads last
 	if reason != "":
@@ -757,6 +783,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	var handoff: bool = s.get("prev_actor", -1) != -1 and s.get("prev_actor", -1) != h.id
 	var ctx := {"x": a.get("x", 0), "course": int(a.get("course", -1)), "half": a.get("echo", false), "prime": 0 if a.get("echo", false) else s.prime,
 		"follow": a.get("target", -1) != -1 and a.get("target", -1) == s.last_target,
+		"burnt": burnt_before, "burning": burning,
 		"cost": int(a.get("cost", 0)), "base_cost": max(0, int(c.cost)), "handoff": handoff, "heroes_before": s.get("ordo_heroes", []).size() - (1 if s.get("ordo_heroes", []).has(h.id) else 0)}
 	var thrifted: bool = a.get("thrift", false) if a.has("thrift") else (int(c.cost) > 0 and int(a.get("cost", 0)) < int(c.cost))
 	if a.get("source", "") == "hand" and h.st.get("thrift", 0) > 0 and not a.get("echo", false) and thrifted:
@@ -1102,6 +1129,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 	match key:
 		"x": return ctx.get("x", 0)
 		"lost": return ctx.get("lost", 0)
+		"burnt": return ctx.get("burnt", s.get("ordo_burnt", 0))   # cards exhausted before this one in the Ordo
 		"carried": return s.get("carried", 0)
 		"base_cost": return ctx.get("base_cost", 0)
 		"vigour_left": return s.get("vigour_left", 0)
@@ -1264,6 +1292,16 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 				var pl: Dictionary = s.get("planned_out", {}).get(u.id, {})
 				n += int(pl.get(key, 0))
 			return max(0, n)
+		"exhausted":
+			# "your exhausted cards": the pile as it stands when this card is played. Cards later in the Ordo have not
+			# burnt yet, and the card being played does not count itself.
+			var ex: int = u.get("exhaust", []).size()
+			if s.get("sim", false) and u.get("side", "") == "hero":
+				ex += int(s.get("planned_out", {}).get(u.id, {}).get("exhaust", 0))
+			ex -= int(s.get("pending_burn", {}).get(u.get("id", -1), 0))
+			if ctx.get("burning", false) and u == actor:
+				ex -= 1
+			return max(0, ex)
 		"debuffs": return _debuff_count(u)
 	if Data.ELEMENTS.has(key):
 		return u.elements[key]
