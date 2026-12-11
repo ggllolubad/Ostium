@@ -72,8 +72,10 @@ var pile_labels: Array = []
 var pile_subs: Array = []
 var pile_hid := -1
 const PILE_K := 84.0 / 70.0
-## MOCK (2026-12-11): the belt as a third pile. Pointing at it opens the flasks on it as cards, the way pointing
-## at a hero's hand opens the hand; away from it they go back into the pile.
+## The belt is a third pile (Cole, 2026-12-11; it was a row of parchment buttons above the corner). Pointing at it
+## opens the flasks on it as cards, the way pointing at a hero's hand opens the hand; away from it they go back into
+## the pile. The rules have not moved: a flask is in no deck, draw or pile, costs no vigour, and the hero in the
+## front rank uses it, one a round.
 var pile_belt: UiPile
 var belt_layer: Control
 var belt_open := false
@@ -338,7 +340,6 @@ func _build_static() -> void:
 		add_child(l)
 	belt_layer = Control.new()
 	belt_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	belt_layer.z_index = 6
 	add_child(belt_layer)
 	# the detail of one Ordo slot, shown while it is hovered
 	slot_detail = PanelContainer.new()
@@ -448,10 +449,11 @@ func _layout_overlay(tl: Panel) -> void:
 	move_child(summary_panel, log_panel.get_index())
 	# the piles: each bottom card's foot at y 888, just above the vigour disc; a full pile's top card rises to the
 	# foot of the flask belt's row (y 762)
-	# three piles in a row, each bottom card's foot at y 888, each named in a line above it
+	# three piles in a row: the belt, the open hand's draw deck, its exhausted cards (Cole, 2026-12-11). Each bottom
+	# card's foot is at y 888 and each pile is named in a line above it.
 	var pxs := [1200.0, 1334.0, 1468.0]
-	var piles := [pile_draw, pile_exhaust, pile_belt]
-	var caps := [pile_cap, pile_labels[0], pile_labels[1]]
+	var piles := [pile_belt, pile_draw, pile_exhaust]
+	var caps := [pile_labels[1], pile_cap, pile_labels[0]]
 	for i in 3:
 		var pl: UiPile = piles[i]
 		pl.position = Vector2(pxs[i], 888.0) - pl.card_rect().position - Vector2(0.0, pl.H)
@@ -462,8 +464,18 @@ func _layout_overlay(tl: Panel) -> void:
 	deck_l.visible = false
 	energy_view.position = Vector2(1188, 890)
 	energy_view.scale = Vector2(0.72, 0.72)
-	commit_btn.position = Vector2(1290, 930)
+	# Play stands level with the vigour disc (Cole, 2026-12-11): the disc's centre is at y 935 (energy_view at y 890,
+	# its centre 62 down at scale 0.72), and the wax plate's visible middle is 28.5 below the button's top.
+	commit_btn.position = Vector2(1290, 906)
 	commit_btn.size = Vector2(294, 56)
+	# its words sit in the middle of the plate: the red buttons' own margins (6 above, 10 below) left them high
+	var cm := StyleBoxEmpty.new()
+	cm.content_margin_left = 16
+	cm.content_margin_right = 16
+	cm.content_margin_top = PLAY_PAD_TOP
+	cm.content_margin_bottom = 16 - PLAY_PAD_TOP
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		commit_btn.add_theme_stylebox_override(st, cm)
 
 var room_glow: ColorRect = null
 
@@ -1327,6 +1339,9 @@ func set_active(hid: int) -> void:
 ## mouse along the row opens each hand in turn. Hovering a card in the open hand lifts it to full size. No list and no
 ## panel: the cards are the menu.
 const REST_SCALE := 0.5
+const PLAY_PAD_TOP := 10      # Play the Ordo: space above its words (16 less this below them)
+const OPEN_FAN_DEG := 2.4    # an open hand's tilt, degrees for each card away from the middle one (was 1.2)
+const OPEN_FAN_DIP := 2.0    # and how far its outer cards drop, px times that distance squared (was 0.8)
 const OPEN_SCALE := 0.7     # an open hand; a long hand opens smaller, down to OPEN_SCALE_MIN, before its cards overlap
 const OPEN_SCALE_MIN := 0.62
 const REST_W := 172.0       # how wide a resting fan may be
@@ -1530,8 +1545,9 @@ func _hand_pose(hid: int, k: int, n: int, open: bool) -> Array:
 	var spacing := _hand_open_sp if open else _rest_spacing(n, hand_open >= 0 and int(_hand_n.get(hand_open, 0)) > 0)
 	# a resting fan is held like cards in a hand; its whole spread stays within 18 degrees, and its outer cards dip
 	# only a little, so a long hand never hangs over the buttons below it
-	var rot := deg_to_rad(off * (1.2 if open else min(5.0, 18.0 / max(1, n - 1))))
-	var dip: float = off * off * 0.8 if open else min(off * off * 2.0, 5.0)
+	# an open hand keeps a little of the fan (Cole, 2026-12-11: dead upright it read as a row, not a hand of cards)
+	var rot := deg_to_rad(off * (OPEN_FAN_DEG if open else min(5.0, 18.0 / max(1, n - 1))))
+	var dip: float = off * off * OPEN_FAN_DIP if open else min(off * off * 2.0, 5.0)
 	var px := c + off * spacing - UiCard.W / 2.0
 	var py: float = ROW_Y - (8.0 if open else 16.0) - UiCard.H + dip
 	return [Vector2(px, py), rot, sc, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
@@ -1592,8 +1608,15 @@ func pad_step_hand(dir: int) -> void:
 	if order.is_empty():
 		return
 	var at := order.find(hand_open)
-	var to: int = order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1]
-	var c := hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
+	var c := Vector2.ZERO
+	if belt_open and dir > 0:
+		return   # the belt is the last stop to the right
+	if not _belt_cards.is_empty() and dir > 0 and at == order.size() - 1:
+		# past the rightmost hand: on to the belt's pile, which opens under the pointer
+		c = pile_belt.get_global_rect().position + pile_belt.card_rect().get_center()
+	else:
+		var to: int = order[order.size() - 1] if belt_open else (order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1])
+		c = hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
 	var pad := get_node_or_null("/root/Pad")
 	if pad != null:
 		pad.move_pointer(c - get_viewport().get_mouse_position())
@@ -1618,7 +1641,6 @@ func _refresh_piles() -> void:
 	var on: bool = not h.is_empty() and String(s.get("outcome", "")) == ""
 	for c in [pile_draw, pile_exhaust, pile_belt, pile_cap] + pile_labels:
 		c.visible = on
-	belt_layer.visible = on
 	if not on:
 		return
 	var same: bool = pile_hid == h.id
@@ -1641,7 +1663,7 @@ func _refresh_piles() -> void:
 	pile_exhaust.tooltip_text = et
 	_rebuild_belt()
 
-## MOCK: the places on the belt still to show as cards: every flask but the ones already queued in the Ordo.
+## The places on the belt still to show as cards: every flask but the ones already queued in the Ordo.
 func _belt_shown() -> Array:
 	var out: Array = []
 	var queued := {}
@@ -1664,9 +1686,9 @@ func _belt_pose(k: int, n: int, open: bool) -> Array:
 		return [home - Vector2(UiCard.W / 2.0, UiCard.H) + Vector2(0.0, pile_belt.H / 2.0), 0.0, 0.3, home]
 	var cw := UiCard.W * BELT_SCALE
 	var sp: float = min(cw + 8.0, (396.0 - cw) / max(1, n - 1))
-	var cxm := 1390.0 + (float(k) - (n - 1) / 2.0) * sp
-	var px := cxm - UiCard.W / 2.0
-	return [Vector2(px, 888.0 - UiCard.H), 0.0, BELT_SCALE, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
+	var off := float(k) - (n - 1) / 2.0
+	var px := 1390.0 + off * sp - UiCard.W / 2.0
+	return [Vector2(px, 888.0 - UiCard.H + off * off * OPEN_FAN_DIP), deg_to_rad(off * OPEN_FAN_DEG), BELT_SCALE, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
 
 ## The screen the open belt covers (its row of cards, with a little margin).
 func _belt_rect() -> Rect2:
@@ -1836,7 +1858,7 @@ func hero_face(h: Dictionary) -> Texture2D:
 
 ## Only one fan card is lifted at a time.
 func card_hovered(cv: UiCard, on: bool) -> void:
-	if coop_on() and owns_hero(cv.hero_id):
+	if coop_on() and owns_hero(cv.hero_id) and cv.hand_index >= 0:
 		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
 		Sfx.play("card.hover")
@@ -2082,6 +2104,7 @@ func _process(dt: float) -> void:
 	# being played (Cole, 2026-12-07 and 12-08: it stayed on screen in the yard, then on the chart and the other screens)
 	kit_box.visible = board.visible and not s.is_empty() and String(s.get("outcome", "")) == "" \
 		and (hub == null or not hub.visible) and (run_ui == null or not run_ui.visible)
+	belt_layer.visible = kit_box.visible   # the belt's opened cards: only while a fight is being played
 	if ordo_strip == null:
 		return
 	var m := get_global_mouse_position()
@@ -2168,7 +2191,7 @@ func on_card_clicked(hid: int, idx: int) -> void:
 	if resolving or not owns_hero(hid):
 		return
 	if idx <= -100:
-		# MOCK: a flask card from the belt (hand_index -100 - its place on the belt)
+		# a flask card from the belt (its hand_index is -100 less its place on the belt): the front hero uses it
 		var bi: int = -100 - idx
 		if bi < s.get("belt", []).size():
 			_begin_action({"hero": hid, "card": s.belt[bi], "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0})
@@ -3431,12 +3454,7 @@ func _tutor_targets() -> void:
 			if c is Button and c.has_meta("kit"):
 				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 		return r)
-	Tutor.provide("belt", func(_x) -> Rect2:   # the belt's flask buttons
-		var r := Rect2()
-		for c in kit_box.get_children():
-			if c is Button and c.has_meta("belt"):
-				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
-		return r)
+	Tutor.provide("belt", func(_x) -> Rect2: return pile_belt.get_global_rect())   # the belt's pile
 	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
 		for c in hand_layer.get_children():
 			if c is Button and String(c.get_meta("kit", "")) == kid:

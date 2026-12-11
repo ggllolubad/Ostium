@@ -131,6 +131,18 @@ A fight needs its room's three paintings and every figure's layers and shading m
 - In co-op and without a window (the headless tests) a fight is built at once, exactly as before: `FightLoad.background` is false without a window, and co-op is left alone so that every machine still begins a fight on the same message.
 - What is still done on the main thread, under the ink: building the figures, the hand and the Ordo. In the container (software rendering) that was 0.25 to 0.45 s of an original 1.1 to 1.9 s; the pictures were the rest.
 
+## The fight screen's corner: belt, draw deck, exhausted cards (2026-12-11)
+
+The bottom-right corner of a fight holds three piles (`scripts/ui_pile.gd`), each named in a line above it:
+
+- **belt**: the company's flasks, on a green card back with a flask in the ring. Pointing at it opens the flasks as cards across the corner, as pointing at a hand opens the hand; a flask card plays the way the old belt button did (`on_card_clicked` with a hand index of -100 less its place on the belt). The rules are as they were: a flask is in no deck, draw or pile, costs no vigour, and the hero in the front rank uses it, one a round. A used flask does not count as an exhausted card.
+- **draw**: the draw deck of the hero whose hand is open (`pile_hero()`), with its count in the door of the card back. Its hover text says how many rounds of drawing it lasts.
+- **exhausted**: that hero's cards out of the fight, charred the way an exhausted card burns when played.
+
+A pile shows one edge for every card in it, up to ten. No pile says which cards it holds, only how many. The card backs come from `tools/art/card_fx.py` (`card_back(pile=True)`, `card_back(pile=True, belt=True)`, `charred()`).
+
+The order summary left this corner: the Chronicle button opens it beside the fight's record, the two centred between the Ordo strip and the plates.
+
 ## Prime (2026-12-11)
 
 Ruled by Cole on 2026-12-11. Before it, Prime went to the first effect of the next card that could use it, on the first hit
