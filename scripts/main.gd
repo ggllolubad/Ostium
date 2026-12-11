@@ -63,6 +63,25 @@ var log_r: RichTextLabel
 var overlay: Control
 var deck_l: Label
 var summary_panel: PanelContainer
+## The open hand's draw deck and exhausted cards, as two piles in the bottom-right corner where the order summary
+## stood (Cole, 2026-12-11). The summary is read beside the Chronicle now (_toggle_log).
+var pile_draw: UiPile
+var pile_exhaust: UiPile
+var pile_cap: Label
+var pile_labels: Array = []
+var pile_subs: Array = []
+var pile_hid := -1
+const PILE_K := 84.0 / 70.0
+## The belt is a third pile (Cole, 2026-12-11; it was a row of parchment buttons above the corner). Pointing at it
+## opens the flasks on it as cards, the way pointing at a hero's hand opens the hand; away from it they go back into
+## the pile. The rules have not moved: a flask is in no deck, draw or pile, costs no vigour, and the hero in the
+## front rank uses it, one a round.
+var pile_belt: UiPile
+var belt_layer: Control
+var belt_open := false
+var _belt_cards: Array = []
+var _belt_away := 0.0
+const BELT_SCALE := 0.58
 var summary_r: RichTextLabel
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
@@ -237,6 +256,7 @@ func _build_static() -> void:
 	conj_btn.pressed.connect(_toggle_glossary)
 	var log_btn := _button("Chronicle (%s)" % Keys.name_of("log"), Vector2(1330, 4), Vector2(130, 28))
 	log_btn.add_theme_font_size_override("font_size", 15)
+	log_btn.tooltip_text = "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it."
 	log_btn.pressed.connect(_toggle_log)
 	leave_btn = _button("Leave", Vector2(1470, 4), Vector2(110, 28))
 	leave_btn.add_theme_font_size_override("font_size", 15)
@@ -301,6 +321,26 @@ func _build_static() -> void:
 	summary_r.scroll_active = true
 	summary_r.mouse_filter = Control.MOUSE_FILTER_PASS
 	summary_panel.add_child(summary_r)
+	# the two piles, each with a few words to its right: whose deck and how long it lasts; what the other pile is
+	pile_draw = UiPile.new("draw", PILE_K)
+	add_child(pile_draw)
+	pile_exhaust = UiPile.new("exhaust", PILE_K)
+	add_child(pile_exhaust)
+	pile_belt = UiPile.new("belt", PILE_K)
+	add_child(pile_belt)
+	pile_cap = UiStyle.label("", 13, UiStyle.font_sc, UiStyle.CREAM)
+	pile_labels = [UiStyle.label("exhausted", 13, UiStyle.font_sc, UiStyle.CREAM), UiStyle.label("belt", 13, UiStyle.font_sc, UiStyle.CREAM)]
+	pile_subs = []
+	for l in [pile_cap] + pile_labels:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.clip_text = true
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_outline_color", UiStyle.INK)
+		l.add_theme_constant_override("outline_size", 4)
+		add_child(l)
+	belt_layer = Control.new()
+	belt_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(belt_layer)
 	# the detail of one Ordo slot, shown while it is hovered
 	slot_detail = PanelContainer.new()
 	slot_detail.add_theme_stylebox_override("panel", ssb.duplicate())
@@ -365,7 +405,7 @@ func _build_static() -> void:
 	ordo_strip = tl
 
 ## Every panel sits over the world (Cole, 2026-11-25): a thin title line, the Ordo across the top, the hand fans and
-## headshots at the foot, and the order summary, vigour and Play in the bottom-right corner.
+## headshots at the foot, and the two piles, vigour and Play in the bottom-right corner.
 func _layout_overlay(tl: Panel) -> void:
 	for l in [title_l, round_l]:
 		l.add_theme_color_override("font_color", UiStyle.CREAM)
@@ -386,19 +426,56 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_color_override("font_color", UiStyle.CREAM)
 	hint_l.add_theme_color_override("font_outline_color", UiStyle.INK)
 	hint_l.add_theme_constant_override("outline_size", 5)
-	# the summary ends above the vigour disc and Play (playtest 2026-12-01: they hid its foot);
-	# a long Ordo scrolls inside it instead of growing the panel down over them
-	summary_panel.position = Vector2(1196, 768)
-	summary_r.custom_minimum_size = Vector2(370, 108)
-	summary_panel.clip_contents = true
-	summary_panel.reset_size()
+	# the order summary is read beside the Chronicle (Cole, 2026-12-11: few read it every round, and its corner now
+	# holds the two piles); _toggle_log shows the two together
+	# The two stand side by side, centred across the screen and in the height between the Ordo strip (its foot at
+	# y 114) and the heroes' and foes' plates (their tops at y 645), covering neither (Cole, 2026-12-11: they are not
+	# up for long, so they may take most of that space).
+	var pw := 610.0
+	var ph := 500.0
+	var gap := 20.0
+	var px := (1600.0 - (pw * 2.0 + gap)) / 2.0
+	var py := 114.0 + (645.0 - 114.0 - ph) / 2.0
+	for pair in [[summary_panel, summary_r, px], [log_panel, log_r, px + pw + gap]]:
+		var pn: PanelContainer = pair[0]
+		var sb: StyleBox = pn.get_theme_stylebox("panel")
+		(pair[1] as Control).custom_minimum_size = Vector2(pw, ph) - sb.get_minimum_size()
+		pn.clip_contents = true
+		pn.position = Vector2(float(pair[2]), py)
+		pn.reset_size()
+	for nm in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
+		summary_r.add_theme_font_size_override(nm, 15)   # the Chronicle's size, now that they are read side by side
+	summary_panel.visible = false
+	move_child(summary_panel, log_panel.get_index())
+	# the piles: each bottom card's foot at y 888, just above the vigour disc; a full pile's top card rises to the
+	# foot of the flask belt's row (y 762)
+	# three piles in a row: the belt, the open hand's draw deck, its exhausted cards (Cole, 2026-12-11). Each bottom
+	# card's foot is at y 888 and each pile is named in a line above it.
+	var pxs := [1200.0, 1334.0, 1468.0]
+	var piles := [pile_belt, pile_draw, pile_exhaust]
+	var caps := [pile_labels[1], pile_cap, pile_labels[0]]
+	for i in 3:
+		var pl: UiPile = piles[i]
+		pl.position = Vector2(pxs[i], 888.0) - pl.card_rect().position - Vector2(0.0, pl.H)
+		(caps[i] as Label).position = Vector2(pxs[i] + pl.W / 2.0 - 66.0, 742.0)
+		(caps[i] as Label).size = Vector2(132, 18)
 	kit_box.position = Vector2(1196, 734)
 	kit_box.z_index = 12   # the belt above the foes' plates, never under them (Cole, 2026-12-06)
 	deck_l.visible = false
 	energy_view.position = Vector2(1188, 890)
 	energy_view.scale = Vector2(0.72, 0.72)
-	commit_btn.position = Vector2(1290, 930)
+	# Play stands level with the vigour disc (Cole, 2026-12-11): the disc's centre is at y 935 (energy_view at y 890,
+	# its centre 62 down at scale 0.72), and the wax plate's visible middle is 28.5 below the button's top.
+	commit_btn.position = Vector2(1290, 906)
 	commit_btn.size = Vector2(294, 56)
+	# its words sit in the middle of the plate: the red buttons' own margins (6 above, 10 below) left them high
+	var cm := StyleBoxEmpty.new()
+	cm.content_margin_left = 16
+	cm.content_margin_right = 16
+	cm.content_margin_top = PLAY_PAD_TOP
+	cm.content_margin_bottom = 16 - PLAY_PAD_TOP
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		commit_btn.add_theme_stylebox_override(st, cm)
 
 var room_glow: ColorRect = null
 
@@ -1262,6 +1339,9 @@ func set_active(hid: int) -> void:
 ## mouse along the row opens each hand in turn. Hovering a card in the open hand lifts it to full size. No list and no
 ## panel: the cards are the menu.
 const REST_SCALE := 0.5
+const PLAY_PAD_TOP := 10      # Play the Ordo: space above its words (16 less this below them)
+const OPEN_FAN_DEG := 2.4    # an open hand's tilt, degrees for each card away from the middle one (was 1.2)
+const OPEN_FAN_DIP := 2.0    # and how far its outer cards drop, px times that distance squared (was 0.8)
 const OPEN_SCALE := 0.7     # an open hand; a long hand opens smaller, down to OPEN_SCALE_MIN, before its cards overlap
 const OPEN_SCALE_MIN := 0.62
 const REST_W := 172.0       # how wide a resting fan may be
@@ -1395,31 +1475,11 @@ func _rebuild_hand() -> void:
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
 				dealt += 1
-	# belt flasks
-	if s.get("belt", []).size() > 0:
-		kit_box.add_child(UiStyle.label("belt", 14, UiStyle.font_sc, UiStyle.BROWN))
-	for bi in s.get("belt", []).size():
-		var fid: String = s.belt[bi]
-		var fc: Dictionary = Data.CARDS[fid]
-		var bb := Button.new()
-		bb.text = fc.name
-		bb.custom_minimum_size = Vector2(0, 30)
-		bb.add_theme_font_size_override("font_size", 14)
-		bb.focus_mode = Control.FOCUS_NONE
-		bb.tooltip_text = UiStyle.keyword_tip(fc, prime_next() if Combat.takes_prime(fc) else 0) + "\nBelt: used up when played. Costs no vigour. The front hero uses it."
-		bb.set_meta("belt", fid)
-		var queued_belt := 0
-		for a in plan:
-			if a.source == "belt" and a.card == fid:
-				queued_belt += 1
-		bb.disabled = resolving or queued_belt >= s.belt.count(fid) or not owns_hero(s.heroes[0].id)
-		var hid2: int = s.heroes[0].id
-		bb.pressed.connect(func(): if not resolving: _begin_action({"hero": hid2, "card": fid, "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0}))
-		kit_box.add_child(bb)
 	var dl := ""
 	for h in s.heroes:
 		dl += "%s: draw %d · discard %d\n" % [h.name, h.draw.size(), h.discard.size()]
 	deck_l.text = dl
+	_refresh_piles()
 
 ## How far apart a resting fan's cards sit. While another hand is open the fan draws in further (squeezed).
 func _rest_spacing(n: int, squeezed: bool) -> float:
@@ -1485,8 +1545,9 @@ func _hand_pose(hid: int, k: int, n: int, open: bool) -> Array:
 	var spacing := _hand_open_sp if open else _rest_spacing(n, hand_open >= 0 and int(_hand_n.get(hand_open, 0)) > 0)
 	# a resting fan is held like cards in a hand; its whole spread stays within 18 degrees, and its outer cards dip
 	# only a little, so a long hand never hangs over the buttons below it
-	var rot := deg_to_rad(off * (1.2 if open else min(5.0, 18.0 / max(1, n - 1))))
-	var dip: float = off * off * 0.8 if open else min(off * off * 2.0, 5.0)
+	# an open hand keeps a little of the fan (Cole, 2026-12-11: dead upright it read as a row, not a hand of cards)
+	var rot := deg_to_rad(off * (OPEN_FAN_DEG if open else min(5.0, 18.0 / max(1, n - 1))))
+	var dip: float = off * off * OPEN_FAN_DIP if open else min(off * off * 2.0, 5.0)
 	var px := c + off * spacing - UiCard.W / 2.0
 	var py: float = ROW_Y - (8.0 if open else 16.0) - UiCard.H + dip
 	return [Vector2(px, py), rot, sc, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
@@ -1547,16 +1608,162 @@ func pad_step_hand(dir: int) -> void:
 	if order.is_empty():
 		return
 	var at := order.find(hand_open)
-	var to: int = order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1]
-	var c := hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
+	var c := Vector2.ZERO
+	if belt_open and dir > 0:
+		return   # the belt is the last stop to the right
+	if not _belt_cards.is_empty() and dir > 0 and at == order.size() - 1:
+		# past the rightmost hand: on to the belt's pile, which opens under the pointer
+		c = pile_belt.get_global_rect().position + pile_belt.card_rect().get_center()
+	else:
+		var to: int = order[order.size() - 1] if belt_open else (order[clampi(at + dir, 0, order.size() - 1)] if at >= 0 else order[0 if dir > 0 else order.size() - 1])
+		c = hand_layer.get_global_transform() * _hand_rect(to, to == hand_open).get_center()
 	var pad := get_node_or_null("/root/Pad")
 	if pad != null:
 		pad.move_pointer(c - get_viewport().get_mouse_position())
+
+## Whose piles the two stacks show: the hero whose hand is open; with no hand open, the one shown last, then the
+## hero chosen, then the first of the company.
+func pile_hero() -> Dictionary:
+	if s.is_empty():
+		return {}
+	for id in [hand_open, pile_hid, active_hero]:
+		for h in s.heroes:
+			if h.id == id:
+				return h
+	return s.heroes[0] if not s.heroes.is_empty() else {}
+
+## The two piles in the bottom-right corner: the draw deck and the exhausted cards of pile_hero(). They say how many
+## and how long the deck lasts, never which cards (Cole, 2026-12-11: what is left to draw is for the player to know).
+func _refresh_piles() -> void:
+	if pile_draw == null:
+		return
+	var h := pile_hero()
+	var on: bool = not h.is_empty() and String(s.get("outcome", "")) == ""
+	for c in [pile_draw, pile_exhaust, pile_belt, pile_cap] + pile_labels:
+		c.visible = on
+	if not on:
+		return
+	var same: bool = pile_hid == h.id
+	pile_hid = h.id
+	pile_cap.text = "%s · draw" % h.name
+	pile_draw.set_count(h.draw.size(), same)
+	pile_exhaust.set_count(h.exhaust.size(), same)
+	var per: int = int(Combat.RULES.draw) + int(h.get("stats", {}).get("draw", 0)) + (1 if h.get("virtue", "") == "vigilant" else 0)
+	var left := UiPile.rounds_left(h.draw.size(), per)
+	var dt := "%s's draw deck: %d %s. Draws %d a round." % [h.name, h.draw.size(), "card" if h.draw.size() == 1 else "cards", per]
+	if left == 0:
+		dt += "\nEmpty: the %d discarded are shuffled back in at the next draw." % h.discard.size()
+	else:
+		dt += "\nIt lasts %d more %s of drawing; then the discarded cards (%d now) are shuffled back in." % [left, "round" if left == 1 else "rounds", h.discard.size()]
+	pile_draw.tooltip_text = dt
+	var et := "%s's exhausted cards: %d, out of the fight until it ends." % [h.name, h.exhaust.size()]
+	var soon: int = int(preview.get("state", {}).get("planned_out", {}).get(h.id, {}).get("exhaust", 0)) if not resolving else 0
+	if soon > 0:
+		et += "\n%d more when this Ordo is played." % soon
+	pile_exhaust.tooltip_text = et
+	_rebuild_belt()
+
+## The places on the belt still to show as cards: every flask but the ones already queued in the Ordo.
+func _belt_shown() -> Array:
+	var out: Array = []
+	var queued := {}
+	for a in plan:
+		if a.source == "belt":
+			queued[a.card] = int(queued.get(a.card, 0)) + 1
+	for bi in s.get("belt", []).size():
+		var fid: String = s.belt[bi]
+		if int(queued.get(fid, 0)) > 0:
+			queued[fid] = int(queued[fid]) - 1
+		else:
+			out.append(bi)
+	return out
+
+## Where the k-th of n flask cards stands when the belt is open (a row across the corner, over the piles), and where
+## it waits when the belt is shut (in the pile, small). The same four values as _hand_pose.
+func _belt_pose(k: int, n: int, open: bool) -> Array:
+	var home: Vector2 = pile_belt.position + pile_belt.card_rect().get_center()
+	if not open:
+		return [home - Vector2(UiCard.W / 2.0, UiCard.H) + Vector2(0.0, pile_belt.H / 2.0), 0.0, 0.3, home]
+	var cw := UiCard.W * BELT_SCALE
+	var sp: float = min(cw + 8.0, (396.0 - cw) / max(1, n - 1))
+	var off := float(k) - (n - 1) / 2.0
+	var px := 1390.0 + off * sp - UiCard.W / 2.0
+	return [Vector2(px, 888.0 - UiCard.H + off * off * OPEN_FAN_DIP), deg_to_rad(off * OPEN_FAN_DEG), BELT_SCALE, Vector2(clamp(px, 4.0, 1596.0 - UiCard.W), 996.0 - UiCard.H)]
+
+## The screen the open belt covers (its row of cards, with a little margin).
+func _belt_rect() -> Rect2:
+	var n: int = max(1, _belt_cards.size())
+	var cw := UiCard.W * BELT_SCALE
+	var sp: float = min(cw + 8.0, (396.0 - cw) / max(1, n - 1))
+	var wide := cw + (n - 1) * sp
+	return Rect2(1390.0 - wide / 2.0 - 8.0, 888.0 - UiCard.H * BELT_SCALE - 8.0, wide + 16.0, UiCard.H * BELT_SCALE + 16.0)
+
+## The belt's pile and its cards: one card for each flask not yet queued, played by the hero in the front rank.
+func _rebuild_belt() -> void:
+	for c in belt_layer.get_children():
+		c.queue_free()
+	_belt_cards = []
+	var shown := _belt_shown()
+	pile_belt.set_count(shown.size())
+	var front: Dictionary = s.heroes[0]
+	var used: bool = front.get("flask_round", false)
+	pile_belt.tooltip_text = "The belt: %d %s. %s uses them from the front rank, one a round, at no vigour.%s" % [shown.size(), "flask" if shown.size() == 1 else "flasks", front.name, "\nOne has been used this round." if used else ""]
+	if shown.is_empty() or resolving:
+		belt_open = false
+		return
+	for k in shown.size():
+		var bi: int = shown[k]
+		var fv := UiCard.new()
+		fv.prime = prime_next()
+		fv.setup(self, front.id, -100 - bi, s.belt[bi])
+		fv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H)
+		var pose := _belt_pose(k, shown.size(), belt_open)
+		fv.fan(pose[0], pose[1], pose[2], pose[3])
+		fv.set_cost(0)
+		fv.set_state(-1, not used)
+		fv.visible = belt_open
+		fv.mouse_filter = Control.MOUSE_FILTER_STOP if belt_open and owns_hero(front.id) else Control.MOUSE_FILTER_IGNORE
+		belt_layer.add_child(fv)
+		_belt_cards.append(fv)
+
+## Each frame: the belt opens while the mouse is on its pile or on its opened cards, and shuts a moment after.
+func _belt_tick(dt: float) -> void:
+	if pile_belt == null or not pile_belt.visible or s.is_empty() or _belt_cards.is_empty():
+		return
+	var m := hand_layer.get_local_mouse_position() if hand_pointer.x < -1.0 else hand_pointer
+	var on_card: bool = hovered_card != null and is_instance_valid(hovered_card) and _belt_cards.has(hovered_card)
+	var want: bool = not resolving and overlay == null and (pile_belt.get_rect().has_point(m) or (belt_open and (_belt_rect().has_point(m) or on_card)))
+	if want == belt_open:
+		_belt_away = 0.0
+		return
+	if not want:
+		_belt_away += dt
+		if _belt_away < 0.16:
+			return
+	_belt_away = 0.0
+	belt_open = want
+	if want:
+		Sfx.play("card.hover")
+	for k in _belt_cards.size():
+		var cv: UiCard = _belt_cards[k]
+		if not is_instance_valid(cv):
+			continue
+		var pose := _belt_pose(k, _belt_cards.size(), want)
+		cv.visible = true
+		cv.repose(pose[0], pose[1], pose[2], pose[3])
+		cv.mouse_filter = Control.MOUSE_FILTER_STOP if want and owns_hero(cv.hero_id) else Control.MOUSE_FILTER_IGNORE
+		if not want:
+			cv.unlift()
+			var gone: UiCard = cv
+			get_tree().create_timer(0.2).timeout.connect(func():
+				if is_instance_valid(gone) and not belt_open:
+					gone.visible = false)
 
 ## Opens one hero's hand (or none, with -1): every fan glides to its new place.
 func _open_hand(hid: int, at_x := -1.0) -> void:
 	var was := hand_open
 	hand_open = hid
+	_refresh_piles()
 	_hand_anchor = at_x if hid >= 0 else -1.0
 	_layout_hands()
 	if hovered_card != null and is_instance_valid(hovered_card):
@@ -1651,7 +1858,7 @@ func hero_face(h: Dictionary) -> Texture2D:
 
 ## Only one fan card is lifted at a time.
 func card_hovered(cv: UiCard, on: bool) -> void:
-	if coop_on() and owns_hero(cv.hero_id):
+	if coop_on() and owns_hero(cv.hero_id) and cv.hand_index >= 0:
 		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
 		Sfx.play("card.hover")
@@ -1892,10 +2099,12 @@ var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	_hand_hover_tick(dt)
+	_belt_tick(dt)
 	# the belt is drawn above the fight's plates (z 12), so above every other screen too: it shows only while a fight is
 	# being played (Cole, 2026-12-07 and 12-08: it stayed on screen in the yard, then on the chart and the other screens)
 	kit_box.visible = board.visible and not s.is_empty() and String(s.get("outcome", "")) == "" \
 		and (hub == null or not hub.visible) and (run_ui == null or not run_ui.visible)
+	belt_layer.visible = kit_box.visible   # the belt's opened cards: only while a fight is being played
 	if ordo_strip == null:
 		return
 	var m := get_global_mouse_position()
@@ -1980,6 +2189,12 @@ func _draw_energy() -> void:
 # ================================================================== planning input
 func on_card_clicked(hid: int, idx: int) -> void:
 	if resolving or not owns_hero(hid):
+		return
+	if idx <= -100:
+		# a flask card from the belt (its hand_index is -100 less its place on the belt): the front hero uses it
+		var bi: int = -100 - idx
+		if bi < s.get("belt", []).size():
+			_begin_action({"hero": hid, "card": s.belt[bi], "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0})
 		return
 	for j in plan.size():
 		if plan[j].hero == hid and plan[j].source == "hand" and plan[j].hand_index == idx:
@@ -2235,8 +2450,11 @@ func _hint(t: String, sfx := "card.invalid") -> void:
 	if t != "":
 		Sfx.play(sfx)
 
+## The Chronicle (what has happened) opens with the order summary beside it (what this round's Ordo will do and what
+## the foes still do after it): the summary left the fight screen's corner on 2026-12-11.
 func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
+	summary_panel.visible = log_panel.visible
 
 ## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
 var glossary: Control = null
@@ -3236,12 +3454,7 @@ func _tutor_targets() -> void:
 			if c is Button and c.has_meta("kit"):
 				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
 		return r)
-	Tutor.provide("belt", func(_x) -> Rect2:   # the belt's flask buttons
-		var r := Rect2()
-		for c in kit_box.get_children():
-			if c is Button and c.has_meta("belt"):
-				r = c.get_global_rect() if r.size == Vector2.ZERO else r.merge(c.get_global_rect())
-		return r)
+	Tutor.provide("belt", func(_x) -> Rect2: return pile_belt.get_global_rect())   # the belt's pile
 	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
 		for c in hand_layer.get_children():
 			if c is Button and String(c.get_meta("kit", "")) == kid:

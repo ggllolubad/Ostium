@@ -103,13 +103,13 @@ func _initialize() -> void:
 	m.s.belt = ["fl_heal"]
 	m.refresh_all()
 	await frames(3)
-	ok(m.kit_box.visible, "the belt shows in a fight")
+	ok(m.pile_belt.visible and m.pile_belt.count == 1, "the belt shows in a fight, as a pile of one flask")
 	m.run_ui.hub_world = "drowned"
 	m.run_ui._begin_run()
 	await frames(6)
 	m.run_ui.show_map()
 	await frames(4)
-	ok(not m.kit_box.visible, "the belt is gone on the chart")
+	ok(not m.belt_layer.visible, "the belt's cards are gone on the chart")
 	await shot("map_no_belt")
 
 	# ---- the camp's market: back to the camp
