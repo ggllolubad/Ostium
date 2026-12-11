@@ -414,16 +414,17 @@ func _layout_overlay(tl: Panel) -> void:
 	# a long Ordo scrolls inside it instead of growing the panel down over them
 	# and it stands to the right of the two piles (Cole, 2026-12-11: the summary smaller and to the side, the draw
 	# deck and the exhausted cards beside it where the eye already goes before Play)
-	summary_panel.position = Vector2(1344, 768)
-	summary_r.custom_minimum_size = Vector2(222, 108)
-	pile_cap.position = Vector2(1192, 760)
-	pile_cap.size = Vector2(150, 18)
-	pile_draw.position = Vector2(1194, 778)
-	pile_exhaust.position = Vector2(1268, 778)
-	pile_labels[0].position = Vector2(1194, 870)
-	pile_labels[0].size = Vector2(72, 18)
-	pile_labels[1].position = Vector2(1266, 870)
-	pile_labels[1].size = Vector2(76, 18)
+	summary_panel.position = Vector2(1352, 768)
+	summary_r.custom_minimum_size = Vector2(214, 108)
+	# the name stands just under the flask belt's row (y 734 to 762), clear of it
+	pile_cap.position = Vector2(1192, 762)
+	pile_cap.size = Vector2(152, 18)
+	pile_draw.position = Vector2(1189, 773)
+	pile_exhaust.position = Vector2(1267, 773)
+	pile_labels[0].position = Vector2(1189, 876)
+	pile_labels[0].size = Vector2(80, 18)
+	pile_labels[1].position = Vector2(1267, 876)
+	pile_labels[1].size = Vector2(80, 18)
 	summary_panel.clip_contents = true
 	summary_panel.reset_size()
 	kit_box.position = Vector2(1196, 734)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2f2rkieo70tg"
-path="res://.godot/imported/back_count.png-7fb223d7c8c23f86571067de22a4d41b.ctex"
+uid="uid://bm07c1yrqmt4h"
+path="res://.godot/imported/pile_back.png-4e076e83f2883f155577d1bdabaa299e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/card/back_count.png"
-dest_files=["res://.godot/imported/back_count.png-7fb223d7c8c23f86571067de22a4d41b.ctex"]
+source_file="res://assets/art/ui/card/pile_back.png"
+dest_files=["res://.godot/imported/pile_back.png-4e076e83f2883f155577d1bdabaa299e.ctex"]
 
 [params]
 

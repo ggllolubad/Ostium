@@ -69,9 +69,12 @@ def lit_frame(alpha, height, base_a, base_b, grain):
     return np.clip(rgb, 0, 255), alpha
 
 
-def card_back(door=True, name="back.png"):
-    """The card back. door=False leaves the ring empty and dark for a number: the pile counters beside the order
-    summary write how many cards the pile holds there (back_count.png, 2026-12-11)."""
+def card_back(pile=False):
+    """The card back. pile=True writes pile_back.png for the draw deck and the exhausted cards beside the order
+    summary (scripts/ui_pile.gd, 2026-12-11): the same back with the keyhole left out of the door, where the game
+    writes how many cards the pile holds. It is drawn with heavier lines and scaled down here to twice its size on
+    screen (70 x 95), so the door, the ring and the courses stay crisp instead of thinning to nothing in the game."""
+    sw = 2 if pile else 1
     img = Image.new("RGB", (W, H), (33, 22, 14))
     d = ImageDraw.Draw(img)
     # crosshatch, two passes like the Living Ink shading
@@ -82,28 +85,26 @@ def card_back(door=True, name="back.png"):
             x0, y0 = k, 0
             d.line([(x0 - dx * 900, y0 - dy * 900), (x0 + dx * 900, y0 + dy * 900)], fill=col, width=2)
     cx, cy = W / 2, 250
-    d.ellipse([cx - 112, cy - 112, cx + 112, cy + 112], outline=PARCH, width=3)
-    d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=1)
-    if door:
-        # the door (ostium): a round arch with a keyhole
-        d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
-        d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
-        d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3)
-        d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3)
-        d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=1)
-        d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=1)
-        d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=1)
+    d.ellipse([cx - 112, cy - 112, cx + 112, cy + 112], outline=PARCH, width=3 * sw)
+    d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=sw)
+    # the door (ostium): a round arch with a keyhole
+    d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
+    d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
+    d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3 * sw)
+    d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3 * sw)
+    d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=sw)
+    d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=sw)
+    d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=sw)
+    if not pile:
         d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
         d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
-    else:
-        d.ellipse([cx - 99, cy - 99, cx + 99, cy + 99], fill=(24, 15, 9))
-        d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=1)
     # the six courses round the ring
     cols = [(196, 87, 63), (90, 120, 166), (169, 130, 47), (63, 111, 160), (98, 128, 79), (109, 90, 138)]
     for i, c in enumerate(cols):
         a = -math.pi / 2 + i * math.pi / 3
         px, py = cx + 112 * math.cos(a), cy + 112 * math.sin(a)
-        d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=c, outline=INK, width=2)
+        rd = 11 if pile else 7
+        d.ellipse([px - rd, py - rd, px + rd, py + rd], fill=c, outline=INK, width=2 * sw)
     font = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", "UnifrakturMaguntia-Book.ttf"), 52)
     tw = d.textlength("Ostium", font=font)
     d.text((cx - tw / 2, 404), "Ostium", font=font, fill=PARCH)
@@ -122,7 +123,11 @@ def card_back(door=True, name="back.png"):
     # edge falloff inside the frame
     inner = np.clip((e - 12) / 40, 0, 1)
     arr *= (0.7 + 0.3 * inner)[..., None]
-    Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").save(os.path.join(OUT, name))
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    if pile:
+        out.resize((140, 190), Image.LANCZOS).save(os.path.join(OUT, "pile_back.png"))
+    else:
+        out.save(os.path.join(OUT, "back.png"))
 
 
 def leaf(d, x, y, sx, sy, s):
@@ -185,7 +190,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     noise_pack()
     card_back()
-    card_back(False, "back_count.png")
+    card_back(pile=True)
     rubric()
     blots()
     print("wrote", sorted(os.listdir(OUT)))
