@@ -80,6 +80,21 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 	sl.size = Vector2(tw, 22)
 	add_child(sl)
 
+## This chip's card will take Prime: a small burnt-orange "+N" on its corner, and the raised words in its tooltip.
+func mark_primed(p: int, c: Dictionary) -> void:
+	if p <= 0:
+		return
+	var l := UiStyle.label("+%d" % p, 14, UiStyle.font_sc, Color(UiStyle.PRIME_INK))
+	l.name = "Primed"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.position = Vector2(size.x - 40, 38)
+	l.size = Vector2(36, 18)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_color_override("font_outline_color", UiStyle.PARCH_L)
+	l.add_theme_constant_override("outline_size", 4)
+	add_child(l)
+	tooltip_text = "Primed +%d: %s\n%s" % [p, UiStyle.prime_plain(UiStyle.primed_text(String(c.get("text", "")), p)), tooltip_text]
+
 ## The largest font size from `hi` down to `lo` at which `text` fits in `w` pixels (`lo` if none does).
 static func _fit(text: String, font: Font, hi: int, lo: int, w: float) -> int:
 	for fs in range(hi, lo - 1, -1):

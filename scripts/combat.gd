@@ -227,6 +227,7 @@ static func start_round(s: Dictionary) -> void:
 	s.triggers = {}
 	s.lockdown_used = {}
 	s.primes_consumed = 0
+	s.primed_actions = 0
 	s.reactions_round = 0
 	s.last_target = -1
 	for u in s.heroes + s.enemies:
@@ -630,8 +631,11 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 	c.events = []
 	var ordered := order_plan(c, plan)
 	var reasons := []
+	var primes := []   # the Prime waiting as each queued action begins (what it will take, if it lands)
 	for a in ordered:
+		primes.append(int(c.get("prime", 0)))
 		reasons.append(resolve_player_action(c, a))
+	var prime_next: int = int(c.get("prime", 0))   # the Prime the next card queued would take
 	var victims := {}
 	if include_enemies:
 		resolve_echoes(c)
@@ -647,7 +651,7 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 							vs.append(tid)   # a foe paying an owed action acts twice: both its marks
 					victims[id] = vs
 					break
-	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims}
+	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims, "primes": primes, "prime_next": prime_next}
 
 ## Removes played cards from hands at commit; they go to discard or exhaust.
 static func commit_cards(s: Dictionary, plan: Array) -> void:
@@ -751,8 +755,11 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		ctx2.grown = int(s.get("grown", {}).get(grow_key, 0))
 		_exec(s, h, c, _targets_for(s, h, c, a), ctx2, false)
 		_grew(s, grow_key)
-	if not a.get("echo", false) and int(ctx.get("prime", 0)) > 0:
-		s.prime += int(ctx.prime)   # Prime this action could not use carries to the next one (Gate 3)
+	if int(ctx.get("prime", 0)) > 0:
+		if ctx.get("prime_used", false):
+			_prime_spent(s, int(ctx.prime))
+		elif not a.get("echo", false):
+			s.prime += int(ctx.prime)   # Prime this action could not use carries to the next one (Gate 3)
 	s.last_target = a.get("target", -1)
 	h.played += 1
 	if not a.get("echo", false):
@@ -795,8 +802,11 @@ static func resolve_echoes(s: Dictionary) -> void:
 		_ev(s, {"t": "act", "unit": h.id, "target": e.get("target", -1), "text": c.name + " (Echo)", "card": e.card})
 		_log(s, "%s's %s echoes." % [h.name, c.name])
 		var targets := _targets_for(s, h, c, e)
-		_exec(s, h, c, targets, {"x": e.get("x", 0), "half": true, "prime": int(e.get("prime", 0)), "cost": int(e.get("cost", 0)),
-			"base_cost": max(0, int(c.cost)), "echo_pos": e.get("echo_pos", 0), "echo_spent_before": e.get("echo_spent_before", 0)}, false)
+		var ectx := {"x": e.get("x", 0), "half": true, "prime": int(e.get("prime", 0)), "cost": int(e.get("cost", 0)),
+			"base_cost": max(0, int(c.cost)), "echo_pos": e.get("echo_pos", 0), "echo_spent_before": e.get("echo_spent_before", 0)}
+		_exec(s, h, c, targets, ectx, false)
+		if int(ectx.prime) > 0 and ectx.get("prime_used", false):
+			_prime_spent(s, int(ectx.prime))   # an Echo that kept its Prime spends it again
 	s.echoes = []
 	resolve_sly(s)
 
@@ -1066,6 +1076,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 		"dealt": return ctx.get("dealt", 0)
 		"killed": return 1 if ctx.get("killed", false) else 0
 		"prime_count": return s.get("primes_consumed", 0)
+		"primed_actions": return s.get("primed_actions", 0)
 		"reactions": return s.get("reactions_round", 0)
 		"enemies": return (s.enemies if actor.get("side", "hero") == "hero" else s.heroes).size()
 		"allies": return side_arr(s, actor).size()
@@ -1402,8 +1413,6 @@ static func _exec(s: Dictionary, actor: Dictionary, c: Dictionary, targets: Arra
 			ctx.bonus = 0
 			if actor.dead or s.outcome != "":
 				break
-		if fx.t == "dmg":
-			ctx.prime = 0
 	_check_outcome(s)
 
 static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary, t: Dictionary, ctx: Dictionary, physical: bool) -> void:
@@ -1422,11 +1431,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					break
 				if n + int(ctx.prime) <= 0:
 					break   # a hit of nothing does not land: no Might, no Dodge spent, no Thorns or Riposte
-				var p: int = ctx.prime
-				ctx.prime = 0
-				if p > 0:
-					s.primes_consumed = s.get("primes_consumed", 0) + 1
-				var amount: int = n + p
+				var amount: int = n + _take_prime(ctx)   # Prime: every hit on every target (Cole, 2026-12-11)
 				if tt.get("flags", []).has("swarm"):
 					# Swarm: single-target hits deal half, hits on every foe deal 50% more
 					var wide: bool = c.get("target", "") == "all_enemies" or fx.get("to", "") == "all_enemies"
@@ -1445,13 +1450,11 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.st.mark = 0
 			if ctx.half:
 				d = int(ceil(d / 2.0))
-			ctx.dealt += _attack(s, actor, t, d + ctx.prime, true, {})
-			ctx.prime = 0
+			ctx.dealt += _attack(s, actor, t, d + _take_prime(ctx), true, {})
 		"dmg_per_element":
-			ctx.dealt += _attack(s, actor, t, n * elements_on(t) + ctx.prime, false, {})
-			ctx.prime = 0
+			ctx.dealt += _attack(s, actor, t, n * elements_on(t) + _take_prime(ctx), false, {})
 		"block", "self_block", "block_target":
-			_gain_block(s, t, n + _take_prime(s, ctx, false))
+			_gain_block(s, t, n + _take_prime(ctx, "b%d" % int(t.id)))
 		"armor":
 			t.armor = max(0, t.armor + n)
 			t.plate = clamp(t.plate + n * int(RULES.armor_k), 0, armor_cap(t))
@@ -1472,21 +1475,21 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			else:
 				t.st[fx.s] = 0
 		"apply":
-			_apply_element(s, actor, t, fx.e, n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
+			_apply_element(s, actor, t, fx.e, n + _course_prime(ctx, actor, t, fx.e), fx.get("attr", c.get("attr", "stable")))
 		"apply_x":
 			if ctx.x > 0:
 				_apply_element(s, actor, t, fx.e, ctx.x if not ctx.half else int(ceil(ctx.x / 2.0)), fx.get("attr", "volatile"))
 		"apply_attuned":
-			_apply_element(s, actor, t, Data.ELEMENTS[actor.get("attuned", 0)], n + _take_prime(s, ctx, true) + Paths.attuned_bonus(actor, t), fx.get("attr", c.get("attr", "stable")))
+			_apply_element(s, actor, t, Data.ELEMENTS[actor.get("attuned", 0)], n + _course_prime(ctx, actor, t, Data.ELEMENTS[actor.get("attuned", 0)]) + Paths.attuned_bonus(actor, t), fx.get("attr", c.get("attr", "stable")))
 		"apply_next":
 			var pick: int = int(ctx.get("course", -1))   # the course the player chose when queuing the card
 			var el: String = Data.ELEMENTS[pick] if pick >= 0 and pick < Data.ELEMENTS.size() else Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6]
-			_apply_element(s, actor, t, el, n + _take_prime(s, ctx, true), fx.get("attr", c.get("attr", "stable")))
+			_apply_element(s, actor, t, el, n + _course_prime(ctx, actor, t, el), fx.get("attr", c.get("attr", "stable")))
 		"apply_missing":
 			var left: int = int(fx.get("up_to", 99))   # how many of the missing courses to fill, in ring order
 			for el in Data.ELEMENTS:
 				if left > 0 and t.elements[el] == 0 and not t.dead:
-					_apply_element(s, actor, t, el, max(1, n), "stable")
+					_apply_element(s, actor, t, el, max(1, n) + _course_prime(ctx, actor, t, el), "stable")
 					left -= 1
 		"react":
 			var best := ""
@@ -1495,7 +1498,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					best = el
 			if best != "":
 				t.elements[best] -= 1
-				_apply_element(s, actor, t, best, max(1, n) + _take_prime(s, ctx, true), "volatile")
+				_apply_element(s, actor, t, best, max(1, n) + _take_prime(ctx, "r%d" % int(t.id)), "volatile")
 		"attune":
 			var pick: int = int(ctx.get("course", -1))
 			if pick >= 0 and pick < Data.ELEMENTS.size():
@@ -1555,7 +1558,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			if t.st.mark > 0 or t.moved:
 				_add_status(s, actor, t, "stun", 1, false)
 		"heal":
-			_heal(s, t, n + _take_prime(s, ctx, false))
+			_heal(s, t, n + _take_prime(ctx, "h%d" % int(t.id)))
 			Paths.healed(s, actor, t)
 		"stress":
 			if t.side == "hero":
@@ -1708,7 +1711,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_ev(s, {"t": "status", "unit": t.id, "text": "Transferred %d" % moved})
 			_log(s, "%s transfers %d afflictions onto %s." % [actor.name, moved, t.name])
 		"execute":
-			n += _take_prime(s, ctx, false)   # Prime raises the execute threshold
+			n += _take_prime(ctx, "x%d" % int(t.id))   # Prime raises the execute threshold
 			var eff_hp: int = t.hp - int(t.st.get("doom", 0)) - Paths.execute_doom(actor, t)   # Doom lowers every execute check
 			if t.side == "enemy" and not t.dead and eff_hp <= n and _next_threshold_hp(t) > 0:
 				# a boss with phases left is driven down to its next threshold instead
@@ -1896,14 +1899,45 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 		_:
 			push_error("unknown fx type: " + str(fx.t))
 
-## Prime spent by a non-damage effect: full on Block and healing, half (rounded up) on course stacks.
-static func _take_prime(s: Dictionary, ctx: Dictionary, half: bool) -> int:
+## Prime (Cole, 2026-12-11): the whole of it adds to every part of the card that has a number of its own to raise:
+## each hit on each target, Block, healing, course stacks, a Conjoin and an Execute's mark. Statuses are not raised.
+## The action keeps its Prime to the end; _play counts it as spent once, by its points, if any part used it.
+static func _prime_spent(s: Dictionary, points: int) -> void:
+	s.primes_consumed = int(s.get("primes_consumed", 0)) + points   # "per Prime spent this round" counts points
+	s.primed_actions = int(s.get("primed_actions", 0)) + 1          # "each primed action" counts actions
+
+## A hit passes no key: every hit on every target is raised. Every other part passes one (kind and target, and the
+## course for stacks), so a card raises each kind of number once per target: "Apply 3 Toxin, and 2 more if..." adds
+## the Prime once, as the one number printed large on the card does.
+static func _take_prime(ctx: Dictionary, key := "") -> int:
 	var p: int = int(ctx.get("prime", 0))
 	if p <= 0:
 		return 0
-	ctx.prime = 0
-	s.primes_consumed = s.get("primes_consumed", 0) + 1
-	return int(ceil(p / 2.0)) if half else p
+	if key != "":
+		var seen: Dictionary = ctx.get("primed", {})
+		if seen.has(key):
+			return 0
+		seen[key] = true
+		ctx.primed = seen
+	ctx.prime_used = true
+	return p
+
+## Prime on course stacks. A course a hero's card lays on another hero is a price, not a gift (Cauterize's Fire), and
+## is not raised; the Vessel holding stacks is.
+static func _course_prime(ctx: Dictionary, actor: Dictionary, t: Dictionary, el: String) -> int:
+	if actor.get("side", "") == "hero" and t.get("side", "") == "hero" and t.get("key", "") != "vessel":
+		return 0
+	return _take_prime(ctx, "e%d_%s" % [int(t.id), el])
+
+## The effects of a card that Prime raises.
+const PRIME_FX := ["dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "apply", "apply_attuned",
+	"apply_next", "apply_missing", "react", "heal", "execute"]
+
+static func takes_prime(c: Dictionary) -> bool:
+	for fx in c.get("fx", []):
+		if PRIME_FX.has(String(fx.get("t", ""))):
+			return true
+	return false
 
 ## Delay (Cole, 2026-12-10): the foe's action is put off to the next round and is owed: it comes then, ahead of that
 ## round's own action (choose_intents), so a Delay buys time and never takes an action away. The Delayed foe gains

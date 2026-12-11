@@ -212,8 +212,10 @@ static func world_name() -> String:
 ## 35-40% by the later doors): HP and damage each x1.18-1.28 from the measured lever response (balance/sweeps/door1_dmg115,
 ## door1_hp115), then a second pass from sweep v8 (Door I had overshot to 36%; doors 7-13 sat 4-8 points high).
 ## Worlds are evened by worlds.json "difficulty"; the Drowned Kingdom is kept a gentler first door (about 62% at Door I).
-const THREAT_HP := [1.67, 1.8, 2.1, 2.46, 2.61, 2.82, 3.02, 3.32, 3.62, 3.87, 4.12, 4.4, 4.67, 4.87, 5.07]
-const THREAT_DMG := [1.48, 1.67, 2.08, 2.52, 2.8, 3.16, 3.57, 4.09, 4.62, 5.16, 5.76, 6.38, 7.03, 7.65, 8.31]
+## Raised 10% at every step on 2026-12-11 (Cole: the foes had been brought down too far). Not yet swept: the figures
+## above are the 2026-12-03 calibration, before this step and before the rule changes of 2026-12-10.
+const THREAT_HP := [1.84, 1.98, 2.31, 2.71, 2.87, 3.1, 3.32, 3.65, 3.98, 4.26, 4.53, 4.84, 5.14, 5.36, 5.58]
+const THREAT_DMG := [1.63, 1.84, 2.29, 2.77, 3.08, 3.48, 3.93, 4.5, 5.08, 5.68, 6.34, 7.02, 7.73, 8.42, 9.14]
 
 ## Gate 3 creature HP against Gate 3 cards, by tier: the Threat curve was calibrated on the old cards, which hit
 ## harder, and elites and rulers ran twice their target length. The simulator overrides these (rules hp_<tier>).
