@@ -11,9 +11,13 @@ on:
 permissions:
   contents: write
  
+# A push that lands while a build is running waits for it to finish (2026-12-11). Cancelling a running build could
+# stop it between deleting the old release and creating the new one, which left the next build with no previous
+# notes to read. If several pushes wait, GitHub keeps only the newest; its notes still cover every commit since
+# the last published build.
 concurrency:
   group: playtest-build
-  cancel-in-progress: true
+  cancel-in-progress: false
  
 env:
   GODOT_VERSION: "4.3"
@@ -158,8 +162,8 @@ jobs:
 
       # Posts this build's patch notes to the Discord server's #patch-notes channel. Skipped until the repo has a
       # DISCORD_WEBHOOK_URL secret (a webhook made in that channel's settings > Integrations); never fails the build.
+      # Runs only when the release above was published, so a failed or stopped build posts nothing.
       - name: Post patch notes to Discord
-        if: always()
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python3 tools/discord_notes.py patch_notes.json || true

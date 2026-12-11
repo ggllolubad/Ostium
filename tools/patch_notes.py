@@ -73,6 +73,25 @@ def previous():
     return rel.get("target_commitish"), []
 
 
+def repaired(history):
+    """History with any build listed in tools/patch_notes_history.json restored from it (2026-12-11).
+
+    A build that finds no previous release starts its history again and can only guess at its own notes. That file
+    holds notes rebuilt from the Actions run history; a build it lists replaces the same build in the release's
+    history, and builds the release has lost are put back. Newest first, as before."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_notes_history.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            kept = json.load(f)["builds"]
+    except (OSError, ValueError, KeyError):
+        return history
+    by_commit = {b["commit"]: b for b in kept if b.get("commit") and b.get("built")}
+    out = [by_commit.pop(b.get("commit"), b) for b in history]
+    out += by_commit.values()
+    out.sort(key=lambda b: b.get("built", ""), reverse=True)
+    return out
+
+
 def section_of(files):
     counts = {}
     for f in files:
@@ -98,7 +117,7 @@ def lines_of(message):
 
 def main(out_json, out_md):
     prev, history = previous()
-    history = [b for b in history if b.get("commit") != SHA]
+    history = [b for b in repaired(history) if b.get("commit") != SHA]
     commits = []
     if prev and prev != SHA:
         try:

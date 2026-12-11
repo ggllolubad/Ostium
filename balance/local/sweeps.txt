@@ -1,4 +1,10 @@
 # Sweeps for run_sweeps.bat, one after another. Each line: out folder | door | runs per pair | extra descent.gd args | worlds
-# Nothing queued. The ruler pass closed 2026-12-03 (Cole: stop at "okay", not perfect).
+# Queued 2026-12-11: the build after the review fixes, Prime on every part of a card and Threat +10%.
+# The last full measure was v9 on 2026-12-03 (Door I 51.5% bot clears).
+balance/sweeps/door1_2026-12-11 | 1 | 6
+balance/sweeps/door4_2026-12-11 | 4 | 6
+balance/sweeps/door7_2026-12-11 | 7 | 6
+balance/sweeps/door10_2026-12-11 | 10 | 6
+balance/sweeps/door13_2026-12-11 | 13 | 6
 # Ruler replay example (paired variants from the same arrival state):
 # balance/sweeps/rp_jarl_door1 | 1 | 10 | ruler=riven_jarl replay=3 variants=base,res://balance/local/patches/j_nomaiden.json | rime

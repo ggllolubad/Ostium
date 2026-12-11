@@ -1,0 +1,406 @@
+{
+ "builds": [
+  {
+   "commit": "a0937c621bd267b2d6470b9bcabbe3d1049078ad",
+   "built": "2026-12-11T04:13:12Z",
+   "groups": [
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "Browser demo: arrows and small symbols (such as the → before a foe's target) now show properly instead of boxes."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "81c5bacb7c7447e522e134b56904c5a767219810",
+   "built": "2026-12-11T01:42:14Z",
+   "groups": [
+    {
+     "name": "Cards and balance",
+     "items": [
+      "The Vessel no longer gains a Tithe stack from a course the foe was immune to, resisted away or Warded off.",
+      "A card that fizzles no longer wastes the Prime waiting for it.",
+      "A full hand of 10 cards draws no more."
+     ]
+    },
+    {
+     "name": "Art",
+     "items": [
+      "The Candle Crypt's vault now sits properly on its arches, with nearer arches hiding the ones behind them.",
+      "Ice floes and heaved slabs in the frozen worlds now look like broken, glassy ice.",
+      "The Silent rift's mammoths now stand behind the far rim instead of floating on it.",
+      "The Antlered Mother's grove: the great trees and their roots now grow out of the ground.",
+      "The Candle Crypt's vault now visibly rests on its arches.",
+      "The bathhouse's exedra, the cistern's sluice corner, the root cellar's heart, the hive road's cart and several other props have been redrawn."
+     ]
+    },
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "The game no longer freezes on the map when you step into a fight. Ink flows over the screen while the fight loads, then clears to show it.",
+      "The crypt's fights and a fight continued from a save open the same way.",
+      "Settings now has four pages: Display, Sound, Game and Controls.",
+      "Display: pick a window size in windowed mode, turn v-sync on or off, and set a frame limit.",
+      "Game: a large reading size makes the card under the pointer and every tooltip a quarter bigger, and reduced motion stops the screen shake and the swaying of cards in hand.",
+      "Controls: the fight's shortcut keys can be changed. Esc, Enter and Ctrl+Z (Cmd+Z on a Mac) keep their jobs.",
+      "A controller can now drive the pointer: left stick to move, A to click, B for Esc, Y to play the Ordo, the shoulder buttons to step from hand to hand. This is a first version and has not been tried on real controllers yet.",
+      "The title screen and the Settings sheet now show the game's version and build.",
+      "28 new events: two more in every world outside the Drowned Kingdom.",
+      "An event choice that gives a relic is now closed when the company can carry no more relics, instead of taking its price and giving nothing.",
+      "Hands in a fight now rest as small fans. Move the pointer onto a hand and it opens out so every card can be read; move along the row and each hand opens in turn.",
+      "With four heroes or long hands, cards in the open hand no longer overlap until a hand holds more than six.",
+      "The number of relics a company can hold on a descent now grows with the worlds you have cleared, not with every descent won.",
+      "Stopped Clock (the Chronomancer's mastery) has a new effect: a foe you Delay deals 25% less with the action it owes. It can no longer Delay the same foe two rounds in a row.",
+      "The plate above each hero's cards now shows their draw and discard piles instead of repeating their HP and stress, which stay on the plate under the hero.",
+      "Fixed a crash that could happen as the game closes.",
+      "Opening Settings during a lesson no longer leaves the lesson drawn over the sheet.",
+      "Small display fixes: long hero names fit their plates, shape descriptions no longer repeat themselves, every reward card shows its kind, and the Ostia count has a tooltip.",
+      "The first time you enter the yard, the game tells you it shares anonymous play data and where to turn that off.",
+      "The game now keeps dated backups of your save. If your save cannot be read, it is restored from the latest backup and you are told, instead of starting over silently.",
+      "Delay now puts a foe's action off to the next round, where it comes on top of that round's own action. It buys you time but no longer cancels the blow, and a Delayed foe cannot be Delayed, Stunned or Frozen the round after.",
+      "Foes now grow stronger with the furthest world you have reached, not with every descent you win.",
+      "Wenna can lift an affliction at the Infirmarium, and a respite on the road sheds one, the same as Dread.",
+      "The blood shrine no longer takes max HP when it has no relic to give.",
+      "Shuffles and other chance rolls in a fight are properly random now.",
+      "The Hexweaver's Silvered Shield is now earned by winning an Escort.",
+      "A ruler's phases can no longer be skipped: no single blow carries a ruler past its next phase.",
+      "Fights that run long now turn against you: from round 10 (round 15 against a midpoint guardian or a ruler) every foe gains 1 Might each round.",
+      "Abandoning a descent now costs more: gold is worth half, no vow pays, and only one thing you found comes home (you choose which).",
+      "Abandoning in the middle of a fight is a rout: the foes' blows land as you flee, heroes left at Death's Door come home Shattered, and nothing you found comes home.",
+      "Stun and Freeze can no longer be chained: any hero or foe that loses its turn to one gains Tenacity, and cannot be Stunned, Frozen or Delayed again until the end of its next round."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "2016a0a7cda3fecacbe0348cfa13bacfec1046a7",
+   "built": "2026-12-11T00:34:02Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The Silent rift is now a real chasm, with the mammoth herd on the cliff across it.",
+      "Snow, ice, sand and ash floors across the worlds have drifts, cracks, ripples and tide lines instead of flat colour.",
+      "Fires in the Storm Foundry and the vent pits burn as proper flames, and the Anvil Titan's hearth roars behind him.",
+      "The Rose Walk's trees have grown out and blossomed, and the hedge maze has a proper clipped wall.",
+      "The Black Star's lake, the Riven Jarl's burned hall and the Mother of Brine's grotto have been redrawn.",
+      "The Smithy's forge fire and its soot-black hood have been redrawn.",
+      "Many rooms now show light lying on the floor where lamps, fires and windows fall."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "d69b5ba4c22f1e37d4bc18f702d48829358ecf1f",
+   "built": "2026-12-10T23:46:41Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The Drowned Belfry now has its bell frame, the old bell's empty wheel and a fallen bell; the Drowned King's hall has its velvet runner and a proper end wall.",
+      "The Rose Walk opens onto a sunlit gap in the hedge, and the drained cistern still holds a black pool round its drain.",
+      "Stone floors and walls across every world read as one stone instead of a patchwork of coloured slabs.",
+      "Fires in the sulphur vents, the foundry hearth and the casting hall are redrawn as real flame.",
+      "Many fight rooms are better lit: the lighthouse's beams, the steam over the hot pools, the hag's open door, lamps in the mine, light through the hive's breach, heaven's last light on the empty throne.",
+      "The frozen ship's hold, the foundry roof's bellows, the Saint's pyre, the barrow's standing stones and the Silent camp's tents are redrawn so they read as what they are."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "6cfee96de3b2b344466177c1abeb15392375d90f",
+   "built": "2026-12-10T23:27:57Z",
+   "groups": []
+  },
+  {
+   "commit": "c85a7bfbfbfe263f943d8bbc85456c090c37b87f",
+   "built": "2026-12-10T22:51:58Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "More event pictures sharpened: better-drawn people, clearer details, and a few scenes reframed.",
+      "Most event pictures have been redrawn: clearer people, bigger props, and every picture now shows what its event text describes."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "3a032a84c67805e7bdca09e1abcff8a5b7ed27de",
+   "built": "2026-12-10T21:47:49Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Every event now has its own picture of what you find there, instead of the room's painting."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "3dba7ad10f94e91903339b85f80ad79dc484520d",
+   "built": "2026-12-10T21:34:14Z",
+   "groups": [
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "Event, shrine, camp, merchant and reward pages: the title no longer overlaps the page's top border."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "01b7c9b6ec8ecc28463d0f9b862e3021f5404143",
+   "built": "2026-12-10T21:03:03Z",
+   "groups": []
+  },
+  {
+   "commit": "f79ea33629c0f04194093612ba84c068d9c7d0f3",
+   "built": "2026-12-10T20:17:19Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Arms and legs no longer show a second ghost copy when foes and rulers swing or step (the Ship's Surgeon, Gravedigger, Court Fool, Siren, the Shrouds, the Broadside and many more).",
+      "The Ship's Surgeon's saw arm no longer shows twice when he swings; the other drowned sailors' arms bend cleanly at the elbow too."
+     ]
+    },
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "Foes no longer spin their weapon all the way round when they finish a sweep, and no longer hold a blade or tool inside their own face while guarding.",
+      "Foes and elites with a human body now move by what they hold: one-handed weapons, polearms and staves, shields, casters, bare hands and those hauling loads each have their own idle, blows, curses and guards.",
+      "Archers and crossbowmen draw and loose instead of clubbing with their bows.",
+      "Kneeling, seated and mounted foes no longer lunge out of their pose."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "b2b6511854327f30ca03a5046edeb26286b22915",
+   "built": "2026-12-10T18:15:48Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Ten new relics can now be found: Censer Chain, Smoked Glass, Whetstone Psalter, Knotted Cord, Thurible, Warding Salt, Barbed Rosary, Door Wedge, Tithe Box and Beggar's Bowl.",
+      "Every relic has new, more detailed art. The Cracked Hourglass now lies on its side and the Anchor Link is a single chain link, so neither looks like the Doom or Anchor status.",
+      "Sister Ide's relic case holds more than eighteen relics now: use the arrows at its sides to turn to the next tray."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "ea602a35104e3eac91cd74084dea1913a7705362",
+   "built": "2026-12-10T16:41:30Z",
+   "groups": []
+  },
+  {
+   "commit": "2672fb02b699af02bb0558c680a8c6ab1a5089fe",
+   "built": "2026-12-10T16:15:38Z",
+   "groups": []
+  },
+  {
+   "commit": "28f9e592e02a5cf7965861a4a9da86215a2ff48b",
+   "built": "2026-12-10T15:21:32Z",
+   "groups": []
+  },
+  {
+   "commit": "23bffc1383f64fb6b0ca503196939768280c4df2",
+   "built": "2026-12-10T04:45:44Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Lash Scars, Red Tide, Ground Coat, Dye Vat, Shatter the Line and Sinker have new card art that matches their new names.",
+      "Obsidian's mirror is now black glass, and Mirrored Cowl's hood has a silver sheen."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "2aaf930e6d64e3b39d131e7b7cedf2c1c123b7c0",
+   "built": "2026-12-10T04:17:03Z",
+   "groups": [
+    {
+     "name": "Cards and balance",
+     "items": [
+      "47 cards have new names that say more plainly what they do, and no two cards share a name or a near-identical one. For example, Shield is now Twin Glyphs, Sea Anchor is Red Tide and Rapier is Find the Gap.",
+      "The names of The Whole Conjunction (now Orrery) and Something Leans Closer (now Watching Eye) are no longer cut off on the card.",
+      "Fixed the text of the Hag's Offering curse."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "3f29eee7ca9fa1ef0c094b6c8f5498c28d386eff",
+   "built": "2026-12-10T04:00:55Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The drowned sailors inside the Leviathan are now simple dark shapes again."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "ae5e63c580e763420d52adf7c3ce4db3a22ec8da",
+   "built": "2026-12-10T03:37:45Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Creatures with open jaws no longer have a dark backdrop inside their mouths; you see the stage between their teeth.",
+      "The drowned sailors inside the Leviathan's throat and frozen in its ice are now drawn in full detail."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "30d743085a9b7b21ff37d458c2446779e740d3fb",
+   "built": "2026-12-10T03:19:49Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "In the Leviathan's lair, the stack of ice blocks that covered its open jaw has been cleared away."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "6061325d2ecdf968a43f5d41d50bc5c8e29686a4",
+   "built": "2026-12-10T02:33:55Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The Leviathan in the Ice has been redrawn: a deep-sea horror with a jaw full of ice needles, a living light over its mouth and its coils trailing off behind it.",
+      "At half health the Leviathan rises further out of the ice."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "4d7c046383f867b8ebaf1955e3d6599554f6275b",
+   "built": "2026-12-10T01:55:25Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Big enemies like the Thunder Whale and the Leviathan in the Ice are no longer cut off in a straight line on their right side.",
+      "The Thunder Whale's and the Leviathan's open mouths now show the stage behind them instead of a dark fill."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "9e1849896d580dfb8112f434c32b822d832ffb8a",
+   "built": "2026-12-10T01:34:10Z",
+   "groups": []
+  },
+  {
+   "commit": "adc0d8daea6ff4dbe9127cb1fbb5996c4ae9e97b",
+   "built": "2026-12-10T01:08:16Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "Enemies whose art was cut off at the edges (crowns, halos, wings, raised weapons) now show in full."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "01276687266cc510635769831b61d7d18168865d",
+   "built": "2026-12-09T21:45:32Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The Shattered God's halo is no longer cut off at the top of her drawing."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "33d9599ee22e1c0ca86c63e34d2193e8fac0864b",
+   "built": "2026-12-09T20:46:50Z",
+   "groups": []
+  },
+  {
+   "commit": "354a7030e6081e83c8bf280c4a7a48a52714392f",
+   "built": "2026-12-09T20:15:28Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The Plague Pyre's blue fire is redrawn as one blaze spreading between the foes.",
+      "The Chymical Wedding's flasks are redrawn as a painted fire jar and a glass bottle of water."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "2a0df4821abea6fbff071a75524cb2f2e5d2b311",
+   "built": "2026-12-09T19:22:18Z",
+   "groups": [
+    {
+     "name": "Art",
+     "items": [
+      "The legendary cards and the four new bridge cards have their own card art."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "8d4627e0732886eeb5d0c10227015cba0ab8d58b",
+   "built": "2026-12-09T18:24:23Z",
+   "groups": [
+    {
+     "name": "Cards and balance",
+     "items": [
+      "Forfeit now lays 3 Doom on a Marked foe before it strikes.",
+      "Cards that belong to no path now carry your hero's path line too, so they are never a step away from your path.",
+      "21 new legendaries, a third for every path, each built around a way of playing that crosses or steps outside the paths.",
+      "Four new cards join two paths each: Hoarfrost Barbs, Icebound Retort, Mourning Pin and Knell Glass.",
+      "Philosopher's Egg, Quickening and The Open Door are reworked; Whip, Dial, Sand Funnel, Reflection, Cutpurse and Twin Panels now play into their path; six path cards that fit any build can now be found by every hero of their calling.",
+      "The Prismatic, Chronomancer and Mirrorhex start with more of their cards open."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "e1c9a352da91e46e1e4815b376035c4fe6bd6dd7",
+   "built": "2026-12-09T17:28:40Z",
+   "groups": [
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "Most reward cards now start locked and are earned by deeds, as in Risk of Rain. Early tasks come fast in your first descents; others take longer or ask for something special. Lucan's Ledger lists every locked card with its task.",
+      "Each path keeps one legendary open, so the midpoint guardian always has one to offer. The path's second legendary is earned by winning a descent with that path in the company.",
+      "If you already have a save, it is checked against the new list: anything you have already earned opens, and you will see those cards at the end of your next descent.",
+      "In co-op, unlock progress is shared: every player's own save counts the descent and earns its own cards.",
+      "The Prior's posting card reward now pays only early and steady cards, never a legendary."
+     ]
+    }
+   ]
+  },
+  {
+   "commit": "9d9e5115e6bf6269df14994903fce2d5f5397221",
+   "built": "2026-12-09T16:02:11Z",
+   "groups": [
+    {
+     "name": "Gameplay and interface",
+     "items": [
+      "Cards you unlock are now shown one by one after a descent, full size, with what you did to earn each.",
+      "Two path masteries are renamed so they no longer share names with cards: The Silvered Room (Mirrorhex) and Ever Open (Hearth).",
+      "Choosing a starting deck on the Prepare screen now opens a chooser where you can look through each deck's cards before bringing it."
+     ]
+    }
+   ]
+  }
+ ]
+}
