@@ -7840,18 +7840,14 @@
 },
 {
 "t": "armor",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "block",
-"n": 3,
-"per": "lost",
-"k": 1,
-"max": 5
+"n": 6
 }
 ],
-"text": "Lose 2 HP. If you lost 2, gain 1 Armor for the fight. Gain 3 Block, plus 1 for each HP lost this way. Exhaust.",
+"text": "Pay 2 HP: gain 1 Armor for the fight and 6 Block. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -7865,7 +7861,7 @@
 ],
 "art": "bw_blood_for_iron",
 "up": {
-"text": "Lose 2 HP. If you lost 2, gain 1 Armor for the fight. Gain 6 Block, plus 1 for each HP lost this way. Exhaust.",
+"text": "Pay 2 HP: gain 1 Armor for the fight and 9 Block. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -7873,21 +7869,18 @@
 },
 {
 "t": "armor",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "block",
-"n": 6,
-"per": "lost",
-"k": 1,
-"max": 8
+"n": 9
 }
 ]
 },
 "flavour": "The garrison oath: my blood for the wall, the wall for the ones behind it.",
 "note": "The Bulwark draws his palm across the breastplate's lead patch, leaving a red smear.",
-"arch": "last_bastion"
+"arch": "last_bastion",
+"pay": 2
 },
 "bw_still_standing": {
 "name": "Still Standing",
@@ -8736,13 +8729,13 @@
 "fx": [
 {
 "t": "dmg",
-"n": 9
+"n": 12
 },
 {
 "t": "bash_stun"
 }
 ],
-"text": "Deal 9. Stun the target if it is Marked or was moved this round. Exhaust.",
+"text": "Deal 12. Stun the target if it is Marked or was moved this round. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8758,11 +8751,11 @@
 ],
 "art": "bw_ring_the_helm",
 "up": {
-"text": "Deal 12. Stun the target if it is Marked or was moved this round. Exhaust.",
+"text": "Deal 15. Stun the target if it is Marked or was moved this round. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 12
+"n": 15
 },
 {
 "t": "bash_stun"
@@ -8941,15 +8934,12 @@
 },
 {
 "t": "heal",
-"n": 2,
-"per": "lost",
-"k": 1
+"n": 6
 },
 {
 "t": "status",
 "n": 1,
-"s": "thrift",
-"if": "lost>=4"
+"s": "thrift"
 },
 {
 "t": "heal",
@@ -8957,7 +8947,7 @@
 "if": "flasks_used"
 }
 ],
-"text": "Lose 4 HP. Another hero heals 2, plus 1 for each HP lost this way. If you lost 4, they gain 1 Thrift. Dosed: they heal 3 more.",
+"text": "Pay 4 HP: another hero heals 6 and gains 1 Thrift. Dosed: they heal 3 more.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8971,7 +8961,7 @@
 ],
 "art": "bw_bleed_for_them",
 "up": {
-"text": "Lose 4 HP. Another hero heals 4, plus 1 for each HP lost this way, and gains 3 Block. If you lost 4, they gain 1 Thrift. Dosed: they heal 3 more.",
+"text": "Pay 4 HP: another hero heals 8 and gains 3 Block and 1 Thrift. Dosed: they heal 3 more.",
 "fx": [
 {
 "t": "self_dmg",
@@ -8979,9 +8969,7 @@
 },
 {
 "t": "heal",
-"n": 4,
-"per": "lost",
-"k": 1
+"n": 8
 },
 {
 "t": "block",
@@ -8990,8 +8978,7 @@
 {
 "t": "status",
 "n": 1,
-"s": "thrift",
-"if": "lost>=4"
+"s": "thrift"
 },
 {
 "t": "heal",
@@ -9002,7 +8989,8 @@
 },
 "flavour": "He has more blood than the scholar. He has done the sums.",
 "note": "The Bulwark presses his own bandage to the Duelist's wound and takes the cut meant for her.",
-"arch": "last_bastion+alchemist_flask"
+"arch": "last_bastion+alchemist_flask",
+"pay": 4
 },
 "bw_answer_the_blow": {
 "name": "Reprisal",
@@ -9112,15 +9100,14 @@
 },
 {
 "t": "energy",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "stress",
 "n": -2
 }
 ],
-"text": "Lose 2 HP. If you lost 2, next round +1 vigour. Shed 2 stress. Exhaust.",
+"text": "Pay 2 HP: next round, +1 vigour. Shed 2 stress. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -9134,7 +9121,7 @@
 ],
 "art": "bw_tithe_of_blood",
 "up": {
-"text": "Lose 2 HP. If you lost 2, next round +1 vigour. Shed 4 stress. Exhaust.",
+"text": "Pay 2 HP: next round, +1 vigour. Shed 4 stress. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -9142,8 +9129,7 @@
 },
 {
 "t": "energy",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "stress",
@@ -9153,7 +9139,8 @@
 },
 "flavour": "The abbey pays in ostia. He pays in what he has.",
 "note": "The Bulwark tightens the bandage under his helm until it reddens through.",
-"arch": "last_bastion"
+"arch": "last_bastion",
+"pay": 2
 },
 "bw_winter_vigil": {
 "name": "Winter Vigil",
@@ -10419,8 +10406,7 @@
 {
 "t": "double",
 "s": "thorns",
-"to": "self",
-"if": "lost"
+"to": "self"
 },
 {
 "t": "status",
@@ -10429,7 +10415,7 @@
 "to": "self"
 }
 ],
-"text": "Lose 1 HP. If you lost it, double your Thorns. Gain 1 Thorns. Exhaust.",
+"text": "Pay 1 HP: double your Thorns, then gain 1 Thorns. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -10443,7 +10429,7 @@
 ],
 "art": "bw_rose_of_iron",
 "up": {
-"text": "Lose 1 HP. If you lost it, double your Thorns. Gain 3 Thorns. Exhaust.",
+"text": "Pay 1 HP: double your Thorns, then gain 3 Thorns. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -10452,8 +10438,7 @@
 {
 "t": "double",
 "s": "thorns",
-"to": "self",
-"if": "lost"
+"to": "self"
 },
 {
 "t": "status",
@@ -10465,7 +10450,8 @@
 },
 "flavour": "It blooms where he bleeds.",
 "note": "New barbs split open along the Thornguard's arms like iron petals.",
-"arch": "thornguard"
+"arch": "thornguard",
+"pay": 1
 },
 "bw_hedge_of_spikes": {
 "name": "Palisade",
@@ -14384,7 +14370,7 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "bleed"
 },
 {
@@ -14392,7 +14378,7 @@
 "s": "bleed"
 }
 ],
-"text": "Apply 2 Bleed, then double the target's Bleed. Exhaust.",
+"text": "Apply 3 Bleed, then double the target's Bleed. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -14411,11 +14397,11 @@
 ],
 "art": "du_haemorrhage",
 "up": {
-"text": "Apply 3 Bleed, then double the target's Bleed. Exhaust.",
+"text": "Apply 4 Bleed, then double the target's Bleed. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "bleed"
 },
 {
@@ -19810,12 +19796,12 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "focus",
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 6
+"max": 7
 },
 {
 "t": "double",
@@ -19823,7 +19809,7 @@
 "to": "self"
 }
 ],
-"text": "Retain. Gain 2 Focus, plus 2 for each vigour left unspent, up to 6. Then double your Focus. Exhaust.",
+"text": "Retain. Gain 3 Focus, plus 2 for each vigour left unspent, up to 7. Then double your Focus. Exhaust.",
 "cls": "elementalist",
 "use": [
 1,
@@ -19838,16 +19824,16 @@
 ],
 "art": "el_stored_breath",
 "up": {
-"text": "Retain. Gain 4 Focus, plus 2 for each vigour left unspent, up to 8. Then double your Focus. Exhaust.",
+"text": "Retain. Gain 5 Focus, plus 2 for each vigour left unspent, up to 9. Then double your Focus. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 4,
+"n": 5,
 "s": "focus",
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 8
+"max": 9
 },
 {
 "t": "double",
@@ -20023,7 +20009,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 7
 },
 {
 "t": "apply_missing",
@@ -20032,7 +20018,7 @@
 "k": 1
 }
 ],
-"text": "Deal 5. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
+"text": "Deal 7. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20051,11 +20037,11 @@
 ],
 "art": "el_full_ring",
 "up": {
-"text": "Deal 8. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
+"text": "Deal 10. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 8
+"n": 10
 },
 {
 "t": "apply_missing",
@@ -20436,14 +20422,14 @@
 },
 {
 "t": "block",
-"n": 3,
+"n": 5,
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 7
+"max": 9
 }
 ],
-"text": "Double the target's largest course. Gain 3 Block, plus 2 for each vigour left unspent, up to 7. Exhaust.",
+"text": "Double the target's largest course. Gain 5 Block, plus 2 for each vigour left unspent, up to 9. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20463,7 +20449,7 @@
 "sub": "accumulator",
 "art": "el_pressure",
 "up": {
-"text": "Double the target's largest course. Gain 5 Block, plus 2 for each vigour left unspent, up to 9. Exhaust.",
+"text": "Double the target's largest course. Gain 7 Block, plus 2 for each vigour left unspent, up to 11. Exhaust.",
 "fx": [
 {
 "t": "double",
@@ -20471,11 +20457,11 @@
 },
 {
 "t": "block",
-"n": 5,
+"n": 7,
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 9
+"max": 11
 }
 ]
 },
@@ -24094,12 +24080,17 @@
 "t": "guard"
 },
 {
+"t": "block",
+"n": 3,
+"to": "self"
+},
+{
 "t": "add",
 "n": 1,
 "card": "tithe_of_blood"
 }
 ],
-"text": "Guard another hero this round. Next round, a Cut Palm is added to their hand. Exhaust.",
+"text": "Guard another hero this round. Gain 3 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -24112,14 +24103,14 @@
 ],
 "art": "take_their_wounds",
 "up": {
-"text": "Guard another hero this round. Gain 3 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
+"text": "Guard another hero this round. Gain 6 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
 "fx": [
 {
 "t": "guard"
 },
 {
 "t": "block",
-"n": 3,
+"n": 6,
 "to": "self"
 },
 {
@@ -28370,10 +28361,10 @@
 },
 {
 "t": "stress",
-"n": 7
+"n": 5
 }
 ],
-"text": "Next round, +1 vigour. Gain 7 stress. Exhaust.",
+"text": "Next round, +1 vigour. Gain 5 stress. Exhaust.",
 "cls": "oracle",
 "use": [
 1,
@@ -28387,7 +28378,7 @@
 ],
 "art": "or_borrowed_time",
 "up": {
-"text": "Next round, +1 vigour. Gain 4 stress. Exhaust.",
+"text": "Next round, +1 vigour. Gain 2 stress. Exhaust.",
 "fx": [
 {
 "t": "energy",
@@ -28395,7 +28386,7 @@
 },
 {
 "t": "stress",
-"n": 4
+"n": 2
 }
 ]
 },
@@ -31784,10 +31775,10 @@
 },
 {
 "t": "block",
-"n": 2
+"n": 4
 }
 ],
-"text": "Hold 1 stack of each course you do not hold. Gain 2 Block. Exhaust.",
+"text": "Hold 1 stack of each course you do not hold. Gain 4 Block. Exhaust.",
 "cls": "vessel",
 "use": [
 1,
@@ -31801,7 +31792,7 @@
 ],
 "art": "ve_six_breaths",
 "up": {
-"text": "Hold 1 stack of each course you do not hold. Gain 2 Block.",
+"text": "Hold 1 stack of each course you do not hold. Gain 4 Block.",
 "kw": []
 },
 "flavour": "Six breaths, one for each ink. On the sixth the body is whole.",
@@ -38079,10 +38070,10 @@
 },
 {
 "t": "block",
-"n": 3
+"n": 6
 }
 ],
-"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 3 Block. Exhaust.",
+"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 6 Block. Exhaust.",
 "cls": "world_foundry",
 "use": [
 1,
@@ -38096,7 +38087,7 @@
 ],
 "art": "w_foundry_quench",
 "up": {
-"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 6 Block. Exhaust.",
+"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 9 Block. Exhaust.",
 "fx": [
 {
 "t": "consume",
@@ -38110,7 +38101,7 @@
 },
 {
 "t": "block",
-"n": 6
+"n": 9
 }
 ]
 },

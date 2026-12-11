@@ -582,6 +582,10 @@ static func check_action(s: Dictionary, a: Dictionary) -> String:
 		return "stunned this round"
 	if a.source == "belt" and h.get("flask_round", false):
 		return "one flask per hero a round"
+	# "Pay N HP:" (Cole, 2026-12-11): a hero's own cards never take him below 1 HP, so a price he cannot pay in full
+	# is not paid at all and the card does nothing
+	if int(c.get("pay", 0)) > 0 and int(h.hp) - 1 < int(c.pay):
+		return "cannot pay %d HP" % int(c.pay)
 	var r := rank_of(s, h)
 	if a.source != "belt" and not c.use.has(r):
 		return "%s must be in rank %s" % [h.name, _ranks_text(c.use)]

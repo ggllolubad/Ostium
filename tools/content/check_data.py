@@ -169,6 +169,21 @@ for cid, c in CARDS.items():
                 err(cid, f"{label} of a Kept card must say 'Exhaust unless ...'")
     elif "Exhaust unless" in c.get("text", ""):
         err(cid, "text says 'Exhaust unless' but the card has no keep")
+    # "Pay N HP:" cards (2026-12-11): the price is paid first and in full, or the card fizzles (Combat.check_action)
+    if "pay" in c:
+        n = c["pay"]
+        if not isinstance(n, int) or n < 1:
+            err(cid, f"pay must be a whole number of HP, 1 or more (got {n!r})")
+        for label, txt, fx in (("text", c.get("text", ""), c.get("fx", [])),
+                               ("upgrade text", c.get("up", {}).get("text", c.get("text", "")), c.get("up", {}).get("fx", c.get("fx", [])))):
+            if not txt.startswith(f"Pay {n} HP: "):
+                err(cid, f"{label} of a pay card must start 'Pay {n} HP: '")
+            if not fx or fx[0] != {"t": "self_dmg", "n": n}:
+                err(cid, f"{label}: the first effect of a pay card must be the {n} HP it costs")
+            if any("lost" in str(f.get("if", "")) or f.get("per") == "lost" for f in fx):
+                err(cid, f"{label}: a pay card always pays in full, so nothing on it reads the HP lost")
+    elif c.get("text", "").startswith("Pay "):
+        err(cid, "text starts 'Pay' but the card has no pay")
     r = c.get("rarity")
     if r in PLAYER | {"A"}:
         check_text(cid, "flavour", c.get("flavour"), 90)

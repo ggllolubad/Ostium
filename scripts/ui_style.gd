@@ -323,6 +323,8 @@ static func keyword_tip(card: Dictionary, prime := 0) -> String:
 		probe += " Volatile"
 	if card.has("keep"):
 		lines.append("Kept: this card goes back to your deck when it is played in the place it names. Played anywhere else, it exhausts.")
+	if int(card.get("pay", 0)) > 0:
+		lines.append("Pay: the card takes that much of your HP. Your own cards never take you below 1 HP, so if you cannot pay in full the card fizzles and nothing after the colon happens.")
 	for k in Data.KEYWORDS:
 		if probe.find(k) >= 0 and not seen.has(k):
 			seen[k] = true
