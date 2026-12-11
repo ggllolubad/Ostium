@@ -131,6 +131,17 @@ A fight needs its room's three paintings and every figure's layers and shading m
 - In co-op and without a window (the headless tests) a fight is built at once, exactly as before: `FightLoad.background` is false without a window, and co-op is left alone so that every machine still begins a fight on the same message.
 - What is still done on the main thread, under the ink: building the figures, the hand and the Ordo. In the container (software rendering) that was 0.25 to 0.45 s of an original 1.1 to 1.9 s; the pictures were the rest.
 
+## Exhaust as a basic mechanic, and Kept cards (2026-12-11)
+
+Cole, 2026-12-11: Exhaust belongs on ordinary cards in every calling, strong for their cost and gone once played, and some of them can be saved by where they stand in the Ordo.
+
+- **Plain Exhaust** (`"kw": ["Exhaust"]`, text ends "Exhaust."): priced at 1.5 times a card that comes round again (`tools/content/budget.py`; it was 1.25).
+- **Kept** (`"keep": "first" | "last" | "handoff"` beside the Exhaust keyword, text ends "Exhaust unless this is first in the Ordo." and the like): priced at 1.25 times. Played in its place the card goes to the discards; played anywhere else it exhausts.
+- `Combat.keeps(s, action)` is the one judge, true for the action about to resolve. `resolve_player_action` moves a kept card from the exhausted pile (where `commit_cards` put it with every Exhaust card) to the discards; in the preview it corrects `planned_out` instead. `simulate` returns `kept` (1 kept, -1 exhausts, 0 not a Kept card) for each ordered action, which the Ordo chips show (`UiSlot.mark_kept`); the played card burns only when it is not kept (`_card_play_fx`).
+- A fizzled card still holds its place in the Ordo, so a Kept card that fizzles is judged the same way.
+- `tools/content/check_data.py` checks `keep`, the keyword and the wording on the card and its upgrade. `tests/kept_test.gd` is in the gate.
+- Layer 1 changed 42 commons and uncommons (27 plain, 15 Kept), five to seven in each calling, and moved each upgrade by the same step. The list, the builds check and the seven cards held back because they sit in starter decks are in the project doc `exhaust-card-list.md`.
+
 ## The fight screen's corner: belt, draw deck, exhausted cards (2026-12-11)
 
 The bottom-right corner of a fight holds three piles (`scripts/ui_pile.gd`), each named in a line above it:

@@ -158,6 +158,17 @@ for cid, c in CARDS.items():
             err(cid, f"keyword '{k}' is not on the closed list")
     check_fx(cid, c.get("fx", []))
     check_text(cid, "text", c.get("text"))
+    # Kept cards (2026-12-11): "keep" names the place in the Ordo that saves the card from its Exhaust
+    if "keep" in c:
+        if c["keep"] not in ("first", "last", "handoff"):
+            err(cid, f"unknown keep '{c['keep']}' (first, last or handoff)")
+        if "Exhaust" not in c.get("kw", []) or "Exhaust" not in c.get("up", {}).get("kw", ["Exhaust"]):
+            err(cid, "a Kept card and its upgrade must carry the Exhaust keyword")
+        for label, txt in (("text", c.get("text", "")), ("upgrade text", c.get("up", {}).get("text", c.get("text", "")))):
+            if "Exhaust unless" not in txt:
+                err(cid, f"{label} of a Kept card must say 'Exhaust unless ...'")
+    elif "Exhaust unless" in c.get("text", ""):
+        err(cid, "text says 'Exhaust unless' but the card has no keep")
     r = c.get("rarity")
     if r in PLAYER | {"A"}:
         check_text(cid, "flavour", c.get("flavour"), 90)

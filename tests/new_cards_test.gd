@@ -67,14 +67,14 @@ func _init() -> void:
 	act(s, el, "el_spill_the_well", t.id)
 	ok(before - int(t.hp) == 12, "Spill the Well stops at 12 (%d)" % (before - int(t.hp)))
 
-	# --- Opened Seam: 2 Bleed, 3 more on a Marked foe
+	# --- Opened Seam: 3 Bleed, 4 more on a Marked foe (2 and 3 before it gained Exhaust, 2026-12-11)
 	s = fresh(["duelist", "bulwark", "oracle"])
 	du = s.heroes[0]
 	act(s, du, "du_opened_seam", s.enemies[0].id)
-	ok(int(s.enemies[0].st.bleed) == 2, "Opened Seam applies 2 Bleed")
+	ok(int(s.enemies[0].st.bleed) == 3, "Opened Seam applies 3 Bleed")
 	s.enemies[1].st.mark = 1
 	act(s, du, "du_opened_seam", s.enemies[1].id)
-	ok(int(s.enemies[1].st.bleed) == 5, "Opened Seam applies 5 Bleed to a Marked foe (%d)" % int(s.enemies[1].st.bleed))
+	ok(int(s.enemies[1].st.bleed) == 7, "Opened Seam applies 7 Bleed to a Marked foe (%d)" % int(s.enemies[1].st.bleed))
 
 	# --- Telltale: Marks, and every hero hit on the foe this round bleeds it; gone at round end
 	var tt: Dictionary = s.enemies[2]

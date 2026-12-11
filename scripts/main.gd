@@ -1281,6 +1281,10 @@ func _rebuild_timeline() -> void:
 		var pr: Array = preview.get("primes", [])
 		if why == "" and oi >= 0 and oi < pr.size() and int(pr[oi]) > 0 and Combat.takes_prime(c):
 			slot.mark_primed(int(pr[oi]), c)
+		# a Kept card says on its chip whether this place in the Ordo keeps it or burns it
+		var kp: Array = preview.get("kept", [])
+		if oi >= 0 and oi < kp.size() and int(kp[oi]) != 0:
+			slot.mark_kept(int(kp[oi]) > 0, String(c.get("keep", "")))
 		timeline_plan.add_child(slot)
 		if i == plan.size() - 1 and plan.size() > _last_np and not resolving:
 			UiFlair.ribbon(slot, Color(h.get("color", "9c3d2b")).darkened(0.15))
@@ -2719,7 +2723,8 @@ func _card_play_fx(a: Dictionary) -> void:
 		return
 	cv.play_burst(fx_layer)
 	var kw: Array = Data.CARDS[a.card].get("kw", [])
-	var gone := kw.has("Exhaust") or kw.has("Rite") or kw.has("Temporary")
+	# a Kept card played in its place does not burn: it lifts off like any card that goes back to the deck
+	var gone: bool = (kw.has("Exhaust") and not Combat.keeps(s, a)) or kw.has("Rite") or kw.has("Temporary")
 	var out := cv.create_tween()
 	# the card-speed option: how long the card stays up to be read (kept apart from the attack speed)
 	var hold := SettingsPanel.card_hold() * SettingsPanel.anim_speed()
