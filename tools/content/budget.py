@@ -8,7 +8,7 @@ PTS = {"dmg": 1, "block": 0.85, "self_block": 0.85, "block_target": 0.85, "armor
        "guard": 4, "guard_weakest": 4, "delay": 7, "turn": 5, "steal_block": 3, "bash_stun": 5, "attune": 0.5,
        "attune_to": 1, "apply_missing": 3, "dmg_per_element": 3, "spread": 3, "convert": 2, "double": 4, "transfer": 3,
        "to_front": 2, "swap": 1, "add": 3, "stress_take": 0.5, "cap": 1,
-       "bank": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
+       "bank": 3, "keep_held": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
 STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thorns": 1.3, "taunt": 3, "dodge": 3,
           "regen": 1.5, "hex": 1.2, "doom": 1.4, "focus": 1, "momentum": 1.5, "riposte": 1.2, "fortify": 2, "anchor": 1,
           "tenacity": 2,
@@ -59,7 +59,7 @@ def fx_points(fxs, card_target):
             v = -0.5 * n
         elif t == "self_dmg":
             v = -1.0 * n
-        elif t in ("consume", "summon", "discard_random", "lose_armor"):
+        elif t in ("consume", "purge", "summon", "discard_random", "lose_armor"):
             v = 0
         else:
             v = PTS.get(t, 1) * max(1, n)

@@ -29,14 +29,14 @@ ROOMS = {f[:-5] for f in os.listdir(os.path.join(ROOT, "data", "rooms")) if f.en
 FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "armor", "ward", "status", "self_status", "clear",
       "apply", "apply_x", "apply_attuned", "apply_next", "apply_missing", "react", "attune", "attune_to", "push", "pull", "advance",
       "retreat", "to_front", "swap", "guard", "guard_weakest", "prime", "bash_stun", "heal", "stress", "self_stress", "self_dmg",
-      "draw", "energy", "bank", "add", "consume", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
+      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
       "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
       "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp"}
 QG = {"x", "consumed", "dealt", "killed", "prime_count", "primed_actions", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",
       "incoming", "incoming_me", "attackers", "elements_all", "total_bleed", "total_frost", "total_hex", "total_doom", "ally_hurt",
       "ally_hurt75", "hero_dd", "hero_stress", "flasks", "flasks_used",
       "vigour_left", "vigour_spent", "vigour_pool", "cost", "ordo_pos", "ordo_len", "ordo_after", "spent_before", "heroes_before",
-      "handoff", "first", "last", "lost", "burnt", "carried", "base_cost", "grown", "foes_frosted"}
+      "handoff", "first", "last", "lost", "burnt", "offered", "offered_cost", "carried", "base_cost", "grown", "foes_frosted"}
 STATUS = {"bleed", "stun", "mark", "vulnerable", "might", "focus", "momentum", "riposte", "taunt", "thorns", "dodge", "regen",
           "hex", "doom", "fortify", "anchor", "tenacity", "charge", "blight", "neuro", "lockdown", "empower", "thrift",
           "twice", "telltale"}   # twice: Laid Open (2026-12-08); telltale: Telltale (2026-12-09)
@@ -45,13 +45,13 @@ QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "playe
       "elements", "spectrum", "el_total", "el_max", "attuned", "attacking", "targeting_me", "moved", "exhaust", "exhausted", "discard", "hand",
       "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
       "held_min", "lost_round"} | ELS | STATUS | {"held_" + e for e in ELS}
-KW = {"Exhaust", "Retain", "Wake", "Kindled", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
+KW = {"Exhaust", "Retain", "Wake", "Kindled", "Offer", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
       "Unplayable", "Temporary"}
 RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
 TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
 TO = {"self", "target", "all_enemies", "all_allies", "allies_other", "adjacent", "behind", "in_front", "front_enemy",
       "lowest_ally", "attackers", "front2", "self_adjacent", "killer"}
-RITE_ON = {"round_start", "round_end", "play", "flask", "conjunction", "kill", "hit", "ally_hit", "execute", "convert", "self_hp"}
+RITE_ON = {"round_start", "round_end", "play", "flask", "conjunction", "kill", "hit", "ally_hit", "execute", "convert", "self_hp", "affliction_out"}
 CATS = {"physical", "attuned"} | ELS
 DASH = re.compile("—|–|--")
 PLAYER = {"S", "C", "U", "R", "X", "L", "K", "N", "W", "F"}
@@ -176,6 +176,9 @@ for cid, c in CARDS.items():
             err(cid, f"{label}: Wake and cost_less per 'burnt' go together")
         if "Wake" in kws and (cc["cost_less"].get("max") != 2 or not cc.get("text", "").startswith("Wake. ")):
             err(cid, f"{label}: a Wake card takes at most 2 off and its text starts 'Wake. '")
+        on = cc.get("offer", 0)
+        if ("Offer" in kws) != bool(on) or (on and (on not in (1, 2) or not cc.get("text", "").startswith(f"Offer {on}. ") or not isinstance(cc.get("cost"), int) or cc["cost"] < 1)):
+            err(cid, f"{label}: an Offer card has the keyword, offer 1 or 2, a vigour cost and text starting 'Offer N. '")
         if ("Kindled" in kws) != cc.get("text", "").startswith("Kindled. "):
             err(cid, f"{label}: the Kindled keyword and text starting 'Kindled. ' go together")
     # "Pay N HP:" cards (2026-12-11): the price is paid first and in full, or the card fizzles (Combat.check_action)

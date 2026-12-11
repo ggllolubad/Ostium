@@ -140,5 +140,88 @@ func _init() -> void:
 	ok(Combat.cost_of(st3, h, "t_wake") == 0 and Combat.cost_of(st3, h, "t_wake3") == 1, "at most 2 less: a 2 becomes 0, a 3 becomes 1, after three burns")
 	ok(Data.KEYWORDS.has("Wake") and Data.KEYWORDS.has("Kindled"), "both keywords have their tooltip line")
 
+	# --- Offer: the card's vigour, or cards from the same hero's hand, which burn unplayed
+	card("t_offer", {"kw": ["Offer"], "offer": 1, "cost": 2, "text": "Offer 1. t_offer",
+		"fx": [{"t": "dmg", "n": 2}, {"t": "dmg", "n": 0, "per": "offered_cost", "k": 3, "if": "offered"}]})
+	card("t_dear", {"cost": 2})
+	s = fresh()
+	h = s.heroes[1]
+	var draw0: int = h.draw.size()
+	plan = plan_of(s, [[1, "t_dear"], [1, "t_offer"], [1, "t_kind"], [1, "t_pile"]])
+	plan.remove_at(0)   # t_dear stays in the hand: it is what the Offer card burns
+	plan[0].offer = ["t_dear"]
+	plan[0].offer_idx = [0]
+	pv = preview_dealt(s, plan)
+	var sim: Dictionary = Combat.simulate(s, plan, false)
+	ok(sim.reasons == ["", "", ""], "Offered: the card plays, and the card given up kindles the next (%s)" % str(sim.reasons))
+	ok(int(sim.state.planned_out[h.id].exhaust) == 1 and int(sim.state.planned_out[h.id].hand) == -4, "preview: one more exhausted, four fewer in hand (%s)" % str(sim.state.planned_out[h.id]))
+	r = run_plan(s, plan)
+	ok(r[1] == [8, 5, 1] and pv == r[1], "it deals 2, plus 3 for each vigour the card given up costs (2); the pile then reads 1 (%s, preview %s)" % [str(r[1]), str(pv)])
+	ok(h.exhaust == ["t_dear"] and h.discard.has("t_offer") and h.hand.is_empty(), "the card given up is exhausted, unplayed; the Offer card is discarded")
+	ok(int(h.get("played", 0)) == 3, "three cards were played, not four (%d)" % int(h.get("played", 0)))
+	# paid for with vigour: nothing burns and the Offered bonus does not happen
+	s = fresh()
+	plan = plan_of(s, [[1, "t_offer"], [1, "t_kind"]])
+	r = run_plan(s, plan)
+	ok(r[1] == [2, 0] and r[0][1].begins_with("Kindled") and s.heroes[1].exhaust.is_empty(), "paid for with vigour it deals 2 and burns nothing (%s)" % str(r[1]))
+	# the floor of 6
+	s = fresh()
+	h = s.heroes[1]
+	h.draw = []
+	plan = plan_of(s, [[1, "t_plain"], [1, "t_plain"], [1, "t_plain"], [1, "t_plain"], [1, "t_dear"], [1, "t_offer"]])
+	var offer_act: Dictionary = plan[5]
+	offer_act.offer = ["t_dear"]
+	offer_act.offer_idx = [4]
+	ok(Combat.deck_left(Combat.simulate(s, [], false).state, h) == 6, "six cards in the deck")
+	ok(not Combat.can_offer(Combat.simulate(s, [], false).state, h, "t_offer", 6), "at 6 cards a hero cannot Offer")
+	ok(Combat.simulate(s, [offer_act], false).reasons[0].begins_with("cannot Offer"), "and an Offer made anyway fizzles (%s)" % Combat.simulate(s, [offer_act], false).reasons[0])
+	h.draw = ["t_plain"]
+	ok(Combat.can_offer(Combat.simulate(s, [], false).state, h, "t_offer", 6), "at 7 cards the Offer is allowed")
+	ok(Combat.simulate(s, [offer_act], false).reasons[0] == "", "and it plays")
+	Combat.commit_cards(s, [offer_act])
+	Combat.order_plan(s, [offer_act])
+	ok(Combat.resolve_player_action(s, offer_act) == "" and Combat.deck_left(s, h) == 6, "for real too, leaving 6")
+	ok(not Combat.can_offer(s, h, "t_offer", 1), "a hero needs another card in hand to Offer")
+	offer_act.offer = ["t_dear", "t_plain"]
+	ok(Combat.check_action(s, offer_act).begins_with("Offer 1"), "the number given must match the card (%s)" % Combat.check_action(s, offer_act))
+	ok(Data.KEYWORDS.has("Offer"), "Offer has its tooltip line")
+
+	# --- tokens taken out of the deck: each counts as a card burnt, and a Rite can answer it (twice a round here)
+	card("t_purge", {"fx": [{"t": "purge", "card": "weld_burn"}, {"t": "dmg", "n": 0, "per": "consumed", "k": 4}]})
+	card("t_ledger", {"kw": ["Rite", "Exhaust"], "target": "self", "fx": [],
+		"rite": {"on": "affliction_out", "per_round": 2, "fx": [{"t": "dmg", "n": 3, "to": "all_enemies"}]}})
+	s = fresh()
+	h = s.heroes[1]
+	h.draw = ["weld_burn", "t_plain", "weld_burn", "t_plain", "t_plain", "t_plain", "t_plain"]
+	h.discard = ["weld_burn"]
+	plan = plan_of(s, [[1, "t_ledger"], [1, "t_purge"], [1, "t_before"]])
+	pv = preview_dealt(s, plan)
+	r = run_plan(s, plan)
+	ok(r[1] == [0, 18, 4], "three Weld Burns out: 4 each, the Rite answers twice for 3, and four cards have burnt before the next (%s)" % str(r[1]))
+	ok(pv == r[1], "the preview agrees (%s)" % str(pv))
+	ok(h.exhaust.count("weld_burn") == 3 and not h.draw.has("weld_burn") and not h.discard.has("weld_burn"), "the tokens are in the exhausted pile")
+
+	# --- "your held stacks do not fade at the end of this round"
+	card("t_cover", {"target": "self", "fx": [{"t": "keep_held"}]})
+	for covered in [false, true]:
+		var sv := Combat.new_state(["bulwark", "vessel", "duelist"], ["t_dummy", "t_dummy", "t_dummy"], 11)
+		Combat.start_round(sv)
+		var v: Dictionary = sv.heroes[1]
+		v.hand = []
+		v.held.fire = 3
+		v.held_fresh = {}
+		if covered:
+			var pc := plan_of(sv, [[1, "t_cover"]])
+			pc[0].target = v.id
+			Combat.commit_cards(sv, pc)
+			for a in Combat.order_plan(sv, pc):
+				Combat.resolve_player_action(sv, a)
+		Combat.end_round(sv)
+		ok(int(v.held.fire) == (3 if covered else 2), "held Fire after the round end, %s: %d" % ["covered" if covered else "uncovered", int(v.held.fire)])
+		if covered:
+			Combat.start_round(sv)
+			Combat.end_round(sv)
+			ok(int(v.held.fire) == 2, "the next round it fades as usual (%d)" % int(v.held.fire))
+
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

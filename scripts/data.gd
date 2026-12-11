@@ -68,6 +68,7 @@ const KEYWORDS := {
 	"Telltale": "This round, every hero hit on this foe applies 1 Bleed to it.",
 	"Exhaust": "Removed for the rest of the fight when played.",
 	"Retain": "Stays in hand at round end.",
+	"Offer": "Pay this card's vigour, or instead give up that many other cards from the same hero's hand. Cards given up are exhausted unplayed. A hero cannot Offer if it would leave fewer than 6 cards in their deck.",
 	"Wake": "Costs 1 less for each card exhausted before it in this Ordo, by any hero. At most 2 less.",
 	"Kindled": "Plays only if a card has been exhausted before it in this Ordo, by any hero. Otherwise it fizzles.",
 	"Death's Door": "At 0 HP. Each further loss of HP spends 1 Grit, whether from a hit or from a tick of Burn, Bleed or Static; at 0 Grit the next is fatal.",
