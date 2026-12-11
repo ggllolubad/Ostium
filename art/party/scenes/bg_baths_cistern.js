@@ -16,6 +16,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'baths_cistern';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2523, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#2a2a2a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G;
 const HAZE = '#c8ccc4', SKY = '#dfe2da', SLUDGE = '#5e6252', MURK = '#2a2c26';
 const fog = G.fogger(HAZE, 12, 120, 0.7);
@@ -23,11 +24,14 @@ const T = G.III(fog);
 const ZF = 42, XL = -18, XR = 22, TOPY = 8;           // far wall, side walls, wall top
 // tide marks on a wall plane at(s,t) of length L: stained bands at each old level; the boiling line cooked red-brown,
 // scale crust white under it, dried weed above the lowest
+const blobPts = (x, y, rx, ry) => { const o = []; for (let k = 0; k < 12; k++) { const a = Math.PI + k / 11 * Math.PI, m = 0.85 + R() * 0.2; o.push([x + Math.cos(a) * rx * m, y + Math.sin(a) * ry * m]); } o.push([x + rx, y + ry * 0.3], [x - rx, y + ry * 0.3]); return o; };
 function tides(at, L, o = {}) {
   let s = '';
-  for (const [y, c, w, op] of [[6.4, '#8a8a7a', 0.08, 0.5], [5.0, '#6a6a5a', 0.1, 0.5], [3.3, T.BOIL, 0.14, 0.6], [1.6, '#5a5e4e', 0.12, 0.55]]) { const pts = []; for (let k = 0; k <= 40; k++) pts.push(P(...at(L * k / 40, y + Math.sin(k * 1.3) * 0.04))); s += line(pts, Math.max(1, K(at(L / 2, 0)[2]) * w * 0.5), c, op); }
+  for (const [y, c, w, op] of [[6.4, '#8a8a7a', 0.08, 0.5], [5.0, '#6a6a5a', 0.1, 0.5], [3.3, mix(T.BOIL, '#5a4a40', 0.45), 0.22, 0.6], [1.6, '#5a5e4e', 0.12, 0.55]]) { const pts = []; for (let k = 0; k <= 40; k++) pts.push(P(...at(L * k / 40, y + Math.sin(k * 1.3) * 0.04))); s += line(pts, Math.max(1, K(at(L / 2, 0)[2]) * w * 0.5), c, op); }
   // the white scale crust below the boiling line, ragged-edged
-  const top = [], bot = []; for (let k = 0; k <= 40; k++) { top.push(P(...at(L * k / 40, 3.2 - R() * 0.15))); bot.push(P(...at(L * k / 40, 2.3 + R() * 0.3))); } s += `<path d="${p2([...top, ...bot.reverse()])}" fill="${T.SCALE}" opacity="0.35"/>`;
+  const top = [], bot = []; for (let k = 0; k <= 40; k++) { top.push(P(...at(L * k / 40, 3.2 - R() * 0.15))); bot.push(P(...at(L * k / 40, 2.3 + R() * 0.3))); } s += `<path d="${p2([...top, ...bot.reverse()])}" fill="${T.SCALE}" opacity="0.6"/>`;
+  // the wet foot: the wall dark and slimed where the sludge still lies against it
+  { const t2 = [], b2 = []; for (let k = 0; k <= 40; k++) { t2.push(P(...at(L * k / 40, 0.9 + Math.sin(k * 2.3) * 0.12 + R() * 0.1))); b2.push(P(...at(L * k / 40, 0))); } s += `<path d="${p2([...t2, ...b2.reverse()])}" fill="#2a2e24" opacity="0.55"/>`; }
   return s;
 }
 
@@ -99,12 +103,27 @@ raw(G.edges('#3a3c34', { l: 160, r: 120, t: 0, steps: [0.12, 0.14, 0.16, 0.18] }
   for (let k = 0; k < 7; k++) { const sx = XL + 2 + k * (Lx - 4) / 6, sz = 4 + R() * 3, pts = []; for (let j = 0; j <= 12; j++) { const u = j / 12; pts.push(P(sx + (sump[0] - sx) * u + Math.sin(u * 3 + k) * 1.2 * (1 - u), 0.003, sz + (sump[1] - sz) * Math.pow(u, 0.8))); } raw(line(pts, Math.max(1.5, 6 - k * 0.2), '#3a3e32', 0.7) + line(pts.map(([x, y]) => [x, y - 0.8]), 1, '#e0e4da', 0.35)); }
   { const c = P(sump[0], 0.004, sump[1]), k = K(sump[1]); raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(k * 1.3)}" ry="${f1(k * 0.2)}" fill="#1a1c16" stroke="${INK}" stroke-width="1"/>`); for (let j = -3; j <= 3; j++) raw(line([[c[0] + j * k * 0.33, c[1] - k * 0.18], [c[0] + j * k * 0.36, c[1] + k * 0.18]], 1.6, '#3a3a36', 1)); }
   for (const [X, Z, w] of [[-6, 7.2, 2.4], [5.2, 8.0, 2.0], [-1.2, 11.5, 2.8], [8.5, 13, 1.8], [-10, 12, 2.2]]) raw(G.puddle(X, Z, w, w * 0.32, '#8a9088', '#f4f6ee'));
+  // what water is left: a black-green standing pool round the sump, the far wall and the white haze lying in it, scale
+  // crusted in rings round its shrinking edge; the sludge darker and wetter as it slopes down to it
+  { const c = [1, 0, 20], pool = []; for (let k = 0; k < 28; k++) { const a = k / 28 * 6.283, m = 0.85 + R() * 0.25 + 0.15 * Math.sin(a * 3); pool.push(P(c[0] + Math.cos(a) * 11 * m, 0.006, c[2] + Math.sin(a) * 6.5 * m)); }
+    for (const [sc, col, op] of [[1.5, '#3e4236', 0.5], [1.25, '#363a2e', 0.55]]) { const q = pool.map(([x, y]) => { const C = P(...c); return [C[0] + (x - C[0]) * sc, C[1] + (y - C[1]) * sc]; }); raw(`<path d="${smooth(q, true, 0.6)}" fill="${col}" opacity="${op}"/>`); }
+    for (const sc of [1.18, 1.1]) { const q = pool.map(([x, y]) => { const C = P(...c); return [C[0] + (x - C[0]) * sc, C[1] + (y - C[1]) * sc]; }); raw(`<path d="${smooth(q, true, 0.6)}" fill="none" stroke="${T.SCALE}" stroke-width="1.4" opacity="0.45"/>`); }
+    const pd = smooth(pool, true, 0.6), cid = S.id('pl'); raw(`<path d="${pd}" fill="#1e2620"/><clipPath id="${cid}"><path d="${pd}"/></clipPath><g clip-path="url(#${cid})">`);
+    // reflections: the white haze, the far wall's coping as a pale band, the culvert's cascade as a pale streak
+    const yW = P(0, 0, ZF)[1]; raw(`<rect x="0" y="${f1(yW)}" width="${W}" height="${f1(H - yW)}" fill="#5a6458" opacity="0.5"/>`);
+    for (let k = 0; k < 14; k++) { const y = yW + 4 + k * 3.2 + R() * 2, x0 = 200 + R() * 400, x1 = x0 + 300 + R() * 500; raw(line([[x0, y], [x1, y]], 1, '#e8ece2', 0.2 + R() * 0.2)); }
+    { const cx = P(0.6, 0, ZF)[0]; raw(`<rect x="${f1(cx - 14)}" y="${f1(yW)}" width="28" height="40" fill="#e8e6da" opacity="0.35"/>`); }
+    raw('</g>' + `<path d="${pd}" fill="none" stroke="${INK}" stroke-width="1.2" opacity="0.8"/>` + line(pool.slice(17, 26), 1.2, '#e8ece2', 0.5)); }
+  // hummocks of sludge heaped by the last flow, each with a wet lit back and a dark front
+  for (const [X, Z, w] of [[-9, 9, 1.6], [7.5, 10.5, 1.3], [-4, 15, 1.1], [12, 16, 1.4], [-14, 6.4, 1.8]]) { const c = P(X, 0, Z), k = K(Z), q = blobPts(c[0], c[1] - k * 0.08, k * w, k * 0.16); raw(cel(q, { Z, fill: '#4a5040', band: k * 0.05 }) + line(q.slice(1, 6), 1, '#d4dccc', 0.4)); }
   // leech trails: sinuous furrows across the sludge
   for (let k = 0; k < 10; k++) { let X = -10 + R() * 20, Z = 4 + R() * 9; const pts = [], a = R() * 6.28; for (let j = 0; j < 14; j++) { X += Math.cos(a + Math.sin(j * 0.9) * 0.8) * 0.25; Z += Math.sin(a + Math.sin(j * 0.9) * 0.8) * 0.18; pts.push(P(X, 0.004, Z)); } raw(line(pts, Math.max(1, K(Z) * 0.03), '#3a3c30', 0.6)); }
   raw(S.occBand((s2, t) => [XL + s2, 0, 3 + t], Lx, 1.0, { op: 0.3 }));
 }
 
 // ======================================================================== MID: the brute's trough, a broken sluice gate, low and dark
+// the B pass: the sludge has form: drying ridges with a pale crust on their crests, wetter dark troughs taking the sky
+raw(PB.snow(-14, 14, 3.4, 20, { n: 140, lit: '#c8ccb8', shade: '#3a4232', drifts: 6, streaks: 30, ang: 0.4 }) + PB.sand(-14, 14, 3.4, 12, { wet: '#2a3226', sheen: '#e4e8de', wrack: '#232a1e', ripples: 40 }));
 layer('mid');
 {
   // the feeding trough: a marble sarcophagus-like trough sunk in the sludge, bones and offal crusted in it, leeches on its lip

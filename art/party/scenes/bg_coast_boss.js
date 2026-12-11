@@ -139,7 +139,18 @@ layer('fore');
     for (let i = 0; i < 40; i++) { const x = 880 + R() * 600, y = 400 + R() * 80, l = 10 + R() * 30; raw(`<path d="M${f1(x)} ${f1(y)} q${f1(l / 2)} ${f1(-3)} ${f1(l)} 0" stroke="${SURF}" stroke-width="1" fill="none" opacity="${f1(0.3 + R() * 0.3)}"/>`); }
     // the crest: one tumbling band of foam with a scalloped top, curls drawn into it, a grey underside, spray blown back
     const top = [], bot = []; for (let x = 780; x <= W + 30; x += 6) { const y = 376 + TP(x) + Math.sin(x * 0.018) * 10 + Math.sin(x * 0.07) * 4, tw = TW(x); top.push([x, y - (8 + Math.abs(Math.sin(x * 0.085)) * 8 + R() * 2) * tw]); bot.push([x, y + (8 + Math.sin(x * 0.05) * 2) * tw]); }
-    raw(`<path d="${smooth([...top, ...bot.slice().reverse()], true, 0.5)}" fill="${SURF}" opacity="0.88"/>` + line(bot, 2, '#7a8a90', 0.6) + line(top, 0.8, '#9aa8ac', 0.5));
+    // light through the wave's thin lip just under the crest: a band of translucent green-grey
+    raw(`<path d="${smooth([...top.map(([x, y]) => [x, y + 10]), ...bot.slice().reverse().map(([x, y]) => [x, y + 26])], true, 0.5)}" fill="#5a7a78" opacity="0.45"/>`);
+    // the crest: one tumbling mass of foam, its top torn into tufts by the wind, its underside in grey shadow where it
+    // curls over, its lower edge breaking up into lace that streams down the face
+    { const T2 = top.map(([x, y], i) => [x, y - (R() < 0.3 ? R() * 9 : R() * 3) * TW(x)]), B2 = bot.map(([x, y]) => [x, y + (R() - 0.3) * 5 * TW(x)]);
+      raw(`<path d="${smooth([...T2, ...B2.slice().reverse()], true, 0.35)}" fill="${SURF}" opacity="0.94"/>`);
+      raw(`<path d="${smooth([...B2.map(([x, y], i) => [x, y - (y - T2[i][1]) * 0.45]), ...B2.slice().reverse()], true, 0.4)}" fill="#9aa8ae" opacity="0.65"/>`);
+      raw(line(T2.map(([x, y]) => [x, y + 2]), 1.4, '#ffffff', 0.9));
+      for (let i = 0; i < B2.length; i += 2) { const [x, y] = B2[i], tw = TW(x); if (tw < 0.2) continue; const l = (8 + R() * 30) * tw, pts = [[x, y], [x + l * 0.3, y + l * 0.4], [x + l * 0.5 + R() * 6, y + l]]; raw(`<path d="${smooth(pts, false, 0.5)}" stroke="${SURF}" stroke-width="${f1(0.8 + R() * 1.6)}" fill="none" opacity="${f1(0.35 + R() * 0.4)}" stroke-linecap="round"/>`); } }
+    raw(line(bot.map(([x, y]) => [x, y + 3]), 1.6, '#4a5a60', 0.5));
+    // spray torn off the crest by the wind: a soft mist above it and flecks
+    for (let i = 0; i < top.length; i += 6) { const [x, y] = top[i]; raw(S.glow(x - 10, y - 14, 40, 16, '#dce4e6', 0.25 * TW(x))); }
     for (let x = 900; x < W; x += 30 + R() * 20) { const y = 376 + TP(x) + Math.sin(x * 0.018) * 10; raw(`<path d="M${f1(x)} ${f1(y + 4)} q8 -10 18 -2" stroke="#9aaab0" stroke-width="1" fill="none" opacity="0.7"/>`); }
     for (let i = 0; i < top.length; i += 3) { const [x, y] = top[i], l = 10 + R() * 26; raw(`<path d="M${f1(x)} ${f1(y)} q${f1(l * 0.2)} ${f1(-l * 0.9)} ${f1(l * 0.8)} ${f1(-l)}" stroke="${SURF}" stroke-width="${f1(0.8 + R() * 1.2)}" fill="none" opacity="${f1(0.2 + R() * 0.35)}" stroke-linecap="round"/>`); } }
   raw(BK.rain(300, { x0: -20, x1: W, y0: -10, y1: H, slant: 0.32, len: 34, w: 1.0, col: WET, op: 0.25 }));

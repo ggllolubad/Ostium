@@ -43,7 +43,7 @@ layer('far');
 raw(`<rect width="${W}" height="${H}" fill="${SKY0}"/>` + G.sky([[0, '#121418'], [0.5, '#1c1f24'], [0.8, '#30343b'], [1, '#62666e']]));
 raw(stars(0, 0, 760, 200, 90, { col: '#c8ccd4', op: 0.6 }));
 // the light the corona throws on the sky round it, in stepped rounds (the figure draws the disc, corona and rings)
-for (const [k, op] of [[2.9, 0.035], [2.4, 0.045], [1.95, 0.06], [1.6, 0.08]]) raw(`<circle cx="${SC[0]}" cy="${SC[1]}" r="${f1(SR * k)}" fill="#c8ccd4" opacity="${op}"/>`);
+raw(S.glow(SC[0], SC[1], SR * 3.4, SR * 3.4, '#c8ccd4', 0.22));   // the corona's light on the sky round it, falling off softly
 // frost crystals hanging still in the air everywhere, thickest round the star
 { let m = ''; for (let k = 0; k < 260; k++) { const near = R() < 0.6, a = R() * 6.28, d = near ? SR * (1.2 + R() * 2.6) : R() * 900, x = near ? SC[0] + Math.cos(a) * d : R() * W, y = near ? SC[1] + Math.sin(a) * d : R() * 290, l = 1 + R() * 2.4; if (y > 296) continue; m += `M${f1(x - l)} ${f1(y)} L${f1(x + l)} ${f1(y)} M${f1(x)} ${f1(y - l)} L${f1(x)} ${f1(y + l)} `; } raw(`<path d="${m}" stroke="#dce0e6" stroke-width="0.6" opacity="0.6"/>`); }
 // ---- the far shore: a low white line of land with the camp on it, tiny; its smoke frozen and cut off clean
@@ -61,7 +61,7 @@ for (const [k, op] of [[2.9, 0.035], [2.4, 0.045], [1.95, 0.06], [1.6, 0.08]]) r
   // the reflected rings (mirrored about the horizon), and the reflected corona glow; no disc in the middle of them
   const ck = S.id('lk'); raw(`<clipPath id="${ck}"><rect x="0" y="299" width="${W}" height="${H}"/></clipPath><g clip-path="url(#${ck})">`);
   const MC = [SC[0], 600 - SC[1]];
-  for (const [k, op, w] of [[2.7, 0.12, 12], [2.15, 0.15, 9], [1.72, 0.18, 7], [1.12, 0.3, 3]]) { let d = ''; const N = 120, g0 = Math.floor(R() * N), g1 = Math.floor(R() * N); for (let i = 0; i < N; i++) { if (k > 1.5 && (Math.abs(i - g0) < 6 || Math.abs(i - g1) < 4)) continue; const a0 = i / N * 6.283, a1 = (i + 1.02) / N * 6.283, rr = SR * k; d += `M${f1(MC[0] + Math.cos(a0) * rr)} ${f1(MC[1] + Math.sin(a0) * rr)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(MC[0] + Math.cos(a1) * rr)} ${f1(MC[1] + Math.sin(a1) * rr)} `; } raw(`<path d="${d}" stroke="#e8ecf0" stroke-width="${w}" fill="none" opacity="${op}"/>`); }
+  for (const [k, op, w] of [[2.7, 0.06, 12], [2.15, 0.08, 9], [1.72, 0.1, 7], [1.12, 0.18, 3]]) { let d = ''; const N = 120, g0 = Math.floor(R() * N), g1 = Math.floor(R() * N); for (let i = 0; i < N; i++) { if (k > 1.5 && (Math.abs(i - g0) < 6 || Math.abs(i - g1) < 4)) continue; const a0 = i / N * 6.283, a1 = (i + 1.02) / N * 6.283, rr = SR * k; d += `M${f1(MC[0] + Math.cos(a0) * rr)} ${f1(MC[1] + Math.sin(a0) * rr)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(MC[0] + Math.cos(a1) * rr)} ${f1(MC[1] + Math.sin(a1) * rr)} `; } raw(`<path d="${d}" stroke="#e8ecf0" stroke-width="${w}" fill="none" opacity="${op}"/>`); }
   // the place the disc would be mirrored: only the mirrored sky, a faint ink ring where its edge would fall
   raw(`<circle cx="${MC[0]}" cy="${MC[1]}" r="${SR}" fill="none" stroke="${INK}" stroke-width="0.8" stroke-dasharray="2 9" opacity="0.18"/>`);
   // fine horizontal ripple-less streaks in the ice (polish marks, scratches of skates, wind-glaze), converging lines
@@ -69,6 +69,10 @@ for (const [k, op] of [[2.9, 0.035], [2.4, 0.045], [1.95, 0.06], [1.6, 0.08]]) r
   for (let k = 0; k < 12; k++) { const X0 = -14 + k * 2.4, pts = []; for (let Z = 4; Z < 80; Z *= 1.12) pts.push(P(X0 + Math.sin(Z) * 0.2, 0, Z)); raw(line(pts, 0.6, INK, 0.18)); }
   raw('</g>');
 }
+// ---- pressure ridges: where the lake ice met and buckled, long low ridges of broken plates crossing the lake, lit on
+// their tops, running back toward the far shore (the lake's perspective; the stage's floor)
+for (const [X0, Z0, X1, Z1] of [[6, 7.5, 22, 60], [-6, 9, -30, 70], [12, 6.5, 40, 30]]) { const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, X = X0 + (X1 - X0) * t + Math.sin(t * 9) * 0.6, Z = Z0 + (Z1 - Z0) * t; pts.push([X, Z]); }
+  const top = pts.map(([X, Z], i) => P(X, (0.07 + R() * 0.09) * (i % 2 ? 0.6 : 1), Z)), base = pts.map(([X, Z]) => P(X, 0, Z)); raw(fillP([...top, ...base.slice().reverse()], '#c4cad2') + line(top, 1, '#ffffff', 0.7) + line(base, 0.8, INK, 0.35) + line(top.map(([x, y]) => [x, y + 2]), 0.6, '#8a929c', 0.5)); }
 // ---- fishing holes torn through the lake ice by the void: clean-rimmed absences, black, the ice cut fresh at the rim
 for (const [X, Z, w] of [[3.6, 16, 1.4], [8.4, 24, 1.8], [-2.4, 30, 1.6]]) raw(tornVoid((s, t) => [X + s, 0.005, Z + t], 0, 0, w, w * 0.8, { depth: 0.35, dir: [0, -1, 0], cut: '#9aa4b0', mat: ICE, slivers: 4, flecks: 4, tears: 2, tearLen: 0.4, teeth: 2, halo: false }).svg);
 // ---- the dance ring of whale-jaw arches on the ice at the left: pairs of great curved jawbones leaning together, bound
@@ -82,7 +86,9 @@ for (const [X, Z, w] of [[3.6, 16, 1.4], [8.4, 24, 1.8], [-2.4, 30, 1.6]]) raw(t
     for (let i = 0; i < (o.charms ?? 3); i++) { const sg = i % 2 ? 1 : -1, t = 0.5 + R() * 0.35, p = P(X + sg * sp / 2 * (1 - Math.pow(t, 1.6)), h * Math.sin(t * Math.PI / 2), Z), L = k * (0.3 + R() * 0.4); s += pline([p, [p[0] + sg * 2, p[1] + L]], 0.7, INK) + cel(blob(p[0] + sg * 2, p[1] + L + k * 0.08, k * 0.07, k * 0.1, 8, 0.25), { Z, fill: HIDE, band: 1 }); }
     s += rime(Array.from({ length: 8 }, (_, i) => P(X - sp / 2 * (1 - Math.pow(i / 8, 1.6)), h * Math.sin(i / 8 * Math.PI / 2), Z)), Z, { th: 2, col: '#ffffff' });
     return s; };
-  for (const [X, Z, h, sp] of [[-15.5, 23, 6.4, 3.8], [-9.2, 17, 4.6, 2.6], [-3.4, 20.5, 5.8, 3.4]]) raw(arch(X, Z, h, sp));
+  // the lake is a mirror: each arch stands on its own reflection, faint and a little blurred
+  for (const [X, Z, h, sp] of [[-15.5, 23, 6.4, 3.8], [-9.2, 17, 4.6, 2.6], [-3.4, 20.5, 5.8, 3.4], [2.6, 27, 5.2, 3.0], [-21, 30, 5.6, 3.2]]) { const o = arch(X, Z, h, sp, { charms: 0 }), b = P(X, 0, Z)[1]; raw(`<g transform="translate(0 ${f1(b * 2)}) scale(1 -1)" opacity="0.22">${o}</g>`); }
+  for (const [X, Z, h, sp] of [[2.6, 27, 5.2, 3.0], [-21, 30, 5.6, 3.2], [-15.5, 23, 6.4, 3.8], [-3.4, 20.5, 5.8, 3.4], [-9.2, 17, 4.6, 2.6]]) raw(arch(X, Z, h, sp));
   // the fourth arch fallen: one jaw still standing, its fellow lying on the ice, the sinew binding torn
   { const Z = 13.4, X = -12.8, k = K(Z), st = []; for (let i = 0; i <= 10; i++) { const t = i / 10; st.push([X - 1.3 * (1 - Math.pow(t, 1.6)) + 0.1 * Math.sin(t * 3), 4.2 * Math.sin(t * Math.PI / 2) * 0.9]); }
     const L = st.map(([x, y], i) => P(x - 0.13 * (1 - i / 12), y, Z)), Rr = st.map(([x, y], i) => P(x + 0.13 * (1 - i / 12), y, Z)); raw(cel([...L, ...Rr.slice().reverse()], { Z, fill: mix(BONE, '#ffffff', 0.15), band: 2, shadow: '#8a8478' }) + rime(L.slice(0, 7), Z, { th: 2, col: '#ffffff' }));
@@ -92,7 +98,7 @@ for (const [X, Z, w] of [[3.6, 16, 1.4], [8.4, 24, 1.8], [-2.4, 30, 1.6]]) raw(t
   const ring = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; ring.push(P(-9 + Math.cos(a) * 5.2, 0.005, 17 + Math.sin(a) * 3.6)); } raw(line(ring, 3, '#a8aeb6', 0.6) + line(ring, 0.7, INK, 0.3));
   for (const dx of [-0.5, 0.5]) { const p = P(-9 + dx, 0.01, 16), k = K(16); raw(fillS(blob(p[0], p[1], k * 0.28, k * 0.06, 10, 0.2), '#a8aeb6', 0.8)); }
 }
-raw(quiet([[244, 0.06], [280, 0.06], [320, 0.06]], { hop: 0.08, col: '#3a3e46', x0: -5, x1: 800 }));
+raw(quiet([[244, 0.05], [280, 0.05], [320, 0.05]], { hop: 0.07, col: '#3a3e46' }));   // full width: a band stopping at the stage line showed as a seam in the lake
 raw(frame('#0c0d10', { sides: [[110, 0.14], [50, 0.16]], top: [[70, 0.18], [30, 0.2]] }));
 
 // ======================================================================== MID

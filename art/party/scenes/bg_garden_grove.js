@@ -34,7 +34,7 @@ for (const [Z, n, k] of [[90, 9, 0.8], [60, 8, 0.65], [40, 7, 0.45]]) {
 // ---- the glade floor: meadow rising slightly to the far wood; the deer path winding in, converging
 {
   raw(fillP([[0, 296], [W, 296], [W, H], [0, H]], '#8a8466'));
-  for (const [z0, col] of [[40, '#7e7a5e'], [22, '#6a6650'], [13, '#545240'], [8.5, '#403e32']]) raw(fillP([P(-200, 0, z0), P(200, 0, z0), P(200, 0, 3.5), P(-200, 0, 3.5)].map(([x, y]) => [Math.max(-20, Math.min(W + 20, x)), y]), col));
+  for (const [z0, col] of [[40, '#858062'], [22, '#767256'], [13, '#64624a'], [8.5, '#55533f']]) raw(fillP([P(-200, 0, z0), P(200, 0, z0), P(200, 0, 3.5), P(-200, 0, 3.5)].map(([x, y]) => [Math.max(-20, Math.min(W + 20, x)), y]), col));
   // grass tufts in the ground plane, smaller with distance
   let gt = ''; for (let k = 0; k < 1500; k++) { const Z = 5 + Math.pow(R(), 1.6) * 60, X = (R() - 0.5) * Z * 2.6, c = P(X, 0, Z), l = K(Z) * (0.12 + R() * 0.15); if (c[0] < -10 || c[0] > W + 10) continue; for (let j = 0; j < 3; j++) { const a = -Math.PI / 2 + (j - 1) * 0.35 + (R() - 0.5) * 0.3; gt += `M${f1(c[0])} ${f1(c[1])} l${f1(Math.cos(a) * l * 0.5)} ${f1(Math.sin(a) * l)} `; } } raw(`<path d="${gt}" stroke="#2a2a1e" stroke-width="0.8" opacity="0.6" fill="none"/>`);
   // the deer path: trodden loam winding to the far wood, hoof prints in it
@@ -67,7 +67,13 @@ for (const [X, Z, kind, h, lean] of mids) { const b = P(X, 0, Z);
   for (const [pts] of t.limbs.slice(0, 18)) { const p = pts[pts.length - 1]; if (p[1] > 250) continue; raw(rose(p[0], p[1] + 4, k * (0.1 + R() * 0.06), R() < 0.5 ? PINK : LILAC)); }
 }
 // ---- the low sun's beams slanting through the gaps, stepped; spore turning in them
-for (const [x0, w, x1, w1] of [[180, 60, 620, 140], [420, 40, 980, 120], [700, 50, 1300, 150]]) raw(G.shaftG([[x0, -5], [x0 + w, -5], [x1 + w1, 440], [x1, 440]], '#fff6d8', 0.22));
+for (const [x0, w, x1, w1] of [[180, 60, 620, 140], [420, 40, 980, 120], [700, 50, 1300, 150]]) raw(G.shaftG([[x0, -5], [x0 + w, -5], [x1 + w1, 440], [x1, 440]], '#fff6d8', 0.32));
+// where the beams land the meadow lights up in long warm strips across the glade (sun and shadow in turns)
+for (const [x1, w1] of [[620, 140], [980, 120], [1300, 150]]) raw(G.glow(x1 + w1 / 2, 400, w1 * 1.6, 26, '#fff0c0', 0.45));
+// the low sun (upper left) throws every trunk's shadow long across the glade toward us and to the right; between them
+// the meadow lies in warm light: sun and shadow in turns, the glade's floor no longer one flat band
+for (const [X, Z, w] of [[-9.5, 9.5, 0.9], [0.6, 12.5, 1.6], [6.5, 12, 0.7], [9.6, 11, 1.0], [-4.5, 14, 0.5], [12.5, 15, 0.8]]) { const b0 = P(X - w / 2, 0.01, Z), b1 = P(X + w / 2, 0.01, Z), e0 = P(X - w / 2 + 7, 0.01, Z - 5.5), e1 = P(X + w / 2 + 8, 0.01, Z - 5.2); raw(fillP([b0, b1, e1, e0], '#2a281e', 0.35)); }
+for (const [X, Z, w, d] of [[-4, 8.6, 5, 1.4], [5, 9.5, 4, 1.1], [-12, 11, 4, 1.2], [12, 7.4, 4, 1.3]]) { const c = P(X, 0, Z); raw(G.glow(c[0], c[1], K(Z) * w, K(Z) * d * 0.3, '#f4e6b0', 0.4)); }
 raw(quiet([[236, 0.1], [272, 0.12], [306, 0.12], [350, 0.12]], { hop: 0.14 }));
 
 // ======================================================================== MID

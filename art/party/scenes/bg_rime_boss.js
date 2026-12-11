@@ -98,6 +98,24 @@ raw(BL.quiet(MURK, 240, 360, { steps: [0.1, 0.12, 0.15, 0.17], hop: 0.14 }));
   // the crack: from the throne toward the company, glowing at its root, frosted on its icy lip, forking
   { const pts = []; for (let Z = 12; Z >= 4.2; Z -= 0.5) pts.push(P(CR(Z), 0.02, Z)); raw(line(pts, 6, INK) + EM(seam(pts, 2.4, { glowW: 6, glowOp: 0.22 })) + rime(pts.slice(6).map(([x, y]) => [x + 4, y]), 8, { th: 3 }));
     for (const k of [6, 11]) { const p = pts[k], br = [p]; let x = p[0], y = p[1]; for (let j = 0; j < 6; j++) { x -= 18 + R() * 14; y += 3 + R() * 4; br.push([x, y]); } raw(line(br, 3, INK) + EM(seam(br, 1.2, { glowOp: 0.1 }))); } }
+  // blades of black glass standing out of the burned ground where the fire came up and froze: each a few facets, the
+  // facets toward the split lit orange, their bases cracked and glowing
+  for (const [X, Z, h, w, lean] of [[-17, 15, 1.3, 1.8, 0.4], [-12.5, 11, 0.8, 1.4, -0.3], [-9, 18, 2.0, 2.2, 0.3], [-4.5, 13.5, 1.0, 1.6, 0.5], [-1.2, 20, 1.5, 2.0, -0.2], [-21, 9.5, 0.7, 1.5, 0.5], [-6.8, 24, 2.4, 2.4, 0.3]]) {
+    const b0 = P(X - w / 2, 0, Z), b1 = P(X + w / 2, 0, Z + 0.2), tip = P(X + lean, h, Z + 0.1), sh = P(X + w * 0.18 + lean * 0.5, h * 0.55, Z - 0.1), k = K(Z);
+    raw(cel([b0, sh, tip, [b0[0] + (tip[0] - b0[0]) * 0.4 - k * 0.05, b0[1] + (tip[1] - b0[1]) * 0.45]], { Z, fill: '#14121a', band: 1 }) + cel([sh, b1, tip], { Z, fill: '#2a2632', band: 1 }));
+    raw(EM(line([sh, tip], Math.max(1, k * 0.03), OR, 0.75) + line([b1, sh], Math.max(0.8, k * 0.02), OR, 0.45)));
+    raw(EM(seam(jag([b0[0] - k * 0.3, b0[1] + 1], [b1[0] + k * 0.4, b1[1] + 2], 4, 1.5), 1, { glowOp: 0.12 })));
+  }
+  // the jarl's hall where it fell: its double row of great posts still standing on the burned side, charred, split and
+  // glazed in black glass where the fire froze on them; the roof-tree and rafters fallen across; embers in the cracks
+  for (const [Z, xs] of [[13.5, [-19, -15.2, -11.4, -7.6]], [19.5, [-21, -16.4, -11.8, -7.2, -2.6]]]) for (const X of xs) {
+    const h = 2.2 + R() * 2.4, k = K(Z), b = P(X, 0, Z), t = P(X + (R() - 0.5) * 0.3, h, Z), w = Math.max(3, k * 0.36), top = [[t[0] - w / 2, t[1] + w * 0.6], [t[0] - w * 0.1, t[1] - w * 0.2], [t[0] + w * 0.2, t[1] + w * 0.5], [t[0] + w / 2, t[1] + w * 0.1]];
+    const post = [[b[0] - w / 2, b[1]], [b[0] + w / 2, b[1]], top[3], top[2], top[1], top[0]]; raw(cel(post, { Z, fill: '#1a1416', band: w * 0.35, tex: 'url(#mottle)', texOp: 0.5 }) + EM(line([[b[0] + w * 0.35, b[1] - 2], [t[0] + w * 0.3, t[1] + w]], Math.max(1, w * 0.07), OR, 0.65)));
+    for (let j = 0; j < 3; j++) { const y = b[1] - (b[1] - t[1]) * (0.2 + j * 0.25); raw(line([[b[0] - w / 2, y], [b[0] + w / 2, y + w * 0.15]], 0.8, INK, 0.7)); }
+    raw(EM(seam(jag([b[0] - w, b[1] + 1], [b[0] + w, b[1] + 2], 3, 1.2), 0.9, { glowOp: 0.12 }))); }
+  for (const [X0, Y0, Z0, X1, Y1, Z1] of [[-19, 3.6, 13.6, -8, 0.2, 14.5], [-21, 0.1, 19.6, -12, 3.2, 19.6], [-16, 2.6, 13.6, -14.5, 0, 19.5], [-7.6, 3.0, 13.6, -4, 0.1, 17]]) { const a = P(X0, Y0, Z0), b2 = P(X1, Y1, Z1), w = Math.max(3, K((Z0 + Z1) / 2) * 0.3); raw(line([a, b2], w + 2, INK) + line([a, b2], w, '#241c1c') + EM(line([[a[0], a[1] + w * 0.3], [b2[0], b2[1] + w * 0.3]], Math.max(0.8, w * 0.12), OR, 0.5))); }
+  // steam breathing from the seams on the burned side, lit from below
+  for (const [X, Z] of [[-14, 12], [-3, 16], [-19, 20]]) { const p = P(X, 0, Z); raw(G.softSteam(p[0], p[1] - 10, 50, 40, { n: 5, op: 0.22 })); }
   raw(ash(40, 0, 900, 330, 470, { r: 1.6, op: 0.45 }));
   raw(occBand((s, t) => [-30 + s, 0, 4 + t], 60, 1.1, { op: 0.35 }));
 }
@@ -125,7 +143,11 @@ layer('fore');
   // obsidian shards and ash at the bottom left
   raw(plates([[-10, H + 6], [160, H + 4], [330, H + 8]], 9, { size: [20, 40], cols: ['#4a4e5a', OBS2, OBS], Z: 3.8, ink: 1.1, hatchOp: 0.3 }) + EM(seam(jag([20, H - 8], [260, H - 4], 8, 2), 1.4, { glowOp: 0.1 })));
   // bottom right (the frozen side): ice plates at the foot of the stage, rimed, low (they meet the throne's own ground)
-  raw(plates([[960, H + 4], [1200, H + 2], [1490, H + 4]], 18, { size: [36, 62], cols: ['#e4ecf2', '#7a98ae', '#2a4458'], Z: 3.8, ink: 1.2, rime: FROST, hatchOp: 0.25 }));
+  // bottom right (the frozen side): slabs of ice heaved up and tipped at the foot of the stage, each a block with its
+  // lit top and its shadowed face, rimed on the edges, overlapping (they meet the throne's own ground)
+  for (const [x, w, h, tilt, d] of [[930, 120, 34, -0.25, 26], [1050, 150, 22, 0.15, 30], [1185, 110, 44, -0.35, 22], [1290, 160, 28, 0.2, 34], [1420, 120, 40, -0.15, 28]]) {
+    const y = H + 8, f0 = [x, y], f1p = [x + w, y + w * tilt * 0.2], f2 = [x + w + d * 0.3, y - h + w * tilt * 0.2], f3 = [x + d * 0.3, y - h], t2 = [f2[0] - d, f2[1] - d * 0.55], t3 = [f3[0] - d, f3[1] - d * 0.55];
+    raw(cel([f0, f1p, f2, f3], { Z: 3.8, fill: '#6a88a0', band: 2, tex: 'url(#mottle)', texOp: 0.3 }) + cel([f3, f2, t2, t3], { Z: 3.8, fill: '#dce8f0', band: 1 }) + rime([t3, f3, f2], 3.8, { th: 1.6 }) + line([[f0[0] + w * 0.3, f0[1] - 2], [f3[0] + w * 0.35, f3[1] + h * 0.4]], 1, '#a8c0d0', 0.6)); }
   raw(ash(30, 0, 700, 0, H, { r: 2.4, op: 0.5 }));
 }
 

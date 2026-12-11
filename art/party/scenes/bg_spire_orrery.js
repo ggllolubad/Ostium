@@ -25,6 +25,7 @@ const ROOM = 'spire_orrery', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 11201, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c2634' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#0b1018' });
 const { fog, line, pline, fillP, fillS, inkP, inkS, blob, box, post, icicles, rime, burn, fused, chain, quiet } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#0b1018' });
@@ -159,6 +160,8 @@ raw(frame('#05080e', { sides: [[380, 0.16], [260, 0.18], [150, 0.2], [70, 0.22]]
 { let m = ''; for (let k = 0; k < 120; k++) m += `<circle cx="${f1(R() * W)}" cy="${f1(R() * 330)}" r="${f1(0.4 + R() * 0.8)}" fill="${FROST}" opacity="${f1(0.15 + R() * 0.35)}"/>`; raw(m); }
 
 // ======================================================================== MID
+// the B pass: the oculus's light lying in a ring on the flags round the orrery's base, the frost in the joints glittering
+raw(PB.pool(0, 13, 6, 3, '#dce6f2', 0.34) + PB.pool(0, 13, 2.4, 1.2, '#ffffff', 0.22));
 layer('mid');
 // a fallen planet: a brass globe cracked open on the floor, its arm snapped
 { const Z = 10.5, p = P(-4.6, 0.3, Z), r = K(Z) * 0.3, disc = []; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; disc.push([p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r * 0.95]); }

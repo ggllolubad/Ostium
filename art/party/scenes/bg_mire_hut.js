@@ -20,6 +20,7 @@ const W = 1480, H = 480, ROOM = 'mire_hut';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2402, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1c1a10' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, glow, stain, smooth, chip, tone, boards, EM, crack } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK);
 const { line, polyS } = BK;
 const { ell } = require('../engine');
@@ -177,8 +178,8 @@ const trail = Z => 3 + (Z - 22) * 0.55;
 }
 // ---- stilt houses across the water (each its own: one long, one squat with a sod-patched wall, one far with a walkway)
 const HOUSES = [
-  { X0: -20.5, X1: -9.2, Z: 20, fy: 2.3, ey: 4.6, ry: 7.6, dz: 3.2, door: -11.6, sod: 1, wattle: 4, stools: 5, sag: 0.25 },
-  { X0: 7.4, X1: 15.6, Z: 19, fy: 2.0, ey: 4.2, ry: 6.9, dz: 2.6, door: 8.6, sod: 3, wattle: -1, stools: 4, sag: 0.4 },
+  { X0: -24, X1: -13, Z: 27, fy: 2.3, ey: 4.6, ry: 7.6, dz: 3.2, door: -15.6, sod: 1, wattle: 4, stools: 5, sag: 0.25 },
+  { X0: 5.6, X1: 13.4, Z: 16.5, fy: 2.0, ey: 4.2, ry: 6.9, dz: 2.6, door: 6.8, sod: 3, wattle: -1, stools: 4, sag: 0.4 },
   { X0: 16.5, X1: 31, Z: 28, fy: 2.4, ey: 4.6, ry: 7.4, dz: 3, door: 19.2, sod: -1, wattle: 2, stools: 3, sag: 0.15 },
 ];
 function house(h) {
@@ -252,6 +253,13 @@ for (const h of HOUSES.slice().sort((a, b) => b.Z - a.Z)) {
     raw(line([a2, [a2[0] - 2, a2[1] + 6]], 0.6, INK, 0.8) + line([b2, [b2[0] + 1, b2[1] + 4]], 0.6, INK, 0.8));
   }
 }
+// ---- the hag's fire: the near house's door stands open on its hearth, the firelight thrown out across the water and the
+// stage (the room's warm focus against the green dusk)
+{ const H1 = HOUSES[1], d = P(H1.door + 0.45, H1.fy + 0.9, H1.Z - 0.02), k = K(H1.Z);
+  raw(glow(d[0], d[1], k * 5, k * 3.4, AMBER, 0.3) + glow(d[0], d[1] + k * 0.3, k * 1.6, k * 1.4, '#ffd890', 0.4));
+  const ry = 300 + (300 - d[1]) * 0.45; raw(glow(d[0], ry, k * 1.2, k * 2.6, AMBER, 0.2)); for (let yy = 302; yy < ry + 30; yy += 2 + R() * 2) { const ww = k * (0.3 + R() * 0.6); raw(`<path d="M${f1(d[0] - ww / 2 + (R() - 0.5) * 4)} ${f1(yy)} l${f1(ww)} 0" stroke="#ffc870" stroke-width="1.2" opacity="${f1(0.25 + R() * 0.3)}"/>`); }
+  // smoke from the roof's smoke-hole, leaning with the air
+  raw(G.softSteam(P(H1.X0 + (H1.X1 - H1.X0) * 0.6, H1.ry, H1.Z)[0], P(0, H1.ry, H1.Z)[1], 110, 26, { n: 6, op: 0.22, drift: 0.3 })); }
 // ---- lantern reflections in the water, broken; mist lying low among the piles
 for (const [x, y, Z] of LANTS) { const yr = 300 + (300 - y) * 0.5; raw(glow(x, yr, K(Z) * 0.3, K(Z) * 1.2, AMBER, 0.12)); for (let yy = 302; yy < yr + 10; yy += 2 + R() * 2.5) { const ww = K(Z) * (0.15 + R() * 0.35); raw(`<path d="M${f1(x - ww / 2 + (R() - 0.5) * 3)} ${f1(yy)} l${f1(ww)} 0" stroke="${AMBER}" stroke-width="${f1(0.7 + R() * 0.6)}" opacity="${f1(0.2 + R() * 0.35)}"/>`); } }
 raw(G.softBank(-10, W + 10, 300, 22, { col: MIST, op: 0.2, ph: 3, below: 8 }) + G.softBank(-10, W + 10, 318, 14, { col: MIST, op: 0.16, ph: 5, below: 6 }));
@@ -273,6 +281,8 @@ raw(BK.quiet(MURK, 232, 372, { steps: [0.12, 0.14, 0.16, 0.2], hop: 0.14 }));
 }
 
 // ======================================================================== MID: low things on the stage behind the fighters
+// the B pass: the hag's door light and the porch lantern laid on the wet planks of the landing stage
+raw(PB.pool(6, 12, 7, 3, '#f0b050', 0.2) + PB.pool(-6, 7, 4, 2, '#f0b050', 0.14));
 layer('mid');
 {
   // the eel-catchers' gear: a heap of willow traps and a leister (eel spear) laid on them; a creel; a peat stack under a

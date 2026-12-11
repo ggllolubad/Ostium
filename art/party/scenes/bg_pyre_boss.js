@@ -15,6 +15,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIII');
 const { S, B, G } = require('./battle_kit_g5').make(13501, '#0c0a0d', '#1a161c', '#2a262c');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, box, seam, ash, char, chain, tornVoid, quiet } = B;
 const { W, H, air, blackFlame, shaft, pointed } = G;
 const VIO = '#9a6ad8', VIOD = '#4a2e6a', IRON = '#2a2628', WAX = '#d0c8b4', GLARE = '#f2f0ea', MURK = B.MURK;
@@ -111,11 +112,19 @@ raw(fillP([[700, -5], [W + 5, -5], [W + 5, 330], [700, 330]], '#d8d4cc') + fillP
 // crossing's flags beyond it, converging
 {
   raw(B.flags(-24, 20, 3.6, 26, '#3a3638', { depth: 1.1, width: 1.3, vary: 0.14, cracks: 0.25, fogK: 0.3, joint: 0.6 }));
-  const C = [12.0, 7.2];   // the pyre's place (world X,Z of the boss's feet line, a little behind)
+  const C = [4.8, 7.8];   // the pyre's place: under the boss stage's centre (x ~1150), a little behind her feet
   for (const [r, col, w] of [[2.4, '#6a6462', 3], [4.0, '#5a5452', 2.4], [5.8, '#4a4644', 2]]) { const pts = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * 6.283; pts.push(P(C[0] + Math.cos(a) * r, 0.01, C[1] + Math.sin(a) * r)); } raw(line(pts, w + 1.5, INK, 0.8) + line(pts, w, col, 0.8)); }
   for (let k = 0; k < 24; k++) { const a = k / 24 * 6.283, p = P(C[0] + Math.cos(a) * 2.4, 0.01, C[1] + Math.sin(a) * 2.4), q = P(C[0] + Math.cos(a) * 5.8, 0.01, C[1] + Math.sin(a) * 5.8); if (q[1] < 300) continue; raw(pline([p, q], 1, INK, 0.55)); }
   for (const [r, op] of [[3.2, 0.35], [4.8, 0.25], [6.8, 0.18]]) { const pts = []; for (let k = 0; k <= 30; k++) { const a = k / 30 * 6.283, rr = r * (1 + (R() - 0.5) * 0.15); pts.push(P(C[0] + Math.cos(a) * rr, 0.01, C[1] + Math.sin(a) * rr)); } raw(fillS(pts, '#060407', op, 0.5)); }
-  raw(S.occBand((s, t) => [-30 + s, 0, 26 - t], 60, 1.2, { op: 0.4, cross: true }));
+  // the pyre itself, nine hundred years burning and never burned down: faggots heaped round the stake's foot, charred
+  // black and split white with ash, embers in the cracks; a bank of pale ash drifted round it
+  { const pc = P(C[0], 0, C[1]), k = K(C[1]);
+    raw(fillS(blob(pc[0], pc[1] - k * 0.05, k * 2.0, k * 0.32, 18, 0.3), '#c8c4bc', 0.75) + fillS(blob(pc[0], pc[1] - k * 0.1, k * 1.5, k * 0.24, 14, 0.3), '#8a8682', 0.6));
+    for (let i = 0; i < 46; i++) { const a = R() * Math.PI, rr = 0.3 + R() * 1.3, l = 0.7 + R() * 0.9, X0 = C[0] + Math.cos(a) * rr * 1.1, Z0 = C[1] - Math.sin(a) * rr * 0.4 + 0.3, Y0 = 0.05 + (1.3 - rr) * 0.45 * R(), ang = (R() - 0.5) * 1.6;
+      const A = P(X0 - Math.cos(ang) * l / 2, Y0 + Math.sin(ang) * l * 0.25, Z0), Bp = P(X0 + Math.cos(ang) * l / 2, Y0 - Math.sin(ang) * l * 0.25 + 0.1, Z0); const w = Math.max(2, k * (0.07 + R() * 0.04));
+      raw(line([A, Bp], w + 1.6, INK, 1) + line([A, Bp], w, R() < 0.7 ? '#1a1614' : '#3a3432', 1) + line([[A[0], A[1] - w * 0.3], [Bp[0], Bp[1] - w * 0.3]], Math.max(0.6, w * 0.25), '#d4d0c8', 0.5)); }
+    for (let i = 0; i < 26; i++) { const x = pc[0] + (R() - 0.5) * k * 2.2, y = pc[1] - k * (0.05 + R() * 0.5); raw(`<path d="M${f1(x)} ${f1(y)} l${f1(2 + R() * 5)} ${f1((R() - 0.5) * 3)}" stroke="#b89aff" stroke-width="1.4" opacity="0.7"/>`); }
+    raw(G.radGrad ? '' : ''); }
 }
 // ---- the fallen corona of the crossing: a great iron hoop chandelier lying on the floor at left, cold, its candles
 // broken off; dark and low (behind the heroes)
@@ -131,6 +140,8 @@ raw(quiet([[232, 0.16], [266, 0.16], [300, 0.14], [345, 0.14]], { hop: 0.18, x1:
 raw(quiet([[300, 0.12], [345, 0.12]], { hop: 0.1, x0: 900 }));
 
 // ======================================================================== MID
+// the B pass: the crossing tower's shaft lands on the pyre and pales the inlay round it
+raw(PB.pool(4.8, 8.4, 3.6, 2, '#f0eee8', 0.3));
 layer('mid');
 { // a pew of the crossing knocked over in the panic, lying on its back, charred (a familiar size: 2.4 m long)
   const Z = 9.8, X = -3.0, k = K(Z); raw(B.box(X - 1.2, X + 1.2, 0, 0.12, Z - 0.25, Z + 0.25, { col: mix('#2a2224', MURK, 0.2), shadeOp: 0.5 }) + B.box(X - 1.2, X + 1.2, 0.12, 0.55, Z + 0.15, Z + 0.25, { col: mix('#3a3032', MURK, 0.2), shadeOp: 0.5 })); for (const dx of [-1.0, 1.0]) raw(line([P(X + dx, 0.15, Z - 0.1), P(X + dx + 0.1, 0.45, Z - 0.5)], 3, INK) + line([P(X + dx, 0.15, Z - 0.1), P(X + dx + 0.1, 0.45, Z - 0.5)], 1.6, '#3a3032')); raw(B.char(P(X, 0.3, Z)[0], P(X, 0.3, Z)[1], k * 0.6, k * 0.12, { Z })); }

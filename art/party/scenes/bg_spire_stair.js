@@ -27,6 +27,7 @@ const ROOM = 'spire_stair', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 11301, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#1e1a20' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#0a0c12' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, box, post, icicles, rime, burn, fused, chain, quiet } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#0a0c12' });
@@ -153,6 +154,8 @@ raw(quiet([[236, 0.13], [266, 0.13], [300, 0.12], [350, 0.1]], { hop: 0.16 }));
 raw(frame('#06070b', { sides: [[200, 0.16], [110, 0.2], [50, 0.22]], top: [[110, 0.2], [60, 0.2]] }));
 
 // ======================================================================== MID
+// the B pass: the lamp's warm pool on the landing flags under it, against the cold of the shaft
+raw(PB.pool(3, 11, 5, 2.6, '#f0c880', 0.34) + PB.pool(3, 11, 2, 1, '#ffe8c0', 0.22));
 layer('mid');
 // the Horologist's bench: a low dark trestle with a dismantled movement, a loupe, a candle stub, a basket of spare gears
 { const Z = 10.5, X = -5.4; raw(box(X - 1.1, X + 1.1, 0.72, 0.8, Z - 0.35, Z + 0.35, { col: shade('#4a3a28', ...P(X, 0.8, Z)) }));

@@ -134,7 +134,7 @@ const GL = [-12.5, -8.6], PS = [7.4, 11.4];
 for (const Z of [8.6, 12.6]) raw(timber([-32, RY - 0.18, Z], [32, RY - 0.2, Z], 0.34, { char: Z === 8.6 ? 0.42 : undefined, bloom: Z === 12.6 ? 0.55 : undefined }));
 raw(timber([-6.9, 0, 8.6], [-6.8, RY - 0.3, 8.6], 0.32, { char: 0.55, hotP: 0.4 }) + timber([6.4, 0, 8.6], [6.3, RY - 0.3, 8.6], 0.32, { bloom: 0.4 }) + timber([-6.9, RY - 0.6, 8.6], [-5.9, RY - 0.25, 8.6], 0.18, {}) + timber([6.4, RY - 0.6, 8.6], [5.4, RY - 0.25, 8.6], 0.18, {}));
 // lamps hung on the gallery set and the near props, warm pools on the rock
-for (const [X, Y, Z, s] of [[-10.6, 2.0, 14.8, 6], [-6.6, 2.4, 8.5, 7]]) { const l = P(X, Y, Z); raw(glow(l[0] + 4, l[1] - 2, 130, 100, LAMP, 0.3) + oilLamp(l[0], l[1], s, true, { gr: 4 })); }
+for (const [X, Y, Z, s] of [[-10.6, 2.0, 14.8, 6], [-6.6, 2.4, 8.5, 7], [5.2, 2.3, 12.5, 6], [10.8, 2.2, 16, 5]]) { const l = P(X, Y, Z); raw(glow(l[0] + 4, l[1] - 2, 190, 140, LAMP, 0.42) + glow(l[0] + 4, l[1] + 60, 160, 40, LAMP, 0.25) + oilLamp(l[0], l[1], s, true, { gr: 4 })); }   // miners' lamps on the sets: pools of lamp orange on the timbers and the floor
 // ---- THE LIGHT FOCUS: grey daylight down the shaft, a cold beam in stepped sheets with dust in it, a pale patch on the floor
 {
   const top = [P(sx0 + 0.2, RY, sz0 + 0.4), P(sx1 - 0.2, RY, sz0 + 0.4)], fl = [P(sx0 - 0.1, 0, 10.0), P(sx1 + 0.3, 0, 10.9)];

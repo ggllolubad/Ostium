@@ -45,11 +45,13 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   raw(`<path d="${p2(op)}" fill="#3a1a08"/><clipPath id="${cid}"><path d="${p2(op)}"/></clipPath><g clip-path="url(#${cid})">`);
   const core = P((HX0 + HX1) / 2, 1.6, ZH + 3);
   raw(G.radial(core[0], core[1] - 40, 600, 420, [[0, '#fff8e0'], [0.12, '#fce4a0'], [0.3, '#f8b850'], [0.5, '#e8902e'], [0.72, '#b8541a'], [1, '#5a240c']]));  // the hearth's back wall: firebrick courses glowing through, burnt black at the top edge
-  raw(`<g opacity="0.3">${G.builtWall((s, t) => [HX0 + s, t, ZH + 4], HX1 - HX0, 9, '#8a3a14', { ashlar: { scale: 0.6, rough: false } })}</g>`);
+  raw(`<g opacity="0.3">${G.builtWall((s, t) => [HX0 - 4 + s, t, ZH + 4], HX1 - HX0 + 8, 12, '#8a3a14', { ashlar: { scale: 0.6, rough: false } })}</g>`); /*BW*/
   // the coal bed: a heap of coke along the hearth floor, black lumps with white-gold between
   for (let i = 0; i < 120; i++) { const X = HX0 + 0.5 + R() * (HX1 - HX0 - 1), Z = ZH + 0.5 + R() * 3, Y = 0.3 + R() * 0.9 * (1 - Math.abs(X - (HX0 + HX1) / 2) / 7), [x, y] = P(X, Y, Z), r = K(Z) * (0.06 + R() * 0.1); raw(cel(chip(ell([x, y], r, r * 0.7, R(), 7), 0.5), { Z, fill: R() < 0.3 ? '#fff0c0' : R() < 0.5 ? '#f0a040' : '#1a1410', band: 0.8, inkW: 0.5 })); }
-  G.fireAt((HX0 + HX1) / 2 - 1.5, 1.0, ZH + 2, 3.0, 3.2, { n: 9, licks: 9, gop: 0.25, gcol: HOT });
-  G.fireAt((HX0 + HX1) / 2 + 2.2, 1.0, ZH + 2.5, 2.2, 2.4, { n: 7, gop: 0.2, gcol: HOT });
+  const HF = { ink: '#3a1004', outer: '#d0541c', mid: '#f0a040', core: '#ffe8a8', hot: '#fffbe8', smoke: '#4a2410' };
+  // the coal bed blazing along its length: a row of fires of their own heights, many licks each, overlapping (a roaring
+  // hearth, not one bonfire); the tallest in the middle where the bellows' blast comes in
+  for (const [dx, h, z] of [[-5.2, 2.0, 2.6], [-3.6, 2.8, 2.2], [-1.8, 3.6, 2.4], [0, 4.4, 2.0], [1.7, 3.9, 2.3], [3.4, 3.0, 2.1], [5.0, 2.2, 2.5], [-0.8, 2.6, 1.2], [2.4, 2.4, 1.3]]) G.inkFire((HX0 + HX1) / 2 + dx, 0.7, ZH + z, 1.6, h, { col: HF, licks2: 7, gop: 0.12, gr: 2, gcol: HOT, smoke: false });   // no smoke per fire: nine of them laid a dark film over the blaze
   raw(G.sparks(60, core[0] - 260, core[0] + 260, core[1] - 300, core[1] - 40, [WG, HOT, '#ffffff'], { len: 8 }));
   raw('</g>');
   // the hearth wall round it: huge rough-coursed stone, soot fanned up from the arch
@@ -104,7 +106,10 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   raw(G.steam(P(-3.5, 0, 13)[0], P(-3.5, 0, 13)[1], 130, 90, { col: '#d8dde4', op: 0.2, n: 7, drift: 0.4 }));
 }
 raw(G.frameDark(HC[0] - 300, HC[1] + 10, 860, 340, [[1.0, 0.26], [0.8, 0.22], [0.62, 0.16]]));
-raw(BK.quiet(MURK, 238, 352, { steps: [0.14, 0.18, 0.2, 0.22], hop: 0.18 }));
+// the quiet band laid lighter over the hearth's mouth (the B pass: at full strength it greyed the blaze into bands)
+{ const arc = []; for (let k = 0; k <= 24; k++) { const a = Math.PI - k / 24 * Math.PI; arc.push(P((HX0 + HX1) / 2 + Math.cos(a) * (HX1 - HX0) / 2, HS + Math.sin(a) * (HX1 - HX0) / 2 * 0.9, ZH)); }
+  const mid = S.id('qm'); S.DEFS.push(`<mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/><path d="${p2([P(HX0, 0, ZH), ...arc, P(HX1, 0, ZH)])}" fill="#3a3a3a"/></mask>`);
+  raw(`<g mask="url(#${mid})">${BK.quiet(MURK, 238, 352, { steps: [0.14, 0.18, 0.2, 0.22], hop: 0.18 })}</g>`); }
 // ---- the floor: great iron plates laid in rings round the anvil's plinth (the joints converge), the wet ring under the
 // oculus, a fern burned across the plates to the anvil, slag; the plinth's three steps; and what it found softer
 {
@@ -124,6 +129,8 @@ raw(BK.quiet(MURK, 238, 352, { steps: [0.14, 0.18, 0.2, 0.22], hop: 0.18 }));
   raw(glow(HC[0], P(0, 0, 17)[1], 520, 40, HOT, 0.22));
 }
 
+// the hearth's light thrown out across the iron floor toward us, warm on the plates and their wet ring
+raw(S.glow(1100, 360, 560, 70, HOT, 0.32) + S.glow(1100, 345, 300, 30, '#ffd890', 0.35));
 // ======================================================================== MID: what it found softer, low and dark before the plinth
 layer('mid');
 {

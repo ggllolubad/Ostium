@@ -121,13 +121,18 @@ for (const [y0, col] of [[300, '#2c2736'], [320, '#26222e'], [345, '#1e1a26']]) 
   raw(cel([...edge, ...under.slice().reverse()], { Z: 15, fill: '#1c1824', band: 2 }) + `<path d="${p2([...edge, ...under.slice().reverse()])}" fill="${S.hatchA(15)}" opacity="0.5"/>` + line(edge, 1.4, INK));
   for (let k = 0; k < 14; k++) { const x = R() * W, y = 330 + R() * 40, r = 2 + R() * 6; raw(cel(chip(blob(x, y, r * 1.4, r, 7, 0.3), 0.4), { Z: 20, fill: '#1c1824', band: 1.2 })); if (R() < 0.4) raw(fillP([[x - r * 0.8, y - r * 0.6], [x + r * 0.5, y - r * 0.7], [x + r * 0.4, y - r * 0.3], [x - r * 0.7, y - r * 0.3]], mix(GOLD, MURK, 0.5))); }
 }
+// ---- the light: what is left of heaven's own light still falls on the empty seat: a pale radiance behind the canopy and
+// a broad soft column down onto the steps from a rent in the cloud over them (the room's one focus)
+{ const c = P(0, 3.2, 15.5); raw(S.glow(c[0], c[1], 420, 260, '#d8cce8', 0.42) + S.glow(c[0], c[1] + 20, 170, 120, '#f4eefa', 0.5));
+  for (const [w0, w1, op] of [[60, 220, 0.07], [40, 160, 0.08], [22, 90, 0.1]]) raw(`<path d="M${f1(c[0] - w0)} -5 L${f1(c[0] + w0)} -5 L${f1(c[0] + w1)} ${f1(P(0, 0, 13)[1])} L${f1(c[0] - w1)} ${f1(P(0, 0, 13)[1])} Z" fill="#efe8f6" opacity="${op}"/>`);
+  raw(S.glow(c[0], P(0, 0, 13.5)[1], 300, 40, '#efe8f6', 0.35)); }
 // ---- THE THRONE STEPS: broad black steps with gilded risers, the lions' plinths empty, the seat's footing with its bolts
 // sheared (the seat is gone), the canopy posts and the torn canopy over nothing
 {
   const Zs = 13.2, X = 0.0, nS = 5, rise = 0.32, tread = 0.4, w0 = 3.6;
   for (let k = 0; k < nS; k++) { const w = w0 - k * 0.35, z0 = Zs + k * tread, y0 = k * rise, y1 = (k + 1) * rise;
     const riser = [P(X - w, y1, z0), P(X + w, y1, z0), P(X + w, y0, z0), P(X - w, y0, z0)];
-    raw(gilt(riser, z0, { dim: y1 < 1.7 ? 0.62 : 0.35, lost: 4, cracks: 6 }));
+    raw(gilt(riser, z0, { dim: y1 < 1.7 ? 0.5 : 0.28, lost: 1, cracks: 6 }));
     const trd = [P(X - w, y1, z0), P(X + w, y1, z0), P(X + w - 0.35, y1, z0 + tread), P(X - w + 0.35, y1, z0 + tread)];
     raw(cel(trd, { Z: z0, fill: mix(STONEK, '#4a4456', 0.3), band: 1.2, hi: true })); }
   const topY = nS * rise, ztop = Zs + nS * tread;

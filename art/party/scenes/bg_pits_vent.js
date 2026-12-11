@@ -82,7 +82,7 @@ for (const [Z, yb, amp, col, air] of [[42, 196, 40, '#4a3418', 0.55], [32, 232, 
   for (const [X, Y, Z, w, h] of [[9.5, 0.6, 15.5, 0.6, 0.9], [-10, 0.7, 22, 0.5, 0.7], [-16, 0.8, 24, 0.4, 0.5]]) {
     const b = P(X, Y, Z), k = K(Z); raw(G.smoothRock([[b[0] - k * 1.1, b[1] + 6], [b[0] - k * 0.6, b[1] - k * 0.4], [b[0] - k * 0.2, b[1] - k * 0.55], [b[0] + k * 0.3, b[1] - k * 0.5], [b[0] + k * 0.9, b[1] + 6]], Z, litCol('#4a3418', X, Y, Z), { dir: 'v', rib: 4, flank: 0.35, rimCol: '#ffd080', rimOp: 0.7 }));
     raw(crystals(b[0], b[1] - k * 0.45, k * 0.4, 6, k * 0.1) + `<path d="${smooth([[b[0] - 14, b[1] - k * 1.2], [b[0] - 22, b[1] - k * 3.5], [b[0] + 4, b[1] - k * 4.4], [b[0] + 18, b[1] - k * 2.2]], true, 0.6)}" fill="${SOOT}" opacity="0.22"/>`);
-    G.fireAt(X, Y + 0.5, Z, w, h, { n: 5, gr: 3, gop: 0.35 });
+    G.inkFire(X, Y + 0.5, Z, w, h, { n: 5, gr: 3, gop: 0.35 });
   }
   // the great fumarole: a knobbled chimney of crust and crystal, cracked, glowing in its seams, the standing flame on top
   const b = P(VX, 0, VZ), k = K(VZ), top = P(VX, 1.75, VZ);
@@ -92,8 +92,8 @@ for (const [Z, yb, amp, col, air] of [[42, 196, 40, '#4a3418', 0.55], [32, 232, 
   raw(crystals(top[0], top[1] + 4, k * 0.5, 16, k * 0.16) + crystals(b[0] - k * 0.9, b[1] - k * 1.0, k * 0.3, 7, k * 0.12) + crystals(b[0] + k * 1.1, b[1] - k * 0.5, k * 0.35, 7, k * 0.1));
   // THE LIGHT FOCUS: the standing flame and its light thrown up onto the vault
   raw(glow(top[0], top[1] - 70, 460, 230, LAMP, 0.38) + glow(top[0], top[1] - 40, 150, 120, '#ffd890', 0.3));
-  G.fireAt(VX, 1.65, VZ, 1.5, 3.6, { n: 9, licks: 8, gr: 2.5, gop: 0.3 });
-  G.fireAt(VX + 1.45, 1.35, VZ - 0.2, 0.5, 1.1, { n: 5, gop: 0.2 });
+  G.inkFire(VX, 1.3, VZ, 1.5, 3.6, { n: 9, licks: 8, gr: 2.5, gop: 0.3 });
+  G.inkFire(VX + 1.45, 1.0, VZ - 0.2, 0.5, 1.1, { n: 5, gop: 0.2 });
   for (let i = 0; i < 40; i++) { const x = top[0] + (R() - 0.5) * 120, y = top[1] - 110 - R() * 110; raw(`<path d="M${f1(x)} ${f1(y)} q${f1(-2 + R() * 2)} -3 ${f1(R() * 3)} ${f1(-6 - R() * 4)}" stroke="#c8b8a0" stroke-width="${f1(0.5 + R() * 0.6)}" fill="none" opacity="${f1(0.3 + R() * 0.3)}"/>`); }
 }
 raw(G.veil(130, 340, 0.12, AIR, { amp: 0 }));
@@ -128,7 +128,7 @@ raw(BK.quiet(MURK, 236, 360, { steps: [0.14, 0.18, 0.22, 0.26], hop: 0.18 }));
   raw(`<path d="${p2([...top, ...bot.slice().reverse()])}" fill="#2a1e0c"/><path d="${p2([...top, ...bot.slice().reverse()])}" fill="${S.hatchA(8)}" opacity="0.5"/>` + line(top, 2.4, INK, 1) + line(top.map(([x, y]) => [x, y - 1]), 1.4, '#e8d088', 0.8));
   for (let X = -10; X <= 10; X += 1.4 + R()) { const p = P(X, 0, 8.5); raw(crystals(p[0], p[1], 6, 2, 1.6, '#e0c850')); }
   // small vents in the shelf: cracks breathing a little flame and haze
-  for (const [X, Z] of [[-3.4, 7.2], [2.8, 7.8]]) { G.fireAt(X, 0, Z, 0.25, 0.3, { n: 4, gop: 0.25 }); const p = P(X, 0, Z); raw(line([[p[0] - 12, p[1]], [p[0] - 2, p[1] - 1], [p[0] + 10, p[1] + 1]], 2.2, INK, 1) + '' + crystals(p[0] - 6, p[1], 6, 4, 2)); }
+  for (const [X, Z] of [[-3.4, 7.2], [2.8, 7.8]]) { G.inkFire(X, 0, Z, 0.25, 0.3, { n: 4, gop: 0.25 }); const p = P(X, 0, Z); raw(line([[p[0] - 12, p[1]], [p[0] - 2, p[1] - 1], [p[0] + 10, p[1] + 1]], 2.2, INK, 1) + '' + crystals(p[0] - 6, p[1], 6, 4, 2)); }
   raw(S.occBand((s, t) => [-30 + s, 0, 3.6 + Lz - t], 60, 0.6, { op: 0.25 }) + `<path d="${smooth([[-20, 520], [-20, 440], [300, 452], [740, 470], [1180, 452], [W + 20, 440], [W + 20, 520]], true, 0.5)}" fill="${MURK}" opacity="0.35"/>`);
 }
 // ---- ochre haze lying over the water and drifting up; ash rising from the vents

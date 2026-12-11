@@ -22,6 +22,7 @@ const W = 1480, H = 480, ROOM = 'foundry_roof';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2725, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141820' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, EM, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const MURK = '#1a1e26', AIR = '#7a8494';
 const G = require('./battle_kit_g2')(S, BK, { murk: MURK, air: AIR, air0: 12, airD: 70, airMax: 0.72 });
@@ -101,26 +102,31 @@ for (const [X, Z, r, h] of [[-15, 44, 1.5, 15], [-8.5, 34, 1.2, 12.5], [9, 52, 1
   // board's handle-iron and the rocking lever above it on its post, the chain taut; the cradle's timber feet
   {
     const cx = (x0 + x1) / 2 - 0.4, cy = 1.55, a = 2.4, b = 1.25, kk = K(Zb);
-    const pear = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI * 2, wx = Math.cos(t), wy = Math.sin(t) * (1 - 0.42 * Math.max(0, Math.cos(t))); pear.push([cx - 0.5 + wx * a * (wx > 0 ? 1.15 : 0.85), cy + wy * b]); }
-    const ps = pear.map(([X, Y]) => P(X, Y, Zb)), pl = pear.map(([X, Y]) => P(X + (X - cx) * 0.1, Y + (Y - cy) * 0.26 - (Y < cy ? 0.08 : 0), Zb + 0.35));
-    // the leather: the board's outline offset outward in pleats (folds seen at the rim), dark wet hide
-    raw(cel(pl, { Z: Zb, fill: '#2a1e16', tex: 'url(#mottle)', texOp: 0.5, band: 6 }));
-    for (let i = 0; i < pl.length - 1; i += 2) { const A = ps[i], B = pl[i]; raw(line([A, B], 1.2, INK, 0.8) + line([[(A[0] + B[0]) / 2 - 1, (A[1] + B[1]) / 2 - 1], [B[0] - 1, B[1] - 1]], 0.8, '#a89070', 0.4)); }
-    // the board: oak planks banded with iron straps, a worn hole round the valve flap, a handle-iron at the narrow end
-    raw(cel(ps, { Z: Zb, fill: '#5a4028', tex: 'url(#mottle)', texOp: 0.5, band: 5 }));
-    const cid = S.id('bw2'); raw(`<clipPath id="${cid}"><path d="${p2(ps)}"/></clipPath><g clip-path="url(#${cid})">`);
-    for (let Y = cy - b; Y < cy + b; Y += 0.28) raw(line([P(cx - a * 1.2, Y, Zb), P(cx + a * 1.4, Y + 0.01, Zb)], 0.9, INK, 0.6) + line([P(cx - a * 1.2, Y + 0.03, Zb), P(cx + a * 1.4, Y + 0.04, Zb)], 0.6, '#a88a60', 0.35));
-    for (const X of [cx - 1.4, cx - 0.2, cx + 0.9]) raw(line([P(X, cy - b, Zb), P(X + 0.05, cy + b, Zb)], Math.max(2, kk * 0.06), '#24242a', 1) + RIVS(X, cy - b, cy + b, Zb, kk));
-    raw('</g>');
-    { const v = P(cx - 1.0, cy, Zb); raw(`<ellipse cx="${f1(v[0])}" cy="${f1(v[1])}" rx="${f1(kk * 0.22)}" ry="${f1(kk * 0.16)}" fill="#14100c" stroke="${INK}" stroke-width="1.2"/>` + cel([[v[0] - kk * 0.2, v[1] - kk * 0.14], [v[0] + kk * 0.05, v[1] - kk * 0.16], [v[0] + kk * 0.04, v[1] + kk * 0.05], [v[0] - kk * 0.18, v[1] + kk * 0.06]], { Z: Zb, fill: '#4a3424', band: 1 })); }
-    // the nozzle: iron-shod, tapering to the right into the stack foot's tuyere
-    const n0 = P(cx - 0.5 + a * 1.1, cy, Zb), n1 = P(cx - 0.5 + a * 1.1 + 1.1, cy - 0.12, Zb);
-    raw(cel([[n0[0], n0[1] - kk * 0.18], [n1[0], n1[1] - kk * 0.06], [n1[0], n1[1] + kk * 0.06], [n0[0], n0[1] + kk * 0.18]], { Z: Zb, fill: '#3a3a40', band: 2 }) + line([[n0[0] + 2, n0[1] - kk * 0.15], [n1[0], n1[1] - kk * 0.05]], 1, '#a8a8b0', 0.5));
-    for (const u of [0.15, 0.5, 0.85]) { const x = n0[0] + (n1[0] - n0[0]) * u, h2 = kk * (0.18 - 0.12 * u); raw(line([[x, n0[1] - h2], [x, n0[1] + h2]], 1.6, INK, 1)); }
-    // the cradle: two timber feet and a sill under the board
-    raw(G.timber([cx - 1.5, 0, Zb + 0.3], [cx - 1.3, 0.55, Zb + 0.3], 0.22, { col: '#3a2a1c' }) + G.timber([cx + 1.2, 0, Zb + 0.3], [cx + 1.0, 0.55, Zb + 0.3], 0.22, { col: '#3a2a1c' }) + G.timber([cx - 2.3, 0.4, Zb + 0.32], [cx + 2.2, 0.4, Zb + 0.32], 0.16, { col: '#3a2a1c', wet: WET }));
+    // the great bellows seen from the side, as a smith knows them: two boards hinged at the nozzle end, the top board
+    // raised at the back by the lever's chain, the leather between them pleated in deep folds that fan from the hinge
+    const xb = cx - 2.6, xn = cx + 2.1, yB = 0.62, yT = 2.35, yH = 0.95;   // back end, hinge end; bottom board, top board's back, hinge height
+    const botB = [P(xb, yB, Zb), P(xn, yB, Zb), P(xn, yB + 0.16, Zb), P(xb, yB + 0.16, Zb)];
+    const topB = [P(xb - 0.15, yT, Zb), P(xn, yH + 0.14, Zb), P(xn, yH, Zb), P(xb - 0.15, yT - 0.16, Zb)];
+    // the leather: from under the top board to the bottom board, its back edge bellied out in folds
+    const nF = 6, back = []; for (let i = 0; i <= nF * 2; i++) { const t = i / (nF * 2), y = yT - 0.16 - (yT - 0.16 - yB - 0.16) * t; back.push(P(xb + (i % 2 ? -0.5 : 0.08), y, Zb + 0.1)); }
+    const leather = [P(xn - 0.1, yH, Zb), ...back, P(xn - 0.1, yB + 0.16, Zb)];
+    raw(cel(leather, { Z: Zb, fill: '#24180f', tex: 'url(#mottle)', texOp: 0.5, band: 8 }));
+    // the folds: crease lines from each pleat's crest at the back, fanning to the hinge; lit on the crests (wet hide)
+    for (let i = 1; i < nF * 2; i++) { const A = back[i], B = P(xn - 0.15, yB + 0.16 + (yH - yB - 0.16) * (i / (nF * 2)), Zb); const lit = i % 2 === 1; raw(line([A, B], lit ? 1.4 : 1.6, lit ? '#6a5444' : INK, lit ? 0.45 : 0.85)); }
+    for (let k2 = 0; k2 < 3; k2++) { const u = 0.3 + R() * 0.4, i = 2 + Math.floor(R() * 8), A = back[i], c = [A[0] + (xn - xb) * kk * u * 0.6, A[1] + 2]; raw(cel([[c[0] - 6, c[1] - 4], [c[0] + 8, c[1] - 5], [c[0] + 7, c[1] + 4], [c[0] - 5, c[1] + 5]], { Z: Zb, fill: '#4a3424', band: 1 })); }   // patches
+    // the boards: oak, iron-strapped, rain running off the top board
+    raw(cel(botB, { Z: Zb, fill: '#4a3420', tex: 'url(#mottle)', texOp: 0.5, band: 2 }) + cel(topB, { Z: Zb, fill: '#5a4028', tex: 'url(#mottle)', texOp: 0.5, band: 3 }));
+    for (const u of [0.12, 0.45, 0.75]) { const A = P(xb - 0.15 + (xn - xb + 0.15) * u, yT + (yH + 0.14 - yT) * u + 0.01, Zb), B = P(xb - 0.15 + (xn - xb + 0.15) * u, yT - 0.16 + (yH - yT + 0.16) * u - 0.01, Zb); raw(line([A, B], Math.max(2.5, kk * 0.07), '#24242a', 1)); }
+    raw(line([P(xb - 0.15, yT + 0.01, Zb), P(xn, yH + 0.15, Zb)], 1.2, WET, 0.6));
+    // the nozzle: iron-shod, out of the hinge block into the stack foot's tuyere
+    const n0 = P(xn, (yB + yH + 0.14) / 2, Zb), n1 = P(xn + 1.0, (yB + yH) / 2 - 0.05, Zb), hb = [P(xn - 0.25, yB, Zb), P(xn + 0.1, yB, Zb), P(xn + 0.1, yH + 0.16, Zb), P(xn - 0.25, yH + 0.16, Zb)];
+    raw(cel(hb, { Z: Zb, fill: '#3a2a1c', band: 2 }));
+    raw(cel([[n0[0], n0[1] - kk * 0.16], [n1[0], n1[1] - kk * 0.06], [n1[0], n1[1] + kk * 0.06], [n0[0], n0[1] + kk * 0.16]], { Z: Zb, fill: '#3a3a40', band: 2 }) + line([[n0[0] + 2, n0[1] - kk * 0.13], [n1[0], n1[1] - kk * 0.05]], 1, '#a8a8b0', 0.5));
+    for (const u of [0.15, 0.5, 0.85]) { const x = n0[0] + (n1[0] - n0[0]) * u, h2 = kk * (0.16 - 0.1 * u); raw(line([[x, n0[1] - h2], [x, n0[1] + h2]], 1.6, INK, 1)); }
+    // the cradle: timber trestles under the bottom board
+    raw(G.timber([xb + 0.4, 0, Zb + 0.3], [xb + 0.5, yB, Zb + 0.3], 0.22, { col: '#3a2a1c' }) + G.timber([xn - 0.6, 0, Zb + 0.3], [xn - 0.7, yB, Zb + 0.3], 0.22, { col: '#3a2a1c' }));
     // the handle-iron at the board's narrow end and the lever: post, beam rocking on it, the chain taut to the iron
-    const hi = P(cx - 0.5 - a * 0.85, cy + 0.2, Zb - 0.05); raw(line([hi, [hi[0] - kk * 0.25, hi[1] - kk * 0.35]], Math.max(2, kk * 0.05), INK, 1));
+    const hi = P(xb - 0.05, yT + 0.02, Zb - 0.05); raw(line([hi, [hi[0] - kk * 0.25, hi[1] - kk * 0.35]], Math.max(2, kk * 0.05), INK, 1));
     raw(G.timber([cx - 0.4, 0, Zb + 0.7], [cx - 0.4, 3.6, Zb + 0.7], 0.3, { col: '#3e3024' }) + G.timber([cx - 3.6, 3.85, Zb + 0.7], [cx + 1.6, 3.35, Zb + 0.7], 0.26, { col: '#4a3628', wet: WET }));
     raw(BK.chain([hi[0] - kk * 0.25, hi[1] - kk * 0.35], P(cx - 3.3, 3.8, Zb + 0.7), 0, 1.8, '#3a3a40', { rigid: true }));
     raw(burn((s, t2) => [cx - 0.54 + s, t2, Zb + 0.55], 0.1, 0.1, 2.2, Math.PI / 2 + 0.1, { w: 0.03 }));
@@ -146,6 +152,14 @@ raw(G.frameDark(GL[0] - 160, GL[1] + 60, 900, 380, [[1.0, 0.16], [0.82, 0.12]]))
 raw(BK.quiet('#3a4250', 236, 352, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.1 }));
 
 // ======================================================================== MID
+// the B pass: the lead flats streaming: puddles in every bay holding the glare over the city, the wet sheen in long
+// strokes along the seams toward us
+raw(PB.sand(-24, 24, 4, 16, { wet: '#2a3038', sheen: '#c8d4e0', wrack: '#1a1e24', ripples: 20 }) + PB.pool(5, 14, 10, 4, '#c8d0dc', 0.22));
+// the B pass: the value plan pulled together on the glare: the storm darker at the frame's edges and top, the glare
+// breaking through brighter, and its road of light laid on the wet lead toward us
+raw(glow(GL[0], GL[1] + 10, 300, 130, '#f4f8fc', 0.45));
+for (const [cx, cy, r] of [[0, 0, 700], [W, 0, 600], [0, H, 460]]) raw(glow(cx, cy, r, r * 0.75, '#141820', 0.5));
+for (let i = 0; i < 90; i++) { const Z = 5 + Math.pow(R(), 1.2) * 12, X = (GL[0] - 740) * Z / 652 + (R() - 0.5) * (0.8 + Z * 0.12), a = P(X, 0.01, Z), l = K(Z) * (0.2 + R() * 0.8); raw(line([a, [a[0] + l, a[1]]], Math.max(0.7, K(Z) * 0.012), '#f0f4f8', 0.25 + R() * 0.3)); }
 layer('mid');
 {
   // a dropped bellows-pole, a leather bucket, a coil of rope, a bronze nozzle off its bellows: low and dark

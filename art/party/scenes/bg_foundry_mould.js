@@ -29,6 +29,7 @@ const W = 1480, H = 480, ROOM = 'foundry_mould';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2705, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141018' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, glow, stain, smooth, chip, tone, EM, crack, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S);
 const { line, polyS } = BK;
 const G = require('./battle_kit_g2')(S, BK, { murk: '#100e0e', air: '#16141a', air0: 8, airD: 24, airMax: 0.5 });
@@ -181,7 +182,8 @@ const ZW = 18;
 {
   const pts = []; for (let u = 0; u <= 1.001; u += 0.1) pts.push(P(11.4 + (2.9 - 11.4) * u, 0.02, 16.4 + (12.4 - 16.4) * u + Math.sin(u * 3) * 0.4));
   raw(line(pts, 6, '#2a1c12', 1) + line(pts, 3.2, INK, 1) + EM(line(pts, 1.6, HOT, 0.7)) + line(pts.map(([x, y]) => [x, y - 2.5]), 0.8, '#8a6a48', 0.5));
-  G.fireAt(11.4, 6.0, 16.5, 1.2, 1.1, { n: 6, gr: 2.5, gop: 0.3, gcol: HOT });
+  G.inkFire(11.4, 6.0, 16.5, 1.4, 1.8, { gr: 2.5, gop: 0.35, gcol: HOT });
+  raw(glow(...P(7, 0.3, 14.4), 360, 60, HOT, 0.28) + glow(...P(11.4, 3, 16.6), 260, 220, HOT, 0.2));   // the runner's heat and the furnace's light on the floor and the wall
 }
 // ---- rain falling in through the broken roof in sheets, wet light on it; splashes and puddles where it lands
 raw(BK.rain(900, { x0: 300, x1: 1300, y0: 0, y1: 360, slant: 0.18, len: 16, col: WET, op: 0.3, dens: (x, y) => (0.35 + 0.65 * Math.max(0, Math.sin((x - 300) / 1000 * Math.PI * 3))) * (y < 230 ? 1 : 0.45) }));
@@ -238,6 +240,8 @@ raw(BK.quiet(MURK, 230, 350, { steps: [0.22, 0.22, 0.24, 0.26], hop: 0.2 }));
 }
 
 // ======================================================================== MID: low things behind the fighters
+// the B pass: the furnace and the runner light the floor plates; the puddles take the glow
+raw(PB.pool(9, 15, 8, 3, '#f0a050', 0.28) + PB.pool(4, 12, 5, 2, '#f0a050', 0.18));
 layer('mid');
 {
   // the anvil line at the left: two anvils on their blocks, the slaves' neck chains run to a ring in the floor; one hammer

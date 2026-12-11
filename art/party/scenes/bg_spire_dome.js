@@ -118,6 +118,11 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   // the jack's bell on an iron bracket beside the dial (the jack itself has walked off its post)
   { const bb = [c[0] + r * 1.3, c[1] - r * 0.9], bw = r * 0.16; raw(pline([[c[0] + r * 1.1, bb[1] - 6], [bb[0] + 4, bb[1] - 6], [bb[0] + 4, bb[1]]], 2.4, INK) + cel([[bb[0] + 4 - bw * 0.5, bb[1]], [bb[0] + 4 + bw * 0.5, bb[1]], [bb[0] + 4 + bw, bb[1] + bw * 1.3], [bb[0] + 4 - bw, bb[1] + bw * 1.3]], { Z: 15, fill: fog(BRASSD, 15, 0.3), band: 2 }) + icicles([[bb[0] + 4 - bw, bb[1] + bw * 1.3], [bb[0] + 4 + bw, bb[1] + bw * 1.3]], 15, { len: 8, dens: 3, col: FROST })); }
 }
+// ---- the cold coming in: the two frosted windows throw long pale shafts down across the chamber to the floor, crossing
+// in front of the clock; where they land the flags shine (the room's light, and its one movement of the eye)
+for (const sgn of [-1, 1]) { const wp = P(...atD(18 + sgn * 7.9, 3.6)), fl = P(sgn * -3.4, 0, 9.5), w0 = 26, w1 = 120;
+  for (const [k, op] of [[1, 0.07], [0.65, 0.08], [0.35, 0.1]]) raw(`<path d="M${f1(wp[0] - w0 * k)} ${f1(wp[1])} L${f1(wp[0] + w0 * k)} ${f1(wp[1])} L${f1(fl[0] + w1 * k)} ${f1(fl[1])} L${f1(fl[0] - w1 * k)} ${f1(fl[1])} Z" fill="#dce6f0" opacity="${op}"/>`);
+  raw(S.glow(fl[0], fl[1], 150, 22, '#dce6f0', 0.35)); }
 // ---- the floor: blue-grey flags, frost in the joints, and the meridian line let into it from the wall to the front
 {
   raw(`<path d="${pp([[-40, 0, 3.8], [40, 0, 3.8], [40, 0, 16.3], [-40, 0, 16.3]])}" fill="${MURK}"/>`);

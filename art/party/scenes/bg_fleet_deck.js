@@ -19,6 +19,7 @@ const W = 1480, H = 480, ROOM = 'fleet_deck';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 7202, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#e8f0f8', shadowTint: '#0e141c' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#3a4656', murk: '#101620' });
 const { BK, BL, air, clouds, glare, wedges, snowfall } = G;
 const { line, pline, fillP, fillS, inkP, blob, box, post, beam } = BK;
@@ -160,9 +161,19 @@ raw(BL.quiet(MURK, 238, 370, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.16 }));
   raw(crack((s, t) => [s, 0.005, t], -16, 7.8, 7, 0.02, { w: 1, lip: '#9aaabc', op: 0.75, branch: 1 }));
   raw(occBand((s, t) => [-30 + s, 0, 4.2 + t], 60, 1.0, { op: 0.35 }));
 }
+// the moon laid on the iced deck in a broad pale road toward us, and the watch's lantern still lit on the mainmast's fife
+// rail: one warm point against all that blue (the room's two lights)
+{ const m = P(-3, 0.02, 8.5); raw(S.glow(m[0], m[1], 420, 46, '#c8d8e8', 0.32) + S.glow(m[0] - 40, m[1] + 30, 300, 30, '#c8d8e8', 0.22));
+  const L = P(MX + 0.9, 1.6, MZ - 0.5), k = K(MZ - 0.5);
+  raw(S.glow(L[0], L[1], k * 3.2, k * 2.6, '#f0b050', 0.35) + S.glow(L[0], P(0, 0, MZ - 0.5)[1], k * 2.6, k * 0.4, '#f0b050', 0.3));
+  raw(line([[L[0], L[1] - k * 0.6], [L[0], L[1] - k * 0.2]], 1.4, INK) + `<path d="M${f1(L[0] - k * 0.12)} ${f1(L[1] - k * 0.2)} L${f1(L[0] + k * 0.12)} ${f1(L[1] - k * 0.2)} L${f1(L[0] + k * 0.14)} ${f1(L[1] + k * 0.16)} L${f1(L[0] - k * 0.14)} ${f1(L[1] + k * 0.16)} Z" fill="#ffd890" stroke="${INK}" stroke-width="1.4"/>`); }
 // falling snow over the far (fine, slanted)
 raw(snowfall(160, { len: 2.2, slant: 0.45, op: 0.5, y1: 300, col: '#c8d4e0' }));
 
+// (the B pass) the iced deck given form: glaze cracked along the seams, bare polished patches taking the moon, blown
+// snow lying in streaks and soft drifts in the lee of the gun slides and against the mast, the lantern's pool
+raw(`<g opacity="0.6">${PB.ice(-20, 20, 6.5, ZB - 0.4, { n: 14, bare: '#5a6a80', crack: '#1a2430', patches: 6 })}</g>` + `<g opacity="0.75">${PB.snow(-20, 20, 6.0, ZB - 0.5, { n: 90, shade: '#6a7e98', lit: '#c8d6e4', drifts: 5, streaks: 24 })}</g>`);
+raw(PB.pool(1.6, ZB - 1.0, 2.2, 0.8, '#f0b050', 0.22));
 // ======================================================================== MID: low, dark things on the deck behind the fighters
 layer('mid');
 {

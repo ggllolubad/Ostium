@@ -27,6 +27,7 @@ const W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 12101, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#6a7078', keyTint: '#ffffff' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#b8bcc4' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, lump, box, beam, icicles, rime, tornVoid, eye, quiet } = B;
 
@@ -35,8 +36,9 @@ const fogW = (col, Z) => mix(col, '#e6e8ec', Math.min(0.7, Math.max(0, (Z - 8) /
 
 // a hide tent: poles crossed at the top, a cone of sewn hides, a door flap; returns its outline and a plane mapper
 function tent(X, Z, r, h, o = {}) {
-  const apex = [X, h, Z], base = []; const n = 12;
-  for (let k = 0; k <= n; k++) { const a = Math.PI * k / n; base.push([X - r * Math.cos(a), 0, Z - r * Math.sin(a) * 0.5]); }
+  // no two alike and none a true cone: the poles lean, the hides sag between them, the foot is uneven
+  const apex = [X + (R() - 0.5) * r * 0.45, h * (0.88 + R() * 0.2), Z], base = []; const n = 12;
+  for (let k = 0; k <= n; k++) { const a = Math.PI * k / n, j = 0.9 + R() * 0.18; base.push([X - r * j * Math.cos(a), 0, Z - r * j * Math.sin(a) * 0.5]); }
   const ps = base.map(p => P(...p)), ap = P(...apex), col = fogW(HIDE, Z);
   const outline = [...ps, ap];
   // the cone: lit on the left, shading to hatch on the right (shadow side of the cone)
@@ -51,6 +53,8 @@ function tent(X, Z, r, h, o = {}) {
   s += fillP([d0, d1, dt], mix(col, '#8a8478', 0.5)) + `<path d="${p2([d0, d1, dt])}" fill="${S.hatchA(Z)}" opacity="0.5"/>` + inkP([d0, d1, dt], 1);
   // the poles crossing above the smoke-hole: no smoke rises
   for (let k = 0; k < 5; k++) { const dx = (k - 2) * r * 0.06; s += pline([[ap[0] + (k - 2) * 2, ap[1] + 6], [ap[0] - dx * K(Z) * 0.3 + (k - 2) * 6, ap[1] - K(Z) * (0.5 + R() * 0.4)]], Math.max(1.6, K(Z) * 0.05), INK) + pline([[ap[0] + (k - 2) * 2, ap[1] + 6], [ap[0] - dx * K(Z) * 0.3 + (k - 2) * 6, ap[1] - K(Z) * (0.5 + R() * 0.4)]], Math.max(0.8, K(Z) * 0.03), fogW(POLE, Z)); }
+  // patches: hides of another tone sewn over old tears, a flap torn loose and lifting
+  for (let k = 0; k < 2; k++) { const u = 0.1 + R() * 0.6, t0 = 0.15 + R() * 0.35, c0 = (uu, tt) => { const kk = Math.min(n - 1, Math.floor(uu * n)), b = ps[kk]; return [b[0] + (ap[0] - b[0]) * tt, b[1] + (ap[1] - b[1]) * tt]; }; const q = [c0(u, t0), c0(u + 0.1, t0 + 0.02), c0(u + 0.09, t0 + 0.2), c0(u - 0.01, t0 + 0.17)]; s += fillP(q, mix(col, k ? '#8a7a64' : '#b4a890', 0.45)) + inkP(q, 0.7) + pline([q[0], q[3]], 0.5, INK, 0.6); }
   s += inkP(outline, Math.max(1, inkW(Z) * 1.1));
   // snow banked round its foot
   const bank = ps.map(([x, y], i) => [x, y - K(Z) * (0.12 + 0.06 * Math.sin(i * 1.7))]); s += fillS([...ps.slice().reverse(), ...bank], SNOW, 1, 0.4) + line(bank, 0.8, INK, 0.6);
@@ -81,7 +85,7 @@ raw(`<rect width="${W}" height="110" fill="${S.hatchA(30)}" opacity="0.12"/>`);
   for (let k = 0; k < 70; k++) { const X = -30 + R() * 60, Z = 4.5 + Math.pow(R(), 1.6) * 40, A = P(X, 0, Z), l = K(Z) * (0.6 + R() * 1.4), pts = [A, [A[0] + l * 0.5, A[1] - l * 0.02], [A[0] + l, A[1] + l * 0.01]]; raw(line(pts, Math.max(0.5, K(Z) * 0.012), INK, 0.5) + line(pts.map(([x, y]) => [x, y + Math.max(1, K(Z) * 0.02)]), Math.max(0.6, K(Z) * 0.03), SNOW3, 0.5)); }
 }
 // ---- the camp's tents, back to front; the void has torn pieces out of two of them
-const tents = [[-15.5, 26, 2.4, 4.0], [-7.5, 19, 2.6, 4.4], [6.8, 21, 2.8, 4.6], [15.5, 17, 2.5, 4.2], [-19, 15, 2.2, 3.8]];
+const tents = [[-15.5, 28, 2.4, 3.6], [-7.5, 19, 2.9, 4.6], [6.8, 23, 2.4, 3.9], [15.5, 16, 2.7, 4.8], [-19, 14.5, 2.0, 3.2]];
 const T = {};
 for (const [X, Z, r, h] of tents) { const t = tent(X, Z, r, h); T[X] = t; raw(t.svg); }
 { // torn absences through the hides: irregular, clean-rimmed, the hide thinning into nothing at the rim
@@ -143,6 +147,8 @@ raw(quiet([[240, 0.1], [275, 0.1], [310, 0.08], [350, 0.08]], { col: '#a8aeb8', 
 { let m = ''; for (let k = 0; k < 200; k++) { const x = R() * W, y = R() * 420, r = 0.6 + R() * 1.4; m += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#ffffff" stroke="${GREY}" stroke-width="0.4" opacity="${f1(0.5 + R() * 0.4)}"/>`; } raw(m); }
 
 // ======================================================================== MID: low things behind the fighters
+// the B pass: the white given its form: wind-cut crests with grey lees, drifts banked against the tents' windward side
+raw(PB.snow(-28, 28, 4.2, 30, { n: 160, shade: '#aab0ba', lit: '#ffffff', drifts: 9, streaks: 50 }));
 layer('mid');
 // a sledge left standing, its load lashed under hide, frozen; a broken spear shaft (low, light, low contrast)
 { const Z = 9.6, X = -7.8; raw(box(X - 1.1, X + 1.0, 0.18, 0.5, Z - 0.35, Z + 0.35, { col: '#cfc8ba', shadeOp: 0.3 })); const r0 = P(X - 1.3, 0.05, Z - 0.35), r1 = P(X + 1.1, 0.05, Z - 0.35); raw(line([[r0[0], r0[1] - 8], [r0[0] + 4, r0[1]], r1], 2.4, INK) + line([[r0[0], r0[1] - 8], [r0[0] + 4, r0[1]], r1], 1.2, '#e8e2d4'));

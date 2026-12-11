@@ -13,6 +13,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'throne';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2341, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141a2a' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, ashlar } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G, I = G.I;
 const MURK = '#0b1018', STONE = '#4a5458', VEL = '#24305a', WIN = '#cfe4dc', GOLD = I.GOLD, CORAL = '#6e6c62';
 const fog = G.fogger('#1a2430', 8, 40, 0.6);
@@ -69,6 +70,13 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
   for (const z of [10, 15, 20]) raw(`<path d="${p2(G.arch(z, z + 1.2, 5.5, 'point', { n: 5 }).map(([zz, y]) => P(-9, y ? y : 3.2, zz)))}" fill="${fog('#5a7068', z)}" stroke="${INK}" stroke-width="1"/>`);
   // the hall's right wall beyond the apse, dark
   { const at = (s2, t) => [15.5, t, 4 + s2]; raw(ashlar(at, 16, 14, '#2a3234', { scale: 1.2, rough: true, vary: 0.2 }) + hatch3(at, 0, 16, 0, 14, 0.7, { op: 0.45 })); }
+  // the end wall right of the apse: ashlar in shadow, a narrow pointed door to the king's stair, a banner of the realm
+  { const at = (s2, t) => [9.6 + s2, t, 18.4];
+    raw(G.holedWall(18.4, 9.6, 15.6, 0, 14, [G.arch(12.6, 13.8, 3.2, 'point', { n: 6 })], fog(STONE, 30), { ash: { scale: 1.1 }, shadeH: 0.5, shadeOp: 0.5, extra: hatch3(at, 0, 6, 0, 14, 0.75, { op: 0.45 }) + hatch3(at, 0, 6, 0, 14, -0.8, { op: 0.3 }) }));
+    raw(`<path d="${p2(G.arch(12.6, 13.8, 3.2, 'point', { n: 6 }).map(([x, y]) => P(x, y, 18.45)))}" fill="#080c10"/>`);
+    for (let k2 = 0; k2 < 5; k2++) { const y = 0.25 + k2 * 0.3, A = P(12.7, y, 18.9 + k2 * 0.3), B = P(13.7, y, 18.9 + k2 * 0.3); raw(line([A, B], 1.6, fog('#3a4446', 20), 0.8)); }
+    const a = P(10.4, 8.2, 18.3), b = P(11.6, 8.2, 18.3), lw = P(11, 3.6, 18.3); raw(cel([a, b, [b[0] - 1, lw[1] - 8], [lw[0], lw[1]], [a[0] + 2, lw[1] - 12]], { Z: 18, fill: fog(VEL, 18), tex: 'url(#mottle)', texOp: 0.5, band: 2 }) + hatch3((s2, t) => [10.4 + s2, 3.6 + t, 18.3], 0, 1.2, 0, 4.6, 1.3, { op: 0.3 }));
+    raw(coral(...P(10.2, 0, 18.2), K(18) * 0.7, fog(CORAL, 18)) + coral(...P(15, 0, 18.2), K(18) * 0.6, fog(CORAL, 18))); }
   // the end wall of the hall left of the apse: ashlar, a tall pointed door into the dark, two niches with drowned saints
   { const at = (s2, t) => [-9 + s2, t, 18.2], hole = G.arch(-7.0, -5.0, 3.4, 'point', { n: 6 });
     raw(G.holedWall(18.2, -9, -6.6, 0, 14, [], fog(STONE, 18), { ash: { scale: 1.1 }, shadeH: 0.5, shadeOp: 0.45, extra: hatch3(at, 0, 6.8, 0, 14, 0.75, { op: 0.4 }) }));
@@ -96,12 +104,26 @@ raw(G.edges(MURK, { l: 280, r: 90, t: 70, steps: [0.16, 0.18, 0.2, 0.22] }));
 // ---- the hall floor: great slabs in recession, joints converging to the apse; silt runs; a torn absence through one slab
 {
   raw(G.flags(-14, 26, 3.2, 11, '#4a5254', { size: 1.4, long: 0.8, cracks: 16, vary: 0.18 }));
+  // drifted silt over the slabs: soft banks against the piers and the dais, thin down the middle where the court walked
+  for (let i = 0; i < 30; i++) { const X = -12 + R() * 30, Z = 3.4 + Math.pow(R(), 0.8) * 8, rx = 1.0 + R() * 2.6, rz = 0.4 + R() * 1.2, pts = []; for (let k2 = 0; k2 < 16; k2++) { const a = k2 / 16 * 6.283, m = 0.75 + R() * 0.45; pts.push(P(X + Math.cos(a) * rx * m, 0.006, Z + Math.sin(a) * rz * m)); } raw(`<path d="${smooth(pts, true, 0.6)}" fill="${R() < 0.5 ? '#4e5652' : '#586058'}" opacity="${f1(0.4 + R() * 0.3)}"/>`); }
+  // the royal runner: deep blue velvet laid from the dais foot down the hall toward us, rotted through to the slabs in
+  // holes, its edges frayed, a bone-white border woven along it, kelp rooted in its pile
+  { const x0 = AX - 1.25, x1 = AX + 1.25, z0 = 3.2, z1 = 11, edge = (x, sd) => { const o = []; for (let k2 = 0; k2 <= 24; k2++) { const z = z0 + (z1 - z0) * k2 / 24; o.push(P(x + sd * (R() - 0.5) * 0.12, 0.012, z)); } return o; };
+    const L = edge(x0, 1), Rr = edge(x1, 1).reverse(), poly = [...L, ...Rr];
+    raw(cel(poly, { Z: 7, fill: '#18203a', tex: 'url(#mottle)', texOp: 0.6, band: 0, hi: false, inkW: 1.2 }));
+    for (const xb of [x0 + 0.16, x1 - 0.16]) raw(line(edge(xb, 0.2), 2, '#6e7266', 0.45));
+    for (let z = z0 + 0.6; z < z1; z += 0.7 + R() * 0.6) raw(line([P(x0 + 0.2, 0.012, z), P(x1 - 0.2, 0.012, z)], 1, '#26304e', 0.5));
+    for (let i = 0; i < 9; i++) { const X = x0 + 0.3 + R() * 1.9, Z = z0 + 0.5 + R() * 7, rx = 0.2 + R() * 0.45, rz = 0.2 + R() * 0.6, pts = []; for (let k2 = 0; k2 < 12; k2++) { const a = k2 / 12 * 6.283, m = 0.6 + R() * 0.5; pts.push(P(X + Math.cos(a) * rx * m, 0.013, Z + Math.sin(a) * rz * m)); } raw(`<path d="${smooth(pts, true, 0.4)}" fill="#323a38" stroke="${INK}" stroke-width="0.9"/>`); }
+    for (let i = 0; i < 4; i++) raw(I.kelp(x0 + 0.4 + R() * 1.7, 0.02, 5 + R() * 5, 0.5 + R() * 0.8, { w: 0.04 }));
+    raw(S.GLOW(`<path d="${pp([[x0, 0.013, 8.5], [x1, 0.013, 8.5], [x1 + 0.3, 0.013, 11], [x0 - 0.3, 0.013, 11]])}" fill="${WIN}" opacity="0.1"/>`)); }
   raw(BK.tornVoid((s2, t) => [-1.5 + s2, 0.004, 7.6 + t], 0, 0, 0.8, 0.5, { rot: 0.2, lobes: [[0.3, 0.3, 0.5]], fray: [[3.6, 3, 0.15]], depth: 0.5, dir: [0, -1, 0], cut: '#2a3234', fissures: 2, violet: true }).svg);
   for (let i = 0; i < 12; i++) { const X = -10 + R() * 30, Z = 4.5 + R() * 6; raw(line([P(X, 0.003, Z), P(X + (X - 9) * 0.1, 0.003, Z + 2 + R() * 2)], 2.4, '#727468', 0.2)); }
   raw(S.occBand((s, t) => [-14 + s, 0, 3.2 + t], 40, 1.0, { op: 0.4 }));
 }
 
 // ======================================================================== MID: low, dark things before the dais
+// the B pass: the window's light lying down the dais and along the runner toward us
+raw(PB.pool(1.6, 11, 3.5, 3, '#cfe4dc', 0.3) + PB.pool(1.6, 7.5, 2.2, 2.4, '#cfe4dc', 0.18));
 layer('mid');
 {
   // a fallen candle-stand of the royal chapel, verdigris bronze, across the floor; a dropped gauntlet; silt

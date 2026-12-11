@@ -20,6 +20,7 @@ const W = 1480, H = 480, ROOM = 'fleet_boss';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 7404, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, keyTint: '#eef4f8', shadowTint: '#0a0e14' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, occBand, mix, R, smooth, chip, tone, crack, GLOW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const G = require('./battle_kit_g3')(S, { air: '#3c4654', murk: '#0e1218' });
 const { BK, BL, air, clouds, glare, wedges, plates, snowfall, ship, ridgePts } = G;
 const { line, pline, fillP, fillS, inkP, blob } = BK;
@@ -108,6 +109,8 @@ raw(BL.quiet(MURK, 240, 360, { steps: [0.12, 0.14, 0.16, 0.18], hop: 0.16 }));
 // storm snow driven across the far
 raw(snowfall(220, { len: 6, slant: 1.6, op: 0.35, col: '#c8d4e0', w: 1, y1: 330 }));
 
+// the B pass: the storm ice: cracks radiating, glazed patches taking the tear of low sun, snow driven into the lee
+raw(PB.ice(-26, 26, 4.2, 30, { n: 30, patches: 16, bare: '#8a9cb0', crack: '#1e2832', glaze: '#dce6f0' }) + PB.snow(-26, 26, 4.2, 22, { n: 90, shade: '#3e4c5c', lit: '#c8d4e0', drifts: 5 }));
 // ======================================================================== MID: low things on the ice behind the fighters
 layer('mid');
 {

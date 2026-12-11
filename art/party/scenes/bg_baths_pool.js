@@ -195,9 +195,9 @@ const ZC = 18, ZB = 23, CH = 5.6, CR = 0.34, COLS = [-18, -13.5, -9, -4.5, 0, 4.
 // thick ceiling layer (detail above the fighters' heads is veiled, the band itself stays low-contrast)
 raw(BK.quiet(MURK, 232, 350, { steps: [0.22, 0.22, 0.24, 0.26], hop: 0.2 }));
 // last touch-up: the steam thinned so the colonnade reads: wisps off the pool, a thin layer only up under the vault
-for (let i = 0; i < 9; i++) raw(G.softSteam(60 + i * 165 + R() * 60, 350, 200 + R() * 60, 16 + R() * 10, { n: 8, op: 0.045, inkOp: 0.06, drift: 0.08 }));
+for (let i = 0; i < 9; i++) raw(G.softSteam(60 + i * 165 + R() * 60, 350, 220 + R() * 60, 22 + R() * 12, { n: 8, op: 0.11, inkOp: 0.08, drift: 0.08 }));
 for (let i = 0; i < 2; i++) raw(G.softBank(-10, W + 10, 34 + i * 20, 30, { col: STEAM, op: 0.11, ph: i * 2, below: 20, soft: true }));
-for (const x of [250, 1010, 1330]) { raw(G.softSteam(x, 236, 170, 34, { n: 7, op: 0.08, inkOp: 0.12, drift: 0.15 })); }
+for (const x of [250, 700, 1010, 1330]) { raw(G.softSteam(x, 236, 190, 40, { n: 7, op: 0.16, inkOp: 0.12, drift: 0.15 })); }
 // ---- round 2: steam in depth (thin and pale far, thicker near), then the light focus: afternoon sun down the apse's oculus
 // onto the spring, a warm shaft through the steam; the conch lit; the frame's edges dark
 for (const [y, h, op, ph] of [[264, 14, 0.07, 1], [246, 20, 0.05, 3]]) raw(G.softBank(-10, W + 10, y, h, { col: STEAM, op, ph, below: h * 0.6, soft: true }));

@@ -162,7 +162,7 @@ module.exports = function MV2(S) {
     // v2.1: every stone its own tone and hue: some clearly darker, warmer (iron), cooler (blue-grey) or paler (bleached)
     const zn = fbm(sxn * 0.45 + 3.1, wy0 * 0.6, 77), zoned = face !== 'floor' && (zn > 0.6 || zn < 0.33), small = mpx < (o.heavy ? 9 : 6);
     if (!small && !whole && !zoned) { const t = r(), hi = r() < 0.45 ? 1 : 0; const pk = Lb < 0.3 ? (t < 0.16 ? ['#0a0604', 0.25, 0.4] : t < 0.32 ? ['#b07a48', 0.22, 0.34] : t < 0.46 ? ['#7a8a9a', 0.2, 0.3] : t < 0.62 ? ['#c8b898', 0.2, 0.3] : null)
-      : (t < 0.2 ? ['#120c08', 0.2, 0.32] : t < 0.33 ? ['#7a4a26', 0.11, 0.17] : t < 0.45 ? ['#46586c', 0.12, 0.18] : t < 0.58 ? ['#f0e4c8', 0.1, 0.15] : null); if (pk) A.fill(0, pk[0], pk[1 + hi], polyD(ps)); }
+      : (t < 0.2 ? ['#120c08', 0.2, 0.32] : t < 0.33 ? ['#7a4a26', 0.11, 0.17] : t < 0.45 ? ['#46586c', 0.12, 0.18] : t < 0.58 ? ['#f0e4c8', 0.1, 0.15] : null); if (pk) A.fill(0, pk[0], pk[1 + hi] * (face === 'floor' ? 0.3 : 0.55), polyD(ps)); }   // a faint hue per stone (full strength read as a patchwork quilt; floors fainter still)
     // weathering zones: neighbouring stones darken, warm or bleach together (correlated in the wall), which breaks the reading
     // of a regular grid of courses; and now and then a stone has fallen out, leaving a dark socket
     if (!whole && !small && face !== 'floor') {

@@ -12,6 +12,7 @@ const path = require('path');
 const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'battle', 'XIV');
 const { S, B, G } = require('./battle_kit_g5').make(14501, '#120e12', '#2a1e28', '#e8c8c0');
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const { line, pline, fillP, fillS, inkP, inkS, blob, jag, mould, bracket, caps, pustules, eye, quiet, skyBands } = B;
 const { W, H, air, rose, foliage, bigCap, tree, shaft } = G;
 const MV = require('./materials_v2')(S);
@@ -91,6 +92,10 @@ raw(quiet([[236, 0.14], [270, 0.14], [306, 0.12], [350, 0.12]], { hop: 0.16, x1:
 raw(quiet([[306, 0.08], [350, 0.1]], { hop: 0.08, x0: 860 }));
 
 // ======================================================================== MID
+// the B pass: the wood floor under the gate: leaf litter and fallen petals over the black loam, and the low sun laid
+// across it in a long warm road toward us between the trunks' shadows
+raw(PB.litter(-26, 26, 3.8, 18, { n: 360, cols: ['#2a2024', '#4a3a3e', '#7a5a6a', '#b89aa8'] }) + PB.pool(4, 12, 9, 3.5, '#f4d8c8', 0.3) + PB.pool(4, 10, 3.5, 1.4, '#fff0e4', 0.25));
+for (const [X, Z] of [[-6, 9], [9, 10.5], [-1, 13]]) raw(PB.shadow(X, Z, 1.2, -0.6, -1, 6, { op: 0.35 }));
 layer('mid');
 { // the hind's offering stone: a worn stone bowl on a knee-high pillar, old offerings rotted in it (a familiar size)
   const Z = 9.2, X = -1.6, k = K(Z); raw(B.box(X - 0.18, X + 0.18, 0, 0.55, Z - 0.18, Z + 0.18, { col: mix('#6a6064', MURK, 0.35), shadeOp: 0.5 })); const c = P(X, 0.62, Z); raw(cel([[c[0] - k * 0.38, c[1] - k * 0.07], [c[0] + k * 0.38, c[1] - k * 0.07], [c[0] + k * 0.25, c[1] + k * 0.1], [c[0] - k * 0.25, c[1] + k * 0.1]], { Z, fill: mix('#7a7074', MURK, 0.3), band: 2 }) + `<ellipse cx="${f1(c[0])}" cy="${f1(c[1] - k * 0.07)}" rx="${f1(k * 0.36)}" ry="${f1(k * 0.05)}" fill="#1a1414" stroke="${INK}" stroke-width="0.8"/>` + rose(c[0] - 4, c[1] - k * 0.1, k * 0.06, PINK) + mould(c[0], c[1] + k * 0.3, k * 0.12, k * 0.2, { col: mix(MOULD, MURK, 0.3), n: 14 })); }

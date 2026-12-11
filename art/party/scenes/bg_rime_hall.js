@@ -72,7 +72,7 @@ for (const sg of [-1, 1]) {
   const at = (s, t) => [-WX + s, t, ZG];
   raw(S.boards((s, t) => [-WX + t, s, ZG], RY, WX * 2, dk(TIM, ZG), { bw: 0.3, segs: 1, knots: 0.2, nails: false, vary: 0.15 }));
   const gw = [[-2.2, 0], [2.2, 0], [2.2, 3.8], [0, 4.4], [-2.2, 3.8]].map(([x, y]) => P(x, y, ZG - 0.05));
-  raw(GLOW(`<ellipse cx="${f1(P(0, 2, ZG)[0])}" cy="${f1(P(0, 2, ZG)[1])}" rx="90" ry="60" fill="${OR}" opacity="0.25" filter="url(#soft)"/>`));
+  raw(S.glow(f1(P(0, 2, ZG)[0]), f1(P(0, 2, ZG)[1]), (90) * 1.5, (60) * 1.5, OR, 0.45));
   raw(cel(gw, { Z: ZG, fill: OBS, band: 2 }) + fillP(gw, '#2a2630', 0.5));
   // the run glass: vertical ropes and drips of black glass with sharp highlights
   for (let i = 0; i < 9; i++) { const X = -2 + i * 0.5 + (R() - 0.5) * 0.2, a = P(X, 3.6 + R() * 0.5, ZG - 0.08), b = P(X + (R() - 0.5) * 0.2, 0.1 + R() * 0.8, ZG - 0.08); raw(line([a, b], 2.4, '#08070a') + line([[a[0] - 0.8, a[1] + 2], [b[0] - 0.8, b[1] - 2]], 0.7, '#8a98a8', 0.6)); }
@@ -89,7 +89,7 @@ for (const sg of [-1, 1]) {
   raw(fillP([at(0, 0), at(ZG - 4, 0), at(ZG - 4, WX * 2), at(0, WX * 2)].map(p => P(...p)), '#2a2018'));
   raw(BK.flags(-WX, WX, 4.0, ZG, '#4a3e34', { depth: 0.9, width: 1.2, missing: 0.05, cracks: 0.15, vary: 0.15, fogK: 0.5 }));
   // the warm light of the fire on the floor round the hearth (painted), the cold side washed blue
-  raw(GLOW(`<ellipse cx="${f1(P(0, 0, 16)[0])}" cy="${f1(P(0, 0, 16)[1])}" rx="320" ry="40" fill="${OR}" opacity="0.22" filter="url(#soft)"/>`));
+  raw(S.glow(f1(P(0, 0, 16)[0]), f1(P(0, 0, 16)[1]), (320) * 1.5, (40) * 1.5, OR, 0.40));
   { const L = []; for (let Z = 4; Z <= ZG; Z += 1) L.push(P(SPLIT(Z), 0.005, Z)); raw(fillP([P(-WX, 0, 4), ...L, P(-WX, 0, ZG)], '#6a8aa0', 0.18)); }
   // frost on the cold side's floor, ash and embers on the hot side
   for (let i = 0; i < 40; i++) { const Z = 4.5 + Math.pow(R(), 0.8) * 26, X = -WX + 0.3 + R() * (SPLIT(Z) + WX - 0.6), c = P(X, 0.01, Z), k = K(Z); raw(fillS(blob(c[0], c[1], k * (0.3 + R() * 0.6), k * 0.05, 9, 0.5), FROST, 0.35)); }

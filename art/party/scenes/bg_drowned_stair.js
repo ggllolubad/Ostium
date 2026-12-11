@@ -292,6 +292,12 @@ raw(G.edges(MURK, { l: 150, r: 220, t: 0, steps: [0.14, 0.16, 0.18, 0.2] }));
   const lip = [P(-14, 0, EDGE), P(14, 0, EDGE), P(14, -0.25, EDGE), P(-14, -0.25, EDGE)]; raw(cel(lip, { Z: EDGE, fill: '#4a5654', tex: 'url(#mottle)', texOp: 0.4 }));
   raw(S.occBand((s, t) => [-14 + s, 0, 3.4 + t], 28, 0.9, { op: 0.35 }));
 }
+// it is all under the sea: the surface's light falling in a moving net of caustics over the landing, the stair's treads
+// and the house fronts; a shoal turning over the town; weed streaming from every sill in the current
+{ let cn = ''; for (let i = 0; i < 260; i++) { const X = -14 + R() * 28, Z = 3.6 + Math.pow(R(), 1.2) * 30, Y = Z < EDGE ? 0.01 : stairY(Z) + 0.01, a = P(X, Y, Z), l = K(Z) * (0.4 + R() * 0.7), b2 = R() * 3; cn += `M${f1(a[0])} ${f1(a[1])} q${f1(l * 0.3)} ${f1(-l * 0.08 * Math.sin(b2))} ${f1(l * 0.6)} ${f1(l * 0.03)} t${f1(l * 0.5)} ${f1(-l * 0.04)} `; }
+  raw(S.GLOW(`<path d="${cn}" stroke="#dcece4" stroke-width="1.1" fill="none" opacity="0.28"/>`)); }
+{ const shoal = (cx, cy, n, sz, op) => { let o = ''; for (let i = 0; i < n; i++) { const a = i / n * 5 + R() * 0.6, rr = 20 + R() * 70, x = cx + Math.cos(a) * rr * 1.8, y = cy + Math.sin(a) * rr * 0.45, s2 = sz * (0.7 + R() * 0.5), d = R() < 0.5 ? 1 : -1; o += `<path d="M${f1(x - s2 * d)} ${f1(y)} q${f1(s2 * 0.8 * d)} ${f1(-s2 * 0.35)} ${f1(s2 * 1.6 * d)} 0 q${f1(-s2 * 0.8 * d)} ${f1(s2 * 0.35)} ${f1(-s2 * 1.6 * d)} 0 Z M${f1(x + s2 * 0.55 * d)} ${f1(y)} l${f1(s2 * 0.5 * d)} ${f1(-s2 * 0.3)} l0 ${f1(s2 * 0.6)} Z" fill="#1a2a2c" opacity="${op}"/>`; } return o; };
+  raw(shoal(1040, 70, 34, 6, 0.55) + shoal(1180, 120, 18, 4, 0.4) + shoal(360, 150, 14, 3.5, 0.35)); }
 raw(I.bubbles(30, 0, W, 10, 280, 1.6) + I.motes(160, 0, 380, '#b8d0c8'));
 
 // ======================================================================== MID: low, dark things on the landing behind the fighters

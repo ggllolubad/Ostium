@@ -29,6 +29,7 @@ const ROOM = 'spire_boss', W = 1480, H = 480;
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 11501, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9,
   gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141c28' });
 const { P, K, p2, pp, f1, INK, raw, layer, cel, chip, hatch3, mix, R, smooth, inkW } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const B = require('./battle_kit_b')(S, { murk: '#06080d' });
 const { line, pline, fillP, fillS, inkP, inkS, blob, box, post, beam, icicles, rime, burn, fused, chain, quiet } = B;
 const G = require('./battle_kit_g4')(S, B, { air: '#06080d' });
@@ -138,6 +139,8 @@ raw(quiet([[240, 0.09], [272, 0.09], [306, 0.08], [352, 0.08]], { hop: 0.12 }));
 raw(frame('#030407', { sides: [[220, 0.16], [120, 0.2], [50, 0.24]], top: [[90, 0.2], [40, 0.22]] }));
 
 // ======================================================================== MID
+// the B pass: the dial's cold light thrown across the frosted boards toward us, brightest under the glass
+raw(PB.pool(5.5, 10, 8, 4, '#dce8f4', 0.32) + PB.pool(4.5, 9, 3, 1.4, '#ffffff', 0.22));
 layer('mid');
 // a fallen spare wheel, rimed, leaning on the bed's foot; an oil can; a stopped hourglass on its side, sand mid-fall
 { const Z = 10.5; raw(gear((u, v) => [u, v, Z], -5.2, 0.55, 0.55, Z, { col: '#3e3824', spokes: 5, rot: 0.4, behind: '#0a0c10' }));

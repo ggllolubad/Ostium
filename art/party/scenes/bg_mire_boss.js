@@ -14,6 +14,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'mire_boss';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2432, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#141410' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G, II = G.II;
 const MURK = '#0c0e0a', BILEG = '#9aa83e', AMB = II.AMBER, WATER = '#0e120c', WY = -0.1;
 const fog = G.fogger('#2a3020', 10, 120, 0.7);
@@ -68,13 +69,18 @@ raw(G.edges(MURK, { l: 240, r: 60, t: 60, steps: [0.16, 0.18, 0.2, 0.22] }));
 {
   const half = z => 4.6 - (z - 3) * 0.26, cx = z => -3 + (z - 3) * 0.25;
   const SL = []; for (let i = 0; i < 70; i++) { const z = 3 + Math.pow(R(), 1.2) * 10.5, x0 = cx(z) - half(z) - 3 + R() * (half(z) * 2 + 3); SL.push([z, x0]); } SL.sort((a, b) => b[0] - a[0]); for (const [z, x] of SL) { { const w = 0.7 + R() * 1.6, d = 0.45 + R() * 0.55, tilt = R() < 0.2 ? 0.12 : 0; const q = [[x + 0.05, WY + 0.08, z + d], [x + w - 0.05, WY + 0.08 + tilt, z + d - (R() - 0.5) * 0.3], [x + w - 0.05, WY + 0.08 + tilt, z + (R() - 0.5) * 0.2], [x + 0.05, WY + 0.08, z]].map(p => P(...p));
-      raw(cel(chip(q, 0.5), { Z: z, fill: tone('#3a3a30', 0.2), tex: 'url(#mottle)', texOp: 0.45, band: Math.max(0.8, K(z) * 0.03), inkW: 0.6, heavy: 1 })); if (R() < 0.25) raw(BK.blisters(...P(x + w / 2, WY + 0.09, z + d / 2), K(z) * 0.2, 4, II.BILE, { size: Math.max(0.8, K(z) * 0.02) })); } }
+      { const fq = [P(x + 0.05, WY + 0.08, z), P(x + w - 0.05, WY + 0.08, z), P(x + w - 0.08, WY - 0.06, z - 0.02), P(x + 0.08, WY - 0.06, z - 0.02)]; raw(`<path d="${p2(fq)}" fill="#141610" stroke="${INK}" stroke-width="0.6"/>` + line([fq[3], fq[2]], Math.max(0.7, K(z) * 0.012), '#8ab070', 0.45)); }   // each slab's thickness standing out of the water, the afterglow on its wet foot
+      raw(cel(chip(q, 0.5), { Z: z, fill: tone('#4a4a3a', 0.2), tex: 'url(#mottle)', texOp: 0.45, band: Math.max(0.8, K(z) * 0.03), inkW: 0.6, heavy: 1 }) + `<path d="${p2(q)}" fill="#5a7a3a" opacity="${f1(0.1 + R() * 0.2)}"/>`); if (R() < 0.25) raw(BK.blisters(...P(x + w / 2, WY + 0.09, z + d / 2), K(z) * 0.2, 4, II.BILE, { size: Math.max(0.8, K(z) * 0.02) })); } }
   // the slabs' edges into the water: wet dark lips; ripples
   for (let k = 0; k < 8; k++) { const z = 4 + k * 1.2, c = P(cx(z) + half(z) + 0.3, WY, z); raw(BK.ripples(c[0], c[1], K(z) * 0.8, 2, '#4a5428', 0.4)); }
   raw(S.occBand((s, t) => [-14 + s, WY + 0.08, 3 + t], 26, 1.0, { op: 0.4 }));
 }
 
 // ======================================================================== MID: offerings heaped on the causeway behind the fighters
+// the B pass: the black water between the slabs takes the green afterglow and the lanterns in long broken streaks,
+// and the slabs themselves sit in it (wet dark rims), so the near ground reads as stones in water, not a floor
+for (let i = 0; i < 70; i++) { const X = -20 + R() * 40, Z = 4.5 + Math.pow(R(), 1.2) * 12, a = P(X, 0.005, Z), l = K(Z) * (0.4 + R() * 1.6); raw(line([[a[0], a[1]], [a[0] + l, a[1] + 0.5]], Math.max(0.7, K(Z) * 0.012), R() < 0.7 ? '#9ac87a' : '#e8b860', 0.25 + R() * 0.25)); }
+raw(PB.pool(0, 12, 14, 3, '#8ac070', 0.18));
 layer('mid');
 {
   const Z = 10.2;

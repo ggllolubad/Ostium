@@ -15,6 +15,7 @@ const OUT = process.argv[2] || path.join(__dirname, '..', 'out', 'scenes', 'batt
 const W = 1480, H = 480, ROOM = 'baths_boss';
 const S = require('./lik')({ W, H, HZ: 300, E: 1.2, FL: 652, CX: 740, seed: 2533, wob: { f: 0.15, s: 0.6 }, gritF: 2.0, minInk: 0.5, minHeavy: 0.9, gaps: [1.8, 2.2, 2.6, 3.2, 4], minHatchW: 0.45, minBand: 0.9, shadowTint: '#3a1e1c' });
 const { P, K, sc, pp, p2, f1, INK, raw, layer, cel, hatch3, mix, R, glow, stain, smooth, chip, tone, EM } = S;
+const PB = require('./polish_b')(S);   // the B pass: ground structure and light
 const BK = require('./battle_li')(S), G = require('./battle_kit_g1')(S, BK), { line } = G;
 const MURK = '#241414', LIGHT = '#fff4e0';
 const fog = (c, Z, k = 1) => mix(c, '#5a3e3a', Math.max(0, Math.min(0.45, (Z - 8) / 40)) * k);
@@ -104,14 +105,16 @@ raw(G.edges(MURK, { l: 280, r: 80, t: 90, steps: [0.18, 0.2, 0.22, 0.24] }));
   const TX = 4.0, TZ = 6.3;
   for (const [ang, len] of [[3.45, 5.5], [3.85, 4.2], [4.25, 3.4]]) { const pts = []; for (let j = 0; j <= 10; j++) { const u = j / 10, r = 1.0 + len * u; pts.push([TX - 0.8 + Math.cos(ang + Math.sin(u * 3) * 0.08) * r * 1.2, TZ + Math.sin(ang) * r * 0.75]); }
     const Lp = pts.map(([x, z]) => P(x, 0.001, z - 0.18)), Rp = pts.map(([x, z]) => P(x, 0.001, z + 0.18)); raw(`<path d="${p2([...Lp, ...Rp.reverse()])}" fill="#2a1a18" stroke="${INK}" stroke-width="0.8"/>`);
-    const W2 = pts.map(([x, z]) => P(x, 0.002, z)); raw(line(W2, 3, '#7a9a8a', 0.8) + line(W2.map(([x, y]) => [x - 1, y - 1]), 1, '#f0f8f0', 0.6));
+    const W2 = pts.map(([x, z]) => P(x, 0.002, z)); raw(line(W2, 3, '#4a3430', 0.8) + line(W2.map(([x, y]) => [x - 1, y - 1]), 1, '#f8e4dc', 0.45));   // the hot water in the channel: dark, a pale glint (no cyan)
     const [ex, ez] = pts[10], g = P(ex, 0.002, ez), gk = K(ez); raw(`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="${f1(gk * 0.4)}" ry="${f1(gk * 0.12)}" fill="#120a08" stroke="${INK}" stroke-width="1"/>`); for (let j = -2; j <= 2; j++) raw(line([[g[0] + j * gk * 0.14, g[1] - gk * 0.1], [g[0] + j * gk * 0.15, g[1] + gk * 0.1]], 1.2, T.BRONZE, 1));
     raw(G.softSteam(W2[3][0], W2[3][1], 40, 14, { n: 4, op: 0.14 })); }
-  for (let j = 0; j < 8; j++) { const x0 = 2.0 + R() * 4.5, z0 = TZ + 0.2, pts = []; let x = x0, z = z0; for (let k = 0; k < 6; k++) { pts.push(P(x, 0.002, z)); x -= 0.3 + R() * 0.5; z -= 0.15 + R() * 0.25; } raw(line(pts, Math.max(1.5, K(5) * 0.05 * (0.5 + R())), '#8aa89a', 0.55) + line(pts.map(([a, b]) => [a - 1, b - 1]), 0.8, '#f4fff8', 0.5)); }
+  for (let j = 0; j < 8; j++) { const x0 = 2.0 + R() * 4.5, z0 = TZ + 0.2, pts = []; let x = x0, z = z0; for (let k = 0; k < 6; k++) { pts.push(P(x, 0.002, z)); x -= 0.3 + R() * 0.5; z -= 0.15 + R() * 0.25; } raw(line(pts, Math.max(1.5, K(5) * 0.05 * (0.5 + R())), '#5a403a', 0.45) + line(pts.map(([a, b]) => [a - 1, b - 1]), 0.8, '#fbe8e0', 0.45)); }
   raw(S.occBand((s2, t) => [-16 + s2, 0, 3.1 + t], 40, 1.0, { op: 0.35 }));
   darkVeil([[260, 0.12], [460, 0.16], [700, 0.18]]);
 }
 
+// the B pass: the oculus light lying on the floor round the pool, warm, against the cooler rings of marble beyond
+raw(PB.pool(4.2, 7.6, 5, 2.4, '#fff0dc', 0.35) + PB.pool(4.2, 7.6, 2.4, 1.2, '#ffffff', 0.25));
 // ======================================================================== MID: low things on the floor behind the fighters
 layer('mid');
 {

@@ -110,7 +110,9 @@ const OPN = OPS.map(([a, b, ys, rise]) => G.arch(a, b, ys, 'round', { rise, n: 8
 // ---- the dark: stepped veils of murk, each cut back round the beam in a ragged disc (darkness with one beam)
 const darkVeil = (ops) => { const c = P(BX + 0.1, 1.3, BZ); for (const [r, op] of ops) { const hole = []; for (let k = 0; k < 22; k++) { const a = k / 22 * 6.283, m = 0.85 + R() * 0.25; hole.push([c[0] + Math.cos(a) * r * m * 1.25, c[1] + Math.sin(a) * r * m * 0.8]); }
   raw(`<path fill-rule="evenodd" d="M-20 -20 H${W + 20} V${H + 20} H-20 Z ${smooth(hole, true, 0.6)}" fill="${MURK}" opacity="${op}"/>`); } };
-darkVeil([[150, 0.22], [260, 0.24], [380, 0.24], [520, 0.22], [700, 0.2]]);
+darkVeil([[170, 0.14], [280, 0.17], [400, 0.18], [540, 0.18], [720, 0.18]]);
+// the beam's light thrown back off the wet bones of the middle bay: the bone wall near it reads, pale and cold
+raw(glow(...P(BX + 0.2, 1.3, ZB - 0.2), 260, 110, BEAM, 0.18));
 raw(BK.quiet(MURK, 300, 400, { steps: [0.08, 0.1, 0.12, 0.14], hop: 0.12 }));
 raw(G.edges(MURK, { l: 260, r: 300, t: 60, steps: [0.18, 0.2, 0.22, 0.26] }));
 // ---- the floor: worn flags under a skin of tide water; silt wrack and loose bones along the tide's reach; the beam's pool
@@ -123,7 +125,7 @@ raw(G.edges(MURK, { l: 260, r: 300, t: 60, steps: [0.18, 0.2, 0.22, 0.26] }));
   const wr = []; for (let X = -12; X <= 12; X += 0.5) wr.push(P(X, 0.006, 8.9 + Math.sin(X * 0.7) * 0.3 + R() * 0.15)); raw(line(wr, 3, '#3a3a2e', 0.7) + line(wr, 1, '#6a6650', 0.5));
   for (let k = 0; k < 40; k++) { const X = -12 + R() * 24, Z = 6.4 + R() * 3, [x, y] = P(X, 0.01, Z), l = K(Z) * (0.12 + R() * 0.2), a = R() * 3.14, col = shade(BONE, X, 0, Z); raw(`<path d="M${f1(x - Math.cos(a) * l / 2)} ${f1(y - Math.sin(a) * l * 0.15)} L${f1(x + Math.cos(a) * l / 2)} ${f1(y + Math.sin(a) * l * 0.15)}" stroke="${INK}" stroke-width="${f1(Math.max(1.4, K(Z) * 0.035))}" stroke-linecap="round"/><path d="M${f1(x - Math.cos(a) * l / 2)} ${f1(y - Math.sin(a) * l * 0.15)} L${f1(x + Math.cos(a) * l / 2)} ${f1(y + Math.sin(a) * l * 0.15)}" stroke="${col}" stroke-width="${f1(Math.max(0.7, K(Z) * 0.02))}" stroke-linecap="round"/>`); }
   raw(S.occBand((s, t) => [-12 + s, 0, ZA - t], 24, 1.2, { op: 0.4, cross: true }));
-  darkVeil([[140, 0.2], [240, 0.22], [360, 0.22], [520, 0.2]]);
+  darkVeil([[160, 0.14], [260, 0.16], [380, 0.17], [540, 0.17]]);
 }
 
 // ======================================================================== MID: low things behind the fighters

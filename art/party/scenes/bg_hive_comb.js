@@ -135,6 +135,11 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 // the beam: the breach's daylight slanting down to the right onto the floor comb
 { const a0 = P(...wallAt(BREACH.s0 + 0.6, BREACH.t1 - 0.4)), a1 = P(...wallAt(BREACH.s1 - 0.3, BREACH.t1 - 0.8)), b0 = P(-1.6, 0, 9.5), b1 = P(1.4, 0, 8.2);
   raw(shaft(a0, a1, b0, b1, '#e8e6ee', { n: 4, op: 0.06, motes: 60, mote: '#f4f2f8', moteOp: 0.55 })); }
+// ---- the breach's cold light thrown into the spire: a broad pale shaft from the tear down across the comb to the floor,
+// the comb walls either side of it lit where it passes, the rest sinking to brown dark
+{ const c = P(...wallAt((BREACH.s0 + BREACH.s1) / 2, 4)), f = P(-0.2, 0, 9);
+  for (const [w0, w1, op] of [[70, 200, 0.06], [50, 150, 0.07], [28, 90, 0.09]]) raw(`<path d="M${f1(c[0] - w0)} ${f1(c[1] - 40)} L${f1(c[0] + w0)} ${f1(c[1] - 40)} L${f1(f[0] + w1)} ${f1(f[1])} L${f1(f[0] - w1)} ${f1(f[1])} Z" fill="#e8e6f0" opacity="${op}"/>`);
+  raw(S.glow(c[0], c[1], 380, 220, '#c8c4d8', 0.28) + S.glow(f[0], f[1], 260, 40, '#e8e6f0', 0.3)); }
 // ---- the floor: the oldest comb, its cells capped and trodden flat; a pool of the beam's light on it; spills
 {
   raw(`<path d="${pp([[-30, 0, 3.5], [30, 0, 3.5], [30, 0, 22], [-30, 0, 22]])}" fill="${dk(PAPERD, 10, 0.4)}"/>`);
