@@ -21,6 +21,8 @@ var preview: Dictionary = {}
 var active_hero := -1
 var targeting: Dictionary = {}
 var valid_targets: Array = []
+var offering: Dictionary = {}   # an Offer card with its target chosen, waiting for its price: cards from the hand, or its vigour
+var offer_picked: Array = []    # hand indices given up so far
 var resolving := false
 var encounter_idx := 0
 var gauntlet := false
@@ -1274,9 +1276,13 @@ func _rebuild_timeline() -> void:
 		var main_fx := _main_effect(i)
 		if main_fx != "":
 			sub = main_fx if sub == "self" else sub + " · " + main_fx.split(" ", true, 1)[-1]
+		if not a.get("offer", []).is_empty():
+			sub = "gives up " + _card_names(a.offer)   # the chip is narrow: what burns for it matters most
 		var slot := UiSlot.new()
 		var nm: String = c.name + ((" (X=%d)" % a.x) if c.cost < 0 else "")
 		slot.setup(self, i, true, nm, sub, _roman(i + 1), Color(h.get("color", "ecdfc2")), UiStyle.INK, why, pw, "res://assets/art/cards/%s.jpg" % c.art)
+		if not a.get("offer", []).is_empty():
+			slot.tooltip_text = "Gives up %s, exhausted unplayed, in place of its vigour.\n" % _card_names(a.offer) + slot.tooltip_text
 		# Prime (2026-12-11): a card that will take Prime says so on its chip
 		var pr: Array = preview.get("primes", [])
 		if why == "" and oi >= 0 and oi < pr.size() and int(pr[oi]) > 0 and Combat.takes_prime(c):
@@ -1397,9 +1403,7 @@ func _rebuild_hand() -> void:
 		var hh: Dictionary = s.heroes[hi]
 		_hand_cx[hh.id] = x0 + colw * (n_h - 1 - hi + 0.5)
 		var left: int = hh.hand.size()
-		for a in plan:
-			if a.hero == hh.id and a.source == "hand":
-				left -= 1
+		left -= _hand_taken(hh.id).size()
 		_hand_n[hh.id] = max(0, left)
 	_layout_hands()
 	for hi in n_h:
@@ -1410,7 +1414,22 @@ func _rebuild_hand() -> void:
 		_headshot(h, hi, Vector2(cx - 112, ROW_Y))
 		# kit skill and Swap beside the head
 		var ky := ROW_Y
-		for kid in h.kit + ["swap"]:
+		var kits: Array = h.kit + ["swap"]
+		if not offering.is_empty() and h.id == int(offering.hero):
+			# an Offer card is waiting for its price: where this hero's kit sits, the button that pays its vigour instead
+			kits = []
+			var pb := Button.new()
+			pb.text = "Pay %d vigour" % int(offering.cost)
+			pb.position = Vector2(cx + 40, ky)
+			pb.size = Vector2(min(colw / 2 - 44, 124), 60)
+			pb.add_theme_font_size_override("font_size", 15)
+			pb.focus_mode = Control.FOCUS_NONE
+			pb.disabled = int(offering.cost) > energy_left()
+			pb.tooltip_text = "Pay for %s with vigour and keep your cards." % Data.CARDS[offering.card].name
+			pb.pressed.connect(_offer_pay)
+			pb.set_meta("offer_pay", true)
+			hand_layer.add_child(pb)
+		for kid in kits:
 			var c: Dictionary = Data.CARDS[kid]
 			var b := Button.new()
 			b.text = "%s · %d" % [c.name, c.cost]
@@ -1434,12 +1453,9 @@ func _rebuild_hand() -> void:
 			ky += 32
 		# the fan: cards still in hand (queued ones have gone up to the Ordo)
 		var idxs := []
+		var taken := _hand_taken(h.id)   # played, or given up to an Offer card: both have left the hand
 		for i in h.hand.size():
-			var q := -1
-			for j in plan.size():
-				if plan[j].hero == h.id and plan[j].source == "hand" and plan[j].hand_index == i:
-					q = j
-			if q < 0:
+			if not taken.has(i):
 				idxs.append(i)
 		# cards that were not in this hero's hand last time are dealt in, face down then turned over
 		var fresh_idx := {}
@@ -1472,7 +1488,17 @@ func _rebuild_hand() -> void:
 			var cost: int = Combat.cost_of(ps, Combat.find(ps, h.id), h.hand[i]) if c.cost >= 0 else 1
 			if c.cost >= 0:
 				cv.set_cost(cost)
-			cv.set_state(-1, cost <= energy_left() and c.target != "none" and h.st.freeze == 0)
+			cv.set_state(-1, (cost <= energy_left() or _can_offer_now(h.id, h.hand[i])) and c.target != "none" and h.st.freeze == 0)
+			if not offering.is_empty():
+				# an Offer card is waiting for its price: this hero's other cards can be given, and it can be paid for instead
+				if h.id != int(offering.hero):
+					cv.set_state(-1, false)
+				elif i == int(offering.hand_index):
+					cv.set_state(-1, int(offering.cost) <= energy_left())
+				else:
+					cv.set_state(-1, true)
+					if offer_picked.has(i):
+						cv.singe()   # chosen for the fire
 			if not owns_hero(h.id):
 				# a partner's hand: shown so you can plan together (it opens like your own), greyed and not yours to click
 				cv.modulate = Color(0.62, 0.6, 0.57, 0.92)
@@ -2026,6 +2052,9 @@ func _show_ordo_full(animate := true) -> void:
 		var who := String(h.get("name", "?"))
 		if not t.is_empty() and t.id != h.get("id", -2):
 			who += " → " + String(t.name)
+		if not a.get("offer", []).is_empty():
+			who += "\ngives up " + _card_names(a.offer)   # a second line on the tag
+			tag.position.y -= 19
 		var tl := UiStyle.label("%s · %s" % [_roman(i + 1), who], 14, UiStyle.font_sc, UiStyle.RED_D if why != "" else UiStyle.INK)
 		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		tl.clip_text = true
@@ -2198,8 +2227,95 @@ func _draw_energy() -> void:
 	energy_view.draw_string(UiStyle.font_sc, c + Vector2(-60, 76), "vigour", HORIZONTAL_ALIGNMENT_CENTER, 120, 17, UiStyle.CREAM)
 
 # ================================================================== planning input
+## Hand indices of this hero's cards that the Ordo has taken: played, or given up to an Offer card.
+func _hand_taken(hid: int) -> Dictionary:
+	var out := {}
+	for a in plan:
+		if a.hero == hid and a.source == "hand":
+			out[int(a.hand_index)] = true
+			for oi in a.get("offer_idx", []):
+				out[int(oi)] = true
+	return out
+
+## True when this hero could pay for this Offer card with cards from the hand now (enough other cards, the floor of 6).
+func _can_offer_now(hid: int, cid: String) -> bool:
+	if int(Data.CARDS[cid].get("offer", 0)) <= 0 or resolving:
+		return false
+	var st: Dictionary = Combat.simulate(s, plan, false).state
+	var h := Combat.find(s, hid)
+	return Combat.can_offer(st, Combat.find(st, hid), cid, h.hand.size() - _hand_taken(hid).size())
+
+## An Offer card's target is chosen: its price is next. With cards to give, the hero's other cards light up to be
+## given and the card itself (or the button by the hand) pays its vigour instead; with none, it is paid for.
+func _settle(a: Dictionary) -> void:
+	if a.get("source", "") == "hand" and _can_offer_now(int(a.hero), String(a.card)):
+		offering = a
+		offer_picked = []
+		hand_open = int(a.hero)
+		refresh_all()
+		_offer_hint()
+		return
+	if int(a.get("cost", 0)) > energy_left():
+		_hint("Not enough vigour.")
+		return
+	_queue(a)
+
+func _offer_hint() -> void:
+	var c: Dictionary = Data.CARDS[offering.card]
+	var n: int = int(c.offer) - offer_picked.size()
+	var t := "Offer: give up %d of %s's other cards for %s, or click %s again to pay %d vigour · right-click or Esc to cancel." % [
+		n, Combat.find(s, offering.hero).name, c.name, c.name, int(offering.cost)]
+	_hint(t, "")
+	hint_l.text = t
+
+func _offer_click(hid: int, idx: int) -> void:
+	var a: Dictionary = offering
+	var c: Dictionary = Data.CARDS[a.card]
+	if hid != int(a.hero) or idx < 0:
+		_hint("Only %s's own cards can be given up for %s." % [Combat.find(s, a.hero).name, c.name])
+		return
+	if idx == int(a.hand_index):
+		_offer_pay()
+		return
+	if _hand_taken(hid).has(idx):
+		return
+	if offer_picked.has(idx):
+		offer_picked.erase(idx)   # a second click takes it back out of the fire
+	else:
+		offer_picked.append(idx)
+		Sfx.play("card.pick")
+	if offer_picked.size() < int(c.offer):
+		refresh_all()
+		_offer_hint()
+		return
+	var h := Combat.find(s, hid)
+	var ids := []
+	for i in offer_picked:
+		ids.append(String(h.hand[int(i)]))
+	a.offer_idx = offer_picked.duplicate()
+	a.offer = ids
+	a.cost = 0   # the cards are the price
+	a.thrift = false
+	offering = {}
+	offer_picked = []
+	_queue(a)
+
+func _offer_pay() -> void:
+	if offering.is_empty():
+		return
+	var a: Dictionary = offering
+	if int(a.cost) > energy_left():
+		_hint("Not enough vigour to pay for %s: give up a card instead." % Data.CARDS[a.card].name)
+		return
+	offering = {}
+	offer_picked = []
+	_queue(a)
+
 func on_card_clicked(hid: int, idx: int) -> void:
 	if resolving or not owns_hero(hid):
+		return
+	if not offering.is_empty():
+		_offer_click(hid, idx)
 		return
 	if idx <= -100:
 		# a flask card from the belt (its hand_index is -100 less its place on the belt): the front hero uses it
@@ -2229,7 +2345,7 @@ func on_card_clicked(hid: int, idx: int) -> void:
 		if x < 1:
 			_hint("Not enough vigour.")
 			return
-	if cost > energy_left():
+	if cost > energy_left() and not _can_offer_now(hid, cid):   # an Offer card can be paid for with cards instead
 		_hint("Not enough vigour.")
 		return
 	Tutor.event("card_clicked")
@@ -2318,7 +2434,7 @@ func _begin_action(a: Dictionary) -> void:
 		if why != "":
 			_hint("%s cannot be played: %s." % [c.name, why])
 			return
-		_queue(a)
+		_settle(a)
 		return
 	var st: Dictionary = Combat.simulate(s, plan, false).state
 	valid_targets = []
@@ -2350,7 +2466,7 @@ func on_unit_clicked(id: int) -> void:
 			a.target = id
 			targeting = {}
 			valid_targets = []
-			_queue(a)
+			_settle(a)
 		else:
 			_hint("Not a legal target.")
 		return
@@ -2363,11 +2479,19 @@ func on_unit_hover(_id: int, _on: bool) -> void:
 
 func cancel_targeting() -> void:
 	_close_course_pick()   # Esc, right-click and playing the Ordo close the course picker too
-	if targeting.is_empty():
+	if targeting.is_empty() and offering.is_empty():
 		return
 	targeting = {}
 	valid_targets = []
+	offering = {}
+	offer_picked = []
 	refresh_all()
+
+func _card_names(ids: Array) -> String:
+	var names := []
+	for id in ids:
+		names.append(String(Data.CARDS[id].name))
+	return " and ".join(names)
 
 func _queue(a: Dictionary) -> void:
 	if coop_on() and not coop.applying:
@@ -2413,7 +2537,7 @@ func _recost() -> bool:
 	for i in plan.size():
 		var a: Dictionary = plan[i]
 		var c: Dictionary = Data.CARDS[a.card]
-		if a.source == "hand" and c.cost >= 0:
+		if a.source == "hand" and c.cost >= 0 and a.get("offer_idx", []).is_empty():   # an Offered card stays paid for in cards
 			var st: Dictionary = Combat.simulate(s, plan.slice(0, i), false).state
 			a.cost = Combat.cost_of(st, Combat.find(st, a.hero), a.card)
 			a.thrift = Combat.thrift_used(st, Combat.find(st, a.hero), a.card)
