@@ -44616,5 +44616,1119 @@
 "n": 2
 }
 ]
+},
+"overreach": {
+"name": "Overreach",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: become Vulnerable this round, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "overreach",
+"flavour": "She went past the line, and the line remembers.",
+"note": "Own art: the Duelist at the end of a lunge gone too far, front knee past the toe, rapier arm locked out and her flank turned open.",
+"on_draw": [
+{
+"t": "status",
+"n": 1,
+"s": "vulnerable"
+}
+]
+},
+"bad_batch": {
+"name": "Bad Batch",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: gain 2 Toxin, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "bad_batch",
+"flavour": "It was meant for them. Most of it was.",
+"note": "Own art: a cracked flask in the Alchemist's gloved hand, green fume curling out of the crack and up his own sleeve.",
+"on_draw": [
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable"
+}
+]
+},
+"blotted_page": {
+"name": "Blotted Page",
+"cost": 0,
+"rarity": "T",
+"target": "none",
+"fx": [],
+"text": "Unplayable. It takes a place in your hand. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Unplayable"
+],
+"art": "blotted_page",
+"flavour": "Whatever it said, it says nothing now.",
+"note": "Own art: a page of close working ruined by one spreading blot, held in the Elementalist's stained fingers."
+},
+"lost_hour": {
+"name": "Lost Hour",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: the company loses 1 vigour this round, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "lost_hour",
+"flavour": "It was spent before it came.",
+"note": "Own art: the great hourglass standing with its upper bulb empty and the sand already run, the Oracle's hand resting on the frame.",
+"on_draw": [
+{
+"t": "lose_vigour",
+"n": 1
+}
+]
+},
+"cracked_seal": {
+"name": "Cracked Seal",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: discard a random card from this hand, then draw a replacement for this card. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "cracked_seal",
+"flavour": "Something she was holding is on the floor.",
+"note": "Own art: one inked band on the Vessel's forearm split across, its colour running down to the wrist and dripping from her fingers.",
+"on_draw": [
+{
+"t": "discard_random"
+}
+]
+},
+"du_all_in": {
+"name": "All In",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 10
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 10. Shuffle an Overreach into your draw pile.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_all_in",
+"up": {
+"text": "Deal 13. Shuffle an Overreach into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 13
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Everything behind the point. Nothing behind her.",
+"note": "The Duelist at full lunge through a foe's guard, rear foot off the ground, her own side wide open.",
+"arch": "core"
+},
+"du_reckless_lunge": {
+"name": "Reckless Lunge",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "momentum"
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 6. Gain 2 Momentum. Shuffle an Overreach into your draw pile.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_reckless_lunge",
+"up": {
+"text": "Deal 8. Gain 2 Momentum. Shuffle an Overreach into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 8
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "momentum"
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Fast is a kind of cover. For a while.",
+"note": "The Duelist mid-stride past a foe, the rapier already through it, her cloak and balance trailing behind.",
+"arch": "core"
+},
+"du_find_your_feet": {
+"name": "Find Your Feet",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "overreach"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 4
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+],
+"text": "Take every Overreach out of your deck for this fight. Gain 4 Block for each. Gain 1 Momentum.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "du_find_your_feet",
+"up": {
+"text": "Take every Overreach out of your deck for this fight. Gain 6 Block for each. Gain 1 Momentum.",
+"fx": [
+{
+"t": "purge",
+"card": "overreach"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 6
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+]
+},
+"flavour": "Back foot down. Now she can be hit properly.",
+"note": "The Duelist draws her rear foot back under her and settles into the side-on stance, blade returning to line.",
+"arch": "core"
+},
+"al_untested_dose": {
+"name": "Untested Dose",
+"cost": 1,
+"rarity": "U",
+"target": "ally",
+"fx": [
+{
+"t": "heal",
+"n": 8
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "A hero heals 8. Shuffle a Bad Batch into your draw pile.",
+"cls": "alchemist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "al_untested_dose",
+"up": {
+"text": "A hero heals 11. Shuffle a Bad Batch into your draw pile.",
+"fx": [
+{
+"t": "heal",
+"n": 11
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It works. He will find out on whom.",
+"note": "The Alchemist tips an unlabelled vial into a wounded hero's mouth while a second, clouded vial waits in his belt.",
+"arch": "core"
+},
+"al_rough_cut": {
+"name": "Rough Cut",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "apply",
+"n": 5,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 3,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Apply 5 Toxin and 3 Fire. Shuffle a Bad Batch into your draw pile.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"art": "al_rough_cut",
+"up": {
+"text": "Apply 6 Toxin and 4 Fire. Shuffle a Bad Batch into your draw pile.",
+"fx": [
+{
+"t": "apply",
+"n": 6,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 4,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "No time to let it settle.",
+"note": "The Alchemist hurls a still-bubbling retort at a foe; green froth and flame burst over it and splash back toward his glove.",
+"arch": "core"
+},
+"al_pour_it_out": {
+"name": "Pour It Out",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "purge",
+"card": "bad_batch"
+},
+{
+"t": "apply",
+"n": 0,
+"per": "consumed",
+"k": 3,
+"e": "toxin",
+"attr": "stable"
+}
+],
+"text": "Take every Bad Batch out of your deck for this fight. Apply 3 Toxin to the target for each.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"art": "al_pour_it_out",
+"up": {
+"text": "Take every Bad Batch out of your deck for this fight. Apply 5 Toxin to the target for each.",
+"fx": [
+{
+"t": "purge",
+"card": "bad_batch"
+},
+{
+"t": "apply",
+"n": 0,
+"per": "consumed",
+"k": 5,
+"e": "toxin",
+"attr": "stable"
+}
+]
+},
+"flavour": "Waste not.",
+"note": "The Alchemist upends two cracked flasks over a foe's head, the spoiled green running down its hood.",
+"arch": "core"
+},
+"el_scrawl": {
+"name": "Scrawl",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 3. Apply 3 Volatile of your attuned course. Shuffle a Blotted Page into your draw pile.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_scrawl",
+"up": {
+"text": "Deal 5. Apply 3 Volatile of your attuned course. Shuffle a Blotted Page into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Legible is for people with time.",
+"note": "The Elementalist slashes a hurried sigil across a foe with a loaded brush, ink spattering the open notebook in the other hand.",
+"arch": "core"
+},
+"el_crib_notes": {
+"name": "Crib Notes",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 6,
+"s": "focus"
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Gain 6 Focus and 3 Block. Shuffle a Blotted Page into your draw pile.",
+"cls": "elementalist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_crib_notes",
+"up": {
+"text": "Gain 8 Focus and 3 Block. Shuffle a Blotted Page into your draw pile.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 8,
+"s": "focus"
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Written small, on the cuff, in a hurry.",
+"note": "The Elementalist reads from notes inked down the inside of a rolled sleeve, the wet ink smearing as the sleeve turns.",
+"arch": "core"
+},
+"el_clean_copy": {
+"name": "Clean Copy",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "purge",
+"card": "blotted_page"
+},
+{
+"t": "apply_attuned",
+"n": 0,
+"per": "consumed",
+"k": 2,
+"attr": "volatile"
+}
+],
+"text": "Take every Blotted Page out of your deck for this fight. Apply 2 Volatile of your attuned course to the target for each.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_clean_copy",
+"up": {
+"text": "Take every Blotted Page out of your deck for this fight. Apply 3 Volatile of your attuned course to the target for each.",
+"fx": [
+{
+"t": "purge",
+"card": "blotted_page"
+},
+{
+"t": "apply_attuned",
+"n": 0,
+"per": "consumed",
+"k": 3,
+"attr": "volatile"
+}
+]
+},
+"flavour": "The ink was good. Only the page was spoiled.",
+"note": "The Elementalist wrings a ruined page over a foe; the blot runs off the paper as clean colour and lands on its hide.",
+"arch": "core"
+},
+"or_candle_both_ends": {
+"name": "Candle at Both Ends",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "energy",
+"n": 2
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Next round, +2 vigour. Shuffle a Lost Hour into your draw pile.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_candle_both_ends",
+"up": {
+"text": "Next round, +2 vigour. Gain 1 Omen. Shuffle a Lost Hour into your draw pile.",
+"fx": [
+{
+"t": "energy",
+"n": 2
+},
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Twice the light. Half the night.",
+"note": "The Oracle holds a candle sideways, lit at both ends, wax running onto the hourglass beneath it.",
+"arch": "core"
+},
+"or_hasty_reckoning": {
+"name": "Hasty Reckoning",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Delay the target. Deal 5. Shuffle a Lost Hour into your draw pile.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_hasty_reckoning",
+"up": {
+"text": "Delay the target. Deal 8. Shuffle a Lost Hour into your draw pile.",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "dmg",
+"n": 8
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "She did not count it. She only stopped it.",
+"note": "The Oracle slaps the great hourglass onto its side to stop a foe mid-swing, sand spilling from a cracked bulb.",
+"arch": "core"
+},
+"or_make_up_the_hours": {
+"name": "Make Up the Hours",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "lost_hour"
+},
+{
+"t": "omen",
+"n": 0,
+"per": "consumed",
+"k": 1
+},
+{
+"t": "ward",
+"n": 0,
+"per": "consumed",
+"k": 2
+}
+],
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 2 Ward for each.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_make_up_the_hours",
+"up": {
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 3 Ward for each.",
+"fx": [
+{
+"t": "purge",
+"card": "lost_hour"
+},
+{
+"t": "omen",
+"n": 0,
+"per": "consumed",
+"k": 1
+},
+{
+"t": "ward",
+"n": 0,
+"per": "consumed",
+"k": 3
+}
+]
+},
+"flavour": "Counted back, grain by grain.",
+"note": "The Oracle sweeps spilled sand from the floor back into the hourglass's open bulb with the edge of her hand.",
+"arch": "core"
+},
+"ve_overfill": {
+"name": "Overfill",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "hold_choice",
+"n": 5
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Hold 5 stacks of a course you choose. Gain 3 Block. Shuffle a Cracked Seal into your draw pile.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_overfill",
+"up": {
+"text": "Hold 5 stacks of a course you choose. Gain 6 Block. Shuffle a Cracked Seal into your draw pile.",
+"fx": [
+{
+"t": "hold_choice",
+"n": 5
+},
+{
+"t": "block",
+"n": 6
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "More than the band was drawn to carry.",
+"note": "The Vessel grips her own wrist as one band blazes far brighter than the rest, a hairline split opening along it.",
+"arch": "core"
+},
+"ve_tip_the_bowl": {
+"name": "Tip the Bowl",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+},
+{
+"t": "give",
+"n": 4,
+"e": "largest",
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 4. Give up to 4 Volatile stacks of your largest held course to the target. Shuffle a Cracked Seal into your draw pile.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"hit": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "ve_tip_the_bowl",
+"up": {
+"text": "Deal 6. Give up to 4 Volatile stacks of your largest held course to the target. Shuffle a Cracked Seal into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "give",
+"n": 4,
+"e": "largest",
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "All of it, at once, and never mind the rim.",
+"note": "The Vessel flings her whole arm forward and a sheet of one colour leaves the bands and breaks over a foe.",
+"arch": "core"
+},
+"ve_mend_the_seals": {
+"name": "Mend the Seals",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "cracked_seal"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 5
+}
+],
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 5 Block for each.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_mend_the_seals",
+"up": {
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 7 Block for each.",
+"fx": [
+{
+"t": "purge",
+"card": "cracked_seal"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 7
+}
+]
+},
+"flavour": "Wax, thread, and a steady breath.",
+"note": "The Vessel draws a waxed thread through a split band on her forearm, the two edges of ink closing behind the needle.",
+"arch": "core"
+},
+"borrowed_malice": {
+"name": "Borrowed Malice",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 5,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 2,
+"s": "doom"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Apply 5 Hex and 2 Doom. Shuffle a Blood Debt into your draw pile.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "borrowed_malice",
+"up": {
+"text": "Apply 6 Hex and 3 Doom. Shuffle a Blood Debt into your draw pile.",
+"fx": [
+{
+"t": "status",
+"n": 6,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 3,
+"s": "doom"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Not hers. Hers to repay.",
+"note": "The Hexweaver presses a foe's brow with a hand stained a colour that is not its own, the stain creeping up the wrist as the sign takes.",
+"arch": "core"
+},
+"pawned_charm": {
+"name": "Pawned Charm",
+"cost": 1,
+"rarity": "U",
+"target": "ally",
+"fx": [
+{
+"t": "ward",
+"n": 5
+},
+{
+"t": "stress",
+"n": -3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "A hero gains 5 Ward and sheds 3 stress. Shuffle a Blood Debt into your draw pile.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "pawned_charm",
+"up": {
+"text": "A hero gains 7 Ward and sheds 3 stress. Shuffle a Blood Debt into your draw pile.",
+"fx": [
+{
+"t": "ward",
+"n": 7
+},
+{
+"t": "stress",
+"n": -3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It will be wanted back, with something added.",
+"note": "The Hexweaver ties a small bone charm round a hero's neck; a notched tally stick hangs from the Hexweaver's own belt.",
+"arch": "core"
 }
 }

@@ -244,5 +244,116 @@ func _init() -> void:
 	run(s, acts(s, [[2, "el_soot", s.enemies[2]]]))
 	ok(int(s.enemies[2].elements[el_name]) - before >= 4, "Soot with 6 exhausted applies 4 of the attuned course (%d)" % (int(s.enemies[2].elements[el_name]) - before))
 
+	# ---------------- self-made curses in every calling (Cole, 2026-12-11): five tokens, each with its own price
+	var curses := {"overreach": ["du_all_in", "du_reckless_lunge", "du_find_your_feet"], "bad_batch": ["al_untested_dose", "al_rough_cut", "al_pour_it_out"],
+		"blotted_page": ["el_scrawl", "el_crib_notes", "el_clean_copy"], "lost_hour": ["or_candle_both_ends", "or_hasty_reckoning", "or_make_up_the_hours"],
+		"cracked_seal": ["ve_overfill", "ve_tip_the_bowl", "ve_mend_the_seals"]}
+	var bad := []
+	for t in curses:
+		if not Data.CARDS.has(t) or not Data.CARDS[t].get("kw", []).has("Unplayable"):
+			bad.append(t)
+		for i in 3:
+			var cc: Dictionary = Data.CARDS.get(curses[t][i], {})
+			var want_fx: String = "purge" if i == 2 else "add"
+			if cc.is_empty() or not cc.get("fx", []).any(func(f): return String(f.t) == want_fx and String(f.card) == t):
+				bad.append(curses[t][i])
+	for id in ["borrowed_malice", "pawned_charm"]:
+		if not Data.CARDS.get(id, {}).get("fx", []).any(func(f): return String(f.t) == "add" and String(f.card) == "blood_debt_token"):
+			bad.append(id)
+	ok(bad.is_empty(), "five tokens; in each of five callings two cards take the token and one takes them out; two open Hexweaver cards take a Blood Debt (%s)" % str(bad))
+
+	# the Duelist: Overreach
+	s = fresh(["bulwark", "duelist", "hexweaver"])
+	d = s.heroes[1]
+	e = s.enemies[0]
+	hp0 = int(e.hp)
+	run(s, acts(s, [[1, "du_all_in"], [1, "du_reckless_lunge"]]))
+	ok(hp0 - int(e.hp) == 16 and d.draw.count("overreach") == 2, "All In deals 10, Reckless Lunge 6, and two Overreaches are in her draw pile")
+	d.draw = [FILL, "overreach"]
+	d.hand = []
+	d.st.vulnerable = 0
+	Combat._draw(s, d, 1)
+	ok(int(d.st.vulnerable) > 0 and d.hand == [FILL] and d.discard.has("overreach"), "an Overreach drawn makes her Vulnerable and is replaced")
+	# Unbind reaches it from another hero's deck, and the foe takes its price
+	d.draw = ["overreach"]
+	d.discard = []
+	e.st.vulnerable = 0
+	run(s, acts(s, [[2, "bind_the_fear"]]))
+	ok(d.exhaust.has("overreach") and not d.draw.has("overreach") and int(e.st.vulnerable) > 0, "the Hexweaver's Unbind takes an Overreach out of the Duelist's deck and the foe becomes Vulnerable")
+	d.draw = ["overreach", FILL, "overreach"]
+	d.block = 0
+	run(s, acts(s, [[1, "du_find_your_feet"]]))
+	ok(int(d.block) == 8 and not d.draw.has("overreach"), "Find Your Feet takes two out for 8 Block (%d)" % int(d.block))
+
+	# the Alchemist and the Vessel
+	s = fresh(["bulwark", "vessel", "alchemist"])
+	v = s.heroes[1]
+	al = s.heroes[2]
+	e = s.enemies[0]
+	run(s, acts(s, [[2, "al_rough_cut"], [2, "al_untested_dose", s.heroes[0]]]))
+	ok(int(e.elements.toxin) == 5 and int(e.elements.fire) == 3 and al.draw.count("bad_batch") == 2, "Rough Cut applies 5 Toxin and 3 Fire; two Bad Batches are in his draw pile")
+	al.draw = [FILL, "bad_batch"]
+	al.hand = []
+	var tox: int = int(al.elements.toxin)
+	Combat._draw(s, al, 1)
+	ok(int(al.elements.toxin) - tox == 2 and al.hand == [FILL], "a Bad Batch drawn puts 2 Toxin on him and is replaced")
+	al.draw = ["bad_batch", "bad_batch"]
+	al.discard = []
+	var et: int = int(e.elements.toxin)
+	run(s, acts(s, [[2, "al_pour_it_out"]]))
+	ok(int(e.elements.toxin) - et == 6, "Pour It Out: 3 Toxin for each of two (%d)" % (int(e.elements.toxin) - et))
+	for el in Data.ELEMENTS:
+		v.held[el] = 0
+	run(s, acts(s, [[1, "ve_overfill", null, {"course": Data.ELEMENTS.find("frost")}]]))
+	ok(int(v.held.frost) == 5 and v.draw.count("cracked_seal") == 1, "Overfill holds 5 Frost and leaves a Cracked Seal")
+	v.draw = [FILL, "cracked_seal"]
+	v.hand = [FILL, FILL]
+	v.discard = []
+	Combat._draw(s, v, 1)
+	ok(v.hand.size() == 2 and v.discard.has("cracked_seal") and v.discard.count(FILL) == 1, "a Cracked Seal drawn discards a card from her hand and is replaced")
+	v.draw = ["cracked_seal"]
+	v.discard = ["cracked_seal"]
+	v.block = 0
+	run(s, acts(s, [[1, "ve_mend_the_seals"]]))
+	ok(int(v.block) == 10, "Mend the Seals: 5 Block for each of two (%d)" % int(v.block))
+
+	# the Oracle and the Elementalist
+	s = fresh(["bulwark", "oracle", "elementalist"])
+	orc = s.heroes[1]
+	elm = s.heroes[2]
+	e = s.enemies[0]
+	be = int(s.bonus_energy)
+	run(s, acts(s, [[1, "or_candle_both_ends"], [1, "or_hasty_reckoning"]]))
+	ok(int(s.bonus_energy) - be == 2 and orc.draw.count("lost_hour") == 2 and int(Combat.q(s, e, e, "delayed", {})) == 1, "Candle at Both Ends: 2 vigour next round; Hasty Reckoning Delays; two Lost Hours in her draw pile")
+	orc.draw = [FILL, "lost_hour"]
+	orc.hand = []
+	var en: int = int(s.energy)
+	Combat._draw(s, orc, 1)
+	ok(en - int(s.energy) == 1 and orc.hand == [FILL], "a Lost Hour drawn costs the company 1 vigour this round and is replaced")
+	orc.draw = ["lost_hour", "lost_hour"]
+	orc.discard = []
+	orc.ward = 0
+	var om: int = int(orc.get("omen", 0))
+	run(s, acts(s, [[1, "or_make_up_the_hours"]]))
+	ok(int(orc.ward) == 4 and int(orc.get("omen", 0)) - om == 2, "Make Up the Hours: 1 Omen and 2 Ward for each of two")
+	run(s, acts(s, [[2, "el_scrawl"], [2, "el_crib_notes"]]))
+	ok(elm.draw.count("blotted_page") == 2, "Scrawl and Crib Notes leave two Blotted Pages")
+	elm.draw = [FILL, "blotted_page"]
+	elm.hand = []
+	Combat._draw(s, elm, 2)
+	ok(elm.hand.has("blotted_page") and elm.hand.size() == 2, "a Blotted Page drawn sits in the hand and is not replaced")
+	ok(Combat.check_action(s, {"hero": elm.id, "card": "blotted_page", "source": "hand", "hand_index": elm.hand.find("blotted_page"), "target": -1, "x": 0, "cost": 0}) == "unplayable", "it cannot be played")
+	# it can pay for an Offer card
+	elm.draw = [FILL, FILL, FILL, FILL, FILL, FILL]
+	elm.hand = ["blotted_page"]
+	r = run(s, acts(s, [[2, "el_burn_the_notes", null, {"offer": ["blotted_page"], "offer_idx": [0]}]]))
+	ok(r[0] == "" and elm.exhaust.has("blotted_page"), "a Blotted Page in hand pays for Burn the Notes")
+	elm.draw = ["blotted_page", FILL]
+	elm.hand = ["blotted_page"]
+	var el2: String = Data.ELEMENTS[int(elm.get("attuned", 0))]
+	var b2: int = int(s.enemies[1].elements[el2])
+	run(s, acts(s, [[2, "el_clean_copy", s.enemies[1]]]))
+	ok(int(s.enemies[1].elements[el2]) - b2 >= 4 and not elm.draw.has("blotted_page") and not elm.hand.has("blotted_page"), "Clean Copy takes both out, from hand and draw pile, for 4 Volatile")
+
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

@@ -9,6 +9,10 @@ PTS = {"dmg": 1, "block": 0.85, "self_block": 0.85, "block_target": 0.85, "armor
        "attune_to": 1, "apply_missing": 3, "dmg_per_element": 3, "spread": 3, "convert": 2, "double": 4, "transfer": 3,
        "to_front": 2, "swap": 1, "add": 3, "stress_take": 0.5, "cap": 1,
        "bank": 3, "keep_held": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
+# What a self-made curse costs its owner each time it is drawn, in points (the exhaust update, 2026-12-11): 2 HP; being
+# Vulnerable for a round; 2 Toxin on yourself; a dead card in hand; 1 vigour; a random discard.
+SELF_CURSE = {"weld_burn": 2.5, "blood_debt_token": 2.5, "overreach": 3.0, "bad_batch": 2.5, "blotted_page": 2.0, "lost_hour": 5.0,
+              "cracked_seal": 2.5}
 STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thorns": 1.3, "taunt": 3, "dodge": 3,
           "regen": 1.5, "hex": 1.2, "doom": 1.4, "focus": 1, "momentum": 1.5, "riposte": 1.2, "fortify": 2, "anchor": 1,
           "tenacity": 2,
@@ -62,8 +66,8 @@ def fx_points(fxs, card_target):
             v = -1.0 * n
         elif t in ("consume", "purge", "summon", "discard_random", "lose_armor"):
             v = 0
-        elif t == "add" and f.get("card") in ("weld_burn", "blood_debt_token"):
-            v = -2.5 * max(1, n)   # a curse shuffled into your own deck: about 2 HP and a dead draw each time round
+        elif t == "add" and f.get("card") in SELF_CURSE:
+            v = -SELF_CURSE[f["card"]] * max(1, n)   # a curse shuffled into your own deck, paid each time it comes round
         else:
             v = PTS.get(t, 1) * max(1, n)
         if t == "dmg" and "times_per" in f:

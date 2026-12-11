@@ -29,7 +29,7 @@ ROOMS = {f[:-5] for f in os.listdir(os.path.join(ROOT, "data", "rooms")) if f.en
 FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "armor", "ward", "status", "self_status", "clear",
       "apply", "apply_x", "apply_attuned", "apply_next", "apply_missing", "react", "attune", "attune_to", "push", "pull", "advance",
       "retreat", "to_front", "swap", "guard", "guard_weakest", "prime", "bash_stun", "heal", "stress", "self_stress", "self_dmg",
-      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "hold_choice", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
+      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "hold_choice", "lose_vigour", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
       "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
       "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp"}
 QG = {"x", "consumed", "dealt", "killed", "prime_count", "primed_actions", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",

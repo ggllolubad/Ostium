@@ -1751,6 +1751,10 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				s.banked = int(s.get("banked", 0)) + kept
 				_ev(s, {"t": "status", "unit": actor.id, "text": "%d vigour banked" % kept})
 				Paths.banked(s, actor, kept)
+		"lose_vigour":
+			# the company's vigour for this round drops now (a Lost Hour drawn; Dread does the same by its own rule)
+			s.energy = max(0, int(s.energy) - max(1, n))
+			_ev(s, {"t": "status", "unit": actor.id, "text": "-%d vigour" % max(1, n)})
 		"energy":
 			s.bonus_energy += n
 			_ev(s, {"t": "status", "unit": actor.id, "text": "+%d vigour next round" % n})
