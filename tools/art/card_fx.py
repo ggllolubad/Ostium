@@ -69,6 +69,41 @@ def lit_frame(alpha, height, base_a, base_b, grain):
     return np.clip(rgb, 0, 255), alpha
 
 
+def charred(img):
+    """A card back after the Exhaust burn (shaders/card_fx.gdshader: a charred band and an ember edge eat the card from
+    its edges inward): the same back with its edges eaten away unevenly, scorched black toward them, sooted all over, and
+    a dull line of ember where the burning stopped. For the exhausted pile (scripts/ui_pile.gd, Cole 2026-12-11)."""
+    w, h = img.size
+    arr = np.asarray(img.convert("RGB")).astype(float)
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    edge = np.minimum(np.minimum(xx, yy), np.minimum(w - 1 - xx, h - 1 - yy)) / (w * 0.5)   # 0 at the rim, 1 mid-card
+    side = max(w, h)
+    fine = np.asarray(Image.fromarray((periodic_noise(256, 1.6, 41) * 255).astype(np.uint8)).resize((side, side)).crop((0, 0, w, h))).astype(float) / 255
+    broad = np.asarray(Image.fromarray((periodic_noise(256, 2.4, 43) * 255).astype(np.uint8)).resize((side * 2, side * 2)).crop((0, 0, w, h))).astype(float) / 255
+    # two corners took the flame harder
+    bite = 0.34 * np.exp(-np.hypot(xx - (w - 1), yy) / (w * 0.30)) + 0.22 * np.exp(-np.hypot(xx, yy - (h - 1)) / (w * 0.24))
+    b = edge + (fine - 0.5) * 0.30 + (broad - 0.5) * 0.16 - bite
+
+    def smooth(lo, hi, v):
+        t = np.clip((v - lo) / (hi - lo), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    gone = 0.075                                  # eaten through below this
+    alpha = smooth(gone - 0.012, gone + 0.012, b)
+    grey = arr.mean(axis=2, keepdims=True)
+    arr = (arr * 0.55 + grey * 0.45) * 0.74        # soot: colour drained, everything darker
+    arr *= (1 - 0.35 * smooth(0.55, 0.75, broad))[..., None]   # scorch patches across the face
+    char = np.array([18.0, 9.0, 5.0])              # the shader's char colour
+    k = 1 - smooth(gone + 0.02, gone + 0.42, b)
+    arr = arr * (1 - 0.94 * k[..., None]) + char * (0.94 * k[..., None])
+    ember = np.array([150.0, 72.0, 22.0])          # the shader's ember, burnt low
+    e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.012, gone + 0.034, b))
+    e *= smooth(0.42, 0.62, fine)                # the ember shows in runs along the edge, not all round it
+    arr = arr * (1 - 0.8 * e[..., None]) + ember * (0.8 * e[..., None])
+    out = np.dstack([np.clip(arr, 0, 255), alpha * 255]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
 def card_back(pile=False):
     """The card back. pile=True writes pile_back.png for the draw deck and the exhausted cards beside the order
     summary (scripts/ui_pile.gd, 2026-12-11): the same back with the keyhole left out of the door, where the game
@@ -125,7 +160,9 @@ def card_back(pile=False):
     arr *= (0.7 + 0.3 * inner)[..., None]
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     if pile:
-        out.resize((140, 190), Image.LANCZOS).save(os.path.join(OUT, "pile_back.png"))
+        small = out.resize((140, 190), Image.LANCZOS)
+        small.save(os.path.join(OUT, "pile_back.png"))
+        charred(small).save(os.path.join(OUT, "pile_back_charred.png"))
     else:
         out.save(os.path.join(OUT, "back.png"))
 

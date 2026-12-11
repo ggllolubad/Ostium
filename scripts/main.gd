@@ -63,17 +63,15 @@ var log_r: RichTextLabel
 var overlay: Control
 var deck_l: Label
 var summary_panel: PanelContainer
-## The open hand's draw deck and exhausted cards, as two stacks beside the order summary (Cole, 2026-12-11)
+## The open hand's draw deck and exhausted cards, as two piles in the bottom-right corner where the order summary
+## stood (Cole, 2026-12-11). The summary is read beside the Chronicle now (_toggle_log).
 var pile_draw: UiPile
 var pile_exhaust: UiPile
 var pile_cap: Label
 var pile_labels: Array = []
+var pile_subs: Array = []
 var pile_hid := -1
-## MOCK (2026-12-11): the order summary taken off the fight screen and the two piles given its room, larger, each
-## with what is in it written beside it. PILES_WIDE false is the layout with the summary.
-const PILES_WIDE := true
-const PILE_K := 88.0 / 70.0
-var pile_lists: Array = []
+const PILE_K := 84.0 / 70.0
 var summary_r: RichTextLabel
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
@@ -248,6 +246,7 @@ func _build_static() -> void:
 	conj_btn.pressed.connect(_toggle_glossary)
 	var log_btn := _button("Chronicle (%s)" % Keys.name_of("log"), Vector2(1330, 4), Vector2(130, 28))
 	log_btn.add_theme_font_size_override("font_size", 15)
+	log_btn.tooltip_text = "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it."
 	log_btn.pressed.connect(_toggle_log)
 	leave_btn = _button("Leave", Vector2(1470, 4), Vector2(110, 28))
 	leave_btn.add_theme_font_size_override("font_size", 15)
@@ -312,35 +311,21 @@ func _build_static() -> void:
 	summary_r.scroll_active = true
 	summary_r.mouse_filter = Control.MOUSE_FILTER_PASS
 	summary_panel.add_child(summary_r)
-	# the two piles: whose they are above, what each is beneath
-	pile_cap = UiStyle.label("", 13, UiStyle.font_sc, UiStyle.CREAM)
-	pile_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pile_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(pile_cap)
-	pile_draw = UiPile.new("draw", PILE_K if PILES_WIDE else 1.0)
+	# the two piles, each with a few words to its right: whose deck and how long it lasts; what the other pile is
+	pile_draw = UiPile.new("draw", PILE_K)
 	add_child(pile_draw)
-	pile_exhaust = UiPile.new("exhaust", PILE_K if PILES_WIDE else 1.0)
+	pile_exhaust = UiPile.new("exhaust", PILE_K)
 	add_child(pile_exhaust)
-	for i in 2:
-		var ll := UiStyle.label("", 13, UiStyle.font_it, UiStyle.CREAM)
-		ll.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ll.clip_text = true
-		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		ll.add_theme_constant_override("line_spacing", -2)
-		ll.add_theme_color_override("font_outline_color", UiStyle.INK)
-		ll.add_theme_constant_override("outline_size", 4)
-		ll.visible = false
-		add_child(ll)
-		pile_lists.append(ll)
-	for word in ["draw", "exhausted"]:
-		var wl := UiStyle.label(word, 13, UiStyle.font_it, UiStyle.CREAM)
-		wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		wl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(wl)
-		pile_labels.append(wl)
-	for l in [pile_cap] + pile_labels:
+	pile_cap = UiStyle.label("", 15, UiStyle.font_sc, UiStyle.CREAM)
+	pile_labels = [UiStyle.label("draw deck", 13, UiStyle.font_it, UiStyle.CREAM), UiStyle.label("Exhausted", 15, UiStyle.font_sc, UiStyle.CREAM)]
+	var dim_ink := Color(UiStyle.CREAM.r, UiStyle.CREAM.g, UiStyle.CREAM.b, 0.72)
+	pile_subs = [UiStyle.label("", 13, UiStyle.font_it, dim_ink), UiStyle.label("out of the fight", 13, UiStyle.font_it, dim_ink)]
+	for l in [pile_cap] + pile_labels + pile_subs:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.clip_text = true
 		l.add_theme_color_override("font_outline_color", UiStyle.INK)
 		l.add_theme_constant_override("outline_size", 4)
+		add_child(l)
 	# the detail of one Ordo slot, shown while it is hovered
 	slot_detail = PanelContainer.new()
 	slot_detail.add_theme_stylebox_override("panel", ssb.duplicate())
@@ -405,7 +390,7 @@ func _build_static() -> void:
 	ordo_strip = tl
 
 ## Every panel sits over the world (Cole, 2026-11-25): a thin title line, the Ordo across the top, the hand fans and
-## headshots at the foot, and the order summary, vigour and Play in the bottom-right corner.
+## headshots at the foot, and the two piles, vigour and Play in the bottom-right corner.
 func _layout_overlay(tl: Panel) -> void:
 	for l in [title_l, round_l]:
 		l.add_theme_color_override("font_color", UiStyle.CREAM)
@@ -426,44 +411,25 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_color_override("font_color", UiStyle.CREAM)
 	hint_l.add_theme_color_override("font_outline_color", UiStyle.INK)
 	hint_l.add_theme_constant_override("outline_size", 5)
-	# the summary ends above the vigour disc and Play (playtest 2026-12-01: they hid its foot);
-	# a long Ordo scrolls inside it instead of growing the panel down over them
-	# and it stands to the right of the two piles (Cole, 2026-12-11: the summary smaller and to the side, the draw
-	# deck and the exhausted cards beside it where the eye already goes before Play)
-	summary_panel.position = Vector2(1352, 768)
-	summary_r.custom_minimum_size = Vector2(214, 108)
-	# the name stands just under the flask belt's row (y 734 to 762), clear of it
-	pile_cap.position = Vector2(1192, 762)
-	pile_cap.size = Vector2(152, 18)
-	pile_draw.position = Vector2(1189, 773)
-	pile_exhaust.position = Vector2(1267, 773)
-	pile_labels[0].position = Vector2(1189, 876)
-	pile_labels[0].size = Vector2(80, 18)
-	pile_labels[1].position = Vector2(1267, 876)
-	pile_labels[1].size = Vector2(80, 18)
-	if PILES_WIDE:
-		# each pile with its own column of writing to its right: whose and what it is, then the cards in it
-		summary_panel.visible = false
-		pile_draw.position = Vector2(1188, 760)
-		pile_exhaust.position = Vector2(1390, 760)
-		pile_cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pile_cap.add_theme_font_size_override("font_size", 15)
-		pile_cap.position = Vector2(1292, 766)
-		pile_cap.size = Vector2(96, 20)
-		pile_labels[0].horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pile_labels[0].position = Vector2(1292, 784)
-		pile_labels[0].size = Vector2(96, 18)
-		pile_labels[1].horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pile_labels[1].add_theme_font_override("font", UiStyle.font_sc)
-		pile_labels[1].add_theme_font_size_override("font_size", 15)
-		pile_labels[1].position = Vector2(1494, 766)
-		pile_labels[1].size = Vector2(96, 20)
-		pile_lists[0].position = Vector2(1292, 802)
-		pile_lists[0].size = Vector2(96, 86)
-		pile_lists[1].position = Vector2(1494, 786)
-		pile_lists[1].size = Vector2(96, 102)
+	# the order summary is read beside the Chronicle (Cole, 2026-12-11: few read it every round, and its corner now
+	# holds the two piles); _toggle_log shows the two together
+	summary_panel.position = Vector2(660, 80)
+	summary_r.custom_minimum_size = Vector2(372, 480)
 	summary_panel.clip_contents = true
 	summary_panel.reset_size()
+	summary_panel.visible = false
+	move_child(summary_panel, log_panel.get_index())
+	# the piles: each bottom card's foot at y 888, just above the vigour disc; a full pile's top card rises to the
+	# foot of the flask belt's row (y 762)
+	pile_draw.position = Vector2(1182, 756)
+	pile_exhaust.position = Vector2(1384, 756)
+	pile_cap.position = Vector2(1292, 800)
+	pile_labels[0].position = Vector2(1292, 820)
+	pile_subs[0].position = Vector2(1292, 838)
+	pile_labels[1].position = Vector2(1494, 800)
+	pile_subs[1].position = Vector2(1494, 820)
+	for l in [pile_cap] + pile_labels + pile_subs:
+		l.size = Vector2(96, 20)
 	kit_box.position = Vector2(1196, 734)
 	kit_box.z_index = 12   # the belt above the foes' plates, never under them (Cole, 2026-12-06)
 	deck_l.visible = false
@@ -1637,14 +1603,15 @@ func pile_hero() -> Dictionary:
 				return h
 	return s.heroes[0] if not s.heroes.is_empty() else {}
 
-## The two stacks beside the order summary: the draw deck and the exhausted cards of pile_hero().
+## The two piles in the bottom-right corner: the draw deck and the exhausted cards of pile_hero(). They say how many
+## and how long the deck lasts, never which cards (Cole, 2026-12-11: what is left to draw is for the player to know).
 func _refresh_piles() -> void:
 	if pile_draw == null:
 		return
 	var h := pile_hero()
 	var on: bool = not h.is_empty() and String(s.get("outcome", "")) == ""
-	for c in [pile_draw, pile_exhaust, pile_cap] + pile_labels + pile_lists:
-		c.visible = on and (PILES_WIDE or not pile_lists.has(c))
+	for c in [pile_draw, pile_exhaust, pile_cap] + pile_labels + pile_subs:
+		c.visible = on
 	if not on:
 		return
 	var same: bool = pile_hid == h.id
@@ -1653,29 +1620,19 @@ func _refresh_piles() -> void:
 	pile_draw.set_count(h.draw.size(), same)
 	pile_exhaust.set_count(h.exhaust.size(), same)
 	var per: int = int(Combat.RULES.draw) + int(h.get("stats", {}).get("draw", 0)) + (1 if h.get("virtue", "") == "vigilant" else 0)
-	var dt := "%s's draw deck: %d %s. Draws %d a round." % [h.name, h.draw.size(), "card" if h.draw.size() == 1 else "cards", per]
 	var left := UiPile.rounds_left(h.draw.size(), per)
+	pile_subs[0].text = "reshuffles next" if left == 0 else ("lasts 1 round" if left == 1 else "lasts %d rounds" % left)
+	var dt := "%s's draw deck: %d %s. Draws %d a round." % [h.name, h.draw.size(), "card" if h.draw.size() == 1 else "cards", per]
 	if left == 0:
 		dt += "\nEmpty: the %d discarded are shuffled back in at the next draw." % h.discard.size()
 	else:
 		dt += "\nIt lasts %d more %s of drawing; then the discarded cards (%d now) are shuffled back in." % [left, "round" if left == 1 else "rounds", h.discard.size()]
-		dt += "\nIn it, in no order: " + UiPile.names(h.draw) + "."
 	pile_draw.tooltip_text = dt
 	var et := "%s's exhausted cards: %d, out of the fight until it ends." % [h.name, h.exhaust.size()]
-	if not h.exhaust.is_empty():
-		et += "\n" + UiPile.names(h.exhaust) + "."
 	var soon: int = int(preview.get("state", {}).get("planned_out", {}).get(h.id, {}).get("exhaust", 0)) if not resolving else 0
 	if soon > 0:
 		et += "\n%d more when this Ordo is played." % soon
 	pile_exhaust.tooltip_text = et
-	if PILES_WIDE:
-		var left_n := UiPile.rounds_left(h.draw.size(), per)
-		pile_labels[0].text = "reshuffles now" if left_n == 0 else ("lasts 1 round" if left_n == 1 else "lasts %d rounds" % left_n)
-		pile_labels[1].text = "Exhausted"
-		pile_lists[0].visible = true
-		pile_lists[1].visible = true
-		pile_lists[0].text = UiPile.lines(h.draw, 5)
-		pile_lists[1].text = UiPile.lines(h.exhaust, 6) if not h.exhaust.is_empty() else "none yet"
 
 ## Opens one hero's hand (or none, with -1): every fan glides to its new place.
 func _open_hand(hid: int, at_x := -1.0) -> void:
@@ -2360,8 +2317,11 @@ func _hint(t: String, sfx := "card.invalid") -> void:
 	if t != "":
 		Sfx.play(sfx)
 
+## The Chronicle (what has happened) opens with the order summary beside it (what this round's Ordo will do and what
+## the foes still do after it): the summary left the fight screen's corner on 2026-12-11.
 func _toggle_log() -> void:
 	log_panel.visible = not log_panel.visible
+	summary_panel.visible = log_panel.visible
 
 ## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
 var glossary: Control = null
