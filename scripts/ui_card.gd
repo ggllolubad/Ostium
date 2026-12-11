@@ -678,6 +678,11 @@ func play_burst(layer: Node) -> void:
 	tw.tween_property(self, "scale", scale * 1.1, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(self, "scale", scale, 0.2)
 
+## Burnt edges that stay: this card will exhaust when the Ordo is played (the dropped-down Ordo).
+func singe(on := true) -> void:
+	if fx_mat != null:
+		fx_mat.set_shader_parameter("singe", 1.0 if on else 0.0)
+
 ## Exhausted: burns away from the edges inward with a charred band and an ember edge, then frees itself.
 func burn_away(dur := 0.75) -> void:
 	embers.emitting = true

@@ -2,6 +2,8 @@ class_name UiSlot
 extends Panel
 ## A slot on the round timeline. Player slots can be dragged to reorder and right-clicked to remove.
 
+const BURNT_EDGE := preload("res://assets/art/ui/card/burnt_edge.png")   # a charred rim for a chip (tools/art/card_fx.py)
+
 var main: Node
 var index := -1
 var is_player := true
@@ -94,6 +96,33 @@ func mark_primed(p: int, c: Dictionary) -> void:
 	l.add_theme_constant_override("outline_size", 4)
 	add_child(l)
 	tooltip_text = "Primed +%d: %s\n%s" % [p, UiStyle.prime_plain(UiStyle.primed_text(String(c.get("text", "")), p)), tooltip_text]
+
+## A Kept card's chip ("Exhaust unless ..."): its tooltip says whether its place in this Ordo keeps it in the deck or
+## burns it, and why. What shows on the chip is the burnt edge every exhausting card gets (mark_gone).
+func mark_kept(kept: bool, cond: String) -> void:
+	var want: String = {"first": "first in the Ordo", "last": "last in the Ordo", "handoff": "played straight after another hero's card"}.get(cond, cond)
+	tooltip_text = ("Kept: it is %s, so it goes back to the deck." % want if kept else "Exhausts here: it is kept only when %s." % want) + "\n" + tooltip_text
+
+## A card that will exhaust when the Ordo is played: the chip's edges are burnt, the way the cards of the exhausted pile
+## are (Cole, 2026-12-11: no words and no icon over the art). A Kept card in its place has no such edge.
+func mark_gone() -> void:
+	var edge := NinePatchRect.new()
+	edge.name = "Burnt"
+	edge.texture = BURNT_EDGE
+	edge.patch_margin_left = 20
+	edge.patch_margin_right = 20
+	edge.patch_margin_top = 20
+	edge.patch_margin_bottom = 20
+	edge.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
+	edge.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
+	edge.draw_center = false
+	edge.position = Vector2(-2, -2)
+	edge.size = size + Vector2(4, 4)
+	edge.z_index = 1
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(edge)
+	if not tooltip_text.begins_with("Kept") and not tooltip_text.begins_with("Exhausts"):
+		tooltip_text = "Exhausts when played.\n" + tooltip_text
 
 ## The largest font size from `hi` down to `lo` at which `text` fits in `w` pixels (`lo` if none does).
 static func _fit(text: String, font: Font, hi: int, lo: int, w: float) -> int:

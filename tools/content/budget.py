@@ -101,7 +101,9 @@ def report(cards):
         else:
             want = 6 * cost * MULT[r]
         if "Exhaust" in c.get("kw", []) and r != "F":
-            want *= 1.25
+            # Cole, 2026-12-11: a card that exhausts is worth 1.5 times a card that comes round again; a Kept card
+            # ("Exhaust unless ...", it can be kept by its place in the Ordo) 1.25 times. It was 1.25 for both.
+            want *= 1.25 if "keep" in c else 1.5
         if "Retain" in c.get("kw", []):
             want *= 0.95
         ratio = pts / want if want else 0

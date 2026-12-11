@@ -215,7 +215,8 @@ func _init() -> void:
 	walk(el, "accumulator", "", "catalyst>accumulator")
 	var course: String = Data.ELEMENTS[int(el.attuned)]
 	act(s, el, "el_spark", s.enemies[0].id)
-	ok(int(s.enemies[0].elements[course]) == 3, "Catalyst deck into Accumulator: a lone Volatile stack lands as 2, plus 1 from the Accumulator rider on a Catalyst card (%d)" % int(s.enemies[0].elements[course]))
+	# Spark lays 2 Volatile since it became a Kept card (2026-12-11; it laid 1, and this read 3)
+	ok(int(s.enemies[0].elements[course]) == 5, "Catalyst deck into Accumulator: Spark's 2 Volatile stacks, meeting nothing, land as 4, plus 1 from the Accumulator rider on a Catalyst card (%d)" % int(s.enemies[0].elements[course]))
 
 	# --- Catalyst from level 4: cards that lay a Volatile stack are kept in hand
 	s = fresh(["bulwark", "elementalist", "oracle"])

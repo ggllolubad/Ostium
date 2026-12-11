@@ -3938,15 +3938,15 @@
 "fx": [
 {
 "t": "block",
-"n": 5
+"n": 6
 },
 {
 "t": "block",
-"n": 3,
+"n": 4,
 "if": "incoming_me"
 }
 ],
-"text": "Gain 5 Block, and 3 more if a foe means to strike you.",
+"text": "Gain 6 Block, and 4 more if a foe means to strike you. Exhaust unless this is last in the Ordo.",
 "cls": "alchemist",
 "use": [
 1,
@@ -3957,22 +3957,26 @@
 "cat": "physical",
 "art": "al_waxed_apron",
 "up": {
-"text": "Gain 6 Block, and 5 more if a foe means to strike you.",
+"text": "Gain 7 Block, and 6 more if a foe means to strike you. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "block",
-"n": 6
+"n": 7
 },
 {
 "t": "block",
-"n": 5,
+"n": 6,
 "if": "incoming_me"
 }
 ]
 },
 "flavour": "Waxed leather to the shin. Acid runs off it. So do most things.",
 "note": "The Alchemist turns a shoulder and a claw skids off the long waxed apron.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "al_overarm_throw": {
 "name": "Overarm Throw",
@@ -3982,16 +3986,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 5
 },
 {
 "t": "dmg",
-"n": 4,
+"n": 5,
 "bonus": true,
 "if": "t.moved"
 }
 ],
-"text": "Deal 4. If the target was moved this round, deal 4 more.",
+"text": "Deal 5. If the target was moved this round, deal 5 more. Exhaust unless it is played on a Handoff.",
 "cls": "alchemist",
 "use": [
 2,
@@ -4007,15 +4011,15 @@
 ],
 "art": "al_overarm_throw",
 "up": {
-"text": "Deal 5. If the target was moved this round, deal 5 more.",
+"text": "Deal 6. If the target was moved this round, deal 6 more. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 6
 },
 {
 "t": "dmg",
-"n": 5,
+"n": 6,
 "bonus": true,
 "if": "t.moved"
 }
@@ -4023,7 +4027,11 @@
 },
 "flavour": "A foe dragged into the open is a foe in range.",
 "note": "The Executioner hauls a foe forward and the Alchemist's bottle meets it on arrival.",
-"arch": "core+duelist_drag"
+"arch": "core+duelist_drag",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "al_cauterize": {
 "name": "Cauterize",
@@ -4033,7 +4041,7 @@
 "fx": [
 {
 "t": "heal",
-"n": 5
+"n": 8
 },
 {
 "t": "apply",
@@ -4042,7 +4050,7 @@
 "attr": "stable"
 }
 ],
-"text": "A hero heals 5 and gains 1 Fire.",
+"text": "A hero heals 8 and gains 1 Fire. Exhaust.",
 "cls": "alchemist",
 "use": [
 1,
@@ -4054,11 +4062,11 @@
 "attr": "stable",
 "art": "al_cauterize",
 "up": {
-"text": "A hero heals 7 and gains 1 Fire.",
+"text": "A hero heals 10 and gains 1 Fire. Exhaust.",
 "fx": [
 {
 "t": "heal",
-"n": 7
+"n": 10
 },
 {
 "t": "apply",
@@ -4070,7 +4078,10 @@
 },
 "flavour": "A hot iron closes what a bandage cannot. It leaves its own mark.",
 "note": "The Apothecary presses a glowing spatula to the Duelist's cut; smoke rises from the sleeve.",
-"arch": "apothecary+hexweaver_transfer"
+"arch": "apothecary+hexweaver_transfer",
+"kw": [
+"Exhaust"
+]
 },
 "al_rectify": {
 "name": "Retort",
@@ -4672,11 +4683,11 @@
 "fx": [
 {
 "t": "dmg",
-"n": 1
+"n": 3
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
@@ -4685,7 +4696,7 @@
 "from": "ally_most"
 }
 ],
-"text": "Deal 1. Apply 2 Toxin. Move every ailment from the hero with the most onto the target.",
+"text": "Deal 3. Apply 3 Toxin. Move every ailment from the hero with the most onto the target. Exhaust.",
 "cls": "alchemist",
 "use": [
 2,
@@ -4702,15 +4713,15 @@
 "attr": "stable",
 "art": "al_leech_jar",
 "up": {
-"text": "Deal 3. Apply 3 Toxin. Move every ailment from the hero with the most onto the target.",
+"text": "Deal 5. Apply 4 Toxin. Move every ailment from the hero with the most onto the target. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 3
+"n": 5
 },
 {
 "t": "apply",
-"n": 3,
+"n": 4,
 "e": "toxin",
 "attr": "stable"
 },
@@ -4722,7 +4733,10 @@
 },
 "flavour": "The leeches take the sickness. Then you throw the leeches.",
 "note": "The Plaguewright lifts a fat leech off the Oracle and flings the jar at a weeping nun.",
-"arch": "plaguewright+apothecary"
+"arch": "plaguewright+apothecary",
+"kw": [
+"Exhaust"
+]
 },
 "al_wormwood": {
 "name": "Wormwood",
@@ -4983,7 +4997,7 @@
 "fx": [
 {
 "t": "draw",
-"n": 1
+"n": 2
 },
 {
 "t": "draw",
@@ -4991,7 +5005,7 @@
 "if": "flasks_used"
 }
 ],
-"text": "Draw 1 more card next round. Dosed: draw 1 more.",
+"text": "Draw 2 more cards next round. Dosed: draw 1 more. Exhaust.",
 "cls": "alchemist",
 "use": [
 1,
@@ -5001,15 +5015,16 @@
 ],
 "cat": "physical",
 "kw": [
-"Dosed"
+"Dosed",
+"Exhaust"
 ],
 "art": "al_tasting_spoon",
 "up": {
-"text": "Draw 1 more card next round. Dosed: draw 1 more. Gain 3 Block.",
+"text": "Draw 2 more cards next round. Dosed: draw 1 more. Gain 3 Block. Exhaust.",
 "fx": [
 {
 "t": "draw",
-"n": 1
+"n": 2
 },
 {
 "t": "draw",
@@ -5034,15 +5049,15 @@
 "fx": [
 {
 "t": "block",
-"n": 4
+"n": 8
 },
 {
 "t": "block",
-"n": 4,
+"n": 5,
 "if": "t.taunt"
 }
 ],
-"text": "A hero gains 4 Block, and 4 more if they have Taunt.",
+"text": "A hero gains 8 Block, and 5 more if they have Taunt. Exhaust.",
 "cls": "alchemist",
 "use": [
 1,
@@ -5053,60 +5068,31 @@
 "cat": "physical",
 "art": "al_ironbark_rub",
 "up": {
-"text": "A hero gains 5 Block, and 6 more if they have Taunt.",
+"text": "A hero gains 9 Block, and 7 more if they have Taunt. Exhaust.",
 "fx": [
 {
 "t": "block",
-"n": 5
+"n": 9
 },
 {
 "t": "block",
-"n": 6,
+"n": 7,
 "if": "t.taunt"
 }
 ]
 },
 "flavour": "Rubbed into the joints of the one who calls the blows.",
 "note": "The Apothecary works dark salve into the Bulwark's shoulder as he roars at the foes.",
-"arch": "apothecary+bulwark_taunt"
+"arch": "apothecary+bulwark_taunt",
+"kw": [
+"Exhaust"
+]
 },
 "al_stink_pot": {
 "name": "Stinkpot",
 "cost": 1,
 "rarity": "U",
 "target": "enemy",
-"fx": [
-{
-"t": "dmg",
-"n": 2
-},
-{
-"t": "apply",
-"n": 2,
-"e": "toxin",
-"attr": "stable"
-},
-{
-"t": "push",
-"n": 1
-}
-],
-"text": "Deal 2. Apply 2 Toxin. Push the target back 1.",
-"cls": "alchemist",
-"use": [
-2,
-3,
-4
-],
-"cat": "toxin",
-"hit": [
-1,
-2
-],
-"attr": "stable",
-"art": "al_stink_pot",
-"up": {
-"text": "Deal 3. Apply 3 Toxin. Push the target back 1.",
 "fx": [
 {
 "t": "dmg",
@@ -5122,11 +5108,47 @@
 "t": "push",
 "n": 1
 }
+],
+"text": "Deal 3. Apply 3 Toxin. Push the target back 1. Exhaust unless this is first in the Ordo.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"cat": "toxin",
+"hit": [
+1,
+2
+],
+"attr": "stable",
+"art": "al_stink_pot",
+"up": {
+"text": "Deal 4. Apply 4 Toxin. Push the target back 1. Exhaust unless this is first in the Ordo.",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+},
+{
+"t": "apply",
+"n": 4,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "push",
+"n": 1
+}
 ]
 },
 "flavour": "Nothing stands in that smell. Not even the drowned.",
 "note": "A foe in rank 1 reels back from a cracked pot of yellow reek, gagging.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "al_powder_charge": {
 "name": "Powder Charge",
@@ -8138,17 +8160,17 @@
 "fx": [
 {
 "t": "block",
-"n": 5
+"n": 7
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable",
 "to": "front_enemy"
 }
 ],
-"text": "Another hero gains 5 Block. Apply 1 Frost to the front foe.",
+"text": "Another hero gains 7 Block. Apply 2 Frost to the front foe. Exhaust unless this is first in the Ordo.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8159,15 +8181,15 @@
 "cat": "physical",
 "art": "bw_windward_shield",
 "up": {
-"text": "Another hero gains 7 Block. Apply 1 Frost to the front foe.",
+"text": "Another hero gains 9 Block. Apply 2 Frost to the front foe. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "block",
-"n": 7
+"n": 9
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable",
 "to": "front_enemy"
@@ -8176,7 +8198,11 @@
 },
 "flavour": "Stand on my lee side. The wind is mine to take.",
 "note": "The Ironwarden turns the pine door into the wind so the Duelist stands in its lee.",
-"arch": "ironwarden"
+"arch": "ironwarden",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "bw_cold_iron": {
 "name": "Cold Iron",
@@ -8420,32 +8446,6 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
-},
-{
-"t": "status",
-"n": 1,
-"s": "thorns",
-"to": "self",
-"per": "attackers",
-"k": 1
-}
-],
-"text": "Deal 4. Gain 1 Thorns, plus 1 for each foe that means to strike you.",
-"cls": "bulwark",
-"use": [
-1
-],
-"cat": "physical",
-"hit": [
-1
-],
-"art": "bw_spiked_boss",
-"up": {
-"text": "Deal 5. Gain 2 Thorns, plus 1 for each foe that means to strike you.",
-"fx": [
-{
-"t": "dmg",
 "n": 5
 },
 {
@@ -8456,41 +8456,47 @@
 "per": "attackers",
 "k": 1
 }
+],
+"text": "Deal 5. Gain 2 Thorns, plus 1 for each foe that means to strike you. Exhaust unless this is last in the Ordo.",
+"cls": "bulwark",
+"use": [
+1
+],
+"cat": "physical",
+"hit": [
+1
+],
+"art": "bw_spiked_boss",
+"up": {
+"text": "Deal 6. Gain 3 Thorns, plus 1 for each foe that means to strike you. Exhaust unless this is last in the Ordo.",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "status",
+"n": 3,
+"s": "thorns",
+"to": "self",
+"per": "attackers",
+"k": 1
+}
 ]
 },
 "flavour": "The ring handle is still on the door. Now there is a spike through it.",
 "note": "The Thornguard rams the spiked door into the front foe from rank 1.",
-"arch": "thornguard"
+"arch": "thornguard",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "bw_thorn_hedge": {
 "name": "Thorn Hedge",
 "cost": 1,
 "rarity": "C",
 "target": "ally_other",
-"fx": [
-{
-"t": "status",
-"n": 2,
-"s": "thorns"
-},
-{
-"t": "status",
-"n": 3,
-"s": "empower"
-}
-],
-"text": "Another hero gains 2 Thorns, and their next hit deals 3 more.",
-"cls": "bulwark",
-"use": [
-1,
-2,
-3,
-4
-],
-"cat": "physical",
-"art": "bw_thorn_hedge",
-"up": {
-"text": "Another hero gains 3 Thorns, and their next hit deals 4 more.",
 "fx": [
 {
 "t": "status",
@@ -8502,11 +8508,38 @@
 "n": 4,
 "s": "empower"
 }
+],
+"text": "Another hero gains 3 Thorns, and their next hit deals 4 more. Exhaust.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_thorn_hedge",
+"up": {
+"text": "Another hero gains 4 Thorns, and their next hit deals 5 more. Exhaust.",
+"fx": [
+{
+"t": "status",
+"n": 4,
+"s": "thorns"
+},
+{
+"t": "status",
+"n": 5,
+"s": "empower"
+}
 ]
 },
 "flavour": "He ties a barbed cord round the scholar's wrist. Just in case.",
 "note": "The Thornguard knots a strip of barbed cord around the Hexweaver's arm.",
-"arch": "thornguard"
+"arch": "thornguard",
+"kw": [
+"Exhaust"
+]
 },
 "bw_penitents_blow": {
 "name": "Penance",
@@ -8648,16 +8681,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "block",
-"n": 3,
+"n": 4,
 "to": "self",
 "if": "m.targeting_me"
 }
 ],
-"text": "Deal 4. If the target means to strike you, gain 3 Block.",
+"text": "Deal 6. If the target means to strike you, gain 4 Block. Exhaust unless it is played on a Handoff.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8670,26 +8703,30 @@
 ],
 "art": "bw_shield_rim",
 "up": {
-"text": "Deal 4. If the target means to strike you, gain 4 Block, plus 1 for each Hex on it, up to 9.",
+"text": "Deal 6. If the target means to strike you, gain 5 Block, plus 1 for each Hex on it, up to 10. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "block",
-"n": 4,
+"n": 5,
 "to": "self",
 "per": "m.hex",
 "k": 1,
-"max": 9,
+"max": 10,
 "if": "m.targeting_me"
 }
 ]
 },
 "flavour": "Meet the blow with the edge, not the face. A cursed arm swings slow.",
 "note": "The door's iron-bound edge cracks into a foe's raised arm mid-swing.",
-"arch": "core+hexweaver_hex"
+"arch": "core+hexweaver_hex",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "bw_ring_the_helm": {
 "name": "Ring the Helm",
@@ -9126,37 +9163,7 @@
 "fx": [
 {
 "t": "block",
-"n": 3,
-"to": "all_allies"
-},
-{
-"t": "block",
-"n": 2
-},
-{
-"t": "apply",
-"n": 1,
-"e": "frost",
-"to": "all_enemies"
-}
-],
-"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Every hero gains 3 Block, and you gain 2 more. Apply 1 Frost to every foe.",
-"cls": "bulwark",
-"use": [
-1,
-2,
-3,
-4
-],
-"cat": "frost",
-"attr": "stable",
-"art": "bw_winter_vigil",
-"up": {
-"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Every hero gains 4 Block, and you gain 2 more. Apply 2 Frost to every foe.",
-"fx": [
-{
-"t": "block",
-"n": 4,
+"n": 5,
 "to": "all_allies"
 },
 {
@@ -9169,6 +9176,36 @@
 "e": "frost",
 "to": "all_enemies"
 }
+],
+"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Every hero gains 5 Block, and you gain 2 more. Apply 2 Frost to every foe. Exhaust.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "frost",
+"attr": "stable",
+"art": "bw_winter_vigil",
+"up": {
+"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Every hero gains 6 Block, and you gain 2 more. Apply 3 Frost to every foe. Exhaust.",
+"fx": [
+{
+"t": "block",
+"n": 6,
+"to": "all_allies"
+},
+{
+"t": "block",
+"n": 2
+},
+{
+"t": "apply",
+"n": 3,
+"e": "frost",
+"to": "all_enemies"
+}
 ]
 },
 "flavour": "The chapel bell rang through the long night. None of them slept. All of them lived.",
@@ -9178,7 +9215,10 @@
 "per": "heroes",
 "k": 0.5,
 "max": 1
-}
+},
+"kw": [
+"Exhaust"
+]
 },
 "bw_shed_the_rime": {
 "name": "Icicle Fringe",
@@ -9197,11 +9237,16 @@
 "e": "frost",
 "per": "consumed",
 "k": 0.5,
-"max": 4,
+"max": 5,
 "to": "all_enemies"
+},
+{
+"t": "block",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "Lose all your Block. Apply 1 Frost to every foe for every 2 Block lost, up to 4.",
+"text": "Lose all your Block. Apply 1 Frost to every foe for every 2 Block lost, up to 5. Then gain 4 Block. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -9213,7 +9258,7 @@
 "attr": "stable",
 "art": "bw_shed_the_rime",
 "up": {
-"text": "Lose all your Block. Apply 1 Frost to every foe for every 2 Block lost, up to 6.",
+"text": "Lose all your Block. Apply 1 Frost to every foe for every 2 Block lost, up to 7. Then gain 4 Block. Exhaust.",
 "fx": [
 {
 "t": "consume",
@@ -9226,14 +9271,22 @@
 "e": "frost",
 "per": "consumed",
 "k": 0.5,
-"max": 6,
+"max": 7,
 "to": "all_enemies"
+},
+{
+"t": "block",
+"n": 4,
+"to": "self"
 }
 ]
 },
 "flavour": "Everything the door has taken, thrown back as cold.",
 "note": "The Ironwarden shakes the rime off his door and it scatters over the foes as frost.",
-"arch": "ironwarden"
+"arch": "ironwarden",
+"kw": [
+"Exhaust"
+]
 },
 "bw_glacier_wall": {
 "name": "Pack Ice",
@@ -9551,12 +9604,12 @@
 },
 {
 "t": "status",
-"n": 3,
+"n": 6,
 "s": "thorns",
 "to": "self"
 }
 ],
-"text": "Guard another hero this round. Gain 3 Thorns.",
+"text": "Guard another hero this round. Gain 6 Thorns. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -9566,14 +9619,14 @@
 "cat": "physical",
 "art": "bw_spiteful_guard",
 "up": {
-"text": "Guard another hero this round. Gain 5 Thorns.",
+"text": "Guard another hero this round. Gain 8 Thorns. Exhaust.",
 "fx": [
 {
 "t": "guard"
 },
 {
 "t": "status",
-"n": 5,
+"n": 8,
 "s": "thorns",
 "to": "self"
 }
@@ -9581,7 +9634,10 @@
 },
 "flavour": "Go on. Reach past him for the scholar.",
 "note": "The barbed door swings in front of the Elementalist; a foe's claw catches on the spikes.",
-"arch": "thornguard"
+"arch": "thornguard",
+"kw": [
+"Exhaust"
+]
 },
 "bw_flagellants_cord": {
 "name": "Flagellant's Cord",
@@ -12705,11 +12761,11 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4,
+"n": 5,
 "if": "t.rank<=2"
 }
 ],
-"text": "Deal 4 to each foe in ranks 1 and 2.",
+"text": "Deal 5 to each foe in ranks 1 and 2. Exhaust unless this is first in the Ordo.",
 "cls": "duelist",
 "use": [
 1,
@@ -12725,18 +12781,22 @@
 ],
 "art": "du_sweep",
 "up": {
-"text": "Deal 5 to each foe in ranks 1 and 2.",
+"text": "Deal 6 to each foe in ranks 1 and 2. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 5,
+"n": 6,
 "if": "t.rank<=2"
 }
 ]
 },
 "flavour": "Two foes in reach is one foe too many. For them.",
 "note": "The Duelist's blade cuts a flat arc across the front of the nave.",
-"arch": "bladedancer"
+"arch": "bladedancer",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "du_arc_cut": {
 "name": "Arc Cut",
@@ -12843,18 +12903,18 @@
 "fx": [
 {
 "t": "dmg",
-"n": 2,
+"n": 3,
 "per": "t.mark",
 "k": 3,
-"max": 5
+"max": 6
 },
 {
 "t": "dmg",
-"n": 3,
+"n": 4,
 "if": "t.moved"
 }
 ],
-"text": "Deal 2, or 5 if the target is Marked. If it was moved this round, hit it again for 3.",
+"text": "Deal 3, or 6 if the target is Marked. If it was moved this round, hit it again for 4. Exhaust unless it is played on a Handoff.",
 "cls": "duelist",
 "use": [
 1,
@@ -12868,25 +12928,29 @@
 ],
 "art": "du_measure_the_neck",
 "up": {
-"text": "Deal 3, or 6 if the target is Marked. If it was moved this round, hit it again for 4.",
+"text": "Deal 4, or 7 if the target is Marked. If it was moved this round, hit it again for 5. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 4,
 "per": "t.mark",
 "k": 3,
-"max": 6
+"max": 7
 },
 {
 "t": "dmg",
-"n": 4,
+"n": 5,
 "if": "t.moved"
 }
 ]
 },
 "flavour": "Dragged in, stumbling, neck bare. The headsman has waited for exactly this.",
 "note": "The Bulwark's hook drags a foe forward and the Executioner's blade is already falling.",
-"arch": "executioner+bulwark_hook"
+"arch": "executioner+bulwark_hook",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "du_haul_forward": {
 "name": "Haul Forward",
@@ -12994,16 +13058,16 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "stress",
-"n": -3,
+"n": -4,
 "to": "all_allies",
 "if": "killed"
 }
 ],
-"text": "Deal 4. If it kills, every hero sheds 3 stress.",
+"text": "Deal 6. If it kills, every hero sheds 4 stress. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -13017,15 +13081,15 @@
 ],
 "art": "du_the_crowd_watches",
 "up": {
-"text": "Deal 6. If it kills, every hero sheds 4 stress.",
+"text": "Deal 8. If it kills, every hero sheds 5 stress. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 6
+"n": 8
 },
 {
 "t": "stress",
-"n": -4,
+"n": -5,
 "to": "all_allies",
 "if": "killed"
 }
@@ -13033,7 +13097,10 @@
 },
 "flavour": "A clean kill is a mercy to everyone watching.",
 "note": "A foe falls under the black hood's stroke; behind it the company breathes out.",
-"arch": "executioner"
+"arch": "executioner",
+"kw": [
+"Exhaust"
+]
 },
 "du_weigh_the_wound": {
 "name": "Weigh the Wound",
@@ -13477,14 +13544,14 @@
 },
 {
 "t": "block",
-"n": 3
+"n": 4
 },
 {
 "t": "bank",
-"n": 1
+"n": 2
 }
 ],
-"text": "Retreat 1. Gain 3 Block. Bank 1.",
+"text": "Retreat 1. Gain 4 Block. Bank 2. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -13493,7 +13560,7 @@
 "cat": "physical",
 "art": "du_give_ground",
 "up": {
-"text": "Retreat 1. Gain 5 Block. Bank 1.",
+"text": "Retreat 1. Gain 6 Block. Bank 2. Exhaust.",
 "fx": [
 {
 "t": "retreat",
@@ -13501,17 +13568,20 @@
 },
 {
 "t": "block",
-"n": 5
+"n": 6
 },
 {
 "t": "bank",
-"n": 1
+"n": 2
 }
 ]
 },
 "flavour": "A fencing master yields a step to keep the measure. Never more.",
 "note": "The Duelist steps back behind the Bulwark's door, blade still up.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+]
 },
 "du_slip_and_cut": {
 "name": "Slip",
@@ -14137,7 +14207,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 6
 },
 {
 "t": "status",
@@ -14147,7 +14217,7 @@
 "if": "killed"
 }
 ],
-"text": "Deal 4. If it kills, gain 1 Thrift.",
+"text": "Deal 6. If it kills, gain 1 Thrift. Exhaust unless this is last in the Ordo.",
 "cls": "duelist",
 "use": [
 1,
@@ -14161,11 +14231,11 @@
 ],
 "art": "du_next_in_line",
 "up": {
-"text": "Deal 6. If it kills, gain 1 Thrift.",
+"text": "Deal 8. If it kills, gain 1 Thrift. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 6
+"n": 8
 },
 {
 "t": "status",
@@ -14178,7 +14248,11 @@
 },
 "flavour": "One down. The block is cleaned. Next.",
 "note": "The Executioner steps over a fallen foe toward the one behind it.",
-"arch": "executioner"
+"arch": "executioner",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "du_bled_pale": {
 "name": "Pallor",
@@ -14247,7 +14321,8 @@
 "t": "dmg",
 "n": 0,
 "per": "consumed",
-"k": 2
+"k": 3,
+"max": 36
 },
 {
 "t": "heal",
@@ -14257,7 +14332,7 @@
 "to": "lowest_ally"
 }
 ],
-"text": "Consume the target's Bleed. Deal 2 per stack. The most wounded hero heals 1 per stack.",
+"text": "Consume the target's Bleed. Deal 3 per stack, up to 36. The most wounded hero heals 1 per stack. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -14272,7 +14347,7 @@
 ],
 "art": "du_drain_the_bowl",
 "up": {
-"text": "Consume the target's Bleed. Deal 3 per stack. The most wounded hero heals 1 per stack.",
+"text": "Consume the target's Bleed. Deal 4 per stack, up to 48. The most wounded hero heals 1 per stack. Exhaust.",
 "fx": [
 {
 "t": "consume",
@@ -14282,7 +14357,8 @@
 "t": "dmg",
 "n": 0,
 "per": "consumed",
-"k": 3
+"k": 4,
+"max": 48
 },
 {
 "t": "heal",
@@ -14295,7 +14371,10 @@
 },
 "flavour": "Every barber's bowl is emptied in the end. Into someone.",
 "note": "The Bloodletter tips the full bowl; the red runs from the foe to a wounded hero.",
-"arch": "bloodletter"
+"arch": "bloodletter",
+"kw": [
+"Exhaust"
+]
 },
 "du_haemorrhage": {
 "name": "Haemorrhage",
@@ -17579,11 +17658,11 @@
 "fx": [
 {
 "t": "apply_attuned",
-"n": 1,
+"n": 2,
 "attr": "volatile"
 }
 ],
-"text": "Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned course.",
+"text": "Costs 1 less if another hero is already in the Ordo. Apply 2 Volatile of your attuned course. Exhaust unless it is played on a Handoff.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17599,9 +17678,10 @@
 ],
 "art": "el_spark",
 "up": {
-"text": "Retain. Costs 1 less if another hero is already in the Ordo. Apply 1 Volatile of your attuned course.",
+"text": "Retain. Costs 1 less if another hero is already in the Ordo. Apply 2 Volatile of your attuned course. Exhaust unless it is played on a Handoff.",
 "kw": [
-"Retain"
+"Retain",
+"Exhaust"
 ]
 },
 "flavour": "A spark is cheap. What it lands on is not.",
@@ -17611,7 +17691,11 @@
 "per": "others",
 "k": 1,
 "max": 1
-}
+},
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "el_twin_sigil": {
 "name": "Twin Glyphs",
@@ -18918,15 +19002,15 @@
 "fx": [
 {
 "t": "apply_next",
-"n": 1,
+"n": 2,
 "attr": "volatile"
 },
 {
 "t": "dmg",
-"n": 1
+"n": 2
 }
 ],
-"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of a course you choose. Deal 1.",
+"text": "Costs 1 less if 2 or more heroes are already in the Ordo. Apply 2 Volatile of a course you choose. Deal 2. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -18942,9 +19026,10 @@
 ],
 "art": "el_second_spark",
 "up": {
-"text": "Retain. Costs 1 less if 2 or more heroes are already in the Ordo. Apply 1 Volatile of a course you choose. Deal 1.",
+"text": "Retain. Costs 1 less if 2 or more heroes are already in the Ordo. Apply 2 Volatile of a course you choose. Deal 2. Exhaust.",
 "kw": [
-"Retain"
+"Retain",
+"Exhaust"
 ]
 },
 "flavour": "The first spark lit nothing. The second never misses.",
@@ -18954,7 +19039,10 @@
 "per": "heroes",
 "k": 0.5,
 "max": 1
-}
+},
+"kw": [
+"Exhaust"
+]
 },
 "el_cascade": {
 "name": "Cascade",
@@ -19026,10 +19114,10 @@
 },
 {
 "t": "dmg",
-"n": 3
+"n": 6
 }
 ],
-"text": "Copy every course on the target to the foes beside it. Deal 3.",
+"text": "Copy every course on the target to the foes beside it. Deal 6. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19045,7 +19133,7 @@
 ],
 "art": "el_blot_spread",
 "up": {
-"text": "Copy every course on the target to the foes beside it. Deal 5.",
+"text": "Copy every course on the target to the foes beside it. Deal 8. Exhaust.",
 "fx": [
 {
 "t": "spread",
@@ -19054,13 +19142,16 @@
 },
 {
 "t": "dmg",
-"n": 5
+"n": 8
 }
 ]
 },
 "flavour": "Blot one line and the page beneath drinks it too.",
 "note": "The ink on one foe bleeds sideways into its neighbours like a blot through vellum.",
-"arch": "catalyst+prismatic"
+"arch": "catalyst+prismatic",
+"kw": [
+"Exhaust"
+]
 },
 "el_count_the_colours": {
 "name": "Abacus",
@@ -19265,10 +19356,10 @@
 },
 {
 "t": "block",
-"n": 4
+"n": 8
 }
 ],
-"text": "Gain 1 Focus for each different course on the foes. Gain 4 Block.",
+"text": "Gain 1 Focus for each different course on the foes. Gain 8 Block. Exhaust.",
 "cls": "elementalist",
 "use": [
 1,
@@ -19279,7 +19370,7 @@
 "cat": "attuned",
 "art": "el_read_the_colours",
 "up": {
-"text": "Gain 1 Focus for each different course on the foes. Gain 6 Block.",
+"text": "Gain 1 Focus for each different course on the foes. Gain 10 Block. Exhaust.",
 "fx": [
 {
 "t": "status",
@@ -19291,13 +19382,16 @@
 },
 {
 "t": "block",
-"n": 6
+"n": 10
 }
 ]
 },
 "flavour": "The field is a page. Every colour on it is a word.",
 "note": "The Prismatic pauses mid-fight, eyes moving over the painted foes as if reading a line.",
-"arch": "prismatic+accumulator"
+"arch": "prismatic+accumulator",
+"kw": [
+"Exhaust"
+]
 },
 "el_strip_the_plate": {
 "name": "Strip the Plate",
@@ -19429,15 +19523,15 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "volatile",
 "per": "t.lightning",
 "k": 1,
-"max": 4
+"max": 5
 }
 ],
-"text": "Apply 1 Volatile Water, plus 1 for each Lightning on the target, up to 4.",
+"text": "Apply 2 Volatile Water, plus 1 for each Lightning on the target, up to 5. Exhaust unless this is first in the Ordo.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19453,22 +19547,26 @@
 ],
 "art": "el_ground_the_arc",
 "up": {
-"text": "Apply 2 Volatile Water, plus 1 for each Lightning on the target, up to 5.",
+"text": "Apply 3 Volatile Water, plus 1 for each Lightning on the target, up to 6. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "volatile",
 "per": "t.lightning",
 "k": 1,
-"max": 5
+"max": 6
 }
 ]
 },
 "flavour": "The Duelist leaves the sparks. Water gives them somewhere to go.",
 "note": "Deep-blue ink splashes a foe still crackling from the Duelist's cuts, and the spark runs everywhere.",
-"arch": "catalyst+duelist_lightning"
+"arch": "catalyst+duelist_lightning",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "el_cold_for_the_void": {
 "name": "Ice Phial",
@@ -19478,15 +19576,15 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "volatile",
 "per": "t.void",
 "k": 1,
-"max": 4
+"max": 5
 }
 ],
-"text": "Apply 1 Volatile Frost, plus 1 for each Void on the target, up to 4.",
+"text": "Apply 2 Volatile Frost, plus 1 for each Void on the target, up to 5. Exhaust unless this is last in the Ordo.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19502,22 +19600,26 @@
 ],
 "art": "el_cold_for_the_void",
 "up": {
-"text": "Apply 2 Volatile Frost, plus 1 for each Void on the target, up to 5.",
+"text": "Apply 3 Volatile Frost, plus 1 for each Void on the target, up to 6. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "volatile",
 "per": "t.void",
 "k": 1,
-"max": 5
+"max": 6
 }
 ]
 },
 "flavour": "The Augur opens the hole. Frost is what falls into it.",
 "note": "Pale-blue ink meets the violet-black the Oracle laid, and a foe goes still as a carving.",
-"arch": "accumulator+oracle_void"
+"arch": "accumulator+oracle_void",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "el_deep_cold": {
 "name": "Freeze",
@@ -19532,7 +19634,7 @@
 },
 {
 "t": "block",
-"n": 3,
+"n": 6,
 "to": "self"
 },
 {
@@ -19542,7 +19644,7 @@
 "if": "flasks_used"
 }
 ],
-"text": "Turn all Water on the target into Frost. Gain 3 Block. Dosed: gain 4 more.",
+"text": "Turn all Water on the target into Frost. Gain 6 Block. Dosed: gain 4 more. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -19557,11 +19659,12 @@
 4
 ],
 "kw": [
-"Dosed"
+"Dosed",
+"Exhaust"
 ],
 "art": "el_deep_cold",
 "up": {
-"text": "Turn all Water on the target into Frost. Gain 5 Block. Dosed: gain 4 more.",
+"text": "Turn all Water on the target into Frost. Gain 8 Block. Dosed: gain 4 more. Exhaust.",
 "fx": [
 {
 "t": "convert",
@@ -19570,7 +19673,7 @@
 },
 {
 "t": "block",
-"n": 5,
+"n": 8,
 "to": "self"
 },
 {
@@ -22164,11 +22267,11 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "hex",
 "per": "vigour_left",
-"k": 2,
-"max": 6
+"k": 3,
+"max": 9
 },
 {
 "t": "stress",
@@ -22176,7 +22279,7 @@
 "to": "self"
 }
 ],
-"text": "Apply 2 Hex, plus 2 per vigour left unspent this round, at most 6. Shed 3 stress.",
+"text": "Apply 3 Hex, plus 3 per vigour left unspent this round, at most 9. Shed 3 stress. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -22192,15 +22295,15 @@
 ],
 "art": "whispered_name",
 "up": {
-"text": "Apply 3 Hex, plus 2 per vigour left unspent this round, at most 7. Shed 4 stress.",
+"text": "Apply 4 Hex, plus 3 per vigour left unspent this round, at most 10. Shed 4 stress. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "hex",
 "per": "vigour_left",
-"k": 2,
-"max": 7
+"k": 3,
+"max": 10
 },
 {
 "t": "stress",
@@ -22211,7 +22314,10 @@
 },
 "flavour": "Everything has a name. Say it into the straw.",
 "note": "The Hexweaver whispers into a poppet's ear, eyes on the foe.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+]
 },
 "rotting_word": {
 "name": "Rotting Word",
@@ -22327,7 +22433,7 @@
 },
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "hex"
 },
 {
@@ -22337,7 +22443,7 @@
 "if": "t.rank<=1"
 }
 ],
-"text": "Pull the target 1 rank forward. Apply 2 Hex, and 2 more if it now stands in rank 1.",
+"text": "Pull the target 1 rank forward. Apply 3 Hex, and 2 more if it now stands in rank 1. Exhaust unless it is played on a Handoff.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -22352,7 +22458,7 @@
 ],
 "art": "hags_finger",
 "up": {
-"text": "Pull the target 1 rank forward. Apply 3 Hex, and 3 more if it now stands in rank 1.",
+"text": "Pull the target 1 rank forward. Apply 4 Hex, and 3 more if it now stands in rank 1. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "pull",
@@ -22360,7 +22466,7 @@
 },
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "hex"
 },
 {
@@ -22373,7 +22479,11 @@
 },
 "flavour": "Come here, little one. Closer.",
 "note": "A crooked finger beckons; a foe stumbles forward out of its rank.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "salt_the_threshold": {
 "name": "Salted Threshold",
@@ -22383,14 +22493,14 @@
 "fx": [
 {
 "t": "ward",
-"n": 1
+"n": 2
 },
 {
 "t": "stress",
 "n": -1
 }
 ],
-"text": "Every hero gains 1 Ward and sheds 1 stress.",
+"text": "Every hero gains 2 Ward and sheds 1 stress. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -22400,11 +22510,11 @@
 "cat": "void",
 "art": "salt_the_threshold",
 "up": {
-"text": "Every hero gains 1 Ward and sheds 2 stress.",
+"text": "Every hero gains 2 Ward and sheds 2 stress. Exhaust.",
 "fx": [
 {
 "t": "ward",
-"n": 1
+"n": 2
 },
 {
 "t": "stress",
@@ -22414,7 +22524,10 @@
 },
 "flavour": "Nothing crosses a salt line without asking first.",
 "note": "The Hexweaver pours a line of salt across the floor in front of the company.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+]
 },
 "tithe_of_blood": {
 "name": "Cut Palm",
@@ -22939,7 +23052,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 2
+"n": 3
 },
 {
 "t": "dmg",
@@ -22948,7 +23061,7 @@
 "if": "t.hex>0"
 }
 ],
-"text": "Deal 2 to every foe, and 1 more to each foe with Hex.",
+"text": "Deal 3 to every foe, and 1 more to each foe with Hex. Exhaust unless this is first in the Ordo.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -22964,11 +23077,11 @@
 ],
 "art": "dirge",
 "up": {
-"text": "Deal 3 to every foe, and 1 more to each foe with Hex.",
+"text": "Deal 4 to every foe, and 1 more to each foe with Hex. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 3
+"n": 4
 },
 {
 "t": "dmg",
@@ -22980,7 +23093,11 @@
 },
 "flavour": "We sing it now so no one has to later.",
 "note": "The Hexweaver hums low over a ring of candles; the foes' line sags.",
-"arch": "doomsayer"
+"arch": "doomsayer",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "hasten_the_end": {
 "name": "Coffin Nail",
@@ -22990,12 +23107,12 @@
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 5,
 "per": "t.doom",
 "k": 0.5
 }
 ],
-"text": "Deal 3, plus 1 per 2 Doom on the target.",
+"text": "Deal 5, plus 1 per 2 Doom on the target. Exhaust unless this is last in the Ordo.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -23011,11 +23128,11 @@
 ],
 "art": "hasten_the_end",
 "up": {
-"text": "Deal 5, plus 1 per 2 Doom on the target.",
+"text": "Deal 7, plus 1 per 2 Doom on the target. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 5,
+"n": 7,
 "per": "t.doom",
 "k": 0.5
 }
@@ -23023,7 +23140,11 @@
 },
 "flavour": "It was always going to happen. Why wait?",
 "note": "The Doomsayer brings the bell staff down on a doomed foe's head.",
-"arch": "doomsayer"
+"arch": "doomsayer",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "mirror_shard": {
 "name": "Mirror Shard",
@@ -23283,11 +23404,11 @@
 },
 {
 "t": "status",
-"n": 2,
+"n": 5,
 "s": "hex"
 }
 ],
-"text": "Move every ailment off the other hero carrying the most onto the target. Apply 2 Hex.",
+"text": "Move every ailment off the other hero carrying the most onto the target. Apply 5 Hex. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -23303,7 +23424,7 @@
 ],
 "art": "hand_it_back",
 "up": {
-"text": "Move every ailment off the other hero carrying the most onto the target. Apply 3 Hex.",
+"text": "Move every ailment off the other hero carrying the most onto the target. Apply 6 Hex. Exhaust.",
 "fx": [
 {
 "t": "transfer",
@@ -23311,14 +23432,17 @@
 },
 {
 "t": "status",
-"n": 3,
+"n": 6,
 "s": "hex"
 }
 ]
 },
 "flavour": "You dropped this.",
 "note": "The Mirrorhex wipes a hero's sores onto the glass and turns it toward a foe.",
-"arch": "mirrorhex+pactbound"
+"arch": "mirrorhex+pactbound",
+"kw": [
+"Exhaust"
+]
 },
 "bind_the_fear": {
 "name": "Horseshoe",
@@ -24073,7 +24197,7 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "doom"
 },
 {
@@ -24084,11 +24208,11 @@
 },
 {
 "t": "status",
-"n": 1,
+"n": 2,
 "s": "hex"
 }
 ],
-"text": "Apply 2 Doom and 1 Hex to every foe, and 2 more Doom to each foe that was Delayed this round.",
+"text": "Apply 3 Doom and 2 Hex to every foe, and 2 more Doom to each foe that was Delayed this round. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -24104,11 +24228,11 @@
 ],
 "art": "passing_bell",
 "up": {
-"text": "Apply 3 Doom and 1 Hex to every foe, and 2 more Doom to each foe that was Delayed this round.",
+"text": "Apply 4 Doom and 2 Hex to every foe, and 2 more Doom to each foe that was Delayed this round. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "doom"
 },
 {
@@ -24119,14 +24243,17 @@
 },
 {
 "t": "status",
-"n": 1,
+"n": 2,
 "s": "hex"
 }
 ]
 },
 "flavour": "Rung for the dying, so the living know to pray.",
 "note": "The Doomsayer rings the handbell slowly, walking along the foes' line.",
-"arch": "doomsayer+oracle_delay"
+"arch": "doomsayer+oracle_delay",
+"kw": [
+"Exhaust"
+]
 },
 "lych_gate": {
 "name": "Lych Gate",
@@ -27757,15 +27884,15 @@
 },
 {
 "t": "dmg",
-"n": 3
+"n": 4
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void"
 }
 ],
-"text": "Pull the target forward 1. Deal 3. Apply 1 Void.",
+"text": "Pull the target forward 1. Deal 4. Apply 2 Void. Exhaust unless this is first in the Ordo.",
 "cls": "oracle",
 "use": [
 2,
@@ -27782,7 +27909,7 @@
 "attr": "stable",
 "art": "or_pull_the_thread",
 "up": {
-"text": "Pull the target forward 1. Deal 5. Apply 1 Void.",
+"text": "Pull the target forward 1. Deal 6. Apply 2 Void. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "pull",
@@ -27790,18 +27917,22 @@
 },
 {
 "t": "dmg",
-"n": 5
+"n": 6
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void"
 }
 ]
 },
 "flavour": "Every fate has a loose end. Pull.",
 "note": "A red thread from the Fatebinder's quill hooks a back-rank foe forward.",
-"arch": "fatebinder+bulwark_rank"
+"arch": "fatebinder+bulwark_rank",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "or_void_lance": {
 "name": "Void Lance",
@@ -27863,14 +27994,14 @@
 "fx": [
 {
 "t": "ward",
-"n": 3
+"n": 5
 },
 {
 "t": "stress",
 "n": -3
 }
 ],
-"text": "A hero gains 3 Ward and sheds 3 stress.",
+"text": "A hero gains 5 Ward and sheds 3 stress. Exhaust.",
 "cls": "oracle",
 "use": [
 2,
@@ -27880,11 +28011,11 @@
 "cat": "void",
 "art": "or_starlit_ward",
 "up": {
-"text": "A hero gains 4 Ward and sheds 4 stress.",
+"text": "A hero gains 6 Ward and sheds 4 stress. Exhaust.",
 "fx": [
 {
 "t": "ward",
-"n": 4
+"n": 6
 },
 {
 "t": "stress",
@@ -27894,7 +28025,10 @@
 },
 "flavour": "Stars do not move for the storm. Stand behind them.",
 "note": "A ring of tiny stars circles an ally's head like a halo.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+]
 },
 "or_event_horizon": {
 "name": "Abyss",
@@ -27963,11 +28097,11 @@
 },
 {
 "t": "stress",
-"n": -3,
+"n": -5,
 "to": "all_allies"
 }
 ],
-"text": "Mark the target. Every hero sheds 3 stress.",
+"text": "Mark the target. Every hero sheds 5 stress. Exhaust.",
 "cls": "oracle",
 "use": [
 2,
@@ -27983,7 +28117,7 @@
 ],
 "art": "or_hollow_gaze",
 "up": {
-"text": "Mark the target. Every hero sheds 5 stress.",
+"text": "Mark the target. Every hero sheds 7 stress. Exhaust.",
 "fx": [
 {
 "t": "status",
@@ -27992,14 +28126,17 @@
 },
 {
 "t": "stress",
-"n": -5,
+"n": -7,
 "to": "all_allies"
 }
 ]
 },
 "flavour": "It turns its blindfold on you. The company breathes out.",
 "note": "The Oracle's blind face turns toward one foe; the others seem to shrink.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+]
 },
 "or_unmaking": {
 "name": "Unmaking",
@@ -28012,10 +28149,10 @@
 },
 {
 "t": "dmg",
-"n": 4
+"n": 5
 }
 ],
-"text": "Take the target's Block. Deal 4.",
+"text": "Take the target's Block. Deal 5. Exhaust unless it is played on a Handoff.",
 "cls": "oracle",
 "use": [
 2,
@@ -28031,20 +28168,24 @@
 ],
 "art": "or_unmaking",
 "up": {
-"text": "Take the target's Block. Deal 6.",
+"text": "Take the target's Block. Deal 7. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "steal_block"
 },
 {
 "t": "dmg",
-"n": 6
+"n": 7
 }
 ]
 },
 "flavour": "What you built, the dark unbuilds, and gives to me.",
 "note": "A foe's shield crumbles into motes that drift to the Oracle's robe.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "or_blind_spot": {
 "name": "Blind Spot",
@@ -28059,7 +28200,7 @@
 },
 {
 "t": "ward",
-"n": 1
+"n": 3
 },
 {
 "t": "block",
@@ -28067,7 +28208,7 @@
 "if": "t.taunt"
 }
 ],
-"text": "A hero dodges the next hit and gains 1 Ward. If they Taunt, they also gain 4 Block.",
+"text": "A hero dodges the next hit and gains 3 Ward. If they Taunt, they also gain 4 Block. Exhaust.",
 "cls": "oracle",
 "use": [
 2,
@@ -28077,7 +28218,7 @@
 "cat": "void",
 "art": "or_blind_spot",
 "up": {
-"text": "A hero dodges the next hit and gains 2 Ward. If they Taunt, they also gain 5 Block.",
+"text": "A hero dodges the next hit and gains 4 Ward. If they Taunt, they also gain 5 Block. Exhaust.",
 "fx": [
 {
 "t": "status",
@@ -28086,7 +28227,7 @@
 },
 {
 "t": "ward",
-"n": 2
+"n": 4
 },
 {
 "t": "block",
@@ -28097,7 +28238,10 @@
 },
 "flavour": "The blow comes from where you are not looking. So look away.",
 "note": "An ally steps aside a hair's breadth as a blade passes.",
-"arch": "core+bulwark_taunt"
+"arch": "core+bulwark_taunt",
+"kw": [
+"Exhaust"
+]
 },
 "or_reverse_the_glass": {
 "name": "Armillary Sphere",
@@ -28739,15 +28883,15 @@
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 7
 },
 {
 "t": "prime",
-"n": 5,
+"n": 6,
 "if": "killed"
 }
 ],
-"text": "Deal 5. If it kills, Prime 5.",
+"text": "Deal 7. If it kills, Prime 6. Exhaust.",
 "cls": "oracle",
 "use": [
 2,
@@ -28763,22 +28907,25 @@
 ],
 "art": "or_fates_edge",
 "up": {
-"text": "Deal 7. If it kills, Prime 6.",
+"text": "Deal 9. If it kills, Prime 7. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 7
+"n": 9
 },
 {
 "t": "prime",
-"n": 6,
+"n": 7,
 "if": "killed"
 }
 ]
 },
 "flavour": "One thread cut. The next blow is already falling.",
 "note": "A foe falls; its red thread whips toward the next in line.",
-"arch": "fatebinder+augur"
+"arch": "fatebinder+augur",
+"kw": [
+"Exhaust"
+]
 },
 "or_cut_the_cord": {
 "name": "Cut Short",
@@ -30630,14 +30777,14 @@
 "fx": [
 {
 "t": "block",
-"n": 3,
+"n": 4,
 "per": "heroes_before",
 "k": 2,
-"max": 6,
+"max": 8,
 "to": "all_allies"
 }
 ],
-"text": "Every hero gains 3 Block, plus 2 per other hero who has acted before this in the Ordo, at most 6 each.",
+"text": "Every hero gains 4 Block, plus 2 per other hero who has acted before this in the Ordo, at most 8 each. Exhaust unless this is last in the Ordo.",
 "cls": "oracle",
 "use": [
 2,
@@ -30647,21 +30794,25 @@
 "cat": "void",
 "art": "or_woven_mantle",
 "up": {
-"text": "Every hero gains 4 Block, plus 3 per other hero who has acted before this in the Ordo, at most 8 each.",
+"text": "Every hero gains 5 Block, plus 3 per other hero who has acted before this in the Ordo, at most 10 each. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "block",
-"n": 4,
+"n": 5,
 "per": "heroes_before",
 "k": 3,
-"max": 8,
+"max": 10,
 "to": "all_allies"
 }
 ]
 },
 "flavour": "A cloak of every fate we have bent today.",
 "note": "A red-script mantle settles over the whole company.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "or_scarlet_line": {
 "name": "Scarlet Line",
@@ -31805,13 +31956,13 @@
 "fx": [
 {
 "t": "dmg",
-"n": 2,
+"n": 4,
 "per": "held_total",
 "k": 1,
-"max": 9
+"max": 12
 }
 ],
-"text": "Deal 2, plus 1 per stack you hold, at most 9 in all.",
+"text": "Deal 4, plus 1 per stack you hold, at most 12 in all. Exhaust unless this is last in the Ordo.",
 "cls": "vessel",
 "use": [
 2,
@@ -31825,20 +31976,24 @@
 ],
 "art": "ve_weight_of_it",
 "up": {
-"text": "Deal 3, plus 1 per stack you hold, at most 12 in all.",
+"text": "Deal 5, plus 1 per stack you hold, at most 15 in all. Exhaust unless this is last in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 3,
+"n": 5,
 "per": "held_total",
 "k": 1,
-"max": 12
+"max": 15
 }
 ]
 },
 "flavour": "You laid all of this on them. Feel what it weighs.",
 "note": "The Vessel lowers one open palm onto a foe and the foe sags as if under a millstone.",
-"arch": "hearth"
+"arch": "hearth",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
 },
 "ve_hearthstone": {
 "name": "Fireside",
@@ -31949,16 +32104,16 @@
 },
 {
 "t": "block",
-"n": 3,
+"n": 6,
 "to": "self"
 },
 {
 "t": "block",
-"n": 4,
+"n": 5,
 "if": "t.taunt>0"
 }
 ],
-"text": "Take all of an adjacent hero's largest course. Gain 3 Block. If that hero has Taunt, they gain 4 Block.",
+"text": "Take all of an adjacent hero's largest course. Gain 6 Block. If that hero has Taunt, they gain 5 Block. Exhaust.",
 "cls": "vessel",
 "use": [
 1,
@@ -31969,7 +32124,7 @@
 "cat": "physical",
 "art": "ve_shoulder_it",
 "up": {
-"text": "Take all of an adjacent hero's largest course. Gain 4 Block. If that hero has Taunt, they gain 6 Block.",
+"text": "Take all of an adjacent hero's largest course. Gain 7 Block. If that hero has Taunt, they gain 7 Block. Exhaust.",
 "fx": [
 {
 "t": "take",
@@ -31978,19 +32133,22 @@
 },
 {
 "t": "block",
-"n": 4,
+"n": 7,
 "to": "self"
 },
 {
 "t": "block",
-"n": 6,
+"n": 7,
 "if": "t.taunt>0"
 }
 ]
 },
 "flavour": "You hold the door. I will hold what comes through it.",
 "note": "The Vessel stands at the Bulwark's back, drawing a green rot off the door-shield into the skin.",
-"arch": "hearth+bulwark_taunt"
+"arch": "hearth+bulwark_taunt",
+"kw": [
+"Exhaust"
+]
 },
 "ve_come_to_me": {
 "name": "Clarion",
@@ -32260,15 +32418,15 @@
 },
 {
 "t": "take",
-"n": 2,
+"n": 3,
 "e": "largest"
 },
 {
 "t": "dmg",
-"n": 2
+"n": 3
 }
 ],
-"text": "If the target carries 2 or more different courses, draw 1 more card next round. Take up to 2 stacks of its largest course. Deal 2.",
+"text": "If the target carries 2 or more different courses, draw 1 more card next round. Take up to 3 stacks of its largest course. Deal 3. Exhaust unless it is played on a Handoff.",
 "cls": "vessel",
 "use": [
 2,
@@ -32282,7 +32440,7 @@
 ],
 "art": "ve_taste",
 "up": {
-"text": "If the target carries 2 or more different courses, draw 1 more card next round. Take up to 2 stacks of its largest course. Deal 4.",
+"text": "If the target carries 2 or more different courses, draw 1 more card next round. Take up to 3 stacks of its largest course. Deal 5. Exhaust unless it is played on a Handoff.",
 "fx": [
 {
 "t": "draw",
@@ -32292,18 +32450,22 @@
 },
 {
 "t": "take",
-"n": 2,
+"n": 3,
 "e": "largest"
 },
 {
 "t": "dmg",
-"n": 4
+"n": 5
 }
 ]
 },
 "flavour": "Salt, smoke, copper. I know what you are made of now.",
 "note": "The Vessel touches a fingertip to a foe's stained hide, then to its own unclenched lips.",
-"arch": "mouth+elementalist_courses"
+"arch": "mouth+elementalist_courses",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
 },
 "ve_other_half": {
 "name": "Diptych",
@@ -32364,11 +32526,11 @@
 "fx": [
 {
 "t": "dmg",
-"n": 3
+"n": 4
 },
 {
 "t": "give",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -32380,7 +32542,7 @@
 "if": "t.mark>0"
 }
 ],
-"text": "Deal 3. Give up to 2 Water to the target. If it is Marked, also give it up to 2 Volatile Water.",
+"text": "Deal 4. Give up to 3 Water to the target. If it is Marked, also give it up to 2 Volatile Water. Exhaust unless this is first in the Ordo.",
 "cls": "vessel",
 "use": [
 2,
@@ -32394,15 +32556,15 @@
 ],
 "art": "ve_soak_the_mark",
 "up": {
-"text": "Deal 4. Give up to 3 Water to the target. If it is Marked, also give it up to 3 Volatile Water.",
+"text": "Deal 5. Give up to 4 Water to the target. If it is Marked, also give it up to 3 Volatile Water. Exhaust unless this is first in the Ordo.",
 "fx": [
 {
 "t": "dmg",
-"n": 4
+"n": 5
 },
 {
 "t": "give",
-"n": 3,
+"n": 4,
 "e": "water",
 "attr": "stable"
 },
@@ -32417,7 +32579,11 @@
 },
 "flavour": "Wet the place the blade will find. Lightning loves water.",
 "note": "The Vessel lays a wet palm on the spot the Duelist marked; the deep blue band runs dry.",
-"arch": "mouth+duelist_mark"
+"arch": "mouth+duelist_mark",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
 },
 "ve_second_mouthful": {
 "name": "Honey",
@@ -33085,16 +33251,16 @@
 "n": 0,
 "per": "consumed",
 "k": 0.5,
-"max": 5,
+"max": 7,
 "to": "all_allies"
 },
 {
 "t": "stress",
-"n": -4,
+"n": -6,
 "to": "all_allies"
 }
 ],
-"text": "Costs 1 less if 2 or more other heroes are already in the Ordo. Give everything you hold to the target. Every hero heals 1 per 2 stacks given, at most 5, and sheds 4 stress.",
+"text": "Costs 1 less if 2 or more other heroes are already in the Ordo. Give everything you hold to the target. Every hero heals 1 per 2 stacks given, at most 7, and sheds 6 stress. Exhaust.",
 "cls": "vessel",
 "use": [
 2,
@@ -33108,7 +33274,7 @@
 ],
 "art": "ve_unclench",
 "up": {
-"text": "Costs 1 less if 2 or more other heroes are already in the Ordo. Give everything you hold to the target. Every hero heals 1 per 2 stacks given, at most 7, and sheds 6 stress.",
+"text": "Costs 1 less if 2 or more other heroes are already in the Ordo. Give everything you hold to the target. Every hero heals 1 per 2 stacks given, at most 9, and sheds 8 stress. Exhaust.",
 "fx": [
 {
 "t": "give",
@@ -33121,12 +33287,12 @@
 "n": 0,
 "per": "consumed",
 "k": 0.5,
-"max": 7,
+"max": 9,
 "to": "all_allies"
 },
 {
 "t": "stress",
-"n": -6,
+"n": -8,
 "to": "all_allies"
 }
 ]
@@ -33138,7 +33304,10 @@
 "per": "others",
 "k": 0.5,
 "max": 1
-}
+},
+"kw": [
+"Exhaust"
+]
 },
 "ve_warm_room": {
 "name": "Warming Room",
@@ -33679,16 +33848,16 @@
 },
 {
 "t": "dmg",
-"n": 3
+"n": 6
 },
 {
 "t": "give",
-"n": 3,
+"n": 4,
 "e": "largest",
 "attr": "stable"
 }
 ],
-"text": "Strip the target's Ward. Deal 3. Give up to 3 stacks of your largest held course to the target.",
+"text": "Strip the target's Ward. Deal 6. Give up to 4 stacks of your largest held course to the target. Exhaust.",
 "cls": "vessel",
 "use": [
 2,
@@ -33702,7 +33871,7 @@
 ],
 "art": "ve_spit_through",
 "up": {
-"text": "Strip the target's Ward. Deal 4. Give up to 4 stacks of your largest held course to the target.",
+"text": "Strip the target's Ward. Deal 7. Give up to 5 stacks of your largest held course to the target. Exhaust.",
 "fx": [
 {
 "t": "consume",
@@ -33710,11 +33879,11 @@
 },
 {
 "t": "dmg",
-"n": 4
+"n": 7
 },
 {
 "t": "give",
-"n": 4,
+"n": 5,
 "e": "largest",
 "attr": "stable"
 }
@@ -33722,7 +33891,10 @@
 },
 "flavour": "A ward keeps out what is thrown. This is poured.",
 "note": "A foe's glimmering ward cracks under the Vessel's palm and the held ink runs through.",
-"arch": "mouth"
+"arch": "mouth",
+"kw": [
+"Exhaust"
+]
 },
 "ve_split_tongue": {
 "name": "Pentecost",
@@ -40407,17 +40579,17 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "bleed"
 },
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "bleed",
 "if": "t.mark>0"
 }
 ],
-"text": "Apply 2 Bleed. If the target is Marked, apply 3 more.",
+"text": "Apply 3 Bleed. If the target is Marked, apply 4 more. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -40432,16 +40604,16 @@
 ],
 "art": "du_opened_seam",
 "up": {
-"text": "Apply 3 Bleed. If the target is Marked, apply 3 more.",
+"text": "Apply 4 Bleed. If the target is Marked, apply 4 more. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "bleed"
 },
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "bleed",
 "if": "t.mark>0"
 }
@@ -40449,7 +40621,10 @@
 },
 "flavour": "The chalk shows where. The lancet only follows.",
 "note": "The lancet opens a cut along a chalk line already drawn on a foe's cloak; blood wells along the chalk.",
-"arch": "bloodletter"
+"arch": "bloodletter",
+"kw": [
+"Exhaust"
+]
 },
 "du_telltale": {
 "name": "Telltale",

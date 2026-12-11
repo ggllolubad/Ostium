@@ -632,8 +632,12 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 	var ordered := order_plan(c, plan)
 	var reasons := []
 	var primes := []   # the Prime waiting as each queued action begins (what it will take, if it lands)
+	var kept := []     # for each queued action: 1 a Kept card that will be kept, -1 one that will exhaust, 0 any other card
+	var gone := []     # for each queued action: true when the card will go to the exhausted pile
 	for a in ordered:
 		primes.append(int(c.get("prime", 0)))
+		kept.append(0 if String(card(a.card).get("keep", "")) == "" or String(a.get("source", "")) != "hand" else (1 if keeps(c, a) else -1))
+		gone.append(exhausts(c, a))
 		reasons.append(resolve_player_action(c, a))
 	var prime_next: int = int(c.get("prime", 0))   # the Prime the next card queued would take
 	var victims := {}
@@ -651,7 +655,7 @@ static func simulate(s: Dictionary, plan: Array, include_enemies := true) -> Dic
 							vs.append(tid)   # a foe paying an owed action acts twice: both its marks
 					victims[id] = vs
 					break
-	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims, "primes": primes, "prime_next": prime_next}
+	return {"state": c, "reasons": reasons, "ordered": ordered, "victims": victims, "primes": primes, "prime_next": prime_next, "kept": kept, "gone": gone}
 
 ## Removes played cards from hands at commit; they go to discard or exhaust.
 static func commit_cards(s: Dictionary, plan: Array) -> void:
@@ -685,11 +689,47 @@ static func commit_cards(s: Dictionary, plan: Array) -> void:
 			else:
 				h.discard.append(cid)
 
+## Kept cards (2026-12-11): a card whose text ends "Exhaust unless ..." carries "keep": "first" | "last" | "handoff"
+## beside its Exhaust keyword. Played with its place in the Ordo right, it stays in the deck; played anywhere else it
+## exhausts. True for the action that is ABOUT to resolve (its place is not yet counted) when it will be kept: the
+## same reads the cards' own "first", "last" and "handoff" conditions make (q), so the Ordo preview, the burn on the
+## played card and the round itself agree. A fizzled card still holds its place, so it is judged the same way.
+static func keeps(s: Dictionary, a: Dictionary) -> bool:
+	if a.get("echo", false) or String(a.get("source", "")) != "hand":
+		return false
+	var pos: int = int(s.get("ordo_pos", 0)) + 1
+	match String(card(a.card).get("keep", "")):
+		"first": return pos == 1
+		"last": return pos >= int(s.get("ordo_len", 0))
+		"handoff": return int(s.get("prev_actor", -1)) != -1 and int(s.get("prev_actor", -1)) != int(a.hero)
+	return false
+
+## True when the action about to resolve is a card that will go to its hero's exhausted pile: a Rite, a Temporary
+## card, or an Exhaust card that its place in the Ordo does not keep. A flask is used up, not exhausted.
+static func exhausts(s: Dictionary, a: Dictionary) -> bool:
+	if a.get("echo", false) or String(a.get("source", "")) != "hand":
+		return false
+	var kw: Array = card(a.card).get("kw", [])
+	return kw.has("Rite") or kw.has("Temporary") or (kw.has("Exhaust") and not keeps(s, a))
+
 # ------------------------------------------------------------------ resolution
 static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	var reason := check_action(s, a)
 	var h := find(s, a.hero)
 	var c := card(a.card)
+	if keeps(s, a):
+		# commit_cards put it with the exhausted cards, as it does every Exhaust card: kept, it goes to the discards
+		if s.get("sim", false):
+			var po: Dictionary = s.get("planned_out", {}).get(a.hero, {})
+			if not po.is_empty():
+				po.exhaust = int(po.get("exhaust", 0)) - 1
+				po.discard = int(po.get("discard", 0)) + 1
+		else:
+			var at: int = h.exhaust.rfind(a.card)
+			if at >= 0:
+				h.exhaust.remove_at(at)
+				h.discard.append(a.card)
+				_log(s, "%s keeps %s." % [h.get("name", "?"), c.name])
 	if not a.get("echo", false):
 		s.ordo_pos = int(s.get("ordo_pos", 0)) + 1   # a fizzled card still holds its place, so the true last reads last
 	if reason != "":

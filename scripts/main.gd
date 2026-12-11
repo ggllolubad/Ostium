@@ -1281,6 +1281,14 @@ func _rebuild_timeline() -> void:
 		var pr: Array = preview.get("primes", [])
 		if why == "" and oi >= 0 and oi < pr.size() and int(pr[oi]) > 0 and Combat.takes_prime(c):
 			slot.mark_primed(int(pr[oi]), c)
+		# a Kept card's chip says in its tooltip whether this place in the Ordo keeps it or burns it
+		var kp: Array = preview.get("kept", [])
+		if oi >= 0 and oi < kp.size() and int(kp[oi]) != 0:
+			slot.mark_kept(int(kp[oi]) > 0, String(c.get("keep", "")))
+		# every card that will exhaust has burnt edges on its chip (Cole, 2026-12-11), as it has in the dropped-down Ordo
+		var gn: Array = preview.get("gone", [])
+		if oi >= 0 and oi < gn.size() and bool(gn[oi]):
+			slot.mark_gone()
 		timeline_plan.add_child(slot)
 		if i == plan.size() - 1 and plan.size() > _last_np and not resolving:
 			UiFlair.ribbon(slot, Color(h.get("color", "9c3d2b")).darkened(0.15))
@@ -2006,6 +2014,9 @@ func _show_ordo_full(animate := true) -> void:
 		RunUI._no_mouse.call_deferred(cv)
 		# order and target on a small inked tag across the card's top edge
 		var oi: int = preview.get("ordered", plan).find(a)
+		var gone_f: Array = preview.get("gone", [])
+		if oi >= 0 and oi < gone_f.size() and bool(gone_f[oi]):
+			cv.singe()   # this card will exhaust: its edges are burnt, like the cards of the exhausted pile
 		var why: String = preview.reasons[oi] if oi >= 0 and oi < preview.reasons.size() else ""
 		var tag := PanelContainer.new()
 		tag.add_theme_stylebox_override("panel", UiStyle.tex_box("slip_sel" if why != "" else "btn_parch", 10, Vector2(8, 2)))
@@ -2718,8 +2729,8 @@ func _card_play_fx(a: Dictionary) -> void:
 	if not is_instance_valid(cv):
 		return
 	cv.play_burst(fx_layer)
-	var kw: Array = Data.CARDS[a.card].get("kw", [])
-	var gone := kw.has("Exhaust") or kw.has("Rite") or kw.has("Temporary")
+	# a Kept card played in its place does not burn: it lifts off like any card that goes back to the deck
+	var gone: bool = Combat.exhausts(s, a)
 	var out := cv.create_tween()
 	# the card-speed option: how long the card stays up to be read (kept apart from the attack speed)
 	var hold := SettingsPanel.card_hold() * SettingsPanel.anim_speed()
