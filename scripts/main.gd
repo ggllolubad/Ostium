@@ -413,10 +413,23 @@ func _layout_overlay(tl: Panel) -> void:
 	hint_l.add_theme_constant_override("outline_size", 5)
 	# the order summary is read beside the Chronicle (Cole, 2026-12-11: few read it every round, and its corner now
 	# holds the two piles); _toggle_log shows the two together
-	summary_panel.position = Vector2(660, 80)
-	summary_r.custom_minimum_size = Vector2(372, 480)
-	summary_panel.clip_contents = true
-	summary_panel.reset_size()
+	# The two stand side by side, centred across the screen and in the height between the Ordo strip (its foot at
+	# y 114) and the heroes' and foes' plates (their tops at y 645), covering neither (Cole, 2026-12-11: they are not
+	# up for long, so they may take most of that space).
+	var pw := 610.0
+	var ph := 500.0
+	var gap := 20.0
+	var px := (1600.0 - (pw * 2.0 + gap)) / 2.0
+	var py := 114.0 + (645.0 - 114.0 - ph) / 2.0
+	for pair in [[summary_panel, summary_r, px], [log_panel, log_r, px + pw + gap]]:
+		var pn: PanelContainer = pair[0]
+		var sb: StyleBox = pn.get_theme_stylebox("panel")
+		(pair[1] as Control).custom_minimum_size = Vector2(pw, ph) - sb.get_minimum_size()
+		pn.clip_contents = true
+		pn.position = Vector2(float(pair[2]), py)
+		pn.reset_size()
+	for nm in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
+		summary_r.add_theme_font_size_override(nm, 15)   # the Chronicle's size, now that they are read side by side
 	summary_panel.visible = false
 	move_child(summary_panel, log_panel.get_index())
 	# the piles: each bottom card's foot at y 888, just above the vigour disc; a full pile's top card rises to the

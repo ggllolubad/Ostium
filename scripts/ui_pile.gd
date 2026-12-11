@@ -84,8 +84,8 @@ func _draw() -> void:
 		var at := r0.get_center() - STEP * float(i)   # card 0 lies on the table; each one above it sits up and left
 		if kind == "exhaust":
 			# burnt cards do not stack square: each lies a little off the last
-			var rot: float = [-0.05, 0.07, -0.09, 0.04, 0.10, -0.03, 0.06, -0.07, 0.03, -0.05][i % 10]
-			draw_set_transform(at, -0.045 if top else rot, Vector2.ONE)
+			var rot: float = [-0.04, 0.05, -0.06, 0.03, 0.06, -0.02, 0.045, -0.05, 0.025, -0.035][i % 10]
+			draw_set_transform(at, -0.02 if top else rot, Vector2.ONE)
 			var shade := 1.0 if top else 0.55 + 0.04 * float(i % 4)
 			draw_texture_rect(CHARRED, rr, false, Color(shade, shade, shade))
 		else:

@@ -80,25 +80,26 @@ def charred(img):
     side = max(w, h)
     fine = np.asarray(Image.fromarray((periodic_noise(256, 1.6, 41) * 255).astype(np.uint8)).resize((side, side)).crop((0, 0, w, h))).astype(float) / 255
     broad = np.asarray(Image.fromarray((periodic_noise(256, 2.4, 43) * 255).astype(np.uint8)).resize((side * 2, side * 2)).crop((0, 0, w, h))).astype(float) / 255
-    # two corners took the flame harder
-    bite = 0.34 * np.exp(-np.hypot(xx - (w - 1), yy) / (w * 0.30)) + 0.22 * np.exp(-np.hypot(xx, yy - (h - 1)) / (w * 0.24))
-    b = edge + (fine - 0.5) * 0.30 + (broad - 0.5) * 0.16 - bite
+    # the card keeps its shape: the flame nibbled the rim all round and took a little more at two corners, no more
+    # (Cole, 2026-12-11: a corner burnt right off made the pile read as a slope, not a card)
+    bite = 0.07 * np.exp(-np.hypot(xx - (w - 1), yy) / (w * 0.16)) + 0.05 * np.exp(-np.hypot(xx, yy - (h - 1)) / (w * 0.14))
+    b = edge + (fine - 0.5) * 0.11 + (broad - 0.5) * 0.04 - bite
 
     def smooth(lo, hi, v):
         t = np.clip((v - lo) / (hi - lo), 0, 1)
         return t * t * (3 - 2 * t)
 
-    gone = 0.075                                  # eaten through below this
+    gone = 0.052                                  # eaten through below this
     alpha = smooth(gone - 0.012, gone + 0.012, b)
     grey = arr.mean(axis=2, keepdims=True)
     arr = (arr * 0.55 + grey * 0.45) * 0.74        # soot: colour drained, everything darker
     arr *= (1 - 0.35 * smooth(0.55, 0.75, broad))[..., None]   # scorch patches across the face
     char = np.array([18.0, 9.0, 5.0])              # the shader's char colour
-    k = 1 - smooth(gone + 0.02, gone + 0.42, b)
+    k = 1 - smooth(gone + 0.02, gone + 0.36, b + (fine - 0.5) * 0.14)
     arr = arr * (1 - 0.94 * k[..., None]) + char * (0.94 * k[..., None])
     ember = np.array([150.0, 72.0, 22.0])          # the shader's ember, burnt low
     e = smooth(gone - 0.004, gone + 0.006, b) * (1 - smooth(gone + 0.012, gone + 0.034, b))
-    e *= smooth(0.42, 0.62, fine)                # the ember shows in runs along the edge, not all round it
+    e *= smooth(0.44, 0.62, broad)               # the ember shows in runs along the edge, not all round it
     arr = arr * (1 - 0.8 * e[..., None]) + ember * (0.8 * e[..., None])
     out = np.dstack([np.clip(arr, 0, 255), alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
