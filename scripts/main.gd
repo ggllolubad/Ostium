@@ -1340,6 +1340,21 @@ func prime_next() -> int:
 		return 0
 	return int(preview.get("prime_next", 0))
 
+## MOCK: the places on the belt still to show as cards: every flask but the ones already queued in the Ordo.
+func _belt_shown() -> Array:
+	var out: Array = []
+	var queued := {}
+	for a in plan:
+		if a.source == "belt":
+			queued[a.card] = int(queued.get(a.card, 0)) + 1
+	for bi in s.get("belt", []).size():
+		var fid: String = s.belt[bi]
+		if int(queued.get(fid, 0)) > 0:
+			queued[fid] = int(queued[fid]) - 1
+		else:
+			out.append(bi)
+	return out
+
 func _rebuild_hand() -> void:
 	_clear(kit_box)
 	_clear(hand_layer)
@@ -1363,7 +1378,7 @@ func _rebuild_hand() -> void:
 		for a in plan:
 			if a.hero == hh.id and a.source == "hand":
 				left -= 1
-		_hand_n[hh.id] = max(0, left)
+		_hand_n[hh.id] = max(0, left) + (_belt_shown().size() if hi == 0 else 0)
 	_layout_hands()
 	for hi in n_h:
 		var h: Dictionary = s.heroes[hi]
@@ -1420,8 +1435,10 @@ func _rebuild_hand() -> void:
 				fresh_idx[i] = true
 		_hand_seen[h.id] = h.hand.duplicate()
 		var dealt := 0
-		var n := idxs.size()
-		for k in n:
+		# MOCK (2026-12-11): the belt's flasks are cards at the end of the front hero's hand, not a row of buttons
+		var belt_idx: Array = _belt_shown() if hi == 0 else []
+		var n := idxs.size() + belt_idx.size()
+		for k in idxs.size():
 			var i: int = idxs[k]
 			var cv := UiCard.new()
 			cv.prime = prime_next()   # Prime waiting in the Ordo: the next card played takes it, so each shows it
@@ -1446,27 +1463,32 @@ func _rebuild_hand() -> void:
 			if fresh_idx.has(i):
 				cv.deal_in(0.05 + dealt * 0.07 + hi * 0.04)
 				dealt += 1
-	# belt flasks
-	if s.get("belt", []).size() > 0:
-		kit_box.add_child(UiStyle.label("belt", 14, UiStyle.font_sc, UiStyle.BROWN))
-	for bi in s.get("belt", []).size():
-		var fid: String = s.belt[bi]
-		var fc: Dictionary = Data.CARDS[fid]
-		var bb := Button.new()
-		bb.text = fc.name
-		bb.custom_minimum_size = Vector2(0, 30)
-		bb.add_theme_font_size_override("font_size", 14)
-		bb.focus_mode = Control.FOCUS_NONE
-		bb.tooltip_text = UiStyle.keyword_tip(fc, prime_next() if Combat.takes_prime(fc) else 0) + "\nBelt: used up when played. Costs no vigour. The front hero uses it."
-		bb.set_meta("belt", fid)
-		var queued_belt := 0
-		for a in plan:
-			if a.source == "belt" and a.card == fid:
-				queued_belt += 1
-		bb.disabled = resolving or queued_belt >= s.belt.count(fid) or not owns_hero(s.heroes[0].id)
-		var hid2: int = s.heroes[0].id
-		bb.pressed.connect(func(): if not resolving: _begin_action({"hero": hid2, "card": fid, "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0}))
-		kit_box.add_child(bb)
+		for j in belt_idx.size():
+			var bi: int = belt_idx[j]
+			var fv := UiCard.new()
+			fv.prime = prime_next()
+			fv.setup(self, h.id, -100 - bi, s.belt[bi])
+			fv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H)
+			var fpose := _hand_pose(h.id, idxs.size() + j, n, h.id == hand_open)
+			fv.fan(fpose[0], fpose[1], fpose[2], fpose[3])
+			(_hand_cards[h.id] as Array).append(fv)
+			fv.set_cost(0)
+			fv.set_state(-1, not h.get("flask_round", false))
+			# a leather strap across the head of the card says what it is: carried on the belt, free to use
+			var strap := PanelContainer.new()
+			strap.add_theme_stylebox_override("panel", UiStyle.tex_box("sign_tag", 10, Vector2(8, 1)))
+			strap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var sl2 := UiStyle.label("belt", 18, UiStyle.font_sc, UiStyle.CREAM)
+			sl2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			strap.add_child(sl2)
+			strap.position = Vector2(UiCard.W - 92.0, 40.0)
+			fv.add_child(strap)
+			if not owns_hero(h.id):
+				fv.modulate = Color(0.62, 0.6, 0.57, 0.92)
+				fv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			elif h.id != hand_open:
+				fv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			hand_layer.add_child(fv)
 	var dl := ""
 	for h in s.heroes:
 		dl += "%s: draw %d · discard %d\n" % [h.name, h.draw.size(), h.discard.size()]
@@ -2075,6 +2097,12 @@ func _draw_energy() -> void:
 # ================================================================== planning input
 func on_card_clicked(hid: int, idx: int) -> void:
 	if resolving or not owns_hero(hid):
+		return
+	if idx <= -100:
+		# MOCK: a flask card from the belt (hand_index -100 - its place on the belt)
+		var bi: int = -100 - idx
+		if bi < s.get("belt", []).size():
+			_begin_action({"hero": hid, "card": s.belt[bi], "source": "belt", "hand_index": -1, "target": -1, "x": 0, "cost": 0})
 		return
 	for j in plan.size():
 		if plan[j].hero == hid and plan[j].source == "hand" and plan[j].hand_index == idx:
