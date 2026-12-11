@@ -4,14 +4,14 @@
   {
    "u": 0.4313,
    "v": 0.2653,
-   "kind": "moon",
+   "kind": "flame",
    "col": [
     1.0,
-    0.997,
-    1.0
+    0.831,
+    0.674
    ],
-   "I": 0.9,
-   "range": 1300.0
+   "I": 1.633,
+   "range": 290.0
   }
  ],
  "made_by": "tools/art/room_lights.py"

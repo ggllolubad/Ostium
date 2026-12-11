@@ -26,6 +26,8 @@ const FOOT = [GR[0] + LD[0] * GR[1] / -LD[1], 0, GR[2] + LD[2] * GR[1] / -LD[1]]
 const litK = (X, Z) => Math.max(0, 1 - Math.hypot(X - FOOT[0], (Z - FOOT[2]) * 0.8) / 7.5);
 const tint = (col, X, Z, k = 0.35) => { const l = litK(X, Z); return mix(mix(col, MURK, 0.78 * (1 - l)), '#c8ccd0', l * l * k * 1.6); };
 
+// the far layer's depth queue: [depth, order, svg]; drawn far to near once everything is in it
+const Q = []; let QZ = 0, QN = 0; const qr = str => Q.push([QZ, QN++, str]);
 // a round arch band in a plane at(s,t): s from a to b, springing t0; ring depth d (m); voussoirs
 function roundArch(at, a, b, t0, d, col, Z, o = {}) {
   const r = (b - a) / 2, c = (a + b) / 2, n = 7 + Math.floor(R() * 5), drop = R() < (o.drop ?? 0) ? 1 + Math.floor(R() * (n - 2)) : -1, sag = R() < 0.3 && o.drop ? r * 0.05 : 0; let s = '';   // complete rings (missing voussoirs read as broken hoops)
@@ -72,21 +74,33 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 {
   raw(fillP([[0, 0], [W, 0], [W, 300], [0, 300]], '#151216'));
   // web cells: each bay's four cells as their own planes (crown lighter near the grating)
-  for (let zi = ZS.length - 2; zi >= 0; zi--) for (let xi = 0; xi < XS.length - 1; xi++) {
-    const xa = XS[xi], xb = XS[xi + 1], za = ZS[zi], zb = ZS[zi + 1], xm = (xa + xb) / 2, zm = (za + zb) / 2, top = SPR + Math.max(xb - xa, zb - za) / 2;
+  // web cells (after review, twice): each bay's four cells, each bounded by the round arch along its side (not a straight
+  // tent edge that dipped below the arches and hid them) and rising to the bay's crown; the nearest row of bays has no
+  // piers under its near side, so it is one barrel from the near arch instead (below)
+  const arcE = (p0, p1, n = 12) => { const L2 = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), o = []; for (let i = 0; i <= n; i++) { const t = i / n; o.push([p0[0] + (p1[0] - p0[0]) * t, SPR + L2 * Math.sqrt(Math.max(0, t * (1 - t))), p0[2] + (p1[2] - p0[2]) * t]); } return o; };
+  for (let zi = ZS.length - 2; zi >= 1; zi--) for (let xi = 0; xi < XS.length - 1; xi++) {
+    const xa = XS[xi], xb = XS[xi + 1], za = ZS[zi], zb = ZS[zi + 1], xm = (xa + xb) / 2, zm = (za + zb) / 2, top = SPR + Math.max(xb - xa, zb - za) / 2 + 0.15;
     const cr = [xm, top, zm], cs = [[xa, SPR, za], [xb, SPR, za], [xb, SPR, zb], [xa, SPR, zb]];
     const tn = [0.25, 0.4, 0.15, 0.55];
-    for (let k = 0; k < 4; k++) { const p0 = cs[k], p1 = cs[(k + 1) % 4], mid = [(p0[0] + p1[0]) / 2, k % 2 ? SPR + (zb - za) / 2 : SPR + (xb - xa) / 2, (p0[2] + p1[2]) / 2]; const poly = [p0, mid, p1, cr].map(p => P(...p));
-      { const l = litK(xm, zm), base = mix('#6e6862', '#2a2628', tn[k] * 0.8); raw(cel(poly, { Z: zm, fill: mix(mix(base, MURK, 0.5 * (1 - l)), '#c8ccd0', l * l * 0.35), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${0.15 + tn[k] * 0.35}"/>`); }   // (after review: the webs were near black, so the arches seemed to hold up nothing) a stone ceiling, lit toward the grating
-      for (let j = 1; j < 5; j++) { const u = j / 5, A = [p0[0] + (cr[0] - p0[0]) * u, p0[1] + (cr[1] - p0[1]) * u, p0[2] + (cr[2] - p0[2]) * u], Bq = [p1[0] + (cr[0] - p1[0]) * u, p1[1] + (cr[1] - p1[1]) * u, p1[2] + (cr[2] - p1[2]) * u], M = [(A[0] + Bq[0]) / 2 + (mid[0] - (p0[0] + p1[0]) / 2) * (1 - u), (A[1] + Bq[1]) / 2 + (mid[1] - SPR) * (1 - u) * 0.9, (A[2] + Bq[2]) / 2 + (mid[2] - (p0[2] + p1[2]) / 2) * (1 - u)]; raw(line([P(...A), P(...M), P(...Bq)], 0.6, INK, 0.45)); } }
+    for (const k of [2, 1, 3, 0]) { QZ = zb - [0.03, 0.02, 0.01, 0.02][k]; const ed = arcE(cs[k], cs[(k + 1) % 4]), poly = [...ed, cr].map(p => P(...p));
+      { const l = litK(xm, zm), base = mix('#6e6862', '#2a2628', tn[k] * 0.8); qr(cel(poly, { Z: zm, fill: mix(mix(base, MURK, 0.5 * (1 - l)), '#c8ccd0', l * l * 0.35), band: 1, hi: false, tex: 'url(#mottle)', texOp: 0.35 }) + `<path d="${p2(poly)}" fill="${S.hatchA(zm)}" opacity="${0.15 + tn[k] * 0.35}"/>`); }
+      for (let j = 1; j < 5; j++) { const u = j / 5; qr(line(ed.map(q => P(q[0] + (cr[0] - q[0]) * u, q[1] + (cr[1] - q[1]) * u, q[2] + (cr[2] - q[2]) * u)), 0.6, INK, 0.4)); } }
     // groins: the diagonal arrises
-    for (const p of cs) raw(line([P(...p), P((p[0] + cr[0]) / 2, (SPR + top) / 2 + 0.25, (p[2] + cr[2]) / 2), P(...cr)], 0.8, '#3a3638', 0.7));
+    QZ = zb - 0.04; for (const p of cs) qr(line([P(...p), P((p[0] + cr[0]) / 2, (SPR + top) / 2 + 0.25, (p[2] + cr[2]) / 2), P(...cr)], 0.8, '#3a3638', 0.7));
   }
+  // the nearest bays' ceiling: one barrel vault from the near arch back to the first row of arches, seen from below; it
+  // covers everything above those arches' outer rings and their capitals (drawn just in front of them)
+  { const Z1 = ZS[1], ext = [[-60, SPR, Z1]]; for (let xi = 0; xi < XS.length - 1; xi++) { const xa = XS[xi] + 0.35, xb = XS[xi + 1] - 0.35, r = (xb - xa) / 2 + 0.38, c = (xa + xb) / 2; ext.push([XS[xi], SPR, Z1 - 0.3]); for (let i = 0; i <= 14; i++) { const a = Math.PI - i / 14 * Math.PI; ext.push([c + Math.cos(a) * r, SPR + Math.sin(a) * r, Z1 - 0.3]); } } ext.push([XS[XS.length - 1], SPR, Z1 - 0.3], [60, SPR, Z1]);
+    const pts = ext.map(p => P(...p)).map(([x, y]) => [Math.max(-20, Math.min(W + 20, x)), y]), poly = [[-20, -20], [W + 20, -20], ...pts.reverse()];
+    QZ = Z1 - 0.4; qr(cel(poly, { Z: 7, fill: '#3e3a38', band: 2, hi: false, tex: 'url(#mottle)', texOp: 0.4 }) + `<path d="${p2(poly)}" fill="${S.hatchA(7)}" opacity="0.4"/>`);
+    // its courses: lines following the arches' line, rising and spreading toward us; a darker band just over the rings
+    for (let j = 1; j < 6; j++) { const u = j / 6; qr(line(pts.map(([x, y]) => [x + (x - 740) * u * 0.6, y - (y + 20) * u * 0.9]).filter(([x]) => x > -30 && x < W + 30), 0.8, INK, 0.4)); }
+    qr(line(pts.map(([x, y]) => [x, y - 3]), 5, '#141012', 0.5)); }
   // the grating in the vault: square hole, iron bars, the daylight beyond
   const g = [[GR[0] - 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] + 0.8], [GR[0] - 0.9, GR[1], GR[2] + 0.8]].map(p => P(...p));
-  raw(fillP(g, '#dadcde') + fillP(g.slice(0, 3).concat([g[2]]), '#f2f2f0', 0.5));
-  for (let k = 1; k < 5; k++) { const u = k / 5; raw(pline([[g[0][0] + (g[1][0] - g[0][0]) * u, g[0][1]], [g[3][0] + (g[2][0] - g[3][0]) * u, g[3][1]]], 3, INK) + pline([[g[0][0] + (g[3][0] - g[0][0]) * u, g[0][1] + (g[3][1] - g[0][1]) * u], [g[1][0] + (g[2][0] - g[1][0]) * u, g[1][1] + (g[2][1] - g[1][1]) * u]], 2.4, INK)); }
-  raw(inkP(g, 2.4) + `<path d="${p2(g.map(([x, y]) => [x, y + 6]))}" fill="none" stroke="#3a3436" stroke-width="5" opacity="0.8"/>`);
+  QZ = 15.2 - 0.05; qr(fillP(g, '#dadcde') + fillP(g.slice(0, 3).concat([g[2]]), '#f2f2f0', 0.5));
+  for (let k = 1; k < 5; k++) { const u = k / 5; qr(pline([[g[0][0] + (g[1][0] - g[0][0]) * u, g[0][1]], [g[3][0] + (g[2][0] - g[3][0]) * u, g[3][1]]], 3, INK) + pline([[g[0][0] + (g[3][0] - g[0][0]) * u, g[0][1] + (g[3][1] - g[0][1]) * u], [g[1][0] + (g[2][0] - g[1][0]) * u, g[1][1] + (g[2][1] - g[1][1]) * u]], 2.4, INK)); }
+  qr(inkP(g, 2.4) + `<path d="${p2(g.map(([x, y]) => [x, y + 6]))}" fill="none" stroke="#3a3436" stroke-width="5" opacity="0.8"/>`);
   // ash sifting down through the grating
 }
 // ---- the back wall: tiers of burial niches (loculi), skulls and candle stubs in them, lit low by the pool
@@ -103,7 +117,7 @@ raw(`<rect width="${W}" height="${H}" fill="${MURK}"/>`);
 // ---- the side walls of the undercroft: ossuary stacks of long bones and skulls in the outer bays
 for (const sx of [-1, 1]) for (const z of [10, 15, 20]) { const X = sx * 13.5; for (let row = 0; row < 7; row++) { const y = 0.2 + row * 0.24; const a = P(X, y, z - 2.2), b = P(X, y, z + 2.2); if (row % 3 === 2) { for (let k = 0; k < 6; k++) { const u = (k + 0.5) / 6, c = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; raw(skull(c[0], c[1] - 1, K(z + (u - 0.5) * 4) * 0.1, mix(BONE, MURK, 0.6))); } } else raw(line([a, b], K(z) * 0.08, mix(BONE, MURK, 0.65)) + line([a, b], 0.6, INK, 0.5)); } }
 // ---- the piers, far to near
-for (let zi = ZS.length - 2; zi >= 1; zi--) for (const X of XS) { if (Math.abs(X) > 12) continue; raw(pier(X, ZS[zi], 0.48, '#7a7670')); }
+for (let zi = ZS.length - 2; zi >= 1; zi--) for (const X of XS) { if (Math.abs(X) > 12) continue; QZ = ZS[zi] + 0.02; qr(pier(X, ZS[zi], 0.48, '#7a7670')); }
 // ---- arches: across (in Z planes) and along (in X planes), on the capitals
 // each arch a solid ring of stone with depth: its far face, the soffit (the underside you see between its two faces,
 // shaded as the curve turns), then its near face; the ring meets the vault's webs above, the capitals below
@@ -112,41 +126,45 @@ function soffit(atF, atN, a, b, t0, col, Z) { const r = (b - a) / 2, c = (a + b)
     o += fillP(q, mix(col, i < 8 ? '#c8c4bc' : '#0a080a', Math.abs(i - 7.5) / 7.5 * 0.35)); }
   return o; }
 for (let zi = ZS.length - 2; zi >= 1; zi--) { const z = ZS[zi]; for (let xi = 0; xi < XS.length - 1; xi++) { const xa = XS[xi] + 0.35, xb = XS[xi + 1] - 0.35, col = tint('#5a5652', (xa + xb) / 2, z, 0.5);
-  raw(roundArch((s, t) => [s, t, z + 0.25], xa, xb, SPR, 0.38, mix(col, MURK, 0.3), z) + soffit((s, t) => [s, t, z + 0.25], (s, t) => [s, t, z - 0.25], xa, xb, SPR, mix(col, MURK, 0.15), z) + roundArch((s, t) => [s, t, z - 0.25], xa, xb, SPR, 0.38, col, z)); } }
-for (const X of [-7, -2.9, 2.9, 7]) for (let zi = ZS.length - 2; zi >= 1; zi--) { const za = ZS[zi] + 0.35, zb = ZS[zi + 1] - 0.35; if (zb > ZB - 0.5) continue; const col = tint('#4a4644', X, (za + zb) / 2, 0.4), sd = X < 0 ? -1 : 1;
-  raw(roundArch((s, t) => [X + 0.22 * sd, t, s], za, zb, SPR, 0.3, mix(col, MURK, 0.3), (za + zb) / 2) + soffit((s, t) => [X + 0.22 * sd, t, s], (s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, mix(col, MURK, 0.15), (za + zb) / 2) + roundArch((s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, 0.3, col, (za + zb) / 2)); }
+  QZ = z; qr(roundArch((s, t) => [s, t, z + 0.25], xa, xb, SPR, 0.38, mix(col, MURK, 0.3), z) + soffit((s, t) => [s, t, z + 0.25], (s, t) => [s, t, z - 0.25], xa, xb, SPR, mix(col, MURK, 0.15), z) + roundArch((s, t) => [s, t, z - 0.25], xa, xb, SPR, 0.38, col, z)); } }
+for (const X of XS) for (let zi = ZS.length - 2; zi >= 1; zi--) { const za = ZS[zi] + 0.35, zb = ZS[zi + 1] - 0.35;  const col = tint('#4a4644', X, (za + zb) / 2, 0.4), sd = X < 0 ? -1 : 1;
+  QZ = za - 0.05; qr(roundArch((s, t) => [X + 0.22 * sd, t, s], za, zb, SPR, 0.3, mix(col, MURK, 0.3), (za + zb) / 2) + soffit((s, t) => [X + 0.22 * sd, t, s], (s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, mix(col, MURK, 0.15), (za + zb) / 2) + roundArch((s, t) => [X - 0.22 * sd, t, s], za, zb, SPR, 0.3, col, (za + zb) / 2)); }
 // ---- the floor: worn flags, tomb slabs, a puddle under the grating holding the light, wax heaps
 {
   raw(B.flags(-14, 14, 3.8, ZB, '#3a3638', { depth: 0.8, width: 1.0, vary: 0.16, cracks: 0.3, fogK: 0.3, joint: 0.65 }));
   for (const [X, Z] of [[-5, 12.5], [4.8, 13], [-4.6, 18], [5.4, 17.6]]) { const q = [P(X - 0.6, 0.01, Z - 1.1), P(X + 0.6, 0.01, Z - 1.1), P(X + 0.6, 0.01, Z + 1.1), P(X - 0.6, 0.01, Z + 1.1)]; raw(cel(q, { Z, fill: tint('#4a4646', X, Z), band: 1 }) + pline([P(X, 0.01, Z - 0.8), P(X, 0.01, Z + 0.8)], 0.8, INK, 0.6) + pline([P(X - 0.3, 0.01, Z - 0.4), P(X + 0.3, 0.01, Z - 0.4)], 0.8, INK, 0.6)); }
   const pc = P(FOOT[0] - 0.6, 0, FOOT[2] - 1.6), pw = K(FOOT[2]) * 1.6; raw(fillS(blob(pc[0], pc[1], pw, pw * 0.08, 14, 0.3), '#8e9498', 0.85) + line([[pc[0] - pw * 0.8, pc[1] - 1], [pc[0] + pw * 0.5, pc[1] - 1.5]], 1, '#e0e2e4', 0.7));
 }
-// ---- the light shaft from the grating down onto the tribunal (stepped), ash turning in it
-{ const g = [[GR[0] - 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] + 0.8], [GR[0] - 0.9, GR[1], GR[2] + 0.8]], fl = g.map(p => { const t = p[1] / -LD[1]; return [p[0] + LD[0] * t, 0, p[2] + LD[2] * t]; });
-  const sp = S.hull([...g, ...fl].map(p => P(...p))); raw(shaft(sp, '#d8dcde', 0.13) + fillP(S.hull(fl.map(p => P(...p))), '#d8dcde', 0.35)); raw(ash(26, Math.min(...sp.map(p => p[0])), Math.max(...sp.map(p => p[0])), Math.min(...sp.map(p => p[1])) + 20, Math.max(...sp.map(p => p[1])) - 10, { r: 1.3, op: 0.6, col: '#e0e0dc' })); }
 // ---- THE TRIBUNAL in the pool of light: a long desk on a dais, three high seats, the inquisitor's lectern with the book
 // of judgements, the roll of names hanging to the floor in rubric, sentence boards on the wall behind, black candles
 {
-  const Z = 18.2, X0 = -1.0;
-  raw(box(X0 - 3.4, X0 + 3.4, 0, 0.35, Z - 0.9, Z + 0.9, { col: tint('#3a3436', X0, Z), shadeOp: 0.5 }));
-  for (const dx of [-2.2, 0, 2.2]) raw(box(X0 + dx - 0.4, X0 + dx + 0.4, 0.35, 2.3 + (dx === 0 ? 0.4 : 0), Z + 0.45, Z + 0.7, { col: tint('#2a2426', X0 + dx, Z, 0.4), shadeOp: 0.5 }));
-  raw(box(X0 - 3.0, X0 + 3.0, 0.35, 1.25, Z - 0.5, Z - 0.1, { col: tint('#3a3032', X0, Z, 0.45), shadeOp: 0.45 }));
-  const top = [P(X0 - 3.1, 1.25, Z - 0.6), P(X0 + 3.1, 1.25, Z - 0.6), P(X0 + 3.1, 1.25, Z), P(X0 - 3.1, 1.25, Z)]; raw(cel(top, { Z, fill: tint('#4a4042', X0, Z, 0.5), band: 1 }));
+  const Z = 18.2, X0 = -1.0; QZ = Z;
+  qr(box(X0 - 3.4, X0 + 3.4, 0, 0.35, Z - 0.9, Z + 0.9, { col: tint('#3a3436', X0, Z), shadeOp: 0.5 }));
+  for (const dx of [-2.2, 0, 2.2]) qr(box(X0 + dx - 0.4, X0 + dx + 0.4, 0.35, 2.3 + (dx === 0 ? 0.4 : 0), Z + 0.45, Z + 0.7, { col: tint('#2a2426', X0 + dx, Z, 0.4), shadeOp: 0.5 }));
+  qr(box(X0 - 3.0, X0 + 3.0, 0.35, 1.25, Z - 0.5, Z - 0.1, { col: tint('#3a3032', X0, Z, 0.45), shadeOp: 0.45 }));
+  const top = [P(X0 - 3.1, 1.25, Z - 0.6), P(X0 + 3.1, 1.25, Z - 0.6), P(X0 + 3.1, 1.25, Z), P(X0 - 3.1, 1.25, Z)]; qr(cel(top, { Z, fill: tint('#4a4042', X0, Z, 0.5), band: 1 }));
   // the book of judgements open on the desk, its pages catching the light; the roll of names spilling to the floor
-  const bk = [P(X0 - 0.5, 1.28, Z - 0.5), P(X0 + 0.5, 1.28, Z - 0.5), P(X0 + 0.5, 1.36, Z - 0.1), P(X0 - 0.5, 1.36, Z - 0.1)]; raw(cel(bk, { Z, fill: '#e0d8c4', band: 1 }) + pline([P(X0, 1.3, Z - 0.5), P(X0, 1.37, Z - 0.1)], 0.8, INK));
+  const bk = [P(X0 - 0.5, 1.28, Z - 0.5), P(X0 + 0.5, 1.28, Z - 0.5), P(X0 + 0.5, 1.36, Z - 0.1), P(X0 - 0.5, 1.36, Z - 0.1)]; qr(cel(bk, { Z, fill: '#e0d8c4', band: 1 }) + pline([P(X0, 1.3, Z - 0.5), P(X0, 1.37, Z - 0.1)], 0.8, INK));
   const r0 = P(X0 + 1.6, 1.25, Z - 0.6), r1 = P(X0 + 1.9, 0.0, Z - 1.6); const roll = [[r0[0] - 8, r0[1]], [r0[0] + 8, r0[1]], [r1[0] + 10, r1[1] - 6], [r1[0] + 18, r1[1]], [r1[0] - 6, r1[1] + 2], [r1[0] - 4, r1[1] - 8]];
-  raw(cel(roll, { Z, fill: '#d6ccb4', band: 1.5 }) + `<path d="${p2(roll)}" fill="url(#mottle)" opacity="0.5"/>`);
-  for (let k = 0; k < 9; k++) { const u = 0.08 + k * 0.1, y = r0[1] + (r1[1] - r0[1]) * u, x = r0[0] + (r1[0] - r0[0]) * u; raw(pline([[x - 5, y], [x + 4 + R() * 3, y]], 0.7, k % 4 === 0 ? RUB : '#3a2a22')); }
+  qr(cel(roll, { Z, fill: '#d6ccb4', band: 1.5 }) + `<path d="${p2(roll)}" fill="url(#mottle)" opacity="0.5"/>`);
+  for (let k = 0; k < 9; k++) { const u = 0.08 + k * 0.1, y = r0[1] + (r1[1] - r0[1]) * u, x = r0[0] + (r1[0] - r0[0]) * u; qr(pline([[x - 5, y], [x + 4 + R() * 3, y]], 0.7, k % 4 === 0 ? RUB : '#3a2a22')); }
   // black candles along the desk, pale wax, black flames against the lit wall
-  for (const dx of [-2.6, -1.8, 1.1, 2.6]) { const c = P(X0 + dx, 1.25, Z - 0.3); raw(candle(c[0], c[1], K(Z) * 0.32, K(Z) * 0.035, { Z })); }
+  for (const dx of [-2.6, -1.8, 1.1, 2.6]) { const c = P(X0 + dx, 1.25, Z - 0.3); qr(candle(c[0], c[1], K(Z) * 0.32, K(Z) * 0.035, { Z })); }
   // sentence boards hung on the wall behind, lettered in red rubric, burnt at their edges
-  for (const [dx, y] of [[-2.4, 2.9], [0.2, 3.25], [2.6, 2.8]]) { const q = [P(X0 + dx - 0.75, y + 0.5, ZB - 0.05), P(X0 + dx + 0.75, y + 0.5, ZB - 0.05), P(X0 + dx + 0.72, y - 0.35, ZB - 0.05), P(X0 + dx - 0.75, y - 0.3, ZB - 0.05)];
-    raw(cel(q, { Z: ZB, fill: tint('#8a806c', X0 + dx, ZB, 0.4), band: 1.2 }) + `<path d="${p2(q)}" fill="url(#mottle)" opacity="0.5"/>`); for (let k = 0; k < 4; k++) { const y0 = q[0][1] + 3 + k * (q[3][1] - q[0][1] - 4) / 4; raw(pline([[q[0][0] + 3, y0], [q[1][0] - 3 - R() * 6, y0]], k === 0 ? 1.4 : 0.8, k === 0 ? RUB : '#3a2a22')); } raw(B.char((q[2][0] + q[3][0]) / 2, q[2][1] - 1, (q[1][0] - q[0][0]) * 0.4, 2.5, { Z: ZB })); }
+  QZ = ZB - 0.001; for (const [dx, y] of [[-2.4, 2.9], [0.2, 3.25], [2.6, 2.8]]) { const q = [P(X0 + dx - 0.75, y + 0.5, ZB - 0.05), P(X0 + dx + 0.75, y + 0.5, ZB - 0.05), P(X0 + dx + 0.72, y - 0.35, ZB - 0.05), P(X0 + dx - 0.75, y - 0.3, ZB - 0.05)];
+    qr(cel(q, { Z: ZB, fill: tint('#8a806c', X0 + dx, ZB, 0.4), band: 1.2 }) + `<path d="${p2(q)}" fill="url(#mottle)" opacity="0.5"/>`); for (let k = 0; k < 4; k++) { const y0 = q[0][1] + 3 + k * (q[3][1] - q[0][1] - 4) / 4; qr(pline([[q[0][0] + 3, y0], [q[1][0] - 3 - R() * 6, y0]], k === 0 ? 1.4 : 0.8, k === 0 ? RUB : '#3a2a22')); } qr(B.char((q[2][0] + q[3][0]) / 2, q[2][1] - 1, (q[1][0] - q[0][0]) * 0.4, 2.5, { Z: ZB })); }
 }
 // the void in the crypt: a pier's drum unmade at mid height (the capital stands on nothing at one side), with an eye
-raw(tornVoid((s, t) => [7 - 0.48 + s, t, 15 - 0.5], 0.5, 1.0, 0.8, 0.9, { depth: 0.8, cut: '#6a6662', mat: '#5a5652', tears: 3, teeth: 2, slivers: 5, flecks: 7, eyes: [[0.1, 0.1, 0.36]], eyeO: { white: '#bdb6aa', iris: '#6a5a7a', open: 0.4, look: [-0.5, 0.1] }, edge: VIOD, edgeOp: 0.5 }).svg);
+QZ = 14.6; qr(tornVoid((s, t) => [7 - 0.48 + s, t, 15 - 0.5], 0.5, 1.0, 0.8, 0.9, { depth: 0.8, cut: '#6a6662', mat: '#5a5652', tears: 3, teeth: 2, slivers: 5, flecks: 7, eyes: [[0.1, 0.1, 0.36]], eyeO: { white: '#bdb6aa', iris: '#6a5a7a', open: 0.4, look: [-0.5, 0.1] }, edge: VIOD, edgeOp: 0.5 }).svg);
 // candle-trees: iron stands with black candles in the aisles (the knight keeps them burning)
-for (const [X, Z] of [[-8.6, 13], [8.8, 11.5], [-9.2, 19]]) { const a = P(X, 0, Z), b = P(X, 1.6, Z), k = K(Z); raw(line([a, b], 3, INK) + line([a, b], 1.6, IRON) + pline([[a[0] - k * 0.25, a[1]], [a[0], a[1] - k * 0.12], [a[0] + k * 0.25, a[1]]], 2, INK)); for (const [dx, dy] of [[-0.35, 1.3], [0, 1.6], [0.35, 1.3]]) { const c = P(X + dx, dy, Z); raw(pline([[b[0], b[1] + k * 0.2], [c[0], c[1]]], 1.4, INK) + candle(c[0], c[1], k * 0.25, k * 0.03, { Z, wax: mix(WAX, MURK, 0.35) })); } }
+for (const [X, Z] of [[-8.6, 13], [8.8, 11.5], [-9.2, 19]]) { const a = P(X, 0, Z), b = P(X, 1.6, Z), k = K(Z); QZ = Z; qr(line([a, b], 3, INK) + line([a, b], 1.6, IRON) + pline([[a[0] - k * 0.25, a[1]], [a[0], a[1] - k * 0.12], [a[0] + k * 0.25, a[1]]], 2, INK)); for (const [dx, dy] of [[-0.35, 1.3], [0, 1.6], [0.35, 1.3]]) { const c = P(X + dx, dy, Z); qr(pline([[b[0], b[1] + k * 0.2], [c[0], c[1]]], 1.4, INK) + candle(c[0], c[1], k * 0.25, k * 0.03, { Z, wax: mix(WAX, MURK, 0.35) })); } }
+// ---- (after review: things behind were drawn over things in front) everything in the undercroft, far to near: each row of
+// bays drawn whole (its vault webs, its arches along, its piers, the arches across its near edge) before the nearer row,
+// so the nearer vault and arches cover the farther ones; the tribunal and the candle-trees take their place among them
+Q.sort((a, b) => b[0] - a[0] || a[1] - b[1]); for (const [, , str] of Q) raw(str); Q.length = 0;
+// ---- the light shaft from the grating down onto the tribunal (stepped), ash turning in it
+{ const g = [[GR[0] - 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] - 0.8], [GR[0] + 0.9, GR[1], GR[2] + 0.8], [GR[0] - 0.9, GR[1], GR[2] + 0.8]], fl = g.map(p => { const t = p[1] / -LD[1]; return [p[0] + LD[0] * t, 0, p[2] + LD[2] * t]; });
+  const sp = S.hull([...g, ...fl].map(p => P(...p))); raw(shaft(sp, '#d8dcde', 0.13) + fillP(S.hull(fl.map(p => P(...p))), '#d8dcde', 0.35)); raw(ash(26, Math.min(...sp.map(p => p[0])), Math.max(...sp.map(p => p[0])), Math.min(...sp.map(p => p[1])) + 20, Math.max(...sp.map(p => p[1])) - 10, { r: 1.3, op: 0.6, col: '#e0e0dc' })); }
 // darkness closing in round the one pool of light: stepped, ragged veils (never a gradient)
 for (const [rx, op] of [[820, 0.2], [620, 0.2], [460, 0.16]]) { const e = blob(790, 240, rx, rx * 0.5, 22, 0.12); raw(`<path fill-rule="evenodd" d="M-10 -10 H${W + 10} V${H + 10} H-10 Z ${p2(e)}" fill="${MURK}" opacity="${op}"/>`); }
 raw(quiet([[232, 0.14], [262, 0.14], [300, 0.14], [345, 0.14]], { hop: 0.2 }));
