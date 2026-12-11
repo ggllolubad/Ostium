@@ -40,7 +40,8 @@ def fx_points(fxs, card_target):
         t = f["t"]
         n = float(f.get("n", 1) or 0)
         if "per" in f:
-            n += float(f.get("k", 1)) * _qty(f["per"])
+            # a card that takes its own tokens out of the deck (purge) finds about two of them
+            n += float(f.get("k", 1)) * (2 if f["per"] == "consumed" and any(g["t"] == "purge" for g in fxs) else _qty(f["per"]))
         if "max" in f:
             n = min(n, float(f["max"]))
         if t == "dmg":
@@ -49,7 +50,7 @@ def fx_points(fxs, card_target):
             v = STATUS.get(f.get("s"), 1.5) * max(1, n)
         elif t == "clear":
             v = 1.5
-        elif t in ("apply", "apply_attuned", "apply_next"):
+        elif t in ("apply", "apply_attuned", "apply_next", "hold_choice"):
             v = n * (2 if f.get("attr") == "volatile" else 1.2)
         elif t == "apply_x":
             v = 0
@@ -61,6 +62,8 @@ def fx_points(fxs, card_target):
             v = -1.0 * n
         elif t in ("consume", "purge", "summon", "discard_random", "lose_armor"):
             v = 0
+        elif t == "add" and f.get("card") in ("weld_burn", "blood_debt_token"):
+            v = -2.5 * max(1, n)   # a curse shuffled into your own deck: about 2 HP and a dead draw each time round
         else:
             v = PTS.get(t, 1) * max(1, n)
         if t == "dmg" and "times_per" in f:
@@ -87,6 +90,8 @@ def report(cards):
             continue
         cost = c["cost"]
         pts = fx_points(c["fx"], c["target"])
+        if "Kindled" in c.get("kw", []):
+            pts *= 0.7   # it plays only after a card has been exhausted in the Ordo: priced like any condition
         if "Echo" in c.get("kw", []):
             pts *= 1.5   # an Echo replays the card at half value after the Ordo
         if c.get("cost_less"):

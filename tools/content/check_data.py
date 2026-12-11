@@ -29,7 +29,7 @@ ROOMS = {f[:-5] for f in os.listdir(os.path.join(ROOT, "data", "rooms")) if f.en
 FX = {"dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "armor", "ward", "status", "self_status", "clear",
       "apply", "apply_x", "apply_attuned", "apply_next", "apply_missing", "react", "attune", "attune_to", "push", "pull", "advance",
       "retreat", "to_front", "swap", "guard", "guard_weakest", "prime", "bash_stun", "heal", "stress", "self_stress", "self_dmg",
-      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
+      "draw", "energy", "bank", "add", "consume", "purge", "keep_held", "hold_choice", "double", "spread", "convert", "cleanse", "transfer", "execute", "delay", "turn",
       "steal_block", "omen", "cap", "grit", "kill_self_hp", "stress_take",
       "brew", "refill", "improve", "unbind", "discard_random", "lose_armor", "summon", "take", "give", "even", "lose_hp"}
 QG = {"x", "consumed", "dealt", "killed", "prime_count", "primed_actions", "reactions", "enemies", "allies", "allies_dd", "same_target", "round",
@@ -223,7 +223,7 @@ for cid, c in CARDS.items():
         check_fx(cid, c["on_draw"])
     if c.get("cost_less"):
         cl = c["cost_less"]
-        if cl.get("per") not in {"ordo", "heroes", "others", "attacks"} | QU:
+        if cl.get("per") not in {"ordo", "heroes", "others", "attacks", "burnt"} | QU:
             err(cid, "cost_less reads an unknown quantity: %s" % cl.get("per"))
         if not isinstance(c.get("cost"), int) or c["cost"] < 1:
             err(cid, "cost_less needs a card that costs 1 or more")

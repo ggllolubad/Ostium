@@ -1628,6 +1628,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			var pick: int = int(ctx.get("course", -1))   # the course the player chose when queuing the card
 			var el: String = Data.ELEMENTS[pick] if pick >= 0 and pick < Data.ELEMENTS.size() else Data.ELEMENTS[(actor.get("attuned", 0) + 1) % 6]
 			_apply_element(s, actor, t, el, n + _course_prime(ctx, actor, t, el), fx.get("attr", c.get("attr", "stable")))
+		"hold_choice":
+			# the Vessel holds stacks of a course the player chose when queuing the card (unchosen: her largest, else Fire)
+			var hp: int = int(ctx.get("course", -1))
+			var hel: String = Data.ELEMENTS[hp] if hp >= 0 and hp < Data.ELEMENTS.size() else _largest(actor, true)
+			if hel == "":
+				hel = "fire"
+			if actor.has("held") and n > 0:
+				_hold(s, actor, hel, n + _course_prime(ctx, actor, actor, hel))   # course stacks: Prime raises them
 		"apply_missing":
 			var left: int = int(fx.get("up_to", 99))   # how many of the missing courses to fill, in ring order
 			for el in Data.ELEMENTS:
@@ -2093,7 +2101,7 @@ static func _course_prime(ctx: Dictionary, actor: Dictionary, t: Dictionary, el:
 
 ## The effects of a card that Prime raises.
 const PRIME_FX := ["dmg", "coup", "dmg_per_element", "block", "self_block", "block_target", "apply", "apply_attuned",
-	"apply_next", "apply_missing", "react", "heal", "execute"]
+	"apply_next", "apply_missing", "hold_choice", "react", "heal", "execute"]
 
 static func takes_prime(c: Dictionary) -> bool:
 	for fx in c.get("fx", []):

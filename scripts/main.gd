@@ -2369,7 +2369,7 @@ func _needs_course(a: Dictionary) -> bool:
 		return false
 	var c: Dictionary = Data.CARDS[a.card]
 	for fx in c.get("fx", []) + c.get("up", {}).get("fx", []):
-		if fx.get("t", "") in ["attune", "apply_next"]:   # every course change or second course is the player's choice
+		if fx.get("t", "") in ["attune", "apply_next", "hold_choice"]:   # every course change or second course is the player's choice
 			return true
 	return false
 
@@ -2392,7 +2392,7 @@ func _pick_course(a: Dictionary) -> void:
 	p.z_index = 60
 	var col := VBoxContainer.new()
 	p.add_child(col)
-	var title := UiStyle.label("%s: %s" % [Data.CARDS[a.card].name, "turn to which course?" if turning else "apply which course?"], 18, UiStyle.font_sc)
+	var title := UiStyle.label("%s: %s" % [Data.CARDS[a.card].name, "turn to which course?" if turning else ("hold which course?" if kinds.has("hold_choice") else "apply which course?")], 18, UiStyle.font_sc)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	var row := HBoxContainer.new()
