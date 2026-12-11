@@ -44706,7 +44706,7 @@
 "rarity": "A",
 "target": "none",
 "fx": [],
-"text": "Unplayable. When drawn: the company loses 1 vigour this round, then draw a replacement. Gone when the fight ends.",
+"text": "Unplayable. When drawn: the company loses 1 vigour this round. Then it is exhausted, and you draw a replacement. Gone when the fight ends.",
 "cls": "shared",
 "use": [
 1,
@@ -44720,14 +44720,15 @@
 "Unplayable"
 ],
 "art": "lost_hour",
-"flavour": "It was spent before it came.",
+"flavour": "It was spent before it came. It is only spent once.",
 "note": "Own art: the great hourglass standing with its upper bulb empty and the sand already run, the Oracle's hand resting on the frame.",
 "on_draw": [
 {
 "t": "lose_vigour",
 "n": 1
 }
-]
+],
+"draw_once": true
 },
 "cracked_seal": {
 "name": "Cracked Seal",

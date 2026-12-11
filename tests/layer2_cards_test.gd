@@ -330,6 +330,12 @@ func _init() -> void:
 	var en: int = int(s.energy)
 	Combat._draw(s, orc, 1)
 	ok(en - int(s.energy) == 1 and orc.hand == [FILL], "a Lost Hour drawn costs the company 1 vigour this round and is replaced")
+	ok(orc.exhaust.has("lost_hour") and not orc.discard.has("lost_hour"), "and it is exhausted: it is paid once, not every reshuffle")
+	orc.draw = ["lost_hour"]
+	orc.discard = []
+	orc.exhaust = []
+	Combat.start_round(s)
+	ok(not orc.draw.has("lost_hour") and not orc.discard.has("lost_hour") and orc.exhaust.has("lost_hour"), "drawn at the start of a round, the same")
 	orc.draw = ["lost_hour", "lost_hour"]
 	orc.discard = []
 	orc.ward = 0

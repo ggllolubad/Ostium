@@ -265,7 +265,11 @@ static func start_round(s: Dictionary) -> void:
 		for cid in h.next_hand:
 			var nd: Dictionary = Data.CARDS.get(cid, {})
 			if nd.has("on_draw"):
-				h.discard.append(cid)
+				if nd.get("draw_once", false):
+					h.exhaust.append(cid)
+					_affliction_out(s)
+				else:
+					h.discard.append(cid)
 				_exec(s, h, {"name": nd.name, "cat": "physical", "fx": nd.on_draw}, [h], {"x": 0, "half": false, "prime": 0}, false)
 			else:
 				h.hand.append(cid)
@@ -339,7 +343,11 @@ static func _draw(s: Dictionary, h: Dictionary, n: int) -> void:
 			continue
 		var cd: Dictionary = Data.CARDS.get(c, {})
 		if cd.has("on_draw"):
-			h.discard.append(c)
+			if cd.get("draw_once", false):
+				h.exhaust.append(c)   # paid once: it burns when drawn (Lost Hour, Cole 2026-12-11)
+				_affliction_out(s)
+			else:
+				h.discard.append(c)
 			_exec(s, h, {"name": cd.name, "cat": "physical", "fx": cd.on_draw}, [h], {"x": 0, "half": false, "prime": 0}, false)
 			_log(s, "%s draws %s." % [h.name, cd.name])
 			continue

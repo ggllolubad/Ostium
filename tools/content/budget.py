@@ -10,7 +10,8 @@ PTS = {"dmg": 1, "block": 0.85, "self_block": 0.85, "block_target": 0.85, "armor
        "to_front": 2, "swap": 1, "add": 3, "stress_take": 0.5, "cap": 1,
        "bank": 3, "keep_held": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
 # What a self-made curse costs its owner each time it is drawn, in points (the exhaust update, 2026-12-11): 2 HP; being
-# Vulnerable for a round; 2 Toxin on yourself; a dead card in hand; 1 vigour; a random discard.
+# Vulnerable for a round; 2 Toxin on yourself; a dead card in hand; 1 vigour, once (Lost Hour burns when drawn, so it is
+# priced a little under a vigour for the fights that end before it comes round); a random discard.
 SELF_CURSE = {"weld_burn": 2.5, "blood_debt_token": 2.5, "overreach": 3.0, "bad_batch": 2.5, "blotted_page": 2.0, "lost_hour": 5.0,
               "cracked_seal": 2.5}
 STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thorns": 1.3, "taunt": 3, "dodge": 3,
