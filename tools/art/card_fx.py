@@ -146,16 +146,17 @@ def burnt_edge():
         return t * t * (3 - 2 * t)
 
     edge = np.minimum(np.minimum(xx, yy), np.minimum(w - 1 - xx, h - 1 - yy))   # px from the rim
-    b = edge + (fine - 0.5) * 7.0 + (mid - 0.5) * 3.0
-    gone = 3.2
+    # a light touch (Cole, 2026-12-11): the rim is nibbled, not eaten, and the char is a dusting that stops short of the art
+    b = edge + (fine - 0.5) * 3.0 + (mid - 0.5) * 1.4
+    gone = 1.5
     eaten = 1 - smooth(gone - 0.8, gone + 0.8, b)
-    char = 1 - smooth(gone + 1.0, gone + 13.0, b + (fine - 0.5) * 5.0)
-    scald = (1 - smooth(gone + 6.0, gone + 19.0, b + (mid - 0.5) * 6.0)) * (1 - char)
-    em = smooth(gone - 0.3, gone + 0.6, b) * (1 - smooth(gone + 1.0, gone + 3.0, b))
+    char = 1 - smooth(gone + 0.5, gone + 5.5, b + (fine - 0.5) * 2.0)
+    scald = (1 - smooth(gone + 3.0, gone + 9.0, b + (mid - 0.5) * 3.0)) * (1 - char)
+    em = smooth(gone - 0.3, gone + 0.5, b) * (1 - smooth(gone + 0.8, gone + 2.2, b))
     em *= 1.0 - 0.92 * smooth(0.60, 0.68, fine) * smooth(0.40, 0.55, mid)
     rgb = np.zeros((h, w, 3))
     alpha = np.zeros((h, w))
-    for col, a_ in [((58.0, 34.0, 18.0), scald * 0.55), ((18.0, 9.0, 5.0), char * 0.95), ((178.0, 86.0, 26.0), em * 0.9), ((229.0, 215.0, 185.0), eaten)]:
+    for col, a_ in [((58.0, 34.0, 18.0), scald * 0.30), ((18.0, 9.0, 5.0), char * 0.70), ((178.0, 86.0, 26.0), em * 0.85), ((229.0, 215.0, 185.0), eaten)]:
         a_ = np.clip(a_, 0, 1)
         rgb = rgb * (1 - a_[..., None]) + np.array(col) * a_[..., None]
         alpha = alpha * (1 - a_) + a_
