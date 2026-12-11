@@ -9,12 +9,15 @@ extends Control
 ## look like seven and one looks like one. The bottom card stays put and the top card rises as the pile grows.
 ##
 ## "draw": face-down cards squared up, their paper edges showing down the side.
+## "belt": the company's flasks, squared up like the draw deck, on their own green back with a flask in the ring.
 ## "exhaust": cards out of the fight, charred the way an exhausted card burns when it is played (card_fx.gdshader),
 ##            edges eaten away, lying askew on one another.
 ## An empty pile is the inked outline of where its cards would lie.
 
 const BACK := preload("res://assets/art/ui/card/pile_back.png")             # the card back, keyhole left out
 const CHARRED := preload("res://assets/art/ui/card/pile_back_charred.png")  # the same, burnt (tools/art/card_fx.py)
+const BELT := preload("res://assets/art/ui/card/pile_back_belt.png")        # the flasks' back: green, a flask in the ring
+const BULB_Y := 278.0 / 504.0   # the middle of the flask's bulb, down the belt card
 const W0 := 70.0
 const H0 := 95.0
 const DOOR_Y := 263.0 / 504.0   # the middle of the door's opening, down the card
@@ -91,7 +94,7 @@ func _draw() -> void:
 		else:
 			draw_set_transform(at, 0.0, Vector2.ONE)
 			if top:
-				draw_texture_rect(BACK, rr, false)
+				draw_texture_rect(BELT if kind == "belt" else BACK, rr, false)
 				draw_rect(rr, UiStyle.INK, false, 2.0)
 				# a worn edge catches the light, so the card stands off the dark of the hand row
 				draw_rect(rr.grow(-1.5), Color(UiStyle.CREAM.r, UiStyle.CREAM.g, UiStyle.CREAM.b, 0.28), false, 1.0)
@@ -100,8 +103,8 @@ func _draw() -> void:
 				draw_rect(rr, PAPER_EDGE.darkened(0.18 if i % 2 == 0 else 0.0))
 				draw_rect(rr, UiStyle.INK, false, 1.0)
 		if top:
-			var ink := UiStyle.CREAM if kind == "draw" else Color(0.86, 0.80, 0.70)
-			_number(Vector2(0.0, H * (DOOR_Y - 0.5)), str(n), int(round((21.0 if n < 10 else 15.0) * k_size)), ink)
+			var ink := Color(0.86, 0.80, 0.70) if kind == "exhaust" else UiStyle.CREAM
+			_number(Vector2(0.0, H * ((BULB_Y if kind == "belt" else DOOR_Y) - 0.5)), str(n), int(round((21.0 if n < 10 else 15.0) * k_size)), ink)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 ## The count, centred on a point: the cards' own small capitals, with an ink edge so it holds on any ground.

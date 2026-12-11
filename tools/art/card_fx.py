@@ -128,16 +128,20 @@ def charred(img):
     return Image.fromarray(out, "RGBA")
 
 
-def card_back(pile=False):
+def card_back(pile=False, belt=False):
     """The card back. pile=True writes pile_back.png for the draw deck and the exhausted cards beside the order
     summary (scripts/ui_pile.gd, 2026-12-11): the same back with the keyhole left out of the door, where the game
     writes how many cards the pile holds. It is drawn with heavier lines and scaled down here to twice its size on
     screen (70 x 95), so the door, the ring and the courses stay crisp instead of thinning to nothing in the game."""
     sw = 2 if pile else 1
-    img = Image.new("RGB", (W, H), (33, 22, 14))
+    # belt=True (with pile): pile_back_belt.png, the back of the flasks carried on the belt, so their pile is told
+    # from the draw deck at a glance: bottle-green in place of brown, and a flask in the ring in place of the door.
+    # The count is written in the flask's bulb.
+    img = Image.new("RGB", (W, H), (17, 30, 25) if belt else (33, 22, 14))
     d = ImageDraw.Draw(img)
     # crosshatch, two passes like the Living Ink shading
-    for ang, col, step in [(38, (59, 42, 26), 7), (-52, (47, 33, 21), 9)]:
+    hatch = [(38, (36, 60, 49), 7), (-52, (26, 44, 36), 9)] if belt else [(38, (59, 42, 26), 7), (-52, (47, 33, 21), 9)]
+    for ang, col, step in hatch:
         a = math.radians(ang)
         dx, dy = math.cos(a), math.sin(a)
         for k in range(-H * 2, W * 2, step):
@@ -146,17 +150,30 @@ def card_back(pile=False):
     cx, cy = W / 2, 250
     d.ellipse([cx - 112, cy - 112, cx + 112, cy + 112], outline=PARCH, width=3 * sw)
     d.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], outline=(150, 132, 100), width=sw)
-    # the door (ostium): a round arch with a keyhole
-    d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
-    d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
-    d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3 * sw)
-    d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3 * sw)
-    d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=sw)
-    d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=sw)
-    d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=sw)
-    if not pile:
-        d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
-        d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
+    if belt:
+        # a flask: a round bulb under a straight neck with a lipped mouth and a cork
+        dark = (12, 20, 17)
+        bx, by, br = cx, cy + 28, 50
+        d.rectangle([cx - 17, cy - 60, cx + 17, by - 30], fill=dark)
+        d.ellipse([bx - br, by - br, bx + br, by + br], fill=dark, outline=PARCH, width=3 * sw)
+        d.rectangle([cx - 14, cy - 58, cx + 14, by - 38], fill=dark)
+        d.line([(cx - 17, by - 41), (cx - 17, cy - 60)], fill=PARCH, width=3 * sw)
+        d.line([(cx + 17, by - 41), (cx + 17, cy - 60)], fill=PARCH, width=3 * sw)
+        d.line([(cx - 25, cy - 61), (cx + 25, cy - 61)], fill=PARCH, width=4 * sw)
+        d.rectangle([cx - 11, cy - 80, cx + 11, cy - 66], fill=(150, 132, 100), outline=PARCH, width=sw)
+        d.arc([bx - br + 12, by - br + 12, bx + br - 12, by + br - 12], 20, 160, fill=(150, 132, 100), width=sw)
+    else:
+        # the door (ostium): a round arch with a keyhole
+        d.rectangle([cx - 50, cy - 18, cx + 50, cy + 80], fill=(24, 15, 9))
+        d.pieslice([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=(24, 15, 9))
+        d.arc([cx - 50, cy - 68, cx + 50, cy + 32], 180, 360, fill=PARCH, width=3 * sw)
+        d.line([(cx - 50, cy - 18), (cx - 50, cy + 80), (cx + 50, cy + 80), (cx + 50, cy - 18)], fill=PARCH, width=3 * sw)
+        d.arc([cx - 38, cy - 52, cx + 38, cy + 24], 180, 360, fill=(150, 132, 100), width=sw)
+        d.line([(cx - 38, cy - 14), (cx - 38, cy + 80)], fill=(150, 132, 100), width=sw)
+        d.line([(cx + 38, cy - 14), (cx + 38, cy + 80)], fill=(150, 132, 100), width=sw)
+        if not pile:
+            d.ellipse([cx - 9, cy + 3, cx + 9, cy + 21], outline=PARCH, width=3)
+            d.polygon([(cx - 5, cy + 20), (cx - 9, cy + 48), (cx + 9, cy + 48), (cx + 5, cy + 20)], outline=PARCH)
     # the six courses round the ring
     cols = [(196, 87, 63), (90, 120, 166), (169, 130, 47), (63, 111, 160), (98, 128, 79), (109, 90, 138)]
     for i, c in enumerate(cols):
@@ -185,8 +202,11 @@ def card_back(pile=False):
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     if pile:
         small = out.resize((140, 190), Image.LANCZOS)
-        small.save(os.path.join(OUT, "pile_back.png"))
-        charred(small).save(os.path.join(OUT, "pile_back_charred.png"))
+        if belt:
+            small.save(os.path.join(OUT, "pile_back_belt.png"))
+        else:
+            small.save(os.path.join(OUT, "pile_back.png"))
+            charred(small).save(os.path.join(OUT, "pile_back_charred.png"))
     else:
         out.save(os.path.join(OUT, "back.png"))
 
@@ -252,6 +272,7 @@ if __name__ == "__main__":
     noise_pack()
     card_back()
     card_back(pile=True)
+    card_back(pile=True, belt=True)
     rubric()
     blots()
     print("wrote", sorted(os.listdir(OUT)))
