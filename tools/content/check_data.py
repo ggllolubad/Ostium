@@ -19,6 +19,10 @@ def load(name):
 
 CARDS = load("cards.json")
 HEROES = load("heroes.json")
+# Callings and cards marked "wip" are in the data for the art team ahead of their engine work (the Pursuivant and
+# Billman, 2026-12-12): their text, ranks and art notes are checked, but not flavour, Rite wiring, paths or budget.
+WIP_CARDS = {k for k, c in CARDS.items() if c.get("wip")}
+WIP_HEROES = {k for k, h in HEROES.items() if h.get("wip")}
 DECKS = load("starter_decks.json")["decks"]
 ENEMIES = load("enemies.json")
 ENCOUNTERS = load("encounters.json")
@@ -197,7 +201,7 @@ for cid, c in CARDS.items():
     elif c.get("text", "").startswith("Pay "):
         err(cid, "text starts 'Pay' but the card has no pay")
     r = c.get("rarity")
-    if r in PLAYER | {"A"}:
+    if r in PLAYER | {"A"} and cid not in WIP_CARDS:
         check_text(cid, "flavour", c.get("flavour"), 90)
     if r in PLAYER - {"F", "K"} or (r == "K" and c.get("cls") != "shared"):
         check_text(cid, "art note", c.get("note"))
@@ -227,7 +231,7 @@ for cid, c in CARDS.items():
             err(cid, "cost_less reads an unknown quantity: %s" % cl.get("per"))
         if not isinstance(c.get("cost"), int) or c["cost"] < 1:
             err(cid, "cost_less needs a card that costs 1 or more")
-    if "Rite" in c.get("kw", []):
+    if "Rite" in c.get("kw", []) and cid not in WIP_CARDS:
         rt = c.get("rite")
         if not rt or rt.get("on") not in RITE_ON:
             err(cid, f"Rite card needs rite: {{'on': one of {sorted(RITE_ON)}, 'fx': [...]}}")
@@ -301,7 +305,7 @@ for enc in rooms:
 
 # ------------------------------------------------------------------ paths (riders, masteries, hybrids)
 PATHS = load("paths.json")
-pathkeys = {k for H in HEROES.values() for k in H.get("subclasses", {})}
+pathkeys = {k for h, H in HEROES.items() if h not in WIP_HEROES for k in H.get("subclasses", {})}
 for k in pathkeys:
     pd = PATHS["paths"].get(k)
     if not pd:
@@ -319,7 +323,7 @@ for key, hy in PATHS.get("hybrids", {}).items():
     if a not in pathkeys or b not in pathkeys or a == b or PATHS["paths"].get(a, {}).get("cls") != PATHS["paths"].get(b, {}).get("cls"):
         err("hybrid " + key, "must be 'deckpath>path', two paths of one calling")
     check_text("hybrid " + key, "text", hy.get("text"))
-if len(PATHS.get("hybrids", {})) != 6 * len(HEROES):
+if len(PATHS.get("hybrids", {})) != 6 * len(set(HEROES) - WIP_HEROES):
     err("paths", f"{len(PATHS.get('hybrids', {}))} hybrids (want 6 per calling)")
 
 # ------------------------------------------------------------------ card unlocks (the locked pool, 2026-12-09)
@@ -367,11 +371,13 @@ for cls, H in HEROES.items():
             err("unlocks", f"every {sub} legendary is locked; the midpoint guardian needs one open")
 
 # ------------------------------------------------------------------ report
-rows = budget.report(CARDS)
+rows = budget.report({k: c for k, c in CARDS.items() if k not in WIP_CARDS})
 flagged = [r for r in rows if r["flag"]]
 if "--budget" in sys.argv[1:]:
     budget.print_rows(rows)
 print(f"{len(CARDS)} cards, {len(HEROES)} callings, {len(DECKS)} starting decks, {len(ENEMIES)} foes, {len(rooms)} encounters, {len(UNLOCKS)} locked cards")
+if WIP_CARDS or WIP_HEROES:
+    print(f"work in progress (art first, no engine yet): {len(WIP_HEROES)} callings, {len(WIP_CARDS)} cards")
 print(f"budget: {len(flagged)} of {len(rows)} budgeted cards more than 20% off" + (" (--budget lists them)" if flagged else ""))
 if bad:
     print(f"{len(bad)} problems:")
