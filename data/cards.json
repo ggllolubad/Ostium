@@ -7840,18 +7840,14 @@
 },
 {
 "t": "armor",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "block",
-"n": 3,
-"per": "lost",
-"k": 1,
-"max": 5
+"n": 6
 }
 ],
-"text": "Lose 2 HP. If you lost 2, gain 1 Armor for the fight. Gain 3 Block, plus 1 for each HP lost this way. Exhaust.",
+"text": "Pay 2 HP: gain 1 Armor for the fight and 6 Block. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -7865,7 +7861,7 @@
 ],
 "art": "bw_blood_for_iron",
 "up": {
-"text": "Lose 2 HP. If you lost 2, gain 1 Armor for the fight. Gain 6 Block, plus 1 for each HP lost this way. Exhaust.",
+"text": "Pay 2 HP: gain 1 Armor for the fight and 9 Block. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -7873,21 +7869,18 @@
 },
 {
 "t": "armor",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "block",
-"n": 6,
-"per": "lost",
-"k": 1,
-"max": 8
+"n": 9
 }
 ]
 },
 "flavour": "The garrison oath: my blood for the wall, the wall for the ones behind it.",
 "note": "The Bulwark draws his palm across the breastplate's lead patch, leaving a red smear.",
-"arch": "last_bastion"
+"arch": "last_bastion",
+"pay": 2
 },
 "bw_still_standing": {
 "name": "Still Standing",
@@ -8736,13 +8729,13 @@
 "fx": [
 {
 "t": "dmg",
-"n": 9
+"n": 12
 },
 {
 "t": "bash_stun"
 }
 ],
-"text": "Deal 9. Stun the target if it is Marked or was moved this round. Exhaust.",
+"text": "Deal 12. Stun the target if it is Marked or was moved this round. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8758,11 +8751,11 @@
 ],
 "art": "bw_ring_the_helm",
 "up": {
-"text": "Deal 12. Stun the target if it is Marked or was moved this round. Exhaust.",
+"text": "Deal 15. Stun the target if it is Marked or was moved this round. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 12
+"n": 15
 },
 {
 "t": "bash_stun"
@@ -8941,15 +8934,12 @@
 },
 {
 "t": "heal",
-"n": 2,
-"per": "lost",
-"k": 1
+"n": 6
 },
 {
 "t": "status",
 "n": 1,
-"s": "thrift",
-"if": "lost>=4"
+"s": "thrift"
 },
 {
 "t": "heal",
@@ -8957,7 +8947,7 @@
 "if": "flasks_used"
 }
 ],
-"text": "Lose 4 HP. Another hero heals 2, plus 1 for each HP lost this way. If you lost 4, they gain 1 Thrift. Dosed: they heal 3 more.",
+"text": "Pay 4 HP: another hero heals 6 and gains 1 Thrift. Dosed: they heal 3 more.",
 "cls": "bulwark",
 "use": [
 1,
@@ -8971,7 +8961,7 @@
 ],
 "art": "bw_bleed_for_them",
 "up": {
-"text": "Lose 4 HP. Another hero heals 4, plus 1 for each HP lost this way, and gains 3 Block. If you lost 4, they gain 1 Thrift. Dosed: they heal 3 more.",
+"text": "Pay 4 HP: another hero heals 8 and gains 3 Block and 1 Thrift. Dosed: they heal 3 more.",
 "fx": [
 {
 "t": "self_dmg",
@@ -8979,9 +8969,7 @@
 },
 {
 "t": "heal",
-"n": 4,
-"per": "lost",
-"k": 1
+"n": 8
 },
 {
 "t": "block",
@@ -8990,8 +8978,7 @@
 {
 "t": "status",
 "n": 1,
-"s": "thrift",
-"if": "lost>=4"
+"s": "thrift"
 },
 {
 "t": "heal",
@@ -9002,7 +8989,8 @@
 },
 "flavour": "He has more blood than the scholar. He has done the sums.",
 "note": "The Bulwark presses his own bandage to the Duelist's wound and takes the cut meant for her.",
-"arch": "last_bastion+alchemist_flask"
+"arch": "last_bastion+alchemist_flask",
+"pay": 4
 },
 "bw_answer_the_blow": {
 "name": "Reprisal",
@@ -9112,15 +9100,14 @@
 },
 {
 "t": "energy",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "stress",
 "n": -2
 }
 ],
-"text": "Lose 2 HP. If you lost 2, next round +1 vigour. Shed 2 stress. Exhaust.",
+"text": "Pay 2 HP: next round, +1 vigour. Shed 2 stress. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -9134,7 +9121,7 @@
 ],
 "art": "bw_tithe_of_blood",
 "up": {
-"text": "Lose 2 HP. If you lost 2, next round +1 vigour. Shed 4 stress. Exhaust.",
+"text": "Pay 2 HP: next round, +1 vigour. Shed 4 stress. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -9142,8 +9129,7 @@
 },
 {
 "t": "energy",
-"n": 1,
-"if": "lost>=2"
+"n": 1
 },
 {
 "t": "stress",
@@ -9153,7 +9139,8 @@
 },
 "flavour": "The abbey pays in ostia. He pays in what he has.",
 "note": "The Bulwark tightens the bandage under his helm until it reddens through.",
-"arch": "last_bastion"
+"arch": "last_bastion",
+"pay": 2
 },
 "bw_winter_vigil": {
 "name": "Winter Vigil",
@@ -10419,8 +10406,7 @@
 {
 "t": "double",
 "s": "thorns",
-"to": "self",
-"if": "lost"
+"to": "self"
 },
 {
 "t": "status",
@@ -10429,7 +10415,7 @@
 "to": "self"
 }
 ],
-"text": "Lose 1 HP. If you lost it, double your Thorns. Gain 1 Thorns. Exhaust.",
+"text": "Pay 1 HP: double your Thorns, then gain 1 Thorns. Exhaust.",
 "cls": "bulwark",
 "use": [
 1,
@@ -10443,7 +10429,7 @@
 ],
 "art": "bw_rose_of_iron",
 "up": {
-"text": "Lose 1 HP. If you lost it, double your Thorns. Gain 3 Thorns. Exhaust.",
+"text": "Pay 1 HP: double your Thorns, then gain 3 Thorns. Exhaust.",
 "fx": [
 {
 "t": "self_dmg",
@@ -10452,8 +10438,7 @@
 {
 "t": "double",
 "s": "thorns",
-"to": "self",
-"if": "lost"
+"to": "self"
 },
 {
 "t": "status",
@@ -10465,7 +10450,8 @@
 },
 "flavour": "It blooms where he bleeds.",
 "note": "New barbs split open along the Thornguard's arms like iron petals.",
-"arch": "thornguard"
+"arch": "thornguard",
+"pay": 1
 },
 "bw_hedge_of_spikes": {
 "name": "Palisade",
@@ -14384,7 +14370,7 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "bleed"
 },
 {
@@ -14392,7 +14378,7 @@
 "s": "bleed"
 }
 ],
-"text": "Apply 2 Bleed, then double the target's Bleed. Exhaust.",
+"text": "Apply 3 Bleed, then double the target's Bleed. Exhaust.",
 "cls": "duelist",
 "use": [
 1,
@@ -14411,11 +14397,11 @@
 ],
 "art": "du_haemorrhage",
 "up": {
-"text": "Apply 3 Bleed, then double the target's Bleed. Exhaust.",
+"text": "Apply 4 Bleed, then double the target's Bleed. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 3,
+"n": 4,
 "s": "bleed"
 },
 {
@@ -19810,12 +19796,12 @@
 "fx": [
 {
 "t": "status",
-"n": 2,
+"n": 3,
 "s": "focus",
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 6
+"max": 7
 },
 {
 "t": "double",
@@ -19823,7 +19809,7 @@
 "to": "self"
 }
 ],
-"text": "Retain. Gain 2 Focus, plus 2 for each vigour left unspent, up to 6. Then double your Focus. Exhaust.",
+"text": "Retain. Gain 3 Focus, plus 2 for each vigour left unspent, up to 7. Then double your Focus. Exhaust.",
 "cls": "elementalist",
 "use": [
 1,
@@ -19838,16 +19824,16 @@
 ],
 "art": "el_stored_breath",
 "up": {
-"text": "Retain. Gain 4 Focus, plus 2 for each vigour left unspent, up to 8. Then double your Focus. Exhaust.",
+"text": "Retain. Gain 5 Focus, plus 2 for each vigour left unspent, up to 9. Then double your Focus. Exhaust.",
 "fx": [
 {
 "t": "status",
-"n": 4,
+"n": 5,
 "s": "focus",
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 8
+"max": 9
 },
 {
 "t": "double",
@@ -20023,7 +20009,7 @@
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 7
 },
 {
 "t": "apply_missing",
@@ -20032,7 +20018,7 @@
 "k": 1
 }
 ],
-"text": "Deal 5. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
+"text": "Deal 7. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20051,11 +20037,11 @@
 ],
 "art": "el_full_ring",
 "up": {
-"text": "Deal 8. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
+"text": "Deal 10. Apply 1 of each course the target lacks, or 2 of each if this is first in the Ordo. Exhaust.",
 "fx": [
 {
 "t": "dmg",
-"n": 8
+"n": 10
 },
 {
 "t": "apply_missing",
@@ -20436,14 +20422,14 @@
 },
 {
 "t": "block",
-"n": 3,
+"n": 5,
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 7
+"max": 9
 }
 ],
-"text": "Double the target's largest course. Gain 3 Block, plus 2 for each vigour left unspent, up to 7. Exhaust.",
+"text": "Double the target's largest course. Gain 5 Block, plus 2 for each vigour left unspent, up to 9. Exhaust.",
 "cls": "elementalist",
 "use": [
 2,
@@ -20463,7 +20449,7 @@
 "sub": "accumulator",
 "art": "el_pressure",
 "up": {
-"text": "Double the target's largest course. Gain 5 Block, plus 2 for each vigour left unspent, up to 9. Exhaust.",
+"text": "Double the target's largest course. Gain 7 Block, plus 2 for each vigour left unspent, up to 11. Exhaust.",
 "fx": [
 {
 "t": "double",
@@ -20471,11 +20457,11 @@
 },
 {
 "t": "block",
-"n": 5,
+"n": 7,
 "to": "self",
 "per": "vigour_left",
 "k": 2,
-"max": 9
+"max": 11
 }
 ]
 },
@@ -24094,12 +24080,17 @@
 "t": "guard"
 },
 {
+"t": "block",
+"n": 3,
+"to": "self"
+},
+{
 "t": "add",
 "n": 1,
 "card": "tithe_of_blood"
 }
 ],
-"text": "Guard another hero this round. Next round, a Cut Palm is added to their hand. Exhaust.",
+"text": "Guard another hero this round. Gain 3 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -24112,14 +24103,14 @@
 ],
 "art": "take_their_wounds",
 "up": {
-"text": "Guard another hero this round. Gain 3 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
+"text": "Guard another hero this round. Gain 6 Block. Next round, a Cut Palm is added to their hand. Exhaust.",
 "fx": [
 {
 "t": "guard"
 },
 {
 "t": "block",
-"n": 3,
+"n": 6,
 "to": "self"
 },
 {
@@ -28370,10 +28361,10 @@
 },
 {
 "t": "stress",
-"n": 7
+"n": 5
 }
 ],
-"text": "Next round, +1 vigour. Gain 7 stress. Exhaust.",
+"text": "Next round, +1 vigour. Gain 5 stress. Exhaust.",
 "cls": "oracle",
 "use": [
 1,
@@ -28387,7 +28378,7 @@
 ],
 "art": "or_borrowed_time",
 "up": {
-"text": "Next round, +1 vigour. Gain 4 stress. Exhaust.",
+"text": "Next round, +1 vigour. Gain 2 stress. Exhaust.",
 "fx": [
 {
 "t": "energy",
@@ -28395,7 +28386,7 @@
 },
 {
 "t": "stress",
-"n": 4
+"n": 2
 }
 ]
 },
@@ -31784,10 +31775,10 @@
 },
 {
 "t": "block",
-"n": 2
+"n": 4
 }
 ],
-"text": "Hold 1 stack of each course you do not hold. Gain 2 Block. Exhaust.",
+"text": "Hold 1 stack of each course you do not hold. Gain 4 Block. Exhaust.",
 "cls": "vessel",
 "use": [
 1,
@@ -31801,7 +31792,7 @@
 ],
 "art": "ve_six_breaths",
 "up": {
-"text": "Hold 1 stack of each course you do not hold. Gain 2 Block.",
+"text": "Hold 1 stack of each course you do not hold. Gain 4 Block.",
 "kw": []
 },
 "flavour": "Six breaths, one for each ink. On the sixth the body is whole.",
@@ -38079,10 +38070,10 @@
 },
 {
 "t": "block",
-"n": 3
+"n": 6
 }
 ],
-"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 3 Block. Exhaust.",
+"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 6 Block. Exhaust.",
 "cls": "world_foundry",
 "use": [
 1,
@@ -38096,7 +38087,7 @@
 ],
 "art": "w_foundry_quench",
 "up": {
-"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 6 Block. Exhaust.",
+"text": "Remove all Fire from yourself. If you removed any, gain 1 Armor for the fight. Gain 9 Block. Exhaust.",
 "fx": [
 {
 "t": "consume",
@@ -38110,7 +38101,7 @@
 },
 {
 "t": "block",
-"n": 6
+"n": 9
 }
 ]
 },
@@ -42295,5 +42286,3470 @@
 3,
 4
 ]
+},
+"bw_cinder_wall": {
+"name": "Cinder Wall",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 5,
+"per": "exhausted",
+"k": 1,
+"max": 11
+}
+],
+"text": "Gain 5 Block, plus 1 for each of your exhausted cards, up to 11 in all.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_cinder_wall",
+"up": {
+"text": "Gain 7 Block, plus 1 for each of your exhausted cards, up to 13 in all.",
+"fx": [
+{
+"t": "block",
+"n": 7,
+"per": "exhausted",
+"k": 1,
+"max": 13
+}
+]
+},
+"flavour": "What the fire leaves, he stacks.",
+"note": "The Bulwark crouches behind the door; a bank of grey cinders is heaped against its foot, a few still glowing.",
+"arch": "core"
+},
+"bw_last_ditch": {
+"name": "Last Ditch",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "taunt"
+},
+{
+"t": "status",
+"to": "self",
+"n": 0,
+"s": "thorns",
+"per": "exhausted",
+"k": 1,
+"max": 8
+}
+],
+"text": "Taunt. Gain 1 Thorns for each of your exhausted cards, up to 8.",
+"cls": "bulwark",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bw_last_ditch",
+"up": {
+"text": "Taunt. Gain 2 Thorns, plus 1 for each of your exhausted cards, up to 10.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "taunt"
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "thorns",
+"per": "exhausted",
+"k": 1,
+"max": 10
+}
+]
+},
+"flavour": "Nothing left to give ground with.",
+"note": "The Bulwark stands in a shallow trench of ash, door planted, charred stakes driven point-out along the lip.",
+"arch": "core"
+},
+"bw_stand_fast": {
+"name": "Stand Fast",
+"cost": 2,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 12
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "fortify"
+}
+],
+"text": "Wake. Gain 12 Block. Fortify.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Wake"
+],
+"art": "bw_stand_fast",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Gain 15 Block. Fortify.",
+"fx": [
+{
+"t": "block",
+"n": 15
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "fortify"
+}
+]
+},
+"flavour": "The smoke moved. He did not.",
+"note": "Smoke drifts across the frame; the Bulwark stays planted behind the door in it, boots sunk in ash, mace low.",
+"arch": "core"
+},
+"bw_break_the_bench": {
+"name": "Break the Bench",
+"cost": 2,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "taunt"
+},
+{
+"t": "block",
+"n": 11
+}
+],
+"text": "Offer 1. Taunt. Gain 11 Block.",
+"cls": "bulwark",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"kw": [
+"Offer"
+],
+"art": "bw_break_the_bench",
+"offer": 1,
+"up": {
+"text": "Offer 1. Taunt. Gain 14 Block.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "taunt"
+},
+{
+"t": "block",
+"n": 14
+}
+]
+},
+"flavour": "The abbey can spare a pew.",
+"note": "The Bulwark splits a church bench over his knee and feeds one half to a small fire at the door's foot.",
+"arch": "core"
+},
+"bw_hot_rivet": {
+"name": "Hot Rivet",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 9
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 9. Shuffle a Weld Burn into your draw pile.",
+"cls": "bulwark",
+"use": [
+1,
+2
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "bw_hot_rivet",
+"up": {
+"text": "Deal 12. Shuffle a Weld Burn into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 12
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It had not cooled. Neither had he.",
+"note": "The Bulwark's gauntlet lands on a foe's jaw; one rivet on the knuckle plate glows orange and smoke curls from his cuff.",
+"arch": "core"
+},
+"bw_slag_plate": {
+"name": "Slag Plate",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 10
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Gain 10 Block. Shuffle a Weld Burn into your draw pile.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_slag_plate",
+"up": {
+"text": "Gain 13 Block. Shuffle a Weld Burn into your draw pile.",
+"fx": [
+{
+"t": "block",
+"n": 13
+},
+{
+"t": "add",
+"n": 1,
+"card": "weld_burn",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It holds. It also burns.",
+"note": "The Bulwark hammers a glowing scrap plate onto the door's face with the mace haft; slag runs down toward his wrist.",
+"arch": "core"
+},
+"bw_knock_off_the_scale": {
+"name": "Knock Off the Scale",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "weld_burn"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 4,
+"max": 16
+}
+],
+"text": "Take every Weld Burn out of your deck for this fight. Gain 4 Block for each, up to 16.",
+"cls": "bulwark",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "bw_knock_off_the_scale",
+"up": {
+"text": "Take every Weld Burn out of your deck for this fight. Gain 6 Block for each, up to 24.",
+"fx": [
+{
+"t": "purge",
+"card": "weld_burn"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 6,
+"max": 24
+}
+]
+},
+"flavour": "Grey flakes on the floor. The arm under them still works.",
+"note": "The Bulwark raps his forearm plate on the door's rim; grey forge scale flakes off the cooled weld seam and falls.",
+"arch": "core"
+},
+"du_burnt_bridges": {
+"name": "Burnt Bridges",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 4,
+"per": "exhausted",
+"k": 1,
+"max": 10
+}
+],
+"text": "Deal 4, plus 1 for each of your exhausted cards, up to 10.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_burnt_bridges",
+"up": {
+"text": "Deal 6, plus 1 for each of your exhausted cards, up to 12.",
+"fx": [
+{
+"t": "dmg",
+"n": 6,
+"per": "exhausted",
+"k": 1,
+"max": 12
+}
+]
+},
+"flavour": "No way back. She never wanted one.",
+"note": "The Duelist lunges off the end of a plank bridge at a foe, rapier at full reach; behind her the planks are charred through.",
+"arch": "core"
+},
+"du_no_quarter": {
+"name": "No Quarter",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "dmg",
+"n": 5,
+"bonus": true,
+"if": "exhausted>=4"
+},
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self",
+"if": "exhausted>=4"
+}
+],
+"text": "Deal 5. If 4 or more of your cards are exhausted, deal 5 more and gain 1 Momentum.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_no_quarter",
+"up": {
+"text": "Deal 7. If 4 or more of your cards are exhausted, deal 7 more and gain 1 Momentum.",
+"fx": [
+{
+"t": "dmg",
+"n": 7
+},
+{
+"t": "dmg",
+"n": 7,
+"bonus": true,
+"if": "exhausted>=4"
+},
+{
+"t": "status",
+"n": 1,
+"s": "momentum",
+"to": "self",
+"if": "exhausted>=4"
+}
+]
+},
+"flavour": "The white rag was his. She burned it.",
+"note": "The Duelist's point rests at a kneeling foe's throat; her off hand lets a burning white rag fall.",
+"arch": "core"
+},
+"du_second_wind": {
+"name": "Second Wind",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 11
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+],
+"text": "Wake. Deal 11. Gain 1 Momentum.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"kw": [
+"Wake"
+],
+"art": "du_second_wind",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Deal 14. Gain 1 Momentum.",
+"fx": [
+{
+"t": "dmg",
+"n": 14
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+]
+},
+"flavour": "One breath of smoke, and the point is back in line.",
+"note": "The Duelist straightens out of a drift of smoke, drawing breath, the rapier coming back into line.",
+"arch": "core"
+},
+"du_hot_iron": {
+"name": "Hot Iron",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 9
+}
+],
+"text": "Kindled. Deal 9.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"kw": [
+"Kindled"
+],
+"art": "du_hot_iron",
+"up": {
+"text": "Kindled. Deal 12.",
+"fx": [
+{
+"t": "dmg",
+"n": 12
+}
+]
+},
+"flavour": "Any brazier will do.",
+"note": "The Duelist draws the rapier out of a brazier, the last hand-span of blade glowing, and turns it on a foe.",
+"arch": "core"
+},
+"ve_ember_bowl": {
+"name": "Ember Bowl",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "give",
+"n": 2,
+"e": "largest",
+"attr": "stable",
+"per": "exhausted",
+"k": 0.5,
+"max": 5
+}
+],
+"text": "Deal 3. Give up to 2 stacks of your largest held course to the target, plus 1 for every 2 of your exhausted cards, up to 5.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"hit": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "ve_ember_bowl",
+"up": {
+"text": "Deal 5. Give up to 2 stacks of your largest held course to the target, plus 1 for every 2 of your exhausted cards, up to 5.",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "give",
+"n": 2,
+"e": "largest",
+"attr": "stable",
+"per": "exhausted",
+"k": 0.5,
+"max": 5
+}
+]
+},
+"flavour": "Carried all day. Poured once.",
+"note": "The Vessel tips a clay bowl of live embers over a foe's shoulder; her brightest band's colour runs down the arm into the pour.",
+"arch": "core"
+},
+"ve_feretory": {
+"name": "Feretory",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "hold_choice",
+"n": 1,
+"per": "exhausted",
+"k": 0.5,
+"max": 5
+},
+{
+"t": "block",
+"n": 3
+}
+],
+"text": "Hold 1 stack of a course you choose, plus 1 for every 2 of your exhausted cards, up to 5. Gain 3 Block.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_feretory",
+"up": {
+"text": "Hold 2 stacks of a course you choose, plus 1 for every 2 of your exhausted cards, up to 6. Gain 3 Block.",
+"fx": [
+{
+"t": "hold_choice",
+"n": 2,
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+},
+{
+"t": "block",
+"n": 3
+}
+]
+},
+"flavour": "What is burnt is kept here.",
+"note": "The Vessel opens a small relic casket on her palm, ash inside; one band on her wrist brightens above it. Holy thing: gold allowed.",
+"arch": "core"
+},
+"ve_censer": {
+"name": "Censer",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "give",
+"n": 4,
+"e": "largest",
+"attr": "volatile"
+}
+],
+"text": "Kindled. Give up to 4 Volatile stacks of your largest held course to the target.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"hit": [
+1,
+2,
+3
+],
+"cat": "physical",
+"kw": [
+"Kindled"
+],
+"art": "ve_censer",
+"up": {
+"text": "Kindled. Give up to 6 Volatile stacks of your largest held course to the target.",
+"fx": [
+{
+"t": "give",
+"n": 6,
+"e": "largest",
+"attr": "volatile"
+}
+]
+},
+"flavour": "It only wants a coal from somewhere.",
+"note": "The Vessel swings a smoking censer on its chain toward a foe; the smoke carries one band's colour onto it.",
+"arch": "core"
+},
+"ve_kindling": {
+"name": "Kindling",
+"cost": 0,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "hold_choice",
+"n": 2
+}
+],
+"text": "Hold 2 stacks of a course you choose. Exhaust.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Exhaust"
+],
+"sub": "hearth",
+"art": "ve_kindling",
+"up": {
+"text": "Hold 3 stacks of a course you choose. Exhaust.",
+"fx": [
+{
+"t": "hold_choice",
+"n": 3
+}
+]
+},
+"flavour": "Small sticks first.",
+"note": "The Hearth Vessel carries a tied bundle of sticks in the crook of the long sleeve; two bands on the wrist are lit.",
+"arch": "hearth"
+},
+"ve_banked_fire": {
+"name": "Banked Fire",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "block",
+"n": 4,
+"per": "exhausted",
+"k": 1,
+"max": 12
+}
+],
+"text": "Gain 4 Block, plus 1 for each of your exhausted cards, up to 12 in all.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"sub": "hearth",
+"art": "ve_banked_fire",
+"up": {
+"text": "Gain 6 Block, plus 1 for each of your exhausted cards, up to 14 in all.",
+"fx": [
+{
+"t": "block",
+"n": 6,
+"per": "exhausted",
+"k": 1,
+"max": 14
+}
+]
+},
+"flavour": "Ash on top. Heat underneath.",
+"note": "The Hearth Vessel rakes grey ash over a bed of coals with a hearth rake; the glow shows through. Keep it unlike Banked Coals (she stands still, seals glow under the robe).",
+"arch": "hearth"
+},
+"ve_cover_the_fire": {
+"name": "Cover the Fire",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "keep_held"
+},
+{
+"t": "block",
+"n": 5,
+"if": "exhausted>=3"
+}
+],
+"text": "Your held stacks do not fade at the end of this round. If 3 or more of your cards are exhausted, gain 5 Block.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"sub": "hearth",
+"art": "ve_cover_the_fire",
+"up": {
+"text": "Your held stacks do not fade at the end of this round. If 3 or more of your cards are exhausted, gain 8 Block.",
+"fx": [
+{
+"t": "keep_held"
+},
+{
+"t": "block",
+"n": 8,
+"if": "exhausted>=3"
+}
+]
+},
+"flavour": "The bell says cover it. She does.",
+"note": "The Hearth Vessel lowers a pierced clay fire cover over the embers; the lit bands on her arm stay bright.",
+"arch": "hearth"
+},
+"ve_hearth_cakes": {
+"name": "Hearth Cakes",
+"cost": 1,
+"rarity": "X",
+"target": "all_allies",
+"fx": [
+{
+"t": "heal",
+"n": 2
+},
+{
+"t": "heal",
+"n": 2,
+"if": "exhausted>=5"
+}
+],
+"text": "Every hero heals 2. If 5 or more of your cards are exhausted, every hero heals 4 instead.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"sub": "hearth",
+"art": "ve_hearth_cakes",
+"up": {
+"text": "Every hero heals 3. If 5 or more of your cards are exhausted, every hero heals 5 instead.",
+"fx": [
+{
+"t": "heal",
+"n": 3
+},
+{
+"t": "heal",
+"n": 2,
+"if": "exhausted>=5"
+}
+]
+},
+"flavour": "Baked on the stone while the fire died.",
+"note": "The Hearth Vessel lifts flat cakes off the hearthstone into the company's reaching hands.",
+"arch": "hearth"
+},
+"ve_last_log": {
+"name": "Last Log",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 4,
+"per": "exhausted",
+"k": 2,
+"max": 18
+}
+],
+"text": "Deal 4, plus 2 for each of your exhausted cards, up to 18.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"hit": [
+1,
+2,
+3
+],
+"cat": "physical",
+"sub": "hearth",
+"art": "ve_last_log",
+"up": {
+"text": "Deal 6, plus 2 for each of your exhausted cards, up to 20.",
+"fx": [
+{
+"t": "dmg",
+"n": 6,
+"per": "exhausted",
+"k": 2,
+"max": 20
+}
+]
+},
+"flavour": "The last one goes on whole.",
+"note": "The Hearth Vessel swings a burning log two-handed at a foe, embers streaming off it.",
+"arch": "hearth"
+},
+"al_potash": {
+"name": "Potash",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable",
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+}
+],
+"text": "Deal 3. Apply 2 Toxin, plus 1 for every 2 of your exhausted cards, up to 6.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"art": "al_potash",
+"up": {
+"text": "Deal 5. Apply 2 Toxin, plus 1 for every 2 of your exhausted cards, up to 6.",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable",
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+}
+]
+},
+"flavour": "Ash is an ingredient like any other.",
+"note": "The Alchemist flings a scoop of grey wood ash from a pot at a foe; where it lands the hide turns green.",
+"arch": "core"
+},
+"al_calx": {
+"name": "Calx",
+"cost": 1,
+"rarity": "R",
+"target": "ally",
+"fx": [
+{
+"t": "heal",
+"n": 3,
+"per": "exhausted",
+"k": 1,
+"max": 9
+}
+],
+"text": "A hero heals 3, plus 1 for each of your exhausted cards, up to 9.",
+"cls": "alchemist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "al_calx",
+"up": {
+"text": "A hero heals 5, plus 1 for each of your exhausted cards, up to 11.",
+"fx": [
+{
+"t": "heal",
+"n": 5,
+"per": "exhausted",
+"k": 1,
+"max": 11
+}
+]
+},
+"flavour": "Burn it white. Then it mends.",
+"note": "The Alchemist rubs white powder from a burnt-out crucible into a hero's wound.",
+"arch": "core"
+},
+"al_slow_match": {
+"name": "Slow Match",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "apply",
+"n": 4,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 3,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable",
+"to": "adjacent"
+}
+],
+"text": "Wake. Apply 4 Toxin and 3 Fire to the target, and 2 Toxin to the foes beside it.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"kw": [
+"Wake"
+],
+"art": "al_slow_match",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Apply 5 Toxin and 4 Fire to the target, and 2 Toxin to the foes beside it.",
+"fx": [
+{
+"t": "apply",
+"n": 5,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 4,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable",
+"to": "adjacent"
+}
+]
+},
+"flavour": "It burns a hand's width an hour. He has hours.",
+"note": "The Alchemist holds a coil of smouldering match cord; its green smoke trails across three foes, thickest on the middle one.",
+"arch": "core"
+},
+"al_feed_the_furnace": {
+"name": "Feed the Furnace",
+"cost": 2,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "brew",
+"n": 1,
+"card": "fl_firepot"
+},
+{
+"t": "brew",
+"n": 1,
+"card": "fl_brinejar"
+}
+],
+"text": "Offer 1. Brew a Fire Pot and a Brine Jar.",
+"cls": "alchemist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Offer"
+],
+"art": "al_feed_the_furnace",
+"offer": 1,
+"up": {
+"text": "Offer 1. Brew a Fire Pot and a Brine Jar. Gain 4 Block.",
+"fx": [
+{
+"t": "brew",
+"n": 1,
+"card": "fl_firepot"
+},
+{
+"t": "brew",
+"n": 1,
+"card": "fl_brinejar"
+},
+{
+"t": "block",
+"n": 4
+}
+]
+},
+"flavour": "Every recipe burns once.",
+"note": "The Alchemist pushes a recipe leaf into a small furnace's mouth; two flasks fill on top, one orange, one grey-green.",
+"arch": "core"
+},
+"ash_circle": {
+"name": "Ash Circle",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "status",
+"n": 2,
+"s": "hex",
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+}
+],
+"text": "Deal 3. Apply 2 Hex, plus 1 for every 2 of your exhausted cards, up to 6.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "ash_circle",
+"up": {
+"text": "Deal 5. Apply 2 Hex, plus 1 for every 2 of your exhausted cards, up to 6.",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "status",
+"n": 2,
+"s": "hex",
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+}
+]
+},
+"flavour": "Step out of it. Go on.",
+"note": "The Hexweaver pours a ring of ash from a closed fist round a foe's feet; the cunning-sign on the foe blackens.",
+"arch": "core"
+},
+"grave_goods": {
+"name": "Grave Goods",
+"cost": 1,
+"rarity": "R",
+"target": "all_enemies",
+"fx": [
+{
+"t": "status",
+"n": 1,
+"s": "doom",
+"per": "exhausted",
+"k": 0.5,
+"max": 5
+}
+],
+"text": "Every foe gains 1 Doom, plus 1 for every 2 of your exhausted cards, up to 5.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "grave_goods",
+"up": {
+"text": "Every foe gains 2 Doom, plus 1 for every 2 of your exhausted cards, up to 6.",
+"fx": [
+{
+"t": "status",
+"n": 2,
+"s": "doom",
+"per": "exhausted",
+"k": 0.5,
+"max": 6
+}
+]
+},
+"flavour": "Each of you gets something to take along.",
+"note": "The Hexweaver lays a charred comb, a cracked cup and a blackened knife before the foes' line; each foe looks down at one.",
+"arch": "core"
+},
+"rushlight": {
+"name": "Rushlight",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 4,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 2,
+"s": "doom"
+}
+],
+"text": "Kindled. Apply 4 Hex and 2 Doom.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Kindled"
+],
+"art": "rushlight",
+"up": {
+"text": "Kindled. Apply 5 Hex and 3 Doom.",
+"fx": [
+{
+"t": "status",
+"n": 5,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 3,
+"s": "doom"
+}
+]
+},
+"flavour": "A poor light. Enough to read a name by.",
+"note": "The Hexweaver holds a lit rushlight in its iron nip up to a foe's face; the sign on the foe's brow darkens in the light.",
+"arch": "core"
+},
+"burnt_offering": {
+"name": "Burnt Offering",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 10
+},
+{
+"t": "status",
+"n": 2,
+"s": "hex"
+}
+],
+"text": "Offer 1. Deal 10. Apply 2 Hex.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Offer"
+],
+"sub": "pactbound",
+"art": "burnt_offering",
+"offer": 1,
+"up": {
+"text": "Offer 1. Deal 13. Apply 2 Hex.",
+"fx": [
+{
+"t": "dmg",
+"n": 13
+},
+{
+"t": "status",
+"n": 2,
+"s": "hex"
+}
+]
+},
+"flavour": "Something of mine for something of yours.",
+"note": "The Pactbound drops a poppet into the black tallow candle's flame and drives the bone knife at a foe through the smoke.",
+"arch": "pactbound"
+},
+"whipping_boy": {
+"name": "Whipping Boy",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 7
+},
+{
+"t": "dmg",
+"n": 0,
+"bonus": true,
+"per": "offered_cost",
+"k": 3,
+"if": "offered"
+}
+],
+"text": "Offer 1. Deal 7. Offered: deal 3 more for each vigour the card given up costs.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Offer"
+],
+"sub": "pactbound",
+"art": "whipping_boy",
+"offer": 1,
+"up": {
+"text": "Offer 1. Deal 9. Offered: deal 3 more for each vigour the card given up costs.",
+"fx": [
+{
+"t": "dmg",
+"n": 9
+},
+{
+"t": "dmg",
+"n": 0,
+"bonus": true,
+"per": "offered_cost",
+"k": 3,
+"if": "offered"
+}
+]
+},
+"flavour": "He takes it so that you feel it.",
+"note": "The Pactbound holds a straw poppet by the neck over a flame; the foe in front doubles over.",
+"arch": "pactbound"
+},
+"bonfire": {
+"name": "Bonfire",
+"cost": 3,
+"rarity": "X",
+"target": "all_enemies",
+"fx": [
+{
+"t": "self_dmg",
+"to": "self",
+"n": 3
+},
+{
+"t": "dmg",
+"n": 10
+}
+],
+"text": "Offer 2. Lose 3 HP. Deal 10 to every foe.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Offer"
+],
+"sub": "pactbound",
+"art": "bonfire",
+"offer": 2,
+"up": {
+"text": "Offer 2. Lose 3 HP. Deal 13 to every foe.",
+"fx": [
+{
+"t": "self_dmg",
+"to": "self",
+"n": 3
+},
+{
+"t": "dmg",
+"n": 13
+}
+]
+},
+"flavour": "Feed it enough and it reaches everyone.",
+"note": "The Pactbound, palm bleeding, throws two poppets onto a fire whose light falls across the whole foe line.",
+"arch": "pactbound"
+},
+"bad_bargain": {
+"name": "Bad Bargain",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 9
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 9. Shuffle a Blood Debt into your draw pile.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"sub": "pactbound",
+"art": "bad_bargain",
+"up": {
+"text": "Deal 12. Shuffle a Blood Debt into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 12
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Signed in a hurry. Read later.",
+"note": "The Pactbound stabs a foe with the bone knife while the other hand presses a bloody thumbprint onto a tally stick.",
+"arch": "pactbound"
+},
+"settle_up": {
+"name": "Settle Up",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "purge",
+"card": "blood_debt_token"
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "consumed",
+"k": 4,
+"max": 16
+}
+],
+"text": "Take every Blood Debt out of your deck for this fight. Deal 4 to the target for each, up to 16.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"sub": "pactbound",
+"art": "settle_up",
+"up": {
+"text": "Take every Blood Debt out of your deck for this fight. Deal 6 to the target for each, up to 24.",
+"fx": [
+{
+"t": "purge",
+"card": "blood_debt_token"
+},
+{
+"t": "dmg",
+"n": 0,
+"per": "consumed",
+"k": 6,
+"max": 24
+}
+]
+},
+"flavour": "Paid in full, and not by me.",
+"note": "The Pactbound snaps a bundle of notched tally sticks across the knee; the splinters fly at a foe.",
+"arch": "pactbound"
+},
+"ledger": {
+"name": "Ledger",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "Rite: whenever an affliction card leaves the fight, every foe takes 3 and you gain 1 Thrift, at most twice a round. Exhaust.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Rite",
+"Exhaust"
+],
+"sub": "pactbound",
+"art": "ledger",
+"rite": {
+"on": "affliction_out",
+"per_round": 2,
+"fx": [
+{
+"t": "dmg",
+"n": 3,
+"to": "all_enemies"
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "thrift"
+}
+]
+},
+"up": {
+"text": "Rite: whenever an affliction card leaves the fight, every foe takes 5 and you gain 1 Thrift, at most twice a round. Exhaust.",
+"rite": {
+"on": "affliction_out",
+"per_round": 2,
+"fx": [
+{
+"t": "dmg",
+"n": 5,
+"to": "all_enemies"
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "thrift"
+}
+]
+}
+},
+"flavour": "Every line struck through is someone else's trouble now.",
+"note": "The Pactbound strikes a line through an entry in an open ledger with the bone knife's bloodied tip; the struck lines smoke.",
+"arch": "pactbound"
+},
+"or_ash_reading": {
+"name": "Ash Reading",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "prime",
+"n": 3,
+"per": "exhausted",
+"k": 0.5,
+"max": 7
+}
+],
+"text": "Gain 1 Omen. Prime 3, plus 1 for every 2 of your exhausted cards, up to 7.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_ash_reading",
+"up": {
+"text": "Gain 1 Omen. Prime 5, plus 1 for every 2 of your exhausted cards, up to 9.",
+"fx": [
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "prime",
+"n": 5,
+"per": "exhausted",
+"k": 0.5,
+"max": 9
+}
+]
+},
+"flavour": "The fire has said it already. She reads it back.",
+"note": "The Oracle crouches over a spill of ash on the floor, one finger tracing a line through it.",
+"arch": "core"
+},
+"or_spent_candles": {
+"name": "Spent Candles",
+"cost": 1,
+"rarity": "R",
+"target": "all_allies",
+"fx": [
+{
+"t": "ward",
+"n": 1
+},
+{
+"t": "ward",
+"n": 1,
+"if": "exhausted>=4"
+},
+{
+"t": "ward",
+"n": 1,
+"if": "exhausted>=8"
+}
+],
+"text": "Every hero gains 1 Ward. If 4 or more of your cards are exhausted, 2 Ward instead. If 8 or more, 3.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_spent_candles",
+"up": {
+"text": "Every hero gains 1 Ward. If 3 or more of your cards are exhausted, 2 Ward instead. If 6 or more, 3.",
+"fx": [
+{
+"t": "ward",
+"n": 1
+},
+{
+"t": "ward",
+"n": 1,
+"if": "exhausted>=3"
+},
+{
+"t": "ward",
+"n": 1,
+"if": "exhausted>=6"
+}
+]
+},
+"flavour": "Each one burned down for somebody.",
+"note": "The Oracle kneels at a row of guttered candle stubs; their smoke rises into thin rings over the heroes behind.",
+"arch": "core"
+},
+"or_burnt_wick": {
+"name": "Burnt Wick",
+"cost": 0,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "ward",
+"n": 1
+}
+],
+"text": "Gain 1 Omen and 1 Ward. Exhaust.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Exhaust"
+],
+"sub": "chronomancer",
+"art": "or_burnt_wick",
+"up": {
+"text": "Gain 1 Omen and 2 Ward. Exhaust.",
+"fx": [
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "ward",
+"n": 2
+}
+]
+},
+"flavour": "An hour gone. She knows which.",
+"note": "The Chronomancer pinches out an hour-marked candle; smoke rises from the blackened wick.",
+"arch": "chronomancer"
+},
+"or_borrowed_hours": {
+"name": "Borrowed Time",
+"cost": 2,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "energy",
+"n": 2
+},
+{
+"t": "omen",
+"n": 1
+}
+],
+"text": "Wake. Next round, +2 vigour. Gain 1 Omen.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Wake"
+],
+"sub": "chronomancer",
+"art": "or_borrowed_hours",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Next round, +2 vigour. Gain 2 Omen.",
+"fx": [
+{
+"t": "energy",
+"n": 2
+},
+{
+"t": "omen",
+"n": 2
+}
+]
+},
+"flavour": "It will want paying back. Not today.",
+"note": "The Chronomancer tips sand from the great hourglass's upper bulb into a cupped hand.",
+"arch": "chronomancer"
+},
+"or_small_hours": {
+"name": "Small Hours",
+"cost": 3,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "delay",
+"to": "behind"
+},
+{
+"t": "dmg",
+"n": 4
+},
+{
+"t": "dmg",
+"n": 4,
+"to": "behind"
+}
+],
+"text": "Wake. Delay the target and the foe behind it. Deal 4 to each.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Wake"
+],
+"sub": "chronomancer",
+"art": "or_small_hours",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Delay the target and the foe behind it. Deal 7 to each.",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "delay",
+"to": "behind"
+},
+{
+"t": "dmg",
+"n": 7
+},
+{
+"t": "dmg",
+"n": 7,
+"to": "behind"
+}
+]
+},
+"flavour": "Nothing moves at this hour. Nothing is allowed to.",
+"note": "The Chronomancer holds the chest clock's small hand still with one finger; two foes, one behind the other, hang mid-step.",
+"arch": "chronomancer"
+},
+"or_stroke_of_twelve": {
+"name": "Stroke of Twelve",
+"cost": 3,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 14
+},
+{
+"t": "dmg",
+"n": 7,
+"bonus": true,
+"if": "t.delayed"
+}
+],
+"text": "Wake. Deal 14. If the target was Delayed this round, deal 7 more.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"kw": [
+"Wake"
+],
+"sub": "chronomancer",
+"art": "or_stroke_of_twelve",
+"cost_less": {
+"per": "burnt",
+"k": 1,
+"max": 2
+},
+"up": {
+"text": "Wake. Deal 17. If the target was Delayed this round, deal 7 more.",
+"fx": [
+{
+"t": "dmg",
+"n": 17
+},
+{
+"t": "dmg",
+"n": 7,
+"bonus": true,
+"if": "t.delayed"
+}
+]
+},
+"flavour": "Both hands up. Then the weight comes down.",
+"note": "Both hands of the chest clock stand upright as the Chronomancer swings the great hourglass by its frame into a foe.",
+"arch": "chronomancer"
+},
+"el_soot": {
+"name": "Soot",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 2,
+"attr": "volatile",
+"per": "exhausted",
+"k": 0.34,
+"max": 4
+}
+],
+"text": "Apply 2 Volatile of your attuned course, plus 1 for every 3 of your exhausted cards, up to 4.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_soot",
+"up": {
+"text": "Apply 3 Volatile of your attuned course, plus 1 for every 3 of your exhausted cards, up to 5.",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile",
+"per": "exhausted",
+"k": 0.34,
+"max": 5
+}
+]
+},
+"flavour": "Black on the thumb. The colour is underneath.",
+"note": "The Elementalist drags a soot-black thumb down a foe's chest; the attuned ink shows wet through the smear.",
+"arch": "core"
+},
+"el_clinker": {
+"name": "Clinker",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "focus"
+},
+{
+"t": "react",
+"n": 2,
+"if": "exhausted>=4"
+}
+],
+"text": "Gain 2 Focus. If 4 or more of your cards are exhausted, Conjoin 2.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_clinker",
+"up": {
+"text": "Gain 3 Focus. If 4 or more of your cards are exhausted, Conjoin 2.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 3,
+"s": "focus"
+},
+{
+"t": "react",
+"n": 2,
+"if": "exhausted>=4"
+}
+]
+},
+"flavour": "What will not burn fuses.",
+"note": "The Elementalist lifts a fused lump of clinker from the brass vessel with tongs, two ink colours glazed into it.",
+"arch": "core"
+},
+"el_burn_the_notes": {
+"name": "Burn the Notes",
+"cost": 2,
+"rarity": "U",
+"target": "all_enemies",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 2,
+"attr": "volatile"
+}
+],
+"text": "Offer 1. Apply 2 Volatile of your attuned course to every foe.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"kw": [
+"Offer"
+],
+"art": "el_burn_the_notes",
+"offer": 1,
+"up": {
+"text": "Offer 1. Apply 3 Volatile of your attuned course to every foe.",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+}
+]
+},
+"flavour": "Three winters of working. It lights well.",
+"note": "The Elementalist holds a sheaf of notes to a flame; the inks lift off the burning pages as coloured smoke over the foes' line.",
+"arch": "core"
+},
+"el_paper_spill": {
+"name": "Paper Spill",
+"cost": 0,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 1,
+"attr": "volatile"
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "focus"
+}
+],
+"text": "Apply 1 Volatile of your attuned course. Gain 1 Focus. Exhaust.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"kw": [
+"Exhaust"
+],
+"sub": "catalyst",
+"art": "el_paper_spill",
+"up": {
+"text": "Apply 1 Volatile of your attuned course. Gain 2 Focus. Exhaust.",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 1,
+"attr": "volatile"
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "focus"
+}
+]
+},
+"flavour": "A twist of paper carries the flame across the room.",
+"note": "The Catalyst lights a twisted paper spill at a candle; the ink on the fingertips brightens.",
+"arch": "catalyst"
+},
+"el_tinderbox": {
+"name": "Tinderbox",
+"cost": 0,
+"rarity": "X",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "focus",
+"per": "burnt",
+"k": 1,
+"max": 4
+}
+],
+"text": "Kindled. Gain 2 Focus, plus 1 for each card exhausted before this in the Ordo, up to 4 in all.",
+"cls": "elementalist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"kw": [
+"Kindled"
+],
+"sub": "catalyst",
+"art": "el_tinderbox",
+"up": {
+"text": "Kindled. Gain 3 Focus, plus 1 for each card exhausted before this in the Ordo, up to 5 in all.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 3,
+"s": "focus",
+"per": "burnt",
+"k": 1,
+"max": 5
+}
+]
+},
+"flavour": "Steel, flint, and something that wants to burn.",
+"note": "The Catalyst strikes steel on flint over an open tinderbox; the sparks catch along the inked forearm sigils.",
+"arch": "catalyst"
+},
+"el_flashover": {
+"name": "Flashover",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+},
+{
+"t": "react",
+"n": 1
+}
+],
+"text": "Kindled. Apply 3 Volatile of your attuned course. Conjoin 1.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"kw": [
+"Kindled"
+],
+"sub": "catalyst",
+"art": "el_flashover",
+"up": {
+"text": "Kindled. Apply 4 Volatile of your attuned course. Conjoin 1.",
+"fx": [
+{
+"t": "apply_attuned",
+"n": 4,
+"attr": "volatile"
+},
+{
+"t": "react",
+"n": 1
+}
+]
+},
+"flavour": "The whole room goes at once.",
+"note": "The Catalyst touches a burning spill to a foe's settled ink and flame sheets across the whole hide at once.",
+"arch": "catalyst"
+},
+"el_chimney_fire": {
+"name": "Chimney Fire",
+"cost": 2,
+"rarity": "X",
+"target": "all_enemies",
+"fx": [
+{
+"t": "dmg",
+"n": 5,
+"per": "burnt",
+"k": 2,
+"max": 11
+}
+],
+"text": "Kindled. Deal 5 to every foe, plus 2 for each card exhausted before this in the Ordo, up to 11 each.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"kw": [
+"Kindled"
+],
+"sub": "catalyst",
+"art": "el_chimney_fire",
+"up": {
+"text": "Kindled. Deal 7 to every foe, plus 2 for each card exhausted before this in the Ordo, up to 13 each.",
+"fx": [
+{
+"t": "dmg",
+"n": 7,
+"per": "burnt",
+"k": 2,
+"max": 13
+}
+]
+},
+"flavour": "It was soot yesterday.",
+"note": "The Catalyst stands clear as fire roars up a flue behind the foes' line and curls back down over all of them.",
+"arch": "catalyst"
+},
+"blood_debt_token": {
+"name": "Blood Debt",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: lose 2 HP, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "blood_debt_token",
+"flavour": "It comes due when you can least afford it.",
+"note": "Own art, like Weld Burn: a notched tally stick corded to the Pactbound's bandaged wrist, the newest notch wet with blood.",
+"on_draw": [
+{
+"t": "lose_hp",
+"n": 2
+}
+]
+},
+"overreach": {
+"name": "Overreach",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: become Vulnerable this round, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "overreach",
+"flavour": "She went past the line, and the line remembers.",
+"note": "Own art: the Duelist at the end of a lunge gone too far, front knee past the toe, rapier arm locked out and her flank turned open.",
+"on_draw": [
+{
+"t": "status",
+"n": 1,
+"s": "vulnerable"
+}
+]
+},
+"bad_batch": {
+"name": "Bad Batch",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: lose 2 HP and gain 2 Toxin, then draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "bad_batch",
+"flavour": "It was meant for them. Most of it was.",
+"note": "Own art: a cracked flask in the Alchemist's gloved hand, green fume curling out of the crack and up his own sleeve.",
+"on_draw": [
+{
+"t": "lose_hp",
+"n": 2
+},
+{
+"t": "apply",
+"n": 2,
+"e": "toxin",
+"attr": "stable"
+}
+]
+},
+"blotted_page": {
+"name": "Blotted Page",
+"cost": 0,
+"rarity": "T",
+"target": "none",
+"fx": [],
+"text": "Unplayable. It takes a place in your hand. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Unplayable"
+],
+"art": "blotted_page",
+"flavour": "Whatever it said, it says nothing now.",
+"note": "Own art: a page of close working ruined by one spreading blot, held in the Elementalist's stained fingers."
+},
+"lost_hour": {
+"name": "Lost Hour",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: the company loses 1 vigour this round. Then it is exhausted, and you draw a replacement. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "lost_hour",
+"flavour": "It was spent before it came. It is only spent once.",
+"note": "Own art: the great hourglass standing with its upper bulb empty and the sand already run, the Oracle's hand resting on the frame.",
+"on_draw": [
+{
+"t": "lose_vigour",
+"n": 1
+}
+],
+"draw_once": true
+},
+"cracked_seal": {
+"name": "Cracked Seal",
+"cost": 0,
+"rarity": "A",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: discard a random card from this hand, then draw a replacement for this card. Gone when the fight ends.",
+"cls": "shared",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Affliction",
+"Unplayable"
+],
+"art": "cracked_seal",
+"flavour": "Something she was holding is on the floor.",
+"note": "Own art: one inked band on the Vessel's forearm split across, its colour running down to the wrist and dripping from her fingers.",
+"on_draw": [
+{
+"t": "discard_random"
+}
+]
+},
+"du_all_in": {
+"name": "All In",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 10
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 10. Shuffle an Overreach into your draw pile.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_all_in",
+"up": {
+"text": "Deal 13. Shuffle an Overreach into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 13
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Everything behind the point. Nothing behind her.",
+"note": "The Duelist at full lunge through a foe's guard, rear foot off the ground, her own side wide open.",
+"arch": "core"
+},
+"du_reckless_lunge": {
+"name": "Reckless Lunge",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "momentum"
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 6. Gain 2 Momentum. Shuffle an Overreach into your draw pile.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3
+],
+"hit": [
+1,
+2
+],
+"cat": "physical",
+"art": "du_reckless_lunge",
+"up": {
+"text": "Deal 8. Gain 2 Momentum. Shuffle an Overreach into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 8
+},
+{
+"t": "status",
+"to": "self",
+"n": 2,
+"s": "momentum"
+},
+{
+"t": "add",
+"n": 1,
+"card": "overreach",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Fast is a kind of cover. For a while.",
+"note": "The Duelist mid-stride past a foe, the rapier already through it, her cloak and balance trailing behind.",
+"arch": "core"
+},
+"du_find_your_feet": {
+"name": "Find Your Feet",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "overreach"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 4,
+"max": 16
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+],
+"text": "Take every Overreach out of your deck for this fight. Gain 4 Block for each, up to 16. Gain 1 Momentum.",
+"cls": "duelist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "du_find_your_feet",
+"up": {
+"text": "Take every Overreach out of your deck for this fight. Gain 6 Block for each, up to 24. Gain 1 Momentum.",
+"fx": [
+{
+"t": "purge",
+"card": "overreach"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 6,
+"max": 24
+},
+{
+"t": "status",
+"to": "self",
+"n": 1,
+"s": "momentum"
+}
+]
+},
+"flavour": "Back foot down. Now she can be hit properly.",
+"note": "The Duelist draws her rear foot back under her and settles into the side-on stance, blade returning to line.",
+"arch": "core"
+},
+"al_untested_dose": {
+"name": "Untested Dose",
+"cost": 1,
+"rarity": "U",
+"target": "ally",
+"fx": [
+{
+"t": "heal",
+"n": 7
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "A hero heals 7. Shuffle a Bad Batch into your draw pile.",
+"cls": "alchemist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "al_untested_dose",
+"up": {
+"text": "A hero heals 10. Shuffle a Bad Batch into your draw pile.",
+"fx": [
+{
+"t": "heal",
+"n": 10
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It works. He will find out on whom.",
+"note": "The Alchemist tips an unlabelled vial into a wounded hero's mouth while a second, clouded vial waits in his belt.",
+"arch": "core"
+},
+"al_rough_cut": {
+"name": "Rough Cut",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "apply",
+"n": 4,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 2,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Apply 4 Toxin and 2 Fire. Shuffle a Bad Batch into your draw pile.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"art": "al_rough_cut",
+"up": {
+"text": "Apply 5 Toxin and 3 Fire. Shuffle a Bad Batch into your draw pile.",
+"fx": [
+{
+"t": "apply",
+"n": 5,
+"e": "toxin",
+"attr": "stable"
+},
+{
+"t": "apply",
+"n": 3,
+"e": "fire",
+"attr": "stable"
+},
+{
+"t": "add",
+"n": 1,
+"card": "bad_batch",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "No time to let it settle.",
+"note": "The Alchemist hurls a still-bubbling retort at a foe; green froth and flame burst over it and splash back toward his glove.",
+"arch": "core"
+},
+"al_pour_it_out": {
+"name": "Pour It Out",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "purge",
+"card": "bad_batch"
+},
+{
+"t": "apply",
+"n": 0,
+"per": "consumed",
+"k": 3,
+"e": "toxin",
+"attr": "stable",
+"max": 12
+}
+],
+"text": "Take every Bad Batch out of your deck for this fight. Apply 3 Toxin to the target for each, up to 12.",
+"cls": "alchemist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "toxin",
+"attr": "stable",
+"art": "al_pour_it_out",
+"up": {
+"text": "Take every Bad Batch out of your deck for this fight. Apply 5 Toxin to the target for each, up to 20.",
+"fx": [
+{
+"t": "purge",
+"card": "bad_batch"
+},
+{
+"t": "apply",
+"n": 0,
+"per": "consumed",
+"k": 5,
+"e": "toxin",
+"attr": "stable",
+"max": 20
+}
+]
+},
+"flavour": "Waste not.",
+"note": "The Alchemist upends two cracked flasks over a foe's head, the spoiled green running down its hood.",
+"arch": "core"
+},
+"el_scrawl": {
+"name": "Scrawl",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 3
+},
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 3. Apply 3 Volatile of your attuned course. Shuffle a Blotted Page into your draw pile.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_scrawl",
+"up": {
+"text": "Deal 5. Apply 3 Volatile of your attuned course. Shuffle a Blotted Page into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 5
+},
+{
+"t": "apply_attuned",
+"n": 3,
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Legible is for people with time.",
+"note": "The Elementalist slashes a hurried sigil across a foe with a loaded brush, ink spattering the open notebook in the other hand.",
+"arch": "core"
+},
+"el_crib_notes": {
+"name": "Crib Notes",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 6,
+"s": "focus"
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Gain 6 Focus and 3 Block. Shuffle a Blotted Page into your draw pile.",
+"cls": "elementalist",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_crib_notes",
+"up": {
+"text": "Gain 8 Focus and 3 Block. Shuffle a Blotted Page into your draw pile.",
+"fx": [
+{
+"t": "status",
+"to": "self",
+"n": 8,
+"s": "focus"
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blotted_page",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Written small, on the cuff, in a hurry.",
+"note": "The Elementalist reads from notes inked down the inside of a rolled sleeve, the wet ink smearing as the sleeve turns.",
+"arch": "core"
+},
+"el_clean_copy": {
+"name": "Clean Copy",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [
+{
+"t": "purge",
+"card": "blotted_page"
+},
+{
+"t": "apply_attuned",
+"n": 0,
+"per": "consumed",
+"k": 2,
+"attr": "volatile",
+"max": 8
+}
+],
+"text": "Take every Blotted Page out of your deck for this fight. Apply 2 Volatile of your attuned course to the target for each, up to 8.",
+"cls": "elementalist",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "attuned",
+"art": "el_clean_copy",
+"up": {
+"text": "Take every Blotted Page out of your deck for this fight. Apply 3 Volatile of your attuned course to the target for each, up to 12.",
+"fx": [
+{
+"t": "purge",
+"card": "blotted_page"
+},
+{
+"t": "apply_attuned",
+"n": 0,
+"per": "consumed",
+"k": 3,
+"attr": "volatile",
+"max": 12
+}
+]
+},
+"flavour": "The ink was good. Only the page was spoiled.",
+"note": "The Elementalist wrings a ruined page over a foe; the blot runs off the paper as clean colour and lands on its hide.",
+"arch": "core"
+},
+"or_candle_both_ends": {
+"name": "Candle at Both Ends",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "energy",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Next round, +3 vigour. Shuffle a Lost Hour into your draw pile.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_candle_both_ends",
+"up": {
+"text": "Next round, +3 vigour. Gain 1 Omen. Shuffle a Lost Hour into your draw pile.",
+"fx": [
+{
+"t": "energy",
+"n": 3
+},
+{
+"t": "omen",
+"n": 1
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Twice the light. Half the night.",
+"note": "The Oracle holds a candle sideways, lit at both ends, wax running onto the hourglass beneath it.",
+"arch": "core"
+},
+"or_hasty_reckoning": {
+"name": "Hasty Reckoning",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "dmg",
+"n": 8
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Delay the target. Deal 8. Shuffle a Lost Hour into your draw pile.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_hasty_reckoning",
+"up": {
+"text": "Delay the target. Deal 11. Shuffle a Lost Hour into your draw pile.",
+"fx": [
+{
+"t": "delay"
+},
+{
+"t": "dmg",
+"n": 11
+},
+{
+"t": "add",
+"n": 1,
+"card": "lost_hour",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "She did not count it. She only stopped it.",
+"note": "The Oracle slaps the great hourglass onto its side to stop a foe mid-swing, sand spilling from a cracked bulb.",
+"arch": "core"
+},
+"or_make_up_the_hours": {
+"name": "Make Up the Hours",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "lost_hour"
+},
+{
+"t": "omen",
+"n": 0,
+"per": "consumed",
+"k": 1,
+"max": 4
+},
+{
+"t": "ward",
+"n": 0,
+"per": "consumed",
+"k": 2,
+"max": 8
+}
+],
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 2 Ward for each, up to 4 Omen and 8 Ward.",
+"cls": "oracle",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "or_make_up_the_hours",
+"up": {
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 3 Ward for each, up to 4 Omen and 12 Ward.",
+"fx": [
+{
+"t": "purge",
+"card": "lost_hour"
+},
+{
+"t": "omen",
+"n": 0,
+"per": "consumed",
+"k": 1,
+"max": 4
+},
+{
+"t": "ward",
+"n": 0,
+"per": "consumed",
+"k": 3,
+"max": 12
+}
+]
+},
+"flavour": "Counted back, grain by grain.",
+"note": "The Oracle sweeps spilled sand from the floor back into the hourglass's open bulb with the edge of her hand.",
+"arch": "core"
+},
+"ve_overfill": {
+"name": "Overfill",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [
+{
+"t": "hold_choice",
+"n": 5
+},
+{
+"t": "block",
+"n": 3
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Hold 5 stacks of a course you choose. Gain 3 Block. Shuffle a Cracked Seal into your draw pile.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_overfill",
+"up": {
+"text": "Hold 5 stacks of a course you choose. Gain 6 Block. Shuffle a Cracked Seal into your draw pile.",
+"fx": [
+{
+"t": "hold_choice",
+"n": 5
+},
+{
+"t": "block",
+"n": 6
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "More than the band was drawn to carry.",
+"note": "The Vessel grips her own wrist as one band blazes far brighter than the rest, a hairline split opening along it.",
+"arch": "core"
+},
+"ve_tip_the_bowl": {
+"name": "Tip the Bowl",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+},
+{
+"t": "give",
+"n": 4,
+"e": "largest",
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Deal 4. Give up to 4 Volatile stacks of your largest held course to the target. Shuffle a Cracked Seal into your draw pile.",
+"cls": "vessel",
+"use": [
+2,
+3
+],
+"hit": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "ve_tip_the_bowl",
+"up": {
+"text": "Deal 6. Give up to 4 Volatile stacks of your largest held course to the target. Shuffle a Cracked Seal into your draw pile.",
+"fx": [
+{
+"t": "dmg",
+"n": 6
+},
+{
+"t": "give",
+"n": 4,
+"e": "largest",
+"attr": "volatile"
+},
+{
+"t": "add",
+"n": 1,
+"card": "cracked_seal",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "All of it, at once, and never mind the rim.",
+"note": "The Vessel flings her whole arm forward and a sheet of one colour leaves the bands and breaks over a foe.",
+"arch": "core"
+},
+"ve_mend_the_seals": {
+"name": "Mend the Seals",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [
+{
+"t": "purge",
+"card": "cracked_seal"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 5,
+"max": 20
+}
+],
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 5 Block for each, up to 20.",
+"cls": "vessel",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "ve_mend_the_seals",
+"up": {
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 7 Block for each, up to 28.",
+"fx": [
+{
+"t": "purge",
+"card": "cracked_seal"
+},
+{
+"t": "block",
+"n": 0,
+"per": "consumed",
+"k": 7,
+"max": 28
+}
+]
+},
+"flavour": "Wax, thread, and a steady breath.",
+"note": "The Vessel draws a waxed thread through a split band on her forearm, the two edges of ink closing behind the needle.",
+"arch": "core"
+},
+"borrowed_malice": {
+"name": "Borrowed Malice",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [
+{
+"t": "status",
+"n": 5,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 2,
+"s": "doom"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "Apply 5 Hex and 2 Doom. Shuffle a Blood Debt into your draw pile.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"hit": [
+1,
+2,
+3,
+4
+],
+"cat": "void",
+"art": "borrowed_malice",
+"up": {
+"text": "Apply 6 Hex and 3 Doom. Shuffle a Blood Debt into your draw pile.",
+"fx": [
+{
+"t": "status",
+"n": 6,
+"s": "hex"
+},
+{
+"t": "status",
+"n": 3,
+"s": "doom"
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "Not hers. Hers to repay.",
+"note": "The Hexweaver presses a foe's brow with a hand stained a colour that is not its own, the stain creeping up the wrist as the sign takes.",
+"arch": "core"
+},
+"pawned_charm": {
+"name": "Pawned Charm",
+"cost": 1,
+"rarity": "U",
+"target": "ally",
+"fx": [
+{
+"t": "ward",
+"n": 5
+},
+{
+"t": "stress",
+"n": -3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+],
+"text": "A hero gains 5 Ward and sheds 3 stress. Shuffle a Blood Debt into your draw pile.",
+"cls": "hexweaver",
+"use": [
+2,
+3,
+4
+],
+"cat": "void",
+"art": "pawned_charm",
+"up": {
+"text": "A hero gains 7 Ward and sheds 3 stress. Shuffle a Blood Debt into your draw pile.",
+"fx": [
+{
+"t": "ward",
+"n": 7
+},
+{
+"t": "stress",
+"n": -3
+},
+{
+"t": "add",
+"n": 1,
+"card": "blood_debt_token",
+"pile": "draw",
+"to": "self"
+}
+]
+},
+"flavour": "It will be wanted back, with something added.",
+"note": "The Hexweaver ties a small bone charm round a hero's neck; a notched tally stick hangs from the Hexweaver's own belt.",
+"arch": "core"
 }
 }

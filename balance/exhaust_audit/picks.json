@@ -1,0 +1,147 @@
+{
+ "parties": {
+  "P1": [
+   "bulwark",
+   "duelist",
+   "elementalist"
+  ],
+  "P2": [
+   "bulwark",
+   "hexweaver",
+   "oracle"
+  ],
+  "P3": [
+   "bulwark",
+   "vessel",
+   "alchemist"
+  ]
+ },
+ "picks": {
+  "P1:bulwark": {
+   "exhaust": [
+    "bw_spiteful_guard",
+    "bw_shield_rim",
+    "bw_cinder_wall",
+    "bw_last_ditch"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_break_the_ice",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P1:duelist": {
+   "exhaust": [
+    "du_the_crowd_watches",
+    "du_next_in_line",
+    "du_burnt_bridges",
+    "du_no_quarter"
+   ],
+   "plain": [
+    "du_cupping_glass",
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_counter_time"
+   ]
+  },
+  "P1:elementalist": {
+   "exhaust": [
+    "el_deep_cold",
+    "el_cold_for_the_void",
+    "el_soot",
+    "el_clinker"
+   ],
+   "plain": [
+    "el_rime_and_brine",
+    "el_prism_ward",
+    "el_feedback",
+    "el_strike_the_ring"
+   ]
+  },
+  "P2:bulwark": {
+   "exhaust": [
+    "bw_spiteful_guard",
+    "bw_shield_rim",
+    "bw_cinder_wall",
+    "bw_last_ditch"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_break_the_ice",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P2:hexweaver": {
+   "exhaust": [
+    "passing_bell",
+    "hags_finger",
+    "ash_circle",
+    "grave_goods"
+   ],
+   "plain": [
+    "lych_gate",
+    "handbell",
+    "knell_glass",
+    "blood_debt"
+   ]
+  },
+  "P2:oracle": {
+   "exhaust": [
+    "or_fates_edge",
+    "or_unmaking",
+    "or_ash_reading",
+    "or_spent_candles"
+   ],
+   "plain": [
+    "or_trade_on_tomorrow",
+    "or_void_lance",
+    "or_wind_the_spring",
+    "or_painted_eye"
+   ]
+  },
+  "P3:bulwark": {
+   "exhaust": [
+    "bw_spiteful_guard",
+    "bw_shield_rim",
+    "bw_cinder_wall",
+    "bw_last_ditch"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_break_the_ice",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P3:vessel": {
+   "exhaust": [
+    "ve_spit_through",
+    "ve_soak_the_mark",
+    "ve_ember_bowl",
+    "ve_feretory"
+   ],
+   "plain": [
+    "ve_conduit",
+    "ve_bitter_gift",
+    "ve_upright",
+    "ve_sealed_skin"
+   ]
+  },
+  "P3:alchemist": {
+   "exhaust": [
+    "al_ironbark_rub",
+    "al_stink_pot",
+    "al_potash",
+    "al_calx"
+   ],
+   "plain": [
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_powder_charge",
+    "al_superheat"
+   ]
+  }
+ }
+}

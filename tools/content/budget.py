@@ -8,7 +8,13 @@ PTS = {"dmg": 1, "block": 0.85, "self_block": 0.85, "block_target": 0.85, "armor
        "guard": 4, "guard_weakest": 4, "delay": 7, "turn": 5, "steal_block": 3, "bash_stun": 5, "attune": 0.5,
        "attune_to": 1, "apply_missing": 3, "dmg_per_element": 3, "spread": 3, "convert": 2, "double": 4, "transfer": 3,
        "to_front": 2, "swap": 1, "add": 3, "stress_take": 0.5, "cap": 1,
-       "bank": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
+       "bank": 3, "keep_held": 3}   # Bank only keeps vigour that was left unspent, so a banked point is worth about half a vigour
+# What a self-made curse costs its owner each time it is drawn, in points (the exhaust update, 2026-12-11): 2 HP; being
+# Vulnerable for a round; 2 HP and 2 Toxin on yourself (Toxin alone only cuts healing and Armor, so it cost an Alchemist
+# almost nothing: 2026-12-11 audit); a dead card in hand; 1 vigour, once (Lost Hour burns when drawn, so it is
+# priced a little under a vigour for the fights that end before it comes round); a random discard.
+SELF_CURSE = {"weld_burn": 2.5, "blood_debt_token": 2.5, "overreach": 3.0, "bad_batch": 3.5, "blotted_page": 2.0, "lost_hour": 5.0,
+              "cracked_seal": 2.5}
 STATUS = {"bleed": 1.6, "mark": 2, "vulnerable": 4, "stun": 9, "might": 5, "thorns": 1.3, "taunt": 3, "dodge": 3,
           "regen": 1.5, "hex": 1.2, "doom": 1.4, "focus": 1, "momentum": 1.5, "riposte": 1.2, "fortify": 2, "anchor": 1,
           "tenacity": 2,
@@ -21,7 +27,9 @@ TYPICAL = {"momentum": 3, "consumed": 4, "missing_hp": 14, "scars": 12, "hp_pct"
            "dealt": 8, "incoming": 15, "incoming_me": 8, "attackers": 1, "ward": 2, "focus": 1, "riposte": 2,
            # vigour and Ordo reads, for a 3-hero company with 6 vigour and about 4 cards a round
            "vigour_left": 1, "vigour_spent": 5, "vigour_pool": 6, "cost": 1, "ordo_pos": 2.5, "ordo_len": 4, "ordo_after": 1.5,
-           "spent_before": 2.5, "heroes_before": 1, "handoff": 0.6, "first": 0.25, "last": 0.25, "lost": 3, "carried": 1, "base_cost": 1.5}
+           "spent_before": 2.5, "heroes_before": 1, "handoff": 0.6, "first": 0.25, "last": 0.25, "lost": 3, "carried": 1, "base_cost": 1.5,
+           # the exhaust update: typical cards exhausted earlier in the Ordo, and a hero's exhausted pile mid-fight
+           "burnt": 1, "exhausted": 3}
 MULT = {"S": 0.95, "C": 1.0, "U": 1.15, "R": 1.3, "X": 1.2, "K": 0.7, "N": 1.0, "W": 1.1, "F": 1.0}
 
 
@@ -38,7 +46,8 @@ def fx_points(fxs, card_target):
         t = f["t"]
         n = float(f.get("n", 1) or 0)
         if "per" in f:
-            n += float(f.get("k", 1)) * _qty(f["per"])
+            # a card that takes its own tokens out of the deck (purge) finds about two of them
+            n += float(f.get("k", 1)) * (2 if f["per"] == "consumed" and any(g["t"] == "purge" for g in fxs) else _qty(f["per"]))
         if "max" in f:
             n = min(n, float(f["max"]))
         if t == "dmg":
@@ -47,7 +56,7 @@ def fx_points(fxs, card_target):
             v = STATUS.get(f.get("s"), 1.5) * max(1, n)
         elif t == "clear":
             v = 1.5
-        elif t in ("apply", "apply_attuned", "apply_next"):
+        elif t in ("apply", "apply_attuned", "apply_next", "hold_choice"):
             v = n * (2 if f.get("attr") == "volatile" else 1.2)
         elif t == "apply_x":
             v = 0
@@ -57,8 +66,10 @@ def fx_points(fxs, card_target):
             v = -0.5 * n
         elif t == "self_dmg":
             v = -1.0 * n
-        elif t in ("consume", "summon", "discard_random", "lose_armor"):
+        elif t in ("consume", "purge", "summon", "discard_random", "lose_armor"):
             v = 0
+        elif t == "add" and f.get("card") in SELF_CURSE:
+            v = -SELF_CURSE[f["card"]] * max(1, n)   # a curse shuffled into your own deck, paid each time it comes round
         else:
             v = PTS.get(t, 1) * max(1, n)
         if t == "dmg" and "times_per" in f:
@@ -85,11 +96,13 @@ def report(cards):
             continue
         cost = c["cost"]
         pts = fx_points(c["fx"], c["target"])
+        if "Kindled" in c.get("kw", []):
+            pts *= 0.7   # it plays only after a card has been exhausted in the Ordo: priced like any condition
         if "Echo" in c.get("kw", []):
             pts *= 1.5   # an Echo replays the card at half value after the Ordo
         if c.get("cost_less"):
             cl = c["cost_less"]
-            off = float(cl.get("k", 1)) * {"ordo": 2, "heroes": 1.5, "others": 1, "attacks": 1}.get(cl.get("per"), _qty(cl.get("per", "")))
+            off = float(cl.get("k", 1)) * {"ordo": 2, "heroes": 1.5, "others": 1, "attacks": 1, "burnt": 1}.get(cl.get("per"), _qty(cl.get("per", "")))
             off = min(off, float(cl.get("max", off)), float(cost) if isinstance(cost, int) else 0)
             pts += 6 * off * 0.7   # vigour it saves, counted like a condition
         if r == "F":
