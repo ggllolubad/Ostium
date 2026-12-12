@@ -111,8 +111,11 @@ const KEYWORDS := {
 }
 
 # Heroes and cards live in data/*.json, edited by hand (the only source); tools/content/check_data.py checks them.
-static var HEROES: Dictionary = _load_json("res://data/heroes.json")
-static var CARDS: Dictionary = _load_json("res://data/cards.json")
+# Entries marked "wip" (the Pursuivant and Billman, 2026-12-12) are in the data for the art team ahead of their engine
+# work. The game leaves them out unless it is started with --wip after "--" (godot --path . -- --wip), so nothing
+# unfinished reaches a fight, a reward or the roster.
+static var HEROES: Dictionary = _drop_wip(_load_json("res://data/heroes.json"))
+static var CARDS: Dictionary = _drop_wip(_load_json("res://data/cards.json"))
 static var _UPGRADES_MADE: bool = _make_upgrades()
 
 ## Upgraded cards (Rules v2, rule 19) live beside their base card as "<id>+". A card's "up" block overrides its fields
@@ -138,6 +141,14 @@ static func _make_upgrades() -> bool:
 		CARDS[id + "+"] = u
 	return true
 const CLASS_ORDER := ["bulwark", "duelist", "elementalist", "alchemist", "oracle", "hexweaver", "vessel"]
+
+static func _drop_wip(d: Dictionary) -> Dictionary:
+	if OS.get_cmdline_user_args().has("--wip"):
+		return d
+	for k in d.keys():
+		if typeof(d[k]) == TYPE_DICTIONARY and d[k].get("wip", false):
+			d.erase(k)
+	return d
 
 static func _load_json(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)

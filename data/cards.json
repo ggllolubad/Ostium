@@ -45793,5 +45793,5885 @@
 "flavour": "It will be wanted back, with something added.",
 "note": "The Hexweaver ties a small bone charm round a hero's neck; a notched tally stick hangs from the Hexweaver's own belt.",
 "arch": "core"
+},
+"pv_quarrel": {
+"name": "Quarrel",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_quarrel",
+"flavour": "",
+"note": "The Pursuivant looses a plain bolt that punches through a hooded foe's shoulder toward the one behind.",
+"arch": "core",
+"up": {
+"text": "Deal 10. Pierce 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_heavy_quarrel": {
+"name": "Heavy Quarrel",
+"cost": 2,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 14. Pierce 4.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_heavy_quarrel",
+"flavour": "",
+"note": "Braced on one knee, he fires a thick iron-headed bolt that snaps a foe's guard aside.",
+"arch": "core",
+"up": {
+"text": "Deal 18. Pierce 5."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_snap_shot": {
+"name": "Snap Shot",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. Pierce 2. If your bow is Spanned, deal 2 more.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "pv_snap_shot",
+"flavour": "",
+"note": "He fires from the hip at point-blank range, the stock still tucked under his arm.",
+"arch": "core",
+"up": {
+"text": "Deal 5. Pierce 2. If your bow is Spanned, deal 2 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"pv_goats_foot_lever": {
+"name": "Goat's-Foot Lever",
+"cost": 1,
+"rarity": "S",
+"target": "self",
+"fx": [],
+"text": "Span your bow. If it was already Spanned, your next Shot this round deals 4 more.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_goats_foot_lever",
+"flavour": "",
+"note": "The goat's-foot lever floats alone, its forked claws hooked over a taut crossbow string.",
+"arch": "core",
+"up": {
+"text": "Span your bow. If it was already Spanned, your next Shot this round deals 6 more."
+},
+"wip": true
+},
+"pv_pavise": {
+"name": "Pavise",
+"cost": 1,
+"rarity": "S",
+"target": "self",
+"fx": [],
+"text": "Gain 5 Block. If your bow is Spanned, gain 2 more.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_pavise",
+"flavour": "",
+"note": "He crouches behind a battered painted pavise planted in the mud, bow resting on its rim.",
+"arch": "core",
+"up": {
+"text": "Gain 7 Block. If your bow is Spanned, gain 2 more."
+},
+"wip": true
+},
+"pv_silvered_quarrel": {
+"name": "Silvered Quarrel",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses all its Ward. Deal 4, plus 2 for each Ward lost, up to 12.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_silvered_quarrel",
+"flavour": "",
+"note": "A silver-tipped bolt shatters a pale ward-sigil in front of a hooded caster.",
+"arch": "core",
+"up": {
+"text": "Deal 6, plus 2 for each Ward lost, up to 14."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_aspergill": {
+"name": "Aspergill",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2. Apply 2 Water. The foe behind the target gains 1 Water.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_aspergill",
+"flavour": "",
+"note": "He flicks a tarnished aspergill and holy water arcs over two foes in a line.",
+"arch": "core",
+"up": {
+"text": "Deal 3. Apply 3 Water. The foe behind the target gains 1 Water."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_windlass": {
+"name": "Windlass",
+"cost": 1,
+"rarity": "K",
+"target": "self",
+"fx": [],
+"text": "Span your bow.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_windlass",
+"flavour": "",
+"note": "A windlass hangs floating, its twin cranks and cords wound tight.",
+"arch": "core",
+"up": {
+"text": "Span your bow. Your next Shot this round gains Pierce 2."
+},
+"wip": true
+},
+"pv_cranequin": {
+"name": "Cranequin",
+"cost": 1,
+"rarity": "K",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Your next Shot this round gains Pierce 1.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_cranequin",
+"flavour": "",
+"note": "He turns the cranequin's handle, its toothed rack drawing the steel prod back.",
+"arch": "arbalester",
+"up": {
+"text": "Span your bow. Your next Shot this round gains Pierce 3."
+},
+"wip": true,
+"sub": "arbalester"
+},
+"pv_name_the_witch": {
+"name": "Name the Witch",
+"cost": 1,
+"rarity": "K",
+"target": "enemy",
+"fx": [],
+"text": "The target loses 2 Ward and Confesses to a course you choose for 1 round.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_name_the_witch",
+"flavour": "",
+"note": "He points a gloved finger at a hooded foe, a crumpled writ in his other fist.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses 2 Ward and Confesses to a course you choose for 2 rounds."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_tinder": {
+"name": "Tinder",
+"cost": 1,
+"rarity": "K",
+"target": "enemy",
+"fx": [],
+"text": "Apply 2 Fire to the target and 1 to the foe behind it.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_tinder",
+"flavour": "",
+"note": "A tinderbox floats open, a spark catching on a pitch-soaked rag.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 3 Fire to the target and 1 to the foe behind it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_steady_hands": {
+"name": "Steady Hands",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Shed 6 stress. Exhaust unless this is first in the Ordo.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_steady_hands",
+"flavour": "",
+"note": "He spans the bow with eyes shut a moment, breath fogging over the string.",
+"arch": "core",
+"up": {
+"text": "Span your bow. Shed 8 stress. Exhaust unless this is first in the Ordo."
+},
+"wip": true,
+"kw": [
+"Exhaust"
+],
+"keep": "first"
+},
+"pv_bodkin": {
+"name": "Bodkin",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses up to 4 Block. Deal 7. Pierce 1. If the target is Marked, Pierce 3 instead.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_bodkin",
+"flavour": "",
+"note": "A needle-pointed bodkin bolt bursts through a foe's raised buckler.",
+"arch": "core",
+"up": {
+"text": "Shot. The target loses up to 4 Block. Deal 9. Pierce 1. If the target is Marked, Pierce 3 instead."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_broadhead": {
+"name": "Broadhead",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Apply 4 Bleed. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_broadhead",
+"flavour": "",
+"note": "A barbed broadhead buries in a foe's thigh, blood running down the shaft.",
+"arch": "core",
+"up": {
+"text": "Deal 10. Apply 5 Bleed. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Exhaust"
+]
+},
+"pv_yield_ground": {
+"name": "Yield Ground",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Retreat 1. Thrift. Shed 2 stress.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "pv_yield_ground",
+"flavour": "",
+"note": "He steps backward through the company, waving the next hero forward past him.",
+"arch": "core",
+"up": {
+"text": "Retreat 1. Thrift. Shed 4 stress."
+},
+"wip": true
+},
+"pv_point_blank": {
+"name": "Point Blank",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 14 to a foe in rank 1. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "pv_point_blank",
+"flavour": "",
+"note": "He jams the crossbow's nose against a foe's chest and pulls the tiller.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 18 to a foe in rank 1. Exhaust."
+},
+"wip": true,
+"hit": [
+1
+],
+"kw": [
+"Exhaust"
+]
+},
+"pv_hold_steady": {
+"name": "Hold Steady",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Handoff: gain 3 Block.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_hold_steady",
+"flavour": "",
+"note": "Half-hidden behind his pavise, he hooks the lever over the string.",
+"arch": "core",
+"up": {
+"text": "Span your bow. Gain 2 Block. Handoff: gain 3 more."
+},
+"wip": true
+},
+"pv_nailing_shot": {
+"name": "Nailing Shot",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. The target is Anchored for 1 round. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_nailing_shot",
+"flavour": "",
+"note": "A bolt pins a foe's foot to the floorboards mid-step.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 10. The target is Anchored for 1 round. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_asperges": {
+"name": "Asperges",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "The target loses up to 2 Ward. Apply 2 Water. Deal 1. Last in the Ordo: apply 1 more Water.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_asperges",
+"flavour": "",
+"note": "Holy water from his aspergill hisses where it strikes a foe's faint ward-glow.",
+"arch": "core",
+"up": {
+"text": "The target loses up to 2 Ward. Apply 3 Water. Deal 1. Last in the Ordo: apply 1 more Water."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_quick_quarrel": {
+"name": "Quick Quarrel",
+"cost": 0,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 5. Pierce 1. First in the Ordo: Pierce 3 instead.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_quick_quarrel",
+"flavour": "",
+"note": "A short quarrel leaves the bow almost before he has it raised.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 7. Pierce 1. First in the Ordo: Pierce 3 instead."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_brace_and_loose": {
+"name": "Brace and Loose",
+"cost": 2,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 11. Pierce 4. Last in the Ordo: deal 3 more.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_brace_and_loose",
+"flavour": "",
+"note": "Stock braced on the pavise rim, he fires a bolt that carries clean through two foes.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 14. Pierce 5. Last in the Ordo: deal 3 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_set_the_pavise": {
+"name": "Set the Pavise",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Gain 5 Block. The hero in front of you gains 4 Block. Exhaust unless it is played on a Handoff.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_set_the_pavise",
+"flavour": "",
+"note": "He drives the pavise's spike into the ground in front of himself and a companion.",
+"arch": "core",
+"up": {
+"text": "Gain 6 Block. The hero in front of you gains 5 Block. Exhaust unless it is played on a Handoff."
+},
+"wip": true,
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
+},
+"pv_spent_quarrels": {
+"name": "Spent Quarrels",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6, plus 1 for each of your exhausted cards, up to 12. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_spent_quarrels",
+"flavour": "",
+"note": "He shoots from a quiver of mismatched, re-fletched bolts gathered off the floor.",
+"arch": "core",
+"up": {
+"text": "Deal 8, plus 1 for each, up to 14. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_hasty_reload": {
+"name": "Hasty Reload",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Wake. Span your bow. Lose 1 HP.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_hasty_reload",
+"flavour": "",
+"note": "He jams the lever over the string one-handed, fumbling a bolt into the groove.",
+"arch": "core",
+"up": {
+"text": "Wake. Span your bow."
+},
+"wip": true
+},
+"pv_from_the_ashes": {
+"name": "From the Ashes",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Kindled. Shot. Deal 12. Pierce 3.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_from_the_ashes",
+"flavour": "",
+"note": "He fires through the smoke of a burnt-out card, the bolt trailing ash.",
+"arch": "core",
+"up": {
+"text": "Deal 15. Pierce 4.",
+"kw": []
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Kindled"
+]
+},
+"pv_overdraw": {
+"name": "Overdraw",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 12. Pierce 3. Shuffle a Fouled Bolt into your draw pile.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_overdraw",
+"flavour": "",
+"note": "The prod bends far past safe as he fires, a splinter flying off the tiller.",
+"arch": "core",
+"up": {
+"text": "Deal 15. Pierce 4. Shuffle a Fouled Bolt into your draw pile."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_double_charge": {
+"name": "Double Charge",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Your next Shot this round deals 6 more. Shuffle a Fouled Bolt into your draw pile.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_double_charge",
+"flavour": "",
+"note": "He forces two bolts into one groove, iron grinding on iron.",
+"arch": "core",
+"up": {
+"text": "Span your bow. Your next Shot this round deals 8 more. Shuffle a Fouled Bolt into your draw pile."
+},
+"wip": true
+},
+"pv_break_the_circle": {
+"name": "Break the Circle",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward. Deal 1, plus 2 for each Ward lost, up to 9.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_break_the_circle",
+"flavour": "",
+"note": "He kicks through a chalk ward-circle, its glowing lines scattering into dust.",
+"arch": "core",
+"up": {
+"text": "Deal 3, plus 2 for each Ward lost, up to 11."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_watchful": {
+"name": "Watchful",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Draw 1 more card next round.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_watchful",
+"flavour": "",
+"note": "He keeps the loaded bow trained on the dark, the bolt's tip catching candlelight.",
+"arch": "core",
+"up": {
+"text": "Span your bow. Draw 1 more card next round. Shed 2 stress."
+},
+"wip": true
+},
+"pv_long_shot": {
+"name": "Long Shot",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 7 to a foe in rank 3 or 4. It is Vulnerable this round.",
+"cls": "pursuivant",
+"use": [
+3,
+4
+],
+"cat": "physical",
+"art": "pv_long_shot",
+"flavour": "",
+"note": "From the very back he sights over the whole company at a hooded figure far behind the foe line.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 10 to a foe in rank 3 or 4. It is Vulnerable this round."
+},
+"wip": true,
+"hit": [
+3,
+4
+]
+},
+"pv_empty_quiver": {
+"name": "Empty Quiver",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 4, plus 2 for each of your exhausted cards, up to 16. Pierce 3.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_empty_quiver",
+"flavour": "",
+"note": "An empty, tattered quiver floats beside its last bolt.",
+"arch": "core",
+"up": {
+"text": "Deal 6, plus 2 for each, up to 18. Pierce 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_clean_the_lock": {
+"name": "Clean the Lock",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Take every Fouled Bolt out of your draw and discard piles, at most 4. Span your bow. Your next Shot this fight deals 2 more for each taken.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_clean_the_lock",
+"flavour": "",
+"note": "He picks a rusted bolt out of the crossbow's lock with a bodkin point.",
+"arch": "core",
+"up": {
+"text": "Take every Fouled Bolt out of your draw and discard piles, at most 4. Span your bow. Your next Shot this fight deals 3 more for each taken."
+},
+"wip": true
+},
+"pv_lantern_quarrel": {
+"name": "Lantern Quarrel",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6. The target loses all its Block. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_lantern_quarrel",
+"flavour": "",
+"note": "A bolt with a burning rag tied behind its head lights the dark as it flies.",
+"arch": "core",
+"up": {
+"text": "Shot. Deal 8. The target loses all its Block. Pierce 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_shepherds_shot": {
+"name": "Shepherd's Shot",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8 to a foe that means to attack. The hero it means to strike gains 4 Block.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_shepherds_shot",
+"flavour": "",
+"note": "He fires over a cowering pilgrim's head into the foe lunging at him.",
+"arch": "core",
+"up": {
+"text": "Deal 10. The hero gains 6 Block."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_vow_of_silver": {
+"name": "Vow of Silver",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 5.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_vow_of_silver",
+"flavour": "",
+"note": "A silver bolt engraved with a vow lies across an open breviary, floating.",
+"arch": "core",
+"up": {
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 8."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_patient_aim": {
+"name": "Patient Aim",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6, plus 4 if your bow was Spanned when the round began or the target is Marked. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_patient_aim",
+"flavour": "",
+"note": "He holds the aim, cheek on the stock, while the foe line shuffles closer.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 8, plus 4 if your bow was Spanned when the round began or the target is Marked. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_windlass_turn": {
+"name": "Windlass Turn",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Bank 1.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_windlass_turn",
+"flavour": "",
+"note": "He winds the windlass slowly, counting the clicks of the ratchet.",
+"arch": "arbalester",
+"up": {
+"text": "Span your bow. Bank 2."
+},
+"wip": true,
+"sub": "arbalester"
+},
+"pv_wind_and_hold": {
+"name": "Wind and Hold",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Span your bow. Your next Shot this round gains Pierce 3.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_wind_and_hold",
+"flavour": "",
+"note": "He sets a long war-bolt into the groove and thumbs the nut closed over the string.",
+"arch": "arbalester",
+"up": {
+"text": "Span your bow. Your next Shot this round gains Pierce 5."
+},
+"wip": true,
+"sub": "arbalester"
+},
+"pv_volley": {
+"name": "Volley",
+"cost": -1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6 for each X. Pierce 2 for each X.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_volley",
+"flavour": "",
+"note": "He looses bolt after bolt from a rack of loaded crossbows set up behind the pavise.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 7 for each X. Pierce 2 for each X."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester",
+"x_cost": true
+},
+"pv_arbalest_bolt": {
+"name": "Arbalest Bolt",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 12. Pierce 4. Costs 1 less if your bow was Spanned when the round began.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_arbalest_bolt",
+"flavour": "",
+"note": "A great steel-prodded arbalest kicks in his arms as the bolt leaves.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 15. Pierce 5. Costs 1 less if your bow was Spanned when the round began."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_kill_zone": {
+"name": "Kill Zone",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 5. Pierce 4. If the Pierce kills, Span your bow and Prime 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_kill_zone",
+"flavour": "",
+"note": "The second foe in line crumples while he is already reaching for the lever.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 7. Pierce 5. If the Pierce kills, Span your bow and Prime 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_cranked_tight": {
+"name": "Cranked Tight",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Span your bow. If it was already Spanned, Thrift.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_cranked_tight",
+"flavour": "",
+"note": "The cranequin floats alone, its rack drawn to the last tooth.",
+"arch": "arbalester",
+"up": {
+"text": "Span your bow. Thrift."
+},
+"wip": true,
+"sub": "arbalester"
+},
+"pv_through_and_through": {
+"name": "Through and Through",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Pierce all 4.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_through_and_through",
+"flavour": "",
+"note": "One bolt skewers a whole file of hooded foes in a narrow passage.",
+"arch": "arbalester",
+"up": {
+"text": "Deal 10. Pierce all 5."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_steady_the_stock": {
+"name": "Steady the Stock",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Rite. Your Shots gain Pierce 2. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_steady_the_stock",
+"flavour": "",
+"note": "He fits a padded cheek-rest and a new sight to the stock, unhurried.",
+"arch": "arbalester",
+"up": {
+"text": "Rite. Your Shots gain Pierce 3. Exhaust."
+},
+"wip": true,
+"sub": "arbalester",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_siege_quarrel": {
+"name": "Siege Quarrel",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if your bow was Spanned when the round began. Shot. Deal 13. Pierce 4.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_siege_quarrel",
+"flavour": "",
+"note": "A bolt as thick as a thumb splits a foe's shield board in two.",
+"arch": "arbalester",
+"up": {
+"text": "Costs 1 less if your bow was Spanned when the round began. Shot. Deal 17. Pierce 5."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_bolt_after_bolt": {
+"name": "Bolt After Bolt",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 7. Pierce 2. If you play another Shot later this round, it costs 1 less.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_bolt_after_bolt",
+"flavour": "",
+"note": "He fires and is already slotting the next bolt as the first strikes home.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 9. Pierce 2. If you play another Shot later this round, it costs 1 less."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_cranequin_drill": {
+"name": "Cranequin Drill",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "Span your bow. If it can hold another Span, Span it again.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_cranequin_drill",
+"flavour": "",
+"note": "He cranks with practised speed, two loaded bolts laid ready on the pavise.",
+"arch": "arbalester",
+"up": {
+"text": "Span your bow. If it can hold another Span, Span it again.",
+"cost": 0
+},
+"wip": true,
+"sub": "arbalester"
+},
+"pv_deep_draw": {
+"name": "Deep Draw",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6, plus 2 for each card you have played this round, up to 12. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_deep_draw",
+"flavour": "",
+"note": "He draws the prod to its limit after a round of steady work, the bow creaking.",
+"arch": "arbalester",
+"up": {
+"text": "Deal 8, plus 2 for each, up to 14. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_patient_hunter": {
+"name": "Patient Hunter",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "Retain. Span your bow. Your next Shot this round gains Pierce 2.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_patient_hunter",
+"flavour": "",
+"note": "A loaded crossbow rests across his knees as he waits in the dark.",
+"arch": "arbalester",
+"up": {
+"text": "Retain. Span your bow. Your next Shot this round gains Pierce 3. Shed 2 stress."
+},
+"wip": true,
+"sub": "arbalester",
+"kw": [
+"Retain"
+]
+},
+"pv_line_them_up": {
+"name": "Line Them Up",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Pierce 3. If the target was moved this round, Pierce all 3 instead.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_line_them_up",
+"flavour": "",
+"note": "A companion's hook drags a foe into line as his bolt flies down it.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 10. Pierce 3. If the target was moved this round, Pierce all 3 instead."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester"
+},
+"pv_kill_shot": {
+"name": "Kill Shot",
+"cost": 2,
+"rarity": "L",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 24. Pierce all, carrying every point the target could not take. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_kill_shot",
+"flavour": "",
+"note": "The bolt bursts out of one foe's back and keeps going down the line.",
+"arch": "arbalester",
+"up": {
+"text": "Shot. Deal 30. Pierce all, carrying every point the target could not take. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "arbalester",
+"kw": [
+"Exhaust"
+]
+},
+"pv_the_arbalest": {
+"name": "The Arbalest",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Your bow holds one more Span, and the Windlass costs 0. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_the_arbalest",
+"flavour": "",
+"note": "He hauls out a second, heavier crossbow wrapped in oilcloth from his pack.",
+"arch": "arbalester",
+"up": {
+"text": "Rite. Your bow holds one more Span, and the Windlass costs 0. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"sub": "arbalester",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_siege_engine": {
+"name": "Siege Engine",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. At the end of each round, if your bow is Spanned, it fires: deal 8 to the front foe, Pierce 4, and the Span is used. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_siege_engine",
+"flavour": "",
+"note": "He lashes the crossbow to the pavise as a standing engine aimed at the foe line.",
+"arch": "arbalester",
+"up": {
+"text": "Deal 11, Pierce 5.",
+"kw": []
+},
+"wip": true,
+"sub": "arbalester",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_show_your_hand": {
+"name": "Show Your Hand",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. If the target does not mean to attack this round, deal 3 more and Mark it.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_show_your_hand",
+"flavour": "",
+"note": "He kicks over a foe's ritual table, candles and charms scattering.",
+"arch": "inquisitor",
+"up": {
+"text": "Deal 5. If the target does not mean to attack this round, deal 3 more and Mark it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_searching_gaze": {
+"name": "Searching Gaze",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "The target loses up to 3 Ward. Every hero sheds 2 stress. Prime 1.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_searching_gaze",
+"flavour": "",
+"note": "He stares down a hooded caster through the brim's shadow, the company steadying behind him.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses up to 3 Ward. Every hero sheds 3 stress. Prime 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_ordeal_by_water": {
+"name": "Ordeal by Water",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to Water. Apply 2 Water.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_ordeal_by_water",
+"flavour": "",
+"note": "A bound, hooded foe is dunked in a black font, water pouring off its sleeves.",
+"arch": "inquisitor",
+"up": {
+"text": "The target Confesses to Water. Apply 3 Water."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_accusing_shot": {
+"name": "Accusing Shot",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 8. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_accusing_shot",
+"flavour": "",
+"note": "He fires with the writ still clenched against the stock, the bolt breaking a ward-glow.",
+"arch": "inquisitor",
+"up": {
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 11. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor",
+"kw": [
+"Exhaust"
+]
+},
+"pv_recant": {
+"name": "Recant",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward. A hero gains that much Ward, plus 1.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_recant",
+"flavour": "",
+"note": "Pale ward-light peels off a hooded foe and settles over a companion's shoulders.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses all its Ward. A hero gains that much Ward, plus 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_ordeal_by_fire": {
+"name": "Ordeal by Fire",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to Fire. Apply 2 Fire, plus 1 if it has Hex.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_ordeal_by_fire",
+"flavour": "",
+"note": "A heated iron brand floats over a bed of coals.",
+"arch": "inquisitor",
+"up": {
+"text": "The target Confesses to Fire. Apply 3 Fire, plus 1 if it has Hex."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_writ_of_accusation": {
+"name": "Writ of Accusation",
+"cost": 2,
+"rarity": "U",
+"target": "all_enemies",
+"fx": [],
+"text": "Every foe Confesses to a course you choose for 3 rounds.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_writ_of_accusation",
+"flavour": "",
+"note": "A long writ with a dozen dangling seals unrolls in the air.",
+"arch": "inquisitor",
+"up": {
+"text": "Every foe Confesses to a course you choose for 3 rounds.",
+"cost": 1
+},
+"wip": true,
+"sub": "inquisitor"
+},
+"pv_the_pricking": {
+"name": "The Pricking",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward and Confesses to a course you choose. Every hero gains 1 Focus.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_the_pricking",
+"flavour": "",
+"note": "A long witch-pricker's needle floats point-down over a scrap of skin-coloured vellum.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses all its Ward and Confesses to a course you choose. Every hero gains 2 Focus."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_under_oath": {
+"name": "Under Oath",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to physical or to a course you choose. Deal 3.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_under_oath",
+"flavour": "",
+"note": "A foe's gauntleted hand is pressed flat on an iron-bound Bible.",
+"arch": "inquisitor",
+"up": {
+"text": "The target Confesses to physical or to a course you choose. Deal 6."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_iron_collar": {
+"name": "Iron Collar",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to a course you choose. Apply 1 Stable of it. A hero gains 1 Focus.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_iron_collar",
+"flavour": "",
+"note": "A heavy iron confession collar floats open on its hinge.",
+"arch": "inquisitor",
+"up": {
+"text": "The target Confesses to a course you choose. Apply 2 Stable of it. A hero gains 1 Focus."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_prickers_needle": {
+"name": "Pricker's Needle",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 1. The target loses all its Ward. If it lost any, it Confesses to a course you choose.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_prickers_needle",
+"flavour": "",
+"note": "He drives a long needle into a struggling foe's forearm, ward-light bleeding out of the wound.",
+"arch": "inquisitor",
+"up": {
+"text": "Deal 4. The target loses all its Ward. If it lost any, it Confesses to a course you choose."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_no_sanctuary": {
+"name": "No Sanctuary",
+"cost": 1,
+"rarity": "X",
+"target": "all_enemies",
+"fx": [],
+"text": "Every foe loses 2 Ward. Shed 2 stress for each foe that lost any.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_no_sanctuary",
+"flavour": "",
+"note": "He tears down a shrine's warding charms while the foes behind it flinch.",
+"arch": "inquisitor",
+"up": {
+"text": "Every foe loses 3 Ward. Shed 2 stress for each foe that lost any."
+},
+"wip": true,
+"sub": "inquisitor"
+},
+"pv_stripped_bare": {
+"name": "Stripped Bare",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward and up to 4 Block. Deal 2.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_stripped_bare",
+"flavour": "",
+"note": "He rips the charms and the rusted mail off a kneeling foe in one pull.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses all its Ward and up to 4 Block. Deal 4."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_silence_the_caster": {
+"name": "Silence the Caster",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward. If it does not mean to attack this round, its next action keeps only its first effect. Deal 3.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_silence_the_caster",
+"flavour": "",
+"note": "He clamps a scold's bridle over a hooded caster's mouth.",
+"arch": "inquisitor",
+"up": {
+"text": "The target loses all its Ward. If it does not mean to attack this round, its next action keeps only its first effect. Deal 5."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_witness_against_it": {
+"name": "Witness Against It",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to every course it already carries.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_witness_against_it",
+"flavour": "",
+"note": "Three hooded witnesses point at a foe from the shadows behind him.",
+"arch": "inquisitor",
+"up": {
+"text": "The target Confesses to every course it already carries. Deal 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "inquisitor"
+},
+"pv_auto_da_fe": {
+"name": "Auto-da-fe",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Each time a course lands on a Confessed foe, it gains 1 more stack. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_auto_da_fe",
+"flavour": "",
+"note": "A pyre stands ready in a town square, the crowd only silhouettes.",
+"arch": "inquisitor",
+"up": {
+"text": "Rite. Each time a course lands on a Confessed foe, it gains 1 more stack. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"sub": "inquisitor",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_pursuivants_writ": {
+"name": "Pursuivant's Writ",
+"cost": 2,
+"rarity": "L",
+"target": "all_enemies",
+"fx": [],
+"text": "Every foe loses all its Ward and Confesses to physical and every course for 2 rounds. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_pursuivants_writ",
+"flavour": "",
+"note": "He holds up a writ heavy with seals, and every foe's ward-light gutters out at once.",
+"arch": "inquisitor",
+"up": {
+"text": "Every foe loses all its Ward and Confesses to physical and every course for 2 rounds. Exhaust.",
+"cost": 1
+},
+"wip": true,
+"sub": "inquisitor",
+"kw": [
+"Exhaust"
+]
+},
+"pv_book_of_names": {
+"name": "Book of Names",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. The first time each round a foe gains Ward, it loses that Ward and you gain it. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_book_of_names",
+"flavour": "",
+"note": "A thick ledger of names floats open, the newest entry still wet.",
+"arch": "inquisitor",
+"up": {
+"text": "Rite. The first time each round a foe gains Ward, it loses that Ward and you gain it. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"sub": "inquisitor",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_incendiary_quarrel": {
+"name": "Incendiary Quarrel",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 4. Apply 2 Fire. Pierce 2, carrying 1 Fire.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_incendiary_quarrel",
+"flavour": "",
+"note": "A bolt wrapped in burning tow streaks through one foe and sets the next alight.",
+"arch": "pyrewarden",
+"up": {
+"text": "Deal 6. Apply 3 Fire. Pierce 2, carrying 1 Fire."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_wet_the_kindling": {
+"name": "Wet the Kindling",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Apply 2 Water to the target and to the foe behind it. If either carries Fire, Conjoin it. Exhaust unless this is first in the Ordo.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_wet_the_kindling",
+"flavour": "",
+"note": "He sloshes a bucket of holy water down a line of hooded foes standing in smouldering straw.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 3 Water to the target and to the foe behind it. If either carries Fire, Conjoin it. Exhaust unless this is first in the Ordo."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden",
+"kw": [
+"Exhaust"
+],
+"keep": "first"
+},
+"pv_pitch_soaked_bolt": {
+"name": "Pitch-Soaked Bolt",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Apply 5 Fire. Pierce 1. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_pitch_soaked_bolt",
+"flavour": "",
+"note": "A black, dripping bolt bursts into flame on impact.",
+"arch": "pyrewarden",
+"up": {
+"text": "Shot. Deal 10. Apply 6 Fire. Pierce 1. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden",
+"kw": [
+"Exhaust"
+]
+},
+"pv_sprinkle_the_line": {
+"name": "Sprinkle the Line",
+"cost": 1,
+"rarity": "C",
+"target": "all_enemies",
+"fx": [],
+"text": "Apply 2 Water and deal 1 to every foe. Exhaust unless this is last in the Ordo.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_sprinkle_the_line",
+"flavour": "",
+"note": "He swings the aspergill in a wide arc, holy water spattering the whole foe line.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 3 Water and deal 1 to every foe. Exhaust unless this is last in the Ordo."
+},
+"wip": true,
+"sub": "pyrewarden",
+"kw": [
+"Exhaust"
+],
+"keep": "last"
+},
+"pv_brand": {
+"name": "Brand",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Apply 2 Fire. If the target has Water, Conjoin. Handoff: Bank 1.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "pv_brand",
+"flavour": "",
+"note": "He presses a glowing brand to a foe's shoulder, steam rising where it was wet.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 3 Fire. If the target has Water, Conjoin. Handoff: Bank 1."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "pyrewarden"
+},
+"pv_kindling_line": {
+"name": "Kindling Line",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if a foe already carries Fire. Shot. Deal 7. Pierce 3. Apply 2 Fire to the target and every foe behind it.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_kindling_line",
+"flavour": "",
+"note": "A burning bolt leaves a line of fire across the floor through every foe in its path.",
+"arch": "pyrewarden",
+"up": {
+"text": "Costs 1 less if a foe already carries Fire. Shot. Deal 9. Pierce 3. Apply 2 Fire to the target and every foe behind it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_cleansing_rain": {
+"name": "Cleansing Rain",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "A hero loses 2 ailment stacks. The target foe gains 2 Water. Deal 2. Handoff: the hero sheds 4 stress.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_cleansing_rain",
+"flavour": "",
+"note": "He empties a holy-water flask over a companion's burns, the runoff hissing toward a foe.",
+"arch": "pyrewarden",
+"up": {
+"text": "A hero loses 3 ailment stacks. The target foe gains 2 Water. Deal 2. Handoff: the hero sheds 4 stress."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_scald_the_line": {
+"name": "Scald the Line",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6. Apply 1 Volatile Water to the target and every foe behind it.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_scald_the_line",
+"flavour": "",
+"note": "A bolt trailing scalding steam bursts through a line of foes already smouldering.",
+"arch": "pyrewarden",
+"up": {
+"text": "Deal 8. Apply 2 Volatile Water to the target, 1 to every foe behind it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_heretics_stake": {
+"name": "Heretic's Stake",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Apply 3 Fire, plus 2 if the target has Doom. If the target dies this round, the foe behind it gains 2 Volatile Fire.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_heretics_stake",
+"flavour": "",
+"note": "A charred stake rises from a heap of kindling, chains hanging slack.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 4 Fire, plus 2 if the target has Doom. If the target dies this round, the foe behind it gains 2 Volatile Fire."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_burning_quarrel": {
+"name": "Burning Quarrel",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6. Apply 3 Fire. Pierce 2, carrying the course.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_burning_quarrel",
+"flavour": "",
+"note": "A bolt trailing a ribbon of fire passes through a foe and lights the one behind.",
+"arch": "pyrewarden",
+"up": {
+"text": "Shot. Deal 8. Apply 3 Fire. Pierce 2, carrying the course."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_ash_on_the_wind": {
+"name": "Ash on the Wind",
+"cost": 1,
+"rarity": "X",
+"target": "all_enemies",
+"fx": [],
+"text": "Every foe carrying Fire gains 1 more Fire and 1 Water.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_ash_on_the_wind",
+"flavour": "",
+"note": "Ash and embers drift over a dark field toward a row of hooded figures.",
+"arch": "pyrewarden",
+"up": {
+"text": "Every foe carrying Fire gains 2 more Fire and 1 Water."
+},
+"wip": true,
+"sub": "pyrewarden"
+},
+"pv_smoke_the_witch": {
+"name": "Smoke the Witch",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Apply 3 Fire and 1 Volatile Water.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_smoke_the_witch",
+"flavour": "",
+"note": "A smouldering bundle of green wood belches smoke over a coughing caster.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 4 Fire and 1 Volatile Water."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_torch_the_rafters": {
+"name": "Torch the Rafters",
+"cost": 2,
+"rarity": "X",
+"target": "all_enemies",
+"fx": [],
+"text": "Apply 2 Fire to every foe. Deal 2 to every foe. Conjoin one Fire on the front foe.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_torch_the_rafters",
+"flavour": "",
+"note": "He fires a burning bolt into the rafters and flaming thatch falls on the foes below.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 3 Fire to every foe. Deal 2 to every foe. Conjoin one Fire on the front foe."
+},
+"wip": true,
+"sub": "pyrewarden"
+},
+"pv_blessed_font": {
+"name": "Blessed Font",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Apply 3 Water to the target. Every hero sheds 2 stress.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_blessed_font",
+"flavour": "",
+"note": "A stone font floats, brimming with water that holds a cold blue light.",
+"arch": "pyrewarden",
+"up": {
+"text": "Apply 4 Water. Every hero sheds 3 stress."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden"
+},
+"pv_pyre_watch": {
+"name": "Pyre Watch",
+"cost": 0,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Retain. Apply 1 Fire to the target and 1 to the foe behind it.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_pyre_watch",
+"flavour": "",
+"note": "He sits by a low fire at night, a bolt's head resting in the coals.",
+"arch": "pyrewarden",
+"up": {
+"text": "Retain. Apply 2 Fire to the target and 1 to the foe behind it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden",
+"kw": [
+"Retain"
+]
+},
+"pv_pyre_of_the_damned": {
+"name": "Pyre of the Damned",
+"cost": 2,
+"rarity": "L",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 10. Apply 3 Volatile Fire to the target and every foe behind it. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_pyre_of_the_damned",
+"flavour": "",
+"note": "A whole line of foes goes up in one roaring column of flame.",
+"arch": "pyrewarden",
+"up": {
+"text": "Shot. Deal 14. Apply 3 Volatile Fire to the target and every foe behind it. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"sub": "pyrewarden",
+"kw": [
+"Exhaust"
+]
+},
+"pv_trial_by_water": {
+"name": "Trial by Water",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Each time a foe dies carrying Water, every other foe gains 2 Water. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_trial_by_water",
+"flavour": "",
+"note": "A ducking stool hangs over black water, its chair empty and dripping.",
+"arch": "pyrewarden",
+"up": {
+"text": "Rite. Each time a foe dies carrying Water, every other foe gains 2 Water. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"sub": "pyrewarden",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_ashfall": {
+"name": "Ashfall",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. At the end of each round, each foe carrying Fire Conjoins one stack. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_ashfall",
+"flavour": "",
+"note": "Ash falls like snow on a burning town, every ember flaring as it lands.",
+"arch": "pyrewarden",
+"up": {
+"text": "Rite. At the end of each round, each foe carrying Fire Conjoins one stack. Exhaust.",
+"cost": 1
+},
+"wip": true,
+"sub": "pyrewarden",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_silvered_bodkin": {
+"name": "Silvered Bodkin",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses all its Ward and up to 3 Block. Deal 7. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_silvered_bodkin",
+"flavour": "",
+"note": "A silver-washed bodkin point punches through mail and ward-light together.",
+"arch": "arbalester+inquisitor",
+"up": {
+"text": "Shot. The target loses all its Ward and up to 3 Block. Deal 9. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_fire_lance_bolt": {
+"name": "Fire-Lance Bolt",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 12. Apply 2 Fire. Pierce 4, carrying 2 Fire.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_fire_lance_bolt",
+"flavour": "",
+"note": "A long bolt with a burning sleeve drives through two foes and leaves both alight.",
+"arch": "arbalester+pyrewarden",
+"up": {
+"text": "Shot. Deal 15. Apply 2 Fire. Pierce 4, carrying 2 Fire."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_witchs_bridle": {
+"name": "Witch's Bridle",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Rite. A foe carrying Fire cannot gain Ward. Exhaust.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_witchs_bridle",
+"flavour": "",
+"note": "An iron scold's bridle floats, its gag-plate glowing red from the coals.",
+"arch": "inquisitor+pyrewarden",
+"up": {
+"text": "Rite. A foe carrying Fire cannot gain Ward. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_standing_accusation": {
+"name": "Standing Accusation",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Rite. Each time a Confessed foe dies, Span your bow. Exhaust.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_standing_accusation",
+"flavour": "",
+"note": "A nailed-up writ of accusation flutters on a church door, half its names struck through.",
+"arch": "arbalester+inquisitor",
+"up": {
+"text": "Rite. Each time a Confessed foe dies, Span your bow. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"pv_hissing_quarrel": {
+"name": "Hissing Quarrel",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 7. Apply 2 Water. Pierce 2, carrying 1 Water. Exhaust unless this is last in the Ordo.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "water",
+"art": "pv_hissing_quarrel",
+"flavour": "",
+"note": "A bolt sheathed in a dripping waxed sleeve bursts in a spray of holy water.",
+"arch": "arbalester+pyrewarden",
+"up": {
+"text": "Shot. Deal 9. Apply 2 Water. Pierce 2, carrying 1 Water. Exhaust unless this is last in the Ordo."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Exhaust"
+],
+"keep": "last"
+},
+"pv_burn_the_book": {
+"name": "Burn the Book",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Ward. Apply 1 Fire for each Ward lost, up to 5. Deal 2.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_burn_the_book",
+"flavour": "",
+"note": "A grimoire floats open, its pages curling in green-edged flame.",
+"arch": "inquisitor+pyrewarden",
+"up": {
+"text": "The target loses all its Ward. Apply 1 Fire for each Ward lost, up to 7. Deal 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_hunters_patience": {
+"name": "Hunter's Patience",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Span your bow. If the target does not mean to attack or was Delayed this round, your next Shot this round deals 5 more.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_hunters_patience",
+"flavour": "",
+"note": "He waits in a ruined doorway while a hooded caster chants, bow already loaded.",
+"arch": "arbalester+inquisitor",
+"up": {
+"text": "Span your bow. If the target does not mean to attack or was Delayed this round, your next Shot this round deals 7 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_cleansing_flame": {
+"name": "Cleansing Flame",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target Confesses to Fire. Apply 3 Fire. A hero loses 1 ailment stack. Exhaust unless it is played on a Handoff.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "fire",
+"art": "pv_cleansing_flame",
+"flavour": "",
+"note": "He passes a companion's wound through a candle flame while staring down a foe.",
+"arch": "inquisitor+pyrewarden",
+"up": {
+"text": "The target Confesses to Fire. Apply 4 Fire. A hero loses 1 ailment stack. Exhaust unless it is played on a Handoff."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
+},
+"pv_the_long_hunt": {
+"name": "The Long Hunt",
+"cost": 2,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 9. Apply 2 of that course. Pierce 3, carrying 1.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_the_long_hunt",
+"flavour": "",
+"note": "A long trail of ash and broken charms leads to him standing over a fallen witch.",
+"arch": "all three",
+"up": {
+"text": "Shot. The target loses all its Ward and Confesses to a course you choose. Deal 12. Apply 2 of that course. Pierce 3, carrying 1."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_called_shot": {
+"name": "Called Shot",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 7, plus double any Prime spent on it. Pierce 2.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_called_shot",
+"flavour": "",
+"note": "An hourglass's falling sand lines up with his sights as he fires.",
+"arch": "oracle",
+"up": {
+"text": "Shot. Deal 9, plus double any Prime spent on it. Pierce 2."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_execution_bolt": {
+"name": "Execution Bolt",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 9. If the target is Marked, Execute 8.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_execution_bolt",
+"flavour": "",
+"note": "He fires at a foe a duellist has already cut and singled out.",
+"arch": "duelist",
+"up": {
+"text": "Shot. Deal 11. If the target is Marked, Execute 10."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Execute"
+]
+},
+"pv_lined_up": {
+"name": "Lined Up",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6. Pierce 2, or Pierce 5 if the target was moved this round.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_lined_up",
+"flavour": "",
+"note": "A foe dragged forward by a bill-hook stumbles straight into his line of fire.",
+"arch": "billman and hexweaver",
+"up": {
+"text": "Shot. Deal 8. Pierce 2, or Pierce 5 if the target was moved this round."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_spark_rod": {
+"name": "Spark Rod",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 7. Apply 1 Volatile Lightning. If the target has Water, Pierce 4.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_spark_rod",
+"flavour": "",
+"note": "A copper-tipped bolt crackles as it strikes a soaked foe and arcs to the next.",
+"arch": "elementalist",
+"up": {
+"text": "Shot. Deal 9. Apply 1 Volatile Lightning. If the target has Water, Pierce 4."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_reliquary_bolt": {
+"name": "Reliquary Bolt",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 6. If the Vessel holds 3 or more courses, the target Confesses to its largest held course.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_reliquary_bolt",
+"flavour": "",
+"note": "A bolt with a tiny relic-case for a head glows with many colours as it flies.",
+"arch": "vessel",
+"up": {
+"text": "Shot. Deal 8. If the Vessel holds 3 or more courses, the target Confesses to its largest held course."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"pv_dipped_quarrel": {
+"name": "Dipped Quarrel",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Shot. Deal 8. Dosed: apply 3 of a course you choose and Pierce 3.",
+"cls": "pursuivant",
+"use": [
+2,
+3,
+4
+],
+"cat": "physical",
+"art": "pv_dipped_quarrel",
+"flavour": "",
+"note": "He dips a bolt's head into an alchemist's open flask before loading.",
+"arch": "alchemist",
+"up": {
+"text": "Shot. Deal 10. Dosed: apply 3 of a course you choose and Pierce 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"kw": [
+"Dosed"
+]
+},
+"bm_thrust": {
+"name": "Thrust",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 5.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_thrust",
+"flavour": "",
+"note": "The Billman drives the bill's top spike past a front foe's shoulder into the one behind it.",
+"arch": "core",
+"up": {
+"text": "Deal 7."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_hewing_stroke": {
+"name": "Hewing Stroke",
+"cost": 2,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 6 to the foes in ranks 1 and 2.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hewing_stroke",
+"flavour": "",
+"note": "He swings the bill in a flat arc that catches two hooded foes at once.",
+"arch": "core",
+"up": {
+"text": "Deal 8 to the foes in ranks 1 and 2."
+},
+"wip": true,
+"hit": [
+1,
+2
+]
+},
+"bm_hold_the_haft": {
+"name": "Hold the Haft",
+"cost": 1,
+"rarity": "S",
+"target": "self",
+"fx": [],
+"text": "Gain 5 Block. The hero in front of you gains 2 Block.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_hold_the_haft",
+"flavour": "",
+"note": "He holds the bill's haft crosswise, catching a blow aimed past a companion.",
+"arch": "core",
+"up": {
+"text": "Gain 6 Block. The hero in front of you gains 3 Block."
+},
+"wip": true
+},
+"bm_bill_hook": {
+"name": "Bill Hook",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Deal 2. If it now stands in rank 1, deal 3 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_bill_hook",
+"flavour": "",
+"note": "The bill's hook catches a foe behind the knee and drags it out of the line.",
+"arch": "core",
+"up": {
+"text": "Pull the target forward 1. Deal 4. If it now stands in rank 1, deal 3 more and Conjoin one stack on it."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_beak_spike": {
+"name": "Beak Spike",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. The target loses up to 3 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_beak_spike",
+"flavour": "",
+"note": "The bill's back spike punches a hole through a foe's buckler.",
+"arch": "core",
+"up": {
+"text": "Deal 6. The target loses up to 5 Block."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_over_the_shoulder": {
+"name": "Over the Shoulder",
+"cost": 1,
+"rarity": "S",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. If a foe means to strike the hero in front of you, deal 4 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_over_the_shoulder",
+"flavour": "",
+"note": "From the second rank he thrusts past a companion's shoulder at the foe lunging for them.",
+"arch": "core",
+"up": {
+"text": "Deal 6. If a foe means to strike the hero in front of you, deal 4 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_hook": {
+"name": "Hook",
+"cost": 0,
+"rarity": "K",
+"target": "enemy",
+"fx": [],
+"text": "Pull a foe in ranks 2 to 4 forward 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hook",
+"flavour": "",
+"note": "The hooked head of an English bill floats alone, its edge nicked and oiled.",
+"arch": "core",
+"up": {
+"text": "As before, and if it now stands in rank 1, it takes 3."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_drag_under": {
+"name": "Drag Under",
+"cost": 1,
+"rarity": "K",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Conjoin one stack on it.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_drag_under",
+"flavour": "",
+"note": "He hauls a soaked, sparking foe forward and its courses flare as it stumbles.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. Conjoin two stacks on it."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_close_up": {
+"name": "Close Up",
+"cost": 1,
+"rarity": "K",
+"target": "self",
+"fx": [],
+"text": "Swap with the hero in front of you. They gain 4 Block.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_close_up",
+"flavour": "",
+"note": "He steps up beside a wounded companion and shoulders them back behind his haft.",
+"arch": "shieldmate",
+"up": {
+"text": "Swap with the hero in front of you. They gain 6 Block."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_overhead": {
+"name": "Overhead",
+"cost": 1,
+"rarity": "K",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2. The target loses 1 Armor for the fight.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_overhead",
+"flavour": "",
+"note": "He brings the bill down two-handed on a foe's helm, the plate folding.",
+"arch": "breaker",
+"up": {
+"text": "Deal 4. The target loses 1 Armor for the fight."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_long_reach": {
+"name": "Long Reach",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 6 to a foe in rank 3. If it is Marked, deal 3 more. Exhaust unless this is first in the Ordo.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_long_reach",
+"flavour": "",
+"note": "Fully extended, the bill's spike finds a foe skulking at the back of the line.",
+"arch": "core",
+"up": {
+"text": "Deal 8 to a foe in rank 3. If it is Marked, deal 3 more. Exhaust unless this is first in the Ordo."
+},
+"wip": true,
+"hit": [
+3
+],
+"kw": [
+"Exhaust"
+],
+"keep": "first"
+},
+"bm_haft_block": {
+"name": "Haft Block",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Gain 8 Block. If a foe means to strike you, gain 2 more. Exhaust unless this is last in the Ordo.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_haft_block",
+"flavour": "",
+"note": "He catches a falling blade on the bill's ash haft, splinters flying.",
+"arch": "core",
+"up": {
+"text": "Gain 10 Block. If a foe means to strike you, gain 2 more. Exhaust unless this is last in the Ordo."
+},
+"wip": true,
+"kw": [
+"Exhaust"
+],
+"keep": "last"
+},
+"bm_sweep_the_front": {
+"name": "Sweep the Front",
+"cost": 2,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 8 to the foes in ranks 1 and 2. Gain 3 Block. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_sweep_the_front",
+"flavour": "",
+"note": "A low sweep of the bill clears two foes' feet from under them.",
+"arch": "core",
+"up": {
+"text": "Deal 10 to the foes in ranks 1 and 2. Gain 3 Block. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2
+],
+"kw": [
+"Exhaust"
+]
+},
+"bm_butt_spike": {
+"name": "Butt Spike",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2. Push the target back 1. Last in the Ordo: gain 4 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_butt_spike",
+"flavour": "",
+"note": "He reverses the bill and rams its iron-shod butt into a foe's chest.",
+"arch": "core",
+"up": {
+"text": "Deal 4. Push the target back 1. Last in the Ordo: gain 4 Block."
+},
+"wip": true,
+"hit": [
+1,
+2
+]
+},
+"bm_bill_and_hook": {
+"name": "Bill and Hook",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Deal 5. Exhaust unless this is first in the Ordo.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_bill_and_hook",
+"flavour": "",
+"note": "He hooks a foe's shield rim and yanks it stumbling into the front rank.",
+"arch": "core",
+"up": {
+"text": "Pull the target forward 1. Deal 7. Exhaust unless this is first in the Ordo."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"kw": [
+"Exhaust"
+],
+"keep": "first"
+},
+"bm_guard_stance": {
+"name": "Guard Stance",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Gain 5 Block and Fortify. The hero in front of you gains 3 Block. Exhaust unless this is last in the Ordo.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_guard_stance",
+"flavour": "",
+"note": "He settles into a low guard, the bill angled over a companion's head.",
+"arch": "core",
+"up": {
+"text": "Gain 6 Block and Fortify. The hero in front of you gains 3 Block. Exhaust unless this is last in the Ordo."
+},
+"wip": true,
+"kw": [
+"Exhaust"
+],
+"keep": "last"
+},
+"bm_chop": {
+"name": "Chop",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. The target loses up to 2 Block. Handoff: it loses up to 3 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_chop",
+"flavour": "",
+"note": "A short, hard chop with the bill's blade bites into a foe's shield edge.",
+"arch": "core",
+"up": {
+"text": "Deal 6. The target loses up to 2 Block. Handoff: it loses up to 3 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_plant_the_butt": {
+"name": "Plant the Butt",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Gain 4 Block. Bank 1.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_plant_the_butt",
+"flavour": "",
+"note": "He grounds the bill's butt in the earth and braces against it.",
+"arch": "core",
+"up": {
+"text": "Gain 6 Block. Bank 1."
+},
+"wip": true
+},
+"bm_frost_rimed_edge": {
+"name": "Frost-Rimed Edge",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2 to the foes in ranks 2 and 3. Each gains 1 Frost.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "frost",
+"art": "bm_frost_rimed_edge",
+"flavour": "",
+"note": "Frost creeps along the bill's blade as it rakes across two foes in the second rank.",
+"arch": "core",
+"up": {
+"text": "Deal 3 to the foes in ranks 2 and 3. Each gains 1 Frost."
+},
+"wip": true,
+"hit": [
+2,
+3
+]
+},
+"bm_trip": {
+"name": "Trip",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. If it now stands in rank 1, it is Vulnerable this round. Deal 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_trip",
+"flavour": "",
+"note": "The hook sweeps a foe's ankle and it pitches forward onto its face.",
+"arch": "core",
+"up": {
+"text": "Pull the target forward 1. If it now stands in rank 1, it is Vulnerable this round. Deal 3."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_shoulder_check": {
+"name": "Shoulder Check",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Swap with an adjacent hero. Gain 5 Block. Deal 3 to a foe in rank 1. Exhaust unless it is played on a Handoff.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_shoulder_check",
+"flavour": "",
+"note": "He shoulders past a companion and slams the haft into the foe in front.",
+"arch": "core",
+"up": {
+"text": "Swap with an adjacent hero. Gain 7 Block. Deal 3 to a foe in rank 1. Exhaust unless it is played on a Handoff."
+},
+"wip": true,
+"hit": [
+1
+],
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
+},
+"bm_stab_through_the_gap": {
+"name": "Stab Through the Gap",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. If the target has Block or is Marked, deal 4 more, ignoring Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_stab_through_the_gap",
+"flavour": "",
+"note": "The spike slips through the gap between a foe's shield and helm.",
+"arch": "core",
+"up": {
+"text": "Deal 6. If the target has Block or is Marked, deal 4 more, ignoring Block."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_splintered_hafts": {
+"name": "Splintered Hafts",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3, plus 1 for each of your exhausted cards, up to 9. Gain 2 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_splintered_hafts",
+"flavour": "",
+"note": "He fights on with a broken haft, the old head lashed to a fresh pole.",
+"arch": "core",
+"up": {
+"text": "Deal 5, plus 1 for each, up to 11. Gain 2 Block."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_all_or_nothing": {
+"name": "All or Nothing",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Offer 1. Deal 7 to the foes in ranks 1 and 2.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_all_or_nothing",
+"flavour": "",
+"note": "He throws his whole weight into one wild sweep, gear flying off his belt.",
+"arch": "core",
+"up": {
+"text": "Offer 1. Deal 9 to the foes in ranks 1 and 2."
+},
+"wip": true,
+"hit": [
+1,
+2
+],
+"kw": [
+"Offer"
+],
+"offer": 1
+},
+"bm_hold_the_breach": {
+"name": "Hold the Breach",
+"cost": 2,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Offer 2. Gain 10 Block. The hero in front of you gains 6 Block.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_hold_the_breach",
+"flavour": "",
+"note": "He plants himself in a broken doorway, bill across it, kit dropped at his feet.",
+"arch": "core",
+"up": {
+"text": "Offer 2. Gain 12 Block. The hero in front of you gains 6 Block."
+},
+"wip": true,
+"kw": [
+"Offer"
+],
+"offer": 2
+},
+"bm_overswing": {
+"name": "Overswing",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 5 to the foes in ranks 1 and 2. Shuffle a Cracked Haft into your draw pile.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_overswing",
+"flavour": "",
+"note": "The bill's haft cracks as it bites into two foes at once.",
+"arch": "core",
+"up": {
+"text": "Deal 7 to the foes in ranks 1 and 2. Shuffle a Cracked Haft into your draw pile."
+},
+"wip": true,
+"hit": [
+1,
+2
+]
+},
+"bm_force_the_haft": {
+"name": "Force the Haft",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Gain 11 Block. Shuffle a Cracked Haft into your draw pile.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_force_the_haft",
+"flavour": "",
+"note": "He braces the haft against a hammer blow until the ash groans.",
+"arch": "core",
+"up": {
+"text": "Gain 14 Block. Shuffle a Cracked Haft into your draw pile."
+},
+"wip": true
+},
+"bm_sweep_the_line": {
+"name": "Sweep the Line",
+"cost": -1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Deal 7 to each foe in ranks 1 to X (at most 4).",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_sweep_the_line",
+"flavour": "",
+"note": "He spins the bill in a full flat circle, catching one foe after another down the line.",
+"arch": "core",
+"up": {
+"text": "Deal 9 to each foe in ranks 1 to X (at most 4)."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+],
+"x_cost": true
+},
+"bm_reaching_cut": {
+"name": "Reaching Cut",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4 to a foe in rank 3. Pull it forward 1. Prime 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_reaching_cut",
+"flavour": "",
+"note": "The bill's blade hooks a back-rank foe's cloak and drags it forward.",
+"arch": "core",
+"up": {
+"text": "Deal 6 to a foe in rank 3. Pull it forward 1. Prime 1."
+},
+"wip": true,
+"hit": [
+3
+]
+},
+"bm_broken_shaft": {
+"name": "Broken Shaft",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3, plus 2 for each of your exhausted cards, up to 13.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_broken_shaft",
+"flavour": "",
+"note": "A snapped bill head floats beside its splintered pole.",
+"arch": "core",
+"up": {
+"text": "Deal 5, plus 2 for each, up to 15."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_mend_the_haft": {
+"name": "Mend the Haft",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Take every Cracked Haft out of your draw and discard piles, at most 4. Gain 3 Block, plus 3 for each taken.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_mend_the_haft",
+"flavour": "",
+"note": "He binds a cracked haft with wet rawhide by a campfire.",
+"arch": "core",
+"up": {
+"text": "Gain 5 Block, plus 3 for each taken."
+},
+"wip": true
+},
+"bm_long_days_work": {
+"name": "Long Day's Work",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3 to the foes in ranks 1, 2 and 3.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_long_days_work",
+"flavour": "",
+"note": "Bloodied and grinning, he swings the bill through a whole row of foes.",
+"arch": "core",
+"up": {
+"text": "Deal 4 to the foes in ranks 1, 2 and 3."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_road_warden": {
+"name": "Road Warden",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Gain 4 Block. Every other hero gains 2 Block.",
+"cls": "billman",
+"use": [
+1,
+2,
+3
+],
+"cat": "physical",
+"art": "bm_road_warden",
+"flavour": "",
+"note": "He walks at the head of a company on a long road, bill on his shoulder.",
+"arch": "core",
+"up": {
+"text": "Gain 5 Block. Every other hero gains 3 Block."
+},
+"wip": true
+},
+"bm_vow_of_the_line": {
+"name": "Vow of the Line",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Taunt. Gain 6 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_vow_of_the_line",
+"flavour": "",
+"note": "He bangs the bill's butt on the floor three times, daring the foes to come.",
+"arch": "core",
+"up": {
+"text": "Taunt. Gain 8 Block."
+},
+"wip": true
+},
+"bm_drag_down": {
+"name": "Drag Down",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 2. Deal 5. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_drag_down",
+"flavour": "",
+"note": "The hook bites into a back-rank foe's collar and hauls it two places forward.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 2. Deal 7. Exhaust."
+},
+"wip": true,
+"hit": [
+3,
+4
+],
+"sub": "hookman",
+"kw": [
+"Exhaust"
+]
+},
+"bm_hooked": {
+"name": "Hooked",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. If the target was moved this round, deal 3 more and Conjoin one stack on it.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hooked",
+"flavour": "",
+"note": "A stumbling foe, just dragged forward, meets the bill's spike.",
+"arch": "hookman",
+"up": {
+"text": "Deal 5. If the target was moved this round, deal 3 more and Conjoin one stack on it."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "hookman"
+},
+"bm_reel_in": {
+"name": "Reel In",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. If it now stands in rank 1, Thrift.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_reel_in",
+"flavour": "",
+"note": "He reels a foe in hand over hand along the haft while keeping his guard up.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. If it now stands in rank 1, Thrift. Deal 2."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_shove_back": {
+"name": "Shove Back",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Push the target back 1. Deal 4. If it carries Water, it gains 1 Frost.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_shove_back",
+"flavour": "",
+"note": "He shoves a foe back down the line with the flat of the bill's blade.",
+"arch": "hookman",
+"up": {
+"text": "Push the target back 1. Deal 6. If it carries Water, it gains 1 Frost."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "hookman"
+},
+"bm_trade_places": {
+"name": "Trade Places",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Swap the target with the foe behind it. Copy the target's courses onto that foe. Deal 1 to each.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_trade_places",
+"flavour": "",
+"note": "He hooks one foe and drags it past another, the two tangling together.",
+"arch": "hookman",
+"up": {
+"text": "Swap the target with the foe behind it. Copy the target's courses onto that foe. Deal 3 to each."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "hookman"
+},
+"bm_into_the_press": {
+"name": "Into the Press",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target into rank 1. It is Vulnerable this round.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_into_the_press",
+"flavour": "",
+"note": "A hooded caster is dragged into the crush of the front rank, arms flailing.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target into rank 1. It is Vulnerable this round.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_gaff_wound": {
+"name": "Gaff Wound",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Apply 2 Bleed, plus 2 if it now stands in rank 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_gaff_wound",
+"flavour": "",
+"note": "The hook tears free of a foe's side, leaving a ragged wound.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. Apply 3 Bleed, plus 2 if it now stands in rank 1."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_rivermans_habit": {
+"name": "Riverman's Habit",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Rite. The first foe you move each round gains 1 Water. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "water",
+"art": "bm_rivermans_habit",
+"flavour": "",
+"note": "He wrings river water out of the bill's hook rope, its fibres dark and swollen.",
+"arch": "hookman",
+"up": {
+"text": "Rite. The first foe you move each round gains 1 Water. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_hold_the_rank": {
+"name": "Hold the Rank",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "Rite. The first foe each round to step into rank 1 takes 8. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hold_the_rank",
+"flavour": "",
+"note": "He stands at the line's edge with the bill levelled at the empty front rank.",
+"arch": "hookman",
+"up": {
+"text": "Rite. The first foe each round to step into rank 1 takes 11. Exhaust."
+},
+"wip": true,
+"sub": "hookman",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_catch_and_drag": {
+"name": "Catch and Drag",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. It is Stunned if this moved it into rank 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_catch_and_drag",
+"flavour": "",
+"note": "He yanks a foe off its feet and it lands dazed in the front rank.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. It is Stunned if this moved it into rank 1.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_soak_and_hold": {
+"name": "Soak and Hold",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. It gains 2 Water and is Anchored for 1 round.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "water",
+"art": "bm_soak_and_hold",
+"flavour": "",
+"note": "He drags a foe through a flooded ditch on the hook and pins it there, dripping.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. It gains 3 Water and is Anchored for 1 round."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_lead_by_the_nose": {
+"name": "Lead by the Nose",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Every foe moved this round takes 3, plus 1 if it has Bleed.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_lead_by_the_nose",
+"flavour": "",
+"note": "He drags a foe along by the hook while the others he has shifted reel.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target forward 1. Every foe moved this round takes 4, plus 1 if it has Bleed."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_unhorse": {
+"name": "Unhorse",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if the target was moved this round. Pull the target into rank 1. Deal 7.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_unhorse",
+"flavour": "",
+"note": "The hook drags a mounted foe from the saddle and the blade follows it down.",
+"arch": "hookman",
+"up": {
+"text": "Costs 1 less if the target was moved this round. Pull the target into rank 1. Deal 10."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman"
+},
+"bm_through_the_gap": {
+"name": "Through the Gap",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Push the target back 1 and pull the foe behind it forward 1. Deal 1 to both.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_through_the_gap",
+"flavour": "",
+"note": "He wrenches two foes past each other, both off balance.",
+"arch": "hookman",
+"up": {
+"text": "Push the target back 1 and pull the foe behind it forward 1. Deal 2 to both."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "hookman"
+},
+"bm_fishermans_knot": {
+"name": "Fisherman's Knot",
+"cost": 0,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Pull a foe in rank 2 forward 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_fishermans_knot",
+"flavour": "",
+"note": "A rope with a fisherman's knot floats, tied to an iron hook.",
+"arch": "hookman",
+"up": {
+"text": "Pull a foe in rank 2 or 3 forward 1."
+},
+"wip": true,
+"hit": [
+2
+],
+"sub": "hookman"
+},
+"bm_the_long_gaff": {
+"name": "The Long Gaff",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. The first time each round a foe is moved, it takes 6 and Conjoins one stack. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_the_long_gaff",
+"flavour": "",
+"note": "An absurdly long gaff pole spans the room, its hook in a foe's back.",
+"arch": "hookman",
+"up": {
+"text": "Rite. The first time each round a foe is moved, it takes 9 and Conjoins one stack. Exhaust."
+},
+"wip": true,
+"sub": "hookman",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_hauled_to_judgement": {
+"name": "Hauled to Judgement",
+"cost": 1,
+"rarity": "L",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target into rank 1. It is Stunned and Vulnerable this round. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hauled_to_judgement",
+"flavour": "",
+"note": "He drags a ruler-sized silhouette down the line by its chains.",
+"arch": "hookman",
+"up": {
+"text": "Pull the target into rank 1. It is Stunned and Vulnerable this round. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+],
+"sub": "hookman",
+"kw": [
+"Exhaust"
+]
+},
+"bm_net_and_bill": {
+"name": "Net and Bill",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Foes cannot step back or swap, and each foe pulled into rank 1 gains 2 Bleed. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_net_and_bill",
+"flavour": "",
+"note": "A weighted net drapes the foe line while his bill waits at its edge.",
+"arch": "hookman",
+"up": {
+"text": "Rite. Foes cannot step back or swap, and each foe pulled into rank 1 gains 2 Bleed. Exhaust.",
+"cost": 1
+},
+"wip": true,
+"sub": "hookman",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_shield_and_spear": {
+"name": "Shield and Spear",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. The hero in front of you gains 3 Block. If they have Taunt, deal 2 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_shield_and_spear",
+"flavour": "",
+"note": "He thrusts past a companion's raised shield while it takes the foe's blow.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 5. The hero in front of you gains 3 Block. If they have Taunt, deal 2 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_over_the_top": {
+"name": "Over the Top",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4 to a foe in rank 2 or 3. If a foe means to strike the hero in front of you, or the target is Marked, deal 3 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_over_the_top",
+"flavour": "",
+"note": "The bill comes down over his companion's head onto the second foe in line.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 6 to a foe in rank 2 or 3. If a foe means to strike the hero in front of you, or the target is Marked, deal 3 more."
+},
+"wip": true,
+"hit": [
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_cover": {
+"name": "Cover",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "The hero in front of you gains 6 Block and Fortifies. Shed 2 stress. Exhaust unless it is played on a Handoff.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_cover",
+"flavour": "",
+"note": "He lowers the haft across a stumbling companion's back to catch a blow.",
+"arch": "shieldmate",
+"up": {
+"text": "The hero in front of you gains 8 Block and Fortifies. Shed 2 stress. Exhaust unless it is played on a Handoff."
+},
+"wip": true,
+"sub": "shieldmate",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
+},
+"bm_take_the_front": {
+"name": "Take the Front",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Swap with the hero in front of you. Deal 3. First in the Ordo: deal 2 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_take_the_front",
+"flavour": "",
+"note": "He steps through a gap in the line, bill leading, as his companion falls back.",
+"arch": "shieldmate",
+"up": {
+"text": "Swap with the hero in front of you. Deal 5. First in the Ordo: deal 2 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_step_up": {
+"name": "Step Up",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Swap with the hero in front of you. Gain 3 Block. Your next attack this round deals 3 more, or 5 more if its target is Marked.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_step_up",
+"flavour": "",
+"note": "He shoulders a wounded companion back and takes their place in the front.",
+"arch": "shieldmate",
+"up": {
+"text": "Swap with the hero in front of you. Gain 5 Block. Your next attack this round deals 3 more, or 5 more if its target is Marked."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_borrowed_thorns": {
+"name": "Borrowed Thorns",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2, plus the Thorns of the hero in front of you, up to 10. If they are at Death's Door, deal 4 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_borrowed_thorns",
+"flavour": "",
+"note": "His bill's head is wrapped in the same barbed wire as the armour in front of him.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 4, plus the Thorns of the hero in front of you, up to 10. If they are at Death's Door, deal 4 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_ease_their_burden": {
+"name": "Ease Their Burden",
+"cost": 1,
+"rarity": "U",
+"target": "self",
+"fx": [],
+"text": "Take up to 8 stress from the hero in front of you. Bank 1.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_ease_their_burden",
+"flavour": "",
+"note": "He grips a shaking companion's shoulder from behind, steady as a post.",
+"arch": "shieldmate",
+"up": {
+"text": "Take up to 8 stress from the hero in front of you. Bank 1. Gain 3 Block."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_two_as_one": {
+"name": "Two as One",
+"cost": 2,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Deal 8. The next attack this round by the hero in front of you deals 8 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_two_as_one",
+"flavour": "",
+"note": "Two blades, his bill and a companion's, strike the same foe in one motion.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 10. The next attack this round by the hero in front of you deals 8 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_second_wind_for_two": {
+"name": "Second Wind for Two",
+"cost": 1,
+"rarity": "R",
+"target": "self",
+"fx": [],
+"text": "You and the hero in front of you each gain 3 Block. If they are at Death's Door, they heal 4.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_second_wind_for_two",
+"flavour": "",
+"note": "Two battered fighters lean back to back for a breath between blows.",
+"arch": "shieldmate",
+"up": {
+"text": "You and the hero in front of you each gain 5 Block. If they are at Death's Door, they heal 6."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_over_two_shoulders": {
+"name": "Over Two Shoulders",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3 to a foe in ranks 1 to 3. The hero in front of you gains 2 Block. If they have Thorns, deal 2 more.",
+"cls": "billman",
+"use": [
+3
+],
+"cat": "physical",
+"art": "bm_over_two_shoulders",
+"flavour": "",
+"note": "From the third rank, the full length of the bill reaches past two companions.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 5 to a foe in ranks 1 to 3. The hero in front of you gains 2 Block. If they have Thorns, deal 2 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_feed_the_line": {
+"name": "Feed the Line",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. Handoff from the hero in front of you: deal 3 more.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_feed_the_line",
+"flavour": "",
+"note": "He strikes the instant his companion's blow lands, into the same opening.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 5. Handoff from the hero in front of you: deal 3 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_lean_in": {
+"name": "Lean In",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "The next attack this round by the hero in front of you deals 4 more. Gain 2 Block.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_lean_in",
+"flavour": "",
+"note": "He puts his weight behind a companion's swing, hand on their back.",
+"arch": "shieldmate",
+"up": {
+"text": "The next attack this round by the hero in front of you deals 6 more. Gain 2 Block."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_rotate": {
+"name": "Rotate",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "Swap with the hero in front of you. They gain 3 Block. Bank 1.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_rotate",
+"flavour": "",
+"note": "Two companions rotate through the front rank like a drilled pike block.",
+"arch": "shieldmate",
+"up": {
+"text": "Swap with the hero in front of you. They gain 5 Block. Bank 1."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_their_fight_is_mine": {
+"name": "Their Fight Is Mine",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3, plus 2 for each foe that means to strike the hero in front of you, up to 9.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_their_fight_is_mine",
+"flavour": "",
+"note": "He glares past a companion at the three foes closing on them.",
+"arch": "shieldmate",
+"up": {
+"text": "Deal 5, plus 2 for each foe that means to strike the hero in front of you, up to 9."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "shieldmate"
+},
+"bm_steady_them": {
+"name": "Steady Them",
+"cost": 1,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "The hero in front of you gains 4 Block and Fortifies.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_steady_them",
+"flavour": "",
+"note": "A steadying hand on a companion's pauldron from behind.",
+"arch": "shieldmate",
+"up": {
+"text": "The hero in front of you gains 6 Block and Fortifies."
+},
+"wip": true,
+"sub": "shieldmate"
+},
+"bm_the_schiltron": {
+"name": "The Schiltron",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. While a hero stands in front of you, they take 2 less from each hit and you deal 2 more. Exhaust.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_the_schiltron",
+"flavour": "",
+"note": "A ring of levelled bills bristles around two fighters standing back to back.",
+"arch": "shieldmate",
+"up": {
+"text": "Rite. While a hero stands in front of you, they take 2 less from each hit and you deal 2 more. Exhaust.",
+"cost": 1
+},
+"wip": true,
+"sub": "shieldmate",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_brothers_in_the_line": {
+"name": "Brothers in the Line",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Each time the hero in front of you is struck, your next attack this round deals 4 more. Exhaust.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_brothers_in_the_line",
+"flavour": "",
+"note": "Two fighters' badges, the same livery, pinned side by side on a torn tabard.",
+"arch": "shieldmate",
+"up": {
+"text": "Rite. Each time the hero in front of you is struck, your next attack this round deals 6 more. Exhaust."
+},
+"wip": true,
+"sub": "shieldmate",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_hold_them_up": {
+"name": "Hold Them Up",
+"cost": 2,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "The hero in front of you gains 12 Block and cannot fall below 1 HP this round. Exhaust.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_hold_them_up",
+"flavour": "",
+"note": "He hauls a collapsing companion upright by the collar, bill braced against the ground.",
+"arch": "shieldmate",
+"up": {
+"text": "The hero in front of you gains 12 Block and cannot fall below 1 HP this round. Exhaust.",
+"cost": 1
+},
+"wip": true,
+"sub": "shieldmate",
+"kw": [
+"Exhaust"
+]
+},
+"bm_crack_the_shell": {
+"name": "Crack the Shell",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "The target loses up to 5 Block. Deal 3. Last in the Ordo: deal 2 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_crack_the_shell",
+"flavour": "",
+"note": "The bill's beak splits a foe's raised shield down the middle.",
+"arch": "breaker",
+"up": {
+"text": "The target loses up to 7 Block. Deal 4. Last in the Ordo: deal 2 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_wide_swing": {
+"name": "Wide Swing",
+"cost": 2,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if a foe in rank 2 or 3 has Block. Deal 4 to the foes in ranks 2 and 3. Each loses up to 2 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_wide_swing",
+"flavour": "",
+"note": "A wide swing of the bill catches the second and third foes across their shields.",
+"arch": "breaker",
+"up": {
+"text": "Costs 1 less if a foe in rank 2 or 3 has Block. Deal 6 to the foes in ranks 2 and 3. Each loses up to 2 Block."
+},
+"wip": true,
+"hit": [
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_hack": {
+"name": "Hack",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. If the target is Frozen or has Hex, deal 4 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hack",
+"flavour": "",
+"note": "The bill's blade hacks into a frost-rimed foe, ice cracking off it.",
+"arch": "breaker",
+"up": {
+"text": "Deal 6. If the target is Frozen or has Hex, deal 4 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_batter": {
+"name": "Batter",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Deal 5. The target loses up to 3 Block. If it carries Frost, deal 2 more. Exhaust unless it is played on a Handoff.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "frost",
+"art": "bm_batter",
+"flavour": "",
+"note": "He batters a foe's guard aside with the haft.",
+"arch": "breaker",
+"up": {
+"text": "Deal 7. The target loses up to 3 Block. If it carries Frost, deal 2 more. Exhaust unless it is played on a Handoff."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker",
+"kw": [
+"Exhaust"
+],
+"keep": "handoff"
+},
+"bm_sundering_blow": {
+"name": "Sundering Blow",
+"cost": 2,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if the target has Armor. Deal 9. The target loses 1 Armor for the fight.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_sundering_blow",
+"flavour": "",
+"note": "An overhead blow folds a foe's breastplate inward.",
+"arch": "breaker",
+"up": {
+"text": "Costs 1 less if the target has Armor. Deal 12. The target loses 1 Armor for the fight."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_shell_breaker": {
+"name": "Shell Breaker",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "The target loses up to 5 Block. Deal 2, plus 1 for each Block lost.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_shell_breaker",
+"flavour": "",
+"note": "Shield boards splinter outward from the bill's beak.",
+"arch": "breaker",
+"up": {
+"text": "The target loses up to 5 Block. Deal 4, plus 1 for each Block lost."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_rime_splitter": {
+"name": "Rime Splitter",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. Apply 1 Frost. If the target is Frozen, it Shatters for double.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "frost",
+"art": "bm_rime_splitter",
+"flavour": "",
+"note": "A frozen foe bursts into shards under the bill's blade.",
+"arch": "breaker",
+"up": {
+"text": "Deal 5. Apply 1 Frost. If the target is Frozen, it Shatters for double."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_shatter_the_guard": {
+"name": "Shatter the Guard",
+"cost": 2,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "The target loses all its Block and 1 Armor for the fight. Deal 6.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_shatter_the_guard",
+"flavour": "",
+"note": "A foe's whole guard, shield and plate, breaks apart in one blow.",
+"arch": "breaker",
+"up": {
+"text": "The target loses all its Block and 1 Armor for the fight. Deal 9."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_grindstone": {
+"name": "Grindstone",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Rite. Your attacks make their target lose 2 Block. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_grindstone",
+"flavour": "",
+"note": "A treadle grindstone floats, sparks flying off a bill's edge pressed to it.",
+"arch": "breaker",
+"up": {
+"text": "Rite. Your attacks make their target lose 3 Block. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_bill_overhead": {
+"name": "Bill Overhead",
+"cost": 2,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if the target lost Block this round. The target loses up to 4 Block. Deal 10.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_bill_overhead",
+"flavour": "",
+"note": "Two-handed, he brings the bill straight down through a foe's guard.",
+"arch": "breaker",
+"up": {
+"text": "Costs 1 less if the target lost Block this round. The target loses up to 4 Block. Deal 13."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_two_rank_sweep": {
+"name": "Two-Rank Sweep",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3 to the foes in ranks 1 and 2. Each foe carrying Water gains 1 Frost.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_two_rank_sweep",
+"flavour": "",
+"note": "The bill's edge catches two foes at chest height in one stroke.",
+"arch": "breaker",
+"up": {
+"text": "Deal 4 to the foes in ranks 1 and 2. Each foe carrying Water gains 1 Frost."
+},
+"wip": true,
+"hit": [
+1,
+2
+],
+"sub": "breaker"
+},
+"bm_peel_the_plate": {
+"name": "Peel the Plate",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "The target loses 1 Armor for the fight. Deal 4.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_peel_the_plate",
+"flavour": "",
+"note": "The hook prises a plate off a foe's shoulder, rivets popping.",
+"arch": "breaker",
+"up": {
+"text": "The target loses 1 Armor for the fight. Deal 6."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_hoarfrost_edge": {
+"name": "Hoarfrost Edge",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 4. Apply 1 Frost. If the target has Water, Conjoin.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hoarfrost_edge",
+"flavour": "",
+"note": "Frost creeps along the bill's blade as it cuts a soaked foe.",
+"arch": "breaker",
+"up": {
+"text": "Deal 6. Apply 1 Frost. If the target has Water, Conjoin."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_tarred_edge": {
+"name": "Tarred Edge",
+"cost": 1,
+"rarity": "X",
+"target": "enemy",
+"fx": [],
+"text": "Deal 2. Apply 2 Fire. If the target carries Water, Conjoin.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_tarred_edge",
+"flavour": "",
+"note": "The bill's pitch-smeared blade bursts into flame as it bites a soaked foe, steam and fire together.",
+"arch": "breaker",
+"up": {
+"text": "Deal 4. Apply 3 Fire. If the target carries Water, Conjoin."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker"
+},
+"bm_notch_the_edge": {
+"name": "Notch the Edge",
+"cost": 0,
+"rarity": "X",
+"target": "self",
+"fx": [],
+"text": "Your next attack this round also makes its target lose 5 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_notch_the_edge",
+"flavour": "",
+"note": "He files a fresh notch into the bill's beak on a whetstone.",
+"arch": "breaker",
+"up": {
+"text": "Your next attack this round also makes its target lose 7 Block."
+},
+"wip": true,
+"sub": "breaker"
+},
+"bm_breaking_wheel": {
+"name": "Breaking Wheel",
+"cost": 2,
+"rarity": "L",
+"target": "enemy",
+"fx": [],
+"text": "Deal 8 to the foes in ranks 1 to 3. Each loses all its Block and 1 Armor for the fight. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_breaking_wheel",
+"flavour": "",
+"note": "A full circle of the bill smashes through three foes' guards at once.",
+"arch": "breaker",
+"up": {
+"text": "Deal 11 to the foes in ranks 1 to 3. Each loses all its Block and 1 Armor for the fight. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker",
+"kw": [
+"Exhaust"
+]
+},
+"bm_shatterpoint": {
+"name": "Shatterpoint",
+"cost": 1,
+"rarity": "L",
+"target": "self",
+"fx": [],
+"text": "Rite. Your hits on Frozen foes Shatter for double, and a foe that Shatters loses 1 Armor for the fight. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_shatterpoint",
+"flavour": "",
+"note": "A frozen foe cracks like a dropped plate, its armour falling away in pieces.",
+"arch": "breaker",
+"up": {
+"text": "Rite. Your hits on Frozen foes Shatter for double, and a foe that Shatters loses 1 Armor for the fight. Exhaust.",
+"cost": 0
+},
+"wip": true,
+"sub": "breaker",
+"kw": [
+"Exhaust",
+"Rite"
+]
+},
+"bm_gatebreaker": {
+"name": "Gatebreaker",
+"cost": 2,
+"rarity": "L",
+"target": "enemy",
+"fx": [],
+"text": "Deal 18 to a foe with Armor. It loses all its Armor for the fight. Exhaust.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_gatebreaker",
+"flavour": "",
+"note": "The bill bites through a ruler's armoured gauntlet and the plate falls away.",
+"arch": "breaker",
+"up": {
+"text": "Deal 22 to a foe with Armor. It loses all its Armor for the fight. Exhaust."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+],
+"sub": "breaker",
+"kw": [
+"Exhaust"
+]
+},
+"bm_into_their_reach": {
+"name": "Into Their Reach",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Deal 2. The next attack on it this round by the hero in front of you deals 4 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_into_their_reach",
+"flavour": "",
+"note": "He hauls a foe straight onto a companion's waiting blade.",
+"arch": "hookman+shieldmate",
+"up": {
+"text": "Pull the target forward 1. Deal 2. The next attack on it this round by the hero in front of you deals 6 more."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_hook_the_shield": {
+"name": "Hook the Shield",
+"cost": 1,
+"rarity": "C",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. It loses up to 3 Block. Deal 2.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hook_the_shield",
+"flavour": "",
+"note": "The hook catches a shield's rim and tears it out of the foe's grip.",
+"arch": "hookman+breaker",
+"up": {
+"text": "Pull the target forward 1. It loses up to 3 Block. Deal 4."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_wall_and_wedge": {
+"name": "Wall and Wedge",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3 to the foes in ranks 1 and 2. The hero in front of you gains 2 Block.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_wall_and_wedge",
+"flavour": "",
+"note": "Behind a companion's shield wall, his bill sweeps the front of the foe line.",
+"arch": "shieldmate+breaker",
+"up": {
+"text": "Deal 4 to the foes in ranks 1 and 2. The hero in front of you gains 3 Block."
+},
+"wip": true,
+"hit": [
+1,
+2
+]
+},
+"bm_feed_them_the_point": {
+"name": "Feed Them the Point",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target into rank 1. You and the hero in front of you each deal 2 more to it this round.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_feed_them_the_point",
+"flavour": "",
+"note": "A foe dragged into the front rank finds two blades already waiting.",
+"arch": "hookman+shieldmate",
+"up": {
+"text": "Pull the target into rank 1. You and the hero in front of you each deal 3 more to it this round."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_drag_over_the_rocks": {
+"name": "Drag Over the Rocks",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 2. It loses up to 2 Block for each rank moved. Deal 1.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_drag_over_the_rocks",
+"flavour": "",
+"note": "He drags a foe across broken stone and its armour scrapes and buckles.",
+"arch": "hookman+breaker",
+"up": {
+"text": "Pull the target forward 2. It loses up to 2 Block for each rank moved. Deal 3."
+},
+"wip": true,
+"hit": [
+3,
+4
+]
+},
+"bm_splinter_their_line": {
+"name": "Splinter Their Line",
+"cost": 2,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Costs 1 less if the hero in front of you has Taunt. Deal 4 to the foes in ranks 1 and 2. Each loses up to 2 Block. The hero in front of you gains 3 Block.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_splinter_their_line",
+"flavour": "",
+"note": "From behind a companion, he breaks the foes' shield wall plank by plank.",
+"arch": "shieldmate+breaker",
+"up": {
+"text": "Costs 1 less if the hero in front of you has Taunt. Deal 6 to the foes in ranks 1 and 2. Each loses up to 2 Block. The hero in front of you gains 3 Block."
+},
+"wip": true,
+"hit": [
+1,
+2
+]
+},
+"bm_swap_and_pull": {
+"name": "Swap and Pull",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Swap with the hero in front of you. Pull a foe forward 1. Gain 3 Block. Deal 2.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_swap_and_pull",
+"flavour": "",
+"note": "He steps up into the front rank, hooking a foe toward him as he comes.",
+"arch": "hookman+shieldmate",
+"up": {
+"text": "Swap with the hero in front of you. Pull a foe forward 1. Gain 5 Block. Deal 2."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_bill_to_the_ground": {
+"name": "Bill to the Ground",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. If it now stands in rank 1, it loses all its Block. Deal 2.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_bill_to_the_ground",
+"flavour": "",
+"note": "A foe hauled into the front rank is thrown flat, its shield skittering away.",
+"arch": "hookman+breaker",
+"up": {
+"text": "Pull the target forward 1. If it now stands in rank 1, it loses all its Block. Deal 4."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_the_billmens_way": {
+"name": "The Billmen's Way",
+"cost": 2,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Deal 4 to the foes in ranks 1 and 2. Each loses up to 3 Block. The hero in front of you gains 3 Block.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_the_billmens_way",
+"flavour": "",
+"note": "A drilled company of billmen advances as one, hooks out and blades level.",
+"arch": "all three",
+"up": {
+"text": "Pull the target forward 1. Deal 6 to the foes in ranks 1 and 2. Each loses up to 3 Block. The hero in front of you gains 3 Block."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3,
+4
+]
+},
+"bm_beside_the_wall": {
+"name": "Beside the Wall",
+"cost": 1,
+"rarity": "C",
+"target": "self",
+"fx": [],
+"text": "Gain 4 Block. If the hero in front of you has Taunt, they gain 4 Block.",
+"cls": "billman",
+"use": [
+2,
+3
+],
+"cat": "physical",
+"art": "bm_beside_the_wall",
+"flavour": "",
+"note": "He stands at the shoulder of a knight bearing a great door for a shield.",
+"arch": "bulwark",
+"up": {
+"text": "Gain 5 Block. If the hero in front of you has Taunt, they gain 5 Block."
+},
+"wip": true
+},
+"bm_pin_for_the_blade": {
+"name": "Pin for the Blade",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Mark it. Deal 3.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_pin_for_the_blade",
+"flavour": "",
+"note": "He holds a foe on the hook while a duellist's rapier finds it.",
+"arch": "duelist",
+"up": {
+"text": "Pull the target forward 1. Mark it. Deal 5."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_wet_iron": {
+"name": "Wet Iron",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 5. If the target is Frozen or has Water, Conjoin one stack.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "water",
+"art": "bm_wet_iron",
+"flavour": "",
+"note": "Steam bursts off a soaked foe as the cold bill blade bites.",
+"arch": "elementalist and alchemist",
+"up": {
+"text": "Deal 7. If the target is Frozen or has Water, Conjoin one stack."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_wait_for_it": {
+"name": "Wait for It",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Deal 3. If the target was Delayed this round, deal 6 more.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_wait_for_it",
+"flavour": "",
+"note": "He holds the swing while a foe stands frozen in an hourglass's pale light.",
+"arch": "oracle",
+"up": {
+"text": "Deal 5. If the target was Delayed this round, deal 6 more."
+},
+"wip": true,
+"hit": [
+1,
+2,
+3
+]
+},
+"bm_hags_reach": {
+"name": "Hag's Reach",
+"cost": 1,
+"rarity": "U",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target forward 1. Deal 2 for every 2 Hex on it, up to 8.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_hags_reach",
+"flavour": "",
+"note": "A foe tangled in a cunning-woman's red threads is hooked forward.",
+"arch": "hexweaver",
+"up": {
+"text": "Pull the target forward 1. Deal 2 for every 2 Hex on it, up to 10."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"bm_set_them_in_a_row": {
+"name": "Set Them in a Row",
+"cost": 1,
+"rarity": "R",
+"target": "enemy",
+"fx": [],
+"text": "Pull the target into rank 1. This round, Pierce against it reaches every foe behind it.",
+"cls": "billman",
+"use": [
+1,
+2
+],
+"cat": "physical",
+"art": "bm_set_them_in_a_row",
+"flavour": "",
+"note": "He drags a foe into line just as a crossbow bolt flies down it.",
+"arch": "pursuivant",
+"up": {
+"text": "Pull the target into rank 1. This round, Pierce against it reaches every foe behind it. Deal 3."
+},
+"wip": true,
+"hit": [
+2,
+3,
+4
+]
+},
+"pv_fouled_bolt": {
+"name": "Fouled Bolt",
+"cost": 0,
+"rarity": "Curse",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: your next Span this round fails.",
+"cls": "pursuivant",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Curse",
+"Unplayable"
+],
+"art": "pv_fouled_bolt",
+"flavour": "",
+"note": "A crossbow bolt jammed crooked in the groove, its fletching torn and the string fouled around it.",
+"wip": true
+},
+"bm_cracked_haft": {
+"name": "Cracked Haft",
+"cost": 0,
+"rarity": "Curse",
+"target": "none",
+"fx": [],
+"text": "Unplayable. When drawn: your next attack on more than one foe this round deals 2 less.",
+"cls": "billman",
+"use": [
+1,
+2,
+3,
+4
+],
+"cat": "physical",
+"kw": [
+"Curse",
+"Unplayable"
+],
+"art": "bm_cracked_haft",
+"flavour": "",
+"note": "A bill's ash haft split along the grain, bound with a hasty twist of wire that will not hold.",
+"wip": true
 }
 }
