@@ -8,7 +8,7 @@ func arg(name: String, dflt: String) -> String:
 	return dflt
 
 func _init() -> void:
-	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://balance/exhaust_audit/picks.json"))
+	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(arg("picks", "res://balance/exhaust_audit/picks.json")))
 	var variant := arg("variant", "exhaust")
 	var pk := arg("party", "P1")
 	var party: Array = cfg.parties[pk]
@@ -55,12 +55,17 @@ func _init() -> void:
 			var hp := 0.0
 			var mx := 0.0
 			var ex := 0
+			var curses := 0
 			for h in s.heroes:
 				hp += max(0, int(h.hp))
 				mx += int(h.max_hp)
 				ex += h.exhaust.size()
+				for pl in ["draw", "discard", "hand", "exhaust"]:
+					for cid in h[pl]:
+						if Data.CARDS.get(cid, {}).get("kw", []).has("Unplayable"):
+							curses += 1
 			f.store_line(JSON.stringify({"enc": ei, "tier": enc.tier, "seed": sd, "outcome": s.outcome if s.outcome != "" else "timeout",
-				"rounds": rounds, "alive": s.heroes.size(), "hp_left": hp / mx, "exhausted": ex, "plays": plays}))
+				"rounds": rounds, "alive": s.heroes.size(), "hp_left": hp / mx, "exhausted": ex, "curses": curses, "plays": plays}))
 			n += 1
 	f.close()
 	print("done %d fights in %d ms" % [n, Time.get_ticks_msec() - t0])

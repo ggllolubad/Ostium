@@ -291,12 +291,13 @@ func _init() -> void:
 	al = s.heroes[2]
 	e = s.enemies[0]
 	run(s, acts(s, [[2, "al_rough_cut"], [2, "al_untested_dose", s.heroes[0]]]))
-	ok(int(e.elements.toxin) == 5 and int(e.elements.fire) == 3 and al.draw.count("bad_batch") == 2, "Rough Cut applies 5 Toxin and 3 Fire; two Bad Batches are in his draw pile")
+	ok(int(e.elements.toxin) == 4 and int(e.elements.fire) == 2 and al.draw.count("bad_batch") == 2, "Rough Cut applies 4 Toxin and 2 Fire; two Bad Batches are in his draw pile")
 	al.draw = [FILL, "bad_batch"]
 	al.hand = []
 	var tox: int = int(al.elements.toxin)
+	var ahp: int = int(al.hp)
 	Combat._draw(s, al, 1)
-	ok(int(al.elements.toxin) - tox == 2 and al.hand == [FILL], "a Bad Batch drawn puts 2 Toxin on him and is replaced")
+	ok(int(al.elements.toxin) - tox == 2 and ahp - int(al.hp) == 2 and al.hand == [FILL], "a Bad Batch drawn costs him 2 HP and 2 Toxin and is replaced")
 	al.draw = ["bad_batch", "bad_batch"]
 	al.discard = []
 	var et: int = int(e.elements.toxin)
@@ -324,7 +325,7 @@ func _init() -> void:
 	e = s.enemies[0]
 	be = int(s.bonus_energy)
 	run(s, acts(s, [[1, "or_candle_both_ends"], [1, "or_hasty_reckoning"]]))
-	ok(int(s.bonus_energy) - be == 2 and orc.draw.count("lost_hour") == 2 and int(Combat.q(s, e, e, "delayed", {})) == 1, "Candle at Both Ends: 2 vigour next round; Hasty Reckoning Delays; two Lost Hours in her draw pile")
+	ok(int(s.bonus_energy) - be == 3 and orc.draw.count("lost_hour") == 2 and int(Combat.q(s, e, e, "delayed", {})) == 1, "Candle at Both Ends: 3 vigour next round; Hasty Reckoning Delays; two Lost Hours in her draw pile")
 	orc.draw = [FILL, "lost_hour"]
 	orc.hand = []
 	var en: int = int(s.energy)
@@ -365,6 +366,15 @@ func _init() -> void:
 	var b2: int = int(s.enemies[1].elements[el2])
 	run(s, acts(s, [[2, "el_clean_copy", s.enemies[1]]]))
 	ok(int(s.enemies[1].elements[el2]) - b2 >= 4 and not elm.draw.has("blotted_page") and not elm.hand.has("blotted_page"), "Clean Copy takes both out, from hand and draw pile, for 4 Volatile")
+
+	# the curse-clearing rares count at most 4 curses (2026-12-11 audit); every copy still leaves the deck
+	s = fresh(["bulwark", "duelist", "vessel"])
+	b = s.heroes[0]
+	b.draw = ["weld_burn", "weld_burn", "weld_burn", "weld_burn", "weld_burn", "weld_burn", FILL]
+	b.discard = []
+	b.block = 0
+	run(s, acts(s, [[0, "bw_knock_off_the_scale"]]))
+	ok(int(b.block) == 16 and not b.draw.has("weld_burn") and b.exhaust.count("weld_burn") == 6, "Knock Off the Scale with 6 Weld Burns: all 6 out, 16 Block (%d)" % int(b.block))
 
 	print("FAILS: %d" % fails)
 	quit(1 if fails > 0 else 0)

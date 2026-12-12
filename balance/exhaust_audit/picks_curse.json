@@ -1,0 +1,418 @@
+{
+ "parties": {
+  "P1": [
+   "bulwark",
+   "duelist",
+   "elementalist"
+  ],
+  "P2": [
+   "bulwark",
+   "hexweaver",
+   "oracle"
+  ],
+  "P3": [
+   "bulwark",
+   "vessel",
+   "alchemist"
+  ],
+  "P4": [
+   "bulwark",
+   "duelist",
+   "alchemist"
+  ]
+ },
+ "picks": {
+  "P1:bulwark": {
+   "curse": [
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "curse2": [
+    "bw_hot_rivet",
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain2": [
+    "bw_close_ranks",
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P1:duelist": {
+   "curse": [
+    "du_all_in",
+    "du_reckless_lunge",
+    "du_find_your_feet"
+   ],
+   "plain": [
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_counter_time"
+   ],
+   "curse2": [
+    "du_all_in",
+    "du_all_in",
+    "du_reckless_lunge",
+    "du_reckless_lunge",
+    "du_find_your_feet"
+   ],
+   "plain2": [
+    "du_barbers_trade",
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_bled_pale",
+    "du_counter_time"
+   ]
+  },
+  "P1:elementalist": {
+   "curse": [
+    "el_scrawl",
+    "el_crib_notes",
+    "el_clean_copy"
+   ],
+   "plain": [
+    "el_rime_and_brine",
+    "el_prism_ward",
+    "el_strike_the_ring"
+   ],
+   "curse2": [
+    "el_scrawl",
+    "el_scrawl",
+    "el_crib_notes",
+    "el_crib_notes",
+    "el_clean_copy"
+   ],
+   "plain2": [
+    "el_rime_and_brine",
+    "el_rime_and_brine",
+    "el_prism_ward",
+    "el_prism_ward",
+    "el_strike_the_ring"
+   ]
+  },
+  "P2:bulwark": {
+   "curse": [
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "curse2": [
+    "bw_hot_rivet",
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain2": [
+    "bw_close_ranks",
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "only_hexweaver": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "only_oracle": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P2:hexweaver": {
+   "curse": [
+    "borrowed_malice",
+    "pawned_charm",
+    "settle_up"
+   ],
+   "plain": [
+    "knell_glass",
+    "blood_on_the_poppets",
+    "blood_debt"
+   ],
+   "curse2": [
+    "borrowed_malice",
+    "borrowed_malice",
+    "pawned_charm",
+    "pawned_charm",
+    "settle_up"
+   ],
+   "plain2": [
+    "knell_glass",
+    "knell_glass",
+    "blood_on_the_poppets",
+    "blood_on_the_poppets",
+    "blood_debt"
+   ],
+   "only_hexweaver": [
+    "borrowed_malice",
+    "pawned_charm",
+    "settle_up"
+   ],
+   "only_oracle": [
+    "knell_glass",
+    "blood_on_the_poppets",
+    "blood_debt"
+   ]
+  },
+  "P2:oracle": {
+   "curse": [
+    "or_candle_both_ends",
+    "or_hasty_reckoning",
+    "or_make_up_the_hours"
+   ],
+   "plain": [
+    "or_trade_on_tomorrow",
+    "or_wind_the_spring",
+    "or_painted_eye"
+   ],
+   "curse2": [
+    "or_candle_both_ends",
+    "or_candle_both_ends",
+    "or_hasty_reckoning",
+    "or_hasty_reckoning",
+    "or_make_up_the_hours"
+   ],
+   "plain2": [
+    "or_trade_on_tomorrow",
+    "or_trade_on_tomorrow",
+    "or_wind_the_spring",
+    "or_wind_the_spring",
+    "or_painted_eye"
+   ],
+   "only_hexweaver": [
+    "or_trade_on_tomorrow",
+    "or_wind_the_spring",
+    "or_painted_eye"
+   ],
+   "only_oracle": [
+    "or_candle_both_ends",
+    "or_hasty_reckoning",
+    "or_make_up_the_hours"
+   ]
+  },
+  "P3:bulwark": {
+   "curse": [
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "curse2": [
+    "bw_hot_rivet",
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain2": [
+    "bw_close_ranks",
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "only_alchemist": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "only_vessel": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P3:vessel": {
+   "curse": [
+    "ve_overfill",
+    "ve_tip_the_bowl",
+    "ve_mend_the_seals"
+   ],
+   "plain": [
+    "ve_conduit",
+    "ve_upright",
+    "ve_sealed_skin"
+   ],
+   "curse2": [
+    "ve_overfill",
+    "ve_overfill",
+    "ve_tip_the_bowl",
+    "ve_tip_the_bowl",
+    "ve_mend_the_seals"
+   ],
+   "plain2": [
+    "ve_conduit",
+    "ve_conduit",
+    "ve_upright",
+    "ve_upright",
+    "ve_sealed_skin"
+   ],
+   "only_alchemist": [
+    "ve_conduit",
+    "ve_upright",
+    "ve_sealed_skin"
+   ],
+   "only_vessel": [
+    "ve_overfill",
+    "ve_tip_the_bowl",
+    "ve_mend_the_seals"
+   ]
+  },
+  "P3:alchemist": {
+   "curse": [
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "plain": [
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_superheat"
+   ],
+   "curse2": [
+    "al_untested_dose",
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "plain2": [
+    "al_alkahest",
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_liquid_courage",
+    "al_superheat"
+   ],
+   "only_alchemist": [
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "only_vessel": [
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_superheat"
+   ]
+  },
+  "P4:bulwark": {
+   "curse": [
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "curse2": [
+    "bw_hot_rivet",
+    "bw_hot_rivet",
+    "bw_slag_plate",
+    "bw_slag_plate",
+    "bw_knock_off_the_scale"
+   ],
+   "plain2": [
+    "bw_close_ranks",
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ],
+   "only_alchemist": [
+    "bw_close_ranks",
+    "bw_barbs_left_in",
+    "bw_iron_maiden"
+   ]
+  },
+  "P4:duelist": {
+   "curse": [
+    "du_all_in",
+    "du_reckless_lunge",
+    "du_find_your_feet"
+   ],
+   "plain": [
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_counter_time"
+   ],
+   "curse2": [
+    "du_all_in",
+    "du_all_in",
+    "du_reckless_lunge",
+    "du_reckless_lunge",
+    "du_find_your_feet"
+   ],
+   "plain2": [
+    "du_barbers_trade",
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_bled_pale",
+    "du_counter_time"
+   ],
+   "only_alchemist": [
+    "du_barbers_trade",
+    "du_bled_pale",
+    "du_counter_time"
+   ]
+  },
+  "P4:alchemist": {
+   "curse": [
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "plain": [
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_superheat"
+   ],
+   "curse2": [
+    "al_untested_dose",
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "plain2": [
+    "al_alkahest",
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_liquid_courage",
+    "al_superheat"
+   ],
+   "only_alchemist": [
+    "al_untested_dose",
+    "al_rough_cut",
+    "al_pour_it_out"
+   ],
+   "only_vessel": [
+    "al_alkahest",
+    "al_liquid_courage",
+    "al_superheat"
+   ]
+  }
+ }
+}

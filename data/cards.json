@@ -42595,10 +42595,11 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 4
+"k": 4,
+"max": 16
 }
 ],
-"text": "Take every Weld Burn out of your deck for this fight. Gain 4 Block for each.",
+"text": "Take every Weld Burn out of your deck for this fight. Gain 4 Block for each, up to 16.",
 "cls": "bulwark",
 "use": [
 1,
@@ -42609,7 +42610,7 @@
 "cat": "physical",
 "art": "bw_knock_off_the_scale",
 "up": {
-"text": "Take every Weld Burn out of your deck for this fight. Gain 6 Block for each.",
+"text": "Take every Weld Burn out of your deck for this fight. Gain 6 Block for each, up to 24.",
 "fx": [
 {
 "t": "purge",
@@ -42619,7 +42620,8 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 6
+"k": 6,
+"max": 24
 }
 ]
 },
@@ -43810,10 +43812,11 @@
 "t": "dmg",
 "n": 0,
 "per": "consumed",
-"k": 4
+"k": 4,
+"max": 16
 }
 ],
-"text": "Take every Blood Debt out of your deck for this fight. Deal 4 to the target for each.",
+"text": "Take every Blood Debt out of your deck for this fight. Deal 4 to the target for each, up to 16.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -43830,7 +43833,7 @@
 "sub": "pactbound",
 "art": "settle_up",
 "up": {
-"text": "Take every Blood Debt out of your deck for this fight. Deal 6 to the target for each.",
+"text": "Take every Blood Debt out of your deck for this fight. Deal 6 to the target for each, up to 24.",
 "fx": [
 {
 "t": "purge",
@@ -43840,7 +43843,8 @@
 "t": "dmg",
 "n": 0,
 "per": "consumed",
-"k": 6
+"k": 6,
+"max": 24
 }
 ]
 },
@@ -44653,7 +44657,7 @@
 "rarity": "A",
 "target": "none",
 "fx": [],
-"text": "Unplayable. When drawn: gain 2 Toxin, then draw a replacement. Gone when the fight ends.",
+"text": "Unplayable. When drawn: lose 2 HP and gain 2 Toxin, then draw a replacement. Gone when the fight ends.",
 "cls": "shared",
 "use": [
 1,
@@ -44670,6 +44674,10 @@
 "flavour": "It was meant for them. Most of it was.",
 "note": "Own art: a cracked flask in the Alchemist's gloved hand, green fume curling out of the crack and up his own sleeve.",
 "on_draw": [
+{
+"t": "lose_hp",
+"n": 2
+},
 {
 "t": "apply",
 "n": 2,
@@ -44886,7 +44894,8 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 4
+"k": 4,
+"max": 16
 },
 {
 "t": "status",
@@ -44895,7 +44904,7 @@
 "s": "momentum"
 }
 ],
-"text": "Take every Overreach out of your deck for this fight. Gain 4 Block for each. Gain 1 Momentum.",
+"text": "Take every Overreach out of your deck for this fight. Gain 4 Block for each, up to 16. Gain 1 Momentum.",
 "cls": "duelist",
 "use": [
 1,
@@ -44906,7 +44915,7 @@
 "cat": "physical",
 "art": "du_find_your_feet",
 "up": {
-"text": "Take every Overreach out of your deck for this fight. Gain 6 Block for each. Gain 1 Momentum.",
+"text": "Take every Overreach out of your deck for this fight. Gain 6 Block for each, up to 24. Gain 1 Momentum.",
 "fx": [
 {
 "t": "purge",
@@ -44916,7 +44925,8 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 6
+"k": 6,
+"max": 24
 },
 {
 "t": "status",
@@ -44938,7 +44948,7 @@
 "fx": [
 {
 "t": "heal",
-"n": 8
+"n": 7
 },
 {
 "t": "add",
@@ -44948,7 +44958,7 @@
 "to": "self"
 }
 ],
-"text": "A hero heals 8. Shuffle a Bad Batch into your draw pile.",
+"text": "A hero heals 7. Shuffle a Bad Batch into your draw pile.",
 "cls": "alchemist",
 "use": [
 1,
@@ -44959,11 +44969,11 @@
 "cat": "physical",
 "art": "al_untested_dose",
 "up": {
-"text": "A hero heals 11. Shuffle a Bad Batch into your draw pile.",
+"text": "A hero heals 10. Shuffle a Bad Batch into your draw pile.",
 "fx": [
 {
 "t": "heal",
-"n": 11
+"n": 10
 },
 {
 "t": "add",
@@ -44986,13 +44996,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 5,
+"n": 4,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 3,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 },
@@ -45004,7 +45014,7 @@
 "to": "self"
 }
 ],
-"text": "Apply 5 Toxin and 3 Fire. Shuffle a Bad Batch into your draw pile.",
+"text": "Apply 4 Toxin and 2 Fire. Shuffle a Bad Batch into your draw pile.",
 "cls": "alchemist",
 "use": [
 2,
@@ -45021,17 +45031,17 @@
 "attr": "stable",
 "art": "al_rough_cut",
 "up": {
-"text": "Apply 6 Toxin and 4 Fire. Shuffle a Bad Batch into your draw pile.",
+"text": "Apply 5 Toxin and 3 Fire. Shuffle a Bad Batch into your draw pile.",
 "fx": [
 {
 "t": "apply",
-"n": 6,
+"n": 5,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 4,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 },
@@ -45064,10 +45074,11 @@
 "per": "consumed",
 "k": 3,
 "e": "toxin",
-"attr": "stable"
+"attr": "stable",
+"max": 12
 }
 ],
-"text": "Take every Bad Batch out of your deck for this fight. Apply 3 Toxin to the target for each.",
+"text": "Take every Bad Batch out of your deck for this fight. Apply 3 Toxin to the target for each, up to 12.",
 "cls": "alchemist",
 "use": [
 2,
@@ -45084,7 +45095,7 @@
 "attr": "stable",
 "art": "al_pour_it_out",
 "up": {
-"text": "Take every Bad Batch out of your deck for this fight. Apply 5 Toxin to the target for each.",
+"text": "Take every Bad Batch out of your deck for this fight. Apply 5 Toxin to the target for each, up to 20.",
 "fx": [
 {
 "t": "purge",
@@ -45096,7 +45107,8 @@
 "per": "consumed",
 "k": 5,
 "e": "toxin",
-"attr": "stable"
+"attr": "stable",
+"max": 20
 }
 ]
 },
@@ -45242,10 +45254,11 @@
 "n": 0,
 "per": "consumed",
 "k": 2,
-"attr": "volatile"
+"attr": "volatile",
+"max": 8
 }
 ],
-"text": "Take every Blotted Page out of your deck for this fight. Apply 2 Volatile of your attuned course to the target for each.",
+"text": "Take every Blotted Page out of your deck for this fight. Apply 2 Volatile of your attuned course to the target for each, up to 8.",
 "cls": "elementalist",
 "use": [
 2,
@@ -45261,7 +45274,7 @@
 "cat": "attuned",
 "art": "el_clean_copy",
 "up": {
-"text": "Take every Blotted Page out of your deck for this fight. Apply 3 Volatile of your attuned course to the target for each.",
+"text": "Take every Blotted Page out of your deck for this fight. Apply 3 Volatile of your attuned course to the target for each, up to 12.",
 "fx": [
 {
 "t": "purge",
@@ -45272,7 +45285,8 @@
 "n": 0,
 "per": "consumed",
 "k": 3,
-"attr": "volatile"
+"attr": "volatile",
+"max": 12
 }
 ]
 },
@@ -45288,7 +45302,7 @@
 "fx": [
 {
 "t": "energy",
-"n": 2
+"n": 3
 },
 {
 "t": "add",
@@ -45298,7 +45312,7 @@
 "to": "self"
 }
 ],
-"text": "Next round, +2 vigour. Shuffle a Lost Hour into your draw pile.",
+"text": "Next round, +3 vigour. Shuffle a Lost Hour into your draw pile.",
 "cls": "oracle",
 "use": [
 2,
@@ -45308,11 +45322,11 @@
 "cat": "void",
 "art": "or_candle_both_ends",
 "up": {
-"text": "Next round, +2 vigour. Gain 1 Omen. Shuffle a Lost Hour into your draw pile.",
+"text": "Next round, +3 vigour. Gain 1 Omen. Shuffle a Lost Hour into your draw pile.",
 "fx": [
 {
 "t": "energy",
-"n": 2
+"n": 3
 },
 {
 "t": "omen",
@@ -45342,7 +45356,7 @@
 },
 {
 "t": "dmg",
-"n": 5
+"n": 8
 },
 {
 "t": "add",
@@ -45352,7 +45366,7 @@
 "to": "self"
 }
 ],
-"text": "Delay the target. Deal 5. Shuffle a Lost Hour into your draw pile.",
+"text": "Delay the target. Deal 8. Shuffle a Lost Hour into your draw pile.",
 "cls": "oracle",
 "use": [
 2,
@@ -45368,14 +45382,14 @@
 "cat": "void",
 "art": "or_hasty_reckoning",
 "up": {
-"text": "Delay the target. Deal 8. Shuffle a Lost Hour into your draw pile.",
+"text": "Delay the target. Deal 11. Shuffle a Lost Hour into your draw pile.",
 "fx": [
 {
 "t": "delay"
 },
 {
 "t": "dmg",
-"n": 8
+"n": 11
 },
 {
 "t": "add",
@@ -45404,16 +45418,18 @@
 "t": "omen",
 "n": 0,
 "per": "consumed",
-"k": 1
+"k": 1,
+"max": 4
 },
 {
 "t": "ward",
 "n": 0,
 "per": "consumed",
-"k": 2
+"k": 2,
+"max": 8
 }
 ],
-"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 2 Ward for each.",
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 2 Ward for each, up to 4 Omen and 8 Ward.",
 "cls": "oracle",
 "use": [
 2,
@@ -45423,7 +45439,7 @@
 "cat": "void",
 "art": "or_make_up_the_hours",
 "up": {
-"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 3 Ward for each.",
+"text": "Take every Lost Hour out of your deck for this fight. Gain 1 Omen and 3 Ward for each, up to 4 Omen and 12 Ward.",
 "fx": [
 {
 "t": "purge",
@@ -45433,13 +45449,15 @@
 "t": "omen",
 "n": 0,
 "per": "consumed",
-"k": 1
+"k": 1,
+"max": 4
 },
 {
 "t": "ward",
 "n": 0,
 "per": "consumed",
-"k": 3
+"k": 3,
+"max": 12
 }
 ]
 },
@@ -45580,10 +45598,11 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 5
+"k": 5,
+"max": 20
 }
 ],
-"text": "Take every Cracked Seal out of your deck for this fight. Gain 5 Block for each.",
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 5 Block for each, up to 20.",
 "cls": "vessel",
 "use": [
 1,
@@ -45594,7 +45613,7 @@
 "cat": "physical",
 "art": "ve_mend_the_seals",
 "up": {
-"text": "Take every Cracked Seal out of your deck for this fight. Gain 7 Block for each.",
+"text": "Take every Cracked Seal out of your deck for this fight. Gain 7 Block for each, up to 28.",
 "fx": [
 {
 "t": "purge",
@@ -45604,7 +45623,8 @@
 "t": "block",
 "n": 0,
 "per": "consumed",
-"k": 7
+"k": 7,
+"max": 28
 }
 ]
 },
