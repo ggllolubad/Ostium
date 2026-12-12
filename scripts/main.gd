@@ -2845,6 +2845,7 @@ func _card_play_fx(a: Dictionary) -> void:
 	cv.modulate.a = 0.0
 	cv.z_index = 40   # over the status chips above the heads (z 11), so the played card can be read (Cole, 2026-12-09)
 	fx_layer.add_child(cv)
+	_offer_fx(a, cv, k)
 	var tw := cv.create_tween().set_parallel(true)
 	tw.tween_property(cv, "scale", Vector2(k, k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(cv, "modulate:a", 1.0, 0.1)
@@ -2866,6 +2867,33 @@ func _card_play_fx(a: Dictionary) -> void:
 		out.parallel().tween_property(cv, "modulate:a", 0.0, 0.3)
 		out.tween_callback(cv.queue_free)
 	await get_tree().create_timer(0.14 * hold).timeout
+
+## Offer (exhaust update): the cards given up for an Offer card burn as it rises. They come up behind it fanned out,
+## already singed at the edges, and burn away before it is read, so the price is paid first, as the rules have it.
+## An ordinary Exhaust card burns after it has been read; these never are.
+func _offer_fx(a: Dictionary, over: UiCard, k: float) -> void:
+	var given: Array = a.get("offer", [])
+	if given.is_empty():
+		return
+	var n := given.size()
+	for i in n:
+		var g := UiCard.new()
+		g.setup(self, a.hero, -1, String(given[i]))
+		g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		g.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H / 2.0)
+		var side := (float(i) - (n - 1) / 2.0) * 1.6 if n > 1 else -1.0
+		g.position = over.position + Vector2(side * UiCard.W * k * 0.95, 26.0)   # clear of the Offer card, so they can be read
+		g.rotation_degrees = side * 12.0
+		g.scale = Vector2(k, k) * 0.92
+		g.modulate = Color(1, 1, 1, 0.0)
+		g.z_index = over.z_index - 1
+		fx_layer.add_child(g)
+		g.singe()
+		var t := g.create_tween()
+		t.tween_property(g, "modulate:a", 1.0, 0.08)
+		t.parallel().tween_property(g, "position:y", g.position.y - 18.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		t.tween_interval(0.06 + 0.05 * i)
+		t.tween_callback(func(): g.burn_away(0.55))
 
 func _mark_slot(n: Node) -> void:
 	if is_instance_valid(n) and n is Panel:

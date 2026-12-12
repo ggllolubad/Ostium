@@ -357,6 +357,11 @@ func _init() -> void:
 	elm.draw = ["blotted_page", FILL]
 	elm.hand = ["blotted_page"]
 	var el2: String = Data.ELEMENTS[int(elm.get("attuned", 0))]
+	elm.hand.append("el_clean_copy")
+	var pv_cc := Combat.simulate(s, [{"hero": elm.id, "card": "el_clean_copy", "source": "hand", "hand_index": 1, "target": s.enemies[1].id, "x": 0, "cost": 0}], false)
+	var pe: Dictionary = Combat.find(pv_cc.state, elm.id)
+	ok(pe.hand.size() == 2 and int(Combat.q(pv_cc.state, pe, pe, "exhausted", {})) == elm.exhaust.size() + 2, "the preview keeps the hand as it is and still counts both Blotted Pages as exhausted")
+	elm.hand.pop_back()
 	var b2: int = int(s.enemies[1].elements[el2])
 	run(s, acts(s, [[2, "el_clean_copy", s.enemies[1]]]))
 	ok(int(s.enemies[1].elements[el2]) - b2 >= 4 and not elm.draw.has("blotted_page") and not elm.hand.has("blotted_page"), "Clean Copy takes both out, from hand and draw pile, for 4 Volatile")

@@ -1785,8 +1785,17 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				var arr: Array = actor[pile]
 				for j in range(arr.size() - 1, -1, -1):
 					if String(arr[j]) == String(fx.card):
-						arr.remove_at(j)
-						actor.exhaust.append(String(fx.card))
+						if pile == "hand" and s.get("preview", false):
+							# a preview keeps the hand as it is, so the queued cards' hand indices still match; the pile
+							# counts follow through planned_out instead
+							var po: Dictionary = s.get("planned_out", {}).get(actor.id, {})
+							if not s.get("planned_out", {}).has(actor.id):
+								s.planned_out[actor.id] = po
+							po["hand"] = int(po.get("hand", 0)) - 1
+							po["exhaust"] = int(po.get("exhaust", 0)) + 1
+						else:
+							arr.remove_at(j)
+							actor.exhaust.append(String(fx.card))
 						out += 1
 						_affliction_out(s)
 			ctx["consumed"] = int(ctx.get("consumed", 0)) + out
