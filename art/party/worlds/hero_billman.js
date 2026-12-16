@@ -497,11 +497,14 @@ function billman(path = 'base') {
     // stretch, his right side faces us), over the top of the right shoulder beside the neck, then down across the chest
     // to the left hip, where it passes round to the back out of sight. Lifted off the surface by the jack's thickness.
     const path = [[-160, 0.62, 0.62], [-148, 0.48, 0.48], [-138, 0.38, 0.38], [-128, 0.3, 0.3], [-118, 0.12, 0.12], [-102, -0.02, 0.06], [-80, -0.09, 0.06], [-58, -0.06, 0.06], [-42, 0.04, 0.06]];
-    for (let i = 1; i <= 14; i++) { const t = i / 14; path.push([-42 + 106 * t, 0.04 + 0.92 * t, 0.04 + 0.92 * t]); }
+    for (let i = 1; i <= 14; i++) { const t = i / 14; path.push([-42 + 106 * t, 0.04 + 0.92 * t, 0.04 + 0.92 * t, t]); }
     const visPath = path.filter(([th]) => seen(th));   // where the rope passes behind the body it is not drawn
-    const ropeAt = (k, o) => visPath.map(([th, v, vW]) => onBody(jackP, th, v + o * 0.03, vW, 1.08 + k * 0.004));
+    // the turns are gathered together where they cross the shoulder and the hip, and fall apart across the chest under
+    // their own weight: one turn rides high, two hang lower and lie partly over each other (not stacked like a ridge)
+    const SAG = [[-0.05, -4], [0.07, 3], [0.11, -2]];
+    const ropeAt = (k, o) => visPath.map(([th, v, vW, t = 0]) => { const w = Math.sin(Math.PI * Math.min(1, t * 1.15)); return onBody(jackP, th + SAG[k][1] * w, v + SAG[k][0] * w + o * 0.012, vW, 1.08 + k * 0.004); });
     for (let k = 2; k >= 0; k--) {
-      const pts = ropeAt(k, k - 1);
+      const pts = ropeAt(k, 0);
       f.line(pts, 9.5, '#2a1d12'); f.line(pts, 6.8, k === 1 ? '#c2a674' : '#b0945f');
       for (let i = 0; i < pts.length - 1; i++) for (const tt of [0.25, 0.75]) { const q = lerp(pts[i], pts[i + 1], tt), dd3 = E.norm(sub(pts[i + 1], pts[i])), nn = [-dd3[1], dd3[0]]; f.line([add(q, mul(nn, -2.6)), add(add(q, mul(nn, 2.6)), mul(dd3, 3))], 1, '#6a5434', { op: 0.8 }); }
     }
