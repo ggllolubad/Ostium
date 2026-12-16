@@ -1486,9 +1486,7 @@
  },
  "cast.lightning": {
   "sources": [
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
-   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")"
   ],
   "synth": []
  },
@@ -1532,10 +1530,9 @@
  },
  "conj.fire+lightning": {
   "sources": [
-   "2015/Mechanical Wave - Sci-Fi-Invaders/Heavy Magical Explosion_SI 03.wav",
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
-   "2015/Soundopolis - Sci-Fi Electric/StreetLight_Buzz_Fienup_002.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
+   "asset:hit/fire/fire_04.wav",
+   "asset:cast/fire/fire_01.wav"
   ],
   "synth": []
  },
@@ -1606,10 +1603,8 @@
  },
  "conj.lightning+toxin": {
   "sources": [
-   "2015/RDGSFX002 - Creatures/Hisses Dry 11.M.wav",
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
-   "2015/Soundopolis - Sci-Fi Electric/Texture_Alien_Bugs_Fienup_003.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav"
+   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
+   "asset:hit/toxin/toxin_03.wav"
   ],
   "synth": []
  },
@@ -1624,10 +1619,9 @@
  },
  "conj.lightning+water": {
   "sources": [
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
-   "2015/Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016.wav",
-   "2015/Soundopolis - Water 01/Splash_Dive_Fienup_002.wav",
-   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
+   "asset:hit/water/water_01.wav",
+   "asset:cast/water/water_01.wav"
   ],
   "synth": []
  },
@@ -1880,10 +1874,7 @@
  },
  "hit.lightning": {
   "sources": [
-   "2015/Soundopolis - Natures Fury_Thunder/Thunder_Crack_Fienup_016.wav",
-   "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
-   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")"
   ],
   "synth": []
  },

@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 42,
  "lufs": -14,
- "note": "Electrocute: current running through water from body to body: a sustained crackle with arcs jumping one after another.",
+ "note": "Electrocute, redo 2026-12-16: a strike and the water splash and bubbles, then one even sizzle of the video's static through the water, fading. tools/audio/lightning_redo/build_v5.py (round 5, take 3).",
  "layers": [
   {
    "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
@@ -188,5 +188,5 @@
  "kept": [
   "lightning_water_01"
  ],
- "by": "sfx2015"
+ "by": "lightning_redo"
 }

@@ -3,8 +3,8 @@
  "bus": "sfx",
  "variants": 4,
  "seed": 7,
- "note": "Lightning landing with a real close thunder crack in place of the distant storm clap, and a live current crackling after.",
- "lufs": -19,
+ "note": "Redo 2026-12-16: a strike from the reference video, cut to land and fall away in half a second like the other hits. tools/audio/lightning_redo/build_v3.py (round 3, take 2).",
+ "lufs": -16,
  "layers": [
   {
    "src": "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav",
@@ -162,5 +162,5 @@
  "kept": [
   "lightning_04"
  ],
- "by": "sfx2015"
+ "by": "lightning_redo"
 }

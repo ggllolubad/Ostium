@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 52,
  "lufs": -19,
- "note": "Redo (you: more of a crackle, like electricity): live electrical crackle swelling up, sputtering zaps on top, released with an arc.",
+ "note": "Redo 2026-12-16 (Cole: the old static was shrill and tiring): a charge-up from the reference video swelling to its crest just before the hit, with a bed of the video's static and sparks spitting off it. Made by tools/audio/lightning_redo/build_v4.py (round 4, take 4).",
  "layers": [
   {
    "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_Texture_Fienup_004.wav",
@@ -156,5 +156,5 @@
  "kept": [
   "lightning_02"
  ],
- "by": "sfx2015"
+ "by": "lightning_redo"
 }

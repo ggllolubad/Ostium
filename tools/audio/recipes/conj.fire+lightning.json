@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 32,
  "lufs": -14,
- "note": "Plasma: ionised energy bursting: a heavy magical blast with a humming, searing current hanging in the air after.",
+ "note": "Plasma, redo 2026-12-16: a heavy strike from the reference video over the fire hit and fire roar. tools/audio/lightning_redo/build_v3.py (round 3, take 1).",
  "layers": [
   {
    "src": "2015/Mechanical Wave - Sci-Fi-Invaders/Heavy Magical Explosion_SI 03.wav",
@@ -142,5 +142,5 @@
  "kept": [
   "fire_lightning_03"
  ],
- "by": "sfx2015"
+ "by": "lightning_redo"
 }

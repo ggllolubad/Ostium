@@ -4,7 +4,7 @@
  "variants": 4,
  "seed": 40,
  "lufs": -14,
- "note": "Neurotoxin: nerves misfiring: stuttering zaps, something skittering under the skin, a dry hiss.",
+ "note": "Neurotoxin, redo 2026-12-16: a deep boom from the reference video and the toxin splat, with one even sizzle over the boom. tools/audio/lightning_redo/build_v5.py (round 5, take 3).",
  "layers": [
   {
    "src": "2015/Soundopolis - Sci-Fi Electric/Electrical_Current_MouthNoises_Fienup_001.wav",
@@ -206,5 +206,5 @@
  "kept": [
   "lightning_toxin_04"
  ],
- "by": "sfx2015"
+ "by": "lightning_redo"
 }
