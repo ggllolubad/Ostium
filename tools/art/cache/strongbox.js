@@ -327,18 +327,34 @@ function insideOpen(f) {
     for (const x of [-120, 110]) { const cord = [add(bc, [x - 6, -PR - 6]), add(bc, [x - 14, -PR * 0.3]), add(bc, [x - 12, PR * 0.4]), add(bc, [x - 2, PR - 4])]; SO.tube(f, p => p, cord, 9, SO.mat('#8a6a3a', 'matte', { lit: '#c8a46a' })); }
     for (let k = 0; k < 5; k++) ln(f, [add(bc, [-200 + k * 90, -PR + 10]), add(bc, [-190 + k * 90 + 14, PR - 14])], SO.w(1.6), '#1a1810', 0.35, false);
     for (let i = 0; i < 18; i++) { const p = add(bc, [-PL + 30 + f.r() * (2 * PL - 60), PR - 18 + f.r() * 10]), a = -0.3 + f.r() * 0.6, l = 16 + f.r() * 20; ln(f, [p, add(p, [Math.cos(a) * l, -Math.abs(Math.sin(a)) * l * 0.6 - 6])], SO.w(2), f.r() < 0.5 ? '#a88e52' : '#6a5630', 0.9); }
-    // coins: spilled from the sack onto the straw behind and beside it (drawn before the sack: they lie further back). Each lies
-    // flat on whatever is under it (the bed, or another coin in a short stack), with a shadow pressed into the straw
-    const coin = (p, rx, tilt = 0) => { f.raw(`<g transform="rotate(${f1(tilt)} ${f1(p[0])} ${f1(p[1])})"><ellipse cx="${f1(p[0] + 4)}" cy="${f1(p[1] + 5)}" rx="${f1(rx + 3)}" ry="${f1(rx * 0.42 + 3)}" fill="#0a0604" opacity="0.6"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 3)}" rx="${f1(rx + 2.5)}" ry="${f1(rx * 0.42 + 2.5)}" fill="${INK}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 2)}" rx="${f1(rx)}" ry="${f1(rx * 0.42)}" fill="#4a3e26"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(rx * 0.42)}" fill="#7a6a4a" stroke="${INK}" stroke-width="2"/><ellipse cx="${f1(p[0] - 3)}" cy="${f1(p[1] - 2)}" rx="${f1(rx * 0.55)}" ry="${f1(rx * 0.2)}" fill="#b0a078"/></g>`); };
-    // (on the bed behind and to the right of the sack, where the straw shows above the front wall)
-    const spill = [[150, -48, 16, 0], [196, -62, 16, -6], [236, -50, 15, 4], [178, -86, 15, 2], [262, -80, 15, 0], [128, -70, 14, -3], [300, -60, 14, 3]];
-    for (const [dx, dy, rx, t] of spill) coin(add(G(0.74, 0.42), [dx, dy]), rx, t);
-    coin(add(G(0.74, 0.42), [222, -40]), 16, 0); coin(add(G(0.74, 0.42), [223, -47]), 16, 3); coin(add(G(0.74, 0.42), [221, -54]), 16, -2);   // a short stack
-    const sc = G(0.74, 0.42);
-    shadowOn(add(sc, [24, 40]), 150, 28);
-    const sack = [add(sc, [-120, 46]), add(sc, [-110, -40]), add(sc, [-40, -86]), add(sc, [10, -120]), add(sc, [40, -90]), add(sc, [110, -40]), add(sc, [120, 46])];
-    SO.face(f, sack, SO.mat('#6a5232', 'matte', { lit: '#a8885a' }), { lum: 0.66, smooth: true, ink: SO.INKH });
-    SO.tube(f, p => p, [add(sc, [-30, -96]), add(sc, [0, -84]), add(sc, [34, -94])], 8, SO.mat('#4a3a22', 'matte'));
+    // a heap of gold coins filling the right of the box: banked up against the right wall, sloping down to the straw by
+    // the parcel. It lies INSIDE the box: drawn within the inside's clip, so the front wall hides its foot and the right
+    // wall cuts it off, and only its top shows over the rim. Built from coins, back to front (each nearer coin over the
+    // ones behind it), lit from the upper left like the rest; nothing drawn as a flat yellow shape.
+    { const x0 = G(0.44, 0.6)[0], x1 = BT(1, 0.6)[0] + 60, yb = G(0.5, 0.6)[1] + 10, HT = 86, R0 = rng(91);
+      const crest = []; for (let i = 0; i <= 28; i++) { const t = i / 28, tt = t < 0.62 ? t / 0.62 : 1 - (t - 0.62) / 0.38 * 0.55, h = HT * Math.pow(Math.sin(tt * Math.PI / 2), 0.75) + (R0() - 0.5) * 7; crest.push([x0 + (x1 - x0) * t, yb - Math.max(0, h)]); }
+      const heap = [...crest, [x1, 1000], [x0, 1000]];
+      const yAt = x => { for (let i = 0; i < crest.length - 1; i++) if (x >= crest[i][0] && x <= crest[i + 1][0]) { const k = (x - crest[i][0]) / (crest[i + 1][0] - crest[i][0]); return crest[i][1] + (crest[i + 1][1] - crest[i][1]) * k; } return yb; };
+      // the heap's body: deep gold in its hollows, its shadow on the straw at its foot
+      f.raw(`<ellipse cx="${f1(x0 + 40)}" cy="${f1(yb + 4)}" rx="70" ry="16" fill="#0a0604" opacity="0.55"/>`);
+      fillP(f, heap, '#5a3c0e', 1, SO.w(SO.INKM), true);
+      const coins = [];
+      for (let y = yb - HT - 10; y < 960; y += 9) for (let x = x0 + 6; x < x1; x += 20) {
+        const cx = x + (R0() - 0.5) * 16 + ((Math.round(y / 9) % 2) ? 10 : 0), cy = y + (R0() - 0.5) * 6, top = yAt(cx);
+        if (cy < top + 4) continue;   // only on the heap: its own top edge carries the highest coins
+        coins.push([cx, cy, 11 + R0() * 5, R0() < 0.16 ? (R0() - 0.5) * 110 : (R0() - 0.5) * 14]);
+      }
+      for (let i = 0; i < 14; i++) { const cx = x0 + 30 + R0() * (x1 - x0 - 60); coins.push([cx, yAt(cx) + 2, 12 + R0() * 3, (R0() - 0.5) * 70]); }   // a few on edge along the crest
+      coins.sort((a, b) => a[1] - b[1]);
+      const GOLD = ['#8a6418', '#a8801e', '#c49a2a'], LIT = '#f0d070', DEEP = '#4a300a';
+      for (const [cx, cy, rx, tilt] of coins) {
+        const across = (cx - x0) / (x1 - x0), depth = Math.min(1, (cy - (yb - HT)) / 140), lum = Math.max(0, Math.min(2, Math.round((1 - across * 0.7) * 2 - depth * 0.8 + (R0() - 0.5) * 0.8)));
+        const ry = rx * 0.42, base = GOLD[lum];
+        f.raw(`<g transform="rotate(${f1(tilt)} ${f1(cx)} ${f1(cy)})"><ellipse cx="${f1(cx + 2)}" cy="${f1(cy + 3)}" rx="${f1(rx + 2)}" ry="${f1(ry + 2.4)}" fill="${INK}"/><ellipse cx="${f1(cx)}" cy="${f1(cy + 2)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${DEEP}"/><ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${base}"/><ellipse cx="${f1(cx - rx * 0.2)}" cy="${f1(cy - ry * 0.25)}" rx="${f1(rx * 0.55)}" ry="${f1(ry * 0.45)}" fill="${lum === 2 ? LIT : mix(base, LIT, 0.4)}" opacity="0.9"/><ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx * 0.72)}" ry="${f1(ry * 0.68)}" fill="none" stroke="${DEEP}" stroke-width="1.4" opacity="0.6"/></g>`);
+      }
+      // the brightest coins near the top catch the lantern: a few hard glints
+      for (let i = 0; i < 9; i++) { const cx = x0 + 40 + R0() * (x1 - x0) * 0.6, cy = yAt(cx) + 6 + R0() * 22; f.raw(`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(5 + R0() * 4)}" ry="2.2" fill="#fff4c8" opacity="0.9"/>`); }
+    }
     // the shadow the front wall throws into the box, and the light falling in from the upper left on the far wall
     fillP(f, [BT(0, WALL), BT(1, WALL), BT(1, 0.42), BT(0, 0.3)], '#000', 0.55);
     f.raw(`<path d="${pd(inner)}" fill="${D.hatch}" opacity="0.3"/>`);
