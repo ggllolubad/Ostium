@@ -617,11 +617,48 @@ function pursuivant(path = 'base') {
   f.part(TF([[nutL + 6, -10], [nutL + 26, -14], [nutL + 28, -10], [nutL + 26, -7]]), { fill: '#b7a98a', shade: 0.35, inkW: 0.8, cast: false });   // its vanes
   // the long trigger lever under the stock, from the nut back under the right hand
   f.line(TF([[nutL - 6, 6.5 * TK + 1], [nutL - 60, 8.5 * TK + 1], [nutL - 110, 11 * TK]]), 4.2, '#2a2c2f'); f.line(TF([[nutL - 8, 6.5 * TK + 0.5], [nutL - 60, 8.5 * TK + 0.5], [nutL - 106, 11 * TK - 0.5]]), 1.1, P.steelL, { op: 0.55 });
-  // a tarnished gold inlay down the stock (church work), and his beads wound three times round the fore-end
-  f.line(TF([[18, 4], [TL * 0.5, 2]]), 1.4, P.gold, { op: 0.7 }); f.line(TF([[30, 4.5], [TL * 0.35, 3.5]]), 2, P.tarnish, { op: 0.4 });
-  for (let k = 0; k < 3; k++) for (let i = 0; i < 5; i++) { const x = nutL + 30 + k * 10 + i * 2, y = -8 + i * (8 + 7 * TK) / 5; f.part(TF(ell([x, y], 3, 3, 0, 8)), { fill: i % 2 ? '#bfae88' : '#d8cba8', shade: 0.4, inkW: 0.8, cast: false }); }
-  { const bh = TF([[nutL + 48, 7 * TK]])[0]; f.line([bh, add(bh, [-1, 8]), add(bh, [1, 15])], 1.6, '#cbbd98'); for (let i = 0; i < 2; i++) f.part(ell(add(bh, [0, 5 + i * 6]), 2.6, 2.6, 0, 6), { fill: '#d8cba8', shade: 0.4, inkW: 0.7, cast: false });
-    const tg = add(bh, [1, 16]); f.part([add(tg, [-4, 0]), add(tg, [-4, 7]), add(tg, [0, 11]), add(tg, [4, 7]), add(tg, [4, 0])], { fill: P.gold, shade: 0.4, inkW: 0.9 }); }   // a small worn medal on its cord
+  // THE STOCK'S FURNITURE differs by path (Cole, 2026-12-16: the crossbow itself changes with the path too)
+  const beads = (n, hang) => {   // his beads wound round the fore-end, and (hang) a loop of them falling below it
+    for (let k = 0; k < n; k++) for (let i = 0; i < 5; i++) { const x = nutL + 30 + k * 10 + i * 2, y = -8 + i * (8 + 7 * TK) / 5; f.part(TF(ell([x, y], 3, 3, 0, 8)), { fill: i % 2 ? '#bfae88' : '#d8cba8', shade: 0.4, inkW: 0.8, cast: false }); }
+    const bh = TF([[nutL + 48, 7 * TK]])[0], L2 = hang || 2, end = add(bh, [2, 5 + L2 * 6]);
+    for (let i = 0; i < L2; i++) f.part(ell(add(bh, [Math.sin(i * 0.5) * 2, 5 + i * 6]), 2.6, 2.6, 0, 6), { fill: '#d8cba8', shade: 0.4, inkW: 0.7, cast: false });
+    return end;
+  };
+  if (BASE) {
+    // church work: a tarnished gold inlay down the stock; his beads wound three times, a small worn medal hanging
+    f.line(TF([[18, 4], [TL * 0.5, 2]]), 1.4, P.gold, { op: 0.7 }); f.line(TF([[30, 4.5], [TL * 0.35, 3.5]]), 2, P.tarnish, { op: 0.4 });
+    const tg = beads(3, 2); f.part([add(tg, [-4, 0]), add(tg, [-4, 7]), add(tg, [0, 11]), add(tg, [4, 7]), add(tg, [4, 0])], { fill: P.gold, shade: 0.4, inkW: 0.9 });
+  } else if (ARB) {
+    // a soldier's bow: no church work. Iron bands strap the stock, a steel trunnion pin takes the cranequin's cord loop,
+    // and a row of kill tallies is cut in the butt
+    for (const x of [TL * 0.12, TL * 0.42, TL * 0.82]) { const yb = x < TL * 0.3 ? 15 * TK : x < TL * 0.6 ? 9 * TK : 6 * TK; f.part(TF([[x - 4, -10], [x + 4, -10], [x + 4, yb], [x - 4, yb]]), { fill: '#4c5055', shade: 0.45, inkW: 1.1, sharp: true, noHatch: true }); f.rivet(TF([[x, -3]])[0], 1.8, '#a3a9ae'); f.rivet(TF([[x, yb * 0.6]])[0], 1.8, '#a3a9ae'); }
+    for (const x of [TL * 0.22, TL * 0.62]) { f.part(TF(ell([x, 2], 5, 5, 0, 8)), { fill: '#62666b', shade: 0.4, inkW: 1.1, noHatch: true }); f.rivet(TF([[x, 2]])[0], 1.6, '#c8ccd0'); }   // the trunnion pins (plain studs, no hole)
+    for (let i = 0; i < 7; i++) f.line(TF([[8 + i * 4, -8], [9 + i * 4, -3]]), 1.2, '#1a120c', { op: 0.9 });
+  } else if (INQ) {
+    // the religious bow: gold inlay, a long rosary wound and falling in a loop, its pendant a pewter abbey-door
+    // reliquary; a prayer strip wound round the butt end, sealed in wax
+    f.line(TF([[18, 4], [TL * 0.7, 2]]), 1.8, P.gold, { op: 0.8 }); f.line(TF([[30, 4.5], [TL * 0.55, 3.5]]), 2.4, P.tarnish, { op: 0.45 });
+    for (let k = 0; k < 4; k++) f.flat(TF([[TL * 0.2 + k * 26, 3], [TL * 0.2 + k * 26 + 6, -1], [TL * 0.2 + k * 26 + 12, 3], [TL * 0.2 + k * 26 + 6, 7]]), P.gold, { op: 0.8 });   // inlaid gold lozenges
+    const rc = beads(4, 7);
+    const pw = P.gold; P.gold = '#8e8b82'; doorBadge(q => add(rc, [q[0] * 0.95, q[1] * 0.95 + 15])); P.gold = pw;
+    f.flat([add(rc, [3, 3]), add(rc, [7, 10]), add(rc, [7, 22])], P.goldD, { op: 0.6 });
+    const ps0 = TF([[TL * 0.2, -9]])[0];
+    f.part(TF([[TL * 0.16, -11], [TL * 0.24, -11], [TL * 0.24, 13 * TK], [TL * 0.16, 13 * TK]]), { fill: '#d4c7a4', shade: 0.35, inkW: 1, tex: T('weave'), texOp: 0.25 });
+    for (let k = 0; k < 4; k++) f.line(TF([[TL * 0.17, -6 + k * 7], [TL * 0.23, -4 + k * 7]]), 0.8, '#5a4a3a', { op: 0.7 });   // lines of the prayer
+    f.part(ell(TF([[TL * 0.2, 12 * TK + 4]])[0], 5, 4.4, 0.2, 10), { fill: P.wax, shade: 0.4, inkW: 1 });
+  } else if (PYRE) {
+    // a fire-bow: the fore-end charred black from lit bolts, a bundle of spare pitch-soaked tow tied under it, and a
+    // fire steel (a C-shaped striker) hanging from the nut on a thong
+    f.flat(TF([[TL * 0.62, -8], [TL + 8, -7.5], [TL + 8, 6 * TK], [TL * 0.62, 7 * TK]]), '#0d0a09', { op: 0.45 });
+    for (let i = 0; i < 5; i++) f.line(TF([[TL * 0.66 + i * 14, -6], [TL * 0.66 + i * 14 + 6, 4]]), 1, '#6a4a2a', { op: 0.6 });
+    const tw0 = TF([[TL - 40, 7 * TK + 10]])[0];
+    f.part(ell(tw0, 18, 8, cA, 12), { fill: '#3a2c20', shade: 0.4, inkW: 1.1, tex: T('mottle'), texOp: 0.6 });
+    for (const dx of [-8, 6]) f.line([add(tw0, rot([dx, -9], cA)), add(tw0, rot([dx, 9], cA))], 1.6, '#8a8e92');
+    f.line([TF([[TL - 46, 6 * TK]])[0], add(tw0, rot([-6, -7], cA))], 1.6, P.leather);
+    const fs0 = TF([[nutL - 4, 7 * TK]])[0], fs1 = add(fs0, [2, 18]);
+    f.line([fs0, fs1], 1.6, P.leather);
+    f.line([add(fs1, [-8, 2]), add(fs1, [-10, 8]), add(fs1, [-6, 12]), add(fs1, [6, 12]), add(fs1, [10, 8]), add(fs1, [8, 2])], 4.6, INK); f.line([add(fs1, [-8, 2]), add(fs1, [-10, 8]), add(fs1, [-6, 12]), add(fs1, [6, 12]), add(fs1, [10, 8]), add(fs1, [8, 2])], 2.8, '#6a6e73');
+  }
   // the far (left) fist under the fore-end
   f.bone('hand_f');
   {
