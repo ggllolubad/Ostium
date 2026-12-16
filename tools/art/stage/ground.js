@@ -26,7 +26,7 @@ function ground() {
     f.raw(`<path d="${sm(pts)}" fill="${col}" filter="url(#far)"/>`);
   }
   // the ground running toward us: dark earth, a little lighter where it lies flat in the middle distance
-  f.defs.push(`<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26211c"/><stop offset="0.35" stop-color="#2e2822"/><stop offset="1" stop-color="#16120f"/></linearGradient>`);
+  f.defs.push(`<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#342d26"/><stop offset="0.35" stop-color="#463c32"/><stop offset="1" stop-color="#2e2620"/></linearGradient>`);
   f.raw(`<rect x="0" y="${HZ + 40}" width="${W}" height="${H - HZ - 40}" fill="url(#earth)"/>`);
   // its texture: a fine mottle of soil, ruts and shallow hollows lying along the ground (flattened by perspective)
   f.defs.push(`<filter id="soil" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.018" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0.06  0 0 0 0 0.045  0 0 0 0 0.03  0 0 0 2.2 -0.95"/></filter>`);

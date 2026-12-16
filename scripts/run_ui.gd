@@ -2686,7 +2686,7 @@ func _stage_backdrop(lamp_c: Vector2) -> void:
 	screen.add_child(shade)
 	var floor_g := Gradient.new()
 	floor_g.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
-	floor_g.set_color(1, Color(0.02, 0.015, 0.01, 0.8))
+	floor_g.set_color(1, Color(0.02, 0.015, 0.01, 0.35))   # light: the ground itself must stay seen, running on under the thing
 	var floor_t := GradientTexture2D.new()
 	floor_t.gradient = floor_g
 	floor_t.fill_from = Vector2(0, 0)

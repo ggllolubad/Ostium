@@ -323,20 +323,24 @@ function offerings(f, foot) {
 function layerBack() {
   const f = canvas(5);
   // the apron of flagstones the shrine stands on: courses in perspective, the edge broken into grit and stones
-  const G = (u, v) => [380 + u * 1700 + v * 160, 1380 + v * 300 - u * 40];
+  // (laid wider and deeper than it shows, then faded out from its middle in a flat ellipse, so it has no edge: the
+  // flags give way to the bare ground the screen lays under everything)
+  const G = (u, v) => [120 + u * 2200 + v * 200, 1330 + v * 470 - u * 50];
   const apron = [G(0, 0), G(1, 0), G(1, 1), G(0, 1)];
-  const id = 'ap' + f.o.seed; f.defs.push(`<radialGradient id="${id}" cx="0.5" cy="0.45" r="0.55"><stop offset="0.6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${id}m"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id})"/></mask>`);
+  const id = 'ap' + f.o.seed; f.defs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="1260" cy="1520" r="900" gradientTransform="translate(1260 1520) scale(1 0.32) translate(-1260 -1520)"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#fff"/><stop offset="0.85" stop-color="#444"/><stop offset="1" stop-color="#000"/></radialGradient><filter id="${id}f"><feGaussianBlur stdDeviation="30"/></filter><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${id})"/></mask>`);
   f.raw(`<g mask="url(#${id}m)">`);
   SO.face(f, apron, STONE_M, { lum: 0.55, noInk: true });
-  for (let i = 1; i < 6; i++) ln(f, [G(0, i / 6), G(1, i / 6)], SO.w(3.2), INK, 0.75);
-  for (let i = 0; i < 6; i++) { let u = (i % 2) * 0.05; while (u < 1) { u += 0.08 + f.r() * 0.07; ln(f, [G(u, i / 6), G(u + 0.01, (i + 1) / 6)], SO.w(3), INK, 0.7); } }
+  for (let i = 1; i < 9; i++) ln(f, [G(0, i / 9), G(1, i / 9)], SO.w(3.2), INK, 0.75);
+  for (let i = 0; i < 9; i++) { let u = (i % 2) * 0.03; while (u < 1) { u += 0.05 + f.r() * 0.05; ln(f, [G(u, i / 9), G(u + 0.006, (i + 1) / 9)], SO.w(3), INK, 0.7); } }
+  // flags cracked and sunk, some missing toward the edge (earth showing in their place)
+  for (let i = 0; i < 18; i++) { const u = f.r(), v = f.r(), edge = Math.abs(u - 0.5) * 2 + Math.abs(v - 0.5); if (edge < 0.8) continue;
+    const p = G(u, v); fillP(f, [add(p, [-40, -8]), add(p, [34, -10]), add(p, [44, 10]), add(p, [-30, 12])], '#2a241e', 0.9); }
   grime(f, [apron], 0.5);
   f.raw('</g>');
   // the pier's and the font's shadows, cast down and right from the upper-left key
   const sid = 'sh' + f.o.seed; f.defs.push(`<filter id="${sid}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>`);
   f.raw(`<path d="${sm([[PX0 - 20, PY1 + 10], [PX1 + 60, PY1 + 20], [PX1 + 340, PY1 + 120], [PX1 + 380, PY1 + 40], [PX1 + PDV[0], PY1 + PDV[1]]])}" fill="#000" opacity="0.6" filter="url(#${sid})"/>`);
   f.raw(`<ellipse cx="${f1(FC[0] + 90)}" cy="${f1(FC[1] + 380)}" rx="300" ry="70" fill="#000" opacity="0.6" filter="url(#${sid})"/>`);
-  grit(f, 420, 760, 1500, 40); grit(f, 1820, 2120, 1440, 34);
   return f;
 }
 const reflectAt = () => [FC[0] + 120, 0];
