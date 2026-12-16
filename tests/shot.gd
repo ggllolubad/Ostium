@@ -161,8 +161,13 @@ func _initialize() -> void:
 									break
 								k += 1
 				"shrine": ui.show_shrine()
-				"shrinedone":   # the shrine's answer with what it gave (2026-12-16)
-					ui._shrine_done(Run.shrine("fear"))
+				"shrineact":   # SHRINE=blood|fear|prayer[:seconds]: the shrine with that act played that long in (2026-12-16)
+					Run.r.gold = max(int(Run.r.gold), 60)
+					ui.show_shrine()
+					await process_frame
+					var sa := OS.get_environment("SHRINE")
+					ui._shrine_acts[sa.get_slice(":", 0)].call()
+					await create_timer(float(sa.get_slice(":", 1)) if sa.contains(":") else 4.0).timeout
 				"cache":   # a hidden cache, before and after prying it open (CACHE=open) (2026-12-16)
 					Run.r.supplies.tools = 2
 					n.type = "hidden"

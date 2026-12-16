@@ -2194,45 +2194,334 @@ func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
 	_btn("Back", FOOT_R, Vector2(220, 52), back)
 
 # ================================================================== shrine and camps
+## The wayside shrine's own screen (review 2026-12-16: the old page was "a form, not kneeling at a shrine"). The shrine
+## stands in the world's own dark like the cache: a stone pier with a faceless saint in its niche and a candle ledge,
+## and before it a font of black water with an iron spike in its lip. The company stands at the left with their HP and
+## stress; the three acts lie along the bottom. Hovering an act shows its price on the heroes before it is paid. Each
+## act is played out on the shrine itself, and the scene after it is the result: the heroes' bars moved with what
+## changed written beside them, anything given rising out of the water onto its tile, Onward.
+##   Offer blood: blood runs down the spike and along its groove into the font, drop by drop; the water clouds red; the
+##   candles flare; the relic rises out of the red water.
+##   Gaze: the scene leans in on the water; two pale eyes open in the saint's reflection, then close; the company's fear
+##   rises; the gear surfaces.
+##   Pray: the coins go from the purse to the saint's dish; the dark candles catch one by one; warm light climbs the saint.
+## The rules are Run.shrine's, unchanged; it reports what it did to the heroes in Run.effects.
+const SHRINE_S := 0.42
+const SHRINE_O := Vector2(275, 83)
+var _shrine_acts := {}                    # the acts, for tests and shots
+var _shrine_busy := false
+
 func show_shrine() -> void:
 	Telemetry.where("descent: shrine")
 	_place_music("shrine")
-	_writ("A Shrine", Run.world_name(), "", "shrine")
+	_screen("", "", _room_art(), true)
+	UiFlair.wipe(get_tree(), "shrine:%s" % Run.r.get("at", ""))
+	_shrine_busy = false
+	var A: Dictionary = _json_anchors("res://assets/art/shrine/anchors.json")
+	var at := func(p) -> Vector2: return SHRINE_O + Vector2(p[0], p[1]) * SHRINE_S
+	_stage_backdrop(at.call(A.saint_top) + Vector2(-420, -40))
+	var frame := Vector2(A.frame[0], A.frame[1])
+	var rig := _stage_rig("shrine", ["back", "shrine", "font", "water", "water_red", "eyes", "spike_red", "front"], frame, SHRINE_O, SHRINE_S)
+	for k in ["water_red", "eyes", "spike_red"]:
+		rig.get_node(k).modulate.a = 0.0
+	# the water breathes: its sheen drifts a little
+	var wt: Control = rig.get_node("water")
+	var wtw := wt.create_tween().set_loops()
+	wtw.tween_property(wt, "modulate", Color(1.08, 1.08, 1.1), 2.6).set_trans(Tween.TRANS_SINE)
+	wtw.tween_property(wt, "modulate", Color.WHITE, 2.6).set_trans(Tween.TRANS_SINE)
+	# the candles: a flame on every lit wick, each flickering on its own beat; the dark ones wait for a prayer
+	var flames := []
+	var dark := []
+	for w in A.wicks:
+		var fl := _shrine_sprite(rig, A, "flame", Vector2(w.p[0], w.p[1]))
+		if bool(w.lit):
+			_shrine_flicker(fl)
+		else:
+			fl.visible = false
+			dark.append(fl)
+		flames.append(fl)
+	# warm light the prayer brings up the saint (hidden until then)
+	var warm := _cache_glow(at.call(A.saint_hem) + Vector2(0, -60), 240.0, Color(1.0, 0.72, 0.4, 0.5))
+	warm.material = CanvasItemMaterial.new()
+	(warm.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	warm.modulate.a = 0.0
+	var line := _stage_title("A Shrine", "shrine", "A font of black water before a saint with no face. Something of %s has seeped into it." % Run.world_name().replace("The ", "the "))
 	Tutor.offer.call_deferred("shrine")
-	_story_art(_vignette("shrine"), STORY_ART_POS, STORY_ART_SIZE)
-	_counter("gold", str(Run.r.gold), Vector2(1330, 150))
-	var t := _rich("[i]" + UiFlair.initial("A font of black water before a saint with no face. Something of %s has seeped into it." % Run.world_name().replace("The ", "the "), 58) + "[/i]",
-		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
-	UiFlair.write_in(t, 0.9, 0.2)
-	_page_rule(Vector2(STORY_X, 410))
-	var opts := [["Offer blood: the hardiest hero loses 6 max HP; receive a relic" if Run.relic_left() else "Offer blood: the company can carry no more relics", "blood", Run.relic_left()],
-		["Gaze into the font: every hero gains 18 stress; receive gear", "fear", true],
-		["Pray (%d gold): heal 10 and shed 10 stress" % Run.price(30), "prayer", Run.r.gold >= Run.price(30)]]
-	var y := 440.0
-	for o in opts:
-		var k: String = o[1]
-		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _shrine_done(Run.shrine(k)), bool(o[2]))
-		y += 96.0
-	_btn("Leave", FOOT_R, Vector2(220, 52), func(): _done_node(""))
+	# the purse, top right
+	screen.add_child(UiStyle.icon_rect("gold", Vector2(1340, 36), 44))
+	var gold_l := _lbl("%d gold" % int(Run.r.gold), Vector2(1392, 44), Vector2(170, 30), 22, UiStyle.font_sc, UiStyle.CREAM)
+	_cache_outline(gold_l)
+	var co := _shrine_company()
+	# the acts along the bottom
+	var hard: Dictionary = Run.hardiest()
+	var can_blood := Run.relic_left() and not hard.is_empty()
+	var pray_cost := Run.price(30)
+	var slips: Array = []
+	var ctx := {"rig": rig, "A": A, "at": at, "line": line, "flames": flames, "dark": dark, "warm": warm, "gold_l": gold_l, "co": co, "slips": slips}
+	var acts := [
+		["Offer blood (6 max HP from %s): receive a relic" % String(hard.get("name", "the hardiest")), "blood", can_blood,
+			"" if can_blood else "The company can carry no more relics; the saint asks for nothing."],
+		["Gaze into the font (18 stress, every hero): receive gear", "fear", true, ""],
+		["Pray (%d gold): heal 10, shed 10 stress" % pray_cost, "prayer", int(Run.r.gold) >= pray_cost, "" if int(Run.r.gold) >= pray_cost else "You cannot pay for this."],
+		["Leave: walk on", "leave", true, ""]]
+	var x := 50.0
+	for a in acts:
+		var k: String = a[1]
+		var go := func():
+			if _shrine_busy:
+				return
+			if k == "leave":
+				_done_node("")
+				return
+			_shrine_act(k, ctx)
+		var sp := _slip(String(a[0]), Vector2(x, 840), 360.0 if k != "leave" else 280.0, go, bool(a[2]))
+		if String(a[3]) != "":
+			sp.tooltip_text = String(a[3])
+		if k != "leave" and bool(a[2]):
+			sp.mouse_entered.connect(func(): _shrine_preview(k, co))
+			sp.mouse_exited.connect(func(): _shrine_preview("", co))
+		slips.append(sp)
+		x += 376.0 if k != "leave" else 0.0
+		_shrine_acts[k] = go
 
-## The shrine's answer on its own page, with whatever it gave laid out (playtest 2026-12-16: it was a passing note on
-## the chart). The room is done once the choice is made, so a reload goes on to the chart, not back to the font.
-func _shrine_done(text: String) -> void:
+## The company at the shrine, down the left: each living hero's portrait, name, HP and stress, and a line for what the
+## shrine is about to do or has done to them.
+func _shrine_company() -> Dictionary:
+	var out := {}
+	var y := 230.0
+	for h in Run.living():
+		var row := Control.new()
+		row.position = Vector2(56, y)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		screen.add_child(row)
+		var por := TextureRect.new()
+		por.texture = load("res://assets/art/ui/portraits/%s_oval.png" % h.key) if ResourceLoader.exists("res://assets/art/ui/portraits/%s_oval.png" % h.key) else null
+		por.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		por.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		por.size = Vector2(70, 84)
+		por.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(por)
+		var nm := _lbl(String(h.name), Vector2(56 + 84, y + 2), Vector2(270, 26), 19, UiStyle.font_sc, UiStyle.CREAM)
+		_cache_outline(nm)
+		var mx := Run.max_hp(h)
+		var hpb := InkBar.make("hp", Vector2(84, 32), Vector2(230, 20), float(h.hp) / float(maxi(1, mx)), true)
+		row.add_child(hpb)
+		var stb := InkBar.make("stress", Vector2(84, 58), Vector2(230, 16), clampf(float(h.stress) / 200.0, 0.0, 1.0), true)
+		row.add_child(stb)
+		var hpl := _lbl("%d / %d" % [int(h.hp), mx], Vector2(56 + 84 + 236, y + 30), Vector2(90, 22), 16, UiStyle.font_sc, UiStyle.CREAM)
+		_cache_outline(hpl)
+		var stl := _lbl("%d" % int(h.stress), Vector2(56 + 84 + 236, y + 54), Vector2(90, 22), 16, UiStyle.font_sc, Color("c8b0e8"))
+		_cache_outline(stl)
+		var dl := _lbl("", Vector2(56 + 84, y + 78), Vector2(330, 24), 17, UiStyle.font_it, Color("e8dcc0"))
+		_cache_outline(dl)
+		out[String(h.key)] = {"h": h, "row": row, "hp": hpb, "st": stb, "hpl": hpl, "stl": stl, "dl": dl}
+		y += 118.0
+	return out
+
+## What an act would do, shown on the company before it is chosen: ghosted on the bars and written under each hero.
+func _shrine_preview(k: String, co: Dictionary) -> void:
+	var hard: Dictionary = Run.hardiest()
+	for key in co:
+		var c: Dictionary = co[key]
+		var h: Dictionary = c.h
+		var mx := float(maxi(1, Run.max_hp(h)))
+		c.hp.set_value(float(h.hp) / mx, -1.0, false)
+		c.st.set_value(clampf(float(h.stress) / 200.0, 0.0, 1.0), -1.0, false)
+		c.dl.text = ""
+		match k:
+			"blood":
+				if String(hard.get("key", "")) == key:
+					c.dl.text = "gives 6 max HP: %d becomes %d" % [int(mx), int(mx) - 6]
+					c.dl.add_theme_color_override("font_color", Color("e07a68"))
+					c.hp.set_value(float(h.hp) / mx, minf(float(h.hp), mx - 6.0) / mx, false)
+			"fear":
+				c.dl.text = "will take on about 18 stress"
+				c.dl.add_theme_color_override("font_color", Color("c8b0e8"))
+				c.st.set_value(clampf(float(h.stress) / 200.0, 0.0, 1.0), clampf(float(h.stress + 18) / 200.0, 0.0, 1.0), false)
+			"prayer":
+				c.dl.text = "heals up to 10, sheds up to 10 stress"
+				c.dl.add_theme_color_override("font_color", Color("a8d09a"))
+				c.hp.set_value(float(h.hp) / mx, minf(float(h.hp) + 10.0, mx) / mx, false)
+
+## An act: the rules first (Run.shrine, saved; the room is resolved, so a reload goes on to the chart), then the act
+## played out on the shrine, then the scene as it now stands.
+func _shrine_act(k: String, c: Dictionary) -> void:
+	_shrine_busy = true
+	_shrine_preview("", c.co)
+	for sp in c.slips:
+		sp.disabled = true
+		sp.create_tween().tween_property(sp, "modulate:a", 0.0, 0.25)
+	var gold0 := int(Run.r.gold)
+	var text := Run.shrine(k)
 	var gains: Array = Run.gains.duplicate(true)
+	var eff: Array = Run.effects.duplicate(true)
 	Run.r.resolving = ""
 	Run.save()
-	_outcome_page("A Shrine", "shrine", _vignette("shrine"), text, gains)
+	var rig: Control = c.rig
+	var A: Dictionary = c.A
+	var at: Callable = c.at
+	var water := at.call(A.water) as Vector2
+	var tw := rig.create_tween()
+	match k:
+		"blood":
+			Sfx.play("status.bleed")
+			tw.tween_property(rig.get_node("spike_red"), "modulate:a", 1.0, 0.5)
+			var path: Array = [Vector2(A.spike_tip[0], A.spike_tip[1])]
+			for g in A.groove:
+				path.append(Vector2(g[0], g[1]))
+			var entry: Vector2 = path[path.size() - 1] + Vector2(46, 16)
+			path.append(entry)
+			for i in 3:
+				tw.tween_callback(func(): _shrine_drop(rig, A, path))
+				tw.tween_interval(0.3)
+			tw.tween_property(rig.get_node("water_red"), "modulate:a", 1.0, 0.9)
+			tw.parallel().tween_callback(func():
+				for fl in c.flames:
+					if fl.visible:
+						var fz: Tween = fl.create_tween()
+						fz.tween_property(fl, "scale", Vector2(1.5, 1.7), 0.15)
+						fz.tween_property(fl, "scale", Vector2.ONE, 0.5))
+		"fear":
+			Sfx.play("stress.gain")
+			var dim := ColorRect.new()
+			dim.color = Color(0, 0, 0, 0)
+			dim.size = size
+			dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			Stage.bleed(dim)
+			screen.add_child(dim)
+			screen.move_child(dim, rig.get_index() + 1)
+			var o0 := rig.position
+			var zoom := 1.14
+			var w_local := Vector2(A.water[0], A.water[1])
+			var o1 := water - w_local * SHRINE_S * zoom
+			tw.tween_property(rig, "scale", Vector2.ONE * SHRINE_S * zoom, 0.6).set_trans(Tween.TRANS_SINE)
+			tw.parallel().tween_property(rig, "position", o1, 0.6).set_trans(Tween.TRANS_SINE)
+			tw.parallel().tween_property(dim, "color:a", 0.35, 0.6)
+			tw.tween_property(rig.get_node("eyes"), "modulate:a", 1.0, 0.45)
+			tw.tween_interval(0.8)
+			tw.tween_property(rig.get_node("eyes"), "modulate:a", 0.0, 0.6)
+			tw.tween_property(rig, "scale", Vector2.ONE * SHRINE_S, 0.6).set_trans(Tween.TRANS_SINE)
+			tw.parallel().tween_property(rig, "position", o0, 0.6).set_trans(Tween.TRANS_SINE)
+			tw.parallel().tween_property(dim, "color:a", 0.0, 0.6)
+		"prayer":
+			Sfx.play("heal")
+			var dish := at.call(A.dish) as Vector2
+			var n := 5
+			for i in n:
+				tw.tween_callback(func(): _shrine_coin(Vector2(1362, 58), dish))
+				tw.tween_interval(0.12)
+			tw.tween_method(func(v: float): c.gold_l.text = "%d gold" % int(round(v)), float(gold0), float(Run.r.gold), 0.6)
+			for fl in c.dark:
+				tw.tween_callback(func():
+					fl.visible = true
+					fl.scale = Vector2(0.2, 0.2)
+					fl.create_tween().tween_property(fl, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+					_shrine_flicker(fl))
+				tw.tween_interval(0.12)
+			tw.tween_property(c.warm, "modulate:a", 1.0, 0.8)
+			tw.parallel().tween_property(c.warm, "position:y", c.warm.position.y - 90.0, 0.8).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func():
+		c.line.text = text
+		_shrine_settle(c.co, eff)
+		_spoils_row(gains, Vector2(1130, 300), 440.0, water, 226.0)
+		var go := _go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
+		go.modulate.a = 0.0
+		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.6))
 
-## A stop's result page: the picture, what happened, what was taken, and Onward to the chart.
-func _outcome_page(title: String, ink: String, art: String, text: String, gains: Array) -> void:
-	_writ(title, Run.world_name(), "", ink)
-	_story_art(art, STORY_ART_POS, STORY_ART_SIZE)
-	var t := _rich("[i]" + UiFlair.initial(text, 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 190), 24)
-	UiFlair.write_in(t, 0.8, 0.1)
-	if not gains.is_empty():
-		_page_rule(Vector2(STORY_X, 400))
-		_spoils_row(gains, Vector2(STORY_X, 430), STORY_W)
-	_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _done_node(""))
+## The price and the healing land on the heroes: each bar moves to where it now stands and what changed is written under
+## the hero (max HP lost, stress taken or shed, HP healed); a hero the shrine did nothing for says so.
+func _shrine_settle(co: Dictionary, eff: Array) -> void:
+	for key in co:
+		var c: Dictionary = co[key]
+		var h: Dictionary = c.h
+		var mx := Run.max_hp(h)
+		c.hp.set_value(float(h.hp) / float(maxi(1, mx)))
+		c.st.set_value(clampf(float(h.stress) / 200.0, 0.0, 1.0))
+		c.hpl.text = "%d / %d" % [int(h.hp), mx]
+		c.stl.text = "%d" % int(h.stress)
+		var parts := []
+		var col := Color("e8dcc0")
+		for e in eff:
+			if String(e.key) != key:
+				continue
+			var dv := int(e.after) - int(e.before)
+			match String(e.stat):
+				"max_hp":
+					parts.append("max HP %d to %d" % [int(e.before), int(e.after)])
+					col = Color("e07a68")
+				"hp":
+					if dv > 0:
+						parts.append("healed %d" % dv)
+						col = Color("a8d09a")
+				"stress":
+					parts.append(("+%d stress" % dv) if dv > 0 else ("%d stress" % dv))
+					if dv > 0:
+						col = Color("c8b0e8")
+		c.dl.text = ", ".join(parts) if not parts.is_empty() else "untouched"
+		c.dl.add_theme_color_override("font_color", col)
+		if not parts.is_empty():
+			var row: Control = c.row
+			var sh := row.create_tween()
+			for i in 3:
+				sh.tween_property(row, "position:x", 56.0 + (4.0 if i % 2 == 0 else -4.0), 0.05)
+			sh.tween_property(row, "position:x", 56.0, 0.05)
+
+## A sprite from the shrine's set (flame, drop, ring) placed in the rig with its origin on p (art coordinates).
+func _shrine_sprite(rig: Control, A: Dictionary, k: String, p: Vector2) -> TextureRect:
+	var sp: Dictionary = A.sprites[k]
+	var t := TextureRect.new()
+	t.texture = load("res://assets/art/shrine/%s.webp" % k)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.size = Vector2(sp.size[0], sp.size[1])
+	t.pivot_offset = Vector2(sp.origin[0], sp.origin[1])
+	t.position = p - t.pivot_offset
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.add_child(t)
+	return t
+
+func _shrine_flicker(fl: Control) -> void:
+	var f := fl.create_tween().set_loops()
+	var d := randf_range(0.18, 0.32)
+	f.tween_property(fl, "scale", Vector2(randf_range(0.9, 1.0), randf_range(1.0, 1.14)), d).set_trans(Tween.TRANS_SINE)
+	f.tween_property(fl, "scale", Vector2(randf_range(0.96, 1.06), randf_range(0.86, 0.96)), d * 1.3).set_trans(Tween.TRANS_SINE)
+
+## One drop of blood down the spike, along the groove and into the water, where it rings out.
+func _shrine_drop(rig: Control, A: Dictionary, path: Array) -> void:
+	var d := _shrine_sprite(rig, A, "drop", path[0])
+	var tw := d.create_tween()
+	for i in range(1, path.size()):
+		var p: Vector2 = path[i]
+		tw.tween_property(d, "position", p - d.pivot_offset, 0.16 if i < path.size() - 1 else 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		Sfx.play("hit.water", {"vol_db": -10.0})
+		var ring := _shrine_sprite(rig, A, "ring", path[path.size() - 1] + Vector2(10, 6))
+		ring.scale = Vector2(0.2, 0.2)
+		var rt := ring.create_tween().set_parallel(true)
+		rt.tween_property(ring, "scale", Vector2(1.0, 1.0), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		rt.tween_property(ring, "modulate:a", 0.0, 0.7)
+		rt.chain().tween_callback(ring.queue_free)
+		d.queue_free())
+
+## A coin from the purse to the saint's dish, in an arc.
+func _shrine_coin(from: Vector2, to: Vector2) -> void:
+	var c := UiStyle.icon_rect("gold", from - Vector2(16, 16), 32)
+	c.pivot_offset = Vector2(16, 16)
+	screen.add_child(c)
+	var mid := (from + to) / 2.0 + Vector2(0, -160)
+	var tw := c.create_tween()
+	tw.tween_method(func(t: float): c.position = from.lerp(mid, t).lerp(mid.lerp(to, t), t) - Vector2(16, 16), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	# it stays in the dish, small, a little apart from the others
+	tw.tween_callback(func(): Sfx.play("shop.buy", {"vol_db": -8.0}))
+	tw.tween_property(c, "scale", Vector2(0.55, 0.55), 0.15)
+	tw.parallel().tween_property(c, "position", to - Vector2(16, 16) + Vector2(randf_range(-14, 14), randf_range(-6, 2)), 0.15)
+
+static var _json_cache := {}
+func _json_anchors(p: String) -> Dictionary:
+	if not _json_cache.has(p):
+		var f := FileAccess.open(p, FileAccess.READ)
+		_json_cache[p] = JSON.parse_string(f.get_as_text()) if f != null else {}
+	return _json_cache[p]
 
 # ================================================================== hidden cache
 ## A hidden cache has its own screen (Cole, playtest 2026-12-16: "make a unique screen for the hidden cache that feels
@@ -2255,32 +2544,7 @@ func show_cache(n: Dictionary) -> void:
 	UiFlair.wipe(get_tree(), "cache:%s" % Run.r.get("at", ""))
 	var A: Dictionary = _cache_anchors()
 	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
-	# the world pushed far back: darker, a floor of shadow for the box to stand on, the lantern's warm pool from the
-	# upper left (it flickers), the corners lost in dark
-	var shade := ColorRect.new()
-	shade.color = Color(0.05, 0.03, 0.02, 0.55)
-	shade.size = size
-	Stage.bleed(shade)
-	screen.add_child(shade)
-	var floor_g := Gradient.new()
-	floor_g.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
-	floor_g.set_color(1, Color(0.02, 0.015, 0.01, 0.8))
-	var floor_t := GradientTexture2D.new()
-	floor_t.gradient = floor_g
-	floor_t.fill_from = Vector2(0, 0)
-	floor_t.fill_to = Vector2(0, 1)
-	var fl := TextureRect.new()
-	fl.texture = floor_t
-	fl.position = Vector2(0, 560)
-	fl.size = Vector2(1600, 440)
-	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Stage.bleed(fl, Stage.ALL)
-	screen.add_child(fl)
-	var lamp := _cache_glow(at.call(A.lidTop) + Vector2(-260, -170), 620.0, Color(1.0, 0.72, 0.38, 0.42))
-	var fk := lamp.create_tween().set_loops()
-	fk.tween_property(lamp, "modulate:a", 0.82, 0.9).set_trans(Tween.TRANS_SINE)
-	fk.tween_property(lamp, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
-	screen.add_child(_cache_vignette())
+	_stage_backdrop(at.call(A.lidTop) + Vector2(-260, -170))
 	# the box: its layers in one frame
 	var rig := Control.new()
 	rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2303,21 +2567,7 @@ func show_cache(n: Dictionary) -> void:
 	var on_box := _cache_glow(at.call(A.lidTop) + Vector2(-200, -120), 520.0, Color(1.0, 0.7, 0.4, 0.22))
 	on_box.material = CanvasItemMaterial.new()
 	(on_box.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	# the title on its cartouche, the world's name, the line of story under it, in cream on the dark
-	_tex("res://assets/art/map/cartouche.png", Vector2(480, 22), Vector2(640, 86))
-	for x in [384, 1136]:
-		var em := _tex("res://assets/art/map/ink_hidden.png", Vector2(x, 24), Vector2(80, 80))
-		em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var tl := _lbl("A Hidden Cache", Vector2(480, 30), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
-	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var wl := _lbl(Run.world_name(), Vector2(400, 112), Vector2(800, 26), 18, UiStyle.font_it, UiStyle.CREAM)
-	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_cache_outline(wl)
-	var line := "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it." if not opened else String(n.cache_spoils.text)
-	var sl := _lbl(line, Vector2(300, 146), Vector2(1000, 60), 22, UiStyle.font_it, Color("e8dcc0"))
-	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_cache_outline(sl)
+	var sl := _stage_title("A Hidden Cache", "hidden", "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it." if not opened else String(n.cache_spoils.text))
 	if opened:
 		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, Vector2(-1, -1), 190.0)
 		_go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
@@ -2420,6 +2670,70 @@ func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void
 		var go := _go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
 		go.modulate.a = 0.0
 		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.4 + 0.2 * n.cache_spoils.gains.size()))
+
+## The stage the bespoke stops share (the cache, the shrine): the world pushed far back (darker, a floor of shadow for
+## the thing to stand on), the company's lantern pooling warm from the upper left and breathing, the corners lost in dark.
+func _stage_backdrop(lamp_c: Vector2) -> void:
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.03, 0.02, 0.55)
+	shade.size = size
+	Stage.bleed(shade)
+	screen.add_child(shade)
+	var floor_g := Gradient.new()
+	floor_g.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
+	floor_g.set_color(1, Color(0.02, 0.015, 0.01, 0.8))
+	var floor_t := GradientTexture2D.new()
+	floor_t.gradient = floor_g
+	floor_t.fill_from = Vector2(0, 0)
+	floor_t.fill_to = Vector2(0, 1)
+	var fl := TextureRect.new()
+	fl.texture = floor_t
+	fl.position = Vector2(0, 560)
+	fl.size = Vector2(1600, 440)
+	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Stage.bleed(fl, Stage.ALL)
+	screen.add_child(fl)
+	var lamp := _cache_glow(lamp_c, 620.0, Color(1.0, 0.72, 0.38, 0.42))
+	var fk := lamp.create_tween().set_loops()
+	fk.tween_property(lamp, "modulate:a", 0.82, 0.9).set_trans(Tween.TRANS_SINE)
+	fk.tween_property(lamp, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+	screen.add_child(_cache_vignette())
+
+## The title on its cartouche with the stop's ink emblem either side, the world's name, and one line of story under it
+## in cream on the dark; returns the story line's label (the stop rewrites it with what happened).
+func _stage_title(title: String, ink: String, line: String) -> Label:
+	_tex("res://assets/art/map/cartouche.png", Vector2(480, 22), Vector2(640, 86))
+	for x in [384, 1136]:
+		var em := _tex("res://assets/art/map/ink_%s.png" % ink, Vector2(x, 24), Vector2(80, 80))
+		em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var tl := _lbl(title, Vector2(480, 30), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var wl := _lbl(Run.world_name(), Vector2(400, 112), Vector2(800, 26), 18, UiStyle.font_it, UiStyle.CREAM)
+	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_cache_outline(wl)
+	var sl := _lbl(line, Vector2(300, 146), Vector2(1000, 60), 22, UiStyle.font_it, Color("e8dcc0"))
+	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_cache_outline(sl)
+	return sl
+
+## A layered piece of stop art (assets/art/<dir>/<layer>.webp, all in one frame) in a rig at origin o, scale k.
+func _stage_rig(dir: String, layers: Array, frame: Vector2, o: Vector2, k: float) -> Control:
+	var rig := Control.new()
+	rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.position = o
+	rig.scale = Vector2(k, k)
+	screen.add_child(rig)
+	for name in layers:
+		var t := TextureRect.new()
+		t.name = name
+		t.texture = load("res://assets/art/%s/%s.webp" % [dir, name])
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_SCALE
+		t.size = frame
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rig.add_child(t)
+	return rig
 
 static var _cache_a: Dictionary = {}
 func _cache_anchors() -> Dictionary:

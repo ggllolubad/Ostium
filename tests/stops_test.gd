@@ -27,9 +27,21 @@ func _init() -> void:
 	assert(res.gains.size() == 3, "gear, rune and food listed; the gold paid is not")
 	for g in res.gains:
 		assert(UiStyle.icon(String(g.icon)) != null, "every gain has an icon: " + String(g.icon))
-	# the shrine's gaze lists its gear
+	# the shrine's gaze lists its gear, and the stress it gave each hero
+	var st0 := {}
+	for h in Run.living():
+		st0[h.key] = int(h.stress)
 	Run.shrine("fear")
 	assert(Run.gains.size() == 1 and Run.C.gear.has(String(Run.gains[0].icon)), "the shrine's gear is listed")
+	for e in Run.effects:
+		assert(e.stat == "stress" and int(e.before) == st0[e.key] and int(e.after) > int(e.before), "each hero's stress is reported")
+	# blood: the hardiest hero named before is the one who bleeds, and the loss is reported
+	var hd: Dictionary = Run.hardiest()
+	var mx0 := Run.max_hp(hd)
+	Run.r.relics = []
+	Run.shrine("blood")
+	assert(Run.max_hp(hd) == mx0 - 6, "the hardiest hero gives 6 max HP")
+	assert(Run.effects.size() == 1 and Run.effects[0].key == hd.key and int(Run.effects[0].after) == mx0 - 6, "the blood is reported")
 	Run.shrine("prayer")
 	assert(Run.gains.is_empty(), "a prayer gives no things")
 	Run.end_run()

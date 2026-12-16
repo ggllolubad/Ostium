@@ -1,6 +1,7 @@
 extends SceneTree
 # Layout margins (Cole, 2026-12-02: the upgrade screen's portrait sat against the left edge and read unbalanced).
-# Opens every run screen drawn on the parchment sheet and flags any visible element that crowds the sheet's inked
+# Opens every run screen drawn on the parchment sheet (the cache and the shrine have their own stage, not the sheet)
+# and flags any visible element that crowds the sheet's inked
 # border: the sheet's rule runs at x 78 / 1522 and y 61 / 922, and nothing may come within MARGIN of it.
 # Usage: godot --path . --script res://tests/margin_test.gd -- [out_dir]   (with out_dir, saves a screenshot per screen)
 const MARGIN := 28.0
@@ -43,7 +44,6 @@ func _initialize() -> void:
 		"event": func(): ui.show_event(n),
 		"merchant": func(): ui.show_merchant(),
 		"removal": func(): ui._pick_removal(50, ui.show_map),
-		"shrine": func(): ui.show_shrine(),
 		"fieldcamp": func(): ui.show_field_camp(),
 		"upgrade": func(): ui._pick_upgrade(Run.r.heroes[0], ui.show_map),
 		"upgrade_confirm": func(): ui._confirm_upgrade(Run.r.heroes[0], 0, ui.show_map, 60),

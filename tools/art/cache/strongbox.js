@@ -546,4 +546,4 @@ if (require.main === module) {
     await b.close();
   })();
 }
-module.exports = { anchors, W, H };
+module.exports = { anchors, W, H, kit: { SO, E, mix, INK, f1, add, sub, mul, lerp, pd, sm, rng, canvas, svgOf, slabR, ln, fillP, clip, stone, grit, rustFrom, grime, nicks, boards, plate, pitchAlong, IRON, OAK, STONE } };

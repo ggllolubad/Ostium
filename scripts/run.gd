@@ -20,6 +20,9 @@ static var save_notice := ""
 ## What the last stop handed the company (a cache, a shrine, an event's choice), so its page can lay each thing out with
 ## its icon (playtest 2026-12-16: a node that gives items needs a clear screen of what was got). Each {icon, name, text}.
 static var gains: Array = []
+## What the last stop did to the heroes (the shrine, 2026-12-16 review): each {key, name, stat ("max_hp", "hp",
+## "stress"), before, after}, so its page can show the price and the healing as well as the things got.
+static var effects: Array = []
 static var playtest_override := -1   # a guest follows the host's Debug switch: -1 own setting, 0 off, 1 on
 static var C: Dictionary = Data._load_json("res://data/run.json")
 
@@ -1185,38 +1188,57 @@ static func spend(n: int) -> bool:
 	r.gold -= n
 	return true
 
+## The hero the shrine bleeds: the one with the most HP now (named on the shrine's choice before it is made).
+static func hardiest() -> Dictionary:
+	var lv := living()
+	return lv.reduce(func(a, b): return a if a.hp >= b.hp else b) if not lv.is_empty() else {}
+
+static func _effect(h: Dictionary, stat: String, before: int, after: int) -> void:
+	if before != after:
+		effects.append({"key": String(h.get("key", "")), "name": String(h.get("name", "")), "stat": stat, "before": before, "after": after})
+
 static func shrine(choice: String) -> String:
 	gains = []
+	effects = []
 	match choice:
 		"blood":
 			if not relic_left():
 				return "The saint has nothing left to give, and asks for nothing."   # no blood taken (2026-12-10)
-			var h: Dictionary = living().reduce(func(a, b): return a if a.hp >= b.hp else b)
+			var h: Dictionary = hardiest()
+			var mx0 := max_hp(h)
 			h.base_hp = int(h.base_hp) - 6
 			h.hp = min(h.hp, max_hp(h))
+			_effect(h, "max_hp", mx0, max_hp(h))
 			var rl := relic_drop()
 			if rl != "" and r.relics.size() < relic_cap():
 				r.relics.append(rl)
 				_gain_relic(rl)
 				save()
-				return "%s bleeds into the font (-6 max HP). The saint grants %s." % [h.name, C.relics[rl].name]
-			return "The saint takes the blood and gives nothing."
+				return "%s bleeds into the font. Out of the reddened water rises %s." % [h.name, C.relics[rl].name]
+			save()
+			return "%s bleeds into the font. The saint takes the blood and gives nothing back." % h.name
 		"fear":
 			for h in living():
+				var s0 := int(h.stress)
 				add_stress(h, 18)
+				_effect(h, "stress", s0, int(h.stress))
 			var it := gear_drop("elite")
 			r.stash.append(it)
 			_gain_gear(it)
 			save()
-			return "You look into the font. You see too much. Something lies at the bottom: gear, now in your pack."
+			return "You look into the font, and something looks back. When the water stills, there is %s on the bottom." % C.gear[it.id].name
 		"prayer":
 			if not spend(price(30)):
 				return "Not enough gold."
 			for h in living():
+				var hp0 := int(h.hp)
+				var s0 := int(h.stress)
 				h.hp = min(max_hp(h), h.hp + 10)
 				h.stress = max(0, h.stress - 10)
+				_effect(h, "hp", hp0, int(h.hp))
+				_effect(h, "stress", s0, int(h.stress))
 			save()
-			return "The company prays. Wounds close a little, fears ebb."
+			return "The company kneels and lights the candles. Wounds close a little; fear ebbs."
 	return ""
 
 # ------------------------------------------------------------------ events
