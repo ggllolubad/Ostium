@@ -294,6 +294,7 @@ function hasp(f, { torn = false } = {}) {
 }
 // the inside: the walls' top edges as a lit rim, the dark interior with the far inside walls, the goods within
 function insideOpen(f) {
+  let HEAP = null;   // the gold heap's crest and coin, for the things that rest on it
   const mouth = [BT(0, 0), BT(1, 0), BT(1, 1), BT(0, 1)];
   const inner = [BT(WALL * 0.8, WALL), BT(1 - WALL * 0.8, WALL), BT(1 - WALL * 0.8, 1 - WALL), BT(WALL * 0.8, 1 - WALL)];
   // the rim (the walls' end grain), lit from above
@@ -327,6 +328,15 @@ function insideOpen(f) {
     for (const x of [-120, 110]) { const cord = [add(bc, [x - 6, -PR - 6]), add(bc, [x - 14, -PR * 0.3]), add(bc, [x - 12, PR * 0.4]), add(bc, [x - 2, PR - 4])]; SO.tube(f, p => p, cord, 9, SO.mat('#8a6a3a', 'matte', { lit: '#c8a46a' })); }
     for (let k = 0; k < 5; k++) ln(f, [add(bc, [-200 + k * 90, -PR + 10]), add(bc, [-190 + k * 90 + 14, PR - 14])], SO.w(1.6), '#1a1810', 0.35, false);
     for (let i = 0; i < 18; i++) { const p = add(bc, [-PL + 30 + f.r() * (2 * PL - 60), PR - 18 + f.r() * 10]), a = -0.3 + f.r() * 0.6, l = 16 + f.r() * 20; ln(f, [p, add(p, [Math.cos(a) * l, -Math.abs(Math.sin(a)) * l * 0.6 - 6])], SO.w(2), f.r() < 0.5 ? '#a88e52' : '#6a5630', 0.9); }
+    // a rolled deed lying along the parcel's crown (its underside on the cloth, its shadow beside it), tied with red tape
+    // whose two short ends hang down its near side
+    { const a = add(bc, [-200, -PR - 10]), b = add(bc, [-10, -PR - 16]);
+      ln(f, [add(a, [6, 14]), add(b, [6, 14])], 18, '#0a0604', 0.45);
+      SO.tube(f, p => p, [a, b], 30, SO.mat('#c8b48a', 'matte', { lit: '#f0e4c4' }), { straight: true });
+      for (const e of [a, b]) f.raw(`<ellipse cx="${f1(e[0])}" cy="${f1(e[1])}" rx="8" ry="15" fill="#d8c8a0" stroke="${INK}" stroke-width="3"/><path d="M${f1(e[0])} ${f1(e[1] - 8)} q5 4 0 9 q-4 3 -1 -4" fill="none" stroke="#6a5a3a" stroke-width="2"/>`);
+      const m = lerp(a, b, 0.55), tape = SO.mat('#9a2418', 'matte', { lit: '#d04a30' });
+      SO.tube(f, p => p, [add(m, [-2, -15]), add(m, [1, 0]), add(m, [-1, 15])], 7, tape);
+      for (const dx of [-7, 6]) SO.tube(f, p => p, [add(m, [0, 13]), add(m, [dx, 28])], 5, tape, { straight: true }); }
     // a heap of gold coins filling the right of the box: banked up against the right wall, sloping down to the straw by
     // the parcel. It lies INSIDE the box: drawn within the inside's clip, so the front wall hides its foot and the right
     // wall cuts it off, and only its top shows over the rim. Built from coins, back to front (each nearer coin over the
@@ -347,11 +357,26 @@ function insideOpen(f) {
       for (let i = 0; i < 14; i++) { const cx = x0 + 30 + R0() * (x1 - x0 - 60); coins.push([cx, yAt(cx) + 2, 12 + R0() * 3, (R0() - 0.5) * 70]); }   // a few on edge along the crest
       coins.sort((a, b) => a[1] - b[1]);
       const GOLD = ['#8a6418', '#a8801e', '#c49a2a'], LIT = '#f0d070', DEEP = '#4a300a';
-      for (const [cx, cy, rx, tilt] of coins) {
+      const drawCoin = (cx, cy, rx, tilt) => {
         const across = (cx - x0) / (x1 - x0), depth = Math.min(1, (cy - (yb - HT)) / 140), lum = Math.max(0, Math.min(2, Math.round((1 - across * 0.7) * 2 - depth * 0.8 + (R0() - 0.5) * 0.8)));
         const ry = rx * 0.42, base = GOLD[lum];
         f.raw(`<g transform="rotate(${f1(tilt)} ${f1(cx)} ${f1(cy)})"><ellipse cx="${f1(cx + 2)}" cy="${f1(cy + 3)}" rx="${f1(rx + 2)}" ry="${f1(ry + 2.4)}" fill="${INK}"/><ellipse cx="${f1(cx)}" cy="${f1(cy + 2)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${DEEP}"/><ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${base}"/><ellipse cx="${f1(cx - rx * 0.2)}" cy="${f1(cy - ry * 0.25)}" rx="${f1(rx * 0.55)}" ry="${f1(ry * 0.45)}" fill="${lum === 2 ? LIT : mix(base, LIT, 0.4)}" opacity="0.9"/><ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx * 0.72)}" ry="${f1(ry * 0.68)}" fill="none" stroke="${DEEP}" stroke-width="1.4" opacity="0.6"/></g>`);
-      }
+      };
+      for (const [cx, cy, rx, tilt] of coins) drawCoin(cx, cy, rx, tilt);
+      HEAP = { yAt, x0, x1, X: t => x0 + (x1 - x0) * t, drawCoin, R0 };
+      // things lying on the heap, each set on the heap's surface at its own x (yAt), nothing in the air:
+      // a string of pearls draped over the left slope, following the crest down it
+      { const pts = []; for (let x = HEAP.X(0.1); x < HEAP.X(0.36); x += 13) pts.push([x, yAt(x) + 12 + Math.sin((x - x0) / 40) * 5]);
+        f.raw(`<path d="${sm(pts, false)}" fill="none" stroke="#2a2418" stroke-width="3" opacity="0.7"/>`);
+        for (const p of pts) f.raw(`<circle cx="${f1(p[0] + 2)}" cy="${f1(p[1] + 3)}" r="8.5" fill="${INK}"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="7" fill="#d8d0c0"/><circle cx="${f1(p[0] + 1.5)}" cy="${f1(p[1] + 1.5)}" r="4.5" fill="#a89e8a"/><circle cx="${f1(p[0] - 2.2)}" cy="${f1(p[1] - 2.2)}" r="2.2" fill="#fffaf0"/>`); }
+      // cut stones lying in the coins: a ruby, an emerald, a sapphire, an amethyst; each a faceted gem with its table lit
+      for (const [t, dy, col, r] of [[0.27, 22, '#a01e1e', 17], [0.6, 30, '#1e7a3a', 15], [0.68, 14, '#1e3e9a', 13], [0.9, 26, '#6a2a8a', 14]]) {
+        const c = [HEAP.X(t), yAt(HEAP.X(t)) + dy], o = [[-1, 0], [-0.6, -0.55], [0.6, -0.55], [1, 0], [0.6, 0.5], [-0.6, 0.5]].map(([a, b]) => [c[0] + a * r, c[1] + b * r * 0.8]);
+        f.raw(`<ellipse cx="${f1(c[0] + 3)}" cy="${f1(c[1] + r * 0.5)}" rx="${f1(r * 1.1)}" ry="${f1(r * 0.3)}" fill="#0a0604" opacity="0.55"/>`);
+        fillP(f, o, mix(col, '#000', 0.25), 1, SO.w(2.6));
+        fillP(f, [[-0.5, -0.3], [0.5, -0.3], [0.35, 0.2], [-0.35, 0.2]].map(([a, b]) => [c[0] + a * r, c[1] + b * r * 0.8]), mix(col, '#fff', 0.25));
+        fillP(f, [o[0], o[1], [c[0] - 0.5 * r, c[1] - 0.3 * r * 0.8], [c[0] - 0.35 * r, c[1] + 0.2 * r * 0.8], o[5]], mix(col, '#fff', 0.45), 0.8);
+        f.raw(`<circle cx="${f1(c[0] - r * 0.25)}" cy="${f1(c[1] - r * 0.25)}" r="${f1(r * 0.16)}" fill="#fff"/>`); }
       // the brightest coins near the top catch the lantern: a few hard glints
       for (let i = 0; i < 9; i++) { const cx = x0 + 40 + R0() * (x1 - x0) * 0.6, cy = yAt(cx) + 6 + R0() * 22; f.raw(`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(5 + R0() * 4)}" ry="2.2" fill="#fff4c8" opacity="0.9"/>`); }
     }
@@ -360,6 +385,40 @@ function insideOpen(f) {
     f.raw(`<path d="${pd(inner)}" fill="${D.hatch}" opacity="0.3"/>`);
   });
   f.raw(`<path d="${pd(inner)}" fill="none" stroke="${INK}" stroke-width="${f1(SO.w(SO.INKM))}" stroke-linejoin="round"/>`);
+  // things standing up out of the heap, taller than the box's sides. Only the front wall and the side walls hide what
+  // is in the box; the back wall is behind it, so these rise above the back rim. Their clip is open upward: bounded
+  // below by the front wall's inner top edge and at the sides by the inside faces of the side walls carried up.
+  if (HEAP) { const { yAt, X, drawCoin, R0 } = HEAP;
+    const A = BT(WALL * 0.8, WALL), B = BT(1 - WALL * 0.8, WALL), C = BT(1 - WALL * 0.8, 1 - WALL), D0 = BT(WALL * 0.8, 1 - WALL);
+    clip(f, [A, B, C, [C[0], 0], [D0[0], 0], D0], () => {
+      // a silver goblet, its foot sunk in the coins and leaning a little, a red stone in its bowl's band
+      { const t = 0.44, base = [X(t), yAt(X(t)) + 24], tilt = -9, sil = SO.mat('#8a8c88', 'metal', { lit: '#e4e4dc' });
+        f.raw(`<g transform="rotate(${tilt} ${f1(base[0])} ${f1(base[1])})">`);
+        const P = (x, y) => [base[0] + x, base[1] + y];
+        f.raw(`<ellipse cx="${f1(base[0])}" cy="${f1(base[1])}" rx="34" ry="10" fill="${sil.mid}" stroke="${INK}" stroke-width="4"/>`);
+        SO.face(f, [P(-12, -2), P(-8, -30), P(-12, -50), P(12, -50), P(8, -30), P(12, -2)], sil, { lum: 0.7 });
+        f.raw(`<ellipse cx="${f1(base[0])}" cy="${f1(base[1] - 34)}" rx="17" ry="7" fill="${sil.lit}" stroke="${INK}" stroke-width="3"/>`);
+        SO.face(f, [P(-40, -118), P(-36, -86), P(-18, -58), P(0, -50), P(18, -58), P(36, -86), P(40, -118)], sil, { lum: 0.72, smooth: true });
+        f.raw(`<path d="M${f1(base[0] - 34)} ${f1(base[1] - 92)} Q${f1(base[0])} ${f1(base[1] - 78)} ${f1(base[0] + 34)} ${f1(base[1] - 92)}" fill="none" stroke="${INK}" stroke-width="3"/>`);
+        f.raw(`<circle cx="${f1(base[0] - 4)}" cy="${f1(base[1] - 84)}" r="8" fill="#a01e1e" stroke="${INK}" stroke-width="2.5"/><circle cx="${f1(base[0] - 6)}" cy="${f1(base[1] - 86)}" r="2.5" fill="#fff"/>`);
+        f.raw(`<ellipse cx="${f1(base[0])}" cy="${f1(base[1] - 118)}" rx="40" ry="12" fill="${sil.lit}" stroke="${INK}" stroke-width="4.5"/><ellipse cx="${f1(base[0] + 2)}" cy="${f1(base[1] - 117)}" rx="33" ry="8.5" fill="#1a1612"/>`);
+        ln(f, [P(-30, -108), P(-24, -84)], 5, '#fffaf0', 0.7);
+        f.raw('</g>');
+        // coins heaped back over its foot (the ones in front of it)
+        for (let i = 0; i < 9; i++) drawCoin(base[0] - 44 + i * 11 + (R0() - 0.5) * 6, base[1] + 4 + (R0() - 0.5) * 6 + Math.abs(i - 4) * 1.5, 12 + R0() * 3, (R0() - 0.5) * 20); }
+      // a sword thrust down into the heap, its hilt standing out of it leaning back: a short length of blade, the guard,
+      // the leather grip wound with wire, the pommel
+      { const t = 0.8, E = [X(t), yAt(X(t)) + 14], a = 22 * Math.PI / 180, d = [Math.sin(a), -Math.cos(a)], n = [-d[1], d[0]];
+        const at = k => add(E, mul(d, k)), steel = SO.mat('#7a7c80', 'metal', { lit: '#d0d2d0' });
+        slabR(f, [add(at(0), mul(n, -11)), add(at(0), mul(n, 11)), add(at(44), mul(n, 13)), add(at(44), mul(n, -13))], [3, -3], steel, { frontLum: 0.7 });
+        ln(f, [at(2), at(42)], 2.5, '#3a3c40', 0.8);   // the fuller
+        SO.tube(f, p => p, [add(at(48), mul(n, -62)), add(at(50), mul(n, 0)), add(at(48), mul(n, 62))], 16, IRON);
+        SO.tube(f, p => p, [at(56), at(126)], 20, SO.mat('#4a2e1a', 'matte', { lit: '#8a5e3a' }), { straight: true });
+        for (let k = 0; k < 7; k++) { const q = at(62 + k * 9); ln(f, [add(q, mul(n, -10)), add(add(q, mul(n, 10)), mul(d, 4))], 2.2, '#b8a878', 0.85); }
+        const pm = at(138); f.raw(`<circle cx="${f1(pm[0])}" cy="${f1(pm[1])}" r="16" fill="${IRON.mid}" stroke="${INK}" stroke-width="4"/><circle cx="${f1(pm[0] - 5)}" cy="${f1(pm[1] - 5)}" r="5" fill="${IRON.lit}"/>`);
+        for (let i = 0; i < 6; i++) drawCoin(E[0] - 28 + i * 11 + (R0() - 0.5) * 6, E[1] + 6 + (R0() - 0.5) * 4, 12 + R0() * 3, (R0() - 0.5) * 20); }
+    });
+  }
   return mouth;
 }
 // the lid thrown back: its inside face toward us (clean dark boards, the straps' clenched nail ends, the pitch torn
