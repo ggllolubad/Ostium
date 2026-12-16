@@ -101,10 +101,15 @@ function ik(A, T, l1, l2, pick) {
 }
 function billman(path = 'base') {
   const f = new Fig(K.base(1201));
-  const h = 96, GY = 790, HH = h / 1.055;
-  const L = { neck: 0.37 * h, torso: 2.03 * h, thigh: 1.75 * h, shin: 1.57 * h, ank: 0.28 * h, ua: 1.43 * h, fa: 1.35 * h };
+  // HOUSE STATURE (Cole, 2026-12-16): the cast's stylised 6.4-head figure with the same 96 px head as every hero;
+  // the Billman stands 95% of the Duelist's height (6.25 heads) and is thick-set. Within that, segments stay measured:
+  //   chin-shoulder 0.33h (short thick neck)  shoulder-hip 1.85h  thigh 1.45h  shin 1.35h  ankle-sole 0.27h  = 5.25h
+  //   upper arm 1.3h, forearm to centre of fist 1.22h; widths: shoulders 2.05h > hips 1.65h > waist 1.5h
+  //   bill 6 ft against a man of about 168 cm = 6.8h: butt 1.3h behind the rear hand, hands 2.6h apart, head 1.86h
+  const HH = 96, h = HH * 1.055, GY = 790;
+  const L = { neck: 0.33 * h, torso: 1.85 * h, thigh: 1.45 * h, shin: 1.35 * h, ank: 0.27 * h, ua: 1.3 * h, fa: 1.22 * h };
   // legs: rear (near, right) braced almost straight, lead (far, left) bent; hips 0.45h apart in 3D, 0.22h on screen
-  const Pv = [286, 490], HN = add(Pv, [-21, 0]), HF = add(Pv, [21, -2]);
+  const Pv = [286, 528], HN = add(Pv, [-23, 0]), HF = add(Pv, [23, -2]);
   const AY = GY - L.ank;
   const reach = (Hp, k) => { const d = k * (L.thigh + L.shin), dy = AY - Hp[1]; return Math.sqrt(Math.max(0, d * d - dy * dy)); };
   const AN = [HN[0] - reach(HN, 0.99), AY], AF = [HF[0] + reach(HF, 0.9), AY];
@@ -114,15 +119,15 @@ function billman(path = 'base') {
   const lean = 10 * Math.PI / 180, N = add(Pv, [Math.sin(lean) * L.torso, -Math.cos(lean) * L.torso]);
   const C = add(lerp(N, Pv, 0.5), [-5, 0]);
   const S = B.spine(N, C, Pv, h);
-  const SN = add(N, [-38, 8]), SF = add(N, [38, 4]);          // shoulder joints 1.45h apart in 3D, 0.8h on screen
+  const SN = add(N, [-42, 8]), SF = add(N, [42, 4]);          // shoulder joints 1.45h apart in 3D, 0.8h on screen
   const HC = add(N, [20, -(L.neck + 0.5 * HH)]);              // chin 0.37h above the shoulder line, head a little forward
   // the bill: 6 ft. Rear fist at the right hip's front, lead fist 3h up the haft at 45 deg
   // Hands 3h (70 cm) apart on a 45 deg haft; the lead arm reaches forward and the lead wrist turns along the haft (a
   // forward guard is held that way: the lead hand rides the haft, the rear hand steers), so its fist is allowed a
   // larger wrist turn than the default square grip.
   const bd = E.norm([1, -1]), bA = Math.atan2(bd[1], bd[0]);
-  const WN = [322, 482], WF = add(WN, mul(bd, 3 * h));
-  const BUTT = add(WN, mul(bd, -1.5 * h)), SOCK = add(WF, mul(bd, 1.25 * h));
+  const WN = add(Pv, [38, -8]), WF = add(WN, mul(bd, 2.6 * h));
+  const BUTT = add(WN, mul(bd, -1.3 * h)), SOCK = add(WF, mul(bd, 1.04 * h)), HDS = 1.86 * h / 214;
   const EN = ik(SN, WN, L.ua, L.fa, back), EF = ik(SF, WF, L.ua, L.fa, (a, b) => (a[1] > b[1] ? a : b));
 
   f.joint('pelvis', Pv).joint('torso', S.at(0, 0.9), 'pelvis').joint('head', S.at(0.06, -0.06), 'torso');
@@ -169,31 +174,31 @@ function billman(path = 'base') {
     f.flat([bk[2], bk[3], bk[4], bk[5], bk[6], lerp(bk[6], a, 0.2), lerp(bk[2], b, 0.2)], '#3b2a1a', { op: 0.35 });
   }
   f.bone('upperarm_f');
-  f.part(limb(SF, EF, W(0.44), W(0.36), { p: [[0.4, 0.14, 0.2]] }), { fill: P.jackD, tex: 'quilt1201', texOp: 0.6 });
+  f.part(limb(SF, EF, W(0.493), W(0.403), { p: [[0.4, 0.14, 0.2]] }), { fill: P.jackD, tex: 'quilt1201', texOp: 0.6 });
   for (let i = 1; i < 4; i++) f.line([lp(SF, EF, i * 0.24, -W(0.2)), lp(SF, EF, i * 0.24 + 0.02, W(0.2))], 1, INK, { op: 0.4 });
   f.bone('forearm_f');
-  f.part(limb(EF, WF, W(0.37), W(0.29), { q: [[0.3, 0.14, 0.2]] }), { fill: P.jackD, tex: 'quilt1201', texOp: 0.6 });
+  f.part(limb(EF, WF, W(0.414), W(0.325), { q: [[0.3, 0.14, 0.2]] }), { fill: P.jackD, tex: 'quilt1201', texOp: 0.6 });
   for (let i = 1; i < 3; i++) f.line([lp(EF, WF, i * 0.3, -W(0.17)), lp(EF, WF, i * 0.3 + 0.02, W(0.15))], 1, INK, { op: 0.4 });
   couter(SF, EF, WF, P.steelD, mix(P.steelD, '#000', 0.3));
 
   // ================= FAR (LEFT) LEG, the lead leg, and the linen panel that hangs over it
   f.bone('thigh_f');
-  f.part(limb(HF, KF, W(0.62), W(0.42), { q: [[0.3, 0.16, 0.2]], folds: [[0.86, 'p', 0.3]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
+  f.part(limb(HF, KF, W(0.694), W(0.47), { q: [[0.3, 0.16, 0.2]], folds: [[0.86, 'p', 0.3]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
   f.bone('shin_f');
-  f.part(limb(KF, AF, W(0.42), W(0.27), { p: [[0.25, 0.25, 0.16]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
+  f.part(limb(KF, AF, W(0.47), W(0.302), { p: [[0.25, 0.25, 0.16]] }), { fill: hoseF, tex: 'weave1201', texOp: 0.45 });
   split(f, () => B.boot(f, AF, 1, 56, mix(P.boot, '#000', 0.12), { tex: 'mottle1201', knee: lerp(KF, AF, 0.58), kneeW: W(0.36), strap: true }), [['shin_f', side(AF, mul(ankle(KF, AF), -1), 17)], ['foot_f', side(AF, ankle(KF, AF), 17)]]);
   f.bone('shin_f');
   f.line([lp(KF, AF, 0.14, -W(0.2)), lp(KF, AF, 0.16, W(0.2))], 3.2, P.leather, { straight: true });
   G.poleyn(f, add(KF, [3, 2]), Math.atan2(AF[0] - KF[0], AF[1] - KF[1]) * -1, 24, P.steelD, mix(P.steelD, '#000', 0.25));
   f.flat(limb(lerp(KF, AF, 0.5), lerp(KF, AF, 0.9), W(0.34), W(0.3), { steps: 3 }), '#3b2a1a', { op: 0.4 });
   f.bone('thigh_f');
-  linenPanel(HF, KF, W(0.8), W(0.95), 1.25 * h, true);
+  linenPanel(HF, KF, W(0.82), W(0.98), 1.05 * h, true);
 
   // ================= NEAR (RIGHT) LEG, the rear leg, in front of the lead leg where they cross; its linen panel
   f.bone('thigh_n');
-  f.part(limb(HN, KN, W(0.64), W(0.42), { q: [[0.3, 0.14, 0.2]], folds: [[0.84, 'p', 0.3]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
+  f.part(limb(HN, KN, W(0.717), W(0.47), { q: [[0.3, 0.14, 0.2]], folds: [[0.84, 'p', 0.3]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
   f.bone('shin_n');
-  f.part(limb(KN, AN, W(0.42), W(0.27), { p: [[0.26, 0.24, 0.16]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
+  f.part(limb(KN, AN, W(0.47), W(0.302), { p: [[0.26, 0.24, 0.16]] }), { fill: P.hose, tex: 'weave1201', texOp: 0.45 });
   split(f, () => B.boot(f, AN, 1, 56, P.boot, { tex: 'mottle1201', knee: lerp(KN, AN, 0.6), kneeW: W(0.36), strap: true }), [['shin_n', side(AN, mul(ankle(KN, AN), -1), 17)], ['foot_n', side(AN, ankle(KN, AN), 17)]]);
   f.bone('shin_n');
   f.line([lp(KN, AN, 0.14, -W(0.2)), lp(KN, AN, 0.16, W(0.2))], 3.4, P.leather, { straight: true });
@@ -202,14 +207,14 @@ function billman(path = 'base') {
   f.flat(limb(lerp(KN, AN, 0.55), lerp(KN, AN, 0.92), W(0.32), W(0.28), { steps: 3 }), '#3b2a1a', { op: 0.38 });
   f.spatter(lerp(KN, AN, 0.5), 12, 10, '#3b2a1a');
   f.bone('thigh_n');
-  linenPanel(HN, KN, W(0.84), W(1.0), 1.25 * h, false);
+  linenPanel(HN, KN, W(0.86), W(1.02), 1.05 * h, false);
 
   // ================= TORSO
   f.bone('torso');
   f.part([S.at(-0.5, -0.02), S.at(-0.26, -0.13), S.at(0.12, -0.14), S.at(0.22, -0.02)], { fill: mix(P.mail, '#000', 0.25), tex: 'mail1201', texOp: 0.85 }); // back of the collar ring, behind the neck
-  const jackP = [[-0.1, 0.34, 0.26], [0.03, 0.86, 0.72], [0.2, 0.76, 0.88], [0.4, 0.68, 0.82], [0.6, 0.6, 0.78], [0.8, 0.66, 0.78], [1.0, 0.72, 0.8]];
+  const jackP = [[-0.1, 0.4, 0.3], [0.03, 0.92, 0.78], [0.2, 0.84, 0.92], [0.4, 0.74, 0.86], [0.6, 0.68, 0.82], [0.8, 0.72, 0.82], [1.0, 0.76, 0.82]];
   f.part(S.shape(jackP), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
-  const brigP = [[0.04, 0.82, 0.72], [0.2, 0.74, 0.86], [0.4, 0.66, 0.8], [0.6, 0.58, 0.76], [0.78, 0.62, 0.76]];
+  const brigP = [[0.04, 0.88, 0.76], [0.2, 0.82, 0.9], [0.4, 0.72, 0.84], [0.6, 0.66, 0.8], [0.78, 0.69, 0.8]];
   f.part(S.shape(brigP), { fill: P.russet, tex: 'weave1201', texOp: 0.5, shade: 0.42 });
   const wAt = v => {
     for (let i = 0; i < brigP.length - 1; i++) { const a = brigP[i], b = brigP[i + 1]; if (v >= a[0] && v <= b[0]) { const t = (v - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } }
@@ -245,8 +250,8 @@ function billman(path = 'base') {
 
   // ================= NECK: 0.18h shows below the jaw; its base disappears into the collar ring on the trapezius
   f.bone('head');
-  const NB = S.at(0.04, -0.04), NT = add(HC, [-4, 0.32 * HH]);
-  f.part(limb(NB, NT, W(0.46), W(0.4)), { fill: '#b8866a', shade: 0.5, tex: 'mottle1201', texOp: 0.3 });
+  const NB = S.at(0.04, -0.04), NT = add(HC, [-4, 0.3 * HH]);
+  f.part(limb(NB, NT, W(0.52), W(0.45)), { fill: '#b8866a', shade: 0.5, tex: 'mottle1201', texOp: 0.3 });
   f.flat(limb(lerp(NB, NT, 0.3), NT, W(0.44), W(0.4), { steps: 3 }), '#2a1712', { op: 0.3 });
   f.line([add(HC, [-0.1 * HH, 0.3 * HH]), add(NB, [6, -2])], 1.1, mix('#b8866a', '#000', 0.45), { op: 0.6 });
   // ================= COLLAR ring: front half over the neck's base, top at the trapezius line (0.17h above the shoulders)
@@ -310,7 +315,7 @@ function billman(path = 'base') {
   const BF = frame(BUTT, bA, 1);
   f.part(BF([[-2, -6.5], [20, -6.5, 1], [20, 6.5, 1], [-2, 6.5], [-18, 0, 1]]), { fill: P.steelD, shade: 0.45, inkW: 1.1, inkHeavy: 1.6, cast: false });
   f.flat(BF([[-18, 0], [-2, -6], [4, 0]]), mix(P.steelD, '#000', 0.3));
-  const HD = frame(SOCK, bA, 1);
+  const HD = frame(SOCK, bA, HDS);
   for (const y of [-6, 6]) { f.part(HD([[-64, y - 2], [2, y - 2.5], [2, y + 2.5], [-64, y + 2]]), { fill: P.steelD, shade: 0.4, inkW: 1, sharp: true }); for (let i = 0; i < 3; i++) f.rivet(HD([[-54 + i * 22, y]])[0], 1.6, '#8a8a86'); }
   f.part(HD([[70, -6], [92, -6], [102, -31, 1], [95, -33, 1]]), { fill: P.steelD, shade: 0.45, inkW: 1.2, sharp: true });
   const blade = [[10, 6, 1], [100, 6], [110, 12], [124, 30], [140, 38], [166, 41, 1], [161, 50], [153, 57], [130, 59], [96, 57, 1], [80, 42], [66, 29], [48, 24], [28, 28], [14, 22], [10, 6, 1]];
@@ -335,10 +340,10 @@ function billman(path = 'base') {
 
   // ================= NEAR (RIGHT) ARM
   f.bone('upperarm_n');
-  f.part(limb(SN, EN, W(0.48), W(0.38), { p: [[0.35, 0.18, 0.2]], q: [[0.4, 0.12, 0.2]] }), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
+  f.part(limb(SN, EN, W(0.538), W(0.426), { p: [[0.35, 0.18, 0.2]], q: [[0.4, 0.12, 0.2]] }), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
   for (let i = 1; i < 4; i++) f.line([lp(SN, EN, i * 0.24, -W(0.21)), lp(SN, EN, i * 0.24 + 0.02, W(0.21))], 1, INK, { op: 0.4 });
   f.bone('forearm_n');
-  f.part(limb(EN, WN, W(0.39), W(0.3), { q: [[0.3, 0.16, 0.2]], folds: [[0.1, 'p', 0.3]] }), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
+  f.part(limb(EN, WN, W(0.437), W(0.336), { q: [[0.3, 0.16, 0.2]], folds: [[0.1, 'p', 0.3]] }), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
   f.line([lp(EN, WN, 0.45, -W(0.18)), lp(EN, WN, 0.47, W(0.16))], 1, INK, { op: 0.4 });
   couter(SN, EN, WN, P.steel, P.steelD);
   f.line([lp(EN, WN, 0.2, -W(0.18)), lp(EN, WN, 0.22, W(0.17))], 2.4, P.leather, { straight: true });
@@ -346,7 +351,7 @@ function billman(path = 'base') {
   // rounded cap with a scalloped hem, bound in leather, tied to the collar with a point. It hangs off the shoulder and
   // flexes with it, so it lives on the torso bone.
   f.bone('torso');
-  const sA = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]) - Math.PI / 2, SP = frame(add(SN, [0, -4]), sA, 1);
+  const sA = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]) - Math.PI / 2, SP = frame(add(SN, [0, -4]), sA, 1.1);
   const cap = [[-34, 8], [-30, -12], [-14, -26], [8, -28], [26, -18], [36, 2], [34, 22], [24, 30, 1], [14, 24], [4, 34, 1], [-6, 26], [-16, 34, 1], [-26, 24], [-34, 26, 1]];
   f.part(SP(cap), { fill: P.russet, tex: 'weave1201', texOp: 0.5, shade: 0.5, k: 0.85 });
   f.line(SP([[-34, 25], [-26, 23], [-16, 32], [-6, 25], [4, 32], [14, 23], [24, 28], [34, 21]]), 2.6, P.leather);
@@ -361,4 +366,4 @@ function billman(path = 'base') {
   return f;
 }
 
-module.exports = { heroes: [{ key: 'billman', w: 790, h: 820, build: () => billman('base') }] };
+module.exports = { heroes: [{ key: 'billman', w: 740, h: 820, build: () => billman('base') }] };
