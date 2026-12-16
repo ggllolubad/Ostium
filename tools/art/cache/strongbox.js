@@ -245,6 +245,27 @@ function hasp(f, { torn = false } = {}) {
     ln(f, [add(top, [-54, 10]), add(top, [54, 10])], SO.w(2.4), '#9a9a96', 0.5);
     return b;
   };
+  // the padlock forced: its shackle sprung, the left leg pulled clean out of the body and swung up and out; the body
+  // hangs by its right leg alone, so it has dropped on that side (its left side down); the keyhole plate bent and scored
+  // where the bar bit
+  const lockBroken = (top) => {
+    const H = add(top, [26, 6]);           // the right leg's hole: the body hangs from here
+    const rot = (p, a, c) => { const d = sub(p, c), ca = Math.cos(a), sa = Math.sin(a); return add(c, [d[0] * ca - d[1] * sa, d[0] * sa + d[1] * ca]); };
+    const B = p => rot(add(top, p), -0.55, H);
+    // the shackle: up from the hole, over the staple, and its free leg sprung out to the left, clear of the body
+    const sh = [H, add(top, [30, -36]), add(top, [0, -58]), add(top, [-30, -40]), add(top, [-50, -22]), add(top, [-66, -4])];
+    SO.tube(f, p => p, sh, 14, IRON);
+    const b = [[-58, 0], [58, 0], [64, 110], [0, 136], [-64, 110]].map(B);
+    slabR(f, b, [8, -6], IRON, { frontLum: 0.58, smooth: true });
+    SO.tube(f, p => p, [add(top, [27, -16]), H], 14, IRON, { straight: true });   // the leg going into its hole, over the body's edge
+    const hole = B([-26, 4]); f.raw(`<ellipse cx="${f1(hole[0])}" cy="${f1(hole[1])}" rx="9" ry="5" fill="#050403" transform="rotate(${f1(-0.55 * 57.3)} ${f1(hole[0])} ${f1(hole[1])})"/>`);
+    f.raw(`<path d="${pd([[-8, 46], [8, 46], [5, 76], [-5, 76]].map(B))}" fill="#050403"/>`); { const k = B([0, 46]); f.raw(`<circle cx="${f1(k[0])}" cy="${f1(k[1])}" r="11" fill="#050403"/>`); }
+    fillP(f, [[-22, 32], [20, 30], [26, 40], [-18, 44]].map(B), '#5a5a5c', 1, SO.w(1.8));
+    for (const [a0, a1] of [[[-30, 60], [-4, 52]], [[10, 82], [34, 70]], [[-20, 90], [6, 96]]]) ln(f, [B(a0), B(a1)], SO.w(2), '#b8b8b0', 0.8);
+    for (let k = 0; k < 3; k++) SO.rivet(f, B([-40 + k * 40, 14]), 6, IRON);
+    rustFrom(f, B([26, 112]), 30);
+    return b;
+  };
   if (!torn) {
     // the hinge knuckle on the lid, the plate hanging from it over the seam, the staple through its slot
     const k = LF(0.5, 0.36);
@@ -268,7 +289,7 @@ function hasp(f, { torn = false } = {}) {
     f.raw(`<path d="${pd([[-14, -26], [14, -26], [14, 26], [-14, 26]].map(R))}" fill="#050403"/>`);
     for (const x of [-20, 20]) { const n0 = R([x, -120]), n1 = add(n0, [x * 0.4, 40]); ln(f, [n0, n1], 9, INK); ln(f, [n0, n1], 5, '#6a6a6a'); fillP(f, [add(n1, [-5, -12]), add(n1, [7, -8]), add(n1, [2, 6])], '#8a6c48', 1, SO.w(1.4)); }
     SO.tube(f, p => p, [add(staple, [-10, 18]), add(staple, [-10, -22]), add(staple, [10, -22]), add(staple, [10, 18])], 10, IRON);
-    lock(add(staple, [0, 40]));
+    lockBroken(add(staple, [0, 40]));
   }
 }
 // the inside: the walls' top edges as a lit rim, the dark interior with the far inside walls, the goods within
@@ -289,21 +310,35 @@ function insideOpen(f) {
     SO.face(f, lw, OAKIN, { lum: 0.18, noInk: true });
     // the goods, packed to about a third down: an oilcloth bundle tied with cord, a small sack, a few dull coins, straw
     const lev = 0.07, G = (u, v) => add(BT(u, v), [0, BH * lev]);
-    for (let i = 0; i < 40; i++) { const p = G(0.06 + f.r() * 0.9, 0.08 + f.r() * 0.8), a = f.r() * Math.PI, l = 24 + f.r() * 30; ln(f, [p, add(p, [Math.cos(a) * l, Math.sin(a) * l * 0.4])], SO.w(2.4), f.r() < 0.5 ? '#8a7440' : '#5a4a28', 0.85); }
+    // the bed everything lies on: packing straw over sacking, filling the box to just under its rim (a surface the
+    // goods rest ON, with their shadows in it; nothing hangs in the dark)
+    SO.face(f, [G(0, 0), G(1, 0), G(1, 1), G(0, 1)], SO.mat('#5a4a2c', 'matte', { lit: '#8a7444' }), { lum: 0.5, noInk: true });
+    for (let i = 0; i < 160; i++) { const p = G(0.02 + f.r() * 0.96, 0.02 + f.r() * 0.96), a = (f.r() - 0.5) * 0.9 + (f.r() < 0.5 ? 0 : Math.PI), l = 18 + f.r() * 34;
+      ln(f, [p, add(p, [Math.cos(a) * l, Math.sin(a) * l * 0.3])], SO.w(1.8 + f.r() * 1.2), f.r() < 0.5 ? '#b89c5c' : f.r() < 0.6 ? '#2a2010' : '#7a6438', 0.85); }
+    const shadowOn = (c, rx, ry, op = 0.6) => f.raw(`<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(rx)}" ry="${f1(ry)}" fill="#0a0604" opacity="${op}"/>`);
     // a long parcel in waxed oilcloth lying along the box: a rounded log of cloth, its ends folded in, tied with two
     // cords that run round it (each a curve across its width, the far side hidden)
     const bc = G(0.33, 0.5), PL = 250, PR = 62;
+    shadowOn(add(bc, [30, PR - 14]), PL + 20, 26);
     const parcel = [add(bc, [-PL, 10]), add(bc, [-PL + 20, -PR + 6]), add(bc, [-PL + 70, -PR - 6]), add(bc, [PL - 70, -PR - 10]), add(bc, [PL - 16, -PR + 4]), add(bc, [PL, 6]), add(bc, [PL - 20, PR - 8]), add(bc, [-PL + 20, PR - 4])];
     SO.face(f, parcel, SO.mat('#4e4a36', 'matte', { lit: '#8a8462' }), { lum: 0.62, smooth: true, ink: SO.INKH });
     ln(f, [add(bc, [-PL + 60, -PR + 8]), add(bc, [PL - 60, -PR + 2])], SO.w(4), '#9a9470', 0.5, false);   // the lit crown of the roll
     for (const x of [-PL + 38, PL - 38]) ln(f, [add(bc, [x, -PR + 14]), add(bc, [x + (x < 0 ? 18 : -18), 0]), add(bc, [x, PR - 14])], SO.w(2), INK, 0.6, false);   // the folded ends
     for (const x of [-120, 110]) { const cord = [add(bc, [x - 6, -PR - 6]), add(bc, [x - 14, -PR * 0.3]), add(bc, [x - 12, PR * 0.4]), add(bc, [x - 2, PR - 4])]; SO.tube(f, p => p, cord, 9, SO.mat('#8a6a3a', 'matte', { lit: '#c8a46a' })); }
     for (let k = 0; k < 5; k++) ln(f, [add(bc, [-200 + k * 90, -PR + 10]), add(bc, [-190 + k * 90 + 14, PR - 14])], SO.w(1.6), '#1a1810', 0.35, false);
-    const sc = G(0.74, 0.42), sack = [add(sc, [-120, 46]), add(sc, [-110, -40]), add(sc, [-40, -86]), add(sc, [10, -120]), add(sc, [40, -90]), add(sc, [110, -40]), add(sc, [120, 46])];
+    for (let i = 0; i < 18; i++) { const p = add(bc, [-PL + 30 + f.r() * (2 * PL - 60), PR - 18 + f.r() * 10]), a = -0.3 + f.r() * 0.6, l = 16 + f.r() * 20; ln(f, [p, add(p, [Math.cos(a) * l, -Math.abs(Math.sin(a)) * l * 0.6 - 6])], SO.w(2), f.r() < 0.5 ? '#a88e52' : '#6a5630', 0.9); }
+    // coins: spilled from the sack onto the straw behind and beside it (drawn before the sack: they lie further back). Each lies
+    // flat on whatever is under it (the bed, or another coin in a short stack), with a shadow pressed into the straw
+    const coin = (p, rx, tilt = 0) => { f.raw(`<g transform="rotate(${f1(tilt)} ${f1(p[0])} ${f1(p[1])})"><ellipse cx="${f1(p[0] + 4)}" cy="${f1(p[1] + 5)}" rx="${f1(rx + 3)}" ry="${f1(rx * 0.42 + 3)}" fill="#0a0604" opacity="0.6"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 3)}" rx="${f1(rx + 2.5)}" ry="${f1(rx * 0.42 + 2.5)}" fill="${INK}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 2)}" rx="${f1(rx)}" ry="${f1(rx * 0.42)}" fill="#4a3e26"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(rx * 0.42)}" fill="#7a6a4a" stroke="${INK}" stroke-width="2"/><ellipse cx="${f1(p[0] - 3)}" cy="${f1(p[1] - 2)}" rx="${f1(rx * 0.55)}" ry="${f1(rx * 0.2)}" fill="#b0a078"/></g>`); };
+    // (on the bed behind and to the right of the sack, where the straw shows above the front wall)
+    const spill = [[150, -48, 16, 0], [196, -62, 16, -6], [236, -50, 15, 4], [178, -86, 15, 2], [262, -80, 15, 0], [128, -70, 14, -3], [300, -60, 14, 3]];
+    for (const [dx, dy, rx, t] of spill) coin(add(G(0.74, 0.42), [dx, dy]), rx, t);
+    coin(add(G(0.74, 0.42), [222, -40]), 16, 0); coin(add(G(0.74, 0.42), [223, -47]), 16, 3); coin(add(G(0.74, 0.42), [221, -54]), 16, -2);   // a short stack
+    const sc = G(0.74, 0.42);
+    shadowOn(add(sc, [24, 40]), 150, 28);
+    const sack = [add(sc, [-120, 46]), add(sc, [-110, -40]), add(sc, [-40, -86]), add(sc, [10, -120]), add(sc, [40, -90]), add(sc, [110, -40]), add(sc, [120, 46])];
     SO.face(f, sack, SO.mat('#6a5232', 'matte', { lit: '#a8885a' }), { lum: 0.66, smooth: true, ink: SO.INKH });
     SO.tube(f, p => p, [add(sc, [-30, -96]), add(sc, [0, -84]), add(sc, [34, -94])], 8, SO.mat('#4a3a22', 'matte'));
-    for (let k = 0; k < 7; k++) { const p = G(0.55 + f.r() * 0.35, 0.65 + f.r() * 0.25), rx = 16 + f.r() * 5;
-      f.raw(`<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx + 2.5)}" ry="${f1(rx * 0.42 + 2.5)}" fill="${INK}"/><ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(rx * 0.42)}" fill="#7a6a4a"/><ellipse cx="${f1(p[0] - 3)}" cy="${f1(p[1] - 2)}" rx="${f1(rx * 0.55)}" ry="${f1(rx * 0.2)}" fill="#b0a078"/>`); }
     // the shadow the front wall throws into the box, and the light falling in from the upper left on the far wall
     fillP(f, [BT(0, WALL), BT(1, WALL), BT(1, 0.42), BT(0, 0.3)], '#000', 0.55);
     f.raw(`<path d="${pd(inner)}" fill="${D.hatch}" opacity="0.3"/>`);
