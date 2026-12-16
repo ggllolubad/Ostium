@@ -2214,7 +2214,7 @@ var _shrine_busy := false
 func show_shrine() -> void:
 	Telemetry.where("descent: shrine")
 	_place_music("shrine")
-	_screen("", "", _room_art(), true)
+	_screen("", "", STAGE_GROUND, true)
 	UiFlair.wipe(get_tree(), "shrine:%s" % Run.r.get("at", ""))
 	_shrine_busy = false
 	var A: Dictionary = _json_anchors("res://assets/art/shrine/anchors.json")
@@ -2259,9 +2259,9 @@ func show_shrine() -> void:
 	var slips: Array = []
 	var ctx := {"rig": rig, "A": A, "at": at, "line": line, "flames": flames, "dark": dark, "warm": warm, "gold_l": gold_l, "co": co, "slips": slips}
 	var acts := [
-		["Offer blood (6 max HP from %s): receive a relic" % String(hard.get("name", "the hardiest")), "blood", can_blood,
+		["Offer blood (%s, 6 max HP): a relic" % String(hard.get("name", "the hardiest")), "blood", can_blood,
 			"" if can_blood else "The company can carry no more relics; the saint asks for nothing."],
-		["Gaze into the font (18 stress, every hero): receive gear", "fear", true, ""],
+		["Gaze into the font (18 stress, every hero): gear", "fear", true, ""],
 		["Pray (%d gold): heal 10, shed 10 stress" % pray_cost, "prayer", int(Run.r.gold) >= pray_cost, "" if int(Run.r.gold) >= pray_cost else "You cannot pay for this."],
 		["Leave: walk on", "leave", true, ""]]
 	var x := 50.0
@@ -2540,7 +2540,7 @@ func show_cache(n: Dictionary) -> void:
 	Telemetry.where("descent: cache")
 	_place_music("event")
 	var opened := n.has("cache_spoils")
-	_screen("", "", _room_art(), true)
+	_screen("", "", STAGE_GROUND, true)
 	UiFlair.wipe(get_tree(), "cache:%s" % Run.r.get("at", ""))
 	var A: Dictionary = _cache_anchors()
 	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
@@ -2671,11 +2671,16 @@ func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void
 		go.modulate.a = 0.0
 		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.4 + 0.2 * n.cache_spoils.gains.size()))
 
-## The stage the bespoke stops share (the cache, the shrine): the world pushed far back (darker, a floor of shadow for
-## the thing to stand on), the company's lantern pooling warm from the upper left and breathing, the corners lost in dark.
+## The ground the bespoke stops stand on, the same in every world (Cole, 2026-12-16: the cache and the shrine may repeat
+## from world to world "as long as we make the background ambiguous"): open dark ground under mist, nothing that names a
+## place (tools/art/stage/ground.js).
+const STAGE_GROUND := "res://assets/art/stage/ground.webp"
+
+## The stage the bespoke stops share (the cache, the shrine): the ground pushed back (darker, a floor of shadow for the
+## thing to stand on), the company's lantern pooling warm from the upper left and breathing, the corners lost in dark.
 func _stage_backdrop(lamp_c: Vector2) -> void:
 	var shade := ColorRect.new()
-	shade.color = Color(0.05, 0.03, 0.02, 0.55)
+	shade.color = Color(0.05, 0.03, 0.02, 0.2)
 	shade.size = size
 	Stage.bleed(shade)
 	screen.add_child(shade)
