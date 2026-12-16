@@ -212,9 +212,9 @@ function billman(path = 'base') {
   // ================= TORSO
   f.bone('torso');
   f.part([S.at(-0.5, -0.02), S.at(-0.26, -0.13), S.at(0.12, -0.14), S.at(0.22, -0.02)], { fill: mix(P.mail, '#000', 0.25), tex: 'mail1201', texOp: 0.85 }); // back of the collar ring, behind the neck
-  const jackP = [[-0.1, 0.4, 0.3], [0.03, 0.92, 0.78], [0.2, 0.84, 0.92], [0.4, 0.74, 0.86], [0.6, 0.68, 0.82], [0.8, 0.72, 0.82], [1.0, 0.76, 0.82]];
+  const jackP = [[-0.1,0.372,0.279],[0.03,0.856,0.725],[0.2,0.781,0.856],[0.4,0.688,0.8],[0.6,0.632,0.763],[0.8,0.67,0.763],[1.0,0.707,0.763]];
   f.part(S.shape(jackP), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
-  const brigP = [[0.04, 0.88, 0.76], [0.2, 0.82, 0.9], [0.4, 0.72, 0.84], [0.6, 0.66, 0.8], [0.78, 0.69, 0.8]];
+  const brigP = [[0.04,0.818,0.707],[0.2,0.763,0.837],[0.4,0.67,0.781],[0.6,0.614,0.744],[0.78,0.642,0.744]];
   f.part(S.shape(brigP), { fill: P.russet, tex: 'weave1201', texOp: 0.5, shade: 0.42 });
   const wAt = v => {
     for (let i = 0; i < brigP.length - 1; i++) { const a = brigP[i], b = brigP[i + 1]; if (v >= a[0] && v <= b[0]) { const t = (v - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } }
