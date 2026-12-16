@@ -385,15 +385,15 @@ function billman(path = 'base') {
     f.part(tb, { fill: '#c7bc9e', tex: 'weave1201', texOp: 0.45, shade: 0.42 });
     f.line([...tb, tb[0]], 2.4, '#4a3a2a', { op: 0.9 });
     // the abbey door is the Shieldmate's cross: centred on the breastbone, laid on the chest, turning away with it
-    const DQ = q => onChest(brigP, q[0] * 3.6 / h, 0.4 + q[1] * 3.6 / L.torso);
+    const DQ = q => onChest(brigP, q[0] * 4.1 / h, 0.4 + q[1] * 4.1 / L.torso);
     // the emblem, like a Templar cross on a surcoat: a flat shape of dark umber cloth sewn on, an arched doorway with
     // its threshold, edged with stitching. No planks, hinges or handle: it is a sign, not a door.
     const door = [[-8.5, 14, 1], [-8.5, -2], [-6.5, -10], [0, -13.5], [6.5, -10], [8.5, -2], [8.5, 14, 1]];
-    f.part(door.map(DQ), { fill: '#6a4a2e', shade: 0.2, inkW: 1.2, cast: false, tex: 'weave1201', texOp: 0.3 });      // the arch, umber cloth
+    f.part(door.map(DQ), { fill: '#8a5630', shade: 0.15, inkW: 1.6, cast: false, tex: 'weave1201', texOp: 0.25 });     // the arch, a warm umber cloth
     const inner = [[-4.6, 14, 1], [-4.6, 0], [-3.4, -5.6], [0, -7.6], [3.4, -5.6], [4.6, 0], [4.6, 14, 1]];
-    f.part(inner.map(DQ), { fill: '#1a100a', shade: 0.15, inkW: 0.8, cast: false });                               // the dark doorway
-    f.part([[-14, 14], [14, 14], [14, 18], [-14, 18]].map(DQ), { fill: '#6a4a2e', shade: 0.2, inkW: 1.2, cast: false, sharp: true });   // the threshold, wider than the door
-    f.stitches([...door, door[0]].map(q => DQ([q[0] * 0.9, q[1] * 0.94 + 0.5])), '#c8b48a', 0.9);
+    f.part(inner.map(DQ), { fill: '#3e2414', shade: 0.1, inkW: 0.9, cast: false });                                // the doorway
+    f.part([[-14, 14], [14, 14], [14, 18], [-14, 18]].map(DQ), { fill: '#8a5630', shade: 0.15, inkW: 1.6, cast: false, sharp: true });   // the threshold, wider than the door
+    f.stitches([...door, door[0]].map(q => DQ([q[0] * 0.9, q[1] * 0.94 + 0.5])), '#e8d8b0', 1);
     f.flat(ell(S.at(-0.05, 0.62), 12, 7, 0.2, 10), '#3b2a1a', { op: 0.3 });
     f.stitches([S.at(0.5, 0.08), S.at(0.7, 0.26)], '#8a7a5a', 1);
   }
@@ -517,9 +517,20 @@ function billman(path = 'base') {
     const ropes = LOOPS.map(loopPts);
     for (const k of [2, 1, 0]) {
       const pts = ropes[k];
-      f.line(pts, 9.5, '#2a1d12'); f.line(pts, 6.8, k === 0 ? '#d4c095' : '#cbb58a');
-      f.line(pts.map(q => add(q, [1.2, 1.4])), 2, '#8a7450', { op: 0.6 });                     // its shadow side
-      for (let i = 0; i < pts.length - 1; i++) for (const tt of [0.25, 0.75]) { const q = lerp(pts[i], pts[i + 1], tt), dd3 = E.norm(sub(pts[i + 1], pts[i])), nn = [-dd3[1], dd3[0]]; f.line([add(q, mul(nn, -2.6)), add(add(q, mul(nn, 2.6)), mul(dd3, 3))], 1, '#7a6440', { op: 0.8 }); }
+      // laid rope: three strands twisted together. Drawn as the strands themselves: a slanted ridge every 4.5 px
+      // along the rope, each a lit crest and a dark groove, so it reads as woven hemp, not a smooth noodle
+      f.line(pts, 10, '#2a1d12'); f.line(pts, 7.4, k === 0 ? '#c4ad7e' : '#b79f70');
+      let acc = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const A0 = pts[i], A1 = pts[i + 1], L0 = E.len(sub(A1, A0)), dd3 = E.norm(sub(A1, A0)), nn = [-dd3[1], dd3[0]];
+        for (let d = (4.5 - acc % 4.5) % 4.5; d < L0; d += 4.5) {
+          const q = add(A0, mul(dd3, d));
+          f.line([add(add(q, mul(nn, -3.5)), mul(dd3, -2.2)), add(add(q, mul(nn, 3.5)), mul(dd3, 2.2))], 1.4, '#4a3820', { op: 0.9 });    // groove
+          f.line([add(add(q, mul(nn, -2.6)), mul(dd3, -0.2)), add(add(q, mul(nn, 1.2)), mul(dd3, 2.2))], 1.2, '#eadcb4', { op: 0.85 });   // lit crest
+        }
+        acc += L0;
+      }
+      f.line(pts.map(q => add(q, [1.4, 1.8])), 1.6, '#5a4630', { op: 0.55 });                  // shadow side
     }
     // one cord binds the turns together where they cross the front of the shoulder
     { const q = ropes[1][9], q2 = ropes[1][10], dd3 = E.norm(sub(q2, q)), nn = [-dd3[1], dd3[0]]; for (let j = -1; j <= 1; j++) f.line([add(add(q, mul(nn, -15)), mul(dd3, j * 3)), add(add(q, mul(nn, 15)), mul(dd3, j * 3))], 1.8, '#3a2a1c', { straight: true }); }
