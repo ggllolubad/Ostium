@@ -197,7 +197,7 @@
    {"text": "Events are choices. Each option says what it costs and what it might give; some are gambles. Leaving is always an option. As the doom rises, unvisited events turn into fights."}
   ]},
   "cache": {"title": "Hidden Caches", "group": "The Descent", "speaker": "abbot", "steps": [
-   {"text": "A hidden cache is sealed. Opening it spends one tool; with none, you walk past it."}
+   {"text": "A hidden cache is sealed. Prying it open spends one tool, and what it held is laid out for you; with no tools, leave it and walk on."}
   ]},
   "waypoint": {"title": "The Waypoint", "group": "The Descent", "speaker": "abbot", "steps": [
    {"text": "The waypoint is guarded: beat its guardian, take a Legendary, and the chapter house beyond is the one safe room midway. For gold: a full heal, a respite from stress that also lifts Dread, an injury treated, runes set at the forge, the market, or a card struck from a hero's deck."}

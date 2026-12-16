@@ -1639,8 +1639,7 @@ func _enter(n: Dictionary) -> void:
 			else:
 				show_waypoint()
 		"hidden":
-			Tutor.offer.call_deferred("cache")
-			_done_node(Run.hidden_cache())
+			show_cache(n)
 		_:
 			_done_node("")
 
@@ -1762,19 +1761,29 @@ func _resolve_option(n: Dictionary, o: Dictionary) -> void:
 	var res := Run.apply_option(o)
 	_writ(Run.event_for(n).title, Run.world_name(), "", "event")
 	_story_art(_event_art(Run.event_for(n)), STORY_ART_POS, STORY_ART_SIZE)
-	var t := _rich("[i]" + String(res.text) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 260), 24)
+	var gains: Array = res.get("gains", [])
+	var t := _rich("[i]" + String(res.text) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 200 if not gains.is_empty() else 260), 24)
 	UiFlair.write_in(t, 0.9, 0.1)
-	if not res.notes.is_empty():
-		_page_rule(Vector2(STORY_X, 470))
-		var lines := []
-		for nt in res.notes:
+	# what the choice cost or changed, in red; the things it gave are laid out below as objects (playtest 2026-12-16)
+	var lines := []
+	var given := RegEx.create_from_string("^(relic|gear|rune): |^\\+\\d+ (gold|food|light|medicine|tools)$")
+	for nt in res.notes:
+		if gains.is_empty() or given.search(String(nt)) == null:
 			lines.append(_with_icons(String(nt)))
-		_rich("[color=#7a2a1a]" + "\n".join(lines) + "[/color]", Vector2(STORY_X, 496), Vector2(STORY_W, 150), 21)
+	var y := 410.0 if not gains.is_empty() else 470.0
+	if not lines.is_empty() or not gains.is_empty():
+		_page_rule(Vector2(STORY_X, y))
+		y += 24.0
+	if not lines.is_empty():
+		_rich("[color=#7a2a1a]" + "\n".join(lines) + "[/color]", Vector2(STORY_X, y), Vector2(STORY_W, 150 if gains.is_empty() else 60), 21)
+		y += 62.0
+	_spoils_row(gains, Vector2(STORY_X, y), STORY_W)
+	var by := 760.0 if not gains.is_empty() else 720.0   # under the spoils' tiles
 	if res.get("fight", false):
 		n.type = "combat"
-		_go("Fight", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _fight(n))
+		_go("Fight", Vector2(STORY_X + STORY_W / 2 - 200, by), Vector2(400, 70), func(): _fight(n))
 	else:
-		_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _done_node(""))
+		_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, by), Vector2(400, 70), func(): _done_node(""))
 
 ## The story page shared by events, shrines and field camps (2026-12-04: they were wide bars on empty parchment): a
 ## large framed illustration on the left, the text set like a page on the right, each choice a slip with its name in
@@ -2202,9 +2211,105 @@ func show_shrine() -> void:
 	var y := 440.0
 	for o in opts:
 		var k: String = o[1]
-		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _done_node(Run.shrine(k)), bool(o[2]))
+		_slip(String(o[0]), Vector2(STORY_X, y), STORY_W, func(): _shrine_done(Run.shrine(k)), bool(o[2]))
 		y += 96.0
 	_btn("Leave", FOOT_R, Vector2(220, 52), func(): _done_node(""))
+
+## The shrine's answer on its own page, with whatever it gave laid out (playtest 2026-12-16: it was a passing note on
+## the chart). The room is done once the choice is made, so a reload goes on to the chart, not back to the font.
+func _shrine_done(text: String) -> void:
+	var gains: Array = Run.gains.duplicate(true)
+	Run.r.resolving = ""
+	Run.save()
+	_outcome_page("A Shrine", "shrine", _vignette("shrine"), text, gains)
+
+## A stop's result page: the picture, what happened, what was taken, and Onward to the chart.
+func _outcome_page(title: String, ink: String, art: String, text: String, gains: Array) -> void:
+	_writ(title, Run.world_name(), "", ink)
+	_story_art(art, STORY_ART_POS, STORY_ART_SIZE)
+	var t := _rich("[i]" + UiFlair.initial(text, 58) + "[/i]", Vector2(STORY_X, 196), Vector2(STORY_W, 190), 24)
+	UiFlair.write_in(t, 0.8, 0.1)
+	if not gains.is_empty():
+		_page_rule(Vector2(STORY_X, 400))
+		_spoils_row(gains, Vector2(STORY_X, 430), STORY_W)
+	_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _done_node(""))
+
+# ================================================================== hidden cache
+## A hidden cache is a stop with a choice, like an event (playtest 2026-12-16: it opened or failed silently on the
+## chart): pry it open for one tools, or leave it sealed. What it held is then laid out on the page. The result is kept
+## on the room, so a reload shows the same spoils instead of a second cache.
+func show_cache(n: Dictionary) -> void:
+	Telemetry.where("descent: cache")
+	_place_music("event")
+	var art := _vignette("cache")
+	if n.has("cache_spoils"):
+		_outcome_page("A Hidden Cache", "hidden", art, String(n.cache_spoils.text), n.cache_spoils.gains)
+		return
+	_writ("A Hidden Cache", Run.world_name(), "", "hidden")
+	Tutor.offer.call_deferred("cache")
+	_story_art(art, STORY_ART_POS, STORY_ART_SIZE)
+	_counter("tools", str(int(Run.r.supplies.get("tools", 0))), Vector2(1330, 150))
+	var t := _rich("[i]" + UiFlair.initial("Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it.", 58) + "[/i]",
+		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
+	UiFlair.write_in(t, 0.9, 0.2)
+	_page_rule(Vector2(STORY_X, 410))
+	var tools := int(Run.r.supplies.get("tools", 0))
+	var holds := "gold and a rune" + (", and gear" if bool(Run.shape().get("cache_gear", false)) else "")
+	var pry := _slip("Pry it open (1 tools): %s" % holds, Vector2(STORY_X, 440), STORY_W, func():
+		var text := Run.hidden_cache()
+		n.cache_spoils = {"text": text, "gains": Run.gains.duplicate(true)}
+		Run.save()
+		Sfx.play("ui.open")
+		show_cache(n), tools >= 1)
+	if tools < 1:
+		pry.tooltip_text = "The company has no tools. Merchants and the camp's market sell them."
+	_slip("Leave it sealed: the company presses on", Vector2(STORY_X, 536), STORY_W, func(): _done_node(""))
+
+## The things a stop handed over, laid out as objects (playtest 2026-12-16): each on its own parchment tile, its icon
+## large, the name in small capitals and what it is or does beneath; hover a tile for its full text. Up to three a row.
+func _spoils_row(gains: Array, pos: Vector2, w: float) -> void:
+	if gains.is_empty():
+		return
+	var per := mini(3, gains.size())
+	var gap := 18.0
+	var tw: float = minf(214.0, (w - gap * (per - 1)) / per)
+	var th := 226.0
+	var x0: float = pos.x + (w - (per * tw + (per - 1) * gap)) / 2.0
+	# the tiles sit in a holder, so the writ's own settling (UiFlair.settle, on the screen's children) leaves their
+	# entrance alone
+	var holder := Control.new()
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(holder)
+	for i in gains.size():
+		var g: Dictionary = gains[i]
+		var at := Vector2(x0 + (i % per) * (tw + gap), pos.y + floorf(i / float(per)) * (th + 12.0))
+		var tile := _panel(at, Vector2(tw, th), holder)
+		tile.mouse_filter = Control.MOUSE_FILTER_PASS
+		tile.tooltip_text = "%s\n%s" % [g.name, g.text]
+		var ic := UiStyle.icon_rect(String(g.icon), Vector2((tw - 100) / 2.0, 14), 100)
+		tile.add_child(ic)
+		var nl := UiStyle.label(String(g.name), 20, UiStyle.font_sc, UiStyle.INK)
+		nl.position = Vector2(8, 120)
+		nl.size = Vector2(tw - 16, 26)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.clip_text = true
+		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(nl)
+		var dl := UiStyle.label(String(g.text), 15, UiStyle.font_it, UiStyle.BROWN)
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dl.max_lines_visible = 3
+		dl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(dl)
+		dl.position = Vector2(12, 150)
+		dl.custom_minimum_size = Vector2(tw - 24, 0)
+		dl.size = Vector2(tw - 24, 66)
+		# set out a beat apart, each settling down onto the page
+		tile.modulate = Color(1, 1, 1, 0)
+		tile.position.y -= 18.0
+		var tw2 := tile.create_tween().set_parallel(true)
+		tw2.tween_property(tile, "modulate", Color.WHITE, 0.25).set_delay(0.5 + i * 0.15)
+		tw2.tween_property(tile, "position:y", at.y, 0.3).set_delay(0.5 + i * 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func show_field_camp() -> void:
 	Telemetry.where("descent: field camp")
@@ -2455,6 +2560,11 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back 
 ## hero's bars ("34 -> 48"). The chapter house's services stand beneath as four tiles with their icons.
 func show_waypoint() -> void:
 	Telemetry.where("descent: waypoint")
+	# the camp is the room being resolved until the company leaves it (playtest 2026-12-16): after the guardian's
+	# spoils it opened with no room marked, so Back from The Company went to the chart, and a reload lost the camp
+	if String(Run.node(Run.r.at).get("type", "")) == "waypoint" and String(Run.r.get("resolving", "")) != String(Run.r.at):
+		Run.r.resolving = Run.r.at
+		Run.save()
 	_place_music("camp")
 	_writ("The Camp", "A dry chapter house the living still hold.", "", "waypoint")
 	Tutor.offer.call_deferred("waypoint")

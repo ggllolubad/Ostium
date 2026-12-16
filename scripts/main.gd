@@ -2011,7 +2011,7 @@ func _show_ordo_full(animate := true) -> void:
 	ordo_full.position = Vector2((1600.0 - total) / 2.0, 112)
 	ordo_full.size = Vector2(total, ch + 40)
 	ordo_full.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	ordo_full.tooltip_text = "Pick a card up and move it to change the order."
+	ordo_full.tooltip_text = "Pick a card up and move it to change the order. Right-click a card to take it out."
 	ordo_full.gui_input.connect(_ordo_full_input)
 	ordo_slots = []
 	ordo_step = cw + gap
@@ -2073,8 +2073,9 @@ func _show_ordo_full(animate := true) -> void:
 			slot.add_child(fz)
 		if animate:
 			var tw := create_tween().set_parallel(true)
-			tw.tween_property(slot, "position", final_pos, 0.22).set_delay(i * 0.04).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			tw.tween_property(slot, "modulate", Color.WHITE, 0.16).set_delay(i * 0.04)
+			# quick (playtest 2026-12-16: the drop took too long): 0.12 s a card, 0.015 s between them
+			tw.tween_property(slot, "position", final_pos, 0.12).set_delay(i * 0.015).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(slot, "modulate", Color.WHITE, 0.08).set_delay(i * 0.015)
 	slot_detail.visible = false
 
 func _hide_ordo_full() -> void:
@@ -2084,14 +2085,27 @@ func _hide_ordo_full() -> void:
 	ordo_slots = []
 	ordo_drag = -1
 
-## A press on one of the dropped-down cards picks it up.
+## A press on one of the dropped-down cards picks it up; a right-click (or Shift + click) takes it out of the Ordo, as
+## on the strip's slots (playtest 2026-12-16), and the cards stay down without it.
 func _ordo_full_input(ev: InputEvent) -> void:
-	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or resolving or ordo_drag >= 0:
+	if not (ev is InputEventMouseButton and ev.pressed) or resolving or ordo_drag >= 0:
+		return
+	var rm: bool = ev.button_index == MOUSE_BUTTON_RIGHT or (ev.button_index == MOUSE_BUTTON_LEFT and ev.shift_pressed)
+	if ev.button_index != MOUSE_BUTTON_LEFT and not rm:
 		return
 	var lp: Vector2 = ordo_full.get_local_mouse_position()
 	var i := int(floor(lp.x / maxf(1.0, ordo_step)))
 	if i < 0 or i >= ordo_slots.size() or lp.x - i * ordo_step > ordo_cw:
 		return   # the gap between two cards
+	if rm:
+		ordo_full.accept_event()
+		if coop_on() and not owns_hero(int(plan[i].hero)):
+			return   # co-op: only your own cards come out (the strip's partner slots are not yours either)
+		_hide_ordo_full()
+		remove_slot(i)
+		if not plan.is_empty():
+			_show_ordo_full(false)
+		return
 	ordo_drag = i
 	ordo_drag_to = i
 	var sl: Control = ordo_slots[i]
@@ -2151,8 +2165,9 @@ func _process(dt: float) -> void:
 	var on_strip := ordo_strip.get_global_rect().has_point(m)
 	if ordo_full == null:
 		# a short rest on the strip opens the full view, so passing over it on the way to a button does not
-		ordo_hover_t = ordo_hover_t + dt if on_strip else -1.0
-		if ordo_hover_t >= 0.4:
+		# (0.12 s since 2026-12-16; it was 0.4 s, and the timer counted up from -1, so the drop really waited 1.4 s)
+		ordo_hover_t = maxf(ordo_hover_t, 0.0) + dt if on_strip else -1.0
+		if ordo_hover_t >= 0.12:
 			ordo_hover_t = -1.0
 			_show_ordo_full()
 	elif ordo_drag >= 0:

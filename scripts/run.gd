@@ -17,6 +17,9 @@ static var guest := false
 static var meta_hook: Callable = Callable()
 ## Set when the abbey's save would not read at load: what happened, for the yard to tell the player once.
 static var save_notice := ""
+## What the last stop handed the company (a cache, a shrine, an event's choice), so its page can lay each thing out with
+## its icon (playtest 2026-12-16: a node that gives items needs a clear screen of what was got). Each {icon, name, text}.
+static var gains: Array = []
 static var playtest_override := -1   # a guest follows the host's Debug switch: -1 own setting, 0 off, 1 on
 static var C: Dictionary = Data._load_json("res://data/run.json")
 
@@ -1183,6 +1186,7 @@ static func spend(n: int) -> bool:
 	return true
 
 static func shrine(choice: String) -> String:
+	gains = []
 	match choice:
 		"blood":
 			if not relic_left():
@@ -1193,13 +1197,16 @@ static func shrine(choice: String) -> String:
 			var rl := relic_drop()
 			if rl != "" and r.relics.size() < relic_cap():
 				r.relics.append(rl)
+				_gain_relic(rl)
 				save()
 				return "%s bleeds into the font (-6 max HP). The saint grants %s." % [h.name, C.relics[rl].name]
 			return "The saint takes the blood and gives nothing."
 		"fear":
 			for h in living():
 				add_stress(h, 18)
-			r.stash.append(gear_drop("elite"))
+			var it := gear_drop("elite")
+			r.stash.append(it)
+			_gain_gear(it)
 			save()
 			return "You look into the font. You see too much. Something lies at the bottom: gear, now in your pack."
 		"prayer":
@@ -1258,15 +1265,20 @@ static func option_relic_lost(o: Dictionary) -> bool:
 ## Applies an event option. Returns {text, fight?, card_for?, remove?}.
 static func apply_option(o: Dictionary) -> Dictionary:
 	var res := {"text": o.after, "notes": []}
+	gains = []
 	for x in o.outcome:
 		var who: Array = _who(x.get("who", "all"))
 		match x.t:
 			"gold":
 				r.gold = max(0, r.gold + int(x.n))
 				res.notes.append("%+d gold" % x.n)
+				if int(x.n) > 0:
+					_gain("gold", "%d gold" % int(x.n), "Spend it at merchants and the camp.")
 			"supply":
 				r.supplies[x.s] = max(0, r.supplies[x.s] + int(x.n))
 				res.notes.append("%+d %s" % [x.n, x.s])
+				if int(x.n) > 0:
+					_gain_supply(String(x.s), int(x.n))
 			"hp":
 				for h in who:
 					h.hp = clamp(h.hp + int(x.n), 1, max_hp(h))
@@ -1296,14 +1308,17 @@ static func apply_option(o: Dictionary) -> Dictionary:
 				if rl != "" and r.relics.size() < relic_cap():
 					r.relics.append(rl)
 					res.notes.append("relic: " + C.relics[rl].name)
+					_gain_relic(rl)
 			"gear":
 				var it := gear_drop()
 				r.stash.append(it)
 				res.notes.append("gear: " + C.gear[it.id].name)
+				_gain_gear(it)
 			"rune":
 				var rn: String = pick(C.runes.keys())
 				r.runes.append(rn)
 				res.notes.append("rune: " + C.runes[rn].name)
+				_gain_rune(rn)
 			"card":
 				var h: Dictionary = pick(living())
 				r.pending.append({"kind": "card", "hero": r.heroes.find(h)})
@@ -1315,6 +1330,7 @@ static func apply_option(o: Dictionary) -> Dictionary:
 				r.pending.append({"kind": "remove", "hero": r.heroes.find(pick(living()))})
 			"fight":
 				res.fight = true
+	res.gains = gains.duplicate(true)
 	save()
 	return res
 
@@ -1345,18 +1361,40 @@ static func _names(a: Array) -> String:
 		o.append(h.name)
 	return ", ".join(o)
 
+static func _gain(icon: String, name: String, text: String) -> void:
+	gains.append({"icon": icon, "name": name, "text": text})
+
+static func _gain_relic(rl: String) -> void:
+	_gain(rl, C.relics[rl].name, String(C.relics[rl].text))
+
+static func _gain_gear(it: Dictionary) -> void:
+	var gd: Dictionary = C.gear[it.id]
+	var who := (" Only the %s can use it." % Data.HEROES[gd.cls].name) if gd.get("cls") != null else ""
+	_gain(String(it.id), gd.name, "Gear, in the pack. " + String(gd.text) + who)
+
+static func _gain_rune(rn: String) -> void:
+	_gain(rn, C.runes[rn].name, "A rune, to set at a forge. " + String(C.runes[rn].text))
+
+static func _gain_supply(k: String, n: int) -> void:
+	var nm := {"food": "Bread", "light": "Candles", "medicine": "Tinctures", "tools": "Tools"}
+	_gain(k, "%d %s" % [n, nm.get(k, k.capitalize())], "Added to the company's supplies.")
+
 static func hidden_cache() -> String:
+	gains = []
 	if r.supplies.tools <= 0:
 		return "A hidden cache, sealed. You have no tools to open it."
 	r.supplies.tools -= 1
 	var g := 40 + rint(40)
 	r.gold += g
+	_gain("gold", "%d gold" % g, "Spend it at merchants and the camp.")
 	var rn: String = pick(C.runes.keys())
 	r.runes.append(rn)
+	_gain_rune(rn)
 	var extra := ""
 	if bool(shape().get("cache_gear", false)):
 		var it := gear_drop()   # the Delve's caches hold kit as well
 		r.stash.append(it)
+		_gain_gear(it)
 		extra = " and %s" % C.gear[it.id].name
 	save()
 	return "You pry the cache open: %d gold, a %s%s." % [g, C.runes[rn].name, extra]

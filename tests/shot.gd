@@ -161,6 +161,17 @@ func _initialize() -> void:
 									break
 								k += 1
 				"shrine": ui.show_shrine()
+				"shrinedone":   # the shrine's answer with what it gave (2026-12-16)
+					ui._shrine_done(Run.shrine("fear"))
+				"cache":   # a hidden cache, before and after prying it open (CACHE=open) (2026-12-16)
+					Run.r.supplies.tools = 2
+					n.type = "hidden"
+					if OS.get_environment("CACHE") == "open":
+						n.cache_spoils = {"text": Run.hidden_cache(), "gains": Run.gains.duplicate(true)}
+					ui.show_cache(n)
+				"resolvegift":   # an event choice that gives a relic, gear and gold, laid out as objects (2026-12-16)
+					ui._resolve_option(n, {"label": "Take it", "after": "You take what the dead no longer need.",
+						"outcome": [{"t": "relic"}, {"t": "gear"}, {"t": "gold", "n": 30}, {"t": "stress", "n": 5, "who": "all"}]})
 				"waypoint": ui.show_waypoint()
 				"fieldcamp": ui.show_field_camp()
 				"upgrade": ui._pick_upgrade(Run.r.heroes[0], ui.show_map)
