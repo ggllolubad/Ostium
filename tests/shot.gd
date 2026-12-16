@@ -169,6 +169,10 @@ func _initialize() -> void:
 					if OS.get_environment("CACHE") == "open":
 						n.cache_spoils = {"text": Run.hidden_cache(), "gains": Run.gains.duplicate(true)}
 					ui.show_cache(n)
+					if OS.get_environment("CACHE").begins_with("pry"):   # CACHE=pry:0.9 shoots the pry that long in
+						await process_frame
+						ui._cache_pry_cb.call()
+						await create_timer(float(OS.get_environment("CACHE").get_slice(":", 1))).timeout
 				"resolvegift":   # an event choice that gives a relic, gear and gold, laid out as objects (2026-12-16)
 					ui._resolve_option(n, {"label": "Take it", "after": "You take what the dead no longer need.",
 						"outcome": [{"t": "relic"}, {"t": "gear"}, {"t": "gold", "n": 30}, {"t": "stress", "n": 5, "who": "all"}]})
@@ -351,7 +355,7 @@ func _initialize() -> void:
 		print("saved ", out)
 		quit()
 		return
-	for i in 30:
+	for i in (int(OS.get_environment("SHOT_FRAMES")) if OS.get_environment("SHOT_FRAMES") != "" else 30):
 		await process_frame
 	var img := root.get_texture().get_image()
 	img.save_png(out)

@@ -2235,45 +2235,290 @@ func _outcome_page(title: String, ink: String, art: String, text: String, gains:
 	_go("Onward", Vector2(STORY_X + STORY_W / 2 - 200, 720), Vector2(400, 70), func(): _done_node(""))
 
 # ================================================================== hidden cache
-## A hidden cache is a stop with a choice, like an event (playtest 2026-12-16: it opened or failed silently on the
-## chart): pry it open for one tools, or leave it sealed. What it held is then laid out on the page. The result is kept
-## on the room, so a reload shows the same spoils instead of a second cache.
+## A hidden cache has its own screen (Cole, playtest 2026-12-16: "make a unique screen for the hidden cache that feels
+## more fitting"): no writ, the strongbox itself in the world's own dark, found behind a fall of loose stones and lit by
+## the company's lantern from the upper left. Pry it open (1 tools) and the bar comes in from the lower left, its claw
+## in the seam: two heaves, the hasp tears out of the lid, the lid is thrown back in a puff of dust and what the box held
+## rises out of it and settles in front of it. Or leave it sealed. The art is layered (tools/art/cache/strongbox.js):
+## back, closed or open, front, and the bar, all in one frame, placed by anchors.json. The result is kept on the room,
+## so a reload shows the box open with the same spoils instead of a second cache.
+const CACHE_S := 0.46                    # the art's frame is drawn at about twice the stage's size
+const CACHE_O := Vector2(217, 80)        # where the frame's origin sits on the stage
+var _cache_rig: Control = null
+var _cache_pry_cb := Callable()          # the pry, for tests and shots
+
 func show_cache(n: Dictionary) -> void:
 	Telemetry.where("descent: cache")
 	_place_music("event")
-	var art := _vignette("cache")
-	if n.has("cache_spoils"):
-		_outcome_page("A Hidden Cache", "hidden", art, String(n.cache_spoils.text), n.cache_spoils.gains)
+	var opened := n.has("cache_spoils")
+	_screen("", "", _room_art(), true)
+	UiFlair.wipe(get_tree(), "cache:%s" % Run.r.get("at", ""))
+	var A: Dictionary = _cache_anchors()
+	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
+	# the world pushed far back: darker, a floor of shadow for the box to stand on, the lantern's warm pool from the
+	# upper left (it flickers), the corners lost in dark
+	var shade := ColorRect.new()
+	shade.color = Color(0.05, 0.03, 0.02, 0.55)
+	shade.size = size
+	Stage.bleed(shade)
+	screen.add_child(shade)
+	var floor_g := Gradient.new()
+	floor_g.set_color(0, Color(0.02, 0.015, 0.01, 0.0))
+	floor_g.set_color(1, Color(0.02, 0.015, 0.01, 0.8))
+	var floor_t := GradientTexture2D.new()
+	floor_t.gradient = floor_g
+	floor_t.fill_from = Vector2(0, 0)
+	floor_t.fill_to = Vector2(0, 1)
+	var fl := TextureRect.new()
+	fl.texture = floor_t
+	fl.position = Vector2(0, 560)
+	fl.size = Vector2(1600, 440)
+	fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Stage.bleed(fl, Stage.ALL)
+	screen.add_child(fl)
+	var lamp := _cache_glow(at.call(A.lidTop) + Vector2(-260, -170), 620.0, Color(1.0, 0.72, 0.38, 0.42))
+	var fk := lamp.create_tween().set_loops()
+	fk.tween_property(lamp, "modulate:a", 0.82, 0.9).set_trans(Tween.TRANS_SINE)
+	fk.tween_property(lamp, "modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+	screen.add_child(_cache_vignette())
+	# the box: its layers in one frame
+	var rig := Control.new()
+	rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.position = CACHE_O
+	rig.scale = Vector2(CACHE_S, CACHE_S)
+	screen.add_child(rig)
+	_cache_rig = rig
+	var frame := Vector2(A.frame[0], A.frame[1])
+	for k in ["back", "closed", "open", "front"]:
+		var t := TextureRect.new()
+		t.name = k
+		t.texture = load("res://assets/art/cache/%s.webp" % k)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_SCALE
+		t.size = frame
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.visible = not (k == "closed" and opened) and not (k == "open" and not opened)
+		rig.add_child(t)
+	# the light falls on it: the same warm pool laid over the box, added, so the lit faces warm and the far side stays dark
+	var on_box := _cache_glow(at.call(A.lidTop) + Vector2(-200, -120), 520.0, Color(1.0, 0.7, 0.4, 0.22))
+	on_box.material = CanvasItemMaterial.new()
+	(on_box.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	# the title on its cartouche, the world's name, the line of story under it, in cream on the dark
+	_tex("res://assets/art/map/cartouche.png", Vector2(480, 22), Vector2(640, 86))
+	for x in [384, 1136]:
+		var em := _tex("res://assets/art/map/ink_hidden.png", Vector2(x, 24), Vector2(80, 80))
+		em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var tl := _lbl("A Hidden Cache", Vector2(480, 30), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var wl := _lbl(Run.world_name(), Vector2(400, 112), Vector2(800, 26), 18, UiStyle.font_it, UiStyle.CREAM)
+	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_cache_outline(wl)
+	var line := "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it." if not opened else String(n.cache_spoils.text)
+	var sl := _lbl(line, Vector2(300, 146), Vector2(1000, 60), 22, UiStyle.font_it, Color("e8dcc0"))
+	sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_cache_outline(sl)
+	if opened:
+		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, Vector2(-1, -1), 190.0)
+		_go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
 		return
-	_writ("A Hidden Cache", Run.world_name(), "", "hidden")
 	Tutor.offer.call_deferred("cache")
-	_story_art(art, STORY_ART_POS, STORY_ART_SIZE)
-	_counter("tools", str(int(Run.r.supplies.get("tools", 0))), Vector2(1330, 150))
-	var t := _rich("[i]" + UiFlair.initial("Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it.", 58) + "[/i]",
-		Vector2(STORY_X, 196), Vector2(STORY_W, 200), 24)
-	UiFlair.write_in(t, 0.9, 0.2)
-	_page_rule(Vector2(STORY_X, 410))
 	var tools := int(Run.r.supplies.get("tools", 0))
+	var tl_count := _cache_tools(tools)
 	var holds := "gold and a rune" + (", and gear" if bool(Run.shape().get("cache_gear", false)) else "")
-	var pry := _slip("Pry it open (1 tools): %s" % holds, Vector2(STORY_X, 440), STORY_W, func():
+	var slips: Array = []
+	var pry := func():
+		if tools < 1 or _cache_rig != rig:
+			return
+		for sp in slips:
+			sp.disabled = true
+			sp.create_tween().tween_property(sp, "modulate:a", 0.0, 0.2)
 		var text := Run.hidden_cache()
 		n.cache_spoils = {"text": text, "gains": Run.gains.duplicate(true)}
 		Run.save()
-		Sfx.play("ui.open")
-		show_cache(n), tools >= 1)
+		tl_count.text = "%d tools" % int(Run.r.supplies.get("tools", 0))
+		_cache_pry(n, rig, A, sl)
+	_cache_pry_cb = pry
+	slips.append(_slip("Pry it open (1 tools): %s" % holds, Vector2(250, 840), 540, pry, tools >= 1))
 	if tools < 1:
-		pry.tooltip_text = "The company has no tools. Merchants and the camp's market sell them."
-	_slip("Leave it sealed: the company presses on", Vector2(STORY_X, 536), STORY_W, func(): _done_node(""))
+		slips[0].tooltip_text = "The company has no tools. Merchants and the camp's market sell them."
+	slips.append(_slip("Leave it sealed: the company presses on", Vector2(810, 840), 540, func(): _done_node("")))
+	# the box itself can be clicked to pry it; it warms a little under the cursor
+	if tools >= 1:
+		var hit := Button.new()
+		hit.flat = true
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			hit.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		var bb: Array = A.bbox_closed
+		hit.position = at.call([bb[0], bb[1]])
+		hit.size = (at.call([bb[2], bb[3]]) - hit.position)
+		hit.tooltip_text = "Pry it open (1 tools)"
+		hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var closed: Control = rig.get_node("closed")
+		hit.mouse_entered.connect(func(): closed.modulate = Color(1.12, 1.06, 0.98))
+		hit.mouse_exited.connect(func(): closed.modulate = Color.WHITE)
+		hit.pressed.connect(func():
+			hit.queue_free()
+			pry.call())
+		slips.append(hit)
+		screen.add_child(hit)
+
+## The pry, played out: the bar slides in along its shaft till the claw bites the seam, two heaves (the box rattles,
+## the wood groans), then the third tears the hasp out: the shut box gives way to the open one with a puff of dust and a
+## jolt, the bar drops away, and the goods rise out of the box's mouth and settle on their tiles in front of it.
+func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void:
+	var at := func(p) -> Vector2: return CACHE_O + Vector2(p[0], p[1]) * CACHE_S
+	var bf: Array = A.bar_frame
+	var bar := TextureRect.new()
+	bar.texture = load("res://assets/art/cache/bar.webp")
+	bar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bar.stretch_mode = TextureRect.STRETCH_SCALE
+	bar.size = Vector2(bf[2], bf[3])
+	bar.position = Vector2(bf[0], bf[1])
+	bar.pivot_offset = Vector2(A.seam[0] - bf[0], A.seam[1] - bf[1])
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rig.add_child(bar)
+	var dir := Vector2(A.bar_dir[0], A.bar_dir[1]).normalized()
+	var home := bar.position
+	bar.position = home + dir * 700.0
+	bar.modulate.a = 0.0
+	var closed: Control = rig.get_node("closed")
+	var opn: Control = rig.get_node("open")
+	var tw := rig.create_tween()
+	tw.tween_property(bar, "modulate:a", 1.0, 0.15)
+	tw.parallel().tween_property(bar, "position", home, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func(): Sfx.play("hit.blocked"))
+	for k in 2:   # two heaves: the handle bears down, the box rattles, the bar springs back
+		tw.tween_property(bar, "rotation", -0.05 - 0.02 * k, 0.16).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(closed, "position", Vector2(0, -6 - 4 * k), 0.08)
+		tw.tween_callback(func(): Sfx.play("hit.blunt", {"vol_db": -8.0}))
+		tw.tween_property(closed, "position", Vector2.ZERO, 0.06)
+		tw.parallel().tween_property(bar, "rotation", 0.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.12)
+	tw.tween_property(bar, "rotation", -0.16, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		# the hasp tears out: the open box in its place, dust off the seam, a jolt
+		Sfx.play("hit.blunt")
+		closed.visible = false
+		opn.visible = true
+		opn.scale = Vector2(1.0, 0.985)
+		opn.pivot_offset = Vector2(A.foot[0], A.foot[1])
+		opn.create_tween().tween_property(opn, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_cache_dust(at.call(A.seam), at.call(A.hinge))
+		var sh := rig.create_tween()
+		for k in 5:
+			sh.tween_property(rig, "position", CACHE_O + Vector2(randf_range(-5, 5), randf_range(-4, 4)), 0.035)
+		sh.tween_property(rig, "position", CACHE_O, 0.05)
+		line.text = String(n.cache_spoils.text)
+		var fall := bar.create_tween().set_parallel(true)
+		fall.tween_property(bar, "rotation", 0.5, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		fall.tween_property(bar, "position", home + dir * 500.0 + Vector2(0, 260), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		fall.tween_property(bar, "modulate:a", 0.0, 0.5).set_delay(0.15))
+	tw.tween_interval(0.35)
+	tw.tween_callback(func():
+		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, at.call(A.mouth), 190.0)
+		var go := _go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
+		go.modulate.a = 0.0
+		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.4 + 0.2 * n.cache_spoils.gains.size()))
+
+static var _cache_a: Dictionary = {}
+func _cache_anchors() -> Dictionary:
+	if _cache_a.is_empty():
+		var f := FileAccess.open("res://assets/art/cache/anchors.json", FileAccess.READ)
+		_cache_a = JSON.parse_string(f.get_as_text()) if f != null else {}
+	return _cache_a
+
+## A soft round pool of light (screen, never a hard disc), centre c, radius r.
+func _cache_glow(c: Vector2, r: float, col: Color) -> TextureRect:
+	var g := Gradient.new()
+	g.set_color(0, col)
+	g.set_color(1, Color(col, 0.0))
+	g.add_point(0.45, Color(col, col.a * 0.4))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	gt.width = 256
+	gt.height = 256
+	var t := TextureRect.new()
+	t.texture = gt
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.position = c - Vector2(r, r)
+	t.size = Vector2(r, r) * 2.0
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(t)
+	return t
+
+## The corners lost in the dark.
+func _cache_vignette() -> TextureRect:
+	var g := Gradient.new()
+	g.set_color(0, Color(0, 0, 0, 0))
+	g.set_color(1, Color(0.01, 0.005, 0.0, 0.85))
+	g.add_point(0.55, Color(0, 0, 0, 0.1))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.45)
+	gt.fill_to = Vector2(1.05, 0.45)
+	var t := TextureRect.new()
+	t.texture = gt
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.size = size
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Stage.bleed(t)
+	return t
+
+## Cream text on the dark keeps a soft ink outline so it reads over the backdrop.
+func _cache_outline(l: Label) -> void:
+	l.add_theme_color_override("font_outline_color", Color(0.04, 0.025, 0.015, 0.9))
+	l.add_theme_constant_override("outline_size", 7)
+
+## The company's tools, top right: the icon and the count.
+func _cache_tools(n: int) -> Label:
+	screen.add_child(UiStyle.icon_rect("tools", Vector2(1340, 36), 44))
+	var l := _lbl("%d tools" % n, Vector2(1392, 44), Vector2(160, 30), 22, UiStyle.font_sc, UiStyle.CREAM)
+	_cache_outline(l)
+	return l
+
+## Dust shaken out of the seam as the lid tears free: a burst along the seam rising and spreading, greying out.
+func _cache_dust(a: Vector2, b: Vector2) -> void:
+	var p := CPUParticles2D.new()
+	p.position = (a + b) / 2.0
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(absf(b.x - a.x) / 2.0 + 120.0, 30.0)
+	p.amount = 90
+	p.one_shot = true
+	p.explosiveness = 0.85
+	p.lifetime = 1.4
+	p.direction = Vector2(0, -1)
+	p.spread = 70.0
+	p.initial_velocity_min = 30.0
+	p.initial_velocity_max = 120.0
+	p.gravity = Vector2(0, 30)
+	p.damping_min = 20.0
+	p.damping_max = 40.0
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 6.0
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.75, 0.7, 0.62, 0.7))
+	ramp.set_color(1, Color(0.6, 0.56, 0.5, 0.0))
+	p.color_ramp = ramp
+	screen.add_child(p)
+	p.emitting = true
+	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
 
 ## The things a stop handed over, laid out as objects (playtest 2026-12-16): each on its own parchment tile, its icon
 ## large, the name in small capitals and what it is or does beneath; hover a tile for its full text. Up to three a row.
-func _spoils_row(gains: Array, pos: Vector2, w: float) -> void:
+## `from` (the hidden cache): each tile rises out of that point and flies to its place instead of settling from above.
+func _spoils_row(gains: Array, pos: Vector2, w: float, from := Vector2(-1, -1), th := 226.0) -> void:
 	if gains.is_empty():
 		return
 	var per := mini(3, gains.size())
 	var gap := 18.0
 	var tw: float = minf(214.0, (w - gap * (per - 1)) / per)
-	var th := 226.0
 	var x0: float = pos.x + (w - (per * tw + (per - 1) * gap)) / 2.0
 	# the tiles sit in a holder, so the writ's own settling (UiFlair.settle, on the screen's children) leaves their
 	# entrance alone
@@ -2286,10 +2531,11 @@ func _spoils_row(gains: Array, pos: Vector2, w: float) -> void:
 		var tile := _panel(at, Vector2(tw, th), holder)
 		tile.mouse_filter = Control.MOUSE_FILTER_PASS
 		tile.tooltip_text = "%s\n%s" % [g.name, g.text]
-		var ic := UiStyle.icon_rect(String(g.icon), Vector2((tw - 100) / 2.0, 14), 100)
+		var isz := 100.0 if th >= 220.0 else 84.0
+		var ic := UiStyle.icon_rect(String(g.icon), Vector2((tw - isz) / 2.0, 12), isz)
 		tile.add_child(ic)
 		var nl := UiStyle.label(String(g.name), 20, UiStyle.font_sc, UiStyle.INK)
-		nl.position = Vector2(8, 120)
+		nl.position = Vector2(8, isz + 18)
 		nl.size = Vector2(tw - 16, 26)
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nl.clip_text = true
@@ -2301,11 +2547,26 @@ func _spoils_row(gains: Array, pos: Vector2, w: float) -> void:
 		dl.max_lines_visible = 3
 		dl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_child(dl)
-		dl.position = Vector2(12, 150)
+		dl.position = Vector2(12, isz + 48)
 		dl.custom_minimum_size = Vector2(tw - 24, 0)
-		dl.size = Vector2(tw - 24, 66)
-		# set out a beat apart, each settling down onto the page
+		dl.size = Vector2(tw - 24, th - isz - 54)
 		tile.modulate = Color(1, 1, 1, 0)
+		if from.x >= 0.0:
+			# out of the box: small at its mouth, lifted clear of it, then carried to its place, a beat apart
+			tile.pivot_offset = Vector2(tw, th) / 2.0
+			tile.scale = Vector2(0.3, 0.3)
+			tile.position = from - tile.pivot_offset
+			var up := from - tile.pivot_offset + Vector2(0, -150)
+			var fl := tile.create_tween()
+			fl.tween_interval(i * 0.22)
+			fl.tween_callback(func(): Sfx.play("shop.buy" if String(g.icon) == "gold" else "relic.gain", {"vol_db": -6.0}))
+			fl.tween_property(tile, "modulate", Color.WHITE, 0.15)
+			fl.parallel().tween_property(tile, "position", up, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			fl.parallel().tween_property(tile, "scale", Vector2(0.55, 0.55), 0.3)
+			fl.tween_property(tile, "position", at, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+			fl.parallel().tween_property(tile, "scale", Vector2.ONE, 0.45)
+			continue
+		# set out a beat apart, each settling down onto the page
 		tile.position.y -= 18.0
 		var tw2 := tile.create_tween().set_parallel(true)
 		tw2.tween_property(tile, "modulate", Color.WHITE, 0.25).set_delay(0.5 + i * 0.15)
