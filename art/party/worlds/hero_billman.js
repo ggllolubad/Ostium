@@ -120,6 +120,19 @@ function billman(path = 'base') {
   const lean = 10 * Math.PI / 180, N = add(Pv, [Math.sin(lean) * L.torso, -Math.cos(lean) * L.torso]);
   const C = add(lerp(N, Pv, 0.5), [-5, 0]);
   const S = B.spine(N, C, Pv, h);
+  // ---- THE BODY IN 3D. The trunk's cross-section at any height is an ellipse (depth 0.72 x width), turned 35 deg toward
+  // the camera. A point on its surface is given by its angle theta round the body (0 = the breastbone, -90 = his right
+  // side, toward us; +90 = his left side, away; 180 = the spine) and its height v on the spine. Anything that sits ON the
+  // body (an emblem, rivet rows, a rope, a strap) is placed there and projected; nothing is placed "where it looks good".
+  // prof is the garment's [v, back, front] silhouette profile, so the projection meets the drawn outline exactly.
+  const C35 = Math.cos(35 * Math.PI / 180), S35 = Math.sin(35 * Math.PI / 180);
+  const profAt = (prof, v) => { v = Math.max(prof[0][0], Math.min(prof[prof.length - 1][0], v)); for (let i = 0; i < prof.length - 1; i++) { const a = prof[i], b = prof[i + 1]; if (v >= a[0] && v <= b[0]) { const t = (v - a[0]) / ((b[0] - a[0]) || 1); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } } return [prof[0][1], prof[0][2]]; };
+  const ellOf = (prof, v) => { const [b, fr] = profAt(prof, v), e = (fr + b) / 2, w = e / Math.hypot(0.72 * C35, S35); return { c: (fr - b) / 2, w, d: 0.72 * w }; };
+  // surface point at angle th (deg), height v; vW: the height whose width to use (for points over the shoulder top); out: lift off the surface
+  const onBody = (prof, th, v, vW = v, out = 1) => { const { c, w, d } = ellOf(prof, vW), t = th * Math.PI / 180; return S.at(c + (d * Math.cos(t) * C35 + w * Math.sin(t) * S35) * out, v); };
+  const seen = th => { const t = th * Math.PI / 180; return -C35 * Math.sin(t) + S35 * Math.cos(t) / 0.72 > 0; };   // faces the camera
+  // a design laid flat on the chest: lateral distance l (head units, + toward his left) and height v -> projected point
+  const onChest = (prof, l, v) => { const { w } = ellOf(prof, v); return onBody(prof, Math.asin(Math.max(-0.999, Math.min(0.999, l / w))) * 180 / Math.PI, v); };
   const SN = add(N, [-42, 8]), SF = add(N, [42, 4]);          // shoulder joints 1.45h apart in 3D, 0.8h on screen
   const HC = add(N, [20, -(L.neck + 0.5 * HH)]);              // chin 0.37h above the shoulder line, head a little forward
   // the bill: 6 ft. Rear fist at the right hip's front, lead fist 3h up the haft at 45 deg
@@ -304,27 +317,26 @@ function billman(path = 'base') {
   f.flat([S.at(0.86, 0.32), S.at(0.6, 0.4), S.at(0.2, 0.43), S.at(-0.2, 0.44), S.at(-0.2, 0.7), S.at(0.58, 0.7), S.at(0.72, 0.44)], '#1d0f0a', { op: 0.26 });
   f.line([S.at(0.86, 0.33), S.at(0.62, 0.41), S.at(0.3, 0.44), S.at(0.0, 0.45)], 1.4, '#1d0f0a', { op: 0.55 });
   f.flat([S.at(0.2, 0.16), S.at(0.7, 0.2), S.at(0.8, 0.3), S.at(0.5, 0.34), S.at(0.2, 0.3)], mix(P.russet, '#e0b090', 0.3), { op: 0.22 });
+  // plate rows: each row a line round the body; plates every 24 deg, three rivets each; only what faces us is drawn,
+  // so the rows crowd together where the chest turns away
   for (let r = 0; r < 6; r++) {
-    const v = 0.14 + r * 0.105, [bk, fr] = wAt(v + 0.05);
-    const sag = v < 0.42 ? 0.03 : 0.012;   // rows over the chest curve more: they wrap a fuller form
-    const row = []; for (let k = 0; k <= 8; k++) row.push(S.at(-bk * 0.95 + (fr * 0.95 + bk * 0.95) * k / 8, v + 0.075 + sag * Math.sin(k / 8 * Math.PI)));
+    const v = 0.14 + r * 0.105, row = [];
+    for (let th = -150; th <= 80; th += 6) if (seen(th)) row.push(onBody(brigP, th, v + 0.075));
     f.line(row, 1.6, P.russetD, { op: 0.75 });
-    f.line(row.map(p => add(p, [0, -2.2])), 1, mix(P.russet, '#e0b090', 0.25), { op: 0.35 });
-    for (let k = 0; k < 5; k++) {
-      if (r === 3 && k === 0) continue;
-      const u0 = -bk * 0.85 + (fr * 0.85 + bk * 0.85) * (k + 0.5) / 5;
-      for (const du of [-0.08, 0, 0.08]) f.rivet(S.at(u0 + du, v + 0.035 + (du === 0 ? -0.012 : 0)), 1.9, P.brass);
-    }
+    f.line(row.map(q => add(q, [0, -2.2])), 1, mix(P.russet, '#e0b090', 0.25), { op: 0.35 });
+    for (let th = -144; th <= 76; th += 24) for (const dth of [-6, 0, 6]) if (seen(th + dth)) f.rivet(onBody(brigP, th + dth, v + 0.035 + (dth === 0 ? -0.012 : 0)), 1.9, P.brass);
   }
+  // closure down the centre front: three straps across the opening at the breastbone, buckles on his right of it
   for (let i = 0; i < 3; i++) {
-    const v = 0.2 + i * 0.17, [, fr] = wAt(v);
-    f.part([S.at(fr - 0.3, v), S.at(fr - 0.08, v - 0.005), S.at(fr - 0.08, v + 0.05), S.at(fr - 0.3, v + 0.055)], { fill: P.leather, shade: 0.4, inkW: 1.1, sharp: true });
-    f.part([S.at(fr - 0.26, v - 0.012), S.at(fr - 0.19, v - 0.012), S.at(fr - 0.19, v + 0.067), S.at(fr - 0.26, v + 0.067)], { fill: '#5a5c5f', shade: 0.45, inkW: 1, sharp: true });
+    const v = 0.2 + i * 0.17, L0 = l => onChest(brigP, l, v), L1 = l => onChest(brigP, l, v + 0.05);
+    f.part([L0(-0.18), L0(0.16), L1(0.16), L1(-0.18)], { fill: P.leather, shade: 0.4, inkW: 1.1, sharp: true });
+    f.part([onChest(brigP, -0.14, v - 0.012), onChest(brigP, -0.05, v - 0.012), onChest(brigP, -0.05, v + 0.067), onChest(brigP, -0.14, v + 0.067)], { fill: '#5a5c5f', shade: 0.45, inkW: 1, sharp: true });
   }
   if (!SHIELD && !BREAK) {
   // livery patch on the breast: a square of faded linen sewn on, the abbey's door worked in brown: flat sill, round
   // arch, two iron hinge straps. Square, so it can never read as an eye at game size.
-  const LB = S.at(0.24, 0.3), lz = 1.25, LQ = q => add(LB, mul(q, lz));
+  // laid flat on the right breast (centred 0.42h to his right of the breastbone) and projected with the chest's turn
+  const LQ = q => onChest(brigP, -0.42 + q[0] * 1.25 / h, 0.3 + q[1] * 1.25 / L.torso);
   f.part([[-16, -16], [16, -17], [17, 16], [-16, 17]].map(LQ), { fill: '#bdb092', shade: 0.4, tex: 'weave1201', texOp: 0.4, inkW: 1.1, sharp: true });
   f.part([[-8, 12, 1], [-8, -2], [-6, -8], [0, -11], [6, -8], [8, -2], [8, 12, 1]].map(LQ), { fill: '#5a4430', shade: 0.3, inkW: 1, inkHeavy: 1.4, cast: false });
   f.line([[-11, 12.5], [11, 12.5]].map(LQ), 2.2, '#3a2a1c', { straight: true });
@@ -356,11 +368,12 @@ function billman(path = 'base') {
   // SHIELDMATE: a sleeveless livery tabard over the brigandine, belted at the waist: a pale front panel bearing the
   // abbey's door large (brown, never a red cross), dark edging, the brigandine showing at the shoulders and the flank
   if (SHIELD) {
-    const tb = [S.at(-0.36, 0.02), S.at(0.6, 0.0), S.at(0.8, 0.3), S.at(0.62, 0.5), S.at(0.6, 0.7), S.at(-0.3, 0.72), S.at(-0.32, 0.4)];
+    // the tabard's front panel hangs over the chest from 0.62h to his right of the breastbone round to the far edge
+    const tb = [onChest(brigP, -0.62, 0.02), ...[0.02, 0.3, 0.5, 0.72].map(v => onBody(brigP, 75, v)), onChest(brigP, -0.6, 0.72), onChest(brigP, -0.64, 0.4)];
     f.part(tb, { fill: '#c7bc9e', tex: 'weave1201', texOp: 0.45, shade: 0.42 });
     f.line([...tb, tb[0]], 2.4, '#4a3a2a', { op: 0.9 });
-    f.flat([S.at(-0.36, 0.06), S.at(-0.2, 0.06), S.at(-0.18, 0.7), S.at(-0.3, 0.72)], '#1d0f0a', { op: 0.22 });   // only the flank turns away
-    const DQ = q => add(S.at(0.2, 0.38), mul(q, 2.7));
+    // the abbey door is the Shieldmate's cross: centred on the breastbone, laid on the chest, turning away with it
+    const DQ = q => onChest(brigP, q[0] * 3.6 / h, 0.4 + q[1] * 3.6 / L.torso);
     // the abbey door, worked in brown and black: round arch, vertical planks, two long iron strap-hinges with curled
     // ends, a ring handle, a stone sill
     f.part([[-9, 16, 1], [-9, -2], [-7, -10], [0, -14], [7, -10], [9, -2], [9, 16, 1]].map(DQ), { fill: '#6a5034', shade: 0.3, inkW: 1.2, cast: false });
@@ -378,12 +391,13 @@ function billman(path = 'base') {
   f.flat([S.at(-0.78, 0.06), S.at(-0.46, 0.06), S.at(-0.32, 0.5), S.at(-0.3, 0.9), S.at(-0.5, 0.9), S.at(-0.5, 0.5)], '#1d0f0a', { op: 0.25 });
   f.flat([S.at(0.8, 0.32), S.at(0.6, 0.4), S.at(0.2, 0.43), S.at(-0.2, 0.44), S.at(-0.2, 0.72), S.at(0.58, 0.72), S.at(0.7, 0.44)], '#1d0f0a', { op: 0.22 });
   for (let r = 0; r < 9; r++) {
-    const v = 0.1 + r * 0.095, [bk, fr] = wAtJ(v), sag = v < 0.42 ? 0.03 : 0.014;
-    const row = []; for (let k = 0; k <= 8; k++) row.push(S.at(-bk * 0.97 + (fr * 0.97 + bk * 0.97) * k / 8, v + sag * Math.sin(k / 8 * Math.PI)));
+    const v = 0.1 + r * 0.095, row = [];
+    for (let th = -150; th <= 80; th += 6) if (seen(th)) row.push(onBody(jackP, th, v));
     f.line(row, 1.5, P.jackD, { op: 0.85 }); f.line(row.map(q => add(q, [0, -2])), 1, mix(P.jack, '#fff', 0.3), { op: 0.4 });
   }
-  { const [, fr] = wAtJ(0.4), fx = fr - 0.16; f.line([S.at(fx, 0.0), S.at(fx + 0.01, 0.85)], 1.4, P.jackD, { op: 0.9 });
-    for (let i = 0; i < 7; i++) { const v = 0.06 + i * 0.11; f.line([S.at(fx - 0.06, v), S.at(fx + 0.06, v + 0.055)], 1.3, '#d9cba8'); f.line([S.at(fx + 0.06, v), S.at(fx - 0.06, v + 0.055)], 1.3, '#d9cba8'); } }
+  // laced closed at the breastbone
+  f.line([0.0, 0.3, 0.6, 0.85].map(v => onChest(jackP, 0, v)), 1.4, P.jackD, { op: 0.9 });
+  for (let i = 0; i < 7; i++) { const v = 0.06 + i * 0.11; f.line([onChest(jackP, -0.07, v), onChest(jackP, 0.07, v + 0.055)], 1.3, '#d9cba8'); f.line([onChest(jackP, 0.07, v), onChest(jackP, -0.07, v + 0.055)], 1.3, '#d9cba8'); }
   f.flat(ell(S.at(-0.28, 0.64), 15, 9, 0.2, 12), '#2a120c', { op: 0.3 });
   }
 
@@ -460,16 +474,19 @@ function billman(path = 'base') {
     // a coil of rope worn as a bandolier from the right shoulder to the left hip: three turns sagging round the chest,
     // gaps between them, twisted strands running along each turn, bound twice; the turns loop round at the hip
     f.bone('torso');
-    const r0 = add(SN, [10, -8]), r1 = S.at(0.6, 0.86), rd = E.norm(sub(r1, r0)), rn = [-rd[1], rd[0]];
-    const cc = add(lerp(r0, r1, 0.5), [10, 12]);
-    const bez = (t, o) => { const q = add(add(mul(r0, (1 - t) ** 2), mul(cc, 2 * t * (1 - t))), mul(r1, t * t)); return add(q, mul(rn, o)); };
+    // the coil's path ON the body (theta round the trunk, height v): it comes up his back on the right (we see that
+    // stretch, his right side faces us), over the top of the right shoulder beside the neck, then down across the chest
+    // to the left hip, where it passes round to the back out of sight. Lifted off the surface by the jack's thickness.
+    const path = [[-128, 0.3, 0.3], [-118, 0.12, 0.12], [-102, -0.02, 0.06], [-80, -0.09, 0.06], [-58, -0.06, 0.06], [-42, 0.04, 0.06]];
+    for (let i = 1; i <= 12; i++) { const t = i / 12; path.push([-42 + 82 * t, 0.04 + 0.86 * t, 0.04 + 0.86 * t]); }
+    const ropeAt = (k, o) => path.map(([th, v, vW]) => onBody(jackP, th, v + o * 0.03, vW, 1.08 + k * 0.004));
     for (let k = 2; k >= 0; k--) {
-      const o = (k - 1) * 8.5, pts = []; for (let i = 0; i <= 16; i++) pts.push(bez(i / 16, o));
+      const pts = ropeAt(k, k - 1);
       f.line(pts, 9.5, '#2a1d12'); f.line(pts, 6.8, k === 1 ? '#c2a674' : '#b0945f');
-      for (let i = 0; i < 24; i++) { const t = (i + 0.5) / 24, q = bez(t, o), q2 = bez(t + 0.02, o + 2.4); f.line([add(q, mul(rn, -2.4)), q2], 1, '#6a5434', { op: 0.8 }); }
+      for (let i = 0; i < pts.length - 1; i++) for (const tt of [0.25, 0.75]) { const q = lerp(pts[i], pts[i + 1], tt), dd3 = E.norm(sub(pts[i + 1], pts[i])), nn = [-dd3[1], dd3[0]]; f.line([add(q, mul(nn, -2.6)), add(add(q, mul(nn, 2.6)), mul(dd3, 3))], 1, '#6a5434', { op: 0.8 }); }
     }
-    for (let k = 0; k < 2; k++) { const a = bez(1, -8.5 + k * 8.5), b = bez(1, 0 + k * 8.5), m = add(lerp(a, b, 0.5), mul(rd, 7)); f.line([a, m, b], 6.8, '#b0945f'); }
-    for (const t of [0.3, 0.72]) { const q = bez(t, 0); for (let j = -1; j <= 1; j++) f.line([add(add(q, mul(rn, -14)), mul(rd, j * 3)), add(add(q, mul(rn, 14)), mul(rd, j * 3))], 1.8, '#3a2a1c', { straight: true }); }
+    for (const i of [8, 14]) { const q = ropeAt(1, 0)[i], q2 = ropeAt(1, 0)[i + 1], dd3 = E.norm(sub(q2, q)), nn = [-dd3[1], dd3[0]]; for (let j = -1; j <= 1; j++) f.line([add(add(q, mul(nn, -14)), mul(dd3, j * 3)), add(add(q, mul(nn, 14)), mul(dd3, j * 3))], 1.8, '#3a2a1c', { straight: true }); }
+    const r1 = ropeAt(1, 0)[path.length - 1];
     // the free end runs round the belt to the grapnel tied at the right hip; the grapnel hangs behind the haft
     f.bone('pelvis');
     const g0 = S.at(-0.5, 0.86), GQ = add(g0, [-W(0.18), W(0.9)]);
@@ -513,16 +530,21 @@ function billman(path = 'base') {
     f.flat(sF(ell([0.18, -0.46], 0.09, 0.05, -0.5, 10)), '#2b2e33', { op: 0.5 });
     for (let i = 0; i < 5; i++) f.rivet(sF([[-0.4 + i * 0.18, -0.2 + (i < 2 ? 0.05 : 0)]])[0], 1.9);
     f.scratches(sF([[-0.1, -0.45]])[0], 18, 6);
-    // bevor: an angular plate with a keel down the front (not a rounded pod), covering chin and throat back to the jaw's
-    // hinge; a lower plate fans onto the chest; a dark strap runs round the back of the neck under the sallet's tail
+    // BEVOR (as worn with a sallet, c.1470): ONE large plate from just under the eyes, over chin and throat, flaring
+    // down onto the collarbones where it rests on the upper chest; a lame at its foot; a strap round the back of the
+    // neck under the sallet's tail. With the sallet's brow it leaves only the eye slit: no neck shows.
     const bF = frame(add(HC, [0, 0]), 0.04, HH);
-    f.line(bF([[-0.2, 0.36], [-0.34, 0.3], [-0.46, 0.14]]), 4.5, '#2a1c12');
-    f.part(bF([[0.3, 0.6], [0.06, 0.74], [-0.24, 0.72], [-0.36, 0.9], [0.1, 1.0, 1], [0.5, 0.8, 1]]), { fill: P.steelD, shade: 0.5, k: 0.6 });
-    f.line(bF([[-0.3, 0.86], [0.1, 0.95], [0.46, 0.79]]), 1.2, P.steelL, { op: 0.7 });
-    f.part(bF([[0.4, 0.1], [0.5, 0.34, 1], [0.38, 0.6], [0.12, 0.72], [-0.22, 0.68], [-0.24, 0.36], [-0.06, 0.14, 1], [0.18, 0.06]]), { fill: P.steel, shade: 0.5, k: 0.5 });
-    f.line(bF([[0.41, 0.12], [0.5, 0.34], [0.36, 0.6]]), 1.8, INK, { op: 0.6 });
-    f.line(bF([[0.38, 0.13], [0.46, 0.33], [0.33, 0.57]]), 1.4, P.steelL, { op: 0.95 });
-    f.rivet(bF([[-0.16, 0.42]])[0], 2.1); f.rivet(bF([[-0.14, 0.6]])[0], 2.1);
+    f.line(bF([[-0.24, 0.3], [-0.38, 0.26], [-0.52, 0.12]]), 4.5, '#2a1c12');
+    const lame = [[0.46, 0.74], [0.6, 0.98, 1], [0.2, 1.1], [-0.36, 1.06], [-0.5, 0.92, 1], [-0.3, 0.84], [0.1, 0.9]];
+    f.part(bF(lame), { fill: P.steelD, shade: 0.5, k: 0.6 });
+    f.line(bF([[-0.44, 0.96], [0.2, 1.03], [0.56, 0.94]]), 1.2, P.steelL, { op: 0.7 });
+    const bev = [[0.38, 0.06], [0.5, 0.2], [0.56, 0.42], [0.52, 0.66], [0.42, 0.82, 1], [0.1, 0.92], [-0.3, 0.86, 1], [-0.34, 0.56], [-0.28, 0.3], [-0.2, 0.1], [0.0, 0.02, 1]];
+    f.part(bF(bev), { fill: P.steel, shade: 0.5, k: 0.55 });
+    f.line(bF([[0.4, 0.08], [0.52, 0.22], [0.57, 0.42], [0.53, 0.64], [0.43, 0.8]]), 1.6, P.steelL, { op: 0.9 });
+    f.line(bF([[0.04, 0.05], [0.3, 0.06]]), 2, P.steelD);                                  // its rolled top edge under the eye slit
+    f.line(bF([[-0.3, 0.84], [0.1, 0.9], [0.42, 0.8]]), 1.3, INK, { op: 0.5 });
+    for (const q of [[-0.24, 0.36], [-0.26, 0.62], [0.1, 0.84]]) f.rivet(bF([q])[0], 2);
+    f.flat(bF(ell([0.32, 0.5], 0.06, 0.04, 0.5, 8)), '#2b2e33', { op: 0.45 });
   } else {
   // kettle hat, c.1470: a skull forged in two halves with a raised comb that rises to a soft point; a narrow brim (0.12h
   // past the skull) that slopes down 12 deg at front and back, its edge rolled over a wire (no rivet band)

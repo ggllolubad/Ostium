@@ -180,3 +180,12 @@ for its own sake. Take its methods, never its designs: no copied monsters, costu
 
 When in doubt, the test is one sentence: *which course did this, to whom, and does the bible say so?* If the answer
 is "it looks like Bloodborne", cut it.
+
+## 9. Build it real, then project it (Cole, 2026-12-16: standard for all art)
+Decide where every piece actually is on a real three-dimensional subject, then draw what this camera sees of it; never
+place, size or shape anything for the viewer's convenience. Write each figure's sides first (a figure facing right with
+its chest toward us shows its RIGHT side: right shoulder toward the back, left shoulder at the chest's front edge).
+Things on a body sit on the body: a chest emblem is centred on the breastbone and compresses as the chest turns; rows,
+straps and ropes run round the trunk and vanish behind it; a rope goes over the shoulder and round the back. Objects
+keep real size (scale to body and period). Limbs pointing toward or away from the camera foreshorten. Tools:
+`onBody`, `onChest`, `seen` in worlds/hero_billman.js. Full text: project doc claude/ostium/art-method.md, rule 7.
