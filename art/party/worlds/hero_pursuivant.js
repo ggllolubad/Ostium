@@ -636,14 +636,15 @@ function pursuivant(path = 'base') {
   const nutL = E.len(sub(NUT, BT));
   if (ARB) { f.part(TF([[nutL - 26, -9], [nutL + 16, -9], [nutL + 16, 9], [nutL - 26, 9]]), { fill: P.steel, shade: 0.45, inkW: 1.2, sharp: true, noHatch: true }); for (const x of [nutL - 20, nutL + 10]) { f.rivet(TF([[x, -5]])[0], 1.8, '#a3a9ae'); f.rivet(TF([[x, 5]])[0], 1.8, '#a3a9ae'); } f.line(TF([[nutL - 24, -7.5], [nutL + 14, -7.5]]), 1.2, P.steelL, { op: 0.8 }); }   // steel side plates for the heavier lock
   f.part(TF(ell([nutL, -6], 8, 6, 0, 10)), { fill: '#d2c6a8', shade: 0.4, inkW: 1.2 });
-  const BE = nutL + 1.25 * h * fs - 18;   // the bolt: 1.25h of it ahead of the nut, its head just short of the stirrup's tread
+  const BE = nutL + 1.25 * h * fs + (PYRE ? 12 : -6);   // the bolt: 1.25h of it ahead of the nut, its head just short of the stirrup's tread
   f.line(TF([[nutL + 2, -11], [BE - 12, -11]]), 7, '#1c1410'); f.line(TF([[nutL + 2, -11], [BE - 12, -11]]), 5, '#6a5240'); f.line(TF([[nutL + 4, -12.5], [BE - 14, -12.5]]), 1.2, '#a58a6a', { op: 0.85 });
   if (PYRE) {   // a pitch-soaked fire bolt: tow bound round the head, a coal in it glowing, a thread of smoke
-    f.part(TF(ell([BE - 14, -7], 10, 6, 0, 10)), { fill: '#2b231c', shade: 0.4, inkW: 1 });
-    for (const x of [BE - 20, BE - 12]) f.line(TF([[x, -12.5], [x + 2, -1.5]]), 0.9, '#8a8e92', { op: 0.9 });
-    f.flat(TF(ell([BE - 10, -8], 3.4, 2.4, 0, 8)), '#d9822b', { op: 0.95 }); f.flat(TF(ell([BE - 10, -8.5], 1.6, 1, 0, 6)), '#ffd27a');
-    f.part(TF([[BE - 4, -9.5], [BE + 6, -7], [BE - 4, -4.5]]), { fill: P.silver, shade: 0.3, inkW: 0.9, noHatch: true, sharp: true });
-    const sm = TF([[BE - 10, -12]])[0]; f.line([sm, add(sm, [-3, -10]), add(sm, [2, -20]), add(sm, [-2, -32]), add(sm, [3, -42])], 2.2, '#8d8781', { op: 0.45 });
+    f.part(TF([[BE - 26, -16], [BE - 18, -19], [BE - 6, -18], [BE, -11], [BE - 6, -4], [BE - 18, -3], [BE - 26, -6]]), { fill: '#16110d', shade: 0.4, inkW: 1.2, tex: T('mottle'), texOp: 0.5 });   // pitch-black tow, 16 x 10 px
+    for (const x of [BE - 21, BE - 11]) f.line(TF([[x, -18.5], [x + 2, -3.5]]), 1, '#8a8e92', { op: 0.9 });
+    f.flat(TF(ell([BE - 13, -13], 6, 4, 0, 10)), '#d9822b', { op: 0.95 }); f.flat(TF(ell([BE - 13, -13.5], 3, 2, 0, 8)), '#ffd27a');   // the coal in it
+    f.flat(TF(ell([BE - 13, -12], 14, 10, 0, 12)), '#ff9a3c', { op: 0.12, blend: 'screen' });
+    f.part(TF([[BE - 1, -14], [BE + 11, -11], [BE - 1, -8]]), { fill: P.silver, shade: 0.3, inkW: 1, noHatch: true, sharp: true });
+    const sm = TF([[BE - 13, -18]])[0]; f.line([sm, add(sm, [-3, -12]), add(sm, [3, -24]), add(sm, [-2, -38]), add(sm, [4, -50])], 3, '#8d8781', { op: 0.42 });
   } else {
     f.part(TF([[BE - 16, -17], [BE + 10 + (ARB ? 3 : 0), -11], [BE - 16, -5]]), { fill: P.silver, shade: 0.25, inkW: 1.2, noHatch: true, sharp: true });
     f.line(TF([[BE - 15, -15], [BE + 6, -11.4]]), 1.5, '#ffffff', { op: 0.95 });
@@ -674,7 +675,14 @@ function pursuivant(path = 'base') {
     f.line(TF([[18, 4], [TL * 0.7, 2]]), 1.8, P.gold, { op: 0.8 }); f.line(TF([[30, 4.5], [TL * 0.55, 3.5]]), 2.4, P.tarnish, { op: 0.45 });
     for (let k = 0; k < 4; k++) f.flat(TF([[TL * 0.2 + k * 26, 3], [TL * 0.2 + k * 26 + 6, -1], [TL * 0.2 + k * 26 + 12, 3], [TL * 0.2 + k * 26 + 6, 7]]), P.gold, { op: 0.8 });   // inlaid gold lozenges
     const rc = beads(4, 7);
-    const pw = P.gold; P.gold = '#8e8b82'; doorBadge(q => add(rc, [q[0] * 0.95, q[1] * 0.95 + 15])); P.gold = pw;
+    { const M = q => add(rc, [q[0] * 1.15, q[1] * 1.05 + 16]);
+      f.part([[-10, 14, 1], [-10, -2], [-7.5, -11], [0, -15], [7.5, -11], [10, -2], [10, 14, 1]].map(M), { fill: '#5a5852', shade: 0.35, inkW: 1.2, cast: false });   // the arch moulding
+      f.part([[-7, 13, 1], [-7, -1], [-5.4, -8], [0, -11], [5.4, -8], [7, -1], [7, 13, 1]].map(M), { fill: '#9a978e', shade: 0.35, inkW: 0.9, cast: false });   // the two leaves
+      f.line([[0, -11], [0, 13]].map(M), 1.2, '#2a2620');   // the seam between them
+      for (const y of [-3, 7]) { f.line([[-7, y], [-2, y]].map(M), 1.6, '#2a2620'); f.line([[2, y], [7, y]].map(M), 1.6, '#2a2620'); }   // hinge straps
+      f.line([[1.6, 3], [3.2, 4.6], [1.6, 6.2]].map(M), 1.1, '#2a2620');   // the ring pull (an open ring, half shown)
+      f.flat([[-10, 14], [-7, 13], [-7, -1], [-10, -2]].map(M), '#2a2620', { op: 0.45 }); f.flat([[3, -9], [7, -1], [7, 10], [4, 4]].map(M), P.tarnish, { op: 0.45 });   // tarnish in the recesses
+      f.part([[-12, 14], [12, 14], [12, 17], [-12, 17]].map(M), { fill: P.goldD, shade: 0.3, inkW: 1, cast: false, sharp: true }); }
     f.flat([add(rc, [3, 3]), add(rc, [7, 10]), add(rc, [7, 22])], P.goldD, { op: 0.6 });
     const ps0 = TF([[TL * 0.2, -9]])[0];
     f.part(TF([[TL * 0.16, -11], [TL * 0.24, -11], [TL * 0.24, 13 * TK], [TL * 0.16, 13 * TK]]), { fill: '#d4c7a4', shade: 0.35, inkW: 1, tex: T('weave'), texOp: 0.25 });
@@ -723,10 +731,10 @@ function pursuivant(path = 'base') {
     const d = E.norm(sub(WN, EN)), n = [-d[1], d[0]];
     // (draw the visible turns: the near side of each turn crosses the forearm; the far side is hidden behind it)
     { const runs = []; let cur = []; for (let k = 0; k <= 36; k++) { const t = k / 36, c = lerp(EN, WN, 0.4 + t * 0.42), ph = t * Math.PI * 2 * 3; const q = add(add(c, mul(n, Math.sin(ph) * W(0.19))), mul(d, Math.cos(ph) * 2)); if (Math.cos(ph) > -0.15) cur.push(q); else if (cur.length) { runs.push(cur); cur = []; } } if (cur.length) runs.push(cur);
-      for (const r of runs) { f.line(r, 5.6, '#1c140f'); f.line(r, 4, '#7a6a58'); for (let k = 1; k < r.length; k += 2) f.line([add(r[k], mul(d, -1.8)), add(r[k], mul(d, 1.8))], 1, '#3a3028', { op: 0.9 }); } }
-    const me = lp(EN, WN, 0.82, -W(0.19)), mt = add(me, [-6, 30]);
-    f.line([me, add(me, [-7, 14]), mt], 5.4, '#1c140f'); f.line([me, add(me, [-7, 14]), mt], 3.8, '#7a6a58');
-    f.flat(ell(mt, 3.4, 3.4, 0, 8), '#ff9a3c'); f.flat(ell(mt, 1.6, 1.6, 0, 6), '#ffe0a0');
+      for (const r of runs) { f.line(r, 5.6, '#120d0a'); f.line(r, 4, '#4a3e32'); for (let k = 1; k < r.length; k += 2) f.line([add(r[k], mul(d, -1.8)), add(r[k], mul(d, 1.8))], 1, '#3a3028', { op: 0.9 }); } }
+    const me = lp(EN, WN, 0.8, W(0.19)), mt = add(lp(EN, WN, 0.98, W(0.3)), [4, -10]);
+    f.line([me, lerp(me, mt, 0.5), mt], 5.4, '#120d0a'); f.line([me, lerp(me, mt, 0.5), mt], 3.8, '#4a3e32'); for (let k = 1; k < 4; k++) { const q = lerp(me, mt, k / 4); f.line([add(q, [-1.5, -1.5]), add(q, [1.5, 1.5])], 1, '#7a6a58'); }   // the free end lies back over the wrist
+    f.flat(ell(mt, 12, 12, 0, 12), '#ff9a3c', { op: 0.15, blend: 'screen' }); f.flat(ell(mt, 4.6, 4.6, 0, 8), '#ff9a3c'); f.flat(ell(mt, 1.6, 1.6, 0, 6), '#ffe0a0');
     f.line([mt, add(mt, [3, -8]), add(mt, [-2, -16]), add(mt, [3, -26])], 1.6, '#8d8781', { op: 0.4 });
   }
   f.bone('hand_n');
@@ -741,12 +749,13 @@ function pursuivant(path = 'base') {
     const sideHem = lp(SN, EN, ARB ? 0.36 : 0.5), cape = [
       S.at(-0.42, -0.1), S.at(0.3, -0.1),
       onBody(coatP, 62, 0.06), onBody(coatP, 66, 0.22), onChest(coatP, 0.28, 0.33, 1.06), onChest(coatP, 0.0, INQ ? 0.44 : 0.36, 1.06), onChest(coatP, -0.3, INQ ? 0.4 : 0.33, 1.06),
-      add(sideHem, mul(an, W(0.38))), add(add(sideHem, mul(an, -W(0.1))), mul(ad, 5)), add(SN, [-W(0.3), W(0.56)]), add(SN, [-W(0.4), W(0.42)]), add(SN, [-W(0.43), W(0.14)]), add(SN, [-W(0.36), -W(0.06)]), S.at(-0.64, -0.1)];   // its back hangs plumb over the shoulder blade
+      add(sideHem, mul(an, W(0.38))), add(add(sideHem, mul(an, -W(0.1))), mul(ad, 5)), add(SN, [-W(0.3), W(0.56)]), add(SN, [-W(0.33), W(0.42)]), add(SN, [-W(0.36), W(0.14)]), add(SN, [-W(0.32), -W(0.06)]), S.at(-0.64, -0.1)];   // its back hangs plumb over the shoulder blade
     // the Arbalester wears the cervelliere's mail aventail over his shoulders instead; the Pyrewarden's hood cape is soot black
     f.part(cape, ARB ? { fill: P.mail, tex: T('mail'), texOp: 0.95, shade: 0.15, k: 0.9, hatch: false } : { fill: INQ ? '#221d1a' : PYRE ? '#2a2420' : P.wool, tex: T('weave'), texOp: 0.5, shade: 0.45, k: 0.9 });
     if (INQ) {   // the Inquisitor's badge of office: the abbey door worked large in gold on the cape over his right shoulder
       const bc = add(lerp(SN, lp(SN, EN, 0.3), 0.5), [-W(0.06), W(0.02)]);
       doorBadge(q => add(bc, [q[0] * 1.45 * 0.82, q[1] * 1.45]));
+      { const M = q => add(bc, [q[0] * 1.45 * 0.82, q[1] * 1.45]); f.flat([[-6.5, -1], [-2, -8], [1, -4], [-1, 6], [-6.5, 10]].map(M), P.tarnish, { op: 0.55 }); f.flat([[1, 2], [5, 4], [4, 12], [0, 10]].map(M), '#3a3020', { op: 0.5 }); f.scratches(M([0, 0]), 10, 4, '#2a2218'); }   // tarnished, rubbed through
     }
     const hemL = cape.slice(2, 9);
     for (const [a, b] of [[S.at(-0.3, -0.04), lerp(cape[6], cape[7], 0.5)], [S.at(0.1, -0.06), lerp(cape[4], cape[5], 0.4)]]) { f.line([a, lerp(a, b, 0.5), b], 1.6, mix(INQ ? '#221d1a' : P.wool, '#fff', 0.18), { op: 0.55 }); f.line([add(a, [3, 1]), add(lerp(a, b, 0.5), [3, 1]), add(b, [3, 0])], 1.1, INK, { op: 0.35 }); }   // soft folds
@@ -802,8 +811,8 @@ function pursuivant(path = 'base') {
     // the smoke, knotted behind; the eyes and the grey brows above it
     f.part(hF([[0.34, -0.2], [0.3, -0.46], [0.1, -0.66], [-0.2, -0.94, 1], [-0.46, -0.56], [-0.56, -0.1], [-0.44, 0.42], [-0.2, 0.68], [0.1, 0.76], [0.32, 0.68], [0.2, 0.6], [0.12, 0.5], [0.02, 0.36], [-0.04, 0.16], [-0.04, -0.1], [0.12, -0.2]]), { fill: '#2b241f', tex: T('weave'), texOp: 0.45, shade: 0.45 });
     f.line(hF([[0.33, -0.2], [0.12, -0.2], [-0.04, -0.1], [-0.05, 0.16], [0.01, 0.36], [0.12, 0.5], [0.22, 0.6]]), 2, mix('#2b241f', '#fff', 0.2), { op: 0.65 });
-    f.part(hF([[0.0, 0.02], [0.18, 0.0], [0.34, -0.04], [0.47, 0.07], [0.41, 0.17], [0.38, 0.3], [0.36, 0.44], [0.22, 0.5], [0.04, 0.48], [-0.08, 0.38], [-0.08, 0.16]]), { fill: '#2e2925', tex: T('weave'), texOp: 0.5, shade: 0.45 });
-    f.line(hF([[0.02, 0.03], [0.2, 0.01], [0.34, -0.03], [0.46, 0.07]]), 1.6, mix('#2e2925', '#fff', 0.25), { op: 0.7 });   // tented over the hooked nose
+    f.part(hF([[0.0, 0.02], [0.18, 0.0], [0.24, -0.08], [0.36, -0.12], [0.47, 0.07], [0.41, 0.17], [0.38, 0.3], [0.36, 0.44], [0.22, 0.5], [0.04, 0.48], [-0.08, 0.38], [-0.08, 0.16]]), { fill: '#2e2925', tex: T('weave'), texOp: 0.5, shade: 0.45 });
+    f.line(hF([[0.02, 0.03], [0.2, 0.0], [0.25, -0.08], [0.36, -0.12], [0.46, 0.07]]), 1.6, mix('#2e2925', '#fff', 0.25), { op: 0.7 });   // tented over the hooked nose
     f.line(hF([[0.46, 0.08], [0.4, 0.18], [0.38, 0.3]]), 1.2, INK, { op: 0.5 });
     { const kq = hF([[-0.56, 0.12]])[0]; f.part(ell(kq, 6, 5, 0.3, 8), { fill: '#2e2925', shade: 0.4, inkW: 1.1 }); for (const dx of [-3, 4]) f.part([add(kq, [dx - 2, 3]), add(kq, [dx + 2, 3]), add(kq, [dx * 1.6 + 1, 24]), add(kq, [dx * 1.6 - 3, 22])], { fill: '#2e2925', shade: 0.4, inkW: 1 }); }   // the scarf's knot and tails at the back of the hood
     for (const [a, b] of [[[0.1, 0.2], [0.34, 0.22]], [[0.04, 0.36], [0.34, 0.38]]]) f.line(hF([a, b]), 1.1, INK, { op: 0.4 });
@@ -813,8 +822,10 @@ function pursuivant(path = 'base') {
     f.flat(hF([[-0.04, -0.2], [0.38, -0.2], [0.37, -0.06], [-0.04, -0.08]]), '#1a0f0b', { op: 0.25 });
   }
   if (INQ) {   // bare greying hair: clumped strands at the temple and down the nape under the brim, behind the ear
-    for (let i = 0; i < 26; i++) { const t = f.r(), q = [-0.3 - t * 0.16, -0.32 + f.r() * 0.62]; if (q[1] > -0.1 && q[1] < 0.18 && q[0] > -0.32) continue; f.line(hF([q, [q[0] - 0.02 - f.r() * 0.02, q[1] + 0.06 + f.r() * 0.04]]), 1.6, f.r() < 0.6 ? '#bdb7ac' : '#7d776e', { op: 0.95 }); }
-    for (let i = 0; i < 7; i++) { const y = -0.34 + i * 0.03; f.line(hF([[-0.02 + (i % 2) * 0.01, y], [0.04, y + 0.03]]), 1.5, i % 3 ? '#c4beb3' : '#7d776e', { op: 0.95 }); }
+    f.part(hF([[-0.3, -0.34], [-0.16, -0.36], [-0.24, -0.2], [-0.32, -0.02], [-0.36, 0.18], [-0.46, 0.26], [-0.5, 0.08], [-0.46, -0.16]]), { fill: '#8e887e', shade: 0.4, inkW: 1, tex: T('weave'), texOp: 0.15 });   // grey hair over the back of the skull, behind the ear
+    for (const [a, b] of [[[-0.34, -0.3], [-0.42, 0.0]], [[-0.4, -0.1], [-0.46, 0.18]], [[-0.3, -0.12], [-0.36, 0.12]]]) f.line(hF([a, lerp(a, b, 0.5).map((v, i) => v + (i ? 0 : -0.02)), b]), 1.1, '#5e5952', { op: 0.6 });   // the locks' partings, following the skull
+    f.flat(hF([[-0.08, -0.3], [0.02, -0.3], [0.0, -0.1], [-0.04, 0.08], [-0.02, 0.2], [-0.12, 0.22], [-0.14, 0.0], [-0.12, -0.18]]), '#4e4943', { op: 0.55 });   // the greying sideburn, joining the beard (stubble, not a solid patch)
+    for (let i = 0; i < 40; i++) { const q = [-0.12 + f.r() * 0.13, -0.28 + f.r() * 0.48]; f.line(hF([q, [q[0] - 0.005, q[1] + 0.025]]), 1, f.r() < 0.5 ? '#bdb7ac' : '#4e4943', { op: 0.85 }); }
   }
   if (INQ) {
     // a churchman's GALERO: a low round crown and a wide, flat brim, its cords running down past the ears to tassels on
