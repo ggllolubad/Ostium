@@ -130,6 +130,8 @@ function billman(path = 'base') {
   const ellOf = (prof, v) => { const [b, fr] = profAt(prof, v), e = (fr + b) / 2, w = e / Math.hypot(0.72 * C35, S35); return { c: (fr - b) / 2, w, d: 0.72 * w }; };
   // surface point at angle th (deg), height v; vW: the height whose width to use (for points over the shoulder top); out: lift off the surface
   const onBody = (prof, th, v, vW = v, out = 1) => { const { c, w, d } = ellOf(prof, vW), t = th * Math.PI / 180; return S.at(c + (d * Math.cos(t) * C35 + w * Math.sin(t) * S35) * out, v); };
+  // the brigandine's silhouette profile [v, back, front], shared by every path that wears it
+  const brigP = [[0.04, 0.8, 0.7], [0.18, 0.78, 0.8], [0.3, 0.72, 0.81], [0.44, 0.58, 0.68], [0.58, 0.5, 0.57], [0.7, 0.49, 0.55], [0.8, 0.54, 0.58]];
   const seen = th => { const t = th * Math.PI / 180; return -C35 * Math.sin(t) + S35 * Math.cos(t) / 0.72 > 0; };   // faces the camera
   // a design laid flat on the chest: lateral distance l (head units, + toward his left) and height v -> projected point
   const onChest = (prof, l, v) => { const { w } = ellOf(prof, v); return onBody(prof, Math.asin(Math.max(-0.999, Math.min(0.999, l / w))) * 180 / Math.PI, v); };
@@ -245,12 +247,19 @@ function billman(path = 'base') {
     f.part(MF([[8, -8], [4, -26], [-4, -42], [-16, -56, 1], [-9, -40], [-5, -24], [-8, -8]]), { fill: '#a9afb5', shade: 0.4, k: 0.8, noHatch: true });
     f.line(MF([[6, -10], [2, -26], [-5, -41], [-15, -54]]), 1.3, '#eef1f2', { op: 0.9 });
     f.part(MF([[-6, 8], [6, 8], [5, 18], [-5, 18]]), { fill: '#8e949a', shade: 0.4, inkW: 1, sharp: true });
-    f.part(MF([[-12, 18], [12, 18], [13, 28, 1], [-13, 28, 1]]), { fill: '#a9afb5', shade: 0.4, inkW: 1.1, sharp: true, noHatch: true });
-    for (let i = 0; i < 4; i++) f.line(MF([[-11 + i * 7, 28], [-7.5 + i * 7, 31]]), 1.4, INK, { op: 0.7 });   // crowned teeth of the face
+    // the hammer: a flared bell two-thirds the beak's length, its face crowned with four pyramid teeth (as ref 7)
+    f.part(MF([[-7, 14], [7, 14], [14, 34, 1], [-14, 34, 1]]), { fill: '#a9afb5', shade: 0.4, inkW: 1.1, sharp: true, noHatch: true });
+    f.line(MF([[5, 16], [11, 32]]), 1.2, '#eef1f2', { op: 0.85 });
+    for (let i = 0; i < 4; i++) f.part(MF([[-14 + i * 7, 34], [-7 + i * 7, 34], [-10.5 + i * 7, 39, 1]]), { fill: '#8e949a', shade: 0.4, inkW: 0.9, sharp: true, noHatch: true });
     f.part(MF([[12, -6], [54, 0, 1], [12, 6]]), { fill: '#a9afb5', shade: 0.4, inkW: 1.1, sharp: true, noHatch: true });
     f.part(MF([[-14, -9], [14, -9], [14, 9], [-14, 9]]), { fill: '#7d838a', shade: 0.45, inkW: 1.2, sharp: true });
     f.rivet(MF([[-6, 0]])[0], 2); f.rivet(MF([[6, 0]])[0], 2);
     f.line(MF([[-13, -7], [13, -7]]), 1, '#c8ccd0', { op: 0.7 });
+    // the sling: a leather loop round the haft under the head, its strap running down behind the right shoulder
+    const LP = lerp(MB, MH, 0.86);
+    f.part(limb(add(LP, mul(md, -5)), add(LP, mul(md, 5)), 14, 14, { steps: 3, capA: false, capB: false }), { fill: '#3a2a1c', shade: 0.4, inkW: 1.1 });
+    f.line([add(LP, mul(md, -4)), add(LP, mul(md, 4))], 1, '#7a5a3c', { op: 0.6 });
+    f.line([LP, onBody(brigP, -122, 0.04, 0.08, 1.04)], 5.5, '#2e2016');   // (the brigandine's profile)
   }
 
   // ================= FAR (LEFT) ARM: from the chest's front edge, reaching forward to the lead grip
@@ -306,7 +315,6 @@ function billman(path = 'base') {
   const jackP = [[-0.1, 0.37, 0.28], [0.03, 0.84, 0.72], [0.18, 0.8, 0.82], [0.3, 0.74, 0.83], [0.44, 0.6, 0.7], [0.58, 0.52, 0.59], [0.72, 0.51, 0.57], [0.88, 0.6, 0.64], [1.0, 0.66, 0.68]];
   f.part(S.shape(jackP), { fill: P.jack, tex: 'quilt1201', texOp: 0.6 });
   if (!HOOK) {
-  const brigP = [[0.04, 0.8, 0.7], [0.18, 0.78, 0.8], [0.3, 0.72, 0.81], [0.44, 0.58, 0.68], [0.58, 0.5, 0.57], [0.7, 0.49, 0.55], [0.8, 0.54, 0.58]];
   f.part(S.shape(brigP), { fill: P.russet, tex: 'weave1201', texOp: 0.5, shade: 0.42 });
   const wAt = v => {
     for (let i = 0; i < brigP.length - 1; i++) { const a = brigP[i], b = brigP[i + 1]; if (v >= a[0] && v <= b[0]) { const t = (v - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } }
@@ -354,16 +362,16 @@ function billman(path = 'base') {
   // and a light edge on them, threads at both lips, and one flap of cloth hanging from its lower lip
   if (BREAK) {
     const [tb2, tf2] = wAt(0.44), tu2 = u => -tb2 * 0.85 + (tf2 * 0.85 + tb2 * 0.85) * u;
-    const A = [0.12, 0.3], Bc = [0.86, 0.5], N2 = 12, up2 = [], lo2 = [];
+    const A = [-0.1, 0.46], Bc = [0.9, 0.7], N2 = 14, up2 = [], lo2 = [];
     for (let i = 0; i <= N2; i++) { const t = i / N2, u = tu2(A[0] + (Bc[0] - A[0]) * t), v = A[1] + (Bc[1] - A[1]) * t, w = 0.035 * Math.sin(Math.PI * t) + 0.006; up2.push(S.at(u, v - w)); lo2.push(S.at(u, v + w)); }
     f.part([...up2, ...lo2.slice().reverse()], { fill: '#3f4247', shade: 0.35, inkW: 1.4, cast: false });
     f.line(up2.map((q, i) => add(q, [0, 2 + 2 * Math.sin(Math.PI * i / N2)])), 1.4, P.steelL, { op: 0.9 });
     for (let i = 2; i < N2 - 1; i += 3) f.rivet(lerp(up2[i], lo2[i], 0.6), 1.7, '#8a8a86');
     for (let i = 1; i < N2; i++) { f.line([up2[i], add(up2[i], [(f.r() - 0.5) * 3, 3 + f.r() * 3])], 1, '#d9cba8', { op: 0.9 }); f.line([lo2[i], add(lo2[i], [(f.r() - 0.5) * 3, -3 - f.r() * 3])], 1, '#d9cba8', { op: 0.9 }); }
-    const fl = [lo2[5], lo2[9], add(lo2[9], [-4, 0.36 * h]), add(lo2[7], [-10, 0.42 * h]), add(lo2[5], [-6, 0.3 * h])];
+    const fl = [lo2[4], lo2[8], add(lo2[8], [2, 0.34 * h]), add(lo2[7], [-2, 0.3 * h]), add(lo2[6], [-1, 0.38 * h]), add(lo2[5], [-3, 0.3 * h]), add(lo2[4], [-1, 0.33 * h])];   // hangs straight, ragged
     f.part(fl, { fill: P.russetD, tex: 'weave1201', texOp: 0.5, shade: 0.4 });
     for (let i = 0; i < 2; i++) f.rivet(lerp(fl[4], fl[2], 0.35 + i * 0.3), 1.7, P.brass);
-    f.line([fl[2], fl[3], fl[4]], 1, '#d9cba8', { op: 0.7 });
+    f.line(fl.slice(2), 1, '#d9cba8', { op: 0.7 });
   }
   // SHIELDMATE: a sleeveless livery tabard over the brigandine, belted at the waist: a pale front panel bearing the
   // abbey's door large (brown, never a red cross), dark edging, the brigandine showing at the shoulders and the flank
@@ -374,13 +382,13 @@ function billman(path = 'base') {
     f.line([...tb, tb[0]], 2.4, '#4a3a2a', { op: 0.9 });
     // the abbey door is the Shieldmate's cross: centred on the breastbone, laid on the chest, turning away with it
     const DQ = q => onChest(brigP, q[0] * 3.6 / h, 0.4 + q[1] * 3.6 / L.torso);
-    // the abbey door, worked in brown and black: round arch, vertical planks, two long iron strap-hinges with curled
-    // ends, a ring handle, a stone sill
-    f.part([[-9, 16, 1], [-9, -2], [-7, -10], [0, -14], [7, -10], [9, -2], [9, 16, 1]].map(DQ), { fill: '#6a5034', shade: 0.3, inkW: 1.2, cast: false });
-    for (const x of [-4.5, 0, 4.5]) f.line([[x, -12 + Math.abs(x) * 0.4], [x, 16]].map(DQ), 1, '#3a2a1c', { op: 0.8 });
-    for (const y of [-1, 9]) { f.line([[-9, y], [6, y]].map(DQ), 3.2, '#1c1c1c', { straight: true }); f.line([[6, y], [7.5, y - 1.2], [7.2, y - 2.4]].map(DQ), 2, '#1c1c1c'); }
-    f.part(ell(DQ([5.5, 4]), 3, 3, 0, 8), { fill: '#2a2a2a', shade: 0.3, inkW: 0.8, cast: false });
-    f.line([[-13, 16.5], [13, 16.5]].map(DQ), 3, '#5a5048', { straight: true });
+    // the emblem, like a Templar cross on a surcoat: a flat shape of dark umber cloth sewn on, an arched doorway with
+    // its threshold, edged with stitching. No planks, hinges or handle: it is a sign, not a door.
+    const door = [[-8.5, 14, 1], [-8.5, -2], [-6.5, -10], [0, -13.5], [6.5, -10], [8.5, -2], [8.5, 14, 1]];
+    f.part(door.map(DQ), { fill: '#3a2618', shade: 0.2, inkW: 1.1, cast: false, tex: 'weave1201', texOp: 0.3 });
+    f.part([[-12, 14], [12, 14], [12, 17.5], [-12, 17.5]].map(DQ), { fill: '#3a2618', shade: 0.2, inkW: 1.1, cast: false, sharp: true });
+    f.stitches([...door, door[0]].map(q => DQ([q[0] * 0.86, q[1] * 0.92 + 0.6])), '#b8a47a', 0.9);
+    f.line([[-4.5, 13.5], [-4.5, -1.5], [-3, -6.5], [0, -8.5], [3, -6.5], [4.5, -1.5], [4.5, 13.5]].map(DQ), 1.2, '#7a6244', { op: 0.85 });   // the doorway's inner reveal, in a lighter thread
     f.flat(ell(S.at(-0.05, 0.62), 12, 7, 0.2, 10), '#3b2a1a', { op: 0.3 });
     f.stitches([S.at(0.5, 0.08), S.at(0.7, 0.26)], '#8a7a5a', 1);
   }
@@ -419,6 +427,17 @@ function billman(path = 'base') {
     for (let i = 0; i < 4; i++) f.rivet(S.at(-0.36 + i * 0.26, 0.12), 1.9, P.brass);
     f.part([S.at(-0.5, 0.0), S.at(-0.4, -0.02), S.at(-0.38, 0.07), S.at(-0.48, 0.09)], { fill: P.leather, shade: 0.4, inkW: 1, sharp: true });
     f.part(ell(S.at(-0.44, 0.04), 3.4, 3, 0, 6), { fill: '#5a5c5f', shade: 0.4, inkW: 0.8 });
+  } else if (BREAK) {
+    // BREAKER GORGET (Cole's refs): a plate collar closed round the neck, and a V-shaped plate on the upper chest
+    // centred on the breastbone, laid on the real chest; brass rivets along its rolled edge
+    const gv = [onChest(brigP, -0.62, 0.0), onChest(brigP, -0.3, -0.04), onChest(brigP, 0.3, -0.04), onBody(brigP, 70, 0.0), onBody(brigP, 70, 0.1), onChest(brigP, 0.0, 0.34), onChest(brigP, -0.6, 0.12)];
+    f.part(gv, { fill: P.steel, shade: 0.5, k: 0.7 });
+    f.line([onChest(brigP, -0.56, 0.12), onChest(brigP, 0.0, 0.33), onBody(brigP, 68, 0.1)], 2.8, P.steelD);
+    f.line([onChest(brigP, -0.54, 0.09), onChest(brigP, 0.0, 0.29), onBody(brigP, 66, 0.08)], 1.2, P.steelL, { op: 0.8 });
+    for (const [l, v] of [[-0.42, 0.13], [-0.2, 0.22], [0.0, 0.29], [0.2, 0.2]]) f.rivet(onChest(brigP, l, v), 1.9, P.brass);
+    const gc = [S.at(-0.46, 0.02), S.at(-0.36, -0.1), S.at(-0.14, -0.15), S.at(0.2, -0.14), S.at(0.42, -0.06), S.at(0.5, 0.04), S.at(0.2, -0.02), S.at(-0.2, -0.02)];
+    f.part(gc, { fill: P.steelD, shade: 0.45, k: 0.7 });
+    f.line([S.at(-0.36, -0.105), S.at(-0.14, -0.155), S.at(0.2, -0.145), S.at(0.42, -0.065)], 2.6, P.steel);
   } else if (HOOK) {
     // HOOKMAN: the jack's own standing collar, quilted, open at the throat, laced
     const qc = [S.at(-0.5, 0.06), S.at(-0.38, -0.08), S.at(-0.18, -0.13), S.at(0.06, -0.13), S.at(0.28, -0.07), S.at(0.32, 0.05), S.at(0.1, 0.03), S.at(-0.2, 0.04), S.at(-0.48, 0.12)];
@@ -477,16 +496,17 @@ function billman(path = 'base') {
     // the coil's path ON the body (theta round the trunk, height v): it comes up his back on the right (we see that
     // stretch, his right side faces us), over the top of the right shoulder beside the neck, then down across the chest
     // to the left hip, where it passes round to the back out of sight. Lifted off the surface by the jack's thickness.
-    const path = [[-128, 0.3, 0.3], [-118, 0.12, 0.12], [-102, -0.02, 0.06], [-80, -0.09, 0.06], [-58, -0.06, 0.06], [-42, 0.04, 0.06]];
-    for (let i = 1; i <= 12; i++) { const t = i / 12; path.push([-42 + 82 * t, 0.04 + 0.86 * t, 0.04 + 0.86 * t]); }
-    const ropeAt = (k, o) => path.map(([th, v, vW]) => onBody(jackP, th, v + o * 0.03, vW, 1.08 + k * 0.004));
+    const path = [[-160, 0.62, 0.62], [-148, 0.48, 0.48], [-138, 0.38, 0.38], [-128, 0.3, 0.3], [-118, 0.12, 0.12], [-102, -0.02, 0.06], [-80, -0.09, 0.06], [-58, -0.06, 0.06], [-42, 0.04, 0.06]];
+    for (let i = 1; i <= 14; i++) { const t = i / 14; path.push([-42 + 106 * t, 0.04 + 0.92 * t, 0.04 + 0.92 * t]); }
+    const visPath = path.filter(([th]) => seen(th));   // where the rope passes behind the body it is not drawn
+    const ropeAt = (k, o) => visPath.map(([th, v, vW]) => onBody(jackP, th, v + o * 0.03, vW, 1.08 + k * 0.004));
     for (let k = 2; k >= 0; k--) {
       const pts = ropeAt(k, k - 1);
       f.line(pts, 9.5, '#2a1d12'); f.line(pts, 6.8, k === 1 ? '#c2a674' : '#b0945f');
       for (let i = 0; i < pts.length - 1; i++) for (const tt of [0.25, 0.75]) { const q = lerp(pts[i], pts[i + 1], tt), dd3 = E.norm(sub(pts[i + 1], pts[i])), nn = [-dd3[1], dd3[0]]; f.line([add(q, mul(nn, -2.6)), add(add(q, mul(nn, 2.6)), mul(dd3, 3))], 1, '#6a5434', { op: 0.8 }); }
     }
-    for (const i of [8, 14]) { const q = ropeAt(1, 0)[i], q2 = ropeAt(1, 0)[i + 1], dd3 = E.norm(sub(q2, q)), nn = [-dd3[1], dd3[0]]; for (let j = -1; j <= 1; j++) f.line([add(add(q, mul(nn, -14)), mul(dd3, j * 3)), add(add(q, mul(nn, 14)), mul(dd3, j * 3))], 1.8, '#3a2a1c', { straight: true }); }
-    const r1 = ropeAt(1, 0)[path.length - 1];
+    for (const i of [9, 15]) { const q = ropeAt(1, 0)[i], q2 = ropeAt(1, 0)[i + 1], dd3 = E.norm(sub(q2, q)), nn = [-dd3[1], dd3[0]]; for (let j = -1; j <= 1; j++) f.line([add(add(q, mul(nn, -14)), mul(dd3, j * 3)), add(add(q, mul(nn, 14)), mul(dd3, j * 3))], 1.8, '#3a2a1c', { straight: true }); }
+    const r1 = ropeAt(1, 0)[visPath.length - 1];
     // the free end runs round the belt to the grapnel tied at the right hip; the grapnel hangs behind the haft
     f.bone('pelvis');
     const g0 = S.at(-0.5, 0.86), GQ = add(g0, [-W(0.18), W(0.9)]);
@@ -496,13 +516,15 @@ function billman(path = 'base') {
     for (const sg of [-1, 1]) { const tine = [[0, W(0.14)], [sg * W(0.12), W(0.2)], [sg * W(0.24), W(0.12)], [sg * W(0.26), -W(0.02), 1], [sg * W(0.2), W(0.08)], [sg * W(0.1), W(0.12)], [0, W(0.08)]];
       f.part(tine.map(q => add(GQ, q)), { fill: '#a9afb5', shade: 0.4, inkW: 1.2, noHatch: true });
       f.line([add(GQ, [sg * W(0.1), W(0.17)]), add(GQ, [sg * W(0.22), W(0.12)]), add(GQ, [sg * W(0.25), 0])], 1.2, '#eef1f2', { op: 0.9 }); }
-    f.part([add(GQ, [-4, W(0.12)]), add(GQ, [4, W(0.12)]), add(GQ, [3, W(0.3)]), add(GQ, [0, W(0.34), 1]), add(GQ, [-3, W(0.3)])], { fill: '#8e949a', shade: 0.4, inkW: 1.1, noHatch: true });   // the third tine, toward us
+    // the third fluke points at the camera: foreshortened to a short, wide prong whose tip curls up toward us
+    f.part([add(GQ, [-6, W(0.12)]), add(GQ, [6, W(0.12)]), add(GQ, [7, W(0.24)]), add(GQ, [3, W(0.32)]), add(GQ, [0, W(0.26), 1]), add(GQ, [-3, W(0.32)]), add(GQ, [-7, W(0.24)])], { fill: '#bfc5ca', shade: 0.45, inkW: 1.2, noHatch: true });
+    f.line([add(GQ, [-3, W(0.16)]), add(GQ, [-2, W(0.27)])], 1.3, '#eef1f2', { op: 0.95 });
   }
   if (SHIELD) {
     // a steel buckler (30 cm) hung from an iron hook on the belt at the right hip, the hook through the grip and over
     // the top of the rim. Seen at an angle (oblique oval), dished face, boss off centre catching the light on one side
     f.bone('pelvis');
-    const bc = add(S.at(-0.6, 1.0), [-W(0.12), W(0.1)]), br = 0.6 * h, bt = 0.35;
+    const bc = add(S.at(-0.6, 1.0), [-W(0.36), W(0.1)]), br = 0.6 * h, bt = 0.35;   // hung behind the right hip, clear of the forearm
     f.part(ell(bc, br * 0.56, br * 0.95, bt, 24), { fill: P.steelD, shade: 0.5, k: 0.9 });
     f.part(ell(add(bc, [1, 1]), br * 0.48, br * 0.86, bt, 22), { fill: P.steel, shade: 0.42, k: 0.9 });
     f.part(ell(add(bc, [-5, -6]), br * 0.22, br * 0.3, bt, 14), { fill: P.steel, shade: 0.55, k: 0.9 });
@@ -510,7 +532,7 @@ function billman(path = 'base') {
     f.line(ell(bc, br * 0.56, br * 0.95, bt, 24).slice(14, 21), 1.6, P.steelL, { op: 0.85 });
     for (let i = 0; i < 6; i++) { const a = -0.4 + i * 1.05; f.rivet(add(bc, rot([Math.cos(a) * br * 0.5, Math.sin(a) * br * 0.88], bt)), 1.8, P.brass); }
     f.scratches(add(bc, [-6, 12]), 20, 5);
-    const hk0 = S.at(-0.54, 0.8), hk1 = add(bc, rot([0, -br * 0.9], bt));
+    const hk0 = S.at(-0.74, 0.8), hk1 = add(bc, rot([0, -br * 0.9], bt));
     f.line([hk0, hk1], 3.6, '#3a3c40'); f.line([hk1, add(hk1, [6, 5]), add(hk1, [6, 11])], 3.6, '#3a3c40'); f.line([hk0, hk1], 1, '#8a9096', { op: 0.7 });
     f.part([add(hk0, [-5, -3]), add(hk0, [5, -3]), add(hk0, [5, 5]), add(hk0, [-5, 5])], { fill: '#4b4d50', shade: 0.4, inkW: 1, sharp: true });
   }
@@ -521,8 +543,8 @@ function billman(path = 'base') {
   f.line(hF([[-0.2, -0.16], [-0.12, 0.16], [0.04, 0.44], [0.18, 0.5]]), 2.4, P.leather);
   f.line(hF([[-0.2, -0.16], [-0.12, 0.16], [0.04, 0.44]]), 0.8, mix(P.leather, '#fff', 0.3), { op: 0.5 });
   if (BREAK) {
-    // BREAKER: a sallet (no visor), its tail sweeping down over the nape, brow edge above the eyes, and a BEVOR of two
-    // plates strapped over the chin and throat: the face shows only from the nose up
+    // BREAKER: a sallet (no visor), its tail sweeping down over the nape, brow edge above the eyes. No bevor (Cole's
+    // refs, 2026-12-16): the neck is guarded by a plate gorget and the pauldron's tall haute-piece, so the face shows
     const sF = frame(add(HC, [-2, 2]), 0.07, HH);
     f.part(sF([[0.44, -0.16], [0.42, -0.42], [0.28, -0.64], [0.0, -0.74], [-0.3, -0.68], [-0.5, -0.44], [-0.58, -0.12], [-0.74, 0.1, 1], [-0.62, 0.12], [-0.4, 0.04], [-0.26, -0.04], [0.0, -0.13], [0.3, -0.15]]), { fill: P.steel, shade: 0.5, k: 0.85 });
     f.line(sF([[-0.56, -0.1], [-0.3, -0.06], [0.0, -0.15], [0.42, -0.17]]), 2.6, P.steelD);
@@ -530,21 +552,6 @@ function billman(path = 'base') {
     f.flat(sF(ell([0.18, -0.46], 0.09, 0.05, -0.5, 10)), '#2b2e33', { op: 0.5 });
     for (let i = 0; i < 5; i++) f.rivet(sF([[-0.4 + i * 0.18, -0.2 + (i < 2 ? 0.05 : 0)]])[0], 1.9);
     f.scratches(sF([[-0.1, -0.45]])[0], 18, 6);
-    // BEVOR (as worn with a sallet, c.1470): ONE large plate from just under the eyes, over chin and throat, flaring
-    // down onto the collarbones where it rests on the upper chest; a lame at its foot; a strap round the back of the
-    // neck under the sallet's tail. With the sallet's brow it leaves only the eye slit: no neck shows.
-    const bF = frame(add(HC, [0, 0]), 0.04, HH);
-    f.line(bF([[-0.24, 0.3], [-0.38, 0.26], [-0.52, 0.12]]), 4.5, '#2a1c12');
-    const lame = [[0.46, 0.74], [0.6, 0.98, 1], [0.2, 1.1], [-0.36, 1.06], [-0.5, 0.92, 1], [-0.3, 0.84], [0.1, 0.9]];
-    f.part(bF(lame), { fill: P.steelD, shade: 0.5, k: 0.6 });
-    f.line(bF([[-0.44, 0.96], [0.2, 1.03], [0.56, 0.94]]), 1.2, P.steelL, { op: 0.7 });
-    const bev = [[0.38, 0.06], [0.5, 0.2], [0.56, 0.42], [0.52, 0.66], [0.42, 0.82, 1], [0.1, 0.92], [-0.3, 0.86, 1], [-0.34, 0.56], [-0.28, 0.3], [-0.2, 0.1], [0.0, 0.02, 1]];
-    f.part(bF(bev), { fill: P.steel, shade: 0.5, k: 0.55 });
-    f.line(bF([[0.4, 0.08], [0.52, 0.22], [0.57, 0.42], [0.53, 0.64], [0.43, 0.8]]), 1.6, P.steelL, { op: 0.9 });
-    f.line(bF([[0.04, 0.05], [0.3, 0.06]]), 2, P.steelD);                                  // its rolled top edge under the eye slit
-    f.line(bF([[-0.3, 0.84], [0.1, 0.9], [0.42, 0.8]]), 1.3, INK, { op: 0.5 });
-    for (const q of [[-0.24, 0.36], [-0.26, 0.62], [0.1, 0.84]]) f.rivet(bF([q])[0], 2);
-    f.flat(bF(ell([0.32, 0.5], 0.06, 0.04, 0.5, 8)), '#2b2e33', { op: 0.45 });
   } else {
   // kettle hat, c.1470: a skull forged in two halves with a raised comb that rises to a soft point; a narrow brim (0.12h
   // past the skull) that slopes down 12 deg at front and back, its edge rolled over a wire (no rivet band)
@@ -584,8 +591,9 @@ function billman(path = 'base') {
   if (HOOK)   // the Hookman's bill: the beak is half again as deep and curls further round, for pulling men down
     blade = [[10, 6, 1], [100, 6], [112, 14], [122, 28], [140, 38], [160, 40], [184, 32], [194, 22, 1], [195, 40], [187, 58], [170, 74], [146, 80], [124, 72], [108, 54, 1], [94, 50], [78, 53], [62, 50], [46, 42], [28, 36], [14, 24], [10, 6, 1]];
   if (BREAK)  // the Breaker's: notched and chipped along the edge from hacking at plate
-    blade = [[10, 6, 1], [100, 6], [112, 14], [122, 26], [136, 33], [154, 34], [176, 29, 1], [174, 42], [166, 56], [150, 66], [136, 66, 1], [132, 61, 1], [126, 66, 1], [114, 60], [106, 49, 1], [94, 48], [84, 51, 1], [80, 46, 1], [74, 52, 1], [62, 50], [46, 42], [40, 38, 1], [36, 33, 1], [30, 37, 1], [14, 24], [10, 6, 1]];
+    blade = [[10, 6, 1], [100, 6], [112, 14], [122, 26], [136, 33], [154, 34], [176, 29, 1], [174, 42], [166, 56], [150, 66], [138, 67, 1], [131, 57, 1], [124, 65, 1], [114, 60], [106, 49, 1], [94, 48], [80, 52, 1], [73, 42, 1], [66, 51, 1], [62, 50], [46, 42], [28, 36], [14, 24], [10, 6, 1]];
   f.part(HD(blade), { fill: '#b9bfc4', shade: 0.3, k: 0.75, noHatch: true });
+  if (BREAK) for (const [a1, m, a2] of [[[138, 66], [131, 58], [124, 64]], [[80, 51], [73, 43], [66, 50]]]) { f.line(HD([a1, m, a2]), 1.8, '#ffffff', { op: 0.95 }); f.flat(HD([a1, m, a2]), '#dfe3e6', { op: 0.7 }); }
   f.line(HD([[172, 40], [164, 53], [148, 62], [130, 64], [116, 57], [108, 47]]), 2.6, '#eef1f2', { op: 1 });
   f.line(HD([[92, 44], [78, 47.5], [62, 45.5], [46, 37.5], [30, 33]]), 2.6, '#eef1f2', { op: 1 });
   f.line(HD([[114, 17], [124, 29], [138, 36], [156, 37], [174, 32]]), 1.6, P.steelL, { op: 0.85 });
@@ -624,33 +632,52 @@ function billman(path = 'base') {
     f.line(SQ([[-30, 12], [-2, -24], [30, 6]]), 1.6, INK, { op: 0.55 }); f.line(SQ([[-28, 9], [-4, -22]]), 1.4, P.steelL, { op: 0.9 });
     for (let i = 0; i < 4; i++) f.rivet(SQ([[-24 + i * 16, 26 + (i % 2)]])[0], 2.1, P.brass);
     f.line(SQ([[-8, 34], [-10, 40]]), 3, '#3d2a1c');                              // the leather lining shows at the edge
-    const ta = SQ([[-6, -26]])[0], tb3 = S.at(-0.3, 0.06); f.line([ta, lerp(ta, tb3, 0.5), tb3], 2.2, P.leather);
-    f.part(ell(tb3, 3.4, 2.8, 0, 8), { fill: '#2a1d14', shade: 0.3, inkW: 1, cast: false });
+    // its arming point: from an eyelet at the plate's rim beside the neck, tied to the gorget's leather lining
+    const ta = SQ([[24, -19]])[0], tb3 = S.at(0.06, 0.02); f.line([ta, lerp(ta, tb3, 0.5), tb3], 2.2, P.leather);
+    f.part(ell(ta, 2.6, 2.2, 0, 8), { fill: '#2a1d14', shade: 0.3, inkW: 0.8, cast: false });
+    f.line([tb3, add(tb3, [3, 6])], 1.4, P.leather); f.line([tb3, add(tb3, [-2, 7])], 1.4, P.leather);
     f.scratches(SQ([[6, 0]])[0], 12, 4);
   } else if (BREAK) {
-    // BREAKER pauldron: one great battered plate over the right shoulder, reaching the breastbone and halfway down the
-    // upper arm, with an upright NECK FLANGE (haute-piece) riveted along its top edge to stop blows sliding into the
-    // neck. Laced at the crown to the collar, and buckled round the upper arm below. Not lames: one plate.
+    // BREAKER PAULDRON (Cole's refs: Milanese/Gothic): built where it really sits on his RIGHT shoulder, which faces us.
+    //  - the cop wraps the shoulder: from the upper chest in front, over the top, back over the shoulder blade;
+    //  - three lames below it, each a band curved round the upper arm, down to just above the arm strap;
+    //  - the HAUTE-PIECE: a tall plate standing up from the cop's top edge beside the neck, running front to back across
+    //    the shoulder and flaring outward at the top. Its face is turned to his right, so we see it almost face-on,
+    //    rising beside the jaw; the neck and the back of the jaw are behind it.
     f.bone('torso');
-    // the hammer's sling: one clean band from behind the right shoulder across the body to the left hip, buckled
-    { const ha = S.at(-0.3, 0.16), hb = S.at(0.62, 0.82); f.line([ha, lerp(ha, hb, 0.5), hb], 5.5, '#2e2016'); f.line([add(ha, [0, -1.5]), add(hb, [0, -1.5])], 1.2, '#7a5a3c', { op: 0.7 });
-      const bq = lerp(ha, hb, 0.62); f.part([add(bq, [-5, -6]), add(bq, [5, -6]), add(bq, [5, 6]), add(bq, [-5, 6])], { fill: '#5a5c5f', shade: 0.4, inkW: 1, sharp: true }); f.line([add(bq, [-2.5, -3.5]), add(bq, [2.5, -3.5]), add(bq, [2.5, 3.5]), add(bq, [-2.5, 3.5]), add(bq, [-2.5, -3.5])], 0.9, '#1a1a1a', { straight: true }); }
-    const sA3 = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]) - Math.PI / 2, SG = frame(add(SN, [8, 2]), sA3, 1.35);
-    const gp = [[-38, 20], [-34, -12], [-14, -30], [16, -30], [40, -16], [56, 10], [54, 36, 1], [44, 32, 1], [36, 42, 1], [12, 44], [-14, 42], [-28, 38, 1], [-34, 32]];
-    f.line([lp(SN, EN, 0.62, -W(0.26)), lp(SN, EN, 0.64, W(0.26))], 3.2, P.leather, { straight: true });   // arm strap
-    f.part(ell(lp(SN, EN, 0.63, -W(0.1)), 3.6, 3, 0, 6), { fill: '#5a5c5f', shade: 0.4, inkW: 0.9 });
-    f.part(SG(gp), { fill: P.steel, shade: 0.5, k: 0.75 });
-    f.line(SG([[-32, 16], [-4, -26], [48, 4]]), 1.8, INK, { op: 0.55 }); f.line(SG([[-30, 13], [-6, -24]]), 1.5, P.steelL, { op: 0.9 });
-    // neck flange: stands up from the top edge on the neck side, its top rolled
-    const nf = [[4, -28], [36, -20], [36, -46], [8, -54]];
-    f.part(SG(nf), { fill: P.steelD, shade: 0.45, inkW: 1.3, sharp: true });
-    f.line(SG([[8, -53], [36, -45]]), 3, P.steel); f.line(SG([[8, -55], [36, -47]]), 1.1, P.steelL, { op: 0.9 });
-    for (let i = 0; i < 3; i++) f.rivet(SG([[10 + i * 11, -27 + i * 2.6]])[0], 1.8);
-    // battle damage: one deep dent and chips
-    f.flat(SG(ell([20, 10], 10, 7, 0.4, 10)), '#2b2e33', { op: 0.55 }); f.line(SG([[12, 4], [26, 16]]), 1.2, P.steelL, { op: 0.8 });
-    for (let i = 0; i < 4; i++) f.rivet(SG([[-24 + i * 18, 34 + (i % 2) * 2]])[0], 2.2);
-    f.scratches(SG([[0, 0]])[0], 22, 6); f.spatter(SG([[30, 24]])[0], 10, 6, '#4e0d09');
-    const tc = SG([[-4, -30]])[0], td = S.at(-0.32, 0.04); f.line([tc, td], 2.2, P.leather); f.part(ell(td, 3.4, 2.8, 0, 8), { fill: '#2a1d14', shade: 0.3, inkW: 1, cast: false });
+    // the hammer's sling ON the body: up the right side of the back, over the shoulder (under the pauldron), down
+    // across the chest to the left hip and round behind; buckled on the chest
+    { const sp = [[-122, 0.04, 0.08], [-100, -0.04, 0.06], [-78, -0.08, 0.06], [-56, -0.04, 0.06], [-40, 0.06, 0.08]];
+      for (let i = 1; i <= 12; i++) { const t = i / 12; sp.push([-40 + 100 * t, 0.06 + 0.84 * t, 0.06 + 0.84 * t]); }
+      const vis = sp.filter(([th]) => seen(th)).map(([th, v, vW]) => onBody(brigP, th, v, vW, 1.05));
+      f.line(vis, 5.5, '#2e2016'); f.line(vis.map(q => add(q, [0, -1.5])), 1.2, '#7a5a3c', { op: 0.7 });
+      const bq = onBody(brigP, 2, 0.5, 0.5, 1.05); f.part([add(bq, [-5, -6]), add(bq, [5, -6]), add(bq, [5, 6]), add(bq, [-5, 6])], { fill: '#5a5c5f', shade: 0.4, inkW: 1, sharp: true }); f.line([add(bq, [-2.5, -3.5]), add(bq, [2.5, -3.5]), add(bq, [2.5, 3.5]), add(bq, [-2.5, 3.5]), add(bq, [-2.5, -3.5])], 0.9, '#1a1a1a', { straight: true }); }
+    const Q = (x, y) => add(SN, [x, y]);
+    const ad = E.norm(sub(EN, SN)), an = [-ad[1], ad[0]];
+    f.line([add(lp(SN, EN, 0.66), mul(an, -W(0.27))), add(lp(SN, EN, 0.66), mul(an, W(0.27)))], 3.4, P.leather, { straight: true });
+    f.part(ell(add(lp(SN, EN, 0.66), mul(an, W(0.12))), 3.8, 3.2, 0, 6), { fill: '#5a5c5f', shade: 0.4, inkW: 0.9 });
+    for (let i = 2; i >= 0; i--) {
+      const c = lp(SN, EN, 0.36 + i * 0.09), hw = W(0.33 - i * 0.015), bend = 6;
+      const lam = [add(c, mul(an, -hw)), add(add(c, mul(an, -hw * 0.5)), mul(ad, -bend)), add(add(c, mul(an, hw * 0.5)), mul(ad, -bend)), add(c, mul(an, hw)), add(add(c, mul(an, hw)), mul(ad, 11)), add(add(c, mul(an, hw * 0.5)), mul(ad, 11 - bend)), add(add(c, mul(an, -hw * 0.5)), mul(ad, 11 - bend)), add(add(c, mul(an, -hw)), mul(ad, 11))];
+      f.part(lam, { fill: i % 2 ? P.steelD : P.steel, shade: 0.5, inkW: 1.3 });
+      f.rivet(add(add(c, mul(an, -hw * 0.75)), mul(ad, 5)), 1.6); f.rivet(add(add(c, mul(an, hw * 0.75)), mul(ad, 5)), 1.6);
+    }
+    const cop = [Q(46, -16), Q(14, -26), Q(-14, -24), Q(-40, -12), Q(-52, 14), Q(-44, 34, 1), Q(-14, 42), Q(18, 40), Q(42, 30, 1), Q(54, 8)];
+    f.part(cop, { fill: P.steel, shade: 0.5, k: 0.75 });
+    f.line([Q(-42, 30), Q(-14, 38), Q(18, 36), Q(40, 27)], 2.6, P.steel); f.line([Q(-44, 34), Q(-14, 42), Q(18, 40), Q(42, 30)], 1.1, INK, { op: 0.6 });
+    f.line([Q(-36, 0), Q(-8, -18), Q(28, -14)], 1.6, P.steelL, { op: 0.9 });
+    f.line([Q(-30, 22), Q(-2, 4), Q(34, 10)], 1.2, INK, { op: 0.4 });
+    f.flat(ell(Q(4, 14), 9, 6, 0.3, 10), '#2b2e33', { op: 0.5 }); f.line([Q(-2, 9), Q(10, 19)], 1.1, P.steelL, { op: 0.8 });
+    for (let i = 0; i < 4; i++) f.rivet(Q(-36 + i * 24, 34 + (i % 2) * 3), 2.1);
+    f.spatter(Q(30, 20), 10, 6, '#4e0d09');
+    // (it flares: narrow at the root, sweeping out and back to a wide rolled top, as in the Milanese refs)
+    const hp = [Q(36, -15), Q(-4, -23), Q(-22, -58), Q(-34, -76, 1), Q(-4, -84), Q(30, -80), Q(56, -70, 1), Q(44, -50)];
+    f.part(hp, { fill: P.steelD, shade: 0.45, k: 0.55 });
+    f.line([Q(-33, -75), Q(-4, -83), Q(30, -79), Q(55, -69)], 3.6, P.steel); f.line([Q(-33, -77), Q(-4, -85), Q(30, -81), Q(55, -71)], 1.3, P.steelL, { op: 0.95 });
+    f.line([Q(-4, -25), Q(-20, -56), Q(-30, -72)], 1.3, P.steelL, { op: 0.65 });
+    f.line([Q(34, -18), Q(42, -48), Q(52, -66)], 1.2, INK, { op: 0.45 });
+    for (let i = 0; i < 3; i++) f.rivet(Q(-2 + i * 18, -21 + i * 2.6), 1.8);
+    f.scratches(Q(14, -44), 12, 4);
   } else if (!HOOK) {
   // near spaulder: NOT steel lames. A brigandine spaulder: the same russet cloth over small riveted plates, cut as a
   // rounded cap with a scalloped hem, bound in leather, tied to the collar with a point. It hangs off the shoulder and
@@ -664,7 +691,7 @@ function billman(path = 'base') {
   f.line(SP([[-28, -6], [-12, -16], [10, -18], [26, -10]]), 1, mix(P.russet, '#e0b090', 0.3), { op: 0.5 });
   for (const [y, n] of [[-12, 4], [4, 5], [16, 5]]) for (let i = 0; i < n; i++) f.rivet(SP([[-24 + i * (48 / (n - 1)), y + (i % 2) * 1.5]])[0], 1.9, P.brass);
   // its arming point runs from the cap's crown onto the collar and through a lace hole there
-  const tieA = SP([[-4, -26]])[0], tieB = S.at(-0.3, 0.02);
+  const tieA = SP([[22, -20]])[0], tieB = S.at(0.06, 0.0);
   f.line([tieA, lerp(tieA, tieB, 0.5), tieB], 2.2, P.leather);
   f.part(ell(tieB, 3.6, 3, 0, 8), { fill: '#2a1d14', shade: 0.3, inkW: 1, cast: false });
   f.line([tieB, add(tieB, [4, 7])], 1.6, P.leather); f.line([tieB, add(tieB, [-3, 8])], 1.6, P.leather);
