@@ -521,9 +521,9 @@ function elementalist(el = 'fire') {
   // a horn ink-pot on a thong at the belt, and two written slips pushed under the rope (Cole: a touch more interest on
   // the base, still plainer than the paths)
   { const q = S.at(0.62, 0.86), J = frame(add(q, [2, 18]), 0.08, 1); f.line([q, add(q, [2, 14])], 1.2, '#3a2a1c');
-    f.part(J([[-5, -2], [5, -2], [7, 14], [2, 24], [-2, 24], [-7, 14]]), { fill: '#d8c8a0', shade: 0.3, inkW: 1.1, cast: false, tex: 'mottle13', texOp: 0.3 });
+    f.part(J([[-5, -2], [5, -2], [7, 14], [2, 24], [-2, 24], [-7, 14]]), { fill: '#a89878', shade: 0.3, inkW: 1.1, cast: false, tex: 'mottle13', texOp: 0.3 });
     f.part(J([[-6, -6], [6, -6], [5, 0], [-5, 0]]), { fill: '#3a2618', shade: 0.3, inkW: 1, cast: false, sharp: true }); f.flat(J([[-2, 18], [2, 18], [1, 23], [-1, 23]]), ink6[3]); }
-  for (const [u, a] of [[-0.06, -0.25], [0.1, 0.15]]) { const q = S.at(u, 0.8), J = frame(q, a, 1);
+  for (const [u, a] of [[0.06, -0.35]]) { const q = S.at(u, 0.84), J = frame(q, a, 1);
     f.part(J([[-6, -14], [6, -15], [7, 6], [-5, 7]]), { fill: '#d8c8a0', shade: 0.2, inkW: 1, cast: false });
     f.line(J([[-3, -10], [0, -7], [-2, -4], [3, -1]]), 1.2, ink6[a < 0 ? 0 : 3], { straight: true }); }
   f.bone('satchel');
