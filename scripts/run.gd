@@ -155,8 +155,30 @@ static func _migrate_run(v: Dictionary) -> Dictionary:
 	v.version = SAVE_VERSION
 	return v
 
+## The three callings a new save starts with. Every other calling is earned by a deed (Cole, 2026-12-12 and 2026-12-17,
+## after Risk of Rain): heroes.json "unlock" holds it, and the Chapter House shows it with its progress. A save that
+## bought a calling with Ostia before then keeps it (meta.unlocked).
+const START_CALLINGS := ["bulwark", "duelist", "elementalist"]
+
 static func class_unlocked(key: String) -> bool:
-	return key in ["bulwark", "duelist", "elementalist"] or meta.unlocked.has(key) or playtest_all()
+	return key in START_CALLINGS or meta.unlocked.has(key) or playtest_all()
+
+## The deed that earns a calling ({} for the starting three).
+static func calling_task(key: String) -> Dictionary:
+	return {} if key in START_CALLINGS else Data.HEROES.get(key, {}).get("unlock", {})
+
+## Opens every calling whose deed is done. Returns the newly opened ones; each sends a recruit to the gate.
+static func check_callings() -> Array:
+	var fresh := []
+	for k in Data.CLASS_ORDER:
+		var t := calling_task(k)
+		if t.is_empty() or String(t.get("kind", "")) == "secret" or meta.unlocked.has(k):
+			continue
+		if Unlocks.done(t):
+			meta.unlocked.append(k)
+			fresh.append(k)
+			Abbey._recruit_now(k)
+	return fresh
 
 ## Debug switch (doors screen): every calling unlocked and every door open. Stored in settings, not in the save.
 static func playtest_all() -> bool:
@@ -582,7 +604,14 @@ static func _fight_feats(s: Dictionary, tier: String) -> void:
 			Unlocks.add("rulers_" + String(k))
 	_note_unlocks()
 
-static func _note_unlocks() -> void:
+## `home`: the descent is over and the company is back, so a calling earned on it can come to the abbey now (its recruit
+## waits at the freshly stocked gate). Mid-descent, callings wait for the walk home.
+static func _note_unlocks(home := false) -> void:
+	if home and not guest and not r.is_empty():
+		var called := check_callings()
+		if not called.is_empty():
+			r.new_callings = r.get("new_callings", []) + called
+			meta_save()
 	var fresh := Unlocks.check()
 	if fresh.is_empty():
 		return
@@ -1679,7 +1708,7 @@ static func end_run() -> int:
 		r["home_lines"] = home.lines
 	meta.ostia = int(meta.ostia) + o
 	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
-	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
+	_note_unlocks(true)   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
 	# cards earned outside this descent's fights (an older save checked against the locked pool) are shown with these
 	var pend: Array = Unlocks.take_pending().filter(func(id): return not r.get("new_cards", []).has(id) and Data.CARDS.has(id))
 	if not pend.is_empty():
@@ -1702,6 +1731,11 @@ static func _close_descent() -> int:
 			keys[h.key] = true
 		for k in keys:
 			Unlocks.add("wins_" + String(k))
+		var ks: Array = keys.keys()
+		ks.sort()
+		for i in ks.size():
+			for j in range(i + 1, ks.size()):
+				Unlocks.add("winpair_%s_%s" % [ks[i], ks[j]])   # two callings won together (the Billman's deed)
 		var subs := {}
 		for h in r.heroes:
 			if String(h.get("subclass", "")) != "":

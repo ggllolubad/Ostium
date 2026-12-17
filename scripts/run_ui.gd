@@ -1199,7 +1199,11 @@ func _asc_toggle(mid: String, on: bool) -> void:
 
 func _toggle_hero(key: String) -> void:
 	if not Run.class_unlocked(key):
-		_toast("Unlock this class with ostia first.")
+		var t := Run.calling_task(key)
+		if String(t.get("kind", "")) == "secret" or t.is_empty():
+			_toast("This calling has not come to the abbey yet.")
+		else:
+			_toast("Not yet earned. %s (%d of %d). See the Chapter House, The Callings." % [String(t.text), min(Unlocks.progress(t), int(t.need)), int(t.need)])
 		return
 	if hub_party.has(key):
 		if hub_party.size() > 2:
@@ -3815,6 +3819,9 @@ func show_end() -> void:
 		lines.append("[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
 		lines.append("[color=#8a7fb0]At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. The Vessel joins the order.[/color]")
+	for ck in Run.r.get("new_callings", []):
+		# a calling earned by its deed (2026-12-17): its first recruit is already at the gate
+		lines.append("[color=#%s]A new calling comes to the abbey: %s. %s[/color]" % [String(Data.HEROES[ck].color), Data.HEROES[ck].name, String(Data.HEROES[ck].get("arrival", "One of them waits at the Guesthouse gate."))])
 	var fresh: Array = Run.r.get("new_cards", [])
 	if not fresh.is_empty():
 		var whose := "Lucan's Ledger" if not Run.guest else "%s's Ledger" % main.coop.slot_name(1)
