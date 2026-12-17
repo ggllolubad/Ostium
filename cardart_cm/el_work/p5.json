@@ -1,0 +1,4 @@
+[{"n":"behind A","pose":{"torso":24,"head":10,"upperarm_n":45,"forearm_n":60,"hand_n":0,"upperarm_f":50,"forearm_f":50,"thigh_n":-14,"shin_n":14,"thigh_f":14}},
+{"n":"behind B","pose":{"torso":28,"head":6,"upperarm_n":60,"forearm_n":20,"hand_n":0,"upperarm_f":60,"forearm_f":30,"thigh_n":-14,"shin_n":14,"thigh_f":14}},
+{"n":"behind C","pose":{"torso":20,"head":12,"upperarm_n":35,"forearm_n":90,"hand_n":-20,"upperarm_f":40,"forearm_f":72,"thigh_n":-14,"shin_n":14,"thigh_f":14}},
+{"n":"behind D","pose":{"torso":30,"head":0,"upperarm_n":70,"forearm_n":40,"hand_n":20,"upperarm_f":70,"forearm_f":40,"thigh_n":-14,"shin_n":14,"thigh_f":14}}]

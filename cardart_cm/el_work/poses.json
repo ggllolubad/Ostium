@@ -1,0 +1,10 @@
+[
+ {"n":"default","pose":{}},
+ {"n":"heels: thigh_n -90 shin 150","pose":{"torso":10,"thigh_n":-90,"shin_n":150,"thigh_f":-80,"shin_f":150,"upperarm_n":-40,"forearm_n":40,"upperarm_f":-30,"forearm_f":40}},
+ {"n":"sit: thigh -90 shin 90","pose":{"torso":14,"thigh_n":-88,"shin_n":88,"thigh_f":-80,"shin_f":80,"upperarm_n":-30,"forearm_n":60,"upperarm_f":-20,"forearm_f":60}},
+ {"n":"push: torso 40","pose":{"torso":40,"head":-25,"thigh_n":30,"shin_n":20,"thigh_f":-40,"shin_f":50,"upperarm_n":-60,"forearm_n":20,"upperarm_f":-70,"forearm_f":20}},
+ {"n":"arms up","pose":{"torso":-8,"head":-25,"upperarm_n":-140,"forearm_n":30,"upperarm_f":-150,"forearm_f":20,"thigh_n":-8,"shin_n":8,"thigh_f":10}},
+ {"n":"hug","pose":{"torso":-10,"head":0,"upperarm_n":-30,"forearm_n":80,"upperarm_f":-20,"forearm_f":70,"thigh_n":-20,"shin_n":24,"thigh_f":14}},
+ {"n":"creep","pose":{"torso":16,"head":-6,"upperarm_n":-50,"forearm_n":110,"hand_n":40,"upperarm_f":-55,"forearm_f":40,"thigh_n":-38,"shin_n":50,"thigh_f":26,"shin_f":14}},
+ {"n":"herald","pose":{"torso":0,"head":8,"upperarm_n":-45,"forearm_n":70,"upperarm_f":-50,"forearm_f":60,"thigh_n":-6,"shin_n":6,"thigh_f":8}}
+]

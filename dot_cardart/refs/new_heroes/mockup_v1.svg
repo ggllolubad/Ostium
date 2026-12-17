@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#4a4038"/><stop offset="1" stop-color="#16120f"/></radialGradient>
+ <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#c9ccc9"/><stop offset=".55" stop-color="#8d9290"/><stop offset="1" stop-color="#4c5150"/></linearGradient>
+ <linearGradient id="steelD" x1="0" x2="1"><stop offset="0" stop-color="#9aa09d"/><stop offset="1" stop-color="#454a49"/></linearGradient>
+ <linearGradient id="coat" x1="0" x2="1"><stop offset="0" stop-color="#3a3532"/><stop offset=".6" stop-color="#24201e"/><stop offset="1" stop-color="#141211"/></linearGradient>
+ <linearGradient id="ochre" x1="0" x2="1"><stop offset="0" stop-color="#c08a3e"/><stop offset=".6" stop-color="#9a6a2c"/><stop offset="1" stop-color="#5e3f1a"/></linearGradient>
+ <linearGradient id="rust" x1="0" x2="1"><stop offset="0" stop-color="#a5552c"/><stop offset="1" stop-color="#5a2a14"/></linearGradient>
+ <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#7a5434"/><stop offset="1" stop-color="#3e2816"/></linearGradient>
+ <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#d9b08a"/><stop offset="1" stop-color="#8f6446"/></linearGradient>
+ <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b89a52"/><stop offset="1" stop-color="#5e4a22"/></linearGradient>
+ <pattern id="mail" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#5d6260"/><path d="M0 2.5 a3 2.5 0 0 0 6 0" fill="none" stroke="#9ca19e" stroke-width="1"/></pattern>
+ <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="none"/><path d="M0 8L8 0" stroke="#000" stroke-opacity=".12"/></pattern>
+ <filter id="sh"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f3e3c8" flood-opacity=".25"/></filter>
+</defs>
+<rect width="1120" height="720" fill="url(#bg)"/>
+<path d="M0 640 L1120 640 L1120 720 L0 720Z" fill="#231d18"/>
+<ellipse cx="300" cy="672" rx="120" ry="14" fill="#000" opacity=".45"/>
+<ellipse cx="800" cy="672" rx="120" ry="14" fill="#000" opacity=".45"/>
+<g stroke="#120e0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#sh)">
+<!-- ================= PURSUIVANT ================= -->
+ <!-- pavise on his back -->
+ <g transform="rotate(-9 250 330)">
+  <path d="M175 190 Q235 168 295 190 L300 470 Q237 490 172 470Z" fill="#5b2c22"/>
+  <path d="M175 190 Q235 168 295 190 L300 470 Q237 490 172 470Z" fill="url(#weave)"/>
+  <path d="M236 182 L236 478" fill="none" stroke="#3a1a14" stroke-width="10"/>
+  <!-- abbey door emblem, worn gold -->
+  <path d="M210 330 L210 270 Q236 236 262 270 L262 330Z" fill="url(#gold)" stroke-width="2.5"/>
+  <path d="M220 330 L220 276 Q236 254 252 276 L252 330Z" fill="#2a1712" stroke-width="2"/>
+  <circle cx="246" cy="304" r="2.5" fill="#b89a52" stroke="none"/>
+ </g>
+ <!-- boots -->
+ <path d="M262 600 L258 662 L226 668 L232 678 L284 676 L286 600Z" fill="#1c1715"/>
+ <path d="M322 600 L322 664 L314 678 L366 678 L370 668 L344 660 L342 600Z" fill="#1c1715"/>
+ <!-- long coat -->
+ <path d="M246 232 L352 232 L392 612 Q350 626 306 610 L300 470 L294 610 Q250 626 208 612Z" fill="url(#coat)"/>
+ <path d="M300 470 L306 610" fill="none" stroke-width="2"/>
+ <!-- breastplate -->
+ <path d="M258 238 L342 238 Q352 300 336 372 Q300 388 264 372 Q248 300 258 238Z" fill="url(#steel)"/>
+ <path d="M300 240 L300 380" fill="none" stroke="#5c605f" stroke-width="2"/>
+ <!-- tarnished gold cross -->
+ <path d="M296 262 h8 v20 h18 v8 h-18 v36 h-8 v-36 h-18 v-8 h18Z" fill="url(#gold)" stroke-width="2"/>
+ <!-- belt, writ, flasks, lever -->
+ <path d="M252 400 Q300 412 348 400 L350 418 Q300 430 250 418Z" fill="#3b2a1c"/>
+ <rect x="292" y="400" width="18" height="20" rx="2" fill="url(#gold)" stroke-width="2"/>
+ <g transform="rotate(-14 340 430)"><rect x="330" y="410" width="16" height="52" rx="6" fill="#d8ccaa"/><circle cx="338" cy="452" r="7" fill="#8a1d16"/></g>
+ <path d="M266 420 q-4 20 4 30 q10 -4 8 -30Z" fill="#6b7a6c"/><rect x="264" y="414" width="10" height="8" fill="#3b2a1c"/>
+ <!-- goat's-foot lever on belt (spanning tool) -->
+ <path d="M244 418 L236 500 M236 500 L226 516 M236 500 L248 514 M244 418 L232 430" fill="none" stroke="#2a2a2a" stroke-width="6"/>
+ <path d="M244 418 L236 500 M236 500 L226 516 M236 500 L248 514" fill="none" stroke="#8d9290" stroke-width="2.5"/>
+ <!-- shoulder cape -->
+ <path d="M232 214 Q300 196 368 214 L380 292 Q358 300 344 290 Q328 304 310 292 Q292 306 276 292 Q258 304 242 292 Q228 300 220 292Z" fill="#3c3a38"/>
+ <!-- gorget -->
+ <path d="M272 200 L328 200 L334 222 Q300 232 266 222Z" fill="url(#steelD)"/>
+ <!-- head: face with scarf -->
+ <path d="M278 150 Q300 140 322 150 L320 196 Q300 210 280 196Z" fill="url(#skin)"/>
+ <path d="M276 172 Q300 166 324 172 L324 200 Q300 214 276 200Z" fill="#2b2826"/>
+ <path d="M286 160 h10 M306 160 h10" stroke="#120e0b" stroke-width="3"/>
+ <path d="M284 156 Q300 162 318 156" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="6"/>
+ <!-- capotain -->
+ <path d="M274 146 L282 70 Q300 62 318 70 L326 146Z" fill="#1d1a19"/>
+ <path d="M276 128 L324 128 L325 142 L275 142Z" fill="#3b2a1c"/>
+ <rect x="294" y="126" width="12" height="16" fill="none" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M214 150 Q300 128 386 150 Q300 172 214 150Z" fill="#151312"/>
+ <!-- crossbow held across body -->
+ <path d="M222 410 L414 346" fill="none" stroke="#120e0b" stroke-width="16"/>
+ <path d="M222 410 L414 346" fill="none" stroke="url(#wood)" stroke-width="10"/>
+ <path d="M228 404 q-10 10 -4 24" fill="none" stroke="#3e2816" stroke-width="9"/>
+ <!-- steel prod -->
+ <path d="M392 300 Q426 348 432 408" fill="none" stroke="#120e0b" stroke-width="10"/>
+ <path d="M392 300 Q426 348 432 408" fill="none" stroke="#b8bcba" stroke-width="5"/>
+ <!-- string to nut -->
+ <path d="M392 300 L330 372 L432 408" fill="none" stroke="#d8ccaa" stroke-width="1.5"/>
+ <!-- stirrup -->
+ <path d="M414 346 q26 -6 32 8 q-6 14 -30 6" fill="none" stroke="#8d9290" stroke-width="4"/>
+ <!-- bolt with silvered head -->
+ <path d="M330 372 L400 350" stroke="#6b4a2a" stroke-width="3"/><path d="M400 350 l12 -6 l-6 12z" fill="#e8ecea" stroke-width="1.5"/>
+ <!-- beads on the stock -->
+ <path d="M262 398 q6 26 -2 40" fill="none" stroke="#6b4a2a" stroke-width="1.5"/><circle cx="262" cy="410" r="2.5" fill="#d8ccaa"/><circle cx="263" cy="420" r="2.5" fill="#d8ccaa"/><circle cx="262" cy="430" r="2.5" fill="#d8ccaa"/><path d="M258 440 h8 M262 436 v10" stroke="#b89a52" stroke-width="2"/>
+ <!-- arms: sleeves + bracers + gloves -->
+ <path d="M248 240 Q226 300 236 380 L262 388 Q258 320 270 262Z" fill="#26221f"/>
+ <path d="M236 352 L262 360 L262 392 L234 386Z" fill="#5a3d24"/>
+ <path d="M232 384 q10 -6 30 2 q4 16 -6 22 q-20 2 -26 -8Z" fill="#2a211b"/>
+ <path d="M346 238 Q384 270 372 330 L350 362 L330 350 L346 318 Q350 290 334 260Z" fill="#26221f"/>
+ <path d="M346 340 L368 330 L362 362 L340 368Z" fill="#5a3d24"/>
+ <path d="M338 362 q16 -10 30 -2 q2 16 -10 22 q-18 0 -20 -20Z" fill="#2a211b"/>
+<!-- ================= BILLMAN ================= -->
+ <!-- bill: haft, butt spike, head -->
+ <path d="M902 74 L880 690" fill="none" stroke="#120e0b" stroke-width="14"/>
+ <path d="M902 74 L880 690" fill="none" stroke="url(#wood)" stroke-width="8"/>
+ <path d="M878 686 L876 708 L884 688Z" fill="url(#steelD)"/>
+ <path d="M903 70 L908 20 L896 70Z" fill="url(#steel)"/>
+ <path d="M900 82 Q950 70 968 112 Q980 152 952 186 Q940 166 928 160 Q944 140 934 118 Q922 104 898 108Z" fill="url(#steel)"/>
+ <path d="M898 120 L860 104 L870 118 L896 130Z" fill="url(#steel)"/>
+ <path d="M896 84 L906 84 L902 174 L894 174Z" fill="url(#steelD)"/>
+ <path d="M944 120 Q956 140 948 166" fill="none" stroke="#e8ecea" stroke-width="2"/>
+ <!-- legs: hose, poleyns, boots -->
+ <path d="M770 500 L764 640 L790 642 L800 500Z" fill="#6b4a30"/>
+ <path d="M812 500 L820 642 L846 640 L842 500Z" fill="#5e3f28"/>
+ <ellipse cx="780" cy="566" rx="18" ry="16" fill="url(#steel)"/><ellipse cx="830" cy="566" rx="18" ry="16" fill="url(#steel)"/>
+ <path d="M760 630 L756 666 L726 672 L730 680 L794 680 L792 630Z" fill="#2b221b"/>
+ <path d="M818 630 L818 668 L812 680 L868 680 L870 670 L846 664 L848 630Z" fill="#2b221b"/>
+ <!-- mail skirt -->
+ <path d="M748 420 L862 420 L874 520 Q806 536 736 520Z" fill="url(#mail)"/>
+ <!-- padded tassets, faded livery -->
+ <path d="M752 418 L800 420 L796 486 L744 480Z" fill="#c8b89a"/><path d="M810 420 L858 418 L866 480 L814 486Z" fill="#b4a484"/>
+ <path d="M760 430 v44 M772 430 v46 M784 430 v46 M822 430 v46 M834 430 v46 M846 430 v44" stroke="#8a7a5e" stroke-width="1.5"/>
+ <!-- padded jack sleeves (rust) -->
+ <path d="M752 236 Q714 258 712 330 Q712 372 724 400 L752 396 Q748 350 756 300Z" fill="url(#rust)"/>
+ <path d="M716 290 q18 6 38 0 M714 336 q18 6 40 0" fill="none" stroke="#3a1a0c" stroke-width="2"/>
+ <path d="M858 236 Q896 256 898 318 L896 348 L868 344 L860 300Z" fill="url(#rust)"/>
+ <path d="M864 290 q16 4 32 -2" fill="none" stroke="#3a1a0c" stroke-width="2"/>
+ <!-- brigandine: ochre cloth, rivets -->
+ <path d="M752 228 L858 228 Q870 320 862 424 L748 424 Q740 320 752 228Z" fill="url(#ochre)"/>
+ <g fill="#e6dccb" stroke="none">
+  <circle cx="770" cy="250" r="2.3"/><circle cx="790" cy="250" r="2.3"/><circle cx="820" cy="250" r="2.3"/><circle cx="840" cy="250" r="2.3"/>
+  <circle cx="766" cy="290" r="2.3"/><circle cx="788" cy="292" r="2.3"/><circle cx="822" cy="292" r="2.3"/><circle cx="844" cy="290" r="2.3"/>
+  <circle cx="764" cy="330" r="2.3"/><circle cx="786" cy="333" r="2.3"/><circle cx="824" cy="333" r="2.3"/><circle cx="846" cy="330" r="2.3"/>
+  <circle cx="764" cy="370" r="2.3"/><circle cx="786" cy="374" r="2.3"/><circle cx="824" cy="374" r="2.3"/><circle cx="846" cy="370" r="2.3"/>
+ </g>
+ <path d="M805 232 L805 420" fill="none" stroke="#5e3f1a" stroke-width="2"/>
+ <!-- livery badge -->
+ <path d="M770 262 h26 v22 q-13 14 -26 0Z" fill="#7a1f18" stroke-width="2"/><path d="M783 264 v26 M773 274 h20" stroke="#3a6a3a" stroke-width="4"/>
+ <!-- belt + falchion -->
+ <path d="M746 404 L864 404 L864 420 L746 420Z" fill="#3b2a1c"/><rect x="796" y="403" width="16" height="18" fill="url(#steelD)" stroke-width="2"/>
+ <path d="M752 414 L722 520 Q712 548 736 540 L760 420Z" fill="url(#steel)"/><path d="M748 404 L762 420" stroke="#3b2a1c" stroke-width="8"/>
+ <!-- couters + gloves -->
+ <circle cx="728" cy="352" r="16" fill="url(#steel)"/>
+ <path d="M722 398 q16 -8 32 0 q4 22 -14 30 q-18 -4 -18 -30Z" fill="#4a3a2c"/>
+ <circle cx="886" cy="316" r="15" fill="url(#steel)"/>
+ <path d="M866 340 q16 -8 32 0 q6 22 -14 32 q-20 -4 -18 -32Z" fill="#4a3a2c"/>
+ <!-- gorget/collar of jack -->
+ <path d="M776 210 L834 210 L842 232 Q805 244 768 232Z" fill="url(#rust)"/>
+ <!-- head: face -->
+ <path d="M782 146 Q805 134 828 146 L826 196 Q805 214 784 196Z" fill="url(#skin)"/>
+ <path d="M786 190 Q805 206 824 190 L826 176 Q805 190 784 176Z" fill="#5a4030" stroke="none" opacity=".55"/>
+ <path d="M792 164 h10 M810 164 h10" stroke="#120e0b" stroke-width="3"/><path d="M798 186 h14" stroke="#5a3020" stroke-width="2"/>
+ <!-- sallet with tail -->
+ <path d="M774 154 Q776 100 812 96 Q846 98 842 150 Q868 160 884 174 Q852 168 836 160 L834 150 Q806 140 780 152Z" fill="url(#steel)"/>
+ <path d="M776 146 Q808 132 840 146" fill="none" stroke="#5c605f" stroke-width="2"/>
+ <path d="M808 98 Q806 124 810 140" fill="none" stroke="#e8ecea" stroke-width="2"/>
+</g>
+<g font-family="Georgia, serif" fill="#e9dcc4" font-size="26" text-anchor="middle">
+ <text x="300" y="44">The Pursuivant</text><text x="800" y="44">The Billman</text>
+</g>
+</svg>

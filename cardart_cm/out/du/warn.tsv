@@ -1,0 +1,21 @@
+du_barbers_trade	foe height 790 outside 330..560
+du_barbers_trade	foe height 790 outside 330..560
+du_bleed_the_line	anatomy: ankle_f turned -66 degrees from rest (allowed -50..50)
+du_bloodmist	anatomy: ankle_f turned -60 degrees from rest (allowed -50..50)
+du_bowl_passed_round	anatomy: ankle_n turned -60 degrees from rest (allowed -50..50)
+du_bowl_passed_round	anatomy: ankle_f turned -90 degrees from rest (allowed -50..50)
+du_cupping_glass	anatomy: ankle_f turned -90 degrees from rest (allowed -50..50)
+du_drain_the_bowl	anatomy: ankle_f turned -64 degrees from rest (allowed -50..50)
+du_fall_back_in_guard	anatomy: ankle_f turned -80 degrees from rest (allowed -50..50)
+du_haemorrhage	anatomy: ankle_f turned -74 degrees from rest (allowed -50..50)
+du_hanging_day	anatomy: ankle_n turned 60 degrees from rest (allowed -50..50)
+du_ride_the_lightning	anatomy: ankle_f turned -126 degrees from rest (allowed -50..50)
+du_serrated_rhythm	anatomy: ankle_f turned -60 degrees from rest (allowed -50..50)
+du_staunch	head 427,-280,646,-37 not wholly in the window
+du_staunch	anatomy: ankle_f turned -90 degrees from rest (allowed -50..50)
+du_the_endless_measure	anatomy: hip_f at -72 degrees (allowed -65..140)
+du_the_endless_measure	anatomy: ankle_f turned -150 degrees from rest (allowed -50..50)
+du_turn_the_parry	anatomy: ankle_f turned -100 degrees from rest (allowed -50..50)
+du_untouchable	anatomy: hip_f at -72 degrees (allowed -65..140)
+du_untouchable	anatomy: ankle_f turned -88 degrees from rest (allowed -50..50)
+du_weigh_the_wound	anatomy: ankle_f turned -54 degrees from rest (allowed -50..50)

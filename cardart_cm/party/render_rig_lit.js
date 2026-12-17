@@ -1,0 +1,1 @@
+/home/claude/ostium/art/party/render_rig_lit.js

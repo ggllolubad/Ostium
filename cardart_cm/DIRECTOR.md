@@ -1,0 +1,50 @@
+# Director's standing policy (Cole, 2026-12-11 20:21: "retain the quality ... reduce the amount of usage, even if it takes a little longer")
+- At most 3 helpers running at once. Let running batches finish (stopping mid-batch wastes what they spent); restart
+  only up to 3. Priority: callings in progress (al, hx, or, vs), then exhaust/curses, then shared, then world.
+- Every helper prompt is short and points at AGENT_TASK.md + cheat/<calling>.md + cheat/FAULTS.md + cheat/API_*.md.
+  Re-run cheat/make_api.py after any tool change.
+- Every rejection reason that recurs goes into cheat/FAULTS.md (and a calling-specific one into cheat/<calling>.md)
+  before the next batch starts.
+- Review stays as strict as before: every card at full size, nothing on a sheet that has not passed.
+- Not in scope unless Cole says: skipping redraws of older-method cards (option 4), lowering helper effort (option 5).
+- A card that fails a 4th attempt is drawn by the director.
+- Queue when a slot frees (ex helper finished 2026-12-11 ~21:10): ex redos or_small_hours (use a large wall/standing
+  clock face she drags the hour hand back on; foes solid, not ghosts) and bw_hot_rivet (closer crop on fist and chin,
+  rivet big and glowing, foe readable); then bw_slag_plate, bw_knock_off_the_scale, then curse cards.
+- interim (ship as placeholder, redo in audit): bw_slag_plate, bw_knock_off_the_scale, el_burn_the_notes, el_paper_spill, el_tinderbox, el_flashover (foe turns tan), el_chimney_fire (M-shaped fire), or_borrowed_hours, ve_banked_fire, ash_circle, bad_bargain, settle_up, or_small_hours, bw_hot_rivet, ledger, blood_debt_token, el_soot, el_clinker. parts_el hero().over() ignores mirror; oracle_chronomancer robe_front hangs from the far hand (hide it when the far arm moves).
+- 2026-12-11 ~21:45 ET: pushed 280b4b1ae (all 848 cards have art; 240 redrawn incl. 40 interim first passes; build passed).
+  ship.py ships passed sheet cards + interim art; skips cards with element variants (47). Resumed after restart: al, or, hx.
+  Still stopped (resume when a slot frees): vs a3a47508899d17740, el a5e3b9c8535f8ffe9, ey a0802e96b043be03b
+  (ey: its redos and new 4 were rendered before the restart and shipped as interim; resume only for el_burn_the_notes etc.? no: ex covered those; ey has nothing left but review).
+
+## PAUSED 2026-12-11 22:15 ET at Cole's request (usage). Pushed be18259ac (16 more redraws). Resume checklist:
+1. Cap 3 helpers. Fresh spawns (old transcripts are large); prompts point at AGENT_TASK + cheat/<calling>.md + FAULTS + API.
+2. Stopped mid-batch (partial files on disk, unreviewed; re-render and review before trusting):
+   - or: or_blind_spot, or_wind_the_spring redos + or_fulfil_the_omen, or_unheeded_warning, or_trade_on_tomorrow,
+     or_tapestry, or_red_ink, or_gathering_thread.
+   - al: al_leech_jar (fastened leeches, no flying), al_alembic (draw it, no split shading), al_tasting_spoon,
+     al_ironbark_rub (close two-shot) + al_stink_pot, al_superheat, al_athanor, al_prima_materia.
+   - hx: mirror_mirror (one foe + reflection), bind_the_fear (real horseshoe, no punch) + twofold_curse, contagion,
+     hedge_charm, blight_bloom, weeping_sores, witchs_ladder.
+3. Not started this round: vs (ve_lift redo + ve_stand_near ... ve_spit; earlier transcript a3a47508899d17740),
+   el (el_bright_margin, el_chain_of_sigils redos + el_quickened_hand, el_sixfold_ring, el_clouded_eye_saw),
+   exhaust/curse interim redraws (40 cards, list above), shared (38), world (64), 47 element-variant cards.
+4. Ship: python3 ship.py (ships the reviewed sheet images + interim art), godot --headless --import, artcheck.gd, commit with Patch-Note, push.
+
+## QUEUED 2026-12-12 16:33 ET (Cole): new callings Pursuivant and Billman. DO NOT START until Cole says begin.
+- Spec: Claude Docs doc "Ostium new callings: Pursuivant and Billman (design spec)",
+  https://claude.ai/artifact/Jife8gwpWm3EVpqTT4bonW (tabs: Design; Pursuivant cards; Billman cards). Read the Design
+  tab's "Look: first direction" section (head shape, table, "Avoid a lift": capotain + long coat + crossbow is a stock
+  witch-hunter look; keep it Ostium's with the pavise, spanning tools (Windlass kit), abbey iconography) and the kits
+  (Pursuivant: Windlass; Billman: Hook) before designing.
+- Cole's reference images: /home/claude/.cardart/refs/new_heroes/ (crossbow hunter in teal ruins; witch hunter with
+  capotain and crossbow; billman in kettle hat and riveted brigandine with a bill; halberdier in morion).
+- Order (Cole): FIRST the two hero designs (rigs, as foundational as the existing hero rigs: built for posing, with
+  near/far limbs, hands that grip, the weapon as a rig part), reviewed with Cole before any card; THEN all their cards
+  (and the remaining queue) as judged best. Same method, cap 3 helpers, usage rules.
+- 2026-12-16 09:15 PT: Cole said continue card art runs; new character art revisited later (not started). Resumed or a2fc1f7e9956c62f5, al a036f15d0de1cc750, hx a10a71c4fa7f2c710.
+- Cole 2026-12-16: push to the repo in logical groups to conserve space. After each reviewed group (a calling's batch,
+  or the exhaust/curse redos): ship.py -> godot import -> artcheck -> commit (Patch-Note) -> push -> prune.py (deletes
+  the big PNG renders of shipped cards, keeps cheat-sheet references). Sheets keep their small jpgs.
+
+## 2026-12-17: moved to /home/claude/cardart_cm (old scratchpad path is a symlink). Next session starts from HANDOFF.md.

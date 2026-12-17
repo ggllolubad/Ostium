@@ -1,0 +1,375 @@
+Hexweaver (hx) stance plan, batch 1 (cards 1-8 of todo.json "hexweaver"). Written before drawing.
+The rig's rest stance (far fist raised with the pin over the near fist) is used once only (card 6).
+
+1 pass_it_on    Transference    Close two-shot, hero cropped at the hips. Body hunched forward over the funnel.
+                                Near arm up and forward: fist above the funnel's mouth, the poppet held head-down into it.
+                                Far arm forward and low: fist on the funnel's near rim. Foe: bust crop lower right, the spout in its hood.
+2 bloodletting  Blood Pact      Medium shot, full crouch at the left, bowl on a slab lower right.
+                                Near arm out, forearm level over the bowl, cut and bleeding into it.
+                                Far arm down in front of the knee, the bloodied pin point-down.
+3 ring_the_bell Clapper         Wide shot, three hexed foes at the right. She stands as upright as the rig goes, leaning back.
+                                Far arm thrust up and forward: fist on the bell's ring, the bell hanging from it.
+                                Near arm hauled down and back on the clapper's cord.
+4 glint         Glint           Medium two-shot. Upright, squared to the foe.
+                                Near arm straight out, level at shoulder height, the rivet spectacles hanging from the fist.
+                                Far arm hidden behind the body.
+5 knotted_cord  Knotted Cord    Medium. Braced crouch under a blow.
+                                Both arms up and forward, fists a cord's length apart above head height, the cord taut between them.
+6 blood_price   Pricked Thumb   Extreme close crop: head at the left, both hands in the middle, jar below.
+                                Near fist level at chin height; far fist above it bringing the pin's point down into the near fist
+                                (the rig's own rest silhouette, seen close).
+7 twist_the_pin Wax Heart       Medium-wide. Archer's draw.
+                                Far arm straight forward and level, the heart held out in its fist.
+                                Near arm drawn back, fist by the shoulder, hauling the heart's threads taut. Foe doubled over, right.
+8 whispered_name Whispered Name Bust close crop, head left of centre.
+                                Near arm folded up: fist and poppet at her lips.
+                                Far arm forward and down: fist on the scroll's roller, the scroll open lower right.
+
+As drawn (where the drawing changed the plan):
+2 Blood Pact      Far arm does not hang at the knee: its fist comes up from behind her body under the near forearm and
+                  drives the pin up into the arm's underside (far fist BELOW the near arm). Cropped at the thighs.
+4 Glint           As planned (far arm hidden).
+6 Pricked Thumb   Waist crop, not an extreme close-up: near fist out below her chin, far fist arched over it with the pin
+                  (the rig's rest silhouette: its one use in this batch).
+7 Wax Heart       NOT the archer's draw (too close to Clapper's arms). Hunched right over a slab, both arms down: near fist
+                  on the heart, far fist driving the pin into it. Medium-wide, foe doubled over at the right.
+8 Whispered Name  Waist crop. Near arm folded: fist and poppet at her lips. Far arm hidden; the pin stands in the scroll
+                  on the slab (the rig's own pin drawn alone).
+
+==== Batch 2 (cards 9-16 of todo.json "hexweaver"). Written before drawing.
+Grounds: no stone slab in this batch (a stool, the floor, a foe's hood, a foe's chest). No far arm hidden. The ally is
+shown where the card works on one (13). Silhouettes used in batch 1 are marked where one comes back (never a third time).
+
+ 9 sour_milk      Sour Milk      Wide, three foes at the right. She leans back, the big bowl carried tipped at her belly.
+                                 Near arm forward and low: fist on the bowl's near rim. Far arm forward and lower still:
+                                 fist under the bowl's foot, heaving it up. (new: both arms forward, low, leaning back)
+10 hags_finger    Hag's Finger   Medium-wide two-shot. Rope haul, leaning hard back, heels dug in.
+                                 Far arm straight forward on the line. Near arm drawn back, fist behind her hip, the line
+                                 running through both fists to the hag's finger hooked in the cord round the foe's neck. (new)
+11 tithe_of_blood Cut Palm       Waist crop. Upright. A draw: far arm out forward and a little up, its fist closed round
+                                 the knife's blade; near arm folded, fist at her chest on the hilt, pulling the blade back
+                                 through the far fist. The poppet sits below on a stool, under the drip. (new)
+12 blood_offering Blood Offering Low medium shot, the whole figure, kneeling on the floor, head bowed.
+                                 Near arm hanging straight down, fist over the chalice on the floor, bleeding into it.
+                                 Far arm across her body: fist clamped on the near upper arm above the cut. (new)
+13 take_the_rot   Drawing Salve  Two heroes, medium. She stands left, bent a little toward the sick comrade at the right.
+                                 Near arm forward: fist pressing the salve to the comrade's chest. Far arm down at her
+                                 side, the pin in its fist. (second use of batch 1's "near arm out level", with the far arm shown)
+14 martyrs_pin    Red Hand       Medium, low camera. Crouched over a stool. Near arm straight down: fist flat on the poppet
+                                 on the stool, the pin standing through it. Far arm cocked high and back over her head,
+                                 fist about to hammer the pin home. (new)
+15 bad_tidings    Bad Tidings    Wide lunge at a foe. Body thrown forward and low, far arm at full stretch driving the pin
+                                 through the letter into the foe's chest; near arm thrown back behind her, poppet in its fist. (new)
+16 corpse_candle  Corpse Candle  Close two-shot, waist crop, foe bust at the right. Upright.
+                                 Far arm up and forward: fist on the dish's rim, setting the candle on the crown of the
+                                 foe's hood. Near arm hanging at her side. (second use of Clapper's raised far arm; near arm differs)
+
+==== Batch 2, rewritten by the second helper (cards 12-19 of todo.json "hexweaver"; 9-11 were drawn by the first).
+Written before drawing. Grounds: the floor (12, 13), a foe's body (14, 15), a foe's crown (16), a timber post (17), a
+stool (18, her seat; its second use after Cut Palm, as a seat not a stand), the Bulwark's door (19). No slab. No far arm
+hidden (whispered_name and glint already hide it twice). Allies shown where the card works on one (13, 19).
+Silhouette counts so far: "far arm up-forward" is used once (Clapper); "far arm forward, near arm back" once (Hag's Finger).
+
+12 blood_offering  Blood Offering  Wide low shot, whole figure. KNEELING on the near knee, far foot planted, head bowed.
+                                   Near arm hanging straight down, fist over the chalice on the floor, forearm cut and
+                                   bleeding into it. Far arm folded across her chest, fist (with the pin) clamped on the
+                                   near upper arm, wringing it. (new: kneeling; nothing like it in the calling)
+13 take_the_rot    Drawing Salve   Medium two-shot. She stands bent at the waist over the Duelist, who sits slumped on
+                                   the floor, sick. Near arm forward and down: fist pressing the salve on his chest. Far
+                                   arm hanging straight at her side, pin in its fist. (new: bent standing, one arm hanging)
+14 martyrs_pin     Red Hand        Close crop at the waist, foe bust at the right. Leaning in, shoulder first. Near arm
+                                   forward and up, gloved hand flat on the foe's chest, nailed there by her pin. Far arm
+                                   folded forward, its fist clamped on her own near forearm, pressing it in. (new)
+15 bad_tidings     Bad Tidings     Medium two-shot. Upright, a step forward. Far arm straight forward at chest height, the
+                                   letter pinched by its corner, the foe's reaching hand taking its other end. Near arm
+                                   hanging low behind her hip. (new: far level + near hanging)
+16 corpse_candle   Corpse Candle   Close two-shot, waist crop. Upright, reaching. Far arm up and forward: fist on the
+                                   candle-dish, setting it on the foe's crown. Near arm hanging, pin in its fist.
+                                   (far arm up-forward: second and last use, after Clapper; near arm differs)
+17 knell           Bell-Cote       Medium-wide. Knees bent, sinking on the pull, body upright. Both fists on the bell
+                                   rope, one above the other in front of her chest and face (near fist low, far fist
+                                   high), the rope running up to the cote on its post. (new: vertical two-hand pull)
+18 dirge           Dirge           Medium. SEATED on a stool, the organ on her lap. Near arm forward and down, fist on the
+                                   keys. Far arm forward and low under the organ, holding it up by its base. (new: seated)
+19 mirror_shard    Mirror Shard    Medium two-shot with the Bulwark (door planted, facing her). She stands upright close
+                                   to the door, both fists together at waist height in front of her, pulling the last
+                                   knot of the cord that binds the shard on the door. (new: fists together, low)
+
+As drawn (batch 2, cards 12-19, where the drawing changed the plan):
+12 Blood Offering  Kneeling as planned, but the near arm is held out STRAIGHT and down over the chalice (a hanging arm
+                   cannot reach a cup big enough to read), and the far fist is braced on her raised knee.
+13 Drawing Salve   The Duelist lies on his back on the floor (the rig does not sit convincingly). She bends deep at the
+                   waist behind him: near fist pressing the salve on his chest, far fist on his brow (both arms down and
+                   forward to a lying ally).
+14 Red Hand        Near arm forward at chest height, its glove nailed to the foe's chest; far arm thrown up and back
+                   behind her head (clamping her own forearm tangled the two arms).
+15 Bad Tidings     As planned: a step forward, far arm straight out at chest height, near arm hanging.
+16 Corpse Candle   The candle is held up under the foe's face, not set on its crown (on the crown the foe read as a
+                   bottle). Far arm up and forward (second and last use after Clapper), near arm hanging.
+17 Bell-Cote       The cote stands on its posts just ahead of her; both arms reach forward to the plumb rope, far fist at
+                   chest height and near fist at the hip, one above the other, knees bent, leaning back a little.
+18 Dirge           Seated on the stool; near fist on the keys at the organ's near end (the arm folded up behind the
+                   organ), far fist under the base's far end.
+19 Mirror Shard    As planned.
+
+==== Batch 3 (third helper): two redos (14, 15) and cards 20-25 of todo.json "hexweaver". Written before drawing.
+Silhouette counts so far (as drawn): far arm up-forward x2 (Clapper, Corpse Candle: closed); far forward + near back
+x1 (Hag's Finger); kneeling x1 (Blood Offering); both arms down-forward x2 (Wax Heart, Drawing Salve: closed); fist at
+lips x1; near arm out level x1 (Glint). Mirrors and glass: every one a different object, place and staging (20-23).
+
+14 martyrs_pin   Red Hand       Close crop at the thighs, foe bust at the right. Lunging in, shoulder first. Near arm
+                                forward and a little down: her own fist pressed flat on the foe's chest, her long pin
+                                driven through the back of the hand into the foe. Far arm hanging straight down behind
+                                her body (hidden by it, clear of the candles). (new: forward-down + far hanging)
+15 bad_tidings   Bad Tidings    Medium two-shot. Upright, head up, a herald. Near arm raised nearly straight up, the
+                                folded letter hanging open from her fist toward us, the broken seal hanging below it by
+                                its ribbon. Far arm low at her side, a little back. Foe recoiling at the right. (new: near arm up high)
+20 silver_lie    Silver Lie     Close crop on the struggle, foe at the right with its arm up in guard. Leaning back,
+                                both arms forward at chest height, both fists on the rim of the foe's round silver
+                                buckler, wrenching it off its arm. (new: both fists on one rim, leaning back)
+21 cracked_glass Fracture       Wide. A cheval mirror stands on the floor in the middle, turned to the foe, who flexes
+                                its cleaver arm before it. She stands at the left behind the mirror's near post: near
+                                fist on the post at waist height, far arm forward and down setting her pin's point to
+                                the glass on the reflected arm; the crack runs through the reflection and the same crack
+                                opens in the foe's real arm. (new)
+22 mirror_mirror Looking Glass  Wide, two foes. The oval mirror hangs by its cord on the chest of the second foe; the
+                                first foe's cleaver, swung at the hated face in the glass, bites the second foe's
+                                shoulder. She stands at the far left, upright, arms folded across her chest, watching.
+                                (new: arms folded)
+23 echoing_hex   Echoing Hex    Low camera, medium. She squats on her heels behind the echo shell standing on the
+                                floor, mouth at its hinge: near fist on the shell's top edge, far fist on her knee. The
+                                curse comes out of the shell's open face twice (two sets of brushed rings) at the foe.
+                                (new: deep squat)
+24 hand_it_back  Hand of Glory  Wide, three figures. A sick ally stands behind her at the left. Far arm forward at chest
+                                height holding the Hand of Glory up by its foot toward the foe; near arm back, fist on
+                                the ally's arm. The ally's violet rot leaves him as smoke, burns through the five candle
+                                flames and lands on the foe. (second and last use of Hag's Finger's far-forward/near-back)
+25 bind_the_fear Horseshoe      Medium-wide. Follow-through of an underhand toss: body forward over the front knee,
+                                near arm swung up and forward (fist at head height, open toward the foe), far arm back
+                                behind her for balance. The iron horseshoe has rung the foe's neck like a quoit and the
+                                foe cowers under it. (new: throw follow-through)
+
+As drawn (batch 3, where the drawing changed the plan):
+14 Red Hand       The pinned arm is the FAR arm (its shoulder sits further forward, so the pin's head stands clear of her
+                  face), thrown out 27 deg down onto the foe's chest; near arm hanging straight at her side; head thrown
+                  back in pain. Waist-and-up crop, foe at the right.
+15 Bad Tidings    Not the raised arm (the near arm crossed her face): near fist held up before her at chin height, elbow
+                  down, the letter hanging from it toward the foe; far arm hanging behind. (Second use of a near fist at
+                  chin height: Pricked Thumb has it with the far fist arched over; the arm pair here is new.)
+20 Silver Lie     As planned, but the buckler is low (waist height) and she hauls down and back on it.
+21 Fracture       She does not strike: she stands at the mirror's left side, near fist gripping its post at shoulder
+                  height, far arm hanging; the mirror is the big shape in the middle.
+22 Looking Glass  Not arms folded (the rig cannot fold them readably): near fist on her hip, elbow back; far arm hidden.
+23 Echoing Hex    Not the squat (the rig's skirt turns a squat into a lump): upright, the shell held to her mouth like a
+                  horn by one fist under its narrow end (second use of a fist at the mouth, after Whispered Name); far
+                  arm hanging.
+24 Hand of Glory  Not the reach back to the ally (her far arm crossed his face): the ally leans on her near shoulder; she
+                  holds the Hand up in her near fist at chin height; far arm hanging. (Same arm pair as Bad Tidings: its
+                  second and last use.)
+25 Horseshoe      As planned (follow-through: near arm up and forward, far arm flung back). The shoe sits front-on round
+                  the kneeling foe's neck, heels up beside its hood.
+
+==== Batch 4 (fourth helper): two redos (22, 25) and six new cards. Written before drawing.
+Silhouette counts so far (as drawn): far arm up-forward x2 CLOSED; near fist at chin + far hanging x2 CLOSED; fist at
+mouth x2 CLOSED; both arms down-forward x2 CLOSED; rest silhouette x1 (Pricked Thumb); kneeling x1 (Blood Offering);
+far forward + near back x1 (Hag's Finger); near arm up-forward x1 (Transference); near arm out level x1 (Glint);
+fists together low x1 (Mirror Shard); vertical two-hand pull x1 (Bell-Cote); seated x1 (Dirge). Each use below is the
+second and last of its kind, or new.
+
+22 mirror_mirror  Looking Glass  Medium-wide, ONE foe. The foe, thrown back by its own blow (rebound), its cleaver arm
+                                 still out at her, wears her oval looking glass on a cord round its neck; in the glass
+                                 its reflection's steel cleaver bites the reflected neck, and the same wound splits open
+                                 in the real neck. She stands upright at the left, both arms hanging at her sides,
+                                 watching. (new: both arms hanging)
+25 bind_the_fear  Horseshoe      Medium. A timber post in the middle, an old horseshoe nailed on it heels-up; she stands
+                                 at the left, both arms forward and level, fists together at the shoe's heel, knotting the
+                                 black fear-cord onto it; the cord runs down to the neck of a foe cowering at the right.
+                                 (new: fists together at shoulder height)
+26 twofold_curse  Twofold Curse  Close crop at the waist, foe bust at the right. The rig's rest silhouette: near fist out
+                                 at chest height holding the poppet, far fist arched above it pulling a second cord tight
+                                 over the first round the poppet's neck; the foe chokes on two cords. (rest: second, last)
+27 contagion      Contagion      Wide, three foes in a row with gaps. She stands at the left, near arm up and forward,
+                                 fist at head height holding the end of her cord, which runs to the middle foe's neck;
+                                 from its knot black threads run on to the necks of the foes either side. Far arm drawn
+                                 back behind her. (near arm up-forward: second, last)
+28 hedge_charm    Hag Stone      Medium two-shot. Far arm forward at shoulder height holding the hag stone up by its cord;
+                                 near fist drawn back to her shoulder, hauling the foe's black curse-thread out of its
+                                 neck and through the stone's hole. (far forward + near back: second, last)
+29 blight_bloom   Blight Bloom   Close crop at the waist, foe bust at the right, a black flower opened on its chest.
+                                 She leans back from it: near arm forward and down, fist just drawn back from the foe's
+                                 chest; far fist pulled up by her shoulder, elbow back. (new)
+30 weeping_sores  Weeping Sores  Medium two-shot, the foe's arm up, a gash in its flank. She leans in: far fist above,
+                                 tipping a little sack of grave dirt that sifts down; near fist below, rubbing it into
+                                 the wound. (vertical two-hand: second, last)
+31 witchs_ladder  Witch's Ladder Medium-wide. The foe wears a long knotted cord hanging from its neck with a feather of
+                                 each course knotted in; she kneels at its feet, both fists together low, knotting in the
+                                 last feather. (kneeling: second, last; fists together low: second, last)
+
+As drawn (batch 4, where the drawing changed the plan):
+22 Looking Glass  As planned (upright, both arms hanging; the far arm is hidden behind her body).
+25 Horseshoe      The shoe is nailed on a plank door (a bare post made a cactus/trident silhouette with the U). She stands
+                  at the left, both arms forward and level, fists together, hauling the cord's tail; the cord runs from her
+                  fists to the knot on the cowering foe's neck and from there up to the shoe's heel. (new: fists together
+                  at shoulder height)
+26 Twofold Curse  As planned (rest silhouette, second and last): near fist forward at chest height with the poppet, far
+                  fist arched above and to the right, the loop's two strands taut up to it.
+27 Contagion      NOT near arm up-forward (the raised near arm crosses her face): near arm out level at shoulder height
+                  holding the cord, far arm drawn back (near arm out level: second and last, after Glint).
+28 Hag Stone      Far arm forward at shoulder height with the stone hanging from it; near fist low at her hip hauling the
+                  thread (far forward + near back/low: second and last).
+29 Blight Bloom   Near arm forward and DOWN (fist at hip height, below the bloom: level read as a punch), far arm flung up
+                  and back over her head.
+30 Weeping Sores  NOT the vertical two-hand (both fists on the foe merged the two figures and hid the wound): a step back,
+                  far arm forward at shoulder height with the fist straight above the cut, the dirt sifting from it; near
+                  fist at her belt pouch.
+31 Witch's Ladder Kneeling (second and last), well back from the foe; both fists together in front of her chest holding
+                  the ladder's end up taut (fists together: second use, after Horseshoe; not low: both-arms-down is closed).
+
+==== Batch 5 (fifth helper): eight new cards. Written before drawing.
+Silhouette counts so far (as drawn): CLOSED: far arm up-forward, near fist at chin + far hanging, fist at mouth, both
+arms down-forward, rest silhouette, kneeling, far forward + near back, near arm out level, fists together (3 uses).
+Open at 1: near arm up-forward (Transference), near arm forward-down (Blight Bloom), seated (Dirge), near fist on a post
++ far hanging (Fracture), braced under a blow (Knotted Cord), both arms hanging (Looking Glass), vertical two-hand pull
+(Bell-Cote). Bells: Bell-Cote (cote on posts, rope pulled down) and Clapper (bell held up by its ring) are taken; the two
+new bell cards below are neither, nor like each other. Glass: no mirror in turn_the_glass or backed_with_silver.
+
+32 blood_on_the_poppets Poppet       Medium-wide. Three hooded poppets (one per foe) hang by cords from a timber beam at
+                                     the right. She stands at the left, the follow-through of a flick: near arm thrown up
+                                     and forward, fist above head height, blood from her cut palm flung in an arc of drops
+                                     across all three; far arm hanging with the pin. (near arm up-forward: second, last)
+33 old_wounds          Old Wounds    Waist crop, close. Near forearm held upright before her chest, elbow low, fist at
+                                     brow height, its bandage unwound and the old scars glowing on the bare skin; far arm
+                                     out forward and down, fist hauling the bandage's loose end away. (new)
+34 toll_the_hour       Curfew        Medium two-shot. A long staff held in both fists, angled up and forward (near fist at
+                                     her hip, far fist at shoulder height up the shaft); the copper bell hangs from a hook
+                                     at its tip, swinging over the head of a foe sinking to its knees, the toll ringing
+                                     down on it. (new: both fists on a pole)
+35 passing_bell        Passing Bell  Wide, three foes in a row going back. She walks along their line in a stride, near
+                                     arm swinging the handbell forward at waist height, far arm swung back with the step;
+                                     the toll goes out low along the line. (new: walking arm swing)
+36 lych_gate           Lych Gate     Wide. The lych gate in the middle, a coffin waiting on its coffin-rest under the roof,
+                                     a hexed foe standing beyond it; the foe's Hex cord runs from its neck to the coffin's
+                                     handle. She stands outside the near post, near fist gripping it at shoulder height,
+                                     far arm hanging. (near fist on a post + far hanging: second, last)
+37 borrowed_strength   Borrowed Str. Medium two-shot. The foe's cleaver arm hangs limp over the copper ewer and its might
+                                     pours out of the arm into the ewer's mouth; she holds the ewer by its handle under the
+                                     arm, near arm forward and down; far arm back at her side. (near forward-down: second, last)
+38 turn_the_glass      Glamour       Medium-wide, two foes. The target wears her red glamour mask tied over its hood and,
+                                     fooled, its cleaver bites the foe beside it. She sits on a stool at the left, the
+                                     mask's long ribbon running to her near fist on her knee, watching. (seated: second, last)
+39 backed_with_silver  Silvered Sh.  Medium two-shot. She braces behind the kite shield, its face silvered and its rim set
+                                     with silver thorns; the foe's cleaver comes down on it and its arm is caught on the
+                                     thorns. Near forearm up across behind the shield, far fist pressed to its back, knees
+                                     bent. (braced under a blow: second, last)
+
+As drawn (batch 5, where the drawing changed the plan):
+32 Poppet         NOT near arm up-forward (the raised near arm crossed her face): an underhand flick, near arm forward and
+                  down (fist at hip height, just let go), far arm hanging. Near arm forward-down: second and last, after
+                  Blight Bloom. Poppets hang from a bough coming in from the top right.
+33 Old Wounds     Near forearm held up before her (elbow low, fist right of her face, which stays clear); far arm forward
+                  and down at waist height holding the unwound bandage, which hangs in a slack loop between the arms.
+                  Counted as near arm up-forward: second and last, after Transference.
+34 Curfew         As planned (both fists on a staff angled up-forward); the bell swings toward a cowering foe at the right.
+35 Passing Bell   As planned (walking stride, bell swung forward at the hip, far arm back), but she is in the middle of the
+                  line: two kneeling foes behind her at the left, two ahead at the right (one cowering).
+36 Lych Gate      NOT the hand on the post (it read as near arm out level, closed): near fist set on her hip, elbow back;
+                  far arm forward and low holding the cord taut (far forward-down: second and last, after Red Hand). The
+                  coffin stands upright in the gateway with the foe inside it; no coffin-rest showing.
+37 Borrowed Str.  NOT near forward-down (closed by Poppet): she carries the ewer at waist-chest height in both hands, near
+                  fist on the handle with the forearm level, far fist under its belly. Counted with Silver Lie's "both
+                  fists on one object in front": second and last.
+38 Glamour        NOT seated (the rig's seated legs fold badly without a prop over the lap): near fist at her hip holding
+                  the mask's ribbons like reins, far arm out of sight behind her. Near fist on hip: second and last, after
+                  Lych Gate.
+39 Silvered Sh.   As planned: braced behind the shield, knees bent, leaning in; far fist on its left rim, near arm hidden
+                  behind it (braced under a blow: second and last, after Knotted Cord).
+
+==== Batch 6 (sixth helper): two redos (37, 38) and six new cards. Written before drawing.
+blood_debt is already drawn in cards_ey, so it is skipped and scapegoat (next undrawn) is taken.
+Silhouette counts so far (as drawn): CLOSED: far arm up-forward, near fist at chin + far hanging, fist at mouth, both
+arms down-forward, rest silhouette, kneeling, far forward + near back, near arm out level, near arm up-forward, near
+arm forward-down, far arm forward-down, near fist on hip, two hands on one object in front, braced under a blow,
+fists together. Open at 1: seated (Dirge), both arms hanging (Looking Glass), vertical two-hand pull (Bell-Cote),
+near fist on a post + far hanging (Fracture), both fists on a pole (Curfew), walking arm swing (Passing Bell).
+Unused: near arm straight UP (fist above the head, not forward), both arms up overhead.
+Redos keep their own (already counted) stance: no new use.
+
+37 borrowed_strength Borrowed Str. (redo) Medium two-shot. Both fists on the ewer in front as before (counted). The foe's
+                                     raised arm sags over the ewer, withered grey and thin from the elbow down, its
+                                     cleaver slipping from limp fingers; a thick glowing current pours out of the arm into
+                                     the ewer's mouth.
+38 turn_the_glass    Glamour (redo)  Medium-wide. Near fist on her hip holding the ribbons (counted), far arm hidden. Two
+                                     whole foes: the masked one in the middle (mask a third of its height, eye holes,
+                                     ribbons tied round the hood) chops into the foe at the right, whole in frame.
+40 pact_of_bones     Crow Skull      Medium-close, waist crop. Near arm thrust STRAIGHT UP, fist above her head, the crow
+                                     skull's beak driven through the fist (skull on the back of the hand, beak point out of
+                                     the palm side), blood running down the beak and her forearm; far arm hanging, head
+                                     tipped back. (new: near arm straight up)
+41 sin_eater         Sin-Eater       Medium two-shot. An ally (the Duelist) stands hunched at the right, his ailments a
+                                     dark smoke drawn out of his chest; she holds the loaf up above her head in both fists,
+                                     a bite gone from it, the smoke pouring into the bread. (new: both arms up overhead)
+42 deaths_ledger     Death's Ledger  Medium. Seated on a stool, the ledger open across her lap (it covers the lap); near
+                                     fist writing with the bloodied pin, far fist holding the book's far edge; a wounded,
+                                     bleeding foe at the right, its tally in red on the page. (seated: second, last)
+43 witching_hour     Witching Hour   Wide. A great pocket watch hangs from a bare bough over three foes, its hands at
+                                     midnight; she stands at the left, both arms hanging, watching, as each foe's Hex cord
+                                     knots a second time. (both arms hanging: second, last)
+44 bell_book_candle  Anathema        Medium two-shot. A candle burns on a closed, clasped book at the foe's feet; she
+                                     brings a long snuffer down on it with both fists on its pole; the snuffed smoke curls
+                                     up round the foe's neck. No bell. (both fists on a pole: second, last)
+45 scapegoat         Scapegoat       Medium-wide. A foe crowned with a ram's skull (horns round its hood), the sins laid on
+                                     it (dark sores, flies), stumbles away to the right; she walks behind it in a stride,
+                                     near arm swung forward on the cord to its neck, far arm back. (walking swing: second, last)
+
+As drawn (batch 6, where the drawing changed the plan):
+37 Borrowed Str.  As planned (both fists on the ewer, near on the handle with the forearm level, far under the belly); the
+                  foe's arm is drawn whole as a thin ash-grey wasted limb, elbow raised above its hood, forearm hanging;
+                  the might is a broad glowing stream of motes curving from the fingertips into the ewer.
+38 Glamour        As planned (near fist at hip on the ribbons, far arm hidden). Foe 'hack' pose: the cleaver comes down
+                  into the neighbour's hood; the mask is 0.34 of the foe's height.
+40 Crow Skull     As planned: near arm straight up, fist above the head (the beak through it), far arm hanging out of the
+                  crop; her head bowed forward (tipped back, the raised arm hid her face). New silhouette, used once.
+41 Sin-Eater      NOT both arms overhead (the loaf over her head hid her face and read as a basket on her head): upright,
+                  head tipped back, BOTH ARMS HANGING, the sins pouring into her mouth, the loaf hanging in her near fist.
+                  Both arms hanging: second and last (after Looking Glass).
+42 Death's Ledger Seated as planned (second and last); the near hand is under the book, hidden by it; the far fist holds
+                  the pin at the right page's edge (the rig's pin points back along the fist; it cannot write from above).
+43 Witching Hour  NOT both arms hanging (Sin-Eater took its last use): near arm thrust straight up, fist above her head at
+                  the stroke of the hour, far arm hanging, head bowed. Near arm straight up: second and last (after Crow Skull).
+44 Anathema       As planned (both fists on the snuffer's pole, angled down-forward: both fists on a pole, second and last).
+45 Scapegoat      As planned (walking stride, near arm swung forward on the cord at waist height, far arm back: second and
+                  last after Passing Bell).
+
+==== Batch 7 (seventh helper): eight new cards (blood_debt is drawn in cards_ey: skipped). Written before drawing.
+Silhouette counts so far (as drawn): CLOSED as batch 6 lists, plus seated, both arms hanging, near arm straight up, both
+fists on a pole, walking arm swing. Open at 1: vertical two-hand (Bell-Cote), near fist on a post + far hanging
+(Fracture), far arm flung up and back (Blight Bloom). Unused: both arms raised in a V, sack over the shoulder, hands-only
+close crop (camera), still life (no figure). Named objects drawn big (one of the two largest shapes on each card).
+
+46 silver_tongue     Silver Tongue  Wide, three foes in a row at the right. The long silver spoon stands upright on its
+                                    knob like a staff, its violet bowl above her head; near fist on the handle at
+                                    shoulder height, far arm hanging. Silver (their Block) and gold motes (their Might)
+                                    stream off the three foes into the bowl. (near fist on a post + far hanging: 2nd, last)
+47 buried_bottle     Buried Bottle  Still life, cutaway: the threshold stone and the foot of the company's door above,
+                                    the earth under it cut open; the stoppered stoneware bottle buried in it, bound with
+                                    hair, pins and nails driven round it, a faint violet seep rising to the sill. (new)
+48 malediction       Cracked Skull  Wide, three foes at the right. The cracked skull on a stake at the middle left, green-
+                                    black smoke pouring out of its cracks and sockets over the foes; she stands behind the
+                                    stake, both arms flung up in a V, cursing. (new: arms raised in a V)
+49 burn_the_poppet   Burning Effigy Hands-only close crop, vertical: her far forearm and fist come in from the upper left,
+                                    the pin pointing down, the straw effigy skewered on its point thrust into the brazier,
+                                    which fills the lower frame; the straw catches. (new: hands-only crop)
+50 let_it_run        Lancing        Hands-only close crop, horizontal: her near forearm across the frame, palm up, a fresh
+                                    lance cut, blood dripping off it onto three poppets lying on a plank below (they
+                                    twitch); the lancet in the far fist just lifted from the cut. (hands-only crop: 2nd)
+51 take_the_curse_in Shears         Medium two-shot, foe at the right. Far fist up at head height holding a big stitched
+                                    poppet by its head; near fist below at chest with the open shears, which have snipped
+                                    the poppet's belly seam: the dread pours out of it in a black cloud onto the foe.
+                                    (vertical two-hand: 2nd, last)
+52 bear_the_burden   Heavy Sack     Medium-wide, the ally (Duelist) at the left straightening up, lighter. She is bent
+                                    forward under the huge sack on her back, near fist over her near shoulder on its
+                                    neck, far arm hanging braced; the sickness seeps dark through its weave. (new: sack
+                                    over the shoulder)
+53 harbinger         Harbinger      Medium two-shot, foe at the right. The long curved horn at her lips, its bell held out
+                                    at the foe's face by her far fist at shoulder height; near arm hanging. The blast rings
+                                    round the foe's head as doom. (far forward + near hanging: 2nd, last)

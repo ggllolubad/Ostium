@@ -1,0 +1,167 @@
+# Alchemist stances (batch al), written 2026-12-11 from the 41 renders in out/al/_full.
+# One line each: id | body | near arm | far arm | framing | silhouette code
+# Silhouette codes (arm silhouette counts as the stance; max 2 per code across the calling):
+#   FWD   one arm straight forward at chest or shoulder height (OVERUSED: no new card may use it)
+#   FWD2  both arms forward at chest round one held object
+#   HIGH  one arm raised high and forward, tipping something over a foe
+#   LOW   arm(s) forward and down to hip or waist height, pouring or holding low
+#   DRINK head back, an arm raised to the mouth or eye
+#   BENCH close hand work in front of the chest, both hands busy
+#   FOLL  bent forward in a throw's follow-through, arm low and forward
+#   UP2   both arms overhead
+#   MIRR  facing left at the right of the frame
+#   STILL still life, no figure
+fl_firepot        | full, lunging forward at left              | thrown arm up past the head        | low behind              | wide   | FOLL (high variant)
+fl_brinejar       | full, bent forward in follow-through       | swept low forward                  | hidden                  | wide   | FOLL
+fl_draught        | waist, head back                           | low                                | tankard up to the mouth | medium | DRINK
+fl_heal           | chest, head back                           | low                                | wineskin up high        | close  | DRINK
+fl_salts          | chest, head jerked back                    | vial up under the nose             | hidden                  | close  | DRINK
+fl_iron           | chest, braced                              | low                                | bark arm straight forward at shoulder | close | FWD
+fl_rage           | chest, head back                           | horn raised over the head          | low                     | medium | DRINK
+fl_haste          | -                                          | -                                  | -                       | still  | STILL
+fl_focus          | chest, head back                           | sprig low                          | vial over the eye       | close  | DRINK
+fl_simple         | full, standing                             | low                                | herb bunch forward-down to the bowl | wide | LOW
+al_brew           | full, standing                             | low                                | posnet handle forward-down | wide | LOW
+al_refill         | waist, leaning                             | forward-down onto the funnel       | low                     | medium | LOW
+al_hurled_pitch   | waist, leaning in                          | both fists forward at chest on the ladle |                   | medium | FWD2 (redo in this batch)
+al_brine_splash   | full, lunge                                | ladle swung forward underarm, low  | low                     | wide   | FOLL
+al_quicklime      | full, standing                             | low                                | flung arm raised forward-up | wide | HIGH
+al_clean_linen    | chest                                      | wound arm forward across the body  | hauling the tail at chest | close | BENCH
+al_decant         | full, standing                             | low                                | ewer forward at chest   | wide   | FWD
+al_salt_spray     | full, lunge                                | backhand fling forward at shoulder | low                     | wide   | FWD
+al_base_to_gold   | full, standing                             | low                                | crucible raised high forward | wide | HIGH
+al_reagent        | waist                                      | bottle at chest                    | dropping-rod above it   | medium | BENCH
+al_powder_pot     | full, braced back                          | low                                | low                     | wide   | (arms low, recoil) RECOIL
+al_miasma_jar     | full, backing away in a lunge              | low behind                         | forward at shoulder     | wide   | FWD
+al_sour_wick      | full, lunge                                | low                                | lamp straight forward at shoulder | wide | FWD
+al_fume_hood      | chest, hood over the head                  | both fists up at the head on the hood hem |                  | close  | UP2 (hood variant)
+al_fen_water      | full, standing                             | low                                | bottle raised forward over the foe | wide | HIGH
+al_infect_the_wound | full, standing                           | both arms forward-down on the basin |                        | wide   | LOW
+al_field_dressing | full, two figures                          | roll forward at chest              | phial forward at chest  | wide   | FWD2 (redo in this batch)
+al_steady_hand    | full, standing                             | low                                | dropper straight forward at shoulder | wide | FWD
+al_bandolier      | full, facing out, centred                  | both arms overhead with the bandolier |                      | medium | UP2
+al_poultice       | full, standing                             | pestle forward at chest            | steadying the pot       | wide   | FWD2
+al_hartshorn      | waist, facing left at right                | lancet at chest                    | antler forward          | close  | MIRR
+al_quench         | full, lunge                                | tongs forward-down to the bucket   | low                     | wide   | LOW
+al_cauterize      | waist                                      | iron across the body               | wounded hand raised     | medium | BENCH
+al_rectify        | full, standing                             | low                                | steadying the retort neck forward-down | wide | LOW
+al_putrefaction   | full, end of a two-handed heave            | both arms forward at shoulder      |                         | wide   | FWD2
+al_fulminating_gold | waist                                    | low                                | gold-leaf book up before the face | close | BENCH
+al_aqua_fortis    | chest, close                               | bottle forward, low                | low                     | close  | LOW
+al_boiling_flood  | full, standing                             | both fists forward at chest on the kettle |                  | wide   | FWD2
+al_rat_bag        | full, standing                             | low                                | sack straight forward at shoulder | wide | FWD (redo in this batch)
+al_fester         | waist                                      | both fists forward at chest on the jar |                     | medium | FWD2
+al_foul_bellows   | full, standing                             | both arms forward at chest on the bellows |                  | wide   | FWD2 (redo in this batch)
+#
+# Counts before this batch: FWD 7, FWD2 7, LOW 7, DRINK 5, HIGH 3, BENCH 4, FOLL 3, UP2 2, MIRR 1, STILL 1, RECOIL 1.
+# The calling was already over the limit on FWD, FWD2, LOW, DRINK, HIGH, BENCH, FOLL before this batch. Nothing new
+# may go on those codes; the redos below move off them where the redo is a new picture anyway.
+#
+# BATCH 2 as drawn (8 pictures), each on a silhouette not used above:
+al_hurled_pitch   | full, leaning back at the top of an upward two-handed swing | near fist at the chest on the handle | far arm raised forward-up on the handle, ladle pointing up and out | wide | SWINGUP (new)
+al_field_dressing | close, two figures: the duelist's bandaged forearm level across the middle | near arm hanging at his side | far arm bent in an L: upper arm forward, forearm up, the roll held up above the dressing | close | TEND (new; the upper arm is level, the nearest of the batch to FWD)
+al_rat_bag        | full, standing                              | arm hanging straight down, the sack's neck in the fist | far arm hidden behind him | wide | HANG (new)
+al_fester         | unchanged (fly only)                       | -                                  | -                       | -      | FWD2 (unchanged)
+al_foul_bellows   | full, braced, leaning back a little         | near fist at the chest on the upper handle, elbow down | far fist at the hip on the lower handle, elbow down | wide | PUMP (new)
+al_flash_pan      | kneeling on the far knee (apron hidden so the legs read), face turned up and away | near arm down and forward on the long handle | far arm out behind him | wide | KNEEL (new)
+al_leech_jar      | from the knees up, standing                 | elbow at the hip, forearm level forward with the jar tipped up | far arm hanging | medium | FLICK (new)
+al_wormwood       | from the thighs up, upright                 | near fist in front of the hip with the cup | far arm straight up, the wet bunch flicked forward from it | medium | ASPERGE (new)
+#
+# BATCH 3 (8 pictures; written before drawing the six new ones). Redos keep their stance.
+al_leech_jar      | redo, unchanged pose                        | -                                  | -                       | medium | FLICK (unchanged)
+al_wormwood       | redo: from the thighs up, upright           | near fist in front of the hip with the cup | far arm raised, forearm upright, the sprig held across the fist | medium | ASPERGE (unchanged)
+al_restock        | kneeling on the far knee, bent far forward over the hamper, head bowed | near arm straight down into the hamper, a flask by its neck | far arm hanging behind | wide | KNEEL (2nd and last; Flash Pan leans BACK with an arm out behind on a long handle)
+al_alembic        | -                                           | -                                  | -                       | still  | STILL (2nd and last): the alembic on its furnace dripping into a flask
+al_liquid_courage | SITTING on the foot of the stair, two figures: the duelist standing over him | near arm reaching up to put the bottle in the duelist's hanging hand | far hand on his own knee | wide | SIT (new)
+al_round_of_tonic | facing left at the right of the frame, two figures: the bulwark at left | near arm low at his side, the wassail cup out by one handle | far arm hidden | medium | MIRR (2nd and last)
+al_tasting_spoon  | chest-up close, head bowed a little, frowning | near forearm level across the chest holding the used flask | far forearm upright, elbow on the near wrist, the spoon's bowl at his lip | close | THINK (new)
+al_ironbark_rub   | half hidden BEHIND the bulwark (who is nearer and roars at the foes) | near arm hidden behind the bulwark | far hand up on the bulwark's shoulder, working the salve in | medium | BEHIND (new)
+#
+# BATCH 4 (8 pictures; plan written before drawing). Redos keep their code where the arms keep their silhouette.
+al_leech_jar      | redo (3rd): from the knees up, standing       | elbow at the hip, forearm forward, the empty jar tipped mouth-down toward the foe | far arm hanging | medium | FLICK (unchanged card)
+al_alembic        | -                                           | -                                  | -                       | still  | STILL (unchanged card; the alembic now drawn, not the library cut-out)
+al_tasting_spoon  | redo: chest-up close, head bowed a little, grimacing | near fist at the chin, forearm level across the chest toward the mouth, the spoon level with its bowl at the lips | far arm low with the used flask | close | THINK (unchanged card)
+al_ironbark_rub   | redo: chest-up close two-shot; the bulwark at right facing left, near forearm raised upright (fist up) | alchemist's near fist on the bulwark's forearm, working the salve in | far fist low at his belly with the salve pot | close | RUB (new; replaces BEHIND, which drops to 0)
+al_stink_pot      | full, standing, turned half away, head turned aside | forearm across the nose and mouth, elbow up and forward (sleeve over the nose) | far arm low behind | wide | NOSE (new)
+al_superheat      | thighs up, leaning back                     | cocked back over the shoulder, the glowing flask in tongs | far arm low and forward for balance | medium | WINDUP (new)
+al_athanor        | full, standing square left of the squat furnace | (planned AKIMBO; the rig would not put the elbow out) near fist at the belt, elbow bent at his side | far arm hanging | wide | BELT (new)
+al_prima_materia  | waist up behind the cauldron (it hides his legs) | near fist at the chest on an upright paddle | far fist low behind the rim (hidden) | medium | CHURN (new)
+# Batch 4 as drawn: FLICK, STILL, THINK unchanged; RUB, NOSE, WINDUP, BELT, CHURN new (1 each); BEHIND now 0.
+#
+# BATCH 5 (8 pictures; plan written before drawing the six new ones). Counts going in: SWINGUP 1, HANG 1, BELT 1, NOSE 1;
+# KNEEL, STILL, MIRR, UP2 at the limit; FWD, FWD2, LOW, DRINK, HIGH, BENCH, FOLL over it (none used).
+al_ironbark_rub    | redo 2: close crop, chest-up behind the bulwark's level forearm (the arm is the biggest thing) | near arm bent at his side, fist pressing down on the arm | far fist close at the chest with the salve pot | close | RUB (redo; still 1)
+al_prima_materia   | redo: waist up behind the cauldron, leaning back a little | near fist low on the paddle at the chest | far fist higher up the shaft, the paddle heaved up and out over the far rim | medium | SWINGUP (2nd and last; was CHURN, which drops to 0)
+al_catalytic_still | waist up, side on, upright, watching the burst | both forearms folded level across the chest | (folded) | medium | FOLD (new; planned REACHBACK failed: the rig's near arm cannot reach the outlet behind its hip, so the catch-flask hangs in a ring on the still)
+al_miasmatic_cloud | full, standing, wide shot | near arm hanging straight down, the censer swinging forward on its chains from the fist | far arm hidden behind him | wide | HANG (2nd and last)
+al_black_rot       | full, standing square at the pit's edge | near fist on his hip, elbow out | far hand resting on the top of a spade planted in the spoil heap | wide | BELT (2nd and last)
+al_buboes_burst    | from the thighs up, turned half away, head turned aside | sleeve over nose and mouth, elbow up and forward | far arm low | medium | NOSE (2nd and last)
+al_magnum_opus     | waist up behind the open chest's left end | near fist low on the chest's front rim | far arm raised, forearm upright, fist above his head on the lid's corner | medium | ASPERGE (2nd and last; planned LID put the near fist across his face)
+al_elixir_of_life  | close two-shot: the duelist slumped back at right, the alchemist leaning over him from the left | near arm forward-down, tipping the ampoule at the duelist's lips | far hand behind the duelist's head, cradling it | close | DOSE (new)
+# Batch 5 as drawn: RUB 1 (redo), SWINGUP 2, CHURN 0, FOLD 1 (new), HANG 2, BELT 2, NOSE 2, ASPERGE 2, DOSE 1 (new). Now at the limit: SWINGUP, HANG, BELT, NOSE, ASPERGE (plus KNEEL, STILL, MIRR, UP2).
+#
+# BATCH 6 (8 pictures; plan written before drawing). Counts going in: at the limit SWINGUP, HANG, BELT, NOSE, ASPERGE,
+# KNEEL, STILL, MIRR, UP2; at 1: SIT, THINK, FLICK, TEND, PUMP, WINDUP, RUB, FOLD (catalytic, moving off it), DOSE, RECOIL.
+al_ironbark_rub    | redo 3: medium two-shot from the thighs up; the bulwark at right facing right, roaring, near arm hanging armoured at his side | alchemist's near arm raised and bent, the hand on the bulwark's pauldron smearing salve | far fist at the chest with the salve pot | medium | RUB (redo; still 1)
+al_catalytic_still | redo: waist up, side on, upright, the still's drip-pipe brought forward round his hip to a spout | elbow at the hip, forearm forward, the flask held upright under the spout | far arm hidden | medium | FLICK (2nd and last; FOLD drops to 0)
+al_miasmatic_cloud | unchanged pose (foes and fume only)          | -                                  | -                       | wide   | HANG (unchanged)
+al_hippocras       | from the thighs up, standing beside the hanging cloth sleeve | near fist at the chest squeezing the sleeve, elbow down | far fist at the hip holding the goblet under the sleeve's tip | medium | PUMP (2nd and last)
+al_panacea         | two-shot: the duelist at right, stooped, holding his poisoned cup out | alchemist's near fist at chest height in front, the horn held point down into the cup | far arm hanging | medium | DIP (new)
+al_red_work        | waist up at left, watching | both forearms folded level across the chest | (folded) | medium | FOLD (the pelican vessel reddening over the fire is the biggest thing)
+al_white_work      | full, standing, wide shot, three foes in a line | near arm hanging | far arm bent in an L, the rosewater flask up at head height tipped forward, the stream arcing over the foes' front | wide | TEND (2nd and last)
+al_black_work      | chest-up close, head bowed over the skull | near forearm level across the chest, the death's head on the fist | far arm low | close | THINK (2nd and last)
+# Batch 6 as drawn: RUB 1 (redo 3: near arm raised and bent, the fist on the bulwark's pauldron; far fist with the pot
+# at the chest); FLICK 2 (catalytic still: the flask held by the neck under a tap at chest height; the tap is at the
+# coil's height because the rig's hand reaches no lower than the hip); FOLD 1 (now red work; catalytic left it);
+# HANG 2 (miasmatic cloud unchanged); PUMP 2 (hippocras); DIP 1 (panacea, new; elbow down, fist low at the chest, the
+# horn held out forward-down at 28 degrees); TEND 2 (white work; NOTE the near arm would not hang straight with the far
+# arm raised: its fist rests at the belt front, elbow at the side, not out); THINK 2 (black work: forearm across the
+# chest, the skull on the fist). Now at the limit: FLICK, PUMP, TEND, THINK (plus SWINGUP, HANG, BELT, NOSE, ASPERGE,
+# KNEEL, STILL, MIRR, UP2). Still open at 1: RUB, FOLD, DIP, SIT, WINDUP, DOSE, RECOIL.
+#
+# BATCH 7 (8 pictures; plan written before drawing the seven new ones). Counts going in: at the limit FWD, FWD2, LOW,
+# DRINK, HIGH, BENCH, FOLL (over), KNEEL, STILL, MIRR, UP2, SWINGUP, HANG, BELT, NOSE, ASPERGE, FLICK, PUMP, TEND, THINK;
+# at 1: RUB, FOLD, DIP, SIT, WINDUP, DOSE, RECOIL.
+al_white_work      | redo (pour and splash only), pose unchanged    | -                                  | -                       | wide   | TEND (unchanged card; still 2)
+al_quintessence    | SITTING on a stool beside a rack of four coloured phials, upright, face turned up to the phial | near hand resting on his knee | far arm raised forward, the clear fifth phial held up at head height to the light | medium | SIT (2nd and last; Liquid Courage sits leaning in, arm reaching up to another figure)
+al_spagyric_rain   | full, leaning back, hauling | near fist at the chest on a hanging rope | far fist above it at head height on the same rope | wide | HAUL (new): the rope runs up to a perforated copper pan tipped over the foes
+al_diagnosis       | from the thighs up, upright, head forward peering | near fist at the chest, elbow down, the cane held out forward-down to the sore on the foe's chest | far arm hanging | medium | DIP (2nd and last; Panacea dips a horn in a cup)
+al_ripen           | full, standing at the left, small against the big foe | forearms folded across the chest | (folded) | wide | FOLD (2nd and last; Red Work is waist-up)
+al_kindle_the_rot  | from the thighs up, leaning back away from a flare | arms low, near arm thrown back a little | far arm low | medium | RECOIL (2nd and last; Powder Pot is a full figure braced back)
+al_rat_swarm       | full, standing, head bowed to a pipe | near fist at the mouth on the pipe | far fist below it on the pipe | wide | PIPE (new): the rat-catcher's pipe; the rats follow its tune
+al_marsh_lights    | full, standing | near arm hanging | far fist at the chest on an upright crook staff planted beside him, a lantern hanging open from the crook | wide | STAFF (new)
+# Batch 7 as drawn: TEND 2 (white work, unchanged pose); SIT 2 (quintessence: seated upright, near hand resting in his
+# lap on the thigh (the rig would not put it on the knee), far fist up ahead of the face with the phial); HAUL 1 (new;
+# spagyric rain: near fist at the chest, far fist ahead at head height, both on one rope rising to a pulley); DIP 2
+# (diagnosis: fist at the chest, elbow down, the cane held out nearly level to the foe's chest; far arm hanging);
+# FOLD 2 (ripen, full figure); RECOIL 2 (kindle the rot: from the thighs up, leaning back, head turned up and away,
+# near fist at the belt with a lump, far arm low); PIPE 1 (new; rat swarm: both fists on a pipe at the mouth, the pipe
+# forward-down at 38 degrees); STAFF 1 (new; marsh lights: far fist at the chest on an upright crook staff; the near
+# hand rests at the belly, it would not hang straight). Now at the limit as well: SIT, DIP, FOLD, RECOIL. Open at 1:
+# RUB, WINDUP, DOSE, HAUL, PIPE, STAFF.
+#
+# BATCH 8 (8 new pictures; plan written before drawing). Counts going in: over or at the limit FWD, FWD2, LOW, DRINK,
+# HIGH, BENCH, FOLL, KNEEL, STILL, MIRR, UP2, SWINGUP, HANG, BELT, NOSE, ASPERGE, FLICK, PUMP, TEND, THINK, SIT, DIP,
+# FOLD, RECOIL, DOSE (Elixir; Dram and Spoonful must not repeat it anyway); at 1: RUB, WINDUP, HAUL, PIPE, STAFF;
+# at 0: CHURN, BEHIND. New codes this batch: DANGLE, STOOP, PEER, SIGHT.
+al_the_great_work  | (plan) full, bent forward at the hips, face close to the glass, hands clasped behind his back | near upper arm back-down, forearm behind the back (hidden) | far arm hidden | wide | PEER (new)
+al_herb_bag        | (plan) from the thighs up beside an open cask | near upper arm down at the side, forearm raised, the pouch dangling from the fist into the beer by its drawstring | far arm hanging | medium | DANGLE (new)
+al_triage          | (plan) full, stooped low at the waist over two seated wounded heroes | near hand down on the worse one's wound | far hand low with the shears | wide | STOOP (new)
+al_snatch_from_the_door | (plan) full, leaning far back | both fists on the duelist's wrist, hauling him out of Death's Door | (both on the wrist) | wide | HAUL (2nd and last)
+al_measured_dose   | (plan) chest-up close, head tilted, one eye on the measure | far fist up at eye level with the dram measure | near fist just above it tipping the flask | close | SIGHT (new)
+al_war_tonics      | (plan) half hidden behind the bulwark, who tosses back the stirrup cup | (alchemist) a flask raised over the bulwark's shoulder to top it up | hidden | medium | BEHIND (1)
+al_second_dose     | (plan) waist up behind a pot on the fire (it hides his legs) | near fist at the chest on the long spoon, its bowl lifted dripping | far fist at the pot's rim with an open flask | medium | CHURN (1)
+al_solve_et_coagula| (plan) full, standing | near arm hanging | far fist at the chest on an upright staff topped by a serpent ring | wide | STAFF (2nd and last)
+# Batch 8 as drawn (the plan above, with these changes):
+al_the_great_work  | full, bent forward at the hips (torso 46), face a hand's breadth from the glass | near upper arm down and back, forearm and hand hidden behind his back | far arm hidden | wide | PEER (new, 1)
+al_herb_bag        | from the thighs up, standing BEHIND the cask (it hides him from the belt down) | near elbow down, forearm up, fist at the chest with the drawstring | far arm hanging (hidden by the cask) | medium | DANGLE (new, 1)
+al_triage          | full, stooped low (torso 52), apron hidden | near arm down and forward, the hand pressing the pad on the duelist's chest | far hand braced on his own knee | wide | STOOP (new, 1); the two wounded are mirrored (facing him)
+al_snatch_from_the_door | full, leaning far back, heels dug in | both fists on a rope at the belly (far fist ahead, near behind), rope taut to the duelist's waist | (both on the rope) | wide | HAUL (2nd and last; spagyric's rope runs up, this one level)
+al_measured_dose   | extreme close crop, head and shoulders | out of frame | elbow low and forward, forearm up, the measure at eye level ahead of the face | close | SIGHT (new, 1; the near fist pouring was dropped: it crossed the face)
+al_war_tonics      | full, standing behind and left of the duelist (who is nearer and drinks) | near fist at the chest with the flask by its neck, elbow down | hidden | medium | BEHIND (1)
+al_second_dose     | waist up behind the pot | near fist at the chest on the spoon's handle, elbow down, the handle running forward-down to the bowl | hanging behind the pot (hidden) | medium | CHURN (1)
+al_solve_et_coagula| full, standing | near arm low (hand at the belt front) | far fist at the chest on the upright staff | wide | STAFF (2nd and last)
+# Counts after batch 8: HAUL 2, STAFF 2 (at the limit); PEER, DANGLE, STOOP, SIGHT, BEHIND, CHURN 1; RUB, WINDUP, PIPE 1.
+# Note for the director: DANGLE (Herb Pouch) and CHURN (Spoonful) both end in a near fist at the chest with the elbow
+# down; they differ in what the fist holds (a cord hanging straight down vs a handle running forward), not much in the
+# arm itself. Count them together if the arm alone decides.

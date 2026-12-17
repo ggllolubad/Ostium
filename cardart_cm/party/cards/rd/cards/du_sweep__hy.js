@@ -1,0 +1,15 @@
+'use strict';
+// Sweep (hybrid): the duelist at the end of a wide cut, the blade's arc a crescent across the card, two foes cut along
+// it, the near one doubling over.
+const hy = require('../hy');
+module.exports = () => {
+  const C = hy.card('du_sweep', { land: [860, 300] });
+  hy.foe(C, 'stand', { at: [1010, 560], h: 470, back: true });
+  hy.foe(C, 'doubled', { at: [800, 590], h: 520 });
+  const pose = { torso: 20, head: -10, upperarm_n: -92, forearm_n: -8, hand_n: 10, upperarm_f: -20, forearm_f: -150, thigh_n: -52, shin_n: 60, thigh_f: 40, cape: -50 };
+  const R = hy.heroProbe(C, 'duelist', pose, { at: [300, 470], scale: 1.08, rot: 6, hand: 'hand_n' }), tip = R.tip('rapier');
+  C.smear([1060, 470], tip, -120, 80);
+  R.draw();
+  for (const t of [0.62, 0.15]) { const x = tip[0] + (1060 - tip[0]) * t, y = tip[1] + (470 - tip[1]) * t; { C.drops([[x + 40, y - 40, 1], [x + 70, y - 10, 0.8], [x + 20, y - 70, 0.7]], '#b01e14', { r: 9, dir: [1, -0.3] }); } }
+  return C.svg();
+};

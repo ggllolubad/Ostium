@@ -1,0 +1,1 @@
+/home/claude/ostium/art/party/ANIM_NOTES.md

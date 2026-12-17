@@ -1,0 +1,1 @@
+chronomancer chest clock centre in rig frame (rest pose): (320.5, 362.5), radius ~18.5 units; measured 2026-12-16 by pale-face pixels on a scale-2 render at [560,700], pelvis joint (296,490)

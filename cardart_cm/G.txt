@@ -1,0 +1,1 @@
+al_tincture w_foundry_quench bw_close_ranks bw_unbroken bw_windward_shield el_reaction_shield bw_draw_their_eyes bw_bound_with_rope bw_spiteful_guard bw_hedge_of_spikes bw_hold_through_the_night

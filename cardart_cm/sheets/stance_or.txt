@@ -1,0 +1,185 @@
+Oracle (batch or): stance plan. One line per card: body | near arm | far arm | camera. No stance (arm silhouette included) more than twice.
+Rig limits found: the near arm cannot be raised above shoulder height (the near shoulder sits behind the head in the drawing, so a raised near arm crosses the face); raised-arm stances use the FAR arm with robe_front hidden. The legs are under the skirt (no kneeling or striding silhouette). A rod held in a fist lies square to that forearm.
+
+or_hasten          standing left, leaning in 13 | level forward, fist on the planet's stalk | at rest, holding the robe front | mid shot, cut at the shins
+or_second_hand     standing left, upright | hanging at her side | raised forward and up, watch hanging from the fist | wide, with a foe
+or_read_the_bones  bent 26 over a table from its left end | down and forward over the cloth, letting bones fall | hidden | mid shot, foe behind the table
+or_bind            (Fatebinder rig) upright, close | fist at the waist hauling the thread | forearm upright before the chest, fist holding the scroll | close crop, chest up
+or_foretelling     MIRRORED, standing right, head up | level forward, stylus held point down | forward and low, fist braced on the stand | waist up
+or_stall           standing left, leaning back 14 | fist at the waist on the cord | fist ahead of it on the same cord | wide, with a foe
+or_glimpse_ahead   starting back, head bowed 16 | down, fist braced on the stone's edge | at rest (mostly out of frame) | close bust, scale 2
+or_stutter         MIRRORED, standing right, leaning in 15 | down and forward, bell held low by its handle | hidden | wide, with a foe
+
+Used twice already: "near arm level forward to an object on a stone" (or_hasten, or_foretelling: one of them mirrored and closer). Do not use it again in this calling.
+
+Batch 2 (or_stall redrawn; then the next 8):
+or_stall           standing left, leaning back 16 | fist at the waist on the cord, slack to the floor | fist ahead on the same cord | wide, with a foe (unchanged stance; the cord now winds the arm)
+or_late_blow       MIRRORED, standing right, leaning in 14 | hanging at her side | swung forward and down, hammer on the foe's hood | wide, foe facing away
+or_stopped_sand    still life: no figure (her stylus stands in the dial) | - | - | mid shot, foe far behind the dial
+or_forewarn        standing left, upright | fist at the waist on a planted staff (the vane's rod) | forward at shoulder height, fist on the Bulwark's shoulder | wide, ally and foe
+or_bird_bone_ward  close crop, neck to knees | fist at the belt, tying | fist at the belt beside it | close crop on the hands
+or_entrails        bowed 30 over a basin on the floor, lower body hidden by it (kneeling) | down into the basin, fist lifting a loop | hidden | mid shot, low, dead foe on the floor
+or_ill_omen        standing left, upright | hanging at her side | forearm forward at chest height, fist holding the perch upright | wide, with a foe
+or_knot            close, leaning in 4, head bowed 14 | fist at her breast on the knot | out to the side at shoulder height, pulling the rope | close crop, chest up
+or_bind_fate       (Fatebinder rig) SEATED behind a desk, high-backed chair | fist resting on the desk | forward, fist pressing the casket lid | mid shot, desk crops her at the waist
+Near repeats to watch: or_forewarn and or_ill_omen share "standing left upright, far arm forward at chest/shoulder height" (with different near arms); with or_second_hand (near arm hanging, far arm raised) that is the standing-left-upright body three times.
+
+Redos (coordinator, round 2):
+or_stopped_sand    MIRRORED, KNEELING (skirt swung forward, cut at the floor) at the dial's right | hanging at her side | far fist forward-down on the stylus head | mid shot, foe behind the dial
+or_forewarn        leaning in 20 at the Bulwark's back | hanging | far fist on his shoulder | mid shot cut at the knees, Bulwark and foe (vane dropped)
+or_entrails        KNEELING (skirt swung forward, cut at the floor), bowed 22 | down, the gut looped over her fist | hidden | mid shot, low, dead foe on the floor
+
+Batch 3 (two redos, third attempt; then six new). Stances already used in this calling: standing left upright with a
+forward arm (second_hand, ill_omen, forewarn: no more), mirrored standing right (foretelling, late_blow, stutter: no more
+of that body), leaning back on a cord (stall), bent over a table (read_the_bones), close crops at the chest or belt
+(bind, knot, bird_bone_ward), close bust starting back (glimpse_ahead), seated at a desk (bind_fate).
+or_entrails       KNEELING (skirt forward, cut at the floor), bowed 24 | near arm reaching down over the basin's rim, fist under the gut | far arm hidden | mid shot, low; dead foe lying at right
+or_stopped_sand   MIRRORED, deep in the right foreground, BENT 40 at the hips, cut at the thighs | both fists stacked on the head of a long iron nail, both arms straight down | - | low close foreground; foe standing small in the mid-ground, its shadow coming at us
+or_guiding_word   CLOSE TWO-SHOT at the shoulders, she stands BEHIND an ally (the Elementalist, nearer, overlapping her body), head bent to his ear | near arm hidden behind him | far arm raised, fist at her mouth holding a horn | close crop, chest up
+or_red_letter     CLOSE CROP chest to waist, upright, both hands before her | far fist holding a page up at chest height | near fist writing on it with a reed pen | close, foe beyond the page
+or_woven_shield   STANDING LEFT, LEANING BACK 14, braced against a blow | near fist forward and low | far fist forward and high, a cat's cradle of thread strung between the two fists | wide, foe's cleaver caught in the web
+or_starlit_ward   MIRRORED, STANDING BEHIND A SEATED ALLY (the Bulwark sitting on a block) | near hand on his shoulder | far arm raised high overhead, lantern hanging from the fist | wide
+or_hollow_gaze    EXTREME CLOSE-UP of her head and shoulders in profile (head only, no arms), head lifted | - | - | the foe small at the far right, marked with her painted eye; two foes behind it shrink
+or_unmaking       STANDING LEFT, LEANING BACK 20, hauling | near arm hanging, fist on the slack wire | far forearm upright, the wire winding round it | wide, foe's breastplate unravelling into the wire
+New stances only: kneeling (now once), bent deep over a nail, two-shot behind an ally, hands on a page, cat's cradle, behind a seated ally with a lantern, head close-up, hauling with a forearm upright. Mirrored bodies here: stopped_sand (bent) and starlit_ward (behind an ally); neither is the standing-right-with-forward-arm body already used three times.
+As drawn (batch 3), where it departs from the plan above:
+or_stopped_sand   MIRRORED, standing right of the shadow, leaning in 36 | both fists on a long iron stake thrust down slantwise like a spear (far fist at its head, near fist lower) | - | wide, foe mid-ground, its shadow across the floor
+or_guiding_word   as planned, but cut at the waist; her far fist holds the horn by its middle at his ear's height
+or_woven_shield   STANDING LEFT, LEANING BACK 10 | far arm forward at chest height behind a shield (the shield hides the fist) | near arm hanging | wide
+or_starlit_ward   MIRRORED, standing behind the Bulwark (slumped forward on his planted door, not seated: the rig seated without the door did not read) | near fist on his back shoulder | far arm raised, lantern hanging from the fist at head height | wide
+or_unmaking       STANDING LEFT, LEANING BACK 18 | far forearm raised, wire wound round the wrist | near arm hanging | wide
+Rig limit found: at chest height the near fist reaches only about 160 px (scale 1.3) forward of her near shoulder, the far fist about 210 px; forward reaches go to the far arm.
+
+Batch 4 (four redos, then four new; 2026-12-11). Used up: standing-left-upright with a forward arm; mirrored
+standing right. Redos as drawn:
+or_stopped_sand   MIRRORED, LUNGING IN 34 from the right foreground, cut at the hips (close camera) | far arm thrust up and in, fist holding a long nail ice-pick fashion, point in the wall | near arm hanging | wide, foe and its wall shadow
+or_entrails       unchanged (KNEELING over the basin, near arm down into it, far arm hidden)
+or_guiding_word   CLOSE TWO-SHOT behind the Elementalist, leaning in 18 | far arm forward-up, the horn resting on the fist below its bell | near arm hidden | chest up
+or_starlit_ward   standing left BEHIND a kneeling Bulwark, leaning over him 24 | far arm raised high, lantern hanging plumb from the fist over his helm | near arm hanging | mid shot
+New (planned before drawing):
+or_blind_spot      KNEELING low, ducked (skirt technique) | far arm raised overhead, fist holding up an empty hooded cloak by its loop as a decoy | near arm hidden/low | wide, foe's cleaver cleaving the empty cloak above her
+or_reverse_the_glass  BEHIND AN OBJECT: the armillary sphere on its stand hides her from the chest down | both fists on the top of its outer ring, turning it back | - | mid shot, two foes at right held mid-swing
+or_skipped_tooth   BENT FORWARD 40 over a long iron bar, both fists on it, bearing down (a lever under a tooth of a great gear) | both on the bar | - | wide, the gear large behind her
+or_wind_the_spring SEATED on a stone block (robe draped over it, skirt technique) | both fists in her lap winding a steel strip onto a spindle | - | wide, the strip running across the floor to the Duelist at left, hooked to his belt
+Kneeling now twice (entrails, blind_spot): no more.
+As drawn (batch 4), where it departs from the plan:
+or_blind_spot      CROUCHED, hips on the frame's foot (low camera), leaning back 10, head bowed | far fist low before her holding a pole leaning up toward the foe, the cloak hung on its top | near arm hanging | wide, foe at right (the skirt-forward kneel read as a box without a prop to hide it)
+or_wind_the_spring MIRRORED, CROUCHED at the right, hips on the frame's foot, bent in 16 | far fist forward at chest height holding the coil by its arbor | near arm hanging | wide, Duelist at left (seated did not read: the swung skirt makes a long plank)
+or_skipped_tooth   as planned (bent 40 over the bar, both forearms straight down onto it)
+or_reverse_the_glass as planned (behind the sphere; far fist on the ring's upper left, near fist on its lower left)
+Crouched now twice (blind_spot, wind_the_spring): no more.
+
+Batch 5 (two redos, then six new; planned before drawing, 2026-12-11). Used up: crouch (blind_spot, wind_the_spring),
+kneel (entrails, blind_spot plan), seated, standing-left-upright with a forward arm, mirrored standing right with a
+forward arm, leaning back (stall, woven_shield, unmaking), far arm raised with a thing hanging from the fist
+(second_hand, starlit_ward). Mainspring leaves the crouch, so crouch is back to one (blind_spot).
+or_blind_spot        unchanged: CROUCHED, hips on the frame's foot, head bowed | near arm hanging | far fist low before her on the decoy's pole | wide, foe at right
+or_wind_the_spring   (Chronomancer) CLOSE OVER-THE-SHOULDER, MIRRORED, cut at the hip by the frame's right edge, leaning in 14 | near fist on the key's lower bow | far fist on its upper bow | two-figure: the barrel big between her and the Duelist standing ready at left
+or_fulfil_the_omen   (Augur) EXTREME CLOSE-UP of the head and feathered hood, MIRRORED, lower right, head lifted, no arms | - | - | the shrike diving across to a foe at left (2nd head close-up; hollow_gaze was not mirrored)
+or_unheeded_warning  NO FIGURE: her warning stake (bird skull, feathers, red cord) large in the left foreground | - | - | foe mid-ground right, its own cleaver bitten into its own flank
+or_trade_on_tomorrow (Augur) BEHIND A TABLE, cut at the hips by it, leaning in 12 | near fist | far fist: both together before the chest tipping the pouch mouth-down | mid shot, the hourglass large on the table
+or_tapestry          (Fatebinder) WIDE, standing left, turned a little away, upright | near arm drawn back past the hip, fist holding the red thread's end | far arm hanging | the tapestry large on the wall at centre-right
+or_red_ink           (Fatebinder) CLOSE, cut at the thighs, leaning in 24 | near arm hanging | far arm reaching forward and DOWN to a kneeling foe's chest, quill in the wound | two-figure, foe kneeling at right
+or_gathering_thread  (Fatebinder) CLOSE CROP at the shoulder, top-left, scale ~2.4 | far fist forward at mid-frame holding the thread, a growing coil of it round the forearm | near arm out of frame | the spindle large, hanging and spinning below the fist
+As drawn (batch 5), where it departs from the plan:
+or_wind_the_spring   MIRRORED at the right, leaning in 14, cut at the thighs (mid shot, not over-the-shoulder) | near fist on the bow's lower wing | far fist on its upper wing | two-figure, Duelist at left, rapier raised (ready)
+or_unheeded_warning  the Augur IS in it: small at the left, MIRRORED (turned away), head bowed, both arms hanging | - | - | foe mid-ground right (no stake: her cast bones on the floor are the warning)
+or_trade_on_tomorrow PURE STILL LIFE (no figure): the hourglass on a ledge (the hold-the-pouch stance repeated the hanging-from-fist silhouette)
+or_tapestry          standing left, leaning back 6, near arm down at her side, fist at the hip with the thread's end | far arm hanging | wide, tapestry on the wall
+or_red_ink           standing upright over a kneeling foe (not cut close), far upper arm down at her side, forearm level forward at waist height, quill upright in the fist | near arm hanging | mid shot
+or_gathering_thread  MIRRORED at the right, cut at the hips, head bowed 18 | far forearm raised forward, fist at chest height, the spindle hanging from it | near arm out of frame | close
+Note: red_ink (forearm level at the waist, object upright in the fist) and gathering_thread (forearm forward, thing hanging from the fist) are near the ill_omen / second_hand arm shapes; gathering_thread was mirrored to break the likeness with red_ink.
+
+Batch 6 (one redo, then seven new; planned before drawing, 2026-12-16). Used up: standing-left-upright and mirrored
+standing-right with a forward arm, leaning back, crouch, kneel, seated, head close-up, thing hanging from the fist;
+bent forward is at two (read_the_bones, skipped_tooth); behind an object at one (reverse_the_glass).
+or_gathering_thread  (Fatebinder) standing left of centre, upright, head bowed 20 to the spindle | far arm raised, fist at the head of a distaff of raw red wool tucked in her belt and rising past her shoulder, drawing fibre | near fist low before the hip, the drawn thread running through it down to the spindle twirling by her knee | mid shot cut at the shins
+or_cut_the_cord      standing left, leaning in 10, cut at the thighs | far arm raised HIGH and forward over the foe, fist closing spring shears on the red thread rising from its hood | near arm hanging | mid shot, foe at right sagging as the thread parts
+or_collapse          MIRRORED at the right edge, upright, head lifted, cut at the waist | near fist and far fist together at the breast, clenched (closing) | - | wide, foe centre-left folding in round a black point, its frost and void drawn in
+or_quiet_hour        BEHIND A STONE LEDGE (cut at the hips by it), upright, head bowed | far arm forward and down, a lit taper in the fist at the wick of the last of four candles on the ledge | near arm hidden behind the ledge | mid shot, the candles large
+or_unwritten         ARM IN FROM THE FRAME: her body out of frame at the left, only the far forearm and fist in, pushing the flat end of a stylus along the wax tablet on a stone in the near foreground | - | - | close foreground, foe beyond at right shedding its thorns
+or_dread_vision      MIRRORED, standing right, upright, head lifted | far arm swung up and out toward the foe, the fist holding her robe's edge so the robe opens like a wing, its inside a night of stars | near arm hidden | wide, foe at left recoiling
+or_stolen_hour       stooped low 24 behind a foe that faces away (creeping) | far arm reaching forward and LOW, fist on a gold watch drawn out of the foe's belt, its chain still running back to the belt | near arm hanging | wide
+or_forestalled       standing left, upright, braced | both fists on a door bar held DIAGONALLY across her (far fist high, near fist low at the waist) | - | wide, the foe's cleaver bitten into the bar and stopped dead
+As drawn (batch 6), where it departs from the plan:
+or_gathering_thread  the distaff's foot is in her rope belt (under her near forearm), not her armpit; her raised far fist grips the distaff just under the wool (the stick leaning out ahead of her face); near fist at the waist, the thread through it to the spindle | mid shot cut at the shins
+or_cut_the_cord      standing left, upright (not leaning), cut at the thighs | far arm raised high and forward, fist with the shears over the foe's head | near arm hanging | the foe kneels (its thread cut)
+or_collapse          as planned, cut at the thighs (not the waist)
+or_quiet_hour        as planned, but the far fist is forward at chest height (the taper held level to the wick), not forward and down
+or_unwritten         ARM IN FROM THE FRAME'S LEFT EDGE (only her near arm drawn, shoulder off the frame), fist on the stylus on the tablet; foe at right beyond the table's end
+or_dread_vision      as planned (far arm raised forward-up, the robe panel hanging from the fist and fanned out forward)
+or_stolen_hour       stooped 26 (leaning in, not low), far arm forward at the foe's waist height holding the watch by its case | near arm hanging | wide
+or_forestalled       as planned (both fists on the slanted bar; the arms run behind it)
+Note: cut_the_cord and dread_vision both raise the far arm high and forward (one not mirrored, one mirrored, different props: shears overhead vs a robe panel hanging from the fist); quiet_hour and stolen_hour both have the far fist forward near chest/waist height (one behind a ledge, one stooped).
+
+Batch 7 (three redos, then five new; planned before drawing, 2026-12-16). Used up: standing-left-upright and mirrored
+standing-right with a forward arm, leaning back, crouch, kneel, seated, head close-up, thing hanging from a raised fist,
+bent forward, behind an object, far arm raised, far fist forward at chest/waist.
+or_collapse          unchanged stance (MIRRORED at the right, upright, both fists together at the breast, cut at the thighs); the foe redrawn
+or_unwritten         WHOLE FIGURE, standing left, leaning in 4, head bowed 20 | near fist before the waist holding the tablet's leaf up by its left edge | far forearm across in front of it, fist on the stylus scraping | wide, foe at right (second use of red_letter's hold-a-page-and-write arms, now whole figure and wide)
+or_forestalled       standing left, upright, braced | near fist low before the waist | far fist forward at chest height, both on one steep beam, forearms over it (searched together, both elbows in limits) | mid shot cut at the thighs, foe close at right
+or_augury_of_birds   standing left far back (scale 0.94), head lifted 26 | near fist at the waist on a planted crook (lituus), forearm forward | far arm hidden | wide, three foes far right, crows wheeling across the sky
+or_rubric_capital    PURE STILL LIFE (second: trade_on_tomorrow) | - | - | the open book large on a stone
+or_written_ahead     standing left of centre, small (scale 0.7), upright, head bowed 12 | near arm HANGING at her side, fist holding a scroll's top roller | far arm hidden | wide, flagged floor, the scroll running out along it toward us
+or_eclipse           MIRRORED at the right, large, cut at the hips, head lifted 36 | near arm hanging | far arm hidden | wide, eclipse over three foes at left
+or_rewind            standing left, leaning in 12, head bowed 14 | near forearm level forward at chest height, fist on a key's bow | far arm hidden | two-figure, the Bulwark slumped at right with the key in his back
+Watch: augury and written_ahead are both small standing-left figures (one arm on a planted crook, one arm hanging); rewind's near forearm level forward at chest is the closest to the used-up "standing left with a forward arm" (it leans in 12 and it is a two-shot).
+
+Batch 8 (eight new; planned before drawing, 2026-12-16). Used up as batch 7. New stances chosen here: both arms behind
+the back, arm in from the frame (back to one use since unwritten became a whole figure), near forearm across the chest,
+near arm straight forward-down after a stroke, a fist at the breast with the far arm hidden, a two-shot face to face
+with an ally at his wrist, a two-shot standing over a seated ally, a second close crop on the hands.
+or_painted_eye       MIRRORED, standing right, upright, head lifted 10 | both arms behind her back (hidden), the brush's tip showing past her hip | - | wide; an easel at centre carrying the painted eye, staring left at a foe recoiling at left
+or_stopped_clock     (Chronomancer) ARM IN FROM THE FRAME'S LEFT EDGE, near forearm only, level | fist round a pendulum's rod above the bob, holding it up at the top of its swing | - | close foreground pendulum; foe beyond at right frozen mid-chop
+or_clock_face        (Chronomancer) standing left, upright, cut at the hips, head lifted 28 | near forearm folded up, fist at her breast holding the pried-off brass numeral | far arm hidden | mid shot, the great dial hanging high at centre-right, the foe below it
+or_run_back_the_sand (Chronomancer) standing left, leaning in 14 over a seated ally | far arm forward and steeply DOWN, fist holding the funnel by its handle, spout down over his wound | near arm hidden | mid shot, two-figure, the Duelist sitting slumped at right
+or_read_the_signs    (Augur) standing left of centre, upright, head tilted 18 (listening) | near forearm across her chest, fist at the far shoulder holding her mantle against the wind | far arm hidden | wide; the weathercock high on its pole, its arrow on the foe at right with its cleaver raised
+or_accelerate        (Chronomancer) standing left, leaning in 22 | near arm straight forward and DOWN after the stroke, whip handle in the fist | far arm hanging back | wide, the lash curling out to crack at the foe's raised wrist
+or_wring_the_bird    (Augur) CLOSE CROP neck to knees (second close crop on the hands, after bird_bone_ward) | near fist high before the chest, the black feather point down | far fist lower, the quill's point driven into the back of its wrist | close
+or_knucklebone_charm (Augur) standing left, upright, TWO-SHOT face to face with the Bulwark at right, his near forearm held out to her | both fists low forward at his wrist, winding the cord | - | mid shot cut at the thighs
+Watch: accelerate (near arm forward-down) and run_back_the_sand (far arm forward-down) both reach down and forward; one is a stroke at a foe from upright-leaning, the other a stoop over a seated ally.
+As drawn (batch 8), where it departs from the plan:
+or_stopped_clock     as planned: the arm comes in from the frame's top-left (shoulder off the frame), forearm 30 degrees down; the clock's dial and oak case are cut by the frame's top
+or_clock_face        standing LEFT, upright, head lifted 26 | near fist at the waist on her planted staff (the rig's own staff), forearm forward | far arm hidden | wide, the dial on the wall at right, no foe. Second use of the planted-staff stance (augury_of_birds is the first). Moved from the plan because the rig cannot fold the near fist onto the breast (it stops at the chest's front edge), and a mirrored figure at right would have repeated painted_eye's layout
+or_run_back_the_sand stooped 18 over the Bulwark lying on his back (not a seated ally: seated rigs read as planks) | NEAR forearm level forward at the waist, fist round the funnel's neck | far arm hidden | mid shot
+or_read_the_signs    near fist at the front of the breast clutching the mantle's gathered edge (the rig cannot carry the forearm across the chest: forearm_n >= -40 stops the fist at the chest's front edge)
+or_wring_the_bird    close crop from the bowed face to the thighs; near fist above, the feather leaning 20 degrees away from her face; far fist below with the quill's point in the back of the hand
+or_knucklebone_charm as planned, with the Duelist (mirrored, near forearm held out level) instead of the Bulwark
+Watch: accelerate (near arm straight forward-down) and run_back_the_sand (near forearm level at the waist) both work with the near arm low and forward; clock_face's near fist on a staff at the waist is close to run_back_the_sand's arm shape but she stands upright, and to augury_of_birds (its only other use).
+
+Batch 9 (two redos, then six new; planned before drawing, 2026-12-16). Used up as batch 8, plus: arm in from the frame at
+two (stopped_clock, wring_the_bird below), close crop on hands at two (bird_bone_ward, wring_the_bird), two-shot face to
+face with an ally at two (knucklebone_charm, needle_and_thread below).
+or_run_back_the_sand  (Chronomancer) standing left, upright, head lifted 16 | NEAR forearm raised to shoulder height, fist round the funnel's strap handle, the funnel above her fist | far arm hidden | mid shot, two-figure: the Bulwark kneeling at right facing her, cut at the knees, the sand column between them
+or_wring_the_bird     (Augur) ARMS ONLY in from the frame's left edge (body off the frame), close crop on the hands | upper fist holding the quill dagger-fashion | lower fist pricked, back up | pale limewash ground
+or_reading_the_knots  (Augur) standing left, upright, head lifted 24 (reading aloud) | both fists together low before the waist, clasped | - | wide, foe at right bound in the Hexweaver's knotted cord, the knots she has read lit and biting
+or_red_knot           (Fatebinder) standing centre-left, upright, head turned down 20 | near fist pulled down at the hip, the thread's end in it | far arm hidden | mid shot cut at the thighs, the knotted thread running taut from her teeth to her fist, the rest heaped in a tangle on the floor
+or_needle_and_thread  (Fatebinder) MIRRORED at the right, upright | near fist raised up and back above the shoulder, drawing the red thread up out of the stitch | far arm hidden | two-figure mid shot: the Duelist at left facing her, his near forearm held out, a line of red stitches along his sleeve
+or_woven_mantle       (Oracle) standing left, small, upright, head lifted 30 | both arms hanging | - | WIDE: the company (Bulwark, Duelist, Elementalist) at centre-right, the great red-scripted mantle settling down over all four
+or_scarlet_line       (Fatebinder) CROUCHED at the left foreground, hips on the frame's foot (second crouch, after blind_spot) | near arm down to the floor, the long pen's nib on it at the end of the line | far arm hidden | wide, the red line running across the floor to the foe standing on it, drag furrows behind its feet
+or_spill_the_ink      (Fatebinder) standing left of centre, upright, head bowed 14 | near fist low before the waist, the ink horn tipped mouth-down in it | far arm hidden | wide, the ink pouring and flooding across the floor in runnels to an ally's feet at right
+Watch: run_back_the_sand is a third two-figure shot with an ally, but kneeling, not face to face at the wrist; needle_and_thread mirrors knucklebone_charm's layout (ally left, her right) with her arm raised, not low.
+As drawn (batch 9), where it departs from the plan:
+or_wring_the_bird     arms only, both from the left edge; the two arms are two solves of the rig's NEAR arm (the rig has no far upper arm); the upper one's rig turned 50 degrees
+or_red_knot           near arm forward and down, fist at the waist (not at the hip); the thread runs from her teeth to the fist and off across the floor
+or_needle_and_thread  MIRRORED at the right, near forearm forward at chest height (a raised near fist crossed her face); the Duelist's near forearm held upright, the stitches along his upper sleeve
+or_woven_mantle       as planned; the Oracle's near arm hanging
+or_scarlet_line       as planned (crouched, hips under the frame's foot, bowed 18, near fist low with the pen)
+or_spill_the_ink      as planned (near fist low before the waist, the horn held by its tip)
+Watch: red_knot and spill_the_ink are both standing left with the near fist forward at the waist and a red line running from it toward the right (a near repeat); reading_the_knots also has both fists at the waist.
+
+Batch 10 (one redo, then five new; planned before drawing, 2026-12-16). Used up as batch 9, plus: near fist forward at the
+waist (red_knot, spill_the_ink), arms hanging (woven_mantle, unheeded_warning). Free slots used here: two-shot over a
+seated ally, near fist at the breast (2nd, after read_the_signs), both arms behind the back (2nd, after painted_eye), both
+fists together low (2nd, after reading_the_knots), near fist at the hip on a thing hung from the belt (2nd, after
+tapestry), near forearm raised to shoulder height with a thing above the fist (2nd, after run_back_the_sand).
+or_needle_and_thread (Fatebinder) standing at the LEFT behind a board table, bent in over it (lean searched, 32), head bowed 22 | near fist low over his forearm, the needle point down in it, the thread rising from the last stitch in a soft arc round the fist to the eye | far arm hidden | two-shot mid shot: the Duelist SEATED behind the table at the right (mirrored), his near forearm laid flat along the boards toward her, the stitches down his sleeve
+or_the_last_hour     (Chronomancer) standing left of centre, small (0.74), leaning back 8, head lifted 34 | near fist before her breast holding the chain of her chest clock (the rig cannot fold the fist onto the clock itself) | far arm hidden | wide: the great clock-window at right with the setting sun behind it, she stands in its light pool, her shadow thrown toward us
+or_the_turned_glass  (Chronomancer) standing at the RIGHT, NOT mirrored (her back to the door), head up | both arms behind her back (near arm drawn under the body) | - | wide: the great hourglass in the doorway, the foe frozen beside it on the threshold
+or_cassandra         (Augur) standing at the LEFT, leaning in 8, head bowed 8 | near fist and far fist together low before the waist, each on a prong of the forked rod (far forearm only; its upper arm hangs hidden) | - | three-figure shot cut at the shins: foe recoiling in the middle, the Bulwark mirrored at the right edge behind his door
+or_the_bone_pouch    (Augur) standing at the CENTRE between the Bulwark (left) and the Duelist (right, mirrored), upright, head lifted 10 | near arm down, fist at the hip holding the lip of the sack hung from her belt | far arm hidden | wide, the three abreast inside a ring of wheeling bones
+or_the_rubric        (Fatebinder) MIRRORED at the right, upright, head bowed 12 | near forearm raised forward at shoulder height, the open book standing on the fist | far arm hidden | wide two-shot: the Bulwark at the left behind his door, the ribbons of red script crossing between
+Watch: needle_and_thread is the third bent-forward figure (read_the_bones, skipped_tooth), by the director's request; the
+Bulwark is at the left with his door in rubric and mirrored at the right with his door in cassandra (different layouts,
+same prop); last_hour and turned_glass both stand a lone Chronomancer against a stone wall (one wide in the light, one
+beside a doorway).

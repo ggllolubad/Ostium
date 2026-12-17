@@ -1,0 +1,64 @@
+Vessel (vs) stance plan, batch 1 (cards 1-8 of todo.json "vessel"). Written before drawing; corrected after drawing
+where a card had to change (marked "drawn as").
+Stances already used in the calling by the passed Vessel exhaust cards (ey), counted against the limit of 2:
+  near arm hanging + far arm out low/forward with a prop: banked fire, cover the fire, ember bowl (already 3: not used here)
+  far arm raised high + near palm up by the shoulder: censer
+  waist crop behind a table, near arm forward: feretory
+  far arm out low + near hand at the breast: hearth cakes
+  both arms bent across the body holding a long thing: kindling, last log (2: not used here)
+So in this batch no card hangs the near arm with the far arm out, and none holds one long thing in both hands.
+
+1 ve_draw_breath   Draw Breath   Close two-shot, chest-up crop. Vessel at left, head tipped back (the in-breath).
+                                 Near arm bent up, open palm raised at chin height, turned to the ally.
+                                 Far arm out of frame below. Ally (Alchemist, burning sleeve) chest-up at right.
+2 ve_weigh         Weigh         Close crop, chest-up, Vessel centre-left.
+                                 Far arm raised high, fist above brow height holding the balance's ring.
+                                 Near hand open under the near pan, steadying it from below.
+3 ve_open_hand     Open Hand     Wide, full figure leaning into the blow, foe at right.
+                                 Near arm dead straight out at shoulder height, open palm on the foe's breast.
+                                 Far arm hidden behind the body.
+4 ve_bear_it       Reliquary     Medium-wide, full figure behind the standing, bowed Oracle.
+                   (drawn as)    Near arm raised forward, fist at head height round the reliquary's stem (it towers over him).
+                                 Far arm forward and down across him, hand on his shoulder. (Planned: both arms overhead;
+                                 the reliquary then ran out of the top of the frame.)
+5 ve_take_into_me  Communion     Medium two-shot (Vessel cropped at the shins), bent over the kneeling Duelist.
+                                 Near arm out at shoulder height, fist on the chalice's stem at the Duelist's lips.
+                                 Far arm forward and low, palm on the Duelist's upper arm.
+6 ve_give_back     Ewer          Wide, full figure, kneeling foe far right.
+                                 Near arm out at shoulder height, fist on the ewer's handle, ewer tipped.
+                                 Far arm forward and low, palm under the ewer's belly.
+7 ve_six_breaths   Six Breaths   Extreme close crop: head and both hands.
+                                 Both forearms up, both fists at chin height on the ends of the pipes' lower band.
+8 ve_lift          Lift          Medium-wide two-shot. Vessel leaning in behind the kneeling, slumped Bulwark.
+                   (drawn as)    Near arm forward and down, forearm going in under his arm.
+                                 Far arm forward over his back, palm on the top of his back.
+
+Repeats: cards 5 and 6 share an arm silhouette (near arm out at shoulder height on a held vessel, far palm forward and
+low). That is 2, the limit; they differ in camera (medium two-shot at the shins vs wide full figure). If the director
+counts that as too close, card 6 is the one to change (e.g. a waist-up crop pouring downward).
+
+Batch 2 (vs, cards 8-15 of todo.json "vessel"), written before drawing; "drawn as" added where a card changed.
+8  ve_lift (redo)  Lift            Medium two-shot (kit zoom on the grip), both at the same scale, bodies apart.
+                                   Whole figure leaning back from the hips. Near arm straight forward and DOWN (about 30
+                                   degrees), fist round the kneeling Bulwark's wrist. Far arm hidden.
+9  ve_stand_near   Chimney Corner  Wide, three figures: an ally crouched behind her (screen left), a foe right.
+                                   Near arm reaching back and down, palm on the crouched ally's head/shoulder.
+                                   Far forearm raised across in front of her chest as a guard; a foe's spat fire bends
+                                   into it.
+10 ve_banked_coals Banked Coals    Close crop, chest up, still life on her: both hands cupped together low in front of
+                                   the waist holding a heap of ash with live coals under it; the glow lights her chin.
+11 ve_hearthstone  Fireside        Medium two-shot, ally kneeling (mirrored) at right.
+                                   Near elbow at her side, forearm held out level at waist height like a warm stone;
+                                   far arm hidden. The ally holds both bare hands to the forearm.
+12 ve_warm_hands   Brazier         Close two-shot, heads and shoulders. Both arms forward at face height, both hands
+                                   open cupping the ally's face (far hand behind his head, near hand on his cheek).
+13 ve_shoulder_it  Burden          Medium-wide, the Bulwark with his door raised to a foe. She leans forward into his
+                                   back: near forearm braced flat across his back, far arm reaching up over his
+                                   shoulder to the door's top edge.
+14 ve_come_to_me   Clarion         Wide, full figure on a step: the orans, both arms raised out, palms out; foes turn.
+15 ve_spit         Holy Water      Extreme close crop on the flick: head and near shoulder at the left edge, near
+                                   forearm raised from the elbow, wrist snapped forward, two fingers out; foe close right.
+Counts: "near forearm raised, hand at chin height" = draw breath + holy water (2, the limit). Lift's "near arm forward
+and down to a held thing" is new (open hand is level at the shoulder). Every other stance here is used once.
+Hearth cards vs the exhaust set: no shovel, no curfew/cover, no bowl tipped, no cakes laid, no bundle or log; Banked
+Coals is held in her own cupped hands (not a hearth heap), Fireside has no fire at all (her forearm is the stone).

@@ -1,0 +1,16 @@
+const RD = '/home/claude/cardart_cm/party/cards/rd/';
+const hy = require(RD + 'hy'), K = require(RD + 'r2kit'), EL = require(RD + 'parts_el'), P = require(RD + 'r2parts'), { f } = K;
+module.exports = () => { const C = hy.card('el_turn_the_ring', { land: [600, 200] }); P.inkDefs(C);
+  C.raw('<rect x="0" y="0" width="560" height="200" fill="#7a6a58"/>');
+  ['fire','frost','lightning','water','toxin','void','ward'].forEach((c, i) => EL.runeCut(C, c, [50 + i * 75, 100], 90));
+  C.raw('<rect x="560" y="0" width="560" height="200" fill="#e0d4b8"/>');
+  ['fire','frost','lightning','water','toxin','void'].forEach((c, i) => EL.runePaint(C, c, [610 + i * 88, 100], 100));
+  EL.inkStroke(C, [[60, 300], [200, 270], [360, 320]], 34, 'fire');
+  EL.inkStroke(C, [[80, 400], [220, 380], [360, 420]], 30, 'water');
+  EL.inkBlot(C, [450, 300], 18, 'toxin');
+  EL.waxSeal(C, [560, 420], 70, { rune: 'frost', sq: 0.55 });
+  EL.waxSeal(C, [740, 420], 60, { col: '#1e1a20', dark: '#06040a', lit: '#6a6470', rune: 'toxin' });
+  EL.scallop(C, [920, 560], 170, -80);
+  for (const q of [[420, 540], [470, 560], [520, 545]]) EL.ember(C, q, 18);
+  EL.liquid(C, [[60, 520], [200, 480], [340, 540]], 40, 24);
+  return C.svg(); };

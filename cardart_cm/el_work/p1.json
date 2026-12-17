@@ -1,0 +1,8 @@
+[{"n":"default+book","pose":{},"hide":["sign"]},
+{"n":"crouch palm out","pose":{"torso":24,"head":-6,"thigh_n":-95,"shin_n":150,"thigh_f":-70,"shin_f":140,"upperarm_n":-60,"forearm_n":10,"hand_n":0,"upperarm_f":-30,"forearm_f":60}},
+{"n":"sight: far up","pose":{"torso":-4,"head":-14,"upperarm_f":-110,"forearm_f":-10,"upperarm_n":20,"forearm_n":-100,"hand_n":0}},
+{"n":"push","pose":{"torso":36,"head":-20,"thigh_n":40,"shin_n":10,"thigh_f":-40,"shin_f":40,"upperarm_n":-80,"forearm_n":0,"hand_n":-40,"upperarm_f":-80,"forearm_f":0}},
+{"n":"tablet","pose":{"torso":6,"head":14,"upperarm_n":10,"forearm_n":-90,"hand_n":0,"upperarm_f":-30,"forearm_f":-60}},
+{"n":"mirror high","pose":{"torso":-6,"head":-10,"upperarm_f":-160,"forearm_f":-20,"upperarm_n":30,"forearm_n":-60}},
+{"n":"globe","pose":{"torso":14,"head":30,"upperarm_f":-60,"forearm_f":-40,"upperarm_n":-30,"forearm_n":-70}},
+{"n":"kneel","pose":{"torso":10,"thigh_n":-80,"shin_n":80,"thigh_f":40,"shin_f":100,"upperarm_n":-40,"forearm_n":-20}}]

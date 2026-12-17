@@ -1,0 +1,1 @@
+/home/claude/ostium/art/party/map_rigs.js

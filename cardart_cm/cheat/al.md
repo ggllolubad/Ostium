@@ -1,0 +1,41 @@
+# Alchemist (batch "al") cheat sheet
+- Rig: `alchemist`. Coat/apron is rigid: kneeling or crouching needs hide:['apron'] and is set from joints (rig
+  shapes() gives thigh/foot polygons to the wrong bone: bbox('thigh_*') is Infinity, bbox('foot_f') lands at the thigh).
+- Mirroring: hy.hero/heroProbe take mirror:true; parts_al heroM also works.
+- A re-drawn fist (R.over / K.lit) keeps a pale rim arc: check it does not read as a loop above the fist.
+- Arm solver: parts_al `reach` (cached in out/al/reach_cache.json; the cache is keyed on inputs only, clear stale
+  entries after changing a pose). Wide ranges take ~90 s.
+- Fire: use parts_al `fireO` (stock fire has red tips).
+- Stances: CM/sheets/stance_al.txt has silhouette codes. FWD, FWD2, LOW, DRINK, HIGH, BENCH, FOLL are over the limit:
+  use none of them.
+- Prop helpers worth knowing (see cheat/API_parts_al.md): pitchSheet, tarSplat, antler, toadstool, rat, fly, buckler,
+  retort, tripod, spiritLamp, bellows, sack, wrapLinen, fanSheet, leech, jarGlass, wormwoodBunch, billows.
+- Passed references to match: CM/out/al/_full/al_hurled_pitch.png, al_field_dressing.png, al_hartshorn.png,
+  al_boiling_flood.png.
+- KNEEL, STILL, MIRR are now at the limit (2 each). SIT, THINK, BEHIND used once.
+- Library cut-outs with flat half-and-half shading (al_alembic, al_restock basket) or repeated dots break rule 4:
+  draw the object yourself with form shading instead of overlaying the cut-out.
+- hy.foe returns its polygon, not the smoothed curve it draws: use parts_al frontAt/edgePts to sit things on the
+  visible edge.
+- More passed references: al_wormwood.png, al_restock.png, al_liquid_courage.png, al_round_of_tonic.png.
+- Use parts_al lathe (round forms shaded ring by ring), seam, tube for drawn vessels; leeches are olive-black, not red.
+- Thrown slop/liquid must not form a creature-like shape (an eel with a face): break it into ropes and drops.
+- The bulwark rig has no bare forearm; skin is drawn over its forearm hull.
+- More passed references: al_alembic.png, al_athanor.png, al_stink_pot.png.
+- Alchemist reach: the near arm cannot reach behind its own hip; a near fist at head height lands across the face.
+  The `still` bone covers only the tank (coil/outlet must be measured off a render).
+- Used up (2 each): SWINGUP, HANG, BELT, NOSE, ASPERGE. FOLD and DOSE used once.
+- C.glow in saturated course colours is invisible on dark grounds. Dashed lines read as glyphs: don't.
+- Foes greyed by a wet film read as ghosts (FAULTS 5): keep foes solid.
+- More passed references: al_prima_materia.png, al_magnum_opus.png, al_buboes_burst.png.
+- Used up: FLICK, PUMP, TEND, THINK (2 each). FOLD, DIP, RUB used once.
+- Alchemist fist cannot go below about hip level or far forward at chest height; the near arm won't hang straight once
+  the far arm is raised. Duelist hand can't get below about y 490 (pelvis ~570).
+- parts_al lathe can't draw waisted vessels (build from several lathes). billows on long paths read as grapes; liquid
+  on long paths reads as a hose.
+- More passed references: al_ironbark_rub.png, al_hippocras.png, al_red_work.png, al_black_work.png.
+- At limit (2): SIT, DIP, FOLD, RECOIL. New at 1: HAUL, PIPE, STAFF, WINDUP.
+- On the fire palette foes nearly match the ground: paint a warm glow behind them. 'recoil' foes at h~560 lose
+  their eyes off the hood: use 'stand'.
+- Helpers: glassStream, clearBead, splashUp, fireDrop, rainDrop, bubo, brimstone, blueFire, wispFire.
+- More passed references: al_spagyric_rain.png, al_rat_swarm.png, al_white_work.png.

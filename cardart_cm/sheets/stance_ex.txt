@@ -1,0 +1,32 @@
+Exhaust set, batch ex, second helper: stance plan for 8 cards. One line per card: body | near arm | far arm | camera.
+Checked against the callings' existing cards (out/al/_full, out/or/_full, and the ex cards al_potash).
+Rigs probed: oracle (base), oracle_chronomancer (path rig exists: chest clock on the torso, staff on the near hand,
+small hourglass); alchemist. The Oracle rigs have no legs out of the skirt: kneeling is parts_ex.kneel (skirt pooled).
+
+Alchemist (existing: many "standing, near arm level forward"; kneeling x2 (field_dressing, miasma_jar); potash = stepping,
+far arm flung forward, near fist low with the pot)
+al_calx              MIRRORED, standing bent 16 toward a kneeling Duelist who holds out his cut forearm | near arm at rest at his hip | far arm forward and down, tipping the crucible over the cut | mid shot, two heroes
+al_slow_match        standing upright, coil on the floor at his feet | near fist at the waist on the cord | far arm raised high and forward holding the lit end aloft | wide, three foes
+al_feed_the_furnace  bent forward 30 at the waist, knees flexed | near arm down and forward, fist at the furnace door | far arm hidden behind him | mid shot, furnace large
+
+Oracle base (existing: or_hasten / or_foretelling near arm level to an object on a stone (twice: banned); read_the_bones
+bent over a table, near arm down; second_hand far arm raised; stall / stutter arms forward to a cord / a bell)
+or_ash_reading       kneeling (robe pooled), leaning forward 24 | near arm down to the floor, the fist drawing in the ash | far arm hidden | mid-wide, low camera
+or_spent_candles     kneeling upright, head bowed | near fist at her chest holding the hourglass (the rig's rest arm) | far arm hidden under the robe front | wide, two heroes behind
+
+Chronomancer (path rig; new to the set)
+or_burnt_wick        upright, close crop (chest up) | near fist low before her holding the candle dish's handle | far arm raised forward over it, fist just lifted off the wick | close
+or_borrowed_time     standing upright, head down to her hands | near fist at chest height on the hourglass's post (glass tipped past level) | far arm forward and low, fist catching the sand | mid shot, cut at the waist
+or_small_hours       MIRRORED (facing left), upright | near fist pressed to the chest clock (holding the hour hand) | far arm hidden | waist up, two foes in file behind
+
+(Updated after drawing: al_calx, al_slow_match, or_borrowed_time changed from the first plan; the lines above are as drawn.)
+
+Third ex helper (director's redo batch + 2 new). body | near arm | far arm | camera.
+al_calx              MIRRORED, bent 26 over the kneeling Duelist | hanging at the hip | forward at chest height, fist on smith's tongs | mid shot, two heroes (unchanged body)
+al_slow_match        upright | fist at the waist on the cord | raised forward above the head, lit end aloft | wide, three foes (unchanged)
+al_feed_the_furnace  bent 40, knees bent | forward and down, fist at the furnace door holding the leaf | hidden | mid-wide
+or_ash_reading       KNEELING (robe pooled), bowed 40 | down to the floor, stylus in the ash | hidden | close, low (with or_entrails: 2 kneel + near arm down)
+or_borrowed_time     (Midnight Oil) SEATED behind a desk, hunched | upper arm hanging, forearm along the desk, writing | elbow on the desk, fist under her chin | mid shot cut at the desk (with or_bind_fate: 2 seated at a desk)
+or_small_hours       MIRRORED, upright | fist at the chest clock | hidden | waist up, two foes in file (unchanged)
+or_stroke_of_twelve  leaning in 18 | flung back at chest height | raised high forward, fist on the hourglass post, blow coming down | wide, with a foe (nearest repeat: or_second_hand / or_burnt_wick raise the far arm forward)
+bw_hot_rivet         lunging, torso 8 | uppercut: elbow low, forearm upright, fist at the foe's chin | hidden (no door) | mid shot cut below the knees (nearest: bw_grit_your_teeth, arm raised to catch a cleaver)

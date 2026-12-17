@@ -1,0 +1,4 @@
+[{"n":"squat A","pose":{"torso":30,"head":-10,"thigh_n":-110,"shin_n":140,"thigh_f":-95,"shin_f":130,"upperarm_n":-50,"forearm_n":60,"hand_n":40,"upperarm_f":-20,"forearm_f":40},"at":[480,430]},
+{"n":"kneel B","pose":{"torso":22,"head":-6,"thigh_n":-90,"shin_n":95,"thigh_f":10,"shin_f":90,"upperarm_n":-60,"forearm_n":70,"hand_n":50,"upperarm_f":-10,"forearm_f":30},"at":[480,430]},
+{"n":"squat C","pose":{"torso":40,"head":-20,"thigh_n":-120,"shin_n":150,"thigh_f":-110,"shin_f":150,"upperarm_n":-40,"forearm_n":80,"hand_n":60,"upperarm_f":-30,"forearm_f":60},"at":[480,450]},
+{"n":"kneel D","pose":{"torso":15,"head":0,"thigh_n":-80,"shin_n":80,"thigh_f":30,"shin_f":100,"upperarm_n":-70,"forearm_n":90,"hand_n":60,"upperarm_f":-40,"forearm_f":60},"at":[480,430]}]

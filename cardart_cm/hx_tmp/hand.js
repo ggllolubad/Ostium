@@ -1,0 +1,10 @@
+const RD='/home/claude/cardart_cm/party/cards/rd/';
+const K = require(RD+'r2kit'), X = require(RD+'parts_hx'), { hy, f } = K, { rigFig } = require(RD+'rig');
+module.exports = () => { const C = hy.card('silver_lie', { land: [700, 300] });
+  const rots = [-90, -45, 0, 45, 90];
+  rots.forEach((r, i) => { const o = { at: [0, 0], scale: 4 }; const R0 = X.probe({ hand_n: r }, o), w = R0.J('hand_n');
+    const at = [110 + i * 220 - w[0], 300 - w[1]];
+    K.lit(C, () => rigFig(C, X.CLS, { hand_n: r }, { at, scale: 4, only: ['hand_n'], filter: 'url(#fig)', hide: ['poppet'] }));
+    const R = X.probe({ hand_n: r }, { at, scale: 4 }); const p = R.J('hand_n'); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5" fill="#0f0"/><text x="${f(p[0]-30)}" y="520" font-size="30" fill="#0f0">${r}</text>`);
+  });
+  return C.svg(); };

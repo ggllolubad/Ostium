@@ -1,0 +1,118 @@
+{
+ "pin_the_poppet": {
+  "at": [
+   533,
+   170
+  ],
+  "scale": 1.2
+ },
+ "rot_from_within": {
+  "at": [
+   700,
+   230
+  ],
+  "scale": 1.5
+ },
+ "or_void_lance": {
+  "at": [
+   480,
+   190
+  ],
+  "scale": 1.15
+ },
+ "or_quicken": {
+  "at": [
+   380,
+   600
+  ],
+  "scale": 0.9
+ },
+ "al_powder_charge": {
+  "at": [
+   640,
+   640
+  ]
+ },
+ "du_blade_wheel": {
+  "at": [
+   600,
+   640
+  ]
+ },
+ "knock_at_the_door": {
+  "at": [
+   760,
+   598
+  ]
+ },
+ "el_ink_dart": {
+  "at": [
+   420,
+   170
+  ],
+  "scale": 1.3
+ },
+ "el_spend_the_breath": {
+  "at": [
+   400,
+   190
+  ],
+  "scale": 1.2
+ },
+ "el_split_nib": {
+  "at": [
+   640,
+   170
+  ],
+  "scale": 1.3
+ },
+ "el_weight_of_the_vessel": {
+  "at": [
+   420,
+   170
+  ],
+  "scale": 1.3
+ },
+ "du_feather_cut": {
+  "at": [
+   640,
+   150
+  ],
+  "scale": 1.35
+ },
+ "du_sweep": {
+  "at": [
+   560,
+   150
+  ],
+  "scale": 1.45
+ },
+ "du_hundred_touches": {
+  "at": [
+   520,
+   150
+  ],
+  "scale": 1.4
+ },
+ "or_foretold_ruin": {
+  "at": [
+   440,
+   250
+  ],
+  "scale": 1.0
+ },
+ "or_void_glimpse": {
+  "at": [
+   560,
+   240
+  ],
+  "scale": 1.05
+ },
+ "or_time_shear": {
+  "at": [
+   640,
+   260
+  ],
+  "scale": 1.0
+ }
+}

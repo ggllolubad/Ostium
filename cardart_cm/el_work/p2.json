@@ -1,0 +1,4 @@
+[{"n":"n -40/60 h0","pose":{"torso":6,"upperarm_n":-40,"forearm_n":60,"hand_n":0},"at":[100,700],"sc":2.4},
+{"n":"n -60/80 h40","pose":{"torso":6,"upperarm_n":-60,"forearm_n":80,"hand_n":40},"at":[100,700],"sc":2.4},
+{"n":"n -30/20 h-40","pose":{"torso":6,"upperarm_n":-30,"forearm_n":20,"hand_n":-40},"at":[100,700],"sc":2.4},
+{"n":"n -70/40 h80","pose":{"torso":6,"upperarm_n":-70,"forearm_n":40,"hand_n":80},"at":[100,700],"sc":2.4}]

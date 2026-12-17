@@ -1,0 +1,35 @@
+# Oracle (batch "or") cheat sheet
+- Rigs: oracle (and oracle_chronomancer: chest clock, staff, small hourglass; oracle_fatebinder). The Oracle rigs
+  show no legs: kneeling uses the skirt technique in parts_or (skirt bone swung forward, cut at the floor).
+- Cut-out holes: patched copies in CM/trace/or_fix/. Run t_or_entrails.py AFTER t_or_fix.py, never t_or_fix.py alone.
+- O.foeShadow makes hy.foe log a false "head outside the window" warning: ignore it. hy.foeAt with feet but no fit
+  matches only x: check y yourself. Single-pass lit filter: O.drawLit (nesting K.lit after a rig clips prop halos).
+- surf `wind` measures half-width from the whole bone (too wide on bell sleeves): use parts_or windCol.
+- or_borrowed_time is the existing card Midnight Oil (exhaust batch owns it): never draw it here.
+- Stances: CM/sheets/stance_or.txt. Standing-left-upright with a forward arm is used up.
+- Passed references: CM/out/or/_full/or_forewarn.png, or_red_letter.png, or_hollow_gaze.png, or_unmaking.png.
+- Crouched and kneeling are each used twice (limit reached). Seated reads as a plank; avoid. Grip: the rig's fist
+  always grips square to the forearm (no pushing along a rod). Redraw arms with R.over(..., halo=true).
+- New helpers: wall, wallShadow (cast a foe's shadow on a wall), coil, gutHeap.
+- More passed references: or_stopped_sand.png, or_starlit_ward.png, or_skipped_tooth.png.
+- hy.foe's cleaver edge faces away from a downward stroke in chop/hack: draw the foe with weapon:'none' and your own
+  cleaver, edge leading. A rig drawn after a foe washes out overlapping foe eyes: draw the foe on top with a hole.
+- "Thing hanging from the fist" is used up (second_hand, starlit_ward). Head close-up used twice (limit).
+- More passed references: or_tapestry.png, or_unheeded_warning.png, or_trade_on_tomorrow.png.
+- Far arm raised (any form) is over its limit: second_hand, starlit_ward, cut_the_cord, dread_vision, gathering_thread.
+  Far fist forward at chest/waist: quiet_hour, stolen_hour (limit).
+- The plain oracle rig's robe_front stretches into a board when the far hand moves: hide it.
+- O.reach: score goes INSIDE the options object { ua, fa, score }.
+- hy.foeAt(..., {fit:true}) can pick a foe over 560 px tall: check the height.
+- More passed references: or_quiet_hour.png, or_stolen_hour.png, or_cut_the_cord.png.
+- Stances also used: arms hanging mirrored (eclipse), near arm hanging wide (written_ahead), pure still life (2: trade_on_tomorrow, rubric_capital: limit).
+- Helpers: foeMap (warp a foe from its own frame), crow, tube, steel cleavers via parts_hx steelCleaver.
+- More passed references: or_collapse.png, or_forestalled.png, or_augury_of_birds.png, or_rewind.png.
+- Used up: crook/staff stance (augury_of_birds, clock_face). Lying allies read as a grey heap at 117 px.
+- O.hero(...).put() on an unmirrored rig draws a rotated figure upright (hy.hero clamps rot) while the probe's joints
+  are rotated: draw rotated figures through R.over(all bones, true).
+- More passed references: or_painted_eye.png, or_accelerate.png, or_read_the_signs.png.
+- upperarm_f has no polygon in oracle/augur/fatebinder (a visible far arm floats from the elbow). Oracle/Elementalist
+  foot bboxes sit ~300 px below the hem at scale 1: place by foot/shin only. S.knot reads as a bead: use cordKnot.
+- Used: crouch x2 (limit), face-to-face two-shot x2 (limit).
+- More passed references: or_red_knot.png, or_scarlet_line.png, or_spill_the_ink.png.

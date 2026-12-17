@@ -1,0 +1,818 @@
+{
+"bw_cinder_wall": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Cinder Wall"
+},
+"bw_last_ditch": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Last Ditch"
+},
+"bw_stand_fast": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Stand Fast"
+},
+"bw_break_the_bench": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Break the Bench"
+},
+"bw_hot_rivet": {
+"cls": "bulwark",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Hot Rivet"
+},
+"bw_slag_plate": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Slag Plate"
+},
+"bw_knock_off_the_scale": {
+"cls": "bulwark",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Knock Off the Scale"
+},
+"du_burnt_bridges": {
+"cls": "duelist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Burnt Bridges"
+},
+"du_no_quarter": {
+"cls": "duelist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "No Quarter"
+},
+"du_second_wind": {
+"cls": "duelist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Second Wind"
+},
+"du_hot_iron": {
+"cls": "duelist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Hot Iron"
+},
+"ve_ember_bowl": {
+"cls": "vessel",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Ember Bowl"
+},
+"ve_feretory": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Feretory"
+},
+"ve_censer": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Censer"
+},
+"ve_kindling": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Kindling"
+},
+"ve_banked_fire": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Banked Fire"
+},
+"ve_cover_the_fire": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Cover the Fire"
+},
+"ve_hearth_cakes": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Hearth Cakes"
+},
+"ve_last_log": {
+"cls": "vessel",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Last Log"
+},
+"al_potash": {
+"cls": "alchemist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Potash"
+},
+"al_calx": {
+"cls": "alchemist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Calx"
+},
+"al_slow_match": {
+"cls": "alchemist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Slow Match"
+},
+"al_feed_the_furnace": {
+"cls": "alchemist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Feed the Furnace"
+},
+"ash_circle": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Ash Circle"
+},
+"grave_goods": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Grave Goods"
+},
+"rushlight": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Rushlight"
+},
+"burnt_offering": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Burnt Offering"
+},
+"whipping_boy": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Whipping Boy"
+},
+"bonfire": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Bonfire"
+},
+"bad_bargain": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Bad Bargain"
+},
+"settle_up": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Settle Up"
+},
+"ledger": {
+"cls": "hexweaver",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Ledger"
+},
+"blood_debt": {
+"cls": "hexweaver",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Blood Debt"
+},
+"or_ash_reading": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Ash Reading"
+},
+"or_spent_candles": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Spent Candles"
+},
+"or_burnt_wick": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Burnt Wick"
+},
+"or_borrowed_time": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Borrowed Time"
+},
+"or_small_hours": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Small Hours"
+},
+"or_stroke_of_twelve": {
+"cls": "oracle",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Stroke of Twelve"
+},
+"el_soot": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Soot"
+},
+"el_clinker": {
+"cls": "elementalist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Clinker"
+},
+"el_burn_the_notes": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Burn the Notes"
+},
+"el_paper_spill": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Paper Spill"
+},
+"el_tinderbox": {
+"cls": "elementalist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Tinderbox"
+},
+"el_flashover": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Flashover"
+},
+"el_chimney_fire": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Chimney Fire"
+},
+"overreach": {
+"cls": "duelist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Overreach"
+},
+"bad_batch": {
+"cls": "alchemist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Bad Batch"
+},
+"blotted_page": {
+"cls": "elementalist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Blotted Page"
+},
+"lost_hour": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Lost Hour"
+},
+"cracked_seal": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Cracked Seal"
+},
+"du_all_in": {
+"cls": "duelist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "All In"
+},
+"du_reckless_lunge": {
+"cls": "duelist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Reckless Lunge"
+},
+"du_find_your_feet": {
+"cls": "duelist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Find Your Feet"
+},
+"al_untested_dose": {
+"cls": "alchemist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Untested Dose"
+},
+"al_rough_cut": {
+"cls": "alchemist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Rough Cut"
+},
+"al_pour_it_out": {
+"cls": "alchemist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Pour It Out"
+},
+"el_scrawl": {
+"cls": "elementalist",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Scrawl"
+},
+"el_crib_notes": {
+"cls": "elementalist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Crib Notes"
+},
+"el_clean_copy": {
+"cls": "elementalist",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Clean Copy"
+},
+"or_candle_both_ends": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Candle at Both Ends"
+},
+"or_hasty_reckoning": {
+"cls": "oracle",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Hasty Reckoning"
+},
+"or_make_up_the_hours": {
+"cls": "oracle",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Make Up the Hours"
+},
+"ve_overfill": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Overfill"
+},
+"ve_tip_the_bowl": {
+"cls": "vessel",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Tip the Bowl"
+},
+"ve_mend_the_seals": {
+"cls": "vessel",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Mend the Seals"
+},
+"borrowed_malice": {
+"cls": "hexweaver",
+"target": "enemy",
+"cat": "physical",
+"fx": [
+{
+"t": "dmg",
+"n": 4
+}
+],
+"name": "Borrowed Malice"
+},
+"pawned_charm": {
+"cls": "hexweaver",
+"target": "self",
+"cat": "physical",
+"fx": [
+{
+"t": "block",
+"n": 4
+}
+],
+"name": "Pawned Charm"
+}
+}
