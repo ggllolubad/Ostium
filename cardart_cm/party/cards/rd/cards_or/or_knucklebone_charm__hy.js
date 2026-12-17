@@ -22,7 +22,7 @@ module.exports = () => {
   P.ground(C, 900, 260, 612, 0.45); P.ground(C, 380, 240, 612, 0.45);
   Dm.put();
   // ---- the Augur at left, leaning in, head bowed to the knot; both fists solved to the cord's two ends
-  const oa = { cls: 'oracle_augur', at: [372, 556], scale: 1.55, hide: ['hourglass', 'robe_front'] }, aBase = { torso: 8, head: 16 };
+  const oa = { cls: 'oracle_augur', at: [372, 556], scale: 1.55, hide: ['hourglass', 'robe_front', 'staff'] }, aBase = { torso: 8, head: 16 };
   // the knot (above the wrist) and the end points her fists hold: near end up and back toward her, far end low
   const probe = O.hero(new (require('../kit').Card)('x', { back: false }), dr.pose, od);
   const kc = [wr[0] - fu[0] * 22, wr[1] - fu[1] * 22], fn = [-fu[1], fu[0]], up = fn[1] < 0 ? fn : [-fn[0], -fn[1]];

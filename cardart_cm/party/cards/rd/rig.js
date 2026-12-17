@@ -18,7 +18,7 @@ function figOf(name) {
   if (nc) return ['worlds/hero_' + nc[1], name, 'heroes'];
   return [/^(bulwark|duelist|elementalist)_/.test(name) ? 'worlds/hero_paths_A' : 'worlds/hero_paths_B', name, 'heroes'];
 }
-// The Alchemist's idle changed on 2026-12-16 (low ready: far arm down, flask held low; the herbalist's near arm too).
+// The Alchemist's idle changed on 2026-12-16 (and two redesigned paths moved an arm) (low ready: far arm down, flask held low; the herbalist's near arm too).
 // Every card pose until then was written as angles from the OLD rest, so a pose for an alchemist figure is rebased:
 // each arm bone gets the turn that carries the new rest arm onto the old one, and the card draws what was reviewed.
 // A pose written against the new rest says { newRest: true }.
@@ -27,10 +27,13 @@ const OLD_REST = {   // rest pivots (shoulder, elbow, wrist) of the arms that mo
   alchemist_transmuter: { f: [[346, 300], [468, 231], [414, 171]] },
   alchemist_plaguewright: { f: [[346, 300], [404, 374], [466, 356]] },
   alchemist_apothecary: { f: [[346, 300], [442, 282], [494, 240]], n: [[252, 306], [236, 410], [286, 478]] },
+  // the redesigned paths whose rest arm moved after their cards were drawn (rest pivots at c4e0eb7ea, the last card ship)
+  oracle_augur: { n: [[262, 352], [316, 394], [394, 300]] },
+  elementalist_prismatic: { n: [[277, 293], [317, 395], [368, 318]] },
 };
 const rebaseCache = {};
 function rebase(key, mod, list, pose) {
-  const old = OLD_REST[key]; if (!old || pose.newRest) return pose;
+  const old = OLD_REST[key] || OLD_REST[key.replace(/_(fire|frost|lightning|water|toxin|void)$/, '')]; if (!old || pose.newRest) return pose;
   if (!rebaseCache[key]) {
     const J = K.hero(mod, key, {}, list).J, ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, d = {};
     for (const [s, [sh, el, wr]] of Object.entries(old)) {

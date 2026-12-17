@@ -25,6 +25,7 @@ for k, p in sorted(src.items()):
     else: new += 1
     shutil.copy(p, dst)
 print(f'new {new}, replaced {upd}, skipped (element variants) {skip}')
-json.dump(skipped, open(f'{CM}/ship_skipped.json', 'w'))
+old = json.load(open(f'{CM}/ship_skipped.json')) if os.path.exists(f'{CM}/ship_skipped.json') else []
+json.dump(sorted(set(old) | set(skipped)), open(f'{CM}/ship_skipped.json', 'w'))   # the element-variant cards still owed (Step 2)
 miss = [k for k, v in cd.items() if not os.path.exists(f"{G}/assets/art/cards/{v.get('art', k)}.jpg")]
 print('still missing:', len(miss))

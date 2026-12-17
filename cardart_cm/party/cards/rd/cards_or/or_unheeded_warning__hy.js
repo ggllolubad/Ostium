@@ -18,7 +18,7 @@ module.exports = () => {
   // the bones she cast, lying on the flags between them
   for (const [x, y, a, k] of [[470, 560, 20, 1.25], [520, 582, -40, 1.15], [430, 590, 80, 1.2], [560, 548, 130, 1.05]]) { P.ground(C, x, 26, y + 8, 0.45); O.knuckle(C, [x, y], a, k); }
   // the Augur at the left, turned away (mirrored: facing left), head bowed, both arms at rest
-  const o = { cls: 'oracle_augur', at: [210, 470], scale: 1.12, mirror: true, hide: ['hourglass'] };
+  const o = { cls: 'oracle_augur', at: [210, 470], scale: 1.12, mirror: true, hide: ['hourglass', 'staff'] };   // the crow-wife's staff (2026-12-17 look) is not in this card's chain
   const Ra = O.hero(C, { torso: -4, head: 16, upperarm_n: 60, forearm_n: 82, upperarm_f: 38, forearm_f: 10 }, o);
   P.ground(C, 210, 130, 604, 0.5); Ra.put();
   // the foe, doubled over its own blow; its near arm down across its front, fist just off its thigh
