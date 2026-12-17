@@ -1859,5 +1859,5 @@ module.exports = {
   // each Elementalist path attuned to the other five courses: only the sign differs (imported as layer variants)
   signs: PATHS.filter(p => p[0] === 'elementalist').flatMap(([calling, path, name, fn, seed]) => COURSES.filter(el => el !== 'fire').map(el =>
     ({ key: `${calling}_${path}_${el}`, name, tier: 'human', w: 600, h: 820, flip: false, build: () => fn(path, seed, el) }))),
-  along, rope, ropeEnd, icicle, icicles, rime, frostDust, barb, leadPatch,
+  along, rope, ropeEnd, icicle, icicles, rime, frostDust, barb, leadPatch, glyph, fireSign, scorch,
 };

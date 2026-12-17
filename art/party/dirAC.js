@@ -435,6 +435,11 @@ function elementalist(el = 'fire') {
   const EF = [350, 425], WF = [396, 416];  // far elbow at the side, forearm forward under the book
   const AF = [356, 752], AN = [214, 754], KF = [326, 628], KN = [228, 630], HF = S.at(0.3, 1.0), HN = S.at(-0.2, 1.0); // legs under the robe
   const WB = S.at(0, 0.82), dW = S.T(0.82); // waist, on the rope belt
+  // MAGIC (Cole, Dec 16: "more magical, still grounded and gritty"): the attuned course shows as small, soft light out of
+  // real things (the eye, the wrist veins, the book's pages, the astrolabe ring, the hem's sigils); never an aura
+  const GLOW6 = ['#ff8a3a', '#bfe4f4', '#ffd86a', '#6a9ae0', '#a8d860', '#9a6ac8'], gcol = GLOW6[Math.max(0, COURSES.indexOf(el))];
+  const glow = (c, r, col, op) => f.raw(`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r}" fill="${col}" opacity="${op}" filter="url(#soft${f.o.seed})"/>`);
+  const glowLine = (pts, w, col, op) => f.raw(`<polyline points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}" filter="url(#soft${f.o.seed})"/>`);
 
   // skeleton: pelvis is the root; the robe is cut at the belt into the torso and a swinging skirt
   f.joint('pelvis', P).joint('torso', S.at(0, 0.85), 'pelvis').joint('head', S.at(0.15, -0.05), 'torso');
@@ -461,9 +466,11 @@ function elementalist(el = 'fire') {
   // folds
   for (const [a, b2, c] of [[[300, 520], [320, 640], [312, 740]], [[250, 540], [232, 650], [236, 740]], [[350, 560], [378, 660], [386, 740]], [[205, 600], [198, 700], [192, 750]]]) f.line([a, b2, c], 1.5, INK, { op: 0.65 });
   // inked course sigils in a ring around the hem
+  f.flat([[176, 704], [404, 692], [408, 742], [172, 754]], '#2a2018', { op: 0.5 }); // the sigil band's dyed border
   for (let i = 0; i < 6; i++) {
     const x = 194 + i * 37, y = 722 - (i % 2) * 6;
     const ring = ell([x, y], 8, 8, 0, 9).concat([ell([x, y], 8, 8, 0, 9)[0]]);
+    glow([x, y], 9, GLOW6[i], 0.28); // each sigil faintly holding its course
     f.line(ring, 3.6, '#a89c84', { op: 0.35 });
     f.line(ring, 2, i === 5 ? '#5e3a74' : ink6[i], { op: 0.95 });
     f.line([[x - 6, y + 6], [x + 6, y - 6]], 1.6, i === 5 ? '#5e3a74' : ink6[i], { straight: true });
@@ -487,6 +494,7 @@ function elementalist(el = 'fire') {
   f.part(ell([296, 616], 16, 16, 0, 14), { fill: '#a5713a', shade: 0.5, inkW: 1.3 });
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; f.part(ell(add([296, 616], [Math.cos(a) * 12, Math.sin(a) * 12]), 3, 3, 0, 6), { fill: ink6[i], shade: 0.3, inkW: 0.8 }); }
   f.part(ell([296, 616], 6, 6, 0, 8), { fill: '#6b4520', shade: 0.4, inkW: 1 });
+  { const i = Math.max(0, COURSES.indexOf(el)), a = i * Math.PI / 3, q = add([296, 616], [Math.cos(a) * 12, Math.sin(a) * 12]); glow(q, 9, gcol, 0.7); f.flat(ell(q, 1.6, 1.6, 0, 6), mix(gcol, '#fff', 0.6)); glow([296, 616], 20, gcol, 0.14); } // the attuned sigil lit
   // satchel strap: over the far shoulder, across the chest, down the hip to the bag's front ring
   const strap = [S.at(0.35, 0.05), S.at(-0.2, 0.4), S.at(-0.72, 0.8), [262, 540], [268, 568]];
   f.line(strap, 6, '#3a2618');
@@ -538,6 +546,7 @@ function elementalist(el = 'fire') {
   // ink smear on the cheek, dark rings under the eyes
   f.flat(cF(ell([0.12, 0.03], 0.07, 0.025, 0.1, 8)), '#3a1d24', { op: 0.35 });
   f.line(cF([[0.08, 0.13], [0.2, 0.17]]), 2, '#2f4f8f', { op: 0.7 });
+  glow(cF([[0.135, -0.058]])[0], 6, gcol, 0.6); f.flat(cF(ell([0.136, -0.057], 0.011, 0.008, 0, 6)), mix(gcol, '#fff', 0.45), { op: 0.9 }); // the course burning faintly in the eye
 
   // far forearm coming forward from the side to carry the book
   f.bone('forearm_f');
@@ -551,10 +560,11 @@ function elementalist(el = 'fire') {
   f.part([[360, 330], [374, 324], [384, 408], [370, 412]], { fill: '#3a1a10', sharp: true, inkW: 1.3 }); // far cover, peeking
   f.part([[372, 324], [384, 320], [394, 406], [382, 408]], { fill: '#dccaa0', sharp: true, shade: 0.25, inkW: 1.2 }); // fore-edge of the pages
   for (let k = 1; k < 4; k++) f.line([[372 + k * 3, 324 - k], [382 + k * 3, 408 - k * 0.5]], 0.8, '#7a6a48', { op: 0.75, straight: true });
+  glowLine([[378, 326], [388, 404]], 7, mix(gcol, '#fff4d0', 0.5), 0.55); f.line([[379, 330], [388, 400]], 1.2, '#fff4d0', { op: 0.8, straight: true }); // the pages lit from inside
   f.part([[374, 318], [416, 308], [422, 314], [384, 322]], { fill: '#e4d6b0', sharp: true, shade: 0.2, inkW: 1.1 }); // top edge of the page block
   f.part([cT, sT, sB, cB], { fill: '#5a2a1c', sharp: true, tex: 'mottle13', shade: 0.4 }); // back of the near cover
   f.line([add(cT, [6, 6]), add(sT, [-6, 6]), add(sB, [-6, -6]), add(cB, [6, -6]), add(cT, [6, 6])], 1.1, '#2a120a', { straight: true, op: 0.8 }); // tooled border
-  f.flat(ell(lerp(lerp(cT, sT, 0.5), lerp(cB, sB, 0.5), 0.5), 9, 12, 0.12, 10), '#3a160c', { op: 0.7 }); // worn blind-stamped boss
+  { const m = lerp(lerp(cT, sT, 0.5), lerp(cB, sB, 0.5), 0.5); f.part([add(m, [0, -13]), add(m, [9, 0]), add(m, [0, 13]), add(m, [-9, 0])], { fill: '#5a5a54', shade: 0.35, inkW: 1.1, cast: false, sharp: true }); } // an iron lozenge boss (angular: no eye shape)
   for (const c of [cT, cB]) f.part([c, add(c, [10, -2]), add(c, [11, c === cT ? 10 : -10]), add(c, [1, c === cT ? 12 : -12])], { fill: '#6e6a62', sharp: true, inkW: 1 }); // iron corner fittings
   f.part([sT, [430, 314], [442, 396], sB], { fill: '#4a2216', sharp: true, shade: 0.35, inkW: 1.3 }); // spine, rounded toward us
   for (let k = 0; k < 4; k++) { const a = lerp(sT, sB, 0.15 + k * 0.23); f.line([a, add(a, [11, 1])], 2.4, '#2a120a', { straight: true }); } // raised bands
@@ -578,6 +588,7 @@ function elementalist(el = 'fire') {
   f.line([[WN[0] - 50, WN[1] + 70], [WN[0] - 28, WN[1] + 64]], 1, '#cfc3a8', { op: 0.5, dash: '2 2' }); // frayed hem
   f.flat(ell([WN[0] - 30, WN[1] + 46], 7, 4, 0.4, 8), '#2f4f8f', { op: 0.5 }); // ink wiped on the sleeve
   f.part(limb(lp(EN, WN, 0.82), WN, 20, 18), { fill: mix(skin, '#2f4f8f', 0.35), shade: 0.45, tex: 'mottle13', cast: false }); // ink-stained wrist
+  for (const [o0, t1, o1, t2, o2] of [[2, 0.93, 5, 0.84, 3], [-3, 0.95, -6, 0.88, -9]]) { const l = [lp(EN, WN, 1.0, o0), lp(EN, WN, t1, o1), lp(EN, WN, t2, o2)]; glowLine(l, 3.2, gcol, 0.35); f.line(l, 1.1, '#2a2440', { op: 0.75 }); } // ink crept up the veins
   // the sign above the palm: its form follows the course he is attuned to (fire, frost, lightning, water, toxin, void)
   f.bone('sign'); // its own bone, so the game can swap the attuned course's sign and spin it
   sign(f, [394, 270], el, ink6);
