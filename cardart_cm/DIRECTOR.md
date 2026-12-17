@@ -76,3 +76,12 @@ too big). Helper notes: alchemist stance silhouettes are all used up (close crop
 the alchemist can't put a fist at chest height with the elbow above the shoulder; stooped, his near hand falls 60-90 px
 short of a seated figure's waist; the bulwark's near arm can't reach back across his body; hy.foe needs measure:true
 on a blank probe card.
+
+## Batch al 9 redo round (2026-12-17): shipped al_measured_dose (he pours into the measure the bulwark holds).
+Still open (3rd attempt failed; next attempt is the director's own, rule: a 4th failure is drawn by the director):
+- al_solve_et_coagula: the course threads read as a bundle of wires/cables; the fire gobs read as drops or seeds. Keep
+  one foe; make the courses short torn wisps of each course's own material, and the fire one short arc of real flame.
+- al_transmute: the second flask over his shoulder reads as a balloon on a string; no throw reads. The frozen flames read
+  as white puffs/crumpled paper: draw ice as clear blue glass in flame shapes with a dark inner edge and a catch-light.
+- al_alkahest: the solvent splash is a near-flat light-green shape (FAULTS: no flat shapes): give it volume, wet rim,
+  thickness, and runs; the crate is still the biggest thing near him.

@@ -177,3 +177,7 @@ al_black_bile      | full, stooped low (torso 48) over a fallen foe | near arm h
 al_alkahest        | behind a crate from the chest down, peeking   | hidden by the crate                | far fist on the crate's top edge | wide | PEEK (new, 1)
 al_draw_the_venom  | extreme close crop: face at left, far arm raised, elbow low | out of frame | the fist pressing the bezoar onto the foe's hood at head height | close | MACRO (new, 1; the arm in frame is close to SIGHT's)
 # Counts after batch 9: PEER 2, STOOP 2 (at the limit); COUCH, PEEK, MACRO 1 (new).
+# Batch 9 redo (director notes): al_transmute moved PEER -> WINDUP (2nd and last: near arm cocked back over the shoulder
+# with a second flask, far arm low and forward); PEER back to 1. al_alkahest PEEK now has both arms hidden behind a
+# smaller crate. al_measured_dose stays SIGHT (fist at shoulder height tipping the flask into the bulwark's held measure).
+# al_solve_et_coagula stays STAFF. Counts now: WINDUP 2, STOOP 2, STAFF 2 at the limit; PEER, SIGHT, COUCH, PEEK, MACRO 1.

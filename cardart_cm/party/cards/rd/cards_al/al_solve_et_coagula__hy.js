@@ -1,10 +1,9 @@
 // Solve et Coagula (al_solve_et_coagula). Remove every course from every foe; that many Fire to the target.
-// Chain (redo; one idea): the alchemist holds his staff upright, crowned with a bronze serpent biting its own tail
-// (the ouroboros: dissolve and bind) -> inside the ring the courses he has drawn off the foes (water blue, rot
-// green, frost pale) wind together and are bound into one fire at its heart -> the same fire has taken the target:
-// it burns from the hem up, and at the roots of its flames the three colours still show before they turn to fire.
-// The colours in the ring and at the roots of the foe's fire are the link; there is no stream between them (a long
-// stream read as a worm).
+// Chain (redo 2; one foe, short paths): the alchemist holds his staff upright, crowned with a bronze serpent biting its
+// own tail (the ouroboros: dissolve and bind) -> the courses on the foe (water blue, rot green, frost pale) are torn
+// off its hood as short twisting threads drawn into the ring -> inside the ring they wind together and are bound into
+// one fire -> the fire leaves the ring as a few burning gobs on a short arc and sets the foe alight at the chest, and
+// it burns up from the hem.
 // Stance STAFF (unchanged; 2nd of 2): full figure standing; far fist at the chest gripping the upright staff (the
 // staff runs through the measured fist and the fist is drawn again over it); near arm low.
 // Anchor: the floor line; the staff stands on it and runs up through the far fist; the ring sits on the staff's top;
@@ -19,16 +18,16 @@ module.exports = () => {
   S.floorFade(C, floorY - 10, { col: '#4a3020', op: 0.75, band: 100 });
   // ---- the alchemist at the left with his staff (new rest)
   const scale = 0.84, base = { newRest: true, torso: -2, head: 4 }, o0 = { scale, hide: ['flask'], hand: 'hand_f' };
-  const R00 = A.hero(C, base, Object.assign({ at: [250, 400] }, o0)), low = Math.max(R00.bbox('shin_n')[3], R00.bbox('shin_f')[3]);
-  const o = Object.assign({ at: [250, 400 + floorY + 14 - low] }, o0), R0 = A.hero(C, base, o), shf = R0.J('upperarm_f'), pel = R0.J('pelvis');
+  const R00 = A.hero(C, base, Object.assign({ at: [330, 400] }, o0)), low = Math.max(R00.bbox('shin_n')[3], R00.bbox('shin_f')[3]);
+  const o = Object.assign({ at: [330, 400 + floorY + 14 - low] }, o0), R0 = A.hero(C, base, o), shf = R0.J('upperarm_f'), pel = R0.J('pelvis');
   const bf = A.reach(C, base, 'f', [shf[0] + 86, shf[1] + 84], Object.assign({ bend: [-150, -30] }, o), { ua: [-180, 180, 4], fa: [-150, 150, 4] });
   const R = A.hero(C, bf.pose, o), ff = R.fist('f'), hb = R.bbox('hand_f');
   const sx = (hb[0] + hb[2]) / 2, sTop = 196, ringC = [sx, sTop - 58], ringR = 56;
   // ---- the target, burning, at the right
-  { const gg = 'fg' + C.id_(); C.def(`<radialGradient id="${gg}" gradientUnits="userSpaceOnUse" cx="700" cy="400" r="340"><stop offset="0" stop-color="#e08a40" stop-opacity="0.55"/><stop offset="1" stop-color="#e08a40" stop-opacity="0"/></radialGradient>`);
-    C.raw(`<ellipse cx="700" cy="410" rx="380" ry="300" fill="url(#${gg})"/>`); }
-  P.ground(C, 700, 200, floorY + 10, 0.5);
-  const F = hy.foe(C, 'recoil', { at: [700, floorY + 24], h: 450 });
+  { const gg = 'fg' + C.id_(); C.def(`<radialGradient id="${gg}" gradientUnits="userSpaceOnUse" cx="670" cy="400" r="340"><stop offset="0" stop-color="#e08a40" stop-opacity="0.55"/><stop offset="1" stop-color="#e08a40" stop-opacity="0"/></radialGradient>`);
+    C.raw(`<ellipse cx="670" cy="410" rx="380" ry="300" fill="url(#${gg})"/>`); }
+  P.ground(C, 670, 200, floorY + 10, 0.5);
+  const F = hy.foe(C, 'stand', { at: [670, floorY + 24], h: 420 });
   // its fire: tongues rooted on the hem and up the front edge; each root still the colour of the course it was
   const COL = ['#3a7ac8', '#5aa03a', '#c8dce6'];
   const flame = (b, h, w, lean, root) => { const gid = 'sf' + C.id_(), T = (x, y, k) => [b[0] + x + lean * k, b[1] + y];
@@ -40,8 +39,19 @@ module.exports = () => {
     C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${b[1]}" x2="0" y2="${b[1] - h}"><stop offset="0" stop-color="${root}"/><stop offset="0.3" stop-color="${root}"/><stop offset="0.5" stop-color="#e8762a"/><stop offset="0.8" stop-color="#ffb24a"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>`);
     C.raw(`<path d="${d}" fill="url(#${gid})" stroke="#3a1606" stroke-width="2.2" stroke-linejoin="round"/>`); };
   const hem = A.edgePts(F.outline).filter(q => q[1] > floorY - 10).sort((a, b) => a[0] - b[0]), x0 = hem[0][0], x1 = hem[hem.length - 1][0];
-  A.fireO(C, [(x0 + x1) / 2, floorY + 10], (x1 - x0) * 1.05, 250, { n: 6, smoke: 0.3, embers: 5 });
-  for (const [dy, k] of [[170, 0], [270, 1]]) { const fp = A.frontAt(F, F.head[1] + dy).p; A.fireO(C, [fp[0] + 26, fp[1] + 20], 54, 110, { n: 3, smoke: 0, embers: 2 }); }
+  A.fireO(C, [(x0 + x1) / 2, floorY + 10], (x1 - x0) * 1.0, 200, { n: 6, smoke: 0.2, embers: 4 });
+  for (const [dy, k] of [[230, 0]]) { const fp = A.frontAt(F, F.head[1] + dy).p; A.fireO(C, [fp[0] + 26, fp[1] + 20], 54, 110, { n: 3, smoke: 0, embers: 2 }); }
+  // ---- solve: the foe's courses drawn off its hood (water blue, rot green, frost pale): each a few thin strands of
+  // its own colour twisting round each other, torn off the crown in a fan and drawn together where they enter the ring
+  const COURSES = [{ body: '#3a7ac8', core: '#cfe6ff', shade: '#102a5a' }, { body: '#5aa03a', core: '#d6f0a0', shade: '#1e3a10' }, { body: '#c8dce6', core: '#ffffff', shade: '#5a7888' }];
+  const crown = A.edgePts(F.outline).reduce((m, q) => (q[1] < m[1] ? q : m)), ringIn = [ringC[0] + ringR * 0.55, ringC[1] + 6];
+  COURSES.forEach((col, i) => { const top = [crown[0] - 30 + i * 18, crown[1] + 26 + i * 4];
+    A.onFoe(C, F, () => C.raw(`<ellipse cx="${top[0]}" cy="${top[1]}" rx="28" ry="20" fill="${col.body}" opacity="0.5" filter="${A.blurF(C, 5)}"/>`));
+    const pts = A.arc([top[0], top[1] - 10], [ringIn[0], ringIn[1] - 10 + i * 10], 30 + i * 12, 7);
+    const Pp = []; for (let k = 0; k < pts.length - 1; k++) for (let j = 0; j < 5; j++) { const t = j / 5; Pp.push([pts[k][0] + (pts[k + 1][0] - pts[k][0]) * t, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t]); } Pp.push(pts[pts.length - 1]);
+    C.raw(`<path d="${smooth(Pp, false, 0.6)}" fill="none" stroke="${col.body}" stroke-width="18" stroke-linecap="round" opacity="0.25" filter="${A.blurF(C, 6)}"/>`);
+    for (let sN = 0; sN < 2; sN++) { const ph = sN * 3.1 + i, line = Pp.map((q, j) => { const t = j / (Pp.length - 1), a0 = Pp[Math.max(0, j - 1)], b0 = Pp[Math.min(Pp.length - 1, j + 1)], dx = b0[0] - a0[0], dy = b0[1] - a0[1], l = Math.hypot(dx, dy) || 1, amp = 9 * (1 - t) + 2, off = amp * Math.sin(t * 8 + ph); return [q[0] - dy / l * off, q[1] + dx / l * off]; });
+      const w = 6 - sN * 2; C.raw(`<path d="${smooth(line, false, 0.5)}" fill="none" stroke="${col.shade}" stroke-width="${(w + 2.2).toFixed(1)}" stroke-linecap="round" opacity="0.6"/><path d="${smooth(line, false, 0.5)}" fill="none" stroke="${sN % 2 ? col.body : col.core}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="0.92"/>`); } });
   A.foeEyes(C, F);
   require('fs').appendFileSync(dbg, `solve ff ${ff.map(Math.round)} hb ${hb.map(Math.round)} bf ${bf.d.toFixed(1)}\n`);
   // ---- the alchemist, the staff through his fist
@@ -70,5 +80,10 @@ module.exports = () => {
     const tip = body[body.length - 1];
     C.raw(`<path d="${smooth([[hp[0] - Math.cos(a0) * 11, hp[1] - Math.sin(a0) * 11], [hc[0] - Math.cos(a0) * 13, hc[1] - Math.sin(a0) * 13], [tip[0] + Math.cos(ta) * 4, tip[1] + Math.sin(ta) * 4], [hc[0] + Math.cos(a0) * 13, hc[1] + Math.sin(a0) * 13], [hp[0] + Math.cos(a0) * 11, hp[1] + Math.sin(a0) * 11]], true, 0.6)}" fill="#8a7a3a" stroke="${INK}" stroke-width="2.8"/>`);
     C.raw(`<circle cx="${f(hc[0] + Math.cos(a0) * 5)}" cy="${f(hc[1] + Math.sin(a0) * 5)}" r="3.2" fill="#1a0a00"/><circle cx="${f(hc[0] + Math.cos(a0) * 5 - 1)}" cy="${f(hc[1] + Math.sin(a0) * 5 - 1)}" r="1" fill="#fff"/>`); }
+  // ---- coagula: the bound fire leaves the ring as a few burning gobs flung on a short arc to the foe's chest
+  { const st = [ringC[0] + ringR * 0.7, ringC[1] + ringR * 0.6], hit = A.frontAt(F, F.head[1] + 150).p, pts = A.arc(st, [hit[0] + 10, hit[1]], 50, 6);
+    [[1, 6], [2, 8], [3, 10], [4, 12]].forEach(([k, rr]) => A.fireDrop(C, pts[k], rr, [pts[k + 1][0] - pts[k - 1][0], pts[k + 1][1] - pts[k - 1][1]].map(v => v / 60), 34));
+    A.fireO(C, [hit[0] + 20, hit[1] + 18], 60, 70, { n: 3, smoke: 0, embers: 3 });
+    A.foeEyes(C, F); }
   return C.svg();
 };

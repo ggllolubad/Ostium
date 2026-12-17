@@ -44,7 +44,7 @@
 ## 4. State
 | Calling | Redrawn and in the game (or passed) | Interim art |
 |---|---|---|
-| Alchemist | 88 of 116 | 0 |
+| Alchemist | 89 of 116 | 0 |
 | Oracle | 67 of 102 | 5 |
 | Elementalist | 53 of 103 (47 of them passed but not shipped: element variants) | 10 |
 | Hexweaver | 50 of 106 | 5 |
@@ -58,8 +58,8 @@ Remaining ids per calling: run the count in DIRECTOR.md's last section, or compa
 ship_passed_paths.json + ship_rerender.json + ship_newids.txt (interim).
 
 ## 5. Next, in order
-1. Alchemist: the 4 redos from batch 9 (see DIRECTOR.md: al_measured_dose, al_solve_et_coagula, al_transmute,
-   al_alkahest) if not yet shipped, then the rest of the Alchemist (28 left).
+1. Alchemist: al_solve_et_coagula, al_transmute, al_alkahest (failed 3 times; notes in DIRECTOR.md's last section; the
+   next attempt is the director's own, then the independent reviewer grades it), then the rest of the Alchemist.
 2. Oracle (30 left; or_accelerate needs its old object or a new drawing), Hexweaver (51), then Vessel (87), Elementalist
    (40 + the 47 element-variant cards: render each with `<id>@<course>`), Bulwark, Duelist.
 3. The interim Exhaust and curse cards (29, ship_newids.txt).
