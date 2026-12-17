@@ -1790,6 +1790,174 @@
      "to": "self"
     }
    ]
+  ],
+  "arbalester": [
+   [
+    {
+     "t": "span",
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "shot_pierce",
+     "n": 2,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "shot_dmg",
+     "n": 3,
+     "to": "self"
+    }
+   ]
+  ],
+  "inquisitor": [
+   [
+    {
+     "t": "consume",
+     "s": "ward",
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "confess",
+     "e": "chosen",
+     "rounds": 2,
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "focus",
+     "n": 1,
+     "to": "all_allies"
+    }
+   ]
+  ],
+  "pyrewarden": [
+   [
+    {
+     "t": "apply",
+     "e": "fire",
+     "n": 1,
+     "attr": "stable",
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "water",
+     "n": 1,
+     "attr": "stable",
+     "to": "all_enemies"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "fire",
+     "n": 1,
+     "attr": "stable",
+     "to": "all_enemies"
+    }
+   ]
+  ],
+  "hookman": [
+   [
+    {
+     "t": "status",
+     "s": "thrift",
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "pull",
+     "n": 1,
+     "to": "rear_enemy"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "thrift",
+     "n": 1,
+     "to": "self"
+    },
+    {
+     "t": "status",
+     "s": "might",
+     "n": 1,
+     "to": "self"
+    }
+   ]
+  ],
+  "shieldmate": [
+   [
+    {
+     "t": "block",
+     "n": 4,
+     "to": "in_front_or_self"
+    }
+   ],
+   [
+    {
+     "t": "block",
+     "n": 3,
+     "to": "self"
+    },
+    {
+     "t": "block",
+     "n": 3,
+     "to": "in_front_or_self"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "fortify",
+     "n": 1,
+     "to": "in_front_or_self"
+    },
+    {
+     "t": "block",
+     "n": 6,
+     "to": "in_front_or_self"
+    }
+   ]
+  ],
+  "breaker": [
+   [
+    {
+     "t": "lose_armor",
+     "n": 1,
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "status",
+     "s": "might",
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "lose_armor",
+     "n": 1,
+     "to": "all_enemies"
+    }
+   ]
   ]
  },
  "subclass_text": {
@@ -1882,6 +2050,36 @@
    "Begin with 2 Thorns.",
    "Begin with 2 Ward.",
    "Riposte 3 and 2 more Thorns."
+  ],
+  "arbalester": [
+   "Begin each fight Spanned.",
+   "Your Shot in the first round gains Pierce 2.",
+   "...and deals 3 more."
+  ],
+  "inquisitor": [
+   "The front foe loses all its Ward as each fight begins.",
+   "The front foe Confesses to what it resists most, for 2 rounds.",
+   "Every hero gains 1 Focus."
+  ],
+  "pyrewarden": [
+   "Apply 1 Fire to the front foe at the start of each fight.",
+   "1 Water to every foe.",
+   "1 Fire to every foe."
+  ],
+  "hookman": [
+   "Begin each fight with 1 Thrift.",
+   "Pull the rearmost foe forward 1.",
+   "+1 Thrift and 1 Might."
+  ],
+  "shieldmate": [
+   "The hero in front of you begins each fight with 4 Block (you, if no one is in front).",
+   "You and they each gain 3 more Block.",
+   "They Fortify and gain 6 Block."
+  ],
+  "breaker": [
+   "The front foe begins each fight with 1 less Armor.",
+   "+1 Might.",
+   "Every foe loses 1 Armor."
   ]
  },
  "events": [
@@ -5028,21 +5226,6 @@
   }
  ],
  "unlocks": {
-  "alchemist": {
-   "name": "The Alchemist",
-   "cost": 80,
-   "kind": "class"
-  },
-  "oracle": {
-   "name": "The Oracle",
-   "cost": 120,
-   "kind": "class"
-  },
-  "hexweaver": {
-   "name": "The Hexweaver",
-   "cost": 120,
-   "kind": "class"
-  },
   "provisioner": {
    "name": "Provisioner",
    "cost": 50,

@@ -103,6 +103,11 @@ const KEYWORDS := {
 	"Lockdown": "This hero's cards resolve last in the Ordo while it lasts; -1 each round.",
 	"Blight": "No healing while it lasts (a foe gains no Block either); -1 each round.",
 	"Push": "Moves the target back that many ranks.",
+	"Span": "The Pursuivant loads his crossbow: his bow becomes Spanned. A bow holds one Span; spanning it again does nothing unless the card says so.",
+	"Spanned": "The Pursuivant's crossbow is loaded. It stays loaded across rounds until a Shot uses it or the fight ends.",
+	"Shot": "Needs the bow Spanned when it resolves in the Ordo, and uses the Span. A Span earlier in the same Ordo loads it in time. With no Span, the Shot fizzles.",
+	"Pierce": "After the hit, the foe directly behind the target takes that much too, plus whatever the target could not take because it died. Block stops it. Pierce all reaches every foe behind.",
+	"Confess": "The foe's resistance to the chosen course (or physical) steps down one level for 2 rounds: immune to resists, resists to normal, normal to weak. Confessing the same course again refreshes it.",
 	"Pull": "Moves the target forward that many ranks.",
 	"Advance": "Moves this hero forward that many ranks. Counts as moving this round.",
 	"Retreat": "Moves this hero back that many ranks. Counts as moving this round.",
@@ -140,7 +145,7 @@ static func _make_upgrades() -> bool:
 		u.base = id
 		CARDS[id + "+"] = u
 	return true
-const CLASS_ORDER := ["bulwark", "duelist", "elementalist", "alchemist", "oracle", "hexweaver", "vessel"]
+const CLASS_ORDER := ["bulwark", "duelist", "elementalist", "alchemist", "oracle", "hexweaver", "vessel", "pursuivant", "billman"]
 
 static func _drop_wip(d: Dictionary) -> Dictionary:
 	if OS.get_cmdline_user_args().has("--wip"):

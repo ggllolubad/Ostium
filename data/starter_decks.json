@@ -504,6 +504,150 @@
     "text": "Become Whole 15 times"
    },
    "theme": "Hold all six courses and keep them"
+  },
+  "pursuivant:arbalester": {
+   "cls": "pursuivant",
+   "path": "arbalester",
+   "cards": [
+    "pv_quarrel",
+    "pv_quarrel",
+    "pv_heavy_quarrel",
+    "pv_patient_aim",
+    "pv_patient_aim",
+    "pv_windlass_turn",
+    "pv_windlass_turn",
+    "pv_goats_foot_lever",
+    "pv_brace_and_loose",
+    "pv_pavise"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "shots",
+    "kind": "tally",
+    "need": 80,
+    "text": "Loose 80 Shots"
+   },
+   "theme": "Few shots, each one heavy, driven through the line"
+  },
+  "pursuivant:inquisitor": {
+   "cls": "pursuivant",
+   "path": "inquisitor",
+   "cards": [
+    "pv_quarrel",
+    "pv_quarrel",
+    "pv_silvered_quarrel",
+    "pv_show_your_hand",
+    "pv_show_your_hand",
+    "pv_searching_gaze",
+    "pv_searching_gaze",
+    "pv_ordeal_by_water",
+    "pv_asperges",
+    "pv_pavise"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "ward_stripped",
+    "kind": "tally",
+    "need": 60,
+    "text": "Strip 60 Ward from foes"
+   },
+   "theme": "Strip the warding and make them confess"
+  },
+  "pursuivant:pyrewarden": {
+   "cls": "pursuivant",
+   "path": "pyrewarden",
+   "cards": [
+    "pv_quarrel",
+    "pv_quarrel",
+    "pv_incendiary_quarrel",
+    "pv_incendiary_quarrel",
+    "pv_wet_the_kindling",
+    "pv_sprinkle_the_line",
+    "pv_aspergill",
+    "pv_brand",
+    "pv_goats_foot_lever",
+    "pv_pavise"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "apply_fire",
+    "kind": "tally",
+    "need": 150,
+    "text": "Lay 150 Fire on foes"
+   },
+   "theme": "Fire and holy water, carried down the line"
+  },
+  "billman:hookman": {
+   "cls": "billman",
+   "path": "hookman",
+   "cards": [
+    "bm_thrust",
+    "bm_thrust",
+    "bm_hook_the_knee",
+    "bm_hook_the_knee",
+    "bm_bill_and_hook",
+    "bm_bill_and_hook",
+    "bm_trip",
+    "bm_reel_in",
+    "bm_hold_the_haft",
+    "bm_hold_the_haft"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "foes_moved",
+    "kind": "tally",
+    "need": 80,
+    "text": "Move foes 80 times"
+   },
+   "theme": "Drag them where the company wants them"
+  },
+  "billman:shieldmate": {
+   "cls": "billman",
+   "path": "shieldmate",
+   "cards": [
+    "bm_thrust",
+    "bm_thrust",
+    "bm_over_the_shoulder",
+    "bm_over_the_shoulder",
+    "bm_shield_and_spear",
+    "bm_shield_and_spear",
+    "bm_hold_the_haft",
+    "bm_hold_the_haft",
+    "bm_cover",
+    "bm_take_the_front"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "buff_fortify",
+    "kind": "tally",
+    "need": 40,
+    "text": "Fortify heroes 40 times"
+   },
+   "theme": "Fight from behind a friend, and keep them standing"
+  },
+  "billman:breaker": {
+   "cls": "billman",
+   "path": "breaker",
+   "cards": [
+    "bm_thrust",
+    "bm_thrust",
+    "bm_hewing_stroke",
+    "bm_beak_spike",
+    "bm_beak_spike",
+    "bm_crack_the_shell",
+    "bm_crack_the_shell",
+    "bm_chop",
+    "bm_hold_the_haft",
+    "bm_hold_the_haft"
+   ],
+   "cost": 80,
+   "task": {
+    "key": "armor_broken",
+    "kind": "tally",
+    "need": 30,
+    "text": "Break 30 Armor on foes"
+   },
+   "theme": "Sweep the front and break what it hides behind"
   }
  }
 }

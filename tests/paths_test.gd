@@ -56,12 +56,19 @@ func primed(cls: String) -> Dictionary:
 	if h.has("held"):
 		for el in ["fire", "frost", "water", "toxin"]:
 			h.held[el] = 2
+	if cls in ["pursuivant", "billman"]:
+		# the new callings' riders (2026-12-17): a Spanned bow, a warded and guarded foe that has been moved
+		h.st.spanned = 1
+		for e in s.enemies:
+			e.ward = 4
+			e.block = 20
+			e.moved = true
 	return s
 
 func _init() -> void:
 	Data.ENEMIES["t_brute"] = {"name": "Brute", "hp": 300, "armor": 0, "tier": "foe", "art": "", "resist": {},
 		"intents": {"hit": {"name": "Hit", "kind": "attack", "target": "front", "fx": [{"t": "dmg", "n": 3}], "text": ""}}, "ai": [{"use": "hit"}]}
-	ok(Paths.D.paths.size() == 21 and Paths.D.hybrids.size() == 42, "21 paths and 42 hybrids in data/paths.json")
+	ok(Paths.D.paths.size() == 27 and Paths.D.hybrids.size() == 54, "27 paths and 54 hybrids in data/paths.json")
 
 	# --- every rider changes the fight when its card is played
 	var cards := {}
@@ -79,16 +86,20 @@ func _init() -> void:
 			ok(false, "%s has a common card to carry its rider" % p)
 			continue
 		var tgt_enemy: bool = Data.CARDS[cid].target == "enemy"
+		var ti := 0   # the first foe in the card's reach (a card for the back ranks aims past rank 1)
+		var hit: Array = Data.CARDS[cid].get("hit", [1, 2, 3, 4])
+		while ti < 2 and not hit.has(ti + 1):
+			ti += 1
 		Combat.RULES.path_riders = false
 		var s0 := primed(cls)
 		var h0: Dictionary = s0.heroes[1]
 		walk(h0, p)
-		act(s0, h0, cid, s0.enemies[0].id if tgt_enemy else -1)
+		act(s0, h0, cid, s0.enemies[ti].id if tgt_enemy else -1)
 		Combat.RULES.path_riders = true
 		var s1 := primed(cls)
 		var h1: Dictionary = s1.heroes[1]
 		walk(h1, p)
-		act(s1, h1, cid, s1.enemies[0].id if tgt_enemy else -1)
+		act(s1, h1, cid, s1.enemies[ti].id if tgt_enemy else -1)
 		ok(snap(s0) != snap(s1), "the %s rider does something on %s" % [p, Data.CARDS[cid].name])
 	Combat.RULES.path_riders = true
 

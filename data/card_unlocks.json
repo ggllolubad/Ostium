@@ -516,6 +516,470 @@
   "text": "Win a Delve",
   "tier": "progress"
  },
+ "bm_all_or_nothing": {
+  "cls": "billman",
+  "key": "block_broken",
+  "kind": "fight",
+  "need": 20,
+  "text": "Make foes lose 20 Block in a single fight",
+  "tier": "progress"
+ },
+ "bm_batter": {
+  "cls": "billman",
+  "key": "pathwins_breaker",
+  "kind": "tally",
+  "need": 3,
+  "text": "Win 3 fights with a Breaker Billman in the company",
+  "tier": "early"
+ },
+ "bm_beside_the_wall": {
+  "cls": "billman",
+  "key": "level:billman",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Billman to level 5",
+  "tier": "early"
+ },
+ "bm_bill_overhead": {
+  "cls": "billman",
+  "key": "apply_frost",
+  "kind": "tally",
+  "need": 60,
+  "text": "Lay 60 Frost on foes",
+  "tier": "progress"
+ },
+ "bm_bill_to_the_ground": {
+  "cls": "billman",
+  "key": "pathlevel:hookman",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Hookman Billman to level 6",
+  "tier": "progress"
+ },
+ "bm_borrowed_thorns": {
+  "cls": "billman",
+  "key": "pathlevel:shieldmate",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Shieldmate Billman to level 6",
+  "tier": "progress"
+ },
+ "bm_broken_shaft": {
+  "cls": "billman",
+  "key": "kills_billman",
+  "kind": "tally",
+  "need": 40,
+  "text": "Slay 40 foes with the Billman",
+  "tier": "progress"
+ },
+ "bm_butt_spike": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "tally",
+  "need": 15,
+  "text": "Move foes 15 times",
+  "tier": "early"
+ },
+ "bm_catch_and_drag": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "fight",
+  "need": 8,
+  "text": "Move foes 8 times in a single fight",
+  "tier": "hard"
+ },
+ "bm_drag_down": {
+  "cls": "billman",
+  "key": "pathwins_hookman",
+  "kind": "tally",
+  "need": 3,
+  "text": "Win 3 fights with a Hookman Billman in the company",
+  "tier": "early"
+ },
+ "bm_drag_over_the_rocks": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "tally",
+  "need": 40,
+  "text": "Move foes 40 times",
+  "tier": "early"
+ },
+ "bm_ease_their_burden": {
+  "cls": "billman",
+  "key": "pathwins_shieldmate",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Shieldmate Billman in the company",
+  "tier": "progress"
+ },
+ "bm_feed_the_line": {
+  "cls": "billman",
+  "key": "buff_fortify",
+  "kind": "tally",
+  "need": 50,
+  "text": "Fortify heroes 50 times",
+  "tier": "progress"
+ },
+ "bm_feed_them_the_point": {
+  "cls": "billman",
+  "key": "pathruns_hookman",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Hookman Billman in the company",
+  "tier": "hard"
+ },
+ "bm_fishermans_knot": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "tally",
+  "need": 200,
+  "text": "Move foes 200 times",
+  "tier": "progress"
+ },
+ "bm_force_the_haft": {
+  "cls": "billman",
+  "key": "dmg_billman",
+  "kind": "tally",
+  "need": 2000,
+  "text": "Deal 2000 damage with the Billman",
+  "tier": "progress"
+ },
+ "bm_frost_rimed_edge": {
+  "cls": "billman",
+  "key": "block_broken",
+  "kind": "tally",
+  "need": 60,
+  "text": "Make foes lose 60 Block",
+  "tier": "early"
+ },
+ "bm_gaff_wound": {
+  "cls": "billman",
+  "key": "pathlevel:hookman",
+  "kind": "progress",
+  "need": 4,
+  "text": "Raise a Hookman Billman to level 4",
+  "tier": "early"
+ },
+ "bm_gatebreaker": {
+  "cls": "billman",
+  "key": "armor_broken",
+  "kind": "fight",
+  "need": 4,
+  "text": "Break 4 Armor in a single fight",
+  "tier": "hard"
+ },
+ "bm_grindstone": {
+  "cls": "billman",
+  "key": "pathruns_breaker",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Breaker Billman in the company",
+  "tier": "hard"
+ },
+ "bm_guard_stance": {
+  "cls": "billman",
+  "key": "kills_billman",
+  "kind": "tally",
+  "need": 8,
+  "text": "Slay 8 foes with the Billman",
+  "tier": "early"
+ },
+ "bm_hack": {
+  "cls": "billman",
+  "key": "block_broken",
+  "kind": "tally",
+  "need": 120,
+  "text": "Make foes lose 120 Block",
+  "tier": "early"
+ },
+ "bm_hags_reach": {
+  "cls": "billman",
+  "key": "cards_billman",
+  "kind": "tally",
+  "need": 40,
+  "text": "Play 40 Billman cards",
+  "tier": "early"
+ },
+ "bm_hoarfrost_edge": {
+  "cls": "billman",
+  "key": "armor_broken",
+  "kind": "fight",
+  "need": 4,
+  "text": "Break 4 Armor in a single fight",
+  "tier": "hard"
+ },
+ "bm_hold_the_breach": {
+  "cls": "billman",
+  "key": "kills_billman",
+  "kind": "tally",
+  "need": 40,
+  "text": "Slay 40 foes with the Billman",
+  "tier": "progress"
+ },
+ "bm_hold_them_up": {
+  "cls": "billman",
+  "key": "buff_fortify",
+  "kind": "fight",
+  "need": 4,
+  "text": "Fortify heroes 4 times in a single fight",
+  "tier": "hard"
+ },
+ "bm_hook_the_shield": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "tally",
+  "need": 40,
+  "text": "Move foes 40 times",
+  "tier": "early"
+ },
+ "bm_lead_by_the_nose": {
+  "cls": "billman",
+  "key": "pathlevel:hookman",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Hookman Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_lean_in": {
+  "cls": "billman",
+  "key": "buff_fortify",
+  "kind": "fight",
+  "need": 4,
+  "text": "Fortify heroes 4 times in a single fight",
+  "tier": "hard"
+ },
+ "bm_long_days_work": {
+  "cls": "billman",
+  "key": "shape_purge",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Purge",
+  "tier": "progress"
+ },
+ "bm_mend_the_haft": {
+  "cls": "billman",
+  "key": "full_company",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight with all four heroes standing",
+  "tier": "hard"
+ },
+ "bm_net_and_bill": {
+  "cls": "billman",
+  "key": "foes_moved",
+  "kind": "fight",
+  "need": 8,
+  "text": "Move foes 8 times in a single fight",
+  "tier": "hard"
+ },
+ "bm_notch_the_edge": {
+  "cls": "billman",
+  "key": "pathlevel:breaker",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Breaker Billman to level 6",
+  "tier": "progress"
+ },
+ "bm_over_the_top": {
+  "cls": "billman",
+  "key": "buff_fortify",
+  "kind": "tally",
+  "need": 10,
+  "text": "Fortify heroes 10 times",
+  "tier": "early"
+ },
+ "bm_over_two_shoulders": {
+  "cls": "billman",
+  "key": "buff_taunt",
+  "kind": "tally",
+  "need": 10,
+  "text": "Gain 10 Taunt across the company",
+  "tier": "progress"
+ },
+ "bm_overswing": {
+  "cls": "billman",
+  "key": "block_billman",
+  "kind": "tally",
+  "need": 150,
+  "text": "Gain 150 Block with the Billman",
+  "tier": "early"
+ },
+ "bm_peel_the_plate": {
+  "cls": "billman",
+  "key": "pathlevel:breaker",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Breaker Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_pin_for_the_blade": {
+  "cls": "billman",
+  "key": "kills_billman",
+  "kind": "tally",
+  "need": 8,
+  "text": "Slay 8 foes with the Billman",
+  "tier": "early"
+ },
+ "bm_rime_splitter": {
+  "cls": "billman",
+  "key": "block_broken",
+  "kind": "tally",
+  "need": 120,
+  "text": "Make foes lose 120 Block",
+  "tier": "early"
+ },
+ "bm_road_warden": {
+  "cls": "billman",
+  "key": "shape_road",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Long Road",
+  "tier": "progress"
+ },
+ "bm_rotate": {
+  "cls": "billman",
+  "key": "pathlevel:shieldmate",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Shieldmate Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_second_wind_for_two": {
+  "cls": "billman",
+  "key": "pathruns_shieldmate",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Shieldmate Billman in the company",
+  "tier": "hard"
+ },
+ "bm_set_them_in_a_row": {
+  "cls": "billman",
+  "key": "hit_billman",
+  "kind": "tally",
+  "need": 20,
+  "text": "Deal 20 or more damage in one hit with the Billman",
+  "tier": "progress"
+ },
+ "bm_shatter_the_guard": {
+  "cls": "billman",
+  "key": "armor_broken",
+  "kind": "tally",
+  "need": 30,
+  "text": "Break 30 Armor on foes",
+  "tier": "progress"
+ },
+ "bm_shatterpoint": {
+  "cls": "billman",
+  "key": "pathlevel:breaker",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Breaker Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_shell_breaker": {
+  "cls": "billman",
+  "key": "armor_broken",
+  "kind": "tally",
+  "need": 5,
+  "text": "Break 5 Armor on foes",
+  "tier": "early"
+ },
+ "bm_soak_and_hold": {
+  "cls": "billman",
+  "key": "conj",
+  "kind": "tally",
+  "need": 30,
+  "text": "Set off 30 Conjunctions",
+  "tier": "progress"
+ },
+ "bm_step_up": {
+  "cls": "billman",
+  "key": "buff_fortify",
+  "kind": "tally",
+  "need": 50,
+  "text": "Fortify heroes 50 times",
+  "tier": "progress"
+ },
+ "bm_sundering_blow": {
+  "cls": "billman",
+  "key": "pathlevel:breaker",
+  "kind": "progress",
+  "need": 4,
+  "text": "Raise a Breaker Billman to level 4",
+  "tier": "early"
+ },
+ "bm_tarred_edge": {
+  "cls": "billman",
+  "key": "pathwins_breaker",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with a Breaker Billman in the company",
+  "tier": "progress"
+ },
+ "bm_the_billmens_way": {
+  "cls": "billman",
+  "key": "dmg_billman",
+  "kind": "tally",
+  "need": 2000,
+  "text": "Deal 2000 damage with the Billman",
+  "tier": "progress"
+ },
+ "bm_the_long_gaff": {
+  "cls": "billman",
+  "key": "pathlevel:hookman",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Hookman Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_the_schiltron": {
+  "cls": "billman",
+  "key": "pathlevel:shieldmate",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Shieldmate Billman to level 10",
+  "tier": "hard"
+ },
+ "bm_through_the_gap": {
+  "cls": "billman",
+  "key": "pathruns_hookman",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Hookman Billman in the company",
+  "tier": "hard"
+ },
+ "bm_vow_of_the_line": {
+  "cls": "billman",
+  "key": "vows:2",
+  "kind": "progress",
+  "need": 1,
+  "text": "Win a descent with 2 or more vows sworn",
+  "tier": "hard"
+ },
+ "bm_wait_for_it": {
+  "cls": "billman",
+  "key": "dmg_billman",
+  "kind": "tally",
+  "need": 300,
+  "text": "Deal 300 damage with the Billman",
+  "tier": "early"
+ },
+ "bm_wet_iron": {
+  "cls": "billman",
+  "key": "conj",
+  "kind": "tally",
+  "need": 20,
+  "text": "Set off 20 Conjunctions",
+  "tier": "progress"
+ },
+ "bm_wide_swing": {
+  "cls": "billman",
+  "key": "armor_broken",
+  "kind": "tally",
+  "need": 5,
+  "text": "Break 5 Armor on foes",
+  "tier": "early"
+ },
  "borrowed_strength": {
   "cls": "hexweaver",
   "key": "status_hex",
@@ -2549,6 +3013,470 @@
   "need": 5,
   "text": "Win 5 fights with a Doomsayer Hexweaver in the company",
   "tier": "progress"
+ },
+ "pv_accusing_shot": {
+  "cls": "pursuivant",
+  "key": "pathwins_inquisitor",
+  "kind": "tally",
+  "need": 3,
+  "text": "Win 3 fights with an Inquisitor Pursuivant in the company",
+  "tier": "early"
+ },
+ "pv_arbalest_bolt": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "tally",
+  "need": 120,
+  "text": "Deal 120 damage with Pierce",
+  "tier": "early"
+ },
+ "pv_ash_on_the_wind": {
+  "cls": "pursuivant",
+  "key": "apply_fire",
+  "kind": "tally",
+  "need": 250,
+  "text": "Lay 250 Fire on foes",
+  "tier": "progress"
+ },
+ "pv_blessed_font": {
+  "cls": "pursuivant",
+  "key": "apply_fire",
+  "kind": "fight",
+  "need": 30,
+  "text": "Lay 30 Fire in a single fight",
+  "tier": "hard"
+ },
+ "pv_bodkin": {
+  "cls": "pursuivant",
+  "key": "kills_pursuivant",
+  "kind": "tally",
+  "need": 8,
+  "text": "Slay 8 foes with the Pursuivant",
+  "tier": "early"
+ },
+ "pv_bolt_after_bolt": {
+  "cls": "pursuivant",
+  "key": "pathlevel:arbalester",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Arbalester Pursuivant to level 6",
+  "tier": "progress"
+ },
+ "pv_book_of_names": {
+  "cls": "pursuivant",
+  "key": "confess",
+  "kind": "fight",
+  "need": 6,
+  "text": "Make foes Confess 6 times in a single fight",
+  "tier": "hard"
+ },
+ "pv_break_the_circle": {
+  "cls": "pursuivant",
+  "key": "kill_warded",
+  "kind": "tally",
+  "need": 40,
+  "text": "Slay 40 warded foes",
+  "tier": "progress"
+ },
+ "pv_broadhead": {
+  "cls": "pursuivant",
+  "key": "cards_pursuivant",
+  "kind": "tally",
+  "need": 40,
+  "text": "Play 40 Pursuivant cards",
+  "tier": "early"
+ },
+ "pv_burn_the_book": {
+  "cls": "pursuivant",
+  "key": "ward_stripped",
+  "kind": "tally",
+  "need": 20,
+  "text": "Strip 20 Ward from foes",
+  "tier": "early"
+ },
+ "pv_burning_quarrel": {
+  "cls": "pursuivant",
+  "key": "conj",
+  "kind": "tally",
+  "need": 40,
+  "text": "Set off 40 Conjunctions",
+  "tier": "progress"
+ },
+ "pv_called_shot": {
+  "cls": "pursuivant",
+  "key": "hit_pursuivant",
+  "kind": "tally",
+  "need": 25,
+  "text": "Deal 25 or more damage in one hit with the Pursuivant",
+  "tier": "progress"
+ },
+ "pv_clean_the_lock": {
+  "cls": "pursuivant",
+  "key": "vows:2",
+  "kind": "progress",
+  "need": 1,
+  "text": "Win a descent with 2 or more vows sworn",
+  "tier": "hard"
+ },
+ "pv_cleansing_flame": {
+  "cls": "pursuivant",
+  "key": "confess",
+  "kind": "tally",
+  "need": 10,
+  "text": "Make foes Confess 10 times",
+  "tier": "early"
+ },
+ "pv_cleansing_rain": {
+  "cls": "pursuivant",
+  "key": "apply_fire",
+  "kind": "tally",
+  "need": 40,
+  "text": "Lay 40 Fire on foes",
+  "tier": "early"
+ },
+ "pv_cranequin_drill": {
+  "cls": "pursuivant",
+  "key": "pathruns_arbalester",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with an Arbalester Pursuivant in the company",
+  "tier": "hard"
+ },
+ "pv_cranked_tight": {
+  "cls": "pursuivant",
+  "key": "pathlevel:arbalester",
+  "kind": "progress",
+  "need": 4,
+  "text": "Raise an Arbalester Pursuivant to level 4",
+  "tier": "early"
+ },
+ "pv_deep_draw": {
+  "cls": "pursuivant",
+  "key": "pathwins_arbalester",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Arbalester Pursuivant in the company",
+  "tier": "progress"
+ },
+ "pv_dipped_quarrel": {
+  "cls": "pursuivant",
+  "key": "shots",
+  "kind": "tally",
+  "need": 150,
+  "text": "Loose 150 Shots",
+  "tier": "progress"
+ },
+ "pv_double_charge": {
+  "cls": "pursuivant",
+  "key": "shots",
+  "kind": "fight",
+  "need": 5,
+  "text": "Loose 5 Shots in a single fight",
+  "tier": "progress"
+ },
+ "pv_empty_quiver": {
+  "cls": "pursuivant",
+  "key": "last_stand",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a fight with only one hero standing",
+  "tier": "hard"
+ },
+ "pv_execution_bolt": {
+  "cls": "pursuivant",
+  "key": "shots",
+  "kind": "tally",
+  "need": 20,
+  "text": "Loose 20 Shots",
+  "tier": "early"
+ },
+ "pv_fire_lance_bolt": {
+  "cls": "pursuivant",
+  "key": "pathwins_arbalester",
+  "kind": "tally",
+  "need": 3,
+  "text": "Win 3 fights with an Arbalester Pursuivant in the company",
+  "tier": "early"
+ },
+ "pv_from_the_ashes": {
+  "cls": "pursuivant",
+  "key": "shots",
+  "kind": "tally",
+  "need": 150,
+  "text": "Loose 150 Shots",
+  "tier": "progress"
+ },
+ "pv_heretics_stake": {
+  "cls": "pursuivant",
+  "key": "pathruns_pyrewarden",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with a Pyrewarden Pursuivant in the company",
+  "tier": "hard"
+ },
+ "pv_hissing_quarrel": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "tally",
+  "need": 120,
+  "text": "Deal 120 damage with Pierce",
+  "tier": "early"
+ },
+ "pv_hold_steady": {
+  "cls": "pursuivant",
+  "key": "dmg_pursuivant",
+  "kind": "tally",
+  "need": 300,
+  "text": "Deal 300 damage with the Pursuivant",
+  "tier": "early"
+ },
+ "pv_hunters_patience": {
+  "cls": "pursuivant",
+  "key": "hit_pursuivant",
+  "kind": "tally",
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Pursuivant",
+  "tier": "progress"
+ },
+ "pv_iron_collar": {
+  "cls": "pursuivant",
+  "key": "pathruns_inquisitor",
+  "kind": "tally",
+  "need": 1,
+  "text": "Win a descent with an Inquisitor Pursuivant in the company",
+  "tier": "hard"
+ },
+ "pv_kindling_line": {
+  "cls": "pursuivant",
+  "key": "pathlevel:pyrewarden",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise a Pyrewarden Pursuivant to level 6",
+  "tier": "progress"
+ },
+ "pv_line_them_up": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "fight",
+  "need": 40,
+  "text": "Deal 40 damage with Pierce in a single fight",
+  "tier": "hard"
+ },
+ "pv_lined_up": {
+  "cls": "pursuivant",
+  "key": "spans",
+  "kind": "tally",
+  "need": 25,
+  "text": "Span the bow 25 times",
+  "tier": "early"
+ },
+ "pv_long_shot": {
+  "cls": "pursuivant",
+  "key": "shape_delve",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win a Delve",
+  "tier": "progress"
+ },
+ "pv_nailing_shot": {
+  "cls": "pursuivant",
+  "key": "level:pursuivant",
+  "kind": "progress",
+  "need": 5,
+  "text": "Raise a Pursuivant to level 5",
+  "tier": "early"
+ },
+ "pv_no_sanctuary": {
+  "cls": "pursuivant",
+  "key": "pathlevel:inquisitor",
+  "kind": "progress",
+  "need": 6,
+  "text": "Raise an Inquisitor Pursuivant to level 6",
+  "tier": "progress"
+ },
+ "pv_ordeal_by_fire": {
+  "cls": "pursuivant",
+  "key": "pathlevel:inquisitor",
+  "kind": "progress",
+  "need": 4,
+  "text": "Raise an Inquisitor Pursuivant to level 4",
+  "tier": "early"
+ },
+ "pv_patient_hunter": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "tally",
+  "need": 500,
+  "text": "Deal 500 damage with Pierce",
+  "tier": "progress"
+ },
+ "pv_pitch_soaked_bolt": {
+  "cls": "pursuivant",
+  "key": "apply_water",
+  "kind": "tally",
+  "need": 30,
+  "text": "Lay 30 Water on foes",
+  "tier": "early"
+ },
+ "pv_prickers_needle": {
+  "cls": "pursuivant",
+  "key": "confess",
+  "kind": "fight",
+  "need": 6,
+  "text": "Make foes Confess 6 times in a single fight",
+  "tier": "hard"
+ },
+ "pv_pursuivants_writ": {
+  "cls": "pursuivant",
+  "key": "pathlevel:inquisitor",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise an Inquisitor Pursuivant to level 10",
+  "tier": "hard"
+ },
+ "pv_pyre_of_the_damned": {
+  "cls": "pursuivant",
+  "key": "apply_fire",
+  "kind": "fight",
+  "need": 30,
+  "text": "Lay 30 Fire in a single fight",
+  "tier": "hard"
+ },
+ "pv_pyre_watch": {
+  "cls": "pursuivant",
+  "key": "pathlevel:pyrewarden",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Pyrewarden Pursuivant to level 10",
+  "tier": "hard"
+ },
+ "pv_reliquary_bolt": {
+  "cls": "pursuivant",
+  "key": "kill_warded",
+  "kind": "tally",
+  "need": 25,
+  "text": "Slay 25 warded foes",
+  "tier": "progress"
+ },
+ "pv_shepherds_shot": {
+  "cls": "pursuivant",
+  "key": "shape_escort",
+  "kind": "feat",
+  "need": 1,
+  "text": "Win an Escort",
+  "tier": "progress"
+ },
+ "pv_siege_engine": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "fight",
+  "need": 40,
+  "text": "Deal 40 damage with Pierce in a single fight",
+  "tier": "hard"
+ },
+ "pv_silence_the_caster": {
+  "cls": "pursuivant",
+  "key": "pathwins_inquisitor",
+  "kind": "tally",
+  "need": 10,
+  "text": "Win 10 fights with an Inquisitor Pursuivant in the company",
+  "tier": "progress"
+ },
+ "pv_spark_rod": {
+  "cls": "pursuivant",
+  "key": "dmg_pursuivant",
+  "kind": "tally",
+  "need": 2000,
+  "text": "Deal 2000 damage with the Pursuivant",
+  "tier": "progress"
+ },
+ "pv_standing_accusation": {
+  "cls": "pursuivant",
+  "key": "pierce",
+  "kind": "tally",
+  "need": 500,
+  "text": "Deal 500 damage with Pierce",
+  "tier": "progress"
+ },
+ "pv_steady_the_stock": {
+  "cls": "pursuivant",
+  "key": "hit_pursuivant",
+  "kind": "tally",
+  "need": 30,
+  "text": "Deal 30 or more damage in one hit with the Pursuivant",
+  "tier": "progress"
+ },
+ "pv_stripped_bare": {
+  "cls": "pursuivant",
+  "key": "pathlevel:inquisitor",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise an Inquisitor Pursuivant to level 10",
+  "tier": "hard"
+ },
+ "pv_the_arbalest": {
+  "cls": "pursuivant",
+  "key": "pathlevel:arbalester",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise an Arbalester Pursuivant to level 10",
+  "tier": "hard"
+ },
+ "pv_the_long_hunt": {
+  "cls": "pursuivant",
+  "key": "shots",
+  "kind": "fight",
+  "need": 8,
+  "text": "Loose 8 Shots in a single fight",
+  "tier": "hard"
+ },
+ "pv_the_pricking": {
+  "cls": "pursuivant",
+  "key": "ward_stripped",
+  "kind": "tally",
+  "need": 120,
+  "text": "Strip 120 Ward from foes",
+  "tier": "progress"
+ },
+ "pv_trial_by_water": {
+  "cls": "pursuivant",
+  "key": "pathlevel:pyrewarden",
+  "kind": "progress",
+  "need": 10,
+  "text": "Raise a Pyrewarden Pursuivant to level 10",
+  "tier": "hard"
+ },
+ "pv_under_oath": {
+  "cls": "pursuivant",
+  "key": "confess",
+  "kind": "tally",
+  "need": 60,
+  "text": "Make foes Confess 60 times",
+  "tier": "progress"
+ },
+ "pv_volley": {
+  "cls": "pursuivant",
+  "key": "pathlevel:arbalester",
+  "kind": "progress",
+  "need": 4,
+  "text": "Raise an Arbalester Pursuivant to level 4",
+  "tier": "early"
+ },
+ "pv_vow_of_silver": {
+  "cls": "pursuivant",
+  "key": "vows:2",
+  "kind": "progress",
+  "need": 1,
+  "text": "Win a descent with 2 or more vows sworn",
+  "tier": "hard"
+ },
+ "pv_wind_and_hold": {
+  "cls": "pursuivant",
+  "key": "pathwins_arbalester",
+  "kind": "tally",
+  "need": 3,
+  "text": "Win 3 fights with an Arbalester Pursuivant in the company",
+  "tier": "early"
  },
  "return_to_sender": {
   "cls": "hexweaver",

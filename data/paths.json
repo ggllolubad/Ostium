@@ -1,5 +1,5 @@
 {
- "_doc": "The paths' level-4 riders, level-10 masteries and the 42 deck-into-path hybrids (design doc 'Ostium: paths that claim the deck', Cole 2026-12-09). This file is the source: edit it here. Rider fx run each time a card of the path is played: 'aim' foe = the card's foe or the front foe, hero = the card's hero or the most wounded, self = the player. Masteries and hybrids are rules in scripts/paths.gd keyed by these names.",
+ "_doc": "The paths' level-4 riders, level-10 masteries and the 54 deck-into-path hybrids (design doc 'Ostium: paths that claim the deck', Cole 2026-12-09). This file is the source: edit it here. Rider fx run each time a card of the path is played: 'aim' foe = the card's foe or the front foe, hero = the card's hero or the most wounded, self = the player. Masteries and hybrids are rules in scripts/paths.gd keyed by these names.",
  "paths": {
   "apothecary": {
    "cls": "alchemist",
@@ -455,6 +455,127 @@
     "name": "Always Whole",
     "text": "while you hold all six courses, your held stacks do not fade."
    }
+  },
+  "arbalester": {
+   "cls": "pursuivant",
+   "name": "Arbalester",
+   "ink": "6b5a2e",
+   "rider": {
+    "text": "Pierce 1.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "pierce",
+      "n": 1
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Brace of Bows",
+    "text": "your bow holds two Spans, so two Shots can go in one Ordo with no Span between them, once both are loaded."
+   }
+  },
+  "inquisitor": {
+   "cls": "pursuivant",
+   "name": "Inquisitor",
+   "ink": "6b5a2e",
+   "rider": {
+    "text": "If its foe has Ward or has Confessed, it takes 2.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 2,
+      "if": "t.ward|t.confessed"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Put to the Question",
+    "text": "Confess steps a resistance down two levels (immune to normal, resists to weak)."
+   }
+  },
+  "pyrewarden": {
+   "cls": "pursuivant",
+   "name": "Pyrewarden",
+   "ink": "6b5a2e",
+   "rider": {
+    "text": "The foe behind its foe gains 1 stack of the largest course on its foe.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "apply",
+      "e": "largest",
+      "n": 1,
+      "attr": "stable",
+      "to": "behind"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "The Stake",
+    "text": "a foe that dies carrying Fire passes all of it to the foe behind it."
+   }
+  },
+  "hookman": {
+   "cls": "billman",
+   "name": "Hookman",
+   "ink": "5a4433",
+   "rider": {
+    "text": "If its foe was moved this round, it takes 2.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "dmg",
+      "n": 2,
+      "if": "t.moved"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Undertow",
+    "text": "each time any hero moves a foe, one Stable stack on it becomes Volatile (once per foe each round)."
+   }
+  },
+  "shieldmate": {
+   "cls": "billman",
+   "name": "Shieldmate",
+   "ink": "5a4433",
+   "rider": {
+    "text": "The hero in front of you gains 2 Block (you, if no hero is in front).",
+    "aim": "self",
+    "fx": [
+     {
+      "t": "block",
+      "n": 2,
+      "to": "in_front_or_self"
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Shoulder to Shoulder",
+    "text": "each time the hero in front of you plays an attack, your next hit deals 3 more (up to 9 a round)."
+   }
+  },
+  "breaker": {
+   "cls": "billman",
+   "name": "Breaker",
+   "ink": "5a4433",
+   "rider": {
+    "text": "Its foe loses up to 2 Block.",
+    "aim": "foe",
+    "fx": [
+     {
+      "t": "consume",
+      "s": "block",
+      "up_to": 2
+     }
+    ]
+   },
+   "mastery": {
+    "name": "Splitter",
+    "text": "a foe your card leaves with no Block and no Armor is Vulnerable for 1 round (once per foe each round)."
+   }
   }
  },
  "hybrids": {
@@ -583,6 +704,42 @@
   },
   "whole>mouth": {
    "text": "While Whole, every stack you give is Volatile."
+  },
+  "arbalester>inquisitor": {
+   "text": "A Shot at a foe with Ward strips all of it before the hit."
+  },
+  "arbalester>pyrewarden": {
+   "text": "Your Pierce also lays 1 Fire on the foe it reaches."
+  },
+  "inquisitor>arbalester": {
+   "text": "Stripping 3 or more Ward with one card Spans your bow."
+  },
+  "inquisitor>pyrewarden": {
+   "text": "A foe that Confesses to Fire or Water gains 1 of it."
+  },
+  "pyrewarden>arbalester": {
+   "text": "A Shot at a foe carrying Fire gains Pierce 2."
+  },
+  "pyrewarden>inquisitor": {
+   "text": "Confessing a foe to a course it carries Conjoins one stack of it."
+  },
+  "hookman>shieldmate": {
+   "text": "Pulling a foe that means to strike the hero in front of you gives them 3 Block."
+  },
+  "hookman>breaker": {
+   "text": "A foe you move loses 2 Block."
+  },
+  "shieldmate>hookman": {
+   "text": "Swapping forward with the hero in front of you pulls the nearest foe beyond rank 1 forward 1."
+  },
+  "shieldmate>breaker": {
+   "text": "Your sweeps also give the hero in front of you 2 Block."
+  },
+  "breaker>hookman": {
+   "text": "Breaking a foe's Block to 0 pulls it forward 1 (once per foe each round)."
+  },
+  "breaker>shieldmate": {
+   "text": "Breaking a foe's Block to 0 gives the hero in front of you 3 Block."
   }
  }
 }

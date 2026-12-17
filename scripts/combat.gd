@@ -54,7 +54,12 @@ static func _blank_unit(s: Dictionary) -> Dictionary:
 	return {"id": id, "hp": 1, "max_hp": 1, "block": 0, "armor": 0, "plate": 0, "ward": 0, "dead": false, "elements": el, "fresh": fr,
 		"st": {"bleed": 0, "stun": 0, "mark": 0, "vulnerable": 0, "might": 0, "focus": 0, "momentum": 0, "riposte": 0,
 			"taunt": 0, "tenacity": 0, "freeze": 0, "freeze_bonus": 0, "neuro": 0, "silence": 0, "blight": 0, "lockdown": 0,
-			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0, "telltale": 0},
+			"thorns": 0, "dodge": 0, "regen": 0, "hex": 0, "doom": 0, "fortify": 0, "anchor": 0, "cap": 0, "charge": 0, "empower": 0, "thrift": 0, "twice": 0, "telltale": 0,
+			# the Pursuivant and the Billman (2026-12-17): the bow's Span, the next Shot's bonuses, and round flags
+			"spanned": 0, "bow_extra": 0, "fouled": 0, "shot_dmg": 0, "shot_dmg_fight": 0, "shot_pierce": 0, "pierce_plus": 0,
+			"shot_cheap": 0, "stake": 0, "unfallen": 0, "schiltron": 0, "shatterpoint": 0, "shoulder": 0, "auto_da_fe": 0, "bridle": 0, "book_of_names": 0, "net": 0,
+			"notch": 0, "exposed": 0, "lined": 0, "dull": 0},
+		"confess": {},
 		"hollow": false, "moved": false, "guarded_by": -1, "postponed": false, "turned": -1, "omen": 0, "scars": 0,
 		"held": {"fire": 0, "frost": 0, "lightning": 0, "water": 0, "toxin": 0, "void": 0}}
 
@@ -215,6 +220,8 @@ static func elements_on(u: Dictionary) -> int:
 
 # ------------------------------------------------------------------ round flow
 static func start_round(s: Dictionary) -> void:
+	if int(s.get("front_id", -1)) == -1:
+		_front_check(s)   # the foe that opens the fight in rank 1 did not "come into" it
 	s.round += 1
 	var prime_kept: int = int(s.get("prime", 0))
 	s.prime = 0
@@ -233,6 +240,7 @@ static func start_round(s: Dictionary) -> void:
 	s.primes_consumed = 0
 	s.primed_actions = 0
 	s.reactions_round = 0
+	s.broke_block_round = 0
 	s.last_target = -1
 	for u in s.heroes + s.enemies:
 		u.plate = armor_cap(u)   # Armor is plating that refills every round (playtest 2026-11-29)
@@ -250,6 +258,8 @@ static func start_round(s: Dictionary) -> void:
 		h.flask_round = false
 		h.lost_round = 0
 		h.took_round = {}
+		h.spanned_start = int(h.st.get("spanned", 0))   # "if your bow was Spanned when the round began"
+		h.moved_foes = 0
 	s.flasks_last = int(s.get("flasks_used", 0))   # read by the Dosing Spoon
 	s.flasks_used = 0
 	s.belt += s.get("belt_next", [])
@@ -614,6 +624,11 @@ static func cost_of(s: Dictionary, h: Dictionary, cid: String) -> int:
 		cost -= off
 	if c.get("kw", []).has("Wake"):
 		cost -= Relics.wake_off(s)   # Pyre Tongs
+	if not h.is_empty():
+		if c.has("free_if") and cond(s, h, h, String(c.free_if), {}):
+			cost = 0   # The Arbalest: the Windlass costs 0
+		if c.get("kw", []).has("Shot") and int(h.st.get("shot_cheap", 0)) > 0:
+			cost -= 1   # Bolt After Bolt: the next Shot this round costs 1 less
 	if cost > 0 and not h.is_empty() and h.st.get("thrift", 0) > 0:
 		cost -= 1
 	return max(0, cost)
@@ -660,6 +675,9 @@ static func check_action(s: Dictionary, a: Dictionary) -> String:
 	# Kindled: plays only when a card has been exhausted before it in this Ordo, by any hero
 	if a.source == "hand" and c.get("kw", []).has("Kindled") and not a.get("echo", false) and int(s.get("ordo_burnt", 0)) < 1:
 		return "Kindled: no card has been exhausted before it in the Ordo"
+	# Shot (2026-12-17): needs the bow Spanned when it resolves; a Span earlier in the Ordo loads it in time
+	if c.get("kw", []).has("Shot") and int(h.st.get("spanned", 0)) < 1 and a.source != "belt":
+		return "Shot: the bow is not Spanned"
 	# "Pay N HP:" (Cole, 2026-12-11): a hero's own cards never take him below 1 HP, so a price he cannot pay in full
 	# is not paid at all and the card does nothing
 	if int(c.get("pay", 0)) > 0 and int(h.hp) - 1 < int(c.pay):
@@ -894,7 +912,12 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 			opened = tu   # Laid Open: this action against it resolves twice
 			tu.st.twice = 0
 	var prime0: int = int(ctx.get("prime", 0))
+	ctx.prime_on = prime0   # Called Shot reads the Prime spent on it
+	if c.get("kw", []).has("Shot"):
+		_shot_begins(s, h, c, targets, ctx, a.get("echo", false))
 	_exec(s, h, c, targets, ctx, neuro)
+	if ctx.get("shot", false) and not ctx.get("pierced", false) and int(ctx.get("pierce_bonus", 0)) > 0 and s.outcome == "":
+		_pierce(s, h, c, {"t": "pierce", "n": 0}, ctx)   # a Shot with no Pierce of its own still takes what it was given
 	if a.get("source", "") == "belt" and Relics.flask_used(s) and s.outcome == "" and not h.dead:
 		_ev(s, {"t": "status", "unit": h.id, "text": "Glass-Blower's Pipe: again"})
 		_exec(s, h, c, _targets_for(s, h, c, a), {"x": 0, "half": false, "prime": 0}, false)
@@ -930,6 +953,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	elif not a.get("echo", false):
 		var subj: Dictionary = targets[0] if targets.size() > 0 and targets[0] != h else {}
 		_rite_fire(s, "play", subj, h.id, "only", {"kw": c.get("kw", []), "cat": c.get("cat", "physical"), "handoff": ctx.get("handoff", false),
+			"attack": c.get("target", "") in ["enemy", "all_enemies"] and _deals_damage(c),
 			"cost": ctx.get("cost", 0), "base_cost": ctx.get("base_cost", 0), "heroes_before": ctx.get("heroes_before", 0)})
 	if c.get("kw", []).has("Rite") and c.has("rite") and not a.get("echo", false):
 		s.rites.append({"uid": s.next_id, "owner": h.id, "rite": c.rite, "name": c.name, "cat": c.get("cat", "physical"), "from_round": s.round})
@@ -960,6 +984,11 @@ static func resolve_echoes(s: Dictionary) -> void:
 		var targets := _targets_for(s, h, c, e)
 		var ectx := {"x": e.get("x", 0), "half": true, "prime": int(e.get("prime", 0)), "cost": int(e.get("cost", 0)),
 			"base_cost": max(0, int(c.cost)), "echo_pos": e.get("echo_pos", 0), "echo_spent_before": e.get("echo_spent_before", 0)}
+		if c.get("kw", []).has("Shot"):
+			if int(h.st.get("spanned", 0)) < 1:
+				_ev(s, {"t": "fizzle", "unit": h.id, "text": "%s (Echo) fizzles: the bow is not Spanned" % c.name})
+				continue   # an Echo of a Shot needs a fresh Span
+			_shot_begins(s, h, c, targets, ectx, true)
 		_exec(s, h, c, targets, ectx, false)
 		if int(ectx.prime) > 0 and ectx.get("prime_used", false):
 			_prime_spent(s, int(ectx.prime))   # an Echo that kept its Prime spends it again
@@ -1001,6 +1030,139 @@ static func resolve_sly(s: Dictionary) -> void:
 			resolve_player_action(s, a)
 			if s.outcome != "":
 				return
+
+# ------------------------------------------------------------------ the bow (the Pursuivant, 2026-12-17)
+## How many Spans a hero's bow holds: one, two with Brace of Bows (the Arbalester's mastery), one more under The Arbalest.
+static func span_cap(h: Dictionary) -> int:
+	return 1 + (1 if Paths.has_m(h, "arbalester") else 0) + int(h.get("st", {}).get("bow_extra", 0))
+
+## Span: the bow becomes Spanned, up to what it holds. A Fouled Bolt drawn this round spoils the next Span.
+static func _span(s: Dictionary, h: Dictionary, n: int) -> void:
+	if n <= 0 or h.get("side", "") != "hero":
+		if n < 0:
+			h.st.spanned = max(0, int(h.st.spanned) + n)
+		return
+	if int(h.st.get("fouled", 0)) > 0:
+		h.st.fouled = int(h.st.fouled) - 1
+		_ev(s, {"t": "status", "unit": h.id, "text": "Fouled: the Span fails"})
+		_log(s, "%s's bolt is fouled; the Span fails." % h.name)
+		return
+	var before: int = int(h.st.spanned)
+	h.st.spanned = min(span_cap(h), before + n)
+	if h.st.spanned > before:
+		tally(s, "spans", h.st.spanned - before)
+		_ev(s, {"t": "status", "unit": h.id, "text": "Spanned", "sfx": "status.spanned"})
+		_log(s, "%s spans the bow." % h.name)
+
+## A Shot uses the Span and takes the bonuses waiting for the next Shot.
+static func _shot_begins(s: Dictionary, h: Dictionary, c: Dictionary, targets: Array, ctx: Dictionary, echo: bool) -> void:
+	h.st.spanned = max(0, int(h.st.spanned) - 1)
+	ctx.shot = true
+	if not echo:
+		ctx.first_bonus = int(ctx.get("first_bonus", 0)) + int(h.st.shot_dmg) + int(h.st.shot_dmg_fight)
+		ctx.pierce_bonus = int(h.st.shot_pierce) + int(h.st.pierce_plus)
+		h.st.shot_dmg = 0
+		h.st.shot_dmg_fight = 0
+		h.st.shot_pierce = 0
+		h.st.shot_cheap = 0
+		tally(s, "shots")
+	else:
+		ctx.pierce_bonus = int(h.st.pierce_plus)
+	var t: Dictionary = targets[0] if targets.size() > 0 else {}
+	Paths.shot_begins(s, h, t, ctx)
+
+## The foes standing behind `t` in rank order (a wide foe counts once).
+static func behind_of(s: Dictionary, t: Dictionary) -> Array:
+	var arr: Array = side_arr(s, t)
+	var i := arr.find(t)
+	return [] if i < 0 else arr.slice(i + 1)
+
+## Pierce N: after the hit, the foe directly behind the card's target takes N, plus any damage the target could not take
+## because it died ("all": every foe behind). Physical, so Block stops it, unless the card names a course: then the
+## course it carries is laid on that foe too.
+static func _pierce(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary, ctx: Dictionary) -> void:
+	ctx.pierced = true
+	var line: Array = ctx.get("behind", [])
+	var main: Dictionary = ctx.get("main", {})
+	if line.is_empty() and not main.is_empty() and not main.get("dead", false):
+		line = behind_of(s, main)   # a rider's Pierce, or a Pierce with no hit before it
+	var n: int = _amt(s, actor, main, fx, ctx) + int(ctx.get("pierce_bonus", 0)) + Paths.pierce_bonus(s, actor, main, ctx)
+	var carry: int = int(ctx.get("overkill", 0))
+	var all: bool = fx.get("all", false) or int(main.get("st", {}).get("lined", 0)) > 0   # Set Them in a Row
+	var hits := 0
+	for e in line:
+		if typeof(e) != TYPE_DICTIONARY or e.get("dead", true) or e.get("side", "") != "enemy":
+			continue
+		var amount: int = n + carry
+		if amount > 0:
+			amount += _take_prime(ctx)
+			var dealt := _attack(s, actor, e, amount, true, {})
+			ctx.dealt = int(ctx.get("dealt", 0)) + dealt
+			tally(s, "pierce", dealt)
+			if e.dead:
+				ctx.pierce_killed = true
+				ctx.killed = true
+		if fx.has("e") and not e.dead:
+			_apply_element(s, actor, e, String(fx.e) if String(fx.e) != "chosen" else _chosen_course(ctx, main), int(fx.get("en", 1)), String(fx.get("attr", "stable")))
+		Paths.pierced(s, actor, e)
+		hits += 1
+		carry = 0
+		if not all:
+			break
+	if hits > 0:
+		_ev(s, {"t": "status", "unit": actor.id, "text": "Pierce"})
+
+## The course the player chose when queuing the card; unchosen (the bots), the target's largest course, else Fire.
+static func _chosen_course(ctx: Dictionary, t: Dictionary) -> String:
+	var pick: int = int(ctx.get("course", -1))
+	if pick >= 0 and pick < Data.ELEMENTS.size():
+		return Data.ELEMENTS[pick]
+	var best := _largest(t, false) if not t.is_empty() and t.has("elements") else ""
+	return best if best != "" else "fire"
+
+# ------------------------------------------------------------------ Confess (the Pursuivant, 2026-12-17)
+## A Confessed foe's resistance to a course steps down one level (two under Put to the Question) while it lasts:
+## immune to resists, resists to normal, normal to weak. "physical" is a course for this.
+const RESIST_STEPS := ["immune", "resist", "", "weak"]
+
+static func res_of(t: Dictionary, e: String) -> String:
+	var r: String = String(t.get("resist", {}).get(e, ""))
+	var cf: Dictionary = t.get("confess", {})
+	if not cf.has(e) or int(cf[e].get("rounds", 0)) <= 0:
+		return r
+	var i: int = RESIST_STEPS.find(r)
+	return RESIST_STEPS[min(RESIST_STEPS.size() - 1, i + int(cf[e].get("steps", 1)))]
+
+## The course a foe Confesses to when no one chose (the bots): what it resists most, physical first if the card allows.
+static func _confess_default(t: Dictionary, phys: bool) -> String:
+	var res: Dictionary = t.get("resist", {})
+	if phys and String(res.get("physical", "")) in ["resist", "immune"]:
+		return "physical"
+	for lvl in ["immune", "resist"]:
+		for el in Data.ELEMENTS:
+			if String(res.get(el, "")) == lvl:
+				return el
+	var best := _largest(t, false)
+	return best if best != "" else "fire"
+
+static func confessed(t: Dictionary) -> bool:
+	for e in t.get("confess", {}):
+		if int(t.confess[e].get("rounds", 0)) > 0:
+			return true
+	return false
+
+static func _confess(s: Dictionary, actor: Dictionary, t: Dictionary, e: String, rounds: int) -> void:
+	if t.get("side", "") != "enemy" or t.dead:
+		return
+	if not t.has("confess"):
+		t.confess = {}
+	var steps: int = 2 if Paths.has_m(actor, "inquisitor") else 1   # Put to the Question
+	var cur: Dictionary = t.confess.get(e, {})
+	t.confess[e] = {"rounds": max(rounds, int(cur.get("rounds", 0))), "steps": max(steps, int(cur.get("steps", 0))), "fresh": true}
+	tally(s, "confess")
+	_ev(s, {"t": "status", "unit": t.id, "text": "Confesses: " + ("Physical" if e == "physical" else Data.ELEMENT_STATUS[e])})
+	_log(s, "%s confesses to %s." % [t.name, e])
+	Paths.confessed(s, actor, t, e)
 
 static func _grew(s: Dictionary, key: String) -> void:
 	if not s.has("grown"):
@@ -1213,6 +1375,9 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 	elif name.begins_with("m."):
 		u = ctx.get("main", {})
 		key = name.substr(2)
+	elif name.begins_with("f."):
+		u = in_front_of(s, actor)   # the hero in front of you ({} in rank 1: every read is 0)
+		key = name.substr(2)
 	match key:
 		"x": return ctx.get("x", 0)
 		"lost": return ctx.get("lost", 0)
@@ -1234,6 +1399,39 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 		"first": return 1 if int(s.get("ordo_pos", 0)) == 1 and not ctx.get("half", false) else 0
 		"last": return 1 if int(s.get("ordo_pos", 0)) >= int(s.get("ordo_len", 0)) and not ctx.get("half", false) else 0
 		"consumed": return ctx.get("consumed", 0)
+		"ward_foes": return ctx.get("ward_foes", 0)            # foes this card took Ward from
+		"armor_lost": return ctx.get("armor_lost", 0)          # Armor this card broke
+		"handoff_front":
+			# the hero in front of you acted just before this card
+			var fr := in_front_of(s, actor)
+			return 1 if ctx.get("handoff", false) and not ctx.get("half", false) and not fr.is_empty() and int(s.get("prev_actor", -1)) == int(fr.id) else 0
+		"broke_block": return s.get("broke_block_round", 0)    # foes made to lose Block this round
+		"foes_block":
+			var n := 0
+			for e in s.enemies:
+				if not e.dead and int(e.block) > 0:
+					n += 1
+			return n
+		"foes_armor":
+			var n := 0
+			for e in s.enemies:
+				if not e.dead and int(e.armor) > 0:
+					n += 1
+			return n
+		"ward_lost": return ctx.get("ward_lost", 0)            # Ward this card took, all foes together
+		"pierce_killed": return 1 if ctx.get("pierce_killed", false) else 0
+		"prime_on": return ctx.get("prime_on", 0)              # the Prime that was waiting for this card
+		"foes_fire":
+			var n := 0
+			for e in s.enemies:
+				if not e.dead and e.elements.fire > 0:
+					n += 1
+			return n
+		"vessel_kinds":
+			for h in s.heroes:
+				if h.get("key", "") == "vessel" and not h.dead:
+					return q(s, h, h, "held_kinds", ctx)
+			return 0
 		"dealt": return ctx.get("dealt", 0)
 		"killed": return 1 if ctx.get("killed", false) else 0
 		"prime_count": return s.get("primes_consumed", 0)
@@ -1373,6 +1571,11 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 			var it := intent_of(u) if u.side == "enemy" else {}
 			return 1 if u.side == "enemy" and strikes(s, u, actor) else 0
 		"moved": return 1 if u.moved else 0
+		"spanned": return u.st.get("spanned", 0)
+		"moved_foes": return u.get("moved_foes", 0)
+		"spanned_start": return u.get("spanned_start", 0)
+		"confessed": return 1 if confessed(u) else 0
+		"behind": return behind_of(s, u).size()
 		"exhaust", "discard", "hand", "draw":
 			var n: int = u.get(key, []).size()
 			# the Ordo preview (simulate) never commits the planned cards, so it sees them still in hand and not yet
@@ -1410,10 +1613,22 @@ static func marked(s: Dictionary, u: Dictionary) -> int:
 static func cond(s: Dictionary, actor: Dictionary, t: Dictionary, c: String, ctx: Dictionary) -> bool:
 	if c == "":
 		return true
-	for part in c.split("&"):
-		if not _cond1(s, actor, t, part.strip_edges(), ctx):
-			return false
-	return true
+	for alt in c.split("|"):   # "a|b&c": a, or b and c
+		var ok := true
+		for part in alt.split("&"):
+			if not _cond1(s, actor, t, part.strip_edges(), ctx):
+				ok = false
+				break
+		if ok:
+			return true
+	return false
+
+## The hero standing directly in front of `u` (rank one nearer the foes), or {} in rank 1.
+static func in_front_of(s: Dictionary, u: Dictionary) -> Dictionary:
+	if u.is_empty() or u.get("side", "") != "hero":
+		return {}
+	var i: int = s.heroes.find(u)
+	return s.heroes[i - 1] if i > 0 and not s.heroes[i - 1].dead else {}
 
 static func _cond1(s: Dictionary, actor: Dictionary, t: Dictionary, c: String, ctx: Dictionary) -> bool:
 	for op in [">=", "<=", "==", "!=", ">", "<"]:
@@ -1521,6 +1736,65 @@ static func _fx_targets(s: Dictionary, actor: Dictionary, fx: Dictionary, base: 
 		"front_enemy":
 			var arr: Array = s.enemies if actor.side == "hero" else s.heroes
 			return [arr[0]] if arr.size() > 0 else []
+		"rear_enemy":
+			var arr: Array = s.enemies if actor.side == "hero" else s.heroes
+			return [arr[arr.size() - 1]] if arr.size() > 0 else []
+		"behind_all":
+			# the card's target and every foe behind it
+			var o := []
+			for t in base:
+				if not o.has(t):
+					o.append(t)
+				for b in behind_of(s, t):
+					if not o.has(b):
+						o.append(b)
+			return o
+		"and_behind":
+			var o := []
+			for t in base:
+				if not o.has(t):
+					o.append(t)
+				var bl := behind_of(s, t)
+				if not bl.is_empty() and not o.has(bl[0]):
+					o.append(bl[0])
+			return o
+		"only_behind_all":
+			var o := []
+			for t in base:
+				for b in behind_of(s, t):
+					if not o.has(b):
+						o.append(b)
+			return o
+		"in_front_or_self":
+			var f := in_front_of(s, actor)
+			return [f] if not f.is_empty() else [actor]
+		"victim":
+			# the hero the card's foe means to strike (after Taunt and Guard)
+			var o := []
+			for t in base:
+				if t.get("side", "") == "enemy":
+					for h in s.heroes:
+						if strikes(s, t, h) and not o.has(h):
+							o.append(h)
+			return o
+		"most_afflicted":
+			var best: Dictionary = {}
+			for h in s.heroes:
+				if not h.dead and (best.is_empty() or _debuff_count(h) > _debuff_count(best)):
+					best = h
+			return [best] if not best.is_empty() else []
+		"ranks":
+			# the foes in the listed ranks ("r": [1, 2]); "r_x": ranks 1 to X (at most 4)
+			var arr: Array = s.enemies if actor.side == "hero" else s.heroes
+			var rr: Array = fx.get("r", [])
+			var o := []
+			for u in arr:
+				if u.dead:
+					continue
+				for r in ranks_of(s, u):
+					if rr.has(r) and not o.has(u):
+						o.append(u)
+			return o
 		"front2":
 			var arr: Array = s.enemies if actor.side == "hero" else s.heroes
 			return arr.slice(0, 2)
@@ -1566,9 +1840,17 @@ static func _exec(s: Dictionary, actor: Dictionary, c: Dictionary, targets: Arra
 			return
 		if fx.t == "dmg" and fx.get("bonus", false):
 			continue   # folded into the hit before it (see below)
+		if fx.get("r_x", false):
+			fx = fx.duplicate()
+			fx.r = range(1, min(4, int(ctx.get("x", 0))) + 1)   # "the foes in ranks 1 to X"
 		var tl := _fx_targets(s, actor, fx, targets)
-		if fx.t in ["self_block", "self_status", "armor", "advance", "retreat", "attune", "attune_to", "prime", "energy", "omen", "self_dmg", "self_stress", "to_front"] and not fx.has("to"):
+		if fx.t in ["self_block", "self_status", "armor", "advance", "retreat", "attune", "attune_to", "prime", "energy", "omen", "self_dmg", "self_stress", "to_front", "span"] and not fx.has("to"):
 			tl = [actor]
+		if fx.t == "pierce":
+			# Pierce runs once for the card, along the line behind its target (see _pierce)
+			if c_if_ok(s, actor, ctx.get("main", {}), String(fx.get("if", "")), ctx):
+				_pierce(s, actor, c, fx, ctx)
+			continue
 		var c_if: String = fx.get("if", "")
 		for t in tl.duplicate():
 			if typeof(t) != TYPE_DICTIONARY or t.is_empty():
@@ -1593,6 +1875,9 @@ static func _exec(s: Dictionary, actor: Dictionary, c: Dictionary, targets: Arra
 				break
 	_check_outcome(s)
 
+static func c_if_ok(s: Dictionary, actor: Dictionary, t: Dictionary, c_if: String, ctx: Dictionary) -> bool:
+	return c_if == "" or cond(s, actor, t, c_if, ctx)
+
 static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary, t: Dictionary, ctx: Dictionary, physical: bool) -> void:
 	var n := _amt(s, actor, t, fx, ctx)
 	match fx.t:
@@ -1615,10 +1900,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					# Swarm: single-target hits deal half, hits on every foe deal 50% more
 					var wide: bool = c.get("target", "") == "all_enemies" or fx.get("to", "") == "all_enemies"
 					amount = int(ceil(amount * 1.5)) if wide else int(floor(amount * 0.5))
+				if not ctx.has("behind") and tt.get("side", "") == "enemy":
+					ctx.behind = behind_of(s, tt)   # the line a Pierce on this card follows, taken before the hit
+				var room0: int = int(tt.hp) + int(tt.block) + int(tt.get("plate", 0))
 				var dealt := _attack(s, actor, tt, amount, physical, fx)
 				ctx.dealt += dealt
 				if tt.dead:
 					ctx.killed = true
+					ctx.overkill = int(ctx.get("overkill", 0)) + max(0, amount - room0)   # carried by a Pierce
 				if fx.has("lifesteal") and dealt > 0:
 					_heal(s, actor, int(ceil(dealt * float(fx.lifesteal) / 100.0)))
 		"coup":
@@ -1644,6 +1933,10 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			if actor.get("side", "") == "hero" and t.side == "hero":
 				tally(s, "ward", max(1, n))
 			var w: int = max(0, n - t.elements["void"])
+			if t.side == "enemy":
+				w = Paths.foe_ward(s, t, w)   # Witch's Bridle, Book of Names
+				if w > 0:
+					t.warded = true
 			t.ward += w
 			_ev(s, {"t": "status", "unit": t.id, "text": "+%d Ward" % w, "sfx": "ward.gain"})
 		"status", "self_status":
@@ -1655,7 +1948,13 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			else:
 				t.st[fx.s] = 0
 		"apply":
-			_apply_element(s, actor, t, fx.e, n + _course_prime(ctx, actor, t, fx.e), fx.get("attr", c.get("attr", "stable")))
+			var ae: String = String(fx.e)
+			if ae == "largest":
+				ae = _largest(ctx.get("main", t), false)
+			elif ae == "chosen":
+				ae = _chosen_course(ctx, ctx.get("main", t))
+			if ae != "":
+				_apply_element(s, actor, t, ae, n + _course_prime(ctx, actor, t, ae), fx.get("attr", c.get("attr", "stable")))
 		"apply_x":
 			if ctx.x > 0:
 				_apply_element(s, actor, t, fx.e, ctx.x if not ctx.half else int(ceil(ctx.x / 2.0)), fx.get("attr", "volatile"))
@@ -1681,9 +1980,12 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					left -= 1
 		"react":
 			var best := ""
-			for el in Data.ELEMENTS:
-				if t.elements[el] > 0 and (best == "" or t.elements[el] > t.elements[best]):
-					best = el
+			if fx.has("e"):
+				best = String(fx.e) if t.elements[String(fx.e)] > 0 else ""
+			else:
+				for el in Data.ELEMENTS:
+					if t.elements[el] > 0 and (best == "" or t.elements[el] > t.elements[best]):
+						best = el
 			if best != "":
 				t.elements[best] -= 1
 				_apply_element(s, actor, t, best, max(1, n) + _take_prime(ctx, "r%d" % int(t.id)), "volatile")
@@ -1702,15 +2004,23 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Attuned: " + fx.e.capitalize()})
 			Paths.attuned_to(s, actor)
 		"push":
+			var r0 := rank_of(s, t)
 			_move(s, t, max(1, n))
+			_moved_by(s, actor, t, r0)
 		"pull":
+			var r0 := rank_of(s, t)
 			_move(s, t, -max(1, n))
+			_moved_by(s, actor, t, r0)
 		"advance":
+			if actor.side == "enemy" and t == actor and Paths.netted(s):
+				return   # Net and Bill: foes cannot step about
 			var r0 := rank_of(s, t)
 			_move(s, t, -max(1, n))
 			if t == actor and rank_of(s, t) < r0:
 				Relics.advanced(s, t)   # Spurred Boot
 		"retreat":
+			if actor.side == "enemy" and t == actor and Paths.netted(s):
+				return
 			_move(s, t, max(1, n))
 		"to_front":
 			_move(s, t, -4)
@@ -1718,9 +2028,13 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 			var arr := side_arr(s, actor)
 			var i := arr.find(actor)
 			var j := arr.find(t)
+			if actor.side == "enemy" and Paths.netted(s):
+				return
 			if i >= 0 and j >= 0 and i != j and actor.st.anchor == 0 and t.st.anchor == 0:
 				arr[i] = t
 				arr[j] = actor
+				if actor.side == "hero" and j == i - 1:
+					Paths.swapped_forward(s, actor, t)   # the Shieldmate deck into Hookman
 				actor.moved = true
 				t.moved = true
 				_ev(s, {"t": "move", "unit": actor.id})
@@ -1847,7 +2161,22 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.elements[ce] -= amt
 			elif fx.s in ["block", "ward", "omen"]:
 				amt = t.get(fx.s, 0)
-				t[fx.s] = Paths.omen_spent(s, t, amt) if fx.s == "omen" else 0
+				if fx.has("up_to"):
+					amt = min(amt, int(fx.up_to) + _take_prime(ctx, "u%d" % int(t.id)))
+				var before: int = int(t.get(fx.s, 0))
+				t[fx.s] = Paths.omen_spent(s, t, amt) if fx.s == "omen" else before - amt
+				if actor.get("side", "") == "hero" and t.get("side", "") == "enemy" and amt > 0:
+					if fx.s == "ward":
+						ctx.ward_lost = int(ctx.get("ward_lost", 0)) + amt
+						ctx.ward_foes = int(ctx.get("ward_foes", 0)) + 1
+						tally(s, "ward_stripped", amt)
+						_ev(s, {"t": "status", "unit": t.id, "text": "-%d Ward" % amt, "sfx": "ward.negate"})
+					elif fx.s == "block":
+						tally(s, "block_broken", amt)
+						s.broke_block_round = int(s.get("broke_block_round", 0)) + 1
+						_ev(s, {"t": "status", "unit": t.id, "text": "-%d Block" % amt})
+						if int(t.block) == 0:
+							Paths.block_broken(s, actor, t)
 			elif fx.s == "elements":
 				for el in Data.ELEMENTS:
 					amt += t.elements[el]
@@ -1973,6 +2302,51 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					t.turned = victim.id
 					_ev(s, {"t": "status", "unit": t.id, "text": "Turned on " + victim.name.split(" ")[-1]})
 					_log(s, "%s's attack is turned on %s." % [t.name, victim.name])
+		"span":
+			_span(s, t, n if fx.has("n") else 1)
+		"confess":
+			var rounds: int = int(fx.get("rounds", 2))
+			var ce: String = String(fx.get("e", "chosen"))
+			var list := []
+			match ce:
+				"chosen":
+					var pick: int = int(ctx.get("course", -1))
+					if pick == Data.ELEMENTS.size() and fx.get("phys", false):
+						list = ["physical"]
+					elif pick >= 0 and pick < Data.ELEMENTS.size():
+						list = [Data.ELEMENTS[pick]]
+					else:
+						list = [_confess_default(t, fx.get("phys", false))]
+				"carried":
+					for el in Data.ELEMENTS:
+						if t.elements[el] > 0:
+							list.append(el)
+				"all":
+					list = Data.ELEMENTS + ["physical"]
+				"vessel_largest":
+					for hv in s.heroes:
+						if hv.get("key", "") == "vessel" and not hv.dead and _largest(hv, true) != "":
+							list = [_largest(hv, true)]
+				_:
+					list = [ce]
+			for el in list:
+				_confess(s, actor, t, el, rounds)
+		"copy_courses":
+			# every course on the card's main target is laid on this unit too, stack for stack
+			var src_u: Dictionary = ctx.get("main", {})
+			if not src_u.is_empty() and src_u != t:
+				for el in Data.ELEMENTS:
+					if int(src_u.elements[el]) > 0:
+						_apply_element(s, actor, t, el, int(src_u.elements[el]), "stable")
+		"stress_take_one":
+			# take up to n stress off the target hero onto yourself
+			if t.side == "hero" and t != actor:
+				var r: int = min(n, int(t.stress))
+				t.stress -= r
+				actor.stress = min(200, int(actor.stress) + r)
+				if r > 0:
+					_ev(s, {"t": "stress", "unit": t.id, "n": -r})
+					_ev(s, {"t": "stress", "unit": actor.id, "n": r})
 		"steal_block":
 			var amount: int = t.block
 			t.block = 0
@@ -2004,8 +2378,13 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.discard.append(t.hand[i])
 				t.hand.remove_at(i)
 		"lose_armor":
-			t.armor = max(0, t.armor - max(1, n))
+			var a0: int = int(t.armor)
+			t.armor = max(0, t.armor - (max(1, n) if not fx.get("all", false) else int(t.armor)))
 			t.plate = min(t.plate, armor_cap(t))
+			if actor.get("side", "") == "hero" and a0 > int(t.armor):
+				ctx.armor_lost = int(ctx.get("armor_lost", 0)) + a0 - int(t.armor)
+				tally(s, "armor_broken", a0 - int(t.armor))
+				_ev(s, {"t": "status", "unit": t.id, "text": "-%d Armor" % (a0 - int(t.armor)), "sfx": "armor.break"})
 		"stress_take":
 			# take stress from every other hero onto the actor
 			var total := 0
@@ -2223,10 +2602,27 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 	if rm != 1.0:
 		d = int(ceil(d * rm))
 	if physical:
-		match t.get("resist", {}).get("physical", ""):
+		match res_of(t, "physical"):
+			"immune": d = 0
 			"resist": d = int(d * 0.7)
 			"weak": d = int(ceil(d * 1.3))
+	d = Paths.line_mod(s, src, t, d)   # The Schiltron
+	if src.get("side", "") == "hero" and t.get("side", "") == "enemy":
+		d += int(t.st.get("exposed", 0))   # Feed Them the Point: every hero's hits on it deal more this round
+		if int(src.st.get("notch", 0)) > 0:
+			var nb: int = min(int(t.block), int(src.st.notch))   # Notch the Edge: its Block goes first
+			t.block -= nb
+			src.st.notch = 0
+			if nb > 0:
+				_ev(s, {"t": "status", "unit": t.id, "text": "-%d Block" % nb})
+	if int(src.get("st", {}).get("dull", 0)) > 0:
+		d = max(0, d - int(src.st.dull))   # a Cracked Haft: the next hit deals less
+		src.st.dull = 0
 	if physical and t.st.freeze > 0 and int(t.st.freeze_bonus) > 0:
+		if int(src.get("st", {}).get("shatterpoint", 0)) > 0 and t.side == "enemy":
+			t.st.freeze_bonus = int(t.st.freeze_bonus) * 2   # Shatterpoint: double, and the plate cracks with the ice
+			t.armor = max(0, int(t.armor) - 1)
+			t.plate = min(int(t.plate), armor_cap(t))
 		# Shatter (playtest 2026-12-01): the first physical hit cracks the ice for its bonus. A frozen foe still loses
 		# its next turn (Freeze has to stop the blow it promises); a frozen hero is knocked free.
 		d += t.st.freeze_bonus
@@ -2237,7 +2633,7 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
 	var block0: int = int(t.block)
 	var plate0: int = int(t.get("plate", 0))
-	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false) or Relics.pierces(s, src), "magic": not physical})
+	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("past_block", false) or Relics.pierces(s, src), "magic": not physical})
 	if dealt == 0 and d > 0 and physical and int(t.block) < block0 and int(t.get("plate", 0)) == plate0 and not t.dead:
 		Relics.foe_stopped(s, src, t, false)   # stopped completely by Block alone: Black Mirror Shard, Scold's Bridle
 	if dealt > 0 and t.side == "hero" and src.get("side", "") == "enemy":
@@ -2331,7 +2727,7 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 		_trait(s, t, "hit", [src])
 	if (d > 0 or blocked > 0) and t.side == "hero" and src != null and src.get("side", "") == "enemy" and not src.dead:
 		_rite_fire(s, "hit", src, t.id, "only")
-		_rite_fire(s, "ally_hit", src, t.id, "except")
+		_rite_fire(s, "ally_hit", src, t.id, "except", {"struck": t.id})
 	return d
 
 static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
@@ -2346,6 +2742,11 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			else:
 				_kill(s, u)
 			return
+		if int(u.st.get("unfallen", 0)) > 0 and int(u.hp) - d < 1:
+			d = max(0, int(u.hp) - 1)   # Hold Them Up: held on their feet this round
+			if d <= 0:
+				_ev(s, {"t": "status", "unit": u.id, "text": "Held up"})
+				return
 		u.scars = min(int(u.max_hp), int(u.get("scars", 0)) + min(d, int(u.hp)))
 		u.lost_round = int(u.get("lost_round", 0)) + min(d, int(u.hp))
 		u.hp -= d
@@ -2408,6 +2809,10 @@ static func _next_threshold_hp(u: Dictionary) -> int:
 static func _kill(s: Dictionary, u: Dictionary) -> void:
 	if u.dead:
 		return
+	if u.side == "enemy":
+		Paths.foe_dying(s, u, behind_of(s, u))   # The Stake, Heretic's Stake: what passes to the foe behind
+		if u.get("warded", false) or int(u.ward) > 0:
+			tally(s, "kill_warded")   # the Pursuivant's unlock counts warded foes slain
 	u.dead = true
 	if RULES.traits and u.side == "enemy":
 		var proxy: Dictionary = u.duplicate(false)
@@ -2431,6 +2836,7 @@ static func _kill(s: Dictionary, u: Dictionary) -> void:
 					_trait(s, o, "ally_death", [o])
 		Relics.foe_died(s, u)
 		_rite_fire(s, "kill", u)
+		_front_check(s)
 		# sim test (2026-12-03, off by default): when a ruler falls, its court breaks and flees, so the fight ends with it
 		if RULES.get("court_breaks", false) and String(Data.ENEMIES.get(u.get("key", ""), {}).get("tier", "")) == "boss":
 			for o in s.enemies.duplicate():
@@ -2505,6 +2911,9 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st.twice = 1   # Laid Open: a flag, not a count
 		"telltale":
 			t.st.telltale = 1   # Telltale (Cole, 2026-12-09): a flag for the round; each hit on it applies 1 Bleed
+		"stake":
+			t.st.stake = max(int(t.st.get("stake", 0)), n)   # Heretic's Stake: if it dies this round, Fire passes on
+			t.stake_by = src.get("id", -1)
 		_:
 			t.st[name] = t.st.get(name, 0) + n
 	if name == "mark" and src.get("side", "") == "hero":
@@ -2516,6 +2925,33 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 		var label: String = {"twice": "Laid Open"}.get(name, name.capitalize())
 		_ev(s, {"t": "status", "unit": t.id, "text": "%s %s" % [label, ("+%d" % n) if n > 1 and not name in ["twice", "telltale"] else ""], "sfx": "status." + name})
 		_log(s, "%s gains %s %d." % [t.name, label, n])
+
+## A hero's card moved a foe: the rites and paths that answer it, and the foe now in rank 1.
+static func _moved_by(s: Dictionary, actor: Dictionary, t: Dictionary, r0: int) -> void:
+	if t.side != "enemy" or t.dead or rank_of(s, t) == r0:
+		return
+	if actor.get("side", "") == "hero":
+		tally(s, "foes_moved")
+		actor.moved_foes = int(actor.get("moved_foes", 0)) + 1
+		Paths.foe_moved(s, actor, t, r0)
+		_rite_fire(s, "move", t, actor.id, "only")   # "the first foe you move each round"
+		_rite_fire(s, "foe_moved", t)                 # "the first time each round a foe is moved"
+	_front_check(s)
+
+## A foe that comes into rank 1 (pulled, pushed past, or stepping up as the front foe falls) sets off "front" rites.
+static func _front_check(s: Dictionary) -> void:
+	var f: Dictionary = {}
+	for e in s.enemies:
+		if not e.dead:
+			f = e
+			break
+	if f.is_empty():
+		return
+	if int(s.get("front_id", -1)) != int(f.id):
+		var was: int = int(s.get("front_id", -1))
+		s.front_id = f.id
+		if was != -1 and s.round > 0:
+			_rite_fire(s, "front", f)
 
 static func _move(s: Dictionary, u: Dictionary, delta: int) -> void:
 	if u.st.get("anchor", 0) > 0 or u.get("flags", []).has("immovable"):
@@ -2547,7 +2983,7 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if src.side == "hero" and src.st.focus > 0 and int(s.get("rite_depth", 0)) == 0:
 		n += src.st.focus   # a rite firing does not spend the hero's Focus
 		src.st.focus = 0
-	var rs: String = t.get("resist", {}).get(e, "")
+	var rs: String = res_of(t, e)
 	if rs == "immune":
 		_ev(s, {"t": "status", "unit": t.id, "text": "Immune"})
 		_log(s, "%s is immune to %s." % [t.name, Data.ELEMENT_STATUS[e]])
@@ -2559,6 +2995,8 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 			return
 	elif rs == "weak":
 		n = int(ceil(n * 1.5))
+	if t.side == "enemy" and src.get("side", "") == "hero" and confessed(t):
+		n += Paths.auto_da_fe(s)
 	if t.ward > 0:
 		var w: int = min(t.ward, n)
 		t.ward -= w
@@ -2636,10 +3074,11 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		tally(s, "conj_" + reaction_key(a, b))
 	var key := reaction_key(a, b)
 	var r: Dictionary = Data.REACTIONS[key]
-	var res: Dictionary = t.get("resist", {"magic": true})
-	if res.get(a, "") in ["resist", "immune"] or res.get(b, "") in ["resist", "immune"]:
+	var ra: String = res_of(t, a)
+	var rb: String = res_of(t, b)
+	if ra in ["resist", "immune"] or rb in ["resist", "immune"]:
 		p = max(1, p / 2)
-	elif res.get(a, "") == "weak" or res.get(b, "") == "weak":
+	elif ra == "weak" or rb == "weak":
 		p = int(ceil(p * 1.5))
 	p = Paths.reaction_power(s, src, t, p)
 	_ev(s, {"t": "reaction", "unit": t.id, "text": r.name, "sfx": "conj." + key})
@@ -2772,6 +3211,12 @@ static func _rite_fire(s: Dictionary, on: String, subject: Dictionary, owner := 
 			continue
 		if rt.has("cat") and info.get("cat", "") != rt.cat:
 			continue
+		if rt.get("attack", false) and not info.get("attack", false):
+			continue   # "your attacks": cards that deal damage to a foe
+		if rt.get("front_only", false):
+			var fr := in_front_of(s, h)
+			if fr.is_empty() or int(fr.id) != int(info.get("struck", -1)):
+				continue   # "the hero in front of you is struck"
 		var pr := int(rt.get("per_round", 0))
 		var key := "rite_%d" % int(r.uid)
 		if pr > 0 and int(s.triggers.get(key, 0)) >= pr:
@@ -2976,6 +3421,13 @@ static func end_round(s: Dictionary) -> void:
 			u.st.taunt = 0
 		u.st.tenacity = max(0, int(u.st.tenacity) - 1)   # lasts through the unit's next round (see TENACITY_FOE)
 		u.st.twice = 0   # Laid Open lasts the round it was laid
+		for k in ["shot_dmg", "shot_pierce", "shot_cheap", "fouled", "stake", "unfallen", "shoulder", "notch", "exposed", "lined", "dull"]:
+			u.st[k] = 0   # "this round" bonuses and flags (the Pursuivant and the Billman)
+		var cf: Dictionary = u.get("confess", {})
+		for ce in cf.keys():
+			cf[ce].rounds = int(cf[ce].rounds) - 1
+			if int(cf[ce].rounds) <= 0:
+				cf.erase(ce)
 		u.st.telltale = 0   # so does Telltale
 		if not fs.has("mark"):
 			u.st.mark = max(0, u.st.mark - 1)
@@ -3025,7 +3477,7 @@ static func _resolve_test(s: Dictionary, h: Dictionary) -> void:
 			return
 		# Rules v2, rule 11: one of five virtues; half the time the calling's own leaning, half the time any of the five
 		var lean: Dictionary = {"bulwark": "stalwart", "duelist": "steadfast", "elementalist": "vigilant", "alchemist": "rallying",
-			"oracle": "vigilant", "hexweaver": "unbowed"}
+			"oracle": "vigilant", "hexweaver": "unbowed", "vessel": "vigilant", "pursuivant": "vigilant", "billman": "stalwart"}
 		var v: String = lean.get(h.key, "steadfast") if _rand(s) % 2 == 0 else VIRTUES[_rand(s) % VIRTUES.size()]
 		h.virtue = v
 		h.stress = 40

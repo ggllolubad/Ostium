@@ -1,7 +1,7 @@
 {
  "_doc": "Guided lessons (scripts/tutor.gd). Each lesson plays once, the first time its moment comes; any can be skipped and replayed from the Lessons tab of the Codex. A step with a wait holds until the player does that thing (an event the game reports); a step without one has a Next button. target names a thing on screen to light up; {placeholders} are filled from the moment that offered the lesson.",
  "speakers": {"hosteller": "The Hosteller", "abbot": "The Abbot", "hild": "Mother Hild", "fenn": "Brother Fenn", "wenna": "Sister Wenna", "godric": "Godric", "ide": "Sister Ide", "lucan": "Brother Lucan", "aldric": "Prior Aldric"},
- "order": ["abbey_garth", "abbey_tour", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "prepare", "map", "combat_basics", "combat_foes", "calling_bulwark", "calling_duelist", "calling_elementalist", "calling_alchemist", "calling_oracle", "calling_hexweaver", "calling_vessel", "combat_courses", "combat_conj", "combat_defences", "combat_flask", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "talents", "path", "camp", "merchant", "shrine", "event", "cache", "waypoint", "ledger"],
+ "order": ["abbey_garth", "abbey_tour", "room_guesthouse", "company", "room_smithy", "room_almonry", "room_infirmarium", "room_cellarium", "room_sacristy", "room_scriptorium", "room_chapter", "church", "prepare", "map", "combat_basics", "combat_foes", "calling_bulwark", "calling_duelist", "calling_elementalist", "calling_alchemist", "calling_oracle", "calling_hexweaver", "calling_vessel", "calling_pursuivant", "calling_billman", "combat_courses", "combat_conj", "combat_defences", "combat_flask", "combat_stress", "combat_dd", "combat_elite", "combat_ruler", "rewards", "talents", "path", "camp", "merchant", "shrine", "event", "cache", "waypoint", "ledger"],
  "lessons": {
   "abbey_garth": {"title": "The Garth", "group": "The Abbey", "speaker": "hosteller", "steps": [
    {"text": "Welcome to the Abbey of the Threshold. Between descents this garth is home, and every building around it does something for the company. Each keeper explains their room the first time you step inside."},
@@ -68,7 +68,7 @@
   ]},
   "room_chapter": {"title": "The Chapter House", "group": "The Abbey", "speaker": "aldric", "steps": [
    {"text": "Open the charter.", "target": "hub:panel", "wait": "panel:chapter"},
-   {"text": "Works and Callings: spend Ostia to sanction new callings for the guest book, and works that help every descent, such as more food, more gold, more beds or veteran recruits."},
+   {"text": "The Charter: spend Ostia on works that help every descent, such as more food, more gold, more beds or veteran recruits. The Callings: every calling of the order, what it brings and the deed that brings it to the abbey. Callings are earned, not bought."},
    {"text": "The Vows: each one sworn makes every descent harder until you unswear it, and pays for it: 10% more Ostia and 6% more experience per vow. Some cards are earned only by winning under vows."}
   ]},
   "church": {"title": "The Doors", "group": "The Descent", "speaker": "abbot", "steps": [
@@ -137,6 +137,16 @@
    {"text": "{hero}, the Vessel, holds courses instead of laying them. Tithe: whenever another hero lays a course on a foe, the Vessel holds 1 stack of it. Held stacks fade by 1 a round unless fed.", "target": "unit:{hero_id}"},
    {"text": "Draw Breath (1 vigour) takes a stack of a hero's largest course (the front foe's, if no hero carries one) and gives 2 Block.", "target": "kitof:ve_draw_breath"},
    {"text": "Then give them back where they hurt most: Ewer pours up to 4 held stacks into a foe for 2 damage each; Open Hand hits harder for every different course held; Reliquary shields the hero beside the Vessel."}
+  ]},
+  "calling_pursuivant": {"title": "The Pursuivant", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Pursuivant, hunts witches with a crossbow. A Shot needs the bow Spanned: spanning takes a card or the kit, and each Shot spends it. Shots reach the back ranks and Pierce: what goes past the target carries on into the foe behind it.", "target": "unit:{hero_id}"},
+   {"text": "Windlass (the kit) Spans the bow. Then loose a Shot. A spanned bow waits between rounds, so a quiet round can set up the next.", "target": "kitof:pv_windlass"},
+   {"text": "Confess strips a foe's defence against one course, a step at a time: immune becomes resistant, resistant becomes plain, plain becomes weak. Warded foes are the Pursuivant's quarry: his cards break Ward and punish it."}
+  ]},
+  "calling_billman": {"title": "The Billman", "group": "Callings", "speaker": "abbot", "steps": [
+   {"text": "{hero}, the Billman, is the long arm of the line. From the second rank his bill reaches past the hero in front, hooks foes, drags them forward or shoves them back, and breaks Block and Armor.", "target": "unit:{hero_id}"},
+   {"text": "Hook (the kit) pulls a foe a rank toward the company. Some of his cards hit harder on a foe that has been moved.", "target": "kitof:bm_hook"},
+   {"text": "He keeps the hero in front of him standing: many of his cards give Block to that hero, or to him when no one stands there. Put him behind someone who wants to be in rank 1."}
   ]},
   "combat_courses": {"title": "Courses", "group": "Combat", "speaker": "abbot", "steps": [
    {"text": "{foe} now carries {elem}. The six courses are the elements, each with its own harm. Fire: Burn hurts its bearer once a round (a foe at the start of the foes' turn, before it acts). Frost: each Weaken stack takes 1 off its hits. Lightning: Static hurts it each time it acts.", "target": "unit:{foe_id}"},

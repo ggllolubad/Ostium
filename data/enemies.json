@@ -13329,7 +13329,7 @@
 {
 "t": "dmg",
 "n": 14,
-"pierce": true
+"past_block": true
 },
 {
 "t": "apply",
@@ -13411,7 +13411,7 @@
 {
 "t": "dmg",
 "n": 12,
-"pierce": true
+"past_block": true
 },
 {
 "t": "apply",
@@ -15331,7 +15331,7 @@
 {
 "t": "dmg",
 "n": 10,
-"pierce": true
+"past_block": true
 }
 ],
 "text": "10 through Block to the front hero"
@@ -22278,7 +22278,7 @@
 {
 "t": "dmg",
 "n": 13,
-"pierce": true
+"past_block": true
 }
 ],
 "text": "13 through Block to the front hero"
@@ -22421,7 +22421,7 @@
 {
 "t": "dmg",
 "n": 8,
-"pierce": true
+"past_block": true
 },
 {
 "t": "apply",
@@ -24295,7 +24295,7 @@
 {
 "t": "dmg",
 "n": 13,
-"pierce": true
+"past_block": true
 }
 ],
 "text": "13 through Block to the front hero"
