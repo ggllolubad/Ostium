@@ -11,7 +11,7 @@ claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
 | Bulwark | Last Bastion, Ironwarden, Thornguard | Signed off (all A-, 9 rounds). Rig re-export to the game still pending. |
 | Duelist | Bladedancer, Executioner, Bloodletter | Signed off (all A-, 16 rounds) and exported (commit 223a634ab). Raised far arm moved to a plausible high guard on base and paths (Cole). |
 | Elementalist | Accumulator, Catalyst, Prismatic | Redesigned (commit 259e31865), review round 1 NOT yet run. Brief: REVIEW_ELEMENTALIST.md. |
-| Alchemist | Transmuter, Plaguewright, Apothecary | Queued (worlds/hero_paths_B.js, alchemist()). |
+| Alchemist | Transmuter, Plaguewright, Apothecary | Concepts (worlds/hero_alchemist_X.js): two idles (Cole: no longer staring at the raised bottle), Founder / Gold-Maker, Root-Digger / Infirmarian, Plaguewright cleaned up. Waiting on Cole's picks; then fold into the builder, review, and re-export with the new idle (hand-set motion keys and card poses re-offset). |
 | Oracle | Chronomancer, Augur, Fatebinder | Queued (hero_paths_B.js, oracle()). |
 | Hexweaver | Pactbound, Doomsayer, Mirrorhex | Queued (hero_paths_B.js, hexweaver()). |
 | Vessel | none drawn yet | Queued. No path figures exist (only the base, worlds/hero_vessel.js); check the bible for her paths before designing, and ask Cole if none are defined. |
