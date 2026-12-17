@@ -12289,8 +12289,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_first_touch",
 "up": {
@@ -12416,8 +12415,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_sighting_cut",
 "up": {
@@ -12529,8 +12527,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "kw": [
 "Finisher"
@@ -12571,8 +12568,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_feather_cut",
 "up": {
@@ -13175,8 +13171,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_lancet",
 "up": {
@@ -13219,9 +13214,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3,
-4
+2
 ],
 "art": "du_open_the_vein",
 "up": {
@@ -13298,16 +13291,17 @@
 "n": 0,
 "s": "bleed",
 "per": "x",
-"k": 1
+"k": 1,
+"if": "t.rank<=2"
 },
 {
 "t": "status",
 "n": 2,
 "s": "bleed",
-"if": "x>=4"
+"if": "t.rank<=2&x>=4"
 }
 ],
-"text": "Apply X Bleed to every foe. At X 4 or more, apply 2 more.",
+"text": "Apply X Bleed to each foe in ranks 1 and 2. At X 4 or more, apply 2 more.",
 "cls": "duelist",
 "use": [
 1,
@@ -13323,20 +13317,21 @@
 ],
 "art": "du_bloodmist",
 "up": {
-"text": "Apply X+1 Bleed to every foe. At X 4 or more, apply 2 more.",
+"text": "Apply X+1 Bleed to each foe in ranks 1 and 2. At X 4 or more, apply 2 more.",
 "fx": [
 {
 "t": "status",
 "n": 1,
 "s": "bleed",
 "per": "x",
-"k": 1
+"k": 1,
+"if": "t.rank<=2"
 },
 {
 "t": "status",
 "n": 2,
 "s": "bleed",
-"if": "x>=4"
+"if": "t.rank<=2&x>=4"
 }
 ]
 },
@@ -13419,8 +13414,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_deep_cut",
 "up": {
@@ -13675,8 +13669,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "attr": "stable",
 "art": "du_thunder_lunge",
@@ -14073,8 +14066,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "kw": [
 "Finisher",
@@ -14285,8 +14277,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "kw": [
 "Execute"
@@ -14346,8 +14337,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_drain_the_bowl",
 "up": {
@@ -14406,9 +14396,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3,
-4
+2
 ],
 "kw": [
 "Exhaust"
@@ -14460,8 +14448,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_foul_blood",
 "up": {
@@ -14557,8 +14544,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_barbers_trade",
 "up": {
@@ -14606,8 +14592,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_charged_point",
 "up": {
@@ -15118,8 +15103,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "kw": [
 "Finisher",
@@ -15216,16 +15200,17 @@
 {
 "t": "status",
 "n": 2,
-"s": "bleed"
+"s": "bleed",
+"if": "t.rank<=2"
 },
 {
 "t": "status",
 "n": 1,
 "s": "vulnerable",
-"if": "t.bleed>=5"
+"if": "t.rank<=2&t.bleed>=5"
 }
 ],
-"text": "Apply 2 Bleed to every foe. Then each foe with 5 or more Bleed becomes Vulnerable.",
+"text": "Apply 2 Bleed to each foe in ranks 1 and 2. Then each of them with 5 or more Bleed becomes Vulnerable.",
 "cls": "duelist",
 "use": [
 1,
@@ -15241,18 +15226,19 @@
 ],
 "art": "du_open_every_vein",
 "up": {
-"text": "Apply 3 Bleed to every foe. Then each foe with 5 or more Bleed becomes Vulnerable.",
+"text": "Apply 3 Bleed to each foe in ranks 1 and 2. Then each of them with 5 or more Bleed becomes Vulnerable.",
 "fx": [
 {
 "t": "status",
 "n": 3,
-"s": "bleed"
+"s": "bleed",
+"if": "t.rank<=2"
 },
 {
 "t": "status",
 "n": 1,
 "s": "vulnerable",
-"if": "t.bleed>=5"
+"if": "t.rank<=2&t.bleed>=5"
 }
 ]
 },
@@ -15505,8 +15491,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "kw": [
 "Finisher",
@@ -15678,15 +15663,16 @@
 "t": "dmg",
 "n": 2,
 "per": "consumed",
-"k": 1
+"k": 1,
+"if": "t.rank<=2"
 },
 {
 "t": "dmg",
 "n": 2,
-"if": "t.mark>0"
+"if": "t.rank<=2&t.mark>0"
 }
 ],
-"text": "Finisher. Deal 2, plus 1 per Momentum spent, to every foe. Hit each Marked foe again for 2.",
+"text": "Finisher. Deal 2, plus 1 per Momentum spent, to each foe in ranks 1 and 2. Hit each Marked one again for 2.",
 "cls": "duelist",
 "use": [
 1,
@@ -15706,7 +15692,7 @@
 "sub": "bladedancer",
 "art": "du_blade_wheel",
 "up": {
-"text": "Finisher. Deal 2, plus 1 per Momentum spent, to every foe. Hit each Marked foe again for 2.",
+"text": "Finisher. Deal 2, plus 1 per Momentum spent, to each foe in ranks 1 and 2. Hit each Marked one again for 2.",
 "cost": 1
 },
 "flavour": "Two blades, one turn, and nobody in the room is out of reach.",
@@ -16229,9 +16215,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3,
-4
+2
 ],
 "sub": "bloodletter",
 "art": "du_nick",
@@ -16283,8 +16267,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "sub": "bloodletter",
 "art": "du_bleed_the_line",
@@ -16432,8 +16415,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "sub": "bloodletter",
 "art": "du_turn_the_parry",
@@ -16487,9 +16469,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3,
-4
+2
 ],
 "kw": [
 "Finisher"
@@ -40632,8 +40612,7 @@
 "cat": "physical",
 "hit": [
 1,
-2,
-3
+2
 ],
 "art": "du_opened_seam",
 "up": {
@@ -41301,9 +41280,7 @@
 "arch": "executioner+core",
 "hit": [
 1,
-2,
-3,
-4
+2
 ],
 "sub": "executioner",
 "kw": [
@@ -51675,10 +51652,10 @@
 "fx": [
 {
 "t": "dmg",
-"n": 5
+"n": 6
 }
 ],
-"text": "Deal 5.",
+"text": "Deal 6.",
 "cls": "billman",
 "use": [
 1,
@@ -51695,11 +51672,11 @@
 3
 ],
 "up": {
-"text": "Deal 7.",
+"text": "Deal 8.",
 "fx": [
 {
 "t": "dmg",
-"n": 7
+"n": 8
 }
 ]
 }

@@ -77,7 +77,7 @@ func _init() -> void:
 	ok(int(s.enemies[1].st.bleed) == 7, "Opened Seam applies 7 Bleed to a Marked foe (%d)" % int(s.enemies[1].st.bleed))
 
 	# --- Telltale: Marks, and every hero hit on the foe this round bleeds it; gone at round end
-	var tt: Dictionary = s.enemies[2]
+	var tt: Dictionary = s.enemies[1]   # rank 2: the Duelist's blades reach ranks 1 and 2 (2026-12-17)
 	act(s, du, "du_telltale", tt.id)
 	ok(int(tt.st.mark) >= 1 and int(tt.st.telltale) == 1, "Telltale Marks the foe and lays Telltale")
 	var b0 := int(tt.st.bleed)
