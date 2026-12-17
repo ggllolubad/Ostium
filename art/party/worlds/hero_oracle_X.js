@@ -97,8 +97,10 @@ function oracle(path, seed) {
       // round it in turns and its end running down to the weight
       const bc = [186, 404];
       f.part([add(bc, [-24, -30]), add(bc, [24, -32]), add(bc, [24, 32]), add(bc, [-24, 34])], { fill: '#5e4430', tex: T('wood'), texOp: 0.6, shade: 0.4, inkW: 1.4 });
-      for (let k = 0; k < 9; k++) { const y = -24 + k * 6; f.line([add(bc, [-22, y + 1]), add(bc, [0, y + 3]), add(bc, [22, y])], 5, INK); f.line([add(bc, [-22, y + 1]), add(bc, [0, y + 3]), add(bc, [22, y])], 3.4, '#8a7650'); f.line([add(bc, [-14, y + 2]), add(bc, [-10, y])], 0.9, '#4a3a22', { op: 0.7 }); }
-      for (const y of [-34, 34]) f.part(ell(add(bc, [0, y]), 30, 6, -0.02, 16), { fill: '#6e5236', tex: T('wood'), inkW: 1.3, shade: 0.3, cast: false }); // flanges
+      for (const x of [-18, -6, 6, 18]) f.line([add(bc, [x, -30]), add(bc, [x * 1.04, 32])], 2.4, '#2a1a0e', { op: 0.9 }); // dark oak staves showing between the rope turns
+      for (let k = 0; k < 9; k++) { if (k === 4) continue; const y = -24 + k * 6; f.line([add(bc, [-22, y + 1]), add(bc, [0, y + 3]), add(bc, [22, y])], 5, INK); f.line([add(bc, [-22, y + 1]), add(bc, [0, y + 3]), add(bc, [22, y])], 3.4, '#8a7650'); f.line([add(bc, [-14, y + 2]), add(bc, [-10, y])], 0.9, '#4a3a22', { op: 0.7 }); }
+      f.part([add(bc, [-24, -2]), add(bc, [24, -4]), add(bc, [24, 4]), add(bc, [-24, 6])], { fill: '#3e4042', inkW: 1.1, cast: false, sharp: true }); // an iron hoop round the drum's waist
+      for (const y of [-34, 34]) f.part(ell(add(bc, [0, y]), 30, 6, -0.02, 16), { fill: '#4a3424', tex: T('wood'), inkW: 1.3, shade: 0.3, cast: false }); // flanges
       for (const [a, b] of [[[176, 326], [172, 372]], [[206, 350], [204, 372]]]) { f.line([a, b], 3.6, INK); f.line([a, b], 2, '#a08a5a'); } // the wheel lashed down onto the barrel's top hoop
       const w0 = [184, 512];
       f.line([add(bc, [-2, 36]), add(w0, [-1, -44])], 5.4, INK); f.line([add(bc, [-2, 36]), add(w0, [-1, -44])], 3.6, '#8a7650'); f.line([add(bc, [-2, 36]), add(w0, [-1, -44])], 1, '#4a3a22', { dash: '2 3' }); // the rope's end off the barrel's foot
@@ -714,7 +716,7 @@ function oracle(path, seed) {
     const nib = add(q0, mul(qd, -6));
     const path = [add(nib, [10, 8]), add(nib, [36, 16]), add(nib, [66, 20]), add(nib, [96, 20]), add(nib, [122, 14])];
     const knot = [add(nib, [122, 14]), add(nib, [140, 6]), add(nib, [150, -6]), add(nib, [142, -16]), add(nib, [130, -8]), add(nib, [138, 6]), add(nib, [154, 12]), add(nib, [166, 10])];
-    f.line([nib, add(nib, [4, 5]), path[0]], 2.6, rubric); // the lead stroke off the nib
+    f.line([nib, add(nib, [4, 5]), path[0], path[1]], 4, '#b8402a'); f.line([nib, add(nib, [4, 5]), path[0]], 1.4, '#e06a4a', { op: 0.8 }); // the lead stroke off the nib, thick and warm so it reads at game size
     f.line(path, 1.6, rubric, { op: 0.9 }); // the line the letters are joined on
     f.line(knot, 2.6, mix(rubric, '#c84a30', 0.4), { op: 0.75 }); // drawn tight into a knot: what she writes, binds
     for (let k = 0; k < path.length - 1; k++) script(f, [path[k], path[k + 1]], 12, rubric, { w: 2.8, op: k < 2 ? 1 : 0.95 - (k - 2) * 0.15 });
