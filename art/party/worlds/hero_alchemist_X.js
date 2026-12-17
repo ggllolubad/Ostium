@@ -41,7 +41,8 @@ function alchemist(path, seed) {
   const f = new Fig(base(seed));
   const S = seed, T = n => n + S;
   const c = path, FO = c === 'founder', GM = c === 'goldmaker', DG = c === 'digger', IN = c === 'infirmarian', IDLE2 = c === 'idle2';
-  const TR = FO || GM, PL = c === 'plague', AP = DG || IN;
+  const D2 = c === 'digger2', DR = c === 'dresser', LE = c === 'leecher';
+  const TR = FO || GM, PL = c === 'plague', AP = DG || IN || D2 || DR || LE;
   const H = 96;
   const apron = '#57452c', shirt = '#ada188', glove = '#3e2a1a', breech = '#4a3f33', copper = COPPER, skin = '#c99a76', skinS = '#7a4a3e';
   const coat = '#3a3c40', coatS = '#121418', coatL = '#8a929c', coatHi = '#646a72';
@@ -53,6 +54,9 @@ function alchemist(path, seed) {
     : FO ? Object.assign({ fill: smock, tex: T('weave'), texOp: 0.55, shadow: '#141210' }, o)
     : GM ? Object.assign({ fill: gown, tex: T('mottle'), texOp: 0.5, shadow: '#0e0a08', light: gownL }, o)
     : IN ? Object.assign({ fill: habit, tex: T('weave'), texOp: 0.6, shadow: habitS }, o)
+    : D2 ? Object.assign({ fill: '#9a8a60', tex: T('quilt'), texOp: 0.55, shadow: '#4a3e22' }, o)
+    : DR ? Object.assign({ fill: '#5b5e62', tex: T('mail'), texOp: 0.85, shadow: '#1e2022' }, o)
+    : LE ? Object.assign({ fill: '#4e4838', tex: T('weave'), texOp: 0.55, shadow: '#1e1a12' }, o)
     : Object.assign({ fill: shirt, tex: T('weave'), texOp: 0.5 }, o);
   // the forearm: bare and rolled (base, founder, apothecaries), the doublet's sleeve (gold-maker), the coat (plague)
   const FARM = (o = {}) => GM ? Object.assign({ fill: doublet, tex: T('weave'), texOp: 0.5, shadow: '#141a10' }, o) : SKN(o);
@@ -167,13 +171,17 @@ function alchemist(path, seed) {
   const ap = PL ? [[300, 330], [356, 324], [370, 370], [382, 430], [390, 480], [398, 540], [404, 620], [414, 700], [420, 766, 1], [380, 772], [330, 766, 1], [290, 774], [256, 766, 1], [250, 690], [246, 600], [240, 520], [244, 470], [264, 420], [286, 372]]
     : FO ? [[300, 470], [390, 464], [398, 520], [406, 580], [410, 612, 1], [380, 620], [350, 612, 1], [318, 622], [286, 614, 1], [254, 622], [230, 612, 1], [226, 560], [228, 500]]
     : GM ? [[232, 470], [392, 462], [400, 530], [410, 610], [418, 690, 1], [380, 698], [340, 690, 1], [300, 700], [256, 692, 1], [214, 700], [192, 690, 1], [202, 600], [216, 520]]
-    : DG ? [[312, 482], [392, 476], [398, 520], [402, 586, 1], [376, 594], [346, 588, 1], [318, 596], [304, 560], [304, 520]]
+    : DR ? [[232, 476], [392, 466], [400, 530], [406, 590], [408, 612, 1], [370, 618], [330, 612, 1], [290, 620], [250, 612, 1], [222, 616], [218, 560], [222, 500]]
+    : LE ? [[232, 476], [392, 466], [398, 520], [402, 576, 1], [360, 584], [320, 578, 1], [280, 586], [240, 578, 1], [224, 540], [226, 500]]
+    : DG || D2 ? [[312, 482], [392, 476], [398, 520], [402, 586, 1], [376, 594], [346, 588, 1], [318, 596], [304, 560], [304, 520]]
     : IN ? [[300, 330], [356, 324], [370, 370], [382, 430], [390, 480], [398, 540], [402, 610], [406, 690, 1], [372, 696], [340, 690, 1], [306, 698], [276, 690, 1], [262, 640], [262, 560], [264, 480], [276, 420], [290, 372]]
     : [[300, 330], [356, 324], [370, 370], [382, 430], [390, 480], [398, 540], [402, 610], [404, 668, 1], [372, 674], [340, 668, 1], [310, 676], [280, 670, 1], [252, 676], [236, 670, 1], [234, 600], [236, 520], [242, 470], [264, 420], [286, 372]];
   const apLook = PL ? { fill: coat, tex: T('mottle'), texOp: 0.5, shadow: coatS, light: coatHi, k: 0.85 }
     : FO ? { fill: smock, tex: T('weave'), texOp: 0.55, shadow: '#141210', k: 0.85 }
     : GM ? { fill: gown, tex: T('mottle'), texOp: 0.5, shadow: '#0e0a08', light: gownL, k: 0.85 }
-    : DG || IN ? { fill: linen, tex: T('weave'), texOp: 0.45, shadow: '#6a604c', k: 0.85 }
+    : DR ? { fill: '#5b5e62', tex: T('mail'), texOp: 0.85, shadow: '#1e2022', k: 0.85 }
+    : LE ? { fill: '#5a4028', tex: T('mottle'), texOp: 0.6, shadow: '#1e140a', k: 0.85 }
+    : DG || IN || D2 ? { fill: linen, tex: T('weave'), texOp: 0.45, shadow: '#6a604c', k: 0.85 }
     : { fill: apron, tex: T('mottle'), texOp: 0.6, k: 0.85, shadow: '#1e140a' };
   split(f, () => f.part(ap, apLook), [['apron', side(add(apC, mul(apD, -44)), apD)], ['torso', side(apC, mul(apD, -1))]]);
   f.bone('apron');
@@ -396,7 +404,7 @@ function alchemist(path, seed) {
   if (PL) { // standing coat collar
     f.part([[258, 298], [276, 270], [300, 268], [340, 280], [356, 300], [330, 318], [296, 320], [264, 314]], SHT({ k: 0.7 }));
     f.stroke([[272, 300], [300, 304], [334, 298]], 1.8, '#000');
-  } else if (FO || GM || IN) collarPiece();
+  } else if (FO || GM || IN || LE) collarPiece();
   else {
     f.part([[262, 296], [300, 284], [346, 290], [352, 304], [324, 316], [294, 318], [266, 312]], { fill: '#8e8470', tex: T('weave'), k: 0.7 });
     f.stroke([[276, 304], [302, 306], [330, 300]], 1.8);
@@ -458,9 +466,10 @@ function alchemist(path, seed) {
       // the infirmarian's tonsure: a ring of cropped hair round a shaven crown; the gold-maker's hair grown to the collar
       hair: IN ? [[0.24, -0.4], [0.1, -0.33], [-0.12, -0.31], [-0.3, -0.26], [-0.4, -0.08], [-0.36, 0.14], [-0.27, 0.18], [-0.3, -0.04], [-0.22, -0.18], [-0.02, -0.21], [0.14, -0.25], [0.26, -0.34]]
         : GM ? [[-0.1, -0.36], [-0.38, -0.3], [-0.5, -0.02], [-0.46, 0.3], [-0.34, 0.46], [-0.24, 0.3], [-0.28, 0.12], [-0.22, -0.1], [-0.06, -0.2]]
+        : D2 || DR || DG ? [[-0.18, -0.4], [-0.42, -0.36], [-0.48, -0.02], [-0.42, 0.3], [-0.32, 0.2], [-0.3, -0.12], [-0.16, -0.3]]
         : [[-0.4, 0.12], [-0.44, -0.1], [-0.3, -0.12], [-0.26, 0.12]],
-      hairBack: FO ? [[0.26, -0.44], [0.0, -0.66], [-0.4, -0.62], [-0.64, -0.3], [-0.68, 0.1], [-0.6, 0.5], [-0.3, 0.74], [0.1, 0.76], [0.3, 0.62]] : IN ? [[0.1, -0.5], [-0.2, -0.55], [-0.4, -0.4], [-0.44, -0.1], [-0.3, 0.1]] : undefined,
-      noEar: FO,
+      hairBack: LE ? [[0.28, -0.42], [0.04, -0.64], [-0.36, -0.64], [-0.64, -0.34], [-0.7, 0.06], [-0.62, 0.48], [-0.3, 0.74], [0.1, 0.76], [0.3, 0.62]] : FO ? [[0.26, -0.44], [0.0, -0.66], [-0.4, -0.62], [-0.64, -0.3], [-0.68, 0.1], [-0.6, 0.5], [-0.3, 0.74], [0.1, 0.76], [0.3, 0.62]] : IN ? [[0.1, -0.5], [-0.2, -0.55], [-0.4, -0.4], [-0.44, -0.1], [-0.3, 0.1]] : undefined,
+      noEar: FO || LE,
     });
   }
   if (!PL) headwear();
@@ -540,7 +549,8 @@ function alchemist(path, seed) {
       f.part([add(c0, [24, 8]), add(c0, [36, 8]), add(c0, [36, 22]), add(c0, [24, 22])], { fill: BRASS, inkW: 1, cast: false, sharp: true }); // hasp and padlock
       f.flat([add(c0, [29, 13]), add(c0, [31, 13]), add(c0, [31, 18]), add(c0, [29, 18])], INK);
       strapL([add(c0, [48, -10]), [240, 480]], 3.4);
-    } else if (DG) {
+    }
+    if (DG) {
       // a tall tapered wicker back-basket (a Kiepe) heaped with the day's roots and plants, a digging mattock lashed on
       const t0 = [122, 196], t1 = [234, 204], b0 = [160, 446], b1 = [218, 448];
       // the load above the rim, behind it: plants, roots, a fern
@@ -564,7 +574,37 @@ function alchemist(path, seed) {
       f.bone('torso');
       strapL([[228, 220], [262, 300], [304, 304]], 6, '#5a4a2a');
       strapL([[216, 430], [236, 456], [250, 470]], 5, '#5a4a2a');
-    } else if (IN) {
+    } else if (D2) {
+      // a wicker pannier of real size, shoulder blade to waist, heaped with roots and plants, tied with withies
+      const t0 = [142, 268], t1 = [232, 262], b0 = [164, 452], b1 = [222, 456];
+      const plant = (q, l, ang, col) => { const d = [Math.cos(ang), Math.sin(ang)]; f.line([q, add(q, mul(d, l))], 1.6, '#5a6a32'); for (let i = 1; i <= 4; i++) { const p = add(q, mul(d, l * i / 4.4)), n = [d[1], -d[0]]; f.part([p, add(p, add(mul(n, 8), mul(d, 5))), add(p, mul(d, 11)), add(p, add(mul(n, -8), mul(d, 5)))], { fill: col, inkW: 1, cast: false, shade: 0.35, tex: T('hatch'), texOp: 0.3 }); } };
+      plant([160, 268], 46, -2.0, '#5e7a3a'); plant([184, 266], 56, -1.6, '#6a8044'); plant([210, 266], 40, -1.25, '#56703a');
+      for (const [q, col] of [[[196, 222], '#c8a83a'], [[150, 232], '#7a5a8a']]) f.flat(ell(q, 5, 4, 0, 8), col, { op: 0.95 });
+      f.part([[150, 272], [140, 250], [158, 238], [176, 252], [182, 268]], { fill: '#b8a27a', tex: T('mottle'), texOp: 0.5, inkW: 1.2, cast: false }); // roots
+      f.line([[142, 252], [128, 240]], 1.4, '#9a8460'); f.line([[150, 242], [146, 226]], 1.4, '#9a8460');
+      f.part([t0, t1, b1, b0], { fill: '#9a7a4a', tex: T('hatch'), texOp: 0.4, shadow: '#3a2814', k: 0.95 });
+      for (let i = 1; i < 7; i++) f.line([lerp(t0, t1, i / 7), lerp(b0, b1, i / 7)], 1.3, '#4a3418', { op: 0.8 });
+      for (let j = 1; j < 12; j++) { const a = lerp(t0, b0, j / 12), b = lerp(t1, b1, j / 12), m = add(lerp(a, b, 0.5), [0, 4]); f.line([a, m, b], 1.1, '#3a2814', { op: 0.6 }); f.line([add(a, [2, -3]), add(m, [0, -3]), add(b, [-2, -3])], 1, '#d0b080', { op: 0.35 }); }
+      f.part(limb(add(t0, [-4, 0]), add(t1, [4, 0]), 12, 12, { steps: 6 }), { fill: '#8a6a3a', tex: T('hatch'), texOp: 0.45, inkW: 1.4 });
+      f.bone('torso');
+      strapL([[228, 274], [262, 300], [304, 304]], 6, '#5a4a2a');
+      strapL([[218, 444], [236, 460], [250, 470]], 5, '#5a4a2a');
+    } else if (LE) {
+      // the fen gaff slung across his back: an ash pole, iron-shod, with a hook at its head; a bundle of cut reeds tied on
+      const g0 = [120, 210], g1 = [250, 520];
+      f.part(limb(g0, g1, 15, 13, { steps: 8 }), { fill: '#6a5034', tex: T('wood'), texOp: 0.5, inkW: 1.4 });
+      f.part(limb(lerp(g0, g1, 0.92), g1, 10, 8, { capK: 1 }), { fill: IRON, inkW: 1.1, cast: false, shade: 0.4 }); // shoe
+      const hk = g0, d = E.norm(sub(g0, g1));
+      f.part([add(hk, mul(d, -6)), add(hk, mul(d, 22)), add(add(hk, mul(d, 30)), [-12, 4]), add(add(hk, mul(d, 22)), [-20, 16]), add(add(hk, mul(d, 12)), [-12, 18]), add(add(hk, mul(d, 18)), [-8, 8]), add(hk, mul(d, 8))], { fill: IRON, inkW: 1.3, shade: 0.45, shadow: IRON_D }); // the hook
+      // a sheaf of cut rushes tied at two points, its heads splayed above
+      f.part([[176, 250], [200, 254], [206, 330], [198, 420], [180, 424], [172, 330]], { fill: '#8a7a48', tex: T('hatch'), texOp: 0.5, shadow: '#3a3018', k: 0.9 });
+      for (let i = 0; i < 7; i++) f.line([[176 + i * 4, 258], [176 + i * 3.4, 418]], 0.9, '#4a3e20', { op: 0.6 });
+      for (let i = 0; i < 6; i++) f.line([[180 + i * 4, 254], [168 + i * 7, 226 - (i % 2) * 8]], 1.4, '#a89860');
+      for (const y of [300, 380]) { f.line([[172, y], [204, y + 2]], 3.6, INK); f.line([[172, y], [204, y + 2]], 2, '#6a5a32'); }
+      f.bone('torso');
+      strapL([[180, 300], [262, 300], [304, 304]], 5, '#3a2a1a');
+    }
+    if (IN) {
       // a travelling medicine chest of small drawers on shoulder straps; the drawers pull out to his right side (toward
       // us), brass pulls and written labels; a bronze mortar and its pestle hung on a cord at the back
       const x0 = 140, x1 = 226, y0 = 236, y1 = 404;
@@ -611,6 +651,24 @@ function alchemist(path, seed) {
         f.line([lp(K0, A0, 0.08, -24), lp(K0, A0, 0.08, 24)], 1.3, INK, { op: 0.7 });
       }
     }
+    if (D2 || LE) { // D2: buckled leather gaiters over the hose; LE: thigh-high waxed waders strapped to the belt
+      for (const [H0, K0, A0, nm] of [[HFp, KF, AF, 'f'], [HNp, KN, AN, 'n']]) {
+        if (LE) {
+          f.bone('thigh_' + nm);
+          f.part(chain([lerp(H0, K0, 0.3), K0], [58, 52]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
+          f.part([lp(H0, K0, 0.26, -30), lp(H0, K0, 0.36, -30), lp(H0, K0, 0.36, 30), lp(H0, K0, 0.26, 30)], { fill: '#2a2216', inkW: 1.1, cast: false, sharp: true }); // turned top
+          f.line([lp(H0, K0, 0.3, nm === 'f' ? 26 : -26), add(H0, [nm === 'f' ? 22 : -18, -26])], 2.6, '#2a1c12'); // strap up to the belt
+          f.bone('shin_' + nm);
+          f.part(chain([K0, lerp(K0, A0, 0.85)], [52, 44]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
+          f.line([lp(K0, A0, 0.05, -18), lp(K0, A0, 0.7, -16)], 1.4, '#8a8468', { op: 0.6 }); // wax sheen
+          f.flat([lp(K0, A0, 0.4, -26), lp(K0, A0, 0.4, 26), lp(K0, A0, 0.9, 24), lp(K0, A0, 0.9, -24)], '#2a2414', { op: 0.4 }); // fen mud
+        } else {
+          f.bone('shin_' + nm);
+          f.part(chain([lerp(K0, A0, 0.1), lerp(K0, A0, 0.62)], [48, 42]), { fill: '#5a3e24', tex: T('mottle'), texOp: 0.55, shadow: '#1e120a' });
+          for (const t of [0.2, 0.36, 0.52]) { f.line([lp(K0, A0, t, -24), lp(K0, A0, t + 0.02, 22)], 2.6, '#2a1c12'); f.part([lp(K0, A0, t - 0.02, 12), lp(K0, A0, t - 0.02, 20), lp(K0, A0, t + 0.04, 20), lp(K0, A0, t + 0.04, 12)], { fill: '#6a6a66', inkW: 0.9, cast: false, sharp: true }); }
+        }
+      }
+    }
     if (IN) { // the habit's skirt to mid-calf, over the legs, hitched up at the belt
       f.bone('apron');
       const hb = [[226, 492], [392, 480], [404, 560], [414, 640], [422, 704, 1], [380, 710], [340, 702, 1], [300, 712], [256, 704, 1], [214, 712], [204, 700, 1], [210, 620], [218, 540]];
@@ -621,6 +679,22 @@ function alchemist(path, seed) {
     f.bone('pelvis');
   }
   function torsoOver() {
+    if (DR) { // a dark wool tabard over the mail: open at the sides, the company's door badge on the breast
+      f.bone('torso');
+      f.part([[268, 294], [300, 288], [336, 294], [360, 326], [374, 380], [384, 440], [390, 496], [300, 506], [244, 500], [240, 440], [244, 360], [252, 314]], { fill: '#2e2a30', tex: T('weave'), texOp: 0.55, shadow: '#0e0c10', k: 0.85 });
+      const dc = [360, 410], door = [[-14, 24], [-14, -6], [-10, -16], [0, -22], [10, -16], [14, -6], [14, 24]].map(q => add(dc, q));
+      f.part(door, { fill: '#b8ae94', tex: T('weave'), texOp: 0.4, inkW: 1.3, cast: false, shade: 0.3 }); // the abbey door, stitched in pale wool
+      f.line([add(dc, [0, -20]), add(dc, [0, 24])], 1.4, '#5a5048'); f.line([add(dc, [-12, 4]), add(dc, [12, 4])], 1.2, '#5a5048', { op: 0.8 });
+      f.stitches(door.concat([door[0]]), '#e0d6bc', 0.7);
+      for (const q of [[[262, 320], [256, 400], [254, 480]], [[344, 330], [360, 420], [370, 490]]]) f.stroke(q, 2.2, '#000');
+    }
+    if (LE || D2) { // a leather jerkin: LE over a dark wool shirt; D2 sleeveless over the quilted jack
+      f.bone('torso');
+      f.part([[262, 298], [300, 292], [340, 300], [362, 330], [374, 380], [384, 440], [390, 500], [384, 520], [300, 530], [236, 524], [222, 490], [218, 430], [224, 360], [240, 316]], { fill: LE ? '#5a4028' : '#6a4a2c', tex: T('mottle'), texOp: 0.6, shadow: '#2a1a0c', k: 0.85 });
+      for (let i = 0; i < 6; i++) { const y = 340 + i * 28; f.line([[352 + i * 4, y], [372 + i * 2.4, y + 14]], 1.4, '#c8b48a', { op: 0.8 }); }
+      f.line([[350, 330], [372, 420], [382, 510]], 1.3, INK, { op: 0.6 });
+      f.stitches([[230, 340], [224, 420], [228, 510]], '#a8906a', 0.8);
+    }
     if (DG) { // a sleeveless leather jerkin over the shirt, laced at the front, the shirt's sleeves rolled
       f.bone('torso');
       f.part([[262, 298], [300, 292], [340, 300], [362, 330], [374, 380], [384, 440], [390, 500], [384, 520], [300, 530], [236, 524], [222, 490], [218, 430], [224, 360], [240, 316]], { fill: '#6a4a2c', tex: T('mottle'), texOp: 0.6, shadow: '#2a1a0c', k: 0.85 });
@@ -664,7 +738,13 @@ function alchemist(path, seed) {
       f.line([[320, 480], [324, 680]], 1.2, gownL, { op: 0.5 }); f.line([[226, 520], [210, 680]], 1.2, gownL, { op: 0.4 });
       fur([[392, 470], [402, 560], [410, 640], [416, 692]], 20);
     }
-    if (DG) {
+    if (DR) { // the tabard's skirt over the mail, split at the side
+      f.part([[300, 486], [390, 478], [398, 540], [402, 590, 1], [350, 596], [302, 592, 1]], { fill: '#2e2a30', tex: T('weave'), texOp: 0.55, shadow: '#0e0c10', k: 0.85 });
+      f.part([[230, 490], [284, 490], [286, 586, 1], [252, 592], [226, 586, 1]], { fill: '#2e2a30', tex: T('weave'), texOp: 0.55, shadow: '#0e0c10', k: 0.85 });
+      f.stroke([[340, 500], [346, 560], [350, 590]], 2, '#000');
+    }
+    if (LE) for (let i = 0; i < 9; i++) f.line([[236 + i * 19, 574 + (i % 2) * 6], [234 + i * 19, 590 + (i % 3) * 4]], 2.4, '#3a2818'); // cut fringe
+    if (DG || D2) {
       f.part([[318, 520], [376, 514], [380, 568], [322, 574]], { fill: mix(linen, '#000', 0.08), tex: T('weave'), texOp: 0.45, inkW: 1.2, shade: 0.4, cast: false }); // the gathering pocket
       for (const [x, col] of [[330, '#5e7a3a'], [346, '#7a8a4a'], [362, '#6a8044']]) { f.part([[x - 6, 522], [x, 500], [x + 6, 522]], { fill: col, inkW: 1, cast: false, shade: 0.3 }); }
       f.part([[340, 520], [344, 498], [352, 492], [350, 520]], { fill: '#b8a27a', inkW: 1, cast: false }); // a root
@@ -689,6 +769,42 @@ function alchemist(path, seed) {
       f.part([add(pm, rot([-6, -9], a)), add(pm, rot([8, -11], a)), add(pm, rot([18, -7], a)), add(pm, rot([22, 0], a)), add(pm, rot([18, 7], a)), add(pm, rot([8, 11], a)), add(pm, rot([-6, 9], a))], { fill: BRASS, shade: 0.45, inkW: 1.3, cast: false, tex: T('mottle'), texOp: 0.35 });
       f.line([add(pm, rot([4, -6], a)), add(pm, rot([16, -4], a))], 1, BRASS_L, { op: 0.7 }); f.line([add(pm, rot([2, 3], a)), add(pm, rot([16, 3], a))], 0.9, BRASS_D, { op: 0.8, dash: '2 1.6' }); // AZOTH, engraved
     }
+    if (D2) { // the root-hoe at the near hip: a short ash haft through a belt loop, the heavy hooked iron head up
+      f.bone('pelvis');
+      const h0 = [192, 452], h1 = [174, 640];
+      f.part(limb(h0, h1, 11, 10, { steps: 5, capK: 0.8 }), { fill: '#7a5a38', tex: T('wood'), texOp: 0.5, inkW: 1.3 });
+      f.part([add(h0, [-40, 18]), add(h0, [-30, -2]), add(h0, [-10, -12]), add(h0, [10, -14]), add(h0, [26, -6]), add(h0, [34, 10]), add(h0, [22, 4]), add(h0, [6, 0]), add(h0, [-16, 6])], { fill: IRON, shade: 0.45, inkW: 1.4, shadow: IRON_D }); // the broad hoe blade and its pick
+      f.line([add(h0, [-30, 4]), add(h0, [20, -8])], 1.2, '#9a9c9e', { op: 0.6 });
+      f.line([add(h0, [-14, -6]), add(h0, [24, -6])], 1, '#9a9c9e', { op: 0.6 });
+      f.line([[186, 500], [226, 496]], 4, '#3a2618'); // its sling to the belt
+    }
+    if (DR) { // a falchion at the near hip, its scabbard hanging back; a leather dressing case at the front
+      f.bone('pelvis');
+      const s0 = [244, 500], s1 = [170, 640];
+      f.part(limb(s0, s1, 16, 18, { steps: 6, capK: 0.6 }), { fill: '#2a1e16', tex: T('mottle'), texOp: 0.5, inkW: 1.3 });
+      f.part(limb(lerp(s0, s1, 0.86), s1, 18, 14, { capK: 1 }), { fill: IRON, inkW: 1.1, cast: false, shade: 0.4 });
+      const g0 = s0, g1 = add(s0, mul(E.norm(sub(s0, s1)), 44));
+      f.part(limb(lp(g0, g1, 0, -18), lp(g0, g1, 0, 18), 6, 6, { capK: 0.8 }), { fill: IRON, inkW: 1.2, shade: 0.4 });
+      f.part(limb(g0, g1, 10, 10), { fill: '#3a2618', inkW: 1.2, tex: T('mottle') });
+      f.part(limb(g1, add(g1, mul(E.norm(sub(g1, g0)), 10)), 12, 12, { capK: 1 }), { fill: IRON, inkW: 1.2, shade: 0.4 });
+      const dc = [330, 506];
+      f.part([dc, add(dc, [40, -2]), add(dc, [42, 34]), add(dc, [2, 36])], { fill: '#5a3a22', tex: T('mottle'), texOp: 0.55, inkW: 1.3, sharp: true, shadow: '#1e120a' });
+      f.part([add(dc, [-2, -4]), add(dc, [42, -6]), add(dc, [42, 10]), add(dc, [-2, 12])], { fill: '#4a2e1a', inkW: 1.2, sharp: true, cast: false }); // flap
+      f.part([add(dc, [16, 6]), add(dc, [26, 6]), add(dc, [26, 16]), add(dc, [16, 16])], { fill: BRASS, inkW: 1, cast: false, sharp: true });
+      for (const x of [8, 20, 32]) f.line([add(dc, [x, -4]), add(dc, [x + 1, -16])], 2, '#8a8a86'); // instrument ends
+    }
+    if (LE) { // stoppered leech jars and a sponge at the belt
+      f.bone('pelvis');
+      for (const [x, h] of [[318, 34], [346, 28]]) {
+        const j = [x, 504];
+        f.line([[x, 486], j], 1.2, '#2b2119');
+        f.part([add(j, [-10, 0]), add(j, [10, 0]), add(j, [11, h]), add(j, [-11, h])], { fill: '#6a7a6a', shade: 0.25, inkW: 1.3, hatch: false, opacity: 0.92 });
+        f.flat([add(j, [-9, h * 0.4]), add(j, [9, h * 0.4]), add(j, [10, h - 1]), add(j, [-10, h - 1])], '#3a4a3a', { op: 0.8 });
+        for (let k = 0; k < 3; k++) f.line([add(j, [-6 + k * 5, h * 0.5 + k * 3]), add(j, [-2 + k * 5, h * 0.62 + k * 3]), add(j, [-5 + k * 5, h * 0.76])], 2.2, '#140e0c');
+        f.part([add(j, [-8, -6]), add(j, [8, -6]), add(j, [8, 2]), add(j, [-8, 2])], { fill: '#8a6a4a', inkW: 1, cast: false, sharp: true });
+        f.line([add(j, [-6, 6]), add(j, [-7, h - 4])], 1.2, '#fff', { op: 0.5 });
+      }
+    }
     if (PL) { // a smouldering pomander of herbs in a slotted brass cage, at the belt
       f.bone('pelvis');
       const pq = [346, 530];
@@ -709,6 +825,12 @@ function alchemist(path, seed) {
     if (GM) { // the gown's broad marten collar lying over the shoulders and down the back
       fur([[214, 380], [220, 336], [238, 306], [266, 290], [300, 284], [334, 292]], 34);
       fur([[334, 292], [340, 320]], 26);
+    }
+    if (LE) { // an oilskin shoulder cape, its hood up: dark green, waxed, a sheen on the shoulder
+      f.part([[212, 344], [222, 306], [254, 286], [296, 278], [336, 286], [364, 304], [378, 340], [374, 372, 1], [344, 378], [316, 372, 1], [286, 386], [254, 380, 1], [230, 392], [214, 378, 1]], { fill: '#3a4232', tex: T('mottle'), texOp: 0.55, shadow: '#10140c', light: '#6a7a5a', k: 0.85 });
+      for (const q of [[[256, 300], [248, 340], [244, 378]], [[320, 292], [326, 336], [330, 370]]]) f.stroke(q, 2.2, '#0a0c08');
+      f.line([[230, 320], [262, 296], [300, 290]], 1.6, '#9aa88a', { op: 0.6 });
+      f.part([[306, 296], [318, 296], [318, 306], [306, 306]], { fill: IRON, inkW: 1, cast: false, sharp: true }); // hook clasp
     }
     if (IN) { // the habit's cowl lying back on the shoulders
       f.part([[222, 336], [232, 306], [262, 288], [300, 282], [338, 290], [352, 304], [330, 320], [298, 318], [268, 326], [244, 346], [232, 372], [218, 364]], { fill: habit, tex: T('weave'), texOp: 0.6, shadow: habitS, k: 0.85 });
@@ -743,6 +865,35 @@ function alchemist(path, seed) {
       f.part([add(md, [-7, -6]), add(md, [6, -7]), add(md, [8, 5]), add(md, [-6, 7])], { fill: BRASS, shade: 0.4, inkW: 1.1, cast: false });
       f.line([add(md, [-3, -3]), add(md, [0, 3]), add(md, [3, -3])], 1, BRASS_D); // a struck figure
     }
+    if (LE) { // the cape's hood up over the skull and ear, the same waxed green, its edge framing the face
+      const ho = '#3a4232';
+      f.part(hf([[0.32, -0.36], [0.16, -0.58], [-0.12, -0.68], [-0.46, -0.58], [-0.68, -0.28], [-0.72, 0.08], [-0.62, 0.46], [-0.4, 0.72], [-0.06, 0.8], [0.18, 0.72], [0.1, 0.56], [0.0, 0.3], [-0.02, 0.0], [0.1, -0.22], [0.24, -0.32]]), { fill: ho, tex: T('mottle'), texOp: 0.55, shadow: '#10140c', light: '#6a7a5a', k: 0.9 });
+      f.line(hf([[0.3, -0.36], [0.1, -0.2], [0.0, 0.0], [0.02, 0.3], [0.12, 0.56], [0.16, 0.7]]), 2.2, '#1a2014');
+      f.line(hf([[-0.1, -0.62], [-0.44, -0.5], [-0.62, -0.2]]), 1.6, '#9aa88a', { op: 0.55 });
+      f.stroke(hf([[-0.3, -0.4], [-0.5, -0.1], [-0.52, 0.3]]), 2, '#0a0c08');
+    }
+    if (DR) { // a cabasset: a tall almond skull with a small stalk at the peak and a narrow brim, a riveted lining band
+      const st0 = '#7a7e82', stD = '#2e3134', stL = '#c8ccd0';
+      const br = ell(hf([[-0.04, -0.4]])[0], 0.66 * H, 0.1 * H, hA - 0.05, 26);
+      f.part(br, { fill: st0, shade: 0.45, inkW: 1.4, shadow: stD, light: stL });
+      f.part(hf([[-0.48, -0.42], [-0.46, -0.66], [-0.3, -0.86], [-0.08, -0.98], [0.12, -0.92], [0.3, -0.74], [0.4, -0.5], [0.38, -0.42]]), { fill: st0, shade: 0.45, inkW: 1.5, shadow: stD, light: stL });
+      f.part(hf([[-0.1, -0.98], [-0.06, -1.08], [0.0, -1.1], [0.02, -1.0]]), { fill: st0, inkW: 1.1, cast: false, shade: 0.4 }); // the stalk
+      f.line(hf([[-0.3, -0.8], [-0.12, -0.92], [0.06, -0.92]]), 1.6, stL, { op: 0.7 });
+      for (let i = 0; i < 6; i++) f.rivet(hf([[-0.42 + i * 0.15, -0.46 - (i === 0 || i === 5 ? 0 : 0.01)]])[0], 1.4, '#c0b080');
+      f.line(br.slice(2, 12), 1.4, stL, { op: 0.7 });
+      f.line(hf([[0.34, -0.44], [0.3, 0.1]]), 2.4, '#3a2618'); // chin strap
+    }
+    if (D2) { // a wide straw hat, smaller in the brim, a twine band with sprigs
+      const straw = '#b8a266', strawD = '#6a5a30';
+      const bc = hf([[-0.04, -0.42]])[0], brim = ell(bc, 0.92 * H, 0.17 * H, hA - 0.08, 30);
+      f.part(brim, { fill: straw, tex: T('hatch'), texOp: 0.4, shadow: strawD, k: 0.95 });
+      for (let i = 0; i < 16; i++) { const q = brim[(i * 30 / 16) | 0]; f.line([lerp(bc, q, 0.45), lerp(q, bc, 0.03)], 0.9, strawD, { op: 0.6 }); }
+      f.part(hf([[-0.5, -0.44], [-0.46, -0.7], [-0.2, -0.86], [0.14, -0.84], [0.38, -0.66], [0.42, -0.44]]), { fill: straw, tex: T('hatch'), texOp: 0.45, shadow: strawD });
+      for (let i = 1; i < 5; i++) f.line(hf([[-0.48 + i * 0.01, -0.44 - i * 0.085], [0.0, -0.46 - i * 0.09], [0.4 - i * 0.02, -0.44 - i * 0.08]]), 0.9, strawD, { op: 0.55 });
+      f.part(hf([[-0.5, -0.54], [0.42, -0.54], [0.42, -0.46], [-0.5, -0.46]]), { fill: '#7a6a42', inkW: 1, cast: false, shade: 0.3 });
+      for (const [x, col] of [[-0.34, '#5e7a3a'], [-0.24, '#c8a83a']]) { const q = hf([[x, -0.52]])[0]; f.line([q, add(q, [-8, -20])], 1.4, '#5a6a32'); f.flat(ell(add(q, [-8, -22]), 4, 5, 0, 8), col); }
+      f.line(brim.slice(3, 13), 1.4, '#e0d098', { op: 0.6 });
+    }
     if (DG) { // a wide straw hat, the crown low and round, a twine band with sprigs of the day's gathering in it
       const straw = '#b8a266', strawD = '#6a5a30';
       const bc = hf([[-0.04, -0.42]])[0], brim = ell(bc, 1.1 * H, 0.2 * H, hA - 0.08, 30);
@@ -759,7 +910,7 @@ function alchemist(path, seed) {
   return f;
 }
 
-const CONCEPTS = [['idle1', 7210], ['idle2', 7211], ['founder', 7212], ['goldmaker', 7213], ['digger', 7214], ['infirmarian', 7215], ['plague', 7216]];
+const CONCEPTS = [['idle1', 7210], ['idle2', 7211], ['founder', 7212], ['goldmaker', 7213], ['digger', 7214], ['infirmarian', 7215], ['plague', 7216], ['digger2', 7217], ['dresser', 7218], ['leecher', 7219]];
 module.exports = {
   alchemist,
   heroes: CONCEPTS.map(([c, seed]) => ({ key: `al_${c}`, name: c, tier: 'human', w: 600, h: 820, flip: false, build: () => alchemist(c, seed) })),
