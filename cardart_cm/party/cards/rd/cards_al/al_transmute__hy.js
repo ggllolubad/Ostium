@@ -1,67 +1,68 @@
 'use strict';
-// Transmute (redo 2). Chain (wide): the foe is burning -> the alchemist has thrown a flask of the cold reagent and is
-// already cocked back with a second -> the first has burst on the foe's chest: a crust of ice and rime spreading from
-// the strike, the broken neck frozen in it -> on the side the frost has reached, the flames have turned to ice where
-// they stood: the same tongues of flame, still standing up, now pale blue and see-through, rimed at their roots ->
-// on the far side, where the frost has not reached yet, the fire still burns (Deal 3; turn Fire into Frost).
-// Stance WINDUP (2nd and last; Superheat is the other): full figure; near arm cocked back over the shoulder with the
-// second flask; far arm low and forward for balance.
-// Anchors: the floor line; his feet measured onto it; the near fist solved to a point up and back from the near
-// shoulder; the strike on the foe's measured front edge at the chest; each flame (ice or fire) stands on the foe's
-// measured drawn outline (frontAt, front or back) and the rime follows the outline between them.
-// Layers: backdrop -> floor (faded) -> the foe -> the far side's fire -> the ice crust and the flask's neck -> the ice
-// flames and their rime -> the foe's eyes again -> the alchemist -> the second flask in his fist -> the fist again.
+// Transmute (director's attempt). Chain (close two-shot, cropped at the chest): a foe stands burning, flames standing up
+// off its hood and both shoulders -> the alchemist, close at the left, dashes a flask of cold blue reagent across the
+// gap onto the near side of its burning hood -> every flame the reagent reached has frozen where it stood: the same
+// tongues of flame, now clear blue ice with a lit rim, a dark inner edge and hard catch-lights, rime crusted at the root
+// -> the flames on the far shoulder, not reached yet, still burn orange (Deal 3; turn all Fire into Frost). Quenching:
+// "quench the burning thing and it hardens".
+// Stance SIGHT (2nd and last): chest-up close crop; elbow low, far forearm up, the fist at shoulder height ahead of the
+// face tipping the flask forward (measured_dose is the other). Near arm out of frame.
+// Sides: he faces right (near side to us); the foe faces left toward him, its front edge the side he splashes.
+// Anchors: the foe first (measured), the strike point on its measured front edge at the hood; the flask's mouth set
+// back from it along the throw, the far fist solved so the neck sits in it; the reagent runs from the measured mouth
+// to the strike; ice flames stand on the drawn outline from the strike up and round the crown, fire on the back edge.
+// Layers: backdrop -> the foe -> back-side fire -> ice flames + rime -> the reagent splash on the hood -> foe eyes ->
+// the alchemist -> the flask -> his fist again round its neck -> the dash of reagent from the lip.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-// fire recoloured as ice: the same shapes, its dark reds turned deep blue, its oranges and yellows pale blue and white
-const ICE = [[/#5a1206|#5a1606|#6a1808/gi, '#1a3448'], [/#a02a0c|#b8360e|#c0400f/gi, '#3c6a8a'], [/#e2561a|#ee7a28|#ff8a30/gi, '#6fa2c2'],
-  [/#ffa238|#ffb040/gi, '#9cc6dc'], [/#ffd27a|#ffd468|#ffe08a/gi, '#c4e2ee'], [/#ffe9a8|#fff4c0|#fff6d8|#fffdf0/gi, '#eaf7fb']];
+const g = v => Math.round(v * 100) / 100;
+// the outer silhouette of a real flame (the first body path fx_real.fire draws)
+function flameD(C, base, W, H) { const s = A.FXR.fire(C.r, base, W, H, { n: 3, smoke: 0, embers: 0 }); const m = s.match(/<path d="([^"]+)" fill="url\(#[^)]*b\)"/); return m[1]; }
+// a flame frozen solid: a real flame's silhouette, but hard clear ice: no ragged edge, a cold gradient (deep blue at
+// the root to near white at the tips), a lit rim inside its left edge, a dark band of thickness inside its right edge,
+// two straight internal fractures, catch-lights, and a crust of rime at its foot
+function iceFlame(C, base, W, H) {
+  const d = flameD(C, base, W, H), id = 'if' + C.id_(), cid = 'ic' + C.id_();
+  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(base[1])}" x2="0" y2="${g(base[1] - H)}"><stop offset="0" stop-color="#6aa8cc"/><stop offset="0.45" stop-color="#b4e0f2"/><stop offset="1" stop-color="#f4fcff"/></linearGradient><clipPath id="${cid}"><path d="${d}"/></clipPath>`);
+  C.raw(`<path d="${d}" fill="#a8dcf0" opacity="0.4" filter="${A.blurF(C, 12)}"/>`);
+  C.raw(`<path d="${d}" fill="url(#${id})" opacity="0.62"/>`);
+  C.raw(`<g clip-path="url(#${cid})"><path d="${d}" fill="none" stroke="#2a6a90" stroke-width="12" opacity="0.55" transform="translate(${g(-W * 0.07)},${g(-2)})"/><path d="${d}" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.9" transform="translate(${g(W * 0.06)},${g(3)})"/>`);
+  const r = C.r; for (let i = 0; i < 4; i++) { const x0 = base[0] - W * (0.28 - i * 0.18), y0 = base[1] - H * (0.12 + r() * 0.1);
+    C.raw(`<path d="M${g(x0)},${g(y0)}L${g(x0 + W * (0.1 + r() * 0.08))},${g(y0 - H * (0.22 + r() * 0.12))}L${g(x0 + W * 0.03)},${g(y0 - H * 0.44)}" stroke="#eaf8ff" stroke-width="1.6" fill="none" opacity="0.85"/>`); }
+  C.raw(`</g><path d="${d}" fill="none" stroke="#163a52" stroke-width="1.8" stroke-linejoin="round"/>`);
+  P.rime(C, [[base[0] - W * 0.42, base[1] + 2], [base[0], base[1] - 2], [base[0] + W * 0.4, base[1] + 2]], 8);
+  return d;
+}
 module.exports = () => {
-  const C = hy.card('al_transmute', { land: [760, 260] });
+  const C = hy.card('al_transmute', { land: [600, 240] });
   P.inkDefs(C);
-  const FL = 566;
-  S.floorFade(C, FL, { col: '#2c3440', op: 0.75, band: 100 });
-  P.ground(C, 800, 210, FL + 34, 0.55);
-  const F = hy.foe(C, 'stand', { at: [800, FL + 40], h: 470 });
-  const iceFire = (base, W, H) => { let s = A.FXR.fire(C.r, base, W, H, { n: 3, smoke: 0, embers: 0 }); for (const [a, b] of ICE) s = s.replace(a, b); C.raw(`<g opacity="0.94">${s}</g>`);
-    // a hard catch-light down the lit side of the ice
-    C.raw(`<path d="M${base[0] - W * 0.22},${base[1] - H * 0.12}Q${base[0] - W * 0.3},${base[1] - H * 0.45} ${base[0] - W * 0.08},${base[1] - H * 0.78}" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>`);
-  };
-  // the far side still burns
-  const bk1 = A.frontAt(F, F.head[1] + 90, true).p, bk2 = A.frontAt(F, F.head[1] + 230, true).p;
-  A.fireO(C, [bk1[0] - 16, bk1[1] + 12], 58, 130, { n: 3, smoke: 0, embers: 2 });
-  A.fireO(C, [bk2[0] - 16, bk2[1] + 10], 54, 112, { n: 3, smoke: 0, embers: 2 });
-  // the burst on the chest: a crust of ice spread from the strike (clipped to the cloak), the neck frozen in it
-  const hit = A.frontAt(F, F.head[1] + 200).p, hc = [hit[0] + 34, hit[1]], crust = [];
-  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, r = (k % 2 ? 0.8 : 1) * (0.85 + C.r() * 0.3); crust.push([hc[0] + Math.cos(a) * 50 * r, hc[1] + Math.sin(a) * 40 * r]); }
-  A.onFoe(C, F, () => S.iceFace(C, crust, { cracks: 5 }));
-  A.inImg(C, [0, 0], [hc[0] - 10, hc[1] + 4], 160, 0.9, C2 => {
-    C2.cel(poly([[0, -12], [30, -11], [40, -18], [52, -6], [46, 8], [30, 11], [0, 12]]), C.lin('#eef7fa', '#7aa0b4', 90), { w: 2.4, hatch: 0, rough: false });
-    C2.cel(poly([[52, -13], [66, -13], [66, 13], [52, 13]]), '#8a6a4a', { w: 2.2, hatch: 0 });
-    C2.raw(`<path d="M4,-5L34,-6" stroke="#ffffff" stroke-width="2.4" opacity="0.9"/>`);
-  });
-  // rime run up the front edge from the crust to the frozen flames
-  const fr = [];
-  for (let y = hc[1] - 44; y > F.head[1] + 130; y -= 26) fr.push(A.frontAt(F, y).p.map((v, i) => v + (i ? 0 : 6)));
-  P.rime(C, fr, 9);
-  // the flames on the near side, frozen where they stood
-  const fs1 = A.frontAt(F, F.head[1] + 120).p, fs2 = A.frontAt(F, F.head[1] + 320).p;
-  iceFire([fs1[0] + 30, fs1[1] + 14], 80, 170);
-  iceFire([fs2[0] + 22, fs2[1] + 10], 58, 110);
+  const dbg = process.env.AL_DBG || '/dev/null';
+  // ---- the foe, big, cropped at the chest, facing left toward him, its near shoulder just under his flask
+  C.raw(`<ellipse cx="560" cy="330" rx="280" ry="300" fill="#c8743a" opacity="0.32" filter="${A.blurF(C, 60)}"/>`);
+  const F = hy.foe(C, 'stand', { at: [525, 830], h: 700 });
+  const crown = Math.min(...F.outline.map(q => q[1]));
+  // the far (back) side still burns: the back of the hood and the far shoulder
+  for (const [dy, w, h] of [[30, 66, 124], [230, 80, 140]]) { const q = A.frontAt(F, crown + dy, true).p; A.fireO(C, [q[0] - 26, q[1] + 14], w, h, { n: 3, smoke: 0, embers: 3 }); }
+  // the near side, where the reagent runs: its flames frozen where they stood
+  for (const [dy, w, h] of [[24, 66, 124], [230, 80, 140]]) { const q = A.frontAt(F, crown + dy).p; iceFlame(C, [q[0] + w * 0.3, q[1] + 12], w, h); }
+  const land = A.frontAt(F, crown + 160).p, hitP = [land[0] + 16, land[1]];
+  // the reagent running down the hood from where it lands
+  A.onFoe(C, F, () => { for (const [dx, dy, L] of [[8, 12, 80], [24, 18, 120], [40, 8, 60]]) A.run(C, [hitP[0] + dx - 18, hitP[1] + dy], L, 4, { body: '#9ccae2', core: '#ffffff', shade: '#2a5a78' }); });
   A.foeEyes(C, F);
-  // the alchemist: full figure at the left, cocked back with the second flask, far arm low and forward
-  const scale = 0.86, base = { newRest: true, torso: -8, head: -4 }, o0 = { scale, hide: ['flask'], hand: 'hand_n' };
-  const Rp = A.hero(C, base, Object.assign({ at: [400, 400] }, o0)), sole = Math.max(Rp.bbox('shin_n')[3], Rp.bbox('shin_f')[3]);
-  const o = Object.assign({ at: [270, 400 + FL + 36 - sole] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), hb = R0.bbox('head');
-  const bf = A.reach(C, base, 'f', [hip[0] + 110, hip[1] - 60], o, { ua: [-120, 180, 6], fa: [-150, 60, 6] });
-  const bn = A.reach(C, bf.pose, 'n', [hb[0] - 60, hb[1] + 40], Object.assign({ bend: [-170, 0] }, o), { ua: [-180, 180, 6], fa: [-170, 60, 6] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  P.ground(C, R.J('pelvis')[0], 200, FL + 34, 0.5);
+  // ---- the alchemist: chest-up at the left; elbow low, forearm up, the flask upturned in his fist over the foe's shoulder
+  const scale = 1.4, base = { newRest: true, torso: 6, head: 8 }, o00 = { at: [0, 0], scale, hide: ['flask'] };
+  const hb0 = A.hero(C, base, o00).bbox('head'), o = Object.assign({}, o00, { at: [190 - (hb0[0] + hb0[2]) / 2, 170 - hb0[1]] });
+  const af = A.reach(C, base, 'f', [380, 196], Object.assign({ bend: [-160, -40] }, o), { ua: [-180, 180, 4], fa: [-160, 160, 4] });
+  const R = A.hero(C, af.pose, o), ff = R.fist('f');
   R.put();
-  // the cocked arm is on his near side, in front of the tank on his back: drawn again over it
-  R.over(['forearm_n']);
-  // the second flask: the neck in his fist, its round body behind, the cold reagent pale blue in it
-  A.flask(C, [nf[0] + 4, nf[1] - 4], 0.8, { liq: '#5aa8d8', level: nf[1] + 30, cork: true, a: 150 });
-  R.over(['hand_n']);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `transmute bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  // the flask upturned: its neck in his fist, the mouth just below and ahead of it, the body up and behind
+  const fk = 1.15, pa = 82 * Math.PI / 180, mouth = [ff[0] + 24 * fk * Math.cos(pa), ff[1] + 24 * fk * Math.sin(pa)];
+  const fAng = Math.atan2(-(ff[0] - mouth[0]), (ff[1] - mouth[1])) * 180 / Math.PI;
+  A.flask(C, mouth, fk, { liq: '#5aa8d8', level: ff[1] - 30, cork: false, a: fAng, tint: '#d8eef6' });
+  R.over(['hand_f']);
+  // the pour: thin at the lip, widening as it falls onto the shoulder, fraying where it lands
+  // the pour: thin at the lip, falling mostly straight down, swelling and twisting, breaking into drops over the shoulder
+  A.glassStream(C, [mouth, [mouth[0] + (hitP[0] - mouth[0]) * 0.35, mouth[1] + (hitP[1] - mouth[1]) * 0.45], hitP], 7, 24, { breakAt: 0.66, nb: 5, twists: 1.5, col: { body: '#b4dcee', core: '#ffffff', shade: '#4a7c98', edge: '#1c3646' } });
+  P.rime(C, [[hitP[0] - 18, hitP[1] + 6], [hitP[0] + 2, hitP[1] + 2], [hitP[0] + 24, hitP[1] + 8]], 8);
+  require('fs').appendFileSync(dbg, `transmute6 af ${af.d.toFixed(1)} ff ${ff.map(Math.round)} mouth ${mouth.map(Math.round)} hit ${hitP.map(Math.round)} crown ${Math.round(crown)}\n`);
   return C.svg();
 };

@@ -85,3 +85,12 @@ Still open (3rd attempt failed; next attempt is the director's own, rule: a 4th 
   as white puffs/crumpled paper: draw ice as clear blue glass in flame shapes with a dark inner edge and a catch-light.
 - al_alkahest: the solvent splash is a near-flat light-green shape (FAULTS: no flat shapes): give it volume, wet rim,
   thickness, and runs; the crate is still the biggest thing near him.
+
+## 2026-12-17 (session 3): director drew al_transmute, al_alkahest, al_solve_et_coagula (cards_dir/, copied to cards_al/)
+- Independent reviewer passed all three in round 3 (grade A-). Transmute is now a close pour (SIGHT) with see-through
+  ice flames (iceFlame in its card: a real flame silhouette from FXR.fire filled as clear ice); Alkahest a hole with a
+  green-glowing eaten rim behind a stone parapet (no splash sheet); Solve et Coagula: leaning staff, three course gobs
+  with trails into the ouroboros, a real fire jet (fireO rotated) onto the foe.
+- Reviewer lessons: liquid with an even width and a dark outline reads as a rod or wire; a ring of beads on a rim reads as
+  a wreath; drip lips under a hole read as teeth; the stock foe (hy.foe) is not a fault in itself.
+- Helper batch 1 (fl_fire, fl_brine, fl_acid, fl_blast, al_waxed_apron, al_beak_mask, al_calcination, al_chaser) running.
