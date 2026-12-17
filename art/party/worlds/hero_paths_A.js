@@ -903,12 +903,13 @@ function duelist(path, seed) {
     // the amputation bow-saw raised in the off hand: a wooden handle in the fist, a broad toothed blade, an iron bow frame
     const dA = Math.atan2(WF[1] - EF[1], WF[0] - EF[0]) - Math.PI / 2 + 0.2, DG = frame(WF, dA, 1);
     f.bone('dagger');
-    const bow = DG([[12, 6], [30, 26], [70, 34], [112, 28], [140, 12], [148, 4]]); f.line(bow, 7.4, INK); f.line(bow, 5.2, '#4e5155'); f.line(bow.slice(1, 5).map(q => add(q, [-1, -1])), 1.2, '#a8acb0', { op: 0.75 });   // the bow frame
-    f.part(DG([[14, -1], [150, -1], [150, 4], [14, 4]]), { fill: '#a8aeb4', shade: 0.25, inkW: 1.1, cast: false, hatch: false, sharp: true });   // the blade: a flat steel strip
-    { const z = []; for (let i = 0; i <= 33; i++) { z.push(DG([[16 + i * 4, -1]])[0]); if (i < 33) z.push(DG([[18 + i * 4, -4.2]])[0]); } f.line(z, 1.2, INK, { straight: true }); f.line(z.map(q => add(q, [0.3, 0.3])), 0.6, '#d8dde2', { straight: true, op: 0.7 }); }   // its fine teeth, on the edge away from the bow
+    const bow = DG([[12, 6], [14, 30, 1], [40, 44], [80, 46], [120, 42], [146, 32, 1], [148, 4]]); f.line(bow, 7.4, INK, { straight: false }); f.line(bow, 5.2, '#4e5155'); f.line(bow.slice(1, 6).map(q => add(q, [-1, -1])), 1.2, '#a8acb0', { op: 0.75 });   // the bow frame, a deep D turning at a corner near each end
+    { const wn = DG([[148, 8]])[0]; f.part(DG([[144, 6], [152, 6], [154, 12], [150, 14], [146, 14], [142, 12]]), { fill: '#6a6e72', shade: 0.35, inkW: 1, cast: false, sharp: true }); f.line([add(wn, rot([-6, 0], dA)), add(wn, rot([6, 0], dA))], 2.4, INK); f.line([add(wn, rot([-5, 0], dA)), add(wn, rot([5, 0], dA))], 1.2, '#8a8e92'); }   // the wing-nut that tensions the blade
+    f.part(DG([[14, -2.5], [150, -2.5], [150, 4.5], [14, 4.5]]), { fill: '#b8bec4', shade: 0.25, inkW: 1.1, cast: false, hatch: false, sharp: true });   // the blade: a flat steel strip
+    { const z = []; for (let i = 0; i <= 33; i++) { z.push(DG([[16 + i * 4, -2.5]])[0]); if (i < 33) z.push(DG([[18 + i * 4, -5.6]])[0]); } f.line(z, 1.2, INK, { straight: true }); f.line(z.map(q => add(q, [0.3, 0.3])), 0.6, '#d8dde2', { straight: true, op: 0.7 }); }   // its fine teeth, on the edge away from the bow
     f.line(DG([[18, 2.5], [146, 2.5]]), 0.8, '#d0d6dc', { op: 0.6, straight: true });
     for (const x of [16, 148]) { const c = DG([[x, 2]])[0]; f.part(ell(c, 2.6, 2.6, 0, 8), { fill: '#6a6e72', inkW: 0.9, cast: false, hatch: false }); }   // the pins that hold the blade in the bow
-    f.flat(DG([[70, -3], [120, -3], [118, 2], [74, 2]]), '#4a1208', { op: 0.6 }); f.spatter(DG([[100, 0]])[0], 12, 8, '#4a1208');   // blood in the teeth
+    for (const [x, w] of [[64, 14], [88, 22], [122, 10]]) f.flat(DG([[x, -2.5], [x + w, -2.5], [x + w - 3, 1.5], [x + w * 0.4, 3], [x + 2, 0.5]]), '#5a1208', { op: 0.6 }); f.spatter(DG([[100, 0]])[0], 12, 8, '#4a1208');   // blood in the teeth
     f.part(DG([[-28, -6], [16, -7], [16, 7], [-28, 6], [-32, 0]]), { fill: '#6a4a2a', shade: 0.4, tex: T('wood'), inkW: 1.1, cast: false });   // the handle
     f.bone('hand_f');
     B.grip(f, WF, EF, dA, 20, '#e2b896', { name: 'bloodletter saw', shadow: '#b07e5c' });   // bare-handed, as surgeons worked until the 1890s
@@ -1048,7 +1049,7 @@ function duelist(path, seed) {
     for (const l of [[[318, 476], [324, 540], [320, 600]], [[346, 478], [358, 540], [360, 600]], [[282, 494], [276, 550], [278, 602]]]) f.stroke(l, 1.8, smockD);
     f.line([[292, 470], [290, 540], [292, 604]], 1.6, mix(smockD, '#000', 0.3), { op: 0.8 });   // the centre-front fold where it hangs across between his legs
     f.line([[372, 520], [388, 586]], 1.2, '#e0d8c8', { op: 0.5 });
-    f.flat([[256, 580], [396, 586], [396, 600], [380, 604], [340, 606], [296, 606], [256, 604]], '#4a2a1a', { op: 0.4 });
+    for (const [x0, w, h] of [[262, 22, 18], [300, 16, 28], [334, 26, 12], [372, 18, 22]]) f.flat([[x0, 604], [x0 + w * 0.2, 604 - h * 0.6], [x0 + w * 0.45, 604 - h], [x0 + w * 0.7, 604 - h * 0.5], [x0 + w, 604 - h * 0.7], [x0 + w + 4, 606]], '#4a2a1a', { op: 0.35 });   // mud and blood climbing the hem unevenly
     f.flat([[330, 520], [350, 514], [356, 548], [340, 566], [328, 552]], '#5a1810', { op: 0.5 }); f.spatter([340, 540], 20, 12, '#5a1810');
     const as = [S.at(0.02, 0.9), S.at(0.6, 0.88), [366, 500], [382, 548], [394, 590], [372, 596], [346, 590], [320, 584], [298, 576], [294, 540], [292, 500]];
     f.part(as, { fill: apr, tex: T('mottle'), texOp: 0.5, shade: 0.45, k: 0.7 });   // the apron's skirt, to above the knee
@@ -1076,7 +1077,8 @@ function duelist(path, seed) {
       f.flat([add(em, [2, 8]), add(em, [8, 10]), add(em, [6, 22]), add(em, [3, 18])], '#4a1208', { op: 0.5 });
       const bl0 = [346, 436]; f.part(ell(bl0, 5, 3.4, 0, 10), { fill: '#9a7448', shade: 0.35, inkW: 1, cast: false, hatch: false });   // the thong's loop round the belt
       for (const c of [add(em, [-19, -2]), add(em, [19, -3])]) { f.line([bl0, c], 3.6, INK); f.line([bl0, c], 2.4, '#9a7448'); }   // the thong to the mouth's corners
-      const rk = lerp(bl0, add(em, [-19, -2]), 0.5);   // the rubric strip knotted on the thong f.part([add(rk, [-4, -3]), add(rk, [4, -3]), add(rk, [4, 3]), add(rk, [-4, 3])], { fill: red, shade: 0.4, inkW: 1, cast: false });
+      const rk = lerp(bl0, add(em, [-19, -2]), 0.5);   // the rubric strip knotted on the thong
+      f.part([add(rk, [-4, -3]), add(rk, [4, -3]), add(rk, [4, 3]), add(rk, [-4, 3])], { fill: red, shade: 0.4, inkW: 1, cast: false });
       for (const [o, l, a] of [[-2, 14, 0.15], [2, 11, -0.1]]) { const e = add(add(rk, [o, 2]), rot([0, l], a)); f.line([add(rk, [o, 2]), e], 3.2, INK); f.line([add(rk, [o, 2]), e], 2, red); }
     }
   }
@@ -1224,7 +1226,7 @@ function duelist(path, seed) {
     for (const [t, o, a] of [[0.25, -12, -0.4], [0.33, -11, -0.2], [0.29, -13, -0.6]]) { const q = lp(EN, WN, t, o); f.line([q, add(q, rot([0, -4], a))], 0.8, '#4a2a1a', { op: 0.45 }); }   // a few hairs
     for (const [t, l] of [[0.4, 12], [0.6, 16]]) { const q = lp(EN, WN, t, 12); f.flat([add(q, [-2, -1]), add(q, [2, -1]), add(q, [1.4, l - 3]), add(q, [0, l]), add(q, [-1.4, l - 3])], '#8a1a12', { op: 0.95 }); f.flat(ell(add(q, [0, l - 1]), 2.2, 2.6, 0, 8), '#8a1a12'); }   // drips hanging from its underside
 
-  } else { f.part(limb(EN, WN, 34, 24, { p: [[0.25, 0.25, 0.2]], folds: [[0.15, 'q', 0.3]] }), { fill: leath, tex: T('mottle') }); if (EX) { const d1 = E.norm(sub(EN, WN)), d2 = E.norm(sub(EN, SN)), bi = E.norm(add(d1, d2)), tip = add(EN, mul(bi, 12)); f.part([add(EN, mul(d2, -16)), tip, add(EN, mul(d1, -16)), add(EN, mul(bi, -6))], { fill: leath, tex: T('mottle'), shade: 0.4, inkW: 0.8, cast: false, k: 0.5 }); f.line([add(EN, mul(bi, 2)), add(tip, mul(bi, -6))], 2, '#2a2420', { op: 0.6 });   // a shadow fold inside it   // the elbow's point, the sleeve drawn tight over it
+  } else { f.part(limb(EN, WN, 34, 24, { p: [[0.25, 0.25, 0.2]], folds: [[0.15, 'q', 0.3]] }), { fill: leath, tex: T('mottle') }); if (EX) { const d1 = E.norm(sub(EN, WN)), d2 = E.norm(sub(EN, SN)), bi = E.norm(add(d1, d2)), tip = add(EN, mul(bi, 12)); f.part([add(EN, mul(d2, -16)), tip, add(EN, mul(d1, -16)), add(EN, mul(bi, -6))], { fill: leath, tex: T('mottle'), shade: 0.4, inkW: 0.8, cast: false, k: 1 }); f.line([add(EN, mul(bi, 2)), add(tip, mul(bi, -6))], 2, '#2a2420', { op: 0.6 });   // a shadow fold inside it   // the elbow's point, the sleeve drawn tight over it
       for (const q of [add(EN, mul(d2, -16)), add(EN, mul(d1, -16))]) f.stroke([q, add(tip, mul(bi, -3))], 1.6, '#141010');   // two tight sleeve folds meeting at the point
       f.line([lp(EN, WN, 0.2, -12), lp(EN, WN, 0.5, -9)], 1.4, '#6a5a50', { op: 0.6 }); } }   // the forearm tapering from it
   f.bone('torso');
@@ -1236,7 +1238,7 @@ function duelist(path, seed) {
     for (const [a, b] of [[hF([[0.12, 0.74]])[0], S.at(0.34, 0.2)], [hF([[-0.06, 0.78]])[0], S.at(0.12, 0.24)]]) f.stroke([a, lerp(a, b, 0.5), b], 1.6, '#141010');   // the hood running on into the cape: folds from the jaw down into it   // folds falling into the hem's dips
     rope(f, [S.at(0.12, -0.1), S.at(0.42, 0.1), S.at(0.62, 0.36)], 4.6, '#8a7448');   // the sling lying over it
   }
-  if (BL) { const sp = [[283, 256], [290, 262], [296, 267], [301, 271]]; f.line(sp, 6.4, INK); f.line(sp, 4.4, '#5a3c24'); f.line(sp.map(q => add(q, [-0.6, -1.2])), 1, '#a07a50', { op: 0.6 }); }   // the bib's neck strap, lying over the collarbone above the arm
+  if (BL) { const sp = [[278, 246], [284, 256], [292, 264], [301, 271]], L = [], R = []; sp.forEach((q, i) => { const d = E.norm(sub(sp[Math.min(i + 1, 3)], sp[Math.max(i - 1, 0)])), n = [-d[1], d[0]]; L.push([...add(q, mul(n, 2.3)), 1]); R.push([...add(q, mul(n, -2.3)), 1]); }); f.part([...L, ...R.reverse()], { fill: '#5a3c24', shade: 0.3, inkW: 1, cast: false, hatch: false, sharp: true }); f.line(sp.map(q => add(q, [-0.6, -1])), 0.9, '#a07a50', { op: 0.6 }); }   // the bib's neck strap, lying over the collarbone above the arm
   if (!BD && !EX && !BL) {
     f.part(ell(add(SN, [8, -2]), 26, 18, -0.4, 14), { fill: leathL, shade: 0.5 });
     f.stitches([lp(SN, EN, 0.05, -14), lp(SN, EN, 0.08, 14)]);
@@ -1255,7 +1257,7 @@ function duelist(path, seed) {
     for (let i = 0; i < 8; i++) f.line(BF([[-74 + i * 9, -5], [-70 + i * 9, 5]]), 1.2, '#140c08', { straight: true });
     f.part(BF([[-82, -10], [-88, -11], [-92, -7], [-92, 7], [-88, 11], [-82, 10], [-80, 5], [-80, -5]]), { fill: '#5a5a58', shade: 0.45, inkW: 1.2, cast: false, sharp: true }); f.line(BF([[-86, -9], [-86, 9]]), 1, '#8a8a86', { op: 0.6, straight: true });   // a disc pommel, edge-on along the grip, its facet
     f.part(BF([[2, -11], [L2, -10, 1], [L2 + 3, -5], [L2 + 3, 5], [L2, 10, 1], [2, 11]]), { fill: '#8a9198', noShade: true, inkW: 1.3, inkHeavy: 2.2, grime: false, hatch: false });   // flat steel: the part shader's shadow band fell across the whole square end of so long a blade
-    f.flat(BF([[2, 2], [L2, 2], [L2 + 3, 5], [L2, 10], [2, 11]]), '#6e757c', { op: 0.55 });   // the lower bevel a step darker, end to end
+    f.flat(BF([[2, 2, 1], [L2, 2, 1], [L2 + 2.5, 5, 1], [L2, 9.5, 1], [2, 10.5, 1]]), '#6e757c', { op: 0.55 });   // the lower bevel a step darker, end to end
     for (const [a, b, o] of [[0.1, 0.4, -3], [0.35, 0.7, 2], [0.62, 0.97, -1]]) f.line(BF([[L2 * a, o], [L2 * b, o + 1]]), 1, '#7a8188', { op: 0.5, straight: true });   // faint grinding streaks along it
     f.line(BF([[L2, -9], [L2 + 3, -5], [L2 + 3, 5]]), 1.2, '#c8ced4', { op: 0.7 });   // the square tip's bevel
     f.line(BF([[8, 8], [L2 - 3, 7.5]]), 2.4, '#e0e6ec', { straight: true, op: 0.8 });   // the bright edge   // a darker bevel lane along the edge   // the tip kept bright (it fell into the ground grime)
@@ -1286,7 +1288,7 @@ function duelist(path, seed) {
     f.spatter(BF([[88, 6]])[0], 14, 9);
     f.part(BF0([[-4, -7], [3, -7], [3, 7], [-4, 7]]), { fill: '#a08850', shade: 0.4, inkW: 1.1, sharp: true });   // brass ferrule, no guard
     f.bone('hand_n');
-    B.grip(f, add(WN, [-4, -2]), EN, -Math.PI / 2, 20, '#d0a482', { inline: true });   // bare (the bone grip runs along the forearm through the palm, its butt hidden under the wrist)
+    B.grip(f, add(WN, [-4, -2]), EN, -Math.PI / 2, 20, '#d6aa86', { inline: true, shadow: '#b07e5c' });   // bare (the bone grip runs along the forearm through the palm, its butt hidden under the wrist)
     f.part(BF0([[5, -7.5], [10, -7.5], [10, 7.5], [5, 7.5]]), { fill: '#c0a060', shade: 0.35, inkW: 1, cast: false, sharp: true }); f.line(BF0([[6, -6], [6, 6]]), 1, '#e8d090', { op: 0.7, straight: true });   // the brass bolster ring where the blade leaves the fist
     scorch(f, add(WN, [-10, -8]), -0.4, 9, '#5a3a22'); // the burn on the sword hand
   } else {
