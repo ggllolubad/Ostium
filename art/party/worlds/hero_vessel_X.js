@@ -407,13 +407,22 @@ DESIGNS.hearth = {
       wovenBand(f, M([[290, 354], [276, 372], [258, 400], [244, 428], [230, 448], [210, 446], [196, 450], [186, 480], [176, 560], [162, 660], [150, 740], [142, 784]]), 17, { base: far ? '#a89c80' : '#cdbf9e', pat: '#3e342a', step: 15, shade: 0.35 });
       // where the forearm carries it: the cloth pressed over the arm
       valley(f, M([[236, 432], [218, 424], [200, 418]]), 8, { op: 0.45, ridge: 1, ridgeCol: CP_L, ridgeOp: 0.8 }); // the fold where it lies over the forearm
+      // (animation) the cloth lying on the forearm, with its orphrey, is drawn again on the forearm's bone, so it moves
+      // with the arm; what stays on the torso is the drape hanging where the arm was
+      f.bone(far ? 'forearm_f' : 'forearm_n');
+      f.part(M([[238, 428], [214, 412], [196, 404], [188, 424], [194, 442], [212, 450], [230, 456], [244, 442]]), { fill: mix(CP, CP_D, dk), shadow: CP_D, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 20 });
+      valley(f, M([[236, 432], [218, 424], [200, 418]]), 8, { op: 0.45, ridge: 1, ridgeCol: CP_L, ridgeOp: 0.8 });
+      wovenBand(f, M([[236, 450], [214, 448], [196, 450]]), 17, { base: far ? '#a89c80' : '#cdbf9e', pat: '#3e342a', step: 15, shade: 0.35 });
+      f.bone('torso');
       if (false) { const t = M([[142, 788]])[0]; f.line([t, add(t, [0, 6])], 1.2, '#3e342a'); f.part([add(t, [-3, 5]), add(t, [3, 5]), add(t, [5, 16]), add(t, [-5, 16])], { fill: '#8a7c62', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false, grime: false }); fringe(f, [add(t, [-5, 16]), add(t, [5, 16])], 5, '#5a4c3c', { gap: 1.6 }); }
     }
     // the alb's cuffs at the forearms, under the cope's edge, with their small woven apparels
     for (const [E0, W0, sh] of [[[226, 438], [172, 406], 0], [[370, 436], [426, 402], 0.3]]) {
+      f.bone(E0[0] < 300 ? 'forearm_n' : 'forearm_f'); // (animation) the alb's sleeve moves with its forearm
       f.part(K.chain([lerp(E0, W0, 0.3), lerp(E0, W0, 0.45), lerp(E0, W0, 0.56)], [38, 34, 30]), { fill: mix(C.alb, C.albD, sh), shadow: C.albD, shade: 0.3, tex: T(f, 'weave'), texOp: 0.3, inkW: 1.2, inkHeavy: 1.8, cast: true, grime: false });
       f.line([lp(E0, W0, 0.4, -10), lp(E0, W0, 0.44, 4)], 1, INK, { op: 0.4 }); f.line([lp(E0, W0, 0.46, 8), lp(E0, W0, 0.5, -6)], 1, INK, { op: 0.35 }); // its folds
       wovenBand(f, [lerp(E0, W0, 0.52), lerp(E0, W0, 0.57)], 30, { base: '#cdbf9e', pat: '#4a3e32', step: 8, motif: 'bars' }); }
+    f.bone('torso');
     // the morse: a gilt clasp in the shape of the abbey door, in a beaded arch, pinning the orphreys at the breastbone
     { const m = [298, 352], w = 17, h = 23, arch = (k) => [[m[0] - w * k, m[1] + h * k, 1], [m[0] - w * k, m[1] - h * 0.3 * k], [m[0] - w * 0.7 * k, m[1] - h * 0.82 * k], [m[0], m[1] - h * k], [m[0] + w * 0.7 * k, m[1] - h * 0.82 * k], [m[0] + w * k, m[1] - h * 0.3 * k], [m[0] + w * k, m[1] + h * k, 1]];
       f.part(arch(1), metal(GOLDD, { cast: true }));

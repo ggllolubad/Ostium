@@ -82,4 +82,9 @@ module.exports.heroes.push(
   { key: 'hexweaver_pactbound', name: 'Hexweaver: Pactbound', tier: 'human', build: () => hexweaver('pactbound', 7206) },
   { key: 'hexweaver_doomsayer', name: 'Hexweaver: Doomsayer', tier: 'human', build: () => hexweaver('doomsayer', 7207) },
   { key: 'hexweaver_mirrorhex', name: 'Hexweaver: Mirrorhex', tier: 'human', build: () => hexweaver('mirrorhex', 7208) },
+  // the Vessel's paths (Dec 16 2026, Cole's picks: the Mantle of Mercy, the Exsultet deacon, the Weigher), built on the
+  // base battle rig in hero_vessel_X.js concept(); same seeds as the reviewed renders
+  { key: 'vessel_hearth', name: 'Vessel: Hearth', tier: 'human', build: () => require('./hero_vessel_X').concept('hearth', 7100) },
+  { key: 'vessel_mouth', name: 'Vessel: Mouth', tier: 'human', build: () => require('./hero_vessel_X').concept('mouth', 7101) },
+  { key: 'vessel_whole', name: 'Vessel: Whole', tier: 'human', build: () => require('./hero_vessel_X').concept('whole', 7102) },
 );
