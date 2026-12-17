@@ -1,24 +1,24 @@
-// Alchemist path CONCEPTS (Cole, Dec 16 2026): the Plaguewright reads apart, but the Transmuter and the Apothecary read
-// as the base; and his idle should no longer stare at the raised bottle ("too specific to be his constant idle").
-// Two role ideas each for the Transmuter and the Apothecary, the Plaguewright cleaned up, and two idle options on the
-// base, shown side by side so he can pick; the picks get folded back into the path builder and polished through review.
-// Same man in all: face, build, stance, the bandolier of flasks, the flask in the far hand.
-//   idle1      base, LOW READY: the flask held out before him at belt height, head level on the foe
-//   idle2      base, SHOULDER CARRY: the flask carried up by the shoulder, cocked to throw, head level on the foe
-//   founder    Transmuter as a Saxon smelter (Agricola, De re metallica, 1556): white miner's hood with shoulder cape and
-//              tail, short soot-black smock belted, the miner's leather seat-apron at the back, leg wraps; on his back a
-//              clay-and-iron tower furnace (athanor) with a chimney and leather bellows, embers in the vent
-//   goldmaker  Transmuter as a court adept (the Paracelsus portraits, c.1530-40): black flat bonnet with a brass
-//              medallion, knee-length fur-collared gown (Schaube) open over a brass-buttoned doublet, a long sword at the
-//              hip with a hollow brass pommel, an iron-bound coffer of ingots at the small of the back
-//   digger     Apothecary as a root-digger (Bruegel's harvesters, 1565): wide straw hat with sprigs in the band,
-//              sleeveless jerkin over a rolled-sleeve shirt, short linen gathering apron with pockets; a tall tapered
-//              wicker back-basket heaped with roots and plants, a digging mattock strapped across it
-//   infirmarian Apothecary as the abbey's infirmary brother: tonsured and bareheaded, an undyed habit hitched up and
-//              belted, a broad linen apron; a wooden medicine chest of small drawers on shoulder straps, a mortar and
-//              pestle hung on its side
-//   plague     Plaguewright cleaned up: the black waxed coat is the whole garment (no apron over it), the still comes off
-//              the back, a smouldering pomander of herbs at the belt
+// The Alchemist ("the Brewer"), base and paths: the one builder for all four looks (Dec 16 2026 revision pass).
+// Cole's picks from the concept rounds (the other concepts stay below as branches for comparison renders only):
+//   base         idle1      LOW READY idle (Cole: no longer staring at the raised bottle): head level on the foe, the flask
+//                           held by the neck out before him at belt height; felt cap and spectacles, linen shirt, long
+//                           waxed apron, the copper pot still on his back
+//   Transmuter   goldmaker  a court adept after the Paracelsus portraits (c.1530-40): black flat bonnet with a brass
+//                           medallion, knee-length damask gown (Schaube) with a marten collar and facings and a velvet hem
+//                           guard, puffed slashed upper sleeves over a green brass-buttoned doublet, a long sword with a
+//                           hollow brass pommel (Paracelsus's "Azoth"), the crucible on its chains, the alembic in hand
+//   Plaguewright plague     the beaked mask and broad hat, the black waxed coat as the whole garment (buttoned to the hem,
+//                           topstitched, long flared gauntlets), the pointer cane, a smouldering brass pomander; no still
+//   Apothecary   herbalist  the fen herbalist: green waxed hood and shoulder cape, quilted jack sleeves under a leather
+//                           jerkin, laced leather bracers, thigh-high waxed waders strapped to the belt; a wicker creel of
+//                           fen simples (meadowsweet, valerian, bogbean, sweet flag) with bundles drying off it; a salve
+//                           crock and dropper at the hip, a root knife; a planted iron-shod spud staff in the near hand
+// Every path changes headwear, body garment and back piece; the man, the bandolier of flasks and the flask stay.
+// 3D layout (all looks): facing right, chest turned toward us, so we see his right side; the far (left) arm hangs on
+// his far side behind the chest and only its forearm, fist and flask clear the chest's front edge (drawn before the
+// torso); everything on the back lies behind the near shoulder; the near arm is in front.
+// Concept branches kept for comparison only: idle2, founder, digger, infirmarian, digger2, dresser, leecher,
+// mithridatist.
 'use strict';
 const K = require('../kit');
 const { E, B, G, INK, base, ring, rubric, chain, ragLimb } = K;
@@ -309,8 +309,9 @@ function alchemist(path, seed) {
   else f.part(ragLimb(f, SN, lerp(SN, EN, 0.85), 50, 46, { p: [[0.4, 0.12, 0.2]], depth: 5, teeth: 4 }), SHT());
   if (GM) { // the gown's puffed upper sleeve, slashed to show the doublet's green, ending in a band above the elbow
     const a = Math.atan2(EN[1] - SN[1], EN[0] - SN[0]);
-    f.part(chain([SN, lerp(SN, EN, 0.45), lerp(SN, EN, 0.82)], [66, 74, 52], { bp: [[0, 0.6, 0.1]] }), SHT());
-    for (const t of [0.3, 0.5, 0.68]) f.part([lp(SN, EN, t - 0.05, -14), lp(SN, EN, t + 0.07, -12), lp(SN, EN, t + 0.07, 8), lp(SN, EN, t - 0.05, 6)], { fill: doublet, inkW: 1, cast: false, shade: 0.4 });
+    f.part(chain([SN, lerp(SN, EN, 0.45), lerp(SN, EN, 0.82)], [78, 90, 58], { bp: [[0, 0.6, 0.12]] }), SHT());
+    for (const t of [0.26, 0.44, 0.62]) { f.part([lp(SN, EN, t - 0.06, -18), lp(SN, EN, t + 0.08, -16), lp(SN, EN, t + 0.08, 12), lp(SN, EN, t - 0.06, 10)], { fill: doublet, inkW: 1.1, cast: false, shade: 0.45, tex: T('weave'), texOp: 0.4 }); f.line([lp(SN, EN, t - 0.04, -12), lp(SN, EN, t + 0.06, -10)], 1, '#8aa070', { op: 0.5 }); }
+    f.stroke([lp(SN, EN, 0.2, 30), lp(SN, EN, 0.45, 36), lp(SN, EN, 0.7, 26)], 2.2, '#000');
     f.part(ell(lerp(SN, EN, 0.84), 27, 8, a + Math.PI / 2, 12), { fill: '#4a3424', tex: T('hatch'), texOp: 0.4, inkW: 1.2, cast: false });
   } else if (!PL && !MI) f.part(ell(lerp(SN, EN, 0.86), 25, 9, Math.atan2(EN[1] - SN[1], EN[0] - SN[0]) + Math.PI / 2, 12), SHT({ fill: mix(shirt, '#000', 0.12) }));
   if (PL) {
@@ -322,6 +323,15 @@ function alchemist(path, seed) {
   if (!PL && !GM) f.line([lp(EN, WN, 0.15, -6), lp(EN, WN, 0.4, -8)], 1, mix(skin, '#000', 0.4), { op: 0.5 });
   f.part(chain([lerp(EN, WN, 0.42), WN], [44, 40]), { fill: glove, tex: T('mottle'), shadow: '#140a06' });
   f.part(plate(EN, WN, 0.36, 0.52, 52, 48), { fill: mix(glove, '#000', 0.1), tex: T('mottle') });
+  if (HB) { // a hardened-leather bracer laced over the glove's cuff: the staff's guard hand
+    f.part(plate(EN, WN, 0.2, 0.5, 50, 46), { fill: '#4a3420', tex: T('mottle'), texOp: 0.6, shade: 0.45, shadow: '#140c06' });
+    for (const t of [0.26, 0.34, 0.42]) f.line([lp(EN, WN, t, -20), lp(EN, WN, t + 0.03, 20)], 1.3, '#c8b48a', { op: 0.8 });
+    f.line([lp(EN, WN, 0.22, -21), lp(EN, WN, 0.48, -19)], 1.1, '#8a6a4a', { op: 0.6 });
+  }
+  if (PL) { // the long gauntlet's flared waxed cuff
+    f.part(plate(EN, WN, 0.12, 0.44, 62, 48), { fill: '#2a2220', tex: T('mottle'), texOp: 0.5, shade: 0.45, shadow: '#0a0808', light: '#5a5048' });
+    f.line([lp(EN, WN, 0.14, -28), lp(EN, WN, 0.4, -22)], 1.2, '#7a7068', { op: 0.6 });
+  }
   if (FO) { f.part(plate(EN, WN, 0.5, 0.78, 46, 44), { fill: COPPER, tex: T('mottle'), shade: 0.45 }); for (const t of [0.56, 0.72]) f.rivet(lp(EN, WN, t, 0), 1.8, COPPER_L); f.line([lp(EN, WN, 0.52, -18), lp(EN, WN, 0.76, -17)], 1.1, COPPER_L, { op: 0.6 }); }
   if (AP && !HB) {
     // a bandage roll in the loose fist, its tail unwinding and hanging plumb
@@ -358,6 +368,8 @@ function alchemist(path, seed) {
   if (PL) { f.stroke([lp(EF, WF, 0.05, 10), lp(EF, WF, 0.22, -2), lp(EF, WF, 0.36, 12)], 2, '#000'); f.bone('upperarm_f'); f.stroke([lp(SF, EF, 0.3, -14), lp(SF, EF, 0.5, 2), lp(SF, EF, 0.66, -12)], 2, '#000'); f.line([lp(SF, EF, 0.1, -18), lp(SF, EF, 0.8, -20)], 1.3, coatL, { op: 0.6 }); f.bone('forearm_f'); }
   else if (!GM) f.flat(ell(lp(EF, WF, 0.3, 4), 7, 4, -1.4, 8), mix(skin, '#e8c0a8', 0.5), { op: 0.85 });
   f.part(chain([lerp(EF, WF, 0.4), lerp(EF, WF, 0.55), WF], [52, 40, 34]), { fill: glove, tex: T('mottle'), shadow: '#140a06' });
+  if (HB) { f.part(plate(EF, WF, 0.22, 0.48, 46, 40), { fill: '#4a3420', tex: T('mottle'), texOp: 0.6, shade: 0.45, shadow: '#140c06' }); for (const t of [0.28, 0.36, 0.44]) f.line([lp(EF, WF, t, -18), lp(EF, WF, t + 0.03, 18)], 1.3, '#c8b48a', { op: 0.8 }); }
+  if (PL) { f.part(plate(EF, WF, 0.16, 0.46, 56, 44), { fill: '#2a2220', tex: T('mottle'), texOp: 0.5, shade: 0.45, shadow: '#0a0808', light: '#5a5048' }); }
   f.line([lp(EF, WF, 0.5, 20), lp(EF, WF, 0.5, -20)], 1.2, '#8a6a4a', { op: 0.5, dash: '3 2' });
   if (FO) { // riveted copper bracer over the gauntlet cuff
     f.part(plate(EF, WF, 0.16, 0.42, 44, 50), { fill: COPPER, tex: T('mottle'), shade: 0.45 });
@@ -384,13 +396,14 @@ function alchemist(path, seed) {
     const pipe = [q(18, -60), q(46, -54), q(76, -44), q(100, -34)];
     f.part(chain(pipe, [9, 7, 5.5, 4.5]), { fill: COPPER, tex: T('mottle'), shade: 0.4, inkW: 1.3, cast: false, shadow: '#3a1a0c' });
     f.line([q(22, -63), q(50, -57), q(78, -47)], 1, COPPER_L, { op: 0.6 });
-    f.part(Q([[-4, -104], [4, -104], [14, -100], [24, -90], [30, -76], [29, -62], [22, -56], [-22, -56], [-29, -62], [-30, -76], [-24, -90], [-14, -100]]), { fill: COPPER, tex: T('mottle'), shade: 0.45, inkW: 1.4, shadow: '#3a1a0c' });
-    f.line(Q([[-20, -84], [-10, -96], [2, -99]]), 1.4, COPPER_L, { op: 0.6 });
-    f.line(Q([[-28, -70], [0, -66], [28, -70]]), 1, INK, { op: 0.5 }); // raised seam
-    f.part(Q([[-4, -112], [4, -112], [5, -103], [-5, -103]]), { fill: BRASS, inkW: 1.1, cast: false, sharp: true }); // finial
-    f.part(Q([[-27, -60], [27, -60], [26, -54], [-26, -54]]), { fill: BRASS, shade: 0.4, inkW: 1.1, cast: false, sharp: true });
-    for (const x of [-18, -6, 6, 18]) f.rivet(q(x, -57), 1.4, BRASS_L);
-    f.flat(ell(q(-14, -78), 4, 3, 0.3, 6), VERD, { op: 0.85 }); f.flat(ell(q(64, -48), 3, 2, 0.5, 6), VERD, { op: 0.8 });
+    f.part(Q([[-3, -118], [3, -118], [10, -112], [17, -98], [22, -80], [22, -64], [17, -56], [-17, -56], [-22, -64], [-22, -80], [-17, -98], [-10, -112]]), { fill: COPPER, tex: T('mottle'), shade: 0.45, inkW: 1.4, shadow: '#3a1a0c' });
+    f.line(Q([[-16, -84], [-10, -102], [0, -112]]), 1.4, COPPER_L, { op: 0.6 });
+    for (const y of [-74, -92]) f.line(Q([[-21, y], [0, y + 3], [21, y]]), 1, INK, { op: 0.45 }); // hammered courses
+    f.line(Q([[-21, -66], [0, -63], [21, -66]]), 1, INK, { op: 0.5 }); // raised seam
+    f.part(Q([[-4, -126], [4, -126], [5, -117], [-5, -117]]), { fill: BRASS, inkW: 1.1, cast: false, sharp: true }); // finial
+    f.part(Q([[-20, -60], [20, -60], [19, -54], [-19, -54]]), { fill: BRASS, shade: 0.4, inkW: 1.1, cast: false, sharp: true });
+    for (const x of [-14, -5, 5, 14]) f.rivet(q(x, -57), 1.4, BRASS_L);
+    f.flat(ell(q(-12, -86), 3, 4, 0.3, 6), VERD, { op: 0.85 }); f.flat(ell(q(64, -48), 3, 2, 0.5, 6), VERD, { op: 0.8 });
     f.flat(ell(add(q(101, -34), [0, 6]), 2, 3, 0, 6), '#c8ccc8'); // a bead of distillate at the pipe's end
     // brass waist joining head and cucurbit: the fist closes round it
     f.part(Q([[-11, -56], [11, -56], [12, -20], [-12, -20]]), { fill: BRASS, shade: 0.4, inkW: 1.2, cast: false, tex: T('mottle'), texOp: 0.4 });
@@ -725,10 +738,13 @@ function alchemist(path, seed) {
       for (let j = 1; j < 12; j++) { const a = lerp(t0, b0, j / 12), b = lerp(t1, b1, j / 12), m = add(lerp(a, b, 0.5), [0, 3]); f.line([a, m, b], 1.1, '#2e2010', { op: 0.6 }); f.line([add(a, [2, -3]), add(m, [0, -3]), add(b, [-2, -3])], 1, '#c8a878', { op: 0.35 }); }
       f.part(limb(add(t0, [-4, 0]), add(t1, [4, 0]), 11, 11, { steps: 6 }), { fill: '#7a5a30', tex: T('hatch'), texOp: 0.45, inkW: 1.4 });
       f.flat([[150, 420], [222, 424], [224, 450], [154, 446]], '#2a2414', { op: 0.4 }); // fen mud on its foot
-      for (const [x, l, col] of [[140, 46, '#7a8458'], [148, 38, '#c8c0a0']]) { // drying bundles head-down off the back edge
-        f.line([[x + 6, 300], [x, 314]], 1.3, '#5a4a2a');
-        f.part([[x - 5, 312], [x + 5, 312], [x + 8, 312 + l * 0.6], [x + 3, 312 + l, 1], [x - 4, 312 + l * 0.9], [x - 8, 312 + l * 0.5]], { fill: col, tex: T('hatch'), texOp: 0.45, inkW: 1.1, cast: false, k: 0.8 });
-        f.line([[x - 5, 316], [x + 5, 316]], 2.2, '#8a7a4a', { straight: true });
+      f.part([[140, 306], [150, 304], [150, 312], [140, 314]], { fill: '#5a4026', inkW: 1, cast: false, sharp: true }); // a peg through the wicker
+      for (const [x, l, col, colD] of [[124, 58, '#7a8458', '#4a5a30'], [134, 50, '#a8a070', '#6a6440'], [143, 44, '#8a7a9a', '#5a4a6a']]) { // drying bundles head-down
+        f.line([[144, 310], [x, 322]], 1.3, '#5a4a2a');
+        f.line([[x - 2, 318], [x, 324]], 2.6, '#6a5a32'); // stems bound together
+        f.part([[x - 5, 324], [x + 5, 324], [x + 9, 324 + l * 0.5], [x + 7, 324 + l * 0.85], [x + 2, 324 + l, 1], [x - 3, 324 + l * 0.9], [x - 8, 324 + l * 0.6]], { fill: col, tex: T('hatch'), texOp: 0.45, inkW: 1.1, cast: false, k: 0.8, shadow: colD });
+        for (let i = 0; i < 5; i++) { const y = 330 + i * l * 0.16; f.line([[x - 6, y + 6], [x, y], [x + 7, y + 7]], 1, colD, { op: 0.85 }); } // leaves, feathered
+        f.line([[x - 6, 328], [x + 6, 328]], 2.2, '#8a7a4a', { straight: true }); // twine
       }
       strapL([[t0[0], 330], [t1[0], 326]], 3, '#3a2a1a'); strapL([[t0[0] + 2, 410], [t1[0] - 2, 414]], 3, '#3a2a1a');
       f.bone('torso');
@@ -802,6 +818,7 @@ function alchemist(path, seed) {
           f.part(chain([lerp(H0, K0, 0.3), K0], [58, 52]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
           f.part([lp(H0, K0, 0.26, -30), lp(H0, K0, 0.36, -30), lp(H0, K0, 0.36, 30), lp(H0, K0, 0.26, 30)], { fill: '#2a2216', inkW: 1.1, cast: false, sharp: true }); // turned top
           f.line([lp(H0, K0, 0.3, nm === 'f' ? 26 : -26), add(H0, [nm === 'f' ? 22 : -18, -26])], 2.6, '#2a1c12'); // strap up to the belt
+          f.part([lp(H0, K0, 0.3, nm === 'f' ? 20 : -20), lp(H0, K0, 0.3, nm === 'f' ? 30 : -30), lp(H0, K0, 0.38, nm === 'f' ? 30 : -30), lp(H0, K0, 0.38, nm === 'f' ? 20 : -20)], { fill: '#6a6a66', inkW: 1, cast: false, sharp: true }); // its buckle
           f.bone('shin_' + nm);
           f.part(chain([K0, lerp(K0, A0, 0.85)], [52, 44]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
           f.line([lp(K0, A0, 0.05, -18), lp(K0, A0, 0.7, -16)], 1.4, '#8a8468', { op: 0.6 }); // wax sheen
@@ -876,10 +893,22 @@ function alchemist(path, seed) {
       f.bone('torso');
       f.part([[332, 300], [352, 300], [372, 330], [380, 372], [388, 420], [392, 466], [388, 500], [360, 500], [350, 440], [344, 380], [336, 330]], { fill: doublet, tex: T('weave'), texOp: 0.5, shadow: '#141a10' });
       for (let i = 0; i < 7; i++) f.rivet([354 + i * 4.6, 320 + i * 26], 2.2, BRASS_L);
+      for (let i = 0; i < 6; i++) f.line([[350 + i * 4.6, 334 + i * 26], [364 + i * 4.4, 332 + i * 26]], 1, '#1a2414', { op: 0.6 }); // the doublet's pinked cuts
+      damask([[226, 330], [330, 310], [336, 480], [230, 480]]);
       fur([[332, 300], [338, 340], [346, 390], [352, 440], [356, 490]], 16);
     }
     if (IN) { // a cord belt: the habit hitched through it
       f.bone('torso');
+    }
+  }
+  function damask(box) {
+    // a woven damask: small pomegranate figures in a lattice, a shade lighter than the cloth, worn away in places
+    const [a, b, c2, d] = box;
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+      if (f.r() < 0.25) continue;
+      const u = (i + (j % 2) * 0.5 + 0.3) / 6, v = (j + 0.4) / 6, q = lerp(lerp(a, b, u), lerp(d, c2, u), v);
+      f.line([add(q, [0, -6]), add(q, [4, -1]), add(q, [0, 5]), add(q, [-4, -1]), add(q, [0, -6])], 1, '#4e4236', { op: 0.55 });
+      f.line([add(q, [0, 5]), add(q, [0, 9])], 0.9, '#4e4236', { op: 0.5 });
     }
   }
   function fur(pts, w) {
@@ -892,6 +921,10 @@ function alchemist(path, seed) {
       for (const q of [[[300, 480], [300, 620], [310, 760]], [[356, 480], [372, 620], [396, 756]], [[262, 520], [258, 640], [264, 760]]]) f.stroke(q, 2.2, '#000');
       for (const q of [[[316, 480], [320, 640], [332, 750]], [[380, 520], [392, 640]]]) f.line(q, 1.2, coatL, { op: 0.5 });
       f.flat([[250, 730], [418, 730], [420, 772], [252, 772]], '#2a2014', { op: 0.3 }); // mud
+      for (const q of [[[292, 486], [292, 620], [300, 760]], [[372, 480], [386, 620], [408, 756]]]) f.line(q, 1, '#8a8a7a', { dash: '3 2.5', op: 0.55 }); // topstitched seams
+      for (let i = 0; i < 6; i++) f.part(ell([382 + i * 4.4, 512 + i * 40], 3.2, 3.2, 0, 8), { fill: '#3a3632', inkW: 1, cast: false }); // buttons to the hem
+      for (const q of [[[270, 540], [268, 640]], [[334, 520], [340, 660]], [[396, 560], [404, 640]]]) f.line(q, 1.6, coatL, { op: 0.4 }); // waxed sheen
+      f.scratches([320, 600], 20, 5, '#8a8a7c', 0.8); f.scratches([280, 700], 14, 4, '#8a8a7c', 0.8);
     }
     if (FO) {
       for (const q of [[[300, 486], [296, 560], [296, 614]], [[352, 482], [362, 560], [368, 610]], [[262, 500], [254, 560], [254, 616]]]) f.stroke(q, 2.2, '#0e0c0a');
@@ -905,6 +938,10 @@ function alchemist(path, seed) {
     if (GM) {
       for (const q of [[[300, 480], [296, 600], [300, 694]], [[356, 476], [366, 590], [376, 690]], [[250, 500], [230, 600], [216, 690]]]) f.stroke(q, 2.4, '#000');
       f.line([[320, 480], [324, 680]], 1.2, gownL, { op: 0.5 }); f.line([[226, 520], [210, 680]], 1.2, gownL, { op: 0.4 });
+      damask([[214, 500], [404, 500], [412, 650], [204, 650]]);
+      // a broad velvet guard round the hem, edged with brass braid
+      f.part([[198, 658], [262, 654], [300, 664], [340, 656], [412, 660], [418, 690, 1], [380, 698], [340, 690, 1], [300, 700], [256, 692, 1], [214, 700], [192, 690, 1]], { fill: '#141012', tex: T('mottle'), texOp: 0.4, shadow: '#050405', light: '#3a3236', inkW: 1.2 });
+      for (const y of [662, 672]) f.line([[200, y], [262, y - 4], [300, y + 6], [340, y - 2], [412, y + 2]], 1.1, BRASS, { op: 0.75, dash: y === 662 ? '' : '3 2' });
       fur([[392, 470], [402, 560], [410, 640], [416, 692]], 20);
     }
     if (DR) { // the tabard's skirt over the mail, split at the side
@@ -926,6 +963,14 @@ function alchemist(path, seed) {
     }
   }
   function beltExtras() {
+    if (GM) { // a leather purse on a brass frame at the belt, its clasp a pair of knobs
+      f.bone('pelvis');
+      const pu = [300, 500];
+      f.part([add(pu, [-16, 4]), add(pu, [16, 4]), add(pu, [20, 26]), add(pu, [12, 40]), add(pu, [-12, 40]), add(pu, [-20, 26])], { fill: '#3e2a1c', tex: T('mottle'), texOp: 0.55, inkW: 1.2, shadow: '#140c06' });
+      f.part(limb(add(pu, [-18, 4]), add(pu, [18, 4]), 6, 6, { capK: 0.8 }), { fill: BRASS, inkW: 1.1, cast: false, shade: 0.4 });
+      f.flat(ell(add(pu, [-3, -2]), 2.4, 2.4, 0, 6), BRASS_L); f.flat(ell(add(pu, [3, -2]), 2.4, 2.4, 0, 6), BRASS_L);
+      f.line([add(pu, [-10, 16]), add(pu, [10, 16])], 0.9, '#7a5a3a', { op: 0.6, dash: '2 1.5' });
+    }
     if (GM) { // the long sword's hilt at the front of the belt: leather grip, straight iron cross, the hollow brass pommel
       f.bone('pelvis');
       const g0 = [372, 498], g1 = [434, 448];
@@ -937,6 +982,22 @@ function alchemist(path, seed) {
       const pm = lerp(g0, g1, 0.9), a = Math.atan2(g1[1] - g0[1], g1[0] - g0[0]);
       f.part([add(pm, rot([-6, -9], a)), add(pm, rot([8, -11], a)), add(pm, rot([18, -7], a)), add(pm, rot([22, 0], a)), add(pm, rot([18, 7], a)), add(pm, rot([8, 11], a)), add(pm, rot([-6, 9], a))], { fill: BRASS, shade: 0.45, inkW: 1.3, cast: false, tex: T('mottle'), texOp: 0.35 });
       f.line([add(pm, rot([4, -6], a)), add(pm, rot([16, -4], a))], 1, BRASS_L, { op: 0.7 }); f.line([add(pm, rot([2, 3], a)), add(pm, rot([16, 3], a))], 0.9, BRASS_D, { op: 0.8, dash: '2 1.6' }); // AZOTH, engraved
+    }
+    if (BASE) { // a scorched wiping rag tucked through the belt, and a bundle of spare corks on a string
+      f.bone('pelvis');
+      f.part([[384, 486], [398, 484], [402, 520], [396, 548, 1], [390, 536], [386, 552, 1], [380, 530]], { fill: '#b8ac90', tex: T('weave'), texOp: 0.5, inkW: 1.2, shade: 0.4, cast: false });
+      f.flat([[386, 520], [398, 518], [398, 540], [388, 544]], '#2a1e14', { op: 0.45 }); f.flat([[388, 496], [396, 494], [396, 504], [390, 506]], '#5a8a3a', { op: 0.35 });
+      const ck = [318, 504]; f.line([[318, 488], ck], 1.2, '#3a2a1a');
+      for (const [dx, dy] of [[-5, 2], [4, 0], [0, 9], [-6, 13], [5, 12]]) f.part([add(ck, [dx - 4, dy]), add(ck, [dx + 4, dy - 1]), add(ck, [dx + 3, dy + 7]), add(ck, [dx - 3, dy + 8])], { fill: '#a8804a', inkW: 1, cast: false, shade: 0.35, tex: T('mottle'), texOp: 0.4 });
+    }
+    if (HB) { // a broad sheath knife for cutting roots, hung at the front of the belt
+      f.bone('pelvis');
+      const k0 = [344, 500], k1 = [352, 566];
+      f.part(limb(k0, k1, 15, 9, { capK: 1 }), { fill: '#3a2618', tex: T('mottle'), texOp: 0.55, inkW: 1.3 });
+      f.stitches([lp(k0, k1, 0.1, 5), lp(k0, k1, 0.85, 3)], '#a8906a', 0.7);
+      f.part(limb(add(k0, [-1, -30]), add(k0, [0, -2]), 11, 12, { capK: 0.8 }), { fill: '#6a4a2c', tex: T('wood'), texOp: 0.5, inkW: 1.2 });
+      f.part(limb(add(k0, [-9, -2]), add(k0, [9, -2]), 5, 5, { capK: 1 }), { fill: IRON, inkW: 1, cast: false, shade: 0.4 });
+      f.line([[340, 488], add(k0, [-4, 4])], 2.2, '#3a2a1a');
     }
     if (D2) { // the root-hoe at the near hip: a short ash haft through a belt loop, the heavy hooked iron head up
       f.bone('pelvis');
@@ -997,8 +1058,11 @@ function alchemist(path, seed) {
       f.flat([[300, 300], [330, 296], [336, 312], [304, 318]], '#2a2420', { op: 0.2 });
     }
     if (GM) { // the gown's broad marten collar lying over the shoulders and down the back
-      fur([[214, 380], [220, 336], [238, 306], [266, 290], [300, 284], [334, 292]], 34);
-      fur([[334, 292], [340, 320]], 26);
+      // a broad shawl collar of marten lying flat over the shoulders and down the back, its edge in long locks
+      const col = [[224, 344], [230, 314], [248, 294], [276, 280], [306, 276], [334, 284], [350, 300], [346, 330], [336, 316], [318, 306], [292, 304], [268, 314], [252, 332], [244, 360], [232, 372]];
+      f.part(col, { fill: '#4e3828', tex: T('hatch'), texOp: 0.45, shadow: '#1a100a', light: '#7a6048', k: 0.85 });
+      for (let i = 0; i < col.length - 1; i++) for (let k = 0; k < 3; k++) { const q = lerp(col[i], col[i + 1], (k + f.r()) / 3), c0 = [290, 310], d = E.norm(sub(q, c0)); f.line([add(q, mul(d, -10)), add(q, add(mul(d, 4 + f.r() * 4), [(f.r() - 0.5) * 6, 3]))], 1.3, f.r() < 0.5 ? '#8a6c50' : '#1e140c', { op: 0.8 }); }
+      for (let i = 0; i < 14; i++) { const q = [240 + f.r() * 90, 290 + f.r() * 30]; f.line([q, add(q, [4 - f.r() * 8, 8 + f.r() * 4])], 1, f.r() < 0.5 ? '#7a6048' : '#24180e', { op: 0.6 }); }
     }
     if (LE) { // an oilskin shoulder cape, its hood up: dark green, waxed, a sheen on the shoulder
       f.part([[212, 344], [222, 306], [254, 286], [296, 278], [336, 286], [364, 304], [378, 340], [374, 372, 1], [344, 378], [316, 372, 1], [286, 386], [254, 380, 1], [230, 392], [214, 378, 1]], { fill: '#3a4232', tex: T('mottle'), texOp: 0.55, shadow: '#10140c', light: '#6a7a5a', k: 0.85 });
@@ -1045,6 +1109,8 @@ function alchemist(path, seed) {
       f.line(hf([[0.3, -0.36], [0.1, -0.2], [0.0, 0.0], [0.02, 0.3], [0.12, 0.56], [0.16, 0.7]]), 2.2, '#1a2014');
       f.line(hf([[-0.1, -0.62], [-0.44, -0.5], [-0.62, -0.2]]), 1.6, '#9aa88a', { op: 0.55 });
       f.stroke(hf([[-0.3, -0.4], [-0.5, -0.1], [-0.52, 0.3]]), 2, '#0a0c08');
+      f.line(hf([[0.2, -0.5], [-0.1, -0.66], [-0.44, -0.56], [-0.64, -0.26]]), 1, '#8a9a7a', { dash: '2.5 2', op: 0.6 }); // the hood's crown seam
+      f.line(hf([[-0.62, 0.1], [-0.56, 0.46], [-0.38, 0.68]]), 1.4, '#8a9a7a', { op: 0.45 }); // wax sheen down the back
     }
     if (DR) { // a cabasset: a tall almond skull with a small stalk at the peak and a narrow brim, a riveted lining band
       const st0 = '#7a7e82', stD = '#2e3134', stL = '#c8ccd0';
@@ -1084,8 +1150,9 @@ function alchemist(path, seed) {
   return f;
 }
 
+const PICK = { base: 'idle1', transmuter: 'goldmaker', plaguewright: 'plague', apothecary: 'herbalist' };
 const CONCEPTS = [['mithridatist', 7221], ['herbalist', 7220], ['idle1', 7210], ['idle2', 7211], ['founder', 7212], ['goldmaker', 7213], ['digger', 7214], ['infirmarian', 7215], ['plague', 7216], ['digger2', 7217], ['dresser', 7218], ['leecher', 7219]];
 module.exports = {
-  alchemist,
+  alchemist, PICK,
   heroes: CONCEPTS.map(([c, seed]) => ({ key: `al_${c}`, name: c, tier: 'human', w: 600, h: 820, flip: false, build: () => alchemist(c, seed) })),
 };

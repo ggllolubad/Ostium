@@ -825,7 +825,7 @@ function smith() {
 
 module.exports = {
   heroes: [
-    { key: 'alchemist', build: alchemist },
+    { key: 'alchemist', build: () => require('./worlds/hero_alchemist').alchemist('idle1', 51) }, // base: drawn by the path builder since the Dec 2026 revision
     { key: 'oracle', build: oracle },
     { key: 'hexweaver', build: hexweaver },
     { key: 'thrall', build: thrall, flip: true },
