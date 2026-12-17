@@ -1719,7 +1719,7 @@ var deck_cls := ""
 ## Two tabs beside the book, as the Codex has: the charter (works, callings and vows) and the starting decks.
 func _chapter_tabs() -> void:
 	var tb: Array = L.get("tabs", [1360, 170, 140, 640])
-	var tabs := [["charter", "The Charter"], ["decks", "Starting Decks"]]
+	var tabs := [["charter", "The Charter"], ["callings", "The Callings"], ["decks", "Starting Decks"]]
 	for i in tabs.size():
 		var t: Array = tabs[i]
 		var b := TextureButton.new()
@@ -1740,16 +1740,19 @@ func _build_chapter() -> void:
 	if chapter_tab == "decks":
 		_chapter_decks()
 		return
+	if chapter_tab == "callings":
+		_chapter_callings()
+		return
 	var lp: Array = L.left
 	var rp: Array = L.right
-	_head("Works and Callings", Vector2(lp[0], lp[1] - 10), lp[2], RUBRIC, 30)
+	_head("Works of the Abbey", Vector2(lp[0], lp[1] - 10), lp[2], RUBRIC, 30)
 	var us := Abbey.all_unlocks()
 	var y: float = lp[1] + 40
 	for id in us:
 		var u: Dictionary = us[id]
 		var have: bool = Run.meta.unlocked.has(id)
 		_lbl(u.name, Vector2(lp[0] + 10, y), Vector2(lp[2] - 100, 24), 18, UiStyle.font_sc, INK if not have else Color("6a4a0c"))
-		_lbl(u.get("text", "A new calling may sign the guest book."), Vector2(lp[0] + 10, y + 22), Vector2(lp[2] - 100, 22), 14, UiStyle.font_it, BROWN)
+		_lbl(u.get("text", ""), Vector2(lp[0] + 10, y + 22), Vector2(lp[2] - 100, 22), 14, UiStyle.font_it, BROWN)
 		var key: String = id
 		if have:
 			_lbl("signed", Vector2(lp[0] + lp[2] - 90, y + 10), Vector2(86, 24), 16, UiStyle.font_it, Color("6a4a0c"), HORIZONTAL_ALIGNMENT_CENTER)
@@ -1790,6 +1793,120 @@ func _build_chapter() -> void:
 		_lbl("%s · %s" % [ROMAN[i], a.name], Vector2(rp[0] + 40, y + 4), Vector2(250, 26), 17, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else BROWN)
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
 		y += 37
+
+## The Callings (Cole, 2026-12-17): every calling of the order, open or not, can be looked at before it is earned, so
+## a new player knows what a name in the book means. Callings are no longer bought: each is earned by a deed (heroes.json
+## "unlock"). The left page lists them with how far each deed has come; the right page shows the chosen one whole.
+func _chapter_callings() -> void:
+	var lp: Array = L.left
+	var rp: Array = L.right
+	_head("The Callings", Vector2(lp[0], lp[1] - 10), lp[2], RUBRIC, 30)
+	var keys: Array = Data.CLASS_ORDER.duplicate()
+	var open := keys.filter(func(k): return Run.class_unlocked(k)).size()
+	_lbl("%d of %d have come to the abbey" % [open, keys.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	_list_page(lp, keys, func(k):
+		var t := Run.calling_task(k)
+		var hidden := _calling_hidden(k)
+		var right := "in the order" if Run.class_unlocked(k) else ("not yet known" if hidden else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)])
+		return ["· a calling not yet known ·" if hidden else String(Data.HEROES[k].name), INK if Run.class_unlocked(k) else BROWN, right],
+		func(k): sel = {"kind": "calling", "key": k}; refresh(), func(k): return sel.get("key", "") == k)
+	if sel.get("kind", "") != "calling":
+		var l := _lbl("Every calling of the order is written here, with what it brings and the deed that brings it to the abbey. Choose a calling.", Vector2(rp[0] + 20, rp[1] + 200), Vector2(rp[2] - 40, 110), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		return
+	_calling_sheet(String(sel.key), rp)
+
+## A secret calling stays a blank line until it comes.
+func _calling_hidden(k: String) -> bool:
+	return String(Run.calling_task(k).get("kind", "")) == "secret" and not Run.class_unlocked(k)
+
+## One calling, whole: portrait, blurb, body, ranks, kit, paths with their riders, the starting deck as cards, and the
+## deed that brings it with its progress.
+func _calling_sheet(k: String, rp: Array) -> void:
+	var hd: Dictionary = Data.HEROES[k]
+	var t := Run.calling_task(k)
+	var have := Run.class_unlocked(k)
+	if _calling_hidden(k):
+		_head("· not yet known ·", Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
+		_rich("[center][i]%s[/i][/center]" % String(t.get("text", "")), Vector2(rp[0] + 30, rp[1] + 180), Vector2(rp[2] - 150, 120), 20, BROWN)
+		return
+	var x: float = rp[0]
+	var y: float = rp[1]
+	_head(String(hd.name), Vector2(x, y - 4), rp[2], RUBRIC, 34)
+	var tw: float = rp[2] - 90   # text stops short of the tabs that stand over the page's right edge
+	_rich("[center][i]%s[/i][/center]" % String(hd.blurb), Vector2(x + 10, y + 44), Vector2(tw, 50), 15, BROWN)
+	# portrait: the painted one, or the hero's figure until the portrait is drawn
+	var pp := UI + "portraits/%s.png" % k
+	if ResourceLoader.exists(pp) or FileAccess.file_exists(pp):
+		_portrait(k, Vector2(x + 14, y + 98), Vector2(112, 134), true, null, not have)
+	elif ResourceLoader.exists(String(hd.get("art", ""))):
+		var tr := TextureRect.new()
+		tr.texture = load(String(hd.art))
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.position = Vector2(x + 14, y + 98)
+		tr.size = Vector2(112, 134)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not have:
+			tr.modulate = Color(0.55, 0.5, 0.5)
+		body.add_child(tr)
+	# body, ranks and kit
+	var ranks := {}
+	for cid in hd.deck:
+		for r in Data.CARDS[cid].get("use", [1, 2, 3, 4]):
+			ranks[int(r)] = true
+	var rk: Array = ranks.keys()
+	rk.sort()
+	var rtxt := "rank %d" % rk[0] if rk.size() == 1 else "ranks %d to %d" % [rk[0], rk[-1]]
+	var kit := []
+	for cid in hd.get("kit", []):
+		if Data.CARDS.has(cid):
+			kit.append("[b]%s[/b]: %s" % [Data.CARDS[cid].name, UiStyle.rules_links(String(Data.CARDS[cid].text))])
+	var info := "[b]Health[/b] %d   [b]Armour[/b] %d   [b]Grit[/b] %d\nFights from %s.\n[b]Kit[/b], always in hand: %s" % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt, ", ".join(kit) if not kit.is_empty() else "none"]
+	_rich(info, Vector2(x + 144, y + 104), Vector2(tw - 134, 130), 15)
+	# the three paths and their riders
+	var pl := []
+	for sk in hd.subclasses:
+		var pd := Paths.path(sk)
+		pl.append("[b]%s[/b]: [color=#%s]%s[/color]" % [hd.subclasses[sk], pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))])
+	_lbl("Paths, chosen at level 4", Vector2(x, y + 240), Vector2(rp[2], 22), 15, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_rich("\n".join(pl), Vector2(x + 14, y + 262), Vector2(tw, 70), 14)
+	# the starting deck, one card of each with its count
+	_lbl("Starting deck", Vector2(x, y + 334), Vector2(rp[2], 22), 15, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	var uniq := []
+	var count := {}
+	for c in hd.deck:
+		if not count.has(c):
+			uniq.append(c)
+			count[c] = 0
+		count[c] += 1
+	var gap := 8.0
+	var kk: float = min(0.42, (rp[2] - gap * (uniq.size() - 1)) / (uniq.size() * UiCard.W))
+	var x0: float = x + (rp[2] - (uniq.size() * UiCard.W * kk + (uniq.size() - 1) * gap)) / 2.0
+	for i in uniq.size():
+		var cv := UiCard.new()
+		cv.setup(self, -1, -1, String(uniq[i]))
+		cv.scale = Vector2(kk, kk)
+		cv.position = Vector2(x0 + i * (UiCard.W * kk + gap), y + 380)
+		cv.tooltip_text = "%s%s: %s" % [("%d copies. " % count[uniq[i]]) if count[uniq[i]] > 1 else "", Data.CARDS[uniq[i]].name, Data.CARDS[uniq[i]].text]
+		body.add_child(cv)
+		if int(count[uniq[i]]) > 1:
+			_lbl("\u00d7%d" % count[uniq[i]], cv.position + Vector2(UiCard.W * kk - 40, -22), Vector2(40, 20), 17, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+	# the deed
+	var dy: float = y + 380 + UiCard.H * kk + 14
+	if t.is_empty():
+		_lbl("One of the three callings the order began with.", Vector2(x, dy + 10), Vector2(rp[2], 24), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	var need := int(t.need)
+	var got: int = min(Unlocks.progress(t), need) if not have else need
+	_rich("[center][b]To bring them to the abbey:[/b] %s[/center]" % String(t.text), Vector2(x + 20, dy), Vector2(tw - 20, 50), 17)
+	if have:
+		_lbl("Come to the abbey. Recruits of this calling can wait at the Guesthouse gate.", Vector2(x, dy + 52), Vector2(rp[2], 24), 16, UiStyle.font_it, Color("6a4a0c"), HORIZONTAL_ALIGNMENT_CENTER)
+	elif need > 1:
+		_bar(Vector2(x + 120, dy + 54), rp[2] - 240, got / float(need), Color(0.7, 0.4, 0.2), 12)
+		_lbl("%d of %d" % [got, need], Vector2(x, dy + 70), Vector2(rp[2], 22), 15, UiStyle.font_sc, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		_lbl("Not yet done. It is counted at the end of a descent.", Vector2(x, dy + 52), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## Starting decks (Cole, 2026-12-08): a deck for each path. The left page lists them by calling with how far each
 ## one's task has come; the right page shows the chosen deck's ten cards, its task, and Aldric's seal to buy it once

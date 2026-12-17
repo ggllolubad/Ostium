@@ -39,6 +39,7 @@ static func ensure() -> void:
 		refresh_stocks()
 	if not m.has("board"):
 		refresh_board()
+	Run.check_callings()   # a save whose deeds were done before callings were earned (2026-12-17) gets them now
 	var seen := {}
 	for c in m.recruits.duplicate():
 		if seen.has(c.hero.key):

@@ -67,6 +67,13 @@ func _initialize() -> void:
 			hub.panel.sel = {"kind": "foe", "key": Data.WORLDS.drowned.foes[0]}
 			hub.panel.refresh()
 		await _shot("panel_" + room)
+		if room == "chapter":
+			# the Callings (2026-12-17): an open calling, one on its way (a tally), and the secret one
+			hub.panel.chapter_tab = "callings"
+			for k in ["duelist", "pursuivant", "billman", "vessel"]:
+				hub.panel.sel = {"kind": "calling", "key": k}
+				hub.panel.refresh()
+				await _shot("panel_chapter_callings_" + k)
 		hub.panel.queue_free()
 		hub.panel = null
 	if only == "" or only == "company" or only == "panels":
@@ -89,7 +96,8 @@ func _shot(name: String) -> void:
 func _seed_state() -> void:
 	var m: Dictionary = Run.meta
 	m.ostia = 340
-	Abbey.buy_unlock("alchemist")
+	Unlocks.add("conj", 10)   # the Alchemist earned (callings come by deeds since 2026-12-17)
+	Run.check_callings()
 	m.ostia = 340
 	Abbey.recruit(0)
 	m.roster[0].injuries = ["broken_ribs", "broken_arm"]

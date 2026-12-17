@@ -66,7 +66,17 @@ func _initialize() -> void:
 	ok(m.relics[rid] == "known", "buy relic")
 	Abbey.toggle_carry(rid); ok(m.carried.has(rid), "carry relic")
 	# Chapter
-	ok(Abbey.buy_unlock("alchemist") != "" and Run.class_unlocked("alchemist"), "unlock calling")
+	ok(Abbey.buy_unlock("provisioner") != "" and m.unlocked.has("provisioner"), "sign a work into the charter")
+	# callings are earned by their deeds (2026-12-17), not bought
+	ok(not Run.class_unlocked("alchemist") and not Abbey.all_unlocks().has("alchemist"), "a calling is not for sale")
+	ok(Run.check_callings().is_empty(), "no deed done, no calling comes")
+	Unlocks.add("conj", 10)
+	var came := Run.check_callings()
+	ok(came == ["alchemist"] and Run.class_unlocked("alchemist"), "ten Conjunctions bring the Alchemist")
+	ok(m.recruits.any(func(c): return c.hero.key == "alchemist"), "and one of them waits at the gate")
+	Unlocks.add("winpair_bulwark_duelist")
+	ok(Run.check_callings() == ["billman"], "a win with the Bulwark and the Duelist brings the Billman")
+	ok(not Run.class_unlocked("vessel") and Run.check_callings().is_empty(), "the secret calling is not opened by the deed check")
 	Abbey.toggle_vow(Run.C.ascension[0].id); ok(m.vows.size() == 1, "take a vow")
 	# a descent: out and home
 	var party := Abbey.party_heroes()
