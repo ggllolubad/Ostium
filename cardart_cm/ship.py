@@ -8,12 +8,15 @@ c = json.load(open(f'{G}/data/cards.json')); L = c if isinstance(c, list) else c
 cd = dict(L.items()) if isinstance(L, dict) else {x['id']: x for x in L}
 # the reviewed image itself (the sheet's copy), not whatever is in out/ now
 src = {k: f'{CM}/{p}' for k, p in json.load(open(f'{CM}/ship_passed_paths.json')).items()}
+# re-renders reviewed after the heroes' redesign (Dec 17): {card id: render path}, these win over the sheet copies
+if os.path.exists(f'{CM}/ship_rerender.json'): src.update({k: f'{CM}/{p}' for k, p in json.load(open(f'{CM}/ship_rerender.json')).items()})
+src = {k: p for k, p in src.items() if os.path.exists(p)}   # sheet copies of cards already shipped are not kept on disk
 ALIAS = {'blood_debt': 'blood_debt_token'}          # render id -> card id
 for B in ('ey', 'ex', 'cu', 'cv'):                   # interim art for cards with no art at all
     for p in glob.glob(f'{CM}/out/{B}/*.jpg'):
         k = os.path.basename(p)[:-4]; k = ALIAS.get(k, k)
         NEWIDS = set(open(f'{CM}/ship_newids.txt').read().split()) if os.path.exists(f'{CM}/ship_newids.txt') else set()
-        if k in cd and k not in src and (k in NEWIDS or not os.path.exists(f"{G}/assets/art/cards/{cd[k].get('art', k)}.jpg")): src[k] = p
+        if k in cd and k not in src and (not os.path.exists(f"{G}/assets/art/cards/{cd[k].get('art', k)}.jpg")): src[k] = p
 new = upd = skip = 0; skipped = []
 for k, p in sorted(src.items()):
     art = cd[k].get('art', k); dst = f'{G}/assets/art/cards/{art}.jpg'
@@ -24,4 +27,4 @@ for k, p in sorted(src.items()):
 print(f'new {new}, replaced {upd}, skipped (element variants) {skip}')
 json.dump(skipped, open(f'{CM}/ship_skipped.json', 'w'))
 miss = [k for k, v in cd.items() if not os.path.exists(f"{G}/assets/art/cards/{v.get('art', k)}.jpg")]
-print('still missing:', len(miss), miss)
+print('still missing:', len(miss))

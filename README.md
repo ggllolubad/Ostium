@@ -13,7 +13,10 @@ cd /home/claude/ostium/art/party && npm ci 2>/dev/null || true             # pla
 ```
 - `cardart_cm/party/*` holds symlinks into `/home/claude/ostium/art/party`, so the game repo must sit at that path.
 - The object library `build/emblem2/_objcut/<id>.png` is not in git (gitignored, 441 MB). Rebuild the ones a batch
-  needs: `cd /home/claude/ostium/tools/art/cards && node rd/objcut.js <id>...` (from the repo's float_cards models).
+  needs, WITHOUT effects (the traces and card files measure the bare object; the default keeps the element effects,
+  which pads the crop and shifts every pinned point): `cd /home/claude/cardart_cm/party/cards && NOFX=1 node
+  rd/objcut.js <id>...`, then `python3 rd/tools/objmeta.py /home/claude/ostium/build/emblem2/_objcut` (writes meta.json,
+  which every card loads). Check: trace/*.json carry the cut-out's w and h; they must match meta.json.
 - Then read `cardart_cm/HANDOFF.md`.
 
 ## Saving work

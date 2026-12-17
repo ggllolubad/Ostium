@@ -18,6 +18,32 @@ function figOf(name) {
   if (nc) return ['worlds/hero_' + nc[1], name, 'heroes'];
   return [/^(bulwark|duelist|elementalist)_/.test(name) ? 'worlds/hero_paths_A' : 'worlds/hero_paths_B', name, 'heroes'];
 }
+// The Alchemist's idle changed on 2026-12-16 (low ready: far arm down, flask held low; the herbalist's near arm too).
+// Every card pose until then was written as angles from the OLD rest, so a pose for an alchemist figure is rebased:
+// each arm bone gets the turn that carries the new rest arm onto the old one, and the card draws what was reviewed.
+// A pose written against the new rest says { newRest: true }.
+const OLD_REST = {   // rest pivots (shoulder, elbow, wrist) of the arms that moved, from dirAC2 / hero_paths_B before 6f01dfd95
+  alchemist: { f: [[346, 300], [468, 231], [414, 171]] },
+  alchemist_transmuter: { f: [[346, 300], [468, 231], [414, 171]] },
+  alchemist_plaguewright: { f: [[346, 300], [404, 374], [466, 356]] },
+  alchemist_apothecary: { f: [[346, 300], [442, 282], [494, 240]], n: [[252, 306], [236, 410], [286, 478]] },
+};
+const rebaseCache = {};
+function rebase(key, mod, list, pose) {
+  const old = OLD_REST[key]; if (!old || pose.newRest) return pose;
+  if (!rebaseCache[key]) {
+    const J = K.hero(mod, key, {}, list).J, ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, d = {};
+    for (const [s, [sh, el, wr]] of Object.entries(old)) {
+      const nsh = J['upperarm_' + s].pivot, nel = J['forearm_' + s].pivot, nwr = J['hand_' + s].pivot;
+      const oU = ang(sh, el), nU = ang(nsh, nel), oF = ang(el, wr) - oU, nF = ang(nel, nwr) - nU;
+      d['upperarm_' + s] = oU - nU; d['forearm_' + s] = oF - nF;
+    }
+    rebaseCache[key] = d;
+  }
+  let p = Object.assign({}, pose); if (p.vary && p.vary[key]) Object.assign(p, p.vary[key]); delete p.vary;
+  for (const [b, v] of Object.entries(rebaseCache[key])) p[b] = (p[b] || 0) + v;
+  return p;
+}
 // every bone's drawn polygons at rest, for tips, extents and the logic checks
 const shapeCache = {};
 function shapes(mod, key, list) {
@@ -29,6 +55,7 @@ function shapes(mod, key, list) {
 }
 function rigFig(C, cls, pose, { at = [560, 306], anchor = 'pelvis', scale = 1, rot = 0, hide = [], only, mirror = false, filter } = {}) {
   const [mod, key, list] = figOf(cls);
+  pose = rebase(key, mod, list, pose);
   const h = K.hero(mod, key, pose, list, { hide, only });
   const A = h.joint(anchor);
   C.def(h.defs);

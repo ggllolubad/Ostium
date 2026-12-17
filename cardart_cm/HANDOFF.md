@@ -3,7 +3,7 @@
 ## Where everything is
 - **New session?** First set up the workspace from the `cardart-workspace` branch (its README.md): clone it to
   /home/claude/cardart_ws and link /home/claude/cardart_cm to its cardart_cm folder. Object cut-outs are rebuilt with
-  tools/art/cards/rd/objcut.js (not in git).
+  `NOFX=1 node rd/objcut.js` from CM/party/cards, then rd/tools/objmeta.py (not in git; see the README).
 - **Workspace (CM): `/home/claude/cardart_cm`.** It moved here on Dec 17 from the old session scratchpad; the old
   path is a symlink to it, and every script's paths were updated. Backups of older tool versions:
   `/home/claude/.cardart/backup/`.
