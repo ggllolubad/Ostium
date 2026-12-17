@@ -1019,7 +1019,7 @@ function duelist(path, seed) {
   if (!EX && !BL) { const a = S.at(-0.46, 0.92); f.line([S.at(-0.46, 0.86), a], 3, '#1d1612'); scab(a, BD ? [156, 600] : [172, 606], 14, 7, '#1d1612'); }   // the rapier's scabbard on its hanger (a headsman carries none)
   if (BD) bdTail();
   if (BL) {   // the smock's back panel, hanging behind the far thigh
-    f.part([S.at(-0.66, 0.88), S.at(0.0, 0.9), [292, 520], [266, 566], [240, 602], [222, 596], [204, 604, 1], [198, 560], [202, 500]], { fill: smockD, tex: T('weave'), texOp: 0.45, shade: 0.45, k: 0.8 });
+    f.part([S.at(-0.66, 0.88), S.at(0.0, 0.9), [292, 520], [266, 566], [240, 602], [222, 596], [204, 604, 1], [198, 560], [202, 500]], { fill: smockD, tex: T('weave'), texOp: 0.45, shade: 0.45, k: 0.8, hatch: false });
     for (const l of [[[226, 470], [218, 540], [214, 596]], [[254, 470], [248, 540], [236, 598]], [[240, 480], [232, 540], [226, 598]]]) { f.stroke(l, 2.6, mix(smockD, '#000', 0.3)); f.line(l.map(q => add(q, [-2.5, 0])), 1, '#c8b494', { op: 0.5 }); }   // heavy hanging folds
     for (const [x, y] of [[232, 520], [244, 534]]) f.flat([[x, y], [x + 10, y + 2], [x + 8, y + 22], [x - 2, y + 20]], '#4a1208', { op: 0.35 });   // hand-wipes
     for (const x of [206, 220, 236]) f.line([[x, 598], [x + 2, 605]], 1, '#3a2a1a', { op: 0.8 });   // the hem worn to threads
@@ -1045,14 +1045,14 @@ function duelist(path, seed) {
     // the smock's front panel over the near thigh to the knee, slit at the side; blood soaked into the hem, mud on it
     f.bone('pelvis');
     const sm = [S.at(-0.3, 0.9), S.at(0.58, 0.88), [366, 500], [384, 556], [396, 598], [380, 604], [360, 598], [340, 606], [318, 600], [296, 606], [274, 600], [254, 604, 1], [258, 556], [268, 500]];
-    f.part(sm, { fill: smock, tex: T('weave'), texOp: 0.5, shade: 0.45, k: 0.8 });
+    f.part(sm, { fill: smock, tex: T('weave'), texOp: 0.5, shade: 0.45, k: 0.8, hatch: false });
     for (const l of [[[318, 476], [324, 540], [320, 600]], [[346, 478], [358, 540], [360, 600]], [[282, 494], [276, 550], [278, 602]]]) f.stroke(l, 1.8, smockD);
     f.line([[292, 470], [290, 540], [292, 604]], 1.6, mix(smockD, '#000', 0.3), { op: 0.8 });   // the centre-front fold where it hangs across between his legs
     f.line([[372, 520], [388, 586]], 1.2, '#e0d8c8', { op: 0.5 });
-    for (const [x0, w, h] of [[262, 22, 18], [300, 16, 28], [334, 26, 12], [372, 18, 22]]) f.flat([[x0, 604], [x0 + w * 0.2, 604 - h * 0.6], [x0 + w * 0.45, 604 - h], [x0 + w * 0.7, 604 - h * 0.5], [x0 + w, 604 - h * 0.7], [x0 + w + 4, 606]], '#4a2a1a', { op: 0.35 });   // mud and blood climbing the hem unevenly
+    for (const [x0, w, h] of [[204, 30, 22], [258, 24, 30], [300, 18, 40], [332, 30, 18], [370, 22, 28]]) { const pts = [[x0, 606]]; for (let k = 0; k <= 6; k++) pts.push([x0 + w * k / 6, 604 - h * (0.4 + 0.6 * Math.abs(Math.sin(k * 1.7 + x0))) ]); pts.push([x0 + w + 3, 606]); f.flat(pts, '#5a3a1e', { op: 0.62 }); }   // mud and blood thrown up the hem, ragged at the top
     f.flat([[330, 520], [350, 514], [356, 548], [340, 566], [328, 552]], '#5a1810', { op: 0.5 }); f.spatter([340, 540], 20, 12, '#5a1810');
     const as = [S.at(0.02, 0.9), S.at(0.6, 0.88), [366, 500], [382, 548], [394, 590], [372, 596], [346, 590], [320, 584], [298, 576], [294, 540], [292, 500]];
-    f.part(as, { fill: apr, tex: T('mottle'), texOp: 0.5, shade: 0.45, k: 0.7 });   // the apron's skirt, to above the knee
+    f.part(as, { fill: apr, tex: T('mottle'), texOp: 0.5, shade: 0.45, k: 0.7, hatch: false });   // the apron's skirt, to above the knee
     for (const l of [[[320, 478], [326, 530], [324, 582]], [[350, 478], [362, 540], [368, 590]]]) { f.stroke(l, 2.6, aprD); f.line(l.map(q => add(q, [-3, 0])), 1, '#a8865a', { op: 0.5 }); }   // broad folds following the thigh
     f.line([[364, 506], [378, 580]], 1.4, '#c8a070', { op: 0.7 }); f.line([[332, 500], [336, 520]], 2, '#a07a50', { op: 0.5 });
     f.flat([[302, 520], [318, 516], [330, 530], [334, 556], [326, 560], [316, 548], [306, 540]], '#4a1208', { op: 0.6 }); for (const [x, y, l] of [[310, 544, 26], [322, 556, 18], [330, 556, 30]]) f.flat([[x - 2, y], [x + 2, y], [x + 1, y + l], [x, y + l + 3], [x - 1, y + l]], '#4a1208', { op: 0.7 });   // where he wipes the blade, the runs dripping down
@@ -1162,15 +1162,16 @@ function duelist(path, seed) {
   }
   if (BL) {
     // a white linen coif over the skull and ears, tied under the chin, a seam over the crown; the hair hidden
-    const cf = [[-0.36, 0.2], [-0.385, -0.12], [-0.33, -0.365], [-0.13, -0.548], [0.1, -0.56], [0.28, -0.43], [0.31, -0.36], [0.2, -0.355], [0.04, -0.33], [-0.03, -0.18], [-0.01, 0.06], [-0.04, 0.3], [-0.14, 0.37], [-0.3, 0.33]];
-    f.part(hF(cf), { fill: '#d4cdbc', tex: T('weave'), texOp: 0.0, shade: 0.28, k: 0.85, hatch: false });
-    f.flat(hF([[-0.38, 0.22], [-0.4, 0.0], [-0.33, 0.1], [-0.28, 0.3], [-0.32, 0.34]]), '#8a7a60', { op: 0.25 });   // grime at the nape
+    const cf = [[-0.36, 0.2], [-0.385, -0.12], [-0.33, -0.365], [-0.13, -0.548], [0.1, -0.56], [0.28, -0.43], [0.31, -0.36], [0.2, -0.355], [0.04, -0.33], [-0.03, -0.18], [-0.01, 0.06], [-0.04, 0.28], [-0.14, 0.3], [-0.3, 0.27]];   // ends at the jaw line behind
+    f.part(hF(cf), { fill: '#dcd5c3', noShade: true, k: 0.85, hatch: false, gritOp: 0.18 });   // pale thin linen: shaded by hand, gradually (the part shader laid a hard grey band round the face)
+    f.flat(hF([[-0.36, 0.2], [-0.385, -0.12], [-0.33, -0.3], [-0.22, -0.2], [-0.14, 0.0], [-0.12, 0.24], [-0.3, 0.27]]), '#b8b0a0', { op: 0.3 });   // the back and nape turning from the light
+    f.flat(hF([[-0.3, 0.1], [-0.36, 0.2], [-0.3, 0.27], [-0.18, 0.28], [-0.2, 0.14]]), '#a8a090', { op: 0.3 });
+    f.flat(hF([[-0.36, 0.18], [-0.38, 0.02], [-0.32, 0.1], [-0.28, 0.25]]), '#8a7a60', { op: 0.2 });   // grime at the nape
     for (const l of [[[0.1, -0.5], [-0.02, -0.4], [-0.08, -0.3]], [[-0.24, -0.4], [-0.3, -0.2]]]) f.line(hF(l), 1, '#9a9282', { op: 0.6 });   // creases
-    f.flat(hF([[-0.3, -0.4], [-0.14, -0.52], [0.06, -0.53], [0.0, -0.45], [-0.2, -0.39]]), '#ece6d6', { op: 0.55 });   // lit from the upper left across the crown
-    for (const l of [[[0.12, -0.5], [0.0, -0.42], [-0.06, -0.32]], [[-0.22, -0.46], [-0.28, -0.3], [-0.27, -0.14]], [[-0.12, 0.08], [-0.2, 0.2], [-0.18, 0.32]]]) f.line(hF(l), 1, '#857d6c', { op: 0.95 });   // crisp creases: linen breaks sharply
-    for (const l of [[[-0.3, -0.02], [-0.33, 0.14], [-0.3, 0.3]], [[-0.2, 0.06], [-0.22, 0.2], [-0.2, 0.34]]]) f.line(hF(l), 1.5, '#7e7664', { op: 0.9 });   // two soft folds at the nape
+    for (const l of [[[0.12, -0.5], [0.0, -0.42], [-0.06, -0.32]], [[-0.22, -0.46], [-0.28, -0.3], [-0.27, -0.14]], [[-0.12, 0.08], [-0.2, 0.18], [-0.18, 0.26]]]) f.line(hF(l), 1, '#857d6c', { op: 0.95 });   // crisp creases: linen breaks sharply
+    for (const l of [[[-0.3, -0.02], [-0.33, 0.12], [-0.3, 0.24]], [[-0.2, 0.06], [-0.22, 0.18], [-0.2, 0.27]]]) f.line(hF(l), 1.5, '#7e7664', { op: 0.9 });   // two soft folds at the nape
     f.line(hF([[0.22, -0.46], [0.04, -0.53], [-0.16, -0.5], [-0.32, -0.26], [-0.36, 0.16]]), 1.5, '#7e7664', { op: 0.9 }); f.stitches(hF([[0.18, -0.48], [0.02, -0.53], [-0.18, -0.48], [-0.32, -0.24]]), '#8a8474', 0.6);   // the centre seam, front to back   // the crown seam
-    { const he = hF([[0.24, -0.36], [0.02, -0.33], [-0.06, -0.18], [-0.04, 0.06], [-0.07, 0.3]]); f.line(he.map(q => add(q, [1.2, 0.4])), 1, '#9a9488', { op: 0.8 }); f.stitches(he.map(q => add(q, [2.4, 0.8])), '#a8a292', 0.6); }   // the hemmed edge round the face
+    { const he = hF([[0.24, -0.36], [0.02, -0.33], [-0.06, -0.18], [-0.04, 0.06], [-0.07, 0.3]]); f.line(he.map(q => add(q, [1.4, 0.4])), 2, '#ece6d8', { op: 0.85 }); f.line(he.map(q => add(q, [2.8, 0.8])), 0.9, '#8a8270', { op: 0.8 }); }   // the thin turned hem round the face
     const tie = hF([[-0.06, 0.3], [-0.06, 0.44], [-0.04, 0.53]]), tie2 = hF([[0.12, 0.48], [0.04, 0.53], [-0.04, 0.53]]); for (const tt of [tie2, tie]) { f.line(tt, 4.2, INK); f.line(tt, 2.4, '#d6cfbe'); }   // both strings, along the jaw from each side, crossing under it
     const tk = tie[2];
     for (const s2 of [-1, 1]) { const lp2 = [tk, add(tk, [s2 * 5, -3]), add(tk, [s2 * 7, 1]), add(tk, [s2 * 3, 2])]; f.part(lp2, { fill: '#d6cfbe', shade: 0.3, inkW: 1, cast: false, hatch: false, k: 0.8 }); }   // the bow's two loops
