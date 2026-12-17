@@ -3274,7 +3274,7 @@ func show_forge() -> void:
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
 func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable, strike := Callable(), swap := Callable()) -> void:
 	next_who = _owner(h)   # co-op: each player picks for their own heroes
-	var room := " or in place of a Basic card," if swap.is_valid() and not Run.basics(h).is_empty() else ""
+	var room := " or replace a Basic card with it," if swap.is_valid() and not Run.basics(h).is_empty() else ""
 	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s,%s or none." if legendary else "One card into %s's deck,%s or none.") % [h.name, room])
 	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(140, 300), Vector2(200, 240)), h)
 	var nm := _lbl(h.name, Vector2(105, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
@@ -3290,7 +3290,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	var n := picks.size()
 	var x0 := 390.0 + (1110.0 - (n * cw + (n - 1) * gap)) / 2.0
 	var bs := Run.basics(h)
-	var swap_label: String = ("In place of " + String(Data.CARDS[bs[0]].name)) if bs.size() == 1 else "In place of a Basic"
+	var swap_label := "Replace a Basic"   # Cole, 2026-12-16: plainer than "In place of ..."
 	for i in n:
 		var cid: String = picks[i]
 		var c: Dictionary = Data.CARDS[cid]
@@ -3302,7 +3302,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		if swap.is_valid() and not bs.is_empty():
 			# Basic cards (Cole, 2026-12-16): the new card can take a Basic card's place, so the deck does not grow
 			var sw := _btn(swap_label, Vector2(x + 12, 688), Vector2(cw - 24, 50), func(): swap.call(cid), null,
-				"Take %s in place of %s. The deck stays at %d cards." % [c.name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
+				"Take %s and replace %s with it. The deck stays at %d cards." % [c.name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
 			sw.add_theme_font_size_override("font_size", 19)
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)
 	nb.add_theme_font_size_override("font_size", 22)
@@ -3317,7 +3317,7 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	else:
 		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
 
-## A spoils card taken in place of a Basic card. With one kind of Basic left it is replaced at once; with more, the
+## A spoils card that replaces a Basic card. With one kind of Basic left it is replaced at once; with more, the
 ## player chooses which on the next screen.
 func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, cid: String, next: Callable) -> void:
 	var bs := Run.basics(h)
@@ -3335,7 +3335,7 @@ func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, c
 ## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
 	next_who = _owner(h)
-	_writ("Make Room", "%s takes the place of one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
+	_writ("Make Room", "%s replaces one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
 	_oval(h, Vector2(SHEET_L + 60, 250), 100)
 	var dk := _lbl("the deck stays at %d" % h.deck.size(), Vector2(SHEET_L + 10, 400), Vector2(210, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3354,7 +3354,7 @@ func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callab
 	var bsc: float = min(sc, (span - gap * (bs.size() - 1)) / (bs.size() * UiCard.W))
 	var bw: float = UiCard.W * bsc
 	var x0: float = left + max(0.0, (span - (bs.size() * bw + (bs.size() - 1) * gap)) / 2.0)
-	var gl := _lbl("In place of", Vector2(left, top - 38), Vector2(span, 28), 21, UiStyle.font_sc, UiStyle.INK)
+	var gl := _lbl("Replacing", Vector2(left, top - 38), Vector2(span, 28), 21, UiStyle.font_sc, UiStyle.INK)
 	gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for i in bs.size():
 		var old_cid: String = bs[i]
