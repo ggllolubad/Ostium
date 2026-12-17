@@ -1,0 +1,261 @@
+'use strict';
+// Helpers for the Pursuivant batch (pv). Nothing here draws a body part: hands and arms are the rig's.
+//   hero(C, pose, o)   the pursuivant rig posed and probed: R.fist(s), R.fa(s), R.put(), R.over(bones), plus the crossbow's
+//                      measured points (R.bow: butt, nut, tip, prodN, prodF, bolt) on the card
+//   reach(C, base, s, target, o, ranges)   arm angles that put the fist of side s nearest a card point (cached)
+const K = require('./r2kit'), P = require('./r2parts'), { hy, f, poly, smooth, INK } = K;
+const { rigFig } = require('./rig');
+const fs = require('fs');
+const g = v => (Math.round(v * 10000) / 10000).toString();
+const cen = pts => [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
+const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const CLS = 'pursuivant';
+function heroM(C, cls, pose, o = {}) { const Kit = require('./kit'), oo = { at: o.at, scale: o.scale ?? 1.1, rot: o.rot ?? C.tilt ?? 0, hide: o.hide || [], mirror: true };
+  const R = rigFig(new Kit.Card('x', { back: false }), cls, pose, oo); R.draw = () => rigFig(C, cls, pose, Object.assign({ filter: 'url(#fig)' }, oo)); return R; }
+function hero(C, pose, o = {}) {
+  const cls = o.cls || CLS, opts = Object.assign({}, o); delete opts.cls; delete opts.bow; delete opts.skip;
+  const R = opts.mirror ? heroM(C, cls, pose, opts) : hy.heroProbe(C, cls, pose, opts);
+  R.fist = s => cen(R.pts('hand_' + s));
+  R.fa = s => ang(R.J('forearm_' + s), R.J('hand_' + s));
+  const fo = { hide: o.hide || [], skip: o.skip || [], bow: o.bow || 'spanned' };
+  R.put = () => module.exports.figDraw(C, R, pose, fo);
+  R.over = bones => module.exports.figDraw(C, R, pose, Object.assign({}, fo, { only: bones }));
+  return R;
+}
+const RC_FILE = '/home/claude/cardart_cm/out/pv/reach_cache.json';
+let RC = null;
+function reach(C, base, s, target, o = {}, { ua = [-180, 180, 10], fa = [-150, 150, 10], score } = {}) {
+  if (!RC) { try { RC = JSON.parse(fs.readFileSync(RC_FILE, 'utf8')); } catch (e) { RC = {}; } }
+  const key = JSON.stringify([C.cardId || C.id, C.tilt, base, s, target.map(v => Math.round(v * 10) / 10), o, ua, fa, score ? score.toString() : 0]);
+  if (RC[key]) return RC[key];
+  let best = null;
+  for (let u = ua[0]; u <= ua[1]; u += ua[2]) for (let a = fa[0]; a <= fa[1]; a += fa[2]) {
+    const pose = Object.assign({}, base, { ['upperarm_' + s]: u, ['forearm_' + s]: a });
+    const R = hero(C, pose, o);
+    const q = R.fist(s); let d = Math.hypot(q[0] - target[0], q[1] - target[1]);
+    const sh = R.J('upperarm_' + s), el = R.J('forearm_' + s), wr = R.J('hand_' + s), bend = ((ang(el, wr) - ang(sh, el)) % 360 + 540) % 360 - 180;
+    if (bend < (o.bend || [-145, 0])[0] || bend > (o.bend || [-145, 0])[1]) d += 1000;
+    const down = ang(R.J('head'), R.J('torso')), shd = -(((ang(sh, el) - down) % 360 + 540) % 360 - 180);
+    if (shd < -60 || shd > 175) d += 1000;
+    if (score) d += score(R, pose);
+    if (!best || d < best.d) best = { d, pose, q };
+  }
+  RC[key] = best; try { fs.writeFileSync(RC_FILE, JSON.stringify(RC)); } catch (e) {}
+  return best;
+}
+module.exports = { hero, heroM, reach, cen, ang, lerp2, g };
+// ---- the crossbow, measured from hero_pursuivant.js (figure space, rest): the tiller runs from the butt BT along cb
+// (-26 deg on screen); a point x head-heights along it is at(x). Spanned: nut at 2.65, prod (bow) at 3.4, stirrup 3.4..4.1,
+// bolt in its groove 11 px above the tiller's axis from the nut to its head at ~3.9. All mapped through the crossbow bone.
+const CB = [Math.cos(-26 * Math.PI / 180), Math.sin(-26 * Math.PI / 180)], CN = [-CB[1], CB[0]], UH = 101.28 * 0.847;
+const BT0 = [360.53 - CB[0] * 0.8 * UH, 467.77 - CB[1] * 0.8 * UH];
+const bowAt = (x, y = 0) => [BT0[0] + CB[0] * x * UH + CN[0] * y, BT0[1] + CB[1] * x * UH + CN[1] * y];
+function bow(R) { const m = (x, y) => R.P('crossbow', bowAt(x, y));
+  return { butt: m(0, 0), wrist: m(0.8, 0), nut: m(2.65, -6), prod: m(3.4, 0), stir: m(4.1, 0), boltTail: m(2.67, -11), boltTip: m(3.9, -11), at: m,
+    dir: (() => { const a = m(0, 0), b = m(4, 0), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; })() }; }
+module.exports.bow = bow; module.exports.bowAt = bowAt;
+const rotAbout = (p, c, d) => { const r = d * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)]; };
+const wrapD = d => ((d % 360) + 540) % 360 - 180;
+// aim the crossbow: find the near arm (upperarm_n, forearm_n) and the wrist turn (hand_n: the fist and the bow turn
+// together, so the grip never slides) that put the bow's BUTT on card point `butt` with the tiller at `deg` (screen
+// degrees, 0 = level toward the foes, negative = muzzle up); then solve the far arm so its cradling hand sits under the
+// fore-end exactly where it sits at rest (the hand turned to match). Returns { pose, R, B, d } (d: butt miss in px).
+// key point: o.key, 'butt' (default) or another bow point name ('wrist', 'nut') to place instead of the butt.
+const AC_FILE = '/home/claude/cardart_cm/out/pv/aim_cache.json'; let AC = null;
+function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-160, 40, 6], wrist = [-70, 70], far = true, bend = [-150, 5], step, score } = {}) {
+  if (!AC) { try { AC = JSON.parse(fs.readFileSync(AC_FILE, 'utf8')); } catch (e) { AC = {}; } }
+  const ck = JSON.stringify([C.cardId || C.id, C.tilt, base, o, butt.map(v => Math.round(v)), deg, key, ua, fa, wrist, far, bend, score ? score.toString() : 0]);
+  let res = AC[ck];
+  if (!res) {
+    let best = null;
+    const tryN = (u, a) => {
+      const pose = Object.assign({}, base, { upperarm_n: u, forearm_n: a, hand_n: 0 });
+      const R = hero(C, pose, o), B = bow(R), a0 = Math.atan2(B.dir[1], B.dir[0]) * 180 / Math.PI, hn = wrapD(deg - a0);
+      const w = R.J('hand_n'), q = rotAbout(B[key], w, hn); let d = Math.hypot(q[0] - butt[0], q[1] - butt[1]);
+      if (hn < wrist[0] || hn > wrist[1]) d += 1000;
+      const sh = R.J('upperarm_n'), el = R.J('forearm_n'), bd = wrapD(ang(el, w) - ang(sh, el));
+      if (bd < bend[0] || bd > bend[1]) d += 1000;
+      if (score) d += score(R, pose, hn);
+      if (!best || d < best.d) best = { d, pose: Object.assign({}, pose, { hand_n: hn }) };
+    };
+    for (let u = ua[0]; u <= ua[1]; u += ua[2]) for (let a = fa[0]; a <= fa[1]; a += fa[2]) tryN(u, a);
+    { const u0 = best.pose.upperarm_n, a0 = best.pose.forearm_n, st = ua[2] / 3; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) tryN(u0 + i * st, a0 + j * st); }
+    res = best;
+    if (far) {   // the far hand: its fist centre relative to the bow at rest, carried to the aimed bow
+      const R0 = hero(C, {}, o), B0 = bow(R0), f0 = R0.fist('f'), a0 = Math.atan2(B0.dir[1], B0.dir[0]);
+      const loc = [(f0[0] - B0.butt[0]) * Math.cos(-a0) - (f0[1] - B0.butt[1]) * Math.sin(-a0), (f0[0] - B0.butt[0]) * Math.sin(-a0) + (f0[1] - B0.butt[1]) * Math.cos(-a0)];
+      const Ra = hero(C, res.pose, o), Ba = bow(Ra), a1 = Math.atan2(Ba.dir[1], Ba.dir[0]), s1 = Math.hypot(Ba.stir[0] - Ba.butt[0], Ba.stir[1] - Ba.butt[1]) / Math.hypot(B0.stir[0] - B0.butt[0], B0.stir[1] - B0.butt[1]);
+      const bt = (res.pose.torso || 0) + res.pose.upperarm_n + res.pose.forearm_n + res.pose.hand_n;   // the bow's turn from rest
+      // the hand may slide back along the fore-end (toward the nut) by up to 0.8h when the arm cannot reach its rest place
+      const L0 = Math.hypot(Ba.stir[0] - Ba.butt[0], Ba.stir[1] - Ba.butt[1]) / 4.1, ub = [Math.cos(a1), Math.sin(a1)];
+      let bf = null, tgt;
+      for (const k of (far === 'fixed' ? [0] : [0, 0.15, 0.3, 0.45, 0.6])) {
+        const tg = [Ba.butt[0] + (loc[0] * Math.cos(a1) - loc[1] * Math.sin(a1)) * s1 - ub[0] * k * L0, Ba.butt[1] + (loc[0] * Math.sin(a1) + loc[1] * Math.cos(a1)) * s1 - ub[1] * k * L0];
+        let b = null;
+        const tryF = (u, a) => {
+          const pose = Object.assign({}, res.pose, { upperarm_f: u, forearm_f: a, hand_f: bt - (res.pose.torso || 0) - u - a });
+          const R = hero(C, pose, o), q = R.fist('f'); let d = Math.hypot(q[0] - tg[0], q[1] - tg[1]);
+          const sh = R.J('upperarm_f'), el = R.J('forearm_f'), wr = R.J('hand_f'), bend = wrapD(ang(el, wr) - ang(sh, el));
+          if (bend < -155 || bend > 5) d += 1000;
+          if (Math.abs(wrapD(pose.hand_f)) > 80) d += 1000;
+          if (!b || d < b.d) b = { d, pose };
+        };
+        for (let u = -180; u <= 180; u += 8) for (let a = -150; a <= 60; a += 8) tryF(u, a);
+        { const u0 = b.pose.upperarm_f, a0 = b.pose.forearm_f; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) tryF(u0 + i * 2, a0 + j * 2); }
+        if (!bf || b.d + k * 6 < bf.d + bf.k * 6) { bf = Object.assign(b, { k }); tgt = tg; }
+        if (b.d < 4) break;
+      }
+      res = { d: res.d, df: bf.d, slide: bf.k, pose: bf.pose, tgtF: tgt };
+    }
+    AC[ck] = res; try { fs.writeFileSync(AC_FILE, JSON.stringify(AC)); } catch (e) {}
+  }
+  const R = hero(C, res.pose, o);
+  return Object.assign({}, res, { R, B: bow(R) });
+}
+// ---- the figure drawn by our own runner (same drawing as the rig), so that parts the rig's `hide` cannot reach can go:
+//   skip: drawing runs to leave out (RUN.pavise the pavise slung on his back, RUN.guige its strap across the chest;
+//         the rig's `hide` works by bone and the pavise shares the torso bone with the body)
+//   bow:  'spanned' (as the rig: string on the nut, silvered bolt in the groove), 'empty' (spanned, no bolt),
+//         'loosed' (no bolt, the string straight from prod tip to prod tip: just shot)
+// The draw calls are dropped or changed by the source line they come from (hero_pursuivant.js), so a change to that file's
+// crossbow block must be checked here (the line numbers are listed in SRC below).
+const SRC = { strF: 614, strN: 720, bolt: [640, 642, 643, 644, 645, 646, 647, 649, 650, 652] };
+const RUN = { pavise: 0, guige: 16 };
+function buildFig(key, pose, { hide = [], only, skip = [], bow = 'spanned' } = {}) {
+  const path = require('path'), E = require('../../engine');
+  const Dm = require(path.join(__dirname, '..', '..', 'worlds', 'hero_pursuivant'));
+  const hh = Dm.heroes.find(q => q.key === key), proto = E.Fig.prototype, orig = {}, M = ['line', 'part', 'flat', 'rivet'];
+  let tips = {};
+  const lineOf = () => { const m = /hero_pursuivant\.js:(\d+)/.exec(new Error().stack); return m ? +m[1] : 0; };
+  for (const k of M) { orig[k] = proto[k]; proto[k] = function (...a) { const L = lineOf();
+    if (bow !== 'spanned' && SRC.bolt.includes(L)) return this;
+    if (bow === 'loosed' && (L === SRC.strF || L === SRC.strN)) { tips[L === SRC.strF ? 'f' : 'n'] = a[0][0];
+      if (L === SRC.strN && k === 'line' && tips.f) return orig.line.call(this, [tips.n, tips.f], a[1], a[2], a[3]);
+      return this; }
+    return orig[k].apply(this, a); }; }
+  let fg; try { fg = hh.build(); } finally { for (const k of M) proto[k] = orig[k]; }
+  const J = fg.joints, chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
+  let body = ''; fg.runs().forEach((run, i) => { if (skip.includes(i) || hide.includes(run.bone) || (only && !only.includes(run.bone))) return;
+    const ops = run.bone === 'root' || !J[run.bone] ? [] : chain(run.bone).filter(b => pose[b]).map(b => `rotate(${pose[b]} ${J[b].pivot[0]} ${J[b].pivot[1]})`);
+    body += ops.length ? `<g transform="${ops.join(' ')}">${run.body}</g>` : run.body; });
+  return { body, defs: fg.sharedDefs() + fg.defs.join('\n'), J };
+}
+// draw it where probe R put it (R's own transform, read back from R.map), lit, with the figure halo
+function figDraw(C, R, pose, o = {}) {
+  const b = buildFig(R.key || CLS, pose, o), A0 = b.J.pelvis.pivot, at = R.map(A0), v = R.map([A0[0] + 100, A0[1]]), w = R.map([A0[0], A0[1] + 100]);
+  const sx = Math.hypot(v[0] - at[0], v[1] - at[1]) / 100, sy = Math.hypot(w[0] - at[0], w[1] - at[1]) / 100, mir = ((v[0] - at[0]) * (w[1] - at[1]) - (v[1] - at[1]) * (w[0] - at[0])) < 0;
+  const r = Math.atan2(mir ? -(v[1] - at[1]) : v[1] - at[1], mir ? -(v[0] - at[0]) : v[0] - at[0]) * 180 / Math.PI;
+  C.def(b.defs);
+  K.lit(C, () => C.raw(`<g transform="translate(${g(at[0])},${g(at[1])}) rotate(${g(r)}) scale(${g(mir ? -sx : sx)},${g(sy)}) translate(${g(-A0[0])},${g(-A0[1])})"${o.filter === null ? '' : ' filter="url(#fig)"'}>${b.body}</g>`));
+}
+Object.assign(module.exports, { aim, buildFig, figDraw, RUN, SRC, rotAbout, wrapD });
+// ---- blockout placeholders (PLAN step only; never in a finished card): a flat shape with an ink edge and a label
+function blk(C, pts, col, label, { close = true, w = 3 } = {}) {
+  const d = 'M' + pts.map(p => g(p[0]) + ',' + g(p[1])).join('L') + (close ? 'Z' : '');
+  C.raw(`<path d="${d}" fill="${close ? col : 'none'}" stroke="${close ? '#111' : col}" stroke-width="${close ? 2.5 : w}" opacity="0.85"/>`);
+  if (label) { const c = cen(pts); C.raw(`<text x="${g(c[0])}" y="${g(c[1])}" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-size="15" text-anchor="middle">${label}</text>`); }
+}
+const ellP = (c, rx, ry, a = 0, n = 28) => Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2, x = Math.cos(t) * rx, y = Math.sin(t) * ry, r = a * Math.PI / 180; return [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)]; });
+const LOGF = '/home/claude/cardart_cm/out/pv/log.txt';
+const log = (id, m) => fs.appendFileSync(LOGF, id + ' ' + m + '\n');
+Object.assign(module.exports, { blk, ellP, log });
+// ---- a crossbow bolt (quarrel), tip at card point `tip`, flying along dir; L its whole length. Local frame: +x forward,
+// the tip at 0. Shaft of turned ash (inked, a shade side below, a lit streak above), two stiff vanes of leather near the
+// tail seen side-on (one above, one below, low and long, as a bolt's are), the head forged on a socket:
+//   head 'iron' (plain, dark steel, a pyramidal point with a lit upper facet), 'heavy' (a big square-section iron head,
+//   thicker shaft), 'silver' (bright silver with a hard glint).
+// keep: [from, to] distances back from the tip to draw (for a bolt through a body: draw the two visible lengths).
+function bolt(C, tip, dir, L = 140, { head = 'iron', w = 7, keep = [0, 1e9], vane = '#c8b48a', shaft = '#a8824e', halo = 0 } = {}) {
+  const l = Math.hypot(dir[0], dir[1]), an = Math.atan2(dir[1] / l, dir[0] / l) * 180 / Math.PI;
+  const H = head === 'heavy' ? L * 0.26 : L * 0.2, hw = head === 'heavy' ? w * 1.55 : w * 1.15, cid = 'bk' + C.id_();
+  P.at(C, tip, an, 1, C2 => {
+    C2.def(`<clipPath id="${cid}"><rect x="${-keep[1]}" y="-60" width="${keep[1] - keep[0]}" height="120"/></clipPath>`);
+    C2.raw(`<g clip-path="url(#${cid})">`);
+    const r = w / 2;
+    // a pale rim of the card's light round it, so it does not sink into a dark cloak (FAULTS 2)
+    if (halo) C2.raw(`<path d="M${-L - 3},0L${-H},0" stroke="#efe2c6" stroke-width="${f(w + 2 * halo)}" stroke-linecap="round" opacity="0.4"/><path d="M${-H - 2},${-hw - halo}L${halo},0L${-H - 2},${hw + halo}Z" fill="#efe2c6" opacity="0.4"/>`);
+    // shaft
+    C2.cel(`M${-H + 2},${-r}L${-L},${-r * 0.9}L${-L},${r * 0.9}L${-H + 2},${r}Z`, shaft, { w: 2.6, shadow: `M${-H},${r * 0.15}L${-L},${r * 0.15}L${-L},${r + 2}L${-H},${r + 2}Z`, hatch: 0, tone: 0.12, rough: false });
+    C2.raw(`<path d="M${-H - 4},${-r * 0.45}L${-L + 8},${-r * 0.4}" stroke="#f0dcb0" stroke-width="${f(Math.max(1, w * 0.18))}" opacity="0.75"/>`);
+    // vanes: long, low, cut square at the back, set a little in from the nock
+    const v0 = -L + w * 0.8, v1 = -L + L * 0.4, vh = w * 1.15;
+    for (const sg of [-1, 1]) C2.cel(`M${v1},${sg * r * 0.8}C${v1 - (v1 - v0) * 0.45},${sg * (r + vh * 0.55)} ${v0 + (v1 - v0) * 0.2},${sg * (r + vh)} ${v0 + 3},${sg * (r + vh)}L${v0 - 2},${sg * (r + vh * 0.7)}L${v0},${sg * r * 0.8}Z`, vane, { w: 2, tone: 0.1, rough: false, hatch: 0, shadow: sg > 0 ? `M${v1},${r * 0.2}L${v0},${r * 0.2}L${v0},${r + vh + 2}L${v1},${r + vh + 2}Z` : undefined });
+    C2.raw(`<path d="M${v1 - 4},${-r - 2}L${v0 + 4},${-r - vh * 0.8}" stroke="#f4ead0" stroke-width="1.1" opacity="0.6"/>`);
+    // a binding of thread just ahead of the vanes, the nock at the tail
+    C2.raw(`<path d="M${v1 + 2},${-r - 0.5}L${v1 + 2},${r + 0.5}M${v1 + 5},${-r - 0.5}L${v1 + 5},${r + 0.5}" stroke="#2a1a10" stroke-width="1.6"/><path d="M${-L},${-r * 0.9}L${-L - 3},${-r * 0.6}L${-L - 3},${r * 0.6}L${-L},${r * 0.9}" fill="#3a2a1a" stroke="${INK}" stroke-width="1.4"/>`);
+    // head
+    const met = head === 'silver' ? { b: '#c8ced2', d: '#6a7278', l: '#ffffff' } : { b: '#949aa0', d: '#3a3f44', l: '#e8ecf0' };
+    const sk = -H, sock = `M${sk - 4},${-r * 1.05}L${sk + H * 0.35},${-hw * 0.62}L${sk + H * 0.35},${hw * 0.62}L${sk - 4},${r * 1.05}Z`;
+    C2.cel(sock, met.d, { w: 2.2, tone: 0.1, hatch: 0, rough: false });
+    const pt = `M${sk + H * 0.32},${-hw}L0,0L${sk + H * 0.32},${hw}Z`;
+    C2.cel(pt, met.b, { w: 2.4, tone: 0.08, hatch: 0, rough: false, shadow: `M${sk + H * 0.32},0L0,0L${sk + H * 0.32},${hw}Z` });
+    C2.raw(`<path d="M${sk + H * 0.36},${-hw * 0.82}L${-2},${-0.6}" stroke="${met.l}" stroke-width="${head === 'silver' ? 2 : 1.4}" opacity="0.95"/><path d="M${sk + H * 0.34},0L-1,0" stroke="${met.d}" stroke-width="1" opacity="0.8"/>`);
+    if (head === 'heavy') C2.raw(`<path d="M${sk + H * 0.06},${-hw * 0.6}L${sk + H * 0.06},${hw * 0.6}" stroke="${INK}" stroke-width="1.6"/>`);
+    C2.raw('</g>');
+  });
+  const u = [dir[0] / l, dir[1] / l];
+  return { tail: [tip[0] - u[0] * L, tip[1] - u[1] * L], at: d => [tip[0] - u[0] * d, tip[1] - u[1] * d], u };
+}
+// speed: a few soft dry strokes trailing back from p against u (the line a bolt came along), thinning out
+function trailBack(C, p, u, len = 160, { n = 3, spread = 10, col = '#e8dcc4', op = 0.35 } = {}) { const nn = [-u[1], u[0]];
+  for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * spread, L = len * (0.6 + 0.4 * ((i * 7) % 3) / 2), s0 = [p[0] + nn[0] * o, p[1] + nn[1] * o];
+    P.dry(C, [s0, [s0[0] - u[0] * L * 0.5, s0[1] - u[1] * L * 0.5], [s0[0] - u[0] * L, s0[1] - u[1] * L]], 4 - Math.abs(o) * 0.12, col, { dry: 1, body: false, op: op * (1 - Math.abs(o) / (spread * n)), bristles: 3 }); } }
+// sparks off struck steel at p, thrown out round direction d (unit) within +-sp degrees: short orange-to-white streaks,
+// a hot white heart, a few loose sparks (orange, never red)
+function sparks(C, p, d, R = 70, { n = 11, sp = 70, seed = 1 } = {}) { let z = seed * 9301 + 49297; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  C.glow(p[0], p[1], R * 1.3, '#ffb050', 0.55);
+  const a0 = Math.atan2(d[1], d[0]);
+  for (let i = 0; i < n; i++) { const a = a0 + (rnd() - 0.5) * 2 * sp * Math.PI / 180, L = R * (0.35 + rnd() * 0.75), q0 = [p[0] + Math.cos(a) * L * 0.15, p[1] + Math.sin(a) * L * 0.15], q1 = [p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L + L * L * 0.0016];
+    const qm = [(q0[0] + q1[0]) / 2, (q0[1] + q1[1]) / 2 + L * 0.03];
+    C.raw(`<path d="M${f(q0[0])},${f(q0[1])}Q${f(qm[0])},${f(qm[1])} ${f(q1[0])},${f(q1[1])}" stroke="#d87a22" stroke-width="${f(2.6 + rnd() * 1.6)}" stroke-linecap="round" fill="none" opacity="0.9"/><path d="M${f(q0[0])},${f(q0[1])}Q${f(qm[0])},${f(qm[1])} ${f((q0[0] + q1[0] * 2) / 3)},${f((q0[1] + q1[1] * 2) / 3)}" stroke="#fff2c0" stroke-width="1.4" stroke-linecap="round" fill="none"/>`); }
+  C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(R * 0.14)}" fill="#fff6d8"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(R * 0.24)}" fill="#ffc46a" opacity="0.5"/>`); }
+// where the line p + t*u crosses a closed polygon: sorted t values
+function crossings(poly, p, u) { const ts = [];
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], e = [b[0] - a[0], b[1] - a[1]], den = u[0] * e[1] - u[1] * e[0]; if (Math.abs(den) < 1e-9) continue;
+    const w = [a[0] - p[0], a[1] - p[1]], t = (w[0] * e[1] - w[1] * e[0]) / den, s = (w[0] * u[1] - w[1] * u[0]) / den; if (s >= 0 && s <= 1) ts.push(t); }
+  return ts.sort((x, y) => x - y); }
+Object.assign(module.exports, { bolt, trailBack, sparks, crossings });
+// cloth torn outward where something has burst through a cloak at p, going along u: a few ragged flaps of the cloak's
+// own dark cloth bent out along u, each with a lit edge, and threads
+function tear(C, p, u, R = 26, { col = '#1e1714', lit = '#8a7660', n = 4, seed = 2 } = {}) { const nn = [-u[1], u[0]];
+  for (let i = 0; i < n; i++) { const o = (i / (n - 1) - 0.5) * R * 1.3, len = R * (0.6 + ((i * 37 + seed) % 5) / 8), b0 = [p[0] + nn[0] * o * 0.6, p[1] + nn[1] * o * 0.6], b1 = [p[0] + nn[0] * (o * 0.6 + 7), p[1] + nn[1] * (o * 0.6 + 7)], tp = [p[0] + u[0] * len + nn[0] * o * 1.25, p[1] + u[1] * len + nn[1] * o * 1.25];
+    C.cel(`M${f(b0[0])},${f(b0[1])}L${f(tp[0])},${f(tp[1])}L${f(b1[0])},${f(b1[1])}Z`, col, { w: 1.8, tone: 0.1, hatch: 0, rough: true });
+    C.raw(`<path d="M${f(b0[0])},${f(b0[1])}L${f(tp[0])},${f(tp[1])}" stroke="${lit}" stroke-width="1.3" opacity="0.8"/>`); } }
+module.exports.tear = tear;
+// ---- a foe's arm drawn as a limb, in the foes' own silhouette style (hy.foe: a dark fill with the card's light as a
+// rim): shoulder -> elbow -> wrist with a real taper (a fuller upper arm, the forearm swelling below the elbow and
+// narrowing to the wrist) and a hand: 'fist' (closed), 'open' (palm and splayed fingers, e.g. a grip just lost) or
+// 'grip' (fingers curled round a handle running along gdir). k = the foe's scale (h/600). Returns the forearm's line
+// (el, wr), the hand's centre and a point at t along the forearm (for a fist closing round it).
+function foeArm(C, sh, el, wr, k = 0.85, { hand = 'fist', gdir, back = false } = {}) {
+  const DK = require('../dyn_kit'), pal = C.pal, D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', back ? 0.4 : 0.1);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], nrm = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
+  const u1 = nrm(sub(el, sh)), u2 = nrm(sub(wr, el)), n1 = [-u1[1], u1[0]], n2 = [-u2[1], u2[0]];
+  const L = [], R = [];
+  const push = (p, n, r) => { L.push([p[0] + n[0] * r, p[1] + n[1] * r]); R.push([p[0] - n[0] * r, p[1] - n[1] * r]); };
+  for (let i = 0; i <= 5; i++) { const t = i / 5; push(lerp2(sh, el, t), n1, (31 - 7 * t) * k * (i === 0 ? 1.05 : 1)); }
+  const ne = nrm([n1[0] + n2[0], n1[1] + n2[1]]); push(el, ne, 23 * k);
+  for (let i = 1; i <= 6; i++) { const t = i / 6; push(lerp2(el, wr, t), n2, (23 + 4 * Math.sin(Math.PI * Math.min(1, t * 1.6)) - 11 * t) * k); }
+  const armP = [...L, ...R.slice().reverse()];
+  const d = K.smooth(armP, true, 0.6);
+  // the hand, beyond the wrist along the forearm
+  const hc = [wr[0] + u2[0] * 15 * k, wr[1] + u2[1] * 15 * k], hs = [];
+  let handD = '';
+  if (hand === 'open') {   // a flat palm and four splayed fingers, the thumb off to one side
+    const pts = []; const pr = (a, b) => [hc[0] + u2[0] * a * k + n2[0] * b * k, hc[1] + u2[1] * a * k + n2[1] * b * k];
+    pts.push(pr(-8, -15), pr(8, -17), pr(30, -22), pr(36, -17), pr(16, -9), pr(40, -9), pr(44, -3), pr(18, 0), pr(40, 5), pr(42, 11), pr(17, 8), pr(32, 15), pr(31, 21), pr(10, 16), pr(-2, 26), pr(-9, 22), pr(-8, 14));
+    handD = K.smooth(pts, true, 0.35);
+  } else {   // a fist: a rounded block, the knuckles as a row of bumps on its far side, the thumb across
+    const pr = (a, b) => [hc[0] + u2[0] * a * k + n2[0] * b * k, hc[1] + u2[1] * a * k + n2[1] * b * k];
+    handD = K.smooth([pr(-10, -16), pr(6, -19), pr(18, -17), pr(24, -10), pr(26, -2), pr(25, 6), pr(22, 13), pr(12, 18), pr(-2, 17), pr(-10, 14)], true, 0.7);
+  }
+  C.raw(`<g><path d="${d}" fill="${D}" stroke="${pal[3]}" stroke-width="5" stroke-opacity="${back ? 0.3 : 0.6}" stroke-linejoin="round"/><path d="${handD}" fill="${D}" stroke="${pal[3]}" stroke-width="4" stroke-opacity="${back ? 0.3 : 0.6}" stroke-linejoin="round"/><path d="${d}" fill="${D}"/>`
+    + `<path d="M${f(L[L.length - 2][0])},${f(L[L.length - 2][1])}L${f(L[L.length - 1][0])},${f(L[L.length - 1][1])}" stroke="none"/></g>`);
+  // a soft lit edge along the arm's upper side (toward the card's light) and the knuckles' lit edge: form, not a flat bar
+  C.raw(`<path d="M${L.slice(1, -1).map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="${pal[3]}" stroke-width="2.4" fill="none" opacity="0.35" stroke-linecap="round"/>`);
+  if (hand !== 'open') { const pr = (a, b) => [hc[0] + u2[0] * a * k + n2[0] * b * k, hc[1] + u2[1] * a * k + n2[1] * b * k];
+    C.raw(`<path d="M${[pr(20, -12), pr(24, -4), pr(24, 4), pr(20, 11)].map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="${pal[3]}" stroke-width="1.6" fill="none" opacity="0.5"/><path d="M${[pr(2, -14), pr(14, -4), pr(18, 6)].map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#000" stroke-width="2" fill="none" opacity="0.35"/>`); }
+  return { el, wr, hand: hc, u: u2, n: n2, at: t => lerp2(el, wr, t) };
+}
+module.exports.foeArm = foeArm;

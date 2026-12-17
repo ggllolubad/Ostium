@@ -20,3 +20,18 @@ date	batch	id	attempt	result	fault
 2026-12-17	al	al_waxed_apron	2	fail	apron reads as plank
 2026-12-17	al	al_calcination	1	fail	crucible cup, flat stains
 2026-12-17	al	al_calcination	2	fail	crucible cup
+2026-12-17	pv	pv_quarrel	1	pass	
+2026-12-17	pv	pv_aspergill	1	fail	drops read as chips (minor)
+2026-12-17	pv	pv_heavy_quarrel	1	fail	surrender arms, kneel unclear
+2026-12-17	pv	pv_snap_shot	1	fail	fist not gripping, club arm
+2026-12-17	pv	pv_goats_foot_lever	1	fail	robot claw, pipe
+2026-12-17	pv	pv_windlass	1	fail	primitives
+2026-12-17	pv	pv_silvered_quarrel	1	fail	dartboard
+2026-12-17	pv	pv_pavise	1	fail	flat board, standing
+2026-12-17	pv	pv_aspergill	2	pass	
+2026-12-17	pv	pv_heavy_quarrel	2	pass	
+2026-12-17	pv	pv_snap_shot	2	pass	
+2026-12-17	pv	pv_goats_foot_lever	2	pass	
+2026-12-17	pv	pv_windlass	2	pass	
+2026-12-17	pv	pv_silvered_quarrel	2	pass	
+2026-12-17	pv	pv_pavise	2	pass	

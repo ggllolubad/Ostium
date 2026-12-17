@@ -7,3 +7,8 @@ Each line: file, what it was meant to be, what it read as. Passed counterparts: 
 - gallery/bad_crucible_cup_al_calcination.jpg: a crucible drawn as a tapered cone with a flat rim reads as a CUP or flowerpot; needs thick walls, a lip and a heavy foot
 - gallery/bad_hem_flames_fl_acid.jpg: holes bitten into a hem, edged in glowing green points, read as small green FLAMES, not holes
 - (text only, from D1) liquid of even width with a dark outline reads as a glass ROD or wire; a ring of beads on a rim reads as a WREATH; drip lips in a row under a hole read as TEETH; a bird-like serpent head sticking up off a ring reads as a DUCK; three soft coloured bands in an arc read as a RAINBOW; an intact bottle on a foe reads as no impact at all.
+- gallery/bad_robot_claw_pv_goats_foot_lever.jpg: forged fork arms drawn as round bent rods with ball joints read as a ROBOT CLAW; a lever handle drawn as a smooth grey tube reads as a PIPE
+- gallery/bad_cad_primitives_pv_windlass.jpg: an object built from plain boxes and cylinders with even fills reads as a TOY or CAD diagram; straps drawn as thin bent wire read as STAPLES
+- gallery/bad_dartboard_pv_silvered_quarrel.jpg: a flat ellipse of light with radial spokes, rings and a star at the centre reads as a DARTBOARD or cracked glass plate, not a ward
+- gallery/bad_surrender_arms_pv_heavy_quarrel.jpg: a foe with both even-width L-shaped arms raised reads as HANDS UP (surrender), not a guard
+- gallery/bad_flat_board_pv_pavise.jpg: a shield as a flat rectangle with painted bands and no curvature or edge thickness reads as a SIGN or board; a forearm lying on its top edge reads as a club

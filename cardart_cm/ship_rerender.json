@@ -143,5 +143,13 @@
 "al_beak_mask": "out/al/al_beak_mask.jpg",
 "al_chaser": "out/al/al_chaser.jpg",
 "fl_fire": "out/al/fl_fire.jpg",
-"fl_blast": "out/al/fl_blast.jpg"
+"fl_blast": "out/al/fl_blast.jpg",
+"pv_quarrel": "out/pv/pv_quarrel.jpg",
+"pv_heavy_quarrel": "out/pv/pv_heavy_quarrel.jpg",
+"pv_snap_shot": "out/pv/pv_snap_shot.jpg",
+"pv_goats_foot_lever": "out/pv/pv_goats_foot_lever.jpg",
+"pv_pavise": "out/pv/pv_pavise.jpg",
+"pv_silvered_quarrel": "out/pv/pv_silvered_quarrel.jpg",
+"pv_aspergill": "out/pv/pv_aspergill.jpg",
+"pv_windlass": "out/pv/pv_windlass.jpg"
 }

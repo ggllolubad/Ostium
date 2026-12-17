@@ -1,0 +1,20 @@
+# Pursuivant stances (batch pv). One line each: id | body | near arm | far arm | framing | silhouette code
+# Codes (arm silhouette counts; max 2 per code across the calling):
+#   FIRE    standing, bow level at the cheek, both arms forward (the FWD silhouette: use sparingly)
+#   FIREUP  bow at the cheek aimed up 15-30 deg
+#   KNEEL   down on the near knee
+#   HIP     bow levelled at the hip, butt under the near arm
+#   LOW     the rig's low ready (muzzle up 26 deg at the hip)
+#   CROUCH  behind cover, mostly hidden
+#   FLICK   one arm flung up and forward with a held thing, bow kept at the hip
+#   SPAN    spanning the bow
+#   CLOSE   close crop on hands or head
+#   STILL   still life, no figure
+pv_quarrel          | waist up, standing, close at left | elbow low, fist under the stock at the cheek | out under the fore-end | close  | FIRE
+pv_heavy_quarrel    | full, down on the near knee        | elbow low, fist at the cheek  | out under the fore-end, raised | wide   | KNEEL
+pv_snap_shot        | knees up, braced                   | stock clamped under the arm at the hip | grips the foe's forearm | medium | HIP
+pv_goats_foot_lever | -                                  | -                             | -                               | close  | OBJECT (3/4 close on the lever)
+pv_pavise           | kneeling behind the pavise         | fist at the cheek, forearm behind the rim | on the fore-end at the rim | medium | CROUCH
+pv_silvered_quarrel | knees up, lower left               | elbow low, cheek, aimed up    | out under the fore-end, up     | wide   | FIRE (FIREUP: same family, limit reached)
+pv_aspergill        | full, leaning in                   | bow at the hip (rest)         | flung up and forward, aspergill | wide | FLICK
+pv_windlass         | -                                  | -                             | -                               | medium | OBJECT (horizontal device)
