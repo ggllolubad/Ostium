@@ -1,25 +1,26 @@
-// Hexweaver path CONCEPTS (Dec 16 2026, revision pass): the three paths read as one rag figure with a different thing in
-// the raised hand (Pactbound knife, Doomsayer bell staff, Mirrorhex hand mirror). Two role ideas per path, side by side,
-// so Cole can pick; the picks get folded back into hero_paths_B.js hexweaver() and polished through review.
-// Same woman in all: face, wiry crouched body and stance rig, the black tallow candles on the wax shoulder plate, the
-// poppets at the belt, the knotted cord. Each concept changes at least two of headwear, body garment and back kit.
-//   cutwife   Pactbound as the cut-wife, the blood-bargainer: head bound in a blood-spotted linen kerchief knotted at the
-//             nape; a sleeveless front-laced leather bodice over a pale shift, a kirtle kilted up into the cord belt; the
-//             far sleeve rolled to show rows of healed tally cuts (one per bargain); a cluster of bloodied pact poppets
-//             bunched at the hip. Bone knife, the always-fresh bandaged forearm.
-//   bride     Pactbound as the barrow-bride, pledged to what lies under: a plaited straw bride-crown with wheat ears, bone
-//             charms and ribbon ends over loose hair; a long torn linen veil down the back with a bloody handprint; a
-//             faded fitted gown to the shins over a pale smock; a blood-soaked handfasting cord bound round the cut wrist.
-//   sexton    Doomsayer as the corpse-crier and grave-digger who rings the knell: broad soft felt hat tied under the chin,
-//             a rosemary sprig (the funeral herb) in its band; a ragged shoulder cape over a knee-length dark gown; an
-//             iron-shod wooden spade lashed across the back. Bell staff and handbell.
-//   keener    Doomsayer as the hired mourner: the black Flemish huke (a mantle hung from a stiff cap with a tuft, framing
-//             the face and falling to the ground behind); a dark gown under it; bell staff and handbell.
-//   pedlar    Mirrorhex as the glass-pedlar: a knitted round cap with mirror shards stitched round its band; a short
-//             belted pedlar's jerkin over the kirtle; a rack pole lashed upright on the back, its crossbar hung with small
-//             mirrors and glass charms on cords that turn and catch the light. Cracked hand mirror on its wrist cord.
-//   shardcoat Mirrorhex as the glass-witch: loose hair under a cord fillet hung with mirror shards over the brow; a long
-//             sideless overgown (the old surcoat with deep armholes) sewn over with mirror shards. Hand mirror.
+// Hexweaver PATH LOOKS (revision pass, Dec 16 2026). Cole: the old paths were "maybe the worst for minimal difference";
+// from six concepts he picked the cut-wife, the keener and the glass-witch. hexweaver(path) below builds the paths
+// (hero_paths_B.js delegates here); concept(c) keeps the other three concepts renderable for reference.
+// Same woman in all: face, wiry crouched body and the stance rig, the black tallow candles on the wax shoulder plate,
+// the poppets at the belt, the knotted cord. Each path changes headwear, body garment and back kit.
+// 3D layout: she faces screen-right with her chest turned toward us, so we see her RIGHT side: the near (right) shoulder
+// sits toward her back (SN), the far (left) arm is the raised one. Layer order, back to front: back kit, hair, staff,
+// far arm and its prop, legs, skirt and body garment, belt, headwear, candle plate (after the huke's near fall on the
+// keener), near arm and its prop.
+//   PACTBOUND = the cut-wife, the blood-bargainer: head bound in a blood-spotted linen kerchief (turned hem over the brow,
+//             knotted at the nape, tails); a sleeveless front-laced leather bodice over a pale shift, the green-black
+//             kirtle kilted up into the cord belt; sleeves rolled to show rows of healed tally cuts (one per bargain);
+//             a forked hazel stick lashed upright on her back hung with bloodied pact poppets. Bone knife, the
+//             always-fresh bandaged forearm.
+//   DOOMSAYER = the keener, the hired mourner: the black Flemish huke (a wide sleeveless mantle thrown over a small flat
+//             cap carrying a great tassel; Vecellio's Habiti, Rijksmuseum BI-1938-0066): flat top with corners, the
+//             front edge stiff past the brow, pleats from the rim, falling to the ground behind her; dark gown; bell
+//             staff and handbell. Owner: the huke must NOT read as one round arc.
+//   MIRRORHEX = the glass-witch: hair dragged up into a cloth-bound knot stuck with long glass pins ground from broken
+//             mirror; a "four mirrors" harness (char-aina, Persian/Ottoman mirror armour, 15th-17th c.) of iron-framed
+//             cracked looking-glass plates strapped over a quilted coat, breast plate and near side plate showing; a
+//             long dark kirtle; the cracked hand mirror on its wrist cord.
+// Concepts not picked: bride (Pactbound), sexton (Doomsayer), pedlar (Mirrorhex).
 'use strict';
 const K = require('../kit');
 const { E, B, G, INK, base, ring, rubric, chain, ragLimb, bareLeg } = K;
@@ -95,7 +96,7 @@ function concept(c, seed) {
   if (KE) {
     // the huke: a black wool mantle hung from a stiff cap on the crown, falling over the back to the ground behind her heels
     f.bone('torso');
-    f.part([...hF([[0.06, -0.7], [-0.4, -0.76], [-0.8, -0.46], [-0.92, 0.0]]), [262, 404], [214, 440], [186, 500], [166, 580], [150, 660], [138, 730], [122, 772, 1], [150, 764], [176, 776, 1], [206, 766], [232, 778, 1], [254, 770], [262, 700], [258, 560], [300, 430]], RG('#1a1c1a', { shadow: '#060706', texOp: 0.4 }));
+    f.part([...hF([[0.1, -0.76], [-0.62, -0.78], [-0.86, -0.58], [-0.96, -0.2]]), [262, 404], [214, 440], [186, 500], [166, 580], [150, 660], [138, 730], [122, 772, 1], [150, 764], [176, 776, 1], [206, 766], [232, 778, 1], [254, 770], [262, 700], [258, 560], [300, 430]], RG('#1a1c1a', { shadow: '#060706', texOp: 0.4 }));
     for (const [a, b2] of [[[214, 452], [168, 760]], [[244, 470], [214, 764]], [[196, 490], [140, 740]]]) f.stroke([a, lerp(a, b2, 0.5), b2], 2.2, '#060706');
     f.line([[150, 660], [138, 730], [122, 772]], 1.2, '#4a4a44', { op: 0.5 }); // the lit edge of the fall
   }
@@ -116,13 +117,12 @@ function concept(c, seed) {
   }
   if (CW) {
     f.bone('torso');
-    const p0 = [210, 560], p1 = [202, 300], tA = [166, 246], tB = [234, 238];
-    f.part(limb(p0, p1, 11, 10, { steps: 10, capK: 0.5 }), { fill: '#4e4030', tex: T('wood'), texOp: 0.5, shade: 0.4, inkW: 1.3 });
-    f.part(limb(p1, tA, 10, 7, { steps: 6, capK: 0.8 }), { fill: '#4e4030', tex: T('wood'), texOp: 0.5, shade: 0.4, inkW: 1.3 });
-    f.part(limb(p1, tB, 10, 7, { steps: 6, capK: 0.8 }), { fill: '#4e4030', tex: T('wood'), texOp: 0.5, shade: 0.4, inkW: 1.3 });
-    f.flat(ell(lerp(p0, p1, 0.6), 3, 4, 0, 6), '#1e160e', { op: 0.8 }); // a knot in the hazel
-    cord([lerp(p1, tA, 0.7), lerp(p1, tB, 0.75)], 1.4, '#6a5a40'); // a cord strung between the tines
-    for (const [q, sz, fl] of [[lerp(p1, tA, 0.95), 1.0, '#a68e4e'], [lerp(lerp(p1, tA, 0.7), lerp(p1, tB, 0.75), 0.35), 0.85, '#968048'], [lerp(lerp(p1, tA, 0.7), lerp(p1, tB, 0.75), 0.75), 0.95, '#9a8450'], [lerp(p1, tB, 0.95), 0.9, '#a08a4a']]) smallPoppet(f, q, sz, S, { blood: true, fill: fl, pin: sz < 0.9 });
+    const p0 = [210, 560], p1 = [202, 304], tA = [162, 244], tB = [236, 236];
+    const wood = { fill: '#4e4030', tex: T('wood'), texOp: 0.5, shade: 0.4, inkW: 1.4 };
+    f.part(limb(p0, p1, 15, 13, { steps: 10, capK: 0.5, p: [[0.4, 0.1, 0.03]] }), wood);
+    f.part(limb(p1, tA, 13, 9, { steps: 6, capK: 0.8 }), wood); f.part(limb(p1, tB, 13, 9, { steps: 6, capK: 0.8 }), wood);
+    f.flat(ell(lerp(p0, p1, 0.6), 3, 4, 0, 6), '#1e160e', { op: 0.8 }); f.line([lerp(p0, p1, 0.05), lerp(p0, p1, 0.95)], 1, '#7a6a52', { op: 0.45 });
+    for (const [q, sz, fl, dy] of [[lerp(p1, tA, 0.9), 1.0, '#a68e4e', 0], [lerp(p1, tB, 0.88), 0.9, '#a08a4a', 14], [lerp(p1, tA, 0.35), 0.85, '#968048', 30]]) { if (dy) cord([q, add(q, [0, dy])], 1, '#6a5a40'); smallPoppet(f, add(q, [0, dy]), sz, S, { blood: true, fill: fl, pin: sz < 0.9 }); }
   }
   if (PD) {
     // the pedlar's rack: an ash pole lashed upright on her back, a crossbar above her head; small mirrors and glass charms
@@ -327,21 +327,34 @@ function concept(c, seed) {
       cord([[346, 398], [356, 410], [350, 420]], 1.6, '#6a5a40'); f.part(ell([352, 410], 3.6, 3, 0, 8), { fill: '#6a5a40', inkW: 1, cast: false }); // the cape's throat tie
     }
     if (SC) {
-      // a jack of glass: a hip-length leather coat sewn with overlapping mirror scales in rows, roof-tile fashion (lower
-      // rows first so each row hangs over the next); rows crowd toward the chest's turning edge
-      f.part([[352, 398], [376, 426], [380, 476], [372, 522], [384, 560], [392, 604, 1], [330, 610], [260, 606], [204, 596, 1], [206, 534], [212, 488], [228, 446], [252, 414], [290, 396], [326, 390]], { fill: '#2a2018', tex: T('mottle'), texOp: 0.4, shade: 0.45, shadow: '#0c0806' });
-      const front = y => y < 426 ? 352 + (y - 398) * 0.85 : y < 476 ? 378 : y < 522 ? 376 : 382 + (y - 522) * 0.2, back = y => y < 446 ? 252 - (y - 414) * 0.75 : y < 534 ? 214 : 206;
-      for (let y = 590; y >= 418; y -= 15) {
-        const x0 = back(y) + 6, x1 = front(y) - 6, n = Math.max(3, Math.round((x1 - x0) / 15)), row = (y / 15) % 2 ? 0.5 : 0;
-        for (let i = 0; i <= n; i++) {
-          let u = Math.min(1, (i + row) / n); u = 1 - (1 - u) * (1 - u) * 0.35 - (1 - u) * 0.65; // crowd toward the front edge
-          const x = lerp([x0], [x1], u)[0], w = 7.5 * (1 - u * 0.45), q = [x, y], lit = f.r();
-          f.part([add(q, [-w, -8]), add(q, [w, -8]), add(q, [w, 4]), [...add(q, [0, 10]), 1], add(q, [-w, 4])], { fill: mix(GL, lit > 0.7 ? '#d8e0e4' : '#3a4448', lit > 0.7 ? 0.35 : 0.25), inkW: 0.9, inkHeavy: 1.2, cast: false, hatch: false, shade: 0.3 });
-          f.line([add(q, [-w * 0.6, -4]), add(q, [-w * 0.1, 4])], 0.8, GLL, { op: lit > 0.7 ? 0.8 : 0.35 });
-          f.flat(ell(add(q, [0, -6]), 1.1, 1.1, 0, 5), '#6e624a');
-        }
-      }
-      f.line([[380, 430], [382, 520], [392, 600]], 2.2, INK); // the coat's front edge
+      // the char-aina ("four mirrors"): iron-framed plates strapped over a quilted coat, as on Persian and Ottoman mirror
+      // armour of the 15th-17th c.; hers are set with cracked looking-glass, to throw a curse back at its caster.
+      // Seen from here: the breast plate on the real breastbone, near the chest's turning edge and narrowed by the turn;
+      // the side plate on her near flank, facing us more squarely; the back and far plates out of sight.
+      f.part(torso, { fill: '#2e2a24', tex: T('weave'), texOp: 0.4, shade: 0.45, shadow: '#0c0a08' }); // quilted coat
+      for (let i = 0; i < 6; i++) f.line([[226 + i * 24, 430 + Math.abs(i - 2.5) * 4], [222 + i * 25, 578]], 1.2, '#14120e', { op: 0.6 }); // quilting
+      const plate4 = (q, inset, crackAt, gone) => {
+        const [a, b2, c2, d2] = q, I = (p0, k) => lerp(p0, lerp(lerp(a, b2, 0.5), lerp(c2, d2, 0.5), 0.5), k);
+        f.part([[...a, 1], [...b2, 1], [...c2, 1], [...d2, 1]], { fill: IRON, tex: T('mottle'), texOp: 0.5, shade: 0.45, inkW: 1.5, inkHeavy: 2.6, sharp: true });
+        const g = [I(a, inset), I(b2, inset), I(c2, inset), I(d2, inset)];
+        f.part(g.map(p0 => [...p0, 1]), { fill: '#46525a', shade: 0.25, inkW: 1.2, cast: false, hatch: false, sharp: true });
+        f.flat([g[0], lerp(g[0], g[1], 0.4), lerp(g[0], g[3], 0.35)], '#b8c4c8', { op: 0.5 }); f.flat([lerp(g[0], g[3], 0.55), lerp(g[0], g[1], 0.75), lerp(g[0], g[1], 0.9), lerp(g[0], g[3], 0.72)], '#8a969c', { op: 0.35 }); // a cold sheen in the top corner
+        f.line([lerp(g[0], g[3], 0.75), lerp(g[0], g[1], 0.85)], 1.6, '#c4ccd0', { op: 0.35 });
+        const ck = lerp(lerp(g[0], g[2], crackAt[0]), lerp(g[1], g[3], crackAt[1]), 0.5);
+        for (const e of [lerp(g[0], g[1], 0.3), lerp(g[1], g[2], 0.6), lerp(g[2], g[3], 0.4), lerp(g[3], g[0], 0.7), g[2]]) { const m = add(lerp(ck, e, 0.5), [(f.r() - 0.5) * 6, (f.r() - 0.5) * 6]); f.line([ck, m, e], 1.2, INK, { op: 0.85 }); f.line([ck, m, e].map(v => add(v, [0.8, 0.8])), 0.6, '#d0d8dc', { op: 0.45 }); }
+        if (gone) f.flat([ck, lerp(g[1], g[2], 0.6), lerp(ck, lerp(g[1], g[2], 0.6), 0.5).map((v, k) => v + (k ? 8 : 6)), lerp(g[2], g[3], 0.4)], '#2a2c2e', { op: 0.9 }); // a piece gone, the iron back showing
+        for (const k of [0.15, 0.5, 0.85]) for (const [p0, p1] of [[a, b2], [d2, c2]]) f.rivet(I(lerp(p0, p1, k), inset * 0.5), 2, '#8a8c8e');
+      };
+      // side plate on the near flank (drawn first: the breast plate's edge overlaps it at the chest's turn)
+      const SP = [[244, 446], [306, 440], [314, 532], [238, 536]], BP = [[322, 420], [374, 432], [382, 510], [320, 506]];
+      plate4(SP, 0.18, [0.45, 0.55], true);
+      plate4(BP, 0.2, [0.6, 0.4], false);
+      // straps: breast plate to side plate under the arm; over the shoulder; round the waist; buckles
+      const strapI = (pts, w = 7) => { f.line(pts, w + 2.4, INK); f.line(pts, w, '#4a3020'); f.line(pts, 1, '#7a5a3a', { op: 0.5, dash: '3 3' }); };
+      strapI([[326, 424], [318, 408], [300, 398], [276, 404]]); // over the near shoulder to the back plate
+      strapI([[322, 470], [312, 472]]); strapI([[320, 500], [314, 502]]);
+      strapI([[238, 530], [214, 532]]); strapI([[382, 506], [388, 520]], 6);
+      for (const q of [[318, 410], [316, 471], [316, 501]]) f.part([add(q, [-4, -5]), add(q, [4, -5]), add(q, [4, 5]), add(q, [-4, 5])], { fill: '#6a6c6e', inkW: 1, cast: false, sharp: true });
     }
   }
   // knotted cord belt hung with charms
@@ -433,7 +446,8 @@ function concept(c, seed) {
   // ---- HEADWEAR
   if (CW) {
     // linen kerchief bound over the hair, knotted at the nape, two tails; spotted with her blood; a few strands escape
-    f.part(hf([[0.32, -0.34], [0.26, -0.56], [0.04, -0.7], [-0.34, -0.7], [-0.64, -0.5], [-0.78, -0.12], [-0.72, 0.24], [-0.54, 0.44], [-0.38, 0.32], [-0.24, 0.14], [-0.1, -0.06], [0.06, -0.24], [0.2, -0.3]]), { fill: '#bcb29a', tex: T('weave'), texOp: 0.3, shade: 0.42, shadow: linenS, inkW: 1.4 });
+    f.part(hf([[0.34, -0.32], [0.3, -0.52], [0.16, -0.68], [-0.08, -0.76], [-0.36, -0.74], [-0.62, -0.62], [-0.84, -0.42], [-0.98, -0.2, 1], [-0.84, -0.12], [-0.74, 0.24], [-0.56, 0.44], [-0.38, 0.32], [-0.24, 0.14], [-0.1, -0.06], [0.06, -0.24], [0.2, -0.3]]), { fill: '#b8ae96', tex: T('weave'), texOp: 0.2, shade: 0.42, shadow: linenS, inkW: 1.4 });
+    f.part(hf([[0.34, -0.32], [0.3, -0.46], [0.06, -0.4], [-0.1, -0.3], [-0.06, -0.22], [0.2, -0.3]]), { fill: '#c6bca4', inkW: 1.1, cast: false, shade: 0.35 }); // the turned hem over the brow
     for (const q of [[[0.22, -0.48], [-0.1, -0.56]], [[0.06, -0.36], [-0.3, -0.42]], [[-0.1, -0.2], [-0.38, -0.12]], [[-0.3, -0.62], [-0.5, -0.36]]]) f.stroke(hf([q[0], lerp(q[0], q[1], 0.5).map((v, k) => v + (k ? 0.03 : 0)), q[1], [-0.56, 0.32]]), 1.5, '#7a7058'); // folds pulled to the knot
     f.part(hf(ell([-0.56, 0.36], 0.1, 0.08, 0.4, 10)), { fill: '#a89e86', inkW: 1.2, cast: false, shade: 0.4 }); // knot
     f.part(hf([[-0.6, 0.4], [-0.78, 0.7], [-0.9, 1.1, 1], [-0.78, 1.04], [-0.64, 0.7], [-0.52, 0.46]]), { fill: '#b4aa92', tex: T('weave'), texOp: 0.3, inkW: 1.1, cast: false, shade: 0.4 });
@@ -469,12 +483,21 @@ function concept(c, seed) {
     cord(hf([[-0.12, -0.32], [-0.06, 0.06], [0.04, 0.4], [0.16, 0.54]]), 1.4, '#3a3026'); // chin tie
   }
   if (KE) {
-    // the huke's head: a stiff black cap with its short tuft; the mantle's edge framing the face and closing under the jaw
-    f.part(hf([[0.18, -0.46], [0.12, -0.64], [-0.12, -0.76], [-0.5, -0.72], [-0.82, -0.44], [-0.94, 0.0], [-0.84, 0.48], [-0.6, 0.76], [-0.28, 0.8], [-0.04, 0.68], [0.06, 0.54], [-0.08, 0.4], [-0.14, 0.12], [-0.1, -0.16], [0.0, -0.34]]), RG('#1a1c1a', { shadow: '#060706', texOp: 0.4 }));
-    f.stroke(hf([[0.12, -0.5], [-0.04, -0.3], [-0.12, 0.0], [-0.06, 0.36], [0.04, 0.6]]), 2.4, '#3a3a36'); // the edge's turned lip, lit
-    f.stroke(hf([[-0.5, -0.5], [-0.66, -0.1], [-0.6, 0.4]]), 2.2, '#060706'); f.stroke(hf([[-0.3, -0.5], [-0.4, 0.0], [-0.34, 0.6]]), 1.8, '#060706');
-    f.part(hf([[0.0, -0.66], [-0.06, -0.92], [0.02, -1.08], [0.14, -1.1], [0.2, -1.0], [0.14, -0.84], [0.12, -0.64]]), { fill: '#202220', tex: T('mottle'), texOp: 0.4, shade: 0.45, inkW: 1.4 }); // the tuft
-    f.line(hf([[0.0, -0.68], [-0.04, -0.92], [0.04, -1.06]]), 1, '#4a4a44', { op: 0.6 });
+    // the huke's head, from the period form (a wide sleeveless mantle thrown over a small flat cap that carries a great
+    // tassel): a flat top with two corners, the front edge standing out stiff past the brow like a beak, the back
+    // dropping straight from its corner; pleats run down from the cap's rim, so the head never reads as one round arc
+    const hk = [[0.3, -0.7, 1], [0.26, -0.5], [0.14, -0.36, 1], [0.02, -0.22], [-0.06, 0.06], [-0.02, 0.36], [0.08, 0.58], [-0.1, 0.74], [-0.46, 0.8], [-0.82, 0.6], [-0.94, 0.2], [-0.96, -0.24], [-0.86, -0.58, 1], [-0.62, -0.78, 1], [-0.2, -0.76], [0.1, -0.76]];
+    f.part(hf(hk), RG('#1a1c1a', { shadow: '#060706', texOp: 0.4 }));
+    f.part(hf([[0.3, -0.7, 1], [0.26, -0.5], [0.14, -0.36, 1], [0.08, -0.44], [0.18, -0.6], [0.2, -0.72]]), { fill: '#2e302c', inkW: 1.1, cast: false, shade: 0.35, sharp: true }); // the stiffened front edge, turned out
+    f.stroke(hf([[0.14, -0.36], [0.02, -0.22], [-0.06, 0.06], [-0.02, 0.36], [0.08, 0.58]]), 2.4, '#3a3a36'); // the edge's lit lip down the cheek
+    for (const [x0, x1] of [[0.0, -0.16], [-0.26, -0.4], [-0.5, -0.66], [-0.72, -0.86]]) f.stroke(hf([[x0, -0.74], [lerp([x0], [x1], 0.5)[0], 0.0], [x1, 0.7]]), 2, '#060706'); // pleats from the rim
+    f.line(hf([[0.28, -0.72], [-0.2, -0.78], [-0.62, -0.8]]), 1.4, '#4a4a44', { op: 0.6 }); // the flat top, lit
+    // the great tassel: a knob on the cap, then a tall tuft of black wool cords splaying at the end
+    const tb = hf([[-0.18, -0.78]])[0], tAng = -Math.PI / 2 + hA * 0.35, Ft = frame(tb, tAng, H);
+    f.part(Ft([[0, -0.08], [0.1, -0.07], [0.14, 0], [0.1, 0.07], [0, 0.08]]), { fill: '#26282a', inkW: 1.2, cast: false, shade: 0.4 });
+    f.part(Ft([[0.12, -0.05], [0.4, -0.06], [0.62, -0.12], [0.74, -0.2, 1], [0.7, -0.08], [0.8, -0.04, 1], [0.72, 0.02], [0.82, 0.1, 1], [0.66, 0.1], [0.44, 0.07], [0.12, 0.05]]), { fill: '#1e201e', tex: T('hatch'), texOp: 0.4, shade: 0.4, inkW: 1.3 });
+    for (const y of [-0.06, -0.02, 0.02, 0.06]) f.line(Ft([[0.16, y * 0.8], [0.5, y], [0.72, y * 1.6]]), 0.9, '#4a4a44', { op: 0.55 });
+    f.line(Ft([[0.14, -0.06], [0.14, 0.06]]), 2, '#3a3a36'); // the binding under the knob
   }
   if (PD) {
     // a knitted round cap with a rolled brim, mirror shards stitched round the roll
@@ -590,7 +613,9 @@ function concept(c, seed) {
   return f;
 }
 
+function hexweaver(path, seed) { return concept({ pactbound: 'cutwife', doomsayer: 'keener', mirrorhex: 'shardcoat' }[path], seed); }
 const CONCEPTS = [['cutwife', 7306], ['bride', 7316], ['sexton', 7307], ['keener', 7317], ['pedlar', 7308], ['shardcoat', 7318]];
 module.exports = {
+  hexweaver,
   heroes: CONCEPTS.map(([c, seed]) => ({ key: `hx_${c}`, name: c, tier: 'human', w: 600, h: 820, flip: false, build: () => concept(c, seed) })),
 };
