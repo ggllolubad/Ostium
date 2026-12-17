@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://s0gomllrl0ma"
-path="res://.godot/imported/rl_hive_queens_stinger.png-0a7fb420f003c67fccea35809e3d3862.ctex"
+uid="uid://bfs1r7x3qeyal"
+path="res://.godot/imported/rl_plumb_bob.png-3aacbd345aa3c30d3ba23075b7a05654.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_hive_queens_stinger.png"
-dest_files=["res://.godot/imported/rl_hive_queens_stinger.png-0a7fb420f003c67fccea35809e3d3862.ctex"]
+source_file="res://assets/art/icons/rl_plumb_bob.png"
+dest_files=["res://.godot/imported/rl_plumb_bob.png-3aacbd345aa3c30d3ba23075b7a05654.ctex"]
 
 [params]
 

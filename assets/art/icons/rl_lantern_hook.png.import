@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyrptetx3kiox"
-path="res://.godot/imported/rl_stilled_astrolabe_hand.png-8bf74d93935cfa810a7b29a5fe63da59.ctex"
+uid="uid://biqjok8kb2gdb"
+path="res://.godot/imported/rl_lantern_hook.png-6049ae102ef092c51c40cffc72e6b5af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_stilled_astrolabe_hand.png"
-dest_files=["res://.godot/imported/rl_stilled_astrolabe_hand.png-8bf74d93935cfa810a7b29a5fe63da59.ctex"]
+source_file="res://assets/art/icons/rl_lantern_hook.png"
+dest_files=["res://.godot/imported/rl_lantern_hook.png-6049ae102ef092c51c40cffc72e6b5af.ctex"]
 
 [params]
 

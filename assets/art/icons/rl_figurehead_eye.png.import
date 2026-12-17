@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfs1r7x3qeyal"
-path="res://.godot/imported/rl_masons_plumb_bob.png-69c2d0feef791ff63e2b2f79728b640f.ctex"
+uid="uid://xb0x14njnfka"
+path="res://.godot/imported/rl_figurehead_eye.png-fde3da20264162f4db4cfa5342c276db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_masons_plumb_bob.png"
-dest_files=["res://.godot/imported/rl_masons_plumb_bob.png-69c2d0feef791ff63e2b2f79728b640f.ctex"]
+source_file="res://assets/art/icons/rl_figurehead_eye.png"
+dest_files=["res://.godot/imported/rl_figurehead_eye.png-fde3da20264162f4db4cfa5342c276db.ctex"]
 
 [params]
 

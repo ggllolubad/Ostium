@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crfkpa2dddxfr"
-path="res://.godot/imported/rl_glass_blowers_pipe.png-c1aa0a709a2b4d10b8e1d2f7e3c46de2.ctex"
+uid="uid://6j01fclhq50f"
+path="res://.godot/imported/rl_drowned_signet.png-96542ea977accbb57663ecf030659eb1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_glass_blowers_pipe.png"
-dest_files=["res://.godot/imported/rl_glass_blowers_pipe.png-c1aa0a709a2b4d10b8e1d2f7e3c46de2.ctex"]
+source_file="res://assets/art/icons/rl_drowned_signet.png"
+dest_files=["res://.godot/imported/rl_drowned_signet.png-96542ea977accbb57663ecf030659eb1.ctex"]
 
 [params]
 

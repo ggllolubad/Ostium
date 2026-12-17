@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://club3lkv1djyb"
-path="res://.godot/imported/rl_foundry_canary_cage.png-d4ae4d4b29b209a22a7504c654bdf3b3.ctex"
+uid="uid://cyrptetx3kiox"
+path="res://.godot/imported/rl_astrolabe_hand.png-0d0214a14fea54ed9a66fa81b8af994f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_foundry_canary_cage.png"
-dest_files=["res://.godot/imported/rl_foundry_canary_cage.png-d4ae4d4b29b209a22a7504c654bdf3b3.ctex"]
+source_file="res://assets/art/icons/rl_astrolabe_hand.png"
+dest_files=["res://.godot/imported/rl_astrolabe_hand.png-0d0214a14fea54ed9a66fa81b8af994f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gdrwdsgkj5gk"
-path="res://.godot/imported/rl_notched_hour_candle.png-486d97914ba76e43280dff235866ee02.ctex"
+uid="uid://s0gomllrl0ma"
+path="res://.godot/imported/rl_queens_stinger.png-af4e6b18b28bbd092e781a5ef472fa01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_notched_hour_candle.png"
-dest_files=["res://.godot/imported/rl_notched_hour_candle.png-486d97914ba76e43280dff235866ee02.ctex"]
+source_file="res://assets/art/icons/rl_queens_stinger.png"
+dest_files=["res://.godot/imported/rl_queens_stinger.png-af4e6b18b28bbd092e781a5ef472fa01.ctex"]
 
 [params]
 

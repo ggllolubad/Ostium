@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvuvpyyupcnb7"
-path="res://.godot/imported/rl_antler_of_the_torn_sky.png-ebb4e82ccf3d87381bc7d80fe40b05d0.ctex"
+uid="uid://gdrwdsgkj5gk"
+path="res://.godot/imported/rl_hour_candle.png-f781680476b35e1667ce8cdf76be95a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_antler_of_the_torn_sky.png"
-dest_files=["res://.godot/imported/rl_antler_of_the_torn_sky.png-ebb4e82ccf3d87381bc7d80fe40b05d0.ctex"]
+source_file="res://assets/art/icons/rl_hour_candle.png"
+dest_files=["res://.godot/imported/rl_hour_candle.png-f781680476b35e1667ce8cdf76be95a7.ctex"]
 
 [params]
 

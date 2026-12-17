@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biqjok8kb2gdb"
-path="res://.godot/imported/rl_wayfarers_lantern_hook.png-c11a6fafda069ed3a9f2dda3877cf145.ctex"
+uid="uid://ekolve6k61ct"
+path="res://.godot/imported/rl_candle_stub.png-cf91a0a232b0267b21eb8bd2696b6287.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_wayfarers_lantern_hook.png"
-dest_files=["res://.godot/imported/rl_wayfarers_lantern_hook.png-c11a6fafda069ed3a9f2dda3877cf145.ctex"]
+source_file="res://assets/art/icons/rl_candle_stub.png"
+dest_files=["res://.godot/imported/rl_candle_stub.png-cf91a0a232b0267b21eb8bd2696b6287.ctex"]
 
 [params]
 

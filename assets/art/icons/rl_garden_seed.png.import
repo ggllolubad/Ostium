@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cei3afg8uqj5c"
-path="res://.godot/imported/rl_leviathans_molar.png-e7b3e1101f9b38ed9990f54fac94f370.ctex"
+uid="uid://cohgvu0yj8imi"
+path="res://.godot/imported/rl_garden_seed.png-1037860469262938e221cdb0fc2c8ddb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_leviathans_molar.png"
-dest_files=["res://.godot/imported/rl_leviathans_molar.png-e7b3e1101f9b38ed9990f54fac94f370.ctex"]
+source_file="res://assets/art/icons/rl_garden_seed.png"
+dest_files=["res://.godot/imported/rl_garden_seed.png-1037860469262938e221cdb0fc2c8ddb.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6j01fclhq50f"
-path="res://.godot/imported/rl_drowned_kings_signet.png-6fc58772b4bf8271c62da63e7d99d6e6.ctex"
+uid="uid://club3lkv1djyb"
+path="res://.godot/imported/rl_canary_cage.png-62a048b2057fc186a512e9d4f1b2060b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_drowned_kings_signet.png"
-dest_files=["res://.godot/imported/rl_drowned_kings_signet.png-6fc58772b4bf8271c62da63e7d99d6e6.ctex"]
+source_file="res://assets/art/icons/rl_canary_cage.png"
+dest_files=["res://.godot/imported/rl_canary_cage.png-62a048b2057fc186a512e9d4f1b2060b.ctex"]
 
 [params]
 

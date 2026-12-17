@@ -31,3 +31,20 @@
 
 - rl_defs_b8.js tube3d has no o.flake hook (b4 has it): copy tube3d from b4. The sstep helper in the batch files is not clamped: clamp t to 0..1 before calling.
 - rl_build.js now fails the run (and writes no svg) when a def errors at draw time.
+
+## Game ids
+Fourteen relics have a shorter id in data/run.json than in the rl_defs files. The icon must be saved under the game id (assets/art/icons/<game id>.png):
+- rl_drowned_kings_signet -> rl_drowned_signet
+- rl_leviathans_molar -> rl_leviathan_molar
+- rl_foundry_canary_cage -> rl_canary_cage
+- rl_stilled_astrolabe_hand -> rl_astrolabe_hand
+- rl_figureheads_eye -> rl_figurehead_eye
+- rl_hive_queens_stinger -> rl_queens_stinger
+- rl_antler_of_the_torn_sky -> rl_torn_sky_antler
+- rl_seed_of_the_garden -> rl_garden_seed
+- rl_masons_plumb_bob -> rl_plumb_bob
+- rl_glass_blowers_pipe -> rl_glassblowers_pipe
+- rl_notched_hour_candle -> rl_hour_candle
+- rl_pilgrims_ash_cross -> rl_ash_cross
+- rl_wayfarers_lantern_hook -> rl_lantern_hook
+- rl_shrine_candle_stub -> rl_candle_stub

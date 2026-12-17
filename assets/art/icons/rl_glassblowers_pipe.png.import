@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chpax7bjb9pkn"
-path="res://.godot/imported/rl_pilgrims_ash_cross.png-26c48423421c9abd4cd6977abce112f5.ctex"
+uid="uid://crfkpa2dddxfr"
+path="res://.godot/imported/rl_glassblowers_pipe.png-00cb4923efaa68f85db1f9787d9a0d2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/icons/rl_pilgrims_ash_cross.png"
-dest_files=["res://.godot/imported/rl_pilgrims_ash_cross.png-26c48423421c9abd4cd6977abce112f5.ctex"]
+source_file="res://assets/art/icons/rl_glassblowers_pipe.png"
+dest_files=["res://.godot/imported/rl_glassblowers_pipe.png-00cb4923efaa68f85db1f9787d9a0d2a.ctex"]
 
 [params]
 

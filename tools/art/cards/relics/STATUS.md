@@ -35,6 +35,6 @@ committed to living-ink only after he passes that sheet.
 
 ## 2026-12-17 end of day
 - ALL 79 new relics cleared at A- by the independent reviewer. Delivery sheets /tmp/rl/deliver/relics_batch1_hoard.png, relics_batch2_hoard.png, relics_batch3..10.png sent to Cole. Look changes laid as suggestions in the doc.
-- Nothing committed: waiting for Cole to pass the sheets. On pass: copy /tmp/rl/outN/128/<id>.png (and 512 masters if wanted) to assets/art/icons/, commit to living-ink with a Patch-Note.
+- PASSED by Cole 2026-12-17; 79 icons (128 px) on living-ink. 14 were first saved under the rl_defs ids and renamed to the game ids in the follow-up commit (map in TOOLS.md). Every relic in data/run.json now has an icon.
 - Then: redo the existing 24 relic icons to this bar.
 - Masters (512 + 128/) and delivery sheets copied to /home/claude/rl_masters/ (outside /tmp). The defs regenerate every master via /home/claude/rl.sh.
