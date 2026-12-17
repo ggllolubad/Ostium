@@ -6,6 +6,21 @@
 > independent reviewer, both kept warm with SendMessage; review every card at full size before it ships; push in
 > logical groups; prune after every shipment. Report only big milestones.
 
+
+## 0. Latest (2026-12-17, session 3) -- read this first
+- PRIORITY (Cole 14:26): the Pursuivant and Billman cards (no art at all) come before everything else.
+- Learning loop (Cole 14:28): AGENT_TASK "plan -> approve -> draw -> self-review". The helper sends plans plus
+  blockouts; the director approves or redirects before drawing. Every rejection goes into FAULTS.md + gallery/ (crop +
+  one line), every fix that works goes into party/cards/rd/fx_common.js (shared), and every attempt into
+  sheets/firstpass.tsv.
+- Pursuivant: batch 1 shipped (pv_quarrel, heavy_quarrel, snap_shot, goats_foot_lever, pavise, silvered_quarrel,
+  aspergill, windlass). Batch 2 is in planning (pv_cranequin, name_the_witch, tinder, steady_hands, bodkin, broadhead,
+  yield_ground, point_blank). cheat/pv.md, parts_pv.js (aim, bow states 'loosed'/'empty', pavise drop, foeArm,
+  bolt helpers). Specs: newcall/*.md; each card's brief is its `note` in data/cards.json.
+- Billman: not started. Batch code bm; write cheat/bm.md from a probe first (as pv did).
+- Alchemist: shipped al_transmute, al_alkahest, al_solve_et_coagula (director, reviewer-passed), al_beak_mask, al_chaser,
+  fl_fire, fl_blast. Parked with notes in DIRECTOR.md: fl_brine, fl_acid, al_waxed_apron, al_calcination.
+
 ## 1. Set up (about 15 minutes, mostly the cut-out build)
 1. Follow the branch README: clone the game repo (`living-ink`) to /home/claude/ostium and this branch to
    /home/claude/cardart_ws; link /home/claude/cardart_cm; copy dot_cardart to /home/claude/.cardart.
