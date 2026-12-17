@@ -141,9 +141,11 @@ function alchemist(path, seed) {
   // ---- legs
   if (GM) swordBack();
   split(f, () => f.part(chain([HFp, KF, lerp(KF, AF, 0.3)], [64, 50, 44], { bq: [[0, 0.3, 0.12]] }), { fill: breech, tex: T('weave'), texOp: 0.4 }), [['thigh_f', side(KF, mul(knee(HFp, KF, AF), -1), 25)], ['shin_f', side(KF, knee(HFp, KF, AF), 25)]]);
+  const castWas = f.o.cast; if (HB) f.o.cast = false;
   split(f, () => B.boot(f, AF, 1, 52, HB ? WAD : '#3a2a1c', HB ? { knee: lp(KF, AF, -0.02), kneeW: 54, tex: T('mottle') } : { knee: lp(KF, AF, 0.22), kneeW: 46, strap: true, tex: T('mottle') }), [['shin_f', side(AF, mul(ankle(KF, AF), -1), 18)], ['foot_f', side(AF, ankle(KF, AF), 18)]]);
   split(f, () => f.part(chain([HNp, KN, lerp(KN, AN, 0.3)], [68, 52, 46], { bp: [[0, 0.3, 0.12]] }), { fill: breech, tex: T('weave'), texOp: 0.4 }), [['thigh_n', side(KN, mul(knee(HNp, KN, AN), -1), 26)], ['shin_n', side(KN, knee(HNp, KN, AN), 26)]]);
   split(f, () => B.boot(f, AN, 1, 54, HB ? WAD : '#33251a', HB ? { knee: lp(KN, AN, -0.02), kneeW: 56, tex: T('mottle') } : { knee: lp(KN, AN, 0.22), kneeW: 48, strap: true, tex: T('mottle') }), [['shin_n', side(AN, mul(ankle(KN, AN), -1), 19)], ['foot_n', side(AN, ankle(KN, AN), 19)]]);
+  f.o.cast = castWas;
 
   // ---- plaguewright: the black waxed coat's long skirts, behind the apron and over the legs
   if (PL) {
@@ -185,7 +187,7 @@ function alchemist(path, seed) {
     : FO ? [[300, 470], [390, 464], [398, 520], [406, 580], [410, 612, 1], [380, 620], [350, 612, 1], [318, 622], [286, 614, 1], [254, 622], [230, 612, 1], [226, 560], [228, 500]]
     : GM ? [[232, 470], [392, 462], [400, 530], [410, 610], [418, 690, 1], [380, 698], [340, 690, 1], [300, 700], [256, 692, 1], [214, 700], [192, 690, 1], [202, 600], [216, 520]]
     : DR ? [[232, 476], [392, 466], [400, 530], [406, 590], [408, 612, 1], [370, 618], [330, 612, 1], [290, 620], [250, 612, 1], [222, 616], [218, 560], [222, 500]]
-    : LE ? [[232, 476], [392, 466], [398, 520], [402, 576, 1], [360, 584], [320, 578, 1], [280, 586], [240, 578, 1], [224, 540], [226, 500]]
+    : LE ? [[232, 476], [392, 466], [402, 520], [410, 578, 1], [366, 586], [322, 580, 1], [280, 588], [236, 580, 1], [214, 584], [214, 540], [222, 500]]
     : MI ? [[232, 476], [392, 466], [400, 530], [404, 592, 1], [366, 600], [326, 594, 1], [286, 602], [246, 594, 1], [222, 598], [218, 550], [222, 500]]
     : DG || D2 ? [[312, 482], [392, 476], [398, 520], [402, 586, 1], [376, 594], [346, 588, 1], [318, 596], [304, 560], [304, 520]]
     : IN ? [[300, 330], [356, 324], [370, 370], [382, 430], [390, 480], [398, 540], [402, 610], [406, 690, 1], [372, 696], [340, 690, 1], [306, 698], [276, 690, 1], [262, 640], [262, 560], [264, 480], [276, 420], [290, 372]]
@@ -866,7 +868,10 @@ function alchemist(path, seed) {
           f.stroke([lp(H0, K0, 0.9, -22), lp(K0, A0, 0.02, 0), lp(H0, K0, 0.95, 22)], 2, '#0a0804'); // the crease behind the knee
           f.bone('shin_' + nm);
           f.line([lp(K0, A0, 0.15, -18), lp(K0, A0, 0.75, -15)], 1.4, '#8a8468', { op: 0.55 });
-          f.flat([lp(K0, A0, 0.45, -26), lp(K0, A0, 0.45, 26), lp(K0, A0, 0.95, 26), lp(K0, A0, 0.95, -26)], '#2a2414', { op: 0.35 }); // fen mud
+          f.flat([lp(K0, A0, 0.45, -17), lp(K0, A0, 0.45, 15), lp(K0, A0, 0.92, 13), lp(K0, A0, 0.92, -15)], '#2a2414', { op: 0.35 }); // fen mud, inside the leg's outline
+          // over the knee: hide the seam where the thigh piece meets the boot so the wader reads as one leg, a soft crease
+          f.part(chain([lerp(K0, A0, -0.05), lerp(K0, A0, 0.1)], [56, 50]), { fill: WAD, tex: T('mottle'), texOp: 0.55, noShade: true, cast: false, inkW: 0 });
+          f.line([lp(K0, A0, 0.02, -20), lp(K0, A0, 0.04, 0), lp(K0, A0, 0.02, 18)], 1.2, '#1a140c', { op: 0.5 });
         } else if (LE) {
           // the leech-gatherer's trade: he wades bare-legged and lets them fasten; the waders are rolled down to the
           // calf, the shins bare, a few fat leeches still feeding with a thread of blood below each
@@ -920,7 +925,7 @@ function alchemist(path, seed) {
     }
     if (LE || D2) { // a leather jerkin: LE over a dark wool shirt; D2 sleeveless over the quilted jack
       f.bone('torso');
-      f.part([[262, 298], [300, 292], [340, 300], [362, 330], [374, 380], [384, 440], [390, 500], [384, 520], [300, 530], [236, 524], [222, 490], [218, 430], [224, 360], [240, 316]], { fill: LE ? '#5a4028' : '#6a4a2c', tex: T('mottle'), texOp: 0.6, shadow: '#2a1a0c', k: 0.85 });
+      f.part([[262, 298], [300, 292], [340, 300], [362, 330], [376, 380], [378, 430], [384, 470], [394, 506], [388, 524], [300, 532], [232, 526], [216, 496], [222, 444], [222, 400], [226, 356], [240, 316]], { fill: LE ? '#5a4028' : '#6a4a2c', tex: T('mottle'), texOp: 0.6, shadow: '#2a1a0c', k: 0.85 });
       for (let i = 0; i < 6; i++) { const y = 340 + i * 28; f.line([[352 + i * 4, y], [372 + i * 2.4, y + 14]], 1.4, '#c8b48a', { op: 0.8 }); }
       f.line([[350, 330], [372, 420], [382, 510]], 1.3, INK, { op: 0.6 });
       f.stitches([[230, 340], [224, 420], [228, 510]], '#a8906a', 0.8);
@@ -994,8 +999,8 @@ function alchemist(path, seed) {
       // a broad velvet guard round the hem, edged with brass braid
       f.part([[198, 658], [262, 654], [300, 664], [340, 656], [412, 660], [418, 690, 1], [380, 698], [340, 690, 1], [300, 700], [256, 692, 1], [214, 700], [192, 690, 1]], { fill: '#141012', tex: T('mottle'), texOp: 0.4, shadow: '#050405', light: '#3a3236', inkW: 1.2 });
       for (const y of [662, 672]) f.line([[200, y], [262, y - 4], [300, y + 6], [340, y - 2], [412, y + 2]], 1.1, BRASS, { op: 0.75, dash: y === 662 ? '' : '3 2' });
-      fur([[392, 470], [402, 560], [410, 640], [416, 692]], 20);
-      f.flat([[400, 560], [414, 558], [420, 690], [406, 692]], '#0a0604', { op: 0.45 }); // the lower facing turns in, into shadow
+      fur([[392, 470], [402, 560], [410, 630], [413, 680]], 20);
+      f.flat([[400, 560], [412, 558], [415, 676], [405, 678]], '#0a0604', { op: 0.45 }); // the lower facing turns in, into shadow
     }
     if (DR) { // the tabard's skirt over the mail, split at the side
       f.part([[300, 486], [390, 478], [398, 540], [402, 590, 1], [350, 596], [302, 592, 1]], { fill: '#2e2a30', tex: T('weave'), texOp: 0.55, shadow: '#0e0c10', k: 0.85 });
@@ -1097,8 +1102,8 @@ function alchemist(path, seed) {
       f.bone('pelvis');
       // hung on a short chain from the belt, clear of the cane: a pierced brass ball-cage of smouldering herbs, a few
       // ember glints through the piercing, a thread of smoke
-      const pq = [344, 540];
-      f.line([[344, 494], add(pq, [0, -18])], 4, INK); chainLinks(f, [344, 494], add(pq, [0, -18]), 3.2, '#8a7a4a');
+      const pq = [326, 540];
+      f.line([[326, 494], add(pq, [0, -18])], 4, INK); chainLinks(f, [326, 494], add(pq, [0, -18]), 3.2, '#8a7a4a');
       f.part(limb(add(pq, [-4, -20]), add(pq, [4, -20]), 5, 5, { capK: 1 }), { fill: BRASS, inkW: 1, cast: false, shade: 0.4 }); // top ring-boss
       f.part([add(pq, [-13, -10]), add(pq, [-6, -17]), add(pq, [6, -17]), add(pq, [13, -10]), add(pq, [15, 2]), add(pq, [10, 13]), add(pq, [0, 17]), add(pq, [-10, 13]), add(pq, [-15, 2])], { fill: BRASS, shade: 0.45, inkW: 1.3, cast: false, tex: T('mottle'), texOp: 0.4 });
       for (const [x, y] of [[-6, -8], [4, -9], [-9, 3], [1, 1], [9, 3], [-4, 10], [5, 10]]) { const c = add(pq, [x, y]); f.line([add(c, [-2, 0]), add(c, [2, 0])], 1.3, '#2a1208'); f.line([add(c, [0, -2]), add(c, [0, 2])], 1.3, '#2a1208'); } // cross piercings
@@ -1168,8 +1173,6 @@ function alchemist(path, seed) {
     }
     if (LE) { // the cape's hood up over the skull and ear, the same waxed green, its edge framing the face
       const ho = '#3a4232';
-      if (HB) // a short peak where the hood's two halves are sewn at the back of the crown (drawn first: only its tip shows)
-        f.part(hf([[-0.1, -0.6], [-0.5, -0.76], [-0.8, -0.72], [-0.66, -0.5], [-0.4, -0.4]]), { fill: ho, tex: T('mottle'), texOp: 0.55, shadow: '#10140c', light: '#6a7a5a', k: 0.8 });
       f.part(hf([[0.32, -0.36], [0.16, -0.58], [-0.12, -0.68], [-0.46, -0.58], [-0.68, -0.28], [-0.72, 0.08], [-0.62, 0.46], [-0.4, 0.72], [-0.06, 0.8], [0.18, 0.72], [0.1, 0.56], [0.0, 0.3], [-0.02, 0.0], [0.1, -0.22], [0.24, -0.32]]), { fill: ho, tex: T('mottle'), texOp: 0.55, shadow: '#10140c', light: '#6a7a5a', k: 0.9 });
       f.line(hf([[0.3, -0.36], [0.1, -0.2], [0.0, 0.0], [0.02, 0.3], [0.12, 0.56], [0.16, 0.7]]), 2.2, '#1a2014');
       f.line(hf([[-0.1, -0.62], [-0.44, -0.5], [-0.62, -0.2]]), 1.6, '#9aa88a', { op: 0.55 });
@@ -1177,7 +1180,7 @@ function alchemist(path, seed) {
       f.line(hf([[0.2, -0.5], [-0.1, -0.66], [-0.44, -0.56], [-0.64, -0.26]]), 1, '#8a9a7a', { dash: '2.5 2', op: 0.6 }); // the hood's crown seam
       f.line(hf([[-0.62, 0.1], [-0.56, 0.46], [-0.38, 0.68]]), 1.4, '#8a9a7a', { op: 0.45 }); // wax sheen down the back
       if (HB) { // the hood's peak, and the fold where it meets the cape
-        f.line(hf([[-0.3, -0.64], [-0.56, -0.68], [-0.72, -0.64]]), 1, '#8a9a7a', { dash: '2.5 2', op: 0.6 });
+        f.stroke(hf([[-0.2, -0.62], [-0.46, -0.6], [-0.62, -0.46]]), 2.2, '#0a0c08'); // the sewn ridge down the crown, inside the outline
         f.stroke(hf([[-0.5, 0.62], [-0.2, 0.8], [0.1, 0.78], [0.2, 0.7]]), 2.4, '#0a0c08');
       }
     }
