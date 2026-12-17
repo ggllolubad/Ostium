@@ -80,7 +80,7 @@ static func make_hero(key: String, reason: String, level := 1) -> Dictionary:
 		h.level = level
 	return h
 
-## Debug switch: while it is on, the book holds a hero of every calling (marked "debug"), so all seven can be
+## Debug switch: while it is on, the book holds a hero of every calling (marked "debug"), so all nine can be
 ## chosen at the cross. Turning it off takes those debug heroes back out of the book and the company.
 static func sync_debug_roster() -> void:
 	var changed := false

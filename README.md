@@ -19,7 +19,7 @@
 
 **A free dark fantasy roguelike deckbuilder for one to four players.** Lead a company of two to four heroes through fifteen worlds, see every enemy move before you act, and plan your cards around it. Wounds, stress and the dead come home with you.
 
-**[Play the demo in your browser](https://lemoncarton.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, seven callings and co-op.
+**[Play the demo in your browser](https://lemoncarton.itch.io/ostium)**: the crypt tutorial and a Hunt for the Drowned King. The full game is a free download for Windows and Mac, with all fifteen worlds, nine callings and co-op.
 
 **Played it?** [Rate Ostium on itch.io](https://lemoncarton.itch.io/ostium) and leave a comment, or tell us on the [Discord](https://discord.gg/xHvkPQNhpN) what worked and what didn't. Every rating helps other players find the game, and every note goes into the next build.
 
@@ -33,9 +33,9 @@ Ostium is a turn-based roguelike of planned fights and lasting wounds. Take two 
 
 The foes write their part at the end of the **Ordo**, the round's order of battle. The Anchor Brute means to swing at your front rank. The Weeping Nun means to heal whichever foe you hurt worst. Your cards play first, in the order you lay them: cut down the Nun before her tears land, swap your wounded Duelist back a rank and put the Bulwark where the anchor will fall, have the Oracle Delay the Bell-Ringer's toll to next round. Then play the Ordo and watch it resolve, blow by blow.
 
-## Seven callings, six courses
+## Nine callings, six courses
 
-Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one target and they meet in a **Conjunction**. Fire and Toxin Combust; Frost and Water Freeze a foe out of its next action. There are fifteen pairings, and seven callings to work them:
+Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one target and they meet in a **Conjunction**. Fire and Toxin Combust; Frost and Water Freeze a foe out of its next action. There are fifteen pairings, and nine callings to work them:
 
 - **The Bulwark** carries a church door for a shield and stands wherever the blow is going.
 - **The Duelist** builds Momentum by acting twice in a row, then spends it on a Finisher.
@@ -44,12 +44,14 @@ Lay two different courses (Fire, Frost, Lightning, Water, Toxin or Void) on one 
 - **The Hexweaver** lays Hex that blunts every blow and hands the company's ailments to the foes.
 - **The Oracle** reads the foes' intents and Delays the one that would have broken you.
 - **The Vessel** lets the company's courses settle on its skin, then gives them back where they hurt most.
+- **The Pursuivant** spans a heavy crossbow, looses bolts that Pierce into the foe behind, and makes foes Confess their resistances away.
+- **The Billman** reaches past the front rank with his bill, hooks foes out of place and breaks their Block.
 
-Nearly 700 cards belong to the callings, and each calling splits into three paths.
+Over 900 cards belong to the callings, and each calling splits into three paths. Three callings are open from the start; the rest are earned by deeds in your descents.
 
 ## Paths and card unlocks
 
-At level 4 a hero's path claims the deck: its cards are upgraded every descent and each gains a rider, a line of its own. Play a deck that matches its path to earn one of 21 masteries at level 10, or cross paths for one of 42 hybrid passives. 389 reward cards start locked and are earned by deeds in your descents; the Ledger shows what each one asks.
+At level 4 a hero's path claims the deck: its cards are upgraded every descent and each gains a rider, a line of its own. Play a deck that matches its path to earn one of 27 masteries at level 10, or cross paths for one of 54 hybrid passives. 506 reward cards start locked and are earned by deeds in your descents; the Ledger shows what each one asks.
 
 <p align="center"><img src="docs/media/screenshot_4_spoils.jpg" alt="Spoils after a fight: choosing new cards for a hero" width="100%"></p>
 
