@@ -25,7 +25,7 @@ const { E, B, G, INK, base, ring, rubric, chain, ragLimb } = K;
 const { add, sub, mul, lerp, rot, mix, limb, lp, plate, ell, frame, Fig } = E;
 const { split, side } = require('../dirAC');
 const BRASS = '#857446', BRASS_D = '#4a3e22', BRASS_L = '#b8a874', VERD = '#5a7a64', COPPER = '#74462a', COPPER_L = '#c08a5a';
-const IRON = '#46484a', IRON_D = '#26282a';
+const IRON = '#46484a', IRON_D = '#26282a', BLOOD_T = '#6e1410';
 function chainLinks(f, a, b, w = 4, col = IRON) {
   const L = E.len(sub(b, a)), n = Math.max(2, Math.round(L / (w * 1.5))), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   for (let i = 0; i < n; i++) {
@@ -691,14 +691,21 @@ function alchemist(path, seed) {
     if (D2 || LE) { // D2: buckled leather gaiters over the hose; LE: thigh-high waxed waders strapped to the belt
       for (const [H0, K0, A0, nm] of [[HFp, KF, AF, 'f'], [HNp, KN, AN, 'n']]) {
         if (LE) {
-          f.bone('thigh_' + nm);
-          f.part(chain([lerp(H0, K0, 0.3), K0], [58, 52]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
-          f.part([lp(H0, K0, 0.26, -30), lp(H0, K0, 0.36, -30), lp(H0, K0, 0.36, 30), lp(H0, K0, 0.26, 30)], { fill: '#2a2216', inkW: 1.1, cast: false, sharp: true }); // turned top
-          f.line([lp(H0, K0, 0.3, nm === 'f' ? 26 : -26), add(H0, [nm === 'f' ? 22 : -18, -26])], 2.6, '#2a1c12'); // strap up to the belt
+          // the leech-gatherer's trade: he wades bare-legged and lets them fasten; the waders are rolled down to the
+          // calf, the shins bare, a few fat leeches still feeding with a thread of blood below each
           f.bone('shin_' + nm);
-          f.part(chain([K0, lerp(K0, A0, 0.85)], [52, 44]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' });
-          f.line([lp(K0, A0, 0.05, -18), lp(K0, A0, 0.7, -16)], 1.4, '#8a8468', { op: 0.6 }); // wax sheen
-          f.flat([lp(K0, A0, 0.4, -26), lp(K0, A0, 0.4, 26), lp(K0, A0, 0.9, 24), lp(K0, A0, 0.9, -24)], '#2a2414', { op: 0.4 }); // fen mud
+          f.part(chain([lerp(K0, A0, 0.06), lerp(K0, A0, 0.7)], [46, 36], { bq: [[0, 0.3, 0.12]] }), SKN());
+          f.line([lp(K0, A0, 0.2, 10), lp(K0, A0, 0.52, 8)], 1, mix(skin, '#fff', 0.3), { op: 0.5 }); // shin edge
+          f.part(chain([lerp(K0, A0, 0.66), lerp(K0, A0, 0.79)], [58, 56]), { fill: '#3a3020', tex: T('mottle'), texOp: 0.55, shadow: '#120e08', light: '#6a6048' }); // the rolled wader top
+          for (const t of [0.69, 0.75]) f.line([lp(K0, A0, t, -28), lp(K0, A0, t, 28)], 1.2, INK, { op: 0.6 });
+          const spots = nm === 'n' ? [[0.2, -8, 0.9], [0.36, 10, -0.5], [0.52, -4, 0.3]] : [[0.24, 6, -0.7], [0.46, -10, 0.6]];
+          for (const [t, o, a] of spots) {
+            const c = lp(K0, A0, t, o), F = frame(c, a + Math.PI / 2, 1);
+            f.flat(F([[0, 6], [1, 14], [0, 24]]), BLOOD_T, { op: 0.8 }); // the trickle below it
+            f.part(F([[-3, -11], [3, -12], [6, -4], [6, 6], [3, 12], [-3, 13], [-6, 6], [-6, -4]]), { fill: '#241a14', inkW: 1.2, cast: false, shade: 0.3, hatch: false });
+            f.line(F([[0, -9], [0, 10]]), 1.4, '#6a6a3a', { op: 0.7 }); // its olive stripe
+            f.line(F([[-3, -7], [-4, 4]]), 1, '#8a8a7a', { op: 0.6 }); // wet sheen
+          }
         } else {
           f.bone('shin_' + nm);
           f.part(chain([lerp(K0, A0, 0.1), lerp(K0, A0, 0.62)], [48, 42]), { fill: '#5a3e24', tex: T('mottle'), texOp: 0.55, shadow: '#1e120a' });
@@ -830,17 +837,22 @@ function alchemist(path, seed) {
       f.part([add(dc, [16, 6]), add(dc, [26, 6]), add(dc, [26, 16]), add(dc, [16, 16])], { fill: BRASS, inkW: 1, cast: false, sharp: true });
       for (const x of [8, 20, 32]) f.line([add(dc, [x, -4]), add(dc, [x + 1, -16])], 2, '#8a8a86'); // instrument ends
     }
-    if (LE) { // stoppered leech jars and a sponge at the belt
+    if (LE) { // the leech jar: a big glass jar of fen water slung on a cord at the front of his belt, fat leeches
+      // pressed to the glass, its mouth tied over with cloth
       f.bone('pelvis');
-      for (const [x, h] of [[318, 34], [346, 28]]) {
-        const j = [x, 504];
-        f.line([[x, 486], j], 1.2, '#2b2119');
-        f.part([add(j, [-10, 0]), add(j, [10, 0]), add(j, [11, h]), add(j, [-11, h])], { fill: '#6a7a6a', shade: 0.25, inkW: 1.3, hatch: false, opacity: 0.92 });
-        f.flat([add(j, [-9, h * 0.4]), add(j, [9, h * 0.4]), add(j, [10, h - 1]), add(j, [-10, h - 1])], '#3a4a3a', { op: 0.8 });
-        for (let k = 0; k < 3; k++) f.line([add(j, [-6 + k * 5, h * 0.5 + k * 3]), add(j, [-2 + k * 5, h * 0.62 + k * 3]), add(j, [-5 + k * 5, h * 0.76])], 2.2, '#140e0c');
-        f.part([add(j, [-8, -6]), add(j, [8, -6]), add(j, [8, 2]), add(j, [-8, 2])], { fill: '#8a6a4a', inkW: 1, cast: false, sharp: true });
-        f.line([add(j, [-6, 6]), add(j, [-7, h - 4])], 1.2, '#fff', { op: 0.5 });
+      const j = [356, 516], W = 26, Hh = 70;
+      f.line([[334, 488], add(j, [-18, -6])], 2.2, '#3a2a1a'); f.line([[378, 486], add(j, [18, -6])], 2.2, '#3a2a1a');
+      f.part([add(j, [-W + 4, 0]), add(j, [W - 4, 0]), add(j, [W, 10]), add(j, [W + 2, Hh - 8]), add(j, [W - 4, Hh]), add(j, [-W + 4, Hh]), add(j, [-W - 2, Hh - 8]), add(j, [-W, 10])], { fill: '#7a8a78', shade: 0.22, inkW: 1.5, hatch: false, opacity: 0.94 });
+      f.flat([add(j, [-W + 1, 22]), add(j, [W - 1, 20]), add(j, [W, Hh - 8]), add(j, [W - 5, Hh - 1]), add(j, [-W + 5, Hh - 1]), add(j, [-W, Hh - 8])], '#3e4a36', { op: 0.85 }); // fen water
+      f.line([add(j, [-W + 2, 22]), add(j, [0, 19]), add(j, [W - 2, 21])], 1.2, '#b8c4b0', { op: 0.7 }); // the water line
+      for (const [x, y, a, l] of [[-12, 34, 0.3, 22], [6, 30, -0.4, 26], [12, 50, 0.9, 20], [-6, 54, -0.2, 24], [-16, 14, 1.3, 16]]) { // leeches on the glass
+        const F = frame(add(j, [x, y]), a, 1);
+        f.part(F([[-l / 2, -2], [-l / 4, -5], [l / 4, -5], [l / 2, -1], [l / 2 - 2, 4], [-l / 2 + 2, 4]]), { fill: '#1e1610', inkW: 1, cast: false, shade: 0.25, hatch: false });
+        f.line(F([[-l / 2 + 3, 0], [l / 2 - 3, -1]]), 1.2, '#6a6a3a', { op: 0.8 });
       }
+      f.line([add(j, [-W + 6, 12]), add(j, [-W + 5, Hh - 12])], 2, '#e8f0e4', { op: 0.55 }); // highlight down the glass
+      f.part([add(j, [-W + 2, -12]), add(j, [W - 2, -12]), add(j, [W + 2, 2]), add(j, [-W - 2, 2])], { fill: '#b8ae90', tex: T('weave'), texOp: 0.45, inkW: 1.2, cast: false }); // cloth tied over the mouth
+      f.line([add(j, [-W, -2]), add(j, [W, -2])], 2.4, '#5a4a2a');
     }
     if (PL) { // a smouldering pomander of herbs in a slotted brass cage, at the belt
       f.bone('pelvis');
