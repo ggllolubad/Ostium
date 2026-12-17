@@ -6,10 +6,8 @@ For the art team. Two new callings are in the data ahead of their engine work, s
 - `data/heroes.json`: `pursuivant` and `billman`, with stats, starter deck, kit, paths, blurb, the deed that brings each to the abbey (`unlock`) and the line said when it comes (`arrival`). No longer `wip`.
 - `data/cards.json`: 209 cards (104 Pursuivant `pv_`, 103 Billman `bm_`, and one self-made curse each), now with real effects. Each has its text, upgrade, ranks, path (`sub`), course (`cat`) and a one-line art brief (`note`). The Billman's starter `bm_bill_hook` was renamed `bm_hook_the_knee` ("Hook the Knee"), since the Bulwark already has a Billhook.
 - The engine, paths, starting decks, locked cards, Codex lessons and tests are done. **The callings are playable now; only their art is missing.**
-- `assets/art/pursuivant.png` and `assets/art/billman.png`: grey placeholder figures (520 x 700), to be replaced.
-- Missing until the art lands: `assets/art/ui/portraits/<key>.png`, `<key>_oval.png` and `<key>_full.png` (the portraits the abbey, the Callings tab and the company screens show; the Callings tab falls back to the placeholder figure), the Living Ink rigs, hub poses, card-play motions and card-play audio.
-
-The rigs are signed off in `art/party/worlds/hero_pursuivant.js` and `hero_billman.js` (base and three paths each) but are not exported yet: add the six keys to `import_living_ink.py` `HEROES`, run `python3 tools/art/relight_all.py --only <keys> --force --jobs 2`, then `tools/anim/hero_motions.py` and `lint.py`.
+- Done 2026-12-17 and merged into `living-ink`: the Living Ink rigs for both heroes and all six paths (exported and relit), the portraits (`ui/portraits/<key>.png` and `_oval`, made from the rigs by `tools/art/portraits_from_rig.py`), the cast figures (`assets/art/<key>.png`) and face boxes, first motion sets (`data/motions/hero_<key>.json`, body-driven; the weapon arms keep their hold) and hub poses.
+- **Still to make: the 209 card pictures.** Optional polish after review: hand-tuned arm keys in the motions (the motion audit flags the near shin a little under the floor in deep poses), a card-play sound per calling (both use the generic one now).
 
 ## What to make
 1. **Portraits**: `assets/art/<key>.png`, 520 x 700 with transparency, like the cast. Set `face` in `heroes.json` to the face crop once drawn.
