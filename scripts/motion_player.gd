@@ -1285,7 +1285,7 @@ func _resolve_grips(rig: BoneRig) -> void:
 		for g in set_d.grips:
 			if B.has(g.prop) and B.has("hand_" + String(g.side)):
 				var hp: Array = B["hand_" + String(g.side)].pivot
-				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1])})
+				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", false)})
 		return
 	for side in ["n", "f"]:
 		var other := "f" if side == "n" else "n"
@@ -1320,8 +1320,58 @@ func _covers(rig: BoneRig, b: String, pt: Vector2) -> bool:
 	return false
 
 func _hold_grips(rig: BoneRig) -> void:
+	var w := _let_go_w()
 	for g in grips:
 		var target: Vector2 = rig.bone_xform(String(g.prop), {}) * (g.local as Vector2)
 		var s := String(g.side)
+		var arm := ["upperarm_" + s, "forearm_" + s, "hand_" + s]
+		var keyed := {}
+		for b in arm:
+			keyed[b] = float(rig.angles.get(b, 0.0))
+		if w >= 1.0:
+			continue
+		if g.get("slide", false):
+			target = _slid_grip(rig, g, target)
 		var prop_world := rad_to_deg(rig.world_angle(String(g.prop)))
-		Motion.solve_two_bone(rig, "upperarm_" + s, "forearm_" + s, "hand_" + s, target, prop_world)
+		Motion.solve_two_bone(rig, arm[0], arm[1], arm[2], target, prop_world)
+		if w > 0.0:
+			for b in arm:
+				rig.angles[b] = lerp(float(rig.angles.get(b, 0.0)), float(keyed[b]), w)
+
+## A grip with "slide" lets the off hand slide down the haft toward the carrying hand when the prop has swung out of
+## its reach (the Billman levelling his bill from the hip): the hand takes the furthest point along the haft it can
+## still reach at full stretch, never nearer the carrying hand than a third of the way. At rest and whenever the drawn grip is in
+## reach it holds exactly where the art put it.
+func _slid_grip(rig: BoneRig, g: Dictionary, target: Vector2) -> Vector2:
+	var B: Dictionary = rig.bones()
+	var s := String(g.side)
+	var up: Dictionary = B["upperarm_" + s]
+	var lo: Dictionary = B["forearm_" + s]
+	var hd: Dictionary = B["hand_" + s]
+	var reach: float = -0.5 + (Vector2(up.pivot[0], up.pivot[1]).distance_to(Vector2(lo.pivot[0], lo.pivot[1]))
+		+ Vector2(lo.pivot[0], lo.pivot[1]).distance_to(Vector2(hd.pivot[0], hd.pivot[1])))
+	var sh: Vector2 = rig.bone_xform(String(up.parent), {}) * Vector2(up.pivot[0], up.pivot[1])
+	if sh.distance_to(target) <= reach:
+		return target
+	var pp: Array = B[String(g.prop)].pivot
+	var base: Vector2 = rig.bone_xform(String(g.prop), {}) * Vector2(pp[0], pp[1])
+	var full := base.distance_to(target)
+	if full < 1.0:
+		return target
+	var dir := (target - base) / full
+	var bq := dir.dot(base - sh)
+	var disc := bq * bq - ((base - sh).length_squared() - reach * reach)
+	var t: float = (-bq + sqrt(disc)) if disc >= 0.0 else -bq
+	return base + dir * clamp(t, full * 0.35, full)
+
+## A clip may let the off hand go of a two-handed prop for a while ("let_go": [from, to] as fractions of the clip;
+## the Pursuivant points or throws with the hand that steadies his crossbow): 1 while it is free, eased in and out
+## over a short margin so the hand leaves and comes back to the prop instead of jumping.
+func _let_go_w() -> float:
+	if act.is_empty() or not act.clip.has("let_go"):
+		return 0.0
+	var lg: Array = act.clip.let_go
+	var u: float = float(act.t) / float(act.clip.dur)
+	var m := 0.1
+	var w: float = clamp(min((u - float(lg[0])) / m, (float(lg[1]) - u) / m), 0.0, 1.0)
+	return w * w * (3.0 - 2.0 * w)

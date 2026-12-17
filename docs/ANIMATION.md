@@ -1,6 +1,6 @@
 # Animation (phase 4, from 2026-12-04)
 
-Every Living Ink rig in a fight plays keyframed motions: the seven callings each have their own motion set, and every
+Every Living Ink rig in a fight plays keyframed motions: the nine callings each have their own motion set, and every
 foe plays the archetype set for its body plan until it gets a set of its own.
 
 ## How it fits together
@@ -55,7 +55,14 @@ the floor), `hand` (the bone projectiles leave from), `sway` (foes: drift on unk
 found automatically; `[]` turns them off, or name them: `[{"prop": "rapier", "side": "f"}]`), `base` (a path's set built on
 its calling's), `swap` (a path plays one clip in place of another its figure cannot: the Executioner has no dagger).
 Ruler sets may also set `floor_props`, `auto_dyn` and `sway` to switch those off where they fight the move.
-A clip can also set `free` (it moves the legs itself: the step) and `hits` (each blow of a flurry).
+A clip can also set `free` (it moves the legs itself: the step), `hits` (each blow of a flurry), `let_go` (`[from,
+to]` as fractions of the clip: the off hand leaves its two-handed grip for that stretch, eased out and back, and plays
+the clip's own keys for that arm; the Pursuivant points, throws and raises a hand with the hand that steadies his
+crossbow) and `hand` (the bone a thrown thing leaves from in this clip, in place of the set's `hand`).
+A grip may set `"slide": true`: when the prop swings out of the off hand's reach, that hand slides down the haft toward
+the carrying hand (never nearer than a third of the way) instead of stretching for a point it cannot reach. The
+Billman levels his bill from the hip this way; at rest and whenever the drawn grip is in reach it holds exactly there.
+`motion_audit` judges a sliding hand where it slides to and skips a hand the clip has let go.
 
 ## Physics and logic (2026-12-04)
 
@@ -168,3 +175,19 @@ The preview writes every frame at 30 fps and a strip per clip with the impact fr
 for figure logic before it ships: weapons and props held from the right side, hands meeting what they act on,
 nothing sinking through the floor, no prop swinging like a plank. `motion_test` checks every rig has a set, every
 clip samples cleanly, hero clips only key bones the rig has, and every card reaches a clip.
+
+## The Billman and the Pursuivant (2026-12-17)
+
+- **Billman** (`billman()` in `hero_motions.py`): the bill hangs from the near hand at his hip and the far hand rides
+  the haft (a sliding grip). Its angle is the sum of torso, near upper arm, forearm and hand: about +45 lays it level
+  at the foe. Thrust (the haft levelled and driven past the hero in front), hew (lifted back behind his head, `z`, then
+  brought down level at a man's middle), hook (out level, bites, dragged back along the hip), brace (the haft stood up
+  across him), ground (the butt set down), dodge. Pulling cards play the hook, Block-breaking and over-the-shoulder
+  blows the hew (`data/motions/cards.json`).
+- **Pursuivant** (`pursuivant()`): the crossbow hangs from the near hand at the stock, the far hand on the fore-end
+  (a sliding grip). Shot and heavy shot bring the stock up under his cheek, hold the aim and kick him back; span
+  stands the nose on the floor and hauls; accuse, fling and proclaim let the far hand go (a fist flung at the foe, a
+  course thrown from the hand, a hand raised for writs and Rites) while the bow rides one-handed. Bolts leave from
+  `hand_f` (the fore-end). Non-Shot attacks and course cards play accuse or fling, Rites proclaim, bow Rites span.
+- Audit notes: the bill's `floor` findings (40 to 70 px) are the layer's used rectangle turned on the diagonal, not
+  opaque art (the head lands at waist height); span's off hand stays at full stretch toward the fore-end at the floor.

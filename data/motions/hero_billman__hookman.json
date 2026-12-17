@@ -1,0 +1,94 @@
+{
+ "base": "hero_billman",
+ "hew": {
+  "dur": 1.0,
+  "keys": [
+   {
+    "t": 0.32,
+    "e": "out",
+    "pel": [
+     -8,
+     2
+    ],
+    "lean": -6,
+    "b": {
+     "torso": -12,
+     "head": -4,
+     "upperarm_n": -55,
+     "forearm_n": -20,
+     "hand_n": 22
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "pel": [
+     -9,
+     2
+    ],
+    "lean": -6,
+    "b": {
+     "torso": -13,
+     "head": -4,
+     "upperarm_n": -58,
+     "forearm_n": -22,
+     "hand_n": 21
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "pel": [
+     14,
+     8
+    ],
+    "off": [
+     18,
+     0
+    ],
+    "lean": 7,
+    "sq": 0.97,
+    "b": {
+     "torso": 14,
+     "head": 4,
+     "upperarm_n": -40,
+     "forearm_n": 10,
+     "hand_n": 66
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "pel": [
+     10,
+     6
+    ],
+    "off": [
+     14,
+     0
+    ],
+    "lean": 4,
+    "b": {
+     "torso": 9,
+     "head": 3,
+     "upperarm_n": -34,
+     "forearm_n": 8,
+     "hand_n": 60
+    }
+   }
+  ],
+  "impact": 0.6,
+  "plant": true,
+  "still": 0.9,
+  "fx": "melee",
+  "z": [
+   [
+    0.12,
+    0.52,
+    {
+     "22_bill": 15.5
+    }
+   ]
+  ]
+ }
+}

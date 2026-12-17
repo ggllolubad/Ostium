@@ -901,105 +901,131 @@ PATHS = {
 
 
 # ------------------------------------------------------------------ the Billman and the Pursuivant (2026-12-17)
-# First sets, driven by the body: the weapon arms keep their rest hold (the bill is two-handed on an IK hold, the
-# crossbow braced at the shoulder), and the pelvis, lean and step carry each blow. Hand-tuned arm keys can follow
-# from the art review.
+# The bill hangs from the near (rear) hand at the hip and the far hand is kept on the haft by IK, so the bill's
+# angle is the sum torso + upperarm_n + forearm_n + hand_n (plus lean): at rest the head stands about 50 degrees
+# above level; +45 lays it level at the foe, a negative sum lifts it back over his shoulder.
 def billman():
     d = common(0.8, hit_scale=0.6, head_cap=8)
     d["idle"] = clip(2.8, [
-        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "bill": 0}),
-        K(0.5, pel=[0, 4], sq=1.01, b={"torso": 2, "head": 2, "bill": 1.5}),
+        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_n": 0}),
+        K(0.5, pel=[0, 4], sq=1.01, b={"torso": 2, "head": 2, "hand_n": 2}),
     ], loop=True, plant=True)
-    # the long thrust: weight back, then the whole body drives the point past the hero in front
-    d["thrust"] = clip(0.75, [
-        K(0.32, "out", pel=[-12, 6], off=[-8, 0], lean=-4, b={"torso": -8, "head": 3, "bill": 4}),
-        K(0.46, "snap", pel=[16, 8], off=[26, 0], lean=6, b={"torso": 10, "head": -3, "bill": -6}),
-        K(0.7, "out", pel=[12, 6], off=[20, 0], lean=4, b={"torso": 7, "head": -2, "bill": -4}),
-    ], impact=0.46, plant=True, still=0.85, fx="pierce")
-    # over the top: the head rises behind him and comes down on the front rank
-    d["hew"] = clip(0.95, [
-        K(0.36, "out", pel=[-8, 4], lean=-6, b={"torso": -14, "head": -4, "bill": -22}),
-        K(0.48, "lin", pel=[-8, 3], lean=-6, b={"torso": -15, "head": -4, "bill": -24}),
-        K(0.58, "snap", pel=[14, 8], off=[18, 0], lean=7, sq=0.97, b={"torso": 14, "head": 4, "bill": 3}),
-        K(0.82, "out", pel=[10, 6], off=[14, 0], lean=4, b={"torso": 9, "head": 3, "bill": 1}),
-    ], impact=0.58, plant=True, still=0.9, fx="melee")
-    # the hook goes out and drags back: a reach, then the weight thrown backward
-    d["hook"] = clip(0.85, [
-        K(0.3, "out", pel=[10, 5], off=[20, 0], lean=5, b={"torso": 8, "bill": -8}),
-        K(0.44, "snap", pel=[10, 5], off=[20, 0], lean=5, b={"torso": 8, "bill": -10}),
-        K(0.62, "snap", pel=[-14, 4], off=[-10, 0], lean=-6, b={"torso": -10, "head": 3, "bill": 6}),
-        K(0.85, "io", pel=[-6, 4], off=[-4, 0], lean=-2, b={"torso": -4, "bill": 2}),
-    ], impact=0.44, plant=True, still=0.9, fx="melee")
-    # the haft held across, the knees bent: Block for him or the hero in front
-    d["brace"] = clip(0.7, [
-        K(0.22, "out", pel=[-2, 4], b={"head": 2, "bill": -6}),
-        K(0.34, "snap", pel=[-4, 7], lean=2, sq=0.98, b={"torso": 8, "head": 4, "bill": -12}),
-        K(0.7, "io", pel=[-3, 6], lean=2, sq=0.985, b={"torso": 7, "head": 4, "bill": -10}),
+    # the long thrust: the haft comes down level and draws back along the hip, then the whole body drives the point
+    # past the hero in front
+    d["thrust"] = clip(0.8, [
+        K(0.3, "out", pel=[-12, 6], off=[-8, 0], lean=-3, b={"torso": -6, "head": 3, "upperarm_n": 15, "forearm_n": 0, "hand_n": 29}),
+        K(0.4, "lin", pel=[-13, 6], off=[-9, 0], lean=-3, b={"torso": -7, "head": 3, "upperarm_n": 17, "forearm_n": 0, "hand_n": 30}),
+        K(0.48, "snap", pel=[16, 8], off=[28, 0], lean=5, b={"torso": 8, "head": -3, "upperarm_n": -30, "forearm_n": -10, "hand_n": 78}),
+        K(0.72, "out", pel=[12, 6], off=[22, 0], lean=3, b={"torso": 6, "head": -2, "upperarm_n": -24, "forearm_n": -8, "hand_n": 70}),
+    ], impact=0.48, plant=True, still=0.85, fx="pierce")
+    # over the top: the head is lifted back over his shoulder, then the weight comes forward and the blade falls on
+    # the front rank (the haft ends below level, the bill's head at a man's chest, never in the floor)
+    d["hew"] = clip(1.0, [
+        K(0.32, "out", pel=[-8, 2], lean=-6, b={"torso": -12, "head": -4, "upperarm_n": -55, "forearm_n": -20, "hand_n": 22}),
+        K(0.46, "lin", pel=[-9, 2], lean=-6, b={"torso": -13, "head": -4, "upperarm_n": -58, "forearm_n": -22, "hand_n": 21}),
+        K(0.6, "snap", pel=[14, 8], off=[18, 0], lean=7, sq=0.97, b={"torso": 14, "head": 4, "upperarm_n": -40, "forearm_n": 10, "hand_n": 66}),
+        K(0.8, "out", pel=[10, 6], off=[14, 0], lean=4, b={"torso": 9, "head": 3, "upperarm_n": -34, "forearm_n": 8, "hand_n": 60}),
+    ], impact=0.6, plant=True, still=0.9, fx="melee", z=[[0.12, 0.52, {"21_bill": 16.5}]])
+    # the hook goes out level and bites, then the weight is thrown back and the haft dragged in along the hip
+    d["hook"] = clip(0.9, [
+        K(0.28, "out", pel=[10, 5], off=[20, 0], lean=5, b={"torso": 8, "upperarm_n": -35, "forearm_n": -10, "hand_n": 80}),
+        K(0.42, "snap", pel=[10, 6], off=[20, 0], lean=5, b={"torso": 8, "upperarm_n": -36, "forearm_n": -10, "hand_n": 89}),
+        K(0.62, "snap", pel=[-14, 4], off=[-10, 0], lean=-6, b={"torso": -10, "head": 3, "upperarm_n": 25, "forearm_n": -10, "hand_n": 34}),
+        K(0.86, "io", pel=[-6, 4], off=[-4, 0], lean=-2, b={"torso": -4, "upperarm_n": 8, "forearm_n": -4, "hand_n": 12}),
+    ], impact=0.42, plant=True, still=0.9, fx="melee")
+    # the haft stood up across his front, the knees bent: Block for him or the hero in front
+    d["brace"] = clip(0.75, [
+        K(0.22, "out", pel=[-2, 4], b={"head": 2, "upperarm_n": -5, "hand_n": -8}),
+        K(0.34, "snap", pel=[-4, 8], lean=2, sq=0.98, b={"torso": 8, "head": 4, "upperarm_n": -12, "forearm_n": -10, "hand_n": -16}),
+        K(0.72, "io", pel=[-3, 7], lean=2, sq=0.985, b={"torso": 7, "head": 4, "upperarm_n": -11, "forearm_n": -9, "hand_n": -14}),
     ], impact=0.34, plant=True, still=0.9, fx="ward")
-    # the butt grounded, chin up
-    d["ground"] = clip(0.8, [
-        K(0.3, "out", pel=[0, -2], lean=-2, b={"torso": -6, "head": -4, "bill": 6}),
-        K(0.42, "snap", pel=[0, 4], b={"torso": 2, "head": 2, "bill": 0}),
+    # the haft lifted and its butt set down hard by his foot, chin up
+    d["ground"] = clip(0.85, [
+        K(0.3, "out", pel=[0, -3], lean=-2, b={"torso": -5, "head": -4, "upperarm_n": -20, "forearm_n": -10, "hand_n": 6}),
+        K(0.42, "snap", pel=[0, 5], b={"torso": 3, "head": 2, "upperarm_n": 2, "forearm_n": 0, "hand_n": -22}),
+        K(0.7, "io", pel=[0, 4], b={"torso": 2, "head": 1, "upperarm_n": 1, "hand_n": -18}),
     ], impact=0.42, plant=True, still=0.8, fx="buff")
     d["dodge"] = clip(0.6, [
-        K(0.28, "out", off=[-24, -10], lean=-5, b={"torso": -8, "head": -3}),
+        K(0.28, "out", off=[-24, -10], lean=-5, b={"torso": -8, "head": -3, "hand_n": -6}),
         K(0.5, "in", off=[-24, 0], pel=[-4, 6], sq=0.97, lean=-2, b={"torso": -3}),
     ], impact=0.28, plant=True, still=0.8, fx="buff")
     # the long haft would drive into the floor as he falls: it tips back over his shoulder instead
-    d["death"]["keys"][-1]["b"]["bill"] = -30
-    d["death"]["keys"][-2]["b"]["bill"] = -15
-    d["slots"] = {"strike": ["thrust", "hook"], "heavy": ["hew"], "sweep": ["hew"], "hex": ["hook"],
+    d["death"]["keys"][-1]["b"]["hand_n"] = -30
+    d["death"]["keys"][-2]["b"]["hand_n"] = -15
+    d["slots"] = {"strike": ["thrust"], "heavy": ["hew"], "sweep": ["hew"], "hex": ["hook"],
                   "guard": ["brace"], "protect": ["brace"], "aid": ["ground"], "self": ["ground"], "focus": ["ground"],
                   "dodge": ["dodge"]}
     d["hand"] = "hand_n"
+    # the far hand rides the haft and slides down it toward the near hand when the bill is levelled from the hip
+    d["grips"] = [{"prop": "bill", "side": "f", "slide": True}]
     save("billman", d)
 
 
+# The crossbow hangs from the near hand at the stock and the far hand is kept on its fore-end by IK. At rest it is
+# carried level at the hip; to loose he brings the stock up under his cheek. Clips with "let_go" free the far hand
+# for a while (pointing, throwing a course), and the bow rides one-handed meanwhile.
 def pursuivant():
     d = common(0.8, hit_scale=0.8)
     d["idle"] = clip(2.6, [
-        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "crossbow": 0}),
-        K(0.5, pel=[0, 4], b={"torso": 1.5, "head": 1.5, "crossbow": 1}),
+        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_n": 0}),
+        K(0.5, pel=[0, 4], b={"torso": 1.5, "head": 1.5, "hand_n": 1}),
     ], loop=True, plant=True)
-    # the shot: settle on the stock, loose, and the kick rocks him back a step
-    d["shoot"] = clip(0.7, [
-        K(0.28, "out", pel=[-2, 6], lean=-1, b={"torso": -3, "head": 3, "crossbow": -2}),
-        K(0.4, "lin", pel=[-2, 6], lean=-1, b={"torso": -3, "head": 3, "crossbow": -2}),
-        K(0.46, "snap", pel=[-10, 6], off=[-12, 0], lean=-5, b={"torso": -9, "head": -2, "crossbow": -9}),
-        K(0.7, "out", pel=[-4, 4], off=[-6, 0], lean=-2, b={"torso": -4, "crossbow": -3}),
-    ], impact=0.46, plant=True, still=0.85, fx="bolt")
-    # a heavier bolt: braced lower and longer, a bigger kick
-    d["heavy_shot"] = clip(0.9, [
-        K(0.36, "out", pel=[-4, 16], sq=0.98, lean=1, b={"torso": 6, "head": 4, "crossbow": -3}),
-        K(0.54, "lin", pel=[-4, 16], sq=0.98, lean=1, b={"torso": 6, "head": 4, "crossbow": -3}),
-        K(0.6, "snap", pel=[-16, 12], off=[-20, 0], lean=-7, b={"torso": -10, "head": -3, "crossbow": -12}),
-        K(0.9, "out", pel=[-6, 6], off=[-8, 0], lean=-2, b={"torso": -3, "crossbow": -4}),
-    ], impact=0.6, plant=True, still=0.9, fx="bolt_big")
-    # spanning the bow: bent over the stirrup, hauling up
-    d["span"] = clip(0.9, [
-        K(0.3, "out", pel=[0, 16], sq=0.97, lean=3, b={"torso": 18, "head": 10, "crossbow": 30}),
-        K(0.55, "io", pel=[0, 14], sq=0.98, lean=2, b={"torso": 14, "head": 8, "crossbow": 26}),
-        K(0.85, "out", pel=[0, 2], b={"torso": 1, "head": 1, "crossbow": 2}),
-    ], impact=0.6, plant=True, still=0.8, fx="buff")
-    # the accusation: a step in, head forward, the bow levelled
-    d["accuse"] = clip(0.75, [
-        K(0.3, "out", pel=[6, 4], off=[10, 0], lean=3, b={"torso": 5, "head": -6, "crossbow": -4}),
-        K(0.45, "snap", pel=[8, 6], off=[12, 0], lean=4, b={"torso": 7, "head": -8, "crossbow": -6}),
-        K(0.75, "io", pel=[2, 2], off=[4, 0], b={"torso": 2, "head": -2}),
-    ], impact=0.45, plant=True, still=0.8, fx="hex")
-    # behind the pavise: crouched low
-    d["crouch"] = clip(0.7, [
-        K(0.24, "out", pel=[-4, 16], sq=0.97, lean=2, b={"torso": 10, "head": 6, "crossbow": 8}),
-        K(0.7, "io", pel=[-3, 14], sq=0.975, lean=2, b={"torso": 9, "head": 6, "crossbow": 7}),
+    aim = {"torso": -2, "head": 7, "upperarm_n": -28, "forearm_n": -45, "hand_n": 72}
+    kick = {"torso": -7, "head": 3, "upperarm_n": -26, "forearm_n": -45, "hand_n": 64}
+    # the shot: the stock comes up to his cheek, a breath on the aim, the loose kicks him back a step
+    d["shoot"] = clip(0.85, [
+        K(0.24, "out", pel=[-2, 4], b=aim),
+        K(0.4, "lin", pel=[-2, 5], b=dict(aim, head=8)),
+        K(0.45, "snap", pel=[-10, 6], off=[-12, 0], lean=-4, b=kick),
+        K(0.66, "out", pel=[-4, 4], off=[-6, 0], lean=-1, b=dict(aim, torso=-3)),
+    ], impact=0.45, plant=True, still=0.85, fx="bolt")
+    # a heavier bolt: down on the knee's bend, a long hold on the aim, a bigger kick
+    d["heavy_shot"] = clip(1.05, [
+        K(0.26, "out", pel=[-4, 18], sq=0.98, b=dict(aim, torso=4, head=6)),
+        K(0.5, "lin", pel=[-4, 18], sq=0.98, b=dict(aim, torso=4, head=8)),
+        K(0.55, "snap", pel=[-16, 14], off=[-20, 0], lean=-6, b=dict(kick, torso=-8, hand_n=58)),
+        K(0.78, "out", pel=[-6, 10], off=[-8, 0], lean=-2, b=dict(aim, torso=0)),
+    ], impact=0.55, plant=True, still=0.9, fx="bolt_big")
+    # spanning the bow: the nose goes down to his foot, he bends over it and hauls, and it comes back up spanned
+    d["span"] = clip(1.0, [
+        K(0.26, "out", pel=[0, 16], sq=0.97, lean=3, b={"torso": 20, "head": 10, "upperarm_n": 8, "forearm_n": 6, "hand_n": 48}),
+        K(0.42, "io", pel=[0, 18], sq=0.97, lean=3, b={"torso": 22, "head": 12, "upperarm_n": 10, "forearm_n": 8, "hand_n": 52}),
+        K(0.58, "snap", pel=[0, 8], lean=1, b={"torso": 10, "head": 5, "upperarm_n": 4, "forearm_n": 2, "hand_n": 30}),
+        K(0.82, "out", pel=[0, 2], b={"torso": 2, "head": 1, "hand_n": 3}),
+    ], impact=0.58, plant=True, still=0.8, fx="buff")
+    # the accusation: a step in, the free hand flung out at the foe, the bow dropped to his hip in the other
+    d["accuse"] = clip(0.85, [
+        K(0.26, "out", pel=[4, 4], off=[6, 0], lean=2, b={"torso": 3, "head": -3, "hand_n": 12, "upperarm_f": 30, "forearm_f": -10}),
+        K(0.42, "snap", pel=[8, 6], off=[12, 0], lean=4, b={"torso": 7, "head": -8, "hand_n": 8, "upperarm_f": -55, "forearm_f": -30, "hand_f": -10}),
+        K(0.7, "io", pel=[6, 5], off=[10, 0], lean=3, b={"torso": 6, "head": -6, "hand_n": 10, "upperarm_f": -50, "forearm_f": -28, "hand_f": -8}),
+    ], impact=0.42, plant=True, still=0.8, fx="hex", let_go=[0.08, 0.86])
+    # a course thrown from the free hand: holy water from the flask, fire from the pitch pot at his belt
+    d["fling"] = clip(0.85, [
+        K(0.26, "out", pel=[-4, 6], lean=-2, b={"torso": -5, "head": 3, "hand_n": 14, "upperarm_f": 55, "forearm_f": -15}),
+        K(0.34, "lin", pel=[-4, 6], lean=-2, b={"torso": -6, "head": 3, "hand_n": 14, "upperarm_f": 60, "forearm_f": -18}),
+        K(0.46, "snap", pel=[8, 6], off=[10, 0], lean=4, b={"torso": 7, "head": -4, "hand_n": 10, "upperarm_f": -70, "forearm_f": -15, "hand_f": -20}),
+        K(0.7, "out", pel=[5, 5], off=[8, 0], lean=2, b={"torso": 5, "head": -2, "hand_n": 12, "upperarm_f": -55, "forearm_f": -10, "hand_f": -10}),
+    ], impact=0.46, release=0.46, plant=True, still=0.8, fx="wave", hand="hand_f", let_go=[0.08, 0.88])
+    # a writ proclaimed: the free hand raised high, the chin up (writs on every foe, and his Rites)
+    d["proclaim"] = clip(1.0, [
+        K(0.3, "out", pel=[0, -2], lean=-2, b={"torso": -5, "head": -6, "hand_n": 12, "upperarm_f": -80, "forearm_f": -30, "hand_f": -20}),
+        K(0.42, "snap", pel=[0, -3], lean=-3, b={"torso": -7, "head": -9, "hand_n": 10, "upperarm_f": -92, "forearm_f": -28, "hand_f": -25}),
+        K(0.72, "io", pel=[0, -2], lean=-2, b={"torso": -6, "head": -7, "hand_n": 11, "upperarm_f": -88, "forearm_f": -28, "hand_f": -22}),
+    ], impact=0.42, plant=True, still=0.85, fx="hex_all", let_go=[0.08, 0.9])
+    # behind the pavise: crouched low, the bow drawn in
+    d["crouch"] = clip(0.75, [
+        K(0.24, "out", pel=[-4, 16], sq=0.97, lean=2, b={"torso": 10, "head": 6, "upperarm_n": 5, "hand_n": -14}),
+        K(0.72, "io", pel=[-3, 14], sq=0.975, lean=2, b={"torso": 9, "head": 6, "upperarm_n": 4, "hand_n": -12}),
     ], impact=0.3, plant=True, still=0.9, fx="ward")
     d["dodge"] = clip(0.6, [
         K(0.28, "out", off=[-28, -12], lean=-6, b={"torso": -9, "head": -4}),
         K(0.5, "in", off=[-28, 0], pel=[-4, 12], sq=0.97, lean=-2, b={"torso": -4}),
     ], impact=0.28, plant=True, still=0.8, fx="buff")
-    d["slots"] = {"strike": ["shoot"], "heavy": ["heavy_shot"], "sweep": ["heavy_shot"], "hex": ["accuse"],
+    d["slots"] = {"strike": ["shoot"], "heavy": ["heavy_shot"], "sweep": ["proclaim"], "hex": ["accuse"],
                   "guard": ["crouch"], "protect": ["crouch"], "aid": ["accuse"], "self": ["span"], "focus": ["span"],
                   "dodge": ["dodge"]}
-    d["hand"] = "hand_n"
+    d["hand"] = "hand_f"
+    d["grips"] = [{"prop": "crossbow", "side": "f", "slide": True}]
     save("pursuivant", d)
 
 

@@ -804,6 +804,9 @@ func held_texture(bone_name: String) -> Texture2D:
 
 ## Hand point in this view's local coordinates (projectile origin).
 func hand_point() -> Vector2:
+	# a clip can throw from another hand than its set's (the Pursuivant flings from his free hand)
+	if mp != null and bone != null and not mp.act.is_empty() and mp.act.clip.has("hand") and bone.bones().has(String(mp.act.clip.hand)):
+		return sprite.position + bone.bone_point(String(mp.act.clip.hand))
 	if mp != null and mp.set_d.has("hand") and bone.bones().has(String(mp.set_d.hand)):
 		return sprite.position + bone.bone_point(String(mp.set_d.hand))
 	if bone != null:

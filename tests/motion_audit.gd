@@ -138,7 +138,11 @@ func _audit(key: String, hero: bool, vp: Node) -> Dictionary:
 				prev_ang[b] = wa
 			# grips
 			for g in mp.grips:
+				if mp._let_go_w() > 0.0:
+					continue   # the clip has let the hand go on purpose (the Pursuivant points or throws)
 				var want: Vector2 = r.bone_xform(String(g.prop), {}) * (g.local as Vector2)
+				if g.get("slide", false):
+					want = mp._slid_grip(r, g, want)   # a hand that slides down the haft is judged where it slides to
 				var hand := r.pivot_now("hand_" + String(g.side), {})
 				var e := want.distance_to(hand)
 				if e > worst.grip:
