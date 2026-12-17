@@ -68,3 +68,11 @@
   start a fresh one only when its context gets long. The director reviews every card at full size as before.
 - New cards: every pose for alchemist*, duelist*, oracle_augur, elementalist_prismatic* carries { newRest: true }, so the
   figure's rest is its current look (rig.js rebases old card poses otherwise).
+
+## Batch al 9 (helper, 2026-12-17): shipped al_triage, al_lance_the_boil, al_black_bile, al_draw_the_venom.
+Sent back: al_measured_dose (no action: hand the dram over), al_solve_et_coagula (link courses -> ring -> target, short
+paths), al_transmute (frozen flames read as paper/rock; the alchemist must act), al_alkahest (show the solvent; crate
+too big). Helper notes: alchemist stance silhouettes are all used up (close crops, cover, two-shots from now on);
+the alchemist can't put a fist at chest height with the elbow above the shoulder; stooped, his near hand falls 60-90 px
+short of a seated figure's waist; the bulwark's near arm can't reach back across his body; hy.foe needs measure:true
+on a blank probe card.

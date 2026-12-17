@@ -1,3 +1,5 @@
+> **New chat? Read MIGRATION.md first.** It supersedes the setup and state below (2026-12-17).
+
 # Card-art redraw: handoff (2026-12-17)
 
 ## Where everything is
