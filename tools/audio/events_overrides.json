@@ -67,7 +67,7 @@
  },
  "worlds": {},
  "weapons": {
-  "white_bear": "claw",
+  "pursuivant": "pierce", "billman": "blade", "white_bear": "claw",
   "ice_edge_orca": "bite"
  }
 }

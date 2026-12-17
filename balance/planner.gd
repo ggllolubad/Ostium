@@ -90,6 +90,12 @@ static func evaluate(s0: Dictionary, s: Dictionary) -> float:
 	v += 4.0 * (s.get("belt_next", []).size() - s0.get("belt_next", []).size())
 	for h in s.heroes:
 		v += 1.5 * h.get("omen", 0) + 1.0 * h.st.get("empower", 0)
+		# the new callings (2026-12-17): a loaded bow and the bonuses waiting for the next Shot or hit are worth
+		# something now, or the planner never spans before it shoots
+		v += 5.0 * int(h.st.get("spanned", 0)) + 0.8 * (int(h.st.get("shot_dmg", 0)) + int(h.st.get("shot_pierce", 0)))
+		v += 0.8 * (int(h.st.get("shoulder", 0)) + int(h.st.get("notch", 0)))
+	for e in s.enemies:
+		v += 3.0 * (1 if Combat.confessed(e) else 0)
 	return v
 
 static func _tri(n: int) -> float:

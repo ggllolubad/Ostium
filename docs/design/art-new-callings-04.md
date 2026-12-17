@@ -2,12 +2,14 @@
 
 For the art team. Two new callings are in the data ahead of their engine work, so their art can start now. The design is "Ostium new callings: Pursuivant and Billman (design spec)". The card text there is final for the art, but numbers may still move in the sim.
 
-## What is in the repo
-- `data/heroes.json`: `pursuivant` and `billman`, with stats, starter deck, kit, paths and blurb. Both are marked `"wip": true`.
-- `data/cards.json`: 209 cards (104 Pursuivant `pv_`, 103 Billman `bm_`, and one self-made curse each). Each has its text, upgrade text, ranks, path (`sub`), course (`cat`) and a one-line art brief (`note`). Each is marked `"wip": true` and has no effects (`fx: []`) yet.
-- `assets/art/pursuivant.png` and `assets/art/billman.png`: grey placeholder portraits (520 x 700), to be replaced.
+## What is in the repo (updated 2026-12-17)
+- `data/heroes.json`: `pursuivant` and `billman`, with stats, starter deck, kit, paths, blurb, the deed that brings each to the abbey (`unlock`) and the line said when it comes (`arrival`). No longer `wip`.
+- `data/cards.json`: 209 cards (104 Pursuivant `pv_`, 103 Billman `bm_`, and one self-made curse each), now with real effects. Each has its text, upgrade, ranks, path (`sub`), course (`cat`) and a one-line art brief (`note`). The Billman's starter `bm_bill_hook` was renamed `bm_hook_the_knee` ("Hook the Knee"), since the Bulwark already has a Billhook.
+- The engine, paths, starting decks, locked cards, Codex lessons and tests are done. **The callings are playable now; only their art is missing.**
+- `assets/art/pursuivant.png` and `assets/art/billman.png`: grey placeholder figures (520 x 700), to be replaced.
+- Missing until the art lands: `assets/art/ui/portraits/<key>.png`, `<key>_oval.png` and `<key>_full.png` (the portraits the abbey, the Callings tab and the company screens show; the Callings tab falls back to the placeholder figure), the Living Ink rigs, hub poses, card-play motions and card-play audio.
 
-The game leaves out everything marked `wip` unless it is started with `godot --path . -- --wip`. Nothing unfinished reaches the playtest build, so this branch is safe to merge into `living-ink` whenever the art is ready. `tools/content/check_data.py` checks the text, ranks and art notes, but skips flavour, Rite wiring, paths and budget for `wip` entries.
+The rigs are signed off in `art/party/worlds/hero_pursuivant.js` and `hero_billman.js` (base and three paths each) but are not exported yet: add the six keys to `import_living_ink.py` `HEROES`, run `python3 tools/art/relight_all.py --only <keys> --force --jobs 2`, then `tools/anim/hero_motions.py` and `lint.py`.
 
 ## What to make
 1. **Portraits**: `assets/art/<key>.png`, 520 x 700 with transparency, like the cast. Set `face` in `heroes.json` to the face crop once drawn.
@@ -181,7 +183,7 @@ These are suggestions, not decided. Change them freely if a better read turns up
 | Id | Name | Rarity | Course | Picture |
 | --- | --- | --- | --- | --- |
 | `bm_beak_spike` | Beak Spike | Starter | physical | The bill's back spike punches a hole through a foe's buckler. |
-| `bm_bill_hook` | Bill Hook | Starter | physical | The bill's hook catches a foe behind the knee and drags it out of the line. |
+| `bm_hook_the_knee` | Hook the Knee | Starter | physical | The bill's hook catches a foe behind the knee and drags it out of the line. |
 | `bm_hewing_stroke` | Hewing Stroke | Starter | physical | He swings the bill in a flat arc that catches two hooded foes at once. |
 | `bm_hold_the_haft` | Hold the Haft | Starter | physical | He holds the bill's haft crosswise, catching a blow aimed past a companion. |
 | `bm_over_the_shoulder` | Over the Shoulder | Starter | physical | From the second rank he thrusts past a companion's shoulder at the foe lunging for them. |

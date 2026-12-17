@@ -23,7 +23,8 @@ RS = 0.6          # rig storage scale: the battle draws rigs at 0.2971 of rig px
 Q = 90            # WebP quality
 HEROES = {"bulwark": "dirAC_bulwark", "duelist": "dirAC_duelist", "elementalist": "dirAC_elementalist",
           "alchemist": "dirAC2_alchemist", "hexweaver": "dirAC2_hexweaver", "oracle": "dirAC2_oracle",
-          "vessel": "worlds/hero_vessel_vessel"}
+          "vessel": "worlds/hero_vessel_vessel", "pursuivant": "worlds/hero_pursuivant_pursuivant",
+          "billman": "worlds/hero_billman_billman"}
 ALIAS = {"thrall": "dirAC2_thrall", "cyclops_smith": "worlds/world_V_sparkblind_smith",
          "hive_queen": "worlds/world_X_hive_queen"}
 ELEMENTS = ["fire", "frost", "lightning", "water", "toxin", "void"]
@@ -47,7 +48,7 @@ def rig_map(out):
     m = {k: os.path.join(out, "rig", d) for k, d in HEROES.items()}
     for d in sorted(os.listdir(os.path.join(out, "rig", "worlds"))):
         full = os.path.join(out, "rig", "worlds", d)
-        hp = re.match(r"hero_paths_[AB]_([a-z]+)_([a-z_]+)$", d)
+        hp = re.match(r"hero_paths_[AB]_([a-z]+)_([a-z_]+)$", d) or re.match(r"hero_(pursuivant|billman)_\1_([a-z_]+)$", d)
         if hp:
             m[f"{hp.group(1)}__{hp.group(2)}"] = full
             continue
