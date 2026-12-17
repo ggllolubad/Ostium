@@ -24,7 +24,7 @@ const REACTIONS := {
 	"lightning+toxin": {"name": "Neurotoxin", "desc": "Target's next action loses its secondary effects."},
 	"lightning+void": {"name": "Discharge", "desc": "Heavy damage past Block (Armor still soaks it)."},
 	"toxin+water": {"name": "Toxic Pool", "desc": "Rank hazard: 1 Toxin to its occupant each round for 3 rounds."},
-	"void+water": {"name": "Drown", "desc": "Silence: next action is only a basic attack. Heroes take stress."},
+	"void+water": {"name": "Drown", "desc": "Silence: next action is only a basic attack (Tenacity turns it away). Heroes take stress."},
 	"toxin+void": {"name": "Blight", "desc": "No healing or Block for 2 rounds (heroes: no healing)."},
 }
 
@@ -51,7 +51,7 @@ const KEYWORDS := {
 	"Erode": "Void. Reduces Block and Ward gained by its stacks.",
 	"Bleed": "Takes damage equal to stacks at the start of its turn, then -1. Nothing stops it.",
 	"Stun": "Skips its next action. Grants Tenacity after.",
-	"Tenacity": "Cannot be Stunned, Frozen or Delayed until the end of its next round. Gained by any hero or foe that loses its turn to Stun or Freeze, and by a foe that is Delayed.",
+	"Tenacity": "Cannot be Stunned, Frozen, Drowned or Delayed until the end of its next round. Gained by any hero or foe that loses its turn to Stun or Freeze, by a foe whose action is lost to Drown, and by a foe that is Delayed.",
 	"Mark": "On a foe: mark cards do more to it. On a hero: a foe has singled them out, and its marked strikes go to them or hit them harder. Wears off by 1 each round.",
 	"Vulnerable": "Takes 50% more damage.",
 	"Might": "Each stack adds 1 damage to hits.",

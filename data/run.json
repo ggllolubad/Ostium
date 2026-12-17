@@ -473,7 +473,8 @@
   "rl_bell_clapper": {
    "name": "Bell Clapper",
    "text": "The company has +1 vigour on the first round of each fight.",
-   "energy": 1
+   "energy": 1,
+   "tier": "C"
   },
   "rl_saints_finger": {
    "name": "Saint's Finger",
@@ -483,7 +484,8 @@
      "t": "block",
      "n": 5
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_drowned_lantern": {
    "name": "Drowned Lantern",
@@ -493,7 +495,8 @@
      "t": "ward",
      "n": 2
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_salt_crown": {
    "name": "Crown of Salt",
@@ -503,7 +506,8 @@
      "t": "stress",
      "n": -3
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_hooked_heart": {
    "name": "Hooked Heart",
@@ -513,7 +517,8 @@
      "t": "heal",
      "n": 1
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_kraken_beak": {
    "name": "Kraken's Beak",
@@ -525,7 +530,8 @@
      "s": "might",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_tidestone": {
    "name": "Tidestone",
@@ -537,7 +543,8 @@
      "s": "focus",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_reliquary": {
    "name": "Reliquary of Bones",
@@ -549,7 +556,8 @@
      "s": "thorns",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_hourglass": {
    "name": "Cracked Hourglass",
@@ -559,17 +567,20 @@
      "t": "draw",
      "n": 1
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_pilgrim_badge": {
    "name": "Pilgrim's Badge",
    "text": "Gain 25% more gold.",
-   "gold_mult": 1.25
+   "gold_mult": 1.25,
+   "tier": "C"
   },
   "rl_mourning_veil": {
    "name": "Mourning Veil",
    "text": "Heroes gain 15% less stress.",
-   "stress_res": 15
+   "stress_res": 15,
+   "tier": "C"
   },
   "rl_black_pearl": {
    "name": "Black Pearl",
@@ -581,7 +592,8 @@
      "s": "regen",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_anchor_link": {
    "name": "Anchor Link",
@@ -591,7 +603,8 @@
      "t": "armor",
      "n": 1
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_eel_skin": {
    "name": "Eel-skin Gloves",
@@ -603,7 +616,8 @@
      "s": "momentum",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_censer_chain": {
    "name": "Censer Chain",
@@ -615,7 +629,8 @@
      "s": "thrift",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_smoked_glass": {
    "name": "Smoked Glass",
@@ -627,7 +642,8 @@
      "s": "dodge",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_whetstone_psalter": {
    "name": "Whetstone Psalter",
@@ -639,7 +655,8 @@
      "s": "empower",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_knotted_cord": {
    "name": "Knotted Cord",
@@ -649,7 +666,8 @@
      "t": "grit",
      "n": 1
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_thurible": {
    "name": "Thurible",
@@ -659,7 +677,8 @@
      "t": "prime",
      "n": 1
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_warding_salt": {
    "name": "Warding Salt",
@@ -669,7 +688,8 @@
      "t": "ward",
      "n": 1
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_barbed_rosary": {
    "name": "Barbed Rosary",
@@ -681,7 +701,8 @@
      "s": "riposte",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_door_wedge": {
    "name": "Door Wedge",
@@ -693,7 +714,8 @@
      "s": "fortify",
      "to": "self"
     }
-   ]
+   ],
+   "tier": "C"
   },
   "rl_tithe_box": {
    "name": "Tithe Box",
@@ -704,13 +726,453 @@
      "t": "stress",
      "n": 5
     }
-   ]
+   ],
+   "tier": "U"
   },
   "rl_beggars_bowl": {
    "name": "Beggar's Bowl",
    "text": "Gain 40% more gold. Heroes gain 10% more stress.",
    "gold_mult": 1.4,
-   "stress_res": -10
+   "stress_res": -10,
+   "tier": "U"
+  },
+  "rl_drowned_signet": {
+   "name": "The Drowned King's Signet",
+   "text": "Drown the company sets off also deals twice its power as damage, past Block, and every hero sheds 3 stress.",
+   "tier": "H",
+   "hoard": "drowned"
+  },
+  "rl_leviathan_molar": {
+   "name": "Leviathan's Molar",
+   "text": "Thermal Shock the company sets off also strips the Armor plating of every other foe for the round.",
+   "tier": "H",
+   "hoard": "rime"
+  },
+  "rl_canary_cage": {
+   "name": "Foundry Canary Cage",
+   "text": "Plasma the company sets off also lays 2 Static on each foe its Burn splash reaches.",
+   "tier": "H",
+   "hoard": "foundry"
+  },
+  "rl_bathhouse_token": {
+   "name": "Bathhouse Token",
+   "text": "Scald the company sets off leaves Vulnerable for 2 rounds, and the hero who set it off heals 3.",
+   "tier": "H",
+   "hoard": "baths"
+  },
+  "rl_brimstone_lamp": {
+   "name": "Brimstone Lamp",
+   "text": "When the company sets off Combust, half the Toxin it used (rounded down) goes back on the foe.",
+   "tier": "H",
+   "hoard": "pits"
+  },
+  "rl_black_wick": {
+   "name": "Black Wick",
+   "text": "A Hollow foe's Burn deals 50% more.",
+   "tier": "H",
+   "hoard": "pyre"
+  },
+  "rl_astrolabe_hand": {
+   "name": "Stilled Astrolabe Hand",
+   "text": "A foe the company hits with Lockdown takes 50% more damage until it next acts.",
+   "tier": "H",
+   "hoard": "spire"
+  },
+  "rl_figurehead_eye": {
+   "name": "Figurehead's Eye",
+   "text": "Shatter on a foe the company Freezes deals double damage, and the frozen foe loses its Block.",
+   "tier": "H",
+   "hoard": "fleet"
+  },
+  "rl_barrow_arm_ring": {
+   "name": "Barrow Arm-Ring",
+   "text": "Cryo-rot the company sets off takes twice the Max HP and lowers the foe's Armor by 1 for the fight.",
+   "tier": "H",
+   "hoard": "barrow"
+  },
+  "rl_last_hours_hand": {
+   "name": "The Last Hour's Hand",
+   "text": "Absolute Zero the company sets off executes foes at twice the usual HP threshold.",
+   "tier": "H",
+   "hoard": "silence"
+  },
+  "rl_wreckers_lantern": {
+   "name": "Wrecker's Lantern",
+   "text": "Electrocute the company sets off lays 2 Static on every foe it reaches.",
+   "tier": "H",
+   "hoard": "coast"
+  },
+  "rl_queens_stinger": {
+   "name": "Hive Queen's Stinger",
+   "text": "When the company sets off Neurotoxin, the foe also takes twice its power as damage, past Block.",
+   "tier": "H",
+   "hoard": "hive"
+  },
+  "rl_torn_sky_antler": {
+   "name": "Antler of the Torn Sky",
+   "text": "Discharge the company sets off goes through Armor as well as Block.",
+   "tier": "H",
+   "hoard": "sky"
+  },
+  "rl_mire_ladle": {
+   "name": "Mire Ladle",
+   "text": "Toxic Pools the company makes last 5 rounds and lay 2 Toxin a round.",
+   "tier": "H",
+   "hoard": "mire"
+  },
+  "rl_garden_seed": {
+   "name": "Seed of the Garden",
+   "text": "Blight the company sets off lasts 3 rounds, and the Blighted foe takes 1 Toxin at the start of each round.",
+   "tier": "H",
+   "hoard": "garden"
+  },
+  "rl_weathervane": {
+   "name": "Weathervane",
+   "text": "Every foe begins each fight with 1 stack of a random course.",
+   "tier": "C"
+  },
+  "rl_salamander_ash": {
+   "name": "Salamander Ash",
+   "text": "Burn on foes deals 1 more each time it ticks.",
+   "tier": "C"
+  },
+  "rl_rime_glass_lens": {
+   "name": "Rime-Glass Lens",
+   "text": "Foes with Weaken take 1 more damage from hits.",
+   "tier": "C"
+  },
+  "rl_cracked_prism": {
+   "name": "Cracked Prism",
+   "text": "A foe bearing 3 or more different courses takes 25% more damage from hits.",
+   "tier": "U"
+  },
+  "rl_lodestone": {
+   "name": "Lodestone",
+   "text": "Whenever the company sets off a Conjunction, every hero gains 3 Block.",
+   "tier": "U"
+  },
+  "rl_copper_coil": {
+   "name": "Copper Coil",
+   "text": "Static on a foe also deals its damage at the end of each round.",
+   "tier": "U"
+  },
+  "rl_lead_ampoule": {
+   "name": "Lead Ampoule",
+   "text": "Every 3 Toxin on a foe makes its hits deal 1 less, up to 3 less.",
+   "tier": "U"
+  },
+  "rl_twin_wick_candle": {
+   "name": "Twin-Wick Candle",
+   "text": "The first Conjunction the company sets off each fight goes off twice.",
+   "tier": "R"
+  },
+  "rl_tithe_penny": {
+   "name": "Tithe Penny",
+   "text": "The first time each round the Vessel tithes, it holds 1 more stack.",
+   "tier": "C",
+   "cls": "vessel"
+  },
+  "rl_alms_dish": {
+   "name": "Alms Dish",
+   "text": "Whenever the Vessel gives stacks back, it gains that much Block.",
+   "tier": "U",
+   "cls": "vessel"
+  },
+  "rl_rusted_gate_key": {
+   "name": "Rusted Gate Key",
+   "text": "Whenever a hero gains Taunt, it gains 4 Block.",
+   "tier": "C"
+  },
+  "rl_church_nail": {
+   "name": "Church Nail",
+   "text": "A hero's Thorns damage also lays 1 Bleed on the attacker.",
+   "tier": "C"
+  },
+  "rl_plumb_bob": {
+   "name": "Mason's Plumb-Bob",
+   "text": "A hero who does not move or get moved in a round keeps half its Block into the next.",
+   "tier": "C"
+  },
+  "rl_iron_hinge": {
+   "name": "Iron Hinge",
+   "text": "Fortified Block grows by 3 each round it is kept.",
+   "tier": "U"
+  },
+  "rl_scolds_bridle": {
+   "name": "Scold's Bridle",
+   "text": "When a hero's Block alone stops a hit completely, the attacker gains 1 Weaken.",
+   "tier": "U"
+  },
+  "rl_wall_rivet": {
+   "name": "Wall Rivet",
+   "text": "At the end of each round, the hero with the most Block spends half of it, up to 12, to deal that much to the foremost foe.",
+   "tier": "R"
+  },
+  "rl_fencers_cuff": {
+   "name": "Fencer's Cuff",
+   "text": "A Finisher's first hit deals 1 more for each Momentum spent.",
+   "tier": "C",
+   "cls": "duelist"
+  },
+  "rl_whetted_spur": {
+   "name": "Whetted Spur",
+   "text": "The first time each round a hero acts twice in a row, it gains 1 more Momentum.",
+   "tier": "C"
+  },
+  "rl_leech_jar": {
+   "name": "Leech Jar",
+   "text": "When a foe with Bleed dies, every hero heals 2.",
+   "tier": "C"
+  },
+  "rl_butchers_hook": {
+   "name": "Butcher's Hook",
+   "text": "Bleed laid on a Marked foe adds 1 more stack.",
+   "tier": "U"
+  },
+  "rl_hangmans_knot": {
+   "name": "Hangman's Knot",
+   "text": "A foe killed by an Execute gives the company 1 vigour next round, up to 2 a round.",
+   "tier": "U"
+  },
+  "rl_drum_of_the_charge": {
+   "name": "Drum of the Charge",
+   "text": "While a hero has 8 or more Momentum, its hits go past Block.",
+   "tier": "R"
+  },
+  "rl_rush_poppet": {
+   "name": "Rush Poppet",
+   "text": "Every foe begins each fight with 2 Hex.",
+   "tier": "C"
+  },
+  "rl_toad_stone": {
+   "name": "Toad-Stone",
+   "text": "A foe counts as Marked while it has 6 or more Hex.",
+   "tier": "C"
+  },
+  "rl_gallows_thread": {
+   "name": "Gallows Thread",
+   "text": "Whenever a foe dies, every other foe gains 2 Doom.",
+   "tier": "U"
+  },
+  "rl_witch_bottle": {
+   "name": "Witch Bottle",
+   "text": "Whenever a card or flask takes ailments off a hero, the foremost foe gains 1 Hex.",
+   "tier": "U"
+  },
+  "rl_black_mirror_shard": {
+   "name": "Black Mirror Shard",
+   "text": "Once each round, the first foe whose attack is Dodged or stopped completely by Block gains 3 Doom.",
+   "tier": "R"
+  },
+  "rl_sundial_gnomon": {
+   "name": "Sundial Gnomon",
+   "text": "A Delayed foe also gains 1 Vulnerable.",
+   "tier": "C",
+   "cls": "oracle"
+  },
+  "rl_almanac_page": {
+   "name": "Almanac Page",
+   "text": "The first Prime laid each fight is 2 more.",
+   "tier": "C"
+  },
+  "rl_scrying_bowl": {
+   "name": "Scrying Bowl",
+   "text": "The first time each round a hero gains Omen, it gains 1 more.",
+   "tier": "U",
+   "cls": "oracle"
+  },
+  "rl_water_clock": {
+   "name": "Water-Clock",
+   "text": "At the start of each round, every hero gains 1 Block for each Prime left unspent last round, up to 4.",
+   "tier": "R"
+  },
+  "rl_ash_urn": {
+   "name": "Ash Urn",
+   "text": "Whenever a hero exhausts a card, it gains 2 Block.",
+   "tier": "C"
+  },
+  "rl_kindling_coal": {
+   "name": "Kindling Coal",
+   "text": "Kindled cards are raised by 2, as if Primed.",
+   "tier": "C"
+  },
+  "rl_charnel_lamp": {
+   "name": "Charnel Lamp",
+   "text": "The first time each round a hero exhausts a card, it draws 1 more card next round.",
+   "tier": "C"
+  },
+  "rl_pyre_tongs": {
+   "name": "Pyre Tongs",
+   "text": "Wake cards cost 1 less.",
+   "tier": "U"
+  },
+  "rl_bone_dice": {
+   "name": "Bone Dice",
+   "text": "When 3 or more cards are exhausted in one Ordo (cards given up to Offer count), the company has +1 vigour next round.",
+   "tier": "R"
+  },
+  "rl_wax_seal": {
+   "name": "Wax Seal",
+   "text": "Each flask used also heals the hero in rank I by 3.",
+   "tier": "C"
+  },
+  "rl_cork_bandolier": {
+   "name": "Cork Bandolier",
+   "text": "The belt holds 1 more flask.",
+   "tier": "U"
+  },
+  "rl_dosing_spoon": {
+   "name": "Dosing Spoon",
+   "text": "Dosed cards also count a flask used last round.",
+   "tier": "U"
+  },
+  "rl_glassblowers_pipe": {
+   "name": "Glass-Blower's Pipe",
+   "text": "The first flask used each round takes effect twice.",
+   "tier": "R"
+  },
+  "rl_retainers_purse": {
+   "name": "Retainer's Purse",
+   "text": "At round end, each hero keeps its costliest card left in hand.",
+   "tier": "C"
+  },
+  "rl_cutpurses_thimble": {
+   "name": "Cutpurse's Thimble",
+   "text": "The hero in rank I draws 1 more card each round.",
+   "tier": "C"
+  },
+  "rl_tally_stick": {
+   "name": "Tally Stick",
+   "text": "Up to 1 vigour left unspent at round end carries over to the next round, on top of any Bank.",
+   "tier": "U"
+  },
+  "rl_hour_candle": {
+   "name": "Notched Hour-Candle",
+   "text": "On round 3, and every 3rd round after, the company has +2 vigour.",
+   "tier": "R"
+  },
+  "rl_rope_pin": {
+   "name": "Rope Pin",
+   "text": "Whenever two heroes Swap, both gain 3 Block.",
+   "tier": "C"
+  },
+  "rl_rearguard_horn": {
+   "name": "Rearguard Horn",
+   "text": "The hero in the last rank gains 1 Dodge at the start of each round.",
+   "tier": "U"
+  },
+  "rl_spurred_boot": {
+   "name": "Spurred Boot",
+   "text": "The first time each round a hero Advances itself, it gains 1 Might, up to 3 a fight.",
+   "tier": "U"
+  },
+  "rl_ash_cross": {
+   "name": "Pilgrim's Ash Cross",
+   "text": "Whenever a foe dies, every hero sheds 2 stress.",
+   "tier": "C"
+  },
+  "rl_flagellants_scourge": {
+   "name": "Flagellant's Scourge",
+   "text": "A hero at 50 stress or more deals 2 more damage with hits.",
+   "tier": "U"
+  },
+  "rl_last_rites_oil": {
+   "name": "Last Rites Oil",
+   "text": "The first time each fight any hero reaches Death's Door, every other hero sheds 10 stress.",
+   "tier": "U"
+  },
+  "rl_coffin_nail": {
+   "name": "Coffin Nail",
+   "text": "The first time each fight a hero is healed off Death's Door, it gains 2 Might for the rest of the fight.",
+   "tier": "U"
+  },
+  "rl_grave_dirt_locket": {
+   "name": "Grave-Dirt Locket",
+   "text": "A hero at Death's Door deals 50% more damage.",
+   "tier": "R"
+  },
+  "rl_lantern_hook": {
+   "name": "Wayfarer's Lantern Hook",
+   "text": "Scouting costs no light once on each layer.",
+   "tier": "C"
+  },
+  "rl_cartographers_needle": {
+   "name": "Cartographer's Needle",
+   "text": "Elite rooms show on the map from the start.",
+   "tier": "C"
+  },
+  "rl_fences_thumb_ring": {
+   "name": "Fence's Thumb-Ring",
+   "text": "Merchants charge 20% less.",
+   "tier": "C"
+  },
+  "rl_field_kettle": {
+   "name": "Field Kettle",
+   "text": "Resting at a camp heals 40% of max HP instead of 30%.",
+   "tier": "C"
+  },
+  "rl_candle_stub": {
+   "name": "Shrine Candle Stub",
+   "text": "Praying at a shrine costs no gold.",
+   "tier": "C"
+  },
+  "rl_pry_bar_tip": {
+   "name": "Pry-Bar Tip",
+   "text": "Hidden caches open without tools.",
+   "tier": "U"
+  },
+  "rl_bounty_ribbon": {
+   "name": "Bounty Ribbon",
+   "text": "Each elite fight won pays 30 more gold, and 10 more Ostia when the descent ends.",
+   "tier": "U"
+  },
+  "rl_moneylenders_scale": {
+   "name": "Moneylender's Scale",
+   "text": "Gold from fights is doubled. Merchants charge 50% more, and Fenn melts only half your gold into Ostia.",
+   "tier": "U",
+   "gold_mult": 2.0
+  },
+  "rl_hair_shirt": {
+   "name": "Hair Shirt",
+   "text": "Every hero begins each fight with 2 Might and 5 stress. Heroes shed no stress at camps.",
+   "tier": "U",
+   "start": [
+    {
+     "t": "status",
+     "n": 2,
+     "s": "might",
+     "to": "self"
+    },
+    {
+     "t": "stress",
+     "n": 5
+    }
+   ]
+  },
+  "rl_weeping_icon": {
+   "name": "Weeping Icon",
+   "text": "Every hero heals 2 at the start of each round and gains 3 stress.",
+   "tier": "U",
+   "round": [
+    {
+     "t": "heal",
+     "n": 2
+    },
+    {
+     "t": "stress",
+     "n": 3
+    }
+   ]
+  },
+  "rl_gamblers_teeth": {
+   "name": "Gambler's Teeth",
+   "text": "The company has +1 vigour every round. Every foe has 2 Might.",
+   "tier": "R"
+  },
+  "rl_martyrs_chain": {
+   "name": "Martyr's Chain",
+   "text": "Every hero's hits deal 3 more. Heroes cannot be healed during fights.",
+   "tier": "R"
   }
  },
  "consumables": [

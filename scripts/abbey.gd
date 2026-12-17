@@ -652,7 +652,7 @@ static func refresh_stocks() -> void:
 		rpool.erase(rn)
 		runes.append(rn)
 	var relics := []
-	var free: Array = Run.C.relics.keys().filter(func(k): return not m.relics.has(k))
+	var free: Array = Run.C.relics.keys().filter(func(k): return not m.relics.has(k) and String(Run.C.relics[k].get("hoard", "")) == "")
 	free.shuffle()
 	for id in free.slice(0, int(A.sacristy.relic_stock)):
 		relics.append({"id": id, "price": int(A.sacristy.relic_price[0]) + randi() % (int(A.sacristy.relic_price[1]) - int(A.sacristy.relic_price[0]) + 1)})
@@ -721,6 +721,8 @@ static func return_home() -> Dictionary:
 			out.lines.append("A veiled relic is brought to Sister Ide.")
 	m.carried = m.carried.filter(func(id): return m.relics.has(id))
 	var g := int(r.get("gold", 0)) / int(A.gold_rate)
+	if r.get("relics", []).has("rl_moneylenders_scale"):
+		g /= 2   # the Moneylender's Scale: Fenn melts only half the gold
 	if String(r.get("outcome", "")) == "abandoned":
 		g = int(g * float(A.get("abandon", {}).get("gold_mult", 0.5)))   # a descent given up: Fenn gives half
 	if g > 0:

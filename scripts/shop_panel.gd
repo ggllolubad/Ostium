@@ -482,7 +482,9 @@ func _slot(pos: Vector2, d: float, icon: String, cb: Callable, state := "", tip 
 
 func _icon(id: String, pos: Vector2, sz: Vector2, parent: Node = null) -> TextureRect:
 	var t := TextureRect.new()
-	var p := "res://assets/art/icons/%s.png" % id
+	var p := UiStyle.icon_path(id)   # a relic not yet drawn shows the sealed bundle
+	if p == "":
+		p = "res://assets/art/icons/%s.png" % id
 	t.texture = Lighting.tex_at(p)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

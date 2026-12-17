@@ -1993,7 +1993,7 @@ func show_merchant() -> void:
 		if f.get("sold", false):
 			continue
 		var ff: Dictionary = f
-		_ware(f.card, Data.CARDS[f.card].name, "belt flask · %d of %d loops filled" % [Run.r.belt.size(), int(Run.r.belt_max)], int(f.price), Vector2(cols[1][0], y), cols[1][1], func(): _buy_flask(ff), Data.CARDS[f.card].text)
+		_ware(f.card, Data.CARDS[f.card].name, "belt flask · %d of %d loops filled" % [Run.r.belt.size(), Run.belt_max()], int(f.price), Vector2(cols[1][0], y), cols[1][1], func(): _buy_flask(ff), Data.CARDS[f.card].text)
 		y += rh
 	var words := {"food": ["Bread", "one camp's food"], "light": ["Candles", "light for scouting and the dark"], "medicine": ["Tinctures", "treat an injury"], "tools": ["Tools", "open a hidden cache"]}
 	for k in st.supplies:
@@ -2128,7 +2128,7 @@ func _buy_relic(rl: Dictionary) -> void:
 	show_merchant()
 
 func _buy_flask(f: Dictionary) -> void:
-	if Run.r.belt.size() >= int(Run.r.belt_max):
+	if Run.r.belt.size() >= Run.belt_max():
 		_toast("The belt is full.")
 		return
 	if not Run.spend(f.price):

@@ -432,7 +432,7 @@ static func combat_setup() -> Dictionary:
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
 	foe_hp *= wdiff
 	foe_dmg *= wdiff
-	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
+	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
 
 ## The company's standing order, front rank first, as indices into r.heroes. Swaps and pushes in a fight carry
@@ -530,6 +530,9 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 		return sum
 	var tier: String = node.get("tier", "foe")
 	var gold: int = {"foe": 18, "elite": 42, "guardian": 60, "boss": 100}.get(tier, 18) + rint(10)
+	if tier == "elite" and has_relic("rl_bounty_ribbon"):
+		gold += 30
+		r.bounties = int(r.get("bounties", 0)) + 1   # each pays 10 Ostia when the descent ends
 	gold = int(gold * gold_mult())
 	r.gold += gold
 	sum.gold = gold
@@ -715,21 +718,62 @@ static func gear_drop(tier := "foe") -> Dictionary:
 			cand.append(id)
 	return {"id": pick(cand), "runes": []}
 
-static func relic_drop() -> String:
-	var cand := []
+## Relics the company can be offered (2026-12-16): not held, not a hoard relic (those come only from a ruler's hoard),
+## and a calling relic only when that calling is in the company.
+static func relic_pool() -> Array:
+	var keys := {}
+	for h in r.get("heroes", []):
+		if not h.get("dead", false):
+			keys[String(h.key)] = true
+	var out := []
 	for id in C.relics:
-		if not r.relics.has(id):
-			cand.append(id)
-	return pick(cand) if cand.size() > 0 else ""
+		var rl: Dictionary = C.relics[id]
+		if r.relics.has(id) or String(rl.get("hoard", "")) != "":
+			continue
+		if String(rl.get("cls", "")) != "" and not keys.has(String(rl.cls)):
+			continue
+		out.append(id)
+	return out
+
+## Drop weight by tier: Common 6, Uncommon 3, Rare 1.
+const RELIC_WEIGHT := {"C": 6, "U": 3, "R": 1}
+## What a relic costs at a merchant, by tier.
+const RELIC_PRICE := {"C": 120, "U": 160, "R": 220}
+
+static func relic_drop() -> String:
+	var cand := relic_pool()
+	if cand.is_empty():
+		return ""
+	var total := 0
+	for id in cand:
+		total += int(RELIC_WEIGHT.get(String(C.relics[id].get("tier", "C")), 6))
+	var roll := rnd() * total
+	for id in cand:
+		roll -= int(RELIC_WEIGHT.get(String(C.relics[id].get("tier", "C")), 6))
+		if roll < 0:
+			return id
+	return cand[-1]
 
 ## True while the company can be given a relic: under its cap, and one is left that it does not hold.
 static func relic_left() -> bool:
-	if r.relics.size() >= relic_cap():
-		return false
-	for id in C.relics:
-		if not r.relics.has(id):
-			return true
-	return false
+	return r.relics.size() < relic_cap() and not relic_pool().is_empty()
+
+## True while the company carries the relic (for the relics read outside fights: prices, camps, the map).
+static func has_relic(id: String) -> bool:
+	return not r.is_empty() and r.get("relics", []).has(id)
+
+## The belt's size on this descent (the Cork Bandolier adds a loop).
+static func belt_max() -> int:
+	return int(r.get("belt_max", 3)) + (1 if has_relic("rl_cork_bandolier") else 0)
+
+## A merchant's price: the vow on prices, then the Fence's Thumb-Ring (20% less) and the Moneylender's Scale (50% more).
+static func shop_price(base: int) -> int:
+	var m := 1.0
+	if has_relic("rl_fences_thumb_ring"):
+		m *= 0.8
+	if has_relic("rl_moneylenders_scale"):
+		m *= 1.5
+	return int(round(price(base) * m))
 
 ## How many relics a company can hold at once on a descent (carried down and found). It grows with the worlds cleared
 ## (Cole, 2026-12-10), as Threat does; it used to grow with every won descent of any shape, so a company could hold 10
@@ -886,17 +930,22 @@ static func back_nodes() -> Array:
 
 static func _reveal(extra := 0) -> void:
 	var L := current_layer()
+	var needle := has_relic("rl_cartographers_needle")   # elite rooms show from the start
 	for id in r.map.nodes:
 		var n: Dictionary = r.map.nodes[id]
-		if n.layer <= L + 1 + extra:
+		if n.layer <= L + 1 + extra or (needle and String(n.get("type", "")) == "elite"):
 			n.revealed = true
 
 static func scout_cost() -> int:
+	if has_relic("rl_lantern_hook") and int(r.get("scout_free", -1)) != current_layer():
+		return 0   # the Wayfarer's Lantern Hook: once on each layer, scouting is free
 	return int(shape().get("scout_cost", 1))
 
 static func scout() -> bool:
 	if r.supplies.light < scout_cost():
 		return false
+	if scout_cost() == 0 and has_relic("rl_lantern_hook"):
+		r.scout_free = current_layer()
 	r.supplies.light -= scout_cost()
 	_reveal(int(shape().get("scout_reveal", 3)))
 	say("You spend light to scout ahead.")
@@ -1046,13 +1095,15 @@ static func field_camp(choice: String) -> String:
 	r.supplies.food -= 2
 	r.visited_camp = true   # read by the "win a descent without making camp" card unlock
 	var mult := 0.5 if has_asc("a_heal") else 1.0
+	var rest := 0.4 if has_relic("rl_field_kettle") else 0.3   # the Field Kettle
+	var calm := 0.0 if has_relic("rl_hair_shirt") else 1.0   # the Hair Shirt: no stress shed at camps
 	for h in living():
 		if choice == "rest":
 			# a night's sleep eases the nerves a little too (playtest 2026-12-01: resting left stress untouched)
-			h.hp = min(max_hp(h), h.hp + int(max_hp(h) * 0.3 * mult))
-			h.stress = max(0, h.stress - int(10 * mult))
+			h.hp = min(max_hp(h), h.hp + int(max_hp(h) * rest * mult))
+			h.stress = max(0, h.stress - int(10 * mult * calm))
 		else:
-			h.stress = max(0, h.stress - int(25 * mult))
+			h.stress = max(0, h.stress - int(25 * mult * calm))
 	save()
 	return "The company sleeps. Wounds close and nerves settle a little." if choice == "rest" else "The company talks through the night. Stress eases."
 
@@ -1171,16 +1222,16 @@ static func merchant_stock() -> Dictionary:
 	var cards := []
 	for h in living():
 		for c in card_choices(h, 2):
-			cards.append({"hero": r.heroes.find(h), "card": c, "price": price({"C": 45, "U": 70, "R": 110, "X": 85, "N": 60, "W": 70, "L": 150}.get(Data.CARDS[c].rarity, 60))})
+			cards.append({"hero": r.heroes.find(h), "card": c, "price": shop_price({"C": 45, "U": 70, "R": 110, "X": 85, "N": 60, "W": 70, "L": 150}.get(Data.CARDS[c].rarity, 60))})
 	var gear := []
 	for i in 3:
 		var it := gear_drop()
-		gear.append({"item": it, "price": price({"C": 50, "U": 85, "R": 140}[C.gear[it.id].rarity])})
+		gear.append({"item": it, "price": shop_price({"C": 50, "U": 85, "R": 140}[C.gear[it.id].rarity])})
 	var relic := relic_drop()
 	Telemetry.shop_stock(cards)
-	var stock := {"cards": cards, "gear": gear, "relic": {"id": relic, "price": price(150)} if relic != "" else {}, "rune": {"id": pick(C.runes.keys()), "price": price(60)},
-		"flasks": [{"card": pick(C.consumables), "price": price(25)}, {"card": pick(C.consumables), "price": price(25)}],
-		"supplies": {"food": price(10), "light": price(12), "medicine": price(30), "tools": price(25)}}
+	var stock := {"cards": cards, "gear": gear, "relic": {"id": relic, "price": shop_price(int(RELIC_PRICE.get(String(C.relics[relic].get("tier", "C")), 150)))} if relic != "" else {}, "rune": {"id": pick(C.runes.keys()), "price": shop_price(60)},
+		"flasks": [{"card": pick(C.consumables), "price": shop_price(25)}, {"card": pick(C.consumables), "price": shop_price(25)}],
+		"supplies": {"food": shop_price(10), "light": shop_price(12), "medicine": shop_price(30), "tools": shop_price(25)}}
 	n.stock = stock
 	return stock
 
@@ -1230,7 +1281,7 @@ static func shrine(choice: String) -> String:
 			save()
 			return "You look into the font, and something looks back. When the water stills, there is %s on the bottom." % C.gear[it.id].name
 		"prayer":
-			if not spend(price(30)):
+			if not spend(0 if has_relic("rl_candle_stub") else price(30)):   # the Shrine Candle Stub
 				return "Not enough gold."
 			for h in living():
 				var hp0 := int(h.hp)
@@ -1405,9 +1456,11 @@ static func _gain_supply(k: String, n: int) -> void:
 
 static func hidden_cache() -> String:
 	gains = []
-	if r.supplies.tools <= 0:
+	var bar := has_relic("rl_pry_bar_tip")   # the Pry-Bar Tip opens it without tools
+	if r.supplies.tools <= 0 and not bar:
 		return "A hidden cache, sealed. You have no tools to open it."
-	r.supplies.tools -= 1
+	if not bar:
+		r.supplies.tools -= 1
 	var g := 40 + rint(40)
 	r.gold += g
 	_gain("gold", "%d gold" % g, "Spend it at merchants and the camp.")
@@ -1528,6 +1581,7 @@ static func end_run() -> int:
 	var depth := current_layer()
 	var o := 4 * depth + 20 * int(r.elites_won) + (60 if r.outcome == "victory" else 0)
 	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12
+	o += 10 * int(r.get("bounties", 0))   # the Bounty Ribbon
 	if r.outcome == "victory":
 		var keys := {}
 		for h in r.heroes:
@@ -1604,9 +1658,17 @@ static func _ruler_hoard() -> int:
 	var held: Dictionary = meta.get("relics", {})
 	meta["relics"] = held
 	var cand := []
+	var own := ""
 	for id in C.relics:
-		if not held.has(id) and not r.relics.has(id):
-			cand.append(id)
+		if held.has(id) or r.relics.has(id):
+			continue
+		var hw := String(C.relics[id].get("hoard", ""))
+		if hw == String(r.get("world", "")):
+			own = id   # this world's own hoard relic comes first
+		elif hw == "":
+			cand.append(id)   # then any relic the abbey lacks; other worlds' hoard relics wait for their rulers
+	if own != "":
+		cand = [own]
 	var lines: Array = r.get("gift_lines", [])
 	if cand.is_empty():
 		lines.append("The ruler's hoard holds nothing the abbey lacks; Fenn melts it down for %d ostia." % HOARD_OSTIA)
@@ -1645,7 +1707,7 @@ static func _board_payout() -> float:
 			"relic":
 				var cand := []
 				for id in C.relics:
-					if not meta.relics.has(id):
+					if not meta.relics.has(id) and String(C.relics[id].get("hoard", "")) == "":
 						cand.append(id)
 				if not cand.is_empty():
 					var id: String = pick(cand)

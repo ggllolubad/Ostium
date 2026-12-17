@@ -138,13 +138,22 @@ static var _icons := {}
 ## Engraved icon for an item, status, element, node or supply (res://assets/art/icons/<id>.png); null if none.
 static func icon(id: String) -> Texture2D:
 	if not _icons.has(id):
-		var p := "res://assets/art/icons/%s.png" % id
-		_icons[id] = load(p) if ResourceLoader.exists(p) else null
+		_icons[id] = load(icon_path(id)) if icon_path(id) != "" else null
 	return _icons[id]
+
+## Where an icon's picture is. A relic whose art has not been drawn yet shows the sealed bundle (rl_placeholder);
+## "" when there is no picture.
+static func icon_path(id: String) -> String:
+	var p := "res://assets/art/icons/%s.png" % id
+	if ResourceLoader.exists(p):
+		return p
+	if id.begins_with("rl_"):
+		return "res://assets/art/icons/rl_placeholder.png"
+	return ""
 
 ## BBCode image tag for an icon, or "" when the icon does not exist.
 static func icon_tag(id: String, px := 22) -> String:
-	return "[img=%dx%d]res://assets/art/icons/%s.png[/img]" % [px, px, id] if icon(id) != null else ""
+	return "[img=%dx%d]%s[/img]" % [px, px, icon_path(id)] if icon(id) != null else ""
 
 ## A TextureRect showing an icon, for panels.
 static func icon_rect(id: String, pos: Vector2, px := 64) -> TextureRect:

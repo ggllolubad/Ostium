@@ -122,6 +122,9 @@ static func new_state_run(setup: Dictionary, enemy_keys: Array, seed: int) -> Di
 		e.hp = e.max_hp
 		e.st.might += int(setup.get("foe_might", 0))
 	s.setup = setup
+	s.relics = setup.get("relics", []).duplicate()
+	for e in s.enemies:
+		Relics.foe_enters(s, e)   # "every foe" relics (Gambler's Teeth, Rush Poppet, Weathervane)
 	s.world = setup.get("world", "")
 	s.foe_dmg = float(setup.get("foe_dmg", 1.0))
 	s.belt = setup.get("belt", []).duplicate()
@@ -236,8 +239,9 @@ static func start_round(s: Dictionary) -> void:
 	for u in s.heroes:
 		if u.st.fortify > 0:
 			u.st.fortify -= 1
+			u.block = Relics.block_at_round(s, u, true)
 		else:
-			u.block = 0
+			u.block = Relics.block_at_round(s, u, false)
 	for h in s.heroes:
 		if int(h.st.stun) > 0 or int(h.st.freeze) > 0:
 			h.st.tenacity = max(int(h.st.tenacity), TENACITY_HERO)   # this round is lost: the next one cannot be
@@ -246,10 +250,11 @@ static func start_round(s: Dictionary) -> void:
 		h.flask_round = false
 		h.lost_round = 0
 		h.took_round = {}
+	s.flasks_last = int(s.get("flasks_used", 0))   # read by the Dosing Spoon
 	s.flasks_used = 0
 	s.belt += s.get("belt_next", [])
 	s.belt_next = []
-	s.energy = int(s.get("vigour_base", 2 * s.heroes.size())) + s.bonus_energy
+	s.energy = int(s.get("vigour_base", 2 * s.heroes.size())) + s.bonus_energy + Relics.round_vigour(s)
 	s.carried = s.bonus_energy   # vigour brought into this round by Bank or next-round vigour
 	s.bonus_energy = 0
 	var setup: Dictionary = s.get("setup", {})
@@ -257,8 +262,9 @@ static func start_round(s: Dictionary) -> void:
 		s.energy += int(setup.get("energy", 0))
 		for h in s.heroes:
 			h.bonus_draw += int(h.get("stats", {}).get("draw", 0))
+	Relics.round_start(s, prime_kept)
 	for h in s.heroes:
-		_draw(s, h, int(RULES.draw) + h.bonus_draw + (1 if h.get("virtue", "") == "vigilant" else 0))
+		_draw(s, h, int(RULES.draw) + h.bonus_draw + (1 if h.get("virtue", "") == "vigilant" else 0) + Relics.extra_draw(s, h))
 		h.bonus_draw = 0
 		if h.get("virtue", "") == "stalwart":
 			_gain_block(s, h, 6)
@@ -606,6 +612,8 @@ static func cost_of(s: Dictionary, h: Dictionary, cid: String) -> int:
 		if cl.has("max"):
 			off = min(off, int(cl.max))
 		cost -= off
+	if c.get("kw", []).has("Wake"):
+		cost -= Relics.wake_off(s)   # Pyre Tongs
 	if cost > 0 and not h.is_empty() and h.st.get("thrift", 0) > 0:
 		cost -= 1
 	return max(0, cost)
@@ -829,6 +837,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		_log(s, "%s gives %s to the fire for %s." % [h.get("name", "?"), " and ".join(names), c.name])
 	if burning:
 		s.ordo_burnt = burnt_before + 1   # a fizzled card burns too: it is in the pile either way
+	Relics.exhausted(s, h, given.size() + (1 if burning else 0), int(s.get("ordo_burnt", 0)) - given.size() - (1 if burning else 0))
 	if not a.get("echo", false):
 		s.ordo_pos = int(s.get("ordo_pos", 0)) + 1   # a fizzled card still holds its place, so the true last reads last
 	if reason != "":
@@ -845,6 +854,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	if s.last_actor == h.id:
 		_add_status(s, h, h, "momentum", 1, true)
 		Paths.momentum_chain(s, h)
+		Relics.chained(s, h)
 	if s.last_actor == -1:
 		s.first_actor = h.id
 	s.last_actor = h.id
@@ -854,6 +864,9 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		"follow": a.get("target", -1) != -1 and a.get("target", -1) == s.last_target,
 		"burnt": burnt_before, "burning": burning, "offered": given.size(), "offered_cost": _cost_sum(given),
 		"cost": int(a.get("cost", 0)), "base_cost": max(0, int(c.cost)), "handoff": handoff, "heroes_before": s.get("ordo_heroes", []).size() - (1 if s.get("ordo_heroes", []).has(h.id) else 0)}
+	var relic_prime: int = 0 if a.get("echo", false) else Relics.card_prime(s, c)   # Kindling Coal
+	ctx.prime = int(ctx.prime) + relic_prime
+	ctx.first_bonus = 0 if a.get("echo", false) else Relics.finisher_bonus(s, h, c)   # Fencer's Cuff
 	var thrifted: bool = a.get("thrift", false) if a.has("thrift") else (int(c.cost) > 0 and int(a.get("cost", 0)) < int(c.cost))
 	if a.get("source", "") == "hand" and h.st.get("thrift", 0) > 0 and not a.get("echo", false) and thrifted:
 		h.st.thrift -= 1   # Thrift: this card was planned at 1 less (a free card does not spend it)
@@ -882,6 +895,9 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 			tu.st.twice = 0
 	var prime0: int = int(ctx.get("prime", 0))
 	_exec(s, h, c, targets, ctx, neuro)
+	if a.get("source", "") == "belt" and Relics.flask_used(s) and s.outcome == "" and not h.dead:
+		_ev(s, {"t": "status", "unit": h.id, "text": "Glass-Blower's Pipe: again"})
+		_exec(s, h, c, _targets_for(s, h, c, a), {"x": 0, "half": false, "prime": 0}, false)
 	if not a.get("echo", false):
 		_grew(s, grow_key)
 	if not opened.is_empty() and not opened.dead and not h.dead and s.outcome == "":
@@ -899,7 +915,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		if ctx.get("prime_used", false):
 			_prime_spent(s, int(ctx.prime))
 		elif not a.get("echo", false):
-			s.prime += int(ctx.prime)   # Prime this action could not use carries to the next one (Gate 3)
+			s.prime += max(0, int(ctx.prime) - relic_prime)   # Prime this action could not use carries to the next one (Gate 3)
 	s.last_target = a.get("target", -1)
 	h.played += 1
 	if not a.get("echo", false):
@@ -1070,6 +1086,7 @@ static func _enemy_act(s: Dictionary, id: int) -> void:
 	if e.postponed:
 		_ev(s, {"t": "status", "unit": e.id, "text": "Waits"})
 		return
+	e.astrolabe = false   # the Stilled Astrolabe Hand's opening lasts until the foe next acts
 	Paths.foe_turn(s, e)
 	if e.dead or s.outcome != "":
 		return
@@ -1102,6 +1119,7 @@ static func _enemy_act(s: Dictionary, id: int) -> void:
 	var name: String = intent.name
 	if e.st.silence > 0:
 		e.st.silence = 0
+		e.st.tenacity = TENACITY_FOE   # Drown is a lost action like Stun and Freeze (Cole, 2026-12-16)
 		fx = [{"t": "dmg", "n": 3}]
 		name = "Choked Blow"
 	elif e.st.neuro > 0:
@@ -1293,7 +1311,7 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 				if not e.dead and e.elements.frost > 0:
 					n += 1
 			return n
-		"flasks_used": return s.get("flasks_used", 0)
+		"flasks_used": return Relics.flasks_counted(s)
 	if u.is_empty():
 		return 0
 	match key:
@@ -1378,9 +1396,16 @@ static func q(s: Dictionary, actor: Dictionary, t: Dictionary, name: String, ctx
 		return u.elements[key]
 	if key.begins_with("held_") and Data.ELEMENTS.has(key.substr(5)):
 		return u.get("held", {}).get(key.substr(5), 0)
+	if key == "mark":
+		return marked(s, u)
 	if u.st.has(key):
 		return u.st[key]
 	return 0
+
+## A unit's Mark, counting Toad-Stone (a foe with 6 or more Hex counts as Marked).
+static func marked(s: Dictionary, u: Dictionary) -> int:
+	var m: int = int(u.get("st", {}).get("mark", 0))
+	return m if m > 0 else (1 if Relics.toad_marked(s, u) else 0)
 
 static func cond(s: Dictionary, actor: Dictionary, t: Dictionary, c: String, ctx: Dictionary) -> bool:
 	if c == "":
@@ -1584,7 +1609,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					break
 				if n + int(ctx.prime) <= 0:
 					break   # a hit of nothing does not land: no Might, no Dodge spent, no Thorns or Riposte
-				var amount: int = n + _take_prime(ctx)   # Prime: every hit on every target (Cole, 2026-12-11)
+				var amount: int = n + _take_prime(ctx) + int(ctx.get("first_bonus", 0))   # Prime: every hit on every target (Cole, 2026-12-11)
+				ctx.first_bonus = 0   # Fencer's Cuff: the Finisher's first hit only
 				if tt.get("flags", []).has("swarm"):
 					# Swarm: single-target hits deal half, hits on every foe deal 50% more
 					var wide: bool = c.get("target", "") == "all_enemies" or fx.get("to", "") == "all_enemies"
@@ -1596,9 +1622,10 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				if fx.has("lifesteal") and dealt > 0:
 					_heal(s, actor, int(ceil(dealt * float(fx.lifesteal) / 100.0)))
 		"coup":
-			var d: int = 4 + 4 * actor.st.momentum
+			var d: int = 4 + 4 * actor.st.momentum + int(ctx.get("first_bonus", 0))
+			ctx.first_bonus = 0
 			actor.st.momentum = Paths.momentum_kept(actor, int(actor.st.momentum))
-			if t.st.mark > 0:
+			if marked(s, t) > 0:
 				d *= 2
 				t.st.mark = 0
 			if ctx.half:
@@ -1679,7 +1706,10 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 		"pull":
 			_move(s, t, -max(1, n))
 		"advance":
+			var r0 := rank_of(s, t)
 			_move(s, t, -max(1, n))
+			if t == actor and rank_of(s, t) < r0:
+				Relics.advanced(s, t)   # Spurred Boot
 		"retreat":
 			_move(s, t, max(1, n))
 		"to_front":
@@ -1695,6 +1725,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.moved = true
 				_ev(s, {"t": "move", "unit": actor.id})
 				_log(s, "%s swaps with %s." % [actor.name, t.name])
+				Relics.swapped(s, actor, t)   # Rope Pin
 		"guard":
 			if t != actor:
 				t.guarded_by = actor.id
@@ -1710,13 +1741,14 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				best.guard_fresh = actor.side == "enemy"
 				_ev(s, {"t": "status", "unit": best.id, "text": "Guarded"})
 		"prime":
+			n += Relics.prime_bonus(s, actor)   # Almanac Page
 			s.prime += n
 			if actor.side == "hero":
 				tally(s, "prime", n)
 			_ev(s, {"t": "status", "unit": actor.id, "text": "Prime +%d" % n})
 			_log(s, "%s primes the next action (+%d)." % [actor.name, n])
 		"bash_stun":
-			if t.st.mark > 0 or t.moved:
+			if marked(s, t) > 0 or t.moved:
 				_add_status(s, actor, t, "stun", 1, false)
 		"heal":
 			_heal(s, t, n + _take_prime(ctx, "h%d" % int(t.id)))
@@ -1861,6 +1893,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_ev(s, {"t": "element", "unit": t.id, "e": fx.e, "n": amount})
 		"cleanse":
 			var left: int = max(1, n)
+			var left0: int = left
 			for el in Data.ELEMENTS:
 				var r: int = min(left, t.elements[el])
 				t.elements[el] -= r
@@ -1870,6 +1903,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				t.st[k] -= r
 				left -= r
 			_ev(s, {"t": "status", "unit": t.id, "text": "Cleansed"})
+			if actor.get("side", "") == "hero":
+				Relics.cleansed_hero(s, t, left0 - left)   # Witch Bottle
 		"transfer":
 			var src: Dictionary = actor
 			if fx.get("from", "self") == "ally_most":
@@ -1900,6 +1935,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					t.st[a[1]] = t.st.get(a[1], 0) + int(a[2])
 					src.st[a[1]] = 0
 			ctx.consumed += moved
+			if actor.get("side", "") == "hero":
+				Relics.cleansed_hero(s, src, moved)   # Witch Bottle: ailments taken off a hero
 			_ev(s, {"t": "status", "unit": t.id, "text": "Transferred %d" % moved})
 			_log(s, "%s transfers %d afflictions onto %s." % [actor.name, moved, t.name])
 		"execute":
@@ -1918,6 +1955,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				ctx.killed = true
 				if actor.side == "hero":
 					tally(s, "execute")   # starting-deck task
+					Relics.executed(s)   # Hangman's Knot
 				_rite_fire(s, "execute", {})
 		"delay":
 			_delay(s, t, actor)
@@ -1942,6 +1980,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_gain_block(s, actor, amount)
 				Paths.block_taken(s, actor, t, amount)
 		"omen":
+			n += Relics.omen_bonus(s, actor)   # Scrying Bowl
 			actor.omen = actor.get("omen", 0) + n
 			if actor.side == "hero":
 				tally(s, "omen", n)
@@ -2012,6 +2051,8 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 				_apply_element(s, actor, t, el, amt, Paths.give_attr(actor, el, fx.get("attr", "stable")))
 				Paths.gave(s, actor, t, el, amt, 0)
 			Paths.gave(s, actor, t, "", 0, gave)
+			if actor.get("key", "") == "vessel":
+				Relics.gave_back(s, actor, gave)   # Alms Dish
 			ctx.consumed += gave
 			if t.side == "enemy" and gave > 0:
 				tally(s, "given", gave)   # starting-deck task: stacks given to foes
@@ -2153,6 +2194,7 @@ static func _delay(s: Dictionary, t: Dictionary, actor := {}) -> void:
 		t.delay_weak = Paths.delay_weakens(actor)
 		t.st.tenacity = max(int(t.st.tenacity), TENACITY_FOE)
 		_ev(s, {"t": "status", "unit": t.id, "text": "Delayed"})
+		Relics.delayed(s, actor, t)   # Sundial Gnomon
 		_log(s, "%s's action is put off to next round, when it comes on top of that round's own." % t.name)
 
 static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, physical: bool, opts: Dictionary) -> int:
@@ -2162,8 +2204,9 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 		t.st.dodge -= 1
 		_ev(s, {"t": "status", "unit": t.id, "text": "Dodged", "sfx": "dodge"})
 		_log(s, "%s dodges." % t.name)
+		Relics.foe_stopped(s, src, t, true)   # Black Mirror Shard
 		return 0
-	var d: int = base + src.st.might - src.elements.frost
+	var d: int = base + src.st.might - src.elements.frost + Relics.hit_mod(s, src, t)
 	if src.st.get("empower", 0) > 0:
 		d += int(src.st.empower)   # a one-shot bonus on the next hit, then spent
 		src.st.empower = 0
@@ -2176,6 +2219,9 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 	d = max(0, d)
 	if t.st.vulnerable > 0:
 		d = int(ceil(d * 1.5))
+	var rm := Relics.hit_mult(s, src, t)
+	if rm != 1.0:
+		d = int(ceil(d * rm))
 	if physical:
 		match t.get("resist", {}).get("physical", ""):
 			"resist": d = int(d * 0.7)
@@ -2189,7 +2235,11 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 			t.st.freeze = 0
 		_ev(s, {"t": "reaction", "unit": t.id, "text": "Shatter", "sfx": "shatter"})
 		_log(s, "%s's ice shatters." % t.name if t.side == "enemy" else "%s shatters free of the ice." % t.name)
-	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false), "magic": not physical})
+	var block0: int = int(t.block)
+	var plate0: int = int(t.get("plate", 0))
+	var dealt := _hurt(s, src, t, d, {"true": opts.get("true", false), "pierce": opts.get("pierce", false) or Relics.pierces(s, src), "magic": not physical})
+	if dealt == 0 and d > 0 and physical and int(t.block) < block0 and int(t.get("plate", 0)) == plate0 and not t.dead:
+		Relics.foe_stopped(s, src, t, false)   # stopped completely by Block alone: Black Mirror Shard, Scold's Bridle
 	if dealt > 0 and t.side == "hero" and src.get("side", "") == "enemy":
 		var hb: Dictionary = t.get("hit_by", {})
 		hb[src.id] = true   # the Last Bastion deck into Ironwarden reads who hit it this round
@@ -2207,6 +2257,7 @@ static func _attack(s: Dictionary, src: Dictionary, t: Dictionary, base: int, ph
 			_log(s, "%s is pierced by thorns." % src.name)
 			_hurt(s, t, src, t.st.thorns + Paths.thorns_bonus(s, t, src), {})
 			Paths.thorns_hit(s, t, src)
+			Relics.thorns_hit(s, t, src)   # Church Nail
 	return dealt
 
 ## Lifetime tallies for the card unlocks (Unlocks): what the company did in this fight, merged into the save after it.
@@ -2308,6 +2359,7 @@ static func _lose_hp(s: Dictionary, u: Dictionary, d: int) -> void:
 			_ev(s, {"t": "dd", "unit": u.id})
 			_log(s, "%s is at Death's Door!" % u.name)
 			Paths.at_deaths_door(s, u)
+			Relics.at_deaths_door(s, u)   # Last Rites Oil
 	else:
 		u.hp -= min(d, _phase_room(u))
 		_check_phase(s, u)
@@ -2377,6 +2429,7 @@ static func _kill(s: Dictionary, u: Dictionary) -> void:
 			for o in s.enemies.duplicate():
 				if not o.dead:
 					_trait(s, o, "ally_death", [o])
+		Relics.foe_died(s, u)
 		_rite_fire(s, "kill", u)
 		# sim test (2026-12-03, off by default): when a ruler falls, its court breaks and flees, so the fight ends with it
 		if RULES.get("court_breaks", false) and String(Data.ENEMIES.get(u.get("key", ""), {}).get("tier", "")) == "boss":
@@ -2408,8 +2461,8 @@ static func _gain_block(s: Dictionary, u: Dictionary, n: int) -> void:
 	_ev(s, {"t": "block", "unit": u.id, "n": g})
 
 static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
-	if u.dead:
-		return
+	if u.dead or not Relics.can_heal(s, u):
+		return   # Martyr's Chain: no healing for the company during fights
 	if u.st.blight > 0:
 		_ev(s, {"t": "status", "unit": u.id, "text": "Blighted"})
 		_log(s, "%s cannot be healed (Blight)." % u.name)
@@ -2417,6 +2470,7 @@ static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
 	var h: int = max(0, n - u.elements.toxin)
 	if u.side == "hero" and u.deaths_door and h > 0:
 		u.deaths_door = false
+		Relics.off_deaths_door(s, u)   # Coffin Nail
 	if u.side == "hero":
 		tally(s, "heal", min(h, int(u.max_hp) - int(u.hp)))
 	u.hp = min(u.max_hp, u.hp + h)
@@ -2435,6 +2489,7 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 		if not t.has("fresh_st"):
 			t.fresh_st = {}
 		t.fresh_st[name] = true
+	n += Relics.status_bonus(s, src, t, name)   # Butcher's Hook
 	match name:
 		"stun":
 			t.st.stun = 1
@@ -2454,6 +2509,7 @@ static func _add_status(s: Dictionary, src: Dictionary, t: Dictionary, name: Str
 			t.st[name] = t.st.get(name, 0) + n
 	if name == "mark" and src.get("side", "") == "hero":
 		Paths.marked(s, src, t)
+	Relics.gained_status(s, t, name)   # Rusted Gate Key
 	if src.get("side", "") == "hero":
 		tally(s, ("status_" if t.side == "enemy" else "buff_") + name, max(1, n))
 	if not quiet:
@@ -2516,7 +2572,7 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if RULES.get("vessel_tithe", true) and src.get("side", "") == "hero" and src.get("key", "") != "vessel" and t.side == "enemy":
 		for hv in s.heroes:
 			if hv.get("key", "") == "vessel" and not hv.dead:
-				_hold(s, hv, e, 1)
+				_hold(s, hv, e, Relics.tithe(s))   # Tithe Penny: 2 the first time each round
 	if src.get("side", "") == "hero" and t.side == "enemy":
 		tally(s, "apply_" + e, n)
 		tally(s, "apply_any", n)
@@ -2528,6 +2584,7 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 			var consumed: int = min(n * 2, t.elements[o])
 			t.elements[o] -= consumed
 			s.reactions_round = s.get("reactions_round", 0) + 1
+			s.last_consumed = consumed   # read by the Brimstone Lamp
 			_reaction(s, src, t, e, o, min(MAX_REACTION_POWER + src.get("st", {}).get("cap", 0), n + consumed) + Paths.used_up_bonus(src, o, consumed))
 			reacted = true
 		if reacted:
@@ -2573,6 +2630,7 @@ static func reaction_key(a: String, b: String) -> String:
 	return "%s+%s" % p
 
 static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, b: String, p: int) -> void:
+	var p_in := p   # the power as it arrived, for the Twin-Wick Candle's second firing
 	if src.get("side", "") == "hero":
 		tally(s, "conj")
 		tally(s, "conj_" + reaction_key(a, b))
@@ -2588,6 +2646,7 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 	if src.get("side", "") == "hero":
 		add_resolve(src, 8)
 		_rite_fire(s, "conjunction", t)
+		Relics.conjunction(s, src)   # Lodestone
 	_log(s, "%s! (%s on %s, power %d)" % [r.name, key.replace("+", " + "), t.name, p])
 	match key:
 		"fire+frost":
@@ -2647,10 +2706,11 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 			elif t.side == "enemy":
 				# Rules v2, rule 6: killed at 2x power HP or less; a ruler with phases left drops to its next phase
 				var az_hp: int = t.hp - int(t.st.get("doom", 0))   # Doom lowers this execute too (Gate 2 decision 1)
-				if az_hp <= p * 2 and _next_threshold_hp(t) > 0:
+				var az_k := Relics.zero_mult(s, src)   # The Last Hour's Hand: 4x for the company
+				if az_hp <= p * az_k and _next_threshold_hp(t) > 0:
 					t.hp = _next_threshold_hp(t)
 					_check_phase(s, t)
-				elif az_hp <= p * 2:
+				elif az_hp <= p * az_k:
 					_kill(s, t)
 				else:
 					_hurt(s, src, t, p, {"magic": true})
@@ -2661,17 +2721,23 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 			for o in side_arr(s, t).duplicate():
 				if o != t and not o.dead and o.elements.water > 0:
 					o.elements.water -= 1
+					o.chained = true   # read by the Wrecker's Lantern
 					_hurt(s, src, o, p, {"magic": true})
 		"lightning+toxin":
 			t.st.neuro = 1
 		"lightning+void":
-			_hurt(s, src, t, 2 * p, {"true": true})
+			_hurt(s, src, t, 2 * p, Relics.discharge_opts(s, src))   # Antler of the Torn Sky: through Armor too
 		"toxin+water":
 			var side: String = t.side
 			s.hazards[side][rank_of(s, t)] = 3
 		"void+water":
 			if t.side == "enemy":
-				t.st.silence = 1
+				# Drown is a lost action, so Tenacity turns it away as it does Stun and Freeze (Cole, 2026-12-16): a foe
+				# cannot be Drowned on two of its actions running
+				if int(t.st.tenacity) > 0:
+					_ev(s, {"t": "status", "unit": t.id, "text": "Tenacity"})
+				else:
+					t.st.silence = 1
 			else:
 				var sn: int = min(p * 3, int(RULES.drown_cap))   # Rules v2, rule 7
 				t.stress = min(200, t.stress + sn)
@@ -2679,6 +2745,10 @@ static func _reaction(s: Dictionary, src: Dictionary, t: Dictionary, a: String, 
 		"toxin+void":
 			t.st.blight = 2
 	Paths.reacted(s, src, t, a, b, p)
+	Relics.hoard(s, src, t, key, p)
+	if Relics.twin(s, src) and not t.dead and s.outcome == "":
+		_ev(s, {"t": "status", "unit": t.id, "text": "Twin-Wick: again"})
+		_reaction(s, src, t, a, b, p_in)
 
 # ------------------------------------------------------------------ rites (Gate 3: lasting card effects)
 ## Fires every rite listening for `on`. subject: the trigger's target (empty for none). owner/mode filter by owner:
@@ -2772,6 +2842,7 @@ static func _summon(s: Dictionary, actor: Dictionary, fx: Dictionary) -> void:
 		u.hp = u.max_hp
 		u.st.might += int(setup.get("foe_might", 0))
 	u.summoned = true
+	Relics.foe_enters(s, u)
 	if fx.get("front", false):
 		s.enemies.insert(0, u)
 	else:
@@ -2791,6 +2862,7 @@ static func _tick_dots(s: Dictionary, units: Array, late: bool) -> void:
 			var burn: int = max(0, u.elements.fire - u.elements.water)
 			if burn > 0:
 				burn += Paths.burn_bonus(s, u)
+				burn = Relics.burn_tick(s, u, burn)   # Salamander Ash, Black Wick
 				_ev(s, {"t": "status", "unit": u.id, "text": "Burn"})
 				_log(s, "%s burns." % u.name)
 				if Paths.ailments_hurt(u):
@@ -2842,6 +2914,9 @@ static func end_round(s: Dictionary) -> void:
 	_rite_fire(s, "round_end", {})
 	if s.outcome != "":
 		return
+	Relics.round_end(s)   # Wall Rivet, Copper Coil, Tally Stick
+	if s.outcome != "":
+		return
 	var foes_left: bool = not s.get("foes_ticked", false)
 	_tick_dots(s, s.heroes.duplicate(), false)
 	if foes_left:
@@ -2856,10 +2931,11 @@ static func end_round(s: Dictionary) -> void:
 				if not o.dead and int(r) >= r0 and int(r) < r0 + int(o.get("span", 1)):
 					occ = o
 			if hz[r] > 0 and not occ.is_empty():
-				_apply_element(s, {"side": "hazard", "st": {"focus": 0}}, occ, "toxin", 1, "stable")
+				_apply_element(s, {"side": "hazard", "st": {"focus": 0}}, occ, "toxin", int(s.get("hazard_pow", {}).get("%s:%d" % [side, int(r)], 1)), "stable")
 			hz[r] -= 1
 			if hz[r] <= 0:
 				hz.erase(r)
+				s.get("hazard_pow", {}).erase("%s:%d" % [side, int(r)])
 	_tick_dots(s, s.heroes.duplicate(), true)
 	if foes_left:
 		_tick_dots(s, s.enemies.duplicate(), true)
@@ -2914,12 +2990,17 @@ static func end_round(s: Dictionary) -> void:
 		if not (u.side == "enemy" and u.get("guard_fresh", false)):
 			u.guarded_by = -1
 		u.guard_fresh = false
+		u.moved_last = u.moved   # read by Mason's Plumb-Bob next round
 		u.moved = false
 	for h in s.heroes:
 		h.played_last = h.played
 		var keep := []
+		var purse := Relics.purse_keeps(s, h)   # Retainer's Purse: the costliest card left in hand stays
 		for cid in h.hand:
-			if (card(cid).get("kw", []).has("Retain") or Paths.retains(h, cid)) and keep.size() < int(RULES.hand_cap):
+			var pursed: bool = purse != "" and cid == purse
+			if pursed:
+				purse = ""
+			if (pursed or card(cid).get("kw", []).has("Retain") or Paths.retains(h, cid)) and keep.size() < int(RULES.hand_cap):
 				keep.append(cid)
 				card_stat(s, h, cid, 3)
 			elif card(cid).get("kw", []).has("Temporary"):

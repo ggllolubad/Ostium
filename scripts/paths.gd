@@ -234,7 +234,7 @@ static func after_action(s: Dictionary) -> void:
 	if mastery(s, "executioner").is_empty() or s.outcome != "":
 		return
 	for e in s.enemies.duplicate():
-		if not e.dead and int(e.st.get("mark", 0)) > 0 and float(e.hp) <= 0.15 * float(e.max_hp) and Combat._next_threshold_hp(e) <= 0:
+		if not e.dead and Combat.marked(s, e) > 0 and float(e.hp) <= 0.15 * float(e.max_hp) and Combat._next_threshold_hp(e) <= 0:
 			Combat._ev(s, {"t": "reaction", "unit": e.id, "text": "The Headsman's Due"})
 			Combat._log(s, "%s is ended where it stands." % e.name)
 			Combat._kill(s, e)
