@@ -990,7 +990,8 @@ func _resolve_dynamics(rig: BoneRig) -> void:
 			if not kids.has(B[b].parent):
 				kids[B[b].parent] = []
 			kids[B[b].parent].append(b)
-	var names := spec.keys()
+	# only bones this rig has: a path's figure can leave out one its calling's motions name (the Catalyst carries no satchel)
+	var names := spec.keys().filter(func(x): return B.has(x))
 	# parents before children, so a chain of loose bones swings link by link
 	names.sort_custom(func(x, y): return _chain_depth(B, String(x)) < _chain_depth(B, String(y)))
 	for b in names:

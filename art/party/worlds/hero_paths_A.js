@@ -1019,7 +1019,7 @@ function duelist(path, seed) {
   if (!EX && !BL) { const a = S.at(-0.46, 0.92); f.line([S.at(-0.46, 0.86), a], 3, '#1d1612'); scab(a, BD ? [156, 600] : [172, 606], 14, 7, '#1d1612'); }   // the rapier's scabbard on its hanger (a headsman carries none)
   if (BD) bdTail();
   if (BL) {   // the smock's back panel, hanging behind the far thigh
-    f.part([S.at(-0.66, 0.88), S.at(0.0, 0.9), [292, 520], [266, 566], [240, 602], [222, 596], [204, 604, 1], [198, 560], [202, 500]], { fill: smockD, tex: T('weave'), texOp: 0.45, noShade: true, k: 0.8, hatch: false });
+    f.part([S.at(-0.66, 0.88), S.at(0.0, 0.9), [292, 520], [266, 566], [240, 602], [222, 596], [204, 604, 1], [198, 560], [202, 500]], { fill: smockD, tex: T('weave'), texOp: 0.45, shade: 0.3, maxShade: 12, k: 0.8, hatch: false });
     f.flat([[202, 500], [218, 498], [214, 598], [204, 604], [198, 560]], mix(smockD, '#000', 0.25), { op: 0.5 });   // its rear edge turning away
     for (const l of [[[226, 470], [218, 540], [214, 596]], [[254, 470], [248, 540], [236, 598]], [[240, 480], [232, 540], [226, 598]]]) { f.stroke(l, 2.6, mix(smockD, '#000', 0.3)); f.line(l.map(q => add(q, [-2.5, 0])), 1, '#c8b494', { op: 0.5 }); }   // heavy hanging folds
     f.flat([[228, 516], [244, 522], [250, 534], [242, 540], [238, 552], [235, 541], [226, 532]], '#4a1208', { op: 0.4 });   // a hand wiped down it, one run hanging
@@ -1046,7 +1046,7 @@ function duelist(path, seed) {
     // the smock's front panel over the near thigh to the knee, slit at the side; blood soaked into the hem, mud on it
     f.bone('pelvis');
     const sm = [S.at(-0.3, 0.9), S.at(0.58, 0.88), [366, 500], [384, 556], [396, 598], [380, 604], [360, 598], [340, 606], [318, 600], [296, 606], [274, 600], [254, 604, 1], [258, 556], [268, 500]];
-    f.part(sm, { fill: smock, tex: T('weave'), texOp: 0.5, noShade: true, k: 0.8, hatch: false });
+    f.part(sm, { fill: smock, tex: T('weave'), texOp: 0.5, shade: 0.3, maxShade: 12, k: 0.8, hatch: false });
     for (const [x0, x1] of [[276, 284], [318, 328], [352, 364]]) f.flat([[x0, 478], [x0 + 3, 478], [x1 + 2, 592], [x1 - 6, 594]], smockD, { op: 0.45 });   // shade down the shadow side of each fold (the part shader cut a level band across)
     for (const l of [[[318, 476], [324, 540], [320, 600]], [[346, 478], [358, 540], [360, 600]], [[282, 494], [276, 550], [278, 602]]]) f.stroke(l, 1.8, smockD);
     f.line([[292, 470], [290, 540], [292, 604]], 1.6, mix(smockD, '#000', 0.3), { op: 0.8 });   // the centre-front fold where it hangs across between his legs
@@ -1054,7 +1054,7 @@ function duelist(path, seed) {
     for (const [x0, w, h] of [[206, 26, 18], [262, 18, 24], [300, 18, 34], [334, 26, 16], [370, 20, 24]]) f.flat([[x0, 599], [x0 + w * 0.15, 599 - h * 0.7], [x0 + w * 0.45, 599 - h], [x0 + w * 0.8, 599 - h * 0.55], [x0 + w, 599]], '#5a3a1e', { op: 0.62 });   // mud and blood thrown up the hem, kept inside the cloth
     f.flat([[330, 520], [350, 514], [356, 548], [340, 566], [328, 552]], '#5a1810', { op: 0.5 }); f.spatter([340, 540], 20, 12, '#5a1810');
     const as = [S.at(0.02, 0.9), S.at(0.6, 0.88), [366, 500], [382, 548], [394, 590], [372, 596], [346, 590], [320, 584], [298, 576], [294, 540], [292, 500]];
-    f.part(as, { fill: apr, tex: T('mottle'), texOp: 0.5, noShade: true, k: 0.7, hatch: false });
+    f.part(as, { fill: apr, tex: T('mottle'), texOp: 0.5, shade: 0.3, maxShade: 12, k: 0.7, hatch: false });
     for (const [x0, x1] of [[322, 328], [352, 368]]) f.flat([[x0, 480], [x0 + 3, 480], [x1 + 3, 584], [x1 - 6, 586]], aprD, { op: 0.55 });   // the apron's skirt, to above the knee
     for (const l of [[[320, 478], [326, 530], [324, 582]], [[350, 478], [362, 540], [368, 590]]]) { f.stroke(l, 2.6, aprD); f.line(l.map(q => add(q, [-3, 0])), 1, '#a8865a', { op: 0.5 }); }   // broad folds following the thigh
     f.line([[364, 506], [378, 580]], 1.4, '#c8a070', { op: 0.7 }); f.line([[332, 500], [336, 520]], 2, '#a07a50', { op: 0.5 });
@@ -1166,7 +1166,7 @@ function duelist(path, seed) {
   if (BL) {
     // a white linen coif over the skull and ears, tied under the chin, a seam over the crown; the hair hidden
     const cf = [[-0.36, 0.2], [-0.385, -0.12], [-0.33, -0.365], [-0.13, -0.548], [0.1, -0.56], [0.28, -0.43], [0.31, -0.36], [0.2, -0.355], [0.04, -0.33], [-0.03, -0.18], [-0.01, 0.06], [-0.04, 0.28], [-0.14, 0.3], [-0.3, 0.27]];   // ends at the jaw line behind
-    f.part(hF(cf), { fill: '#dcd5c3', noShade: true, k: 0.85, hatch: false, gritOp: 0.18 });   // pale thin linen: shaded by hand, gradually (the part shader laid a hard grey band round the face)
+    f.part(hF(cf), { fill: '#dcd5c3', shade: 0.3, maxShade: 9, k: 0.85, hatch: false, gritOp: 0.18 });   // pale thin linen: the shadow band capped narrow (maxShade) so it no longer lays a hard grey rim round the face but still turns with the scene's lights
     f.flat(hF([[-0.36, 0.2], [-0.385, -0.12], [-0.33, -0.3], [-0.22, -0.2], [-0.14, 0.0], [-0.12, 0.24], [-0.3, 0.27]]), '#b8b0a0', { op: 0.3 });   // the back and nape turning from the light
     f.flat(hF([[-0.3, 0.1], [-0.36, 0.2], [-0.3, 0.27], [-0.18, 0.28], [-0.2, 0.14]]), '#a8a090', { op: 0.3 });
     f.flat(hF([[-0.36, 0.18], [-0.38, 0.02], [-0.32, 0.1], [-0.28, 0.25]]), '#8a7a60', { op: 0.2 });   // grime at the nape
@@ -1260,7 +1260,7 @@ function duelist(path, seed) {
     f.part(BF([[-82, -5], [-6, -5], [-6, 5], [-82, 5]]), { fill: '#2a1c14', shade: 0.4, inkW: 1.1, cast: false });
     for (let i = 0; i < 8; i++) f.line(BF([[-74 + i * 9, -5], [-70 + i * 9, 5]]), 1.2, '#140c08', { straight: true });
     f.part(BF([[-82, -10], [-88, -11], [-92, -7], [-92, 7], [-88, 11], [-82, 10], [-80, 5], [-80, -5]]), { fill: '#5a5a58', shade: 0.45, inkW: 1.2, cast: false, sharp: true }); f.line(BF([[-86, -9], [-86, 9]]), 1, '#8a8a86', { op: 0.6, straight: true });   // a disc pommel, edge-on along the grip, its facet
-    f.part(BF([[2, -11], [L2, -10, 1], [L2 + 3, -5], [L2 + 3, 5], [L2, 10, 1], [2, 11]]), { fill: '#8a9198', noShade: true, inkW: 1.3, inkHeavy: 2.2, grime: false, hatch: false });   // flat steel: the part shader's shadow band fell across the whole square end of so long a blade
+    f.part(BF([[2, -11], [L2, -10, 1], [L2 + 3, -5], [L2 + 3, 5], [L2, 10, 1], [2, 11]]), { fill: '#8a9198', shade: 0.3, maxShade: 5, inkW: 1.3, inkHeavy: 2.2, grime: false, hatch: false });   // steel with its shadow band capped narrow (maxShade): uncapped, the band fell across the whole square end of so long a blade; capped, it still turns with the scene's lights
     f.flat(BF([[2, 2, 1], [L2, 2, 1], [L2 + 2.5, 5, 1], [L2, 9.5, 1], [2, 10.5, 1]]), '#6e757c', { op: 0.55 });   // the lower bevel a step darker, end to end
     for (const [a, b, o] of [[0.1, 0.4, -3], [0.35, 0.7, 2], [0.62, 0.97, -1]]) f.line(BF([[L2 * a, o], [L2 * b, o + 1]]), 1, '#7a8188', { op: 0.5, straight: true });   // faint grinding streaks along it
     f.line(BF([[L2, -9], [L2 + 3, -5], [L2 + 3, 5]]), 1.2, '#c8ced4', { op: 0.7 });   // the square tip's bevel

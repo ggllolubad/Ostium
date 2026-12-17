@@ -38,7 +38,8 @@ claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
 
 ## Known engine traps (cost rounds before)
 - The part shader lays a hard level shadow band across long or tall parts (a blade's square end, a coif's face rim,
-  smock skirts). Use `noShade: true` and shade by hand along the folds.
+  smock skirts). Cap it with `maxShade` (5 px blade, 9 cap, 12 skirt). Never `noShade` on a figure part:
+  it drops the part out of the relight passes, so the game's scene lights stop shading it.
 - `f.flat` / `f.part` smooth their outline: sharp corners overshoot into spikes unless the points carry `, 1` (sharp).
 - A comment pasted into a one-line replacement can swallow the code after it on that line.
 - Draw order: blood on a hand must be drawn after `B.grip`; things on the back lie nearer than the far arm.
