@@ -466,7 +466,7 @@ function elementalist(el = 'fire') {
   // folds
   for (const [a, b2, c] of [[[300, 520], [320, 640], [312, 740]], [[250, 540], [232, 650], [236, 740]], [[350, 560], [378, 660], [386, 740]], [[205, 600], [198, 700], [192, 750]]]) f.line([a, b2, c], 1.5, INK, { op: 0.65 });
   // inked course sigils in a ring around the hem
-  f.flat([[176, 704], [404, 692], [408, 742], [172, 754]], '#2a2018', { op: 0.5 }); // the sigil band's dyed border
+  f.flat([[176, 708], [404, 696], [406, 734], [174, 746]], '#2a2018', { op: 0.3 }); // the sigil band's dyed border
   for (let i = 0; i < 6; i++) {
     const x = 194 + i * 37, y = 722 - (i % 2) * 6;
     const ring = ell([x, y], 8, 8, 0, 9).concat([ell([x, y], 8, 8, 0, 9)[0]]);
