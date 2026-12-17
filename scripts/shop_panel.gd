@@ -1488,7 +1488,7 @@ func _codex_bestiary() -> void:
 		return
 	_head(e.name, Vector2(rp[0], rp[1] - 4), rp[2], RUBRIC, 34)
 	_lbl("%s · %s · met %d, slain %d" % [Data.WORLDS[e.world].name, {"foe": "foe", "elite": "elite", "boss": "ruler"}.get(e.get("tier", "foe"), "foe"), int(fk[0]), int(fk[1])], Vector2(rp[0], rp[1] + 44), Vector2(rp[2], 24), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	_lbl("Health %d · Armour %d" % [int(e.hp), int(e.armor)], Vector2(rp[0], rp[1] + 76), Vector2(rp[2], 24), 19, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl("Health %d · Armour %d%s" % [int(e.hp), int(e.armor), (" · Ward %d" % int(e.ward)) if int(e.get("ward", 0)) > 0 else ""], Vector2(rp[0], rp[1] + 76), Vector2(rp[2], 24), 19, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	# Lucan's drawing of it, in sepia ink
 	# the living-ink drawing the fight shows, falling back to the older one where a foe has no living-ink rig
 	var fp := "res://assets/art/rigs_li/%s/full.webp" % k

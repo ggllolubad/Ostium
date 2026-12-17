@@ -80,6 +80,9 @@ static func _make_enemy(s: Dictionary, key: String) -> Dictionary:
 		"resist": d.get("resist", {}).duplicate(), "flags": d.get("flags", []).duplicate(), "used_once": {},
 		"postponed_last": false}, true)
 	u.plate = armor_cap(u)   # summoned mid-round foes arrive with full plating
+	if int(d.get("ward", 0)) > 0:   # magical elites and rulers come warded (Ward pass, 2026-12-17); not scaled by Threat
+		u.ward = int(d.ward)
+		u.warded = true
 	if not s.has("met"):
 		s.met = []
 	s.met.append(key)   # every foe that ever stood in the fight, for the Codex (slain foes leave s.enemies)

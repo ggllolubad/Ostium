@@ -51,9 +51,14 @@
 {
 "t": "block",
 "n": 8
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 8 Block"
+"text": "gains 8 Block; gains 2 Ward"
 }
 },
 "ai": [
@@ -340,9 +345,14 @@
 "s": "regen",
 "n": 2,
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 8 Block, regenerates 2"
+"text": "gains 8 Block, regenerates 2; gains 2 Ward"
 }
 },
 "ai": [
@@ -1749,9 +1759,14 @@
 "s": "thorns",
 "n": 3,
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 18 Block, gains 3 Thorns"
+"text": "gains 18 Block, gains 3 Thorns; gains 4 Ward"
 },
 "court": {
 "name": "Summon the Court",
@@ -1979,9 +1994,14 @@
 {
 "t": "block",
 "n": 14
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 14 Block"
+"text": "gains 14 Block; gains 4 Ward"
 },
 "pour": {
 "name": "The Living Pour Over",
@@ -2963,6 +2983,18 @@
 }
 ],
 "text": "gains 4 Block, dodges the next hit"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -2980,6 +3012,11 @@
 "use": "hop",
 "if": "hp_pct<40",
 "not_twice": true
+},
+{
+"use": "ward_ally",
+"every": 3,
+"offset": 1
 },
 {
 "use": "crutch"
@@ -3515,9 +3552,14 @@
 "t": "status",
 "n": 1,
 "s": "mark"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "6 stress and Mark to the most stressed hero"
+"text": "6 stress and Mark to the most stressed hero; gains 3 Ward"
 },
 "attend": {
 "name": "Attend",
@@ -4070,9 +4112,14 @@
 {
 "t": "heal",
 "n": 25
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "heals 25"
+"text": "heals 25; gains 4 Ward"
 },
 "sweep": {
 "name": "Sweep the Rim",
@@ -4898,9 +4945,14 @@
 {
 "t": "stress",
 "n": 5
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "5 stress to every hero"
+"text": "5 stress to every hero; gains 2 Ward"
 },
 "dive": {
 "name": "Dive",
@@ -5507,9 +5559,14 @@
 "n": 1,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "6 stress and 1 Static to every hero"
+"text": "6 stress and 1 Static to every hero; gains 2 Ward"
 },
 "crew": {
 "name": "The Crew Still Come",
@@ -5674,9 +5731,14 @@
 {
 "t": "block",
 "n": 14
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 14 Block"
+"text": "gains 14 Block; gains 2 Ward"
 },
 "guard": {
 "name": "Shield the Goods",
@@ -5775,9 +5837,14 @@
 "n": 1,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "Mark and 1 Static to the hero holding the most cards; puts Lens Glare in their hand"
+"text": "Mark and 1 Static to the hero holding the most cards; puts Lens Glare in their hand; gains 3 Ward"
 },
 "flash": {
 "name": "The Lens Flashes",
@@ -6156,9 +6223,14 @@
 "n": 2,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "7 and 2 Static to the most armoured hero; takes their Block"
+"text": "7 and 2 Static to the most armoured hero; takes their Block; gains 3 Ward"
 },
 "hook": {
 "name": "Boat Hook",
@@ -6255,7 +6327,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "thunder_whale": {
 "name": "The Thunder Whale",
@@ -6353,9 +6426,14 @@
 "n": 6,
 "s": "regen",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 20 Block, regenerates 6"
+"text": "gains 20 Block, regenerates 6; gains 4 Ward"
 },
 "tail": {
 "name": "Blind Fluke",
@@ -9201,7 +9279,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "frozen_whaler": {
 "name": "Frozen Whaler",
@@ -10381,9 +10460,14 @@
 {
 "t": "block",
 "n": 5
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "1 Might to every foe; 5 Block"
+"text": "1 Might to every foe; 5 Block; gains 3 Ward"
 },
 "keelhaul": {
 "name": "Keelhaul",
@@ -10774,9 +10858,14 @@
 {
 "t": "block",
 "n": 6
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "The most wounded foe: heals 14, 6 Block"
+"text": "The most wounded foe: heals 14, 6 Block; gains 3 Ward"
 },
 "douse": {
 "name": "Spirit on the Wound",
@@ -10928,9 +11017,14 @@
 "t": "cleanse",
 "n": 3,
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 20 Block, regenerates 5, cleanses 3"
+"text": "gains 20 Block, regenerates 5, cleanses 3; gains 4 Ward"
 },
 "breach": {
 "name": "Breach",
@@ -11755,9 +11849,14 @@
 "n": 2,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "6 and 2 Static to the front hero"
+"text": "6 and 2 Static to the front hero; gains 2 Ward"
 },
 "weld": {
 "name": "Arc Weld",
@@ -11955,9 +12054,14 @@
 "n": 1,
 "e": "lightning",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "2 three times and 1 Static to the front hero"
+"text": "2 three times and 1 Static to the front hero; gains 2 Ward"
 },
 "burst": {
 "name": "Burst of Sparks",
@@ -13095,9 +13199,14 @@
 {
 "t": "block",
 "n": 12
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 12 Block"
+"text": "gains 12 Block; gains 3 Ward"
 }
 },
 "ai": [
@@ -13563,9 +13672,14 @@
 {
 "t": "block",
 "n": 18
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 18 Block"
+"text": "gains 18 Block; gains 4 Ward"
 },
 "plasma": {
 "name": "Sparks Down the Stream",
@@ -14318,9 +14432,14 @@
 "n": 1,
 "s": "dodge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "dodges the next hit"
+"text": "dodges the next hit; gains 2 Ward"
 }
 },
 "ai": [
@@ -14576,7 +14695,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "green_lion": {
 "name": "The Green Lion",
@@ -14646,9 +14766,14 @@
 "n": 3,
 "s": "thorns",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 12 Block, gains 3 Thorns"
+"text": "gains 12 Block, gains 3 Thorns; gains 4 Ward"
 },
 "double": {
 "name": "Swipe and Swipe Again",
@@ -16922,9 +17047,14 @@
 {
 "t": "block",
 "n": 10
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "The most wounded foe: 10 Block"
+"text": "The most wounded foe: 10 Block; gains 2 Ward"
 },
 "bell": {
 "name": "Cracked Bell",
@@ -18033,9 +18163,14 @@
 {
 "t": "stress",
 "n": 8
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "8 stress to every hero"
+"text": "8 stress to every hero; gains 4 Ward"
 },
 "sting": {
 "name": "Royal Sting",
@@ -18499,9 +18634,14 @@
 {
 "t": "clear",
 "s": "charge"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 14 Block, spends its Hum"
+"text": "gains 14 Block, spends its Hum; gains 4 Ward"
 },
 "song": {
 "name": "The Song",
@@ -19371,9 +19511,14 @@
 },
 {
 "t": "guard_weakest"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 10 Block, guards the weakest foe"
+"text": "gains 10 Block, guards the weakest foe; gains 2 Ward"
 },
 "topple": {
 "name": "Topple the Stack",
@@ -20952,9 +21097,14 @@
 "n": 1,
 "e": "water",
 "attr": "volatile"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "2 Toxin and 1 Volatile Soak to the two front heroes"
+"text": "2 Toxin and 1 Volatile Soak to the two front heroes; gains 4 Ward"
 },
 "twin": {
 "name": "Two Strikes",
@@ -21192,9 +21342,14 @@
 "n": 1,
 "e": "fire",
 "attr": "stable"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "3, 2 Toxin and 1 Burn to the rearmost hero"
+"text": "3, 2 Toxin and 1 Burn to the rearmost hero; gains 2 Ward"
 },
 "flare": {
 "name": "Brimstone Sweat",
@@ -22440,9 +22595,14 @@
 {
 "t": "block",
 "n": 7
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "Every foe: 7 Block"
+"text": "Every foe: 7 Block; gains 3 Ward"
 }
 },
 "ai": [
@@ -22841,9 +23001,14 @@
 {
 "t": "clear",
 "s": "charge"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "6, 2 Toxin and 1 Volatile Burn to every hero; spends its Gas Sac"
+"text": "6, 2 Toxin and 1 Volatile Burn to every hero; spends its Gas Sac; gains 4 Ward"
 },
 "crush": {
 "name": "Crushing Bulk",
@@ -23692,7 +23857,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "iron_bull": {
 "name": "The Iron Bull",
@@ -24230,7 +24396,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "unburnt_inquisitor": {
 "name": "The Unburnt Inquisitor",
@@ -24358,7 +24525,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "pyre_seraph": {
 "name": "Pyre Seraph",
@@ -24507,7 +24675,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "questioner": {
 "name": "The Questioner",
@@ -26437,9 +26606,14 @@
 "n": 1,
 "s": "charge",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "5 and 3 Burn to the rearmost hero; builds 1 Kindling"
+"text": "5 and 3 Burn to the rearmost hero; builds 1 Kindling; gains 2 Ward"
 },
 "bucket": {
 "name": "The Bucket Thrown After",
@@ -26565,6 +26739,18 @@
 }
 ],
 "text": "1 Might to every foe"
+},
+"ward_ally": {
+"name": "Warding Rite",
+"kind": "buff",
+"target": "ally_lowest",
+"fx": [
+{
+"t": "ward",
+"n": 3
+}
+],
+"text": "3 Ward to its weakest ally"
 }
 },
 "ai": [
@@ -26574,6 +26760,11 @@
 },
 {
 "use": "saga",
+"every": 3,
+"offset": 1
+},
+{
+"use": "ward_ally",
 "every": 3,
 "offset": 1
 },
@@ -27396,7 +27587,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "berserker": {
 "name": "Berserker",
@@ -27760,9 +27952,14 @@
 "s": "might",
 "n": 1,
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 18 Block, gains 1 Might"
+"text": "gains 18 Block, gains 1 Might; gains 4 Ward"
 },
 "split": {
 "name": "The Split Runs Through",
@@ -30309,7 +30506,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "unspoken_bear": {
 "name": "The Unspoken Bear",
@@ -31019,7 +31217,8 @@
 330,
 424
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 8
 },
 "wheel_of_thrones": {
 "name": "The Wheel of Thrones",
@@ -31574,7 +31773,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "rift_leviathan": {
 "name": "Rift Leviathan",
@@ -31837,7 +32037,8 @@
 264,
 377
 ],
-"feet": 0.9657
+"feet": 0.9657,
+"ward": 5
 },
 "weigher_of_souls": {
 "name": "The Weigher of Souls",
@@ -33908,9 +34109,14 @@
 },
 {
 "t": "guard_weakest"
+},
+{
+"t": "ward",
+"n": 2,
+"to": "self"
 }
 ],
-"text": "gains 6 Block, guards the weakest foe"
+"text": "gains 6 Block, guards the weakest foe; gains 2 Ward"
 },
 "edge": {
 "name": "Edge-First",
@@ -34702,9 +34908,14 @@
 {
 "t": "block",
 "n": 10
+},
+{
+"t": "ward",
+"n": 3,
+"to": "self"
 }
 ],
-"text": "gains 10 Block"
+"text": "gains 10 Block; gains 3 Ward"
 }
 },
 "ai": [
@@ -34857,9 +35068,14 @@
 "n": 1,
 "s": "might",
 "to": "self"
+},
+{
+"t": "ward",
+"n": 4,
+"to": "self"
 }
 ],
-"text": "gains 16 Block, gains 1 Might"
+"text": "gains 16 Block, gains 1 Might; gains 4 Ward"
 },
 "midnight": {
 "name": "Midnight",

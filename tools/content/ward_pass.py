@@ -25,12 +25,24 @@ SELF = [
     "mother_of_brine", "antlered_mother", "hearth_grandmother", "saint_unending", "shattered_god", "storm_catcher",
     "great_refractor", "lady_of_the_bower", "confessor", "cold_star", "stilled_college", "the_shrouds", "wind_seller",
     "mire_mother", "sleeper_under_the_hold", "bell_below", "procession",
+    # second pass (2026-12-17, the Pursuivant's quarry): at least five warded foes in every world, about a hundred in all
+    "drowned_drummer", "drowned_merchant", "storm_harpy", "strand_wife", "lighthouse_keeper", "thunder_whale",
+    "barrow_draugr", "mold_wight", "barrow_king", "rat_king", "ships_surgeon", "icewed_captain", "leviathan_ice",
+    "arc_smith", "spark_swarm", "wire_drawer", "crucible", "struck_shepherd", "hive_queen", "cicada_under_the_road",
+    "brimstone_toad", "miasma_matriarch", "burning_lung", "bath_mistress", "simmering_matron", "fire_setter",
+    "riven_jarl", "turf_wife", "old_heron", "speculum_bearer", "rodwarden", "last_hour", "flower_strewer", "green_lion",
 ]
 SUPPORT = [
     # priests and the devout: they ward the line
     "weeping_nun", "choirboy", "censer_deacon", "ash_pardoner", "canary_priest", "lustral_priest",
     "physic_of_the_waters", "abbess", "barrow_chaplain", "shrine_bearer", "coven_mother", "drum_seer",
+    "votive_pilgrim", "skald",
 ]
+# magical elites and rulers that come into the fight already warded (2026-12-17): "ward" on the foe, a fixed amount,
+# not scaled by Threat. Ward stops only magical damage, as everywhere.
+START = ["twin_seeress", "unburnt_inquisitor", "pyre_seraph", "thunder_seraph", "recording_angel", "strand_wife",
+         "confessor", "saint_unending", "shattered_god", "cold_star", "lady_of_the_bower", "mother_of_brine"]
+START_AMOUNT = {"elite": 5, "boss": 8}
 AMOUNT = {"foe": 2, "elite": 3, "boss": 4}
 SUPPORT_AMOUNT = {"foe": 3, "elite": 4, "boss": 4}
 
@@ -72,6 +84,8 @@ def main():
         else:
             fold(e, AMOUNT[tier])
         done.append(k)
+    for k in START:
+        E[k]["ward"] = START_AMOUNT[E[k]["tier"]]
     open(PATH, "w").write(json.dumps(E, indent=0, ensure_ascii=True))
     print("warded %d foes: %s" % (len(done), ", ".join(done)))
 
