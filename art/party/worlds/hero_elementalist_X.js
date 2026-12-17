@@ -455,7 +455,7 @@ function concept(c, seed, el = 'fire') {
     }
     // the channels: course lines running from the seal up over the collarbone toward each arm and down to the belt,
     // lit where the course is moving through him now
-    for (const l of [[S.at(0.3, 0.6), S.at(0.26, 0.36), S.at(0.3, 0.1), S.at(0.06, 0.04), S.at(-0.2, 0.08)], [S.at(0.3, 0.6), S.at(0.46, 0.4), S.at(0.54, 0.2), S.at(0.6, 0.04)], [S.at(0.3, 0.6), S.at(0.34, 0.74), S.at(0.3, 0.8)]]) { glowLine(l, 6, gcol, 0.65); f.line(l, 1.2, '#2a2440', { op: 0.8 }); f.line(l, 0.6, mix(gcol, '#fff', 0.5), { op: 0.8 }); }
+    for (const l of [[S.at(0.3, 0.6), S.at(0.26, 0.36), S.at(0.3, 0.1), S.at(0.06, 0.04), S.at(-0.2, 0.08)], [S.at(0.3, 0.6), S.at(0.46, 0.4), S.at(0.54, 0.2), S.at(0.6, 0.04)], [S.at(0.3, 0.6), S.at(0.34, 0.74), S.at(0.3, 0.8)]]) { glowLine(l, 3.2, gcol, 0.55); f.line(l, 1.6, mix(gcol, '#3a1a10', 0.5), { op: 0.9 }); f.line(l, 0.9, mix(gcol, '#fff', 0.6), { op: 0.9 }); }
     // old wards scarred in white where they burned too hot once
     // two old wards healed into pale raised scars: deliberate sigil shapes (fire's chevron, water's wave), long burned out
     scar([S.at(0.06, 0.46), S.at(0.14, 0.36), S.at(0.22, 0.46)]); scar([S.at(0.1, 0.42), S.at(0.18, 0.42)]);
@@ -464,7 +464,7 @@ function concept(c, seed, el = 'fire') {
     const sb = S.at(-0.68, 0.16);   // the shoulder blade it hangs from, then close down the back to the belt
     const jk = [S.at(0.16, -0.1), S.at(-0.2, -0.14), S.at(-0.5, -0.06), sb, S.at(-0.7, 0.36), S.at(-0.68, 0.6), [...S.at(-0.7, 0.86), 1], S.at(-0.66, 0.8), [...S.at(-0.6, 0.9), 1], S.at(-0.6, 0.82), [...S.at(-0.48, 0.9), 1], S.at(-0.34, 0.84), [...S.at(-0.2, 0.9), 1], S.at(-0.06, 0.84), S.at(0.02, 0.88), S.at(-0.02, 0.6), S.at(0.06, 0.3), S.at(0.24, 0.02)];
     f.part(jk, { fill: '#5a4430', tex: T('mottle'), texOp: 0.45, shade: 0.35, k: 0.85 });
-    for (const l of [[S.at(-0.5, 0.0), S.at(-0.6, 0.34), S.at(-0.52, 0.56), S.at(-0.6, 0.84)], [S.at(-0.24, 0.1), S.at(-0.32, 0.44), S.at(-0.28, 0.6), S.at(-0.36, 0.82)], [S.at(-0.66, 0.2), S.at(-0.7, 0.5)]]) f.stroke(l, 1.8, '#2a1c12');   // folds hanging from the shoulder blade
+    for (const l of [[S.at(-0.5, 0.0), S.at(-0.6, 0.34), S.at(-0.52, 0.56), S.at(-0.6, 0.84)], [S.at(-0.24, 0.1), S.at(-0.32, 0.44), S.at(-0.28, 0.6), S.at(-0.36, 0.82)], [S.at(-0.66, 0.2), S.at(-0.7, 0.5)], [S.at(-0.6, 0.16), S.at(-0.64, 0.5), S.at(-0.62, 0.8)], [S.at(-0.42, 0.12), S.at(-0.46, 0.44), S.at(-0.44, 0.8)]]) { f.stroke(l, 1.8, '#2a1c12'); f.line(l.map(q => add(q, [2.5, 0])), 1, '#8a6a48', { op: 0.5 }); }   // folds hanging from the shoulder blade
     f.line([S.at(-0.74, 0.62), S.at(-0.5, 0.58), S.at(-0.2, 0.62), S.at(0.0, 0.6)], 1.6, '#2a1c12', { op: 0.8 }); f.line([S.at(-0.72, 0.6), S.at(-0.5, 0.56), S.at(-0.2, 0.6)], 1, '#8a6a48', { op: 0.5 });   // where it breaks over the small of the back
     f.part([S.at(0.24, 0.02), S.at(0.38, 0.06), S.at(0.3, 0.2), S.at(0.1, 0.3), S.at(0.06, 0.18)], { fill: '#c8b896', tex: T('mottle'), texOp: 0.5, shade: 0.25, inkW: 1, k: 0.7 });   // the fleece lapel turned back at the neck
     for (let k = 0; k < 6; k++) { const q = lerp(S.at(0.3, 0.08), S.at(0.12, 0.26), k / 5); f.line([q, add(q, [3, 3]), add(q, [2, 7])], 1, '#8a7a5a', { op: 0.7 }); }
@@ -475,7 +475,7 @@ function concept(c, seed, el = 'fire') {
     for (let k = 0; k < 4; k++) { const q = lerp(S.at(0.02, 0.18), S.at(-0.04, 0.8), k / 3); f.line([q, add(q, [6, 4]), add(q, [4, 12])], 1.2, '#2a1c12'); }   // hanging laces, left open
     f.line([S.at(-0.6, 0.1), S.at(-0.62, 0.5), S.at(-0.64, 0.9)], 1.2, '#8a6a48', { op: 0.5 }); f.stitches([S.at(-0.4, 0.0), S.at(-0.46, 0.5), S.at(-0.44, 0.92)], '#3a2a1c', 0.9);   // its lit back and a seam
     // a bandolier from the far shoulder to the near hip: three ink-horns, a quill case, a pen-knife
-    const bd = [S.at(0.42, -0.02), S.at(0.1, 0.3), S.at(-0.36, 0.66), S.at(-0.7, 0.86)];
+    const bd = [S.at(0.42, -0.02), S.at(0.1, 0.3), S.at(-0.36, 0.66), S.at(-0.6, 0.8)];   // it goes round his back under the jerkin's edge
     strapL(bd, 6, '#3a2618');
     [[0.28, ink6[3]], [0.46, ink6[0]], [0.64, ink6[4]]].forEach(([t, col], k) => {
       const i = Math.min(2, Math.floor(t * 3)), q = lerp(bd[i], bd[i + 1], t * 3 - i), J = frame(q, 0.25 + k * 0.1, 1);
@@ -762,19 +762,29 @@ function concept(c, seed, el = 'fire') {
   f.bone('upperarm_n');
   if (c === 'ward') {   // bare upper arm: deltoid cap, biceps swell, wards
     f.part([lp(SN, EN, -0.2, 6), lp(SN, EN, -0.16, 18), lp(SN, EN, 0.0, 25), lp(SN, EN, 0.22, 25), lp(SN, EN, 0.36, 17), lp(SN, EN, 0.58, 16), lp(SN, EN, 0.84, 12), lp(SN, EN, 1.02, 11), lp(SN, EN, 1.1, 2, 1), lp(SN, EN, 1.02, -12), lp(SN, EN, 0.78, -14), lp(SN, EN, 0.5, -18), lp(SN, EN, 0.24, -20), lp(SN, EN, -0.04, -20), lp(SN, EN, -0.18, -12)], { fill: skinL, shade: 0.16, tex: T('mottle'), texOp: 0.25 });   // the deltoid's swell, a dip where it inserts, the arm narrowing to a bony elbow
+    f.flat([lp(SN, EN, -0.14, -12), lp(SN, EN, 0.0, -21), lp(SN, EN, 0.26, -20), lp(SN, EN, 0.5, -18), lp(SN, EN, 0.8, -14), lp(SN, EN, 0.8, -5), lp(SN, EN, 0.4, -8), lp(SN, EN, 0.1, -10)], mix(skinL, '#3a2018', 0.45), { op: 0.45 });   // the shadow plane under and behind the deltoid
+    f.flat([lp(SN, EN, 0.24, 24), lp(SN, EN, 0.4, 14), lp(SN, EN, 0.38, 2), lp(SN, EN, 0.3, 12)], mix(skinL, '#3a2018', 0.4), { op: 0.4 });   // the dip where it inserts
+    f.line([lp(SN, EN, -0.16, 18), lp(SN, EN, -0.02, 25), lp(SN, EN, 0.2, 25)], 1.6, mix(skinL, '#fff', 0.45), { op: 0.75 });   // lit only along its top
     f.line([lp(SN, EN, 0.3, 22), lp(SN, EN, 0.4, 12), lp(SN, EN, 0.44, -6)], 1.1, mix(skinL, '#000', 0.35), { op: 0.5 });   // where the deltoid ends
     f.line([lp(SN, EN, 0.6, -12), lp(SN, EN, 0.85, -10)], 1, mix(skinL, '#000', 0.3), { op: 0.45 });
     f.line([lp(SN, EN, 0.5, 2), lp(SN, EN, 0.7, 4), lp(SN, EN, 0.9, 2)], 1.1, mix(skinL, '#000', 0.35), { op: 0.55 });   // the break between biceps and triceps
     f.line([lp(SN, EN, 0.08, -18), lp(SN, EN, 0.2, -6), lp(SN, EN, 0.36, -14)], 1.2, mix(skinL, '#fff', 0.35), { op: 0.6 });   // the lit, stringy deltoid
     f.flat([lp(SN, EN, 0.98, -12), lp(SN, EN, 1.1, -6), lp(SN, EN, 1.04, 2)], mix(skinL, '#000', 0.25), { op: 0.45 });   // the elbow's point
     { const ah = [lp(SN, EN, -0.22, -16), lp(SN, EN, -0.2, 2), lp(SN, EN, -0.12, 18), lp(SN, EN, 0.02, 24)];   // the jerkin's armhole round the back of the shoulder
-      f.bone('torso'); ah.forEach((q0, k) => { if (k === 0) return; for (let j = 0; j < 3; j++) { const q = add(lerp(ah[k - 1], q0, j / 3), [-5, -2]), r = 2 + ((k + j) % 3) * 0.6; f.flat(ell(q, r * 1.7, r, 0.9, 8), (k + j) % 2 ? '#b8a884' : '#a8987a', { op: 0.95 }); } }); f.bone('upperarm_n'); }   // fleece locks at the armhole, on the jerkin, off the arm
+      f.bone('torso'); const rl = ah.map((q, k) => add(q, [-5 + (k % 2) * 1.5, -2]));
+      f.line(rl, 6.5, '#8a7a5c'); f.line(rl.map((q, k) => add(q, [0.6, -0.8 + (k % 2) * 0.6])), 4.2, '#b8a884'); f.line(rl.map(q => add(q, [0.8, -1.8])), 1.2, '#d8ccb0', { op: 0.6 });
+      for (let k = 1; k < rl.length; k++) { const q = lerp(rl[k - 1], rl[k], 0.5); f.line([q, add(q, [-3, 2])], 1, '#8a7a5c', { op: 0.7 }); }   // one soft, uneven fleece roll with broken tufts
+      f.line(ah.map(q => add(q, [-1, 1])), 2, '#3a2a1c', { op: 0.8 }); f.bone('upperarm_n'); }   // the jerkin's cut edge over it
     scriptBand(SN, EN, 0.62, 19, 0.08, 5, false);
     scar([lp(SN, EN, 0.3, 12), lp(SN, EN, 0.38, 4), lp(SN, EN, 0.44, 12), lp(SN, EN, 0.5, 4)]);
     glyph(f, lp(SN, EN, 0.82, -2), 5.6, ink6[2], 2, 1.8); glow(lp(SN, EN, 0.82, -2), 8, GLOW6[2], 0.4);
     // a strip of written linen wound three times round the upper arm, its tied end hanging
-    for (let k = 0; k < 3; k++) { const t = 0.16 + k * 0.07; f.part([lp(SN, EN, t, 21), lp(SN, EN, t + 0.05, 21), lp(SN, EN, t + 0.09, -20), lp(SN, EN, t + 0.04, -20)], { fill: '#d4c6a4', shade: 0.25, inkW: 0.9, cast: false, tex: T('weave'), texOp: 0.4 }); f.line([lp(SN, EN, t + 0.01, 12), lp(SN, EN, t + 0.03, 4)], 0.8, '#3a2a20', { op: 0.7, straight: true }); f.line([lp(SN, EN, t + 0.04, -4), lp(SN, EN, t + 0.06, -12)], 0.8, '#3a2a20', { op: 0.7, straight: true }); }
-    { const q = lp(SN, EN, 0.32, -20); f.part([q, add(q, [6, 2]), add(q, [3, 26]), add(q, [-3, 24])], { fill: '#d4c6a4', shade: 0.25, inkW: 0.9, cast: false }); f.line([add(q, [1, 8]), add(q, [3, 18])], 0.8, ink6[3], { op: 0.8 }); }
+    { const bw = (dt, o) => lp(SN, EN, 0.2 + dt + 0.03 * (1 - (o / 22) ** 2), o);   // one band of undyed linen wound round the arm, bowing round it
+      const top = [], bot = []; for (let k = 0; k <= 8; k++) { const o = -21 + k * 42 / 8; top.push(bw(0, o)); bot.push(bw(0.12, o)); }
+      f.part([...top, ...bot.reverse()], { fill: '#d8ccac', shade: 0.06, inkW: 1, cast: false, tex: T('weave'), texOp: 0.4, hatch: false });
+      f.line(bot.map((q, k) => lerp(q, top[8 - k], 0.5)).reverse(), 0.6, '#a89878', { op: 0.6 });
+      for (let k = 1; k < 8; k++) { const q = lerp(top[k], bot[8 - k], 0.5); mark(q, 2.2, '#3a2a20', k % 6, 0.8, { op: 0.8 }); } }   // tiny script along it
+    { const q = lp(SN, EN, 0.28, -20); f.part(ell(q, 3.4, 2.6, 0.4, 8), { fill: '#c4b694', shade: 0.2, inkW: 0.8, cast: false }); for (const [dx, len] of [[-2, 18], [3, 13]]) { const tl = [q, add(q, [dx - 2, len * 0.5]), add(q, [dx, len])]; f.line(tl, 4, INK); f.line(tl, 2.8, '#d8ccac'); } }   // its knotted end
   } else {
     const uc = c === 'porter' ? '#3a3128' : c === 'scribe' ? '#d8cfb8' : c === 'hermit' ? '#6a5e4c' : wool;
     if (c === 'porter') f.part([lp(SN, EN, -0.16, 10), lp(SN, EN, -0.08, 22), lp(SN, EN, 0.12, 25), lp(SN, EN, 0.4, 22), lp(SN, EN, 0.7, 18), lp(SN, EN, 0.96, 16), lp(SN, EN, 1.06, 4), lp(SN, EN, 1.0, -15), lp(SN, EN, 0.66, -17), lp(SN, EN, 0.3, -21), lp(SN, EN, 0.0, -22), lp(SN, EN, -0.14, -12)], { fill: uc, tex: T('weave'), shade: 0.3 });   // a sleeve over a real shoulder: wide at the deltoid, narrowing to the elbow
