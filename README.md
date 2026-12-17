@@ -131,5 +131,5 @@ Or download the latest build directly:
 
 <p align="center">
   <i>Made by Grey Lantern Productions.</i><br>
-  <sub>Built with Godot 4.3. Working on the game? See <a href="docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> for the repository layout, branches, patch notes, tests and pipelines.</sub>
+  <sub>Built with Godot 4.3. Working on the game? See <a href="docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a> for the repository layout, branches, patch notes, tests and pipelines, and <a href="docs/PROMOTION.md">docs/PROMOTION.md</a> for devlogs and the itch page.</sub>
 </p>
