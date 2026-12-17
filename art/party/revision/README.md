@@ -14,7 +14,7 @@ claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
 | Alchemist | Transmuter, Plaguewright, Apothecary | Queued (worlds/hero_paths_B.js, alchemist()). |
 | Oracle | Chronomancer, Augur, Fatebinder | Queued (hero_paths_B.js, oracle()). |
 | Hexweaver | Pactbound, Doomsayer, Mirrorhex | Queued (hero_paths_B.js, hexweaver()). |
-| Vessel | (check hero_vessel.js for paths) | Queued. |
+| Vessel | none drawn yet | Queued. No path figures exist (only the base, worlds/hero_vessel.js); check the bible for her paths before designing, and ask Cole if none are defined. |
 
 ## The cycle, per hero
 1. Render the base and the three paths, build a side-by-side sheet:
