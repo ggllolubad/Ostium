@@ -9,10 +9,16 @@
 "ground": 474.0,
 "flip": false,
 "ink": [
-83,
-86,
-301,
+65,
+42,
+300,
 478
+],
+"full_box": [
+0,
+0,
+360,
+492
 ],
 "bones": {
 "pelvis": {
@@ -141,14 +147,7 @@
 ],
 "parent": "pelvis"
 },
-"satchel": {
-"pivot": [
-160.8,
-340.8
-],
-"parent": "torso"
-},
-"vessel": {
+"back": {
 "pivot": [
 159.18,
 180.78
@@ -158,16 +157,16 @@
 },
 "layers": [
 {
-"name": "00_vessel",
-"bone": "vessel",
+"name": "00_back",
+"bone": "back",
 "z": 0,
 "pos": [
-82.8,
-85.8
+64.8,
+41.4
 ],
 "size": [
-105,
-176
+137,
+241
 ]
 },
 {
@@ -176,7 +175,7 @@
 "z": 1,
 "pos": [
 203.4,
-206.4
+207.0
 ],
 "size": [
 27,
@@ -188,11 +187,11 @@
 "bone": "foot_f",
 "z": 2,
 "pos": [
-199.8,
+199.2,
 440.4
 ],
 "size": [
-50,
+51,
 36
 ]
 },
@@ -210,94 +209,94 @@
 ]
 },
 {
-"name": "04_skirt",
-"bone": "skirt",
+"name": "04_thigh_f",
+"bone": "thigh_f",
 "z": 4,
 "pos": [
-99.0,
-238.8
+159.0,
+278.4
 ],
 "size": [
-155,
-220
+50,
+108
 ]
 },
 {
-"name": "05_torso",
-"bone": "torso",
+"name": "05_shin_f",
+"bone": "shin_f",
 "z": 5,
 "pos": [
-117.0,
-157.8
+183.0,
+368.4
 ],
 "size": [
-117,
-115
+40,
+88
 ]
 },
 {
-"name": "06_skirt",
-"bone": "skirt",
+"name": "06_thigh_f",
+"bone": "thigh_f",
 "z": 6,
 "pos": [
-82.8,
-279.0
+154.8,
+274.2
 ],
 "size": [
-184,
-179
+58,
+119
 ]
 },
 {
-"name": "07_torso",
-"bone": "torso",
+"name": "07_thigh_n",
+"bone": "thigh_n",
 "z": 7,
 "pos": [
-112.8,
-204.0
+124.8,
+279.6
 ],
 "size": [
-112,
-178
+41,
+108
 ]
 },
 {
-"name": "08_satchel",
-"bone": "satchel",
+"name": "08_shin_n",
+"bone": "shin_n",
 "z": 8,
 "pos": [
-103.8,
-267.6
+117.6,
+370.8
 ],
 "size": [
-10,
-79
+32,
+86
 ]
 },
 {
-"name": "09_torso",
-"bone": "torso",
+"name": "09_thigh_n",
+"bone": "thigh_n",
 "z": 9,
 "pos": [
-88.2,
-111.6
+118.8,
+276.0
 ],
 "size": [
-145,
-188
+52,
+118
 ]
 },
 {
-"name": "10_satchel",
-"bone": "satchel",
+"name": "10_torso",
+"bone": "torso",
 "z": 10,
 "pos": [
-90.0,
-316.8
+106.8,
+148.8
 ],
 "size": [
-79,
-88
+149,
+278
 ]
 },
 {
@@ -305,116 +304,116 @@
 "bone": "torso",
 "z": 11,
 "pos": [
-139.2,
-267.0
+162.0,
+60.0
 ],
 "size": [
-12,
-25
+95,
+346
 ]
 },
 {
-"name": "12_satchel",
-"bone": "satchel",
+"name": "12_torso",
+"bone": "torso",
 "z": 12,
 "pos": [
-99.6,
-376.8
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+{
+"name": "13_head",
+"bone": "head",
+"z": 13,
+"pos": [
+217.2,
+121.2
 ],
 "size": [
 58,
-15
+82
 ]
 },
 {
-"name": "13_torso",
-"bone": "torso",
-"z": 13,
-"pos": [
-153.6,
-149.4
-],
-"size": [
-87,
-77
-]
-},
-{
-"name": "14_head",
-"bone": "head",
+"name": "14_forearm_f",
+"bone": "forearm_f",
 "z": 14,
 "pos": [
-212.4,
-127.2
+188.4,
+258.6
 ],
 "size": [
-61,
-76
+65,
+67
 ]
 },
 {
-"name": "15_forearm_f",
-"bone": "forearm_f",
+"name": "15_book",
+"bone": "book",
 "z": 15,
 "pos": [
-208.8,
-259.2
-],
-"size": [
-46,
-24
-]
-},
-{
-"name": "16_book",
-"bone": "book",
-"z": 16,
-"pos": [
-229.8,
+190.8,
 191.4
 ],
 "size": [
-56,
-80
+95,
+89
 ]
 },
 {
-"name": "17_hand_f",
+"name": "16_hand_f",
 "bone": "hand_f",
-"z": 17,
+"z": 16,
 "pos": [
 243.6,
 255.6
 ],
 "size": [
-34,
+33,
 30
 ]
 },
 {
-"name": "18_upperarm_n",
+"name": "17_upperarm_n",
 "bone": "upperarm_n",
-"z": 18,
+"z": 17,
 "pos": [
-180.6,
-175.2
+174.6,
+172.2
 ],
 "size": [
-37,
-83
+42,
+82
 ]
 },
 {
-"name": "19_forearm_n",
+"name": "18_forearm_n",
 "bone": "forearm_n",
-"z": 19,
+"z": 18,
 "pos": [
-190.8,
-197.4
+193.8,
+203.4
 ],
 "size": [
-63,
-80
+62,
+56
+]
+},
+{
+"name": "19_upperarm_n",
+"bone": "upperarm_n",
+"z": 19,
+"pos": [
+200.4,
+225.6
+],
+"size": [
+19,
+47
 ]
 },
 {
@@ -423,11 +422,11 @@
 "z": 20,
 "pos": [
 236.4,
-153.6
+154.2
 ],
 "size": [
-66,
-67
+65,
+66
 ]
 },
 {
@@ -435,7 +434,7 @@
 "bone": "hand_n",
 "z": 21,
 "pos": [
-231.6,
+232.2,
 190.2
 ],
 "size": [
@@ -447,6 +446,83 @@
 "relit": true,
 "variants": {
 "frost": {
+"00_back": {
+"file": "00_back__frost",
+"pos": [
+64.8,
+41.4
+],
+"size": [
+137,
+241
+]
+},
+"11_torso": {
+"file": "11_torso__frost",
+"pos": [
+162.0,
+60.0
+],
+"size": [
+95,
+346
+]
+},
+"12_torso": {
+"file": "12_torso__frost",
+"pos": [
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+"13_head": {
+"file": "13_head__frost",
+"pos": [
+217.2,
+121.2
+],
+"size": [
+58,
+82
+]
+},
+"14_forearm_f": {
+"file": "14_forearm_f__frost",
+"pos": [
+188.4,
+258.6
+],
+"size": [
+65,
+67
+]
+},
+"15_book": {
+"file": "15_book__frost",
+"pos": [
+190.8,
+191.4
+],
+"size": [
+95,
+89
+]
+},
+"18_forearm_n": {
+"file": "18_forearm_n__frost",
+"pos": [
+193.8,
+203.4
+],
+"size": [
+62,
+56
+]
+},
 "20_sign": {
 "file": "20_sign__frost",
 "pos": [
@@ -460,19 +536,173 @@
 }
 },
 "lightning": {
+"00_back": {
+"file": "00_back__lightning",
+"pos": [
+64.8,
+41.4
+],
+"size": [
+137,
+241
+]
+},
+"11_torso": {
+"file": "11_torso__lightning",
+"pos": [
+162.0,
+60.0
+],
+"size": [
+95,
+346
+]
+},
+"12_torso": {
+"file": "12_torso__lightning",
+"pos": [
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+"13_head": {
+"file": "13_head__lightning",
+"pos": [
+217.2,
+121.2
+],
+"size": [
+58,
+82
+]
+},
+"14_forearm_f": {
+"file": "14_forearm_f__lightning",
+"pos": [
+188.4,
+258.6
+],
+"size": [
+65,
+67
+]
+},
+"15_book": {
+"file": "15_book__lightning",
+"pos": [
+190.8,
+191.4
+],
+"size": [
+95,
+89
+]
+},
+"18_forearm_n": {
+"file": "18_forearm_n__lightning",
+"pos": [
+193.8,
+203.4
+],
+"size": [
+62,
+56
+]
+},
 "20_sign": {
 "file": "20_sign__lightning",
 "pos": [
-237.6,
+238.2,
 157.8
 ],
 "size": [
-64,
+63,
 61
 ]
 }
 },
 "water": {
+"00_back": {
+"file": "00_back__water",
+"pos": [
+64.8,
+41.4
+],
+"size": [
+137,
+241
+]
+},
+"11_torso": {
+"file": "11_torso__water",
+"pos": [
+162.0,
+60.0
+],
+"size": [
+95,
+346
+]
+},
+"12_torso": {
+"file": "12_torso__water",
+"pos": [
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+"13_head": {
+"file": "13_head__water",
+"pos": [
+217.2,
+121.2
+],
+"size": [
+58,
+82
+]
+},
+"14_forearm_f": {
+"file": "14_forearm_f__water",
+"pos": [
+188.4,
+258.6
+],
+"size": [
+65,
+67
+]
+},
+"15_book": {
+"file": "15_book__water",
+"pos": [
+190.8,
+191.4
+],
+"size": [
+95,
+89
+]
+},
+"18_forearm_n": {
+"file": "18_forearm_n__water",
+"pos": [
+193.8,
+203.4
+],
+"size": [
+62,
+56
+]
+},
 "20_sign": {
 "file": "20_sign__water",
 "pos": [
@@ -480,12 +710,89 @@
 159.0
 ],
 "size": [
-62,
+61,
 59
 ]
 }
 },
 "toxin": {
+"00_back": {
+"file": "00_back__toxin",
+"pos": [
+64.8,
+41.4
+],
+"size": [
+137,
+241
+]
+},
+"11_torso": {
+"file": "11_torso__toxin",
+"pos": [
+162.0,
+60.0
+],
+"size": [
+95,
+346
+]
+},
+"12_torso": {
+"file": "12_torso__toxin",
+"pos": [
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+"13_head": {
+"file": "13_head__toxin",
+"pos": [
+217.2,
+121.2
+],
+"size": [
+58,
+82
+]
+},
+"14_forearm_f": {
+"file": "14_forearm_f__toxin",
+"pos": [
+188.4,
+258.6
+],
+"size": [
+65,
+67
+]
+},
+"15_book": {
+"file": "15_book__toxin",
+"pos": [
+190.8,
+191.4
+],
+"size": [
+95,
+89
+]
+},
+"18_forearm_n": {
+"file": "18_forearm_n__toxin",
+"pos": [
+193.8,
+203.4
+],
+"size": [
+62,
+56
+]
+},
 "20_sign": {
 "file": "20_sign__toxin",
 "pos": [
@@ -493,12 +800,89 @@
 161.4
 ],
 "size": [
-68,
+67,
 54
 ]
 }
 },
 "void": {
+"00_back": {
+"file": "00_back__void",
+"pos": [
+64.8,
+41.4
+],
+"size": [
+137,
+241
+]
+},
+"11_torso": {
+"file": "11_torso__void",
+"pos": [
+162.0,
+60.0
+],
+"size": [
+95,
+346
+]
+},
+"12_torso": {
+"file": "12_torso__void",
+"pos": [
+103.8,
+250.8
+],
+"size": [
+103,
+90
+]
+},
+"13_head": {
+"file": "13_head__void",
+"pos": [
+217.2,
+121.2
+],
+"size": [
+58,
+82
+]
+},
+"14_forearm_f": {
+"file": "14_forearm_f__void",
+"pos": [
+188.4,
+258.6
+],
+"size": [
+65,
+67
+]
+},
+"15_book": {
+"file": "15_book__void",
+"pos": [
+190.8,
+191.4
+],
+"size": [
+95,
+89
+]
+},
+"18_forearm_n": {
+"file": "18_forearm_n__void",
+"pos": [
+193.8,
+203.4
+],
+"size": [
+62,
+56
+]
+},
 "20_sign": {
 "file": "20_sign__void",
 "pos": [

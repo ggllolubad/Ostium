@@ -451,7 +451,7 @@ function concept(c, seed, el = 'fire') {
     // the great seal on the breastbone, the chest turned 35 deg so it sits near the front edge and its far half narrows
     seal(S.at(0.3, 0.6), 22, 0.74);
     // lines of script laid along the ribs, curving round the side and crowding as the trunk turns away
-    for (const [v, i] of [[0.82, 3], [0.9, 4]]) {
+    for (const [v, i] of [[0.66, 3], [0.74, 4]]) {
       const l = [S.at(0.5, v), S.at(0.36, v + 0.02), S.at(0.2, v + 0.02), S.at(0.06, v + 0.01)];
       f.line(l, 0.9, ink6[i], { op: 0.85 });
       for (let k = 0; k < 7; k++) { const t = k / 6, q = lerp(l[Math.min(2, Math.floor(t * 3))], l[Math.min(3, Math.floor(t * 3) + 1)], t * 3 - Math.min(2, Math.floor(t * 3))); mark(add(q, [0, -4]), 2.6 - t * 0.8, mix(ink6[i], '#000', 0.2), (k + i) % 6, 0.9, { op: 0.85 }); }
@@ -594,7 +594,7 @@ function concept(c, seed, el = 'fire') {
   if (c === 'glass') hoodShell(true);
   f.bone('head');
   const neckC = c === 'ward' || c === 'scribe' ? skinL : skin;
-  f.part(limb(S.at(0.15, -0.05), add(HC, [-6, 28]), 26, 24), { fill: neckC, shade: 0.4 });
+  f.part(limb(S.at(0.15, -0.05), add(HC, [-6, 28]), 26, 24), { fill: neckC, shade: c === 'ward' ? 0.2 : 0.4 });
   if (c === 'ward') { const n0 = cF([[-0.12, 0.3]])[0], n1 = S.at(0.12, -0.02); f.line([n0, n1], 1.3, '#4b2a5c', { op: 0.9 }); mark(lerp(n0, n1, 0.3), 4.4, ink6[4], 4, 1.6); mark(lerp(n0, n1, 0.72), 4.4, ink6[3], 3, 1.6); }
   const hair = c === 'ward' ? null
     : c === 'scribe' ? [[-0.42, 0.12], [-0.42, -0.24], [-0.24, -0.5], [0.06, -0.56], [0.28, -0.46], [0.32, -0.34], [0.16, -0.36], [0.04, -0.3], [-0.06, -0.2], [-0.12, -0.1], [-0.2, -0.16], [-0.3, -0.06], [-0.32, 0.12]]
@@ -784,7 +784,7 @@ function concept(c, seed, el = 'fire') {
       for (let k = 1; k < rl.length; k++) { const q = lerp(rl[k - 1], rl[k], 0.5); f.line([q, add(q, [-3, 2])], 1, '#8a7a5c', { op: 0.7 }); }   // one soft, uneven fleece roll with broken tufts
       f.line(ah.map(q => add(q, [-1, 1])), 2, '#3a2a1c', { op: 0.8 }); f.bone('upperarm_n'); }   // the jerkin's cut edge over it
     scriptBand(SN, EN, 0.62, 19, 0.08, 5, false);
-    scar([lp(SN, EN, 0.3, 12), lp(SN, EN, 0.38, 4), lp(SN, EN, 0.44, 12), lp(SN, EN, 0.5, 4)]);
+    scarGlyph(lp(SN, EN, 0.42, 6), 3.2, 0.9);
     glyph(f, lp(SN, EN, 0.82, -2), 5.6, ink6[2], 2, 1.8); glow(lp(SN, EN, 0.82, -2), 8, GLOW6[2], 0.4);
     // a strip of written linen wound three times round the upper arm, its tied end hanging
     { const bw = (dt, o) => lp(SN, EN, 0.2 + dt + 0.03 * (1 - (o / 22) ** 2), o);   // one band of undyed linen wound round the arm, bowing round it

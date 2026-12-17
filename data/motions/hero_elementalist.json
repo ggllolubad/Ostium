@@ -658,7 +658,7 @@
      "head": -6,
      "upperarm_f": -86.4,
      "forearm_f": 92.5,
-     "hand_f": -5.0,
+     "hand_f": -3.2,
      "upperarm_n": 1.4,
      "forearm_n": 95.1
     }
@@ -676,7 +676,7 @@
      "head": -5,
      "upperarm_f": -84.4,
      "forearm_f": 92.5,
-     "hand_f": -7.0,
+     "hand_f": -5.2,
      "upperarm_n": 1.4,
      "forearm_n": 95.1
     }

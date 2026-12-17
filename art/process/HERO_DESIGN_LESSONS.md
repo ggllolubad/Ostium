@@ -75,3 +75,28 @@ These cost the most rounds. Check for them before sending a look to review.
 - **Engine shading bands.** The part shader lays a hard level shadow band across long or tall parts (a blade's square end, a coif's face rim, smock skirts); it reads as a stripe or a separate piece. Use `noShade: true` and shade by hand down the folds. Smoothed outlines overshoot sharp corners into spikes unless the points are marked sharp.
 - **Blood follows the action.** The hand that does the work is the bloodiest part of the arm; blood on a blade lies along the cutting edge with drips hanging plumb; matched round blots read as spots.
 - **Watch for regressions.** Rewriting a block can silently drop a piece drawn inside it (the Thornguard's back chain vanished for three rounds; a moved coil hid the Executioner's noose). Check the piece list after each rewrite.
+
+## Path creativity and grounded magic (Elementalist revision pass, 12 review rounds, Dec 16 2026)
+- **Reinvent each path around a role; don't re-kit the base.** Cole rejected three robed scholars "with some colored fingers". Show him two rough concepts per path side by side before polishing anything; he picks, mixes and steers. Accumulator became a charge-porter (wired into his brass vessel), Catalyst a living ward (bare, written over, casts with bare hands), Prismatic a star-gazer (pointed felt hat, star-chart mantle, armillary staff).
+- **Props differ by path too.** Not every path carries the base's signature prop (the book). One path casts through a staff whose head shows the attuned course (the game's attunement read). The most infused path needs no prop at all.
+- **No hoods or cowls on the paths when the base wears one** (Cole: "too many cowls"). Don't stack forward curves either: a bowed rig plus a forward-curling cowl reads as too much hunching. Lift the head instead.
+- **A wizard hat must stay grounded:** a pointed felt hat after the period's sugarloaf and astrologers' hats, not a crown and not a cartoon. Build a bent cone from a curved centreline with an evenly tapering width, or the bend pinches.
+- **Magic comes out of real things:** the eye, wards on the skin, a vessel's seams, a sphere's heart, a book's page edges. Keep it small, soft and in the course's colour. No auras, and no glowing beam between hand and object (use separate motes instead). Wards go on skin only: a lit line on cloth reads as a crack.
+- **Bare skin needs hand shading.** The part shader throws diagonal skin limbs into flat shadow, so keep `shade` around 0.15 and shade by hand:
+  - a soft full shadow over the turned-away third of the limb, and a lit crescent along the top;
+  - a step in the outline where the deltoid inserts;
+  - a bony elbow point, with one outline running through the joint;
+  - a forearm thickest just below the elbow, tapering hard to a thin wrist.
+
+  Interior modelling strokes read as chalk ticks; put the form into the outline and the value planes. Old scars are healed glyph shapes a shade paler than the skin, not zigzags.
+- **Fleece edges:** irregular broken locks, darker on the inner side, partly under the garment's cut edge. Even ovals read as beads or teeth, and a smooth roll reads as rim light.
+- **Metal (brass):**
+  - turn hatching off;
+  - one hard, narrow highlight on the lit side, a shaded turn with reflected light, and irregular dents strongest in the light;
+  - hoops and bands curve round the form and end exactly at the outline.
+
+  A bottle outline reads as a jug; a domed riveted cylinder reads as a vessel.
+- **Ringed devices (armillary spheres, lenses):** fill the interior with light so no dark ring sits round a bright centre, which reads as an eye. Draw back halves before the light and front halves after it. A level ellipse round a bright core is an eye.
+- **GUIDE 9 bans long coats** because they read as 1800s dusters. Use a cassock, a pleated jerkin and a bib apron instead.
+- **Kit the pose hides** (a plate on a chest behind both arms) moves to where the pose shows it, or is dropped (the scrying glass).
+- **Editing trap:** a replacement string that ends in a `//` comment can comment out a closing brace that followed on the same line.
