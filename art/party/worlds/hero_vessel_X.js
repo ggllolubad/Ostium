@@ -1,36 +1,26 @@
-// Vessel path CONCEPTS (Dec 16 2026, revision pass). The Vessel had no path figures; the bible names the paths Hearth,
-// Mouth and Whole (bible/hero_vessel.md, mechanics in docs/design/gate2/calling_vessel.md). Two role ideas per path,
-// side by side, so Cole can pick; the picks get polished through review.
-// Same person in all six: the face, the close crop, the hieratic orans stance (the base battle rig, unchanged), the six
+// Vessel PATHS (Dec 16 2026, revision pass). The bible names the paths Hearth, Mouth and Whole (bible/hero_vessel.md;
+// mechanics in docs/design/gate2/calling_vessel.md). Six concepts were shown (two per path, commit 10b8c75c); Cole picked
+//   Hearth = the Mantle of Mercy ("needs more going on, more complexity, more detail; it needs to feel different"),
+//   Mouth  = the Exsultet deacon ("needs some detail"),
+//   Whole  = the Weigher ("love that design ... maybe make the robes a little bit different").
+// Same person in all three: the face, the close crop, the hieratic orans stance (the base battle rig, unchanged), the six
 // inks in bands up the skin with their course stacks, the broken six-part nimbus, the lead badge and the rubric strip.
-// Cloth stays undyed (cream, oatmeal, natural brown and black fleece, linen); gold only as gilt metal. Each concept
-// changes at least two of headwear, body garment and back kit, and takes one role idea from history (about 1450-1550).
-//   cope      Hearth as the Mantle of Mercy (the Schutzmantel saints and Virgins of Mercy, 14th-16th c.): a great undyed
-//             cope, carried out over the open forearms so it hangs from them in two curtains, the way the Mercy figures
-//             spread their mantles over the people beneath; fastened at the breast by a gilt morse in the shape of the
-//             abbey door (the company's emblem); a pale linen alb beneath. Bareheaded (no hoods on paths: the base has a
-//             cowl). Garment and back.
-//   canon     Hearth as a canon in winter choir: the fur almuce (worn on the shoulders by canons for warmth, 13th-16th c.,
-//             its front lappets and its edge of little tails), a soft square cap (the early biretta), a knee-length pleated
-//             linen surplice with wide sleeves over the robe, and the altar hand-warmer (a pierced brass ball holding
-//             coals, used by priests at Mass in cold churches) hung on a chain from the wrist. Head, garment, kit.
-//   palmer    Mouth as a palmer of the shrines: the wide pilgrim hat with its front brim turned up and pinned with lead
-//             badges, a short shoulder cape, six lead ampullae (the flasks of holy water and oil sold at shrines) strung
-//             on a cord across the breast, each sealed with wax of one course, and the pilgrim's staff with its gourd
-//             slung on the back. It drinks the courses as a pilgrim drinks from the ampulla. Head, garment, back.
-//   deacon    Mouth as the deacon who sings the Exsultet from a roll (southern Italy, 10th-13th c.; the rite kept long
-//             after): the linen amice turned up round the neck in a stiff apparelled collar, a fringed dalmatic with wide
-//             short sleeves and dark clavi over the robe (the forearms bare, every ink band showing), and the long roll:
-//             the rolled bulk slung on the back, the sung length over the shoulder and down the front, its panels in the
-//             six inks. Garment, back (and the collar).
-//   weigher   Whole as the Weigher: an open gilt crown of six points, each set with a stone of one course, and a beam
-//             balance carried across the shoulders like a yoke, its two pans hung level, three course stones in each
-//             (the Weighing: all six held even). The robe and scapular as the base, the cowl left off. Head, back.
-//   illuminator Whole as the illuminator who writes the six inks (the cards Illumination, Rule Line, Ink Band): the round
-//             bonnet, a closed dark gown to the ankle with long pendant sleeves (the forearms out through the slits, bare
-//             and inked), girdled, with the scribe's penner and six inkhorns hung at the girdle. Head, garment, kit.
-//             (An armillary was tried and dropped: the Elementalist's Prismatic carries one.)
-// Rules from hero-design-lessons.md applied: no hood or cowl on any path (the base wears one), no open long coats.
+// Cloth stays undyed (natural cream, oatmeal, brown and black-brown fleece, linen); patterns are woven in two natural
+// wools; gold only as gilt metal. Each path changes at least two of headwear, body garment and back kit.
+//   hearth  The Mantle of Mercy (the Schutzmantel saints and Virgins of Mercy, 14th-16th c.): a black-brown cope with its
+//           hood up, held open on the forearms so its oatmeal lining faces us below the arms, tablet-woven orphreys,
+//           ex-votos pinned to the lining, a gilt morse in the shape of the abbey door; a linen alb with apparels and
+//           the stole's fringed ends. Head (hood), garment (cope and alb), back (the cope). Void seal at the throat's
+//           parting.
+//   mouth   The deacon who sings the Exsultet from a roll (southern Italy, 10th-13th c.): the amice's woven apparel as a
+//           standing collar, a fringed dalmatic with woven clavi and wide sleeves, the maniple on the far (left)
+//           forearm, the roll's bulk slung upright on the back and its sung length down the front, each panel opened by
+//           a gilt initial in one course's ink. Head (collar), garment, back. Void seal hidden by the collar.
+//   whole   The Weigher: an open gilt crown of six points with a course stone at each, a beam balance carried across the
+//           shoulders like a yoke with three course stones in each level pan; dressed as an icon's saint: a pale tunic
+//           with a woven clavus and narrow cuffed sleeves, under a brown mantle wrapped from the far shoulder across the
+//           breast and round the hips, its end hanging down the back. Head, garment, back.
+// Hood rule (Cole, Dec 16): hoods are allowed but never the default, and need real construction (rim, lining, gores, folds).
 'use strict';
 const V = require('./kit_vessel');
 const { K, E, B, G, INK, rubric, KK, SKIN, GAP, GOLD, GOLDD, INK6, bandCol, clipDraw, bandedLimb, hand6, STACK } = V;
@@ -192,7 +182,7 @@ function concept(c, seed) {
 
   // head and throat
   f.bone('head');
-  const nk = vesselNeck(f, Nb, HC, H, hA, {});
+  const nk = vesselNeck(f, Nb, HC, H, hA, D.voidAt ? { voidAt: D.voidAt } : {});
   if (D.voidSeal !== false) { stacks.void = nk.void; sAng.void = -0.3; }
   if (D.underHead) D.underHead(X);
   vesselHead(f, HC, H, hA, {});
@@ -254,295 +244,260 @@ function concept(c, seed) {
   return f;
 }
 
-// ================================================================== the six designs
+// ================================================================== the designs
 const DESIGNS = {};
 
+// ================================================================== Cole's picks (Dec 16): Hearth = Mantle of Mercy,
+// Mouth = Exsultet deacon, Whole = the Weigher. The other three concepts (winter canon, palmer, illuminator) are in git
+// history (commit 10b8c75c).
+
+// a tablet-woven band in two undyed wools: a pale ground with a chain of dark lozenges and a dark rule along each edge
+function wovenBand(f, pts, w, o = {}) {
+  const base = o.base || '#cdbf9e', pat = o.pat || '#4a3e32';
+  const d = f.part(K.chain(pts, pts.map(() => w)), { fill: base, shadow: mix(base, '#2a2018', 0.4), shade: o.shade ?? 0.3, inkW: 1.1, inkHeavy: 1.4, cast: o.cast ?? false, tex: T(f, 'weave'), texOp: 0.35, grime: false, maxShade: 10 });
+  const off = (k) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dd = norm(sub(b, a)); return add(p, mul([-dd[1], dd[0]], k)); });
+  clipDraw(f, d, () => {
+    const step = o.step ?? w * 0.95; let carry = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], L = E.len(sub(b, a)), dd = norm(sub(b, a)), nn = [-dd[1], dd[0]];
+      for (let s = carry; s < L; s += step) { const c = add(a, mul(dd, s)), hw = w * 0.3, hl = step * 0.44;
+        f.flat([add(c, mul(dd, -hl)), add(c, mul(nn, hw)), add(c, mul(dd, hl)), add(c, mul(nn, -hw))].map(q => [...q, 1]), pat, { op: 0.8 }); }
+      carry = (carry - L) % step; if (carry < 0) carry += step;
+    }
+    f.line(off(w * 0.4), 1, pat, { op: 0.75 }); f.line(off(-w * 0.4), 1, pat, { op: 0.75 });
+  });
+  return d;
+}
+// a fringe hanging from a line of points
+function fringe(f, pts, len, col, o = {}) {
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.round(E.len(sub(b, a)) / (o.gap ?? 3.2)));
+    for (let k = 0; k < n; k++) { const p = lerp(a, b, k / n), l = len * (0.8 + f.r() * 0.35); f.line([p, add(p, [(f.r() - 0.5) * 2, l])], 1.2, col, { op: 0.9 }); } }
+}
+// a small ex-voto pinned to a lining: a wax or lead offering (heart, hand, leg, swaddled child) on a thread from a pin
+function votive(f, c, kind, s = 1) {
+  const wax = '#e6d8b8', waxD = '#a8966e', lead = '#9a9ea2', leadD = '#55595e', top = add(c, [0, -11 * s]);
+  f.line([add(top, [-2, -2]), add(top, [2, 2])], 1.2, '#3a3430'); // the pin
+  f.line([top, add(c, [0, -6 * s])], 0.8, '#3a3430', { op: 0.8 });
+  const L = (pts, m) => f.part(pts.map(q => add(c, mul(q, s))), { fill: m ? lead : wax, shadow: m ? leadD : waxD, shade: 0.4, inkW: 0.9, inkHeavy: 1.1, cast: false, hatch: false, grime: false });
+  if (kind === 'heart') L([[0, -2], [-3, -6], [-6, -5], [-6, 0], [0, 7, 1], [6, 0], [6, -5], [3, -6]], true);
+  if (kind === 'hand') { L([[-4, -6], [4, -6], [5, 2], [3, 7], [-3, 7], [-5, 2]]); for (const x of [-3.5, -1.2, 1.2, 3.5]) L([[x - 1, -6], [x + 1, -6], [x + 0.9, -11 + Math.abs(x) * 0.6], [x - 0.9, -11 + Math.abs(x) * 0.6]]); }
+  if (kind === 'leg') L([[-2.5, -7], [2.5, -7], [2, 4], [6, 6], [6, 8], [-3, 8], [-3, 3]]);
+  if (kind === 'child') { L([[-3.5, -3], [3.5, -3], [3, 6], [0, 9], [-3, 6]], true); L(ell([0, -5.5], 2.6, 2.6, 0, 8), true); f.line([add(c, mul([-3, 0], s)), add(c, mul([3, 2], s))], 0.6, leadD); f.line([add(c, mul([-3, 3], s)), add(c, mul([3, 5], s))], 0.6, leadD); }
+}
+
 // ---------------------------------------------------------------- HEARTH: the Mantle of Mercy
-// 3D: the cope is a half-circle of heavy undyed wool hung from the shoulders, its hood drawn up over the head. The orans
-// forearms (out to the sides at waist height, palms up and out) carry its two front edges out with them, so from each
-// forearm the cope falls straight to the ground in a curtain, its lining turning toward us along the front edge; the alb
-// shows between. The morse pins the two edges at the breast. The void seal is under the hood's throat and not seen.
-const COPE = '#8a7e6a', COPE_L = '#6a604f', COPE_IN = '#5a5042';
-DESIGNS.cope = {
-  robe: C.alb, scapular: false, cowl: false, hoodBack: false, sleeve: 'none', cordTails: false,
-  back({ f }) { // the cope's back, seen at the hem behind the alb between the two curtains
+// 3D: a great cope of natural black-brown fleece hung from the shoulders, lined with oatmeal wool, its hood drawn up.
+// Its front edges carry broad tablet-woven orphreys from the morse (at the breastbone) out along the upper arms to the
+// forearms, which hold the cope open the way the Virgins and saints of Mercy spread their mantles; from each forearm
+// the cope falls to the ground, so below the arms we look into it: the lining faces us, the orphrey runs down its outer
+// edge, and the dark outside shows only where the cloth turns away at the silhouette. Pinned to the lining, small wax and
+// lead ex-votos (a heart, a hand, a leg, a swaddled child), the offerings of those it shelters. The hood stands a finger
+// off the skull, peaks at the back where its gores meet, its rim turned back to show the lining round the face; it
+// spreads into a short shoulder cape over the cope, parted at the throat so the void seal shows. Under the cope, a linen
+// alb with a woven apparel at its hem, the stole's two fringed ends hanging straight, held by the girdle.
+const CP = '#54483c', CP_L = '#6e6050', CP_D = '#2e2620', LIN = '#b8ab8c', LIN_D = '#7e7258';
+DESIGNS.hearth = {
+  robe: C.alb, scapular: false, cowl: false, hoodBack: false, sleeve: 'none', voidAt: [16, -2],
+  back({ f }) { // the cope's back, between the curtains at the hem
     f.bone('torso');
-    cloth(f, [[226, 330], [370, 330], [420, 600], [446, 792, 1], [150, 792, 1], [176, 600]], COPE_IN, { maxShade: 18 });
+    f.part([[226, 330], [370, 330], [420, 600], [446, 792, 1], [150, 792, 1], [176, 600]], { fill: CP_D, shade: 0.2, inkW: 1.2, cast: false, tex: T(f, 'weave'), texOp: 0.4, grime: false });
+  },
+  body({ f }) { // the stole's two ends, held by the girdle; the alb's woven apparel at the hem
+    f.bone('skirt');
+    for (const x of [284, 314]) {
+      const pts = [[x, 360], [x - 1, 460], [x - 2, 560], [x - 3, 650]];
+      wovenBand(f, pts, 13, { base: '#6a5c4a', pat: '#cdbf9e', step: 14 });
+      f.part([[x - 9.5, 648, 1], [x + 3.5, 648, 1], [x + 4, 656, 1], [x - 10, 656, 1]], { fill: '#4a3e32', inkW: 1, inkHeavy: 1.2, cast: false, hatch: false, grime: false });
+      fringe(f, [[x - 10, 656], [x + 4, 656]], 12, '#5a4c3c', { gap: 2.4 });
+    }
+    f.bone('torso');
+    { const a = [270, 452], b = [326, 452]; f.part([[a[0], a[1] - 3.5, 1], [b[0], b[1] - 3.5, 1], [b[0], b[1] + 3.5, 1], [a[0], a[1] + 3.5, 1]], { fill: P.cord, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: true, tex: T(f, 'hatch'), texOp: 0.35 }); } // the girdle over them
+    f.bone('skirt');
+    { const ap = [[260, 714, 1], [338, 710, 1], [340, 752, 1], [258, 756, 1]];
+      const d = f.part(ap, { fill: '#5e5040', shadow: '#3a3028', shade: 0.3, inkW: 1.1, inkHeavy: 1.4, cast: false, tex: T(f, 'weave'), texOp: 0.4, grime: false });
+      clipDraw(f, d, () => { for (let x = 262; x < 340; x += 13) for (const y of [722, 742]) f.flat([[x + 6.5, y - 6, 1], [x + 12, y, 1], [x + 6.5, y + 6, 1], [x + 1, y, 1]], '#cdbf9e', { op: 0.85 }); });
+      f.line([[260, 718], [338, 714]], 0.9, '#cdbf9e', { op: 0.7 }); f.line([[258, 752], [340, 748]], 0.9, '#cdbf9e', { op: 0.7 }); }
+  },
+  hood({ f, hd }) { // the hood drawn up, with its shoulder cape, parted at the throat (drawn over the cope's shoulders)
+    f.bone('head');
+    // the far wall, seen from inside past the face: lining in shadow, its rolled rim dark
+    // (drawn here under the near shell; the face is already drawn, so only the part beyond the profile is laid over it)
+    clipDraw(f, 'M' + hd([[0.3, -0.7], [0.7, -0.7], [0.7, 0.9], [0.24, 0.9], [0.3, 0.6], [0.36, 0.3], [0.37, 0.0], [0.36, -0.2], [0.28, -0.45]]).map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z', () => {
+      f.part(hd([[0.28, -0.62], [0.46, -0.52], [0.54, -0.2], [0.53, 0.14], [0.47, 0.44], [0.38, 0.66], [0.22, 0.72], [0.2, 0.2], [0.2, -0.3]]), { fill: mix(LIN, '#3a3028', 0.45), shade: 0.3, inkW: 1.2, inkHeavy: 1.6, cast: false, tex: T(f, 'weave'), texOp: 0.3, grime: false });
+      f.line(hd([[0.33, -0.6], [0.5, -0.48], [0.55, -0.2], [0.54, 0.14], [0.48, 0.44], [0.39, 0.66]]), 5, CP, { op: 0.95 });
+      f.line(hd([[0.3, -0.5], [0.42, -0.36], [0.46, 0.0], [0.42, 0.36]]), 2, '#1a1410', { op: 0.35 }); // the shadow the face throws into it
+    });
+    // the near shell: back of the head, the peak where the gores meet, the shoulder cape; the opening left out
+    const open = [[0.3, -0.62], [0.14, -0.54], [0.0, -0.38], [-0.08, -0.14], [-0.08, 0.12], [-0.02, 0.36], [0.06, 0.56], [0.06, 0.8], [0.08, 1.12]];
+    const shell = [[0.3, -0.62], [0.16, -0.76], [-0.1, -0.86], [-0.34, -0.88], [-0.54, -0.84, 1], [-0.66, -0.66], [-0.76, -0.36], [-0.8, 0.02], [-0.78, 0.38], [-0.84, 0.7],
+      [-0.94, 0.98], [-1.02, 1.16], [-0.86, 1.2], [-0.66, 1.15], [-0.44, 1.24], [-0.2, 1.17], [0.0, 1.22], [0.08, 1.12], ...open.slice().reverse().slice(1)];
+    const d = f.part(hd(shell), { fill: CP, shadow: CP_D, shade: 0.4, inkW: 1.5, inkHeavy: 2.6, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 26 });
+    clipDraw(f, d, () => {
+      glow(f, hd([[-0.36, -0.62]])[0], 34, 22, '#fff4dc', 0.2); // the crown catching the light
+      f.line(hd([[-0.54, -0.84], [-0.6, -0.5], [-0.66, -0.1], [-0.7, 0.3]]), 1.6, CP_D, { op: 0.8 }); f.line(hd([[-0.52, -0.82], [-0.57, -0.5], [-0.63, -0.1]]), 1, CP_L, { op: 0.7 }); // the back seam
+      valley(f, hd([[-0.34, -0.84], [-0.4, -0.5], [-0.46, -0.1], [-0.5, 0.36]]), 10, { op: 0.5, ridge: 1.2, ridgeCol: CP_L, ridgeOp: 0.8 }); // drag folds from the crown
+      valley(f, hd([[-0.12, -0.8], [-0.24, -0.46], [-0.3, -0.04], [-0.32, 0.4]]), 8, { op: 0.42, ridge: 1.1, ridgeCol: CP_L, ridgeOp: 0.8 });
+      valley(f, hd([[-0.62, 0.62], [-0.72, 0.9], [-0.8, 1.14]]), 10, { op: 0.5, ridge: 0.9, ridgeCol: CP_L, ridgeOp: 0.8 }); // the cape breaking over the shoulder
+      valley(f, hd([[-0.3, 0.7], [-0.34, 0.95], [-0.4, 1.2]]), 9, { op: 0.42, ridge: 0.9, ridgeCol: CP_L, ridgeOp: 0.8 });
+      valley(f, hd([[-0.06, 0.8], [-0.12, 1.0], [-0.16, 1.18]]), 7, { op: 0.35, ridge: 0.8, ridgeCol: CP_L, ridgeOp: 0.8 });
+    });
+    // the far side of the shoulder cape, beyond the parting, in shadow
+    f.part(hd([[0.3, 0.64], [0.44, 0.7], [0.62, 0.82], [0.8, 0.96], [0.86, 1.1], [0.66, 1.18], [0.44, 1.12], [0.3, 1.16], [0.28, 0.9]]), { fill: mix(CP, CP_D, 0.4), shade: 0.3, inkW: 1.4, inkHeavy: 2.2, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false });
+    valley(f, hd([[0.5, 0.8], [0.56, 1.0], [0.6, 1.14]]), 8, { op: 0.5, ridge: 0.8, ridgeCol: CP_L, ridgeOp: 0.8 });
+    // the rim turned back round the face: a roll of lining, lit along its top, its shadow on the brow and cheek
+    const rim = hd(open.slice(0, 7));
+    f.flat(K.chain(rim.map(q => add(q, [3, 2])), rim.map(() => 7)), '#1a1210', { op: 0.18 });
+    f.part(K.chain(rim, [7, 9, 9, 9, 9, 9, 8]), { fill: LIN, shadow: LIN_D, shade: 0.35, inkW: 1.2, inkHeavy: 1.6, cast: false, tex: T(f, 'weave'), texOp: 0.3, grime: false });
+    f.line(rim.map(q => add(q, [-1.6, -1.2])), 1.4, '#efe6cc', { op: 0.55 });
+    // the parting's edges down the throat, the near one turned back to show the lining
+    f.part(K.chain(hd(open.slice(6)), [7, 7, 6]), { fill: LIN, shadow: LIN_D, shade: 0.35, inkW: 1.1, inkHeavy: 1.4, cast: false, grime: false });
+    // the hem of the shoulder cape, uneven where it lies over the cope
+    thinEdge(f, hd([[-1.02, 1.16], [-0.86, 1.2], [-0.66, 1.15], [-0.44, 1.24], [-0.2, 1.17], [0.0, 1.22]]), 3);
   },
   overArms({ f }) {
     f.bone('torso');
-    // near curtain: from the hood over the shoulder and upper arm, carried out on the forearm, falling to the ground
-    const nearC = [[290, 290], [262, 288], [232, 304], [210, 336], [200, 380], [204, 420, 1], [190, 432], [170, 520], [152, 650], [140, 788, 1], [168, 792], [194, 786], [204, 700], [210, 600], [216, 520], [224, 452], [240, 430], [268, 396], [292, 360]];
-    cloth(f, nearC, COPE, { maxShade: 30 });
-    valley(f, [[176, 440], [170, 560], [160, 700], [156, 780]], 14, { op: 0.45, taper: 'down' });
-    valley(f, [[200, 470], [194, 600], [186, 760]], 10, { op: 0.35, taper: 'down' });
-    valley(f, [[222, 320], [212, 360], [206, 404]], 9, { op: 0.36 });
-    // its lining turning toward us along the front edge, and the plain band (orphrey) of darker fleece on the edge
-    f.part([[292, 360], [268, 396], [240, 430], [224, 452], [216, 520], [210, 600], [204, 700], [194, 786], [204, 788], [214, 700], [220, 600], [228, 520], [234, 458], [250, 438], [276, 404], [298, 368]], WL(f, { fill: COPE_L, maxShade: 8 }));
-    f.stitches([[294, 366], [272, 400], [244, 434], [229, 456], [221, 520], [215, 600], [209, 700], [200, 784]], mix(COPE_L, '#fff', 0.35), 0.8);
-    thinEdge(f, [[140, 788], [168, 792], [194, 786]], 4);
-    // far curtain: the same on the far forearm, the cloth turning away into shade
-    const farC = [[306, 290], [334, 288], [364, 302], [388, 330], [398, 380], [394, 418, 1], [408, 430], [426, 520], [442, 650], [456, 788, 1], [428, 792], [400, 786], [392, 700], [386, 600], [380, 520], [372, 452], [356, 430], [326, 396], [304, 360]];
-    cloth(f, farC, mix(COPE, '#3a302a', 0.18), { maxShade: 30 });
-    valley(f, [[420, 440], [426, 560], [436, 700], [440, 780]], 14, { op: 0.5, taper: 'down' });
-    valley(f, [[396, 470], [402, 600], [410, 760]], 10, { op: 0.4, taper: 'down' });
-    valley(f, [[376, 320], [388, 360], [394, 404]], 9, { op: 0.4 });
-    f.part([[304, 360], [326, 396], [356, 430], [372, 452], [380, 520], [386, 600], [392, 700], [400, 786], [390, 788], [382, 700], [376, 600], [370, 520], [362, 458], [348, 438], [320, 404], [298, 368]], WL(f, { fill: COPE_L, maxShade: 8 }));
-    f.stitches([[302, 366], [324, 400], [352, 434], [367, 456], [375, 520], [381, 600], [387, 700], [396, 784]], mix(COPE_L, '#fff', 0.35), 0.8);
-    thinEdge(f, [[400, 786], [428, 792], [456, 788]], 4);
-    // where the forearms carry it: the cloth gathered over each forearm in a soft roll
-    for (const [a, b] of [[[226, 432], [204, 420]], [[370, 430], [394, 418]]]) { f.line([a, lerp(a, b, 0.5), b], 2, INK, { op: 0.6 }); f.line([add(a, [0, -3]), add(lerp(a, b, 0.5), [0, -4]), add(b, [0, -3])], 1.6, mix(COPE, '#fff4dc', 0.45), { op: 0.6 }); }
-    // the alb's narrow cuffs at the wrists, under the curtain's edge
-    for (const [E0, W0] of [[[226, 438], [172, 406]], [[370, 436], [426, 402]]]) f.part(K.chain([lerp(E0, W0, 0.34), lerp(E0, W0, 0.44)], [32, 30]), { fill: C.alb, shadow: C.albD, tex: T(f, 'weave'), texOp: 0.3, inkW: 1.1, grime: false });
-    // the morse: a gilt clasp in the shape of the abbey door, pinning the two edges at the breast
-    { const m = [298, 352], w = 15, h = 20, door = [[m[0] - w, m[1] + h, 1], [m[0] - w, m[1] - h * 0.3], [m[0] - w * 0.7, m[1] - h * 0.8], [m[0], m[1] - h], [m[0] + w * 0.7, m[1] - h * 0.8], [m[0] + w, m[1] - h * 0.3], [m[0] + w, m[1] + h, 1]];
-      f.part([...door, [m[0] + w + 3, m[1] + h + 3, 1], [m[0] - w - 3, m[1] + h + 3, 1]], metal(GOLDD, { cast: true }));
-      f.part(door, metal(GOLD));
-      for (const x of [-7, 0, 7]) f.line([[m[0] + x, m[1] - h * 0.85 + Math.abs(x) * 0.5], [m[0] + x, m[1] + h - 1]], 0.9, GOLDD, { op: 0.9 });
-      for (const y of [-4, 9]) { f.line([[m[0] - w + 2, m[1] + y], [m[0] + 4, m[1] + y]], 2.2, GOLDD); f.line([[m[0] - w + 2, m[1] + y - 1], [m[0] + 4, m[1] + y - 1]], 0.8, '#f2dc98', { op: 0.8 }); }
-      f.line([[m[0] - w + 3, m[1] - h * 0.3], [m[0] - w * 0.6, m[1] - h * 0.78], [m[0], m[1] - h + 1.5]], 1, '#f6e4a8', { op: 0.85 }); }
-  },
-};
-
-// ---------------------------------------------------------------- HEARTH: the canon in winter choir
-// 3D: the almuce is a short fur cape round the shoulders, open at the breast, with two long lappets hanging down the
-// front and a fringe of little tails on its edge; the soft square cap sits on the crown; the surplice is a full pleated
-// linen overgarment to the knee with wide sleeves, over the robe; the hand-warmer hangs on a short chain looped over the
-// far wrist, below the open hand.
-const SURP = '#dcd4c0', SURP_D = '#a8a08a';
-DESIGNS.canon = {
-  scapular: false, cowl: false, hoodBack: false, cordTails: false,
-  body({ f }) { // the surplice, knee length, fuller than the robe, fine vertical pleats
-    f.bone('torso');
-    const s = [[262, 288], [232, 300], [214, 330], [208, 400], [206, 470], [198, 560], [190, 630, 1], [222, 640], [260, 634], [298, 642], [336, 634], [372, 640], [408, 630, 1], [398, 560], [390, 470], [388, 400], [384, 330], [366, 300], [334, 288]];
-    split(f, () => f.part(s, { fill: SURP, shadow: SURP_D, shade: 0.36, inkW: 1.4, tex: T(f, 'weave'), texOp: 0.18, grime: false, maxShade: 22 }), [['skirt', side([298, 470], [0, 1])], ['torso', side([298, 470], [0, -1])]]);
-    f.bone('skirt');
-    for (let i = 0; i < 11; i++) { const x0 = 222 + i * 15, x1 = 200 + i * 20; pleat(f, [[x0, 470], [lerp([x0, 470], [x1, 632], 0.5)[0] + (i % 2 ? 1.5 : -1.5), 552], [x1, 630]], SURP, { op: i > 7 ? 0.65 : 0.45 }); }
-    pool(f, [372, 560], 24, 80, '#2a2018', 0.12);
-    for (let i = 0; i < 12; i++) { const x = 194 + i * 18, y = 634 + (i % 2 ? 4 : -2); f.line([[x, y], [x + 9, y + 3], [x + 18, y + (i % 2 ? -2 : 4)]], 1, INK, { op: 0.6 }); } // the hem's soft breaks
-    f.bone('torso');
-    for (let i = 0; i < 7; i++) pleat(f, [[262 + i * 12, 300], [258 + i * 13, 380], [250 + i * 15, 470]], SURP, { op: 0.4 });
-    // the yoke where the pleats are gathered under the almuce
-    f.line([[236, 304], [298, 300], [360, 304]], 1, INK, { op: 0.5 });
-  },
-  sleeve(X, sfx, S0, E0, W0) { // the surplice's wide pleated sleeve: a linen bell, shorter and lighter than the robe's
-    const f = X.f, M = sleeveBell(f, E0, W0, 0.3, 112, { hw: 30, lean: sfx === '_n' ? 4 : -4, inward: sfx === '_n' ? 1 : -1, width: 40, fill: sfx === '_n' ? SURP : mix(SURP, SURP_D, 0.35) });
-    const inw = sfx === '_n' ? 1 : -1;
-    for (let i = 0; i < 4; i++) pleat(f, [add(M, [inw * (4 + i * 9), 18]), add(M, [inw * (2 + i * 10), 70]), add(M, [inw * (i * 11), 104])], SURP, { op: 0.4, w: 1 });
-  },
-  upperSleeve: SURP,
-  cuff: false,
-  afterHead({ f, hd }) { // the soft square cap: four low ridges rising from a band that sits on the crown
-    f.bone('head');
-    const cap = [[0.24, -0.46], [0.2, -0.6], [0.08, -0.7], [-0.04, -0.84], [-0.14, -0.72], [-0.3, -0.78], [-0.4, -0.64], [-0.5, -0.58], [-0.5, -0.4], [-0.42, -0.34], [-0.1, -0.36]];
-    const d = f.part(hd(cap.map((q, i) => i === 3 || i === 5 ? [...q, 1] : q)), { fill: C.black, shadow: '#1e1a16', shade: 0.4, inkW: 1.3, inkHeavy: 2.2, cast: true, tex: T(f, 'weave'), texOp: 0.35, grime: false });
-    clipDraw(f, d, () => {
-      f.line(hd([[-0.04, -0.84], [-0.06, -0.6], [-0.1, -0.4]]), 1.4, INK, { op: 0.7 }); // a ridge seam
-      f.line(hd([[-0.14, -0.72], [-0.28, -0.56], [-0.36, -0.4]]), 1.2, INK, { op: 0.55 });
-      f.line(hd([[-0.02, -0.82], [-0.03, -0.6], [-0.06, -0.42]]), 1.2, C.blackL, { op: 0.8 });
-      f.line(hd([[0.2, -0.58], [0.0, -0.5], [-0.3, -0.5], [-0.46, -0.48]]), 2.4, '#14110e', { op: 0.5 });
-    });
-    f.part(hd([[-0.04, -0.86], [0.0, -0.94], [-0.07, -0.95], [-0.1, -0.86]]), { fill: C.black, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); // the small tuft
-    f.line(hd([[0.24, -0.46], [0.0, -0.37], [-0.42, -0.34]]), 1.6, '#14110e', { op: 0.8 });
-    glow(f, hd([[0.18, -0.38]])[0], 22, 6, '#1a1210', 0.28); // its shadow on the brow
-  },
-  overArms({ f }) { // the almuce: a fur cape round the shoulders, open at the breast, its two long lappets down the front
-    f.bone('torso');
-    const capeN = [[290, 290], [262, 284], [232, 296], [210, 324], [202, 362], [204, 392], [228, 396], [254, 388], [276, 376], [286, 340]];
-    const capeF = [[306, 290], [334, 284], [364, 296], [386, 324], [394, 362], [392, 392], [368, 396], [344, 388], [322, 376], [312, 340]];
-    const back = [[262, 284], [298, 274], [334, 284], [330, 300], [298, 296], [266, 300]];
-    fur(f, back, [0, 1], { n: 20, len: 10 });
-    fur(f, capeF, [0.15, 1], { edge: [[392, 392], [368, 396], [344, 388], [322, 376]], fill: mix(C.furG, C.furD, 0.25) });
-    fur(f, capeN, [-0.15, 1], { edge: [[204, 392], [228, 396], [254, 388], [276, 376]] });
-    // the lappets: two long bands of fur hanging from the breast, ending in rounded tips
-    fur(f, [[278, 344], [294, 340], [296, 420], [298, 520], [292, 548], [282, 552], [276, 520], [276, 420]], [0, 1], { n: 30, len: 14, edge: [[292, 548], [282, 552]] });
-    fur(f, [[304, 340], [320, 344], [320, 420], [320, 520], [316, 552], [306, 548], [302, 520], [302, 420]], [0, 1], { n: 30, len: 14, edge: [[316, 552], [306, 548]], fill: mix(C.furG, C.furD, 0.2) });
-    // the little tails hung along the cape's edge (the almuce's fringe): dark-tipped, each hung from a loop
-    for (const p of [[214, 398], [236, 400], [258, 392], [338, 392], [360, 400], [384, 398]]) {
-      f.line([p, add(p, [0, 4])], 1, INK, { op: 0.7 });
-      f.part([add(p, [-2.6, 3]), add(p, [2.6, 3]), add(p, [2.2, 14]), add(p, [0, 24]), add(p, [-2.2, 14])], { fill: C.furT, shadow: C.furD, shade: 0.4, inkW: 0.9, inkHeavy: 1.2, cast: false, hatch: false });
-      f.part([add(p, [-1.6, 16]), add(p, [1.6, 16]), add(p, [0, 25])], { fill: '#2a2420', inkW: 0, cast: false, hatch: false });
+    const mir = pts => pts.map(q => q.length > 2 ? [596 - q[0], q[1], q[2]] : [596 - q[0], q[1]]);
+    for (const far of [true, false]) {
+      const M = p => far ? mir(p) : p, dk = far ? 0.32 : 0;
+      // the whole curtain in the dark outside cloth: the turn at its outer edge, and the shoulder piece over the upper arm
+      const curtain = [[206, 422], [194, 428], [178, 478], [158, 590], [134, 700], [112, 786, 1], [146, 794], [214, 790], [220, 700], [226, 600], [232, 500], [238, 456], [226, 446]];
+      f.part(M(curtain), { fill: mix(CP, CP_D, dk), shadow: CP_D, shade: 0.35, inkW: 1.4, inkHeavy: 2.2, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 20 });
+      // the lining, from the orphrey to where the cloth goes round behind the body; its folds fall from the forearm
+      const lining = [[208, 430], [198, 480], [182, 590], [162, 700], [146, 786], [214, 790], [220, 700], [226, 600], [232, 500], [238, 456], [226, 446]];
+      const dl = f.part(M(lining), { fill: mix(LIN, '#3a3028', dk), shadow: LIN_D, shade: 0.3, inkW: 1.1, inkHeavy: 1.4, cast: false, tex: T(f, 'weave'), texOp: 0.3, grime: false, maxShade: 14 });
+      clipDraw(f, dl, () => {
+        for (const [pts, w, op] of [[[[214, 456], [206, 560], [192, 680], [180, 780]], 12, 0.32], [[[224, 470], [218, 600], [208, 720], [200, 784]], 9, 0.26], [[[204, 450], [196, 520], [184, 620]], 8, 0.22]]) valley(f, M(pts), w, { op: op * (far ? 1.3 : 1), ridge: 0.9 });
+        glow(f, M([[196, 520]])[0], 18, 60, '#fff4dc', far ? 0.06 : 0.2);
+        glow(f, M([[224, 600]])[0], 14, 160, '#1a1410', 0.25); // where it turns round behind the body
+      });
+      // ex-votos pinned to the lining
+      (far ? [[[388, 520], 'hand'], [[398, 640], 'heart']] : [[[214, 516], 'heart'], [[204, 604], 'child'], [[190, 700], 'leg']]).forEach(([c, k]) => votive(f, c, k, far ? 0.95 : 1));
+      // the shoulder piece: outside cloth over the shoulder and upper arm, lying on the forearm
+      const shoulder = [[292, 300], [262, 296], [232, 306], [212, 334], [202, 370], [198, 404], [204, 424], [228, 410], [252, 388], [276, 366], [292, 352]];
+      f.part(M(shoulder), { fill: mix(CP, CP_D, dk), shadow: CP_D, shade: 0.4, inkW: 1.4, inkHeavy: 2.2, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 24 });
+      valley(f, M([[226, 322], [214, 360], [208, 402]]), 10, { op: 0.45, ridge: 1, ridgeCol: CP_L, ridgeOp: 0.8 });
+      if (!far) glow(f, [222, 340], 16, 34, '#fff4dc', 0.16);
+      // the orphrey: from the morse along the upper arm to the forearm, then down the outer edge to the hem
+      wovenBand(f, M([[290, 354], [270, 370], [246, 392], [222, 414], [206, 428], [196, 470], [182, 560], [164, 660], [150, 740], [142, 784]]), 17, { base: far ? '#a89c80' : '#cdbf9e', pat: '#3e342a', step: 15, shade: 0.35 });
+      // where the forearm carries it: the cloth pressed over the arm
+      f.line(M([[230, 430], [214, 424], [200, 428]]), 2, INK, { op: 0.55 });
+      if (false) { const t = M([[142, 788]])[0]; f.line([t, add(t, [0, 6])], 1.2, '#3e342a'); f.part([add(t, [-3, 5]), add(t, [3, 5]), add(t, [5, 16]), add(t, [-5, 16])], { fill: '#8a7c62', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false, grime: false }); fringe(f, [add(t, [-5, 16]), add(t, [5, 16])], 5, '#5a4c3c', { gap: 1.6 }); }
     }
-  },
-  front({ f, WF }) { // the altar hand-warmer: a pierced brass ball with a hinged bail, hung on a short chain from the far wrist
-    f.bone('hand_f');
-    const top = add(WF, [-4, 10]), c = [WF[0] + 6, WF[1] + 82], r = 13;
-    // the chain looped round the wrist: over the wrist and round it, out of sight behind
-    f.line([add(WF, [-12, 4]), add(WF, [-4, 14]), add(WF, [8, 12])], 1.6, C.brassD, { op: 0.9 });
-    for (let i = 0; i < 9; i++) { const p = lerp(top, add(c, [0, -r - 6]), (i + 0.5) / 9); ringLine(f, p, 2.2, 3.4, 0.1 * (i % 2 ? 1 : -1), 1.1, i % 2 ? C.brassD : C.brass); }
-    f.line([add(c, [-r * 0.7, -r * 0.6]), add(c, [0, -r - 8]), add(c, [r * 0.7, -r * 0.6])], 1.6, C.brassD); // the bail
-    glow(f, c, r * 2, r * 2, '#e07a30', 0.12);
-    f.part(ell(c, r, r, 0, 20), metal(C.brass, { cast: true }));
-    f.line(ell(c, r, r * 0.3, 0, 18).slice(9, 19), 1.2, C.brassD); // the hinge line round its middle
-    // piercings: small round holes in rows, warm from the coals inside
-    for (const [u, v] of [[-0.5, -0.5], [0, -0.62], [0.45, -0.45], [-0.62, 0.05], [-0.15, 0.12], [0.3, 0.1], [0.66, 0.12], [-0.38, 0.55], [0.1, 0.6], [0.5, 0.5]]) f.flat(ell(add(c, [u * r, v * r]), 1.3, 1.3, 0, 6), '#e8904a', { op: 0.95 });
-    f.line(ell(c, r * 0.8, r * 0.8, 0, 16).slice(9, 13), 1.4, '#f6e2a6', { op: 0.8 });
-  },
-};
-
-// ---------------------------------------------------------------- MOUTH: the palmer of the shrines
-// 3D: the hat sits square on the head, its brim at the brow, the front of the brim turned up against the crown and
-// pinned; seen a little from below (the head is above the camera), so the brim's underside shows and shades the brow.
-// The shoulder cape covers the shoulders to the elbows, closed at the throat. The ampulla cord goes over the near shoulder,
-// across the breast to the far hip and round the back. The staff is slung on the back on a strap, top above the far
-// shoulder, foot below the near hip; the gourd hangs from it on a thong.
-const FELT = '#6e6250', FELT_D = '#4a4034', CAPE = '#8a7c66';
-DESIGNS.palmer = {
-  scapular: false, cowl: false, hoodBack: false,
-  back({ f }) {
-    f.bone('torso');
-    const top = [408, 132], bot = [192, 636], d = norm(sub(bot, top)), nn = [-d[1], d[0]];
-    f.part([[...add(top, mul(nn, 5)), 1], [...add(bot, mul(nn, 5.5)), 1], [...add(bot, mul(nn, -5.5)), 1], [...add(top, mul(nn, -5)), 1]], { fill: C.wood, shadow: C.woodD, shade: 0.45, inkW: 1.2, inkHeavy: 1.8, tex: T(f, 'wood'), texOp: 0.4, cast: true, grime: false });
-    f.line([add(top, mul(nn, -2)), add(lerp(top, bot, 0.3), mul(nn, -2.5))], 1.2, mix(C.wood, '#fff', 0.4), { op: 0.6 });
-    f.part(ell(add(top, mul(d, -6)), 9, 10, 0, 14), { fill: C.wood, shadow: C.woodD, shade: 0.45, inkW: 1.2, inkHeavy: 1.6, cast: false }); // the knob
-    f.part([add(lerp(top, bot, 0.08), mul(nn, -5)), add(add(lerp(top, bot, 0.08), mul(nn, -16)), [0, 4]), add(add(lerp(top, bot, 0.12), mul(nn, -18)), [0, 0]), add(lerp(top, bot, 0.12), mul(nn, -5))], metal(C.lead)); // the hook
-    // the gourd on its thong
-    const t0 = add(lerp(top, bot, 0.1), mul(nn, 5)), g = add(t0, [16, 34]);
-    f.line([t0, lerp(t0, g, 0.6), add(g, [0, -16])], 1.4, '#3a2c20');
-    f.part([add(g, [-4, -20]), add(g, [4, -20]), add(g, [6, -10]), add(g, [12, 2]), add(g, [10, 14]), add(g, [0, 18]), add(g, [-10, 14]), add(g, [-12, 2]), add(g, [-6, -10])], { fill: '#b08a52', shadow: '#6a4e2a', shade: 0.45, inkW: 1.2, inkHeavy: 1.8, cast: true, tex: T(f, 'mottle'), texOp: 0.4, grime: false });
-    f.line([add(g, [-6, -10]), add(g, [6, -10])], 1.6, '#3a2c20'); // its waist tied
-    f.flat(ell(add(g, [-4, 2]), 3, 6, 0.3, 8), '#f0dcb0', { op: 0.45 });
-    // the foot of the staff: an iron ferrule
-    f.part([[...add(bot, mul(nn, 6)), 1], [...add(add(bot, mul(d, 16)), mul(nn, 5)), 1], [...add(add(bot, mul(d, 20)), mul(nn, 3)), 1], [...add(add(bot, mul(d, 20)), mul(nn, -3)), 1], [...add(add(bot, mul(d, 16)), mul(nn, -5)), 1], [...add(bot, mul(nn, -6)), 1]], metal(C.leadD));
-  },
-  afterHead({ f, hd }) {
-    f.bone('head');
-    // the brim's underside and the crown behind; then the turned-up front, pinned with badges
-    const B0 = hd([[0.0, -0.4]])[0], rx = 80, ry = 15, a = -0.05;
-    glow(f, hd([[0.16, -0.26]])[0], 36, 10, '#140e0a', 0.45); // the brim's shadow over the brow
-    const crown = hd([[-0.42, -0.46], [-0.46, -0.66], [-0.36, -0.86], [-0.1, -0.94], [0.16, -0.88], [0.3, -0.7], [0.32, -0.48]]);
-    f.part(crown, { fill: FELT, shadow: FELT_D, shade: 0.42, inkW: 1.3, inkHeavy: 2.2, cast: true, tex: T(f, 'mottle'), texOp: 0.55, grime: false });
-    f.line(hd([[-0.42, -0.52], [-0.06, -0.48], [0.3, -0.52]]), 3, '#3a2c20', { op: 0.8 }); // the hat band, a plain cord
-    const brim = ell(add(B0, [-10, 0]), rx, ry, a, 36);
-    f.part(brim, { fill: mix(FELT, '#000', 0.12), shadow: FELT_D, shade: 0.5, inkW: 1.3, inkHeavy: 2.2, cast: true, tex: T(f, 'mottle'), texOp: 0.55, grime: false });
-    f.flat(ell(add(B0, [-10, 3]), rx - 8, ry - 6, a, 30), '#1c1610', { op: 0.45 }); // the underside in shade
-    // a lead scallop badge pinned to the front of the crown, a small door badge beside it
-    { const sc = hd([[0.18, -0.66]])[0]; f.part([add(sc, [-8, 6]), add(sc, [-10, -2]), add(sc, [-6, -9]), add(sc, [0, -11]), add(sc, [6, -9]), add(sc, [10, -2]), add(sc, [8, 6]), add(sc, [3, 9]), add(sc, [-3, 9])], metal('#a4a8aa', { shadow: C.leadD, cast: true })); for (const x of [-6, -3, 0, 3, 6]) f.line([add(sc, [x * 0.4, 8]), add(sc, [x * 1.35, -8])], 0.8, C.leadD); f.part([add(sc, [-3, 8]), add(sc, [3, 8]), add(sc, [4, 12]), add(sc, [-4, 12])], metal('#a4a8aa')); }
-    { const s2 = hd([[-0.06, -0.62]])[0]; f.part([[...add(s2, [-4, 6]), 1], add(s2, [-4, -2]), add(s2, [0, -6]), add(s2, [4, -2]), [...add(s2, [4, 6]), 1]], metal('#a4a8aa', { shadow: C.leadD })); f.line([add(s2, [0, -4]), add(s2, [0, 6])], 0.7, C.leadD); }
-    // the chin cords from the brim down to a knot under the jaw
-    const kn = hd([[0.06, 0.62]])[0];
-    f.line([add(B0, [-46, 6]), lerp(add(B0, [-46, 6]), kn, 0.5), kn], 1.3, '#3a2c20');
-    f.line([add(B0, [30, 8]), add(kn, [6, -12]), kn], 1.1, '#3a2c20', { op: 0.8 });
-    f.part(ell(kn, 2.6, 2.2, 0, 8), { fill: '#3a2c20', inkW: 0.8, cast: false, hatch: false });
-  },
-  badgeAt: [312, 300],
-  overArms({ f }) { // the shoulder cape, closed at the throat, to the elbows
-    f.bone('torso');
-    const cape = [[272, 282], [300, 278], [326, 282], [362, 294], [390, 320], [404, 372], [408, 446], [380, 456], [344, 462], [300, 466], [256, 462], [220, 456], [192, 446], [194, 372], [206, 322], [236, 294]];
-    cloth(f, cape, CAPE, { maxShade: 30 });
-    valley(f, [[226, 330], [212, 390], [206, 440]], 12, { op: 0.4 });
-    valley(f, [[258, 360], [250, 410], [248, 452]], 9, { op: 0.32, ridge: 1.3 });
-    valley(f, [[344, 352], [354, 410], [358, 456]], 10, { op: 0.4 });
-    valley(f, [[378, 330], [392, 390], [396, 440]], 12, { op: 0.46 });
-    pool(f, [240, 340], 28, 40, '#fff4dc', 0.2);
-    f.line([[300, 280], [302, 330], [300, 380], [300, 462]], 1.6, INK, { op: 0.6 }); // where its front edges meet
-    for (const y of [296, 326]) { f.part(ell([302, y], 3.4, 3, 0, 8), metal(C.lead)); }
-    thinEdge(f, [[192, 446], [220, 456], [256, 462], [300, 466], [344, 462], [380, 456], [408, 446]], 3);
-    if (false) // (the shell moved to the hat)
-    { const s = [256, 330]; f.part([add(s, [-9, 6]), add(s, [-11, -3]), add(s, [-6, -10]), add(s, [0, -12]), add(s, [6, -10]), add(s, [11, -3]), add(s, [9, 6]), add(s, [3, 9]), add(s, [-3, 9])], metal('#d8ccb0', { shadow: '#8e8268' })); for (const x of [-6, -3, 0, 3, 6]) f.line([add(s, [x * 0.4, 8]), add(s, [x * 1.4, -9])], 0.8, '#7a6e58'); }
-  },
-  front({ f }) { // the ampulla cord: over the near shoulder (from behind), across the breast, to the far hip
-    f.bone('torso');
-    const cord = [[236, 300], [262, 346], [292, 392], [322, 434], [352, 470], [372, 488]];
-    f.line(cord, 2.6, '#3a2c20'); f.line(cord.map(q => add(q, [-1, -1])), 0.9, '#8a7058', { op: 0.6 });
-    f.line([[372, 488], [380, 494], [384, 486]], 2.4, '#3a2c20'); // round the hip, out of sight behind
-    const fills = INK6;
-    for (let i = 0; i < 6; i++) {
-      const p = lerp(cord[0], cord[5], 0.12 + i * 0.15), q = add(p, [0, 8]), c = add(q, [0, 13]);
-      f.line([p, q], 1.1, '#3a2c20');
-      // a flat lead flask: a round body with a short neck and two small handles, sealed with coloured wax
-      f.part([add(c, [-3, -11]), add(c, [3, -11]), add(c, [4, -6]), add(c, [9, -2]), add(c, [10, 4]), add(c, [7, 10]), add(c, [0, 12]), add(c, [-7, 10]), add(c, [-10, 4]), add(c, [-9, -2]), add(c, [-4, -6])], metal('#a2a6a8', { cast: true, shadow: '#5e6266' }));
-      f.line([add(c, [-4, -6]), add(c, [-8, -9]), add(c, [-9, -4])], 1, C.leadD); f.line([add(c, [4, -6]), add(c, [8, -9]), add(c, [9, -4])], 1, C.leadD);
-      f.part([add(c, [-3.2, -10]), add(c, [3.2, -10]), add(c, [3, -14]), add(c, [-3, -14])], { fill: mix(fills[i], '#000', 0.1), shade: 0.35, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false }); // the wax seal
-      f.line([add(c, [-5, 2]), add(c, [0, -2]), add(c, [5, 2])], 0.9, C.leadD, { op: 0.7 }); // a stamped shell, faint
-      f.line([add(c, [-6, -1]), add(c, [-6, 6])], 1.2, '#e8eaec', { op: 0.6 });
-    }
+    // the alb's cuffs at the forearms, under the cope's edge, with their small woven apparels
+    for (const [E0, W0] of [[[226, 438], [172, 406]], [[370, 436], [426, 402]]]) { f.part(K.chain([lerp(E0, W0, 0.3), lerp(E0, W0, 0.42)], [32, 30]), { fill: C.alb, shadow: C.albD, tex: T(f, 'weave'), texOp: 0.3, inkW: 1.1, grime: false }); wovenBand(f, [lerp(E0, W0, 0.37), lerp(E0, W0, 0.42)], 30, { base: '#5e5040', pat: '#cdbf9e', step: 9 }); }
+    // the morse: a gilt clasp in the shape of the abbey door, in a beaded arch, pinning the orphreys at the breastbone
+    { const m = [298, 352], w = 17, h = 23, arch = (k) => [[m[0] - w * k, m[1] + h * k, 1], [m[0] - w * k, m[1] - h * 0.3 * k], [m[0] - w * 0.7 * k, m[1] - h * 0.82 * k], [m[0], m[1] - h * k], [m[0] + w * 0.7 * k, m[1] - h * 0.82 * k], [m[0] + w * k, m[1] - h * 0.3 * k], [m[0] + w * k, m[1] + h * k, 1]];
+      f.part(arch(1), metal(GOLDD, { cast: true }));
+      const ring = arch(0.92); for (let i = 1; i < ring.length - 1; i++) for (let t = 0; t < 1; t += 0.34) { const p = lerp(ring[i], ring[i + 1], t); f.part(ell(p, 1.6, 1.6, 0, 6), metal(GOLD, { inkW: 0.6, inkHeavy: 0 })); }
+      const door = arch(0.72); f.part(door, metal('#c8a050'));
+      for (const x of [-6, 0, 6]) f.line([[m[0] + x, m[1] - h * 0.62 + Math.abs(x) * 0.6], [m[0] + x, m[1] + h * 0.7]], 0.9, GOLDD, { op: 0.9 });
+      for (const y of [-6, 8]) { f.line([[m[0] - w * 0.68, m[1] + y], [m[0] + 3, m[1] + y]], 2.2, GOLDD); f.line([[m[0] - w * 0.68, m[1] + y - 1], [m[0] + 3, m[1] + y - 1]], 0.8, '#f2dc98', { op: 0.8 }); }
+      f.line([[m[0] - w * 0.95, m[1] - h * 0.3], [m[0] - w * 0.6, m[1] - h * 0.82], [m[0], m[1] - h + 1.5]], 1.1, '#f6e4a8', { op: 0.85 }); }
+    DESIGNS.hearth.hood(arguments[0]);
   },
 };
 
 // ---------------------------------------------------------------- MOUTH: the Exsultet deacon
-// 3D: the amice is a linen square tied round the shoulders, its upper edge folded up round the neck, stiffened with a
-// band of darker cloth (the apparel) that stands like a collar. The dalmatic is a wide tunic to the knee, slit at the
-// sides, with wide sleeves ending at the elbow and two dark bands (clavi) from the shoulders to the hem, fringed. The roll's
-// bulk is slung diagonally on the back on a strap; the length being sung comes off it over the near shoulder and hangs
-// down the front to the knee, weighted with a turned stick.
-const DAL = '#c4b898', DAL_D = '#8e8268', CLAV = '#5e5446';
-DESIGNS.deacon = {
-  scapular: false, cowl: false, hoodBack: false, linenThroat: false, sleeve: 'none', cuff: false, cordTails: false, voidSeal: false,
+// 3D: the amice is a linen square tied round the shoulders, its upper edge turned up round the neck and stiffened with a
+// woven apparel that stands like a collar. The dalmatic is a wide tunic to the knee, slit at the sides and tied, with
+// wide sleeves that end just past the elbow and hang open below the forearm, broad woven clavi from the shoulders to the
+// hem, a woven hem band and a fringe. The maniple (the deacon's narrow band) hangs over the far (left) forearm. The roll's
+// bulk is slung upright on the back on a sling that crosses the breast; the length being sung comes off its top, over the
+// near shoulder, and down the front to the knee, where it curls on its weighted end. Each of its panels opens with a gilt
+// initial in one course's ink, the lines of the chant ruled under it.
+const DAL = '#c4b898', DAL_D = '#8e8268', CLAV = '#5e5446', CLAV_P = '#cdbf9e';
+DESIGNS.mouth = {
+  scapular: false, cowl: false, hoodBack: false, linenThroat: false, cuff: false, cordTails: false, voidSeal: false,
   back({ f }) { // the roll's bulk, slung upright on the back like a quiver, its top standing above the near shoulder
     f.bone('torso');
     const a = [214, 222], b = [300, 420], d = norm(sub(b, a)), nn = [-d[1], d[0]], r = 21, ang = Math.atan2(d[1], d[0]);
-    // a plain cylinder of parchment: straight sides, square to its axis
     f.part([[...add(a, mul(nn, r)), 1], [...add(b, mul(nn, r)), 1], [...add(b, mul(nn, -r)), 1], [...add(a, mul(nn, -r)), 1]], { fill: C.parch, shadow: C.parchD, shade: 0.4, inkW: 1.3, inkHeavy: 2, cast: true, tex: T(f, 'mottle'), texOp: 0.35, grime: false });
-    f.line([add(add(a, mul(nn, -r * 0.45)), mul(d, 6)), add(add(a, mul(nn, -r * 0.45)), mul(d, 90))], 2, mix(C.parch, '#fff8e8', 0.5), { op: 0.6 }); // the lit side of the roll
-    for (const t of [30, 70]) { const q = add(a, mul(d, t)); f.part([[...add(add(q, mul(nn, r + 1)), mul(d, -2)), 1], [...add(add(q, mul(nn, r + 1)), mul(d, 2)), 1], [...add(add(q, mul(nn, -r - 1)), mul(d, 2)), 1], [...add(add(q, mul(nn, -r - 1)), mul(d, -2)), 1]], { fill: '#5a4430', inkW: 0.8, inkHeavy: 0, cast: false, hatch: false }); } // twine bindings
-    // its top end: the cut face of the roll, the layers of parchment as a few open arcs (no centre spot, so no eye)
+    f.line([add(add(a, mul(nn, -r * 0.45)), mul(d, 6)), add(add(a, mul(nn, -r * 0.45)), mul(d, 90))], 2, mix(C.parch, '#fff8e8', 0.5), { op: 0.6 });
+    for (const t of [30, 70]) { const q = add(a, mul(d, t)); f.part([[...add(add(q, mul(nn, r + 1)), mul(d, -2)), 1], [...add(add(q, mul(nn, r + 1)), mul(d, 2)), 1], [...add(add(q, mul(nn, -r - 1)), mul(d, 2)), 1], [...add(add(q, mul(nn, -r - 1)), mul(d, -2)), 1]], { fill: '#5a4430', inkW: 0.8, inkHeavy: 0, cast: false, hatch: false }); }
     f.part(ell(a, r * 0.42, r, ang, 18), { fill: mix(C.parch, '#fff', 0.12), shadow: C.parchD, shade: 0.3, inkW: 1.1, inkHeavy: 1.2, cast: false, hatch: false });
     for (const k of [0.75, 0.5]) f.line(ell(a, r * 0.42 * k, r * k, ang, 18).slice(3, 12), 0.7, C.parchD, { op: 0.7 });
   },
-  body({ f }) { // the dalmatic: wide, square, to the knee, slit at the sides, fringed, two dark clavi
+  body({ f }) { // the dalmatic
     f.bone('torso');
-    const dm = [[262, 288], [230, 298], [214, 320], [212, 380], [212, 460], [210, 560], [208, 642, 1], [250, 646], [298, 648], [346, 646], [388, 642, 1], [386, 560], [384, 460], [384, 380], [382, 320], [366, 298], [334, 288]];
+    const dm = [[262, 288], [230, 298], [216, 322], [214, 380], [214, 460], [212, 560], [208, 642, 1], [250, 646], [298, 650], [346, 646], [388, 642, 1], [384, 560], [382, 460], [382, 380], [380, 322], [366, 298], [334, 288]];
     split(f, () => cloth(f, dm, DAL, { maxShade: 28 }), [['skirt', side([298, 470], [0, 1])], ['torso', side([298, 470], [0, -1])]]);
     f.bone('skirt');
-    // the side slit, the robe showing through it, and its folds
-    f.flat([[210, 560], [216, 560], [218, 642], [208, 642]], P.wool); f.line([[214, 556], [216, 642]], 1.3, INK, { op: 0.7 });
-    valley(f, [[252, 470], [246, 560], [244, 640]], 10, { op: 0.34, taper: 'down' }); valley(f, [[360, 470], [366, 560], [370, 640]], 12, { op: 0.42, taper: 'down' });
-    for (const x of [262, 334]) { f.part([[x - 7, 300, 1], [x + 7, 300, 1], [x + 8, 640, 1], [x - 8, 640, 1]], { fill: CLAV, shadow: '#3a322a', shade: 0.35, inkW: 1, inkHeavy: 1.2, tex: T(f, 'weave'), texOp: 0.4, cast: false, grime: false }); f.stitches([[x - 4, 310], [x - 4, 636]], mix(CLAV, '#fff', 0.3), 0.7); }
-    f.part([[210, 610, 1], [388, 610, 1], [388, 622, 1], [210, 622, 1]], { fill: CLAV, shadow: '#3a322a', shade: 0.3, inkW: 1, inkHeavy: 1.2, tex: T(f, 'weave'), texOp: 0.4, cast: false, grime: false }); // the hem band
-    for (let x = 212; x < 388; x += 5) f.line([[x, 644], [x + 0.5, 654 + (x % 3)]], 1.3, mix(CLAV, '#000', 0.2), { op: 0.85 }); // the fringe
+    // the side slit, tied once with a cord, the robe showing below the tie
+    f.flat([[210, 566], [218, 566], [220, 642], [208, 642]], P.wool); f.line([[214, 520], [216, 642]], 1.3, INK, { op: 0.7 });
+    f.line([[208, 560], [220, 562]], 2, '#4a3828'); f.line([[214, 561], [210, 578]], 1.2, '#4a3828'); f.line([[214, 561], [219, 576]], 1.2, '#4a3828');
+    for (const [pts, w, op] of [[[[246, 470], [240, 560], [236, 640]], 11, 0.36], [[[300, 480], [300, 560], [300, 644]], 8, 0.24], [[[356, 470], [362, 560], [368, 640]], 12, 0.44], [[[372, 480], [378, 560], [380, 640]], 9, 0.38]]) valley(f, pts, w, { op, taper: 'down', ridge: 1.1 });
+    for (const x of [262, 334]) wovenBand(f, [[x, 470], [x + (x < 300 ? -2 : 2), 560], [x + (x < 300 ? -3 : 3), 640]], 18, { base: CLAV, pat: CLAV_P, step: 16 });
+    wovenBand(f, [[212, 616], [298, 622], [386, 616]], 16, { base: CLAV, pat: CLAV_P, step: 15 });
+    fringe(f, [[210, 644], [250, 648], [298, 652], [346, 648], [388, 644]], 11, mix(CLAV, '#000', 0.15), { gap: 3 });
     f.bone('torso');
     pool(f, [250, 360], 26, 60, '#fff4dc', 0.2);
     valley(f, [[228, 330], [226, 400], [228, 456]], 9, { op: 0.36 }); valley(f, [[372, 330], [374, 400], [376, 456]], 10, { op: 0.42 });
-    for (const x of [262, 334]) f.part([[x - 7, 296, 1], [x + 7, 296, 1], [x + 7, 470, 1], [x - 7, 470, 1]], { fill: CLAV, shadow: '#3a322a', shade: 0.35, inkW: 1, inkHeavy: 1.2, tex: T(f, 'weave'), texOp: 0.4, cast: false, grime: false });
+    for (const x of [262, 334]) wovenBand(f, [[x, 298], [x, 380], [x, 470]], 18, { base: CLAV, pat: CLAV_P, step: 16 });
+    f.line([[230, 300], [262, 290], [298, 292], [334, 290], [366, 300]], 1.2, INK, { op: 0.5 }); // the shoulder seam under the collar
   },
-  sleeve(X, sfx, S0, E0, W0) { // the dalmatic's wide short sleeve: a wide tube over the upper arm ending below the elbow
+  sleeve(X, sfx, S0, E0, W0) { // the dalmatic's wide sleeve: past the elbow, the forearm out of its mouth, its open bell hanging below
     const f = X.f; f.bone('upperarm' + sfx);
-    const ext = lerp(E0, W0, 0.08), d = norm(sub(E0, S0)), nn = [-d[1], d[0]];
-    f.part([add(add(S0, [0, -8]), mul(nn, 30)), add(E0, mul(nn, 38)), add(ext, mul(nn, 40)), add(ext, mul(nn, -36)), add(E0, mul(nn, -34)), add(S0, mul(nn, -26))], WL(f, { fill: sfx === '_n' ? DAL : mix(DAL, DAL_D, 0.4), maxShade: 24 }));
-    f.flat(ell(ext, 9, 38, Math.atan2(d[1], d[0]), 14), '#1e1a16', { op: 0.7 });
-    thinEdge(f, [add(ext, mul(nn, 40)), ext, add(ext, mul(nn, -36))], 3);
+    const mir = pts => sfx === '_n' ? pts : pts.map(q => q.length > 2 ? [596 - q[0], q[1], q[2]] : [596 - q[0], q[1]]);
+    const shade = sfx === '_n' ? DAL : mix(DAL, DAL_D, 0.45);
+    const sl = mir([[214, 302], [202, 348], [196, 396], [204, 420], [210, 438], [198, 454], [186, 500, 1], [220, 508], [252, 500, 1], [252, 458], [248, 410], [248, 360], [252, 320]]);
+    cloth(f, sl, shade, { maxShade: 22 });
+    valley(f, mir([[220, 330], [212, 380], [208, 420]]), 9, { op: 0.38, ridge: 1 });
+    valley(f, mir([[214, 456], [206, 480], [200, 500]]), 9, { op: 0.45, ridge: 0.9 });
+    valley(f, mir([[236, 452], [234, 476], [236, 500]]), 8, { op: 0.4, ridge: 0.9 });
+    f.flat(ell(mir([[208, 430]])[0], 5, 14, sfx === '_n' ? 0.55 : -0.55, 12), '#1e1a16', { op: 0.7 }); // its mouth round the forearm
+    wovenBand(f, mir([[190, 496], [220, 503], [248, 497]]), 12, { base: CLAV, pat: CLAV_P, step: 12 });
+    fringe(f, mir([[188, 502], [220, 509], [250, 503]]), 9, mix(CLAV, '#000', 0.15), { gap: 3 });
     f.bone('forearm' + sfx);
   },
   upperSleeve: DAL,
-  chest({ f }) { // the amice turned up into a standing collar round the neck, its apparel stiff and dark
+  chest({ f }) { // the amice: linen round the shoulders under the collar
     f.bone('torso');
-    f.part([[252, 300], [260, 270], [284, 262], [312, 262], [338, 270], [346, 300], [326, 304], [298, 300], [272, 304]], { fill: C.alb, shadow: C.albD, shade: 0.4, inkW: 1.3, tex: T(f, 'weave'), texOp: 0.2, grime: false });
+    f.part([[250, 302], [258, 270], [284, 262], [312, 262], [338, 270], [348, 302], [326, 306], [298, 302], [272, 306]], { fill: C.alb, shadow: C.albD, shade: 0.4, inkW: 1.3, tex: T(f, 'weave'), texOp: 0.2, grime: false });
   },
   afterHead({ f }) {
     f.bone('torso');
-    // the apparel: a stiff band standing round the throat, its front seen, its back seen over the nape
+    // the apparel standing round the throat: the back half seen over the nape, the front band woven
     f.part([[252, 286], [256, 258], [270, 248], [262, 266], [266, 288]], { fill: CLAV, shadow: '#2e2820', shade: 0.4, inkW: 1.2, inkHeavy: 1.8, tex: T(f, 'weave'), texOp: 0.4, cast: false, grime: false });
-    f.part([[266, 290], [264, 270], [284, 274], [306, 276], [330, 272], [342, 260], [346, 286], [330, 296], [300, 298]], { fill: CLAV, shadow: '#2e2820', shade: 0.4, inkW: 1.3, inkHeavy: 2, tex: T(f, 'weave'), texOp: 0.4, cast: true, grime: false });
-    f.stitches([[268, 284], [300, 290], [340, 282]], mix(CLAV, '#fff', 0.35), 0.8);
-    f.line([[268, 274], [300, 280], [342, 266]], 1.2, mix(CLAV, '#fff4dc', 0.4), { op: 0.6 });
+    wovenBand(f, [[262, 282], [284, 286], [306, 288], [328, 284], [344, 272]], 18, { base: CLAV, pat: CLAV_P, step: 12, cast: true });
+    f.line([[264, 274], [300, 280], [342, 264]], 1.2, mix(CLAV, '#fff4dc', 0.4), { op: 0.6 });
+    // its ties, knotted at the front under the collar
+    f.line([[300, 296], [296, 312], [292, 326]], 1.4, '#e6dcc4'); f.line([[300, 296], [306, 314], [308, 330]], 1.4, '#e6dcc4');
+    f.part(ell([300, 297], 3, 2.6, 0, 8), { fill: '#e6dcc4', inkW: 0.9, cast: false, hatch: false });
   },
-  overArms({ f }) { // the sung length of the roll: over the near shoulder, down the front, panels in the six inks
+  overArms({ f }) {
     f.bone('torso');
-    // it comes up the back from the roll, over the near shoulder (lying on its top), and down the front
+    // the sung length of the roll: over the near shoulder (lying on its top), down the front, curled at its end
     f.part([[224, 244], [236, 252], [244, 272], [256, 292], [258, 304], [244, 300], [232, 282], [222, 262]], { fill: mix(C.parch, '#000', 0.15), shadow: C.parchD, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: false, grime: false });
-    const path = [[242, 296], [250, 330], [256, 380], [262, 440], [264, 520], [262, 600], [258, 660]], w = 30;
-    const sh = K.chain(path, path.map(() => w));
+    const path = [[242, 296], [250, 330], [256, 380], [262, 440], [264, 520], [262, 600], [258, 652]], w = 30;
     f.flat(K.chain(path.map(q => add(q, [6, 4])), path.map(() => w)), '#1a1210', { op: 0.28 });
-    const d = f.part(sh, { fill: C.parch, shadow: C.parchD, shade: 0.35, inkW: 1.2, inkHeavy: 1.6, cast: false, tex: T(f, 'mottle'), texOp: 0.35, grime: false });
+    const d = f.part(K.chain(path, path.map(() => w)), { fill: C.parch, shadow: C.parchD, shade: 0.3, inkW: 1.2, inkHeavy: 1.6, cast: false, tex: T(f, 'mottle'), texOp: 0.3, grime: false });
     clipDraw(f, d, () => {
-      // six panels down the length, each a pale wash of one ink with a picture-box of script, ruled in gold
       for (let i = 0; i < 6; i++) {
-        const y0 = 326 + i * 52, y1 = y0 + 40, x0 = 240 + (y0 - 300) * 0.06, x1 = x0 + 32;
-        f.flat([[x0 + 4, y0], [x1 - 4, y0], [x1 - 4, y1], [x0 + 4, y1]], INK6[i], { op: 0.32 });
-        f.line([[x0 + 4, y0], [x1 - 4, y0]], 0.8, GOLD, { op: 0.9 }); f.line([[x0 + 4, y1], [x1 - 4, y1]], 0.8, GOLD, { op: 0.9 });
-        for (let k = 0; k < 3; k++) f.line([[x0 + 7, y1 + 3 + k * 3], [x1 - 7, y1 + 3 + k * 3]], 0.6, INK, { op: 0.35, dash: '2 1.5' });
+        const y0 = 318 + i * 54, x0 = 238 + (y0 - 300) * 0.07, x1 = x0 + 28;
+        // the initial: a gilt square with the letter's stroke in the panel's ink
+        f.part([[x0 + 2, y0, 1], [x0 + 14, y0, 1], [x0 + 14, y0 + 13, 1], [x0 + 2, y0 + 13, 1]], metal(GOLD, { inkW: 0.7, inkHeavy: 0 }));
+        f.line([[x0 + 5, y0 + 10], [x0 + 8, y0 + 3], [x0 + 11, y0 + 10]], 2, INK6[i]); f.line([[x0 + 6, y0 + 7.5], [x0 + 10, y0 + 7.5]], 1.3, INK6[i]);
+        // a wash of the ink and the chant's lines ruled beside and under the initial
+        f.flat([[x0 + 16, y0 + 1], [x1, y0 + 1], [x1, y0 + 30], [x0 + 2, y0 + 30], [x0 + 2, y0 + 15], [x0 + 16, y0 + 15]], INK6[i], { op: 0.22 });
+        for (let k = 0; k < 6; k++) { const yy = y0 + 3 + k * 5, xa = k < 3 ? x0 + 17 : x0 + 3; f.line([[xa, yy], [x1 - 1, yy]], 0.6, INK, { op: 0.4, dash: '2 1.4' }); }
+        f.line([[x0 + 1, y0 + 34], [x1 + 1, y0 + 34]], 0.8, GOLD, { op: 0.85 }); // the gilt rule between panels
       }
-      glow(f, [250, 380], 12, 90, '#fff4dc', 0.25);
-      f.line([[262, 300], [270, 400], [274, 520], [272, 640]], 1.2, C.parchD, { op: 0.6 }); // the roll's edge curling
+      glow(f, [250, 380], 12, 90, '#fff4dc', 0.22);
+      f.line([[262, 300], [270, 400], [274, 520], [272, 640]], 1.2, C.parchD, { op: 0.55 });
     });
-    // the turned stick that weights its end
-    f.part([[238, 658], [282, 664], [282, 672], [238, 666]], { fill: C.wood, shadow: C.woodD, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: true, grime: false });
-    for (const x of [234, 286]) f.part(ell([x, 665], 4, 5, 0, 10), { fill: C.wood, shadow: C.woodD, shade: 0.4, inkW: 1, cast: false });
-    // the strap slinging the roll: from the near shoulder across the breast to the far hip, round the back
+    // the curl at its end, the back of the parchment showing, wound round the weighted stick
+    f.part([[243, 644], [273, 648], [276, 664], [262, 672], [244, 668], [240, 656]], { fill: mix(C.parch, C.parchD, 0.35), shadow: C.parchD, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: true, grime: false });
+    f.part([[[234, 660], 1], [[284, 664], 1], [[284, 672], 1], [[234, 668], 1]].map(q => [...q[0], 1]), { fill: C.wood, shadow: C.woodD, shade: 0.4, inkW: 1.1, inkHeavy: 1.4, cast: true, grime: false });
+    for (const x of [231, 287]) f.part(ell([x, 666], 4, 5.5, 0, 10), { fill: C.wood, shadow: C.woodD, shade: 0.4, inkW: 1, cast: false });
     // the roll's sling: from its top over the near shoulder, across the breast, round the far hip to its foot behind
     f.line([[230, 296], [284, 350], [334, 408], [370, 456], [380, 470]], 4, '#4a3828'); f.line([[230, 294], [284, 348], [334, 406]], 1, '#8a7058', { op: 0.5 });
-    f.part([[[326, 396], 1], [[338, 404], 1], [[332, 416], 1], [[320, 408], 1]].map(q => [...q[0], 1]), metal(C.leadD)); // its buckle
+    f.part([[[326, 396], 1], [[338, 404], 1], [[332, 416], 1], [[320, 408], 1]].map(q => [...q[0], 1]), metal(C.leadD));
+    // the maniple over the far (left) forearm, near the elbow: a narrow woven band hanging both sides, fringed
+    f.bone('forearm_f');
+    const mp = lerp([370, 436], [426, 402], 0.34);
+    for (const [dx, len, col] of [[7, 70, mix(CLAV, '#000', 0.25)], [-6, 64, CLAV]]) { const top = add(mp, [dx, -6]), bot = add(top, [dx * 0.3, len]);
+      wovenBand(f, [top, lerp(top, bot, 0.5), bot], 11, { base: col, pat: CLAV_P, step: 11 }); fringe(f, [add(bot, [-5.5, 0]), add(bot, [5.5, 0])], 8, mix(CLAV, '#000', 0.2), { gap: 2.2 }); }
+    f.part(K.chain([add(mp, [-9, -4]), add(mp, [9, -8])], [12, 12]), { fill: CLAV, shadow: '#2e2820', shade: 0.35, inkW: 1, inkHeavy: 1.3, cast: true, tex: T(f, 'weave'), texOp: 0.4, grime: false }); // where it lies over the arm
   },
 };
 
@@ -551,10 +506,21 @@ DESIGNS.deacon = {
 // us are drawn over the head, the three behind rise over the skull. The balance beam lies across the back of the
 // shoulders behind the neck like a yoke, its ends past the shoulders; from each end three chains run down to a pan held
 // level at hip height, outside the hands. Each pan holds three course stones.
-DESIGNS.weigher = {
-  cowl: false, hoodBack: false,
+// Dress after the painted saints of the icons (the Vessel as a living icon): a long tunic of pale undyed wool with a
+// woven clavus from the near shoulder, narrow sleeves cuffed below the elbow so the inks show on the forearms; over it a
+// great mantle of natural brown fleece wrapped the old way: its end over the far shoulder (hanging down the back), across
+// the breast under the near arm in a rolled upper edge, round the hips to the shins, its hem running up from the near
+// knee to the far side, woven-bordered. Its folds swag diagonally from the far shoulder, against the base's verticals.
+const TUN = '#cfc4a6', TUN_D = '#9a8f74', MAN = '#857560', MAN_L = '#a08e74', MAN_D = '#4e4234';
+DESIGNS.whole = {
+  robe: TUN, scapular: false, cowl: false, hoodBack: false, cordTails: false, upperSleeve: TUN,
   back({ f }) {
     f.bone('torso');
+    // the mantle's end, hung over the far shoulder down the back, seen past the far side of the body
+    f.part([[372, 292], [396, 306], [408, 400], [414, 540], [420, 690], [424, 724, 1], [392, 730, 1], [394, 600], [390, 460], [384, 330]], { fill: mix(MAN, MAN_D, 0.45), shadow: MAN_D, shade: 0.35, inkW: 1.3, inkHeavy: 2, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 16 });
+    valley(f, [[402, 360], [408, 520], [412, 700]], 9, { op: 0.45, ridge: 0.8 });
+    wovenBand(f, [[394, 724], [424, 720]], 9, { base: '#8a7a60', pat: '#2e261e', step: 9 });
+    { const t = [424, 724]; f.line([t, add(t, [2, 8])], 1.2, '#2e261e'); f.part([add(t, [-2, 7]), add(t, [6, 7]), add(t, [7, 18]), add(t, [-3, 18])], { fill: '#6e604c', shade: 0.4, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false, grime: false }); fringe(f, [add(t, [-3, 18]), add(t, [7, 18])], 5, '#3e342a', { gap: 1.6 }); } // the weighted corner
     const L = [104, 298], R = [494, 292];
     for (const [end, cx, stones] of [[L, 112, [0, 2, 4]], [R, 486, [1, 3, 5]]]) {
       const pc = [cx, 566], rx = 34, ry = 8;
@@ -574,16 +540,57 @@ DESIGNS.weigher = {
     for (const e of [L, R]) f.part([[...add(e, [-7, -8]), 1], [...add(e, [7, -8]), 1], [...add(e, [7, 8]), 1], [...add(e, [-7, 8]), 1]], metal(C.brass, { shadow: C.brassD })); // brass end caps
     for (const e of [L, R]) { f.part(ell(e, 6, 7, 0, 12), metal(C.brass)); f.line([add(e, [0, 6]), add(e, [0, 10])], 1.6, C.brassD); }
   },
+  body({ f }) {
+    // the tunic's clavus from the near shoulder, seen above the mantle at the breast and below it at the shins
+    f.bone('torso');
+    wovenBand(f, [[262, 296], [258, 380], [254, 460]], 11, { base: '#6a5c48', pat: '#d8cdb0', step: 11 });
+    f.bone('skirt');
+    wovenBand(f, [[254, 460], [250, 620], [246, 772]], 11, { base: '#6a5c48', pat: '#d8cdb0', step: 11 });
+    // the mantle wrapped round the body
+    f.bone('torso');
+    const man = [[352, 296], [372, 290], [388, 302], [394, 332], [390, 382], [386, 432], [388, 500], [392, 576], [396, 620, 1], [362, 636], [322, 648], [282, 656], [246, 660], [216, 654, 1], [218, 600], [222, 540], [226, 492], [232, 470], [262, 440], [296, 398], [326, 354]];
+    const dm = split(f, () => f.part(man, { fill: MAN, shadow: MAN_D, shade: 0.38, inkW: 1.5, inkHeavy: 2.4, cast: true, tex: T(f, 'weave'), texOp: 0.45, grime: false, maxShade: 26 }), [['skirt', side([298, 470], [0, 1])], ['torso', side([298, 470], [0, -1])]]);
+    f.bone('skirt');
+    // swag folds: catenaries from the far shoulder across to the near hip, then down round the legs
+    for (const [pts, w, op] of [
+      [[[378, 360], [350, 420], [304, 476], [252, 516], [228, 530]], 14, 0.5],
+      [[[384, 440], [352, 500], [304, 548], [256, 578], [224, 590]], 14, 0.5],
+      [[[388, 520], [356, 570], [306, 608], [260, 628], [222, 634]], 12, 0.44],
+      [[[364, 330], [332, 384], [290, 432], [250, 468]], 9, 0.36],
+      [[[260, 540], [250, 600], [244, 650]], 9, 0.36],
+      [[[300, 560], [296, 610], [292, 650]], 8, 0.3]]) valley(f, pts, w, { op, ridge: 1.2, ridgeCol: MAN_L, ridgeOp: 0.85 });
+    glow(f, [270, 500], 40, 30, '#fff4dc', 0.18); glow(f, [370, 560], 24, 80, '#120c10', 0.25);
+    // the woven border along the hem
+    wovenBand(f, [[216, 650], [246, 656], [282, 652], [322, 644], [362, 632], [396, 616]], 11, { base: '#8a7a60', pat: '#2e261e', step: 11 });
+    f.bone('torso');
+    // the rolled upper edge from the far shoulder under the near arm: a thick twist of cloth, lit along its top
+    const roll = [[372, 292], [352, 304], [326, 352], [296, 396], [262, 436], [232, 466]];
+    f.flat(K.chain(roll.map(q => add(q, [4, 5])), [16, 16, 16, 16, 16, 14]), '#1a1210', { op: 0.28 });
+    f.part(K.chain(roll, [16, 18, 18, 17, 16, 14]), { fill: MAN_L, shadow: MAN_D, shade: 0.35, inkW: 1.3, inkHeavy: 2, cast: false, tex: T(f, 'weave'), texOp: 0.4, grime: false });
+    for (let i = 1; i < roll.length - 1; i++) { const m = lerp(roll[i], roll[i + 1], 0.5), dd = norm(sub(roll[i + 1], roll[i])), nn = [-dd[1], dd[0]]; f.line([add(m, mul(nn, 8)), add(add(m, mul(dd, 5)), mul(nn, 0)), add(m, mul(nn, -8))], 1.6, MAN_D, { op: 0.8 }); } // the twists
+    f.line(roll.map(q => add(q, [-3, -4])), 1.6, '#d8c8a8', { op: 0.5 });
+    // where the mantle crosses the far shoulder: its fold over the shoulder's top
+    valley(f, [[368, 300], [382, 330], [388, 370]], 10, { op: 0.45, ridge: 1.2, ridgeCol: MAN_L, ridgeOp: 0.85 });
+  },
+  sleeve(X, sfx, S0, E0, W0) { // the tunic's narrow sleeve, cuffed with a woven band below the elbow
+    const f = X.f; f.bone('forearm' + sfx);
+    const shade = sfx === '_n' ? TUN : mix(TUN, TUN_D, 0.4);
+    f.part(K.chain([lerp(E0, W0, -0.16), lerp(E0, W0, 0.14), lerp(E0, W0, 0.36)], [40, 36, 32]), { fill: shade, shadow: TUN_D, shade: 0.35, inkW: 1.3, inkHeavy: 2, cast: true, tex: T(f, 'weave'), texOp: 0.4, grime: false });
+    f.line([lp(E0, W0, -0.04, 10), lp(E0, W0, 0.04, 2), lp(E0, W0, 0.1, -8)], 1.2, INK, { op: 0.5 }); // the crook's fold
+    wovenBand(f, [lerp(E0, W0, 0.3), lerp(E0, W0, 0.37)], 33, { base: '#6a5c48', pat: '#d8cdb0', step: 8 });
+  },
   afterHead({ f, hd }) { // the open crown: a gilt band at the brow, six points, a course stone at each point's foot
     f.bone('head');
-    const c0 = [-0.06, -0.47], rx = 0.47, ry = 0.11, pts = [];
+    const c0 = [-0.07, -0.33], rx = 0.47, ry = 0.1, pts = []; // round the head above the ears, on the brow
     for (let i = 0; i <= 24; i++) { const t = Math.PI * i / 24; pts.push([c0[0] + Math.cos(t) * rx, c0[1] + Math.sin(t) * ry]); } // the front half of the band
     const band = hd([...pts.map(q => add(q, [0, -0.06])), ...pts.slice().reverse().map(q => add(q, [0, 0.03]))]);
     // the far points first (behind the band's top edge), then the band, then the near points
-    const point = (t, near) => { const base = [c0[0] + Math.cos(t) * rx, c0[1] + Math.sin(t) * ry - 0.06], h = near ? 0.2 : 0.16;
-      const P3 = hd([add(base, [-0.06, 0]), add(base, [0, -h]), add(base, [0.06, 0])]);
-      f.part([[...P3[0], 1], [...P3[1], 1], [...P3[2], 1]], metal(near ? GOLD : GOLDD, { inkW: 1 }));
-      f.part(ell(P3[1], 2.2, 2.2, 0, 8), metal(near ? '#f2dc98' : GOLD, { inkW: 0.8, inkHeavy: 0 })); // a gilt ball on the tip
+    // each point a short gilt leaf ending in a trefoil of three small balls (a crown, not horns: kept low)
+    const point = (t, near) => { const base = [c0[0] + Math.cos(t) * rx, c0[1] + Math.sin(t) * ry - 0.06], h = near ? 0.15 : 0.13;
+      const P3 = hd([add(base, [-0.07, 0.02]), add(base, [-0.025, -h * 0.55]), add(base, [0, -h]), add(base, [0.025, -h * 0.55]), add(base, [0.07, 0.02])]);
+      f.part([[...P3[0], 1], P3[1], [...P3[2], 1], P3[3], [...P3[4], 1]], metal(near ? GOLD : GOLDD, { inkW: 1 }));
+      const tip = P3[2], r = near ? 2.1 : 1.7;
+      for (const o of [[-r * 1.3, r * 0.4], [r * 1.3, r * 0.4], [0, -r * 0.9]]) f.part(ell(add(tip, o), r, r, 0, 8), metal(near ? '#f2dc98' : GOLD, { inkW: 0.8, inkHeavy: 0 }));
       return base; };
     for (const t of [-Math.PI * 0.2, -Math.PI * 0.5, -Math.PI * 0.8]) point(t, false);
     f.part(band, metal(GOLD, { cast: true }));
@@ -592,77 +599,8 @@ DESIGNS.weigher = {
   },
 };
 
-// ---------------------------------------------------------------- WHOLE: the illuminator
-// 3D: a closed gown of dark undyed wool to the ankle, girdled at the waist with a leather belt, its long pendant sleeves
-// hung from the upper arms, the forearms put out through slits at the elbow; the round bonnet on the crown. At the
-// girdle, a little to the near side, the scribe's penner (a leather pen case) and six inkhorns on thongs, each stopped
-// with the ink it holds: the Vessel writes the courses into the skin as an illuminator rules a page.
-const GOWN = '#4c4339', GOWN_F = '#6e6352', HORN = '#c8b48a', HORN_D = '#7a6648';
-DESIGNS.illuminator = {
-  scapular: false, cowl: false, hoodBack: false, sleeve: 'none', cordTails: false,
-  body({ f }) { // the closed gown: one shape from the shoulders to the ankle, its folds falling from the girdle
-    f.bone('torso');
-    const g = [[268, 286], [240, 294], [222, 318], [218, 380], [224, 452], [216, 560], [208, 680], [202, 776, 1], [230, 782], [262, 774], [298, 778], [334, 772], [366, 780], [396, 776, 1], [390, 680], [382, 560], [374, 452], [380, 380], [376, 318], [360, 294], [330, 286]];
-    split(f, () => cloth(f, g, GOWN, { maxShade: 30 }), [['skirt', side([298, 456], [0, 1])], ['torso', side([298, 456], [0, -1])]]);
-    f.bone('skirt');
-    pool(f, [256, 600], 26, 140, '#fff4dc', 0.14);
-    for (const [x0, x1, w, op] of [[240, 226, 13, 0.46], [268, 262, 11, 0.4], [300, 300, 10, 0.36], [334, 342, 12, 0.46], [360, 376, 12, 0.5]]) valley(f, [[x0, 466], [x0 + (x1 - x0) * 0.5, 620], [x1, 770]], w, { op, taper: 'down', ridge: 0.9 });
-    thinEdge(f, [[202, 776], [230, 782], [262, 774], [298, 778], [334, 772], [366, 780], [396, 776]], 4);
-    f.bone('torso');
-    pool(f, [250, 350], 24, 50, '#fff4dc', 0.18);
-    valley(f, [[236, 330], [240, 400], [244, 446]], 9, { op: 0.4, ridge: 0.9 }); valley(f, [[360, 330], [356, 400], [354, 446]], 10, { op: 0.46, ridge: 0.9 });
-    for (const x of [262, 284, 312, 334]) valley(f, [[x, 418], [x - 1, 436], [x, 450]], 6, { op: 0.36, ridge: 0.7 }); // gathered into the girdle
-    // the neck opening, faced with a lighter band, the robe's linen at the throat inside it
-    f.part([[262, 290], [286, 300], [310, 300], [334, 290], [326, 284], [298, 292], [270, 284]], { fill: GOWN_F, shadow: GOWN, shade: 0.35, inkW: 1, inkHeavy: 1.4, tex: T(f, 'weave'), texOp: 0.4, cast: false, grime: false });
-    // the girdle: a plain leather belt with a buckle
-    f.part([[222, 448, 1], [298, 452], [376, 448, 1], [376, 460, 1], [298, 464], [222, 460, 1]], { fill: '#4a3424', shadow: '#2a1c12', shade: 0.4, inkW: 1.2, inkHeavy: 1.8, cast: true, hatch: false, grime: false });
-    f.line([[224, 450], [298, 454], [374, 450]], 0.9, '#8a6a48', { op: 0.6 });
-    f.part([[[292, 446], 1], [[306, 446], 1], [[306, 466], 1], [[292, 466], 1]].map(q => [...q[0], 1]), metal(C.brass, { shadow: C.brassD }));
-    f.line([[299, 448], [299, 464]], 1.2, C.brassD);
-  },
-  upperSleeve: GOWN,
-  sleeve(X, sfx, S0, E0, W0) { // the pendant sleeve: the gown's long closed sleeve hanging from the upper arm; the forearm
-    // comes out through a slit at the elbow; a narrow robe cuff round the forearm
-    const f = X.f; f.bone('upperarm' + sfx);
-    const inw = sfx === '_n' ? 1 : -1, top = add(E0, [-inw * 18, -30]), sl = [add(top, [-inw * 10, 0]), add(E0, [-inw * 26, 10]), add(E0, [-inw * 24, 120]), add(E0, [-inw * 14, 230]), [...add(E0, [inw * 4, 250]), 1], add(E0, [inw * 18, 236]), add(E0, [inw * 22, 120]), add(E0, [inw * 20, 20]), add(top, [inw * 16, 0])];
-    cloth(f, sl, sfx === '_n' ? mix(GOWN, '#fff', 0.06) : mix(GOWN, '#000', 0.2), { maxShade: 22 });
-    valley(f, [add(E0, [-inw * 4, 30]), add(E0, [-inw * 6, 130]), add(E0, [-inw * 2, 230])], 10, { op: 0.45, ridge: 0.9 });
-    f.flat(ell(add(E0, [0, -2]), 8, 16, 0.6 * inw, 12), '#14100c', { op: 0.75 }); // the slit
-    f.bone('forearm' + sfx);
-    f.part(K.chain([lerp(E0, W0, 0.04), lerp(E0, W0, 0.18)], [34, 30]), WL(f, { fill: P.wool }));
-  },
-  afterHead({ f, hd }) { // the round bonnet: soft, flat-crowned, its brim turned close
-    f.bone('head');
-    const d = f.part(hd([[0.22, -0.44], [0.3, -0.58], [0.2, -0.76], [-0.08, -0.86], [-0.42, -0.8], [-0.62, -0.62], [-0.58, -0.44], [-0.36, -0.36], [-0.06, -0.36]]), { fill: GOWN, shadow: '#1e1a16', shade: 0.42, inkW: 1.3, inkHeavy: 2.2, cast: true, tex: T(f, 'mottle'), texOp: 0.5, grime: false });
-    clipDraw(f, d, () => { valley(f, hd([[-0.48, -0.66], [-0.22, -0.56], [0.1, -0.56]]), 8, { op: 0.4 }); glow(f, hd([[-0.2, -0.76]])[0], 22, 8, '#fff4dc', 0.22); });
-    f.line(hd([[0.22, -0.44], [-0.06, -0.36], [-0.36, -0.36], [-0.58, -0.44]]), 3.2, '#1e1a16', { op: 0.7 });
-    glow(f, hd([[0.18, -0.34]])[0], 22, 6, '#1a1210', 0.3);
-  },
-  front({ f }) { // the penner and the six inkhorns at the girdle
-    f.bone('torso');
-    // the penner: a long leather pen case hung by a thong from the girdle, its lid on the same thong
-    { const t = [252, 462], c0 = [248, 476], c1 = [242, 556];
-      f.line([t, add(c0, [0, -2])], 1.6, '#2a1c12');
-      f.part([[...add(c0, [-8, 0]), 1], [...add(c0, [8, 0]), 1], [...add(c1, [8, 0]), 1], [...add(c1, [-8, 0]), 1]], { fill: '#6a4a30', shadow: '#3a2818', shade: 0.4, inkW: 1.2, inkHeavy: 1.6, cast: true, hatch: false, grime: false, tex: T(f, 'mottle'), texOp: 0.4 });
-      f.line([add(c0, [-8, 14]), add(c0, [8, 14])], 1.2, '#2a1c12'); f.line([add(c0, [-5, 4]), lerp(add(c0, [-5, 4]), add(c1, [-5, -4]), 1)], 1.2, '#a07a50', { op: 0.6 });
-      f.part([[...add(c1, [-8, 0]), 1], [...add(c1, [8, 0]), 1], [...add(c1, [6, 7]), 1], [...add(c1, [-6, 7]), 1]], { fill: '#5a3e28', inkW: 1, inkHeavy: 1.2, cast: false, hatch: false }); }
-    // six inkhorns bunched on one ring at the girdle: short curved cow-horn tips of different sizes and tones, hanging at
-    // different lengths and angles (an even row of pale cones reads as teeth), each stopped with cloth dyed in its ink
-    const ring = [286, 468];
-    f.part(ell(ring, 3.4, 3, 0, 10), metal(C.brassD, { inkW: 0.9 }));
-    const H6 = [[-16, 22, 0.35, 0.9, '#7a6244'], [10, 30, 0.12, 1.0, '#5e4a34'], [-4, 40, 0.0, 0.85, '#8a7050'], [20, 18, -0.3, 0.8, '#6a5238'], [-24, 34, 0.45, 0.95, '#544230'], [4, 16, -0.1, 0.75, '#7e6646']];
-    H6.forEach(([dx, dy, a, k, col], i) => {
-      const m = add(ring, [dx, dy]), R2 = E.frame(m, Math.PI / 2 + a, 30 * k);
-      f.line([add(ring, [0, 2]), m], 1, '#2a1c12');
-      const horn = R2([[-0.05, -0.2], [0.05, -0.22], [0.35, -0.16], [0.7, -0.02], [0.95, 0.16, 1], [0.72, 0.1], [0.36, 0.06], [0.05, 0.2], [-0.05, 0.2]]);
-      f.part(horn, { fill: col, shadow: mix(col, '#000', 0.45), shade: 0.4, inkW: 1, inkHeavy: 1.4, cast: true, hatch: false, grime: false, tex: T(f, 'mottle'), texOp: 0.4 });
-      f.line(R2([[0.1, -0.14], [0.4, -0.1], [0.7, 0.0]]), 0.9, mix(col, '#fff4dc', 0.45), { op: 0.6 });
-      f.part(R2([[-0.05, -0.2], [-0.2, -0.16], [-0.2, 0.16], [-0.05, 0.2]]).map(q => [...q, 1]), { fill: mix(INK6[i], '#fff', 0.12), shadow: mix(INK6[i], '#000', 0.4), shade: 0.35, inkW: 0.9, inkHeavy: 1, cast: false, hatch: false }); // its stopper
-    });
-  },
-};
-
-const ORDER = ['cope', 'canon', 'palmer', 'deacon', 'weigher', 'illuminator'];
+const ORDER = ['hearth', 'mouth', 'whole'];
 module.exports = {
-  heroes: ORDER.map((k, i) => ({ key: 'vx_' + k, name: 'Vessel concept: ' + k, tier: 'human', w: W, h: H_, flip: false, build: () => concept(k, 7100 + i) })),
+  heroes: ORDER.map((k, i) => ({ key: 'vx_' + k, name: 'Vessel path: ' + k, tier: 'human', w: W, h: H_, flip: false, build: () => concept(k, 7100 + i) })),
+  concept,
 };

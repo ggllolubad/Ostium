@@ -49,7 +49,7 @@ function valley(f, pts, w, o = {}) {
   clipDraw(f, d, () => { const bb = E.bbox(poly); for (let x = bb[0] - 60; x < bb[2] + 10; x += 3.2) f.line([[x, bb[3] + 4], [x + (bb[3] - bb[1]) * 0.75 + 8, bb[1] - 4]], 0.9, INK, { straight: true, op: 0.42 }); });
   f.line(pts, o.core ?? 1.4, INK, { op: 0.7 });
   const d0 = norm(sub(pts[n - 1], pts[0])), nn = [-d0[1], d0[0]], sg = (nn[0] * Lt[0] + nn[1] * Lt[1]) > 0 ? 1 : -1;
-  f.line(pts.map((p, i) => add(p, mul(nn, sg * (w * 0.62 * Math.sin(Math.PI * (0.1 + 0.8 * i / (n - 1))) + 1.5)))), o.ridge ?? 1.8, P.woolT, { op: 0.6 });
+  f.line(pts.map((p, i) => add(p, mul(nn, sg * (w * 0.62 * Math.sin(Math.PI * (0.1 + 0.8 * i / (n - 1))) + 1.5)))), o.ridge ?? 1.8, o.ridgeCol ?? P.woolT, { op: o.ridgeOp ?? 0.6 });
 }
 const pool = (f, c, rx, ry, col, op) => glow(f, c, rx, ry, col, op);
 // a soft edge where the wool is worn thin: the edge lighter and a little translucent, never torn
