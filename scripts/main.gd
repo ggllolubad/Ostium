@@ -244,26 +244,46 @@ func _build_static() -> void:
 	round_l = UiStyle.label("", 16, UiStyle.font_it, Color("d8c9a4"))   # brown on the dark room read faint (2026-12-10)
 	round_l.position = Vector2(620, 8)
 	add_child(round_l)
-	var set_btn := _button("Settings", Vector2(1052, 4), Vector2(104, 28))
-	set_btn.add_theme_font_size_override("font_size", 15)
-	set_btn.tooltip_text = "Volume, display and combat pacing, without leaving the fight (Esc)."
-	set_btn.pressed.connect(_open_settings)
-	var path_btn := _button("Paths (%s)" % Keys.name_of("paths"), Vector2(942, 4), Vector2(100, 28))
-	path_btn.add_theme_font_size_override("font_size", 15)
-	path_btn.tooltip_text = "Each path's rider and mastery, and the hybrids your company has found."
-	path_btn.pressed.connect(_toggle_paths)
-	var conj_btn := _button("Conjunctions (%s)" % Keys.name_of("glossary"), Vector2(1166, 4), Vector2(154, 28))
-	conj_btn.add_theme_font_size_override("font_size", 15)
-	conj_btn.tooltip_text = "Every pair of courses and what it does when they meet."
-	conj_btn.pressed.connect(_toggle_glossary)
-	var log_btn := _button("Chronicle (%s)" % Keys.name_of("log"), Vector2(1330, 4), Vector2(130, 28))
-	log_btn.add_theme_font_size_override("font_size", 15)
-	log_btn.tooltip_text = "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it."
-	log_btn.pressed.connect(_toggle_log)
-	leave_btn = _button("Leave", Vector2(1470, 4), Vector2(110, 28))
-	leave_btn.add_theme_font_size_override("font_size", 15)
-	leave_btn.tooltip_text = "Return to the abbey. On a descent the fight is kept exactly as it stands: continue it from the church."
-	leave_btn.pressed.connect(_leave)
+	# the fight's own words, written along its top over a band of shadow so they read on any ground; laid out right
+	# to left from the margin, their keys in the tooltips (2026-12-17: were boxed buttons with "(P)" in them)
+	var wash := TextureRect.new()
+	var wgt := GradientTexture2D.new()
+	wgt.fill_from = Vector2(0, 0)
+	wgt.fill_to = Vector2(0, 1)
+	var wgg := Gradient.new()
+	wgg.set_color(0, Color(0.03, 0.02, 0.01, 0.78))
+	wgg.set_color(1, Color(0.03, 0.02, 0.01, 0.0))
+	wgt.gradient = wgg
+	wgt.width = 8
+	wgt.height = 64
+	wash.texture = wgt
+	wash.position = Vector2(900, 0)
+	wash.size = Vector2(700, 58)
+	wash.stretch_mode = TextureRect.STRETCH_SCALE
+	wash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wash.set_meta("no_flair", true)
+	add_child(wash)
+	var bar := [
+		["Leave", "", "Return to the abbey. On a descent the fight is kept exactly as it stands: continue it from the church.", _leave],
+		["Chronicle", "log", "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it.", _toggle_log],
+		["Settings", "", "Volume, display and combat pacing, without leaving the fight (Esc).", _open_settings],
+		["Conjunctions", "glossary", "Every pair of courses and what it does when they meet.", _toggle_glossary],
+		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths]]
+	var bx := 1584.0
+	for e in bar:
+		var word: String = e[0]
+		var f := UiStyle.font_it
+		var w: float = f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + (48.0 if word == "Leave" else 14.0)
+		bx -= w
+		var tb := _button(word, Vector2(bx, 8), Vector2(w, 28))
+		tb.add_theme_font_size_override("font_size", 15)
+		Ink.link(tb, word == "Leave", true)
+		tb.tooltip_text = String(e[2]) + ((" (%s)" % Keys.name_of(String(e[1]))) if String(e[1]) != "" else "")
+		tb.pressed.connect(e[3])
+		if word == "Leave":
+			leave_btn = tb
+		bx -= 18.0
 	# timeline
 	var tl := Panel.new()
 	var tsb := UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 3)
@@ -1428,6 +1448,7 @@ func _rebuild_hand() -> void:
 			pb.disabled = int(offering.cost) > energy_left()
 			pb.tooltip_text = "Pay for %s with vigour and keep your cards." % Data.CARDS[offering.card].name
 			pb.pressed.connect(_offer_pay)
+			Ink.scroll(pb)   # on the fight's dark ground: a ribbon, not words alone
 			pb.set_meta("offer_pay", true)
 			hand_layer.add_child(pb)
 		for kid in kits:

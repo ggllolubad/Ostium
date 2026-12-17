@@ -4,9 +4,16 @@ shader_type canvas_item;
 uniform float soft = 0.04;
 uniform float warm = 0.18;
 uniform float dim = 1.0;
+uniform vec2 box = vec2(0.0);   // the rect's size: the disc is cut from the rect, not from the texture's UVs (an
+                                // AtlasTexture's UVs cover only its region, which left square corners)
+varying vec2 local;
+
+void vertex() {
+	local = VERTEX;
+}
 
 void fragment() {
-	vec2 d = UV - vec2(0.5);
+	vec2 d = (box.x > 0.0 ? local / box : UV) - vec2(0.5);
 	float r = length(d) * 2.0;
 	float a = 1.0 - smoothstep(1.0 - soft, 1.0, r);
 	vec4 c = texture(TEXTURE, UV);

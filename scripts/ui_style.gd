@@ -183,19 +183,8 @@ static func tex_box(name: String, margin := 14, pad := Vector2(12, 6)) -> StyleB
 ## The red lacquered style for a main action (Descend, Play the Ordo).
 ## (2026-11-28) a slab of sealing wax that warms on hover and cracks when pressed (UiFlair.wax).
 static func red_button(b: Button) -> void:
-	var e := StyleBoxEmpty.new()
-	e.content_margin_left = 16
-	e.content_margin_right = 16
-	e.content_margin_top = 6
-	e.content_margin_bottom = 10
-	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-		b.add_theme_stylebox_override(st, e)
-	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, HI)
-	b.add_theme_color_override("font_disabled_color", Color(HI, 0.55))
-	b.add_theme_color_override("font_outline_color", Color(0.2, 0.03, 0.02))
-	b.add_theme_constant_override("outline_size", 3)
-	UiFlair.wax(b)
+	# the action that moves the game on: a crimson banderole with a gilt rule (2026-12-17; was a wax plate)
+	Ink.banner(b)
 
 static func label(text: String, size := 17, font: FontFile = null, color := INK) -> Label:
 	load_fonts()

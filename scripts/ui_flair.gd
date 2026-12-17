@@ -35,6 +35,8 @@ static func _on_node(n: Node) -> void:
 		return
 	if n is BaseButton:
 		_button(n)
+		if n is Button and not n.has_meta("ink"):
+			Ink.auto.call_deferred(n)   # no plain boxes: a ribbon, or words in the margin (2026-12-17)
 	elif n is Panel or n is PanelContainer:
 		if not (n is UiCard) and (n as CanvasItem).material == null and (n as CanvasItem).clip_children == CanvasItem.CLIP_CHILDREN_DISABLED:
 			(n as CanvasItem).material = paper_material()

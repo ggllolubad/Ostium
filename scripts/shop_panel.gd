@@ -341,7 +341,7 @@ func _pressed_at(c: Control) -> void:
 ## Dresses a button in its keeper's material, with the price on an ostia wafer at its right end.
 func _theme(b: Button, price: String, fs: int) -> void:
 	var st: String = STYLE.get(shop, "tag")
-	if st == "tag" and b.size.x < 70.0:
+	if b.size.x < 70.0 and b.text.strip_edges() in ["‹", "›", "<", ">"]:
 		# a page-turn on a book is a mark in the margin, not a tag (review: the arrows read as broken tags)
 		for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 			b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
@@ -350,7 +350,7 @@ func _theme(b: Button, price: String, fs: int) -> void:
 		b.add_theme_color_override("font_color", RUBRIC)
 		b.add_theme_color_override("font_hover_color", Color("c8321e"))
 		b.add_theme_color_override("font_pressed_color", RUBRIC)
-		b.add_theme_color_override("font_disabled_color", Color(0.55, 0.45, 0.35, 0.35))
+		b.add_theme_color_override("font_disabled_color", Color(0.55, 0.45, 0.35, 0.5))
 		return
 	var mg: Array = STYLE_MARGIN[st]
 	var right_pad := 0.0
@@ -533,10 +533,9 @@ func _portrait(key: String, pos: Vector2, sz: Vector2, framed := true, parent: N
 	return t
 
 func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = null, col := INK, align := HORIZONTAL_ALIGNMENT_LEFT, parent: Node = null) -> Label:
+	# the font, wrapping and clipping are set before the text and the box: a label given its box first measured itself
+	# in the default font, unwrapped, and widened past its box (text ran off pages and under the tabs; 2026-12-17)
 	var l := Label.new()
-	l.text = text
-	l.position = pos
-	l.size = sz
 	l.add_theme_font_override("font", font if font else UiStyle.font_rm)
 	l.add_theme_font_size_override("font_size", fs)
 	l.add_theme_color_override("font_color", col)
@@ -545,7 +544,11 @@ func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = nu
 	l.clip_text = true
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if l.autowrap_mode == TextServer.AUTOWRAP_OFF else TextServer.OVERRUN_NO_TRIMMING
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.text = text
 	(parent if parent else body).add_child(l)
+	l.position = pos
+	l.size = sz
+	l.ready.connect(func(): l.size = sz, CONNECT_ONE_SHOT)
 	return l
 
 func _rich(text: String, pos: Vector2, sz: Vector2, fs := 16, col := INK) -> RichTextLabel:
@@ -1428,20 +1431,7 @@ func _build_sacristy() -> void:
 func _build_scriptorium() -> void:
 	var tabs := [["bestiary", "Bestiary"], ["ledger", "Ledger"], ["worlds", "The Worlds"], ["truth", "The Truth"], ["chronicle", "Chronicle"], ["lessons", "Lessons"]]
 	var tb: Array = L.tabs
-	for i in tabs.size():
-		var t: Array = tabs[i]
-		var b := TextureButton.new()
-		b.texture_normal = load(UI + ("tab_sel" if tab == t[0] else "tab") + ".png")
-		b.ignore_texture_size = true
-		b.stretch_mode = TextureButton.STRETCH_SCALE
-		b.position = Vector2(tb[0] - 30, tb[1] + i * 70)
-		b.size = Vector2(170, 62)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var key: String = t[0]
-		b.pressed.connect(func(): tab = key; page = 0; sel = {}; refresh())
-		body.add_child(b)
-		var l := _lbl(t[1], Vector2(6, 0), Vector2(150, 58), 17, UiStyle.font_sc, Color("f4e4c4"), HORIZONTAL_ALIGNMENT_CENTER, b)
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tongues(tabs, tab, func(k): tab = k; page = 0; sel = {}; refresh())
 	_album_book(Vector2(tb[0] + 70, tb[1] + tabs.size() * 70 + 8))
 	call("_codex_" + tab)
 
@@ -1490,6 +1480,89 @@ func open_album(section := "") -> void:
 	album.sec = section
 	album.on_close = func(): album = null
 	add_child(album)
+
+## The book's index: a leather tongue per section out of the fore-edge, the open one pulled out further and tooled
+## in gilt, each stamped with its name (2026-12-17: was a column of red word-tags).
+## edge: the page's fore-edge, where the tongues are glued; tw: how wide each tongue stands out.
+func _tongues(tabs: Array, current: String, pick: Callable, edge := -1.0, tw := 160.0) -> void:
+	var tb: Array = L.get("tabs", [1360, 170, 140, 640])
+	if edge < 0.0:
+		edge = float(tb[0])
+	var tfs := 18   # one size for the set: the longest label decides it
+	for t in tabs:
+		tfs = min(tfs, _fit_fs(String(t[1]), tw - 38, 18, 13))
+	for i in tabs.size():
+		var t: Array = tabs[i]
+		var on: bool = current == t[0]
+		var b := TextureButton.new()
+		Ink.tongue(b, on)
+		# glued under the page's fore-edge, so only the tongue stands out past it and nothing of it lies on the text
+		var rest := Vector2(edge + 4 + (10.0 if on else 0.0), tb[1] + i * 66)
+		b.position = rest
+		b.size = Vector2(tw, 58)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var key: String = t[0]
+		b.pressed.connect(func():
+			if key != current:
+				Sfx.play("ui.tab")
+				pick.call(key))
+		b.mouse_entered.connect(func():
+			if not on:
+				b.create_tween().tween_property(b, "position:x", rest.x + 6, 0.12))
+		b.mouse_exited.connect(func(): b.create_tween().tween_property(b, "position:x", rest.x, 0.12))
+		body.add_child(b)
+		var l := _lbl(t[1], Vector2(22, 0), Vector2(tw - 38, 54), tfs, UiStyle.font_sc, Color("ffe6b0") if on else Color("dcc8a2"), HORIZONTAL_ALIGNMENT_CENTER, b)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
+		l.add_theme_constant_override("shadow_offset_y", 1)
+
+static func _fit_fs(text: String, width: float, hi: int, lo: int) -> int:
+	var fs := hi
+	while fs > lo and UiStyle.font_sc.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+		fs -= 1
+	return fs
+
+## A row of callings to choose from, each a portrait set in a cast ring (gilt for the one chosen), and "all" as a
+## word at the head of the row (2026-12-17: was a grid of word buttons).
+func _calling_row(pos: Vector2, w: float, keys: Array, current: String, pick: Callable) -> void:
+	var all_w := 44.0
+	Ink.choice_row(body, Vector2(pos.x, pos.y + 10), [["", "all", "Every calling"]], current, func(v): pick.call(v), 19)
+	var n := keys.size()
+	var step: float = min(58.0, (w - all_w - 24.0) / max(1, n))   # the last ring clears the page's ruled margin
+	var d := step - 6.0
+	for i in n:
+		var k: String = keys[i]
+		var on: bool = current == k
+		var c := Vector2(pos.x + all_w + i * step + step / 2.0, pos.y + 22)
+		var b := TextureButton.new()
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_SCALE
+		b.texture_normal = load("res://assets/art/ui/ink/ring_gilt.png" if on else "res://assets/art/ui/ink/ring_iron.png")
+		var dd: float = d + (6.0 if on else 0.0)
+		b.size = Vector2(dd, dd)
+		b.position = c - b.size / 2.0
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.tooltip_text = String(Data.HEROES[k].name)
+		var disc := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = load("res://assets/art/ui/portraits/%s.png" % k)
+		at.region = Rect2(28, 4, 150, 150)
+		disc.texture = at
+		disc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		disc.size = b.size * 0.84
+		disc.position = b.size * 0.08
+		disc.show_behind_parent = true
+		disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var m := ShaderMaterial.new()
+		m.shader = CardAlbum.DISC
+		m.set_shader_parameter("box", disc.size)
+		m.set_shader_parameter("dim", 1.0 if on or current == "" else 0.62)
+		disc.material = m
+		b.add_child(disc)
+		b.pressed.connect(func(): if not on: Sfx.play("ui.toggle"); pick.call(k))
+		b.mouse_entered.connect(func(): m.set_shader_parameter("dim", 1.08))
+		b.mouse_exited.connect(func(): m.set_shader_parameter("dim", 1.0 if on or current == "" else 0.62))
+		body.add_child(b)
 
 func _list_page(lp: Array, items: Array, label: Callable, pick: Callable, is_sel: Callable, rows := 14) -> void:
 	var start := clampi(page, 0, max(0, items.size() - 1)) / rows * rows
@@ -1617,7 +1690,11 @@ func _codex_lessons() -> void:
 	var heard := ids.filter(func(id): return Tutor.is_done(id)).size()
 	_lbl("%d of %d heard" % [heard, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var on := Tutor.enabled()
-	_btn("Lessons: on" if on else "Lessons: off", Vector2(lp[0] + lp[2] / 2.0 - 90, lp[1] + 50), Vector2(180, 30), func(): Tutor.set_enabled(not on); refresh(), true, "When off, no lesson plays by itself.", 14)
+	var lw: float = UiStyle.font_sc.get_string_size("Lessons:", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+	var ow: float = UiStyle.font_it.get_string_size("on  ·  off", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 30.0
+	var lx: float = lp[0] + (lp[2] - lw - 12.0 - ow) / 2.0
+	_lbl("Lessons:", Vector2(lx, lp[1] + 50), Vector2(lw + 4, 30), 20, UiStyle.font_sc, BROWN)
+	Ink.choice_row(body, Vector2(lx + lw + 12.0, lp[1] + 46), [[true, "on", "Lessons play by themselves when their moment comes."], [false, "off", "When off, no lesson plays by itself."]], on, func(v): Tutor.set_enabled(v); refresh(), 20, false, "·")
 	var lp2: Array = [lp[0], lp[1] + 38, lp[2], lp[3]]
 	_list_page(lp2, ids, func(id):
 		var l := Tutor.lesson_of(id)
@@ -1650,14 +1727,7 @@ func _codex_ledger() -> void:
 	var all := Unlocks.ledger(ledger_cls)
 	var earned := all.filter(func(id): return not Unlocks.is_locked(id)).size()
 	_lbl("%d of %d cards earned" % [earned, all.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	var opts := [""] + Data.CLASS_ORDER.filter(func(k): return Unlocks.ledger(k).size() > 0)
-	var per_row := 4
-	var bw: float = lp[2] / float(per_row)
-	for i in opts.size():
-		var key: String = opts[i]
-		var nm: String = "All" if key == "" else String(Data.HEROES[key].name).trim_prefix("The ")
-		var b := _btn(nm, Vector2(lp[0] + (i % per_row) * bw, lp[1] + 50 + (i / per_row) * 34), Vector2(bw - 6, 30), func(): ledger_cls = key; page = 0; sel = {}; refresh(), ledger_cls != key, "", 14)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_calling_row(Vector2(lp[0], lp[1] + 46), lp[2], Data.CLASS_ORDER.filter(func(k): return Unlocks.ledger(k).size() > 0), ledger_cls, func(k): ledger_cls = k; page = 0; sel = {}; refresh())
 	var lp2: Array = [lp[0], lp[1] + 72, lp[2], lp[3]]
 	_list_page(lp2, all, func(id):
 		var t: Dictionary = Unlocks.tasks()[id]
@@ -1767,20 +1837,8 @@ var deck_cls := ""
 func _chapter_tabs() -> void:
 	var tb: Array = L.get("tabs", [1360, 170, 140, 640])
 	var tabs := [["charter", "The Charter"], ["callings", "The Callings"], ["decks", "Starting Decks"]]
-	for i in tabs.size():
-		var t: Array = tabs[i]
-		var b := TextureButton.new()
-		b.texture_normal = load(UI + ("tab_sel" if chapter_tab == t[0] else "tab") + ".png")
-		b.ignore_texture_size = true
-		b.stretch_mode = TextureButton.STRETCH_SCALE
-		b.position = Vector2(tb[0] - 30, tb[1] + i * 70)
-		b.size = Vector2(170, 62)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var key: String = t[0]
-		b.pressed.connect(func(): chapter_tab = key; page = 0; sel = {}; refresh())
-		body.add_child(b)
-		var l := _lbl(t[1], Vector2(6, 0), Vector2(150, 58), 17, UiStyle.font_sc, Color("f4e4c4"), HORIZONTAL_ALIGNMENT_CENTER, b)
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# the charter's sheet runs wider than the Codex's book: its tongues stand past its own edge (x 1436)
+	_tongues(tabs, chapter_tab, func(k): chapter_tab = k; page = 0; sel = {}; refresh(), 1412.0, 152.0)
 
 func _build_chapter() -> void:
 	_chapter_tabs()
@@ -1810,7 +1868,7 @@ func _build_chapter() -> void:
 	var nv: int = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max()).size()
 	_lbl("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(), Vector2(rp[0], rp[1] + 30), Vector2(rp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	# what the vows pay, and the cards only a sworn company can earn (playtest 2026-12-01)
-	var pay := "%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow sworn adds 10% Ostia and 6% experience to a descent. Some cards are earned only by clearing a world under vows (the Ledger)."
+	var pay := "%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow adds 10% Ostia and 6% experience. Some cards are earned only under vows."
 	_lbl(pay, Vector2(rp[0], rp[1] + 30 + 37 * Run.C.ascension.size() + 40), Vector2(rp[2], 40), 15, UiStyle.font_it, RUBRIC if nv > 0 else BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	y = rp[1] + 62
 	for i in Run.C.ascension.size():
@@ -1834,8 +1892,8 @@ func _build_chapter() -> void:
 			ring.position = Vector2(rp[0] + 2, y + 2)
 			ring.size = Vector2(28, 28)
 			ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var oa := 0.75 if open else 0.3
-			ring.draw.connect(func(): ring.draw_arc(Vector2(14, 14), 10.0, 0, TAU, 28, Color(0.35, 0.24, 0.15, oa), 1.6); ring.draw_arc(Vector2(14, 14), 7.0, 0, TAU, 24, Color(0.54, 0.1, 0.08, oa * 0.5), 1.0))
+			var oa := 1.0 if open else 0.3
+			ring.draw.connect(func(): ring.draw_arc(Vector2(14, 14), 10.5, 0, TAU, 32, Color(0.16, 0.09, 0.05, oa), 2.6, true); ring.draw_arc(Vector2(14, 14), 6.5, 0, TAU, 24, Color(0.54, 0.1, 0.08, oa * 0.7), 1.4, true))
 			body.add_child(ring)
 		_lbl("%s · %s" % [ROMAN[i], a.name], Vector2(rp[0] + 40, y + 4), Vector2(250, 26), 17, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else BROWN)
 		_lbl(a.text, Vector2(rp[0] + 280, y + 6), Vector2(rp[2] - 300, 26), 14, UiStyle.font_it, BROWN if open else Color(0.36, 0.28, 0.21, 0.85))
@@ -1968,14 +2026,7 @@ func _chapter_decks() -> void:
 			ids += StarterDecks.for_calling(k)
 	var have := ids.filter(func(id): return StarterDecks.owned(id)).size()
 	_lbl("%d of %d in the charter" % [have, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
-	var opts := [""] + Data.CLASS_ORDER.filter(func(k): return not StarterDecks.for_calling(k).is_empty())
-	var per_row := 4
-	var bw: float = lp[2] / float(per_row)
-	for i in opts.size():
-		var key: String = opts[i]
-		var nm: String = "All" if key == "" else String(Data.HEROES[key].name).trim_prefix("The ")
-		var b := _btn(nm, Vector2(lp[0] + (i % per_row) * bw, lp[1] + 50 + (i / per_row) * 34), Vector2(bw - 6, 30), func(): deck_cls = key; page = 0; sel = {}; refresh(), deck_cls != key, "", 14)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_calling_row(Vector2(lp[0], lp[1] + 46), lp[2], Data.CLASS_ORDER.filter(func(k): return not StarterDecks.for_calling(k).is_empty()), deck_cls, func(k): deck_cls = k; page = 0; sel = {}; refresh())
 	var lp2: Array = [lp[0], lp[1] + 72, lp[2], lp[3]]
 	_list_page(lp2, ids, func(id):
 		var d := StarterDecks.deck(id)

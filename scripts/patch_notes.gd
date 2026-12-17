@@ -113,9 +113,16 @@ func _build(title: String, sub: String, builds: Array, empty_text: String, histo
 		var dl := ShopPanel.make_button(download_label, Vector2(SHEET.x / 2 - 300, 666), Vector2(280, 58), _download, 24)
 		UiStyle.red_button(dl)
 		sheet.add_child(dl)
-		sheet.add_child(ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 666), Vector2(280, 58), _close, 24))
+		var nn := ShopPanel.make_button("Not now", Vector2(SHEET.x / 2 + 20, 666), Vector2(280, 58), _close, 24)
+		Ink.link(nn, true)
+		sheet.add_child(nn)
 	else:
-		sheet.add_child(ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 666), Vector2(280, 58), _close, 24))
+		var ok := ShopPanel.make_button("Got it" if not history else "Close", Vector2(SHEET.x / 2 - 140, 666), Vector2(280, 58), _close, 24)
+		if history:
+			Ink.link(ok, true)
+		else:
+			Ink.banner(ok)
+		sheet.add_child(ok)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.45)
 	Sfx.play("ui.open")

@@ -543,6 +543,7 @@ func _back_sign() -> void:
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.tooltip_text = "Back out into the yard (Esc)"
 	b.size = Vector2(250, 52)
+	Ink.link(b, true, true)   # a hand pointing back out, written at the foot of the room (2026-12-17)
 	var foot := Control.new()
 	foot.position = Vector2(800 - 125, 0)
 	foot.size = Vector2(250, 1000)

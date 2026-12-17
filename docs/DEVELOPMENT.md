@@ -220,3 +220,22 @@ NOLESSONS=1 godot --path . --rendering-driver opengl3 --resolution 1600x1000 --s
 ## Art pipelines
 
 Both pipelines are Node scripts rendered with Playwright (Chromium), plus Python post-processing (Pillow, numpy). Rendered outputs are not committed under `art/`. They regenerate from the scripts, and only the game-ready results live in `assets/`.
+
+## Controls (Ink)
+
+Buttons are not plain boxes. `scripts/ink.gd` (class `Ink`) dresses them and `UiFlair` calls `Ink.auto` on every Button
+that enters the tree. A screen that styles its own button (a `normal` stylebox override, a flat button, or meta `ink`)
+is left alone.
+
+- `Ink.scroll(b)`: vellum ribbon with level ends, for ordinary actions. Ribbons can stack.
+- `Ink.banner(b)` / `UiStyle.red_button(b)`: crimson ribbon with hanging swallow-tails, only for actions that move the
+  descent on (Press on, Pass, Onward, Leave the Camp).
+- `Ink.link(b, hand)`: italic words in the margin, with a pointing hand for going back or declining (Back, Leave,
+  Take nothing).
+- `Ink.entry(b)`: a tall choice that holds its own lines (event options): no box, a rule under it, a hand on hover.
+- `Ink.row(b, on)`: a line of a list the screen fills itself (commissions, shapes of descent).
+- `Ink.tongue(b, on)`: leather index tongues beside a book (ShopPanel `_tongues`).
+- `Ink.choice_row(...)`: inline option words, the chosen one in red with a pen stroke (settings, filters).
+
+`auto` decides by the words: `is_back`, `is_decline` and `is_onward` list them. Art: `tools/art/ui_controls.py`
+draws into `assets/art/ui/ink/` at 2x.

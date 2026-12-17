@@ -703,9 +703,7 @@ func show_prepare() -> void:
 		sugg_key = "shape:" + k
 		sugg_label = String(sh.name)
 		var sb := _btn("", Vector2(110, sy), Vector2(440, 56), func(): hub_obj = kk; show_prepare(), null, tip)
-		if on:
-			sb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		Ink.row(sb, on)   # a line of the Prior's list, not a plate (review 2026-12-17)
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
 		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 14, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -736,9 +734,7 @@ func show_prepare() -> void:
 			sugg_key = "ruler:" + String(c.ruler)
 			sugg_label = String(c.name)
 			var b := _btn("", Vector2(110, y), Vector2(440, 52), func(): hub_commission = c.ruler; show_prepare(), null, c.text)
-			if on:
-				b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-				b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+			Ink.row(b, on)
 			_ruler_thumb(c.ruler, Vector2(116, y + 4), Vector2(50, 44))
 			_lbl(c.name, Vector2(176, y + 4), Vector2(300, 26), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var rsg := _suggested("ruler:" + String(c.ruler))
@@ -931,7 +927,7 @@ func _quiet(b: Button, right := false) -> void:
 
 ## The big red lacquer button that moves the run on.
 func _go(text: String, pos: Vector2, sz: Vector2, cb: Callable) -> Button:
-	var b := _btn(text, pos, sz, cb)
+	var b := _btn(text, pos - Vector2(0, 10), sz, cb)   # lifted: the banner's tails hang below its box
 	b.add_theme_font_size_override("font_size", 24)
 	UiStyle.red_button(b)
 	return b
@@ -1440,7 +1436,7 @@ func show_map() -> void:
 	_header(screen)
 	_btn("The company", Vector2(1180, 16), Vector2(170, 40), show_roster)
 	_btn("Scout (%d light)" % Run.scout_cost(), Vector2(1360, 16), Vector2(200, 40), func(): _toast("" if Run.scout() else "Not enough light."); show_map())
-	_btn("Save and leave", Vector2(1360, 60), Vector2(200, 32), func(): Run.save(); main._show_menu())
+	Ink.link(_btn("Save and leave", Vector2(1360, 70), Vector2(200, 28), func(): Run.save(); main._show_menu()), true, false)
 	# the chart: one sheet of the kingdom, inked as the company walks it
 	var chart := Control.new()
 	chart.size = size
@@ -1747,7 +1743,7 @@ func after_fight(s: Dictionary) -> void:
 			var nl := _lbl(String(t).get_slice(": ", 1) if ": " in String(t) else String(t), Vector2(x + 10, ny), Vector2(cw - 20, 44), 19, UiStyle.font_it, UiStyle.RED_D)
 			nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			ny += max(24.0, nl.get_minimum_size().y + 4)
-	var go := _btn("Onward", Vector2(600, FOOT_Y - 6), Vector2(400, 62), show_map)
+	var go := _btn("Onward", Vector2(600, FOOT_Y - 16), Vector2(400, 62), show_map)   # clear of the frame: its tails hang below
 	go.add_theme_font_size_override("font_size", 30)
 	UiStyle.red_button(go)
 
@@ -1884,6 +1880,7 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 		tail = cost + ((" \u00b7 " + tail) if tail != "" else "")
 	var b := _btn(label, pos, Vector2(w, h), cb)
 	b.disabled = not ok
+	b.clip_text = true   # its words are hidden (the label below draws them); they must not widen the slip
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color", "font_focus_color"]:
 		b.add_theme_color_override(k, Color(0, 0, 0, 0))   # the label below draws the text
 	var rl := RichTextLabel.new()
@@ -1908,7 +1905,7 @@ func _slip(label: String, pos: Vector2, w: float, cb: Callable, ok := true, h :=
 	lz.size = Vector2(10, 10)
 	lz.pivot_offset = Vector2(5, 5)
 	lz.rotation = PI / 4
-	lz.position = Vector2(26, h / 2 - 5)
+	lz.position = Vector2(34, h / 2 - 5)   # inside the ribbon's face
 	lz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(lz)
 	if not ok:
@@ -2036,10 +2033,16 @@ func show_merchant() -> void:
 
 const SLOT_WORD := {"weapon": "weapon", "armor": "armour", "trinket1": "trinket", "trinket2": "trinket", "trinket": "trinket"}
 
-## A price on a small parchment slip: the gold coin and the sum, red when the purse cannot cover it.
+## A price written under the card as the merchant would chalk it: the gold coin and the sum over a short ruled line,
+## red when the purse cannot cover it (2026-12-17: was a parchment plate).
 func _price_tag(price: int, pos: Vector2) -> void:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 10, Vector2(10, 2)))
+	p.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var rule := Line2D.new()
+	rule.width = 1.2
+	rule.default_color = Color(0.55, 0.12, 0.09, 0.55)
+	rule.points = PackedVector2Array([Vector2(28, 34), Vector2(58, 35.5), Vector2(88, 34)])
+	p.add_child(rule)
 	p.position = pos
 	p.custom_minimum_size = Vector2(116, 36)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2280,7 +2283,7 @@ func show_shrine() -> void:
 		["Gaze into the font (18 stress, every hero): gear", "fear", true, ""],
 		["Pray (%d gold): heal 10, shed 10 stress" % pray_cost, "prayer", int(Run.r.gold) >= pray_cost, "" if int(Run.r.gold) >= pray_cost else "You cannot pay for this."],
 		["Leave: walk on", "leave", true, ""]]
-	var x := 50.0
+	var x := (1600.0 - 330.0 * 4 - 40.0 * 3) / 2.0   # four ribbons of one width, centred, with equal gaps
 	for a in acts:
 		var k: String = a[1]
 		var go := func():
@@ -2290,14 +2293,15 @@ func show_shrine() -> void:
 				_done_node("")
 				return
 			_shrine_act(k, ctx)
-		var sp := _slip(String(a[0]), Vector2(x, 840), 360.0 if k != "leave" else 280.0, go, bool(a[2]))
+		var sp := _slip(String(a[0]), Vector2(x, 840), 330.0, go, bool(a[2]))
+		Ink.scroll(sp)   # on the shrine's dark ground the choice is a vellum ribbon, so its words have a page under them
 		if String(a[3]) != "":
 			sp.tooltip_text = String(a[3])
 		if k != "leave" and bool(a[2]):
 			sp.mouse_entered.connect(func(): _shrine_preview(k, co))
 			sp.mouse_exited.connect(func(): _shrine_preview("", co))
 		slips.append(sp)
-		x += 376.0 if k != "leave" else 0.0
+		x += 370.0
 		_shrine_acts[k] = go
 
 ## The company at the shrine, down the left: each living hero's portrait, name, HP and stress, and a line for what the
@@ -2606,9 +2610,11 @@ func show_cache(n: Dictionary) -> void:
 		_cache_pry(n, rig, A, sl)
 	_cache_pry_cb = pry
 	slips.append(_slip("Pry it open (1 tools): %s" % holds, Vector2(250, 840), 540, pry, tools >= 1))
+	Ink.scroll(slips[-1])
 	if tools < 1:
 		slips[0].tooltip_text = "The company has no tools. Merchants and the camp's market sell them."
 	slips.append(_slip("Leave it sealed: the company presses on", Vector2(810, 840), 540, func(): _done_node("")))
+	Ink.scroll(slips[-1])
 	# the box itself can be clicked to pry it; it warms a little under the cursor
 	if tools >= 1:
 		var hit := Button.new()
@@ -3587,7 +3593,7 @@ func show_roster() -> void:
 	_writ("The Company", "")
 	_header(screen, Vector2(SHEET_L, 132))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
-	_btn("Back", Vector2(SHEET_R - 180, 140), Vector2(180, 48), back)
+	_btn("Back", FOOT_R, Vector2(220, 52), back)   # every Back stands in the same place, foot right
 	var y := 214
 	for i in Run.r.heroes.size():
 		var h: Dictionary = Run.r.heroes[i]

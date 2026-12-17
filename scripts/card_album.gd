@@ -590,6 +590,7 @@ func _build_tabs() -> void:
 		disc.position = Vector2(62 - 23.5, 40 - 23.5) * k
 		var dm := ShaderMaterial.new()
 		dm.shader = DISC
+		dm.set_shader_parameter("box", disc.size)
 		disc.material = dm
 		if CardBook.sealed(s):
 			disc.texture = load("res://assets/art/ui/seal.png")

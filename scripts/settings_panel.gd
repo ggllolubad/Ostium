@@ -132,6 +132,15 @@ func _build() -> void:
 	sheet.position = Vector2((1600 - SHEET_W) / 2.0, 50)
 	sheet.size = Vector2(SHEET_W, 900)
 	add_child(sheet)
+	# ruled as a scribe rules a page: a double red frame inset from the edge (review 2026-12-17: a flat panel)
+	for r in [[16.0, 1.6, 0.7], [22.0, 0.8, 0.5]]:
+		var fr := Line2D.new()
+		var m: float = r[0]
+		fr.points = PackedVector2Array([Vector2(m, m), Vector2(SHEET_W - m, m), Vector2(SHEET_W - m, 900 - m), Vector2(m, 900 - m)])
+		fr.closed = true
+		fr.width = r[1]
+		fr.default_color = Color(0.55, 0.12, 0.09, r[2])
+		sheet.add_child(fr)
 	var t := UiStyle.label("Settings", 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.position = Vector2(0, 22)
@@ -160,14 +169,14 @@ func _build() -> void:
 	var sf := Button.new()
 	sf.text = "Open save folder"
 	sf.tooltip_text = "Your progress, current descent and settings:\n" + SaveIO.folder()
-	sf.position = Vector2(COL + 190, 806)
-	sf.size = Vector2(ROW_W - 190, 44)
+	sf.position = Vector2(COL + 190, 800)
+	sf.size = Vector2(ROW_W - 190, 40)
 	sf.pressed.connect(func(): OS.shell_open(SaveIO.folder()))
 	sf.visible = not Demo.web()   # in a browser the saves live in the browser's own storage
 	sheet.add_child(sf)
 	var ver := UiStyle.label(PatchNotes.version_line(), 15, UiStyle.font_it, UiStyle.BROWN)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver.position = Vector2(0, 860)
+	ver.position = Vector2(0, 856)
 	ver.size = Vector2(SHEET_W, 22)
 	ver.tooltip_text = "Which build of Ostium this is. Quote it when you report a bug."
 	ver.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -175,18 +184,34 @@ func _build() -> void:
 
 ## A choice or tab button in the sheet's style; the chosen one is marked like a selected slip.
 func _slip(text: String, pos: Vector2, sz: Vector2, chosen: bool, fs := 17) -> Button:
+	# written on the sheet, not boxed (2026-12-17): the chosen word in red ink with a pen stroke under it
 	var b := Button.new()
+	b.set_meta("ink", "choice")
 	b.text = text
 	b.position = pos
 	b.size = sz
 	b.clip_text = true
-	b.add_theme_font_override("font", UiStyle.font_sc)
-	b.add_theme_font_size_override("font_size", fs)
-	if chosen:
-		b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
-		b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
-		b.add_theme_color_override("font_color", UiStyle.RED_D)
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.add_theme_font_size_override("font_size", fs + 2)
+	var c: Color = UiStyle.RED_D if chosen else UiStyle.INK
+	for k in ["font_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(k, c)
+	b.add_theme_color_override("font_hover_color", UiStyle.RED_D)
 	_sheet.add_child(b)
+	if chosen:
+		var w: float = min(sz.x - 8.0, UiStyle.font_it.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs + 2).x + 6.0)
+		var ln := Line2D.new()
+		ln.width = 2.2
+		ln.antialiased = true
+		ln.default_color = Color(0.62, 0.14, 0.1, 0.95)
+		for j in 9:
+			var t := j / 8.0
+			ln.add_point(Vector2(sz.x / 2.0 - w / 2.0 + t * w, sz.y / 2.0 + (fs + 2) * 0.62 + sin(t * 5.0) * 1.2 - t * 1.4))
+		b.add_child(ln)
 	return b
 
 func _head(text: String, y: float) -> float:

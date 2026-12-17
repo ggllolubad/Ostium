@@ -15,9 +15,14 @@ func _initialize() -> void:
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	_collection()
-	if mode == "scriptorium" or mode == "scriptorium_hover":
+	if mode == "scriptorium" or mode.begins_with("panel:"):
+		# panel:<shop>[:<tab>]  any keeper's panel, e.g. panel:scriptorium:ledger, panel:chapter:decks, panel:smithy
+		var parts := mode.split(":")
 		var sp := ShopPanel.new()
-		sp.shop = "scriptorium"
+		sp.shop = parts[1] if parts.size() > 1 else "scriptorium"
+		if parts.size() > 2:
+			sp.tab = parts[2]
+			sp.chapter_tab = parts[2]
 		root.add_child(sp)
 		await create_timer(0.8).timeout
 		root.get_texture().get_image().save_png(out)
