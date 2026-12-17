@@ -165,3 +165,15 @@ al_solve_et_coagula| full, standing | near arm low (hand at the belt front) | fa
 # Note for the director: DANGLE (Herb Pouch) and CHURN (Spoonful) both end in a near fist at the chest with the elbow
 # down; they differ in what the fist holds (a cord hanging straight down vs a handle running forward), not much in the
 # arm itself. Count them together if the arm alone decides.
+#
+# BATCH 9 (8 pictures: 3 redos, 5 new; all poses newRest). Counts going in: SIGHT, STOOP, PEER, RUB, WINDUP, PIPE,
+# BEHIND 1 each; DANGLE+CHURN 2 together; everything else at or over the limit.
+al_measured_dose   | redo: chest-up close two-shot, the bulwark at right behind his raised door | out of frame | elbow low, forearm up, the dram gripped round its stem at eye level | close | SIGHT (unchanged, 1)
+al_solve_et_coagula| redo: full, standing                         | near arm low                       | far fist at the chest gripping the upright staff | wide | STAFF (unchanged, 2)
+al_triage          | redo: full, stooped low (torso 52) behind the duelist, who sits hunched on a crate facing right | near arm down-forward, the pad on the duelist's back | far hand at his knee | wide | STOOP (unchanged, 1)
+al_transmute       | full, bent forward at the hips (torso 40), peering | near upper arm down and back, forearm hidden behind his back | far arm hidden | wide | PEER (2nd and last)
+al_lance_the_boil  | full, standing, leaning in a little            | near fist at the hip on the pole's butt | far fist forward at the hip on the shaft (pole couched like a pike) | wide | COUCH (new, 1)
+al_black_bile      | full, stooped low (torso 48) over a fallen foe | near arm hanging (the rig would not put it on the knee) | far arm down-forward, a vial tipped mouth-down | wide | STOOP (2nd and last; same body as Triage, different arm)
+al_alkahest        | behind a crate from the chest down, peeking   | hidden by the crate                | far fist on the crate's top edge | wide | PEEK (new, 1)
+al_draw_the_venom  | extreme close crop: face at left, far arm raised, elbow low | out of frame | the fist pressing the bezoar onto the foe's hood at head height | close | MACRO (new, 1; the arm in frame is close to SIGHT's)
+# Counts after batch 9: PEER 2, STOOP 2 (at the limit); COUCH, PEEK, MACRO 1 (new).
