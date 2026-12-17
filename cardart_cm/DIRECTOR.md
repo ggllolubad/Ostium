@@ -62,3 +62,9 @@
   war_tonics, second_dose; redo al_measured_dose (cup not gripped, Block absent), al_solve_et_coagula (staff not
   gripped, fire stream reads as a worm, busy), al_triage (alchemist and duelist merge; stool unreadable).
 - Interim cards (ship_newids) are never reshipped by Step 1; they wait for their Step 2 redraw.
+
+## Policy update (Cole, 2026-12-17 12:30): slower is fine, usage first
+- ONE helper at a time (not 3). Keep the same helper warm across batches with SendMessage (it keeps its reading), and
+  start a fresh one only when its context gets long. The director reviews every card at full size as before.
+- New cards: every pose for alchemist*, duelist*, oracle_augur, elementalist_prismatic* carries { newRest: true }, so the
+  figure's rest is its current look (rig.js rebases old card poses otherwise).

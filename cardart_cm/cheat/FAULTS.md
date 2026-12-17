@@ -66,3 +66,9 @@ Floors are fine, but where a floor meets the backdrop it must never stop at a ha
 unpolished, a flat floor pasted under a random backdrop. Fade the far edge off over 60-120 px so the floor dissolves
 into the backdrop's dark (parts_or flags and parts_ey floor now do this by themselves; a hand-drawn floor must do the
 same). A floor that meets a wall is a real corner: give it a soft contact shadow, not a bright ruled line.
+
+## 9. New cards use the heroes' current rest (2026-12-17)
+rig.js rebases poses for alchemist*, duelist*, oracle_augur and elementalist_prismatic* onto their OLD rest (so old cards
+render as reviewed). A NEW card must put `newRest: true` in each such pose, or the figure comes out in the old idle
+(the Alchemist staring up at a raised flask). Hero looks changed Dec 15-17: see CM/party/cards/rd/cards_pr (probe
+sheets, render with rb.sh pr pr_<calling>) before planning a card.
