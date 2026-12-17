@@ -723,8 +723,8 @@ static func return_home() -> Dictionary:
 	var g := int(r.get("gold", 0)) / int(A.gold_rate)
 	if r.get("relics", []).has("rl_moneylenders_scale"):
 		g /= 2   # the Moneylender's Scale: Fenn melts only half the gold
-	if String(r.get("outcome", "")) == "abandoned":
-		g = int(g * float(A.get("abandon", {}).get("gold_mult", 0.5)))   # a descent given up: Fenn gives half
+	if String(r.get("outcome", "")) == "abandoned" or (Run.pressed_on() and String(r.get("outcome", "")) != "victory"):
+		g = int(g * float(A.get("abandon", {}).get("gold_mult", 0.5)))   # a descent given up, or a second one lost: Fenn gives half
 	if g > 0:
 		out.ostia += g
 		out.lines.append("Fenn melts %d gold into %d ostia." % [int(r.gold), g])

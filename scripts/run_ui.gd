@@ -1275,7 +1275,9 @@ func _abandon_ask() -> void:
 		body = "The company is in a fight, and leaving it is a rout. The foes strike as it flees: every blow they are about to deal lands first. Any hero left at Death's Door comes home Shattered, and one who falls stays fallen. Every hero who lives comes home with %d more stress, and everything found below is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them." % [int(ab.get("rout_stress", 35)), pct]
 	else:
 		body = "The company turns back and climbs home. The descent ends as a loss: nothing more is won below, and every hero who went comes home with %d more stress. Of everything found below, one thing comes home and the rest is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them, and those who fell stay fallen." % [int(ab.get("stress", 20)), pct]
-	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 19))
+	if Run.pressed_on():
+		body += "\n\n[color=#9c3d2b]This is the second descent: the first one's Ostia are halved too. Its Tooth and doors are kept.[/color]"
+	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() else 19))
 	var close := func():
 		for n in parts:
 			if is_instance_valid(n):
@@ -1318,6 +1320,8 @@ func _header(parent: Control, at := Vector2(60, 20)) -> void:
 	var extra := ""
 	if obj.has("pilgrim"):
 		extra = " · pilgrim heart %d of %d" % [int(r.pilgrim), int(obj.pilgrim)]
+	if Run.pressed_on():
+		extra += " · [color=#9c3d2b]second descent[/color]"
 	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 26)
 	_rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
 		[(obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
@@ -1409,6 +1413,9 @@ func show_map() -> void:
 		# the end screen; they used to be queued and then skipped
 		if Run.r.outcome == "victory" and not Run.r.pending.is_empty():
 			show_reward()
+			return
+		if Run.can_press_on() and not main.coop.session():
+			show_threshold()   # a won first descent: home, or press on (co-op goes home for now)
 			return
 		show_end()
 		return
@@ -3639,6 +3646,127 @@ func show_roster() -> void:
 	msg = ""
 
 # ================================================================== end
+## The threshold (Cole, 2026-12-16): a won first descent may press on into a second, chosen here like a commission:
+## any shape, through any open door, the one just opened among them. The stakes are spelt out before choosing.
+var thr_world := ""
+var thr_shape := "hunt"
+var thr_ruler := ""
+
+func show_threshold() -> void:
+	Telemetry.where("descent: threshold")
+	var worlds := Run.press_on_worlds()
+	if not worlds.has(thr_world):
+		thr_world = String(Run.r.get("world", "drowned"))
+		for w in worlds:
+			if not Run.door_open(w):
+				thr_world = w   # the door this Hunt has just opened is offered first
+	if not Data.SHAPES.shapes.has(thr_shape):
+		thr_shape = "hunt"
+	_writ("The Threshold", "The descent is won. The company can climb home, or press on into one more descent before it rests.")
+	# --- the company as it stands: what it would carry down
+	var cx := SHEET_L + 10.0
+	_lbl("The Company", Vector2(cx, 196), Vector2(360, 30), 22, UiStyle.font_sc, UiStyle.INK)
+	_rule(Vector2(cx, 228), 360, 1)
+	var y := 242.0
+	for h in Run.r.heroes:
+		_oval(h, Vector2(cx, y), 58, false)
+		_lbl(String(h.name), Vector2(cx + 74, y + 2), Vector2(290, 26), 19, UiStyle.font_sc, UiStyle.INK)
+		var st := "fallen" if h.dead else "HP %d of %d  ·  stress %d  ·  %d cards" % [int(h.hp), Run.max_hp(h), int(h.stress), h.deck.size()]
+		_lbl(st, Vector2(cx + 74, y + 32), Vector2(290, 24), 16, UiStyle.font_it, UiStyle.RED_D if h.dead else UiStyle.BROWN)
+		y += 84
+	var stakes := "[b]Pressing on[/b]: the decks, relics, gear, gold, wounds and stress go down with the company, with a little more food, light, medicine and tools. The foes beyond stand a step fiercer, and there is room for one more relic.\n\n[b]Win[/b] and both descents come home: the second pays a quarter more Ostia.\n[color=#9c3d2b][b]Fall or turn back[/b] and the first descent's Ostia are halved and nothing found in either comes home.[/color]\n\nWhat this descent has won for the story (a Tooth, a cleared world, an opened door) is kept whatever happens."
+	_rich(stakes, Vector2(cx, max(y + 8, 520.0)), Vector2(370, 300), 15)
+	_rule(Vector2(cx + 392, 196), 620, 1, true)
+	# --- the door
+	var wx := cx + 412.0
+	_lbl("Through Which Door", Vector2(wx, 196), Vector2(420, 30), 22, UiStyle.font_sc, UiStyle.INK)
+	_rule(Vector2(wx, 228), 420, 1)
+	var cols := 1 if worlds.size() <= 8 else 2
+	var bw := 420.0 if cols == 1 else 206.0
+	var bh := 58.0 if cols == 1 else 52.0
+	for i in worlds.size():
+		var w: String = worlds[i]
+		var wd: Dictionary = Data.WORLDS[w]
+		var bx := wx + float(i % cols) * (bw + 8.0)
+		var by := 242.0 + float(i / cols) * (bh + 6.0)
+		var on: bool = w == thr_world
+		var b := _btn("", Vector2(bx, by), Vector2(bw, bh), func(): thr_world = w; show_threshold(), null, String(wd.get("lead", "")))
+		if on:
+			b.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+			b.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		_lbl(String(wd.name), Vector2(bx + 18, by + 6), Vector2(bw - 30, 24), 18 if cols == 1 else 16, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tag := "Door %s" % ROMAN[int(wd.story)]
+		if not Run.door_open(w):
+			tag += " · just opened"
+		elif w == String(Run.r.get("world", "")):
+			tag += " · here"
+		elif Run.meta.get("cleared", []).has(w):
+			tag += " · cleared"
+		_lbl(tag, Vector2(bx + 18, by + bh - 26), Vector2(bw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# the chosen world, under the doors: its courses and what is known of it
+	var rows := int(ceil(float(worlds.size()) / cols))
+	var qy := 242.0 + rows * (bh + 6.0) + 14.0
+	if qy < 640.0:
+		var cw: Dictionary = Data.WORLDS[thr_world]
+		var q := _panel(Vector2(wx, qy), Vector2(420, 800 - qy))
+		q.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PARCH_L, UiStyle.INK, 1))
+		_lbl(String(cw.name), Vector2(wx + 16, qy + 10), Vector2(388, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
+		_lbl("%s and %s, the %s" % [String(cw.pair[0]).capitalize(), String(cw.pair[1]).capitalize(), cw.conjunction], Vector2(wx + 16, qy + 40), Vector2(388, 22), 15, UiStyle.font_it, UiStyle.BROWN)
+		var txt := String(cw.get("blurb", ""))
+		if not Run.door_open(thr_world):
+			txt = String(cw.get("lead", "")) + "\n\n" + txt   # a door never walked: how the road leads there
+		var bl := _lbl(txt, Vector2(wx + 16, qy + 72), Vector2(388, 800 - qy - 84), 17, UiStyle.font_it, UiStyle.INK)
+		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_rule(Vector2(wx + 440, 196), 620, 1, true)
+	# --- the commission
+	var sx := wx + 460.0
+	var sw := SHEET_R - sx
+	_lbl("The Commission", Vector2(sx, 196), Vector2(sw, 30), 22, UiStyle.font_sc, UiStyle.INK)
+	_rule(Vector2(sx, 228), sw, 1)
+	var sy := 242.0
+	for k in Data.SHAPES.order:
+		var sh: Dictionary = Data.SHAPES.shapes[k]
+		var on: bool = k == thr_shape
+		var kk: String = k
+		var sb := _btn("", Vector2(sx, sy), Vector2(sw, 52), func(): thr_shape = kk; show_threshold(), null, "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus])
+		if on:
+			sb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+			sb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+		_lbl(String(sh.name), Vector2(sx + 18, sy + 5), Vector2(sw - 30, 24), 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl("%d layers · %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 28), Vector2(sw - 30, 20), 14, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sy += 58
+	var coms: Array = Data.COMMISSIONS.get(thr_world, [])
+	if thr_shape == "hunt" and not coms.is_empty():
+		var known := false
+		for c in coms:
+			known = known or String(c.ruler) == thr_ruler
+		if not known:
+			thr_ruler = String(coms[0].ruler)
+		_lbl("Which ruler", Vector2(sx, sy + 8), Vector2(sw, 24), 17, UiStyle.font_sc, UiStyle.BROWN)
+		sy += 38
+		for ci in coms.size():
+			var c: Dictionary = coms[ci]
+			var on: bool = String(c.ruler) == thr_ruler
+			var rb := _btn("", Vector2(sx, sy), Vector2(sw, 48), func(): thr_ruler = String(c.ruler); show_threshold(), null, String(c.text))
+			if on:
+				rb.add_theme_stylebox_override("normal", UiStyle.tex_box("slip_sel"))
+				rb.add_theme_stylebox_override("hover", UiStyle.tex_box("slip_sel"))
+			_ruler_thumb(String(c.ruler), Vector2(sx + 10, sy + 3), Vector2(46, 42))
+			_lbl(String(c.name), Vector2(sx + 62, sy + 11), Vector2(sw - 70, 26), 17, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sy += 52
+	# --- the choice
+	_btn("Go home", Vector2(SHEET_L + 420, FOOT_Y - 2), Vector2(260, 56), show_end, null, "End here: the company climbs home with everything it has won.")
+	var dest := "%s, %s" % [String(Data.SHAPES.shapes[thr_shape].name), String(Data.WORLDS[thr_world].name)]
+	_go("Press on  \u203a", Vector2(SHEET_R - 440, FOOT_Y - 6), Vector2(440, 62), func():
+		var err := Run.press_on(thr_shape, thr_world, thr_ruler)
+		if err != "":
+			_toast(err)
+			return
+		Sfx.play("door.open")
+		show_map())
+	var dl := _lbl(dest, Vector2(SHEET_R - 440, FOOT_Y - 36), Vector2(440, 24), 16, UiStyle.font_it, UiStyle.BROWN)
+	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
 func show_end() -> void:
 	Telemetry.where("descent: end")
 	var won: bool = Run.r.outcome == "victory"
@@ -3650,6 +3778,19 @@ func show_end() -> void:
 	var turned := String(Run.r.outcome) == "abandoned"
 	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d fights won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won])
 	var lines := ["+%d ostia (now %d)" % [o, Run.meta.ostia]]
+	var first: Dictionary = Run.r.get("first", {})
+	if not first.is_empty():
+		# pressed on (2026-12-16): the first descent's part of the homecoming
+		var fo := int(first.get("ostia", 0))
+		lines.append("Two descents: %s in %s, then %s in %s." % [Run.shape_of(String(first.shape)).name, Data.WORLDS[String(first.world)].name, Run.shape().name, Run.world_name()])
+		if won:
+			lines.append("The first paid %d ostia; the second a quarter more than usual." % fo)
+		else:
+			lines.append("[color=#9c3d2b]The first descent's %d ostia are halved, and nothing found below comes home.[/color]" % fo)
+		for wk in first.get("opened", []):
+			if Demo.world_in_demo(wk):
+				lines.append("[color=#a9822f]A door unsealed: %s.[/color]" % Data.WORLDS[wk].name)
+		lines += first.get("lines", [])
 	for wk in Run.r.get("opened", []):
 		if not Demo.world_in_demo(wk):
 			continue   # the demo's next door stays shut; the end-of-demo sheet says why

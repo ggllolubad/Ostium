@@ -234,6 +234,29 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 		return stats
 	if arg("shape", "hunt") == "hunt":
 		Run.r.commission = ruler
+	walk()
+	# press=on (2026-12-16): a won first descent presses on into a second, a Hunt through the door it opened (or the same
+	# world's again), as a player would at the threshold; stats.first holds the first descent's result
+	if arg("press", "off") == "on" and Run.can_press_on():
+		stats.first = {"outcome": Run.r.outcome, "layer": Run.current_layer(), "alive": Run.living().size()}
+		var ws: Array = Run.press_on_worlds()
+		var w2: String = ws[-1] if not Run.door_open(ws[-1]) else world
+		var rs: Array = Data.WORLDS[w2].bosses
+		var perr := Run.press_on(arg("press_shape", "hunt"), w2, rs[seed % rs.size()])
+		stats.second_world = w2
+		if perr == "":
+			walk()
+	stats.outcome = Run.r.outcome if Run.r.outcome != "" else "stalled"
+	stats.layer = Run.current_layer()
+	stats.alive = Run.living().size()
+	stats.heroes = []
+	for h in Run.r.heroes:
+		stats.heroes.append({"key": h.key, "level": h.level, "hp": h.hp, "max": Run.max_hp(h), "stress": h.stress, "dead": h.dead,
+			"deck": h.deck.size(), "build": h.get("build", ""), "plan_cards": _plan_count(h, 1), "core_cards": _plan_count(h, 3), "aff": h.deck.filter(func(c): return String(c).begins_with("aff_") or c == "dread").size()})
+	return stats
+
+## One descent's map walked to its end (a second one, after pressing on, too).
+func walk() -> void:
 	var steps = 0
 	while Run.r.outcome == "" and steps < 60:
 		steps += 1
@@ -270,14 +293,6 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 			"hidden":
 				Run.hidden_cache()
 	take_rewards()
-	stats.outcome = Run.r.outcome if Run.r.outcome != "" else "stalled"
-	stats.layer = Run.current_layer()
-	stats.alive = Run.living().size()
-	stats.heroes = []
-	for h in Run.r.heroes:
-		stats.heroes.append({"key": h.key, "level": h.level, "hp": h.hp, "max": Run.max_hp(h), "stress": h.stress, "dead": h.dead,
-			"deck": h.deck.size(), "build": h.get("build", ""), "plan_cards": _plan_count(h, 1), "core_cards": _plan_count(h, 3), "aff": h.deck.filter(func(c): return String(c).begins_with("aff_") or c == "dread").size()})
-	return stats
 
 func _bad_option(o: Dictionary) -> bool:
 	for x in o.outcome:
@@ -452,9 +467,11 @@ func take_rewards() -> void:
 				var pick = draft(h, ch)
 				if pick != "":
 					# the Basic swap (Cole, 2026-12-16): a drafted card takes a Basic card's place while one is left
-					var bs := Run.basics(h)
-					if swap_basics and not bs.is_empty():
-						Run.swap_basic(h, bs[0], pick)
+					# like for like, as a player would: an attack replaces a Basic attack, a guard a Basic guard; a card
+					# that does neither joins the deck (always swapping the first Basic halved the bot's clears)
+					var old := _basic_to_swap(h, pick) if swap_basics else ""
+					if old != "":
+						Run.swap_basic(h, old, pick)
 					else:
 						h.deck.append(pick)
 			"legendary":
@@ -517,6 +534,25 @@ func draft(h: Dictionary, offers: Array) -> String:
 			best_v = v
 			best = id
 	return best
+
+func _role(cid: String) -> String:
+	var fx: Array = Data.CARDS[cid].get("fx", [])
+	for f in fx:
+		if String(f.get("t", "")) == "dmg":
+			return "attack"
+	for f in fx:
+		if String(f.get("t", "")) in ["block", "ward", "self_block"]:
+			return "guard"
+	return ""
+
+func _basic_to_swap(h: Dictionary, pick: String) -> String:
+	var role := _role(pick)
+	if role == "":
+		return ""
+	for b in Run.basics(h):
+		if _role(b) == role:
+			return b
+	return ""
 
 ## Camp (Rules v2, rule 19): rest if the company is hurt, otherwise every hero upgrades its best card.
 func camp() -> void:

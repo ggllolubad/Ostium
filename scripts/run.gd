@@ -838,7 +838,8 @@ static func shop_price(base: int) -> int:
 ## (Cole, 2026-12-10), as Threat does; it used to grow with every won descent of any shape, so a company could hold 10
 ## while still at Door I.
 static func relic_cap() -> int:
-	return 4 + min(6, meta.get("cleared", []).size()) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0)
+	return 4 + min(6, meta.get("cleared", []).size()) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0) \
+		+ (PRESS_ON_RELICS if pressed_on() else 0)
 
 # ------------------------------------------------------------------ map
 static func _gen_map() -> void:
@@ -1661,6 +1662,37 @@ static func descent_underway() -> bool:
 static func end_run() -> int:
 	Telemetry.run_end()
 	var depth := current_layer()
+	var o := _close_descent()
+	if pressed_on():
+		# the second descent (Cole, 2026-12-16): a win raises its own Ostia and brings the first descent's home whole;
+		# a fall or a turning back halves the first descent's, and nothing found in either comes home
+		var won: bool = r.outcome == "victory"
+		if won:
+			o = int(round(o * PRESS_ON_OSTIA))
+		var first := int(r.get("first", {}).get("ostia", 0))
+		o += first if won else int(round(first * PRESS_ON_LOSS))
+		if not won and r.outcome != "abandoned":
+			_lose_finds()   # turning back already left them below (abandon); a company that falls loses them too
+	if not r.heroes.is_empty() and r.heroes[0].has("id"):
+		var home := Abbey.return_home()
+		o += int(home.ostia)
+		r["home_lines"] = home.lines
+	meta.ostia = int(meta.ostia) + o
+	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
+	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
+	# cards earned outside this descent's fights (an older save checked against the locked pool) are shown with these
+	var pend: Array = Unlocks.take_pending().filter(func(id): return not r.get("new_cards", []).has(id) and Data.CARDS.has(id))
+	if not pend.is_empty():
+		r.new_cards = pend + r.get("new_cards", [])
+	meta_save()
+	if not guest:
+		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
+	return o
+
+## One descent's close, before the company goes home or presses on: the Ostia it earned, and on a win its story (the
+## world cleared, the door opened, the ruler's hoard), feats and unlock counts. Vows and a turning back scale the Ostia.
+static func _close_descent() -> int:
+	var depth := current_layer()
 	var o := 4 * depth + 20 * int(r.elites_won) + (60 if r.outcome == "victory" else 0)
 	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12
 	o += 10 * int(r.get("bounties", 0))   # the Bounty Ribbon
@@ -1715,21 +1747,102 @@ static func end_run() -> int:
 	if r.outcome == "abandoned":
 		o = int(round(o * float(Abbey.A.get("abandon", {}).get("ostia_mult", 0.5))))
 	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn
-	if not r.heroes.is_empty() and r.heroes[0].has("id"):
-		var home := Abbey.return_home()
-		o += int(home.ostia)
-		r["home_lines"] = home.lines
-	meta.ostia = int(meta.ostia) + o
-	meta.best_depth = max(int(meta.get("best_depth", 0)), depth)
-	_note_unlocks()   # after the roster comes home and the Ostia are paid, so levels, clears and Ostia held count
-	# cards earned outside this descent's fights (an older save checked against the locked pool) are shown with these
-	var pend: Array = Unlocks.take_pending().filter(func(id): return not r.get("new_cards", []).has(id) and Data.CARDS.has(id))
-	if not pend.is_empty():
-		r.new_cards = pend + r.get("new_cards", [])
-	meta_save()
-	if not guest:
-		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
 	return o
+
+# ------------------------------------------------------------------ pressing on (Cole, 2026-12-16)
+## After a won descent the company may press on into a second instead of going home: any shape, through any open door
+## (the one this descent just opened among them). Deck, relics, gear, gold, supplies, wounds and stress go with it. The
+## first descent's story is kept at once (a Tooth, a cleared world, an opened door, the ruler's hoard), so a fall below
+## never undoes it; its Ostia wait for the homecoming. Two descents at most: past that it snowballs, and two already run
+## well over two hours.
+const MAX_DESCENTS := 2
+const PRESS_ON_THREAT := 1     # the second descent's foes stand this many Threat steps above a fresh one's
+const PRESS_ON_OSTIA := 1.25   # a won second descent pays this much more
+const PRESS_ON_LOSS := 0.5     # the first descent's Ostia, if the second ends in a fall or a turning back
+const PRESS_ON_RELICS := 1     # extra relic room in the second descent
+## The supplies found at the threshold: half the order's issue, plus what the new shape is issued on top.
+const PRESS_ON_SUPPLIES := {"food": 4, "light": 3, "medicine": 1, "tools": 1}
+
+static func pressed_on() -> bool:
+	return not r.is_empty() and int(r.get("descent_no", 1)) > 1
+
+## True when the company stands at the threshold of a won first descent and may press on.
+static func can_press_on() -> bool:
+	return not r.is_empty() and String(r.get("outcome", "")) == "victory" and int(r.get("descent_no", 1)) < MAX_DESCENTS \
+		and not living().is_empty() and r.get("pending", []).is_empty() and not guest and not Demo.active()
+
+## The doors the company may take from the threshold: every door already open, and the one this Hunt has just opened.
+static func press_on_worlds() -> Array:
+	var out := []
+	var next := ""
+	if shape_id() == "hunt":
+		var i: int = Data.STORY.order.find(String(r.get("world", "")))
+		if i >= 0 and i + 1 < Data.STORY.order.size():
+			next = Data.STORY.order[i + 1]
+	for w in Data.STORY.order:
+		if (door_open(w) or w == next) and Demo.world_in_demo(w):
+			out.append(w)
+	return out
+
+## Starts the second descent where the first ended. `commission` is the ruler for a Hunt ("" picks the world's first).
+static func press_on(shape_key: String, world: String, commission := "") -> String:
+	if not can_press_on():
+		return "The company cannot press on from here."
+	if not Data.SHAPES.shapes.has(shape_key):
+		return "No such commission."
+	if not press_on_worlds().has(world):
+		return "That door is shut."
+	var first := {"shape": shape_id(), "world": String(r.get("world", "")), "depth": current_layer(), "fights": int(r.fights_won)}
+	first["ostia"] = _close_descent()   # the story is kept now; the Ostia come home with the company, or half of them
+	first["opened"] = r.get("opened", []).duplicate()
+	first["lines"] = r.get("gift_lines", []).duplicate()
+	r["first"] = first
+	r.descent_no = 2
+	r.shape = shape_key
+	r.objective = shape_key
+	r.world = world
+	r.threat = clamp(threat() + PRESS_ON_THREAT, 0, THREAT_HP.size() - 1)
+	r.seed = int(r.seed) * 31 + 7919
+	r.map = {}
+	r.at = ""
+	r.outcome = ""
+	r.pending = []
+	r.doom = 0
+	r.nodes_moved = 0
+	r.fights_won = 0
+	r.elites_won = 0
+	r.visited_camp = false
+	r.pilgrim = int(shape_of(shape_key).get("pilgrim", 0))
+	r.commission = ""
+	for k in ["kills_foe", "kills_elite", "bounties", "opened", "gift_lines", "road_done", "vessel_unlocked", "hoard_relic", "resolving"]:
+		r.erase(k)
+	if shape_key == "hunt":
+		var coms: Array = Data.COMMISSIONS.get(world, [])
+		var ok := false
+		for c in coms:
+			ok = ok or String(c.ruler) == commission
+		r.commission = commission if ok else (String(coms[0].ruler) if not coms.is_empty() else "")
+	var sup: Dictionary = r.supplies
+	for k in PRESS_ON_SUPPLIES:
+		sup[k] = int(sup.get(k, 0)) + int(PRESS_ON_SUPPLIES[k]) + int(shape_of(shape_key).get("supplies", {}).get(k, 0))
+	meta.last_world = world
+	_gen_map()
+	say("The company does not turn for home. It presses on to %s." % world_name())
+	Telemetry.event("press_on", "%s %s" % [shape_key, world])
+	meta_save()
+	save()
+	return ""
+
+## A company that falls in its second descent leaves below everything found in both: the stash, runes, relics it did
+## not carry down, and any found gear its heroes put on.
+static func _lose_finds() -> void:
+	for h in r.heroes:
+		if h.has("gear_start"):
+			h.gear = h.gear_start.duplicate(true)
+			h.hp = min(int(h.hp), max_hp(h))
+	r.stash = []
+	r.runes = []
+	r.relics = r.get("relics", []).filter(func(id): return meta.get("carried", []).has(id))
 
 ## The ruler's hoard (Cole, 2026-12-16: slaying a ruler should pay into the abbey, not only end the descent): every
 ## ruler slain sends home a relic the abbey has never held, veiled, for Sister Ide to name. Relics the company carries
