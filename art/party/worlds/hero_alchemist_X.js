@@ -226,7 +226,7 @@ function alchemist(path, seed) {
     };
     f.bone('torso');
     if (IN) { bundle([284, 496], 46, '#6a7a52', '#8a9a6a', 0.06); bundle([330, 492], 52, '#8a7a4a', '#a8964e', -0.04); }
-    else { bundle([224, 498], 40, '#5e5068', '#7a6a8a', 0.1); bundle([244, 500], 46, '#7a8458', '#c8c0a0', -0.04); }
+    else if (!LE) { bundle([224, 498], 40, '#5e5068', '#7a6a8a', 0.1); bundle([244, 500], 46, '#7a8458', '#c8c0a0', -0.04); }
   }
   beltExtras();
   f.bone('pelvis');
@@ -485,8 +485,25 @@ function alchemist(path, seed) {
     if (!AP) f.line(hf([[0.1, -0.12], [0.22, -0.08]]), 1.1, INK, { op: 0.6 });
   }
 
+  if (LE) {
+    // at the back hip: a stoneware crock of rendered salve, its cloth lid tied down, and a brass-necked dropper bottle
+    f.bone('herb_bag');
+    const ck = [208, 540];
+    f.line([[228, 494], add(ck, [6, -30])], 2.6, '#3a2a1a'); f.line([[240, 496], add(ck, [18, -28])], 2.6, '#3a2a1a');
+    f.part([add(ck, [-22, -22]), add(ck, [22, -22]), add(ck, [26, 0]), add(ck, [22, 26]), add(ck, [10, 34]), add(ck, [-10, 34]), add(ck, [-22, 26]), add(ck, [-26, 0])], { fill: '#7a6448', tex: T('mottle'), texOp: 0.5, shade: 0.45, shadow: '#2a2014' });
+    f.flat([add(ck, [-24, -4]), add(ck, [24, -4]), add(ck, [22, 26]), add(ck, [10, 34]), add(ck, [-10, 34]), add(ck, [-22, 26])], '#4a3a26', { op: 0.55 }); // the glaze stops short of the foot
+    f.line([add(ck, [-14, -16]), add(ck, [-18, 10])], 1.3, '#c8b898', { op: 0.55 });
+    f.part([add(ck, [-26, -30]), add(ck, [26, -30]), add(ck, [28, -20]), add(ck, [14, -16]), add(ck, [-14, -16]), add(ck, [-28, -20])], { fill: '#b8ae90', tex: T('weave'), texOp: 0.45, inkW: 1.2, cast: false }); // cloth lid
+    f.line([add(ck, [-24, -20]), add(ck, [24, -20])], 2.2, '#5a4a2a');
+    f.flat([add(ck, [6, -6]), add(ck, [16, -8]), add(ck, [14, 6]), add(ck, [8, 4])], '#c8c098', { op: 0.6 }); // salve run down the side
+    const dp = [244, 552];
+    f.line([[246, 498], add(dp, [0, -20])], 1.2, '#2b2119');
+    f.part([add(dp, [-7, -6]), add(dp, [7, -6]), add(dp, [9, 12]), add(dp, [5, 20]), add(dp, [-5, 20]), add(dp, [-9, 12])], { fill: '#5a4a2a', shade: 0.25, inkW: 1.2, hatch: false, opacity: 0.92 });
+    f.part([add(dp, [-3, -18]), add(dp, [3, -18]), add(dp, [4, -6]), add(dp, [-4, -6])], { fill: BRASS, inkW: 1, cast: false, sharp: true });
+    f.line([add(dp, [-4, -2]), add(dp, [-5, 14])], 1.1, '#fff', { op: 0.5 });
+  }
   // ---- apothecary: the herb bag slung at the back hip, sprigs poking from under the flap
-  if (AP) {
+  if (AP && !LE) {
     f.bone('herb_bag');
     const hb = [204, 548];
     f.line([[226, 494], add(hb, [8, -34])], 3, '#3a2a1a'); f.line([[240, 494], add(hb, [24, -30])], 3, '#3a2a1a');
@@ -591,18 +608,38 @@ function alchemist(path, seed) {
       strapL([[218, 444], [236, 460], [250, 470]], 5, '#5a4a2a');
     } else if (LE) {
       // the fen gaff slung across his back: an ash pole, iron-shod, with a hook at its head; a bundle of cut reeds tied on
-      const g0 = [120, 210], g1 = [250, 520];
+      const g0 = [104, 214], g1 = [196, 600];
       f.part(limb(g0, g1, 15, 13, { steps: 8 }), { fill: '#6a5034', tex: T('wood'), texOp: 0.5, inkW: 1.4 });
       f.part(limb(lerp(g0, g1, 0.92), g1, 10, 8, { capK: 1 }), { fill: IRON, inkW: 1.1, cast: false, shade: 0.4 }); // shoe
       const hk = g0, d = E.norm(sub(g0, g1));
       f.part([add(hk, mul(d, -6)), add(hk, mul(d, 22)), add(add(hk, mul(d, 30)), [-12, 4]), add(add(hk, mul(d, 22)), [-20, 16]), add(add(hk, mul(d, 12)), [-12, 18]), add(add(hk, mul(d, 18)), [-8, 8]), add(hk, mul(d, 8))], { fill: IRON, inkW: 1.3, shade: 0.45, shadow: IRON_D }); // the hook
-      // a sheaf of cut rushes tied at two points, its heads splayed above
-      f.part([[176, 250], [200, 254], [206, 330], [198, 420], [180, 424], [172, 330]], { fill: '#8a7a48', tex: T('hatch'), texOp: 0.5, shadow: '#3a3018', k: 0.9 });
-      for (let i = 0; i < 7; i++) f.line([[176 + i * 4, 258], [176 + i * 3.4, 418]], 0.9, '#4a3e20', { op: 0.6 });
-      for (let i = 0; i < 6; i++) f.line([[180 + i * 4, 254], [168 + i * 7, 226 - (i % 2) * 8]], 1.4, '#a89860');
-      for (const y of [300, 380]) { f.line([[172, y], [204, y + 2]], 3.6, INK); f.line([[172, y], [204, y + 2]], 2, '#6a5a32'); }
+      // a wicker creel of the day's fen simples, its lid thrown back: sweet-flag blades, meadowsweet's cream froth,
+      // valerian's pale umbels, bogbean; bundles hung head-down from its side to dry on the march
+      const t0 = [146, 286], t1 = [230, 280], b0 = [154, 446], b1 = [224, 450];
+      for (const [q, l, a] of [[[170, 288], 78, -1.75], [[184, 286], 92, -1.62], [[200, 286], 70, -1.45], [[214, 284], 58, -1.3]]) { // sweet flag
+        const d = [Math.cos(a), Math.sin(a)], n = [d[1], -d[0]], tip = add(q, mul(d, l));
+        f.part([add(q, mul(n, 7)), add(lerp(q, tip, 0.6), mul(n, 6)), tip, add(lerp(q, tip, 0.6), mul(n, -5)), add(q, mul(n, -6))], { fill: '#7a9450', inkW: 1, inkHeavy: 1.4, cast: false, shade: 0.3, hatch: false });
+        f.line([q, lerp(q, tip, 0.85)], 0.9, '#4a5a2a', { op: 0.7 }); // midrib
+      }
+      const froth = (c, r, col, colD) => { for (let i = 0; i < 9; i++) { const q = add(c, [(f.r() - 0.5) * r * 1.8, (f.r() - 0.6) * r * 1.2]); f.flat(ell(q, r * 0.42, r * 0.34, f.r(), 7), f.r() < 0.4 ? colD : col, { op: 0.95 }); } };
+      for (const [c, top] of [[[158, 286], [150, 246]], [[176, 288], [178, 236]]]) { f.line([c, top], 1.4, '#5a6a32'); froth(top, 14, '#e4dcbc', '#b8ae88'); } // meadowsweet
+      f.line([[222, 284], [234, 248]], 1.3, '#5a6a32'); froth([234, 244], 8, '#e0c8cc', '#b09aa0'); // valerian
+      f.line([[208, 286], [204, 258]], 1.3, '#5a6a32'); for (let i = 0; i < 4; i++) f.flat(ell([200 + i * 3, 254 - i * 5], 3, 2.4, 0, 6), '#ece6da'); // bogbean
+      f.part([[t0[0] - 10, t0[1] - 6], [t0[0] + 6, t0[1] - 40], [t0[0] + 18, t0[1] - 36], [t0[0] + 10, t0[1] - 2]], { fill: '#8a6a3a', tex: T('hatch'), texOp: 0.45, inkW: 1.3, cast: false }); // lid thrown back
+      f.part([t0, t1, b1, b0], { fill: '#8a6c3e', tex: T('hatch'), texOp: 0.4, shadow: '#2e2010', k: 0.95 });
+      for (let i = 1; i < 7; i++) f.line([lerp(t0, t1, i / 7), lerp(b0, b1, i / 7)], 1.3, '#3a2810', { op: 0.8 });
+      for (let j = 1; j < 12; j++) { const a = lerp(t0, b0, j / 12), b = lerp(t1, b1, j / 12), m = add(lerp(a, b, 0.5), [0, 3]); f.line([a, m, b], 1.1, '#2e2010', { op: 0.6 }); f.line([add(a, [2, -3]), add(m, [0, -3]), add(b, [-2, -3])], 1, '#c8a878', { op: 0.35 }); }
+      f.part(limb(add(t0, [-4, 0]), add(t1, [4, 0]), 11, 11, { steps: 6 }), { fill: '#7a5a30', tex: T('hatch'), texOp: 0.45, inkW: 1.4 });
+      f.flat([[150, 420], [222, 424], [224, 450], [154, 446]], '#2a2414', { op: 0.4 }); // fen mud on its foot
+      for (const [x, l, col] of [[140, 46, '#7a8458'], [148, 38, '#c8c0a0']]) { // drying bundles head-down off the back edge
+        f.line([[x + 6, 300], [x, 314]], 1.3, '#5a4a2a');
+        f.part([[x - 5, 312], [x + 5, 312], [x + 8, 312 + l * 0.6], [x + 3, 312 + l, 1], [x - 4, 312 + l * 0.9], [x - 8, 312 + l * 0.5]], { fill: col, tex: T('hatch'), texOp: 0.45, inkW: 1.1, cast: false, k: 0.8 });
+        f.line([[x - 5, 316], [x + 5, 316]], 2.2, '#8a7a4a', { straight: true });
+      }
+      strapL([[t0[0], 330], [t1[0], 326]], 3, '#3a2a1a'); strapL([[t0[0] + 2, 410], [t1[0] - 2, 414]], 3, '#3a2a1a');
       f.bone('torso');
-      strapL([[180, 300], [262, 300], [304, 304]], 5, '#3a2a1a');
+      strapL([[226, 290], [262, 300], [304, 304]], 6, '#3a2a1a');
+      strapL([[220, 440], [236, 458], [250, 470]], 5, '#3a2a1a');
     }
     if (IN) {
       // a travelling medicine chest of small drawers on shoulder straps; the drawers pull out to his right side (toward
