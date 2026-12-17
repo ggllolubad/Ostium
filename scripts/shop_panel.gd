@@ -1442,7 +1442,54 @@ func _build_scriptorium() -> void:
 		body.add_child(b)
 		var l := _lbl(t[1], Vector2(6, 0), Vector2(150, 58), 17, UiStyle.font_sc, Color("f4e4c4"), HORIZONTAL_ALIGNMENT_CENTER, b)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_album_book(Vector2(tb[0] + 70, tb[1] + tabs.size() * 70 + 8))
 	call("_codex_" + tab)
+
+## The album lies shut beside the Codex (2026-12-17): every card of the game in horn pockets (CardAlbum).
+var album: CardAlbum = null
+
+func _album_book(at: Vector2) -> void:
+	var b := TextureButton.new()
+	b.texture_normal = load("res://assets/art/ui/album/closed.png")
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_SCALE
+	b.size = Vector2(90, 112)
+	b.position = at
+	b.pivot_offset = Vector2(45, 56)
+	b.rotation_degrees = -4.0
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = "The Album: every card of the order, set down in horn pockets"
+	b.mouse_entered.connect(func():
+		Sfx.play("ui.hover")
+		var tw := b.create_tween().set_parallel()
+		tw.tween_property(b, "scale", Vector2(1.08, 1.08), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(b, "rotation_degrees", -1.0, 0.16))
+	b.mouse_exited.connect(func():
+		var tw := b.create_tween().set_parallel()
+		tw.tween_property(b, "scale", Vector2.ONE, 0.14)
+		tw.tween_property(b, "rotation_degrees", -4.0, 0.14))
+	b.pressed.connect(open_album)
+	body.add_child(b)
+	# its name on a parchment tag tied on with twine, as Lucan labels everything on his desk
+	var tag := TextureRect.new()
+	tag.texture = load(SHOP_UI + "tag.png")
+	tag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tag.size = Vector2(118, 30)
+	tag.position = Vector2(at.x - 20, at.y + 112)
+	tag.rotation_degrees = 3.0
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(tag)
+	var tl := _lbl("The Album", Vector2(14, 2), Vector2(100, 26), 16, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER, tag)
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+func open_album(section := "") -> void:
+	if album != null:
+		return
+	album = CardAlbum.new()
+	album.hub = hub
+	album.sec = section
+	album.on_close = func(): album = null
+	add_child(album)
 
 func _list_page(lp: Array, items: Array, label: Callable, pick: Callable, is_sel: Callable, rows := 14) -> void:
 	var start := clampi(page, 0, max(0, items.size() - 1)) / rows * rows

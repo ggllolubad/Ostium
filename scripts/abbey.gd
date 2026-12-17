@@ -513,6 +513,7 @@ static func record_fight(s: Dictionary) -> void:
 		foes[k] = f
 	if Run.meta.has("codex"):
 		Run.meta.codex.foes = foes
+	CardBook.record_fight(s)   # the album's lifetime record of every card (drawn, played, what it dealt)
 
 # ------------------------------------------------------------------ Chapter House
 static func all_unlocks() -> Dictionary:
@@ -705,6 +706,7 @@ static func return_home() -> Dictionary:
 		for c in h.deck:
 			if not m.codex.cards.has(c):
 				m.codex.cards.append(c)
+	CardBook.descent_home(r)   # every card that came home is set down in the album
 	for h in m.roster:
 		if not went.has(int(h.id)):
 			h.stress = max(0, int(h.stress) - int(A.rest_stress))

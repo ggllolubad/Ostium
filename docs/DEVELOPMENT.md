@@ -189,6 +189,15 @@ the player had in mind (13 of the 15 Execute cards deal damage first).
   now counts eight Fatebinder cards as over budget, because they read the points.
 - Test: `tests/prime_test.gd`.
 
+## The card album (2026-12-17)
+
+Brother Lucan's horn-pocket album of every card, opened from the shut album beside the Codex tabs in the Scriptorium (`ShopPanel.open_album`). `scripts/card_book.gd` (`CardBook`) holds its contents and the lifetime record; `scripts/card_album.gd` (`CardAlbum`) is the screen.
+- Sections: one leather tongue per calling (`Data.CLASS_ORDER`, then any calling in `heroes.json` not yet in it), then world cards (W), the common stock (N and shared kit) and afflictions and curses (A, Curse, shared tokens). Inside a section: starting deck, kit, flasks, common, uncommon, rare, path cards by path, legendary, tokens; then cost and name. The Vessel's tongue stays sewn shut until `meta.unlocked` has it.
+- A pocket is `set` (the card came home in a deck at least once, or is in a roster hero's deck), `missing` (open but never carried home: Lucan's pencil outline and its name) or `locked` (still to be earned: a sealed note; its task shows when lifted out).
+- The record, in `meta.codex.book[card id]` (upgraded copies count for their card): `d` drawn and `p` played (from `Combat.card_stat` at each fight's end, via `Abbey.record_fight`), `t` taken into a deck (`Telemetry.offer` and `Telemetry.bought` call `CardBook.taken` before their play-data check, so every build keeps it), `c` came home and `w` won with it (`Abbey.return_home`), `dm`, `hit`, `k` and `bl`: the card's own damage, heaviest blow, foes finished and Block. Combat sets `s.cur_card` while a played card (or its Echo) resolves; `_hurt` and `_gain_block` credit it there, so a Burn it laid that ticks later is not counted. Sims (`s.sim`) record nothing.
+- Art: `tools/art/card_album.py` draws everything in `assets/art/ui/album/` (2x for the crisp pieces); its layout numbers are the `L_*` constants in `card_album.gd`.
+- Test: `tests/album_test.gd` (in the gate). Screenshots for review: `tests/album_shot.gd` (needs a display: `xvfb-run`).
+
 ## Version
 
 `PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.

@@ -226,6 +226,8 @@ static func unlock(cid: String, tier: String) -> void:
 
 ## A choice of cards: kind "card" or "legendary"; picked is "" when the hero took none.
 static func offer(h: Dictionary, kind: String, cards: Array, picked: String) -> void:
+	if kind != "shop":
+		CardBook.taken(picked)   # the album's record keeps this in every build, play data or not
 	if not _ok():
 		return
 	cur.offers.append({"h": String(h.get("key", "")), "kind": kind, "cards": cards.duplicate(), "pick": picked, "layer": _layer()})
@@ -242,6 +244,7 @@ static func shop_stock(stock_cards: Array) -> void:
 
 ## A card bought at the merchant: marks that hero's open shop offer of it as taken.
 static func bought(h: Dictionary, cid: String) -> void:
+	CardBook.taken(cid)
 	if not _ok():
 		return
 	for i in range(cur.offers.size() - 1, -1, -1):

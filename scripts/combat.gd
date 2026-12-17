@@ -918,6 +918,8 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 	ctx.prime_on = prime0   # Called Shot reads the Prime spent on it
 	if c.get("kw", []).has("Shot"):
 		_shot_begins(s, h, c, targets, ctx, a.get("echo", false))
+	if not s.get("sim", false):
+		s.cur_card = String(a.card).trim_suffix("+")   # the album credits this card with what its hits do (CardBook)
 	_exec(s, h, c, targets, ctx, neuro)
 	if ctx.get("shot", false) and not ctx.get("pierced", false) and int(ctx.get("pierce_bonus", 0)) > 0 and s.outcome == "":
 		_pierce(s, h, c, {"t": "pierce", "n": 0}, ctx)   # a Shot with no Pierce of its own still takes what it was given
@@ -937,6 +939,7 @@ static func resolve_player_action(s: Dictionary, a: Dictionary) -> String:
 		ctx2.grown = int(s.get("grown", {}).get(grow_key, 0))
 		_exec(s, h, c, _targets_for(s, h, c, a), ctx2, false)
 		_grew(s, grow_key)
+	s.erase("cur_card")
 	if int(ctx.get("prime", 0)) > 0:
 		if ctx.get("prime_used", false):
 			_prime_spent(s, int(ctx.prime))
@@ -992,7 +995,10 @@ static func resolve_echoes(s: Dictionary) -> void:
 				_ev(s, {"t": "fizzle", "unit": h.id, "text": "%s (Echo) fizzles: the bow is not Spanned" % c.name})
 				continue   # an Echo of a Shot needs a fresh Span
 			_shot_begins(s, h, c, targets, ectx, true)
+		if not s.get("sim", false):
+			s.cur_card = String(e.card).trim_suffix("+")
 		_exec(s, h, c, targets, ectx, false)
+		s.erase("cur_card")
 		if int(ectx.prime) > 0 and ectx.get("prime_used", false):
 			_prime_spent(s, int(ectx.prime))   # an Echo that kept its Prime spends it again
 	s.echoes = []
@@ -2718,6 +2724,8 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 		t.last_hit_by = src.id
 	_lose_hp(s, t, d)
 	if src != null and typeof(src) == TYPE_DICTIONARY and src.get("side", "") == "hero" and t.side == "enemy":
+		if s.has("cur_card"):
+			CardBook.dealt(s, d, t.dead)
 		tally(s, "dmg_" + String(src.key), d)
 		tally_max(s, "hit_" + String(src.key), d)
 		if t.dead:
@@ -2867,6 +2875,8 @@ static func _gain_block(s: Dictionary, u: Dictionary, n: int) -> void:
 	u.block += g
 	if u.side == "hero":
 		tally(s, "block_" + String(u.key), g)
+		if s.has("cur_card"):
+			CardBook.blocked(s, g)
 	_ev(s, {"t": "block", "unit": u.id, "n": g})
 
 static func _heal(s: Dictionary, u: Dictionary, n: int) -> void:
