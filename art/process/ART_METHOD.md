@@ -140,6 +140,7 @@ from its angle. Never place, size or shape anything "where it reads best from th
 - A card that costs HP reads as self-harm. The named thing causes the effect shown.
 - The owner of the card appears in it unless it is a pure still life.
 - Light comes from one place. A lit object and the figure beside it share it.
+- A floor never ends in a hard ruled line against the backdrop (Cole, 2026-12-17): its far edge fades off over 60-120 px so floor and backdrop read as one scene. Tools: surf `floorFade`, `fadeMask`; parts_or `flags` and parts_ey `floor` fade by themselves. A floor against a wall is a real corner: a soft contact shadow, no bright line.
 
 ## 5. The tools
 Scratch copies (backed up in /home/claude/.cardart/backup/cm_src.tgz; to be ported into tools/art/ when the redraw
