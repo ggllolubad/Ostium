@@ -48,3 +48,17 @@
   the big PNG renders of shipped cards, keeps cheat-sheet references). Sheets keep their small jpgs.
 
 ## 2026-12-17: moved to /home/claude/cardart_cm (old scratchpad path is a symlink). Next session starts from HANDOFF.md.
+
+## 2026-12-17 (new session, workspace from the cardart-workspace branch): Step 1 done
+- Cut-outs must be built with NOFX=1 (traces measure the bare object); the default fx build shifted 53 objects.
+- rig.js: Billman/Pursuivant in FIG/figOf; OLD_REST rebases card poses written against old rests (Alchemist idle,
+  Duelist high guard, Augur near arm, Prismatic near hand), so reviewed compositions re-render as drawn.
+- Re-rendered every shipped card that shows a hero (census.js lists them), compared with the shipped art (dif.py),
+  reviewed every changed card at full size. Shipped: 70 Alchemist, 22 Oracle path cards, curse/exhaust touch-ups.
+  Unchanged (no ship): Duelist, Bulwark, Hexweaver base, Elementalist base, Vessel.
+- Cole 2026-12-17: floors never end in a hard line against the backdrop (FAULTS 8). flags/floor fade; surf floorFade,
+  fadeMask; 8 hand-drawn floors fixed; all reshipped.
+- Redo list: REDO_STEP1.md. Stopped al batch reviewed: shipped herb_bag, snatch_from_the_door, the_great_work,
+  war_tonics, second_dose; redo al_measured_dose (cup not gripped, Block absent), al_solve_et_coagula (staff not
+  gripped, fire stream reads as a worm, busy), al_triage (alchemist and duelist merge; stool unreadable).
+- Interim cards (ship_newids) are never reshipped by Step 1; they wait for their Step 2 redraw.

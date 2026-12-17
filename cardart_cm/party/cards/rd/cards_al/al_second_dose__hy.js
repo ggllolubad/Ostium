@@ -18,8 +18,8 @@ module.exports = () => {
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 592;
   const BREW = { body: '#c0582a', core: '#ffc890', shade: '#5a1a08' };
-  // ---- the hearth: a low stone step across the floor, lit by the fire
-  S.slab(C, -20, 1140, floorY - 4, floorY + 8, { col: '#5e5850', inset: 8, bottom: 612 });
+  // ---- the hearth: a low stone step with both its ends in view (a step, not a floor edge: Cole, 2026-12-17), lit by the fire
+  S.slab(C, 150, 1000, floorY - 4, floorY + 8, { col: '#5e5850', inset: 8, bottom: 612 });
   // ---- the flasks on the hearth at the right: the empty one under the spoon, a full one beside it
   const fk = 1.25, fm = [690, floorY - 108 * fk];   // the empty flask's mouth
   // ---- the spoon: its bowl over that mouth, tipped; the handle runs back up-left to his fist

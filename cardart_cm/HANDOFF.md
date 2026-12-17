@@ -44,7 +44,9 @@
 - Card helpers have been stopped since Dec 16, 12:51.
 - Every hero and every path look has since been redesigned and signed off. See `art/party/revision/README.md` in the repo.
 
-## Step 1: put the new hero models into the existing cards
+## Step 1: DONE 2026-12-17 (see DIRECTOR.md, last section; redo list REDO_STEP1.md)
+
+## Step 1 (as briefed): put the new hero models into the existing cards
 Cards draw heroes live from the repo's hero source (`rd/rig.js`, which uses `FIG` / `figOf`). The art files are
 symlinked into `CM/party`, so re-rendering a card picks up the new design by itself. This is mostly re-render and look.
 1. **Check the mapping first:** render one probe card per hero and per path.

@@ -8,6 +8,7 @@ for f in glob.glob(f'{CM}/cheat/*.md') + [f'{CM}/AGENT_TASK.md', f'{CM}/ART_METH
     keep |= set(re.findall(r'(\w+)\.png', open(f).read()))
 shipped = set(json.load(open(f'{CM}/ship_passed_paths.json')))
 shipped |= set(open(f'{CM}/ship_newids.txt').read().split())
+shipped |= set(json.load(open(f'{CM}/ship_rerender.json')))   # re-renders and new redraws shipped since Dec 17
 freed = n = 0
 for p in glob.glob(f'{CM}/out/*/_full/*.png'):
     k = os.path.basename(p)[:-4]
