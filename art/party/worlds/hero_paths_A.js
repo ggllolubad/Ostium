@@ -1062,7 +1062,7 @@ function duelist(path, seed) {
         const ins = [[0, 42, 'lancet'], [1, 52, 'cautery'], [2, 46, 'forceps']];
         for (const [u, h, kind] of ins) { const b = add(em, [-11 + u * 11, 2]), t = add(b, [1 + u * 1.5, -h]);
           if (kind === 'lancet') { for (const o of [-2.4, 2.4]) f.part([add(b, [o - 2.4, 2]), add(t, [o * 0.6 - 2, 6]), add(t, [o * 1.4, 0]), add(t, [o * 0.6 + 2, 6]), add(b, [o + 2.4, 2])], { fill: o < 0 ? '#ece2c8' : '#d8ccae', shade: 0.3, inkW: 0.9, cast: false, hatch: false }); f.part([add(t, [-1.8, 4]), add(t, [2, 4]), add(t, [0.2, -10])], { fill: '#e2e8ec', inkW: 0.8, cast: false, hatch: false }); }   // the lancet: its blade open between two bone scales
-          if (kind === 'cautery') { f.part([add(b, [-4, 2]), add(t, [-3.4, 14]), add(t, [3.4, 14]), add(b, [4, 2])], { fill: '#6a4a2a', shade: 0.4, inkW: 1, cast: false, hatch: false }); f.line([add(t, [0, 14]), add(t, [0, 5])], 3.6, INK); f.line([add(t, [0, 14]), add(t, [0, 5])], 2, '#4e5155'); f.part(ell(add(t, [0, 1]), 4.6, 6.4, 0, 10), { fill: '#3e4246', shade: 0.4, inkW: 1, cast: false, hatch: false }); f.line([add(t, [-2, -2]), add(t, [-1.4, 3])], 1, '#a8acb0', { op: 0.8 }); }   // the cautery iron: wooden handle, olive-shaped iron head
+          if (kind === 'cautery') { f.part([add(b, [-3.6, 2]), add(t, [-3.4, 4]), add(t, [-2.6, -1]), add(t, [2.6, -1]), add(t, [3.4, 4]), add(b, [3.6, 2])], { fill: '#6a4a2a', shade: 0.4, inkW: 1, cast: false, hatch: false, tex: T('wood'), texOp: 0.4 }); f.line([add(b, [-1, 0]), add(t, [-1, 4])], 1, '#9a7a50', { op: 0.6 }); f.part([add(b, [-4, 2]), add(b, [4, 2]), add(b, [4, -4]), add(b, [-4, -4])], { fill: '#4e5155', inkW: 0.9, cast: false, sharp: true }); }   // the cautery iron stands handle-up: its turned wooden handle and the iron ferrule at the case's lip
           if (kind === 'probe') { f.line([b, t], 2.6, INK, { straight: true }); f.line([b, t], 1.4, '#b4bac0', { straight: true }); f.part(ell(t, 2.4, 2.4, 0, 8), { fill: '#b4bac0', inkW: 0.8, cast: false, hatch: false }); }
           if (kind === 'forceps') { f.part([add(b, [-4.5, 2]), add(t, [-3.2, 3]), add(t, [-2.4, -1.6]), add(t, [0, -3]), add(t, [2.4, -1.6]), add(t, [3.2, 3]), add(b, [4.5, 2]), add(b, [1.6, 2]), add(t, [0.6, 4]), add(t, [-0.6, 4]), add(b, [-1.6, 2])], { fill: '#8e9498', shade: 0.35, inkW: 1, cast: false, hatch: false }); f.line([add(t, [-2.4, 4]), add(b, [-3.4, 0])], 0.8, '#d0d6da', { op: 0.7 }); }   // spring forceps: two steel arms joined in a rounded spring end, the jaws down in the case
           if (kind === 'scalpel') { f.part([add(b, [-2.6, 2]), add(t, [-2.4, 0]), add(t, [2.4, 0]), add(b, [2.6, 2])], { fill: '#3a2a1c', shade: 0.4, inkW: 0.9, cast: false, hatch: false }); }
@@ -1108,7 +1108,7 @@ function duelist(path, seed) {
     f.line([S.at(-0.4, -0.08), S.at(0.1, -0.1), S.at(0.5, -0.02)], 1.1, '#5a5454', { op: 0.5 });
     f.line([S.at(-0.62, 0.31), S.at(-0.5, 0.36), S.at(-0.34, 0.44), S.at(-0.14, 0.39), S.at(0.06, 0.46), S.at(0.24, 0.41), S.at(0.4, 0.47), S.at(0.54, 0.41), S.at(0.66, 0.47)], 2.4, '#4e4848', { op: 0.75 });   // the turned hem, a flat lighter band
     rope(f, [[210, 300], S.at(-0.3, -0.06), S.at(0.12, -0.1), S.at(0.42, 0.1), S.at(0.62, 0.36), S.at(0.68, 0.6), [356, 430]], 4.6, '#8a7448');   // the coil's sling: over the near shoulder and down across his chest
-    { const kq = [356, 432]; f.part(ell(kq, 5, 4, 0.3, 10), { fill: '#8a7448', shade: 0.4, inkW: 1, cast: false, tex: T('hatch'), texOp: 0.4 }); ropeEnd(f, add(kq, [1, 3]), 18, 3.4, '#8a7448', 2); }   // made fast with a knot round the belt
+    { const kq = [357, 432]; for (let k = 0; k < 3; k++) rope(f, [add(kq, [-6, -5 + k * 4]), add(kq, [0, -6 + k * 4]), add(kq, [6, -4 + k * 4])], 4, k % 2 ? '#9a8458' : '#8a7448'); rope(f, [add(kq, [5, -6]), add(kq, [-5, 6])], 3.6, '#7a6440'); ropeEnd(f, add(kq, [2, 7]), 18, 3.4, '#8a7448', 2); }   // made fast with a hitch round the belt: three wraps and the tuck, the frayed tail below
   }
 
 
@@ -1214,6 +1214,7 @@ function duelist(path, seed) {
     f.part(limb(EN, WN, 40, 19, { p: [[0.16, 0.34, 0.14]], q: [[0.2, 0.2, 0.14], [0.8, -0.1, 0.1]] }), { fill: '#d6aa86', shade: 0.4, tex: T('mottle'), texOp: 0.3, hatch: false });
     f.line([lp(EN, WN, 0.15, 6), lp(EN, WN, 0.55, 4), lp(EN, WN, 0.8, 2)], 1, mix(skin, '#000', 0.4), { op: 0.5 });
     for (const [o, t0, w, op] of [[-8, 0.18, 3.4, 0.7], [-2, 0.3, 2.4, 0.6], [4, 0.12, 3, 0.65], [9, 0.36, 2.2, 0.55], [-5, 0.42, 2, 0.5]]) f.flat([lp(EN, WN, t0, o - w * 0.3), lp(EN, WN, (t0 + 0.86) / 2, o - w * 0.6 + (f.r() - 0.5) * 2), lp(EN, WN, 0.86, o - w), lp(EN, WN, 0.86, o + w), lp(EN, WN, (t0 + 0.86) / 2, o + w * 0.5 + (f.r() - 0.5) * 2), lp(EN, WN, t0, o + w * 0.3)], '#6a3420', { op });   // dried streaks run along the arm from the wrist
+    for (const [o, w] of [[-6, 1.6], [3, 1.2], [8, 1.4]]) f.flat([lp(EN, WN, 0.04, o - w * 0.4), lp(EN, WN, 0.2, o - w), lp(EN, WN, 0.36, o - w * 0.8), lp(EN, WN, 0.36, o + w * 0.8), lp(EN, WN, 0.2, o + w), lp(EN, WN, 0.04, o + w * 0.4)], '#6a3420', { op: 0.45 });   // thin dried smears on up to the rolled sleeve
     for (const [o, t0, w] of [[7, 0.46, 3.6], [-4, 0.6, 2.6], [1, 0.7, 2]]) f.flat([lp(EN, WN, 0.9, o - w), lp(EN, WN, (t0 + 0.9) / 2, o - w * 0.7), lp(EN, WN, t0, o), lp(EN, WN, (t0 + 0.9) / 2, o + w * 0.8), lp(EN, WN, 0.9, o + w)], '#9a1e14', { op: 0.9 });   // still wet: runs from the hand back up the arm, thickest on its underside
     f.line([lp(EN, WN, 0.56, -6), lp(EN, WN, 0.7, -4)], 1, '#e05a48', { op: 0.7 });
     f.line([lp(EN, WN, 0.1, -6), lp(EN, WN, 0.45, -5), lp(EN, WN, 0.8, -3)], 1, mix(skin, '#000', 0.45), { op: 0.55 });   // a tendon
@@ -1221,12 +1222,12 @@ function duelist(path, seed) {
     for (const [t, o, a] of [[0.25, -12, -0.4], [0.33, -11, -0.2], [0.29, -13, -0.6]]) { const q = lp(EN, WN, t, o); f.line([q, add(q, rot([0, -4], a))], 0.8, '#4a2a1a', { op: 0.45 }); }   // a few hairs
     for (const [t, l] of [[0.4, 12], [0.6, 16]]) { const q = lp(EN, WN, t, 12); f.flat([add(q, [-2, -1]), add(q, [2, -1]), add(q, [1.4, l - 3]), add(q, [0, l]), add(q, [-1.4, l - 3])], '#8a1a12', { op: 0.95 }); f.flat(ell(add(q, [0, l - 1]), 2.2, 2.6, 0, 8), '#8a1a12'); }   // drips hanging from its underside
 
-  } else { f.part(limb(EN, WN, 34, 24, { p: [[0.25, 0.25, 0.2]], folds: [[0.15, 'q', 0.3]] }), { fill: leath, tex: T('mottle') }); if (EX) { const d1 = E.norm(sub(EN, WN)), d2 = E.norm(sub(EN, SN)), bi = E.norm(add(d1, d2)), tip = add(EN, mul(bi, 16)); f.part([add(EN, mul(d1, -2)), add(add(EN, mul(d2, -14)), [0, 0]), add(tip, mul(d2, -3)), tip, add(tip, mul(d1, -3)), add(EN, mul(d1, -14))], { fill: leath, tex: T('mottle'), shade: 0.35, inkW: 1.2, cast: false, k: 0.6 });   // the elbow's point, the sleeve drawn tight over it
-      f.stroke([add(EN, mul(d2, -10)), add(tip, mul(bi, -5)), add(EN, mul(d1, -10))], 1.6, '#141010');
-      f.stroke([lp(EN, WN, 0.04, -15), lp(EN, WN, 0.12, -4), lp(EN, WN, 0.06, 10)], 2, '#141010'); f.line([lp(EN, WN, 0.2, -12), lp(EN, WN, 0.5, -9)], 1.4, '#5a4a40', { op: 0.6 }); } }   // the sleeve creasing at the elbow, the forearm tapering from it
+  } else { f.part(limb(EN, WN, 34, 24, { p: [[0.25, 0.25, 0.2]], folds: [[0.15, 'q', 0.3]] }), { fill: leath, tex: T('mottle') }); if (EX) { const d1 = E.norm(sub(EN, WN)), d2 = E.norm(sub(EN, SN)), bi = E.norm(add(d1, d2)), tip = add(EN, mul(bi, 20)); f.part([add(EN, mul(d2, -18)), tip, add(EN, mul(d1, -18)), add(EN, mul(bi, -6))], { fill: '#4a3e36', tex: T('mottle'), shade: 0.3, inkW: 1.2, cast: false, sharp: true });   // the elbow's point, the sleeve drawn tight over it
+      for (const q of [add(EN, mul(d2, -16)), add(EN, mul(d1, -16))]) f.stroke([q, add(tip, mul(bi, -3))], 1.6, '#141010');   // two tight sleeve folds meeting at the point
+      f.line([lp(EN, WN, 0.2, -12), lp(EN, WN, 0.5, -9)], 1.4, '#6a5a50', { op: 0.6 }); } }   // the forearm tapering from it
   f.bone('torso');
   if (EX) {   // the hood's shoulder cape coming round over the near shoulder and the front of the chest under the chin, its hem curving round the body
-    const cp = [S.at(0.02, -0.1), S.at(0.3, -0.06), S.at(0.5, 0.0), S.at(0.68, 0.12), S.at(0.72, 0.3), S.at(0.68, 0.5), S.at(0.6, 0.44), lp(SN, EN, 0.36, -24), lp(SN, EN, 0.46, -10), lp(SN, EN, 0.38, 4), lp(SN, EN, 0.46, 16), lp(SN, EN, 0.34, 26), S.at(-0.2, 0.3), S.at(-0.24, 0.0)];
+    const cp = [S.at(0.02, -0.06), S.at(0.3, -0.02), S.at(0.5, 0.03), S.at(0.68, 0.12), S.at(0.72, 0.3), S.at(0.68, 0.5), S.at(0.6, 0.44), lp(SN, EN, 0.36, -24), lp(SN, EN, 0.46, -10), lp(SN, EN, 0.38, 4), lp(SN, EN, 0.46, 16), lp(SN, EN, 0.34, 26), S.at(-0.2, 0.3), S.at(-0.24, 0.0)];
     f.part(cp, { fill: '#332e2e', tex: T('weave'), texOp: 0.4, shade: 0.22, k: 0.75, hatch: false });
     f.line([S.at(0.68, 0.48), S.at(0.6, 0.43), lp(SN, EN, 0.35, -22), lp(SN, EN, 0.44, -10), lp(SN, EN, 0.37, 4), lp(SN, EN, 0.44, 16), lp(SN, EN, 0.33, 24)], 2.4, '#4e4848', { op: 0.75 });   // its turned hem, uneven where it drapes
     for (const [a, b] of [[S.at(0.3, -0.04), lp(SN, EN, 0.42, -10)], [S.at(0.14, -0.06), lp(SN, EN, 0.42, 14)], [S.at(0.5, 0.02), S.at(0.62, 0.42)]]) f.stroke([a, lerp(a, b, 0.5), b], 1.8, '#141010');
@@ -1250,7 +1251,7 @@ function duelist(path, seed) {
     const BF = frame(GH2, bA2, 1), tipC = add(GH2, mul(bd2, L2));
     f.part(BF([[-82, -5], [-6, -5], [-6, 5], [-82, 5]]), { fill: '#2a1c14', shade: 0.4, inkW: 1.1, cast: false });
     for (let i = 0; i < 8; i++) f.line(BF([[-74 + i * 9, -5], [-70 + i * 9, 5]]), 1.2, '#140c08', { straight: true });
-    f.part(BF(ell([-88, 0], 9, 8, 0, 10)), { fill: '#5a5a58', shade: 0.45, inkW: 1.2, cast: false });
+    f.part(BF([[-82, -10], [-88, -11], [-92, -7], [-92, 7], [-88, 11], [-82, 10], [-80, 5], [-80, -5]]), { fill: '#5a5a58', shade: 0.45, inkW: 1.2, cast: false, sharp: true }); f.line(BF([[-86, -9], [-86, 9]]), 1, '#8a8a86', { op: 0.6, straight: true });   // a disc pommel, edge-on along the grip, its facet
     f.part(BF([[2, -11], [L2, -10, 1], [L2 + 3, -5], [L2 + 3, 5], [L2, 10, 1], [2, 11]]), { fill: '#8a9198', shade: 0.18, inkW: 1.3, inkHeavy: 2.2, tex: T('mottle'), texOp: 0.4, grime: false, hatch: false });
     f.line(BF([[8, 8], [L2 - 3, 7.5]]), 2.4, '#e0e6ec', { straight: true, op: 0.8 });   // the bright edge   // a darker bevel lane along the edge   // the tip kept bright (it fell into the ground grime)
     f.line(BF([[6, -8], [L2 - 2, -7.5]]), 1, '#c8ced4', { straight: true, op: 0.7 }); // bevel
@@ -1279,7 +1280,8 @@ function duelist(path, seed) {
     scorch(f, BF([[30, 0]])[0], bA - 0.3, 10); scorch(f, BF([[64, 0]])[0], bA + 0.4, 7);
     f.spatter(BF([[88, 6]])[0], 14, 9);
     f.part(BF0([[-4, -7], [3, -7], [3, 7], [-4, 7]]), { fill: '#a08850', shade: 0.4, inkW: 1.1, sharp: true });   // brass ferrule, no guard
-    f.part(BF0(ell([-31, 0], 3.4, 3, 0, 8)), { fill: '#b4a484', shade: 0.4, inkW: 1, cast: false });   // the bone handle's butt, just past the hand
+    f.part(BF0([[-40, -5], [-28, -5.5], [-28, 5.5], [-40, 5], [-43, 0]]), { fill: '#c8b894', shade: 0.4, inkW: 1, cast: false });   // the bone grip's butt past the little finger
+    f.part(BF0([[3, -8], [7, -8], [7, 8], [3, 8]]), { fill: '#a08850', shade: 0.4, inkW: 1, cast: false, sharp: true });   // the bolster ring
     f.bone('hand_n');
     B.grip(f, add(WN, [-4, -2]), EN, -Math.PI / 2, 20, '#d0a482', { inline: true });   // bare
     scorch(f, add(WN, [-10, -8]), -0.4, 9, '#5a3a22'); // the burn on the sword hand
