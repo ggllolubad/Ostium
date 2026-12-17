@@ -72,3 +72,13 @@ rig.js rebases poses for alchemist*, duelist*, oracle_augur and elementalist_pri
 render as reviewed). A NEW card must put `newRest: true` in each such pose, or the figure comes out in the old idle
 (the Alchemist staring up at a raised flask). Hero looks changed Dec 15-17: see CM/party/cards/rd/cards_pr (probe
 sheets, render with rb.sh pr pr_<calling>) before planning a card.
+
+## 10. Reads seen in review, 2026-12-17 (session 3)
+- Liquid of even width with a dark outline reads as a glass rod or wire: thin at the lip, swelling, twisting, then beads.
+- A ring of beads round a rim reads as a wreath or garland; drip lips in a row under a hole read as teeth (and with the
+  foe's eyes above, as a mouth). Froth hanging over a bottle's lip reads as draped cloth.
+- A thrown flask must be seen breaking (body cracked open, neck and shards flying, its contents spilling out) and its
+  contents must do the card's effect on the foe (soak, burn, eat). An intact bottle beside or on a foe is not an impact.
+- A foe arm drawn as one straight flat bar reads as a stick: give it a bend, taper and volume, or use hy.foe's own arm.
+- Two cards of one calling with the same layout (cover at the left, the foe at the right) read as a repeat even if the
+  stance code differs.

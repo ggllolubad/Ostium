@@ -31,9 +31,9 @@ module.exports = () => {
   // the acid climbing the hem: a wet stain eating up into the cloth from the pool (clipped to the cloak), its edge
   // seething pale green, the cloth darker and wet below it
   A.onFoe(C, F, () => {
-    const top = []; for (let x = hx0 - 6; x <= hx1 + 6; x += 16) top.push([x, hemY - 46 - 30 * Math.exp(-(((x - hx0 - 40) / 50) ** 2)) - 5 * Math.sin(x * 0.07)]);
-    C.raw(`<path d="${smooth([[hx0 - 10, hemY + 30], ...top, [hx1 + 10, hemY + 30]], true, 0.5)}" fill="#3a4a10" opacity="0.75"/>`);
-    C.raw(`<path d="${smooth(top, false, 0.8)}" stroke="#d8ec70" stroke-width="3" fill="none" opacity="0.75"/>`);
+    const top = []; for (let x = hx0 - 6; x <= hx1 + 6; x += 12) top.push([x, hemY - 44 - 9 * Math.sin(x * 0.09) - 7 * Math.sin(x * 0.23 + 1) - 4 * C.r()]);
+    C.raw(`<path d="${smooth([[hx0 - 10, hemY + 30], ...top, [hx1 + 10, hemY + 30]], true, 0.5)}" fill="#4a5c14" opacity="0.6"/>`);
+    C.raw(`<path d="${smooth(top, false, 0.7)}" stroke="#d8ec70" stroke-width="2.4" fill="none" opacity="0.55"/>`);
     for (const x of [hx0 + 30, hx0 + 70, hx1 - 40]) A.run(C, [x, hemY - 30], 22, 3.5, ACID);
   });
   // ---- the flask, upright on the floor: drawn (a round-bellied flask of clear glass, the vitriol glowing in it)

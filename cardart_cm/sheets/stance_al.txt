@@ -184,3 +184,15 @@ al_draw_the_venom  | extreme close crop: face at left, far arm raised, elbow low
 # Director round (2026-12-17, new session): al_transmute moved WINDUP -> SIGHT (chest-up close two-shot, elbow low,
 # forearm up, the flask upturned in his fist pouring onto the foe's shoulder): SIGHT 2 (at the limit), WINDUP 1.
 # al_alkahest stays PEEK (now behind a low stone parapet). al_solve_et_coagula stays STAFF (staff now leaning forward).
+#
+# BATCH 10 (8 new pictures; all poses newRest). Flask cards drawn as four different pictures (camera, staging, what the
+# contents do); three of them have no figure (director: still lifes and close crops are what is left).
+fl_fire            | no figure: close crop on the foe's hood, the bottle breaking on its crown, oil alight         | - | - | close  | (none: foe close-up)
+fl_brine           | no figure: the bottle big in flight, the sea raging inside it, the foe ahead                   | - | - | medium | STILL-like (flight)
+fl_acid            | no figure: low, the flask upright on the floor boiling over, the pool eating floor and hem     | - | - | medium | STILL-like (floor)
+fl_blast           | head and shoulders above a wall, hunched, head bowed (ducking the blast) | hidden behind the wall | hidden | wide | PEEK (2nd and last)
+al_waxed_apron     | close crop cap-to-knees, leaning back a little, chin tucked | hanging at his side (rest: hand at the belt front) | hidden | close | GUARD (new; NOTE the near arm is the new rest, near BELT's silhouette)
+al_beak_mask       | extreme close crop, plaguewright head and shoulders, head bowed | forearm up across the chest, fist on the beak's root before the face | hidden | close | MASK (new; nearest existing: DRINK, but the head is bowed)
+al_calcination     | full, standing | near fist at the hip on the tongs' handles | far fist forward at the hip on the shafts | wide | COUCH (2nd and last)
+al_chaser          | full, MIRRORED (facing left toward the duelist at left), the foe behind him | upper arm back at shoulder height, forearm up, fist behind his head (the bottle just thrown back over his shoulder) | hidden | wide | TOSS (new; NOTE the arm is close to WINDUP mirrored)
+# Counts after batch 10: PEEK 2, COUCH 2 (at the limit); GUARD, MASK, TOSS 1 (new).

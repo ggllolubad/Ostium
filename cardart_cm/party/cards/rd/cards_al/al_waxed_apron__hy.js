@@ -37,7 +37,7 @@ module.exports = () => {
   const mid = A.limbMask(C, base, Object.assign({ only: ['torso'] }, o));
   C.raw(`<g mask="url(#${mid})">`);
   // the wax's sheen first: long glossy highlights down the apron's front, where the light catches it
-  for (const [dx, y0, y1, w] of [[-12, 230, 420, 9], [-26, 450, 612, 8], [-48, 300, 380, 5]]) C.raw(`<path d="M${g(edgeAt(y0) + dx)},${g(y0)}Q${g(edgeAt((y0 + y1) / 2) + dx - 6)},${g((y0 + y1) / 2)} ${g(edgeAt(y1) + dx)},${g(y1)}" stroke="#fff2d4" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="0.42"/>`);
+  for (const [dx, y0, y1, w] of [[-12, 230, 420, 9], [-26, 450, 612, 8], [-48, 300, 380, 5]]) C.raw(`<path d="M${g(edgeAt(y0) + dx)},${g(y0)}Q${g(edgeAt((y0 + y1) / 2) + dx - 6)},${g((y0 + y1) / 2)} ${g(edgeAt(y1) + dx)},${g(y1)}" stroke="#fff2d4" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="0.55"/>`);
   // the scuffs: three bright drags down the wax that have not cut the leather (a pale glossy scrape with a thin dark
   // lip on one side), each ending at a talon's point; flecks of wax curled up along them
   const tips = [0, 1, 2].map(k => [tip[0] - 34 + k * 22, tip[1] - 6 + k * 8]);
@@ -50,7 +50,7 @@ module.exports = () => {
   // ---- the claws: three talons out of the foe's hand, hooked down, their points on the apron skidding off its edge
   const claw = (root, tp2, w) => { const m = [(root[0] + tp2[0]) / 2 - 22, (root[1] + tp2[1]) / 2 - 18], n = [tp2[1] - root[1], root[0] - tp2[0]], l = Math.hypot(n[0], n[1]), u = [n[0] / l * w, n[1] / l * w];
     const d = `M${g(root[0] + u[0])},${g(root[1] + u[1])}Q${g(m[0] + u[0] * 0.6)},${g(m[1] + u[1] * 0.6)} ${g(tp2[0])},${g(tp2[1])}Q${g(m[0] - u[0] * 0.6)},${g(m[1] - u[1] * 0.6)} ${g(root[0] - u[0])},${g(root[1] - u[1])}Z`;
-    C.raw(`<path d="${d}" fill="${C.lin('#8a8070', '#2a241c', 0)}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${g(root[0] + u[0] * 0.5)},${g(root[1] + u[1] * 0.5)}Q${g(m[0] + u[0] * 0.4)},${g(m[1] + u[1] * 0.4)} ${g(tp2[0])},${g(tp2[1])}" stroke="#f0e6d0" stroke-width="1.8" fill="none" opacity="0.85"/>`); };
+    C.raw(`<path d="${d}" fill="${C.lin('#f0e6d0', '#8a7e68', 0)}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M${g(root[0] + u[0] * 0.5)},${g(root[1] + u[1] * 0.5)}Q${g(m[0] + u[0] * 0.4)},${g(m[1] + u[1] * 0.4)} ${g(tp2[0])},${g(tp2[1])}" stroke="#f0e6d0" stroke-width="1.8" fill="none" opacity="0.85"/>`); };
   const hd = F.hand, fu = [hd[0] - F.elbow[0], hd[1] - F.elbow[1]], fl = Math.hypot(fu[0], fu[1]), fn = [fu[0] / fl, fu[1] / fl];
   for (let k = 0; k < 3; k++) { const root = [hd[0] + fn[0] * 10 + (k - 1) * 12, hd[1] + fn[1] * 10 + (k - 1) * 9]; claw(root, tips[k], 11 - k * 1.5); }
   // a scrape of dust off the wax where the talons skid
