@@ -100,3 +100,17 @@ These cost the most rounds. Check for them before sending a look to review.
 - **GUIDE 9 bans long coats** because they read as 1800s dusters. Use a cassock, a pleated jerkin and a bib apron instead.
 - **Kit the pose hides** (a plate on a chest behind both arms) moves to where the pose shows it, or is dropped (the scrying glass).
 - **Editing trap:** a replacement string that ends in a `//` comment can comment out a closing brace that followed on the same line.
+
+## Path ideas that hold up in play, and rest-pose changes (Alchemist revision pass, 4 review rounds, Dec 16 2026)
+- **Every hero must look ready for the delve (Cole).** A gentle healer in a habit or a frail forager "should not be down there". Give each path real protection or a real weapon that fits its trade: padded sleeves, bracers, waders, an iron-shod digging staff that doubles as a club.
+- **The look must follow how the path plays (Cole).** The fen herbalist works because the creel of herbs, the salve crock and the dropper match his cards (Herb Pouch, Poultice, Tincture). Before building, check that a path's theme has cards behind it. A theme with no cards behind it (a poison-taster) adds lore the game never pays off.
+- **Identity can't rest on small props.** The Fen-Leecher's leeches in small jars were unreadable at game size, and so was a mithridatist's adder coiled on a forearm (it read as a striped strap). Carry the role in big shapes: headwear, garment, back piece, held prop.
+- **Don't echo another hero's path.** A smelter with a furnace on his back read as the Elementalist's charge-porter with his brass vessel. Check the whole company, not just the hero's own paths.
+- **Flair Cole likes:** pieces no one else in the company wears (the Gold-Maker's soft velvet bonnet, marten shawl, damask gown and long sword). A stiff disc brim echoes other wide-brimmed hats; a soft bonnet with a turned-up back does not.
+- **Show a whole concept row, then let Cole steer.** Two ideas per path plus two idle options, at full size and at game size. He picked, rejected and redirected within a few messages.
+- **Soft cast shadows make halos.** A mud wash wider than the leg, or a boot's default cast, leaves semi-transparent grey ghosts beside a limb. Keep washes inside the outline, and pass `cast: false` (or set `f.o.cast = false` around a helper call) for pieces that throw them.
+- **A new idle (rest pose) on a hero already in the game:**
+  - Measure the old rest angles (upper arm, forearm, held prop) before re-exporting. After export, rebase every hand-set key so it keeps its world angle.
+  - Keep each keyed angle within a half turn of the key before it, or the arm spins the long way round. Where the desired path is the long way (cocking a throw up over the crown), add an in-between key.
+  - A far arm hanging on the far side is drawn behind the torso. Clips that bring it in front of the chest (a hug, a shake) or behind the head need z overrides, worked out from the new layer list, not hard-coded layer numbers.
+  - Update the abbey (hub) poses and card poses that were built on the old rest, then run the motion audit (`tests/motion_audit.gd`, headless) and compare it with the audit of the old rig.
