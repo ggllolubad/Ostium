@@ -45786,7 +45786,7 @@
 "n": 2
 }
 ],
-"text": "Shot. Deal 8. Pierce 2.",
+"text": "Basic. Shot. Deal 8. Pierce 2.",
 "cls": "pursuivant",
 "use": [
 2,
@@ -45805,10 +45805,11 @@
 4
 ],
 "kw": [
+"Basic",
 "Shot"
 ],
 "up": {
-"text": "Shot. Deal 10. Pierce 3.",
+"text": "Basic. Shot. Deal 10. Pierce 3.",
 "fx": [
 {
 "t": "dmg",
@@ -45995,7 +45996,7 @@
 "if": "spanned"
 }
 ],
-"text": "Gain 5 Block. If your bow is Spanned, gain 2 more.",
+"text": "Basic. Gain 5 Block. If your bow is Spanned, gain 2 more.",
 "cls": "pursuivant",
 "use": [
 1,
@@ -46009,7 +46010,7 @@
 "note": "He crouches behind a battered painted pavise planted in the mud, bow resting on its rim.",
 "arch": "core",
 "up": {
-"text": "Gain 7 Block. If your bow is Spanned, gain 2 more.",
+"text": "Basic. Gain 7 Block. If your bow is Spanned, gain 2 more.",
 "fx": [
 {
 "t": "block",
@@ -46023,7 +46024,10 @@
 "if": "spanned"
 }
 ]
-}
+},
+"kw": [
+"Basic"
+]
 },
 "pv_silvered_quarrel": {
 "name": "Silvered Quarrel",
@@ -51655,7 +51659,7 @@
 "n": 6
 }
 ],
-"text": "Deal 6.",
+"text": "Basic. Deal 6.",
 "cls": "billman",
 "use": [
 1,
@@ -51672,14 +51676,17 @@
 3
 ],
 "up": {
-"text": "Deal 8.",
+"text": "Basic. Deal 8.",
 "fx": [
 {
 "t": "dmg",
 "n": 8
 }
 ]
-}
+},
+"kw": [
+"Basic"
+]
 },
 "bm_hewing_stroke": {
 "name": "Hewing Stroke",
@@ -51740,7 +51747,7 @@
 "to": "in_front"
 }
 ],
-"text": "Gain 5 Block. The hero in front of you gains 2 Block.",
+"text": "Basic. Gain 5 Block. The hero in front of you gains 2 Block.",
 "cls": "billman",
 "use": [
 1,
@@ -51753,7 +51760,7 @@
 "note": "He holds the bill's haft crosswise, catching a blow aimed past a companion.",
 "arch": "core",
 "up": {
-"text": "Gain 6 Block. The hero in front of you gains 3 Block.",
+"text": "Basic. Gain 6 Block. The hero in front of you gains 3 Block.",
 "fx": [
 {
 "t": "block",
@@ -51766,7 +51773,10 @@
 "to": "in_front"
 }
 ]
-}
+},
+"kw": [
+"Basic"
+]
 },
 "bm_hook_the_knee": {
 "name": "Hook the Knee",
