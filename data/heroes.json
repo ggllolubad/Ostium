@@ -301,10 +301,10 @@
   "blurb": "The Hunter. Spans the bow between blows, drives each bolt through the line, and strips the warding from anything that hides behind magic.",
   "art": "res://assets/art/pursuivant.png",
   "face": [
-   0.44,
-   0.15,
-   0.22,
-   0.17
+   0.29,
+   0.08,
+   0.2,
+   0.18
   ],
   "path_kits": {
    "arbalester": "pv_cranequin",
@@ -348,10 +348,10 @@
   "blurb": "The Long Arm. Reaches past the front of the line, drags foes where the company wants them, and keeps the hero beside him standing.",
   "art": "res://assets/art/billman.png",
   "face": [
-   0.44,
-   0.15,
-   0.22,
-   0.17
+   0.33,
+   0.29,
+   0.17,
+   0.16
   ],
   "path_kits": {
    "hookman": "bm_drag_under",

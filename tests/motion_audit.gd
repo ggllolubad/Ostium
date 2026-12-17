@@ -12,7 +12,7 @@ extends SceneTree
 ## godot --path . --rendering-driver opengl3 --script res://tests/motion_audit.gd -- <out.json> heroes|foes|all|<rig ...>
 
 const FPS := 30.0
-const HEROES := ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel"]
+const HEROES := ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant"]
 const ARMS := [["upperarm_n", "forearm_n", "hand_n"], ["upperarm_f", "forearm_f", "hand_f"],
 	["thigh_n", "shin_n", "foot_n"], ["thigh_f", "shin_f", "foot_f"]]
 const STD := ["pelvis", "torso", "head", "upperarm_n", "forearm_n", "hand_n", "upperarm_f", "forearm_f", "hand_f",

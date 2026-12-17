@@ -11,7 +11,7 @@ Usage: python3 tools/art/hub_poses.py
 import json, math, os, glob
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
-CALLINGS = ['bulwark', 'duelist', 'elementalist', 'alchemist', 'oracle', 'hexweaver', 'vessel']
+CALLINGS = ['bulwark', 'duelist', 'elementalist', 'alchemist', 'oracle', 'hexweaver', 'vessel', 'billman', 'pursuivant']
 
 # arm and head angles per calling, by pose; 'stance' is how much of the fight stance's width is kept (1 = as drawn)
 POSES = {
@@ -43,6 +43,15 @@ POSES = {
     'vessel': [
         {'name': 'bowed', 'stance': 1.0, 'angles': {'upperarm_n': 3, 'forearm_n': -10, 'upperarm_f': -3, 'forearm_f': 10, 'head': 16, 'torso': 2}},
         {'name': 'open', 'stance': 1.0, 'angles': {'upperarm_n': 5, 'forearm_n': -20, 'upperarm_f': -5, 'forearm_f': 20, 'head': 12}},
+    ],
+    # the new callings (2026-12-17): the weapon arms keep their two-handed hold, so only the stance, head and torso ease
+    'billman': [
+        {'name': 'at_ease', 'stance': 0.6, 'angles': {'head': 6, 'torso': 2}},
+        {'name': 'watchful', 'stance': 0.65, 'angles': {'head': -2, 'torso': 1}},
+    ],
+    'pursuivant': [
+        {'name': 'at_ease', 'stance': 0.6, 'angles': {'head': 8, 'torso': 2}},
+        {'name': 'watchful', 'stance': 0.65, 'angles': {'head': -3}},
     ],
 }
 

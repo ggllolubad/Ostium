@@ -899,6 +899,110 @@ PATHS = {
 }
 
 
+
+# ------------------------------------------------------------------ the Billman and the Pursuivant (2026-12-17)
+# First sets, driven by the body: the weapon arms keep their rest hold (the bill is two-handed on an IK hold, the
+# crossbow braced at the shoulder), and the pelvis, lean and step carry each blow. Hand-tuned arm keys can follow
+# from the art review.
+def billman():
+    d = common(0.8, hit_scale=0.6, head_cap=8)
+    d["idle"] = clip(2.8, [
+        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "bill": 0}),
+        K(0.5, pel=[0, 4], sq=1.01, b={"torso": 2, "head": 2, "bill": 1.5}),
+    ], loop=True, plant=True)
+    # the long thrust: weight back, then the whole body drives the point past the hero in front
+    d["thrust"] = clip(0.75, [
+        K(0.32, "out", pel=[-12, 6], off=[-8, 0], lean=-4, b={"torso": -8, "head": 3, "bill": 4}),
+        K(0.46, "snap", pel=[16, 8], off=[26, 0], lean=6, b={"torso": 10, "head": -3, "bill": -6}),
+        K(0.7, "out", pel=[12, 6], off=[20, 0], lean=4, b={"torso": 7, "head": -2, "bill": -4}),
+    ], impact=0.46, plant=True, still=0.85, fx="pierce")
+    # over the top: the head rises behind him and comes down on the front rank
+    d["hew"] = clip(0.95, [
+        K(0.36, "out", pel=[-8, 4], lean=-6, b={"torso": -14, "head": -4, "bill": -22}),
+        K(0.48, "lin", pel=[-8, 3], lean=-6, b={"torso": -15, "head": -4, "bill": -24}),
+        K(0.58, "snap", pel=[14, 8], off=[18, 0], lean=7, sq=0.97, b={"torso": 14, "head": 4, "bill": 3}),
+        K(0.82, "out", pel=[10, 6], off=[14, 0], lean=4, b={"torso": 9, "head": 3, "bill": 1}),
+    ], impact=0.58, plant=True, still=0.9, fx="melee")
+    # the hook goes out and drags back: a reach, then the weight thrown backward
+    d["hook"] = clip(0.85, [
+        K(0.3, "out", pel=[10, 5], off=[20, 0], lean=5, b={"torso": 8, "bill": -8}),
+        K(0.44, "snap", pel=[10, 5], off=[20, 0], lean=5, b={"torso": 8, "bill": -10}),
+        K(0.62, "snap", pel=[-14, 4], off=[-10, 0], lean=-6, b={"torso": -10, "head": 3, "bill": 6}),
+        K(0.85, "io", pel=[-6, 4], off=[-4, 0], lean=-2, b={"torso": -4, "bill": 2}),
+    ], impact=0.44, plant=True, still=0.9, fx="melee")
+    # the haft held across, the knees bent: Block for him or the hero in front
+    d["brace"] = clip(0.7, [
+        K(0.22, "out", pel=[-2, 4], b={"head": 2, "bill": -6}),
+        K(0.34, "snap", pel=[-4, 7], lean=2, sq=0.98, b={"torso": 8, "head": 4, "bill": -12}),
+        K(0.7, "io", pel=[-3, 6], lean=2, sq=0.985, b={"torso": 7, "head": 4, "bill": -10}),
+    ], impact=0.34, plant=True, still=0.9, fx="ward")
+    # the butt grounded, chin up
+    d["ground"] = clip(0.8, [
+        K(0.3, "out", pel=[0, -2], lean=-2, b={"torso": -6, "head": -4, "bill": 6}),
+        K(0.42, "snap", pel=[0, 4], b={"torso": 2, "head": 2, "bill": 0}),
+    ], impact=0.42, plant=True, still=0.8, fx="buff")
+    d["dodge"] = clip(0.6, [
+        K(0.28, "out", off=[-24, -10], lean=-5, b={"torso": -8, "head": -3}),
+        K(0.5, "in", off=[-24, 0], pel=[-4, 6], sq=0.97, lean=-2, b={"torso": -3}),
+    ], impact=0.28, plant=True, still=0.8, fx="buff")
+    # the long haft would drive into the floor as he falls: it tips back over his shoulder instead
+    d["death"]["keys"][-1]["b"]["bill"] = -30
+    d["death"]["keys"][-2]["b"]["bill"] = -15
+    d["slots"] = {"strike": ["thrust", "hook"], "heavy": ["hew"], "sweep": ["hew"], "hex": ["hook"],
+                  "guard": ["brace"], "protect": ["brace"], "aid": ["ground"], "self": ["ground"], "focus": ["ground"],
+                  "dodge": ["dodge"]}
+    d["hand"] = "hand_n"
+    save("billman", d)
+
+
+def pursuivant():
+    d = common(0.8, hit_scale=0.8)
+    d["idle"] = clip(2.6, [
+        K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "crossbow": 0}),
+        K(0.5, pel=[0, 4], b={"torso": 1.5, "head": 1.5, "crossbow": 1}),
+    ], loop=True, plant=True)
+    # the shot: settle on the stock, loose, and the kick rocks him back a step
+    d["shoot"] = clip(0.7, [
+        K(0.28, "out", pel=[-2, 6], lean=-1, b={"torso": -3, "head": 3, "crossbow": -2}),
+        K(0.4, "lin", pel=[-2, 6], lean=-1, b={"torso": -3, "head": 3, "crossbow": -2}),
+        K(0.46, "snap", pel=[-10, 6], off=[-12, 0], lean=-5, b={"torso": -9, "head": -2, "crossbow": -9}),
+        K(0.7, "out", pel=[-4, 4], off=[-6, 0], lean=-2, b={"torso": -4, "crossbow": -3}),
+    ], impact=0.46, plant=True, still=0.85, fx="bolt")
+    # a heavier bolt: braced lower and longer, a bigger kick
+    d["heavy_shot"] = clip(0.9, [
+        K(0.36, "out", pel=[-4, 16], sq=0.98, lean=1, b={"torso": 6, "head": 4, "crossbow": -3}),
+        K(0.54, "lin", pel=[-4, 16], sq=0.98, lean=1, b={"torso": 6, "head": 4, "crossbow": -3}),
+        K(0.6, "snap", pel=[-16, 12], off=[-20, 0], lean=-7, b={"torso": -10, "head": -3, "crossbow": -12}),
+        K(0.9, "out", pel=[-6, 6], off=[-8, 0], lean=-2, b={"torso": -3, "crossbow": -4}),
+    ], impact=0.6, plant=True, still=0.9, fx="bolt_big")
+    # spanning the bow: bent over the stirrup, hauling up
+    d["span"] = clip(0.9, [
+        K(0.3, "out", pel=[0, 16], sq=0.97, lean=3, b={"torso": 18, "head": 10, "crossbow": 30}),
+        K(0.55, "io", pel=[0, 14], sq=0.98, lean=2, b={"torso": 14, "head": 8, "crossbow": 26}),
+        K(0.85, "out", pel=[0, 2], b={"torso": 1, "head": 1, "crossbow": 2}),
+    ], impact=0.6, plant=True, still=0.8, fx="buff")
+    # the accusation: a step in, head forward, the bow levelled
+    d["accuse"] = clip(0.75, [
+        K(0.3, "out", pel=[6, 4], off=[10, 0], lean=3, b={"torso": 5, "head": -6, "crossbow": -4}),
+        K(0.45, "snap", pel=[8, 6], off=[12, 0], lean=4, b={"torso": 7, "head": -8, "crossbow": -6}),
+        K(0.75, "io", pel=[2, 2], off=[4, 0], b={"torso": 2, "head": -2}),
+    ], impact=0.45, plant=True, still=0.8, fx="hex")
+    # behind the pavise: crouched low
+    d["crouch"] = clip(0.7, [
+        K(0.24, "out", pel=[-4, 16], sq=0.97, lean=2, b={"torso": 10, "head": 6, "crossbow": 8}),
+        K(0.7, "io", pel=[-3, 14], sq=0.975, lean=2, b={"torso": 9, "head": 6, "crossbow": 7}),
+    ], impact=0.3, plant=True, still=0.9, fx="ward")
+    d["dodge"] = clip(0.6, [
+        K(0.28, "out", off=[-28, -12], lean=-6, b={"torso": -9, "head": -4}),
+        K(0.5, "in", off=[-28, 0], pel=[-4, 12], sq=0.97, lean=-2, b={"torso": -4}),
+    ], impact=0.28, plant=True, still=0.8, fx="buff")
+    d["slots"] = {"strike": ["shoot"], "heavy": ["heavy_shot"], "sweep": ["heavy_shot"], "hex": ["accuse"],
+                  "guard": ["crouch"], "protect": ["crouch"], "aid": ["accuse"], "self": ["span"], "focus": ["span"],
+                  "dodge": ["dodge"]}
+    d["hand"] = "hand_n"
+    save("pursuivant", d)
+
+
 def _layers(key):
     return json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["layers"]
 
@@ -947,7 +1051,7 @@ def paths():
     ex["keys"][1]["b"].update(arm("duelist__executioner", "n", 15, 0, "rapier", 10))
     ex["keys"][2]["b"].update(arm("duelist__executioner", "n", 55, 70, "rapier", 75))
     PATHS["duelist__executioner"]["sweep_cut"] = ex
-    callings = ("duelist", "bulwark", "alchemist", "elementalist", "hexweaver", "oracle", "vessel")
+    callings = ("duelist", "bulwark", "alchemist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant")
     rigs = sorted(f[:-5] for f in os.listdir(os.path.join(OUT, "..", "rigs_li")) if "__" in f and f.split("__")[0] in callings)
     for key in rigs:
         extra = PATHS.get(key, {})
@@ -965,6 +1069,6 @@ def paths():
 
 
 if __name__ == "__main__":
-    for f in (duelist, bulwark, alchemist, elementalist, hexweaver, oracle, vessel):
+    for f in (duelist, bulwark, alchemist, elementalist, hexweaver, oracle, vessel, billman, pursuivant):
         f()
     paths()
