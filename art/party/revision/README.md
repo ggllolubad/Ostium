@@ -1,0 +1,48 @@
+# Hero revision pass: the pipeline and its state
+
+Cole (Dec 16 2026): "queue up all of the characters and go in whatever order you want, doing the cycle until everything
+passes", run as a mostly autonomous loop; he checks in now and then with feedback. Owner's design rules:
+claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
+
+## State (2026-12-16, end of session 01NL4EXxiC4gakg1fo8jr45g)
+| Hero | Paths | State |
+|---|---|---|
+| Billman, Pursuivant | new heroes | Signed off. Rig export to the game still pending. |
+| Bulwark | Last Bastion, Ironwarden, Thornguard | Signed off (all A-, 9 rounds). Rig re-export to the game still pending. |
+| Duelist | Bladedancer, Executioner, Bloodletter | Signed off (all A-, 16 rounds) and exported (commit 223a634ab). Raised far arm moved to a plausible high guard on base and paths (Cole). |
+| Elementalist | Accumulator, Catalyst, Prismatic | Redesigned (commit 259e31865), review round 1 NOT yet run. Brief: REVIEW_ELEMENTALIST.md. |
+| Alchemist | Transmuter, Plaguewright, Apothecary | Queued (worlds/hero_paths_B.js, alchemist()). |
+| Oracle | Chronomancer, Augur, Fatebinder | Queued (hero_paths_B.js, oracle()). |
+| Hexweaver | Pactbound, Doomsayer, Mirrorhex | Queued (hero_paths_B.js, hexweaver()). |
+| Vessel | (check hero_vessel.js for paths) | Queued. |
+
+## The cycle, per hero
+1. Render the base and the three paths, build a side-by-side sheet:
+   `node render.js worlds/hero_paths_B alchemist_transmuter` (key WITHOUT `.js`), then
+   `python3 revision/mk_sheet.py al out/dirAC2_alchemist.png out/worlds/hero_paths_B_alchemist_*.png`.
+2. Redesign so the paths read apart: each changes at least two of headwear, body garment, back kit. Keep the rig
+   (joints) and the signature items the card art depends on (see bible/01_company.md and the exhaust art brief).
+   Check every raised or reaching limb against real joint range. Roughly accurate to 1500-1550. Write a PATH LOOKS
+   header above the function.
+3. Edit with small Python scripts that assert each anchor occurs once, back up the file first.
+4. Write `revision/REVIEW_<HERO>.md` from REVIEW_ELEMENTALIST.md (subject, settled decisions, the round paragraph).
+5. Commit (`Patch-Note: none` while in review) and push: `git pull --rebase -q && git push -q origin living-ink`.
+6. Launch one independent general-purpose review agent on the brief; it grades each path A+ to F with ranked fixes.
+7. Apply the fixes, re-render, update the brief's round paragraph ("This is round N ... Since round N-1: ..."),
+   commit, push, re-review. Repeat until all three paths are A-. Tell Cole the grades each round, briefly.
+8. On sign-off, re-export the rigs and motions:
+   `python3 tools/art/relight_all.py --only <calling>,<calling>__<path>,... --force --jobs 2`, then
+   `cd tools/anim && python3 hero_motions.py && python3 lint.py` (same flags as before = fine), revert unrelated
+   motion drift (`git checkout -- data/motions/hero_<other>.json`), `godot --headless --path . --import`, `git rm`
+   orphaned `.import` files, commit with a player-facing `Patch-Note:` line, push.
+
+## Known engine traps (cost rounds before)
+- The part shader lays a hard level shadow band across long or tall parts (a blade's square end, a coif's face rim,
+  smock skirts). Use `noShade: true` and shade by hand along the folds.
+- `f.flat` / `f.part` smooth their outline: sharp corners overshoot into spikes unless the points carry `, 1` (sharp).
+- A comment pasted into a one-line replacement can swallow the code after it on that line.
+- Draw order: blood on a hand must be drawn after `B.grip`; things on the back lie nearer than the far arm.
+
+## Limits Cole set
+At most 3 helpers at a time; retain quality, reduce usage; push in logical groups. Card-art helpers stay stopped
+unless Cole asks.

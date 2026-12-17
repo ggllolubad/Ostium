@@ -19,3 +19,4 @@ balance/local/*.log
 
 # patch notes written by the playtest workflow (2026-12-03)
 patch_notes.json
+art/party/revision/out/
