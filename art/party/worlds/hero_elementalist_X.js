@@ -590,18 +590,24 @@ function concept(c, seed, el = 'fire') {
   }
   if (c === 'glass') hoodFront(true);
   if (c === 'stars') {
+    // a classic wizard's hat (Cole: the pointed look, not a cowl, not a crown): a broad stiff felt brim, a tall cone
+    // whose point stands up and bends back (never forward over the face), its band worked with the six course sigils,
+    // each lit in its course: the Prismatic's six-sigil halo
     f.bone('head');
-    const band = cF([[-0.42, -0.34], [-0.2, -0.42], [0.1, -0.44], [0.34, -0.36]]);
-    f.line(band, 5, INK); f.line(band, 3.2, '#a8873e'); f.line(band, 1, '#f0dca0', { op: 0.7 });
-    const hc = [-0.04, -0.4], R0 = 0.62;
-    [-150, -128, -106, -84, -62, -40].forEach((a, k) => {
-      const ar = a * Math.PI / 180, base0 = cF([[hc[0] + Math.cos(ar) * 0.34, hc[1] + 0.06]])[0], tip = cF([[hc[0] + Math.cos(ar) * R0, hc[1] + Math.sin(ar) * R0 * 0.9]])[0];
-      f.line([base0, tip], 2.4, INK); f.line([base0, tip], 1.2, '#b8974e');   // the wire
-      const q = tip, hx = [0, 1, 2, 3].map(j => add(q, rot([8, 0], j * Math.PI / 2 + Math.PI / 4)));
-      glow(q, 11, GLOW6[k], 0.55);
-      f.part(hx.map(z => [...z, 1]), { fill: '#2a2430', shade: 0.2, inkW: 1.1, cast: false, hatch: false });   // a small lozenge plaque, not a ring
-      glyph(f, q, 4.6, k === 5 ? '#9a6ac8' : GLOW6[k], k, 1.6);
+    const felt = '#2e2b36';
+    f.part(cF([[-0.98, -0.4], [-0.5, -0.5], [0.2, -0.52], [0.84, -0.46], [1.02, -0.38], [0.8, -0.3], [0.2, -0.28], [-0.5, -0.3], [-0.9, -0.33]]), { fill: mix(felt, '#000', 0.15), tex: T('mottle'), texOp: 0.4, shade: 0.35, k: 0.9 });   // the brim
+    f.line(cF([[-0.9, -0.34], [-0.4, -0.29], [0.3, -0.29], [0.86, -0.33]]), 1.4, '#5a5668', { op: 0.7 });   // its lit near edge
+    const cone = [[-0.38, -0.46], [-0.42, -0.8], [-0.44, -1.12], [-0.5, -1.4], [-0.66, -1.62], [-0.86, -1.7, 1], [-0.66, -1.5], [-0.3, -1.26], [-0.1, -1.0], [0.1, -0.72], [0.3, -0.48]];
+    f.part(cF(cone), { fill: felt, tex: T('mottle'), texOp: 0.45, shade: 0.35, k: 0.9 });
+    f.line(cF([[-0.36, -0.52], [-0.38, -0.9], [-0.42, -1.24], [-0.58, -1.52]]), 1.3, '#5a5668', { op: 0.6 });   // the lit flank
+    for (const l of [[[-0.12, -0.56], [-0.18, -0.86], [-0.3, -1.16]], [[0.06, -0.54], [-0.02, -0.74]]]) f.stroke(cF(l), 1.6, '#15121a');   // dents and creases in the felt
+    f.part(cF([[-0.38, -0.46], [-0.1, -0.5], [0.12, -0.5], [0.3, -0.46], [0.27, -0.58], [0.1, -0.62], [-0.1, -0.62], [-0.39, -0.58]]), { fill: '#3e2e22', shade: 0.3, inkW: 1, cast: false, tex: T('mottle'), texOp: 0.3 });
+    [-0.3, -0.16, -0.02, 0.1, 0.2, 0.27].forEach((x, k) => {   // the sigils crowd toward the band's turning edge
+      const q = cF([[x, -0.54]])[0], r = k > 3 ? 3.4 : 4.4;
+      glow(q, 8, GLOW6[k], 0.55); glyph(f, q, r, k === 5 ? '#9a6ac8' : GLOW6[k], k, 1.4);
     });
+    // stars stitched up the cone in gilt thread
+    for (const [x, y, r] of [[-0.2, -0.82, 3.4], [-0.3, -1.06, 2.6], [-0.04, -0.68, 2.2], [-0.5, -1.36, 2.4]]) { const q = cF([[x, y]])[0]; f.line([add(q, [-r, 0]), add(q, [r, 0])], 1.1, '#d8b860', { straight: true }); f.line([add(q, [0, -r]), add(q, [0, r])], 1.1, '#d8b860', { straight: true }); }
   }
   if (c === 'glass') {   // the big growth on the near shoulder, bursting out through the torn hood and robe
     f.bone('torso');
