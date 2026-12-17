@@ -1339,18 +1339,54 @@ function glyph(f, c, r, col, k, w = 1.3, o = {}) {
 
 // path: 'accumulator' | 'catalyst' | 'prismatic'
 // ELEMENTALIST PATH LOOKS (revision pass, Dec 2026: each path changes at least two of headwear, body garment, back)
-//   Accumulator  the road scholar who carries his stored Focus: a broad-brimmed felt traveller's hat over the coif, the
-//                robe hitched up into the belt to mid-calf over laced leather gaiters, the brass vessel on its frame on his back
-//   Catalyst     the quick young experimenter: bare cropped head inked with wards, a knee-length sleeveless dark scholar's
-//                gown over a linen shirt with the sleeves rolled off the inked forearms, hose; no hood
-//   Prismatic    the seer: the hood up with the six sigils worked round the face, one eye clouded, and a floor-length dark
-//                cope over the robe, clasped with a bronze morse, an ochre orphrey down its front edge
+// MAGIC (Cole, Dec 16): "more magical, leaning into the fantasy side, still grounded and gritty". Every path carries the
+// course light as part of real things: the attuned course faint in the eye, ink crept up the wrist veins with light under
+// it, a chained grimoire whose pages glow along the fore-edge, the astrolabe ring's attuned sigil lit, the hem's sigil
+// band holding its courses, frost needles and scorch worked into the wool. Small, soft, course-coloured; never an aura.
+//   Accumulator  the road scholar who carries his stored Focus: a tall slumped felt hat, brim pinned up behind, chin
+//                cord, a jay's feather and a course-paper in the band; the robe hitched into the belt at the front hip over
+//                buckled leather gaiters; the hammered brass vessel on its frame, the Focus leaking light at its seams
+//   Catalyst     the quick experimenter: shorn scalp inked with wards; a knee-length sleeveless dark scholar's gown over
+//                a linen shirt, sleeves rolled off the inked forearms, the wards half-lit; gartered hose; a girdle book at
+//                the belt so both hands are free; written course-slips torn loose and turning off the warding hand
+//   Prismatic    the seer: a pointed hood with the six sigils lit round the face, one eye milky white; a hip-length
+//                indigo-black mantle with a ragged hem hung with cut-glass prisms and brass tokens, closed by a horn toggle
 function elementalist(path, seed, el = 'fire') {
   const f = new Fig(base(seed));
   const T = t => t + seed;
   const AC = path === 'accumulator', CA = path === 'catalyst', PR = path === 'prismatic';
   const H = 94;
   const wool = '#7c705d', woolD = '#5f5546', leather = '#4b3322', skin = '#c4a184', ink6 = ['#b8341f', '#8fb2c9', '#c9a43a', '#2f4f8f', '#7d9a3a', '#4b2a5c'];
+  // MAGIC (Cole, Dec 16: "more magical, still grounded and gritty"): the course light comes out of real things (his skin,
+  // the eye, the book's pages, the vessel's seams, the astrolabe ring), small, soft and course-coloured, never an aura
+  const GLOW6 = ['#ff8a3a', '#bfe4f4', '#ffd86a', '#6a9ae0', '#a8d860', '#9a6ac8'], gcol = GLOW6[Math.max(0, COURSES.indexOf(el))];
+  const glow = (c, r, col, op) => f.raw(`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r}" fill="${col}" opacity="${op}" filter="url(#soft${f.o.seed})"/>`);
+  const glowLine = (pts, w, col, op) => f.raw(`<polyline points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}" filter="url(#soft${f.o.seed})"/>`);
+  // ink crept up the veins of the wrist from years of casting: dark branching lines, the course light faint under them
+  // a short iron chain: open links alternating with edge-on bars, hanging between two fixed points
+  const chainRun = (a, b, sag) => {
+    const n = Math.max(4, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)), pt = t => add(lerp(a, b, t), [0, sag * 4 * t * (1 - t)]);
+    for (let k = 0; k < n; k++) {
+      const p = pt((k + 0.5) / n), q0 = pt(k / n), q1 = pt((k + 1) / n), ang = Math.atan2(q1[1] - q0[1], q1[0] - q0[0]);
+      if (k % 2) f.line([q0, q1], 2.6, '#2a2a28', { straight: true }), f.line([q0, q1], 1.2, '#7a7a72', { straight: true });
+      else { const e = ell(p, 4, 2.4, ang, 10); f.line(e.concat([e[0]]), 1.6, '#2a2a28'); f.line(e.slice(5, 9), 0.8, '#9a9a90'); }
+    }
+  };
+  const skinCA = '#d2ae8e';
+  // a linen shirt sleeve rolled to just below the elbow: a soft off-white roll with its fold rings, narrower than the arm's
+  // upper sleeve so it reads as cloth, not a plate cop
+  const sleeveRoll = (a, b, col) => {
+    f.part([lp(a, b, -0.06, 17), lp(a, b, 0.0, 19), lp(a, b, 0.13, 17), lp(a, b, 0.16, 15), lp(a, b, 0.16, -14), lp(a, b, 0.12, -16), lp(a, b, 0.0, -16), lp(a, b, -0.06, -14)], { fill: col, tex: T('weave'), texOp: 0.3, shade: 0.2, k: 0.6 });
+    for (const t of [0.03, 0.08, 0.13]) f.line([lp(a, b, t - 0.01, 16), lp(a, b, t + 0.01, 0), lp(a, b, t, -15)], 1.1, '#6a5e48', { op: 0.75 });
+  };
+  const veins = (a, b, flip, tl = 0.42) => {
+    const T2 = t => 1 - (1 - t) * (1 - tl) / 0.58;
+    for (const [t0, o0, t1, o1, t2, o2] of [[1.0, 2, T2(0.7), 5 * flip, tl, 3 * flip], [0.96, -3, T2(0.78), -6 * flip, T2(0.6), -9 * flip]]) {
+      const l = [lp(a, b, t0, o0), lp(a, b, t1, o1), lp(a, b, t2, o2)];
+      glowLine(l, 3.2, gcol, 0.35); f.line(l, 1.1, '#2a2440', { op: 0.75 });
+      f.line([l[1], lp(a, b, t1 - 0.12 * (1 - tl) / 0.58, o1 + 5 * flip)], 0.8, '#2a2440', { op: 0.6 });
+    }
+  };
   // the upper body turns about the hips: the Accumulator bowed forward under the vessel, the Catalyst drawn back
   const th = AC ? 0.28 : CA ? -0.1 : 0, Q = [266, 486];
   const R = p => add(Q, rot(sub(p, Q), th)), Rp = a => a.map(R);
@@ -1362,16 +1398,16 @@ function elementalist(path, seed, el = 'fire') {
   const EF = CA ? [346, 410] : R([350, 425]), WF = CA ? [418, 364] : R([396, 416]);
   const AF = [356, 752], AN = [214, 754], KF = [326, 628], KN = [228, 630], HF = S.at(0.3, 1.0), HN = S.at(-0.2, 1.0);
   const WB = S.at(0, 0.82), dW = S.T(0.82);
-  const SG = CA ? add(WN, [26, -48]) : R([394, 270]), BK = CA ? [344, 424] : R([412, 410]);
+  const SG = CA ? add(WN, [26, -48]) : R([394, 270]), BK = CA ? [356, 522] : R([412, 410]);
   // path garments (revision pass, Dec 2026): the Accumulator hitches his robe up to mid-calf over gaitered legs for the
   // road; the Catalyst wears a knee-length sleeveless scholar's gown over a linen shirt; the Prismatic a floor cope
-  const hk = AC ? (640 - 560) / 190 : CA ? (612 - 560) / 190 : 1, hy = y => y <= 560 ? y : 560 + (y - 560) * hk, hp = q => [q[0], hy(q[1]), q[2]];
-  const gown = CA ? '#3a332c' : wool, linen = '#c9bea4', linenD = '#a89c82';
+  const hk = AC ? (640 - 560) / 190 : CA ? (612 - 560) / 190 : 1, hy = (y, x = 250) => y <= 560 ? y : 560 + (y - 560) * hk * (AC ? 1.2 - 0.55 * Math.min(1, Math.max(0, (x - 200) / 210)) : 1), hp = q => [q[0], hy(q[1], q[0]), q[2]];   // Accumulator: the hem swags up toward the tuck at the front hip
+  const gown = CA ? '#3a332c' : wool, linen = '#d8cfb8', linenD = '#b4a88e';
   const rotP = (q, c, a) => add(c, rot(sub(q, c), a));
   const AFr = CA ? rotP(AF, [AF[0] + 44 * 1.1, 788], 24 * Math.PI / 180) : AF;   // the Catalyst's front heel lifted, up on the toes
 
   f.joint('pelvis', P).joint('torso', S.at(0, 0.85), 'pelvis').joint('head', S.at(0.15, -0.05), 'torso');
-  f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('book', BK, CA ? 'upperarm_f' : 'hand_f'); // Catalyst: the book is clamped under the far arm, so it hangs from the upper arm
+  f.joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f').joint('book', BK, CA ? 'torso' : 'hand_f'); // Catalyst: a girdle book hung from the belt, both hands free for the ward
   f.joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('sign', SG, 'hand_n');
   f.joint('thigh_f', HF, 'pelvis').joint('shin_f', KF, 'thigh_f').joint('foot_f', AF, 'shin_f');
   f.joint('thigh_n', HN, 'pelvis').joint('shin_n', KN, 'thigh_n').joint('foot_n', AN, 'shin_n');
@@ -1383,39 +1419,53 @@ function elementalist(path, seed, el = 'fire') {
   if (AC) {
     const ang = Math.PI / 2 + 0.3; // leaning forward with the bowed back, but nearer upright than the spine: it sits on the shoulders and the small of the back
     VF = frame(S.at(-1.0, 0.42), ang, 1); // local x runs down the back, local -y toward the body
-    const brass = '#857750', brassD = '#625836', verd = '#5f7d62';
+    const brass = '#9c7c38', brassD = '#6e5626', verd = '#4f7a62';
     f.bone('vessel');
     // ash-wood carrying frame behind it
     for (const y of [-40, 40]) f.part(limb(VF([[-150, y]])[0], VF([[110, y * 0.9]])[0], 9, 9, { steps: 6 }), { fill: '#5a4630', tex: T('wood'), shade: 0.4, inkW: 1.2 });
     const prof = [[-150, 14], [-138, 20], [-122, 22], [-104, 40], [-80, 54], [-40, 60], [10, 60], [50, 54], [76, 46], [86, 48], [92, 40]];
     const body = [...prof.map(([x, y]) => [x, -y]), ...prof.slice().reverse().map(([x, y]) => [x, y])];
-    f.part(VF(body), { fill: brass, shade: 0.42, tex: T('mottle'), texOp: 0.35, shadow: '#3e3622', k: 0.9 });
-    // verdigris in the seams and under the bands, worn-bright where the hand grabs it
+    f.part(VF(body), { fill: brass, shade: 0.42, tex: T('mottle'), texOp: 0.18, shadow: '#4a3a1a', k: 0.9 });
+    // the brass's turned-away side and underside in shadow, so it reads round and heavy, not a flat yellow plank
+    f.flat(VF([[-104, 26], [-40, 40], [10, 42], [50, 36], [86, 30], [92, 40], [50, 54], [10, 60], [-40, 60], [-80, 54], [-104, 40]]), '#3a2c12', { op: 0.5 });
+    f.flat(VF([[-80, 10], [-40, 22], [10, 24], [60, 20], [86, 28], [50, 40], [10, 44], [-40, 42], [-90, 30]]), '#3a2c12', { op: 0.22 });
+    // hammered brass: raised along riveted seams between the hoops, dimpled by the hammer
+    f.line(VF([[-104, 6], [-40, 8], [10, 7], [76, 5]]), 1.4, brassD, { op: 0.8 });
+    for (let k = 0; k < 9; k++) f.rivet(VF([[-96 + k * 20, 7]])[0], 1.6, '#d8bc70');
+    for (let k = 0; k < 22; k++) { const x = -110 + f.r() * 190, y = -50 + f.r() * 100; f.line(VF([[x, y], [x + 4, y + 1.5]]), 1, f.r() < 0.5 ? '#e8d08a' : '#6a5224', { op: 0.55, straight: true }); }
+    // iron hoops, a thin line of verdigris only where they bite the brass
     for (const x of [-78, -6, 62]) {
-      f.part(VF([[x - 6, -61], [x + 6, -61], [x + 6, 61], [x - 6, 61]]).map((q, i) => i % 2 ? [...q, 1] : q), { fill: '#4a4438', shade: 0.4, inkW: 1.2, cast: false, sharp: true }); // iron hoops
+      f.part(VF([[x - 6, -61], [x + 6, -61], [x + 6, 61], [x - 6, 61]]).map((q, i) => i % 2 ? [...q, 1] : q), { fill: '#4a4438', shade: 0.4, inkW: 1.2, cast: false, sharp: true });
       for (let k = -2; k <= 2; k++) f.rivet(VF([[x, k * 22]])[0], 2.2, '#8a8a7a');
-      f.flat(VF([[x + 7, -30], [x + 11, -28], [x + 10, 30], [x + 7, 36]]), verd, { op: 0.45 });
+      f.line(VF([[x + 7, -56], [x + 7, 56]]), 1.3, verd, { op: 0.55 });
+      // the stored Focus leaks where the hoops have sprung the seam: a hairline of course light along the edge
+      glowLine(VF([[x - 7, -48], [x - 7, 4]]), 3, '#ffd890', 0.45); f.line(VF([[x - 7, -44], [x - 7, -6]]), 0.9, '#fff0c0', { op: 0.75 });
     }
-    f.line(VF([[-100, -34], [-60, -54], [40, -56]]), 1.6, '#d8d0a0', { op: 0.55 }); // the lit shoulder of the brass
-    f.flat(VF([[-20, 40], [20, 42], [28, 56], [-14, 58]]), verd, { op: 0.3 });
-    f.scratches(VF([[0, -20]])[0], 30, 8, '#e0d8b0');
-    f.flat(VF(ell([20, 30], 10, 7, 0, 8)), '#3a3420', { op: 0.5 }); // a dent
-    // sight-glass let into the belly: the stored Focus turning inside, six inks marbling in the dark
+    // the lit shoulder: one hard highlight from the upper left down the vessel's top, then a softer second
+    f.line(VF([[-112, -36], [-80, -50], [-30, -56], [40, -52]]), 2.6, '#f4e2a4', { op: 0.85 });
+    f.line(VF([[-70, -40], [-20, -44], [30, -42]]), 1.2, '#f4e2a4', { op: 0.45 });
+    f.scratches(VF([[20, -30]])[0], 30, 8, '#f0dca0');
+    // sight-glass let into the belly in a riveted bezel: the stored Focus turning inside, lit from within
     const sg = VF([[-50, -30], [24, -30], [24, -12], [-50, -12]]);
-    f.part(sg, { fill: '#1a1620', shade: 0.3, inkW: 1.4, sharp: true, cast: false, hatch: false });
-    for (let k = 0; k < 6; k++) f.line(VF([[-46 + k * 2, -27 + k * 2.4], [-24 + k * 6, -14 - k * 1.4], [-4 + k * 4, -26 + k], [20, -16 - k * 1.6]]), 1.4, ink6[k], { op: 0.8 });
-    f.line(VF([[-48, -26], [20, -26]]), 0.9, '#c8d0d8', { op: 0.5, straight: true });
-    for (const q of VF([[-52, -32], [26, -32], [26, -10], [-52, -10]])) f.rivet(q, 2, '#8a8a7a');
-    // neck, sealed stopper: lead cap, wax, a twist of cord
-    f.part(VF([[-162, -20], [-146, -24], [-146, 24], [-162, 20]]), { fill: '#6a6c6c', shade: 0.4, inkW: 1.3, tex: T('mottle'), texOp: 0.5 });
-    f.part(VF([[-170, -12], [-162, -16], [-162, 16], [-170, 12]]), { fill: '#7a2a1c', shade: 0.4, inkW: 1.1, cast: false });
+    f.part(VF([[-56, -36], [30, -36], [30, -6], [-56, -6]]), { fill: brassD, shade: 0.35, inkW: 1.3, sharp: true, cast: false, hatch: false });
+    f.part(sg, { fill: '#2a2230', shade: 0.2, inkW: 1.4, sharp: true, cast: false, hatch: false });
+    glow(VF([[-14, -21]])[0], 22, '#ffe2a0', 0.35);
+    for (let k = 0; k < 6; k++) f.line(VF([[-46 + k * 2, -27 + k * 2.4], [-24 + k * 6, -14 - k * 1.4], [-4 + k * 4, -26 + k], [20, -16 - k * 1.6]]), 1.6, GLOW6[k], { op: 0.9 });
+    f.line(VF([[-48, -27], [20, -27]]), 1, '#e8f0f4', { op: 0.6, straight: true });
+    for (const q of VF([[-53, -33], [27, -33], [27, -9], [-53, -9]])) f.rivet(q, 2, '#c8b070');
+    // neck, sealed stopper: a pewter cap under a waxed-leather cover tied down with cord
+    f.part(VF([[-162, -20], [-146, -24], [-146, 24], [-162, 20]]), { fill: '#7a7c78', shade: 0.4, inkW: 1.3, tex: T('mottle'), texOp: 0.4 });
+    f.part(VF([[-176, -14], [-162, -22], [-150, -26], [-150, 26], [-162, 22], [-176, 14]]), { fill: '#3a2c20', shade: 0.4, inkW: 1.1, cast: false, tex: T('mottle'), texOp: 0.4 });
+    for (const x of [-156, -152]) f.line(VF([[x, -27], [x, 27]]), 1.6, '#8f7a52');
     f.line(VF([[-150, -24], [-150, 24]]), 2.2, '#3a2a1a');
+    // fine arcs where the Focus bleeds at the stopper: hair-thin, pale, a few px long
+    for (const [y0, s] of [[-30, -1], [28, 1]]) { const l = VF([[-150, y0], [-156, y0 + s * 6], [-150, y0 + s * 10], [-158, y0 + s * 16]]); glowLine(l, 3, '#bfe4f4', 0.5); f.line(l, 0.8, '#eef8ff', { op: 0.85, straight: true }); }
     // a stopcock near the foot, its key tied down
     f.part(VF([[56, -58], [70, -58], [70, -76], [62, -82], [56, -76]]), { fill: brassD, shade: 0.4, inkW: 1.2, cast: false });
     f.part(VF(ell([63, -84], 7, 4, 0, 8)), { fill: brass, shade: 0.4, inkW: 1, cast: false });
     f.flat(VF([[66, -78], [70, -86], [72, -96]]), '#3a2a1a', { op: 0.0 });
     // a drip of ink-dark residue run down from the stopper
-    f.stroke(VF([[-140, 22], [-120, 30], [-100, 44], [-80, 52]]), 3, '#2a1a30', { op: 0.7 });
+    f.stroke(VF([[-140, 22], [-120, 30], [-100, 44], [-80, 52]]), 2.4, '#2a1a30', { op: 0.6 });
   }
 
   // far arm
@@ -1430,12 +1480,26 @@ function elementalist(path, seed, el = 'fire') {
     const hose = AC ? '#5a5040' : '#3e3430';
     for (const [hb, kb, ab, H0, K0, A0] of [['thigh_f', 'shin_f', 0, HF, KF, AFr], ['thigh_n', 'shin_n', 0, HN, KN, AN]]) {
       f.bone(hb); f.part(limb(H0, K0, 50, 34, { p: [[0.3, 0.15, 0.2]] }), { fill: hose, tex: T('weave'), texOp: 0.4 });
-      f.bone(kb); f.part(limb(K0, A0, 34, 20, { q: [[0.3, 0.25, 0.18]] }), { fill: hose, tex: T('weave'), texOp: 0.4 });
-      if (AC) {   // leather gaiters laced over the shins for the road
-        f.part(plate(K0, A0, 0.22, 0.96, 34, 24, { bow: 2 }), { fill: '#4a3424', tex: T('mottle'), shade: 0.4, inkW: 1.1 });
-        for (let k = 0; k < 5; k++) f.line([lp(K0, A0, 0.3 + k * 0.13, -12), lp(K0, A0, 0.36 + k * 0.13, 10)], 1.6, '#2a1c12', { op: 0.85 });   // the lacing
-        f.line([lp(K0, A0, 0.24, -14), lp(K0, A0, 0.24, 13)], 2.2, '#6a4a30', { op: 0.8 });   // its turned top
-      } else f.line([lp(K0, A0, 0.15, -6), lp(K0, A0, 0.85, -4)], 1, '#1e1814', { op: 0.5 });
+      // the shin: swells at the calf (behind, +offset), narrows to the ankle, a knee break at the top
+      const shin = [lp(K0, A0, -0.04, 15), lp(K0, A0, 0.18, 19), lp(K0, A0, 0.36, 20), lp(K0, A0, 0.62, 14), lp(K0, A0, 0.86, 9), lp(K0, A0, 1.0, 9), lp(K0, A0, 1.0, -9), lp(K0, A0, 0.8, -9), lp(K0, A0, 0.45, -13), lp(K0, A0, 0.15, -15), lp(K0, A0, -0.04, -15)];
+      f.bone(kb); f.part(shin, { fill: hose, tex: T('weave'), texOp: 0.4 });
+      f.line([lp(K0, A0, 0.02, -13), lp(K0, A0, 0.06, -2), lp(K0, A0, 0.03, 8)], 1.3, '#1e1814', { op: 0.6 });   // the knee's crease
+      if (AC) {   // leather gaiters for the road: shaped to the calf, buckled up the outer side, the stocking turned over the top
+        const gt = [lp(K0, A0, 0.2, 21), lp(K0, A0, 0.36, 22), lp(K0, A0, 0.62, 16), lp(K0, A0, 0.86, 12), lp(K0, A0, 0.98, 13, 1), lp(K0, A0, 0.98, -12, 1), lp(K0, A0, 0.8, -11), lp(K0, A0, 0.45, -15), lp(K0, A0, 0.2, -17)];
+        f.part(gt, { fill: '#5a3e28', tex: T('mottle'), shade: 0.4, inkW: 1.1 });
+        f.line([lp(K0, A0, 0.3, 14), lp(K0, A0, 0.6, 10), lp(K0, A0, 0.9, 7)], 1.2, '#8a6a48', { op: 0.5 });   // the lit calf
+        for (let k = 0; k < 4; k++) {   // straps across the shin, each to a small iron buckle on the outer face
+          const t = 0.34 + k * 0.17, a = lp(K0, A0, t, -14 + k), b = lp(K0, A0, t + 0.02, 18 - k * 2);
+          f.line([a, b], 3.4, '#2a1c12'); f.line([a, b], 2, '#4a3020');
+          const bq = lp(K0, A0, t + 0.01, 2); f.part([add(bq, [-4, -3]), add(bq, [4, -3]), add(bq, [4, 3]), add(bq, [-4, 3])], { fill: '#5a5a54', shade: 0.3, inkW: 0.9, cast: false, sharp: true });
+        }
+        f.part([lp(K0, A0, 0.14, 19), lp(K0, A0, 0.2, 22), lp(K0, A0, 0.2, -17), lp(K0, A0, 0.13, -16)], { fill: '#6a5c48', tex: T('weave'), shade: 0.35, inkW: 1 });   // the stocking's turned top
+      } else {
+        // the garter: a band tied under the knee, its ends hanging
+        f.line([lp(K0, A0, 0.12, 17), lp(K0, A0, 0.13, -15)], 3.4, INK); f.line([lp(K0, A0, 0.12, 17), lp(K0, A0, 0.13, -15)], 2.2, '#6e5c3e');
+        const kq = lp(K0, A0, 0.13, -12); f.line([kq, add(kq, [-2, 12]), add(kq, [1, 18])], 1.6, '#6e5c3e'); f.line([kq, add(kq, [3, 10])], 1.4, '#6e5c3e');
+        f.line([lp(K0, A0, 0.3, 12), lp(K0, A0, 0.6, 10), lp(K0, A0, 0.85, 6)], 1.1, '#6a5c56', { op: 0.6 });   // the lit calf
+      }
     }
   }
   // robe
@@ -1444,19 +1508,34 @@ function elementalist(path, seed, el = 'fire') {
   split(f, () => f.part(robe, { fill: gown, tex: T('weave'), texOp: 0.5 }), [['skirt', side(S.at(0, 0.66), dW)], ['torso', side(WB, mul(dW, -1))]]);
   f.bone('skirt');
   for (const [a, b2, c] of [[[300, 520], [320, 640], [312, 740]], [[250, 540], [232, 650], [236, 740]], [[350, 560], [378, 660], [386, 740]], [[205, 600], [198, 700], [192, 750]]]) f.line([a, b2, c].map(hp), 1.5, INK, { op: 0.65 });
+  // the hem's sigil band: a dark dyed border with the six course sigils worked in it, each faintly holding its course
+  f.flat([[176, 704], [404, 692], [408, 742], [172, 754]].map(hp), '#2a2018', { op: 0.55 });
   for (let i = 0; i < 6; i++) {
-    const x = 194 + i * 37 + (AC || CA ? 8 - i * 3 : 0), y = hy(722 - (i % 2) * 6);
+    const x = 194 + i * 37 + (AC || CA ? 8 - i * 3 : 0), y = hy(722 - (i % 2) * 6, x);
     const ring = ell([x, y], 8, 8, 0, 9).concat([ell([x, y], 8, 8, 0, 9)[0]]);
+    glow([x, y], 9, GLOW6[i], 0.28);
     f.line(ring, 3.6, '#a89c84', { op: 0.35 });
     f.line(ring, 2, i === 5 ? '#5e3a74' : ink6[i], { op: 0.95 });
     f.line([[x - 6, y + 6], [x + 6, y - 6]], 1.6, i === 5 ? '#5e3a74' : ink6[i], { straight: true });
   }
-  f.line([[180, 712], [400, 700]].map(hp), 1.2, '#2a2016', { op: 0.6 });
-  f.line([[176, 742], [404, 730]].map(hp), 1.2, '#2a2016', { op: 0.6 });
-  f.flat([[170, 730], [410, 716], [412, 750], [170, 760]].map(hp), '#1e160d', { op: 0.45 });
+  f.line([[180, 704], [400, 692]].map(hp), 1.4, '#2a2016', { op: 0.7 });
+  f.line([[176, 742], [404, 730]].map(hp), 1.4, '#2a2016', { op: 0.7 });
+  f.flat([[170, 742], [410, 730], [412, 750], [170, 760]].map(hp), '#1e160d', { op: 0.45 });
+  // the six courses worked into the wool by years of casting: frost needles grown up the back of the skirt, ink runs
+  // down the front from the belt, scorch at the hem
+  {
+    for (let k = 0; k < 16; k++) { const b0 = hp([186 + f.r() * 30, 600 + f.r() * 90]), a = -1.9 + (f.r() - 0.5) * 0.7, l = 6 + f.r() * 9; f.line([b0, add(b0, rot([l, 0], a))], 0.9, '#c8dce4', { op: 0.75, straight: true }); f.line([add(b0, rot([l * 0.5, 0], a)), add(b0, rot([l * 0.5, 0], a)).map((v, j) => v + (j ? -3 : 3))], 0.7, '#c8dce4', { op: 0.6, straight: true }); }
+    glow(hp([200, 650]), 22, '#bfe4f4', 0.12);
+  }
+  for (const [x0, col, l] of [[330, ink6[3], 60], [346, ink6[5], 40], [318, ink6[3], 28]]) { const a = [x0, 548], b = [x0 + 3, 548 + l]; f.line([a, lerp(a, b, 0.5), b], 1.6, col, { op: 0.6 }); f.flat(ell(b, 2, 2.6, 0, 6), col, { op: 0.6 }); }
+  for (const x of [230, 300, 372]) scorch(f, hp([x, 750]), -Math.PI / 2 + (f.r() - 0.5) * 0.6, 16, '#2a1a10');
   if (AC) {   // the skirt hitched up into the belt at the front, a fat roll of gathered wool over it
     f.part([S.at(0.2, 0.84), S.at(0.8, 0.8), S.at(0.9, 0.92), S.at(0.7, 1.02), S.at(0.3, 1.0)], { fill: woolD, tex: T('weave'), texOp: 0.5, shade: 0.45, k: 0.8 });
     for (const u of [0.38, 0.56, 0.72]) f.stroke([S.at(u, 0.84), S.at(u + 0.03, 0.98)], 1.8, '#241e14');
+    // drag folds from the tuck: the skirt pulled up toward the front hip, the hem swagging up to it
+    f.bone('skirt');
+    for (const [p0, p1, p2] of [[S.at(0.7, 0.98), [372, 560], [392, 600]], [S.at(0.5, 1.0), [330, 570], [326, 616]], [S.at(0.3, 1.0), [286, 580], [262, 622]]]) f.stroke([p0, p1, p2], 2.2, '#241e14');
+    f.line([[400, 586], [360, 600], [300, 614]], 1.2, '#a8987c', { op: 0.5 });
   }
   if (AC) for (const l of [[[220, 480], [206, 520], [200, 560]], [[330, 470], [346, 500], [360, 540]]]) f.stroke(l, 2.2, '#2a2016'); // the robe dragged tight across the bent back and hips
 
@@ -1473,20 +1552,43 @@ function elementalist(path, seed, el = 'fire') {
   f.part(ell([296, 616], 16, 16, 0, 14), { fill: '#a5713a', shade: 0.5, inkW: 1.3 });
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; f.part(ell(add([296, 616], [Math.cos(a) * 12, Math.sin(a) * 12]), 3, 3, 0, 6), { fill: ink6[i], shade: 0.3, inkW: 0.8 }); }
   f.part(ell([296, 616], 6, 6, 0, 8), { fill: '#6b4520', shade: 0.4, inkW: 1 });
+  // the astrolabe ring holds whatever course he is attuned to: its matching sigil lit, the light caught on the copper
+  { const i = Math.max(0, COURSES.indexOf(el)), a = i * Math.PI / 3, q = add([296, 616], [Math.cos(a) * 12, Math.sin(a) * 12]); glow(q, 9, gcol, 0.7); f.flat(ell(q, 1.6, 1.6, 0, 6), mix(gcol, '#fff', 0.6)); glow([296, 616], 20, gcol, 0.14); }
+  // a charm on a thong from the belt: a folded course-paper sealed with green wax, the seal stamped with the toxin course
+  if (!PR) { const k0 = S.at(0.1, 0.84), k1 = add(k0, [-4, 34]);
+    f.line([k0, lerp(k0, k1, 0.5), k1], 1.4, '#3a2a1c');
+    f.part([add(k1, [-9, -2]), add(k1, [8, -4]), add(k1, [10, 18]), add(k1, [-7, 20])], { fill: '#d4c49c', shade: 0.3, inkW: 1, cast: false, sharp: true });
+    f.line([add(k1, [-6, 6]), add(k1, [6, 5])], 0.8, '#4a3a2a', { op: 0.7, straight: true }); f.line([add(k1, [-5, 12]), add(k1, [7, 11])], 0.8, '#4a3a2a', { op: 0.7, straight: true });
+    f.part([add(k1, [-4, 0]), add(k1, [3, -3]), add(k1, [6, 3]), add(k1, [1, 7]), add(k1, [-5, 5])], { fill: '#4e6a2a', shade: 0.35, inkW: 0.9, cast: false }); }
   if (PR) {
-    // a floor-length cope over the robe: its near half hangs from the shoulder and covers the near side down to the floor,
-    // flaring behind; clasped at the breast with a bronze morse; an ochre orphrey band down its front edge
+    // the seer's mantle: a hip-length shoulder cape of indigo-black wool over the robe, its hood up, its hem cut ragged and
+    // hung with what he scries by: cut-glass prisms and brass tokens on knotted cords; closed at the throat by a horn toggle
     f.bone('torso');
-    const copeC = '#3a3029', cope = [S.at(0.32, -0.06), S.at(-0.2, -0.12), S.at(-0.7, -0.06), S.at(-1.02, 0.2), [174, 420], [154, 560], [138, 700], [146, 764, 1], [200, 772], [250, 762], [300, 770, 1], [306, 700], [298, 600], [294, 500], [304, 420], [322, 362], S.at(0.42, 0.14)];
-    split(f, () => f.part(cope, { fill: copeC, tex: T('weave'), texOp: 0.5, shade: 0.4, k: 0.85 }), [['skirt', side(S.at(0, 0.66), dW)], ['torso', side(WB, mul(dW, -1))]]);
-    f.bone('torso');
-    for (const l of [[S.at(-0.5, 0.0), [196, 400], [176, 560], [168, 760]], [S.at(-0.2, 0.0), [236, 420], [222, 600], [214, 764]], [S.at(0.1, 0.02), [270, 430], [262, 600], [258, 762]]]) f.stroke(l, 2, '#1a1410');   // deep folds falling from the shoulder
-    f.line([S.at(-0.6, -0.04), S.at(-0.94, 0.2), [170, 420]], 1.2, '#6a5e4c', { op: 0.6 });   // the lit shoulder
-    const orph = [S.at(0.4, 0.16), [318, 366], [300, 420], [290, 500], [294, 600], [302, 700], [296, 768]];
-    f.line(orph, 13, INK); f.line(orph, 10.5, '#8a7442');
-    for (let k = 1; k < 18; k++) { const t = k / 18, i = Math.min(5, Math.floor(t * 6)), q = lerp(orph[i], orph[i + 1], t * 6 - i); f.line([add(q, [-4, 0]), add(q, [0, -4]), add(q, [4, 0]), add(q, [0, 4]), add(q, [-4, 0])], 0.9, '#4a3a1e', { op: 0.8, straight: true }); }   // lozenges worked down the orphrey
-    { const m = S.at(0.42, 0.14); f.part([add(m, [-9, -7]), add(m, [9, -7]), add(m, [9, 7]), add(m, [-9, 7])], { fill: '#8a6a3a', shade: 0.4, inkW: 1.2, cast: false, sharp: true }); for (const o of [[-6, -4], [6, -4], [-6, 4], [6, 4]]) f.rivet(add(m, o), 1.6, '#c8a868');
-      f.part([add(m, [-3, 6]), add(m, [3, 6]), add(m, [6, 30]), add(m, [0, 32])], { fill: '#8e1f17', shade: 0.4, inkW: 1, cast: false }); }   // the morse clasping it, the company's rubric strip hanging from it
+    const mC = '#2e2b36', mant = [S.at(0.44, -0.02), S.at(0.1, -0.14), S.at(-0.4, -0.12), S.at(-0.85, 0.0), S.at(-1.08, 0.22), S.at(-1.16, 0.5), [S.at(-1.12, 0.72)[0], S.at(-1.12, 0.72)[1], 1], S.at(-0.94, 0.66), [...S.at(-0.78, 0.76), 1], S.at(-0.6, 0.68), [...S.at(-0.36, 0.74), 1], S.at(-0.16, 0.66), [...S.at(0.06, 0.72), 1], S.at(0.26, 0.62), [...S.at(0.5, 0.66), 1], S.at(0.58, 0.42), S.at(0.56, 0.2)];
+    f.part(mant, { fill: mC, tex: T('weave'), texOp: 0.5, shade: 0.3, k: 0.85 });
+    for (const l of [[S.at(-0.6, -0.04), S.at(-0.84, 0.3), S.at(-0.92, 0.62)], [S.at(-0.3, -0.06), S.at(-0.46, 0.34), S.at(-0.6, 0.64)], [S.at(0.0, -0.06), S.at(-0.1, 0.3), S.at(-0.16, 0.62)], [S.at(0.3, 0.06), S.at(0.3, 0.36), S.at(0.26, 0.58)]]) f.stroke(l, 2, '#15121a');   // folds falling from the shoulder
+    f.line([S.at(-0.5, -0.08), S.at(-0.9, 0.08), S.at(-1.08, 0.32)], 1.4, '#5a5668', { op: 0.6 });   // the lit shoulder
+    // the six course sigils worked round the mantle's hem in couched thread, faintly holding their courses
+    for (let k = 0; k < 6; k++) { const q = S.at(-0.98 + k * 0.28, 0.6 - (k % 2) * 0.02); glow(q, 7, GLOW6[k], 0.3); glyph(f, q, 5, ink6[k], k, 1.6); }
+    // charms on knotted cords tied through the hem: cut-glass prisms (angular, pale, the light split along their edges)
+    // and brass tokens
+    for (const [u, v, len, kind, a] of [[-1.0, 0.7, 26, 'prism', 0.1], [-0.7, 0.72, 18, 'token', -0.05], [-0.42, 0.7, 30, 'prism', -0.1], [-0.12, 0.68, 22, 'prism', 0.08], [0.18, 0.66, 16, 'token', 0.0], [0.42, 0.64, 24, 'prism', -0.08]]) {
+      const t0 = S.at(u, v), t1 = add(t0, [len * Math.sin(a), len]);
+      f.line([t0, lerp(t0, t1, 0.5), t1], 1.1, '#3a3428'); f.flat(ell(t0, 1.8, 1.4, 0, 6), '#3a3428');
+      if (kind === 'prism') {
+        const P = frame(add(t1, [0, 9]), Math.PI / 2 + a, 1), pr = P([[-9, 0], [-5, -4], [7, -4], [11, 0], [7, 4], [-5, 4]]);
+        glow(add(t1, [0, 9]), 9, '#e8f0ff', 0.35);
+        f.part(pr, { fill: '#c8d8de', shade: 0.25, inkW: 1, cast: false, sharp: true, hatch: false });
+        f.line(P([[-5, -4], [7, -4]]), 1, GLOW6[0], { op: 0.75, straight: true }); f.line(P([[-5, 0], [9, 0]]), 0.8, '#ffffff', { op: 0.8, straight: true }); f.line(P([[-5, 4], [7, 4]]), 1, GLOW6[3], { op: 0.75, straight: true });
+        f.line(P([[7, -4], [11, 0], [7, 4]]), 0.9, GLOW6[2], { op: 0.7, straight: true });
+      } else {
+        const c = add(t1, [0, 5]); f.part([add(c, [-5, -5]), add(c, [5, -5]), add(c, [6, 3]), add(c, [0, 7]), add(c, [-6, 3])], { fill: '#9a7a3a', shade: 0.35, inkW: 1, cast: false, sharp: true });
+        f.line([add(c, [-3, -1]), add(c, [3, 2])], 0.9, '#4a3a1a', { op: 0.8, straight: true });
+      }
+    }
+    // the horn toggle closing it at the throat, its cord loop over the toggle
+    { const m = S.at(0.5, 0.06); f.part([add(m, [-10, -3]), add(m, [10, -5]), add(m, [11, 1]), add(m, [-9, 3])], { fill: '#c8b896', shade: 0.35, inkW: 1.1, cast: false });
+      f.line([add(m, [-4, -4]), add(m, [-12, -12]), add(m, [-2, -14]), add(m, [2, -4])], 1.4, '#3a3428'); }
   }
   const strap = [S.at(0.35, 0.05), S.at(-0.2, 0.4), S.at(-0.72, 0.8), [262, 540], [268, 568]];
   f.line(strap, 6, '#3a2618');
@@ -1503,9 +1605,9 @@ function elementalist(path, seed, el = 'fire') {
     for (const l of [[[0.1, 0.0], [0.05, 0.1]], [[0.45, 0.12], [0.36, 0.2]]]) f.stroke(l.map(([u, v]) => S.at(u, v)), 2, '#2a2016'); // wool bunched under the strap
   }
   const rk = R([212, 468]);
-  if (!PR) f.part([add(rk, [-7, -6]), add(rk, [7, -9]), add(rk, [8, 4]), add(rk, [-6, 7])], { fill: '#8e1f17', shade: 0.4, inkW: 1.1, cast: false });
-  if (!PR) f.part([add(rk, [-2, 4]), add(rk, [-10, 34]), add(rk, [-4, 38]), add(rk, [4, 6])], { fill: '#8e1f17', shade: 0.4, inkW: 1.1 });
-  if (!PR) f.part([add(rk, [3, 4]), add(rk, [10, 26]), add(rk, [15, 24]), add(rk, [7, 3])], { fill: '#6e1610', shade: 0.4, inkW: 1.1 });
+  f.part([add(rk, [-7, -6]), add(rk, [7, -9]), add(rk, [8, 4]), add(rk, [-6, 7])], { fill: '#8e1f17', shade: 0.4, inkW: 1.1, cast: false });
+  f.part([add(rk, [-2, 4]), add(rk, [-10, 34]), add(rk, [-4, 38]), add(rk, [4, 6])], { fill: '#8e1f17', shade: 0.4, inkW: 1.1 });
+  f.part([add(rk, [3, 4]), add(rk, [10, 26]), add(rk, [15, 24]), add(rk, [7, 3])], { fill: '#6e1610', shade: 0.4, inkW: 1.1 });
   f.bone('satchel');
   for (let i = 0; i < 4; i++) f.part(limb([172 + i * 14, 545 - i * 3], [184 + i * 12, 600], 13, 13, { steps: 4 }), { fill: '#d1c09a', shade: 0.4, inkW: 1.1 });
   f.part([[140, 570], [240, 566], [246, 650], [232, 666], [150, 668], [136, 650]].map(q => add(q, [22, 0])), { fill: leather, shade: 0.45, tex: T('mottle'), k: 0.6 });
@@ -1527,7 +1629,7 @@ function elementalist(path, seed, el = 'fire') {
     f.stroke([S.at(0.0, -0.05), S.at(0.15, 0.08), S.at(0.25, 0.2)], 2);
   } else if (PR) {
     // the hood's fall over the shoulders, cut to sit under the up-turned hood
-    f.part([S.at(-0.6, -0.04), S.at(0.0, -0.1), S.at(0.5, 0.0), S.at(0.6, 0.16), S.at(0.3, 0.26), S.at(0.0, 0.22), S.at(-0.4, 0.32), S.at(-0.8, 0.26), S.at(-0.85, 0.08)], { fill: woolD, tex: T('weave'), k: 0.7 });
+    f.part([S.at(-0.6, -0.04), S.at(0.0, -0.1), S.at(0.5, 0.0), S.at(0.6, 0.16), S.at(0.3, 0.26), S.at(0.0, 0.22), S.at(-0.4, 0.32), S.at(-0.8, 0.26), S.at(-0.85, 0.08)], { fill: '#34303e', tex: T('weave'), k: 0.7 });
     f.stroke([S.at(-0.5, 0.06), S.at(-0.3, 0.16), S.at(-0.2, 0.28)], 2.2);
   }
   const HC = AC ? add(R([338, 232]), [-4, 6]) : R([338, 232]), hA = CA ? 0.04 : 0.4 + th + (AC ? -0.06 : 0); // Catalyst: chin up, looking level along the arm at the sign
@@ -1535,13 +1637,14 @@ function elementalist(path, seed, el = 'fire') {
   f.bone('head');
   if (PR) {
     // hood shell behind the head
-    f.part(cF([[-0.7, 0.62], [-0.78, 0.0], [-0.6, -0.52], [-0.22, -0.76], [0.2, -0.72], [0.46, -0.5], [0.42, -0.2], [0.0, 0.2], [-0.3, 0.66]]), { fill: mix(woolD, '#000', 0.1), tex: T('weave'), k: 0.8 });
+    f.part(cF([[-0.7, 0.62], [-0.84, 0.0], [-0.84, -0.5], [-0.78, -0.86], [-0.62, -1.18, 1], [-0.34, -0.94], [0.2, -0.72], [0.46, -0.5], [0.42, -0.2], [0.0, 0.2], [-0.3, 0.66]]), { fill: '#2e2b36', tex: T('weave'), k: 0.8 });   // the pointed seer's hood, its peak slumped back
+    f.stroke(cF([[-0.62, -1.1], [-0.56, -0.86], [-0.6, -0.6]]), 1.8, '#15121a'); f.line(cF([[-0.8, -0.5], [-0.76, -0.86], [-0.64, -1.12]]), 1.2, '#5a5668', { op: 0.6 });
   }
   f.part(limb(S.at(0.15, -0.05), add(HC, [-6, 28]), 26, 24), { fill: skin, shade: 0.5 });
   B.head(f, HC, H, hA, {
-    skin, jaw: 0.92, chin: -0.01, nose: 1.12, hook: 0.3, mouth: CA ? 'grim' : 'set', squint: CA ? 0.0 : PR ? 0.55 : 0.05, browDown: CA ? -0.05 : -0.02, gaunt: true, age: true, glint: !PR,
+    skin, jaw: 0.92, chin: -0.01, nose: 1.12, hook: 0.3, mouth: CA ? 'grim' : 'set', squint: CA ? 0.0 : PR ? 0.2 : 0.05, browDown: CA ? -0.05 : -0.02, gaunt: true, age: true, glint: !PR,
     iris: PR ? '#b4b0a6' : '#2a1d10', eyeWhite: PR ? '#a89e8c' : undefined, hairCol: CA ? '#8d8272' : '#8a8170', beard: 'stubble', beardCol: '#6a6258', browCol: '#5a544a', noEar: !CA,
-    hair: CA ? [[-0.44, 0.12], [-0.42, -0.24], [-0.22, -0.5], [0.06, -0.55], [0.26, -0.46], [0.3, -0.36], [0.14, -0.38], [0.04, -0.3], [-0.06, -0.16], [-0.1, -0.08], [-0.17, -0.13], [-0.27, -0.1], [-0.3, 0.02], [-0.32, 0.16]] : [[-0.42, 0.0], [-0.38, -0.36], [-0.14, -0.57], [0.14, -0.57], [0.33, -0.42], [0.31, -0.3], [0.12, -0.36], [0.0, -0.3], [-0.06, -0.12], [-0.04, 0.12], [-0.02, 0.36], [-0.12, 0.42], [-0.3, 0.36], [-0.42, 0.2]],
+    hair: CA ? [[-0.44, 0.14], [-0.45, -0.12], [-0.4, -0.3], [-0.32, -0.36], [-0.3, -0.24], [-0.24, -0.12], [-0.2, -0.02], [-0.24, 0.08], [-0.32, 0.18]] : [[-0.42, 0.0], [-0.38, -0.36], [-0.14, -0.57], [0.14, -0.57], [0.33, -0.42], [0.31, -0.3], [0.12, -0.36], [0.0, -0.3], [-0.06, -0.12], [-0.04, 0.12], [-0.02, 0.36], [-0.12, 0.42], [-0.3, 0.36], [-0.42, 0.2]],
   });
   if (!CA) {
   f.line(cF([[-0.15, -0.55], [-0.2, -0.2], [-0.24, 0.3]]), 1.2, INK, { op: 0.6 });
@@ -1557,21 +1660,37 @@ function elementalist(path, seed, el = 'fire') {
     f.line(cF([[-0.2, -0.3], [-0.14, -0.26]]), 1.2, '#7a3a2a', { op: 0.8 }); // razor nick
   }
   if (AC) {   // a broad-brimmed felt hat for the road over the coif, its brim dipping with the bowed head
+    // a tall soft felt crown slumped forward, the brim turned up at the back and pinned there, a cord under the chin so
+    // it stays on the bowed head; course-papers and a jay's feather pushed into the band
     const felt = '#4a4034';
-    f.part(cF(ell([-0.04, -0.38], 0.92, 0.11, 0, 28)), { fill: mix(felt, '#000', 0.15), tex: T('mottle'), texOp: 0.4, shade: 0.35, k: 0.9 });   // the brim
-    f.part(cF([[-0.36, -0.38], [-0.38, -0.56], [-0.22, -0.7], [0.06, -0.72], [0.26, -0.6], [0.3, -0.4]]), { fill: felt, tex: T('mottle'), texOp: 0.4, shade: 0.4, k: 0.9 });   // the crown
-    f.part(cF([[-0.37, -0.36], [0.31, -0.37], [0.31, -0.46], [-0.38, -0.45]]), { fill: '#3a2a1c', shade: 0.35, inkW: 1, cast: false });   // its band
-    f.line(cF([[-0.92, -0.36], [-0.4, -0.28], [0.3, -0.28], [0.86, -0.38]]), 1.4, '#6a5c48', { op: 0.7 });   // the brim's lit near edge
-    f.stroke(cF([[-0.1, -0.76], [-0.06, -0.6]]), 1.6, '#2a2218');   // a pinch in the crown
-    f.line(cF([[0.8, -0.36], [0.9, -0.33]]), 1, '#2a2218', { op: 0.7 });
+    f.part(cF([[-0.34, -0.36], [-0.62, -0.44], [-0.74, -0.62], [-0.58, -0.6], [-0.34, -0.5]]), { fill: mix(felt, '#000', 0.25), tex: T('mottle'), texOp: 0.4, shade: 0.3, k: 0.8 });   // the brim turned up behind
+    f.part(cF([[-0.3, -0.4], [0.2, -0.44], [0.62, -0.42], [0.86, -0.34], [0.6, -0.27], [0.1, -0.28], [-0.32, -0.32]]), { fill: mix(felt, '#000', 0.15), tex: T('mottle'), texOp: 0.4, shade: 0.35, k: 0.9 });   // the brim in front
+    f.part(cF([[-0.36, -0.4], [-0.42, -0.62], [-0.38, -0.88], [-0.2, -1.04], [0.06, -1.02], [0.2, -0.9], [0.18, -0.74], [0.28, -0.6], [0.3, -0.42]]), { fill: felt, tex: T('mottle'), texOp: 0.4, shade: 0.4, k: 0.9 });   // the crown
+    f.stroke(cF([[-0.14, -1.0], [-0.1, -0.84], [-0.16, -0.66]]), 1.6, '#2a2218');   // its slump and dents
+    f.stroke(cF([[0.16, -0.86], [0.06, -0.78]]), 1.4, '#2a2218');
+    f.part(cF([[-0.38, -0.4], [0.31, -0.41], [0.29, -0.5], [-0.4, -0.5]]), { fill: '#3a2a1c', shade: 0.35, inkW: 1, cast: false });   // its band
+    f.line(cF([[-0.3, -0.31], [0.1, -0.3], [0.6, -0.29], [0.84, -0.34]]), 1.4, '#6a5c48', { op: 0.7 });   // the brim's lit near edge
+    f.line(cF([[-0.56, -0.5], [-0.5, -0.56]]), 2, '#8a8a80', { straight: true });   // the pin holding the turned-up back
+    f.line(cF([[-0.2, -0.46], [-0.34, -0.9], [-0.4, -1.08]]), 1.6, '#2a3a5a');   // a jay's feather in the band
+    for (let k = 0; k < 4; k++) f.line(cF([[-0.27 - k * 0.03, -0.62 - k * 0.1], [-0.2 - k * 0.03, -0.66 - k * 0.1]]), 1.2, k % 2 ? '#6a9ad0' : '#1e2030', { straight: true });
+    f.part(cF([[0.0, -0.44], [0.1, -0.66], [0.2, -0.64], [0.14, -0.44]]), { fill: '#d8c8a0', shade: 0.25, inkW: 0.9, cast: false });   // a course-paper tucked in the band
+    for (let k = 0; k < 3; k++) f.line(cF([[0.06 + k * 0.025, -0.5], [0.09 + k * 0.025, -0.62]]), 0.9, ink6[3], { op: 0.85, straight: true });   // written over, no ring
+    // the chin cord: from the band behind the ear, down the cheek and under the jaw
+    f.line(cF([[-0.3, -0.38], [-0.22, 0.0], [-0.06, 0.4], [0.12, 0.6]]), 1.3, '#3a2a1c', { op: 0.9 });
+  }
+  if (!PR) {   // the attuned course burning faintly in the eye: a pinpoint in the iris and a little light on the lid
+    glow(cF([[0.135, -0.058]])[0], 6, gcol, 0.6);
+    f.flat(cF(ell([0.136, -0.057], 0.011, 0.008, 0, 6)), mix(gcol, '#fff', 0.45), { op: 0.9 });
   }
   f.flat(cF(ell([0.12, 0.03], 0.07, 0.025, 0.1, 8)), '#3a1d24', { op: 0.35 });
   f.line(cF([[0.08, 0.13], [0.2, 0.17]]), 2, '#2f4f8f', { op: 0.7 });
   if (PR) {
     // the clouded eye: a milky film over the iris, the lid hanging lower over it; small, under the brow
-    f.flat(cF(ell([0.132, -0.056], 0.022, 0.012, 0, 8)), '#c8c6be', { op: 0.75 });
-    f.flat(cF(ell([0.14, -0.054], 0.01, 0.008, 0, 6)), '#9aa4aa', { op: 0.5 });
-    f.line(cF([[0.06, -0.064], [0.11, -0.074], [0.165, -0.066]]), 2, INK);
+    // milky white over the whole eye, no pupil, a faint split-light sheen on it: it shows as a pale spot even small
+    glow(cF([[0.134, -0.056]])[0], 6, '#e8f0ff', 0.45);
+    f.flat(cF(ell([0.134, -0.056], 0.03, 0.017, 0, 10)), '#e2e8ea', { op: 0.95 });
+    f.line(cF([[0.112, -0.062], [0.15, -0.05]]), 0.8, GLOW6[1], { op: 0.7, straight: true }); f.line(cF([[0.118, -0.05], [0.152, -0.044]]), 0.7, GLOW6[2], { op: 0.55, straight: true });
+    f.line(cF([[0.1, -0.072], [0.134, -0.078], [0.168, -0.068]]), 1.3, INK, { op: 0.9 });
   }
   if (CA) {
     // ward sigils inked on the face: a ring-and-bar on the brow, three ticks under the eye, a line down the jaw
@@ -1598,7 +1717,7 @@ function elementalist(path, seed, el = 'fire') {
     // hood front: deep shadow inside, then the rim framing the face
     f.flat(cF([[-0.3, -0.44], [-0.06, -0.52], [0.24, -0.46], [0.36, -0.34], [0.12, -0.38], [-0.14, -0.34], [-0.22, 0.0], [-0.18, 0.36], [-0.32, 0.42], [-0.38, 0.0]]), '#120e0c', { op: 0.85 });
     const rim = [[0.52, -0.32, 1], [0.46, -0.52], [0.2, -0.74], [-0.22, -0.78], [-0.62, -0.54], [-0.78, 0.0], [-0.74, 0.52], [-0.62, 0.92], [-0.2, 1.02], [0.2, 0.88], [0.32, 0.7, 1], [0.16, 0.62], [-0.08, 0.5], [-0.22, 0.3], [-0.28, 0.0], [-0.24, -0.32], [-0.08, -0.5], [0.14, -0.52], [0.36, -0.4]];
-    f.part(cF(rim), { fill: woolD, tex: T('weave'), texOp: 0.5, shadow: '#2a2418' });
+    f.part(cF(rim), { fill: '#3a3644', tex: T('weave'), texOp: 0.5, shadow: '#1a1820' });
     for (const l of [[[0.1, 0.72], [-0.1, 0.84], [-0.4, 0.86]], [[-0.3, 0.5], [-0.5, 0.62], [-0.56, 0.84]], [[-0.66, -0.2], [-0.7, 0.1], [-0.66, 0.4]]]) f.stroke(cF(l), 2, '#2a2418');
     // six course sigils embroidered in a ring round the face, linked by a couched thread: a halo of the Courses
     const hc = [0.0, -0.02], hr = 0.56, angs = [-62, -98, -134, -170, -206, -242];
@@ -1606,32 +1725,39 @@ function elementalist(path, seed, el = 'fire') {
     f.line(arc, 2.6, '#3a3022', { op: 0.6 }); f.line(arc, 1.4, '#b8ab8a', { dash: '2 1.6' });
     angs.forEach((a, k) => {
       const c = cF([[hc[0] + Math.cos(a * Math.PI / 180) * hr, hc[1] + Math.sin(a * Math.PI / 180) * hr * 1.08]])[0];
-      f.part(ell(c, 8.5, 8.5, 0, 14), { fill: mix(woolD, '#000', 0.25), shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false });
-      glyph(f, c, 6.2, ink6[k], k, 2.2);
+      f.part(ell(c, 8.5, 8.5, 0, 14), { fill: '#24212c', shade: 0.3, inkW: 1, inkHeavy: 1.2, cast: false, hatch: false });
+      glow(c, 11, GLOW6[k], 0.5);   // each sigil holds its course: lit from the thread, not a halo round the head
+      glyph(f, c, 6.2, k === 5 ? '#7a4a96' : ink6[k], k, 2.2);
       glyph(f, add(c, [-0.6, -0.6]), 6.2, mix(ink6[k], '#fff', 0.35), k, 0.7, { op: 0.7 }); // the thread's sheen
     });
   }
 
   // far forearm and the book
   if (CA) {
-    // the book shut and clamped in the crook of the far elbow against the belly
+    // a girdle book: the leather wrapper runs on past the boards into a tail knotted under the belt, so the book hangs
+    // upside down at the front hip and swings up to be read; both hands stay free for the ward
     f.bone('book');
-    const BKF = frame(BK, -0.35, 1);
-    f.part(BKF([[-26, -32], [24, -36], [28, 30], [-22, 34]]), { fill: '#5a2a1c', sharp: true, tex: T('mottle'), shade: 0.4 });
-    f.part(BKF([[24, -36], [33, -32], [37, 28], [28, 30]]), { fill: '#dccaa0', sharp: true, shade: 0.25, inkW: 1.1 }); // page edges
-    for (let k = 1; k < 3; k++) f.line(BKF([[24 + k * 3, -35], [28 + k * 3, 29]]), 0.7, '#7a6a48', { op: 0.7, straight: true });
-    f.line(BKF([[-20, -26], [18, -29], [22, 24], [-16, 28], [-20, -26]]), 1, '#2a120a', { straight: true, op: 0.8 });
-    f.line(BKF([[0, 30], [-4, 44], [2, 52]]), 2, '#b8341f'); // ribbon marker hanging out
+    const BKF = frame(BK, -0.12, 1), kt = S.at(0.6, 0.82);
+    const tail = [BKF([[-6, -30]])[0], lerp(BKF([[0, -34]])[0], kt, 0.5), kt];
+    f.line(tail, 9, INK); f.line(tail, 6.6, '#4a2c1c'); f.line(tail.map(q => add(q, [1.5, 0])), 1, '#7a5238', { op: 0.6 });
+    f.part(BKF([[-22, -28], [-8, -34], [10, -34], [24, -28], [22, 30], [-20, 32]]), { fill: '#4a2c1c', tex: T('mottle'), shade: 0.4, k: 0.7 });   // the wrapper
+    f.part(BKF([[-18, -24], [18, -26], [20, 26], [-16, 28]]), { fill: '#5a321e', sharp: true, tex: T('mottle'), shade: 0.4 });   // the board under it
+    f.part(BKF([[20, -26], [26, -24], [28, 24], [20, 26]]), { fill: '#dccaa0', sharp: true, shade: 0.25, inkW: 1 });   // the fore-edge
+    glowLine(BKF([[24, -20], [25, 20]]), 6, mix(gcol, '#fff4d0', 0.5), 0.55); f.line(BKF([[24, -18], [25, 18]]), 1, '#fff4d0', { op: 0.8, straight: true });
+    for (const [x, y] of [[-14, -20], [14, -22], [16, 22], [-12, 24]]) { const q = BKF([[x, y]])[0]; f.part([add(q, [0, -4]), add(q, [3, 0]), add(q, [0, 4]), add(q, [-3, 0])], { fill: '#6a6a62', shade: 0.3, inkW: 0.8, cast: false, sharp: true }); }   // iron corner bosses
+    f.line(BKF([[-2, -22], [-1, 22]]), 1, '#2a120a', { op: 0.6, straight: true });
+    f.part([add(kt, [-6, -4]), add(kt, [6, -6]), add(kt, [8, 4]), add(kt, [-5, 6])], { fill: '#4a2c1c', shade: 0.4, inkW: 1.1, cast: false });   // the knot over the belt
   }
   f.bone('forearm_f');
   if (CA) {
     // sleeve shoved up to the elbow: a thick roll of wool, then the bare thin forearm written over with wards
-    f.part(limb(EF, WF, 30, 22, { p: [[0.35, 0.18, 0.2]], q: [[0.6, -0.12, 0.15]] }), { fill: skin, shade: 0.45, tex: T('mottle'), texOp: 0.4 });
-    f.part(limb(lp(EF, WF, 0.6), add(WF, [2, -1]), 20, 17), { fill: mix(skin, '#2f4f8f', 0.25), shade: 0.45, tex: T('mottle'), cast: false });
-    for (let k = 0; k < 3; k++) glyph(f, lp(EF, WF, 0.24 + k * 0.17, k % 2 ? -2 : 2), 5.4, ink6[(k * 2) % 6], (k * 2) % 6, 1.8);
-    f.line([lp(EF, WF, 0.12, 10), lp(EF, WF, 0.6, 9)], 1, ink6[5], { op: 0.8 });
-    f.part(plate(EF, WF, -0.12, 0.16, 38, 34, { bow: 3 }), { fill: linenD, tex: T('weave'), shade: 0.45 }); // the shirt sleeve rolled to the elbow
-    f.line([lp(EF, WF, 0.02, 17), lp(EF, WF, 0.04, -16)], 1.6, '#2a2016', { op: 0.8 });
+    // (diagonal limbs: low shade, or the part shader throws the whole forearm into shadow and it reads as cloth)
+    f.part([lp(EF, WF, 0.0, 14), lp(EF, WF, 0.3, 16), lp(EF, WF, 0.7, 11), lp(EF, WF, 1.0, 9), lp(EF, WF, 1.0, -9), lp(EF, WF, 0.6, -11), lp(EF, WF, 0.25, -13), lp(EF, WF, 0.0, -13)], { fill: skinCA, shade: 0.16, tex: T('mottle'), texOp: 0.25 });
+    f.part(limb(lp(EF, WF, 0.72), add(WF, [2, -1]), 18, 17), { fill: mix(skinCA, '#2f4f8f', 0.22), shade: 0.16, tex: T('mottle'), cast: false });
+    for (let k = 0; k < 3; k++) { const c = lp(EF, WF, 0.26 + k * 0.17, k % 2 ? -2 : 2), i = (k * 2) % 6; glow(c, 8, GLOW6[i], 0.45); glyph(f, c, 5.4, ink6[i], i, 1.8); }
+    f.line([lp(EF, WF, 0.14, 10), lp(EF, WF, 0.6, 9)], 1, ink6[5], { op: 0.8 });
+    veins(EF, WF, -1, 0.5);
+    sleeveRoll(EF, WF, linenD);
   } else {
     f.part(limb(EF, WF, 32, 24, { folds: [[0.3, 'q', 0.25]] }), { fill: woolD, tex: T('weave') });
     f.part(limb(lp(EF, WF, 0.7), add(WF, [2, -1]), 18, 16), { fill: mix(skin, '#2f4f8f', 0.25), shade: 0.45, tex: T('mottle'), cast: false });
@@ -1646,34 +1772,58 @@ function elementalist(path, seed, el = 'fire') {
   f.part(Rp([[374, 318], [416, 308], [422, 314], [384, 322]]), { fill: '#e4d6b0', sharp: true, shade: 0.2, inkW: 1.1 });
   f.part([cT, sT, sB, cB], { fill: '#5a2a1c', sharp: true, tex: T('mottle'), shade: 0.4 });
   f.line(Rp([add([380, 322], [6, 6]), add([420, 312], [-6, 6]), add([432, 398], [-6, -6]), add([390, 406], [6, -6]), add([380, 322], [6, 6])]), 1.1, '#2a120a', { straight: true, op: 0.8 });
-  f.flat(ell(lerp(lerp(cT, sT, 0.5), lerp(cB, sB, 0.5), 0.5), 9, 12, 0.12 + th, 10), '#3a160c', { op: 0.7 });
+  { const m = lerp(lerp(cT, sT, 0.5), lerp(cB, sB, 0.5), 0.5), u = rot([0, -13], th), v = rot([9, 0], th);   // an iron lozenge boss on the cover, angular so it never reads as an eye
+    f.part([add(m, u), add(m, v), sub(m, u), sub(m, v)], { fill: '#5a5a54', shade: 0.35, inkW: 1.1, cast: false, sharp: true });
+    f.line([add(m, u), sub(m, u)], 0.9, '#2a2a28', { op: 0.7, straight: true }); }
+  // the pages lit from inside: the grimoire is working, a thin warm light along the fore-edge
+  glowLine(Rp([[378, 326], [388, 404]]), 7, mix(gcol, '#fff4d0', 0.5), 0.55);
+  f.line(Rp([[379, 330], [388, 400]]), 1.2, '#fff4d0', { op: 0.8, straight: true });
   for (const [c0, sg] of [[[380, 322], 1], [[390, 406], -1]]) f.part(Rp([c0, add(c0, [10, -2]), add(c0, [11, sg * 10]), add(c0, [1, sg * 12])]), { fill: '#6e6a62', sharp: true, inkW: 1 });
   f.part(Rp([[420, 312], [430, 314], [442, 396], [432, 398]]), { fill: '#4a2216', sharp: true, shade: 0.35, inkW: 1.3 });
   for (let k = 0; k < 4; k++) { const a = lerp([420, 312], [432, 398], 0.15 + k * 0.23); f.line(Rp([a, add(a, [11, 1])]), 2.4, '#2a120a', { straight: true }); }
   f.line(Rp([[386, 322], [380, 352], [386, 376], [380, 398]]), 2, '#b8341f');
   f.part(Rp([[384, 318], [396, 284], [410, 278], [404, 314]]), { fill: '#e6d9b8', shade: 0.3, inkW: 1 });
+  // a grimoire is never set down: chained from an iron staple at its foot to a hook on the belt
+  { const st = R([388, 410]), hk2 = S.at(0.55, 0.82);
+    f.line([add(st, [-3, -2]), add(st, [-3, 4]), add(st, [3, 4]), add(st, [3, -2])], 1.8, '#3a3a36');
+    chainRun(add(st, [0, 4]), add(hk2, [0, -2]), 14);
+    f.line([add(hk2, [-3, -6]), add(hk2, [-3, 0]), add(hk2, [1, 2])], 2, '#3a3a36'); }
   }
   f.bone('hand_f');
   if (CA) B.hand(f, WF, -0.85, 21, mix(skin, '#2f4f8f', 0.15), { spread: 0.85, curl: 0.12, fingerCols: [mix(skin, ink6[5], 0.4), mix(skin, ink6[4], 0.4), mix(skin, ink6[3], 0.4), mix(skin, ink6[2], 0.4)], tipCols: [ink6[5], ink6[4], ink6[3], ink6[2]], thumbTip: ink6[1] }); // thrown out mid-ward, fingers splayed
   else B.hand(f, R([412, 414]), -0.22 + th, 20, skin, { spread: 0.15, curl: -0.55, tipCols: [ink6[3], ink6[4], ink6[5], ink6[5]] });
+  if (CA) {
+    // the ward he is throwing: three written course-slips torn loose and turning in the air off the splayed fingers,
+    // each lit at its written sigil (no rings: the slips' marks are strokes, so nothing reads as an eye)
+    for (const [dx, dy, a, i] of [[30, -36, 0.5, 3], [44, 4, -0.4, 4], [24, 34, 0.9, 1]]) {
+      const c = add(WF, [dx, dy]), P = frame(c, a, 1), cu = (f.r() - 0.5) * 4;
+      glow(c, 10, GLOW6[i], 0.4);
+      f.part(P([[-7, -9], [6, -10 + cu], [8, 9], [-6, 10 - cu]]), { fill: '#d8c8a0', shade: 0.2, inkW: 1, cast: false, k: 0.6 });
+      f.line(P([[-4, -5], [0, -2], [-2, 2], [3, 5]]), 1.3, ink6[i], { straight: true }); f.line(P([[-4, 6], [4, 4]]), 0.9, '#4a3a2a', { op: 0.6, straight: true });
+      f.line(P([[-7, 10 - cu], [-9, 13], [-5, 14]]), 0.8, '#6a5a40', { op: 0.6 });   // its torn edge
+    }
+  }
 
   // near arm
   f.bone('upperarm_n');
-  f.part(limb(SN, EN, 40, 36, { p: [[0.5, 0.18, 0.2]], q: [[0.3, 0.1, 0.2]], folds: [[0.85, 'q', 0.3], [0.45, 'p', 0.2]] }), { fill: CA ? linen : wool, tex: T('weave') });
-  if (CA) { f.part(ell(add(SN, [4, 2]), 22, 18, -0.4, 12), { fill: gown, tex: T('weave'), shade: 0.45 }); f.line([lp(SN, EN, 0.1, -18), lp(SN, EN, 0.16, 16)], 1.6, '#1e1814', { op: 0.8 }); }   // the gown's armhole: the shirt sleeve comes out of it
+  f.part(limb(SN, EN, 40, 36, { p: [[0.5, 0.18, 0.2]], q: [[0.3, 0.1, 0.2]], folds: [[0.85, 'q', 0.3], [0.45, 'p', 0.2]] }), { fill: CA ? linen : wool, tex: T('weave'), shade: CA ? 0.25 : undefined });
+  if (CA) {   // the gown's armhole: its shoulder seam lies over the top of the arm, the shirt sleeve billows out below it
+    f.part([lp(SN, EN, -0.1, 22), lp(SN, EN, -0.14, 0), lp(SN, EN, -0.08, -20), lp(SN, EN, 0.08, -21), lp(SN, EN, 0.16, -8), lp(SN, EN, 0.13, 6), lp(SN, EN, 0.06, 20)], { fill: gown, tex: T('weave'), shade: 0.3, k: 0.7 });
+    f.line([lp(SN, EN, 0.08, -21), lp(SN, EN, 0.16, -8), lp(SN, EN, 0.13, 6), lp(SN, EN, 0.06, 20)], 1.4, '#a89c82', { op: 0.4 });
+    for (const [t, o] of [[0.32, -14], [0.5, -16], [0.68, -12]]) f.line([lp(SN, EN, t, o), lp(SN, EN, t + 0.1, o + 10), lp(SN, EN, t + 0.12, o + 22)], 1.3, '#8a7e66', { op: 0.75 });   // soft folds in the linen
+  }
   f.stroke([lp(SN, EN, 0.6, -14), lp(SN, EN, 0.72, -2), lp(SN, EN, 0.86, 8)], 2);
   f.bone('forearm_n');
   if (CA) {
     // bare forearm with the ward sigils written up it in all six inks; the rolled sleeve sits at the elbow
-    const fd = f.part(limb(EN, WN, 30, 20, { p: [[0.3, 0.2, 0.2]], q: [[0.55, -0.1, 0.15]] }), { fill: skin, shade: 0.45, tex: T('mottle'), texOp: 0.4 });
-    f.line([lp(EN, WN, 0.15, -6), lp(EN, WN, 0.8, -4)], 1, mix(skin, '#000', 0.4), { op: 0.5 }); // the ulna's edge
-    for (let k = 0; k < 4; k++) glyph(f, lp(EN, WN, 0.2 + k * 0.16, k % 2 ? 3 : -2), 5.6, ink6[k + 1], k + 1, 1.9);
+    f.part([lp(EN, WN, 0.0, 15), lp(EN, WN, 0.3, 17), lp(EN, WN, 0.7, 12), lp(EN, WN, 1.0, 9), lp(EN, WN, 1.0, -9), lp(EN, WN, 0.6, -11), lp(EN, WN, 0.25, -14), lp(EN, WN, 0.0, -14)], { fill: skinCA, shade: 0.16, tex: T('mottle'), texOp: 0.25 });
+    f.line([lp(EN, WN, 0.15, -8), lp(EN, WN, 0.8, -6)], 1, mix(skinCA, '#000', 0.4), { op: 0.5 }); // the ulna's edge
+    for (let k = 0; k < 4; k++) { const c = lp(EN, WN, 0.22 + k * 0.16, k % 2 ? 3 : -2); glow(c, 8, GLOW6[k + 1], 0.45); glyph(f, c, 5.6, ink6[k + 1], k + 1, 1.9); }
     f.line([lp(EN, WN, 0.1, 9), lp(EN, WN, 0.5, 10), lp(EN, WN, 0.9, 8)], 1.1, ink6[0], { op: 0.9 });
     f.line([lp(EN, WN, 0.12, -10), lp(EN, WN, 0.72, -9)], 1, ink6[5], { op: 0.85, dash: '4 2' });
-    f.part(limb(lp(EN, WN, 0.82), WN, 18, 16), { fill: mix(skin, '#2f4f8f', 0.35), shade: 0.45, tex: T('mottle'), cast: false });
-    f.part(plate(EN, WN, -0.14, 0.2, 42, 36, { bow: 3 }), { fill: linen, tex: T('weave'), shade: 0.45 }); // the shirt sleeve rolled to the elbow
-    f.line([lp(EN, WN, 0.0, 19), lp(EN, WN, 0.03, -18)], 1.8, '#2a2016', { op: 0.8 });
-    f.line([lp(EN, WN, 0.1, 18), lp(EN, WN, 0.13, -17)], 1.2, '#2a2016', { op: 0.6 });
+    f.part(limb(lp(EN, WN, 0.84), WN, 17, 16), { fill: mix(skinCA, '#2f4f8f', 0.3), shade: 0.16, tex: T('mottle'), cast: false });
+    veins(EN, WN, 1, 0.5);
+    sleeveRoll(EN, WN, linen);
   } else {
     const sleeve = [lp(EN, WN, -0.08, 18), lp(EN, WN, 0.4, 19), lp(EN, WN, 0.78, 21), [WN[0] - 10, WN[1] - 20, 1], [WN[0] - 4, WN[1] + 4], [WN[0] - 14, WN[1] + 36], [WN[0] - 26, WN[1] + 66, 1], [WN[0] - 52, WN[1] + 72], [EN[0] + 26, EN[1] + 44], [EN[0] - 2, EN[1] + 20], lp(EN, WN, -0.12, -14)];
     f.part(sleeve, { fill: wool, tex: T('weave'), k: 0.8 });
@@ -1683,6 +1833,7 @@ function elementalist(path, seed, el = 'fire') {
     f.line([[WN[0] - 50, WN[1] + 70], [WN[0] - 28, WN[1] + 64]], 1, '#cfc3a8', { op: 0.5, dash: '2 2' });
     f.flat(ell([WN[0] - 30, WN[1] + 46], 7, 4, 0.4, 8), '#2f4f8f', { op: 0.5 });
     f.part(limb(lp(EN, WN, 0.82), WN, 20, 18), { fill: mix(skin, '#2f4f8f', 0.35), shade: 0.45, tex: T('mottle'), cast: false });
+    veins(EN, WN, 1, 0.84);
   }
   f.bone('sign');
   if (el === 'fire') fireSign(f, SG, ink6); else sign(f, SG, el, ink6); // the attuned course (data/rigs_li variants)
