@@ -1,0 +1,40 @@
+# Relic icon pass: state and how to resume
+
+Owner rulings (Cole, 2026-12-16): draw all 79 new relics in the Claude Doc "Ostium relics: the new set"
+(https://claude.ai/artifact/7Zbhvh1pr5EQsdapR6keEs) at the Ironbound card bar, then redo the 24 old relic icons to match.
+The director may change any look line that breaks a house rule and lists each change (RELICS.md "Look change").
+An independent reviewer grades each batch until every relic is A-; Cole then sees one sheet per batch; icons are
+committed to living-ink only after he passes that sheet.
+
+## Pipeline
+- Staging: /home/claude/stage holds symlinks to art/party/* plus `cards` -> tools/art/cards (node needs
+  NODE_PRESERVE_SYMLINKS=1 and --preserve-symlinks --preserve-symlinks-main). Recreate with:
+  `mkdir -p /home/claude/stage && cd /home/claude/stage && for f in /home/claude/ostium/art/party/*; do ln -sf "$f" .; done && rm -f cards && ln -s /home/claude/ostium/tools/art/cards cards`
+- /home/claude/rl.sh [ids]: rl_build.js (SVG, object only, padded canvas) -> rl_grade.py (cut out, grade, frame, shadow,
+  512 master + 128 game copy) into /tmp/rl/outN. Sheets: rl_sheet.py. Reviewer brief template: REVIEW_RELICS.md.
+- Helpers read HELPER_BRIEF.md, FAULTS.md (every recurring rejection), RELICS.md, TOOLS.md.
+- Batch files: rl_defs_hoard.js (batch 1), rl_defs_b2.js (batch 2), rl_defs_b<N>.js for later batches.
+
+## State (2026-12-17, evening)
+- Batch 1 (rl_defs_hoard.js): ALL 8 cleared at A- (token last, r15). Sheet sent to Cole (relics_batch1_hoard.png); awaiting his pass before commit.
+  Look changes laid as suggestions in the Claude Doc (signet silver, token turned, wick pricket, astrolabe disc, Figurehead's Eye -> Hand rename).
+- Batch 2 (rl_defs_b2.js): ALL 8 cleared (weathervane last, b2r11). Sheet sent to Cole (relics_batch2_hoard.png); arm-ring look change laid as a doc suggestion.
+- Batch 3 (rl_defs_b3.js): round 2 review running.
+- Batch 4 (rl_defs_b4.js): being drawn.
+- Batches 5-10 (47 relics) not started. Delivery sheets: /tmp/rl/deliver/. Old 24 redo not started. Nothing committed.
+- Review findings per round: /tmp/rl/review/*_findings.md. rl_build loads each batch file on its own (a half-saved file only warns).
+
+## 2026-12-17 late
+- Batches 1-2: cleared, sheets sent to Cole (awaiting his pass).
+- Batch 3: ALL 8 CLEARED; sheet relics_batch3.png sent; doc suggestions for lens, candle, penny.
+- Batch 4: ALL 8 CLEARED; sheet relics_batch4.png sent to Cole; doc suggestions laid for the dish and bridle look changes.
+- Batch 5 (rl_defs_b5.js): hangman's knot cleared; the other seven in review round 2.
+- Batch 6: ALL 8 CLEARED; sheet relics_batch6.png sent.
+- Batch 8: ALL 8 CLEARED; sheet sent. Batch 7: ALL 8 CLEARED; sheet sent.
+- Batches 9-10 not started.
+
+## 2026-12-17 end of day
+- ALL 79 new relics cleared at A- by the independent reviewer. Delivery sheets /tmp/rl/deliver/relics_batch1_hoard.png, relics_batch2_hoard.png, relics_batch3..10.png sent to Cole. Look changes laid as suggestions in the doc.
+- Nothing committed: waiting for Cole to pass the sheets. On pass: copy /tmp/rl/outN/128/<id>.png (and 512 masters if wanted) to assets/art/icons/, commit to living-ink with a Patch-Note.
+- Then: redo the existing 24 relic icons to this bar.
+- Masters (512 + 128/) and delivery sheets copied to /home/claude/rl_masters/ (outside /tmp). The defs regenerate every master via /home/claude/rl.sh.
