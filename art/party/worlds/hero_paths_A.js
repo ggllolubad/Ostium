@@ -121,13 +121,25 @@ function bulwark(path, seed) {
   //   Thornguard    a sackcloth penitent's hood over the helm with a crown of iron thorns, the arm plates stripped to a
   //                 hair shirt bound with barbed iron bands, a penance chain wound round him and a stone dragged behind
   const lin = '#cbbf9f', fur = '#6a5d4c', furD = '#463c32', sack = '#7a6a52', sackD = '#5a4c3a';
-  // a chain seen side-on: dark core, link bars alternating along it (no ring shapes)
-  const chain = (pts, w = 6) => { f.line(pts, w + 2.4, INK); f.line(pts, w, '#4e5155'); for (const q of along(pts, w * 1.1)) { const i = Math.round(E.len(sub(q.p, pts[0])) / (w * 1.1)); if (i % 2) f.line([add(q.p, mul(q.n, -w * 0.55)), add(q.p, mul(q.n, w * 0.55))], 1.4, '#22252a', { straight: true }); else f.line([add(q.p, mul(q.d, -w * 0.4)), add(q.p, mul(q.d, w * 0.4))], 1.6, '#8a8e92', { straight: true, op: 0.9 }); } };
+  // a chain seen side-on: links alternate between rings seen face-on (open, the gap showing through) and rings seen
+  // edge-on (short bars), each threaded through the last
+  const chain = (pts, w = 6) => { const L = w * 1.5; let i = 0; for (const q of along(pts, L)) { i++; if (i % 2) { const e = ell(q.p, L * 0.7, w * 0.52, Math.atan2(q.d[1], q.d[0]), 12); f.line([...e, e[0]], 3.4, INK); f.line([...e, e[0]], 1.9, '#5e6266'); f.line(e.slice(7, 11), 1, '#a8acb0', { op: 0.8 }); } else { const p0 = add(q.p, mul(q.d, -L * 0.62)), p1 = add(q.p, mul(q.d, L * 0.62)); f.line([p0, p1], w * 0.5 + 2.4, INK, { straight: true }); f.line([p0, p1], w * 0.5, '#4e5155', { straight: true }); f.line([add(p0, mul(q.n, -0.8)), add(p1, mul(q.n, -0.8))], 0.9, '#9a9ea2', { straight: true, op: 0.8 }); } } };
+  const pip = (p, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const clipTo = (poly, draw) => { const i0 = f.out.length; draw(); const body = f.out.splice(i0).join('\n'); const id = f.id('ck'); f.defs.push(`<clipPath id="${id}"><path d="M${poly.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L')}Z"/></clipPath>`); f.raw(`<g clip-path="url(#${id})">${body}</g>`); };
+  // a fur lock hanging from p: a tapered clump, dark at the root, its tip catching the light
+  const lock = (p, l, w, col, sway = 0) => { f.part([add(p, [-w / 2, 0]), add(p, [-w * 0.36 + sway * 0.3, l * 0.6]), [...add(p, [sway, l]), 1], add(p, [w * 0.3 + sway * 0.4, l * 0.55]), add(p, [w / 2, 0])], { fill: col, shade: 0.4, inkW: 0.55, inkHeavy: 0.9, cast: false, hatch: false, k: 0.6 }); f.line([add(p, [sway * 0.45 - 1, l * 0.5]), add(p, [sway * 0.9, l * 0.92])], 1.3, mix(col, '#e8e0d0', 0.45), { op: 0.85 }); };
+  // a bare upper arm under cloth: deltoid capping the shoulder, biceps before and triceps behind, narrowing to the elbow
+  const ARM = { a: 50, b: 32, p: [[0.1, 0.22, 0.1], [0.4, 0.1, 0.15]], q: [[0.14, 0.14, 0.1], [0.5, 0.2, 0.14]] };
+  const bump = (arr, t) => arr.reduce((s, [bt, amp, sg]) => s + amp * Math.exp(-((t - bt) ** 2) / (2 * sg * sg)), 0);
+  const armW = (t, sd) => (ARM.a + (ARM.b - ARM.a) * t) / 2 * (1 + bump(sd > 0 ? ARM.p : ARM.q, t));
+  const armAt = (t, sd, k = 1) => lp(SN, EN, t, sd * armW(t, sd) * k);   // sd +1 back (P side), -1 front
+  // an iron band wrapping the arm at t: only its near half shows, bowing down the arm as it comes round toward us
+  const wrapBand = (a, b, t, hw, w = 4.4, sag = 5) => { const d = E.norm(sub(b, a)), n = [-d[1], d[0]], c = lerp(a, b, t), arc = []; for (let i = 0; i <= 10; i++) { const th = Math.PI * i / 10; arc.push(add(c, add(mul(n, Math.cos(th) * hw), mul(d, Math.sin(th) * sag)))); } f.line(arc, w + 2.2, INK); f.line(arc, w, '#4e5155'); f.line(arc.slice(1, 7).map(p => add(p, mul(d, -w * 0.25))), 1, '#9a9ea2', { op: 0.75 }); return { arc, d, n }; };
   f.bone('torso');
   if (LB) {
     // the company's banner on a broken pole, its socket strapped to his back: the last colours of a lost garrison.
     // The cloth hangs from a crossbar, burnt and shot through, the abbey door faded on it
-    const pb = S.at(-0.72, 0.62), pt = add(S.at(-0.85, -0.6), [-46, -120]), pd = E.norm(sub(pt, pb));
+    const pb = S.at(-0.72, 0.62), pt = add(S.at(-0.85, -0.6), [-70, -80]), pd = E.norm(sub(pt, pb));
     f.part(limb(pb, pt, 10, 8, { steps: 8, capB: false }), { fill: '#4a3424', tex: T('wood'), shade: 0.4 });
     f.part([add(pt, [-5, 2]), add(pt, [-2, -10]), add(pt, [1, -4]), add(pt, [4, -14]), add(pt, [6, 2])], { fill: '#b8986a', shade: 0.3, inkW: 1.1, cast: false });   // splintered top
     const cb0 = add(lerp(pb, pt, 0.86), [-44, 4]), cb1 = add(lerp(pb, pt, 0.86), [40, -2]);
@@ -144,26 +156,39 @@ function bulwark(path, seed) {
     for (const t of [0.04, 0.2]) { const q = lerp(pb, pt, t); f.line([add(q, [-12, 4]), add(q, [12, -4])], 4, '#2e2016', { straight: true }); }
   }
   if (IW) {
-    // a long wolf-fur cloak from the shoulders to the calves, hanging behind him and spreading past his back
-    const ck = [S.at(-0.4, -0.24), S.at(-0.95, -0.05), S.at(-1.25, 0.5), [140, 560], [118, 660, 1], [142, 652], [160, 676, 1], [186, 660], [212, 682, 1], [238, 662], S.at(0.0, 1.25), S.at(0.1, 0.3)];
-    f.part(ck, { fill: furD, shade: 0.45, tex: T('hatch'), texOp: 0.2, shadow: '#2a241e', k: 0.85 });
-    for (let i = 0; i < 46; i++) { const q = lerp(lerp(S.at(-1.05, 0.2), [150, 620], f.r()), lerp(S.at(-0.5, 0.4), [235, 640], f.r()), f.r()), l = 12 + f.r() * 14; f.stroke([q, add(q, [-2 + f.r() * 3, l * 0.5]), add(q, [-3 + f.r() * 3, l])], 3, i % 3 ? '#3a3229' : '#7a6c58'); }
+    // a long wolf-fur cloak from the shoulders to the calves, hanging behind him and spreading past his back: the pelts
+    // shingled in clumped locks that hang plumb, lighter at the tips, the hem ragged with them
+    const ck = [S.at(-0.4, -0.24), S.at(-0.95, -0.05), S.at(-1.25, 0.5), [136, 590], [118, 668, 1], [128, 660], [136, 684, 1], [148, 664], [160, 692, 1], [172, 668], [186, 686, 1], [198, 664], [212, 690, 1], [224, 666], [240, 678, 1], [250, 650], S.at(0.0, 1.25), S.at(0.1, 0.3)];
+    f.part(ck, { fill: furD, shade: 0.45, hatch: false, shadow: '#2a241e', k: 0.85 });
+    clipTo(ck, () => {
+      for (let y = 680; y >= 176; y -= 12) for (let x = 100 + f.r() * 8; x < 300; x += 8 + f.r() * 7) {
+        const p = [x + (f.r() - 0.5) * 6, y + (f.r() - 0.5) * 10]; if (!pip(add(p, [0, 12]), ck)) continue;
+        lock(p, 24 + f.r() * 14, 8 + f.r() * 5, [furD, fur, '#5a4e40', '#7a6c58'][Math.floor(f.r() * 4)], (f.r() - 0.5) * 9);
+      }
+      f.flat([S.at(-1.25, 0.5), [136, 590], [150, 680], [200, 690], [212, 560], S.at(-0.95, 0.5)], '#1a1612', { op: 0.25 });   // the fold of the cloak in its own shadow
+    });
+    for (const [x, y] of [[118, 668], [136, 684], [160, 692], [186, 686], [212, 690], [240, 678]]) lock([x - 2, y - 18], 22, 9, fur, -2);   // the hem's longest locks
     rime(f, [S.at(-0.95, -0.04), S.at(-1.15, 0.3), S.at(-1.24, 0.5)], 8, [-1, -0.2]);
   }
   if (TG) {
-    // the penance stone: a broken millstone quarter, dragged on a chain from over his near shoulder, hanging behind his
-    // near hip; the chain's back run goes down his back to it
-    const st = S.at(-1.15, 1.25);
-    f.part([add(st, [-30, -22]), add(st, [12, -30]), add(st, [30, -8]), add(st, [26, 22]), add(st, [-6, 30]), add(st, [-32, 14])], { fill: '#6a6660', tex: T('mottle'), texOp: 0.6, shade: 0.45, k: 0.6 });
-    for (const [a, b] of [[[-20, -8], [8, -18]], [[-14, 12], [18, 4]], [[-4, -24], [-8, 22]]]) f.line([add(st, a), add(st, b)], 1.2, '#3a3834', { op: 0.6 });
-    chain([S.at(-0.55, -0.02), S.at(-0.95, 0.3), S.at(-1.1, 0.7), add(st, [-6, -26])], 6);
-    chain([add(st, [-26, -14]), add(st, [-10, 4]), add(st, [22, -10])], 5);   // wound round the stone
+    // the penance stone: a broken millstone quarter dragged along the ground behind his near heel on a chain that runs
+    // over his near shoulder and down his back, then pulls taut from his hip to the stone
+    const st = [100, 768];
+    f.flat(ell([102, 792], 40, 5, 0, 12), '#000', { op: 0.35 });
+    f.part([add(st, [-30, -18]), add(st, [8, -28]), add(st, [30, -10]), add(st, [32, 20]), add(st, [-4, 23]), add(st, [-34, 18])], { fill: '#6a6660', tex: T('mottle'), texOp: 0.6, shade: 0.45, k: 0.6 });
+    f.line([add(st, [8, -28]), add(st, [12, 4]), add(st, [32, 20])], 1.2, '#3a3834', { op: 0.6 });   // the quarter's cut faces
+    f.line([add(st, [-30, -16]), add(st, [6, -26])], 1.4, '#a8a49c', { op: 0.6 });
+    for (const [a, b] of [[[-22, -2], [6, -12]], [[-14, 12], [8, 8]]]) f.line([add(st, a), add(st, b)], 1.1, '#3a3834', { op: 0.5 });
+    f.flat([add(st, [-36, 20]), add(st, [-50, 22]), add(st, [-70, 24]), add(st, [-70, 26]), add(st, [-34, 24])], '#2a2014', { op: 0.5 });   // the furrow it has dragged
+    chain([S.at(-0.55, -0.02), S.at(-0.8, 0.25), S.at(-0.92, 0.6), S.at(-0.96, 0.92)], 6);
+    chain([S.at(-0.96, 0.92), [176, 560], [140, 660], [118, 724], add(st, [4, -26])], 6);
+    chain([add(st, [-26, -12]), add(st, [-8, 2]), add(st, [24, -8])], 5);   // wound round the stone
   }
 
   f.bone('upperarm_f');
   f.part(limb(SF, EF, 44, 36, { q: [[0.4, 0.15, 0.2]] }), { fill: TG ? '#3d3127' : gamb, tex: T(TG ? 'mottle' : 'quilt') });
   if (!TG) f.part(plate(SF, EF, 0.15, 0.75, 46, 40), { fill: steelD });
-  else for (const t of [0.3, 0.62]) { f.line([lp(SF, EF, t, -23), lp(SF, EF, t + 0.04, 23)], 6, INK); f.line([lp(SF, EF, t, -22), lp(SF, EF, t + 0.04, 22)], 4, '#4e5155'); }
+  else for (const t of [0.3, 0.62]) wrapBand(SF, EF, t, 22, 4, 4);
   if (TG) for (let i = 0; i < 3; i++) barb(f, lp(SF, EF, 0.25 + i * 0.22, 20), E.norm(add([-(EF[1] - SF[1]), EF[0] - SF[0]], [0, 0])), 12, 7, barbC);
 
   // far leg
@@ -243,17 +268,11 @@ function bulwark(path, seed) {
     for (let i = 0; i < 4; i++) { const q = lerp(S.at(0.55, 0.44), S.at(0.57, 0.6), i / 3); f.line([add(q, [-5, -2]), add(q, [5, 2])], 1.2, '#9a9a96', { straight: true }); }
     f.spatter(S.at(0.4, 0.5), 26, 14);
   }
-  if (TG) {
-    // the hair shirt's frayed collar standing up out of the gambeson and over the breastplate's neck edge
-    const hs = [S.at(0.12, -0.02), S.at(0.4, 0.0), S.at(0.66, 0.06), S.at(0.78, 0.14), S.at(0.74, 0.2), S.at(0.5, 0.17), S.at(0.25, 0.14), S.at(0.1, 0.1)];
-    f.part(hs, { fill: '#5e4c3a', tex: T('mottle'), texOp: 0.7, shade: 0.4, k: 0.6, shadow: '#2a2018' });
-    for (let i = 0; i < 40; i++) { const t = f.r(), q = lerp(S.at(0.14 + t * 0.6, 0.0 + t * 0.06), S.at(0.12 + t * 0.6, 0.15 + t * 0.04), f.r()); const a = -1.4 + f.r() * 2.6; f.line([q, add(q, rot([4 + f.r() * 4, 0], a))], 0.9, i % 3 ? '#1e1610' : '#a8957a', { straight: true, op: 0.85 }); }
-    for (let i = 0; i < 12; i++) { const q = lerp(S.at(0.2, 0.15), S.at(0.76, 0.2), i / 11); f.line([q, add(q, [(f.r() - 0.5) * 5, 5 + f.r() * 5])], 1.1, i % 2 ? '#2a2018' : '#7a6650', { straight: true }); }
-  }
   if (TG) {   // the penance chain wound twice round his body, crossing the breastplate, padlocked at the front
     chain([S.at(-0.6, 0.22), S.at(0.0, 0.34), S.at(0.6, 0.44), S.at(0.86, 0.5)], 6);
     chain([S.at(-0.66, 0.5), S.at(0.0, 0.56), S.at(0.6, 0.6), S.at(0.84, 0.62)], 6);
-    const lk = S.at(0.45, 0.47); f.part([add(lk, [-7, -2]), add(lk, [7, -2]), add(lk, [7, 12]), add(lk, [-7, 12])], { fill: '#3a3c40', shade: 0.4, inkW: 1.2, sharp: true }); f.line([add(lk, [-4, -2]), add(lk, [-4, -8]), add(lk, [4, -8]), add(lk, [4, -2])], 2.2, '#3a3c40'); f.flat([add(lk, [-1, 3]), add(lk, [1, 3]), add(lk, [1, 8]), add(lk, [-1, 8])], '#0a0a0a');
+    const lk = S.at(0.45, 0.48); f.line([add(lk, [-5, 0]), add(lk, [-5, -9]), add(lk, [0, -13]), add(lk, [5, -9]), add(lk, [5, 0])], 4.6, INK); f.line([add(lk, [-5, 0]), add(lk, [-5, -9]), add(lk, [0, -13]), add(lk, [5, -9]), add(lk, [5, 0])], 2.6, '#6a6c70');   // the padlock's shackle through both chains
+    f.part([add(lk, [-10, -1]), add(lk, [10, -1]), add(lk, [11, 10]), add(lk, [0, 17]), add(lk, [-11, 10])], { fill: '#5e5a52', shade: 0.4, inkW: 1.3, cast: true, hatch: false }); f.line([add(lk, [-8, 1]), add(lk, [8, 1])], 1.2, '#b0aca0', { op: 0.8 }); f.flat([add(lk, [-1.4, 4]), add(lk, [1.4, 4]), add(lk, [1, 10]), add(lk, [-1, 10])], '#0a0a0a'); f.flat(ell(add(lk, [0, 4]), 2.2, 2.2, 0, 8), '#0a0a0a');
   }
   if (TG) {
     // scratched penitential lines: rows of short strokes gouged into the plate, like a tally of sins
@@ -261,15 +280,29 @@ function bulwark(path, seed) {
   }
   if (IW) { rime(f, [S.at(0.58, 0.2), S.at(0.72, 0.34), S.at(0.76, 0.55)], 9); frostDust(f, S.at(0.55, 0.4), 22, 34, 28); }
   if (LB) {
-    // the company tabard, torn and bloodied: a front panel from the shoulders to mid-thigh, ripped open at the breast
-    // (the lead patch shows through), its hem in rags; the abbey door on it, faded
-    const tb = [S.at(0.05, 0.02), S.at(0.55, 0.0), S.at(0.82, 0.12), S.at(0.88, 0.6), S.at(0.95, 1.05), [390, 600], [372, 584], [356, 612], [336, 590], [314, 618], [292, 596], S.at(-0.1, 1.0), S.at(-0.05, 0.4)];
+    // the company tabard, torn and bloodied: a front panel from the shoulders to mid-thigh, belted, ripped open at the
+    // breast (the breastplate and its lead patch show through the tear), cut through below the belt, the hem torn
+    // ragged and dark with mud; the company's abbey door on it, faded, as on the banner
+    const tb = [S.at(0.05, 0.02), S.at(0.55, 0.0), S.at(0.82, 0.12), S.at(0.88, 0.6), S.at(0.95, 1.05), [392, 604], [384, 590], [377, 600], [366, 584], [352, 612, 1], [344, 596], [331, 604], [322, 588], [312, 616, 1], [302, 598], [290, 606], S.at(-0.1, 1.0), S.at(-0.05, 0.4)];
     f.part(tb, { fill: '#6e5a3e', tex: T('weave'), texOp: 0.5, shade: 0.42, k: 0.8 });
-    f.part([S.at(0.25, 0.22), S.at(0.5, 0.2), S.at(0.6, 0.3), S.at(0.46, 0.42), S.at(0.3, 0.38)], { fill: steel, shade: 0.4, inkW: 1.2 });   // torn open: the plate beneath
-    leadPatch(f, S.at(0.42, 0.3), 12, 9, 0.3, seed);
-    for (const q of [S.at(0.26, 0.24), S.at(0.5, 0.21), S.at(0.6, 0.31), S.at(0.46, 0.41), S.at(0.3, 0.37)]) f.line([q, add(q, [(f.r() - 0.5) * 4, 4])], 1.2, '#3a2a1a');   // frayed edges of the rip
-    const dq = S.at(0.48, 0.72); f.flat([add(dq, [-12, 22]), add(dq, [-12, 0]), add(dq, [-8, -12]), add(dq, [0, -17]), add(dq, [8, -12]), add(dq, [12, 0]), add(dq, [12, 22])], '#3e3020', { op: 0.75 });
-    f.flat([S.at(0.6, 0.5), S.at(0.75, 0.5), S.at(0.8, 0.9), S.at(0.7, 1.0), S.at(0.62, 0.8)], '#4e0c08', { op: 0.6 }); f.spatter(S.at(0.55, 0.85), 22, 14);
+    clipTo(tb, () => {
+      for (const [a, b] of [[[0.2, 0.46], [0.26, 0.84]], [[0.46, 0.5], [0.43, 0.84]], [[0.7, 0.48], [0.62, 0.84]]]) { f.line([S.at(...a), S.at(...b)], 1.6, '#4a3a26', { op: 0.6 }); f.line([S.at(a[0] - 0.05, a[1]), S.at(b[0] - 0.04, b[1])], 1, '#9a8664', { op: 0.45 }); }   // blousing down into the belt
+      for (const [a, b] of [[[0.1, 0.96], [-0.02, 1.6]], [[0.32, 0.96], [0.3, 1.6]], [[0.56, 0.96], [0.66, 1.6]], [[0.76, 0.96], [0.94, 1.6]]]) { f.line([S.at(...a), S.at(...b)], 2, '#4a3a26', { op: 0.6 }); f.line([S.at(a[0] - 0.05, a[1]), S.at(b[0] - 0.06, b[1])], 1, '#9a8664', { op: 0.5 }); }   // falling from the belt
+      const dq = S.at(0.46, 1.2); f.flat([add(dq, [-13, 22]), add(dq, [-13, 0]), add(dq, [-9, -13]), add(dq, [0, -19]), add(dq, [9, -13]), add(dq, [13, 0]), add(dq, [13, 22])], '#43341f', { op: 0.7 });   // the faded door
+      f.flat([add(dq, [-5, 22]), add(dq, [-5, 1]), add(dq, [0, -6]), add(dq, [5, 1]), add(dq, [5, 22])], '#6e5a3e', { op: 0.55 });
+      f.flat([[270, 560], [410, 556], [410, 640], [270, 640]], '#2a1e12', { op: 0.3 }); f.flat([[270, 584], [410, 578], [410, 640], [270, 640]], '#2a1e12', { op: 0.3 });   // mud soaked up from the hem
+      f.flat(ell(S.at(0.62, 0.74), 9, 22, 0.15, 10), '#4e0c08', { op: 0.6 }); f.flat(ell(S.at(0.66, 0.98), 6, 26, 0.1, 10), '#4e0c08', { op: 0.5 });   // his blood, run down the cloth
+    });
+    // the cut below the belt, the mail showing in it
+    const sc = [S.at(0.16, 1.32), S.at(0.34, 1.3), S.at(0.6, 1.4), S.at(0.36, 1.37)]; f.part(sc, { fill: mail, tex: T('mail'), texOp: 0.8, shade: 0.3, inkW: 1.1, cast: false });
+    for (const q of [sc[0], sc[1], sc[3]]) f.line([q, add(q, [(f.r() - 0.5) * 4, 4])], 1, '#3a2a1a');
+    // the tear at the breast: the cloth's torn edges curl back from it, the plate beneath in their shadow
+    const tr = [S.at(0.22, 0.2), S.at(0.32, 0.16), S.at(0.4, 0.21), S.at(0.5, 0.17), S.at(0.62, 0.27), S.at(0.56, 0.33), S.at(0.52, 0.43), S.at(0.41, 0.38), S.at(0.33, 0.45), S.at(0.27, 0.33)];
+    f.part(tr, { fill: steel, shade: 0.4, inkW: 1.3, cast: false, k: 0.4 });
+    clipTo(tr, () => { leadPatch(f, S.at(0.42, 0.31), 15, 11, 0.3, seed); f.flat([tr[0], tr[1], tr[2], tr[3], tr[4], add(tr[4], [0, 7]), add(tr[3], [0, 8]), add(tr[1], [0, 8]), add(tr[0], [0, 7])], '#14100c', { op: 0.55 }); });
+    f.line([tr[5], tr[6], tr[7], tr[8], tr[9]], 1.8, '#a08a64', { op: 0.75 });   // the lower lip curling forward into the light
+    for (const q of tr) f.line([q, add(q, [(f.r() - 0.5) * 5, 3 + f.r() * 3])], 1, '#3a2a1a');
+    for (const [x, y] of [[392, 604], [366, 584], [352, 612], [331, 604], [312, 616], [290, 606]]) for (let k = 0; k < 2; k++) f.line([[x + k * 3 - 2, y - 1], [x + k * 3 - 2 + (f.r() - 0.5) * 3, y + 5 + f.r() * 4]], 0.9, '#4a3a26');   // threads at the hem
     f.line([S.at(0.82, 0.12), S.at(0.88, 0.6), S.at(0.95, 1.05)], 1.4, mix('#6e5a3e', '#fff', 0.25), { op: 0.5 });
   }
   // faulds
@@ -312,8 +345,6 @@ function bulwark(path, seed) {
     for (let i = 0; i < 8; i++) { const q = S.at(-0.92 + i * 0.22, 0.42 + (i % 2) * 0.05 - i * 0.04); f.stroke([add(q, [0, -6]), add(q, [-2, 6]), add(q, [-1, 14])], 3, '#3a322a'); }
     rime(f, [S.at(-0.7, -0.2), S.at(-0.2, -0.2), S.at(0.3, -0.1), S.at(0.62, 0.04)], 10, [0.3, -1]);
     frostDust(f, S.at(-0.2, 0.0), 40, 14, 30);
-    f.line([S.at(0.45, 0.06), S.at(0.6, 0.18)], 2.4, '#4a3a2a'); // thong closing it at the throat
-    f.part(ell(S.at(0.55, 0.14), 5, 5, 0, 8), { fill: '#6a6a66', inkW: 1, cast: false, shade: 0.4 }); // iron cloak pin
   }
   // aventail
   f.bone('head');
@@ -321,18 +352,6 @@ function bulwark(path, seed) {
   if (TG) f.part([add(HC, [-46, 30]), add(HC, [30, 32]), S.at(0.35, 0.02), S.at(0.15, 0.12), S.at(-0.2, 0.22), S.at(-0.72, 0.12)], { fill: mail, tex: T('mail'), texOp: 0.85 }); // the throat left open on the hair shirt
   else f.part([add(HC, [-46, 30]), add(HC, [40, 32]), S.at(0.7, 0.12), S.at(0.45, 0.2), S.at(-0.2, 0.22), S.at(-0.72, 0.12)], { fill: mail, tex: T('mail'), texOp: 0.85 });
   const hF = frame(HC, 0.1, 112);
-  if (IW) {
-    // a grey beard spilling from under the helm over the aventail, frozen into clumps, rime on the tips
-    const bc = '#aaa69e', bq = u => hF([[u, 0.5]])[0];
-    // clumps frozen stiff where the breath froze them: tip points alternate with notches, the longest under the chin
-    const clumps = [[0.44, 14, 4], [0.38, 34, 2], [0.32, 26, -1], [0.26, 50, -4], [0.2, 32, -3], [0.14, 44, -6], [0.08, 24, -5], [0.0, 14, -6]];
-    const bd = [bq(-0.04), bq(0.46)];
-    clumps.forEach(([u, l, dx], k) => { bd.push([...add(bq(u), [dx, l]), 1]); if (k < clumps.length - 1) bd.push(add(bq(u - 0.03), [dx * 0.7, l * 0.45])); });
-    f.part(bd, { fill: bc, shade: 0.45, tex: T('hatch'), texOp: 0.3, k: 0.7, shadow: '#4a4a4c' });
-    for (const [u, l, dx] of clumps) { const q = bq(u); f.line([add(q, [0, 4]), add(q, [dx * 0.5, l * 0.5]), add(q, [dx * 0.9, l * 0.92])], 1.1, '#3a3632', { op: 0.75 }); f.line([add(q, [2, 6]), add(q, [dx * 0.5 + 2, l * 0.5])], 1, '#d8dcdc', { op: 0.6 }); }
-    frostDust(f, add(hF([[0.25, 0.5]])[0], [0, 24]), 16, 18, 22);
-    for (const [x, y, l] of [[[0.3, 0.5], 50, 12], [[0.14, 0.5], 46, 9], [[0.42, 0.5], 36, 8]]) { const q = hF([x])[0]; icicle(f, add(q, [-3, y - 2]), l, 3.2); }
-    }
   if (LB) {
     // LAST BASTION: the great helm is gone; he fights on in a battered HOUNSKULL BASCINET (Cole, 2026-12-16, from period
     // pieces): a tall skull rising to a peak at the back and falling near-plumb behind to the nape; a long conical visor
@@ -386,35 +405,76 @@ function bulwark(path, seed) {
     f.flat(hF(ell([0.3, -0.245], 0.026, 0.018, 0, 8)), '#f2c46e');   // the one eye
   }
   if (IW) {
-    // IRONWARDEN: a conical northern helm with a nasal, the mail drawn up over mouth and nose to the eyes, the face
-    // never seen; rimed on its windward side
-    f.part(hF([[-0.46, -0.04], [0.48, 0.0], [0.52, 0.14], [0.5, 0.36], [0.38, 0.56], [0.0, 0.62], [-0.4, 0.52], [-0.5, 0.2]]), { fill: mail, tex: T('mail'), texOp: 0.9, shade: 0.4, hatch: false });   // mail over the face
-    f.flat(hF([[0.02, -0.16], [0.47, -0.14], [0.48, -0.02], [0.02, -0.04]]), '#0d0c0b');   // the eyes in the helm's shadow
-    f.flat(hF(ell([0.28, -0.09], 0.025, 0.018, 0, 8)), '#f2c46e');
-    f.part(hF([[-0.47, -0.1], [-0.46, -0.32], [-0.32, -0.56], [-0.08, -0.8], [0.04, -0.96, 1], [0.15, -0.78], [0.36, -0.52], [0.47, -0.28], [0.48, -0.12]]), { fill: steel, shade: 0.45, k: 0.85, hatch: false });
-    f.part(hF([[-0.48, -0.2], [0.48, -0.2], [0.49, -0.1], [-0.48, -0.1]]), { fill: steelD, shade: 0.4, inkW: 1.2, sharp: true, hatch: false });   // the brow band
-    for (let i = 0; i < 6; i++) f.rivet(hF([[-0.4 + i * 0.16, -0.15]])[0], 2.3);
-    for (const x of [-0.24, 0.24]) f.line(hF([[x, -0.2], [x * 0.3, -0.88]]), 1.6, steelD, { op: 0.9 });   // the spangen frame
-    f.part(hF([[0.4, -0.2], [0.48, -0.2], [0.5, 0.16], [0.44, 0.2]]), { fill: steelD, shade: 0.4, inkW: 1.1, hatch: false });   // the nasal
-    f.line(hF([[-0.3, -0.5], [-0.06, -0.78], [0.04, -0.94]]), 1.6, '#c8ccd0', { op: 0.85 });
-    rime(f, hF([[0.12, -0.8], [0.3, -0.6], [0.44, -0.36]]), 8);
-    rime(f, hF([[0.5, 0.12], [0.5, 0.32], [0.4, 0.52]]), 7);
-    icicles(f, hF([[0.06, -0.1], [0.42, -0.1]]), 2, 5, 9);
-    frostDust(f, hF([[0.2, 0.3]])[0], 16, 14, 20);
+    // IRONWARDEN: a tall northern conical helm, four riveted plates rising to a finial (Baltic; Ironwarden's look,
+    // no nasal); the mail aventail is laced to its brow band behind and the face flap drawn up over mouth and nose and
+    // hooked at the temple, leaving a dark gap for the eyes; a grey beard spills from under the flap, frozen into clumps
+    f.flat(hF([[0.0, -0.12], [0.54, -0.12], [0.56, 0.08], [0.0, 0.08]]), '#0d0c0b');   // the eye gap
+    // the beard under the flap
+    const mv = u => u > 0.04 ? 0.6 - (u - 0.04) / 0.4 * 0.08 : 0.6 - (0.04 - u) / 0.42 * 0.08, bq = u => hF([[u, mv(u) - 0.03]])[0];
+    const clumps = [[-0.06, 22, -3], [0.04, 38, -5], [0.14, 32, -4], [0.22, 50, -3], [0.32, 40, -1], [0.4, 30, 1], [0.48, 16, 3]];
+    const bd = [bq(0.5), bq(0.3), bq(0.1), bq(-0.08)];
+    clumps.forEach(([u, l, dx], k) => { bd.push(add(bq(u - 0.025), [dx * 0.8, l * 0.8])); bd.push(add(bq(u), [dx, l])); bd.push(add(bq(u + 0.025), [dx * 0.8, l * 0.82])); if (k < clumps.length - 1) bd.push(add(bq(u + 0.05), [dx * 0.7, Math.min(l, clumps[k + 1][1]) * 0.66])); });
+    f.part(bd, { fill: '#bab6ac', shade: 0.3, hatch: false, k: 0.8, shadow: '#7a7870' });
+    for (const [u, l, dx] of clumps) { const q = bq(u); f.line([add(q, [0, 3]), add(q, [dx * 0.5, l * 0.5]), add(q, [dx * 0.9, l * 0.9])], 1.1, '#6e6a62', { op: 0.7 }); f.line([add(q, [2, 5]), add(q, [dx * 0.5 + 2, l * 0.55])], 1, '#eceeec', { op: 0.75 }); f.line([add(q, [dx * 0.85 - 1, l * 0.78]), add(q, [dx - 1, l - 2])], 1.4, '#f4f8fa', { op: 0.7 }); }
+    for (const [u, l] of [[0.22, 9], [0.32, 7]]) icicle(f, add(bq(u), [clumps.find(c => c[0] === u)[2], clumps.find(c => c[0] === u)[1] - 2]), l, 3);
+    const mf = [[-0.5, -0.1], [-0.02, -0.1], [0.04, 0.02], [0.52, 0.02], [0.56, 0.16], [0.54, 0.36], [0.44, 0.54], [0.04, 0.6], [-0.38, 0.52], [-0.52, 0.22]];
+    f.part(hF(mf), { fill: '#6e7276', tex: T('mail'), texOp: 0.9, shade: 0.22, hatch: false });
+    f.line(hF([[0.04, 0.03], [0.52, 0.03]]), 1.4, '#b0b4b8', { op: 0.75 });   // the flap's top edge, lit
+    f.part(hF(ell([0.03, -0.02], 0.03, 0.03, 0, 8)), { fill: '#8a8a86', shade: 0.4, inkW: 1, cast: false });   // its hook
+    // the helm
+    const hm = [[-0.5, -0.08], [-0.48, -0.34], [-0.36, -0.62], [-0.18, -0.94], [0.0, -1.18, 1], [0.16, -0.94], [0.36, -0.62], [0.5, -0.34], [0.54, -0.08]];
+    f.part(hF(hm), { fill: steel, shade: 0.45, k: 0.85, hatch: false });
+    f.flat(hF([[-0.5, -0.1], [-0.48, -0.34], [-0.36, -0.62], [-0.18, -0.94], [-0.1, -0.9], [-0.28, -0.6], [-0.34, -0.3], [-0.32, -0.1]]), steelD, { op: 0.5 });   // its back turning into shade
+    for (const x of [-0.16, 0.22]) f.line(hF([[x, -0.2], [x * 0.5 + 0.0, -0.7], [0.0, -1.12]]), 2.2, steelD, { op: 0.9 });   // the seams of its four plates
+    for (const x of [-0.16, 0.22]) for (let i = 0; i < 4; i++) f.rivet(hF([[x - x * 0.25 * i, -0.3 - i * 0.2]])[0], 1.8, '#9a9a9a');
+    f.line(hF([[0.06, -1.02], [0.26, -0.7], [0.4, -0.44]]), 1.6, '#c8ccd0', { op: 0.85 });
+    f.part(hF(ell([0.0, -1.18], 0.045, 0.04, 0, 8)), { fill: steelD, shade: 0.4, inkW: 1.1 });   // the finial
+    f.part(hF([[-0.52, -0.22], [0.54, -0.22], [0.56, -0.08], [-0.52, -0.06]]), { fill: steelD, shade: 0.4, inkW: 1.2, sharp: true, hatch: false });   // the brow band
+    for (let i = 0; i < 7; i++) f.rivet(hF([[-0.44 + i * 0.16, -0.15]])[0], 2.1);
+    for (let i = 0; i < 4; i++) { const q = hF([[-0.44 + i * 0.13, -0.05]])[0]; f.line(ell(q, 2.4, 2, 0, 8).concat([ell(q, 2.4, 2, 0, 8)[0]]), 1.4, '#8a8a86'); }   // the vervelles the aventail is laced to
+    f.line(hF([[-0.5, -0.05], [-0.02, -0.05]]), 1.4, '#4a3a2a', { op: 0.9 });   // the lace through them
+    // rime on the windward face of the cone, in clumps
+    rime(f, hF([[0.14, -0.9], [0.3, -0.68]]), 8);
+    rime(f, hF([[0.42, -0.46], [0.5, -0.3]]), 7);
+    rime(f, hF([[0.54, 0.14], [0.52, 0.3]]), 6);
+    frostDust(f, hF([[0.24, 0.3]])[0], 16, 14, 20);
+    f.flat(hF(ell([0.3, -0.02], 0.026, 0.019, 0, 8)), '#f2c46e');   // the one eye
   }
   if (TG) {
-    // THORNGUARD: a sackcloth penitent's hood drawn over the helm, a ragged slit cut for the eyes, a crown of iron
-    // thorns bound round the brow; the hood falls over his shoulders
-    f.part(hF([[-0.5, 0.56], [-0.58, 0.1], [-0.52, -0.34], [-0.32, -0.6], [0.0, -0.7], [0.26, -0.64], [0.44, -0.42], [0.5, -0.1], [0.5, 0.3], [0.46, 0.6], [0.3, 0.72], [0.1, 0.66], [-0.1, 0.76], [-0.3, 0.66]]), { fill: sack, tex: T('weave'), texOp: 0.65, shade: 0.45, k: 0.8 });
-    for (const [a, b] of [[[-0.3, -0.5], [-0.36, 0.5]], [[0.1, -0.6], [0.2, 0.0]], [[0.3, 0.2], [0.36, 0.6]]]) f.line(hF([a, lerp(a, b, 0.5).map((v, k) => v + (k ? 0 : 0.03)), b]), 1.4, sackD, { op: 0.7 });   // folds over the helm beneath
-    f.flat(hF([[0.04, -0.17], [0.16, -0.2], [0.3, -0.16], [0.46, -0.18], [0.48, -0.06], [0.3, -0.08], [0.14, -0.04], [0.04, -0.08]]), '#0d0a09');   // the eye slit, cut ragged
-    f.flat(hF(ell([0.22, -0.12], 0.025, 0.018, 0, 8)), '#f2c46e');
-    f.stitches(hF([[-0.5, 0.0], [-0.48, 0.4], [-0.3, 0.62]]), '#3a2e22', 1);
-    f.flat(hF([[0.1, -0.5], [0.3, -0.46], [0.24, -0.34], [0.12, -0.36]]), '#9a9488', { op: 0.5 });   // ash rubbed on the brow
-    // the crown of thorns: a twisted iron band round the hood at the brow, barbs standing out of it
-    const cr = hF([[-0.54, -0.3], [-0.3, -0.4], [0.0, -0.44], [0.26, -0.4], [0.5, -0.28]]);
-    f.line(cr, 7, INK); f.line(cr, 4.6, '#4e5155'); for (const q of along(cr, 6)) f.line([add(q.p, mul(q.n, -2.4)), add(add(q.p, mul(q.n, 2.4)), mul(q.d, 3))], 1, '#22252a', { straight: true });
-    for (const [u, a] of [[[-0.5, -0.32], [-1, -0.4]], [[-0.3, -0.42], [-0.4, -1]], [[-0.08, -0.45], [0, -1]], [[0.16, -0.43], [0.3, -1]], [[0.38, -0.35], [0.8, -0.8]], [[0.5, -0.28], [1, -0.2]]]) barb(f, hF([u])[0], a, 12, 6, barbC);
+    // THORNGUARD: a sackcloth penitent's hood pulled down over the flat-topped great helm: the helm's top corners tent
+    // the cloth and pull folds down from them; a cord gathers it at the neck and the slack below falls over his
+    // shoulders in a ragged hem. A slit is hacked through it at the helm's sights; a crown of iron thorns is bound
+    // round it at the brow, its near arc dipping across the brow and the far arc hidden behind
+    const hd = [[-0.66, 0.94], [-0.52, 0.74], [-0.42, 0.6, 1], [-0.52, 0.4], [-0.57, 0.1], [-0.55, -0.2], [-0.52, -0.46], [-0.5, -0.6], [-0.44, -0.66], [-0.22, -0.6], [0.12, -0.58], [0.44, -0.66], [0.52, -0.6], [0.56, -0.34], [0.58, -0.2], [0.55, -0.12], [0.6, 0.06], [0.56, 0.3], [0.42, 0.6, 1], [0.54, 0.74], [0.72, 0.9], [0.56, 0.98], [0.46, 0.9], [0.32, 1.02], [0.18, 0.94], [0.02, 1.04], [-0.14, 0.94], [-0.3, 1.04], [-0.46, 0.96]];
+    f.part(hF(hd), { fill: sack, tex: T('weave'), texOp: 0.65, shade: 0.45, k: 0.8, hatch: false });
+    f.flat(hF([[-0.44, -0.66], [-0.22, -0.6], [0.12, -0.58], [0.44, -0.66], [0.3, -0.56], [0.0, -0.52], [-0.3, -0.56]]), '#a4927a', { op: 0.4 });   // the top stretched over the helm's crown, lit
+    f.flat(hF([[-0.54, 0.0], [-0.52, -0.46], [-0.44, -0.4], [-0.42, 0.3], [-0.42, 0.6], [-0.5, 0.42]]), sackD, { op: 0.45 });   // the back turning away
+    // the cloth hangs from the helm's two top corners like a curtain from two pins: the drape between them falls in
+    // nested U-curves down the side, the shadow under each
+    for (const [y0, y1, w] of [[-0.5, -0.3, 2.4], [-0.4, 0.04, 2.8], [-0.26, 0.34, 3]]) { const dr = hF([[0.47, y0], [0.32, (y0 + y1) / 2 + 0.08], [0.0, y1], [-0.3, (y0 + y1) / 2 + 0.08], [-0.46, y0]]); f.flat([...dr, ...dr.slice().reverse().map(p => add(p, [0, 7]))], sackD, { op: 0.35 }); f.line(dr, w, '#3e3226', { op: 0.75 }); f.line(dr.map(p => add(p, [0, -2.4])), 1.2, '#b8a68c', { op: 0.6 }); }
+    f.flat(hF([[-0.42, 0.6], [0.42, 0.6], [0.54, 0.74], [0.72, 0.9], [0.0, 0.8], [-0.66, 0.94], [-0.52, 0.74]]), sackD, { op: 0.4 });   // the slack below the cord, in the cord's shadow
+    // tension folds from the tented corners, and from the sag between them, running down to the gathered neck
+    for (const [a, m, b] of [[[0.48, -0.56], [0.46, 0.0], [0.36, 0.56]], [[-0.46, -0.56], [-0.44, 0.0], [-0.34, 0.56]], [[0.06, 0.36], [0.08, 0.46], [0.06, 0.58]]]) { f.line(hF([a, m, b]), 1.6, sackD, { op: 0.8 }); f.line(hF([a, m, b]).map(p => add(p, [-1.6, -0.6])), 1, '#b4a288', { op: 0.6 }); }
+    for (let i = 0; i < 9; i++) { const u = -0.36 + i * 0.09; f.line(hF([[u, 0.5], [u + 0.01, 0.6]]), 1.2, sackD, { op: 0.8 }); f.line(hF([[u + 0.02, 0.62], [u * 1.2, 0.76]]), 1.2, sackD, { op: 0.7 }); }   // gathers above and below the cord
+    f.stitches(hF([[-0.52, -0.3], [-0.54, 0.1], [-0.5, 0.4]]), '#3a2e22', 1);   // a seam down the back
+    // the cord at the neck, knotted at the front, its ends hanging
+    const cd = hF([[-0.43, 0.58], [-0.2, 0.63], [0.1, 0.64], [0.43, 0.6]]); rope(f, cd, 3.4, '#6a5a40');
+    const kn = hF([[0.36, 0.62]])[0]; f.part(ell(kn, 4.4, 4, 0, 8), { fill: '#6a5a40', shade: 0.4, inkW: 1, cast: false }); ropeEnd(f, add(kn, [1, 3]), 26, 2.6, '#6a5a40', 2); ropeEnd(f, add(kn, [4, 3]), 18, 2.6, '#5a4a32', 4);
+    // frayed threads along the hem
+    for (const q of hF([[0.56, 0.98], [0.32, 1.02], [0.02, 1.04], [-0.3, 1.04], [0.46, 0.9], [-0.14, 0.94]])) for (let k = 0; k < 3; k++) f.line([q, add(q, [(k - 1) * 2 + (f.r() - 0.5) * 2, 4 + f.r() * 4])], 0.9, '#4a3c2c', { op: 0.85 });
+    // the sight slit hacked through the cloth: ragged edges, threads standing across it
+    const sl = [[0.06, -0.19], [0.14, -0.22], [0.22, -0.19], [0.3, -0.23], [0.4, -0.2], [0.5, -0.22], [0.56, -0.18], [0.56, -0.1], [0.46, -0.12], [0.36, -0.08], [0.26, -0.11], [0.16, -0.07], [0.07, -0.11]];
+    f.flat(hF(sl), '#0d0a09');
+    for (const [u, v0, v1] of [[0.12, -0.2, -0.09], [0.33, -0.21, -0.1], [0.47, -0.21, -0.13]]) f.line(hF([[u, v0], [u + 0.02, v1]]), 0.9, '#8a7a62', { op: 0.8 });
+    for (const q of hF(sl)) f.line([q, add(q, [(f.r() - 0.5) * 3, (f.r() - 0.5) * 3])], 1, '#4a3c2c', { op: 0.8 });
+    f.flat(hF([[0.1, -0.44], [0.32, -0.42], [0.26, -0.3], [0.12, -0.32]]), '#9a9488', { op: 0.45 });   // ash rubbed on the brow
+    f.flat(hF(ell([0.24, -0.15], 0.026, 0.019, 0, 8)), '#f2c46e');   // the one eye
+    // the crown of thorns: a twisted iron band round the hood at the brow, seen as a ring: only its near arc shows,
+    // dipping across the brow; the thorns stand out of it at every angle, some bent, a few snapped
+    const cc = [0.02, -0.36], ring = []; for (let i = 0; i <= 16; i++) { const th = Math.PI * i / 16; ring.push([cc[0] + 0.58 * Math.cos(th) + (f.r() - 0.5) * 0.02, cc[1] + 0.11 * Math.sin(th) + (f.r() - 0.5) * 0.015]); }
+    const cr = hF(ring); f.line(cr, 7, INK); f.line(cr, 4.6, '#4e5155'); for (const q of along(cr, 6)) f.line([add(q.p, mul(q.n, -2.4)), add(add(q.p, mul(q.n, 2.4)), mul(q.d, 3))], 1, '#22252a', { straight: true });
+    f.line(cr.slice(2, 9).map(p => add(p, [0, -1.4])), 1, '#9a9ea2', { op: 0.7 });
+    for (const [i, a, l] of [[1, [1, -0.6], 13], [3, [0.5, -1], 9], [4, [1, 0.3], 14], [6, [0.1, -1], 16], [7, [-0.4, 0.9], 8], [9, [-0.2, -1], 12], [10, [0.6, 0.8], 10], [12, [-0.7, -1], 15], [13, [-1, 0.2], 7], [15, [-1, -0.5], 12]]) barb(f, cr[i], a, l * 0.8, 5.5, barbC);
   }
   // ------------------------------------------------ the door
   f.bone('door');
@@ -425,7 +485,7 @@ function bulwark(path, seed) {
     const arch = []; for (let i = 0; i <= 12; i++) { const a = Math.PI + Math.PI * i / 12; arch.push([464 + Math.cos(a) * 60 + (i / 12) * 0, 272 + Math.sin(a) * 52 - (i / 12) * 8 + (i ? 0 : 0)]); }
     const outline = [...arch.map((p, i) => (i === 0 || i === 12) ? [...p, 1] : p), [...BR, 1], [...BL, 1]];
     const edge = [[390, 288], ...arch.slice(0, 4).map(p => add(p, [-14, 6])).reverse().reverse(), TL, BL, [398, 790]];
-    f.part([[390, 292, 1], [393, 252], [406, 230], arch[2], arch[1], [...arch[0], 1], [...BL, 1], [398, 790, 1]], { fill: '#5a4a34', shade: 0.3, inkW: 1.4, k: 0.8 }); // the door's thickness on the hinge side
+    { const ao = arch.slice(0, 8).map((p, i) => add(p, [-13 * (1 - i / 8), 4 * (1 - i / 8)])); f.part([[...BL, 1], [...arch[0], 1], ...arch.slice(1, 8), ...ao.reverse(), [398, 790, 1]], { fill: '#5a4a34', shade: 0.3, inkW: 1.4, k: 0.8 }); }   // the door's thickness on the hinge side, round the arch
     f.part(outline, { fill: oak, tex: T('wood'), texOp: 0.6, shade: 0.35, k: 1 });
     for (let i = 1; i < 5; i++) { const t = i / 5, x0 = 404 + t * 120; f.line([[x0, 272 - Math.sqrt(Math.max(0, 1 - ((x0 - 464) / 60) ** 2)) * 52 - t * 8 + 2], [412 + t * 118, 789]], 2, INK, { straight: true, op: 0.85 }); }
     f.line(arch, 2, '#c8b890', { op: 0.6 });
@@ -446,8 +506,9 @@ function bulwark(path, seed) {
       icicles(f, [[408, y + 8], [526, y - 6]], 6, 8, 22);
     }
     // windward face rimed: crust along the right edge and the head
-    rime(f, [lerp(arch[7], [464, 300], 0.04), lerp(arch[9], [464, 300], 0.04), lerp(arch[11], [464, 300], 0.04), [522, 300], [524, 400], [526, 560], [527, 720]], 13);
-    frostDust(f, [500, 460], 26, 180, 90);
+    rime(f, [lerp(arch[7], [464, 300], 0.04), lerp(arch[9], [464, 300], 0.04), lerp(arch[11], [464, 300], 0.04)], 12);
+    for (const [y0, y1, w] of [[296, 336, 11], [404, 446, 12], [556, 584, 9], [698, 734, 10]]) rime(f, [[522 + (y0 - 260) / 520 * 5, y0], [522 + (y1 - 260) / 520 * 5, y1]], w);   // windward edge: clumps where the wind piled it, bare wood between
+    frostDust(f, [504, 470], 18, 170, 50);
     frostDust(f, [470, 300], 40, 30, 30);
     // tally kept from the old door: re-cut into this one
     for (let i = 0; i < 7; i++) f.line([[436 + i * 6, 398 + i * -0.7], [433 + i * 6, 430]], 1.3, '#4a3a24', { straight: true, op: 0.85 });
@@ -529,8 +590,13 @@ function bulwark(path, seed) {
       }
     }
     if (TG) {
-      // iron barbs welded on: a row along the outer edge sticking out in silhouette, more studded over the face
-      for (let i = 0; i < 10; i++) { const y = 268 + i * 54; barb(f, [526 + (y - 246) / 540 * 6, y], [1, -0.25 + (i % 2) * 0.15], 18, 9, barbC); }
+      // iron barbs welded on along the outer edge, sticking out in silhouette: no two alike, some bent, some snapped off
+      for (const [y, l, a, kind] of [[270, 16, -0.3, 0], [318, 11, -0.05, 0], [350, 20, -0.42, 0], [408, 7, 0.1, 1], [446, 17, -0.18, 0], [516, 14, 0.28, 0], [552, 19, -0.12, 0], [606, 15, 0.9, 2], [652, 16, 0.08, 0], [712, 12, -0.3, 0], [756, 7, 0.0, 1]]) {
+        const p = [526 + (y - 246) / 540 * 6, y];
+        if (kind === 1) { barb(f, p, [1, a], l, 9, barbC); f.line([add(p, [l * 1.2, -3]), add(p, [l * 1.25, 3])], 1.4, '#a8a6a0', { op: 0.8, straight: true }); }   // snapped
+        else if (kind === 2) barb(f, p, [0.5, a], l, 9, barbC);   // bent down by a blow
+        else barb(f, p, [1, a], l, 8 + (y % 3), barbC);
+      }
       for (let i = 0; i < 6; i++) { const x = 410 + i * 22; barb(f, [x, 262 - (x - 404) * 0.13], [0.1, -1], 15, 8, barbC); }
       for (const [x, y] of [[440, 360], [488, 352], [430, 450], [470, 560], [440, 640], [496, 620], [452, 740], [500, 730], [476, 420]]) barb(f, [x, y], [0.85, 0.5], 13, 8, barbC);
     }
@@ -538,22 +604,41 @@ function bulwark(path, seed) {
 
   // ------------------------------------------------ near arm
   f.bone('upperarm_n');
-  f.part(limb(SN, EN, 46, 38, { p: [[0.45, 0.15, 0.2]] }), { fill: TG ? '#3d3127' : gamb, tex: T(TG ? 'mottle' : 'quilt') });
+  const TGA = { p: [[0.1, 0.24, 0.07], [0.38, 0.16, 0.07], [0.66, 0.14, 0.07], [0.24, -0.08, 0.03], [0.52, -0.08, 0.03], [0.8, -0.08, 0.03]], q: [[0.12, 0.16, 0.07], [0.38, 0.2, 0.07], [0.66, 0.16, 0.07], [0.24, -0.1, 0.03], [0.52, -0.1, 0.03], [0.8, -0.1, 0.03]] };
+  if (LB || TG) f.part(limb(lp(SN, EN, 0.03), EN, ARM.a, ARM.b, { p: TG ? TGA.p : ARM.p, q: TG ? TGA.q : ARM.q, capK: 0.4, steps: 28 }), { fill: TG ? '#594a3a' : gamb, tex: T(TG ? 'mottle' : 'quilt'), hatch: false });
+  else f.part(limb(SN, EN, 46, 38, { p: [[0.45, 0.15, 0.2]] }), { fill: gamb, tex: T('quilt') });
   if (!TG && !LB) f.part(plate(SN, EN, 0.25, 0.85, 46, 40, { bow: 3 }), { fill: steel });
-  if (TG) { for (let i = 0; i < 30; i++) { const q = lp(SN, EN, f.r(), (f.r() - 0.5) * 40); f.line([q, add(q, rot([5, 0], -1 + f.r() * 2))], 0.9, i % 3 ? '#1a140f' : '#7a6a58', { straight: true, op: 0.8 }); }   // the hair shirt's coarse nap
-    for (const t of [0.22, 0.5, 0.78]) { f.line([lp(SN, EN, t, -24), lp(SN, EN, t + 0.05, 24)], 6.5, INK); f.line([lp(SN, EN, t, -23), lp(SN, EN, t + 0.05, 23)], 4.4, '#4e5155'); f.line([lp(SN, EN, t, -22), lp(SN, EN, t + 0.05, 22)], 1, '#8a8e92', { op: 0.7 }); } }   // barbed iron bands (the cilice)
-  if (LB) {   // the near rerebrace and pauldron torn away: the arm bound in bloodied linen over the gambeson, the arming points hanging
-    for (const t of [0.18, 0.36, 0.54, 0.72]) { const a0 = lp(SN, EN, t, -24), a1 = lp(SN, EN, t + 0.09, 24); f.part([a0, add(a0, mul(E.norm(sub(EN, SN)), 10)), add(a1, mul(E.norm(sub(EN, SN)), 10)), a1], { fill: lin, tex: T('weave'), texOp: 0.5, shade: 0.4, inkW: 1.1, cast: false }); }
-    f.flat([lp(SN, EN, 0.4, -22), lp(SN, EN, 0.4, 10), lp(SN, EN, 0.62, 16), lp(SN, EN, 0.66, -20)], '#5a1410', { op: 0.55 });   // blood soaked through
-    for (const dx of [-12, 6]) { const q = add(SN, [dx, -6]); f.line([q, add(q, [2, 16]), add(q, [-2, 28])], 2, '#2e2016'); }   // the arming points that held the pauldron, cut
+  if (TG) {   // the hair shirt's coarse goat hair lying down the arm, and the cilice: barbed iron bands wrapping it
+    const d = E.norm(sub(EN, SN));
+    for (let i = 0; i < 110; i++) { const t = 0.04 + f.r() * 0.9, sd = f.r() < 0.5 ? 1 : -1, q = armAt(t, sd, f.r() * 0.95), a = f.r() * 6.28, l = 3 + f.r() * 4; f.line([q, add(q, rot([l, 0], a)), add(q, rot([l * 1.4, 1.5], a))], 0.9, i % 3 ? '#2a2018' : '#9a8a72', { op: 0.8 }); }   // shaggy goat hair, every way
+    for (let i = 0; i < 40; i++) { const t = 0.06 + f.r() * 0.86, sd = f.r() < 0.5 ? 1 : -1, q = armAt(t, sd, 1.02), o = mul([-(EN[1] - SN[1]), EN[0] - SN[0]], sd / E.len(sub(EN, SN))); f.line([q, add(add(q, mul(o, 3 + f.r() * 4)), [(f.r() - 0.5) * 4, 2])], 0.9, '#2a2018', { op: 0.9 }); }   // hairs standing out of the silhouette
+    for (const [t0, t1] of [[0.06, 0.2], [0.3, 0.46], [0.58, 0.74]]) { f.line([armAt(t0, -1, 0.5), armAt((t0 + t1) / 2, -1, 0.1), armAt(t1, 1, 0.4)], 1.4, '#2a2018', { op: 0.55 }); }   // the cloth's folds puffing between the bands
+    for (const t of [0.24, 0.52, 0.8]) { const sh = (armW(t, 1) - armW(t, -1)) / 2, hw = (armW(t, 1) + armW(t, -1)) / 2 + 1.5; const { arc, d: dd, n } = wrapBand(lp(SN, EN, 0, sh), lp(SN, EN, 1, sh), t, hw); for (const k of [2, 5, 8]) { const th = Math.PI * k / 10; barb(f, arc[k], add(mul(n, Math.cos(th)), mul(dd, 0.3 + 0.7 * Math.sin(th))), 10 + (k % 3) * 2, 6, barbC); } }
   }
-  if (TG) for (let i = 0; i < 4; i++) { const q = lp(SN, EN, 0.3 + i * 0.16, 23), d = E.norm(sub(EN, SN)); barb(f, q, add(mul([d[1], -d[0]], -1), mul(d, -0.3)), 15, 8, barbC); }
+  if (LB) {   // the near rerebrace and pauldron torn away: the arm bound in linen over the gambeson in overlapping diagonal turns, blood seeping through at the wound, the arming points cut
+    const lw = '#cfc6b0', d = E.norm(sub(EN, SN));
+    for (const [k, t, h] of [[0, 0.03, 0.1], [1, 0.11, 0.12], [2, 0.2, 0.09], [3, 0.27, 0.12], [4, 0.37, 0.1], [5, 0.45, 0.12], [6, 0.55, 0.09], [7, 0.62, 0.11]]) {
+      const P0 = armAt(t, 1, 1.06), P1 = armAt(t + h, 1, 1.06), Q0 = armAt(t + 0.17, -1, 1.06), Q1 = armAt(t + 0.17 + h, -1, 1.06);
+      const m0 = add(lerp(P0, Q0, 0.5), mul(d, 3)), m1 = add(lerp(P1, Q1, 0.5), mul(d, 3));
+      f.part([P0, m0, Q0, Q1, m1, P1], { fill: mix(lw, '#5a4a32', [0.05, 0.15, 0.1, 0.22, 0.08, 0.18, 0.12, 0.25][k]), tex: T('weave'), texOp: 0.4, shade: 0.45, inkW: 0.9, cast: false, hatch: false, k: 0.6 });
+      f.line([lerp(P0, m0, 0.2), m0, lerp(m0, Q0, 0.8)], 1, '#f4efe2', { op: 0.4 });
+    }
+    { const e0 = armAt(0.79, -1, 1.06), e1 = armAt(0.86, 1, 1.0); f.part([e0, add(e0, [6, 10]), add(e0, [4, 26]), add(e0, [-2, 24]), add(e0, [0, 10]), e1], { fill: mix(lw, '#5a4a32', 0.2), tex: T('weave'), texOp: 0.4, shade: 0.45, inkW: 0.9, cast: false, hatch: false });   // the loose end tucked under at the elbow, hanging
+    }
+    const wc = armAt(0.46, 1, 0.35);
+    f.flat(ell(wc, 10, 15, 0.2, 10).map(p => add(p, [(f.r() - 0.5) * 4, (f.r() - 0.5) * 4])), '#8a2a1c', { op: 0.55 });
+    f.flat(ell(add(wc, [1, 1]), 5, 8, 0.2, 8), '#5a0e0a', { op: 0.75 });
+    f.stroke([add(wc, [2, 8]), add(wc, [3, 20]), add(wc, [2, 30])], 2.4, '#5a0e0a', { op: 0.6 });
+    for (const dx of [-12, 6]) { const q = add(SN, [dx, -6]); f.line([q, add(q, [2, 16]), add(q, [-2, 28])], 2, '#2e2016'); }
+  }
   f.bone('torso');
   if (LB) {
-    // two broken arrow shafts still stuck in the back plate and the pauldron
-    for (const [p0, p1] of [[S.at(-0.7, 0.3), add(S.at(-0.7, 0.3), [-38, -30])], [S.at(-0.6, 0.12), add(S.at(-0.6, 0.12), [-30, -44])]]) {
-      f.line([p0, p1], 3.6, '#3a2a1a', { straight: true });
-      f.line([p1, add(p1, [-4, -2]), add(p1, [-2, -6])], 2, '#3a2a1a', { straight: true });
+    // two arrows still stuck where they punched through the back plate and the gambeson, their fletching torn
+    for (const [p0, v] of [[S.at(-0.7, 0.3), [-44, -36]], [S.at(-0.6, 0.12), [-34, -50]]]) {
+      const p1 = add(p0, v), d = E.norm(v), n = [-d[1], d[0]];
+      f.line([p0, p1], 4, INK, { straight: true }); f.line([p0, p1], 2.4, '#8a6a44', { straight: true });
+      for (const sg of [1, -1]) { const b0 = add(p1, mul(d, -3)), b1 = add(p1, mul(d, -18)); f.part([b0, add(add(b0, mul(d, -3)), mul(n, sg * 6)), add(add(b1, mul(d, 3)), mul(n, sg * 6)), b1], { fill: sg > 0 ? '#d4ccbc' : '#a49c8c', shade: 0.3, inkW: 0.9, cast: false, hatch: false, k: 0.5 }); for (let k = 1; k < 4; k++) { const q = lerp(b0, b1, k / 4); f.line([add(q, mul(n, sg * 1.5)), add(add(q, mul(n, sg * 5.5)), mul(d, 2))], 0.8, '#5a5248', { op: 0.6 }); } }
+      f.line([add(p1, mul(d, -1)), add(p1, mul(d, 3))], 3.4, '#3a2a1a', { straight: true });
       f.flat(ell(p0, 3.2, 2.2, 0.6, 6), '#000');
     }
   }
@@ -573,12 +658,19 @@ function bulwark(path, seed) {
   if (TG) chain([S.at(0.5, 0.05), S.at(0.1, -0.08), add(SN, [8, -14]), add(SN, [-16, -10]), S.at(-0.55, -0.02)], 7);   // the penance chain over the near shoulder
   if (false) { const PF = frame(PC, PA, 42); for (const [u, v, a] of [[-0.95, 0.2, [-1, -0.5]], [-0.6, -0.4, [-0.6, -1]], [-0.05, -0.66, [0, -1]], [0.5, -0.55, [0.6, -1]], [0.95, 0.0, [1, -0.5]]]) barb(f, PF([[u, v]])[0], a, 15, 8, barbC); }
   if (IW) { rime(f, frame(PC, PA, 42)([[-0.8, -0.22], [-0.3, -0.55], [0.3, -0.58], [0.75, -0.34]]), 9, [0.3, -1]); icicles(f, frame(PC, PA, 42)([[-0.5, 1.2], [0.6, 1.0]]), 3, 8, 16); }
+  if (IW) {   // the cloak pinned at the near shoulder with an iron penannular brooch, the pin through a gather of fur
+    const bc = S.at(-0.04, 0.0), e = ell(bc, 9, 7.5, 0.3, 16);
+    for (const a of [[-16, -8], [-12, 10], [10, 12]]) f.stroke([bc, add(bc, a)], 2.4, '#3a3229', { op: 0.55 });
+    f.line(e.slice(2, 16), 4.6, INK); f.line(e.slice(2, 16), 2.8, '#8a8274'); f.line(e.slice(9, 14), 1, '#d0ccc0', { op: 0.8 });
+    for (const k of [2, 15]) f.part(ell(e[k], 2.6, 2.6, 0, 6), { fill: '#8a8274', inkW: 1, cast: false, hatch: false });
+    f.line([add(bc, [-13, -5]), add(bc, [14, 6])], 3.8, INK, { straight: true }); f.line([add(bc, [-13, -5]), add(bc, [14, 6])], 2, '#a09a8c', { straight: true });
+  }
   f.scratches(add(SN, [0, -8]), 18, 5);
   f.spatter(add(SN, [20, 4]), 18, LB ? 22 : 10);
   f.bone('forearm_n');
   f.part(limb(EN, WN, 40, 32, { q: [[0.3, 0.2, 0.2]] }), { fill: TG ? '#3d3127' : gamb, tex: TG ? T('mottle') : undefined });
   if (!TG) f.part(plate(EN, WN, 0.12, 0.88, 42, 34, { bow: 2 }), { fill: steel });
-  else for (const t of [0.3, 0.66]) { f.line([lp(EN, WN, t, -21), lp(EN, WN, t + 0.06, 21)], 6, INK); f.line([lp(EN, WN, t, -20), lp(EN, WN, t + 0.06, 20)], 4, '#4e5155'); }
+  else for (const t of [0.3, 0.66]) wrapBand(EN, WN, t, 20, 4, 4);
   if (TG) for (let i = 0; i < 4; i++) { const q = lp(EN, WN, 0.25 + i * 0.18, -19); barb(f, q, [-0.3, 1], 14, 8, barbC); }
   if (IW) rime(f, [lp(EN, WN, 0.15, 14), lp(EN, WN, 0.5, 14), lp(EN, WN, 0.85, 12)], 7, [0.3, -1]);
   f.part(ell(add(EN, [4, 10]), 22, 13, 0.3, 12), { fill: gamb, tex: T('quilt'), shade: 0.5, cast: false });
