@@ -670,6 +670,7 @@ static func card_choices(h: Dictionary, n := -1) -> Array:
 	var guard := 0
 	var depth := float(current_layer()) / layers()
 	var up: float = float(shape().get("card_rarity", 0.0)) if not r.is_empty() else 0.0
+	var fit := offer_fit(h)
 	while out.size() < n and guard < 60:
 		guard += 1
 		var roll := rnd()
@@ -677,6 +678,13 @@ static func card_choices(h: Dictionary, n := -1) -> Array:
 		if h.subclass != "" and rnd() < 0.3:
 			rar = "X"
 		var arr: Array = by[rar]
+		if out.is_empty() and not arr.is_empty():
+			# Nudged offers (Cole, 2026-12-16): the first card is drawn leaning toward what the hero already holds, its
+			# path and the callings beside it; the others stay as random as before. The order is shuffled below.
+			var nid := _pick_weighted(arr, fit)
+			if nid != "":
+				out.append(nid)
+			continue
 		# the neutral pool is offered rarely; a world's own cards only inside that world (redesign plan)
 		var side := rnd()
 		if side < 0.06 and not Data.neutral_pool().is_empty():
@@ -688,7 +696,58 @@ static func card_choices(h: Dictionary, n := -1) -> Array:
 		var id: String = pick(arr)
 		if not out.has(id):
 			out.append(id)
+	for i in range(out.size() - 1, 0, -1):   # the nudged card is not always first
+		var j := int(rnd() * (i + 1)) % (i + 1)
+		var t = out[i]
+		out[i] = out[j]
+		out[j] = t
 	return out
+
+## How well each card of a calling's pool fits a hero, for the nudged slot: a card's arch names its leanings ("core",
+## a path, a path plus another calling's mechanic such as "elementalist_courses"). The hero's path counts most, then the
+## leanings already in the deck, then another living hero's calling; core cards fit every deck a little. Weight 1 is a
+## card that fits nothing; the most a card can weigh is 8, so the slot leans but never locks.
+static func offer_fit(h: Dictionary) -> Dictionary:
+	var held := {}
+	for cid in h.get("deck", []):
+		var c: Dictionary = Data.CARDS.get(cid, {})
+		for t in String(c.get("arch", "")).split("+", false):
+			if t != "core":
+				held[t] = int(held.get(t, 0)) + 1
+	var company := {}
+	if not r.is_empty():
+		for o in living():
+			if String(o.key) != String(h.key):
+				company[String(o.key)] = true
+	var sub := String(h.get("subclass", ""))
+	var w := {}
+	for id in Data.pool(String(h.key), sub):
+		var s := 0.0
+		for t in String(Data.CARDS[id].get("arch", "")).split("+", false):
+			if t == "core":
+				s += 0.5
+			elif t == sub:
+				s += 4.0
+			elif held.has(t):
+				s += min(4.0, float(held[t]))
+			elif t.contains("_") and company.has(t.get_slice("_", 0)):
+				s += 2.0
+		w[id] = 1.0 + min(7.0, s)
+	return w
+
+## One id from `arr`, by the weights in `w` (an id missing from `w` weighs 1).
+static func _pick_weighted(arr: Array, w: Dictionary) -> String:
+	var total := 0.0
+	for id in arr:
+		total += float(w.get(id, 1.0))
+	if total <= 0.0:
+		return ""
+	var x := rnd() * total
+	for id in arr:
+		x -= float(w.get(id, 1.0))
+		if x <= 0.0:
+			return id
+	return arr[-1]
 
 ## Up to 3 legendaries for a hero: its own path's, or any of its calling's when it has no path yet.
 static func legendary_choices(h: Dictionary) -> Array:
@@ -1114,6 +1173,29 @@ const MIN_DECK := 7
 
 static func can_strike(h: Dictionary) -> bool:
 	return h.get("deck", []).size() > MIN_DECK
+
+## Basic cards (Cole, 2026-12-16): each calling's plain starting attack and defence. A card from the spoils may take a
+## Basic card's place instead of joining the deck, so a hero builds without the deck growing. Upgrades stay Basic.
+static func is_basic(cid: String) -> bool:
+	return Data.CARDS.has(cid) and Data.CARDS[cid].get("kw", []).has("Basic")
+
+## The different Basic cards in a hero's deck, in deck order.
+static func basics(h: Dictionary) -> Array:
+	var out := []
+	for cid in h.get("deck", []):
+		if is_basic(cid) and not out.has(cid):
+			out.append(cid)
+	return out
+
+## Puts `new_cid` in the place of one copy of the Basic `old_cid`. Returns false if that is not possible.
+static func swap_basic(h: Dictionary, old_cid: String, new_cid: String) -> bool:
+	var i: int = h.get("deck", []).find(old_cid)
+	if i < 0 or not is_basic(old_cid):
+		return false
+	h.deck[i] = new_cid
+	Telemetry.removed(h, old_cid, "swap")
+	save()
+	return true
 
 ## The night spent mending the kit: costs the camp's 2 food and 1 tools; each hero then strikes one card (or passes).
 static func camp_strike() -> String:

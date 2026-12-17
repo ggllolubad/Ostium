@@ -3272,9 +3272,10 @@ func show_forge() -> void:
 
 # ================================================================== rewards queue
 ## Spoils: the hero in their oval frame on the left, the offered cards large and centred, Take nothing beneath.
-func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable, strike := Callable()) -> void:
+func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, skip: Callable, strike := Callable(), swap := Callable()) -> void:
 	next_who = _owner(h)   # co-op: each player picks for their own heroes
-	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s, or none." if legendary else "One card into %s's deck, or none.") % h.name)
+	var room := " or in place of a Basic card," if swap.is_valid() and not Run.basics(h).is_empty() else ""
+	_writ("A Legend" if legendary else "Spoils", ("The guardian falls. One legendary card for %s,%s or none." if legendary else "One card into %s's deck,%s or none.") % [h.name, room])
 	_wear(_tex("res://assets/art/ui/portraits/%s_oval.png" % h.key, Vector2(140, 300), Vector2(200, 240)), h)
 	var nm := _lbl(h.name, Vector2(105, 552), Vector2(270, 34), 24, UiStyle.font_sc, UiStyle.INK)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3288,6 +3289,8 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	var gap := 48.0
 	var n := picks.size()
 	var x0 := 390.0 + (1110.0 - (n * cw + (n - 1) * gap)) / 2.0
+	var bs := Run.basics(h)
+	var swap_label: String = ("In place of " + String(Data.CARDS[bs[0]].name)) if bs.size() == 1 else "In place of a Basic"
 	for i in n:
 		var cid: String = picks[i]
 		var c: Dictionary = Data.CARDS[cid]
@@ -3296,6 +3299,11 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 		var tag := _lbl({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), Vector2(x, 196), Vector2(cw, 26), 19, UiStyle.font_sc, UiStyle.RED_D if rar in ["R", "L"] else UiStyle.BROWN)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_card(cid, Vector2(x, 228), sc, func(): take.call(cid))
+		if swap.is_valid() and not bs.is_empty():
+			# Basic cards (Cole, 2026-12-16): the new card can take a Basic card's place, so the deck does not grow
+			var sw := _btn(swap_label, Vector2(x + 12, 688), Vector2(cw - 24, 50), func(): swap.call(cid), null,
+				"Take %s in place of %s. The deck stays at %d cards." % [c.name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
+			sw.add_theme_font_size_override("font_size", 19)
 	var nb := _btn("Take nothing", Vector2(1110, 838), Vector2(300, 56), skip)
 	nb.add_theme_font_size_override("font_size", 22)
 	if strike.is_valid():
@@ -3309,13 +3317,61 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	else:
 		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
 
+## A spoils card taken in place of a Basic card. With one kind of Basic left it is replaced at once; with more, the
+## player chooses which on the next screen.
+func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, cid: String, next: Callable) -> void:
+	var bs := Run.basics(h)
+	if bs.is_empty():
+		return
+	if bs.size() == 1:
+		Telemetry.offer(h, kind, picks, cid)
+		Run.swap_basic(h, bs[0], cid)
+		next.call()
+		return
+	Run.r.pending[0] = {"kind": "swap", "hero": p.hero, "card": cid, "picks": picks, "from": kind}
+	Run.save()
+	show_reward()
+
+## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
+func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
+	next_who = _owner(h)
+	_writ("Make Room", "%s takes the place of one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
+	_oval(h, Vector2(SHEET_L + 60, 250), 100)
+	var dk := _lbl("the deck stays at %d" % h.deck.size(), Vector2(SHEET_L + 10, 400), Vector2(210, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sc := 1.55
+	var top := 262.0
+	var cw: float = UiCard.W * sc
+	var tk := _lbl("Taking", Vector2(SHEET_L + 250, top - 38), Vector2(cw, 28), 21, UiStyle.font_sc, UiStyle.RED_D)
+	tk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var inc := _card(incoming, Vector2(SHEET_L + 250, top), sc)
+	inc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bs := Run.basics(h)
+	var gap := 36.0
+	var left: float = SHEET_L + 250 + cw + 100
+	var span: float = SHEET_R - left
+	# up to four kinds (a Basic and its upgrade, twice): shrink them to fit beside the incoming card
+	var bsc: float = min(sc, (span - gap * (bs.size() - 1)) / (bs.size() * UiCard.W))
+	var bw: float = UiCard.W * bsc
+	var x0: float = left + max(0.0, (span - (bs.size() * bw + (bs.size() - 1) * gap)) / 2.0)
+	var gl := _lbl("In place of", Vector2(left, top - 38), Vector2(span, 28), 21, UiStyle.font_sc, UiStyle.INK)
+	gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for i in bs.size():
+		var old_cid: String = bs[i]
+		var x := x0 + i * (bw + gap)
+		_card(old_cid, Vector2(x, top), bsc, func(): picked.call(old_cid))
+		var n: int = h.deck.count(old_cid)
+		var cl := _lbl("%d in the deck" % n if n > 1 else "the only copy", Vector2(x, top + UiCard.H * bsc + 16), Vector2(bw, 24), 18, UiStyle.font_it, UiStyle.BROWN)
+		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_btn("Back to the cards", FOOT_R + Vector2(-60, 0), Vector2(280, 52), back)
+
 ## One card struck from `h`'s deck: every card shown once, a click removes one copy and calls `picked(card id)`;
 ## the footer button (`pass_label`) calls `pass_cb` instead.
 func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, pass_label: String, pass_cb: Callable) -> void:
 	next_who = _owner(h)
 	_writ(title, sub)
 	_oval(h, Vector2(SHEET_L + 80, 196), 90)
-	var dk := _lbl("%d cards" % h.deck.size(), Vector2(SHEET_L + 40, 300), Vector2(170, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+	var dk := _lbl("%d cards" % h.deck.size(), Vector2(SHEET_L + 40, 334), Vector2(170, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 	dk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var ids := []
 	for cid in h.deck:
@@ -3376,7 +3432,8 @@ func show_reward() -> void:
 				func():
 					Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
 					Run.save()
-					show_reward())
+					show_reward(),
+				func(cid): _swap_for_basic(p, h, "card", picks, cid, next))
 		"waypoint":
 			Run.r.pending.pop_front()
 			Run.save()
@@ -3386,9 +3443,13 @@ func show_reward() -> void:
 			if h.dead:
 				next.call()
 				return
-			var picks := Run.legendary_choices(h)
+			var picks: Array = p.get("picks", [])
+			if picks.is_empty():
+				picks = Run.legendary_choices(h)
+				p.picks = picks   # the same three after coming Back from choosing a Basic
 			_spoils_pick(h, picks, true, func(cid): Telemetry.offer(h, "legendary", picks, cid); h.deck.append(cid); next.call(),
-				func(): Telemetry.offer(h, "legendary", picks, ""); next.call())
+				func(): Telemetry.offer(h, "legendary", picks, ""); next.call(), Callable(),
+				func(cid): _swap_for_basic(p, h, "legendary", picks, cid, next))
 		"relic":
 			var rl := Run.relic_drop()
 			if rl == "" or Run.r.relics.size() >= Run.relic_cap():
@@ -3481,6 +3542,17 @@ func show_reward() -> void:
 					next.call())
 				tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				tb.add_theme_font_size_override("font_size", 19)
+		"swap":
+			# the new card is taken; the player picks which Basic card it replaces (Back returns to the same choices)
+			var h: Dictionary = Run.r.heroes[p.hero]
+			_basic_pick(h, String(p.card), func(old_cid):
+					Telemetry.offer(h, String(p.from), p.picks, String(p.card))
+					Run.swap_basic(h, old_cid, String(p.card))
+					next.call(),
+				func():
+					Run.r.pending[0] = {"kind": String(p.from), "hero": p.hero, "picks": p.picks}
+					Run.save()
+					show_reward())
 		"remove":
 			var h: Dictionary = Run.r.heroes[p.hero]
 			if p.has("instead"):

@@ -2583,7 +2583,7 @@
 "attr": "stable"
 }
 ],
-"text": "Deal 4. Apply 1 Fire.",
+"text": "Basic. Deal 4. Apply 1 Fire.",
 "cls": "alchemist",
 "use": [
 2,
@@ -2600,7 +2600,7 @@
 "attr": "stable",
 "art": "al_hurled_pitch",
 "up": {
-"text": "Deal 5. Apply 2 Fire.",
+"text": "Basic. Deal 5. Apply 2 Fire.",
 "fx": [
 {
 "t": "dmg",
@@ -2616,7 +2616,10 @@
 },
 "flavour": "Pitch, a rag and a steady arm. The rest is aim.",
 "note": "An overarm throw from rank 3: a burning pot arcs over the Bulwark's door at a thrall.",
-"arch": "transmuter"
+"arch": "transmuter",
+"kw": [
+"Basic"
+]
 },
 "al_brine_splash": {
 "name": "Brine Splash",
@@ -2769,7 +2772,7 @@
 "n": -2
 }
 ],
-"text": "A hero heals 4 and sheds 2 stress.",
+"text": "Basic. A hero heals 4 and sheds 2 stress.",
 "cls": "alchemist",
 "use": [
 1,
@@ -2780,7 +2783,7 @@
 "cat": "physical",
 "art": "al_clean_linen",
 "up": {
-"text": "A hero heals 5 and sheds 4 stress.",
+"text": "Basic. A hero heals 5 and sheds 4 stress.",
 "fx": [
 {
 "t": "heal",
@@ -2794,7 +2797,10 @@
 },
 "flavour": "Boiled twice, rolled tight. Most of medicine is clean cloth.",
 "note": "The Alchemist binds the Duelist's forearm with a fresh linen roll between blows.",
-"arch": "apothecary"
+"arch": "apothecary",
+"kw": [
+"Basic"
+]
 },
 "al_decant": {
 "name": "Decant",
@@ -7488,7 +7494,7 @@
 "if": "!targeted"
 }
 ],
-"text": "Gain 6 Block. If no foe means to strike you, Fortify.",
+"text": "Basic. Gain 6 Block. If no foe means to strike you, Fortify.",
 "cls": "bulwark",
 "use": [
 1,
@@ -7499,7 +7505,7 @@
 "cat": "physical",
 "art": "bw_brace",
 "up": {
-"text": "Gain 8 Block. If no foe means to strike you, Fortify.",
+"text": "Basic. Gain 8 Block. If no foe means to strike you, Fortify.",
 "fx": [
 {
 "t": "block",
@@ -7516,7 +7522,10 @@
 },
 "flavour": "Feet wide, knees bent, weight into the door.",
 "note": "The Bulwark settles behind the church door on the drowned stair, mace resting on its rim.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "bw_mace_blow": {
 "name": "Mace Blow",
@@ -7529,7 +7538,7 @@
 "n": 6
 }
 ],
-"text": "Deal 6.",
+"text": "Basic. Deal 6.",
 "cls": "bulwark",
 "use": [
 1,
@@ -7542,7 +7551,7 @@
 ],
 "art": "bw_mace_blow",
 "up": {
-"text": "Deal 8.",
+"text": "Basic. Deal 8.",
 "fx": [
 {
 "t": "dmg",
@@ -7552,7 +7561,10 @@
 },
 "flavour": "Short step. Over the top edge. Again.",
 "note": "The flanged mace comes over the door's top edge onto a Drowned Thrall's skull.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "bw_interpose": {
 "name": "Interpose",
@@ -12394,7 +12406,7 @@
 "s": "mark"
 }
 ],
-"text": "Deal 4. Mark the target.",
+"text": "Basic. Deal 4. Mark the target.",
 "cls": "duelist",
 "use": [
 1,
@@ -12409,7 +12421,7 @@
 ],
 "art": "du_sighting_cut",
 "up": {
-"text": "Deal 6. Mark the target.",
+"text": "Basic. Deal 6. Mark the target.",
 "fx": [
 {
 "t": "dmg",
@@ -12424,7 +12436,10 @@
 },
 "flavour": "A nick on the wrist. Now the whole company knows where to look.",
 "note": "A thin red line opens on a foe's sword arm; the Duelist's eyes stay on it.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "du_parry": {
 "name": "Parry",
@@ -12445,7 +12460,7 @@
 "to": "self"
 }
 ],
-"text": "Gain Riposte 2. Dodge the next hit this round.",
+"text": "Basic. Gain Riposte 2. Dodge the next hit this round.",
 "cls": "duelist",
 "use": [
 1,
@@ -12456,7 +12471,7 @@
 "cat": "physical",
 "art": "du_parry",
 "up": {
-"text": "Gain Riposte 3. Dodge the next hit this round.",
+"text": "Basic. Gain Riposte 3. Dodge the next hit this round.",
 "fx": [
 {
 "t": "status",
@@ -12474,7 +12489,10 @@
 },
 "flavour": "Steel meets steel, and the answer is already on its way.",
 "note": "The swept hilt turns a hook aside; the rapier's point is back in line at once.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "du_close_the_measure": {
 "name": "Close the Measure",
@@ -17141,7 +17159,7 @@
 "n": 2
 }
 ],
-"text": "Deal 3. Apply 2 of your attuned course.",
+"text": "Basic. Deal 3. Apply 2 of your attuned course.",
 "cls": "elementalist",
 "use": [
 2,
@@ -17158,7 +17176,7 @@
 "attr": "stable",
 "art": "el_ink_bolt",
 "up": {
-"text": "Deal 4. Apply 3 of your attuned course.",
+"text": "Basic. Deal 4. Apply 3 of your attuned course.",
 "fx": [
 {
 "t": "dmg",
@@ -17172,7 +17190,10 @@
 },
 "flavour": "The first lesson: lay the ink down and let it settle.",
 "note": "The Elementalist flicks a bead of ink from a stained finger onto a Drowned Thrall's chest.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "el_sigil_flick": {
 "name": "Sigil Flick",
@@ -17284,7 +17305,7 @@
 "n": 3
 }
 ],
-"text": "A hero gains 2 Ward and 3 Block.",
+"text": "Basic. A hero gains 2 Ward and 3 Block.",
 "cls": "elementalist",
 "use": [
 1,
@@ -17295,7 +17316,7 @@
 "cat": "attuned",
 "art": "el_ward_sigil",
 "up": {
-"text": "A hero gains 3 Ward and 4 Block.",
+"text": "Basic. A hero gains 3 Ward and 4 Block.",
 "fx": [
 {
 "t": "ward",
@@ -17309,7 +17330,10 @@
 },
 "flavour": "Drawn on the skin, a sigil turns a course aside like a hand turns rain.",
 "note": "The Elementalist paints a ward sigil on the Bulwark's gauntlet as brine spits from the dark.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "el_strike_across": {
 "name": "Strike Across",
@@ -21912,7 +21936,7 @@
 "s": "hex"
 }
 ],
-"text": "Deal 4. Apply 1 Hex.",
+"text": "Basic. Deal 4. Apply 1 Hex.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -21928,7 +21952,7 @@
 ],
 "art": "pin_the_poppet",
 "up": {
-"text": "Deal 5. Apply 2 Hex.",
+"text": "Basic. Deal 5. Apply 2 Hex.",
 "fx": [
 {
 "t": "dmg",
@@ -21943,7 +21967,10 @@
 },
 "flavour": "Straw takes the shape you tell it. Then it takes the pin.",
 "note": "The Hexweaver crouches and drives a long pin through a straw poppet's chest.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "knotted_cord": {
 "name": "Knotted Cord",
@@ -21960,7 +21987,7 @@
 "n": 1
 }
 ],
-"text": "A hero gains 5 Block and 1 Ward.",
+"text": "Basic. A hero gains 5 Block and 1 Ward.",
 "cls": "hexweaver",
 "use": [
 2,
@@ -21970,7 +21997,7 @@
 "cat": "void",
 "art": "knotted_cord",
 "up": {
-"text": "A hero gains 6 Block and 2 Ward.",
+"text": "Basic. A hero gains 6 Block and 2 Ward.",
 "fx": [
 {
 "t": "block",
@@ -21984,7 +22011,10 @@
 },
 "flavour": "Seven knots, and nothing gets through the seventh.",
 "note": "The Hexweaver ties a knotted cord round a hero's wrist and bites it tight.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "evil_eye": {
 "name": "Evil Eye",
@@ -26813,7 +26843,7 @@
 "e": "void"
 }
 ],
-"text": "Deal 5. Apply 1 Void.",
+"text": "Basic. Deal 5. Apply 1 Void.",
 "cls": "oracle",
 "use": [
 2,
@@ -26830,7 +26860,7 @@
 "attr": "stable",
 "art": "or_void_glimpse",
 "up": {
-"text": "Deal 7. Apply 1 Void.",
+"text": "Basic. Deal 7. Apply 1 Void.",
 "fx": [
 {
 "t": "dmg",
@@ -26845,7 +26875,10 @@
 },
 "flavour": "It points. The robe opens. The stars look back.",
 "note": "The Oracle points; the robe falls open on its sewn star charts.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "or_foretelling": {
 "name": "Foretelling",
@@ -26989,7 +27022,7 @@
 "n": 1
 }
 ],
-"text": "A hero gains 5 Block and 1 Ward.",
+"text": "Basic. A hero gains 5 Block and 1 Ward.",
 "cls": "oracle",
 "use": [
 2,
@@ -26999,7 +27032,7 @@
 "cat": "void",
 "art": "or_drawn_veil",
 "up": {
-"text": "A hero gains 7 Block and 1 Ward.",
+"text": "Basic. A hero gains 7 Block and 1 Ward.",
 "fx": [
 {
 "t": "block",
@@ -27013,7 +27046,10 @@
 },
 "flavour": "The linen over my eyes keeps out more than light.",
 "note": "A fold of violet-black robe drawn across an ally like a curtain.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "or_time_shear": {
 "name": "Time Shear",
@@ -31545,7 +31581,7 @@
 "attr": "stable"
 }
 ],
-"text": "Deal 4, plus 1 per different course you hold, up to 8. Give 1 stack of your largest held course to the target.",
+"text": "Basic. Deal 4, plus 1 per different course you hold, up to 8. Give 1 stack of your largest held course to the target.",
 "cls": "vessel",
 "use": [
 2,
@@ -31559,7 +31595,7 @@
 ],
 "art": "ve_open_hand",
 "up": {
-"text": "Deal 6, plus 1 per different course you hold, up to 10. Give 1 stack of your largest held course to the target.",
+"text": "Basic. Deal 6, plus 1 per different course you hold, up to 10. Give 1 stack of your largest held course to the target.",
 "fx": [
 {
 "t": "dmg",
@@ -31578,7 +31614,10 @@
 },
 "flavour": "An open hand, lifted. What it held crosses over.",
 "note": "The Vessel lifts an open inked palm toward a foe and a bead of vermilion leaves the skin.",
-"arch": "core"
+"arch": "core",
+"kw": [
+"Basic"
+]
 },
 "ve_bear_it": {
 "name": "Reliquary",
@@ -31597,7 +31636,7 @@
 "n": 3
 }
 ],
-"text": "An adjacent hero gains 3 Block and 3 Ward, plus 1 Block per different course you hold.",
+"text": "Basic. An adjacent hero gains 3 Block and 3 Ward, plus 1 Block per different course you hold.",
 "cls": "vessel",
 "use": [
 1,
@@ -31608,7 +31647,7 @@
 "cat": "physical",
 "art": "ve_bear_it",
 "up": {
-"text": "An adjacent hero gains 4 Block and 4 Ward, plus 1 Block per different course you hold.",
+"text": "Basic. An adjacent hero gains 4 Block and 4 Ward, plus 1 Block per different course you hold.",
 "fx": [
 {
 "t": "block",
@@ -31624,7 +31663,10 @@
 },
 "flavour": "It settles on the skin and waits. So do I.",
 "note": "A blow lands on the upright Vessel; the seals on the bands do not stir.",
-"arch": "hearth"
+"arch": "hearth",
+"kw": [
+"Basic"
+]
 },
 "ve_take_into_me": {
 "name": "Communion",

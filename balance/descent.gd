@@ -34,6 +34,7 @@ var foe_might = 0
 var foe_dmg = 1.0
 var random_world = false
 var threat_off = false
+var swap_basics = true   # swap=off: a drafted card always joins the deck (before the Basic swap, 2026-12-16)
 var stats = {}
 # ruler replay (2026-12-03): replay=K variants=base,res://a.json,... replays every ruler fight K times from the same
 # arrival state under each enemy patch (paired: the same company, HP, deck and fight seeds for every variant), then ends
@@ -83,6 +84,7 @@ func _init() -> void:
 	foe_dmg = float(arg("dmg", "1.0"))
 	random_world = arg("world", "") == "random"
 	threat_off = arg("threat", "on") == "off"   # off: the old sweeps (no Threat scaling)
+	swap_basics = arg("swap", "on") != "off"
 	# enemies=res://balance/local/patches/x.json / cards=...: test data changes without editing data/*.json; each file maps
 	# ids to the fields to replace (whole fields: an "intents" or "phases" entry replaces that field entirely)
 	for which in ["enemies", "cards"]:
@@ -449,7 +451,12 @@ func take_rewards() -> void:
 				var ch = Run.card_choices(h)
 				var pick = draft(h, ch)
 				if pick != "":
-					h.deck.append(pick)
+					# the Basic swap (Cole, 2026-12-16): a drafted card takes a Basic card's place while one is left
+					var bs := Run.basics(h)
+					if swap_basics and not bs.is_empty():
+						Run.swap_basic(h, bs[0], pick)
+					else:
+						h.deck.append(pick)
 			"legendary":
 				var ch = Run.legendary_choices(h)
 				var plan: Dictionary = BUILDS.get(h.get("build", ""), {}).get("cards", {})

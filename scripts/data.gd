@@ -68,6 +68,7 @@ const KEYWORDS := {
 	"Telltale": "This round, every hero hit on this foe applies 1 Bleed to it.",
 	"Exhaust": "Removed for the rest of the fight when played.",
 	"Retain": "Stays in hand at round end.",
+	"Basic": "A plain starting card. When this hero takes a card from the spoils, the new card can take a Basic card's place instead of joining the deck.",
 	"Offer": "Pay this card's vigour, or instead give up that many other cards from the same hero's hand. Cards given up are exhausted unplayed. A hero cannot Offer if it would leave fewer than 6 cards in their deck.",
 	"Wake": "Costs 1 less for each card exhausted before it in this Ordo, by any hero. At most 2 less.",
 	"Kindled": "Plays only if a card has been exhausted before it in this Ordo, by any hero. Otherwise it fizzles.",

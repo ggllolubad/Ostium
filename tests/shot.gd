@@ -98,7 +98,7 @@ func _initialize() -> void:
 		await process_frame
 		await process_frame
 		SaveIO.remove(Run.meta_path())
-	elif mode == "map" or mode == "map2" or mode == "camp" or mode == "sub" or mode == "prepare" or mode == "victory" or mode == "spoils" or mode == "legend" or mode == "scr":
+	elif mode == "map" or mode == "map2" or mode == "camp" or mode == "sub" or mode == "prepare" or mode == "victory" or mode == "spoils" or mode == "legend" or mode == "makeroom" or mode == "scr":
 		m.hub.visible = false
 		m.run_ui.visible = true
 		m.run_ui.hub_world = OS.get_environment("WORLD") if OS.get_environment("WORLD") != "" else "drowned"
@@ -222,6 +222,10 @@ func _initialize() -> void:
 			m.run_ui.after_fight({"outcome": "victory", "heroes": hs, "enemies": [], "belt": [], "round": 4, "log": []})
 		if mode == "spoils" or mode == "legend":
 			Run.r.pending.append({"kind": "legendary" if mode == "legend" else "card", "hero": 0})
+			m.run_ui.show_reward()
+		if mode == "makeroom":   # the Basic swap (2026-12-16): which Basic gives way to the card taken
+			var ch := Run.card_choices(Run.r.heroes[0])
+			Run.r.pending.append({"kind": "swap", "hero": 0, "card": ch[0], "picks": ch, "from": "card"})
 			m.run_ui.show_reward()
 	elif mode != "menu":
 		if OS.get_environment("PARTY") != "":

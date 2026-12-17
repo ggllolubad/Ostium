@@ -46,7 +46,7 @@ QU = {"hp", "max_hp", "block", "armor", "ward", "stress", "grit", "omen", "playe
       "draw", "debuffs", "ailments", "scars", "cap", "delayed", "incoming_to", "targeted", "held_total", "held_kinds", "held_max",
       "held_min", "lost_round"} | ELS | STATUS | {"held_" + e for e in ELS}
 KW = {"Exhaust", "Retain", "Wake", "Kindled", "Offer", "Echo", "Sly", "Rite", "Finisher", "Execute", "Fresh", "Dosed", "Curse", "Affliction", "Flask",
-      "Unplayable", "Temporary"}
+      "Unplayable", "Temporary", "Basic"}
 RAR = {"S", "C", "U", "R", "X", "L", "K", "F", "N", "W", "A", "Curse", "T"}   # T: a token a card makes (never offered)
 TGT = {"enemy", "all_enemies", "self", "ally", "ally_other", "adjacent_ally", "all_allies", "none"}
 TO = {"self", "target", "all_enemies", "all_allies", "allies_other", "adjacent", "behind", "in_front", "front_enemy",
@@ -156,6 +156,15 @@ for cid, c in CARDS.items():
     for k in c.get("kw", []):
         if k not in KW:
             err(cid, f"keyword '{k}' is not on the closed list")
+    # Basic (2026-12-16): a plain starter that a spoils card may replace; only on starters, and the text opens with it
+    if "Basic" in c.get("kw", []):
+        if c.get("rarity") != "S":
+            err(cid, "only a starter (rarity S) may be Basic")
+        for label, txt in (("text", c.get("text", "")), ("upgrade text", c.get("up", {}).get("text", c.get("text", "")))):
+            if not txt.startswith("Basic. "):
+                err(cid, f"{label} of a Basic card must open with 'Basic. '")
+    elif c.get("text", "").startswith("Basic. "):
+        err(cid, "text opens with 'Basic. ' but the card lacks the Basic keyword")
     check_fx(cid, c.get("fx", []))
     check_text(cid, "text", c.get("text"))
     # Kept cards (2026-12-11): "keep" names the place in the Ordo that saves the card from its Exhaust
