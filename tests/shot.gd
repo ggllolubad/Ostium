@@ -193,6 +193,13 @@ func _initialize() -> void:
 					Run.r.outcome = "victory"
 					Run.r.opened = ["rime"]
 					ui.show_end()
+				"rulerspoils":   # a ruler slain with spoils queued: the map shows them before the end screen
+					Run.r.outcome = "victory"
+					Run.r.pending = [{"kind": "relic"}]
+					ui.show_map()
+				"endwin":   # a ruler slain: the spoils are paid first, then the end screen with the hoard's relic
+					Run.r.outcome = "victory"
+					ui.show_end()
 				"end":
 					Run.r.outcome = "defeat"
 					Run.r.heroes[2].dead = true

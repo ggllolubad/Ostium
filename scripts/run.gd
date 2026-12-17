@@ -605,7 +605,9 @@ static func objective_met() -> bool:
 
 # ------------------------------------------------------------------ rewards queue (shown one screen at a time)
 static func _queue_rewards(tier: String, node: Dictionary) -> void:
-	for h in living():
+	# after the descent's last fight no card is offered: each descent starts on the starter deck, so it would go nowhere
+	var last: bool = tier == "boss" or node.get("final", false)
+	for h in ([] if last else living()):
 		# the midpoint guardian offers each hero 3 legendaries of its path (Gate 2: build capstones at layer 7)
 		r.pending.append({"kind": "legendary" if tier == "guardian" and not legendary_choices(h).is_empty() else "card", "hero": r.heroes.find(h)})
 	var sh := shape()
@@ -1553,6 +1555,8 @@ static func end_run() -> int:
 		if hunt and not meta.cleared.has(w):
 			meta.cleared.append(w)
 			o += 40
+		if hunt:
+			o += _ruler_hoard()
 		r["opened"] = open_doors_from(w) if hunt else []
 		r["road_done"] = hunt and all_cleared() and meta.cleared.size() == Data.STORY.order.size() and not meta.get("road_announced", false)
 		# the Prismatic's secret ending (Gate 2 decision 11): the Torn Sky cleared with a living Prismatic Elementalist
@@ -1590,6 +1594,30 @@ static func end_run() -> int:
 	if not guest:
 		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
 	return o
+
+## The ruler's hoard (Cole, 2026-12-16: slaying a ruler should pay into the abbey, not only end the descent): every
+## ruler slain sends home a relic the abbey has never held, veiled, for Sister Ide to name. Relics the company carries
+## out are left out of the draw, since those come home anyway. Once the abbey holds every relic, the hoard pays Ostia
+## instead (returned, to be added to the descent's).
+const HOARD_OSTIA := 40
+static func _ruler_hoard() -> int:
+	var held: Dictionary = meta.get("relics", {})
+	meta["relics"] = held
+	var cand := []
+	for id in C.relics:
+		if not held.has(id) and not r.relics.has(id):
+			cand.append(id)
+	var lines: Array = r.get("gift_lines", [])
+	if cand.is_empty():
+		lines.append("The ruler's hoard holds nothing the abbey lacks; Fenn melts it down for %d ostia." % HOARD_OSTIA)
+		r["gift_lines"] = lines
+		return HOARD_OSTIA
+	var id: String = pick(cand)
+	held[id] = "veiled"
+	r["hoard_relic"] = id
+	lines.append("[color=#a9822f]From the ruler's hoard: a relic the abbey has never held, still veiled. Sister Ide will name it.[/color]")
+	r["gift_lines"] = lines
+	return 0
 
 ## What a won shape brings home beyond Ostia: the Escort's pilgrim takes the vows as a veteran recruit.
 static func _shape_victory_extras() -> void:

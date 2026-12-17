@@ -1405,6 +1405,11 @@ func show_map() -> void:
 	if _lock() and main.coop.is_host:
 		main.coop.at_crossroads()   # anyone waiting to come down joins here, before anything is drawn or rolled
 	if Run.r.outcome != "":
+		# a won descent's last fight still pays its spoils (the ruler's relic, gear, runes, level-up choices) before
+		# the end screen; they used to be queued and then skipped
+		if Run.r.outcome == "victory" and not Run.r.pending.is_empty():
+			show_reward()
+			return
 		show_end()
 		return
 	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
