@@ -20,12 +20,12 @@ module.exports = () => {
   const base = best.p;
   const R = hy.heroProbe(C, 'duelist', base, o), fn = R.J('foot_n'), ff = R.J('foot_f');
   // the floor: boards seen low, a dusting of grit over them
-  const FM = require('../surf').floorFade(C, FL, { col: '#4e3c2a', op: 0.8, band: 46 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
+  const FM = require('../surf').floorFade(C, FL, { col: '#4e3c2a', op: 0.8, band: 110 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
   for (const [y, op] of [[FL + 12, 0.45], [FL + 26, 0.4]]) C.raw(`<path d="M0,${y}L1120,${y}" stroke="#1a120c" stroke-width="2" opacity="${op}"/>`); C.raw('</g>');
   // the scuffs: two long pale drag marks in the dust from his front toe out to where the lunge had put it, ending in a
   // smudged heel-print; a shorter one behind where the rear foot was drawn in
   const toe = [fn[0] + 40, FL + 4], out = [toe[0] + 420, FL + 8];
-  C.raw(`<path d="M0,${FL + 2}L1120,${FL + 2}L1120,612L0,612z" fill="#cdb894" opacity="0.18"/>`);   // a film of dust on the boards
+  C.raw(`<g mask="url(#${FM})"><path d="M0,${FL + 2}L1120,${FL + 2}L1120,612L0,612z" fill="#cdb894" opacity="0.18"/></g>`);   // a film of dust on the boards, under the same fade
   // each scuff: a dark groove where the boot wiped the dust off, with the pushed dust lying pale along its edges
   const scuff = (a, b, w, k) => { const d = `M${f(a[0])},${f(a[1])}C${f(a[0] + (b[0] - a[0]) * 0.35)},${f(a[1] + 3)} ${f(a[0] + (b[0] - a[0]) * 0.7)},${f(b[1] - 3)} ${f(b[0])},${f(b[1])}`;
     C.raw(`<path d="${d}" fill="none" stroke="#e2d0ac" stroke-width="${w + 6}" stroke-linecap="round" opacity="${0.5 * k}"/><path d="${d}" fill="none" stroke="#24180e" stroke-width="${w}" stroke-linecap="round" opacity="${0.75 * k}"/>`); };

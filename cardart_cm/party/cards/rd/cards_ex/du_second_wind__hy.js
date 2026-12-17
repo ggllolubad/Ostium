@@ -28,7 +28,7 @@ module.exports = () => {
   R.draw();
   // the floor: ash, live cinders in it back where the smoke comes from
   const prof = CK.catmull([...X.lumpRun(C, [-60, yF - 26], [300, yF - 8], 6, 9), ...X.lumpRun(C, [360, yF - 4], [1180, yF - 2], 9, 4)], 3);
-  C.raw(`<g mask="url(#${require('../surf').fadeMask(C, yF - 8, 30)})">`);   // the ash's top edge softens into the backdrop (Cole, 2026-12-17)
+  C.raw(`<g mask="url(#${require('../surf').fadeMask(C, yF + 4, 50)})">`);   // the ash's top edge softens into the backdrop (Cole, 2026-12-17)
   X.ashGround(C, prof, { live: 4, shade: 22, clinker: 12, liveIn: [0, 300], ridges: 0 }); C.raw('</g>');
   // the last of the smoke still clinging to his trailing leg
   S.smoke(C, X.even([[knee[0] - 10, knee[1] - 10], [heel[0] + 10, heel[1] - 30], [heel[0] - 90, heel[1] - 20], [heel[0] - 200, heel[1] - 46]], 60), 34, { op: 0.2 });
