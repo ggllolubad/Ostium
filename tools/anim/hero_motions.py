@@ -970,8 +970,8 @@ def pursuivant():
         K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_n": 0}),
         K(0.5, pel=[0, 4], b={"torso": 1.5, "head": 1.5, "hand_n": 1}),
     ], loop=True, plant=True)
-    aim = {"torso": -2, "head": 7, "upperarm_n": -28, "forearm_n": -45, "hand_n": 72}
-    kick = {"torso": -7, "head": 3, "upperarm_n": -26, "forearm_n": -45, "hand_n": 64}
+    aim = {"torso": -2, "head": 7, "upperarm_n": -28, "forearm_n": -45, "hand_n": 92}
+    kick = {"torso": -7, "head": 3, "upperarm_n": -26, "forearm_n": -45, "hand_n": 87}
     # the shot: the stock comes up to his cheek, a breath on the aim, the loose kicks him back a step
     d["shoot"] = clip(0.85, [
         K(0.24, "out", pel=[-2, 4], b=aim),
@@ -983,7 +983,7 @@ def pursuivant():
     d["heavy_shot"] = clip(1.05, [
         K(0.26, "out", pel=[-4, 18], sq=0.98, b=dict(aim, torso=4, head=6)),
         K(0.5, "lin", pel=[-4, 18], sq=0.98, b=dict(aim, torso=4, head=8)),
-        K(0.55, "snap", pel=[-16, 14], off=[-20, 0], lean=-6, b=dict(kick, torso=-8, hand_n=58)),
+        K(0.55, "snap", pel=[-16, 14], off=[-20, 0], lean=-6, b=dict(kick, torso=-8, hand_n=82)),
         K(0.78, "out", pel=[-6, 10], off=[-8, 0], lean=-2, b=dict(aim, torso=0)),
     ], impact=0.55, plant=True, still=0.9, fx="bolt_big")
     # spanning the bow: the nose goes down to his foot, he bends over it and hauls, and it comes back up spanned
