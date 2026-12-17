@@ -77,6 +77,7 @@ function oracle(path, seed) {
   const hF = frame(HC, hA, H);
   const hairC = '#7a7064', hairL = '#b4a898', hairD = '#2e2822';
   const strapL = (pts, w, col = '#4a3020') => { f.line(pts, w + 2.4, INK); f.line(pts, w, col); f.line(pts, 1, mix(col, '#fff', 0.3), { op: 0.5, dash: '3 3' }); };
+  const band = (pts, w = 9, col = '#3e2a1c', rivets = []) => { f.part(chain(pts, pts.map(() => w), { steps: 4 }), { fill: col, tex: T('mottle'), texOp: 0.4, shadow: '#140c06', inkW: 1.3, inkHeavy: 1.8, cast: false, hatch: false, k: 0.6 }); f.line(pts.map(q => add(q, [-1, -1.5])), 0.9, mix(col, '#fff', 0.25), { op: 0.5 }); for (const q of rivets) f.rivet(q, 2, '#8a8a86'); };
   function backKit() {
     f.bone('back');
     if (KP) {
@@ -104,12 +105,11 @@ function oracle(path, seed) {
       f.line([add(w0, [-1, -44]), add(w0, [5, -40]), add(w0, [4, -34]), add(w0, [0, -32])], 3.4, INK); f.line([add(w0, [-1, -44]), add(w0, [5, -40]), add(w0, [4, -34]), add(w0, [0, -32])], 2, '#5e6062'); // iron hook
       // the iron driving weight, slung against the small of her back from the end of the clock rope
       // the driving weight: a tall cast-iron cylinder, black and heavy, on the rope's end
-      f.part([add(w0, [-12, -26]), add(w0, [12, -26]), add(w0, [16, -14]), add(w0, [22, 30]), add(w0, [24, 56]), add(w0, [14, 62]), add(w0, [0, 63]), add(w0, [-14, 62]), add(w0, [-24, 56]), add(w0, [-22, 30]), add(w0, [-16, -14])], { fill: '#242628', tex: T('mottle'), texOp: 0.5, shade: 0.45, inkW: 1.7 }); // cast like a squat bell
-      for (const y of [10, 44]) f.line([add(w0, [-20, y]), add(w0, [0, y + 4]), add(w0, [20, y])], 1.8, '#1a1c1e', { op: 0.8 }); // cast rings
+      f.part([add(w0, [-8, -28]), add(w0, [8, -28]), add(w0, [14, -20]), add(w0, [16, -2]), add(w0, [20, 26]), add(w0, [28, 50]), add(w0, [31, 60]), add(w0, [16, 64]), add(w0, [0, 65]), add(w0, [-16, 64]), add(w0, [-31, 60]), add(w0, [-28, 50]), add(w0, [-20, 26]), add(w0, [-16, -2]), add(w0, [-14, -20])], { fill: '#242628', tex: T('mottle'), texOp: 0.5, shade: 0.45, inkW: 1.7 }); // cast like a bell: domed shoulder, flared foot
+      for (const [y, r] of [[6, 16], [50, 28]]) f.line([add(w0, [-r, y]), add(w0, [0, y + 4]), add(w0, [r, y])], 1.8, '#1a1c1e', { op: 0.8 }); // cast rings
       f.line([add(w0, [-12, -16]), add(w0, [-18, 54])], 1.2, '#5a5c5e', { op: 0.5 });
-      f.flat(ell(add(w0, [10, 14]), 5, 7, 0.2, 8), '#5a3a22', { op: 0.5 }); // rust
       f.line([add(w0, [-5, -26]), add(w0, [-5, -33]), add(w0, [0, -36]), add(w0, [5, -33]), add(w0, [5, -26])], 3.6, INK); f.line([add(w0, [-5, -26]), add(w0, [-5, -33]), add(w0, [0, -36]), add(w0, [5, -33]), add(w0, [5, -26])], 2.2, '#4e5052'); // lifting eye
-      strapL([[188, 370], [214, 352], [236, 322]], 4, '#3e2a1c'); strapL([[200, 438], [218, 452]], 4, '#3e2a1c'); // pack straps from the barrel's hoops
+      band([[176, 372], [190, 336], [214, 312], [236, 302]], 9, '#3e2a1c', [[176, 372]]); band([[200, 438], [218, 452]], 9, '#3e2a1c', [[200, 438]]); // pack straps riveted to the barrel's hoops, passing clear of the wheel's hub
     }
     if (PG) {
       // a pedlar's frame on the back: two ash uprights, crossbars, hourglasses lashed between them
@@ -135,8 +135,11 @@ function oracle(path, seed) {
       for (const y of [64, 30, -6, -36]) { const r = y < 0 ? 48 + y * 0.3 : 50; f.part([add(cg, [-r, y - 5]), add(cg, [r, y - 5]), add(cg, [r, y + 5]), add(cg, [-r, y + 5])], { fill: '#7e6644', tex: T('hatch'), texOp: 0.8, inkW: 1.2, cast: false, k: 0.5 }); for (let x = -r + 4; x < r; x += 7) f.line([add(cg, [x, y - 4]), add(cg, [x + 4, y + 4])], 1, '#3a2c18', { op: 0.6 }); } // woven bands
       f.part([add(cg, [-50, 70]), add(cg, [50, 70]), add(cg, [48, 80]), add(cg, [-48, 80])], { fill: '#7a5e3a', tex: T('hatch'), inkW: 1.2, cast: false }); // base hoop
       // the little door hangs open on its withy hinge: the bird is out
-      const dh = add(cg, [-50, -14]);
-      for (const [a, b] of [[[0, 0], [-34, -10]], [[-34, -10], [-36, 30]], [[-36, 30], [-2, 34]], [[-12, -3], [-13, 33]], [[-24, -7], [-25, 31]]]) { f.line([add(dh, a), add(dh, b)], 4.6, INK); f.line([add(dh, a), add(dh, b)], 2.6, '#a8895a'); }
+      // the door swung open on its withy hinges, back toward her spine, sagging a little: same thick withy as the cage
+      const dh = add(cg, [-48, -18]);
+      const dp = [[0, 0], [-22, 6], [-24, 50], [0, 42]];
+      for (const [a, b] of [[dp[0], dp[1]], [dp[1], dp[2]], [dp[2], dp[3]], [[-8, 2], [-9, 45]], [[-16, 4], [-17, 47]], [[0, 0], [0, 42]]]) { f.line([add(dh, a), add(dh, b)], 6, INK); f.line([add(dh, a), add(dh, b)], 3.8, '#7a6440'); f.line([add(dh, a), add(dh, b)].map(q => add(q, [-1, -1])), 0.9, '#a08a5a', { op: 0.5 }); }
+      for (const y of [6, 36]) { f.line(ell(add(dh, [1, y]), 4, 3.4, 0, 8).concat([ell(add(dh, [1, y]), 4, 3.4, 0, 8)[0]]), 3, INK); f.line(ell(add(dh, [1, y]), 4, 3.4, 0, 8).concat([ell(add(dh, [1, y]), 4, 3.4, 0, 8)[0]]), 1.6, '#a08a5a'); } // twisted withy hinge rings
       strapL([add(cg, [30, -54]), [236, 334], [262, 322]], 4); strapL([add(cg, [46, 50]), [216, 470]], 4);
     }
     if (FW) {
@@ -158,7 +161,7 @@ function oracle(path, seed) {
     }
     if (NT) {
       // a leather budget (document bag) on her back, the rolled charters standing out of its mouth, seals hanging
-      const bg = [[160, 400], [176, 392], [214, 390], [228, 402], [232, 452], [226, 488], [210, 500], [178, 502], [160, 488], [154, 446]];
+      const bg = [[162, 398], [178, 392], [214, 392], [226, 402], [234, 446], [238, 480], [224, 502], [196, 508], [170, 502], [156, 480], [154, 440]];
       for (const [x, top, w, lean, leaf] of [[170, 314, 18, -0.28, 0], [192, 296, 22, -0.06, 1], [212, 318, 16, 0.12, 0], [182, 330, 13, -0.16, 0]]) {
         const a = [x, 404], b = add(a, rot([0, top - 404], lean));
         f.part(limb(a, b, w, w, { steps: 6, capK: 0.25 }), { fill: '#d0c4a6', tex: T('weave'), texOp: 0.2, shadow: '#7a6e62', inkW: 1.3 });
@@ -170,9 +173,11 @@ function oracle(path, seed) {
       }
       for (const [x, y, l] of [[188, 352, 24], [216, 360, 18]]) { f.line([[x, y], [x + 1, y + l]], 3, '#cfc4a8'); f.part(ell([x + 1, y + l + 5], 8, 4.6, 0.1, 10), { fill: '#7a2016', shade: 0.4, inkW: 1.1, cast: false }); }
       f.part(bg, { fill: '#4a3424', tex: T('mottle'), texOp: 0.5, shadow: '#1e140a', inkW: 1.5 });
-      for (const q of [[[170, 412], [168, 450], [174, 492]], [[214, 408], [218, 450], [214, 490]]]) f.stroke(q, 2, '#1e140a'); // slouch folds
+      for (const q of [[[164, 470], [182, 482], [194, 500]], [[230, 462], [214, 486], [206, 504]], [[176, 440], [190, 452]]]) f.stroke(q, 1.8, '#1e140a'); // creases where it sags
+      f.part([[160, 404], [228, 404], [230, 440], [214, 452], [174, 452], [158, 440]], { fill: '#3e2a1c', tex: T('mottle'), texOp: 0.4, shadow: '#140c06', inkW: 1.4, cast: false }); // the flap
+      band([[194, 440], [196, 470]], 7, '#2e2014'); f.part([[188, 452], [202, 452], [202, 464], [188, 464]], { fill: IRON, inkW: 1, cast: false, sharp: true }); // flap strap and buckle
       f.line([[158, 402], [180, 410], [206, 408], [228, 400]], 2.2, '#2a1a0c'); f.line([[206, 408], [210, 424], [204, 436]], 1.6, '#8a7650'); f.line([[206, 408], [214, 430]], 1.6, '#8a7650'); // drawstring, its ends
-      strapL([[218, 392], [236, 334], [262, 322]], 4); strapL([[222, 480], [236, 486]], 4);
+      band([[220, 400], [230, 340], [236, 302]], 9, '#3e2a1c', [[220, 400]]); band([[226, 486], [240, 490]], 9, '#3e2a1c', [[226, 486]]);
     }
     if (SP) {
       // a distaff thrust into the girdle at the back, rising above her head; the flax hank bound on with a red ribbon
@@ -295,7 +300,7 @@ function oracle(path, seed) {
     // the tower keys: a great iron ring at the hip, four long keys with open bows and cut bits
     f.bone('skirt');
     const kr = [230, 504];
-    f.line([[236, 478], add(kr, [2, -10])], 2.4, '#3a2618');
+    band([[236, 470], [234, 496]], 7, '#3e2a1c', [[236, 476]]); // a leather tab from the belt, through the ring
     ring(f, kr, 12, 10, 5, INK); ring(f, kr, 12, 10, 3, '#5a5c5e');
     const key = (top, a, L) => {
       const F = frame(top, a, 1);
@@ -326,11 +331,12 @@ function oracle(path, seed) {
     for (const q of [[[284, 500], [278, 620], [272, 744]], [[330, 500], [336, 620], [344, 744]]]) f.stroke(q, 1.8, '#7a6e62');
     // two long folds fall from the belt: the written rows dip and break where the linen turns
     const fold = x => 3.2 * Math.exp(-((x - 284) ** 2) / 60) + 3.2 * Math.exp(-((x - 328) ** 2) / 60);
-    for (let y = 494; y < 736; y += 17) { const x0 = 256 - (y - 494) * 0.03, x1 = 354 + (y - 494) * 0.03, pts = []; for (let x = x0; x <= x1 + 0.1; x += (x1 - x0) / 6) pts.push([x, y + fold(x) + (x > 300 ? 1 : 0)]); script(f, pts, 5.5, rubric, { w: 1.4 }); }
-    for (const x of [284, 328]) { f.flat([[x - 6, 490], [x + 2, 490], [x + 6 + (x > 300 ? 4 : -2), 734], [x - 4 + (x > 300 ? 4 : -2), 736]], '#7a6e62', { op: 0.3 }); }
+    for (const y of [494, 511, 528, 572, 589, 606, 650, 667, 684]) { const x0 = 256 - (y - 494) * 0.03, x1 = 354 + (y - 494) * 0.03, pts = []; for (let x = x0; x <= x1 + 0.1; x += (x1 - x0) / 6) pts.push([x, y + fold(x) + (x > 300 ? 1 : 0)]); script(f, pts, 5.5, rubric, { w: 1.4 }); }
+    for (const x of [284, 328]) { f.flat([[x - 7, 488], [x + 3, 488], [x + 7 + (x > 300 ? 4 : -2), 734], [x - 5 + (x > 300 ? 4 : -2), 736]], '#5e5246', { op: 0.5 }); f.flat([[x + 3, 488], [x + 8, 488], [x + 12 + (x > 300 ? 4 : -2), 734], [x + 7 + (x > 300 ? 4 : -2), 734]], '#ece2cc', { op: 0.35 }); }
+    f.flat([[248, 470], [264, 470], [260, 600], [258, 742], [246, 742], [250, 600]], '#4a4036', { op: 0.5 }); // the edge turning away round her side
     for (const x of [266, 282, 300, 318, 336]) f.stroke([[x, 476], [x + 1, 490], [x - 1, 504]], 1.4, '#6a5e52'); // gathered under the belt
     f.bone('torso');
-    for (let y = 404; y < 466; y += 17) script(f, [[262, y], [304, y + 2], [346, y]], 5, rubric, { w: 1.3 });
+    for (const y of [410, 427]) script(f, [[264, y], [304, y + 2], [344, y]], 5, rubric, { w: 1.3 });
   }
   // ---- rope belt, wax tablet, badge, knotted prayer cord
   f.bone('torso');
@@ -351,15 +357,25 @@ function oracle(path, seed) {
     const wt = [228, 486];
     f.line([[232, 478], wt], 1.6, '#3a2618');
     for (let i = 0; i < 9; i++) { const a = 0.95 + i * 0.13, l = 64 + i * 4 - (i > 6 ? (i - 6) * 10 : 0); const F = frame(add(wt, [-i * 1.4, 6 + i * 1.6]), a, 1); f.part(F([[0, -2], [l * 0.6, -4], [l, -1, 1], [l * 0.6, 3], [0, 2]]), { fill: i === 0 ? '#5a5664' : i % 2 ? '#1e1c24' : '#26242e', shade: 0.3, inkW: 1, inkHeavy: 1.5, cast: false, light: '#6a6a7e' }); f.line(F([[2, 0], [l * 0.95, -0.5]]), 0.7, '#7a7a8e', { op: 0.6 }); } // the primaries fanned open, the leading edge pale
-    f.part([add(wt, [-10, 0]), add(wt, [4, -4]), add(wt, [10, 6]), add(wt, [6, 20]), add(wt, [-6, 22]), add(wt, [-12, 10])], { fill: '#2a2630', tex: T('mottle'), shade: 0.35, inkW: 1.2, cast: false, sharp: true }); // the wing's wrist joint, angular
+    f.part([add(wt, [-14, -4]), add(wt, [6, -8]), add(wt, [20, 14]), add(wt, [10, 36]), add(wt, [-6, 40]), add(wt, [-18, 24])], { fill: '#24222c', tex: T('mottle'), texOp: 0.5, shade: 0.35, inkW: 1.3, cast: false, sharp: true, light: '#5a5a6e' }); // the coverts: a solid dark triangle over the primaries' roots
+    for (let k = 0; k < 4; k++) f.line([add(wt, [-10 + k * 6, 4 + k * 6]), add(wt, [-2 + k * 6, 30 - k * 2])], 0.8, '#5a5a6e', { op: 0.6 });
+    f.part(ell(add(wt, [-2, -6]), 6, 5, 0.3, 8), { fill: '#2e2a34', inkW: 1.1, cast: false }); // the wrist
+    // a pair of bird feet hung by the shanks: scaly, three toes forward and one back, hooked claws
+    for (const [p0, a] of [[[252, 480], 0.08], [[262, 482], -0.12]]) {
+      f.line([[p0[0], 478], p0], 1.2, '#3a2618');
+      const F = frame(p0, Math.PI / 2 + a, 1);
+      f.line(F([[0, 0], [26, 0]]), 3.4, INK); f.line(F([[0, 0], [26, 0]]), 2, '#6a5a44'); for (let k = 3; k < 24; k += 4) f.line(F([[k, -1.6], [k + 1, 1.6]]), 0.8, '#2a2016');
+      for (const t of [-0.5, 0, 0.5]) { const toe = F([[26, 0], [26 + 14 * Math.cos(t), 14 * Math.sin(t)]]); f.line(toe, 2.6, INK); f.line(toe, 1.4, '#6a5a44'); f.line([toe[1], add(toe[1], rot([4, 0], Math.PI / 2 + a + t + 0.6))], 1.2, '#d6ccb2'); }
+      const hind = F([[24, 0], [18, 8]]); f.line(hind, 2.4, INK); f.line(hind, 1.3, '#6a5a44');
+    }
     for (let k = 0; k < 3; k++) f.line([add(wt, [-10, 2 + k * 3]), add(wt, [8, -2 + k * 3])], 1.6, '#a08a5a'); // cord tie
     f.line([add(wt, [-2, -2]), add(wt, [4, -4])], 3, '#d6ccb2');
     // the kilting: the robe's skirt pulled up through the belt at the front and hanging over it in a bunch
     f.part([[300, 470], [318, 450], [344, 446], [372, 454], [380, 470], [376, 494], [358, 498], [344, 490], [326, 498], [306, 492]], RB({ fill: mix(robe, '#000', 0.05) }));
     for (const q of [[[318, 456], [322, 478], [326, 494]], [[346, 452], [348, 474], [344, 488]], [[366, 458], [370, 476], [364, 494]]]) f.stroke(q, 2, '#0e0a12');
   }
-  if (!KP && !NT) f.line([[302, 480], [304, 500]], 1.2, '#2b2119');
-  if (KP || NT) { f.line([[384, 478], [386, 494]], 1.2, '#2b2119'); G.badge(f, [386, 494], 10, '#74777b', 0.08); } else G.badge(f, [304, 500], 10, '#74777b', 0.08);
+
+  { f.line([[384, 478], [386, 494]], 1.2, '#2b2119'); G.badge(f, [386, 494], 10, '#74777b', 0.08); }
   if (AU) {
     // a pouch of knucklebones on the belt, more knucklebones knotted to its drawstring
     const pc = [338, 512];
@@ -416,17 +432,17 @@ function oracle(path, seed) {
       const P = (u, v) => add(add(g, mul(dv, u)), mul(nn, v));
       f.part([P(4, -6), P(64, -5), P(70, 0, 1), P(64, 5), P(4, 6)], { fill: '#2a1e18', tex: T('mottle'), shade: 0.4, inkW: 1.3 }); // scabbard
       f.part([P(56, -5.5), P(70, 0), P(56, 5.5)], { fill: '#56585a', inkW: 1, cast: false, sharp: true }); // chape
-      f.part([P(-3, -9), P(3, -9), P(3, 9), P(-3, 9)], { fill: '#5e6062', inkW: 1.1, cast: false, sharp: true }); // rondel guard, edge-on
+      f.part(ell(P(0, 0), 3.4, 13, Math.atan2(dv[1], dv[0]), 14), { fill: '#3e4042', inkW: 1.2, cast: false, hatch: false }); f.line([P(-1, -11), P(-1, 11)], 0.9, '#8a8c8e', { op: 0.7 }); // rondel guard: a disc seen edge-on
       f.part([P(-4, -3.6), P(-30, -3), P(-30, 3), P(-4, 3.6)], { fill: '#4a3020', tex: T('hatch'), inkW: 1.1, cast: false }); // grip
       for (const u of [-10, -18, -26]) f.line([P(u, -3.4), P(u - 2, 3.4)], 0.9, '#2a1a0c');
-      f.part([P(-30, -8), P(-36, -8), P(-36, 8), P(-30, 8)], { fill: '#5e6062', inkW: 1.1, cast: false, sharp: true }); // pommel disc, edge-on
+      f.part(ell(P(-33, 0), 3.4, 11, Math.atan2(dv[1], dv[0]), 14), { fill: '#3e4042', inkW: 1.2, cast: false, hatch: false }); f.line([P(-34, -9), P(-34, 9)], 0.9, '#8a8c8e', { op: 0.7 }); // pommel disc, edge-on
     }
     // seals hanging on parchment tags from the foot of the ledger: red wax pressed with the abbey door
     const seal = (top, l, a = 0) => {
       const b = add(top, rot([0, l], a));
       f.part([add(top, [-3.5, 0]), add(top, [3.5, 0]), add(b, [3.5, -2]), add(b, [-3.5, -2])], { fill: '#cfc4a8', inkW: 0.9, cast: false, sharp: true });
-      const pts = []; for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6, r = 10 + (i % 3 === 0 ? 1.6 : 0) - (i % 4 === 1 ? 1.2 : 0); pts.push(add(b, [Math.cos(t) * r, Math.sin(t) * r * 0.5 + 2])); }
-      f.part(pts, { fill: '#7a2016', shade: 0.45, inkW: 1.2, cast: false, light: '#a8402e' });
+      const pts = []; for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6, r = 7.5 + (i % 3 === 0 ? 1.2 : 0) - (i % 4 === 1 ? 0.9 : 0); pts.push(add(b, [Math.cos(t) * r, Math.sin(t) * r * 0.5 + 2])); }
+      f.part(pts, { fill: '#5e1810', shade: 0.45, inkW: 1.1, cast: false, light: '#8a3424' });
       f.line([add(b, [-4, 5]), add(b, [-4, 1]), add(b, [-2, -1]), add(b, [2, -1]), add(b, [4, 1]), add(b, [4, 5])], 1.1, '#4a0e06'); // the door, pressed
     };
     for (const [x, l] of [[14, 30], [34, 46], [54, 26]]) seal(LF([[x, 99]])[0], l);
@@ -458,7 +474,7 @@ function oracle(path, seed) {
   if (FB) { f.bone('upperarm_f'); script(f, [lp(SF, EF, 0.3, 10), lp(SF, EF, 0.85, 12)], 5, rubric, { w: 1.1 }); f.bone('forearm_f'); script(f, [lp(EF, WF, 0.5, 12), lp(EF, WF, 0.9, 16)], 5, rubric, { w: 1.1 }); }
   f.bone('hand_f');
   B.grip(f, WF, EF, -Math.PI / 2, 19, skin, { shadow: skinS, tex: T('mottle'), quiet: true });
-  if (FB) { script(f, [add(WF, [-16, -8]), add(WF, [-2, -12])], 2.6, rubric, { w: 0.8 }); script(f, [add(WF, [-14, -1]), add(WF, [0, -5])], 2.6, rubric, { w: 0.8 }); } // script on the back of the hand
+  if (FB) script(f, [add(WF, [-16, -6]), add(WF, [-2, -10])], 2.2, rubric, { w: 0.6, op: 0.85 }); // a line of script along the back of the hand
   f.bone('robe_front');
   f.part([add(WF, [6, -18]), add(WF, [14, -20]), add(WF, [16, -6]), add(WF, [8, -4])], RB({ inkW: 1.1, cast: false }));
   // ---- head
@@ -517,18 +533,18 @@ function oracle(path, seed) {
   if (KP) {
     // a coil of clock rope over the near shoulder and across the chest, running on round the back
     // the pack straps that carry the wheel, barrel and weight: over the near shoulder and down under the arm
-    strapL([[234, 318], [252, 334], [256, 378], [250, 408]], 4.4, '#3e2a1c'); f.part([[244, 394], [260, 394], [260, 408], [244, 408]], { fill: IRON, inkW: 1, cast: false, sharp: true }); strapL([[250, 408], [236, 428], [218, 438]], 4.4, '#3e2a1c'); // buckle, then back under the arm
+    band([[236, 302], [254, 318], [258, 372], [252, 398]], 9, '#3e2a1c'); f.part([[242, 392], [262, 392], [262, 410], [242, 410]], { fill: IRON, inkW: 1.1, cast: false, sharp: true }); f.line([[246, 401], [258, 401]], 1.4, '#2a2c2e'); band([[252, 410], [236, 428], [218, 438]], 9, '#3e2a1c'); // over the shoulder, buckle, back under the arm
   }
   if (PG) { strapL([[238, 318], [262, 380], [276, 446]], 4); }
-  if (NT) { strapL([[234, 318], [252, 334], [256, 378], [250, 408]], 4, '#3e2a1c'); f.part([[244, 394], [260, 394], [260, 408], [244, 408]], { fill: IRON, inkW: 1, cast: false, sharp: true }); strapL([[250, 408], [236, 428], [218, 438]], 4, '#3e2a1c'); }
+  if (NT) { band([[236, 302], [254, 318], [258, 372], [252, 398]], 9, '#3e2a1c'); f.part([[242, 392], [262, 392], [262, 410], [242, 410]], { fill: IRON, inkW: 1.1, cast: false, sharp: true }); f.line([[246, 401], [258, 401]], 1.4, '#2a2c2e'); band([[252, 410], [236, 428], [218, 438]], 9, '#3e2a1c'); }
   if (CR) {
     // a mantle of rook feathers over the shoulders: long glossy feathers in overlapping fans, quills up, tips ragged
-    const rows = [[[194, 452], [372, 450], 60], [[198, 420], [366, 418], 54], [[206, 390], [358, 386], 48], [[218, 362], [350, 356], 42], [[236, 344], [338, 338], 34]];
+    const rows = [[[198, 420], [366, 418], 54], [[206, 390], [358, 386], 48], [[218, 362], [350, 356], 42], [[236, 344], [338, 338], 34]];
     rows.forEach(([a, b, l], ri) => {
       const n = Math.round(E.len(sub(b, a)) / 12);
       for (let i = 0; i <= n; i++) {
         // sewn on like roof tiles: quill up under the row above, tip hanging down and a little back
-        const p = lerp(a, b, i / n), ang = Math.PI / 2 + 0.28 + (i / n - 0.5) * 0.3 + (f.r() - 0.5) * 0.14, ll = l * (0.8 + f.r() * 0.4);
+        const p = lerp(a, b, i / n), ang = Math.PI / 2 + 0.28 + (i / n - 0.5) * 0.3 + (f.r() - 0.5) * 0.14, ll = l * (ri === 0 ? 0.65 + f.r() * 0.7 : 0.8 + f.r() * 0.4);
         const F = frame(sub(p, mul([Math.cos(ang), Math.sin(ang)], ll * 0.9)), ang, 1);
         f.part(F([[0, -1.5], [ll * 0.25, -5], [ll * 0.7, -6.5], [ll * 0.92, -4.5], [ll, 0], [ll * 0.92, 4.5], [ll * 0.7, 6.5], [ll * 0.25, 5], [0, 1.5]]), { fill: ri % 2 ? '#1c1a22' : '#24222c', shade: 0.3, inkW: 1, inkHeavy: 1.6, cast: false, light: '#5a5a6e' });
         f.line(F([[2, 0], [ll * 0.95, -0.5]]), 0.8, '#6a6a7e', { op: 0.6 });
@@ -732,8 +748,8 @@ function oracle(path, seed) {
       hat([[-0.36, -0.2], [-0.24, -0.48], [0.04, -0.56], [0.24, -0.48], [0.3, -0.36], [0.12, -0.4], [-0.08, -0.36], [-0.2, -0.16], [-0.2, 0.14], [-0.12, 0.4], [-0.02, 0.52], [-0.14, 0.56], [-0.3, 0.4], [-0.4, 0.1]], { fill: '#bfb49c', tex: T('weave'), texOp: 0.25, shadow: '#6e6458' });
       f.line(hf([[-0.18, -0.2], [-0.24, 0.1], [-0.16, 0.36]]), 1, '#6e6458', { op: 0.7 });
       f.line(hf([[-0.04, 0.5], [0.06, 0.56], [0.1, 0.66]]), 1.6, '#bfb49c'); // tie
-      hat([[-0.46, -0.42], [-0.3, -0.6], [0.04, -0.68], [0.36, -0.6], [0.44, -0.48], [0.2, -0.42], [-0.1, -0.4], [-0.36, -0.36]]);
-      hat([[-0.42, -0.44], [0.4, -0.5], [0.44, -0.44], [0.3, -0.4], [-0.1, -0.36], [-0.4, -0.38]], { fill: '#1a161e', cast: false }); // brim roll
+      hat([[-0.46, -0.42], [-0.3, -0.6], [0.04, -0.68], [0.36, -0.6], [0.44, -0.48], [0.2, -0.42], [-0.1, -0.4], [-0.36, -0.36]], { fill: '#6a4a32', shadow: '#2a1a10' }); // undyed russet felt
+      hat([[-0.5, -0.42], [-0.44, -0.5], [0.4, -0.54], [0.5, -0.5], [0.46, -0.42], [0.3, -0.38], [-0.1, -0.34], [-0.46, -0.36]], { fill: '#563c28', shadow: '#2a1a10', cast: false }); // the brim, turned up a little
 
     }
     if (PG) {
