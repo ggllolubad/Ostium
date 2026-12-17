@@ -1849,9 +1849,11 @@ const PATHS = [
   ['duelist', 'bladedancer', 'The Bladedancer', duelist, 7103],
   ['duelist', 'executioner', 'The Executioner', duelist, 7104],
   ['duelist', 'bloodletter', 'The Bloodletter', duelist, 7105],
-  ['elementalist', 'accumulator', 'The Accumulator', elementalist, 7106],
-  ['elementalist', 'catalyst', 'The Catalyst', elementalist, 7107],
-  ['elementalist', 'prismatic', 'The Prismatic', elementalist, 7108],
+  // the Elementalist's paths are the owner's picks from the Dec 16 concepts, built in hero_elementalist_X.js concept():
+  // Accumulator = the charge-porter, Catalyst = the living ward, Prismatic = the star-gazer (elementalist() above is retired)
+  ['elementalist', 'accumulator', 'The Accumulator', (p, s, el) => require('./hero_elementalist_X').concept('porter', s, el), 7120],
+  ['elementalist', 'catalyst', 'The Catalyst', (p, s, el) => require('./hero_elementalist_X').concept('ward', s, el), 7122],
+  ['elementalist', 'prismatic', 'The Prismatic', (p, s, el) => require('./hero_elementalist_X').concept('stars', s, el), 7125],
 ];
 
 module.exports = {
