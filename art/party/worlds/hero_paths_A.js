@@ -1062,7 +1062,7 @@ function duelist(path, seed) {
     for (const k of [0, 1]) { const q = S.at(0.0, 0.88); f.line([q, add(q, [-6 - k * 4, 14 + k * 8])], 1.6, aprD); }   // the waist tie's ends
     // his instruments in a leather etui (the period's case for them) hung by a thong from the belt at the front of the
     // hip, the handles standing out of its mouth; the company's rubric strip knotted on the thong
-    { const em = add(S.at(0.6, 0.92), [6, 14]), th = S.at(0.62, 0.86);
+    { const em = add(S.at(0.6, 0.92), [-8, 14]), th = S.at(0.62, 0.86);   // the case hangs centred under its belt loop
         const ins = [[0, 36, 'lancet'], [1, 60, 'cautery'], [2, 54, 'forceps']];
         for (const [u, h, kind] of ins) { const b = add(em, [-10 + u * 10, 2]), t = add(b, [-2 + u * 2.5, -h]);
           if (kind === 'lancet') { f.part([add(b, [-2.6, 2]), add(t, [-2.2, 10]), add(t, [2.2, 10]), add(b, [2.6, 2])], { fill: '#e4d8bc', shade: 0.3, inkW: 0.9, cast: false, hatch: false }); f.part([add(t, [-2, 10]), add(t, [2, 10]), add(t, [0.4, -4])], { fill: '#f2f6f8', inkW: 0.8, cast: false, hatch: false }); }   // the lancet: a fixed blade in a bone handle (the folding kind is later)
@@ -1080,7 +1080,7 @@ function duelist(path, seed) {
       f.flat([add(em, [2, 8]), add(em, [8, 10]), add(em, [6, 22]), add(em, [3, 18])], '#4a1208', { op: 0.5 });
       const bl0 = [334, 446]; f.part([[329, 429], [339, 429], [340, 447], [337, 450], [331, 450], [328, 447]], { fill: '#a88050', shade: 0.3, inkW: 1, cast: false, hatch: false }); f.line([[330, 432], [338, 432]], 1, '#6a4a2e', { op: 0.7 });   // the thong's loop over the belt, top edge to bottom
       for (const c of [add(em, [-19, -2]), add(em, [19, -3])]) { f.line([bl0, c], 3.6, INK); f.line([bl0, c], 2.4, '#9a7448'); }   // the thong to the mouth's corners
-      const rk = lerp(bl0, add(em, [-19, -2]), 0.5);   // the rubric strip knotted on the thong
+      const rk = add(em, [-15, 24]);   // the rubric strip knotted through a loop on the case's side
       f.part([add(rk, [-4, -3]), add(rk, [4, -3]), add(rk, [4, 3]), add(rk, [-4, 3])], { fill: red, shade: 0.4, inkW: 1, cast: false });
       for (const [o, l, a] of [[-2, 14, 0.15], [2, 11, -0.1]]) { const e = add(add(rk, [o, 2]), rot([0, l], a)); f.line([add(rk, [o, 2]), e], 3.2, INK); f.line([add(rk, [o, 2]), e], 2, red); }
     }
