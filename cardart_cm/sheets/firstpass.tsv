@@ -1,0 +1,22 @@
+date	batch	id	attempt	result	fault
+2026-12-17	dir	al_transmute	4	fail	wrong-object(ice crowns), liquid-rod, stance FWD
+2026-12-17	dir	al_transmute	5	fail	liquid-rod, splash petals
+2026-12-17	dir	al_transmute	6	pass	
+2026-12-17	dir	al_alkahest	4	fail	wreath rim, paper shards, hole too small
+2026-12-17	dir	al_alkahest	5	pass	
+2026-12-17	dir	al_solve_et_coagula	4	fail	rainbow, duck-head ring, passive hero
+2026-12-17	dir	al_solve_et_coagula	5	pass	
+2026-12-17	al	al_beak_mask	1	pass	
+2026-12-17	al	al_chaser	1	pass	
+2026-12-17	al	fl_fire	1	fail	concept(no break), flat fire
+2026-12-17	al	fl_fire	2	pass	
+2026-12-17	al	fl_blast	1	fail	layout repeat, grey lumps, stick arm
+2026-12-17	al	fl_blast	2	pass	
+2026-12-17	al	fl_brine	1	fail	concept(effect missing)
+2026-12-17	al	fl_brine	2	fail	creature-shaped liquid
+2026-12-17	al	fl_acid	1	fail	cloth froth, even bubbles, no link
+2026-12-17	al	fl_acid	2	fail	figure stiff and apart, holes read as flames
+2026-12-17	al	al_waxed_apron	1	fail	stick arm, apron unreadable, passive
+2026-12-17	al	al_waxed_apron	2	fail	apron reads as plank
+2026-12-17	al	al_calcination	1	fail	crucible cup, flat stains
+2026-12-17	al	al_calcination	2	fail	crucible cup

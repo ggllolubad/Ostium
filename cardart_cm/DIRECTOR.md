@@ -94,3 +94,15 @@ Still open (3rd attempt failed; next attempt is the director's own, rule: a 4th 
 - Reviewer lessons: liquid with an even width and a dark outline reads as a rod or wire; a ring of beads on a rim reads as
   a wreath; drip lips under a hole read as teeth; the stock foe (hy.foe) is not a fault in itself.
 - Helper batch 1 (fl_fire, fl_brine, fl_acid, fl_blast, al_waxed_apron, al_beak_mask, al_calcination, al_chaser) running.
+- Batch al 10 (helper): shipped al_beak_mask, al_chaser, fl_fire, fl_blast. PARKED (Cole 14:26: new callings first):
+  fl_brine (the water's right tongue ends in four fingers: reads as a green hand; break it into drops, thinner sheet),
+  fl_acid (alchemist folded stiffly, far from the action; hem bites read as small green flames; bubbles too even),
+  al_waxed_apron (the apron reads as a wooden plank: needs hanging leather, folds, sag, gloss), al_calcination
+  (crucible still reads as a cup/cone; stains as flat patches). Alchemist left after these: 18 + these 4.
+- 2026-12-17 14:26 Cole: the Pursuivant and Billman cards (no art at all) are top priority now.
+- Learning loop set up (Cole 14:28): AGENT_TASK "plan -> approve -> draw -> self-review" (concept gate with blockouts),
+  fx_common.js (shared tools promoted from passed cards), gallery/ (crops of rejected elements + INDEX.md),
+  sheets/firstpass.tsv (pass/fail per attempt and fault; batch al 10 first-pass 2/8). Review every rejection into
+  FAULTS + gallery, and every working fix into fx_common, before the next batch.
+- New callings: specs saved as newcall/{design,pursuivant_cards,billman_cards}.md (from the Claude Docs doc). Card art
+  briefs are in each card's `note` in data/cards.json. Batch codes pv (Pursuivant), bm (Billman).

@@ -124,52 +124,52 @@ Exports: clinker, tongs, wisp, ledgerBook, strike, fibres, stickBundle, bloodPri
 - `inside(p, pg)` L658: is point p inside polygon pg
 - `centroid(pg)` L659
 - `floor(C, y0 = 470, { vp = [560, 300], op = 0.8, col = '#3a3040' } = {})` L667: a dark floor for a foe line to stand on: flagstones going back to a horizon at y0, fading into the dark; y1 = the front edge (the frame's foot). Lit faintly from the card's light.
-- `ashLine(C, pts, w = 10, { lit = '#b4b8be', seed = 3 } = {})` L673: ash poured in a line on the floor: a low lumpy ridge of grey ash along pts (card points), lit along its top, dark along its foot, thin at its ends; dots of clinker and flecks in it
-- `ashFall(C, a, b, w = 7, { drift = 10 } = {})` L680: a thin stream of ash falling from a (a fist) to b (the floor), loose and drifting a little, a puff where it lands
-- `charCord(C, F, { w = 7, smokeUp = 70 } = {})` L686: the Hex mark on a foe (a knotted cord round its neck under its hood, made as HX.hexCord makes it) burning out: the cord charred black-brown, a broken ember line along it, a thread of smoke off the kno
-- `comb(C, c, ang = 0, L = 70)` L702: ---- small burnt things laid as grave goods (each drawn in its own frame and set with P.at) a horn comb, charred at one end: its spine a rounded bar, its teeth cut unevenly, two snapped; L long
-- `cup(C, base, h = 50)` L709: a small turned cup, cracked down its side and blackened at the lip; base = the middle of its foot, h tall
-- `burntKnife(C, a, ang = 0, L = 110)` L716: a knife burnt black: a short blade, its edge still catching a little light, the wooden grip charred; from the grip's butt at a, pointing along ang, L long
-- `rushNip(C, g, up = -84, L = 120, { rush = 150, slant = 38, fs = 1 } = {})` L724: across, its upper end burning with a small steady flame, its lower end unlit and pale. g = the grip (the fist), up = the stem's direction (degrees), L = stem length above the grip. Returns { flame, ja
-- `rod(p, q, w)` L725
-- `boneKnife(C, g, ang = 0, L = 170)` L742: cord, a knuckle-bone pommel, a long blade ground from a shank bone (ivory with darker grain, a ground edge that catches the light, a fine point). L = grip middle to point. Returns { tip }
-- `tallow(C, base, H = 150, { W = 50, stand = 70, flameH = 70 } = {})` L751: thick black column (lit edge on the light's side, guttered top, black wax run down it and pooled in the pan), the wick and its flame (the game's fire). base = the middle of the stand's feet on the flo
-- `poppet(C, p, rot = 0, s = 1, { lit = true } = {})` L768: the rig's own poppet, drawn alone: its pivot (where the fist holds it, at its feet) at p, turned rot degrees, at scale s (her scale). Returns its head's card point.
-- `draw()` L769
-- `bonfire(C, c, W = 240, H = 280, { seed = 6 } = {})` L777: a bonfire on the floor: split logs stacked in a cone (back ones first, each a log with bark, char and its burning end), a bed of embers round its foot, the game's fire standing on it. c = the middle o
-- `tally(C, a, b, w = 16, { notches = [0.2, 0.3, 0.4, 0.5, 0.6], seed = 2, face = '#cdb48a', bark = '#6a5034' } = {})` L792: square ends, notches cut across its upper edge (each a V: a dark cut face and a pale one). notches = their places along it (0..1). Returns { at(t, k): a point (k -1 top edge .. 1 bottom edge), notch(i
-- `at(t, k = 0)` L793
-- `thumbprint(C, c, ang = 0, s = 1)` L801: a thumbprint pressed in blood at c (its long axis along ang): a wet red oval, darker at its rim, the ridges of the thumb showing in it as fine curved lines, a little smear where the thumb slid off
-- `tallyBundle(C, a, b, { t = 0.5, bend = 16, n = 5, w = 13, seed = 4 } = {})` L807: each half bent away from the break (by bend degrees), the sticks' ends at the break jagged and pale (fresh split wood, long fibres torn out). Returns { brk: the break point, ends: the broken ends }
-- `rot(p, c, ang)` L808
-- `woodSplinter(C, p, dir, L = 26, w = 5)` L823: a splinter of wood flying from a toward b: a thin pale shard, sharp at both ends, inked, a short streak behind it
-- `ashMound(C, x0, x1, y, hgt, { pk = 0.55, seed = 7, hot = null, ridges = [0.42, 0.7], cracks = 3, lumpy = 0.1, ex = 0.85)` L833: it lies thin over live coals, their glow warms it from inside and shows in cracks low on its flank. Returns { top (crest, left to right), at(u, d): a point d below the crest at u, clip: a clip-path id
-- `warp(t)` L834
-- `glowSpeck(C, p, w = 2)` L868: a live speck of fire peeping out of ash: an orange point with a hot core and a soft glow (no dark crust: at this size crust plates read as dots)
-- `powder(C, a, b, y, { drift = 14, n = 7, w = 9, seed = 3, cloud = 1 } = {})` L872: soft grey strands that widen and thin as they fall, fine specks round them, thickest at the lip, and a low cloud of dust where it lands (short: it is a puff, not a plume). drift = how far it leans as 
-- `pinTurn(id, a0, a1, cp, ang, s, k = 0.5, side = 1)` L887: at scale s, its width across that axis foreshortened by k (1 = flat to us, 0.3 = nearly edge on), as one affine map. Card point a0 lands on cp. side = +1 / -1 picks which way its width faces. Returns 
-- `at(q)` L890
-- `coal(C, p, rr = 14, { seed = 1, glow = true } = {})` L898: a live coal: a lump of charcoal, its crust dark brown and split by glowing seams (no round dark spots: at card size those read as eyes), lit hot along its underside where it lies on the fire
-- `coals(C, x0, x1, y, { size = 15, rows = 2, seed = 2 } = {})` L909: a bed of such coals heaped from x0 to x1 on a floor at y (the far ones higher and smaller), glowing between them
-- `ashStamp(C, p, w, h, { k = 0.2, r = C.r, warm = 0, grain = 0 } = {})` L916: seen in perspective (k = the floor's squash, ry/rx of a circle on it). A lumpy low dome, pale and lit on top, shaded toward its foot, its crest lightly inked; the soft shadow it sits in. Used as the s
-- `ashRing(C, c, rx, ry, a0, a1, { w = 16, h = 13, gaps = [], seed = 3, specks = 6, persp = 0.18 } = {})` L933: 0 = right, pi/2 = toward us) on round to a1; gaps = [t0, t1] stretches (0..1 of that run) where the pour skipped. Returns { at(a), k, draw(part): 'back' (the far half, drawn before whatever stands in 
-- `draw(part)` L942
-- `tallyStick(C, a, b, w = 28, { notches = [0.5, 0.6, 0.7, 0.8], seed = 2, face = '#d2b88c', bark = '#5e4630', cut = '#3a261)` L968: bark, incised (dark line, light lower lip). notches = their places along it (0..1); up = +1 if the notched edge is the side toward -normal (screen up for a rod lying left to right). Returns { at(t, k)
-- `at(t, k = 0)` L969
-- `bloodPrint(C, c, ang = 0, len = 26, { seed = 5 } = {})` L997: filled thin (the wood shows through toward its edge), its ridges a whorl of broken curved lines, darker where the blood pooled at its heel, a highlight on the wet, and the smear where the thumb slid o
-- `fibres(C, p, dir, w = 20, n = 7, { seed = 1 } = {})` L1014: the torn end of a snapped stick at p, the stick running back along -dir: long pale fibres and slivers sticking out past the break, uneven, inked, w = the stick's thickness
-- `Y_lerp(a, b, t)` L1018
-- `stickBundle(C, A, m, B, { n = 4, w = 22, seed = 4 } = {})` L1024: cords wound round the bundle near its outer ends (several turns, bowed round it, a knot). Returns { pieces: one entry per stick, the halves' break ends }
-- `half(P0, P1)` L1025
-- `ledgerBook(C, c, W = 320, H = 210, rot = -6, { rows = 9, seed = 3 } = {})` L1049: (side -1 left / +1 right, u 0 spine .. 1 outer edge, v 0 top .. 1 bottom), row(side, i): the i-th row's left and right ends, and the spine's ends.
-- `to(q)` L1050
-- `pg(side, u, v)` L1054
-- `edge(side, which)` L1055
-- `cov(side)` L1057: the cover: dark leather showing as a rim round the pages and its thickness below
-- `page(side)` L1062: the pages
-- `rowV(i)` L1070
-- `strike(C, pts, w = 3.4, { fresh = true } = {})` L1080: a line struck through an entry in blood, from a to b along the page (pts follow the page): wet, dark-edged, a little uneven in width, a highlight along it; fresh = still wet and bright, else dried bro
-- `wisp(C, p, h = 60, { col = '#6a6460', lite = '#d8d2c8', w = 3, sway = 9, seed = 1 } = {})` L1086: a thin wisp of smoke curling up from p, h tall: a wavering line that thins and fades as it rises, with a pale side; for smoke off something small (a struck line, a wick) where billows would be too big
-- `clinker(C, c, rr = 30, { glazes = ['#7fc03a', '#9a62d8'], seed = 3, hot = 1 } = {})` L1094: skin pitted with many small irregular pores (never a pair of round holes), glassy runs of two inks fused into it (glazes = [colour, colour]: each a glossy streak with a bright highlight), and a crack 
-- `tongs(C, g, j, { grip = 26, w = 7 } = {})` L1117: of the way, each running on into a curved jaw that closes round whatever is held (grip = its half-size); the handles spread a little where the fist holds them. Returns { pivot, jawA, jawB }
+- `ashLine(C, pts, w = 10, { lit = '#b4b8be', seed = 3 } = {})` L676: ash poured in a line on the floor: a low lumpy ridge of grey ash along pts (card points), lit along its top, dark along its foot, thin at its ends; dots of clinker and flecks in it
+- `ashFall(C, a, b, w = 7, { drift = 10 } = {})` L683: a thin stream of ash falling from a (a fist) to b (the floor), loose and drifting a little, a puff where it lands
+- `charCord(C, F, { w = 7, smokeUp = 70 } = {})` L689: the Hex mark on a foe (a knotted cord round its neck under its hood, made as HX.hexCord makes it) burning out: the cord charred black-brown, a broken ember line along it, a thread of smoke off the kno
+- `comb(C, c, ang = 0, L = 70)` L705: ---- small burnt things laid as grave goods (each drawn in its own frame and set with P.at) a horn comb, charred at one end: its spine a rounded bar, its teeth cut unevenly, two snapped; L long
+- `cup(C, base, h = 50)` L712: a small turned cup, cracked down its side and blackened at the lip; base = the middle of its foot, h tall
+- `burntKnife(C, a, ang = 0, L = 110)` L719: a knife burnt black: a short blade, its edge still catching a little light, the wooden grip charred; from the grip's butt at a, pointing along ang, L long
+- `rushNip(C, g, up = -84, L = 120, { rush = 150, slant = 38, fs = 1 } = {})` L727: across, its upper end burning with a small steady flame, its lower end unlit and pale. g = the grip (the fist), up = the stem's direction (degrees), L = stem length above the grip. Returns { flame, ja
+- `rod(p, q, w)` L728
+- `boneKnife(C, g, ang = 0, L = 170)` L745: cord, a knuckle-bone pommel, a long blade ground from a shank bone (ivory with darker grain, a ground edge that catches the light, a fine point). L = grip middle to point. Returns { tip }
+- `tallow(C, base, H = 150, { W = 50, stand = 70, flameH = 70 } = {})` L754: thick black column (lit edge on the light's side, guttered top, black wax run down it and pooled in the pan), the wick and its flame (the game's fire). base = the middle of the stand's feet on the flo
+- `poppet(C, p, rot = 0, s = 1, { lit = true } = {})` L771: the rig's own poppet, drawn alone: its pivot (where the fist holds it, at its feet) at p, turned rot degrees, at scale s (her scale). Returns its head's card point.
+- `draw()` L772
+- `bonfire(C, c, W = 240, H = 280, { seed = 6 } = {})` L780: a bonfire on the floor: split logs stacked in a cone (back ones first, each a log with bark, char and its burning end), a bed of embers round its foot, the game's fire standing on it. c = the middle o
+- `tally(C, a, b, w = 16, { notches = [0.2, 0.3, 0.4, 0.5, 0.6], seed = 2, face = '#cdb48a', bark = '#6a5034' } = {})` L795: square ends, notches cut across its upper edge (each a V: a dark cut face and a pale one). notches = their places along it (0..1). Returns { at(t, k): a point (k -1 top edge .. 1 bottom edge), notch(i
+- `at(t, k = 0)` L796
+- `thumbprint(C, c, ang = 0, s = 1)` L804: a thumbprint pressed in blood at c (its long axis along ang): a wet red oval, darker at its rim, the ridges of the thumb showing in it as fine curved lines, a little smear where the thumb slid off
+- `tallyBundle(C, a, b, { t = 0.5, bend = 16, n = 5, w = 13, seed = 4 } = {})` L810: each half bent away from the break (by bend degrees), the sticks' ends at the break jagged and pale (fresh split wood, long fibres torn out). Returns { brk: the break point, ends: the broken ends }
+- `rot(p, c, ang)` L811
+- `woodSplinter(C, p, dir, L = 26, w = 5)` L826: a splinter of wood flying from a toward b: a thin pale shard, sharp at both ends, inked, a short streak behind it
+- `ashMound(C, x0, x1, y, hgt, { pk = 0.55, seed = 7, hot = null, ridges = [0.42, 0.7], cracks = 3, lumpy = 0.1, ex = 0.85)` L836: it lies thin over live coals, their glow warms it from inside and shows in cracks low on its flank. Returns { top (crest, left to right), at(u, d): a point d below the crest at u, clip: a clip-path id
+- `warp(t)` L837
+- `glowSpeck(C, p, w = 2)` L871: a live speck of fire peeping out of ash: an orange point with a hot core and a soft glow (no dark crust: at this size crust plates read as dots)
+- `powder(C, a, b, y, { drift = 14, n = 7, w = 9, seed = 3, cloud = 1 } = {})` L875: soft grey strands that widen and thin as they fall, fine specks round them, thickest at the lip, and a low cloud of dust where it lands (short: it is a puff, not a plume). drift = how far it leans as 
+- `pinTurn(id, a0, a1, cp, ang, s, k = 0.5, side = 1)` L890: at scale s, its width across that axis foreshortened by k (1 = flat to us, 0.3 = nearly edge on), as one affine map. Card point a0 lands on cp. side = +1 / -1 picks which way its width faces. Returns 
+- `at(q)` L893
+- `coal(C, p, rr = 14, { seed = 1, glow = true } = {})` L901: a live coal: a lump of charcoal, its crust dark brown and split by glowing seams (no round dark spots: at card size those read as eyes), lit hot along its underside where it lies on the fire
+- `coals(C, x0, x1, y, { size = 15, rows = 2, seed = 2 } = {})` L912: a bed of such coals heaped from x0 to x1 on a floor at y (the far ones higher and smaller), glowing between them
+- `ashStamp(C, p, w, h, { k = 0.2, r = C.r, warm = 0, grain = 0 } = {})` L919: seen in perspective (k = the floor's squash, ry/rx of a circle on it). A lumpy low dome, pale and lit on top, shaded toward its foot, its crest lightly inked; the soft shadow it sits in. Used as the s
+- `ashRing(C, c, rx, ry, a0, a1, { w = 16, h = 13, gaps = [], seed = 3, specks = 6, persp = 0.18 } = {})` L936: 0 = right, pi/2 = toward us) on round to a1; gaps = [t0, t1] stretches (0..1 of that run) where the pour skipped. Returns { at(a), k, draw(part): 'back' (the far half, drawn before whatever stands in 
+- `draw(part)` L945
+- `tallyStick(C, a, b, w = 28, { notches = [0.5, 0.6, 0.7, 0.8], seed = 2, face = '#d2b88c', bark = '#5e4630', cut = '#3a261)` L971: bark, incised (dark line, light lower lip). notches = their places along it (0..1); up = +1 if the notched edge is the side toward -normal (screen up for a rod lying left to right). Returns { at(t, k)
+- `at(t, k = 0)` L972
+- `bloodPrint(C, c, ang = 0, len = 26, { seed = 5 } = {})` L1000: filled thin (the wood shows through toward its edge), its ridges a whorl of broken curved lines, darker where the blood pooled at its heel, a highlight on the wet, and the smear where the thumb slid o
+- `fibres(C, p, dir, w = 20, n = 7, { seed = 1 } = {})` L1017: the torn end of a snapped stick at p, the stick running back along -dir: long pale fibres and slivers sticking out past the break, uneven, inked, w = the stick's thickness
+- `Y_lerp(a, b, t)` L1021
+- `stickBundle(C, A, m, B, { n = 4, w = 22, seed = 4 } = {})` L1027: cords wound round the bundle near its outer ends (several turns, bowed round it, a knot). Returns { pieces: one entry per stick, the halves' break ends }
+- `half(P0, P1)` L1028
+- `ledgerBook(C, c, W = 320, H = 210, rot = -6, { rows = 9, seed = 3 } = {})` L1052: (side -1 left / +1 right, u 0 spine .. 1 outer edge, v 0 top .. 1 bottom), row(side, i): the i-th row's left and right ends, and the spine's ends.
+- `to(q)` L1053
+- `pg(side, u, v)` L1057
+- `edge(side, which)` L1058
+- `cov(side)` L1060: the cover: dark leather showing as a rim round the pages and its thickness below
+- `page(side)` L1065: the pages
+- `rowV(i)` L1073
+- `strike(C, pts, w = 3.4, { fresh = true } = {})` L1083: a line struck through an entry in blood, from a to b along the page (pts follow the page): wet, dark-edged, a little uneven in width, a highlight along it; fresh = still wet and bright, else dried bro
+- `wisp(C, p, h = 60, { col = '#6a6460', lite = '#d8d2c8', w = 3, sway = 9, seed = 1 } = {})` L1089: a thin wisp of smoke curling up from p, h tall: a wavering line that thins and fades as it rises, with a pale side; for smoke off something small (a struck line, a wick) where billows would be too big
+- `clinker(C, c, rr = 30, { glazes = ['#7fc03a', '#9a62d8'], seed = 3, hot = 1 } = {})` L1097: skin pitted with many small irregular pores (never a pair of round holes), glassy runs of two inks fused into it (glazes = [colour, colour]: each a glossy streak with a bright highlight), and a crack 
+- `tongs(C, g, j, { grip = 26, w = 7 } = {})` L1120: of the way, each running on into a curved jaw that closes round whatever is held (grip = its half-size); the handles spread a little where the fist holds them. Returns { pivot, jawA, jawB }
 

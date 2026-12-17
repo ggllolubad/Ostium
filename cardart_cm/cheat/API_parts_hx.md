@@ -2,7 +2,7 @@
 
 One line per function: signature, then the comment written above it. To see a body: `grep -n "function NAME" FILE` and read ~30 lines from there. Do not read whole files.
 
-## parts_hx.js (106 functions)
+## parts_hx.js (115 functions)
 Exports: feather, sift, bloom, veins, planks, cut, steelCleaver, shoeU, horseshoe, glassBase, glassTop, splitGlow, silverBuckler, letter, wetStain, runPoly, ironPin, reachPick, stool, blank, cracks, glint, splinter, clapperRod, clapperBall, toll, litDef, lit, CLS, probe, draw, fist, reach, forearm, pin, pinAt, pinPlan, inPin, feats, tr, region, line, point, thread, knot, fray, foeSpan, hexCord, bloodRun, gash, ROT, inside, centroid, deg, norm, lerp, D, f4, META
 - `f4(v)` L15
 - `deg(v)` L16
@@ -110,4 +110,13 @@ Exports: feather, sift, bloom, veins, planks, cut, steelCleaver, shoeU, horsesho
 - `strandOf(off, w)` L760
 - `motes(C, pts, w0 = 30, w1 = 40, { col = '#ffb848', hot = '#fff2c4', deep = '#d0701c', n = 170, blend = 'screen', ops)` L776: down its middle, carrying a dense drift of glowing motes and short streaks that run with it (thick at the source, fanning a little, some straying off its edges). w0 / w1: its width at each end. Return
 - `W(t)` L780
+- `darkCloud(C, pts, w0 = 60, w1 = 16, { body = '#2a2230', under = '#0e0a12', rim = '#9a8aaa', edge = '#060408', n = 26 } =)` L793: at the start and w1 at the end, each puff inked, its body dark, a pale cold rim of the light on its upper side and a darker underside, gaps opening between them as it thins; a few torn wisps break off
+- `lobe({ c, R }, k = 1, dy = 0)` L799
+- `spoon(C, foot, top, { w = 18, bw = 0.25, bl = 0.31, sq = 0.78, glass = '#7a4ab0' } = {})` L817: { u, n, at(t) (centre of the handle, t 0 foot .. 1 neck), glass (outline, card points), gc (glass centre), gid (clip id of the glass), bowl (outline), neck }.
+- `P(a, s)` L819
+- `at(t)` L820
+- `hw(a)` L822: the handle's half-width along it: a knob at the foot, a waist, a flat paddle, slimming, then flaring into the neck
+- `egg(k, dz = 0)` L839: the bowl: an egg, narrow end at the neck
+- `st(o, ww, op)` L849: two streaks of light across the glass, and its catch-light
+- `curve(pts, n = 16)` L856: a smooth path through pts (Catmull-Rom), sampled as n points per span: for helpers (motes, darkCloud, pour) that join their points with straight lines, so a stream bends instead of kinking at each con
 

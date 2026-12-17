@@ -34,7 +34,7 @@ Exports: card, hero, heroProbe, hit, stream, fall, E, foeAt, swingArc, foe, obj,
 - `obj(C, id, { at, h = 480, w, rot = 0, flip = false, op = 1, halo = true } = {})` L203
 - `swingArc(pivot, head, back = 110, n = 9)` L268: the path a swung weapon's head travels: an arc round the pivot (the fist, or the shoulder) from angle a0 to a1 (degrees, screen: -90 is straight up), ending where the head is now; for trails and smear
 
-## surf.js (30 functions)
+## surf.js (32 functions)
 Exports: ember, ashBank, charOn, smoke, EMBER, EMBER_HOT, CHAR, ASH, iceDart, rope, knot, wind, reach, slab, frostLine, iceFace, chainOf, bank, snowFoe, feats, map, bandLine, line, region, snowLedge, frostBand, snowCap, iciclesOn, lumps, D
 - `feats(id)` L8
 - `map(id, pl, pts)` L10: pl = the placement the object was drawn with: { at, h, rot, flip }
@@ -66,6 +66,8 @@ Exports: ember, ashBank, charOn, smoke, EMBER, EMBER_HOT, CHAR, ASH, iceDart, ro
 - `charOn(C, pts, w = 16, { inward } = {})` L177: char along a real edge of something burnt (card points): a ragged black-brown band on the inner side of the line, with a broken line of ember along its border
 - `smoke(C, pts, w = 36, { col = '#8a857c', shade = '#3a3530', op = 0.55, lit = null } = {})` L184: smoke drifting along pts (from its source to where it thins out): soft rolling billows that grow and fade along the way, painted with the dry-brush billow; col = its colour (grey by default; a course'
 - `iciclesOn(C, pts, L = 40)` L192: icicles hanging from a real lower edge (card points), straight down
+- `floorFade(C, y, { col = '#4a3826', op = 0.8, band = 70, foot = 612 } = {})` L197: y to the card's foot with col; the far band (band px) fades in from nothing, so no line marks where the floor ends. Returns the mask id, so a card can draw its own floor marks (boards, joints) under t
+- `fadeMask(C, y, band = 80)` L207: the same fade as a mask alone, for a floor a card draws itself: C.raw(`<g mask="url(#${fadeMask(C, y)})">`) ... '</g>'
 
 ## r2parts.js (48 functions)
 Exports: bramble, spikesOn, edge, rimeOn, iciclesUnder, blood, bloodDrop, pinAlong, bulwark, icicles, cleaver, spike, rime, frostFoe, snow, icicle, objFr, ground, drift, peg, plateArmIn, objPt, liquid, inImg, pin, pinAt, puffs, inkDefs, dry, steam, billow, splat, at, deg, sword, hammerHead, ironChip, haft, arrow, brokenArrow, cork, moth, crack, chip
@@ -154,4 +156,12 @@ Exports: doublet, bootLeg, cape, hood, at, STEEL, STEEL_M, STEEL_D, MAIL, steelF
 - `cape(C, a, b, dir, len, { col = '#1e1418', lining = '#6a1a16', rim } = {})` L150: a cape streaming behind: from the shoulders (a, b) out to a ragged edge along dir
 - `hood(C, x, y, a, s, { rim, eyes = '#ffd27a' } = {})` L158: the headsman's black hood: a peaked sack with two eye holes, facing right
 - `burstFlecks(C, p, n, col, R)` L168: ---------- shared props ----------
+
+## fx_common.js (5 functions)
+Exports: iceFlame, flameD, flameJet, pourDrops, glassVessel: A.glassVessel, glassShard: A.glassShard
+- `g(v)` L5
+- `flameD(C, base, W, H)` L7: the outer silhouette of a real flame (the first body path fx_real.fire draws)
+- `iceFlame(C, base, W, H)` L11: the root to near white at the tips), a lit rim inside its left edge, a dark band of thickness inside its right edge, two straight internal fractures, catch-lights, and a crust of rime at its foot
+- `flameJet(C, st, en, { w = 46, len, n = 3 } = {})` L25: a jet of real fire travelling from st toward en (a flame thrown or blown along a line): fx_real fire turned so its tongues point at the target, rooted at st; len = how far it reaches (defaults to the 
+- `pourDrops(C, pts, { w0 = 7, wMax = 24, breakAt = 0.66, nb = 5, col } = {})` L31: liquid poured or flung: thin at the lip, swelling, twisting, then breaking into beads (never an even-width rod). pts from the lip to where it lands. Passed: al_transmute.
 

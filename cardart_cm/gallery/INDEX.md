@@ -1,0 +1,9 @@
+# Reads-as gallery: rejected elements (look at the entries for your materials BEFORE drawing)
+
+Each line: file, what it was meant to be, what it read as. Passed counterparts: see the card named in cheat/<calling>.md.
+
+- gallery/bad_liquid_hand_fl_brine.jpg: a thrown sheet of water ending in 4-5 even tongues reads as a green HAND reaching (creature shape)
+- gallery/bad_apron_plank_al_waxed_apron.jpg: a garment drawn as one stiff shape with straight edges and vertical grain reads as a wooden PLANK or door
+- gallery/bad_crucible_cup_al_calcination.jpg: a crucible drawn as a tapered cone with a flat rim reads as a CUP or flowerpot; needs thick walls, a lip and a heavy foot
+- gallery/bad_hem_flames_fl_acid.jpg: holes bitten into a hem, edged in glowing green points, read as small green FLAMES, not holes
+- (text only, from D1) liquid of even width with a dark outline reads as a glass ROD or wire; a ring of beads on a rim reads as a WREATH; drip lips in a row under a hole read as TEETH; a bird-like serpent head sticking up off a ring reads as a DUCK; three soft coloured bands in an arc read as a RAINBOW; an intact bottle on a foe reads as no impact at all.

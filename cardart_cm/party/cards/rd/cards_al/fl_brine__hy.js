@@ -1,19 +1,17 @@
 'use strict';
-// Brine Flask. Chain (wide-medium): the alchemist's green bottle, in flight at the eelkin -> it holds the Drowned
-// Kingdom's own sea, and the sea remembers: a storm in the bottle, a wave breaking against the glass, a frond of kelp
-// and a crab tumbling in it -> water already spitting from round the cork -> the eelkin ahead, about to be soaked
-// (Apply 4 Water). The spin: a bottle of the sea, not of water.
-// Stance: none (still life in flight). The flasks of this batch differ: Fire is a close crop of the bottle breaking on
-// the hood, the oil alight on the crown; Brine is the bottle whole and big in flight, the sea raging inside it; Acid is
-// low on the floor; Blast has the alchemist in cover.
-// 3D: the bottle is near the camera, flying right toward the foe, tumbling (neck up and forward); the water inside is
-// thrown against the far (right, forward) wall by the flight and heaped into a breaking wave there.
-// Anchors: the bottle's lathe outline is the clip for everything inside it; the wave's surface is laid across the
-// bottle's own width at the fill height; kelp and crab stand on the bottle's measured inner floor; the spit of water
-// leaves from the cork's rim.
-// Layers: backdrop -> floor (faded) -> the foe -> trail behind the bottle -> the bottle's inside (dark far wall) ->
-// the water (clipped) -> kelp, crab, bubbles, the wave's foam (clipped) -> the glass over it (tint, rings, catch-lights)
-// -> ink -> lip and cork -> the spit of water from the cork.
+// Brine Flask (redo). Chain (medium, no figure): the alchemist's green bottle holds the Drowned Kingdom's own sea ->
+// it bursts on the crown of the eelkin's hood: the belly cracked open, the neck rebounding, green shards flying -> the
+// sea in it comes out as far more than a bottle holds, a burst of water over the hood that soaks it through and runs
+// off it in sheets -> a crab and a torn strand of kelp tumble out with it ("it remembers") (Apply 4 Water).
+// Stance: none (one of the two flask cards without the alchemist; Fire is the other).
+// 3D: the foe stands right of centre facing left; the bottle came from the left, lobbed, and struck the front of the
+// crown; what is left of it rebounds up and back, broken end toward the strike.
+// Anchors: the floor line; the crown's measured drawn outline; the strike a little forward of the crown's top; the
+// broken bottle above the strike along the way it came; the drench laid on the foe's own outline from the strike; the
+// kelp draped from the strike over the hood's measured front edge; the pool centred under the foe.
+// Layers: backdrop -> floor (faded) -> the pool's far half -> the foe -> the drench (clipped) -> draped kelp -> the foe's
+// eyes -> shards behind -> the broken bottle with the sea still in it -> the burst of water off the strike -> the crab
+// and the flying kelp -> shards in front -> drips into the pool.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
 const KK = require('../../card_kit');
 const SEA = { body: '#4c8c84', core: '#e4f6f0', shade: '#16423e', foam: '#d2ece4' };
@@ -44,63 +42,38 @@ function crab(C, p, a, k) {
   });
 }
 module.exports = () => {
-  const C = hy.card('fl_brine', { land: [560, 220] });
+  const C = hy.card('fl_brine', { land: [620, 190] });
   P.inkDefs(C);
-  const FL = 540;
-  S.floorFade(C, FL, { col: '#22302f', op: 0.8, band: 100 });
-  C.raw(`<ellipse cx="860" cy="260" rx="220" ry="220" fill="${C.rad('rgba(190,230,220,0.2)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  const F = hy.foe(C, 'stand', { at: [890, FL + 30], h: 400 });
-  P.ground(C, 890, 180, FL + 30, 0.5);
-  // ---- the bottle, in its own frame: base at the origin, neck up (-y); turned rot and placed at bp
-  const bp = [420, 470], rot = 32, k = 1.18;
-  const prof = [[0, 62], [8, 76], [50, 86], [120, 84], [168, 64], [196, 30], [210, 21], [252, 19], [262, 23]].map(([h, r]) => [h * k, r * k]);
-  A.trail(C, [bp[0] - 70, bp[1] - 140], [1, -0.18], { n: 3, len: 150, spread: 120, w: 4, op: 0.28 });
-  C.g(`translate(${g(bp[0])},${g(bp[1])}) rotate(${rot})`, C2 => {
-    const L = A.lathe(C2, [0, 0], prof, { draw: false, e: 0.2 });
-    // the far wall seen through the glass: dark bottle-green
-    C2.raw(`<path d="${L.d}" fill="#0e2a22"/>`);
-    C2.raw(`<g clip-path="${L.clip}">`);
-    // the sea: thrown against the forward wall (the bottle flies right; in this frame the water heaps to +x),
-    // its surface a breaking wave across the body
-    const lv = -150 * k, surf = [];
-    for (let x = -110; x <= 50; x += 10) { const t = (x + 110) / 160; surf.push([x * k, -95 * k - 28 * k * Math.pow(1 - t, 1.4) - 62 * k * Math.pow(t, 3) + 3 * Math.sin(x * 0.25)]); }
-    const cr = surf[surf.length - 1];
-    // the curl: the crest thrown back over itself toward the bottle's rear, a hollow under it
-    const lip = [cr, [cr[0] + 8 * k, cr[1] - 24 * k], [cr[0] - 22 * k, cr[1] - 36 * k], [cr[0] - 52 * k, cr[1] - 22 * k], [cr[0] - 62 * k, cr[1] + 2 * k]];
-    const wd = smooth([[-140 * k, 40], ...surf, [cr[0] + 12 * k, cr[1] - 20 * k], [140 * k, cr[1] - 30 * k], [140 * k, 40]], true, 0.5);
-    const wg = 'bw' + C.id_(); C2.def(`<linearGradient id="${wg}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(lv - 80 * k)}" x2="0" y2="0"><stop offset="0" stop-color="#8ad0c0"/><stop offset="0.35" stop-color="#3c8a80"/><stop offset="1" stop-color="#103a36"/></linearGradient>`);
-    C2.raw(`<path d="${wd}" fill="url(#${wg})"/>`);
-    // the hollow under the curl, then the curl of foam
-    C2.raw(`<path d="${smooth([lip[4], lip[3], [cr[0] - 20 * k, cr[1] - 10 * k], cr], false, 0.6)}" stroke="#0c2e2a" stroke-width="${g(14 * k)}" fill="none" opacity="0.55" stroke-linecap="round"/>`);
-    C2.raw(`<path d="${smooth([...lip, [cr[0] - 50 * k, cr[1] - 8 * k], [cr[0] - 20 * k, cr[1] - 22 * k], [cr[0] - 2 * k, cr[1] - 8 * k]], true, 0.6)}" fill="#eaf8f2" stroke="${INK}" stroke-width="2.2"/>`);
-    C2.raw(`<path d="${smooth(surf.slice(0, -2), false, 0.5)}" stroke="#eaf8f2" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>`);
-    // spray flung off the lip inside the bottle
-    for (const [dx, dy, r] of [[-70, -20, 4], [-84, -4, 3], [-60, -44, 3.5], [-96, -30, 2.5]]) C2.raw(`<circle cx="${g(cr[0] + dx * k)}" cy="${g(cr[1] + dy * k)}" r="${r}" fill="#eaf8f2" stroke="${INK}" stroke-width="1.2"/>`);
-    // foam streaks down the wave's face
-    for (const i0 of [5, 10, 14]) { const q = surf[i0]; C2.raw(`<path d="M${g(q[0])},${g(q[1] + 8)}q6,16 1,30" stroke="#d8f0ea" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>`); }
-    // kelp rooted on the floor of the bottle, streaming with the water; a crab tumbling; bubbles
-    kelp(C2, [[-30 * k, -8], [-40 * k, -50 * k], [-20 * k, -95 * k], [8 * k, -128 * k], [36 * k, -150 * k]], 18);
-    kelp(C2, [[10 * k, -6], [26 * k, -44 * k], [50 * k, -78 * k], [62 * k, -112 * k]], 13);
-    crab(C2, [-42 * k, -40 * k], -40, 0.85);
-    for (const [x, y, r] of [[30, -40, 5], [44, -70, 3.5], [-10, -110, 4], [60, -100, 3], [0, -60, 2.5], [-60, -90, 3]]) C2.raw(`<circle cx="${g(x * k)}" cy="${g(y * k)}" r="${r}" fill="none" stroke="#dff4ee" stroke-width="1.6" opacity="0.8"/>`);
-    // sand heaped on the bottom against the forward wall
-    C2.raw(`<path d="M-110,4C-60,-6 30,-14 110,-26L110,20L-110,20Z" fill="#8a7a52"/><path d="M-110,4C-60,-6 30,-14 110,-26" stroke="#c8b888" stroke-width="2.5" fill="none"/>`);
-    // the glass over it all: a green tint, darker where the wall turns away (the rim of the outline), light bands
-    C2.raw(`<path d="${L.d}" fill="#3e8a5a" opacity="0.18"/><path d="${L.d}" fill="none" stroke="#0e3a22" stroke-width="22" opacity="0.5"/>`);
-    C2.raw(`</g>`);
-    // catch-lights down the lit side (light from the left), and the ink
-    C2.raw(`<path d="${smooth([[-70 * k, -30 * k], [-82 * k, -80 * k], [-74 * k, -130 * k]], false, 0.6)}" stroke="#f4fff0" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>`);
-    C2.raw(`<path d="M${g(-12 * k)},${g(-206 * k)}L${g(-12 * k)},${g(-246 * k)}" stroke="#f4fff0" stroke-width="4" stroke-linecap="round" opacity="0.8"/>`);
-    C2.raw(`<path d="${L.d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`);
-    // base ring, lip and cork
-    C2.raw(`<path d="${smooth(L.ring(4, -1, 1, 16), false, 0.5)}" stroke="#7ab88a" stroke-width="3" fill="none" opacity="0.7"/>`);
-    const H = 262 * k;
-    C2.raw(`<path d="M${g(-24 * k)},${g(-H + 4)}L${g(24 * k)},${g(-H + 4)}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${g(-23 * k)},${g(-H + 4)}L${g(23 * k)},${g(-H + 4)}" stroke="#8ac08a" stroke-width="5" stroke-linecap="round"/>`);
-    C2.cel(poly([[-17 * k, -H + 4], [-19 * k, -H - 22], [19 * k, -H - 22], [17 * k, -H + 4]]), '#a87a4a', { w: 2.4, hatch: 0, tone: 0.25 });
-  });
-  // the sea spitting out round the cork, forward along the flight
-  const ck = [bp[0] + Math.sin(rot * Math.PI / 180) * 262 * k, bp[1] - Math.cos(rot * Math.PI / 180) * 262 * k];
-  A.ribbon(C, [[ck[0] + 16, ck[1] + 8], [ck[0] + 44, ck[1] - 4], [ck[0] + 80, ck[1] + 4]], 9, 5, { body: SEA.body, core: SEA.core, shade: SEA.shade });
-  for (const [dx, dy, r] of [[104, 14, 7], [136, 30, 5], [90, -22, 5], [124, -8, 4], [70, 30, 4]]) A.clearBead(C, [ck[0] + dx, ck[1] + dy], r, [1, 0.2]);
+  const FL = 556;
+  S.floorFade(C, FL - 20, { col: '#22302f', op: 0.8, band: 100 });
+  C.raw(`<ellipse cx="700" cy="250" rx="280" ry="240" fill="${C.rad('rgba(190,230,220,0.22)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
+  const at = [730, FL + 34];
+  A.puddle(C, [at[0] - 10, FL + 30], 230, 22, { body: '#122a2a', lit: '#4a7c74', glint: '#d0ece4' });
+  const F = hy.foe(C, 'stand', { at, h: 390 });
+  const E = A.edgePts(F.outline), top = E.reduce((m, q) => q[1] < m[1] ? q : m, [0, 1e9]);
+  const crownY = x => { let yt = Infinity; for (const p of E) if (Math.abs(p[0] - x) < 5 && p[1] < F.head[1]) yt = Math.min(yt, p[1]); return yt; };
+  const hit = [top[0] - 18, crownY(top[0] - 18)];
+  A.drench(C, F, hit, 250, { col: SEA, runs: 8, drips: 3, film: 0.3 });
+  // a strand of kelp come down over the hood: from the crown over the front edge, hanging down the face's side
+  const fr = A.frontAt(F, hit[1] + 90).p;
+  kelp(C, [[hit[0] + 30, hit[1] + 4], [hit[0] - 8, hit[1] + 8], [fr[0] - 4, fr[1] - 40], [fr[0] - 10, fr[1] + 20], [fr[0] - 2, fr[1] + 80]], 20);
+  // ---- the bottle: green glass, the sea inside it, its belly burst on the crown, the rest rebounding up and back
+  const k = 1.2, prof = [[0, 46], [8, 58], [40, 64], [70, 56], [92, 34], [104, 16], [132, 14], [140, 17]].map(([h, r]) => [h * k, r * k]);
+  const dir = [0.75, 0.66], a = Math.atan2(-dir[0], dir[1]) * 180 / Math.PI, base = [hit[0] - 6, hit[1] - 26];
+  const SH = [[-130, -30, 20, 30, 0], [50, -160, -40, 26, 1], [-50, -180, 70, 22, 2], [170, -50, 120, 30, 0], [-150, 70, -30, 20, 1], [140, 60, 30, 18, 2]];
+  const gl = { tint: '#4a9a6a', dark: '#123a22' };
+  SH.filter((_, i) => i % 2).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, Object.assign({ v }, gl)));
+  A.glassVessel(C, base, a, prof, { brk: { h: 44 * k, amp: 8, n: 7 }, cork: '#a87a4a', tint: '#3e9a6a', far: '#0e3424', rimDark: '#08261a', lite: '#eafff0',
+    inside: (C2, L) => { C2.raw(`<path d="M-90,${g(-76 * k)}Q-30,${g(-92 * k)} 20,${g(-80 * k)}Q60,${g(-70 * k)} 90,${g(-86 * k)}L90,40L-90,40Z" fill="${C.lin('#8ad0c0', '#123c38', 90)}"/>`);
+      C2.raw(`<path d="M-90,${g(-76 * k)}Q-30,${g(-92 * k)} 20,${g(-80 * k)}Q60,${g(-70 * k)} 90,${g(-86 * k)}" stroke="#eaf8f2" stroke-width="4" fill="none"/>`); } });
+  // the sea bursting out over the hood from the strike
+  const bk = A.frontAt(F, hit[1] + 70, true).p, bk2 = A.frontAt(F, hit[1] + 150, true).p;
+  A.slosh(C, [[hit[0] + 6, hit[1] - 12], [hit[0] + 50, hit[1] - 16], [bk[0] + 18, bk[1] - 20], [bk[0] + 40, bk[1] + 40], [bk2[0] + 56, bk2[1] + 60]], 46, { col: SEA, fingers: 4, drops: 4, head: 0.4, sag: 0.5 });
+  for (const [dx, dy, r] of [[-40, -40, 5], [20, -70, 4], [70, -60, 6], [-70, -10, 3.5], [100, -100, 4], [-10, -100, 3]]) A.clearBead(C, [hit[0] + dx, hit[1] + dy], r, [dx / 80, dy / 80]);
+  // the crab and a strand of kelp thrown out with it
+  crab(C, [hit[0] + 170, hit[1] - 60], 40, 1.25);
+  kelp(C, [[hit[0] + 40, hit[1] - 100], [hit[0] + 80, hit[1] - 140], [hit[0] + 130, hit[1] - 150], [hit[0] + 170, hit[1] - 130]], 16);
+  SH.filter((_, i) => !(i % 2)).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, Object.assign({ v }, gl)));
+  A.foeEyes(C, F);
   return C.svg();
 };

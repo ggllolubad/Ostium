@@ -196,3 +196,8 @@ al_beak_mask       | extreme close crop, plaguewright head and shoulders, head b
 al_calcination     | full, standing | near fist at the hip on the tongs' handles | far fist forward at the hip on the shafts | wide | COUCH (2nd and last)
 al_chaser          | full, MIRRORED (facing left toward the duelist at left), the foe behind him | upper arm back at shoulder height, forearm up, fist behind his head (the bottle just thrown back over his shoulder) | hidden | wide | TOSS (new; NOTE the arm is close to WINDUP mirrored)
 # Counts after batch 10: PEEK 2, COUCH 2 (at the limit); GUARD, MASK, TOSS 1 (new).
+# Batch 10 redo (director notes): fl_acid now has the alchemist: PEER (2nd and last: full, bent from the hips watching
+# the hem eaten, near forearm behind his back); fl_blast moves PEEK -> SHIELD (new: full figure at the left edge,
+# mirrored, his back to the blast, hunched, near arm thrown up over the back of his head); PEEK back to 1.
+# al_waxed_apron stays GUARD (now hunched forward into the blow); al_calcination stays COUCH (the Transmuter's chained
+# crucible cannot reach a foe from any free stance). Counts: PEER 2, COUCH 2 at the limit; SHIELD, GUARD, MASK, TOSS 1.

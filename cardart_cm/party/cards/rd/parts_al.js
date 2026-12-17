@@ -1454,3 +1454,58 @@ function blueFlame(C, base, w, h, { lean = 0, op = 0.95, n = 3 } = {}) {
 const FIRE_W = FIRE_B.map(([a, b]) => [a, ({ '#f2f8ff': '#f4fff6', '#e4f0ff': '#e8fff0', '#dcecff': '#dcffe8', '#d0e4ff': '#ccf8dc', '#b8d4ff': '#b0f0c8', '#a8c8ff': '#9ae8b8', '#98bcff': '#88e0ac', '#88b0ff': '#78d8a0', '#6a98f8': '#5ac88a', '#5a88f0': '#4ab87c', '#4a78e8': '#3aa870', '#3e6ae0': '#309a66', '#3458d0': '#288a5a', '#2a48b8': '#1e7a4e', '#2a44b0': '#1c7048', '#22389a': '#165a3a', '#141e60': '#0c3020', '#101850': '#0a2818' })[b] || b]);
 const wispFire = (C, base, W, H, o = {}) => { C.raw(`<ellipse cx="${g(base[0])}" cy="${g(base[1] - H * 0.4)}" rx="${g(W * 1.1)}" ry="${g(H * 0.75)}" fill="#a8ffcc" opacity="0.28" filter="${blurF(C, Math.max(3, W * 0.4))}"/>`); let s = FXR.fire(C.r, base, W, H, o); for (const [a, b] of FIRE_W) s = s.split(a).join(b); C.raw(s); };
 module.exports = Object.assign(module.exports, { brimstone, blueFlame, blueFire, wispFire });
+
+// ---- batch 10 (flasks): a drawn glass vessel, whole or broken, and the shards of one
+// glassVessel: a lathe-profiled bottle (prof = [[h, r], ...], base at the origin, the neck up) drawn in its own frame at
+// p turned a degrees (a = 0: upright). Glass: a tint over a dark far wall, the contents drawn by o.inside(C2, L) clipped to
+// the body, a darker band where the wall turns away, catch-lights down the lit side, the ink line. o.brk = { h, amp, n }:
+// broken across at height h (jagged, amp px): only the part above stays, and the fracture shows as a bright glass edge
+// with the wall's thickness. Returns { L, T (local -> card), brk (the break's points on the card), mouth (card) }.
+function glassVessel(C, p, a, prof, o = {}) {
+  const { tint = '#c8841e', far = '#3a1c06', rimDark = '#2a1404', lite = '#fff4d8', ink = INK, w = 3.2, brk = null, cork = null, e = 0.2 } = o;
+  const r = a * Math.PI / 180, T = q => [p[0] + q[0] * Math.cos(r) - q[1] * Math.sin(r), p[1] + q[0] * Math.sin(r) + q[1] * Math.cos(r)];
+  let jag = null;
+  const H = prof[prof.length - 1][0];
+  const out = { T, mouth: T([0, -H]) };
+  C.g(`translate(${g(p[0])},${g(p[1])}) rotate(${g(a)})`, C2 => {
+    const L = A_lathe(C2, [0, 0], prof, { draw: false, e });
+    out.L = L;
+    let clipD = L.d, keepId = null;
+    if (brk) { const R0 = Math.max(...prof.map(q => q[1])) + 10, n = brk.n || 9; jag = [];
+      for (let i = 0; i <= n; i++) { const t = i / n, x = -R0 + 2 * R0 * t; jag.push([x, -brk.h + (i % 2 ? -1 : 1) * brk.amp * (0.4 + C.r() * 0.6) + (i === 0 || i === n ? 0 : 0)]); }
+      keepId = 'gk' + C.id_(); C2.def(`<clipPath id="${keepId}"><path d="${poly([[-R0, -H - 60], [R0, -H - 60], ...jag.slice().reverse()])}"/></clipPath>`); }
+    const open = keepId ? `<g clip-path="url(#${keepId})">` : '<g>';
+    C2.raw(open + `<path d="${L.d}" fill="${far}"/>`);
+    C2.raw(`<g clip-path="${L.clip}">`);
+    if (o.inside) o.inside(C2, L);
+    C2.raw(`<path d="${L.d}" fill="${tint}" opacity="0.28"/><path d="${L.d}" fill="none" stroke="${rimDark}" stroke-width="${g(Math.max(10, H * 0.12))}" opacity="0.5"/>`);
+    C2.raw(`</g>`);
+    // catch-lights: a long one down the lit (left) side of the belly, a short one on the neck
+    const Rb = prof.reduce((m, q) => q[1] > m[1] ? q : m, prof[0]);
+    C2.raw(`<path d="${smooth([L.at(Rb[0] * 0.55, -0.8), L.at(Rb[0], -0.86), L.at(Rb[0] * 1.5, -0.78)], false, 0.6)}" stroke="${lite}" stroke-width="${g(Math.max(3, H * 0.035))}" fill="none" stroke-linecap="round" opacity="0.9"/>`);
+    C2.raw(`<path d="${smooth([L.at(H * 0.8, -0.45), L.at(H * 0.93, -0.45)], false, 0.6)}" stroke="${lite}" stroke-width="${g(Math.max(2.4, H * 0.025))}" fill="none" stroke-linecap="round" opacity="0.85"/>`);
+    C2.raw(`<path d="${L.d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"/>`);
+    // the rolled lip
+    const top = L.top; C2.raw(`<ellipse cx="${g(top.c[0])}" cy="${g(top.c[1])}" rx="${g(top.rx)}" ry="${g(Math.max(2, top.ry))}" fill="${far}" stroke="${ink}" stroke-width="${g(w * 0.9)}"/><ellipse cx="${g(top.c[0])}" cy="${g(top.c[1])}" rx="${g(top.rx * 0.9)}" ry="${g(Math.max(1.5, top.ry * 0.8))}" fill="none" stroke="${lite}" stroke-width="1.6" opacity="0.8"/>`);
+    if (cork) C2.cel(poly([[-top.rx * 0.8, top.c[1] + 2], [-top.rx * 0.9, top.c[1] - top.rx * 1.6], [top.rx * 0.9, top.c[1] - top.rx * 1.6], [top.rx * 0.8, top.c[1] + 2]]), cork, { w: 2.2, hatch: 0, tone: 0.25 });
+    C2.raw('</g>');
+    // the fracture: the wall's thickness as a pale band along the break where it crosses the glass, ink either side
+    if (jag) { const bd = poly(jag).replace(/Z$/, '');
+      C2.raw(`<g clip-path="${L.clip}"><path d="${bd}" fill="none" stroke="${ink}" stroke-width="${g(w * 1.6)}" stroke-linejoin="round"/><path d="${bd}" fill="none" stroke="${lite}" stroke-width="${g(w * 0.7)}" stroke-linejoin="round" opacity="0.85"/></g>`); }
+  });
+  out.brk = jag ? jag.map(T) : null;
+  return out;
+}
+// a shard of glass in flight at p, turned ang, about L long: an irregular curved piece (v picks its shape), the glass's
+// tint with a darker band along its thick edge, a hard white glint down one edge and the ink line
+function glassShard(C, p, ang, L, { tint = '#d8902a', dark = '#5a2a06', glint = '#ffffff', v = 0, op = 0.9 } = {}) {
+  const SH = [[[-1, 0.1], [-0.2, -0.45], [1, -0.15], [0.35, 0.35]], [[-1, -0.2], [0.1, -0.5], [0.8, 0.05], [0.2, 0.45], [-0.5, 0.3]], [[-0.9, 0.3], [-0.3, -0.4], [1, -0.3], [0.4, 0.15]]][v % 3];
+  const pts = SH.map(([x, y]) => [x * L, y * L]);
+  C.g(`translate(${g(p[0])},${g(p[1])}) rotate(${g(ang)})`, C2 => {
+    C2.raw(`<path d="${poly(pts)}" fill="${tint}" fill-opacity="${op}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`);
+    C2.raw(`<path d="M${g(pts[pts.length - 1][0])},${g(pts[pts.length - 1][1])}L${g(pts[0][0])},${g(pts[0][1])}" stroke="${dark}" stroke-width="${g(L * 0.12)}" opacity="0.6"/>`);
+    C2.raw(`<path d="M${g(pts[0][0] * 0.8)},${g(pts[0][1] * 0.8 - 1)}L${g(pts[1][0] * 0.9)},${g(pts[1][1] * 0.9 + 1.5)}L${g(pts[2][0] * 0.85)},${g(pts[2][1] * 0.85 + 1)}" stroke="${glint}" stroke-width="${g(Math.max(1.6, L * 0.07))}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  });
+}
+function A_lathe(...args) { return module.exports.lathe(...args); }
+module.exports = Object.assign(module.exports, { glassVessel, glassShard });

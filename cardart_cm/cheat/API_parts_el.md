@@ -2,8 +2,8 @@
 
 One line per function: signature, then the comment written above it. To see a body: `grep -n "function NAME" FILE` and read ~30 lines from there. Do not read whole files.
 
-## parts_el.js (61 functions)
-Exports: fireMass, fireLine, reachFine, holdTo, brush, reachAlly, figMask, lightOn, iceShard, strand, run, coldDrift, reachPt, onFoeY, foeOn, waterMass, foam, ribbon, drop, fallPath, pour, crown, sling, foePoly, foeSpan, onFoe, foeFront, inFoe, foeWidth, cord, HANG, RUNES, runePts, runeCut, runePaint, pinPad, liquid, ember, waxSeal, scallop, ally, aimFar, obj, pin, inImg, pinAlong, INKC, hero, inkBlot, inkStroke, pinPart, glow, spark
+## parts_el.js (65 functions)
+Exports: fireBody, fireMass, fireLine, reachFine, holdTo, brush, reachAlly, figMask, lightOn, iceShard, strand, run, coldDrift, reachPt, onFoeY, foeOn, waterMass, foam, ribbon, drop, fallPath, pour, crown, sling, foePoly, foeSpan, onFoe, foeFront, inFoe, foeWidth, cord, HANG, RUNES, runePts, runeCut, runePaint, pinPad, liquid, ember, waxSeal, scallop, ally, aimFar, obj, pin, inImg, pinAlong, INKC, hero, inkBlot, inkStroke, pinPart, glow, spark
 - `hero(C, pose, at, scale, o = {})` L16: the elementalist, posed and lit; the course sign over the palm hidden unless asked for
 - `aimFar(C, pose, at, scale, ang, o = {}, lean = 25)` L42: the hand_f angle (added to the pose) that turns a shaft held in the far fist so its thumb end points along ang (degrees on the card), the shaft leaning lean degrees off square in the hand
 - `runePts(course, c, s, { a = 0, sx = 1, sy = 1 } = {})` L58: a rune's strokes placed on the card: centre c, about s tall, turned a, squashed sx/sy (to lie on a tilted face)
@@ -65,4 +65,8 @@ Exports: fireMass, fireLine, reachFine, holdTo, brush, reachAlly, figMask, light
 - `fireMass(C, pts, H, { lean = -0.2, gap = 0.7, seed = 1, w0 = 13, glowOp = 0.55, bed: withBed = true } = {})` L457: short ones in front), every one with a curling tip, a hotter middle and a white core; their bases merged by a bed of flame along the line. H(t) is the height envelope (px) along the line.
 - `at(d)` L459
 - `fl(b, h, w, ln)` L460
+- `fireBody(C, pts, H, { lean = 0, seed = 1, step = 30, glowOp = 0.5, licks = 0.5, ink = 2.4 } = {})` L474: scaled copies of the outline), loose licks breaking off above the tallest tongues, and the outline inked only round the whole body (no seams between tongues). H(t) = height envelope (px) along the lin
+- `at(d)` L476
+- `rr(k)` L477
+- `tongue(b, h, w, ln, ph, sw)` L479: one tongue: centre line sways (an S), half width swells low and draws to a curled tip
 

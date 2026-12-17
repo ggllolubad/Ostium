@@ -2,7 +2,7 @@
 
 One line per function: signature, then the comment written above it. To see a body: `grep -n "function NAME" FILE` and read ~30 lines from there. Do not read whole files.
 
-## parts_al.js (147 functions)
+## parts_al.js (150 functions)
 Exports: GOLD, FEN, hull, barkSheath, dustBurst, herbBunch, QS, qsFill, qbead, bark, phial, bandage, stain, pool, arc, lerp2, traced, tracedAt, TAR, WINE, sherd, foeEyes, WATER, tongue, bead, liquidBody, slosh, stream, burst, foeClip, onFoe, run, drench, lumpsL, sstep, DL, puddle, crown, vial, barkOn, pour, vol, strip, liquid, ribbon, pin, inImg, hold, T, g, hero, reach, shard, jagLine, at, trail, fire, def, cen, ang, META, FXR
 - `g(v)` L16: exact numbers for transforms (kit.f rounds to 0.1, which turns a scale of 0.165 into 0.2)
 - `T(ip, cp, a, s, flip)` L17
@@ -151,4 +151,7 @@ Exports: GOLD, FEN, hull, barkSheath, dustBurst, herbBunch, QS, qsFill, qbead, b
 - `blueFire(C, base, W, H, o = {})` L1440
 - `blueFlame(C, base, w, h, { lean = 0, op = 0.95, n = 3 } = {})` L1443: a tongue of brimstone's flame from base (w wide, h tall, leaning lean px at its tip): blue, white-blue at the root, darker and see-through toward its ragged tip, a soft blue glow round it
 - `wispFire(C, base, W, H, o = {})` L1455
+- `glassVessel(C, p, a, prof, o = {})` L1464: broken across at height h (jagged, amp px): only the part above stays, and the fracture shows as a bright glass edge with the wall's thickness. Returns { L, T (local -> card), brk (the break's points 
+- `glassShard(C, p, ang, L, { tint = '#d8902a', dark = '#5a2a06', glint = '#ffffff', v = 0, op = 0.9 } = {})` L1501: a shard of glass in flight at p, turned ang, about L long: an irregular curved piece (v picks its shape), the glass's tint with a darker band along its thick edge, a hard white glint down one edge and
+- `A_lathe(...args)` L1510
 

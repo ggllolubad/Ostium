@@ -2,7 +2,7 @@
 
 One line per function: signature, then the comment written above it. To see a body: `grep -n "function NAME" FILE` and read ~30 lines from there. Do not read whole files.
 
-## parts_or.js (104 functions)
+## parts_or.js (113 functions)
 Exports: g, T, D, cen, ang, norm, lerp, def, pin, inImg, place, along, drawPin, feats, traced, tracedAt, ptAt, hero, reach, META
 - `g(v)` L14
 - `T(ip, cp, a, s, flip)` L15
@@ -46,66 +46,75 @@ Exports: g, T, D, cen, ang, norm, lerp, def, pin, inImg, place, along, drawPin, 
 - `windFoe(C, A, { turns = 3, t0 = 0.25, t1 = 0.8, w = 5, col } = {})` L180: other on a slant, each bowed toward the wrist so it reads as going round the limb, its ends tucked just past the edges. Returns each turn's two ends { a (hero side), b (far side), t }
 - `coilFoe(C, A, { turns = 3, t0 = 0.3, t1 = 0.8, w = 7, inn = [], out = [], col } = {})` L191: the turn nearest the wrist and leaves from the upper edge of the turn nearest the elbow (out: points after it), so arrival, turns and the free end are drawn as one rope where they join. Returns { stro
 - `stake(C, p, a = 0, L = 96)` L204: forged ring through the eye at its top. Dark iron with a lit edge and hammer-flattened head, a little earth heaved up round its foot, its shadow on the floor. Returns the ring's centre (where a cord i
-- `flags(C, yFar, { vp = [560, -300], lp = [400, 420], lr = 520, col = '#6e6458', rows = 7, cols = 16, lop = 0.5 } = {})` L221: its own tint; the joints are dark with a lit lip on their far side; light pools round lp (where the light falls, on the floor), the far edge fades into the dark. Returns { y(t): the floor's y for dept
+- `flags(C, yFar, { vp = [560, -300], lp = [400, 420], lr = 520, col = '#6e6458', rows = 7, cols = 16, lop = 0.5, fade )` L221: its own tint; the joints are dark with a lit lip on their far side; light pools round lp (where the light falls, on the floor), the far edge fades into the dark. Returns { y(t): the floor's y for dept
 - `xAt(u, y)` L226: each flag: the cell between two course lines and two joints, its own tint, offset every other course
-- `foeShadow(C, pose, feet, dir, len, { h = 500, k = 0.42, op = 0.62, clip, off = [0, 0], fo = {} } = {})` L242: at the origin, h its height) mapped so its feet sit at feet and its height runs along dir for len px, its width foreshortened by k; drawn flat dark, through clip (a clipPath id) if given, and shifted 
-- `map(q)` L248
-- `casket(C, x0, x1, yFar, { depth = 46, lid = 30, front = 96, inset = 16, col = '#5e3e24' } = {})` L256: corners and round the lid's front edge with rivets, the lit top and a shaded lower front. Returns its key points { seam(t): a point on the lid seam t 0 left .. 1 right, top(u, v): a point on the lid's
-- `top(u, v)` L258
-- `iron(pts, w)` L271: iron straps over the two front corners (over the lid top, down the front) and their rivets
-- `hasp(C, p0, L = 62, w = 22)` L279: Returns { staple: the staple's inner top, where a shackle hangs }. Draw a lock between the plate (back) and the staple's front half (front) so the shackle passes through the staple: call hasp.front() 
-- `gut(C, pts, w = 14, { col = '#7a2a3a', dark = '#3a0a18', lite = '#e8a0a8', res = 8 } = {})` L290: ---- a length of gut along pts (card points): a soft wet tube, w thick. Ink outline, a dark red-purple body, a lit wet sheen along its upper side, a darker belly, and the shallow pinches of its segmen
-- `side(k)` L292
-- `gutTube(C, pts, w0 = 16, { col = '#b08a88', dark = '#5e343c', fold = '#7e4a52', lite = '#fff2ee', res = 10, seed = 1 })` L301: grey, darker in its folds and along its belly, with broken wet highlights of uneven length along its upper side and a few soft creases where it bends. Drawn as a filled outline (not a stroke), so its 
-- `up(i)` L303
-- `low(k)` L309: the belly in shade (whichever side is lower), the fold line darker along it
-- `bowel(C, pts, w = 24, { col = '#6e4046', dark = '#2c1216', mid = '#94646a', lite = '#fbe6e4', res = 10, Ld = [-0.45,)` L325: few pin glints. Its ends are not drawn round: whatever it comes out of or goes into is drawn over them. Returns { Pp, W, at(t) } (t 0..1 along it).
-- `up(i)` L328
-- `off(k, j0 = 0, j1 = n - 1)` L329
-- `pool(C, c, rx, ry, { col = '#4a0608', mid = '#6e0e0c', lite = '#e8908a' } = {})` L350: across, ry deep), dark rim, deeper red body, a lighter wet middle, a highlight along its far edge, and small satellite drops at its edge. Never a plain ellipse: its outline wanders
-- `foeFill(C)` L361: the fill colour hy.foe gives a (front) foe on this card, so a flap of its body can be drawn over something
-- `spike(C, tip, up, L = 150, { w = 9 } = {})` L367: running up along unit vector up for L px to a broad hammered head. Square-section shank shown by a lit face and a shadow face, forge scale, the head wider than the shank with a lit top. Returns { head
-- `inkStroke(C, pts, w = 6, { col = '#a3161a', dark = '#4e0608', lite = '#f2a8a0', pool = true } = {})` L380: body that tapers at its start, a darker wet edge along its lower side, a thin glossy highlight on its upper side, and ink pooled at its end (where the nib still is) with one small run. w its width
-- `side(k, a, b)` L382
-- `edgeOf(m)` L390: the middle of a foe's cleaver edge (hy.foe draws the edge from hand + u*36 + n*37 to hand + u*109 + n*41, local units)
-- `foeBladeAt(C, pose, at, h, target, o = {})` L395: elbow stays where the pose puts it (or o.elbow, local), and the forearm's angle and length are searched (length kept within the drawn arm's range). Returns the hy.foe result drawn there (o.measure: on
-- `litDefOr(C)` L405: pass over a region in card units (copied from parts_hx.js litDef). Nesting K.lit round a 'fig' group clips the halo to the prop's image rectangle in Chrome (a pale box round it) once a rig has been dr
-- `drawLit(C, H, o = {})` L413
-- `windCol(C, R, bone, ja, jb, { turns = 5, t0 = 0.14, t1 = 0.9, w = 6, slant = 0.5, col, half: hw } = {})` L418: ---- turns of a cord or wire round a rig's limb (surf.js wind, with a colour): each turn from one drawn edge of the bone to the other, slanting, tucked just past both edges. Returns each turn's { c, p
-- `wall(C, yb, Lp, { lf, rows = 6, bw = [150, 260], col = '#8c8274', lr = 900, dark = 0.86, warm = 0.25 } = {})` L432: away), a few pits and hairline cracks; mortar joints recessed and dark. The light falls off with distance from the lamp's foot on the wall (lf), so the far side and the top sink into the dark. A plint
-- `wallShadow(C, pose, o, Lp, k, { clip, op = 0.88 } = {})` L463: enlarged k about the lamp, flat dark, a soft edge, clipped to the wall (clip). Returns map (a point of the foe to the same point of its shadow) and the shadow's measured foe (F, card points of the sha
-- `map(q)` L468
-- `coil(C, pts, w = 10, { col = '#c09a98', belly = '#7a3a44', lite = '#fff4f0', ink = '#2a0a10', res = 8, Ld = [-0.45,)` L475: its width breathing a little, the belly (side away from the light) dusky red, a crisp wet highlight streak broken along the lit side with a white glint or two; a thin dark ink line. Many of these pack
-- `up(i)` L478
-- `off(k, a = 0, b = n - 1)` L479
-- `gutHeap(C, c, rw, hh, { rows = 7, w = 10, depth = 0.42, col } = {})` L491: gaps between coils read as creases; its foot sits in the blood (a wet dark meniscus, the lowest coils reddened). rows: how many rows; w: coil width. Returns { top(x): the heap's top y at x, foot }
-- `litG(C, fn)` L519: ---- batch 5 helpers anything drawn by fn, in the single-pass lit filter (halo, ink line, the card light's rim): for props drawn as paths
-- `weave(C, col = '#000', op = 0.16, s = 5)` L522: a woollen weave pattern (fine crossing hatch) to lay over a cloth's fill, clipped to it; returns its fill url
-- `spindle(C, top, L = 220, { dn = [0, 1], wAt = 0.8, wr = 34, copH = 0.42, copW = 0.62, yarn = { col: '#a3221c', dark: ')` L532: cone that sits on the whorl (strands following the cone's round), and the yarn's last turns spiralling up the bare shaft to the half-hitch at the hook. Returns { top, whorl: { c, rx, ry, t }, copTop, 
-- `T2(q)` L561
-- `distaff(C, foot, head, { at = 0.55, len = 0.38, wd = 58, col = '#a82c24', dark = '#4a0c08', lite = '#f09080', rib = '#)` L571: never reads as a torch). Returns { head (the knob), foot, draft: the point at the wool's foot where fibre is drawn, wool: its outline }.
-- `prof(t)` L577: its outline: swelling from the foot (wide, sagging) and narrowing to the top, lumpy
-- `flame(C, p, k = 1, { glow = 90 } = {})` L611: a still candle flame at p (the wick's tip): a tall calm teardrop (no flicker), blue at its root, a pale core, an orange body, a soft glow round it; k its scale. glow: the glow's radius (0 for none)
-- `tear(h, w, dy = 0)` L613
-- `candle(C, base, h, w, { lean = 0, lit = true, col = '#e6dcc4', glow = 90, drips = 3, pool = 1 } = {})` L619: wax body lit on the left and shaded on the right, a melted cup at its top with a raised rim, drips of wax running down from the rim and a little pool of wax spread round its foot, a black wick; lit: i
-- `foeMap(pose, at, h, flip = false)` L639: frame (feet at 0, 600 tall) to the card, Hd(p) a hood point (the head turn applied). Same maths as hy.foe (4-decimal scale), checked against its measured outline by the caller.
-- `rot(p, t, o)` L640
-- `Tl(p)` L641
-- `card(p)` L642
-- `tube(pts, r, n = 10)` L646: a tapered tube's outline (card points) through a polyline with radii r[i]: for redrawing a foe's arm as points that can be warped
-- `cap(c, u, rr, sgn)` L648
-- `crow(C, p, a = 0, k = 1, flap = 0.6, { col = '#1a161c', lite } = {})` L656: wings with fingered primaries; the far wing drawn behind the body and darker, the near wing over it. Its own ink line and a thin rim of the card's light along its upper edges.
-- `rod(C, a, b, w = 8, { col = '#a8823a', dark = '#5a3e14', lite = '#f6e0a0', ink = '#160d04' } = {})` L677: a round metal rod from a to b, w thick: ink outline, base tone, the shadow side (lower-left, away from the card's light) and a lit streak on the upper-right side, a few dents of wear. col/dark/lite: t
-- `o(p, k)` L679
-- `dial(C, c, r, { hour = 140, minute = 32, col = '#b8913f' } = {})` L688: doubled) and no numerals, the two blued-steel hands (spade-ended hour, long minute) at the given angles (degrees, screen: -90 is twelve), a centre boss. Returns { c, r, plate } (plate: the enamel's ra
-- `hand(a, L, w, spade)` L701: the hands: a long tapering minute hand, a shorter hour hand with a pierced spade near its tip
-- `lash(C, pts, w0 = 9, w1 = 2.4, { col = '#6a4426', dark = '#2e1a0c', lite = '#d8aa78', ink = '#140a04' } = {})` L712: w1, inked, its shaded underside and a lit streak along its upper side, the plait shown as short slanted strokes that alternate across it; at the tip a pale frayed cracker (a few loose threads) whippin
-- `up(i)` L715
-- `quillFeather(C, P, u, { cal = 110, L = 330, w = 70, blood = 0, side = 1, seed = 1 } = {})` L736: the shaft (as a fraction of cal + L) blood has climbed (red inside the hollow quill, staining the barbs near the shaft and fading). Returns { P, u, n, at(s) (a point on the shaft s px from the point),
-- `at(s)` L738
-- `tan(s)` L739
-- `wb(k)` L741: vane half-widths along the vane: k 0 at its foot .. 1 at the tip; the broad vane on +n (trailing), the narrow on -n
-- `wn(k)` L742
-- `barbs(sgn, fw)` L746: each barb: from the shaft out and toward the tip (about 40 degrees), its length varied a little (a ragged edge)
-- `cordKnot(C, p, a, w, { col = '#3e2c40', dark = '#140a16', lite = '#9a7aa0', kind = 1, lit = false } = {})` L784: shaded edge), the tail of the bight just showing on its upper side; lit along its top. kind 2: a double knot (two lumps touching). lit: being read (a pale glow round it, the cord's colour warmed)
+- `foeShadow(C, pose, feet, dir, len, { h = 500, k = 0.42, op = 0.62, clip, off = [0, 0], fo = {} } = {})` L250: at the origin, h its height) mapped so its feet sit at feet and its height runs along dir for len px, its width foreshortened by k; drawn flat dark, through clip (a clipPath id) if given, and shifted 
+- `map(q)` L256
+- `casket(C, x0, x1, yFar, { depth = 46, lid = 30, front = 96, inset = 16, col = '#5e3e24' } = {})` L264: corners and round the lid's front edge with rivets, the lit top and a shaded lower front. Returns its key points { seam(t): a point on the lid seam t 0 left .. 1 right, top(u, v): a point on the lid's
+- `top(u, v)` L266
+- `iron(pts, w)` L279: iron straps over the two front corners (over the lid top, down the front) and their rivets
+- `hasp(C, p0, L = 62, w = 22)` L287: Returns { staple: the staple's inner top, where a shackle hangs }. Draw a lock between the plate (back) and the staple's front half (front) so the shackle passes through the staple: call hasp.front() 
+- `gut(C, pts, w = 14, { col = '#7a2a3a', dark = '#3a0a18', lite = '#e8a0a8', res = 8 } = {})` L298: ---- a length of gut along pts (card points): a soft wet tube, w thick. Ink outline, a dark red-purple body, a lit wet sheen along its upper side, a darker belly, and the shallow pinches of its segmen
+- `side(k)` L300
+- `gutTube(C, pts, w0 = 16, { col = '#b08a88', dark = '#5e343c', fold = '#7e4a52', lite = '#fff2ee', res = 10, seed = 1 })` L309: grey, darker in its folds and along its belly, with broken wet highlights of uneven length along its upper side and a few soft creases where it bends. Drawn as a filled outline (not a stroke), so its 
+- `up(i)` L311
+- `low(k)` L317: the belly in shade (whichever side is lower), the fold line darker along it
+- `bowel(C, pts, w = 24, { col = '#6e4046', dark = '#2c1216', mid = '#94646a', lite = '#fbe6e4', res = 10, Ld = [-0.45,)` L333: few pin glints. Its ends are not drawn round: whatever it comes out of or goes into is drawn over them. Returns { Pp, W, at(t) } (t 0..1 along it).
+- `up(i)` L336
+- `off(k, j0 = 0, j1 = n - 1)` L337
+- `pool(C, c, rx, ry, { col = '#4a0608', mid = '#6e0e0c', lite = '#e8908a' } = {})` L358: across, ry deep), dark rim, deeper red body, a lighter wet middle, a highlight along its far edge, and small satellite drops at its edge. Never a plain ellipse: its outline wanders
+- `foeFill(C)` L369: the fill colour hy.foe gives a (front) foe on this card, so a flap of its body can be drawn over something
+- `spike(C, tip, up, L = 150, { w = 9 } = {})` L375: running up along unit vector up for L px to a broad hammered head. Square-section shank shown by a lit face and a shadow face, forge scale, the head wider than the shank with a lit top. Returns { head
+- `inkStroke(C, pts, w = 6, { col = '#a3161a', dark = '#4e0608', lite = '#f2a8a0', pool = true } = {})` L388: body that tapers at its start, a darker wet edge along its lower side, a thin glossy highlight on its upper side, and ink pooled at its end (where the nib still is) with one small run. w its width
+- `side(k, a, b)` L390
+- `edgeOf(m)` L398: the middle of a foe's cleaver edge (hy.foe draws the edge from hand + u*36 + n*37 to hand + u*109 + n*41, local units)
+- `foeBladeAt(C, pose, at, h, target, o = {})` L403: elbow stays where the pose puts it (or o.elbow, local), and the forearm's angle and length are searched (length kept within the drawn arm's range). Returns the hy.foe result drawn there (o.measure: on
+- `litDefOr(C)` L413: pass over a region in card units (copied from parts_hx.js litDef). Nesting K.lit round a 'fig' group clips the halo to the prop's image rectangle in Chrome (a pale box round it) once a rig has been dr
+- `drawLit(C, H, o = {})` L421
+- `windCol(C, R, bone, ja, jb, { turns = 5, t0 = 0.14, t1 = 0.9, w = 6, slant = 0.5, col, half: hw } = {})` L426: ---- turns of a cord or wire round a rig's limb (surf.js wind, with a colour): each turn from one drawn edge of the bone to the other, slanting, tucked just past both edges. Returns each turn's { c, p
+- `wall(C, yb, Lp, { lf, rows = 6, bw = [150, 260], col = '#8c8274', lr = 900, dark = 0.86, warm = 0.25 } = {})` L440: away), a few pits and hairline cracks; mortar joints recessed and dark. The light falls off with distance from the lamp's foot on the wall (lf), so the far side and the top sink into the dark. A plint
+- `wallShadow(C, pose, o, Lp, k, { clip, op = 0.88 } = {})` L471: enlarged k about the lamp, flat dark, a soft edge, clipped to the wall (clip). Returns map (a point of the foe to the same point of its shadow) and the shadow's measured foe (F, card points of the sha
+- `map(q)` L476
+- `coil(C, pts, w = 10, { col = '#c09a98', belly = '#7a3a44', lite = '#fff4f0', ink = '#2a0a10', res = 8, Ld = [-0.45,)` L483: its width breathing a little, the belly (side away from the light) dusky red, a crisp wet highlight streak broken along the lit side with a white glint or two; a thin dark ink line. Many of these pack
+- `up(i)` L486
+- `off(k, a = 0, b = n - 1)` L487
+- `gutHeap(C, c, rw, hh, { rows = 7, w = 10, depth = 0.42, col } = {})` L499: gaps between coils read as creases; its foot sits in the blood (a wet dark meniscus, the lowest coils reddened). rows: how many rows; w: coil width. Returns { top(x): the heap's top y at x, foot }
+- `litG(C, fn)` L527: ---- batch 5 helpers anything drawn by fn, in the single-pass lit filter (halo, ink line, the card light's rim): for props drawn as paths
+- `weave(C, col = '#000', op = 0.16, s = 5)` L530: a woollen weave pattern (fine crossing hatch) to lay over a cloth's fill, clipped to it; returns its fill url
+- `spindle(C, top, L = 220, { dn = [0, 1], wAt = 0.8, wr = 34, copH = 0.42, copW = 0.62, yarn = { col: '#a3221c', dark: ')` L540: cone that sits on the whorl (strands following the cone's round), and the yarn's last turns spiralling up the bare shaft to the half-hitch at the hook. Returns { top, whorl: { c, rx, ry, t }, copTop, 
+- `T2(q)` L569
+- `distaff(C, foot, head, { at = 0.55, len = 0.38, wd = 58, col = '#a82c24', dark = '#4a0c08', lite = '#f09080', rib = '#)` L579: never reads as a torch). Returns { head (the knob), foot, draft: the point at the wool's foot where fibre is drawn, wool: its outline }.
+- `prof(t)` L585: its outline: swelling from the foot (wide, sagging) and narrowing to the top, lumpy
+- `flame(C, p, k = 1, { glow = 90 } = {})` L619: a still candle flame at p (the wick's tip): a tall calm teardrop (no flicker), blue at its root, a pale core, an orange body, a soft glow round it; k its scale. glow: the glow's radius (0 for none)
+- `tear(h, w, dy = 0)` L621
+- `candle(C, base, h, w, { lean = 0, lit = true, col = '#e6dcc4', glow = 90, drips = 3, pool = 1 } = {})` L627: wax body lit on the left and shaded on the right, a melted cup at its top with a raised rim, drips of wax running down from the rim and a little pool of wax spread round its foot, a black wick; lit: i
+- `foeMap(pose, at, h, flip = false)` L647: frame (feet at 0, 600 tall) to the card, Hd(p) a hood point (the head turn applied). Same maths as hy.foe (4-decimal scale), checked against its measured outline by the caller.
+- `rot(p, t, o)` L648
+- `Tl(p)` L649
+- `card(p)` L650
+- `tube(pts, r, n = 10)` L654: a tapered tube's outline (card points) through a polyline with radii r[i]: for redrawing a foe's arm as points that can be warped
+- `cap(c, u, rr, sgn)` L656
+- `crow(C, p, a = 0, k = 1, flap = 0.6, { col = '#1a161c', lite } = {})` L664: wings with fingered primaries; the far wing drawn behind the body and darker, the near wing over it. Its own ink line and a thin rim of the card's light along its upper edges.
+- `rod(C, a, b, w = 8, { col = '#a8823a', dark = '#5a3e14', lite = '#f6e0a0', ink = '#160d04' } = {})` L685: a round metal rod from a to b, w thick: ink outline, base tone, the shadow side (lower-left, away from the card's light) and a lit streak on the upper-right side, a few dents of wear. col/dark/lite: t
+- `o(p, k)` L687
+- `dial(C, c, r, { hour = 140, minute = 32, col = '#b8913f' } = {})` L696: doubled) and no numerals, the two blued-steel hands (spade-ended hour, long minute) at the given angles (degrees, screen: -90 is twelve), a centre boss. Returns { c, r, plate } (plate: the enamel's ra
+- `hand(a, L, w, spade)` L709: the hands: a long tapering minute hand, a shorter hour hand with a pierced spade near its tip
+- `lash(C, pts, w0 = 9, w1 = 2.4, { col = '#6a4426', dark = '#2e1a0c', lite = '#d8aa78', ink = '#140a04' } = {})` L720: w1, inked, its shaded underside and a lit streak along its upper side, the plait shown as short slanted strokes that alternate across it; at the tip a pale frayed cracker (a few loose threads) whippin
+- `up(i)` L723
+- `quillFeather(C, P, u, { cal = 110, L = 330, w = 70, blood = 0, side = 1, seed = 1 } = {})` L744: the shaft (as a fraction of cal + L) blood has climbed (red inside the hollow quill, staining the barbs near the shaft and fading). Returns { P, u, n, at(s) (a point on the shaft s px from the point),
+- `at(s)` L746
+- `tan(s)` L747
+- `wb(k)` L749: vane half-widths along the vane: k 0 at its foot .. 1 at the tip; the broad vane on +n (trailing), the narrow on -n
+- `wn(k)` L750
+- `barbs(sgn, fw)` L754: each barb: from the shaft out and toward the tip (about 40 degrees), its length varied a little (a ragged edge)
+- `cordKnot(C, p, a, w, { col = '#3e2c40', dark = '#140a16', lite = '#9a7aa0', kind = 1, lit = false } = {})` L792: shaded edge), the tail of the bight just showing on its upper side; lit along its top. kind 2: a double knot (two lumps touching). lit: being read (a pale glow round it, the cord's colour warmed)
+- `boardTable(C, x0, x1, yFar, yNear, { thick = 24, bottom = 650, col = '#6e4c2e', inset = 46, planks = 4 } = {})` L808: the grain in thin wavering strokes, a knot or two), a thick lit front edge and the dark front below it running off the frame (bottom). Returns { at(u, t): the top surface at u 0 left .. 1 right and t 
+- `at(u, t)` L809
+- `hourglass(C, base, H, W, { sand = { up: 0.6, low: 0.25, fall: 0.6 }, wood = '#5a3a22', front } = {})` L841: there: the stream ends in loose grains hanging in the air), col }. Returns { neck, top: the upper bulb's outline, low: the lower bulb's outline, prof(t, side): a point on the glass's edge, t 0 top .. 
+- `bulb(u)` L844: one bulb's right edge from the collar (u 0) to the neck (u 1)
+- `prof(t, side = 1)` L845
+- `capF(yc, top)` L848
+- `post(x, rr, dark)` L855: a turned post from y yT2 to yB2 at x: beads near each end, a long swelling shaft
+- `twig(C, pts, w0 = 9, w1 = 4, { col = '#7a5a38', dark = '#3e2a16', lite = '#d8b888', ink = '#140a04', nodes = 3 } = )` L895: base tone, the shaded side (lower-left, away from the card's light) darker, a lit streak on the other side, now and then a node (a little swelling with a bud scar) and fine bark lines along it. Return
+- `wd(i)` L896
 

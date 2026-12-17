@@ -17,6 +17,20 @@ CM = /home/claude/cardart_cm
    source of ONE passed card in your own batch to see how a card file is written; do not read the others.
 CM/BRIEF.md holds the full card rules; consult the sections you need, you do not have to read it end to end.
 
+## The learning loop (Cole, 2026-12-17): plan -> approve -> draw -> self-review
+Most rejections are decided before drawing starts (the effect not shown, the bottle never breaking, a layout repeating
+another card). So every batch runs in two steps:
+1. PLAN (no detailed drawing). For each card write CM/sheets/plan_<B>.md: the chain (who -> with what -> on what ->
+   what happens, the card's effect visible); sides and 3D layout; stance code and camera; the key element and "a
+   stranger would call it ___"; which gallery entries (CM/gallery/INDEX.md) and FAULTS sections apply and how you avoid
+   them. Then render a BLOCKOUT per card (figure posed, big shapes as flat placeholders, no detail) and stop. Report the
+   plan; the director approves or redirects each card before you spend effort on it.
+2. DRAW only approved plans. Before reporting, grade each render yourself with CM/REVIEW_BRIEF.md's questions (the
+   independent reviewer's exact checklist), at full size and at 117 px, and write the answers.
+- Shared tools promoted from passed cards are in party/cards/rd/fx_common.js (iceFlame, flameJet, pourDrops,
+  glassVessel, glassShard): use them instead of drawing those things again.
+- Look at CM/gallery/INDEX.md (small crops of rejected elements) for the materials your batch uses before drawing.
+
 ## Usage
 Usage is limited. Spend it on looking and fixing, not on reading: no full-file reads of tools, no re-reading files
 you have read, no full-size image view when a crop of the problem area answers the question (crop with PIL and Read

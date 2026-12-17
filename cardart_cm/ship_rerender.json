@@ -141,5 +141,7 @@
 "al_alkahest": "out/dir/al_alkahest.jpg",
 "al_solve_et_coagula": "out/dir/al_solve_et_coagula.jpg",
 "al_beak_mask": "out/al/al_beak_mask.jpg",
-"al_chaser": "out/al/al_chaser.jpg"
+"al_chaser": "out/al/al_chaser.jpg",
+"fl_fire": "out/al/fl_fire.jpg",
+"fl_blast": "out/al/fl_blast.jpg"
 }
