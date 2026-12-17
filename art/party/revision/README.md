@@ -13,7 +13,7 @@ claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
 | Elementalist | Accumulator, Catalyst, Prismatic | Redesigned (commit 259e31865), review round 1 NOT yet run. Brief: REVIEW_ELEMENTALIST.md. |
 | Alchemist | Transmuter, Plaguewright, Apothecary | Concepts (worlds/hero_alchemist_X.js): two idles (Cole: no longer staring at the raised bottle), Founder / Gold-Maker, Root-Digger / Infirmarian, Plaguewright cleaned up. Waiting on Cole's picks; then fold into the builder, review, and re-export with the new idle (hand-set motion keys and card poses re-offset). |
 | Oracle | Chronomancer, Augur, Fatebinder | Queued (hero_paths_B.js, oracle()). |
-| Hexweaver | Pactbound, Doomsayer, Mirrorhex | Queued (hero_paths_B.js, hexweaver()). |
+| Hexweaver | Pactbound, Doomsayer, Mirrorhex | Concepts (worlds/hero_hexweaver_X.js, sheet revision/out/hx_concepts.jpg): cut-wife / barrow-bride, sexton / keener, glass-pedlar / glass-witch. Waiting on Cole's picks; then fold into hero_paths_B.js hexweaver() and review. |
 | Vessel | none drawn yet | Queued. No path figures exist (only the base, worlds/hero_vessel.js); check the bible for her paths before designing, and ask Cole if none are defined. |
 
 ## The cycle, per hero
