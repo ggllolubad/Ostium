@@ -3674,8 +3674,22 @@ func show_threshold() -> void:
 		var st := "fallen" if h.dead else "HP %d of %d  ·  stress %d  ·  %d cards" % [int(h.hp), Run.max_hp(h), int(h.stress), h.deck.size()]
 		_lbl(st, Vector2(cx + 74, y + 32), Vector2(290, 24), 16, UiStyle.font_it, UiStyle.RED_D if h.dead else UiStyle.BROWN)
 		y += 84
-	var stakes := "[b]Pressing on[/b]: the decks, relics, gear, gold, wounds and stress go down with the company, with a little more food, light, medicine and tools. The foes beyond stand a step fiercer, and there is room for one more relic.\n\n[b]Win[/b] and both descents come home: the second pays a quarter more Ostia.\n[color=#9c3d2b][b]Fall or turn back[/b] and the first descent's Ostia are halved and nothing found in either comes home.[/color]\n\nWhat this descent has won for the story (a Tooth, a cleared world, an opened door) is kept whatever happens."
-	_rich(stakes, Vector2(cx, max(y + 8, 520.0)), Vector2(370, 300), 15)
+	# what pressing on pays (Cole, 2026-12-16: it needs a real reason to go): a relic taken up now, half again the
+	# Ostia and a quarter more experience below
+	var gift := Run.threshold_relic()
+	var gy: float = max(y + 6, 500.0)
+	if gift != "":
+		var rd: Dictionary = Run.C.relics[gift]
+		screen.add_child(UiStyle.icon_rect(gift, Vector2(cx, gy), 56))
+		_lbl("Waiting at the threshold", Vector2(cx + 68, gy - 2), Vector2(300, 22), 14, UiStyle.font_it, UiStyle.BROWN)
+		_lbl(String(rd.name), Vector2(cx + 68, gy + 18), Vector2(300, 26), 19, UiStyle.font_sc, UiStyle.GOLD_D)
+		var gt := _lbl(String(rd.text), Vector2(cx + 68, gy + 44), Vector2(300, 40), 14, UiStyle.font_it, UiStyle.INK)
+		gt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		gy += 96
+	var stakes := "[b]Press on[/b] and the company takes up this relic and carries everything down: decks, gear, gold, wounds and stress, with some fresh supplies. The foes stand a step fiercer.\n[b]Win[/b] and both descents come home, the second paying [b]half again[/b] the Ostia and a quarter more experience.\n[color=#9c3d2b][b]Fall or turn back[/b] and the first descent's Ostia are halved and nothing found below comes home, this relic included.[/color]\nThe first descent's Tooth and doors are kept whatever happens."
+	if gift == "":
+		stakes = stakes.replace("takes up this relic and ", "").replace(", this relic included", "")
+	_rich(stakes, Vector2(cx, gy), Vector2(370, FOOT_Y - 10 - gy), 15)
 	_rule(Vector2(cx + 392, 196), 620, 1, true)
 	# --- the door
 	var wx := cx + 412.0
@@ -3784,7 +3798,7 @@ func show_end() -> void:
 		var fo := int(first.get("ostia", 0))
 		lines.append("Two descents: %s in %s, then %s in %s." % [Run.shape_of(String(first.shape)).name, Data.WORLDS[String(first.world)].name, Run.shape().name, Run.world_name()])
 		if won:
-			lines.append("The first paid %d ostia; the second a quarter more than usual." % fo)
+			lines.append("The first paid %d ostia; the second half again its usual." % fo)
 		else:
 			lines.append("[color=#9c3d2b]The first descent's %d ostia are halved, and nothing found below comes home.[/color]" % fo)
 		for wk in first.get("opened", []):

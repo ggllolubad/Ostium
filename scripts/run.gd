@@ -537,7 +537,7 @@ static func after_combat(s: Dictionary, node: Dictionary) -> Dictionary:
 	r.gold += gold
 	sum.gold = gold
 	var xp: int = {"foe": 4, "elite": 10, "guardian": 16, "boss": 24}.get(tier, 4)   # Rules v2, rule 21
-	xp = int(round(xp * vow_mult("xp") * float(shape().get("xp_mult", 1.0))))   # vows and the Purge add experience
+	xp = int(round(xp * vow_mult("xp") * float(shape().get("xp_mult", 1.0)) * (PRESS_ON_XP if pressed_on() else 1.0)))   # vows, the Purge and pressing on add experience
 	sum.xp = xp
 	for h in living():
 		var before: int = h.level
@@ -1757,7 +1757,8 @@ static func _close_descent() -> int:
 ## well over two hours.
 const MAX_DESCENTS := 2
 const PRESS_ON_THREAT := 1     # the second descent's foes stand this many Threat steps above a fresh one's
-const PRESS_ON_OSTIA := 1.25   # a won second descent pays this much more
+const PRESS_ON_OSTIA := 1.5    # a won second descent pays this much more (Cole: 1.25 gave too little reason to go)
+const PRESS_ON_XP := 1.25      # experience in the second descent (kept even if it is lost, as all experience is)
 const PRESS_ON_LOSS := 0.5     # the first descent's Ostia, if the second ends in a fall or a turning back
 const PRESS_ON_RELICS := 1     # extra relic room in the second descent
 ## The supplies found at the threshold: half the order's issue, plus what the new shape is issued on top.
@@ -1784,6 +1785,15 @@ static func press_on_worlds() -> Array:
 			out.append(w)
 	return out
 
+## The relic waiting at the threshold (2026-12-16): drawn once and kept on the save, so the Threshold screen can show
+## it and a reload offers the same one. The company takes it up only by pressing on, and it is a find like any other:
+## lost if the second descent is.
+static func threshold_relic() -> String:
+	if not r.has("threshold_offer"):
+		r["threshold_offer"] = relic_drop()
+		save()
+	return String(r.threshold_offer)
+
 ## Starts the second descent where the first ended. `commission` is the ruler for a Hunt ("" picks the world's first).
 static func press_on(shape_key: String, world: String, commission := "") -> String:
 	if not can_press_on():
@@ -1792,6 +1802,7 @@ static func press_on(shape_key: String, world: String, commission := "") -> Stri
 		return "No such commission."
 	if not press_on_worlds().has(world):
 		return "That door is shut."
+	var gift := threshold_relic()
 	var first := {"shape": shape_id(), "world": String(r.get("world", "")), "depth": current_layer(), "fights": int(r.fights_won)}
 	first["ostia"] = _close_descent()   # the story is kept now; the Ostia come home with the company, or half of them
 	first["opened"] = r.get("opened", []).duplicate()
@@ -1826,6 +1837,11 @@ static func press_on(shape_key: String, world: String, commission := "") -> Stri
 	for k in PRESS_ON_SUPPLIES:
 		sup[k] = int(sup.get(k, 0)) + int(PRESS_ON_SUPPLIES[k]) + int(shape_of(shape_key).get("supplies", {}).get(k, 0))
 	meta.last_world = world
+	if gift != "" and C.relics.has(gift) and not r.relics.has(gift) and r.relics.size() < relic_cap():
+		r.relics.append(gift)
+		_gain_relic(gift)
+		say("At the threshold the company takes up %s." % String(C.relics[gift].name))
+	r.erase("threshold_offer")
 	_gen_map()
 	say("The company does not turn for home. It presses on to %s." % world_name())
 	Telemetry.event("press_on", "%s %s" % [shape_key, world])
