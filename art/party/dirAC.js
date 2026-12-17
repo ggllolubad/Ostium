@@ -469,7 +469,7 @@ function elementalist(el = 'fire') {
   f.flat([[176, 708], [404, 696], [406, 734], [174, 746]], '#2a2018', { op: 0.3 }); // the sigil band's dyed border
   for (let i = 0; i < 6; i++) {
     const x = 194 + i * 37, y = 722 - (i % 2) * 6;
-    const ring = ell([x, y], 8, 8, 0, 9).concat([ell([x, y], 8, 8, 0, 9)[0]]);
+    const sq = 1 - 0.55 * ((i - 2.5) / 2.5) ** 2, ring = ell([x, y], 8 * sq, 8, 0, 9).concat([ell([x, y], 8 * sq, 8, 0, 9)[0]]);   // the hem wraps round him: sigils narrow toward its turning edges
     glow([x, y], 9, GLOW6[i], 0.28); // each sigil faintly holding its course
     f.line(ring, 3.6, '#a89c84', { op: 0.35 });
     f.line(ring, 2, i === 5 ? '#5e3a74' : ink6[i], { op: 0.95 });
