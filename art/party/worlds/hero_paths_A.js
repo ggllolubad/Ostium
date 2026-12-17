@@ -114,7 +114,7 @@ function bulwark(path, seed) {
   f.joint('door', [470, 420], 'hand_f').joint('bedroll', S.at(-0.75, -0.12), 'torso');
   // PATH LOOKS (Cole, 2026-12-16 revision pass: each path must read apart at a glance; same rig, same man, same door
   // and mace; each path changes his head, his body covering and what he carries on his back):
-  //   Last Bastion  an open bascinet over a face wound in bandages, a torn and bloodied company tabard, the near
+  //   Last Bastion  a battered hounskull bascinet (Cole) over a bloodied bandage, a torn and bloodied company tabard, the near
   //                 pauldron gone and the arm bound, the company's broken banner strapped to his back, arrows in him
   //   Ironwarden    a conical northern helm with the mail drawn up over his face to the eyes, a wolf-fur cloak to the
   //                 calves, fur leg-wraps; rimed on the windward side
@@ -334,25 +334,33 @@ function bulwark(path, seed) {
     for (const [x, y, l] of [[[0.3, 0.5], 50, 12], [[0.14, 0.5], 46, 9], [[0.42, 0.5], 36, 8]]) { const q = hF([x])[0]; icicle(f, add(q, [-3, y - 2]), l, 3.2); }
     }
   if (LB) {
-    // LAST BASTION: the great helm is gone. An open bascinet, dented and split, over a head wound round and round in
-    // bloodied linen: the face is never seen, only the glint of one eye between the wrappings
-    f.part(hF([[-0.42, -0.3], [-0.3, -0.52], [0.0, -0.58], [0.26, -0.5], [0.4, -0.3], [0.44, -0.12], [0.5, 0.04], [0.46, 0.12], [0.46, 0.3], [0.36, 0.48], [0.1, 0.54], [-0.25, 0.5], [-0.42, 0.3], [-0.46, 0.0]]), { fill: lin, tex: T('weave'), texOp: 0.6, shade: 0.45, k: 0.8 });
-    for (const [a, b] of [[[-0.1, -0.3], [0.46, -0.2]], [[-0.12, 0.0], [0.48, 0.08]], [[-0.14, 0.16], [0.46, 0.22]], [[-0.1, 0.3], [0.44, 0.38]], [[-0.05, 0.44], [0.36, 0.5]]]) f.line(hF([a, b]), 1.3, '#8a7a5a', { op: 0.8 });
-    f.flat(hF([[0.08, -0.16], [0.44, -0.14], [0.44, -0.06], [0.08, -0.08]]), '#100c0a');   // the gap between the wrappings
-    f.flat(hF(ell([0.26, -0.11], 0.025, 0.018, 0, 8)), '#f2c46e');
-    f.flat(hF([[0.2, 0.1], [0.4, 0.12], [0.44, 0.3], [0.3, 0.34], [0.18, 0.24]]), '#6a1a12', { op: 0.55 });   // blood soaked through
-    f.flat(hF([[-0.2, 0.3], [-0.05, 0.32], [0.0, 0.46], [-0.18, 0.44]]), '#6a1a12', { op: 0.35 });
-    f.part(hF([[-0.48, 0.22], [-0.5, -0.15], [-0.4, -0.48], [-0.15, -0.68], [0.12, -0.8, 1], [0.3, -0.62], [0.42, -0.4], [0.44, -0.26], [0.18, -0.24], [0.0, -0.22], [-0.12, -0.02], [-0.14, 0.3], [-0.22, 0.46], [-0.44, 0.44]]), { fill: steel, shade: 0.5, k: 0.85 });
-    f.line(hF([[0.1, -0.78], [0.04, -0.58], [0.1, -0.44]]), 2.4, '#151517');   // split down the skull
-    f.line(hF([[-0.36, -0.44], [-0.1, -0.62], [0.1, -0.74]]), 1.6, '#c8ccd0', { op: 0.8 });
-    f.flat(hF(ell([-0.18, -0.4], 0.1, 0.06, -0.4, 10)), '#2b2e33', { op: 0.55 });   // a dent
-    leadPatch(f, hF([[-0.3, 0.05]])[0], 12, 9, 0.2, seed);
-    f.line(hF([[0.44, -0.26], [0.18, -0.24], [0.0, -0.22], [-0.12, -0.02], [-0.14, 0.3], [-0.22, 0.46]]), 2.2, steelD);   // the rolled edge of the face opening
-    for (let i = 0; i < 5; i++) f.rivet(hF([[-0.42 + i * 0.07, 0.38 - i * 0.02]])[0], 2.1);
+    // LAST BASTION: the great helm is gone; he fights on in a battered HOUNSKULL BASCINET (Cole, 2026-12-16): a round
+    // skull rising to a point at the back, its visor drawn out into a long beaked snout, pivoting on a rivet at the
+    // temple. Dented, split and patched; a bloodied bandage wound round his head beneath it shows at the nape. The face
+    // is never seen: one eye glints in the slit between the skull's brow and the visor
+    f.part(hF([[-0.48, 0.32], [-0.52, -0.1], [-0.44, -0.46], [-0.32, -0.66], [-0.2, -0.82, 1], [0.0, -0.74], [0.16, -0.64], [0.32, -0.46], [0.4, -0.24], [0.2, -0.18], [-0.1, 0.0], [-0.14, 0.36], [-0.3, 0.46]]), { fill: steel, shade: 0.5, k: 0.85 });   // the skull, its peak drawn back
+    f.line(hF([[-0.4, -0.46], [-0.22, -0.64], [0.06, -0.7]]), 1.8, '#c8ccd0', { op: 0.85 });
+    f.flat(hF([[0.06, -0.26], [0.42, -0.22], [0.5, -0.14], [0.08, -0.16]]), '#0a0808');   // the eye slit
+    f.flat(hF(ell([0.26, -0.2], 0.025, 0.018, 0, 8)), '#f2c46e');
+    const vz = [[0.06, -0.16], [0.5, -0.14], [0.66, -0.06], [0.86, 0.06, 1], [0.64, 0.16], [0.5, 0.32], [0.3, 0.48], [0.06, 0.52], [-0.1, 0.42], [-0.14, 0.1], [-0.06, -0.08]];
+    f.part(hF(vz), { fill: steel, shade: 0.45, k: 0.8 });   // the visor, its snout beaked forward
+    f.part(hF([[0.5, -0.14], [0.66, -0.06], [0.86, 0.06, 1], [0.64, 0.16], [0.5, 0.32], [0.4, 0.12]]), { fill: steelD, shade: 0.4, inkW: 1.1 });   // the snout's lower plane in shade
+    f.line(hF([[0.1, -0.12], [0.48, -0.1], [0.82, 0.05]]), 2.2, '#c8ccd0', { op: 0.85 });   // the ridge along its top, lit
+    f.line(hF([[0.44, -0.12], [0.6, 0.12], [0.42, 0.42]]), 1.2, INK, { op: 0.5 });   // the snout's crease
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) f.line(hF([[0.2 + c * 0.1, 0.12 + r * 0.1], [0.26 + c * 0.1, 0.12 + r * 0.1]]), 1.8, '#0a0808');   // breaths: slots, not holes
+    f.part(hF(ell([-0.02, -0.06], 0.05, 0.05, 0, 8)), { fill: steelD, shade: 0.4, inkW: 1 }); f.rivet(hF([[-0.02, -0.06]])[0], 2.2, '#aaa');   // the visor's pivot at the temple
+    f.flat(hF([[0.6, 0.02], [0.74, 0.04], [0.68, 0.12], [0.58, 0.1]]), '#2b2e33', { op: 0.6 });   // a dent in the snout
+    f.line(hF([[-0.3, -0.74], [-0.2, -0.56], [-0.26, -0.42]]), 2.4, '#151517');   // the skull split
+    leadPatch(f, hF([[-0.3, -0.12]])[0], 12, 9, 0.2, seed);
+    f.scratches(hF([[0.3, 0.2]])[0], 18, 6);
+    f.spatter(hF([[0.5, 0.2]])[0], 18, 10);
+    for (let i = 0; i < 5; i++) f.rivet(hF([[-0.44 + i * 0.07, 0.4 - i * 0.02]])[0], 2.1);
+    // the bandage under the helm: a band of bloodied linen shows below the rim at the nape
+    f.part(hF([[-0.48, 0.32], [-0.3, 0.46], [-0.26, 0.56], [-0.46, 0.5]]), { fill: lin, tex: T('weave'), texOp: 0.5, shade: 0.4, inkW: 1.1, cast: false });
     // the bandage's tails hanging at the nape, and a run of blood down the mail
-    const kq = hF([[-0.4, 0.4]])[0];
+    const kq = hF([[-0.42, 0.5]])[0];
     f.part([add(kq, [2, 0]), add(kq, [-6, 14]), add(kq, [-10, 34]), add(kq, [-3, 36]), add(kq, [2, 18]), add(kq, [10, 4])], { fill: lin, tex: T('weave'), texOp: 0.5, shade: 0.45, inkW: 1.2 });
-    { const b0 = hF([[0.16, 0.52]])[0]; f.stroke([b0, add(b0, [3, 18]), add(b0, [1, 34]), add(b0, [5, 52])], 4, '#4e0c08', { op: 0.8 }); }
+    { const b0 = hF([[0.1, 0.52]])[0]; f.stroke([b0, add(b0, [3, 18]), add(b0, [1, 34]), add(b0, [5, 52])], 4, '#4e0c08', { op: 0.8 }); }   // blood run from under the visor
   }
   if (IW) {
     // IRONWARDEN: a conical northern helm with a nasal, the mail drawn up over mouth and nose to the eyes, the face
