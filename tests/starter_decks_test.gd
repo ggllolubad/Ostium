@@ -1,5 +1,5 @@
 extends SceneTree
-# Alternate starting decks (2026-12-08): the 21 path decks are whole and sound, each task is counted by the game,
+# Alternate starting decks (2026-12-08): the 27 path decks are whole and sound, each task is counted by the game,
 # a deck is bought only once its task is done, and a hero who brings one starts the descent on it.
 var fails := 0
 
@@ -23,7 +23,7 @@ func _init() -> void:
 	Data.ENEMIES["t_dummy"] = {"name": "Dummy", "hp": 200, "armor": 0, "tier": "foe", "art": "", "resist": {},
 		"intents": {"wait": {"name": "Wait", "kind": "buff", "target": "self", "fx": [], "text": ""}}, "ai": [{"use": "wait"}]}
 	var all := StarterDecks.all()
-	ok(all.size() == 21, "21 path decks (%d)" % all.size())
+	ok(all.size() == 27, "27 path decks (%d)" % all.size())
 	var keys := {}
 	var bad := []
 	for id in all:
@@ -35,7 +35,7 @@ func _init() -> void:
 				bad.append("%s: %s" % [id, c])
 		keys[String(d.task.key)] = true
 	ok(bad.is_empty(), "every deck is ten of its own calling's cards %s" % [bad])
-	ok(keys.size() == 21, "each deck has a task of its own")
+	ok(keys.size() == 27, "each deck has a task of its own")
 	for cls in Data.CLASS_ORDER:
 		ok(StarterDecks.for_calling(cls).size() == 3, "%s has a deck per path" % cls)
 

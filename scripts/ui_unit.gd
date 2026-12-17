@@ -328,6 +328,28 @@ func _effect_list(u: Dictionary) -> Array:
 			var nm: String = {"neuro": "Neurotoxin", "freeze": "Frozen", "silence": "Drowned", "anchor": "Anchored", "twice": "Laid Open"}.get(k, k.capitalize())
 			var col: Color = {"hex": Color("6d5a8a"), "doom": Color("4a3a5a"), "bleed": Color("9c3d2b"), "regen": Color("62804f"), "thorns": Color("6f5036")}.get(k, UiStyle.INK)
 			out.append(["s_" + k, nm, -1 if k in FLAGS else int(st[k]), _status_tip(k, nm, u), col])
+	# the Pursuivant's bow and the bonuses waiting for his next Shot (2026-12-17)
+	if int(st.get("spanned", 0)) > 0:
+		var cap := Combat.span_cap(u)
+		out.append(["", "Spanned", int(st.spanned) if cap > 1 else -1, "Spanned%s\n%s" % [(" %d of %d" % [int(st.spanned), cap]) if cap > 1 else "", Data.KEYWORDS.get("Spanned", "")], UiStyle.GOLD_D])
+	var shot_more: int = int(st.get("shot_dmg", 0)) + int(st.get("shot_dmg_fight", 0))
+	if shot_more > 0:
+		out.append(["", "Next Shot", shot_more, "Next Shot +%d\nYour next Shot deals %d more." % [shot_more, shot_more], UiStyle.GOLD_D])
+	var shot_pi: int = int(st.get("shot_pierce", 0)) + int(st.get("pierce_plus", 0))
+	if shot_pi > 0:
+		out.append(["", "Shot Pierce", shot_pi, "Pierce +%d\nYour next Shot gains Pierce %d.\n%s" % [shot_pi, shot_pi, Data.KEYWORDS.get("Pierce", "")], UiStyle.GOLD_D])
+	if int(st.get("fouled", 0)) > 0:
+		out.append(["", "Fouled", -1, "Fouled\nA Fouled Bolt: your next Span this round fails.", Color("9c3d2b")])
+	if int(st.get("unfallen", 0)) > 0:
+		out.append(["", "Held Up", -1, "Held Up\nCannot fall below 1 HP this round.", UiStyle.INK])
+	if int(st.get("stake", 0)) > 0:
+		out.append(["", "Staked", int(st.stake), "Staked\nIf it dies this round, the foe behind it gains %d Volatile Fire." % int(st.stake), Data.ELEMENT_COLOR.fire])
+	var cf: Dictionary = u.get("confess", {})
+	if not cf.is_empty():
+		var names := []
+		for ce in cf:
+			names.append("%s (%d round%s)" % ["Physical" if ce == "physical" else String(ce).capitalize(), int(cf[ce].rounds), "" if int(cf[ce].rounds) == 1 else "s"])
+		out.append(["", "Confessed", -1, "Confessed: %s\n%s" % [", ".join(names), Data.KEYWORDS.get("Confess", "")], Color("6d5a8a")])
 	if u.get("omen", 0) > 0:
 		out.append(["", "Omen", u.omen, tip.call("Omen"), Color("6d5a8a")])
 	if int(st.get("tenacity", 0)) > 0:

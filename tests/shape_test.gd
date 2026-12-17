@@ -35,6 +35,6 @@ func _init() -> void:
 	for id in Unlocks.tasks():
 		if String(Unlocks.tasks()[id].key).begins_with("shape_"):
 			shape_cards += 1
-	ok(shape_cards == 14, "two Ledger cards per calling are tied to shapes (%d)" % shape_cards)
+	ok(shape_cards == 2 * (Data.CLASS_ORDER.size()), "two Ledger cards per calling are tied to shapes (%d)" % shape_cards)
 	print("FAILS: %d" % fails)
 	quit()

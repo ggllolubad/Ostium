@@ -204,6 +204,10 @@ static func after_play(s: Dictionary, h: Dictionary, c: Dictionary, a: Dictionar
 				{"x": 0, "half": false, "prime": 0, "main": t}, false)
 	if s.outcome != "" or h.dead:
 		return
+	line_after_play(s, h, c, targets)
+	ward_stripped(s, h, int(ctx.get("ward_lost", 0)))
+	if s.outcome != "" or h.dead:
+		return
 	var foe: Dictionary = tgt if not tgt.is_empty() and tgt.get("side", "") == "enemy" else {}
 	# Bladedancer deck into Executioner: spending Momentum on a Finisher Marks the target
 	if has_h(h, "bladedancer>executioner") and c.get("kw", []).has("Finisher") and int(ctx.get("consumed", 0)) > 0 and not foe.is_empty() and not foe.dead:
@@ -590,3 +594,194 @@ static func marked(s: Dictionary, h: Dictionary, t: Dictionary) -> void:
 			and _once(s, "bl_ex_%d" % h.id):
 		t.st.bleed = int(t.st.bleed) * 2
 		Combat._ev(s, {"t": "status", "unit": t.id, "text": "Bleed doubled"})
+
+# ------------------------------------------------------------------ the Pursuivant (2026-12-17)
+## A Shot begins. Arbalester deck into Inquisitor: a Shot at a foe with Ward strips all of it before the hit.
+static func shot_begins(s: Dictionary, h: Dictionary, t: Dictionary, ctx: Dictionary) -> void:
+	if t.is_empty() or t.get("side", "") != "enemy" or t.dead:
+		return
+	if has_h(h, "arbalester>inquisitor") and int(t.ward) > 0:
+		var w: int = int(t.ward)
+		t.ward = 0
+		ctx.ward_lost = int(ctx.get("ward_lost", 0)) + w
+		ctx.ward_foes = int(ctx.get("ward_foes", 0)) + 1
+		Combat.tally(s, "ward_stripped", w)
+		Combat._ev(s, {"t": "status", "unit": t.id, "text": "-%d Ward" % w, "sfx": "ward.negate"})
+	# Pyrewarden deck into Arbalester: a Shot at a foe carrying Fire gains Pierce 2
+	if has_h(h, "pyrewarden>arbalester") and int(t.elements.fire) > 0:
+		ctx.pierce_bonus = int(ctx.get("pierce_bonus", 0)) + 2
+
+## More Pierce a hero's bolts carry beyond the card's own (none yet outside the Shot bonuses).
+static func pierce_bonus(_s: Dictionary, _h: Dictionary, _t: Dictionary, _ctx: Dictionary) -> int:
+	return 0
+
+## A Pierce reached foe e. Arbalester deck into Pyrewarden: it also lays 1 Fire.
+static func pierced(s: Dictionary, h: Dictionary, e: Dictionary) -> void:
+	if has_h(h, "arbalester>pyrewarden") and not e.dead:
+		Combat._apply_element(s, h, e, "fire", 1, "stable")
+
+## A foe Confesses. Inquisitor deck into Pyrewarden: to Fire or Water, it gains 1 of it. Pyrewarden deck into
+## Inquisitor: to a course it carries, one stack of it Conjoins.
+static func confessed(s: Dictionary, h: Dictionary, t: Dictionary, e: String) -> void:
+	if t.dead or not e in Data.ELEMENTS:
+		return
+	if has_h(h, "inquisitor>pyrewarden") and e in ["fire", "water"]:
+		Combat._apply_element(s, h, t, e, 1, "stable")
+	if has_h(h, "pyrewarden>inquisitor") and int(t.elements[e]) > 0:
+		t.elements[e] -= 1
+		Combat._apply_element(s, h, t, e, 1, "volatile")
+
+## Auto-da-fe (each one in play): a course landing on a Confessed foe gains 1 more stack.
+static func auto_da_fe(s: Dictionary) -> int:
+	var n := 0
+	for h in s.heroes:
+		if not h.dead:
+			n += int(h.st.get("auto_da_fe", 0))
+	return n
+
+## Ward a foe is about to gain. Witch's Bridle: none while it carries Fire. Book of Names: the first Ward each round
+## goes to its holder instead. Returns what the foe keeps.
+static func foe_ward(s: Dictionary, t: Dictionary, w: int) -> int:
+	if w <= 0:
+		return w
+	for h in s.heroes:
+		if h.dead:
+			continue
+		if int(h.st.get("bridle", 0)) > 0 and int(t.elements.fire) > 0:
+			Combat._ev(s, {"t": "status", "unit": t.id, "text": "Bridled: no Ward"})
+			return 0
+	for h in s.heroes:
+		if not h.dead and int(h.st.get("book_of_names", 0)) > 0 and _once(s, "book_of_names_%d" % h.id):
+			h.ward = int(h.ward) + w
+			Combat._ev(s, {"t": "status", "unit": h.id, "text": "Book of Names: +%d Ward" % w})
+			return 0
+	return w
+
+## A foe is about to die: what it passes to the foe behind. The Stake (the Pyrewarden's mastery): all its Fire.
+## Heretic's Stake on it this round: 2 Volatile Fire.
+static func foe_dying(s: Dictionary, u: Dictionary, line: Array) -> void:
+	var nxt: Dictionary = {}
+	for e in line:
+		if not e.dead:
+			nxt = e
+			break
+	if nxt.is_empty():
+		return
+	var st := mastery(s, "pyrewarden")
+	if not st.is_empty() and int(u.elements.fire) > 0:
+		Combat._ev(s, {"t": "status", "unit": nxt.id, "text": "The Stake"})
+		Combat._apply_element(s, st, nxt, "fire", int(u.elements.fire), "stable")
+	if int(u.st.get("stake", 0)) > 0:
+		var who := Combat.find(s, int(u.get("stake_by", -1)))
+		Combat._apply_element(s, who if not who.is_empty() else {"side": "hero", "st": {"focus": 0}, "id": -1}, nxt, "fire", int(u.st.stake), "volatile")
+
+# ------------------------------------------------------------------ the Billman (2026-12-17)
+## The hero in front of `h`, or {}.
+static func front_of(s: Dictionary, h: Dictionary) -> Dictionary:
+	return Combat.in_front_of(s, h)
+
+## A hero's card moved foe t from rank r0. Undertow (the Hookman's mastery): one Stable stack on it turns Volatile,
+## once per foe a round. Hookman deck into Shieldmate: a pulled foe that means to strike the hero in front of you gives
+## them 3 Block. Hookman deck into Breaker: a foe you move loses 2 Block.
+static func foe_moved(s: Dictionary, h: Dictionary, t: Dictionary, r0: int) -> void:
+	if t.dead:
+		return
+	var um := mastery(s, "hookman")
+	if not um.is_empty() and _once(s, "undertow_%d" % int(t.id)) and Combat.elements_on(t) > 0:
+		Combat._ev(s, {"t": "status", "unit": t.id, "text": "Undertow"})
+		Combat._exec(s, um, {"name": "Undertow", "cat": "physical", "fx": [{"t": "react", "n": 1}]}, [t], {"x": 0, "half": false, "prime": 0}, false)
+	if t.dead:
+		return
+	if has_h(h, "hookman>shieldmate") and Combat.rank_of(s, t) < r0:
+		var f := front_of(s, h)
+		if not f.is_empty() and Combat.strikes(s, t, f):
+			Combat._gain_block(s, f, 3)
+	if has_h(h, "hookman>breaker") and int(t.block) > 0:
+		t.block = max(0, int(t.block) - 2)
+		Combat._ev(s, {"t": "status", "unit": t.id, "text": "-2 Block"})
+		if int(t.block) == 0:
+			block_broken(s, h, t)
+
+## A hero's card broke a foe's Block to 0. Breaker deck into Hookman: it is pulled forward 1. Breaker deck into
+## Shieldmate: the hero in front of you gains 3 Block.
+static func block_broken(s: Dictionary, h: Dictionary, t: Dictionary) -> void:
+	if t.dead:
+		return
+	if has_h(h, "breaker>hookman") and _once(s, "br_hook_%d_%d" % [h.id, t.id]):
+		var r0 := Combat.rank_of(s, t)
+		Combat._move(s, t, -1)
+		Combat._moved_by(s, h, t, r0)
+	if has_h(h, "breaker>shieldmate"):
+		var f := front_of(s, h)
+		if not f.is_empty():
+			Combat._gain_block(s, f, 3)
+
+## The hero swapped forward with the hero in front. Shieldmate deck into Hookman: pull the nearest foe beyond rank 1
+## forward 1.
+static func swapped_forward(s: Dictionary, h: Dictionary, _other: Dictionary) -> void:
+	if not has_h(h, "shieldmate>hookman"):
+		return
+	for e in s.enemies:
+		if not e.dead and Combat.rank_of(s, e) > 1:
+			var r0 := Combat.rank_of(s, e)
+			Combat._move(s, e, -1)
+			Combat._moved_by(s, h, e, r0)
+			return
+
+## Net and Bill: while it holds, foes cannot step back, step up or swap on their own.
+static func netted(s: Dictionary) -> bool:
+	for h in s.heroes:
+		if not h.dead and int(h.st.get("net", 0)) > 0:
+			return true
+	return false
+
+## The Schiltron: while a hero stands in front of its holder, they take 2 less from each hit, and the holder deals 2 more.
+static func line_mod(s: Dictionary, src: Dictionary, t: Dictionary, d: int) -> int:
+	if src.get("side", "") == "hero" and int(src.get("st", {}).get("schiltron", 0)) > 0 and not front_of(s, src).is_empty():
+		d += 2
+	if t.get("side", "") == "hero" and not t.dead:
+		var i: int = s.heroes.find(t)
+		if i >= 0 and i + 1 < s.heroes.size():
+			var b: Dictionary = s.heroes[i + 1]
+			if not b.dead and int(b.st.get("schiltron", 0)) > 0:
+				d = max(0, d - 2)
+	return d
+
+## After a hero's card: the Billman's mastery and the Shieldmate hybrid that read the card just played.
+## Shoulder to Shoulder (the Shieldmate's mastery): when the hero in front of you plays an attack, your next hit deals 3
+## more (up to 9 a round). Splitter (the Breaker's mastery): a foe your card leaves with no Block and no Armor is
+## Vulnerable for 1 round, once per foe a round. Shieldmate deck into Breaker: your sweeps give the hero in front 2 Block.
+static func line_after_play(s: Dictionary, h: Dictionary, c: Dictionary, targets: Array) -> void:
+	var attack: bool = c.get("target", "") in ["enemy", "all_enemies"] and Combat._deals_damage(c)
+	if attack:
+		var i: int = s.heroes.find(h)
+		if i >= 0 and i + 1 < s.heroes.size():
+			var b: Dictionary = s.heroes[i + 1]
+			if not b.dead and has_m(b, "shieldmate") and int(b.st.get("shoulder", 0)) < 9:
+				b.st.shoulder = int(b.st.get("shoulder", 0)) + 3
+				b.st.empower = int(b.st.get("empower", 0)) + 3
+				Combat._ev(s, {"t": "status", "unit": b.id, "text": "Shoulder to Shoulder"})
+	if has_m(h, "breaker"):
+		var hit_list: Array = targets.duplicate()
+		for f in c.get("fx", []):
+			if String(f.get("to", "")) in ["ranks", "all_enemies", "behind_all"]:
+				hit_list = s.enemies.duplicate()
+		for e in hit_list:
+			if typeof(e) == TYPE_DICTIONARY and e.get("side", "") == "enemy" and not e.dead and int(e.block) == 0 and int(e.armor) == 0 \
+					and _once(s, "splitter_%d" % int(e.id)):
+				Combat._add_status(s, h, e, "vulnerable", 1, false)
+	if has_h(h, "shieldmate>breaker") and _sweep(c):
+		var f := front_of(s, h)
+		if not f.is_empty():
+			Combat._gain_block(s, f, 2)
+
+static func _sweep(c: Dictionary) -> bool:
+	for f in c.get("fx", []):
+		if String(f.get("t", "")) == "dmg" and String(f.get("to", "")) == "ranks":
+			return true
+	return false
+
+## Inquisitor deck into Arbalester: stripping 3 or more Ward with one card Spans the bow.
+static func ward_stripped(s: Dictionary, h: Dictionary, n: int) -> void:
+	if has_h(h, "inquisitor>arbalester") and n >= 3:
+		Combat._span(s, h, 1)

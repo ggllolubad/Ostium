@@ -701,8 +701,9 @@ func _show_practice() -> void:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_pressed = party.has(key)
-		b.position = Vector2(230 + i * 192, 292)
-		b.size = Vector2(180, 150)
+		var step: float = min(192.0, 1520.0 / Data.CLASS_ORDER.size())   # nine callings fit the width
+		b.position = Vector2(800 - Data.CLASS_ORDER.size() * step / 2.0 + i * step + 4, 292)
+		b.size = Vector2(step - 8, 150)
 		b.focus_mode = Control.FOCUS_NONE
 		b.tooltip_text = "%s · %d HP\n%s" % [hd.name, hd.hp, hd.blurb]
 		var on := UiStyle.box(UiStyle.HI, UiStyle.RED, 3)
@@ -714,12 +715,12 @@ func _show_practice() -> void:
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.texture = at
 		tr.position = Vector2(8, 6)
-		tr.size = Vector2(164, 112)
+		tr.size = Vector2(b.size.x - 16, 112)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(tr)
 		var nl := UiStyle.label(hd.name, 18, UiStyle.font_sc)
 		nl.position = Vector2(0, 120)
-		nl.size = Vector2(180, 24)
+		nl.size = Vector2(b.size.x, 24)
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.add_child(nl)
 		b.toggled.connect(func(p): _toggle_party(key, p, b))
@@ -2386,6 +2387,8 @@ func _needs_course(a: Dictionary) -> bool:
 	for fx in c.get("fx", []) + c.get("up", {}).get("fx", []):
 		if fx.get("t", "") in ["attune", "apply_next", "hold_choice"]:   # every course change or second course is the player's choice
 			return true
+		if (fx.get("t", "") == "confess" and String(fx.get("e", "chosen")) == "chosen") or String(fx.get("e", "")) == "chosen":
+			return true   # Confess to a course you choose (the Pursuivant)
 	return false
 
 func _close_course_pick() -> void:
@@ -2407,7 +2410,12 @@ func _pick_course(a: Dictionary) -> void:
 	p.z_index = 60
 	var col := VBoxContainer.new()
 	p.add_child(col)
-	var title := UiStyle.label("%s: %s" % [Data.CARDS[a.card].name, "turn to which course?" if turning else ("hold which course?" if kinds.has("hold_choice") else "apply which course?")], 18, UiStyle.font_sc)
+	var confessing: bool = kinds.has("confess")
+	var phys := false
+	for f in Data.CARDS[a.card].get("fx", []):
+		if String(f.get("t", "")) == "confess" and f.get("phys", false):
+			phys = true
+	var title := UiStyle.label("%s: %s" % [Data.CARDS[a.card].name, "turn to which course?" if turning else ("confess to which course?" if confessing else ("hold which course?" if kinds.has("hold_choice") else "apply which course?"))], 18, UiStyle.font_sc)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	var row := HBoxContainer.new()
@@ -2429,6 +2437,17 @@ func _pick_course(a: Dictionary) -> void:
 			a2.course = ci
 			_begin_action(a2))
 		row.add_child(b)
+	if phys:
+		var pb := Button.new()
+		pb.text = "Physical"
+		pb.custom_minimum_size = Vector2(110, 48)
+		pb.focus_mode = Control.FOCUS_NONE
+		pb.pressed.connect(func():
+			_close_course_pick()
+			var a3 := a.duplicate()
+			a3.course = Data.ELEMENTS.size()   # past the six courses: physical (Under Oath)
+			_begin_action(a3))
+		row.add_child(pb)
 	var cancel := Button.new()
 	cancel.text = "Cancel"
 	cancel.focus_mode = Control.FOCUS_NONE

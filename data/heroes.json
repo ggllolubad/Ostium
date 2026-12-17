@@ -32,7 +32,14 @@
    0.16,
    0.239,
    0.177
-  ]
+  ],
+  "unlock": {
+   "kind": "tally",
+   "key": "conj",
+   "need": 10,
+   "text": "Set off 10 Conjunctions"
+  },
+  "arrival": "Someone who smells of sulphur and vinegar has set up at the Guesthouse gate."
  },
  "bulwark": {
   "name": "Bulwark",
@@ -173,7 +180,14 @@
    0.16,
    0.226,
    0.171
-  ]
+  ],
+  "unlock": {
+   "kind": "feat",
+   "key": "deaths_door",
+   "need": 1,
+   "text": "Win a fight with a hero on Death's Door"
+  },
+  "arrival": "A cunning woman knocks once at the Guesthouse gate and waits to be let in."
  },
  "oracle": {
   "name": "Oracle",
@@ -208,7 +222,14 @@
    0.131,
    0.209,
    0.166
-  ]
+  ],
+  "unlock": {
+   "kind": "progress",
+   "key": "cleared:drowned",
+   "need": 1,
+   "text": "Clear the Drowned Kingdom"
+  },
+  "arrival": "She was waiting at the Guesthouse gate before anyone sent for her."
  },
  "vessel": {
   "name": "Vessel",
@@ -243,14 +264,20 @@
    0.157,
    0.226,
    0.177
-  ]
+  ],
+  "unlock": {
+   "kind": "secret",
+   "key": "",
+   "need": 1,
+   "text": "Hidden. Something waits past the last door, for one who carries every colour there."
+  }
  },
  "pursuivant": {
   "name": "Pursuivant",
   "hp": 32,
   "armor": 0,
   "grit": 2,
-  "color": "9a8350",
+  "color": "a68b4a",
   "kit": [
    "pv_windlass"
   ],
@@ -279,19 +306,25 @@
    0.22,
    0.17
   ],
-  "wip": true,
   "path_kits": {
    "arbalester": "pv_cranequin",
    "inquisitor": "pv_name_the_witch",
    "pyrewarden": "pv_tinder"
-  }
+  },
+  "unlock": {
+   "kind": "tally",
+   "key": "kill_warded",
+   "need": 15,
+   "text": "Slay 15 warded foes"
+  },
+  "arrival": "A man in a wide hat and a tarnished cross asks for a bed and no questions. He waits at the Guesthouse gate."
  },
  "billman": {
   "name": "Billman",
   "hp": 40,
   "armor": 1,
   "grit": 2,
-  "color": "8c5a46",
+  "color": "5f8a86",
   "kit": [
    "bm_hook"
   ],
@@ -303,7 +336,7 @@
    "bm_hewing_stroke",
    "bm_hold_the_haft",
    "bm_hold_the_haft",
-   "bm_bill_hook",
+   "bm_hook_the_knee",
    "bm_beak_spike",
    "bm_over_the_shoulder"
   ],
@@ -320,11 +353,17 @@
    0.22,
    0.17
   ],
-  "wip": true,
   "path_kits": {
    "hookman": "bm_drag_under",
    "shieldmate": "bm_close_up",
    "breaker": "bm_overhead"
-  }
+  },
+  "unlock": {
+   "kind": "tally",
+   "key": "winpair_bulwark_duelist",
+   "need": 1,
+   "text": "Win a descent with the Bulwark and the Duelist both in the company"
+  },
+  "arrival": "A soldier in faded livery leans his bill against the gate and asks who needs holding. He waits at the Guesthouse gate."
  }
 }
