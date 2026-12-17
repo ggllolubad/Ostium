@@ -2,10 +2,11 @@
 // The game's drawn figures in poses of the redesign's own: any angle at every joint, the whole figure turned,
 // scaled and cropped by the card, plus per-bone scale for foreshortening (a limb reaching toward us drawn larger).
 // A figure is named by its class (bulwark) or its rig key: a path (bulwark_last_bastion, alchemist_transmuter), an
-// Elementalist course (elementalist_frost) or a path in a course (elementalist_catalyst_void), or the Vessel.
+// Elementalist course (elementalist_frost) or a path in a course (elementalist_catalyst_void), the Vessel, or the
+// Billman and Pursuivant (base and paths, worlds/hero_billman.js and hero_pursuivant.js).
 const K = require('../card_kit');
 const E = require('../../engine');
-const FIG = { bulwark: ['dirAC', 'bulwark', 'heroes'], duelist: ['dirAC', 'duelist', 'heroes'], alchemist: ['dirAC2', 'alchemist', 'heroes'], oracle: ['dirAC2', 'oracle', 'heroes'], hexweaver: ['dirAC2', 'hexweaver', 'heroes'], elementalist: ['dirAC', 'elementalist_fire', 'signs'], vessel: ['worlds/hero_vessel', 'vessel', 'heroes'] };
+const FIG = { bulwark: ['dirAC', 'bulwark', 'heroes'], duelist: ['dirAC', 'duelist', 'heroes'], alchemist: ['dirAC2', 'alchemist', 'heroes'], oracle: ['dirAC2', 'oracle', 'heroes'], hexweaver: ['dirAC2', 'hexweaver', 'heroes'], elementalist: ['dirAC', 'elementalist_fire', 'signs'], vessel: ['worlds/hero_vessel', 'vessel', 'heroes'], billman: ['worlds/hero_billman', 'billman', 'heroes'], pursuivant: ['worlds/hero_pursuivant', 'pursuivant', 'heroes'] };
 const ELS = ['fire', 'frost', 'lightning', 'water', 'toxin', 'void'];
 function figOf(name) {
   if (FIG[name]) return FIG[name];
@@ -13,6 +14,8 @@ function figOf(name) {
   if (m && ELS.includes(m[1])) return ['dirAC', name, 'signs'];
   const p = /^(elementalist_[a-z]+)_([a-z]+)$/.exec(name);
   if (p && ELS.includes(p[2])) return p[2] === 'fire' ? ['worlds/hero_paths_A', p[1], 'heroes'] : ['worlds/hero_paths_A', name, 'signs'];
+  const nc = /^(billman|pursuivant)_[a-z]+$/.exec(name);   // the new callings keep base and paths in one module
+  if (nc) return ['worlds/hero_' + nc[1], name, 'heroes'];
   return [/^(bulwark|duelist|elementalist)_/.test(name) ? 'worlds/hero_paths_A' : 'worlds/hero_paths_B', name, 'heroes'];
 }
 // every bone's drawn polygons at rest, for tips, extents and the logic checks
