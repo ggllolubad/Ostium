@@ -237,7 +237,7 @@ function duelist() {
   const HN = S.at(0.15, 1.0), HF = S.at(-0.2, 0.98);
   const KN = [372, 606], AN = [402, 742], KF = [214, 602], AF = [156, 744];
   const EN = [366, 352], WN = [432, 388];
-  const EF = [148, 272], WF = [207, 238]; // elbow cocked back, forearm rising forward so the grip is square to it
+  const EF = [168, 258], WF = [204, 204]; // elbow raised, ~30 deg behind the shoulder line (Cole 2026-12-16: the old ~70 deg was past what a shoulder allows); forearm rising so the grip is square to it
   const HC = [296, 210];
 
   // skeleton: pelvis is the root; every bone rotates about its joint

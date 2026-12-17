@@ -821,7 +821,7 @@ function duelist(path, seed) {
   const KN = [372, 606], AN = [402, 742], KF = [214, 602], AF = [156, 744];
   // the heading sword is held in both hands, low and in line, so the far arm comes forward onto the grip
   const bA2 = 0.86, bd2 = [Math.cos(bA2), Math.sin(bA2)], GH2 = [392, 402], L2 = 288;
-  let EN = [366, 352], WN = [432, 388], EF = [148, 272], WF = [207, 238];
+  let EN = [366, 352], WN = [432, 388], EF = [168, 258], WF = [204, 204];   // far arm (Cole 2026-12-16): elbow raised and only ~30 deg behind the shoulder line, forearm steeper (it was ~70 deg back, past what a shoulder allows)
   if (EX) { WN = sub(GH2, mul(bd2, 17)); WF = sub(GH2, mul(bd2, 52)); EN = [312, 378]; EF = [282, 376]; }
   const HC = [296, 210];
   const RW = EX ? WN : add(WN, [-4, -2]);

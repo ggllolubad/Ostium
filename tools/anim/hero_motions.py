@@ -15,7 +15,7 @@ each calling plays it in its own way. A slot may list several clips; a card alwa
   dodge   evade (Dodge, Swap, Retreat)
 Each action clip may carry "fx": how its effect travels (melee, pierce, flask, bolt, hex, sand, light, ward, ...).
 """
-import json, os
+import json, math, os
 from fk import arm
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
@@ -202,7 +202,7 @@ def duelist():
     d["idle_dd"]["keys"][0]["b"].update(arm("duelist", "f", 95, 110, "dagger", 30))
     d["idle_dd"]["keys"][1]["b"].update(arm("duelist", "f", 97, 112, "dagger", 30))
     for k in d["death"]["keys"][2:]:
-        k["b"].update(arm("duelist", "f", 100, 70))
+        k["b"].update(arm("duelist", "f", 100, 118))   # falls limp, the elbow still bent its own way (70 folded it backward)
     d["slots"] = {"strike": ["thrust", "riposte", "dagger_stab"], "heavy": ["flurry"], "sweep": ["sweep_cut"], "hex": ["feint"],
                   "guard": ["parry"], "protect": ["parry"], "aid": ["salute"], "self": ["en_garde"], "focus": ["en_garde"],
                   "dodge": ["dodge"]}
@@ -210,6 +210,17 @@ def duelist():
     # ---- round three (final reviews): the dagger lands clearly ahead of the chest, point forward and down
     d["dagger_stab"]["keys"][2]["b"].update(arm("duelist", "f", 10, 30, "dagger", 40))
     d["dagger_stab"]["keys"][3]["b"].update(arm("duelist", "f", 20, 45, "dagger", 55))
+    # the far arm's rest was raised (Cole, 2026-12-16: the elbow sat ~70 degrees behind the shoulder line, past what a
+    # shoulder allows). The hand-set dagger keys (the draw, over the top, back over the top) keep the world angles they
+    # were tuned at; the arm() keys follow the new rest on their own.
+    from fk import Rig
+    _r = Rig("duelist"); _P = _r.pose({})
+    _dir = lambda a, b: math.degrees(math.atan2(_P[b][1] - _P[a][1], _P[b][0] - _P[a][0]))
+    du = -169.9 - _dir("upperarm_f", "forearm_f")                  # old rest upper arm direction minus the new
+    df = (-30.0 - _dir("forearm_f", "hand_f")) - du                 # old rest forearm direction minus the new, less du
+    for i in (0, 1, len(d["dagger_stab"]["keys"]) - 1):
+        b = d["dagger_stab"]["keys"][i]["b"]
+        b["upperarm_f"] = round(b["upperarm_f"] + du, 1); b["forearm_f"] = round(b["forearm_f"] + df, 1)
     # keep each bone on the near side of its last key (no 350-degree unwinding), and return over the top unhurried
     for i in range(3, len(d["dagger_stab"]["keys"])):
         b, pb = d["dagger_stab"]["keys"][i]["b"], d["dagger_stab"]["keys"][i - 1]["b"]
