@@ -33,7 +33,7 @@ claude.ai project doc `claude/ostium/hero-design-lessons.md` (read it first).
 8. On sign-off, re-export the rigs and motions:
    `python3 tools/art/relight_all.py --only <calling>,<calling>__<path>,... --force --jobs 2`, then
    `cd tools/anim && python3 hero_motions.py && python3 lint.py` (same flags as before = fine), revert unrelated
-   motion drift (`git checkout -- data/motions/hero_<other>.json`), `godot --headless --path . --import`, `git rm`
+   motion drift (`git checkout -- data/motions/hero_<other>.json`), `godot --headless --path . --import` (no Godot in the cloud workspace and a full first import runs 20+ min: skip it there, the playtest workflow imports), `git rm`
    orphaned `.import` files, commit with a player-facing `Patch-Note:` line, push.
 
 ## Known engine traps (cost rounds before)
