@@ -1,11 +1,11 @@
 class_name CardAlbum
 extends Control
-## The card album (Cole, 2026-12-17): Brother Lucan's horn-pocket album of every card in the game, opened from the
+## The card album (Cole, 2026-12-17): Brother Lucan's album of every card in the game, opened from the
 ## Scriptorium. A leather index tongue for each calling (and for the world cards, the common stock and the afflictions)
-## stands out of the fore-edge; each leaf holds nine cards in sewn horn pockets. A card carried home is set down in its
-## pocket; a card that is open but has never come home leaves Lucan's pencil outline and its name; a card still to be
+## stands out of the fore-edge; each leaf holds nine cards laid on the vellum. A card carried home is set down in its
+## place; a card that is open but has never come home leaves Lucan's pencil outline and its name; a card still to be
 ## earned leaves a sealed note. Pull a leaf's lifted corner (or the wheel, or the arrow keys) to turn; strike a token
-## to see only one frame metal; click a pocket to lift the card out, with its record on a slip beside it.
+## to see only one frame metal; click a card to lift it out, with its record on a slip beside it.
 ## Contents and the record: CardBook. Art: tools/art/card_album.py (the L_* numbers here match its layout).
 
 const A := "res://assets/art/ui/album/"
@@ -24,8 +24,8 @@ const L_STEP := Vector2(164, 216)
 const L_POCKETS := [Vector2(192, 168), Vector2(832, 168)]
 const SPINE := 752.0
 const PER_PAGE := 9
-const CARD_K := 132.0 / 186.0      # a card sits inside the pocket's stitching, its head just above the horn's lip
-const CARD_AT := Vector2(10, 6)
+const CARD_K := 141.0 / 186.0      # a card laid in its place on the leaf, between Lucan's ruling marks
+const CARD_AT := Vector2(5.5, 6)
 const COINS := [["S", "Starting cards and kit"], ["C", "Common"], ["U", "Uncommon"], ["R", "Rare"], ["X", "Path cards"], ["L", "Legendary"]]
 const SHOWS := [["all", "every card"], ["set", "set down"], ["missing", "still to find"]]
 const TAB_NAME := {"worlds": "World cards", "neutral": "Common stock", "grim": "Afflictions"}
@@ -109,7 +109,7 @@ func _ready() -> void:
 	coins_c = _layer()
 	shows_c = _layer()
 	_ring()
-	hint = _lbl("click a pocket to lift a card out", Vector2(SPINE - 150, 954), Vector2(300, 24), 15, UiStyle.font_it, Color("b29c7a"), HORIZONTAL_ALIGNMENT_CENTER, self)
+	hint = _lbl("click a card to lift it out", Vector2(SPINE - 150, 954), Vector2(300, 24), 15, UiStyle.font_it, Color("b29c7a"), HORIZONTAL_ALIGNMENT_CENTER, self)
 	_shadow(hint)
 	if sec == "":
 		sec = _first_section()
@@ -320,15 +320,14 @@ func _pocket_card(id: String) -> Control:
 	return holder
 
 func _empty_pocket(at: Vector2) -> Control:
-	var r := Control.new()
+	var r := Control.new()      # an unused place: only the ruling marks on the leaf show
 	r.position = at
 	r.size = L_POCKET
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var h := _tex(A + "horn.png", Vector2.ZERO, L_POCKET, r)
-	h.modulate.a = 0.85
 	return r
 
-## One pocket: the card set down in it, Lucan's pencil outline, or his sealed note; then the horn pane over it.
+## One place on a leaf: the card laid there, Lucan's pencil sketch of it, or his sealed note. (Cole, 2026-12-17: no
+## sleeves or panes over the cards; nothing like plastic belongs in the 1500s, so the card simply lies on the vellum.)
 func _slot(id: String, at: Vector2) -> Control:
 	var st := CardBook.state(id)
 	var c: Dictionary = Data.CARDS[id]
@@ -351,10 +350,10 @@ func _slot(id: String, at: Vector2) -> Control:
 			_pencilled(CardBook.group_name(id), Rect2(20, 152, 112, 30), 14, content)
 		else:
 			var note := Control.new()
-			note.position = Vector2(14, 26)
+			note.position = Vector2(14, 52)
 			note.size = Vector2(124, 92)
 			note.pivot_offset = Vector2(62, 46)
-			note.rotation_degrees = float(hash(id) % 5) - 2.0     # tucked in a little askew, inside the stitching
+			note.rotation_degrees = float(hash(id) % 5) - 2.0     # laid on the sketch a little askew
 			note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			content.add_child(note)
 			_tex(A + "note.png", Vector2.ZERO, Vector2(124, 92), note)
@@ -362,10 +361,7 @@ func _slot(id: String, at: Vector2) -> Control:
 			var tier: String = {"early": "an early task", "progress": "a steady task", "hard": "a hard task"}.get(String(t.get("tier", "")), "a task")
 			_lbl("To be earned", Vector2(8, 16), Vector2(90, 20), 15, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, note)
 			_para("a mystery" if t.get("mystery", false) else tier, Vector2(8, 38), Vector2(90, 34), 14, UiStyle.font_it, INK, note)
-	var horn := _tex(A + "horn.png", Vector2.ZERO, L_POCKET, r)
-	horn.flip_h = hash(id) % 2 == 0      # no two neighbouring panes catch the light the same way
-	horn.modulate.a = 0.92
-	# the catch over it all: hover lifts the card a little out of its pocket, a click lifts it out
+	# the catch over it all: hover lifts the card a little off the leaf, a click lifts it out
 	var hit := Control.new()
 	hit.size = L_POCKET
 	hit.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -376,13 +372,11 @@ func _slot(id: String, at: Vector2) -> Control:
 		if turning:
 			return
 		Sfx.play("ui.hover")
-		var tw := content.create_tween().set_parallel()
-		tw.tween_property(content, "position:y", -10.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_property(horn, "modulate", Color(1.12, 1.08, 1.0, 1.0), 0.16))
+		var tw := content.create_tween()
+		tw.tween_property(content, "position:y", -8.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
 	hit.mouse_exited.connect(func():
-		var tw := content.create_tween().set_parallel()
-		tw.tween_property(content, "position:y", 0.0, 0.14)
-		tw.tween_property(horn, "modulate", Color(1, 1, 1, 0.92), 0.14))
+		var tw := content.create_tween()
+		tw.tween_property(content, "position:y", 0.0, 0.14))
 	hit.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton and ev.pressed and not turning:
 			if ev.button_index == MOUSE_BUTTON_LEFT:
@@ -823,7 +817,7 @@ func _lift_fill(from := Vector2(-1, -1)) -> void:
 		if st == "missing":
 			var my := y if any else 230.0
 			_lbl("Not yet set down", Vector2(40, my), Vector2(360, 30), 22, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, slip)
-			_para("Open to every company, but never yet carried home. Take it into a deck and bring it back through the door, and Lucan will set it down in its pocket.", Vector2(52, my + 38), Vector2(336, 100), 17, UiStyle.font_it, BROWN, slip)
+			_para("Open to every company, but never yet carried home. Take it into a deck and bring it back through the door, and Lucan will set it down on its leaf.", Vector2(52, my + 38), Vector2(336, 100), 17, UiStyle.font_it, BROWN, slip)
 			y += 150
 		if st == "set" or any:
 			var stats := [

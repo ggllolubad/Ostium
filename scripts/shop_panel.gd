@@ -1445,7 +1445,7 @@ func _build_scriptorium() -> void:
 	_album_book(Vector2(tb[0] + 70, tb[1] + tabs.size() * 70 + 8))
 	call("_codex_" + tab)
 
-## The album lies shut beside the Codex (2026-12-17): every card of the game in horn pockets (CardAlbum).
+## The album lies shut beside the Codex (2026-12-17): every card of the game, leaf by leaf (CardAlbum).
 var album: CardAlbum = null
 
 func _album_book(at: Vector2) -> void:
@@ -1458,7 +1458,7 @@ func _album_book(at: Vector2) -> void:
 	b.pivot_offset = Vector2(45, 56)
 	b.rotation_degrees = -4.0
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.tooltip_text = "The Album: every card of the order, set down in horn pockets"
+	b.tooltip_text = "The Album: every card of the order, set down leaf by leaf"
 	b.mouse_entered.connect(func():
 		Sfx.play("ui.hover")
 		var tw := b.create_tween().set_parallel()

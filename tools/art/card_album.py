@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Card album art (2026-12-17): the horn-pocket album in Brother Lucan's Scriptorium.
+"""Card album art (2026-12-17): the card album in Brother Lucan's Scriptorium.
 
 Draws every picture the album screen (scripts/card_album.gd) uses into assets/art/ui/album/:
   desk.jpg         the scriptorium desk the album lies open on (1x, painted past the 1600x1000 stage)
-  album.png        the open album: tooled leather boards, brass corners, page block, two vellum pages with
-                   eighteen sewn horn pockets, the gutter and the bookmark ribbons (2x)
-  horn.png         one horn pane, laid over whatever is in a pocket (2x)
-  pencil.png       Lucan's pencil outline of a card not yet set down, inside an empty pocket (2x)
-  note.png         the sealed note tucked into the pocket of a card still to be earned (2x)
+  album.png        the open album: tooled leather boards, brass corners, page block, two vellum pages with the
+                   ruling marks of eighteen card places, the gutter and the bookmark ribbons (2x)
+  pencil.png       Lucan's pencil sketch of a card not yet set down, in its place on the leaf (2x)
+  note.png         the sealed note laid in the place of a card still to be earned (2x)
   tab.png / tab_on.png   a leather index tongue on the fore-edge, at rest and opened (2x)
   curl_l.png / curl_r.png  the lifted bottom corner of each page, to turn it (2x)
   coin_<k>.png     the rarity tokens, struck in the card frames' own metals (2x)
@@ -34,11 +33,11 @@ BOOK = (112, 92, 1392, 888)            # boards
 SPINE = 752
 PAGE_L = (132, 110, 744, 870)
 PAGE_R = (760, 110, 1372, 870)
-POCKET = (152, 204)                    # pocket (horn pane) size
+POCKET = (152, 204)                    # one card place on a leaf
 POCKET_STEP = (164, 216)
 POCKETS_L0 = (192, 168)
 POCKETS_R0 = (832, 168)
-CARD_IN_POCKET = (10, 6, 132, 179)     # where a card sits in its pocket (x, y, w, h): inside the stitching
+CARD_IN_POCKET = (6, 6, 140, 192)      # where a card lies in its place on the leaf (x, y, w, h)
 CANVAS = (88, 70, 1424, 920)           # album.png covers this stage rect
 
 # ---------------------------------------------------------------- helpers
@@ -325,12 +324,19 @@ def album():
                 c.set_source_rgba(0.25, 0.17, 0.1, 0.55)
                 c.arc(*to_px(ox + RNG.uniform(-0.6, 0.6), yv), 0.9 * S, 0, 2 * math.pi); c.fill()
     comp(img, cairo_layer(W, H, ruling))
-    bed = np.zeros((H, W), np.float32)
-    for (x, y, w, h) in pocket_rects():
-        m = mask_from(lambda c, x=x, y=y, w=w, h=h: (rrect(c, *to_px(x + 2, y + 6), (w - 4) * S, (h - 8) * S, 3 * S), c.fill()), W, H)
-        bed = np.maximum(bed, m)
-    bedsh = blur(bed, 3 * S) - blur(np.roll(np.roll(bed, 2 * S, 0), 2 * S, 1), 2 * S) * 0.0
-    over(img, col("3b2a18"), blur(bed, 2.5 * S) * 0.10)
+    # Lucan's ruling marks: a small pencilled corner at each corner of every card's place, pricked at the angle,
+    # so an empty place still reads as one (2026-12-17: no sleeves; cards simply lie on the vellum)
+    def marks(c):
+        for (x, y, w, h) in pocket_rects():
+            cx0, cy0 = x + CARD_IN_POCKET[0] - 3, y + CARD_IN_POCKET[1] - 3
+            cx1, cy1 = cx0 + CARD_IN_POCKET[2] + 6, cy0 + CARD_IN_POCKET[3] + 6
+            for (px, py, sx, sy) in ((cx0, cy0, 1, 1), (cx1, cy0, -1, 1), (cx0, cy1, 1, -1), (cx1, cy1, -1, -1)):
+                c.set_source_rgba(0.26, 0.24, 0.24, 0.42); c.set_line_width(0.8 * S); c.set_line_cap(cairo.LINE_CAP_ROUND)
+                c.move_to(*to_px(px + sx * 11 + RNG.uniform(-0.6, 0.6), py + RNG.uniform(-0.4, 0.4)))
+                c.line_to(*to_px(px, py)); c.line_to(*to_px(px + RNG.uniform(-0.4, 0.4), py + sy * 11 + RNG.uniform(-0.6, 0.6))); c.stroke()
+                c.set_source_rgba(0.18, 0.12, 0.08, 0.6)
+                c.arc(*to_px(px, py), 0.8 * S, 0, 6.3); c.fill()
+    comp(img, cairo_layer(W, H, marks))
     # ---- the sewing in the gutter and the headbands
     def sewing(c):
         for yv in (190, 330, 490, 650, 790):
@@ -381,45 +387,6 @@ def album():
 def grid(h, w):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     return xx, yy
-
-def make_horn():
-    """One horn pane sewn on three sides; the top is the open lip a card slides under."""
-    w, h = POCKET[0] * S, POCKET[1] * S
-    img = np.zeros((h, w, 4), np.float32)
-    lip = 32                               # the opening sits just under a card's title bar, so name and cost stay clear
-    pane = mask_from(lambda c: (rrect(c, 2 * S, lip * S, w - 4 * S, h - (lip + 2) * S, 5 * S), c.fill()), w, h)
-    xx, yy = grid(h, w)
-    streak = fbm(h, w, 3 * S, 3, 61, aniso=(0.12, 5.0))
-    cloud = fbm(h, w, 40 * S, 3, 62)
-    fleck = np.clip((fbm(h, w, 2 * S, 1, 63) - 0.86) * 8, 0, 1)
-    a = (0.13 + 0.11 * streak + 0.06 * cloud + 0.25 * fleck) * pane
-    over(img, col("c79a52") * 0.95, a)
-    # the light lies across the pane in a soft diagonal band (key light, upper left)
-    d = (xx * 0.83 + yy * 0.55) / S
-    band = np.exp(-((d - 70) / 18.0) ** 2) * 0.30 + np.exp(-((d - 104) / 6.0) ** 2) * 0.16 + np.exp(-((d - 190) / 30.0) ** 2) * 0.08
-    over(img, col("fff4dc"), band * pane * (0.6 + 0.4 * streak))
-    # the cut edge of the horn: lit on the top and left, dark below and right
-    dist = cv2.distanceTransform((pane > 0.5).astype(np.uint8), cv2.DIST_L2, 5).astype(np.float32) / S
-    rim = np.clip(1 - dist / 2.6, 0, 1) * pane
-    gx = cv2.Sobel(dist, cv2.CV_32F, 1, 0, ksize=5); gy = cv2.Sobel(dist, cv2.CV_32F, 0, 1, ksize=5)
-    facing = np.clip((gx * 0.7 + gy * 0.7) / (np.hypot(gx, gy) + 1e-5), -1, 1)   # +1: edge on the top/left
-    over(img, col("fff0d0"), rim * np.clip(facing, 0, 1) * 0.65)
-    over(img, col("3a230e"), rim * np.clip(-facing, 0, 1) * 0.45)
-    # the lip is a little proud of the card under it: a bright line, and its shadow just below
-    lipl = mask_from(lambda c: (c.move_to(6 * S, (lip + 0.6) * S), c.curve_to(w * 0.3, (lip - 0.8) * S, w * 0.7, (lip - 0.4) * S, w - 6 * S, (lip + 0.6) * S), c.set_line_width(1.3 * S), c.stroke()), w, h)
-    over(img, col("2a1808"), blur(np.roll(lipl, int(3 * S), 0), 2.2 * S) * 0.75)
-    ink = mask_from(lambda c: (c.move_to(6 * S, (lip + 1.6) * S), c.curve_to(w * 0.3, (lip + 0.2) * S, w * 0.7, (lip + 0.6) * S, w - 6 * S, (lip + 1.6) * S), c.set_line_width(0.9 * S), c.stroke()), w, h)
-    over(img, col("2b1d12"), ink * 0.8)
-    over(img, col("fff6e2"), lipl * 0.85)
-    # sewn to the leaf with linen down both sides and across the foot; bar tacks hold the lip's corners
-    def sew(c):
-        stitch_line(c, [(6 * S, (lip + 10) * S), (6 * S, h - 7 * S), (w - 6 * S, h - 7 * S), (w - 6 * S, (lip + 10) * S)], 6.5 * S, 3.6 * S, 1.5 * S)
-        for x in (6, POCKET[0] - 6):
-            for k in range(3):
-                c.set_source_rgba(0.86, 0.8, 0.66, 1); c.set_line_width(1.4 * S)
-                c.move_to((x - 2.5) * S, (lip + 2 + k * 2.2) * S); c.line_to((x + 2.5) * S, (lip + 2.6 + k * 2.2) * S); c.stroke()
-    comp(img, cairo_layer(w, h, sew))
-    save_png(img, "horn.png")
 
 def make_pencil():
     """Lucan's pencil sketch of a card not yet set down, where it will go in the pocket: a wobbly doubled frame,
