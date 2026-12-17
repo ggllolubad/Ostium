@@ -342,12 +342,30 @@ def bulwark():
     save("bulwark", d)
 
 
-# ------------------------------------------------------------------ the Alchemist: flask held high in the far hand
+# ------------------------------------------------------------------ the Alchemist: the flask in the far hand
+# Revision pass (Cole, 2026-12-16): his rest is now LOW READY, the far arm hanging behind the chest with the flask held
+# out at belt height (it was raised overhead, staring at the bottle). The far arm is drawn behind the torso, so the
+# keys that need it in front of the chest or behind the head set its z; keys set by hand on the old raised rest are
+# rebased below so they keep the world angles they were tuned at.
+AL_OLD_REST = {"up": -29.5, "fore": -132.1, "prop": 81.3}   # measured on the raised-bottle rig before the change
+
+
+def _al_rest():
+    import fk
+    B = fk.Rig("alchemist").B
+    s, e, h, p = (B[k]["pivot"] for k in ("upperarm_f", "forearm_f", "hand_f", "flask"))
+    tip = fk._far("alchemist", "flask")
+    return {"up": fk._ang((e[0] - s[0], e[1] - s[1])), "fore": fk._ang((h[0] - e[0], h[1] - e[1])), "prop": fk._ang((tip[0] - p[0], tip[1] - p[1]))}
+
+
 def alchemist():
-    d = common(0.8, death_arms={"upperarm_n": 20, "forearm_n": 10, "upperarm_f": 60, "forearm_f": 40})
+    d = common(0.8, death_arms=dict({"upperarm_n": 20, "forearm_n": 10}, **arm("alchemist", "f", 100, 108)))
     d["dyn"] = {"apron": "skirt", "still": "strap"}
-    far = ["27_upperarm_f", "28_upperarm_f", "29_forearm_f", "30_forearm_f", "31_flask", "32_hand_f"]
-    behind_head = {n: 23.1 + i * 0.1 for i, n in enumerate(far)}
+    L = json.load(open(os.path.join(OUT, "..", "rigs_li", "alchemist.json")))["layers"]
+    far = [l["name"] for l in L if l["bone"] in ("upperarm_f", "forearm_f", "hand_f", "flask")]
+    head0 = min(i for i, l in enumerate(L) if l["bone"] == "head")
+    # in front of the chest and the bandolier, behind the head and beard
+    behind_head = {n: head0 - 0.9 + i * 0.8 / max(1, len(far)) for i, n in enumerate(far)}
     d["idle"] = clip(2.6, [
         K(0.0, pel=[0, 0], b={"torso": 0, "head": 0, "hand_f": -6, "forearm_f": 0, "flask": 0}),
         K(0.3, pel=[0, 2], b={"torso": 1, "head": 2, "hand_f": 6, "forearm_f": 3, "flask": 8}),
@@ -413,6 +431,16 @@ def alchemist():
         K(0.3, "out", off=[-24, -10], lean=-6, b={"torso": -8, "head": -6, "upperarm_f": 30, "forearm_f": 20}),
         K(0.55, "in", off=[-24, 0], pel=[0, 10], sq=0.97, b={"torso": 4}),
     ], impact=0.3, plant=True, still=0.8, fx="buff")
+    # rebase the hand-set far-arm keys above from the old raised rest to the low-ready rest (world angles kept)
+    new = _al_rest()
+    du0, df0, dp0 = (AL_OLD_REST[k] - new[k] for k in ("up", "fore", "prop"))
+    for c in ("throw", "heave", "lob", "drink", "pour", "waft", "shake", "hunch", "sidestep"):
+        for k in d[c]["keys"]:
+            b = k["b"]
+            if any(x in b for x in ("upperarm_f", "forearm_f", "hand_f")):
+                b["upperarm_f"] = round(b.get("upperarm_f", 0) + du0, 1)
+                b["forearm_f"] = round(b.get("forearm_f", 0) + df0 - du0, 1)
+                b["hand_f"] = round(b.get("hand_f", 0) + dp0 - df0, 1)
     # ---- round two
     up = 80   # the flask upright in his fist
     # cocked up behind the head with his face clear
@@ -444,6 +472,11 @@ def alchemist():
         K(0.66, "out", pel=[0, -4], sq=1.03, b=dict(hi, head=-10, torso=-4)),
         K(0.8, "lin", pel=[0, -4], sq=1.03, b=dict(hi, head=-10, torso=-4)),
     ], impact=0.66, plant=True, still=0.6, fx="buff")
+    # from the low-ready rest the cocking arm rises out in front, straight, and over the crown to behind the head, so
+    # the flask clears his face instead of sweeping through it (motion audit, 2026-12-16)
+    raise_f = arm("alchemist", "f", -88, -100, "flask", 90)   # the bottle still hangs from his fist by its neck
+    d["throw"]["keys"].insert(0, K(0.2, "io", pel=[-4, 3], lean=-2, b=dict(raise_f, torso=-4, head=-2)))
+    d["heave"]["keys"].insert(1, K(0.3, "io", pel=[-8, 8], off=[-4, 0], lean=-3, b=dict(raise_f, torso=-8, head=-3)))
     d["slots"] = {"strike": ["throw"], "heavy": ["heave"], "sweep": ["lob"], "hex": ["waft"],
                   "guard": ["hunch"], "protect": ["pour"], "aid": ["pour"], "self": ["drink"], "focus": ["shake"],
                   "dodge": ["sidestep"]}
@@ -455,6 +488,10 @@ def alchemist():
         K(0.74, "out", pel=[4, 0], lean=-1, b=dict(arm("alchemist", "f", 0, -50), torso=-5, head=-10)),
     ], impact=0.56, release=0.5, plant=True, still=0.9, fx="flask_high", hide=[[0.51, 0.92, ["31_flask"]]])
     d["drink"]["impact"] = 0.5
+    # hugged to his chest or shaken before it: the far arm comes in front of the chest
+    d["hunch"]["z"] = [[0.05, 1.0, behind_head]]
+    d["shake"]["z"] = [[0.05, 1.0, behind_head]]
+    d["waft"]["z"] = [[0.1, 0.9, behind_head]]
     # ---- a swing that keeps hold (Corked Bottle, 2026-12-09): the bottle gripped by the neck, cocked up behind the
     # shoulder, brought down onto the foe with a step, and carried through low. It never leaves the hand (no release,
     # nothing hidden), so the card lands as a blow, not a throw.
@@ -465,6 +502,31 @@ def alchemist():
         K(0.66, "out", pel=[14, 10], off=[24, 0], lean=5, b=dict(arm("alchemist", "f", 60, 40, "flask", 80), torso=14, head=4)),
         K(0.8, "io", pel=[8, 6], off=[14, 0], lean=3, b=dict(arm("alchemist", "f", 50, 32, "flask", 70), torso=8, head=2)),
     ], impact=0.5, plant=True, still=0.9, fx="melee", z=[[0.1, 0.46, behind_head]])
+    d["bottle_swing"]["keys"].insert(0, K(0.16, "io", pel=[-4, 3], lean=-2, b=dict(raise_f, torso=-4, head=-2)))
+    # keep each far-arm bone's keyed angle within a half turn of the key before it (from rest), so no key spins the
+    # flask the long way round through a wrapped angle
+    for c in d.values():
+        if not isinstance(c, dict) or "keys" not in c:
+            continue
+        prev = {"upperarm_f": 0.0, "forearm_f": 0.0}
+        for k in c["keys"]:
+            for bn in prev:
+                if bn in k.get("b", {}):
+                    v = k["b"][bn]
+                    while v - prev[bn] > 180:
+                        v -= 360
+                    while v - prev[bn] < -180:
+                        v += 360
+                    k["b"][bn] = round(v, 1)
+                    prev[bn] = v
+    # the draught tossed back over his shoulder: the arm goes up and over, not down past his hip (as before the rebase)
+    for k in d["pour"]["keys"][1:]:
+        k["b"]["upperarm_f"] = round(k["b"]["upperarm_f"] - 360, 1)
+    for c in d.values():   # nothing may end far round from rest, or the return to idle spins it the wrong way
+        if isinstance(c, dict) and c.get("keys"):
+            last = c["keys"][-1].get("b", {})
+            for bn in ("upperarm_f", "forearm_f", "hand_f"):
+                assert abs(last.get(bn, 0)) <= 240, (bn, last)
     save("alchemist", d)
 
 
@@ -832,8 +894,8 @@ PATHS = {
     "alchemist__plaguewright": {"level": {"cane": 0.7}, "floor": ["cane", "skirt"], "dyn": {"apron": "skirt", "still": "strap", "skirt": "skirt"}},
     # a two-handed greatsword and no dagger: the dagger's stab is played as a thrust of the greatsword
     "duelist__executioner": {"swap": {"dagger_stab": "thrust"}, "floor": ["rapier"], "grips": [{"prop": "rapier", "side": "f"}]},
-    # the herb bag at her hip swings like a satchel
-    "alchemist__apothecary": {"dyn": {"apron": "skirt", "still": "strap", "herb_bag": "strap"}},
+    # the fen herbalist's spud staff stays planted while he moves; the salve crock at his hip swings like a satchel
+    "alchemist__apothecary": {"level": {"staff": 1.0}, "floor": ["staff"], "dyn": {"apron": "skirt", "still": "strap", "herb_bag": "strap"}},
 }
 
 

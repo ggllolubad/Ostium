@@ -44,11 +44,12 @@ const POSE = {
     salute: { pose: { torso: 14, head: -8, upperarm_n: -165, forearm_n: 45, hand_n: -20, upperarm_f: 60, forearm_f: 20, thigh_n: -20, shin_n: 22, thigh_f: 18, cape: -20 }, at: [380, 520], scale: 1.05, weapon: 'rapier' , vary: { duelist_executioner: { upperarm_f: 0, forearm_f: 0 } } },
   },
   alchemist: {
-    throw: { pose: { torso: 6, head: 0, upperarm_n: -120, forearm_n: 30, hand_n: 0, upperarm_f: 50, forearm_f: -30, thigh_n: -44, shin_n: 46, thigh_f: 36 }, at: [300, 480], scale: 1.1, rot: 3, hide: ['flask'], act: 'thrust' , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
-    pour: { pose: { torso: 6, head: 6, upperarm_n: -120, forearm_n: 30, hand_n: 70, upperarm_f: 40, forearm_f: -30, thigh_n: -40, shin_n: 44, thigh_f: 36 }, at: [320, 480], scale: 1.1, rot: 3 , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
-    cast: { pose: { torso: 6, head: 0, upperarm_n: -120, forearm_n: 30, hand_n: 0, upperarm_f: 50, forearm_f: -30, thigh_n: -40, shin_n: 40, thigh_f: 34 }, at: [300, 480], scale: 1.1, rot: 3, hide: ['flask'], act: 'thrust' , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
-    raise: { pose: { torso: 6, head: -10, upperarm_n: -120, forearm_n: 30, hand_n: -30, upperarm_f: 30, forearm_f: -40, thigh_n: -24, shin_n: 26, thigh_f: 22 }, at: [360, 500], scale: 1.08 , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
-    guard: { pose: { torso: 6, head: -6, upperarm_n: -60, forearm_n: -40, hand_n: 0, upperarm_f: 30, forearm_f: -40, thigh_n: -30, shin_n: 32, thigh_f: 26 }, at: [380, 490], scale: 1.08, rot: -3 },
+    // far-arm angles rebased (2026-12-16) from the old raised-bottle rest to the low-ready rest: same world angles
+    throw: { pose: { torso: 6, head: 0, upperarm_n: -120, forearm_n: 30, hand_n: 0, upperarm_f: -43.7, forearm_f: -46.4, hand_f: 124.1, thigh_n: -44, shin_n: 46, thigh_f: 36 }, at: [300, 480], scale: 1.1, rot: 3, hide: ['flask'], act: 'thrust' , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
+    pour: { pose: { torso: 6, head: 6, upperarm_n: -120, forearm_n: 30, hand_n: 70, upperarm_f: -53.7, forearm_f: -46.4, hand_f: 124.1, thigh_n: -40, shin_n: 44, thigh_f: 36 }, at: [320, 480], scale: 1.1, rot: 3 , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
+    cast: { pose: { torso: 6, head: 0, upperarm_n: -120, forearm_n: 30, hand_n: 0, upperarm_f: -43.7, forearm_f: -46.4, hand_f: 124.1, thigh_n: -40, shin_n: 40, thigh_f: 34 }, at: [300, 480], scale: 1.1, rot: 3, hide: ['flask'], act: 'thrust' , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
+    raise: { pose: { torso: 6, head: -10, upperarm_n: -120, forearm_n: 30, hand_n: -30, upperarm_f: -63.7, forearm_f: -56.4, hand_f: 124.1, thigh_n: -24, shin_n: 26, thigh_f: 22 }, at: [360, 500], scale: 1.08 , vary: { alchemist_plaguewright: { upperarm_n: -105, forearm_n: 45 } } },
+    guard: { pose: { torso: 6, head: -6, upperarm_n: -60, forearm_n: -40, hand_n: 0, upperarm_f: -63.7, forearm_f: -56.4, hand_f: 124.1, thigh_n: -30, shin_n: 32, thigh_f: 26 }, at: [380, 490], scale: 1.08, rot: -3 },
   },
   elementalist: {
     cast: { pose: { torso: 8, head: -8, upperarm_n: -42, forearm_n: 46, hand_n: -10, upperarm_f: 60, forearm_f: -20, thigh_n: -36, shin_n: 36, thigh_f: 30 }, at: [300, 480], scale: 1.1, rot: 3, hide: ['sign'] },

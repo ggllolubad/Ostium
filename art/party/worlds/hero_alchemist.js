@@ -768,7 +768,7 @@ function alchemist(path, seed) {
       f.line([[222, 284], [234, 248]], 1.3, '#5a6a32'); froth([234, 244], 8, '#e0c8cc', '#b09aa0'); // valerian
       f.line([[208, 286], [204, 258]], 1.3, '#5a6a32'); for (let i = 0; i < 4; i++) f.flat(ell([200 + i * 3, 254 - i * 5], 3, 2.4, 0, 6), '#ece6da'); // bogbean
       f.part([[t0[0] - 10, t0[1] - 6], [t0[0] + 6, t0[1] - 40], [t0[0] + 18, t0[1] - 36], [t0[0] + 10, t0[1] - 2]], { fill: '#8a6a3a', tex: T('hatch'), texOp: 0.45, inkW: 1.3, cast: false }); // lid thrown back
-      f.part([t0, t1, b1, b0], { fill: '#8a6c3e', tex: T('hatch'), texOp: 0.4, shadow: '#2e2010', k: 0.95 });
+      f.part([t0, t1, b1, b0], { fill: '#8a6c3e', tex: T('hatch'), texOp: 0.4, shadow: '#2e2010', k: 0.95, cast: false }); // no soft cast: it hazed the creel's foot
       for (let i = 1; i < 7; i++) f.line([lerp(t0, t1, i / 7), lerp(b0, b1, i / 7)], 1.3, '#3a2810', { op: 0.8 });
       for (let j = 1; j < 12; j++) { const a = lerp(t0, b0, j / 12), b = lerp(t1, b1, j / 12), m = add(lerp(a, b, 0.5), [0, 3]); f.line([a, m, b], 1.1, '#2e2010', { op: 0.6 }); f.line([add(a, [2, -3]), add(m, [0, -3]), add(b, [-2, -3])], 1, '#c8a878', { op: 0.35 }); }
       f.part(limb(add(t0, [-4, 0]), add(t1, [4, 0]), 11, 11, { steps: 6 }), { fill: '#7a5a30', tex: T('hatch'), texOp: 0.45, inkW: 1.4 });

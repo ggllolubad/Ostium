@@ -28,8 +28,9 @@ POSES = {
         {'name': 'reading', 'stance': 0.7, 'angles': {'upperarm_f': 20, 'forearm_f': 30, 'head': 14, 'torso': 3}},
     ],
     'alchemist': [
-        {'name': 'swirling', 'stance': 0.7, 'angles': {'upperarm_f': 55, 'forearm_f': 40, 'hand_f': 10, 'head': 10}},
-        {'name': 'flask_low', 'stance': 0.65, 'angles': {'upperarm_f': 80, 'forearm_f': 60, 'hand_f': 20, 'head': 6, 'torso': 1}},
+        # from the low-ready rest (revision pass, 2026-12-16): the flask lifted to the chest to swirl it, or let hang low
+        {'name': 'swirling', 'stance': 0.7, 'angles': {'upperarm_f': -10, 'forearm_f': -35, 'hand_f': 20, 'head': 8}},
+        {'name': 'flask_low', 'stance': 0.65, 'angles': {'upperarm_f': 18, 'forearm_f': 34, 'hand_f': -14, 'head': 4, 'torso': 1}},
     ],
     'oracle': [
         {'name': 'still', 'stance': 0.8, 'angles': {'upperarm_n': 30, 'forearm_n': 40, 'head': 10}},
