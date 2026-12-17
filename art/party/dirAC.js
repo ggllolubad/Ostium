@@ -518,6 +518,14 @@ function elementalist(el = 'fire') {
   f.bone('torso');
   f.line([S.at(-0.28, 0.85), S.at(-0.26, 0.92)], 1.2, '#2b2119');
   G.badge(f, S.at(-0.26, 0.92), 10, '#74777b', -0.06);
+  // a horn ink-pot on a thong at the belt, and two written slips pushed under the rope (Cole: a touch more interest on
+  // the base, still plainer than the paths)
+  { const q = S.at(0.62, 0.86), J = frame(add(q, [2, 18]), 0.08, 1); f.line([q, add(q, [2, 14])], 1.2, '#3a2a1c');
+    f.part(J([[-5, -2], [5, -2], [7, 14], [2, 24], [-2, 24], [-7, 14]]), { fill: '#d8c8a0', shade: 0.3, inkW: 1.1, cast: false, tex: 'mottle13', texOp: 0.3 });
+    f.part(J([[-6, -6], [6, -6], [5, 0], [-5, 0]]), { fill: '#3a2618', shade: 0.3, inkW: 1, cast: false, sharp: true }); f.flat(J([[-2, 18], [2, 18], [1, 23], [-1, 23]]), ink6[3]); }
+  for (const [u, a] of [[-0.06, -0.25], [0.1, 0.15]]) { const q = S.at(u, 0.8), J = frame(q, a, 1);
+    f.part(J([[-6, -14], [6, -15], [7, 6], [-5, 7]]), { fill: '#d8c8a0', shade: 0.2, inkW: 1, cast: false });
+    f.line(J([[-3, -10], [0, -7], [-2, -4], [3, -1]]), 1.2, ink6[a < 0 ? 0 : 3], { straight: true }); }
   f.bone('satchel');
   f.stitches([[168, 650], [258, 648]]);
   f.spatter([232, 640], 18, 6, '#2f4f8f');
@@ -586,6 +594,7 @@ function elementalist(el = 'fire') {
   f.stroke([[EN[0] + 20, EN[1] + 12], [EN[0] + 46, EN[1] + 40], [WN[0] - 40, WN[1] + 62]], 2.2);
   f.stroke([[EN[0] + 40, EN[1] + 4], [WN[0] - 36, WN[1] + 22], [WN[0] - 28, WN[1] + 50]], 1.8);
   f.line([[WN[0] - 50, WN[1] + 70], [WN[0] - 28, WN[1] + 64]], 1, '#cfc3a8', { op: 0.5, dash: '2 2' }); // frayed hem
+  for (const [x, y, a] of [[WN[0] - 44, WN[1] + 70, -1.9], [WN[0] - 30, WN[1] + 64, -1.4]]) { const br = (q, an, l, w, d) => { if (d > 2) return; const e = add(q, rot([l, 0], an)); f.line([q, e], w, '#2a1a10', { op: 0.8 }); br(e, an + 0.5, l * 0.55, w * 0.7, d + 1); br(e, an - 0.45, l * 0.5, w * 0.7, d + 1); }; br([x, y], a, 9, 1.2, 0); } // scorched where the sign has caught it
   f.flat(ell([WN[0] - 30, WN[1] + 46], 7, 4, 0.4, 8), '#2f4f8f', { op: 0.5 }); // ink wiped on the sleeve
   f.part(limb(lp(EN, WN, 0.82), WN, 20, 18), { fill: mix(skin, '#2f4f8f', 0.35), shade: 0.45, tex: 'mottle13', cast: false }); // ink-stained wrist
   for (const [o0, t1, o1, t2, o2] of [[2, 0.93, 5, 0.84, 3], [-3, 0.95, -6, 0.88, -9]]) { const l = [lp(EN, WN, 1.0, o0), lp(EN, WN, t1, o1), lp(EN, WN, t2, o2)]; glowLine(l, 3.2, gcol, 0.35); f.line(l, 1.1, '#2a2440', { op: 0.75 }); } // ink crept up the veins
