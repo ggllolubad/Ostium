@@ -48,7 +48,7 @@ module.exports = () => {
     // patches where the green has flaked and the copper shows
     for (const [x, y, r] of [[20, -58, 9], [-44, -66, 7], [-70, -112, 5], [120, -1, 5]]) { const c = L(x, y); C.raw(`<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${r}" ry="${f(r * 0.6)}" fill="#9a6438" opacity="0.75"/>`); } });
   // ---- the Augur at left: head lifted to it, her near fist clutching the mantle at her far shoulder, far arm hidden
-  const o = { cls: 'oracle_augur', at: [262, 470], scale: 1.22, hide: ['hourglass', 'robe_front', 'upperarm_f', 'forearm_f', 'hand_f'] }, base = { torso: -4, head: -18 };
+  const o = { cls: 'oracle_augur', at: [262, 470], scale: 1.22, hide: ['hourglass', 'robe_front', 'upperarm_f', 'forearm_f', 'hand_f', 'staff'] }, base = { torso: -4, head: -18 };
   const R0 = O.hero(C, base, o), sf = R0.J('upperarm_f'), tgt = [sf[0] - 6, sf[1] + 20];
   const rn = O.reach(C, base, 'n', tgt, o), pose = Object.assign({}, base, rn.pose), RA = O.hero(C, pose, o);
   P.ground(C, 262, 220, 606, 0.5);

@@ -191,3 +191,20 @@ function smoke(C, pts, w = 36, { col = '#8a857c', shade = '#3a3530', op = 0.55, 
 // icicles hanging from a real lower edge (card points), straight down
 function iciclesOn(C, pts, L = 40) { P.icicles(C, pts, L); }
 module.exports = { ember, ashBank, charOn, smoke, EMBER, EMBER_HOT, CHAR, ASH, iceDart, rope, knot, wind, reach, slab, frostLine, iceFace, chainOf, bank, snowFoe, feats, map, bandLine, line, region, snowLedge, frostBand, snowCap, iciclesOn, lumps, D };
+// ---- a floor that dissolves into the backdrop (Cole, 2026-12-17: never a hard ruled horizon). Fills from the far edge
+// y to the card's foot with col; the far band (band px) fades in from nothing, so no line marks where the floor ends.
+// Returns the mask id, so a card can draw its own floor marks (boards, joints) under the same fade: C.raw(`<g mask=..>`).
+function floorFade(C, y, { col = '#4a3826', op = 0.8, band = 70, foot = 612 } = {}) {
+  const gid = 'ff' + C.id_(), mid = 'ffm' + C.id_(), mg = 'ffmg' + C.id_(), y0 = y - band * 0.45, y1 = y + band * 0.55;
+  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(1)}" x2="0" y2="${y1.toFixed(1)}"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="0.6" stop-color="${col}" stop-opacity="${(op * 0.7).toFixed(2)}"/><stop offset="1" stop-color="${col}" stop-opacity="${op}"/></linearGradient>`
+    + `<linearGradient id="${mg}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(1)}" x2="0" y2="${y1.toFixed(1)}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>`
+    + `<mask id="${mid}" maskUnits="userSpaceOnUse" x="-20" y="${(y0 - 2).toFixed(1)}" width="1160" height="${(foot - y0 + 4).toFixed(1)}"><rect x="-20" y="${(y0 - 2).toFixed(1)}" width="1160" height="${(foot - y0 + 4).toFixed(1)}" fill="url(#${mg})"/></mask>`);
+  C.raw(`<rect x="-20" y="${y0.toFixed(1)}" width="1160" height="${(foot - y0).toFixed(1)}" fill="url(#${gid})"/>`);
+  return mid;
+}
+module.exports.floorFade = floorFade;
+// the same fade as a mask alone, for a floor a card draws itself: C.raw(`<g mask="url(#${fadeMask(C, y)})">`) ... '</g>'
+function fadeMask(C, y, band = 80) { const mid = 'fdm' + C.id_(), mg = 'fdmg' + C.id_(), y0 = y - band * 0.15, y1 = y + band;
+  C.def(`<linearGradient id="${mg}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0.toFixed(1)}" x2="0" y2="${y1.toFixed(1)}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${mid}" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1200" height="700"><rect x="-40" y="-40" width="1200" height="700" fill="url(#${mg})"/></mask>`);
+  return mid; }
+module.exports.fadeMask = fadeMask;

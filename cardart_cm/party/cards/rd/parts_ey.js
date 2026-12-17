@@ -667,7 +667,10 @@ return { reachPick, stool, blank, cracks, glint, splinter, clapperRod, clapperBa
 function floor(C, y0 = 470, { vp = [560, 300], op = 0.8, col = '#3a3040' } = {}) { const gid = 'fl' + C.id_(); C.def(`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="0.35" stop-color="${col}" stop-opacity="${f(op * 0.7)}"/><stop offset="1" stop-color="${col}" stop-opacity="${op}"/></linearGradient>`);
   let s2 = ''; for (const x of [-600, -250, 100, 450, 800, 1150, 1500]) { const t = (y0 + 10 - vp[1]) / (612 - vp[1]), xa = vp[0] + (x - vp[0]) * t; s2 += `M${f(xa)},${f(y0 + 10)}L${f(x)},612`; }
   for (const y of [y0 + 26, y0 + 62, y0 + 112]) s2 += `M0,${f(y)}L1120,${f(y)}`;
-  C.raw(`<rect x="0" y="${f(y0)}" width="1120" height="${f(612 - y0)}" fill="url(#${gid})"/><path d="${s2}" stroke="#120c14" stroke-width="2" opacity="0.45" fill="none"/>`); }
+  // the joint lines fade in with the floor's own tone, so no ruled line marks the horizon (Cole, 2026-12-17)
+  const mid = 'flm' + C.id_(), mg = 'flmg' + C.id_();
+  C.def(`<linearGradient id="${mg}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(y0)}" x2="0" y2="${f(y0 + Math.max(80, (612 - y0) * 0.5))}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="${f(y0 - 2)}" width="1120" height="${f(616 - y0)}"><rect x="0" y="${f(y0 - 2)}" width="1120" height="${f(616 - y0)}" fill="url(#${mg})"/></mask>`);
+  C.raw(`<rect x="0" y="${f(y0)}" width="1120" height="${f(612 - y0)}" fill="url(#${gid})"/><path d="${s2}" stroke="#120c14" stroke-width="2" opacity="0.45" fill="none" mask="url(#${mid})"/>`); }
 // ash poured in a line on the floor: a low lumpy ridge of grey ash along pts (card points), lit along its top, dark
 // along its foot, thin at its ends; dots of clinker and flecks in it
 function ashLine(C, pts, w = 10, { lit = '#b4b8be', seed = 3 } = {}) { const r = Kit.rng(seed * 59 + 1), q = CK.catmull(pts, 6), n = q.length, lm = S.lumps(r, n, 9), A = [], B = [];

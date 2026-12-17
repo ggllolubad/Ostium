@@ -22,7 +22,7 @@ module.exports = () => {
   const u = [(tip[0] - hilt[0]), (tip[1] - hilt[1])], L = Math.hypot(...u);
   const entry = [tip[0] - u[0] / L * 118, tip[1] - u[1] / L * 118];
   // floor
-  C.raw(`<path d="M0,${FL}L1120,${FL}L1120,612L0,612z" fill="#4a3826" opacity="0.7"/><path d="M0,${FL}L1120,${FL}" stroke="#a08460" stroke-width="3" opacity="0.6"/>`);
+  const FM = require('../surf').floorFade(C, FL, { col: '#4a3826', op: 0.7, band: 46 });   // no ruled horizon (Cole, 2026-12-17)
   P.ground(C, o.at[0] + 20, 380, FL + 3, 0.5);
   K.lit(C, () => R.draw());
   // the foe, its cleaver up, its front edge where the blade goes in

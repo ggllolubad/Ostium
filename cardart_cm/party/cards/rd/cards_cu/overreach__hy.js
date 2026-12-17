@@ -23,9 +23,9 @@ module.exports = () => {
   const R = hy.heroProbe(C, 'duelist', best.p, o), tip = R.tip('rapier');
   
   // the floorboards: a plank floor seen low, its boards running away from us, worn pale along the top edge
-  C.raw(`<path d="M0,${FL}L1120,${FL}L1120,612L0,612z" fill="#4a3826" opacity="0.85"/><path d="M0,${FL}L1120,${FL}" stroke="#a08460" stroke-width="3" opacity="0.7"/>`);
+  const FM = require('../surf').floorFade(C, FL, { col: '#4a3826', op: 0.85, band: 46 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
   for (const [y, op] of [[FL + 14, 0.5], [FL + 31, 0.45]]) C.raw(`<path d="M0,${y}L1120,${y + 1}" stroke="#1a120c" stroke-width="2" opacity="${op}"/>`);
-  for (const x of [120, 340, 610, 930]) C.raw(`<path d="M${x},${FL + 1}L${x - 8},${FL + 14}M${x + 70},${FL + 15}L${x + 60},${FL + 31}" stroke="#1a120c" stroke-width="2" opacity="0.45"/>`);
+  for (const x of [120, 340, 610, 930]) C.raw(`<path d="M${x},${FL + 1}L${x - 8},${FL + 14}M${x + 70},${FL + 15}L${x + 60},${FL + 31}" stroke="#1a120c" stroke-width="2" opacity="0.45"/>`); C.raw('</g>');
   P.crack(C, [tip[0] - 2, tip[1] + 2], [1, 0.08], 70, { w: 5 }); P.crack(C, [tip[0] + 2, tip[1] + 2], [-1, 0.1], 40, { w: 4 });
   P.ground(C, (toe[0] + o.at[0]) / 2, 420, FL + 4, 0.5);
   K.lit(C, () => R.draw());

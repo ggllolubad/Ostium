@@ -25,10 +25,12 @@ module.exports = () => {
   const P3 = cam.P, poly3 = (Q, fill, w = 3, extra = '') => C.raw(`<path d="${Y.D(Q.map(P3), true)}" fill="${fill}" stroke="#140c08" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`);
   // the hearth floor: flagstones, the fire's light on them toward the wall
   const FL = [[-700, 0, -460], [WX, 0, -460], [WX, 0, 150], [-200, 0, 700], [-700, 0, 700]];
+  const yFar = Math.min(P3([-700, 0, -460])[1], P3([WX, 0, -460])[1]); C.raw(`<g mask="url(#${require('../surf').fadeMask(C, yFar, 90)})">`);   // the far edge dissolves (Cole, 2026-12-17)
   poly3(FL, '#6e6a62');
   { let s2 = ''; for (const x of [-420, -300, -180, -60]) s2 += `M${f(P3([x, 0, -460])[0])},${f(P3([x, 0, -460])[1])}L${f(P3([x + 10, 0, 150])[0])},${f(P3([x + 10, 0, 150])[1])}`; for (const z of [-360, -250, -150, -60, 40]) s2 += `M${f(P3([-700, 0, z])[0])},${f(P3([-700, 0, z])[1])}L${f(P3([WX, 0, z])[0])},${f(P3([WX, 0, z])[1])}`;
     const fc = 'fc' + C.id_(), fg = 'fg' + C.id_(), a = P3([WX, 0, 150]), b = P3([-700, 0, -460]); C.def(`<clipPath id="${fc}"><path d="${Y.D(FL.map(P3), true)}"/></clipPath><linearGradient id="${fg}" gradientUnits="userSpaceOnUse" x1="${f(b[0])}" y1="${f(b[1])}" x2="${f(a[0] - 200)}" y2="${f(a[1] - 60)}"><stop offset="0" stop-color="#0c0a08" stop-opacity="0"/><stop offset="0.6" stop-color="#0c0a08" stop-opacity="0.3"/><stop offset="1" stop-color="#0c0a08" stop-opacity="0.92"/></linearGradient>`);
     C.raw(`<g clip-path="url(#${fc})"><path d="${s2}" stroke="#2a241e" stroke-width="2" opacity="0.7" fill="none"/><rect x="0" y="0" width="1120" height="612" fill="url(#${fg})"/></g>`); }
+  C.raw('</g>');
   // the back wall: coursed stone, black with soot over the fire
   const WL = [[WX, 0, -460], [WX, 0, 150], [WX, 520, 150], [WX, 520, -460]];
   poly3(WL, '#5a564e');

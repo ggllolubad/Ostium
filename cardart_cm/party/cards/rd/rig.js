@@ -28,6 +28,9 @@ const OLD_REST = {   // rest pivots (shoulder, elbow, wrist) of the arms that mo
   alchemist_plaguewright: { f: [[346, 300], [404, 374], [466, 356]] },
   alchemist_apothecary: { f: [[346, 300], [442, 282], [494, 240]], n: [[252, 306], [236, 410], [286, 478]] },
   // the redesigned paths whose rest arm moved after their cards were drawn (rest pivots at c4e0eb7ea, the last card ship)
+  duelist: { f: [[248, 290], [148, 272], [207, 238]] },   // far arm raised to a high guard (Dec 16)
+  duelist_bladedancer: { f: [[248, 290], [148, 272], [207, 238]] },
+  duelist_bloodletter: { f: [[248, 290], [148, 272], [207, 238]] },
   oracle_augur: { n: [[262, 352], [316, 394], [394, 300]] },
   elementalist_prismatic: { n: [[277, 293], [317, 395], [368, 318]] },
 };

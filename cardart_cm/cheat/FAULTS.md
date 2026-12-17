@@ -60,3 +60,9 @@ Name your weakest point honestly. Cards reported as fine that plainly fail cost 
   "where it reads best". Emblems sit centred on the real breastbone and compress as the chest turns; ropes and straps
   go over shoulders and round the back; rows crowd where a surface turns away; objects keep real size; limbs pointing
   at or away from the camera foreshorten. Write sides (near/far, left/right) before drawing any figure.
+
+## 8. A floor with a hard far edge (Cole, 2026-12-17)
+Floors are fine, but where a floor meets the backdrop it must never stop at a hard, ruled line: that reads as
+unpolished, a flat floor pasted under a random backdrop. Fade the far edge off over 60-120 px so the floor dissolves
+into the backdrop's dark (parts_or flags and parts_ey floor now do this by themselves; a hand-drawn floor must do the
+same). A floor that meets a wall is a real corner: give it a soft contact shadow, not a bright ruled line.

@@ -13,9 +13,9 @@ const { rigFig } = require('../rig'), K = require('../r2kit'), P = require('../r
 module.exports = () => {
   const C = hy.card('or_spent_candles', { land: [820, 300] }); P.inkDefs(C); const r = C.r;
   const yB = 470;   // the floor's far edge
-  C.raw(`<path d="M-20,${yB}L1140,${yB}L1140,640L-20,640Z" fill="#241e1c"/><path d="M-20,${yB}L1140,${yB}" stroke="#5a4e46" stroke-width="2" opacity="0.6"/>`);
+  const FM = require('../surf').floorFade(C, yB, { col: '#241e1c', op: 1, band: 90, foot: 640 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
   for (let k = -5; k <= 12; k++) C.raw(`<path d="M${f(560 + k * 100)},${yB}L${f(560 + k * 180)},640" stroke="#100a08" stroke-width="2.2" opacity="0.55"/>`);
-  for (const y of [yB + 30, yB + 80]) C.raw(`<path d="M-20,${y}L1140,${y}" stroke="#100a08" stroke-width="2.4" opacity="0.55"/>`);
+  for (const y of [yB + 30, yB + 80]) C.raw(`<path d="M-20,${y}L1140,${y}" stroke="#100a08" stroke-width="2.4" opacity="0.55"/>`); C.raw('</g>');
   // ---- the company, further back on the same floor (their feet on yB + 26), dimmed by distance
   const yC = yB + 22, comp = [];
   for (const [cls, x, sc, pose, hide] of [['bulwark', 810, 0.44, { torso: 0 }, ['mace']], ['duelist', 965, 0.44, { torso: 2 }, ['dagger', 'upperarm_f', 'forearm_f', 'hand_f']]]) {

@@ -20,8 +20,8 @@ module.exports = () => {
   const base = best.p;
   const R = hy.heroProbe(C, 'duelist', base, o), fn = R.J('foot_n'), ff = R.J('foot_f');
   // the floor: boards seen low, a dusting of grit over them
-  C.raw(`<path d="M0,${FL}L1120,${FL}L1120,612L0,612z" fill="#4e3c2a" opacity="0.8"/><path d="M0,${FL}L1120,${FL}" stroke="#b09470" stroke-width="3" opacity="0.6"/>`);
-  for (const [y, op] of [[FL + 12, 0.45], [FL + 26, 0.4]]) C.raw(`<path d="M0,${y}L1120,${y}" stroke="#1a120c" stroke-width="2" opacity="${op}"/>`);
+  const FM = require('../surf').floorFade(C, FL, { col: '#4e3c2a', op: 0.8, band: 46 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
+  for (const [y, op] of [[FL + 12, 0.45], [FL + 26, 0.4]]) C.raw(`<path d="M0,${y}L1120,${y}" stroke="#1a120c" stroke-width="2" opacity="${op}"/>`); C.raw('</g>');
   // the scuffs: two long pale drag marks in the dust from his front toe out to where the lunge had put it, ending in a
   // smudged heel-print; a shorter one behind where the rear foot was drawn in
   const toe = [fn[0] + 40, FL + 4], out = [toe[0] + 420, FL + 8];

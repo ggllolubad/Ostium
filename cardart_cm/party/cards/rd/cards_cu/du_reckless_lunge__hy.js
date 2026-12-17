@@ -19,7 +19,7 @@ module.exports = () => {
   for (let u = 0; u <= 120; u += 3) for (let a = -60; a <= 60; a += 3) { const p = Object.assign({}, base, { upperarm_n: u, forearm_n: a }), R = hy.heroProbe(C, 'duelist', p, o), t = R.tip('rapier'), g = R.J('rapier');
     const ang = Math.atan2(t[1] - g[1], t[0] - g[0]) * 180 / Math.PI, d = Math.abs(t[1] - 380) + Math.abs(Math.abs(ang) - 176) * 2 + Math.abs(a) * 0.3 + t[0] * 0.05; if (!best || d < best.d) best = { d, p }; }
   const R = hy.heroProbe(C, 'duelist', best.p, o), tip = R.tip('rapier'), hilt = R.J('rapier');
-  C.raw(`<path d="M0,${FL}L1120,${FL}L1120,612L0,612z" fill="#4a3826" opacity="0.7"/><path d="M0,${FL}L1120,${FL}" stroke="#a08460" stroke-width="3" opacity="0.6"/>`);
+  const FM = require('../surf').floorFade(C, FL, { col: '#4a3826', op: 0.7, band: 46 });   // no ruled horizon (Cole, 2026-12-17)
   P.ground(C, o.at[0], 300, FL + 3, 0.5);
   K.lit(C, () => R.draw());
   // the foe, still facing where he came from, drawn over the blade's middle so the blade runs INTO it: its near (left)

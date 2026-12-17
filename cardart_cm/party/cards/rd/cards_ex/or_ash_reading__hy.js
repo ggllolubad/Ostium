@@ -20,10 +20,10 @@ module.exports = () => {
   const yFl = 566, yBack = 318;
   // ---- the floor: flagstones seen from a low, close camera, joints running back in perspective (faint: they lie
   // under the ash)
-  C.raw(`<path d="M-20,${yBack}L1140,${yBack}L1140,640L-20,640Z" fill="#2a2420"/>`);
+  const FM = require('../surf').floorFade(C, yBack, { col: '#2a2420', op: 1, band: 90, foot: 640 }); C.raw(`<g mask="url(#${FM})">`);   // no ruled horizon (Cole, 2026-12-17)
   for (const y of [yBack + 26, yBack + 66, yBack + 128, yBack + 220]) C.raw(`<path d="M-20,${f(y)}L1140,${f(y + 2)}" stroke="#140e0a" stroke-width="2.4" opacity="0.55"/>`);
   for (let k = -6; k <= 12; k++) { const x0 = 560 + k * 80, x1 = 560 + k * 190; C.raw(`<path d="M${f(x0)},${yBack}L${f(x1)},640" stroke="#140e0a" stroke-width="2.2" opacity="0.45"/>`); }
-  C.raw(`<path d="M-20,${yBack + 1}L1140,${yBack + 1}" stroke="#6a5e52" stroke-width="2" opacity="0.5"/>`);
+  C.raw('</g>');
   // ---- where her stylus can reach on the floor: every arm pose's stylus point (held square to the forearm, point down,
   // L px past the fist), keeping those that land on the floor in front of her knees; the furthest of them is the iris's
   // open end, and the eye, the heap and the brazier are placed from it

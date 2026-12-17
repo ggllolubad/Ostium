@@ -13,7 +13,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), X = require('../parts_ex'), CK = require('../../card_kit'), { hy, f, poly, smooth } = K;
 module.exports = () => {
   const C = hy.card('al_feed_the_furnace', { land: [720, 400] }); P.inkDefs(C); const r = C.r, yF = 606;
-  C.raw(`<path d="M-20,${yF - 30}L1140,${yF - 30}L1140,640L-20,640Z" fill="#221a14" opacity="0.85"/><path d="M-20,${yF - 30}L1140,${yF - 30}" stroke="#5a4a3a" stroke-width="2" opacity="0.5"/>`);
+  require('../surf').floorFade(C, yF - 30, { col: '#221a14', op: 0.85, band: 50, foot: 640 });   // no ruled horizon (Cole, 2026-12-17)
   // ---- the furnace: squat, its door at the height of his hand
   const AX = 770, AR = 162, AH = 340;
   P.ground(C, AX, AR + 30, yF + 4, 0.6);

@@ -218,7 +218,7 @@ module.exports.stake = stake;
 // that crowd together toward the far edge (perspective) with joints running to a vanishing point vp. Each flag has
 // its own tint; the joints are dark with a lit lip on their far side; light pools round lp (where the light falls,
 // on the floor), the far edge fades into the dark. Returns { y(t): the floor's y for depth t 0 far..1 near }
-function flags(C, yFar, { vp = [560, -300], lp = [400, 420], lr = 520, col = '#6e6458', rows = 7, cols = 16, lop = 0.5 } = {}) { const r = C.r, yN = 650, yAt = t => yFar + (yN - yFar) * Math.pow(t, 1.7);
+function flags(C, yFar, { vp = [560, -300], lp = [400, 420], lr = 520, col = '#6e6458', rows = 7, cols = 16, lop = 0.5, fade = !C._wall } = {}) { const r = C.r, yN = 650, yAt = t => yFar + (yN - yFar) * Math.pow(t, 1.7);
   const cid = 'fl' + C.id_(), gid = 'fg' + C.id_(), lid = 'fp' + C.id_();
   C.def(`<clipPath id="${cid}"><rect x="-10" y="${g(yFar)}" width="1140" height="${g(yN - yFar + 10)}"/></clipPath><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140c10" stop-opacity="0.95"/><stop offset="0.35" stop-color="#140c10" stop-opacity="0.35"/><stop offset="1" stop-color="#140c10" stop-opacity="0.1"/></linearGradient><radialGradient id="${lid}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f6d8a8" stop-opacity="${g(lop)}"/><stop offset="1" stop-color="#f6d8a8" stop-opacity="0"/></radialGradient>`);
   let s = `<rect x="-10" y="${g(yFar)}" width="1140" height="${g(yN - yFar + 10)}" fill="${col}"/>`;
@@ -234,7 +234,15 @@ function flags(C, yFar, { vp = [560, -300], lp = [400, 420], lr = 520, col = '#6
       if (r() < 0.12) { const c = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2]; s += `<path d="M${g(c[0] - 20)},${g(c[1] - 3)}l${g(14 + r() * 10)},${g(4)}l${g(10 + r() * 10)},${g(-3)}" stroke="#2a201a" stroke-width="1.3" fill="none" opacity="0.7"/>`; } } }
   s += `<ellipse cx="${g(lp[0])}" cy="${g(lp[1])}" rx="${g(lr)}" ry="${g(lr * 0.32)}" fill="url(#${lid})"/>`;
   s += `<rect x="-10" y="${g(yFar)}" width="1140" height="${g(yN - yFar + 10)}" fill="url(#${gid})"/>`;
-  C.raw(`<g clip-path="url(#${cid})">${s}</g>`);
+  // the far edge dissolves into the backdrop over a band (Cole, 2026-12-17: never a hard ruled horizon); against a wall
+  // (wall() drawn first) the edge is a real corner and keeps a soft contact shadow instead
+  let mk = '';
+  if (fade) { const band = Math.max(70, (yN - yFar) * 0.38), mid = 'fm' + C.id_(), mgid = 'fmg' + C.id_();
+    C.def(`<linearGradient id="${mgid}" gradientUnits="userSpaceOnUse" x1="0" y1="${g(yFar)}" x2="0" y2="${g(yFar + band)}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="${mid}" maskUnits="userSpaceOnUse" x="-10" y="${g(yFar - 2)}" width="1140" height="${g(yN - yFar + 14)}"><rect x="-10" y="${g(yFar - 2)}" width="1140" height="${g(yN - yFar + 14)}" fill="url(#${mgid})"/></mask>`);
+    mk = ` mask="url(#${mid})"`; }
+  else { const sg = 'fs' + C.id_(); C.def(`<linearGradient id="${sg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0808" stop-opacity="0.7"/><stop offset="1" stop-color="#0c0808" stop-opacity="0"/></linearGradient>`);
+    s += `<rect x="-10" y="${g(yFar)}" width="1140" height="26" fill="url(#${sg})"/>`; }
+  C.raw(`<g clip-path="url(#${cid})"${mk}>${s}</g>`);
   return { yAt }; }
 // a foe's shadow cast on the ground (and anything else): the foe's own drawing (hy.foe with pose and its options, feet
 // at the origin, h its height) mapped so its feet sit at feet and its height runs along dir for len px, its width
@@ -429,7 +437,7 @@ module.exports.windCol = windCol;
 // tint, its face a little cushioned (a lit lip along the edges that face the lamp, a shaded lip along the edges turned
 // away), a few pits and hairline cracks; mortar joints recessed and dark. The light falls off with distance from the
 // lamp's foot on the wall (lf), so the far side and the top sink into the dark. A plinth course and the floor line at yb.
-function wall(C, yb, Lp, { lf, rows = 6, bw = [150, 260], col = '#8c8274', lr = 900, dark = 0.86, warm = 0.25 } = {}) { const r = C.r, ch = yb / rows, cid = 'wl' + C.id_(), gid = 'wg' + C.id_();
+function wall(C, yb, Lp, { lf, rows = 6, bw = [150, 260], col = '#8c8274', lr = 900, dark = 0.86, warm = 0.25 } = {}) { C._wall = true; const r = C.r, ch = yb / rows, cid = 'wl' + C.id_(), gid = 'wg' + C.id_();
   lf = lf || [Math.max(-200, Lp[0]), Lp[1]];
   const L = norm([lf[0] - 560, lf[1] - yb / 2]);   // the side of each block that faces the lamp
   C.def(`<clipPath id="${cid}"><rect x="-10" y="-10" width="1140" height="${g(yb + 10)}"/></clipPath><radialGradient id="${gid}" gradientUnits="userSpaceOnUse" cx="${g(lf[0])}" cy="${g(lf[1])}" r="${g(lr)}"><stop offset="0" stop-color="#0c0608" stop-opacity="0"/><stop offset="0.35" stop-color="#0c0608" stop-opacity="0.12"/><stop offset="0.75" stop-color="#0c0608" stop-opacity="${g(dark * 0.75)}"/><stop offset="1" stop-color="#0c0608" stop-opacity="${g(dark)}"/></radialGradient>`);
