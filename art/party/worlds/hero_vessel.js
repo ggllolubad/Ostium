@@ -405,6 +405,7 @@ function portrait(seed = 7003) {
 }
 
 module.exports = {
+  P, WL, SKL, valley, thinEdge, nimbus, vesselHead, vesselNeck, sleeveBell, pool,
   heroes: [
     { key: 'vessel', name: 'The Vessel', tier: 'human', w: W, h: H_, flip: false, build: () => vessel('battle', 7000) },
     { key: 'vessel_rest', name: 'The Vessel (Guesthouse rest)', tier: 'human', w: W, h: H_, flip: false, build: () => vessel('rest', 7001) },
