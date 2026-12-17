@@ -11,6 +11,7 @@ Decide where every piece actually is on a real, three-dimensional person, then d
 - **Rivet rows and quilting:** run round the trunk and crowd together where it turns away.
 - **Armour keeps its real size:** a sallet's bevor covers from under the eyes down onto the collarbones, so it doesn't read as a mask.
 - **Tools:** `onBody(prof, theta, v)`, `onChest(prof, lateral, v)` and `seen(theta)` in `art/party/worlds/hero_billman.js` and `hero_pursuivant.js`.
+- **Limbs come out of the body (Cole, Oracle review, Dec 16):** an arm starts at the shoulder socket and is covered by whatever lies between it and the camera. A cape, mantle, shawl or pauldron hanging over the shoulder covers the top of the upper arm; only what really reaches past it (the elbow and forearm held out in front) is drawn over it. Never paste a whole arm on top of the garments: split the near arm's draw so the upper arm goes before the shoulder garment and the forearm after it. The Oracle's near arm had its upper half drawn over her shoulder cape on the base and every path.
 
 ## Workflow
 1. Start from the references Cole chose. Stay historically accurate (Billman: about 1470), and stylise only on top of that. Search for references when a piece's real construction is unclear.

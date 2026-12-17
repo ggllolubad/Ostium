@@ -328,12 +328,14 @@ function oracle() {
   // ---- the near upper arm under the cape (hidden in the rest pose; completes the arm for the rig)
   f.bone('upperarm_n');
   f.part(limb(SN, lerp(SN, EN, 0.62), 40, 40, { steps: 6 }), RB());
+  // the rest of the upper arm, also under the cape: the cape hangs over the shoulder and the arm comes out from beneath it
+  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['upperarm_n', side(EN, mul(elb(SN, EN, WN), -1), 21)]]);
   // ---- shoulder cape off the hood, ragged hem
   f.bone('cape');
   f.part([[296, 312], [252, 326], [222, 352], [208, 396, 1], [224, 386], [236, 400, 1], [262, 392], [282, 414, 1], [294, 396], [318, 402, 1], [344, 388], [360, 398, 1], [370, 360], [350, 330], [322, 314]], RB({ fill: mix(robe, '#000', 0.08) }));
   f.stroke([[250, 340], [244, 372], [240, 396]], 2, '#0e0a12'); f.stroke([[300, 334], [304, 368], [300, 392]], 2, '#0e0a12');
   // ---- near arm: forearm rising from under the cape, chain pinched in the fingers, the hourglass hanging and turning
-  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['upperarm_n', side(EN, mul(elb(SN, EN, WN), -1), 21)], ['forearm_n', side(EN, elb(SN, EN, WN), 21)]]);
+  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['forearm_n', side(EN, elb(SN, EN, WN), 21)]]); // the forearm comes out in front of the cape
   f.bone('forearm_n');
   f.part(ragLimb(f, EN, lerp(EN, WN, 0.78), 38, 46, { depth: 5, teeth: 4 }), RB({ fill: robeD })); // sleeve fallen back to the wrist
   f.part(limb(lerp(EN, WN, 0.7), WN, 20, 18), SKN({ cast: false }));

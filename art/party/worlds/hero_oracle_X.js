@@ -516,6 +516,8 @@ function oracle(path, seed) {
   // ---- near upper arm under the cape
   f.bone('upperarm_n');
   f.part(limb(SN, lerp(SN, EN, 0.62), 40, 40, { steps: 6 }), RB());
+  // the rest of the upper arm, also under the cape: the cape hangs over the shoulder and the arm comes out from beneath it
+  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['upperarm_n', side(EN, mul(elb(SN, EN, WN), -1), 21)]]);
   // ---- shoulder cape
   f.bone('cape');
   if (PG) {
@@ -615,7 +617,7 @@ function oracle(path, seed) {
     }
   }
   // ---- near arm
-  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['upperarm_n', side(EN, mul(elb(SN, EN, WN), -1), 21)], ['forearm_n', side(EN, elb(SN, EN, WN), 21)]]);
+  split(f, () => f.part(chain([lerp(SN, EN, 0.55), EN, lerp(EN, WN, 0.7)], [40, 42, 36]), RB()), [['forearm_n', side(EN, elb(SN, EN, WN), 21)]]); // the forearm comes out in front of the cape
   f.bone('forearm_n');
   const slv = FB ? 0.52 : KP ? 0.22 : FW ? 0.4 : 0.78; // the fatebinder's sleeve is pushed back to show the script on her forearm
   f.part(ragLimb(f, EN, lerp(EN, WN, slv), 38, 46, { depth: 5, teeth: 4 }), RB({ fill: robeD }));
