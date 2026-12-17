@@ -48,3 +48,5 @@ Fourteen relics have a shorter id in data/run.json than in the rl_defs files. Th
 - rl_pilgrims_ash_cross -> rl_ash_cross
 - rl_wayfarers_lantern_hook -> rl_lantern_hook
 - rl_shrine_candle_stub -> rl_candle_stub
+- b10 link3 gives each slice its own ink; on small links it paints over neighbouring link ends. Use the one-ink link3b in rl_defs_old2.js.
+- band3d: its flat side face is cel-shaded and the over hook never reaches it; the redo5 signet repaints it by reflection in its def. K.envCol leaves a band flat mustard: use a reflection ramp (pale sky band, dark horizon band, hard specular) for gold.

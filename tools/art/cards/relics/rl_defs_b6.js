@@ -770,90 +770,165 @@ def('rl_kindling_coal', { size: 0.085, Yc: 0.03, look: 0.1, set: { rot: 0 }, dra
 } });
 
 // ---- WITCH BOTTLE (Uncommon: when a card or flask cleanses a hero, the foremost foe gains 1 Hex). A stoneware
-// bellarmine bottle, its bearded mask, bent pins in the cork. Look change: the bearded mask turned to the far side so
-// only the beard shows and no eyes or face can read.
+// bellarmine bottle, its bearded face, bent pins in the cork. Original look line restored (2026-12-17: a real face on
+// an object that has one is allowed): the bellarmine's bearded mask is on the FRONT, the bottle's defining feature.
 // 3D (rule 7): a salt-glazed stoneware bellarmine 14 cm tall: a low foot, a round full belly (4.7 cm radius), a
 // shoulder sweeping in to a long narrow neck with a rolled collar at the mouth (the long neck sets it apart from the
-// Lead Ampoule's gourd); a strap handle from the neck down to the shoulder on the right. The applied mask sat on the
-// neck at the back left (azimuth PI + 0.32: on the far side of the left silhouette, so no brow, eye or nose is in
-// view, and the mask is not modelled); its beard flows down over the shoulder and round toward us (its centre line
-// swings 0.62 rad to the front by its tip) as a raised wedge of S-curved locks (5.8 mm proud), widest over the shoulder
-// and tapering to a point low on the belly (the glaze pooling dark in the grooves, thin and pale on the crests); each
-// lock a rounded ridge lit on its upper left, a dark groove between locks, a few locks breaking the left silhouette.
-// Salt glaze: brown shaded by the sphere, a fine orange-peel mottle, darker iron speckles, glossy (a hard window
-// highlight on the belly's lit side). A cork is driven into the mouth, standing 9 mm proud, four iron pins pushed into
-// its top and bent over at different heights and angles. Pose {yaw 0, tilt 24, roll 6}.
-// Anchors: the body profile rB(y) about the axis; the beard's relief and its lock grooves on that surface by (a, y); the
-// handle's two roots on the measured neck and shoulder; the cork in the measured mouth; each pin from a point on the
-// cork's top. Layers: handle's far part > body (beard relief included, ink, glaze grain, speckles) > lock grooves and
-// lit edges > highlights > handle near part > cork > pins.
+// Lead Ampoule's gourd); a strap handle opposite the mask (aH = aM + PI), from the neck down to the shoulder, its loop
+// showing past the neck at the back right. The applied mask is moulded in relief on the front of the neck where it
+// meets the shoulder (centre azimuth aM = PI/2 + 0.42, turned a little to our left so the face is seen at three
+// quarters; centre height 9.8 cm), laid in its own arc coordinates (X along the surface, Y up): a domed oval pad
+// (2.4 x 3.3 cm, narrowing a little toward the forehead, its features fading toward its rim) standing 2-3 mm proud; a
+// heavy, level brow ridge (falling a little at its outer ends: calm, not frowning); two eyeballs in sunken sockets,
+// each half-lidded (a heavy upper lid, a little prouder than the ball, over its top third, the glaze pooled along the
+// lid's edge), a drilled pupil just under the lid; a long nose ridge swelling to a bulbous tip with two drilled
+// nostrils; full cheeks; a curling moustache of two lobes from under the nose; a small slot of a mouth.
+// The beard flows from under the mouth down the shoulder onto the belly as a raised wedge of S-curved locks (6 mm
+// proud), widest over the shoulder and tapering to a point low on the belly; each lock a rounded ridge lit on its upper
+// left, a dark groove between locks. Salt glaze: brown shaded by the form, a fine orange-peel mottle, darker iron
+// speckles, glossy (a hard window highlight low on the belly's lit side, searched only on bare glaze so it never
+// crosses the beard); the glaze pools dark in every recess of the mask (under the brow, round the eyeballs, along the
+// lid edges, the pupils, nostrils, mouth, under the moustache) and thins pale on its crests (brow, lids, nose, cheeks,
+// moustache), which is what makes a moulded face read in stoneware. A cork is driven into the mouth, standing 9 mm
+// proud, four iron pins pushed into its top and bent over at different heights and angles. Pose {yaw 0, tilt 24, roll 6}.
+// Anchors: the body profile prof(y) about the axis; the mask's relief, pools and crests by its arc coordinates (X, Y)
+// from (aM, yM); the beard's locks from the mask's chin by (X, y); the mask's pooled-glaze lines (brow underside, lid
+// edges, nose side, moustache underside, mouth) laid on the same surface; the handle's two roots on the measured neck
+// and shoulder; the cork in the measured mouth; each pin from a point on the cork's top.
+// Layers: body (mask and beard relief included, ink, glaze grain, speckles) > the mask region again at a finer mesh >
+// beard shadow edge > beard grooves and lit edges > mask pooled-glaze lines > window highlight > handle (masked out
+// behind the neck's measured outline) > cork > pins.
 def('rl_witch_bottle', { size: 0.15, Yc: 0.065, look: 0.1, set: { rot: 0 }, draw({ f, u, q }) {
   const pose = { yaw: 0, tilt: 24, roll: 6 }, W = p => V.rot(p, pose), O = q(0, 0.004), P = p => [O[0] + p[0], O[1] + p[1]];
   const L = (x, y, z) => W([x * u, -y * u, z * u]), rn = K.rngOf(691), dA = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), k = 1 / (0.01 * u);
   const prof = curve([[0, 0.0262], [0.0028, 0.0285], [0.0055, 0.0278], [0.012, 0.0362], [0.024, 0.0448], [0.038, 0.0472], [0.052, 0.0452], [0.064, 0.04], [0.076, 0.0302], [0.086, 0.0202], [0.095, 0.0152], [0.106, 0.0132], [0.116, 0.0128], [0.124, 0.0136], [0.1275, 0.0162], [0.1325, 0.0166], [0.1345, 0.0152]]);
-  const aM = Math.PI + 0.32;
-  const lockW = (da, t) => da / (0.45 + 1.35 * Math.pow(clamp(t), 0.8)) * 16 + 1.1 * Math.sin(t * 6.5 + da * 3) + 0.6 * noise2(da * 4, t * 3, 92);
-  // the beard: thick wavy locks running down from the chin (on the neck at y 0.095) over the shoulder, spreading as
-  // they go; each lock a ridge whose centre line waves and whose tip curls; the whole beard a raised mass (rounded)
-  // the beard: a raised wedge of S-curved locks from the neck's base (y 0.097), widest over the shoulder, tapering to a
-  // point low on the belly; each lock a rounded ridge (4 mm proud) following the S, a groove between locks
-  const yB0 = 0.097, yB1 = 0.036, bw = t => 0.62 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.95)), 0.8) * (1 - 0.6 * Math.pow(t, 3)), Sx = t => -1.05 * Math.pow(t, 0.85) + 0.07 * Math.sin(t * 4.2 - 0.6);   // the beard flows down and round toward us
-  const lockAt = (y, a) => { const t = (yB0 - y) / (yB0 - yB1); if (t < 0 || t > 1) return null; const w = bw(t), da = dA(a, aM) - Sx(t); if (Math.abs(da) > w) return null;
-    const lk = da / 0.16 + 0.45 * Math.sin(t * 7 + da * 3), ridge = Math.pow(Math.abs(Math.cos(Math.PI * lk)), 0.7), mass = Math.sqrt(Math.max(0, 1 - Math.pow(da / w, 2))) * sstep(clamp(t / 0.08)) * sstep(clamp((1 - t) / 0.12)); return { ridge, mass }; };
-  const beard = (y, a) => { const r = lockAt(y, a); return r ? 0.0058 * r.mass * (0.4 + 0.6 * r.ridge) : 0; };
-  // the mask's face on the neck (hidden round the far side; kept only as the bulge it makes in the contour)
-  const face = (y, a) => 0 * Math.exp(-Math.pow(dA(a, aM) / 0.38, 2)) * Math.exp(-Math.pow((y - 0.103) / 0.007, 2));
-  const rB = (y, a) => prof(y) + beard(y, a) + face(y, a);
+  const aM = Math.PI / 2 + 0.42, yM = 0.098;
+  const G = (x, s) => Math.exp(-(x * x) / (s * s));
+  // ---- the mask: relief h (m), pool (glaze pooled dark) and crest (glaze thin and pale) at arc coordinates (X, Y)
+  const segD = (X, Y, pts) => { let best = 1e9, bs = 0; for (let i = 0; i < pts.length - 1; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = clamp(((X - ax) * dx + (Y - ay) * dy) / l2);
+      const d = Math.hypot(X - ax - dx * t, Y - ay - dy * t); if (d < best) { best = d; bs = (i + t) / (pts.length - 1); } } return [best, bs]; };
+  const mous = [-1, 1].map(sg => Array.from({ length: 10 }, (_, i) => { const t = i / 9; return [sg * (0.0010 + 0.0098 * t), -0.0086 - 0.0012 * t - 0.0046 * Math.pow(t, 2.4)]; }));
+  const browY = X => 0.0064 - 0.0009 * Math.pow(X / 0.011, 2);   // a level heavy ridge, falling a little at its outer ends
+  const maskAt = (X, Y) => {
+    const qd = Math.pow(X / (0.0124 - 0.0012 * clamp((Y - 0.004) / 0.01)), 2) + Math.pow((Y + 0.0008) / (Y > 0.004 ? 0.0152 : 0.0168), 2); if (qd > 1.25) return null;
+    const pad = sstep(clamp((1.04 - qd) / 0.12)), inF = sstep(clamp((1.0 - qd) / 0.22));
+    let h = 0.0013 * pad + 0.0011 * Math.sqrt(Math.max(0, 1 - qd)), pool = 0.35 * clamp(1 - Math.abs(qd - 1.04) / 0.06) * (qd > 0.9 ? 1 : 0), crest = 0;
+    // the brow: a heavy, level ridge; the glaze pooled in its shadow below
+    const yb = browY(X), br = G(Y - yb, 0.0021) * inF; h += 0.0014 * br; crest += 0.5 * G(Y - yb - 0.0005, 0.0011) * inF; pool += 0.55 * G(Y - (yb - 0.0026), 0.0010) * inF * clamp((0.0105 - Math.abs(X)) / 0.003);
+    // the eyes: sunken sockets, round eyeballs in them, each HALF-LIDDED: a heavy upper lid (a dome a little prouder
+    // than the ball) covers the ball's top third, its lower edge a gentle downward curve with the glaze pooled under it;
+    // the drilled pupil sits just under the lid's edge
+    for (const sg of [-1, 1]) { const ex = sg * 0.0049, ey = 0.0011, d = Math.hypot(X - ex, (Y - ey) * 1.12), lidE = ey + 0.0007 - 0.0005 * Math.pow((X - ex) / 0.0024, 2);
+      if (d < 0.0036) h -= 0.0012 * (1 - Math.pow(d / 0.0036, 2));
+      if (d < 0.0023) { if (Y > lidE) { h += 0.0024 * Math.sqrt(1 - Math.pow(d / 0.0026, 2)); crest += 0.45 * G(Math.hypot(X - ex + 0.0006, Y - lidE - 0.0009), 0.0008); }
+        else { h += 0.0019 * Math.sqrt(1 - Math.pow(d / 0.0023, 2)); crest += 0.3 * G(Math.hypot(X - ex + 0.0006, Y - lidE + 0.0006), 0.0006); } }
+      if (d < 0.0024) pool += 0.85 * G(Y - lidE + 0.00025, 0.00028);
+      pool += 0.8 * G(d - 0.0028, 0.00045);
+      h += 0.0009 * G(d - 0.0026, 0.0005) * (Y > ey - 0.0004 ? 1 : 0.25); crest += 0.35 * G(d - 0.0026, 0.0004) * (Y > ey ? 1 : 0);
+      const dp = Math.hypot(X - ex - sg * 0.0002, Y - ey + 0.0004); if (dp < 0.0008 && Y < lidE) { h -= 0.0005 * (1 - dp / 0.0008); pool += 0.95 * G(dp, 0.0006); } }
+    // the nose: a ridge from between the brows to a bulbous tip, drilled nostrils
+    { const t = (0.0036 - Y) / 0.0112; if (t > -0.1 && t < 1.15) { const tt = clamp(t), wN = 0.0013 + 0.0021 * Math.pow(tt, 1.4), hN = (0.0011 + 0.0021 * Math.pow(tt, 1.2) + 0.0008 * G(tt - 0.9, 0.09)) * sstep(clamp((1.12 - t) / 0.14)) * sstep(clamp((t + 0.1) / 0.15));
+        h += hN * G(X, wN); crest += 0.6 * G(X + 0.0004, wN * 0.45) * sstep(clamp((1.05 - t) / 0.2)) * clamp(t * 3); }
+      for (const sg of [-1, 1]) { const dn = Math.hypot(X - sg * 0.0021, (Y + 0.0074) * 1.3); pool += 0.95 * G(dn, 0.0007); if (dn < 0.0008) h -= 0.0006 * (1 - dn / 0.0008); } }
+    // the cheeks
+    for (const sg of [-1, 1]) h += 0.0008 * G(Math.hypot(X - sg * 0.0074, Y + 0.0042), 0.0031);
+    // the moustache: two curling lobes from under the nose, the glaze pooled along their lower edge
+    for (const m of mous) { const [d, s2] = segD(X, Y, m), wd = 0.0017 * (1 - 0.45 * s2); h += 0.0017 * (1 - 0.35 * s2) * G(d, wd); crest += 0.5 * G(d, wd * 0.4) * (1 - s2 * 0.5);
+      const [d2] = segD(X, Y + 0.0016, m); pool += 0.45 * G(d2, 0.0006) * (d > wd * 0.6 ? 1 : 0); }
+    // the mouth: a short slot under the moustache
+    { const mt = G(Y + 0.0121, 0.0006) * sstep(clamp((0.0034 - Math.abs(X)) / 0.0012)); pool += 0.9 * mt; h -= 0.0006 * mt; }
+    return { h: h * inF * pad, pool: clamp(pool), crest: clamp(crest) };
+  };
+  const mXY = (a, y) => [dA(a, aM) * prof(y), y - yM];
+  const maskH = (y, a) => { const [X, Y] = mXY(a, y); if (Math.abs(X) > 0.016 || Math.abs(Y) > 0.02) return 0; const m = maskAt(X, Y); return m ? m.h : 0; };
+  // ---- the beard: from under the mouth (y 0.0855) down the shoulder to a point low on the belly; locks laid by the arc
+  // distance X from the mask's centre line, so the beard is as wide as the face at the chin and spreads over the shoulder
+  const yB0 = yM - 0.0122, yB1 = 0.036, wB = t => (0.0092 + 0.0225 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.12)), 0.9)) * (1 - 0.6 * Math.pow(t, 3)), Sx = t => 0.0028 * Math.sin(t * 4.2 - 0.6) - 0.0028 * Math.sin(-0.6);
+  const lockAt = (y, a) => { const t = (yB0 - y) / (yB0 - yB1); if (t < 0 || t > 1) return null; const w = wB(t), X = dA(a, aM) * prof(y), da = X - Sx(t); if (Math.abs(da) > w) return null;
+    const lk = da / 0.0044 + 0.45 * Math.sin(t * 7 + da * 700), ridge = Math.pow(Math.abs(Math.cos(Math.PI * lk)), 0.7), mass = Math.sqrt(Math.max(0, 1 - Math.pow(da / w, 2))) * sstep(clamp(t / 0.07)) * sstep(clamp((1 - t) / 0.12)); return { ridge, mass }; };
+  const beard = (y, a) => { const r = lockAt(y, a); return r ? 0.006 * r.mass * (0.4 + 0.6 * r.ridge) : 0; };
+  const rB = (y, a) => prof(y) + beard(y, a) + maskH(y, a);
   const GL = { smooth: true, specAt: 0.93, sky: '#a48468', sky2: '#d8c0a8', mid: '#5a3c26', hor: '#1c120a', gnd: '#3a2618', gnd2: '#46301e', spec: '#fff8f0' };
   const glaze = (n, p, a, y) => { const l = K.lumOf(n);
     let c = l > 0.72 ? mix('#7a5232', '#ae8058', clamp((l - 0.72) / 0.24)) : l > 0.46 ? mix('#4a2e1a', '#7a5232', (l - 0.46) / 0.26) : l > 0.24 ? mix('#22140a', '#4a2e1a', (l - 0.24) / 0.22) : mix('#100804', '#22140a', l / 0.24);
     c = mix(c, envCol(n, GL), 0.25);
-    // tiger mottle: the salt glaze's iron clouds, dark brown blotches over a lighter tan-brown, pooled darker in the
-    // beard's hollows
-    const mo = fbm3(p[0] * k * 0.9, p[1] * k * 0.9, p[2] * k * 0.9, 93), mo2 = fbm3(p[0] * k * 2.4, p[1] * k * 2.4, p[2] * k * 2.4, 94);
+    const mo = fbm3(p[0] * k * 0.9, p[1] * k * 0.9, p[2] * k * 0.9, 93);
     // salt-glaze: a fine orange-peel mottle (small pits and lighter flecks) laid over the form's own shading, a faint
     // iron-brown variation at a larger scale (never blotches)
     const op2 = noise3(p[0] * k * 6, p[1] * k * 6, p[2] * k * 6, 94); c = mix(c, op2 > 0.5 ? mix(c, '#d4a478', 0.6) : '#1a0e06', Math.abs(op2 - 0.5) * 0.4);
     c = mix(c, mo > 0.5 ? '#3a2010' : '#9a7048', Math.abs(mo - 0.5) * 0.25);
     // the beard's locks: the glaze pools dark in the grooves and thins pale on the crests
     const lr = lockAt(y, a); if (lr && lr.mass > 0.05) { const m3 = Math.min(1, lr.mass * 2); c = lr.ridge < 0.6 ? mix(c, '#140802', (0.6 - lr.ridge) / 0.6 * 0.85 * m3) : mix(c, '#d49e68', (lr.ridge - 0.6) / 0.4 * 0.5 * m3 * (0.4 + l)); }
-    
+    // the mask: glaze pooled dark in its recesses, thin and pale on its crests
+    { const [X, Y] = mXY(a, y); if (Math.abs(X) < 0.016 && Math.abs(Y) < 0.02) { const m = maskAt(X, Y); if (m) { c = mix(c, '#120602', m.pool * 0.88); c = mix(c, '#e0ac74', m.crest * 0.55 * (0.35 + l)); } } }
     return c; };
   const body = lathe3(L, rB, 0, 0.1345, 420, 220, () => '#000');
   for (const qd of body.quads) { qd.col = glaze(qd.n, qd.p[0], qd.a, qd.b); }
+  // the mask region again at a finer mesh (its features are 1-3 mm), drawn over the body
+  const fine = lathe3(L, rB, yM - 0.019, yM + 0.0185, 150, 190, () => '#000', { a0: aM - 1.25, a1: aM + 1.25 });
+  for (const qd of fine.quads) { qd.col = glaze(qd.n, qd.p[0], qd.a, qd.b); }
   const bS = (a, y) => { const r = rB(y, a) + 0.0002; return L(r * Math.cos(a), y, r * Math.sin(a)); };
   const bN = (a, y) => { const e = 0.0004, d1 = V.sub(bS(a + e * 20, y), bS(a - e * 20, y)), d2 = V.sub(bS(a, y + e), bS(a, y - e)); let n = V.norm(V.cross(d1, d2)); if (V.dot(n, V.sub(bS(a, y), L(0, y, 0))) < 0) n = V.mul(n, -1); return n; };
-  // the handle: a flat strap from the neck to the shoulder at the left (front of left), bowed out
+  // the handle: a flat strap opposite the mask, from the neck to the shoulder, bowed out
   const aH = aM + Math.PI, hA = [prof(0.112) * 0.96, 0.112], hB = [prof(0.07) * 0.97, 0.07];
   const hp = [[hA[0], hA[1]], [hA[0] + 0.009, 0.1155], [hA[0] + 0.02, 0.109], [0.0372, 0.095], [0.037, 0.082], [hB[0] + 0.002, hB[1] + 0.002]];
   const h3 = line3(hp.map(([r, y]) => [r * Math.cos(aH), y, r * Math.sin(aH)]), W, u, 12);
   const outH = V.norm(W([Math.cos(aH), 0, Math.sin(aH)])), side = V.norm(W([-Math.sin(aH), 0, Math.cos(aH)]));
-  const back = [], front = [], zc = L(0, 0, 0)[2], SS = { add: (z, d) => (z < zc ? back : front).push({ z, d }) };
+  // the handle lies behind the neck (opposite the mask): all of it is drawn after the body, masked out where the neck
+  // stands between it and the camera (the neck's projected outline above the shoulder), so only the loop that shows past
+  // the neck and its root on the back of the shoulder are seen
+  const back = [], front = [], SS = { add: (z, d) => front.push({ z, d }) };
   tube3d(f, SS, O, s => h3.at(s), (s, ph) => { const a = 0.0034 * u, b = 0.0062 * u * (1 - 0.15 * Math.sin(Math.PI * s)); return a * b / Math.sqrt(Math.pow(b * Math.cos(ph), 2) + Math.pow(a * Math.sin(ph), 2)); },
     (n, s, ph, p) => glaze(n, p, 0, 0), { ns: 80, np: 24, ref: () => side, ink: 4.5, back: 6 });
   back.sort((a, b) => a.z - b.z).forEach(x => x.d());
   const vis = body.quads.filter(qd => qd.n[2] > -0.01);
   inkUnder(f, O, vis, 5.5); fills(f, O, vis);
+  fills(f, O, fine.quads.filter(qd => qd.n[2] > -0.01));
   // salt-glaze pitting (orange peel) and iron speckles: fine grain, then a scatter of small dark specks
   grainOn(f, vis, P, { freq: 0.7, amt: 0.3, amtL: 0.18, seed: 95 });
   { let g = ''; for (let i = 0; i < 70; i++) { const a = Math.PI * (0.05 + 0.9 * rn()), y = 0.006 + rn() * 0.1, n = bN(a, y); if (n[2] < 0.25) continue; const c = P(bS(a, y)), z = SO.w(0.8 + rn() * rn() * 2.2);
       g += `<path d="${SO.pd(Array.from({ length: 5 }, (_, m) => { const t = m / 5 * Math.PI * 2 + rn(); return [c[0] + Math.cos(t) * z, c[1] + Math.sin(t) * z * 0.8]; }))}" fill="#160a04" opacity="${f1((0.5 + 0.4 * rn()) * 100) / 100}"/>`; } f.raw(g); }
 
   // the beard stands proud: a soft shadow along its right-hand and lower edge on the glaze
-  { const ed = []; for (let k3 = 0; k3 <= 50; k3++) { const t = k3 / 50, y = yB0 - t * (yB0 - yB1), a = aM + Sx(t) - bw(t) * 0.98; ed.push(P(bS(a, y))); }
+  { const ed = []; for (let k3 = 0; k3 <= 50; k3++) { const t = k3 / 50, y = yB0 - t * (yB0 - yB1), a = aM + (Sx(t) - wB(t) * 0.98) / prof(y); ed.push(P(bS(a, y))); }
     f.raw(`<path d="${SO.sm(ed.slice(3), false)}" stroke="#120802" stroke-width="${SO.w(5)}" fill="none" stroke-linecap="round" opacity="0.5" transform="translate(${SO.w(2)},${SO.w(2)})" filter="url(#${blurF(f, SO.w(2), 'bsh')})"/>`); }
   // the grooves between the locks: traced on the surface (each follows the S of its locks), a dark line in the groove
   // and the next lock's lit upper-left edge beside it, only where the beard stands proud and faces us
   { let dk = '', lt = ''; for (let m2 = -8; m2 <= 8; m2++) { const run = [], runs = [];
-      for (let k3 = 0; k3 <= 60; k3++) { const t = k3 / 60, y = yB0 - t * (yB0 - yB1), da = Sx(t) + 0.11 * (m2 + 0.5 - 0.25 * Math.sin(t * 9)), a = aM + da, h = beard(y, a), n = bN(a, y);
+      for (let k3 = 0; k3 <= 60; k3++) { const t = k3 / 60, y = yB0 - t * (yB0 - yB1), X = Sx(t) + 0.0044 * (m2 + 0.5 - 0.25 * Math.sin(t * 9)), a = aM + X / prof(y), h = beard(y, a), n = bN(a, y);
         if (h > 0.0016 && n[2] > 0.08) run.push(P(bS(a, y))); else if (run.length) { if (run.length > 3) runs.push(run.slice()); run.length = 0; } }
       if (run.length > 3) runs.push(run.slice());
       for (const r of runs) { dk += `<path d="${SO.sm(r, false)}" stroke="#140a04" stroke-width="${SO.w(2.2)}" fill="none" stroke-linecap="round" opacity="0.75"/>`; lt += `<path d="${SO.sm(r.map(([x, y2]) => [x + SO.w(2.4), y2 + SO.w(0.8)]), false)}" stroke="#c8925e" stroke-width="${SO.w(1.6)}" fill="none" stroke-linecap="round" opacity="0.55"/>`; } }
     f.raw(`<g filter="url(#${blurF(f, SO.w(0.5), 'bg')})">${lt}${dk}</g>`); }
+  // the mask's pooled-glaze lines: under the brow, the lid edges, the nose's shaded side, under the moustache, the
+  // mouth; each laid on the surface by (X, Y) and drawn only where it faces us
+  { const onM = (X, Y) => { const y = yM + Y, a = aM + X / prof(y); return { p: P(bS(a, y)), n: bN(a, y) }; };
+    const stroke = (pts, w, col, op) => { const run = []; let g = ''; for (const [X, Y] of pts) { const m = onM(X, Y); if (m.n[2] > 0.12) run.push(m.p); else { if (run.length > 2) g += `<path d="${SO.sm(run, false)}" stroke="${col}" stroke-width="${SO.w(w)}" fill="none" stroke-linecap="round" opacity="${op}"/>`; run.length = 0; } }
+      if (run.length > 2) g += `<path d="${SO.sm(run, false)}" stroke="${col}" stroke-width="${SO.w(w)}" fill="none" stroke-linecap="round" opacity="${op}"/>`; return g; };
+    const line = (fn, n = 24) => Array.from({ length: n + 1 }, (_, i) => fn(i / n));
+    let g = '';
+    for (const sg of [-1, 1]) { g += stroke(line(t => { const X = sg * (0.0012 + 0.0098 * t); return [X, browY(X) - 0.0021]; }), 2.4, '#0e0602', 0.85);
+      g += stroke(line(t => { const X = sg * 0.0049 + (t - 0.5) * 0.0044; return [X, 0.0011 + 0.0007 - 0.0005 * Math.pow((X - sg * 0.0049) / 0.0024, 2) - 0.00025]; }), 2, '#0e0602', 0.8); }
+    g += stroke(line(t => [0.0016 + 0.0012 * t, 0.002 - 0.0092 * t]), 1.6, '#160a04', 0.55);
+    for (const m of mous) g += stroke(m.map(([X, Y]) => [X, Y - 0.0013]), 1.8, '#0e0602', 0.75);
+    g += stroke(line(t => [-0.003 + 0.006 * t, -0.0121 - 0.0004 * Math.sin(Math.PI * t)]), 2.2, '#0a0402', 0.9);
+    f.raw(`<g filter="url(#${blurF(f, SO.w(0.4), 'ml')})">${g}</g>`); }
   // the glaze's hard window highlight on the belly's lit side, and a small one on the shoulder and the collar
-  specStreak(f, O, bS, bN, 0.018, 0.058, 6, { min: 0.84, glow: 14, glowCol: '#f4dcc4' });
-  specStreak(f, O, bS, bN, 0.064, 0.082, 3.5, { min: 0.8, glow: 8, glowCol: '#f4dcc4' });
-  front.sort((a, b) => a.z - b.z).forEach(x => x.d());
+  // the window highlight: on the belly's lit side, searched only on bare glaze (off the beard), so it never crosses it
+  { const H = V.norm(V.add(K.L3, [0, 0, 1])), sm = [];
+    for (let i = 0; i <= 20; i++) { const y = 0.016 + 0.034 * i / 20; let best = -2, ba = 0; for (let a = Math.PI * 0.5; a < Math.PI * 1.1; a += 0.01) { if (beard(y, a) > 0 || beard(y, a + 0.12) > 0) continue; const dd = V.dot(bN(a, y), H); if (dd > best) { best = dd; ba = a; } } sm.push([y, ba, best]); }
+    const pts = sm.filter(v => v[2] > 0.8).map(([y, a]) => P(bS(a, y)));
+    if (pts.length > 2) { const n = pts.length; let g = `<path d="${SO.sm(pts, false)}" stroke="#f4dcc4" stroke-width="${SO.w(12)}" fill="none" stroke-linecap="round" opacity="0.4" filter="url(#${blurF(f, SO.w(4.5), 'sg')})"/>`;
+      for (let i = 0; i < n - 1; i++) g += `<path d="M${f1(pts[i][0])} ${f1(pts[i][1])} L${f1(pts[i + 1][0])} ${f1(pts[i + 1][1])}" stroke="#fffaf4" stroke-width="${f1(SO.w(0.4 + 4.6 * Math.sin(Math.PI * (i + 0.5) / (n - 1))))}" stroke-linecap="round" opacity="0.9"/>`;
+      f.raw(g); } }
+  { const ring = y => Array.from({ length: 96 }, (_, i) => { const a = i / 96 * Math.PI * 2; return P(L(Math.cos(a) * (prof(y) + 0.0003), y, Math.sin(a) * (prof(y) + 0.0003))); });
+    const lft = [], rgt = []; let top = [], bot = [];
+    for (let y = 0.083; y <= 0.1346; y += 0.0015) { const r = ring(y); lft.push(r.reduce((m, p) => p[0] < m[0] ? p : m)); rgt.push(r.reduce((m, p) => p[0] > m[0] ? p : m)); }
+    const r1 = ring(0.1345), r0 = ring(0.083), cy1 = r1.reduce((m, p) => m + p[1] / r1.length, 0), cy0 = r0.reduce((m, p) => m + p[1] / r0.length, 0);
+    top = r1.filter(p => p[1] <= cy1).sort((p1, p2) => p2[0] - p1[0]); bot = r0.filter(p => p[1] >= cy0).sort((p1, p2) => p1[0] - p2[0]);
+    const neck = [...bot, ...rgt, ...top, ...lft.slice().reverse()], mk = `rl6nk${f.o.seed}`;
+    f.defs.push(`<mask id="${mk}" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${SO.pd(neck)}" fill="#000"/></mask>`);
+    f.raw(`<g mask="url(#${mk})">`); front.sort((a, b) => a.z - b.z).forEach(x => x.d()); f.raw('</g>'); }
   // the cork, driven into the mouth and standing 9 mm proud, its top seen a little from above
   const corkR = curve([[0.127, 0.0114], [0.132, 0.0116], [0.138, 0.0112], [0.1425, 0.0106], [0.1435, 0.0094], [0.1442, 0.006], [0.1445, 0.0]]);
   const cork = lathe3(L, (y, a) => corkR(y) * (1 + 0.04 * Math.sin(a * 2 + 1) + 0.02 * noise2(a * 5, y * 200, 97)), 0.127, 0.1445, 120, 24, (n, a, y) => { const l = K.lumOf(n); return l > 0.6 ? mix('#9a7c58', '#d2b48a', (l - 0.6) / 0.4) : mix('#3e2c1a', '#9a7c58', l / 0.6); });

@@ -16,8 +16,8 @@ Files for this round (paths given in the round paragraph below):
 - Nothing cut off by the canvas edge. A soft cast shadow below.
 - Turned about a quarter from straight-on, not perfectly centred or upright.
 - Read at 22 px: a stranger names the object in one second. Check the 3x hard-pixel view.
-- No accidental eye shapes anywhere (an oval or ring round a darker centre, concentric rings): eyes belong to the void worlds only. Judge this at 22 and 48 px especially.
-- Red only for blood, doom and rubric. Gold only on holy things (and coins). Embers orange (178,86,26), never red.
+- No accidental eye shapes anywhere (an oval or ring round a darker centre, concentric rings): a real eye on an object that has one (a figurehead, mask, bellarmine face, skull) is allowed; the void worlds are only the eye-dominant place. Judge this at 22 and 48 px especially.
+- Red only for blood, doom and rubric. Gold is a gradient: holy things most gold; wealth and power objects (rulers' things, coins) may be gold; ordinary working objects brass, bronze or iron. Embers orange (178,86,26), never red.
 - No icons or glyphs standing in for things (no asterisk snowflakes, no rows of identical dots, no letters).
 - Look like the owner looks: for each element ask what it is, what holds it, whether its edge follows the surface, what it could be mistaken for, whether anything floats, clips or is the wrong scale.
 - Two relics in the set must not read alike at 22 px (several candles, nails, rings and vessels exist in the set; each needs its own silhouette).

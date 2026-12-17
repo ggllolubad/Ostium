@@ -47,5 +47,6 @@
 - F36 Anything glowing on the background with no source (a halo off a pot) reads as an error: glow only round what makes the light.
 
 ## House rules (always)
-- Gold only holy/coins; red only blood, doom, rubric; embers orange. No accidental eye shapes (round with darker centre, pale ring round dark, concentric rings).
+- Gold is a gradient, not a ban: holy things are the most gold, wealth and power objects (rulers' things, coins, rich men's tools) may be gold, ordinary working objects lean to brass, bronze and iron. Gold should be earned by the object's story. Red only blood, doom, rubric; embers orange.
+- Eyes: the void worlds are eye-dominant, but an eye may appear anywhere the object really has one (a figurehead, a mask, a bellarmine, a skull, a fish). What stays out is the ACCIDENTAL eye shape: a ring or oval round a darker centre on something not meant to have an eye (a lens, coin, bowl or drum head seen face-on), because it pulls the eye at small sizes and breaks the read.
 - Header matches code (pose numbers, which parts exist).

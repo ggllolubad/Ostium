@@ -100,3 +100,6 @@ Source: the Claude Doc 'Ostium relics: the new set' (2026-12-16). 79 relics. Ids
 - **rl_weeping_icon** (Weeping Icon; Uncommon). Effect: Every hero heals 2 and gains 3 stress each round. Look: Small painted wooden icon of a saint, a dark tear stain. **Look change:** Holy: gold ground and halo allowed.
 - **rl_gamblers_teeth** (Gambler's Teeth; Rare). Effect: +1 vigour every round; every foe has 2 Might. Look: A handful of human teeth tied in a cloth, two of them gold. **Look change:** Two teeth capped in tin and silver instead of gold (gold only on holy things and coins).
 - **rl_martyrs_chain** (Martyr's Chain; Rare). Effect: Hits deal 3 more; heroes cannot be healed in fights. Look: Short heavy chain, a broken shackle at one end.
+
+## Reverted look changes (Cole, 2026-12-17: gold is a gradient; real eyes allowed outside the void)
+These five go back to their ORIGINAL look lines: rl_figureheads_eye (the carved eye, not a hand; name stays Figurehead's Eye), rl_drowned_kings_signet (gold, weed still dropped), rl_witch_bottle (bearded face on the front), rl_charnel_lamp (skull lamp with light in the eye holes), rl_gamblers_teeth (two gold teeth). Brief: /tmp/rl/redo5_brief.md.

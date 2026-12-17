@@ -1,5 +1,5 @@
 // Hoard relics (one per world's ruler; relic doc 2026-12-16). Each reads a little richer than the general relics: a
-// world's material, a jewel or fine work, never gold unless the thing is holy (house rule: gold only on holy things).
+// world's material, a jewel or fine work, gold where the object earns it (house rule, loosened 2026-12-17: gold is a gradient, holy things most gold, wealth and power objects may be gold).
 'use strict';
 const K = require('./rl_kit');
 const { FA, SO, mix, INK, f1, ellP, part, FX } = K;
@@ -7,22 +7,52 @@ const { def, turned } = FA;
 
 const { envCol, envOver, convexHull, SILVER } = K;   // moved into rl_kit.js (shared) by the director
 
-// ---- THE DROWNED KING'S SIGNET (Drowned Kingdom). Look change: heavy SILVER, sea-blackened (gold is for holy things).
+// ---- THE DROWNED KING'S SIGNET (Drowned Kingdom). Original look line restored (2026-12-17: gold is a gradient, and a
+// drowned king's signet is a ruler's thing, so it is gold): heavy GOLD, crusted with barnacles and green verdigris, a
+// drowned crown on its bezel. The weed stays dropped (at icon size every weed tried read as string).
 // 3D (rule 7): a real ring of radius R, its band swelling at the shoulders into a heavy oval bezel on top (a thick head
 // with a real side wall). Pose {yaw 34, tilt 30, roll -34}: the hole turned toward the right, looked down on a little so
-// the bezel's face shows, the whole ring leaned. Silver is shaded by reflection (envCol): sky-lit greys on the faces
-// that look up, a hard dark horizon band, darker ground below, a white spec line where the band's crown meets the key;
-// the inside of the band is the same metal in its own shadow (mid grey, never cream). Anchors: the band's centre
-// circle; the bezel on the band's top point, its face normal the band's outward normal there; the intaglio (a crown
-// over two parallel wave grooves that never cross) laid in the face's own axes and stood upright on screen; a cluster
-// of acorn barnacles on the near shank's lower outer surface (the side that lay up in the sea), each a squat volcano of ten
-// ridged wall plates and a closed top with a jagged slit, built in 3D on the band's normal and projected, a dark
-// tarnish crust creeping from them along the band. Shading: smooth sea-blackened silver (SEA). The look line's wrack was dropped (at icon size it read as string).
-// Layers: band and bezel, depth-sorted > tarnish crust > barnacles far to near.
-// sea-blackened silver: the cool silver ramp darkened by tarnish, shaded smoothly (no stepped bands), a hard spec kept
-const SEA = { smooth: true, sky: '#8a949a', sky2: '#b6bec4', mid: '#565e64', hor: '#14171a', gnd: '#2c3236', gnd2: '#3a4146', spec: '#f4f8fa', specAt: 0.9 };
+// the bezel's face shows and leads, the whole ring leaned (never a plain ring round a dark centre). Gold is shaded by
+// reflection (dgold: envCol's model with its own ramp): a pale sky band where the reflected ray looks up, a hard dark horizon band,
+// warm darker ground below, a hard white spec where the band's crown meets the key; the inside of the band is the same
+// gold in its own shadow. The bezel's flat face carries the same three bands as a stepped gradient down its own axis
+// (pale sky behind the crown, a hard dark horizon band between crown and waves, warm ground behind the waves). Anchors: the band's centre circle; the bezel on the band's top point, its face normal the band's outward
+// normal there; the intaglio (a crown over two parallel wave grooves that never cross: the drowned crown) laid in the
+// face's own axes and stood upright on screen; a cluster of acorn barnacles on the near
+// shank's lower outer surface (the side that lay up in the sea), each a squat volcano of ten ridged wall plates and a
+// closed top with a jagged slit, built in 3D on the band's normal and projected. Verdigris only where the sea's grime
+// lodges: a low, lumpy crust (overlapping irregular blobs hugging a measured edge, breaking up along it by a slow noise,
+// a dark bed under it, fine pale and dark grain, a faint lit upper lip) along the two edges of the band's flat side face
+// toward us, along the outer rims beside the barnacles, and in breaks round the bezel's foot where it joins the band; a
+// little lodged in the crown's recess (which is a dark cut with a lit lower lip, not a filled shape). The bezel's drum
+// wall mirrors the room as vertical stripes by the reflected ray's azimuth (a pale window, a dimmer one, dark between).
+// The band's flat side face (the rim toward us) is repainted the same way, domed slightly across its width so the
+// bands run along it. The reflection's two hard edges are also traced along the band's outer face from the same normals: the sky line (a
+// hard pale streak where the reflected ray climbs highest) and the horizon line (a hard dark streak where it crosses
+// the horizon), only where that face looks at us and away from the bezel.
+// Layers: band and bezel (drum wall, face, intaglio, verdigris in the crown's recess), depth-sorted > the side face by
+// reflection > the band's sky and horizon lines > verdigris crust (rims, side-face edges, bezel foot) > barnacles far
+// to near.
+// gold mirrors its room: a ramp on the reflected ray's elevation e (a dark floor, a lit band of floor toward the
+// window, a hard dark band where the dark room's horizon sits, a little below level, then a warm mid that climbs to a
+// pale sky) and a hard white spec where the reflected ray meets the key (rl_kit envCol's model, with a
+// longer mid ramp so the large front faces of the band carry a gradient instead of one flat colour)
+const DGOLD_ST = [[-1, '#3e2406'], [-0.66, '#5a360a'], [-0.46, '#b8842a'], [-0.34, '#d6a444'], [-0.25, '#8a5814'], [-0.19, '#2a1404'], [-0.1, '#2a1404'], [-0.05, '#a06c1c'], [0.1, '#c8942e'], [0.3, '#ecc464'], [0.48, '#f8dc8c'], [1, '#fff2c8']];
+const dgold = (n, occl = 1) => { const nn = K.V.norm(n), r = [2 * nn[2] * nn[0], 2 * nn[2] * nn[1], 2 * nn[2] * nn[2] - 1], e = -r[1], sp = K.V.dot(K.V.norm(r), K.L3);
+  let k = 0; while (k < DGOLD_ST.length - 2 && e > DGOLD_ST[k + 1][0]) k++; const t = Math.max(0, Math.min(1, (e - DGOLD_ST[k][0]) / (DGOLD_ST[k + 1][0] - DGOLD_ST[k][0])));
+  let c = mix(DGOLD_ST[k][1], DGOLD_ST[k + 1][1], t); if (sp > 0.86) c = mix(c, '#ffffff', Math.min(1, (sp - 0.86) / 0.02)); return occl < 1 ? mix(c, '#140a02', 1 - occl) : c; };
+// band3d `over` with dgold (the same quads as K.envOver; its crown can be rounder than band3d's own, so the band's
+// cross-section reads as a rounded D and carries sky, horizon and ground across its width)
+const dgoldOver = (R, hAt, thAt, pose, N = 320, ST = 26, crown = 0.75) => { const ax = K.V.rot([0, 0, 1], pose);
+  return (tm, outer, P, n, at) => { const t0 = tm - Math.PI / N, t1 = tm + Math.PI / N, rr = t => outer ? thAt(t) : 0, sgn = outer ? 1 : -1; let g = '';
+    for (let k = 0; k < ST; k++) { const v0 = -1 + 2 * k / ST, v1 = -1 + 2 * (k + 1) / ST, vm = (v0 + v1) / 2;
+      const q4 = [at(t0, rr(t0), v0 * hAt(t0) / 2), at(t1, rr(t1), v0 * hAt(t1) / 2), at(t1, rr(t1), v1 * hAt(t1) / 2), at(t0, rr(t0), v1 * hAt(t0) / 2)].map(P);
+      const nn = K.V.add(K.V.mul(n, sgn * Math.cos(vm * crown)), K.V.mul(ax, Math.sin(vm * crown) * (outer ? 1 : -1))), col = dgold(nn, outer ? 1 : 0.72);
+      g += `<path d="${SO.pd(q4)}" fill="${col}" stroke="${col}" stroke-width="${SO.w(1.4)}" stroke-linejoin="round"/>`; }
+    return g; }; };
+const VERD = { bed: '#16261e', body: '#4e8270', lit: '#9cc8b4', dk: '#2a4a3c' };
 def('rl_drowned_kings_signet', { size: 0.3, Yc: 0.1, look: 0.1, set: { rot: 0 }, draw({ f, u, q, v }) {
-  const r = K.rngOf(41), ag = SO.mat('#6a737a', 'metal', { lit: '#d4dce2', shade: '#22272b' }), V = K.V;
+  const r = K.rngOf(41), ag = SO.mat('#a8761e', 'metal', { lit: '#f0d080', shade: '#3a2208' }), V = K.V;
   const O = q(0, 0.09), R = 0.055 * u, pose = { yaw: 34, tilt: 30, roll: -34 };
   const top = -Math.PI / 2, near = t => { const d = Math.atan2(Math.sin(t - top), Math.cos(t - top)); return Math.max(0, 1 - Math.abs(d) / 1.25); };
   const hAt = t => (0.021 + 0.026 * Math.pow(near(t), 1.3)) * u, thAt = t => (0.011 + 0.012 * Math.pow(near(t), 1.1)) * u;
@@ -35,52 +65,110 @@ def('rl_drowned_kings_signet', { size: 0.3, Yc: 0.1, look: 0.1, set: { rot: 0 },
     for (let k = 0; k < M; k++) { const s0 = k / M * Math.PI * 2, s1 = (k + 1) / M * Math.PI * 2, sm = (s0 + s1) / 2;
       const nn = V.norm(V.add(V.mul(tg, Math.cos(sm) / A), V.mul(ax, Math.sin(sm) / B))); if (nn[2] < -0.02) continue;
       // the wall is a short upright drum: one colour per column from its normal (smooth vertical reflection stripes)
-      const qd = [face(s0, 1, C0), face(s1, 1, C0), face(s1), face(s0)].map(Pq), col = envCol(nn, SEA);
+      // the drum wall reflects the room round it: its own vertical stripes by the reflected ray's azimuth (a pale window
+      // to the upper left, a dimmer one to the right, the dark room between), over the ramp's colour
+      const rf = [2 * nn[2] * nn[0], 2 * nn[2] * nn[1], 2 * nn[2] * nn[2] - 1], az = Math.atan2(rf[0], rf[2]);
+      let col = dgold(nn); col = az < -0.55 && az > -1.5 ? mix(col, '#fff0c0', 0.65) : az > 0.35 && az < 0.75 ? mix(col, '#e8be60', 0.5) : (az > -0.3 && az < 0.25) || az > 1.05 ? mix(col, '#2a1404', 0.75) : col;
+      const qd = [face(s0, 1, C0), face(s1, 1, C0), face(s1), face(s0)].map(Pq);
       g += `<path d="${SO.pd(qd)}" fill="${col}" stroke="${col}" stroke-width="${SO.w(1.4)}"/>`; }
     // the wall's top arris catches the light along its near edge
-    g += `<path d="${SO.sm(Array.from({ length: 20 }, (_, k) => Pq(face(Math.PI * 0.15 + k / 19 * Math.PI * 0.75, 1.0, V.add(Cf, V.mul(n0, -0.003 * u))))), false)}" fill="none" stroke="#dfe6ea" stroke-width="${SO.w(2.4)}" opacity="0.8"/>`;
+    g += `<path d="${SO.sm(Array.from({ length: 20 }, (_, k) => Pq(face(Math.PI * 0.15 + k / 19 * Math.PI * 0.75, 1.0, V.add(Cf, V.mul(n0, -0.003 * u))))), false)}" fill="none" stroke="#fff0c0" stroke-width="${SO.w(2.4)}" opacity="0.85"/>`;
     const base = Array.from({ length: 64 }, (_, k) => Pq(face(k / 64 * Math.PI * 2, 1, C0)));
     f.raw(g + `<path d="${SO.pd(base)}" fill="none" stroke="${INK}" stroke-width="${SO.w(5.5)}"/>`);
-    // the face: polished flat silver catching the sky, lighter toward the key (upper left), never a dark oval in a rim
+    // the face: polished flat gold catching the sky, lighter toward the key (upper left), never a dark oval in a rim
     const fp = Array.from({ length: 64 }, (_, k) => Pq(face(k / 64 * Math.PI * 2))), fd = SO.pd(fp), b = K.E.bbox(fp), gid = `rlg${f.o.seed}b`;
-    f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f1(b[0])}" y1="${f1(b[1])}" x2="${f1(b[2])}" y2="${f1(b[3])}"><stop offset="0" stop-color="#e2e8ec"/><stop offset="0.35" stop-color="#b4bec6"/><stop offset="0.62" stop-color="#8a949c"/><stop offset="1" stop-color="#5c656c"/></linearGradient>`);
+    const cand = [[tg, A], [V.mul(tg, -1), A], [ax, B], [V.mul(ax, -1), B]], dn = cand.reduce((a, b) => b[0][1] > a[0][1] ? b : a), rt = cand.find(c => Math.abs(V.dot(c[0], dn[0])) < 0.01 && c[0][0] > 0) || cand[0];
+    const F2 = (x, y) => Pq(V.add(Cf, V.add(V.mul(rt[0], x * rt[1] * 0.95), V.mul(dn[0], y * dn[1] * 0.95))));
+    const gA = F2(-0.12, -1.05), gB = F2(0.12, 1.05); f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f1(gA[0])}" y1="${f1(gA[1])}" x2="${f1(gB[0])}" y2="${f1(gB[1])}"><stop offset="0.05" stop-color="#fff4c8"/><stop offset="0.3" stop-color="#f0c866"/><stop offset="0.56" stop-color="#c89430"/><stop offset="0.585" stop-color="#2e1804"/><stop offset="0.64" stop-color="#2e1804"/><stop offset="0.665" stop-color="#946018"/><stop offset="1" stop-color="#b47c26"/></linearGradient>`);
     f.raw(`<path d="${fd}" fill="url(#${gid})"/>`);
     // the intaglio, cut in: a crown over two parallel waves. Light from the upper left leaves each cut's upper wall in
     // shade (dark) and catches its lower lip (a lit line just below)
-    const cand = [[tg, A], [V.mul(tg, -1), A], [ax, B], [V.mul(ax, -1), B]], dn = cand.reduce((a, b) => b[0][1] > a[0][1] ? b : a), rt = cand.find(c => Math.abs(V.dot(c[0], dn[0])) < 0.01 && c[0][0] > 0) || cand[0];
-    const F2 = (x, y) => Pq(V.add(Cf, V.add(V.mul(rt[0], x * rt[1] * 0.95), V.mul(dn[0], y * dn[1] * 0.95))));
     const crown = [[-0.56, 0.12], [-0.62, -0.46], [-0.34, -0.16], [-0.18, -0.6], [0, -0.22], [0.18, -0.6], [0.34, -0.16], [0.62, -0.46], [0.56, 0.12]];
     const waves = [0.34, 0.6].map(y => Array.from({ length: 21 }, (_, i) => [-0.52 + i * 0.052, y + 0.06 * Math.sin(i * 0.78)]));
     const cut = (pts, cl, wd) => { const mp = dy => pts.map(([x, y]) => { const p = F2(x, y); return [p[0] + dy * 0.4, p[1] + dy]; });
       const d = cl ? SO.pd(mp(0)) : SO.sm(mp(0), false), dl = cl ? SO.pd(mp(SO.w(2.6))) : SO.sm(mp(SO.w(2.6)), false);
-      return `<path d="${dl}" fill="none" stroke="#f4f8fa" stroke-width="${SO.w(2.2)}" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/><path d="${d}" fill="${cl ? '#2c3236' : 'none'}" stroke="#101416" stroke-width="${SO.w(wd)}" stroke-linejoin="round" stroke-linecap="round"/>`; };
+      return `<path d="${dl}" fill="none" stroke="#fff2c4" stroke-width="${SO.w(2.2)}" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/><path d="${d}" fill="${cl ? '#2e1a06' : 'none'}" stroke="#1a0e04" stroke-width="${SO.w(wd)}" stroke-linejoin="round" stroke-linecap="round"/>`; };
     f.raw(cut(crown, true, 3.8) + cut(waves[0], false, 4) + cut(waves[1], false, 4));
-    // black sea-tarnish caught round the cut edge and the face's lower rim
-    K.grime(f, r, fd, [[...F2(-0.7, 0.75), SO.w(14)], [...F2(0.72, 0.7), SO.w(12)], [...F2(0.1, 0.92), SO.w(10)]], '#101214', 0.55);
+    // the crown's recess: dark, its lower lip lit (above), verdigris lodged only in its lowest corners and the deepest
+    // points between the crown's tines
+    { const cd = SO.pd(crown.map(([x, y]) => F2(x, y))); K.grime(f, r, cd, [[...F2(-0.5, 0.06), SO.w(5)], [...F2(0.48, 0.04), SO.w(4)], [...F2(-0.02, -0.14), SO.w(3)]], VERD.body, 0.85); }
+    // verdigris lodged in the cuts and along the face's lower rim (the sea's green, never black)
+    K.grime(f, r, fd, [[...F2(-0.86, 0.72), SO.w(7)], [...F2(0.84, 0.62), SO.w(6)], [...F2(0.2, 0.98), SO.w(5)]], VERD.body, 0.8);
+    K.grime(f, r, fd, [[...F2(-0.88, 0.76), SO.w(3)], [...F2(0.82, 0.66), SO.w(2.5)]], VERD.lit, 0.7);
     // a hard spec along the face's lit edge, the face's ink
     f.raw(`<path d="${SO.sm(Array.from({ length: 12 }, (_, k) => Pq(face(Math.PI * 0.98 + k / 11 * Math.PI * 0.5, 0.93))), false)}" fill="none" stroke="#ffffff" stroke-width="${SO.w(3.4)}" stroke-linecap="round"/>`);
     f.raw(`<path d="${fd}" fill="none" stroke="${INK}" stroke-width="${SO.w(6)}" stroke-linejoin="round"/>`);
   } };
-  const RB = K.band3d(f, O, R, hAt, thAt, pose, ag, { extra: [bezel], ink: 5.5, over: envOver(SEA, R, hAt, thAt, pose) });
+  const RB = K.band3d(f, O, R, hAt, thAt, pose, ag, { extra: [bezel], ink: 5.5, over: dgoldOver(R, hAt, thAt, pose, 320, 26, 1.45) });
+  // the band's side face (the flat rim facing us, which band3d shades with one cel per segment) repainted by reflection:
+  // slightly domed across its width (its normal turns from the axis toward the inside edge and the outside edge), so
+  // it carries the floor band, the dark horizon band and the sky across it; kept inside its inked rims and off the bezel
+  { const sd = RB.ax[2] > 0 ? 1 : -1, axs = K.V.mul(RB.ax, sd); let g = '';
+    if (axs[2] > 0.05) for (let i = 0; i < 240; i++) { const t0 = i / 240 * Math.PI * 2, t1 = (i + 1.1) / 240 * Math.PI * 2, tm = (t0 + t1) / 2; if (near(tm) > 0.02) continue;
+      for (let k = 0; k < 10; k++) { const a0 = 0.08 + 0.84 * k / 10, a1 = 0.08 + 0.84 * (k + 1) / 10, am = (a0 + a1) / 2, rad = K.V.rot([Math.cos(tm), Math.sin(tm), 0], pose);
+        const nn = K.V.norm(K.V.add(K.V.mul(axs, 1), K.V.mul(rad, (am - 0.5) * 1.6))), col = dgold(nn);
+        const q4 = [RB.at(t0, a0 * thAt(t0), sd * hAt(t0) / 2), RB.at(t1, a0 * thAt(t1), sd * hAt(t1) / 2), RB.at(t1, a1 * thAt(t1), sd * hAt(t1) / 2), RB.at(t0, a1 * thAt(t0), sd * hAt(t0) / 2)].map(RB.P);
+        g += `<path d="${SO.pd(q4)}" fill="${col}" stroke="${col}" stroke-width="${SO.w(1.3)}"/>`; } }
+    f.raw(g); }
+  // the reflection's hard edges along the band's outer face, found from the same crowned normals: for each t where the
+  // outer face looks at us, the sky line (where the reflected ray climbs highest, if it climbs above the dark band) as a
+  // hard pale streak, and the horizon line (the middle of the dark band) as a hard dark streak
+  { const axn = RB.ax, runs = { sky: [], hor: [] }, seg = { sky: [], hor: [] };
+    const eOf = nn => { const v = K.V.norm(nn); return -(2 * v[2] * v[1]); };
+    for (let i = 0; i <= 200; i++) { const t = i / 200 * Math.PI * 2, n = RB.nrm(t); let best = null, hz = null;
+      for (let k = 0; k <= 40; k++) { const vm = -0.9 + 1.8 * k / 40, nn = K.V.add(K.V.mul(n, Math.cos(vm * 1.45)), K.V.mul(axn, Math.sin(vm * 1.45))), e = eOf(nn);
+        if (nn[2] > 0.15 && (!best || e > best.e)) best = { e, vm }; if (k && hz === null) { const vp = vm - 1.8 / 40, np = K.V.add(K.V.mul(n, Math.cos(vp * 1.45)), K.V.mul(axn, Math.sin(vp * 1.45))), ep = eOf(np); if ((ep + 0.13) * (e + 0.13) < 0 && nn[2] > 0.2) hz = vm; } }
+      const vis = n[2] > 0.1 && near(t) < 0.3;
+      for (const [key, ok, vm] of [['sky', vis && best && best.e > -0.04, best && best.vm], ['hor', vis && hz !== null, hz]]) {
+        if (ok) seg[key].push(RB.P(RB.at(t, thAt(t), vm * hAt(t) / 2))); else { if (seg[key].length > 4) runs[key].push(seg[key]); seg[key] = []; } } }
+    for (const key of ['sky', 'hor']) if (seg[key].length > 4) runs[key].push(seg[key]);
+    let g = ''; for (const r2 of runs.hor) g += `<path d="${SO.sm(r2, false)}" stroke="#241002" stroke-width="${SO.w(3.4)}" fill="none" stroke-linecap="round" opacity="0.75"/>`;
+    for (const r2 of runs.sky) g += `<path d="${SO.sm(r2, false)}" stroke="#fff2c8" stroke-width="${SO.w(2.6)}" fill="none" stroke-linecap="round" opacity="0.9"/>`;
+    f.raw(g); }
   // the barnacles: on the near shank's lower outer surface (t 166 to 208 degrees round the band, facing down-left and a
   // little toward us), each stood along the band's normal there and projected, so we see their ridged walls side-on and
   // their closed tops as narrow ellipses with the jagged slit where the top plates meet.
   const bs = [[176, -0.1, 0.011], [187, 0.45, 0.0075], [184, -0.6, 0.0055], [194, -0.15, 0.0068], [168, 0.55, 0.006], [163, -0.5, 0.004], [199, 0.55, 0.0035], [203, -0.4, 0.003], [171, 0.15, 0.0042], [190, 0.1, 0.0032], [157, 0.1, 0.0034], [208, 0.1, 0.0025]];
-  const crustPts = [];
-  for (let i = 0; i <= 16; i++) { const t = (160 + 56 * i / 16) / 180 * Math.PI; crustPts.push(RB.P(RB.at(t, thAt(t) + 0.0015 * u, (0.012 + 0.005 * Math.sin(i * 2.3)) * u))); }
-  for (let i = 16; i >= 0; i--) { const t = (160 + 56 * i / 16) / 180 * Math.PI; crustPts.push(RB.P(RB.at(t, thAt(t) + 0.0015 * u, (-0.011 - 0.005 * Math.sin(i * 1.9)) * u))); }
-  K.grime(f, r, SO.sm(crustPts), crustPts.filter((p, i) => i % 3 === 0).map(p => [p[0], p[1], SO.w(9)]), '#2a2e2a', 0.45);
-  // sea-blackening: dark crusted patches and pitting on the metal (the far shank's inner face, the near shank's outer
-  // face), each an irregular blot following the band (laid along t), pits as small ragged dark nicks with a lit lower lip
-  { const blot = (t0, t1, al0, al1, outer) => { const n = 10, up = [], dn = []; for (let i = 0; i <= n; i++) { const t = (t0 + (t1 - t0) * i / n) * Math.PI / 180, e = Math.sin(Math.PI * i / n);
-        const a0 = al0 + (al1 - al0) * 0.5 - (al1 - al0) * 0.5 * (0.4 + 0.6 * e) * (0.8 + 0.4 * r()), a1 = al0 + (al1 - al0) * 0.5 + (al1 - al0) * 0.5 * (0.4 + 0.6 * e) * (0.8 + 0.4 * r());
-        up.push(RB.P(RB.at(t, outer ? thAt(t) : -0.0004 * u, a0 * hAt(t) / 2))); dn.push(RB.P(RB.at(t, outer ? thAt(t) : -0.0004 * u, a1 * hAt(t) / 2))); }
-      return `<path d="${SO.sm([...up, ...dn.reverse()])}" fill="#0e1012" opacity="0.62"/>`; };
-    let sg = blot(20, 62, -0.7, 0.3, false) + blot(70, 112, -0.2, 0.8, false) + blot(40, 58, 0.4, 0.95, false) + blot(225, 262, -0.6, 0.5, true) + blot(270, 296, -0.9, -0.2, true);
-    for (const [deg, al, sz, outer] of [[38, -0.5, 6, false], [92, 0.55, 4.5, false], [244, 0.2, 5.5, true], [268, -0.6, 3.5, true]]) {
-      const t = deg * Math.PI / 180, c = RB.P(RB.at(t, outer ? thAt(t) : -0.0004 * u, al * hAt(t) / 2)), pts = Array.from({ length: 6 }, (_, k) => { const a2 = k / 6 * Math.PI * 2; return [c[0] + Math.cos(a2) * SO.w(sz) * (0.6 + r() * 0.7), c[1] + Math.sin(a2) * SO.w(sz * 0.6) * (0.6 + r() * 0.7)]; });
-      sg += `<path d="${SO.pd(pts)}" fill="#08090a"/><path d="M${f1(pts[0][0])} ${f1(pts[0][1] + SO.w(1.2))} L${f1(pts[1][0])} ${f1(pts[1][1] + SO.w(1.2))} L${f1(pts[2][0])} ${f1(pts[2][1] + SO.w(1.2))}" stroke="#a8b2b8" stroke-width="${SO.w(1)}" fill="none" opacity="0.8"/>`; }
-    f.raw(sg); }
+  // verdigris: a low, irregular crust lodged in the recesses only (never loose lumps): along the band's two rims where
+  // they meet the edge faces, round the foot of the barnacle cluster, and in the bezel-to-band join. Each run is a thin
+  // strip laid on the surface from a measured line, its free edge ragged (noise), a dark bed line along that edge, the
+  // blue-green crust, fine pale grain in it
+  { const crustRun = (line, inward, w0, seed, patchy = false) => { if (line.length < 3) return ''; const n = line.length, rr = K.rngOf(seed), blobs = [];
+      // the crust: overlapping irregular blobs hugging the measured edge (each pushed inward by part of its radius), their
+      // size following a slow noise along the run that drops to nothing in places (the crust breaks up), so its free
+      // edge is lumpy and uneven, never a strip or a row of teeth
+      for (let i = 0; i < n; i++) { const t = i / (n - 1), env = Math.pow(Math.sin(Math.PI * t), 0.5), v = fb1(i * 0.16, seed), rad = v < (patchy ? 0.5 : 0.18) ? 0 : w0 * 0.5 * env * (patchy ? 0.2 + 0.9 * v : 0.4 + 0.6 * v); if (rad < SO.w(2)) continue;
+        const p = line[i], d = inward[i], c = [p[0] + d[0] * rad * 0.45, p[1] + d[1] * rad * 0.45];
+        blobs.push(Array.from({ length: 9 }, (_, k) => { const a2 = k / 9 * Math.PI * 2 + rr() * 0.3, m = rad * (0.75 + rr() * 0.4); return [c[0] + Math.cos(a2) * m, c[1] + Math.sin(a2) * m * 0.85]; })); }
+      if (!blobs.length) return ''; const all = blobs.map(b2 => SO.sm(b2)).join(' ');
+      let g = `<path d="${blobs.map(b2 => SO.sm(b2.map(([x, y]) => [x + SO.w(1.4), y + SO.w(1.8)]))).join(' ')}" fill="${VERD.bed}" opacity="0.9"/><path d="${all}" fill="${VERD.body}"/>`;
+      let gr = ''; for (let i = 0; i < blobs.length * 4; i++) { const b2 = blobs[Math.floor(rr() * blobs.length)], c = b2.reduce((a2, q2) => [a2[0] + q2[0] / b2.length, a2[1] + q2[1] / b2.length], [0, 0]), q0 = b2[Math.floor(rr() * b2.length)], tt = rr() * 0.8;
+        gr += `<circle cx="${f1(c[0] + (q0[0] - c[0]) * tt)}" cy="${f1(c[1] + (q0[1] - c[1]) * tt)}" r="${f1(SO.w(0.6 + rr() * 1))}" fill="${rr() < 0.6 ? VERD.lit : VERD.dk}" opacity="0.85"/>`; }
+      return g + `<g ${SO.clipTo(f, all)}>${gr}<path d="${blobs.map(b2 => SO.sm(b2.map(([x, y]) => [x - SO.w(1.2), y - SO.w(1.4)]))).join(' ')}" fill="none" stroke="${VERD.lit}" stroke-width="${SO.w(1.2)}" opacity="0.5"/></g>`; };
+    const fb1 = (x, sd) => { const i = Math.floor(x), fx = x - i, h = k => { let v = Math.imul(k + sd * 131, 2654435761) >>> 0; v = (v ^ (v >>> 15)) >>> 0; return (v % 1000) / 1000; }; const sx = fx * fx * (3 - 2 * fx); return h(i) + (h(i + 1) - h(i)) * sx; };
+    // rim patches on the outer face: the visible outer arcs are measured (outer normal toward us, away from the
+    // bezel), and short patches (each its own length and width) are laid along both rims inside them; the inward
+    // direction is the screen direction toward the band's middle line
+    const visT = []; for (let i = 0; i < 360; i++) { const t = i * Math.PI / 180; visT.push(RB.nrm(t)[2] > 0.2 && near(t) < 0.02); }
+    const rimRun = (t0, t1, sd, w0, seed) => { const line = [], inw = [];
+      for (let i = 0; i <= 24; i++) { const td = t0 + (t1 - t0) * i / 24, t = td * Math.PI / 180; if (!visT[((Math.round(td) % 360) + 360) % 360]) return ''; const pr = RB.P(RB.at(t, thAt(t), sd * hAt(t) / 2 * 0.97)), pm = RB.P(RB.at(t, thAt(t), 0)), d = [pm[0] - pr[0], pm[1] - pr[1]], l = Math.hypot(...d) || 1; line.push(pr); inw.push([d[0] / l, d[1] / l]); }
+      return crustRun(line, inw, w0, seed); };
+    let g = ''; { const rr = K.rngOf(97); let k = 0; for (let t0 = 0; t0 < 360; t0 += 9) { if (!visT[t0]) continue; const L = 12 + rr() * 16, sd = rr() < 0.5 ? 1 : -1; if (rr() < 0.45) continue; g += rimRun(t0, t0 + L, sd, SO.w(7 + rr() * 6), 20 + k++); t0 += L; } }
+    // the side face toward us (the flat rim face): crust lodged along its two edges (where it meets the inner and the
+    // outer surface), in short patches round the ring, never wider than 60% of the face
+    { const sdF = RB.ax[2] > 0 ? 1 : -1, rr = K.rngOf(131); let k = 0;
+      const sideRun = (t0, t1, inEdge, w0, seed) => { const line = [], inw = []; let wmin = 1e9;
+        for (let i = 0; i <= 40; i++) { const t = (t0 + (t1 - t0) * i / 40) * Math.PI / 180; if (near(t) > 0.02) return ''; const pe = RB.P(RB.at(t, inEdge ? 0.0002 * u : thAt(t) - 0.0002 * u, sdF * hAt(t) / 2)), po = RB.P(RB.at(t, inEdge ? thAt(t) : 0, sdF * hAt(t) / 2)), d = [po[0] - pe[0], po[1] - pe[1]], l = Math.hypot(...d) || 1; wmin = Math.min(wmin, l); line.push(pe); inw.push([d[0] / l, d[1] / l]); }
+        return crustRun(line, inw, Math.min(w0, wmin * 0.9), seed); };
+      for (let t0 = 0; t0 < 360; t0 += 4) { if (near(t0 * Math.PI / 180) > 0.02) continue; const L = 18 + rr() * 22; if (rr() < 0.3) { t0 += 6; continue; } g += sideRun(t0, t0 + L, rr() < 0.55, SO.w(12 + rr() * 6), 140 + k++); t0 += L; } }
+    // the bezel-to-band join: the bezel drum's foot where it meets the shank (its visible lower arc, in order round
+    // the drum), crust spreading down onto the band
+    { const cen = Pq(C0), runs = []; let line = [];
+      for (let i = 0; i <= 60; i++) { const sv = i / 60 * Math.PI * 2, nn = V.norm(V.add(V.mul(tg, Math.cos(sv) / A), V.mul(ax, Math.sin(sv) / B))), pp = Pq(face(sv, 1, C0));
+        if (nn[2] > 0.1 && pp[1] > cen[1] + SO.w(4)) line.push(pp); else { if (line.length > 3) runs.push(line); line = []; } }
+      if (line.length > 3) runs.push(line);
+      runs.forEach((ln, k) => { g += crustRun(ln, ln.map(pp => { const d = [pp[0] - cen[0], pp[1] - cen[1]], l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l]; }), SO.w(17), 60 + k, true); }); }
+    f.raw(g); }
   const cones3 = bs.map(([deg, al, rb]) => { const t = deg / 180 * Math.PI, a = RB.nrm(t), base = RB.at(t, thAt(t), al * hAt(t) / 2), e1 = V.norm(RB.ax), e2 = V.norm(V.cross(a, e1));
     return { base, a, e1, e2, rb: rb * u * 1.4, z: base[2] }; }).sort((x, y) => x.z - y.z);
   // each barnacle a squat volcano built in 3D: ten wall plates (each a ridge: lit and shaded by its own normal, a fine seam
@@ -967,169 +1055,216 @@ def('rl_stilled_astrolabe_hand', { size: 0.3, Yc: 0.1, look: 0.1, set: { rot: 0 
 } });
 
 
-// ---- FIGUREHEAD'S EYE, drawn as THE FIGUREHEAD'S HAND (Icebound Fleet). Look change: eyes belong to the void worlds,
-// so this is a carved oak hand broken off a ship's figurehead (the id stays rl_figureheads_eye).
-// 3D (rule 7): a right hand, larger than life, carved in oak and painted, its back toward us, reaching up and to the
-// right (the hand's axis 38 degrees above the horizontal), fingers loosely curled: each bends hard at its two outer
-// joints toward the palm (away from us and down), so its middle segment shows short and turned into shade and its tip
-// is tucked out of sight; chiselled flat facets on each finger's lit upper plane and on each knuckle. The thumb (on the upper-left side, a right hand seen from its back) stands out from the base of
-// the palm, curled in the same way. At the lower left the wrist ends in a torn break across the grain, splinters
-// standing out; a square iron spike is driven down through the wrist (its head above, its point out below). The old
-// paint (a sea-weathered cream) is crazed with hairline cracks along the grain and has flaked off in angular chips,
-// showing grained oak. Ice: a glaze with thickness on the
-// faces that look up (the upper edge of the hand, of the thumb and of each finger, the spike's head), short icicles
-// straight down from the lower edges (the little finger's side, the fingertips, the wrist).
-// Anchors: one hand frame (wrist centre, axis); the knuckle line across the palm's top; each finger from its knuckle,
-// the thumb from the palm's base; the spike across the wrist; ice along each part's measured upper contour, icicles
-// from measured lower points. Layers: fingers (little to index) and thumb > back of the hand > wrist and break >
-// carving > flaking paint > spike > ice > icicles.
-def('rl_figureheads_eye', { size: 0.3, Yc: 0.1, look: 0.12, set: { rot: 0 }, draw({ f, u, q, v }) {
-  const r = K.rngOf(67);
-  const paint = SO.mat('#b3a080', 'matte', { lit: '#d6c8a4', shade: '#4a3c2a' }), oak = SO.mat('#6e4e30', 'matte', { lit: '#a8845a', shade: '#2a1a0c' });
-  const iron = SO.mat('#3e3f44', 'metal', { lit: '#9a9c9c', shade: '#121214' });
-  const P = pts => pts.map(([x, y]) => q(x, y)), P1 = ([x, y]) => q(x, y);
-  // the hand frame: s along the axis (toward the fingertips), t across it (+ toward the thumb side, upper left)
-  const th0 = 38 * Math.PI / 180, ax = [Math.cos(th0), Math.sin(th0)], ac = [-ax[1], ax[0]], W0 = [-0.07, -0.025];
-  const H = (s, t) => [W0[0] + ax[0] * s + ac[0] * t, W0[1] + ax[1] * s + ac[1] * t];
-  const limb = (cl, rad) => { const L = [], R = []; for (let i = 0; i < cl.length; i++) { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(cl.length - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l, d[0] / l]; L.push([cl[i][0] + n[0] * rad[i], cl[i][1] + n[1] * rad[i]]); R.push([cl[i][0] - n[0] * rad[i], cl[i][1] - n[1] * rad[i]]); }
-    const e1 = cl[cl.length - 1], d1 = [e1[0] - cl[cl.length - 2][0], e1[1] - cl[cl.length - 2][1]], l1 = Math.hypot(...d1), rr = rad[rad.length - 1];
-    const cap = [0.5, 0.85, 1].map((k, i) => { const a = Math.PI / 2 * (1 - k); return null; });
-    const tipC = [e1[0] + d1[0] / l1 * rr * 0.95, e1[1] + d1[1] / l1 * rr * 0.95];
-    return { outline: [...L, [ (L[L.length - 1][0] + tipC[0]) / 2 + d1[0] / l1 * rr * 0.2, (L[L.length - 1][1] + tipC[1]) / 2 + d1[1] / l1 * rr * 0.2], tipC, [(R[R.length - 1][0] + tipC[0]) / 2 + d1[0] / l1 * rr * 0.2, (R[R.length - 1][1] + tipC[1]) / 2 + d1[1] / l1 * rr * 0.2], ...R.reverse()], L, R: R.reverse() }; };
-  // a finger: from its knuckle k along direction a (radians), three segments, each turned further away from us (shown
-  // shorter), bending a little toward the little-finger side; returns the centreline, radii and the joints
-  const finger = (k, a, L, w) => { const segs = [0.5, 0.32, 0.18], fore = [0.92, 0.5, 0.26], bend = [0.05, 0.85, 0.95], pts = [k], joints = []; let p = k, aa = a;
-    segs.forEach((sg, i) => { aa -= bend[i]; const n = 4; for (let j = 1; j <= n; j++) { p = [p[0] + Math.cos(aa) * L * sg * fore[i] / n, p[1] + Math.sin(aa) * L * sg * fore[i] / n]; pts.push(p); } joints.push(pts.length - 1); });
-    return { pts, rad: pts.map((_, i) => w * (1 - 0.2 * i / (pts.length - 1))), joints }; };
-  // the knuckle line and the four fingers (index nearest the thumb)
-  const fdef = [['index', 0.093, 0.024, 0.12, 0.086, 0.0158], ['middle', 0.097, 0.004, 0.02, 0.097, 0.0166], ['ring', 0.093, -0.016, -0.09, 0.09, 0.0156], ['little', 0.084, -0.034, -0.21, 0.07, 0.0136]];
-  const F = fdef.map(([nm, s, t, da, L, w]) => ({ nm, ...finger(H(s, t), th0 + da, L, w) }));
-  // ice caps INSIDE each part's silhouette: a lumpy cap along its upper contour, clipped to the part's outline (so it can
-  // never overshoot it), thickest over the knuckle, a white glint on its top; the outline's own ink stays on top
-  const cap = (pts, th2, clipD) => { const o = [], i2 = []; for (let i = 0; i < pts.length; i++) { const A = pts[Math.max(0, i - 1)], B = pts[Math.min(pts.length - 1, i + 1)], d = [B[0] - A[0], B[1] - A[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l, d[0] / l];
-      const tt = th2 * (i === 0 || i === pts.length - 1 ? 0.3 : 0.75 + 0.4 * Math.abs(Math.sin(i * 1.9))); o.push([pts[i][0] + n[0] * th2 * 0.6, pts[i][1] + n[1] * th2 * 0.6]); i2.push([pts[i][0] - n[0] * tt, pts[i][1] - n[1] * tt]); }
-    const d = SO.sm(P([...o, ...i2.reverse()]));
-    return `<g ${SO.clipTo(f, clipD)}><path d="${d}" fill="#cfe2ee" stroke="#3e6078" stroke-width="${SO.w(2)}" stroke-linejoin="round"/><path d="${SO.sm(P(pts.slice(1, -1)).map(([x, y]) => [x + SO.w(1), y + SO.w(3)]), false)}" stroke="#ffffff" stroke-width="${SO.w(2.4)}" fill="none" stroke-linecap="round"/></g>`; };
-  const edgeRun = (pts, rad, from, to) => pts.slice(from, to).map((p, i) => { const k = from + i, a2 = pts[Math.max(0, k - 1)], b2 = pts[Math.min(pts.length - 1, k + 1)], d = [b2[0] - a2[0], b2[1] - a2[1]], l = Math.hypot(...d) || 1; return [p[0] - d[1] / l * rad[k], p[1] + d[0] / l * rad[k]]; });
-  const parts = [];
-  for (const fi of F.slice().reverse()) { const lb = limb(fi.pts, fi.rad); const d = K.organic(f, P(lb.outline), paint, { depth: SO.w(9), ink: 5, hatch: 0.4 }); parts.push({ fi, lb, d });
-    // the outer two segments turn away: shade them a little more, and carve each joint (a crease and the knuckle's lit bump)
-    const j1 = fi.joints[0]; f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.sm(P(limb(fi.pts.slice(j1), fi.rad.slice(j1)).outline))}" fill="#3a2a1a" opacity="0.22"/></g>`);
-    for (const j of fi.joints.slice(0, 2)) { const a = fi.pts[j - 1], b = fi.pts[j + 1], dd = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...dd), n = [-dd[1] / l, dd[0] / l], w = fi.rad[j], c = fi.pts[j];
-      f.raw(`<path d="${SO.sm(P([[c[0] + n[0] * w * 0.8, c[1] + n[1] * w * 0.8], [c[0] + dd[0] / l * 0.002, c[1] + dd[1] / l * 0.002], [c[0] - n[0] * w * 0.8, c[1] - n[1] * w * 0.8]]), false)}" stroke="${INK}" stroke-width="${SO.w(2.2)}" fill="none" opacity="0.75"/><path d="${SO.sm(P([[c[0] + n[0] * w * 0.5 - dd[0] / l * 0.003, c[1] + n[1] * w * 0.5 - dd[1] / l * 0.003], [c[0] - dd[0] / l * 0.004, c[1] - dd[1] / l * 0.004]]), false)}" stroke="#f4ead6" stroke-width="${SO.w(2)}" fill="none" stroke-linecap="round" opacity="0.8"/>`); }
-    // chiselled facets: the carver's flat planes on the proximal segment's lit upper half and on the knuckle, straight-edged
-    const j0 = fi.joints[0], seg = fi.pts.slice(1, j0), up = seg.map((pp, k) => { const kk = k + 1, A2 = fi.pts[kk - 1], B2 = fi.pts[kk + 1], dd = [B2[0] - A2[0], B2[1] - A2[1]], l = Math.hypot(...dd); return [pp[0] - dd[1] / l * fi.rad[kk] * 0.75, pp[1] + dd[0] / l * fi.rad[kk] * 0.75]; });
-    f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.pd(P([up[0], up[up.length - 1], seg[seg.length - 1], seg[0]]))}" fill="#e2d6b4" opacity="0.55"/><path d="M${P1(seg[0]).join(' ')} L${P1(seg[seg.length - 1]).join(' ')}" stroke="#6a5a42" stroke-width="${SO.w(1.6)}" opacity="0.7"/></g>`);
-    const kn = fi.pts[j0], kd = [fi.pts[j0 + 1][0] - fi.pts[j0 - 1][0], fi.pts[j0 + 1][1] - fi.pts[j0 - 1][1]], kl = Math.hypot(...kd), kx = [kd[0] / kl, kd[1] / kl], ky = [-kx[1], kx[0]], kw = fi.rad[j0];
-    f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.pd(P([[kn[0] - kx[0] * kw * 0.6 + ky[0] * kw * 0.9, kn[1] - kx[1] * kw * 0.6 + ky[1] * kw * 0.9], [kn[0] + kx[0] * kw * 0.5 + ky[0] * kw * 0.5, kn[1] + kx[1] * kw * 0.5 + ky[1] * kw * 0.5], [kn[0] + kx[0] * kw * 0.3 - ky[0] * kw * 0.2, kn[1] + kx[1] * kw * 0.3 - ky[1] * kw * 0.2], [kn[0] - kx[0] * kw * 0.6, kn[1] - kx[1] * kw * 0.6]]))}" fill="#ece2c4" opacity="0.6"/></g>`);
-    { const j0b = fi.joints[0]; f.raw(cap(edgeRun(fi.pts, fi.rad, Math.max(1, j0b - 2), j0b + 2), 0.005, d));
-      // a lumpy frost cap on the curled knuckle's outer bulge (the part of it that shows past the finger in front)
-      const kc = fi.pts[j0b + 1], kd2 = [fi.pts[j0b + 2][0] - fi.pts[j0b][0], fi.pts[j0b + 2][1] - fi.pts[j0b][1]], kl2 = Math.hypot(...kd2), n2 = [-kd2[1] / kl2, kd2[0] / kl2], w2 = fi.rad[j0b + 1];
-      const arcP = Array.from({ length: 7 }, (_, i) => { const a2 = -0.2 + i / 6 * 1.9, rr = w2 * (1.02 + 0.06 * Math.sin(i * 2.3)); return [kc[0] + (n2[0] * Math.cos(a2) + kd2[0] / kl2 * Math.sin(a2)) * rr, kc[1] + (n2[1] * Math.cos(a2) + kd2[1] / kl2 * Math.sin(a2)) * rr]; });
-      f.raw(cap(arcP, 0.0045, d)); } }
-  // the back of the hand and the wrist: one carved block from the break to the knuckles
-  const back = [H(-0.05, 0.03), H(-0.01, 0.033), H(0.03, 0.042), H(0.07, 0.046), H(0.098, 0.036), H(0.104, 0.012), H(0.1, -0.012), H(0.09, -0.04), H(0.06, -0.044), H(0.02, -0.036), H(-0.01, -0.03), H(-0.05, -0.028)];
-  const backD = K.organic(f, P(back), paint, { depth: SO.w(16), ink: 6, hatch: 0.35 });
-  // chiselled facets on the back: the carver's flat planes, straight-edged: a lit plane along the upper half from the
-  // wrist toward the index knuckle, a narrower bevel along the knuckle ridge, a shaded plane falling to the lower edge
-  f.raw(`<g ${SO.clipTo(f, backD)}><path d="${SO.pd(P([H(-0.05, 0.034), H(0.09, 0.05), H(0.095, 0.02), H(0.03, 0.012), H(-0.05, 0.008)]))}" fill="#e0d2ae" opacity="0.5"/><path d="${SO.pd(P([H(0.075, 0.05), H(0.11, 0.04), H(0.11, -0.05), H(0.084, -0.05), H(0.084, 0.0)]))}" fill="#efe4c6" opacity="0.45"/><path d="${SO.pd(P([H(-0.06, -0.012), H(0.06, -0.022), H(0.09, -0.05), H(-0.06, -0.05)]))}" fill="#3a2c1c" opacity="0.28"/><path d="${SO.pd(P([H(-0.05, 0.008), H(0.03, 0.012), H(0.095, 0.02)]), false)}" stroke="#6a5a42" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.8"/><path d="${SO.pd(P([H(0.084, 0.044), H(0.084, -0.046)]), false)}" stroke="#6a5a42" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.75"/></g>`);
-  // the thumb: out from the base of the palm on the hand's upper side, standing clear of the silhouette, its two joints
-  // bent a little toward the index (so 22 px reads a hand, not a paw); it lies over the back's edge
-  // laid forward along the side of the curled index finger (a gripping hand), its tip toward the index knuckle, a gentle
-  // curl, its tip rounded
-  const TH = (() => { const pts = [], rad = [], n = 12, L0 = 0.078; let p0 = H(0.004, 0.03), ang = th0 + 0.38; for (let i = 0; i <= n; i++) { if (i) { ang -= 0.05; p0 = [p0[0] + Math.cos(ang) * L0 / n, p0[1] + Math.sin(ang) * L0 / n]; } pts.push(p0); rad.push(0.0185 - 0.005 * i / n); } return { pts, rad, joints: [7] }; })();
-  const thb = limb(TH.pts, TH.rad); const thD = K.organic(f, P(thb.outline), paint, { depth: SO.w(10), ink: 5.4, hatch: 0.4 });
-  { const j = TH.joints[0] - 1, c = TH.pts[j], a2 = TH.pts[j - 1], b2 = TH.pts[j + 1], dd = [b2[0] - a2[0], b2[1] - a2[1]], l = Math.hypot(...dd), n = [-dd[1] / l, dd[0] / l], w = TH.rad[j];
-    f.raw(`<path d="${SO.sm(P([[c[0] + n[0] * w * 0.8, c[1] + n[1] * w * 0.8], [c[0] + dd[0] / l * 0.002, c[1] + dd[1] / l * 0.002], [c[0] - n[0] * w * 0.8, c[1] - n[1] * w * 0.8]]), false)}" stroke="${INK}" stroke-width="${SO.w(2.2)}" fill="none" opacity="0.75"/>`);
-    f.raw(`<g ${SO.clipTo(f, thD)}><path d="${SO.pd(P(limb(TH.pts.slice(0, j), TH.rad.slice(0, j)).L))}" fill="none" stroke="#efe4c6" stroke-width="${SO.w(6)}" opacity="0.5"/></g>`); }
-  // tendons and knuckles carved on the back: four low ridges from the wrist to each knuckle, a lit bump at each knuckle
-  for (const fi of F) { const k = fi.pts[0], st = H(0.0, (k[0] - W0[0]) * ac[0] + (k[1] - W0[1]) * ac[1]); f.raw(`<path d="${SO.sm(P([[st[0] * 0.6 + k[0] * 0.4, st[1] * 0.6 + k[1] * 0.4], [st[0] * 0.25 + k[0] * 0.75, st[1] * 0.25 + k[1] * 0.75], [k[0] - ax[0] * 0.006, k[1] - ax[1] * 0.006]]), false)}" stroke="#8a7458" stroke-width="${SO.w(2.4)}" fill="none" opacity="0.6"/>`);
-    const kb = [k[0] - ax[0] * 0.003 + ac[0] * 0.004, k[1] - ax[1] * 0.003 + ac[1] * 0.004]; f.raw(`<path d="${SO.sm(P([[kb[0] - ac[0] * 0.007, kb[1] - ac[1] * 0.007], [kb[0] + ax[0] * 0.004, kb[1] + ax[1] * 0.004], [kb[0] + ac[0] * 0.007, kb[1] + ac[1] * 0.007]]), false)}" stroke="#f4ead6" stroke-width="${SO.w(2.4)}" fill="none" stroke-linecap="round" opacity="0.85"/>`); }
-  // the wrist and the torn end: oak across the break, splinters standing out of it
-  const brk = [H(-0.05, 0.03), H(-0.06, 0.02), H(-0.054, 0.006), H(-0.066, -0.006), H(-0.056, -0.016), H(-0.062, -0.027), H(-0.05, -0.028), H(-0.044, -0.014), H(-0.048, 0.0), H(-0.042, 0.016)];
-  K.organic(f, P(brk), oak, { depth: SO.w(5), ink: 4, hatch: 0.3 });
-  // the torn grain face: the end grain across the break is fibrous: short dark tears and lighter torn fibres in it
-  { let tg = ''; for (let k = 0; k < 9; k++) { const t = 0.026 - k * 0.0062 + (r() - 0.5) * 0.002, x0 = -0.05 - r() * 0.006; tg += `<path d="${SO.pd(P([H(x0, t), H(x0 - 0.005 - r() * 0.006, t + (r() - 0.5) * 0.003)]), false)}" stroke="${k % 2 ? oak.lit : '#24160a'}" stroke-width="${SO.w(k % 2 ? 1.6 : 2.2)}" stroke-linecap="round"/>`; }
-    f.raw(`<g ${SO.clipTo(f, SO.sm(P(brk)))}>${tg}</g>`); }
-  // splinters: ragged fibres torn out along the grain, of uneven length, width and angle, some bent or split at the
-  // tip, a few short stubs between the long ones (never an even comb)
-  for (const [t, L, wd, ang, bend, split] of [[0.025, 0.022, 0.004, 0.55, 0.004, false], [0.016, 0.046, 0.0055, -0.04, 0.009, true], [0.008, 0.012, 0.003, 0.2, 0.0, false], [0.0, 0.034, 0.0045, 0.08, -0.004, false], [-0.009, 0.018, 0.0035, -0.18, 0.0, false], [-0.016, 0.04, 0.005, -0.5, -0.008, true], [-0.024, 0.014, 0.003, -0.25, 0.0, false]]) {
-    const b = H(-0.054, t), dir = [-ax[0] * Math.cos(ang) - ac[0] * Math.sin(ang), -ax[1] * Math.cos(ang) - ac[1] * Math.sin(ang)], pn = [-dir[1], dir[0]];
-    const pt = k => [b[0] + dir[0] * L * k + pn[0] * bend * k * k, b[1] + dir[1] * L * k + pn[1] * bend * k * k];
-    const Lf = [], Rt = []; for (let k = 0; k <= 5; k++) { const v = k / 5, p0 = pt(v), w = wd / 2 * (1 - 0.85 * v) * (0.8 + r() * 0.4); Lf.push([p0[0] + pn[0] * w, p0[1] + pn[1] * w]); Rt.push([p0[0] - pn[0] * w, p0[1] - pn[1] * w]); }
-    const tipA = pt(1.04), tipB = split ? [pt(0.9)[0] + pn[0] * wd * 0.5, pt(0.9)[1] + pn[1] * wd * 0.5] : null;
-    const shp = split ? [...Lf.slice(0, 5), tipB, Lf[5], tipA, ...Rt.slice().reverse()] : [...Lf, tipA, ...Rt.slice().reverse()];
-    f.raw(`<path d="${SO.pd(P(shp))}" fill="${oak.mid}" stroke="${INK}" stroke-width="${SO.w(2.2)}" stroke-linejoin="miter"/><path d="${SO.pd(P(Lf.map((p0, k) => [p0[0] * 0.6 + pt(k / 5)[0] * 0.4, p0[1] * 0.6 + pt(k / 5)[1] * 0.4])), false)}" stroke="${oak.lit}" stroke-width="${SO.w(1.4)}" fill="none"/>`); }
-  // flaking paint (oak showing through, the paint's broken edge lit on one side, shadowed on the other)
-  // the paint: hairline cracks along the grain (the hand's axis), broken and uneven; flakes lifted off where the cracks
-  // met, angular chips (straight edges) showing grained oak, each with the paint's broken edge lit on its upper side
-  const grainCr = (s0, t0, L) => { const pts = []; for (let k = 0; k <= 5; k++) pts.push(H(s0 + L * k / 5, t0 + (r() - 0.5) * 0.002)); return `<path d="${SO.pd(P(pts), false)}" stroke="#3a2c1c" stroke-width="${SO.w(1.5)}" fill="none" opacity="0.75"/>`; };
-  f.raw(`<g ${SO.clipTo(f, backD)}>${grainCr(-0.04, 0.012, 0.05) + grainCr(0.0, -0.02, 0.06) + grainCr(0.03, 0.022, 0.045) + grainCr(-0.02, -0.006, 0.03) + grainCr(0.05, 0.0, 0.04)}</g>`);
-  // flakes: irregular chips of lost paint, of different sizes, their outline broken (many jagged little steps), oak grain
-  // showing inside; the paint's broken edge casts a thin dark shadow on its upper-left side and shows a thin lit lip
-  // (the paint's thickness) on its lower-right side; hairline cracks run on from the flakes along the grain
-  // flakes: chips where the paint has lifted off the oak. Each outline is built along the grain as a jagged run: a
-  // long side and a short side made of uneven straight steps, one or two deep bites, so no two are alike and none is a
-  // regular polygon. The paint stands above the wood: its upper-left inner wall throws a dark shadow onto the wood, its
-  // lower-right inner wall faces the light (a thin lit band just inside the hole there). Hairline cracks run on from
-  // each flake along the grain.
-  // half-plane clip through a flake's centre across the light: the upper-left half (or, with lr, the lower-right half)
-  const ulHalf = (sp, lr) => { const c = sp.reduce((a2, p2) => [a2[0] + p2[0] / sp.length, a2[1] + p2[1] / sp.length], [0, 0]), B = SO.w(400), dx = lr ? 1 : -1;
-    return SO.pd([[c[0] - B, c[1] + B], [c[0] + B, c[1] - B], [c[0] + B + dx * B, c[1] - B + dx * B], [c[0] - B + dx * B, c[1] + B + dx * B]]); };
-  const flake = (c, rx, ry, rot, clip, seed) => { const rr = K.rngOf(seed), n = 13, pts = [];
-    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + (rr() - 0.5) * 0.35; let m = 0.72 + rr() * 0.4; if (k === 2 || k === 9) m *= 0.72; if (k === 5) m *= 1.15;
-      const ex = Math.cos(a) * rx * m * (1 + 0.4 * Math.max(0, Math.cos(a))), ey = Math.sin(a) * ry * m; pts.push([c[0] + ex * Math.cos(rot) - ey * Math.sin(rot), c[1] + ex * Math.sin(rot) + ey * Math.cos(rot)]); }
-    const sp = P(pts), d = SO.pd(sp); let gr = ''; for (let k = -3; k <= 3; k++) { const o = [-Math.sin(rot) * ry * 0.3 * k, Math.cos(rot) * ry * 0.3 * k]; gr += `M${P1([c[0] - Math.cos(rot) * rx * 1.6 + o[0], c[1] - Math.sin(rot) * rx * 1.6 + o[1]]).join(' ')} L${P1([c[0] + Math.cos(rot) * rx * 1.6 + o[0], c[1] + Math.sin(rot) * rx * 1.6 + o[1]]).join(' ')} `; }
-    const sh = sp.map(([x, y]) => [x + SO.w(2.6), y + SO.w(2.6)]), lt = sp.map(([x, y]) => [x - SO.w(1.6), y - SO.w(1.6)]);
-    let cr = ''; for (const sg of [-1, 1]) { let p0 = [c[0] + sg * Math.cos(rot) * rx * 0.8, c[1] + sg * Math.sin(rot) * rx * 0.8]; const q0 = [p0]; for (let k = 0; k < 3 + Math.floor(rr() * 3); k++) { p0 = [p0[0] + sg * Math.cos(rot) * rx * (0.3 + rr() * 0.4) + (rr() - 0.5) * ry * 0.4, p0[1] + sg * Math.sin(rot) * rx * (0.3 + rr() * 0.4) + (rr() - 0.5) * ry * 0.4]; q0.push(p0); } cr += `<path d="${SO.pd(P(q0), false)}" stroke="#3a2c1c" stroke-width="${SO.w(1.1)}" fill="none" opacity="0.8"/>`; }
-    // inside the hole: dark first (the shadow), the wood nudged down-right over it (so the dark stays on the upper-left
-    // side), grain, then the lit wall: the outline nudged up-left and clipped to the hole shows only on the lower right
-    return `<g ${SO.clipTo(f, clip)}>${cr}<g ${SO.clipTo(f, d)}><path d="${d}" fill="#1e1208"/><path d="${SO.pd(sh)}" fill="${oak.mid}"/><path d="${gr}" stroke="${oak.sh}" stroke-width="${SO.w(1.3)}" opacity="0.75"/><path d="${SO.pd(lt)}" fill="none" stroke="#f2e8cc" stroke-width="${SO.w(2.2)}"/></g><g ${SO.clipTo(f, ulHalf(sp))}><path d="${d}" fill="none" stroke="#1a1008" stroke-width="${SO.w(2.6)}" stroke-linejoin="miter"/></g><g ${SO.clipTo(f, ulHalf(sp, true))}><path d="${d}" fill="none" stroke="#3a2a18" stroke-width="${SO.w(1)}" stroke-linejoin="miter"/></g></g>`; };
-  f.raw(flake(H(-0.022, -0.004), 0.017, 0.0095, th0 + 0.12, backD, 3) + flake(H(0.064, 0.026), 0.008, 0.006, th0 - 0.25, backD, 11) + flake(H(0.03, -0.031), 0.013, 0.008, th0 + 0.06, backD, 23) + flake(H(0.012, 0.027), 0.005, 0.004, th0 + 0.3, backD, 37));
-  { const fi = parts.find(p => p.fi.nm === 'middle'); f.raw(flake(fi.fi.pts[2], 0.01, 0.0065, th0 - 0.1, fi.d, 51)); }
-  // the spike: driven down through the wrist (screen vertical), its head and upper shank above, its point below
-  // the spike: ONE straight square iron spike driven down through the wrist (screen vertical), its entry on the wrist's
-  // measured upper edge and its exit on the measured lower edge straight below; the same shaft width above and below,
-  // the same grey iron with a hard highlight down both edges, a square head above, the point below, rust where it exits
-  const sx = H(-0.028, 0.0)[0], cuts = []; for (let k = 0; k < back.length; k++) { const A = back[k], B = back[(k + 1) % back.length]; if ((A[0] - sx) * (B[0] - sx) <= 0 && A[0] !== B[0]) { const tt = (sx - A[0]) / (B[0] - A[0]); cuts.push(A[1] + (B[1] - A[1]) * tt); } }
-  const yIn = Math.max(...cuts), yOut = Math.min(...cuts), sTop = [sx, yIn + 0.04], sIn = [sx, yIn], sOut = [sx, yOut], sTip = [sx, yOut - 0.042], sw = 0.0042;
-  const shaft = (y0, y1, point) => { const pts = point ? [[sx - sw, y0], [sx + sw, y0], [sx + sw * 0.15, y1], [sx - sw * 0.15, y1]] : [[sx - sw, y0], [sx + sw, y0], [sx + sw, y1], [sx - sw, y1]], pp = P(pts), side = pp.map(([x, y], k) => k === 1 || k === 2 ? [x + SO.w(4), y - SO.w(2.5)] : [x, y]);
-    return `<path d="${SO.pd([pp[0], pp[1], side[1], side[2], pp[2], pp[3]])}" fill="${INK}" stroke="${INK}" stroke-width="${SO.w(4.5)}" stroke-linejoin="round"/><path d="${SO.pd([pp[1], side[1], side[2], pp[2]])}" fill="#3a3b3e"/><path d="${SO.pd(pp)}" fill="#6a6c70"/><path d="M${f1(pp[0][0] + SO.w(2))} ${f1(pp[0][1])} L${f1(pp[3][0] + SO.w(1.5))} ${f1(pp[3][1])}" stroke="#d8dad8" stroke-width="${SO.w(1.8)}" stroke-linecap="round"/><path d="M${f1(pp[1][0] - SO.w(1.4))} ${f1(pp[1][1])} L${f1(pp[2][0] - SO.w(1))} ${f1(pp[2][1])}" stroke="#a8aaa8" stroke-width="${SO.w(1.2)}" stroke-linecap="round"/>`; };
-  f.raw(shaft(sTop[1], sIn[1] - 0.001, false));
-  SO.slab(f, P([[sx - 0.011, sTop[1] + 0.006], [sx - 0.01, sTop[1] - 0.003], [sx + 0.01, sTop[1] - 0.003], [sx + 0.011, sTop[1] + 0.006]]), [SO.w(6), SO.w(-5)], SO.mat('#6a6c70', 'metal', { lit: '#c8cac8', shade: '#1e1f22' }), { frontLum: 0.85 });
-  f.raw(shaft(sOut[1] + 0.001, sTip[1], true));
-  // rust where it comes out: a ragged stain on the wrist's underside round the exit and a little down the shaft
-  { const ep = P1(sOut); f.raw(`<g ${SO.clipTo(f, backD)}><path d="${SO.sm(Array.from({ length: 9 }, (_, k) => { const a2 = k / 9 * Math.PI * 2; return [ep[0] + Math.cos(a2) * SO.w(16) * (0.6 + r() * 0.5), ep[1] + Math.sin(a2) * SO.w(9) * (0.6 + r() * 0.5)]; }))}" fill="#6a3a1a" opacity="0.6"/></g><path d="M${f1(ep[0] - SO.w(2))} ${f1(ep[1] + SO.w(2))} L${f1(ep[0] - SO.w(1))} ${f1(ep[1] + SO.w(14))}" stroke="#7a4420" stroke-width="${SO.w(5)}" stroke-linecap="round" opacity="0.7"/>`); }
-  f.raw(`<path d="M${P1([sIn[0] - 0.007, sIn[1] + 0.001]).join(' ')} Q${P1([sIn[0], sIn[1] - 0.003]).join(' ')} ${P1([sIn[0] + 0.007, sIn[1] + 0.001]).join(' ')}" stroke="#1a0e06" stroke-width="${SO.w(3)}" fill="none"/>`);
-  // rust bleed only round the entry hole: a small ragged stain hugging it, darkest at the hole
-  { const rp = Array.from({ length: 10 }, (_, k) => { const a2 = k / 10 * Math.PI * 2; return [sIn[0] + Math.cos(a2) * 0.011 * (0.7 + r() * 0.5), sIn[1] - 0.002 + Math.sin(a2) * 0.006 * (0.7 + r() * 0.5)]; });
-    f.raw(`<g ${SO.clipTo(f, backD)}><path d="${SO.sm(P(rp))}" fill="#7a4420" opacity="0.5"/><path d="${SO.sm(P(rp.map(([x, y]) => [sIn[0] + (x - sIn[0]) * 0.55, sIn[1] - 0.002 + (y - sIn[1] + 0.002) * 0.55])))}" fill="#5a2e12" opacity="0.6"/></g>`); }
-  // the ice: a glaze with thickness along every upper contour (outline points whose outward normal looks up)
-  const crust = (pts, th2) => { const o = [], i2 = []; for (let i = 0; i < pts.length; i++) { const A = pts[Math.max(0, i - 1)], B = pts[Math.min(pts.length - 1, i + 1)], d = [B[0] - A[0], B[1] - A[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l, d[0] / l];
-      const tt = th2 * (i === 0 || i === pts.length - 1 ? 0.45 : 0.7 + 0.45 * Math.abs(Math.sin(i * 1.9))); o.push([pts[i][0] + n[0] * tt, pts[i][1] + n[1] * tt]); i2.push([pts[i][0] - n[0] * th2 * 0.9, pts[i][1] - n[1] * th2 * 0.9]); }
-    const d = SO.sm(P([...o, ...i2.reverse()])); return `<path d="${d}" fill="#c4dcea" fill-opacity="0.8" stroke="#3e6078" stroke-width="${SO.w(2.4)}" stroke-linejoin="round"/><path d="${SO.sm(P(o.slice(1, -1)), false)}" stroke="#f6fbff" stroke-width="${SO.w(2.6)}" fill="none" stroke-linecap="round"/>`; };
-  // the upper contour of each part is its 'L' side (the side toward +ac when it points along +ax): run it so the crust
-  // grows outward (left of the direction of travel)
-  const upperRun = (pts, rad, from, to) => pts.slice(from, to).map((p, i) => { const k = from + i, a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1; return [p[0] - d[1] / l * rad[k] * 0.97, p[1] + d[0] / l * rad[k] * 0.97]; });
-  f.raw(cap([H(-0.049, 0.03), H(-0.04, 0.0305), H(-0.028, 0.0315)], 0.0075, backD) + cap([H(-0.012, 0.033), H(-0.004, 0.0345)], 0.0035, backD) + cap([H(0.036, 0.042), H(0.05, 0.0445), H(0.066, 0.046), H(0.084, 0.043)], 0.008, backD));
-  f.raw(cap(edgeRun(TH.pts, TH.rad, 1, TH.joints[0]), 0.0045, thD));
-  // the thumb's tip: a rounded pad lit on its upper side, a carved nail line across it, so it ends clearly
-  { const e = TH.pts[TH.pts.length - 1], e2 = TH.pts[TH.pts.length - 3], dd = [e[0] - e2[0], e[1] - e2[1]], l = Math.hypot(...dd), n = [-dd[1] / l, dd[0] / l], w = TH.rad[TH.rad.length - 1];
-    f.raw(`<path d="${SO.sm(P([[e2[0] + n[0] * w * 0.7, e2[1] + n[1] * w * 0.7], [e[0] + n[0] * w * 0.6 + dd[0] / l * w * 0.2, e[1] + n[1] * w * 0.6 + dd[1] / l * w * 0.2], [e[0] + dd[0] / l * w * 0.7, e[1] + dd[1] / l * w * 0.7]]), false)}" stroke="#f4ead2" stroke-width="${SO.w(3)}" fill="none" stroke-linecap="round"/><path d="${SO.sm(P([[e2[0] + n[0] * w * 0.8 + dd[0] / l * 0.004, e2[1] + n[1] * w * 0.8 + dd[1] / l * 0.004], [e2[0] - n[0] * w * 0.3 + dd[0] / l * 0.007, e2[1] - n[1] * w * 0.3 + dd[1] / l * 0.007]]), false)}" stroke="${INK}" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.7"/>`); }
-  // the outlines over the caps again (the ice sits inside the silhouette)
-  { const mk = `rlhm${f.o.seed}`; f.defs.push(`<mask id="${mk}" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000"><rect x="-4000" y="-4000" width="8000" height="8000" fill="#fff"/><path d="${backD}" fill="#000"/></mask>`);
-    f.raw(`<path d="${thD}" fill="none" stroke="${INK}" stroke-width="${SO.w(5.4)}" mask="url(#${mk})"/>`); }
-  f.raw(crust([[sTop[0] - 0.011, sTop[1] + 0.006], [sTop[0], sTop[1] + 0.0075], [sTop[0] + 0.011, sTop[1] + 0.006]], 0.004));
-  // icicles hanging straight down from the lower edges: the little finger's underside, the hand's lower edge, the wrist
-  const ic = (p, L, w) => { const t0 = P1(p), tip = [t0[0] + SO.w(1.5), t0[1] + L * u], gid = `rlfh${f.o.seed}_${(f._fh = (f._fh || 0) + 1)}`;
-    f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(t0[1])}" x2="0" y2="${f1(tip[1])}"><stop offset="0" stop-color="#f2f8fc"/><stop offset="0.5" stop-color="#bcd8e8"/><stop offset="1" stop-color="#86b4d0"/></linearGradient>`);
-    // the icicle grows out of the wood's lower edge: its fill starts a little inside the edge (the wood's ink covers the
-    // join) and only its two sides are inked, so it has no closed cap on top
-    const sides = [[t0[0] - SO.w(w) / 2, t0[1] - SO.w(5)], [t0[0] - SO.w(w) * 0.25, t0[1] + L * u * 0.4], tip, [t0[0] + SO.w(w) * 0.3, t0[1] + L * u * 0.35], [t0[0] + SO.w(w) / 2, t0[1] - SO.w(5)]];
-    return `<path d="${SO.sm(sides)}" fill="url(#${gid})"/><path d="${SO.sm(sides, false)}" fill="none" stroke="#3e6078" stroke-width="${SO.w(2)}" stroke-linejoin="round"/><path d="M${f1(t0[0] - SO.w(w) * 0.15)} ${f1(t0[1])} L${f1(t0[0])} ${f1(t0[1] + L * u * 0.65)}" stroke="#fff" stroke-width="${SO.w(1.8)}" stroke-linecap="round"/>`; };
-  const lit = F[3], lowR = k => { const a = lit.pts[Math.max(0, k - 1)], b = lit.pts[Math.min(lit.pts.length - 1, k + 1)], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1; return [lit.pts[k][0] + d[1] / l * lit.rad[k] * 0.95, lit.pts[k][1] - d[0] / l * lit.rad[k] * 0.95]; };
-  const lowOf = fi => { const lb = limb(fi.pts, fi.rad).outline; return lb.reduce((a2, b2) => b2[1] < a2[1] ? b2 : a2); };
-  f.raw(ic(lowOf(F[3]), 0.03, 10) + ic(H(0.06, -0.044), 0.03, 10) + ic(H(0.02, -0.037), 0.02, 8) + ic(H(-0.04, -0.029), 0.024, 9));
+// ---- FIGUREHEAD'S EYE (Icebound Fleet). Original look line restored (2026-12-17: a real eye on an object that has one
+// is allowed): a carved wooden eye from a ship's figurehead, paint flaking, iced over, an iron nail through the back.
+// 3D (rule 7): local metres, x right, y up, z toward the camera before the pose {yaw -32, tilt 20, roll -6} (turned
+// so its right side and top show). A chunk about 13.4 x 9.8 cm and 5 cm deep split out of a big figurehead's face round
+// its left eye: its front is the carved face (part of a convex head 20 cm in radius, rising at its left edge toward the
+// nose bridge, a cheek swelling below); its outline is split timber: long, nearly straight splits along the grain on
+// top and bottom, a ragged stepped end-grain break at the left end, one long torn split face at the right end (a gentle
+// convex curve), one long sliver split off the bottom-left; its walls run back from the front edge to a jagged broken back.
+// The eye is carved in relief in that front, centred at (0.2 cm, 0): an almond opening 7.2 cm wide between a thick
+// upper lid roll and a thinner lower lid roll (a crease groove over the upper lid); in it the eyeball, a sphere 2.7 cm
+// in radius standing 9 mm proud; on the ball the iris carved as a low disc 2.5 cm across (a groove round its edge),
+// touching both lids, and a drilled pupil; a heavy brow ridge above. Paint (sea-worn, matte, faded): a greyed cream on
+// the face (never a skin pink), the oak's grain showing through it as faint darker lines, a yellowed white on the ball,
+// a sea-blue iris, a black pupil, a dark painted lash line along the upper lid and a thinner one along the lower,
+// dark-brown brow paint in strokes along the brow. The paint is crazed with long wandering hairlines along the grain
+// (never dashes) and has flaked off in large patches (never off the iris or pupil, nor along the top edge), showing
+// weathered grey oak with its grain (dark late-wood lines and pale early wood); each flake's upper-left inner edge is in
+// shadow, its lower-right lip lit (F29). The walls are bare torn oak, one shade per facet (its lum), with fibrous
+// splits along the grain: on the end walls running from the front edge back into the depth, on the top and bottom walls
+// along their length, each a dark split with a pale torn fibre beside it, few and irregular; four splinters stand out
+// of the right wall along the grain (each its own length, width and angle, a lit upper edge); the paint's thin edge
+// along their front. Ice: a frost crust with thickness and small crystals on the top walls' facets that look well up
+// (whole facets; never the end walls), and
+// on the front only where its measured normal looks well up (the brow's upper slope, the upper lid's top); a thin
+// glaze over the rest (a cool tint and a hard catch-light on the ball); three short icicles of clearly unequal length
+// (1.45, 1.02 and 0.72 cm) straight down from the front's lowest edge, clustered under that overhang. A square iron ship's nail (7.5 mm across) is driven through the back: its shank comes out of the right
+// wall near the back, running back and to the right for 4 cm, tapering steadily from its root (7.8 mm) to a point,
+// curving down a little; dark forged iron (pre-compensated cool for the grade) with a hard light
+// along its upper edge; at its root a rust bleed centred on it, two short splits in the oak along the grain and a dark
+// ring of torn wood, all under the shank.
+// Anchors: the outline polygon and the height field H(x, y) (every wall starts on the front edge at H); the eye's lid
+// curves yU(x), yL(x), the ball, iris and pupil from the eye's centre; frost by each point's or facet's measured normal;
+// icicles from the lowest measured point of the front edge and the low points near it; the nail's root where the line y = 1.05 cm meets the
+// outline's right edge (measured), at the wall's depth.
+// Layers: ink underlay (walls and front) > walls (one shade per facet, torn fibres) > right-wall splinters > frost
+// crystals on the iced walls >
+// the walls' broken back edge and the paint's front edge > front face (carving, paint, flakes, grain, frost) > hairline
+// cracks > lash lines and carved creases > catch-light > frost crust along the top's back edge > nail (root: rust,
+// splits, torn ring; then the shank and its highlight) > icicles.
+def('rl_figureheads_eye', { size: 0.24, Yc: 0.07, look: 0.1, set: { rot: 0 }, draw({ f, u, q }) {
+  const V = K.V, r = K.rngOf(67), pose = { yaw: -32, tilt: 20, roll: -6 }, W = p => V.rot(p, pose), O = q(0, 0.07), P = p => [O[0] + p[0], O[1] + p[1]];
+  const M = (x, y, z) => W([x * u, -y * u, z * u]), Nw = (nx, ny, nz) => V.norm(W([nx, -ny, nz])), UPc = W([0, -1, 0]);
+  const hs = (i, j, s) => { let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(s, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const sst = t => t * t * (3 - 2 * t), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), G = (x, s) => Math.exp(-x * x / (s * s));
+  const n2 = (x, y, s) => { const i = Math.floor(x), j = Math.floor(y), fx = sst(x - i), fy = sst(y - j), a = hs(i, j, s), b = hs(i + 1, j, s), c = hs(i, j + 1, s), d = hs(i + 1, j + 1, s); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; };
+  const fb = (x, y, s) => n2(x, y, s) * 0.55 + n2(x * 2.3, y * 2.3, s + 7) * 0.3 + n2(x * 5.1, y * 5.1, s + 13) * 0.15;
+  const ramp3 = (m, l) => l > 0.5 ? mix(m[1], m[2], cl((l - 0.5) / 0.42)) : mix(m[0], m[1], cl(l / 0.5));
+  // ---- the outline: a broken chunk (counter-clockwise), each edge broken further by uneven steps (never a sawtooth)
+  const OL0 = [[-0.074, 0.036], [-0.066, 0.026], [-0.076, 0.014], [-0.069, 0.0], [-0.079, -0.012], [-0.068, -0.024], [-0.072, -0.036], [-0.066, -0.044], [-0.092, -0.056], [-0.058, -0.05], [-0.045, -0.046], [-0.02, -0.048], [0.008, -0.046], [0.03, -0.042], [0.05, -0.04], [0.068, -0.033],
+    [0.075, -0.02], [0.078, -0.006], [0.079, 0.008], [0.077, 0.022], [0.072, 0.036], [0.054, 0.043], [0.03, 0.047], [0.003, 0.048], [-0.022, 0.052], [-0.05, 0.05]];
+  OL0.forEach(p => { p[0] *= 0.84; p[1] *= 0.92; });
+  const OL = []; OL0.forEach((a, i) => { const b = OL0[(i + 1) % OL0.length], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = dy / l, ny = -dx / l, endGrain = Math.abs(nx) > 0.7;
+    OL.push(a); if (l < 0.012) return; const k = 1 + Math.floor(r() * 2); for (let j = 1; j <= k; j++) { const t = j / (k + 1) + (r() - 0.5) * 0.1, o = (r() - 0.5) * (endGrain ? (a[0] > 0 ? 0.0012 : 0.004) : 0.0016); OL.push([a[0] + dx * t + nx * o, a[1] + dy * t + ny * o]); } });
+  const inside = (x, y) => { let c = false; for (let i = 0, j = OL.length - 1; i < OL.length; j = i++) { const [xi, yi] = OL[i], [xj, yj] = OL[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  // ---- the carved face: height field H(x, y) (m, toward us)
+  const EW = 0.036, ec = [0.002, 0.0];
+  const eOf = x => (x - ec[0]) / EW;
+  const yU = x => { const e = cl(eOf(x), -1, 1); return ec[1] + 0.0146 * Math.pow(1 - e * e, 0.72) + 0.0022 * e; };
+  const yL = x => { const e = cl(eOf(x), -1, 1); return ec[1] - 0.0112 * Math.pow(1 - e * e, 0.85) - 0.0014 * e; };
+  const Rb = 0.027, bc = [0.002, 0.001], ic = [0.003, 0.0016], IR = 0.0124, PR = 0.0043;
+  const browY = x => 0.035 + 0.004 * (1 - Math.pow((x - 0.004) / 0.06, 2));
+  const parts = (x, y) => { const e = eOf(x), ae = Math.abs(e), inA = ae < 1 && y < yU(x) && y > yL(x), du = y - yU(x), dl = yL(x) - y, wE = Math.pow(cl(1 - e * e), 0.35);
+    const base = Math.sqrt(0.2 * 0.2 - x * x - 0.81 * y * y) - 0.2 + 0.016 * sst(cl((-x - 0.036) / 0.045)) * G(y - 0.004, 0.04) + 0.0055 * G(Math.hypot(x - 0.008, (y + 0.036) * 1.2), 0.024)
+      + 0.0085 * G(y - browY(x), 0.0085) * sst(cl((0.076 - Math.abs(x)) / 0.03)) - 0.0028 * G(du - 0.0125, 0.0018) * Math.pow(cl(1 - e * e), 0.5) * (du > 0 ? 1 : 0);
+    const lidU = 0.0105 * G(du - 0.003, 0.0045) * wE, lidL = 0.0072 * G(dl - 0.0022, 0.0032) * Math.pow(cl(1 - e * e), 0.4);
+    let ball = 0, dI = Math.hypot(x - ic[0], y - ic[1]), dP = Math.hypot(x - ic[0], (y - ic[1]) * 1.05);
+    if (inA) { ball = Math.sqrt(Math.max(0, Rb * Rb - (x - bc[0]) ** 2 - (y - bc[1]) ** 2)) - (Rb - 0.009);
+      if (dI < IR) ball += 0.0006; ball -= 0.0007 * G(dI - IR, 0.0006); if (dP < PR) ball -= 0.0022 * (1 - Math.pow(dP / PR, 2)); }
+    const h = base + (inA ? Math.max(ball, lidU, lidL) : Math.max(lidU, lidL));
+    return { h, inA, du, dl, dI, dP, e }; };
+  const H = (x, y) => parts(x, y).h;
+  const nrmL = (x, y) => { const e = 0.0004, hx = (H(x + e, y) - H(x - e, y)) / (2 * e), hy = (H(x, y + e) - H(x, y - e)) / (2 * e); return V.norm([-hx, -hy, 1]); };
+  const FP = (x, y, dz = 0) => M(x, y, H(x, y) + dz);
+  // ---- paint, wood, flakes, frost
+  const SKIN = ['#433b31', '#a09480', '#cdc3ad'], WHITE = ['#5e5a50', '#cbc4b0', '#f4f0e2'], IRIS = ['#0e1e2a', '#2a5270', '#5a8aaa'], BROW = ['#1a120a', '#3a2818', '#62462c'], OAK = ['#201c18', '#625a4e', '#a09684'];
+  const flakeAt = (x, y, pp) => { if ((pp.inA && pp.dI < IR + 0.0012) || y > 0.03) return false; const v = fb(x * 46, y * 26, 5); return v > (pp.inA ? 0.7 : 0.585); };
+  const grain = (x, y) => { const w = y + 0.0016 * fb(x * 30, y * 90, 21); return 0.5 + 0.5 * Math.sin(w / 0.0019 * Math.PI * 2); };
+  const colAt = (x, y) => { const pp = parts(x, y), nl = nrmL(x, y), n = Nw(...nl), l = K.lumOf(n);
+    let c;
+    if (flakeAt(x, y, pp)) { const gr = grain(x, y); c = ramp3(OAK, l * 0.92); c = mix(c, gr < 0.3 ? '#16120e' : '#c4bcaa', gr < 0.3 ? 0.55 * (0.3 - gr) / 0.3 : 0.25 * cl((gr - 0.75) / 0.25));
+      const ul = !flakeAt(x - 0.0013, y + 0.0013, parts(x - 0.0013, y + 0.0013)), lr = !flakeAt(x + 0.0011, y - 0.0011, parts(x + 0.0011, y - 0.0011));
+      if (ul) c = mix(c, '#0e0804', 0.75); else if (lr) c = mix(c, '#efe4cc', 0.6); }
+    else { if (pp.inA) { c = pp.dP < PR ? mix('#060606', '#2a2a2a', cl(l - 0.4)) : pp.dI < IR ? ramp3(IRIS, l) : ramp3(WHITE, l);
+        if (pp.dI < IR && pp.dI > IR - 0.0016) c = mix(c, '#08121a', 0.55);   // the iris's carved rim, pooled dark
+      } else { c = ramp3(SKIN, l);
+        const bw = G(y - browY(x) + 0.001, 0.0048) * sst(cl((0.058 - Math.abs(x - 0.002)) / 0.012));
+        if (bw > 0.35) { const st = 0.5 + 0.5 * Math.sin((x * 0.9 + (y - browY(x)) * 2.4) / 0.0021 * Math.PI * 2 + 3 * fb(x * 60, y * 60, 31)); c = mix(c, ramp3(BROW, l), cl((bw - 0.35) * 2.5) * (0.6 + 0.4 * st)); }
+        if (pp.du > 0 && pp.du < 0.0017 && Math.abs(pp.e) < 0.98) c = mix(c, '#24120a', 0.85);
+        if (pp.dl > 0 && pp.dl < 0.0011 && Math.abs(pp.e) < 0.92) c = mix(c, '#4a2818', 0.6); }
+      // a faint cheek warmth, the grain showing through the thin paint
+      c = mix(c, '#4e4234', 0.16 * (1 - grain(x, y)) ** 2); }
+    // ice: a cool glaze everywhere, a grainy frost crust on what faces up
+    c = mix(c, '#a8c2d2', 0.1); const up = V.dot(n, UPc), fr = cl((up - 0.6) / 0.18) * (0.45 + 0.55 * fb(x * 160, y * 160, 41));
+    if (fr > 0.05) { c = mix(c, mix('#c6dcea', '#f4fbff', fb(x * 900, y * 900, 43)), cl(fr * 1.1)); }
+    return c; };
+  // ---- the walls: from the front edge back to a jagged broken back (z -0.05 +/-)
+  const cen = OL.reduce((a, p) => [a[0] + p[0] / OL.length, a[1] + p[1] / OL.length], [0, 0]);
+  const back = OL.map((p, i) => -0.05 + 0.007 * (hs(i, 3, 77) - 0.5) + 0.004 * Math.sin(i * 1.7));
+  const walls = [];
+  for (let i = 0; i < OL.length; i++) { const a = OL[i], b = OL[(i + 1) % OL.length], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); let nx = dy / l, ny = -dx / l;
+    if ((a[0] + b[0]) / 2 * nx + (a[1] + b[1]) / 2 * ny - (cen[0] * nx + cen[1] * ny) < 0) { nx = -nx; ny = -ny; }
+    const n = Nw(nx, ny, 0); if (n[2] <= 0.02) continue;
+    const zA = H(...a), zB = H(...b), zbA = back[i], zbB = back[(i + 1) % OL.length], ST = 1;
+    for (let k = 0; k < ST; k++) { const t0 = k / ST, t1 = (k + 1) / ST, za0 = zA + (zbA - zA) * t0, za1 = zA + (zbA - zA) * t1, zb0 = zB + (zbB - zB) * t0, zb1 = zB + (zbB - zB) * t1;
+      walls.push({ p: [M(a[0], a[1], za0), M(b[0], b[1], zb0), M(b[0], b[1], zb1), M(a[0], a[1], za1)], n, nl: [nx, ny], k, i, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (za0 + zb1) / 2] }); } }
+  // one shade per facet (its lum on weathered oak), frost only on the top walls' facets that look well up (never on the
+  // end walls, whose few upward facets read as stripes)
+  const frosted = w => Math.abs(w.nl[0]) < 0.55 && w.nl[1] > 0 && V.dot(w.n, UPc) > 0.6;
+  const wallCol = w => { const l = K.lumOf(w.n); let c = ramp3(OAK, l * 0.9);
+    if (frosted(w)) c = mix(c, mix('#c4d8e6', '#eef6fb', cl(0.35 + 0.5 * (l - 0.4))), 0.9);
+    return c; };
+  // torn-oak texture on a wall facet: fibrous splits along the grain (the grain runs along x): on the end walls the
+  // torn fibres run from the front edge back into the depth, on the top and bottom walls along the facet's length; each
+  // split a dark line with a pale torn fibre beside it, of its own length, angle and width, few and irregular (F32)
+  const wallTex = w => { if (frosted(w)) return ''; const pp = w.p.map(P), end = Math.abs(w.nl[0]) > 0.55, rr = K.rngOf(300 + w.i), n = 3 + Math.floor(rr() * 3); let g2 = '';
+    const at = (u2, v2) => { const a2 = [pp[0][0] + (pp[1][0] - pp[0][0]) * u2, pp[0][1] + (pp[1][1] - pp[0][1]) * u2], b2 = [pp[3][0] + (pp[2][0] - pp[3][0]) * u2, pp[3][1] + (pp[2][1] - pp[3][1]) * u2]; return [a2[0] + (b2[0] - a2[0]) * v2, a2[1] + (b2[1] - a2[1]) * v2]; };
+    for (let k = 0; k < n; k++) { const s0 = (k + 0.3 + rr() * 0.4) / n, len = 0.45 + rr() * 0.55, st = rr() * (1 - len), pts = [];
+      for (let j = 0; j <= 6; j++) { const t = st + len * j / 6, wob = (rr() - 0.5) * 0.06; pts.push(end ? at(cl(s0 + wob), t) : at(t, cl(s0 + wob))); }
+      g2 += `<path d="${SO.pd(pts, false)}" stroke="#120c08" stroke-width="${SO.w(1.4 + rr() * 1.4)}" fill="none" stroke-linecap="round" opacity="0.8"/><path d="${SO.pd(pts.map(([x, y]) => [x + SO.w(1.4), y + SO.w(1.2)]), false)}" stroke="#b8ae9a" stroke-width="${SO.w(1)}" fill="none" stroke-linecap="round" opacity="0.6"/>`; }
+    return `<g ${SO.clipTo(f, SO.pd(pp))}>${g2}</g>`; };
+  // ---- the front mesh: a grid over the outline's box, cells kept where their centre is inside the outline
+  const bx = [Math.min(...OL.map(p => p[0])), Math.max(...OL.map(p => p[0]))], by = [Math.min(...OL.map(p => p[1])), Math.max(...OL.map(p => p[1]))];
+  const NX = 230, NY = 160, cells = [];
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const x0 = bx[0] + (bx[1] - bx[0]) * i / NX, x1 = bx[0] + (bx[1] - bx[0]) * (i + 1) / NX, y0 = by[0] + (by[1] - by[0]) * j / NY, y1 = by[0] + (by[1] - by[0]) * (j + 1) / NY, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+    if (!inside(xm, ym)) { if (!inside(x0, y0) && !inside(x1, y1) && !inside(x0, y1) && !inside(x1, y0)) continue; }
+    cells.push({ p: [FP(x0, y0), FP(x1, y0), FP(x1, y1), FP(x0, y1)].map(P), c: colAt(xm, ym) }); }
+  const frontOut = OL.map(p => P(FP(...p))), frontD = SO.pd(frontOut);
+  // ink underlay, walls, front
+  let g = ''; for (const w of walls) g += `<path d="${SO.pd(w.p.map(P))}" fill="${INK}" stroke="${INK}" stroke-width="${SO.w(11)}" stroke-linejoin="round"/>`;
+  g += `<path d="${frontD}" fill="${INK}" stroke="${INK}" stroke-width="${SO.w(11)}" stroke-linejoin="round"/>`; f.raw(g);
+  g = ''; for (const w of walls.sort((a, b) => a.p.reduce((s, p) => s + p[2], 0) - b.p.reduce((s, p) => s + p[2], 0))) { const c = wallCol(w); g += `<path d="${SO.pd(w.p.map(P))}" fill="${c}" stroke="${c}" stroke-width="${SO.w(1.2)}" stroke-linejoin="round"/>` + wallTex(w); }
+  f.raw(g);
+  // splinters on the right wall: a few torn fibres standing out along the grain (x) from the wall's measured face, each its
+  // own length, width and angle, a lit upper edge, few and irregular (F32)
+  { const rw = walls.filter(w => w.nl[0] > 0.55 && w.n[2] > 0.1); let sg = '';
+    for (const [yy, kk, L, wd2, ang] of [[-0.022, 0.35, 0.009, 0.0022, -0.12], [-0.006, 0.6, 0.006, 0.0016, 0.1], [0.026, 0.45, 0.011, 0.0024, 0.06], [0.03, 0.8, 0.005, 0.0014, -0.2]]) {
+      let ex2 = -1; for (let i = 0; i < OL.length; i++) { const A2 = OL[i], B2 = OL[(i + 1) % OL.length]; if ((A2[1] - yy) * (B2[1] - yy) <= 0 && A2[1] !== B2[1]) ex2 = Math.max(ex2, A2[0] + (B2[0] - A2[0]) * (yy - A2[1]) / (B2[1] - A2[1])); }
+      const z0 = H(ex2, yy) + (-0.05 - H(ex2, yy)) * kk, b0 = [ex2 - 0.001, yy, z0], tip = [ex2 + L * Math.cos(ang), yy + L * Math.sin(ang), z0 - L * 0.3];
+      const pb = P(M(...b0)), pt = P(M(...tip)), dx = pt[0] - pb[0], dy = pt[1] - pb[1], l2 = Math.hypot(dx, dy) || 1, nx = -dy / l2, ny = dx / l2, hwp = wd2 * u / 2;
+      const shp = [[pb[0] + nx * hwp, pb[1] + ny * hwp], [pb[0] + dx * 0.55 + nx * hwp * 0.6, pb[1] + dy * 0.55 + ny * hwp * 0.6], pt, [pb[0] + dx * 0.5 - nx * hwp * 0.7, pb[1] + dy * 0.5 - ny * hwp * 0.7], [pb[0] - nx * hwp, pb[1] - ny * hwp]];
+      sg += `<path d="${SO.pd(shp)}" fill="${OAK[1]}" stroke="${INK}" stroke-width="${SO.w(2)}" stroke-linejoin="miter"/><path d="M${f1(shp[0][0])} ${f1(shp[0][1])} L${f1(shp[1][0])} ${f1(shp[1][1])} L${f1(pt[0])} ${f1(pt[1])}" stroke="${OAK[2]}" stroke-width="${SO.w(1.3)}" fill="none"/>`; }
+    if (rw.length) f.raw(sg); }
+  // frost grain on the iced top walls: small irregular crystals, pale lit and blue-grey shaded, scattered unevenly
+  { let sp = ''; for (const w of walls) { if (!frosted(w)) continue; const pp = w.p.map(P); for (let k = 0; k < 14; k++) { const a = r(), b = r(), x = pp[0][0] * (1 - a) * (1 - b) + pp[1][0] * a * (1 - b) + pp[2][0] * a * b + pp[3][0] * (1 - a) * b, y = pp[0][1] * (1 - a) * (1 - b) + pp[1][1] * a * (1 - b) + pp[2][1] * a * b + pp[3][1] * (1 - a) * b, z = SO.w(0.8 + 1.8 * r() * r());
+      sp += `<path d="M${f1(x - z)} ${f1(y)} L${f1(x)} ${f1(y - z * 0.8)} L${f1(x + z)} ${f1(y + z * 0.2)} L${f1(x + z * 0.1)} ${f1(y + z * 0.7)}Z" fill="${r() < 0.6 ? '#ffffff' : '#8aa6ba'}" opacity="0.85"/>`; } }
+    f.raw(sp); }
+  // the walls' back edge inked thin (the broken back), the paint's edge along the front a thin pale line
+  { let e = ''; const byI = {}; walls.forEach(w => { (byI[w.i] = byI[w.i] || []).push(w); });
+    for (const k of Object.keys(byI)) { const ws = byI[k].sort((a, b) => a.k - b.k), last = ws[ws.length - 1], first = ws[0];
+      e += `<path d="M${P(last.p[3]).map(f1).join(' ')} L${P(last.p[2]).map(f1).join(' ')}" stroke="${INK}" stroke-width="${SO.w(4)}" stroke-linecap="round"/>`;
+      e += `<path d="M${P(first.p[0]).map(f1).join(' ')} L${P(first.p[1]).map(f1).join(' ')}" stroke="#e8dcc4" stroke-width="${SO.w(2)}" stroke-linecap="round" opacity="0.8"/>`; }
+    f.raw(e); }
+  { const cid = SO.clipTo(f, frontD); let c2 = ''; for (const c of cells) c2 += `<path d="${SO.pd(c.p)}" fill="${c.c}" stroke="${c.c}" stroke-width="${SO.w(1.1)}" stroke-linejoin="round"/>`; f.raw(`<g ${cid}>${c2}</g>`); }
+  f.raw(`<path d="${frontD}" fill="none" stroke="${INK}" stroke-width="${SO.w(4.5)}" stroke-linejoin="round"/>`);
+  // ---- crazing: a few long hairline cracks along the grain, each wandering a little and breaking off (never dashes),
+  // skipped over the iris
+  { let cz = ''; for (const [x0, y0, L0, sd] of [[-0.064, 0.024, 0.05, 1], [-0.03, -0.022, 0.07, 2], [0.022, -0.034, 0.045, 3], [0.03, 0.03, 0.036, 4], [-0.06, -0.034, 0.03, 5], [0.044, 0.008, 0.026, 6], [-0.05, 0.012, 0.04, 7], [-0.02, 0.036, 0.05, 8], [0.006, -0.028, 0.05, 9], [0.024, 0.016, 0.03, 10], [-0.058, -0.016, 0.045, 11], [0.03, -0.018, 0.028, 12], [-0.012, -0.04, 0.04, 13]]) {
+      const pts = []; for (let i = 0; i <= 24; i++) { const x = x0 + L0 * i / 24, y = y0 + 0.0016 * (fb(x * 30, sd * 3.7, 51) - 0.5) + 0.0006 * (hs(i, sd, 53) - 0.5); const pp = parts(x, y); if (!inside(x, y) || (pp.inA && pp.dI < IR + 0.001)) { if (pts.length > 2) cz += `<path d="${SO.pd(pts, false)}" stroke="#3a2a1c" stroke-width="${SO.w(1)}" fill="none" opacity="0.55"/>`; pts.length = 0; continue; } pts.push(P(FP(x, y, 0.0002))); }
+      if (pts.length > 2) cz += `<path d="${SO.pd(pts, false)}" stroke="#3a2a1c" stroke-width="${SO.w(1)}" fill="none" opacity="0.55"/>`; }
+    f.raw(`<g ${SO.clipTo(f, frontD)}>${cz}</g>`); }
+  // ---- carved creases and lash lines over the paint (where the lid meets the ball the cut is deep and dark)
+  { const ln = (fn, w, col, op, n = 40) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, [x, y] = fn(t); pts.push(P(FP(x, y, 0.0003))); } return `<path d="${SO.sm(pts, false)}" stroke="${col}" stroke-width="${SO.w(w)}" fill="none" stroke-linecap="round" opacity="${op}"/>`; };
+    const xs = t => ec[0] - EW * 0.985 + 2 * EW * 0.985 * t;
+    let s2 = ln(t => [xs(t), yU(xs(t)) - 0.0002], 4.6, '#120804', 0.95) + ln(t => [xs(t), yL(xs(t)) + 0.0002], 2.8, '#1e0e06', 0.85);
+    s2 += ln(t => { const x = ec[0] - EW * 0.8 + 1.6 * EW * 0.8 * t; return [x, yU(x) + 0.0125]; }, 2, '#2a1a0e', 0.55);
+    // the iris's carved edge
+    s2 += ln(t => { const a = Math.PI * 2 * t; return [ic[0] + Math.cos(a) * IR, ic[1] + Math.sin(a) * IR]; }, 1.6, '#0a1218', 0.7, 60);
+    f.raw(`<g ${SO.clipTo(f, frontD)}>${s2}</g>`);
+    // a hard catch-light on the iced ball (upper left, under the lid), and a short sheen on the ball's white
+    const cp = P(FP(ic[0] - 0.0052, ic[1] + 0.0044, 0.0004)); f.raw(`<path d="M${f1(cp[0] - SO.w(4))} ${f1(cp[1] + SO.w(2))} L${f1(cp[0] + SO.w(1))} ${f1(cp[1] - SO.w(3))} L${f1(cp[0] + SO.w(5))} ${f1(cp[1] - SO.w(1))} L${f1(cp[0] + SO.w(0.5))} ${f1(cp[1] + SO.w(3))}Z" fill="#ffffff"/>`);
+    f.raw(ln(t => [ec[0] - 0.026 + 0.012 * t, 0.006 - 0.004 * t * t], 2.2, '#ffffff', 0.55)); }
+  // ---- frost crust along the top's back edge (where the top walls end): lumpy, with thickness and a lit crest
+  { const tops = walls.filter(w => frosted(w) && w.k === 0).sort((a, b) => a.mid[0] - b.mid[0]);
+    for (const w of tops) { const a = P(w.p[3]), b = P(w.p[2]), n = 5, up = [], dn = [];
+      for (let k = 0; k <= n; k++) { const t = k / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, th = SO.w(3 + 4 * hs(k, w.i, 91)) * Math.sin(Math.PI * (0.15 + 0.7 * t)); up.push([x, y - th]); dn.push([x, y + SO.w(2.5)]); }
+      f.raw(`<path d="${SO.sm([...up, ...dn.reverse()])}" fill="#dceaf2" stroke="#3e6078" stroke-width="${SO.w(1.8)}" stroke-linejoin="round"/><path d="${SO.sm(up.slice(1, -1).map(([x, y]) => [x, y + SO.w(1.6)]), false)}" stroke="#ffffff" stroke-width="${SO.w(2)}" fill="none" stroke-linecap="round"/>`); } }
+  // ---- the nail: a square rusted shank out of the right wall near the back, running back and right, its tip bent down
+  { const wi = walls.filter(w => w.nl[0] > 0.7); if (wi.length) { const ey = 0.0105, ez = -0.033; let ex = -1; for (let i = 0; i < OL.length; i++) { const A2 = OL[i], B2 = OL[(i + 1) % OL.length]; if ((A2[1] - ey) * (B2[1] - ey) <= 0 && A2[1] !== B2[1]) ex = Math.max(ex, A2[0] + (B2[0] - A2[0]) * (ey - A2[1]) / (B2[1] - A2[1])); } ex -= 0.0008; const E = M(ex, ey, ez);
+      const path = [[ex, ey, ez], [ex + 0.008, ey - 0.001, ez - 0.007], [ex + 0.016, ey - 0.0022, ez - 0.014], [ex + 0.023, ey - 0.0036, ez - 0.02], [ex + 0.029, ey - 0.0056, ez - 0.025], [ex + 0.033, ey - 0.0078, ez - 0.028]];
+      const hw = k => 0.0078 * Math.max(0.04, 1 - k);   // tapering steadily from the root to a point
+      // where it comes out of the wall: a rust bleed centred on the shank's root, two short splits in the oak running
+      // from it along the grain, and a dark ring of torn wood round the root (all drawn first: the shank lies over them)
+      const ep = P(E), wc = walls.filter(w => w.nl[0] > 0.55).map(w => SO.pd(w.p.map(P))).join(' ');
+      f.raw(`<g ${SO.clipTo(f, wc)}><path d="${SO.sm(Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2; return [ep[0] + Math.cos(a) * SO.w(15) * (0.7 + r() * 0.4), ep[1] + Math.sin(a) * SO.w(12) * (0.7 + r() * 0.4)]; }))}" fill="#5a2c12" opacity="0.65"/><path d="M${f1(ep[0])} ${f1(ep[1] - SO.w(4))} l${SO.w(-3)} ${SO.w(-16)} M${f1(ep[0] + SO.w(1))} ${f1(ep[1] + SO.w(5))} l${SO.w(2)} ${SO.w(14)}" stroke="#0e0804" stroke-width="${SO.w(2)}" stroke-linecap="round"/></g><path d="${SO.sm(Array.from({ length: 8 }, (_, k) => { const a = k / 8 * Math.PI * 2; return [ep[0] + SO.w(1) + Math.cos(a) * SO.w(8) * (0.85 + r() * 0.3), ep[1] + Math.sin(a) * SO.w(8) * (0.85 + r() * 0.3)]; }))}" fill="#140a04"/>`);
+      let gq = ''; const faces = [];
+      for (let s = 0; s < path.length - 1; s++) { const A = path[s], B = path[s + 1], d = V.norm(V.sub(B, A)), s1 = V.norm(V.cross(d, [0, 1, 0])), s2 = V.norm(V.cross(s1, d)), k0 = s / (path.length - 1), k1 = (s + 1) / (path.length - 1);
+        for (const [ua, ub, nn] of [[s1, s2, s1], [s2, V.mul(s1, -1), s2], [V.mul(s1, -1), V.mul(s2, -1), V.mul(s1, -1)], [V.mul(s2, -1), s1, V.mul(s2, -1)]]) {
+          const c0 = (p, k, a2, b2) => V.add(p, V.mul(V.add(a2, b2), hw(k) * 0.7071)), cn = (p, k, a2, b2) => V.add(p, V.mul(V.sub(b2, a2), hw(k) * 0.7071));
+          const q4 = [M(...V.add(A, V.mul(V.add(ua, ub), -hw(k0) * 0.5))), M(...V.add(B, V.mul(V.add(ua, ub), -hw(k1) * 0.5)))];
+          const pA0 = V.add(A, V.mul(V.sub(ua, ub), hw(k0) * 0.5)), pA1 = V.add(A, V.mul(V.add(ua, ub), hw(k0) * 0.5)), pB0 = V.add(B, V.mul(V.sub(ua, ub), hw(k1) * 0.5)), pB1 = V.add(B, V.mul(V.add(ua, ub), hw(k1) * 0.5));
+          const n = Nw(...nn); if (n[2] <= 0) continue; faces.push({ p: [M(...pA0), M(...pB0), M(...pB1), M(...pA1)], n, s }); } }
+      for (const fc of faces) gq += `<path d="${SO.pd(fc.p.map(P))}" fill="${INK}" stroke="${INK}" stroke-width="${SO.w(6)}" stroke-linejoin="round"/>`;
+      for (const fc of faces.sort((a, b) => a.p.reduce((t, p) => t + p[2], 0) - b.p.reduce((t, p) => t + p[2], 0))) { const l = K.lumOf(fc.n);
+        // dark forged iron, pre-compensated cool for the warm grade (never brown), a little rust only at the root
+        let c = l > 0.55 ? mix('#363c46', '#8c96a2', (l - 0.55) / 0.45) : mix('#08090c', '#262a32', l / 0.55); if (fc.s === 0) c = mix(c, '#4a2410', 0.2);
+        gq += `<path d="${SO.pd(fc.p.map(P))}" fill="${c}" stroke="${c}" stroke-width="${SO.w(1)}" stroke-linejoin="round"/>`; }
+      // a hard highlight along the shank's lit edge
+      const edge = path.map((p, k) => P(M(p[0] - 0.0005, p[1] + hw(k / (path.length - 1)) * 0.5, p[2] + 0.0005)));
+      gq += `<path d="${SO.sm(edge.slice(0, -1), false)}" stroke="#f2f6fa" stroke-width="${SO.w(2)}" fill="none" stroke-linecap="round"/>`;
+      f.raw(gq); } }
+  // ---- icicles: straight down from the lowest measured points of the front edge, each its own length
+  { const lows = frontOut.map((p, i) => ({ p, i })).sort((a, b) => b.p[1] - a.p[1]), pick = [];
+    // 2-3 icicles clustered under the overhang: the lowest point of the front edge and the next low points within a
+    // short reach of it on either side, spaced apart, each its own length
+    const low0 = lows[0]; pick.push(low0); for (const c of lows) { if (pick.length >= 3) break; if (Math.abs(c.p[0] - low0.p[0]) < SO.w(95) && pick.every(o => Math.abs(o.p[0] - c.p[0]) > SO.w(30))) pick.push(c); }
+    const Ls = [0.0145, 0.0072, 0.0102];
+    pick.forEach((c, k) => { const t0 = c.p, Lp = Ls[k] * u, w = SO.w([10, 7, 8.5][k]), tip = [t0[0] + SO.w(1.5), t0[1] + Lp], gid = `rlfe${f.o.seed}_${k}`;
+      f.defs.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(t0[1])}" x2="0" y2="${f1(tip[1])}"><stop offset="0" stop-color="#f2f8fc"/><stop offset="0.5" stop-color="#bcd8e8"/><stop offset="1" stop-color="#86b4d0"/></linearGradient>`);
+      const sides = [[t0[0] - w / 2, t0[1] - SO.w(4)], [t0[0] - w * 0.25, t0[1] + Lp * 0.4], tip, [t0[0] + w * 0.3, t0[1] + Lp * 0.35], [t0[0] + w / 2, t0[1] - SO.w(4)]];
+      f.raw(`<path d="${SO.sm(sides)}" fill="url(#${gid})"/><path d="${SO.sm(sides, false)}" fill="none" stroke="#3e6078" stroke-width="${SO.w(2)}" stroke-linejoin="round"/><path d="M${f1(t0[0] - w * 0.15)} ${f1(t0[1])} L${f1(t0[0])} ${f1(t0[1] + Lp * 0.65)}" stroke="#fff" stroke-width="${SO.w(1.8)}" stroke-linecap="round"/>`); }); }
   return { noFx: true };
 } });
 

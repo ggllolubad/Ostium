@@ -745,29 +745,33 @@ def('rl_hair_shirt', { size: 0.15, Yc: 0.03, look: 0.1, set: { rot: 0 }, draw({ 
   return { noFx: true };
 } });
 // ---- GAMBLER'S TEETH (Rare: +1 vigour every round; every foe has 2 Might). A handful of human teeth tied in a cloth,
-// two of them capped: one in TIN, one in SILVER (gold only on holy things and coins). The cloth is shown untied and
+// two of them GOLD (the original look line, restored 2026-12-17: a gambler's gold teeth are wealth, so gold is earned):
+// two molars capped in gold. The cloth is shown untied and
 // fallen open, so the teeth show; they lie in a loose heap at all angles, roots every way (never in a row: no grin).
 // 3D (rule 7): local metres, x right, y up, z toward the camera before the pose (yaw -18, tilt 50, roll 4). A faded
 // indigo linen cloth (a small kerchief, about 6.2 cm square) lies open, its middle sagged into a shallow hollow and three of its corners
 // still lifted where the knot held them (a soft bowl with a wavy rim), the hem fraying in a few loose threads (no
 // border stripes: they made the cloth read as a big handkerchief). In the
 // hollow six teeth (life size, 1.8-2.1 cm long) lie on their sides, spread a little apart, no more than two touching:
-// a bare molar (a hairline crack), a premolar, an incisor and a canine, and two molars capped in metal (tin, lifted on
-// the others; silver, in the middle), each showing its crown profile, waisted neck and splayed roots. One corner of
+// a bare molar (a hairline crack), a premolar, an incisor and a canine, and two molars capped in gold (one lifted on
+// the others, one in the middle), each showing its crown profile, waisted neck and splayed roots. One corner of
 // the cloth (the one that lands topmost on screen) lies flat, so the lifted corners never pair up as ears.
 // Teeth: pale ivory enamel crowns (each with a hard catch-light on its lit edge) over darker yellow-brown roots, a dark
 // line at the neck (the two-tone is the read); shaded as organic forms (organic(): bands that
 // hug the outline) so they read round; each crown 25-30% wider than its waisted neck; roots in bone colours, tapering to
-// blunt points, the molars' two thin roots splayed with a gap. The caps: each a molar crown in metal (four low
-// rounded cusps on its biting end, its sides following the crown, its lower edge bowing along the crown just above the
-// neck; three soft round cusps on its biting end, its lower edge bowing round the crown, the neck line following it);
-// tin a soft warm grey, silver cool (pre-compensated bluish for the warm grade); each banded: a soft lit band on the key
-// side, a dark reflection band down its far side and one hard catch-light on the cusp nearest the key (F6).
+// blunt points, the molars' two thin roots splayed with a gap. The gold caps are shaped to the crown and cover it to
+// the neck: each swells from a narrow neck (half-width 0.37) to a wider crown (0.62), three low rounded
+// cusps standing out of its chewing end so they break the silhouette, a dark notch between cusps, rounded corners,
+// the lower edge bowing just above the neck. The two differ: the second (the middle tooth) is turned so its chewing
+// face shows as an oval beyond the cusp line (cusp mounds with catch-lights round a dark central fissure). Each is
+// shaded as polished gold on a lying cylinder, laid across the cap: the side toward the key mirrors a pale sky with a
+// hard white spec line, a hard dark horizon band runs down the middle, the far side carries the warm ground; the neck
+// edge darkens where it turns away; each cusp has a soft lit crest. A saturated warm yellow, unlike the ivory crowns.
 // Anchors: each tooth's outline (its own local a along the tooth, b across) laid on the cloth's surface at its centre,
 // heights from the cloth's height field; caps in each tooth's own (b, a) coordinates; the soft contact shadow under each
 // tooth. Layers: cloth (ink underlay, fills, grain) > frayed threads > per tooth, far to near in pile order: contact
-// shadow > root-coloured body (organic, inked) > enamel crown (clipped above the neck) > catch-light > cap, its band
-// and catch-light > neck line.
+// shadow > root-coloured body (organic, inked) > enamel crown (clipped above the neck) > catch-light > gold cap (ink
+// underlay, reflection cells clipped to the cap, ink) > neck line.
 def('rl_gamblers_teeth', { size: 0.12, Yc: 0.02, look: 0.1, set: { rot: 0 }, draw({ f, u, q }) {
   const pose = { yaw: -18, tilt: 50, roll: 4 }, W = p => V.rot(p, pose), O = q(0.0, 0.02), rng = K.rngOf(1501), P = p => [O[0] + p[0], O[1] + p[1]];
   const M = (x, y, z) => W([x * u, -y * u, z * u]), k = 1 / (0.004 * u);
@@ -814,11 +818,9 @@ def('rl_gamblers_teeth', { size: 0.12, Yc: 0.02, look: 0.1, set: { rot: 0 }, dra
   // [type, centre x, z (m), angle (deg, the tooth's root direction on the cloth), scale, cap]
   // spread a little apart (no more than two touching), the tin-capped molar lying over the others, lifted
   const PILE = [['premolar', -0.013, -0.006, 300, 1.0, null], ['incisor', 0.011, -0.012, 200, 0.95, null], ['molar', 0.001, 0.013, 20, 1.0, null], ['canine', -0.018, 0.013, 135, 0.82, null],
-    ['molar', 0.017, 0.005, 160, 1.0, 'tin'], ['molar', -0.003, -0.002, 172, 1.05, 'silver']];
+    ['molar', 0.017, 0.005, 160, 1.0, 'gold'], ['molar', -0.003, -0.002, 172, 1.05, 'gold']];
   const ENAM = { deep: '#6e6650', sh: '#ada28a', mid: '#dcd2b8', lit: '#f6f0e0', refl: '#bcb29a', hatch: 0 };
   const ROOT = { deep: '#4a402c', sh: '#807052', mid: '#b0a07c', lit: '#ccc2a2', refl: '#988a6a', hatch: 0 };
-  const TIN = { deep: '#3e3c36', sh: '#64625a', mid: '#8e8a7e', lit: '#bcb8aa', refl: '#77746a', hatch: 0 };
-  const SILV = { deep: '#4a5664', sh: '#788696', mid: '#9aa8b8', lit: '#d4dce6', refl: '#8896a6', hatch: 0 };
   PILE.forEach(([ty, cx, cz, ang, sc, cap], idx) => {
     const T = TT[ty], ar = ang * Math.PI / 180, dA = [Math.cos(ar), Math.sin(ar)], dB = [-Math.sin(ar), Math.cos(ar)], L0 = T.o.reduce((m, p) => Math.max(m, p[1]), 0) / 2;
     const lift = 0.0032 + (cap ? 0.0035 : 0) + idx * 0.0003;   // later teeth lie a little higher (on the others)
@@ -835,26 +837,48 @@ def('rl_gamblers_teeth', { size: 0.12, Yc: 0.02, look: 0.1, set: { rot: 0 }, dra
       for (const p of cpts) { const e = [p[0] - c2[0], p[1] - c2[1]], l = Math.hypot(...e) || 1; if ((e[0] * LS[0] + e[1] * LS[1]) / l > 0.6) run.push([p[0] - e[0] / l * SO.w(2.6), p[1] - e[1] / l * SO.w(2.6)]); }
       if (run.length > 2) f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.sm(run.slice(0, Math.max(3, Math.ceil(run.length * 0.6))), false)}" stroke="#ffffff" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.85"/></g>`); }
     let capD = null, capBot = null;
-    if (cap) { // the cap: a molar crown in metal: four low rounded cusps on its biting end, its sides following the crown,
-      // its lower edge bowing along the crown's curve just above the neck
-      const top = [], N = 48; for (let k2 = 0; k2 <= N; k2++) { const t = k2 / N, bb = -0.5 + 1.0 * t; top.push([bb, 0.05 + 0.05 * Math.pow(Math.abs(bb) / 0.5, 3) - [-0.31, 0.02, 0.33].reduce((m2, c) => m2 + 0.055 * Math.exp(-Math.pow((bb - c) / 0.13, 2)), 0)]); }
-      const bot = []; for (let k2 = 0; k2 <= 16; k2++) { const t = k2 / 16, bb = 0.52 - 1.04 * t; bot.push([bb, T.nk - 0.16 + 0.16 * (1 - Math.pow(bb / 0.52, 2))]); }
-      const capL = [...top, [0.52, 0.16], [0.54, 0.34], [0.5, 0.52], ...bot, [-0.5, 0.52], [-0.54, 0.34], [-0.52, 0.16]];
-      const capO = crPath([...capL, capL[0]], 2).map(p => P(toW(p, 0.0005)));
-      capD = K.organic(f, capO, cap === 'tin' ? TIN : SILV, { depth: SO.w(12), ink: 4, hatch: 0 });
-      // one hard catch-light on the cusp nearest the key, and a dark reflection band down the side away from it
-      const cus = [-0.31, 0.02, 0.33].map(bb => { return { bb, p: P(toW([bb, 0.0], 0.0005)) }; });
-      const best = cus.reduce((m, c) => (c.p[0] * LS[0] + c.p[1] * LS[1] > m.p[0] * LS[0] + m.p[1] * LS[1] ? c : m)), farB = cus.reduce((m, c) => (c.p[0] * LS[0] + c.p[1] * LS[1] < m.p[0] * LS[0] + m.p[1] * LS[1] ? c : m));
-      let hl = [[best.bb - 0.08, 0.04], [best.bb, 0.005], [best.bb + 0.07, 0.03]].map(p => P(toW(p, 0.0006)));
-      const sg = Math.sign(farB.bb), band = [[sg * (cap === 'tin' ? 0.42 : 0.26), 0.12], [sg * (cap === 'tin' ? 0.44 : 0.3), 0.3], [sg * (cap === 'tin' ? 0.42 : 0.27), 0.52]].map(p => P(toW(p, 0.0006)));
-      const lit = [[-sg * 0.36, 0.1], [-sg * 0.4, 0.3], [-sg * 0.34, 0.5]].map(p => P(toW(p, 0.0006)));
-      // silver: its catch-light on the cap's upper-left (the point of its outline nearest the key), a short hard stroke inside
-      if (cap === 'silver') { const ul = capO.reduce((m, p) => (p[0] + p[1] < m[0] + m[1] ? p : m)), cx2 = capO.reduce((m, p) => [m[0] + p[0] / capO.length, m[1] + p[1] / capO.length], [0, 0]), e = [cx2[0] - ul[0], cx2[1] - ul[1]], el = Math.hypot(...e) || 1, c0 = [ul[0] + e[0] / el * SO.w(9), ul[1] + e[1] / el * SO.w(9)];
-        hl.length = 0; hl.push([c0[0] - SO.w(3.5), c0[1] + SO.w(1)], [c0[0], c0[1] - SO.w(0.6)], [c0[0] + SO.w(4), c0[1] - SO.w(0.4)]); }
-      f.raw(`<g ${SO.clipTo(f, capD)}><path d="${SO.sm(lit, false)}" stroke="${cap === 'tin' ? '#c8c2b0' : '#e8eef4'}" stroke-width="${SO.w(7)}" fill="none" stroke-linecap="round" opacity="0.45" filter="url(#${blurF(f, SO.w(2), 'cb')})"/><path d="${SO.sm(band, false)}" stroke="${cap === 'tin' ? '#4a463c' : '#3c4a5a'}" stroke-width="${SO.w(6)}" fill="none" stroke-linecap="round" opacity="${cap === 'tin' ? 0.55 : 0.9}" filter="url(#${blurF(f, SO.w(1.2), 'cb')})"/><path d="${SO.sm(hl, false)}" stroke="${cap === 'tin' ? '#e0dccc' : '#f6f6f2'}" stroke-width="${SO.w(2.4)}" fill="none" stroke-linecap="round"/></g>`);
+    if (cap) { // the cap: a molar crown in gold, swelling from a narrow neck to a wider crown, three low rounded cusps
+      // standing out of its chewing end (so they break the silhouette); the second cap is turned so more of its chewing
+      // face shows: an oval occlusal face beyond the cusp line, its cusps as mounds round a dark central fissure
+      const occ = idx === 5, nkC = T.nk - 0.02, cuC = [-0.3, 0.02, 0.32];
+      const cusp = bb => cuC.reduce((m2, c) => m2 + 0.075 * Math.exp(-Math.pow((bb - c) / 0.12, 2)), 0);
+      const hw = aa => 0.37 + 0.25 * sstep(clamp((nkC - aa) / (nkC - 0.14)));   // half-width: 0.37 at the neck, 0.62 at the crown
+      const top = []; for (let k2 = 0; k2 <= 36; k2++) { const bb = -0.5 + k2 / 36; top.push([bb, -0.02 - cusp(bb) + 0.1 * Math.pow(Math.abs(bb) / 0.5, 4)]); }
+      const ofs = occ ? bb => 0.3 * Math.sqrt(Math.max(0, 1 - Math.pow(bb / 0.52, 2))) : () => 0;   // the occlusal face's depth beyond the cusp line
+      const topO = top.map(([bb, aa]) => [bb, aa - ofs(bb)]);
+      const cornR = sg => Array.from({ length: 5 }, (_, k2) => { const th = Math.PI / 2 * (k2 + 1) / 6; return [sg * (0.52 + 0.1 * Math.sin(th)), 0.08 + 0.1 * (1 - Math.cos(th))]; });
+      const side = sg => Array.from({ length: 12 }, (_, k2) => { const aa = 0.2 + (nkC - 0.2) * k2 / 11; return [sg * hw(aa), aa]; });
+      const bot = []; for (let k2 = 0; k2 <= 16; k2++) { const t = k2 / 16, bb = 0.37 - 0.74 * t; bot.push([bb, nkC - 0.08 + 0.08 * (1 - Math.pow(bb / 0.37, 2))]); }
+      const capL = [...topO, ...cornR(1), ...side(1), ...bot, ...side(-1).reverse(), ...cornR(-1).reverse()];
+      const capO = crPath([...capL, capL[0]], 3).map(p => P(toW(p, 0.0005)));
+      capD = SO.sm(capO);
+      // the gold by reflection of a lying cylinder, laid across the cap (b, normalised by the local half-width): the side
+      // toward the key mirrors the pale sky with a hard white spec line, a hard dark horizon band runs down the MIDDLE,
+      // the far side carries the warm ground; the neck edge darkens where it turns away
+      const sL = Math.sign(V.dot(V.sub(P(toW([0.4, 0.3])), P(toW([-0.4, 0.3]))).concat(0), [LS[0], LS[1], 0]) || 1);
+      const GR = [[-1, '#5a360c'], [-0.62, '#a86e1e'], [-0.3, '#8a5614'], [-0.17, '#2a1604'], [0.05, '#2a1604'], [0.12, '#b8822a'], [0.45, '#ecc462'], [0.78, '#fbe6a4'], [1, '#d8aa48']];
+      let cg = ''; const NB = 44, NA = 30, a0s = -0.3;
+      for (let i = 0; i < NB; i++) for (let j = 0; j < NA; j++) { const b0 = -0.66 + 1.32 * i / NB, b1 = -0.66 + 1.32 * (i + 1) / NB, a0 = a0s + (nkC - a0s) * j / NA, a1 = a0s + (nkC - a0s) * (j + 1) / NA, bm = (b0 + b1) / 2, am = (a0 + a1) / 2;
+        let c = ramp(GR, clamp(sL * bm / hw(Math.max(am, 0.14)) * 0.95, -1, 1)); if (am > nkC - 0.12) c = mix(c, '#3a2206', 0.25 * (am - nkC + 0.12) / 0.12);
+        const qq = [[b0, a0], [b1, a0], [b1, a1], [b0, a1]].map(p => P(toW(p, 0.0005))); cg += `<path d="${SO.pd(qq)}" fill="${c}" stroke="${c}" stroke-width="${SO.w(1.2)}"/>`; }
+      // each cusp a rounded lobe: shaded on its far flank, a soft lit crest on its near flank, a dark notch between lobes
+      for (const c0 of cuC) { const lobe = Array.from({ length: 9 }, (_, k2) => { const bb = c0 - 0.13 + 0.26 * k2 / 8; return [bb, -0.02 - cusp(bb) + 0.035 - ofs(bb)]; });
+        cg += `<path d="${SO.sm(lobe.map(p => P(toW(p, 0.0005))), false)}" stroke="#fbe4a0" stroke-width="${SO.w(2.6)}" fill="none" stroke-linecap="round" opacity="0.8"/>`; }
+      for (const nb of [-0.14, 0.17]) { const nt = [[nb, -0.03 - ofs(nb)], [nb + 0.01, 0.06 - ofs(nb) * 0.5]].map(p => P(toW(p, 0.0005))); cg += `<path d="${SO.pd(nt, false)}" stroke="#2a1604" stroke-width="${SO.w(2.4)}" stroke-linecap="round" opacity="0.85"/>`; }
+      if (occ) { // the occlusal face: a paler sky-lit oval beyond the cusp line, three cusp mounds, a dark Y fissure
+        const face = [...top.map(([bb, aa]) => [bb, aa + 0.01]), ...topO.slice().reverse()], fd2 = SO.sm(face.map(p => P(toW(p, 0.0006))));
+        let og = `<path d="${fd2}" fill="#f2cc6a"/><path d="${fd2}" fill="none" stroke="#8a5614" stroke-width="${SO.w(3)}" opacity="0.6"/>`;
+        for (const c0 of cuC) { const m = [c0, -0.02 - cusp(c0) - ofs(c0) * 0.5], mp = P(toW(m, 0.0006)), ed = P(toW([c0 + 0.1, m[1]], 0.0006)), rr = Math.hypot(ed[0] - mp[0], ed[1] - mp[1]);
+          og += `<ellipse cx="${f1(mp[0] - rr * 0.15)}" cy="${f1(mp[1] - rr * 0.15)}" rx="${f1(rr * 0.85)}" ry="${f1(rr * 0.6)}" fill="#fbe8a8" opacity="0.8"/><ellipse cx="${f1(mp[0] - rr * 0.3)}" cy="${f1(mp[1] - rr * 0.3)}" rx="${f1(rr * 0.25)}" ry="${f1(rr * 0.18)}" fill="#ffffff"/>`; }
+        const fis = [[-0.42, -0.1 - ofs(-0.42) * 0.5], [-0.15, -0.1 - ofs(-0.15) * 0.55], [0.17, -0.1 - ofs(0.17) * 0.55], [0.42, -0.1 - ofs(0.42) * 0.5]].map(p => P(toW(p, 0.0006)));
+        og += `<path d="${SO.sm(fis, false)}" stroke="#3a1e04" stroke-width="${SO.w(2.4)}" fill="none" stroke-linecap="round"/>`;
+        cg += `<g ${SO.clipTo(f, fd2)}>${og}</g><path d="${SO.sm(top.map(p => P(toW([p[0], p[1] + 0.01], 0.0006))), false)}" stroke="#6a4210" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.7"/>`; }
+      const st = [0.1, 0.22, 0.34, 0.46, nkC - 0.14].map(aa => P(toW([sL * hw(aa) * 0.62, aa], 0.0005)));
+      cg += `<path d="${SO.sm(st, false)}" stroke="#ffffff" stroke-width="${SO.w(2.6)}" fill="none" stroke-linecap="round"/>`;
+      f.raw(`<path d="${capD}" fill="#2a1804" stroke="${INK}" stroke-width="${SO.w(4)}" stroke-linejoin="round"/><g ${SO.clipTo(f, capD)}>${cg}</g><path d="${capD}" fill="none" stroke="${INK}" stroke-width="${SO.w(4)}" stroke-linejoin="round"/>`);
       capBot = bot; }
     const nl = (capBot ? capBot.map(([bb, aa]) => [bb * 1.02, aa + 0.015]) : [[-0.6, T.nk], [-0.2, T.nk + 0.05], [0.2, T.nk + 0.02], [0.6, T.nk]]).map(p => P(toW(p)));
-    f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.sm(nl, false)}" stroke="${cap ? '#0e0c0a' : '#3a2a14'}" stroke-width="${SO.w(cap ? 3 : 2)}" fill="none" opacity="0.85"/>${cap ? `<path d="${SO.sm(nl.map(([x, y]) => [x, y - SO.w(2.2)]), false)}" stroke="${cap === 'tin' ? '#c8c8be' : '#f4f8fa'}" stroke-width="${SO.w(1.2)}" fill="none" opacity="0.8"/>` : ''}</g>`);
+    f.raw(`<g ${SO.clipTo(f, d)}><path d="${SO.sm(nl, false)}" stroke="${cap ? '#0e0c0a' : '#3a2a14'}" stroke-width="${SO.w(cap ? 3 : 2)}" fill="none" opacity="0.85"/>${cap ? `<path d="${SO.sm(nl.map(([x, y]) => [x, y - SO.w(2.2)]), false)}" stroke="#fff0b8" stroke-width="${SO.w(1.2)}" fill="none" opacity="0.8"/>` : ''}</g>`);
     if (!cap && ty === 'molar') { const cr2 = [[0.1, 0.05], [0.06, 0.3], [0.12, 0.55]].map(p => P(toW(p))); f.raw(`<path d="${SO.sm(cr2, false)}" stroke="#3a2a14" stroke-width="${SO.w(1)}" fill="none" opacity="0.7"/>`); }
   });
   return { noFx: true };

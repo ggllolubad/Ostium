@@ -38,3 +38,13 @@ committed to living-ink only after he passes that sheet.
 - PASSED by Cole 2026-12-17; 79 icons (128 px) on living-ink. 14 were first saved under the rl_defs ids and renamed to the game ids in the follow-up commit (map in TOOLS.md). Every relic in data/run.json now has an icon.
 - Then: redo the existing 24 relic icons to this bar.
 - Masters (512 + 128/) and delivery sheets copied to /home/claude/rl_masters/ (outside /tmp). The defs regenerate every master via /home/claude/rl.sh.
+
+## Queued (2026-12-17)
+- When a helper slot frees (max 3): launch a helper on /tmp/rl/redo5_brief.md (figurehead eye, gold signet, witch bottle face, skull lamp, gold teeth), then review, sheet to Cole, commit with a Patch-Note on pass.
+- Old-24 redo running: rl_defs_old1.js, old2, old3 (helpers told of the loosened gold/eye rules).
+
+## 2026-12-17: old 24 and the five redos
+- Cleared at A- and sent to Cole for a pass. These are 21 of the old 24: drowned_lantern, tidestone, saints_finger, reliquary, salt_crown, hooked_heart, bell_clapper, hourglass, pilgrim_badge, black_pearl, censer_chain, anchor_link, smoked_glass, eel_skin, thurible, barbed_rosary, door_wedge, tithe_box, whetstone_psalter, warding_salt and beggars_bowl.
+- Also cleared: the five reverted redraws (charnel_lamp, witch_bottle, drowned_signet, figurehead_eye, gamblers_teeth).
+- KEEP OLD: kraken_beak, knotted_cord and mourning_veil. They were still C+ after 6 to 8 rounds, so the final review kept the in-game icons. Their defs stay in old1/2/3 for a future attempt.
+- Sheets: /home/claude/rl_masters/deliver (copied from /tmp/rl/deliver). No new icons are copied into assets until Cole passes them.

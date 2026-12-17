@@ -69,7 +69,8 @@ lit side, and a texture or detail that belongs to the material.
 - No icons or glyphs standing in for things: no asterisk snowflakes, no rows of identical dots, no letters.
 - Embers are orange (178,86,26), never red. Char is black-brown with a broken ember line. Ash is grey and lies ON a
   surface in a low heap, never as boulders or a hoop. Smoke is soft rolls that thin and break, never an even tube.
-  Gold only on holy things.
+  Gold is a gradient, not a ban: holy things are the most gold, wealth and power objects (rulers' things, coins, rich men's tools) may be gold, ordinary working objects lean to brass, bronze and iron. Gold should be earned by the object's story. (Cole, 2026-12-17)
+- Eyes: the void worlds are eye-dominant, but an eye may appear anywhere the object really has one (a figurehead, a mask, a bellarmine, a skull, a fish). What stays out is the ACCIDENTAL eye shape: a ring or oval round a darker centre on something not meant to have an eye (a lens, coin, bowl or drum head seen face-on), because it pulls the eye at small sizes and breaks the read. (Cole, 2026-12-17)
 
 ### Rule 5. Look like the owner looks, before saying it is done.
 Open the full-size render and go element by element, asking out loud:

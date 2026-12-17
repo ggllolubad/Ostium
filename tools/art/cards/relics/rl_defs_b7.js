@@ -231,200 +231,208 @@ function link3(f, S, O, c, d, pn, hl, hw, wr, col, o = {}) {
   return tube3d(f, S, O, C, (s) => wr * (o.rad ? o.rad(s) : 1), col, { ns: o.ns || 48, np: o.np || 14, ref: () => pn, ink: o.ink || 2.6, back: o.ink ? 0.5 : 2 });
 }
 
-// ---- CHARNEL LAMP (Common: the first card each hero exhausts each round draws it 1 more next round). Look change: no
-// lit eye holes (eye rule): a lamp made from a skull's crown, the calvarium as an oil bowl, a burning wick on its rim,
-// hung on three short chains.
-// 3D (rule 7): the cap of a skull sawn off well above the brows (so no sockets, no face: only the vault), 18 cm long,
-// 13.6 cm wide and 6.4 cm deep (deepest toward the back), turned over as a bowl: its rim the saw cut (uneven, a little higher at the back), its
-// bottom the crown of the head. The vault is an egg, narrower at the brow end; its outside carries the skull's sutures as
-// wandering, toothed seams: the coronal across the brow third, the sagittal down the crown's midline to the lambdoid's
-// inverted V at the back. The cut shows the bone's thickness (10 mm): two dense tables with the spongy diploe between.
-// Three forged iron clips are bent over the rim, at its left and right ends as we see it and at its far point (an inner
-// leg down the inside, an outer leg riveted through the bone outside), each with an eye standing up; from each eye a chain of oval links (alternate links turned
-// a quarter) runs taut to one forged ring above. Lamp oil lies low in the bowl, 3.9 cm below the rim (a shallow pool in the crown). A twisted cotton wick
-// lies from the oil over the rim between two clips (front right), its charred end on the outer lip, and burns with a
-// flame that leans left in the draught, its top torn into two licks. The flame lights the rim and the bowl near it
-// (warm, falling off with distance), and soot greys the rim round the wick. Pose {yaw -108, tilt 16, roll -4}: the brow
-// end toward the left and toward us, seen a little from above so the oil shows as a narrow lens.
-// Anchors: every shell point from shell(psi, th, k) (k 0 outer, 1 inner); the rim at psi = PI/2; clips and wick on the
-// rim at their measured angles; eyes on the clip tops; chains from the eye tops to the ring's lowest arc; the flame on the
-// wick's end; the light from the flame's measured point. Layers: far chains and eyes > bowl (outer mesh, ink) > the
-// opening (inner far wall above the oil, the oil) > the cut rim > sutures, stains, grain > clips > near chain and eye >
-// the ring > wick > glow > flame.
-def('rl_charnel_lamp', { size: 0.3, Yc: 0.13, look: 0.12, set: { rot: 0 }, draw({ f, u, q }) {
-  const pose = { yaw: -108, tilt: 16, roll: -4 }, W = p => V.rot(p, pose), O = q(0, 0.09), P = p => [O[0] + p[0], O[1] + p[1]];
-  const M = (x, y, z) => W([x * u, -y * u, z * u]), UP = W([0, -1, 0]), rng = K.rngOf(701);
-  const A = 0.09, B = 0.068, D = 0.064, T = 0.0105, yo = -0.039;
-  const wave = th => 0.0028 * Math.sin(2 * th + 0.6) + 0.0016 * Math.sin(5 * th + 2) + 0.0008 * Math.sin(11 * th + 0.3) - 0.0035 * Math.cos(th);
-  // the shell in the skull's frame (x toward the brow, y up, z its side), metres
-  const shellL = (ps, th, k) => { const a = A - k * T, b = B - k * T, d = (D - k * T * 1.1), rho = Math.sin(ps), x = a * rho * Math.cos(th), zs = b * rho * Math.sin(th);
-    const dd = d * (1 + 0.2 * Math.max(0, -x / A) - 0.12 * Math.max(0, x / A) ** 2); return [x, -dd * Math.cos(ps) + wave(th) * Math.pow(rho, 10), zs * (1 - 0.26 * x / A)]; };
-  const shell = (ps, th, k) => M(...shellL(ps, th, k));
-  const rimO = th => shell(Math.PI / 2, th, 0), rimI = th => shell(Math.PI / 2, th, 1);
-  // the wick's angle: the rim point most toward the front right on screen
-  // the clips at the rim's left and right ends on screen and its far point; the wick on the near arc, front right
-  const argBy = (fn) => { let bt = 0, bs = -1e9; for (let i = 0; i < 720; i++) { const th = i / 720 * Math.PI * 2, sc = fn(rimO(th)); if (sc > bs) { bs = sc; bt = th; } } return bt; };
-  const thL = argBy(p => -p[0]), thR = argBy(p => p[0]), thB = argBy(p => -p[2]);
-  const thN = argBy(p => p[2]), thW = thN + 0.42 * Math.atan2(Math.sin(thR - thN), Math.cos(thR - thN));
-  const wickEnd = V.add(rimO(thW), V.add(V.mul(UP, 0.0035 * u), V.mul(V.norm(V.sub(rimO(thW), M(0, wave(thW), 0))), 0.004 * u)));
-  const Fp = V.add(wickEnd, V.mul(UP, 0.02 * u));   // the flame's heart (the light's source)
-  // bone: aged, a little cool in the source (the grade warms it), age stains, warm light from the flame, soot round the wick
+// ---- CHARNEL LAMP (Common: the first card each hero exhausts each round draws it 1 more next round). Original look
+// line restored (2026-12-17: a skull's sockets are a real eye, allowed): a skull lamp, a candle inside, warm light
+// showing in the eye holes.
+// 3D (rule 7): a real human skull (cranium and upper jaw, no lower jaw), 19 cm long, modelled as one smooth surface (a
+// smooth union of the braincase, the face and upper jaw, the brow ridge, the two cheekbones and the two zygomatic arches,
+// the temporal hollows cut above the arches), in the skull's frame (x toward the face, y up, z the skull's left side)
+// and found along rays from a centre inside it. Its crown is sawn off about 3 cm above the brows (the cut plane falls
+// 0.7 cm toward the face), so it is open as a lamp: the cut shows the bone's thickness (7 mm: two dense tables with the
+// spongy diploe between), and through the opening we see the inner wall lit by the candle. A tallow candle (2.2 cm
+// across) stands inside on the skull's floor, its top 5 mm above the cut, wax running down its side from the lip in
+// three drips (broad at the lip, narrowing to a bead), its flame leaning left with its top torn into two licks. The
+// candle's light shows in both orbits and in the nasal opening: each hole is the real opening in the surface (its rim
+// traced where the face meets a squarish orbit outline, the far orbit foreshortened), a dark bony wall inside it
+// (darkest under the brow's overhang), and deeper in, offset into the skull along its axis, the glowing light of the
+// cavity (pale gold at its heart, ember orange to dark at its edge, the orbit floors catching the glow), so they read as
+// lit holes in bone, never as dark lenses. Upper teeth along the maxilla's real arch (incisors, canine, premolars,
+// molars, each its own width and length; two lost), only those facing us drawn. Three forged iron clips are bent over
+// the cut behind each temple and at the back (an inner leg, a top across the cut, an outer leg on the bone), each with
+// an eye standing up; from each eye a chain of oval links runs taut to one forged ring above. Pose {yaw -128, tilt 18,
+// roll -4}: the face toward the left and toward us (three-quarters), seen a little from above so the cut and the candle
+// show. Bone: aged (stone grey to chalky ivory, brown age stains), the flame's warm light on the rim and on what faces
+// it, soot round the cut near the flame.
+// Anchors: every outer point from the surface root along its ray (sdf), every inner point from the inner root
+// (sdf = -T); the cut curves where each surface meets the cut plane; the orbit and nasal rims traced on the surface
+// along the skull's axis; the teeth on the arch traced round the upper jaw at gum height; clips from surface roots on
+// horizontal rays at the cut; eyes on the clip tops; chains from the eye tops to the ring's lowest arc; the candle on the
+// skull's floor, the flame on its wick; the light from the flame's measured point.
+// Layers: far chains and eyes > skull outside (ink, mesh, grain) > teeth (far to near) > orbits and nasal opening
+// (wall, light, rim lip, ink, a faint spill of light round each) > the opening (inner wall) > the cut rim > clips >
+// candle, drips, wick (clipped to what shows above the cut's near inner edge) > glow > flame > near chains, eyes, ring.
+def('rl_charnel_lamp', { size: 0.31, Yc: 0.13, look: 0.12, set: { rot: 0 }, draw({ f, u, q }) {
+  const pose = { yaw: -128, tilt: 18, roll: -4 }, W = p => V.rot(p, pose), O = q(0, 0.09), P = p => [O[0] + p[0], O[1] + p[1]];
+  const M = (x, y, z) => W([x * u, -y * u, z * u]), Mv = p => M(p[0], p[1], p[2]), Nw = n => V.norm(W([n[0], -n[1], n[2]])), UP = W([0, -1, 0]), rng = K.rngOf(701);
+  // ---- the skull's surface: a smooth union of ellipsoids (approximate distance), the temporal hollows cut away
+  const ell = (p, c, a) => { const x = (p[0] - c[0]) / a[0], y = (p[1] - c[1]) / a[1], z = (p[2] - c[2]) / a[2]; return (Math.sqrt(x * x + y * y + z * z) - 1) * Math.min(a[0], a[1], a[2]); };
+  const smin = (a, b, k) => { const h = clamp(0.5 + 0.5 * (b - a) / k); return b + (a - b) * h - k * h * (1 - h); };
+  const sdf = p => { let d = ell(p, [-0.012, 0.012, 0], [0.094, 0.07, 0.069]);
+    d = smin(d, ell(p, [0.052, -0.046, 0], [0.036, 0.03, 0.033]), 0.014);
+    d = smin(d, ell(p, [0.071, 0.001, 0], [0.018, 0.011, 0.057]), 0.01);
+    for (const s of [-1, 1]) { d = smin(d, ell(p, [0.051, -0.029, s * 0.047], [0.022, 0.017, 0.017]), 0.01); d = smin(d, ell(p, [0.014, -0.034, s * 0.057], [0.036, 0.0058, 0.0065]), 0.006);
+      d = -smin(-d, ell(p, [0.026, -0.01, s * 0.075], [0.03, 0.019, 0.016]), 0.008); }
+    return d; };
+  const T = 0.007, C0 = [0.004, -0.008, 0];
+  const root = (o, dir, k = 0, t0 = 0.17) => { let t = t0; while (t > 0.002 && sdf([o[0] + dir[0] * t, o[1] + dir[1] * t, o[2] + dir[2] * t]) + k * T > 0) t -= 0.0015;
+    let a = t, b = t + 0.0015; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; if (sdf([o[0] + dir[0] * m, o[1] + dir[1] * m, o[2] + dir[2] * m]) + k * T > 0) b = m; else a = m; } const m = (a + b) / 2; return [o[0] + dir[0] * m, o[1] + dir[1] * m, o[2] + dir[2] * m]; };
+  const grad = p => { const e = 0.0004, g = [0, 1, 2].map(i => { const a = p.slice(), b = p.slice(); a[i] += e; b[i] -= e; return sdf(a) - sdf(b); }); const l = Math.hypot(...g) || 1; return g.map(v => v / l); };
+  const yCut = x => 0.05 - 0.07 * x, dirOf = (az, el) => [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
+  const surf = (az, el, k) => root(C0, dirOf(az, el), k);
+  const elTop = (az, k) => { let a = -1.2, b = 1.5; for (let i = 0; i < 18; i++) { const m = (a + b) / 2, p = surf(az, m, k); if (p[1] > yCut(p[0])) b = m; else a = m; } return (a + b) / 2; };
+  const NAZ = 200, NS = 110, EL0 = -1.45, tops = Array.from({ length: NAZ + 1 }, (_, i) => elTop(i / NAZ * Math.PI * 2, 0)), topsI = Array.from({ length: NAZ + 1 }, (_, i) => elTop(i / NAZ * Math.PI * 2, 1));
+  const gridO = [], gridI = [];
+  for (let i = 0; i <= NAZ; i++) { const az = i / NAZ * Math.PI * 2, rO = [], rI = []; for (let j = 0; j <= NS; j++) { const s = j / NS; rO.push(surf(az, EL0 + (tops[i] - EL0) * Math.pow(s, 0.8), 0)); } for (let j = 0; j <= 40; j++) { const s = j / 40; rI.push(surf(az, -0.2 + (topsI[i] + 0.2) * s, 1)); } gridO.push(rO); gridI.push(rI); }
+  const rimO = i => gridO[i % NAZ][NS], rimI = i => gridI[i % NAZ][40];
+  // ---- the candle's flame (the light) and the bone's colour
+  const cx = -0.012, cTop = yCut(cx) + 0.005, Fl = [cx, cTop + 0.002, 0], Fp = V.add(Mv(Fl), V.mul(UP, 0.018 * u));
   const BONE = [[0, '#28221a'], [0.22, '#4e463a'], [0.45, '#857c6c'], [0.66, '#b2ab98'], [0.85, '#d2cdbe'], [1, '#e8e5da']];
   const kN = 1 / (0.02 * u);
   const boneCol = (n, p, o = {}) => { const l = K.lumOf(n); let c = ramp(BONE, l * (o.k ?? 1));
-    // mottled: stone grey in some patches, chalky ivory in others (old bone weathers unevenly)
     const mt = fbm3(p[0] * kN * 0.7 + 3, p[1] * kN * 0.7, p[2] * kN * 0.7, 11); c = mix(c, mt > 0.5 ? (l > 0.5 ? '#dcd6c0' : '#6e6858') : (l > 0.5 ? '#8c8c86' : '#3e3e3a'), clamp(Math.abs(mt - 0.5) * 3) * 0.5);
     const st = fbm3(p[0] * kN, p[1] * kN, p[2] * kN, 7); c = mix(c, l > 0.5 ? '#8a7050' : '#3a2c1c', clamp((st - 0.5) * 2.6) * 0.55);
     const st2 = noise3(p[0] * kN * 4, p[1] * kN * 4, p[2] * kN * 4, 9); c = mix(c, '#5a4a36', clamp((st2 - 0.62) * 3) * 0.35);
     const toF = V.sub(Fp, p), dl = Math.hypot(...toF) / u, face = V.dot(n, V.norm(toF));
-    if (face > 0) c = mix(c, '#e8a060', Math.pow(clamp(1 - dl / 0.09), 2) * 0.42 * clamp(face * 1.5));
-    const dw = Math.hypot(...V.sub(p, wickEnd)) / u; if (dw < 0.03) c = mix(c, '#1e1812', Math.pow(1 - dw / 0.03, 1.5) * 0.7);
+    if (face > 0) c = mix(c, '#e8a060', Math.pow(clamp(1 - dl / (o.reach || 0.08)), 2) * 0.45 * clamp(face * 1.5));
+    if (o.soot) { const ds = Math.hypot(...V.sub(p, Mv(Fl))) / u; if (ds < 0.05) c = mix(c, '#1e1812', Math.pow(1 - ds / 0.05, 2) * 0.45); }
     return c; };
-  // the outer shell, its normals turned outward
-  const outer = psurf((a, b) => shell(a, b, 0), 0.02, Math.PI / 2, 0, Math.PI * 2, 46, 150, () => '#000');
-  outer.quads.forEach(qd => { const m = qd.p.reduce((s, x) => V.add(s, x), [0, 0, 0]).map(v => v / 4), ax = M(0, -0.02, 0); if (V.dot(qd.n, V.sub(m, ax)) < 0) qd.n = V.mul(qd.n, -1); qd.col = boneCol(qd.n, m, { k: 1.14 }); qd.m = m; });
-  // the clips: at 60 degrees either side of the wick and opposite it
-  const clipTh = [thL, thR, thB].map(t => ((t % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI));
-  const cz = M(0, 0, 0)[2], isFar = th => rimO(th)[2] < cz;
-  const ironC = (n, p) => ironCol(n, p, { k: 1 / (0.01 * u), rust: 0.22, seed: 71, bare: true, rustLift: 0.4 });
-  const hOut = th => V.norm(V.sub(rimO(th), M(0, wave(th), 0)));
+  // ---- clips, chains and the ring (from horizontal rays at the cut)
+  const hray = (az, y, k) => root([-0.012, y, 0], [Math.cos(az), 0, Math.sin(az)], k, 0.13);
+  const clipAz = [Math.PI / 2 + 0.3, -Math.PI / 2 - 0.3, Math.PI];
+  const ycAt = az => { let y = 0.03; for (let i = 0; i < 6; i++) y = yCut(hray(az, y, 0)[0]); return y; };
+  const outV = az => Nw([Math.cos(az), 0, Math.sin(az)]);
   const TH = 0.0018, eyeR = 0.0055, wrE = 0.0014;
-  const eyeC = th => V.add(V.add(V.mul(V.add(rimO(th), rimI(th)), 0.5), V.mul(UP, (TH + eyeR + wrE) * u)), [0, 0, 0]);
-  const ringH = V.add(V.mul(V.add(V.add(rimO(thL), rimO(thR)), rimO(thB)), 1 / 3), V.mul(UP, 0.17 * u)), ringR = 0.012 * u, ringN = V.norm([0.55, 0.05, 0.83]);
+  const eyeC = az => { const yc = ycAt(az); return V.add(V.mul(V.add(Mv(hray(az, yc, 0)), Mv(hray(az, yc, 1))), 0.5), V.mul(UP, (TH + eyeR + wrE) * u)); };
+  const rc = clipAz.map(a => Mv(hray(a, ycAt(a), 0))), ringH = V.add(V.mul(V.add(V.add(rc[0], rc[1]), rc[2]), 1 / 3), V.mul(UP, 0.165 * u)), ringR = 0.012 * u, ringN = V.norm([0.55, 0.05, 0.83]);
   const ringBot = k => { const e1 = V.norm(V.cross(ringN, UP)), a = Math.PI / 2 + (k - 1) * 0.42; return V.add(ringH, V.add(V.mul(UP, -Math.sin(a) * ringR), V.mul(e1, Math.cos(a) * ringR))); };
-  const chainCol = (n, s, ph, p) => ironC(n, p);
-  // the far chain is farther away: its links a little smaller than the near ones, thin wire round an open hole (the
-  // bowl and panel show through), thin ink so the hole is not filled, the same iron one shade darker (never black)
-  const chain = (S, k) => { const th = clipTh[k], far = k === 2, e0 = V.add(eyeC(th), V.mul(UP, eyeR * u)), e1 = ringBot(k), d = V.norm(V.sub(e1, e0)), L = Math.hypot(...V.sub(e1, e0));
+  const ironC = (n, p) => ironCol(n, p, { k: 1 / (0.01 * u), rust: 0.22, seed: 71, bare: true, rustLift: 0.4 });
+  const zc = M(-0.012, 0.03, 0)[2], isFar = az => rc[clipAz.indexOf(az)][2] < zc;
+  const chain = (S, k) => { const az = clipAz[k], far = isFar(az), e0 = V.add(eyeC(az), V.mul(UP, eyeR * u)), e1 = ringBot(k), d = V.norm(V.sub(e1, e0)), L = Math.hypot(...V.sub(e1, e0));
     const ks = far ? 0.8 : 1, hl = 0.0072 * u * ks, hw = 0.0042 * u * ks, wr = 0.0011 * u * (far ? 0.6 : 1), pitch = 2 * (hl - wr) - wr * 0.6, n = Math.max(2, Math.round((L + wr * 2) / pitch));
-    const pa = V.norm(V.cross(d, hOut(th))), pb = V.norm(V.cross(d, pa)), rk = K.rngOf(720 + k);
+    const pa = V.norm(V.cross(d, outV(az))), pb = V.norm(V.cross(d, pa)), rk = K.rngOf(720 + k);
     for (let i = 0; i < n; i++) { const c = V.add(e0, V.mul(d, (i + 0.5) * L / n)), tw = (rk() - 0.5) * 0.35, pn0 = i % 2 ? pa : pb, pn1 = i % 2 ? pb : pa, pn = V.norm(V.add(V.mul(pn0, Math.cos(tw)), V.mul(pn1, Math.sin(tw))));
-      link3(f, S, O, c, d, pn, hl * (0.94 + 0.12 * rk()), hw, wr, far ? (n2, s2, ph, p) => mix(ironCol(n2, p, { k: 1 / (0.01 * u), rust: 0.05, seed: 73, bare: true }), '#9aa0a6', 0.12) : chainCol, far ? { ink: 1.4 } : {}); } };
-  const eye = (S, th) => { const tg = V.norm(V.cross(UP, hOut(th))); link3(f, S, O, eyeC(th), UP, tg, eyeR * u, eyeR * u, wrE * u, chainCol, { ns: 40 }); };
-  // ---- far chains and eyes, behind the bowl
-  { const S = scene(); [0, 1, 2].forEach(k => { if (isFar(clipTh[k])) { chain(S, k); eye(S, clipTh[k]); } }); S.flush(); }
-  // ---- the bowl's outside
-  mesh(f, O, outer.quads, { ink: 5.5, blur: SO.w(0.8) });
-  const visO = outer.quads.filter(qd => qd.n[2] > -0.01);
+      link3(f, S, O, c, d, pn, hl * (0.94 + 0.12 * rk()), hw, wr, far ? (n2, s2, ph, p) => mix(ironCol(n2, p, { k: 1 / (0.01 * u), rust: 0.05, seed: 73, bare: true }), '#9aa0a6', 0.12) : (n2, s2, ph, p) => ironC(n2, p), far ? { ink: 1.4 } : {}); } };
+  const eye = (S, az) => { const tg = V.norm(V.cross(UP, outV(az))); link3(f, S, O, eyeC(az), UP, tg, eyeR * u, eyeR * u, wrE * u, (n, s, ph, p) => ironC(n, p), { ns: 40 }); };
+  { const S = scene(); clipAz.forEach((az, k) => { if (isFar(az)) { chain(S, k); eye(S, az); } }); S.flush(); }
+  // ---- the skull's outside
+  const quads = [];
+  for (let i = 0; i < NAZ; i++) for (let j = 0; j < NS; j++) { const p3 = [gridO[i][j], gridO[i + 1][j], gridO[i + 1][j + 1], gridO[i][j + 1]], m = p3.reduce((a, b) => [a[0] + b[0] / 4, a[1] + b[1] / 4, a[2] + b[2] / 4], [0, 0, 0]);
+    const n = Nw(grad(m)), pp = p3.map(Mv); quads.push({ p: pp, n, z: pp.reduce((s, x) => s + x[2], 0) / 4, col: boneCol(n, Mv(m), { k: 1.12, soot: j > NS - 8 }), m }); }
+  mesh(f, O, quads, { ink: 5.5, blur: SO.w(0.8) });
+  const visO = quads.filter(qd => qd.n[2] > -0.01);
   grainOn(f, visO, P, { freq: 0.35, amt: 0.3, amtL: 0.2, seed: 13 });
-  // ---- the opening: the inner far wall above the oil, then the oil, clipped to the inner rim
-  const inner = psurf((a, b) => shell(a, b, 1), 0.3, Math.PI / 2, 0, Math.PI * 2, 30, 150, () => '#000');
-  inner.quads.forEach(qd => { const m = qd.p.reduce((s, x) => V.add(s, x), [0, 0, 0]).map(v => v / 4), ax = M(0, -0.02, 0); if (V.dot(qd.n, V.sub(m, ax)) > 0) qd.n = V.mul(qd.n, -1); qd.col = mix(boneCol(qd.n, m, { k: 0.95 }), '#a4a298', 0.35); qd.m = m; });   // the inner table: paler, cooler bone
-  const rimIpts = Array.from({ length: 180 }, (_, i) => P(rimI(i / 180 * Math.PI * 2))), rimOpts = Array.from({ length: 180 }, (_, i) => P(rimO(i / 180 * Math.PI * 2)));
-  const openD = SO.pd(rimIpts);
-  const psO = Math.acos(clamp(-yo / (D - T * 1.1), -1, 1));
-  const oilPts = Array.from({ length: 120 }, (_, i) => { const th = i / 120 * Math.PI * 2, l = shellL(psO, th, 1); return M(l[0], yo, l[2]); });
-  f.raw(`<g ${SO.clipTo(f, openD)}>`);
-  mesh(f, O, inner.quads, { noInk: true, blur: SO.w(1.2) });   // the wall below the oil line is covered by the oil drawn next
-  // the oil: a level amber surface, darker away from the flame, the flame's reflection a broken bright streak on it
-  { const oc = V.mul(oilPts.reduce((s, x) => V.add(s, x), [0, 0, 0]), 1 / oilPts.length), od = SO.pd(oilPts.map(P)), gid = `rl7oil${f.o.seed}`, wp = P(wickEnd), cp = P(oc);
-    f.defs.push(`<radialGradient id="${gid}" gradientUnits="userSpaceOnUse" cx="${f1(wp[0])}" cy="${f1(wp[1])}" r="${f1(0.15 * u)}"><stop offset="0" stop-color="#c08a3a"/><stop offset="0.35" stop-color="#8a6024"/><stop offset="1" stop-color="#4a3216"/></radialGradient>`);
-    f.raw(`<path d="${od}" fill="url(#${gid})" stroke="#2a1a0a" stroke-width="${SO.w(1.6)}"/>`);
-    // the meniscus: a thin pale line where the oil meets the far wall (oil climbs the bone)
-    const far = oilPts.filter(p => p[2] < oc[2]).map(P).sort((a, b) => a[0] - b[0]);
-    f.raw(`<path d="${SO.sm(far, false)}" stroke="#e0c080" stroke-width="${SO.w(1.4)}" fill="none" opacity="0.6"/>`);
-    // the reflection: the flame mirrored in the level oil, a few broken horizontal slivers under the wick
-    const rp = [wp[0] - SO.w(16), wp[1] - SO.w(18)]; let g = '';
-    for (const [dx, dy, w, op] of [[0, 0, 26, 0.9], [-6, 6, 18, 0.7], [4, 11, 12, 0.55], [-10, -5, 9, 0.5]]) g += `<path d="M${f1(rp[0] + SO.w(dx - w / 2))} ${f1(rp[1] + SO.w(dy))} q${SO.w(w / 2)} ${SO.w(-1.6)} ${SO.w(w)} 0" stroke="#ffe0a0" stroke-width="${SO.w(2.4)}" fill="none" stroke-linecap="round" opacity="${op}"/>`;
-    f.raw(g); }
-  f.raw('</g>');
-  // ---- the cut rim: outer table, spongy diploe, inner table (an annulus between the two rim lines)
+  // ---- the upper teeth: along the jaw's arch at gum height, each its own width and length; two lost
+  { const yG = -0.066, arch = [], NA2 = 120; for (let i = 0; i <= NA2; i++) { const ps = -1.35 + 2.7 * i / NA2; arch.push({ ps, p: hray0(ps) }); }
+    function hray0(ps) { return root([0.034, yG, 0], [Math.cos(ps), 0, Math.sin(ps)], 0, 0.08); }
+    const cum = [0]; for (let i = 1; i < arch.length; i++) cum.push(cum[i - 1] + Math.hypot(...V.sub(arch[i].p, arch[i - 1].p)));
+    const mid = cum[NA2 / 2], at = s => { s = clamp(s, 0, cum[cum.length - 1]); let i = 1; while (i < cum.length - 1 && cum[i] < s) i++; const t = (s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); return V.add(arch[i - 1].p, V.mul(V.sub(arch[i].p, arch[i - 1].p), t)); };
+    const kinds = [[0.0086, 0.0112, 'i'], [0.0068, 0.0102, 'i'], [0.0078, 0.0118, 'c'], [0.007, 0.0092, 'p'], [0.007, 0.009, 'p'], [0.0098, 0.0084, 'm'], [0.0094, 0.008, 'm'], [0.0088, 0.0074, 'm']];
+    const lost = { '-1:3': 1, '1:1': 1 }, teeth = [];
+    for (const sg of [-1, 1]) { let s = 0; kinds.forEach(([w, len, kd], k) => { const s0 = s, s1 = s + w; s = s1; if (lost[`${sg}:${k}`]) return;
+      const a0 = at(mid + sg * (s0 + w * 0.05)), a1 = at(mid + sg * (s1 - w * 0.05)), am = at(mid + sg * (s0 + s1) / 2), out = V.norm([am[0] - 0.034, 0, am[2]]);
+      const tl = V.sub(a0, V.mul(out, 0.0012)), tr = V.sub(a1, V.mul(out, 0.0012)), dn = [0, -1, 0], tip = len * (0.94 + 0.12 * rng());
+      const bl = V.add(V.add(tl, V.mul(dn, tip * 0.82)), V.mul(V.sub(tr, tl), 0.06)), br = V.add(V.add(tr, V.mul(dn, tip * 0.82)), V.mul(V.sub(tl, tr), 0.06)), bm = V.add(V.mul(V.add(tl, tr), 0.5), V.mul(dn, tip)), lean = V.mul(out, -0.0016);
+      const pts3 = kd === 'm' ? [tl, tr, V.add(br, lean), V.add(V.add(V.mul(V.add(tl, tr), 0.5), V.mul(dn, tip * 0.92)), lean), V.add(bl, lean)] : [tl, tr, V.add(br, lean), V.add(bm, lean), V.add(bl, lean)];
+      const n = Nw(out); if (n[2] < 0.05) return; teeth.push({ pts: pts3.map(Mv), n, z: Mv(am)[2], kd }); }); }
+    let g = ''; for (const t of teeth.sort((a, b) => a.z - b.z)) { const pp = t.pts.map(P), l = K.lumOf(t.n), c = ramp([[0, '#3a3020'], [0.4, '#8a7c5c'], [0.7, '#c8bc98'], [1, '#ece4c8']], l);
+      const d = SO.sm(pp); g += `<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="${SO.w(3.2)}" stroke-linejoin="round"/>`;
+      g += `<g ${SO.clipTo(f, d)}><path d="M${f1(pp[0][0])} ${f1(pp[0][1])} L${f1(pp[1][0])} ${f1(pp[1][1])}" stroke="#5a4426" stroke-width="${SO.w(7)}" opacity="0.6"/><path d="M${f1(pp[1][0])} ${f1(pp[1][1])} L${f1(pp[2][0])} ${f1(pp[2][1])}" stroke="#2a2014" stroke-width="${SO.w(5)}" opacity="0.4"/><path d="M${f1(pp[0][0] + SO.w(2))} ${f1(pp[0][1] + SO.w(4))} L${f1(pp[4][0] + SO.w(2))} ${f1(pp[4][1] - SO.w(1))}" stroke="#f6f0dc" stroke-width="${SO.w(1.8)}" stroke-linecap="round" opacity="${l > 0.5 ? 0.8 : 0.35}"/></g>`; }
+    f.raw(g);
+    // the gum ridge of the jaw over the teeth's roots: a thin line of bone shadow along the arch where it faces us
+    const gl = arch.filter((a, i) => i % 2 === 0).map(a => ({ p: Mv(a.p), n: Nw(V.norm([a.p[0] - 0.034, 0, a.p[2]])) })).filter(a => a.n[2] > 0.05).map(a => P(a.p));
+    if (gl.length > 2) f.raw(`<path d="${SO.sm(gl, false)}" stroke="#3a3024" stroke-width="${SO.w(2)}" fill="none" opacity="0.6"/>`); }
+  // ---- the orbits and the nasal opening: traced on the surface along the skull's axis (x); a dark bony wall inside,
+  // the cavity's light deeper in (offset into the skull), the floor lip catching the glow, ink round the rim
+  const traceHole = (shape, N = 64) => { const pts = []; for (let i = 0; i < N; i++) { const t = i / N * Math.PI * 2, [y, z] = shape(t); const p = root([0.0, y, z], [1, 0, 0], 0, 0.15); pts.push({ p, n: Nw(grad(p)) }); } return pts; };
+  const orb = sg => t => { const c = Math.cos(t), s = Math.sin(t), ex = 2 / 2.6, ry = 0.0185, rz = 0.0182, py = Math.sign(s) * Math.pow(Math.abs(s), ex) * ry, pz = Math.sign(c) * Math.pow(Math.abs(c), ex) * rz, rot = sg * 0.16;
+    return [-0.019 + py * Math.cos(rot) + pz * Math.sin(rot) - (pz * sg > 0 && py < 0 ? 0.003 * Math.abs(pz) / rz : 0), sg * 0.031 + pz * Math.cos(rot) - py * Math.sin(rot)]; };
+  const nas = t => { const c = Math.cos(t), s = Math.sin(t), yy = s * 0.0118, w = 0.0028 + 0.0052 * Math.pow((1 - s) / 2, 0.7); return [-0.047 + yy, c * w]; };
+  const holes = [{ sh: orb(1), dz: 0.014, k: 0.6 }, { sh: orb(-1), dz: 0.014, k: 0.6 }, { sh: nas, dz: 0.01, k: 0.5 }];
+  for (const h of holes) { const tr = traceHole(h.sh); if (tr.filter(t => t.n[2] > 0.02).length < 8) continue;
+    const pp = tr.map(t => P(Mv(t.p))), d = SO.sm(pp), c3 = tr.reduce((a, t) => V.add(a, V.mul(t.p, 1 / tr.length)), [0, 0, 0]);
+    const deep = tr.map(t => P(Mv(V.add(V.add(c3, V.mul(V.sub(t.p, c3), h.k)), [-h.dz, 0, 0])))), dd = SO.sm(deep), dc = deep.reduce((a, p) => [a[0] + p[0] / deep.length, a[1] + p[1] / deep.length], [0, 0]);
+    const ext = Math.max(...deep.map(p => Math.hypot(p[0] - dc[0], p[1] - dc[1]))), gid = `rl7hg${f.o.seed}_${(f._rl7h = (f._rl7h || 0) + 1)}`;
+    f.defs.push(`<radialGradient id="${gid}" gradientUnits="userSpaceOnUse" cx="${f1(dc[0])}" cy="${f1(dc[1] + ext * 0.2)}" r="${f1(ext * 1.25)}"><stop offset="0" stop-color="#fff0b8"/><stop offset="0.3" stop-color="#f6bc4c"/><stop offset="0.62" stop-color="#d06a1c"/><stop offset="1" stop-color="#5a1c06"/></radialGradient>`);
+    // the wall: dark bone, warmer low down where the glow reaches it, the brow's shadow over the top
+    const top = pp.map((p, i) => ({ p, i })).filter(o => o.p[1] < dc[1]).map(o => o.p).sort((a, b) => a[0] - b[0]);
+    const lowArc = pp.filter(p => p[1] > dc[1] + ext * 0.2).sort((a, b) => a[0] - b[0]);
+    f.raw(`<g ${SO.clipTo(f, d)}><path d="${d}" fill="#2a1408"/><path d="${dd}" fill="url(#${gid})" filter="url(#${blurF(f, SO.w(2.2), 'hl')})"/>` +
+      (lowArc.length > 2 ? `<path d="${SO.sm(lowArc, false)}" stroke="#e8904a" stroke-width="${SO.w(5)}" fill="none" opacity="0.55" filter="url(#${blurF(f, SO.w(2), 'hf')})"/>` : '') +
+      (top.length > 2 ? `<path d="${SO.sm(top, false)}" stroke="#0c0604" stroke-width="${SO.w(14)}" fill="none" opacity="0.8" filter="url(#${blurF(f, SO.w(4), 'hs')})"/>` : '') + `</g>`);
+    f.raw(`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${SO.w(4.4)}" stroke-linejoin="round"/>`);
+    // the rim's lower lip faces the key and catches it (a thin pale arris just outside the hole's lower edge)
+    if (lowArc.length > 2) f.raw(`<path d="${SO.sm(lowArc.map(([x, y]) => [x - SO.w(1), y + SO.w(3)]), false)}" stroke="#e6e0cc" stroke-width="${SO.w(1.6)}" fill="none" opacity="0.6" stroke-linecap="round"/>`); }
+  // ---- the opening: the inner wall (lit by the candle), clipped to the cut's inner edge
+  const rimIpts = Array.from({ length: NAZ }, (_, i) => P(Mv(rimI(i)))), rimOpts = Array.from({ length: NAZ }, (_, i) => P(Mv(rimO(i)))), openD = SO.pd(rimIpts);
+  { const iq = []; for (let i = 0; i < NAZ; i++) for (let j = 0; j < 40; j++) { const p3 = [gridI[i][j], gridI[i + 1][j], gridI[i + 1][j + 1], gridI[i][j + 1]], m = p3.reduce((a, b) => [a[0] + b[0] / 4, a[1] + b[1] / 4, a[2] + b[2] / 4], [0, 0, 0]);
+      const n = Nw(grad(m).map(v => -v)), pp = p3.map(Mv); iq.push({ p: pp, n, z: pp.reduce((s, x) => s + x[2], 0) / 4, col: mix(boneCol(n, Mv(m), { k: 0.9, reach: 0.12 }), '#a07a52', 0.25) }); }
+    f.raw(`<g ${SO.clipTo(f, openD)}>`); mesh(f, O, iq, { noInk: true, blur: SO.w(1.2) }); f.raw('</g>'); }
+  // ---- the cut rim: outer table, spongy diploe, inner table
   { const rimD = `${SO.pd(rimOpts)} ${SO.pd(rimIpts.slice().reverse())}`;
-    const mid = (k) => Array.from({ length: 180 }, (_, i) => { const th = i / 180 * Math.PI * 2; return P(V.add(V.mul(rimO(th), 1 - k), V.mul(rimI(th), k))); });
-    const dipD = `${SO.pd(mid(0.3))} ${SO.pd(mid(0.72).reverse())}`;
-    let g = `<path d="${rimD}" fill="${boneCol(UP, M(0, 0, 0))}" fill-rule="evenodd"/>`;
-    // per-angle tone of the cut (light from the flame on the near right, the far side in the bowl's own shade)
-    for (let i = 0; i < 90; i++) { const t0 = i / 90 * Math.PI * 2, t1 = (i + 1.15) / 90 * Math.PI * 2, qd = [P(rimO(t0)), P(rimO(t1)), P(rimI(t1)), P(rimI(t0))], m = V.mul(V.add(rimO(t0), rimI(t1)), 0.5), c = boneCol(V.norm(V.add(UP, V.mul(hOut(t0), 0.25))), m);
-      g += `<path d="${SO.pd(qd)}" fill="${c}" stroke="${c}" stroke-width="${SO.w(0.8)}"/>`; }
+    const midR = k => Array.from({ length: NAZ }, (_, i) => P(V.add(V.mul(Mv(rimO(i)), 1 - k), V.mul(Mv(rimI(i)), k))));
+    const dipD = `${SO.pd(midR(0.3))} ${SO.pd(midR(0.72).reverse())}`;
+    let g = '';
+    for (let i = 0; i < NAZ; i++) { const i1 = i + 1, qd = [P(Mv(rimO(i))), P(Mv(rimO(i1))), P(Mv(rimI(i1))), P(Mv(rimI(i)))], m = V.mul(V.add(Mv(rimO(i)), Mv(rimI(i1))), 0.5), az = i / NAZ * Math.PI * 2;
+      const c = boneCol(V.norm(V.add(UP, V.mul(outV(az), 0.25))), m, { soot: true }); g += `<path d="${SO.pd(qd)}" fill="${c}" stroke="${c}" stroke-width="${SO.w(0.8)}"/>`; }
     g += `<path d="${dipD}" fill="#7a6a50" fill-rule="evenodd" opacity="0.8"/>`;
-    // pores in the diploe: irregular dark pits, each its own size, crowded unevenly
-    let pr = ''; for (let i = 0; i < 260; i++) { const th = rng() * Math.PI * 2, k = 0.3 + rng() * 0.42, c = P(V.add(V.mul(rimO(th), 1 - k), V.mul(rimI(th), k))), rr = SO.w(0.9 + rng() * rng() * 3.2);
+    let pr = ''; for (let i = 0; i < 220; i++) { const ii = Math.floor(rng() * NAZ), k = 0.3 + rng() * 0.42, c = P(V.add(V.mul(Mv(rimO(ii)), 1 - k), V.mul(Mv(rimI(ii)), k))), rr = SO.w(0.9 + rng() * rng() * 3);
       pr += `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(rr * (0.8 + rng() * 0.6))}" ry="${f1(rr * (0.5 + rng() * 0.4))}" fill="#241a10" opacity="${f1((0.45 + rng() * 0.45) * 100) / 100}"/>`; }
     g += `<g ${SO.clipTo(f, dipD)}>${pr}</g>`;
     f.raw(`<g ${SO.clipTo(f, rimD)}>${g}</g>`);
-    // the rim's ink: its outer line all round (the silhouette) and the inner line (the opening's edge)
-    f.raw(`<path d="${SO.pd(rimIpts)}" fill="none" stroke="${INK}" stroke-width="${SO.w(2.6)}"/>`);
-    const near = Array.from({ length: 91 }, (_, i) => { const th = i / 90 * Math.PI * 2; return rimO(th); });
-    f.raw(`<path d="${SO.pd(rimOpts)}" fill="none" stroke="${INK}" stroke-width="${SO.w(3.4)}"/>`);
-    // the near outer arris catches the key: a hard pale line along the rim's front left
-    const lit = []; for (let i = 0; i <= 120; i++) { const th = i / 120 * Math.PI * 2, n = hOut(th); if (n[2] > 0.15 && K.lumOf(V.add(n, V.mul(UP, 0.6))) > 0.62) lit.push(P(V.add(rimO(th), V.mul(UP, -0.0012 * u)))); else if (lit.length > 1) { f.raw(`<path d="${SO.sm(lit, false)}" stroke="#f4f0e4" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.8"/>`); lit.length = 0; } else lit.length = 0; }
-    if (lit.length > 1) f.raw(`<path d="${SO.sm(lit, false)}" stroke="#f4f0e4" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.8"/>`); }
-  // ---- sutures: toothed, wandering seams on the vault, laid on the shell (x, z in the skull's frame -> shell point)
-  { const onShell = (x, zs, k = 0) => { const a = A - k * T, b = B - k * T, rho = Math.min(0.9995, Math.hypot(x / a, zs / b)), ps = Math.asin(rho), th = Math.atan2(zs / b, x / a); return { p: shell(ps, th, k), n: outer.nrm ? null : null, ps, th }; };
-    const vis = (ps, th) => { const e = 1e-3, a = V.sub(shell(ps + e, th, 0), shell(ps - e, th, 0)), b = V.sub(shell(ps, th + e, 0), shell(ps, th - e, 0)); let n = V.norm(V.cross(a, b)); const p = shell(ps, th, 0); if (V.dot(n, V.sub(p, M(0, -0.02, 0))) < 0) n = V.mul(n, -1); return n; };
-    const rz = K.rngOf(733);
-    const seam = (path, amp) => { // path: [[x, zs]...] in metres; teeth across it, irregular
-      // a suture meanders: a slow wander plus tight, uneven interlocking wiggles (never a regular zigzag: that reads as
-      // stitching, F16)
-      const dense = crPath(path, 240), out = []; let sL = 0, sd = Math.floor(rz() * 90);
-      for (let i = 0; i < dense.length; i++) { const a = dense[Math.max(0, i - 1)], b = dense[Math.min(dense.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1;
-        if (i) sL += Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]);
-        const tooth = amp * (0.5 * (noise2(sL / 0.014, 0.5, sd) - 0.5) + 3.2 * (noise2(sL / 0.0013, 1.5, sd + 1) - 0.5) * (0.55 + noise2(sL / 0.007, 2.5, sd + 2)) + 1.1 * (noise2(sL / 0.0006, 3.5, sd + 3) - 0.5));
-        out.push([dense[i][0] - dz / l * tooth, dense[i][1] + dx / l * tooth]); }
-      let runs = [], run = [];
-      for (const [x, z] of out) { const s = onShell(x, z), n = vis(s.ps, s.th); if (n[2] > 0.08 && s.ps < 1.569) run.push(P(s.p)); else { if (run.length > 2) runs.push(run); run = []; } }
-      if (run.length > 2) runs.push(run);
-      let g = ''; for (const r of runs) g += `<path d="${SO.pd(r, false)}" stroke="#5a3e22" stroke-width="${SO.w(8)}" fill="none" stroke-linejoin="round" opacity="0.22" filter="url(#${blurF(f, SO.w(3), 'st')})"/><path d="${SO.pd(r, false)}" stroke="#4a3420" stroke-width="${SO.w(5)}" fill="none" stroke-linejoin="round" opacity="0.4"/><path d="${SO.pd(r.map(([x, y]) => [x + SO.w(1), y + SO.w(1.4)]), false)}" stroke="#f0ead8" stroke-width="${SO.w(1.8)}" fill="none" opacity="0.7" stroke-linejoin="round"/><path d="${SO.pd(r, false)}" stroke="#1a1006" stroke-width="${SO.w(3.2)}" fill="none" stroke-linejoin="round" opacity="0.92"/>`;
-      return g; };
-    // the seams laid in polar terms on the vault (rho 0 at the crown, 1 at the cut; th 0 toward the brow)
-    const pol = pts => pts.map(([rho, th]) => [A * rho * Math.cos(th), B * rho * Math.sin(th)]);
-    // the brow end is turned toward us, so the camera sees the vault's front third: the coronal suture crossing it from
-    // side to side and the midline seam (sagittal behind bregma, metopic in front of it) running down to the brow rim
-    // seen from just above (tilt 14), the front wall the camera sees runs from the cut (rho 1) down to about rho 0.25 at
-    // the bottom outline, rho 0.95 lying about a third of the way down: the coronal is laid across the front wall there, rising to the cut at the sides; the sagittal starts at the crossing and runs down the middle
-    // of the front wall to the bottom (no stub above it), so the two cross on the visible belly
-    let g = seam(pol([[0.999, 1.35], [0.985, 1.0], [0.965, 0.6], [0.95, 0.25], [0.946, 0.0], [0.944, -0.2], [0.93, -0.42], [0.922, -0.64], [0.93, -0.86], [0.948, -1.02]]), 0.0013);
-    g += seam([[0.946 * A, 0.0], [0.88 * A, 0.0009], [0.78 * A, -0.0006], [0.62 * A, 0.0008], [0.42 * A, -0.0004], [0.2 * A, 0.0]], 0.0021);
-    f.raw(g); }
-  // ---- the clips: an iron strap bent over the rim (inner leg, top, outer leg), riveted through the bone outside
-  const clip = (th) => { const wd = 0.0046, prof = [];
-    const rr = (ps, k) => { const l = shellL(ps, th, k); return [Math.hypot(l[0], l[2]), l[1]]; };
-    for (let i = 0; i <= 8; i++) { const ps = 1.44 + (Math.PI / 2 - 1.44) * i / 8, [r0, y0] = rr(ps, 1); prof.push([r0 - TH, y0, -1]); }
-    const [ri, yi] = rr(Math.PI / 2, 1), [ro, yo2] = rr(Math.PI / 2, 0);
-    for (let i = 0; i <= 6; i++) { const t = i / 6; prof.push([ri - TH + (ro + TH - ri + TH) * t, wave(th) + TH + 0.0006 * Math.sin(Math.PI * t), 0]); }
-    for (let i = 8; i >= 0; i--) { const ps = 1.12 + (Math.PI / 2 - 1.12) * i / 8, [r0, y0] = rr(ps, 0); prof.push([r0 + TH, y0, 1]); }
-    const dth = wd / Math.hypot(A * Math.cos(th), B * Math.sin(th));
-    const F = (a, b) => { const i = Math.min(prof.length - 1.001, Math.max(0, a)), i0 = Math.floor(i), t = i - i0, p0 = prof[i0], p1 = prof[i0 + 1]; const r = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, tt = th + b * dth;
-      const l = shellL(Math.PI / 2, tt, 0), hr = Math.hypot(l[0], l[2]); return M(l[0] / hr * r, y, l[2] / hr * r); };
-    const S2 = psurf(F, 0, prof.length - 1, -1, 1, prof.length * 2, 6, () => '#000');
-    S2.quads.forEach(qd => { const kind = prof[Math.min(prof.length - 1, Math.round(qd.a))][2], ref = kind < 0 ? V.mul(hOut(th), -1) : kind > 0 ? hOut(th) : UP; if (V.dot(qd.n, ref) < 0) qd.n = V.mul(qd.n, -1); qd.col = ironCol(qd.n, qd.p[0], { k: 1 / (0.01 * u), rust: 0.14, seed: 75, lift: 0.25, rustLift: 0.3 }); });
+    f.raw(`<path d="${openD}" fill="none" stroke="${INK}" stroke-width="${SO.w(2.6)}"/><path d="${SO.pd(rimOpts)}" fill="none" stroke="${INK}" stroke-width="${SO.w(3.4)}"/>`); }
+  // ---- the clips: an iron strap bent over the cut (inner leg, top, outer leg), from horizontal rays at the cut
+  const clip = az => { const yc = ycAt(az), wd = 0.0046, prof = [];
+    for (let i = 0; i <= 7; i++) { const y = yc - 0.012 + 0.012 * i / 7; prof.push([y, 1, -1]); }
+    for (let i = 0; i <= 6; i++) prof.push([yc, i / 6, 0]);
+    for (let i = 0; i <= 8; i++) { const y = yc - 0.016 * i / 8; prof.push([y, 0, 1]); }
+    const ptAt = (a, b) => { const i = clamp(a, 0, prof.length - 1.001), i0 = Math.floor(i), t = i - i0, p0 = prof[i0], p1 = prof[i0 + 1], kind = Math.round(p0[2] + (p1[2] - p0[2]) * t), azz = az + b * wd / 0.07;
+      const y = p0[0] + (p1[0] - p0[0]) * t; if (p0[2] === 0 && p1[2] === 0) { const k = p0[1] + (p1[1] - p0[1]) * t, A = hray(azz, yc, 1), B = hray(azz, yc, 0), od = [Math.cos(azz), 0, Math.sin(azz)]; return Mv(V.add(V.add(V.add(A, V.mul(V.sub(B, A), k)), V.mul(od, (k - 0.5) * 2 * TH)), [0, TH + 0.0006 * Math.sin(Math.PI * k), 0])); }
+      const k = p0[2] < 0 || p1[2] < 0 ? 1 : 0, s = hray(azz, y, k), od = [Math.cos(azz), 0, Math.sin(azz)]; return Mv(V.add(s, V.mul(od, k ? -TH : TH))); };
+    const S2 = psurf(ptAt, 0, prof.length - 1, -1, 1, prof.length * 2, 6, () => '#000');
+    S2.quads.forEach(qd => { const kind = prof[Math.min(prof.length - 1, Math.round(qd.a))][2], ref = kind < 0 ? V.mul(outV(az), -1) : kind > 0 ? outV(az) : UP; if (V.dot(qd.n, ref) < 0) qd.n = V.mul(qd.n, -1); qd.col = ironCol(qd.n, qd.p[0], { k: 1 / (0.01 * u), rust: 0.14, seed: 75, lift: 0.25, rustLift: 0.3 }); });
     mesh(f, O, S2.quads, { ink: 3 });
-    // the bend over the rim: the strap's crest lit along its two folds (inner and outer edge of the cut), so it reads bent
-    // over the bone, not hung on it
-    { const crest = (k) => Array.from({ length: 7 }, (_, i) => P(F(k, -1 + 2 * i / 6))); const i0 = 9, i1 = 15;
-      f.raw(`<path d="${SO.pd(crest(i0), false)}" stroke="#c8ccd0" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.85"/><path d="${SO.pd(crest(i1), false)}" stroke="#c8ccd0" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.85"/>`); }
-    // the rivet through the bone on the outer leg (seen only where that leg faces us)
-    const rv = F(prof.length - 4, 0), nO = hOut(th); if (nO[2] > 0.4) { const c = P(V.add(rv, V.mul(nO, 0.001 * u))); f.raw(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${SO.w(4.2)}" fill="#2a2c2e" stroke="${INK}" stroke-width="${SO.w(1.6)}"/><path d="M${f1(c[0] - SO.w(3))} ${f1(c[1] - SO.w(0.5))} a${SO.w(3.2)} ${SO.w(3.2)} 0 0 1 ${SO.w(4)} ${SO.w(-2.6)}" stroke="#c4c8cc" stroke-width="${SO.w(1.4)}" fill="none" stroke-linecap="round"/>`); } };
-  clipTh.forEach(clip);
-  // ---- near chains and eyes, then the ring
-  { const S = scene(); [0, 1, 2].forEach(k => { if (!isFar(clipTh[k])) { chain(S, k); eye(S, clipTh[k]); } });
+    const crest = a => Array.from({ length: 7 }, (_, i) => P(ptAt(a, -1 + 2 * i / 6)));
+    f.raw(`<path d="${SO.pd(crest(8), false)}" stroke="#c8ccd0" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.85"/><path d="${SO.pd(crest(14), false)}" stroke="#c8ccd0" stroke-width="${SO.w(1.8)}" fill="none" stroke-linecap="round" opacity="0.85"/>`);
+    const nO = outV(az); if (nO[2] > 0.4) { const c = P(V.add(ptAt(prof.length - 4, 0), V.mul(nO, 0.001 * u))); f.raw(`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${SO.w(4.2)}" fill="#2a2c2e" stroke="${INK}" stroke-width="${SO.w(1.6)}"/><path d="M${f1(c[0] - SO.w(3))} ${f1(c[1] - SO.w(0.5))} a${SO.w(3.2)} ${SO.w(3.2)} 0 0 1 ${SO.w(4)} ${SO.w(-2.6)}" stroke="#c4c8cc" stroke-width="${SO.w(1.4)}" fill="none" stroke-linecap="round"/>`); } };
+  clipAz.filter(isFar).forEach(clip);
+  // ---- the candle: tallow standing on the skull's floor, seen only above the cut's near inner edge
+  { const cr = 0.011, yb = -0.03, yt = cTop, NA3 = 60, NB3 = 30, cq = [];
+    const near = rimIpts.filter(p => p[1] > rimIpts.reduce((a, b) => a + b[1] / rimIpts.length, 0)).sort((a, b) => a[0] - b[0]);
+    const clipIn = `M${f1(near[0][0] - SO.w(2))} ${f1(near[0][1])} ${near.map(p => `L${f1(p[0])} ${f1(p[1])}`).join(' ')} L${f1(near[near.length - 1][0] + SO.w(2))} ${f1(near[near.length - 1][1])} L${f1(near[near.length - 1][0] + SO.w(2))} ${f1(-u * 2)} L${f1(near[0][0] - SO.w(2))} ${f1(-u * 2)}Z`;
+    const cid = `rl7ci${f.o.seed}`; f.defs.push(`<clipPath id="${cid}"><path d="${clipIn}" clip-rule="nonzero"/></clipPath>`);
+    const rad = (a, y) => cr * (1 + 0.035 * Math.sin(a * 3 + y * 300) + (y > yt - 0.003 ? -0.08 * (y - yt + 0.003) / 0.003 : 0));
+    for (let i = 0; i < NA3; i++) for (let j = 0; j < NB3; j++) { const a0 = i / NA3 * Math.PI * 2, a1 = (i + 1) / NA3 * Math.PI * 2, y0 = yb + (yt - yb) * j / NB3, y1 = yb + (yt - yb) * (j + 1) / NB3, am = (a0 + a1) / 2, ym = (y0 + y1) / 2;
+      const pt = (a, y) => Mv([cx + Math.cos(a) * rad(a, y), y, Math.sin(a) * rad(a, y)]), n = Nw([Math.cos(am), 0, Math.sin(am)]), l = K.lumOf(n), up = clamp((ym - (yt - 0.03)) / 0.03);
+      const col = mix(ramp([[0, '#4a3e2a'], [0.45, '#a89068'], [0.75, '#d8c49a'], [1, '#f0e2bc']], l), '#f4c070', up * 0.4);
+      cq.push({ p: [pt(a0, y0), pt(a1, y0), pt(a1, y1), pt(a0, y1)], n, z: pt(am, ym)[2], col }); }
+    f.raw(`<g clip-path="url(#${cid})">`); mesh(f, O, cq, { ink: 3.5 });
+    // the top: a shallow melted pool inside a soft lip, lit by the flame
+    const topR = Array.from({ length: 40 }, (_, i) => { const a = i / 40 * Math.PI * 2; return P(Mv([cx + Math.cos(a) * cr * 0.93, yt, Math.sin(a) * cr * 0.93])); }), poolR = topR.map(p => { const c = P(Mv([cx, yt, 0])); return [c[0] + (p[0] - c[0]) * 0.72, c[1] + (p[1] - c[1]) * 0.72 + SO.w(1)]; });
+    f.raw(`<path d="${SO.sm(topR)}" fill="#f0dcae" stroke="${INK}" stroke-width="${SO.w(2.6)}"/><path d="${SO.sm(poolR)}" fill="#f8e6b4" stroke="#b89a60" stroke-width="${SO.w(1.4)}"/>`);
+    // three drips from the lip: broad where they leave it, narrowing to a hanging bead (F35)
+    let dr = ''; let aF = 0, bz = -9; for (let a = 0; a < Math.PI * 2; a += 0.02) { const z = Nw([Math.cos(a), 0, Math.sin(a)])[2]; if (z > bz) { bz = z; aF = a; } }
+    for (const [a, L] of [[aF - 0.7, 0.011], [aF + 0.12, 0.006], [aF + 0.62, 0.015]]) { const n = Nw([Math.cos(a), 0, Math.sin(a)]); if (n[2] < 0.15) continue;
+      const pts = Array.from({ length: 9 }, (_, i) => { const t = i / 8, y = yt - 0.0005 - L * t, w = 0.0034 * (1 - 0.55 * t) * (1 + 0.25 * Math.max(0, 1 - t * 5)); return [Mv([cx + Math.cos(a) * (cr + 0.0006), y, Math.sin(a) * (cr + 0.0006)]), w]; });
+      const side = pts.map(([p, w]) => { const tg = Nw([-Math.sin(a), 0, Math.cos(a)]); return [P(V.add(p, V.mul(tg, w * u))), P(V.add(p, V.mul(tg, -w * u)))]; });
+      const shp = [...side.map(s => s[0]), ...side.slice().reverse().map(s => s[1])], b = P(pts[8][0]);
+      dr += `<path d="${SO.sm(shp)}" fill="#e8d4a6" stroke="${INK}" stroke-width="${SO.w(1.8)}"/><ellipse cx="${f1(b[0])}" cy="${f1(b[1] + SO.w(1))}" rx="${f1(0.0019 * u)}" ry="${f1(0.0022 * u)}" fill="#ecdaae" stroke="${INK}" stroke-width="${SO.w(1.6)}"/><path d="${SO.sm(side.slice(0, 6).map(s => [s[0][0] * 0.6 + s[1][0] * 0.4, s[0][1] * 0.6 + s[1][1] * 0.4]), false)}" stroke="#fff6dc" stroke-width="${SO.w(1.4)}" fill="none" opacity="0.8"/>`; }
+    f.raw(dr);
+    // the wick: a short charred stub
+    const wb = P(Mv(Fl)); f.raw(`<path d="M${f1(wb[0])} ${f1(wb[1] + SO.w(2))} q${SO.w(-1)} ${SO.w(-5)} ${SO.w(-2.5)} ${SO.w(-9)}" stroke="#140c06" stroke-width="${SO.w(2.6)}" fill="none" stroke-linecap="round"/>`);
+    f.raw('</g>'); }
+  // ---- the glow (round the flame only) and the flame: a broad tongue leaning left, its top torn into two licks
+  { const b = P(Mv(Fl)), H = 0.034 * u, Wd = 0.02 * u, gl = blurF(f, SO.w(22), 'gl'), gl2 = blurF(f, SO.w(8), 'gm');
+    f.raw(`<ellipse cx="${f1(b[0] - H * 0.12)}" cy="${f1(b[1] - H * 0.5)}" rx="${f1(Wd * 1.2)}" ry="${f1(H * 0.55)}" fill="#e8963c" opacity="0.28" filter="url(#${gl})"/><ellipse cx="${f1(b[0] - H * 0.08)}" cy="${f1(b[1] - H * 0.48)}" rx="${f1(Wd * 0.7)}" ry="${f1(H * 0.36)}" fill="#f4b050" opacity="0.35" filter="url(#${gl2})"/>`);
+    const out = [[-0.44, 0.02], [-0.6, -0.2], [-0.62, -0.44], [-0.7, -0.68], [-0.9, -0.9], [-1.06, -1.04], [-0.78, -0.98], [-0.5, -0.86], [-0.3, -0.7], [-0.14, -0.58], [0.04, -0.5], [0.16, -0.56], [0.18, -0.44], [0.28, -0.3], [0.4, -0.18], [0.36, 0.02], [0.0, 0.08]];
+    const bb = [b[0] - SO.w(2.5), b[1] - SO.w(8)], root2 = [-0.05, -0.08], band = k => out.map(([x, y]) => [bb[0] + (root2[0] + (x - root2[0]) * k) * Wd, bb[1] + (root2[1] + (y - root2[1]) * k) * H]);
+    f.raw(`<path d="${SO.sm(band(1))}" fill="#b2561a" stroke="#3a1a08" stroke-width="${SO.w(2.6)}" stroke-linejoin="round"/><path d="${SO.sm(band(0.78))}" fill="#e08a2c"/><path d="${SO.sm(band(0.56))}" fill="#f4c25a"/><path d="${SO.sm(band(0.32))}" fill="#fff0c0"/>`);
+    f.raw(`<g ${SO.clipTo(f, SO.sm(band(1)))}><path d="M${f1(bb[0] - Wd * 0.3)} ${f1(bb[1] - H * 0.06)} Q${f1(bb[0] - Wd * 0.02)} ${f1(bb[1] + H * 0.02)} ${f1(bb[0] + Wd * 0.26)} ${f1(bb[1] - H * 0.07)}" stroke="#3a6ad0" stroke-width="${f1(Wd * 0.1)}" fill="none" stroke-linecap="round"/></g>`); }
+  // ---- near clips, chains and eyes, then the ring
+  clipAz.filter(az => !isFar(az)).forEach(clip);
+  { const S = scene(); clipAz.forEach((az, k) => { if (!isFar(az)) { chain(S, k); eye(S, az); } });
     const e1 = V.norm(V.cross(ringN, UP)), e2 = V.norm(V.cross(ringN, e1));
     tube3d(f, S, O, s => V.add(ringH, V.add(V.mul(e1, Math.cos(s * Math.PI * 2) * ringR), V.mul(e2, Math.sin(s * Math.PI * 2) * ringR))), () => 0.0026 * u, (n, s, ph, p) => ironC(n, p), { ns: 90, np: 16, ref: () => ringN, ink: 3, back: 2 });
     S.flush(); }
-  // ---- the wick: a twist of oil-dark cotton from the oil over the rim, its end charred on the outer lip
-  { const hi = hOut(thW), a0 = V.add(M(...shellL(psO + 0.05, thW, 1)).map((v, i) => v), V.mul(hi, 0.004 * u)), top = V.add(V.mul(V.add(rimO(thW), rimI(thW)), 0.5), V.mul(UP, 0.0026 * u));
-    const pts = [V.add(V.mul(V.add(a0, top), 0.5), V.mul(hi, -0.004 * u)), V.add(rimI(thW), V.add(V.mul(UP, 0.0028 * u), V.mul(hi, -0.001 * u))), top, V.add(rimO(thW), V.mul(UP, 0.0022 * u)), wickEnd];
-    const cl = arcOf(crPath(pts, 10)), wr = 0.0024 * u;
-    // the part from the oil up to the rim's top lies inside the bowl: drawn clipped to the opening (the near wall hides
-    // the rest of it); from the rim's top to the charred end it lies over the cut rim, drawn on top
-    let sT = 0, bd = 1e9; for (let i = 0; i <= 200; i++) { const d2 = Math.hypot(...V.sub(cl.at(i / 200), top)); if (d2 < bd) { bd = d2; sT = i / 200; } }
-    const wick = (s0, s1, clip) => { const S = scene(); if (clip) f.raw(`<g ${SO.clipTo(f, openD)}>`);
-    tube3d(f, S, O, t => cl.at(s0 + (s1 - s0) * t), (t, ph) => { const s = s0 + (s1 - s0) * t; return wr * (1 + 0.16 * Math.cos(3 * ph + s * 46)) * (s > 0.9 ? 1 - (s - 0.9) * 3 : 1); }, (n, t, ph, p) => { const s = s0 + (s1 - s0) * t, l = K.lumOf(n), tw = 0.5 + 0.5 * Math.cos(3 * ph + s * 46);
-        let c = mix(mix('#20160c', '#5a4428', clamp(l * 1.4)), mix('#7a6040', '#b49a70', clamp((l - 0.5) * 2)), l > 0.5 ? 0.6 : 0); c = mix(c, '#140c06', (1 - tw) * 0.35); if (s > 0.72) c = mix(c, '#0e0a08', clamp((s - 0.72) / 0.15)); return c; }, { ns: 60, np: 16, ref: () => UP, ink: 3 });
-    S.flush(); if (clip) f.raw('</g>'); };
-    wick(0, sT, true); wick(sT, 1, false);
-    const we = P(wickEnd); f.raw(`<ellipse cx="${f1(we[0])}" cy="${f1(we[1] - SO.w(2))}" rx="${SO.w(5)}" ry="${SO.w(3.4)}" fill="#b2561a"/><ellipse cx="${f1(we[0] - SO.w(1))}" cy="${f1(we[1] - SO.w(2.6))}" rx="${SO.w(2.4)}" ry="${SO.w(1.6)}" fill="#ffd27a"/>`); }
-  // ---- the glow (round the flame only) and the flame: a broad tongue leaning left, its top torn into two licks
-  { const b = P(wickEnd), H = 0.036 * u, Wd = 0.022 * u, gl = blurF(f, SO.w(22), 'gl'), gl2 = blurF(f, SO.w(8), 'gm');
-    f.raw(`<ellipse cx="${f1(b[0] - H * 0.12)}" cy="${f1(b[1] - H * 0.42)}" rx="${f1(Wd * 1.2)}" ry="${f1(H * 0.55)}" fill="#e8963c" opacity="0.28" filter="url(#${gl})"/><ellipse cx="${f1(b[0] - H * 0.08)}" cy="${f1(b[1] - H * 0.42)}" rx="${f1(Wd * 0.7)}" ry="${f1(H * 0.36)}" fill="#f4b050" opacity="0.35" filter="url(#${gl2})"/>`);
-    // the outline: a broad base on the wick, the body leaning left, splitting near the top into a tall left lick curling
-    // over and a shorter right lick; each inner band the same outline shrunk toward the hot root (low on the wick)
-    const out = [[-0.44, 0.02], [-0.6, -0.2], [-0.62, -0.44], [-0.7, -0.68], [-0.9, -0.9], [-1.06, -1.04], [-0.78, -0.98], [-0.5, -0.86], [-0.3, -0.7], [-0.14, -0.58], [0.04, -0.5], [0.16, -0.56], [0.18, -0.44], [0.28, -0.3], [0.4, -0.18], [0.36, 0.02], [0.0, 0.08]];
-    const root = [-0.05, -0.08], band = (k) => out.map(([x, y]) => [b[0] + (root[0] + (x - root[0]) * k) * Wd, b[1] + (root[1] + (y - root[1]) * k) * H]);
-    f.raw(`<path d="${SO.sm(band(1))}" fill="#b2561a" stroke="#3a1a08" stroke-width="${SO.w(2.6)}" stroke-linejoin="round"/><path d="${SO.sm(band(0.78))}" fill="#e08a2c"/><path d="${SO.sm(band(0.56))}" fill="#f4c25a"/><path d="${SO.sm(band(0.32))}" fill="#fff0c0"/>`);
-    // a thin blue cup where the flame sits on the wick (the hottest, leanest burning), curved inside the flame's base
-    // (clipped to it), pre-compensated a little bluer for the warm grade
-    f.raw(`<g ${SO.clipTo(f, SO.sm(band(1)))}><path d="M${f1(b[0] - Wd * 0.3)} ${f1(b[1] - H * 0.06)} Q${f1(b[0] - Wd * 0.02)} ${f1(b[1] + H * 0.02)} ${f1(b[0] + Wd * 0.26)} ${f1(b[1] - H * 0.07)}" stroke="#3a6ad0" stroke-width="${f1(Wd * 0.1)}" fill="none" stroke-linecap="round"/></g>`); }
   return { noFx: true };
 } });
 
