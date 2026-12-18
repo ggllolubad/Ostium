@@ -310,3 +310,59 @@
 - Rig risk: sitting may not read (rigid coat skirt): seat him with the crate in front of his legs (three-quarter from
   the front of the crate) so the coat falls over its edge, or crop at the waist so the lap and bow carry it.
 - Key: picking a rusted bolt out of a crossbow's lock. Faults: rust orange-brown flakes, not blood.
+
+# ===================== Batch 5 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Next 8 pv ids in cards.json order with no art. Figure-left/foe-right: lantern_quarrel (him tiny) only. Reversed:
+# shepherds_shot, wind_and_hold, arbalest_bolt. No foe: vow_of_silver, windlass_turn, wind_and_hold. No pavise.
+
+## pv_lantern_quarrel (Block lost; Deal 6) | FLIGHT (the bolt is the subject) | dark, wide
+- Night: him tiny at the far left, just loosed -> his bolt big mid-frame, a burning pitch-soaked rag tied behind its
+  head, flames streaming back off it (orange, fireO), its light a warm pool moving with it lighting the ground under it
+  -> just short of the foe at the right, whose raised wooden shield is lit by it: the shield's face scorched where the
+  bolt will strike (loses Block). Key: a flaming bolt lighting the dark. Faults: flame orange; light from the bolt only.
+
+## pv_shepherds_shot (if the foe attacks, its target ally gains Block; Deal 10) | GUARD-SHOT (reversed, 3 figures)
+- Reversed: a foe at the left lunging (reach, its arm as foeArm) at an ally hero cowering in the middle (the Vessel rig,
+  crouched, arms up: the "pilgrim") -> the Pursuivant at the right (mirrored) shoots over the ally's head -> the bolt in
+  the lunging foe's chest, its reaching hand stopped a hand short of the ally.
+- Stance: bow at the cheek (FIRE silhouette): the three-figure staging is the difference; your call (alternative: him
+  shooting from the hip past the ally).
+- Faults: 4 (three figures: clear gaps; the Vessel's pale robe vs the dark foe vs his black leather).
+
+## pv_vow_of_silver (Ward lost, Confess; Deal 5) | OBJECT (flat book + diagonal bolt)
+- An open breviary floats (two pages with ruled lines and ink strokes, red rubrics, a gutter, curled page corners, its
+  binding and boards showing thickness, a ribbon marker) -> a silver bolt lies across it diagonally, its shaft engraved
+  with a vow (a spiral band of incised lines along the shaft, no letters), its silver head gleaming.
+- parts_or has openBook (check API) for the book. Faults: book must not read as a board (pages curl, thickness, spine).
+
+## pv_patient_aim (+4 if Spanned at round start; Pierce 2) | PRONE (new) | wide
+- Him lying prone behind a low broken wall at the left, the bow resting on it, cheek on the stock, aiming -> the foe
+  line shuffling closer across the floor at the right (four hooded foes, the nearest a step ahead). Key: patience: the
+  bow trained and still, the foes coming on.
+- Rig risk: hy.hero clamps rotation to the card's tilt (2..8), so the blockout stands him up. Prone needs my own runner
+  (parts_pv heroM / figDraw take any rotation) and the coat skirt rotated with the body. If prone cannot read, fallback:
+  the foe-side camera (big foe backs in the foreground, him small far off aiming), as Bodkin.
+
+## pv_windlass_turn (Span; Bank 1) | CLOSE-MECH (extreme close, new)
+- Extreme close on the windlass mechanism (the batch-1 windlass, drawn bigger): his fist on the crank grip at the edge
+  turning it -> the ratchet wheel's teeth and the iron pawl clicking over them (a small motion arc on the pawl, three
+  short tick marks of sound as dry strokes? no: glyphs. Instead the pawl lifted mid-click) -> the cord winding onto the
+  drum in close turns (Span).
+- Distinct from Windlass (whole device floating) and Cranequin (on the bow): the mechanism big, a fist in.
+
+## pv_wind_and_hold (Span; next Shot Pierce 3) | LOAD (new), reversed, medium-close
+- Him mirrored at the right, the bow held level before his chest, head bent to it -> his near hand laying a long
+  war-bolt (longer than his quarrels, a heavy square head, long vanes) into the groove -> his thumb pressing the horn nut
+  closed over the string. Key: the long war-bolt laid in. Faults: thumb on the nut must read: crop/zoom on the nut area
+  if needed (rig fists cannot show a thumb: the fist on the nut, the nut drawn turning).
+
+## pv_volley (X: 6 each) | RACK (new) | wide
+- A rack (a timber frame on the back of a cart) holding four loaded crossbows ready -> he has just fired one and drops
+  it, reaching for the next -> three bolts already in the air in a spread toward the foes off the right edge, their
+  trails at slightly different angles. No pavise (count at 3).
+- Faults: four crossbows must read (drawn broadside with prods across, as Cranequin); not a fence.
+
+## pv_arbalest_bolt (Deal 12, Pierce 4) | RECOIL (new), reversed, medium
+- The Arbalester path rig (heavier steel-prodded bow) mirrored at the right: the arbalest kicks in his arms as the bolt
+  leaves: torso rocked back, the muzzle kicked up, the string slapping forward, his hat brim lifted by it -> a heavy
+  bolt leaving toward a foe off the left edge (or striking a foe at the left). Key: the weapon's kick.

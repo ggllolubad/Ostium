@@ -75,7 +75,7 @@ function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-
       const R = hero(C, pose, o), B = bow(R), a0 = Math.atan2(B.dir[1], B.dir[0]) * 180 / Math.PI, ct = wrapD(deg - a0), hn = o.mirror ? -ct : ct;   // a mirrored figure turns the other way on the card
       const w = R.J('hand_n'), q = rotAbout(B[key], w, ct); let d = Math.hypot(q[0] - butt[0], q[1] - butt[1]);
       if (hn < wrist[0] || hn > wrist[1]) d += 1000;
-      const sh = R.J('upperarm_n'), el = R.J('forearm_n'), bd = wrapD(ang(el, w) - ang(sh, el));
+      const mx = q => o.mirror ? [-q[0], q[1]] : q, sh = mx(R.J('upperarm_n')), el = mx(R.J('forearm_n')), bd = wrapD(ang(el, mx(w)) - ang(sh, el));   // checks as for a right-facing figure
       if (bd < bend[0] || bd > bend[1]) d += 1000;
       if (score) d += score(R, pose, hn);
       if (!best || d < best.d) best = { d, pose: Object.assign({}, pose, { hand_n: hn }) };
@@ -97,7 +97,7 @@ function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-
         const tryF = (u, a) => {
           const pose = Object.assign({}, res.pose, { upperarm_f: u, forearm_f: a, hand_f: bt - (res.pose.torso || 0) - u - a });
           const R = hero(C, pose, o), q = R.fist('f'); let d = Math.hypot(q[0] - tg[0], q[1] - tg[1]);
-          const sh = R.J('upperarm_f'), el = R.J('forearm_f'), wr = R.J('hand_f'), bend = wrapD(ang(el, wr) - ang(sh, el));
+          const mx = q => o.mirror ? [-q[0], q[1]] : q, sh = mx(R.J('upperarm_f')), el = mx(R.J('forearm_f')), wr = mx(R.J('hand_f')), bend = wrapD(ang(el, wr) - ang(sh, el));
           if (bend < -155 || bend > 5) d += 1000;
           if (Math.abs(wrapD(pose.hand_f)) > 80) d += 1000;
           if (!b || d < b.d) b = { d, pose };
@@ -424,3 +424,41 @@ function paviseFace(C, xL, Wp, rimY, floorY) { const HX = require('./parts_hx'),
   return { at, outline, top };
 }
 module.exports.paviseFace = paviseFace;
+// ---- a burnt-out page/card hanging in the air: a parchment sheet (w x h, centre c, turned a degrees) curling at its
+// corners, its edges eaten away by char: the remaining paper pale with a faint ink line or two, a ragged black-brown
+// char band inside the burnt edge with an orange ember line along it, a curled-up corner showing its back, ash flakes
+// lifting off. burn: 0..1 how much of its outer edge has gone. Returns { edge: points of its burnt edge }.
+function burntPage(C, c, w, h, a = 0, { burn = 0.35, seed = 3 } = {}) {
+  let z = seed * 53 + 11; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const r = a * Math.PI / 180, T = (x, y) => [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)];
+  const Dp = (pp, zz = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (zz ? 'Z' : '');
+  // the sheet's outline: a rectangle whose edge has been eaten in ragged bites (deepest at one burning corner)
+  const pts = [], N = 48;
+  for (let i = 0; i < N; i++) { const t = i / N, per = 2 * (w + h), d = t * per; let x, y;
+    if (d < w) { x = -w / 2 + d; y = -h / 2; } else if (d < w + h) { x = w / 2; y = -h / 2 + (d - w); } else if (d < 2 * w + h) { x = w / 2 - (d - w - h); y = h / 2; } else { x = -w / 2; y = h / 2 - (d - 2 * w - h); }
+    const cornerDist = Math.hypot(x - w / 2, y + h / 2) / Math.hypot(w, h), bite = burn * (1 - cornerDist) * Math.min(w, h) * 0.9 + rnd() * 8 * burn;
+    const nx = -x, ny = -y, nl = Math.hypot(nx, ny) || 1; pts.push([x + nx / nl * bite, y + ny / nl * bite]); }
+  // the curl: one corner (lower left) lifts and rolls, showing the paper's darker back
+  const body = pts.map(p => T(...p));
+  const gid = 'bp' + C.id_(); const g0 = T(-w / 2, 0), g1 = T(w / 2, 0);
+  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(g0[0])}" y1="${f(g0[1])}" x2="${f(g1[0])}" y2="${f(g1[1])}"><stop offset="0" stop-color="#b8a47c"/><stop offset="0.55" stop-color="#e2d4b0"/><stop offset="1" stop-color="#c2a878"/></linearGradient>`);
+  C.raw(`<path d="${K.smooth(body, true, 0.3)}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.4"/>`);
+  // faint lines of writing and a ruled border, cut off by the burn (clipped to the sheet)
+  const cid = 'bc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(body, true, 0.3)}"/></clipPath>`);
+  C.raw(`<g clip-path="url(#${cid})">`);
+  C.raw(`<path d="${Dp([T(-w * 0.4, -h * 0.42), T(w * 0.4, -h * 0.42), T(w * 0.4, h * 0.42), T(-w * 0.4, h * 0.42)])}" fill="none" stroke="#7a2a1e" stroke-width="2" opacity="0.5"/>`);
+  for (let i = 0; i < 6; i++) { const y = -h * 0.3 + i * h * 0.11; let x = -w * 0.32; while (x < w * 0.3) { const l = w * (0.08 + rnd() * 0.16), p0 = T(x, y), p1 = T(Math.min(w * 0.32, x + l), y + 1); C.raw(`<path d="M${f(p0[0])},${f(p0[1])}L${f(p1[0])},${f(p1[1])}" stroke="#3a2a1a" stroke-width="1.5" opacity="0.6" stroke-linecap="round"/>`); x += l + w * 0.05; } }
+  // scorching: a brown tide inside the burnt edge
+  C.raw(`<path d="${K.smooth(body, true, 0.3)}" fill="none" stroke="#6a3a14" stroke-width="${f(Math.min(w, h) * 0.16)}" opacity="0.55" filter="url(#soft)"/><path d="${K.smooth(body, true, 0.3)}" fill="none" stroke="#1a0e08" stroke-width="${f(Math.min(w, h) * 0.14)}" opacity="0.95"/>`);
+  C.raw('</g>');
+  // the ember line along the burnt edge (broken, orange, hot white in places)
+  for (let i = 0; i < body.length; i++) { if (rnd() < 0.25) continue; const p = body[i], q = body[(i + 1) % body.length]; C.raw(`<path d="M${f(p[0])},${f(p[1])}L${f(q[0])},${f(q[1])}" stroke="#d87a22" stroke-width="3" stroke-linecap="round"/>${rnd() < 0.3 ? `<path d="M${f(p[0])},${f(p[1])}L${f(q[0])},${f(q[1])}" stroke="#ffe0a0" stroke-width="1.2"/>` : ''}`); }
+  // the curled corner: a rolled lip with its back showing
+  { const k = T(-w / 2 + w * 0.1, h / 2 - h * 0.12), k2 = T(-w / 2 + w * 0.34, h / 2 - h * 0.02), k3 = T(-w / 2 + w * 0.04, h / 2 - h * 0.4);
+    C.raw(`<path d="M${f(k2[0])},${f(k2[1])}Q${f(k[0] - 16)},${f(k[1] + 6)} ${f(k3[0])},${f(k3[1])}Q${f(k[0] + 6)},${f(k[1] - 4)} ${f(k2[0])},${f(k2[1])}Z" fill="#8a7454" stroke="${INK}" stroke-width="2"/><path d="M${f(k2[0])},${f(k2[1])}Q${f(k[0] - 10)},${f(k[1] + 2)} ${f(k3[0])},${f(k3[1])}" stroke="#d87a22" stroke-width="2" fill="none"/>`); }
+  // ash flakes lifting off the burning corner
+  const bc = T(w * 0.42, -h * 0.42);
+  for (let i = 0; i < 9; i++) { const p = [bc[0] + (rnd() - 0.3) * 60, bc[1] - rnd() * 70], s = 3 + rnd() * 5; C.raw(`<path d="M${f(p[0] - s)},${f(p[1])}L${f(p[0])},${f(p[1] - s * 0.6)}L${f(p[0] + s)},${f(p[1] + s * 0.2)}L${f(p[0])},${f(p[1] + s * 0.5)}Z" fill="${rnd() < 0.5 ? '#5a5650' : '#8a857c'}" stroke="${INK}" stroke-width="0.8" opacity="${f(0.9 - i * 0.05)}"/>`); }
+  return { edge: body, T };
+}
+module.exports.burntPage = burntPage;

@@ -57,3 +57,12 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_asperges	2	pass	
 2026-12-17	pv	pv_brace_and_loose	2	pass	
 2026-12-17	pv	pv_set_the_pavise	2	fail	floating fists, merged figures
+2026-12-17	pv	pv_set_the_pavise	3	pass	
+2026-12-17	pv	pv_from_the_ashes	1	pass	
+2026-12-17	pv	pv_overdraw	1	pass	
+2026-12-17	pv	pv_double_charge	1	pass	
+2026-12-17	pv	pv_watchful	1	pass	
+2026-12-17	pv	pv_long_shot	1	pass	
+2026-12-17	pv	pv_clean_the_lock	1	pass	
+2026-12-17	pv	pv_break_the_circle	1	fail	pentagram reads as stock occult
+2026-12-17	pv	pv_empty_quiver	1	fail	cardboard tube

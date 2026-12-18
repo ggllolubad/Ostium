@@ -88,3 +88,10 @@
   outline darker (mix 0.5 black) + foeEyes. reach o.bend [-145,-55] keeps an arm bent (avoids the FWD straight arm).
   Stones: per-stone tone, lit top/left bevels, shadowed bottom/right, recessed dark mortar. Brace on a wall: hide the
   near arm (it is under the stock behind the wall); the stock + forearm lying flat reads as a club.
+- aim() bend checks were not mirrored before 2026-12-17 (batch 4): mirrored aims missed by 20-60 px. Fixed in parts_pv;
+  cards drawn earlier keep their cached solves (clear a card's aim_cache entries to re-solve). Mirrored cheek offsets now
+  solve to ~1 px.
+- hy.hero clamps rotation to the card tilt (attack 2..8): a prone or rolled figure needs heroM / figDraw with o.rot.
+- New helpers: burntPage (charred curling page with ember edge and ash), foe drawn smaller than hy.foe allows: wrap it
+  in a <g> scale about its feet and map its points (pv_long_shot). Duelist far arm + dagger hide: ['dagger',
+  'upperarm_f','forearm_f','hand_f'].
