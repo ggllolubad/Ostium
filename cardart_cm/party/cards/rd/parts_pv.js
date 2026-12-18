@@ -34,9 +34,10 @@ function reach(C, base, s, target, o = {}, { ua = [-180, 180, 10], fa = [-150, 1
     const pose = Object.assign({}, base, { ['upperarm_' + s]: u, ['forearm_' + s]: a });
     const R = hero(C, pose, o);
     const q = R.fist(s); let d = Math.hypot(q[0] - target[0], q[1] - target[1]);
-    const sh = R.J('upperarm_' + s), el = R.J('forearm_' + s), wr = R.J('hand_' + s), bend = ((ang(el, wr) - ang(sh, el)) % 360 + 540) % 360 - 180;
+    const mx = q => o.mirror ? [-q[0], q[1]] : q;   // the checks are written for a right-facing figure
+    const sh = mx(R.J('upperarm_' + s)), el = mx(R.J('forearm_' + s)), wr = mx(R.J('hand_' + s)), bend = ((ang(el, wr) - ang(sh, el)) % 360 + 540) % 360 - 180;
     if (bend < (o.bend || [-145, 0])[0] || bend > (o.bend || [-145, 0])[1]) d += 1000;
-    const down = ang(R.J('head'), R.J('torso')), shd = -(((ang(sh, el) - down) % 360 + 540) % 360 - 180);
+    const down = ang(mx(R.J('head')), mx(R.J('torso'))), shd = -(((ang(sh, el) - down) % 360 + 540) % 360 - 180);
     if (shd < -60 || shd > 175) d += 1000;
     if (score) d += score(R, pose);
     if (!best || d < best.d) best = { d, pose, q };
@@ -71,8 +72,8 @@ function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-
     let best = null;
     const tryN = (u, a) => {
       const pose = Object.assign({}, base, { upperarm_n: u, forearm_n: a, hand_n: 0 });
-      const R = hero(C, pose, o), B = bow(R), a0 = Math.atan2(B.dir[1], B.dir[0]) * 180 / Math.PI, hn = wrapD(deg - a0);
-      const w = R.J('hand_n'), q = rotAbout(B[key], w, hn); let d = Math.hypot(q[0] - butt[0], q[1] - butt[1]);
+      const R = hero(C, pose, o), B = bow(R), a0 = Math.atan2(B.dir[1], B.dir[0]) * 180 / Math.PI, ct = wrapD(deg - a0), hn = o.mirror ? -ct : ct;   // a mirrored figure turns the other way on the card
+      const w = R.J('hand_n'), q = rotAbout(B[key], w, ct); let d = Math.hypot(q[0] - butt[0], q[1] - butt[1]);
       if (hn < wrist[0] || hn > wrist[1]) d += 1000;
       const sh = R.J('upperarm_n'), el = R.J('forearm_n'), bd = wrapD(ang(el, w) - ang(sh, el));
       if (bd < bend[0] || bd > bend[1]) d += 1000;
@@ -259,3 +260,77 @@ function foeArm(C, sh, el, wr, k = 0.85, { hand = 'fist', gdir, back = false } =
   return { el, wr, hand: hc, u: u2, n: n2, at: t => lerp2(el, wr, t) };
 }
 module.exports.foeArm = foeArm;
+// the crossbow alone (the rig's own drawing, only: crossbow), placed with its butt at card point `butt` and its tiller
+// at `deg` (screen degrees, 0 = pointing right, 90 = straight down), at scale s; not clamped to the card's tilt.
+// Returns { R (probe for figDraw), B (bow points), draw(o) } ; draw({ bow: 'empty' | 'loosed' | 'spanned' }).
+function bowPiece(C, butt, deg, s, { mirror = false } = {}) { const Kit = require('./kit');
+  const P0 = rigFig(new Kit.Card('x', { back: false }), CLS, {}, { at: [0, 0], scale: s, rot: 0, mirror }), b0 = bow(P0), a0 = Math.atan2(b0.dir[1], b0.dir[0]) * 180 / Math.PI;
+  const r = (mirror ? -1 : 1) * 0 + (deg - a0);
+  const P1 = rigFig(new Kit.Card('x', { back: false }), CLS, {}, { at: [0, 0], scale: s, rot: r, mirror }), b1 = bow(P1);
+  const R = rigFig(new Kit.Card('x', { back: false }), CLS, {}, { at: [butt[0] - b1.butt[0], butt[1] - b1.butt[1]], scale: s, rot: r, mirror });
+  return { R, B: bow(R), draw: (o = {}) => figDraw(C, R, {}, Object.assign({ only: ['crossbow'] }, o)) }; }
+module.exports.bowPiece = bowPiece;
+// ---- a flat bar with volume, in card points (forged iron, a wooden tiller, a strap): pts its centre line, ws its
+// width at each point (a number for all). Its thickness shows as a strip on the side away from the light (offset `t`
+// toward `down`, a unit card vector), its face shaded across (lit toward the light's edge, darker toward the other), a
+// lit edge, a dark edge, a few dents or grain marks. pal: { base, dark, lite, edge }. Returns { up, dn } edges.
+const PAL = { iron: { base: '#4a4e52', dark: '#1a1c1e', lite: '#a8aeb4', edge: '#dfe4e8' }, wood: { base: '#6a4a32', dark: '#2a1a0e', lite: '#a88262', edge: '#d0a878' }, steel: { base: '#7f868d', dark: '#2e3236', lite: '#c8ced4', edge: '#f0f4f6' } };
+function fbar(C, pts, ws, { pal = PAL.iron, t = 8, down = [0.3, 0.95], dents = 0, grain = 0, seed = 1, ink = 2.6 } = {}) {
+  const n = pts.length, W = i => Array.isArray(ws) ? ws[i] : ws;
+  const nrm = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [-dy / l, dx / l]; };
+  // 'up' is the side toward the light (screen up-right)
+  const sgn = (() => { const q = nrm(Math.floor(n / 2)); return (q[0] * 0.5 - q[1] * 0.85) >= 0 ? 1 : -1; })();
+  const up = pts.map((p, i) => { const q = nrm(i); return [p[0] + sgn * q[0] * W(i) / 2, p[1] + sgn * q[1] * W(i) / 2]; });
+  const dn = pts.map((p, i) => { const q = nrm(i); return [p[0] - sgn * q[0] * W(i) / 2, p[1] - sgn * q[1] * W(i) / 2]; });
+  const Dp = (a, z = true) => 'M' + a.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
+  if (t > 0) { const side = [...dn, ...dn.slice().reverse().map(p => [p[0] + down[0] * t, p[1] + down[1] * t])];
+    C.raw(`<path d="${Dp(side)}" fill="${pal.dark}" stroke="${INK}" stroke-width="${ink}" stroke-linejoin="round"/>`); }
+  const m = Math.floor(n / 2), gid = 'fb' + C.id_();
+  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(up[m][0])}" y1="${f(up[m][1])}" x2="${f(dn[m][0])}" y2="${f(dn[m][1])}"><stop offset="0" stop-color="${pal.lite}"/><stop offset="0.4" stop-color="${pal.base}"/><stop offset="1" stop-color="${pal.dark}"/></linearGradient>`);
+  C.raw(`<path d="${Dp([...up, ...dn.slice().reverse()])}" fill="url(#${gid})" stroke="${INK}" stroke-width="${ink}" stroke-linejoin="round"/>`);
+  let z = Math.abs(seed * 131) + 7; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  for (let k = 0; k < grain; k++) { const o = (rnd() - 0.5) * 0.8, a = Math.floor(rnd() * n * 0.4), b = Math.min(n - 1, a + 2 + Math.floor(rnd() * n * 0.6)); const L = []; for (let i = a; i <= b; i++) L.push(lerp2(up[i], dn[i], 0.5 + o));
+    C.raw(`<path d="${Dp(L, false)}" stroke="${pal.dark}" stroke-width="1.1" fill="none" opacity="0.5"/>`); }
+  for (let k = 0; k < dents; k++) { const i = Math.floor(rnd() * (n - 1)), c = lerp2(up[i], dn[i], 0.3 + rnd() * 0.4), r = 2.2 + rnd() * 2.6;
+    C.raw(`<path d="M${f(c[0] - r)},${f(c[1])}A${f(r)},${f(r * 0.6)} 0 0 1 ${f(c[0] + r)},${f(c[1])}" stroke="${pal.dark}" stroke-width="1.2" fill="none" opacity="0.7"/><path d="M${f(c[0] - r)},${f(c[1] + 0.6)}A${f(r)},${f(r * 0.6)} 0 0 0 ${f(c[0] + r)},${f(c[1] + 0.6)}" stroke="${pal.lite}" stroke-width="0.9" fill="none" opacity="0.6"/>`); }
+  C.raw(`<path d="${Dp(up, false)}" stroke="${pal.edge}" stroke-width="2" fill="none" opacity="0.8" stroke-linecap="round"/>`);
+  return { up, dn };
+}
+// a domed rivet or boss at p, radius r, lit from the upper right
+function rivet(C, p, r = 5, col = '#5a5f64') { C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r)}" fill="${col}" stroke="${INK}" stroke-width="${f(Math.max(1, r * 0.3))}"/><circle cx="${f(p[0] + r * 0.28)}" cy="${f(p[1] - r * 0.3)}" r="${f(r * 0.38)}" fill="#e4e8ec" opacity="0.85"/><path d="M${f(p[0] - r * 0.75)},${f(p[1] + r * 0.2)}A${f(r)},${f(r)} 0 0 0 ${f(p[0] + r * 0.5)},${f(p[1] + r * 0.75)}" stroke="#101214" stroke-width="${f(Math.max(1, r * 0.25))}" fill="none" opacity="0.6"/>`); }
+Object.assign(module.exports, { fbar, rivet, PAL });
+// ---- a sheet of parchment held up by one corner region at `grip` (the fist), hanging down and turned to show its face
+// at `turn` (0..1 of its width seen), its lower end curling forward into a roll; ink lines of writing (illegible
+// strokes, never letters); a red wax seal on a ribbon from its lower edge. w, h: its size in px. lean: degrees off
+// vertical (the hang). Returns { seal, bottom, poly }.
+function parchment(C, grip, w, h, { turn = 0.8, lean = -8, seal = true, sway = 10 } = {}) {
+  const a = lean * Math.PI / 180, dn = [Math.sin(-a), Math.cos(a)], ac = [Math.cos(a) * turn, Math.sin(a) * turn];
+  const top0 = [grip[0] - ac[0] * w * 0.15, grip[1] - ac[1] * w * 0.15 - 6];
+  const Pt = (x, y) => { const wob = Math.sin(y * 3.1) * 3 + Math.sin(x * 5 + y * 2) * 1.5; return [top0[0] + ac[0] * w * x + dn[0] * h * y + wob * 0.5, top0[1] + ac[1] * w * x + dn[1] * h * y + wob * 0.3]; };
+  const N = 10, L = [], R2 = []; for (let i = 0; i <= N; i++) { const y = i / N * 0.86; L.push(Pt(0 + Math.sin(i * 1.7) * 0.01, y)); R2.push(Pt(1 + Math.sin(i * 2.3) * 0.012, y)); }
+  const body = [...L, ...R2.slice().reverse()];
+  const Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
+  const gid = 'pc' + C.id_(), g0 = Pt(0, 0.4), g1 = Pt(1, 0.4);
+  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(g0[0])}" y1="${f(g0[1])}" x2="${f(g1[0])}" y2="${f(g1[1])}"><stop offset="0" stop-color="#b8a47c"/><stop offset="0.5" stop-color="#e4d6b2"/><stop offset="0.8" stop-color="#f2e8cc"/><stop offset="1" stop-color="#c8b48c"/></linearGradient>`);
+  C.raw(`<path d="${Dp(body)}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`);
+  // a fold crease across it and its shadowed half
+  { const c0 = Pt(0, 0.42), c1 = Pt(1, 0.4); C.raw(`<path d="${Dp([c0, c1, Pt(1, 0.48), Pt(0, 0.5)])}" fill="#6a5434" opacity="0.18"/><path d="M${f(c0[0])},${f(c0[1])}L${f(c1[0])},${f(c1[1])}" stroke="#8a7450" stroke-width="1.2" opacity="0.8"/>`); }
+  // the writing: rows of short, uneven ink strokes (no letters)
+  for (let r = 0; r < 8; r++) { const y = 0.1 + r * 0.085; if (Math.abs(y - 0.42) < 0.03) continue; let x = 0.1 + (r === 0 ? 0.15 : 0);
+    while (x < 0.86) { const l = 0.05 + ((r * 7 + x * 13) % 1) * 0.12, p0 = Pt(x, y), p1 = Pt(Math.min(0.9, x + l), y + 0.004);
+      C.raw(`<path d="M${f(p0[0])},${f(p0[1])}Q${f((p0[0] + p1[0]) / 2)},${f((p0[1] + p1[1]) / 2 - 2)} ${f(p1[0])},${f(p1[1])}" stroke="#3a2a1a" stroke-width="${r === 0 ? 2.4 : 1.5}" fill="none" opacity="0.8" stroke-linecap="round"/>`); x += l + 0.05; } }
+  // the lower end curls forward into a roll: a tube across the bottom, its inside showing dark
+  const b0 = Pt(-0.02, 0.86), b1 = Pt(1.02, 0.86), rr = h * 0.06;
+  C.raw(`<path d="${Dp([b0, b1, [b1[0] + dn[0] * rr * 2, b1[1] + dn[1] * rr * 2], [b0[0] + dn[0] * rr * 2, b0[1] + dn[1] * rr * 2]])}" fill="#d8c8a0" stroke="${INK}" stroke-width="2.2"/>`);
+  C.raw(`<path d="M${f(b0[0] + dn[0] * rr)},${f(b0[1] + dn[1] * rr)}L${f(b1[0] + dn[0] * rr)},${f(b1[1] + dn[1] * rr)}" stroke="#f6eed6" stroke-width="2" opacity="0.8"/><ellipse cx="${f(b0[0] + dn[0] * rr)}" cy="${f(b0[1] + dn[1] * rr)}" rx="${f(rr * 0.5)}" ry="${f(rr)}" fill="#4a3a24" stroke="${INK}" stroke-width="1.6"/>`);
+  let sl = null;
+  if (seal) { const at0 = Pt(0.62, 0.86 + 0.08), sp = [at0[0] + sway, at0[1] + h * 0.2];
+    C.raw(`<path d="M${f(at0[0] - 4)},${f(at0[1])}Q${f(at0[0] + sway * 0.2)},${f((at0[1] + sp[1]) / 2)} ${f(sp[0] - 3)},${f(sp[1])}" stroke="#2a0a08" stroke-width="6" fill="none"/><path d="M${f(at0[0] - 4)},${f(at0[1])}Q${f(at0[0] + sway * 0.2)},${f((at0[1] + sp[1]) / 2)} ${f(sp[0] - 3)},${f(sp[1])}" stroke="#7a1a14" stroke-width="3.6" fill="none"/>`);
+    const sr = Math.max(9, w * 0.13), pts = []; for (let i = 0; i < 12; i++) { const t = i / 12 * Math.PI * 2, r = sr * (0.9 + 0.12 * Math.sin(i * 2.7)); pts.push([sp[0] + Math.cos(t) * r, sp[1] + sr * 0.6 + Math.sin(t) * r]); }
+    const gs = 'sl' + C.id_(); C.def(`<radialGradient id="${gs}" cx="0.62" cy="0.32" r="0.8"><stop offset="0" stop-color="#e05a40"/><stop offset="0.5" stop-color="#9a1e14"/><stop offset="1" stop-color="#4a0a06"/></radialGradient>`);
+    const sc = [sp[0], sp[1] + sr * 0.6];
+    C.raw(`<path d="${Dp(pts)}" fill="url(#${gs})" stroke="${INK}" stroke-width="2"/><circle cx="${f(sc[0])}" cy="${f(sc[1])}" r="${f(sr * 0.55)}" fill="none" stroke="#5a0e0a" stroke-width="1.6"/><path d="M${f(sc[0] - sr * 0.25)},${f(sc[1] + sr * 0.2)}L${f(sc[0] - sr * 0.25)},${f(sc[1] - sr * 0.15)}A${f(sr * 0.25)},${f(sr * 0.25)} 0 0 1 ${f(sc[0] + sr * 0.25)},${f(sc[1] - sr * 0.15)}L${f(sc[0] + sr * 0.25)},${f(sc[1] + sr * 0.2)}" stroke="#5a0e0a" stroke-width="1.6" fill="none"/><ellipse cx="${f(sc[0] + sr * 0.35)}" cy="${f(sc[1] - sr * 0.4)}" rx="${f(sr * 0.22)}" ry="${f(sr * 0.14)}" fill="#ffc8b0" opacity="0.8"/>`);
+    sl = sc; }
+  return { seal: sl, bottom: Pt(0.5, 0.9), poly: body, Pt };
+}
+module.exports.parchment = parchment;

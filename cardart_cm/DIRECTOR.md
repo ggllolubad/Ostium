@@ -7,7 +7,7 @@
   before the next batch starts.
 - Review stays as strict as before: every card at full size, nothing on a sheet that has not passed.
 - Not in scope unless Cole says: skipping redraws of older-method cards (option 4), lowering helper effort (option 5).
-- A card that fails a 4th attempt is drawn by the director.
+- A card that fails a 4th attempt is drawn by the director. Past 8 attempts in all, it goes to Cole to clear or continue (15:57, 2026-12-17).
 - Queue when a slot frees (ex helper finished 2026-12-11 ~21:10): ex redos or_small_hours (use a large wall/standing
   clock face she drags the hour hand back on; foes solid, not ghosts) and bw_hot_rivet (closer crop on fist and chin,
   rivet big and glowing, foe readable); then bw_slag_plate, bw_knock_off_the_scale, then curse cards.
@@ -106,3 +106,7 @@ Still open (3rd attempt failed; next attempt is the director's own, rule: a 4th 
   FAULTS + gallery, and every working fix into fx_common, before the next batch.
 - New callings: specs saved as newcall/{design,pursuivant_cards,billman_cards}.md (from the Claude Docs doc). Card art
   briefs are in each card's `note` in data/cards.json. Batch codes pv (Pursuivant), bm (Billman).
+- RULE (Cole 2026-12-17 15:57): a card that goes past 8 attempts (helper and director attempts together; see
+  sheets/firstpass.tsv) is presented to Cole (render + the open faults) and he decides: clear it or keep working.
+  Don't keep cycling it. Current counts: al_transmute 6, al_alkahest 5, al_solve_et_coagula 5 (all shipped);
+  parked fl_brine, fl_acid, al_waxed_apron, al_calcination at 2 helper attempts this session (plus earlier ones, if any).

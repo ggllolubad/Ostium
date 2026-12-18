@@ -18,3 +18,11 @@ pv_pavise           | kneeling behind the pavise         | fist at the cheek, fo
 pv_silvered_quarrel | knees up, lower left               | elbow low, cheek, aimed up    | out under the fore-end, up     | wide   | FIRE (FIREUP: same family, limit reached)
 pv_aspergill        | full, leaning in                   | bow at the hip (rest)         | flung up and forward, aspergill | wide | FLICK
 pv_windlass         | -                                  | -                             | -                               | medium | OBJECT (horizontal device)
+pv_cranequin        | knees up, bow nose-down in front     | fist on the crank at the waist | fist on the butt          | medium-close | SPAN
+pv_name_the_witch   | full, mirrored right, foe left       | bow at hip                    | writ raised out at the foe | medium | ACCUSE (MIRR)
+pv_tinder           | -                                     | -                             | -                          | close  | OBJECT (small box, low)
+pv_steady_hands     | head and chest, head bowed            | bow at rest                   | bow at rest                | close  | CLOSE
+pv_bodkin           | tiny, mirrored, far right             | cheek                         | fore-end                   | foe-side | FOE-SIDE (MIRR)
+pv_broadhead        | foreground crop, left                 | cheek (elbow low)             | fore-end                   | depth  | FG-CROP
+pv_yield_ground     | full, stepping back                   | bow at hip                    | hand on the Bulwark's back | wide   | USHER
+pv_point_blank      | cropped, close on the bow             | trigger at hip                | fore-end                   | close  | HIP

@@ -97,3 +97,89 @@
 - Key element: drum with wound cords and two cranks. Stranger: "a winch with two crank handles".
 - Faults: 1 (must not read as a rolling pin or a spindle toy: the block, iron straps, crank knobs and the pulley carry
   it); rope with lay (surf rope) and turns that follow the drum's curve (rule 3); no flat shapes.
+
+# ===================== Batch 2 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Layout count: figure-left/foe-right only in pv_broadhead (foreground crop) and pv_point_blank (close crop on the bow).
+# Objects drawn with form shading from the start (per-face normals, gradients, lit edges, flat forged bars, lathe/tube).
+
+## pv_cranequin (Span; next Shot Pierce 1) | SPAN | medium-close on the bow, no foe
+- Chain: the Pursuivant (cropped at the knees, figure left of centre) has stood his crossbow nose-down in front of him
+  (stirrup under his foot, off the bottom edge), butt at his belt -> the cranequin hooked over the butt: a round iron
+  gear housing with a crank -> his near fist turns the crank, his far fist steadies the butt -> the toothed rack runs
+  out of the housing down the tiller to its claw, which has the string half way up toward the nut; the prod bends.
+- 3D: the bow stands in his front plane, its prod ACROSS him (left-right) at knee height, seen broadside as a wide bow
+  (I draw this crossbow myself: the rig's bow alone, tested with bowPiece, reads as a club because its prod is edge-on).
+- Key element: housing + rack + bowed prod. Stranger: "a man cranking a crossbow's string back with a geared winch".
+- Final: crop tighter (scale ~1.25, bow and housing larger, the empty right half filled by the prod); gear teeth and
+  rack teeth as lit flat iron, the housing a lathe drum, the crank a flat forged bar with a turned grip.
+- Faults: 2 (both fists on parts: near on crank grip, far on butt, reach misses 10 / 4 px); 1 (rack must not read as a
+  saw: teeth small, on its edge, the claw a forged hook).
+
+## pv_name_the_witch (target loses 2 Ward, Confesses) | ACCUSE (far arm raised, writ) | medium, reversed (foe left)
+- Chain: the Pursuivant at the right (mirrored, facing left), bow at his hip in his near hand -> thrusts his sealed writ
+  of accusation up and out at the foe in his far fist (parchment unrolled, curled, a red wax seal swinging on its
+  ribbon) -> the hooded foe at the left shrinks back (recoil): its ward of pale light flakes off it like burnt paper and
+  drifts away, and its eyes flare (Confess). Floor fades.
+- 3D: a stride and a half apart, both on the floor; the writ held out between them at his head height.
+- Key element: the writ held out + ward flaking. Stranger: "a churchman holding up a warrant against a hooded man".
+- Note: no pointing finger (rig hands are fists): the writ IS the accusation. Ward drawn unlike Silvered Quarrel's dome:
+  a close glow on the cloak peeling into curling flakes.
+- Faults: 1 (writ: paper with curl, thickness, folds, soft edge; never a board; the seal a lump of red wax with a
+  stamped face); 4 (foe left, clear gap).
+
+## pv_tinder (2 Fire, 1 to the foe behind) | OBJECT (tinderbox, low still close) | no figure
+- Chain: his tinderbox floats, lid hinged open -> the C-shaped steel striker has just raked down the flint held over
+  it -> a shower of orange sparks falls into the box -> one has caught in the pitch-soaked rag inside: a small flame
+  standing up, a thread of smoke. Its own flame lights the box from inside/below.
+- Distinct from the lever (long diagonal tool) and windlass (horizontal device): a small box low-centre, the striker
+  and flint above it, sparks falling; close.
+- Key element: box + spark + flame. Stranger: "striking a spark into a tinderbox".
+- Faults: rule 4 (box as shaded iron with a thickness, a hinge, dents; the rag as charred cloth with folds); embers
+  orange (fireO); smoke short.
+
+## pv_steady_hands (Span; shed 6 stress) | CLOSE (head and bow) | close crop, no foe
+- Chain: the Pursuivant has just spanned his bow (string on the nut, no bolt yet; the goat's-foot lever still hooked
+  over the string) -> he bows his head over it, eyes shut in the shadow under the brim, a long slow breath -> the breath
+  fogs out from under the brim and drifts over the taut string. Quiet backdrop, cool light.
+- Key element: bowed head + breath over the string. Stranger: "a man calming himself over his loaded crossbow".
+- Faults: smoke/fog short and soft (FAULTS 3), not a tube; the lever as passed in batch 1 (flat forged).
+
+## pv_bodkin (loses 4 Block; Deal 7) | FOE-SIDE | from behind the foe; him small and distant
+- Chain: the Pursuivant far off at the right (mirrored, small, bow at his cheek, just loosed) -> his needle-pointed
+  bodkin -> has burst through the round iron-bound buckler the foe (large, foreground left, seen from behind, facing him)
+  holds up: we see the buckler's back (straps, the foe's fist on the grip) and the long square point standing out of it
+  toward us, the iron torn up round it in petals, rust flakes and splinters flying (loses Block).
+- Key element: point through the buckler. Stranger: "an arrow punching through a shield".
+- Faults: foe arm as foeArm (FAULTS 10); buckler as a dished disc with rim and boss (shaded from normals), seen at an
+  angle; him small but readable (scale 0.42; his aim solved mirrored: miss 16 px, to refine).
+
+## pv_broadhead (Deal 8, 4 Bleed) | FOREGROUND CROP (figure-left/foe-right #1) | depth
+- Chain: the Pursuivant in the foreground at the left, big and cut off by the frame (hat brim, cheek, cape, the bow
+  at his cheek), just loosed -> a barbed broadhead (a wide flat head with two swept barbs) -> buried in the foe's
+  thigh: the foe has dropped to one knee in the mid-distance, one hand clutching above the wound, blood welling round
+  the shaft, running along its underside and dripping, a dark run down the robe and drops on the floor.
+- Camera: depth by scale (him 1.45, the foe 420 tall a few strides off). Stance: cheek, elbow low (the FIRE family is at
+  its limit; this is a foreground crop, not a standing shot: your call whether it counts).
+- Key element: the barbed head in the leg + blood. Stranger: "a crossbowman's bolt in a man's leg".
+- Faults: the head is buried, so the read comes from the shaft standing out of the thigh + blood; one barb shows through
+  a tear at the wound's edge. Blood wet (dark rim, highlight), runs following gravity off the shaft's underside.
+
+## pv_yield_ground (Retreat 1, Thrift, shed 2 stress) | WIDE two heroes | no foe
+- Chain: the Pursuivant steps backward, leaning back, his far foot reaching behind him, the bow carried at his hip ->
+  with his far hand he claps the Bulwark's back-plate below the shoulder, sending him on -> the Bulwark strides forward
+  past him, nearer us and a little ahead, his door-shield up (the company changes places).
+- 3D: Bulwark nearer the camera (drawn over the Pursuivant), the Pursuivant's hand drawn again over the Bulwark's back.
+- Key element: one hero stepping back, ushering the other past. Stranger: "one fighter sending the next one forward".
+- Faults: 4 merge (two dark figures: the Bulwark's grey steel vs his black leather; a gap except at the hand); the
+  stepping-back legs must read (lean back, far heel lifted).
+
+## pv_point_blank (Deal 14 to rank 1) | HIP (2 of 2) | close crop on the bow (figure-left/foe-right #2)
+- Chain: the Pursuivant (cropped: hat, cape, both fists) has rammed the crossbow's nose into the chest of the foe right
+  on top of him, the stirrup sunk in its robe -> squeezes the long trigger lever up under the stock -> the bolt is
+  driven in at the muzzle; the foe doubles over the bow, its hood coming down over the prod, its hands clawing at the
+  tiller (foeArm).
+- Distinct from Snap Shot (hip, foe a hand away, grab): here zero distance, the foe folded over the weapon, a closer and
+  lower camera.
+- Key element: the stirrup buried in the chest. Stranger: "shooting a man with the crossbow pressed into him".
+- Faults: 4 merge (foe over the bow: the bow must stay readable: lit rim on the tiller and prod); far hand gap 24 px
+  (to close with the slide).

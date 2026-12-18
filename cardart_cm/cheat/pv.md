@@ -66,3 +66,7 @@
     irregular and branching, no rings. A shield needs curvature (two boards at a ridge, shaded from their normals as
     one smooth gradient), edge thickness and iron edging.
   - Drops: few, of many sizes, clearBead r >= 3 with glow (small ones read as chips or rice).
+- parts_pv bowPiece(C, butt, deg, s) draws the rig's crossbow alone at any angle (not clamped to the card's tilt). Out
+  of his hands it reads as a club (prod edge-on): for a nose-down or broadside bow, draw the bow yourself.
+- Mirrored figures: reach and aim now handle mirror:true (reach's elbow/shoulder checks flip x; aim turns the wrist the
+  other way). Aim a mirrored bow with deg ~ 180 (pointing left). Clear stale cache entries after such a fix.
