@@ -1,185 +1,115 @@
-pv_volley rn 11.7 head 429,112,567,248
-pv_volley rn 11.7 head 429,112,567,248
-pv_kill_zone bo rn 3.6 rf 6.5 lever 216,349 F1 674,319 F2 902,438
-pv_siege_quarrel bo d 1.1 m 371,218 F 976,462
-pv_siege_quarrel bo d 1.1 m 371,218 F 925,464
-pv_bolt_after_bolt bo d 1.6 rf 3.7 nut 731,123 head 745,36,896,185
-pv_siege_quarrel bo d 1.1 m 371,218 F 785,464
-pv_bolt_after_bolt bo d 1.7 rf 2.2 nut 681,147 head 745,36,896,185
-pv_steady_the_stock bo rn 11.9 rf 11.7 head 713,77,997,357
-pv_cranequin_drill bo rf 1.7 rn 5.3 butt 708,320
-pv_deep_draw bo rf 2.9 rn 3.2 feet 700,272 head 250,315,398,463
-pv_steady_the_stock bo rn 9.8 rf 14.9 head 542,150,915,509
-pv_cranequin_drill bo rf 3.9 rn 4.3 butt 412,336
-pv_steady_the_stock bo rn 5.9 rf 56.9 head 708,130,910,349
-pv_steady_the_stock bo rn 11.3 rf 1.7 head 708,130,910,349
-pv_kill_zone bo rn 3.6 rf 6.5 lever 216,349 F1 674,319 F2 902,438
-pv_steady_the_stock bo rn 11.3 rf 1.7 head 708,130,910,349
-pv_siege_quarrel bo d 1.1 m 371,218 F 785,464
-pv_bolt_after_bolt bo d 1.7 rf 2.2 nut 681,147 head 745,36,896,185
-pv_cranequin_drill bo rf 3.9 rn 4.3 butt 412,336
-pv_deep_draw bo rf 2.9 rn 3.2 feet 700,272 head 250,315,398,463
-pv_cranked_tight bowls 509,432,443,423 vs 446,422,507,430 hub 590,262
-pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
-pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 623,304 q1 737,360 e2 791,387 nose 391,447 head 222,50,368,195
-pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 622,305 q1 737,356 e2 899,428 nose 391,447 head 222,50,368,195
-pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_through_and_through y 360 holes 168/68 397/290 631/556 790/692 head 920,152,1033,264
-pv_through_and_through y 393 holes 276/193 461/372 660/595 793/711 head 946,182,1049,285
-pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
-pv_steady_the_stock rn 8.2 rf 66.2 nf 897,348 press 518,330 nose 369,290
-pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
-pv_steady_the_stock rn 3.7 rf 5.6 nf 937,346 press 542,344 nose 309,276
-pv_steady_the_stock rn 3.7 rf 6.4 nf 937,346 press 506,330 nose 309,276
-pv_steady_the_stock rn 7.0 rf 7.5 nf 940,338 press 430,303 nose 309,276
-pv_steady_the_stock rn 6.5 rf 7.5 nf 940,338 press 430,303 nose 309,276
-pv_cranequin_drill rf 3.2 rn 2.6 L 283 hub 378,353 nf 311,384 tips 580,417 482,162 head 329,9,512,195
-pv_cranequin_drill rf 1.7 rn 6.6 L 287 hub 376,346 nf 314,370 tips 587,386 461,144 head 329,9,512,195
-pv_deep_draw bo2 rf 0.8 rn 4.4 feet 536,502 chest 331,367 head 168,163,337,331
-pv_deep_draw bo2 rf 0.8 rn 4.4 feet 536,502 chest 331,367 head 168,163,337,331
-pv_deep_draw rf 0.8 rn 4.4 feet 536,502 tips 389,463 570,499 fm 329,373 head 168,163,337,331
-pv_deep_draw rf 3.3 rn 5.7 feet 508,375 tips 360,359 541,395 fm 319,375 head 153,167,322,335
-pv_deep_draw rn 10.8 nf 372,357 seat 383,322 tips 710,79 710,565
-pv_deep_draw rn 81.5 nf 305,382 seat 383,322 tips 710,79 710,565
-pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
-pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
-pv_steady_the_stock rn 6.5 rf 7.5 nf 940,338 press 430,303 nose 309,276
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
-pv_cranequin_drill rf 1.7 rn 6.6 L 287 hub 376,346 nf 314,370 tips 587,386 461,144 head 329,9,512,195
-pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_cranequin_drill rf 2.9 rn 4.3 L 302 hub 381,352 nf 320,378 tips 597,413 502,157 head 329,9,512,195
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock rn 9.1 rf 7.5 nf 929,316 press 424,292 nose 321,276
-pv_steady_the_stock rn 147.2 rf 7.5 nf 943,311 press 424,292 nose 321,276
-pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_bolt_after_bolt rn 4.3 rf 12.8 en 265,328 nose 573,299 ff 718,315 head 784,39,934,188
-pv_bolt_after_bolt rn 4.3 rf 66.9 en 265,328 nose 573,299 ff 690,285 head 784,39,934,188
-pv_bolt_after_bolt rn 4.3 rf 44.0 en 265,328 nose 573,299 ff 698,296 head 784,39,934,188
-pv_bolt_after_bolt rn 1.1 rf 4.6 en 265,328 nose 636,297 ff 724,319 head 784,39,934,188
-pv_bolt_after_bolt rn 1.1 rf 2.5 en 265,328 nose 636,297 ff 729,292 head 784,39,934,188
-pv_bolt_after_bolt rn 1.1 rf 3.1 en 265,328 nose 636,297 ff 697,283 head 784,39,934,188
-pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
-pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
-pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
-pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
-pv_bolt_after_bolt rn 1.1 rf 3.1 en 265,328 nose 636,297 ff 697,283 head 784,39,934,188
-pv_cranequin_drill rf 2.9 rn 4.3 L 302 hub 381,352 nf 320,378 tips 597,413 502,157 head 329,9,512,195
-pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195
-pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195
-pv_line_them_up bo d 1.5 tip 442,261
-pv_the_arbalest bo rf 17.5 rn 5.7
-pv_ordeal_by_water bo rn 69.7
-pv_line_them_up bo d 0.6 tip 438,297
-pv_ordeal_by_water bo rn 73.3
-pv_line_them_up bo d 0.6 tip 438,297
-pv_patient_hunter rn 1.5 rf 41.9 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
-pv_patient_hunter rn 1.5 rf 19.6 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
-pv_line_them_up d 0.6 bn 70.0 bf 44.6 neck 942,312 cN 1140,314 cF 1040,273 e2 847 y 297
-pv_line_them_up d 0.6 bn 1.6 bf 1.0 neck 832,312 cN 1013,250 cF 945,272 e2 737 y 297
-pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
-pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
-pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
-pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
-pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
-pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
-pv_the_arbalest rn 1.3 rf 1.0 L 403 tips 373,302 470,551 head 620,114,760,249
-pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
-pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
-pv_siege_engine tip 702,289 trg 301,273 tips 697,377 696,208
-pv_siege_engine tip 702,289 trg 302,317 tips 696,208 697,377
-pv_show_your_hand sole 485,494 piv 636,741
-pv_show_your_hand sole 485,494 piv 735,644 th 0.0 FL 590
-pv_show_your_hand sole 514,435 piv 688,590 th 11.0 FL 590
-pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
-pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
-pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
-pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
-pv_ordeal_by_water rn 20.0 rf 37.6 head 629,335 scruff 611,299 wy 436
-pv_ordeal_by_water rn 3.6 rf 15.9 head 629,335 scruff 641,313 wy 436
-pv_patient_hunter rn 1.5 rf 19.6 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
-pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
-pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
-pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
-pv_siege_engine tip 702,289 trg 302,317 tips 696,208 697,377
-pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
-pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
-pv_ordeal_by_water rn 3.6 rf 15.9 head 629,335 scruff 641,313 wy 436
-pv_patient_hunter rn 1.5 rf 1.7 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
-pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
-pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
-pv_ordeal_by_water ff 722,378 rim 722,388 rn 5.7 rf 2.2 head 614,315 scruff 626,293 wy 398
-pv_ordeal_by_water ff 722,378 rim 722,388 rn 28.6 rf 2.2 head 578,286 scruff 590,264 wy 398
-pv_ordeal_by_water ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_ordeal_by_water rump 413,354 sh0 508,1000000000 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_ordeal_by_water rump 413,354 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_ordeal_by_water rump 536,254 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
-pv_accusing_shot bo d 1.2 tip 467,242
-pv_recant bo rf 2.3
-pv_under_oath bo rn 134.8
-pv_prickers_needle bo rf 63.4 rn 126.5
-pv_under_oath bo rn 6.3
-pv_prickers_needle bo rf 0.8 rn 25.3
-pv_under_oath bo rf 7.1
-pv_accusing_shot d 1.2 m 467,242 en 866,355 hole 743,321 ff 410,229
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_recant rf 2.3 p0 881,278 p3 489,268 ff 260,175
-pv_recant rf 2.3 p0 881,278 p3 489,268 ff 260,175
-pv_recant rf 2.3 p0 881,278 p3 489,244 ff 260,175
-pv_under_oath rf 22.6 ff 544,343 hand 519,354
-pv_under_oath rf 28.9 ff 539,325 hand 508,337
-pv_under_oath rf 51.4 ff 539,325 hand 508,337
-pv_under_oath rf 3.4 ff 543,334 hand 554,337
-pv_iron_collar hinge 466,301 fa 734,359 fb 642,92
-pv_iron_collar hinge 570,250 fa 517,401 fb 623,401
-pv_iron_collar hinge 570,250 fa 637,396 fb 503,396
-pv_iron_collar hinge 570,250 fa 610,405 fb 530,405
-pv_prickers_needle rf 22.9 rn 45.2 nf 505,234 wound 431,320
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_recant rf 2.3 p0 881,278 p3 489,244 ff 260,175
-pv_under_oath rf 3.4 ff 543,334 hand 554,337
-pv_iron_collar hinge 570,250 fa 610,405 fb 530,405
-pv_prickers_needle rf 22.9 rn 45.2 nf 505,234 wound 431,320
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_under_oath rf 3.4 ff 543,334 hand 554,337
-pv_under_oath rf 2.3 ff 558,317 hb 550,338
-pv_under_oath rf 2.3 ff 558,317 hb 550,338
-pv_under_oath rf 3.4 ff 554,335 hb 550,338
-pv_under_oath rf 3.4 ff 554,335 hb 550,338
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
-pv_under_oath rf 2.5 ff 558,317 hb 552,333
-pv_under_oath rf 3.0 ff 556,326 hb 552,341
-pv_under_oath rf 3.0 ff 556,326 hb 552,341
-pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_no_sanctuary blockout rf 38.9 ff 205,188
+pv_stripped_bare blockout rn 1.8 rf 1.3 fn 714,293 ff 692,273
+pv_no_sanctuary blockout rf 5.4 ff 159,382
+pv_silence_the_caster blockout rn 4.6 rf 6.3 hd 518,308
+pv_witness_against_it blockout foe head 379,204
+pv_pursuivants_writ blockout rf 0.9 ff 551,92
+pv_incendiary_quarrel blockout rf 2.3 hj 881,243 fn 868,381
+pv_pursuivants_writ blockout rf 8.0 ff 605,113
+pv_no_sanctuary blockout rf 5.4 ff 159,382
+pv_stripped_bare blockout rn 1.8 rf 1.3 fn 714,293 ff 692,273
+pv_silence_the_caster blockout rn 4.6 rf 6.3 hd 518,308
+pv_witness_against_it blockout foe head 379,204
+pv_pursuivants_writ blockout rf 8.0 ff 605,113
+pv_incendiary_quarrel blockout rf 2.3 hj 881,243 fn 868,381
+pv_no_sanctuary rn 5.4 rf 2.1 fn 157,384 ff 299,338
+pv_no_sanctuary rn 5.4 rf 1.2 fn 157,384 ff 279,370
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_silence_the_caster rn 2.3 rf 3.4 hasp 496,326 crown 535,271
+pv_silence_the_caster rn 4.7 rf 3.8 hasp 528,361 crown 574,297
+pv_silence_the_caster rn 4.7 rf 4.9 hasp 528,361 crown 551,308
+pv_silence_the_caster rn 5.5 rf 4.3 hasp 528,361 crown 551,308
+pv_silence_the_caster rn 6.4 rf 4.5 hasp 511,358 crown 557,308
+pv_silence_the_caster rn 6.4 rf 1.2 hasp 511,358 crown 559,305
+pv_silence_the_caster rn 6.4 rf 1.2 hasp 511,358 crown 559,305
+pv_witness_against_it W 560 sh 514,251 wr 518,251
+pv_witness_against_it W 690 sh 640,216 wr 535,226
+pv_witness_against_it W 1060 sh 1000,173 wr 702,206
+pv_witness_against_it rn 3.1 rf 10.5 fn 895,389 foe 379,200
+pv_witness_against_it W 620 sh 574,251 wr 469,246
+pv_witness_against_it W 740 sh 690,214 wr 482,229
+pv_witness_against_it W 1060 sh 1000,173 wr 682,205
+pv_witness_against_it rn 3.1 rf 10.5 fn 895,389 foe 329,200
+pv_witness_against_it W 520 sh 479,250 wr 455,249
+pv_witness_against_it W 645 sh 597,226 wr 466,233
+pv_witness_against_it W 775 sh 722,210 wr 462,230
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 520 sh 479,260 wr 435,245
+pv_witness_against_it W 645 sh 597,236 wr 420,306
+pv_witness_against_it W 775 sh 719,206 wr 442,170
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 520 sh 479,260 wr 501,268
+pv_witness_against_it W 645 sh 597,236 wr 485,280
+pv_witness_against_it W 775 sh 719,206 wr 512,179
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 520 sh 479,260 wr 365,222
+pv_witness_against_it W 645 sh 597,236 wr 485,280
+pv_witness_against_it W 775 sh 719,206 wr 512,179
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 580 sh 542,270 wr 426,239
+pv_witness_against_it W 688 sh 642,244 wr 489,291
+pv_witness_against_it W 795 sh 741,213 wr 511,181
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_pursuivants_writ rn 2.1 rf 2.8 fn 561,230 ff 608,224
+pv_pursuivants_writ rn 2.1 rf 2.8 fn 561,230 ff 608,224
+pv_pursuivants_writ rn 2.1 rf 2.8 fn 561,230 ff 608,224
+pv_incendiary_quarrel rf 2.3 nose 734,315 entry 658,313 exit 539,311 hit 190,306
+pv_incendiary_quarrel rf 36.3 nose 734,315 entry 658,313 exit 539,311 hit 293,307
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_silence_the_caster rn 6.4 rf 1.2 hasp 511,358 crown 559,305
+pv_witness_against_it W 580 sh 542,270 wr 426,239
+pv_witness_against_it W 688 sh 642,244 wr 489,291
+pv_witness_against_it W 795 sh 741,213 wr 511,181
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_pursuivants_writ rn 2.1 rf 2.8 fn 561,230 ff 608,224
+pv_incendiary_quarrel rf 36.3 nose 734,315 entry 658,313 exit 539,311 hit 293,307
+pv_witness_against_it W 580 sh 545,222 wr 425,221
+pv_witness_against_it W 688 sh 648,191 wr 472,275
+pv_witness_against_it W 795 sh 748,154 wr 503,158
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 580 sh 545,222 wr 425,221
+pv_witness_against_it W 688 sh 648,191 wr 472,275
+pv_witness_against_it W 795 sh 748,154 wr 503,158
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_witness_against_it W 566 sh 531,222 wr 411,221
+pv_witness_against_it W 672 sh 632,191 wr 470,272
+pv_witness_against_it W 772 sh 725,154 wr 503,158
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_silence_the_caster rn 8.4 rf 5.1 hasp 515,360 crown 555,300
+pv_silence_the_caster rn 5.2 rf 5.5 hasp 515,360 crown 555,300
+pv_silence_the_caster rn 5.2 rf 3.9 hasp 515,360 crown 546,304
+pv_silence_the_caster rn 5.2 rf 3.9 hasp 515,360 crown 546,304
+pv_silence_the_caster rn 5.2 rf 3.9 hasp 515,360 crown 546,304
+pv_silence_the_caster rn 5.2 rf 3.9 hasp 515,360 crown 546,304
+pv_no_sanctuary rn 4.1 rf 3.6 fn 98,355 ff 277,371
+pv_stripped_bare rn 1.8 rf 1.3 fn 724,295 ff 702,275
+pv_silence_the_caster rn 5.2 rf 3.9 hasp 515,360 crown 546,304
+pv_witness_against_it W 566 sh 531,222 wr 411,221
+pv_witness_against_it W 672 sh 632,191 wr 470,272
+pv_witness_against_it W 772 sh 725,154 wr 503,158
+pv_witness_against_it rn 3.1 rf 10.5 fn 963,389 foe 329,200
+pv_pursuivants_writ rn 2.1 rf 2.8 fn 561,230 ff 608,224
+pv_incendiary_quarrel rf 36.3 nose 734,315 entry 658,313 exit 539,311 hit 293,307
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 527,370 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250

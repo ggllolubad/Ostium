@@ -634,3 +634,115 @@ function wardShell(C, cc, Rd, face, hit, { hal = 0.85, seed = 5, flakes = 10, ho
   return { hole: gp, arc };
 }
 Object.assign(module.exports, { wardShell });
+// ---- batch 9 helpers ----------------------------------------------------------------------------------------------
+// a stock foe repainted solid (FAULTS 5): its outline filled with the foe dark, a lit rim (rim colour, opacity op), eyes
+function solidFoe(C, F, { rim, op = 0.55, eyes = true, dark = 0.42, w = 4 } = {}) {
+  const DK = require('../dyn_kit'), AL = require('./parts_al'), col = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', dark);
+  C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${col}" stroke="${rim || C.pal[3]}" stroke-width="${w}" stroke-opacity="${op}" stroke-linejoin="round"/>`);
+  if (eyes) AL.foeEyes(C, F);
+  return col;
+}
+// a ward lying on a foe as a pale skin of light, breaking up: a soft pale glow along the inside of its upper outline
+// (clipped to the body), a thin bright edge where it still holds, and shards of it lifting off along dir
+function wardSkin(C, F, { amt = 0.7, seed = 3, dir = [0.2, -1], n = 9, k = 1, from = 0.15, to = 0.85, spread = 70 } = {}) {
+  const AL = require('./parts_al'); let z = seed * 97 + 13; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const O = F.outline, top = Math.min(...O.map(p => p[1])), bot = Math.max(...O.map(p => p[1])), cut = top + (bot - top) * 0.62;
+  const cid = 'wk' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(O, true, 0.75)}"/></clipPath>`);
+  C.raw(`<g clip-path="url(#${cid})"><path d="${K.smooth(O, true, 0.75)}" fill="none" stroke="#dce8f4" stroke-width="${g(30 * k)}" opacity="${g(0.32 * amt)}" filter="url(#soft)"/></g>`);
+  // the edge that still holds: broken runs of a thin bright line along the upper outline
+  const up = O.filter(p => p[1] < cut);
+  for (let i = 0; i < up.length - 1; i++) if (rnd() < amt) C.raw(`<path d="M${g(up[i][0])},${g(up[i][1])}L${g(up[i + 1][0])},${g(up[i + 1][1])}" stroke="#eef4fc" stroke-width="${g(2.4 * k)}" opacity="0.75" stroke-linecap="round"/>`);
+  // shards lifting off
+  const dl = Math.hypot(dir[0], dir[1]), u = [dir[0] / dl, dir[1] / dl];
+  for (let i = 0; i < n; i++) { const q = up[Math.floor((from + (to - from) * rnd()) * up.length)] || up[0], d = (10 + rnd() * spread) * k, p = [q[0] + u[0] * d + (rnd() - 0.5) * 30 * k, q[1] + u[1] * d + (rnd() - 0.5) * 20 * k];
+    AL.glassShard(C, p, rnd() * 360, (6 + rnd() * 9) * k, { tint: '#dbe8f4', dark: '#6a7c90', glint: '#ffffff', v: i, op: 0.8 - i * 0.03 }); }
+}
+// a foe's ward-light going out like a snuffed candle: what is left of the glow round it, shrinking to a thin bright edge
+// on its upper outline, and short pale wisps lifting off its crown (FAULTS 3: smoke short)
+function wardGutter(C, F, { k = 1, seed = 5, amt = 1 } = {}) {
+  const S = require('./surf'); let z = seed * 71 + 3; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const O = F.outline, top = Math.min(...O.map(p => p[1])), bot = Math.max(...O.map(p => p[1])), cut = top + (bot - top) * 0.32, up = O.filter(p => p[1] < cut);
+  // the last of the glow: a faint soft halo round the hood only
+  C.raw(`<ellipse cx="${g(F.top[0])}" cy="${g(F.top[1] + 50 * k)}" rx="${g(80 * k)}" ry="${g(70 * k)}" fill="#dce8f4" opacity="${g(0.12 * amt)}" filter="url(#soft2)"/>`);
+  // the thin bright edge where it still clings: broken runs along the crown, brightest at the top
+  for (let i = 0; i < up.length - 1; i++) { if (rnd() < 0.3) continue; const t = 1 - Math.abs(up[i][1] - top) / (cut - top + 1);
+    C.raw(`<path d="M${g(up[i][0])},${g(up[i][1])}L${g(up[i + 1][0])},${g(up[i + 1][1])}" stroke="#f4f8ff" stroke-width="${g(2.6 * k)}" opacity="${g((0.25 + 0.7 * t) * amt)}" stroke-linecap="round"/>`); }
+  // one short wisp curling off the crown, drifting (FAULTS 3: smoke short)
+  const tp = F.top;
+  { const x0 = tp[0], y0 = tp[1] + 2, dr = (rnd() < 0.5 ? 1 : -1) * 6;
+    const pts = [[x0, y0]]; for (let j = 1; j <= 5; j++) pts.push([x0 + dr * j * k + Math.sin(j * 1.4) * 9 * k, y0 - j * 22 * k]);
+    S.smoke(C, pts, 13 * k, { col: '#e8eef6', shade: '#7a8696', op: 0.45 }); }
+}
+// a warding charm, hung or flying, at p turned a deg, scale k: type 'doll' (twig poppet bound with red thread, round
+// bound head, splayed arms/legs), 'bone' (a knuckle-bone), 'bag' (a little cloth bag tied at the neck), 'nail' (a bent
+// iron nail), 'disc' (a pierced lead token). lit: the pale ward-glow still on it (0..1)
+function charm(C, p, a, k = 1, type = 'doll', { lit = 0 } = {}) {
+  const P = require('./r2parts'); const ink = INK;
+  P.at(C, p, a, k, C2 => {
+    if (lit > 0) C2.raw(`<circle cx="0" cy="0" r="22" fill="#dce8f4" opacity="${g(0.35 * lit)}" filter="url(#soft)"/>`);
+    if (type === 'doll') {
+      C2.raw(`<path d="M-3,-6L-14,-12M3,-6L15,-13M-2,8L-10,24M2,8L9,24" stroke="#5a4028" stroke-width="5" stroke-linecap="round"/><path d="M-3,-6L-14,-12M3,-6L15,-13M-2,8L-10,24M2,8L9,24" stroke="#a8825a" stroke-width="2.4" stroke-linecap="round"/>`);
+      C2.raw(`<path d="M-6,-8L6,-8L5,10L-5,10Z" fill="#8a6a44" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="-15" r="7" fill="#9a7a50" stroke="${ink}" stroke-width="1.8"/><path d="M-6,-6L6,-6M-5,2L5,2" stroke="#b02a1e" stroke-width="2.2"/><path d="M-4,-17L3,-13" stroke="#c8a878" stroke-width="1.2"/>`);
+    } else if (type === 'bone') {
+      C2.raw(`<path d="M-14,-3Q-18,-9 -12,-9Q-9,-5 -6,-4L6,-4Q9,-5 12,-9Q18,-9 14,-3Q18,3 12,3Q9,-1 6,0L-6,0Q-9,-1 -12,3Q-18,3 -14,-3Z" fill="#e4dcc4" stroke="${ink}" stroke-width="1.8"/><path d="M-6,-3L6,-3" stroke="#fff" stroke-width="1" opacity="0.7"/>`);
+    } else if (type === 'bag') {
+      C2.raw(`<path d="M-3,-10Q-12,-2 -11,8Q-8,15 0,15Q8,15 11,8Q12,-2 3,-10Z" fill="#6a5a44" stroke="${ink}" stroke-width="1.8"/><path d="M-5,-9L5,-9" stroke="#b02a1e" stroke-width="2.6"/><path d="M-3,-10L-6,-15M3,-10L5,-16" stroke="#6a5a44" stroke-width="2.4"/><path d="M-7,6Q-3,11 4,9" stroke="#3a2e22" stroke-width="1.2" fill="none"/><path d="M-8,0Q-7,-5 -3,-7" stroke="#a8967a" stroke-width="1.4" fill="none"/>`);
+    } else if (type === 'nail') {
+      C2.raw(`<path d="M-12,-2L6,-2L12,6" stroke="${ink}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M-12,-2L6,-2L12,6" stroke="#6a6e74" stroke-width="2.8" fill="none" stroke-linejoin="round"/><path d="M-14,-6L-14,2" stroke="${ink}" stroke-width="5"/><path d="M-12,-3L4,-3" stroke="#c8ced4" stroke-width="1" opacity="0.7"/>`);
+    } else {
+      C2.raw(`<circle cx="0" cy="0" r="9" fill="#8a8e8a" stroke="${ink}" stroke-width="1.8"/><circle cx="0" cy="-4" r="2" fill="${ink}"/><path d="M-5,3L5,3M0,-1L0,6" stroke="#4a4e4a" stroke-width="1.4"/><path d="M-6,-4Q-4,-7 0,-8" stroke="#e0e4e0" stroke-width="1.2" fill="none"/>`);
+    }
+  });
+}
+// a cord along pts (thin, twisted hemp), optionally with frayed loose fibres at its end
+function cord(C, pts, { w = 3.4, col = '#b8a07a', fray = false } = {}) {
+  const d = 'M' + pts.map(p => g(p[0]) + ',' + g(p[1])).join('L');
+  C.raw(`<path d="${d}" stroke="${INK}" stroke-width="${g(w + 2.4)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${g(w)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  if (fray) { const e = pts[pts.length - 1], q = pts[pts.length - 2], u = [(e[0] - q[0]), (e[1] - q[1])], l = Math.hypot(u[0], u[1]) || 1;
+    for (let i = -2; i <= 2; i++) { const a = Math.atan2(u[1], u[0]) + i * 0.35; C.raw(`<path d="M${g(e[0])},${g(e[1])}q${g(Math.cos(a) * 6)},${g(Math.sin(a) * 6)} ${g(Math.cos(a) * 11)},${g(Math.sin(a) * 11 + 2)}" stroke="${col}" stroke-width="1.2" fill="none"/>`); } }
+}
+// a smooth curve through pts, sampled to n points (for cords that sag or whip)
+function curve(pts, n = 30) { const out = []; const c = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return [0, 1].map(i => 0.5 * ((2 * p1[i]) + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3)); };
+  const P = [pts[0], ...pts, pts[pts.length - 1]], seg = pts.length - 1; for (let i = 0; i <= n; i++) { const t = i / n * seg, s = Math.min(seg - 1, Math.floor(t)); out.push(c(P[s], P[s + 1], P[s + 2], P[s + 3], t - s)); } return out; }
+Object.assign(module.exports, { solidFoe, wardSkin, wardGutter, charm, cord, curve });
+// a stock foe drawn in its pose (arms included) but darkened to the solid foe dark (FAULTS 5), its body rim and eyes
+// put back bright: returns hy.foe's measure
+function darkFoe(C, pose, o, { k = 0.42, rim, op = 0.55, eyes = true } = {}) {
+  const AL = require('./parts_al'); if (!C._dkf) { C._dkf = 1; C.def(`<filter id="dkfoe" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="${k} 0 0 0 0  0 ${k} 0 0 0  0 0 ${k} 0 0  0 0 0 1 0"/></filter>`); }
+  C.raw('<g filter="url(#dkfoe)">'); const F = hy.foe(C, pose, o); C.raw('</g>');
+  C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="none" stroke="${rim || C.pal[3]}" stroke-width="3" stroke-opacity="${op}" stroke-linejoin="round"/>`);
+  if (eyes) AL.foeEyes(C, F);
+  return F;
+}
+module.exports.darkFoe = darkFoe;
+// ---- charms a stranger reads as charms (B9 attempt 2; the stick poppet read as a gingerbread man). Each hangs from
+// its top at p (the tie point), turned a deg, scale k: 'medal' (an oval tin saint medal on a loop, a raised figure),
+// 'exvoto' (a little stamped tin plaque shaped as a heart), 'corn' (a straw corn-dolly: a plaited straw body with a
+// twine-bound neck and waist, straw ends splayed below, straw texture), 'rag' (knotted rag strips), 'bell' (a small
+// bronze bell with a clapper). lit: the pale ward-glow still on it.
+function charm2(C, p, a, k = 1, type = 'medal', { lit = 0 } = {}) {
+  const P = require('./r2parts'), ink = INK;
+  P.at(C, p, a, k, C2 => {
+    if (lit > 0) C2.raw(`<circle cx="0" cy="16" r="24" fill="#dce8f4" opacity="${g(0.32 * lit)}" filter="url(#soft)"/>`);
+    if (type === 'medal') {
+      C2.raw(`<ellipse cx="0" cy="3" rx="3.4" ry="4" fill="none" stroke="${ink}" stroke-width="3.4"/><ellipse cx="0" cy="3" rx="3.4" ry="4" fill="none" stroke="#a8acb0" stroke-width="1.6"/>`);
+      C2.raw(`<ellipse cx="0" cy="19" rx="10" ry="13" fill="#9aa0a4" stroke="${ink}" stroke-width="2"/><ellipse cx="0" cy="19" rx="7.4" ry="10" fill="none" stroke="#5a6064" stroke-width="1.2"/><path d="M-1.6,26L-2.6,17Q0,11 2.6,17L1.6,26Z" fill="#c8ccd0" stroke="#4a5054" stroke-width="1"/><circle cx="0" cy="13.4" r="2.4" fill="#c8ccd0" stroke="#4a5054" stroke-width="1"/><path d="M-6,12Q-3,8 1,8" stroke="#eef2f4" stroke-width="1.4" fill="none"/>`);
+    } else if (type === 'exvoto') {
+      C2.raw(`<path d="M0,2L0,7" stroke="${ink}" stroke-width="2.4"/><path d="M0,30C-14,20 -16,10 -10,7C-5,4 -1,8 0,11C1,8 5,4 10,7C16,10 14,20 0,30Z" fill="#b8a46a" stroke="${ink}" stroke-width="2"/><path d="M0,25C-9,18 -10,12 -7,10" stroke="#6a5a2a" stroke-width="1.2" fill="none"/><path d="M-8,10Q-5,7 -2,10" stroke="#f0e4b0" stroke-width="1.4" fill="none"/>`);
+      for (const [x, y] of [[-6, 14], [6, 14], [0, 20]]) C2.raw(`<circle cx="${x}" cy="${y}" r="1" fill="#6a5a2a"/>`);
+    } else if (type === 'corn') {
+      for (let i = -3; i <= 3; i++) C2.raw(`<path d="M${i * 1.6},30L${i * 3.4},${40 + Math.abs(i) * 0.6}" stroke="#c8a858" stroke-width="1.6"/>`);   // splayed straw ends
+      C2.raw(`<path d="M-4,8Q-8,18 -6,30L6,30Q8,18 4,8Z" fill="#d4b464" stroke="${ink}" stroke-width="1.8"/>`);
+      for (let i = 0; i < 6; i++) C2.raw(`<path d="M-5,${11 + i * 3.2}l5,2l5,-2" stroke="#8a6a2a" stroke-width="1" fill="none"/>`);   // the plait
+      C2.raw(`<ellipse cx="0" cy="3" rx="5.4" ry="6" fill="#d8bc6c" stroke="${ink}" stroke-width="1.8"/><path d="M-3,0L-1,7M1,-1L2,7" stroke="#9a7a34" stroke-width="0.9"/>`);
+      for (const y of [8.5, 21]) C2.raw(`<path d="M-6,${y}L6,${y}" stroke="${ink}" stroke-width="3.4"/><path d="M-6,${y}L6,${y}" stroke="#8a4a2a" stroke-width="2"/>`);   // twine bindings
+      C2.raw(`<path d="M-5,9Q-12,12 -14,20M5,9Q12,12 14,20" stroke="#c8a858" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-5,9Q-12,12 -14,20M5,9Q12,12 14,20" stroke="${ink}" stroke-width="0.8" fill="none" opacity="0.5"/>`);   // straw arms
+    } else if (type === 'rag') {
+      C2.raw(`<circle cx="0" cy="3" r="4" fill="#8a3a2a" stroke="${ink}" stroke-width="1.6"/>`);
+      for (const [dx, L, col, sw] of [[-3, 30, '#8a3a2a', -4], [1, 36, '#c8b898', 3], [4, 26, '#5a6a8a', 7]]) C2.raw(`<path d="M${dx},5Q${dx + sw * 0.4},${L * 0.5} ${dx + sw},${L}L${dx + sw + 3},${L - 2}Q${dx + 4},${L * 0.5} ${dx + 3},5Z" fill="${col}" stroke="${ink}" stroke-width="1.4"/>`);
+    } else {   // bell
+      C2.raw(`<path d="M0,0L0,6" stroke="${ink}" stroke-width="2.4"/><path d="M-3,8Q-4,6 0,5Q4,6 3,8" fill="none" stroke="${ink}" stroke-width="2"/><path d="M-4,9Q-5,17 -10,22L10,22Q5,17 4,9Q0,6 -4,9Z" fill="#a87a32" stroke="${ink}" stroke-width="2"/><ellipse cx="0" cy="22" rx="10" ry="2.6" fill="#5a3a12" stroke="${ink}" stroke-width="1.6"/><circle cx="1.6" cy="25" r="2.4" fill="#6a4a1a" stroke="${ink}" stroke-width="1.2"/><path d="M-3,11Q-4,16 -7,20" stroke="#f0d090" stroke-width="1.4" fill="none"/>`);
+    }
+  });
+}
+module.exports.charm2 = charm2;

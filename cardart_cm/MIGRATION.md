@@ -7,7 +7,19 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0. Latest (2026-12-18, end of session 4) -- read this first
+## 0a. Latest (2026-12-17, session 5)
+- Batch 9 shipped (living-ink 17d49423): no_sanctuary, stripped_bare, silence_the_caster, witness_against_it,
+  auto_da_fe, pursuivants_writ, book_of_names, incendiary_quarrel. First pass 3/8; all passed by attempt 3
+  (silence_the_caster took 3). Pursuivant 72 of 105.
+- Next pv batch 10: pv_wet_the_kindling pv_pitch_soaked_bolt pv_sprinkle_the_line pv_brand pv_kindling_line
+  pv_cleansing_rain pv_scald_the_line pv_heretics_stake (33 left).
+- New codes used (1 each): TEAR PULL CLAMP STAND HOLD-UP->PROCLAIM SHIELD; objects: wide square scene, floating book.
+- New faults (cheat/pv.md s7 + gallery): gingerbread poppets, sock mail, grill/robot bridle (box heads: hoods must
+  be soft cloth, bands thin), thumb witnesses (cowls need peaks + shoulders), cookie faggots (draw bundles side-on).
+- Workspace path note: README's layout is required (game repo at /home/claude/ostium on living-ink, this branch at
+  /home/claude/cardart_ws). Cloning this branch to /home/claude/ostium first breaks the party/ symlinks.
+
+## 0. Session 4 notes (2026-12-18, end of session 4)
 - Session 4 shipped Pursuivant batches 6, 7, 8 (24 cards; living-ink 44426700). Pursuivant 64 of 105; Billman 0 of 104.
 - Next pv batch 9 (data/cards.json order, no art yet): pv_no_sanctuary pv_stripped_bare pv_silence_the_caster
   pv_witness_against_it pv_auto_da_fe pv_pursuivants_writ pv_book_of_names pv_incendiary_quarrel (41 left).
@@ -63,6 +75,9 @@
 - Report to Cole only on big milestones (a calling finished, something big), or when you need him.
 - Move to a fresh chat when the current one gets long, after the running agents finish and everything is committed:
   a new chat has a fresh workspace, so anything not pushed is lost.
+- RULE (Cole, 2026-12-17): the director decides when the swap is optimal (a batch boundary, everything shipped and
+  pushed, context getting long). Then: update section 0 of this file (state, next batch ids, lessons), refresh the
+  paste-prompt at the top if it changed, commit + push cardart-workspace, and tell Cole "swap now" with the paste-prompt.
 
 ## 3. Rules added today (all in cheat/FAULTS.md and ART_METHOD.md)
 - FAULTS 8, floors: a floor never ends in a hard line against the backdrop; it fades in over 60-120 px from nothing

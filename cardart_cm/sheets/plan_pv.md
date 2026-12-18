@@ -619,3 +619,129 @@
 # the_pricking (2). accusing_shot and under_oath at attempt 3 (writ as a band; book rebuilt in u,v with page block,
 # spine, corners; gauntlet laid flat in the cover plane, fist pressing on its back). New helpers this batch:
 # A.wardShell, A.goatLever (b6), A.xbow/xstring/drum/claw (b6). Batches 6-8 done: 64 of 105 pv cards drawn.
+
+# ===================== Batch 9 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Full codes avoided (ACCUSE CLOSE CLOSE-MECH CROUCH FG-CROP FIRE FLIGHT FOE-SIDE HIP KICK KNEEL LOAD LOW RAISE RECOIL SIT
+# SPAN); no pavise card. Six new codes, each its own arm silhouette: TEAR (near arm flung back straight past the hip),
+# PULL (both fists together low at the waist, leaning hard back), CLAMP (both fists down onto a head in front of his
+# chest), STAND (the rig's rest, still), HOLD-UP (far arm near-vertical overhead), SHIELD (far forearm level across the
+# hat brim). Two OBJECT cards with new layouts: auto_da_fe = a wide scene (pyre centre, crowd backs across the bottom);
+# book_of_names = an open book floating upright face-on (vow_of_silver's book lies flat with a diagonal bolt).
+# Figure-left/foe-right: no_sanctuary, silence_the_caster (but its foe faces AWAY from him). Reversed: stripped_bare,
+# witness_against_it, incendiary_quarrel. Centred with foes both sides: pursuivants_writ. Base rig everywhere.
+# Wards in this batch (four cards lose Ward): never rings/spokes/stars; a pale skin on the foe's cloak thinning and
+# lifting off as flakes or short wisps (recant/searching_gaze language), or A.wardShell where a shell breaks.
+
+## pv_no_sanctuary (every foe loses up to 2 Ward; shed stress) | TEAR (new) | figure-left, wide
+- Chain: the Pursuivant strides at the foes and has ripped the warding garland off a wayside shrine in one backhand
+  pull -> it streams from his near fist (flung back past his hip) across in front of his legs to the shrine's beam,
+  where its cords snap -> charms (twig bundles bound with red thread, small bones, cloth bags, bent iron nails) fly off
+  it, their pale glow going out -> behind the shrine three foes flinch, each one's pale ward-skin thinning to flakes.
+- 3D: shrine (stone post, roofed niche with a little figure, a beam across its foot) a stride ahead of him; foes 2-4
+  steps beyond it, deeper. Far arm: forward-low for balance (blockout's rest fist reads as a punch: lower it).
+- Key: the garland torn off the shrine. Stranger: "a man tearing charms off a roadside shrine; the monsters cower".
+- Faults: 1 (shrine = carved stone + roof, not a birdhouse: give it a weathered stone niche, carved saint, lichen;
+  charms must read as charms: bound twig dolls, bones, bags, not beads (D1 wreath)); 5 foes solid, gaps between them;
+  4 (shrine between him and foes, clear of both); 8 floor fade.
+
+## pv_stripped_bare (target loses all Ward and up to 4 Block; Deal 2) | PULL (new) | reversed, medium
+- Chain: the Pursuivant (right, mirrored) hauls back with both fists on the kneeling foe's rusted mail -> it comes off
+  over the foe's head in one pull, turning inside out into a sagging bag of rings stretched across the gap -> rust
+  flakes falling, the charm cords round its neck snapping and the charms flying up -> the foe, kneeling, head bowed,
+  arms dragged forward after the mail, bare under it (dark cloth), its pale ward skin flaking off with the charms.
+- 3D: the foe kneels facing him a stride off; the mail runs from its shoulders/arms up to his fists at his waist.
+- Key: the mail shirt coming off inside out. Stranger: "he's ripping the chain mail off a kneeling prisoner".
+- Faults: 1 (mail must read as mail, not a net or sack: rows of rings drawn as a shaded fabric with ring texture,
+  heavy drape, rusted orange-brown, a lit sheen along folds; never a flat orange polygon); 2 (fists IN the mail, R.over);
+  4 (gap between his legs and the foe; the mail is the only bridge); foe arms by foeArm, not stock L arms.
+
+## pv_silence_the_caster (target loses all Ward; next action keeps only its first effect; Deal 3) | CLAMP (new)
+- Layout: figure-left but the caster kneels in front of him facing the SAME way (right), medium, cropped at the shins.
+- Chain: the Pursuivant stands behind the kneeling hooded caster -> forces a scold's bridle shut round its hooded
+  head (near fist at the back snapping the hasp, far fist pressing the front band) -> the bridle's flat iron
+  tongue-plate is in its mouth, the band across its face just under its glaring eyes -> its hands, raised mid-spell,
+  lose their light: the glow between its fingers gutters to a thread of smoke; its ward skin cracking off its shoulders.
+- 3D: the bridle built as a real cage on a head sphere: a crown hoop round the temples, a band over the top front to
+  back, a cheek band down each side, hinges at the hoop; seen 3/4 from behind-left.
+- Key: the iron cage-bridle on the caster's head. Stranger: "he's putting an iron muzzle on a witch".
+- Faults: 4 (MERGE RISK, visible in the blockout: the caster's black mass sits over his coat. Fix: caster nearer the
+  camera and lower (bigger, kneeling lower so its head is at his belly-chest), lit pale rim on its back against his
+  warm-lit coat, background value gap between its hood and his chest); bad_robot_claw (forged iron flat bands with
+  thickness, rivets, not rods); FAULTS 1 (bridle must not read as a helmet or a crown: open bands, the tongue plate
+  showing at the mouth).
+
+## pv_witness_against_it (target Confesses to every course it carries) | STAND (new: the rig's rest, still) | reversed
+- Chain: the foe (left) stands in a thin cold shaft of light, shrinking -> out of the dark behind the Pursuivant
+  (right, still, bow lowered) three tall hooded witnesses have stood up, each with one long arm out, a pale bony finger
+  pointing at it -> the three arms converge on the foe; its own colours (a few course motes: ember, frost, rot) flaring
+  on its cloak where they point (Confess to what it carries).
+- 3D: witnesses 1-3 steps behind him, spread so none overlaps him (one left of him, one at his back shoulder, one right),
+  deeper and darker; arms long and converging. He does nothing: they speak for him.
+- Key: three pointing witnesses. Stranger: "three hooded figures pointing accusingly at a monster".
+- Faults: 5 (blockout witnesses read as ghosts: paint them solid black, lit rim only, no eyes or two faint pale eyes;
+  the foe solid too); 4 (witness arms must pass clear of his hat and bow: raise their line or lower his bow nose-down);
+  foeArm with a drawn pointing hand (index out, others curled), never an open flat hand (reads as "stop").
+  Bow: lowered nose-down in the near fist (blockout still shows the rest aim at the foe: fix in drawing).
+
+## pv_auto_da_fe (Rite: courses on Confessed foes gain +1 stack; Exhaust) | OBJECT: wide scene (new layout)
+- Chain: dusk town square -> in its centre a tall stake on a heaped pyre of bound faggots, an iron chain hanging open
+  from it, unlit -> beside it a hooded executioner holds up a burning torch, the only fire, its light on the faggots ->
+  the crowd packed across the foreground and round the square as black silhouettes, heads and shoulders, from behind,
+  all turned toward it. Light: the torch (warm) against a cold dusk sky; church gable and house fronts beyond.
+- 3D: crowd 2-4 m (cut by the frame bottom), pyre ~10 m, buildings 25 m+; heads shrink with depth.
+- Key: the stake on the pyre. Stranger: "a crowd waiting at a stake for a witch burning".
+- Faults: FAULTS 1 (faggots must read as bundles of sticks: round ends showing, cord bindings, not a ladder or planks;
+  the heap shaped, not a trapezoid); 5 (pyre among the two largest shapes: stake tall, heap wide); 8 (cobbles fade into
+  the house fronts, soft corner shadow); fire orange (fireO), torch flame with a light pool.
+
+## pv_pursuivants_writ (every foe loses all Ward and Confesses; Exhaust) | HOLD-UP (new) | centred, foes both sides
+- Chain: the Pursuivant on a low stone step holds his writ high overhead for every foe to see -> it hangs long from
+  his fist, heavy with a row of red wax seals on ribbons swinging below it (the writ of accusation's language) -> at
+  that moment every foe's ward-light (a pale skin glowing round each, left and right) gutters out at once: the glow
+  shrinking to a thin bright edge and lifting off as short wisps, like candles snuffed.
+- 3D: one foe at the left behind him (deeper), two at the right at different depths (spaced: blockout overlaps them).
+- Key: the writ raised + all the wards going out. Stranger: "he holds up a warrant and all their shields go out".
+- Risk: HOLD-UP vs ACCUSE (far arm raised with the writ at the foe, 2/2). Difference: arm near vertical (fist at hat
+  height, not pointed at anyone), writ hanging DOWN from the fist face-on to us, foes on both sides, centred. If you
+  judge it too close: alternative PROCLAIM (both fists at his chin holding the writ's top roller, the writ hanging
+  down his front to the knees, seals at the bottom).
+- Faults: writ as parchment (A.parchment: curl, thickness, soft edge, ruled ink); seals as lumps; wards: no rings/stars;
+  smoke short (150-250 px); 4 gaps between foes.
+
+## pv_book_of_names (Rite: the first Ward a foe gains each round goes to you; Exhaust) | OBJECT: floating open book face-on
+- Chain: a thick ledger hangs in the dark, open toward us, slightly turned, its leaves fanning at the edges -> both
+  pages packed with columns of names, most struck through in red -> at the foot of the right page the newest name, the
+  ink still wet (glossy black, a catch-light, one drop running down off the page) -> faint pale threads of ward-light
+  drawn in from the dark at both sides into its gutter (the Rite). Two cloth ribbons hang from its foot; its soft
+  shadow on the floor far below shows it floats.
+- Distinct from vow_of_silver (book lying flat, bolt across) and under_oath (closed book on a lectern).
+- Key: the open book of names + the wet entry. Stranger: "a floating book of names, the last one freshly written".
+- Faults: book cues (B8: page block with lines on the fore-edge, rounded spine, thick boards with corners; pages curl,
+  not boards: FAULTS 1 letter/page); no glyph magic circle; threads soft and few (not a rainbow, not a dartboard).
+
+## pv_incendiary_quarrel (Shot 4, 2 Fire, Pierce 2 carrying Fire) | SHIELD (new) | reversed, medium, depth left
+- Chain: the Pursuivant (right) has loosed a bolt wrapped in burning tow (bow 'loosed', lowered in the near fist) ->
+  its trail of flame and smoke runs straight from his bow through foe 1 (two strides off, centre: a burning hole
+  through its chest, sparks and burning tow-shreds out of its back) -> on into foe 2 (deeper, left), which has gone up:
+  hood and cloak alight, the bolt in its chest -> the flare lights his face; he throws his far forearm up across the
+  brim against it.
+- Not a FLIGHT layout: lantern_quarrel (night, him tiny far left) and kill_shot (him small far right, burst out of one
+  back) had him tiny and the bolt as the subject; here he is medium and big at the right reacting, two foes in depth.
+- Key: the burning bolt's line through one foe into the blaze of the next. Stranger: "a fire bolt goes through one
+  and sets the other on fire".
+- Faults: fire orange (fireO, flameJet), never red tips; smoke short; 5 (foe eyes clear; my own small impacts, no
+  hy.hit); far forearm redrawn over the face (rig draws it under the head: R.over, measured; blockout shows it).
+# Batch 9 drawing notes (2026-12-17): all 8 drawn. Director redirects applied: writ -> PROCLAIM; mail pulled off like a
+# shirt (own kneeling foe: one knee down, foot planted, floor gap under the thigh; head just clear with eyes); caster
+# nearer and lower with a cage built on a 3D head sphere (facing ~25 deg off front). New parts_pv helpers: solidFoe,
+# darkFoe (stock foe in its pose darkened, rim + eyes back), wardSkin (shards off a body), wardGutter (edge + one wisp),
+# charm (doll/bone/bag/nail/disc), cord, curve. Learned: solidFoe's fill covers posed foe arms (outline is body only):
+# use darkFoe for posed foes; two diverging wisps per foe read as antennae: one wisp.
+# Batch 9 attempt 2 (2026-12-17): no_sanctuary charms -> A.charm2 (medal, ex-voto heart, straw corn-dolly, rag strips,
+# bell) on a heavy twisted garland (S.rope) rising from his fist to a charm-rail under the eaves; stripped_bare -> short
+# bunched hauberk at his fists, neck opening over the head (eyes below it), sleeves down over the raised arms, chest
+# turned a little so the near arm clears the head; silence -> near-profile close crop (caster x1.6), pointed cowl with an
+# overhanging lip, the face hollow, mouth band + tongue-plate, fists solved onto hasp and crown strap; witness -> own
+# cowled witnesses (drooping peak, shoulders, robe sleeves with cuffs, grey-bone knuckled pointing hands); auto_da_fe ->
+# faggots side-on leaning in round the stake (rough sticks, twigs, two bindings), no end-on bundles.
+# Batch 9 silence attempt 3: rebuilt in card space (no 3D cage): soft hood in a purple-grey cloth one garment with the robe, rolled lip round a black face hollow, folds; thin bands (mouth band ellipse front arc crossing the hollow, small hinged gag-plate in the mouth slit, crown strap, padlock at the back); rig hands hidden, kit fists (0.55) closed on the bands, both forearms redrawn over the hood; spell hand low.

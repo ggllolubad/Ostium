@@ -116,3 +116,16 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_under_oath	2	fail	book read as a slab; foe fingers fanned up like sticks
 2026-12-17	pv	pv_accusing_shot	3	pass	
 2026-12-17	pv	pv_under_oath	3	pass	
+2026-12-17	pv	pv_no_sanctuary	1	fail	poppets read as gingerbread men; level cord read as sash
+2026-12-17	pv	pv_stripped_bare	1	fail	mail tube read as sock; eyes on chest
+2026-12-17	pv	pv_silence_the_caster	1	fail	cage on ball head read as helmet/grill; fists not gripping
+2026-12-17	pv	pv_witness_against_it	1	fail	witnesses read as thumbs; hands as white gloves
+2026-12-17	pv	pv_auto_da_fe	1	fail	faggot ends read as cookies
+2026-12-17	pv	pv_pursuivants_writ	1	pass	
+2026-12-17	pv	pv_book_of_names	1	pass	
+2026-12-17	pv	pv_incendiary_quarrel	1	pass	
+2026-12-17	pv	pv_no_sanctuary	2	pass	
+2026-12-17	pv	pv_stripped_bare	2	pass	
+2026-12-17	pv	pv_witness_against_it	2	pass	
+2026-12-17	pv	pv_auto_da_fe	2	pass	
+2026-12-17	pv	pv_silence_the_caster	2	fail	box head + chunky bands read as robot/welding helmet; near hand open paddle
