@@ -83,3 +83,8 @@
   barrel unless the top is arched, it tapers, its middle is dark (concave) and the painted canvas shows turned over its
   edge. Rubble walls: varied stone sizes on a dark mortar mass, broken top; no crack glyphs. Pavise cards used: pavise,
   hold_steady, set_the_pavise (3): no more.
+- Batch 3 fixes: foe cloth/hem = the foes' own dark silhouette (hy.foe colour mixed 0.45 to black), soft blurred folds,
+  ragged irregular edge, lit rim; never stripes or a zig-zag fringe. A palette that makes foes grey: repaint the foe
+  outline darker (mix 0.5 black) + foeEyes. reach o.bend [-145,-55] keeps an arm bent (avoids the FWD straight arm).
+  Stones: per-stone tone, lit top/left bevels, shadowed bottom/right, recessed dark mortar. Brace on a wall: hide the
+  near arm (it is under the stock behind the wall); the stock + forearm lying flat reads as a club.

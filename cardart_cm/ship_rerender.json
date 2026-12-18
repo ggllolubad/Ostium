@@ -163,5 +163,8 @@
 "pv_hold_steady": "out/pv/pv_hold_steady.jpg",
 "pv_quick_quarrel": "out/pv/pv_quick_quarrel.jpg",
 "pv_spent_quarrels": "out/pv/pv_spent_quarrels.jpg",
-"pv_hasty_reload": "out/pv/pv_hasty_reload.jpg"
+"pv_hasty_reload": "out/pv/pv_hasty_reload.jpg",
+"pv_nailing_shot": "out/pv/pv_nailing_shot.jpg",
+"pv_asperges": "out/pv/pv_asperges.jpg",
+"pv_brace_and_loose": "out/pv/pv_brace_and_loose.jpg"
 }

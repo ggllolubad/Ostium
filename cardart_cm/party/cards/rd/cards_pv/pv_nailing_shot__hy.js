@@ -75,20 +75,25 @@ module.exports = () => {
   A.trailBack(C, [hp[0] - uv[0] * (L - sink + 20), hp[1] - uv[1] * (L - sink + 20)], uv, 150, { n: 4, spread: 9, op: 0.45 });
   P.blood(C, [hp[0] + 6, hp[1] + 4], 15, { runs: 3, run: 52, fleck: 3 });
   // ---- the robe's hem over the boots' tops: the foe's own dark cloth (rim of the card's light), folds, a ragged edge
-  { // the hem swings forward with the step: its front edge slants down-left; it hangs in a few deep folds, each lit
-    // along its ridge and dark in its trough, the hem's lower edge scalloped where the folds end
-    const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1), Lt = DK.mix(D, C.pal[3], 0.22), Dd = DK.mix(D, '#000000', 0.45);
-    const top = -10, hem = [], xs = [640, 1130], ridges = 6;
-    for (let i = 0; i <= 60; i++) { const t = i / 60, x = xs[0] + (xs[1] - xs[0]) * t, ph = (t + 0.05 * Math.sin(t * 9)) * ridges * Math.PI * 2, amp = 7 + 9 * Math.abs(Math.sin(t * 5.3 + 1)); hem.push([x, 330 + 34 * t + amp * Math.cos(ph) + (t < 0.08 ? 24 * (0.08 - t) / 0.08 : 0)]); }
-    const front = [[742, top], [712, 110], [676, 220], [648, 300], hem[0]];
-    const poly = [...front, ...hem, [1130, top]];
-    const gx = 'hm' + C.id_(); const stops = []; for (let i = 0; i <= ridges * 4; i++) { const t = i / (ridges * 4), ph = (t + 0.05 * Math.sin(t * 9)) * ridges * Math.PI * 2, c = Math.cos(ph); stops.push(`<stop offset="${f(t)}" stop-color="${c > 0.3 ? Lt : c < -0.3 ? Dd : D}"/>`); }
-    C.def(`<linearGradient id="${gx}" gradientUnits="userSpaceOnUse" x1="${xs[0]}" y1="0" x2="${xs[1]}" y2="0">${stops.join('')}</linearGradient>`);
-    C.raw(`<path d="M${poly.map(p => f(p[0]) + ',' + f(p[1])).join('L')}Z" fill="url(#${gx})" stroke="${C.pal[3]}" stroke-width="4" stroke-opacity="0.6" stroke-linejoin="round"/>`);
-    // the front edge's lit rim (toward the light) and the hem's turned-up lining edge
-    C.raw(`<path d="M${front.map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="${C.pal[3]}" stroke-width="3" fill="none" opacity="0.55"/><path d="${K.smooth(hem.map(p => [p[0], p[1] - 7]), false, 0.3)}" stroke="#000" stroke-width="3" fill="none" opacity="0.4"/>`);
+  { // the hem: the foe's own dark silhouette cloth (as hy.foe draws foes), swinging forward with the step: its front edge
+    // slants down-left, its lower edge ragged and irregular (torn, uneven lengths), a few broad soft folds shaded into
+    // it (no stripes), the card's light as a rim along its front and lower edges
+    const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.45);
+    let z = 31; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+    const hem = []; for (let i = 0; i <= 40; i++) { const t = i / 40, x = 640 + 490 * t; hem.push([x, 334 + 34 * t + 16 * Math.sin(t * 5.1 + 0.6) + 7 * Math.sin(t * 13.7)]); }
+    // a few torn places: short ragged tongues hanging lower, uneven, not a fringe
+    for (const [k, dl] of [[7, 16], [8, 24], [9, 10], [21, 14], [22, 20], [31, 12], [32, 18], [33, 8]]) hem[k][1] += dl;
+    const front = [[742, -10], [712, 110], [676, 220], [648, 300]];
+    const poly = [...front, ...hem, [1130, -10]], Dp = (pp, zz = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (zz ? 'Z' : '');
+    C.raw(`<path d="${K.smooth(poly, true, 0.25)}" fill="${D}"/>`);
+    const cid = 'nh' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(poly, true, 0.25)}"/></clipPath>`);
+    C.raw(`<g clip-path="url(#${cid})">`);
+    // broad soft folds: a few wide, blurred lighter ridges and darker troughs, irregular in spacing and slant
+    for (const [x, w, op, lite, sl] of [[720, 30, 0.16, 1, 40], [830, 90, 0.35, 0, 20], [930, 26, 0.12, 1, 60], [1040, 70, 0.3, 0, 10]]) C.raw(`<path d="M${x + sl},-10Q${x + 10},200 ${x - sl * 0.6},430" stroke="${lite ? C.pal[3] : '#000'}" stroke-width="${w}" fill="none" opacity="${op}" filter="url(#soft)"/>`);
+    C.raw('</g>');
+    C.raw(`<path d="${K.smooth([...front, ...hem], false, 0.25)}" stroke="${C.pal[3]}" stroke-width="4" fill="none" opacity="0.6" stroke-linejoin="round"/>`);
     // its shadow on the boots and boards
-    C.raw(`<path d="${K.smooth(hem, false, 0.4)}" transform="translate(-6,16)" stroke="#000" stroke-width="18" fill="none" opacity="0.28" filter="url(#soft)"/>`); }
+    C.raw(`<path d="${Dp(hem, false)}" transform="translate(-6,16)" stroke="#000" stroke-width="18" fill="none" opacity="0.28" filter="url(#soft)"/>`); }
   A.log('pv_nailing_shot', `d ${Q.d.toFixed(1)} tip ${B.boltTip.map(Math.round)} hp ${hp.map(Math.round)} head ${Q.R.bbox('head').map(Math.round)}`);
   return C.svg();
 };

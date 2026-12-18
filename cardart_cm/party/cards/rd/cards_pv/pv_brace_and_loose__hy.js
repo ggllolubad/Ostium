@@ -13,7 +13,7 @@ module.exports = () => {
   const C = hy.card('pv_brace_and_loose', { land: [300, 220] });
   P.inkDefs(C);
   const floorY = 600, tilt = C.tilt || 0; S.floorFade(C, 490, { col: '#3e3226', op: 0.85, band: 90 });
-  const s = 0.8, base = { thigh_f: -63, shin_f: 44, thigh_n: -18 + tilt, shin_n: 78, torso: 6 }, o0 = { at: [880, 430], scale: s, mirror: true, bow: 'loosed' };
+  const s = 0.8, base = { thigh_f: -63, shin_f: 44, thigh_n: -18 + tilt, shin_n: 78, torso: 6 }, o0 = { at: [880, 430], scale: s, mirror: true, bow: 'loosed', hide: ['upperarm_n', 'forearm_n', 'hand_n'] };   // his near arm is behind the wall: the trigger hand under the stock, below its top
   const P0 = A.hero(C, base, o0), kneeB = Math.max(...P0.pts('shin_n').map(q => q[1]));
   const o = Object.assign({}, o0, { at: [880, 430 + (floorY - 2 - kneeB)] });
   const R0 = A.hero(C, base, o), hj = R0.J('head');
@@ -44,20 +44,29 @@ module.exports = () => {
   Q.R.put();
   // ---- the broken wall: the stub of a rubble-stone wall, its courses of rough uneven stones, its top broken away in a
   // ragged step down to the left; the stock rests on its highest stone
-  const rest = B.at(2.1, 17), wx0 = rest[0] - 190, wx1 = rest[0] + 50, wTop = rest[1] + 2, Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
+  const rest = B.at(1.2, 17), wx0 = rest[0] - 190, wx1 = rest[0] + 140, wTop = rest[1] + 2, Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
   let z = 13; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const topAt = x => { const t = (x - wx0) / (wx1 - wx0); return t > 0.62 ? wTop + (t > 0.9 ? 18 : 0) : wTop + 40 + (0.62 - t) * 220; };   // highest by the rest, falling away to the left
-  const stone = (x0, x1, y0, y1) => { const j = () => (rnd() - 0.5) * 6, q = [[x0 + j(), y0 + j()], [x1 + j(), y0 + j()], [x1 + j(), y1 + j()], [x0 + j(), y1 + j()]];
-    const gid = 'st' + C.id_(), cl = rnd(); C.def(`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cl < 0.5 ? '#8a8476' : '#7a7468'}"/><stop offset="1" stop-color="#3e3a34"/></linearGradient>`);
-    C.raw(`<path d="${Dp(q)}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.4"/><path d="M${f(q[0][0] + 3)},${f(q[0][1] + 2)}L${f(q[1][0] - 3)},${f(q[1][1] + 2)}" stroke="#c8c0ae" stroke-width="1.6" opacity="0.8"/>`);
-  };
+  const topAt = x => { const t = (x - wx0) / (wx1 - wx0); return t > 0.5 ? wTop + (t > 0.85 ? 20 : 0) : wTop + 30 + (0.5 - t) * 360 + 30 * Math.sin(t * 40); };   // highest by the rest, falling away to the left
+  // a dressed rubble stone with form: a face of its own tone (varied), lit bevels along its top and left (toward the card's
+  // light, upper left), shadowed bevels along its bottom and right, worn rounded corners, pits; it sits inset in the
+  // dark recessed mortar (a gap all round)
+  const TONES = ['#6e685c', '#625c52', '#7a7266', '#565148', '#6a6456', '#5e5a4e'];
+  const stone = (x0, x1, y0, y1) => { const j = () => (rnd() - 0.5) * 5, g = 3, q = [[x0 + g + j(), y0 + g + j()], [x1 - g + j(), y0 + g + j()], [x1 - g + j(), y1 - g + j()], [x0 + g + j(), y1 - g + j()]];
+    const base = TONES[Math.floor(rnd() * TONES.length)], b = 5, inn = [[q[0][0] + b, q[0][1] + b], [q[1][0] - b, q[1][1] + b], [q[2][0] - b, q[2][1] - b], [q[3][0] + b, q[3][1] - b]];
+    const DKm = require('../../dyn_kit').mix;
+    C.raw(`<path d="${K.smooth(q, true, 0.18)}" fill="${DKm(base, '#000000', 0.45)}" stroke="${INK}" stroke-width="2.2"/>`);   // the shadowed bevels (bottom, right)
+    C.raw(`<path d="${K.smooth([q[0], q[1], inn[1], inn[0]], true, 0.1)}" fill="${DKm(base, '#f0e8d8', 0.45)}"/><path d="${K.smooth([q[0], inn[0], inn[3], q[3]], true, 0.1)}" fill="${DKm(base, '#f0e8d8', 0.25)}"/>`);   // lit bevels (top, left)
+    const gid = 'sf' + C.id_(); C.def(`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${DKm(base, '#ffffff', 0.1)}"/><stop offset="1" stop-color="${DKm(base, '#000000', 0.25)}"/></linearGradient>`);
+    C.raw(`<path d="${K.smooth(inn, true, 0.15)}" fill="url(#${gid})"/>`);
+    for (let k = 0; k < 1; k++) { const c = [x0 + 8 + rnd() * (x1 - x0 - 16), y0 + 8 + rnd() * (y1 - y0 - 16)], r = 1.2 + rnd() * 1.8; C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r)}" fill="#2a2620" opacity="0.7"/><circle cx="${f(c[0] - 0.6)}" cy="${f(c[1] - 0.6)}" r="${f(r * 0.5)}" fill="#c8c0ae" opacity="0.5"/>`); }
+    C.raw(`<path d="${K.smooth(q, true, 0.18)}" fill="none" stroke="${INK}" stroke-width="2.2"/>`); };
   { const tp = []; for (let x = wx0; x <= wx1; x += 10) tp.push([x, topAt(x) + 4 + (rnd() - 0.5) * 8]); C.raw(`<path d="${Dp([...tp, [wx1, floorY + 6], [wx0, floorY + 6]])}" fill="#1e1a16" stroke="${INK}" stroke-width="2.6"/>`); }
   for (let y = floorY - 44, row = 0, hh = 40; y > wTop - 50; row++, hh = 28 + rnd() * 22, y -= hh) { let x = wx0 + (row % 2 ? 0 : -14);
     while (x < wx1) { const w = 30 + rnd() * 70, x1 = Math.min(wx1 + 6, x + w), xm = (x + x1) / 2, ty = topAt(xm); if (y + 40 > ty + 6) { const yy = Math.max(y, ty); if (y + 40 - yy > 12) stone(x + 2, x1 - 2, yy + 2, y + 40 - 2); } x = x1; } }
   // rubble fallen at its foot and a broken stone on the floor
   for (const [x, w, h] of [[wx0 - 60, 54, 30], [wx0 - 10, 34, 18], [wx1 + 20, 30, 16]]) stone(x, x + w, floorY - h, floorY + 4);
   // the stock lies on the wall's top: the bow and the fists over the wall
-  Q.R.over(['crossbow', 'hand_f']); Q.R.over(['hand_n']);
+  Q.R.over(['crossbow', 'hand_f']);
   A.log('pv_brace_and_loose', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} tip ${m.map(Math.round)} in1 ${in1.map(Math.round)} out1 ${out1.map(Math.round)} in2 ${in2.map(Math.round)} out2 ${out2.map(Math.round)} rest ${rest.map(Math.round)}`);
   return C.svg();
 };

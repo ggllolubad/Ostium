@@ -53,3 +53,7 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_asperges	1	fail	ghost foe, FWD arm
 2026-12-17	pv	pv_brace_and_loose	1	fail	flat stones, club forearm
 2026-12-17	pv	pv_set_the_pavise	1	fail	ally reads as stabbing
+2026-12-17	pv	pv_nailing_shot	2	pass	
+2026-12-17	pv	pv_asperges	2	pass	
+2026-12-17	pv	pv_brace_and_loose	2	pass	
+2026-12-17	pv	pv_set_the_pavise	2	fail	floating fists, merged figures

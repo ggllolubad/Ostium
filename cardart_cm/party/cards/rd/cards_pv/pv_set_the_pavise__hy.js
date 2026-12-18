@@ -1,7 +1,7 @@
 'use strict';
 // Set the Pavise. Wide, no foe. Chain: the Pursuivant, bow slung (hidden), leans his weight down on the top of his
 // pavise with both fists -> its iron foot spike is driven into the ground, clods of earth thrown up round its foot ->
-// it stands before him and the Duelist, who stoops behind its right half a step deeper (his head and shoulders over its top, clear of the Pursuivant), its painted face toward the foes off the
+// it stands before him and the Duelist, who crouches braced behind it, head ducked below its rim, dagger arm hidden, rapier low, its painted face toward the foes off the
 // right edge (Block for both).
 // 3D: the pavise stands a stride before him, face toward the foes (and turned to us), as in pv_pavise; its top is under
 // his fists. The Duelist crouches on the near side of its left edge, lower than its top, his red sash and pale shirt
@@ -25,11 +25,12 @@ module.exports = () => {
   const clod = (p, r) => { const pts = []; for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, rr = r * (0.7 + 0.4 * Math.abs(Math.sin(i * 2.1 + p[0]))); pts.push([p[0] + Math.cos(a) * rr, p[1] + Math.sin(a) * rr * 0.8]); } C.cel(K.smooth(pts, true, 0.5), '#4a3626', { w: 2, hatch: 0, tone: 0.15, rough: true }); C.raw(`<path d="M${f(p[0] - r * 0.5)},${f(p[1] - r * 0.4)}Q${f(p[0])},${f(p[1] - r * 0.8)} ${f(p[0] + r * 0.5)},${f(p[1] - r * 0.4)}" stroke="#8a6c4c" stroke-width="1.4" fill="none"/>`); };
   for (const [dx, dy, r] of [[-30, -60, 8], [Wp + 30, -80, 10], [Wp + 60, -40, 6], [Wp * 0.5, -110, 7]]) clod([xL + dx, floorY + dy], r);
   // the Duelist crouched in the shield's lee
-  const DP = { newRest: true, torso: 16, head: 6, thigh_f: -14, shin_f: 12 }, Dk = 0.6;
-  const D0 = hy.heroProbe(C, 'duelist', DP, { at: [0, 0], scale: Dk }), dLow = Math.max(...['shin_n', 'shin_f'].flatMap(b => { try { return D0.pts(b).map(q => q[1]); } catch (e) { return [-1e9]; } }));
-  const Du = hy.heroProbe(C, 'duelist', DP, { at: [xL + Wp * 0.48, floorY - 40 - dLow], scale: Dk });   // his knee and boot on the floor
-  Du.draw();   // a step deeper, behind the shield's right half, stooped behind it: head and shoulders over its top
+  const DP = { newRest: true, torso: 30, head: 18, thigh_f: -70, shin_f: 70, thigh_n: -30, shin_n: 40 }, Dk = 0.62, Dh = ['dagger', 'upperarm_f', 'forearm_f', 'hand_f'];   // the dagger arm hidden (behind him), the rapier held low
+  const D0 = hy.heroProbe(C, 'duelist', DP, { at: [0, 0], scale: Dk, hide: Dh }), dLow = Math.max(...['shin_n', 'shin_f'].flatMap(b => { try { return D0.pts(b).map(q => q[1]); } catch (e) { return [-1e9]; } }));
+  const hb0 = D0.bbox('head'), Dx = xL + 10 - (D0.bbox('torso')[2] - 0) * 0.5, Dy = Math.max(floorY - 4 - dLow, topY + 14 - hb0[1]);   // his head ducked below the rim, his feet on the floor
+  const Du = hy.heroProbe(C, 'duelist', DP, { at: [xL - 90, Dy], scale: Dk, hide: Dh });   // his knee and boot on the floor
   R.put();
+  Du.draw();   // in front of his legs, behind the shield (it covers the Duelist's front): back and rump show, head ducked
   A.paviseFace(C, xL, Wp, rimY, floorY);
   R.over(['hand_n']); R.over(['hand_f']);
   // the spike driven in: earth burst up round its foot, clods flying in front

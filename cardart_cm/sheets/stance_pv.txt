@@ -34,3 +34,11 @@ pv_brace_and_loose  | kneeling, mirrored, behind a broken wall | cheek          
 pv_set_the_pavise   | leaning on the pavise                | fist on the rim               | fist on the rim            | wide   | DRIVE
 pv_spent_quarrels   | cropped, hip                         | fist at the quiver            | bow at rest                | close  | DRAW
 pv_hasty_reload     | mirrored, close                      | lever handle                  | fumbling a bolt            | close  | SPAN (2/2)
+pv_from_the_ashes   | fg crop, mirrored                    | cheek                         | fore-end                   | fg     | FG-CROP (2/2)
+pv_overdraw         | fists only                           | stock                         | -                          | close  | CLOSE-BOW
+pv_double_charge    | fists only, from above               | stock                         | pressing 2nd bolt          | close  | CLOSE (2/2)
+pv_break_the_circle | mirrored, kicking                    | bow at hip                    | -                          | wide   | KICK
+pv_watchful         | mirrored, low ready                  | rest                          | rest                       | wide   | LOW
+pv_long_shot        | tiny, far left                       | cheek (aimed up)              | fore-end                   | distant| WIDE-DISTANT
+pv_empty_quiver     | -                                    | -                             | -                          | object | OBJECT
+pv_clean_the_lock   | seated on a crate                    | bodkin pick                   | bow across lap             | medium | SIT

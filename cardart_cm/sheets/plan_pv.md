@@ -247,3 +247,66 @@
   his far hand fumbles a bolt toward the groove, a second bolt dropping, turning in the air.
 - Key: the fumble and the bloodied knuckles. Faults: blood wet (pool, runs, drops), the slip shown by a short motion arc
   on the lever.
+
+# ===================== Batch 4 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Figure-left/foe-right: pv_long_shot only (wide and distant, him tiny). Reversed: from_the_ashes, break_the_circle,
+# watchful. No foe: overdraw, double_charge, empty_quiver, clean_the_lock. Exhausted families avoided (FIRE, HIP, KNEEL,
+# CROUCH, SPAN at 2/2); pavise cards at 3: none here.
+
+## pv_from_the_ashes (Kindled; Shot 12, Pierce 3) | FG-CROP (2/2), reversed
+- Him big in the right foreground, mirrored, cut off by the frame, bow at his cheek, just loosed -> his bolt -> passing
+  through the smoke of a burnt-out card hanging mid-card (a card-sized sheet of parchment curling, charred black at its
+  edges with an orange ember line eating in, ash flaking off) -> the bolt leaves the smoke trailing ash and a few sparks,
+  on toward a foe in the left distance. Key: bolt through the smoke of a burning card. Aim miss 57 px to re-solve.
+- Faults: smoke short and soft (it IS part of the story here, so it can be wider, not a tube); embers orange.
+
+## pv_overdraw (Shot 12; adds a Fouled Bolt) | CLOSE-BOW (new camera)
+- Close crop on the front of the bow at the instant of loosing, his fist on the stock at the left edge (rig, cropped):
+  the steel prod bent far past safe, its tips swept back hard -> the string whipping forward -> the tiller splitting at
+  the prod's lashing: a long crack with a pale fresh face, a splinter flying off, the hemp bridle fraying.
+- Drawn by me (broadside prod, the rig's edge-on prod would not show the bend); fbar for tiller/prod with form.
+- Key: the over-bent prod and the splintering tiller. Faults: crack as a real split (two lips, pale wood inside), not a line.
+
+## pv_double_charge (Span, +6 next Shot; adds a Fouled Bolt) | CLOSE (2/2), from above
+- Close crop from above on the tiller's groove (the bow at the low ready below his chest): one bolt already in the groove
+  -> his far fist forces a second bolt in beside it -> iron grinding on iron: bright scrape marks on both heads, a
+  short spray of orange sparks where they bind, the groove's edge splintering.
+- Key: two bolts jammed in one groove. Faults: bolts must read as two (different vanes/heads), fist gripping the second.
+
+## pv_break_the_circle (target loses all Ward) | KICK (new), reversed, wide, a little from above
+- Him mirrored at the right, kicking his near boot through a chalk ward-circle drawn on the floor (double ring and
+  straight chords, pale glowing chalk, no letters, in floor perspective) -> where the boot breaks the lines they scatter
+  into chalk dust and the glow goes out along them -> the hooded caster standing inside the circle recoils.
+- Rig risk: the blockout's kick did not read (the coat skirt is rigid on the pelvis and hides the raised thigh). If a
+  kick cannot be made to read, a STAMP: his boot planted down on the ring mid-stride, chalk bursting from under the sole.
+- Distinct from Silvered Quarrel / Name the Witch / Asperges (ward as dome, skin, skin): here the ward is a floor circle.
+
+## pv_watchful (Span; draw 1 next round) | LOW (rig's own low ready), reversed, wide, dark
+- A dark room; him at the right (mirrored) at the low ready, bow loaded and spanned, a candle burning on a stone ledge
+  beside him lighting him warm from below -> the bolt's silvered tip catches the candlelight (a hard glint) -> in the
+  dark at the left, faint pairs of eyes, held off. Light is the candle (land point there).
+- Key: a watchful man with a loaded bow and a glint in the dark. Faults: candle as a real form (wax drips, wick, flame
+  with tongues, glow pool on the ledge); eyes as hy foe eyes in faint hoods (r2kit eyes), not glyphs.
+
+## pv_long_shot (7 to rank 3-4, Vulnerable) | WIDE-DISTANT (new camera) | figure-left/foe-right #1
+- Him small at the far left on a rise at the very back, aiming high and long -> the bolt's flight a long shallow arc
+  (faint trail) over the heads of the company (three heroes from behind, mid-ground, as dark rig silhouettes) and over
+  the foe line -> down onto a tiny hooded figure far behind the foe line, which flinches.
+- Stance note: bow at the cheek aimed up, but small and distant; this is the camera, as Broadhead's crop was. Your call.
+- Key: one shot over everyone at the farthest foe. Faults: depth by scale and value (far things paler/smaller); the arc
+  ends exactly at the far figure.
+
+## pv_empty_quiver (Shot, +2 per exhausted card) | OBJECT (tilted tall object + upright bolt)
+- An empty, tattered leather quiver floats tilted, its open mouth toward us showing the dark empty inside, the leather
+  scuffed and split, stitching gone along one seam, a broken strap hanging -> beside it, upright, its last bolt: a
+  mended, re-fletched quarrel with a good silver head, catching the light.
+- Distinct from Lever (diagonal tool), Windlass (horizontal device), Tinder (small box): a tall pair. Quiver via
+  parts_al tube (open), seam stitches as in Spent Quarrels.
+
+## pv_clean_the_lock (removes Fouled Bolts; Span) | SIT (new)
+- Seated on a crate, the crossbow across his lap -> a bodkin's needle point held like a pick in his near fist -> prising
+  a rusted, fouled bolt out of the lock (the nut and its slot), rust flakes and grit falling -> two more fouled bolts
+  discarded on the crate beside him.
+- Rig risk: sitting may not read (rigid coat skirt): seat him with the crate in front of his legs (three-quarter from
+  the front of the crate) so the coat falls over its edge, or crop at the waist so the lap and bow carry it.
+- Key: picking a rusted bolt out of a crossbow's lock. Faults: rust orange-brown flakes, not blood.
