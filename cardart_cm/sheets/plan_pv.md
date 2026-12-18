@@ -745,3 +745,97 @@
 # cowled witnesses (drooping peak, shoulders, robe sleeves with cuffs, grey-bone knuckled pointing hands); auto_da_fe ->
 # faggots side-on leaning in round the stake (rough sticks, twigs, two bindings), no end-on bundles.
 # Batch 9 silence attempt 3: rebuilt in card space (no 3D cage): soft hood in a purple-grey cloth one garment with the robe, rolled lip round a black face hollow, folds; thin bands (mouth band ellipse front arc crossing the hollow, small hinged gag-plate in the mouth slit, crown strap, padlock at the back); rig hands hidden, kit fists (0.55) closed on the bands, both forearms redrawn over the hood; spell hand low.
+
+# ===================== Batch 10 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Full codes avoided. New: SLOSH, SOW, BRAND, POUR, HIGH (camera), IMPACT (no figure). FLOOR 2/2 (kindling_line: a
+# floor camera looking DIAGONALLY along the line, him tiny at its far end; nailing_shot was side-on, him far left).
+# OBJECT: heretics_stake (low close aftermath, stake cut by the frame top: not auto_da_fe's wide square). The three
+# shot-through-a-line cards each have their own camera: incendiary (side-on, him medium right, orange), kindling_line
+# (floor level, diagonal recession, fire on the floor), scald_the_line (high angle onto a courtyard, diagonal line,
+# white steam). Water everywhere: clear drops with highlights (fx pourDrops / clearBead), splash crowns, wet sheen;
+# steam white and rising, short. Reversed: wet_the_kindling, brand, cleansing_rain. Figure-left: sprinkle_the_line,
+# scald_the_line (small, lower left). No figure: pitch_soaked_bolt, heretics_stake.
+
+## pv_wet_the_kindling (2 Water to target + behind; Fire carriers Conjoin) | SLOSH (new) | reversed, medium-wide
+- Chain: the Pursuivant (right) heaves a wooden bucket (staves, iron hoops, rope bail) -> far fist high on the bail,
+  near fist low under its base -> the water leaves its mouth as one sheet, thin at the lip, breaking into ropes and drops
+  (pourDrops) -> crashes over the first two hooded foes of a line standing in heaped smouldering straw -> white steam
+  bursts up where it lands, the embers under their hems go dark; the third foe, dry, still smoulders.
+- Key: the bucket's sheet of water over the line. Stranger: "he throws a bucket of water over burning monsters".
+- Faults: liquid not a rod (pourDrops, beads of many sizes); straw as straw (bundled stalks, ends, not a mat); steam
+  short and white; 4 foes spaced; bucket a real coopered bucket (staves, hoops), not a box.
+
+## pv_pitch_soaked_bolt (Shot 8, 5 Fire, Pierce 1) | IMPACT (new, no figure) | close
+- Chain: a foe's round wooden shield fills the left half (boards, iron rim, boss, seen 3/4) -> a bolt clotted black
+  with pitch (glossy, dripping strings) has just punched into it at a slant, splinters lifted -> the pitch splashed
+  round the hole bursts into flame on impact, fire climbing the boards, burning drips falling -> behind the rim, the
+  foe's hood and arm recoiling.
+- Distinct from every bolt-flight layout (no flight, no shooter) and from vow_of_silver (book + diagonal bolt).
+- Key: the black bolt bursting into flame in the shield. Stranger: "a tar-covered arrow sets a shield on fire".
+- Faults: shield curvature/edge thickness/iron rim/nails (gallery bad_flat_board); pitch glossy black with highlights
+  and stringy drips; fire orange (fireO), never red.
+
+## pv_sprinkle_the_line (2 Water + 1 dmg to every foe) | SOW (new) | figure-left, wide
+- Chain: the Pursuivant at the end of a big swing (leaning forward, far arm swept through low, aspergill in the far
+  fist, near arm back) -> a long arc of holy water flies off along the swing: clear drops of many sizes with highlights,
+  dense near him, fanning out -> it spatters the whole line of four foes receding to the right: wet sheen on hoods and
+  shoulders, splash crowns, the nearest flinching.
+- vs pv_aspergill (full, a hip fling) and pv_asperges (reach-in close, reversed): a wide sweep over a whole line.
+- Faults: drops are water, not grey dust or rice (r >= 3, glow, highlights); foes solid (bad_ghost_foe); spaced; far
+  fist low (not a chest-height punch: blockout's arm still reads as forward; drop it lower and further through).
+
+## pv_brand (2 Fire; Conjoin if Water) | BRAND (new) | reversed, medium
+- Chain: the Pursuivant (right) leans his weight onto a long iron brand held two-handed at his chest like a pole ->
+  its glowing head (the order's door-mark, white-orange) pressed into a kneeling foe's wet shoulder (water still beading
+  on its cloak) -> a burst of white steam shoots up from the contact, the cloth scorching black round it -> the foe
+  twists away, head thrown back.
+- Foe drawn kneeling by hand (stripped_bare's genuflection), not the stock kneel blob.
+- Key: the brand on the wet shoulder + steam. Stranger: "he brands a monster and it steams".
+- Faults: brand head glow orange-white (ordeal_by_fire's brand), steam white/short; fists on the shaft (kit fists if the
+  rig hands read as paddles); 4 gap between his legs and the foe.
+
+## pv_kindling_line (Shot 7, Pierce 3, Fire to target and behind) | FLOOR (2/2, new layout) | low diagonal
+- Chain: a floor-level camera looks diagonally along a line of four foes receding to the right -> far down it, tiny,
+  the Pursuivant has just loosed toward us -> the burning bolt has flown low through all of them and passes out past
+  the lower left -> behind it a line of fire runs along the floor from him to us, under every foe -> each foe's hem
+  catches where the fire runs beneath it, the nearest (huge, cut by the frame top) flaring.
+- Key: the fire line through the feet of the line. Stranger: "a burning bolt leaves a trail of fire through them".
+- Faults: foe sizes by real depth (blockout's 330 clamp breaks it: scale them myself); fire orange, a light pool on the
+  floor; floor fades to the horizon (FAULTS 8).
+
+## pv_cleansing_rain (ally sheds ailments; target 2 Water; Deal 2) | POUR (new) | reversed, medium
+- Chain: the Vessel (companion rig, hunched and cowering, mirrored so its back is to him, its robe scorched with
+  smoking char patches) -> the Pursuivant stands over it, near fist at his chest upturning a holy-water flask (elbow
+  bent), far hand low on its shoulder -> a clear pour breaks into drops on its back, the smoke there going out -> the
+  runoff streams off it across the floor to the left -> reaching the foe's smouldering hem it hisses: white steam, the
+  foe stepping back.
+- Key: water poured over the burnt companion, runoff steaming at the foe. Stranger: "he douses his burned friend and
+  the water hisses at the monster".
+- Faults: 4 (Vessel clear of his coat and of the foe); liquid as pour + beads; runoff as a thin wet sheet with
+  highlights on the floor, not a pipe; Vessel newRest if needed (FAULTS 9 lists it as safe).
+
+## pv_scald_the_line (Shot 6; Volatile Water to target and behind) | HIGH (new camera) | high angle, diagonal
+- Chain: seen from above (~35 deg down onto flagstones) -> the Pursuivant small at the lower left, bow still up ->
+  a bolt trailing a thick plume of white scalding steam has passed straight through a diagonal line of four foes
+  (already smouldering, smoke rising) -> steam bursts out of both sides of each where it passed, the foes doubled over
+  -> the bolt flies on out of the last at the upper right.
+- Key: one white steam trail through the whole line. Stranger: "a steaming bolt goes through all of them".
+- Faults: steam white, billowing, fading (not a solid white bar as in the blockout); foes drawn for the high angle
+  (hood tops and shoulders foreshortened); flagstones in perspective fading out at the top (FAULTS 8).
+
+## pv_heretics_stake (3 Fire, +2 with Doom) | OBJECT (new layout: low close aftermath) | still life
+- Chain: a charred stake, black, split in long cracks glowing orange deep inside, cut off by the frame top -> an iron
+  chain hangs slack from a staple, looping down onto the heap, an open shackle at its end -> the heap at its foot:
+  half-burnt faggots (side-on, rough sticks, B9 auto_da_fe language), white-grey ash, live embers -> one tongue of fire
+  catching again at its base -> thin smoke rising past the stake.
+- Key: the charred stake and slack chain. Stranger: "a burnt witch's stake, the fire still smouldering".
+- Faults: ash a low soft grey heap, no dark holes; embers orange (S.ember), never red; chain links real (oval links,
+  alternating), not a rope; no crowd/square (auto_da_fe).
+# Batch 10 drawing notes (2026-12-17): new parts_pv helpers strawHeap, faggot (side-on, charred option), chainLinks,
+# catenary. Water via parts_al slosh / clearBead / drench(film low, runs 0: runs read as tears, a full film greys a foe
+# into a ghost) / run / puddle / splashUp and fx pourDrops; splash crowns on hood tops read as ROYAL CROWNS (dropped).
+# kindling_line: foot points chosen on screen, depth from height (Z = 300 / (y - 300)), foes sized from it; an axial
+# view down the line fails (the nearest foe hides the rest). brand: an arched-door sigil read as a PADLOCK; a plain
+# cross used. scald: steam laid through each foe's chest in turn, side bursts horizontal (vertical stacks covered heads).
+# Batch 10 attempt 2: pv water standard in parts_pv: waterDrop (round teardrop, light, no dark outline, glint), waterSheet (translucent gradient sheet, ragged torn front, short ropes -> round drops, spray, blobs; ropeLen tunes how long ropes stay solid: long ropes on a curving path read as hooks/claws), dropsArc, splashSmall; steamSoft (blurred lobes + soft core + soft curls, NO outlines and no fig-filter circles: those read as chain links). Pitch bolt: one fbar shaft (grain 0), lumpy clots with off-axis glints (collinear glints read as road dashes), swept striped fins + nock. Brand: kit fist on the T crossbar (grip along the bar) + one on the rod; head = hot fbar cross on the shoulder top; steam drawn before the iron.
+# scald attempt 3: trail drawn only near each segment's ends (gaps in the middle); per-foe bursts irregular (each side its own size and angle, rising), soft wisps curling up off each burst.

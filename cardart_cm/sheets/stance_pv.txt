@@ -74,6 +74,14 @@ pv_auto_da_fe         | object: wide scene, pyre centre, crowd backs            
 pv_pursuivants_writ   | centred, both fists at the chin holding the writ's roller, writ down his front | PROCLAIM
 pv_book_of_names      | object: open book floating upright, 3/4                              | OBJECT
 pv_incendiary_quarrel | mirrored, far forearm across the brim against the flare, bow low      | SHIELD
-# Counts: ACCUSE 2, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DOWNSHOT 1, DRAW 1, DRIVE 1, DUNK 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 2, FLOOR 1, FOE-SIDE 2, HAUL 1, HIP 2, KICK 2, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 13, CLAMP 1, PROCLAIM 1, PULL 1, SHIELD 1, STAND 1, TEAR 1, PIN 1, PORT 1, PRESS 1, PRONE 1, RACK 1, RAISE 2, REACH-IN 1, RECOIL 2, SIT 2, SPAN 2, STARE 1, USHER 1, WIDE-DISTANT 1
-# FULL (2/2): ACCUSE, CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FLIGHT, FOE-SIDE, HIP, KICK, KNEEL, LOAD, LOW, RAISE, RECOIL, SIT, SPAN
+pv_wet_the_kindling   | mirrored, heaving a bucket: far fist high on the bail, near fist under its base | SLOSH
+pv_pitch_soaked_bolt  | no figure: impact close-up, pitch bolt in a shield bursting alight  | IMPACT
+pv_sprinkle_the_line  | end of a wide swing, far arm swept low through, aspergill            | SOW
+pv_brand              | mirrored, leaning on a long branding iron held two-handed at the chest | BRAND
+pv_kindling_line      | floor camera diagonal along the line, him tiny at the far end        | FLOOR
+pv_cleansing_rain     | mirrored, near fist upturning a flask at the chest over the Vessel    | POUR
+pv_scald_the_line     | high camera, him small lower left, bow up                             | HIGH
+pv_heretics_stake     | object: low close charred stake, slack chain, heap                   | OBJECT
+# Counts: ACCUSE 2, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DOWNSHOT 1, DRAW 1, DRIVE 1, DUNK 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 2, FLOOR 2, FOE-SIDE 2, HAUL 1, HIP 2, KICK 2, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 14, BRAND 1, HIGH 1, IMPACT 1, POUR 1, SLOSH 1, SOW 1, CLAMP 1, PROCLAIM 1, PULL 1, SHIELD 1, STAND 1, TEAR 1, PIN 1, PORT 1, PRESS 1, PRONE 1, RACK 1, RAISE 2, REACH-IN 1, RECOIL 2, SIT 2, SPAN 2, STARE 1, USHER 1, WIDE-DISTANT 1
+# FULL (2/2): ACCUSE, FLOOR, CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FLIGHT, FOE-SIDE, HIP, KICK, KNEEL, LOAD, LOW, RAISE, RECOIL, SIT, SPAN
 # Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.

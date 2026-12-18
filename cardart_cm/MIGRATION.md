@@ -7,12 +7,25 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0a. Latest (2026-12-17, session 5)
+## 0a. Latest (2026-12-18, end of session 5)
+- Session 5 shipped batches 9 and 10 (16 cards; living-ink 71f3546a). Pursuivant 80 of 105; Billman 0 of 104.
+  First pass 3/8 (b9), 2/8 (b10); every card passed by attempt 3.
+- Next pv batch 11 (data/cards.json order, no art yet): pv_burning_quarrel pv_ash_on_the_wind pv_smoke_the_witch
+  pv_torch_the_rafters pv_blessed_font pv_pyre_watch pv_pyre_of_the_damned pv_trial_by_water (25 left).
+  Watch: pyre_watch / pyre_of_the_damned must not repeat auto_da_fe or heretics_stake; trial_by_water vs
+  ordeal_by_water (DUNK); blessed_font vs under_oath; burning_quarrel vs incendiary/kindling/lantern quarrels.
+- Batch 10 codes (1 each): SLOSH SOW BRAND POUR HIGH IMPACT; FLOOR now 2/2. New pv standards in parts_pv.js +
+  cheat/pv.md: waterDrop/waterSheet/dropsArc/splashSmall (water: round drops, no dark outline, sheet tears into drops),
+  steamSoft (no outlines, irregular rising bursts), strawHeap, faggot (side-on), chainLinks/catenary, charm2, darkFoe,
+  wardSkin/wardGutter. Batch 10 faults: ribbon water, shard drops, chopstick bolt, barrel fists, merged foes,
+  popcorn steam, fishbone steam.
+- The session 5 helper ended near 700k tokens after 2 batches with fix rounds: start a fresh helper each session
+  (AGENT_TASK.md + cheat/pv.md + gallery/INDEX.md); swap chats every ~2 batches.
+
+## 0b. Session 5, batch 9
 - Batch 9 shipped (living-ink 17d49423): no_sanctuary, stripped_bare, silence_the_caster, witness_against_it,
   auto_da_fe, pursuivants_writ, book_of_names, incendiary_quarrel. First pass 3/8; all passed by attempt 3
-  (silence_the_caster took 3). Pursuivant 72 of 105.
-- Next pv batch 10: pv_wet_the_kindling pv_pitch_soaked_bolt pv_sprinkle_the_line pv_brand pv_kindling_line
-  pv_cleansing_rain pv_scald_the_line pv_heretics_stake (33 left).
+  (silence_the_caster took 3).
 - New codes used (1 each): TEAR PULL CLAMP STAND HOLD-UP->PROCLAIM SHIELD; objects: wide square scene, floating book.
 - New faults (cheat/pv.md s7 + gallery): gingerbread poppets, sock mail, grill/robot bridle (box heads: hoods must
   be soft cloth, bands thin), thumb witnesses (cowls need peaks + shoulders), cookie faggots (draw bundles side-on).

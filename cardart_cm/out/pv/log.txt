@@ -113,3 +113,48 @@ pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 g
 pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
 pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
 pv_silence_the_caster rn 4.3 rf 0.8 wristN 508,362 grip 525,368 wristF 570,252 gripF 573,250
+pv_wet_the_kindling blockout rf 4.7 rn 5.3 ff 775,264 fn 797,365
+pv_sprinkle_the_line blockout rf 4.1 rn 3.9 ff 370,350
+pv_brand blockout rn 4.0 rf 1.2 sh 537,364
+pv_cleansing_rain blockout rn 4.4 rf 3.9 fn 780,264
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball undefined
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_brand rn 4.6 rf 1.8 wN 731,259 wF 757,227
+pv_brand rn 4.6 rf 1.8 wN 731,259 wF 757,227
+pv_brand rn 4.6 rf 1.8 wN 731,259 wF 757,227
+pv_brand rn 4.6 rf 1.8 wN 731,259 wF 757,227
+pv_cleansing_rain rn 60.6 rf 85.5 wn 725,226 vsh 594,359
+pv_cleansing_rain rn 60.6 rf 85.5 wn 725,226 vsh 594,359
+pv_scald_the_line nose 230,351 end 862,68
+pv_scald_the_line nose 224,429 end 856,114
+pv_scald_the_line nose 224,429 end 875,122
+pv_scald_the_line nose 351,486 end 841,122
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_brand rn 4.6 rf 1.8 wN 731,259 wF 757,227
+pv_cleansing_rain rn 60.6 rf 85.5 wn 725,226 vsh 594,359
+pv_scald_the_line nose 351,486 end 841,122
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_brand rn 3.4 rf 2.9 wN 700,267 wF 778,191
+pv_brand rn 3.4 rf 2.9 wN 700,267 wF 778,191
+pv_brand rn 3.5 rf 3.0 wN 707,273 wF 778,191
+pv_scald_the_line nose 351,486 end 841,122
+pv_scald_the_line nose 351,486 end 841,122
+pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
+pv_sprinkle_the_line rf 4.1 rn 2.0 ff 349,397 ball 444,377
+pv_brand rn 3.5 rf 3.0 wN 707,273 wF 778,191
+pv_scald_the_line nose 351,486 end 841,122
+pv_scald_the_line nose 351,486 end 841,122

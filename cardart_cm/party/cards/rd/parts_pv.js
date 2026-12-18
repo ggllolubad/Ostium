@@ -746,3 +746,120 @@ function charm2(C, p, a, k = 1, type = 'medal', { lit = 0 } = {}) {
   });
 }
 module.exports.charm2 = charm2;
+// ---- batch 10 helpers ---------------------------------------------------------------------------------------------
+// a low heap of straw on the floor round c (w wide, h high): many thin stalks lying every way but mostly flat, a few
+// bent ones sticking up, ink-edged, pale gold on top, dark underneath; burning: embers glowing among the stalks and
+// charred black ends; wet: darkened, flattened, glistening, no embers
+function strawHeap(C, c, w, h, { burning = true, wet = false, seed = 3, n = 70 } = {}) {
+  const S = require('./surf'); let z = seed * 131 + 7; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  C.raw(`<ellipse cx="${g(c[0])}" cy="${g(c[1] - h * 0.25)}" rx="${g(w * 0.5)}" ry="${g(h * 0.55)}" fill="${wet ? '#2a2418' : '#3a2c14'}"/>`);
+  for (let i = 0; i < n; i++) { const t = rnd(), x = c[0] + (rnd() - 0.5) * w * (1 - 0.35 * t), y = c[1] - h * t * (0.6 + rnd() * 0.4), a = (rnd() - 0.5) * (rnd() < 0.15 ? 2.4 : 0.9), L = 16 + rnd() * 26;
+    const p0 = [x - Math.cos(a) * L / 2, y - Math.sin(a) * L / 2], p1 = [x + Math.cos(a) * L / 2, y + Math.sin(a) * L / 2];
+    const col = wet ? ['#6a5a34', '#7a6a40', '#5a4a2a'][i % 3] : ['#c8a858', '#d8b868', '#a8883e', '#e4c878'][i % 4];
+    C.raw(`<path d="M${g(p0[0])},${g(p0[1])}L${g(p1[0])},${g(p1[1])}" stroke="#2a1e0c" stroke-width="3.6" stroke-linecap="round"/><path d="M${g(p0[0])},${g(p0[1])}L${g(p1[0])},${g(p1[1])}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`);
+    if (wet && rnd() < 0.2) C.raw(`<path d="M${g(p0[0] + 2)},${g(p0[1] - 1)}L${g((p0[0] + p1[0]) / 2)},${g((p0[1] + p1[1]) / 2 - 1)}" stroke="#e8f4fa" stroke-width="1" opacity="0.8"/>`);
+    if (burning && !wet && rnd() < 0.12) C.raw(`<path d="M${g(p1[0] - Math.cos(a) * 6)},${g(p1[1] - Math.sin(a) * 6)}L${g(p1[0])},${g(p1[1])}" stroke="#1a0e06" stroke-width="3" stroke-linecap="round"/>`); }
+  if (burning && !wet) { C.raw(`<ellipse cx="${g(c[0])}" cy="${g(c[1] - h * 0.3)}" rx="${g(w * 0.45)}" ry="${g(h * 0.6)}" fill="#ff8a30" opacity="0.2" filter="url(#soft)"/>`);
+    for (let i = 0; i < 7; i++) S.ember(C, [c[0] + (rnd() - 0.5) * w * 0.7, c[1] - h * rnd() * 0.6], 3 + rnd() * 3); }
+}
+module.exports.strawHeap = strawHeap;
+// a faggot seen side-on (B9 auto_da_fe lesson: never end-on rosettes): rough sticks of uneven length, twigs poking out,
+// two cord bindings; lit: warm light on it; charred: sticks blackened toward one end (b) with ember cracks there
+function faggot(C, a, b, w, { lit = false, charred = 0, seed = 1 } = {}) { let z = seed * 77 + 5; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [-u[1], u[0]], m = 7, Q = (t, o) => [a[0] + u[0] * t + n[0] * o, a[1] + u[1] * t + n[1] * o];
+  const sticks = []; for (let i = 0; i < m; i++) sticks.push([(i / (m - 1) - 0.5) * w * (0.8 + rnd() * 0.2), -rnd() * 16, L + rnd() * 20 - 8, 3.4 + rnd() * 2.6]);
+  for (const [o, t0, t1, sw] of sticks) { const p0 = Q(t0, o), p1 = Q(t1, o + (rnd() - 0.5) * 3), mid = Q((t0 + t1) / 2, o + (rnd() - 0.5) * 3);
+    const col = lit ? ['#9a7448', '#b08858', '#c8a068'][Math.floor(rnd() * 3)] : ['#4a3420', '#5a4028', '#6a4a30'][Math.floor(rnd() * 3)], d = `M${g(p0[0])},${g(p0[1])}Q${g(mid[0])},${g(mid[1])} ${g(p1[0])},${g(p1[1])}`;
+    C.raw(`<path d="${d}" stroke="${INK}" stroke-width="${g(sw + 2.2)}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="${g(sw)}" fill="none" stroke-linecap="round"/>`);
+    if (charred > 0) { const c0 = Q(t1 - (t1 - t0) * charred, o), d2 = `M${g(c0[0])},${g(c0[1])}L${g(p1[0])},${g(p1[1])}`; C.raw(`<path d="${d2}" stroke="#120c08" stroke-width="${g(sw)}" stroke-linecap="round"/>`);
+      if (rnd() < 0.5) { const e = Q(t1 - (t1 - t0) * charred * rnd(), o); C.raw(`<path d="M${g(e[0] - u[0] * 4)},${g(e[1] - u[1] * 4)}L${g(e[0] + u[0] * 4)},${g(e[1] + u[1] * 4)}" stroke="#ff8a30" stroke-width="1.6" stroke-linecap="round"/>`); } }
+    else C.raw(`<path d="${d}" stroke="${lit ? '#f0c890' : '#8a6a48'}" stroke-width="1" fill="none" opacity="0.6" transform="translate(${g(-n[0] * sw * 0.3)},${g(-n[1] * sw * 0.3)})"/>`);
+    if (rnd() < 0.4) { const e = rnd() < 0.5 ? p1 : p0, sg = rnd() < 0.5 ? 1 : -1, dd = e === p1 ? 1 : -1, tw = [e[0] + (u[0] * 0.7 + n[0] * sg * 0.7) * 16 * dd, e[1] + (u[1] * 0.7 + n[1] * sg * 0.7) * 16 * dd];
+      C.raw(`<path d="M${g(e[0])},${g(e[1])}L${g(tw[0])},${g(tw[1])}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M${g(e[0])},${g(e[1])}L${g(tw[0])},${g(tw[1])}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`); } }
+  for (const t of [0.3, 0.72]) { const c0 = Q(L * t, -w * 0.55), c1 = Q(L * t + 3, w * 0.55), cm = Q(L * t + 5, 0);
+    C.raw(`<path d="M${g(c0[0])},${g(c0[1])}Q${g(cm[0])},${g(cm[1])} ${g(c1[0])},${g(c1[1])}" stroke="${INK}" stroke-width="6" fill="none"/><path d="M${g(c0[0])},${g(c0[1])}Q${g(cm[0])},${g(cm[1])} ${g(c1[0])},${g(c1[1])}" stroke="${charred > 0.6 && t > 0.5 ? '#3a2a1a' : '#a88a58'}" stroke-width="3.4" fill="none"/>`); }
+}
+// an iron chain along pts (sampled to link spacing): oval links alternating face-on and edge-on, inked, lit on top
+function chainLinks(C, pts, { lk = 13, w = 4.2, col = '#7a7e84' } = {}) { const out = [];
+  let acc = 0; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d < L; d += 1) { acc += 1; if (acc >= lk) { acc = 0; out.push([a[0] + (b[0] - a[0]) * d / L, a[1] + (b[1] - a[1]) * d / L, Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI]); } } }
+  out.forEach(([x, y, an], i) => { const face = i % 2 === 0, rx = lk * 0.72, ry = face ? lk * 0.42 : lk * 0.14;
+    C.raw(`<ellipse cx="${g(x)}" cy="${g(y)}" rx="${g(rx)}" ry="${g(ry)}" transform="rotate(${g(an)} ${g(x)} ${g(y)})" fill="none" stroke="${INK}" stroke-width="${g(w + 2.4)}"/><ellipse cx="${g(x)}" cy="${g(y)}" rx="${g(rx)}" ry="${g(ry)}" transform="rotate(${g(an)} ${g(x)} ${g(y)})" fill="none" stroke="${col}" stroke-width="${g(w)}"/>`);
+    if (face) C.raw(`<path d="M${g(x - rx * 0.6)},${g(y - ry * 0.9)}L${g(x + rx * 0.2)},${g(y - ry * 1.05)}" transform="rotate(${g(an)} ${g(x)} ${g(y)})" stroke="#d8dee4" stroke-width="1.2" opacity="0.8"/>`); });
+  return out;
+}
+// a hanging chain between a and b sagging by `sag` px: a catenary-like curve (cosh), n points
+function catenary(a, b, sag, n = 40) { return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y0 = a[1] + (b[1] - a[1]) * t, c = 2.2, s = (Math.cosh(c * (2 * t - 1)) - Math.cosh(c)) / (1 - Math.cosh(c)); return [x, y0 + sag * s]; }); }
+Object.assign(module.exports, { faggot, chainLinks, catenary });
+// ---- the pv WATER and STEAM standard (B10 attempt 2; see cheat/pv.md) ------------------------------------------------
+// One round drop of water at p moving along dir (r its radius): a teardrop, light and translucent, NO dark outline; a
+// faint cool shade on its lower side, a white glint on its upper side, a soft halo so it reads on the dark.
+function waterDrop(C, p, r, dir = [0, 1], { op = 0.8, long = 1.5 } = {}) { const l = Math.hypot(dir[0], dir[1]) || 1, u = [dir[0] / l, dir[1] / l], n = [-u[1], u[0]];
+  const T = (a, b) => [p[0] + u[0] * a + n[0] * b, p[1] + u[1] * a + n[1] * b], pts = [];
+  for (let i = 0; i <= 16; i++) { const t = i / 16 * Math.PI * 2, x = Math.cos(t), y = Math.sin(t); pts.push(T(x < 0 ? x * r * long : x * r, y * r * (x < 0 ? 1 + x * 0.55 : 1))); }
+  const d = K.smooth(pts, true, 0.8);
+  C.raw(`<path d="${d}" fill="#e4f4ff" opacity="${g(op * 0.3)}" filter="url(#soft)"/><path d="${d}" fill="#8cc8f0" opacity="${g(op)}" stroke="#5aa0d4" stroke-width="1" stroke-opacity="0.8"/>`);
+  C.raw(`<path d="M${g(T(-r * 0.2, r * 0.7)[0])},${g(T(-r * 0.2, r * 0.7)[1])}Q${g(T(r * 0.7, r * 0.6)[0])},${g(T(r * 0.7, r * 0.6)[1])} ${g(T(r * 0.9, 0)[0])},${g(T(r * 0.9, 0)[1])}" stroke="#4e7c9a" stroke-width="${g(Math.max(0.8, r * 0.28))}" fill="none" opacity="${g(op * 0.6)}" stroke-linecap="round"/>`);
+  const gl = T(r * 0.15, -r * 0.42); C.raw(`<circle cx="${g(gl[0])}" cy="${g(gl[1])}" r="${g(Math.max(0.9, r * 0.28))}" fill="#ffffff" opacity="${g(Math.min(1, op + 0.15))}"/>`);
+}
+// A thrown sheet of water along pts (source first), wMax its greatest width: translucent and light with no dark
+// outline; thin at the source, swelling, its edges ragged; at `tear` of the way it splits into `ropes` thinning ropes
+// that fan out and break into rows of round drops, with spray and a few big blobs, all thinning as they fly.
+function waterSheet(C, pts, wMax, { tear = 0.5, ropes = 5, fan = 0.9, seed = 4, op = 0.62, spray = 18, blobs = 3, ropeLen = [0.08, 0.2] } = {}) {
+  let z = seed * 97 + 11; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const Pp = curve(pts, 60), N = Pp.length - 1, tan = i => { const a = Pp[Math.max(0, i - 1)], b = Pp[Math.min(N, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const iT = Math.round(N * tear), Lf = [], Rt = [];
+  for (let i = 0; i <= iT; i++) { const t = i / iT, w = wMax * (0.12 + 0.88 * Math.sin(Math.PI / 2 * Math.min(1, t * 1.25))), u = tan(i), n = [-u[1], u[0]], jl = 1 + (rnd() - 0.5) * 0.35 * t, jr = 1 + (rnd() - 0.5) * 0.35 * t;
+    Lf.push([Pp[i][0] + n[0] * w / 2 * jl, Pp[i][1] + n[1] * w / 2 * jl]); Rt.push([Pp[i][0] - n[0] * w / 2 * jr, Pp[i][1] - n[1] * w / 2 * jr]); }
+  // the ragged torn front edge of the sheet (scallops where the ropes leave)
+  const uT = tan(iT), nT = [-uT[1], uT[0]], front = []; for (let k = 0; k <= ropes * 2; k++) { const o = (k / (ropes * 2) - 0.5) * wMax * 0.95, dd = k % 2 ? -wMax * 0.12 : wMax * 0.05; front.push([Pp[iT][0] + nT[0] * o + uT[0] * dd, Pp[iT][1] + nT[1] * o + uT[1] * dd]); }
+  const body = [...Lf, ...front.slice().reverse().filter((_, i) => i > 0 && i < front.length - 1), ...Rt.slice().reverse()];
+  const d = K.smooth(body, true, 0.5);
+  const mi = Math.floor(iT * 0.6), wg = 'ws' + C.id_(); C.def(`<linearGradient id="${wg}" gradientUnits="userSpaceOnUse" x1="${g(Lf[mi][0])}" y1="${g(Lf[mi][1])}" x2="${g(Rt[mi][0])}" y2="${g(Rt[mi][1])}"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#9fd4f6"/><stop offset="1" stop-color="#3f8ec8"/></linearGradient>`);
+  C.raw(`<path d="${d}" fill="#e4f4ff" opacity="${g(op * 0.4)}" filter="url(#soft)"/><path d="${d}" fill="url(#${wg})" opacity="${g(op)}" stroke="#7ab4d8" stroke-width="1.6" stroke-opacity="0.8"/>`);
+  // light falling through it: a broad pale core and a few bright streaks along the flow, the far edge a touch cooler
+  C.raw(`<path d="M${Pp.slice(1, iT).map(q => g(q[0]) + ',' + g(q[1])).join('L')}" stroke="#eef8ff" stroke-width="${g(wMax * 0.3)}" fill="none" opacity="${g(op * 0.55)}" stroke-linecap="round" filter="url(#fig)"/>`);
+  for (let s = 0; s < 4; s++) { const o = (rnd() - 0.5) * 0.6, a0 = Math.floor(iT * (0.2 + rnd() * 0.3)), a1 = Math.min(iT, a0 + Math.floor(iT * 0.35)), seg = [];
+    for (let i = a0; i <= a1; i++) { const w = wMax * (0.12 + 0.88 * Math.sin(Math.PI / 2 * Math.min(1, i / iT * 1.25))), u = tan(i), n = [-u[1], u[0]]; seg.push([Pp[i][0] + n[0] * w * o, Pp[i][1] + n[1] * w * o]); }
+    C.raw(`<path d="M${seg.map(q => g(q[0]) + ',' + g(q[1])).join('L')}" stroke="#ffffff" stroke-width="${g(1.4 + rnd() * 1.4)}" fill="none" opacity="0.8" stroke-linecap="round"/>`); }
+  C.raw(`<path d="M${Rt.slice(Math.floor(iT * 0.3)).map(q => g(q[0]) + ',' + g(q[1])).join('L')}" stroke="#6a9ab8" stroke-width="2" fill="none" opacity="${g(op * 0.6)}"/>`);
+  // ropes: from the torn front, fanning out, thinning, waving, each breaking into a row of round drops
+  const endDir = tan(N);
+  for (let k = 0; k < ropes; k++) { const o = ((k + 0.5) / ropes - 0.5), st = [Pp[iT][0] + nT[0] * o * wMax * 0.9, Pp[iT][1] + nT[1] * o * wMax * 0.9];
+    const remain = Pp.slice(iT, iT + Math.floor((Pp.length - iT) * (0.55 + rnd() * 0.45))), Lr = remain.length, rope = [], amp = 2 + rnd() * 4, ph = rnd() * 6;
+    for (let i = 0; i < Lr; i++) { const t = i / (Lr - 1), base = remain[i], spread = o * wMax * (0.9 + fan * 2.2 * t), u = tan(iT + i), n = [-u[1], u[0]], wav = Math.sin(t * (5 + k) + ph) * amp * t;
+      rope.push([base[0] + n[0] * (spread + wav) + u[0] * (rnd() - 0.5) * 4, base[1] + n[1] * (spread + wav) + u[1] * (rnd() - 0.5) * 4 + t * t * 18]); }
+    const brk = Math.floor(Lr * (ropeLen[0] + rnd() * ropeLen[1])), solid = rope.slice(0, brk + 1);
+    for (let i = 1; i < solid.length; i++) { const t = i / Lr, w = Math.max(1.6, wMax * 0.13 * (1 - t * 1.4)); C.raw(`<path d="M${g(solid[i - 1][0])},${g(solid[i - 1][1])}L${g(solid[i][0])},${g(solid[i][1])}" stroke="#8cc8f0" stroke-width="${g(w)}" stroke-linecap="round" opacity="${g(op + 0.15)}"/>`); }
+    C.raw(`<path d="M${solid.map(q => g(q[0]) + ',' + g(q[1])).join('L')}" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.7"/>`);
+    for (let i = brk + 2; i < Lr; i += 2 + Math.floor(rnd() * 2)) { const t = i / Lr, rr = Math.max(2, wMax * 0.1 * (1.15 - t) * (0.6 + rnd() * 0.6)); waterDrop(C, rope[i], rr, [rope[i][0] - rope[i - 1][0], rope[i][1] - rope[i - 1][1]], { op: op + 0.15 }); } }
+  // spray: small drops round the front and the ropes; and a few big blobs flung ahead
+  for (let i = 0; i < spray; i++) { const j = iT + Math.floor(rnd() * (N - iT)), u = tan(j), n = [-u[1], u[0]], o = (rnd() - 0.5) * wMax * 2.6 * (j - iT) / (N - iT + 1) + (rnd() - 0.5) * wMax * 0.8;
+    waterDrop(C, [Pp[j][0] + n[0] * o, Pp[j][1] + n[1] * o + rnd() * 10], 1.6 + rnd() * 2.2, u, { op: 0.75 }); }
+  for (let i = 0; i < blobs; i++) { const j = Math.min(N, iT + Math.floor((0.3 + 0.6 * rnd()) * (N - iT))), u = tan(j), n = [-u[1], u[0]], o = (rnd() - 0.5) * wMax * 1.6;
+    waterDrop(C, [Pp[j][0] + n[0] * o, Pp[j][1] + n[1] * o], wMax * (0.16 + rnd() * 0.08), u, { op: 0.8, long: 1.3 }); }
+  return { Pp, end: Pp[N], endDir };
+}
+// Drops flung along a curve pts (from the source): round teardrops spaced along it, oriented to the flight, big and
+// close near the source, smaller and scattered further on; a fraction drifts off either side.
+function dropsArc(C, pts, { n = 40, r0 = 6, r1 = 2.6, spread = 30, seed = 5 } = {}) { let z = seed * 71 + 3; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const Pp = curve(pts, 120), N = Pp.length - 1;
+  for (let k = 0; k < n; k++) { const t = (k + rnd() * 0.8) / n, i = Math.min(N - 1, Math.floor(t * N)), a = Pp[i], b = Pp[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], nn = [-u[1], u[0]], o = (rnd() - 0.5) * spread * (0.3 + t * 1.4);
+    waterDrop(C, [a[0] + nn[0] * o, a[1] + nn[1] * o], Math.max(1.8, (r0 + (r1 - r0) * t) * (0.7 + rnd() * 0.5)), u, { long: 1.4 + rnd() * 0.5 }); }
+  return Pp;
+}
+// Small splash where a drop lands on a surface at p: a few short droplet arcs flung up and out, a wet glint; no outline
+function splashSmall(C, p, s = 1, { seed = 2 } = {}) { let z = seed * 37 + 1; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  C.raw(`<ellipse cx="${g(p[0])}" cy="${g(p[1])}" rx="${g(6 * s)}" ry="${g(2 * s)}" fill="#cfe6f4" opacity="0.3"/><path d="M${g(p[0] - 6 * s)},${g(p[1] - 1)}L${g(p[0] + 2 * s)},${g(p[1] - 2)}" stroke="#ffffff" stroke-width="1.4" opacity="0.85"/>`);
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i / 4 - 0.5) * 2.2, L = (8 + rnd() * 8) * s, q = [p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L * 0.9]; waterDrop(C, q, (1.3 + rnd() * 1.2) * s, [Math.cos(a), Math.sin(a)], { op: 0.85, long: 1.3 }); }
+}
+// Soft steam along pts (from its source): no outlines; overlapping blurred lobes of white with low alpha, densest at
+// the source, growing and fading along the way, with a few thin wispy curls on its edges.
+function steamSoft(C, pts, w, { op = 0.6, seed = 3, curls = 3, dense = 1 } = {}) { let z = seed * 53 + 9; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const Pp = curve(pts, 40), N = Pp.length - 1;
+  for (let i = 0; i <= N; i += 1) { const t = i / N; if (rnd() < 0.3) continue; const r = w * (0.35 + t * 0.9) * (0.7 + rnd() * 0.6), q = [Pp[i][0] + (rnd() - 0.5) * w * 0.5 * (0.3 + t), Pp[i][1] + (rnd() - 0.5) * w * 0.4 * (0.3 + t)];
+    C.raw(`<ellipse cx="${g(q[0])}" cy="${g(q[1])}" rx="${g(r)}" ry="${g(r * (0.7 + rnd() * 0.3))}" fill="#f4f7fa" opacity="${g(Math.min(0.9, op * dense * (1 - t * 0.75) * 0.7))}" filter="url(#soft)"/>`); }
+  C.raw(`<path d="M${Pp.map(q => g(q[0]) + ',' + g(q[1])).join('L')}" stroke="#ffffff" stroke-width="${g(w * 0.7)}" fill="none" opacity="${g(op * 0.55)}" stroke-linecap="round" filter="url(#soft)"/>`);   // the dense core, soft
+  for (let c = 0; c < curls; c++) { const i0 = Math.floor(N * (0.2 + rnd() * 0.6)), q = Pp[i0], R = w * (0.3 + rnd() * 0.4), sg = rnd() < 0.5 ? 1 : -1;
+    C.raw(`<path d="M${g(q[0])},${g(q[1])}q${g(R * sg)},${g(-R * 0.6)} ${g(R * 1.4 * sg)},${g(R * 0.1)}q${g(R * 0.3 * sg)},${g(R * 0.5)} ${g(-R * 0.2 * sg)},${g(R * 0.55)}" stroke="#ffffff" stroke-width="2" fill="none" opacity="${g(op * 0.55)}" stroke-linecap="round" filter="url(#soft)"/>`); }
+}
+Object.assign(module.exports, { waterDrop, waterSheet, dropsArc, splashSmall, steamSoft });

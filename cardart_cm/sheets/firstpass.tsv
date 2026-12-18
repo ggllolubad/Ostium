@@ -129,3 +129,18 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_witness_against_it	2	pass	
 2026-12-17	pv	pv_auto_da_fe	2	pass	
 2026-12-17	pv	pv_silence_the_caster	2	fail	box head + chunky bands read as robot/welding helmet; near hand open paddle
+2026-12-17	pv	pv_silence_the_caster	3	pass	
+2026-12-17	pv	pv_wet_the_kindling	1	fail	water ribbon read as scarf/tube
+2026-12-17	pv	pv_pitch_soaked_bolt	1	fail	bolt read as chopsticks, no fletching
+2026-12-17	pv	pv_sprinkle_the_line	1	fail	drops read as broken glass
+2026-12-17	pv	pv_brand	1	fail	fists as barrels; brand head as coin; on chest not shoulder
+2026-12-17	pv	pv_kindling_line	1	fail	near foes merge; bolt reads dropped
+2026-12-17	pv	pv_cleansing_rain	1	pass	
+2026-12-17	pv	pv_scald_the_line	1	fail	steam popcorn
+2026-12-17	pv	pv_heretics_stake	1	pass	
+2026-12-17	pv	pv_wet_the_kindling	2	pass	
+2026-12-17	pv	pv_pitch_soaked_bolt	2	pass	
+2026-12-17	pv	pv_sprinkle_the_line	2	pass	
+2026-12-17	pv	pv_brand	2	pass	
+2026-12-17	pv	pv_kindling_line	2	pass	
+2026-12-17	pv	pv_scald_the_line	2	fail	evenly spaced horizontal side jets read as a fishbone/fern
