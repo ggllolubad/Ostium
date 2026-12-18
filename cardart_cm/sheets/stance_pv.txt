@@ -58,6 +58,14 @@ pv_siege_engine       | object: bow lashed on a trestle, trip cord to a stake   
 pv_show_your_hand     | kicking over a ritual table                                   | KICK
 pv_searching_gaze     | head and shoulders, foreground right, staring                 | STARE
 pv_ordeal_by_water    | mirrored, leaning over a font, hauling a foe up by the hood   | DUNK
-# Counts: ACCUSE 1, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DRAW 1, DRIVE 1, DUNK 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 2, FLOOR 1, FOE-SIDE 2, HAUL 1, HIP 2, KICK 2, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 7, PORT 1, PRONE 1, RACK 1, RAISE 2, REACH-IN 1, RECOIL 2, SIT 2, SPAN 2, STARE 1, USHER 1, WIDE-DISTANT 1
-# FULL (2/2): CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FLIGHT, FOE-SIDE, HIP, KICK, KNEEL, LOAD, LOW, RAISE, RECOIL, SIT, SPAN
+pv_accusing_shot      | on a ledge, cheek shot aimed steeply down, writ on the fore-end | DOWNSHOT
+pv_recant             | writ raised at the foe; its ward streams onto the Bulwark     | ACCUSE
+pv_ordeal_by_fire     | object: glowing brand face-on over a bowl of coals            | OBJECT
+pv_writ_of_accusation | object: long scroll sweeping up, many hanging seals            | OBJECT
+pv_the_pricking       | object: needle straight down onto vellum, close                | OBJECT
+pv_under_oath         | far arm over a lectern, pressing a hand onto a Bible           | PRESS
+pv_iron_collar        | object: open collar hanging from a chain                      | OBJECT
+pv_prickers_needle    | mirrored, holding a foe's wrist, driving a needle into it      | PIN
+# Counts: ACCUSE 2, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DOWNSHOT 1, DRAW 1, DRIVE 1, DUNK 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 2, FLOOR 1, FOE-SIDE 2, HAUL 1, HIP 2, KICK 2, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 11, PIN 1, PORT 1, PRESS 1, PRONE 1, RACK 1, RAISE 2, REACH-IN 1, RECOIL 2, SIT 2, SPAN 2, STARE 1, USHER 1, WIDE-DISTANT 1
+# FULL (2/2): ACCUSE, CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FLIGHT, FOE-SIDE, HIP, KICK, KNEEL, LOAD, LOW, RAISE, RECOIL, SIT, SPAN
 # Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.

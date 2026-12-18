@@ -144,3 +144,42 @@ pv_ordeal_by_water rump 413,354 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8
 pv_ordeal_by_water rump 536,254 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
 pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
 pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_accusing_shot bo d 1.2 tip 467,242
+pv_recant bo rf 2.3
+pv_under_oath bo rn 134.8
+pv_prickers_needle bo rf 63.4 rn 126.5
+pv_under_oath bo rn 6.3
+pv_prickers_needle bo rf 0.8 rn 25.3
+pv_under_oath bo rf 7.1
+pv_accusing_shot d 1.2 m 467,242 en 866,355 hole 743,321 ff 410,229
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_recant rf 2.3 p0 881,278 p3 489,268 ff 260,175
+pv_recant rf 2.3 p0 881,278 p3 489,268 ff 260,175
+pv_recant rf 2.3 p0 881,278 p3 489,244 ff 260,175
+pv_under_oath rf 22.6 ff 544,343 hand 519,354
+pv_under_oath rf 28.9 ff 539,325 hand 508,337
+pv_under_oath rf 51.4 ff 539,325 hand 508,337
+pv_under_oath rf 3.4 ff 543,334 hand 554,337
+pv_iron_collar hinge 466,301 fa 734,359 fb 642,92
+pv_iron_collar hinge 570,250 fa 517,401 fb 623,401
+pv_iron_collar hinge 570,250 fa 637,396 fb 503,396
+pv_iron_collar hinge 570,250 fa 610,405 fb 530,405
+pv_prickers_needle rf 22.9 rn 45.2 nf 505,234 wound 431,320
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_recant rf 2.3 p0 881,278 p3 489,244 ff 260,175
+pv_under_oath rf 3.4 ff 543,334 hand 554,337
+pv_iron_collar hinge 570,250 fa 610,405 fb 530,405
+pv_prickers_needle rf 22.9 rn 45.2 nf 505,234 wound 431,320
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_under_oath rf 3.4 ff 543,334 hand 554,337
+pv_under_oath rf 2.3 ff 558,317 hb 550,338
+pv_under_oath rf 2.3 ff 558,317 hb 550,338
+pv_under_oath rf 3.4 ff 554,335 hb 550,338
+pv_under_oath rf 3.4 ff 554,335 hb 550,338
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199
+pv_under_oath rf 2.5 ff 558,317 hb 552,333
+pv_under_oath rf 3.0 ff 556,326 hb 552,341
+pv_under_oath rf 3.0 ff 556,326 hb 552,341
+pv_accusing_shot d 0.1 m 425,211 en 790,383 hole 667,324 ff 375,199

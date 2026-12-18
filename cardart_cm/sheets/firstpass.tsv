@@ -102,3 +102,17 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_show_your_hand	2	pass	
 2026-12-17	pv	pv_ordeal_by_water	2	fail	bound arms knee-length straps with pale outline; near fist 28 px off the crown
 2026-12-17	pv	pv_ordeal_by_water	3	pass	
+2026-12-17	pv	pv_accusing_shot	1	fail	rig bow edge-on read as a stick; writ held out like a scroll being read
+2026-12-17	pv	pv_recant	1	pass	
+2026-12-17	pv	pv_ordeal_by_fire	1	fail	coals read as spotted cookies on a flat dish
+2026-12-17	pv	pv_writ_of_accusation	1	pass	
+2026-12-17	pv	pv_the_pricking	1	fail	lifted corner read as a shark fin
+2026-12-17	pv	pv_under_oath	1	fail	Bible read as an open chest; hands met fist to fist (fist bump)
+2026-12-17	pv	pv_iron_collar	1	pass	
+2026-12-17	pv	pv_prickers_needle	1	pass	
+2026-12-17	pv	pv_accusing_shot	2	fail	crushed writ read as a skull/mask in the fist
+2026-12-17	pv	pv_ordeal_by_fire	2	pass	
+2026-12-17	pv	pv_the_pricking	2	pass	
+2026-12-17	pv	pv_under_oath	2	fail	book read as a slab; foe fingers fanned up like sticks
+2026-12-17	pv	pv_accusing_shot	3	pass	
+2026-12-17	pv	pv_under_oath	3	pass	

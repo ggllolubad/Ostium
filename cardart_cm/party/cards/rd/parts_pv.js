@@ -609,3 +609,28 @@ function goatLever(C, grip, dir, L = 160, { k = 1 } = {}) {
   return { head: Q(L + 60 * k, 0), Q };
 }
 Object.assign(module.exports, { goatLever });
+// a ward breaking: part of a see-through sphere of pale light round cc (radius Rd, half-angle hal), its cap facing angle
+// `face` (radians, screen); seen side-on: the front arc bright, the rim behind faint. A ragged hole opens where it is
+// struck (the arc point nearest `hit`), branching cracks run out from the hole (clipped to the shell), flakes fall away
+// below it. No rings, spokes or stars. Returns { hole: the hole's centre, arc }.
+function wardShell(C, cc, Rd, face, hit, { hal = 0.85, seed = 5, flakes = 10, holeR = 30 } = {}) {
+  const AL = require('./parts_al'); let z = seed; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const arc = []; for (let i = 0; i <= 28; i++) { const a = face - hal + 2 * hal * i / 28; arc.push([cc[0] + Rd * Math.cos(a), cc[1] + Rd * Math.sin(a)]); }
+  const rimC = [cc[0] + Rd * Math.cos(hal) * Math.cos(face), cc[1] + Rd * Math.cos(hal) * Math.sin(face)], rh = Rd * Math.sin(hal), tv = [-Math.sin(face), Math.cos(face)], fv = [Math.cos(face), Math.sin(face)];
+  const rim = []; for (let i = 0; i <= 14; i++) { const t = Math.PI * i / 14; rim.push([rimC[0] + tv[0] * Math.cos(t) * rh - fv[0] * Math.sin(t) * rh * 0.28, rimC[1] + tv[1] * Math.cos(t) * rh - fv[1] * Math.sin(t) * rh * 0.28]); }
+  const gp = arc.reduce((a, q) => (Math.hypot(q[0] - hit[0], q[1] - hit[1]) < Math.hypot(a[0] - hit[0], a[1] - hit[1]) ? q : a));
+  const hole = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, r = (i % 2 ? holeR * 0.6 : holeR) + rnd() * holeR * 0.6; hole.push([gp[0] - fv[0] * 12 + Math.cos(a) * r * 0.6, gp[1] - fv[1] * 12 + Math.sin(a) * r]); }
+  const Dp = a => 'M' + a.map(p => f(p[0]) + ',' + f(p[1])).join('L'), shellD = Dp([...arc, ...rim.slice().reverse()]) + 'Z';
+  const sid = 'wsg' + C.id_(), mid = 'wsm' + C.id_(), cid = 'wsc' + C.id_();
+  C.def(`<radialGradient id="${sid}" gradientUnits="userSpaceOnUse" cx="${f(cc[0])}" cy="${f(cc[1])}" r="${f(Rd)}"><stop offset="0.6" stop-color="#cfe0f0" stop-opacity="0.05"/><stop offset="0.95" stop-color="#e4eef8" stop-opacity="0.32"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.5"/></radialGradient>`);
+  C.def(`<mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><rect width="1120" height="612" fill="#fff"/><path d="${Dp(hole)}Z" fill="#000"/></mask><clipPath id="${cid}"><path d="${shellD}"/></clipPath>`);
+  C.raw(`<g mask="url(#${mid})"><path d="${shellD}" fill="url(#${sid})"/><path d="${Dp(rim)}" stroke="#cfe0f0" stroke-width="2" fill="none" opacity="0.35"/><path d="${Dp(arc)}" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.75"/><g clip-path="url(#${cid})">`);
+  for (let i = 0; i < 7; i++) { let p = [gp[0] + (rnd() - 0.5) * 30, gp[1] + (rnd() - 0.5) * 50], a = Math.atan2(tv[1], tv[0]) * (i % 2 ? 1 : -1) + (rnd() - 0.5) * 1.6 + (i % 2 ? 0 : Math.PI); const pts = [p];
+    for (let k = 0; k < 5; k++) { a += (rnd() - 0.5) * 0.9; p = [p[0] + Math.cos(a) * (14 + rnd() * 18) - fv[0] * 5, p[1] + Math.sin(a) * (14 + rnd() * 18) - fv[1] * 5]; pts.push(p); if (rnd() < 0.35) { const b = a + (rnd() - 0.5) * 2; C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(Math.cos(b) * 16)},${f(Math.sin(b) * 16)}" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/>`); } }
+    C.raw(`<path d="${Dp(pts)}" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.85"/>`); }
+  C.raw('</g></g>');
+  C.raw(`<path d="${Dp(hole)}Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>`);
+  for (let i = 0; i < flakes; i++) { const p = [gp[0] + (rnd() - 0.5) * 60, gp[1] + 30 + rnd() * 150]; AL.glassShard(C, p, rnd() * 360, 7 + rnd() * 9, { tint: '#dbe8f4', dark: '#6a7c90', glint: '#ffffff', v: i, op: 0.75 - i * 0.04 }); }
+  return { hole: gp, arc };
+}
+Object.assign(module.exports, { wardShell });

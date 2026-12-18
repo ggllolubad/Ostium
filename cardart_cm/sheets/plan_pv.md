@@ -544,3 +544,78 @@
   basin) so his fist can close on its hood; fixed in drawing.
 - Key: the foe dripping out of the font. Stranger: "a man dunking a prisoner in a font".
 - Faults: water as pour/beads (pourDrops), never a rod; foe solid; 4 (gap between his arm and its body readable).
+
+# ===================== Batch 8 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Full codes avoided. Figure codes: DOWNSHOT (new), ACCUSE (2/2), PRESS (new), PIN (new). Four OBJECT cards, each its own
+# layout against the earlier six (lever diagonal, windlass horizontal device, tinder low box, quiver+upright bolt,
+# book+diagonal bolt, tall cranequin with a string V):
+#   ordeal_by_fire = the brand's face seen nearly head-on, a big glowing mark at the centre over a round bowl of coals;
+#   writ_of_accusation = a long scroll sweeping up across the whole card with a row of hanging seals;
+#   the_pricking = extreme close: a needle coming straight down out of the frame top onto a flat vellum scrap below;
+#   iron_collar = an open collar hanging from a chain out of the frame top, swinging on its hinge.
+# Figure-left/foe-right: accusing_shot (from a ledge, downward), recant (three figures). Reversed: under_oath,
+# prickers_needle. Base rig; Bulwark as the companion in recant.
+
+## pv_accusing_shot (Shot 8; all Ward lost; Confess; Exhaust) | DOWNSHOT (new) | figure-left, high ground
+- Chain: the Pursuivant stands on a stone ledge and looses steeply down at a foe below -> his far fist on the fore-end
+  still clenches the writ against the stock (parchment crushed in the fingers, its red seal swinging on its ribbon)
+  -> the bolt has struck the foe's ward (a curved see-through shell, bright rim) and broken it: branching cracks from
+  the hit, a hole, flakes falling -> the bolt in the foe's chest beyond.
+- Key: writ + bolt through a breaking ward. Stranger: "he shoots down through a sorcerer's shield, a warrant in his
+  fist". Faults: wards section (shell, cracks, flakes; no rings/stars); writ is paper (A.parchment: curl, thickness).
+
+## pv_recant (Ward stripped from the foe, given to the hero in front) | ACCUSE (2/2) | unmirrored, three figures
+- Chain: the Pursuivant (left) raises his writ at the foe (right) -> the foe's pale ward peels off it as flakes that
+  gather into ONE ribbon of pale light -> arcing over the gap -> settling over the shoulders of the Bulwark standing a
+  step ahead of him (a pale mantle forming there). Differs from name_the_witch (mirrored, foe alone).
+- 3D: the Bulwark a step ahead of him and clear of him and the foe (gaps both sides; FAULTS 4).
+- Key: the single stream from foe to companion. Stranger: "the witch's glow is being pulled off onto his friend".
+- Faults: one stream (soft, tapering, flakes at the source, no rainbow bands); wards section.
+
+## pv_ordeal_by_fire (Confess to Fire; 2 Fire) | OBJECT (brand face-on over a bowl of coals) | still life
+- Chain: a branding iron hangs just over an iron bowl of glowing coals -> we see its head nearly face-on: the
+  order's abbey-door mark in iron, glowing white at the centre to orange at its edges -> heat shimmer wavering above
+  it, sparks rising from the coals; its shank and wooden grip recede back and up out of the light.
+- Key: the glowing brand. Stranger: "a red-hot branding iron over coals".
+- Faults: embers orange (S.ember, fireO), never red; no glyph or letter (the badge shape only); ash grey, low.
+
+## pv_writ_of_accusation (all foes Confess, 3 rounds) | OBJECT (long sweeping scroll + seals) | still life
+- Chain: a long writ unrolls through the air in a rising sweep from its roll at the lower left to its free end at the
+  upper right -> ruled ink lines and red rubrics down it, its edges curling -> a dozen seals on ribbons hang from its
+  lower edge, each a lump of red wax with a stamped face, swinging at different angles (one still turning).
+- Key: the long writ with many seals. Stranger: "a huge official warrant with lots of wax seals".
+- Faults: paper not a board (A.parchment: curl, thickness, soft edge, folds); seals as lumps, not dots.
+
+## pv_the_pricking (Ward lost; Confess; heroes +1 Focus) | OBJECT (extreme close, needle straight down) | still life
+- Chain: a scrap of pale vellum lies flat across the lower card, corners curling, a dark mark on it -> the witch-
+  pricker's long needle comes straight down out of the frame top, its point just in the mark -> a bead of blood
+  swelling at the point, a tiny one on the vellum; the needle's thin shadow on the vellum.
+- Distinct from prickers_needle: no figure, no foe, motionless, close.
+- Key: the needle point and the bead of blood. Stranger: "a long needle pricking a bit of skin, a drop of blood".
+- Faults: blood wet (r2parts blood/bloodDrop), the bead small but readable at 117 px (crop close enough).
+
+## pv_under_oath (Confess; Deal 3) | PRESS (new: his far arm over and down onto a hand on a book) | reversed
+- Chain: a lectern between them with a closed iron-bound Bible (iron corners, clasps, the door badge on its cover) ->
+  the foe (left, cropped) has its gauntleted hand flat on the cover -> his far fist presses down on top of its hand.
+- The near arm stays low (the head is drawn over a raised near arm). Medium-close, cropped at the knees.
+- Key: two hands on the Bible. Stranger: "he makes it swear on the Bible". Faults: 2 (his fist ON its hand, contact
+  shadow); gauntlet as plated fingers in the foe's dark; book a thick closed volume, not a board.
+
+## pv_iron_collar (Confess; Stable; hero +1 Focus) | OBJECT (open collar hanging on a chain) | still life
+- Chain: a heavy iron confession collar hangs from a chain out of the frame top -> swung open on its hinge like a jaw
+  -> its inside edge worn bright where it has rubbed necks, the outside pitted with rust; the hasp hanging open with a
+  small padlock off it.
+- Key: the open collar. Stranger: "an open iron neck collar on a chain".
+- Faults: forged iron flat-faced bands with thickness, not rods (gallery robot claw); rust as texture on the form.
+
+## pv_prickers_needle (Deal 1; Ward lost; Confess) | PIN (new: both arms forward and down onto a held limb) | reversed
+- Chain: the Pursuivant (mirrored, right) holds a struggling foe's outstretched forearm by the wrist with his far fist
+  -> drives a long needle down into it with his near fist -> pale ward-light bleeds out of the wound (flakes and a
+  short wisp, the same pale as the wards), the foe recoiling.
+- Distinct from the_pricking (object close): two figures, motion, medium.
+- Key: the needle in the arm with light leaking out. Stranger: "he stabs a needle into a witch's arm and light leaks".
+- Faults: 4 (the foe's arm a clear limb across the gap, his fists ON it; foeArm); 2 (needle in his fist, solved).
+# Batch 8 status (2026-12-17): passed recant, writ_of_accusation, iron_collar, prickers_needle (1), ordeal_by_fire,
+# the_pricking (2). accusing_shot and under_oath at attempt 3 (writ as a band; book rebuilt in u,v with page block,
+# spine, corners; gauntlet laid flat in the cover plane, fist pressing on its back). New helpers this batch:
+# A.wardShell, A.goatLever (b6), A.xbow/xstring/drum/claw (b6). Batches 6-8 done: 64 of 105 pv cards drawn.

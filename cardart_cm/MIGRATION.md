@@ -7,8 +7,22 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0. Latest (2026-12-17 18:20, end of session 3) -- read this first
-- PRIORITY (Cole): the Pursuivant and Billman cards (no art) come first. Pursuivant 40 of 105 shipped; Billman 0 of 104.
+## 0. Latest (2026-12-18, end of session 4) -- read this first
+- Session 4 shipped Pursuivant batches 6, 7, 8 (24 cards; living-ink 44426700). Pursuivant 64 of 105; Billman 0 of 104.
+- Next pv batch 9 (data/cards.json order, no art yet): pv_no_sanctuary pv_stripped_bare pv_silence_the_caster
+  pv_witness_against_it pv_auto_da_fe pv_pursuivants_writ pv_book_of_names pv_incendiary_quarrel (41 left).
+- Stance codes FULL (2/2): ACCUSE CLOSE CLOSE-MECH CROUCH FG-CROP FIRE FLIGHT FOE-SIDE HIP KICK KNEEL LOAD LOW RAISE
+  RECOIL SIT SPAN; pavise cards used up (3). New codes still open: LEVER BENCH PORT HAUL STARE DUNK DOWNSHOT PRESS PIN
+  (1 each), OBJECT (no two share a layout; 10 object cards so far, layouts in plan_pv.md). Free codes are getting
+  scarce: plan wide shots, still lifes with a story beat, foe-side cameras, company cards.
+- Session 4 worked well: ONE helper kept warm across 3 batches (plan -> blockouts -> director approves with per-card
+  notes -> draw -> full-size review -> fix rounds). First-pass rate 3/8, 5/8, 4/8; every card passed by attempt 3.
+  The independent reviewer was not needed (the director drew nothing). New parts_pv helpers: xbow (hand-drawn bow
+  with cant/bend/loosed string), xstring, drum (gear-case), claw, goatLever, wardShell. Recurring faults (all in
+  cheat/pv.md section 7 + gallery/): props reading as other things (key-lever, loaf cushion, hilt poppet, cookie coals,
+  skull writ, slab book), hands meeting fist-to-fist, the rig's elbow-cop spikes in close crops, edge-on rig bows.
+- GitHub: the repo now redirects to ggllolubad/Ostium (pushes to the old URL still work).
+- PRIORITY (Cole): the Pursuivant and Billman cards (no art) come first.
 - Learning loop (Cole): AGENT_TASK "plan -> approve -> draw -> self-review". The helper sends plans plus blockouts; the
   director approves or redirects before drawing, then reviews every render at full size. Every rejection goes into
   cheat/FAULTS.md (or the calling's cheat sheet) + gallery/ (crop + one line); every fix that works goes into a shared
@@ -71,7 +85,8 @@
 | Vessel | 14 of 105 | 4 |
 | Shared | 2 of 45 | 2 |
 | World | 0 of 67 | 0 |
-| Pursuivant, Billman | 0 of 209 | 0 |
+| Pursuivant | 64 of 105 | 0 |
+| Billman | 0 of 104 | 0 |
 Remaining ids per calling: run the count in DIRECTOR.md's last section, or compare data/cards.json with
 ship_passed_paths.json + ship_rerender.json + ship_newids.txt (interim).
 

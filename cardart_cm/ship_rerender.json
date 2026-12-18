@@ -199,5 +199,13 @@
 "pv_siege_engine": "out/pv/pv_siege_engine.jpg",
 "pv_show_your_hand": "out/pv/pv_show_your_hand.jpg",
 "pv_searching_gaze": "out/pv/pv_searching_gaze.jpg",
-"pv_ordeal_by_water": "out/pv/pv_ordeal_by_water.jpg"
+"pv_ordeal_by_water": "out/pv/pv_ordeal_by_water.jpg",
+"pv_accusing_shot": "out/pv/pv_accusing_shot.jpg",
+"pv_recant": "out/pv/pv_recant.jpg",
+"pv_ordeal_by_fire": "out/pv/pv_ordeal_by_fire.jpg",
+"pv_writ_of_accusation": "out/pv/pv_writ_of_accusation.jpg",
+"pv_the_pricking": "out/pv/pv_the_pricking.jpg",
+"pv_under_oath": "out/pv/pv_under_oath.jpg",
+"pv_iron_collar": "out/pv/pv_iron_collar.jpg",
+"pv_prickers_needle": "out/pv/pv_prickers_needle.jpg"
 }
