@@ -19,7 +19,7 @@ module.exports = () => {
   P.inkDefs(C);
   // the camera closes in on the mechanism: everything is built at scale 1.2 and the whole layer then enlarged 1.3 about
   // a point chosen so the housing sits at the card's middle and the prod just above the bottom edge
-  const Z = 1.3, ZC = [161, 443]; C.raw(`<g transform="translate(${f(ZC[0] * (1 - Z))},${f(ZC[1] * (1 - Z))}) scale(${Z})">`);
+  const Z = 1.6, HC0 = [483, 399], TG = [540, 330]; C.raw(`<g transform="translate(${f(TG[0] - HC0[0] * Z)},${f(TG[1] - HC0[1] * Z)}) scale(${Z})">`);   // the housing (measured at 483,399 before the zoom) lands at TG
   const s = 1.2, HH = 101.28 * s, o = { at: [372, 352], scale: s, hide: ['crossbow'] };
   const R0 = A.hero(C, {}, o), pv = R0.J('torso');
   // the crank grip goes where his near fist can reach in front of his belt (measured: the fist reaches at most ~125 px

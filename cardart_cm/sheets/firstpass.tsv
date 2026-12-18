@@ -35,3 +35,11 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_windlass	2	pass	
 2026-12-17	pv	pv_silvered_quarrel	2	pass	
 2026-12-17	pv	pv_pavise	2	pass	
+2026-12-17	pv	pv_cranequin	1	pass	
+2026-12-17	pv	pv_name_the_witch	1	pass	
+2026-12-17	pv	pv_tinder	1	pass	
+2026-12-17	pv	pv_steady_hands	1	pass	
+2026-12-17	pv	pv_bodkin	1	pass	
+2026-12-17	pv	pv_yield_ground	1	pass	
+2026-12-17	pv	pv_broadhead	1	fail	wound at floor reads as bolt in ground
+2026-12-17	pv	pv_point_blank	1	fail	merged foe arms

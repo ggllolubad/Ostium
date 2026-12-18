@@ -64,9 +64,9 @@ const wrapD = d => ((d % 360) + 540) % 360 - 180;
 // fore-end exactly where it sits at rest (the hand turned to match). Returns { pose, R, B, d } (d: butt miss in px).
 // key point: o.key, 'butt' (default) or another bow point name ('wrist', 'nut') to place instead of the butt.
 const AC_FILE = '/home/claude/cardart_cm/out/pv/aim_cache.json'; let AC = null;
-function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-160, 40, 6], wrist = [-70, 70], far = true, bend = [-150, 5], step, score } = {}) {
+function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-160, 40, 6], wrist = [-70, 70], far = true, bend = [-150, 5], step, score, slides = [0, 0.15, 0.3, 0.45, 0.6] } = {}) {
   if (!AC) { try { AC = JSON.parse(fs.readFileSync(AC_FILE, 'utf8')); } catch (e) { AC = {}; } }
-  const ck = JSON.stringify([C.cardId || C.id, C.tilt, base, o, butt.map(v => Math.round(v)), deg, key, ua, fa, wrist, far, bend, score ? score.toString() : 0]);
+  const ck = JSON.stringify([C.cardId || C.id, C.tilt, base, o, butt.map(v => Math.round(v)), deg, key, ua, fa, wrist, far, bend, score ? score.toString() : 0, slides]);
   let res = AC[ck];
   if (!res) {
     let best = null;
@@ -91,7 +91,7 @@ function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-
       // the hand may slide back along the fore-end (toward the nut) by up to 0.8h when the arm cannot reach its rest place
       const L0 = Math.hypot(Ba.stir[0] - Ba.butt[0], Ba.stir[1] - Ba.butt[1]) / 4.1, ub = [Math.cos(a1), Math.sin(a1)];
       let bf = null, tgt;
-      for (const k of (far === 'fixed' ? [0] : [0, 0.15, 0.3, 0.45, 0.6])) {
+      for (const k of (far === 'fixed' ? [0] : slides)) {
         const tg = [Ba.butt[0] + (loc[0] * Math.cos(a1) - loc[1] * Math.sin(a1)) * s1 - ub[0] * k * L0, Ba.butt[1] + (loc[0] * Math.sin(a1) + loc[1] * Math.cos(a1)) * s1 - ub[1] * k * L0];
         let b = null;
         const tryF = (u, a) => {
@@ -169,7 +169,7 @@ Object.assign(module.exports, { blk, ellP, log });
 // keep: [from, to] distances back from the tip to draw (for a bolt through a body: draw the two visible lengths).
 function bolt(C, tip, dir, L = 140, { head = 'iron', w = 7, keep = [0, 1e9], vane = '#c8b48a', shaft = '#a8824e', halo = 0 } = {}) {
   const l = Math.hypot(dir[0], dir[1]), an = Math.atan2(dir[1] / l, dir[0] / l) * 180 / Math.PI;
-  const H = head === 'heavy' ? L * 0.26 : L * 0.2, hw = head === 'heavy' ? w * 1.55 : w * 1.15, cid = 'bk' + C.id_();
+  const H = head === 'heavy' ? L * 0.26 : head === 'broad' ? L * 0.24 : L * 0.2, hw = head === 'heavy' ? w * 1.55 : head === 'broad' ? w * 2.6 : w * 1.15, cid = 'bk' + C.id_();
   P.at(C, tip, an, 1, C2 => {
     C2.def(`<clipPath id="${cid}"><rect x="${-keep[1]}" y="-60" width="${keep[1] - keep[0]}" height="120"/></clipPath>`);
     C2.raw(`<g clip-path="url(#${cid})">`);
@@ -189,8 +189,9 @@ function bolt(C, tip, dir, L = 140, { head = 'iron', w = 7, keep = [0, 1e9], van
     const met = head === 'silver' ? { b: '#c8ced2', d: '#6a7278', l: '#ffffff' } : { b: '#949aa0', d: '#3a3f44', l: '#e8ecf0' };
     const sk = -H, sock = `M${sk - 4},${-r * 1.05}L${sk + H * 0.35},${-hw * 0.62}L${sk + H * 0.35},${hw * 0.62}L${sk - 4},${r * 1.05}Z`;
     C2.cel(sock, met.d, { w: 2.2, tone: 0.1, hatch: 0, rough: false });
-    const pt = `M${sk + H * 0.32},${-hw}L0,0L${sk + H * 0.32},${hw}Z`;
-    C2.cel(pt, met.b, { w: 2.4, tone: 0.08, hatch: 0, rough: false, shadow: `M${sk + H * 0.32},0L0,0L${sk + H * 0.32},${hw}Z` });
+    // a broadhead: a wide flat blade, its two edges running back from the point to barbs swept back past the socket
+    const pt = head === 'broad' ? `M${sk - H * 0.18},${-hw}L${sk + H * 0.3},${-hw * 0.55}L0,0L${sk + H * 0.3},${hw * 0.55}L${sk - H * 0.18},${hw}L${sk + H * 0.1},${r * 1.1}L${sk + H * 0.1},${-r * 1.1}Z` : `M${sk + H * 0.32},${-hw}L0,0L${sk + H * 0.32},${hw}Z`;
+    C2.cel(pt, met.b, { w: 2.4, tone: 0.08, hatch: 0, rough: false, shadow: `M${sk - H * 0.3},0L0,0L${sk - H * 0.3},${hw * 1.2}Z` });
     C2.raw(`<path d="M${sk + H * 0.36},${-hw * 0.82}L${-2},${-0.6}" stroke="${met.l}" stroke-width="${head === 'silver' ? 2 : 1.4}" opacity="0.95"/><path d="M${sk + H * 0.34},0L-1,0" stroke="${met.d}" stroke-width="1" opacity="0.8"/>`);
     if (head === 'heavy') C2.raw(`<path d="M${sk + H * 0.06},${-hw * 0.6}L${sk + H * 0.06},${hw * 0.6}" stroke="${INK}" stroke-width="1.6"/>`);
     C2.raw('</g>');

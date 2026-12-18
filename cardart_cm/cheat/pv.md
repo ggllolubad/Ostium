@@ -70,3 +70,8 @@
   of his hands it reads as a club (prod edge-on): for a nose-down or broadside bow, draw the bow yourself.
 - Mirrored figures: reach and aim now handle mirror:true (reach's elbow/shoulder checks flip x; aim turns the wrist the
   other way). Aim a mirrored bow with deg ~ 180 (pointing left). Clear stale cache entries after such a fix.
+- Batch 2 notes: parts_pv fbar (flat bar with volume: face gradient, thickness strip, lit edge, dents/grain), rivet,
+  parchment (writ: curl, fold, ink strokes, wax seal on a ribbon), bolt head 'broad' (barbed). aim() takes `slides`
+  (how far back along the fore-end the far hand may go; Point Blank needed 1.2). The rig draws the bow BEHIND his head:
+  a bow raised before the face needs R.over(['crossbow','hand_f']) then R.over(['hand_n']). Rig eye in the head frame
+  [357,199], mouth [380,238]. A far figure's head goes at the near figure's head height (eye-level camera).
