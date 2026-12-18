@@ -101,3 +101,4 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - B3: hem as a striped curtain; grey see-through foe; straight FWD arm; flat pale stones; Duelist stabbing; fists
   hovering over a rim.
 - B4: heptagram ward circle (occult); quiver as a cardboard tube.
+- B6: goat's-foot lever drawn small and hanging read as a key/tongs (needs the forked hooked claw, bright, drawn up and forward); a pad with scalloped bulges read as a loaf (one smooth dome, cords only dimple it); a prod lying flat read as a stick (turn it so its curve and string show); a bolt with its vanes over a board's face read as lying across it (keep it in the gap, hide it behind the far board, show it again into the foe); a nose-up bow read as a spear and a bolt along the tiller got lost (level bow, pale vanes, the bolt above the groove); rig elbow-cop points read as horns/thorns at close crops (mask them out at the measured elbow, soft edge).

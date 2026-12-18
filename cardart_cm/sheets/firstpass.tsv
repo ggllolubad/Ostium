@@ -76,3 +76,17 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_wind_and_hold	1	pass	
 2026-12-17	pv	pv_volley	1	pass	
 2026-12-17	pv	pv_arbalest_bolt	1	pass	
+2026-12-17	pv	pv_kill_zone	1	fail	lever read as key/tongs, hanging not drawn
+2026-12-17	pv	pv_cranked_tight	1	pass	
+2026-12-17	pv	pv_through_and_through	1	pass	
+2026-12-17	pv	pv_steady_the_stock	1	fail	prod edge-on stick; cushion loaf; cop spike horn
+2026-12-17	pv	pv_siege_quarrel	1	fail	bolt lying across the left board (depth); no grip on shield
+2026-12-17	pv	pv_bolt_after_bolt	1	fail	nose-up bow read as spear; bolt 2 lost along tiller
+2026-12-17	pv	pv_cranequin_drill	1	pass	
+2026-12-17	pv	pv_deep_draw	1	fail	elbow-cop points read as thorns
+2026-12-17	pv	pv_kill_zone	2	fail	lever claw over his face/hood, handle tangled with the bow
+2026-12-17	pv	pv_steady_the_stock	2	pass	
+2026-12-17	pv	pv_siege_quarrel	2	pass	
+2026-12-17	pv	pv_bolt_after_bolt	2	pass	
+2026-12-17	pv	pv_deep_draw	2	pass	
+2026-12-17	pv	pv_kill_zone	3	pass	

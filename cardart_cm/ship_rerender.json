@@ -183,5 +183,13 @@
 "pv_windlass_turn": "out/pv/pv_windlass_turn.jpg",
 "pv_wind_and_hold": "out/pv/pv_wind_and_hold.jpg",
 "pv_volley": "out/pv/pv_volley.jpg",
-"pv_arbalest_bolt": "out/pv/pv_arbalest_bolt.jpg"
+"pv_arbalest_bolt": "out/pv/pv_arbalest_bolt.jpg",
+"pv_kill_zone": "out/pv/pv_kill_zone.jpg",
+"pv_cranked_tight": "out/pv/pv_cranked_tight.jpg",
+"pv_through_and_through": "out/pv/pv_through_and_through.jpg",
+"pv_steady_the_stock": "out/pv/pv_steady_the_stock.jpg",
+"pv_siege_quarrel": "out/pv/pv_siege_quarrel.jpg",
+"pv_bolt_after_bolt": "out/pv/pv_bolt_after_bolt.jpg",
+"pv_cranequin_drill": "out/pv/pv_cranequin_drill.jpg",
+"pv_deep_draw": "out/pv/pv_deep_draw.jpg"
 }

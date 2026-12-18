@@ -521,3 +521,91 @@ function rubbleWall(C, wx0, wx1, topAt, floorY, seed = 13) { let z = seed; const
   for (const [x, w, h] of [[wx0 - 60, 54, 30], [wx0 - 10, 34, 18], [wx1 + 20, 30, 16]]) stone(x, x + w, floorY - h, floorY + 4);
 }
 module.exports.rubbleWall = rubbleWall;
+// ===================== batch 6 helpers =====================
+// xbow: a crossbow drawn by hand off the aiming line (nose-down, nose-up, diagonal, lying, foot-drawn), so its prod can
+// be seen at an angle. butt, nose: card points of the tiller's ends. cant: how much of the prod's true span shows across
+// the tiller (1 = broadside, ~0.5 = seen 30 deg off its edge); side flips which way the prod's near half lies. bend: how
+// far the prod tips are pulled back toward the butt (px). strTo: where the string meets (default the nut); string false
+// for none. k: size (1 = the rig's bow at scale ~1.2). Returns the tiller frame T(a, b) (a px along from the butt, b px
+// across), the tips, the prod centre, the nut point, u, n, L.
+function xbow(C, butt, nose, { k = 1, cant = 0.85, bend = 34, side = 1, nutAt = 0.6, strTo, string = true, loosed = false, pdir, stir = true, tiller = true, prodOnly = false, seed = 3 } = {}) {
+  const L = Math.hypot(nose[0] - butt[0], nose[1] - butt[1]), u = [(nose[0] - butt[0]) / L, (nose[1] - butt[1]) / L], n = [-u[1] * side, u[0] * side];
+  const T = (a, b = 0) => [butt[0] + u[0] * a + n[0] * b, butt[1] + u[1] * a + n[1] * b];
+  const ctr = T(L - 16 * k), span = 128 * k, prod = [];
+  const pd = pdir || [n[0] * cant, n[1] * cant];
+  for (let i = 0; i <= 14; i++) { const t = i / 7 - 1; prod.push([ctr[0] + pd[0] * span * t - u[0] * bend * Math.pow(Math.abs(t), 1.6), ctr[1] + pd[1] * span * t - u[1] * bend * Math.pow(Math.abs(t), 1.6)]); }
+  const tipA = prod[0], tipB = prod[14], nutP = T(L * nutAt), sTo = strTo || nutP;
+  const strD = (a, b) => { C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#2e2416" stroke-width="${f(7 * k)}" stroke-linecap="round"/><path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#cbbd98" stroke-width="${f(4.4 * k)}" stroke-linecap="round"/>`);
+    const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]), nn = [-d[1] / l * 2.6 * k, d[0] / l * 2.6 * k]; for (let i = 1; i < l / (11 * k); i++) { const q = lerp2(a, b, i * 11 * k / l); C.raw(`<path d="M${f(q[0] - nn[0])},${f(q[1] - nn[1])}L${f(q[0] + nn[0] + d[0] / l * 3)},${f(q[1] + nn[1] + d[1] / l * 3)}" stroke="#6a5a3a" stroke-width="1" opacity="0.8"/>`); } };
+  if (!prodOnly && stir) { const s0 = T(L - 4 * k, 16 * k * cant), s1 = T(L - 4 * k, -16 * k * cant), tp = T(L + 46 * k);
+    fbar(C, [s0, T(L + 30 * k, 20 * k * cant), lerp2(T(L + 30 * k, 20 * k * cant), tp, 0.7), tp, lerp2(T(L + 30 * k, -20 * k * cant), tp, 0.7), T(L + 30 * k, -20 * k * cant), s1], 9 * k, { pal: PAL.iron, t: 3 * k }); }
+  if (!prodOnly && tiller) {
+    fbar(C, [T(-4 * k), T(L * 0.35), T(L * 0.75), T(L + 6 * k)], [23 * k, 22 * k, 19 * k, 17 * k], { pal: PAL.wood, t: 6 * k, grain: 6, seed });
+    fbar(C, [T(-6 * k), T(10 * k)], 25 * k, { pal: { base: '#2a2420', dark: '#120e0c', lite: '#6a5e56', edge: '#a89a8a' }, t: 7 * k });   // horn butt-plate
+    C.raw(`<path d="M${f(T(L * nutAt + 10 * k)[0])},${f(T(L * nutAt + 10 * k)[1])}L${f(T(L - 20 * k)[0])},${f(T(L - 20 * k)[1])}" stroke="#1a0e06" stroke-width="${f(3.4 * k)}" opacity="0.8"/>`);   // the groove
+    fbar(C, [T(L * nutAt - 4 * k, 15 * k), T(L * 0.25, 22 * k), T(L * 0.12, 20 * k)], 7 * k, { pal: PAL.iron, t: 2 * k });   // trigger lever under the stock
+    for (const a of [L * 0.3, L * 0.82]) fbar(C, [T(a, -12 * k), T(a, 12 * k)], 5 * k, { pal: PAL.iron, t: 0 });   // iron bands
+  }
+  if (string && !prodOnly && !loosed) strD(tipA, sTo);
+  fbar(C, prod, prod.map((_, i) => (17 - 8 * Math.abs(i / 7 - 1)) * k), { pal: PAL.steel, t: 5 * k, dents: 3, seed: seed + 2 });
+  for (const tp of [tipA, tipB]) C.raw(`<circle cx="${f(tp[0])}" cy="${f(tp[1])}" r="${f(4.5 * k)}" fill="#3a3e42" stroke="${INK}" stroke-width="1.6"/>`);
+  if (string && !prodOnly) { if (loosed) strD(tipA, tipB); else strD(tipB, sTo); }
+  if (!prodOnly) { for (let i = 0; i < 6; i++) { const a = T(L - 30 * k + i * 6 * k, -13 * k), b = T(L - 34 * k + i * 6 * k, 13 * k); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#3a3020" stroke-width="${f(5 * k)}"/><path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#cbbd98" stroke-width="${f(3 * k)}"/>`); }   // hemp bridle
+    const np = nutP; C.raw(`<circle cx="${f(np[0])}" cy="${f(np[1])}" r="${f(8 * k)}" fill="#d8ccb0" stroke="${INK}" stroke-width="2"/><path d="M${f(np[0] - 3 * k)},${f(np[1] - 4 * k)}A${f(5 * k)},${f(5 * k)} 0 0 1 ${f(np[0] + 5 * k)},${f(np[1])}" stroke="#fff6e0" stroke-width="1.6" fill="none"/>`); }
+  return { T, u, n, L, tipA, tipB, ctr, nutP, prod, span: span * cant };
+}
+// the string between two points (whipped hemp), for strings a card routes itself (through a claw's hooks, to fists)
+function xstring(C, pts, k = 1) { const d = 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L');
+  C.raw(`<path d="${d}" stroke="#2e2416" stroke-width="${f(7 * k)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#cbbd98" stroke-width="${f(4.4 * k)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#f4ead0" stroke-width="${f(1.2 * k)}" fill="none" opacity="0.6" transform="translate(0,-${f(1.2 * k)})"/>`); }
+// a squat iron drum (a cranequin's gear-case) seen three-quarter: face ellipse at c (rx = R*sq, ry = R), its body running
+// back along bv (the drum's depth, toward the shadow side), riveted bands round it. Returns face points by angle.
+function drum(C, c, R, { sq = 0.62, bv = [-0.55, 0.08], rivets = 9, rot = 0 } = {}) {
+  const r = rot * Math.PI / 180, E = (cc, t, s = 1) => { const x = Math.cos(t) * R * sq * s, y = Math.sin(t) * R * s; return [cc[0] + x * Math.cos(r) - y * Math.sin(r), cc[1] + x * Math.sin(r) + y * Math.cos(r)]; };
+  const b = [c[0] + bv[0] * R, c[1] + bv[1] * R], N = 40, ring = (cc, s = 1) => Array.from({ length: N }, (_, i) => E(cc, i / N * Math.PI * 2, s));
+  const Dp = a => 'M' + a.map(p => f(p[0]) + ',' + f(p[1])).join('L') + 'Z';
+  // body: the hull between the back rim and the face rim (back half of the back ellipse + the face's far side)
+  const back = ring(b), face = ring(c), hull = [];
+  for (let i = 0; i < N; i++) { const t = i / N * Math.PI * 2; if (Math.cos(t) <= 0.02) hull.push(back[i]); }
+  const top = E(c, -Math.PI / 2), bot = E(c, Math.PI / 2), hullP = [E(b, -Math.PI / 2), ...hull.slice().reverse().filter(() => true), E(b, Math.PI / 2), bot, top];
+  const gid = 'dr' + C.id_(); C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(b[0] - R * sq)}" y1="${f(c[1] - R)}" x2="${f(c[0])}" y2="${f(c[1] + R)}"><stop offset="0" stop-color="#121416"/><stop offset="0.6" stop-color="#34383c"/><stop offset="1" stop-color="#1c1e20"/></linearGradient>`);
+  C.raw(`<path d="${Dp(back)}" fill="#0e1012" stroke="${INK}" stroke-width="3"/>`);
+  C.raw(`<path d="${Dp([E(b, -Math.PI / 2), ...ring(b).filter((_, i) => Math.cos(i / N * Math.PI * 2) < 0).sort((p, q) => p[1] - q[1]), E(b, Math.PI / 2), bot, ...face.filter((_, i) => Math.cos(i / N * Math.PI * 2) < 0).sort((p, q) => q[1] - p[1]), top])}" fill="url(#${gid})" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`);
+  // a forged band round the body, half way back, with rivets where it is seen
+  const mid = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], bandL = ring(mid).filter((_, i) => Math.cos(i / N * Math.PI * 2) < 0).sort((p, q) => p[1] - q[1]);
+  C.raw(`<path d="M${bandL.map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#0a0b0c" stroke-width="${f(R * 0.16)}" fill="none"/><path d="M${bandL.map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#4a4e52" stroke-width="${f(R * 0.11)}" fill="none"/>`);
+  for (let i = 1; i < bandL.length - 1; i += 3) rivet(C, bandL[i], R * 0.045, '#5a5f64');
+  // the face: dished iron, lit toward the upper right, a raised rim, rivets round it
+  const fid = 'df' + C.id_(); C.def(`<radialGradient id="${fid}" cx="0.66" cy="0.3" r="0.8"><stop offset="0" stop-color="#a4aab0"/><stop offset="0.45" stop-color="#565b60"/><stop offset="1" stop-color="#1e2022"/></radialGradient>`);
+  C.raw(`<path d="${Dp(face)}" fill="url(#${fid})" stroke="${INK}" stroke-width="3.4"/><path d="${Dp(ring(c, 0.8))}" fill="none" stroke="#24272a" stroke-width="${f(R * 0.05)}"/><path d="M${ring(c, 0.97).slice(26, 40).map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#e8ecf0" stroke-width="${f(R * 0.03)}" fill="none" opacity="0.85"/>`);
+  for (let i = 0; i < rivets; i++) rivet(C, E(c, i / rivets * Math.PI * 2 + 0.2, 0.89), R * 0.05);
+  return { E: (t, s) => E(c, t, s), back: b, top, bot };
+}
+// a forged claw (a cranequin's or a goat's-foot's): a neck from `root` along u, then a crossbar and two J-hooks whose bowls
+// hold the string; returns the two bowl points (the string runs through them).
+function claw(C, root, u, w = 70, { k = 1, neck = 40 } = {}) {
+  const n = [-u[1], u[0]], P = (a, b) => [root[0] + u[0] * a + n[0] * b, root[1] + u[1] * a + n[1] * b];
+  fbar(C, [P(0, 0), P(neck, 0)], 22 * k, { pal: PAL.iron, t: 5 * k, dents: 1 });
+  fbar(C, [P(neck, -w / 2), P(neck + 4 * k, 0), P(neck, w / 2)], 20 * k, { pal: PAL.iron, t: 5 * k, dents: 2, seed: 4 });
+  const bowls = [];
+  for (const sg of [-1, 1]) { const pts = [P(neck, sg * w / 2), P(neck + 26 * k, sg * (w / 2 + 4 * k)), P(neck + 40 * k, sg * (w / 2 - 4 * k)), P(neck + 34 * k, sg * (w / 2 - 16 * k)), P(neck + 22 * k, sg * (w / 2 - 18 * k))];
+    fbar(C, pts, [16 * k, 15 * k, 13 * k, 11 * k, 9 * k], { pal: PAL.iron, t: 4 * k, seed: 6 + sg }); bowls.push(P(neck + 32 * k, sg * (w / 2 - 4 * k))); }
+  rivet(C, P(neck, 0), 6 * k);
+  return { bowls, P };
+}
+Object.assign(module.exports, { xbow, xstring, drum, claw, PAL, fbar, rivet });
+// a goat's-foot lever (his spanning tool) held at `grip`, pointing along dir, L px from the grip to the fork's root:
+// a long flat forged handle with a ring end behind the fist; at its head the forked double claw (the "goat's foot"):
+// two broad flat prongs splitting from the handle, each bent into a hooked toe, a pivot hole in each, a cross-pin at
+// the fork's root. Bright steel so it reads against his dark coat.
+function goatLever(C, grip, dir, L = 160, { k = 1 } = {}) {
+  const l = Math.hypot(dir[0], dir[1]), u = [dir[0] / l, dir[1] / l], n = [-u[1], u[0]], Q = (x, y) => [grip[0] + u[0] * x + n[0] * y, grip[1] + u[1] * x + n[1] * y];
+  const pal = { base: '#8a9096', dark: '#2a2d30', lite: '#d8dee4', edge: '#f4f8fa' };
+  C.raw(`<circle cx="${f(Q(-46 * k, 0)[0])}" cy="${f(Q(-46 * k, 0)[1])}" r="${f(10 * k)}" fill="none" stroke="${INK}" stroke-width="${f(7 * k)}"/><circle cx="${f(Q(-46 * k, 0)[0])}" cy="${f(Q(-46 * k, 0)[1])}" r="${f(10 * k)}" fill="none" stroke="#a8aeb4" stroke-width="${f(3.6 * k)}"/>`);
+  fbar(C, [Q(-36 * k, 0), Q(0, 0), Q(L * 0.6, 0), Q(L, 0)], [11 * k, 13 * k, 12 * k, 14 * k], { pal, t: 4 * k, dents: 3, seed: 21 });
+  for (const sg of [-1, 1]) { const pts = [Q(L - 4 * k, sg * 3 * k), Q(L + 20 * k, sg * 12 * k), Q(L + 42 * k, sg * 18 * k), Q(L + 58 * k, sg * 21 * k), Q(L + 63 * k, sg * 30 * k), Q(L + 56 * k, sg * 38 * k)];
+    fbar(C, pts, [13 * k, 14 * k, 14 * k, 12 * k, 10 * k, 7 * k], { pal, t: 4 * k, dents: 1, seed: 22 + sg });
+    const h = Q(L + 32 * k, sg * 15 * k); C.raw(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(3.4 * k)}" fill="#141618" stroke="${INK}" stroke-width="1.2"/>`); }
+  rivet(C, Q(L + 4 * k, 0), 6 * k, '#6a7076');
+  return { head: Q(L + 60 * k, 0), Q };
+}
+Object.assign(module.exports, { goatLever });

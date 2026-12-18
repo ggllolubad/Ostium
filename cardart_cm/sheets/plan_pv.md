@@ -366,3 +366,106 @@
 - The Arbalester path rig (heavier steel-prodded bow) mirrored at the right: the arbalest kicks in his arms as the bolt
   leaves: torso rocked back, the muzzle kicked up, the string slapping forward, his hat brim lifted by it -> a heavy
   bolt leaving toward a foe off the left edge (or striking a foe at the left). Key: the weapon's kick.
+
+# ===================== Batch 6 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# All 8 are Arbalester-path cards; blockouts use the base rig as batches 1-5 did (only arbalest_bolt used
+# pursuivant_arbalester). Director to say if any should switch (the Arbalester rig carries a cranequin and a bandolier).
+# Figure-left/foe-right: kill_zone (medium) only; siege_quarrel has him small and deep at the left with the foe huge in
+# the foreground (depth layout, not side by side). Reversed: through_and_through, bolt_after_bolt. No foe: cranked_tight,
+# steady_the_stock, cranequin_drill, deep_draw. No pavise. Full codes avoided; 2/2 used: LOW, RECOIL, LOAD.
+# New codes: LEVER, BENCH, PORT, SUPINE. Every crossbow seen off the aiming line (nose-down, nose-up, diagonal, lying,
+# foot-drawn) is drawn by me with fbar, canted so the prod shows broadside (the rig's bow there reads as a club).
+
+## pv_kill_zone (Shot 5, Pierce 4; if the Pierce kills, Span + Prime 2) | LEVER (new) | figure-left, medium
+- Chain: the Pursuivant (left, full, s 0.78) has loosed -> one bolt through foe 1's chest (entry hole + torn exit, A.tear)
+  -> into foe 2 standing in line behind it, which crumples to its knees, dead -> he is already reaching back with his near
+  fist to the goat's-foot lever on his own belt (the rig's lever, measured), the bow lowered nose-down in his far fist.
+- 3D: foe 1 two strides off, foe 2 a stride behind it and further right (deeper, darker, smaller, clear gap); the bolt
+  line runs at chest height through both. My bow hangs canted in the far fist (prod broadside), not resting on the floor
+  (that would read as spanning).
+- Key: two foes on one bolt line, the far one falling. Stranger: "one bolt through two men; he's already reloading".
+- Faults: 4 (foe 2 darker, back:true, gap, its eyes clear of foe 1); 2 (near fist ON the lever handle, the lever drawn
+  over the hip, R.over); foe 2 crumpling needs a one-card pose (knees buckling, head dropping), not the 'kneel' blob.
+
+## pv_cranked_tight (Span; Thrift if already Spanned) | OBJECT (tall vertical cranequin) | still life
+- Chain: the cranequin floats alone, tilted 8 deg -> crank swung out at the right (flat forged arm, turned wooden grip)
+  -> the rack wound right through the housing (its tail standing far out of the top, the last tooth at the pinion, the
+  pawl dropped in it, a hard glint of strain there) -> the claw jammed against the housing mouth, holding the bowstring
+  drawn up into a hard V from the two lower corners (Span; "tight").
+- Distinct from the other objects (lever diagonal, windlass horizontal, quiver+bolt, book, tinder): tall, alone, V string.
+- Key: housing + rack + V string. Stranger: "a geared crank pulling a bowstring tight".
+- Faults: gallery bad_cad_primitives (housing a lathe drum with a gear window, rivets, a forged band; per-face shade,
+  no even fills); bad_robot_claw (claw = flat forged hook); rack teeth small on its edge so it is not a saw; cord loop as
+  rope with lay (S.rope).
+
+## pv_through_and_through (Shot 8, Pierce all 4) | LOW (2/2, rig's low ready, after the loose) | reversed, wide
+- Chain: the Pursuivant (mirrored, right, in the passage mouth, s 0.6) has just loosed -> one bolt on a level line at
+  chest height -> through four hooded foes in single file down a narrow vaulted passage (each an entry hole and a torn
+  exit on the same straight line, each jolted, one doubling over) -> the bolt leaving the last foe and striking the end
+  wall (stone chips).
+- 3D: side-on cutaway: a low brick vault just over their hoods, the back wall close behind them, the floor fading. Foes
+  at one depth, spaced with clear gaps (x 170/375/575/775).
+- Key: four bodies on one straight line. Stranger: "one bolt through a whole line of men in a tunnel".
+- Faults: 4 (gaps; heights and poses varied so they are not a repeated asset); 5 (holes big enough at 117 px: torn cloth
+  rims + light through); not a repeat of patient_aim (him at the right, standing, the passage frames it); 8 floor fade.
+
+## pv_steady_the_stock (Rite: Shots gain Pierce 2) | BENCH (new) | close, reversed, no foe
+- Chain: the Pursuivant (mirrored, right, waist-up, upright, head down at his work) -> his near fist pulls tight the last
+  turn of waxed cord lashing a padded cheek-rest (a fat roll of faded red vestment with a gold orphrey stripe, a tuft of
+  his own dark hair escaping its seam) onto the butt -> his far fist presses the tiller flat by the new sight (a small
+  iron leaf with a peep hole pinned upright behind the nut, a bright filed edge). The bow lies on a plank bench at hip
+  height, prod at the far left lying flat (a foreshortened arc).
+- Key: the pad being lashed on + the sight. Stranger: "a man fitting a padded rest to his crossbow at a bench".
+- Fix from blockout: zoom in (s ~1.5) so the pad and sight are ~150 px and among the largest shapes; arms stay bent.
+- Faults: 1 (pad must read as cloth: soft lumpy roll, weave, stitched seam, the stripe following its curve, cord turns
+  biting into it; not a sausage); 2 (fists on cord/tiller, R.over); bench a real plank (grain, worn lit front edge,
+  contact shadow under the bow); not clean_the_lock (seated, lap) nor steady_hands (head over a raised bow).
+
+## pv_siege_quarrel (Shot 13, Pierce 4) | RECOIL (2/2, small in depth) | depth: foe huge foreground right, him small left
+- Chain: the Pursuivant (small, left, mid-distance) has loosed, the bow kicked up -> a bolt as thick as a thumb (heavy
+  square head, leather vanes) on a trail that widens toward us -> has split the foe's plank shield down the grain into
+  two halves bursting apart (splinters, a snapped batten) -> its head driven on into the foe's chest behind; the foe
+  rocked back.
+- 3D: the foe a step from the camera (waist-up, h ~880, deliberate), the shield on its near forearm (foeArm, grip
+  solved); the bolt's line from his measured muzzle to the split point.
+- Key: the split shield + the huge bolt. Stranger: "a giant bolt smashing a shield in half".
+- Faults: 1 (shield: boards with edge thickness, iron rim, battens, nails; splits along the grain, never a flat sign);
+  5 (no stock burst over the foe's eyes; the eyes stay visible above the shield); 4 (him well clear of the foe).
+
+## pv_bolt_after_bolt (Shot 5, Pierce 2; next Shot -1) | LOAD (2/2; new silhouette: bow nose-up) | reversed, medium
+- Chain: the Pursuivant (mirrored, right, full, s 0.8) has loosed -> his first bolt strikes home in the foe's chest at
+  the left (foe jolted back) -> he has already swung the bow up nose-first, butt at his belt in his near fist, and with
+  his far fist drops the next bolt into the groove from above (head at the nut, tail in his fingers), eyes on the foe,
+  not the bow (practised).
+- Differs from wind_and_hold (level bow, head bent to it, no foe): bow near-vertical ahead of the face, head up, foe hit.
+- Key: two bolts at once, one landing, one going in. Stranger: "he's loading the next bolt while the first one hits".
+- Faults: my bow (canted, prod showing) ahead of the face, not hidden behind the head (rig quirk); far fist round the
+  bolt's tail (R.over); 5 (impact small, foe eyes visible).
+
+## pv_cranequin_drill (Span; Span again if it can) | PORT (new) | unmirrored, medium, no foe
+- Chain: the Pursuivant, drilling for speed -> the bow held diagonally across his front (butt low at his near hip, nose
+  up past his far shoulder in his far fist; the bow in his front plane so the cross shape and the bent prod read) -> the
+  cranequin hooked on the butt, his near fist whirling its crank (two soft motion arcs, a faint after-image of the grip)
+  -> the rack running up the tiller, the claw dragging the string nearly to the nut -> two loaded bolts laid ready on a
+  barrel head at the right (the second Span waits; replaces the brief's pavise).
+- Fix from blockout: lower the nose (prod ends ahead of his chin, not over the hat).
+- Key: the cranequin being cranked. Stranger: "a man cranking a crossbow with a geared winch, fast".
+- Faults: bad_cad_primitives (cranequin and barrel shaded per face, staves and hoops); motion arcs soft dry-brush, no
+  dashed lines or glyphs; not cranequin (nose-down, cropped at the knees).
+
+## pv_deep_draw (Shot 6 +2 per card played, Pierce 2) | SUPINE (new) | wide, no foe (as overdraw)
+- Chain: the Pursuivant -> lies on his back on the floor, both soles braced on the steel prod either side of the stock
+  -> hauls the string with both fists to his breastbone, past the nut (the deep draw) -> the prod bent hard into a deep
+  curve, creaking: a pale strain line along its belly and dust shaken off it. His hat lies beside his head.
+- 3D: free rotation -84 (head left, face up); the rig's 35-deg chest turn becomes a camera ~35 deg above him, so the prod
+  (across his body) shows as an upright arc at ~0.57 of its length; the tiller from his feet to his chest. Back on the
+  floor with a contact shadow (blockout floats: lift/drop to the measured back line).
+- Key: the bow drawn with the whole body. Stranger: "a man lying on his back pulling a huge crossbow with his feet".
+- Risk: an odd pose; fallback if it does not read: CLOSE-MECH 2/2 on the nut with the string drawn past it.
+- Faults: 2 (soles ON the prod, fists round the string, R.over); 1 (prod must read as a bent bow, not a hoop: taper,
+  lit edge, bridle turns at the stock); 8 floor fade.
+# Batch 6 drawing notes (2026-12-17): deep_draw went SIT (seated, director's redirect) -> did not read (the rig's front
+# coat skirts ride on the thighs; with them skipped the legs show, but a bow along the shins shows its prod end-on and
+# overlaps the tiller) -> fell back to CLOSE-MECH (2/2) as allowed: top view of the bow across the card, prod broadside
+# bent deep, string hauled by his fist past the nut over a row of iron catches into the last, strain lines and flakes.
+# New parts_pv helpers: xbow (hand-drawn crossbow with cant/pdir/bend/loosed), xstring, drum (3/4 gear-case), claw.

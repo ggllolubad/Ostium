@@ -1,0 +1,97 @@
+pv_volley rn 11.7 head 429,112,567,248
+pv_volley rn 11.7 head 429,112,567,248
+pv_kill_zone bo rn 3.6 rf 6.5 lever 216,349 F1 674,319 F2 902,438
+pv_siege_quarrel bo d 1.1 m 371,218 F 976,462
+pv_siege_quarrel bo d 1.1 m 371,218 F 925,464
+pv_bolt_after_bolt bo d 1.6 rf 3.7 nut 731,123 head 745,36,896,185
+pv_siege_quarrel bo d 1.1 m 371,218 F 785,464
+pv_bolt_after_bolt bo d 1.7 rf 2.2 nut 681,147 head 745,36,896,185
+pv_steady_the_stock bo rn 11.9 rf 11.7 head 713,77,997,357
+pv_cranequin_drill bo rf 1.7 rn 5.3 butt 708,320
+pv_deep_draw bo rf 2.9 rn 3.2 feet 700,272 head 250,315,398,463
+pv_steady_the_stock bo rn 9.8 rf 14.9 head 542,150,915,509
+pv_cranequin_drill bo rf 3.9 rn 4.3 butt 412,336
+pv_steady_the_stock bo rn 5.9 rf 56.9 head 708,130,910,349
+pv_steady_the_stock bo rn 11.3 rf 1.7 head 708,130,910,349
+pv_kill_zone bo rn 3.6 rf 6.5 lever 216,349 F1 674,319 F2 902,438
+pv_steady_the_stock bo rn 11.3 rf 1.7 head 708,130,910,349
+pv_siege_quarrel bo d 1.1 m 371,218 F 785,464
+pv_bolt_after_bolt bo d 1.7 rf 2.2 nut 681,147 head 745,36,896,185
+pv_cranequin_drill bo rf 3.9 rn 4.3 butt 412,336
+pv_deep_draw bo rf 2.9 rn 3.2 feet 700,272 head 250,315,398,463
+pv_cranked_tight bowls 509,432,443,423 vs 446,422,507,430 hub 590,262
+pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
+pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 623,304 q1 737,360 e2 791,387 nose 391,447 head 222,50,368,195
+pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 622,305 q1 737,356 e2 899,428 nose 391,447 head 222,50,368,195
+pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_through_and_through y 360 holes 168/68 397/290 631/556 790/692 head 920,152,1033,264
+pv_through_and_through y 393 holes 276/193 461/372 660/595 793/711 head 946,182,1049,285
+pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
+pv_steady_the_stock rn 8.2 rf 66.2 nf 897,348 press 518,330 nose 369,290
+pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
+pv_steady_the_stock rn 3.7 rf 5.6 nf 937,346 press 542,344 nose 309,276
+pv_steady_the_stock rn 3.7 rf 6.4 nf 937,346 press 506,330 nose 309,276
+pv_steady_the_stock rn 7.0 rf 7.5 nf 940,338 press 430,303 nose 309,276
+pv_steady_the_stock rn 6.5 rf 7.5 nf 940,338 press 430,303 nose 309,276
+pv_cranequin_drill rf 3.2 rn 2.6 L 283 hub 378,353 nf 311,384 tips 580,417 482,162 head 329,9,512,195
+pv_cranequin_drill rf 1.7 rn 6.6 L 287 hub 376,346 nf 314,370 tips 587,386 461,144 head 329,9,512,195
+pv_deep_draw bo2 rf 0.8 rn 4.4 feet 536,502 chest 331,367 head 168,163,337,331
+pv_deep_draw bo2 rf 0.8 rn 4.4 feet 536,502 chest 331,367 head 168,163,337,331
+pv_deep_draw rf 0.8 rn 4.4 feet 536,502 tips 389,463 570,499 fm 329,373 head 168,163,337,331
+pv_deep_draw rf 3.3 rn 5.7 feet 508,375 tips 360,359 541,395 fm 319,375 head 153,167,322,335
+pv_deep_draw rn 10.8 nf 372,357 seat 383,322 tips 710,79 710,565
+pv_deep_draw rn 81.5 nf 305,382 seat 383,322 tips 710,79 710,565
+pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_kill_zone rn 0.8 rf 4.2 lever 200,361 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
+pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
+pv_steady_the_stock rn 6.5 rf 7.5 nf 940,338 press 430,303 nose 309,276
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_bolt_after_bolt rn 3.3 rf 3.3 en 265,328 nose 658,118 ff 708,151 head 768,38,919,187
+pv_cranequin_drill rf 1.7 rn 6.6 L 287 hub 376,346 nf 314,370 tips 587,386 461,144 head 329,9,512,195
+pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_cranequin_drill rf 2.9 rn 4.3 L 302 hub 381,352 nf 320,378 tips 597,413 502,157 head 329,9,512,195
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock rn 9.1 rf 7.5 nf 929,316 press 424,292 nose 321,276
+pv_steady_the_stock rn 147.2 rf 7.5 nf 943,311 press 424,292 nose 321,276
+pv_steady_the_stock rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_bolt_after_bolt rn 4.3 rf 12.8 en 265,328 nose 573,299 ff 718,315 head 784,39,934,188
+pv_bolt_after_bolt rn 4.3 rf 66.9 en 265,328 nose 573,299 ff 690,285 head 784,39,934,188
+pv_bolt_after_bolt rn 4.3 rf 44.0 en 265,328 nose 573,299 ff 698,296 head 784,39,934,188
+pv_bolt_after_bolt rn 1.1 rf 4.6 en 265,328 nose 636,297 ff 724,319 head 784,39,934,188
+pv_bolt_after_bolt rn 1.1 rf 2.5 en 265,328 nose 636,297 ff 729,292 head 784,39,934,188
+pv_bolt_after_bolt rn 1.1 rf 3.1 en 265,328 nose 636,297 ff 697,283 head 784,39,934,188
+pv_deep_draw rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_cranked_tight bowls 521,453,426,439 vs 426,439,521,453 hub 600,262
+pv_through_and_through y 393 holes 264/181 455/366 656/591 807/725 head 946,182,1049,285
+pv_steady_the_stock el 880,120 rn 7.9 rf 7.5 nf 933,324 press 424,292 nose 321,276
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_bolt_after_bolt rn 1.1 rf 3.1 en 265,328 nose 636,297 ff 697,283 head 784,39,934,188
+pv_cranequin_drill rf 2.9 rn 4.3 L 302 hub 381,352 nf 320,378 tips 597,413 502,157 head 329,9,512,195
+pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195
+pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195

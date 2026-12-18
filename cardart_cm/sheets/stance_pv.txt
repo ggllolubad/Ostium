@@ -42,6 +42,14 @@ pv_wind_and_hold      | mirrored close, laying a war-bolt into the groove       
 pv_volley             | turned to a rack of loaded bows on a cart                   | RACK
 pv_arbalest_bolt      | Arbalester path, mirrored, recoil at the cheek              | RECOIL
 
-# Counts: ACCUSE 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 1, CROUCH 2, DRAW 1, DRIVE 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 1, FLOOR 1, FOE-SIDE 2, HIP 2, KICK 1, KNEEL 2, LOAD 1, LOW 1, OBJECT 5, PRONE 1, RACK 1, RAISE 1, REACH-IN 1, RECOIL 1, SIT 1, SPAN 2, USHER 1, WIDE-DISTANT 1
-# FULL (2/2): CLOSE, CROUCH, FG-CROP, FIRE, FOE-SIDE, HIP, KNEEL, SPAN
+pv_kill_zone          | bow lowered nose-down in the far fist, near fist drawing the lever | LEVER
+pv_cranked_tight      | object: tall vertical cranequin, string V                   | OBJECT
+pv_through_and_through| mirrored low ready, passage cutaway, four foes in file      | LOW
+pv_steady_the_stock   | from above at a bench, forearms in from the top             | BENCH
+pv_siege_quarrel      | small and deep, recoil; foe and split shield in foreground  | RECOIL
+pv_bolt_after_bolt    | mirrored, bow level at the waist, pressing bolt 2, head up  | LOAD
+pv_cranequin_drill    | bow diagonal across the front, cranking at the hip          | PORT
+pv_deep_draw          | top view of the bow, arm in from lower left                 | CLOSE-MECH
+# Counts: ACCUSE 1, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DRAW 1, DRIVE 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 1, FLOOR 1, FOE-SIDE 2, HIP 2, KICK 1, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 6, PORT 1, PRONE 1, RACK 1, RAISE 1, REACH-IN 1, RECOIL 2, SIT 1, SPAN 2, USHER 1, WIDE-DISTANT 1
+# FULL (2/2): CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FOE-SIDE, HIP, KNEEL, LOAD, LOW, RECOIL, SPAN
 # Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.

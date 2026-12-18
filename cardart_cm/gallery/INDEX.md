@@ -15,3 +15,5 @@ Each line: file, what it was meant to be, what it read as. Passed counterparts: 
 - gallery/bad_curtain_hem_pv_nailing_shot.jpg: a big robe drawn as even vertical stripes with a zig-zag hem reads as a CURTAIN with fringe
 - gallery/bad_ghost_foe_pv_asperges.jpg: a grey, see-through foe with a pale outline reads as a GHOST (FAULTS 5)
 - gallery/bad_stabbing_ally_pv_set_the_pavise.jpg: an ally behind cover with a blade raised high reads as STABBING, not sheltering
+- gallery/bad_key_lever_pv_kill_zone.jpg: a goat's-foot lever drawn small and dark, hanging at the hip with its claws folded, reads as a long KEY or TONGS with a ring; show the forked hooked claw big and lit, drawn up and forward from the belt
+- gallery/bad_loaf_cushion_pv_steady_the_stock.jpg: a stuffed cheek-pad with a scalloped top (a bulge between every cord) reads as a LOAF or caterpillar; one smooth dome, the cords pinch small dimples
