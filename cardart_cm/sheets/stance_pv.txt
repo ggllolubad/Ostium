@@ -1,53 +1,47 @@
-# Pursuivant stances (batch pv). One line each: id | body | near arm | far arm | framing | silhouette code
-# Codes (arm silhouette counts; max 2 per code across the calling):
-#   FIRE    standing, bow level at the cheek, both arms forward (the FWD silhouette: use sparingly)
-#   FIREUP  bow at the cheek aimed up 15-30 deg
-#   KNEEL   down on the near knee
-#   HIP     bow levelled at the hip, butt under the near arm
-#   LOW     the rig's low ready (muzzle up 26 deg at the hip)
-#   CROUCH  behind cover, mostly hidden
-#   FLICK   one arm flung up and forward with a held thing, bow kept at the hip
-#   SPAN    spanning the bow
-#   CLOSE   close crop on hands or head
-#   STILL   still life, no figure
-pv_quarrel          | waist up, standing, close at left | elbow low, fist under the stock at the cheek | out under the fore-end | close  | FIRE
-pv_heavy_quarrel    | full, down on the near knee        | elbow low, fist at the cheek  | out under the fore-end, raised | wide   | KNEEL
-pv_snap_shot        | knees up, braced                   | stock clamped under the arm at the hip | grips the foe's forearm | medium | HIP
-pv_goats_foot_lever | -                                  | -                             | -                               | close  | OBJECT (3/4 close on the lever)
-pv_pavise           | kneeling behind the pavise         | fist at the cheek, forearm behind the rim | on the fore-end at the rim | medium | CROUCH
-pv_silvered_quarrel | knees up, lower left               | elbow low, cheek, aimed up    | out under the fore-end, up     | wide   | FIRE (FIREUP: same family, limit reached)
-pv_aspergill        | full, leaning in                   | bow at the hip (rest)         | flung up and forward, aspergill | wide | FLICK
-pv_windlass         | -                                  | -                             | -                               | medium | OBJECT (horizontal device)
-pv_cranequin        | knees up, bow nose-down in front     | fist on the crank at the waist | fist on the butt          | medium-close | SPAN
-pv_name_the_witch   | full, mirrored right, foe left       | bow at hip                    | writ raised out at the foe | medium | ACCUSE (MIRR)
-pv_tinder           | -                                     | -                             | -                          | close  | OBJECT (small box, low)
-pv_steady_hands     | head and chest, head bowed            | bow at rest                   | bow at rest                | close  | CLOSE
-pv_bodkin           | tiny, mirrored, far right             | cheek                         | fore-end                   | foe-side | FOE-SIDE (MIRR)
-pv_broadhead        | foreground crop, left                 | cheek (elbow low)             | fore-end                   | depth  | FG-CROP
-pv_yield_ground     | full, stepping back                   | bow at hip                    | hand on the Bulwark's back | wide   | USHER
-pv_point_blank      | cropped, close on the bow             | trigger at hip                | fore-end                   | close  | HIP
-pv_hold_steady      | kneeling behind pavise, mirrored     | fist on the lever handle      | bow nose-down              | close  | CROUCH (2/2)
-pv_nailing_shot     | tiny, far left                       | cheek                         | fore-end                   | floor  | FLOOR
-pv_asperges         | cropped, arm in from the right edge  | -                             | aspergill reaching in      | close  | REACH-IN
-pv_quick_quarrel    | full, bow half raised                | stock at the chest            | fore-end                   | wide   | RAISE
-pv_brace_and_loose  | kneeling, mirrored, behind a broken wall | cheek                         | fore-end                   | wide   | KNEEL (2/2)
-pv_set_the_pavise   | leaning on the pavise                | fist on the rim               | fist on the rim            | wide   | DRIVE
-pv_spent_quarrels   | cropped, hip                         | fist at the quiver            | bow at rest                | close  | DRAW
-pv_hasty_reload     | mirrored, close                      | lever handle                  | fumbling a bolt            | close  | SPAN (2/2)
-pv_from_the_ashes   | fg crop, mirrored                    | cheek                         | fore-end                   | fg     | FG-CROP (2/2)
-pv_overdraw         | fists only                           | stock                         | -                          | close  | CLOSE-BOW
-pv_double_charge    | fists only, from above               | stock                         | pressing 2nd bolt          | close  | CLOSE (2/2)
-pv_break_the_circle | mirrored, kicking                    | bow at hip                    | -                          | wide   | KICK
-pv_watchful         | mirrored, low ready                  | rest                          | rest                       | wide   | LOW
-pv_long_shot        | tiny, far left                       | cheek (aimed up)              | fore-end                   | distant| WIDE-DISTANT
-pv_empty_quiver     | -                                    | -                             | -                          | object | OBJECT
-pv_clean_the_lock   | seated on a crate                    | bodkin pick                   | bow across lap             | medium | SIT
-pv_set_the_pavise   (redo) fists on the rim, Duelist behind its right half
-pv_from_the_ashes   | fg crop, mirrored                    | cheek                         | fore-end                   | fg     | FG-CROP (2/2)
-pv_overdraw         | fists only                           | stock                         | stock                      | close  | CLOSE-BOW
-pv_double_charge    | fists only, mirrored, from above     | stock                         | pressing 2nd bolt          | close  | CLOSE (2/2)
-pv_break_the_circle | full, kicking forward                | bow at hip                    | -                          | wide   | KICK
-pv_watchful         | mirrored, low ready                  | rest                          | rest                       | wide   | LOW
-pv_long_shot        | tiny, far left                       | cheek (aimed up)              | fore-end                   | distant| WIDE-DISTANT
-pv_empty_quiver     | -                                    | -                             | -                          | object | OBJECT
-pv_clean_the_lock   | seated, crop at the waist            | bodkin pick                   | on the fore-end            | close  | SIT
+# Pursuivant stances (batch pv), rewritten 2026-12-17. id | what | code. Max 2 per code (FIRE+FIREUP one family; OBJECT cards
+# don't count but no two share a layout). Counts at the end.
+
+pv_quarrel            | waist up, standing, close at left                           | FIRE
+pv_heavy_quarrel      | full, down on the near knee, shooting                       | KNEEL
+pv_snap_shot          | hip shot, far hand grips the foe's forearm                  | HIP
+pv_goats_foot_lever   | object: lever, 3/4 diagonal                                 | OBJECT
+pv_pavise             | kneeling behind the planted pavise, bow on its rim          | CROUCH
+pv_silvered_quarrel   | knees up, lower left, cheek, aimed up                       | FIRE
+pv_aspergill          | full, far arm flings the aspergill, bow at hip              | FLICK
+pv_windlass           | object: windlass, horizontal device                         | OBJECT
+pv_cranequin          | bow nose-down, cranking, crop at the knees                  | SPAN
+pv_name_the_witch     | mirrored, writ raised at the foe                            | ACCUSE
+pv_tinder             | object: small open box, low                                 | OBJECT
+pv_steady_hands       | head bowed over the raised bow, close                       | CLOSE
+pv_bodkin             | camera behind the foe, him tiny far right                   | FOE-SIDE
+pv_broadhead          | foreground crop, left, cheek                                | FG-CROP
+pv_yield_ground       | stepping back, hand on the Bulwark's back                   | USHER
+pv_point_blank        | close crop on the bow at the hip, foe folded over it        | HIP
+pv_hold_steady        | mirrored, kneeling behind the pavise (back face), lever     | CROUCH
+pv_nailing_shot       | floor-level camera, him tiny far left                       | FLOOR
+pv_asperges           | mirrored, arm reaching in at the foe's shoulder             | REACH-IN
+pv_quick_quarrel      | full, bow half raised, butt at the chest                    | RAISE
+pv_brace_and_loose    | mirrored, kneeling behind a broken wall                     | KNEEL
+pv_set_the_pavise     | leaning both fists on the pavise rim                        | DRIVE
+pv_spent_quarrels     | crop at the hip, drawing from the quiver                    | DRAW
+pv_hasty_reload       | mirrored close, lever slipped, bloody knuckles              | SPAN
+pv_from_the_ashes     | mirrored foreground crop, cheek                             | FG-CROP
+pv_overdraw           | close crop on the bow, fists only                           | CLOSE-BOW
+pv_double_charge      | mirrored close from above on the groove                     | CLOSE
+pv_break_the_circle   | kicking through a floor circle                              | KICK
+pv_watchful           | mirrored, low ready, candle                                 | LOW
+pv_long_shot          | wide and distant, him tiny on a rise                        | WIDE-DISTANT
+pv_empty_quiver       | object: tilted quiver + upright bolt                        | OBJECT
+pv_clean_the_lock     | seated, crop at the waist, bow across the lap               | SIT
+pv_lantern_quarrel    | night, him tiny far left, the flaming bolt is the subject   | FLIGHT
+pv_shepherds_shot     | camera behind the lunging foe, him beyond, Vessel cowering  | FOE-SIDE
+pv_vow_of_silver      | object: open book + diagonal bolt                           | OBJECT
+pv_patient_aim        | prone behind a low wall                                     | PRONE
+pv_windlass_turn      | close on the windlass mechanism, his arm in from the right  | CLOSE-MECH
+pv_wind_and_hold      | mirrored close, laying a war-bolt into the groove           | LOAD
+pv_volley             | turned to a rack of loaded bows on a cart                   | RACK
+pv_arbalest_bolt      | Arbalester path, mirrored, recoil at the cheek              | RECOIL
+
+# Counts: ACCUSE 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 1, CROUCH 2, DRAW 1, DRIVE 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 1, FLOOR 1, FOE-SIDE 2, HIP 2, KICK 1, KNEEL 2, LOAD 1, LOW 1, OBJECT 5, PRONE 1, RACK 1, RAISE 1, REACH-IN 1, RECOIL 1, SIT 1, SPAN 2, USHER 1, WIDE-DISTANT 1
+# FULL (2/2): CLOSE, CROUCH, FG-CROP, FIRE, FOE-SIDE, HIP, KNEEL, SPAN
+# Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.

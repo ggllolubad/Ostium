@@ -21,20 +21,31 @@ module.exports = () => {
   const m0 = ell(mouth, R0, R0 * 0.36, -ang);
   C.raw(`<path d="${Dp(m0)}" fill="#0e0806" stroke="${INK}" stroke-width="3"/>`);
   // the body: tapering a little to a rounded leather bottom, shaded round
-  AL.tube(C, [mouth, at(0.5), bot], R0 * 2, R0 * 1.7, { col: '#5a3a24', dark: '#1e1208', lite: '#a07650', spec: '#d8b08a', lx: 1, w: 3.2, bands: 16 });
+  // leather, not card: the body tapers a little and sags (its sides bow out unevenly below the rim, a slight belly low
+  // down), shaded across its round with one smooth gradient (lit right, dark left, a soft reflected light at the far left
+  // edge), creases where the leather folds, lighter wear at its edges
+  const rad = t => R0 * (1 - 0.14 * t) * (1 + 0.06 * Math.sin(Math.PI * t * 1.2)), side = sg => Array.from({ length: 21 }, (_, i) => { const t = i / 20; return at(t, sg * rad(t) + (sg > 0 ? 4 : -2) * Math.sin(t * 7)); });
+  const bodyP = [...side(-1), ...side(1).reverse()];
+  const lg = 'eq' + C.id_(), gL = at(0.5, -R0), gR = at(0.5, R0);
+  C.def(`<linearGradient id="${lg}" gradientUnits="userSpaceOnUse" x1="${f(gL[0])}" y1="${f(gL[1])}" x2="${f(gR[0])}" y2="${f(gR[1])}"><stop offset="0" stop-color="#3a2416"/><stop offset="0.12" stop-color="#22140a"/><stop offset="0.45" stop-color="#3e2616"/><stop offset="0.78" stop-color="#6e4a2e"/><stop offset="0.92" stop-color="#8a6040"/><stop offset="1" stop-color="#5a3a24"/></linearGradient>`);
+  C.raw(`<path d="${K.smooth(bodyP, true, 0.4)}" fill="url(#${lg})" stroke="${INK}" stroke-width="3.2"/>`);
+  const bc = 'eqc' + C.id_(); C.def(`<clipPath id="${bc}"><path d="${K.smooth(bodyP, true, 0.4)}"/></clipPath>`);
+  C.raw(`<g clip-path="url(#${bc})">`);
+  // creases: soft diagonal folds where it sags, each a dark trough beside a lit ridge, curving round the body
+  for (const [t, k0, k1, w] of [[0.3, -0.7, 0.5, 1], [0.38, -0.2, 0.9, 0.8], [0.62, -0.9, 0.3, 1.1], [0.7, -0.4, 0.8, 0.7], [0.86, -0.8, 0.6, 0.9]]) {
+    const a = at(t, k0 * R0), b = at(t + 0.05, k1 * R0), m = at(t + 0.035, (k0 + k1) / 2 * R0);
+    C.raw(`<path d="M${f(a[0])},${f(a[1])}Q${f(m[0])},${f(m[1] + 10)} ${f(b[0])},${f(b[1])}" stroke="#140a04" stroke-width="${f(8 * w)}" fill="none" opacity="0.45"/><path d="M${f(a[0])},${f(a[1] - 6)}Q${f(m[0])},${f(m[1] + 6)} ${f(b[0])},${f(b[1] - 4)}" stroke="#b08460" stroke-width="${f(2.4 * w)}" fill="none" opacity="0.4"/>`); }
+  // wear: the leather rubbed paler along the lit edge and the bottom
+  C.raw(`<path d="${K.smooth(side(1), false, 0.4)}" stroke="#c8a078" stroke-width="10" fill="none" opacity="0.35" filter="url(#soft)"/>`);
+  C.raw('</g>');
   { const b = ell(bot, R0 * 0.85, R0 * 0.3, -ang); C.raw(`<path d="${Dp(b.slice(0, 21))}" fill="#2a1a0e" stroke="${INK}" stroke-width="2.6"/>`); }
-  // two stitched leather bands round it (darker, sewn on, following its round: curves across the body)
-  for (const t0 of [0.16, 0.84]) { const band = []; for (let i = 0; i <= 16; i++) { const u = i / 16 * 2 - 1, k = u * R0 * (1 - 0.15 * t0); band.push(at(t0 + 0.03 * Math.sqrt(1 - u * u), k)); }
-    const band2 = band.map(p => [p[0] + ax[0] * 26, p[1] + ax[1] * 26]);
-    C.raw(`<path d="${Dp([...band, ...band2.slice().reverse()])}" fill="#3a2414" stroke="${INK}" stroke-width="2.4"/><path d="${Dp(band.map(p => [p[0] + ax[0] * 3, p[1] + ax[1] * 3]), false)}" stroke="#a07650" stroke-width="1.6" fill="none" opacity="0.8"/>`);
-    for (let i = 1; i < 16; i++) for (const o of [7, 19]) { const p = [band[i][0] + ax[0] * o, band[i][1] + ax[1] * o]; C.raw(`<path d="M${f(p[0] - 3)},${f(p[1])}l6,0" stroke="#d8b888" stroke-width="1.4" opacity="0.85"/>`); } }
   // scuffs: pale worn patches and scratches on the lit side
   let z = 3; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 9; i++) { const p = at(0.12 + rnd() * 0.8, (rnd() * 1.2 - 0.2) * R0 * 0.8), r = 6 + rnd() * 12; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r)}" ry="${f(r * 0.4)}" transform="rotate(${f(ang * 180 / Math.PI + 90)} ${f(p[0])} ${f(p[1])})" fill="#b08a64" opacity="0.4"/>`); }
-  for (let i = 0; i < 6; i++) { const p = at(0.2 + rnd() * 0.6, (rnd() - 0.3) * R0), q = [p[0] + 18 + rnd() * 10, p[1] + 6]; C.raw(`<path d="M${f(p[0])},${f(p[1])}L${f(q[0])},${f(q[1])}" stroke="#1a0e06" stroke-width="1.4" opacity="0.7"/>`); }
+  for (let i = 0; i < 9; i++) { const p = at(0.12 + rnd() * 0.8, (rnd() * 1.2 - 0.2) * R0 * 0.8), r = 6 + rnd() * 12; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(r)}" ry="${f(r * 0.4)}" transform="rotate(${f(ang * 180 / Math.PI + 90)} ${f(p[0])} ${f(p[1])})" fill="#b08a64" opacity="0.22"/>`); }
   // the seam down its right side: stitches, then a hand's length where they are gone and the leather gapes open
-  const seam = t => at(t, R0 * 0.62 * (1 - 0.15 * t));
-  for (let i = 0; i < 26; i++) { const t = 0.08 + i * 0.034; if (t > 0.44 && t < 0.66) continue; const p = seam(t); C.raw(`<path d="M${f(p[0] - nx[0] * 6 - ax[0] * 3)},${f(p[1] - nx[1] * 6 - ax[1] * 3)}L${f(p[0] + nx[0] * 6 + ax[0] * 3)},${f(p[1] + nx[1] * 6 + ax[1] * 3)}" stroke="#d8b888" stroke-width="2" opacity="0.85"/>`); }
+  const seam = t => at(t, rad(t) * 0.55);
+  { const sl = Array.from({ length: 21 }, (_, i) => seam(0.04 + i * 0.045)); C.raw(`<path d="${K.smooth(sl, false, 0.4)}" stroke="#1a0e06" stroke-width="2.4" fill="none"/>`); }
+  for (let i = 0; i < 30; i++) { const t = 0.06 + i * 0.031; if (t > 0.44 && t < 0.66) continue; const p = seam(t); C.raw(`<path d="M${f(p[0] - nx[0] * 6 - ax[0] * 3)},${f(p[1] - nx[1] * 6 - ax[1] * 3)}L${f(p[0] + nx[0] * 6 + ax[0] * 3)},${f(p[1] + nx[1] * 6 + ax[1] * 3)}" stroke="#d8b888" stroke-width="2" opacity="0.85"/>`); }
   { const a = seam(0.44), b = seam(0.66), m = seam(0.55), gape = [a, [m[0] + nx[0] * 14, m[1] + nx[1] * 14], b, [m[0] - nx[0] * 10, m[1] - nx[1] * 10]];
     C.raw(`<path d="${K.smooth(gape, true, 0.5)}" fill="#0e0806" stroke="${INK}" stroke-width="2.4"/>`);
     for (let i = 0; i < 4; i++) { const p = A.lerp2(a, b, 0.2 + i * 0.2); C.raw(`<path d="M${f(p[0] + nx[0] * 10)},${f(p[1] + nx[1] * 10)}q6,3 4,10" stroke="#d8b888" stroke-width="1.4" fill="none"/>`); } }

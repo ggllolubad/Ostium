@@ -1,25 +1,28 @@
 # Card-art redraw: start a new chat here (updated 2026-12-17)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card-art redraw. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium
-> (its README.md), then read cardart_cm/MIGRATION.md and follow it. Keep usage low: one drawing helper and one
+> Continue the Ostium card-art redraw (new callings first: Pursuivant, then Billman). Set up the workspace from the
+> `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md and follow it. Keep usage low: one drawing helper and one
 > independent reviewer, both kept warm with SendMessage; review every card at full size before it ships; push in
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0. Latest (2026-12-17, session 3) -- read this first
-- PRIORITY (Cole 14:26): the Pursuivant and Billman cards (no art at all) come before everything else.
-- Learning loop (Cole 14:28): AGENT_TASK "plan -> approve -> draw -> self-review". The helper sends plans plus
-  blockouts; the director approves or redirects before drawing. Every rejection goes into FAULTS.md + gallery/ (crop +
-  one line), every fix that works goes into party/cards/rd/fx_common.js (shared), and every attempt into
-  sheets/firstpass.tsv.
-- Pursuivant: batch 1 shipped (pv_quarrel, heavy_quarrel, snap_shot, goats_foot_lever, pavise, silvered_quarrel,
-  aspergill, windlass). Batch 2 is in planning (pv_cranequin, name_the_witch, tinder, steady_hands, bodkin, broadhead,
-  yield_ground, point_blank). cheat/pv.md, parts_pv.js (aim, bow states 'loosed'/'empty', pavise drop, foeArm,
-  bolt helpers). Specs: newcall/*.md; each card's brief is its `note` in data/cards.json.
-- Billman: not started. Batch code bm; write cheat/bm.md from a probe first (as pv did).
-- Alchemist: shipped al_transmute, al_alkahest, al_solve_et_coagula (director, reviewer-passed), al_beak_mask, al_chaser,
-  fl_fire, fl_blast. Parked with notes in DIRECTOR.md: fl_brine, fl_acid, al_waxed_apron, al_calcination.
+## 0. Latest (2026-12-17 18:20, end of session 3) -- read this first
+- PRIORITY (Cole): the Pursuivant and Billman cards (no art) come first. Pursuivant 40 of 105 shipped; Billman 0 of 104.
+- Learning loop (Cole): AGENT_TASK "plan -> approve -> draw -> self-review". The helper sends plans plus blockouts; the
+  director approves or redirects before drawing, then reviews every render at full size. Every rejection goes into
+  cheat/FAULTS.md (or the calling's cheat sheet) + gallery/ (crop + one line); every fix that works goes into a shared
+  tool (fx_common.js) or the calling's parts file; every attempt goes into sheets/firstpass.tsv. Pursuivant first-attempt
+  pass rate went from 1/8 (batch 1) to 8/8 (batch 5).
+- RULE (Cole): a card past 8 attempts goes to Cole with its render and open faults; he clears it or says continue.
+- Pursuivant: cheat/pv.md is a standalone guide (rig, crossbow, foes, objects, pitfalls, every rejection). parts_pv.js
+  holds aim(), bow states, pavise drop, foeArm, bolt, burntPage, bookOpen, rubbleWall, hero free:true (prone).
+  sheets/stance_pv.txt has the counts; full (2 of 2): FIRE, HIP, KNEEL, CROUCH, SPAN, CLOSE, FOE-SIDE, FG-CROP; pavise
+  cards are at 3, no more. Next: the next 8 pv ids in data/cards.json order with no art (65 left).
+- Billman: not started. Batch code bm. Step 0: probe rb.sh pr pr_billman and write cheat/bm.md as pv did; spec in
+  newcall/design.md (look) and newcall/billman_cards.md; each card's brief is its `note` in data/cards.json.
+- Alchemist: parked with notes in DIRECTOR.md: fl_brine, fl_acid, al_waxed_apron, al_calcination (+18 not started).
+- A fresh helper: give it AGENT_TASK.md + cheat/pv.md (or bm.md) + gallery/INDEX.md; it needs nothing from this chat.
 
 ## 1. Set up (about 15 minutes, mostly the cut-out build)
 1. Follow the branch README: clone the game repo (`living-ink`) to /home/claude/ostium and this branch to

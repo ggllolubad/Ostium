@@ -15,7 +15,9 @@ function heroM(C, cls, pose, o = {}) { const Kit = require('./kit'), oo = { at: 
   const R = rigFig(new Kit.Card('x', { back: false }), cls, pose, oo); R.draw = () => rigFig(C, cls, pose, Object.assign({ filter: 'url(#fig)' }, oo)); return R; }
 function hero(C, pose, o = {}) {
   const cls = o.cls || CLS, opts = Object.assign({}, o); delete opts.cls; delete opts.bow; delete opts.skip;
-  const R = opts.mirror ? heroM(C, cls, pose, opts) : hy.heroProbe(C, cls, pose, opts);
+  // o.free: the figure turned by o.rot exactly (hy.hero clamps rotation to the card's tilt): for prone or rolled figures
+  const R = opts.free ? (() => { const Kit = require('./kit'), oo = { at: opts.at, scale: opts.scale ?? 1.1, rot: opts.rot ?? 0, hide: opts.hide || [], mirror: !!opts.mirror }; const r = rigFig(new Kit.Card('x', { back: false }), cls, pose, oo); r.draw = () => rigFig(C, cls, pose, Object.assign({ filter: 'url(#fig)' }, oo)); return r; })()
+    : opts.mirror ? heroM(C, cls, pose, opts) : hy.heroProbe(C, cls, pose, opts);
   R.fist = s => cen(R.pts('hand_' + s));
   R.fa = s => ang(R.J('forearm_' + s), R.J('hand_' + s));
   const fo = { hide: o.hide || [], skip: o.skip || [], bow: o.bow || 'spanned' };
@@ -230,8 +232,8 @@ module.exports.tear = tear;
 // narrowing to the wrist) and a hand: 'fist' (closed), 'open' (palm and splayed fingers, e.g. a grip just lost) or
 // 'grip' (fingers curled round a handle running along gdir). k = the foe's scale (h/600). Returns the forearm's line
 // (el, wr), the hand's centre and a point at t along the forearm (for a fist closing round it).
-function foeArm(C, sh, el, wr, k = 0.85, { hand = 'fist', gdir, back = false } = {}) {
-  const DK = require('../dyn_kit'), pal = C.pal, D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', back ? 0.4 : 0.1);
+function foeArm(C, sh, el, wr, k = 0.85, { hand = 'fist', gdir, back = false, dark } = {}) {
+  const DK = require('../dyn_kit'), pal = C.pal, D = DK.mix(DK.mix(pal[1], pal[0], 0.3), '#000000', dark ?? (back ? 0.4 : 0.1));
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], nrm = v => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
   const u1 = nrm(sub(el, sh)), u2 = nrm(sub(wr, el)), n1 = [-u1[1], u1[0]], n2 = [-u2[1], u2[0]];
   const L = [], R = [];
@@ -462,3 +464,60 @@ function burntPage(C, c, w, h, a = 0, { burn = 0.35, seed = 3 } = {}) {
   return { edge: body, T };
 }
 module.exports.burntPage = burntPage;
+// ---- an open book seen from above and in front, floating: spine at s, W the width of one page, H its height (on the
+// card), lift: how high the pages bow up from the gutter. Each page block is a curved surface (rising from the gutter,
+// rounding over, dropping to its outer edge), the stacked page edges showing at the outer and lower edges, the leather
+// boards under them, the near corners curling up. Pages carry rows of ink strokes and red rubric marks (no letters).
+function bookOpen(C, s, W = 260, H = 300, { lift = 40, tilt = 0.18, seed = 1 } = {}) {
+  let z = seed * 31 + 7; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const Dp = (pp, zz = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (zz ? 'Z' : '');
+  // P(side, u, v): side -1 left / +1 right page; u 0 at the gutter .. 1 at the outer edge; v 0 top .. 1 bottom
+  const P = (sd, u, v) => { const bow = lift * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (1 - 0.25 * u) - lift * 0.15 * u; return [s[0] + sd * W * u, s[1] - H / 2 + H * v - bow + sd * W * u * tilt * (sd > 0 ? -1 : 1) * 0.15]; };
+  const T = 14;   // the page block's thickness at its outer edge
+  // the boards (cover) under both blocks, a little larger, dark leather
+  const board = [P(-1, 1.04, -0.03), P(-1, 0, -0.03), P(1, 1.04, -0.03).map((v, i) => v), P(1, 1.04, 1.04), P(1, 0, 1.04), P(-1, 1.04, 1.04)].map(p => [p[0], p[1] + T + 4]);
+  C.raw(`<path d="${Dp([[s[0] - W * 1.05, s[1] - H / 2 + T], [s[0], s[1] - H / 2 + T + 10], [s[0] + W * 1.05, s[1] - H / 2 + T], [s[0] + W * 1.05, s[1] + H / 2 + T + 10], [s[0], s[1] + H / 2 + T + 18], [s[0] - W * 1.05, s[1] + H / 2 + T + 10]])}" fill="#3a1e12" stroke="${INK}" stroke-width="3"/>`);
+  for (const sd of [-1, 1]) {
+    const N = 16, top = [], bot = []; for (let i = 0; i <= N; i++) { const u = i / N; top.push(P(sd, u, 0)); bot.push(P(sd, u, 1)); }
+    // the page block's outer edge thickness (stacked page edges), and the lower edge
+    const oe = [P(sd, 1, 0), P(sd, 1, 1), [P(sd, 1, 1)[0], P(sd, 1, 1)[1] + T], [P(sd, 1, 0)[0], P(sd, 1, 0)[1] + T]];
+    C.raw(`<path d="${Dp(oe)}" fill="#c8b48a" stroke="${INK}" stroke-width="2"/>`);
+    const le = [...bot, ...bot.slice().reverse().map(p => [p[0], p[1] + T])];
+    C.raw(`<path d="${Dp(le)}" fill="#bca880" stroke="${INK}" stroke-width="2"/>`);
+    for (let k = 1; k < 4; k++) C.raw(`<path d="${Dp(bot.map(p => [p[0], p[1] + T * k / 4]), false)}" stroke="#8a7656" stroke-width="1" fill="none"/>`);
+    // the page surface: shaded across its bow (darker in the gutter, lit on the rise toward the light, soft at the edge)
+    const gid = 'bo' + C.id_(), g0 = P(sd, 0, 0.5), g1 = P(sd, 1, 0.5);
+    C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(g0[0])}" y1="0" x2="${f(g1[0])}" y2="0"><stop offset="0" stop-color="#8a7656"/><stop offset="0.25" stop-color="${sd > 0 ? '#f2e8cc' : '#d8c8a2'}"/><stop offset="0.8" stop-color="${sd > 0 ? '#e8dcbc' : '#cbb994'}"/><stop offset="1" stop-color="#b8a47c"/></linearGradient>`);
+    C.raw(`<path d="${Dp([...top, ...bot.slice().reverse()])}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.4"/>`);
+    // writing: rows of ink strokes following the page's bow, a red rubric mark at some rows' starts
+    for (let r = 0; r < 12; r++) { const v = 0.1 + r * 0.068; let u = 0.12; while (u < 0.88) { const l = 0.06 + rnd() * 0.14, a = P(sd, u, v), b = P(sd, Math.min(0.88, u + l), v); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="${u < 0.15 && r % 4 === 0 ? '#9a2a1a' : '#3a2a1a'}" stroke-width="${u < 0.15 && r % 4 === 0 ? 3.4 : 1.6}" opacity="0.75" stroke-linecap="round"/>`); u += l + 0.04; } }
+    // the near outer corner curling up
+    const c0 = P(sd, 1, 1), c1 = P(sd, 0.82, 1), c2 = P(sd, 1, 0.84);
+    C.raw(`<path d="M${f(c1[0])},${f(c1[1])}Q${f(c0[0] - sd * 6)},${f(c0[1] - 22)} ${f(c2[0])},${f(c2[1])}L${f(c0[0])},${f(c0[1])}Z" fill="#c8b48a" stroke="${INK}" stroke-width="2"/><path d="M${f(c1[0])},${f(c1[1])}Q${f(c0[0] - sd * 6)},${f(c0[1] - 22)} ${f(c2[0])},${f(c2[1])}" stroke="#f4ead4" stroke-width="1.4" fill="none"/>`);
+  }
+  // the gutter: a dark crease down the middle
+  C.raw(`<path d="M${f(s[0])},${f(s[1] - H / 2)}L${f(s[0])},${f(s[1] + H / 2)}" stroke="#3a2a1a" stroke-width="5" opacity="0.75"/>`);
+  return { P };
+}
+module.exports.bookOpen = bookOpen;
+// a broken rubble-stone wall (as passed in pv_brace_and_loose): wx0..wx1 across, topAt(x) its broken top's y, floorY its
+// foot; stones of varied tone with lit top/left bevels and shadowed bottom/right, on a dark recessed mortar mass.
+function rubbleWall(C, wx0, wx1, topAt, floorY, seed = 13) { let z = seed; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
+  const Dp = (pp, zz = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (zz ? 'Z' : ''), wTop = Math.min(...Array.from({ length: 20 }, (_, i) => topAt(wx0 + (wx1 - wx0) * i / 19)));
+  const TONES = ['#6e685c', '#625c52', '#7a7266', '#565148', '#6a6456', '#5e5a4e'];
+  const stone = (x0, x1, y0, y1) => { const j = () => (rnd() - 0.5) * 5, g = 3, q = [[x0 + g + j(), y0 + g + j()], [x1 - g + j(), y0 + g + j()], [x1 - g + j(), y1 - g + j()], [x0 + g + j(), y1 - g + j()]];
+    const base = TONES[Math.floor(rnd() * TONES.length)], b = 5, inn = [[q[0][0] + b, q[0][1] + b], [q[1][0] - b, q[1][1] + b], [q[2][0] - b, q[2][1] - b], [q[3][0] + b, q[3][1] - b]];
+    const DKm = require('../dyn_kit').mix;
+    C.raw(`<path d="${K.smooth(q, true, 0.18)}" fill="${DKm(base, '#000000', 0.45)}" stroke="${INK}" stroke-width="2.2"/>`);   // the shadowed bevels (bottom, right)
+    C.raw(`<path d="${K.smooth([q[0], q[1], inn[1], inn[0]], true, 0.1)}" fill="${DKm(base, '#f0e8d8', 0.45)}"/><path d="${K.smooth([q[0], inn[0], inn[3], q[3]], true, 0.1)}" fill="${DKm(base, '#f0e8d8', 0.25)}"/>`);   // lit bevels (top, left)
+    const gid = 'sf' + C.id_(); C.def(`<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${DKm(base, '#ffffff', 0.1)}"/><stop offset="1" stop-color="${DKm(base, '#000000', 0.25)}"/></linearGradient>`);
+    C.raw(`<path d="${K.smooth(inn, true, 0.15)}" fill="url(#${gid})"/>`);
+    for (let k = 0; k < 1; k++) { const c = [x0 + 8 + rnd() * (x1 - x0 - 16), y0 + 8 + rnd() * (y1 - y0 - 16)], r = 1.2 + rnd() * 1.8; C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r)}" fill="#2a2620" opacity="0.7"/><circle cx="${f(c[0] - 0.6)}" cy="${f(c[1] - 0.6)}" r="${f(r * 0.5)}" fill="#c8c0ae" opacity="0.5"/>`); }
+    C.raw(`<path d="${K.smooth(q, true, 0.18)}" fill="none" stroke="${INK}" stroke-width="2.2"/>`); };
+  { const tp = []; for (let x = wx0; x <= wx1; x += 10) tp.push([x, topAt(x) + 4 + (rnd() - 0.5) * 8]); C.raw(`<path d="${Dp([...tp, [wx1, floorY + 6], [wx0, floorY + 6]])}" fill="#1e1a16" stroke="${INK}" stroke-width="2.6"/>`); }
+  for (let y = floorY - 44, row = 0, hh = 40; y > wTop - 50; row++, hh = 28 + rnd() * 22, y -= hh) { let x = wx0 + (row % 2 ? 0 : -14);
+    while (x < wx1) { const w = 30 + rnd() * 70, x1 = Math.min(wx1 + 6, x + w), xm = (x + x1) / 2, ty = topAt(xm); if (y + 40 > ty + 6) { const yy = Math.max(y, ty); if (y + 40 - yy > 12) stone(x + 2, x1 - 2, yy + 2, y + 40 - 2); } x = x1; } }
+  // rubble fallen at its foot and a broken stone on the floor
+  for (const [x, w, h] of [[wx0 - 60, 54, 30], [wx0 - 10, 34, 18], [wx1 + 20, 30, 16]]) stone(x, x + w, floorY - h, floorY + 4);
+}
+module.exports.rubbleWall = rubbleWall;

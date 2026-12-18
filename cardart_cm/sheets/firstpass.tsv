@@ -66,3 +66,13 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_clean_the_lock	1	pass	
 2026-12-17	pv	pv_break_the_circle	1	fail	pentagram reads as stock occult
 2026-12-17	pv	pv_empty_quiver	1	fail	cardboard tube
+2026-12-17	pv	pv_break_the_circle	2	pass	
+2026-12-17	pv	pv_empty_quiver	2	pass	
+2026-12-17	pv	pv_lantern_quarrel	1	pass	
+2026-12-17	pv	pv_shepherds_shot	1	pass	
+2026-12-17	pv	pv_vow_of_silver	1	pass	
+2026-12-17	pv	pv_patient_aim	1	pass	
+2026-12-17	pv	pv_windlass_turn	1	pass	
+2026-12-17	pv	pv_wind_and_hold	1	pass	
+2026-12-17	pv	pv_volley	1	pass	
+2026-12-17	pv	pv_arbalest_bolt	1	pass	

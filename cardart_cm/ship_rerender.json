@@ -173,5 +173,15 @@
 "pv_double_charge": "out/pv/pv_double_charge.jpg",
 "pv_watchful": "out/pv/pv_watchful.jpg",
 "pv_long_shot": "out/pv/pv_long_shot.jpg",
-"pv_clean_the_lock": "out/pv/pv_clean_the_lock.jpg"
+"pv_clean_the_lock": "out/pv/pv_clean_the_lock.jpg",
+"pv_break_the_circle": "out/pv/pv_break_the_circle.jpg",
+"pv_empty_quiver": "out/pv/pv_empty_quiver.jpg",
+"pv_lantern_quarrel": "out/pv/pv_lantern_quarrel.jpg",
+"pv_shepherds_shot": "out/pv/pv_shepherds_shot.jpg",
+"pv_vow_of_silver": "out/pv/pv_vow_of_silver.jpg",
+"pv_patient_aim": "out/pv/pv_patient_aim.jpg",
+"pv_windlass_turn": "out/pv/pv_windlass_turn.jpg",
+"pv_wind_and_hold": "out/pv/pv_wind_and_hold.jpg",
+"pv_volley": "out/pv/pv_volley.jpg",
+"pv_arbalest_bolt": "out/pv/pv_arbalest_bolt.jpg"
 }

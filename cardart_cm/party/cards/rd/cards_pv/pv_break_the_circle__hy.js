@@ -27,8 +27,12 @@ module.exports = () => {
   C.glow(cx, cy, rx * 0.9, '#cfe6ee', 0.25);
   C.raw(`<g mask="url(#${mk})">`);
   for (const k of [1, 0.86]) { C.raw(`<path d="${Dp(ring(k), false)}" stroke="#bfe0ea" stroke-width="12" fill="none" opacity="0.3"/><path d="${Dp(ring(k), false)}" stroke="#f0f6f4" stroke-width="3.6" fill="none" opacity="0.95"/>`); }
-  // chords: a seven-pointed figure between points of the inner ring (geometry only)
-  { const pts = []; for (let i = 0; i < 7; i++) pts.push(E(i / 7 * Math.PI * 2 + 0.2, 0.86)); for (let i = 0; i < 7; i++) { const a = pts[i], b = pts[(i + 3) % 7]; C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8f2f0" stroke-width="2.4" opacity="0.8"/>`); } }
+  // the game's own ward-circle: short radial ticks between the rings, three open chords that do not close into a figure,
+  // a small arc and dots at points of the inner ring (no star polygon)
+  for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2, a = E(t, 0.88), b = E(t, 0.98); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8f2f0" stroke-width="2.2" opacity="0.85"/>`); }
+  for (const [t0, t1] of [[0.4, 2.1], [2.9, 4.4], [4.9, 0.9 + Math.PI * 2]]) { const a = E(t0, 0.86), b = E(t1, 0.86); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8f2f0" stroke-width="2.4" opacity="0.75"/>`); }
+  { const pts = []; for (let i = 0; i <= 20; i++) pts.push(E(i / 20 * Math.PI * 2, 0.42)); C.raw(`<path d="${Dp(pts, false)}" stroke="#e8f2f0" stroke-width="2.2" fill="none" opacity="0.7" stroke-dasharray="40 26"/>`); }
+  for (const t of [0.4, 2.1, 2.9, 4.4, 4.9, 0.9]) { const p = E(t, 0.86); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5" fill="#f4faf8"/>`); }
   C.raw('</g>');
   // the broken ends: ragged chalk stubs, dimmed
   for (const d of [-0.24, 0.24]) for (const k of [1, 0.86]) { const p = E(brk + d, k); C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(18)},${f(d > 0 ? 6 : -6)}" stroke="#e8ece8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`); }
