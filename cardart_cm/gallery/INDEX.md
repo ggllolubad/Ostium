@@ -17,3 +17,5 @@ Each line: file, what it was meant to be, what it read as. Passed counterparts: 
 - gallery/bad_stabbing_ally_pv_set_the_pavise.jpg: an ally behind cover with a blade raised high reads as STABBING, not sheltering
 - gallery/bad_key_lever_pv_kill_zone.jpg: a goat's-foot lever drawn small and dark, hanging at the hip with its claws folded, reads as a long KEY or TONGS with a ring; show the forked hooked claw big and lit, drawn up and forward from the belt
 - gallery/bad_loaf_cushion_pv_steady_the_stock.jpg: a stuffed cheek-pad with a scalloped top (a bulge between every cord) reads as a LOAF or caterpillar; one smooth dome, the cords pinch small dimples
+- gallery/bad_hilt_poppet_pv_show_your_hand.jpg: a straw poppet drawn as a bound bundle with a straight crossbar for arms and a ball on top reads as a SWORD HILT or cross; give it a round bound head, splayed frayed arms and legs, cords at neck and waist, and size it like a head
+- gallery/bad_tail_arm_pv_ordeal_by_water.jpg: a single bound arm drawn raised along a bent foe's back, the rope round it, reads as a TAIL; bound wrists sit crossed at the small of the back with the rope round both

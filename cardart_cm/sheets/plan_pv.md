@@ -469,3 +469,78 @@
 # overlaps the tiller) -> fell back to CLOSE-MECH (2/2) as allowed: top view of the bow across the card, prod broadside
 # bent deep, string hauled by his fist past the nut over a row of iron catches into the last, strain lines and flakes.
 # New parts_pv helpers: xbow (hand-drawn crossbow with cant/pdir/bend/loosed), xstring, drum (3/4 gear-case), claw.
+
+# ===================== Batch 7 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Full codes avoided (CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FOE-SIDE, HIP, KNEEL, LOAD, LOW, RECOIL, SPAN). 2/2 after
+# this batch: SIT, RAISE, FLIGHT, KICK. New: HAUL, STARE, DUNK. OBJECT: siege_engine. No pavise. Base rig everywhere
+# (the_arbalest's heavy bow is drawn by me, so the base rig is enough). Figure-left/foe-right: line_them_up,
+# show_your_hand. Reversed: patient_hunter, kill_shot, the_arbalest, searching_gaze, ordeal_by_water.
+# Helpers reused: xbow (all hand-held/lashed bows), drum/claw (windlass fittings on the arbalest), goatLever (n/a).
+
+## pv_patient_hunter (Retain; Span; next Shot Pierce 2) | SIT (2/2) | mirrored, wide, dark
+- Chain: the Pursuivant sits on a crate in the dark, still -> his loaded, spanned bow (xbow, bolt in the groove) lies
+  across his knees under his resting hands -> head up, eyes in the brim's shadow on the dark at the left -> far off in
+  it, a few pairs of foe eyes (r2kit eyes) beginning to come. Light: a thin cold light from above-right on him only.
+- Differs from clean_the_lock (waist crop, hands working): full figure, small in a big dark, hands still, eyes out.
+- Rig: front skirts skipped (runs 8, 14) so the seated legs show; I draw the coat falling over the crate's edge.
+- Key: the loaded bow across his knees + waiting. Stranger: "a crossbowman sitting in the dark, waiting, bow ready".
+- Faults: 1 (crate a real box: planks, iron corners); 2 (fists ON the bow, R.over); 5 (eyes visible, not lost).
+
+## pv_line_them_up (Shot 8; Pierce 3/all if moved) | RAISE (2/2) | figure-left, wide; the Billman secondary
+- Chain: the Pursuivant (left) looses from the chest -> his bolt flies on a level line through foe 1 -> foe 2, which
+  was off the line, is being dragged into it by the Hookman Billman's bill hook round its neck (Billman deeper and
+  smaller at the right, hauling back on the haft) -> foe 2 stumbling into the bolt's path ('pulled' pose).
+- 3D: foe 2 a half-step deeper than foe 1 being hauled forward-left; the Billman another step deeper, clear of both
+  foes (FAULTS 4: gap and value change; his warm colours vs the black foes).
+- Key: the hook dragging a foe onto the bolt's line. Stranger: "his friend hooks a man into the line of his shot".
+- Faults: 4 (two foes kept apart, the Billman clear); 2 (hook visibly round the neck, haft in his fists).
+
+## pv_kill_shot (Shot 24, Pierce all; Exhaust) | FLIGHT (2/2: the bolt is the subject) | reversed, wide, dark
+- Chain: the Pursuivant small at the far right has loosed -> the bolt has gone through foe 1 (big, centre, its back to
+  the left) and is bursting out of its back: cloth blown out, blood in a spray, light from the burst -> flying on at
+  the line of three foes beyond on the left (darker, back), which have only begun to turn.
+- Differs from through_and_through (passage, four bodies already pierced): one burst moment, open dark, lit by it.
+- Key: the burst out of the back. Stranger: "a bolt bursting out of a man's back toward the next ones".
+- Faults: 5 (burst my own, foe eyes clear); 4 (gaps between the beyond-foes).
+
+## pv_the_arbalest (Rite; Exhaust) | HAUL (new: stooped, knees bent, both fists lifting a long bundle) | mirrored
+- Chain: the Pursuivant stoops over his open pack -> hauls out a second, heavier crossbow in both fists -> its oilcloth
+  wrapping (dark waxed cloth, glossy, folds, cords) sliding off the front: the thick steel prod and the windlass
+  pulleys at its butt bared. His own bow is out of the picture (hidden), so the arbalest is clearly the new one.
+- Key: the heavy bow coming out of its oilcloth. Stranger: "a man unwrapping a huge crossbow from a bag".
+- Faults: 1 (oilcloth must read as cloth: folds, sheen, a soft edge, not a plank, gallery bad_apron_plank); 2 (fists
+  round the stock, solved).
+
+## pv_siege_engine (Rite: fires each round) | OBJECT (bow lashed on an A-frame trestle) | still life, dusk
+- Chain: his crossbow, spanned and loaded, lashed with rope onto the top of a timber A-frame trestle (no pavise) ->
+  aimed right at the dark -> a trip cord running from its trigger lever down to a stake -> foe eyes waiting in the dark
+  at the right. Low warm light from the left.
+- Distinct from the other objects (lever, windlass, tinder, quiver, book, cranequin): a mounted engine.
+- Key: the bow as a standing engine. Stranger: "a crossbow set up on a stand to shoot by itself".
+- Faults: bad_cad_primitives (trestle: hewn timber, pegged joints, shaded faces); rope with lay; 8 floor fade.
+
+## pv_show_your_hand (Deal 3; +3 and Mark if not attacking) | KICK (2/2) | figure-left, medium
+- Chain: the Pursuivant kicks the foe's ritual table over -> it tips away toward the foe, legs up -> candles (lit,
+  flames orange) and charms (bones, a pouch, beads) flying -> the foe recoils, the hand it hid flung up holding a
+  little bound straw poppet (shown up). His bow stays low in his hand.
+- Differs from break_the_circle (reversed, wide, floor circle): unmirrored, medium, a table.
+- Key: the table going over. Stranger: "a man kicking over a witch's table".
+- Faults: 1 (poppet must read: straw bundle bound with thread, a head knot); 3 (fire orange); FOE arm via foeArm.
+
+## pv_searching_gaze (Ward -3; heroes shed stress; Prime) | STARE (new: head and shoulders, foreground) | reversed
+- Chain: the Pursuivant (mirrored, head and shoulders big at the right, chin up, eyes in the brim's shadow, hands
+  down, no bow) stares -> the hooded caster at the left shrinks back -> its pale ward veil frays and crumbles away from
+  the side facing him (dry flakes, no geometry) -> behind him, small, the company (Vessel, Bulwark) stand up straighter.
+- Risk: the big head crop may count as FG-CROP family for you; it has no bow and no aim.
+- Key: the stare + the fraying ward. Stranger: "a man staring down a sorcerer, its shield falling apart".
+- Faults: wards section (no rings, spokes or stars); 4 (company clearly behind him, small); arms down (blockout's arm
+  is still forward: fix in drawing).
+
+## pv_ordeal_by_water (Confess to Water; 2 Water) | DUNK (new) | reversed, medium
+- Chain: the Pursuivant (mirrored, right) hauls a bound hooded foe up out of a stone font by the scruff of its hood ->
+  black water pours off its hood and sleeves back into the basin, splashing -> its wrists roped behind it.
+- 3D: the font (a lathe-turned stone basin on a pedestal) between them; the foe bent over it from the left.
+- Blockout fault: the reach misses (73 px): the foe must be bent deep over the font (one-card pose, head over the
+  basin) so his fist can close on its hood; fixed in drawing.
+- Key: the foe dripping out of the font. Stranger: "a man dunking a prisoner in a font".
+- Faults: water as pour/beads (pourDrops), never a rod; foe solid; 4 (gap between his arm and its body readable).

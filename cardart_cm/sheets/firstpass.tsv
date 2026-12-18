@@ -90,3 +90,15 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_bolt_after_bolt	2	pass	
 2026-12-17	pv	pv_deep_draw	2	pass	
 2026-12-17	pv	pv_kill_zone	3	pass	
+2026-12-17	pv	pv_patient_hunter	1	fail	coat column to the floor hid the seat (perched on the coat); far fist 20 px off
+2026-12-17	pv	pv_line_them_up	1	pass	
+2026-12-17	pv	pv_kill_shot	1	pass	
+2026-12-17	pv	pv_the_arbalest	1	pass	
+2026-12-17	pv	pv_siege_engine	1	pass	
+2026-12-17	pv	pv_show_your_hand	1	fail	poppet read as a sword hilt/cross
+2026-12-17	pv	pv_searching_gaze	1	pass	
+2026-12-17	pv	pv_ordeal_by_water	1	fail	bound arm read as a tail; far fist floating; pours read as drops
+2026-12-17	pv	pv_patient_hunter	2	pass	
+2026-12-17	pv	pv_show_your_hand	2	pass	
+2026-12-17	pv	pv_ordeal_by_water	2	fail	bound arms knee-length straps with pale outline; near fist 28 px off the crown
+2026-12-17	pv	pv_ordeal_by_water	3	pass	

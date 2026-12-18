@@ -95,3 +95,52 @@ pv_deep_draw el 212,548 rn 3.1 nf 382,349 seat 383,322 tips 710,79 710,565
 pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 391,447 head 222,50,368,195
 pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195
 pv_kill_zone rn 3.8 rf 4.2 lever 230,346 q0 625,301 q1 736,368 e2 865,445 nose 420,494 head 222,50,368,195
+pv_line_them_up bo d 1.5 tip 442,261
+pv_the_arbalest bo rf 17.5 rn 5.7
+pv_ordeal_by_water bo rn 69.7
+pv_line_them_up bo d 0.6 tip 438,297
+pv_ordeal_by_water bo rn 73.3
+pv_line_them_up bo d 0.6 tip 438,297
+pv_patient_hunter rn 1.5 rf 41.9 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
+pv_patient_hunter rn 1.5 rf 19.6 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
+pv_line_them_up d 0.6 bn 70.0 bf 44.6 neck 942,312 cN 1140,314 cF 1040,273 e2 847 y 297
+pv_line_them_up d 0.6 bn 1.6 bf 1.0 neck 832,312 cN 1013,250 cF 945,272 e2 737 y 297
+pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
+pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
+pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
+pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
+pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
+pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
+pv_the_arbalest rn 1.3 rf 1.0 L 403 tips 373,302 470,551 head 620,114,760,249
+pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
+pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
+pv_siege_engine tip 702,289 trg 301,273 tips 697,377 696,208
+pv_siege_engine tip 702,289 trg 302,317 tips 696,208 697,377
+pv_show_your_hand sole 485,494 piv 636,741
+pv_show_your_hand sole 485,494 piv 735,644 th 0.0 FL 590
+pv_show_your_hand sole 514,435 piv 688,590 th 11.0 FL 590
+pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
+pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
+pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
+pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
+pv_ordeal_by_water rn 20.0 rf 37.6 head 629,335 scruff 611,299 wy 436
+pv_ordeal_by_water rn 3.6 rf 15.9 head 629,335 scruff 641,313 wy 436
+pv_patient_hunter rn 1.5 rf 19.6 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
+pv_line_them_up d 0.6 bn 1.7 bf 2.8 neck 824,338 cN 1004,278 cF 940,301 e2 737 y 297
+pv_kill_shot d 0.8 y 336 en 739 ex 581 tip 436,336
+pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
+pv_siege_engine tip 702,289 trg 302,317 tips 696,208 697,377
+pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
+pv_searching_gaze rn 11.7 rf 10.8 gp 437,322 head 783,123,1075,413 bbox 816,301,1156,850
+pv_ordeal_by_water rn 3.6 rf 15.9 head 629,335 scruff 641,313 wy 436
+pv_patient_hunter rn 1.5 rf 1.7 FL 539 kn 663,419 fn 673,543 head 694,78,845,227
+pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
+pv_show_your_hand sole 525,367 piv 585,590 th 45.0 FL 590
+pv_ordeal_by_water ff 722,378 rim 722,388 rn 5.7 rf 2.2 head 614,315 scruff 626,293 wy 398
+pv_ordeal_by_water ff 722,378 rim 722,388 rn 28.6 rf 2.2 head 578,286 scruff 590,264 wy 398
+pv_ordeal_by_water ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_ordeal_by_water rump 413,354 sh0 508,1000000000 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_ordeal_by_water rump 413,354 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_ordeal_by_water rump 536,254 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
+pv_ordeal_by_water rump 473,295 sh0 519,265 ff 723,383 rim 722,388 rn 5.4 rf 2.8 head 578,286 scruff 584,254 wy 398
