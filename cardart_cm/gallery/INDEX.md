@@ -12,3 +12,6 @@ Each line: file, what it was meant to be, what it read as. Passed counterparts: 
 - gallery/bad_dartboard_pv_silvered_quarrel.jpg: a flat ellipse of light with radial spokes, rings and a star at the centre reads as a DARTBOARD or cracked glass plate, not a ward
 - gallery/bad_surrender_arms_pv_heavy_quarrel.jpg: a foe with both even-width L-shaped arms raised reads as HANDS UP (surrender), not a guard
 - gallery/bad_flat_board_pv_pavise.jpg: a shield as a flat rectangle with painted bands and no curvature or edge thickness reads as a SIGN or board; a forearm lying on its top edge reads as a club
+- gallery/bad_curtain_hem_pv_nailing_shot.jpg: a big robe drawn as even vertical stripes with a zig-zag hem reads as a CURTAIN with fringe
+- gallery/bad_ghost_foe_pv_asperges.jpg: a grey, see-through foe with a pale outline reads as a GHOST (FAULTS 5)
+- gallery/bad_stabbing_ally_pv_set_the_pavise.jpg: an ally behind cover with a blade raised high reads as STABBING, not sheltering

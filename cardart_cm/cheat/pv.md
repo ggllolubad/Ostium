@@ -75,3 +75,11 @@
   (how far back along the fore-end the far hand may go; Point Blank needed 1.2). The rig draws the bow BEHIND his head:
   a bow raised before the face needs R.over(['crossbow','hand_f']) then R.over(['hand_n']). Rig eye in the head frame
   [357,199], mouth [380,238]. A far figure's head goes at the near figure's head height (eye-level camera).
+- Batch 3 notes: parts_pv aspergill(C, R, side, deg, k) (the passed pv_aspergill tool) and paviseFace(C, xL, Wp, rimY,
+  floorY) (the passed pv_pavise face). bolt() vane may be [colA, colB] (mismatched vanes). A new foe pose can be added
+  in memory for one card (hy.FOE_POSES.<name> = {...}); pv_broadhead's buckle = { lean: 12, head: 14, stagger: true }.
+  The Duelist needs newRest: true (FAULTS 9) and does not crouch low (its shin bones give no shapes); his kneel
+  { thigh_n: -18, shin_n: 78 } trips the ankle check: use thigh_n -30, shin_n 70. A pavise back face reads as a door or
+  barrel unless the top is arched, it tapers, its middle is dark (concave) and the painted canvas shows turned over its
+  edge. Rubble walls: varied stone sizes on a dark mortar mass, broken top; no crack glyphs. Pavise cards used: pavise,
+  hold_steady, set_the_pavise (3): no more.

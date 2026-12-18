@@ -183,3 +183,67 @@
 - Key element: the stirrup buried in the chest. Stranger: "shooting a man with the crossbow pressed into him".
 - Faults: 4 merge (foe over the bow: the bow must stay readable: lit rim on the tiller and prod); far hand gap 24 px
   (to close with the slide).
+
+# ===================== Batch 3 (2026-12-17). Blockouts: out/pv/_full/<id>.png =====================
+# Figure-left/foe-right: pv_quick_quarrel and pv_nailing_shot (him tiny far off) only. Reversed (him mirrored at the
+# right): hold_steady, asperges, brace_and_loose, hasty_reload. No foe: set_the_pavise, spent_quarrels.
+# Objects drawn with fbar / lathe / tube / per-face shading from the start; foe arms with foeArm; bolts with bolt().
+
+## pv_hold_steady (Span; Handoff 3 Block) | CROUCH (2 of 2) | reversed, low, close
+- Chain: mirrored at the right, down on his near knee behind his pavise (planted in the left foreground, big, its back
+  face with straps and the turned-over canvas to us, the painted face toward the foes beyond the left edge) -> his bow
+  held nose-down, its stirrup against the pavise's foot -> the goat's-foot lever (the batch-1 tool) hooked over the
+  string, his near fist pulling its handle up toward his chest -> the string half way back to the nut.
+- Distinct from pv_pavise: reversed, we see the shield's back, and he is spanning, not aiming. Near fist reaches 3.8 px.
+- Key: lever on the string behind cover. Faults: the bow nose-down is drawn by me (rig bow alone reads as a club).
+
+## pv_nailing_shot (Anchored) | FLOOR (low camera) | figure-left/foe-right #2 (him tiny, far)
+- Chain: him far off in the background left, small, just loosed -> his bolt -> has nailed the foe's foot to the
+  floorboards mid-step: right foreground, big: the robe's hem, a worn boot with the heel lifted for the next step, the bolt
+  standing out of the instep, driven into the plank, splinters thrown up, blood at the hole.
+- Floor: planks receding in perspective (lines to a vanishing point), grain, nail heads; far edge fades (FAULTS 8).
+- Key: a bolt pinning a foot to the floor. Faults: boot built as a form (sole, heel, upper creases, lit toe); the hem
+  as cloth with folds, solid dark, not a square block.
+
+## pv_asperges (loses 2 Ward, Water) | REACH-IN (arm from the frame edge) | close, reversed
+- Chain: the foe big at the left (hood and shoulders), its faint ward-glow lying on its cloak as in Name the Witch ->
+  his far arm reaches in from the right edge (mirrored rig, the rest of him cropped), shaking the aspergill (batch-1
+  pierced ball) -> drops strike the glow and hiss: each a small white burst of steam and a hole eaten in the glow.
+- Fix from the blockout: foe moved right and bigger, his fist and aspergill reaching close over it (the reach target
+  goes onto the foe's shoulder side), drops short (a hand's length), not an arc.
+- Distinct from pv_aspergill (wide arc over two foes) and Name the Witch (writ): a close hit, the hiss is the idea.
+
+## pv_quick_quarrel (0 cost; Pierce 3 if first) | RAISE (bow halfway up) | wide, figure-left/foe-right #1
+- Chain: full figure left of centre, whipping the bow up from the hip, the butt at his chest not yet at the cheek (two
+  faint arcs of the raise at the muzzle) -> a short quarrel already gone -> streaking across the card with a long trail,
+  about to take the foe far off at the right, still turning toward him.
+- Key: speed: bolt far ahead of a bow not yet aimed. Butt miss 17 px: re-solve with a finer grid.
+
+## pv_brace_and_loose (Deal 11, Pierce 4) | KNEEL (2 of 2) | wide, reversed
+- Chain: mirrored at the right, on one knee behind his pavise, the stock braced on its rim -> just loosed -> the bolt has
+  gone clean through two foes in a line at the left: in the near one's chest and out of its back, through the far one,
+  its head standing out of that one's back; blood off both exits; the near foe recoiling.
+- The pavise as passed (curved boards, ridge, edging), seen from its back here (reversed) with the prop stick.
+- Fix: butt miss 29 px (re-solve), bolt line measured through both foes' outlines (crossings), both foes solid.
+
+## pv_set_the_pavise (Block self + hero in front) | DRIVE (both fists down on the rim) | wide, no foe
+- Chain: leaning his weight down on the pavise's top with both fists, the bow hidden (slung) -> its iron foot spike
+  driven into the ground, clods and dirt thrown up -> it stands before him and the Duelist, crouched at its side
+  sheltering, its painted face toward the foes off the right edge.
+- Fists solved onto the rim (4.7 / 3.2 px). The Duelist's ankle warning (kneel pose) to fix. Key: planting the shield.
+
+## pv_spent_quarrels (Shot, +1 per exhausted card) | DRAW (fist at the quiver) | close crop, no foe
+- Chain: cropped chest to thighs, he draws a bolt from the quiver at his right hip -> the quiver holds a motley sheaf
+  of gathered bolts: mismatched vanes (leather, feather, a scrap of parchment), a shaft mended with twine, a bent one,
+  different heads, mud on some -> the one in his fist is re-fletched, its binding new.
+- Fix from the blockout: crop lower (his fist at the quiver mouth, the bow at the low ready above it visible), the
+  rig's own quiver replaced by my larger one; the drawn bolt in the fist (fist redrawn over the shaft).
+- Key: a quiver of patched, mismatched bolts. Faults: bolts must not read as a bundle of sticks (vanes, heads, bindings
+  differ; a few big enough to read at 117 px).
+
+## pv_hasty_reload (Wake, Span, lose 1 HP) | SPAN (2 of 2) | reversed close crop
+- Chain: mirrored at the right, bow at the low ready, he jams the goat's-foot lever over the string one-handed (near
+  fist on its handle) -> it slips: the string snaps over his knuckles, blood springs from the torn glove (self-harm) ->
+  his far hand fumbles a bolt toward the groove, a second bolt dropping, turning in the air.
+- Key: the fumble and the bloodied knuckles. Faults: blood wet (pool, runs, drops), the slip shown by a short motion arc
+  on the lever.

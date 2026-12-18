@@ -181,7 +181,7 @@ function bolt(C, tip, dir, L = 140, { head = 'iron', w = 7, keep = [0, 1e9], van
     C2.raw(`<path d="M${-H - 4},${-r * 0.45}L${-L + 8},${-r * 0.4}" stroke="#f0dcb0" stroke-width="${f(Math.max(1, w * 0.18))}" opacity="0.75"/>`);
     // vanes: long, low, cut square at the back, set a little in from the nock
     const v0 = -L + w * 0.8, v1 = -L + L * 0.4, vh = w * 1.15;
-    for (const sg of [-1, 1]) C2.cel(`M${v1},${sg * r * 0.8}C${v1 - (v1 - v0) * 0.45},${sg * (r + vh * 0.55)} ${v0 + (v1 - v0) * 0.2},${sg * (r + vh)} ${v0 + 3},${sg * (r + vh)}L${v0 - 2},${sg * (r + vh * 0.7)}L${v0},${sg * r * 0.8}Z`, vane, { w: 2, tone: 0.1, rough: false, hatch: 0, shadow: sg > 0 ? `M${v1},${r * 0.2}L${v0},${r * 0.2}L${v0},${r + vh + 2}L${v1},${r + vh + 2}Z` : undefined });
+    for (const sg of [-1, 1]) C2.cel(`M${v1},${sg * r * 0.8}C${v1 - (v1 - v0) * 0.45},${sg * (r + vh * 0.55)} ${v0 + (v1 - v0) * 0.2},${sg * (r + vh)} ${v0 + 3},${sg * (r + vh)}L${v0 - 2},${sg * (r + vh * 0.7)}L${v0},${sg * r * 0.8}Z`, Array.isArray(vane) ? vane[sg > 0 ? 1 : 0] : vane, { w: 2, tone: 0.1, rough: false, hatch: 0, shadow: sg > 0 ? `M${v1},${r * 0.2}L${v0},${r * 0.2}L${v0},${r + vh + 2}L${v1},${r + vh + 2}Z` : undefined });
     C2.raw(`<path d="M${v1 - 4},${-r - 2}L${v0 + 4},${-r - vh * 0.8}" stroke="#f4ead0" stroke-width="1.1" opacity="0.6"/>`);
     // a binding of thread just ahead of the vanes, the nock at the tail
     C2.raw(`<path d="M${v1 + 2},${-r - 0.5}L${v1 + 2},${r + 0.5}M${v1 + 5},${-r - 0.5}L${v1 + 5},${r + 0.5}" stroke="#2a1a10" stroke-width="1.6"/><path d="M${-L},${-r * 0.9}L${-L - 3},${-r * 0.6}L${-L - 3},${r * 0.6}L${-L},${r * 0.9}" fill="#3a2a1a" stroke="${INK}" stroke-width="1.4"/>`);
@@ -335,3 +335,92 @@ function parchment(C, grip, w, h, { turn = 0.8, lean = -8, seal = true, sway = 1
   return { seal: sl, bottom: Pt(0.5, 0.9), poly: body, Pt };
 }
 module.exports.parchment = parchment;
+// the aspergill held in the fist of side s (its handle through the fist, the pierced ball out along deg), scale k;
+// copied from pv_aspergill (passed). Returns the ball's centre and radius.
+function aspergill(C, R, side, deg, k = 1) { const AL = require('./parts_al');
+  const fist = R.fist(side), da = deg * Math.PI / 180, d = [Math.cos(da), Math.sin(da)], n = [-d[1], d[0]];
+  const hb = [fist[0] - d[0] * 26 * k, fist[1] - d[1] * 26 * k], ht = [fist[0] + d[0] * 66 * k, fist[1] + d[1] * 66 * k], Rb2 = 23 * k, bc = [ht[0] + d[0] * (Rb2 + 4), ht[1] + d[1] * (Rb2 + 4)];
+  const GLD = { col: '#9a8456', dark: '#3e321e', lite: '#e0cc94', spec: '#fff4d0' };
+  AL.tube(C, [hb, lerp2(hb, ht, 0.5), ht], 13 * k, 11 * k, Object.assign({ lx: 1, w: 2.4 }, GLD));
+  // a knop at the grip's end and a collar under the ball
+  for (const [p, rr] of [[hb, 9], [ht, 10]]) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(rr)}" ry="${f(rr * 0.62)}" transform="rotate(${f(da * 180 / Math.PI + 90)} ${f(p[0])} ${f(p[1])})" fill="#8a7448" stroke="${INK}" stroke-width="2.2"/>`);
+  R.over(['hand_' + side]);   // the fist closed over the handle
+  // the ball: a hollow sphere of tarnished gilt, lit from the upper right, pierced with holes in rings that follow its
+  // curve (round at the middle, squeezed to slits toward its edge), a seam round its middle
+  { const gid = 'ab' + C.id_(); C.def(`<radialGradient id="${gid}" cx="0.66" cy="0.3" r="0.8"><stop offset="0" stop-color="#f4e2a8"/><stop offset="0.35" stop-color="#b89c62"/><stop offset="0.8" stop-color="#5a4628"/><stop offset="1" stop-color="#2e2414"/></radialGradient>`);
+    C.raw(`<circle cx="${f(bc[0])}" cy="${f(bc[1])}" r="${Rb2}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.8"/>`);
+    for (const lat of [-0.75, -0.38, 0, 0.38, 0.75]) for (let j = 0; j < 9; j++) { const lon = -1.4 + j * 0.35 + (lat * 3 % 1) * 0.17, x = Math.sin(lon) * Math.cos(lat * 1.1), y = Math.sin(lat * 1.1), z = Math.cos(lon) * Math.cos(lat * 1.1); if (z < 0.2) continue;
+      const p = [bc[0] + x * Rb2 * 0.88, bc[1] + y * Rb2 * 0.88], rx = 2.4 * Math.max(0.35, Math.sqrt(1 - x * x)), ry = 2.4 * Math.max(0.35, Math.sqrt(1 - y * y));
+      C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(rx)}" ry="${f(ry)}" fill="#1a1208"/><path d="M${f(p[0] - rx)},${f(p[1] + ry * 0.4)}A${f(rx)},${f(ry)} 0 0 0 ${f(p[0] + rx)},${f(p[1] + ry * 0.4)}" stroke="#f0dca0" stroke-width="0.9" fill="none" opacity="0.7"/>`); }
+    C.raw(`<path d="M${f(bc[0] - Rb2)},${f(bc[1])}A${f(Rb2)},${f(Rb2 * 0.3)} 0 0 0 ${f(bc[0] + Rb2)},${f(bc[1])}" stroke="#2e2414" stroke-width="1.6" fill="none" opacity="0.8"/><ellipse cx="${f(bc[0] + Rb2 * 0.35)}" cy="${f(bc[1] - Rb2 * 0.45)}" rx="${f(Rb2 * 0.22)}" ry="${f(Rb2 * 0.14)}" fill="#fff8e0" opacity="0.85"/>`); }
+  return { bc, r: Rb2, d };
+}
+module.exports.aspergill = aspergill;
+// the planted pavise as passed in pv_pavise: face toward the foes (screen right, turned to us), two boards at a ridge
+// shaded from their normals, ochre field, red chevron, abbey roundel, chips, gouges, mud, iron edging and nails, the near
+// edge's thickness, mud heaped at its foot. xL: its left edge; Wp: its width on the card; rimY(x): its top edge's y;
+// floorY: the floor line. Returns { at(u, v), outline, top }. Draw the prop stick and anything behind it first.
+function paviseFace(C, xL, Wp, rimY, floorY) { const HX = require('./parts_hx'), xR = xL + Wp;
+  const bulge = 0.16 * Wp;   // how far the ridge stands out (toward the foes and us); shows as a shift to the right
+  const dep = xi => bulge * (1 - Math.pow(Math.abs(xi), 1.25));   // the face's depth across it: a ridge at the middle
+  // a point of the face: u 0..1 left to right, v 0..1 top to bottom
+  const at = (uu, v) => { const xi = uu * 2 - 1, x = xL + uu * Wp, yT = rimY(x) - dep(xi) * 0.1, yB = floorY + 6 - 4 * uu;
+    return [x + dep(xi) * 0.17, yT + (yB - yT) * v]; };
+  // its outline, with rounded top corners
+  const N = 40, top = [], RC = 0.07;
+  for (let i = 0; i <= N; i++) { const uu = i / N; let v = 0; if (uu < RC) v = RC * 2.2 * (1 - Math.sqrt(1 - Math.pow((RC - uu) / RC, 2))); if (uu > 1 - RC) v = RC * 2.2 * (1 - Math.sqrt(1 - Math.pow((uu - 1 + RC) / RC, 2))); top.push(at(uu, v * 0.35)); }
+  const outline = [...top, at(1, 1), at(0, 1)];
+  const Dp = (pts, z = true) => 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
+  // the near edge: the boards' thickness, in shade
+  const th = 10, e0 = at(0, 0.03), e1 = at(0, 1);
+  C.cel(Dp([e0, [e0[0] - th, e0[1] + 4], [e1[0] - th, e1[1] - 2], e1]), '#3e3024', { w: 3, hatch: 0.25, tone: 0.15 });
+  const cid = 'pvf' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${Dp(outline)}"/></clipPath>`);
+  C.raw(`<g clip-path="url(#${cid})">`);
+  // the paint: a dull ochre field, a faded red-brown chevron, a roundel with the abbey door in tarnished gold, all laid
+  // in the face's frame (so they bend over the ridge)
+  const quad = (u0, u1, v0, v1, n = 8) => { const a = []; for (let i = 0; i <= n; i++) a.push(at(u0 + (u1 - u0) * i / n, v0)); for (let i = n; i >= 0; i--) a.push(at(u0 + (u1 - u0) * i / n, v1)); return a; };
+  C.raw(`<path d="${Dp(quad(-0.05, 1.05, -0.05, 1.05, 20))}" fill="#a08a62"/>`);
+  { const chev = [], n = 20; for (let i = 0; i <= n; i++) { const uu = i / n; chev.push(at(uu, 0.5 - 0.18 * (1 - Math.abs(uu * 2 - 1)))); } for (let i = n; i >= 0; i--) { const uu = i / n; chev.push(at(uu, 0.66 - 0.18 * (1 - Math.abs(uu * 2 - 1)))); }
+    C.raw(`<path d="${Dp(chev)}" fill="#6e2a1e" opacity="0.85"/>`); }
+  { const ring = []; for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2; ring.push(at(0.5 + Math.cos(a) * 0.17, 0.2 + Math.sin(a) * 0.105)); }
+    C.raw(`<path d="${Dp(ring)}" fill="#3a2418" opacity="0.85"/><path d="${Dp(ring)}" fill="none" stroke="#a88a48" stroke-width="4" opacity="0.8"/>`);
+    const door = [at(0.44, 0.27)]; for (let i = 0; i <= 8; i++) { const a = Math.PI + Math.PI * i / 8; door.push(at(0.5 + Math.cos(a) * 0.06, 0.18 + Math.sin(a) * 0.035)); } door.push(at(0.56, 0.27));
+    C.raw(`<path d="${Dp(door)}" fill="#9a7c40" opacity="0.85"/>`); }
+  // chipped paint down to pale gesso and grey wood, mostly near the edges and the ridge
+  for (const [uu, v, r] of [[0.08, 0.3, 0.04], [0.92, 0.18, 0.05], [0.72, 0.72, 0.035], [0.18, 0.8, 0.05], [0.95, 0.55, 0.03], [0.5, 0.42, 0.025], [0.3, 0.1, 0.03]]) {
+    const pts = []; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, rr = r * (0.6 + C.r() * 0.7); pts.push(at(uu + Math.cos(a) * rr, v + Math.sin(a) * rr * 0.7)); }
+    C.raw(`<path d="${Dp(pts)}" fill="#cbbb94" opacity="0.85"/><path d="${Dp(pts)}" fill="none" stroke="#3a2c1c" stroke-width="1.2" opacity="0.7"/>`); }
+  // mud splashed up its foot
+  { const m = [], n = 16; for (let i = 0; i <= n; i++) m.push(at(i / n, 0.86 + 0.025 * Math.sin(i * 0.9) + 0.012 * Math.sin(i * 2.3))); m.push(at(1, 1.1), at(0, 1.1));
+    C.raw(`<path d="${Dp(m)}" fill="#3a2a1c" opacity="0.8"/>`); for (let i = 0; i < 22; i++) { const c = at(C.r(), 0.68 + C.r() * 0.17); C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(1.5 + C.r() * 3.2)}" fill="#3a2a1c" opacity="0.75"/>`); } }
+  // FORM SHADING over the paint, strip by strip across the face: each strip's normal from the face's own curve (the left
+  // board turns toward us and away from the light, the right board toward the light); shade and light laid over
+  const n0 = [Math.cos(80 * Math.PI / 180), 0, Math.sin(80 * Math.PI / 180)], ax = [Math.sin(80 * Math.PI / 180), 0, -Math.cos(80 * Math.PI / 180)], Lt = [0.62, 0.45, 0.64];
+  // (laid as one smooth gradient across the face: no strips, no seams)
+  const stops = [], NS = 24; let maxL = 0, minL = 1; const lams = [];
+  for (let i = 0; i <= NS; i++) { const uu = i / NS, xi = uu * 2 - 1, dd = -Math.sign(xi || 1e-6) * 1.25 * Math.pow(Math.abs(xi) + 1e-6, 0.25) * bulge / (Wp / 2) * 2.2;
+    let nn = [n0[0] - ax[0] * dd, 0, n0[2] - ax[2] * dd]; const nl = Math.hypot(...nn); nn = nn.map(v => v / nl);
+    const lam = Math.max(0, (nn[0] * Lt[0] + nn[2] * Lt[2]) / Math.hypot(...Lt)); lams.push(lam); }
+  lams.forEach((lam, i) => { const uu = i / NS, edge = Math.pow(Math.abs(uu * 2 - 1), 3) * 0.25;   // each board darkens a little toward its outer edge
+    const sh = Math.max(0, 0.66 - lam) * 1.9 + edge, li = Math.max(0, lam - 0.66) * 1.7;
+    stops.push(`<stop offset="${f(uu)}" stop-color="${sh > li ? '#140c06' : '#fff2d4'}" stop-opacity="${f(Math.min(0.72, sh > li ? sh : li))}"/>`); });
+  const gsh = 'pvs' + C.id_(); C.def(`<linearGradient id="${gsh}" gradientUnits="userSpaceOnUse" x1="${f(at(0, 0.5)[0])}" y1="0" x2="${f(at(1, 0.5)[0])}" y2="0">${stops.join('')}</linearGradient>`);
+  C.raw(`<path d="${Dp(quad(-0.05, 1.05, -0.05, 1.05, 20))}" fill="url(#${gsh})"/>`);
+  // the ridge: a lit crease on its right, a dark line on its left; the board joints showing faintly
+  { const a = at(0.5, 0), b = at(0.5, 1); C.raw(`<path d="M${f(a[0] - 2)},${f(a[1])}L${f(b[0] - 2)},${f(b[1])}" stroke="#1e140a" stroke-width="3" opacity="0.7"/><path d="M${f(a[0] + 2)},${f(a[1])}L${f(b[0] + 2)},${f(b[1])}" stroke="#fff0cc" stroke-width="2.2" opacity="0.75"/>`);
+    for (const uu of [0.25, 0.75]) { const p = [at(uu, 0), at(uu, 1)]; C.raw(`<path d="${Dp(p, false)}" stroke="#2a1e12" stroke-width="1.2" opacity="0.3"/>`); } }
+  // old gouges: cuts with a dark groove and a pale lip
+  HX.cracks(C, at(0.22, 0.52), 28, 2, { lip: '#e0d0a8', groove: '#20160e', w: 2.6, a0: -30 });
+  HX.cracks(C, at(0.82, 0.84), 22, 2, { lip: '#e0d0a8', groove: '#20160e', w: 2.4, a0: 200 });
+  C.raw('</g>');
+  // the iron edging: a flat band round its top and sides, nails along it, a lit lip on the top edge
+  C.raw(`<path d="${Dp(outline)}" fill="none" stroke="${INK}" stroke-width="15" stroke-linejoin="round" clip-path="url(#${cid})"/><path d="${Dp(outline)}" fill="none" stroke="#4e4e50" stroke-width="10" stroke-linejoin="round" clip-path="url(#${cid})"/><path d="${Dp(outline)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`);
+  { const tt = top.slice(2, -2); C.raw(`<path d="${Dp([...tt, ...tt.slice().reverse().map(p => [p[0] - 3, p[1] - 6])])}" fill="#6a6a68" stroke="${INK}" stroke-width="2"/>`); }
+  C.raw(`<path d="${Dp(top.slice(3, -3), false)}" stroke="#b8b8b4" stroke-width="1.8" fill="none" opacity="0.75"/>`);
+  for (let i = 0; i <= 12; i++) { const t = i / 12; for (const c of [at(0.025, 0.05 + t * 0.85), at(0.975, 0.05 + t * 0.85), at(0.07 + t * 0.86, 0.018)]) C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="2.8" fill="#8a8a88" stroke="${INK}" stroke-width="1"/><circle cx="${f(c[0] - 0.8)}" cy="${f(c[1] - 0.9)}" r="1" fill="#e8e8e4"/>`); }
+  // the mud heaped against its foot
+  { const pts = []; for (let i = 0; i <= 14; i++) { const t = i / 14, x = xL - 24 + (Wp + 50) * t; pts.push([x, floorY + 4 - Math.sin(Math.PI * t) * 13 - (i % 3) * 2]); }
+    C.cel(Dp([...pts, [xR + 26, 640], [xL - 24, 640]]), '#3e2e20', { w: 2.4, hatch: 0, tone: 0.18 }); C.raw(`<path d="${Dp(pts.slice(2, 13), false)}" stroke="#8a6c4c" stroke-width="2" fill="none" opacity="0.7"/>`); }
+  return { at, outline, top };
+}
+module.exports.paviseFace = paviseFace;

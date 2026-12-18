@@ -43,3 +43,13 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_yield_ground	1	pass	
 2026-12-17	pv	pv_broadhead	1	fail	wound at floor reads as bolt in ground
 2026-12-17	pv	pv_point_blank	1	fail	merged foe arms
+2026-12-17	pv	pv_broadhead	2	pass	
+2026-12-17	pv	pv_point_blank	2	pass	
+2026-12-17	pv	pv_hold_steady	1	pass	
+2026-12-17	pv	pv_quick_quarrel	1	pass	
+2026-12-17	pv	pv_spent_quarrels	1	pass	
+2026-12-17	pv	pv_hasty_reload	1	pass	
+2026-12-17	pv	pv_nailing_shot	1	fail	hem reads as curtain
+2026-12-17	pv	pv_asperges	1	fail	ghost foe, FWD arm
+2026-12-17	pv	pv_brace_and_loose	1	fail	flat stones, club forearm
+2026-12-17	pv	pv_set_the_pavise	1	fail	ally reads as stabbing

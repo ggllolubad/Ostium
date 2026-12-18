@@ -22,12 +22,13 @@ module.exports = () => {
   C.glow(fx + 40, 300, 320, '#c88a50', 0.5);
   const F = hy.foe(C, 'doubled', { at: [fx, 640], h: 560 }), Fk = 560 / 600;
   // its arms: from its shoulder down to the fore-end, the hands over the tiller just behind the prod
-  const arms = [[B.at(3.1, -4), 0], [B.at(2.7, 4), 1]].map(([g, i]) => { const sh = [F.shoulder[0] + (12 + i * 30) * Fk, F.shoulder[1] + (20 + i * 10) * Fk], el = [(sh[0] + g[0]) / 2 + 34 * Fk, (sh[1] + g[1]) / 2 + 8 * Fk]; return { sh, el, g }; });
+  // [0] the far arm (darker, drawn first), [1] the near arm over it; shoulders and grips set apart so a gap shows
+  const arms = [[B.at(3.25, -4), 0], [B.at(2.55, 4), 1]].map(([g, i]) => { const sh = [F.shoulder[0] + (46 - i * 34) * Fk, F.shoulder[1] + (6 + i * 30) * Fk], el = [(sh[0] + g[0]) / 2 + 34 * Fk, (sh[1] + g[1]) / 2 + 8 * Fk]; return { sh, el, g }; });
   X.knock(C, [B.stir[0] + 6, B.stir[1]], [B.dir[0], B.dir[1]], 70, { sp: 50, col: '#d8c8b0' });
   for (const [dx, dy, r] of [[30, -30, 4], [52, -8, 3.4], [24, 22, 3], [60, 18, 2.6]]) P.bloodDrop(C, [B.stir[0] + dx, B.stir[1] + dy], r);
   Q.R.put();
   // its arms over the bow (it is clutching the fore-end in front of him)
-  for (const a of arms) A.foeArm(C, a.sh, a.el, [a.g[0] + 12, a.g[1] - 14], Fk * 0.9, { hand: 'fist' });
+  arms.forEach((a, i) => A.foeArm(C, a.sh, a.el, [a.g[0] + 12, a.g[1] - 14], Fk * 0.85, { hand: 'fist', back: i === 0 }));
   A.log('pv_point_blank', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} slide ${Q.slide} stir ${B.stir.map(Math.round)} head ${Q.R.bbox('head').map(Math.round)} foe ${F.head.map(Math.round)}`);
   return C.svg();
 };
