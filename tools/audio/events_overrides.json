@@ -63,7 +63,11 @@
   "hub.hero.hover": {
    "files": [],
    "status": "removed"
-  }
+  },
+  "hub.saint.press": {"vol_db": 0.0, "max_poly": 2, "cooldown": 0.03, "status": "final", "bus": "UI", "desc": "the seven saints' secret: a saint's head pressed in like a stone button, the right one in the order", "tier": 2, "files": ["hub/saint/press_01.wav", "hub/saint/press_02.wav", "hub/saint/press_03.wav"], "pitch": [0.97, 1.03], "vol_jitter_db": 1.0},
+  "hub.saint.wrong": {"vol_db": 0.0, "max_poly": 2, "cooldown": 0.03, "status": "final", "bus": "UI", "desc": "the seven saints' secret: the wrong head, a dull dead stone knock", "tier": 2, "files": ["hub/saint/wrong_01.wav", "hub/saint/wrong_02.wav"], "pitch": [0.98, 1.02], "vol_jitter_db": 1.0},
+  "hub.saint.reset": {"vol_db": 0.0, "max_poly": 2, "cooldown": 0.03, "status": "final", "bus": "UI", "desc": "the seven saints' secret: the pressed heads grind back out, the order starts again", "tier": 2, "files": ["hub/saint/reset_01.wav"], "pitch": [1.0, 1.0], "vol_jitter_db": 0.0},
+  "hub.saint.answer": {"vol_db": 0.0, "max_poly": 1, "cooldown": 0.03, "status": "final", "bus": "SFX", "desc": "the seven saints' secret: the heads turn and a great bell answers far off", "tier": 2, "files": ["hub/saint/answer_01.wav"], "pitch": [1.0, 1.0], "vol_jitter_db": 0.0}
  },
  "worlds": {},
  "weapons": {

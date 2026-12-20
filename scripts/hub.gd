@@ -888,7 +888,7 @@ func _saints_answered() -> void:
 	if first:
 		UiStyle.settings["playtest_new"] = true
 	UiStyle.save_settings()
-	Sfx.play("card.the_great_bell")
+	Sfx.play("hub.saint.answer")   # the heads turn and a great bell answers (tools/audio/saints.py)
 	if first:
 		note("High over the door, seven stone heads turn to you. Something has opened in Settings, under Game.", 7.0)
 	else:

@@ -5177,5 +5177,29 @@
    "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
   ],
   "synth": []
+ },
+ "hub.saint.press": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.wrong": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.reset": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
+ },
+ "hub.saint.answer": {
+  "sources": [],
+  "synth": [
+   "tools/audio/saints.py (synthesised: stone modes, scrape, additive bell; no library audio)"
+  ]
  }
 }

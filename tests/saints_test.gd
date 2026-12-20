@@ -68,8 +68,11 @@ func _initialize() -> void:
 	ok(answered[0] == 0 and r._saint_step == 0, "a wrong head starts the order again")
 	for i in [3, 0, 3]:
 		r.touch_saint(i)
-	ok(r._saint_step == 1, "the first saint of the order counts as a new start")
-	for i in AbbeyRing.SAINT_ORDER.slice(1):
+	ok(r._saint_step == 0, "a wrong head always starts the order from the beginning")
+	var ev: Dictionary = root.get_node("Audio").events
+	ok(["hub.saint.press", "hub.saint.wrong", "hub.saint.reset", "hub.saint.answer"].all(func(k): return ev.has(k) and not (ev[k].files as Array).is_empty() and ResourceLoader.exists("res://assets/audio/" + String(ev[k].files[0]))),
+		"the press, wrong, reset and answer sounds are all in the game")
+	for i in AbbeyRing.SAINT_ORDER:
 		r.touch_saint(i)
 	await process_frame
 	ok(answered[0] == 1, "touched in their order, the saints answer")

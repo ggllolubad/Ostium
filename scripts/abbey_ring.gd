@@ -134,20 +134,26 @@ func saint_at(p: Vector2) -> int:
 			return i
 	return -1
 
-## A touch on a saint's head: the right one moves the order on, any other starts it again (the first saint of the
-## order counts as a new start). True when the touch was on a head, so the click does not also open the church.
+## A touch on a saint's head: the right one presses in like a stone button and moves the order on; any other gives a
+## dull dead knock and starts the order again, and if some were already pressed they grind back out a moment later
+## (Cole, 2026-12-20: a stone press when right, a duller sound when wrong, and a separate reset sound). The answer
+## itself (the seventh) is hub.gd's. True when the touch was on a head, so the click does not also open the church.
 func touch_saint(i: int) -> bool:
 	if i < 0 or Demo.active():
 		return false
 	if i == SAINT_ORDER[_saint_step]:
 		_saint_step += 1
-	else:
-		_saint_step = 1 if i == SAINT_ORDER[0] else 0
-	if _saint_step >= SAINT_ORDER.size():
-		_saint_step = 0
-		saints_answered.emit()
-	else:
-		Sfx.play("ui.toggle")
+		if _saint_step >= SAINT_ORDER.size():
+			_saint_step = 0
+			saints_answered.emit()
+		else:
+			Sfx.play("hub.saint.press")
+		return true
+	var had := _saint_step
+	_saint_step = 0
+	Sfx.play("hub.saint.wrong")
+	if had > 0 and is_inside_tree():
+		get_tree().create_timer(0.32).timeout.connect(func(): Sfx.play("hub.saint.reset"))
 	return true
 
 ## The building under a stage point, or ""
