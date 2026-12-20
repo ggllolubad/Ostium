@@ -349,15 +349,26 @@ func _page_game(y: float) -> float:
 	_switch("Reduced motion", "The screen does not shake, struck figures do not judder and the cards in your hand hold still.",
 		UiStyle.reduced_motion(), y, func(): _put("reduced_motion", not UiStyle.reduced_motion()))
 	y += 52
-	y = _head("Playtest", y + 10)
 	# every calling and door unlocked (was a button on the church screen; moved here 2026-12-04); not in the browser
-	# demo, which is only the first world, and not from inside a fight: it changes the church and the doors
-	if not Demo.active() and not in_fight:
+	# demo, which is only the first world, and not from inside a fight: it changes the church and the doors. Hidden
+	# until the seven saints over the church door are touched in their order (Cole, 2026-12-20; abbey_ring.gd), but
+	# always shown while it is on, so it can be turned off
+	if not Demo.active() and not in_fight and (bool(UiStyle.settings.get("playtest_seen", false)) or Run.playtest_all()):
+		var fresh := bool(UiStyle.settings.get("playtest_new", false))
+		y = _head("Playtest  ·  newly found" if fresh else "Playtest", y + 10)
+		if fresh:
+			UiStyle.settings.erase("playtest_new")   # marked the first time the page is seen after the saints
+			UiStyle.save_settings()
 		var pt := _switch("Playtest: unlock everything", "Every calling unlocked and every world's door open, to try anything straight away. Saved with your settings; turn it off to play the unlocks normally. Your real progress is untouched.",
-			Run.playtest_all(), y, func(): _put("playtest_all", not Run.playtest_all()))
+			Run.playtest_all(), y, func():
+				_put("playtest_all", not Run.playtest_all())
+				if not Run.guest:
+					Abbey.sync_debug_roster())   # the heroes of every calling join the book now, not at the church
 		pt.disabled = Run.guest
 		y += 52
-	# play data (2026-12-08): anonymous card picks and plays, sent to help balance the cards; on unless turned off
+	# play data (2026-12-08): anonymous card picks and plays, sent to help balance the cards; on unless turned off.
+	# Its own heading since the playtest switch above it is hidden until found (2026-12-20)
+	y = _head("Play data", y + 10)
 	var sharing := bool(UiStyle.settings.get("share_play_data", true))
 	var pd := _switch("Share anonymous play data", "Helps balance the cards: which cards you are offered, take, play and leave in hand, and how each descent ends, sent once a descent is over. No names and nothing about your computer. Turn it off to keep it all here.",
 		sharing, y, func(): _put("share_play_data", not sharing))

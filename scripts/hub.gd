@@ -117,6 +117,7 @@ func show_garth() -> void:
 	world.add_child(ring)
 	ring.set_heading(yard_heading)
 	ring.building_pressed.connect(_ring_pressed)
+	ring.saints_answered.connect(_saints_answered)
 	_hud()
 	if main != null and main.coop != null:
 		main.coop.set_place("the garth")
@@ -878,6 +879,20 @@ func _leave_company() -> void:
 		show_garth()
 	else:
 		main.coop_lost()
+
+## The seven saints over the church door touched in their order (scripts/abbey_ring.gd SAINT_ORDER): the playtest
+## switch shows in Settings from now on, on this computer (kept with the settings, not the save). Cole, 2026-12-20.
+func _saints_answered() -> void:
+	var first := not bool(UiStyle.settings.get("playtest_seen", false))
+	UiStyle.settings["playtest_seen"] = true
+	if first:
+		UiStyle.settings["playtest_new"] = true
+	UiStyle.save_settings()
+	Sfx.play("card.the_great_bell")
+	if first:
+		note("High over the door, seven stone heads turn to you. Something has opened in Settings, under Game.", 7.0)
+	else:
+		note("The seven saints know you already. Settings, under Game.", 4.0)
 
 ## A short line on a parchment slip at the foot of the view, fading after a while.
 ## `hold`: seconds it stays before it fades (longer for something the player must not miss).

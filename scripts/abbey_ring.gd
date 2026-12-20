@@ -9,6 +9,16 @@ extends Control
 ## 2026-12-05; tests/ring_shot.gd shoots it at given headings.
 
 signal building_pressed(key: String)
+signal saints_answered   ## the seven saints' heads touched in their order (the secret that shows the playtest switch)
+
+## The seven saints in the gallery over the church door, left to right: each head as [azimuth, panorama row], measured
+## at heading 0 from the yard view (Cole, 2026-12-20: a secret, "click all the heads of the statues on the front of the
+## church in some order", the upper ones only). Touching them in SAINT_ORDER shows the playtest switch in Settings.
+const SAINTS := [[-0.14503, 1031.1], [-0.08532, 1028.3], [-0.02499, 1026.9], [0.03420, 1027.0], [0.09445, 1028.6],
+	[0.15403, 1031.7], [0.21253, 1036.1]]
+const SAINT_R := 12.0                  # a head's reach, in stage px at the middle of the view
+const SAINT_ORDER := [3, 0, 6, 1, 5, 2, 4]   # the middle saint, then the outer pair, then inward (left before right)
+var _saint_step := 0
 
 const PANO := "res://assets/art/hub/ring/yard_0.webp"   # and yard_1.webp: the 2x strip in two halves (pano.py --split)
 const PANO1 := "res://assets/art/hub/ring/yard_1.webp"
@@ -113,6 +123,33 @@ func _pano_at(p: Vector2) -> Vector2:
 	var v := float(_meta.get("hz", 720.0)) + (p.y - 600.0 - lift) / FL * float(_meta.get("fl", FL)) / sqrt(1.0 + t * t)
 	return Vector2(a, v)
 
+## The gallery saint whose head is under a stage point (0-6, left to right), or -1
+func saint_at(p: Vector2) -> int:
+	var q := _pano_at(p)
+	var vk: float = FL / float(_meta.get("fl", FL))   # panorama rows to stage px
+	for i in SAINTS.size():
+		var da: float = absf(wrapf(q.x - float(SAINTS[i][0]), -PI, PI)) * FL
+		var dv: float = absf(q.y - float(SAINTS[i][1])) * vk
+		if da * da + dv * dv <= SAINT_R * SAINT_R:
+			return i
+	return -1
+
+## A touch on a saint's head: the right one moves the order on, any other starts it again (the first saint of the
+## order counts as a new start). True when the touch was on a head, so the click does not also open the church.
+func touch_saint(i: int) -> bool:
+	if i < 0 or Demo.active():
+		return false
+	if i == SAINT_ORDER[_saint_step]:
+		_saint_step += 1
+	else:
+		_saint_step = 1 if i == SAINT_ORDER[0] else 0
+	if _saint_step >= SAINT_ORDER.size():
+		_saint_step = 0
+		saints_answered.emit()
+	else:
+		Sfx.play("ui.toggle")
+	return true
+
 ## The building under a stage point, or ""
 func building_at(p: Vector2) -> String:
 	var q := _pano_at(p)
@@ -176,6 +213,8 @@ func _gui_input(e: InputEvent) -> void:
 		if e.pressed:
 			_vel = 0.0
 			_press_at = e.position
+		elif e.position.distance_to(_press_at) < 6.0 and touch_saint(saint_at(e.position)):
+			pass   # a saint's head, not the church door
 		elif e.position.distance_to(_press_at) < 6.0 and _hover != "":
 			building_pressed.emit(_hover)   # a click, not the end of a drag
 		accept_event()
