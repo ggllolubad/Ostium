@@ -774,7 +774,11 @@ func show_prepare() -> void:
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var cl := _lbl("%s \u00b7 level %d" % [Data.HEROES[h.key].name, int(h.level)], Vector2(x, y + 190), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		if StarterDecks.choices(h).size() > 1:
+		if h.get("lent", false):
+			# one of the Prior's wardens (2026-12-21): the abbey's own plain deck, and no reason of their own
+			var ls := _lbl("lent by the Prior for this descent", Vector2(x, y + 212), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.RED_D)
+			ls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		elif StarterDecks.choices(h).size() > 1:
 			_deck_pick(h, Vector2(x, y + 212))   # the starting deck takes the line where the reason they walk sits
 		else:
 			var rs := _lbl("walks for %s" % String(h.reason).to_lower(), Vector2(x, y + 212), Vector2(222, 24), 15, UiStyle.font_it, UiStyle.BROWN)
@@ -1158,6 +1162,8 @@ func _set_deck(hid: int, id: String) -> void:
 	show_prepare()
 
 func _set_attune(hid: int, el: int) -> void:
+	if Abbey.is_warden(hid):
+		Abbey.warden(hid)["attuned"] = el   # a warden is in no roster: the course is kept on the warden while they are lent
 	for rh in Run.meta.roster:
 		if int(rh.id) == hid:
 			rh.attuned = el

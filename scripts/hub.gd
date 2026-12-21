@@ -238,6 +238,8 @@ func _company_button() -> void:
 			var hurt := not Array(h.get("injuries", [])).is_empty()
 			b.tooltip_text = "%s\n%s · level %d\nStress %d%s" % [h.name, Data.HEROES[h.key].name, int(h.get("level", 1)), int(h.get("stress", 0)),
 				"\nInjured: " + ", ".join(Array(h.injuries).map(func(k): return Run.C.injuries[k].name if Run.C.injuries.has(k) else String(k).replace("_", " "))) if hurt else ""]
+			if h.get("lent", false):
+				b.tooltip_text = "%s\n%s · level %d\nLent by the Prior for one descent." % [h.name, Data.HEROES[h.key].name, int(h.get("level", 1))]
 		var frame := UiFlair.cameo(tr, 1.0, false, true, true, 4.0)
 		if h.is_empty():
 			frame.modulate = Color(1, 1, 1, 0.5)

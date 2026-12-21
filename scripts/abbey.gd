@@ -160,6 +160,8 @@ static func dismiss(id: int) -> String:
 
 static func toggle_party(id: int) -> String:
 	var p: Array = Run.meta.party
+	if is_warden(id):
+		return "The Prior's wardens go down together, and leave together."
 	if p.has(id):
 		p.erase(id)
 		save()
@@ -169,7 +171,11 @@ static func toggle_party(id: int) -> String:
 		return ""
 	if not can_descend(h):
 		return "%s is Shattered. Sister Wenna must mend them first." % h.name
-	if p.size() >= int(A.party_max):
+	if lent():
+		# beside the wardens there is room for what is left of the door's four
+		if _own_at_cross().size() >= int(A.party_max) - wardens().size():
+			return "The wardens leave room for one of your own."
+	elif p.size() >= int(A.party_max):
 		return "Four is the most the door will take."
 	p.append(id)
 	save()
@@ -177,6 +183,17 @@ static func toggle_party(id: int) -> String:
 
 ## Moves a company member to another rank (0 = rank I, the front). Dragged at the cross (playtest 2026-12-01).
 static func move_party(id: int, to: int) -> String:
+	if lent():
+		# the wardens are not in the saved company, so the line they stand in with your own is kept apart from it
+		var ids: Array = party_heroes().map(func(m): return int(m.id))
+		var at := ids.find(id)
+		if at < 0:
+			return ""
+		ids.remove_at(at)
+		to = clampi(to, 0, ids.size())
+		ids.insert(to, id)
+		_lent_order = ids
+		return "%s takes rank %s." % [String(member(id).get("name", "?")).split(" ")[0], ["I", "II", "III", "IV"][to]]
 	var p: Array = Run.meta.party
 	var i := p.find(id)
 	if i < 0:
@@ -189,12 +206,108 @@ static func move_party(id: int, to: int) -> String:
 	return "%s takes rank %s." % [h.get("name", "?"), ["I", "II", "III", "IV"][to]]
 
 static func party_heroes() -> Array:
+	var o := _own_at_cross()
+	if not lent():
+		return o
+	# too few of the abbey's guests can go down: the Prior's wardens stand at the cross, and what is left of the
+	# door's four is for your own
+	var all: Array = wardens() + o.slice(0, max(0, int(A.party_max) - wardens().size()))
+	var by_id := {}
+	for h in all:
+		by_id[int(h.id)] = h
+	var line := []
+	for id in _lent_order:
+		if by_id.has(int(id)):
+			line.append(by_id[int(id)])
+			by_id.erase(int(id))
+	for h in all:
+		if by_id.has(int(h.id)):
+			line.append(h)
+	return line
+
+## The guests chosen for the company who can go down, in their ranks.
+static func _own_at_cross() -> Array:
 	var o := []
 	for id in Run.meta.party:
 		var h := hero(int(id))
 		if not h.is_empty() and can_descend(h):
 			o.append(h)
 	return o
+
+# ------------------------------------------------------------------ the abbey's wardens
+## A company that cannot be fielded must never end a save (Cole, 2026-12-21: a player who wiped with too little to
+## recruit or mend could start no descent, so nobody ever recovered). While fewer than `party_min` of the guests can
+## go down, the Prior lends three wardens for one descent: a level 1 Bulwark, Duelist and Elementalist (the callings
+## every abbey begins with), on the plain starter deck, with no gear. Everything the descent wins comes home (Ostia,
+## relics, finds, unlock progress); the wardens themselves do not: they are never in the roster, take no bed, keep no
+## level, and are gone when it ends. Each descent they make counts toward the guests' rest like any other, so two of
+## them bring a wholly Shattered company back, and they are lent again for as long as the company still cannot go.
+## They cannot be farmed: they are offered only when the player's own heroes cannot descend.
+const WARDEN_ID := -101   # the first warden's id, the others count down from it: never a guest's (those start at 1)
+static var _wardens: Array = []
+static var _wardens_for := ""
+static var _lent_order: Array = []   # the ranks the player dragged them into; this session only
+
+## Guests who can go down, in the company or not.
+static func able_count() -> int:
+	var n := 0
+	for h in Run.meta.get("roster", []):
+		if can_descend(h):
+			n += 1
+	return n
+
+## True while the Prior's wardens stand in for a company that cannot be fielded.
+static func lent() -> bool:
+	return not Demo.active() and not Run.meta.is_empty() and able_count() < int(A.party_min)
+
+static func is_warden(id: int) -> bool:
+	return id <= WARDEN_ID and id > WARDEN_ID - A.roster_start.size()
+
+## The three wardens. Their names are the same on every machine looking at the same abbey (co-op): the first names in
+## each calling's list that no guest answers to, counted on from the number of descents begun.
+static func wardens() -> Array:
+	var taken := []
+	for o in Run.meta.get("roster", []):
+		taken.append(String(o.name).split(" ")[0])
+	var stamp := "%d|%s" % [int(Run.meta.get("runs", 0)), ",".join(taken)]
+	if not _wardens.is_empty() and _wardens_for == stamp:
+		return _wardens
+	var kept := {}   # a course chosen for a warden on the Prepare screen stays through a redraw of the same wardens
+	for w in _wardens:
+		if w.has("attuned"):
+			kept[String(w.key)] = w.attuned
+	_wardens = []
+	_wardens_for = stamp
+	for i in A.roster_start.size():
+		var key := String(A.roster_start[i][0])
+		var d: Dictionary = Data.HEROES[key]
+		var names: Array = A.names[key]
+		var nm := String(names[(int(Run.meta.get("runs", 0)) + i) % names.size()])
+		for k in names.size():
+			var cand := String(names[(int(Run.meta.get("runs", 0)) + i + k) % names.size()])
+			if not taken.has(cand):
+				nm = cand
+				break
+		taken.append(nm)
+		var w := {"id": WARDEN_ID - i, "key": key, "name": nm + " the Warden", "reason": "", "level": 1, "xp": 0, "hp": d.hp, "base_hp": d.hp,
+			"stress": 0, "resolve": 0, "deck": d.deck.duplicate(), "gear": {"weapon": {}, "armor": {}, "trinket1": {}, "trinket2": {}},
+			"subclass": "", "talents": [], "injuries": [], "dead": false, "shattered": 0, "descents": 0, "levels_seen": 1, "lent": true}
+		if kept.has(key):
+			w.attuned = kept[key]
+		_wardens.append(w)
+	return _wardens
+
+static func warden(id: int) -> Dictionary:
+	if is_warden(id):
+		for w in wardens():
+			if int(w.id) == id:
+				return w
+	return {}
+
+## A guest by id, or one of the wardens.
+static func member(id: int) -> Dictionary:
+	var h := hero(id)
+	return h if not h.is_empty() else warden(id)
 
 # ------------------------------------------------------------------ Infirmarium
 static func treat(h: Dictionary, inj: String) -> String:
@@ -682,6 +795,12 @@ static func return_home() -> Dictionary:
 	var out := {"ostia": 0, "lines": []}
 	var went := []
 	for rh in r.get("heroes", []):
+		if rh.get("lent", false):
+			# a warden goes back to the Prior: nothing of theirs is kept but the cards the Codex has now seen
+			for c in rh.get("deck", []):
+				if not m.codex.cards.has(c):
+					m.codex.cards.append(c)
+			continue
 		var h := hero(int(rh.get("id", -1)))
 		if h.is_empty():
 			continue
@@ -739,6 +858,12 @@ static func return_home() -> Dictionary:
 			h.injuries = []
 			h.shattered = 0
 		out.lines.append("In the demo the company comes home rested and whole. In the full game Sister Wenna's Infirmarium mends them.")
+	if r.get("heroes", []).any(func(rh): return rh.get("lent", false)):
+		out.lines.append("The wardens go back to the Prior. What they won stays with the abbey.")
+	_lent_order = []
+	if lent():
+		# said at the homecoming, so nobody meets a company that cannot go down without knowing what happens next
+		out.lines.append("[color=#a9822f]Too few of your company can go down. The Prior lends three of the abbey's wardens for the next descent.[/color]")
 	refresh_stocks()
 	return out
 

@@ -636,7 +636,8 @@ func _item_tip(it: Dictionary) -> String:
 func _rar_col(it: Dictionary) -> Color:
 	return {"C": INK, "U": Color("2a4a7a"), "R": Color("8a6a1a")}[Run.C.gear[it.id].rarity]
 
-func _hero_rows(pos: Vector2, w: float, rows: int, rh: float, list: Array, pick: Callable, ink := INK, sub := BROWN) -> void:
+## `line`: what the second line of a row says for a hero (default: calling, level and reason).
+func _hero_rows(pos: Vector2, w: float, rows: int, rh: float, list: Array, pick: Callable, ink := INK, sub := BROWN, line := Callable()) -> void:
 	var start := clampi(page, 0, max(0, list.size() - 1)) / rows * rows
 	for i in range(start, min(list.size(), start + rows)):
 		var h: Dictionary = list[i]
@@ -645,7 +646,7 @@ func _hero_rows(pos: Vector2, w: float, rows: int, rh: float, list: Array, pick:
 		_row(Vector2(pos.x - 6, y - 2), Vector2(w + 12, rh - 4), func(): pick.call(id), id == sel_hero, Abbey.reason_rule(h))
 		_portrait(h.key, Vector2(pos.x, y + 2), Vector2(rh * 0.62, rh * 0.76), false, null, not Abbey.can_descend(h))
 		_lbl(h.name, Vector2(pos.x + rh * 0.72, y + 4), Vector2(w - rh * 0.72 - 120, 26), 20, UiStyle.font_sc, ink)
-		_lbl(_hero_line(h), Vector2(pos.x + rh * 0.72, y + 30), Vector2(w - rh * 0.72, 22), 15, UiStyle.font_it, sub)
+		_lbl(String(line.call(h)) if line.is_valid() else _hero_line(h), Vector2(pos.x + rh * 0.72, y + 30), Vector2(w - rh * 0.72, 22), 15, UiStyle.font_it, sub)
 		var st := _status(h)
 		_lbl(st[0], Vector2(pos.x + w - 170, y + 6), Vector2(150, 22), 14, UiStyle.font_sc, st[1], HORIZONTAL_ALIGNMENT_RIGHT)
 	if list.size() > rows:
@@ -695,6 +696,9 @@ func _build_guesthouse() -> void:
 ## The right page of the guest book and the company screen: one hero, whole.
 func _hero_sheet(rp: Array, hgt: float) -> void:
 	var h := Abbey.hero(sel_hero)
+	if h.is_empty() and Abbey.lent() and not Abbey.warden(sel_hero).is_empty():
+		_warden_sheet(rp, Abbey.warden(sel_hero))
+		return
 	if h.is_empty():
 		_lbl("Choose a name in the book.", Vector2(rp[0], rp[1] + 120), Vector2(rp[2], 30), 18, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
@@ -742,6 +746,12 @@ func _build_company() -> void:
 	# the four places at the cross, laid out as the company stands in a fight (playtest 2026-12-01): rank I, the front,
 	# on the right facing the foes, rank IV on the left. Drag a hero onto another place to change ranks.
 	var party := Abbey.party_heroes()
+	var lent := Abbey.lent()
+	if lent and not _lent_seen and not party.is_empty():
+		_lent_seen = true
+		sel_hero = int(party[0].id)   # the sheet opens on the warden at the front, who says what is lent and what is kept
+	elif Abbey.member(sel_hero).is_empty() and not party.is_empty():
+		sel_hero = int(party[0].id)   # the wardens have gone (a guest was mended): back to one of the company's own
 	var pmax := int(Abbey.A.party_max)
 	for i in pmax:
 		var x: float = lp[0] + 18 + (pmax - 1 - i) * 124
@@ -751,7 +761,8 @@ func _build_company() -> void:
 			var h: Dictionary = party[i]
 			var id := int(h.id)
 			_portrait(h.key, Vector2(x, lp[1] + 70), Vector2(100, 120))
-			var row := _row(Vector2(x - 8, lp[1] + 62), Vector2(116, 170), func(): _pick_hero(id), id == sel_hero, "%s\n%s\nRank %s. Drag onto another place to change ranks." % [h.name, _hero_line(h), ROMAN[i]])
+			var row := _row(Vector2(x - 8, lp[1] + 62), Vector2(116, 170), func(): _pick_hero(id), id == sel_hero, "%s\n%s\nRank %s. Drag onto another place to change ranks." % [h.name,
+				("%s · level 1 · lent by the Prior for one descent" % Data.HEROES[h.key].name) if h.get("lent", false) else _hero_line(h), ROMAN[i]])
 			var dz := _RankDrop.new()
 			dz.panel = self
 			dz.rank = i
@@ -760,7 +771,9 @@ func _build_company() -> void:
 			dz.size = row.size
 			dz.tooltip_text = row.tooltip_text
 			body.add_child(dz)
-			_lbl(h.name.split(" ")[0], Vector2(x - 10, lp[1] + 198), Vector2(120, 24), 16, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
+			if h.get("lent", false):
+				_lent_tag(Vector2(x - 2, lp[1] + 168))
+			_lbl(String(Data.HEROES[h.key].name) if h.get("lent", false) else h.name.split(" ")[0], Vector2(x - 10, lp[1] + 198), Vector2(120, 24), 16, UiStyle.font_sc, INK, HORIZONTAL_ALIGNMENT_CENTER)
 			if _co() != null:
 				_player_tag(h, Vector2(x - 8, lp[1] + 226))
 		else:
@@ -778,16 +791,19 @@ func _build_company() -> void:
 			m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			body.add_child(m)
 			_lbl("a place\nat the cross", Vector2(x - 10, lp[1] + 104), Vector2(120, 50), 14, UiStyle.font_it, Color("d8c8a0"), HORIZONTAL_ALIGNMENT_CENTER)
-	if _co() != null:
-		pass   # co-op: the players' names sit under the heroes where this line was
-	elif party.size() > 1:
-		_lbl("Drag a hero onto another place to change ranks. Foes strike rank I most.", Vector2(lp[0], lp[1] + 222), Vector2(lp[2], 20), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var dy := 34.0 if _co() != null else 0.0   # co-op: room for the players' names under the heroes
-	_lbl("The rest of the guests", Vector2(lp[0], lp[1] + 240 + dy), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
-	var rest: Array = Run.meta.roster.filter(func(h): return not Run.meta.party.has(h.id))
-	_hero_rows(Vector2(lp[0] + 10, lp[1] + 274 + dy), lp[2] - 20, 5, 66, rest, _pick_hero)
-	if rest.is_empty():
-		_lbl("Every guest stands at the cross.", Vector2(lp[0], lp[1] + 290 + dy), Vector2(lp[2], 30), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	if lent:
+		_lent_page(lp, party, dy)
+	else:
+		if _co() != null:
+			pass   # co-op: the players' names sit under the heroes where this line was
+		elif party.size() > 1:
+			_lbl("Drag a hero onto another place to change ranks. Foes strike rank I most.", Vector2(lp[0], lp[1] + 222), Vector2(lp[2], 20), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("The rest of the guests", Vector2(lp[0], lp[1] + 240 + dy), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+		var rest: Array = Run.meta.roster.filter(func(h): return not Run.meta.party.has(h.id))
+		_hero_rows(Vector2(lp[0] + 10, lp[1] + 274 + dy), lp[2] - 20, 5, 66, rest, _pick_hero)
+		if rest.is_empty():
+			_lbl("Every guest stands at the cross.", Vector2(lp[0], lp[1] + 290 + dy), Vector2(lp[2], 30), 16, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	_hero_sheet(rp, 330)
 	# what the company carries
 	var y0: float = rp[1] + 370
@@ -805,6 +821,93 @@ func _build_company() -> void:
 	var lead := _co() == null or _co().is_host   # co-op: the host leads the company through the doors
 	_btn("To the church and the doors", Vector2(rp[0] + rp[2] / 2 - 170, y0 + 206), Vector2(340, 46), func(): var hb := hub; hb.close_panel(); hb._go(hb.go_church), party.size() >= int(Abbey.A.party_min) and lead,
 		"The doors are in the side chapels of the church." if lead else "%s leads the company through the doors." % _co().slot_name(1), 19)
+
+# ------------------------------------------------------------------ the Prior's wardens at the cross (2026-12-21)
+var _lent_seen := false   # the panel has opened its sheet on a warden once
+## A small parchment tag hung on a lent warden's portrait, over its lower rim.
+func _lent_tag(pos: Vector2) -> void:
+	var tag := TextureRect.new()
+	tag.texture = load(SHOP_UI + "tag.png")
+	tag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tag.stretch_mode = TextureRect.STRETCH_SCALE
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.position = pos
+	tag.size = Vector2(104, 22.4)   # the tag's own shape (260 x 56), small
+	tag.pivot_offset = tag.size / 2.0
+	tag.rotation = deg_to_rad(-3.0)
+	body.add_child(tag)
+	var t := _lbl("Lent", Vector2(16, 0), Vector2(86, 22), 14, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, tag)
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+## The left page under the places while the wardens stand in: the Prior's slip saying what is lent and what is kept,
+## then the player's own guests with the rest each still needs.
+func _lent_page(lp: Array, party: Array, dy: float) -> void:
+	var y0: float = lp[1] + 230 + dy
+	var slip := Panel.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = load(UI + "tex/btn_parch.png")
+	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		sb.set_texture_margin(side, 16)
+	slip.add_theme_stylebox_override("panel", sb)
+	slip.set_meta("no_flair", true)
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slip.position = Vector2(lp[0] + 10, y0)
+	slip.size = Vector2(lp[2] - 20, 104)
+	slip.pivot_offset = slip.size / 2.0
+	slip.rotation = deg_to_rad(-0.6)
+	var under := Panel.new()   # the slip's own shape again, dark, a little down and right: it lies on the page
+	under.add_theme_stylebox_override("panel", sb)
+	under.set_meta("no_flair", true)
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	under.modulate = Color(0.12, 0.07, 0.03, 0.3)
+	under.position = slip.position + Vector2(3, 5)
+	under.size = slip.size
+	under.pivot_offset = slip.pivot_offset
+	under.rotation = slip.rotation
+	body.add_child(under)
+	body.add_child(slip)
+	_lbl("Too few of your own can go down. I lend you three of the abbey's wardens for this one descent. What they win is yours. They leave when it ends.",
+		Vector2(20, 9), Vector2(lp[2] - 20 - 118, 68), 15, UiStyle.font_rm, INK, HORIZONTAL_ALIGNMENT_LEFT, slip)
+	_lbl("Aldric, Prior", Vector2(20, 77), Vector2(240, 20), 14, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_LEFT, slip)
+	var seal := TextureRect.new()
+	seal.texture = load(UI + "seal.png")
+	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seal.position = Vector2(lp[2] - 20 - 92, 15)
+	seal.size = Vector2(74, 74)
+	seal.pivot_offset = seal.size / 2.0
+	seal.rotation = deg_to_rad(9.0)
+	slip.add_child(seal)
+	_lbl("Your own company", Vector2(lp[0], y0 + 116), Vector2(lp[2], 26), 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	var at := party.map(func(h): return int(h.id))
+	var own: Array = Run.meta.roster.filter(func(h): return not at.has(int(h.id)))
+	var rest_line := func(h: Dictionary) -> String:
+		if Abbey.can_descend(h):
+			return "%s · fit to descend. Take them into the company." % _hero_line(h)
+		return "Shattered. %d descent%s of rest, or mending." % [int(h.shattered), "" if int(h.shattered) == 1 else "s"]
+	_hero_rows(Vector2(lp[0] + 10, y0 + 150), lp[2] - 20, 3, 62, own, _pick_hero, BROWN, RUBRIC, rest_line)
+	var note := "Each descent the wardens make counts toward your company's rest."
+	if own.size() > 3:
+		_lbl(note, Vector2(lp[0] + 196, y0 + 150 + 3 * 62 + 4), Vector2(lp[2] - 200, 36), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_LEFT)
+	else:
+		_lbl(note, Vector2(lp[0], y0 + 150 + 3 * 62 + 8), Vector2(lp[2], 20), 13, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+
+## The right page for one of the wardens: who they are, what the descent keeps and what it does not.
+func _warden_sheet(rp: Array, h: Dictionary) -> void:
+	var x: float = rp[0]
+	var y: float = rp[1]
+	var rank := Abbey.party_heroes().map(func(m): return int(m.id)).find(int(h.id))
+	_portrait(h.key, Vector2(x + 18, y + 18), Vector2(140, 168))
+	_lbl("A warden of the abbey", Vector2(x + 180, y + 10), Vector2(rp[2] - 180, 40), 28, _bl("A warden of the abbey"), RUBRIC)
+	_lbl("%s · %s, level 1%s" % [String(h.name).split(" ")[0], Data.HEROES[h.key].name, (" · rank %s" % ROMAN[rank]) if rank >= 0 else ""], Vector2(x + 180, y + 52), Vector2(rp[2] - 180, 24), 17, UiStyle.font_sc, INK)
+	_lbl("Lent by the Prior for one descent. Carries the abbey's own plain deck and arms, and cannot be kept, levelled or rearmed.",
+		Vector2(x + 180, y + 80), Vector2(rp[2] - 190, 84), 15, UiStyle.font_it, BROWN)
+	_lbl("Health %d · Armour %d · Grit %d" % [Run.max_hp(h), max(0, int(Data.HEROES[h.key].armor) + int(Run.stats(h).get("armor", 0))), Run.grit(h)], Vector2(x + 180, y + 140), Vector2(rp[2] - 180, 22), 15, UiStyle.font_sc, BROWN)
+	_lbl("Yours to keep from this descent: every ostia, relic and find, and all progress toward locked cards.",
+		Vector2(x + 18, y + 204), Vector2(rp[2] - 36, 56), 16, UiStyle.font_rm, INK)
+	_lbl("Not kept: the wardens themselves, and anything they learn below.",
+		Vector2(x + 18, y + 266), Vector2(rp[2] - 36, 56), 16, UiStyle.font_rm, INK)
 
 ## Co-op: the session, or null when playing alone.
 func _co() -> Coop:
@@ -843,7 +946,7 @@ class _RankDrop extends Control:
 				_press = Vector2.INF
 	func _get_drag_data(_p: Vector2) -> Variant:
 		_press = Vector2.INF
-		var h := Abbey.hero(hero_id)
+		var h := Abbey.member(hero_id)
 		var tr := TextureRect.new()
 		tr.texture = load("res://assets/art/ui/portraits/%s_oval.png" % h.get("key", "bulwark"))
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
