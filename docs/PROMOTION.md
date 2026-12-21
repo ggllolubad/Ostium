@@ -14,7 +14,7 @@ Rules Cole set for how Ostium is presented, collected in one place (2026-12-10 t
   One-line form: "Played it? Rate it on itch and tell us what you think on the Discord."
 - **Numbers come from the data, counted fresh.** Card counts, worlds, rulers, events, relics, paths: count them from `data/*.json` on `origin/living-ink` at the time of writing, never from memory or an older post. Last counted 2026-12-17: 945 calling cards (cards whose `cls` is one of the nine callings), 9 callings with 3 paths each (27 paths, 27 masteries, 54 hybrid passives in `data/paths.json`), 15 worlds in 5 acts, 45 rulers (3 per world), 68 events (`data/run.json`), 506 cards locked at the start (`data/card_unlocks.json`).
 - **Pictures come from the current build.** Render from `origin/living-ink`, never an older branch (the `lighting` branch has old card art).
-- **Plain, technical titles.** Say what changed, most important first, comma-separated ("Card unlocks, path decks, 25 new cards"). No puns or poetic names.
+- **Titles say what's in the update, and a big update sells itself.** Most important first, with real names and numbers ("Card unlocks, path decks, 25 new cards"). A major update leads with a hook that tells someone scrolling the feed it's big before they read the list ("The Biggest Update Yet: 2 New Heroes, 277 New Cards, 79 New Relics, All-New Art"; Cole, 2026-12-21). Never a vague teaser or a pun that hides what changed.
 - **No internal names** in anything public: sims, tools, branches, take numbers, people.
 - **Mac too.** Anything that names a download, a key or a folder gives the Mac equivalent (Cmd for Ctrl, the Mac zip).
 - **Update notices send players back where their copy came from:** the itch app updates itch-app installs, itch downloads go to the itch page, everything else to the GitHub release. Never point an itch copy at GitHub.
@@ -41,7 +41,7 @@ Why these rules: the 2026-12-09 post got 84 views and no game page clicks or dow
    > Feedback and bug reports are welcome on the [Discord](https://discord.gg/xHvkPQNhpN).
 
 ### Lines
-- One change per bullet, one short line, saying what changed. No scene-setting or lore language.
+- One change per bullet, one short line, saying what changed. Some flavour is welcome (a vivid verb, a one-line lead-in to a section, a short intro for a new hero or world) so the post is interesting to read, but never a story in place of the change (Cole, 2026-12-21: keep it more technical than storytelling, not dry jargon).
 - Exact numbers wherever they exist: counts (25 new cards), levels (rider at level 4, mastery at level 10), and before → after for balance (Whip: cost 3 → 2).
 - A reason only for big or contested changes, in one sentence.
 - More than about six small fixes go into one catch-all line.
