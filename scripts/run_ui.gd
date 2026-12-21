@@ -854,6 +854,12 @@ func show_prepare() -> void:
 	_send_church("prepare")
 	Tutor.offer.call_deferred("prepare")
 
+## A writ that follows another of the same kind (the next unsealed card, Cole 2026-12-21: the ink wipe, the whole sheet
+## settling and the title written out again, every card, was a burst of things at once and grated when clicked
+## through). While set, _writ lays the sheet as it already lay: no ink, no settling, no rewriting. The screen that
+## asked for it moves only what changed.
+var _calm := false
+
 ## The writ layout shared by the commission, victory and spoils screens: the world's backdrop shaded, one parchment
 ## sheet, a cartouche with the title in blackletter, an italic line beneath. Returns nothing; draw on `screen`.
 func _writ(title: String, sub: String, world := "", ink := "") -> void:
@@ -863,7 +869,8 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
 	_screen("", "", bgp, true)
-	UiFlair.wipe(get_tree(), "writ:%s|%s" % [title, sub])
+	if not _calm:
+		UiFlair.wipe(get_tree(), "writ:%s|%s" % [title, sub])
 	var shade := ColorRect.new()
 	shade.color = Color(0.08, 0.05, 0.03, 0.42)
 	shade.size = size
@@ -872,7 +879,8 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	if title == "":
 		return   # untitled run screens (the map) bring their own sheet
 	# the writ is laid on the table and its contents set out on it, a beat apart (2026-12-02)
-	UiFlair.settle.call_deferred(screen, 2)
+	if not _calm:
+		UiFlair.settle.call_deferred(screen, 2)
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	# the title's cartouche sits wholly inside the sheet's ruled border (2026-12-10: it rode up over the torn top edge)
 	_tex("res://assets/art/map/cartouche.png", Vector2(480, 64), Vector2(640, 86))
@@ -884,6 +892,8 @@ func _writ(title: String, sub: String, world := "", ink := "") -> void:
 	var t := _lbl(title, Vector2(480, 72), Vector2(640, 66), 38, UiStyle.font_bl, UiStyle.RED_D)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if _calm:
+		t.set_meta("no_flair", true)   # the same title on the same sheet: it is not written out again
 	if sub != "":
 		var sl := _lbl(sub, Vector2(240, 150), Vector2(1120, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 		sl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3856,7 +3866,12 @@ func show_end() -> void:
 	else:
 		var seen := fresh.duplicate()
 		var why: Dictionary = Run.r.get("new_card_why", {})
-		_go("See the new cards  \u203a", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
+		if seen.size() == 1:
+			_go("See the new card  \u203a", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
+		else:
+			# one at a time with how each was earned, or all of them laid out at once (Cole, 2026-12-21)
+			_go("See each new card  \u203a", Vector2(350, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
+			_go("Take them all", Vector2(810, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlock_summary(seen, why))
 	if demo_end:
 		if not bool(Run.meta.get("demo_done", false)):
 			Run.meta.demo_done = true
@@ -3869,7 +3884,9 @@ func show_end() -> void:
 ## with what the company did to earn it. Then home.
 const RARITY_NAME := {"C": "Common", "U": "Uncommon", "R": "Rare", "X": "Path card", "L": "Legendary", "S": "Starter"}
 
-func show_unlocks(cards: Array, why: Dictionary, i: int) -> void:
+## `calm`: this card follows another one, so the sheet stays as it lies and only the card and its lines change.
+## `back`: opened from the page of all the cards (show_unlock_summary), on that page number; the foot goes back to it.
+func show_unlocks(cards: Array, why: Dictionary, i: int, calm := false, back := -1) -> void:
 	if i >= cards.size():
 		Tutor.offer.call_deferred("ledger")
 		main._show_menu()
@@ -3877,38 +3894,122 @@ func show_unlocks(cards: Array, why: Dictionary, i: int) -> void:
 	Telemetry.where("descent: unlocks")
 	var cid: String = cards[i]
 	var c: Dictionary = Data.CARDS[cid]
+	_calm = calm
 	_writ("Unsealed in the Ledger", "A new card can now be found" + (" · %d of %d" % [i + 1, cards.size()] if cards.size() > 1 else ""))
+	_calm = false
 	Sfx.play("card.pick")
 	# the card itself, full size, on the left of the sheet
 	var cv := _card(cid, Vector2(250, 210), 2.35)
 	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# what it is, and what was done to earn it
+	# what it is, and what was done to earn it: on a leaf of their own, so a following card can bring them in together
+	var leaf := Control.new()
+	leaf.size = size
+	leaf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(leaf)
 	var cls := String(c.get("cls", ""))
 	var kind := String(RARITY_NAME.get(c.get("rarity", ""), ""))
 	var sub := String(c.get("sub", ""))
 	if sub != "" and Data.HEROES.has(cls) and Data.HEROES[cls].subclasses.has(sub):
 		kind += ", " + String(Data.HEROES[cls].subclasses[sub])
 	var who := String(Data.HEROES[cls].name) if Data.HEROES.has(cls) else ""
-	_lbl(c.name, Vector2(760, 220), Vector2(700, 52), 40, UiStyle.font_sc, UiStyle.RED_D)
-	_lbl("%s · %s" % [who, kind], Vector2(760, 276), Vector2(700, 28), 19, UiStyle.font_it, UiStyle.BROWN)
+	var big: Array = [_lbl(c.name, Vector2(760, 220), Vector2(700, 52), 40, UiStyle.font_sc, UiStyle.RED_D, leaf)]
+	_lbl("%s · %s" % [who, kind], Vector2(760, 276), Vector2(700, 28), 19, UiStyle.font_it, UiStyle.BROWN, leaf)
 	var rule := ColorRect.new()
 	rule.color = Color(UiStyle.RED_D, 0.45)
 	rule.position = Vector2(760, 322)
 	rule.size = Vector2(640, 1)
-	screen.add_child(rule)
-	_lbl("How it was earned", Vector2(760, 342), Vector2(700, 30), 20, UiStyle.font_sc, UiStyle.INK)
+	leaf.add_child(rule)
+	_lbl("How it was earned", Vector2(760, 342), Vector2(700, 30), 20, UiStyle.font_sc, UiStyle.INK, leaf)
 	var t: Dictionary = Unlocks.tasks().get(Unlocks.base_id(cid), {})
 	var earned := String(why.get(cid, t.get("text", "")))
-	_lbl(earned, Vector2(760, 378), Vector2(660, 96), 30, UiStyle.font_bl, UiStyle.INK)
+	big.append(_lbl(earned, Vector2(760, 378), Vector2(660, 96), 30, UiStyle.font_bl, UiStyle.INK, leaf))
 	if not why.has(cid) and not t.is_empty() and int(t.get("need", 1)) > 1:
-		_lbl("%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], Vector2(760, 476), Vector2(660, 30), 20, UiStyle.font_it, UiStyle.GOLD)
+		_lbl("%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], Vector2(760, 476), Vector2(660, 30), 20, UiStyle.font_it, UiStyle.GOLD, leaf)
 	var up: Dictionary = c.get("up", {})
 	var info := "It can now turn up among the spoils and in the merchant's stock for the %s." % who
 	if String(up.get("text", "")) != "":
 		info += "\n\n[b]Upgraded:[/b] " + UiStyle.rules_links(String(up.text))
-	_rich(info, Vector2(760, 530), Vector2(660, 200), 19)
+	_rich(info, Vector2(760, 530), Vector2(660, 200), 19, leaf)
+	if calm:
+		# the next card is dealt onto the sheet from the right and its lines come up after it, in one quiet motion
+		for l in big:
+			l.set_meta("no_flair", true)   # no ink front running over each line as well
+		_deal_in(cv, leaf)
+	if back >= 0:
+		_go("Back to all the cards", Vector2(860, FOOT_Y - 6), Vector2(440, 62), func(): show_unlock_summary(cards, why, back, true))
+		return
 	var last := i + 1 >= cards.size()
-	_go("Return to the abbey" if last else "Next card  \u203a", Vector2(860, FOOT_Y - 6), Vector2(440, 62), func(): show_unlocks(cards, why, i + 1))
+	_go("Return to the abbey" if last else "Next card  \u203a", Vector2(860, FOOT_Y - 6), Vector2(440, 62), func(): show_unlocks(cards, why, i + 1, true))
+	if cards.size() - i > 2:
+		_btn("Take the rest at once", Vector2(300, FOOT_Y), Vector2(336, 50), func(): show_unlock_summary(cards, why, 0, true), null, "Lay every new card out on one sheet.")
+
+## One card set down on a sheet that is already lying there, and the lines beside it: a short slide and fade, eased,
+## nothing else on the screen moving.
+func _deal_in(cv: Control, leaf: Control) -> void:
+	var home := cv.position
+	cv.position = home + Vector2(46, -6)
+	cv.rotation = deg_to_rad(2.2)
+	cv.modulate.a = 0.0
+	var tw := cv.create_tween().set_parallel(true)
+	tw.tween_property(cv, "position", home, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(cv, "rotation", 0.0, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(cv, "modulate:a", 1.0, 0.2)
+	leaf.modulate.a = 0.0
+	leaf.position = Vector2(18, 0)
+	var tl := leaf.create_tween().set_parallel(true)
+	tl.tween_property(leaf, "modulate:a", 1.0, 0.26).set_delay(0.08)
+	tl.tween_property(leaf, "position", Vector2.ZERO, 0.32).set_delay(0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+## Every card a descent unsealed, laid out on one sheet (Cole, 2026-12-21: "a claim all button ... a summary screen of
+## just the cards ... so you don't have to click through every single one"). Twelve to a sheet, as large as they fit;
+## a card lifts under the pointer and its keywords explain themselves; a click opens that card with how it was
+## earned, and comes back here. More than twelve turn like pages.
+const SUMMARY_PER := 12
+
+func show_unlock_summary(cards: Array, why: Dictionary, pg := 0, calm := false) -> void:
+	if cards.is_empty():
+		main._show_menu()
+		return
+	Telemetry.where("descent: unlocks")
+	var n := cards.size()
+	var pages := int(ceil(n / float(SUMMARY_PER)))
+	pg = clampi(pg, 0, pages - 1)
+	_calm = calm
+	_writ("Unsealed in the Ledger", ("%d new cards can now be found" % n if n > 1 else "A new card can now be found") + (" · sheet %d of %d" % [pg + 1, pages] if pages > 1 else ""))
+	_calm = false
+	var first := pg * SUMMARY_PER
+	var shown: Array = cards.slice(first, min(n, first + SUMMARY_PER))
+	var k := shown.size()
+	var rows := 1 if k <= 5 else 2
+	var cols := k if rows == 1 else int(ceil(k / 2.0))
+	# as large as the sheet allows: the cards' room is 1300 across and 580 down, between the title and the foot
+	var gap := 26.0
+	var sc: float = min((1300.0 - (cols - 1) * gap) / (cols * UiCard.W), (580.0 - (rows - 1) * gap) / (rows * UiCard.H))
+	sc = min(sc, 1.7)
+	var cw := UiCard.W * sc
+	var ch := UiCard.H * sc
+	var y0 := 202.0 + (580.0 - (rows * ch + (rows - 1) * gap)) / 2.0
+	for j in k:
+		var row := int(j / cols)
+		var in_row: int = cols if row < rows - 1 else k - cols * (rows - 1)
+		var x0 := 800.0 - (in_row * cw + (in_row - 1) * gap) / 2.0
+		var at := Vector2(x0 + (j % cols) * (cw + gap), y0 + row * (ch + gap))
+		var idx := first + j
+		var cv := _card(String(shown[j]), at, sc, func(): show_unlocks(cards, why, idx, true, pg))
+		cv.tooltip_text = "How it was earned"
+		if calm:
+			# set down one after another, quickly, from a little above
+			cv.modulate.a = 0.0
+			cv.position = at + Vector2(0, -14)
+			var tw := cv.create_tween().set_parallel(true)
+			tw.tween_property(cv, "modulate:a", 1.0, 0.18).set_delay(0.025 * j)
+			tw.tween_property(cv, "position", at, 0.26).set_delay(0.025 * j).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if pages > 1:
+		if pg > 0:
+			_btn("\u2039  Earlier sheet", Vector2(SHEET_L + 40, FOOT_Y), Vector2(250, 50), func(): show_unlock_summary(cards, why, pg - 1, true))
+		if pg < pages - 1:
+			_btn("Next sheet  \u203a", Vector2(SHEET_R - 290, FOOT_Y), Vector2(250, 50), func(): show_unlock_summary(cards, why, pg + 1, true))
+	_go("Return to the abbey", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Tutor.offer.call_deferred("ledger"); main._show_menu())
 
 ## The end of the browser demo (Cole, 2026-12-06): shown over the homecoming the first time a Drowned ruler falls.
 ## Says plainly that this was a slice and where the rest is; the player can keep playing the first world.

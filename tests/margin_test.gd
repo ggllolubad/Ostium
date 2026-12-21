@@ -5,7 +5,9 @@ extends SceneTree
 # border: the sheet's rule runs at x 78 / 1522 and y 61 / 922, and nothing may come within MARGIN of it.
 # Usage: godot --path . --script res://tests/margin_test.gd -- [out_dir]   (with out_dir, saves a screenshot per screen)
 const MARGIN := 28.0
-const SAFE := Rect2(78.0 + MARGIN, 61.0 + 14.0, 1522.0 - 78.0 - 2.0 * MARGIN, 922.0 - 61.0 - 14.0 - MARGIN)
+# The top allowance is 10: the writ's title sits at y 72 since its cartouche was brought inside the sheet's rule
+# (2026-12-10); at 14 every titled screen failed on its own title.
+const SAFE := Rect2(78.0 + MARGIN, 61.0 + 10.0, 1522.0 - 78.0 - 2.0 * MARGIN, 922.0 - 61.0 - 10.0 - MARGIN)
 var fails := 0
 var safe := SAFE
 var out_dir := ""
@@ -69,6 +71,21 @@ func _initialize() -> void:
 	Run.r.outcome = "defeat"
 	ui.show_end()
 	await _check(ui, "end")
+	# the unsealed cards (2026-12-21): the homecoming's two ways on, one card, the next one dealt in, the whole sheet
+	var fresh: Array = Data.CARDS.keys().filter(func(k): return String(Data.CARDS[k].get("rarity", "")) == "R" and not String(k).ends_with("+")).slice(0, 17)
+	Run.r.new_cards = fresh
+	ui.show_end()
+	await _check(ui, "end_new_cards")
+	ui.show_unlocks(fresh, {}, 0)
+	await _check(ui, "unlock_card")
+	ui.show_unlocks(fresh, {}, 1, true)
+	await _frames(40)
+	await _check(ui, "unlock_card_next")
+	for pg in 2:
+		ui.show_unlock_summary(fresh, {}, pg)
+		await _check(ui, "unlock_sheet_%d" % pg)
+	ui.show_unlock_summary(fresh.slice(0, 3), {}, 0)
+	await _check(ui, "unlock_sheet_three")
 	print("FAILS: %d" % fails)
 	quit()
 

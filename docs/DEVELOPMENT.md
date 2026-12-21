@@ -198,6 +198,23 @@ Brother Lucan's album of every card, opened from the shut album beside the Codex
 - Art: `tools/art/card_album.py` draws everything in `assets/art/ui/album/` (2x for the crisp pieces); its layout numbers are the `L_*` constants in `card_album.gd`.
 - Test: `tests/album_test.gd` (in the gate). Screenshots for review: `tests/album_shot.gd` (needs a display: `xvfb-run`).
 
+## The Prior's wardens (2026-12-21)
+
+A company that cannot be fielded must never end a save. Before this, a player who wiped with too little Ostia to recruit or mend could start no descent, and since Shattered heroes only recover as descents pass, nobody ever recovered.
+
+- The rule: while fewer than `party_min` (2) of the roster can descend (`Abbey.lent()`), the abbey lends three wardens for one descent: a level 1 hero of each calling in `abbey.json` `roster_start` (Bulwark, Duelist, Elementalist), on the plain starter deck, with no gear. It turns on the heroes alone, never on Ostia: a player who could pay to mend or recruit may still take the wardens, the weaker choice.
+- What is kept: everything the descent wins (Ostia, gold, relics, finds, unlock progress, the Codex's seen cards). What is not: the wardens. They are never in `meta.roster` or `meta.party`, take no bed, keep no level, and are gone when the descent ends (`Abbey.return_home` skips any run hero with `lent`). Each descent they make counts as a descent of rest for every guest, so two bring a wholly Shattered company back; they are lent again for as long as the company still cannot go. They cannot be farmed: they exist only while the player's own heroes cannot descend.
+- Where they live: `Abbey.wardens()` builds them (ids from `Abbey.WARDEN_ID` down, never a guest's id; names the first in each calling's list that no guest answers to, the same on every machine in co-op) and `Abbey.party_heroes()` returns them, with any of the player's own able heroes that fit in the door's four, so the company panel, the yard's row of faces, the Prepare screen and `Abbey.start_descent` all see them without knowing. `Abbey.member(id)` finds a guest or a warden; `Abbey.hero(id)` stays guests only. The ranks the player drags them into are kept for the session (`_lent_order`), not saved, and are not sent to co-op partners (the host's line is the one that descends).
+- The screens: the company panel hangs a "Lent" tag on each warden, lays the Prior's slip under the places and lists the player's own heroes with the rest each needs (`ShopPanel._lent_page`, `_warden_sheet`); the homecoming says when the wardens will be lent next.
+- Play data marks a lent hero (`"lent": true` in a descent's `heroes`), so the records show how often companies cannot be fielded.
+- Test: `tests/lent_test.gd` (in the gate), ending with the rule itself: twelve lost descents in a row with an empty purse, and a descent can be begun every time. Screenshots: `tests/lent_shot.gd`.
+
+## The unsealed cards after a descent (2026-12-21)
+
+`RunUI.show_unlocks` shows each new card with how it was earned; `RunUI.show_unlock_summary` lays them all out on one sheet, twelve to a sheet, as large as they fit. The homecoming offers both ("See each new card", "Take them all"); a card on the sheet opens with how it was earned and comes back; "Take the rest at once" leaves the one-by-one for the sheet.
+
+Card to card there is no ink wipe: `RunUI._calm` makes `_writ` lay the sheet as it already lies (no wipe, no settling, the title not written out again), and `_deal_in` moves only the new card and its lines, a third of a second, eased. The ink still drains once, on arriving from the homecoming.
+
 ## Version
 
 `PatchNotes.version_line()` gives "Ostium 0.10.0 · Playtest · 10 Dec 2026 · 858b1c6": the project's version (`project.godot` `config/version`, to be raised by hand), then the build date and commit from the notes the workflow packs into each build ("local build" without them). It is shown on the title screen and at the foot of the settings sheet.
