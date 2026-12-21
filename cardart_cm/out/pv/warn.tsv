@@ -1,4 +1,4 @@
-pv_scald_the_line	foe height 118.17073170731709 outside 330..560
-pv_scald_the_line	foe height 144.62686567164178 outside 330..560
-pv_scald_the_line	foe height 173.0357142857143 outside 330..560
-pv_scald_the_line	foe height 206.17021276595742 outside 330..560
+pv_execution_bolt	anatomy: elbow_n at 18 degrees (allowed -160..12)
+pv_lined_up	foe height 142 outside 330..560
+pv_lined_up	foe height 190 outside 330..560
+pv_lined_up	foe height 262 outside 330..560

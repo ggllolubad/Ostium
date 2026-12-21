@@ -863,3 +863,114 @@ function steamSoft(C, pts, w, { op = 0.6, seed = 3, curls = 3, dense = 1 } = {})
     C.raw(`<path d="M${g(q[0])},${g(q[1])}q${g(R * sg)},${g(-R * 0.6)} ${g(R * 1.4 * sg)},${g(R * 0.1)}q${g(R * 0.3 * sg)},${g(R * 0.5)} ${g(-R * 0.2 * sg)},${g(R * 0.55)}" stroke="#ffffff" stroke-width="2" fill="none" opacity="${g(op * 0.55)}" stroke-linecap="round" filter="url(#soft)"/>`); }
 }
 Object.assign(module.exports, { waterDrop, waterSheet, dropsArc, splashSmall, steamSoft });
+// ---- batch 11 helpers ---------------------------------------------------------------------------------------------
+const rng11 = seed => { let z = (Math.abs(seed) * 131 + 17) % 233280; return () => ((z = (z * 9301 + 49297) % 233280) / 233280); };
+// one tongue of flame's outline: root b, heading a (deg), length L, root width w, sway (px the body snakes sideways),
+// k = the layer's share of the width, kl of the length. Fat low, necking, then a long torn tip: never a leaf or a cone.
+function tongueD(b, a, L, w, sway, k = 1, kl = 1, ph = 0) { const u = [Math.cos(a * Math.PI / 180), Math.sin(a * Math.PI / 180)], n = [-u[1], u[0]], l = [], r = [], m = 9, LL = L * kl;
+  for (let i = 0; i <= m; i++) { const t = i / m, s = sway * Math.sin(t * 4.4 + ph) * t, wd = w * k * (0.1 + 0.9 * Math.sin(Math.PI * Math.min(1, 0.05 + t * 1.3 - t * t * 0.37))) * Math.pow(1 - t, 0.72) + 0.4, c = [b[0] + u[0] * LL * t + n[0] * s, b[1] + u[1] * LL * t + n[1] * s];
+    l.push([c[0] + n[0] * wd / 2, c[1] + n[1] * wd / 2]); r.unshift([c[0] - n[0] * wd / 2, c[1] - n[1] * wd / 2]); }
+  return smooth(l.concat(r), true, 0.8); }
+// a body of fire made of many tongues: list of { b, a, L, w, s (sway), ph }. All the dark outer skins are drawn first,
+// then all the orange, then all the hot cores, so they melt into one fire with dark rifts between the tips. No ink.
+function flames(C, list, { cols = ['#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], op = 1, core = 1, glow = 0.5 } = {}) {
+  const lay = (k, kl, col, o, fl) => C.raw(`<g opacity="${g(o * op)}"${fl ? ` filter="url(#${fl})"` : ''}>` + list.map(q => `<path d="${tongueD(q.b, q.a, q.L, q.w, q.s || 0, k, kl, q.ph || 0)}" fill="${col}"/>`).join('') + '</g>');
+  if (glow) lay(1.5, 1.04, '#ff8a30', glow * 0.5, 'soft');
+  lay(1, 1, cols[0], 0.9); lay(0.78, 0.86, cols[1], 0.95); if (core > 0) { lay(0.5, 0.64, cols[2], 0.9 * core); lay(0.26, 0.42, cols[3], 0.9 * core); } }
+// hot flecks: one ember at p, radius r, flying along dir with a short fading tail (a comet, not a dash)
+function fleck(C, p, r, dir, tail = 4, op = 1) { const l = Math.hypot(dir[0], dir[1]) || 1, u = [dir[0] / l, dir[1] / l], n = [-u[1], u[0]], e = [p[0] - u[0] * r * tail, p[1] - u[1] * r * tail], id = 'fk' + C.id_();
+  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${g(p[0])}" y1="${g(p[1])}" x2="${g(e[0])}" y2="${g(e[1])}"><stop offset="0" stop-color="#ff9a3a" stop-opacity="0.85"/><stop offset="1" stop-color="#d8661a" stop-opacity="0"/></linearGradient>`);
+  halo(C, p, r * 5, 0.55 * op);
+  C.raw(`<g opacity="${g(op)}"><path d="M${g(p[0] + n[0] * r * 0.8)},${g(p[1] + n[1] * r * 0.8)}L${g(e[0])},${g(e[1])}L${g(p[0] - n[0] * r * 0.8)},${g(p[1] - n[1] * r * 0.8)}Z" fill="url(#${id})"/><circle cx="${g(p[0])}" cy="${g(p[1])}" r="${g(r)}" fill="#f08a2c"/><circle cx="${g(p[0] + u[0] * r * 0.15)}" cy="${g(p[1] + u[1] * r * 0.15)}" r="${g(r * 0.55)}" fill="#ffe0a0"/></g>`); }
+// a bed of live coals: a glowing heap covered by packed, crusted, angular lumps that nearly touch, so the heat shows only
+// as jagged seams between them (hottest at the middle), dulling to grey ash at the edges. c = centre of its foot.
+function coalBed(C, c, w, h, { seed = 4, size = 15, hot = 1 } = {}) { const r = rng11(seed), id = 'cb' + C.id_();
+  C.def(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${g(c[0])}" cy="${g(c[1] - h * 0.5)}" r="${g(w * 0.52)}" gradientTransform="translate(0 ${g((c[1] - h * 0.5) * (1 - Math.max(0.3, h / w * 1.3)))}) scale(1 ${g(Math.max(0.3, h / w * 1.3))})"><stop offset="0" stop-color="#ffe9a8"/><stop offset="0.4" stop-color="#ff9a34"/><stop offset="0.75" stop-color="#b0521a"/><stop offset="1" stop-color="#3a2418"/></radialGradient>`);
+  const top = x => { const t = (x - c[0]) / (w / 2); return Math.abs(t) >= 1 ? 0 : h * Math.pow(1 - t * t, 0.8); };
+  const out = []; for (let i = 0; i <= 24; i++) { const x = c[0] - w / 2 + w * i / 24; out.push([x, c[1] - top(x) * (0.9 + r() * 0.15)]); } for (let i = 24; i >= 0; i--) { const x = c[0] - w / 2 + w * i / 24, t = i / 12 - 1; out.push([x, c[1] + h * 0.28 * Math.sqrt(Math.max(0, 1 - t * t))]); }
+  C.raw(`<path d="${smooth(out, true, 0.6)}" fill="#ff8a30" opacity="0.4" filter="url(#soft2)"/><path d="${smooth(out, true, 0.6)}" fill="url(#${id})"/>`);
+  let row = 0; for (let y = c[1] + h * 0.24; y > c[1] - h * 1.02; y -= size * 0.62, row++) for (let x = c[0] - w / 2 + (row % 2) * size * 0.6; x < c[0] + w / 2; x += size * 1.22) {
+    const t = (x - c[0]) / (w / 2), lo = c[1] + h * 0.26 * Math.sqrt(Math.max(0, 1 - t * t)); if (y < c[1] - top(x) * 0.96 || y > lo) continue;
+    const cx = x + (r() - 0.5) * size * 0.3, cy = y + (r() - 0.5) * size * 0.2, R = size * (0.56 + r() * 0.12), m = 6 + Math.floor(r() * 2), a0 = r() * 6, P = []; for (let k = 0; k < m; k++) { const a = a0 + k / m * Math.PI * 2; P.push([cx + Math.cos(a) * R * (0.82 + r() * 0.3), cy + Math.sin(a) * R * 0.66 * (0.82 + r() * 0.3)]); }
+    const e = Math.abs(t), hh = Math.max(0, 1 - e * 1.1) * hot, col = e > 0.78 ? ['#6f7074', '#5c5d62', '#83848a'][Math.floor(r() * 3)] : hh > 0.55 && r() < 0.35 ? '#8a3c12' : ['#2a1c16', '#34221a', '#201612'][Math.floor(r() * 3)];
+    const d = 'M' + P.map(q => g(q[0]) + ',' + g(q[1])).join('L') + 'Z';
+    C.raw(`<path d="${d}" fill="${col}"/><path d="M${g(P[0][0])},${g(P[0][1])}L${g(P[1][0])},${g(P[1][1])}L${g(cx)},${g(cy)}L${g(P[2][0])},${g(P[2][1])}" stroke="${e > 0.78 ? '#a8a9ae' : r() < hh ? '#ff9a3a' : '#5a4436'}" stroke-width="1.1" fill="none" opacity="0.75"/>`); }
+  return { top }; }
+// a mass of smoke as soft lobes, back to front: list of [x, y, r, depth 0..1 (1 = near)]; each lobe has no outline, its
+// belly lit by the fire at `fire` (warm, fading with distance), its crown cold grey, and a soft dark under its near edge
+// that parts it from the lobe behind.
+function smokeMass(C, lobes, { fire, reach = 420, cold = '#a7a9ae', mid = '#6c6a6a', dark = '#2b2827', warm = '#e08a3e', op = 0.9 } = {}) {
+  const mk = (stops, cx, cy) => { const id = 'sm' + C.id_(); C.def(`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="0.5" fx="${cx}" fy="${cy}">${stops.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2]}"/>`).join('')}</radialGradient>`); return id; };
+  const gD = mk([[0, dark, 0.8], [0.6, dark, 0.55], [1, dark, 0]], 0.5, 0.5), gM = mk([[0, mid, 1], [0.62, mid, 0.85], [1, mid, 0]], 0.5, 0.5), gC = mk([[0, cold, 0.95], [0.5, cold, 0.5], [1, cold, 0]], 0.5, 0.5), gW = mk([[0, warm, 0.95], [0.5, warm, 0.45], [1, warm, 0]], 0.5, 0.5);
+  const el = (x, y, rx, ry, id, o) => `<ellipse cx="${g(x)}" cy="${g(y)}" rx="${g(rx)}" ry="${g(ry)}" fill="url(#${id})" opacity="${g(o)}"/>`;
+  for (const [x, y, r, dp = 0.5] of lobes) { const d = Math.hypot(x - fire[0], y - fire[1]), w = Math.max(0, 1 - d / reach), ux = (fire[0] - x) / (d || 1), uy = (fire[1] - y) / (d || 1);
+    C.raw(`<g opacity="${g(op * (0.72 + 0.28 * dp))}">` + el(x + r * 0.05, y + r * 0.16, r * 1.12, r * 1.02, gD, 0.75) + el(x, y, r, r * 0.9, gM, 1) + el(x - ux * r * 0.28 - r * 0.08, y - r * 0.34, r * 0.66, r * 0.46, gC, 0.35 + 0.4 * dp) + (w > 0.02 ? el(x + ux * r * 0.4, y + uy * r * 0.42, r * 0.7, r * 0.5, gW, 0.95 * w) : '') + '</g>'); } }
+Object.assign(module.exports, { rng11, tongueD, flames, fleck, coalBed, smokeMass });
+// a soft round glow with a true fall-off (no disc edge)
+function halo(C, p, r, op = 0.5, col = '#ff8a30') { const k = '_h' + col; if (!C[k]) { C[k] = 'hl' + C.id_(); C.def(`<radialGradient id="${C[k]}"><stop offset="0" stop-color="${col}" stop-opacity="0.9"/><stop offset="0.35" stop-color="${col}" stop-opacity="0.35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`); }
+  C.raw(`<circle cx="${g(p[0])}" cy="${g(p[1])}" r="${g(r)}" fill="url(#${C[k]})" opacity="${g(op)}"/>`); }
+// the black a darkFoe body is painted in (its filter works in linear light), so an arm can match it exactly
+function foeBlack(C, k = 0.42) { const DK = require('../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1), h = D.startsWith('#') ? [1, 3, 5].map(i => parseInt(D.slice(i, i + 2), 16)) : D.match(/\d+/g).map(Number);
+  return 'rgb(' + h.slice(0, 3).map(v => { const l = v / 255 <= 0.04045 ? v / 255 / 12.92 : Math.pow((v / 255 + 0.055) / 1.055, 2.4), m = l * k; return Math.round(255 * (m <= 0.0031308 ? m * 12.92 : 1.055 * Math.pow(m, 1 / 2.4) - 0.055)); }).join(',') + ')'; }
+// a foe's hand past the wrist wr, the forearm along u2: 'fist' = as wide as the sleeve, four finger rolls side by side
+// under a knuckle line, the thumb laid across them; 'open' = a palm with four separate bent fingers and a thumb.
+// flip puts the thumb on the other side. Same black as the body, a thin rim, dark grooves; no cuff ring.
+function foeHand(C, wr, u, k = 1, { type = 'fist', col, rim = '#c8965a', op = 0.6, flip = false, lw = 2.2 } = {}) {
+  const n = flip ? [u[1], -u[0]] : [-u[1], u[0]], q = (a, b) => [wr[0] + (u[0] * a + n[0] * b) * k, wr[1] + (u[1] * a + n[1] * b) * k], P2 = p => g(p[0]) + ',' + g(p[1]); let parts;
+  if (type === 'open') { const fin = (b0, a1, b1, a2, b2, w) => { const c = [q(22, b0), q(a1, b1), q(a2, b2)], o = (p0, p1, r) => { const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1; return [-(p1[1] - p0[1]) / l * r * k, (p1[0] - p0[0]) / l * r * k]; }, e0 = o(c[0], c[1], w), e1 = o(c[1], c[2], w * 0.86), l2 = Math.hypot(c[2][0] - c[1][0], c[2][1] - c[1][1]) || 1, t = [(c[2][0] - c[1][0]) / l2 * w * k, (c[2][1] - c[1][1]) / l2 * w * k];
+      return smooth([[c[0][0] + e0[0], c[0][1] + e0[1]], [c[1][0] + e1[0] * 1.08, c[1][1] + e1[1] * 1.08], [c[2][0] + e1[0] * 0.8, c[2][1] + e1[1] * 0.8], [c[2][0] + t[0], c[2][1] + t[1]], [c[2][0] - e1[0] * 0.8, c[2][1] - e1[1] * 0.8], [c[1][0] - e1[0] * 1.08, c[1][1] - e1[1] * 1.08], [c[0][0] - e0[0], c[0][1] - e0[1]]], true, 0.7); };
+    parts = [smooth([q(-14, -17), q(8, -24), q(28, -25), q(36, -8), q(35, 12), q(24, 24), q(4, 22), q(-14, 16)], true, 0.8), fin(-20, 50, -34, 70, -30, 6.4), fin(-8, 60, -14, 84, -6, 6.8), fin(5, 60, 5, 82, 16, 6.6), fin(17, 50, 22, 68, 35, 6), fin(20, 26, 40, 46, 52, 7)]; }
+  else parts = [smooth([q(-16, -20), q(4, -27), q(16, -31), q(20, 0), q(16, 30), q(2, 27), q(-16, 20)], true, 0.8), ...[-22.5, -7.5, 7.5, 22.5].map((b, i) => smooth([q(12, b - 8.6), q(34 - Math.abs(i - 1.3) * 2.4, b - 8), q(42 - Math.abs(i - 1.3) * 3, b), q(34 - Math.abs(i - 1.3) * 2.4, b + 8), q(12, b + 8.6)], true, 0.85))];
+  C.raw(parts.map(d => `<path d="${d}" fill="${col}" stroke="${rim}" stroke-width="${g(lw * 2)}" stroke-opacity="${op}" stroke-linejoin="round"/>`).join('') + parts.map(d => `<path d="${d}" fill="${col}"/>`).join(''));
+  if (type !== 'open') { // grooves between the finger rolls, the knuckle line, the thumb across the lower three
+    const gr = [-15, 0, 15].map(b => `M${P2(q(38, b))}Q${P2(q(28, b + 1.5))} ${P2(q(16, b))}`).join('');
+    C.raw(`<path d="${gr}" stroke="#000" stroke-width="${g(3.4 * k)}" fill="none" stroke-linecap="round"/><path d="${gr}" stroke="${rim}" stroke-width="${g(1.5)}" fill="none" stroke-linecap="round" opacity="${op * 0.8}" transform="translate(${g(n[0] * 2.4 * k)},${g(n[1] * 2.4 * k)})"/>`);
+    C.raw(`<path d="M${P2(q(13, -27))}Q${P2(q(19, -14))} ${P2(q(14, -1))}Q${P2(q(18, 12))} ${P2(q(12, 27))}" stroke="${rim}" stroke-width="1.4" fill="none" opacity="${op * 0.55}"/>`);
+    const th = smooth([q(-4, 29), q(8, 33), q(20, 25), q(27, 10), q(26, -3), q(19, -5), q(13, 8), q(4, 17)], true, 0.8); C.raw(`<path d="${th}" fill="${col}" stroke="${rim}" stroke-width="${g(lw * 0.9)}" stroke-opacity="${op * 0.9}"/>`); }
+  else C.raw(`<path d="M${P2(q(6, 14))}Q${P2(q(18, 4))} ${P2(q(28, 6))}" stroke="#000" stroke-width="${g(2.6 * k)}" fill="none" opacity="0.7"/>`); }
+// a foe's arm as one loose sleeve: shoulder -> elbow -> wrist in a single black outline, the body's own black, its root
+// inside the body with no line there (it grows out of the cloak); the hand (foeHand) comes out of its dark mouth.
+// drop: how far the mouth hangs (px at k 1) when the forearm runs level.
+function sleeve(C, sh, el, wr, k = 1, { col, dk = 0.42, rim = '#c8965a', op = 0.6, drop = 26, hand = 'fist', flip = false, lw = 3 } = {}) {
+  col = col || foeBlack(C, dk);
+  const nr = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, u1 = nr(sh, el), u2 = nr(el, wr);
+  const n1 = [-u1[1], u1[0]], n2 = [-u2[1], u2[0]], nm = nr([0, 0], [n1[0] + n2[0], n1[1] + n2[1]]), P1 = (p, n, r) => [p[0] + n[0] * r * k, p[1] + n[1] * r * k];
+  // the outer side of the bend runs round the elbow; the inner side meets where the two inner edges cross
+  const cr = u1[0] * u2[1] - u1[1] * u2[0], sg = cr > 0 ? 1 : -1, cosH = Math.max(0.42, Math.sqrt((1 + u1[0] * u2[0] + u1[1] * u2[1]) / 2)), L2 = Math.hypot(wr[0] - el[0], wr[1] - el[1]), rI = sg * Math.min(30 * k / cosH, L2 * 0.55);
+  const inner = [P1(sh, n1, 38 * sg), [el[0] + nm[0] * rI, el[1] + nm[1] * rI], P1(lerp2(el, wr, 0.82), n2, 26 * sg), P1(wr, n2, 25 * sg)], outer = [P1(sh, n1, -40 * sg), P1(lerp2(sh, el, 0.6), n1, -36 * sg), P1(el, nm, -36 * sg), P1(lerp2(el, wr, 0.5), n2, -31 * sg), P1(wr, n2, -26 * sg)];
+  const low = outer[4][1] > inner[3][1] ? outer : inner, dp = drop * Math.max(0, Math.abs(u2[0]) - 0.35) * 1.5 * k, e = low.length - 1; low[e] = [low[e][0], low[e][1] + dp]; if (low === outer) low[e - 1] = [low[e - 1][0], low[e - 1][1] + dp * 0.5];
+  if (hand) foeHand(C, P1(wr, u2, 4), u2, k, { type: hand, col, rim, op, flip, lw: lw * 0.75 });
+  const side = q => smooth(q, false, 0.75);
+  C.raw(`<path d="${smooth([...outer, ...inner.slice().reverse()], true, 0.75)}" fill="${col}"/><path d="${side(outer.slice(1))}" fill="none" stroke="${rim}" stroke-width="${g(lw)}" stroke-opacity="${op}" stroke-linecap="round"/><path d="${side(inner.slice(1))}" fill="none" stroke="${rim}" stroke-width="${g(lw)}" stroke-opacity="${op}" stroke-linecap="round"/>`);
+  // the mouth of the sleeve: only a dark lip; one soft fold in the bend
+  C.raw(`<path d="M${outer[4].map(g)}Q${g(wr[0] + u2[0] * 7 * k)},${g(wr[1] + u2[1] * 7 * k)} ${inner[3].map(g)}" stroke="#000" stroke-width="${g(4 * k)}" fill="none" opacity="0.8"/>`); }
+Object.assign(module.exports, { foeBlack, foeHand });
+Object.assign(module.exports, { halo, sleeve });
+// ---- batch 12 round 2 ----------------------------------------------------------------------------------------------
+// a bead of water in flight: round, or a little drawn out along dir (long 1..1.8), translucent, a thin highlight arc on
+// its upper edge and a soft light gathered low (no dot in the middle, no outline)
+function bead(C, p, r, dir = [0, 1], { long = 1.2, op = 0.8 } = {}) { const a = Math.atan2(dir[1], dir[0]) * 180 / Math.PI, id = '_bd', T = `transform="rotate(${g(a)} ${g(p[0])} ${g(p[1])})"`, el = (k, x) => `<ellipse cx="${g(p[0])}" cy="${g(p[1])}" rx="${g(r * long * k)}" ry="${g(r * k)}" ${T} ${x}/>`; if (!C[id]) { C[id] = 'bd' + C.id_(); C.def(`<linearGradient id="${C[id]}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c94c4" stop-opacity="0.35"/><stop offset="0.55" stop-color="#86c8ee" stop-opacity="0.8"/><stop offset="1" stop-color="#d0eeff" stop-opacity="0.95"/></linearGradient>`); }
+  if (r < 2.2) { C.raw(el(1, `fill="#b4defa" opacity="${g(op)}"`)); return; }
+  C.raw(el(1.15, `fill="#7cc0ea" opacity="${g(op * 0.35)}" filter="url(#soft)"`) + el(1, `fill="url(#${C[id]})" opacity="${g(op)}"`)); if (r > 3.4) C.raw(`<path d="M${g(p[0] - r * 0.5)},${g(p[1] - r * 0.28)}Q${g(p[0] - r * 0.2)},${g(p[1] - r * 0.72)} ${g(p[0] + r * 0.32)},${g(p[1] - r * 0.6)}" stroke="#f4fcff" stroke-width="${g(Math.max(0.7, r * 0.15))}" fill="none" stroke-linecap="round" opacity="0.8"/>`); }
+// a foe filled solid: its outline in near-black with a rim, eyes on top (FAULTS 5, on dark grounds where darkFoe sinks)
+function blackFoe(C, pose, o, { col = '#0a0605', rim = '#ffb060', op = 0.85, lw = 3.4 } = {}) { const F = hy.foe(C, pose, Object.assign({}, o, { measure: true })); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${col}" stroke="${rim}" stroke-width="${lw}" stroke-opacity="${op}" stroke-linejoin="round"/>`); require('./parts_al').foeEyes(C, F); return F; }
+// a wound burnt clean through cloth at c (scale s), its far lip toward u: a tall uneven oval, dark, fire showing low
+// inside, a broken ember edge, charred flaps bent out along u (from burning_quarrel, passed)
+function burntHole(C, c, u, s = 1, { seed = 5, rot = -0.2, flaps = true } = {}) { const r = rng11(seed), N = 26, jag = Array.from({ length: N }, () => 0.87 + r() * 0.27), E = k => Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2, x = Math.cos(a) * 19 * k * s * jag[i], y = Math.sin(a) * 37 * k * s * jag[i]; return [c[0] + x * Math.cos(rot) - y * Math.sin(rot), c[1] + x * Math.sin(rot) + y * Math.cos(rot)]; }), edge = E(1), d = smooth(edge, true, 0.7), id = 'bh' + C.id_(), sx = u[0] < 0 ? -1 : 1;
+  halo(C, [c[0] + 8 * s * sx, c[1]], 100 * s, 0.6); C.raw(`<path d="${smooth(E(1.35), true, 0.8)}" fill="#040201" opacity="0.9" filter="url(#soft)"/>`);
+  C.def(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${g(c[0] + 7 * s * sx)}" cy="${g(c[1] + 10 * s)}" r="${g(32 * s)}"><stop offset="0" stop-color="#ffc060"/><stop offset="0.35" stop-color="#d0661c"/><stop offset="0.8" stop-color="#3a1206"/><stop offset="1" stop-color="#0c0402"/></radialGradient>`); C.raw(`<path d="${d}" fill="url(#${id})"/>`);
+  edge.forEach((p, i) => { const b = edge[(i + 1) % N], w = (0.6 + 3 * Math.max(0, Math.sin(i * 0.9 + seed))) * s; if (w < 0.9 * s) return; C.raw(`<path d="M${p.map(g)}L${b.map(g)}" stroke="#f07a20" stroke-width="${g(w + 1)}" stroke-linecap="round" opacity="0.85"/>`); if (w > 2 * s) C.raw(`<path d="M${p.map(g)}L${b.map(g)}" stroke="#ffd890" stroke-width="${g(w * 0.45)}" stroke-linecap="round"/>`); });
+  if (flaps) for (const q of [[[-2, -35], [14, -46], [33, -40], [40, -27], [31, -25], [22, -31], [15, -22]], [[13, 18], [28, 22], [41, 34], [38, 45], [29, 41], [23, 34], [4, 34]]]) { const p = q.map(e => [c[0] + e[0] * s * sx, c[1] + e[1] * s]); C.raw(`<path d="${smooth(p, true, 0.8)}" fill="#241008" stroke="#c0661e" stroke-width="1.2" stroke-opacity="0.7"/><path d="M${p[3].map(g)}L${p[4].map(g)}" stroke="#ffb050" stroke-width="2" stroke-linecap="round" opacity="0.8"/>`); } }
+// tongues whose own tips turn another colour: each has a gradient along its length (root -> mid -> tip fading out), so the
+// colour sits in the flame's end and never rings it. list as for flames().
+function tipFlames(C, list, { root = '#ffd98a', mid = '#e8c85c', tip = '#46a860', op = 0.85 } = {}) { for (const q of list) { const a = q.a * Math.PI / 180, id = 'tf' + C.id_(), e = [q.b[0] + Math.cos(a) * q.L, q.b[1] + Math.sin(a) * q.L]; C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${g(q.b[0])}" y1="${g(q.b[1])}" x2="${g(e[0])}" y2="${g(e[1])}"><stop offset="0" stop-color="${root}" stop-opacity="0"/><stop offset="0.3" stop-color="${root}" stop-opacity="0.9"/><stop offset="0.55" stop-color="${mid}" stop-opacity="0.85"/><stop offset="0.8" stop-color="${tip}" stop-opacity="0.8"/><stop offset="1" stop-color="${tip}" stop-opacity="0.15"/></linearGradient>`); C.raw(`<path d="${tongueD(q.b, q.a, q.L, q.w, q.s || 0, 0.8, 1, q.ph || 0)}" fill="url(#${id})" opacity="${op}"/>`); } }
+// one quill stroke along q: a pen's thick and thin, tapering at both ends, in a gradient from c0 to c1 (from `at` on)
+function quill(C, q, w, c0, c1 = c0, { at = 0.65, op = 0.97 } = {}) { const M = Math.max(24, q.length * 2), c = curve(q, M), U = [], D = []; c.forEach((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(M, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], t = i / M, k = w * (0.3 + 0.7 * Math.abs(n[0] * 0.85 + n[1] * 0.3)) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.97 + 0.02)), 0.6) * 0.5 + 0.25; U.push([p[0] + n[0] * k, p[1] + n[1] * k]); D.unshift([p[0] - n[0] * k, p[1] - n[1] * k]); });
+  const id = 'ql' + C.id_(), e = c[M]; C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${g(c[0][0])}" y1="${g(c[0][1])}" x2="${g(e[0])}" y2="${g(e[1])}"><stop offset="${at}" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient>`); C.raw(`<path d="${smooth(U.concat(D), true, 0.6)}" fill="url(#${id})" opacity="${op}"/>`); return c; }
+Object.assign(module.exports, { bead, blackFoe, burntHole, tipFlames, quill });
+// one arm of any rig on its own (from the frame's edge): the hand of side s placed at card point `hand`, its forearm
+// lying at `deg` (elbow -> wrist, screen). Returns { draw(bones), J } ; bones default to forearm + hand (+ upper arm: up).
+function limb(C, cls, s, hand, deg, scale = 1, { mirror = false, pose = {}, hide = [], up = false } = {}) { const Kit = require('./kit'), pz = cls === CLS ? pose : Object.assign({ newRest: true }, pose), mk = (at, rot) => rigFig(new Kit.Card('x', { back: false }), cls, pz, { at, scale, rot, mirror }), hc = R => cen(R.pts('hand_' + s).length ? R.pts('hand_' + s) : [R.J('hand_' + s)]);
+  const R0 = mk([0, 0], 0), rot = deg - ang(R0.J('forearm_' + s), R0.J('hand_' + s)), R1 = mk([0, 0], rot), h1 = hc(R1), at = [hand[0] - h1[0], hand[1] - h1[1]], R = mk(at, rot), bones = [...(up ? ['upperarm_' + s] : []), 'forearm_' + s, 'hand_' + s];
+  return { R, J: n => R.J(n), draw: (only = bones) => cls === CLS ? module.exports.figDraw(C, R, pz, { only, hide, bow: 'loosed' }) : K.lit(C, () => rigFig(C, cls, pz, { at, scale, rot, mirror, only, hide, filter: 'url(#fig)' })) }; }
+Object.assign(module.exports, { limb });

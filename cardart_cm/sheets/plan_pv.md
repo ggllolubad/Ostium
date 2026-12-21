@@ -839,3 +839,262 @@
 # cross used. scald: steam laid through each foe's chest in turn, side bursts horizontal (vertical stacks covered heads).
 # Batch 10 attempt 2: pv water standard in parts_pv: waterDrop (round teardrop, light, no dark outline, glint), waterSheet (translucent gradient sheet, ragged torn front, short ropes -> round drops, spray, blobs; ropeLen tunes how long ropes stay solid: long ropes on a curving path read as hooks/claws), dropsArc, splashSmall; steamSoft (blurred lobes + soft core + soft curls, NO outlines and no fig-filter circles: those read as chain links). Pitch bolt: one fbar shaft (grain 0), lumpy clots with off-axis glints (collinear glints read as road dashes), swept striped fins + nock. Brand: kit fist on the T crossbar (grip along the bar) + one on the rod; head = hot fbar cross on the shoulder top; steam drawn before the iron.
 # scald attempt 3: trail drawn only near each segment's ends (gaps in the middle); per-foe bursts irregular (each side its own size and angle, rising), soft wisps curling up off each burst.
+
+# ===================== Batch 11 (2026-12-21). Blockouts: out/pv/_full/<id>.png; all 8 on v_pv.jpg =====================
+# FULL codes avoided. Used: IMPACT 2/2 (no figure), REACH-IN 2/2, STAND 2/2 (tiny in a doorway), WIDE-DISTANT 2/2, RECLINE
+# (new), LANDSCAPE (new, no figure), OBJECT x2. Layouts: burning = huge cropped foe left, small whole foe right;
+# ash = low heap left, small row right, empty sky; smoke = foe left, bundle low centre, him right; torch = one-point
+# barn, symmetrical; font = one centred solid; watch = one horizontal body; damned = tiny him left, vertical column;
+# trial = long diagonal beam, chair hung right. No him in burning, ash, font, trial.
+# Shared: foes via darkFoe (solid, orange rim); fire = AL.fireO, orange; floors via S.floorFade.
+
+## pv_burning_quarrel (Shot 6; 3 Fire; Pierce 2, carrying 1 Fire) | IMPACT (2/2, no figure) | close, deep
+- Chain: shooter off the left edge -> bolt has gone through foe one -> its ribbon of fire hangs all along its path: in at
+  the wound in the chest, out behind the back, across the gap -> bolt sunk in foe two's chest, whose cloak is just catching.
+- 3D: camera low, at foe one's front quarter. Entry wound faces us, exit does not: the left ribbon is drawn OVER foe one
+  into the hole, the gap's ribbon UNDER it, from behind its back. Foe two ~3 m farther: under half the size, whole; the
+  ribbon narrows with depth.
+- Layers: floor -> foe two -> gap ribbon -> foe one -> wound -> near ribbon -> bolt -> catching flames.
+- Differs from: incendiary (side-on, two equal foes, him at the right), kindling_line (fire on the floor), lantern (bolt in
+  flight, shield), pitch_soaked (shield face).
+- Stranger, 117 px: "a burning bolt went through one monster into the next".
+- Risk: at 117 px the blockout's two flat ribbon pieces read as foe one's ARMS (or a scarf). Prevent: the wound ringed with
+  fire well inside the chest, the ribbon far brighter than any foe and at a slant no arm takes; no outline, hot core, torn tongues licking UP off its upper
+  edge, gaps and embers toward its old end, brightest at the bolt; real fire at the wound.
+- Gallery/FAULTS: ribbon_water, FAULTS 3 (fire orange), 4 (gap kept), 5 (foes solid).
+
+## pv_ash_on_the_wind (every foe with Fire: +2 Fire, 1 Water) | LANDSCAPE (new, no figure) | wide, empty
+- Chain: a burnt-out heap, low in the left foreground -> the wind strips ash and embers off its crest -> they cross an
+  empty dark field on one slant -> five hooded foes, already smouldering -> embers flare up where they touch them.
+- 3D: heap ~6 m from us, row ~25 m off on level ground. Embers bigger and sparser near us, finer and denser far off.
+- Layers: field fade -> row -> flares -> far embers -> ash veil -> heap -> near embers. Cold ground, only the fire warm.
+- Stranger: "embers blowing across a field at a line of hooded men".
+- Risk: embers read as arrows or rain; row too small. Prevent: mixed sizes, short curved flecks, clumps and gaps, soft
+  ash wisps along the same slant, no hard veil edge; foes 176 px and solid, a flare on every one.
+- Gallery/FAULTS: ash low, soft, fine-grained #74777c, no dark holes; not boulders.
+
+## pv_smoke_the_witch (4 Fire, 1 Volatile Water) | REACH-IN (2/2) | reversed, medium
+- Chain: he (mirrored, right) lays another green bough on -> a side-on faggot, leaves still on, sap hissing at its cut
+  ends -> coals under it -> a thick body of smoke rolls up and left -> the caster is doubled in it, sleeve to its mouth.
+- His arm is my addition (the brief names only bundle and caster): it shows who does it. It lifts out if unwanted.
+- 3D: bundle ~1 m long on the ground between them, coals beneath; the smoke leans over the caster, mostly behind it, with
+  thin wisps in front so its eyes stay clear.
+- Layers: floor -> smoke body -> caster -> coals -> faggot + leaves + sap steam -> bough -> his near fist -> front wisps.
+- Stranger: "a hooded man choking on smoke from a green-wood fire".
+- Risk: the smoke reads as a worm, a cauliflower or a cape. Prevent: one broad mass widening from the bundle, 3-4 large
+  soft overlapping rolls with no outline, underside lit orange fading to grey-brown, torn top edge dissolving.
+- Gallery/FAULTS: popcorn_steam, cookie_faggots (side-on, rough), stick arms (sleeve bent, tapered, with a cuff).
+
+## pv_torch_the_rafters (2 Fire + 2 damage to all; Conjoin on the front foe) | STAND (2/2, tiny) | low camera, one-point
+- Chain: he stands tiny in the far doorway, bow loosed -> his burning bolt is lodged in a tie beam -> the thatch above has
+  caught and is falling in flaming clumps -> four foes throw their arms over their hoods.
+- 3D: one projection for everything: barn 8 m wide, eaves 3 m, ridge 6.6 m, 11 m deep, camera 1 m up. Rafters rest on the
+  wall plates and meet at the ridge, king posts stand on the tie beams, purlins run lengthwise. The bolt's tail points back
+  toward him. Foes 1.8 m at 4.3 and 5.8 m.
+- Layers: roof, walls, gable -> door light -> him -> purlins -> trusses -> burning roof -> bolt -> far foes -> thatch ->
+  near foes.
+- Stranger: "a burning barn roof falling on people".
+- Risk: clumps read as crowns or meteors. Prevent: tied straw bundles seen side-on, straws splaying from a broken binding,
+  fire trailing UP off them, loose burning straws and rafter ends between; one large clump, the rest small.
+- Gallery/FAULTS: surrender_arms (forearms crossed low on the hood), 4 (foes apart).
+
+## pv_blessed_font (3 Water; every hero sheds 2 stress) | OBJECT | three-quarter from above, one centred solid
+- Chain: an octagonal stone font has torn free of its step and hangs a hand above it (brief: "floats") -> water brim-full,
+  a cold blue light inside it -> the light catches the inner rim -> one thin spill over the lip.
+- 3D: a true octagonal solid turned 14 deg, faces shaded from their normals: rim moulding, panel band, chamfered under-bowl,
+  collar, eight-sided stem, stepped foot. The step is broken to match; crumbs fall between; its shadow lies on the step.
+- Layers: floor -> step -> shadow, crumbs -> foot -> stem -> bowl -> rim -> water -> light -> spill.
+- Differs from ordeal_by_water (round goblet basin, two figures); under_oath has no font.
+- Stranger: "a glowing holy-water font".
+- Risk: reads as a CAD solid or a birdbath. Prevent: a carved quatrefoil in each panel, in that face's own plane, chipped
+  arrises, tool marks, damp stain under the spill, worn lit edges; the glow only in the water and on what it can reach.
+- Gallery/FAULTS: cad_primitives, ribbon_water (spill thin at the lip, breaking to drops), 1 (furnace as vase).
+
+## pv_pyre_watch (Retain; 1 Fire to the target and the foe behind) | RECLINE (new) | side-on, night
+- Chain: he lies back on his near elbow, far knee up -> his far fist holds a bolt by its tail -> its head rests in a low bed
+  of coals in front of him -> the coals light him from below; everything else is night.
+- 3D: head left, feet right, back to the ground (rig turned -112, torso +52). The fire is nearer to us than his shins, so it
+  is drawn over them. Bolt ~50 cm at his scale. His own bow laid by on the ground.
+- Layers: night -> ground -> bow -> him -> bolt -> his far fist again -> coals and small flames -> light on him.
+- Stranger: "a hunter resting by a campfire, heating an arrow".
+- Risk: he reads as wounded or falling. Prevent: elbow, hip and heel on one ground line with contact shadow, face turned to
+  the coals, the raised knee clear. The rig's belt kit lies near the fire and must not read as firewood.
+- Gallery/FAULTS: cookie_coals (heaped dark bed, jagged seams, ash at the edge); differs from patient_aim (prone, wall).
+
+## pv_pyre_of_the_damned (Shot 10; 3 Volatile Fire to target and all behind; Exhaust) | WIDE-DISTANT (2/2) | wide
+- Chain: he stands small at the left, bow loosed -> five foes in file -> all of them inside one column of fire that goes out
+  of the top of the frame.
+- 3D: side-on to the file; he and the foes share one ground line and one scale (~210 px), so the column is about three men
+  high before the frame cuts it. Foes black against the pale core, bright gaps between them.
+- Layers: floor -> glow -> outer flame -> core -> foes -> flames at their feet -> him, lit on the fire side.
+- Stranger: "a row of men burning in one huge pillar of fire".
+- Risk: the column reads as a curtain, a tent or a bell. Prevent: twisting streams and torn licks, dark rifts, a ragged
+  leaning edge, a wide foot drawn in at the waist, embers thrown out sideways; no straight sides, no outline.
+- Gallery/FAULTS: merged_foes (gaps kept), 5 (solid, eyes on). No stake, no crowd.
+
+## pv_trial_by_water (Rite: a foe dies carrying Water -> every other foe gains 2 Water; Exhaust) | OBJECT | long diagonal
+- Chain: the beam pivots on a braced post on the bank -> its tail is held down by a rope to a stake -> its far end holds an
+  empty chair by chains over black water -> the chair drips -> rings spread on the water below it.
+- 3D and mechanics: a see-saw. The beam runs between two post cheeks on an iron pin; the chair end is the heavy one, so the
+  tail rope is taut; letting it out lowers the chair. One chain drops plumb from the beam end to a ring, four legs go to the
+  chair's back and arm fronts; the ring is over the chair's centre. Rings are centred under the drip.
+- Layers: water -> bank -> far cheek -> beam -> near cheek, pin, braces -> rope, stake -> back chains -> chair -> front
+  chains -> drips -> rings.
+- Stranger: "a chair on a crane over dark water" / "a ducking stool".
+- Risk: reads as a swing, or a gallows. Prevent: heavy oak armchair with an open iron waist-bar, weed and wet sheen, water
+  running off the seat; the post stays below the beam, no upright above it.
+- Gallery/FAULTS: rice drops (few, r >= 3), chains as real links, 8 (far water fades into the dark, no ruled line).
+# Batch 11 drawing notes (2026-12-21), after the director's rulings: burning -> depth diagonal (bolt toward us); torch -> three
+# foes, three reactions; font -> floats alone, tipped, level water; watch -> propped on a pack, eyes in the dark; damned ->
+# file receding. New parts_pv helpers: flames (many tongues, layers merged, no ink), fleck, halo (true fall-off; blurred
+# circles read as discs), coalBed (packed lumps over a glowing bed), smokeMass (lit soft lobes), sleeve (foe arm in one outline).
+# Learned: tongues set singly round a rim read as candles or a wreath (overlap them, uneven); very long thin tongues read as
+# reeds; an oval behind foe eyes reads as a visor (redraw the hood). pyre_watch: the rig's belt kit read as a bony hand, so a
+# blanket covers it. The cape corner and elbow points are masked off at close crops.
+# Batch 11 attempt 2: A.sleeve rebuilt with A.foeHand ('fist' four finger rolls + thumb, 'open' four bent fingers) and A.foeBlack (the
+# exact black of a darkFoe body, so arms join with no seam). pyre_watch re-staged as VIGIL (close, cut at the hip; no legs, blanket or bow).
+# Near-white blues turn pink-beige in the card's grade: keep a cold light's red channel low.
+
+# ===================== Batch 12 (2026-12-21). Blockouts: out/pv/_full/<id>.png; all 8 on v_pv.jpg =====================
+# Camera / light, all different: ashfall = high, far, pitched down, lit from the streets below | silvered = macro, the point
+# coming at us, cold light from behind the hole | fire_lance = low, looking up along a rising diagonal, lit by its own jet |
+# bridle = eye level, three-quarter, lit from inside by the gag-plate | standing = flat on a wall, slightly oblique, raking light
+# from the upper left | hissing = side-on, close, cold light at the hit | burn_the_book = from its foot, end-on, lit from
+# above by its pages | hunters = from inside the dark, looking out at a lit yard.
+# Codes: LANDSCAPE 2/2 (ashfall), MACRO new (silvered), SKYWARD new (fire_lance: a bolt in flight, but FLIGHT is full; ruling
+# asked), BURST new (hissing), LEAN new (hunters), OBJECT x3 (bridle, standing, book).
+
+## pv_ashfall (Rite: end of round, each foe carrying Fire Conjoins one Fire) | LANDSCAPE (2/2) | high, wide
+- Chain: a town burning in its lanes -> ash falls straight and soft over the roofs -> every ember in it flares as it lands:
+  on a ridge, a sill, a chimney, a hood.
+- 3D: camera 15 m up, pitched 24 deg down; gabled boxes on one ground plane, far to near; three tiny foes in the lane. The two
+  near roofs are big enough to carry readable landings.
+- Stranger, 117 px: "ash falling on a burning town at night".
+- Risk: landings read as house fires or candles, or the roofs as boxes. Prevent: ash lying soft on ridges and slopes, shingles, chimneys,
+  lit windows; each landing a small burst with a ring of sparks and its flake still above it; street glow does the burning.
+- Differs: auto_da_fe (square, crowd, stake), ash_on_the_wind (side drift, open field, eye level).
+
+## pv_silvered_bodkin (Ward and 3 Block lost; 7; Pierce 2) | MACRO (new, no figure) | extreme close
+- Chain: a silver-washed bodkin -> through mail and the ward-skin at one spot -> rings burst open, cracks run out through the ward ->
+  its point comes on toward us.
+- 3D: mail and ward are two sheets, ward nearer to us. A four-sided spike: ridge, two lit faces, one dark; socket still in the hole. It grows
+  toward us, point at lower right.
+- Stranger: "a silver spike bursting out through chainmail".
+- Risk: mail as chicken wire or honeycomb; hole as a comic star. Prevent: real four-in-one links with overlap and shading, torn
+  links bent outward; an uneven hole made by missing links; ward cracks branching in a curved skin (never spokes: dartboard).
+
+## pv_fire_lance_bolt (Shot 12; 2 Fire; Pierce 4 carrying 2 Fire) | SKYWARD (new, no figure) | low, looking up
+- Chain: a long bolt with a fire-lance lashed along it -> it has driven through two foes, small and low at the right, both alight -> it
+  climbs over us to the upper left, the tube jetting flame forward past its head.
+- 3D: bamboo tube bound in pasted paper, three hemp lashings round tube AND shaft, scorched mouth just behind the iron head, slow-match at its rear.
+- Stranger: "a rocket-like fire tube tied to an arrow".
+- Risk: reads as a modern rocket or firework; the jet hides the head. Prevent: visible bamboo nodes, paper seams, hand-tied cord, vanes; the head
+  drawn over the jet; jet thin and hissing with sparks, not a plume. Foe holes burnt as in burning_quarrel.
+- Differs: burning_quarrel (falls left to right, biting in), lantern (level, rag, shield), incendiary (side-on, him).
+
+## pv_witchs_bridle (Rite: a foe carrying Fire cannot gain Ward) | OBJECT | eye level, three-quarter
+- Chain: an iron scold's bridle hangs alone in the dark -> shut and locked on nothing -> its gag-plate, inside at the mouth, glows red-hot
+  and lights the bands from within.
+- 3D: flat ribbons laid on a head-shaped surface: collar, jaw band, face band split round the nose, crown band to the nape, band ear to ear. Far bands seen through it,
+  darker. Hinges at the sides, hasp and lock at the back. The empty space is the size of a head.
+- Stranger: "an iron mask-cage with a red-hot tongue plate".
+- Risk: reads as a crown, basket or birdcage; the plate is hidden by the jaw band. Prevent: nose slot and jaw band prominent, few bands, no
+  regular bars; plate dropped below the band edge and turned so its spiked tongue shows; edge thickness, forge marks, rust.
+
+## pv_standing_accusation (Rite: a Confessed foe dies -> Span) | OBJECT | near flat, raking light
+- Chain: a writ of names nailed to a church door -> half struck through in red -> the wind lifts its lower corner -> raking light picks out
+  boards, nail heads and the strap hinge.
+- 3D: door seen a little from its left, boards narrowing away; the writ lies on it, shadow close at the nails and wide under the lifted corner.
+- Stranger: "a list nailed to an old door, names crossed out".
+- Risk: ruled lines read as a notepad; the corner reads as a paper dart. Prevent: uneven period scrawl with initials and blots, each name its own
+  length, strokes of differing weight; the corner a soft shaded curl showing the back; old nail holes, tatters of earlier writs.
+- Differs: writ_of_accusation (long floating scroll with hanging seals).
+
+## pv_hissing_quarrel (Shot 7; 2 Water; Pierce 2 carrying 1 Water) | BURST (new, no figure) | side-on, close
+- Chain: a bolt in a waxed sleeve, from the left -> it strikes foe one at the chest, the sleeve splits -> holy water is thrown on, forward,
+  round and past its body -> drenching foe two, farther back.
+- 3D: foe one close, cropped, folding over the bolt; the water leaves the split and passes in front of and behind it; foe two whole, smaller.
+- Stranger: "a water-filled arrow bursting on a monster".
+- Risk: the two sheets read as wings. Prevent: one uneven burst with a dense heart at the split, sheets of unequal size, one partly behind the
+  body, ropes and round drops; backsplash; sleeve as stiff waxed linen with a cord tie, dripping.
+- Differs: pitch_soaked_bolt (shield face, fire), wet_the_kindling (bucket).
+
+## pv_burn_the_book (all Ward lost; 1 Fire per Ward, up to 5; Deal 2) | OBJECT | from the book's foot
+- Chain: a grimoire floats open -> its leaves lift and curl, each lighting the next -> flame edged in green -> the ward-sigils peel off the
+  pages, rise and catch.
+- 3D: seen end-on from its foot and a little above: boards spread like a wide V, page blocks arching from the gutter, leaves standing up.
+- Stranger: "a spellbook on fire, its symbols flying off".
+- Risk: leaves read as a fan or a lotus. Prevent: fewer leaves, uneven curl, written pages, charred holes, brown scorch ahead of the flame;
+  sigils plainly lifting from blank places on the page. No stars or pentagrams.
+- Differs: book_of_names (upright, face-on, calm), vow_of_silver (flat, bolt).
+
+## pv_hunters_patience (Span; next Shot +5 if the target does not mean to attack) | LEAN (new) | from inside, looking out
+- Chain: he stands in a ruined doorway in the near dark, back to the jamb, still -> the bow held upright against his chest, spanned and
+  loaded -> beyond, in candlelight, a caster chants with its hands raised, seeing nothing.
+- 3D: we are inside; the broken arch frames the shot. He is close, against the lit yard, dark with a thin rim; the caster ~8 m off, about half his size.
+- Stranger: "a hunter hiding in a doorway, watching a sorcerer".
+- Risk: he sinks into the dark, or the raised hands read as surrender. Prevent: rim on hat, shoulder and bow; the bolt's silver point catches light;
+  the caster half-turned from us, hands uneven, a faint sign burning between them.
+- Bow: A.xbow (canted), not the rig's; fists redrawn over the stock.
+# Batch 12 drawing notes (2026-12-21): the 'fig' filter inks an outline round whatever it is put on (a glow turned into a dish, wear
+# into stitching): use 'soft' for glows, wear and char. C.cel multiplies brown grime into the fill: draw silver and cold faces with a
+# plain path. Peeled strips of cloth with narrow bent ends read as insect legs, with jagged ends as paws: broad, short, cut square,
+# frayed threads. Lens-shaped ink strokes with a light midline read as leaves. Straight water jets with beads in line read as pins.
+
+# ===================== Batch 13, the last nine (2026-12-21). Blockouts: out/pv/_full/<id>.png; sheet v_pv.jpg =====================
+# Codes: TEND (new) cleansing_flame | HIGH 2/2 the_long_hunt | GLASS (new) called_shot | TARGET (new, foe is the subject)
+# execution_bolt | SIGHTS (new, his own view down the bow) lined_up | SURGE (new) spark_rod | OBJECT reliquary, fouled | HANDS (new) dipped.
+# Foes: A.blackFoe (solid). Water: A.bead, never waterDrop. Glows: halo / 'soft', never 'fig'.
+
+## pv_cleansing_flame (Confess to Fire; 3 Fire; an ally sheds an ailment) | TEND | close, three depths
+- Chain: a companion (Hexweaver, nearest, right, mirrored: its forearms are bare) holds out a wounded forearm -> his fist grips the wrist
+  over a candle -> the flame licks the wound -> his face is turned up, past them, to a foe standing beyond.
+- 3D: companion nearest, he a step behind, foe ~4 m off between their heads. Light only from the flame, from below.
+- Stranger: "a man cleaning a friend's wound over a candle while watching a monster".
+- Risk: he seems to look at the companion, or the flame hides behind arms. Prevent: head raised, foe's eyes level with his; the
+  forearm crosses above the flame with a gap; the wound an open cut, its edge glowing; Hexweaver's far arm down, her crown of candles unlit.
+
+## pv_the_long_hunt (Ward lost, Confess; 9; 2 of a course; Pierce 3) | HIGH 2/2 | wide, dawn
+- Chain: broken charms and ash from our feet -> winding back over dark ground -> to him, small, bow lowered, over a fallen witch -> dawn behind.
+- Stranger: "a trail of ash leading to a hunter at sunrise". Risk: trail reads as a road or river. Prevent: no edges; drifted ash,
+  footprints, scorch marks, charms half buried, thinning and breaking; it steams near him. He and the witch in clear silhouette.
+
+## pv_called_shot (9, plus double Prime; Pierce 2) | GLASS | near still life with him behind
+- Chain: a great hourglass, near -> its sand falls in one thread -> the thread stands exactly on his bolt's point, seen through the lower bulb -> he holds.
+- 3D: glass ~0.5 m from us, he ~4 m; bolt still on the bow. Stranger: "a crossbowman seen through an hourglass".
+- Risk: the glass reads as a jar; FIRE silhouette. Prevent: waist, both sand heaps, turned caps and posts; he is dark, slightly bent by the glass, cut by it.
+
+## pv_execution_bolt (9; Marked: Execute 8) | TARGET | medium, foe centred
+- Chain: the duellist's two crossed cuts on a kneeling foe -> the duellist steps clear at the right, rapier down and wet -> the heavy bolt, a hand
+  from the crossing, from the left edge. He himself is out of frame.
+- Stranger: "a wounded monster about to be shot where it was cut". Risk: the X reads as a painted logo. Prevent: two real cuts of different
+  length and age in torn cloth, wet runs downward, no straight lines.
+
+## pv_lined_up (6; Pierce 2, or 5 if moved) | SIGHTS | down his own bow
+- Chain: a bill-hook from the left edge (Billman's arm and haft only) -> hooks a foe round the neck -> drags it, stumbling, onto the line -> two more
+  already stand on that line -> all of it over his own prod and bolt.
+- Stranger: "aiming a crossbow at a monster being dragged into line". Risk: bow reads as a boat or bridge. Prevent: true foreshortening, string, nut,
+  bolt on the axis, his thumb at the stock. Differs from line_them_up (side-on, whole Billman, foe already hit).
+
+## pv_spark_rod (7; Water: Pierce 4; 1 Volatile Lightning) | SURGE | mirrored, low
+- Chain: a copper-headed bolt from the right -> in a soaked foe -> lightning runs down the wet folds, along each drip -> over the puddle -> up into the next foe.
+- Stranger: "an electrified arrow shocking wet monsters". Risk: cracks in a statue. Prevent: it follows fold lines and runs, branches at drips, brightest at the
+  copper; wet sheen everywhere it goes; reflections in the puddle. Copper warm, all else cold blue-white.
+
+## pv_reliquary_bolt (8; Confess to the Vessel's largest course) | OBJECT | tall, flying up, close
+- Chain: a tiny gold and crystal reliquary for a head -> a splinter of bone inside -> the Vessel's courses glow in it -> and stream off behind the shaft.
+- Stranger: "a jewelled holy arrow". Risk: a lantern or a rocket (fire_lance). Prevent: gothic gables, corner buttresses, cresting, bone tied with a silk label,
+  steel point plainly sharp; the colours are inside the crystal, only threads outside.
+
+## pv_dipped_quarrel (8; Dosed: 3 of a course, Pierce 3) | HANDS | extreme close
+- Chain: his gloved fist, from the upper left -> lowers a bolt's head into the flask -> held out from the right by the Alchemist's glove -> the dose climbs the iron.
+- Stranger: "dipping an arrow in poison". Risk: her hand floats beside the flask. Prevent: her fingers wrap its belly, redrawn over the glass; the sleeves differ
+  (his dark buff, her pale quilted cloth); colour climbs in fingers with a lit edge.
+
+## pv_fouled_bolt (Curse: Unplayable; your next Span fails) | OBJECT | plan view, sickly light
+- Chain: a warped bolt jammed across the groove -> its vanes torn -> the slack string snarled round it and the nut, frayed through on one side.
+- Stranger: "a jammed crossbow". Risk: the string reads as a bow-tie or lace. Prevent: one tight snarl with a clear over-under, frayed strands springing, the prod
+  slack and uneven, rust and grime in the lock. Differs from deep_draw and double_charge (whole, working, his hands in them).
+# Batch 13 drawing notes (2026-12-21): A.limb (one rig arm at a point and angle), A.bead, A.blackFoe, A.burntHole, A.tipFlames, A.quill. The bill head uses
+# hero_billman.js's Hookman outline: its beak opens forward, so the head passes BEHIND the hooked neck and the beak comes over the nape. A small
+# figure over a bright sky: darken it with a colour matrix. The rig's elbow cop and cape corner stand out as spikes at close crops: mask them.

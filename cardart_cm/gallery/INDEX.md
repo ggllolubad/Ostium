@@ -33,3 +33,14 @@ Each line: file, what it was meant to be, what it read as. Passed counterparts: 
 - gallery/bad_barrel_fists_pv_brand.jpg: kit fists stacked on a grip read as BARRELS/drums; a red disc with a cross at the rod end reads as a COIN or bun; the brand head is a cross of forged bars glowing at the rod end
 - gallery/bad_merged_foes_pv_kindling_line.jpg: two near foes overlapping with one raised arm read as ONE figure (FAULTS 4); a bolt low at the frame edge reads as an arrow dropped on the floor
 - gallery/bad_popcorn_steam_pv_scald_the_line.jpg: steam built from hard-outlined puffs reads as POPCORN or rocks; steam has no outline: soft alpha, wisps, denser at the source
+- gallery/bad_thumb_fist_pv_ash_on_the_wind.jpg: a foe fist as a smooth stub out of a ringed cuff reads as a THUMB or a mug; a fist is as wide as the sleeve, four finger rolls, a thumb across, no pale ring
+- gallery/bad_bowtie_thatch_pv_torch_the_rafters.jpg: falling thatch as several sheaves tied at the middle reads as BOW TIES (and one asset repeated); one tied yealm at most, the rest loose clumps, a matted slab, scattered straws
+- gallery/bad_tent_blanket_pv_pyre_watch.jpg: a blanket draped over a raised knee, folds falling from one peak, reads as a TENT
+- gallery/bad_tombstone_back_pv_burning_quarrel.jpg: a foe from behind as a smooth arch with a level seam and parallel folds reads as a TOMBSTONE or door
+- gallery/bad_candle_row_pv_pyre_of_the_damned.jpg: an even row of same-size teardrop flames reads as CANDLES; the foes' closed foot outlines show as pale ellipses
+- gallery/bad_see_through_foe_pv_fire_lance_bolt.jpg: foes on a dark ground drawn only by rim and fire read as see-through OUTLINES; fill them solid black, fire sits on the outline, the hole is a charred tear
+- gallery/bad_eyeball_drops_pv_hissing_quarrel.jpg: water drops as pale boxes with a white dot in the middle read as EYEBALLS or thimbles; round to slightly stretched beads, many sizes, mostly small, translucent, a thin highlight arc
+- gallery/bad_banana_sleeve_pv_hissing_quarrel.jpg: a burst sleeve peeled back in short broad curling flaps reads as a BANANA or flower (earlier: insect legs, paws); two or three long ragged strips streaming back along the shaft
+- gallery/bad_sticker_flame_pv_burn_the_book.jpg: flames with an even band of another colour round them read as STICKERS; the colour belongs in the outer tongues, fading in from yellow, no border
+- gallery/bad_worm_sigils_pv_burn_the_book.jpg: many short even-width green strokes read as WORMS; few, large, tapering quill strokes, dark ink where they leave the page, green light only at the tips
+- gallery/bad_vine_script_pv_burn_the_book.jpg: ink lifting off a page as long joined curls reads as THORN VINES; short separate pen fragments of uneven size close over the paper, with bare patches where they left

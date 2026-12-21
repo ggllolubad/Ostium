@@ -144,3 +144,31 @@ date	batch	id	attempt	result	fault
 2026-12-17	pv	pv_brand	2	pass	
 2026-12-17	pv	pv_kindling_line	2	pass	
 2026-12-17	pv	pv_scald_the_line	2	fail	evenly spaced horizontal side jets read as a fishbone/fern
+2026-12-21	pv	pv_burning_quarrel	1	fail	foe two seen from behind reads as a tombstone/door; even flame crown round foe one's wound
+2026-12-21	pv	pv_ash_on_the_wind	1	fail	foe fist reads as a thumb in a cuff (sleeve helper)
+2026-12-21	pv	pv_smoke_the_witch	1	fail	foe fist reads as a thumb in a cuff; lighter sleeve panel
+2026-12-21	pv	pv_torch_the_rafters	1	fail	four tied sheaves repeat and read as bow ties; middle foe does not react; thumb fists
+2026-12-21	pv	pv_blessed_font	1	fail	light in the water too weak (minor)
+2026-12-21	pv	pv_pyre_watch	1	fail	blanket over the knee reads as a tent; boot a blurred shape
+2026-12-21	pv	pv_pyre_of_the_damned	1	fail	bottom row of teardrop flames reads as candles; pale ellipses under feet; thumb fist
+2026-12-21	pv	pv_trial_by_water	1	pass	
+2026-12-21	pv	pv_ash_on_the_wind	2	pass	
+2026-12-21	pv	pv_smoke_the_witch	2	pass	
+2026-12-21	pv	pv_torch_the_rafters	2	pass	
+2026-12-21	pv	pv_blessed_font	2	pass	
+2026-12-21	pv	pv_pyre_of_the_damned	2	pass	
+2026-12-21	pv	pv_burning_quarrel	2	fail	wound reads as a comic starburst with outlined sticks
+2026-12-21	pv	pv_pyre_watch	2	fail	ghost round smudge behind the bolt's nock (else passes)
+2026-12-21	pv	pv_burning_quarrel	3	pass	
+2026-12-21	pv	pv_pyre_watch	3	pass	
+2026-12-21	pv	pv_ashfall	1	pass	
+2026-12-21	pv	pv_silvered_bodkin	1	pass	
+2026-12-21	pv	pv_witchs_bridle	1	pass	
+2026-12-21	pv	pv_standing_accusation	1	pass	
+2026-12-21	pv	pv_hunters_patience	1	pass	
+2026-12-21	pv	pv_fire_lance_bolt	1	fail	foes see-through outlines (FAULTS 5); hole a little pot shape
+2026-12-21	pv	pv_hissing_quarrel	1	fail	drops read as eyeballs/thimbles; peeled sleeve reads as a banana/flower; foe one see-through
+2026-12-21	pv	pv_burn_the_book	1	fail	flames wear an even green sticker outline; sigils read as green worms
+2026-12-21	pv	pv_fire_lance_bolt	2	pass	
+2026-12-21	pv	pv_hissing_quarrel	2	pass	
+2026-12-21	pv	pv_burn_the_book	2	fail	rising ink curls read as thorn vines (flames right now)
