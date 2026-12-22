@@ -7,6 +7,18 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
+## 00. NOW (2026-12-21 evening): the consistency pass. Read this before section 0
+- RULE (Cole, 2026-12-21): NO new redraws (the Billman included) until every card already redone is finalized at one consistent quality.
+- Every redone card has a blind grade (sheets/audit/grades_2026-12-21.json); the work list is sheets/audit/QUEUE.tsv (card, grade,
+  fault, status). Bar: nothing below B+, and every B+ with a named fault gets it fixed. Mark rows `passed <date>` as they ship.
+- Reviewer calibration: hidden repeats came back identical. Keep it blind (numbered shuffled sheets, 4-8 anchors, key withheld).
+- 12 Pursuivant repairs are drawn and graded (9 at A- or better, 3 at B+: hasty_reload, kill_zone, incendiary_quarrel) but NOT SHIPPED:
+  they use a new foe (parts_pv `cloak`: peaked hood, face hollow, folds, hands), which clashes with the plain stock foe elsewhere.
+  WAITING FOR COLE: adopt the new foe everywhere (hy.js switch FOE=cloak is a drop-in for hy.foe) or keep the plain one.
+- parts_pv `bow3`/`bowman`: the readable crossbow. Use it on every card whose bow is a grey knot.
+- 45 Elementalist redraws were never shipped (each needs six element versions); 25 of them grade below B+, so repair first, then make
+  the variants (only 4 card files take a course today). or_bind and knell were held back by a ship.py bug, now fixed: ship them after repair.
+
 ## 0. Latest (2026-12-21, end of session 6)
 - PURSUIVANT COMPLETE: 105 of 105 in the game (living-ink). Billman 0 of 104: START HERE, batch code bm.
 - Session 6: batches 11-13 (25 cards). First pass 1/8, 5/8, 6/10 (incl. burn_the_book's third try); all passed by attempt 4.

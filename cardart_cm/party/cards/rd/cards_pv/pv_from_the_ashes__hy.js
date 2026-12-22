@@ -2,11 +2,12 @@
 // From the Ashes (repair 2026-12-21). A house burnt to its posts. He has lain buried in its ash and comes up out of the heap to
 // the breast, ash pouring off his hat and shoulders, the bow already loosed -> the bolt drags a plume of ash and embers out of
 // the heap behind it -> and is in the breast of the foe that was picking over the ruin a few steps away.
+// Drawn facing right, then the whole card is flipped (he sits at the right, as in the first version).
 // 3D: he faces right; the heap is between us and his waist, its slope running down toward the foe; charred posts behind.
 // Layers: sky, glow -> posts, beams -> heap's back -> plume -> foe, bolt -> him, bow3 -> heap's front -> ash falling, embers.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_from_the_ashes', { land: [800, 260] }), s = 0.94, r = A.rng11(77), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
+  const C = hy.card('pv_from_the_ashes', { land: [320, 260] }), s = 0.94, r = A.rng11(77), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
   A.nightSky(C, { moon: null, hor: 470, top: '#1b1a1e', low: '#8a5a34', stars: 10, clouds: 10, seed: 41 }); A.halo(C, [470, 470], 520, 0.5, '#ff7a2a');
   // what is left of the house: charred uprights, one still carrying its beam, rafters fallen across
   const post = (q, w, sd) => { A.fbar(C, q, w, { pal: { base: '#241b17', dark: '#0b0807', lite: '#4a3a30', edge: '#c07a44' }, t: 7, grain: 5, seed: sd }); for (let i = 0; i < 9; i++) { const t = r(), p = A.lerp2(q[0], q[q.length - 1], t); C.raw(`<path d="M${f(p[0] - w * 0.4)},${f(p[1])}q${f(w * 0.3)},${f(-4 + r() * 8)} ${f(w * 0.8)},${f(r() * 5)}" stroke="#060403" stroke-width="3" fill="none"/>`); if (r() < 0.45) C.raw(`<path d="M${f(p[0] - w * 0.3)},${f(p[1] + 3)}q${f(w * 0.25)},${f(-3 + r() * 6)} ${f(w * 0.5)},${f(r() * 4)}" stroke="#ff8a30" stroke-width="2" fill="none" opacity="0.8"/>`); } };
@@ -36,5 +37,6 @@ module.exports = () => {
     const hx = hb[0], hw = hb[2] - hb[0], sh = R0.J('upperarm_n'); lay([[hx + hw * 0.04, hb[1] + 84 * s], [hx + hw * 0.2, hb[1] + 87 * s], [hx + hw * 0.34, hb[1] + 90 * s]], 9); lay([[hx + hw * 0.4, hb[1] + 6], [hx + hw * 0.55, hb[1] + 1], [hx + hw * 0.68, hb[1] + 6]], 8); lay([[sh[0] - 40 * s, sh[1] - 2], [sh[0] - 14 * s, sh[1] - 24 * s], [sh[0] + 14 * s, sh[1] - 26 * s]], 12); fall([hx + hw * 0.03, hb[1] + 90 * s], 130); fall([sh[0] - 44 * s, sh[1] + 6], 120); fall(X.P(1.5, -16, 9), 90); }
   // the heap's near slope, over his waist and coat
   ash([[-20, 500], [70, 462], [150, 424], [236, 408], [322, 416], [410, 446], [520, 498], [640, 552], [760, 584], [900, 606], [1140, 640]], ['#c4b8ac', '#8c8078', '#352d2a'], 33, 260);
+  A.flipCard(C);
   return C.svg();
 };

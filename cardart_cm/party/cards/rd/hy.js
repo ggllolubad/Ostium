@@ -166,7 +166,9 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   let body = [[-92, 0], [-98, -150], [-82, -320], [-62, -420], [-46, -462]];
   if (Q.stagger) body = [[-150, 0], [-130, -120], [-82, -320], [-62, -420], [-46, -462]];
   if (Q.kneel) body = [[-150, 0], [-168, -80], [-120, -150], [-82, -320], [-62, -420], [-46, -462]];
-  const hood = [[-50, -500], [-44, -566], [-12, -600], [26, -592], [50, -548], [54, -486]];
+  // FOE=cloak (off by default): the draped foe of the Pursuivant repairs in place of this one; same calls, poses and points
+  const CK = process.env.FOE === 'cloak';
+  const hood = CK ? [[-56, -500], [-54, -556], [-14, -594], [42, -608], [66, -556], [58, -486]] : [[-50, -500], [-44, -566], [-12, -600], [26, -592], [50, -548], [54, -486]];
   const back_ = [[64, -430], [86, -320], [100, -150], [96, 0]];
   const outline = body.map(T).concat(hood.map(H)).concat(back_.map(T));
   const shapes = [], edges = [];
@@ -184,8 +186,10 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   else if (Q.cleaver) { const w = T(Q.F[1]), e = T(Q.F[0]), d = [w[0] - e[0], w[1] - e[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]];
     edges.push([[w[0] + u[0] * 36 + n[0] * 37, w[1] + u[1] * 36 + n[1] * 37], [w[0] + u[0] * 109 + n[0] * 41, w[1] + u[1] * 109 + n[1] * 41]]);
     shapes.push(poly([[w[0] - n[0] * 7, w[1] - n[1] * 7], [w[0] + u[0] * 100 - n[0] * 7, w[1] + u[1] * 100 - n[1] * 7], [w[0] + u[0] * 112 + n[0] * 44, w[1] + u[1] * 112 + n[1] * 44], [w[0] + u[0] * 34 + n[0] * 40, w[1] + u[1] * 34 + n[1] * 40], [w[0] + n[0] * 8, w[1] + n[1] * 8]])); }
+  const nArm = (Q.B ? 1 : 0) + (Q.F ? 1 : 0) + 1;
   const rimOp = back ? 0.3 : 0.6, eyeOp = back ? 0.6 : 0.95, er = pose === 'cower' || pose === 'fallen' ? 0.55 : 1;
   if (!measure) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => {   // 4 decimals: f() rounds a scale to 1, which drew foes up to 7% off the points this returns
+    if (CK) { cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon: shapes.slice(nArm), edges, er, eyeOp }); return; }
     // the rim first, every shape stroked, then the fills over it, so only the outline of the whole figure shows
     for (const d of shapes) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(5 / s)}" stroke-opacity="${rimOp}" stroke-linejoin="round"`);
     for (const d of shapes) C2.fill(d, D);
@@ -198,6 +202,35 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   return { outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), Q.weapon === 'sword' ? 190 : Q.weapon === 'hammer' ? 96 : 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
 }
 
+// the FOE=cloak drawing, in the foe's own frame, on the outline and transforms foe() has already worked out: near-black cloth lit
+// from the card's light (C.land), folds down the lean, a short cape, a peaked hood with a dark hollow, sleeves where the pose has arms
+function cloakBody(C2, { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon, edges, er, eyeOp }) {
+  const PV = require('./parts_pv'), pal = C.pal, m = DK.mix, id = 'fk' + C.id_(), lp = v => v / s, sd = ((C.land || [at[0] - 1, 0])[0] >= at[0] ? 1 : -1) * (flip ? -1 : 1), dim = back ? 0.55 : 1, r = require('./kit').rng(1 + Math.round(Math.abs(at[0] * 7 + at[1])));
+  const base = m(D, '#000000', back ? 0.72 : 0.62), hot = m(base, pal[3], back ? 0.1 : 0.2), rimHi = pal[3], cx = T([0, -300])[0];
+  C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 100)}" y1="0" x2="${f(cx - sd * 100)}" y2="0"><stop offset="0" stop-color="${hot}"/><stop offset="0.35" stop-color="${m(base, hot, 0.35)}"/><stop offset="0.75" stop-color="${base}"/></linearGradient><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="${f(cx + sd * 110)}" y1="0" x2="${f(cx - sd * 110)}" y2="0"><stop offset="0" stop-color="${rimHi}" stop-opacity="${0.95 * dim}"/><stop offset="1" stop-color="${rimHi}" stop-opacity="${0.42 * dim}"/></linearGradient>`);
+  const col = `url(#${id})`, rim = `url(#${id}r)`, st = (d, w, c, op) => C2.raw(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`);
+  const arm = (sh, A) => { const e = T(A[0]), w = T(A[1]), u = norm2(sub2(w, e)); PV.sleeve(C2, T(sh), e, add2(w, mul2(u, -10)), 0.8, { col, rim, op: 1, hand: weapon.length && A === Q.F ? 'fist' : 'open', drop: 22, lw: lp(3.2), flip: A === Q.B }); };
+  if (Q.B) arm([40, -430], Q.B);
+  // body and hood in one outline, a worn hem
+  const a0 = outline[outline.length - 1], b0 = outline[0], hem = [1, 2, 3, 4, 5, 6].map(i => { const t = i / 7; return [a0[0] + (b0[0] - a0[0]) * t, a0[1] + (b0[1] - a0[1]) * t + (i % 2 ? 7 : -4)]; });
+  const bd = smooth([...outline, ...hem], true, 0.75); C.def(`<clipPath id="${id}c"><path d="${bd}"/></clipPath>`);
+  C2.raw(`<path d="${bd}" fill="${col}" stroke="${rim}" stroke-width="${f(lp(4.4))}" stroke-linejoin="round"/><g clip-path="url(#${id}c)">`);
+  // folds: from the cape's edge to the hem, spaced between the body's own front and back edges
+  const ex = (L, y) => { const q = L.slice().sort((p, z) => p[1] - z[1]); for (let i = 1; i < q.length; i++) if (y <= q[i][1]) { const t = (y - q[i - 1][1]) / (q[i][1] - q[i - 1][1] || 1); return q[i - 1][0] + (q[i][0] - q[i - 1][0]) * Math.max(0, t); } return q[q.length - 1][0]; };
+  const at2 = (o, y) => { const a = ex(body, y), b = ex(back_, y); return T([a + (b - a) * o, y]); }, big = s > 0.34;
+  for (const o of big ? [0.16, 0.34, 0.5, 0.67, 0.84] : [0.3, 0.62]) { const o1 = o + (r() - 0.5) * 0.07, y0 = -395 + r() * 40, y1 = r() < 0.25 ? -110 - r() * 60 : 10, q = []; for (let i = 0; i <= 5; i++) { const t = i / 5, y = y0 + (y1 - y0) * t; q.push(at2(0.5 + (o1 - 0.5) * (0.7 + 0.35 * t), y)); } const d = smooth(q, false, 0.85); st(d, 11, '#000', 0.6); st(smooth(q.map(p => [p[0] + sd * 5.5, p[1]]), false, 0.85), Math.max(2.4, lp(1.3)), rim, 0.34); }
+  // the cape over the shoulders: its edge, the shadow under it
+  { const q = []; for (let i = 0; i <= 8; i++) { const o = -0.06 + 1.12 * i / 8; q.push(at2(o, -372 - 26 * Math.pow(2 * o - 1, 2) + (i % 2 ? 9 : -5) * (0.6 + r() * 0.8))); } const d = smooth(q, false, 0.8); st(smooth(q.map(p => [p[0], p[1] + 9]), false, 0.8), 20, '#000', 0.5); st(d, lp(2.8), rim, 0.85); if (big) for (const o of [0.25, 0.55, 0.8]) { const e = smooth([at2(o, -446), at2(o, -410), at2(o, -380)], false); st(e, 7, '#000', 0.6); st(smooth([at2(o, -446), at2(o, -410), at2(o, -380)].map(p => [p[0] + sd * 4, p[1]]), false), Math.max(2, lp(1.1)), rim, 0.3); } }
+  C2.raw('</g>');
+  // hood: its lower edge, two creases, the hollow, the brim
+  st(smooth([[-57, -494], [-30, -462], [10, -452], [44, -462], [60, -488]].map(H), false, 0.85), lp(2.8), rim, 0.8);
+  if (big) for (const q of [[[44, -600], [46, -550], [38, -486]], [[28, -598], [36, -546], [28, -478]]]) { st(smooth(q.map(H), false), 7, '#000', 0.6); st(smooth(q.map(p => H([p[0] + sd * 4, p[1]])), false), Math.max(2, lp(1.1)), rim, 0.35); }
+  C2.raw(`<path d="${smooth([[-50, -548], [-32, -578], [-4, -584], [18, -562], [25, -526], [14, -488], [-10, -472], [-38, -484], [-52, -514]].map(H), true, 0.85)}" fill="#030202"/>`); st(smooth([[-34, -577], [-4, -585], [19, -562], [26, -526], [15, -488], [-10, -471], [-34, -481]].map(H), false, 0.85), lp(2.6), rim, 0.9);
+  for (const [x, y, e] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(e * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
+  for (const d of weapon) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(lp(4))}" stroke-opacity="${back ? 0.3 : 0.6}" stroke-linejoin="round"`);
+  for (const [a, b] of edges) st(`M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}`, lp(5), pal[3], back ? 0.35 : 0.75);
+  if (Q.F) arm([-40, -430], Q.F);
+}
 // ---- objects (rule 5): the game's model, cut out; and its verbs
 function objFile(id) { const b = id.replace(/__hy$/, ''), p = path.join(OBJ, b + '.png'); if (!fs.existsSync(p)) throw new Error('no object cut for ' + b + ': run node rd/objcut.js ' + b); return p; }
 function obj(C, id, { at, h = 480, w, rot = 0, flip = false, op = 1, halo = true } = {}) { return C.img(objFile(id), { at, h: w ? undefined : h, w, rot, flip, op, filter: halo ? 'url(#fig)' : undefined }); }

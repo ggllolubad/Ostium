@@ -13,7 +13,7 @@ module.exports = () => {
   C.raw('<ellipse cx="160" cy="486" rx="96" ry="10" fill="#000" opacity="0.55" filter="url(#soft)"/>'); A.bowman(C, Q, o, { s, state: 'loosed', cant: 40, span: 1.3 });
   // the foe, arched: hips dragged toward us with the bolt, chest and head thrown back, hands out
   const E = [604, 318], S = [796, 352], T = [1046, 398];
-  A.cloak(C, { spine: [[508, 612], [532, 500], [560, 384], [532, 274], [500, 210]], k: 0.86, face: -1, head: -14, L: [300, 240], lit: '#f0c080', seed: 21, eyes: 'wide', glow: 0.5, wind: 0.1, far: { el: [430, 240], wr: [380, 160], hand: 'open', flip: true }, near: { el: [448, 392], wr: [372, 430], hand: 'open', flip: true } });
+  A.cloak(C, { spine: [[508, 612], [532, 500], [560, 384], [532, 274], [500, 210]], k: 0.86, face: -1, head: -14, L: [300, 240], lit: '#f0c080', seed: 21, eyes: 'wide', glow: 0.3, col0: '#090605', wind: 0.1, far: { el: [430, 240], wr: [380, 160], hand: 'open', flip: true }, near: { el: [452, 414], wr: [522, 384], hand: 'fist' } });
   // where it came out: cloth burst toward us in a few long strips lying back along the shaft; blood pumping under it
   A.pierce(C, E, [0.98, 0.17], 1.75, { runs: [[-6, 78], [8, 122], [20, 50]], lit: '#e8b070', seed: 9 });
   // the shaft, thickening toward us

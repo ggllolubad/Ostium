@@ -1,44 +1,42 @@
 'use strict';
-// Heavy Quarrel (repair 2026-12-21). He stands behind a parapet, up at the left, the bow tipped down over it, just loosed ->
-// a quarrel as thick as a wrist, square iron head -> has gone clean through a plank shield: the boards split along the grain,
-// splinters thrown out on the far side, the iron head and a forearm of shaft through it -> the foe behind is driven back,
-// heels ploughing, its shield arm jarred up.
-// 3D: he is a man's height above the ground; the shield is held toward him, seen three-quarter from its face, its edge toward us.
-// Layers: wall -> parapet back -> foe -> shield (back splinters, boards, split, iron) -> quarrel -> him -> parapet front.
+// Heavy Quarrel (repair 2026-12-21). In a ruined nave a foe has put a pillar between itself and him -> down on one knee behind
+// a fallen block he has loosed a quarrel as thick as a wrist -> it has gone through the pillar as if it were a door: the drum
+// burst on the far side, cracked from joint to joint, lumps of it in the air -> and its square iron head is in the foe.
+// 3D: he is at the left, 8 m off; the pillar half way, 1 m through; the foe a pace behind it. Moonlight from the windows.
+// Drawn facing right, then the whole card is flipped.
+// Layers: sky, far wall, floor -> foe -> quarrel's head -> pillar, hole, cracks -> quarrel's tail -> lumps, dust -> him -> block.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_heavy_quarrel', { land: [700, 330] }), s = 0.82, r = A.rng11(31), D = (q, z = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : ''), o = { at: [186, 340], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: 6 };
-  A.stoneRoom(C, { floorY: 508, L: [660, 330], R: 700, warm: '#7a7262', cold: '#131312', floorWarm: '#6a6050', floorCold: '#100f0e', seed: 41, bw: 104, bh: 50 });
-  const R0 = A.hero(C, base, o), hj = R0.J('head'), Q = A.aim(C, base, o, { butt: [hj[0] + 14 * s, hj[1] - 20 * s], deg: 21, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 40, span: 1.35 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, n = [-u[1], u[0]], P1 = (a, b = 0) => [m0[0] + u[0] * a + n[0] * b, m0[1] + u[1] * a + n[1] * b];
-  // the foe, driven back
-  A.cloak(C, { spine: [[850, 590], [868, 470], [900, 362], [958, 282], [950, 214]], k: 0.84, face: -1, head: 16, L: [640, 250], lit: '#e8c890', seed: 8, eyes: 'wide', glow: 0.5, far: { el: [842, 268], wr: [776, 246], hand: null }, near: { el: [1010, 420], wr: [1056, 336], hand: 'open', flip: true } });
-  for (const [x, l] of [[800, 90], [842, 70]]) C.raw(`<path d="M${x},${592}q${-l * 0.5},-4 ${-l},6" stroke="#060403" stroke-width="7" fill="none" opacity="0.6" stroke-linecap="round"/><path d="M${x},${588}q${-l * 0.5},-4 ${-l},6" stroke="#d09a60" stroke-width="2" fill="none" opacity="0.5"/>`);
-  const hl0 = [742 + 14 * 0.62 + 34 * 0.17, 366 + 14 * 0.2 - 34], tp0 = [hl0[0] + u[0] * 172, hl0[1] + u[1] * 172]; A.pierce(C, [tp0[0] - u[0] * 18, tp0[1] - u[1] * 18], u, 1.15, { runs: [[2, 92], [-8, 40]], lit: '#e0a060' }); A.bolt(C, tp0, u, 380, { w: 27, head: 'heavy', keep: [20, 170] });
-  // the shield: six boards, their own frame: a along the width, b down; turned three-quarter, tipped back by the blow
-  const O = [742, 366], ax = [0.62, 0.20], ay = [-0.17, 1], S = (a, b) => [O[0] + a * ax[0] + b * ay[0], O[1] + a * ax[1] + b * ay[1]], W = 128, H = 196, hit = [742 - 4, 366 - 30];
-  const top = a => -H + 20 * (a / W) * (a / W) * 1.6, bot = a => H - 78 * Math.pow(Math.abs(a / W), 2.2);
-  { const N = 6, t = 15, rimP = [], g = []; for (let i = 0; i <= 12; i++) { const a = -W + 2 * W * i / 12; rimP.push(S(a, top(a))); } for (let i = 12; i >= 0; i--) { const a = -W + 2 * W * i / 12; rimP.push(S(a, bot(a))); }
-    C.raw(`<path d="${D(rimP.map(p => [p[0] + t, p[1] + 3]))}" fill="#1c110a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`);
-    for (let i = 0; i < N; i++) { const a0 = -W + 2 * W * i / N, a1 = a0 + 2 * W / N, gap = i === 3 ? 7 : 1.5, sh = i === 3 ? 7 : i === 2 ? -5 : 0, v = 0.86 + r() * 0.28 - i * 0.05, q = [S(a0 + gap, top(a0) + sh), S(a1 - 1, top(a1) + sh), S(a1 - 1, bot(a1) + sh), S(a0 + gap, bot(a0) + sh)];
-      C.cel(D(q), `rgb(${[142, 100, 62].map(z => Math.round(z * v))})`, { w: 3.4, tone: 0.24, hatch: 0.08, rough: true });
-      for (let j = 0; j < 4; j++) { const a = a0 + (0.2 + 0.6 * r()) * (a1 - a0), b0 = top(a) + 10 + r() * 120, b1 = b0 + 60 + r() * 150; C.raw(`<path d="M${S(a, b0).map(f)}Q${S(a + 4, (b0 + b1) / 2).map(f)} ${S(a - 1, Math.min(b1, bot(a) - 8)).map(f)}" stroke="#2a170a" stroke-width="1.8" fill="none" opacity="0.6"/>`); }
-      C.raw(`<path d="M${q[0].map(f)}L${q[3].map(f)}" stroke="#f2c890" stroke-width="1.8" opacity="0.4" transform="translate(2,0)"/>`); }
-    // two iron bands with nails; the upper one bent in where the quarrel struck beside it
-    for (const b of [-118, 82]) { const q = []; for (let i = 0; i <= 8; i++) q.push(S(-W + 2 * W * i / 8, b + (b < 0 && i > 3 && i < 7 ? 8 : 0))); A.fbar(C, q, 21, { pal: A.PAL.iron, t: 4, dents: 4, seed: 5 + b }); for (let i = 0; i < 6; i++) A.rivet(C, S(-W + W / 6 + W / 3 * i, b), 4.2); }
-    C.raw(`<path d="${D(rimP)}" fill="none" stroke="#0c0806" stroke-width="13" stroke-linejoin="round"/><path d="${D(rimP)}" fill="none" stroke="#7a7f84" stroke-width="7" stroke-linejoin="round"/><path d="${D(rimP.slice(0, 13), false)}" stroke="#e4e8ea" stroke-width="2" fill="none" opacity="0.8" transform="translate(0,-2)"/>`); }
-  // the split: black, wedge-shaped, running up and down the grain from the hole
-  const hl = (() => { const a = 14, b = -34; return S(a, b); })(), G = (a, b) => S(14 + a, -34 + b);
-  C.raw(`<path d="${D([G(0, -150), G(7, -90), G(5, -60), G(17, -28), G(24, 0), G(16, 30), G(9, 70), G(12, 96), G(1, 168), G(-5, 92), G(-3, 64), G(-15, 30), G(-23, 2), G(-14, -26), G(-5, -56), G(-7, -96)])}" fill="#070403" stroke="${INK}" stroke-width="2"/><path d="${D([G(-5, -56), G(-14, -26), G(-23, 2), G(-15, 30), G(-3, 64)], false)}" stroke="#ffdca4" stroke-width="3" fill="none"/>`);
-  // the quarrel, on the bow's line: in through the split. It is as thick as the split; head and fore-shaft are out behind
-  const th = (hl[0] - m0[0]) * u[0] + (hl[1] - m0[1]) * u[1], off = (hl[0] - m0[0]) * n[0] + (hl[1] - m0[1]) * n[1], L = 380, wB = 27;
-  const tipP = [hl[0] + u[0] * 172, hl[1] + u[1] * 172]; A.log('pv_heavy_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} off ${off.toFixed(1)} th ${th.toFixed(0)}`);
-  A.streak(C, P1(10), [hl[0] - u[0] * 200, hl[1] - u[1] * 200], 34, { lines: 6 });
-  A.bolt(C, tipP, u, L, { w: wB, head: 'heavy', keep: [168, L + 12], vane: '#e8dcb8' });
-  // splinters: long split slivers thrown forward and round the hole
-  for (let i = 0; i < 15; i++) { const a = Math.atan2(u[1], u[0]) + Math.PI + (r() - 0.5) * 3.6, d0 = 24 + r() * 16, d1 = 46 + r() * 92, l = 26 + r() * 52, w = 1.6 + r() * 2.2, p = [hl[0] + Math.cos(a) * d1, hl[1] + Math.sin(a) * d1], t = a + (r() - 0.5) * 1.1, c = [Math.cos(t), Math.sin(t)]; C.cel(D([[-0.5, 0.2], [-0.42, 1], [0.1, 1.1], [0.5, 0.1], [0.05, -0.8], [-0.36, -1], [-0.46, -0.4], [-0.3, 0]].map(([x, y]) => [p[0] + c[0] * l * x - c[1] * w * y, p[1] + c[1] * l * x + c[0] * w * y])), r() < 0.5 ? '#d8a870' : '#a87848', { w: 1.7, tone: 0.1, hatch: 0, rough: false }); }
-  // him, and the parapet he shoots over
+  const C = hy.card('pv_heavy_quarrel', { land: [420, 300] }), s = 0.86, r = A.rng11(31), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : ''), lit = '#d4e0e4';
+  A.nave(C, { win: [[130, 150], [400, 150], [1010, 150]], moon: [372, 176] });
+  const o = { at: [190, 456], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: 4 }, R0 = A.hero(C, base, o), hj = R0.J('head'), Q = A.aim(C, base, o, { butt: [hj[0] + 14 * s, hj[1] - 20 * s], deg: 6, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 42, span: 1.35 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, n = [-u[1], u[0]], P1 = (a, b = 0) => [m0[0] + u[0] * a + n[0] * b, m0[1] + u[1] * a + n[1] * b];
+  const cx = 716, cw = 78, hy0 = P1((cx - m0[0]) / u[0])[1], wB = 29, L = 312;
+  // the foe behind the pillar, struck through it
+  const F = { spine: [[888, 596], [880, 480], [900, 374], [954, 288], [948, 224]], k: 0.84, face: -1, head: 12, L: [560, 120], lit, col0: '#08090a', seed: 8, eyes: 'wide', glow: 0.34, wind: 0.1, far: { el: [870, 214], wr: [842, 130], hand: 'open', flip: true }, near: { el: [1010, 412], wr: [1052, 326], hand: 'open' } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], tip = P1(t + 44), en = P1(t + 14);
+  A.cloak(C, F); A.pierce(C, en, u, 1.35, { runs: [[3, 104], [-9, 48], [14, 62]], lit });
+  A.bolt(C, tip, u, L, { w: wB, head: 'heavy', keep: [30, 200], vane: '#e8dcb8' });
+  // the pillar: drums of stone, round, lit from the left, on a moulded base
+  { const id = 'pl' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cx - cw}" y1="0" x2="${cx + cw}" y2="0"><stop offset="0" stop-color="#5c6468"/><stop offset="0.22" stop-color="#a6b0b2"/><stop offset="0.55" stop-color="#5e666a"/><stop offset="1" stop-color="#1c2022"/></linearGradient>`);
+    C.raw(`<ellipse cx="${cx + 40}" cy="586" rx="170" ry="16" fill="#000" opacity="0.6" filter="url(#soft)"/><path d="M${cx - cw},-20V548H${cx + cw}V-20Z" fill="url(#${id})" stroke="${INK}" stroke-width="6"/>`);
+    for (const [y, e, h] of [[528, 14, 22], [550, 26, 34]]) C.raw(`<path d="M${cx - cw - e},${y}Q${cx},${y + 16} ${cx + cw + e},${y}V${y + h}Q${cx},${y + h + 16} ${cx - cw - e},${y + h}Z" fill="url(#${id})" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${cx - cw - e + 4},${y + 3}Q${cx},${y + 19} ${cx + cw + e - 6},${y + 3}" stroke="${lit}" stroke-width="2.6" fill="none" opacity="0.6"/>`);
+    for (const y of [62, 172, 404, 500]) C.raw(`<path d="M${cx - cw},${y}Q${cx},${y + 17} ${cx + cw},${y}" stroke="#0c0e10" stroke-width="5" fill="none"/><path d="M${cx - cw + 3},${y + 5}Q${cx},${y + 22} ${cx + 10},${y + 13}" stroke="${lit}" stroke-width="2" fill="none" opacity="0.45"/>`);
+    for (let i = 0; i < 34; i++) { const x = cx - cw + 8 + r() * (2 * cw - 20), y = r() * 520; C.raw(`<path d="M${f(x)},${f(y)}l${f(3 + r() * 9)},${f(-2 + r() * 4)}l${f(r() * 5)},${f(3 + r() * 6)}" stroke="#15181a" stroke-width="2.2" fill="none" opacity="0.5"/>`); } }
+  // the wound in it: a dished crater round the shaft on this side, and the whole far flank of the drum gone
+  const H = [cx - 22, hy0], burst = [[cx + cw + 12, hy0 - 104], [cx + 58, hy0 - 86], [cx + 50, hy0 - 56], [cx + 22, hy0 - 44], [cx + 14, hy0 - 16], [cx + 24, hy0 + 14], [cx + 12, hy0 + 34], [cx + 36, hy0 + 52], [cx + 44, hy0 + 80], [cx + 64, hy0 + 92], [cx + cw + 12, hy0 + 112]];
+  { const id = 'cb' + C.id_(); C.def(`<clipPath id="${id}"><path d="M${cx - cw + 3},0H${cx + cw + 3}V560H${cx - cw + 3}Z"/></clipPath>`); C.raw(`<g clip-path="url(#${id})"><path d="${D(burst)}" fill="#0a0b0d"/><path d="${D(burst.slice(0, 11), false)}" stroke="#c8d2d6" stroke-width="9" fill="none" stroke-linejoin="round" opacity="0.55" transform="translate(-5,0)"/><path d="${D(burst, false)}" stroke="${INK}" stroke-width="4" fill="none"/>`);
+    const crk = (q, w) => C.raw(`<path d="${D(q, false)}" stroke="#08090a" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${D(q, false)}" stroke="${lit}" stroke-width="1.8" fill="none" opacity="0.5" transform="translate(-3,-1)"/>`);
+    crk([H, [H[0] - 14, H[1] - 44], [H[0] + 6, H[1] - 74], [H[0] - 10, H[1] - 122], [H[0] - 2, H[1] - 168]], 6); crk([[H[0] + 6, H[1] - 74], [H[0] + 30, H[1] - 96], [H[0] + 44, H[1] - 140]], 3.6); crk([H, [H[0] - 26, H[1] + 40], [H[0] - 8, H[1] + 78], [H[0] - 26, H[1] + 124], [H[0] - 14, H[1] + 180]], 6); crk([[H[0] - 8, H[1] + 78], [H[0] + 26, H[1] + 106], [H[0] + 34, H[1] + 150]], 3.6); crk([H, [H[0] - 34, H[1] - 20], [H[0] - 60, H[1] - 14]], 3.4); crk([H, [H[0] - 36, H[1] + 22], [H[0] - 58, H[1] + 34]], 3.4);
+    const cr = Array.from({ length: 13 }, (_, i) => { const a = i / 13 * 6.283, k = 0.8 + r() * 0.45; return [H[0] + Math.cos(a) * 30 * k, H[1] + Math.sin(a) * 40 * k]; }); C.raw(`<path d="${D(cr)}" fill="#8e989c" stroke="${INK}" stroke-width="3"/><path d="${D(cr.map(p => [H[0] + 3 + (p[0] - H[0]) * 0.72, H[1] + (p[1] - H[1]) * 0.66]))}" fill="#0a0b0d"/></g>`); }
+  // the shaft again across the broken flank, then its tail standing out toward him
+  const dT = (tip[0] - H[0]) / u[0], ex = (tip[0] - (cx + 16)) / u[0]; A.bolt(C, tip, u, L, { w: wB, head: 'heavy', keep: [(tip[0] - (cx + cw + 6)) / u[0], ex], vane: '#e8dcb8' }); A.bolt(C, tip, u, L, { w: wB, head: 'heavy', keep: [dT + 2, L + 14], vane: '#e8dcb8' });
+  const tl = L - (t + 44); A.streak(C, P1(6), P1(t + 44 - L), 34, { lines: 5, col: '#eef2ea' });
+  // lumps of the drum in the air, each a block with a lit face and a dark one, and stone dust
+  for (let i = 0; i < 40; i++) { const a = r() * 6.283, d = Math.pow(r(), 0.6) * 100; C.raw(`<ellipse cx="${f(cx + 76 + Math.cos(a) * d * 0.9)}" cy="${f(hy0 + Math.sin(a) * d * 1.25)}" rx="${f(16 + r() * 22)}" ry="${f(12 + r() * 16)}" fill="#b8c2c4" opacity="0.055" filter="url(#soft)"/>`); }
+  for (const [dx, dy, k, a] of [[100, -104, 17, 20], [96, -150, 12, 70], [104, 78, 23, 130], [136, 116, 16, 10], [84, 150, 18, 60], [70, -152, 12, 100], [150, 66, 9, 80], [-92, -62, 12, 30], [-104, 58, 13, 100], [-70, 92, 9, 0], [112, 172, 11, 45], [-128, -30, 7, 10]]) { const p = [cx + dx, hy0 + dy], c = Math.cos(a / 57.3), e = Math.sin(a / 57.3), q = z => z.map(([x, y]) => [p[0] + (x * c - y * e) * k, p[1] + (x * e + y * c) * k]); const j = () => (r() - 0.5) * 0.5, V = [[-1.2 + j(), -0.3], [-0.5, -0.7 + j()], [0.6 + j(), -0.8], [1.2, 0.1 + j()], [0.6 + j(), 0.75], [-0.4, 0.7 + j()], [-1.1, 0.4]]; C.cel(D(q(V)), '#6a7276', { w: 3, tone: 0.3, hatch: 0, rough: false }); C.raw(`<path d="${D(q([V[0], V[1], V[2], [0.35, -0.3], [-0.7, 0.05]]))}" fill="#c0cace" opacity="0.8"/><path d="${D(q([[0.35, -0.3], V[4]]), false)}" stroke="#14181a" stroke-width="1.6"/>`); }
+  for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 30 + r() * 170; C.raw(`<circle cx="${f(cx + 40 + Math.cos(a) * d)}" cy="${f(hy0 + Math.sin(a) * d)}" r="${f(1 + r() * 3)}" fill="${r() < 0.6 ? '#d8e0e2' : '#4a5054'}" opacity="0.8"/>`); }
   A.bowman(C, Q, o, b3);
-  { const y = 452;
-    A.slabWall(C, [[-20, y], [352, y]], 660, 9, { col: [112, 100, 82], lit: '#ecdcb8' }); }
-  return C.svg();
+  // the fallen block he kneels behind
+  A.slabWall(C, [[-20, 474], [366, 482]], 660, 9, { cope: 20, lip: 20, col: [96, 104, 108], lit, bh: 70 });
+  A.log('pv_heavy_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} hy0 ${hy0.toFixed(0)} t ${t.toFixed(0)} m ${m0.map(Math.round)} tail ${P1(t + 44 - L).map(Math.round)}`);
+  A.flipCard(C); return C.svg();
 };

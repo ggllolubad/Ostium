@@ -2,8 +2,8 @@
 # don't count but no two share a layout). Counts at the end.
 
 pv_quarrel            | waist up, standing, close at left                           | FIRE
-pv_heavy_quarrel      | full, down on the near knee, shooting                       | KNEEL
-pv_snap_shot          | hip shot, far hand grips the foe's forearm                  | HIP
+pv_heavy_quarrel      | mirrored, behind a fallen block, cheek; pillar shot through | FIRE
+pv_snap_shot          | full, dropped back a leg, both hands, bow nose-up at the hip| HIP
 pv_goats_foot_lever   | object: lever, 3/4 diagonal                                 | OBJECT
 pv_pavise             | kneeling behind the planted pavise, bow on its rim          | CROUCH
 pv_silvered_quarrel   | knees up, lower left, cheek, aimed up                       | FIRE
@@ -14,18 +14,18 @@ pv_name_the_witch     | mirrored, writ raised at the foe                        
 pv_tinder             | object: small open box, low                                 | OBJECT
 pv_steady_hands       | head bowed over the raised bow, close                       | CLOSE
 pv_bodkin             | camera behind the foe, him tiny far right                   | FOE-SIDE
-pv_broadhead          | foreground crop, left, cheek                                | FG-CROP
+pv_broadhead          | small and deep at left; the head huge at right              | FLIGHT
 pv_yield_ground       | stepping back, hand on the Bulwark's back                   | USHER
 pv_point_blank        | close crop on the bow at the hip, foe folded over it        | HIP
 pv_hold_steady        | mirrored, kneeling behind the pavise (back face), lever     | CROUCH
 pv_nailing_shot       | floor-level camera, him tiny far left                       | FLOOR
 pv_asperges           | mirrored, arm reaching in at the foe's shoulder             | REACH-IN
-pv_quick_quarrel      | full, bow half raised, butt at the chest                    | RAISE
-pv_brace_and_loose    | mirrored, kneeling behind a broken wall                     | KNEEL
+pv_quick_quarrel      | full, mid-stride, hip                                       | HIP
+pv_brace_and_loose    | mirrored, standing, bow laid over a headstone, cheek        | FIRE
 pv_set_the_pavise     | leaning both fists on the pavise rim                        | DRIVE
 pv_spent_quarrels     | crop at the hip, drawing from the quiver                    | DRAW
 pv_hasty_reload       | mirrored close, lever slipped, bloody knuckles              | SPAN
-pv_from_the_ashes     | mirrored foreground crop, cheek                             | FG-CROP
+pv_from_the_ashes     | mirrored, breast-deep in an ash heap, cheek                 | FIRE
 pv_overdraw           | close crop on the bow, fists only                           | CLOSE-BOW
 pv_double_charge      | mirrored close from above on the groove                     | CLOSE
 pv_break_the_circle   | kicking through a floor circle                              | KICK
@@ -73,7 +73,7 @@ pv_witness_against_it | mirrored, rest, still, bow nose-down; witnesses point pa
 pv_auto_da_fe         | object: wide scene, pyre centre, crowd backs                         | OBJECT
 pv_pursuivants_writ   | centred, both fists at the chin holding the writ's roller, writ down his front | PROCLAIM
 pv_book_of_names      | object: open book floating upright, 3/4                              | OBJECT
-pv_incendiary_quarrel | mirrored, far forearm across the brim against the flare, bow low      | SHIELD
+pv_incendiary_quarrel | mirrored, bow low in the near fist, far fist up before the face| SHIELD
 pv_wet_the_kindling   | mirrored, heaving a bucket: far fist high on the bail, near fist under its base | SLOSH
 pv_pitch_soaked_bolt  | no figure: impact close-up, pitch bolt in a shield bursting alight  | IMPACT
 pv_sprinkle_the_line  | end of a wide swing, far arm swept low through, aspergill            | SOW
@@ -110,3 +110,5 @@ pv_fouled_bolt        | object: plan view, bolt jammed across the tiller, string
 # Counts: ACCUSE 2, BENCH 1, CLOSE 2, CLOSE-BOW 1, CLOSE-MECH 2, CROUCH 2, DOWNSHOT 1, DRAW 1, DRIVE 1, DUNK 1, FG-CROP 2, FIRE 2, FLICK 1, FLIGHT 2, FLOOR 2, FOE-SIDE 2, HAUL 1, HIP 2, KICK 2, KNEEL 2, LEVER 1, LOAD 2, LOW 2, OBJECT 21, BRAND 1, HIGH 2, TEND 1, GLASS 1, TARGET 1, SIGHTS 1, SURGE 1, HANDS 1, IMPACT 2, LANDSCAPE 2, VIGIL 1, MACRO 1, SKYWARD 1, BURST 1, LEAN 1, POUR 1, SLOSH 1, SOW 1, CLAMP 1, PROCLAIM 1, PULL 1, SHIELD 1, STAND 2, TEAR 1, PIN 1, PORT 1, PRESS 1, PRONE 1, RACK 1, RAISE 2, REACH-IN 2, RECOIL 2, SIT 2, SPAN 2, STARE 1, USHER 1, WIDE-DISTANT 2
 # FULL (2/2): HIGH, LANDSCAPE, IMPACT, REACH-IN, STAND, WIDE-DISTANT, ACCUSE, FLOOR, CLOSE, CLOSE-MECH, CROUCH, FG-CROP, FIRE, FLIGHT, FOE-SIDE, HIP, KICK, KNEEL, LOAD, LOW, RAISE, RECOIL, SIT, SPAN
 # Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.
+
+# 2026-12-21 repairs: the seven rows above marked mirrored/hip/deep were restaged; the FIRE family is now over its cap of 2 (quarrel, heavy, brace, ashes, arbalest). No new cheek shots.
