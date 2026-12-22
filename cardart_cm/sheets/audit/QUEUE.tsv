@@ -1,6 +1,4 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
-alchemist	al_fen_water	B+	Yellow fumes are noodle strands hiding the hood; use short broken vapour and keep both eyes visible.	todo
-alchemist	al_ironbark_rub	B+	Bark-covered arm breaks into dark tangled pieces at the elbow; make one solid arm with a clear edge where bark spreads.	todo
 bulwark	bw_aegis_of_the_door	B+	Door floats tilted with no wall or arch; set it in a stone church doorway.	todo
 bulwark	bw_barbed_plate	B+	Buckler reads as a saw blade; dish it, add a central spike and hand position, and show the foe's arm impaled.	todo
 bulwark	bw_bramble_wall	B+	Canes are thin and widely spaced in empty ground; thicken and tangle them into a dense mass across the frame.	todo
@@ -22,7 +20,6 @@ bulwark	bw_winter_vigil	B+	Flames are flat white paper leaves; give them a warm 
 duelist	du_all_in	B+	Lunge ends in a tiny stab; show the blade driven through and the robe folding round it.	todo
 duelist	du_bloodmist	B+	Cup reads as a bucket; show fingers round its stem or base, and let blood spatter unevenly rather than in single blots.	todo
 duelist	du_bowl_passed_round	B+	Leeches read as pickles; make them black, wet, tapered and curling, with one biting at the hand or bowl rim.	todo
-duelist	du_drag_them_up	B+	Chain runs to the duelist's hip with the hands hidden; show both fists hauling it.	todo
 duelist	du_drain_the_bowl	B+	Bowl has two skewer-like rod handles and reads as a saucepan; give it a plain rim or real lugs.	todo
 duelist	du_duellists_eye	B+	Gaze is shown as pale thread lines from the eye; drop them and make the marked weak point on the foe larger.	todo
 duelist	du_fall_back_in_guard	B+	Foe's blade is a short dark stub; show a full blade glancing off the buckler's face.	todo
@@ -61,7 +58,6 @@ hexweaver	weeping_sores	B+	Only one thin sore at the foe's edge; show several ra
 hexweaver	whipping_boy	B+	Smoke ribbon winding from doll to foe reads as a worm; cut it and let the foe smoulder where the doll burns.	todo
 hexweaver	whispered_name	B+	Two ideas share the space: doll and blank scroll; enlarge the doll at the lips and drop or write on the scroll.	todo
 hexweaver	witching_hour	B+	Clock hangs from a loose branch, unrelated to the witch's raised arm; have them strike it, and make midnight glow.	todo
-oracle	or_accelerate	B+	Whip is a thick bent pipe with a stock spark at the end; taper it and wrap it round the wrist.	todo
 oracle	or_blind_spot	B+	Decoy cloak reads as an empty coat on a pole; let it stand like a real person, with the oracle clearly slipping away beneath.	todo
 oracle	or_candle_both_ends	B+	Stock flames look like torches on a beam; use small wick flames and make the candle rounder and waxier.	todo
 oracle	or_collapse	B+	Foe shrinks into confusing white spikes and a wing shape; keep its silhouette clear while it folds into the black hole.	todo
@@ -120,13 +116,7 @@ vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; dra
 vessel	ve_hearth_cakes	B+	Cakes are small flat discs and the hearth behind is faint; enlarge and brown them, and show the fire clearly.	todo
 vessel	ve_mend_the_seals	B+	Mended forearm reads as a separate glove stuck on a sleeve; join wrist to arm and enlarge the seal and stitching.	todo
 vessel	ve_open_hand	B+	Purple drips and bristles behind the head are two unexplained effects; keep one clear burst out of the back at the palm's push.	todo
-duelist	du_hanging_day	B	Loaded picture (see sheets/urgent2.md).	todo
-duelist	du_condemned	B	Loaded picture (see sheets/urgent2.md).	todo
-pursuivant	pv_brand	B	Loaded picture (see sheets/urgent2.md).	todo
-hexweaver	hedge_charm	B	Loaded picture (see sheets/urgent2.md).	todo
-hexweaver	blood_on_the_poppets	B	Loaded picture (see sheets/urgent2.md).	todo
-oracle	or_knot	B	Loaded picture (see sheets/urgent2.md).	todo
-pursuivant	pv_execution_bolt	B	Loaded picture (see sheets/urgent2.md).	todo
-pursuivant	pv_lined_up	B	Loaded picture (see sheets/urgent2.md).	todo
-alchemist	al_white_work	B	Loaded picture (see sheets/urgent2.md).	todo
-bulwark	bw_martyrdom	B	Loaded picture (see sheets/urgent2.md).	todo
+duelist	du_condemned	B+	Wire vanishes at hand size, dew reads as beads: closer, thicker wire, few drops, rabbit tracks leading to it.	todo
+oracle	or_accelerate	B+	Horses from behind read as chairs: rounded rumps, tails, necks and heads turned to the side.	todo
+hexweaver	hedge_charm	B+	Stone reads as a tyre: rougher, uneven, smaller, fingers wrapped round the rim.	todo
+alchemist	al_white_work	B+	Water is a pink dome round the foes: one torn falling arc from the basin breaking over the first foe.	todo
