@@ -12,6 +12,7 @@ shipped |= set(json.load(open(f'{CM}/ship_rerender.json')))   # re-renders and n
 freed = n = 0
 for p in glob.glob(f'{CM}/out/*/_full/*.png'):
     k = os.path.basename(p)[:-4]
+    if os.path.getmtime(p) > __import__('time').time() - 3 * 3600: continue   # still under review
     if k in keep or (k not in shipped and '/out/r2/' not in p): continue
     freed += os.path.getsize(p); n += 1; os.remove(p)
 print(f'deleted {n} PNGs, freed {freed/1e6:.0f} MB; kept {len(keep)} reference names')
