@@ -1,29 +1,20 @@
 'use strict';
-// Fen Water. Chain: the foe is on its knees -> the alchemist stands over it and upends the green bottle of fen water at
-// the reach of his arm, its cork out -> the foul water glugs from the neck in a twisting rope -> it breaks on the foe's
-// hood and sheets down it (Volatile Water) -> and the fen's sickness comes up off the wet cloak in a green reek (3 Toxin).
-// Anchors: the bottle is in the rig's measured far fist; the water starts at the bottle's mouth (the cut-out's own
-// point) and ends on the foe's measured crown; the wet is clipped to the foe; the reek rises from the wet.
-// Layers: foe -> wet on it (clipped) -> the reek -> the rope of water and its splash -> the alchemist -> bottle -> fist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Fen Water (B+ pass 2026-12-22). A stone causeway over a brown fen at dusk. He stands at the foe's side and upends a goat-skin of fen water, held high by its tail -> a torn brown sheet
+// breaks over the hood -> it runs off the shoulders in rags and drops, weed hanging in it; a short sick breath of green comes off the cloth. Layers: fen -> him -> foe -> sheet -> weed -> skin -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_fen_water', { land: [720, 300] });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'kneel', { at: [770, 612], h: 520 }), crown = [F.top[0] - 4, F.top[1] + 6];
-  A.drench(C, F, [F.top[0], F.top[1]], 170, { runs: 6, drips: 2, col: A.FEN, film: 0.4 });
-  C.raw(A.FXR.fume(C.r, [F.top[0] + 40, F.top[1] + 60], 54, { rise: 230, drift: 0.25, n: 5 }));
-  A.foeEyes(C, F);
-  const scale = 0.9, at = [372, 598 - 262 * scale], base = { torso: 4, head: 14, thigh_f: -12, shin_f: 8, thigh_n: 10 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const best = A.reach(C, base, 'f', [crown[0] - 132, crown[1] - 150], o, { ua: [-180, 180, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, best.pose, o), fist = R.fist('f');
-  const id = 'al_fen_water', H = A.hold(C, id, [270, 760], [250, 76], fist, 52, 104, { skip: true }), mouth = H.at([250, 72]);
-  A.stream(C, [mouth, [mouth[0] + 12, mouth[1] + 14], [A.lerp2(mouth, crown, 0.55)[0] + 10, A.lerp2(mouth, crown, 0.55)[1]], crown], 15, 10, { twists: 2, col: A.FEN, lw: 2 });
-  A.burst(C, crown, 66, { dir: -Math.PI / 2, spread: 3.3, n: 6, drops: 3, sag: 0.7, col: A.FEN, shift: 5 });
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
-  // the bottle, its cork out (the cut-out below its lip), and the water in it gone to the neck end
-  A.shard(C, id, [[-20, 70], [560, 70], [560, 1100], [-20, 1100]], H.ip, H.cp, H.a, H.s, { body: '#3e5a44', band: 0.01, filter: 'url(#fig)' });
-  K.lit(C, () => A.inImg(C, H.ip, H.cp, H.a, H.s, C2 => C2.raw(`<path d="M52,660L486,660L486,1020Q270,1066 52,1020Z" fill="#33503c"/><path d="M196,90L306,90L318,250L420,330L452,520L88,520L120,330L184,250Z" fill="#4f84a6" opacity="0.85"/><path d="M92,518Q270,496 450,518" stroke="#cfe6ee" stroke-width="10" fill="none" opacity="0.6"/><path d="M120,700C104,800 108,900 130,980" stroke="#dfeee4" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.6"/>`)));
-  R.over(['hand_f']);
+  const C = hy.card('al_fen_water', { land: [430, 240] }), lit = '#e8dc9c', L = [660, 200]; A3.fenRoad(C);
+  const o = { at: [846, 328], scale: 0.9, mirror: true, hide: ['flask'] }, F = [662, 54], R = A.fig(C, { torso: 6, head: 8, thigh_n: -8, thigh_f: 16 }, o, { f: F }); PV.log('al_fen_water', `df ${R.df} head ${R.bbox('head').map(Math.round)}`); A2.shadow(C, 846, 586, 130, 13); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit });
+  A2.shadow(C, 318, 592, 170, 16); const M = E3.stand(C, [318, 594], 0.92, { bend: [-24, -10, 6, 14, 18], dy: [0, 4, 10, 18, 22], face: 1, head: 4, L, lit, eyes: 'wide', seed: 5, glow: 0.42, nearTop: true, near: { el: [-116, -150], wr: [-176, -250], hand: 'open', sh: [-50, -240] }, far: { el: [140, -150], wr: [214, -196], hand: 'open', sh: [64, -238] } }), H = (x, y) => M.H(x, y);
+  // one wide sheet out of the horn, its front torn to rags where it breaks over the hood; weed carried in it; runs and drops off the cloth
+  const W0 = { body: '#6e5c36', lite: '#f2f0d2', deep: '#1c160a' }, r = PV.rng11(4);
+  const rb = (q, w, sd) => A.ribD(q, w, 40, 0.16, sd), slit = (x, y, a, l, w) => { const Q = A3.fr([x, y], a); return smooth([Q(-l, 0), Q(-l * 0.3, -w), Q(l * 0.4, -w * 0.7), Q(l, 0), Q(l * 0.3, w), Q(-l * 0.4, w * 0.6)], true, 0.8); };
+  A3.wetMass(C, [rb([[574, 120], [524, 98], [452, 88], [378, 104], [316, 150], [284, 206]], [11, 24, 40, 50, 50, 36], 5) + slit(440, 84, 180, 34, 3.4) + slit(396, 128, 158, 20, 3),
+    rb([[296, 176], H(-82, -80), H(-92, 10), H(-112, 110), H(-118, 190)], [40, 24, 20, 17, 3], 7), rb([H(-40, -150), H(-34, -70), H(-46, 20), H(-42, 80)], [26, 13, 11, 3], 3), rb([[392, 150], H(58, -118), H(80, -50), H(84, 30)], [40, 17, 9, 2], 9), rb([H(-20, 40), H(-14, 90), H(-22, 170)], [15, 9, 2], 4), rb([H(-90, 20), H(-60, 44), H(-10, 50), H(30, 44)], [8, 14, 12, 3], 6),
+    ...[[262, 150, 190, 70, 11], [270, 120, 206, 46, 8], [292, 100, 226, 66, 10], [330, 70, 244, 40, 8], [250, 196, 170, 54, 8], [430, 160, 40, 60, 10], [404, 176, 62, 44, 8], [470, 126, 24, 40, 7]].map(([x, y, a, l, w], k) => { const u = [Math.cos(a / 57.3), Math.sin(a / 57.3)]; return rb([[x - u[0] * 16, y - u[1] * 16], [x + u[0] * l * 0.5, y + u[1] * l * 0.5], [x + u[0] * l, y + u[1] * l + 10]], [w * 1.7, w * 0.8, 1.4], k); })], { ...W0, low: '#40391d', tear: 12, freq: 0.05, seed: 6, op: 0.82, r: 8 });
+  const dr = []; for (let i = 0; i < 74; i++) { if (i < 40) { const a = 2.5 + r() * 2.3, k = 74 + Math.pow(r(), 0.7) * 100; dr.push([306 + Math.cos(a) * k, 150 + Math.sin(a) * k * 0.8 + k * 0.12, 1.6 + Math.pow(r(), 2.2) * 7, a, 1.2 + r() * 0.6]); } else if (i < 54) dr.push([410 + r() * 120, 160 + r() * 110, 1.5 + r() * r() * 5, 1.4, 1.4 + r() * 0.6]); else { const p = H(-124 + r() * 210, 130 + r() * 190); dr.push([p[0], p[1], 1.6 + r() * r() * 4, 1.57, 1.5 + r()]); } } A.gobs(C, dr, { body: '#7a7044', lite: '#f4f4d8', deep: '#1c180b' });
+  A3.weed(C, [[520, 112], [470, 120], [420, 112], [372, 134], [330, 176]], { seed: 4, k: 1 }); A3.weed(C, [[430, 170], [396, 184], [372, 222], [376, 262]], { seed: 9, k: 0.8 }); A3.weed(C, [H(-86, 14), H(-92, 50), H(-84, 110)], { seed: 7, k: 0.8 });
+  for (const [q, w, sd] of [[[H(-120, 60), H(-150, 10), H(-128, -40), H(-160, -84)], 17, 3], [[H(92, 60), H(122, 24), H(110, -20), H(134, -60)], 16, 9]]) A3.gasMass(C, [A.ribD(q, [6, w * 0.8, w, 3], 30, 0.3, sd)], { body: '#8fae38', shade: '#3c5018', lite: '#e4f69a', seed: sd, tear: 14, thin: 0.42, deep: 7, fx: 0.016, fy: 0.02, op: 0.8 });
+  A3.waterSkin(C, F, [566, 120], 44); R.top(['hand_f']);
   return C.svg();
 };
