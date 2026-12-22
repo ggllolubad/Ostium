@@ -1,19 +1,16 @@
 'use strict';
 // Dipped Quarrel. HANDS (new): extreme close. Two sleeves, two gloves, one flask.
-// Chain: his fist, from the upper left, lowers a bolt -> its head goes down through the neck of a flask and under the dose -> the
-// Alchemist's glove holds the flask out from the right, fingers round its belly -> the dose creeps up the iron.
-// 3D: the flask ~14 cm, upright, its belly a sphere of glass; her palm is behind it, four fingers come round the right side onto the
-// front, the thumb across the front lower down. The bolt leans 6 deg off plumb; under the liquid line it is bent and bigger.
-// Layers: glow -> her forearm, palm behind -> back of the glass -> dose -> bolt outside the dose -> bolt under it, refracted ->
-// creeping colour -> front of the glass -> her fingers, thumb -> his arm and fist.
+// Chain: his fist, from the upper left, lowers a bolt -> its head goes in at the open rim, down the neck and under the dose -> the
+// Alchemist's own fist, from the right and below, holds the flask by its neck under the rim -> the dose creeps up the iron.
+// 3D: the flask held upright, the belly hanging free. The bolt leans 6 deg; under the liquid line it is bent and bigger. Both arms
+// and hands are the rigs' own (A.limb).
+// Layers: glow -> back of the glass -> dose -> bolt -> bolt under the dose, refracted -> creeping colour -> front of the glass,
+// rim -> her arm and fist round the neck -> his arm and fist.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_dipped_quarrel', { land: [600, 430], course: 'toxin' }), r = A.rng11(58);
   const c = [598, 436], R = 148, yL = 416, nk = 47;   // belly centre, radius, liquid line, neck half-width
   A.halo(C, c, 380, 0.85, '#6cc050');
-  // ---- her arm, from the right; the palm behind the flask, seen through it
-  const M = A.limb(C, 'alchemist', 'f', [790, 474], 186, 3.1, { mirror: true, hide: ['flask'], up: true }); M.draw(['upperarm_f', 'forearm_f']);
-  const lea = '#6a4a34', glove = (d, o = {}) => C.cel(d, o.col || lea, Object.assign({ w: 4, tone: 0.34, hatch: 0.14, rough: false }, o)); glove(K.smooth([[846, 404], [780, 378], [716, 368], [668, 384], [640, 440], [648, 506], [690, 544], [760, 552], [846, 540]], true, 0.8), { shadow: 'M640,480Q740,520 850,490L850,570L640,570Z' }); C.raw('<path d="M842,410Q828,470 842,536" stroke="#2a1a10" stroke-width="7" fill="none" opacity="0.7"/><path d="M836,412Q822,470 836,534" stroke="#b08a68" stroke-width="2" fill="none" stroke-dasharray="7 5" opacity="0.8"/>');
   // ---- the flask: outline neck + sphere
   const sph = (a0, a1, n, q = R) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q * 0.96]; }), out = [[c[0] - nk - 12, 226], [c[0] - nk - 8, 238], [c[0] - nk, 246], [c[0] - nk, 288], ...sph(-110, -430, 40).slice(1, -1), [c[0] + nk, 288], [c[0] + nk, 246], [c[0] + nk + 8, 238], [c[0] + nk + 12, 226]], fd = K.smooth(out, true, 0.5);
   C.def(`<clipPath id="fk"><path d="${fd}"/></clipPath><clipPath id="lq"><path d="M0,${yL}H1120V612H0Z"/></clipPath><clipPath id="nlq"><path d="M0,0H1120V${yL}H0Z"/></clipPath><radialGradient id="ds" gradientUnits="userSpaceOnUse" cx="${c[0] - 20}" cy="${c[1] + 40}" r="${R * 1.05}"><stop offset="0" stop-color="#d0f48a"/><stop offset="0.45" stop-color="#6cc04a"/><stop offset="1" stop-color="#1c5226"/></radialGradient>`);
@@ -34,12 +31,8 @@ module.exports = () => {
   C.raw(`<ellipse cx="${c[0]}" cy="228" rx="${nk + 14}" ry="10" fill="none" stroke="#0c1610" stroke-width="9"/><ellipse cx="${c[0]}" cy="228" rx="${nk + 14}" ry="10" fill="none" stroke="#c8ecd8" stroke-width="5"/><path d="M${c[0] - nk - 10},231Q${c[0]},244 ${c[0] + nk + 6},232" stroke="#fff" stroke-width="2" fill="none"/>`);
   // the bolt passes in front of the mouth's far lip, behind its near one: put the shaft back over the far half
   C.raw(`<g clip-path="url(#up)">`); C.def(`<clipPath id="up"><path d="M0,0H1120V228H0Z"/></clipPath>`); bolt(); C.raw('</g>');
-  // ---- her fingers, round the right side of the belly onto its front, each with its joints; the thumb across lower down
-  const fin = (q, w, col) => { const z = A.curve(q, 18), U = [], V = []; z.forEach((p, i) => { const a = z[Math.max(0, i - 1)], b = z[Math.min(18, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], t = i / 18, k = w * (1 + 0.09 * Math.sin(t * 9.5)) * (t > 0.8 ? Math.sqrt(Math.max(0.05, 1 - Math.pow((t - 0.8) / 0.2, 2) * 0.86)) : 1) * (1 - 0.14 * t); U.push([p[0] + n[0] * k, p[1] + n[1] * k]); V.unshift([p[0] - n[0] * k, p[1] - n[1] * k]); }); C.raw(`<path d="${K.smooth(U.concat(V).map(p => [p[0] - 5, p[1] + 9]), true, 0.7)}" fill="#000" opacity="0.35" filter="url(#soft)"/>`); glove(K.smooth(U.concat(V), true, 0.7), { col }); const hi = (z[1][1] > z[9][1] ? V.slice().reverse() : V.slice().reverse()), up = U[6][1] < hi[6][1] ? U : hi; C.raw(`<path d="${K.smooth(up.slice(2, 17).map((p, i) => A.lerp2(p, z[i + 2], 0.3)), false, 0.7)}" stroke="#c89c74" stroke-width="3.6" fill="none" opacity="0.75" stroke-linecap="round"/>`); for (const j of [7, 13]) C.raw(`<path d="M${A.lerp2(U[j], z[j], 0.25).map(f)}Q${f(z[j][0] - 5)},${f(z[j][1])} ${A.lerp2(V[18 - j], z[j], 0.25).map(f)}" stroke="#1e120a" stroke-width="2.8" fill="none" opacity="0.7"/>`); };
-  fin([[790, 398], [742, 372], [700, 378], [664, 400]], 21); fin([[800, 438], [748, 420], [694, 426], [646, 446]], 23); fin([[798, 482], [750, 470], [696, 474], [652, 490]], 22.5); fin([[788, 520], [744, 516], [702, 518], [668, 530]], 19.5);
-  fin([[806, 560], [736, 578], [660, 572], [590, 548], [546, 528]], 26, '#755238');
-  // the back of the hand laid over the fingers' roots, its knuckles
-  glove(K.smooth([[776, 380], [812, 376], [850, 398], [856, 470], [850, 548], [818, 590], [784, 580], [776, 540], [784, 500], [776, 460], [786, 424]], true, 0.8)); C.raw('<path d="M790,396Q800,404 796,418M792,436Q802,446 798,460M792,480Q802,490 796,504" stroke="#c89c74" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/><path d="M838,404Q826,470 838,546" stroke="#b08a68" stroke-width="2" fill="none" stroke-dasharray="7 5" opacity="0.8"/>');
+  // ---- her arm, from the right and a little below: the Alchemist rig's own fist closed round the neck under the rim
+  { const M = A.limb(C, 'alchemist', 'f', [c[0] + 4, 268], 194, 2.7, { mirror: true, hide: ['flask'], up: true }); M.draw(); A.log('pv_dipped_quarrel', 'fist ' + M.R.bbox('hand_f').map(Math.round) + ' el ' + M.J('forearm_f').map(Math.round)); }
   // ---- his arm and fist
   const G = at(398), H = A.limb(C, 'pursuivant', 'n', G, 26, 2.7, { up: true, hide: ['crossbow'] }); H.draw();
   for (const [x, y, k] of [[540, 338, 4], [664, 330, 3], [622, 300, 2.4]]) C.raw(`<circle cx="${x}" cy="${y}" r="${k}" fill="#c8f49a" opacity="0.5"/>`); A.steamSoft(C, [[c[0] + 36, 222], [c[0] + 66, 176], [c[0] + 48, 118], [c[0] + 92, 50]], 13, { op: 0.2, curls: 2 });

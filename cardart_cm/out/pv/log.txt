@@ -224,3 +224,17 @@ pv_lined_up at 797,498 collar 664,214 head 648,170
 pv_cleansing_flame h 7.2 n 23.0 el 807,490 ha 623,485 head 879,454 his 402,341 foe 1011,232
 pv_called_shot d 1.1 tip 650,336
 pv_lined_up at 797,498 collar 664,214 head 648,170
+pv_cleansing_flame elbow 534,397 foreA Infinity,Infinity,-Infinity,-Infinity
+pv_cleansing_flame h 7.2 n 13.5 el 807,490 ha 623,485 head 879,454 his 456,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_dipped_quarrel fist 571,225,667,308 el 873,335
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232
+pv_cleansing_flame h 7.2 n 17.9 el 807,490 ha 623,485 head 879,454 his 468,325 foe 1011,232

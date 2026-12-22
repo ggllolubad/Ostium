@@ -172,3 +172,21 @@ date	batch	id	attempt	result	fault
 2026-12-21	pv	pv_fire_lance_bolt	2	pass	
 2026-12-21	pv	pv_hissing_quarrel	2	pass	
 2026-12-21	pv	pv_burn_the_book	2	fail	rising ink curls read as thorn vines (flames right now)
+2026-12-21	pv	pv_burn_the_book	3	pass	
+2026-12-21	pv	pv_the_long_hunt	1	pass	
+2026-12-21	pv	pv_called_shot	1	pass	
+2026-12-21	pv	pv_execution_bolt	1	pass	
+2026-12-21	pv	pv_lined_up	1	pass	
+2026-12-21	pv	pv_reliquary_bolt	1	pass	
+2026-12-21	pv	pv_cleansing_flame	1	fail	rig elbow point stands up as a black spike; the companion's hand vanished, so his fist ends her arm like a stump/handshake
+2026-12-21	pv	pv_spark_rod	1	fail	three even vertical arcs per foe read as striped trousers; hem dashes as teeth; reflections as hard boxes
+2026-12-21	pv	pv_dipped_quarrel	1	fail	her gloved hand is a slab with sausages
+2026-12-21	pv	pv_fouled_bolt	1	fail	loose string end makes a tidy lasso; vane tears like a saw blade
+2026-12-21	pv	pv_spark_rod	2	pass	
+2026-12-21	pv	pv_cleansing_flame	2	fail	hard-edged rectangle from masking the elbow spike; drawn pale hand looks foreign beside the rigs
+2026-12-21	pv	pv_dipped_quarrel	2	fail	drawn gloved hand looks foreign beside the rig fist
+2026-12-21	pv	pv_fouled_bolt	2	fail	loose string end reads as roots or a bird's foot
+2026-12-21	pv	pv_dipped_quarrel	3	pass	
+2026-12-21	pv	pv_fouled_bolt	3	pass	
+2026-12-21	pv	pv_cleansing_flame	3	fail	black spike and pale sliver of the rig sleeve still drawn behind his forearm
+2026-12-21	pv	pv_cleansing_flame	4	pass	

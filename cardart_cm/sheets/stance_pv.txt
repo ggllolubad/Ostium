@@ -98,7 +98,7 @@ pv_standing_accusation| object: writ nailed to a church door, one corner curling
 pv_hissing_quarrel    | no figure: side-on, a waxed sleeve bursting in water on a foe  | BURST
 pv_burn_the_book      | object: open book from its foot, leaves burning                | OBJECT
 pv_hunters_patience   | standing at the jamb of a ruined doorway, bow upright, loaded  | LEAN
-pv_cleansing_flame    | close, clamping a companion's wrist over a candle, head up      | TEND
+pv_cleansing_flame    | close, gripping a companion's forearm over a candle, head up    | TEND
 pv_the_long_hunt      | high wide, him small and still over a fallen witch, trail to us | HIGH
 pv_called_shot        | seen through the lower bulb of a near hourglass, cheek          | GLASS
 pv_execution_bolt     | no Pursuivant: the kneeling foe centred, Duelist walking off     | TARGET

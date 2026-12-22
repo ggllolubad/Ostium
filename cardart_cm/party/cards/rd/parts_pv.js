@@ -125,7 +125,7 @@ function aim(C, base, o, { butt, deg, key = 'butt', ua = [-180, 180, 6], fa = [-
 // crossbow block must be checked here (the line numbers are listed in SRC below).
 const SRC = { strF: 614, strN: 720, bolt: [640, 642, 643, 644, 645, 646, 647, 649, 650, 652] };
 const RUN = { pavise: 0, guige: 16 };
-function buildFig(key, pose, { hide = [], only, skip = [], bow = 'spanned' } = {}) {
+function buildFig(key, pose, { hide = [], only, skip = [], bow = 'spanned', runMask = {} } = {}) {
   const path = require('path'), E = require('../../engine');
   const Dm = require(path.join(__dirname, '..', '..', 'worlds', 'hero_pursuivant'));
   const hh = Dm.heroes.find(q => q.key === key), proto = E.Fig.prototype, orig = {}, M = ['line', 'part', 'flat', 'rivet'];
@@ -141,15 +141,19 @@ function buildFig(key, pose, { hide = [], only, skip = [], bow = 'spanned' } = {
   const J = fg.joints, chain = b => { const c = []; while (b && J[b]) { c.push(b); b = J[b].parent; } return c.reverse(); };
   let body = ''; fg.runs().forEach((run, i) => { if (skip.includes(i) || hide.includes(run.bone) || (only && !only.includes(run.bone))) return;
     const ops = run.bone === 'root' || !J[run.bone] ? [] : chain(run.bone).filter(b => pose[b]).map(b => `rotate(${pose[b]} ${J[b].pivot[0]} ${J[b].pivot[1]})`);
-    body += ops.length ? `<g transform="${ops.join(' ')}">${run.body}</g>` : run.body; });
+    const rb = ops.length ? `<g transform="${ops.join(' ')}">${run.body}</g>` : run.body; body += runMask[i] ? `<g mask="url(#${runMask[i]})">${rb}</g>` : rb; });
   return { body, defs: fg.sharedDefs() + fg.defs.join('\n'), J };
 }
 // draw it where probe R put it (R's own transform, read back from R.map), lit, with the figure halo
 function figDraw(C, R, pose, o = {}) {
-  const b = buildFig(R.key || CLS, pose, o), A0 = b.J.pelvis.pivot, at = R.map(A0), v = R.map([A0[0] + 100, A0[1]]), w = R.map([A0[0], A0[1] + 100]);
+  let b = buildFig(R.key || CLS, pose, o); const A0 = b.J.pelvis.pivot, at = R.map(A0), v = R.map([A0[0] + 100, A0[1]]), w = R.map([A0[0], A0[1] + 100]);
   const sx = Math.hypot(v[0] - at[0], v[1] - at[1]) / 100, sy = Math.hypot(w[0] - at[0], w[1] - at[1]) / 100, mir = ((v[0] - at[0]) * (w[1] - at[1]) - (v[1] - at[1]) * (w[0] - at[0])) < 0;
   const r = Math.atan2(mir ? -(v[1] - at[1]) : v[1] - at[1], mir ? -(v[0] - at[0]) : v[0] - at[0]) * 180 / Math.PI;
   C.def(b.defs);
+  // o.cut: { run index: polygon in card points } taken out of that ONE run of the rig (a stray point of a sleeve), before the
+  // halo and rim are made, so nothing else is touched and no edge shows
+  if (o.cut) { const M = [[(v[0] - at[0]) / 100, (w[0] - at[0]) / 100], [(v[1] - at[1]) / 100, (w[1] - at[1]) / 100]], dt = M[0][0] * M[1][1] - M[0][1] * M[1][0], inv = p => { const x = p[0] - at[0], y = p[1] - at[1]; return [A0[0] + (M[1][1] * x - M[0][1] * y) / dt, A0[1] + (-M[1][0] * x + M[0][0] * y) / dt]; }, runMask = {};
+    for (const [i, q] of Object.entries(o.cut)) { const id = runMask[i] = 'ct' + C.id_(); C.def(`<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="6000" height="6000"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#fff"/><path d="M${q.map(p => inv(p).map(g).join(',')).join('L')}Z" fill="#000"/></mask>`); } b = buildFig(R.key || CLS, pose, Object.assign({}, o, { runMask })); }
   K.lit(C, () => C.raw(`<g transform="translate(${g(at[0])},${g(at[1])}) rotate(${g(r)}) scale(${g(mir ? -sx : sx)},${g(sy)}) translate(${g(-A0[0])},${g(-A0[1])})"${o.filter === null ? '' : ' filter="url(#fig)"'}>${b.body}</g>`));
 }
 Object.assign(module.exports, { aim, buildFig, figDraw, RUN, SRC, rotAbout, wrapD });
