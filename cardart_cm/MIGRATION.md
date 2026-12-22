@@ -7,6 +7,19 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
+## 000. Next step (2026-12-21, 20:00, end of session 6)
+- The Pursuivant has nothing below B+ (28 cards keep one named fault each). Left in QUEUE.tsv: 124 at B or C (Alchemist 33,
+  Elementalist 35, Bulwark 22, Vessel 12, Oracle 8, Duelist 7, Hexweaver 6, shared 1) and 193 at B+ with one named fault.
+- Last 22 Pursuivant repairs, graded blind: 8 A, 11 A-, 3 B+. Pace: about 12 cards in 45 minutes with one helper.
+- NEXT: Alchemist C and B cards (fresh helper: AGENT_TASK.md, cheat/al.md, cheat/pv.md sections 8-11 for the shared look, FAULTS.md), then
+  Bulwark, Vessel, Elementalist (22 of its 35 are among the 45 unshipped redraws), Oracle, Duelist, Hexweaver; then every B+ fault.
+  The new tools live in parts_pv.js: load them from another calling's card with require('../parts_pv').
+- Batch recipe: 10-13 cards per message, each with its queue fault AND a one-line picture idea; no two cards in a batch share a setting;
+  director looks at pairs.py output; `python3 sheets/audit/done.py out/<B> <ids>`; ship.py; artcheck.py; commit; push; reviewer grades.
+- Sessions restart without warning: push cardart-workspace after every batch. Read a restarted helper's files before redoing anything.
+- Files kept only on disk (rebuild if missing): build/emblem2/_objcut (NOFX objcut.js, ids checked against float_cards first, or one bad id
+  stops the rest), trace/or_fix (or_entrails needs its mirrored basin: see cheat/pv.md).
+
 ## 00. NOW (2026-12-21 evening): the consistency pass. Read this before section 0
 - RULE (Cole, 2026-12-21): NO new redraws (the Billman included) until every card already redone is finalized at one consistent quality.
 - RULING (Cole, 2026-12-21): the new hooded foe is on every card. It is the default in hy.foe / hy.foeAt (FOE=plain draws the old one);

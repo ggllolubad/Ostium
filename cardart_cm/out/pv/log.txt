@@ -577,3 +577,6 @@ pv_silence_the_caster f 8.6 n 4.4 gF 647,187 gN 575,346 head 445,116,619,305
 pv_stripped_bare f 20.1 n 7.7 gF 638,279 gN 727,321 feet 685,597 1002,594
 pv_cleansing_rain f 33.4 hf 492,189 vh 343,312
 pv_silence_the_caster f 8.6 n 4.4 gF 647,187 gN 575,346 head 445,116,619,305
+pv_cleansing_rain f 46.6 hf 485,247 vh 325,352
+pv_cleansing_rain f 45.8 hf 502,161 vh 325,352
+pv_cleansing_rain f 45.8 hf 502,161 vh 325,352
