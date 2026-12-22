@@ -14,7 +14,9 @@ module.exports = (course = 'fire') => {
   const eye = [g[0] - 128, by - 70]; W.battleAxe(C, [g[0] + 24, g[1] - 2], eye, { sd: -1, W: 74 }); PV.gripFist(C, g, [-1, 0.05], 0.95 * k, { col: '#0c0807', rim: cl, op: 0.8 });
   const hit = [eye[0] - 4, by - 6]; PV.halo(C, hit, 46, 0.8, '#ffffff'); for (let i = 0; i < 9; i++) { const a = (-172 + i * 20) * Math.PI / 180, l = 30 + (i * 37 % 34); C.raw(`<path d="${M.taper([[hit[0] + Math.cos(a) * 46, hit[1] + Math.sin(a) * 14], [hit[0] + Math.cos(a) * (46 + l), hit[1] + Math.sin(a) * (14 + l)]], 5, 0.6)}" fill="#ffffff"/>`); }
   E.eyes(C, F, k);
-  U.feetShadow(C, [900, 1010], 596); const h = U.fit(C, 'hexweaver', { torso: 30, head: -6 }, { at: [992, 440], scale: 0.86, mirror: true, hide: ['pin', 'poppet'] }, { n: [872, 372], f: [886, 344], feet: { n: [894, 560], f: [1014, 566] } }); K.lit(C, () => h.draw(), { dx: -5, dy: 3, rim: cl });
+  U.feetShadow(C, [900, 1010], 596); const h = U.fit(C, 'hexweaver', { torso: 10, head: -2 }, { at: [992, 482], scale: 0.86, mirror: true, hide: ['pin', 'poppet'] }, { n: [908, 480], f: [888, 484], feet: { n: [894, 560], f: [1014, 566] } }); K.lit(C, () => h.draw(), { dx: -5, dy: 3, rim: cl });
+  // the barrel she has got down behind: both her arms are on its far side
+  E4.cask(C, [896, 596], 216, 84, { lx: -1 });
   // him: the last stroke, down the left post to its foot
   const e = st[0][0], sc = 0.9, hp = [286, 398], wr = [e[0] - 40, e[1] - 34], R = M.mage(C, { torso: 38, head: -18 }, { at: hp, scale: sc, course, legs: { n: { a: [222, 566] }, f: { a: [384, 560] } } }, { n: { to: wr, open: true, spread: 0.4, curl: 0.1, wrist: 8, bend: 1, len: 1.2 }, f: { to: [236, 330], open: true, bend: 1, curl: 0.3 } }); R.shadow(255, 594, 180); R.draw(); R.eye(); R.veins('n');
   return C.svg();

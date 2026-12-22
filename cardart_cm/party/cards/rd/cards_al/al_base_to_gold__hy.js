@@ -4,15 +4,15 @@
 // beads that burn -> where it meets the water in the cloth a few small arcs jump. The foe buckles under it, hood and eyes clear.
 // Drawn with him at the left and turned over at the end: he pours from the right. Layers: foundry -> foe -> metal on it -> pour -> him -> tongs,
 // crucible -> fists.
-const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_base_to_gold', { land: [560, 200] }), L = [600, 160], lit = '#ffc070', r = PV.rng11(7);
   A.foundry(C, { mouth: [900, 360] });
   const F = { spine: [[742, 616], [738, 520], [752, 430], [740, 348], [714, 304]], k: 0.98, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.3, near: { el: [660, 506], wr: [600, 560], hand: 'open', sh: [716, 392] }, far: { el: [860, 430], wr: [884, 520], hand: 'open', sh: [786, 372] } }, M = PV.cloakAt(C, F);
   PV.halo(C, [760, 300], 330, 0.6, '#ff9a3a'); PV.cloak(C, F);
   // the metal: it lands thick on the shoulder and lies there, following it, then gets away in four runs of unlike length down the folds
-  const hit = [M.at(26.4, -0.6)[0], M.at(26.4, -0.6)[1]], E = q => q.map(([i, o]) => M.at(i, o)), lp = [724.8, 173.8], mass = smooth(E([[27.6, -0.36], [27.2, -0.72], [25.8, -1.02], [22.6, -1.1], [18.6, -1.05], [16, -0.98], [15.2, -0.84], [16.6, -0.72], [15.6, -0.58], [14.4, -0.44], [16.4, -0.3], [18.8, -0.2], [18, -0.04], [19.4, 0.12], [21.6, 0.2], [21, 0.36], [23, 0.52], [24.8, 0.4], [25.8, 0.1], [26.8, -0.12]]), true, 0.9), run = (q, W, sd) => A.ribD(E(q), W, 40, 0.18, sd);
-  const PT = [mass, run([[18, -0.7], [13, -0.68], [8, -0.6], [5.4, -0.6]], [38, 20, 9, 7, 10], 5), run([[18, -0.42], [14.6, -0.4], [13, -0.4]], [22, 9, 11], 3), run([[20, -0.1], [17.4, -0.1], [16, -0.1]], [26, 11, 12], 8), run([[21, 0.12], [15, 0.14], [11.4, 0.1]], [16, 5, 6.5], 4)];
+  const hit = [M.at(26.4, -0.6)[0], M.at(26.4, -0.6)[1]], E = q => q.map(([i, o]) => M.at(i, o)), lp = [724.8, 173.8], mass = smooth(E([[27.4, -0.4], [26.6, -0.78], [24.6, -1.0], [21.6, -1.02], [19.4, -0.9], [18.8, -0.74], [20, -0.6], [19.4, -0.46], [20.6, -0.3], [21.6, -0.12], [23.2, 0.02], [24.8, 0.06], [26, -0.08], [26.8, -0.22]]), true, 0.9), rr = (q, a, b, c, s) => A2.roundRun(E(q), a, b, c, s);
+  const PT = [mass, rr([[21, -0.78], [14, -0.74], [7, -0.66], [2.6, -0.66]], 22, 8, 12, 5), rr([[21, -0.46], [16, -0.42], [12.4, -0.42]], 17, 7.5, 11, 3), rr([[22.6, -0.1], [18, -0.02], [13, 0.04], [8.6, 0.04]], 18, 7, 11.5, 8)];
   A.clipTo(C, M.outline, () => C.raw(`<g transform="translate(-5,13)" fill="#000" stroke="#000" stroke-width="16" opacity="0.7" filter="url(#soft)">${PT.map(d => `<path d="${d}"/>`).join('')}</g>`));
   // him and the crucible on its tongs
   const o = { at: [262, 420], scale: 1.0, hide: ['flask'] }, cr = [690, 176], pv0 = [560, 214], ua = [0.96, -0.28], gN = [398, 262], gF = [462, 243], R = A.fig(C, { torso: 14, head: -4, apron: -10, thigh_n: 12, thigh_f: -24, shin_f: 12 }, o, { n: gN, f: gF });
@@ -21,7 +21,7 @@ module.exports = () => {
   const IR = { col: '#4a4642', dark: '#141110', lite: '#b8a890', lx: 1, bounce: '#ff9a40' }, T = (x, y, a) => [cr[0] + x * Math.cos(a) - y * Math.sin(a), cr[1] + x * Math.sin(a) + y * Math.cos(a)], tip = 1.12;   // tip: how far the crucible is turned over
   A.tube(C, [[352, 268], gN, gF, pv0, [610, 184], [650, 134], [700, 122]], 13, 10, Object.assign({ w: 3 }, IR));
   // the pour, drawn before the crucible's lip
-  const lip = T(36, -66, tip); A.hotSkin(C, [...PT, A.ribD([lip, [lip[0] + 24, lip[1] + 8], [lip[0] + 38, lip[1] + 36], [(lip[0] + 40 + hit[0]) / 2, (lip[1] + 40 + hit[1]) / 2], [hit[0], hit[1] + 6]], [27, 26, 20, 18, 22, 38, 62], 40, 0.06, 4)], { r: [3, 7, 14] }); for (const [dx, dy, z] of [[-40, -16, 5], [-24, -34, 4], [30, -26, 5], [48, -6, 4], [12, -44, 3]]) PV.fleck(C, [hit[0] + dx, hit[1] + dy], z, [dx, dy], 3);
+  const lip = T(36, -66, tip); A2.hotMetal(C, [...PT, A.ribD([lip, [lip[0] + 20, lip[1] + 6], [lip[0] + 34, lip[1] + 30], [(lip[0] + 36 + hit[0]) / 2, (lip[1] + 40 + hit[1]) / 2], [hit[0], hit[1] + 8]], [18, 17, 13, 11.5, 12.5, 16, 34], 40, 0.05, 4)]); for (const [dx, dy, z] of [[-40, -16, 5], [-24, -34, 4], [30, -26, 5], [48, -6, 4], [12, -44, 3]]) PV.fleck(C, [hit[0] + dx, hit[1] + dy], z, [dx, dy], 3);
   PV.halo(C, cr, 170, 0.7, '#ffb04a');
   C.g(`translate(${cr[0]},${cr[1]}) rotate(${f(tip * 180 / Math.PI)})`, C2 => { const v = A.lathe(C2, [0, 62], [[0, 36], [10, 44], [60, 56], [104, 62], [120, 60], [128, 66]], { e: 0.3, col: '#8a5a44', dark: '#2a1008', lite: '#ffb070', lx: 1, bounce: '#ff8a30', top: 'open', inside: '#ffd070', w: 4 }); C2.raw(`<ellipse cx="0" cy="-66" rx="52" ry="13" fill="#fff2c0"/><path d="M-50,-66q50,18 100,0" stroke="#ff9a30" stroke-width="4" fill="none"/>`); A.seam(C2, v, 96, { nr: 0 }); C2.raw(`<path d="M-44,34q44,20 88,0M-52,-16q52,22 104,0" stroke="#ffb868" stroke-width="3" fill="none" opacity="0.45"/><path d="M-20,-34l10,22l-6,20M22,8l8,20" stroke="#ff9a40" stroke-width="3" fill="none" opacity="0.8"/>`); });
   A.tube(C, [[352, 280], [gN[0] + 4, gN[1] + 10], [gF[0] + 4, gF[1] + 8], pv0, [600, 236], [640, 250], [690, 246]], 13, 11, Object.assign({ w: 3 }, IR)); PV.rivet ? C.raw(`<circle cx="${pv0[0]}" cy="${pv0[1] + 3}" r="10" fill="#6a625a" stroke="${INK}" stroke-width="3"/><circle cx="${pv0[0] - 3}" cy="${pv0[1]}" r="3" fill="#ffe0b0"/>`) : 0;

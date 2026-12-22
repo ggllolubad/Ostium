@@ -69,3 +69,4 @@
 - parts_el4: `handPoint` (one finger out; use it instead of handBack with curled fingers), `chain`, `wornPlate` (cracked breastplate still on the foe), `brineRun` (water turning to ice), `springOver`, `inkStroke({ rim })` over 3.4 = a full bright void rim.
 - Poses that read crude or idle: hips low behind bent knees (seated), a raised thigh. For effort: hips high (270-290 * scale over the soles), feet wide, torso 30-40 toward the thing or -24 away from it.
 - F.outline leaves out the hood: never clip something on a brow to it. A plank or rod in the background that lines up with a mouth or forearm = a tube: keep that space empty.
+- Hexweaver: a forearm near her face reads as a tube; put her behind cover (E4.cask drawn after her). Broken glass: pale, smooth outer curve, one or two long straight breaks; toothed edges = holly.

@@ -316,7 +316,7 @@
 "echoing_hex": "out/foe_all/echoing_hex.jpg",
 "el_burn_the_notes": "out/el/el_burn_the_notes.jpg",
 "el_clean_copy": "out/el/el_clean_copy.jpg",
-"el_cold_for_the_void": "out/foe_all/el_cold_for_the_void.jpg",
+"el_cold_for_the_void": "out/el/el_cold_for_the_void.jpg",
 "el_deep_cold": "out/foe_all/el_deep_cold.jpg",
 "el_draw_the_tide": "out/el/el_draw_the_tide.jpg",
 "el_gall_ink": "out/el/el_gall_ink.jpg",
@@ -420,5 +420,6 @@
 "el_sixth_ink": "out/el/el_sixth_ink.jpg",
 "el_tip_the_vessel": "out/el/el_tip_the_vessel.jpg",
 "el_tinderbox": "out/el/el_tinderbox.jpg",
-"el_conjoin": "out/el/el_conjoin.jpg"
+"el_conjoin": "out/el/el_conjoin.jpg",
+"el_ward_sigil": "out/el/el_ward_sigil.jpg"
 }
