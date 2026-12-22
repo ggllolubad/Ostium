@@ -45,9 +45,12 @@
 - Stances used: planted behind a leaf, mace back; close, buckler punched up; bent double, mace down; leaning back on a horn; carrying a block at the chest; close, fist on a blade; legs only; beam on the shoulder.
 
 ## Batch bw-b2 and four sent back, 2026-12-22: parts_bw4.js
-- Places, once each: penitentChapel, coldForge, burningField, snowCross, overGate + merlons, wheelYard, smithyDoorWinter, wayside.
+- Places, once each: penitentChapel, coldForge, burningField, snowCross, overGate + merlons, wheelYard, wayside + boxShrine, weldShop. (smithyDoorWinter is free.)
 - Things: greatBoot (side on, strap, buckle, heel, toe cap: his rig's boots read as stone pillars when this big), mudBurst, blast (wind as a fan of thin broken streaks), scourge, ironRose (3D), anvilTop, siegeCart, ashStorm, torch, fingerPost, watchSkull (its own seated jaw; A.skull with jaw: false), tongs, hotBarb, thickCandle, scaleBit / scaleCrust.
 - Foes in blowing snow: haze only in the layer behind them (haze: 0 in front), or they turn see-through.
 - Mud or water never straight up: at 66 degrees or less, or a spurt with a clod over it reads crude. Nothing he grips in his near or far hand level with the belt: raise it to the chest.
 - Snow on him: W.settle on torso, head, upper arm and shin, each on its own.
 - A hammer landing on his own arm hides the arm and the helm: show it lifted, with the crust already bursting.
+- Cracks (hard stop): one wandering line, never a three-stroke jag (sig) and never a stem with arms spreading up or down (life / death stave). A.skull draws a jag by the brow: pass detail: false. A bigCane highlight or a wall crack over a joint can make one too: look at the walls enlarged.
+- A post under a bare peaked roof is an upward arrow (tyr): use boxShrine (closed gable, saint in a niche). An arm that must read on a dark ground: vambrace (solid plate) over the rig's forearm, not W.lift. Weld scale = forgeScale + weldSeam, grey, not ice; place weldShop.
+- Shoulder under a beam: draw all of him, the beam, then torso + head, far fore + hand, near arm again without halo.
