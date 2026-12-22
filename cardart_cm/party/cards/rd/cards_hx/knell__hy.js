@@ -1,40 +1,19 @@
 'use strict';
-// Bell-Cote. Chain: the bell-cote stands on its two timber posts over the Hexweaver -> she reaches in between them and hauls
-// its rope down, both fists on it at arm's length, leaning back and sinking at the knees with the pull -> the bell swings and tolls -> the knell goes out over the
-// foes, and every foe that wears her Hex (the knotted cord at its throat) cowers under it, arms over its hood: the more
-// knots, the nearer its end (every foe gains Doom per 2 Hex).
-// Anchor: the rope (trace/hx__knell.json: rope, ropeEnd, foot). The cote is pinned high; its traced foot gives the posts'
-// tops (one under each end of the foot) and the rope's end, which is carried straight down; both her fists are solved
-// onto that plumb line, the far one high and the near one low; each Hex cord is laid on its foe from edge to edge.
-// Layers: posts -> cote -> foes, their cords -> hero (her arms in front of the near post) -> rope -> both fists again
-// over the rope -> toll.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), S = require('../surf'), { hy, f } = K;
-const CORD = { col: '#c4a878', dark: '#5a4024', lite: '#f0dcae' };
+// Bell-Cote (knell; urgent batch 2026-12-22). Night, seen from the churchyard looking up at a chapel's gable against a great moon. She stands on the parapet and throws her weight on the rope -> it runs up to the arm
+// of the headstock and the bell in the stone bell-cote swings hard over -> below us, seen from behind, the foes have stopped dead and look up; one has turned to run.
+// Anchor: the headstock. Layers: sky, moon -> back of the bell-cote's opening -> bell -> bell-cote -> gable -> rope -> her -> foes.
+const K = require('../r2kit'), PV = require('../parts_pv'), A2 = require('../parts_al2'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('knell', { land: [560, 200] }); P.inkDefs(C);
-  const floor = 598, id = 'knell', T = X.feats(id), ks = 0.36, foot = T.lines.foot.filter(q => q[1] > 1000);
-  const fL = foot[2], fR = foot[foot.length - 3], kc = X.pinPlan(id, T.points.ropeEnd, [486, 404], 0, ks);
-  const pL = kc.at(fL), pR = kc.at(fR), rEnd = kc.at(T.points.ropeEnd);
-  // the posts: squared timbers from under the foot's ends down to the floor, each with a brace up to the cote
-  P.ground(C, (pL[0] + pR[0]) / 2, 150, floor + 2, 0.45);
-  for (const [p, sg] of [[pL, 1], [pR, -1]]) P.haft(C, [p[0] + sg * 22, p[1] - 8], [p[0] + sg * 24, floor + 20], { r: 17, col: '#5e4228' });
-  kc.put(C);
-  // the foes, hexed, cowering under the knell
-  const Fs = [hy.foe(C, 'cower', { at: [1062, 612], h: 372, back: true }), hy.foe(C, 'cower', { at: [936, 614], h: 400 }), hy.foe(C, 'cower', { at: [790, 616], h: 344 })];
-  Fs.forEach((F, i) => X.hexCord(C, F, { w: i === 1 ? 7 : 6, knots: [3, 2, 1][i] }));
-  // her fists on the rope's plumb line: the far one high, the near one low
-  const sc = 0.98, o = { at: [346, floor - 176 * 0.98], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -14, head: -24, thigh_n: -30, shin_n: 46, thigh_f: -6, shin_f: 24 };
-  const far = X.reachPick(base, o, 'f', [rEnd[0] - 10, rEnd[1] + 22], R => R.J('forearm_f')[1], { tol: 5 });
-  const near = X.reachPick(far.pose, o, 'n', [rEnd[0] - 14, rEnd[1] + 88], R => -R.J('forearm_n')[1], { tol: 5 }), pose = near.pose, Ff = far.c, Fn = near.c;
-  X.draw(C, pose, o);
-  // the rope: straight down from the cote through both fists, its tail hanging below the near fist
-  const end = [rEnd[0] - 14, Fn[1] + 74];
-  S.rope(C, [rEnd, Ff, Fn], 5, Object.assign({ res: 4 }, CORD)); S.rope(C, [Fn, [Fn[0] + 2, Fn[1] + 40], end], 5, CORD);   // taut down to her lower fist, the tail swinging free below it X.fray(C, [end[0], end[1] + 2], 92, 11);
-  X.draw(C, pose, o, { only: ['hand_f', 'hand_n'] });
-  // the knell: from the cote's opening out over the foes
-  const bell = kc.at([372, 640]);
-  X.toll(C, [bell[0] + 20, bell[1]], [Math.cos(0.25), Math.sin(0.25)], { n: 5, r0: 150, dr: 66, spread: 0.55, w: 15, op: 0.75 });
-  if (process.env.HXDBG) console.warn('  HY knell: ' + ['far', far.a, far.b, far.d.toFixed(1), 'near', near.a, near.b, near.d.toFixed(1), 'rEnd', rEnd.map(Math.round), 'Ff', Ff.map(Math.round), 'Fn', Fn.map(Math.round), 'pL', pL.map(Math.round), 'pR', pR.map(Math.round)].join(' '));
+  const C = hy.card('knell', { land: [690, 220] }), L = [690, 200], lit = '#cfe0f0', c = [690, 372], W = 236, H = 344; PV.nightSky(C, { moon: [690, 196], mr: 178, top: '#0e1626', low: '#4a5c74', hor: 620, glow: '#dfe8ee', clouds: 6, stars: 46, seed: 5 });
+  const hg = [690, 190], a = 34, ax = [hg[0] - Math.cos(a * U.D2) * 128, hg[1] - Math.sin(a * U.D2) * 128 + 0], gr = [306, 262];
+  const B = X.greatBell(C, [hg[0], hg[1] + 14], 118, 72, a, { e: 0.24, lx: -1, col: '#8a6c3c' }); { const p = B.Q(-26, 142); B.clap(p, 13, 0.02); }
+  const Z = X.bellCote(C, c, W, H); { const q = t => [hg[0] + Math.cos(a * U.D2) * t, hg[1] + Math.sin(a * U.D2) * t]; X.oakBeam(C, q(-70), q(66), 30, { t: 9 }); PV.fbar(C, [q(-60), q(-128)], 11, { t: 4 }); PV.rivet(C, q(0), 9); PV.rivet(C, q(-52), 5); PV.rivet(C, q(50), 5); C.raw(`<circle cx="${f(ax[0])}" cy="${f(ax[1])}" r="9" fill="none" stroke="${INK}" stroke-width="9"/><circle cx="${f(ax[0])}" cy="${f(ax[1])}" r="9" fill="none" stroke="#9aa4ac" stroke-width="4.5"/>`); }
+  X.gableWall(C, c, W, { ledge: [96, 470, 470] }); for (let i = 0; i < 4; i++) { O.ring(C, [700, 270], 170 + i * 42, -34, 22, 1 - i * 0.15); }
+  const o = { at: [258, 344], scale: 0.68, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: -18, head: -12 }, o, { n: [gr[0] + 4, gr[1] + 44], f: gr, feet: { n: [196, 456], f: [334, 456] } }); U.feetShadow(C, [220, 336], 468, 0.6); K.lit(C, () => R.draw(), { dx: -5, dy: 3, rim: '#e4eef6' });
+  X.bellRope(C, [ax, U.L2(ax, gr, 0.5), gr, [gr[0] + 4, gr[1] + 44]], 8, [[gr[0] + 40, gr[1] + 84], [gr[0] + 62, gr[1] + 140], [gr[0] + 70, gr[1] + 188], [gr[0] + 104, gr[1] + 196]]); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
+  const bs = { L, lit, glow: 0.16 }; const w = [104, 98, 96, 98, 46], S = (M, sh, el, wr, k, ex) => PV.sleeve(C, sh, el, wr, k, Object.assign({ col: M.col, rim: M.rim, op: 0.9, lw: 3 }, ex));
+  { const M = PV.cloak(C, { ...bs, w, spine: [[438, 860], [440, 760], [444, 650], [452, 576], [452, 536]], k: 0.76, face: 1, head: -24, eyes: 'wide', seed: 4 }); S(M, [482, 580], [556, 640], [598, 566], 0.76, { hand: 'open', drop: 0 }); }
+  { const M = PV.cloak(C, { ...bs, w, spine: [[780, 860], [776, 760], [770, 650], [760, 566], [756, 524]], k: 0.8, face: -1, head: -22, eyes: 'open', seed: 9 }); S(M, [776, 580], [822, 690], [748, 652], 0.8, { hand: 'fist', drop: 6 }); }
+  PV.cloak(C, { ...bs, spine: [[960, 860], [970, 760], [990, 660], [1012, 580], [1030, 544]], k: 0.76, face: 1, head: 4, eyes: 'wide', seed: 6, wind: 0.4, near: { el: [1070, 640], wr: [1110, 590], hand: 'open' } });
   return C.svg();
 };

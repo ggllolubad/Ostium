@@ -9,7 +9,7 @@ module.exports = () => {
   const F = { spine: [[716, 590], [720, 500], [726, 410], [716, 336], [690, 286]], k: 0.86, face: 1, head: -8, L, lit, eyes: 'wide', seed: 5, glow: 0.12, wind: 0.6, near: { el: [764, 432], wr: [812, 372], hand: 'open' }, far: { el: [640, 424], wr: [606, 482], hand: 'open' } };
   for (let i = 0; i < 4; i++) O.ring(C, B.m, 70 + i * 46, 150, 224, 1 - i * 0.16);
   PV.cloak(C, F);
-  X.boulder(C, [[330, 600], [340, 520], [392, 474], [470, 462], [560, 480], [606, 530], [612, 600]]);
+  X.boulder(C, [[330, 600], [340, 520], [392, 462], [470, 450], [560, 468], [606, 522], [612, 600]]);
   const A1 = { m: [385, 272] };
   const o = { at: [156, 410], scale: 1.12, hide: ['pin', 'poppet'] }; U.feetShadow(C, [110, 260], 604); const R = U.fit(C, 'hexweaver', { torso: 19, head: 0 }, o, { n: [A1.m[0] + 4, A1.m[1] + 84], f: [A1.m[0] + 60, A1.m[1] + 10], feet: { n: [80, 588], f: [240, 584] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 3, rim: '#c8f4e8' });
   X.seaShell(C, [478, 350], 122, -140, -1, { lit: [0.6, -0.7] }); R.top(['head']); R.top(['forearm_n', 'hand_n']);

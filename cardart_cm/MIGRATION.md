@@ -9,8 +9,8 @@
 
 ## 0000. Session 7 (2026-12-21/22, overnight): where it stands
 - DONE and live: every B and C card of Alchemist, Bulwark, Vessel, Duelist, Oracle, Hexweaver, shared; Elementalist all 35.
-- FIRST: sheets/el_unshipped.md: 21 Elementalist cards whose redraws never shipped; the live art is the old template and its frost burst reads as a cannabis leaf.
-- SECOND: sheets/urgent.md (live cards with a loaded or crude reading, or graded B/C on a second look).
+- DONE too: the 21 Elementalist cards of sheets/el_unshipped.md (all live in every course), Alchemist batch al-b1.
+- NOW: sheets/urgent.md (live cards with a loaded or crude reading, or graded B/C on a second look).
 - THEN: the B+ cards, from the director's picture lists (each batch 10-14 cards, places named): sheets/bplus_al.md, bplus_bw_du.md, bplus_hx_or_ve.md, bplus_pv_el.md.
   Order: al-b1..b3, bw-b1/b2, du-b1/b2, hx-b1..b3, or-b1..b3 + vessel, pv-b1/b2, el-b1/b2. When these are done: the Billman (new redraws may start).
 - What works: a full REDRAW in a real place from a two-line picture written by the director; no plan step. About two thirds pass (A-) first time, the rest after one round

@@ -5,11 +5,11 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), O = require('../parts_or2'), X = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('dirge', { land: [600, 260] }), L = [600, 250], lit = '#ffd0b4'; X.funeralLane(C);
-  const S = (M, sh, el, wr, k, ex) => PV.sleeve(C, sh, el, wr, k, Object.assign({ col: M.col, rim: M.rim, op: 0.9, lw: 3 }, ex)), oc = [668, 338], base = { L, lit, glow: 0.14 };
-  for (let i = 0; i < 4; i++) { O.ring(C, [oc[0], oc[1] - 60], 150 + i * 62, 8, 62, 0.95 - i * 0.18); O.ring(C, [oc[0], oc[1] - 60], 150 + i * 62, 118, 172, 0.95 - i * 0.18); }
-  const M3 = PV.cloak(C, { ...base, spine: [[392, 520], [384, 480], [380, 430], [398, 386], [428, 360]], k: 0.56, face: 1, head: 30, eyes: 'open', seed: 8 }); S(M3, [404, 388], [446, 420], [466, 470], 0.56, { hand: 'open', drop: 6 });
-  const o = { at: [548, 338], scale: 0.86, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 4, head: 12 }, o, { n: [622, 362], f: [780, 320], feet: { n: [520, 480], f: [606, 478] } }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: '#ffd8c0' }); const P = X.portative(C, oc, 0.86, { a: -3 }); U.LOG('keys ' + P.keys.map(Math.round) + ' bell ' + P.bell.map(Math.round)); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
-  const M1 = PV.cloak(C, { ...base, spine: [[196, 640], [178, 540], [176, 440], [206, 356], [270, 312]], k: 0.98, face: 1, head: 24, eyes: 'shut', seed: 11 }); S(M1, [206, 372], [270, 470], [318, 340], 0.94, { hand: 'open', drop: 0 });
-  const M2 = PV.cloak(C, { ...base, spine: [[1010, 606], [1012, 556], [996, 490], [946, 430], [876, 404]], k: 0.98, face: -1, head: 20, eyes: 'wide', seed: 5 }); S(M2, [930, 440], [868, 530], [838, 586], 0.96, { hand: 'open', drop: 0 });
+  const S = (M, sh, el, wr, k, ex) => PV.sleeve(C, sh, el, wr, k, Object.assign({ col: M.col, rim: M.rim, op: 0.9, lw: 3 }, ex)), oc = [680, 340], base = { L, lit, glow: 0.14 };
+  for (let i = 0; i < 4; i++) { O.ring(C, [oc[0], oc[1] - 60], 190 + i * 50, -14, 40, 1 - i * 0.14); O.ring(C, [oc[0], oc[1] - 60], 210 + i * 50, 142, 194, 1 - i * 0.14); }
+  const M3 = PV.cloak(C, { ...base, spine: [[304, 446], [308, 406], [316, 364], [328, 332], [338, 312]], k: 0.4, face: 1, head: 14, eyes: 'open', seed: 8, rimW: 2.4 }); S(M3, [332, 332], [360, 350], [370, 380], 0.42, { hand: 'open', drop: 4, lw: 2.2 });
+  const o = { at: [548, 338], scale: 0.86, hide: ['pin', 'poppet'] }, R = U.fit(C, 'hexweaver', { torso: 7, head: 12 }, o, { n: [634, 364], f: [764, 324], feet: { n: [520, 480], f: [606, 478] } }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: '#ffd8c0' }); const P = X.portative(C, oc, 0.86, { a: -3 }); U.LOG('keys ' + P.keys.map(Math.round) + ' bell ' + P.bell.map(Math.round)); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
+  const M1 = PV.cloak(C, { ...base, spine: [[116, 640], [104, 540], [98, 440], [112, 360], [146, 306]], k: 0.98, face: 1, head: 20, eyes: 'open', seed: 11 }); S(M1, [126, 372], [208, 440], [192, 318], 0.94, { hand: 'open', drop: 0, flip: true });
+  const M2 = PV.cloak(C, { ...base, spine: [[1046, 610], [1050, 560], [1042, 490], [1012, 430], [970, 388]], k: 0.98, face: -1, head: 10, eyes: 'wide', seed: 5 }); S(M2, [992, 428], [914, 500], [892, 588], 0.96, { hand: 'open', drop: 0 });
   return C.svg();
 };
