@@ -10,3 +10,6 @@
 - Things: cupGlass, basin, board (oblique plank, snap), ropeLine, frayed, trough, fleam, carcass, meatHook, slate, breath, frostGrass, persWall (receding wall), cobbles, plaster, lattice.
 - Places used once each: alley in rain, barber's shop, gorge with rope bridge, stable yard, slaughterhouse, rooftops, frosted field.
 - Stances used: follow-through on back foot, arm level (Lacerate); bent behind a bench; landing on one knee, blade up; boot on trough, arm down to a collar; close crop, arm low forward; body flat out in the air; up from one knee, rising thrust.
+
+## Urgent batch, 2026-12-22 (drag_to_the_block): parts_x1.js
+- Place: scaffold (town roofs, rail, boards). Things: chopBlock, wristRope (turns of rope round wrists). Rope on wrists only. Stance used: lying back on a rope, boot on the block.

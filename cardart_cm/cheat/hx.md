@@ -30,3 +30,10 @@
   a halo over a foe's breast makes it see-through (0.36 at most).
 - Second look: strength drawn out of an arm = `U.fibre` strands that run along the sleeve and fall in with each other (converging spokes read as a rake, crab or spider). A thing pulled through an opening: draw it twice, clipped each side of the near rim (bind_the_fear).
   `U.gush` = thin vomit or water thrown in one arc, no outline.
+
+## Urgent batch, 2026-12-22: parts_x1.js (shared by all callings; places in metres where marked cam)
+- Places used once each: hedgeGap, almshouse (cam), seaCave, funeralLane, gableWall + bellCote, belfry (cam).
+- Things: hagFinger (staff as one long finger, nail), seaShell (coiled, real mouth), portative (organ), greatBell (`clap` = its clapper), bellRope, blotch / soreTrail (sickness running along a line), yew, leaves (any mass of leaves), boulder, block (one lit stone), body (volume for any closed shape), line.
+- Stances used: leaning back on a level staff; letting go, arm low; organ held, both hands on it; hugging a shell, mouth in it; down-haul on a rope from a parapet; leaning back on a cord, fists at the chin.
+- Wrong reads caught: a staff held at the hip toward a foe = crude (fists at the breast, staff sloping down); a foe's hand with one finger up (`point`, seen from the back) = a rude gesture (use open); a rope's tail hanging before her skirt or between legs = crude (carry it off to one side or leave it out);
+  small crustSore = coins or lemon slices (use blotch); hood lying level = eyes one over the other (keep the spine's last piece above 45 deg); hoods seen from behind along the bottom edge = rounded posts (show faces, shoulders, an arm); body() on square blocks = lit boxes (use block).

@@ -25,3 +25,7 @@
 - Arms from outside the frame: a him() per arm, its shoulder at x -40..-70, then R.top('n', ['upper', 'fore', 'hand'], true). A second him() arm set in the picture without its body reads as a severed arm.
 - An axe that bites: choose the bite, then eye = bite - normal * W, haft back from there; sd -1 / 1 decides which way the edge faces.
 - Places used once each: execHill, iceCellar, plumberShop, willowBank, eaveHall, hillRoad, breach (gatehouse), sunkenLane, churchWall, moorStones, clearing.
+
+## Urgent batch, 2026-12-22 (keep_the_back_rank): parts_x1.js
+- Place: causeway (gate-tower at the left, `clip` draws inside its arch). Thing: frontDoor (outer face of his door, three-quarter, grain, bands, dents, splits at `hits`); bolts in it: PV.bolt with keep [40, 400].
+- Stance used: walking backward behind his door, both hands on its back edge.

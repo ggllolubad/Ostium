@@ -171,3 +171,9 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - WATER AND STEAM, final standard (after review): a pour = `A.pourSheet(C, lip, landing, w)` (thin at the lip, translucent twisting film, ropes, then drops; needs 150 px of fall);
   waterSheet on a short pour reads as a cocoon or squid (its core is inked by 'fig'). Steam = `A.steamJet(C, pts, w0, w1, { op, licks })`: ONE soft body, brightest at its source,
   thinning, licks peeling off; through a file of foes draw it whole behind them and again thinner over their breasts. steamCloud's wisps read as ribbons or worms: do not use it.
+
+## 12. Urgent batch, 2026-12-22 (asperges, accusing_shot): parts_x1.js
+- Places: chapelPorch (cam), court = `hall` with a gallery of fbars. Things: burnSpot (small burning hole, smoke), holyDrop (round clear drop; waterDrop at this size went blue and faceted).
+- Burn holes with an even lit ring = brass eyelets: ragged edge, light on its lower lip only. Keep drops 26 px apart: two that touch = beans.
+- `bolt` keep: give a real upper bound ([62, 500]); 1e9 is ignored by the renderer and the head shows on top of what it is stuck in.
+- A small bowman far off needs a window or bright wall behind him.

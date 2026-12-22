@@ -80,3 +80,7 @@
 - A foe's arm across its own face: leave `near` out of the cloak and draw PV.sleeve after it (inside the cloak the hand goes behind the hood). A short curved scar on a forearm = a mouth: run it straight from edge to edge.
 - Rig: near sh (-31,-210), far sh (63,-213), reach 192, soles +290, head top -334 (scale 1, round the hips). torso 22+ stretches the near arm across his beard at chest-high targets: stand him nearer and lower the target.
 - Stances used: arm over helmet; wringing, bearing down; slinging a shovel; tongs; on a block, far arm slinging a bottle; lying back on a hook; strapping himself, close; ladling over a pot; back turned under a cloak; bending to a patient; iron to his own arm; two-handed ewer; leaning in, lens and probe.
+
+## Urgent batch, 2026-12-22 (liquid_courage): parts_x1.js
+- Place: stairHall (stair up to a lit door). A foe in a lit door as a black shape reads; its shadow on a wall behind figures does not.
+- Hand-over: bottle's foot at his waist line is out of reach (192 at scale 1): foot at mid-breast, his two hands under it, the other's two on its shoulder. Red wax on a tall neck = crude: plain cork, round belly.
