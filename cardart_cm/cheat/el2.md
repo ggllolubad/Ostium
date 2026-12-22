@@ -96,9 +96,13 @@
 
 ## parts_ve3.js (last seven, 2026-12-22)
 - `iceShell(C, rows, { cols, crown, op, lx })` = one crust of ice grown round something: rows [xl, xr, y] or [[pt], [pt]] from its foot to its top, so it also follows an arm, a blade or an arching path. `hang` = solid icicles. This is the frost to use for a body, a limb or a room.
-- `writing` (thin letters burnt through cloth: lit edge, black, thin course) + `writingAlive`; `bareArm` (large bare forearm that runs into hand6 as one piece) + `skinScript`, `scriptAlive`; `clinkerLump` + `comesOut`; `roomGoes` ('back' behind the foes, 'front'); `passFlame` (candle to paper).
+- `writing` (thin letters burnt through cloth: lit edge, black, thin course) + `writingAlive`; `bareArm` (large bare forearm that runs into hand6 as one piece) + `skinScript`, `scriptAlive`; `slag` + `biteTongs` + `comesOut` (`clinkerLump` / `smelterTongs` are the rejected ones: a brain in a hoop); `roomGoes` ('back' behind the foes, 'front'); `passFlame` (candle to paper).
 - Places used once each: wellYard + frozenWell, orchard, slagHeap, schoolCorridor (recess(), pier()), tapestryRoom, landingNight (post()), alleyWall. Things: smelterTongs, handLantern, torchStaff, tapestry, paperSpill.
-- Stances used: bent over a well, palm on the ice; on one knee under a blade; two-handed tongs held up; back to a corner, forearm before the face; round a jamb with a torch; leaning in with a spill; one finger to a breast.
+- Stances used: bent over a well, palm on the ice; on one knee under a blade; two-handed tongs held up; back to a corner, forearm before the face; round a jamb with a torch; leaning in with a spill; one finger on a wall, foe armed at the right.
 - Wrong reads caught: a frozen arm bent down = an elephant's trunk (fist high, elbow clear); a level frozen sword over a small far foe = a gallows (slant the blade, nobody under it); a paper's loose end by his mouth = a face mask; a curved tongue of ice = a bird (stand blocks on the wick, the longest leaning to the paper);
   water leaving a lump in splayed thin runs = a jellyfish (one broad broken fall, uneven pool); water bulging from round holes = mushrooms; a torch head bound in even bands = a honey dipper; zigzag scribble for script = WWWW (use the letters in GLY).
 - Fire as one clean flame: a dozen thin layers from deep orange to white, not four flat bands.
+- Second round (2026-12-22): writing, burning or marking a sign ON a foe is branding: write on a wall, let the letters fly (`scriptStream`, `strikes`) and break up before they land.
+- Liquids: `drip` (no top edge: it grows out of what it hangs on), `mass` (bodies + their drips as ONE outline), `slimeFlow` (no holes: two holes = a face), `slimePatch` (lopsided; flat with legs = a table), `soaked` / `takeV` instead of the kit's take for water and toxin. The kit's `rivulet` has a flared flat top = golf tees: do not use it.
+- Liquid or void candle flame = `upFlame`, upright, ONE tip (bent = a bird's beak; two tips = a whale's tail). A round window with a cross bar = a cross in a circle: use a square lattice.
+- A sign must stay clear: draw it again over its own flames.
