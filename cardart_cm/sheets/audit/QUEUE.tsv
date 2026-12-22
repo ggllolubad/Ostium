@@ -76,18 +76,12 @@ duelist	du_untouchable	B+	Dodge streaks cut across the foe's body like bandages;
 duelist	du_weigh_the_wound	B+	Plumb weight has a detached slash streak above it; remove the streak and thicken the cord to the fist.	todo
 duelist	du_wipe_the_blade	B+	Sword and scabbard are small and dark across the leg; crop to the waist so the blade sliding home is the subject.	todo
 elementalist	el_every_colour	C	Rainbow smear crosses three merged outline foes dotted with coloured paint blots. Window floats without a wall; the caster stands lost in between.	todo
-elementalist	el_prism_ward	C	Prism reads as a paper fan. Rainbow is a kinked ribbon passing behind the caster, cut in two. Figures overlap; foes carry blots.	todo
-elementalist	el_blot_spread	B	Page is a flat hung board with ruled wavy lines. Three blank foes stand before it with identical blots; the spread reads as stripes.	todo
 elementalist	el_chimney_fire	B	Four near-identical foes stand against a chimney with the same flame on each hood. No roof or room; the caster only gawks.	todo
-elementalist	el_clean_copy	B	Pen-shaped page reads as a shield or signboard. Its ink pours as an even blue tube into a flat blue blot.	todo
 elementalist	el_cold_for_the_void	B	Phial is lost at the lower hand and the thrown arc is a faint thread. White lumps on purple splats read as flowers.	todo
 elementalist	el_conjoin	B	Reed is snapped by the hand: shaft above and a stray nib below do not line up. Two paint bars and a ball-smoke puff.	todo
 elementalist	el_cross_stroke	B	Dividers are two loose thin sticks with no hinge in the open hand. White and orange paint streaks on the foe are unexplained.	todo
-elementalist	el_double_flick	B	The named firesteel is a small pale hook lost at the belt. The two teardrop flames read as icons; forearm breaks into dark twigs.	todo
 elementalist	el_draw_the_tide	B	Blue rope through a boxed pulley says nothing of a tide. Caster's end is a loose segment; blue blots sit on the foe.	todo
-elementalist	el_fill_the_gaps	B	Funnel is held sideways by an open hand. Three coloured wires run to small paint dabs on a blank foe; purpose unreadable.	todo
 elementalist	el_gall_ink	B	Bottle is lost between two raised hands. Flat stock breastplate stands before the foe like a cut-out; ink is a thin wire.	todo
-elementalist	el_glass_halo	B	Mirror is small at the corner with icon foes in it. Caster's arm is tinted green and purple; three merged foes carry paint blots.	todo
 elementalist	el_read_the_colours	B	Forearms break into twigs and cover the book; desk stands on a stray post. Four blank foes carry identical pasted blots.	todo
 elementalist	el_rime_and_brine	B	Frozen foe lies stiff in mid-air with no ground. Tiny coloured flakes and a sprinkler head do not show brine freezing.	todo
 elementalist	el_seal_the_jar	B	Seal stamp reads as a wooden horn or club, not joined to the wax. The wax is a dark button on a blank foe.	todo
