@@ -11,7 +11,7 @@ module.exports = () => {
   // the skin of water: a cap on the crown, then streaks, each its own length
   A3.hoodClip(C, M, () => A3.wetMass(C, [rb([H(-80, -110), H(-68, -158), H(-44, -182), H(-10, -172), H(32, -142), H(62, -104)], [10, 20, 25, 24, 18, 6], 7), D(H(-70, -130), 96, 8), D(H(-54, -140), 164, 9), D(H(-36, -140), 62, 6), D(H(-20, -140), 128, 8), D(H(2, -134), 40, 6), D(H(20, -128), 36, 5)], { ...WC, clear: 0.5 }), 0.02);
   A3.wetMass(C, [D(H(-72, 26), 110, 7), D(H(-40, 40), 52, 5), D(H(-8, 48), 150, 7), D(H(36, 40), 74, 6), rb([H(-88, 22), H(-60, 32), H(-20, 46), H(20, 48), H(50, 34)], [3, 6, 6, 6, 3], 4)], { ...WC, clear: 0.5 });
-  const S = A3.waterBag(C, [F[0] - 30 * 0.86, F[1] - 84 * 0.86], 0.86), m = S.mouth; A2.elbowSleeve(C, R, 'f', { from: 0.36, to: 0.52, dim: 0.1 }); R.top(['hand_f']);
+  const S = A3.waterBag(C, [F[0] - 30 * 0.86, F[1] - 84 * 0.86], 0.86), m = S.mouth; A2.elbowSleeve(C, R, 'f', { from: 0.36, to: 0.8, dim: 0.1 }); R.top(['hand_f']);
   // the pour: narrow, turning on itself, thinnest near the spout
   const e = [c[0] + 6, c[1] + 4], T = t => [m[0] + (e[0] - m[0]) * (1 - Math.pow(1 - t, 2.3)), m[1] + (e[1] - m[1]) * Math.pow(t, 1.3)], tw = (ph, w) => Array.from({ length: 15 }, (_, i) => { const t = i / 14, p = T(t); return [p[0] + Math.sin(t * 9 + ph) * w * t, p[1] + Math.cos(t * 9 + ph) * w * 0.6 * t]; });
   const spk = (x, y, a, l, w, k) => { const u = [Math.cos(a / 57.3), Math.sin(a / 57.3)], p = [c[0] + x, c[1] + y]; return rb([[p[0] - u[0] * 8, p[1] - u[1] * 8], [p[0] + u[0] * l * 0.55, p[1] + u[1] * l * 0.55], [p[0] + u[0] * l, p[1] + u[1] * l + l * 0.2]], [w * 1.7, w * 0.8, 1], k); };
