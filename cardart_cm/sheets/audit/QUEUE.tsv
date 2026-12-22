@@ -6,7 +6,6 @@ alchemist	al_foul_bellows	B+	Gas past the first foe turns into a row of green ba
 alchemist	al_fulminating_gold	B+	Stock lightning and starbursts bury the foe; show several small gold grains bursting with smoke and pitting instead.	todo
 alchemist	al_ironbark_rub	B+	Bark-covered arm breaks into dark tangled pieces at the elbow; make one solid arm with a clear edge where bark spreads.	todo
 alchemist	al_lance_the_boil	B+	Pus is an even tube ending in a mushroom blob; thin it at the wound and break it into ropes and drops.	todo
-alchemist	al_liquid_courage	B+	Shared bottle is thin and nearly invisible between the two; enlarge it and give the spirit a bright tint.	todo
 alchemist	al_magnum_opus	B+	Chest front is a plain board box with only three items; pack in more bottles, rolls and tools with straw.	todo
 alchemist	al_measured_dose	B+	Two glass vessels are tiny and overlap the hands; enlarge flask and cup and separate them from the grey armour.	todo
 alchemist	al_miasma_jar	B+	Foes inside the gas are thin outlines; keep them solid and half swallowed, and make the broken jar larger.	todo
@@ -35,7 +34,6 @@ bulwark	bw_grit_your_teeth	B+	Foe's blade is a short dark stub lost in the spark
 bulwark	bw_into_the_breach	B+	hardly any mud; cake the sole and add a wet splash	todo
 bulwark	bw_k_bar_the_door	B+	Stock burst hides the blade's edge; show the cleaver biting into the bar with splinters, and set the door in a wall.	todo
 bulwark	bw_k_scourge	B+	stray pale arc above the head	todo
-bulwark	bw_keep_the_back_rank	B+	Shield face is two flat colours; add wood grain, dents, a side edge, and splits where the bolts enter.	todo
 bulwark	bw_knock_off_the_scale	B+	Scale flakes look like leaves round a grey window; show thick crusty rust or ice breaking off under a clear fist or hammer blow.	todo
 bulwark	bw_rose_of_iron	B+	Rose reads as a stone cabbage; use thin iron petals with sharp edges, rust and dark gaps between them.	todo
 bulwark	bw_stand_fast	B+	Mostly a standing idle pose; brace the legs and shield against the blowing ash and enlarge the burnt wreck ahead.	todo
@@ -78,9 +76,7 @@ hexweaver	backed_with_silver	B+	Shield is flat pale planking; polish it to brigh
 hexweaver	bad_bargain	B+	Notched stick reads as a saw and a small stock burst hides the hit; enlarge the tally notches and show a crack.	todo
 hexweaver	bell_book_candle	B+	Snuffer, candle and book are small at the bottom; enlarge them so snuffing the candle is the main shape.	todo
 hexweaver	borrowed_malice	B+	Purple hand meets the foe in a small spark; enlarge it and show dark stuff being drawn from the foe into the arm.	todo
-hexweaver	contagion	B+	Necks tied by thin cords read as a leash; show the sickness itself passing along the line from foe to foe.	todo
 hexweaver	corpse_candle	B+	Foe behind the candle is a green see-through shape; keep the hood dark and solid, lit green only on its near edge.	todo
-hexweaver	dirge	B+	Nooses round the foes' heads and the pipe organ do not connect; have mourning sound visibly bow them, and drop the ropes.	todo
 hexweaver	echoing_hex	B+	Speaking shell is a flat pale fan shape; give it a horn or shell mouth with depth, and let the rings reach the foe.	todo
 hexweaver	glint	B+	Pair of framed lenses with foe portraits is confusing; use one hand mirror catching the light and blinding the foe.	todo
 hexweaver	grave_goods	B+	Comb and cracked pot are small and scattered on the slab; enlarge them and add a few more goods in a pile.	todo
@@ -109,7 +105,6 @@ oracle	or_blind_spot	B+	Decoy cloak reads as an empty coat on a pole; let it sta
 oracle	or_candle_both_ends	B+	Stock flames look like torches on a beam; use small wick flames and make the candle rounder and waxier.	todo
 oracle	or_collapse	B+	Foe shrinks into confusing white spikes and a wing shape; keep its silhouette clear while it folds into the black hole.	todo
 oracle	or_cut_the_cord	B+	Tiny hand sits on the shears' pivot instead of gripping the handles.	todo
-oracle	or_dread_vision	B+	Vision is a dark starry cloth hidden behind the robe; spread it wider toward the foe and show the dreadful image in it.	todo
 oracle	or_eclipse	B+	Small copies of the eclipse on each foe read as buttons; drop them and let real shadow fall across the foes.	todo
 oracle	or_entrails	B+	Corpse is a stiff slab hovering above the floor; lay it down with sagging cloth and a contact shadow.	todo
 oracle	or_guiding_word	B+	Speaking horn is held by no visible grip and floats between the two; put a hand round it. Flame floats over the listener's palm.	todo
@@ -134,8 +129,6 @@ oracle	or_unmaking	B+	Breastplate edge unravels as neat grey scallops; make visi
 oracle	or_unwritten	B+	Book is edge-on in crossed hands and the rust chips are unexplained; show the name scraped away as the foe crumbles.	todo
 oracle	or_woven_mantle	B+	Mantle's points cover the allies' heads; lift it so faces show, and make the cloth fall behind and round them.	todo
 oracle	or_written_ahead	B+	Oracle is small and stiff; bring the scroll forward as the largest shape with legible script running toward us.	todo
-pursuivant	pv_accusing_shot	B+	Writ pinned on the bolt is lost in the crossbow; fly it on the bolt itself. Cracked glass ward is unexplained.	todo
-pursuivant	pv_asperges	B+	Drop lines, puffs and curled scorch shapes on the foe read as shells; use plain droplets that burn small smoking holes.	todo
 pursuivant	pv_aspergill	B+	Holy water is a chain of dots; throw it as one arc of drops falling on the row.	todo
 pursuivant	pv_bolt_after_bolt	B+	Only one bolt has landed; show several in the foe, one behind another.	todo
 pursuivant	pv_book_of_names	B+	quill's line reads as a crack in the page	todo
