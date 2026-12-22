@@ -8,7 +8,8 @@ The card-art redraw's working tools, card sources, traces, cheat sheets and hand
 git clone https://github.com/ggllolubad/ostium /home/claude/ostium          # the game repo, living-ink (if not there)
 git clone -b cardart-workspace --single-branch https://github.com/ggllolubad/ostium /home/claude/cardart_ws
 ln -s /home/claude/cardart_ws/cardart_cm /home/claude/cardart_cm            # scripts expect this path
-mkdir -p /home/claude/.cardart && cp -r /home/claude/cardart_ws/dot_cardart/* /home/claude/.cardart/
+# dot_cardart (references, older docs) is read in place; docs that say /home/claude/.cardart mean this folder
+export NODE_PATH=$(npm root -g); mkdir -p /home/claude/ostium/build/emblem2/_objcut; [ -f /home/claude/ostium/build/emblem2/_objcut/meta.json ] || echo '{}' > /home/claude/ostium/build/emblem2/_objcut/meta.json
 cd /home/claude/ostium/art/party && npm ci 2>/dev/null || true             # playwright etc. if missing
 ```
 - `cardart_cm/party/*` holds symlinks into `/home/claude/ostium/art/party`, so the game repo must sit at that path.

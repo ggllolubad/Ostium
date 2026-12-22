@@ -15,12 +15,17 @@ module.exports = () => {
   // ---- the two foes, a burnt hole each on the bolt's line
   Object.assign(hy.FOE_POSES, { pv_f1: { lean: -17, head: -24 }, pv_f2: { lean: 12, head: 24 } });
   A.halo(C, [960, 520], 300, 0.6);
+  // the wake: fire and smoke torn off the bolt along the very line it flew, a hot core with tongues streaming back from the flight
+  const wake = (p, q, w0, w1, m) => { const at = t => A.lerp2(p, q, t), bk = Math.atan2(-u[1], -u[0]) * 180 / Math.PI, W = t => w0 + (w1 - w0) * t; if (q[0] < 850) A.smokeMass(C, Array.from({ length: 4 }, (_, i) => { const t = 0.62 + 0.38 * (i + r()) / 4, e = at(t); return [e[0] + 8, e[1] - W(t) * (0.55 + r() * 0.4), W(t) * (0.34 + r() * 0.26), r()]; }), { fire: at(0.5), reach: 60, op: 0.5 }); C.raw(`<path d="M${p.map(f)}L${q.map(f)}" stroke="#ff8a30" stroke-width="${f(w1 * 0.5)}" opacity="0.2" filter="url(#soft)"/>`);
+    A.flames(C, Array.from({ length: m }, (_, i) => { const t = (i + r() * 0.8) / m, e = at(t), k = W(t); return { b: [e[0] - u[0] * 4, e[1] + (r() - 0.5) * k * 0.45], a: bk - 4 - r() * 34, L: k * (0.9 + r() * 1.3), w: k * (0.34 + r() * 0.3), s: 7, ph: r() * 6 }; }), { core: 0.95, glow: 0.2 });
+    const U = [], V = []; for (let i = 0; i <= 14; i++) { const t = i / 14, e = at(t), y = Math.sin(i * 1.7) * 2.4, k = W(t) * (0.09 + 0.04 * Math.sin(i * 2.3)); U.push([e[0], e[1] + y - k]); V.unshift([e[0], e[1] + y + k]); } C.raw(`<path d="${K.smooth(U.concat(V), true, 0.7)}" fill="#fff0c4" opacity="0.92" filter="url(#soft)"/>`); };
+  wake([1130, yL(1130)], [1046, yL(1046)], 12, 18, 7);
   for (const [ps, x, h, s] of [['pv_f2', 1046, 268, 0.85], ['pv_f1', 906, 352, 1.15]]) { const c = [x, yL(x)], m = hy.foe(C, ps, { at: [0, 0], h, measure: true }), at = [c[0] - m.chest[0] - 8 * s, c[1] - m.chest[1] - 6 * s];
     C.raw(`<ellipse cx="${f(at[0])}" cy="${f(at[1])}" rx="${f(h * 0.24)}" ry="${f(h * 0.04)}" fill="#000" opacity="0.6" filter="url(#soft)"/>`); const F = A.blackFoe(C, ps, { at, h }, { rim: '#ffb060', op: 0.9 }); A.burntHole(C, c, u, s * 0.95, { seed: h > 300 ? 5 : 9, flaps: false });
     const E = F.outline.filter(p => p[1] < at[1] - h * 0.12 && Math.hypot(p[0] - F.head[0], p[1] - F.head[1]) > h * 0.13), fl = []; for (let i = 0; i < 22; i++) { const j = Math.floor(r() * (E.length - 1)), a = E[j], b = E[j + 1], t = r(); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > h * 0.4) continue; const p = A.lerp2(A.lerp2(a, b, t), c, 0.03); fl.push({ b: [p[0], p[1] + 6], a: -90 + (r() - 0.5) * 34, L: h * (0.1 + r() * 0.22), w: h * (0.05 + r() * 0.05), s: 8, ph: r() * 6 }); }
-    A.flames(C, fl, { core: 0.9 }); require('../parts_al').foeEyes(C, F); }
-  // what hangs in the air along the line it came by
-  for (let i = 0; i < 26; i++) { const x = 822 + r() * 230, y = yL(x) + (r() - 0.5) * 20; A.fleck(C, [x, y], 1.2 + r() * 2.4, u, 4); }
+    A.flames(C, fl, { core: 0.9 }); require('../parts_al').foeEyes(C, F); if (x > 1000) wake([1046, yL(1046)], [896, yL(896)], 20, 32, 17); }
+  // the last of the wake: out of the near foe's hole, toward us, up to the vanes
+  wake([906, yL(906)], [800, yL(800)], 30, 46, 15); for (let i = 0; i < 30; i++) { const x = 800 + r() * 250, y = yL(x) + (r() - 0.5) * 34; A.fleck(C, [x, y], 1.2 + r() * 2.4, u, 4); }
   // ---- smoke rolling back over the shaft from the muzzle
   A.smokeMass(C, Array.from({ length: 14 }, (_, i) => { const a = 70 + i * 40, p = Q(a, -30 - i * 4.4 - Math.sin(i * 1.7) * 20 - r() * 20); return [p[0], p[1], 20 + i * 2.6 + r() * 26, r()]; }), { fire: Q(60, 10), reach: 360, op: 0.62 });
   A.halo(C, Q(20, 10), 300, 0.9);

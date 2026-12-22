@@ -1,13 +1,38 @@
-# Card-art redraw: start a new chat here (updated 2026-12-17)
+# Card-art redraw: start a new chat here (updated 2026-12-21)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card-art redraw (new callings first: Pursuivant, then Billman). Set up the workspace from the
+> Continue the Ostium card-art redraw: the Billman's 104 cards next (the Pursuivant is finished). Set up the workspace from the
 > `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md and follow it. Keep usage low: one drawing helper and one
 > independent reviewer, both kept warm with SendMessage; review every card at full size before it ships; push in
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0a. Latest (2026-12-18, end of session 5)
+## 0. Latest (2026-12-21, end of session 6)
+- PURSUIVANT COMPLETE: 105 of 105 in the game (living-ink). Billman 0 of 104: START HERE, batch code bm.
+- Session 6: batches 11-13 (25 cards). First pass 1/8, 5/8, 6/10 (incl. burn_the_book's third try); all passed by attempt 4.
+- Cole (2026-12-21): when a calling is finished, compare it against the other redrawn art and touch up whatever falls short.
+  Method: a BLIND review by the independent reviewer (shuffled numbered sheets of new cards, older cards of the calling and
+  other callings, Ironbound included; key kept from it). Result: new Pursuivant 3.70, older Pursuivant 3.22, other callings
+  2.99 (A = 4.0). Every fault it named is in sheets/blind_review_2026-12-21.md: the list for the final look-back pass
+  (6 C, 17 B, only a sample of each calling was graded). Do the same when the Billman is finished.
+- What lifted the grade (put these in every plan): real settings instead of rays and cloud; foes with hoods, folds, hands and
+  firelight (parts_pv `sleeve`, hooded back views); weapons side-on or top-down, never edge-on; hands ONLY from hero rigs
+  (drawn hands always failed); no stock burst; never hide a rig part under a painted patch (clip or skip the run).
+- New parts_pv helpers worth copying to parts_bm: flames, fleck, halo, coalBed, smokeMass, sleeve, waterSheet/dropsArc.
+- Billman step 0 (fresh helper): read newcall/billman_cards.md for the batch's cards only, probe the rig, write cheat/bm.md
+  (sides, joints, reach, how to hide gear, bill head hook/blade/beak/spike positions, bill side-on states) and
+  sheets/stance_bm.txt. The probe sheet with four rigs in one picture shows the last three partly faded: probe one rig per
+  card and check whether two Billman rigs in one card share gradient ids before planning any company card with two of them.
+- Billman watch-list: most cards are "bill + one or two foes", so layouts will repeat. Plan all 104 stances in one table
+  first (camera, side, distance, who is in frame). His companions vary (Bulwark, Duelist, Pursuivant, Vessel, Hexweaver).
+  Pull = hook in the foe with the foe off balance; push = butt or flat; Breaker = plates and shields visibly breaking.
+- Setup facts: `export NODE_PATH=$(npm root -g)` before rendering; build/emblem2/_objcut/meta.json must exist (`{}`);
+  no cut-outs were needed for the Pursuivant. /home/claude/.cardart may be blocked by the session's rules: nothing needs it,
+  read the same files in /home/claude/cardart_ws/dot_cardart. Check the toolchain by re-rendering one shipped card:
+  the picture must match the shipped jpg exactly.
+- The session 6 helper ended near 740k tokens after 3 batches: use a fresh one.
+
+## 0a. Session 5 (2026-12-18)
 - Session 5 shipped batches 9 and 10 (16 cards; living-ink 71f3546a). Pursuivant 80 of 105; Billman 0 of 104.
   First pass 3/8 (b9), 2/8 (b10); every card passed by attempt 3.
 - Next pv batch 11 (data/cards.json order, no art yet): pv_burning_quarrel pv_ash_on_the_wind pv_smoke_the_witch
@@ -65,7 +90,7 @@
 
 ## 1. Set up (about 15 minutes, mostly the cut-out build)
 1. Follow the branch README: clone the game repo (`living-ink`) to /home/claude/ostium and this branch to
-   /home/claude/cardart_ws; link /home/claude/cardart_cm; copy dot_cardart to /home/claude/.cardart.
+   /home/claude/cardart_ws; link /home/claude/cardart_cm; (dot_cardart can be read in place).
 2. Cut-outs are NOT in git. Build them WITHOUT effects (the traces measure the bare object):
    `cd /home/claude/cardart_cm/party/cards && NOFX=1 node rd/objcut.js <ids>` then
    `python3 rd/tools/objmeta.py /home/claude/ostium/build/emblem2/_objcut`. An empty meta.json (`{}`) must exist before
@@ -113,7 +138,7 @@
 | Vessel | 14 of 105 | 4 |
 | Shared | 2 of 45 | 2 |
 | World | 0 of 67 | 0 |
-| Pursuivant | 64 of 105 | 0 |
+| Pursuivant | 105 of 105 | 0 |
 | Billman | 0 of 104 | 0 |
 Remaining ids per calling: run the count in DIRECTOR.md's last section, or compare data/cards.json with
 ship_passed_paths.json + ship_rerender.json + ship_newids.txt (interim).

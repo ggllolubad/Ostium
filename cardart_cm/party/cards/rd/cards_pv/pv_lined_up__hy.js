@@ -5,17 +5,20 @@
 // 3D: eye just behind and above the stock. The line of flight goes to the vanishing point V; the stock is a long box drawn by
 // projection PR(x across, d along (0 = the butt by us, 1 = the nose), h up). The prod is across its nose, bowed back toward us, so
 // its tips are lower and nearer. String from its tips back to the nut. The bill head is hero_billman.js's own (Hookman) outline.
-// Layers: floor -> foes far to near, on V's line -> bill haft -> dragged foe -> hook over its neck -> arm -> prod -> stock ->
-// bolt -> string, nut -> thumb.
+// The bill comes from the upper left over their heads, edge-on; only its hook crosses the dragged foe, round the back of the neck.
+// Layers: floor, lit lane -> foes far to near, on V's line -> bill -> dragged foe -> hook, cloth -> arm -> prod -> stock -> bolt ->
+// string, nut -> fist.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_lined_up', { land: [560, 230] }), r = A.rng11(21), V = [560, 236];
   S.floorFade(C, 270, { col: '#36291f', op: 0.94, band: 90 }); A.halo(C, [560, 210], 420, 0.55, '#c07a40');
   // the floor's joints run to the same point as the bolt
   for (let i = -9; i <= 9; i++) C.raw(`<path d="M${f(V[0] + i * 26)},${330}L${f(V[0] + i * 190)},612" stroke="#120c08" stroke-width="2" opacity="0.35"/>`); for (const y of [336, 352, 376, 412, 466]) C.raw(`<path d="M0,${y}H1120" stroke="#120c08" stroke-width="2" opacity="0.22"/>`);
+  // the bolt's own line on the floor: a lit lane from the nose of the bow, under all three
+  C.raw(`<path d="M592,470L506,296L462,296L528,470Z" fill="#ffc880" opacity="0.3" filter="url(#soft2)"/>`); A.halo(C, [508, 226], 190, 0.6, '#f0a050');
   // ---- the three on the line, one behind another: each a little to one side so their eyes show, chests on V
   Object.assign(hy.FOE_POSES, { pv_l1: { lean: 2, head: 4 }, pv_l2: { lean: -3, head: -8 }, pv_l3: { lean: 4, head: 10 } });
-  for (const [ps, dx, y, h, rm] of [['pv_l3', -86, 306, 142, '#9a6a42'], ['pv_l2', -50, 338, 190, '#b07a48'], ['pv_l1', -2, 388, 262, '#c88a50']]) { C.raw(`<ellipse cx="${V[0] + dx}" cy="${y}" rx="${h * 0.24}" ry="${h * 0.04}" fill="#000" opacity="0.5" filter="url(#soft)"/>`); A.blackFoe(C, ps, { at: [V[0] + dx, y], h }, { rim: rm, op: 0.85, lw: 2.8 }); }
+  for (const [ps, dx, y, h, rm] of [['pv_l3', -86, 306, 142, '#d09050'], ['pv_l2', -50, 338, 190, '#dc9a58'], ['pv_l1', -2, 388, 262, '#f0b068']]) { C.raw(`<ellipse cx="${V[0] + dx}" cy="${y}" rx="${h * 0.24}" ry="${h * 0.04}" fill="#000" opacity="0.5" filter="url(#soft)"/>`); A.blackFoe(C, ps, { at: [V[0] + dx, y], h }, { rim: rm, op: 0.85, lw: 2.8 }); }
   // ---- the dragged foe: neck hauled toward the left, trunk following, feet off their line behind it, one toe scraping
   const nk = [664, 208], HA = Math.atan2(20, -300), hu = [Math.cos(HA), Math.sin(HA)];
   hy.FOE_POSES.pv_yank = { lean: 40, head: -6 };
@@ -27,22 +30,22 @@ module.exports = () => {
     // one arm flung out behind for balance
     A.sleeve(C, [F.collar[0] + 86, F.collar[1] + 92], [F.collar[0] + 196, F.collar[1] + 66], [F.collar[0] + 268, F.collar[1] - 20], 0.78, { col: '#0a0605', rim: '#e8a868', op: 0.85, hand: 'open', drop: 14 });
     for (let i = 0; i < 14; i++) C.raw(`<path d="M${f(at[0] + 110 + r() * 90)},${f(at[1] + 8 + r() * 10)}l${f(10 + r() * 24)},${f(-2 - r() * 10)}" stroke="#a88a68" stroke-width="${f(1.4 + r() * 2)}" opacity="0.5" stroke-linecap="round"/>`);
-    // ---- the bill: his real head, turned so its beak comes down round the neck from behind and pulls left
-    const so = [nk[0] - 42, nk[1] - 22], ax = [1, -0.02], al = Math.hypot(...ax), e1 = [ax[0] / al, ax[1] / al], e2 = [-e1[1], e1[0]], k = 1.06, B = ([a, b]) => [so[0] + (e1[0] * a + e2[0] * b) * k, so[1] + (e1[1] * a + e2[1] * b) * k], Dp = q => 'M' + q.map(p => B(p).map(f)).join('L') + 'Z';
-    const drawBill = () => {
-    A.fbar(C, [hs, A.lerp2(hs, B([-40, 0]), 0.5), B([0, 0])], [23, 20, 17], { pal: A.PAL.wood, t: 5, grain: 9, seed: 4 });
-    for (const y of [-6, 6]) C.cel(Dp([[-64, y - 2], [2, y - 2.5], [2, y + 2.5], [-64, y + 2]]), '#5a6066', { w: 1.6, tone: 0.2, hatch: 0, rough: false }); C.cel(Dp([[70, -6], [92, -6], [102, -31], [95, -33]]), '#5a6066', { w: 2.4, tone: 0.2, hatch: 0, rough: false });
-    const bl = [[10, 6], [100, 6], [112, 14], [122, 28], [140, 38], [160, 40], [184, 32], [194, 22], [195, 40], [187, 58], [170, 74], [146, 80], [124, 72], [108, 54], [94, 50], [78, 53], [62, 50], [46, 42], [28, 36], [14, 24]].map(B);
-    C.raw(`<path d="${K.smooth(bl, true, 0.5)}" fill="#aab2b8" stroke="${INK}" stroke-width="3"/>`); const ln = (q, w, c, o2 = 1) => C.raw(`<path d="${K.smooth(q.map(B), false, 0.8)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${o2}"/>`); ln([[172, 40], [164, 53], [148, 62], [130, 64], [116, 57], [108, 47]], 3, '#ffffff'); ln([[92, 44], [78, 47.5], [62, 45.5], [46, 37.5], [30, 33]], 3, '#ffffff'); ln([[20, 12], [92, 16], [118, 26]], 1.6, INK, 0.5); ln([[114, 17], [124, 29], [138, 36], [156, 37], [174, 32]], 2, '#5a6066', 0.8);
-    C.cel(Dp([[106, -7], [150, -4.5], [214, 0], [150, 4.5], [106, 7]]), '#98a0a6', { w: 2.4, tone: 0.1, hatch: 0, rough: false }); C.cel(Dp([[-4, -8.5], [112, -7], [114, 7], [-4, 8.5]]), '#4a4e54', { w: 2.6, tone: 0.24, hatch: 0, rough: false }); for (const x of [14, 48, 90]) A.rivet(C, B([x, 0.5]), 3, '#8a8a86');
-    };
-    const hs = [-30, so[1] + 74];
-    // the head of the bill passes behind the hood; its beak comes over the nape and down toward us, and bites
-    drawBill(); C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="#0a0605" stroke="#e8a868" stroke-width="3.4" stroke-opacity="0.85"/>`); require('../parts_al').foeEyes(C, F);
-    { const z = [[101, 12], [240, 12], [240, 120], [90, 120], [90, 47]].map(B); C.def(`<clipPath id="fr"><path d="M${z.map(p => p.map(f)).join('L')}Z"/></clipPath>`); C.raw(`<path d="${K.smooth([[104, 50], [124, 74], [148, 84], [176, 76], [196, 56]].map(B).map(p => [p[0] + 3, p[1] + 12]), false, 0.8)}" stroke="#000" stroke-width="16" fill="none" opacity="0.6" filter="url(#soft)"/><g clip-path="url(#fr)">`); drawBill(); C.raw('</g>');
-      for (const [a, b] of [[[112, 62], [96, 96]], [[130, 78], [126, 116]], [[152, 84], [160, 118]]]) C.raw(`<path d="M${B(a).map(f)}L${B(b).map(f)}" stroke="#d8985a" stroke-width="2.2" opacity="0.6" stroke-linecap="round"/>`); }
-    // the arm that hauls it: rear fist on the haft, elbow out of frame
-    const g0 = A.lerp2(hs, so, 0.36), M = A.limb(C, 'billman_hookman', 'n', [g0[0], g0[1] + 2], -20, 1.15, { hide: ['bill'], up: true }); M.draw(); }
+    // ---- the bill: the haft comes in from the upper left, clear over the heads on the line; its blade is turned edge-on, away
+    // behind the hood; only the hook shows its curve: down behind the nape, round, and its point back into the collar
+    const hs = [-30, 16], so = [676, 118], hx = [so[0] - hs[0], so[1] - hs[1]], hl = Math.hypot(...hx), e1 = [hx[0] / hl, hx[1] / hl], e2 = [-e1[1], e1[0]], B = ([a, b]) => [so[0] + e1[0] * a + e2[0] * b, so[1] + e1[1] * a + e2[1] * b], Dp = q => 'M' + q.map(p => B(p).map(f)).join('L') + 'Z';
+    C.cel(Dp([[30, -4], [70, -7], [112, -4], [122, 0], [112, 4], [70, 6], [30, 4]]), '#8c949a', { w: 2.6, tone: 0.16, hatch: 0, rough: false }); C.raw(`<path d="M${B([36, -2]).map(f)}L${B([116, -1]).map(f)}" stroke="#ffffff" stroke-width="2"/>`); C.cel(Dp([[112, -3], [176, 0], [112, 3]]), '#a4acb2', { w: 2.2, tone: 0.1, hatch: 0, rough: false });
+    A.fbar(C, [hs, A.lerp2(hs, B([-40, 0]), 0.5), B([-6, 0])], [22, 20, 17], { pal: A.PAL.wood, t: 5, grain: 9, seed: 4 });
+    for (const y of [-6, 6]) C.cel(Dp([[-70, y - 2], [2, y - 2.5], [2, y + 2.5], [-70, y + 2]]), '#5a6066', { w: 1.6, tone: 0.2, hatch: 0, rough: false }); C.cel(Dp([[-10, -10], [44, -8], [44, 8], [-10, 10]]), '#4a4e54', { w: 2.6, tone: 0.24, hatch: 0, rough: false }); for (const x of [0, 18, 36]) A.rivet(C, B([x, 0]), 3, '#8a8a86');
+    // the hooked foe again over the haft and socket; then the hook, over its nape
+    C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="#0a0605" stroke="#e8a868" stroke-width="3.4" stroke-opacity="0.85"/>`); require('../parts_al').foeEyes(C, F);
+    { const cl = A.curve([[708, 124], [744, 138], [764, 172], [756, 212], [726, 238], [690, 236]], 30), U = [], V = []; cl.forEach((p, i) => { const a = cl[Math.max(0, i - 1)], b = cl[Math.min(30, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l], t = i / 30, w = 12.5 * Math.pow(1 - t, 0.62) + 0.6; U.push([p[0] + n[0] * w, p[1] + n[1] * w]); V.push([p[0] - n[0] * w, p[1] - n[1] * w]); }); const d = 'M' + U.concat(V.slice().reverse()).map(p => p.map(f)).join('L') + 'Z';
+      // cloth: the collar gathered into the hook's mouth, puckers running into it, a fold standing up over its inner edge
+      C.def(`<clipPath id="fb"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`); C.raw('<g clip-path="url(#fb)">');
+      for (const q of [[[640, 268], [672, 256], [704, 240]], [[672, 300], [694, 274], [716, 246]], [[722, 306], [728, 278], [732, 248]]]) C.raw(`<path d="${K.smooth(q, false, 0.8)}" stroke="#000" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${K.smooth(q, false, 0.8)}" stroke="#d8985a" stroke-width="2.4" fill="none" opacity="0.65" stroke-linecap="round" transform="translate(-1,-4)"/>`);
+      C.raw('</g>'); C.raw(`<path d="${d}" fill="#000" opacity="0.6" filter="url(#soft)" transform="translate(-5,9)"/>`); C.def('<linearGradient id="hk" gradientUnits="userSpaceOnUse" x1="700" y1="120" x2="750" y2="240"><stop offset="0" stop-color="#6a7278"/><stop offset="0.45" stop-color="#c8d0d6"/><stop offset="1" stop-color="#8a9298"/></linearGradient>'); C.raw(`<path d="${d}" fill="url(#hk)" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/><path d="${K.smooth(V.slice(2, 27).map((p, i) => A.lerp2(p, U[i + 2], 0.24)), false, 0.8)}" stroke="#ffffff" stroke-width="2.8" fill="none" opacity="0.9" stroke-linecap="round"/>`);
+      C.raw(`<path d="${K.smooth([[680, 250], [682, 230], [698, 224], [712, 230], [708, 244], [694, 252]], true, 0.8)}" fill="#0a0605"/><path d="M714,228Q704,238 706,250" stroke="#d8985a" stroke-width="2.6" fill="none" opacity="0.8" stroke-linecap="round"/>`); }   // the cloth it has bitten, bunched up over the point
+    // the arm that hauls it: rear fist on the haft, elbow at the frame's edge
+    const g0 = A.lerp2(hs, so, 0.3), M = A.limb(C, 'billman_hookman', 'n', [g0[0], g0[1] + 2], -24, 1.15, { hide: ['bill'], up: true }); M.draw(); }
   // ---- the bow
   const PR = (x, d, h = 0) => { const z = 1 / (1 + 3.6 * d); return [V[0] + x * z, V[1] + (436 - h) * z]; }, DP = q => 'M' + q.map(p => p.map(f)).join('L') + 'Z';
   // prod: across the nose, bent back; steel, tapering, foreshortened; the string's loops on its nocks
