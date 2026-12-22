@@ -56,3 +56,7 @@ His bow: A.bow3 / A.bowman; water: pourSheet, waterDrop; script: A.writ (never r
 21. el_turn_the_page: a huge grimoire page turns, its burning edge curling. PLACE: lectern in a ruined choir.
 22. el_warding_sigil: a clear blow glances off a drawn ward before him. PLACE: bridge chapel.
 23. el_wet_the_nib: close: he draws the bulwark's or duelist's blade through {C} in his palm; it coats the steel. PLACE: whetstone yard.
+
+## Cole, 2026-12-22 08:56: redraw both (slavery reading). Do these first.
+- pv_iron_collar, renamed "Confessional" (id stays): inside a dim church: a carved oak confessional. On one side of its pierced grille he sits in profile, hat on, quill and open book on his knee-high desk, listening; behind the grille a foe's two glowing eyes, close, its fingers through the lattice, and its breath coming through as coloured vapour that settles as script on his page. No collar, chain or lock anywhere. Grille = small pierced quatrefoils or diamonds, not bars. The foe walked in by itself: no door shut on it, curtain open.
+- pv_witchs_bridle (name stays): a HORSE's bridle, not a thing for a human head: iron bit and cheek rings glowing red-white, held in his tongs just above a brazier of coals, scorched leather reins hanging down from it over the rim, large and close; beyond it a burning witch-foe at an upright loom whose ward-threads snap and curl to ash. No chain, padlock, muzzle or cage for a head. PLACE: farrier's forge open to the yard.

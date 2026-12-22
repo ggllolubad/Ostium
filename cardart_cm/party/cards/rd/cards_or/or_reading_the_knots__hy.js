@@ -1,65 +1,16 @@
 'use strict';
-// Knotwork (or_reading_the_knots, Augur). Chain: a foe stands bound in a Hexweaver's black cord, three turns round its
-// body, knotted along its length in groups like words -> the cord's tail runs off the lowest turn, down and along the
-// floor to the Augur, who stands with it slack through both fists at her waist, head bowed, reading it knot by knot like
-// a line of text -> each knot she has read lights, and on the foe the turns she has read bite in (Deal 3): the foe
-// doubles against them, the cord pinching its body, a red cut where the read knot bites.
-// Anchor: the foe (hy.foe, measured outline): each turn runs across its drawn outline at three heights (spanAt), from
-// one edge to the other, bowed down across its front and tucked past both edges. The tail leaves the lowest turn's
-// front end and lies along the floor line to a point under her fists; her near fist and far fist are solved (O.reach)
-// to two points on the rising cord a hand's width apart, and the cord loops down between them and hangs from the far
-// fist to the floor.
-// Layers: floor -> shadows -> the foe -> the turns (back to front) and their knots -> the Augur (arms left for later)
-// -> the cord on the floor and up to her -> her far arm -> the loop between the fists -> her near arm over the cord.
-const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), S = require('../surf'), { hy, f } = K;
+// Knotwork (or_reading_the_knots, or-b2 redraw, 2026-12-22). A net loft over a harbour. The Augur ties one knot small, in a short length of twine between her fingers -> the same knot, huge, works itself shut round the foe's great sword -> it stares at a blade it can no longer use. No cord touches the foe and none leads to it.
+// Anchor: the knot on the sword. Layers: loft, nets -> foe -> knot's back, sword, knot's front -> her -> twine, hands.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W3 = require('../parts_bw3'), O = require('../parts_or2'), X = require('../parts_x1'), Y = require('../parts_x2'), A3 = require('../parts_al3'), U = require('../parts_du2'), N = require('../parts_or3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const id = 'or_reading_the_knots', C = hy.card(id, { land: [640, 300] }); P.inkDefs(C);
-  O.flags(C, 410, { vp: [560, -300], lp: [600, 560], lr: 560, col: '#5c5450', lop: 0.42 });
-  const CORD = { col: '#6e5274', dark: '#2a1430', lite: '#d0b0d8' };
-  // ---- the foe at right, doubled a little against the cord
-  const fat = [840, 604]; P.ground(C, fat[0], 150, 606, 0.5);
-  const F = hy.foe(C, 'recoil', { at: fat, h: 530, weapon: 'none' }), pg = O.foePoly(F);
-  const fb = [Math.min(...pg.map(q => q[0])), Math.min(...pg.map(q => q[1])), Math.max(...pg.map(q => q[0])), Math.max(...pg.map(q => q[1]))];
-  // ---- the turns: three heights down its body; each from its left edge (front, toward her) to its right edge
-  const H = fb[3] - fb[1], ys = [fb[1] + H * 0.4, fb[1] + H * 0.56, fb[1] + H * 0.72];
-  // each turn lies square to the body's own axis there (the axis from the outline's span centres 24 px above and below)
-  const mid = y => { const sp = O.spanAt(pg, y); return (sp[0] + sp[1]) / 2; };
-  const turns = ys.map((y, i) => { const sp = O.spanAt(pg, y), sl = (mid(y + 24) - mid(y - 24)) / 48, xm = (sp[0] + sp[1]) / 2, yAt = x => y - sl * (x - xm), sw = 6 + i * 2;
-    const a = [sp[0] + 3, yAt(sp[0]) - sw], b = [sp[1] - 3, yAt(sp[1]) + sw], m = [xm, yAt(xm) + 12];
-    return { a, b, m, pts: [a, [O.lerp(a, m, 0.5)[0], O.lerp(a, m, 0.5)[1] + 4], m, [O.lerp(m, b, 0.5)[0], O.lerp(m, b, 0.5)[1] + 4], b] }; });
-  // the pinch: where a turn crosses, the body is drawn in a little (dark creases above and below the cord)
-  for (const t of turns) C.raw(`<path d="${O.D(t.pts.map(q => [q[0], q[1] - 7]))}" fill="none" stroke="#000" stroke-width="3" opacity="0.5"/><path d="${O.D(t.pts.map(q => [q[0], q[1] + 7]))}" fill="none" stroke="#000" stroke-width="2.4" opacity="0.4"/>`);
-  for (const t of turns) S.rope(C, t.pts, 12, CORD);
-  // knots along a turn at fractions ks; lit: read already
-  const knotAt = (pts, k, lit) => { const n = pts.length - 1, i = Math.min(n - 1, Math.floor(k * n)), u = k * n - i, a = pts[i], b = pts[i + 1], p = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
-    O.cordKnot(C, p, ang, 12.5, Object.assign({}, lit === 2 ? { col: '#c0a070', dark: '#5a3a1a', lite: '#fff4d0' } : lit ? { col: '#7a5a6a', lite: '#e8d0e0' } : CORD, { lit: lit === 2, kind: KN[(kc++) % KN.length] })); return p; };
-  let kc = 0; const KN = [1, 2, 1, 1, 2, 1, 1, 1, 2];
-  // words: groups of knots with gaps between them; on the foe the first turn is read through (lit), the rest not yet
-  const groups = [[0.18], [0.44, 0.58], [0.84]];
-  turns.forEach((t, i) => groups.forEach(g => g.forEach(k => knotAt(t.pts, k, i === 0 ? 1 : 0))));
-  // the read turn bites: blood beading out under it at the front, one run down the body
-  { const t = turns[0], p = O.lerp(t.pts[1], t.pts[2], 0.6); P.blood(C, [p[0], p[1] + 9], 9, { runs: 1, run: 34, fleck: 0 }); }
-  // ---- the Augur at left, head bowed, both fists low before her waist on the cord
-  const o = { cls: 'oracle_augur', at: [300, 470], scale: 1.18, hide: ['hourglass', 'robe_front'] }, base = { torso: 6, head: 22 };
-  const R0 = O.hero(C, base, o), pv = R0.J('pelvis'), tN = [pv[0] + 70, pv[1] - 26], tF = [tN[0] + 62, tN[1] + 6];
-  const rn = O.reach(C, base, 'n', tN, o), rf = O.reach(C, Object.assign({}, base, rn.pose), 'f', tF, o, { ua: [-150, 30], fa: [-140, 6] });
-  const pose = Object.assign({}, base, rn.pose, rf.pose), R = O.hero(C, pose, o), qn = R.fist('n'), qf = R.fist('f');
-  P.ground(C, o.at[0], 200, 606, 0.5);
-  O.hero(C, pose, Object.assign({}, o, { hide: [...o.hide, 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] })).put();
-  // ---- the tail: off the lowest turn's front end, down the foe's front to the floor, along the floor to her, up to her
-  // far fist; between the fists a loop hangs; from the near fist the end hangs to the floor
-  const t0 = turns[2].a, yF = 598;
-  const tail = [t0, [t0[0] - 18, t0[1] + 40], [t0[0] - 40, yF - 6], [t0[0] - 110, yF], [qf[0] + 150, yF - 2], [qf[0] + 60, yF - 8], [qf[0] + 22, qf[1] + 80], qf];
-  C.raw(`<path d="${O.D(tail.slice(2, 6).map(q => [q[0], q[1] + 6]))}" fill="none" stroke="#000" stroke-width="10" opacity="0.35" filter="url(#soft)"/>`);
-  R.over(['upperarm_f', 'forearm_f', 'hand_f'], true);
-  S.rope(C, tail, 10, CORD);
-  const loop = [qf, O.lerp(qf, qn, 0.5).map((v, j) => v + (j ? 30 : 0)), qn], end = [qn, [qn[0] - 10, qn[1] + 60], [qn[0] - 2, qn[1] + 110], [qn[0] + 14, yF]];
-  S.rope(C, loop, 10, CORD); R.over(['hand_f'], true); S.rope(C, end, 10, CORD);
-  // knots along the cord: those on the floor still to come (dark); the one between her fists, being read now, lit, as is
-  // the turn on the foe it speaks of
-  for (const k of [0.2, 0.3, 0.5, 0.58, 0.8]) knotAt(tail, k, false);
-  knotAt(loop, 0.5, 2); for (const k of [0.4, 0.55, 0.8]) knotAt(end, k, false);
-  R.over(['upperarm_n', 'forearm_n', 'hand_n'], true);
-  if (process.env.OR_DBG) console.error(JSON.stringify({ tN, tF, qn, qf, dn: rn.d, df: rf.d, fb }));
+  const C = hy.card('or_reading_the_knots', { land: [420, 210] }), L = [570, 180], lit = '#e8ecdc'; const c = N.netLoft(C); N.netSwag(C, [-30, 60], [330, 96], 150, { seed: 4 }); N.netSwag(C, [760, 96], [1150, 40], 170, { seed: 6 });
+  const M = Y.foe(C, [[170, 740], [172, 620], [176, 500], [184, 390], [196, 320]], 1.16, 1, { L, lit, eyes: 'wide', seed: 5, head: -4, rimW: 4, glow: 0.12 });
+  const a = -58, g = [324, 408], u = [Math.cos(a / 57.3), Math.sin(a / 57.3)], kp = [g[0] + u[0] * 212, g[1] + u[1] * 212];
+  M.arm([124, 420], [150, 540], [286, 462], null); PV.halo(C, kp, 190, 0.5, '#d8b0ff'); W3.longSword(C, g, a, 430, { w: 26, lit: '#f8faf4', grip: 84 }); N.bladeTurns(C, kp, a, [-122, -95, 86, 113], 33, 25); N.reefKnot(C, kp, a + 90, 92, { w: 0.27, ends: [1.62, 1.16, 1.16, 1.62] }); { const Q = N.fr(kp, a + 90, 92); for (const [x, y, d] of [[-1.62, -0.26, 180], [-1.16, 0.26, 180], [1.16, -0.26, 0], [1.62, 0.26, 0]]) U.frayed(C, Q(x, y), a + 90 + d, 24, 9, 3, '#f0d8a0'); } M.grip([g[0] - u[0] * 44, g[1] - u[1] * 44], a, 1.0); M.arm([250, 420], [350, 500], [340, 424], null); M.grip([g[0] - u[0] * 8, g[1] - u[1] * 8], a, 1.05);
+  const o = { at: [850, 566], scale: 1.42, mirror: true, hide: ['hand_n'] }, wf = [588, 452], wn = [772, 424], R = O.orac(C, 'oracle_augur', { torso: 8, head: 10 }, o, { n: wn, f: wf }); K.lit(C, () => R.draw(), { dx: 7, dy: 5, rim: lit });
+  // the same knot, small, in a hand's length of twine
+  const m = [664, 368], kk = 0.46, hand = (w, tp, a2, sd, sk) => { const t = A3.gloveHand(C, [0, 0], a2, kk, { side: sd, fg: A3.PINCH }).P(170, -38), at = [tp[0] - t[0], tp[1] - t[1]]; return { at, draw: () => A3.gloveHand(C, at, a2, kk, { sk, side: sd, fg: A3.PINCH }).draw() }; };
+  PV.halo(C, m, 100, 0.6, '#d8b0ff'); N.reefKnot(C, m, 4, 30, { w: 0.3, ends: [1.9, 1.7, 1.9, 1.7] }); const F1 = hand(wf, [606, 366], -66, 1, '#a08a74'), F2 = hand(wn, [724, 372], 206, -1, '#b8a088'); N.LOG('kn ' + JSON.stringify([F1.at, F2.at, R.J('forearm_n'), R.F.J('forearm_n')].map(e => e.map(Math.round))));
+  N.cuffHand(C, R.F.J('forearm_n'), F1.at, 21, F1.draw, { lite: '#d8d0c0' }); N.cuffHand(C, R.J('forearm_n'), F2.at, 23, F2.draw, { lite: '#d8d0c0' });
   return C.svg();
 };
