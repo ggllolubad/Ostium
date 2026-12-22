@@ -1,57 +1,19 @@
 'use strict';
-// Stirrup Cup (al_war_tonics). Brew a Mead and a Quicksilver; improve flasks on the belt.
-// (The duelist drinks: the bulwark's closed helm has no mouth to drink through.)
-// Chain: the alchemist has filled a stirrup cup (the footless horn-shaped cup of the parting drink, that cannot be
-// set down and must be drunk off at one go) from his mead flask -> the duelist, armed to go, throws his head back and
-// drinks it off in one, the cup upended at his lips -> the alchemist stands behind his shoulder with the flask still
-// in his fist, watching it go down. One idea: the parting cup drunk off before the fight.
-// Stance BEHIND (1): the alchemist half hidden behind the duelist (who is nearer); his near fist at his
-// chest with the mead flask, elbow down; far arm hidden.
-// Anchor: the floor line (598) for both; the duelist's mouth (measured off his head's drawn outline) is the anchor for
-// the cup's rim; his near fist is solved to the point on the cup's body below the rim; the alchemist's fist is solved
-// to a point before his chest; the flask's neck is in that fist.
-// Layers: the alchemist (further) -> his flask -> his fist again -> the duelist (nearer, overlapping the alchemist's
-// front) -> the cup at the duelist's lips -> the duelist's fist again round it -> a last trickle at the corner of his
-// mouth.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, INK, smooth, poly } = K;
+// War Tonics, "Stirrup Cup" (repair 2026-12-21). Dawn at an inn door, the light coming in from the road. A parting drink: the duelist, ready to go,
+// lifts a two-handled silver cup in both hands -> across from him the Alchemist tops it up from a flask. Clear daylight between the two of them.
+// Layers: room, door, road -> duelist -> Alchemist -> cup -> pour -> flask -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_war_tonics', { land: [760, 200] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
-  // ---- the duelist, nearer, right of centre, head thrown back
-  const bsc = 0.9, bbase = { torso: -14, head: -44 }, bh = ['rapier', 'dagger'];
-  const B00 = A.hero(C, bbase, { cls: 'duelist', at: [680, 400], scale: bsc, hide: bh });
-  const blow = Math.max(B00.J('foot_n')[1], B00.J('foot_f')[1]) + 8, ob = { cls: 'duelist', at: [680, 400 + floorY - blow], scale: bsc, hide: bh };
-  const B0 = A.hero(C, bbase, ob), hb = B0.bbox('head');
-  // his mouth: on the front of his face, about two thirds down the head's drawn box (his head is tipped back)
-  const mouth = [hb[2] - 14, hb[1] + (hb[3] - hb[1]) * 0.66];
-  // the cup: rim at his lips, its point up and out (drunk off, upended); grip on its body below the rim
-  const cupS = 0.135, cupAng = -62 * Math.PI / 180, rimI = [214, 168], tipI = [777, 952], gripI = [470, 520];
-  const gL = Math.hypot(gripI[0] - rimI[0], gripI[1] - rimI[1]) * cupS;
-  const grip = [mouth[0] + Math.cos(cupAng) * gL + 6, mouth[1] + Math.sin(cupAng) * gL];
-  const bn = A.reach(C, bbase, 'n', grip, Object.assign({ bend: [-160, -30] }, ob), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const B = A.hero(C, bn.pose, ob), bf = B.fist('n');
-  // ---- the alchemist, further back, at the duelist's left shoulder
-  const asc = 0.8, abase = { torso: 2, head: 0 }, ah = ['flask', 'upperarm_f', 'forearm_f', 'hand_f'];
-  const A00 = A.hero(C, abase, { at: [455, 400], scale: asc, hide: ah }), alow = Math.max(A00.J('foot_n')[1], A00.J('foot_f')[1]) + 8;
-  const oa = { at: [455, 400 + floorY - alow - 14], scale: asc, hide: ah }, A0 = A.hero(C, abase, oa), ash = A0.J('upperarm_n');
-  const an = A.reach(C, abase, 'n', [ash[0] + 84, ash[1] + 70], Object.assign({ bend: [-160, -40] }, oa), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, an.pose, oa), nf = R.fist('n');
-  require('fs').appendFileSync(dbg, `stirrup mouth ${mouth.map(Math.round)} grip ${grip.map(Math.round)} bf ${bf.map(Math.round)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} an ${an.d.toFixed(1)}\n`);
-  // ---- draw, back to front
-  P.ground(C, R.J('pelvis')[0], 160, floorY - 8, 0.4);
-  R.put();
-  // the mead flask in his fist, held by its neck, uncorked, a bead of mead at the lip
-  const fk = 1.15, fmouth = [nf[0] + 2, nf[1] - 22 * fk];
-  A.flask(C, fmouth, fk, { liq: '#c8902a', level: fmouth[1] + 70 * fk, cork: false });
-  R.over(['hand_n']);
-  A.bead(C, [fmouth[0] + 8, fmouth[1] + 4], 4, [0.3, 1], { body: '#d8a040', core: '#fff0c0', shade: '#6a4008' });
-  P.ground(C, B.J('pelvis')[0], 220, floorY + 4, 0.55);
-  B.put();
-  // the stirrup cup: rim at his lips, upended, his fist round its body
-  A.hold(C, 'al_war_tonics', rimI, tipI, mouth, cupAng * 180 / Math.PI, Math.hypot(tipI[0] - rimI[0], tipI[1] - rimI[1]) * cupS);
-  B.over(['hand_n']);
-  // the last of it: a trickle from the corner of his mouth into his beard
-  A.run(C, [mouth[0] - 6, mouth[1] + 8], 26, 3, '#c8902a');
+  const C = hy.card('al_war_tonics', { land: [560, 240] }), r = PV.rng11(5); A.innDoor(C, { x: 570 });
+  const cup = [508, 262], o1 = { cls: 'duelist', at: [270, 420], scale: 1.18, hide: ['rapier', 'dagger'] }, D = A.fig(C, { torso: 2, head: 0, thigh_n: 8, thigh_f: -14 }, o1, { n: [cup[0] - 62, cup[1] - 8], f: [cup[0] + 50, cup[1] - 12] }), o2 = { at: [890, 440], scale: 1.12, mirror: true, hide: ['flask', 'apron'] }, m = [532, 176], gp = [m[0] + 62, m[1] - 44], R = A.fig(C, { torso: 4, head: 6, thigh_n: 6, thigh_f: -12 }, o2, { n: gp, f: [800, 440] });
+  PV.log('al_war_tonics', `D ${D.dn} ${D.df} R ${R.dn} head ${D.bbox('head').map(Math.round)} ${R.bbox('head').map(Math.round)}`); for (const q of [[270, 606], [890, 606]]) C.raw(`<ellipse cx="${q[0]}" cy="${q[1]}" rx="150" ry="16" fill="#000" opacity="0.5" filter="url(#soft)"/>`);
+  K.lit(C, () => D.draw(), { dx: 7, dy: 3, rim: '#ffe0b0' }); K.lit(C, () => R.draw(), { dx: -7, dy: 3, rim: '#ffe0b0' }); D.top(['forearm_f', 'hand_f']);
+  // the cup: a deep silver bowl on a foot, chased band, two ear handles
+  const SV = { col: '#a8acb0', dark: '#2a2e34', lite: '#ffffff', w: 3.6, lx: 1 }; PV.halo(C, cup, 110, 0.4, '#fff0d0'); for (const s of [-1, 1]) A.tube(C, [[cup[0] + s * 40, cup[1] - 34], [cup[0] + s * 66, cup[1] - 40], [cup[0] + s * 70, cup[1] - 4], [cup[0] + s * 34, cup[1] + 20]], 10, 9, SV);
+  A.lathe(C, [cup[0], cup[1] + 74], [[0, 36], [8, 34], [16, 12], [34, 10], [42, 16]], Object.assign({ e: 0.24 }, SV)); const v = A.lathe(C, [cup[0], cup[1] + 34], [[0, 14], [14, 36], [42, 48], [82, 52], [90, 56]], Object.assign({ e: 0.26, top: 'open', inside: '#4a2a14' }, SV)); A.seam(C, v, 58, { nr: 0, groove: '#3a4048', lip: '#ffffff' }); A.seam(C, v, 34, { nr: 0, groove: '#3a4048', lip: '#ffffff' }); for (let i = 0; i < 9; i++) { const q = v.at(46, -0.84 + i * 0.21); C.raw(`<path d="M${f(q[0] - 5)},${f(q[1])}q5,-9 10,0q-5,7 -10,0Z" fill="#e8ecf0" stroke="#3a4048" stroke-width="1.6"/>`); } const t = v.top; C.raw(`<ellipse cx="${t.c[0]}" cy="${t.c[1] + 2}" rx="46" ry="10" fill="#c8843a"/><path d="M${t.c[0] - 32},${t.c[1] + 2}q28,-8 60,-2" stroke="#fff0c0" stroke-width="3" fill="none" opacity="0.8"/>`);
+  // the pour: a thin amber rope, a little splash; then the flask
+  { const q = PV.curve([[m[0], m[1]], [m[0] - 12, m[1] + 8], [t.c[0] + 6, m[1] + 32], [t.c[0] + 4, t.c[1]]], 24), U = [], V = []; q.forEach((p, i) => { const z = 5.4 - 2.2 * Math.sin(i / 24 * 3.14) + Math.sin(i) * 0.6; U.push([p[0] - z, p[1]]); V.unshift([p[0] + z, p[1]]); }); const d = smooth([...U, ...V], true, 0.8); C.raw(`<path d="${d}" fill="#d8923c" stroke="#4a2a0c" stroke-width="2.4"/><path d="${smooth(U.slice(3, 22).map(p => [p[0] + 3, p[1]]), false)}" stroke="#fff4cc" stroke-width="2.2" fill="none"/>`); A.gobs(C, [[t.c[0] - 10, t.c[1] - 9, 3, -2.4, 1.4], [t.c[0] + 20, t.c[1] - 12, 3.4, -0.7, 1.4], [t.c[0] + 8, t.c[1] - 20, 2.4, -1.5, 1.4]], { body: '#d8923c', lite: '#fff4cc', deep: '#4a2a0c' }); }
+  const dv = [m[0] - gp[0], m[1] - gp[1]], l = Math.hypot(...dv), u = [dv[0] / l, dv[1] / l]; A.glassVessel(C, [m[0] - u[0] * 176, m[1] - u[1] * 176], Math.atan2(u[1], u[0]) * 57.3 + 90, [[0, 40], [12, 56], [48, 62], [84, 46], [106, 21], [164, 17], [176, 23]], { tint: '#d8a050', far: '#4a2a10', rimDark: '#22120a', lite: '#fff8e0', w: 4, inside: C2 => C2.raw('<path d="M-80,-30L80,-96V-220H-80Z" fill="#c8843a" opacity="0.85"/><path d="M-70,-36L70,-92" stroke="#ffe8b0" stroke-width="4"/>') });
+  R.top(['hand_n']); D.top(['hand_n', 'hand_f']);
   return C.svg();
 };

@@ -1,44 +1,25 @@
 'use strict';
-// Brine Jar. Chain: the alchemist, bent into the follow-through of an overarm throw (arm down and across, back foot
-// trailing), has flung the waxed jar of boiled brine -> it has burst on the front of the middle foe's hood: its glazed
-// sherds fly out of the burst -> the brine goes up in a crown and comes down over the struck foe (3 Water: it stands
-// drenched, the sheet running down its cloak) -> two bodies of it sling out to either side and come down on the hoods of
-// the foes beside it (1 Water each).
-// Anchor: the burst is on the middle foe's own hood outline; each slung body ends on a neighbour's measured crown.
-// Layers, back to front: the two neighbours -> the struck foe -> the wet lying on all three (clipped to each foe) ->
-// the slung bodies and the crown -> the sherds -> the alchemist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Brine Jar (repair 2026-12-21). A ship's deck under way. He has come up behind the big foe and brings a great stoneware jar down on its hood in both
+// hands -> it breaks there: the shoulders and neck of it still in his fists, big curved sherds flying -> the brine bursts out sideways, over the foe on
+// either hand. (Water to the target and the foes beside it.)
+// 3D: he stands behind the middle foe, facing left; the two others flank it, one near us at the right, one a pace back at the left.
+// Layers: deck -> far foe -> him -> middle foe -> water both ways -> near foe -> sherds -> jar neck, fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
+const WC = { body: '#86b6bc', lite: '#f4fefc', deep: '#1c444e' };
 module.exports = () => {
-  const C = hy.card('fl_brinejar', { land: [770, 200] });
-  P.inkDefs(C);
-  const FL = hy.foe(C, 'cower', { at: [530, 612], h: 372, back: true });
-  const FR = hy.foe(C, 'stand', { at: [1016, 612], h: 384, back: true });
-  const F = hy.foe(C, 'recoil', { at: [776, 612], h: 430 });
-  const mid = (a, b, t = 0.5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const hit = mid(F.outline[6], F.outline[7], 0.55);          // the upper front of its hood, measured from its outline
-  // the wet lying on them
-  A.drench(C, F, [F.top[0], F.top[1] - 4], 150, { runs: 6, drips: 2 });
-  A.drench(C, FL, [FL.top[0], FL.top[1] - 2], 60, { runs: 3, drips: 1 });
-  A.drench(C, FR, [FR.top[0], FR.top[1] - 2], 64, { runs: 3, drips: 1 });
-  // the two bodies slung out sideways off the burst, each ending on a neighbour's crown
-  const arc = (p, b, h, n = 6) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n; pts.push([p[0] + (b[0] - p[0]) * t, p[1] + (b[1] - p[1]) * t - Math.sin(Math.PI * t) * h]); } return pts; };
-  A.slosh(C, arc([hit[0] - 26, hit[1] - 30], [FL.top[0] + 8, FL.top[1] + 14], 120), 50, { fingers: 4, drops: 3, head: 0.55, fan: 0.9 });
-  A.slosh(C, arc([hit[0] + 40, hit[1] - 34], [FR.top[0] + 16, FR.top[1] + 2], 130), 46, { fingers: 3, drops: 2, head: 0.6, fan: 0.8, flen: 0.9 });
-  // the crown of the burst, up and a little on along the throw
-  A.burst(C, [hit[0] + 4, hit[1] - 6], 128, { dir: -Math.PI / 2 + 0.12, spread: 3.3, n: 8, drops: 4 });
-  // the jar's sherds flying out of the burst: its neck, rim and one handle whole (so it reads as the jar), thrown up and
-  // back; pieces of its glazed belly out to the sides, each a different shape
-  const id = 'fl_brinejar';
-  A.shard(C, id, [[330, -10], [700, -10], [860, 150], [900, 300], [700, 330], [640, 250], [520, 300], [400, 240], [300, 260], [280, 100]], [560, 150], [hit[0] - 70, hit[1] - 108], -38, 0.15, { body: '#d8c8a8', band: 18, filter: null });
-  for (const [dx, dy, a, k, v] of [[-112, 8, -30, 1.0, 0], [104, -96, 40, 0.9, 1], [34, -152, 160, 0.72, 2], [-30, 64, 100, 0.6, 1]]) A.sherd(C, [hit[0] + dx, hit[1] + dy], a, k, { v });
-  // the alchemist in the follow-through: bent forward over his front leg, the throwing arm down and across, the other back
-  const hs = 0.9, hat = [200, 598 - 262 * hs], hb = { torso: 32, head: -24, thigh_f: -30, shin_f: 26, thigh_n: 16, shin_n: 4, upperarm_n: 52, forearm_n: 10 }, ho = { at: hat, scale: hs, hide: ['flask'], hand: 'hand_f' };
-  const hbest = A.reach(C, hb, 'f', [hat[0] + 226, hat[1] + 64], ho, { ua: [-180, 180, 5], fa: [-150, 60, 5] });
-  const RH = A.hero(C, hbest.pose, ho), fist = RH.fist('f'), shd = RH.J('upperarm_f');
-  P.ground(C, hat[0] + 10, 150, 600, 0.45);
-  // the line the jar took: from where his hand let go, high in front of him, over the near foe and down onto the hood
-  P.dry(C, arc([shd[0] + 70, shd[1] - 96], [hit[0] - 74, hit[1] - 40], 84, 8), 5, C.pal[3], { dry: 1, body: false, op: 0.42, bristles: 3 });
-  RH.put();
-  RH.over(['upperarm_f', 'forearm_f', 'hand_f']);   // the throwing arm comes down across the front of his coat
+  const C = hy.card('fl_brinejar', { land: [540, 260] }), L = [560, 80], lit = '#f0f0dc', r = PV.rng11(6); A.shipDeck(C, {});
+  const F1 = { spine: [[176, 640], [178, 540], [172, 440], [146, 360], [116, 330]], k: 0.86, face: 1, head: 0, L, lit, eyes: 'wide', seed: 5, glow: 0.24, near: { el: [250, 420], wr: [256, 312], hand: 'open', sh: [178, 408] }, far: { el: [90, 470], wr: [66, 556], hand: 'open', sh: [140, 402] } }; PV.cloak(C, F1);
+  const F = { spine: [[540, 800], [544, 690], [546, 580], [538, 476], [522, 430]], k: 1.24, face: -1, head: 20, L, lit, eyes: 'shut', seed: 9, glow: 0.26, nearTop: true, near: { el: [404, 600], wr: [356, 510], hand: 'open', sh: [490, 536] }, far: { el: [680, 620], wr: [728, 540], hand: 'open', sh: [596, 532] } }, M = PV.cloakAt(C, F), top = M.H(-20, -168); 
+  const jr = [top[0] + 26, top[1] - 12], o = { at: [jr[0] + 246, 410], scale: 1.24, mirror: true, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 26, head: 0 }, o, { n: [jr[0] + 74, jr[1] - 66], f: [jr[0] - 62, jr[1] - 78] }); PV.log('fl_brinejar', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)}`); K.lit(C, () => R.draw());
+  PV.halo(C, [500, 400], 280, 0.35, '#f0f4e4'); PV.cloak(C, F);
+  // out of the breaking jar, down over the hood, and away to either side
+  const sh = (p, W, sd, t = 4, len = 1.4) => A.slopSheet(C, p, W, [], Object.assign({ seed: sd, tongues: t, len, op: 0.9 }, WC)); sh([[top[0] + 10, top[1] - 6], [top[0] - 70, top[1] - 4], [330, 288], [246, 336]], [34, 46, 42, 24], 6); sh([[top[0] + 8, top[1] - 2], [top[0] + 110, top[1] + 8], [720, 330], [830, 392]], [34, 44, 42, 24], 9);
+  A.slopSheet(C, [[top[0] - 40, top[1] + 2], [top[0] - 66, top[1] + 60], [top[0] - 76, top[1] + 128]], [26, 24, 16], [], Object.assign({ seed: 12, tongues: 3, len: 1.8, op: 0.88 }, WC)); A.slopSheet(C, [[top[0] + 40, top[1] + 4], [top[0] + 74, top[1] + 70], [top[0] + 88, top[1] + 150]], [30, 26, 18], [], Object.assign({ seed: 15, tongues: 3, len: 1.8, op: 0.88 }, WC)); A.froth(C, [top[0] - 60, top[1] + 6], [top[0] + 70, top[1] + 4], 44, 380, { seed: 6 });
+  const F3 = { spine: [[944, 760], [936, 650], [924, 550], [938, 456], [968, 420]], k: 1.06, face: 1, head: 6, L, lit, eyes: 'wide', seed: 14, glow: 0.26, nearTop: true, near: { el: [850, 520], wr: [838, 408], hand: 'open', sh: [904, 510] }, far: { el: [1050, 540], wr: [1086, 620], hand: 'open', sh: [972, 508] } }; PV.cloak(C, F3);
+  A.gobs(C, [[210, 300, 11, 2.7, 1.5], [170, 340, 8, 2.4, 1.5], [246, 390, 7, 2, 1.5], [140, 290, 6, 2.9, 1.5], [196, 420, 6, 1.9, 1.4], [300, 220, 7, 3.4, 1.5], [860, 360, 11, 0.6, 1.5], [906, 396, 9, 0.8, 1.5], [800, 270, 7, 0, 1.5], [880, 310, 6, 0.4, 1.5], [840, 470, 6, 1.1, 1.4], [956, 372, 6, 0.6, 1.4], [700, 230, 6, -0.4, 1.4], [430, 206, 6, -2.4, 1.4], [580, 196, 5, -1, 1.4]], WC); PV.wetRuns(C, [168, 430], [[-26, 80, 8], [2, 110, 9], [28, 74, 7]], 5); PV.wetRuns(C, [930, 540], [[-24, 60, 8], [8, 50, 9]], 7);
+  // the jar: its neck and shoulder still whole in his hands, broken off in a jagged ring, big pieces of the belly going
+  const JP = { col: '#9a8a72', dark: '#2c241a', lite: '#f0e4c8' }, a = -16; C.g(`translate(${jr[0]},${jr[1] - 20}) rotate(${a})`, C2 => { const id = 'jb' + C.id_(); C2.def ? 0 : 0; C.def(`<clipPath id="${id}"><path d="M-140,40L-104,2L-78,24L-44,-6L-14,20L22,-4L52,22L84,-2L112,20L140,-6V-200H-140Z"/></clipPath>`); C2.raw(`<g clip-path="url(#${id})">`); const v = A.lathe(C2, [0, 60], [[0, 96], [50, 112], [96, 96], [126, 52], [140, 44], [160, 46], [168, 56]], Object.assign({ e: 0.24, lx: 1, top: 'open', inside: '#1c2a2c', w: 4.6 }, JP)); for (const [h, c0, w0] of [[104, '#4a5a78', 9], [92, '#4a5a78', 4]]) C2.raw(`<path d="M${v.ring(h).map(p => p.map(f).join(',')).join('L')}" stroke="${c0}" stroke-width="${w0}" fill="none" opacity="0.8"/>`); C2.raw(`</g><path d="M-104,2L-78,24L-44,-6L-14,20L22,-4L52,22L84,-2L104,14" stroke="${INK}" stroke-width="11" fill="none" stroke-linejoin="round"/><path d="M-104,2L-78,24L-44,-6L-14,20L22,-4L52,22L84,-2L104,14" stroke="#d8b890" stroke-width="5.4" fill="none" stroke-linejoin="round"/>`); });
+  for (const [x, y, an, R1, v] of [[-120, -20, -30, 50, 0], [138, 24, 34, 46, 1], [-64, 44, 200, 30, 2], [80, 62, 80, 34, 0], [-190, 60, 120, 27, 1], [230, 30, -10, 26, 2], [180, 116, 150, 23, 1], [-150, -104, 40, 21, 2], [-226, -30, 250, 17, 0]].map(([x, y, q, R1, v]) => [top[0] + x, top[1] + y, q, R1, v])) R1 > 40 ? A.jarSherd(C, [x, y], an, R1, Object.assign({ v }, JP)) : A.sherd(C, [x, y], an, R1 / 26, { v, glaze: '#9a8a72' });
+  R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
 };

@@ -1,37 +1,25 @@
 'use strict';
-// Small Beer. Chain: the alchemist, between blows, lifts the pewter tankard by its handle in his far fist -> the lid is off it and the head
-// stands high -> he tips it to his mouth, head back, and
-// drinks; the froth stands over the rim and runs down the side at his lips -> the other hand hangs loose at his side:
-// the ease of it (heals 3, sheds 3 stress).
-// Anchors: the near point of the tankard's rim is placed on the rig's own mouth point; the far fist is solved onto the
-// tankard's handle.
-// Layers: the alchemist -> the tankard's body (the cut-out below its rim line) -> its open mouth and the froth -> his fist over the handle -> drops.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Small Beer (repair 2026-12-21). A camp under trees, late. The bulwark has sat down on a log with his helmet still on and his door leant on a tree,
+// and holds out his mug -> the Alchemist, on one knee by the stump, has his hand on the tap of a small keg -> the beer runs, the mug foams over. Quiet.
+// (An ally heals and calms.) Layers: wood, tree, door -> log, bulwark -> Alchemist -> stump, keg -> mug, beer -> fists -> camp fire near us.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('fl_draught', { land: [540, 200] });
-  P.inkDefs(C);
-  const at = [372, 540], scale = 1.16, base = { head: -16, torso: -3 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), mouth = R0.mouth();
-  // the tankard: the near point of its rim at his lips, tipped toward him, its foot up and away
-  const id = 'fl_draught', s = 0.158, a = -48, ip = [150, 100], cp = [mouth[0] + 7, mouth[1] + 1], W = A.at(ip, cp, a, s);
-  const best = A.reach(C, base, 'f', W([968, 540]), o, { ua: [-60, 90, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, best.pose, o);
-  R.put();
-  const rim = [[150, 84], [300, 114], [500, 142], [790, 164]];
-  A.shard(C, id, [[-20, 92], ...rim, [1100, 162], [1100, 1100], [-20, 1100]], ip, cp, a, s, { body: '#cfd2d4', band: 0.01, filter: 'url(#fig)' });
-  A.inImg(C, ip, cp, a, s, C2 => {
-    // the open mouth: the dark inside, the far wall catching the light, the beer's head filling it
-    C2.raw(`<path d="M150,96C300,56 610,86 790,166C620,214 330,174 150,96Z" fill="#33210f" stroke="${INK}" stroke-width="10"/><path d="M300,86C460,84 640,112 760,160" fill="none" stroke="#e8eaec" stroke-width="9" opacity="0.5"/>`);
-    // the froth: heaped above the rim in lumps, slumping over the lip at his mouth and running down the pewter
-    C2.cel(smooth([[136, 104], [170, 44], [248, 62], [316, 14], [410, 66], [500, 40], [590, 104], [690, 118], [780, 168], [640, 192], [420, 172], [240, 152]], true, 0.6), '#f4ecd8', { w: 9, shadow: poly([[100, 136], [800, 136], [800, 220], [100, 220]]), sh: 'rgba(120,90,40,0.3)', hatch: 0.1, light: poly([[180, 50], [500, 38], [520, 80], [200, 90]]), rough: false });
-    C2.cel(smooth([[122, 92], [176, 122], [160, 250], [182, 400], [150, 470], [112, 440], [92, 300], [64, 164]], true, 0.6), '#efe6d0', { w: 8, shadow: poly([[110, 240], [200, 240], [200, 480], [110, 480]]), sh: 'rgba(120,90,40,0.3)', hatch: 0.1, rough: false });
-    for (const [x, y, r] of [[230, 100, 17], [372, 76, 12], [470, 112, 19], [300, 130, 9], [585, 134, 13], [140, 330, 10]]) C2.raw(`<circle cx="${x}" cy="${y}" r="${r}" fill="#fbf6e8" stroke="#a89878" stroke-width="4.5"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.25}" fill="#ffffff"/>`);
-    // froth going over the far side of the rim too, and a run of it down the pewter under the handle
-    C2.cel(smooth([[690, 150], [760, 136], [806, 168], [800, 250], [816, 360], [786, 420], [758, 380], [764, 260], [742, 200]], true, 0.6), '#efe6d0', { w: 8, shadow: poly([[770, 150], [830, 150], [830, 430], [770, 430]]), sh: 'rgba(120,90,40,0.3)', hatch: 0.1, rough: false });
-  });
-  R.over(['hand_f']);
-  // beer run from the corner of his mouth into his beard
-  A.bead(C, [mouth[0] - 6, mouth[1] + 26], 3.2, [0, 1], { body: '#e8dcb8', core: '#ffffff', shade: '#8a7a50' }); A.bead(C, [mouth[0] + 3, mouth[1] + 46], 2.2, [0, 1], { body: '#e8dcb8', core: '#ffffff', shade: '#8a7a50' });
+  const C = hy.card('fl_draught', { land: [560, 420] }), r = PV.rng11(5), lit = '#ffcf90'; PV.woods(C, { gy: 456, L: [600, 330], lit: '#c89858', mist: '#4a3c2c', dark: '#0f0d0c', seed: 11, near: [] }); C.raw('<rect x="-10" y="-10" width="1140" height="640" fill="#0a0c14" opacity="0.28"/>'); PV.halo(C, [600, 470], 460, 0.6, '#ff9a48');
+  // the tree at the right with his door against it
+  const W = (b, s) => ({ pal: { base: b, dark: '#0e0906', lite: '#7a6048', edge: lit }, t: 14, grain: 14, seed: s }); PV.fbar(C, [[1072, -20], [1060, 520]], 112, W('#3c2e22', 4)); { const D = q => 'M' + q.map(p => p.map(f).join(',')).join('L') + 'Z', q = [[976, 190], [1078, 176], [1108, 524], [1000, 536]], at = (u, v) => { const a = [q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1] + (q[1][1] - q[0][1]) * u], b = [q[3][0] + (q[2][0] - q[3][0]) * u, q[3][1] + (q[2][1] - q[3][1]) * u]; return [a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v]; }; for (let i = 0; i < 4; i++) C.cel(D([at(i / 4 + 0.01, 0), at((i + 1) / 4 - 0.01, 0), at((i + 1) / 4 - 0.01, 1), at(i / 4 + 0.01, 1)]), ['#6a4c30', '#5c4028', '#6e5034', '#523822'][i], { w: 3.4, tone: 0.3, hatch: 0.18 }); for (const v of [0.12, 0.5, 0.88]) { PV.fbar(C, [at(-0.03, v), at(1.03, v)], 20, { seed: v * 10 }); for (const u of [0.12, 0.38, 0.62, 0.88]) C.raw(`<circle cx="${f(at(u, v)[0])}" cy="${f(at(u, v)[1])}" r="4.4" fill="#8a8680" stroke="${INK}" stroke-width="2"/>`); } }
+  A.seatLog(C, [742, 548], [1010, 536], 62, {});
+  // the bulwark, sat back, helm on, mug out before him
+  const mug = [604, 418], ob = { cls: 'bulwark', at: [858, 470], scale: 1.0, mirror: true, hide: ['mace', 'door', 'upperarm_f', 'forearm_f', 'hand_f'] }, B = A.fig(C, { torso: -4, head: 12, thigh_n: -78, shin_n: 74, thigh_f: -70, shin_f: 56 }, ob, { n: [mug[0] + 54, mug[1] - 6] }); K.lit(C, () => B.draw(), { dx: -7, dy: 4, rim: lit });
+  // the Alchemist, one knee down, at the tap
+  const tap = [540, 356], o = { at: [262, 446], scale: 1.0, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 14, head: 4, thigh_n: 12, shin_n: 82, thigh_f: -84, shin_f: 86 }, o, { n: [tap[0] - 14, tap[1] - 40], f: [404, 300] }); PV.log('fl_draught', `B ${B.dn} R ${R.dn} ${R.df} heads ${B.bbox('head').map(Math.round)} ${R.bbox('head').map(Math.round)}`); C.raw('<ellipse cx="280" cy="600" rx="190" ry="15" fill="#000" opacity="0.55" filter="url(#soft)"/>'); K.lit(C, () => R.draw(), { dx: 7, dy: 4, rim: lit });
+  // stump and keg
+  C.raw('<ellipse cx="446" cy="560" rx="130" ry="18" fill="#000" opacity="0.6" filter="url(#soft)"/>'); const st = A.lathe(C, [446, 556], [[0, 100], [16, 92], [60, 87], [120, 85]], { e: 0.24, col: '#4e3a28', dark: '#120b07', lite: '#a07c54', lx: 1, top: 'flat', bounce: '#ff8a30' }); for (let i = 0; i < 18; i++) { const u = -0.95 + r() * 1.9, h0 = r() * 60, h1 = h0 + 24 + r() * 40; C.raw(`<path d="M${st.at(h0, u).map(f)}Q${st.at((h0 + h1) / 2, u + 0.05 - r() * 0.1).map(f)} ${st.at(h1, u + 0.03).map(f)}" stroke="#120b07" stroke-width="${f(2 + r() * 3)}" fill="none" opacity="0.6"/>`); } for (const k of [0.8, 0.55, 0.28]) C.raw(`<ellipse cx="446" cy="436" rx="${84 * k}" ry="${20 * k}" fill="none" stroke="#5a3e24" stroke-width="2.4" opacity="0.8"/>`);
+  { const kc = [444, 352], a = [kc[0] - 74, kc[1] + 2], b = [kc[0] + 62, kc[1] - 2], WD = { col: '#8a623c', dark: '#24140a', lite: '#e0b080', w: 4, lx: 1 }; A.tube(C, [[kc[0] - 92, kc[1]], [kc[0] - 40, kc[1]], [kc[0] + 40, kc[1]], [kc[0] + 74, kc[1]]], 122, 122, WD); for (const y of [-44, -26, -6, 16, 36]) C.raw(`<path d="M${kc[0] - 90},${kc[1] + y * 0.9}Q${kc[0] - 8},${kc[1] + y * 1.24} ${kc[0] + 72},${kc[1] + y * 0.9}" stroke="#24140a" stroke-width="3" fill="none" opacity="0.7"/>`); for (const x of [-70, -30, 20, 52]) C.raw(`<path d="M${kc[0] + x},${kc[1] - 62}q16,62 0,124" stroke="${INK}" stroke-width="17" fill="none"/><path d="M${kc[0] + x},${kc[1] - 62}q16,62 0,124" stroke="#6a6258" stroke-width="11" fill="none"/><path d="M${kc[0] + x + 3},${kc[1] - 56}q15,56 1,110" stroke="#ffe0b0" stroke-width="2.2" fill="none" opacity="0.6"/>`); C.raw(`<ellipse cx="${kc[0] + 74}" cy="${kc[1]}" rx="19" ry="60" fill="#a87c4e" stroke="${INK}" stroke-width="4"/><path d="M${kc[0] + 68},${kc[1] - 50}V${kc[1] + 50}M${kc[0] + 80},${kc[1] - 50}V${kc[1] + 50}" stroke="#4a2e18" stroke-width="2.4"/>`); for (const x of [-60, 46]) C.cel(`M${kc[0] + x - 20},${kc[1] + 86}l6,-34h28l6,34Z`, '#4e3a28', { w: 3.4, tone: 0.3, hatch: 0.1 }); }
+  const BR = { col: '#b88c44', dark: '#2e1e0a', lite: '#ffe8ac', w: 3 }; A.tube(C, [[516, 366], [548, 366], [568, 370], [572, 388]], 15, 13, BR); A.tube(C, [[tap[0] + 2, 362], [tap[0] + 2, 336]], 10, 9, BR); A.tube(C, [[tap[0] - 20, 332], [tap[0] + 24, 330]], 12, 11, BR);
+  // the mug: staved wood with a pewter band, foam up over its lip and down one side
+  C.raw(`<path d="M572,388Q573,398 ${mug[0] - 26},${mug[1] - 22}" stroke="#4a2a0c" stroke-width="13" fill="none"/><path d="M572,388Q573,398 ${mug[0] - 26},${mug[1] - 22}" stroke="#d8923c" stroke-width="8.6" fill="none"/><path d="M570,388Q571,398 ${mug[0] - 28},${mug[1] - 22}" stroke="#fff0c0" stroke-width="2.4" fill="none"/>`); A.tube(C, [[mug[0] + 32, mug[1] - 10], [mug[0] + 62, mug[1] - 14], [mug[0] + 66, mug[1] + 26], [mug[0] + 34, mug[1] + 40]], 13, 12, { col: '#7a5636', dark: '#1e1208', lite: '#d8a870', w: 3.4 }); const mv = A.lathe(C, [mug[0], mug[1] + 60], [[0, 44], [8, 45], [70, 39], [82, 40]], { e: 0.26, col: '#8a6440', dark: '#22140a', lite: '#e0b480', lx: 1, top: 'open', inside: '#3a2010' }); for (const u of [-0.7, -0.3, 0.12, 0.52, 0.84]) C.raw(`<path d="M${mv.at(2, u).map(f)}L${mv.at(80, u).map(f)}" stroke="#22140a" stroke-width="2.4" opacity="0.7"/>`); for (const h of [14, 62]) C.raw(`<path d="M${mv.ring(h).map(p => p.map(f).join(',')).join('L')}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${mv.ring(h).map(p => p.map(f).join(',')).join('L')}" stroke="#a8a498" stroke-width="7" fill="none"/>`);
+  C.raw(`<path d="${smooth([[mug[0] - 44, mug[1] - 16], [mug[0] - 36, mug[1] - 34], [mug[0] - 12, mug[1] - 42], [mug[0] + 16, mug[1] - 40], [mug[0] + 38, mug[1] - 30], [mug[0] + 44, mug[1] - 14], [mug[0] + 22, mug[1] - 8], [mug[0] - 4, mug[1] - 6], [mug[0] - 16, mug[1] + 2], [mug[0] - 22, mug[1] + 24], [mug[0] - 30, mug[1] + 26], [mug[0] - 34, mug[1] + 2]], true, 0.85)}" fill="#f8ecd0" stroke="#4a3418" stroke-width="3"/>`); A.froth(C, [mug[0] - 30, mug[1] - 20], [mug[0] + 32, mug[1] - 18], 16, 130, { seed: 4, lite: '#ffffff', mid: '#e8d4a8' }); B.top(['hand_n']); R.top(['hand_n']); R.top(['hand_f']);
+  // the camp fire, near us, low
+  C.raw('<ellipse cx="700" cy="604" rx="120" ry="14" fill="#0a0605" opacity="0.7" filter="url(#soft)"/>'); for (const [a, b] of [[[630, 604], [760, 584]], [[650, 582], [772, 606]]]) PV.fbar(C, [a, b], 20, W('#3a2416', a[0])); A.blazeAlong(C, [[650, 596], [690, 590], [730, 592], [756, 598]], 84, 44, { n: 16, seed: 6, lean: 3, spread: 18, stops: [[0, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] }); for (let i = 0; i < 12; i++) PV.fleck(C, [640 + r() * 140, 300 + r() * 240], 1.4 + r() * 1.8, [0.2, -1], 3);
   return C.svg();
 };
-function DLs(pp, close = true) { return 'M' + pp.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L') + (close ? 'Z' : ''); }

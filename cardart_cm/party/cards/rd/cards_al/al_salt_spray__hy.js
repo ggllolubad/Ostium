@@ -1,30 +1,24 @@
 'use strict';
-// Salt Spray. Chain: the alchemist flings the scallop of wet sea salt backhand, his near arm out level along the
-// cast -> the brine leaves the shell's far rim in one wide flat body, salt crystals flying in it -> it breaks on the
-// chest of the foe in front (3 Water) -> and goes on past its shoulder onto the hood of the foe behind it (2 Water).
-// Anchors: the shell's foot is in the rig's measured near fist; the brine starts at the far point of the shell's rim
-// (a point of the cut-out) and ends on a point of the front foe's outline; the second body ends on the rear foe's crown.
-// Layers: rear foe -> front foe -> wet on both (clipped) -> the two bodies of brine, crystals -> the alchemist -> shell -> fist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Salt Spray (repair 2026-12-21). A harbour quay, a hull moored behind. He has dropped into a wide brace with a big brass hand-squirt, one fist
+// round the barrel, the other driving the plunger home -> a hard jet of brine takes the near foe in the breast, breaks round it on both sides and
+// soaks the one behind. Salt crusts the brass. (Water to the target and the one behind it.)
+// Layers: quay, hull -> foe behind -> water that has gone past -> near foe -> jet and its break -> him -> squirt -> fists -> bollard.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
+const WC = { body: '#8abac4', lite: '#f4fefe', deep: '#1e4654' };
 module.exports = () => {
-  const C = hy.card('al_salt_spray', { land: [770, 270] });
-  P.inkDefs(C);
-  const FB = hy.foe(C, 'stand', { at: [1010, 612], h: 404, back: true });
-  const F = hy.foe(C, 'recoil', { at: [786, 612], h: 446 }), hit = A.lerp2(F.shoulder, F.front, 0.35);
-  const scale = 0.9, at = [186, 598 - 262 * scale], base = { torso: 8, head: -2, thigh_f: -16, shin_f: 12, thigh_n: 14, shin_n: 4, upperarm_f: 150, forearm_f: 30 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  const best = A.reach(C, base, 'n', [at[0] + 176, at[1] - 150], o, { ua: [-180, 180, 4], fa: [-150, 40, 4] });
-  const R = A.hero(C, best.pose, o), fist = R.fist('n');
-  const id = 'al_salt_spray', H = A.hold(C, id, [110, 1000], [620, 330], fist, -10, 116, { skip: true }), rimP = H.at([960, 250]);
-  A.drench(C, F, [hit[0] + 46, hit[1] - 20], 120, { runs: 4, drips: 1, wide: 0.9 });
-  A.drench(C, FB, [FB.top[0], FB.top[1]], 60, { runs: 3, drips: 1 });
-  A.slosh(C, [H.at([820, 300]), ...A.arc(rimP, [hit[0] - 4, hit[1]], 74).slice(1)], 62, { fingers: 5, drops: 3, head: 0.5, fan: 1.5, start: 0.3, flen: 1.0, sag: 0.45 });
-  A.slosh(C, A.arc([hit[0] + 14, hit[1] - 96], [FB.top[0] - 8, FB.top[1] + 4], 90), 38, { fingers: 3, drops: 2, head: 0.42, fan: 0.9, tear: 1, start: 0.26, flen: 1.0 });
-  // crystals of salt flying in the brine: each a small cut cube, a different size, lit on top
-  const mid = A.arc(rimP, hit, 74);
-  for (const [i, dx, dy, k, an] of [[1, 6, -40, 1.1, 20], [2, 20, 34, 0.7, -30], [3, -10, -52, 0.85, 50], [4, 14, -64, 0.6, 10], [5, 30, 30, 0.9, 70]]) P.at(C, [mid[i][0] + dx, mid[i][1] + dy], an, k, C2 => { C2.cel(poly([[-6, -6], [6, -6], [6, 6], [-6, 6]]), '#f4f2ea', { w: 1.8, tone: 0.1, hatch: 0, shadow: poly([[-6, 1], [6, 1], [6, 6], [-6, 6]]), sh: 'rgba(90,100,110,0.45)', rough: false }); C2.raw('<path d="M-6,-6L-2,-9L10,-9L6,-6ZM6,-6L10,-9L10,3L6,6Z" fill="#cfd6da" stroke="#140a06" stroke-width="1.2"/>'); });
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s);
-  R.over(['hand_n']);
+  const C = hy.card('al_salt_spray', { land: [400, 330] }), L = [560, 60], lit = '#f0ecd4', r = PV.rng11(5); A.quay(C, {});
+  const F2 = { spine: [[112, 580], [112, 500], [118, 420], [104, 356], [84, 330]], k: 0.68, face: 1, head: 28, L, lit, eyes: 'shut', seed: 14, glow: 0.24, near: { el: [172, 384], wr: [150, 300], hand: 'open', sh: [118, 392] }, far: { el: [56, 440], wr: [36, 510], hand: 'open', sh: [90, 388] } }; PV.cloak(C, F2);
+  const hit = [388, 372], sh = (p, W, sd, t = 3, len = 1.2, op = 0.86) => A.slopSheet(C, p, W, [], Object.assign({ seed: sd, tongues: t, len, op }, WC)); sh([[330, 330], [270, 300], [210, 306], [152, 344]], [30, 30, 24, 14], 6); sh([[330, 420], [262, 430], [200, 420], [146, 440]], [26, 26, 20, 12], 9);
+  const F = { spine: [[334, 640], [338, 530], [332, 430], [300, 338], [264, 292]], k: 0.98, face: 1, head: -14, L, lit, eyes: 'wide', seed: 7, glow: 0.26, near: { el: [288, 500], wr: [238, 572], hand: 'open', sh: [310, 400] }, far: { el: [420, 270], wr: [430, 170], hand: 'open', sh: [340, 370] } }; PV.cloak(C, F);
+  // him, low and wide
+  const nz = [604, 344], ax = [0.988, 0.155], P = t => [nz[0] + ax[0] * t, nz[1] + ax[1] * t], gF = P(120), gN = P(296), o = { at: [936, 446], scale: 1.02, mirror: true, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 26, head: -14, thigh_f: -58, shin_f: 40, thigh_n: 30, shin_n: 24 }, o, { n: gN, f: gF }); PV.log('al_salt_spray', `dn ${R.dn} df ${R.df} feet ${R.J('foot_n').map(Math.round)} ${R.J('foot_f').map(Math.round)}`); for (const q of ['foot_n', 'foot_f']) { const e = R.J(q); C.raw(`<ellipse cx="${f(e[0] - 10)}" cy="${f(Math.min(606, e[1] + 14))}" rx="62" ry="10" fill="#000" opacity="0.5" filter="url(#soft)"/>`); } K.lit(C, () => R.draw());
+  // the jet: narrow and hard at the nozzle, fraying a little; then the break
+  { const q = PV.curve([nz, [530, 338], [456, 346], [hit[0] + 4, hit[1] - 4]], 30), ed = k => { const U = [], V = []; q.forEach((p, i) => { const t = i / 30, z = (8 + 20 * t) * k * (1 + 0.07 * Math.sin(t * 15)); U.push([p[0], p[1] - z]); V.unshift([p[0], p[1] + z]); }); return smooth([...U, ...V], true, 0.8); }; C.raw(`<path d="${ed(1.5)}" fill="#dff0f2" opacity="0.4" filter="url(#soft)"/><path d="${ed(1)}" fill="${WC.body}" stroke="${WC.deep}" stroke-width="3"/><path d="${ed(0.56)}" fill="#dcf2f6"/><path d="${ed(0.22)}" fill="#ffffff"/>`); A.siftFan(C, [nz, [500, 338], hit], 12, 44, { seed: 6, n: 220, op: 0, cols: ['#ffffff', '#cfe8ee', '#8abac4'], big: 0.9, clump: 0.1 }); }
+  sh([[hit[0] + 4, hit[1] - 10], [360, 322], [308, 286], [238, 276]], [34, 32, 24, 13], 12, 3, 1.6); sh([[hit[0] + 2, hit[1] + 12], [372, 436], [330, 476], [270, 494]], [36, 34, 26, 14], 15, 3, 1.6); sh([[hit[0] + 8, hit[1] + 14], [400, 440], [404, 500], [398, 548]], [28, 28, 22, 14], 18, 3, 1.4); A.froth(C, [hit[0] - 22, hit[1] - 32], [hit[0] + 4, hit[1] + 36], 56, 380, { seed: 6 });
+  A.gobs(C, [[206, 250, 7, 3.4, 1.5], [170, 290, 5, 3, 1.5], [150, 236, 5, 3.3, 1.4], [232, 520, 6, 2.6, 1.4], [196, 470, 6, 2.9, 1.4], [440, 292, 6, -0.9, 1.4], [462, 316, 4, -0.6, 1.4], [452, 430, 6, 0.6, 1.4], [430, 470, 5, 0.9, 1.4], [60, 300, 5, 3.1, 1.4], [180, 380, 5, 3, 1.4]], WC); PV.wetRuns(C, [104, 430], [[-22, 70, 7], [4, 96, 8], [26, 64, 6]], 5);
+  // the squirt: barrel with collars, tapered nose, rod and T-handle, crusted white
+  const BR = { col: '#a8843c', dark: '#2a1c08', lite: '#f8e4a4', w: 3.6 }; A.tube(C, [P(204), P(292)], 12, 12, { col: '#8a8a84', dark: '#22221e', lite: '#f4f0e0', w: 3 }); A.tube(C, [[P(296)[0] + 6, P(296)[1] - 40], [P(296)[0] - 6, P(296)[1] + 40]], 18, 18, { col: '#6a4a2c', dark: '#1a0f06', lite: '#c89a64', w: 3.4 }); A.tube(C, [P(0), P(22), P(50)], 14, 34, BR); A.tube(C, [P(48), P(208)], 54, 54, BR); for (const t of [50, 84, 172, 206]) { const c = P(t), n = [-ax[1], ax[0]]; A.tube(C, [[c[0] - n[0] * 31, c[1] - n[1] * 31], [c[0] + n[0] * 31, c[1] + n[1] * 31]], 13, 13, Object.assign({}, BR, { w: 3 })); }
+  for (let i = 0; i < 260; i++) { const t = [4, 50, 84, 172, 206][Math.floor(r() * 5)] + (r() + r() - 1) * 13, c = P(t), k = (r() - 0.5) * (t < 40 ? 16 : 54); C.raw(`<circle cx="${f(c[0] - ax[1] * k)}" cy="${f(c[1] + ax[0] * k)}" r="${f(0.7 + r() * r() * 3)}" fill="#f8fbf4" opacity="${f(0.55 + r() * 0.4)}"/>`); }
+  R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

@@ -1,55 +1,29 @@
 'use strict';
-// Blasting Powder (redo). Chain (wide): the alchemist has thrown the powder keg far ("Throw it far") and turned his back
-// on it -> the keg has burst on the floor between the two front foes -> a white-yellow flash, a burst of orange fire and
-// dark smoke rolling out in lobes, staves and a sprung hoop flying -> both foes thrown back, one each way (Deal 3 to
-// ranks 1-2). The blast is the biggest shape.
-// Stance: SHIELD (new): full figure at the left edge, MIRRORED (facing left, his back to the blast), hunched, the near
-// arm thrown up over the back of his head (forearm across the crown of his cap), far arm hidden.
-// 3D: he faces away (left), his back and tank toward the blast at right; the blast is on the floor between the two foes,
-// who face left; the left one is thrown back toward us at the left (leaning left), the right one back to the right.
-// Anchors: one floor line; his feet measured onto it; his near fist solved onto the top-back of his measured head; the
-// blast's centre on the floor between the foes' measured feet; the foes lean away from it; the debris flies out of the
-// flash along rays from its centre.
-// Layers: backdrop -> floor (faded) -> the far smoke lobes -> the flash -> the two foes -> the fire -> the near smoke
-// lobes -> staves, hoop and embers -> the foes' eyes again -> the alchemist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, poly, smooth, INK } = K;
-const g = v => (+v).toFixed(2);
-const SMOKE = { body: '#4a403a', shade: '#1e1814', lit: '#7a6050', ink: '#120c08' };
+// Blasting Powder (repair 2026-12-21). A gorge at night. He has fired the keg under the bridge and is coming away from it, running, big and close to us
+// on the near bank, slow-match still in his fist -> behind him the crown of the stone arch goes up: blocks, staves and hoops flying -> and two foes
+// go down with it. (Deals to the two in front.)
+// Layers: sky, gorge, far town -> glow -> bridge stumps -> blast smoke, flash -> falling blocks, foes, keg pieces -> near bank -> him.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('fl_blast', { land: [720, 380] });
-  P.inkDefs(C);
-  const FL = 548, bc = [730, FL - 10];
-  S.floorFade(C, FL - 20, { col: '#3a2c20', op: 0.8, band: 100 });
-  // the far smoke: big dark lobes rolling up and out behind the flash
-  A.billows(C, [[bc[0] - 20, bc[1] - 120], [bc[0] - 120, bc[1] - 250], [bc[0] - 220, bc[1] - 330]], 70, 100, { n: 6, col: SMOKE, op: 0.9, wisps: 2 });
-  A.billows(C, [[bc[0] + 30, bc[1] - 130], [bc[0] + 150, bc[1] - 260], [bc[0] + 270, bc[1] - 320]], 70, 96, { n: 6, col: SMOKE, op: 0.9, wisps: 2 });
-  // the flash: white at the core, yellow, then orange light on everything near
-  C.raw(`<circle cx="${bc[0]}" cy="${bc[1] - 70}" r="330" fill="${C.rad('rgba(255,214,140,0.7)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  // the two foes thrown apart
-  const Fa = hy.foe(C, 'recoil', { at: [540, FL + 20], h: 370, flip: true });
-  const Fb = hy.foe(C, 'recoil', { at: [940, FL + 20], h: 370 });
-  // the fire: a burst of tongues out of the flash, with a white-yellow heart
-  A.fireO(C, [bc[0], bc[1] + 10], 300, 320, { n: 6, smoke: 0, embers: 8 });
-  C.raw(`<ellipse cx="${bc[0]}" cy="${bc[1] - 60}" rx="90" ry="70" fill="${C.rad('#ffffff', 'rgba(255,230,140,0)', 0.5, 0.5, 0.5)}"/>`);
-  // near smoke rolling out low along the floor both ways
-  A.billows(C, [[bc[0] - 60, bc[1] + 10], [bc[0] - 170, bc[1] - 10], [bc[0] - 250, bc[1] - 40]], 40, 64, { n: 5, col: SMOKE, op: 0.92, wisps: 1 });
-  A.billows(C, [[bc[0] + 60, bc[1] + 10], [bc[0] + 170, bc[1] - 6], [bc[0] + 250, bc[1] - 36]], 40, 60, { n: 5, col: SMOKE, op: 0.92, wisps: 1 });
-  // staves and the hoop flying out along rays from the flash
-  const stave = (p, a, L) => C.g(`translate(${g(p[0])},${g(p[1])}) rotate(${g(a)})`, C2 => {
-    C2.cel(`M${-L / 2},-8Q0,-15 ${L / 2},-8L${L / 2},6Q0,-1 ${-L / 2},6Z`, '#8a5a32', { w: 2.6, hatch: 0.2, tone: 0.2, shadow: `M${-L / 2},1Q0,-5 ${L / 2},1L${L / 2},6Q0,-1 ${-L / 2},6Z` });
-    C2.raw(`<path d="M${-L / 2 + 4},-7Q0,-13 ${L / 2 - 4},-7" stroke="#e0a870" stroke-width="2" fill="none" opacity="0.85"/><path d="M${-L / 2 - 2},-10L${-L / 2 + 4},-2L${-L / 2 - 2},6" stroke="${INK}" stroke-width="2" fill="none"/>`); });
-  for (const [ang, d, rot, L] of [[-125, 330, -20, 70], [-100, 330, 60, 60], [-70, 340, 120, 64], [-88, 240, 10, 46], [-112, 250, 150, 50]]) { const a = ang * Math.PI / 180, p = [bc[0] + Math.cos(a) * d, bc[1] - 60 + Math.sin(a) * d * 0.8];
-    stave(p, rot, L); A.trail(C, p, [Math.cos(a), Math.sin(a)], { n: 2, len: 70, spread: 18, w: 3, op: 0.4 }); }
-  C.raw(`<path d="M${bc[0] + 110},${bc[1] - 300}q46,-30 84,6" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${bc[0] + 110},${bc[1] - 300}q46,-30 84,6" fill="none" stroke="#7a7e86" stroke-width="5" stroke-linecap="round"/><path d="M${bc[0] + 122},${bc[1] - 309}q34,-18 60,-2" fill="none" stroke="#e0e4ea" stroke-width="2"/>`);
-  A.foeEyes(C, Fa); A.foeEyes(C, Fb);
-  // ---- the alchemist at the left edge, his back to it all, arm over his head
-  const scale = 0.86, base = { newRest: true, torso: 22, head: 26 }, hide = ['flask', 'upperarm_f', 'forearm_f', 'hand_f'];
-  const R0 = A.hero(C, base, { at: [170, 400], scale, hide, mirror: true }), sole = Math.max(R0.bbox('shin_n')[3], R0.bbox('shin_f')[3]);
-  const o = { at: [170, 400 + FL + 14 - sole], scale, hide, mirror: true }, R1 = A.hero(C, base, o), hb = R1.bbox('head');
-  const bn = A.reach(C, base, 'n', [hb[2] - 20, hb[1] + 12], o, { ua: [-180, 180, 6], fa: [-160, 160, 6] });
-  const R = A.hero(C, bn.pose, o);
-  P.ground(C, R.J('pelvis')[0], 160, FL + 14, 0.5);
-  R.put(); R.over(['upperarm_n', 'forearm_n', 'hand_n']);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `blast bn ${bn.d.toFixed(1)} head ${hb.map(Math.round)} fist ${R.fist('n').map(Math.round)}\n`);
-  return C.svg();
+  const C = hy.card('fl_blast', { land: [360, 330] }), L = [360, 330], r = PV.rng11(8), lit = '#ffc888', D = q => 'M' + q.map(p => p.map(f).join(',')).join('L') + 'Z', col = [118, 108, 100], rgb = v => `rgb(${col.map(z => Math.round(z * v))})`;
+  PV.nightSky(C, { moon: [104, 84], mr: 30, hor: 420, top: '#101828', low: '#3c4a60', glow: '#b8c8e0', clouds: 8, seed: 6, roofs: [[[-10, 470], [-10, 330], [120, 300], [300, 340], [520, 318], [760, 296], [1130, 330], [1130, 470]]], tone: ['#1c2434'] });
+  C.def('<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3648"/><stop offset="1" stop-color="#0c1420"/></linearGradient>'); C.raw('<rect x="-10" y="452" width="1140" height="180" fill="url(#gw)"/>'); PV.halo(C, [360, 340], 430, 0.8, '#ff9a40'); for (let i = 0; i < 34; i++) { const x = 90 + r() * 560, y = 466 + r() * 130; C.raw(`<path d="M${f(x)},${f(y)}h${f(20 + r() * 60)}" stroke="#ffc070" stroke-width="${f(1.6 + r() * 2.4)}" opacity="${f(0.25 + r() * 0.4)}" stroke-linecap="round"/>`); }
+  // what still stands of the bridge: a pier and the springing of the arch at either side, the road along its top, its broken ends stepped
+  const part = (q, sd) => { const id = 'bp' + sd; C.def(`<clipPath id="${id}"><path d="${D(q)}"/></clipPath>`); C.raw(`<path d="${D(q)}" fill="${rgb(0.52)}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#${id})">`); for (let y = 250, k = 0; y < 640; y += 30, k++) for (let x = -40 + (k % 2) * 30; x < 760; x += 60) { const d = Math.max(0, 1 - Math.hypot(x + 30 - 360, y - 330) / 420); C.raw(`<path d="${smooth([[x + 2, y + 2], [x + 58, y + 2 + r() * 2], [x + 58, y + 28], [x + 2, y + 28]], true, 0.12)}" fill="${rgb(0.4 + r() * 0.2)}"/><path d="M${x + 4},${y + 4}h52" stroke="#ffb868" stroke-width="2" opacity="${f(d * 0.7)}"/>`); } C.raw('</g>'); };
+  part([[-20, 262], [150, 258], [164, 288], [196, 290], [190, 318], [222, 322], [204, 350], [172, 380], [146, 430], [134, 640], [-20, 640]], 0); part([[740, 262], [574, 256], [566, 286], [534, 284], [540, 314], [506, 322], [526, 352], [560, 384], [584, 432], [594, 640], [740, 640]], 1);
+  for (const [a, b] of [[[-20, 250], [160, 246]], [[566, 244], [740, 250]]]) { PV.fbar(C, [a, b], 22, { pal: { base: rgb(0.7), dark: '#14100e', lite: rgb(1.2), edge: '#ffc888' }, t: 7, grain: 2, seed: a[0] + 30 }); } for (const x of [10, 70, 128, 600, 660, 712]) A.stoneBlock(C, [x, 226], (r() - 0.5) * 4, 40, 30, 8, { col, seed: x + 3 });
+  // the blast
+  const SM = { body: '#4c4240', shade: '#0e0a0c', lite: '#c89468', ink: '#0c0809', inkN: 9, curls: 5, op: 1, blur: 3, tear: 34 }; A.softGas(C, [[340, 300], [280, 220], [240, 120], [280, 10], [250, -60]], 70, 140, Object.assign({ seed: 5, n: 18 }, SM)); A.softGas(C, [[380, 300], [440, 210], [500, 130], [480, 20]], 66, 120, Object.assign({ seed: 9, n: 16 }, SM));
+  C.def('<radialGradient id="bfl"><stop offset="0" stop-color="#fffdf0"/><stop offset="0.28" stop-color="#ffefb0"/><stop offset="0.55" stop-color="#ffb84a" stop-opacity="0.85"/><stop offset="0.8" stop-color="#e87a24" stop-opacity="0.4"/><stop offset="1" stop-color="#d8601a" stop-opacity="0"/></radialGradient>'); C.raw('<ellipse cx="362" cy="330" rx="200" ry="160" fill="url(#bfl)"/>'); for (let i = 0; i < 18; i++) { const t = (i + r()) / 18 * 6.2832, a = 90 + r() * 40, b = a + 60 + r() * 130, w = 4 + r() * 9; C.raw(`<path d="M${f(362 + Math.cos(t - 0.05) * a)},${f(330 + Math.sin(t - 0.05) * a * 0.85)}L${f(362 + Math.cos(t) * b)},${f(330 + Math.sin(t) * b * 0.85)}L${f(362 + Math.cos(t + 0.05) * a)},${f(330 + Math.sin(t + 0.05) * a * 0.85)}Z" fill="#ffe0a0" opacity="${f(0.2 + r() * 0.35)}"/>`); }
+  // going down with it
+  const F1 = { spine: [[262, 226], [234, 278], [222, 340], [238, 396], [262, 420]], k: 0.62, face: 1, head: 10, L, lit, eyes: 'wide', seed: 5, glow: 0.4, shadow: false, near: { el: [300, 380], wr: [330, 330], hand: 'open', sh: [246, 372] }, far: { el: [160, 382], wr: [124, 332], hand: 'open', sh: [224, 378] } }, F2 = { spine: [[524, 420], [496, 396], [468, 352], [456, 300], [468, 274]], k: 0.6, face: 1, head: -24, L, lit, eyes: 'wide', seed: 12, glow: 0.4, shadow: false, near: { el: [508, 240], wr: [520, 176], hand: 'open', sh: [470, 318] }, far: { el: [404, 288], wr: [372, 234], hand: 'open', sh: [448, 318] } }; PV.cloak(C, F1); PV.cloak(C, F2);
+  for (const [x, y, a, w, h] of [[330, 440, 24, 74, 44], [414, 470, -18, 66, 40], [250, 486, 50, 56, 36], [486, 484, 34, 60, 38], [352, 538, -40, 64, 40], [440, 560, 14, 54, 34], [180, 220, -30, 44, 28], [556, 190, 26, 42, 28], [300, 150, 60, 36, 24], [430, 120, -50, 32, 22], [240, 570, 10, 50, 30], [110, 150, 20, 26, 18], [620, 120, 40, 26, 18]]) A.stoneBlock(C, [x, y], a, w, h, 12, { col, lit: '#ffc888', seed: x }); C.raw('<ellipse cx="360" cy="604" rx="190" ry="20" fill="#dfe8f0" opacity="0.35" filter="url(#soft)"/>');
+  // the keg, in pieces: staves bent outward, two sprung hoops, an end board
+  for (const [x, y, a, l] of [[392, 196, 70, 66], [300, 262, -50, 60], [446, 236, 20, 58], [334, 88, 100, 50], [560, 316, -20, 54], [160, 300, 40, 48]]) { const v = a / 57.3, c = Math.cos(v), s = Math.sin(v), Q = (u, w) => [x + u * l / 2 * c - w * s, y + u * l / 2 * s + w * c]; C.cel(smooth([Q(-1, -7), Q(0, -16), Q(1, -7), Q(1, 6), Q(0, -2), Q(-1, 6)], true, 0.6), '#7a5230', { w: 3.4, tone: 0.3, hatch: 0.15 }); C.raw(`<path d="M${Q(-0.9, -6).map(f)}Q${Q(0, -14).map(f)} ${Q(0.9, -6).map(f)}" stroke="#ffd090" stroke-width="2.2" fill="none" opacity="0.8"/>`); } for (const [x, y, a, R1] of [[250, 176, 24, 33], [510, 158, -36, 30]]) C.raw(`<g transform="translate(${x},${y}) rotate(${a})"><path d="M${-R1},4A${R1},${R1 * 0.42} 0 1 1 ${R1 * 0.7},${R1 * 0.36}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${-R1},4A${R1},${R1 * 0.42} 0 1 1 ${R1 * 0.7},${R1 * 0.36}" stroke="#7a726a" stroke-width="7" fill="none"/><path d="M${-R1 * 0.8},${-R1 * 0.22}A${R1},${R1 * 0.42} 0 0 1 ${R1 * 0.6},${-R1 * 0.32}" stroke="#ffd090" stroke-width="2" fill="none"/></g>`); for (let i = 0; i < 40; i++) { const t = r() * 6.28, k = 110 + r() * 230; PV.fleck(C, [362 + Math.cos(t) * k, 330 + Math.sin(t) * k * 0.85], 1.4 + r() * 3, [Math.cos(t), Math.sin(t)], 3 + r() * 5); }
+  // the near bank, and him coming off it toward us
+  PV.bank ? 0 : 0; C.def('<linearGradient id="nb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3a2a"/><stop offset="1" stop-color="#14100e"/></linearGradient>'); C.raw(`<path d="${smooth([[540, 660], [590, 560], [660, 500], [760, 474], [900, 468], [1140, 460], [1140, 660]], true, 0.5)}" fill="url(#nb)" stroke="${INK}" stroke-width="5"/><path d="${smooth([[592, 560], [660, 502], [760, 477], [900, 471]], false)}" stroke="#ffb868" stroke-width="3.4" fill="none" opacity="0.7"/>`); for (let i = 0; i < 60; i++) { const x = 610 + r() * 500, y = 500 + r() * 110; C.raw(`<path d="M${f(x)},${f(y)}q3,-12 ${f(r() * 12 - 6)},${f(-12 - r() * 14)}" stroke="${r() < 0.4 ? '#c88a50' : '#0e0c0a'}" stroke-width="2.6" fill="none"/>`); }
+  const o = { at: [832, 410], scale: 1.12, hide: ['flask', 'apron'] }, gN = [1016, 330], R = A.fig(C, { torso: 34, head: -18, thigh_f: -66, shin_f: 46, thigh_n: 40, shin_n: 48 }, o, { n: gN, f: [742, 372] }); PV.log('fl_blast', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 8, dy: 2, rim: '#ffc070' });
+  // slow-match: a cord wound on a short stick, its end alight
+  PV.fbar(C, [[gN[0] - 14, gN[1] + 60], [gN[0] + 16, gN[1] - 84]], 12, { pal: { base: '#6a4c30', dark: '#1a0f06', lite: '#a87e50', edge: '#ffd8a0' }, t: 3, grain: 3, seed: 4 }); { const p = PV.curve([[gN[0] - 4, gN[1] + 44], [gN[0] + 14, gN[1] + 18], [gN[0] - 4, gN[1] - 34], [gN[0] + 20, gN[1] - 52], [gN[0] + 4, gN[1] - 72], [gN[0] + 26, gN[1] - 92], [gN[0] + 44, gN[1] - 108]], 40), d = smooth(p, false); C.raw(`<path d="${d}" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#c8ae7c" stroke-width="7" fill="none" stroke-dasharray="5 1.6"/>`); const e = p[p.length - 1]; PV.halo(C, e, 60, 0.95, '#ff9a40'); C.raw(`<circle cx="${f(e[0])}" cy="${f(e[1])}" r="7" fill="#fff0c0" stroke="#e8701c" stroke-width="4"/>`); PV.steamJet(C, [e, [e[0] - 14, e[1] - 40], [e[0] + 6, e[1] - 84], [e[0] - 20, e[1] - 130]], 5, 14, { op: 0.5, seed: 4, col: '#c8b8a8', cool: '#7a706a', hot: '#ffd8a0' }); for (let i = 0; i < 5; i++) PV.fleck(C, [e[0] - 10 + r() * 30, e[1] - 20 + r() * 26], 2, [r() - 0.5, -1], 3); }
+  R.top(['hand_n']); return C.svg();
 };

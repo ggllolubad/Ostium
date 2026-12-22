@@ -52,3 +52,10 @@
   bottleShard, bottleFoot, windfall. `handPaths(C, X => PV.sleeve(X, ...))` gives a foe's arm and hand as clip paths (to lay slag, scorch, wet on them).
 - Places used once each: tunnel, yard + well, orchard, quarry, cave, hearth (kitchen), infirmary (workshop pale + tallWindow + cot). Over-the-shoulder shot: `cloak({ rear: true })` at k 1.6 with the hurt arm level,
   so the hand does not cover what lands on it.
+- Third round. Gas and smoke = `softGas` (soft body, no outline, a few lit curls; ink + inkN for broken ink on smoke); gasRoll's hard edge read as rock. Thick slop, brew or a flung sheet of water = `slopSheet`
+  (one glossy silhouette; no paired holes, they read as eyes; start it narrow at the lip) + `gobs`. Metal or brew lying ON a foe: build its outline from cloakAt's M.at(i, o) (i 28 neck .. 8 thigh, o -1 back .. 1 front),
+  shadow under it, and root its drips 3-4 steps inside the edge or their tops show as funnels.
+- Fire sideways = `blazeAlong` with lean 60-80 (a thin run, then a wide one); tongues laid along a centre line read as a thorn branch or leaves. Fire turning to ice = `turnBlaze` (one set of tongues, cut at a seam).
+  Burnt cloth = `scorch`. Veins = `veinTree`. A crater: no ring of stones or radial bars (camp fire); soft scorch, scattered clods.
+- Places used once: stillShed, quay, sewer, garth, townGate, innDoor, dryLoft, shipDeck; snowfield; the broken bridge in fl_blast; woods + camp in fl_draught. Things: jarSherd (big pieces only), stoneBlock, seatLog,
+  herbHang, scorch. Bulwark: hide door, mace and the far arm; seated = thigh_n -78, shin_n 74, thigh_f -70, shin_f 56.

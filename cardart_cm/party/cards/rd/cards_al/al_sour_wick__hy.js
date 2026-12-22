@@ -1,32 +1,19 @@
 'use strict';
-// Sour Wick. Chain: the foe stands in a hanging green fume -> the alchemist lunges and puts the lit wick of his little
-// clay lamp to it at the full length of his arm -> the fume takes fire from the wick: flame runs up through the fume and
-// over the foe's front (Deal 1; Volatile Fire, more on a foe that carries Toxin).
-// Anchors: the lamp's ring is in the rig's measured far fist; the wick's flame sits on the lamp's spout tip (the
-// cut-out's own point); the foe is placed FROM the spout (its front a hand beyond the wick).
-// Layers: foe -> fume round it -> the fire the fume has taken -> the alchemist -> lamp -> fist -> the wick's flame.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Sour Wick (repair 2026-12-21). Close, in a brick sewer. The foe has the rot and gives off a green vapour at the breast. His hand comes in from
+// the right with a big clay oil lamp, its foul wick smoking green, and touches it to the end of that vapour -> the fire has already run back along
+// it to the breast, small and quick at first, then taking hold. (Volatile Fire, more if the target has Toxin.)
+// Layers: sewer -> foe, its rot -> vapour -> fire along it -> arm -> lamp -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_sour_wick', { land: [760, 300] });
-  P.inkDefs(C);
-  const scale = 0.9, at = [236, 598 - 262 * scale], base = { torso: 14, head: -4, thigh_f: -30, shin_f: 24, thigh_n: 22, shin_n: 6, upperarm_n: 34, forearm_n: 10 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_f'), L0 = Math.hypot(R0.J('forearm_f')[0] - sh[0], R0.J('forearm_f')[1] - sh[1]) + Math.hypot(R0.J('hand_f')[0] - R0.J('forearm_f')[0], R0.J('hand_f')[1] - R0.J('forearm_f')[1]);
-  const best = A.reach(C, base, 'f', [sh[0] + L0 * 0.98, sh[1] + L0 * 0.12], Object.assign({ bend: [-40, 0] }, o), { ua: [-180, 180, 3], fa: [-150, 40, 3] });
-  const R = A.hero(C, best.pose, o), fist = R.fist('f');
-  const id = 'al_sour_wick', H = A.hold(C, id, [1150, 130], [20, 470], fist, 10, 184, { skip: true, flip: true }), tip = H.at([20, 470]);
-  const F = hy.foeAt(C, 'recoil', 'front', [tip[0] + 64, tip[1] + 30], { h: 470, feet: 612 });
-  // the fume hanging round the foe, and the fire it has taken from the wick: up through the fume and over its front
-  C.raw(A.FXR.fume(C.r, [F.front[0] + 10, F.front[1] + 150], 70, { rise: 300, drift: 0.1, n: 6 }));
-  C.raw(A.FXR.fume(C.r, [F.front[0] + 110, F.front[1] + 190], 56, { rise: 260, drift: 0.2, n: 5 }));
-  A.fire(C, [tip[0] + 74, tip[1] + 96], 120, 210, { n: 5, smoke: 0.3, drift: 0.3, embers: 14 });
-  A.fire(C, [tip[0] + 30, tip[1] + 20], 46, 80, { n: 2, smoke: 0, drift: 0.5, embers: 4, bare: true });
-  A.foeEyes(C, F);
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s, { flip: true });
-  R.over(['hand_f']);
-  // the wick's own flame on the spout tip, leaning into the fume
-  C.raw(`<path d="M${f(tip[0] - 6)},${f(tip[1] + 2)}l8,-5" stroke="#e8dcc0" stroke-width="4" stroke-linecap="round"/>`);
-  A.fire(C, [tip[0] + 4, tip[1] + 2], 18, 44, { n: 1, smoke: 0, drift: 0.6, embers: 2, bare: true });
-  return C.svg();
+  const C = hy.card('al_sour_wick', { land: [560, 330] }), L = [600, 330], r = PV.rng11(6), lit = '#ffd890'; A.sewer(C, { L: [560, 320], vp: [640, 250] });
+  const F = { spine: [[230, 900], [226, 720], [234, 560], [250, 400], [262, 336]], k: 1.62, face: 1, head: 6, L, lit, eyes: 'wide', seed: 7, glow: 0.34, nearTop: true, near: { el: [120, 660], wr: [160, 800], hand: null, sh: [170, 500] }, far: { el: [470, 560], wr: [560, 540], hand: 'open', sh: [330, 520] } }, M = PV.cloakAt(C, F), br = [378, 500]; PV.halo(C, [300, 380], 360, 0.4, '#b8904c'); PV.cloak(C, F); A.clipTo(C, M.outline, () => A.rotPatch(C, [[340, 520, 40], [290, 590, 46], [370, 590, 34], [250, 510, 30], [310, 460, 22]], { seed: 5 }));
+  const wk = [668, 306], vp = [[br[0] - 14, br[1] - 4], [430, 452], [500, 440], [566, 386], [620, 344], [wk[0] - 8, wk[1] + 2]]; A.softGas(C, vp, 60, 20, { seed: 5, n: 16, curls: 5, wisps: 6, tear: 22, blur: 4, body: '#8aa048', shade: '#3a4a1c', lite: '#e0f0a0', op: 0.85 }); A.softGas(C, [[430, 440], [450, 350], [520, 280], [500, 170], [560, 80]], 30, 50, { seed: 9, n: 12, curls: 4, wisps: 4, body: '#8aa048', shade: '#3a4a1c', lite: '#e0f0a0', op: 0.4 });
+  PV.halo(C, br, 170, 0.8, '#ff9a3a'); A.blazeAlong(C, vp.slice().reverse(), 66, 38, { n: 26, seed: 6, lean: -34, spread: 56, grow: 1.6, stops: [[0, '#6a8a24', '#b8d048', '#f0f8a0', '#ffffe8'], [0.4, '#a87a1e', '#e8a834', '#ffe088', '#fff8d8'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] }); A.blazeAlong(C, [[334, 540], [370, 516], [404, 508]], 130, 52, { n: 14, seed: 11, lean: -4, spread: 18, stops: [[0, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] });
+  // his arm, in from the right
+  const gp = [946, 376], X = PV.limb(C, 'alchemist', 'n', gp, 184, 2.0, { up: true, mirror: true, pose: { forearm_n: 0, upperarm_n: 0 } }); X.draw();
+  // the lamp: a low clay boat, its spout drawn out long toward the foe, the handle ring in his fist
+  const CL = { col: '#a86a44', dark: '#2c140a', lite: '#f0bc8c', w: 4.4, lx: -1 }; A.tube(C, [[874, 352], [908, 322], [950, 330], [962, 376], [936, 414], [884, 410]], 24, 22, CL); A.tube(C, [[800, 410], [742, 380], [704, 346], [674, 314]], 62, 27, CL); const v = A.lathe(C, [812, 436], [[0, 50], [10, 58], [34, 90], [58, 98], [78, 82], [90, 46]], Object.assign({ e: 0.32, top: 'flat' }, CL)); for (const h of [40, 66]) A.seam(C, v, h, { nr: 0, groove: '#3a1a0c', lip: '#ffd8b0', u0: -0.4 }); C.raw(`<ellipse cx="814" cy="342" rx="20" ry="7" fill="#1c0c06" stroke="#f0bc8c" stroke-width="2"/><ellipse cx="672" cy="312" rx="9" ry="14" transform="rotate(-46 672 312)" fill="#1a0c06" stroke="#f0bc8c" stroke-width="2.4"/><path d="M698,326q20,24 34,34" stroke="#ffe0b8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>`);
+  A.meltRopes(C, [{ p: [690, 338], L: 74, w: 16 }, { p: [712, 360], L: 48, w: 14 }], { col: '#5e7a24', rim: '#161e08', lite: '#e4f4a0', seed: 4, lw: 1.8 });
+  PV.halo(C, wk, 90, 0.8, '#d8e860'); PV.blaze(C, [wk[0] - 5, wk[1] - 6], 72, 17, 8, { char: false, seed: 6, lean: -8, cols: ['#5a7a1c', '#b8d040', '#f4f8a0', '#ffffee'] }); PV.steamJet(C, [[wk[0], wk[1] - 60], [650, 180], [700, 100], [670, -10]], 12, 40, { op: 0.42, seed: 7, col: '#5a6438', cool: '#2c3420', hot: '#a8b860' });
+  X.draw(['hand_n']); return C.svg();
 };

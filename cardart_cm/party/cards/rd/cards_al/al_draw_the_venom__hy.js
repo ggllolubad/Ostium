@@ -12,12 +12,12 @@ module.exports = () => {
   const st = [566, 372], R0 = 74, hit = [478, 380];
   // the venom under the cloth, all of it drawn to one place
   A.clipTo(C, M.outline, () => { [[336, 560, 9], [416, 606, 8], [304, 452, 7], [452, 548, 7], [352, 396, 8], [400, 336, 6], [390, 500, 9]].forEach(([x, y, w], i) => { A.oozeThread(C, [x, y], [hit[0] - 6, hit[1] + (i - 3) * 9], w, { seed: 3 + i * 5, amp: 22, glow: 0.22, body: '#466e1e' }); }); });
-  const o = { at: [900, 482], scale: 1.22, mirror: true, hide: ['flask', 'apron'] }, tp = [st[0] + 34, 116], R = A.fig(C, { torso: 14, head: 4, thigh_f: -30, shin_f: 18, thigh_n: 16 }, o, { n: tp, f: [712, 440] }); K.lit(C, () => R.draw());
+  const o = { at: [884, 482], scale: 1.22, mirror: true, hide: ['flask', 'apron'] }, tp = [st[0] + 34, 116], R = A.fig(C, { torso: 14, head: 4, thigh_f: -30, shin_f: 18, thigh_n: 16 }, o, { n: tp, f: [712, 440] }); K.lit(C, () => R.draw());
   // drawn through the weave, across the gap, into the stone
   PV.halo(C, [500, 380], 90, 0.7, '#a0e050'); [[-62, -52], [-40, -30], [-18, -20], [2, 4], [24, 18], [46, 36], [66, 52]].forEach(([y0, y1], i) => A.oozeThread(C, [hit[0] - 30 - r() * 20, hit[1] + y0], [st[0] - 50, st[1] + y1], 9 + r() * 7, { seed: 9 + i * 3, amp: 9, glow: 0.12 }));
   A.bezoar(C, st, R0, { stain: -1, a: -4, seed: 5 });
   A.gobs(C, [[-66, -40, 9], [-72, -14, 12], [-70, 14, 10], [-62, 38, 12], [-46, 58, 8]].map(([x, y, z]) => [st[0] + x, st[1] + y, z, 0.2, 1.7]), { body: '#5a8a26', lite: '#d8f890', deep: '#1c360a' });
   A.meltRopes(C, [{ p: [st[0] - 30, st[1] + 66], L: 58, w: 16 }, { p: [st[0] - 8, st[1] + 78], L: 34, w: 14 }], { col: '#4a7a22', rim: '#142408', lite: '#d8f890', lw: 1.6, seed: 3 });
-  const top = [st[0] - 7, st[1] - R0 * 1.46]; PV.chainLinks(C, [[top[0], top[1] - 4], [st[0] + 10, 190], [tp[0], tp[1] + 6]], { lk: 14, w: 5, col: '#a8a290' }); PV.chainLinks(C, [[tp[0] + 4, tp[1] + 22], [tp[0] + 14, tp[1] + 62], [tp[0] + 8, tp[1] + 92]], { lk: 14, w: 5, col: '#8a8474' }); R.top(['hand_n']);
+  const top = [st[0] - 7, st[1] - R0 * 1.46], fc = R.fist('n'); PV.chainLinks(C, [[top[0], top[1] - 4], [(top[0] + fc[0]) / 2 - 4, (top[1] + fc[1]) / 2 + 4], [fc[0] - 6, fc[1] + 6]], { lk: 14, w: 5, col: '#a8a290' }); PV.chainLinks(C, [[fc[0] + 10, fc[1] + 16], [fc[0] + 15, fc[1] + 54], [fc[0] + 11, fc[1] + 92]], { lk: 14, w: 5, col: '#8a8474' }); R.top(['hand_n']);
   return C.svg();
 };

@@ -1,95 +1,25 @@
 'use strict';
-// Spagyric Rain (al_spagyric_rain). Chain: the alchemist, leaning back, hauls on a rope in both fists -> the rope runs
-// up over a pulley hung from a beam above the foes -> it lifts a wide copper pan with a perforated bottom, full of
-// brine that burns -> through its holes falls a rain of two kinds at once, burning drops and drops of brine -> it
-// falls on all three foes; where it lands it hisses up in steam and sparks (Apply X Fire and X Water to every foe).
-// Stance HAUL (new): full figure, leaning back; near fist on the rope at the chest, far fist further up the same
-// rope, forward at head height.
-// Anchors: the floor line y = 598; his feet are measured onto it; the far fist is solved to a point ahead of his
-// head, the near fist to a point further down the rope's line; the rope is then drawn THROUGH the two measured fists
-// and carried on up that line to the first pulley (so it is placed from the fists); along under the beam to a second
-// pulley over the foes; the pan hangs under it by its bail; the holes are laid on the pan's underside; each drop starts at a hole; the foes stand under the pan.
-// Layers: beam -> the rope along under the beam to a second pulley and down to the pan -> the pulley blocks -> the pan (underside, holes, rim, flames) ->
-// floor shadows -> the foes -> the rain (behind the foes' fronts: none; all of it in front) -> steam and sparks on
-// the hoods -> foe eyes again -> the alchemist -> the rope from the pulley through his fists to the floor -> his fists
-// again round it.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, INK, smooth, poly } = K;
+// Spagyric Rain (repair 2026-12-21). A cloister garth seen from the grass. Up in the gallery he leans over the rail and hangs out a wide pierced
+// iron pan on its chain, tipped -> water and burning oil come down out of it together, in uneven strings, onto three foes cowering below -> steam
+// where the two meet. (Fire and Water on every foe.)
+// Layers: cloister -> him -> rail -> foes -> strings -> pan, chain -> fists -> splashes, steam.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_spagyric_rain', { land: [800, 300] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 598;
-  // ---- the alchemist, full figure at the left, leaning back on the rope
-  const scale = 0.92, base = { torso: -16, head: -12 }, o0 = { scale, hide: ['flask'], hand: 'hand_f' };
-  const R00 = A.hero(C, base, Object.assign({ at: [230, 400] }, o0)), low = Math.max(R00.J('foot_n')[1], R00.J('foot_f')[1]) + 8;
-  const o = Object.assign({ at: [230, 400 + floorY - low] }, o0), R0 = A.hero(C, base, o), hip = R0.J('pelvis'), hd = R0.J('head'), ch = R0.J('torso');
-  const fT = [hd[0] + 120, hd[1] + 20], dirP = [0.86, -0.51];   // the rope's line runs up and right toward the pulley
-  const nT = [fT[0] - dirP[0] * 92, fT[1] - dirP[1] * 92];
-  const bf = A.reach(C, base, 'f', fT, o, { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const bn = A.reach(C, bf.pose, 'n', nT, Object.assign({ bend: [-150, 0] }, o), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bn.pose, o), ff = R.fist('f'), nf = R.fist('n');
-  // the rope's line through the two measured fists, carried on up to the beam
-  const u = [ff[0] - nf[0], ff[1] - nf[1]], ul = Math.hypot(u[0], u[1]), uu = [u[0] / ul, u[1] / ul];
-  const beamY = 44, tP = (beamY + 30 - ff[1]) / uu[1], pul = [ff[0] + uu[0] * tP, ff[1] + uu[1] * tP];   // the rope leaves the sheave's left side here
-  const sheave = [pul[0] + 16, pul[1]];
-  require('fs').appendFileSync(dbg, `spag hip ${hip.map(Math.round)} hd ${hd.map(Math.round)} bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} ff ${ff.map(Math.round)} nf ${nf.map(Math.round)} pul ${pul.map(Math.round)}\n`);
-  // ---- the beam across the top, the pulley block hung from it
-  C.raw(`<path d="${poly([[-10, beamY - 40], [1130, beamY - 52], [1130, beamY - 14], [-10, beamY - 4]])}" fill="#3a2616" stroke="${INK}" stroke-width="3.4"/><path d="M-10,${beamY - 8}L1130,${beamY - 18}" stroke="#7a5432" stroke-width="3"/><path d="M200,${beamY - 30}q90,-6 200,-3M640,${beamY - 40}q120,-4 260,-6" stroke="#1e140a" stroke-width="2" fill="none"/>`);
-  // a second pulley above the pan: the rope runs from the first along under the beam to it, then down to the bail
-  const sheave2 = [790, sheave[1]], panC = [sheave2[0] - 10, 182], panW = 330, panD = 64;
-  const ring = [panC[0], panC[1] - 74];
-  S.rope(C, [[sheave[0], sheave[1] - 16], [(sheave[0] + sheave2[0]) / 2, sheave[1] - 13], [sheave2[0], sheave[1] - 16]], 8);
-  S.rope(C, [[sheave2[0] - 16, sheave2[1]], [ring[0] - 4, (sheave2[1] + ring[1]) / 2], ring], 8);
-  // the pulleys: an iron hook from the beam, a wooden block, the sheave's rim showing
-  for (const sv of [sheave, sheave2]) {
-  C.raw(`<path d="M${f(sv[0])},${beamY - 10}L${f(sv[0])},${f(sv[1] - 28)}" stroke="${INK}" stroke-width="7"/><path d="M${f(sv[0])},${beamY - 10}L${f(sv[0])},${f(sv[1] - 28)}" stroke="#6a6e74" stroke-width="3"/>`);
-  C.raw(`<path d="${smooth([[sv[0] - 20, sv[1] - 26], [sv[0] + 20, sv[1] - 26], [sv[0] + 24, sv[1] + 6], [sv[0] + 10, sv[1] + 26], [sv[0] - 10, sv[1] + 26], [sv[0] - 24, sv[1] + 6]], true, 0.6)}" fill="#6a4628" stroke="${INK}" stroke-width="3"/><circle cx="${f(sv[0])}" cy="${f(sv[1])}" r="15" fill="#2a1a10" stroke="${INK}" stroke-width="2"/><circle cx="${f(sv[0])}" cy="${f(sv[1])}" r="5" fill="#8a8e94" stroke="${INK}" stroke-width="1.6"/><path d="M${f(sv[0] - 18)},${f(sv[1] - 20)}q16,-6 34,0" stroke="#b08050" stroke-width="2" fill="none"/>`);
-  }
-  // ---- the pan: a wide shallow copper bowl seen from a little below, hung level on its bail
-  const L = panC[0] - panW / 2, Rr = panC[0] + panW / 2, rimY = panC[1], ry = 10;
-  C.raw(`<path d="M${f(L + 6)},${f(rimY)}Q${f(L - 10)},${f(rimY - 70)} ${f(ring[0])},${f(ring[1])}Q${f(Rr + 10)},${f(rimY - 70)} ${f(Rr - 6)},${f(rimY)}" stroke="${INK}" stroke-width="6" fill="none"/><path d="M${f(L + 6)},${f(rimY)}Q${f(L - 10)},${f(rimY - 70)} ${f(ring[0])},${f(ring[1])}Q${f(Rr + 10)},${f(rimY - 70)} ${f(Rr - 6)},${f(rimY)}" stroke="#5a5e64" stroke-width="2.6" fill="none"/>`);
-  // the far rim and the burning brine showing over it (flames licking up, steam above)
-  C.raw(`<ellipse cx="${f(panC[0])}" cy="${f(rimY)}" rx="${f(panW / 2)}" ry="${ry}" fill="#3a1a0a" stroke="${INK}" stroke-width="3"/>`);
-  for (const [x, w, h] of [[-110, 60, 46], [-30, 80, 62], [60, 70, 52], [120, 50, 38]]) A.fireO(C, [panC[0] + x, rimY + 2], w, h);
-  P.puffs(C, [panC[0] + 20, rimY - 40], 70, { n: 5, w: 60, op: 0.55, drift: 0.4 });
-  // the underside: a shallow dome below the rim, copper lit from above-left, darker underneath, holes in rows
-  const und = []; for (let i = 0; i <= 24; i++) { const t = i / 24, x = L + panW * t, y = rimY + Math.sin(Math.PI * t) * panD + ry * Math.sin(Math.PI * t) * 0.3; und.push([x, y]); }
-  const ug = 'pg' + C.id_(); C.def(`<linearGradient id="${ug}" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#e09a62"/><stop offset="0.35" stop-color="#b8693a"/><stop offset="1" stop-color="#4a200c"/></linearGradient>`);
-  const pd = smooth([[L, rimY], ...und.slice(1, -1), [Rr, rimY], [Rr - 30, rimY + ry * 0.7], [panC[0], rimY + ry], [L + 30, rimY + ry * 0.7]], true, 0.5);
-  C.raw(`<path d="${pd}" fill="url(#${ug})" stroke="${INK}" stroke-width="3.6"/>`);
-  // the near rim: a rolled lip, lit
-  C.raw(`<path d="M${f(L)},${f(rimY)}A${f(panW / 2)},${ry} 0 0 0 ${f(Rr)},${f(rimY)}" stroke="${INK}" stroke-width="9" fill="none"/><path d="M${f(L)},${f(rimY)}A${f(panW / 2)},${ry} 0 0 0 ${f(Rr)},${f(rimY)}" stroke="#d08850" stroke-width="5" fill="none"/><path d="M${f(L + 30)},${f(rimY + 4)}A${f(panW / 2)},${ry} 0 0 0 ${f(panC[0])},${f(rimY + ry)}" stroke="#ffd2a0" stroke-width="2" fill="none"/>`);
-  // the holes: rows across the dome, each foreshortened by where it sits on the curve (narrow near the sides)
-  const holes = [];
-  for (let row = 0; row < 3; row++) { const v = 0.35 + row * 0.24; for (let k = 0; k < 9 - row * 2; k++) { const t = 0.12 + (0.76 * (k + 0.5)) / (9 - row * 2) + (row % 2) * 0.02, x = L + panW * t, yb = rimY + Math.sin(Math.PI * t) * panD, y = rimY + ry + (yb - rimY - ry) * v, sq = Math.sin(Math.PI * t);
-    holes.push([x, y]); C.raw(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3.6 * sq + 1)}" ry="${f(2.4)}" fill="#1a0a04"/><path d="M${f(x - 3 * sq)},${f(y + 2.4)}q${f(3 * sq)},2 ${f(6 * sq)},0" stroke="#e0a06a" stroke-width="1" fill="none"/>`); } }
-  // the burning pan lights the space under it (the foes stand dark against that light)
-  { const gg = 'pl' + C.id_(); C.def(`<radialGradient id="${gg}" gradientUnits="userSpaceOnUse" cx="${f(panC[0])}" cy="${f(panC[1] + 120)}" r="420"><stop offset="0" stop-color="#f0a050" stop-opacity="0.7"/><stop offset="0.55" stop-color="#c06a2a" stop-opacity="0.4"/><stop offset="1" stop-color="#c06a2a" stop-opacity="0"/></radialGradient>`);
-    C.raw(`<ellipse cx="${f(panC[0])}" cy="${f(panC[1] + 160)}" rx="460" ry="380" fill="url(#${gg})"/>`); }
-  // ---- the foes under the pan
-  const foes = [[panC[0] - 170, 330, 'cower'], [panC[0] + 6, 372, 'recoil'], [panC[0] + 196, 350, 'stand']];
-  const FS = foes.map(([x, h, pose]) => { P.ground(C, x, 170, floorY + 4, 0.4); return hy.foe(C, pose, { at: [x, floorY + 10], h }); });
-  // wet on them: the brine running down the fronts of their hoods
-  FS.forEach(F => A.drench(C, F, [F.head[0], F.head[1] - 34], 120, { col: { body: '#9ab4c8', core: '#ffffff', shade: '#4a6478' }, runs: 3, drips: 0, film: 0 }));
-  // ---- the rain: from the holes down over all three; fire and brine mixed, never in step
-  const eyesOf = FS.map(F => F.head);
-  const nearEye = q => eyesOf.some(e => Math.abs(q[0] - e[0]) < 34 && q[1] > e[1] - 34 && q[1] < e[1] + 24);
-  const lean = [0.1, 1];
-  for (let k = 0; k < 64; k++) { const h0 = holes[Math.floor(r() * holes.length)], spread = (h0[0] - panC[0]) * 0.5, t = 0.12 + r() * 0.95, y = h0[1] + 30 + t * (floorY - 120 - h0[1]), x = h0[0] + spread * t + lean[0] * (y - h0[1]) + (r() - 0.5) * 30;
-    if (nearEye([x, y])) continue;
-    const dir = [spread / 300 + lean[0], 1], rr = 3.6 + r() * 3, len = 44 + r() * 46;
-    if (k % 2) A.fireDrop(C, [x, y], rr, dir, len); else A.rainDrop(C, [x, y], rr + 0.4, dir, len); }
-  // where it strikes the hoods: a little splash of brine off each crown, a burning drop skipping off
-  const WAT = { body: '#c8d6e2', core: '#ffffff', shade: '#71889a', edge: '#1c2a36' };
-  FS.forEach((F, i) => { const top = [F.head[0] + 2, F.head[1] - 36];
-    // (no steam puffs on the hoods: at hand size they read as white heads)
-    A.splashUp(C, top, 30, { lean: (i - 1) * 0.3, fingers: 5, spread: 2.6, spray: 4, col: WAT });
-    A.fireDrop(C, [top[0] + (i % 2 ? -34 : 36), top[1] - 18], 3.2, [i % 2 ? -1 : 1, -0.6], 22); });
-  FS.forEach(F => A.foeEyes(C, F));
-  // ---- the alchemist and his rope
-  P.ground(C, hip[0], 190, floorY + 4, 0.55);
-  R.put();
-  const tail = [nf[0] - uu[0] * 26, nf[1] - uu[1] * 26];
-  S.rope(C, [pul, [(pul[0] + ff[0]) / 2, (pul[1] + ff[1]) / 2 + 3], ff, nf, tail, [tail[0] - 8, tail[1] + 60], [tail[0] - 10, (tail[1] + floorY) / 2 + 40], [tail[0] - 4, floorY - 8], [tail[0] + 36, floorY - 3], [tail[0] + 80, floorY - 6]], 8);
-  R.over(['hand_n', 'hand_f']);
+  const C = hy.card('al_spagyric_rain', { land: [560, 260] }), L = [560, 240], r = PV.rng11(7), lit = '#ffd8a0', G = A.garth(C, { rail: 206 }); PV.halo(C, [560, 300], 420, 0.45, '#ffb868');
+  const o = { at: [690, 230], scale: 0.72, mirror: true, hide: ['flask', 'apron'] }, fN = [604, 176], fF = [574, 150], R = A.fig(C, { torso: 30, head: 0 }, o, { n: fN, f: fF }); PV.log('al_spagyric_rain', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)}`); C.raw('<clipPath id="gal"><rect x="-10" y="-20" width="1140" height="254"/></clipPath><g clip-path="url(#gal)">'); K.lit(C, () => R.draw()); C.raw('</g>'); G.rail(); R.top(['forearm_n', 'hand_n']); R.top(['hand_f']);
+  const foe = (sp, k, face, head, seed, near, far, eyes = 'wide') => { const F = { spine: sp, k, face, head, L, lit, eyes, seed, glow: 0.3, shadow: false, nearTop: true, near, far }; PV.halo(C, sp[3], 150 * k + 40, 0.4, '#c8a878'); PV.cloak(C, F); return F; };
+  foe([[256, 780], [252, 700], [250, 620], [268, 550], [288, 520]], 0.72, 1, 22, 5, { el: [326, 536], wr: [316, 448], hand: 'open', sh: [264, 580] }, { el: [190, 540], wr: [206, 452], hand: 'open', sh: [240, 580] });
+  foe([[838, 790], [846, 710], [852, 630], [836, 554], [816, 524]], 0.76, -1, 30, 12, { el: [772, 590], wr: [752, 670], hand: 'open', sh: [832, 590] }, { el: [906, 550], wr: [886, 458], hand: 'open', sh: [860, 580] }, 'shut');
+  foe([[548, 840], [552, 750], [556, 660], [552, 580], [542, 544]], 0.86, -1, -22, 21, { el: [472, 616], wr: [452, 516], hand: 'open', sh: [530, 616] }, { el: [640, 600], wr: [656, 510], hand: 'open', sh: [582, 616] });
+  // the pan, tipped toward us, its holes; a chain from three points up to his fists
+  const pc = [540, 268], rx = 214, ry = 44, tilt = -7; const T = (x, y) => { const a = tilt / 57.3; return [pc[0] + x * Math.cos(a) - y * Math.sin(a), pc[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+  // strings first (they leave from the pan's under side and front lip)
+  const water = (x, y0, y1, w) => { const n = 18, U = [], V = [], ph = r() * 6; for (let i = 0; i <= n; i++) { const t = i / n, z = w * (0.5 + 0.35 * Math.sin(t * 9 + ph)) * (t > 0.9 ? 0.6 : 1), q = x + Math.sin(t * 4 + ph) * 4; U.push([q - z, y0 + (y1 - y0) * t]); V.unshift([q + z, y0 + (y1 - y0) * t]); } C.raw(`<path d="${smooth([...U, ...V], true, 0.8)}" fill="#8cc4d8" opacity="0.9" stroke="#1e4a5c" stroke-width="2"/><path d="${smooth(U.slice(2, 17).map(p => [p[0] + w * 0.35, p[1]]), false)}" stroke="#f4feff" stroke-width="${f(Math.max(1.4, w * 0.3))}" fill="none" opacity="0.9" stroke-linecap="round"/>`); for (let i = 0; i < 2; i++) PV.bead(C, [x + (r() - 0.5) * 14, y1 + 12 + i * 20 + r() * 10], 2.6 + r() * 3, [0, 1]); };
+  const oil = (x, y0, y1, w) => { PV.halo(C, [x, (y0 + y1) / 2], 60, 0.5, '#ff8a30'); const sd = r() < 0.5 ? -1 : 1, H = y1 - y0, q = [[x, y0], [x + sd * 9, y0 + H * 0.4], [x - sd * 7, y0 + H * 0.66], [x + sd * 5, y0 + H * 0.84]]; A.moltenPour(C, q, w * 1.3, w * 0.55); for (const [t, z] of [[0.93, 5.5], [1, 4], [1.08, 3]]) C.raw(`<ellipse cx="${f(x + (r() - 0.5) * 9)}" cy="${f(y0 + H * t)}" rx="${z}" ry="${z * 1.5}" fill="#ffc04a" stroke="#a84a14" stroke-width="2"/>`); PV.flames(C, [0.42, 0.74, 0.94].map((t, i) => ({ b: [q[1][0] + (i - 1) * w * 0.5, y0 + (y1 - y0) * t + 10], a: -90 + (i - 1) * 16, L: 34 + i * 12, w: 13 + i * 4, s: 8, ph: i * 2 })), { glow: 0.3, op: 0.9 }); };
+  const S = [[-196, 'w', 458, 13], [-160, 'o', 444, 15], [-118, 'w', 520, 9], [-74, 'o', 470, 11], [-36, 'w', 410, 15], [6, 'o', 402, 17], [44, 'w', 420, 12], [88, 'o', 540, 12], [122, 'w', 560, 15], [160, 'o', 500, 9], [196, 'w', 456, 15]]; S.push([236, 'o', 450, 15], [270, 'w', 500, 11]); for (const [x, k, y1, w] of S) { const p = T(Math.max(-196, Math.min(200, x)), ry * 0.7); (k === 'w' ? water : oil)(pc[0] + x * 1.08, p[1] - 4, y1, w); }
+  C.g(`translate(${pc[0]},${pc[1]}) rotate(${tilt})`, C2 => { const v = A.lathe(C2, [0, 34], [[0, 130], [12, 178], [34, 208], [42, 214]], { e: 0.22, col: '#4a4644', dark: '#0e0c0c', lite: '#c8a888', lx: 1, top: 'open', inside: '#3a2416', bounce: '#ff9a40', w: 4.4 }); const t = v.top; C2.raw(`<ellipse cx="${t.c[0]}" cy="${t.c[1] + 2}" rx="188" ry="34" fill="#4a8296"/><path d="M${t.c[0] - 150},${t.c[1] - 8}q60,-16 110,-4M${t.c[0] - 130},${t.c[1] + 12}q50,10 96,2" stroke="#d8f4fa" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M${t.c[0] + 10},${t.c[1] - 26}Q${t.c[0] + 190},${t.c[1] - 34} ${t.c[0] + 188},${t.c[1] + 2}Q${t.c[0] + 160},${t.c[1] + 34} ${t.c[0] + 20},${t.c[1] + 30}Q${t.c[0] + 60},${t.c[1]} ${t.c[0] + 10},${t.c[1] - 26}Z" fill="#e8862c"/><path d="M${t.c[0] + 60},${t.c[1] - 10}q50,-10 100,2" stroke="#fff0b0" stroke-width="5" fill="none" stroke-linecap="round"/>`); for (let i = 0; i < 12; i++) { const q = v.at(17, -0.88 + i * 0.16); C2.raw(`<ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="6" ry="4" fill="#0a0707" stroke="#c8a888" stroke-width="1.4"/>`); } });
+  A.blazeAlong(C, [[570, 274], [630, 258], [700, 246], [726, 252]], 48, 26, { n: 15, seed: 8, lean: 6, stops: [[0, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc'], [1, '#a8561a', '#e2872c', '#ffd27a', '#fff3cc']] }); for (const p of [T(-206, -4), T(30, -46), T(208, -4)]) PV.chainLinks(C, [p, [(p[0] + 580) / 2, (p[1] + 172) / 2 + 4], [582, 166]], { lk: 12, w: 4.4, col: '#a89c88' }); R.top(['hand_f', 'hand_n']);
+  // where they land and meet
+  for (const [x, y, s] of [[300, 440, 3], [610, 470, 7], [800, 450, 9]]) PV.steamJet(C, [[x, y], [x - 16, y - 36], [x + 12, y - 78], [x - 8, y - 124]], 16, 34, { op: 0.4, seed: s }); for (const [x, y] of [[336, 452], [430, 520], [506, 404], [592, 416], [672, 560], [760, 452]]) A.gobs(C, [[x - 24, y - 8, 6, -2.6, 1.5], [x + 22, y - 14, 7, -0.6, 1.5], [x + 4, y - 30, 5, -1.5, 1.4], [x - 34, y + 10, 4, 2.8, 1.4], [x + 36, y + 6, 4, 0.2, 1.4]], { body: '#8cc4d8', lite: '#f4feff', deep: '#1e4a5c' }); PV.blaze(C, [548, 412], 60, 26, 7, { char: false, seed: 5 }); PV.blaze(C, [796, 470], 54, 24, 7, { char: false, seed: 7 }); PV.blaze(C, [366, 452], 50, 22, 7, { char: false, seed: 9 });
   return C.svg();
 };
