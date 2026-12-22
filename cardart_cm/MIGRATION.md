@@ -7,16 +7,18 @@
 > logical groups; prune after every shipment. Report only big milestones.
 
 
-## 0000. Session 7 (2026-12-22): where it stands
-- DONE and live: Alchemist (33 repaired; 4 stay at B+ in the queue), Bulwark (17 of 22 live; numbing_cold, thorn_hedge, briar_mail,
-  shoulder_their_burden, patched_with_lead in a last fix round). Blind grades: nearly all A- or A.
-- WORKING: Vessel batch ve-1 (12 cards, code vs). THEN Duelist 7, Oracle 8, Hexweaver 6, bad_batch (sheet of current art: rebuild with the snippet in
-  sheets/audit/blind.py style), then the 35 Elementalist (each needs six element versions if <art>_<element>.jpg exist), then every B+ fault.
-- What works: a full REDRAW in a real place from a two-line picture written by the director (fault, DRAW, PLACE), 11-12 cards per message; no plan step.
-  First pass about 60-75 per cent at A-; the rest pass after one round of named faults. Two batches per helper, then a fresh one (~700k tokens).
-- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (B = batch code, G = shipped anchor) -> /tmp/bl/<round>_N.jpg.
-- ship.py now takes ids: ALWAYS give them (without ids it also copies cards still being repaired).
-- Question that catches most faults: "what animal, plant or object could this effect be?"
+## 0000. Session 7 (2026-12-21/22, overnight): where it stands
+- DONE and live: every B and C card of Alchemist, Bulwark, Vessel, Duelist, Oracle, Hexweaver, shared; Elementalist 25 of 35 (the other 10 in their last fix round).
+- NEXT: the B+ cards, from the director's picture lists (each batch 10-14 cards, places named): sheets/bplus_al.md, bplus_bw_du.md, bplus_hx_or_ve.md, bplus_pv_el.md.
+  Order: al-b1..b3, bw-b1/b2, du-b1/b2, hx-b1..b3, or-b1..b3 + vessel, pv-b1/b2, el-b1/b2. When these are done: the Billman (new redraws may start).
+- What works: a full REDRAW in a real place from a two-line picture written by the director; no plan step. About two thirds pass (A-) first time, the rest after one round
+  of named faults. Two or three batches per helper, then a fresh one (~600-700k tokens). The reviewer stays warm; address her by agent id after a restart.
+- Blind sets: `python3 sheets/audit/blind.py <round> B:id ... G:id ...` (id@course for an element version) -> /tmp/bl/<round>_N.jpg.
+- Ship: done.py out/<B> ids; ship.py ids (ALWAYS name ids); mkimport.py (new files need .import); artcheck.py; commit with Patch-Note; push; prune.py.
+- Attuned Elementalist cards (cat "attuned" in cards.json): plain file (= fire) + six versions, `rb.sh el '<id>@<course>'`, `sheets/versions.py <ids>` + `sheets/pairs_v.py <ids>` to look.
+- Hard stops learned tonight (FAULTS 11 and 12): crude stagings; real runes, hate symbols, salutes. Marks for the courses: RUNES in parts_el.js (our own).
+- Tools: parts_bw `him`, parts_vs2 `monk`, parts_du2 `fit`, parts_el2 `mage` and the course kit, parts_el3 `cam` (projected places), cheat sheets al, bw, vs, du, hx, or, el2.
+- Question that catches most faults: "what animal, plant, tool or object could this effect be?"
 
 ## 000. Next step (2026-12-21, 20:00, end of session 6)
 - The Pursuivant has nothing below B+ (28 cards keep one named fault each). Left in QUEUE.tsv: 124 at B or C (Alchemist 33,
