@@ -42,7 +42,7 @@ module.exports = () => {
   const toLocal = q => { const x = (q[0] - fat[0]) / M.s, y = (q[1] - fat[1]) / M.s / sq, d = [x - 0, y + 200], c = Math.cos(-th), s2 = Math.sin(-th); return [d[0] * c - d[1] * s2, -200 + d[0] * s2 + d[1] * c]; };
   const hL = toLocal(hand), sh = [-40, -430], el = [sh[0] + (hL[0] - sh[0]) * 0.55 - 30, sh[1] + (hL[1] - sh[1]) * 0.55 + 10];   // the elbow forward of the line from shoulder to hand: the arm swung down
   P.ground(C, 270, 190, floor + 2, 0.5); P.ground(C, fat[0], 150, floor + 2, 0.5);
-  const Fm = hy.foe(C, 'hack', { at: fat, h: fh, weapon: 'none', F: [el, hL] });
+  const Fm = hy.foe(C, 'hack', { at: fat, h: fh, weapon: 'none', hand: 'grip', F: [el, hL] });
   // ---- the Oracle, arms left for later
   const Rb = O.hero(C, bf.pose, Object.assign({}, o, { hide: [...o.hide, 'upperarm_n', 'forearm_n', 'hand_n', 'upperarm_f', 'forearm_f', 'hand_f'] })); Rb.put();
   // ---- the beam
@@ -84,7 +84,7 @@ module.exports = () => {
   // ---- her arms and fists over the beam
   R.over(['upperarm_n', 'forearm_n', 'hand_n'], true); R.over(['upperarm_f', 'forearm_f', 'hand_f'], true);
   // the foe's hand again, closed on the cleaver's grip (a dark fist over the handle)
-  { const g = add(hand, cu, -18 * ck); C.raw(`<ellipse cx="${f(g[0])}" cy="${f(g[1])}" rx="${f(18 * M.s / 0.8)}" ry="${f(15 * M.s / 0.8)}" transform="rotate(${f(ca * 180 / Math.PI)},${f(g[0])},${f(g[1])})" fill="${O.foeFill(C)}" stroke="${C.pal[3]}" stroke-width="3" stroke-opacity="0.6"/>`); }
+  if (Fm.cloak) hy.regrip(C, add(hand, cu, -16 * ck), cu); else { const g = add(hand, cu, -18 * ck); C.raw(`<ellipse cx="${f(g[0])}" cy="${f(g[1])}" rx="${f(18 * M.s / 0.8)}" ry="${f(15 * M.s / 0.8)}" transform="rotate(${f(ca * 180 / Math.PI)},${f(g[0])},${f(g[1])})" fill="${O.foeFill(C)}" stroke="${C.pal[3]}" stroke-width="3" stroke-opacity="0.6"/>`); }
   if (process.env.OR_DBG) console.error(JSON.stringify({ fN, fF,  axN: R.gripAxis('n'), axF: R.gripAxis('f'), u, hand, hL, Fhand: Fm.hand }));
   C._R = R; return C.svg();
 };

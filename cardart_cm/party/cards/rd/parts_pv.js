@@ -948,6 +948,10 @@ function sleeve(C, sh, el, wr, k = 1, { col, dk = 0.42, rim = '#c8965a', op = 0.
   // the outer side of the bend runs round the elbow; the inner side meets where the two inner edges cross
   const cr = u1[0] * u2[1] - u1[1] * u2[0], sg = cr > 0 ? 1 : -1, cosH = Math.max(0.42, Math.sqrt((1 + u1[0] * u2[0] + u1[1] * u2[1]) / 2)), L2 = Math.hypot(wr[0] - el[0], wr[1] - el[1]), rI = sg * Math.min(30 * k / cosH, L2 * 0.55);
   const inner = [P1(sh, n1, 38 * sg), [el[0] + nm[0] * rI, el[1] + nm[1] * rI], P1(lerp2(el, wr, 0.82), n2, 26 * sg), P1(wr, n2, 25 * sg)], outer = [P1(sh, n1, -40 * sg), P1(lerp2(sh, el, 0.6), n1, -36 * sg), P1(el, nm, -36 * sg), P1(lerp2(el, wr, 0.5), n2, -31 * sg), P1(wr, n2, -26 * sg)];
+  // a sharp bend (the forearm folded back past square): the one outline would cross itself and leave a see-through hole, so it is
+  // laid as two limbs, rimmed together and filled together
+  if (u1[0] * u2[0] + u1[1] * u2[1] < 0.05) { const { capsule } = require('./kit'), d = [capsule(sh, el, 38 * k, 33 * k), capsule(el, wr, 33 * k, 25 * k)]; if (hand) foeHand(C, P1(wr, u2, 4), u2, k, { type: hand, col, rim, op, flip, lw: lw * 0.75 });
+    const m = 'sb' + C.id_(), cut = P1(sh, u1, -3); C.raw(`<path d="${d.join('')}" fill="${col}" stroke="${rim}" stroke-width="${g(lw * 2)}" stroke-opacity="${op}" stroke-linejoin="round"/><path d="${d.join('')}" fill="${col}"/><circle cx="${g(cut[0])}" cy="${g(cut[1])}" r="${g(47 * k)}" fill="${col}"/><path d="M${P1(sh, u1, 50).map(g)}Q${P1(el, u1, -12).map(g)} ${P1(el, u2, 26).map(g)}" stroke="#000" stroke-width="${g(5 * k)}" fill="none" stroke-linecap="round" opacity="0.6"/>`); return; }
   const low = outer[4][1] > inner[3][1] ? outer : inner, dp = drop * Math.max(0, Math.abs(u2[0]) - 0.35) * 1.5 * k, e = low.length - 1; low[e] = [low[e][0], low[e][1] + dp]; if (low === outer) low[e - 1] = [low[e - 1][0], low[e - 1][1] + dp * 0.5];
   if (hand) foeHand(C, P1(wr, u2, 4), u2, k, { type: hand, col, rim, op, flip, lw: lw * 0.75 });
   const side = q => smooth(q, false, 0.75);
@@ -1245,3 +1249,23 @@ function armUp(C, R, pose, bones, o = {}, cut, k = 1.55) { if (!C._lift) { C._li
   if (fb) { const w = R.J('hand_' + fb), e = R.J('forearm_' + fb); mk = 'lm' + C.id_(); C.def(`<linearGradient id="${mk}g" gradientUnits="userSpaceOnUse" x1="${f(w[0])}" y1="${f(w[1])}" x2="${f(e[0])}" y2="${f(e[1])}"><stop offset="0.3" stop-color="#fff"/><stop offset="0.72" stop-color="#000"/></linearGradient><mask id="${mk}" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><rect width="1120" height="612" fill="url(#${mk}g)"/></mask>`); C.raw(`<g mask="url(#${mk})">`); }
   C.raw(`<g filter="url(#${C._lift})">`); figDraw(C, R, pose, { hide: [...(o.hide || []), 'crossbow'], skip: o.skip || [], bow: 'loosed', only: bones, filter: null, cut }); C.raw('</g>'); if (mk) C.raw('</g>'); }
 Object.assign(module.exports, { armUp });
+
+// a foe's fist closed round a handle at c, the handle running along g: four fingers side by side across it, each its own roll
+// with its knuckle lit, the thumb folded over the top one; the handle shows past it at both ends. k as for sleeve.
+function gripFist(C, c, g0, k = 0.8, { col, rim = '#c8965a', op = 0.8, lw = 2.4 } = {}) { const l = Math.hypot(g0[0], g0[1]) || 1, u = [g0[0] / l, g0[1] / l], n = [-u[1], u[0]], q = (a, b) => [c[0] + (u[0] * a + n[0] * b) * k, c[1] + (u[1] * a + n[1] * b) * k], { capsule } = require('./kit'); col = col || foeBlack(C);
+  const fg = [-21, -7, 7, 21].map((a, i) => capsule(q(a, -13 + (i === 0 ? 3 : 0)), q(a + 1.5, 15 - Math.abs(i - 1.6) * 2.2), 8.6 * k, 7.8 * k)), th = capsule(q(4, -17), q(29, 2), 8 * k, 6.6 * k), all = [...fg, th];
+  C.raw(`<path d="${all.join('')}" fill="${col}" stroke="${rim}" stroke-width="${g(lw * 2)}" stroke-opacity="${op}" stroke-linejoin="round"/>` + all.map(d => `<path d="${d}" fill="${col}"/>`).join(''));
+  C.raw(`<path d="${[-14, 0, 14].map(a => `M${q(a, -4).map(g)}Q${q(a + 2, 8).map(g)} ${q(a + 1, 19).map(g)}`).join('')}" stroke="${rim}" stroke-width="${g(lw * 0.62)}" stroke-opacity="${op * 0.8}" fill="none" stroke-linecap="round"/><path d="${th}" fill="${col}" stroke="${rim}" stroke-width="${g(lw * 0.7)}" stroke-opacity="${op * 0.85}"/>`); }
+Object.assign(module.exports, { gripFist });
+
+// one fire on a thing: roots staggered over an area W wide at p, tall tongues behind, short ones in front, all leaning `lean`
+// degrees off upright, over cloth scorched black. H: the tallest tongue. (from incendiary_quarrel, passed)
+function blaze(C, p, H, W, n = 11, { seed = 3, lean = 0, char = true, cols } = {}) { const q = rng11(seed), l = []; if (char) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1] - 4)}" rx="${f(W * 1.15)}" ry="${f(Math.min(W * 1.2, H * 0.4))}" fill="#020101" opacity="0.7" filter="url(#soft)"/>`); halo(C, [p[0] + lean, p[1] - H * 0.35], H * 1.05, 0.55);
+  for (let i = 0; i < n; i++) { const t = q() * 2 - 1, k = Math.pow(1 - Math.abs(t), 0.6) * (1 - 0.6 * i / n); l.push({ b: [p[0] + t * W, p[1] + (i / n) * W * 0.35], a: -90 + lean + t * 10 + (q() - 0.5) * 18, L: H * (0.28 + 0.8 * k), w: W * (0.5 + 0.45 * k), s: (q() - 0.5) * W * 0.9, ph: q() * 6 }); } flames(C, l, Object.assign({ glow: 0.35 }, cols ? { cols } : {})); }
+// fire rolling along a path (a burning gust, an arc of flame): dark smoke over it, tongues streaming along the way it goes,
+// longest on its upper side, a hot core that breaks up; w0 -> w1 its thickness
+function fireRoll(C, pts, w0, w1, { n = 24, seed = 5, smoke = true } = {}) { const q = rng11(seed), c = curve(pts, 60), N = i => { const a = c[Math.max(0, i - 1)], b = c[Math.min(60, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, W = t => w0 + (w1 - w0) * t;
+  if (smoke) smokeMass(C, Array.from({ length: 12 }, (_, i) => { const t = (i + q()) / 12, j = Math.round(t * 60), p = c[j]; return [p[0], p[1] - W(t) * (0.55 + q() * 0.4), W(t) * (0.6 + q() * 0.4), q()]; }), { fire: c[20], reach: 260, op: 0.6 });
+  for (let i = 0; i <= 60; i += 6) halo(C, c[i], W(i / 60) * 2, 0.35);
+  const l = []; for (let i = 0; i < n; i++) { const t = (i + q() * 0.9) / n, j = Math.round(t * 60), u = N(j), o = (q() - 0.5) * W(t) * 0.8, p = [c[j][0] - u[1] * o, c[j][1] + u[0] * o]; l.push({ b: p, a: Math.atan2(u[1], u[0]) * 180 / Math.PI + (q() - 0.5) * 16, L: W(t) * (1.7 + q() * 1.6), w: W(t) * (0.62 + q() * 0.4), s: (q() - 0.5) * W(t) * 0.34, ph: q() * 6 }); } l.sort((a, b) => b.L - a.L); flames(C, l, { glow: 0.3 }); }
+Object.assign(module.exports, { blaze, fireRoll });

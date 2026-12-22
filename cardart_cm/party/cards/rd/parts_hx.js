@@ -427,6 +427,7 @@ function steelCleaver(C, w, u, side = 1, k = 1, { handle = true } = {}) { const 
     + `<path d="${D(bevel, true)}" fill="#e8ecf1"/><path d="${D([q(24, 41), q(66, 44), q(114, 42)])}" fill="none" stroke="#ffffff" stroke-width="${f(2.6 * k)}" stroke-linecap="round"/>`
     + `<path d="${D([q(8, -8), q(106, -10)])}" fill="none" stroke="#5a6068" stroke-width="${f(2.4 * k)}"/>`
     + `<ellipse cx="${f(hole[0])}" cy="${f(hole[1])}" rx="${f(5.5 * k)}" ry="${f(5.5 * k)}" fill="#0e0c10" stroke="#f4f6f8" stroke-width="1.2" stroke-dasharray="${f(6 * k)} ${f(30 * k)}"/>`));
+  if (handle) require('./hy').regrip(C, q(-13, 0), u);
   return { bite: q(116, 44), edge: [q(22, 42), q(116, 44)], q }; }
 
 // a clean cut opened in a dark foe by a blade, from a (where the edge went in) to b: a thin lens-shaped gape (black),

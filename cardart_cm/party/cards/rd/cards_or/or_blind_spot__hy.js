@@ -108,7 +108,7 @@ module.exports = () => {
   for (let a2 = -180; a2 <= 180; a2 += 2) for (let L = 70; L <= 140; L += 5) { const r = a2 * Math.PI / 180, F = [el, [el[0] + Math.cos(r) * L, el[1] + Math.sin(r) * L]], m = hy.foe(C, 'hack', { at: [760, 640], h: 520, F, weapon: 'none', measure: true }),
     u = O.norm([m.hand[0] - m.elbow[0], m.hand[1] - m.elbow[1]]), dn = [u[1], -u[0]], s2 = 520 / 600, q = [m.hand[0] + (u[0] * 72 + dn[0] * 39) * s2, m.hand[1] + (u[1] * 72 + dn[1] * 39) * s2];
     const d = Math.hypot(q[0] - tgt[0], q[1] - tgt[1]) + 160 * (1 - (dn[0] * wantDn[0] + dn[1] * wantDn[1])); if (!best || d < best.d) best = { d, F }; }
-  const Fm = Object.assign(hy.foe(C, 'hack', { at: [760, 640], h: 520, F: best.F, weapon: 'none' }), { s: 520 / 600, miss: best.d });
+  const Fm = Object.assign(hy.foe(C, 'hack', { at: [760, 640], h: 520, F: best.F, weapon: 'none', hand: 'grip' }), { s: 520 / 600, miss: best.d });
   P.ground(C, 760, 110, 640, 0.45);
   if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_bs.txt', JSON.stringify({ fist, ax, top, crown, miss: Fm.miss, d: bf.d, head: R.bbox('head') }));
   // the blade again as steel over its dark silhouette (hy.foe's cleaver: hand + u*0..112, n*-7..44, scaled by s), its
@@ -116,6 +116,8 @@ module.exports = () => {
   { const s2 = Fm.s, u = O.norm([Fm.hand[0] - Fm.elbow[0], Fm.hand[1] - Fm.elbow[1]]), n = [u[1], -u[0]], w = Fm.hand, P2 = (a, b) => [w[0] + (u[0] * a + n[0] * b) * s2, w[1] + (u[1] * a + n[1] * b) * s2];
     const bl = [P2(0, -7), P2(100, -7), P2(112, 44), P2(34, 40), P2(0, 8)];
     C.raw(`<path d="${O.D(bl, true)}" fill="#7c8088" stroke="#0e0a0c" stroke-width="2.4" stroke-linejoin="round"/><path d="${O.D([P2(6, -3), P2(98, -3)])}" stroke="#d8dce2" stroke-width="2" opacity="0.8"/><path d="${O.D([P2(30, 30), P2(108, 34), P2(112, 44), P2(34, 40)], true)}" fill="#2a2630" opacity="0.55"/>`);
+    // its wooden handle, and the foe's fist closed over it
+    C.raw(`<path d="${O.D([P2(4, -6), P2(-46, -5), P2(-46, 6), P2(4, 6)], true)}" fill="#5a3a22" stroke="#0e0a0c" stroke-width="2.4" stroke-linejoin="round"/>`); hy.regrip(C, P2(-14, 0), u);
     // the edge sunk in the wool: the hood drawn again over the blade's last few px, beyond the edge line
     { const cid = 'bite' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${O.D([P2(-10, 30), P2(140, 32), P2(140, 80), P2(-10, 80)], true)}"/></clipPath>`);
       C.raw(`<g clip-path="url(#${cid})"><path d="${smooth(hood, true, 0.6)}" fill="${C.lin(dark, lite, -40, [[0, dark], [0.5, wool], [1, lite]])}"/><path d="${smooth(hood, true, 0.6)}" fill="${wv}"/></g>`); }

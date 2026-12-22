@@ -18,7 +18,7 @@ module.exports = () => {
   const sh = 210, rot = 214, M = K.meta(id), gripI = [762, 132];
   const off = P.objPt(id, [0, 0], sh, rot, gripI), sat = [F1m.hand[0] - off[0], F1m.hand[1] - off[1]], S = q => P.objPt(id, sat, sh, rot, q);
   EL.obj(C, id, { at: sat, h: sh, rot });
-  const F1 = hy.foe(C, 'raise', { at: [640, 608], h: 480, weapon: 'none' });
+  const F1 = hy.foe(C, 'raise', { at: [640, 608], h: 480, weapon: 'none', hand: 'grip', gripDir: [S([200, 240])[0] - S(gripI)[0], S([200, 240])[1] - S(gripI)[1]] });
   const S2 = require('../surf');
   // ---- the result of the cold, on the surfaces. Everything is measured from the foes' returned points and the sword's
   // own outline: a raised arm is the line shoulder -> elbow -> hand with the foe's own arm half-widths; the cleaver is

@@ -21,6 +21,10 @@ module.exports = () => {
   for (const side of ['top', 'right', 'bottom']) P.spikesOn(C, id, bc, bh, 0, side, 0.12, 0.88, { k: 6, L: 26, root: false });
   const hit = P.edge(id, bc, bh, 0, 'right', 0.5, 0.5)[0];
   const F = hy.foeAt(C, 'reach', 'hand', [hit[0] + 30, hit[1]], { h: 500 });
-  P.blood(C, [F.hand[0] - 2, F.hand[1] + 6], 10, { runs: 2, run: 44, fleck: 3 });
+  // the hand is ON the spikes: three of them come out through the back of it, each in a wet hole, and the blood runs off the
+  // hand from there (none on the wrist)
+  { const A = require('../parts_pv'), u = [(F.hand[0] - F.elbow[0]), (F.hand[1] - F.elbow[1])], l = Math.hypot(...u), h = [F.hand[0] + u[0] / l * 13, F.hand[1] + u[1] / l * 13];
+    for (const [dx, dy, a, L, run] of [[-9, -17, -24, 25, 0], [-1, 1, -3, 30, 74], [-10, 17, 18, 24, 46]]) { const p = [h[0] + dx, h[1] + dy], r = a * Math.PI / 180; C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="7" ry="8.6" fill="#8a140c" stroke="#2a0404" stroke-width="2"/>`); if (run) A.bleed(C, [p[0] - 1, p[1] + 5], run, 5, run); P.spike(C, p, a, L, 0.82); C.raw(`<path d="M${f(p[0])},${f(p[1] - 4)}L${f(p[0] + Math.cos(r) * L * 0.42)},${f(p[1] + Math.sin(r) * L * 0.42)}L${f(p[0])},${f(p[1] + 5)}Z" fill="#a81c12" opacity="0.92"/>`); }
+    P.bloodDrop(C, [h[0] - 6, h[1] + 96], 4.4); P.bloodDrop(C, [h[0] + 1, h[1] + 122], 3.2); }
   return C.svg();
 };

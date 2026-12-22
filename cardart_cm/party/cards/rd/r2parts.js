@@ -219,7 +219,8 @@ function cleaver(C, p, ang, s = 1) { at(C, p, ang, s, C2 => {
   C2.cel(poly([[-10, -34], [70, -30], [76, 26], [-10, 30]]), PT.steelFill(C2), { w: 4, shadow: poly([[-20, 6], [90, 6], [90, 40], [-20, 40]]), hatch: 0.2, light: poly([[-8, -32], [68, -28], [68, -20], [-8, -24]]) });
   C2.cel(capsule([74, -2], [190, -10], 10, 9), '#5a3a22', { w: 4, shadow: capsule([74, 4], [190, -4], 8, 7), hatch: 0.3 });
   C2.raw(`<circle cx="60" cy="-2" r="4" fill="#c8ccd0" stroke="${INK}" stroke-width="2"/>`);
-  for (const [x, y, a] of [[-12, -30, 200], [-12, 26, 160], [-14, -2, 180]]) C2.cel(poly([[x, y], [x + Math.cos(a * Math.PI / 180) * 22, y + Math.sin(a * Math.PI / 180) * 22 - 4], [x, y + 6]]), '#c8a070', { w: 2, tone: 0, rough: false }); }); }
+  for (const [x, y, a] of [[-12, -30, 200], [-12, 26, 160], [-14, -2, 180]]) C2.cel(poly([[x, y], [x + Math.cos(a * Math.PI / 180) * 22, y + Math.sin(a * Math.PI / 180) * 22 - 4], [x, y + 6]]), '#c8a070', { w: 2, tone: 0, rough: false }); });
+  const r = ang * Math.PI / 180, g = [Math.cos(r), Math.sin(r)]; require('./hy').regrip(C, [p[0] + g[0] * 156 * s, p[1] + g[1] * 156 * s], [-g[0], -g[1]]); }
 // an iron spike standing out of a surface at p, pointing along ang
 function spike(C, p, ang, L = 40, s = 1) { at(C, p, ang, s, C2 => C2.cel(poly([[0, -9], [L, 0], [0, 9]]), PT.steelFill(C2), { w: 3, light: poly([[0, -8], [L, 0], [0, -3]]), tone: 0, rough: false })); }
 // icicles hanging under a line of points: single icicles at uneven gaps, lengths varying a lot (a few long spears, many

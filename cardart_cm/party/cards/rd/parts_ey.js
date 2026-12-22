@@ -724,17 +724,18 @@ function burntKnife(C, a, ang = 0, L = 110) { P.at(C, a, ang, L / 110, C2 => {
 // pair of jaws (one fixed, one a hinged lever with a knob) that pinch a peeled rush at its middle; the rush slants
 // across, its upper end burning with a small steady flame, its lower end unlit and pale. g = the grip (the fist), up =
 // the stem's direction (degrees), L = stem length above the grip. Returns { flame, jaw }.
-function rushNip(C, g, up = -84, L = 120, { rush = 150, slant = 38, fs = 1 } = {}) { const a = up * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]], at = (t, k = 0) => [g[0] + u[0] * t + n[0] * k, g[1] + u[1] * t + n[1] * k];
+function rushNip(C, g, up = -84, L = 120, { rush = 150, slant = 38, fs = 1, thick = 1, own = false } = {}) { const a = up * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], n = [-u[1], u[0]], at = (t, k = 0) => [g[0] + u[0] * t + n[0] * k, g[1] + u[1] * t + n[1] * k];
   const rod = (p, q, w) => C.raw(`<path d="${D([p, q])}" stroke="#140a06" stroke-width="${f(w + 3.6)}" stroke-linecap="round"/><path d="${D([p, q])}" stroke="#3a3838" stroke-width="${f(w)}" stroke-linecap="round"/><path d="${D([[p[0] - n[0] * w * 0.25, p[1] - n[1] * w * 0.25], [q[0] - n[0] * w * 0.25, q[1] - n[1] * w * 0.25]])}" stroke="#8a8888" stroke-width="${f(Math.max(1, w * 0.3))}" stroke-linecap="round"/>`);
   rod(at(-40), at(L), 7); C.raw(`<circle cx="${f(at(-44)[0])}" cy="${f(at(-44)[1])}" r="7" fill="#2a2828" stroke="#140a06" stroke-width="2.4"/>`);
   // the jaws: a fixed jaw on the stem's top, a lever pivoted beside it with a ball counterweight
   const J = at(L), ra = (up + 90 - slant) * Math.PI / 180, ru = [Math.cos(ra), Math.sin(ra)], r0 = [J[0] - ru[0] * rush * 0.42, J[1] - ru[1] * rush * 0.42], r1 = [J[0] + ru[0] * rush * 0.58, J[1] + ru[1] * rush * 0.58];
   // the rush: a pale pith stick, greasy and dark toward its burning end
-  C.raw(`<path d="${D([r0, r1])}" stroke="#140a06" stroke-width="7" stroke-linecap="round"/><path d="${D([r0, r1])}" stroke="#d8c89a" stroke-width="3.6" stroke-linecap="round"/><path d="${D([lerp(r0, r1, 0.6), r1])}" stroke="#6a5a3a" stroke-width="3.6" stroke-linecap="round"/><path d="${D([lerp(r0, r1, 0.88), r1])}" stroke="${S.CHAR}" stroke-width="4" stroke-linecap="round"/>`);
+  C.raw(`<path d="${D([r0, r1])}" stroke="#140a06" stroke-width="${f(3.6 * thick + 3.4)}" stroke-linecap="round"/><path d="${D([r0, r1])}" stroke="#d8c89a" stroke-width="${f(3.6 * thick)}" stroke-linecap="round"/><path d="${D([lerp(r0, r1, 0.6), r1])}" stroke="#6a5a3a" stroke-width="${f(3.6 * thick)}" stroke-linecap="round"/><path d="${D([lerp(r0, r1, 0.88), r1])}" stroke="${S.CHAR}" stroke-width="${f(3.6 * thick + 0.4)}" stroke-linecap="round"/>`);
   rod(at(L - 18, 6), at(L + 12, 4), 5); rod(at(L - 22, -6), at(L + 14, -10), 5); rod(at(L - 22, -6), at(L - 60, -28), 4);
   C.raw(`<circle cx="${f(at(L - 62, -30)[0])}" cy="${f(at(L - 62, -30)[1])}" r="7.5" fill="#3a3838" stroke="#140a06" stroke-width="2.4"/><circle cx="${f(at(L - 64, -32)[0])}" cy="${f(at(L - 64, -32)[1])}" r="2.4" fill="#9a9898"/><circle cx="${f(at(L - 22, -6)[0])}" cy="${f(at(L - 22, -6)[1])}" r="3.4" fill="#5a5858" stroke="#140a06" stroke-width="1.6"/>`);
   // the flame on the rush's upper end: small, tall, steady; its light round it
   const fl = [r1[0] + ru[0] * 3, r1[1] + ru[1] * 3], k = fs;
+  if (own) return { flame: [fl[0], fl[1] - 18 * fs], jaw: J, rushEnd: r1, rushRoot: r0 };   // the card draws the flame itself
   C.raw(`<circle cx="${f(fl[0])}" cy="${f(fl[1] - 14 * k)}" r="${f(80 * k)}" fill="${S.EMBER_HOT}" opacity="0.4" filter="url(#eyb14)"/><circle cx="${f(fl[0])}" cy="${f(fl[1] - 14 * k)}" r="${f(28 * k)}" fill="#ffd890" opacity="0.45" filter="url(#eyb6)"/>`);
   fire(C, [fl[0], fl[1] + 2], 22 * k, 50 * k, { n: 3, drift: 0.05 });
   return { flame: [fl[0], fl[1] - 18 * fs], jaw: J, rushEnd: r1 }; }

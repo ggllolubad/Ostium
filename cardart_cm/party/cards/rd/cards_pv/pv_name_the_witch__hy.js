@@ -39,8 +39,8 @@ module.exports = () => {
   for (let k = 0; k < 24; k++) { const p0 = gaps[k % 3], d = Math.pow(rnd(), 0.8), c = [p0[0] + 18 - d * 260, p0[1] - 10 - d * 150 + (rnd() - 0.5) * 50 * (0.3 + d)];
     flake(c, 21 - d * 11 + rnd() * 5, rnd() * 6, 0.95 - d * 0.65); }
   // one arm thrown up before its face against the writ, the open hand turned toward it (drawn as a limb)
-  { const k = 480 / 600, sh = [F.shoulder[0] - 18 * k, F.shoulder[1] + 26 * k], el = [sh[0] + 118 * k, sh[1] + 30 * k], wr = [F.head[0] + 74 * k, F.head[1] - 30 * k];
-    A.foeArm(C, sh, el, wr, k, { hand: 'open' }); }
+  { const k = 480 / 600, sh = [F.shoulder[0] - 18 * k, F.shoulder[1] + 26 * k], el = [sh[0] + 104 * k, sh[1] + 92 * k], wr = [F.head[0] + 176 * k, F.head[1] + 34 * k];   // beside the hood, clear of the face
+    A.foeArm(C, sh, el, wr, k * 0.88, { hand: 'open' }); }
   // its eyes flare: a white-hot glow over the stock eyes
   for (const dx of [-14, 8]) { const e = [F.head[0] + dx * 0.8 * (480 / 600) * -1, F.head[1] - 2]; C.glow(e[0], e[1], 26, '#fff4d0', 0.6); }
   const R = A.hero(C, rf.pose, o); R.put();

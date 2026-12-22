@@ -17,7 +17,7 @@ module.exports = () => {
   const el = R.J('forearm_n'), wr = R.J('hand_n'), u0 = D.norm([wr[0] - el[0], wr[1] - el[1]]), knuck = R.most('hand_n', u0);
   // the foe's front edge, measured from its own outline (drawn at x 0): the bell's axis is set square to that edge
   // where the mouth meets it, and the foe is then placed so its edge lies just inside the rim
-  const hb = R.bbox('hand_n'), fc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], L = 190, k = 0.83, feet = 612, fh = 480;
+  const hb = R.bbox('hand_n'), fc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], L = 190, k = 0.74, feet = 640, fh = 578;
   const m0 = hy.foe(C, 'stand', { at: [0, feet], h: fh, measure: true }), pg0 = D.foePoly(m0), ex = y => D.spanAt(pg0, y)[0];
   let a = D.deg(u0), ug, ng, top, mouth;
   for (let it = 0; it < 3; it++) { const ar = a * Math.PI / 180; ug = [Math.cos(ar), Math.sin(ar)]; ng = [-ug[1], ug[0]];

@@ -15,7 +15,7 @@ module.exports = () => {
   const C = hy.card(id, { land: [620, 150] }); P.inkDefs(C);
   const floor = 600;
   // ---- the foes at the far right, cleavers raised
-  const foes = [[1030, floor - 14, 330], [800, floor - 8, 340], [915, floor - 4, 360]].map(([x, y, h]) => { P.ground(C, x, h * 0.32, y + 2, 0.45); return hy.foe(C, 'raise', { at: [x, y], h: Math.max(330, h), weapon: 'none' }); });
+  const foes = [[1030, floor - 14, 330], [800, floor - 8, 340], [915, floor - 4, 360]].map(([x, y, h]) => { P.ground(C, x, h * 0.32, y + 2, 0.45); return hy.foe(C, 'raise', { at: [x, y], h: Math.max(330, h), weapon: 'none', hand: 'grip' }); });
   // their cleavers in steel (the foes' own cleaver outline, parts_hx), so the raised blows read as blades
   foes.forEach(F => { const u = O.norm([F.hand[0] - F.elbow[0], F.hand[1] - F.elbow[1]]); const CL = HX.steelCleaver(C, F.hand, u, -1, F.s * 1.0); F.blade = CL.q(70, 10); });
   // ---- the flight: from above each blade, up through the apex, round to above her face

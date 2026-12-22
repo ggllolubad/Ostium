@@ -21,7 +21,7 @@ module.exports = () => {
   const hit = [el[0] + (wr[0] - el[0]) * 0.5 + nR[0] * halfR, el[1] + (wr[1] - el[1]) * 0.5 + nR[1] * halfR];   // on the bark's foe-side edge
   // the cleaver, its edge in the bark; the foe placed from its haft
   const ca = 14, cs = 1.2, cd = [Math.cos(ca * Math.PI / 180), Math.sin(ca * Math.PI / 180)], bite = [hit[0] - nR[0] * 12, hit[1] - nR[1] * 12];
-  const F = hy.foeAt(C, 'hack', 'hand', [bite[0] + cd[0] * 168 * cs, bite[1] + cd[1] * 168 * cs], { h: 720, feet: 760, fit: true, F: [[-100, -470], [-170, -440]], weapon: 'none' });
+  const F = hy.foeAt(C, 'hack', 'hand', [bite[0] + cd[0] * 168 * cs, bite[1] + cd[1] * 168 * cs], { h: 720, feet: 760, fit: true, F: [[-100, -470], [-170, -440]], weapon: 'none', hand: 'grip' });
   R.put();
   A.barkSheath(C, R, 'upperarm_f', 'upperarm_f', 'forearm_f', { grow: 5, lichen: 4 });
   const B = A.barkSheath(C, R, 'forearm_f', 'forearm_f', 'hand_f', { grow: 9, lichen: 6 });

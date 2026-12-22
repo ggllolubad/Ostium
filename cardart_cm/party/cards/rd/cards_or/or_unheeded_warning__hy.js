@@ -24,7 +24,7 @@ module.exports = () => {
   // the foe, doubled over its own blow; its near arm down across its front, fist just off its thigh
   const at = [770, 604], h = 520, s = h / 600, F = [[-262, -340], [-182, -290]];
   const Fm = hy.foe(C, 'doubled', { at, h, F, weapon: 'none', measure: true });
-  hy.foe(C, 'doubled', { at, h, F, weapon: 'none' });
+  hy.foe(C, 'doubled', { at, h, F, weapon: 'none', hand: 'grip' });
   P.ground(C, at[0], 120, at[1], 0.5);
   // the cleaver from the fist along the forearm's line, into the thigh
   const u = O.norm([Fm.hand[0] - Fm.elbow[0], Fm.hand[1] - Fm.elbow[1]]), n = [u[1], -u[0]], w = Fm.hand, P2 = (a, b) => [w[0] + (u[0] * a + n[0] * b) * s, w[1] + (u[1] * a + n[1] * b) * s];
@@ -34,6 +34,7 @@ module.exports = () => {
     C.raw(`<path d="${O.D([P2(8, -18), P2(116, -20)])}" stroke="#f4f6fa" stroke-width="2" opacity="0.8"/><path d="${O.D([P2(8, 14), P2(120, 16)])}" stroke="#20222a" stroke-width="3" opacity="0.6"/>`);
     // the haft out the back of the fist
     C.raw(`<path d="${O.D([P2(-46, -7), P2(0, -7), P2(0, 7), P2(-46, 7)], true)}" fill="#5a3e22" stroke="#120a06" stroke-width="2.2"/>`); });
+  if (Fm.cloak) hy.regrip(C, P2(-14, 0), u);   // the fist closed over the haft
   // the thigh again over the buried part: the foe's own outline as the clip
   { const cid = 'fo' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${smooth(Fm.outline, true, 0.75)}"/></clipPath>`);
     C.raw(`<g clip-path="url(#${cid})"><path d="${O.D(blade.map(q => q), true)}" fill="${O.foeFill(C)}" stroke="${O.foeFill(C)}" stroke-width="4"/></g>`);
@@ -53,6 +54,7 @@ module.exports = () => {
   { const sh = Fm.elbow && hy.foe(C, 'doubled', { at, h, F: [[-60, -560], [-40, -620]], weapon: 'none', measure: true }).elbow, piv = [at[0] - 30 * s, at[1] - 440 * s], r0 = Math.hypot(w[0] - piv[0], w[1] - piv[1]), a1 = Math.atan2(w[1] - piv[1], w[0] - piv[0]), trk = [];
     for (let k = 0; k <= 12; k++) { const a = a1 + (k / 12) * 1.75; trk.push([piv[0] + Math.cos(a) * r0 * (1 + 0.15 * k / 12), piv[1] + Math.sin(a) * r0 * (1 + 0.15 * k / 12)]); }
     O.wake(C, trk, 34, '#c8ccd8', { lines: 3, op: 0.5, lite: '#f4f6ff' }); }
+  if (Fm.cloak) hy.regrip(C, P2(-14, 0), u);   // and again over the end of the swing's streak
   if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_uw.txt', JSON.stringify({ hand: Fm.hand, elbow: Fm.elbow, head: Fm.head, cut, ra: Ra.bbox('head') }));
   C._R = Ra; return C.svg();
 };

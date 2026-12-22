@@ -133,3 +133,11 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Foes with one hand up and one down became the default here (6 of 12): next batch, vary (clutching, limp, turned away, falling).
 - FOE=cloak (env var, off by default, hy.js cloakBody): the stock hy.foe drawn as the draped foe, same poses and points. It changes nothing on foes a card
   draws by hand or repaints from F.outline (blackFoe: only the peaked hood shows), and does not cure a card that lays see-through washes over its foe.
+## 9. The shared foe, 2026-12-21 (hy.js cloakBody; every calling)
+- Default for hy.foe / foeAt; FOE=plain draws the old pillar. `F.dress(C, { col, rim, lw, op, eyes, behind })` repaints it (never fill F.outline flat).
+- A foe holding something the card draws: `hand: 'grip'` (+ `gripDir`) in hy.foe; a cleaver from HX.steelCleaver / P.cleaver gets the fist over its
+  handle by itself; anything else: draw it, then `hy.regrip(C, point on the handle, its direction)`. `A.gripFist` is the fist alone.
+- A raised arm passes behind the hood by itself (not in 'cower'). `C.ghost = true` lets light show through foes on a card about ghosts.
+- Fire: `A.blaze` (one fire on a thing), `A.flames`, never X.fire patches. A row of evenly fanned coloured tongues reads as a lotus flower; tongues
+  laid along a curve read as a braid or feathers (let big ones break sideways from the source instead).
+- trace/or_fix is not in git: after t_or_fix.py, or_entrails also needs its mirrored basin (t_or_entrails.py), or the cloth-draped one covers her face.

@@ -1,69 +1,44 @@
 'use strict';
-// Ordeal by Water. Stance DUNK (new): leaning over a stone font, near fist hauling a bound foe up out of it by the hood,
-// far fist braced on the rim. Mirrored, him at the right.
-// Chain: the Pursuivant hauls the bound, hooded foe up out of the font by the scruff of its hood -> black water pours off
-// its hood and sleeves in sheets and drops back into the basin, ringing the surface -> its wrists are roped behind its
-// back (it Confesses to Water).
-// 3D: the font between them, a lathe-turned stone basin on a stem, its water's face seen a little from above; the foe
-// bent over it from the left, its head hauled up above the water; he leans in over the right side of the rim.
-// Anchors: the foe measured (head, hood crown, chest); his near fist reached onto the hood's back; the pours start on
-// the hood's lower edge and the measured sleeve, and end on the water's surface ellipse.
-// Layers: floor -> font back -> water -> foe -> bound arms + rope -> pours and drops -> font front rim -> him -> fists.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), FX = require('../fx_common'), { hy, f, INK } = K;
-hy.FOE_POSES.pv_ordeal = { lean: 32, head: 46, squash: 0.92, F: [[-30, -330], [-10, -240]] };
+// Ordeal by Water (rebuilt 2026-12-21). In a cold baptistry the Pursuivant, at the right, has the bound foe by the back of its
+// hood and forces its face down into the stone font -> the crown is already under, water heaps up round it and spills over the
+// rim -> its hands, roped behind its back, claw at nothing (it Confesses to Water).
+// 3D: the font between them, eight-sided, seen from a little above (its three near faces show); the foe bent over it from the left.
+// Layers: floor -> font's far rim, water -> foe -> water over what is under, splash -> near rim, faces, stem, steps -> spill -> him.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_ordeal_by_water', { land: [600, 320] });
-  P.inkDefs(C);
-  S.floorFade(C, 470, { col: '#3e3226', op: 0.85, band: 90 });
-  const fc = [640, 604], H = 214, rr = 100, wy = fc[1] - H + 8;
-  C.raw(`<ellipse cx="${fc[0]}" cy="${fc[1] + 2}" rx="80" ry="10" fill="#000" opacity="0.5"/>`);
-  // the font: stone, a broad foot, a stem, a deep bowl with a thick rim
-  AL.lathe(C, fc, [[0, 62], [16, 56], [26, 34], [124, 30], [142, 52], [180, 88], [H - 6, rr], [H, rr]], { e: 0.24, col: '#7a7670', dark: '#2e2c2a', lite: '#b8b2a8', spec: '#e8e4dc', top: 'inside', inside: '#0a0a0c', w: 3 });
-  // the black water inside the rim, rings spreading where the pours land
-  C.raw(`<ellipse cx="${fc[0]}" cy="${wy}" rx="${rr - 12}" ry="${(rr - 12) * 0.24}" fill="#08090c"/>`);
-  for (const [dx, r] of [[-30, 14], [-30, 26], [-30, 40], [10, 16], [10, 30]]) C.raw(`<ellipse cx="${fc[0] + dx}" cy="${wy}" rx="${r}" ry="${r * 0.24}" fill="none" stroke="#8aa0b4" stroke-width="1.6" opacity="${f(0.7 - r / 80)}"/>`);
-  // the foe, hauled up over it
-  const F = hy.foe(C, 'pv_ordeal', { at: [420, 604], h: 470, flip: true });
-  // its arms bound behind its back: from the shoulders by the hood along the top of its bent back to the rump (the
-  // upper-left bend of its shape), the forearms crossed there, rope round both wrists, the knot, its end hanging down the
-  // back side; drawn in the foe's own dark cloth with a soft fold and a thin rim on the lit side only
-  const ol = []; F.outline.forEach((q, i) => { const r = F.outline[(i + 1) % F.outline.length], n = Math.ceil(Math.hypot(r[0] - q[0], r[1] - q[1]) / 4); for (let j = 0; j < n; j++) ol.push(A.lerp2(q, r, j / n)); });   // densified
-  const top = x => ol.filter(q => Math.abs(q[0] - x) < 14).reduce((a, q) => (q[1] < a[1] ? q : a), [x, 1e9]);
-  const rump = ol.reduce((a, q) => (-0.62 * q[0] - 0.78 * q[1] > -0.62 * a[0] - 0.78 * a[1] ? q : a)), sh0 = top(F.head[0] - 70);
-  const DK = require('../../dyn_kit'), cloth = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1), clothD = DK.mix(cloth, '#000000', 0.35);
-  const W = [rump[0] + 22, rump[1] + 22];
-  const arm = (sh, el, wr, r0, r1, col, rim) => { const pts = [sh, el, wr], Lf = [], Rt = [];
-    for (let i = 0; i < pts.length; i++) { const a2 = pts[Math.max(0, i - 1)], b2 = pts[Math.min(2, i + 1)], d = [b2[0] - a2[0], b2[1] - a2[1]], l = Math.hypot(d[0], d[1]), n = [-d[1] / l, d[0] / l], r = [r0, (r0 + r1) / 2 + 2, r1][i]; Lf.push([pts[i][0] + n[0] * r, pts[i][1] + n[1] * r]); Rt.push([pts[i][0] - n[0] * r, pts[i][1] - n[1] * r]); }
-    const dd = K.smooth([...Lf, ...Rt.reverse()], true, 0.5);
-    C.raw(`<path d="${dd}" fill="${col}" stroke="#000" stroke-opacity="0.5" stroke-width="1.6"/>`);
-    C.raw(`<path d="${K.smooth([A.lerp2(sh, el, 0.3), el, A.lerp2(el, wr, 0.6)], false, 0.5)}" stroke="#000" stroke-width="3" opacity="0.35" fill="none"/>`);   // a soft fold
-    if (rim) C.raw(`<path d="${K.smooth(Lf, false, 0.5)}" stroke="${C.pal[3]}" stroke-width="2" opacity="0.55" fill="none"/>`);
-    // the sleeve end at the wrist, a fist poking out of it
-    C.raw(`<circle cx="${f(wr[0])}" cy="${f(wr[1])}" r="${f(r1 + 1)}" fill="${col}" stroke="#000" stroke-opacity="0.5" stroke-width="1.4"/>`); };
-  const k2 = 470 / 600;
-  const mx = (sh0[0] + W[0]) / 2, tm = top(mx);
-  arm([sh0[0] + 6, sh0[1] + 20], [mx + 6, tm[1] + 22], [W[0] - 8, W[1] + 10], 17 * k2, 11 * k2, clothD, false);
-  arm([sh0[0] - 4, sh0[1] + 16], [mx - 2, tm[1] + 13], [W[0] + 10, W[1] - 2], 18 * k2, 12 * k2, cloth, true);
-  for (let i = 0; i < 4; i++) { const c = [W[0] - 6 + i * 5, W[1] - 4 + i * 3]; S.rope(C, [[c[0] - 4, c[1] - 18], [c[0] + 2, c[1]], [c[0] - 2, c[1] + 18]], 6, { col: '#b8a074', dark: '#4e3a20', lite: '#e6d6a8' }); }
-  S.knot(C, [W[0] - 16, W[1] + 4], 7, 0.5, { col: '#b8a074', dark: '#4e3a20' });
-  S.rope(C, [[W[0] - 18, W[1] + 8], [W[0] - 34, W[1] + 50], [W[0] - 40, W[1] + 96]], 5, { col: '#b8a074', dark: '#4e3a20', lite: '#e6d6a8' });
-  const wr = W;
-  // water pouring off the hood's lower edge and its hanging sleeve, back into the basin; beads breaking off
-  const hb = [F.head[0] + 18, F.head[1] + 54], WC = { body: '#6a8298', core: '#e4eef8', shade: '#2a3a4c', edge: '#0c141e' };   // the font's dark water, lit at its core
-  FX.pourDrops(C, [hb, [hb[0] + 6, (hb[1] + wy) / 2], [hb[0] + 2, wy - 2]], { w0: 30, wMax: 34, breakAt: 0.85, nb: 5, col: WC });
-  FX.pourDrops(C, [[F.top[0] - 8, F.top[1] + 18], [F.top[0] - 4, (F.top[1] + wy) / 2], [F.top[0] - 10, wy - 2]], { w0: 20, wMax: 24, breakAt: 0.8, nb: 4, col: WC });
-  { const el = [W[0] - 26, W[1] + 10]; FX.pourDrops(C, [[el[0], el[1] + 4], [el[0] - 14, el[1] + 80], [el[0] - 20, 598]], { w0: 10, wMax: 14, breakAt: 0.5, nb: 4, col: WC }); C.raw(`<ellipse cx="${f(el[0] - 4)}" cy="602" rx="34" ry="6" fill="#6a8094" opacity="0.5"/>`); }   // and off its bound sleeve onto the floor
-  for (const [x, y, r] of [[hb[0] - 26, hb[1] + 10, 4], [hb[0] + 30, hb[1] + 22, 3.4], [hb[0] - 14, hb[1] + 46, 5], [F.top[0] + 14, F.top[1] + 40, 3.6]]) AL.clearBead(C, [x, y], r, [0, 1], { col: { body: '#9ab0c4', core: '#ffffff', shade: '#3a5068', edge: '#10202e' } });
-  // ---- him, leaning in over the right side of the rim
-  const s = 0.8, o = { at: [820, 362], scale: s, mirror: true, hide: ['crossbow'] }, base = { torso: 30, head: 12 };
-  const crown = ol.filter(q => Math.abs(q[0] - (F.head[0] + 10)) < 16).reduce((a, q) => (q[1] < a[1] ? q : a), [0, 1e9]), scruff = [crown[0], crown[1] + 6];
-  const rn = A.reach(C, base, 'n', scruff, o, { ua: [-180, 180, 5], fa: [-150, 150, 5] });
-  const rim = [fc[0] + rr - 18, wy - 10], rf = A.reach(C, rn.pose, 'f', [rim[0], rim[1] - 8], o, { ua: [-180, 180, 5], fa: [-150, 150, 5] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  // the hood bunched in his fist: a few folds pulled up into it
-  { const nf = R.fist('n'); for (const [dx, dy] of [[-14, 16], [0, 20], [12, 14]]) C.raw(`<path d="M${f(nf[0] + dx)},${f(nf[1] + dy)}q${-dx * 0.4},${-8} ${-dx * 0.2},${-16}" stroke="${C.pal[3]}" stroke-width="2" fill="none" opacity="0.5"/>`); }
+  const C = hy.card('pv_ordeal_by_water', { land: [640, 250] }), r = A.rng11(9), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
+  A.flagFloor(C, { floorY: 470, L: [600, 430], R: 720, floorWarm: '#59646a', floorCold: '#14181b', joint: '#0a0d0f', corner: 0.55 });
+  const cx = 640, wy = 402, rx = 150, ry = 42, col = (v, b = 0) => `rgb(${[126, 132, 132].map(z => Math.max(0, Math.round(z * v + b)))})`;
+  const oct = (y, X, Y) => Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return [cx + Math.cos(a) * X, y + Math.sin(a) * Y]; });   // points 0..3 near, 4..7 far
+  C.raw(`<ellipse cx="${cx}" cy="600" rx="210" ry="20" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
+  // the top: a broad rim, the well, black water
+  const T = oct(wy, rx, ry), I = oct(wy + 3, rx - 24, ry - 8); C.cel(D(T), col(1.12), { w: 4, tone: 0.2, hatch: 0, rough: false }); C.raw(`<path d="${D(I)}" fill="#0b1014" stroke="${INK}" stroke-width="3.4"/>`);
+  { const id = 'wa' + C.id_(); C.def(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx + 20}" cy="${wy}" r="130" gradientTransform="translate(0,${wy * 0.7}) scale(1,0.3)"><stop offset="0" stop-color="#6f96ac"/><stop offset="0.6" stop-color="#27404e"/><stop offset="1" stop-color="#101a20"/></radialGradient>`); C.raw(`<path d="${D(oct(wy + 7, rx - 28, ry - 11))}" fill="url(#${id})"/>`); }
+  // ---- the foe, bent double, its crown under the water
+  const lit = '#c4dce8', F = { spine: [[352, 640], [352, 520], [372, 402], [458, 318], [578, 352]], w: [104, 98, 92, 80, 44], k: 0.86, face: 1, head: 4, L: [660, 120], lit, col0: '#080a0c', seed: 6, eyes: 'wide', glow: 0.34, rimW: 3.2 };
+  const M = A.cloakAt(C, F), wr = [[330, 366], [352, 384]];
+  A.sleeve(C, [470, 288], [366, 262], wr[1], 0.78, { col: '#080a0c', rim: lit, op: 0.7, hand: 'open', drop: 6, flip: true });
+  A.cloak(C, F);
+  A.sleeve(C, [446, 316], [338, 280], wr[0], 0.8, { col: '#0b0e10', rim: lit, op: 0.85, hand: 'open', drop: 6 });
+  { const w = [334, 346]; for (let i = 0; i < 4; i++) S.rope(C, [[w[0] - 28, w[1] - 8 + i * 9], [w[0] + 4, w[1] - 1 + i * 9], [w[0] + 38, w[1] + 1 + i * 9]], 8, { col: '#b8a074', dark: '#4e3a20', lite: '#e6d6a8' }); S.knot(C, [w[0] + 6, w[1] + 14], 9, 0.4, { col: '#b8a074', dark: '#4e3a20' }); S.rope(C, [[w[0] - 4, w[1] + 24], [w[0] - 22, w[1] + 62], [w[0] - 14, w[1] + 108]], 6, { col: '#b8a074', dark: '#4e3a20', lite: '#e6d6a8' }); }
+  // ---- the water closing over the crown, heaped up and thrown out round it
+  { const cid = 'wc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${D(oct(wy + 7, rx - 28, ry - 11))}"/></clipPath>`); C.raw(`<g clip-path="url(#${cid})"><path d="M${cx - 160},${wy + 10}Q${cx - 60},${wy + 2} ${cx + 10},${wy + 9}T${cx + 170},${wy + 6}V${wy + 70}H${cx - 160}Z" fill="#2c4c5e" opacity="0.93"/><path d="M${cx - 160},${wy + 10}Q${cx - 60},${wy + 2} ${cx + 10},${wy + 9}T${cx + 170},${wy + 6}" stroke="#d8f0fa" stroke-width="3" fill="none" opacity="0.85"/>`); for (const [dx, w] of [[-20, 70], [30, 50], [-60, 34], [70, 30]]) C.raw(`<path d="M${cx + dx - w / 2},${wy + 18 + (w % 7)}q${w / 2},7 ${w},0" stroke="#a8d4e8" stroke-width="2" fill="none" opacity="0.6"/>`); C.raw('</g>');
+    const c = [650, wy + 6]; for (let i = 0; i < 16; i++) { const a = -Math.PI * (0.05 + 0.9 * (i + r() * 0.5) / 16), sd = Math.cos(a) < 0 ? -1 : 1, L = 26 + r() * 44, b = [c[0] + sd * (52 + r() * 38), c[1] + 3], e = [b[0] + sd * L * (0.35 + r() * 0.6), b[1] - L * (0.7 + r() * 0.6)], w = 3 + r() * 4.5, m = [b[0] + sd * L * 0.1, b[1] - L * 0.55]; C.raw(`<path d="M${b.map(f)}Q${m.map(f)} ${e.map(f)}" stroke="#5a9cb8" stroke-width="${f(w + 2)}" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M${b.map(f)}Q${m.map(f)} ${e.map(f)}" stroke="#c8ecf8" stroke-width="${f(w * 0.5)}" fill="none" stroke-linecap="round" opacity="0.9"/>`); A.bead(C, [e[0] + sd * 4, e[1] - 6], w * 0.8 + 0.8, [sd, -1], { long: 1.2 }); }
+    for (let i = 0; i < 34; i++) { const a = -Math.PI * r(), d = 70 + r() * 110; A.bead(C, [c[0] + Math.cos(a) * d, c[1] - 6 + Math.sin(a) * d * 0.8], 1 + r() * r() * 4.4, [Math.cos(a), Math.sin(a)], { long: 1.2 }); } }
+  // ---- the font's near side: rim's thickness, the bowl's three near faces with a carved arch in each, a moulding, stem, steps
+  const ring = (y0, X0, Y0, y1, X1, Y1, vs, carve) => { const a = oct(y0, X0, Y0), b = oct(y1, X1, Y1); [[7, 0, 0.5], [3, 4, 0.72], [0, 1, 0.62], [2, 3, 1.1], [1, 2, 0.92]].forEach(([i, j, v]) => { const q = [a[i], a[j], b[j], b[i]]; C.cel(D(q), col(v * vs), { w: 3.4, tone: 0.24, hatch: 0.1, rough: false }); C.raw(`<path d="M${a[i].map(f)}L${a[j].map(f)}" stroke="#eef6f6" stroke-width="2.2" opacity="${f(0.55 * v)}"/>`);
+      if (carve && (i < 3)) { const m = (s, t) => { const u0 = A.lerp2(q[0], q[1], s), v0 = A.lerp2(q[3], q[2], s); return A.lerp2(u0, v0, t); }, ar = [m(0.2, 0.88), m(0.2, 0.42), m(0.32, 0.22), m(0.5, 0.12), m(0.68, 0.22), m(0.8, 0.42), m(0.8, 0.88)]; C.raw(`<path d="${K.smooth(ar, true, 0.35)}" fill="${col(v * vs * 0.55)}" stroke="#101416" stroke-width="2.6"/><path d="M${m(0.5, 0.28).map(f)}L${m(0.5, 0.78).map(f)}M${m(0.36, 0.44).map(f)}L${m(0.64, 0.44).map(f)}" stroke="${col(v * vs * 1.25)}" stroke-width="7" stroke-linecap="square"/><path d="${K.smooth(ar.slice(0, 5), false, 0.35)}" stroke="#dfeaea" stroke-width="1.6" fill="none" opacity="0.4" transform="translate(-3,-2)"/>`); } }); };
+  // drawn from the ground up so each part stands on the one under it
+  ring(578, 176, 30, 604, 176, 30, 0.8); C.cel(D(oct(578, 176, 30)), col(0.9), { w: 3, tone: 0.2, hatch: 0, rough: false }); ring(554, 128, 24, 578, 128, 24, 0.86); C.cel(D(oct(554, 128, 24)), col(0.94), { w: 3, tone: 0.2, hatch: 0, rough: false });
+  ring(500, 58, 15, 556, 66, 17, 0.8); ring(484, 92, 24, 502, 60, 16, 0.95); ring(wy + 22, 138, 38, 486, 104, 28, 1, true); ring(wy, rx, ry, wy + 22, rx - 2, ry, 1.08);
+  // stains and chips, water over the rim in two wet runs
+  for (let i = 0; i < 26; i++) { const x = cx - 130 + r() * 260, y = wy + 50 + r() * 150; C.raw(`<path d="M${f(x)},${f(y)}l${f(3 + r() * 9)},${f(r() * 5 - 2)}l${f(-2 - r() * 5)},${f(3 + r() * 4)}Z" fill="#0e1214" opacity="0.3"/>`); }
+  for (const [x, y0, L] of [[596, wy + 38, 92], [690, wy + 37, 58], [576, wy + 35, 44]]) C.raw(`<path d="M${x - 9},${y0}Q${x - 5},${y0 + L * 0.4} ${x - 3},${y0 + L}Q${x},${y0 + L + 7} ${x + 3},${y0 + L}Q${x + 4},${y0 + L * 0.4} ${x + 10},${y0}Z" fill="#9cd0e6" stroke="#e4f6fd" stroke-width="1.3" opacity="0.75"/>`), A.bead(C, [x, y0 + L + 26], 4, [0, 1], { long: 1.4 });
+  // ---- him: near fist in the hood's scruff, bearing down; far fist braced on the rim
+  const s = 0.86, o = { at: [880, 360], scale: s, mirror: true, free: true, rot: 0, hide: ['crossbow'], skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: 26, head: 14, thigh_f: 2, shin_f: 8, thigh_n: 22, shin_n: 4 }, sc = [652, 312], rn = A.reach(C, base, 'n', sc, o, { ua: [-180, 180, 6], fa: [-150, 150, 6] }), rf = A.reach(C, rn.pose, 'f', [742, wy - 12], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] }), R = A.hero(C, rf.pose, o);
+  C.raw('<ellipse cx="870" cy="602" rx="150" ry="13" fill="#000" opacity="0.55" filter="url(#soft)"/>'); const jw = R.J('forearm_n'), SP = { 21: [[jw[0] - 52, jw[1] - 62], [jw[0] - 6, jw[1] - 62], [jw[0] - 6, jw[1] - 16], [jw[0] - 52, jw[1] - 16]], 22: [[jw[0] - 52, jw[1] - 62], [jw[0] - 2, jw[1] - 62], [jw[0] - 2, jw[1] - 17], [jw[0] - 52, jw[1] - 17]] }; A.figDraw(C, R, rf.pose, { hide: ['crossbow'], skip: o.skip, cut: SP });
+  { const n = R.fist('n'); for (const [dx, dy, ex, ey] of [[-16, 8, -44, 30], [-6, 14, -18, 44], [8, 12, 18, 38], [16, 4, 44, 16]]) C.raw(`<path d="M${f(n[0] + dx)},${f(n[1] + dy)}Q${f(n[0] + (dx + ex) / 2 + 4)},${f(n[1] + (dy + ey) / 2)} ${f(n[0] + ex)},${f(n[1] + ey)}" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M${f(n[0] + dx)},${f(n[1] + dy - 3)}Q${f(n[0] + (dx + ex) / 2 + 4)},${f(n[1] + (dy + ey) / 2 - 3)} ${f(n[0] + ex)},${f(n[1] + ey - 3)}" stroke="${lit}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>`); }
   R.over(['hand_n']); R.over(['hand_f']);
-  { const ff = R.fist('f'); C.raw(`<ellipse cx="${f(ff[0] - 4)}" cy="${f(rim[1] + 6)}" rx="20" ry="5" fill="#000" opacity="0.4"/>`); }   // contact shadow where his fist grips the rim
-  A.log('pv_ordeal_by_water', `rump ${rump.map(Math.round)} sh0 ${sh0.map(Math.round)} ff ${R.fist('f').map(Math.round)} rim ${rim.map(Math.round)} rn ${rn.d.toFixed(1)} rf ${rf.d.toFixed(1)} head ${F.head.map(Math.round)} scruff ${scruff.map(Math.round)} wy ${wy}`);
+  A.log('pv_ordeal_by_water', `rn ${rn.d.toFixed(1)} rf ${rf.d.toFixed(1)} fist ${R.fist('n').map(Math.round)} head ${M.headC.map(Math.round)} elbow ${jw.map(Math.round)}`);
   return C.svg();
 };

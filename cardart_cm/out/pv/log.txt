@@ -402,3 +402,10 @@ pv_the_arbalest rn 2.3 rf 3.6 L 401 tips 383,230 441,491 head 620,114,760,249
 pv_volley rn 11.7 head 429,112,567,248
 pv_wet_the_kindling rf 0.9 rn 4.2 ff 771,262 fn 813,344 mo 726,271
 pv_yield_ground rf 6.5 pose {"torso":-10,"thigh_f":26,"shin_f":10,"thigh_n":-14,"shin_n":8,"upperarm_f":-15,"forearm_f":0} head 334,106,469,240
+pv_pavise d 0.7 rim 562,185 tR 1.25 pav 357,588 head 382,25,557,203 kneeB 630
+pv_name_the_witch rf 2.2 fist 667,212 foeHead 200,212
+pv_ordeal_by_water rn 3.2 rf 3.9 fist 651,309 head 625,375
+pv_show_your_hand sole 525,367 piv 711,590 th 19.5 FL 590
+pv_ordeal_by_water rn 14.9 rf 1.2 fist 663,302 head 625,375 elbow 751,259
+pv_siege_quarrel d 0.7 m 356,285 F 785,464 eyes 924,257
+pv_bodkin d 0.6 df 2.5 hit 612,220 tip 807,216 u -1.00,0.02 head 905,151,977,222
