@@ -59,3 +59,10 @@
   Burnt cloth = `scorch`. Veins = `veinTree`. A crater: no ring of stones or radial bars (camp fire); soft scorch, scattered clods.
 - Places used once: stillShed, quay, sewer, garth, townGate, innDoor, dryLoft, shipDeck; snowfield; the broken bridge in fl_blast; woods + camp in fl_draught. Things: jarSherd (big pieces only), stoneBlock, seatLog,
   herbHang, scorch. Bulwark: hide door, mace and the far arm; seated = thigh_n -78, shin_n 74, thigh_f -70, shin_f 56.
+- Last round. Ask of every effect "what animal, plant or object could this be?" and look at 560 px. Caught this way: S-bent pour = snake; pour with a notch or a hole = head with a jaw and an eye; even runs under a
+  sheet = hand, legs, jellyfish; tongues all one way along a line = fish bones; curved spurts from one point = sprout; growth rings = eyeball; paired holes or lumps = face; spots on green slime = frog;
+  zigzag break = crown or teeth; wavy wet runs = worms (use `runTo`, nearly straight).
+- Use: `flung` (anything thrown: two long edges, torn front; rag true for water, false for slop), `foamEdge` (never froth beads in the middle of a splash), `coat` (thick stuff on a foe, one mass, no lines inside),
+  `hotSkin` (molten metal: red skin at the edges by itself; put the stream in the same list so it runs into the sheet), `potPiece` (curved pieces of one real pot: give all the same profile), `brokenString`
+  (drips from a hole), `burntCloth`, `hairStone`, `wormSpray`, `fireTrail` (uneven fire along a line; for a blown flame use overlapping blazeAlong that start inside one another).
+- Check R.dn / R.df in out/pv/log.txt after every pose: a fist 100 px short of its prop looks like a floating prop (war_tonics).

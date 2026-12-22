@@ -5,7 +5,7 @@
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_war_tonics', { land: [560, 240] }), r = PV.rng11(5); A.innDoor(C, { x: 570 });
-  const cup = [508, 262], o1 = { cls: 'duelist', at: [270, 420], scale: 1.18, hide: ['rapier', 'dagger'] }, D = A.fig(C, { torso: 2, head: 0, thigh_n: 8, thigh_f: -14 }, o1, { n: [cup[0] - 62, cup[1] - 8], f: [cup[0] + 50, cup[1] - 12] }), o2 = { at: [890, 440], scale: 1.12, mirror: true, hide: ['flask', 'apron'] }, m = [532, 176], gp = [m[0] + 62, m[1] - 44], R = A.fig(C, { torso: 4, head: 6, thigh_n: 6, thigh_f: -12 }, o2, { n: gp, f: [800, 440] });
+  const cup = [508, 262], o1 = { cls: 'duelist', at: [270, 420], scale: 1.18, hide: ['rapier', 'dagger'] }, D = A.fig(C, { torso: 2, head: 0, thigh_n: 8, thigh_f: -14 }, o1, { n: [cup[0] - 62, cup[1] - 8], f: [cup[0] + 50, cup[1] - 12] }), o2 = { at: [838, 440], scale: 1.12, mirror: true, hide: ['flask', 'apron'] }, m = [532, 176], gp = [m[0] + 74, m[1] - 52], R = A.fig(C, { torso: 4, head: 6, thigh_n: 6, thigh_f: -12 }, o2, { n: gp, f: [800, 440] });
   PV.log('al_war_tonics', `D ${D.dn} ${D.df} R ${R.dn} head ${D.bbox('head').map(Math.round)} ${R.bbox('head').map(Math.round)}`); for (const q of [[270, 606], [890, 606]]) C.raw(`<ellipse cx="${q[0]}" cy="${q[1]}" rx="150" ry="16" fill="#000" opacity="0.5" filter="url(#soft)"/>`);
   K.lit(C, () => D.draw(), { dx: 7, dy: 3, rim: '#ffe0b0' }); K.lit(C, () => R.draw(), { dx: -7, dy: 3, rim: '#ffe0b0' }); D.top(['forearm_f', 'hand_f']);
   // the cup: a deep silver bowl on a foot, chased band, two ear handles

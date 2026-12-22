@@ -19,7 +19,7 @@
  "al_salt_spray": "On a harbour quay he drives a big brass squirt, and the jet of brine breaks on the near foe and soaks the one behind.",
  "al_base_to_gold": "In a foundry he tips a glowing crucible in long tongs over a foe's shoulder, and the molten metal clings, runs and sparks on the wet cloth.",
  "al_reagent": "Close up, the alchemist holds the little bottle of reagent in one fist and its glass dropping-rod above it in the other; one heavy drop hangs from the rod and another falls to the bottle's mouth.",
- "al_powder_pot": "A clay powder pot bursts on the road between two foes and throws them apart while he ducks behind an overturned cart with an arm over his helmet.",
+ "al_powder_pot": "On an open road a big round clay pot is caught as it bursts, its neck and burning rag flying up, one foe flung back beside it and one far off, while he crouches behind an overturned cart.",
  "al_miasma_jar": "The alchemist backs away from the stoneware jar he bowled along the floor; it lies split open at the feet of two foes and thick green ropes of miasma rise out of the break and roll over both.",
  "al_sour_wick": "In a brick sewer his hand touches a foul clay lamp to the vapour coming off a rotten foe, and the fire runs back along it to the foe's breast.",
  "al_fume_hood": "In a timbered mine tunnel he crouches under a heavy waxed-leather hood with a riveted glass face-plate, and the yellow gas rolls over and round him.",
@@ -83,7 +83,7 @@
  "al_lance_the_boil": "The alchemist drives a long lancing pole held at his hip into a great boil on the foe's chest, and the matter bursts out onto the foes on either side.",
  "al_black_bile": "In a barn a foe is down on its hands and knees as he empties a bucket of tar-thick black bile over its back.",
  "al_alkahest": "On a castle wall he pours a flask over a foe's raised iron shield, and the solvent eats a hole through the iron and into the breast behind it.",
- "al_draw_the_venom": "In an infirmary he lowers a big hairy bezoar on a chain to a foe's chest, and the green venom is dragged out through the cloth into the stone.",
+ "al_draw_the_venom": "In an infirmary he lowers a big ball of matted hair and stone on a chain to a foe's chest, and the green venom is dragged out through the cloth into it.",
  "fl_fire": "Close on a foe's hood: the amber Fire Flask has burst on its crown, neck and shards flying, and the spilled oil burns on the hood and runs down it in burning drops.",
  "fl_brine": "The bottle of the sea bursts on an eelkin's head: green glass flying, the sea pouring over its hood and soaking it, a crab and a strand of kelp tumbling out.",
  "fl_acid": "The acid flask lies cracked at a foe's feet, vitriol glugging into a seething pool that eats the foe's hem, while the alchemist bends from the hips to watch.",
@@ -92,6 +92,6 @@
  "al_beak_mask": "Close on the plaguewright gripping the beak of his mask and pulling it down; crushed dried herbs crumble out of the beak's tip.",
  "al_calcination": "The alchemist thrusts a white-hot fireclay crucible on tongs at a foe, and the coloured stains of its courses boil off as fumes that pale and fall as grey ash.",
  "al_chaser": "In a tavern cellar, his tankard already drained, he breaks a second bottle over a foe's hood.",
- "al_potash": "In a kitchen he turns from the hearth and slings a shovel of hot ash and cinders into a foe's face, and the cloth blisters and goes green.",
+ "al_potash": "In a kitchen he turns from the hearth and slings a shovel of hot ash and cinders into a foe's face, and it burns glowing holes in the cloth.",
  "al_rough_cut": "In a leaning still-shed on a rainy night he blows raw green spirit across a torch, and sick yellow-green fire rolls over a foe's raised arms."
 }
