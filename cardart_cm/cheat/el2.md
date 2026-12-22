@@ -80,3 +80,13 @@
   a ring of slime round a foot = a rail. Water `lick` at a foe's feet = blue balls (use foamEdge).
 - The near arm out at chin height hides his face or his work: give the far work to the far arm. All cards come out with him at the left: turn half of a batch over with PV.flipCard (not those with writing to be read).
 - Stances used: kneeling, hands spread; hauling a ring; rapping with knuckles; bearing down on a rim; upending overhead; heaving up from below; palm slam; full-stretch fling; hugging a gourd; handing across a desk; cupping a flame, back to the wind.
+
+## parts_el6.js (batch el-p2 and the el-p1 fixes, 2026-12-22)
+- Use from now on: `hit6` / `take6` (toxin splat without cat's ears), `falls` (a course over an edge in SEPARATE falls [[u, width, length]], stone between; not lightning: E5.veil), `iceLine` (frost along a line; E4.living's frost = garland),
+  `seamLine` (a course out of a long seam), `risen` (a course standing up from a page or pot), `tornStream` (water or slime flame in wind), `wardPane` (shield of light with the ward sign), `wardBubble`, `glassPipe` (course inside a clear tube; sides only, so lengths join without caps), `coat6` (on a blade), `poolIn`.
+- Hands: `hand6` = handBack with every finger posed: fg: { index: { d, seg, b: [turns], w } }. A pinch: thumb d -42 b [50], index d 34 b [-22, -44], the rest short. handCup with side -1, a -112 = a hand cupped upright round a flame.
+- Places used once each: glassWorks, dyeWorks, refectory, farmNight, stoa, organLoft, ruinChoir, coachNight, chapelBridge, grinderYard. Things: gourd6, stubCandle, blownCurtain, pressPot + seamJets, ironPot, potLid, brothBowl, boardTop, waxTablet, stylus, stoneBlock, wedgeBellows, grimoire + leafUp + script, signet, talismanStone, broadBlade, plainHilt.
+- Stances used: fist on a tap key; weight on a screw bar; ladling across a pot; bent over a tablet, stylus; hanging on two poles; far arm lifting a leaf, near hand on the page; turning a ring; hands open after a throw; palm under a blade.
+- Wrong reads caught: the ward sign with burning strokes and nothing round it = a garden chair (put it on a door, or small on a shield); a single curved arc of light before a hero = an archer's bow (close the shell); rounded leather folds = sausages (flat ribs, sharp ridges); even drips along a line = bamboo, arrows;
+  water jets as three clean arches = a garden fountain; fans of outlined water ribs = leaves; a fire fall with holes = letters (one outline, `eat: 0`, darker streaks inside); a pole end near his face = a flute; a slack loop of cord behind a neck = a noose; a hand on a bottle's neck = crude (carry it from below).
+- The ward sign alone still looks a little like a capital A: keep it wide (sx 1.15 or more).

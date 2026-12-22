@@ -1,44 +1,20 @@
 'use strict';
-// Talisman. Holding it out on its cord for another, the spare arm hanging.
-// Chain: the elementalist holds the talisman out by its cord before the oracle, the ward rune cut in its face and lit
-// -> a ward stands round her: a clear domed shell with thickness, the same rune faint on it -> a thrown cleaver has
-// just glanced off the shell and spins away, sparks where it struck (Block and Ward, more for each Conjunction).
-// Anchors: the talisman hangs by its cord from his far fist and the rune is cut at its face's own centre (image point);
-// the shell is built from the oracle's measured head top and body line and stands on the floor; the blow strikes a
-// point of the shell's own curve. Layers: oracle; elementalist; talisman and rune; the shell; the blow and its sparks.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_warding_sigil', C = hy.card(id, { land: [560, 300], course: 'water' });
-  P.inkDefs(C);
-  const o = { hide: ['sign', 'book'], hand: 'hand_f' }, base = Object.assign({ torso: 2, head: 4, upperarm_f: -78, forearm_f: 4, thigh_n: -10, shin_n: 12, thigh_f: 10 }, EL.HANG);
-  const R = EL.hero(C, base, [230, 490], 1.0, o), g = R.grip();
-  // the oracle, facing him, the ward settling over her
-  const A = EL.ally(C, 'oracle', { torso: -4, head: 6 }, [880, 480], 1.0, { mirror: true, hide: ['hourglass'] });
-  P.ground(C, 300, 150, 600); P.ground(C, 880, 150, 600);
-  A.put();
-  R.put();
-  // the talisman on its cord from his fist, hanging still, its face to us
-  const s = 0.19, ip = [267, 0], M = q => P.pinAt(ip, g, 0, s, q), mc = M([315, 600]);
-  EL.glow(C, mc, 150, 'water', 0.8);
-  EL.pin(C, id, ip, g, 0, s, { filter: 'url(#fig)' });
-  EL.runeCut(C, 'ward', mc, 58, { groove: '#0e1a2a', lip: '#cfe8f8', wall: '#2a4a6a', w: 6.5 });   // the ward rune cut into the talisman's face, its groove lit
-  // the ward: a clear domed shell with thickness standing round the oracle, from the floor over her head (her own
-  // measured head top and body line): a faint glass fill, its wall between an outer and an inner curve, bright along the
-  // side toward the talisman, the same rune faint on its face
-  const CK = require('../../card_kit'), hd = A.most('head', [0, -1]), cx = A.J('torso')[0] - 6, floorY = 612, rx = 176, ry = floorY - (hd[1] - 44), outer = [], inner = [];
-  for (let i = 0; i <= 24; i++) { const t = Math.PI + Math.PI * i / 24, th = 9 + 9 * Math.sin(Math.PI * i / 24); outer.push([cx + Math.cos(t) * rx, floorY + Math.sin(t) * ry]); inner.push([cx + Math.cos(t) * (rx - th), floorY + Math.sin(t) * (ry - th)]); }
-  const gid = 'wo' + C.id_(), gid2 = 'wf' + C.id_();
-  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(cx - rx)}" y1="${f(floorY - ry)}" x2="${f(cx + rx)}" y2="${f(floorY)}"><stop offset="0" stop-color="#f4fbff" stop-opacity="0.8"/><stop offset="0.5" stop-color="#bfe0f4" stop-opacity="0.4"/><stop offset="1" stop-color="#8fb8d8" stop-opacity="0.25"/></linearGradient><radialGradient id="${gid2}" gradientUnits="userSpaceOnUse" cx="${f(cx - rx * 0.3)}" cy="${f(floorY - ry * 0.6)}" r="${f(ry)}"><stop offset="0" stop-color="#e8f6ff" stop-opacity="0.2"/><stop offset="1" stop-color="#bfe0f4" stop-opacity="0.04"/></radialGradient>`);
-  C.raw(`<path d="${CK.pathD(outer, false)}L${f(cx + rx)},${floorY}L${f(cx - rx)},${floorY}Z" fill="url(#${gid2})"/><path d="${CK.pathD([...outer, ...inner.slice().reverse()], true)}" fill="url(#${gid})" stroke="#d8eefa" stroke-width="1.3" stroke-opacity="0.7"/>`);
-  P.dry(C, outer.slice(2, 13), 5, '#ffffff', { dry: 0.5, op: 0.95, bristles: 2, body: false, profile: t => Math.sin(Math.PI * t) });
-  P.dry(C, inner.slice(4, 11).map(q => [q[0] + 12, q[1] + 10]), 9, '#ffffff', { dry: 0.9, op: 0.3, bristles: 4, body: false });   // a reflection lying inside the glass
-  C.raw('<g opacity="0.42">'); EL.runePaint(C, 'ward', [cx - rx * 0.52, floorY - ry * 0.52], 92, { ink: 'water', w: 10 }); C.raw('</g>');
-  // a blow glancing off it: a thrown cleaver has struck the shell high on its far side and spins away, sparks where it hit
-  const ht = Math.PI * 1.7, hp = [cx + Math.cos(ht) * rx, floorY + Math.sin(ht) * ry];
-  P.dry(C, [[hp[0] + 150, hp[1] - 40], [hp[0] + 70, hp[1] - 14], [hp[0] + 8, hp[1] - 2]], 6, C.pal[3], { dry: 1, op: 0.5, bristles: 3, body: false, profile: t => 0.3 + 0.7 * t });
-  C.glow(hp[0], hp[1], 44, '#eaf6ff', 0.9);
-  for (const [an, L] of [[-150, 30], [-110, 44], [-70, 26], [-30, 38], [20, 24]]) { const a = an * Math.PI / 180; C.raw(`<path d="M${f(hp[0] + Math.cos(a) * 8)},${f(hp[1] + Math.sin(a) * 8)}L${f(hp[0] + Math.cos(a) * L)},${f(hp[1] + Math.sin(a) * L)}" stroke="#fff4d8" stroke-width="${f(2.8 - L * 0.03)}" stroke-linecap="round" opacity="0.95"/>`); }
-  K.lit(C, () => P.cleaver(C, [hp[0] + 52, hp[1] - 78], -128, 0.62));
-  for (const k of [0, 1]) P.dry(C, [[hp[0] + 14 + k * 10, hp[1] - 20 - k * 4], [hp[0] + 30 + k * 12, hp[1] - 44 - k * 6]], 4, C.pal[3], { dry: 1, op: 0.55, bristles: 2, body: false });
-  return C.svg();
+// Talisman (el-p2, 2026-12-22). A stone bridge at dusk, its little chapel lit. He has just thrown a cord with a great flat stone on it over the duelist's head: it lands on the duelist's breast, the ward sign cut in it wakes with the course
+// -> a clear shell of that light stands round the duelist, burning on the side the blow comes from -> the foe's sword glances off it.
+// Drawn with him at the left, turned over at the end. Anchor: the stone on the breast. Layers: bridge -> foe -> him -> duelist -> cord, stone -> shell -> sword, sparks -> foe's fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), U = require('../parts_du2'), W = require('../parts_bw'), E6 = require('../parts_el6'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_warding_sigil', { land: [600, 300], course }), cl = M.CC[course][3], c = E6.chapelBridge(C);
+  const sd = 0.94, du = U.fit(C, 'duelist', { torso: -6, head: 2, cape: 14 }, { at: [556, 316], scale: sd, hide: ['dagger'] }, { n: [488, 318], f: [634, 262], feet: { n: [486, 568], f: [632, 562] }, aimN: 128 }), br = [586, 212];
+  U.feetShadow(C, [520, 650], 592);
+  const fp = [984, 592], k = 1.06, hit = [682, 104], g = [838, 176], F = E.stand(C, fp, k, { bend: [10, 6, 4, 8, 14], face: -1, head: 4, L: [700, 260], lit: cl, eyes: 'open', seed: 6, glow: 0.34, near: { el: [-112, -318], wr: [(g[0] - fp[0]) / k, (g[1] - fp[1]) / k], hand: null, sh: [-40, -262] }, far: { el: [90, -190], wr: [66, -110], hand: 'fist', sh: [36, -250] } });
+  const m = M.mage(C, { torso: 16, head: 0 }, { at: [170, 318], scale: 0.94, course, legs: { n: { a: [88, 562] }, f: { a: [256, 556] } } }, { n: { to: [372, 234], open: true, spread: 0.7, curl: 0.2, wrist: -6, bend: 1, len: 1.16 }, f: { to: [362, 186], open: true, spread: 0.7, curl: 0.2, wrist: -14, bend: 1, len: 1.16 } });
+  m.shadow(172, 588, 160); const dr = () => m.draw(); dr(); E4.onFig(C, dr, () => PV.halo(C, br, 440, 1, cl), { op: 0.7, edge: [-14, -4] }); m.eye(); m.veins('n');
+  const bub = [560, 312]; E6.wardBubble(C, course, bub, 178, 290, 0, 0, { part: 'back' }); K.lit(C, () => du.draw(), { dx: 6, dy: 3, rim: '#ffd8a0' }); E4.onFig(C, () => du.draw(), () => PV.halo(C, [br[0] + 30, br[1]], 200, 1, cl), { op: 0.7 });
+  // the cord: down both sides of the neck to the stone, a slack bight of it still in the air behind
+  const R = 52, st = [br[0] - 18, br[1] + 34], top = [st[0], st[1] - R * 0.9], nk = du.J('head'); for (const q of [[[nk[0] - 26, nk[1] - 14], [nk[0] - 30, nk[1] + 14], [nk[0] - 4, nk[1] + 46], [st[0] - 10, st[1] - R * 1.3], top], [[nk[0] + 22, nk[1] + 4], [nk[0] + 28, nk[1] + 26], [st[0] + 14, st[1] - R * 1.4], top]]) E4.cord(C, q, 8); for (const [y, w, o2] of [[0, 7, 0.55], [26, 5, 0.4], [-20, 4, 0.35]]) C.raw(`<path d="${A.ribD([[420, 206 + y], [470, 176 + y], [524, 190 + y]], [0.6, w * 0.5, 0.6], 24, 0, 3)}" fill="#fff4dc" opacity="${o2}"/>`);
+  E6.talismanStone(C, st, R, course); E6.wardBubble(C, course, bub, 178, 290, -84, 40, { seed: 5 });
+  // the sword, turned aside; sparks where it struck
+  W.sword(C, g, [hit[0] - 6, hit[1] - 34], { w: 11 }); { const h = [hit[0] + 26, hit[1] + 2]; PV.halo(C, h, 60, 0.9, '#ffffff'); for (let i = 0; i < 9; i++) { const t = (-170 + i * 27) / 57.3, l0 = 26, l1 = 40 + (i * 37 % 40); C.raw(`<path d="${M.taper([[h[0] + Math.cos(t) * l0, h[1] + Math.sin(t) * l0], [h[0] + Math.cos(t) * l1, h[1] + Math.sin(t) * l1]], 5, 0.6)}" fill="#fff8e4"/>`); } } PV.gripFist(C, g, [-0.86, -0.5], 0.95 * k, { col: '#0c0807', rim: cl, op: 0.8 }); PV.flipCard(C); return C.svg();
 };
+module.exports.courses = true;

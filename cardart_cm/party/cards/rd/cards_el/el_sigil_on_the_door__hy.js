@@ -1,29 +1,18 @@
 'use strict';
-// Warded Door. Two heroes; the elementalist near the camera, arm at full stretch. Chain: the bulwark holds the oak
-// door up in the front rank, his body behind it -> the elementalist steps in past him and reaches to the door's face -> his inked finger finishes a ward
-// rune brushed on the oak, wet and glowing -> the door is warded where the blows land (Ward; more in rank 1).
-// Anchors: the door stands where the bulwark's own door is measured to be; the rune sits on the door's face; the
-// elementalist is placed FROM his fingertip, which rests on the end of the rune's last stroke.
-// Layers: bulwark; door; elementalist; rune; his arm again over the rune's glow.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_sigil_on_the_door', C = hy.card(id, { land: [640, 300], course: 'water' });
-  P.inkDefs(C);
-  // the bulwark, his own door swapped for this oak church door, held where his door would be
-  const bs = 0.78, B = P.bulwark(C, { torso: 4, head: -4 }, [640, 400], bs, { hide: ['door'] });
-  const db = P.bulwark(C, { torso: 4, head: -4 }, [640, 400], bs, {}).bbox('door'), M = K.meta(id), dh = (db[3] - db[1]) * 0.92;
-  const dc = [(db[0] + db[2]) / 2 + 20, (db[1] + db[3]) / 2 - 10];
-  // the elementalist in front of him, near arm out at full stretch past the bulwark, fingertip on the door's face
-  const rp = [dc[0] - 10, dc[1] - dh * 0.2], sc = 0.95, ep = { torso: 10, head: -6, upperarm_n: -60, forearm_n: 90, hand_n: 20 };
-  const t0 = EL.hero(C, ep, [0, 0], sc, { hide: ['sign', 'book'] }).tipOf('index'), fin = [rp[0], rp[1] + 60];   // the foot of the rune's stave (its last stroke, 120 tall): his fingertip rests exactly there
-  const R = EL.hero(C, ep, [fin[0] - t0[0], fin[1] - t0[1]], sc, { hide: ['sign', 'book'] });
-  P.ground(C, 620, 180, 600);
-  B.put();
-  EL.obj(C, id, { at: dc, h: dh });
-  R.put();
-  // the rune on the oak, brushed in water ink, glowing; his finger at the end of its last stroke
-  EL.glow(C, rp, 110, 'water', 0.8);
-  EL.runePaint(C, 'ward', rp, 120, { w: 14, ink: 'water' });
-  R.over(['upperarm_n', 'forearm_n', 'hand_n']);
+// Warded Door (el-p2, 2026-12-22). A farmhouse by night, seen from its yard. The heavy door stands shut in its frame and the ward sign burns on it in the living course -> the foe that laid hands on it has been
+// flung off the step and is still in the air, on its back. In the lit window beside the door the bulwark waits with his mace; facing him, he who set the sign, his eye alight.
+// Anchor: the sign on the door's leaf. Layers: house -> room behind the window (bulwark, him) -> window bars -> sign -> burst -> foe over the yard.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), EL = require('../parts_el'), W = require('../parts_bw'), E6 = require('../parts_el6'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_sigil_on_the_door', { land: [560, 330], course }), cl = M.CC[course][3], c = E6.farmNight(C, { warm: cl }), l = c.leaf, o = [(l[0][0] + l[1][0]) / 2, (l[0][1] + l[2][1]) / 2 - 8];
+  c.room(() => { const w = c.win, y = w[0][1], x0 = w[0][0], x1 = w[1][0]; const m = M.mage(C, { torso: 0, head: 0 }, { at: [x0 + 22, y + 52], scale: 0.62, course }, { n: { to: [x0 + 62, y + 24], open: true, bend: 1, len: 1 }, f: { to: [x0 + 60, y + 26], open: true, bend: 1 } }); m.draw(); m.eye(); const b = W.him(C, { torso: 0, head: 2 }, { at: [x1 - 48, y + 70], scale: 0.62, mirror: true }, { n: { to: [x1 - 98, y - 8], mace: true, grip: -92, bend: 1, len: 1.3 } }); b.draw(); });
+  // the sign, burning on the planks
+  const st = EL.runePts('ward', o, 236, { sx: 1.0 }), ds = `M${l.map(p => p.map(f).join(',')).join('L')}Z`; M.light(C, course, o, 330, 0.75); C.raw(`<path d="${ds}" fill="${cl}" opacity="${course === 'void' ? 0.1 : 0.16}"/>`); E4.cutGlyph(C, st, 15, course, { k: 0.8 });
+  st.flatMap(q => q.slice(1).map((e, i) => [q[i], e])).forEach(([a, b], i) => { const q = Array.from({ length: 41 }, (_, j) => [a[0] + (b[0] - a[0]) * j / 40 + Math.sin(j * 0.2 + i * 2) * 2.4, a[1] + (b[1] - a[1]) * j / 40]); course === 'frost' ? E6.iceLine(C, q, 15, { seed: 4 + i * 5, n: 3 }) : E4.living(C, q, 11, course, { seed: 4 + i * 5, ks: [0.3, 0.8, 0.5, 0.9, 0.6, 0.3], k: course === 'water' || course === 'toxin' ? 0.5 : 0.8 }); });
+  // the foe, off its feet, thrown out over the yard
+  C.raw('<ellipse cx="270" cy="578" rx="230" ry="17" fill="#000" opacity="0.6" filter="url(#soft)"/>');
+  const F = PV.cloak(C, { spine: [[448, 476], [396, 448], [330, 398], [264, 342], [236, 306]], k: 0.94, face: 1, head: -26, L: o, lit: cl, eyes: 'wide', seed: 6, glow: 0.3, shadow: false, wind: 0.4, near: { el: [380, 296], wr: [462, 262], hand: 'open' }, far: { el: [330, 246], wr: [402, 180], hand: 'open' } }), h = F.at(9, 0.3);
+  E6.take6(C, course, F, { c: h, r: 60 }, { seed: 5, k: 0.7 }); M.cast(C, course, [o[0] - 74, o[1] + 14], [h[0] + 34, h[1] - 6], { w: 66, seed: 7 }); E6.hit6(C, course, [h[0] + 14, h[1] - 4], 50, { dir: [-1, 0.1], avoid: F.eyesAt.map(e => [...e, 40]), seed: 6 }); E.eyes(C, F, 0.94);
   return C.svg();
 };
+module.exports.courses = true;
