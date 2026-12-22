@@ -183,3 +183,19 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - A file of foes and one bolt: stand him lower than they are, or the line runs through their hoods. Exit wounds as straight fanned strokes = red arrows (use A.gobs). Few flames set one by one on a beam = stickers (many, overlapping, rooted together).
 - Splash at a figure's foot: an even crown = a lotus or a cup; draw only its ragged top edge.
 - Second half: millFord, brandIron + burnMark, courtSteps, steepLane + tippedCart, ownBow (his own view down a spanned bow; V is where it points, put it at the first foe's breast, never lower). The iron at breast height, not the belt.
+
+## 14. Batch pv-b, first 15, 2026-12-22: parts_pv3.js (Z)
+- `Z.him(C, pose, { at, scale, mirror }, { n, f, feet: { n, f } }, { lit })`: arms and legs solved exactly at once (U.fit), no reach cache, no pavise, strap or bow. put(), over([bones]), fistAt(s). Read the log: 'arms 0 0' or he is
+  too far off. The fist's centre is lower than its grip: for a rope or an edge ask for a point 4 to 11 px higher. A stray sleeve point: { cut: { 21: poly, 22: poly } }.
+- An arm in from the frame (limb): pose { forearm_n: 66 } makes a mirrored one straight, so the shoulder is outside the card.
+- PLACES (one card each): confessional, farrierForge, processionWay (+ saint), recordRoom, brickCellar, vestry, wallTop + parapetTop, bridgehead, gateRoom, rainCross + rainOver, ordealGround, butts, townSquare.
+- THINGS: book3 (open book, any view, M(side, u, v) to write on), script and nameRow (running hand on any mapped sheet), strikeRed, taperLit, dishCandle, strap, buckle, bitRing, snaffle, tongs, wardLoom, sprinkler, dropSweep,
+  chalkRing, chalkSmear, hexBurn, quiverTorn, shotIn (bolt standing in a body), fireLance, fireJet, burning, hotBar, goatsFoot (on a bow3), overBow, shrine, townFace (a real face in a hood), fingerHook, drawnCurtain, flipped.
+- FIRE ON A FOE: PV.blaze and T.brazier lay their glow over what is already there and wash a black figure brown. Put the halo down BEFORE the figures (brazier { glow: false }), then `Z.burning` (no glow).
+- A jet of flames laid along a path = a braid. One torn body (fireJet), licks only off its edges.
+- Two iron rings joined by a bar = handcuffs, whatever the straps say. The whole bridle hung in its natural shape reads as a horse's at once.
+- Broken wood: long splits lying nearly along the limb, roots staggered. Evenly fanned = a flower or a burst.
+- Chalk marks: ticks, dots, a dashed inner ring. A small ring with a tail reads as a sign or worse.
+- A held lever or handle must end well below his chin, and its grip be wrapped, not a smooth shaft. Rope tails end short at the fist, never down his front.
+- A far file of hooded foes carries spears, not torches (torchlit pointed hoods).
+- Drops: skip a circle of 84 k round each foe's eyes, or they read as more eyes.
