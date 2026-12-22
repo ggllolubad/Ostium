@@ -33,3 +33,13 @@
 ## Urgent batch 2, 2026-12-22 (pine_and_iron): parts_x2.js
 - Place: snowGate (logWall). The library cuts are mostly missing from the game's build folder: a copy of objcut.js with NOFX=1 wrote the barrel to rd/x2_obj; draw it with X2.cutObj and read its trace with X2.tracedMap (same placement as K.obj / surf.js).
 - windSnow over a black foe makes it see-through: lay it before the near foe, only a low thin one after.
+
+## Batch bw-b1, 2026-12-22: parts_bw3.js
+- Places, once each: churchDoor, turretStair, ditchDusk, tavern (cam), mountainLedge, vaultDoor, siegeField, wallWalk, rainBreach, gateHall (gapAt = boards stove in, behind = who stands outside).
+- Things: churchLeaf, buckler (part 'spike' first, then the arm, then 'dish' over his fist), bigCane, halfBench + splinter, greatHorn, gust (snow rolling over like a wave), bigLock, gripHand (a foe's hand, large), iceWeld (clear ice over things), iceBlock (3D, give it a frame G), footSnow, longSword, bloodRuns, stone, caked, mudOn, muddied (turns PV.waterSheet to dirty water), rain, barBracket.
+- A blade stuck in something: draw the thing, the blade, then the thing again clipped below a line along the edge, pale lips on the cut. steelCleaver's edge lies on (u.y, -u.x) * side: work it out first, half the time it is the wrong way up.
+- An arrow stopped in ice: PV.bolt twice, the inner length at 0.5 opacity, the rest solid, small white cracks where it went in.
+- Two hands on a mace held low: maxBend 96 on both arms, or the wrist clamp swings the head off its target. A beam: farArm, beam, body, so it lies across his shoulders.
+- Wrong reads caught: spiral gusts of thin lines = wire; mud thrown as thick ropes = hands or dung (dirty water + clods); mud as points = stakes; frost fronds on a wall = fir twigs or feathers (W.frostCreep); a row of frost teeth on a hand = a mouth; even zigzag breaks in boards = a mouth; lens-shaped splinters = leaves; blood wedges beside a fist = a bow tie.
+- Blue fills must be strong (#4f86b4, not #6c8094): the card's grade turns greyish blue to brown.
+- Stances used: planted behind a leaf, mace back; close, buckler punched up; bent double, mace down; leaning back on a horn; carrying a block at the chest; close, fist on a blade; legs only; beam on the shoulder.

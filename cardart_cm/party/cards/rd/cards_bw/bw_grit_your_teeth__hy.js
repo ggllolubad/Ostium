@@ -1,15 +1,18 @@
 'use strict';
-// Clenched Gauntlet. Chain: a foe brings its cleaver down on the bulwark -> he puts up his bare gauntleted hand (door and
-// mace down) and closes it on the blade -> it stops dead in his fist, sparks off the steel fingers (Block); he holds it
-// and does not flinch (stress shed).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), { hy, f, poly, smooth, capsule } = K;
+// Clenched Gauntlet (batch bw-b1, 2026-12-22). A castle wall-walk by night, close, a beacon burning on the turret behind. A foe has thrust a long sword at his face -> he has caught it by the blade in his closed gauntlet, its point a hand's breadth from his visor -> his own blood comes out between his fingers and he does not open them;
+// the foe has set both hands to the hilt and leans back with all its weight and cannot get it away from him. Anchor: his fist on the blade. Layers: wall -> foe -> sword, its hands -> him -> blade over his breast -> his fist -> blood.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), Y = require('../parts_x2'), B = require('../parts_bw3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_grit_your_teeth', { land: [560, 240] });
-  const pose = { upperarm_n: -100, forearm_n: 50, torso: -4, head: -6, upperarm_f: 20, forearm_f: -10 };
-  const R = P.bulwark(C, pose, [400, 520], 0.88, { hide: ['door', 'mace'] }), fist = R.most('hand_n', [0.5, -0.5]);
-  // the foe's blade, its edge in his fist: foe first, then the hero, so his fingers close over the steel
-  hy.foeAt(C, 'hack', 'blade', [fist[0] + 6, fist[1] + 4], { h: 520 });
-  R.put();
-  for (let i = 0; i < 12; i++) { const a = -Math.PI * (0.05 + C.r() * 0.9), d = 30 + C.r() * 80, q = [fist[0] + Math.cos(a) * d, fist[1] + Math.sin(a) * d]; C.line(`M${f(fist[0] + Math.cos(a) * d * 0.4)},${f(fist[1] + Math.sin(a) * d * 0.4)}L${f(q[0])},${f(q[1])}`, { w: 2.5, col: '#ffd890', op: 0.9 }); }
-  return C.svg();
+  const C = hy.card('bw_grit_your_teeth', { land: [560, 290] }), L = [604, 96], lit = '#ffc890'; B.wallWalk(C);
+  const F = Y.foe(C, [[930, 800], [960, 660], [1010, 510], [1040, 400], [1046, 330]], 1.28, -1, { L, lit, eyes: 'wide', seed: 6, head: -10, rimW: 4.6 });
+  const g = [866, 330], a = 187, t = a * Math.PI / 180, u = [Math.cos(t), Math.sin(t)], at = d => [g[0] + u[0] * d, g[1] + u[1] * d], h1 = at(-34), h2 = at(26);
+  F.arm([1016, 450], [960, 520], h2, null);
+  const R = W.him(C, { torso: -4, head: -4 }, { at: [150, 742], scale: 1.62, hide: ['thigh_n', 'shin_n', 'foot_n', 'thigh_f', 'shin_f', 'foot_f'] }, { n: { to: at(330), len: 1.4, bend: 1, grip: a }, f: { to: [230, 760], len: 1.3, bend: 1 } });
+  R.draw(); C.raw('<g filter="url(#fig)">'); B.longSword(C, g, a, 462, { w: 20 }); C.raw('</g>'); F.grip(h2, a, 1.05);
+  F.arm([1060, 470], [1010, 590], h1, null); F.grip(h1, a, 1.05); R.top('n', ['fore', 'hand'], true);
+  const p = at(330), nn = [-u[1], u[0]], q = (x, y) => [p[0] + u[0] * x, p[1] + u[1] * x + Math.abs(nn[1]) * y];
+  // blood: along the blade on both sides of the fist, between the fingers, off the heel of the hand
+  C.raw(`<path d="${smooth([q(-30, 2), q(-44, -2), q(-58, 5), q(-80, 4), q(-96, 11), q(-124, 13), q(-98, 17), q(-70, 18), q(-30, 19)].map(e => e), true, 0.5)}" fill="#a81c12" stroke="#3a0605" stroke-width="2.4"/>`); for (const x of [-20, -5, 10]) C.raw(`<path d="M${f(p[0] + x)},${f(p[1] + 4)}q3,14 0,30" stroke="#a81c12" stroke-width="6" fill="none" stroke-linecap="round"/>`);
+  B.bloodRuns(C, [[p[0] - 25, p[1] + 34, 96, 8, 6], [p[0] - 5, p[1] + 38, 178, 10, -7], [p[0] + 13, p[1] + 37, 60, 7, 4], [p[0] + 29, p[1] + 31, 128, 7.5, 6], [q(-70, 0)[0], q(-70, 0)[1] + 12, 44, 6, 3]], { seed: 4 });
+  PV.flipCard(C); return C.svg();
 };

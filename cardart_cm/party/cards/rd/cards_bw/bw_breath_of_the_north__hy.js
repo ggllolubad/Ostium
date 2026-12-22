@@ -1,23 +1,18 @@
 'use strict';
-// North Wind. Chain: the bulwark holds the horn in his fist, its mouthpiece to the breaths of his helm, and blows ->
-// out of its bell comes the north wind, a blast of frost -> it strikes the foes coming at him and crusts them (Frost to
-// each foe that means to strike).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), { hy, f, poly, smooth, capsule } = K;
+// North Wind (batch bw-b1, 2026-12-22). A ledge high on a mountain, moonlit. From the crag at the left he leans back and blows a horn as long as he is tall -> what comes out of its bell is the north wind: great curling gusts thick with snow -> they go over three armed things on the ledge below and bend them back like reeds,
+// cloaks streaming, rime on every side of them that faces it. Anchor: the bell. Layers: sky, ranges, ledge -> far gust -> foes, rime -> near gusts between them -> him -> horn -> hands on it -> snow.
+const K = require('../r2kit'), P = require('../r2parts'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), B = require('../parts_bw3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_breath_of_the_north', { land: [700, 260], course: 'frost' }); P.inkDefs(C);
-  const Fs = [hy.foe(C, 'recoil', { at: [880, 610], h: 470 }), hy.foe(C, 'stand', { at: [1010, 610], h: 420, back: true })];
-  const at = [320, 500], sc = 0.84, base = { torso: -4, head: -4, upperarm_f: -10, forearm_f: -4 };
-  const R0 = hy.heroProbe(C, 'bulwark', base, { at, scale: sc, hide: ['mace'] }), mouth = [R0.J('head')[0] + 34, R0.J('head')[1] - 46];
-  const ang = -8, Lh = 380, u = [Math.cos(ang * Math.PI / 180), Math.sin(ang * Math.PI / 180)], gp = [mouth[0] + u[0] * Lh * 0.42, mouth[1] + u[1] * Lh * 0.42 + 18];
-  let best; for (const ua of [-110, -90, -70, -50]) for (const fa of [20, 40, 60, 80, 100]) { const R = hy.heroProbe(C, 'bulwark', Object.assign({}, base, { upperarm_n: ua, forearm_n: fa }), { at, scale: sc, hide: ['mace'] }); const w = R.J('hand_n'), e = R.J('forearm_n'), a = Math.atan2(w[1] - e[1], w[0] - e[0]), g = [w[0] + Math.cos(a) * 14, w[1] + Math.sin(a) * 14], d = Math.hypot(g[0] - gp[0], g[1] - gp[1]); if (!best || d < best.d) best = { d, ua, fa, g }; }
-  // the horn first, its mouthpiece behind the helm's face and its body through his fist; then him over it
-  const A = P.pinAlong(C, 'bw_breath_of_the_north', [195, 60], [1755, 522], mouth, Math.atan2(best.g[1] - mouth[1], best.g[0] - mouth[0]) * 180 / Math.PI - 4, Lh);
-  const R = P.bulwark(C, Object.assign({}, base, { upperarm_n: best.ua, forearm_n: best.fa }), at, sc, { hide: ['mace'] });
-  R.put();
-  const bell = A.at([1700, 480]);
-  // the blast out of the horn's bell: a widening fan of dry-brushed wind with snow carried in it, reaching the foes
-  for (let i = 0; i < 9; i++) { const k = i / 8 - 0.5, e = [Fs[0].chest[0] - 30 + Math.abs(k) * 30, Fs[0].chest[1] + k * 260]; P.dry(C, [[bell[0] + 6, bell[1] + k * 30], [(bell[0] + e[0]) / 2, (bell[1] + e[1]) / 2 + k * 30], e], 7 + (1 - Math.abs(k) * 2) * 6, '#e8eef2', { dry: 1, body: false, op: 0.6, bristles: 5 }); }
-  P.snow(C, 26, -0.2, [bell[0] + 20, bell[1] - 150, Fs[0].chest[0] + 40, bell[1] + 170]);
-  for (const F of Fs) P.frostFoe(C, F, 14);
+  const C = hy.card('bw_breath_of_the_north', { land: [760, 330], course: 'frost' }), L = [600, 150], lit = '#dcf0fc'; P.inkDefs(C); B.mountainLedge(C);
+  const F = (s, k, o, fn) => { const M = Y.foe(C, s, k, -1, Object.assign({ L, lit, eyes: 'slit', glow: 0.14, rimW: 3.6, wind: 0.9 }, o)); fn(M); return M; }, sway = (x, y, k, b) => [[x, y], [x + 4 * b, y - 82 * k], [x + 24 * b, y - 176 * k], [x + 62 * b, y - 252 * k], [x + 92 * b, y - 284 * k]];
+  const PT = hh => [[hh[0], hh[1]], [hh[0] + 76, hh[1] + 50], [hh[0] + 160, hh[1] + 86], [hh[0] + 246, hh[1] + 116], [hh[0] + 312, hh[1] + 122]];
+  const o = { at: [176, 268], scale: 0.68, feet: { n: [110, 434], f: [244, 434] } }, R = W.him(C, { torso: -10, head: -14 }, o, { n: { to: [302, 132], len: 1.4, bend: 1, grip: 112 }, f: { to: [352, 158], len: 1.5, bend: 1, grip: 112 } }), h = R.P('head', [R.h.J.head.pivot[0] + 60, R.h.J.head.pivot[1] - 34]), pts = PT(h), bell = pts[4];
+  B.gust(C, [[bell[0], bell[1] - 26], [610, 168], [690, 118], [780, 118], [850, 104]], 14, 28, { R: 38, s: -1, seed: 5, op: 0.9 });
+  F(sway(966, 574, 0.5, 0.8), 0.5, { seed: 6, head: -8 }, M => { M.arm([1000, 446], [952, 424], [930, 372], 'open', true); M.axe([1024, 446], [1064, 470], [1096, 424], -58, 66, 44, 1, 50); W.crust(C, [[928, 560], [938, 506], [956, 458]], 8, { seed: 4 }); });
+  B.gust(C, [[bell[0], bell[1] + 6], [600, 262], [730, 228], [880, 250], [990, 220]], 18, 42, { R: 52, s: 1, seed: 8, op: 0.94 });
+  F(sway(802, 572, 0.57, 0.9), 0.57, { seed: 9, head: -6 }, M => { M.arm([838, 424], [784, 398], [796, 340], 'open', true); M.cleaver([850, 440], [884, 490], [926, 462], -20, 1, 1.1); W.crust(C, [[756, 556], [768, 490], [790, 436]], 9, { seed: 7 }); });
+  B.gust(C, [[bell[0] + 4, bell[1] + 38], [620, 296], [700, 370], [790, 470], [900, 512]], 12, 28, { R: 36, s: -1, seed: 12 });
+  F(sway(622, 574, 0.64, 1), 0.64, { seed: 12, head: 2, eyes: 'wide' }, M => { M.sword([662, 402], [594, 436], [566, 496], 84, 88, 10); M.arm([680, 396], [622, 352], [656, 296], 'open', true); });
+  R.shadow(476); R.draw({ near: false }); B.greatHorn(C, pts, 8, 35, 72); R.top('f', ['hand'], true); R.top('n', ['upper', 'fore', 'hand'], true); P.snow(C, 36);
   return C.svg();
 };
