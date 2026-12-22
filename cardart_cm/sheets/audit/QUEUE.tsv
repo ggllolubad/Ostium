@@ -1,9 +1,7 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
 elementalist	el_clinker	B+	The clinker in the tongs is a small purple-green lump nobody could name; enlarge it as a glowing, glassy, pitted slag.	todo
 elementalist	el_crib_notes	B+	Raised hand floats above the scroll-like forearm; join the wrist, and write the notes on skin rather than a separate paper tube.	todo
-elementalist	el_deep_cold	B+	Ice patches on the foe look like gem stickers with blue halos; encase the body in one rising crust of ice.	todo
 elementalist	el_flashover	B+	Coloured flames on the robe read as small pasted icons, and the torch rests on an open palm; close the fingers round it.	todo
-elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the sword detached from the hand; keep one solid arm crusted with ice.	todo
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
 pursuivant	pv_recant	B+	Blue ribbons between shield and foe do not show which way the ward moves; peel it visibly off the shield, or back onto it.	todo
@@ -13,8 +11,3 @@ pursuivant	pv_the_pricking	B+	Skin reads as a sheet of paper on a table; show a 
 pursuivant	pv_under_oath	B+	Foe's arm is a blunt slab under the gauntlet; show a clear hand pressed flat on the open book.	todo
 pursuivant	pv_watchful	B+	Candle flame is ragged and detached from the wick; seat one clean flame on it.	todo
 pursuivant	pv_wet_the_kindling	B+	Water breaks into dotted beads and the straw is small; throw one sheet from the bucket and enlarge the wet kindling.	todo
-vessel	ve_banked_fire	B+	Shovel handle washes out into a light beam; draw solid wood in the fists. Ash heap reads as a boulder.	todo
-vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; draw the forearm, and enlarge the relic being lifted out.	todo
-vessel	ve_hearth_cakes	B+	Cakes are small flat discs and the hearth behind is faint; enlarge and brown them, and show the fire clearly.	todo
-vessel	ve_mend_the_seals	B+	Mended forearm reads as a separate glove stuck on a sleeve; join wrist to arm and enlarge the seal and stitching.	todo
-vessel	ve_open_hand	B+	Purple drips and bristles behind the head are two unexplained effects; keep one clear burst out of the back at the palm's push.	todo
