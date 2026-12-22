@@ -1,47 +1,24 @@
 'use strict';
-// Brew. Chain: the alchemist holds the long-handled posnet of hot pitch out in front of him by the end of its handle ->
-// he tips it over its far rim -> the pitch goes over the lip in one heavy, slow rope that stretches thinner all the long
-// way down -> into the mouth of an empty clay pot standing on an iron trivet on the floor, piling where it lands: a
-// Fire Pot is being made (Brew a Fire Pot).
-// Anchors: the pan hangs from the rig's measured far fist (handle end in the fist, the handle running on from it to the
-// pan); the pour starts at the far end of the pan's traced pitch rim (trace/al__al_brew.json) and ends at the
-// centre of the pot's traced mouth (trace/al__fl_firepot.json); the pot is placed FROM the lip (mouth straight under
-// it, foot on the floor), and the trivet from the pot's foot.
-// Layers: floor shadows -> trivet -> pot -> the dark of its mouth -> the rope of pitch -> the pot's near lip over it ->
-// the alchemist -> the pan -> his fist over the handle end -> the pitch welling over the lip -> smoke.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Brew (B+ pass 2026-12-22). A kitchen cellar hung with drying herbs. A black cauldron stands on its trivet over a low fire on the bench; behind it
+// he dips the ladle and fills a row of flasks -> the first is filling, two are full, corked and glowing, one waits empty.
+// Layers: cellar -> him -> bench -> fire, trivet, cauldron -> brew -> flasks -> ladle -> pour -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), BW = require('../parts_bw'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_brew', { land: [640, 330] });
-  P.inkDefs(C);
-  const scale = 0.86, at = [214, 598 - 262 * scale], base = { head: 12, torso: 5 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const bf = A.reach(C, base, 'f', [at[0] + 184, at[1] - 176], o, { ua: [-90, 150, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, bf.pose, o), fist = R.fist('f');
-  // the pan: handle end in his fist, the handle running on ahead of it to the pan, the pan tipped over its far rim
-  const id = 'al_brew', H = A.hold(C, id, [1440, 40], [456, 195], fist, 27, 250, { skip: true, flip: true });
-  const rim = A.tracedAt(id, 'pitch', H), lip = rim.reduce((b, q) => (q[0] > b[0] ? q : b)), pc = A.cen(rim);   // the far end of the traced rim: the pouring lip, clear of the pan's body below it
-  // the empty fire pot, placed from the lip: its mouth straight under it, its foot on the trivet on the floor
-  const pid = 'fl_firepot', mI = A.cen(A.traced(pid, 'mouth')), floorY = 588, ps = 0.15, pm = [lip[0] + 8, floorY - ps * (1076 - mI[1])], drop = pm[1] - lip[1], Hp = { at: A.at(mI, pm, 0, ps) }, foot = Hp.at([436, 1076]);
-  P.ground(C, foot[0], 96, 600, 0.5);
-  P.ground(C, at[0] + 10, 150, 600, 0.45);
-  // the trivet: an iron ring on three splayed legs, the pot's foot sitting in the ring
-  for (const [dx, sp] of [[-30, -12], [30, 12], [2, 3]]) C.cel(poly([[foot[0] + dx - 3.5, foot[1] - 8], [foot[0] + dx + 3.5, foot[1] - 8], [foot[0] + dx + sp + 3.5, 602], [foot[0] + dx + sp - 3.5, 602]]), '#3e4046', { w: 2.4, tone: 0.1, hatch: 0.2, rough: false });
-  A.pin(C, pid, mI, pm, 0, ps);
-  C.raw(`<path d="M${f(foot[0] - 36)},${f(foot[1] - 9)}Q${f(foot[0])},${f(foot[1] + 5)} ${f(foot[0] + 36)},${f(foot[1] - 9)}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${f(foot[0] - 36)},${f(foot[1] - 9)}Q${f(foot[0])},${f(foot[1] + 5)} ${f(foot[0] + 36)},${f(foot[1] - 9)}" fill="none" stroke="#5a5d64" stroke-width="4.5" stroke-linecap="round"/><path d="M${f(foot[0] - 30)},${f(foot[1] - 8)}Q${f(foot[0] - 8)},${f(foot[1] + 1)} ${f(foot[0] + 6)},${f(foot[1] + 1)}" fill="none" stroke="#c4c8ce" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>`);
-  // inside the pot's mouth: dark, the first of the pitch lying in it
-  const mouth = A.tracedAt(pid, 'mouth', Hp), mcl = 'pm' + C.id_(); C.def(`<clipPath id="${mcl}"><path d="${A.DL(mouth, true)}"/></clipPath>`);
-  C.raw(`<path d="${A.DL(mouth, true)}" fill="#120a06" stroke="${INK}" stroke-width="2"/>`);
-  const land = [pm[0] - 1, pm[1] + 4];
-  C.raw(`<g clip-path="url(#${mcl})"><ellipse cx="${f(land[0])}" cy="${f(land[1] + 4)}" rx="15" ry="5" fill="${A.TAR.body}" stroke="${INK}" stroke-width="1.6"/><path d="M${f(land[0] - 11)},${f(land[1] + 3)}q10,-6 21,0" stroke="${A.TAR.core}" stroke-width="2" fill="none" opacity="0.8"/></g>`);
-  R.put();
-  A.pin(C, id, H.ip, H.cp, H.a, H.s, { flip: true });
-  R.over(['hand_f']);
-  // the rope of pitch: heavy at the lip, stretching thin over its long fall, swaying once, piling where it lands
-  A.stream(C, [lip, [lip[0] + 6, lip[1] + 20], [lip[0] + 9, lip[1] + drop * 0.45], [lip[0] + 4, lip[1] + drop * 0.78], land], 20, 8, { thick: true, col: A.TAR, lw: 2.2 });
-  const near = S.chainOf(mouth, 'near'); C.raw(`<path d="${A.DL(near)}" fill="none" stroke="#3a3432" stroke-width="5" stroke-linecap="round"/><path d="${A.DL(near.map(q => [q[0], q[1] + 2.5]))}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`);
-  // the pitch gathered at the low side of the pan and welling over the lip, glossy
-  const wcl = 'pw' + C.id_(); C.def(`<clipPath id="${wcl}"><path d="${A.DL(rim, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${wcl})"><path d="${A.DL(rim.map(q => A.lerp2(q, lip, 0.42)), true)}" fill="${A.TAR.body}"/><path d="${A.DL(S.chainOf(rim.map(q => A.lerp2(q, lip, 0.42)), 'far'))}" fill="none" stroke="${A.TAR.core}" stroke-width="3" stroke-linecap="round" opacity="0.75" stroke-dasharray="34 12 10 16"/></g>`);
-  C.raw(`<path d="${smooth([[lip[0] - 22, lip[1] - 8], [lip[0] - 6, lip[1] - 11], [lip[0] + 8, lip[1] - 4], [lip[0] + 10, lip[1] + 9], [lip[0] - 2, lip[1] + 10], [lip[0] - 14, lip[1] + 2]], true, 0.8)}" fill="${A.TAR.body}" stroke="${INK}" stroke-width="2.2"/><path d="M${f(lip[0] - 14)},${f(lip[1] - 5)}q8,-5 16,0" stroke="${A.TAR.core}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>`);
-  P.puffs(C, [pc[0] - 10, pc[1] - 16], 150, { w: 34, n: 6, drift: -0.25, col: '#8a8078', shade: '#2a2420', op: 0.42 });
+  const C = hy.card('al_brew', { land: [560, 330] }); A2.herbCellar(C); const r = PV.rng11(5), LQ = '#e07a22', c = [470, 512]; PV.halo(C, [c[0], 420], 380, 0.45, '#ff9a40');
+  const o = { at: [250, 520], scale: 1.22, hide: ['flask'] }, gN = [470, 262], gF = [428, 330], R = A.fig(C, { torso: 12, head: 10 }, o, { n: gN, f: gF }); PV.log('al_brew', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} ${R.J('upperarm_f').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffb870' });
+  BW.plankBench(C, 486, 574, { L: [470, 440], lit: '#ffcf90' });
+  // the low fire in its clay tray, the trivet, the pot
+  A2.shadow(C, c[0], 540, 190, 18, 0.7); A.lathe(C, [c[0], 548], [[0, 118], [10, 134], [20, 138]], { e: 0.16, col: '#8a5a3c', dark: '#20100a', lite: '#ffb070', top: 'open', inside: '#2a1008', w: 4 }); PV.coalBed(C, [c[0], 530], 236, 26, { seed: 4, size: 15 });
+  A2.fireBody(C, Array.from({ length: 13 }, (_, i) => A2.tongue([c[0] - 96 + i * 16, 534], -90 + (r() - 0.5) * 34, 34 + r() * 44, 8 + r() * 5, (i % 2 ? 1 : -1) * (20 + r() * 24), i)), { seed: 6, r: [2.6, 6, 10], warp: 8, glow: 0.5 });
+  const IR = { col: '#3e3a38', dark: '#0c0a09', lite: '#b89478', w: 4, lx: 1, bounce: '#ff8a30', kb: 0.7 }; for (const [x, y] of [[-112, 548], [112, 548]]) A.tube(C, [[c[0] + x * 0.8, 462], [c[0] + x * 1.02, y]], 12, 10, IR);
+  const v = A.lathe(C, [c[0], 484], [[0, 60], [14, 92], [52, 116], [96, 112], [128, 94], [138, 98], [146, 106], [152, 104]], Object.assign({ e: 0.27, top: 'open', inside: '#160a05' }, IR)); A.tube(C, [[c[0] + 120, 548 - 84], [c[0] + 10, 498], [c[0] - 120, 548 - 84]], 9, 9, IR); A.tube(C, [[c[0] + 10, 498], [c[0] + 14, 566]], 12, 10, IR); A.seam(C, v, 112, { nr: 0 });
+  { const t = v.top; C.raw(`<ellipse cx="${t.c[0]}" cy="${t.c[1] + 7}" rx="92" ry="20" fill="${LQ}" stroke="#4a1c06" stroke-width="3"/><ellipse cx="${t.c[0] - 16}" cy="${t.c[1] + 4}" rx="56" ry="10" fill="#ffc860" opacity="0.75" filter="url(#soft)"/>`); for (const [x, y, z] of [[-50, 10, 7], [-28, 2, 4.4], [22, 12, 8], [46, 5, 5], [2, 6, 4]]) C.raw(`<path d="M${t.c[0] + x - z},${t.c[1] + y}a${z},${z * 0.9} 0 0 1 ${2 * z},0" fill="#ffb84a" stroke="#6a2c08" stroke-width="2"/>`); }
+  A.softGas(C, [[c[0] + 20, 326], [c[0] + 36, 260], [c[0] + 8, 190], [c[0] + 40, 120]], 30, 62, { seed: 6, n: 12, body: '#c8a888', shade: '#6a5040', lite: '#fff0dc', op: 0.34, curls: 3 });
+  // the flasks
+  const X = [712, 822, 924, 1024], FB = 552; for (const x of X) A2.shadow(C, x + 8, FB + 2, 50, 9, 0.6);
+  for (const [i, x] of X.entries()) { if (i === 1 || i === 2) PV.halo(C, [x, FB - 60], 90, 0.45, '#ff9a30'); A2.bigFlask(C, [x, FB], 0, i === 0 ? 1.62 : [0, 1.5, 1.62, 1.46][i], i === 3 ? '#8a9a94' : LQ, { shape: [0, 1, 0, 1][i], level: i === 0 ? 0.62 : i === 3 ? 0 : 1.05, cork: i === 1 || i === 2 ? '#a87a4a' : null }); }
+  // the ladle over the first, and the pour
+  const b = [688, 316]; A2.ladle(C, [gN[0] - 40, gN[1] - 8], b, 38, 1.05, LQ); A2.pourRun(C, [b[0] + 27, b[1] + 24], [X[0], FB - 90], 8, { body: LQ, seed: 4, sag: 4, brk: 0.86 });
+  R.top(['hand_n']);
   return C.svg();
 };

@@ -66,3 +66,16 @@
   `hotSkin` (molten metal: red skin at the edges by itself; put the stream in the same list so it runs into the sheet), `potPiece` (curved pieces of one real pot: give all the same profile), `brokenString`
   (drips from a hole), `burntCloth`, `hairStone`, `wormSpray`, `fireTrail` (uneven fire along a line; for a blown flame use overlapping blazeAlong that start inside one another).
 - Check R.dn / R.df in out/pv/log.txt after every pose: a fist 100 px short of its prop looks like a floating prop (war_tonics).
+
+## B+ pass, batch al-b1 (2026-12-22): parts_al2.js
+- Places (cam, once each so far): smithyYard, furnaceHouse + athanor, armouryBench, herbCellar, pestWard, fieldTent, guardRoom, stillRoom, anatomyTheatre. Bench across the front: parts_bw plankBench.
+- Things: ironShield (holes), bigFlask (own colour, wax), strapBand, ladle, pourRun (thin, ends in beads), brazier + liveCoals, ewer (closed handle: T(x, y), grip, lip), strainJar, drape (cloth held up), bareArm, calxHeap, burnHole, wormLeaf, roundRun.
+- Fire = `fireBody(C, [closed shapes], { r, cols })`: union of ribD bodies and `tongue`s burns as ONE fire, colour by depth. Large body: r [9, 26, 44] and an orange third colour, or it goes white. Loose sheaves of thin tongues along a path = grass.
+- Molten metal, crisp = `hotMetal` + `roundRun` (rounded drips of unlike length; three even ones read as a hand).
+- Swellings = `buboMass` (many heads in one body, no outline round each) + `openSide`, gout as wide as the opening (`spew` w0). Single outlined lumps with a hole = hatching eggs; a lump with two lips and a jet = a teat;
+  a lump in an even scalloped hole = a geode; swellings low on a robe read crude: keep them at shoulder height.
+- `zoom(C, k, p, q)` last = the whole card brought closer without re-posing.
+- Bottle in the fist: grip the NECK with the far arm; a fist over the belly hides its own arm and floats. Ewer: far fist in the handle (flip: 'f' brings the elbow over the helmet), near fist under the foot.
+- A foe's arm across its own face: leave `near` out of the cloak and draw PV.sleeve after it (inside the cloak the hand goes behind the hood). A short curved scar on a forearm = a mouth: run it straight from edge to edge.
+- Rig: near sh (-31,-210), far sh (63,-213), reach 192, soles +290, head top -334 (scale 1, round the hips). torso 22+ stretches the near arm across his beard at chest-high targets: stand him nearer and lower the target.
+- Stances used: arm over helmet; wringing, bearing down; slinging a shovel; tongs; on a block, far arm slinging a bottle; lying back on a hook; strapping himself, close; ladling over a pot; back turned under a cloak; bending to a patient; iron to his own arm; two-handed ewer; leaning in, lens and probe.

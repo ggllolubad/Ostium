@@ -12,7 +12,7 @@ module.exports = () => {
   PV.halo(C, [760, 300], 330, 0.6, '#ff9a3a'); PV.cloak(C, F);
   // the metal: it lands thick on the shoulder and lies there, following it, then gets away in four runs of unlike length down the folds
   const hit = [M.at(26.4, -0.6)[0], M.at(26.4, -0.6)[1]], E = q => q.map(([i, o]) => M.at(i, o)), lp = [724.8, 173.8], mass = smooth(E([[27.4, -0.4], [26.6, -0.78], [24.6, -1.0], [21.6, -1.02], [19.4, -0.9], [18.8, -0.74], [20, -0.6], [19.4, -0.46], [20.6, -0.3], [21.6, -0.12], [23.2, 0.02], [24.8, 0.06], [26, -0.08], [26.8, -0.22]]), true, 0.9), rr = (q, a, b, c, s) => A2.roundRun(E(q), a, b, c, s);
-  const PT = [mass, rr([[21, -0.78], [14, -0.74], [7, -0.66], [2.6, -0.66]], 22, 8, 12, 5), rr([[21, -0.46], [16, -0.42], [12.4, -0.42]], 17, 7.5, 11, 3), rr([[22.6, -0.1], [18, -0.02], [13, 0.04], [8.6, 0.04]], 18, 7, 11.5, 8)];
+  const PT = [mass, rr([[21, -0.78], [14, -0.74], [7, -0.66], [2.6, -0.66]], 22, 8, 12, 5), rr([[21, -0.44], [18.6, -0.4], [16.6, -0.4]], 15, 8, 11.5, 3), rr([[22.6, -0.1], [18, -0.02], [13, 0.04], [8.6, 0.04]], 18, 7, 11.5, 8)];
   A.clipTo(C, M.outline, () => C.raw(`<g transform="translate(-5,13)" fill="#000" stroke="#000" stroke-width="16" opacity="0.7" filter="url(#soft)">${PT.map(d => `<path d="${d}"/>`).join('')}</g>`));
   // him and the crucible on its tongs
   const o = { at: [262, 420], scale: 1.0, hide: ['flask'] }, cr = [690, 176], pv0 = [560, 214], ua = [0.96, -0.28], gN = [398, 262], gF = [462, 243], R = A.fig(C, { torso: 14, head: -4, apron: -10, thigh_n: 12, thigh_f: -24, shin_f: 12 }, o, { n: gN, f: gF });

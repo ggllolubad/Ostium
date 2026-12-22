@@ -1,47 +1,24 @@
 'use strict';
-// Cauterize. Chain: a brazier of live coals, a second iron heating in it -> the alchemist has drawn the hot iron out
-// and lays its glowing end flat on the open gash in his own near forearm -> the wound sears shut under it: smoke
-// curls up from the flesh, the blood stops (heals 5, gains 1 Fire).
-// Anchors: the gash lies on the rig's own near forearm (between its measured elbow and wrist); the iron runs from the
-// rig's measured far fist to the gash; the spare iron lies in the brazier's traced coal bed
-// (trace/al__al_cauterize.json).
-// Layers: brazier -> spare iron in the coals -> glow -> the alchemist -> the gash -> the iron -> far fist over its grip
-// -> the glow at the touch -> smoke off the wound -> sparks.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
-// a cautery iron from grip a to its flat end b: a round iron bar, dark at the grip, red then yellow-white toward the end
-function iron(C, a, b, w = 9, hot = 0.45) { const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(d[0], d[1]), u = [d[0] / L, d[1] / L], n = [-u[1], u[0]], gid = 'ir' + C.id_(), q = (t, s) => [a[0] + d[0] * t + n[0] * s, a[1] + d[1] * t + n[1] * s];
-  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${A.g(a[0])}" y1="${A.g(a[1])}" x2="${A.g(b[0])}" y2="${A.g(b[1])}"><stop offset="0" stop-color="#2e2f33"/><stop offset="${A.g(1 - hot)}" stop-color="#3a3336"/><stop offset="${A.g(1 - hot * 0.55)}" stop-color="#b8401a"/><stop offset="${A.g(1 - hot * 0.2)}" stop-color="#f29a3a"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>`);
-  const body = [q(-0.02, -w * 0.5), q(0.86, -w * 0.5), q(0.9, -w * 0.9), q(1.0, -w * 0.95), q(1.02, 0), q(1.0, w * 0.95), q(0.9, w * 0.9), q(0.86, w * 0.5), q(-0.02, w * 0.5)];
-  C.raw(`<path d="${smooth(body, true, 0.35)}" fill="url(#${gid})" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${f(q(0.02, -w * 0.2)[0])},${f(q(0.02, -w * 0.2)[1])}L${f(q(0.8, -w * 0.2)[0])},${f(q(0.8, -w * 0.2)[1])}" stroke="#c9ccd2" stroke-width="1.5" stroke-linecap="round" opacity="0.55" stroke-dasharray="${f(L * 0.3)} ${f(L * 0.08)} ${f(L * 0.2)} ${f(L)}"/><path d="M${f(q(0.05, w * 0.28)[0])},${f(q(0.05, w * 0.28)[1])}L${f(q(0.84, w * 0.28)[0])},${f(q(0.84, w * 0.28)[1])}" stroke="#000" stroke-width="2" opacity="0.35"/>`); }
+// Cauterize (B+ pass 2026-12-22). A guardroom at night, a brazier heaped with live coals. He has bared his own forearm and lays the flat of a
+// glowing iron across the wound, teeth set -> it hisses, smoke goes up, a black seared line is left where it has already been.
+// Layers: room -> brazier -> him -> forearm, wound, seam -> iron -> smoke -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_cauterize', { land: [520, 280] });
-  P.inkDefs(C);
-  // the brazier, close at the right, its legs off the bottom of the frame
-  const bid = 'al_cauterize', bs = 0.5, Hb = { at: A.at([500, 160], [880, 452], 0, bs) }, coals = A.tracedAt(bid, 'coals', Hb), cc = A.cen(coals);
-  A.pin(C, bid, [500, 160], [880, 452], 0, bs);
-  iron(C, [cc[0] - 196, cc[1] - 92], [cc[0] - 20, cc[1] + 4], 9, 0.5);
-  const ccl = 'cb' + C.id_(); C.def(`<clipPath id="${ccl}"><path d="${A.DL(coals, true)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${ccl})"><path d="${A.DL(S.chainOf(coals, 'near').map(q => [q[0], q[1] - 2]).concat([[cc[0] + 300, cc[1] + 200], [cc[0] - 300, cc[1] + 200]]), true)}" fill="#3a2114" opacity="0"/></g>`);
-  C.glow(cc[0], cc[1] - 10, 200, '#ff9a40', 0.45);
-  for (let i = 0; i < 7; i++) { const x = cc[0] - 150 + C.r() * 300, y = cc[1] - 40 - C.r() * 170; C.raw(`<path d="M${f(x)},${f(y)}q${f((C.r() - 0.5) * 8)},-6 ${f((C.r() - 0.5) * 6)},-${f(8 + C.r() * 8)}" stroke="#ffc070" stroke-width="${f(1.4 + C.r() * 1.4)}" stroke-linecap="round" fill="none" opacity="${f(0.5 + C.r() * 0.4)}"/>`); }
-  // the alchemist from the hips up: near forearm held out, bared to the iron
-  const scale = 1.3, at = [236, 548], base = { torso: 6, head: 16 }, o = { at, scale, hide: ['flask'], hand: 'hand_f' };
-  const R0 = A.hero(C, base, o), sn = R0.J('upperarm_n');
-  const Ln = Math.hypot(R0.J('forearm_n')[0] - sn[0], R0.J('forearm_n')[1] - sn[1]) + Math.hypot(R0.J('hand_n')[0] - R0.J('forearm_n')[0], R0.J('hand_n')[1] - R0.J('forearm_n')[1]);
-  const bn = A.reach(C, base, 'n', [sn[0] + Ln * 0.9, sn[1] + Ln * 0.22], o, { ua: [-180, 60, 4], fa: [-150, 40, 4] });
-  const R1 = A.hero(C, bn.pose, o), el = R1.J('forearm_n'), wr = R1.J('hand_n'), wound = A.lerp2(el, wr, 0.5), fu = [(wr[0] - el[0]) / Math.hypot(wr[0] - el[0], wr[1] - el[1]), (wr[1] - el[1]) / Math.hypot(wr[0] - el[0], wr[1] - el[1])], fn = [-fu[1], fu[0]];
-  const touch = [wound[0] - fu[0] * 20 - fn[0] * 3, wound[1] - fu[1] * 20 - fn[1] * 3], bf = A.reach(C, bn.pose, 'f', [touch[0] + 120, touch[1] - 96], o, { ua: [-90, 150, 4], fa: [-150, 60, 4] });
-  const R = A.hero(C, bf.pose, o), fist = R.fist('f');
-  R.put();
-  // the gash along the forearm: open and dark toward the wrist, already seared black where the iron has been
-  const gp = t => [wound[0] + fu[0] * t, wound[1] + fu[1] * t], g2 = (t, s) => [gp(t)[0] + fn[0] * s, gp(t)[1] + fn[1] * s];
-  C.raw(`<path d="${smooth([g2(-40, 0), g2(-16, -7), g2(14, -8), g2(46, 0), g2(14, 7), g2(-16, 6)], true, 0.8)}" fill="#7a100a" stroke="#1c0403" stroke-width="2"/><path d="${smooth([g2(-34, 0), g2(-16, -4), g2(-2, -4), g2(-2, 3), g2(-16, 3)], true, 0.8)}" fill="#120c0a"/><path d="${smooth([g2(4, -4), g2(22, -4.4), g2(38, -1)], false, 0.8)}" stroke="#f08070" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>`);
-  A.run(C, g2(26, 5), 30, 3, A.WINE);
-  iron(C, [fist[0] - (touch[0] - fist[0]) * 0.1, fist[1] - (touch[1] - fist[1]) * 0.1], touch, 9, 0.5);
-  R.over(['hand_f']);
-  C.glow(touch[0], touch[1], 42, '#ffd070', 0.75);
-  S.smoke(C, [[touch[0] + 4, touch[1] - 8], [touch[0] + 30, touch[1] - 50], [touch[0] + 90, touch[1] - 96], [touch[0] + 130, touch[1] - 170], [touch[0] + 190, touch[1] - 230]], 30, { col: '#b8b0a4', shade: '#4a443e', op: 0.7 });
-  for (const [dx, dy] of [[-22, -16], [16, -24], [-8, -34]]) C.raw(`<path d="M${f(touch[0] + dx * 0.4)},${f(touch[1] + dy * 0.4)}L${f(touch[0] + dx)},${f(touch[1] + dy)}" stroke="#ffe2a0" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>`);
-  require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `cauterize reach n ${bn.d.toFixed(1)} f ${bf.d.toFixed(1)} wound ${wound.map(Math.round)} fist ${fist.map(Math.round)}\n`);
+  const C = hy.card('al_cauterize', { land: [600, 420] }); A2.guardRoom(C); const r = PV.rng11(4); A2.brazier(C, [900, 372], 150, 606, { irons: [[-40, -16, 190], [52, 20, 210]], seed: 6 });
+  const o = { at: [300, 706], scale: 1.6, hide: ['flask'] }, gF = [640, 336], gN = [408, 470], R = A.fig(C, { torso: 10, head: 14 }, o, { n: gN, f: gF }); PV.log('al_cauterize', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} elf ${R.J('forearm_f').map(Math.round)} wrf ${R.J('hand_f').map(Math.round)} eln ${R.J('forearm_n').map(Math.round)}`); PV.halo(C, [380, 320], 300, 0.3, '#ff9a48'); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffb060' });
+  // the sleeve pushed up, the forearm bare to the glove; the wound runs up it
+  const B = A2.bareArm(C, [626, 506], [640, 384], 39, 29, { side: -1, skin: '#b88a6c' }), at = B.at; { const q = [[-0.16, -1.2], [0.1, -1.2], [0.14, 0], [0.1, 1.2], [-0.16, 1.2], [-0.2, 0]].map(e => at(...e)); C.cel(smooth(q, true, 0.8), '#8a8274', { w: 5, tone: 0.35, hatch: 0.2 }); for (const o of [-0.6, 0, 0.6]) C.raw(`<path d="M${at(-0.13, o).map(f)}L${at(0.09, o + 0.1).map(f)}" stroke="#1a1512" stroke-width="3"/>`); } R.top(['hand_f']);
+  U.rent(C, [at(0.96, -0.7), at(0.92, 0), at(0.98, 0.6)], 6, [], { seed: 4, lit: '#f0c0a0', cloth: '#6a3428', flap: 0.3 });
+  // what is already seared: a black crusted seam with angry skin along it
+  { const q = [at(0.26, -1.1), at(0.33, -0.1), at(0.4, 1.1)], d = smooth(q, false); B.clip(() => C.raw(`<path d="${d}" stroke="#c0402c" stroke-width="26" fill="none" opacity="0.6" filter="url(#soft)"/><path d="${A.ribD(q, [9, 10, 8.5, 10, 9], 34, 0.5, 5)}" fill="#1c0c08" stroke="#7a2c18" stroke-width="3"/>`)); for (const [t, o, z] of [[0.3, -0.5, 3], [0.36, 0.3, 2.4]]) C.raw(`<circle cx="${f(at(t, o)[0])}" cy="${f(at(t, o)[1])}" r="${z}" fill="#ff9a40"/>`); }
+  // the iron: wooden grip in his fist, a square shank, its flat blade glowing across the wound
+  const T = at(0.72, 0.1), gp = gN, u = (() => { const l = Math.hypot(T[0] - gp[0], T[1] - gp[1]); return [(T[0] - gp[0]) / l, (T[1] - gp[1]) / l]; })(), P = (t, o = 0) => [gp[0] + u[0] * t - u[1] * o, gp[1] + u[1] * t + u[0] * o], Lb = Math.hypot(T[0] - gp[0], T[1] - gp[1]);
+  B.clip(() => C.raw(`<path d="M${P(Lb - 60, 4).map(f)}L${P(Lb + 60, 4).map(f)}" stroke="#ff7a28" stroke-width="54" opacity="0.6" filter="url(#soft)"/>`)); A.tube(C, [P(-46), P(56)], 24, 22, { col: '#7a5230', dark: '#20120a', lite: '#e0a870', w: 4, lx: 1 }); A.tube(C, [P(54), P(Lb - 58)], 12, 12, { col: '#5a504a', dark: '#17110e', lite: '#c8a088', w: 3.4 });
+  { const bl = A2.PL([P(Lb - 66, -7), P(Lb - 50, -17), P(Lb + 46, -19), P(Lb + 58, -8), P(Lb + 58, 10), P(Lb + 46, 18), P(Lb - 50, 16), P(Lb - 66, 7)]), id = 'ir' + C.id_(); PV.halo(C, T, 110, 0.8, '#ff8a30'); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${P(Lb - 70)[0]}" y1="${P(Lb - 70)[1]}" x2="${P(Lb + 40)[0]}" y2="${P(Lb + 40)[1]}"><stop offset="0" stop-color="#7a2c14"/><stop offset="0.3" stop-color="#e0641c"/><stop offset="0.65" stop-color="#ffc050"/><stop offset="1" stop-color="#fff2c0"/></linearGradient>`); C.raw(`<path d="${bl}" fill="url(#${id})" stroke="${INK}" stroke-width="4.4" stroke-linejoin="round"/><path d="${A2.PL([P(Lb - 46, -11), P(Lb + 44, -13)], false)}" stroke="#fffbe0" stroke-width="4" opacity="0.8"/>`); }
+  A.softGas(C, [[T[0] + 6, T[1] - 14], [T[0] + 50, T[1] - 80], [T[0] + 44, T[1] - 170], [T[0] + 84, T[1] - 260]], 12, 46, { seed: 6, n: 15, body: '#b8aca0', shade: '#5a4e48', lite: '#fff0dc', op: 0.6, curls: 5 }); A.softGas(C, [[T[0] - 40, T[1] + 4], [T[0] - 58, T[1] - 40], [T[0] - 44, T[1] - 90]], 7, 20, { seed: 9, n: 7, body: '#b8aca0', shade: '#5a4e48', lite: '#fff0dc', op: 0.55, curls: 2 });
+  for (let i = 0; i < 12; i++) PV.fleck(C, [T[0] + (r() - 0.5) * 60, T[1] - 14 - r() * 40], 1.6 + r() * 2, [(r() - 0.5) * 2, -1], 4);
+  // teeth set
+  { const m = R.mouth(), h = R.P('head', [324, 218]), a = Math.atan2(m[1] - h[1], m[0] - h[0]); C.g(`translate(${f(m[0] - 7)},${f(m[1] + 1)}) rotate(14)`, C2 => C2.raw(`<path d="M-13,-5L11,-6L12,5L-12,6Z" fill="#e8dcc0" stroke="${INK}" stroke-width="2.6"/><path d="M-13,0.4L12,-0.4M-6,-5V5.6M0,-5.4V5.4M6,-5.6V5" stroke="#3a2418" stroke-width="1.5"/>`)); }
+  R.top(['hand_n']);
   return C.svg();
 };

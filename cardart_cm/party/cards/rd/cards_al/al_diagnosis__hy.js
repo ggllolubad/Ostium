@@ -1,52 +1,27 @@
 'use strict';
-// Diagnosis (al_diagnosis). Chain: the alchemist, as a plague doctor examines without touching, holds out his long
-// examining cane -> its silver tip presses into the swollen bubo on the nearest foe's chest -> the bubo gives under it,
-// pus starting from its head, and the foe flinches back from the touch (Deal 3, Apply Toxin, Vulnerable); the foe
-// beyond, less sick, has one small swelling.
-// Stance DIP (2nd and last; Panacea is the first, dipping a horn into a cup): from the thighs up, upright, head
-// forward peering; near fist at the chest, elbow down, the cane held out forward from it; far arm hanging.
-// Anchors: the bubo is set on the foe's measured chest (moved toward its drawn front edge, measured with frontAt);
-// the near fist is solved to a hold point in front of his chest; the cane runs from behind the fist THROUGH the
-// measured fist to the bubo's measured face, so its tip lands on the swelling.
-// Layers: floor shadows -> the far foe and its small swelling -> the near foe -> the bubo on it -> foe eyes -> the
-// alchemist -> the cane -> his near fist again round it -> the dent and the pus at the tip.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Diagnosis (B+ pass 2026-12-22). An anatomy theatre, its benches empty. Leaning in with a lens at his eye he lifts the torn edge of the foe's robe
+// on a long probe -> under it a great swollen lump, veined, ready to break. The foe twists away and looks back at it.
+// Layers: theatre -> foe -> lump -> lifted flap -> him -> probe -> lens -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_diagnosis', { land: [660, 300] });
-  P.inkDefs(C);
-  const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 760;
-  // ---- the foes: the near one big and close, recoiling; the far one apart at the right edge
-  P.ground(C, 1070, 200, 610, 0.3);
-  const F2 = hy.foe(C, 'stand', { at: [1076, floorY - 60], h: 520 });
-  A.bubo(C, [F2.chest[0] - 12, F2.chest[1] + 20], 13, { ripe: 0.2, lx: -1 });
-  A.foeEyes(C, F2);
-  const F = hy.foe(C, 'recoil', { at: [740, floorY], h: 640 });
-  const fr = A.frontAt(F, F.chest[1] + 10), bc = [fr.p[0] + 54, fr.p[1]];
-  const B = A.bubo(C, bc, 42, { ripe: 0.8, lx: -1, sq: 0.95, a: -8 });
-  A.foeEyes(C, F);
-  // ---- the alchemist from the thighs up at the left, peering in
-  const scale = 1.32, base = { torso: 6, head: 10 }, o = { at: [250, 470], scale, hide: ['flask'], hand: 'hand_n' };
-  const R00 = A.hero(C, base, o), pel = R00.J('pelvis');
-  // the far arm hanging at his side (its default pose is raised)
-  const bf = A.reach(C, base, 'f', [pel[0] + 6, pel[1] + 30], Object.assign({ bend: [-60, 0] }, o), { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R0 = A.hero(C, bf.pose, o), sh = R0.J('upperarm_n');
-  const hold = [sh[0] + 70, sh[1] + 120];
-  const bn = A.reach(C, bf.pose, 'n', hold, Object.assign({ bend: [-160, -30] }, o), { ua: [-180, 180, 4], fa: [-170, 170, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  const tip = [B.head[0] - 12, B.head[1] + 10];   // on the bubo's face, just below and before its head
-  const u = [tip[0] - nf[0], tip[1] - nf[1]], ul = Math.hypot(u[0], u[1]), uu = [u[0] / ul, u[1] / ul];
-  require('fs').appendFileSync(dbg, `diag bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} hold ${hold.map(Math.round)} tip ${tip.map(Math.round)} cane ${Math.round(ul)} ang ${(Math.atan2(u[1], u[0]) * 180 / Math.PI).toFixed(1)}\n`);
-  R.put();
-  // ---- the cane: dark polished wood, a silver knob behind the fist, a silver ferrule at the tip
-  const knob = [nf[0] - uu[0] * 46, nf[1] - uu[1] * 46], fe = [tip[0] - uu[0] * 30, tip[1] - uu[1] * 30];
-  A.tube(C, [knob, nf, fe], 13, 9, { col: '#4a2a18', dark: '#140806', lite: '#a8724a', spec: '#f0d8c0', w: 2.6, bands: 10 });
-  A.tube(C, [fe, [tip[0] - uu[0] * 2, tip[1] - uu[1] * 2]], 10, 6, { col: '#9aa2aa', dark: '#2a3036', lite: '#e8eef2', spec: '#ffffff', w: 2.4, bands: 8 });
-  { const kg = 'kn' + C.id_(); C.def(`<radialGradient id="${kg}" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#c0c8ce"/><stop offset="1" stop-color="#3a4046"/></radialGradient>`);
-    C.raw(`<ellipse cx="${f(knob[0])}" cy="${f(knob[1])}" rx="15" ry="13" fill="url(#${kg})" stroke="${INK}" stroke-width="2.6"/><path d="M${f(knob[0] + uu[0] * 13 - uu[1] * 9)},${f(knob[1] + uu[1] * 13 + uu[0] * 9)}L${f(knob[0] + uu[0] * 13 + uu[1] * 9)},${f(knob[1] + uu[1] * 13 - uu[0] * 9)}" stroke="#6a7078" stroke-width="4"/>`); }
-  require('../rig').rigFig(C, 'alchemist', bn.pose, { at: o.at, scale, rot: C.tilt, hide: o.hide, only: ['hand_n'] });   // no halo: its pale rim read as a loop round the fist
-  // the dent the tip makes in the swelling, and pus welling from its head and running
-  C.raw(`<path d="M${f(tip[0] - 9)},${f(tip[1] - 6)}Q${f(tip[0] - 2)},${f(tip[1] + 6)} ${f(tip[0] + 9)},${f(tip[1] + 4)}" stroke="#3a3010" stroke-width="2.2" fill="none" opacity="0.8"/>`);
-  A.run(C, [B.head[0] + 6, B.head[1] + 2], 46, 7, { body: '#e8d050', core: '#fffbe0' });
-  A.bead(C, [B.head[0] + 9, B.head[1] - 6], 4.5, [0.3, -1], { body: '#e8d050', core: '#fffbe0', shade: '#8a7010' });
+  const C = hy.card('al_diagnosis', { land: [470, 330] }), L = [600, 60], lit = '#f0e8b0', r = PV.rng11(5); A2.anatomyTheatre(C); PV.halo(C, [330, 330], 340, 0.4, '#e8e0a0');
+  const F = { spine: [[352, 700], [360, 580], [368, 450], [336, 336], [286, 268]], k: 1.3, face: 1, head: -8, L, lit, eyes: 'wide', seed: 8, glow: 0.3, nearTop: true, near: { el: [176, 452], wr: [262, 520], hand: 'open', sh: [270, 372] } }, M = PV.cloakAt(C, F); PV.cloak(C, F); PV.log('al_diagnosis', JSON.stringify([24, 20, 16, 12, 8].map(i => [i, M.at(i, 1).map(Math.round), M.at(i, 0).map(Math.round)])));
+  // the tear in the robe's flank, and what is under it
+  C.raw('<g transform="translate(-6,-64)">');
+  const tear = [[370, 322], [410, 316], [448, 326], [456, 352], [442, 380], [462, 410], [452, 440], [454, 462], [434, 478], [438, 500], [416, 516], [404, 490], [382, 482], [386, 460], [362, 442], [372, 414], [350, 386], [362, 352]], td = smooth(tear, true, 0.3), LM = [[420, 488, 15, null], [398, 338, 17, null], [412, 442, 40, null], [446, 420, 17, null], [404, 384, 54, null], [440, 346, 14, null], [384, 432, 15, null]], id = 'fl' + C.id_();
+  C.def(`<clipPath id="${id}"><path d="${td}"/></clipPath>`); C.raw(`<g clip-path="url(#${id})">`); A2.buboMass(C, tear, LM, { seed: 7 });
+  for (const [x, y, a, l, w, sd] of [[352, 372, 14, 60, 5.4, 3], [456, 370, 172, 52, 4.6, 9], [380, 480, -40, 56, 4.8, 14], [404, 330, 84, 50, 4.4, 21], [450, 452, 196, 42, 4, 25]]) A.veinTree(C, [x, y], a, l, w, { seed: sd, cols: ['#3e1424', '#a05058'], op: 0.9 });
+  C.raw(`<ellipse cx="414" cy="370" rx="20" ry="16" fill="#f0e6a0" opacity="0.8" filter="url(#soft)"/><path d="M404,362q10,-8 19,0" stroke="#fffde8" stroke-width="4.6" fill="none" stroke-linecap="round" opacity="0.9"/><path d="${td}" fill="none" stroke="#000" stroke-width="16" opacity="0.6" filter="url(#soft)"/></g><path d="${td}" fill="none" stroke="#050403" stroke-width="7"/><path d="${td}" fill="none" stroke="#cfc48e" stroke-width="2.6"/>`);
+  // the two that press out past the cloth's edge
+  A2.buboMass(C, [[396, 372], [412, 366], [420, 380], [404, 390]], [[408, 380, 46, null]], { seed: 12 }); for (const [a, sd] of [[200, 5], [330, 11], [80, 17]]) A.veinTree(C, [408 + Math.cos(a / 57.3) * 45, 380 + Math.sin(a / 57.3) * 44], a + 180, 40, 4.4, { seed: sd, cols: ['#3e1424', '#a05058'], op: 0.9 }); C.raw('<ellipse cx="416" cy="366" rx="17" ry="14" fill="#f0e6a0" opacity="0.8" filter="url(#soft)"/>');
+  C.raw('</g>');
+  // him
+  const o = { at: [890, 552], scale: 1.32, mirror: true, hide: ['flask'] }, gN = [682, 414], R0 = A.fig(C, { torso: 22, head: 2 }, o, {}), e = R0.eye(), ln = [e[0] - 40, e[1] + 6], gF = [ln[0] + 4, ln[1] + 74], R = A.fig(C, { torso: 22, head: 2 }, o, { n: gN, f: gF }); PV.log('al_diagnosis', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} eye ${e.map(Math.round)}`); K.lit(C, () => R.draw(), { dx: -7, dy: 3, rim: '#f0e8b0' });
+  // the flap: the torn edge picked up on the probe's hook and turned back, its lining to us
+  const tp = [560, 236], u = (() => { const l = Math.hypot(gN[0] - tp[0], gN[1] - tp[1]); return [(gN[0] - tp[0]) / l, (gN[1] - tp[1]) / l]; })(); C.raw('<g transform="translate(-6,-64)">'); { const d = smooth([[346, 344], [364, 306], [410, 276], [480, 262], [548, 280], [574, 302], [558, 316], [534, 308], [514, 326], [490, 316], [466, 334], [436, 318], [404, 330], [376, 326]], true, 0.6); C.raw(`<path d="${d}" fill="#0c0907" stroke="${INK}" stroke-width="6"/><path d="${d}" fill="#30281e" stroke="#e8dca0" stroke-width="3"/>`); for (const q of [[[384, 320], [430, 292], [548, 296]], [[430, 312], [480, 296], [554, 303]], [[366, 322], [410, 286], [510, 274]]]) C.raw(`<path d="${smooth(q, false)}" stroke="#0a0705" stroke-width="7" fill="none" opacity="0.8"/><path d="${smooth(q.map(p => [p[0], p[1] - 5]), false)}" stroke="#8a7a58" stroke-width="2.2" fill="none" opacity="0.6"/>`); } C.raw('</g>');
+  const ST = { col: '#9aa0a2', dark: '#1e2224', lite: '#ffffff', w: 3, lx: -1 }; A.tube(C, [[gN[0] + u[0] * 70, gN[1] + u[1] * 70], [(gN[0] + tp[0]) / 2, (gN[1] + tp[1]) / 2], tp, [tp[0] - 14, tp[1] - 8], [tp[0] - 20, tp[1] - 24]], 12, 6, ST); A.tube(C, [[gN[0] + u[0] * 74, gN[1] + u[1] * 74], [gN[0] - u[0] * 34, gN[1] - u[1] * 34]], 18, 15, { col: '#7a5230', dark: '#20120a', lite: '#e0a870', w: 3.4, lx: -1 });
+  // the lens: brass rim, glass, handle down into his fist
+  A.tube(C, [[ln[0], ln[1] + 34], [gF[0], gF[1] + 26]], 12, 14, { col: '#b8862e', dark: '#33210a', lite: '#fff0b0', w: 3.2 }); C.raw(`<ellipse cx="${f(ln[0])}" cy="${f(ln[1])}" rx="31" ry="36" fill="#dcecdc" opacity="0.42"/><ellipse cx="${f(ln[0])}" cy="${f(ln[1])}" rx="31" ry="36" fill="none" stroke="${INK}" stroke-width="14"/><ellipse cx="${f(ln[0])}" cy="${f(ln[1])}" rx="31" ry="36" fill="none" stroke="#c0903a" stroke-width="8"/><path d="M${f(ln[0] - 18)},${f(ln[1] - 8)}q5,-17 20,-18" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9"/>`);
+  R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

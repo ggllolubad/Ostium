@@ -1,56 +1,26 @@
 'use strict';
-// Buboes Burst (al_buboes_burst). Chain: the sick foes stand in a line, swollen with buboes -> the swellings ripen
-// together and break together: on every foe each bubo splits and bursts, spraying yellow-green pus out from the cloak
-// in heavy beading tongues and flung drops -> the alchemist, near them at the left, turns his face aside and claps his
-// sleeve over his nose and mouth (Every foe takes 1, plus 2 per Toxin on it). Stance NOSE (2nd and last; Stink Pot is
-// the first): from the thighs up here (Stink Pot is a full figure), turned half away, sleeve over the nose, far arm low.
-// Anchors: the floor line y = 600; the foes stand on it; every bubo sits ON a foe's drawn front or back edge (A.frontAt,
-// the edge point at the bubo's height, its outward normal), so it bulges the silhouette, and its burst starts at the
-// bubo's own crown and sprays along that normal; the alchemist's near fist is solved onto his own nose.
-// Layers: the foes, far first -> each foe's buboes (domes over the edge) -> foe eyes -> the bursts (tongues, drops)
-// -> pus runs on the cloaks -> the alchemist -> his near forearm again over his face -> foe eyes again.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+// Buboes Burst (B+ pass 2026-12-22). A pest-house ward. One great foe, side on, its back arched: up its neck, shoulder and back the swellings,
+// no two of a size, go all at once -> the gouts take the two others across the aisle: one flings its arm over its eyes, one is spun away.
+// At our end he turns his back on it under a raised corner of his cloak.
+// Layers: ward -> two foes -> gouts -> great foe -> swellings -> him -> cloak -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_buboes_burst', { land: [740, 260] });
-  P.inkDefs(C);
-  const floorY = 600, dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const PUS = { body: '#c8b830', core: '#fff6b0', shade: '#5a5008', foam: '#e8e090' };
-  const FD = [[1010, 440, 'stand'], [560, 450, 'stand'], [785, 470, 'recoil']];
-  const FS = FD.map(([x, h, pose]) => { P.ground(C, x, 180, floorY + 4, 0.45); const F = hy.foe(C, pose, { at: [x, floorY + 10], h }); A.foeEyes(C, F); return F; });
-  // a bubo: the cloak swollen tight over a lump at its edge (the foe's own dark cloth, stretched shiny, a lit rim
-  // where the light catches the swell); burst open at its crown: a torn ring of raw yellow round a dark core
-  const bubo = (F, q, n, rr) => { const c = [q[0] + n[0] * rr * 0.35, q[1] + n[1] * rr * 0.35], t = [-n[1], n[0]], pts = [];
-    for (let i = 0; i <= 12; i++) { const a = Math.PI * i / 12, w = Math.cos(a), h = Math.sin(a); pts.push([c[0] + t[0] * rr * 1.25 * w + n[0] * rr * 0.75 * h - n[0] * rr * 0.4, c[1] + t[1] * rr * 1.25 * w + n[1] * rr * 0.75 * h - n[1] * rr * 0.4]); }
-    { const gi = 'bw' + C.id_(), l0 = [c[0] - n[0] * rr * 0.4, c[1] - n[1] * rr * 0.4], l1 = [c[0] + n[0] * rr * 0.5, c[1] + n[1] * rr * 0.5]; C.def(`<linearGradient id="${gi}" gradientUnits="userSpaceOnUse" x1="${f(l0[0])}" y1="${f(l0[1])}" x2="${f(l1[0])}" y2="${f(l1[1])}"><stop offset="0" stop-color="#1e1a16"/><stop offset="0.6" stop-color="#4a2a3a"/><stop offset="1" stop-color="#7a4a58"/></linearGradient>`);
-    C.raw(`<path d="${smooth(pts, false, 0.6)}Z" fill="url(#${gi})" stroke="${INK}" stroke-width="2.6"/>`); }
-    const rim = pts.slice(3, 10); C.raw(`<path d="${smooth(rim, false, 0.6)}" stroke="#d8d0a8" stroke-width="3" fill="none" opacity="0.85"/><path d="${smooth(pts.slice(4, 8).map(q => [q[0] - n[0] * 6, q[1] - n[1] * 6]), false, 0.6)}" stroke="#8a8268" stroke-width="5" fill="none" opacity="0.5"/>`);
-    const crown = [c[0] + n[0] * rr * 0.32, c[1] + n[1] * rr * 0.32], op = [], ang = Math.atan2(t[1], t[0]) * 180 / Math.PI;
-    for (let i = 0; i < 10; i++) { const a = Math.PI * 2 * i / 10, k = 1 + (i % 2 ? 0.25 : -0.1); op.push([crown[0] + t[0] * Math.cos(a) * rr * 0.62 * k + n[0] * Math.sin(a) * rr * 0.28 * k, crown[1] + t[1] * Math.cos(a) * rr * 0.62 * k + n[1] * Math.sin(a) * rr * 0.28 * k]); }
-    C.raw(`<path d="${smooth(op, true, 0.4)}" fill="#6a2a3a" stroke="${INK}" stroke-width="2"/><ellipse cx="${f(crown[0])}" cy="${f(crown[1])}" rx="${f(rr * 0.42)}" ry="${f(rr * 0.17)}" fill="#e0d050" transform="rotate(${f(ang)} ${f(crown[0])} ${f(crown[1])})"/><ellipse cx="${f(crown[0])}" cy="${f(crown[1])}" rx="${f(rr * 0.2)}" ry="${f(rr * 0.08)}" fill="#3a2a06" transform="rotate(${f(ang)} ${f(crown[0])} ${f(crown[1])})"/>`);
-    return { c, crown }; };
-  const B = [];
-  FS.forEach((F, i) => { const hs = [[F.head[1] + 140, false, 44], [F.head[1] + 290, false, 36]];
-    for (const [y, back, rr] of hs) { const e = A.frontAt(F, y, back); if (!e) continue; B.push(Object.assign(bubo(F, e.p, e.n, rr), { n: e.n, rr, F })); } });
-  FS.forEach(F => A.foeEyes(C, F));
-  // the bursts: pus sprayed out of each opening in a cone along its normal: three short jets that thin to a thread
-  // and end in a bead, a scatter of drops of uneven size (bigger near, smaller far), a fine mist at the edges
-  for (const b of B) { const a0 = Math.atan2(b.n[1], b.n[0]) - 0.15, L = b.rr * 3.6;
-    for (let k = 0; k < 3; k++) { const aa = a0 + (k - 1) * 0.35 + (r() - 0.5) * 0.15, d = L * (0.5 + r() * 0.35), u = [Math.cos(aa), Math.sin(aa)], p1 = [b.crown[0] + u[0] * d * 0.5, b.crown[1] + u[1] * d * 0.5], p2 = [b.crown[0] + u[0] * d, b.crown[1] + u[1] * d + d * 0.12];
-      A.ribbon(C, [b.crown, p1, p2], b.rr * 0.3, 2.5, { body: PUS.body, core: PUS.core, shade: PUS.shade }); A.bead(C, [p2[0] + u[0] * 8, p2[1] + u[1] * 8 + 3], 4 + r() * 3, u, PUS); }
-    for (let k = 0; k < 9; k++) { const aa = a0 + (r() - 0.5) * 1.3, d = L * (0.35 + r() * 0.9), q = [b.crown[0] + Math.cos(aa) * d, b.crown[1] + Math.sin(aa) * d + d * d * 0.0015]; A.bead(C, q, Math.max(2, 7 - d / L * 4 + r() * 2), [Math.cos(aa), Math.sin(aa) + 0.2], PUS); }
-    let ms = ''; for (let k = 0; k < 10; k++) { const aa = a0 + (r() - 0.5) * 1.7, d = L * (0.6 + r() * 0.7); ms += `<circle cx="${f(b.crown[0] + Math.cos(aa) * d)}" cy="${f(b.crown[1] + Math.sin(aa) * d)}" r="${f(1 + r() * 1.6)}" fill="${PUS.body}" opacity="0.8"/>`; }
-    C.raw(ms); }
-  // pus running down the cloaks from the lower bursts
-  for (const b of B) { const q = [b.crown[0] - b.n[0] * 6, b.crown[1] + b.rr * 0.2], L = 26 + r() * 14; C.raw(`<path d="M${f(q[0] - 6)},${f(q[1])}C${f(q[0] - 5)},${f(q[1] + L * 0.5)} ${f(q[0] - 9)},${f(q[1] + L)} ${f(q[0])},${f(q[1] + L + 8)}C${f(q[0] + 9)},${f(q[1] + L)} ${f(q[0] + 4)},${f(q[1] + L * 0.5)} ${f(q[0] + 5)},${f(q[1])}Z" fill="${PUS.body}" stroke="${INK}" stroke-width="1.6"/><path d="M${f(q[0] - 2)},${f(q[1] + L * 0.4)}l0,${f(L * 0.4)}" stroke="${PUS.core}" stroke-width="1.6" opacity="0.8"/>`); }
-  // the alchemist at the left, from the thighs up, turned half away, his sleeve over his nose
-  const scale = 1.2, base = { torso: -12, head: 26 }, o = { at: [170, 640], scale, hide: ['flask'], hand: 'hand_n' };
-  const R0 = A.hero(C, base, o), hip = R0.J('pelvis'), nose = R0.nose();
-  const bf = A.reach(C, base, 'f', [hip[0] - 40, hip[1] + 40], o, { ua: [-120, 180, 4], fa: [-150, 60, 4] });
-  const bn = A.reach(C, bf.pose, 'n', [nose[0] - 6, nose[1] + 18], Object.assign({ bend: [-170, 0] }, o), { ua: [-180, 60, 3], fa: [-170, 40, 3] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  R.put();
-  R.over(['forearm_n', 'hand_n']);
-  FS.forEach(F => A.foeEyes(C, F));
-  require('fs').appendFileSync(dbg, `buboes bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} nose ${nose.map(Math.round)} n ${B.length}\n`);
+  const C = hy.card('al_buboes_burst', { land: [640, 260] }), c = A2.pestWard(C), L = [900, 120], lit = '#e8e8a0', S = (x, z, o) => { const p = c.P(x, 0, z), k = c.s(z) * 1.8 / 490; A2.shadow(C, p[0], p[1], 110 * k, 14 * k); return E3.stand(C, p, k, Object.assign({ L, lit, glow: 0.3 }, o)); };
+  S(1.12, 2.6, { bend: [0, 6, 18, 44, 62], face: -1, head: 22, eyes: 'wide', seed: 4, near: { el: [-52, -190], wr: [-112, -262], hand: 'open', sh: [22, -254] }, far: { el: [126, -210], wr: [170, -140], hand: 'open', sh: [70, -250] } });
+  S(1.5, 2.05, { bend: [-30, -10, 10, 44, 70], face: 1, head: 24, eyes: 'wide', seed: 9, near: { el: [30, -170], wr: [96, -120], hand: 'open', sh: [26, -250] } });
+  // the great one, facing left, thrown back
+  const F = { spine: [[500, 700], [510, 580], [532, 460], [534, 350], [492, 286]], k: 1.32, face: -1, head: -8, L, lit, eyes: 'wide', seed: 6, glow: 0.32, nearTop: true, near: { el: [398, 474], wr: [458, 402], hand: 'open', sh: [520, 392] }, far: { el: [420, 440], wr: [350, 520], hand: 'open', sh: [470, 380] } }, M = PV.cloakAt(C, F);
+  PV.halo(C, [580, 330], 320, 0.4, '#d8dc98');
+  const Q = (i, o) => M.at(i, o); PV.cloak(C, F);
+  const tear = [Q(27.2, -0.7), Q(26, -1.0), Q(23, -1.0), Q(19, -1.0), Q(15.4, -0.98), Q(14, -0.78), Q(15.6, -0.6), Q(17.4, -0.62), Q(18.4, -0.4), Q(20.6, -0.44), Q(21.6, -0.26), Q(23.4, -0.42), Q(24.6, -0.36), Q(25.6, -0.52)], N = (i, o, dx, dy) => { const p = Q(i, o); return [p[0] + dx, p[1] + dy]; };
+  const LM = [[...N(15.6, -0.8, 2, 0), 24, null], [...N(20.6, -0.5, -6, 8), 27, null], [...N(18.8, -0.84, 10, 6), 43, 4], [...N(26.6, -0.5, 0, -8), 25, null], [...N(23.6, -0.76, 14, -14), 72, -40], [...N(24, -0.4, -10, 4), 21, null], [...N(18, -0.5, 0, 16), 16, null], [...N(16.6, -0.62, 0, 8), 13, null]];
+  const G = { body: '#c4b450', lite: '#fbf4b4', deep: '#4a3e10' }; A2.buboMass(C, tear, LM, { seed: 4 }); const O = i => [LM[i][0], LM[i][1]], pt = (i, k) => [LM[i][0] + Math.cos(LM[i][3] / 57.3) * LM[i][2] * k, LM[i][1] + Math.sin(LM[i][3] / 57.3) * LM[i][2] * k];
+  A2.openSide(C, O(2), LM[2][2] * 0.92, LM[2][3], { seed: 5 }); A2.openSide(C, O(4), LM[4][2] * 0.92, LM[4][3], { seed: 8 });
+  A2.spew(C, pt(4, 0.3), [850, 316], 170, { seed: 5, sag: 62, w0: 47, tear: 14, drops: 46, ...G }); A2.spew(C, pt(2, 0.34), [880, 500], 96, { seed: 8, sag: 46, w0: 27, tear: 12, drops: 26, ...G });
+  A.gobs(C, [[640, 150, 11, -1.2, 1.5], [604, 120, 7, -1.5, 1.6], [676, 104, 8, -1, 1.5], [720, 80, 5, -0.7, 1.4], [566, 168, 6, -2, 1.5], [936, 230, 9, 0.6, 1.6], [960, 420, 8, 0.4, 1.5], [840, 420, 7, 1.2, 1.5]], G); 
+  // him, near us, his back to it, the cloak dragged up between
+  const o = { at: [150, 600], scale: 1.08, mirror: true, hide: ['flask'] }, gN = [282, 214], R = A.fig(C, { torso: -2, head: 24 }, o, { n: gN }); PV.log('al_buboes', `dn ${R.dn} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} el ${R.J('forearm_n').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#e8ecb0' });
+  const W = A2.drape(C, [[284, 202], [306, 224], [318, 330], [330, 470], [342, 640], [150, 640], [160, 520], [178, 430], [206, 350], [250, 268]], [[[286, 218], [276, 340], [258, 480], [246, 640]], [[294, 222], [298, 350], [292, 500], [296, 640]], [[274, 232], [236, 350], [206, 470], [196, 640]]], { seed: 5 }); W.clip(() => A.gobs(C, [[320, 372, 8, 1.4, 1.6], [326, 440, 6, 1.5, 1.8], [308, 300, 6, 1.4, 1.5]], G));
+  R.top(['hand_n']);
   return C.svg();
 };
