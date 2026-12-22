@@ -1,7 +1,4 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
-bulwark	bw_k_bar_the_door	B+	Stock burst hides the blade's edge; show the cleaver biting into the bar with splinters, and set the door in a wall.	todo
-bulwark	bw_knock_off_the_scale	B+	Scale flakes look like leaves round a grey window; show thick crusty rust or ice breaking off under a clear fist or hammer blow.	todo
-bulwark	bw_undying_watch	B+	Lower jaw is offset and too large, as if from another skull; seat it at the hinge and add bone texture.	todo
 bulwark	bw_winter_vigil	B+	Flames are flat white paper leaves; give them a warm core and glow lighting the wax.	todo
 duelist	du_all_in	B+	Lunge ends in a tiny stab; show the blade driven through and the robe folding round it.	todo
 duelist	du_bloodmist	B+	Cup reads as a bucket; show fingers round its stem or base, and let blood spatter unevenly rather than in single blots.	todo

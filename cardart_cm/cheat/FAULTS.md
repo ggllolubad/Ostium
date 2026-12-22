@@ -102,3 +102,4 @@ The Alchemist's bare elbow standing upright out of its cuff reads as crude: when
 ## 13. Foes with weapons (2026-12-22, urgent batch 2)
 - `require('./parts_x2').foe(C, spine, k, face, o)` = PV.cloak + M.arm / M.cleaver / M.sword / M.axe, the fist always over the handle. Weapon up or out to the side; never hanging in front of the lap, and its blade never over another foe's face.
 - Ten of thirteen first drafts had the hero at the left: turn some with PV.flipCard(C) last (nothing with writing on it).
+No sharp three-stroke zigzag in any crack, scratch or highlight (sig rune); no pale pointed hood on a small figure, above all near flames (2026-12-22).

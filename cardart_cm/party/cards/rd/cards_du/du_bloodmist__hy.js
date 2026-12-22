@@ -1,38 +1,15 @@
 'use strict';
-// Blood Cup. Chain: the duelist grips the clay cup (the card's own) round its waist, full of blood, and flings it out
-// at the foes' line, low in a crouch, in one upward sweep -> the blood leaves the cup's tipped mouth as one flung sheet,
-// wide and heavy at the lip, that tears into three tongues, one toward each foe, each thinning and breaking into a
-// few drops -> each lands on a foe's front, splashing and running down it (Bleed on every foe; the fuller the cup, the more).
-// Anchor: his fist (rig hand box): the cup's traced waist sits in it, so the fingers close over the waist. The sheet
-// starts across the traced mouth's full width (the two ends of its ellipse, trace/du_bloodmist.json) and each tongue
-// ends on a foe's own outline (D.onFoe).
-// Layers: far foes, near foe, cup (wet inside), hero (fist over the waist), splashes on the foes, the sheet and its drops.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Blood Cup (batch du-b1, 2026-12-22). A lord's banquet hall by night, the table laid. He has thrown a jewelled cup of blood across it, fingers round the stem -> it leaves the cup in one torn fan, ragged sheet, gobs, mist -> into the eyes of three armed guests, who fling up arms.
+// Anchor: the fan of blood. Layers: hall -> foes -> table -> him, cup -> blood.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), G = require('../parts_al3'), T = require('../parts_du3'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_bloodmist', { land: [760, 300] });
-  const F2 = hy.foe(C, 'recoil', { at: [690, 548], h: 360, back: true });
-  const F3 = hy.foe(C, 'stand', { at: [1020, 540], h: 350, back: true });
-  const F1 = hy.foe(C, 'recoil', { at: [850, 612], h: 450 });
-  P.ground(C, 300, 220); P.ground(C, 880, 140);
-  const pose = { torso: 30, head: -24, thigh_n: -80, shin_n: 110, thigh_f: 30, shin_f: 30, upperarm_n: -72, forearm_n: -10, hand_n: -48, upperarm_f: -60, forearm_f: -90, cape: -60 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [300, 470], scale: 0.98, hide: ['rapier'], hand: 'hand_n' });
-  const id = 'du_bloodmist', T = D.feats(id), wl = T.lines.waist, waistI = [(wl[0][0] + wl[1][0]) / 2, wl[0][1]], mo = T.regions.mouth;
-  const mouthI = [mo.reduce((s, q) => s + q[0], 0) / mo.length, mo.reduce((s, q) => s + q[1], 0) / mo.length];
-  const hb = R.bbox('hand_n'), fist = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2], G = D.grip(R), L = 112;
-  let pin;
-  K.lit(C, () => { pin = D.hold(C, R, 'n', id, waistI, mouthI, L, { at: fist, off: 14 });
-    // the inside of the cup, wet dark red where the blood has just left it (in the traced mouth)
-    D.inImg(C, waistI, fist, pin.a, pin.s, C2 => { const d = 'M' + mo.map(q => `${f(q[0])},${f(q[1])}`).join('L') + 'Z', c = mouthI;
-      C2.raw(`<path d="${d}" fill="#4a0604"/><path d="${d}" fill="#8a120a" transform="translate(${f(c[0])},${f(c[1] + 22)}) scale(0.82,0.62) translate(${f(-c[0])},${f(-c[1])})"/><path d="M${f(c[0] - 230)},${f(c[1] - 30)}Q${f(c[0] - 120)},${f(c[1] - 66)} ${f(c[0] + 20)},${f(c[1] - 70)}" fill="none" stroke="#f0c0b4" stroke-width="16" stroke-linecap="round" opacity="0.7"/>`); });
-    R.draw(); });
-  // the throw: one sheet of blood leaves the mouth across its whole traced width (the mouth ellipse's two ends, on the
-  // card), heavy at the lip, and tears into three tongues, one toward each foe, each breaking into drops short of it
-  const rimC = mo.map(q => pin.at(q)), mc = pin.at(mouthI), ax = D.norm([mc[0] - fist[0], mc[1] - fist[1]]), nx = [-ax[1], ax[0]];
-  const prj = q => (q[0] - mc[0]) * nx[0] + (q[1] - mc[1]) * nx[1], eA = rimC.reduce((b, q) => (prj(q) < prj(b) ? q : b)), eB = rimC.reduce((b, q) => (prj(q) > prj(b) ? q : b));
-  const [A, B] = eA[1] < eB[1] ? [eA, eB] : [eB, eA];   // A: the upper end of the lip, B: the lower
-  const hits = [[F3, 0.62, 78], [F1, 1, 62], [F2, 0.7, 30]].map(([F, k, lift]) => ({ p: D.onFoe(F, F.chest[1] + 4, 0.3), k, lift }));
-  // where each lands: the splash on that foe's front and the runs down it
-  for (const h of hits) P.blood(C, [h.p[0] + 4, h.p[1] + 4], 11 * h.k + 5, { runs: 2, run: 64 * h.k + 18, fleck: 4 });
-  D.sheet(C, A, B, ax, hits, { reach: 0.8, drops: 3 });
+  const C = hy.card('du_bloodmist', { land: [760, 230] }), L = [420, 180], lit = '#ffd49a'; G.feastHall(C);
+  const F = (s, k, o) => Y.foe(C, s, k, -1, Object.assign({ L, lit, eyes: 'wide', glow: 0.14, rimW: 4 }, o));
+  { const M = F([[728, 560], [722, 470], [714, 380], [700, 306], [690, 262]], 0.62, { seed: 3, head: -6 }); M.sword([734, 320], [780, 280], [768, 214], -76, 120, 8); }
+  { const M = F([[1052, 560], [1048, 470], [1040, 390], [1024, 312], [1012, 270]], 0.64, { seed: 7, head: -4 }); M.arm([1000, 330], [960, 372], [958, 306], 'open', true); M.cleaver([1056, 330], [1100, 290], [1086, 226], -80, 1, 0.9); }
+  { const M = F([[886, 640], [884, 520], [880, 410], [870, 316], [858, 262]], 0.8, { seed: 5, head: -12 }); M.arm([842, 350], [788, 392], [772, 322], 'open', true); M.axe([914, 340], [962, 270], [940, 190], -104, 96, 66, 1, 90); }
+  G.feastTable(C, 470, 560); G.candleBranch(C, [640, 520], 0.8); G.loaf(C, [512, 530], 44); G.fowlDish(C, [900, 536], 0.8);
+  const g = [452, 212], a = -14, o = { at: [252, 372], scale: 1.02, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 16, head: 2, cape: 44, sash: 24 }, o, { n: g, f: [84, 300], feet: { n: [360, 660], f: [150, 660] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 4, rim: '#ffd49a' });
+  const cup = T.goblet(C, g, a, 0.96); R.top(['hand_n']); T.bloodFan(C, cup.c, [[[700, 214], 40], [[866, 214], 58], [[1010, 258], 34]]);
   return C.svg();
 };

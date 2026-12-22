@@ -267,7 +267,7 @@
 "bw_grit_your_teeth": "out/bw/bw_grit_your_teeth.jpg",
 "bw_hot_rivet": "out/bw/bw_hot_rivet.jpg",
 "bw_iron_maiden": "out/bw/bw_iron_maiden.jpg",
-"bw_k_bar_the_door": "out/foe_all/bw_k_bar_the_door.jpg",
+"bw_k_bar_the_door": "out/bw/bw_k_bar_the_door.jpg",
 "bw_martyrdom": "out/bw/bw_martyrdom.jpg",
 "bw_numbing_cold": "out/bw/bw_numbing_cold.jpg",
 "bw_pine_and_iron": "out/bw/bw_pine_and_iron.jpg",
@@ -454,5 +454,7 @@
 "bw_k_scourge": "out/bw/bw_k_scourge.jpg",
 "bw_welded_barbs": "out/bw/bw_welded_barbs.jpg",
 "bw_rose_of_iron": "out/bw/bw_rose_of_iron.jpg",
-"bw_stand_fast": "out/bw/bw_stand_fast.jpg"
+"bw_stand_fast": "out/bw/bw_stand_fast.jpg",
+"bw_undying_watch": "out/bw/bw_undying_watch.jpg",
+"bw_knock_off_the_scale": "out/bw/bw_knock_off_the_scale.jpg"
 }
