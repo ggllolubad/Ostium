@@ -14099,7 +14099,7 @@
 "arch": "executioner"
 },
 "du_condemned": {
-"name": "Noose",
+"name": "Snare",
 "cost": 1,
 "rarity": "U",
 "target": "all_enemies",
@@ -23542,7 +23542,7 @@
 }
 ]
 },
-"flavour": "Tie the knot. Tie it again. Now it is two knots.",
+"flavour": "Break it in two. Now there are two of it.",
 "note": "The Hexweaver loops a second cord over the first round a poppet's neck.",
 "arch": "doomsayer+mirrorhex"
 },
@@ -42750,7 +42750,7 @@
 }
 ]
 },
-"flavour": "The white rag was his. She burned it.",
+"flavour": "The white rag was his. She cut it down.",
 "note": "The Duelist's point rests at a kneeling foe's throat; her off hand lets a burning white rag fall.",
 "arch": "core"
 },
@@ -51431,7 +51431,7 @@
 ],
 "cat": "physical",
 "art": "pv_lined_up",
-"flavour": "Hooked forward, stumbling, square in his sights.",
+"flavour": "Stumbling forward, square in his sights.",
 "note": "A foe dragged forward by a bill-hook stumbles straight into his line of fire.",
 "arch": "billman and hexweaver",
 "hit": [
