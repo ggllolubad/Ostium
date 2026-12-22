@@ -1,38 +1,21 @@
 'use strict';
-// Infill. Funnel aimed from the chest in both hands. Chain: the foe carries three inks brushed in a ring on its
-// breast, with gaps between them -> the elementalist levels his funnel at it by its hook, spout forward -> three thin
-// threads of the missing inks arc out of the spout -> each falls into one gap, filling the ring to six (apply each course
-// it lacks).
-// Anchors: the funnel hangs from his far fist by its hook; the jets start at its spout (the funnel's image point); the ring
-// and every dab are set on the foe's measured breast and clipped to its cloak.
-// Layers: foe; ring (in the foe); hero; funnel; his fist over the hook; per ink: its dab, then its jet.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_fill_the_gaps', C = hy.card(id, { land: [640, 320], course: 'void' });
-  P.inkDefs(C);
-  const o = { hide: ['sign', 'book'], hand: 'hand_f' }, base0 = { torso: 10, head: -6, upperarm_f: -70, forearm_f: 4, thigh_n: -20, shin_n: 22, thigh_f: 18, hand_n: 30 };
-  // his far fist holds the funnel's hook; his near palm steadies the cone from beneath (a point of the funnel's own image)
-  const g0 = EL.hero(C, base0, [220, 490], 1.05, o).grip(), cone0 = P.pinAt([970, 40], g0, -100, 0.2, [560, 470]);
-  const base = EL.reachPt(C, base0, [220, 490], 1.05, o, '_n', R0 => R0.palm(), [cone0[0] - 4, cone0[1] + 14], { sh: [-80, 10], el: [20, 120] }).pose;
-  const R = EL.hero(C, base, [220, 490], 1.05, o), g = R.grip();
-  // the funnel by its hook, turned on its side so its spout points at the foe
-  const s = 0.2, hk = [970, 40], fa = -100, F0 = q => P.pinAt(hk, g, fa, s, q), spout = F0([640, 1110]);
-  const F = hy.foe(C, 'stand', { at: [spout[0] + 320, 606], h: 540 });
-  // the ring: set on the foe's measured breast, its radius from the breast's own width; the three inks it already
-  // wears, with a gap between each
-  const c = EL.onFoe(F, 0.56, 0.5), rr = EL.foeWidth(F, 0.56) * 0.34, ring = ['fire', 'void', 'frost', 'toxin', 'lightning', 'water'], pts = [];
-  EL.inFoe(C, F, () => ring.forEach((cs, i) => { const a = -Math.PI / 2 + i * Math.PI / 3, q = [c[0] + Math.cos(a) * rr, c[1] + Math.sin(a) * rr * 0.95]; pts.push(q); if (i % 2) return; const t = a + Math.PI / 2 + (C.r() - 0.5) * 0.6;
-    EL.inkStroke(C, [[q[0] - Math.cos(t) * 20, q[1] - Math.sin(t) * 20], q, [q[0] + Math.cos(t) * 20, q[1] + Math.sin(t) * 20]], 17 + i * 2, cs, { drips: 1 }); }));
-  P.ground(C, 280, 150, 600);
-  R.put();
-  EL.pin(C, id, hk, g, fa, s, { filter: 'url(#fig)' });
-  R.over(['hand_f', 'hand_n']);
-  // the three missing inks leave the spout together and part: each a thin jet that swells, turns over and comes down in
-  // its own gap as a fresh wet dab (in the foe), a drop or two shed on the way; none is an even thread
-  [1, 3, 5].forEach((i, j) => { const cs = ring[i], q = pts[i], s0 = [spout[0] + 2, spout[1] + (j - 1) * 2], lift = [70, 38, 6][j], arc = [];
-    for (let k = 0; k <= 7; k++) { const t = k / 7; arc.push([s0[0] + (q[0] - s0[0]) * t, s0[1] + (q[1] - s0[1]) * t - Math.sin(Math.PI * t) * lift]); }
-    EL.glow(C, q, 30, cs, 0.8); EL.inFoe(C, F, () => EL.inkBlot(C, q, 11, cs, { runs: 1 }));
-    EL.sling(C, arc, [7.5, 6.5, 8][j], cs, { seed: 2 + j * 2, fingers: 2, twist: [0.3 + j * 0.14], tail: 0.3 });
-    const dq = arc[4 + (j % 2)]; EL.drop(C, [dq[0] + 6, dq[1] + 16 + j * 3], [3.5, 2.6, 3][j], cs, [1, 0.8]); });
+// Infill (repair 2026-12-22). A glazier's shop: the foe stands leaded up like a church window from neck to hem, five of its panes already alight, each with another course -> he sets the sixth and last piece, of his own course,
+// into the one gap left over its breast and presses it home with the flat of his hand -> light runs out along the leads from it.
+// Anchor: the empty pane's four corners on the foe's cloak; the piece is that same shape. Layers: shop -> foe -> leads and panes -> last piece -> its light -> him -> hand on the piece.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_fill_the_gaps', { land: [640, 370], course }), cl = M.CC[course][3], c = E4.glazier(C, {}), k = 1.12, rest = M.COURSES.filter(x => x !== course);
+  PV.halo(C, [740, 330], 360, 0.5, '#e0d8c0'); const F = PV.cloak(C, { spine: [[742, 616], [742, 520], [736, 420], [730, 330], [726, 280]], w: [128, 118, 112, 112, 46], k, face: -1, head: -6, L: [480, 160], lit: '#d8d4c4', eyes: 'wide', seed: 5, glow: 0.24, far: { el: [566, 470], wr: [560, 560], hand: 'open' }, near: { el: [908, 460], wr: [930, 556], hand: 'open' } });
+  const rows = [1, 8, 14.5, 21, 27], cols = [-1.02, -0.36, 0.3, 1.02], hole = '2,2', lit = { '3,1': rest[0], '2,0': rest[1], '1,1': rest[2], '0,2': rest[3], '1,0': rest[4] }, pane = E4.leaded(C, F, rows, cols, lit, { k: 0.95, hole, seed: 7 });
+  const q = pane(2, 2), m = [0, 1].map(i => q.reduce((a, p) => a + p[i], 0) / 4); E.eyes(C, F, k);
+  // light runs out along the leads round the gap
+  M.light(C, course, m, 170, 0.9); { const col = course === 'void' ? '#a874f0' : M.CC[course][0], d = [q, pane(3, 2), pane(2, 1), pane(1, 2)].map(p => 'M' + p.map(e => e.map(f).join(',')).join('L') + 'Z').join(''); C.raw(`<path d="${d}" fill="none" stroke="${col}" stroke-width="16" opacity="0.6" filter="url(#soft)"/><path d="${d}" fill="none" stroke="${M.CC[course][1]}" stroke-width="3" opacity="0.85"/>`); }
+  (C._foes = C._foes || []).push(F.outline); M.hit(C, course, [m[0] + 6, m[1] + 4], 62, { dir: [1, 0.3], avoid: F.eyesAt, seed: 6 });
+  const t = -11 * Math.PI / 180, pc = q.map(p => { const x = (p[0] - m[0]) * 0.98, y = (p[1] - m[1]) * 0.98; return [m[0] - 20 + x * Math.cos(t) - y * Math.sin(t), m[1] + 6 + x * Math.sin(t) + y * Math.cos(t)]; }), lx = pc.slice().sort((a, b) => a[0] - b[0]).slice(0, 2), g = [(lx[0][0] + lx[1][0]) / 2, (lx[0][1] + lx[1][1]) / 2 + 12];
+  const R = M.mage(C, { torso: 8, head: 2 }, { at: [286, 660], scale: 1.36, course, legs: null }, { n: { to: [g[0] - 8, g[1]], grip: 84, bend: 1, len: 1.05 }, f: { to: [392, 610], grip: 20, bend: 1, len: 1 } });
+  R.draw({ near: false }); 
+  R.eye(); C.raw(`<path d="M${pc.map(e => [e[0] + 6, e[1] + 9].map(f).join(',')).join('L')}Z" fill="#000" opacity="0.55" filter="url(#soft)"/>`); E4.glassPane(C, pc, course); C.raw(`<path d="M${pc.map(e => e.map(f).join(',')).join('L')}Z" fill="none" stroke="#0a0806" stroke-width="5" stroke-linejoin="round"/><path d="M${pc.map(e => e.map(f).join(',')).join('L')}Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" opacity="0.8"/>`);
+  R.top('n'); R.veins('n');
   return C.svg();
 };
+module.exports.courses = true;

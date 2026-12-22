@@ -8,7 +8,7 @@ python3 - "$B" "$@" <<'PY'
 import sys, os
 from PIL import Image
 CM='/home/claude/cardart_cm'
-B=sys.argv[1]; ids=[k for k in sys.argv[2:] if os.path.exists(f'{CM}/out/{B}/_full/{k}.png')]
+B=sys.argv[1]; ids=[k for k in (a.replace('@','_') for a in sys.argv[2:]) if os.path.exists(f'{CM}/out/{B}/_full/{k}.png')]
 cols=1 if len(ids)==1 else 2; sc=1 if len(ids)==1 else 0.5
 W,H=int(1120*sc),int(612*sc)
 im=Image.new('RGB',(cols*W+(cols-1)*8,max(1,(len(ids)+cols-1)//cols)*(H+8)),'white')

@@ -45,3 +45,13 @@
 - parts_el3: `handFlick` (coin flick, thumb's side: forefinger a hook, thumb over it; thumb drawn without an outline at its root), `faceClip(C, Q, fn)` (matter going INTO a hood), `stamp` (flat disc, short dark handle; the old handSeal = toilet plunger), `decay` (pages: ink running, bites; two round bites = eyes),
   `squeeze` (uneven spurts, small in the middle), printPress `px` (platen's width).
 - A horn held level at his face = a trumpet: arm out, its point curling DOWN away from him. Glow under wax = soft patches, no lines (teeth).
+
+## parts_el4.js (batch el-2, 2026-12-22)
+- Void, crisp: `torn(C, q, { rim, jit })` any closed shape with a broken violet rim; `spurt` along a path; `shred`; `pressedVoid`. Thin and jagged = lightning: keep it wide, jit under 3. `grain` void is now a ragged blot.
+- Places (used once each): cooperage + cask, buildingSite (planks, front, boom), stoneDoor (leaf, glyph, lp), mosaicHall, mapRoom (chart, globe), millRace, transept + roseWindow, observatory, wetStreet, dressingChamber, readingRoom, glazier.
+- Things: glassJar (matter, glass) + jarLid, plumbBob, pulley, cord, lashing, cutGlyph, reedPen, inkStroke (a wet stroke of a course on cloth or iron), dividers, sluiceWheel, flood, shutter, beam, prism, pane, handMirror, oakDesk, arrow, openBook, steelC, leaded + glassPane.
+- Light on a figure: `lightMail(C, () => R.draw(), colours, from)` = scales of light; `onFig(C, () => R.draw(), paint)` = any paint, only on the figure. Draw the head again after lightMail.
+- Stances used: jar hugged, fist on lid; on a scaffold, hand just opened; shoulder to a door; pen fist raised; kneeling on a table, both fists down; at a wheel; hauling a shutter; prism held up by the far arm; looking on from up the street; mirror held out; one knee, book on it; pressing a pane in.
+- Wrong reads caught: a cut line with an even bright core = a glass rod (use inkStroke); chevrons on a lintel = teeth; wheel with pegs = ship's helm; square-paned wide window = shoji (use round panes); a prism held as a long bar = a book (show the three-cornered end);
+  a curved course between two shoulders = a necklace; beams that cross = rainbow smear (give each foe the petals on its own side); an ally's hand near a bent back (section 11): stand them apart, upright.
+- cam() returns `pt(q)`: never give a place a method of that name.
