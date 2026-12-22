@@ -1,0 +1,12 @@
+# Duelist (batch "du") cheat sheet (2026-12-21, repair batch 1)
+- Rig `duelist`, faces right (mirror: true = left), at = hips. At scale 1: head top y -308, near shoulder (13, -183), far shoulder (-34, -176), a fist reaches 165, ankle 278, sole 325. All bones exist, both arms and legs real.
+- Use parts_du2 `U.fit(C, 'duelist', pose, o, { n, f, feet: { n, f }, knee, heel, aimN, aimF, flip })`: both arms, both legs solved, blade aimed (deg). Shortfalls and wrists over 70 in /tmp/du.log. o.rot past 9 works here (leaps, falls);
+  the shared probe clamps it. R.top(['hand_n']) puts the fist back over a hilt; hide rapier and dagger and draw `U.rapier(C, fist, deg, length, { wet: [t0, t1], part })` for any length.
+- cape: positive lifts it behind him (62 = flying), sash likewise. Head reads well turned -8..14.
+- Wounds: `rent` (a cut laid open along a line, lips and wet inside) + `runs` (thin uneven runs: [x, y, length, width]; root them 5 px inside). Long even slits stacked read as smiles: slope them, keep them narrow, few runs of unequal length.
+- Liquids: a gush straight down with a strand each side = octopus or man with arms: throw it in one arc, gobs ahead of it, splash where it lands. `slopSheet` narrow at the lip does it.
+- Glass cup: flesh mound with paired marks = a face; blood level drawn as an ellipse. Creases fanned round its foot = insect legs (left out). Field furrows as waves = the sea: run them to a vanishing point. Cliffs in even courses = brick.
+- Fleam: brass case in the fist, stout shank, one side cutter; blood only on the point or the steel vanishes.
+- Things: cupGlass, basin, board (oblique plank, snap), ropeLine, frayed, trough, fleam, carcass, meatHook, slate, breath, frostGrass, persWall (receding wall), cobbles, plaster, lattice.
+- Places used once each: alley in rain, barber's shop, gorge with rope bridge, stable yard, slaughterhouse, rooftops, frosted field.
+- Stances used: follow-through on back foot, arm level (Lacerate); bent behind a bench; landing on one knee, blade up; boot on trough, arm down to a collar; close crop, arm low forward; body flat out in the air; up from one knee, rising thrust.

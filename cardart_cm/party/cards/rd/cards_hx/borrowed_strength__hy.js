@@ -1,50 +1,17 @@
 'use strict';
-// Borrowed Strength. Chain: a foe lifted its arm to strike the Hexweaver -> the hex takes its might: the arm wastes
-// as she watches (thin, ash-grey, bony, sagging from the elbow, the hand gone limp and the cleaver dropping out of it)
-// -> the might pours out of the dangling fingers as a thick glowing current -> into the copper ewer she holds under it,
-// to be poured into a hero later ("You won't miss it. You won't be using it.").
-// Anchor: the foe's measured shoulder (hy.foe). The wasting arm is drawn from it (elbow raised forward, forearm hanging
-// from the elbow); the current starts at the arm's measured fingertips (X.witheredArm returns them) and falls into the
-// ewer's traced mouth (trace/hx__borrowed_strength.json), which is pinned under them; her near fist is solved onto the
-// ewer's traced handle and her far fist under its belly; the cleaver falls from the hand on the foe's side.
-// Layers: foe body (no stock arm) -> falling cleaver (behind the arm) -> wasting arm with its veins -> hero -> ewer ->
-// both fists redrawn over handle and belly -> the current (over the ewer's rim, ending inside the mouth) -> glows.
-const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), DK = require('../../dyn_kit'), { hy, f } = K;
+// Borrowed Strength (repair 2026-12-21). A spinning loft at evening. The hedge-witch draws the strength out of the foe's axe arm as red-gold sinew and winds it on her
+// spindle; the arm hangs slack and the axe slips from its fingers -> the thread's other end is already wound round the Bulwark's raised fist. Anchor: the spindle in her fists.
+// Layers: loft, wheel -> Bulwark, his fist wound -> foe, slack arm, axe -> her -> threads -> spindle -> her fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), U = require('../parts_du2'), X = require('../parts_hx2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('borrowed_strength', { land: [600, 250] }); P.inkDefs(C);
-  // the foe: standing at the right, its own arm drawn below as the wasting one
-  const Fo = hy.foe(C, 'stand', { at: [770, 612], h: 560 }), k = Fo.s;
-  const body = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.1);
-  const sh = X.lerp(Fo.shoulder, Fo.collar, 0.25), el = [sh[0] - 84 * k, sh[1] - 150 * k], wr = [el[0] - 12 * k, el[1] + 96 * k];
-  // the cleaver slipping out of the limp hand and falling (behind the arm, tumbling edge down)
-  const cu = X.norm([0.55, 1]);
-  X.steelCleaver(C, [wr[0] + 92 * k, wr[1] + 150 * k], cu, 1, k * 1.05);
-  for (const dx of [-10, 6, 20]) C.raw(`<path d="M${f(wr[0] + 96 * k + dx)},${f(wr[1] + 100 * k)}l${f(-4)},${f(-34)}" stroke="${C.pal[3]}" stroke-width="2" opacity="0.45" stroke-linecap="round"/>`);
-  const arm = X.witheredArm(C, sh, el, wr, k, { body });
-  // the ewer: its traced mouth under the fingertips, handle turned toward her
-  const E = X.feats('borrowed_strength'), es = 0.18, tip = arm.tip, mouth = [tip[0] - 96, tip[1] + 104];
-  const ep = X.pinPlan('borrowed_strength', E.points.mouthC, mouth, 0, es, { flip: true });
-  const hd = ep.at(E.points.handle), outl = X.region(ep, 'out'), yb = ep.at([400, 760])[1];
-  // the belly's edge toward her, at three quarters of the way down: the traced outline's leftmost point at that height
-  const belly = outl.filter(q => Math.abs(q[1] - yb) < 14 && q[0] > hd[0] + 20).reduce((a, q) => q[0] < a[0] ? q : a, [1e9, 0]);
-  // her: at the left, holding the ewer up: near fist on the handle, far fist under its belly
-  const sc = 1.02, o = { at: [392, 398], scale: sc, rot: 0, hide: ['poppet', 'pin'] };
-  const base = { torso: -4, head: -12, thigh_n: -12, shin_n: 10, thigh_f: 16, shin_f: -4 };
-  const near = X.reach(base, o, 'n', [hd[0] + 4, hd[1] + 6], { sh: [-160, 60], el: [-100, 100], step: 3 });
-  const far = X.reach(near.pose, o, 'f', [belly[0] - 6, belly[1] + 10], { sh: [-80, 220], el: [-130, 100], step: 3 }), pose = far.pose;
-  X.draw(C, pose, o);
-  ep.put(C);
-  X.draw(C, pose, o, { only: ['hand_n', 'hand_f'] });
-  // the current: from the fingertips (thick already, gathered off all four), swelling and twisting, into the mouth
-  const m0 = ep.at([E.points.mouthC[0], E.points.mouthC[1] + 30]);
-  C.glow(tip[0] - 20, tip[1] + 70, 110, '#ffc060', 0.7);
-  // the current: it runs off the limp fingers (the fingertips sunk in its head) and is drawn in a falling curve
-  // toward her, into the ewer's mouth, where it lands in a crown of splash; drops shed off its outer side
-  const h0 = [tip[0], tip[1] + 2], m1 = [m0[0] + 4, m0[1]];
-  const cpts = [h0, [h0[0] + 4, h0[1] + 46], [h0[0] - 18, h0[1] + 92], [(h0[0] + m1[0]) / 2 - 16, m1[1] - 34], m1];
-  const cl = X.motes(C, cpts, 22, 58, { n: 320 });
-  C.glow(m0[0], m0[1] - 6, 70, '#ffc060', 0.85);
-  C.raw(`<ellipse cx="${f(m0[0])}" cy="${f(m0[1] - 4)}" rx="26" ry="8" fill="#fff0b8" opacity="0.85"/>`);
-  if (process.env.HXDBG) console.warn('  HY borrowed_strength: k ' + k.toFixed(4) + ' sh ' + sh.map(Math.round) + ' el ' + el.map(Math.round) + ' wr ' + wr.map(Math.round) + ' tip ' + tip.map(Math.round) + ' near ' + near.d.toFixed(1) + ' far ' + far.d.toFixed(1) + ' handle ' + hd.map(Math.round));
+  const C = hy.card('borrowed_strength', { land: [560, 260] }), L = [486, 176], lit = '#ffd0a0'; X.spinLoft(C, { L }); X.spinWheel(C, [690, 330], 96, 524, { dim: 0.62 }); X.woolBasket(C, [352, 552], 92, 56, 6);
+  const B = W.him(C, { torso: -4, head: -6 }, { at: [160, 398], scale: 0.98, feet: { n: [214, 584], f: [84, 580] } }, { n: { to: [306, 122], grip: -80, bend: 1, len: 1.4 }, f: { to: [94, 392], grip: 60 } }); B.shadow(606); B.draw(); B.top('n');
+  const F = { spine: [[986, 660], [976, 540], [948, 430], [944, 350], [968, 280]], k: 1.14, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.32 }; PV.halo(C, [930, 300], 280, 0.35, '#ffb878'); const M = PV.cloak(C, F);
+  const sh = [896, 390], el = [800, 384], wr = [752, 428]; W.battleAxe(C, [838, 498], [682, 540], { sd: -1, W: 74, lit: '#ffe8cc' }); PV.sleeve(C, sh, el, wr, 1.1, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', lw: 3.2, drop: 10 });
+  const o = { at: [512, 474], scale: 1.12, hide: ['pin', 'poppet'] }, a = [680, 352], b = [506, 432]; U.feetShadow(C, [424, 584], 602); const R = U.fit(C, 'hexweaver', { torso: 6, head: 2 }, o, { n: [b[0] + 14, b[1] - 6], f: [a[0] - 14, a[1] + 8], feet: { n: [420, 570], f: [568, 570] } }); K.lit(C, () => R.draw(), { dx: -5, dy: 4, rim: '#ffd8a8' });
+  // the strength: many fine fibres pulled out of the arm, running together into one thread, onto the spindle; from it over her head to his fist
+  const J = [776, 336]; for (const [x, y, k] of [[884, 384, 3.4], [860, 388, 4], [836, 394, 4.6], [812, 392, 4.2], [792, 402, 3.6], [774, 416, 3]]) { C.raw(`<ellipse cx="${x}" cy="${y}" rx="8" ry="6" fill="#ffb050" opacity="0.8" filter="url(#soft)"/>`); X.sinew(C, [[x, y], [(x * 0.45 + J[0] * 0.55), y * 0.4 + J[1] * 0.6 - 6], J], k, { glow: 0.35 }); } X.sinew(C, [J, [734, 336], [a[0] + 4, a[1] - 2]], 10); X.spindle(C, a, b, { cop: 32 });
+  X.sinew(C, [[610, 372], [606, 290], [550, 160], [450, 98], [366, 112], [322, 142]], 9.5); const fq = [308, 146]; for (const [y, w] of [[36, 30], [22, 32], [8, 34], [-6, 33]]) X.sinew(C, [[fq[0] - w, fq[1] + y - 4], [fq[0], fq[1] + y + 8], [fq[0] + w, fq[1] + y - 6]], 9, { glow: 0.3 }); PV.halo(C, fq, 110, 0.5, '#ffb050');
+  R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
   return C.svg();
 };

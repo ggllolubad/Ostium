@@ -20,3 +20,11 @@
 - Thin gold/energy streams read as wires or handles; a mask under ~150 px on a hood does not read.
 - Foes in dark background areas render as outlines only: give them a lit rim or place them over lighter ground.
 - More passed references: lych_gate.png, blood_on_the_poppets.png, backed_with_silver.png.
+## Repair batch, 2026-12-21 (horseshoe, bonfire, borrowed strength, burnt offering, hand of glory, settle up)
+- Arms and legs: `U.fit(C, 'hexweaver', pose, { at, scale, mirror, hide: ['pin', 'poppet'] }, { n, f, feet })` in parts_du2. Do NOT use parts_al `fig` for her: her far hand's outline carries other pieces, so its fist centre is wrong (fit solves to the wrist joint).
+  At scale 1: near shoulder (-10, -156) reaches 213, far (58, -162) reaches 219, ankles y +180, head top -272. Torso 6..24. A raised near knee is hidden by the skirt: R.top(['thigh_n', 'shin_n', 'foot_n']) after draw.
+- `backlit(C, R)` = her as a dark figure against a fire, hot rim. `strawDoll` (Q maps its own points, for fire on it), `horseshoe`, `sinew` (two-ply thread), `spindle`, `spinWheel`, `gloryHand` (returns finger tips), `drift` (sickness in the air), `sore`,
+  `tally` (half a snapped stick), `countBoard`, `scales`, `logFire`, `altar`, `woolBasket`.
+- Places used once each: stable, hilltop at midsummer, spinLoft, stoneRing, corridor, countingHouse.
+- Wrong reads caught: torn strips under a flying shade = a dragon's legs; round shiny sores = wax seals or roses; dark chips = leaves or bats (pale slivers); short ember ticks on logs = arrows; a thumb laid over the palm with a square end = pasted on (draw it under the palm);
+  a halo over a foe's breast makes it see-through (0.36 at most).

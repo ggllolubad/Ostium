@@ -1,34 +1,17 @@
 'use strict';
-// Fleam. Chain: three foes stand round the duelist -> the bloodletter's fleam (the card's own: three lancet blades
-// fanned from one handle) is open in his fist at arm's length and he turns once right round with it (the blades' path
-// brushed as one ring round him) -> a single cut is left on each foe, at the height of the ring, where the ring met
-// it, blood starting from it (Bleed 2 on every foe; the worst-bled left open: Vulnerable).
-// Anchor: his fist (rig hand box) holds the fleam's handle; the ring is the circle its blade tips travel round his
-// body (centre: his torso joint, radius: out to the tips, from the pin). Every foe is placed FROM the ring (its own
-// front edge on it) and each cut is where the ring crosses that foe's outline.
-// Layers: foes, the ring's far side (behind him), hero with the fleam in his fist, the short end of the ring's near
-// side where it comes round onto the left foe (nothing of it crosses his body), the cuts and their blood.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Open Every Vein, "Fleam" (repair 2026-12-21). A slaughterhouse, cold light, hooks and sides of beef. Close on the duelist: the brass-cased fleam huge in his near fist,
+// its stub cutter wet -> it has just opened the near foe's forearm from wrist to elbow; the foe behind already clutches its opened neck. Anchor: the fist with the fleam.
+// Layers: room, beef, hooks -> second foe -> near foe -> its arm, opened -> him -> fleam -> his fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), U = require('../parts_du2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_open_every_vein', { land: [560, 320] });
-  const pose = { torso: 24, head: -10, upperarm_n: -36, forearm_n: -2, hand_n: -10, upperarm_f: -80, forearm_f: -40, thigh_n: 12, shin_n: 34, thigh_f: -28, shin_f: 60, cape: -90 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [540, 452], scale: 0.9, hide: ['rapier'], hand: 'hand_n' });
-  const id = 'du_open_every_vein', gI = [176, 706], eI = [283, 458], L = 64, G = D.grip(R), hb = R.bbox('hand_n'), fc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
-  const a = G.ang - D.deg([eI[0] - gI[0], eI[1] - gI[1]]), s = L / Math.hypot(eI[0] - gI[0], eI[1] - gI[1]), tips = [[290, 4], [476, 46], [645, 136]].map(q => P.pinAt(gI, fc, a, s, q));
-  const lead = tips.reduce((b, q) => (q[0] > b[0] ? q : b)), c = [R.J('torso')[0], lead[1] + 6], rx = lead[0] - c[0], ry = 32;
-  const ring = (a0, a1) => { const pts = []; for (let i = 0; i <= 16; i++) { const t = a0 + (a1 - a0) * i / 16; pts.push([c[0] + Math.cos(t) * rx, c[1] + Math.sin(t) * ry]); } return pts; };
-  // the foes, each set on the ring: one in front of the blades now, one at the ring's other end, one on its far side
-  const F1 = D.foeEdgeAt(C, 'recoil', c[0] + rx - 8, c[1], { h: 450 });
-  const mL = hy.foe(C, 'recoil', { at: [0, 600], h: 400, flip: true, measure: true }), FL = hy.foe(C, 'recoil', { at: [c[0] - rx + 10 - D.spanAt(D.foePoly(mL), c[1])[1], 600], h: 400, flip: true });
-  const aB = Math.PI * 1.2, pB = [c[0] + Math.cos(aB) * rx, c[1] + Math.sin(aB) * ry], F2 = hy.foe(C, 'recoil', { at: [pB[0] + 30, 540], h: 360, back: true });
-  P.ground(C, 560, 190); P.ground(C, F1.outline[0][0] + 90, 150);
-  // the ring's far side, behind him
-  P.dry(C, ring(Math.PI * 1.02, Math.PI * 1.98), 15, C.pal[3], { dry: 0.9, op: 0.42, bristles: 5, body: false, profile: t => 0.45 + 0.55 * t });
-  K.lit(C, () => { D.hold(C, R, 'n', id, gI, eI, L, { at: fc }); R.draw(); });
-  // the near side only where the ring comes round onto the left foe: a short end of it, clear of his body
-  P.dry(C, ring(Math.PI * 0.83, Math.PI * 0.995), 13, C.pal[3], { dry: 0.9, op: 0.4, bristles: 5, body: false, profile: t => 0.25 + 0.75 * t });
-  // the nicks: where the ring met each foe's body
-  const nick = (w, k, ang) => { const v = [Math.cos(ang) * 15 * k, Math.sin(ang) * 15 * k]; D.gash(C, [[w[0] - v[0], w[1] - v[1]], w, [w[0] + v[0], w[1] + v[1]]], 8 * k, { well: false }); D.bloodRun(C, [[w[0] + v[0] * 0.3, w[1] + 4], [w[0] + v[0] * 0.3 + 1, w[1] + 20 + 26 * k]], 5 * k + 1.5, 3.4); };
-  nick(D.onFoe(F1, c[1] + 2, 0.24), 1, 0.5); nick(D.onFoe(FL, c[1] + 2, 0.24), 0.9, -0.5); nick(D.onFoe(F2, pB[1] + 2, 0.4), 0.75, 0.2);
+  const C = hy.card('du_open_every_vein', { land: [560, 200] }), L = [560, 118], lit = '#cfe0da'; U.slaughterhouse(C, { L });
+  for (const [x, h, m, d, s] of [[330, 330, 1, 0.62, 3], [960, 350, -1, 0.7, 6]]) { U.meatHook(C, [x, 66], 44, 0.8); U.carcass(C, [x - 4 * m, 112], h, m, { dim: d, seed: s }); } for (const x of [430, 716, 1070]) U.meatHook(C, [x, 128 + (x % 50)], 44, 1);
+  const F2 = { spine: [[1040, 660], [1032, 540], [1022, 430], [1024, 360], [1046, 292]], k: 0.98, face: -1, head: -14, L, lit, eyes: 'wide', seed: 8, glow: 0.3, near: { sh: [1070, 380], el: [1100, 484], wr: [1010, 352], hand: 'fist' }, nearTop: true }; PV.halo(C, [1030, 300], 230, 0.3, '#c8dcd4'); PV.cloak(C, F2); U.runs(C, [[988, 364, 60, 5], [1006, 374, 116, 7], [1026, 370, 78, 5.5], [1044, 360, 42, 4]]); PV.foeHand(C, [1012, 354], [-0.75, -0.6], 0.96, { type: 'fist', col: '#0c0908', rim: '#b8ccc4', op: 0.9 });
+  const F1 = { spine: [[852, 720], [846, 580], [822, 460], [806, 390], [804, 318]], k: 1.16, face: -1, head: 4, L, lit, eyes: 'wide', seed: 4, glow: 0.3, shadow: false }; PV.halo(C, [800, 260], 280, 0.35, '#c8dcd4'); const M = PV.cloak(C, F1);
+  // its arm, flung up across it, laid open from the wrist to the elbow
+  const sh = [786, 440], el = [660, 494], wr = [596, 336]; PV.sleeve(C, sh, el, wr, 1.22, { col: M.col, rim: M.rim, op: 0.9, hand: 'open', drop: 20, lw: 3.4 });
+  const p = t => U.L2(el, wr, t); U.rent(C, [[p(0.02)[0] + 8, p(0.02)[1] - 6], [p(0.35)[0] - 6, p(0.35)[1]], [p(0.7)[0] + 6, p(0.7)[1]], [p(1)[0] + 2, p(1)[1] + 6]], 15, [], { seed: 5, lit, flap: 0 }); U.runs(C, [[p(0.78)[0] + 14, p(0.78)[1] + 6, 60, 5], [p(0.5)[0] + 16, p(0.5)[1] + 6, 120, 7], [p(0.24)[0] + 14, p(0.24)[1] + 4, 170, 8], [p(0.1)[0] + 8, p(0.1)[1] + 4, 96, 6]]);
+  const o = { at: [70, 772], scale: 2, hide: ['rapier', 'dagger'] }, g0 = [394, 446], a = -26, R = U.fit(C, 'duelist', { torso: 12, head: 0, cape: 6 }, o, { n: g0, f: [-90, 560], aimN: a }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#dcece4' });
+  const T = U.fleam(C, g0, a, 236, { k: 1.12, sd: -1 }); A.gobs(C, [[T.tip[0] + 20, T.tip[1] - 22, 8, -0.9, 1.7], [T.tip[0] + 6, T.tip[1] - 52, 5, -1.2, 1.6], [T.tip[0] + 44, T.tip[1] - 34, 4, -0.6, 1.4]], { body: '#a01c12', lite: '#ff9a80', deep: '#3a0605' }); U.runs(C, [[T.end[0] - 26, T.end[1] + 20, 54, 7]]); R.top(['hand_n']);
   return C.svg();
 };
