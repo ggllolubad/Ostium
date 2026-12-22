@@ -9,7 +9,7 @@ module.exports = (course = 'fire') => {
   const a = [268, 432], b = [548, 392], m = [398, 446], q = PV.curve([[252, 420], [318, 452], [392, 448], [470, 408], b], 60), av = F.eyesAt.map(e => [...e, 50]);
   M.take(C, course, F, { c: [m[0] - 10, m[1] + 120], r: 44 }, { k: 0.5 });
   // one long thin line of the pen: it starts at an uneven blot, runs dry and wet, and is another course from its middle on
-  E4.inkStroke(C, q.slice(29), 8, nx, { seed: 6, ks: [0.7, 0.5, 0.62, 0.42, 0.5, 0.3] }); E4.inkStroke(C, q.slice(0, 32), 8, course, { ks: [0.1, 0.72, 0.42, 0.6, 0.5, 0.66] });
+  if (nx === 'void') C.raw(`<path d="${smooth(q.slice(29).filter((_, i) => i % 5 === 0), false)}" stroke="#b070ff" stroke-width="26" fill="none" opacity="0.85" filter="url(#soft)"/>`); E4.inkStroke(C, q.slice(29), nx === 'void' ? 13 : 8, nx, { rim: 6, seed: 6, ks: [0.7, 0.5, 0.62, 0.42, 0.5, 0.3] }); E4.inkStroke(C, q.slice(0, 32), 8, course, { ks: [0.1, 0.72, 0.42, 0.6, 0.5, 0.66] });
   for (const [cs, i0, i1] of [[course, 3, 25], [nx, 36, 57]]) if (cs === 'frost') { let n = 0; for (let i = i0; i < i1; i += 2 + (n++ % 3)) M.chunk(C, q[i], -90 + (n * 47 % 70) - 35, 7 + (n * 5 % 9), 6 + n % 4, { seed: n }); }
   M.hit(C, course, [m[0] - 15, m[1] + 4], 25, { dir: [0.4, 1], avoid: av, seed: 5 }); M.hit(C, nx, [m[0] + 15, m[1] - 6], 24, { dir: [-0.4, 1], avoid: av, seed: 8 });
   const g = -64, l = 236, dq = d => [b[0] + 4 + Math.cos(g * Math.PI / 180) * d, b[1] - 2 + Math.sin(g * Math.PI / 180) * d], fist = dq(112);

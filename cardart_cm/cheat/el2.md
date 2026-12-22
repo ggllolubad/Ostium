@@ -64,3 +64,8 @@
 - Stances used: raking hand, close; finger to a brow; low lunge, hand at the floor; high kick; kneeling over a box; follow-through on a ledge; leaning back, both fists full of water; bottle upended over a rail; bent, hands on knees, blowing; duck in, palm on a breast; long match held up.
 - Wrong reads caught: three holes in a plate = a skull; two rivets on a broken plate = a horse's head; a sign with straight outlined strokes over a table = a market stall (wavy strokes, panes of light, nothing under it); one fire over a hood = a ponytail; a near sleeve with its fist hidden = a breast; long rain drips = strings; a course on a finger end drawn with `grain` = a brooch (use lick).
 - `mix()` needs six-digit colours ('#000000'); '#000' gives a broken colour.
+
+## Last fix round (2026-12-22)
+- parts_el4: `handPoint` (one finger out; use it instead of handBack with curled fingers), `chain`, `wornPlate` (cracked breastplate still on the foe), `brineRun` (water turning to ice), `springOver`, `inkStroke({ rim })` over 3.4 = a full bright void rim.
+- Poses that read crude or idle: hips low behind bent knees (seated), a raised thigh. For effort: hips high (270-290 * scale over the soles), feet wide, torso 30-40 toward the thing or -24 away from it.
+- F.outline leaves out the hood: never clip something on a brow to it. A plank or rod in the background that lines up with a mouth or forearm = a tube: keep that space empty.

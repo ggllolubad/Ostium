@@ -16,7 +16,7 @@ module.exports = (course = 'fire') => {
   E.eyes(C, F, k);
   U.feetShadow(C, [900, 1010], 596); const h = U.fit(C, 'hexweaver', { torso: 30, head: -6 }, { at: [992, 440], scale: 0.86, mirror: true, hide: ['pin', 'poppet'] }, { n: [872, 372], f: [886, 344], feet: { n: [894, 560], f: [1014, 566] } }); K.lit(C, () => h.draw(), { dx: -5, dy: 3, rim: cl });
   // him: the last stroke, down the left post to its foot
-  const e = st[0][0], sc = 0.9, hp = [286, 398], wr = [e[0] - 40, e[1] - 34], R = M.mage(C, { torso: 38, head: -18 }, { at: hp, scale: sc, course, legs: { n: { a: [172, 566] }, f: { a: [384, 560] } } }, { n: { to: wr, open: true, spread: 0.4, curl: 0.1, wrist: 8, bend: 1, len: 1.2 }, f: { to: [236, 330], open: true, bend: 1, curl: 0.3 } }); R.shadow(255, 594, 180); R.draw(); R.eye(); R.veins('n');
+  const e = st[0][0], sc = 0.9, hp = [286, 398], wr = [e[0] - 40, e[1] - 34], R = M.mage(C, { torso: 38, head: -18 }, { at: hp, scale: sc, course, legs: { n: { a: [222, 566] }, f: { a: [384, 560] } } }, { n: { to: wr, open: true, spread: 0.4, curl: 0.1, wrist: 8, bend: 1, len: 1.2 }, f: { to: [236, 330], open: true, bend: 1, curl: 0.3 } }); R.shadow(255, 594, 180); R.draw(); R.eye(); R.veins('n');
   return C.svg();
 };
 module.exports.courses = true;
