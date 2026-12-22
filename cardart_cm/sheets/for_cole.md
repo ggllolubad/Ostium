@@ -5,3 +5,4 @@ C. Older foe shape (smooth pillar, few arms), could be redrawn with the newer fo
 D. The dial on the Oracle's chest (hero rig, many cards): four long marks in a ring look like a cross in a circle at small size. Twelve even marks would fix it.
 E. Heroes cutting their own arms: bloodletting, blood_offering, tithe_of_blood, old_wounds, blood_debt_token. Maybe a content note.
 F. 37 Elementalist cards not yet redrawn: the old frost burst looks like a cannabis leaf.
+G. Names that pull the picture back to a loaded place: Noose, Hanging Day, Whip, Shackle, Hangman's Knot, Brand. The reviewer suggests renaming (for example Snare, Dead Drop, Crack the Reins, Clasp).

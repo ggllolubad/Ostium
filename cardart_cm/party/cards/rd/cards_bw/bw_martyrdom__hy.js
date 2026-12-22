@@ -1,11 +1,11 @@
 'use strict';
 // Catherine Wheel (repair 2026-12-22). Execution hill at dawn: he has the great spiked breaking wheel on his back and wades among the foes, turning so that
-// their blows fall on it -> one axe is lodged in the rim, a club bursts to splinters on a spoke. Anchor: the wheel. Layers: sky, gallows, hill -> far foe
+// their blows fall on it -> one axe is lodged in the rim, a club bursts to splinters on a spoke. Anchor: the wheel. Layers: sky, hill -> far foe
 // (club) -> him -> wheel over his back -> fists on it -> axe in the rim -> near foe hauling on it -> splinters.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('bw_martyrdom', { land: [560, 260] }), L = [250, 330], lit = '#ffc890', H = W.execHill(C, { sun: [214, 356] });
-  H.gallows(60, 436, 0.92, 1, 1); H.gallows(940, 424, 0.72, 1, 2); H.ground();
+  H.ground();
   const wc = [606, 256], o = { at: [452, 372], scale: 0.9, mirror: true, feet: { n: [548, 562], f: [352, 560] } };
   // the club man, beyond the wheel
   const hit = [690, 208], F2 = { spine: [[866, 560], [872, 480], [866, 396], [842, 330], [824, 296]], k: 0.9, face: -1, head: 14, L, lit, eyes: 'wide', seed: 6, glow: 0.2, far: { el: [930, 420], wr: [960, 500], hand: 'open', sh: [880, 370] }, near: { el: [866, 250], wr: [806, 164], hand: 'fist', sh: [846, 350] } };

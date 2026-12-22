@@ -22,3 +22,8 @@ The foes are black hooded figures, so nothing may hang, noose, bind, haul, whip,
 19. pv_lined_up "Lined Up": over his shoulder, the crossbow big in front; four foes with weapons come charging one behind another up a narrow lane; the first stumbles on a tipped cart shaft. No hook. PLACE: steep village lane.
 20. al_white_work "Rosewater" (water on a foe and its neighbours): from an upper window he empties a wide copper basin; a broad torn sheet of clear pink-tinted water with rose petals crashes over three proper foes below, arms up. Not white, no thin stream. PLACE: narrow street.
 21. bw_martyrdom: only: take the gallows out (both posts and noose); a bare tree or nothing.
+## Second try (the reviewer: any foe near a rope, chain or whip reads as hauled or whipped at hand size). NO foe in these four.
+- du_condemned "Noose": close still: a small rabbit snare pegged in a grassy run at the foot of a hedge, dew on the wire; his gloved hand withdrawing. No tall trees, no loop with a hanging tail, no people. PLACE: hedge bank at first light.
+- du_drag_them_up "Shackle": close: an open iron shackle snapping shut on a big blade, sparks, the chain running out of the frame toward his fist. No foe.
+- or_stall "Stall": she slams a heavy stall door; the foe's cleaver, through the gap from the other side, is trapped in it. No rope, no post, foe only as a blade and glove. PLACE: stable.
+- or_accelerate "Whip": from the box of a wagon she cracks a coach whip over empty air above a team of two dark horses; the bulwark and duelist ride or run ahead. No foe. PLACE: post road.
