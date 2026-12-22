@@ -3,7 +3,7 @@
 // Anchor: the candle between him and the eyes. Layers: room, shutters, eyes, bed -> him -> bow -> fists -> table, candle.
 const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_watchful', { land: [330, 330] }), lit = '#ffd090', { G } = Z.guestRoom(C, { w: [386, 652, 56, 322], gw: 15, n: 2, bright: 0.5, eyes: [[0, 150, 1], [2, 134, 1.05], [1, 246, 1.1], [0, 262, 0.95], [2, 238, 0.9]] });
+  const C = hy.card('pv_watchful', { land: [330, 330] }), lit = '#ffd090', { G } = Z.guestRoom(C, { w: [386, 652, 56, 322], gw: 9, n: 3, bright: 0.5, eyes: [[0, 128, 1], [1, 188, 1.05], [2, 110, 1], [3, 238, 1.1], [4, 176, 0.95], [2, 282, 1.05]] });
   const s = 0.98, bt = [936, 372], bw = PV.bow3(C, { butt: bt, dir: [-1, 0.02] }, { s: 0.98, cant: 56, state: 'loaded', span: 1.1, head: 'heavy' }), P = bw.P;
   const R = Z.him(C, { torso: 4, head: 4 }, { at: [850, 424], scale: s, mirror: true }, { n: P(1.05, -12, 6), f: P(2.45, -14, 0), feet: { n: [724, 572], f: [690, 566] } }, { lit, dx: -5, skip: [1] }); C.raw('<ellipse cx="720" cy="596" rx="110" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>');
   // what he sits on: a heavy stool, its lit edge plain under his thighs

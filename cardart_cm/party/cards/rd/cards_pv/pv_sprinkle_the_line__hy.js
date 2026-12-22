@@ -10,9 +10,9 @@ module.exports = () => {
   wade(596, 300, 0.4, 'cleaver', -6, 4); wade(724, 346, 0.52, 'sword', -12, 6); wade(866, 416, 0.68, 'axe', -4, 5); wade(1016, 520, 0.88, 'cleaver', -14, 8);
   G.bank(); const s = 0.98, g = [392, 262], R = Z.him(C, { torso: 10, head: 6 }, { at: [196, 420], scale: s }, { f: g, n: [262, 366], feet: { f: [306, 680], n: [120, 690] } }, { lit }); R.put();
   const b = Z.sprinkler(C, g, -14, 70, 30, { back: 40 }); R.over(['hand_f']);
-  const face = p => F.some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 70 * k);
+  const face = p => F.some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 82 * k + 10);
   PV.log('stl', JSON.stringify(b));
-  Z.dropRain(C, [b[0] + 14, b[1] - 24], F.map(([m, k], i) => { const p = m.at(22, 0); return [p[0], p[1] + 30 * k, 90 * k + 12, 27 + i * 3]; }), { skip: face, yTop: 4, r0: 10 });
+  Z.dropRain(C, [b[0] + 14, b[1] - 24], F.map(([m, k], i) => { const p = m.at(22, 0); return [p[0], p[1] + 30 * k, 90 * k + 12, 13 + i * 2]; }), { skip: face, yTop: 4, r0: 7 });
   for (const [[m, k], l] of F.map((e, i) => [e, [[-0.45, 23.4], [0.75, 24.6]]])) for (const [o, i] of l) { const p = m.at(i, o); X.burnSpot(C, p, 12 * k + 3, 22 * k + 8, Math.round(p[0])); }
   return C.svg();
 };
