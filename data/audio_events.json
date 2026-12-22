@@ -7863,7 +7863,7 @@
   },
   "card.du_drag_them_up": {
    "bus": "SFX",
-   "desc": "card: Shackle",
+   "desc": "card: Snagged Blade",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11103,7 +11103,7 @@
   },
   "card.or_knot": {
    "bus": "SFX",
-   "desc": "card: Hangman's Knot",
+   "desc": "card: Weaver's Knot",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,
@@ -11793,7 +11793,7 @@
   },
   "card.or_accelerate": {
    "bus": "SFX",
-   "desc": "card: Whip",
+   "desc": "card: Full Gallop",
    "tier": 4,
    "files": [],
    "vol_db": 0.0,

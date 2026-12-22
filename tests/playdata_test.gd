@@ -74,7 +74,7 @@ func _init() -> void:
 	var du4: Dictionary = s4.heroes[1]
 	var back: Dictionary = s4.enemies[2]
 	act(s4, du4, "du_drag_them_up", back.id)
-	ok(back.st.twice == 1 and back.st.mark >= 1, "Shackle marks the target and lays it open")
+	ok(back.st.twice == 1 and back.st.mark >= 1, "Snagged Blade marks the target and lays it open")
 	var hpb: int = back.hp
 	act(s4, s4.heroes[0], "t_hit", back.id)
 	ok(hpb - back.hp == 20, "the next action against it resolves twice (%d damage)" % (hpb - back.hp))

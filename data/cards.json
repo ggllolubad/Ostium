@@ -15904,7 +15904,7 @@
 "arch": "executioner"
 },
 "du_drag_them_up": {
-"name": "Shackle",
+"name": "Snagged Blade",
 "cost": 1,
 "rarity": "X",
 "target": "enemy",
@@ -27678,7 +27678,7 @@
 "arch": "augur"
 },
 "or_knot": {
-"name": "Hangman's Knot",
+"name": "Weaver's Knot",
 "cost": 0,
 "rarity": "C",
 "target": "self",
@@ -30057,7 +30057,7 @@
 "arch": "chronomancer"
 },
 "or_accelerate": {
-"name": "Whip",
+"name": "Full Gallop",
 "cost": 2,
 "rarity": "X",
 "target": "enemy",
@@ -43650,7 +43650,7 @@
 "arch": "pactbound"
 },
 "whipping_boy": {
-"name": "Whipping Boy",
+"name": "Straw Man",
 "cost": 2,
 "rarity": "X",
 "target": "enemy",

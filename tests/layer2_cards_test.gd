@@ -199,7 +199,7 @@ func _init() -> void:
 	hp0 = int(e.hp)
 	var plan := acts(s, [[2, "whipping_boy", null, {"offer": ["passing_bell"], "offer_idx": [1]}]])
 	run(s, plan)
-	ok(hp0 - int(e.hp) == 13 and hx.exhaust == ["passing_bell"], "Whipping Boy given a 2-cost card deals 13 (%d)" % (hp0 - int(e.hp)))
+	ok(hp0 - int(e.hp) == 13 and hx.exhaust == ["passing_bell"], "Straw Man given a 2-cost card deals 13 (%d)" % (hp0 - int(e.hp)))
 	hp0 = int(e.hp)
 	hx.hand = []
 	run(s, acts(s, [[2, "whipping_boy"]]))

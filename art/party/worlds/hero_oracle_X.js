@@ -596,10 +596,8 @@ function oracle(path, seed) {
       f.part([Pq(-1.08, -1.04), Pq(1.08, -1.08), Pq(1.08, 1.06), Pq(-1.08, 1.06)].map(q => add(q, [-3, 3])), { fill: IRON_D, inkW: 1.4, sharp: true });
       f.part([Pq(-1, -1), Pq(1, -1), Pq(1, 1), Pq(-1, 1)], { fill: '#4a4c4e', tex: T('mottle'), texOp: 0.5, shade: 0.45, inkW: 1.5, sharp: true });
       f.part([Pq(-0.8, -0.8), Pq(0.8, -0.8), Pq(0.8, 0.8), Pq(-0.8, 0.8)], { fill: '#2e3a44', tex: T('mottle'), texOp: 0.4, shade: 0.3, inkW: 1.1, sharp: true, cast: false, hatch: false }); // painted blue field
-      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2, u = Math.cos(a), v = Math.sin(a), m = Math.max(Math.abs(u), Math.abs(v)); f.line([Pq(u / m * 0.8, v / m * 0.8), Pq(u / m * (i % 3 ? 0.62 : 0.5), v / m * (i % 3 ? 0.62 : 0.5))], i % 3 ? 2 : 3.2, '#e8dcb0', { straight: true }); }
-      f.line(ell(cc, 18.5, 20, 0.06, 32).concat([ell(cc, 18.5, 20, 0.06, 32)[0]]), 1.6, '#e8dcb0', { op: 0.85 }); // chapter ring
-      const I = (u, v, n) => { for (let k = 0; k < n; k++) f.line([Pq(u + (k - (n - 1) / 2) * 0.09, v - 0.1), Pq(u + (k - (n - 1) / 2) * 0.09, v + 0.1)], 1.4, '#e8dcb0', { straight: true }); };
-      I(0, -0.36, 3); I(0.36, 0, 3); I(-0.36, 0, 2); f.line([Pq(-0.08, 0.26), Pq(0, 0.44), Pq(0.08, 0.26)], 1.4, '#e8dcb0'); // XII as III-strokes, III, IX-ish, the VI's V
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2, u = Math.cos(a), v = Math.sin(a), m = Math.max(Math.abs(u), Math.abs(v)); f.line([Pq(u * 0.7, v * 0.7), Pq(u * 0.52, v * 0.52)], 2.2, '#e8dcb0', { straight: true }); } // twelve even marks: four long ones read as a cross in a ring (Cole, 2026-12-22)
+      f.line(ell(cc, 19.5, 21, 0.06, 32).concat([ell(cc, 19.5, 21, 0.06, 32)[0]]), 1.6, '#e8dcb0', { op: 0.85 }); // chapter ring
       for (const [u, v] of [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]]) f.rivet(Pq(u, v), 2.2, '#6a6c6e');
       f.line([Pq(0, 0), Pq(0.2, -0.36)], 2.4, INK, { straight: true }); f.line([Pq(0, 0), Pq(0.2, -0.36)], 1.4, BRASS_L, { straight: true }); f.part([Pq(0.14, -0.34), Pq(0.3, -0.34), Pq(0.32, -0.66), Pq(0.18, -0.44)], { fill: BRASS_L, inkW: 1.1, cast: false, sharp: true }); f.part(ell(Pq(0, 0), 2.6, 2.6, 0, 8), { fill: BRASS, inkW: 0.8, cast: false }); // the single hour hand, spear-pointed, stopped
       f.line([Pq(-0.7, 0.1), Pq(-0.2, 0.3), Pq(0.4, 0.2)], 1, '#9a9c9e', { op: 0.5 }); // a crack across the paint

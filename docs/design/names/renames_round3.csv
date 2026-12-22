@@ -48,3 +48,7 @@ bw_hoarfrost_barbs,Hoarfrost Barbs,Barbed Pavise,Barbs is taken by Welded Barbs;
 du_blood_for_blood,Blood for Blood,Turned Edge,a Slay the Spire name; the art is a blade turned on the foe's own swing,keep
 du_condemned,Noose,Snare,the new picture is a rabbit snare; avoids a hanging reading (Cole 2026-12-22),keep
 pv_iron_collar,Iron Collar,Confessional,a neck collar on a chain read as slavery; new picture is a confessional (Cole 2026-12-22),new art
+or_accelerate,Whip,Full Gallop,the picture is a coach team at full stretch; avoids a whipping reading (Cole 2026-12-22),keep
+du_drag_them_up,Shackle,Snagged Blade,the picture is a chain iron snagging a foe's sword; avoids a slavery reading (Cole 2026-12-22),keep
+or_knot,Hangman's Knot,Weaver's Knot,the picture is a red thread knotted on a loom; avoids a hanging reading (Cole 2026-12-22),keep
+whipping_boy,Whipping Boy,Straw Man,the picture is a straw figure beaten so the foe feels it; avoids a whipping reading (Cole 2026-12-22),keep
