@@ -5,7 +5,7 @@ const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../part
 module.exports = () => {
   const C = hy.card('or_blind_spot', { land: [560, 260] }), L = [700, 60], lit = '#ffd8a0'; N.coatPassage(C); PV.cageLantern(C, [706, -6], 0.8, 4, { glow: 300 });
   // him, going
-  const o = { at: [724, 440], scale: 1.12, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 46, head: -20, sash: 40, cape: 30 }, o, { n: [930, 446], f: [900, 500], feet: { n: [884, 578], f: [640, 580] }, heel: { f: 24 } }); U.feetShadow(C, [900, 640], 596); K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit });
+  const o = { at: [736, 462], scale: 1.1, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 54, head: -28, sash: -10, cape: -34 }, o, { n: [968, 486], f: [930, 540], feet: { n: [920, 580], f: [628, 578] }, heel: { f: 24 } }); U.feetShadow(C, [900, 640], 596); K.lit(C, () => R.draw(), { dx: -5, dy: 5, rim: lit });
   N.decoy(C, [540, 584], 500);
   // the cut over the shoulder: straw and the wooden post in it, the axe sunk behind its lower lip
   const lip = [[436, 262], [480, 270], [530, 276], [580, 290], [612, 330]], cut = [[430, 258], [458, 232], [520, 226], [580, 244], [616, 284], [618, 334], [580, 296], [530, 282], [480, 276]]; C.raw(`<path d="${smooth(cut, true, 0.5)}" fill="#0a0506" stroke="${INK}" stroke-width="6"/>`);
