@@ -18,11 +18,13 @@
 ## 0000. Where it stands
 - DONE and live: every redone card of all nine callings but the Billman. sheets/audit/QUEUE.tsv is empty. Everything graded A- or better by the reviewer.
 - Changed by Cole today: Noose is Snare; Iron Collar is Confessional (new picture); Witch's Bridle is a horse's bridle; four books turned to face the one who writes.
-- NEXT, touch-ups (ask him first where marked ASK):
-  1. ASK: everything in sheets/for_cole.md.
-  2. Golf-tee drips: `rivulet` in parts_el2.js (flat, flared top) is used by older Elementalist water and toxin cards: replace with `drip` / `mass` / `takeV` of parts_ve3.js, re-render, compare.
-  3. Zigzag cracks (sig rune): cleaned in parts_al.js skull, parts_du2.js plaster and the Bulwark set; other shared crack, stone and ice code not yet searched.
-  4. Books and writs: a page faces whoever reads or writes it (Cole). pv_pursuivants_writ still faces us: it is held up as a proclamation; turn it part-way like pv_recant if he wants.
+- 2026-12-22 afternoon (his answers: sheets/for_cole.md). LIVE in c2585f8d: all ~440 never-redrawn cards re-rendered with foe2 (hooded foe with arms: party/cards/rd/foe2.js, `C.foe2 = true` or
+  env FOE2=1), current hero looks and the new ice (elem.js frost = parts_el2.frostHit); rivulet = parts_ve3.drip; no cord or chain round a foe (hy_objects `bind` throws the object instead);
+  dial; four names. They are INTERIM: list in sheets/interim_t1.json, render `FOE2=1 rb.sh t1 <id>[@course]` (cards_t1 is a link to rd/cards), ship with sheets/ship_t1.py.
+- `sheets/rediff.py <tag> <id>[@course]...` re-renders redone cards from their own folder and makes before/after sheets /tmp/pp/<tag>_N.jpg.
+- Cut-outs: a missing one stops a whole objcut.js call: build one id per call. About 35 hero cards have none and need none.
+- el_ward_sigil: the source in cards_el draws an OLDER picture than the live one: do not re-render it.
+- NEXT: the fix round (reviewer's list, 2026-12-22): sheets/fix_round.md. Then the Billman: pictures in sheets/bm_pictures.md (104, all decided), batch code bm, parts_bm.js, cheat/bm.md.
 - THEN: the Billman, 104 cards without art (`bm_`), the first new redraws. See "Billman step 0" and the watch-list in section 0 below. Decide all stances and places in one table first.
 - What works: the director writes a two-line picture with a real PLACE; the helper draws at once, no plan step; the director looks at every card full size; the reviewer grades blind;
   one round of named faults; ship. 10-15 cards a batch, two batches per helper (about 650k tokens), then a fresh helper with the same short brief. Two helpers on different callings can

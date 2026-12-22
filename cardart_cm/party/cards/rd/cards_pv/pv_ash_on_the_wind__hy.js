@@ -7,23 +7,25 @@
 // is only the density and slant of what it carries. Embers near us are big and few, far ones small.
 // Layers: field -> far smoke -> foes (far to near) + flares -> heap + burnt stubs -> its smoke -> ash flakes -> embers.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
+const T = require('../parts_tu');
 module.exports = () => {
   const C = hy.card('pv_ash_on_the_wind', { land: [820, 330] }), r = A.rng11(23);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   S.floorFade(C, 420, { col: '#26231f', op: 0.95, band: 90 });
   // the field: burnt stubble in broken rows running away, fading with distance
   for (let i = 0; i < 150; i++) { const Z = 1 / (0.12 + r() * 0.95), y = 424 + 170 / Z, x = r() * 1120; if (y > 606) continue; const s = 1 / Z; C.raw(`<path d="M${f(x)},${f(y)}l${f((r() - 0.3) * 5 * s)},${f(-3 - 11 * s)}" stroke="${r() < 0.5 ? '#0c0a08' : '#4a443c'}" stroke-width="${f(0.8 + 1.8 * s)}" opacity="${f(0.2 + 0.5 * s)}" stroke-linecap="round"/>`); }
   const W = [0.96, -0.27];
   // ---- the foes, far to near
-  Object.assign(hy.FOE_POSES, { pv_w1: { lean: 10, head: 14 }, pv_w2: { lean: 2, head: 12 }, pv_w3: { lean: -2, head: -20 }, pv_w4: { lean: 18, head: 30, squash: 0.9 }, pv_w5: { lean: 6, head: -4 } });
+  Object.assign(hy.FOE_POSES, { pv_w1: { lean: 10, head: 14, F: [[-112, -330], [-184, -350]] }, pv_w2: { lean: 2, head: 12, F: [[-122, -452], [-52, -560]] }, pv_w3: { lean: -2, head: -20, F: [[-92, -320], [-8, -350]], B: [[104, -350], [130, -450]] }, pv_w4: { lean: 18, head: 30, squash: 0.9, F: [[-104, -330], [-34, -300]] }, pv_w5: { lean: 6, head: -4, F: [[-108, -340], [-150, -430]], B: [[96, -330], [110, -236]] } });
   const row = [['pv_w5', 1056, 482, 188, 0], ['pv_w1', 612, 494, 206, 0], ['pv_w3', 816, 488, 196, 0], ['pv_w4', 944, 544, 268, 0], ['pv_w2', 724, 546, 274, 1]];
   for (const [ps, x, y, h, arm] of row) {
     C.raw(`<ellipse cx="${x + 14}" cy="${y}" rx="${f(h * 0.24)}" ry="${f(h * 0.035)}" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
     const F = A.darkFoe(C, ps, { at: [x, y], h }, { rim: '#c8965a', op: 0.6 }), k = h / 600;
-if (arm) A.sleeve(C, [F.shoulder[0] + 34, F.shoulder[1] + 30], [F.head[0] - 62, F.head[1] + 22], [F.head[0] - 14, F.head[1] - 22], k * 0.95, { drop: 30, flip: true });
-    // what it already carries flares where the embers land: on its windward edge, blown back over it
-    const up = F.outline.filter(p => p[0] < F.chest[0] + 10 && p[1] < y - h * 0.22 && p[1] > F.head[1] + h * 0.1), pk = arm ? [0, 0.4] : [0, 0.62, 1].slice(0, 2 + (x % 2));
-    for (const t of pk) { const q = up[Math.floor(t * (up.length - 1))]; C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="0"/>`); A.halo(C, q, h * 0.3, 0.6);
-      A.flames(C, [0, 1, 2, 3].map(i => ({ b: [q[0] + i * 5 * k + 2, q[1] + (i - 1) * 8 * k], a: -34 - r() * 34, L: h * (0.12 + r() * 0.14), w: h * 0.055, s: 4, ph: r() * 6 })), { core: 0.9 }); } }
+    // what it already carries flares where the embers land: a burning edge on its windward side, each at its own height and length, one along a hem, one over a shoulder
+    const E = F.outline.filter(p => p[0] < F.chest[0] + 12 && p[1] > F.head[1] + h * 0.12).sort((a, b) => a[1] - b[1]), at = v => { const Y = F.head[1] + (y - F.head[1]) * v; let i = 1; while (i < E.length - 1 && E[i][1] < Y) i++; const p = E[i - 1], q = E[i], t = Math.max(0, Math.min(1, (Y - p[1]) / (q[1] - p[1] || 1))); return [p[0] + (q[0] - p[0]) * t + h * 0.016, p[1] + (q[1] - p[1]) * t]; };
+    const run = { pv_w5: [[0.5, 0.74]], pv_w1: [[0.62, 0.95]], pv_w3: [[0.4, 0.55], [0.78, 0.9]], pv_w4: [[0.55, 0.8]], pv_w2: [[0.44, 0.8]] }[ps], hem = { pv_w5: [-0.1, 0.12], pv_w4: [-0.16, 0.02], pv_w2: [-0.04, 0.15] }[ps];
+    A.halo(C, at(run[0][0]), h * 0.3, 0.5); for (const [i, [v0, v1]] of run.entries()) T.burnEdge(C, [at(v1), at((v0 + v1) / 2), at(v0)], h * (0.13 + 0.03 * i), { seed: x + i, lean: 34, k: h / 520, gap: 5 });
+    if (hem) T.burnEdge(C, [[x + hem[0] * h, y - h * 0.012], [x + (hem[0] + hem[1]) / 2 * h, y - h * 0.004], [x + hem[1] * h, y - h * 0.016]], h * 0.1, { seed: x + 7, lean: 24, k: h / 560, gap: 5 }); }
   // ---- the heap: low, fine-grained, grey, its crest smeared away by the wind; a few burnt stubs lying in it
   { const top = [[-20, 538], [30, 516], [90, 498], [150, 490], [215, 494], [280, 512], [345, 540], [420, 564], [510, 584], [600, 612]], id = 'ah' + C.id_(), d = K.smooth(top.concat([[600, 640], [-20, 640]]), true, 0.5);
     C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94969b"/><stop offset="0.35" stop-color="#74777c"/><stop offset="1" stop-color="#3c3d40"/></linearGradient>`);

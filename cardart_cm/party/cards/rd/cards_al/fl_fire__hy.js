@@ -18,6 +18,7 @@ const OIL = { body: '#e0781c', core: '#fff0b0', shade: '#7a2a06', foam: '#ffd27a
 const g = v => (+v).toFixed(2);
 module.exports = () => {
   const C = hy.card('fl_fire', { land: [600, 210] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   C.raw(`<circle cx="620" cy="230" r="300" fill="${C.rad('rgba(255,150,60,0.3)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
   const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000 });
@@ -40,7 +41,7 @@ module.exports = () => {
   else A.onFoe(C, F, () => C.raw(`<path d="${smooth([...lo.map(q => [q[0], q[1] + 2]), [lo[lo.length - 1][0] - 80, lo[lo.length - 1][1] + 400], [lo[0][0] + 120, lo[0][1] + 400]], true, 0.5)}" fill="${Dc}"/>`));
   C.raw(`<path d="${smooth(lo, false, 0.5)}" fill="none" stroke="#2a0a02" stroke-width="3" opacity="0.9"/><path d="${smooth(lo.map(q => [q[0], q[1] - 6]), false, 0.5)}" fill="none" stroke="#ffd890" stroke-width="2.4" opacity="0.6"/>`);
   // runs of the oil down the front of the hood from the spill's lower edge, each ending in a bead
-  for (const [i, len, w] of [[lo.length - 2, 120, 6.5], [lo.length - 5, 70, 5.5], [Math.floor(lo.length / 2) - 1, 46, 5]]) if (lo[i]) A.run(C, [lo[i][0], lo[i][1] - 2], len, w, OIL);
+  for (const [i, len, w] of [[lo.length - 2, 58, 6.5], [lo.length - 5, 70, 5.5], [Math.floor(lo.length / 2) - 1, 46, 5]]) if (lo[i]) A.run(C, [lo[i][0], lo[i][1] - 2], len, w, OIL);
   A.foeEyes(C, F);
   // ---- the flask: amber glass; its belly burst on the crown; what is left (shoulder and neck) rebounds up and back
   const k = 1.15, prof = [[0, 38], [8, 50], [36, 58], [64, 52], [86, 32], [98, 15], [124, 13], [134, 16]].map(([h, r]) => [h * k, r * k]);
@@ -54,7 +55,7 @@ module.exports = () => {
   const bm = V.brk[Math.floor(V.brk.length / 2)];
   A.splashUp(C, [hit[0] + 4, hit[1] + 4], 74, { lean: 0.9, fingers: 4, spray: 10, spread: 2.0, heart: 0.2, col: { body: '#f0902a', core: '#fff2c0', shade: '#a8480e', edge: '#4a1804' } });
   SH.filter((_, i) => !(i % 2)).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, { v }));
-  for (const dy of [150, 250]) { const q = A.frontAt(F, hit[1] + dy); if (q) A.fireDrop(C, [q.p[0] - 10, q.p[1] + 30], 6, [0, 1], 40); }
+  for (const dy of [150, 250]) { const q = A.frontAt(F, hit[1] + dy); if (q) A.fireDrop(C, [q.p[0] - 34, q.p[1] + 30], 6, [0, 1], 40); }
   require('fs').appendFileSync(process.env.AL_DBG || '/dev/null', `fire hit ${hit.map(Math.round)} brk ${bm.map(Math.round)} mouth ${V.mouth.map(Math.round)}\n`);
   return C.svg();
 };

@@ -9,6 +9,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
 module.exports = () => {
   const C = hy.card('blight_bloom', { land: [760, 300] }); P.inkDefs(C);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const F = hy.foe(C, 'recoil', { at: [770, 690], h: 580 });
   const c = [F.chest[0] - 6, F.chest[1] + 10];
   const cl = 'bo' + C.id_(); C.def(`<clipPath id="${cl}"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`);

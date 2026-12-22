@@ -209,6 +209,11 @@ const BURST = {
   // frost: crystals grow out of the struck side, longest along the blow, a rime crack running out round the contact,
   // a cold mist rolling off and flakes thrown
   frost(C, p, R, d, c, o) {
+    // 2026-12-22 (Cole): the old fan of long points read as a cannabis leaf; the redone cards' blocky ice crust instead
+    lobe(C, add(p, mul(d, R * 0.3)), R * 1.1, c.smoke, 0.25);
+    return require('./parts_el2').frostHit(C, p, R * 0.95, Math.atan2(d[1], d[0]) * 180 / Math.PI, Math.floor(C.r() * 900) + 3, o || {});
+  },
+  frostOld(C, p, R, d, c, o) {
     const r = C.r;
     lobe(C, add(p, mul(d, R * 0.3)), R * 1.1, c.smoke, 0.25);
     for (let k = 0; k < 7; k++) { const a = r() * Math.PI * 2, pts = [p]; let q = p; for (let j = 0; j < 4; j++) { q = add(q, mul(rotv([Math.cos(a), Math.sin(a) * 0.6], (r() - 0.5) * 0.8), R * 0.25)); pts.push(q); }

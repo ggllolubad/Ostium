@@ -10,6 +10,7 @@ const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf')
 const WOOD = '#8a6842', WOOD_D = '#5e4530', WOOD_T = '#a4835a';
 module.exports = () => {
   const C = hy.card('du_burnt_bridges', { land: [930, 280] }); P.inkDefs(C); const r = C.r;
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const yFar = 428, yNear = 478, sh = 22, xEnd = 506, bankY = [yFar - 2, yNear + 4];
   // the bridge, drawn as one lit subject (so its charred half still shows against the dark)
   C.raw('<g filter="url(#fig)">');
@@ -52,7 +53,7 @@ module.exports = () => {
   o.at = [toeAt[0] - toe0[0], toeAt[1] - toe0[1]];
   const R = X.fig(C, 'duelist', pose, o), tip = R.tip('rapier');
   // the foe on the bank, placed from the point: its chest on it
-  const F = hy.foeAt(C, 'recoil', 'collar', [tip[0] + 2, tip[1] + 4], { h: 420, feet: (bankY[0] + bankY[1]) / 2 + 6, fit: true });
+  const F = hy.foeAt(C, 'recoil', 'collar', [tip[0] + 6, tip[1] - 32], { h: 420, far: [[116, -330], [150, -244]], feet: (bankY[0] + bankY[1]) / 2 + 6, fit: true });
   P.ground(C, F.outline[0][0] + 60, 120, (bankY[0] + bankY[1]) / 2 + 8, 0.4);
   R.draw();
   // the point is in: blood at the throat, running down the cloak

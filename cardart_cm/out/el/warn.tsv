@@ -1,20 +1,10 @@
-el_brass_bands	astrolabe turned 5 deg; rule misses the eye by 0.1 px
-el_brass_bands	hand_n at 429,578 outside the window
-el_brim_over	fingertip off 11 pose {"torso":2,"head":14,"thigh_n":-6,"shin_n":6,"thigh_f":8,"hand_n":30,"upperarm_f":36,"forearm_f":72,"hand_f":0,"upperarm_n":-85,"forearm_n":120}
-el_clouded_sight	foe height 310 outside 330..560
-el_clouded_sight	foe height 300 outside 330..560
-el_clouded_sight	foe height 290 outside 330..560
-el_clouded_sight	foe head at 1052,252 outside the window
-el_conjoin	head -308,-9,-45,326 not wholly in the window
-el_count_the_colours	head 55,49,242,251 not wholly in the window
-el_double_flick	palm 736,368 mouth 640,316
-el_every_colour	curtain grip off 1
-el_glass_halo	foe height 57.01644000000001 outside 330..560
-el_glass_halo	foe height 66.21264000000001 outside 330..560
-el_glass_halo	foe height 73.56960000000002 outside 330..560
-el_nervous_hands	taper aim off by -1 deg
-el_pressure	grip off 1 palm off 1 pose {"torso":2,"head":4,"thigh_n":-6,"shin_n":6,"thigh_f":8,"hand_n":30,"hand_f":-58,"upperarm_f":-66,"forearm_f":43,"upperarm_n":-7,"forearm_n":66}
-el_shared_pot	ladle aim off 0 grip off 53 cup 567,250 target 606,257 cup axis 0.00,-1.00
-el_six_inks	fist 613,454 tips mid 602,481 target 603,480
-el_spark	head -222,-45,-13,202 not wholly in the window
-el_tip_the_vessel	head -37,168,170,418 not wholly in the window
+el_prism_ward_water	anatomy: ankle_n turned -53 degrees from rest (allowed -50..50)
+el_prism_ward_toxin	anatomy: ankle_n turned -53 degrees from rest (allowed -50..50)
+el_warding_sigil_water	head 512,27,587,132 not wholly in the window
+el_warding_sigil_water	anatomy: ankle_n turned -51 degrees from rest (allowed -50..50)
+el_warding_sigil_water	head 512,27,587,132 not wholly in the window
+el_warding_sigil_water	anatomy: ankle_n turned -51 degrees from rest (allowed -50..50)
+el_warding_sigil_toxin	head 512,27,587,132 not wholly in the window
+el_warding_sigil_toxin	anatomy: ankle_n turned -51 degrees from rest (allowed -50..50)
+el_warding_sigil_toxin	head 512,27,587,132 not wholly in the window
+el_warding_sigil_toxin	anatomy: ankle_n turned -51 degrees from rest (allowed -50..50)

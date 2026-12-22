@@ -14,9 +14,10 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_hurled_pitch', { land: [830, 300] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   const floorY = 598, dbg = process.env.AL_DBG || '/dev/null';
-  const F = hy.foe(C, 'recoil', { at: [900, 612], h: 462 });
+  const F = hy.foe(C, 'recoil', { at: [900, 612], h: 462, far: [[122, -320], [96, -226]] });
   const fr = F.outline.slice(0, 5).slice().sort((p, q) => p[1] - q[1]), frontAt = y => { for (let i = 0; i < fr.length - 1; i++) if (y >= fr[i][1] && y <= fr[i + 1][1]) return fr[i][0] + (fr[i + 1][0] - fr[i][0]) * (y - fr[i][1]) / (fr[i + 1][1] - fr[i][1]); return y < fr[0][1] ? fr[0][0] : fr[fr.length - 1][0]; };
   const hy0 = A.lerp2(F.chest, F.head, 0.05)[1] + 10, strike = [frontAt(hy0) + 40, hy0], SR = 70;
   A.tarSplat(C, F, strike, SR, { runs: 2, from: Math.PI * 0.2 });

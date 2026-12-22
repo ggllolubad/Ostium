@@ -16,14 +16,15 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
 module.exports = () => {
   const C = hy.card('al_rat_swarm', { land: [560, 330] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r, floorY = 560;
   // ---- the foes in a line; the near one the target
   const xs = [590, 790, 980];
   xs.forEach((x, i) => P.ground(C, x, 170, floorY + 4, 0.45));
-  const F2 = hy.foe(C, 'stand', { at: [xs[2], floorY + 10], h: 360 });
-  const F1 = hy.foe(C, 'stand', { at: [xs[1], floorY + 10], h: 390 });
-  const F0 = hy.foe(C, 'recoil', { at: [xs[0], floorY + 10], h: 380 });
+  const F2 = hy.foe(C, 'stand', { at: [xs[2], floorY + 10], h: 360, near: [[-104, -340], [-52, -430]], far: [[96, -340], [118, -240]] });
+  const F1 = hy.foe(C, 'stand', { at: [xs[1], floorY + 10], h: 390, near: [[-88, -320], [-10, -330]], far: [[104, -390], [138, -490]] });
+  const F0 = hy.foe(C, 'recoil', { at: [xs[0], floorY + 10], h: 380, far: [[92, -330], [40, -250]] });
   // the rats climbing the near foe: up its front, head up, clinging; one on its shoulder
   const fr = (y, t) => { const a = A.frontAt(F0, y), b = A.frontAt(F0, y, true); return [a.p[0] + (b.p[0] - a.p[0]) * t, y]; };
   for (const [y, t, a, k] of [[floorY - 96, 0.34, -70, 0.46], [floorY - 190, 0.56, -62, 0.42]]) A.rat(C, fr(y, t), a, k, { leap: true });

@@ -11,6 +11,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), O = require('../parts_or'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('or_second_hand', { land: [640, 300] }); P.inkDefs(C);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const id = 'or_second_hand', F = O.feats(id);
   const o = { at: [262, 356], scale: 1.0, hide: ['hourglass', 'robe_front'], hand: 'hand_f' }, pose = { torso: -3, head: -6, upperarm_f: -104, forearm_f: -2, hand_f: 0, upperarm_n: 34, forearm_n: 74 };
   const R = O.hero(C, pose, o), hb = R.bbox('hand_f'), hang = [(hb[0] + hb[2]) / 2 + 2, hb[3] - 9];

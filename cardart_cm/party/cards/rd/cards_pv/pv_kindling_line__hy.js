@@ -13,6 +13,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_kindling_line', { land: [600, 360] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   let z = 57; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
   const pr = (X, Z) => [560 + 600 * X / Z, 300 + 300 / Z], LX = Z => -1.6 + 0.6 * Z, L = Z => pr(LX(Z), Z);
@@ -31,15 +32,17 @@ module.exports = () => {
   const FP = [[830, 336], [770, 356], [665, 388], [380, 440]];
   { const q = [870, 325], hgt = 600 * 1.7 / Zof(q[1]), sc = hgt / 695; flames(820, 900);
     const R = A.hero(C, {}, { at: [q[0], q[1] - 304 * sc], scale: sc, mirror: true, bow: 'loosed' }); R.put(); }
+  // each its own way (near arm F, far arm B, in the foe's frame)
+  Object.assign(hy.FOE_POSES, { pv_k0: { ...hy.FOE_POSES.stand, F: [[-100, -330], [-120, -236]], B: [[104, -380], [140, -480]] }, pv_k1: { ...hy.FOE_POSES.recoil, F: [[-128, -388], [-176, -470]], B: [[100, -330], [60, -250]] }, pv_k2: { ...hy.FOE_POSES.stand, F: [[-108, -340], [-62, -440]] }, pv_k3: { ...hy.FOE_POSES.recoil, F: [[-134, -346], [-168, -448]], B: [[112, -330], [96, -230]] } });
   let prev = 820;
   for (const [i, q] of FP.entries()) {
     flames(q[0] + 8, prev); prev = q[0] + 8;
     const Z = Zof(q[1]), h = 600 * 1.7 / Z;
-    const F = A.darkFoe(C, ['stand', 'recoil', 'stand', 'recoil'][i], { at: q, h }, { rim: '#ffb060', op: 0.65 });
+    const F = A.darkFoe(C, ['pv_k0', 'pv_k1', 'pv_k2', 'pv_k3'][i], { at: q, h }, { rim: '#ffb060', op: 0.65 });
     // lit from below by the fire: a warm glow up the front of the robe, folds catching it
     { const cid = 'kc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`);
       C.raw(`<g clip-path="url(#${cid})"><ellipse cx="${f(q[0])}" cy="${f(q[1])}" rx="${f(h * 0.28)}" ry="${f(h * 0.45)}" fill="#ff8a30" opacity="0.3" filter="url(#soft2)"/>`);
-      for (const dx of [0.06]) C.raw(`<path d="M${f(q[0] + dx * h)},${f(q[1])}Q${f(q[0] + dx * h * 0.8)},${f(q[1] - h * 0.3)} ${f(q[0] + dx * h * 0.5)},${f(q[1] - h * 0.62)}" stroke="#000" stroke-width="${f(Math.max(2, h * 0.02))}" fill="none" opacity="0.4"/><path d="M${f(q[0] + dx * h + h * 0.015)},${f(q[1])}Q${f(q[0] + dx * h * 0.8 + h * 0.015)},${f(q[1] - h * 0.3)} ${f(q[0] + dx * h * 0.5 + h * 0.012)},${f(q[1] - h * 0.6)}" stroke="#ffb060" stroke-width="${f(Math.max(1, h * 0.006))}" fill="none" opacity="0.4"/>`);
+      if (!C.foe2) for (const dx of [0.06]) C.raw(`<path d="M${f(q[0] + dx * h)},${f(q[1])}Q${f(q[0] + dx * h * 0.8)},${f(q[1] - h * 0.3)} ${f(q[0] + dx * h * 0.5)},${f(q[1] - h * 0.62)}" stroke="#000" stroke-width="${f(Math.max(2, h * 0.02))}" fill="none" opacity="0.4"/><path d="M${f(q[0] + dx * h + h * 0.015)},${f(q[1])}Q${f(q[0] + dx * h * 0.8 + h * 0.015)},${f(q[1] - h * 0.3)} ${f(q[0] + dx * h * 0.5 + h * 0.012)},${f(q[1] - h * 0.6)}" stroke="#ffb060" stroke-width="${f(Math.max(1, h * 0.006))}" fill="none" opacity="0.4"/>`);
       C.raw('</g>'); }
     // its hem catching: tongues climbing it
     for (let k = 0; k < 4; k++) AL.fireO(C, [q[0] + (k - 1.5) * h * 0.07, q[1] - 2], h * 0.07, h * (0.14 + rnd() * 0.08), { n: 2, smoke: 0, embers: k === 1 ? 1 : 0 });

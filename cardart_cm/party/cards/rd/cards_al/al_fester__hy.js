@@ -11,6 +11,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), CK = require('../../card_kit'), { hy, f, poly, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_fester', { land: [820, 280] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r;
   const F = hy.foe(C, 'doubled', { at: [900, 640], h: 500 }), wound = A.lerp2(F.chest, F.front, 0.3);
@@ -38,7 +39,7 @@ module.exports = () => {
   R.over(['hand_n']);
   // the stream of flies: out of the mouth, wavering, thickest near the jar and thinning toward the wound; each fly its
   // own size and heading, and a soft drone-haze along the way
-  const path = [mc, [mc[0] + 80, mc[1] - 70], [A.lerp2(mc, wound, 0.6)[0], A.lerp2(mc, wound, 0.6)[1] - 70], [wound[0] - 60, wound[1] - 30]], PP = CK.catmull(path, 10), N = CK.normals(PP);
+  const path = [mc, [mc[0] + 80, mc[1] - 70], [A.lerp2(mc, wound, 0.6)[0], A.lerp2(mc, wound, 0.6)[1] - 24], [wound[0] - 74, wound[1] + 10]], PP = CK.catmull(path, 10), N = CK.normals(PP);
   S.smoke(C, path, 30, { col: '#6a6a50', shade: '#24241a', op: 0.22 });
   for (let i = 0; i < 16; i++) { const t = Math.pow((i + 0.5) / 16, 1.3), j = Math.round(t * (PP.length - 1)), sp = (26 + 50 * t) * (r() - 0.5) * 2, q = [PP[j][0] + N[j][0] * sp, PP[j][1] + N[j][1] * sp], d = PP[Math.min(PP.length - 1, j + 1)], a = Math.atan2(d[1] - PP[j][1], d[0] - PP[j][0]) * 180 / Math.PI + (r() - 0.5) * 70; A.fly(C, q, a, 0.42 + r() * 0.28); }
   // two nearer ones, drawn by the same fly as the swarm (only bigger, being nearer the eye): one leaving the jar's mouth,

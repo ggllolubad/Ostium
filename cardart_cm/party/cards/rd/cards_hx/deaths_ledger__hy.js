@@ -12,9 +12,10 @@
 const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), { hy, f } = K;
 module.exports = () => {
   const C = hy.card('deaths_ledger', { land: [520, 250] }); P.inkDefs(C);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const floor = 600;
   // the foe at the right, its wounds open and running
-  const Fo = hy.foe(C, 'recoil', { at: [800, floor + 2], h: 520 }), k = Fo.s;
+  const Fo = hy.foe(C, 'recoil', { at: [800, floor + 2], h: 520, near: [[-126, -350], [-168, -446]], far: [[116, -330], [132, -232]] }), k = Fo.s;
   const w1 = [Fo.chest[0] + 4, Fo.chest[1] - 10], w2 = [Fo.front[0] + 26, Fo.front[1] + 40];
   X.cut(C, [w1[0] - 26, w1[1] - 12], [w1[0] + 26, w1[1] + 12], 15, { col: '#d0301c', glow: 0.3 });
   X.cut(C, [w2[0] - 20, w2[1] + 10], [w2[0] + 22, w2[1] - 10], 13, { col: '#d0301c', glow: 0.25 });

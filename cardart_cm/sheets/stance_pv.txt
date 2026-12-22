@@ -70,7 +70,7 @@ pv_no_sanctuary       | striding, near arm flung back past the hip, garland torn
 pv_stripped_bare      | mirrored, leaning back, both fists on the collar of a mail shirt | PULL
 pv_silence_the_caster | behind the caster, one fist on the crown strap, one on the hasp | CLAMP
 pv_witness_against_it | mirrored, at rest at the right, bow nose-down in both hands; three witnesses point | STAND
-pv_auto_da_fe         | object: wide scene, pyre centre, crowd backs                         | OBJECT
+pv_auto_da_fe         | hero left on a dais, near arm lowering a writ into a tall fire-basket, two armed foes right (2026-12-22) | HALL
 pv_pursuivants_writ   | centred, both fists at the chin holding the writ's roller, writ down his front | PROCLAIM
 pv_book_of_names      | object: open book floating upright, 3/4                              | OBJECT
 pv_incendiary_quarrel | mirrored, bow low in the near fist, far fist up before the face| SHIELD

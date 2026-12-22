@@ -12,11 +12,12 @@ const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf')
 module.exports = () => {
   const id = 'or_red_ink';
   const C = hy.card(id, { land: [600, 230] }); P.inkDefs(C);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   O.flags(C, 380, { vp: [560, -300], lp: [600, 560], lr: 560, col: '#625a54', lop: 0.42 });
   // the foe on its knees at the right, reeling back from the quill (a kneeling pose with the body and head thrown back:
   // a pose of this card's own, added to hy's table for this render only)
   hy.FOE_POSES.or_kneel_back = hy.FOE_POSES.or_kneel_back || { lean: -8, head: -24, kneel: true };
-  const fo = { at: [830, 612], h: 480 }, Fm = hy.foe(C, 'or_kneel_back', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
+  const fo = { at: [830, 612], h: 480, arms: false, far: [[132, -270], [176, -130]] }, Fm = hy.foe(C, 'or_kneel_back', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
   const wy = Fm.chest[1] + 70, sp = O.spanAt(pg, wy), wound = [sp[0] + 14, wy], Ln = 92;
   // the Fatebinder standing over it, close; her far upper arm down at her side, the forearm level, the fist solved so the
   // nib lands in the wound

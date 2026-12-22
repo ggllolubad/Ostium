@@ -12,9 +12,10 @@
 const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_hx'), S = require('../surf'), { hy, f, smooth } = K;
 module.exports = () => {
   const C = hy.card('twist_the_pin', { land: [640, 330] }); P.inkDefs(C);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const sc = 1.2, o = { at: [312, 392], scale: sc, rot: 0, hide: ['poppet'] };
   // the foe: doubled over; the heart's wound opens in its chest
-  const F = hy.foe(C, 'doubled', { at: [920, 614], h: 500 });
+  const F = hy.foe(C, 'doubled', { at: [920, 614], h: 500, arms: false, near: [[-66, -268], [-88, -356]], nearHand: 'open' });
   const fc = [F.chest[0] + 4, F.chest[1] + 14], cf = 'fc' + C.id_(); C.def(`<clipPath id="${cf}"><path d="${smooth(F.outline, true, 0.75)}"/></clipPath>`);
   C.raw(`<g clip-path="url(#${cf})">`); C.glow(fc[0], fc[1], 70, C.pal[3], 0.5); X.cracks(C, fc, 104, 5, { lip: '#8a30aa', groove: C.pal[3], w: 3.6, a0: 0.9 }); C.raw('</g>');
   // the slab and the heart lying on it

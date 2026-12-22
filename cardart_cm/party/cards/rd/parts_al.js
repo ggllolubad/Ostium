@@ -325,7 +325,8 @@ function drench(C, F, at, depth = 150, o = {}) { const col = Object.assign({}, W
 }
 // a foe's eyes again, on top of whatever was laid over its hood (foe eyes stay visible): placed from the foe's own
 // measured head and crown points (hy.foe draws them at (-20,-532) and (8,-534) in its frame; head is (0,-530), crown (0,-600))
-function foeEyes(C, F, op = 0.95) { const k = Math.hypot(F.top[0] - F.head[0], F.top[1] - F.head[1]) / 70, up = [(F.top[0] - F.head[0]) / 70, (F.top[1] - F.head[1]) / 70], rt = [-up[1], up[0]], sg = F.facing < 0 ? 1 : -1;
+function foeEyes(C, F, op = 0.95) { if (C.foe2) return;   /* the foe2 figure has its own eyes */
+  const k = Math.hypot(F.top[0] - F.head[0], F.top[1] - F.head[1]) / 70, up = [(F.top[0] - F.head[0]) / 70, (F.top[1] - F.head[1]) / 70], rt = [-up[1], up[0]], sg = F.facing < 0 ? 1 : -1;
   for (const [x, y, rr] of [[-20, 2, 7.5], [8, 4, 6.5]]) { const q = [F.head[0] + rt[0] * x * sg + up[0] * y, F.head[1] + rt[1] * x * sg + up[1] * y]; C.raw(`<circle cx="${g(q[0])}" cy="${g(q[1])}" r="${g(rr * k)}" fill="${C.pal[3]}" opacity="${op}"/>`); } }
 // a potsherd in flight at p, turned a degrees, scale k: a curved piece of a thrown pot seen on its glazed outer face,
 // with the raw fired body showing where it broke (the thickness of the wall along two edges) and the dark inside past it;

@@ -12,13 +12,14 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_pitch_soaked_bolt', { land: [430, 250] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   let z = 91; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
   const Dp = (pp, c = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
   const DK = require('../../dyn_kit'), FD = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.45);
   // ---- the foe behind the shield (hood and shoulder at the right, turning away)
-  C.raw(`<path d="${K.smooth([[640, 612], [650, 420], [690, 300], [740, 220], [800, 196], [860, 220], [890, 300], [900, 430], [940, 612]], true, 0.6)}" fill="${FD}" stroke="${C.pal[3]}" stroke-width="3.5" stroke-opacity="0.55"/>`);
-  for (const [x, y, r] of [[838, 262, 8], [862, 268, 7]]) C.raw(`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.pal[3]}"/>`);
+  const M = require('../parts_x2').foe(C, [[812, 650], [808, 560], [804, 470], [806, 386], [800, 336]], 0.86, -1, { L: [420, 250], lit: '#ffc890', eyes: 'wide', seed: 5, head: -6, glow: 0.16, rimW: 4 });
+  M.arm([790, 420], [668, 462], [698, 340], null);   // his arm comes up behind the shield to its rim
   // ---- the shield: face ellipse, rim thickness crescent on the right
   const c = [470, 320], rx = 220, ry = 268, tilt = -6 * Math.PI / 180, E = (t, kx = 1, ky = 1, dx = 0) => [c[0] + dx + Math.cos(t) * rx * kx * Math.cos(tilt) - Math.sin(t) * ry * ky * Math.sin(tilt), c[1] + Math.cos(t) * rx * kx * Math.sin(tilt) + Math.sin(t) * ry * ky * Math.cos(tilt)];
   const face = Array.from({ length: 49 }, (_, i) => E(i / 48 * Math.PI * 2));
@@ -71,6 +72,6 @@ module.exports = () => {
   AL.fireO(C, [hole[0] + 30, hole[1] + 30], 40, 90, { n: 3, smoke: 0, embers: 1 });
   for (const [x, y] of [[352, 330], [396, 380], [330, 420]]) AL.fireDrop(C, [x, y], 5, [0, 1], 40);
   // ---- the foe's gloved fist on the shield's right rim
-  K.fist(C, E(-0.1, 1.02, 1.0, 14), 80, 0.5, { glove: FD, dark: '#000', light: 'rgba(220,232,246,0.25)' });
+  M.grip(E(0.06, 1.03, 1.0, 14), 84, 1.05);
   return C.svg();
 };

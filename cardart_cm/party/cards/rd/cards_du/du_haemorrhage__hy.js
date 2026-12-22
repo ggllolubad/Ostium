@@ -11,6 +11,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), S = require('../surf'), { hy, f } = K;
 module.exports = () => {
   const C = hy.card('du_haemorrhage', { land: [700, 400] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const pose = { torso: -14, head: 12, upperarm_n: 2, forearm_n: -12, hand_n: -4, upperarm_f: -70, forearm_f: -80, thigh_n: -30, shin_n: 4, thigh_f: 20, shin_f: 54, cape: -10 };
   const R = hy.heroProbe(C, 'duelist', pose, { at: [250, 456], scale: 1.0, hide: ['dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
   const tip = R.tip('rapier');

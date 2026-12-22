@@ -581,3 +581,23 @@ pv_cleansing_rain f 46.6 hf 485,247 vh 325,352
 pv_cleansing_rain f 45.8 hf 502,161 vh 325,352
 pv_cleansing_rain f 45.8 hf 502,161 vh 325,352
 pv_cleansing_rain f 45.8 hf 502,161 vh 325,352
+pv_pursuivants_writ arms 0 51 fists n 786,140 f 698,133 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 35 0 fists n 353,207 f 250,330 head 164,66,300,202 pelvis 196,354
+pv_auto_da_fe arms 5 0 fists n 329,206 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 51 fists n 786,140 f 698,133 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 26 fists n 774,134 f 698,150 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 26 fists n 774,134 f 698,150 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 26 fists n 774,134 f 698,150 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 0 fists n 742,146 f 742,236 head 775,7,904,137 pelvis 884,282
+pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282

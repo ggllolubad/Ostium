@@ -194,7 +194,9 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
   const rimOp = back ? 0.3 : 0.6, eyeOp = back ? 0.6 : 0.95, er = pose === 'cower' || pose === 'fallen' ? 0.55 : 1;
   const ckArgs = { C, at, s, flip, back, body, back_, outline, T, H, Q, D, weapon: shapes.slice(nArm), edges, er, eyeOp, handO, gripDir };
   if (!measure && CK && Q.F) { const e = [at[0] + T(Q.F[0])[0] * s * (flip ? -1 : 1), at[1] + T(Q.F[0])[1] * s], w = [at[0] + T(Q.F[1])[0] * s * (flip ? -1 : 1), at[1] + T(Q.F[1])[1] * s]; (C._hands = C._hands || []).push({ p: w, u: norm2(sub2(w, e)), k: s * 0.86, back, hold: handO === 'grip' }); }
-  if (!measure) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => {   // 4 decimals: f() rounds a scale to 1, which drew foes up to 7% off the points this returns
+  const FOE2 = CK && (C.foe2 ?? process.env.FOE2 === '1'), g2 = { Q, T, at, s, flip, back, pose, handO, gripDir };   // foe2.js: the full hooded foe with arms (2026-12-22)
+  let M2 = null; if (!measure && FOE2) { const o2 = arguments[2] || {}; if (Q.F) C._hands.pop(); M2 = require('./foe2').draw(C, g2, { eyes: o2.eyes, arms: o2.arms, near: o2.near, far: o2.far, nearHand: o2.nearHand, farHand: o2.farHand }); }
+  if (!measure && !FOE2) C.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => {   // 4 decimals: f() rounds a scale to 1, which drew foes up to 7% off the points this returns
     if (CK) { cloakBody(C2, ckArgs); return; }
     // the rim first, every shape stroked, then the fills over it, so only the outline of the whole figure shows
     for (const d of shapes) C2.fill(d, D, 1, `stroke="${pal[3]}" stroke-width="${f(5 / s)}" stroke-opacity="${rimOp}" stroke-linejoin="round"`);
@@ -202,13 +204,13 @@ function foe(C, pose = 'stand', { at, h = 500, back = false, flip = false, measu
     for (const [a, b] of edges) C2.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="${pal[3]}" stroke-width="${f(5 / s)}" stroke-opacity="${back ? 0.35 : 0.75}" stroke-linecap="round" fill="none"/>`);
     for (const [x, y, r] of [[-20, -532, 7.5], [8, -534, 6.5]]) { const p = H([x, y]); C2.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r * er)}" fill="${pal[3]}" opacity="${eyeOp}"/>`); }
   });
-  const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = outline.map(toCard);
+  const toCard = p => [at[0] + p[0] * s * (flip ? -1 : 1), at[1] + p[1] * s], hd = toCard(H([0, -530])), outlineC = M2 ? [...M2.outline.slice(0, 16), ...hood.map(H).map(toCard), ...M2.outline.slice(16)] : outline.map(toCard);
   if (!measure && (hd[0] < 70 || hd[0] > 1050 || hd[1] < 80 || hd[1] > 540)) warn(C, `foe head at ${hd.map(Math.round)} outside the window`);
   if (!measure) (C._heads = C._heads || []).push(hd);
   if (!measure) { keepOut(C, outlineC); logFoe(C); }
   // dress: the foe drawn again (or for the first time, after measure) with its own colours: { col, rim, lw, op, eyes, arms, behind }.
   // For cards and helpers that used to repaint F.outline as one flat shape.
-  const dress = (C3 = C, o = {}) => { keepOut(C3, outlineC); logFoe(C3); return C3.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => cloakBody(C2, Object.assign({}, ckArgs, { C: C3 }, { over: o }))); };
+  const dress = (C3 = C, o = {}) => { if (FOE2) { keepOut(C3, outlineC); logFoe(C3); return require('./foe2').draw(C3, g2, Object.assign({ eyes: typeof o.eyes === 'string' ? o.eyes : undefined, over: o }, 'near' in o ? { near: o.near } : {}, 'far' in o ? { far: o.far } : {}, o.arms === false ? { arms: false } : {}, { nearHand: o.nearHand, farHand: o.farHand })); } keepOut(C3, outlineC); logFoe(C3); return C3.g(`translate(${f(at[0])},${f(at[1])}) scale(${(flip ? -s : s).toFixed(4)},${s.toFixed(4)})`, C2 => cloakBody(C2, Object.assign({}, ckArgs, { C: C3 }, { over: o }))); };
   return { cloak: CK, dress, outline: outlineC, facing: flip ? 1 : -1, head: toCard(H([0, -530])), chest: toCard(T([-20, -360])), hand: Q.F ? toCard(T(Q.F[1])) : null, elbow: Q.F ? toCard(T(Q.F[0])) : null, fore: Q.F ? toCard(T(mul2(add2(Q.F[0], Q.F[1]), 0.5))) : null, blade: Q.cleaver ? toCard(T(add2(Q.F[1], mul2(norm2(sub2(Q.F[1], Q.F[0])), Q.weapon === 'sword' ? 190 : Q.weapon === 'hammer' ? 96 : 110)))) : null, top: toCard(H([0, -600])), front: toCard(T([-90, -300])), shoulder: toCard(T([-70, -420])), collar: toCard(T([-16, -468])), s };
 }
 

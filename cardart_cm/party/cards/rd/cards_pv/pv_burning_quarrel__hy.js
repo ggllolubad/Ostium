@@ -9,6 +9,7 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_burning_quarrel', { land: [790, 400] }), r = A.rng11(9);
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   S.floorFade(C, 440, { col: '#2a2019', op: 0.92, band: 110 });
   // ---- foe one
   hy.FOE_POSES.pv_jerk = { lean: -20, head: -34 };

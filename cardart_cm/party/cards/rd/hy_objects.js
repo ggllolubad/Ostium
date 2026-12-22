@@ -56,7 +56,7 @@ function objCard(id, { course } = {}) {
   if (PROP.has('c2') && act === 'foe') C.zoom = 'auto';
   if (act === 'rise') { rise(C, o); return C.svg(); }
   if (act === 'loom') { loom(C, o); return C.svg(); }
-  ({ ring, pour, swing, strike, bash, crash, bind, throw: throwIt, emit })[fam](C, o);
+  ({ ring, pour, swing, strike, bash, crash, bind: throwIt, /* no cord or chain is ever wrapped round a foe (Cole, 2026-12-22) */ throw: throwIt, emit })[fam](C, o);
   return C.svg();
 }
 

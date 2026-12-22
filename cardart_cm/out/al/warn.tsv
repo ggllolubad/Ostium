@@ -1,0 +1,2 @@
+fl_fire	foe height 1000 outside 330..560
+al_rat_swarm	head 192,31,273,162 not wholly in the window

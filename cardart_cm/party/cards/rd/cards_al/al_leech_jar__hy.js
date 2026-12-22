@@ -19,9 +19,10 @@
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_leech_jar', { land: [800, 300] });
+  C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   const dbg = process.env.AL_DBG || '/dev/null', r = C.r;
-  const F = hy.foe(C, 'recoil', { at: [880, 612], h: 556 });
+  const F = hy.foe(C, 'recoil', { at: [880, 612], h: 556, near: [[-128, -388], [-192, -462]], far: [[118, -330], [126, -236]] });
   A.foeEyes(C, F);
   const BLOOD = { body: '#6a080c', core: '#e06060', shade: '#2a0204' }, GORGED = { col: '#2f2a1e', dark: '#0d0b07', lite: '#77704c', spec: '#efe9cc', creaseOp: 0.5 };
   // the fastened leeches: two in profile on the front edge (head y, tail y, arch height, width), arched off the cloak
@@ -30,6 +31,8 @@ module.exports = () => {
   const fastened = [[F.chest[1] - 136, F.chest[1] - 24, 34, 36], [F.chest[1] + 200, F.chest[1] + 84, 30, 38]];
   const placed = fastened.map(([ya, yb, h, w]) => { const A1 = A.frontAt(F, ya), B1 = A.frontAt(F, yb), n0 = A.lerp2(A1.n, B1.n), nl = Math.hypot(n0[0], n0[1]), n = [n0[0] / nl, n0[1] / nl];
     return { a: [A1.p[0] + n[0] * 2, A1.p[1] + n[1] * 2], b: [B1.p[0] + n[0] * 2, B1.p[1] + n[1] * 2], n, h, w }; });
+  // the upper one hangs on the forearm it has thrown up, not on its face
+  Object.assign(placed[0], { a: [768, 146], b: [790, 236], n: [-0.98, 0.2], h: 32 });
   for (const L of placed) A.leechArch(C, L.a, L.b, L.n, L.h, L.w, Object.assign({ rim: C.pal[3], lx: -1 }, GORGED));
   // on the face: placed from the front edge inward (so they lie on the cloak, not off it)
   const on1 = A.frontAt(F, F.chest[1] + 36).p, on2 = A.frontAt(F, F.chest[1] + 250).p;

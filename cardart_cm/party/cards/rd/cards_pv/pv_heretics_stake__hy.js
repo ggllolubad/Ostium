@@ -1,13 +1,12 @@
 'use strict';
 // Heretic's Stake. OBJECT layout (new: a low, close still life of the aftermath; no crowd, no square, no figure): the
 // stake tall and cut off by the frame top, rising out of a heap of half-burnt kindling.
-// Chain: a charred stake, black and split in long cracks glowing orange deep inside -> an iron chain hangs slack from a
-// staple on it in two real catenary loops, its end trailing down onto the heap with an open shackle -> the heap at its
+// Chain: a charred stake, black and split in long cracks glowing orange deep inside -> the heap at its
 // foot: half-burnt faggots seen side-on (charred ends, ember cracks), a soft mound of grey-white ash with volume, live
 // embers -> one tongue of fire catching again at the stake's base (the Fire it applies) -> thin smoke rising past it.
 // 3D: the stake ~25 cm thick, a few degrees off upright, seen from low and close; the heap a mound ~1.5 m across round
 // its foot; the floor dissolves into the dark behind (FAULTS 8). Light: the fire at the base (land) and the embers.
-// Layers: floor fade -> back faggots -> stake (char, cracks) -> chain + staple -> ash mound -> front faggots -> embers ->
+// Layers: floor fade -> back faggots -> stake (char, cracks) -> ash mound -> front faggots -> embers ->
 // fire -> smoke -> front ash lip.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
 module.exports = () => {
@@ -26,20 +25,9 @@ module.exports = () => {
   const outline = []; for (let i = 0; i <= 16; i++) { const t = i / 16, w = w0 + (w1 - w0) * t; outline.push(Pt(t, -w + (rnd() - 0.5) * 3)); } for (let i = 16; i >= 0; i--) { const t = i / 16, w = w0 + (w1 - w0) * t; outline.push(Pt(t, w + (rnd() - 0.5) * 3)); }
   const gid = 'sk' + C.id_(); C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(sb[0] - 30)}" y1="0" x2="${f(sb[0] + 30)}" y2="0"><stop offset="0" stop-color="#0c0806"/><stop offset="0.35" stop-color="#2a1e16"/><stop offset="0.6" stop-color="#1a120c"/><stop offset="1" stop-color="#060403"/></linearGradient>`);
   C.raw(`<path d="${Dp(outline)}" fill="url(#${gid})" stroke="${INK}" stroke-width="3"/>`);
-  // char checking: a scaly crackle of small dark blocks with lit edges
-  for (let i = 0; i < 60; i++) { const t = rnd() * 0.95, o = (rnd() - 0.5) * 44, p = Pt(t, o); C.raw(`<path d="M${f(p[0] - 6)},${f(p[1])}L${f(p[0] + 6)},${f(p[1] + 1)}" stroke="#4a3a2e" stroke-width="1.2" opacity="0.6"/>`); }
-  // long splits glowing orange in their depths (brightest low, near the fire), dark lips
-  for (const [o, t0, t1] of [[-8, 0.02, 0.42], [10, 0.08, 0.3], [2, 0.36, 0.7], [-14, 0.5, 0.8]]) { const pts = []; for (let i = 0; i <= 12; i++) { const t = t0 + (t1 - t0) * i / 12; pts.push(Pt(t, o + Math.sin(i * 1.7 + o) * 2.6)); }
-    const d = 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L'); const hot = 1 - t0;
-    C.raw(`<path d="${d}" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ff7a20" stroke-width="3.4" fill="none" opacity="${f(0.5 + 0.5 * hot)}" stroke-linecap="round"/><path d="${d}" stroke="#ffd890" stroke-width="1.2" fill="none" opacity="${f(0.6 * hot)}"/><path d="${d}" stroke="#ff8a30" stroke-width="12" fill="none" opacity="0.18" filter="url(#soft)"/>`); }
-  // ---- the chain: a staple driven into the stake, the chain hanging in two slack loops, its end trailing onto the
-  // heap with an open shackle
-  const stp = Pt(0.62, 6); A.fbar(C, [[stp[0] - 14, stp[1] - 2], [stp[0] + 16, stp[1] + 2]], 9, { pal: A.PAL.iron, t: 3 }); A.rivet(C, [stp[0] - 14, stp[1] - 2], 4); A.rivet(C, [stp[0] + 16, stp[1] + 2], 4);
-  const stp2 = Pt(0.44, -10); A.fbar(C, [[stp2[0] - 14, stp2[1] - 2], [stp2[0] + 10, stp2[1]]], 8, { pal: A.PAL.iron, t: 3 });
-  const loopB = A.catenary([stp[0] + 4, stp[1] + 6], [stp2[0] - 4, stp2[1] + 4], 64), loopA = A.catenary([stp[0] + 14, stp[1] + 6], [672, 470], 70);
-  A.chainLinks(C, loopA); A.chainLinks(C, loopB);
-  { const sh = [672, 478]; C.raw(`<path d="M${sh[0] - 14},${sh[1] + 4}A15,15 0 1 1 ${sh[0] + 16},${sh[1] + 2}" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${sh[0] - 14},${sh[1] + 4}A15,15 0 1 1 ${sh[0] + 16},${sh[1] + 2}" stroke="#6a6e74" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${sh[0] - 8},${sh[1] - 8}A12,12 0 0 1 ${sh[0] + 8},${sh[1] - 10}" stroke="#d8dee4" stroke-width="1.6" fill="none"/>`);
-    A.rivet(C, [sh[0] - 14, sh[1] + 6], 4.5); A.rivet(C, [sh[0] + 16, sh[1] + 4], 4.5); }
+  for (let i = 0; i < 120; i++) rnd();   // keeps the heap below exactly as it was
+  // cracked char plates and long splits along the grain, smooth and tapering, glowing in their depth (2026-12-22: the chain, staples and shackle are gone)
+  require('../parts_tu').charStake(C, Pt, 30, [[-9, 0.0, 0.4, 7, 3], [11, 0.1, 0.33, 5, -3], [3, 0.42, 0.8, 6, -4], [-15, 0.5, 0.68, 3.6, 2], [16, 0.72, 0.93, 3.6, -2]], { outline });
   // ---- the heap round the foot: a lumpy dark mass of burnt kindling, more faggots lying on it at angles, grey-white
   // ash drifted in its hollows and banked low at its front (volume: lit tops, shadowed skirts; no dark holes)
   { const top = [[250, 612], [290, 560], [340, 530], [380, 512], [430, 500], [470, 486], [520, 478], [570, 480], [620, 486], [670, 500], [720, 516], [770, 538], [820, 570], [850, 612]];

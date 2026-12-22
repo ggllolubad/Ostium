@@ -1,13 +1,8 @@
-# Open questions for Cole (2026-12-22). Do not change these cards without his answer.
-1. The dial on the Oracle's chest: four long marks in a ring look like a cross in a circle at small size (used by white-power groups). Twelve even marks would fix it; it is on the hero, so
-   the hero art and every card that shows it would be re-rendered.
-2. The old frost burst on 37 Elementalist cards that were never redrawn looks like a cannabis leaf: swap only the burst for the new ice crystals?
-3. 17 cards with the older pillar-shaped foe: redraw with the newer foe? al_leech_jar, du_haemorrhage, pv_pitch_soaked_bolt, pv_spark_rod, pv_burning_quarrel, pv_kindling_line,
-   pv_ash_on_the_wind, fl_fire, al_hurled_pitch, al_fester, al_rat_swarm, deaths_ledger, blight_bloom, twist_the_pin, or_second_hand, or_red_ink, du_burnt_bridges.
-4. Under his rule (no hanging or slavery reading), show him these passed cards: pv_auto_da_fe (torch-lit crowd in pointed hoods round a stake with chains: a lynch mob?) and pv_heretics_stake
-   (a charred stake with chains on it). pv_pyre_of_the_damned has the old pillar foes too.
-5. Names that still lean on hanging or slavery although the pictures are fixed: Hanging Day, Whip, Shackle, Hangman's Knot, Brand, Execution Bolt, Whipping Boy. Keep or rename?
-6. Mention only: The Pricking, Under Oath, Ordeal by Fire, Book of Names keep the witch-trial theme; heroes cut their own arms on the lose-HP cards (content note?); three Oracle cards carry
-   real Latin (Book of Hours is scripture).
-Settled: harsher cards (Iron Maiden, Headsman's Round and the like) stay: the foes may be hurt.
-Settled: Silence the Caster now reads "The seal goes on before the third word." (Cole, 2026-12-22).
+# Open questions for Cole. All of 2026-12-22's were answered with "ok" to the recommendations (12:22 PT):
+- Oracle's square dial: twelve even marks (DONE, live). Frost burst: new ice (DONE, live). 17 redone cards with the armless foe: hooded foe with arms (in the fix round).
+- Auto-da-fe new picture; Heretic's Stake keeps the stake, no chains; Pyre of the Damned hooded foes; Pursuivant's Writ turned part-way.
+- Renamed: Whip = Full Gallop, Shackle = Snagged Blade, Hangman's Knot = Weaver's Knot, Whipping Boy = Straw Man (DONE). Hanging Day, Brand, Execution Bolt stay.
+- Order: touch-ups, then the Billman's 104, then the ~440 cards never redrawn.
+Settled: harsher cards stay; the foes may be hurt. The witch-trial theme, cut arms on lose-HP cards and real Latin stay.
+## New, to mention
+- The RELIC Hangman's Knot (rl_hangmans_knot) still has that name and a noose picture (an empty noose is acceptable to him).
