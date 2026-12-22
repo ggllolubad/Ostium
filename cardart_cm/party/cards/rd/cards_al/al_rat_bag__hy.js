@@ -1,52 +1,19 @@
 'use strict';
-// Rat Bag. Chain: the alchemist carries the plague sack low at his side, its gathered neck tied and clenched in his
-// hanging near fist, the weight of the rats sagging in its bottom -> its seam has burst low on the side toward the foes
-// -> rats are spilling out of the split: one squeezing out head first, one dropping to the floor -> more run along the
-// floor at the foes -> one is already up the nearest foe's cloak, another at the feet of the foe beyond it (Apply 2
-// Toxin; the rite passes it down the line). A faint green reek comes off the split and trails after them.
-// Anchors: the near fist is solved onto a point straight down (a little forward) from the measured shoulder, so the arm
-// hangs; the sack hangs from that fist by its tie (the tie at the fist's centre, the sack swung a little toward the
-// foes); the rats come from the sack's computed split; the floor rats stand on the floor line; the climbing rat lies on
-// the target foe's measured front outline, the running one at the second foe's feet.
-// Layers: the far foe -> the target -> rats on/at them -> eyes -> the alchemist -> the sack -> his fist over its neck
-// -> the rat squeezing out of the split -> the rat dropping -> the floor rats -> the reek.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Rat Bag (B+ pass 2026-12-22). A granary. He holds a big sack bottom up by its two corners and shakes it -> a solid mass of brown rats, backs lit, falls out of its mouth and spreads over the boards -> it has
+// reached two foes: they are climbing them. Layers: granary -> him -> second foe, rats -> first foe, rats -> floor rats by depth -> sack -> mouth rats -> fists.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('al_rat_bag', { land: [780, 320] });
-  P.inkDefs(C);
-  const floorY = 598, dbg = process.env.AL_DBG || '/dev/null', rk = 0.8;
-  const F2 = hy.foe(C, 'stand', { at: [990, 612], h: 410, back: true });
-  const F = hy.foe(C, 'cower', { at: [790, 612], h: 448 });
-  // a rat up the target's cloak, on its front edge, head up; another at the far foe's feet, rearing at its hem
-  const fr = F.outline.slice(0, 5), onFront = fr.reduce((b, q) => (Math.abs(q[1] - 470) < Math.abs(b[1] - 470) ? q : b));
-  A.rat(C, [onFront[0] + 30, onFront[1]], -72, rk, { leap: true });
-  const hem = F2.outline[0];
-  A.rat(C, [hem[0] - 24, floorY - 40], -30, rk * 0.9, { leap: true });
-  A.foeEyes(C, F); A.foeEyes(C, F2);
-  // the alchemist, whole, standing; his near arm hangs with the sack, his far arm low behind him
-  const scale = 0.88, at = [200, floorY - 262 * 0.88], base = { torso: -3, head: 6, thigh_n: -8, thigh_f: 10 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
-  // the far arm hangs a little behind him (its rest pose holds a flask up; that is solved away first)
-  const hip0 = A.hero(C, base, o).J('pelvis'), bfar = A.reach(C, base, 'f', [hip0[0] - 26, hip0[1] + 50], o, { ua: [-120, 150, 4], fa: [-150, 60, 4] });
-  Object.assign(base, { upperarm_f: bfar.pose.upperarm_f, forearm_f: bfar.pose.forearm_f });
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_n'), Lu = Math.hypot(...[0, 1].map(i => R0.J('forearm_n')[i] - sh[i])) + Math.hypot(...[0, 1].map(i => R0.J('hand_n')[i] - R0.J('forearm_n')[i]));
-  const hangT = [sh[0] + Lu * 0.3, sh[1] + Lu * 0.93];
-  const bn = A.reach(C, base, 'n', hangT, Object.assign({ bend: [-60, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4] });
-  const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  P.ground(C, at[0] + 20, 190, floorY + 4, 0.45);
-  R.put();
-  // the sack, hanging from the fist by its tie, swung a little toward the foes
-  const SK = A.sack(C, [nf[0] + 2, nf[1] + 8], -12, 1.06);
-  R.over(['hand_n']);
-  // a rat squeezing out of the split, head first and down; one dropping to the floor below it, twisting
-  const sp = SK.split;
-  { const cid = 'out' + C.id_(); C.def(`<clipPath id="${cid}"><path clip-rule="evenodd" d="M-50,-50H1200V700H-50Z ${smooth(SK.outline, true, 0.7)}"/></clipPath>`);
-    C.raw(`<g clip-path="url(#${cid})">`); A.rat(C, [sp[0] + 22, sp[1] + 10], 50, rk * 0.92, { leap: true }); C.raw('</g>'); }
-  A.rat(C, [sp[0] + 110, floorY - 84], 14, rk, { leap: true });
-  // the floor rats, running at the foes: two, apart, each its own size and stride
-  A.rat(C, [580, floorY - 28], -6, rk * 0.95, { leap: true });
-  A.rat(C, [700, floorY - 20], 4, rk * 0.8, { leap: false });
-  // the reek: low, off the split and trailing after them along the floor
-  S.smoke(C, [[sp[0] + 10, sp[1] + 4], [sp[0] + 80, sp[1] + 40], [520, floorY - 44], [700, floorY - 60]], 30, { col: '#97a048', shade: '#3e4a1a', op: 0.32 });
-  require('fs').appendFileSync(dbg, `ratbag bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} split ${sp.map(Math.round)} bottom ${SK.bottom.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);
+  const C = hy.card('al_rat_bag', { land: [420, 440] }), c = A3.granary(C), lit = '#ffd890', L = [600, 60], r = PV.rng11(8); PV.halo(C, [600, 60], 460, 0.5, '#ffd080');
+  const cN = [652, 138], cF = [756, 112], o = { at: [896, 352], scale: 0.94, mirror: true, hide: ['flask', 'apron'] }, R = A.fig(C, { torso: 2, head: 10, thigh_n: 14, shin_n: 6, thigh_f: -18, shin_f: 12 }, o, { f: cN, n: cF }); PV.log('al_rat', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)}`); A2.shadow(C, 896, 596, 170, 14); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: lit });
+  const rat = (p, a, k, x) => A3.ratRun(C, p, a, k, Object.assign({ tone: Math.floor(r() * 4), seed: Math.floor(r() * 99) }, x));
+  const M2 = E3.stand(C, [372, 536], 0.76, { bend: [0, 0, 2, 8, 14], dy: [0, 0, 2, 6, 10], face: 1, head: 8, L, lit, eyes: 'wide', seed: 8, glow: 0.34, nearTop: true, near: { el: [-104, -190], wr: [-140, -300], hand: 'open', sh: [-40, -236] }, far: { el: [118, -190], wr: [150, -296], hand: 'open', sh: [62, -238] } }); rat(M2.at(9, 0.1), -72, 0.62, { pose: 'climb' }); rat(M2.at(17, -0.5), -104, 0.56, { pose: 'climb', flip: false }); rat(M2.at(4, 0.9), -50, 0.6, { pose: 'leap', flip: true });
+  const M1 = E3.stand(C, [156, 596], 0.98, { bend: [30, 12, -4, -14, -10], dy: [0, 2, 8, 14, 16], face: 1, head: 0, L, lit, eyes: 'wide', seed: 5, glow: 0.34, nearTop: true, near: { el: [-96, -150], wr: [-60, -76], hand: 'open', sh: [-40, -236] }, far: { el: [122, -230], wr: [140, -350], hand: 'open', sh: [60, -238] } }); rat(M1.at(6, 0.5), -80, 0.8, { pose: 'climb' }); rat(M1.at(13, -0.1), -66, 0.74, { pose: 'climb' }); rat(M1.at(20, 0.62), -112, 0.68, { pose: 'climb' }); rat(M1.H(-58, -150), -34, 0.6, { pose: 'climb' });
+  const sh = (x, y, k) => A2.shadow(C, x, y + 27 * k, 62 * k, 7, 0.6);
+  C.raw(`<ellipse cx="500" cy="556" rx="330" ry="44" fill="#0a0604" opacity="0.5" filter="url(#soft)"/>`);
+  // the run across the floor: rows by depth, close by the sack and thinning toward the foes, every one its own way round
+  for (const [x, y, k, a, fl, pose] of [[660, 484, 0.62, 4, 1, 'run'], [576, 488, 0.6, -6, 1, 'leap'], [488, 494, 0.6, 3, 1, 'run'], [620, 508, 0.7, -4, 1, 'run'], [716, 504, 0.68, 8, 0, 'run'], [530, 518, 0.7, 6, 1, 'leap'], [436, 520, 0.68, -3, 1, 'run'], [680, 532, 0.78, 5, 1, 'leap'], [588, 540, 0.8, -8, 1, 'run'], [494, 550, 0.8, 4, 1, 'run'], [392, 552, 0.78, 10, 1, 'leap'], [742, 548, 0.8, -5, 1, 'run'], [650, 568, 0.9, 6, 1, 'run'], [550, 580, 0.92, -4, 1, 'leap'], [446, 588, 0.92, 3, 1, 'run'], [330, 584, 0.88, -10, 1, 'run'], [742, 594, 0.96, 2, 1, 'run'], [644, 606, 1.0, -3, 1, 'sit'], [520, 616, 1.02, 5, 1, 'run']]) { sh(x, y, k); rat([x, y], a, k, { flip: !!fl, pose }); }
+  const mo = [702, 356]; for (const [x, y, a, k] of [[-30, 156, 118, 0.76], [26, 160, 72, 0.76], [-6, 126, 98, 0.76], [-38, 100, 80, 0.72], [36, 106, 112, 0.74], [2, 84, 84, 0.72], [38, 58, 104, 0.72], [-40, 46, 74, 0.72]]) rat([mo[0] + x, mo[1] + y], a, k, { pose: 'leap' });
+  A.sackDown(C, cN, cF, 232, { seed: 4 }); for (const [x, y, a, k] of [[-36, 0, 100, 0.72], [2, 18, 82, 0.78], [36, 2, 112, 0.72], [-14, -14, 64, 0.66], [20, -16, 94, 0.66]]) rat([mo[0] + x, mo[1] + y], a, k, { pose: 'leap' });
+  R.top(['hand_f', 'hand_n']);
   return C.svg();
 };

@@ -1,43 +1,18 @@
 'use strict';
-// Quicksilver. A still life. Chain: an hourglass stands on the stone, filled not with sand but with quicksilver -> the
-// bright metal will not wait to fall: what is left of it stands in the upper bulb with its skin drawn up round, and
-// races through the neck in one hard thread -> it strikes the pool in the lower bulb and leaps back up in a crown of
-// mirror beads -> a few beads of it have got out and lie on the stone at its foot (gains 3 Momentum).
-// Anchors: the glass is painted in the bulbs' own traced outlines (trace/fl_haste.json: the see-through part of the
-// cut-out); each body of quicksilver is the traced bulb below its level, so it lies against the glass; the stone is
-// placed from the hourglass's foot.
-// Layers: stone -> hourglass -> (in each traced bulb) the glass's depth, the quicksilver, the thread and its crown ->
-// the glass's catch-lights over all -> beads on the stone.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), S = require('../surf'), { hy, f, poly, smooth, INK } = K;
+// Quicksilver, fl_haste (B+ pass 2026-12-22). A still life: a scribe's desk under a window. A sand-glass filled with quicksilver -> the silver goes through the waist in one bright rushing thread, has filled the
+// foot and burst out through the glass in rolling beads -> beside it a quill, only just let go, has not yet reached the desk. Layers: window, desk -> sheet, ink-horn -> glass -> beads -> quill.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { line } = require('../parts_x1'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('fl_haste', { land: [560, 280] });
-  P.inkDefs(C);
-  const id = 'fl_haste', s = 0.47, a = 6, ip = [330, 583], cp = [548, 296], H = { at: A.at(ip, cp, a, s) }, foot = H.at([330, 1150]);
-  S.slab(C, foot[0] - 420, foot[0] + 430, foot[1] - 44, foot[1] + 26, { inset: 60 });
-  P.ground(C, foot[0], 190, foot[1] - 2, 0.55);
-  A.pin(C, id, ip, cp, a, s);
-  const top = A.traced(id, 'bulb_top'), bot = A.traced(id, 'bulb_bot'), SV = A.qsFill(C);
-  const ct = 'ht' + C.id_(), cb = 'hb' + C.id_(), dT = smooth(top.filter((_, i) => i % 3 === 0), true, 0.7), dB = smooth(bot.filter((_, i) => i % 3 === 0), true, 0.7);
-  C.def(`<clipPath id="${ct}"><path d="${dT}"/></clipPath><clipPath id="${cb}"><path d="${dB}"/></clipPath>`);
-  // the width of a bulb at a height, from its own traced outline
-  const span = (poly2, y) => { const xs = []; for (let i = 0; i < poly2.length; i++) { const p = poly2[i], q = poly2[(i + 1) % poly2.length]; if ((p[1] - y) * (q[1] - y) <= 0 && p[1] !== q[1]) xs.push(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])); } return [Math.min(...xs), Math.max(...xs)]; };
-  const yT = 470, yB = 806, [tl, tr] = span(top, yT), [bl, br] = span(bot, yB), nx = 330;
-  A.inImg(C, ip, cp, a, s, C2 => {
-    // the glass: a dark clear depth in each bulb, the wall darker where it turns away at the sides
-    for (const [cl, d] of [[ct, dT], [cb, dB]]) C2.raw(`<g clip-path="url(#${cl})"><path d="${d}" fill="#182a2e" opacity="0.62"/><path d="${d}" fill="none" stroke="#060e10" stroke-width="54" opacity="0.5"/><path d="${d}" fill="none" stroke="#9fc0c4" stroke-width="10" opacity="0.5"/></g>`);
-    // what is left in the upper bulb: its skin drawn up into a dome, the metal lying against the glass below it
-    C2.raw(`<g clip-path="url(#${ct})"><rect x="0" y="${yT}" width="662" height="400" fill="${SV}"/><path d="M${tl},${yT + 6}C${tl + 50},${yT - 62} ${tr - 50},${yT - 62} ${tr},${yT + 6}L${tr},${yT + 40}L${tl},${yT + 40}Z" fill="${SV}"/><path d="M${tl + 6},${yT + 4}C${tl + 54},${yT - 58} ${tr - 54},${yT - 58} ${tr - 6},${yT + 4}" fill="none" stroke="${INK}" stroke-width="7"/><path d="M${tl + 44},${yT - 12}C${tl + 110},${yT - 38} ${nx + 10},${yT - 42} ${nx + 70},${yT - 34}" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/><path d="M${nx + 110},${yT - 26}L${nx + 150},${yT - 14}" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/><path d="M${nx - 86},${yT + 40}L${nx - 12},${yT + 136}" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8"/><path d="M${nx + 96},${yT + 34}L${nx + 20},${yT + 130}" stroke="#0e1216" stroke-width="12" stroke-linecap="round" opacity="0.6"/></g>`);
-    // the thread through the neck and down the lower bulb: hard, bright, a dark edge to it
-    C2.raw(`<path d="M${nx - 9},596L${nx + 9},596L${nx + 6},${yB}L${nx - 6},${yB}Z" fill="#e9eef2" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M${nx + 3},600L${nx + 2.5},${yB - 4}" stroke="#2a323a" stroke-width="4"/><path d="M${nx - 4},604L${nx - 3},${yB - 30}" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="70 16 30 12"/>`);
-    // the pool in the lower bulb, lying in the bulb's own outline
-    C2.raw(`<g clip-path="url(#${cb})"><rect x="0" y="${yB}" width="662" height="200" fill="${SV}"/><ellipse cx="${(bl + br) / 2}" cy="${yB + 2}" rx="${(br - bl) / 2}" ry="26" fill="#d6dde3" stroke="${INK}" stroke-width="6"/><ellipse cx="${(bl + br) / 2 - 20}" cy="${yB - 2}" rx="${(br - bl) / 2 * 0.62}" ry="13" fill="#f8fbfd"/><ellipse cx="${nx}" cy="${yB + 4}" rx="62" ry="13" fill="none" stroke="#39424a" stroke-width="6"/><path d="M${bl + 30},${yB + 46}Q${nx},${yB + 84} ${br - 30},${yB + 46}" fill="none" stroke="#0e1216" stroke-width="16" opacity="0.55"/></g>`);
-    // the crown it throws up where the thread strikes: tongues of the metal and the beads flung off them
-    A.burst(C2, [nx, yB - 2], 170, { dir: -Math.PI / 2, spread: 2.5, n: 6, drops: 0, sag: 0.34, heart: 0.2, wk: 1.25, col: A.QS, shift: 3 });
-    for (const [x, y, r, el] of [[nx - 112, yB - 128, 34, 1], [nx + 104, yB - 160, 24, 1], [nx - 30, yB - 196, 16, 1.1], [nx + 158, yB - 70, 40, 0.9], [nx - 170, yB - 56, 20, 1], [nx + 50, yB - 110, 11, 1]]) A.qbead(C2, x, y, r, el);
-    // the glass over everything inside it: long hard catch-lights down the near side of each bulb, a window's light on the far side
-    for (const [y0, y1, cl] of [[300, 470, ct], [680, 850, cb]]) C2.raw(`<g clip-path="url(#${cl})"><path d="M150,${y0 + 10}C128,${y0 + 60} 128,${y1 - 60} 152,${y1}" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity="0.92"/><path d="M186,${y0 + 4}C172,${y0 + 40} 170,${y0 + 80} 176,${y0 + 104}" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/><path d="M506,${y0 + 30}L530,${y0 + 60}L524,${y0 + 124}L500,${y0 + 96}Z" fill="#ffffff" opacity="0.32"/></g>`);
-  });
-  // beads of it that have got out, lying on the stone at its foot
-  for (const [dx, dy, r] of [[-262, 2, 19], [-214, 16, 8], [244, 10, 13], [292, 0, 6]]) { C.raw(`<ellipse cx="${f(foot[0] + dx + 3)}" cy="${f(foot[1] + dy + r * 0.8)}" rx="${f(r * 1.2)}" ry="${f(r * 0.32)}" fill="#000" opacity="0.45"/>`); A.qbead(C, foot[0] + dx, foot[1] + dy, r, 0.86); }
+  const C = hy.card('fl_haste', { land: [560, 330] }); A3.scribeWindow(C); const r = PV.rng11(6);
+  // the sheet he was writing, and the ink
+  C.raw(`<path d="${smooth([[108, 486], [330, 470], [392, 560], [372, 574], [120, 594], [72, 580]], true, 0.12)}" fill="#e4dabc" stroke="${INK}" stroke-width="4.5"/>`); for (let i = 0; i < 5; i++) line(C, [[128 - i * 5, 504 + i * 14], [220, 497 + i * 14], [[316, 322, 328, 236, 0][i] || 160, 491 + i * 14]], 3.4, '#4a3c2c', 0.8);
+  A2.shadow(C, 196, 470, 44, 7, 0.5); A.lathe(C, [196, 468], [[0, 34], [10, 40], [34, 34], [46, 20], [54, 24]], { e: 0.24, col: '#4a4e58', dark: '#0e1014', lite: '#dfe6f0', w: 4.4, top: 'open', inside: '#0a0c12', lx: 1 });
+  const g = A3.quickGlass(C, [548, 566], 516, 128, { a: 3 }), s = g.spill;
+  g.crack(); const sil = (d, k = 1) => { C.raw(`<path d="${d}" fill="#c4ced6" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`); };
+  // out of the crack: a thin bright string, thick at its root, breaking before the desk; under it a shallow round-edged pool still spreading in lobes
+  { const c = [s[0] + 70, 570], el = (x, y, a, b) => `M${f(c[0] + x - a)},${f(c[1] + y)}a${a},${b} 0 1 0 ${2 * a},0a${a},${b} 0 1 0 ${-2 * a},0Z`; C.raw(`<ellipse cx="${c[0] + 14}" cy="${c[1] + 18}" rx="112" ry="15" fill="#000" opacity="0.5" filter="url(#soft)"/>`); A3.wetMass(C, [el(0, 0, 60, 17), el(-34, 4, 34, 12), el(46, 4, 40, 12), el(20, -8, 34, 12), el(82, 6, 22, 8), el(10, 12, 40, 9)], { body: '#b4c0ca', low: '#5a6672', lite: '#ffffff', deep: '#141a20', r: 7, edge: 3.4, gloss: 1.4 }); C.raw(`<path d="${smooth([[c[0] - 48, c[1] + 3], [c[0] - 6, c[1] - 4], [c[0] + 44, c[1] + 1], [c[0] + 84, c[1] + 6], [c[0] + 30, c[1] + 8], [c[0] - 20, c[1] + 9]], true, 0.8)}" fill="#2c3640" opacity="0.75"/>`); }
+  { const d = A.ribD([[s[0] - 6, s[1] - 2], [s[0] + 20, s[1] + 6], [s[0] + 38, s[1] + 38], [s[0] + 45, s[1] + 74]], [9, 12, 7, 2.5], 30, 0.1, 4); sil(d); A3.clip(C, d, () => C.raw(`<path d="${d}" fill="none" stroke="#2c3640" stroke-width="7" transform="translate(5,1)"/><path d="${d}" fill="none" stroke="#ffffff" stroke-width="5" transform="translate(-2,-1)"/>`)); A3.silverBead(C, [s[0] + 47, s[1] + 92], 7, { sq: 1.2, sh: false }); A3.silverBead(C, [s[0] + 50, s[1] + 114], 5, { sq: 1.2, sh: false }); }
+  for (const [x, y, w] of [[836, 540, 17], [880, 572, 22], [932, 530, 12], [968, 562, 15], [1010, 586, 19], [1044, 540, 9], [790, 594, 14], [904, 604, 11], [1084, 572, 8], [430, 588, 13], [404, 566, 7]]) A3.silverBead(C, [x, y], w); for (const [x, y, w] of [[720, 474, 8], [742, 500, 6], [706, 506, 5]]) A3.silverBead(C, [x, y], w, { sq: 0.95, sh: false });
+  A3.fallingQuill(C, [856, 392], 118, 300, { ink: 3 }); C.raw(`<ellipse cx="846" cy="506" rx="64" ry="7" fill="#000" opacity="0.35" filter="url(#soft)"/>`);
   return C.svg();
 };

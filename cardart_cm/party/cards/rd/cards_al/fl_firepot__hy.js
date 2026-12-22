@@ -1,42 +1,19 @@
 'use strict';
-// Fire Pot. Chain: the alchemist has lobbed it underarm with his near hand, that arm still up along the throw -> the
-// black pot of pitch is in the air, turning, belly first, the lit rag stuffed in its mouth streaming flame back along
-// its flight -> it is a hand's breadth from the chest of the foe, which has thrown its arms up against it, lit orange
-// down its front by the fire coming at it (Deal 3, Apply 2 Fire).
-// Anchors: the rag and its flame sit in the pot's traced mouth (trace/fl_firepot.json); the line of the lob starts at
-// the rig's measured near fist and ends at the pot; the firelight on the foe is the foe's own front outline, clipped
-// inside it.
-// Layers: foe -> firelight on its front (clipped) -> the lob's line -> speed strokes -> flame off the rag -> pot ->
-// rag -> the alchemist.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+// Fire Pot, fl_firepot (B+ pass 2026-12-22). Inside a stockade by night. From the fighting-walk at the back he has just thrown it -> a round clay pot, burning rag still in its neck, breaks on the foe's shoulder ->
+// the oil goes everywhere at once as liquid fire: over the hood, down the robe, off it in burning gouts on the ground. Layers: stockade -> him -> foe -> fire -> pot pieces -> gouts.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), E3 = require('../parts_el3'), A2 = require('../parts_al2'), A3 = require('../parts_al3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('fl_firepot', { land: [700, 290] });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'cower', { at: [948, 612], h: 486 });
-  // the pot in the air, mouth trailing up and back, belly leading down toward the foe's chest
-  const id = 'fl_firepot', s = 0.185, a = -58, ip = [434, 640], cp = [F.front[0] - 186, F.front[1] - 70], H = { at: A.at(ip, cp, a, s) };
-  const mouth = A.tracedAt(id, 'mouth', H), mc = A.cen(mouth);
-  // the firelight it throws on the foe: its front edge lit, inside its own outline
-  A.onFoe(C, F, () => { C.raw(`<path d="${smooth(F.outline.slice(0, 8), false, 0.75)}" fill="none" stroke="#ff9a3a" stroke-width="26" opacity="0.3" filter="url(#soft)"/><path d="${smooth(F.outline.slice(0, 8), false, 0.75)}" fill="none" stroke="#ffc878" stroke-width="7" opacity="0.5"/>`); });
-  A.foeEyes(C, F, 0.9);
-  // the alchemist who lobbed it: weight back, the near arm up along the throw, the far arm down behind him
-  const hs = 0.86, hat = [176, 598 - 262 * hs], hb = { torso: -8, head: -8, thigh_f: -18, shin_f: 14, thigh_n: 14, shin_n: 4, upperarm_f: 150, forearm_f: 30 }, ho = { at: hat, scale: hs, hide: ['flask'], hand: 'hand_n' };
-  const hbest = A.reach(C, hb, 'n', [hat[0] + 150, hat[1] - 226], ho, { ua: [-180, 180, 4], fa: [-150, 40, 4] });
-  const RH = A.hero(C, hbest.pose, ho), fist = RH.fist('n');
-  P.ground(C, hat[0] + 10, 140, 600, 0.45);
-  // the lob: up from his hand and over, down to the pot
-  P.dry(C, A.arc([fist[0] + 24, fist[1] - 20], [mc[0] - 24, mc[1] - 10], 118, 9), 6, C.pal[3], { dry: 1, body: false, op: 0.45, bristles: 3 });
-  A.trail(C, [cp[0] - 30, cp[1] - 16], [1, 0.42], { n: 5, len: 150, spread: 150, w: 6, op: 0.4 });
-  C.glow(cp[0], cp[1], 210, '#ff8a30', 0.45);
-  // the flame off the rag, torn back along the flight
-  C.raw(`<g transform="rotate(-66 ${f(mc[0])} ${f(mc[1])})">`); A.fire(C, [mc[0], mc[1] + 8], 62, 170, { n: 3, smoke: 0.45, drift: -0.12, embers: 10 }); C.raw('</g>');
-  A.pin(C, id, ip, cp, a, s);
-  // the rag stuffed in its mouth: a twisted wad of cloth standing out of the traced mouth, charred at its end
-  P.at(C, mc, a, s * 5.2, C2 => { C2.cel(smooth([[-30, 6], [-27, -8], [-14, -20], [0, -26], [15, -19], [27, -9], [30, 6], [12, 10], [-10, 10]], true, 0.7), '#cdbb98', { w: 2.6, shadow: poly([[-36, -2], [36, -2], [36, 14], [-36, 14]]), hatch: 0.3, light: poly([[-22, -12], [6, -24], [10, -16], [-18, -6]]), rough: false });
-    for (const [x0, x1] of [[-18, -8], [0, 6], [14, 20]]) C2.line(`M${x0},6Q${(x0 + x1) / 2},-8 ${x1},-18`, { w: 2, col: '#5a4a38', op: 0.75 });
-    C2.raw(`<path d="${smooth([[-12, -19], [0, -27], [14, -20], [6, -17], [-4, -18]], true, 0.7)}" fill="#2a1c12" opacity="0.85"/>`); });
-  // a gob of burning pitch shaken out of it, falling behind
-  A.bead(C, [mc[0] - 44, mc[1] + 70], 5.5, [-0.3, 1], A.TAR); A.fire(C, [mc[0] - 44, mc[1] + 66], 14, 34, { n: 1, smoke: 0, drift: -0.3, embers: 1, bare: true });
-  RH.put();
+  const C = hy.card('fl_firepot', { land: [420, 260] }), c = A3.palisadeYard(C), lit = '#ffb068', r = PV.rng11(5), rb = (q, w, sd = 4) => A.ribD(q, w, 34, 0.25, sd), T = (p, a, l, w, b, s) => A2.tongue(p, a, l, w, b, s);
+  const wk = c.P(2.2, c.wy + 0.09, 3.4), sc = 0.46, F = [wk[0] - 78, wk[1] - 172], o = { at: [wk[0] + 6, wk[1] - 290 * sc], scale: sc, mirror: true, hide: ['flask', 'apron', 'hand_f'] }, R = A.fig(C, { torso: 24, head: -4, thigh_n: 22, shin_n: 12, thigh_f: -34, shin_f: 28 }, o, { f: F, n: null }); PV.log('fl_fp', `df ${R.df} wk ${wk.map(Math.round)} head ${R.bbox('head').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: -4, dy: 3, rim: lit }); { const e = R.J('forearm_f'), w = R.J('hand_f'), l = Math.hypot(w[0] - e[0], w[1] - e[1]); A3.gloveOpen(C, w, [(w[0] - e[0]) / l, (w[1] - e[1]) / l], 0.4, { lw: 1.6 }); }
+  const G = [480, 330]; PV.halo(C, G, 460, 0.75, '#ff8a34'); A2.shadow(C, 330, 600, 190, 16);
+  const M = E3.stand(C, [330, 602], 1.06, { bend: [60, 30, -10, -50, -66], dy: [0, 2, 8, 20, 26], face: 1, head: -16, L: G, lit, eyes: 'wide', seed: 5, glow: 0.4, nearTop: true, near: { el: [-124, -160], wr: [-190, -240], hand: 'open', sh: [-60, -234] }, far: { el: [138, -140], wr: [206, -80], hand: 'open', sh: [50, -236] } });
+  const s0 = M.at(17.5, 1.0), s = [s0[0] + 22, s0[1] - 4], H = (x, y) => M.H(x, y), dn = i => M.at(i, 0.74);
+  const FC = { cols: ['#8a3410', '#dc6a1c', '#f8ac44', '#fff0b8'], r: [3.4, 9, 16], glow: 0.5, warp: 24, eat: 0.5 };
+  A2.tornFire(C, [rb([[s[0] - 10, s[1]], dn(14), dn(10), dn(6), dn(1)], [40, 34, 26, 18, 6]), rb([s, M.at(20, 0.7), M.at(23.4, 0.3), M.at(24.4, -0.3)], [34, 24, 15, 4], 6), rb([s, M.at(15, 0.1), M.at(10, -0.05), M.at(5, 0.05)], [28, 22, 13, 3], 7), T([s[0] + 10, s[1] - 24], -88, 190, 28, 24, 3), T([s[0] + 40, s[1] - 14], -58, 200, 30, -26, 5), T([s[0] + 50, s[1]], -26, 170, 26, 28, 7), T([s[0] + 48, s[1] + 26], 8, 130, 20, 26, 4), T([s[0] + 20, s[1] + 40], 44, 100, 17, -20, 6), T(dn(12), -50, 90, 18, 24, 2), T(dn(8), -40, 74, 15, -20, 8), T(dn(4), -58, 60, 13, 22, 6)], [], { ...FC, seed: 5 });
+  const P = A3.firePot(C, [s[0] + 40, s[1] - 10], 1.12, 18); A2.fireBody(C, [T([P.rim[0] - 8, P.rim[1] - 6], -98, 84, 14, 22, 3), T([P.rim[0] + 10, P.rim[1] - 6], -74, 62, 12, -18, 5), rb([[P.rim[0] - 26, P.rim[1] + 2], [P.rim[0], P.rim[1] - 8], [P.rim[0] + 26, P.rim[1] + 4]], [6, 10, 6], 3)], { r: [2.4, 6, 11] });
+  // burning gouts: thrown clear, each with its own tail, and burning where they fall
+  for (const [x, y, a, l, w] of [[s[0] + 128, s[1] - 70, -40, 62, 11], [s[0] + 168, s[1] + 6, 6, 56, 10], [s[0] + 96, s[1] - 132, -66, 54, 10], [s[0] + 150, s[1] + 84, 48, 50, 9], [s[0] + 214, s[1] - 58, -20, 40, 8], [s[0] - 90, s[1] - 130, -130, 50, 9]]) A2.fireBody(C, [T([x, y], a + 180, l, w, 16, Math.round(x))], { r: [2, 5, 8], glow: 0.4 });
+  for (const [x, y, w] of [[560, 584, 60], [660, 560, 34], [470, 604, 44], [716, 596, 26]]) A2.tornFire(C, [rb([[x - w, y], [x, y - 5], [x + w, y]], [3, 9, 3], x), T([x - w * 0.4, y - 3], -98, w * 0.9, w * 0.2, 20, 3), T([x + w * 0.1, y - 3], -84, w * 1.2, w * 0.22, -22, 5), T([x + w * 0.5, y - 3], -76, w * 0.7, w * 0.17, 18, 7)], [], { ...FC, r: [2.4, 6, 10], warp: 14, seed: 3 });
+  for (let i = 0; i < 60; i++) { const a = -2.6 + r() * 3, k = 60 + r() * 260; PV.fleck(C, [s[0] + 20 + Math.cos(a) * k, s[1] + Math.sin(a) * k], 1.6 + r() * 2.8, [Math.cos(a), Math.sin(a)], 3 + r() * 3); }
   return C.svg();
 };
