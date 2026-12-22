@@ -1,37 +1,20 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
-alchemist	al_catalytic_still	C	Rainbow bars with bristle ends read as neon rings. Spout pipe floats across the chest, unattached to the still.	todo
-alchemist	al_kindle_the_rot	C	Blue and orange stock fires with green hexagon halos are pasted on the robe. Brimstone lump in the hand is tiny; pose is passive.	todo
-alchemist	al_solve_et_coagula	C	Staff, coloured gems on an arc, flame jet and stock fires all compete. Gems read as interface icons; no dissolve-then-harden idea.	todo
-alchemist	al_alkahest	B	Hole through the foe is a clean see-through egg, not dissolving flesh. Solvent flask is missing; alchemist is a head behind a block.	todo
 alchemist	al_base_to_gold	B	Molten pour turns into stock starburst lightning over the chest, and the head is lost behind it. Metal should cling, drip and burn.	todo
-alchemist	al_black_bile	B	Lying foe is a stiff rectangle above no floor, with button boils. Bile is four bead drops from a pale cup.	todo
-alchemist	al_black_rot	B	Pit is a thin dark ellipse the foes stand in like a puddle, with leaf-like green splats. Show depth and dug walls.	todo
-alchemist	al_black_work	B	Smoke is a purple sausage from the skull's eye. Wound is a jagged cut-out, and the skull hides the thrower's grip.	todo
-alchemist	al_boiling_flood	B	Kettle floats beside the hands, handles sprung off. Flood is a flat blue strip with solid white claw splashes.	todo
 alchemist	al_brine_splash	B	Brine is two claw-ended pieces, the second starting from the foe's eye. Red-tipped stock fires are pasted on the robe.	todo
-alchemist	al_chaser	B	Three separate things in a row: drinker, thrower with a backward arm, tiny flask over an unhurt foe. The chaser is lost.	todo
 alchemist	al_draw_the_venom	B	Bezoar reads as a glass bauble with a cork, half hidden by the glove. Red glow on the foe is unexplained.	todo
-alchemist	al_fume_hood	B	Gas is flat rows of soft yellow balls that read as bushes. The cowl is plain; the hand floats before the face.	todo
 alchemist	al_infect_the_wound	B	Slop is a solid green tongue starting outside the basin. Make a sheet pouring off the lip that breaks into gobs.	todo
-alchemist	al_marsh_lights	B	Foes stand in a row with identical green stock flames on their hoods and button boils. No marsh; reads as three candles.	todo
 alchemist	al_potash	B	Ash arcs as a pale even ribbon from a small shovel. Foe's chest is a flat green splat; the link is unclear.	todo
 alchemist	al_powder_pot	B	Flat hard-edged stock fire with red tips swallows the foe. The pot is three shards and the thrower strolls by unconcerned.	todo
 alchemist	al_prima_materia	B	Rainbow bars with bristle ends read as neon rings. Cauldron and paddle are good; let the thick brew simply bury the foe.	todo
-alchemist	al_putrefaction	B	Toadstools are clean clip-art standing in a dark tray with two stock flames, stuck on the robe rather than growing from it.	todo
-alchemist	al_quicklime	B	Sack reads as a teapot or stomach. White clump and flat stock fire with red tips are pasted pieces, not burning powder.	todo
-alchemist	al_rectify	B	Retort's stream is a stiff tube ending in a stock fire patch at the neck; loose blue lines hang on the robe unexplained.	todo
 alchemist	al_ripen	B	Boils are round brass-like buttons with red halos. Alchemist stands idle; the small foes are mirror copies. No burst or spill shown.	todo
 alchemist	al_rough_cut	B	Thrower's hand is empty; green teardrops cross to a leaf-like splat and a stock fire on the hood. No cut is shown.	todo
 alchemist	al_salt_spray	B	Spray is two solid claw-ended pieces, the second starting from nowhere. Shell-like jar hides the hand.	todo
 alchemist	al_sour_wick	B	Large flat stock fire with red tips. Green strands read as seaweed. Lamp is a small unclear lump.	todo
 alchemist	al_spagyric_rain	B	Hanging pan is faint under stock flame. Orange and white drop icons rain in even rows, with identical white splash crowns.	todo
 alchemist	al_stink_pot	B	Gas is hard-edged yellow boulders with crease lines. Alchemist only stands by. The cracked pot is good.	todo
-alchemist	al_transmute	B	Crossing arms and a small glass ball confuse. Stock fire and an ice crown are pasted on the foe; no change shown.	todo
 alchemist	al_war_tonics	B	Two dark figures overlap into one lump. Upturned cup reads as a metal cone; the glowing flask steals the eye.	todo
 alchemist	al_wormwood	B	Purple struck-out symbol on the robe is a pasted interface icon. Herb bunch floats beyond an open hand; grey leaves lose shape.	todo
-alchemist	fl_blast	B	Flat clip-art fire and ball smoke hide both foes. Thrower twists away at the left edge; the keg is a few splinters.	todo
 alchemist	fl_brinejar	B	Brine is two solid claw-ended arms joined at a white blob. Jar is a few tiny shards.	todo
-alchemist	fl_draught	B	Drinking hand floats beyond the mug, separate from its handle, and the wrist breaks. Mug is a tiny barrel tipped at the face.	todo
 alchemist	al_aqua_fortis	B+	Acid is one solid tongue with claw ends; thin it at the bottle neck and break it into drops.	todo
 alchemist	al_athanor	B+	Two outlets confuse it; drop the steam jet and keep the furnace-mouth fire, now with a glow on the robe.	todo
 alchemist	al_bandolier	B+	Belt is stretched like a harp with five tiny bottles hanging on strings; seat larger flasks in leather loops along it.	todo

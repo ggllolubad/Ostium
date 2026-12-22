@@ -17,6 +17,7 @@ for B in ('ey', 'ex', 'cu', 'cv'):                   # interim art for cards wit
         k = os.path.basename(p)[:-4]; k = ALIAS.get(k, k)
         NEWIDS = set(open(f'{CM}/ship_newids.txt').read().split()) if os.path.exists(f'{CM}/ship_newids.txt') else set()
         if k in cd and k not in src and (not os.path.exists(f"{G}/assets/art/cards/{cd[k].get('art', k)}.jpg")): src[k] = p
+if len(sys.argv) > 1: src = {k: p for k, p in src.items() if k in sys.argv[1:]}   # ship.py <id>...: only these (a card still being repaired keeps an old entry in ship_rerender)
 new = upd = skip = 0; skipped = []
 for k, p in sorted(src.items()):
     art = cd[k].get('art', k); dst = f'{G}/assets/art/cards/{art}.jpg'
