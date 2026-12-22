@@ -96,3 +96,4 @@ No smooth upright column of water with a round foaming head (a fountain): crude.
 No foe bound at the wrists, hauled by rope or chain, strung up, or whipped at a post: with these black figures it recalls slavery and lynching (2026-12-22).
 No rope, chain or crook may touch a foe or end near one, and no foe's fist may close round a shaft (2026-12-22).
 No fist round any upright candle, rod or neck with a face near it; no limb entering a round hole (2026-12-22).
+No gas or smoke filling a closed room with figures in it, and nobody shutting a door on them: recalls a gas chamber. Gas only outdoors or in a place open to the sky (2026-12-22).

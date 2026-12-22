@@ -25,14 +25,14 @@ Keep the present idea unless a line says otherwise; the fault named in the queue
 21. al_liquid_courage: DONE and live.
 22. al_magnum_opus: a great open chest crammed with flasks, rolls, tools, straw; he lifts out one glowing vessel; light on his face. PLACE: attic.
 23. al_measured_dose: he pours to the line of a big glass measure held by the bulwark; both vessels large and clear of the armour. PLACE: apothecary counter.
-24. al_miasma_jar: a big jar cracked open on the flags in the foreground pours yellow gas; two solid foes half swallowed; he pulls a door shut. PLACE: cellar stair.
+24. al_miasma_jar: roofless ruined cloister, open sky: he has just thrown the big jar from the front; it has burst on the flags and yellow gas rolls over two foes. No door, no closed room.
 25. al_miasmatic_cloud: he swings a smoking pot in an iron cradle; one low rolling cloud with torn edges crosses three foes. PLACE: plague street (or_stutter's from the other end, by day).
 26. al_panacea: a twisted unicorn horn, plain spiral, dipped in the duelist's pewter cup; the green poison in it clears in a ring. PLACE: feast table.
 ## Batch al-b3 (12)
 27. al_pour_it_out: he stands two steps up and empties a flask, arm high, over the hood of a foe lunging at him from below, its hand on the rail, not on him; liquid sheets over the cloth and eats it. PLACE: alley steps.
 28. al_rat_bag: he shakes a heaving sack out; a mass of lit-backed rats pours over the floor and up two foes. PLACE: granary.
 29. al_red_work: a tall glass pelican with two looping arms over coals; he feeds the fire with tongs, red light through him, drops run back down the arms. PLACE: vaulted furnace room.
-30. al_slow_match: the glowing end of a match-cord wound on a short forked linstock touches the gas round three foes and it lights; the cord stays in his hand, nowhere near a foe. PLACE: mine shaft foot.
+30. al_slow_match: the glowing end of a match-cord wound on a short linstock touches low marsh gas round three foes and it lights along the ground; cord stays in his hand. PLACE: open quarry floor at dusk, wide sky.
 31. al_snatch_from_the_door: the duelist lies on a black threshold with grey light behind; he hauls him back by the wrist and holds the flask to his mouth. PLACE: the door itself.
 32. al_superheat: a flask over a white fire in tongs, boiling hard, held close to the foe, whose robe smoulders and chars on that side. PLACE: glassblower's furnace.
 33. al_untested_dose: the duelist drinks it himself, head back, glass in his own hand, no straps; the first change shows (veins, one eye bright); the alchemist watches with a notebook. PLACE: bare room, chair kicked over.

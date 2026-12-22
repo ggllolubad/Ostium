@@ -1,16 +1,9 @@
 # calling	card	grade	fault	status. Blind grades 2026-12-21, Ironbound = A. Remove a row when its fix ships (done.py).
-alchemist	al_elixir_of_life	B+	Ampoule reads as a horn or light beam into the eye; give it glass edges, a drawn neck and one gold drop.	todo
 alchemist	al_fen_water	B+	Yellow fumes are noodle strands hiding the hood; use short broken vapour and keep both eyes visible.	todo
-alchemist	al_flash_pan	B+	Stock flames are pasted over the robe and a ball-smoke puff floats free; let one white flash do the work.	todo
-alchemist	al_foul_bellows	B+	Gas past the first foe turns into a row of green balls; let it spread as a ragged low cloud.	todo
-alchemist	al_fulminating_gold	B+	Stock lightning and starbursts bury the foe; show several small gold grains bursting with smoke and pitting instead.	todo
 alchemist	al_ironbark_rub	B+	Bark-covered arm breaks into dark tangled pieces at the elbow; make one solid arm with a clear edge where bark spreads.	todo
 alchemist	al_lance_the_boil	B+	Pus is an even tube ending in a mushroom blob; thin it at the wound and break it into ropes and drops.	todo
-alchemist	al_magnum_opus	B+	Chest front is a plain board box with only three items; pack in more bottles, rolls and tools with straw.	todo
 alchemist	al_measured_dose	B+	Two glass vessels are tiny and overlap the hands; enlarge flask and cup and separate them from the grey armour.	todo
 alchemist	al_miasma_jar	B+	Foes inside the gas are thin outlines; keep them solid and half swallowed, and make the broken jar larger.	todo
-alchemist	al_miasmatic_cloud	B+	Gas is soft round puffs in columns; make one low rolling cloud with torn edges, and join the pot's frame to the fist.	todo
-alchemist	al_panacea	B+	no visible spiral, reads as a stick; cup looks like plastic	todo
 alchemist	al_pour_it_out	B+	Pour lands in a stock splash crown that reads as a sprout on the hood; let the liquid sheet over the cloth instead.	todo
 alchemist	al_rat_bag	B+	Rats melt into the dark; light their backs, add mass at the bag's mouth and vary the poses.	todo
 alchemist	al_red_work	B+	Alchemist only stands beside it; have a hand feeding or turning the vessel, and show drops running back down the arms.	todo
@@ -70,8 +63,6 @@ elementalist	el_flashover	B+	Coloured flames on the robe read as small pasted ic
 elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the sword detached from the hand; keep one solid arm crusted with ice.	todo
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
-hexweaver	hags_finger	B+	Rope runs hand to hand and the finger-like staff floats past the near fist; show it gripped and pulling the foe.	todo
-hexweaver	knotted_cord	B+	Foe's blade is a short dark stub over the cord; show the blade biting into one big knot.	todo
 hexweaver	mirror_shard	B+	Shard is a faceted grey stone tied to the shield; make it a jagged bright mirror with a reflection in it.	todo
 hexweaver	pact_of_bones	B+	Beak is hidden in the fist, so it reads as a bone club; hold the back of the skull, beak clear.	todo
 hexweaver	passing_bell	B+	Four foes at different depths stand in one ruled row; stagger them and let the bell's sound visibly bend the nearest.	todo
