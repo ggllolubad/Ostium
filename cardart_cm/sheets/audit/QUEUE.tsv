@@ -6,18 +6,7 @@ elementalist	el_flashover	B+	Coloured flames on the robe read as small pasted ic
 elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the sword detached from the hand; keep one solid arm crusted with ice.	todo
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
-pursuivant	pv_aspergill	B+	Holy water is a chain of dots; throw it as one arc of drops falling on the row.	todo
-pursuivant	pv_bolt_after_bolt	B+	Only one bolt has landed; show several in the foe, one behind another.	todo
-pursuivant	pv_book_of_names	B+	quill's line reads as a crack in the page	todo
-pursuivant	pv_break_the_circle	B+	Kick is lost in a white puff; show the chalk line smeared and broken under the boot, with the ring's gap visible.	todo
-pursuivant	pv_cleansing_flame	B+	Candle and held hand are small and low between the two bodies; enlarge the flame touching the wrist.	todo
-pursuivant	pv_empty_quiver	B+	Bolt is a stiff flat upright beside the quiver; lean it out of the mouth or let it fall, with volume on the shaft.	todo
-pursuivant	pv_fire_lance_bolt	B+	Flame still jets forward past the bolt head while the struck foes stand at its tail; put them in front of the jet.	todo
-pursuivant	pv_goats_foot_lever	B+	Lever floats with a scrap of string; show it hooked on a real crossbow's string with a hand hauling.	todo
 pursuivant	pv_line_them_up	B+	Pike head sits pasted beside the first hood as a second idea; drop it, and thicken the bolt passing through all three.	todo
-pursuivant	pv_no_sanctuary	B+	Loose charms scatter round the rope as icons; string them on the rope and show the shrine tipping as it is pulled.	todo
-pursuivant	pv_ordeal_by_fire	B+	brand reads as a window; handle passes behind without joining	todo
-pursuivant	pv_overdraw	B+	string straight and slack; pull it back to the hand	todo
 pursuivant	pv_pursuivants_writ	B+	Writ's text is ruled dashes; write real script. Foes' smoking heads are unexplained.	todo
 pursuivant	pv_recant	B+	Blue ribbons between shield and foe do not show which way the ward moves; peel it visibly off the shield, or back onto it.	todo
 pursuivant	pv_set_the_pavise	B+	Ally behind the pavise is only a small head and a stray sword; crouch a readable figure clearly in its cover.	todo
@@ -37,5 +26,4 @@ vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; dra
 vessel	ve_hearth_cakes	B+	Cakes are small flat discs and the hearth behind is faint; enlarge and brown them, and show the fire clearly.	todo
 vessel	ve_mend_the_seals	B+	Mended forearm reads as a separate glove stuck on a sleeve; join wrist to arm and enlarge the seal and stitching.	todo
 vessel	ve_open_hand	B+	Purple drips and bristles behind the head are two unexplained effects; keep one clear burst out of the back at the palm's push.	todo
-pursuivant	pv_iron_collar	B	Slavery reading (Cole): now Confessional, see bplus_pv_el.md.	todo
 pursuivant	pv_witchs_bridle	B	Slavery reading (Cole): horse bridle at a forge, see bplus_pv_el.md.	todo
