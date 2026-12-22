@@ -7,3 +7,4 @@ E. Heroes cutting their own arms: bloodletting, blood_offering, tithe_of_blood, 
 F. 37 Elementalist cards not yet redrawn: the old frost burst looks like a cannabis leaf.
 G. Names that pull the picture back to a loaded place: Noose, Hanging Day, Whip, Shackle, Hangman's Knot, Brand, Execution Bolt. The reviewer suggests renaming (for example Snare, Dead Drop, Crack the Reins, Clasp).
 - bw_k_scourge joins the self-cutting cards in E (a hero scourges himself before a cross).
+- du_no_quarter cuts down a white flag (refusing a surrender); the foes are armed and attacking. Mentioned only.
