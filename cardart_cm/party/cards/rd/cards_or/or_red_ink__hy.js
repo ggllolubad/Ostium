@@ -17,16 +17,16 @@ module.exports = () => {
   // the foe on its knees at the right, reeling back from the quill (a kneeling pose with the body and head thrown back:
   // a pose of this card's own, added to hy's table for this render only)
   hy.FOE_POSES.or_kneel_back = hy.FOE_POSES.or_kneel_back || { lean: -8, head: -24, kneel: true };
-  const fo = { at: [830, 612], h: 480, arms: false, far: [[132, -270], [176, -130]] }, Fm = hy.foe(C, 'or_kneel_back', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
-  const wy = Fm.chest[1] + 70, sp = O.spanAt(pg, wy), wound = [sp[0] + 14, wy], Ln = 92;
+  const fo = { at: [880, 612], h: 480, arms: false, far: [[132, -270], [176, -130]] }, Fm = hy.foe(C, 'or_kneel_back', Object.assign({ measure: true }, fo)), pg = O.foePoly(Fm);
+  const wy = Fm.chest[1] + 26, sp = O.spanAt(pg, wy), wound = [sp[0] + 44, wy], Ln = 128;
   // the Fatebinder standing over it, close; her far upper arm down at her side, the forearm level, the fist solved so the
   // nib lands in the wound
-  const base = { torso: 4, head: 4, upperarm_n: 30, forearm_n: 40, hand_f: 0, hand_n: 0 }, sc = 1.5, want = O.norm([-0.36, -0.94]);
+  const base = { torso: 4, head: 4, upperarm_n: 30, forearm_n: 40, hand_f: -34, hand_n: 0 }, sc = 1.5, want = O.norm([-0.74, -0.68]);
   // her body set from the wound: her far shoulder 130 px behind and 110 px above the fist (upper arm down, forearm level)
   const sh0 = O.hero(C, base, { cls: 'oracle_fatebinder', at: [0, 0], scale: sc }).J('upperarm_f');
-  const o = { cls: 'oracle_fatebinder', at: [wound[0] - 130 - sh0[0], wound[1] - Ln - 98 - sh0[1]], scale: sc, hide: ['hourglass', 'robe_front', 'quill'], hand: 'hand_f' };
-  const b = O.reach(C, base, 'f', [wound[0], wound[1] - Ln], o, { ua: [-170, 60], fa: [-140, 10], score: R => { const q = R.fist('f'), g = R.gripAxis('f'), nib = [q[0] - g[0] * Ln, q[1] - g[1] * Ln]; return Math.hypot(nib[0] - wound[0], nib[1] - wound[1]) + 200 * (1 - (g[0] * want[0] + g[1] * want[1])); } });
-  const R = O.hero(C, b.pose, o), fist = R.fist('f'), g = R.gripAxis('f'), nib = [fist[0] - g[0] * Ln, fist[1] - g[1] * Ln];
+  const o = { cls: 'oracle_fatebinder', at: [wound[0] - 230 - sh0[0], wound[1] - Ln - 70 - sh0[1]], scale: sc, hide: ['hourglass', 'robe_front', 'quill'], hand: 'hand_f' };
+  const b = O.reach(C, base, 'f', [wound[0] + want[0] * Ln, wound[1] + want[1] * Ln], o, { ua: [-170, 60], fa: [-140, 10], score: R => { const q = R.fist('f'), g = R.gripAxis('f'), w2 = [wound[0] + want[0] * Ln, wound[1] + want[1] * Ln]; return Math.hypot(q[0] - w2[0], q[1] - w2[1]) + 26 * (1 - (g[0] * want[0] + g[1] * want[1])); } });
+  const R = O.hero(C, b.pose, o), fist = R.fist('f'), g = O.norm([fist[0] - wound[0], fist[1] - wound[1]]), nib = [wound[0] - g[0] * 4, wound[1] - g[1] * 4];
   R.put();
   // the foe drawn after her body (it kneels a little nearer than her robe's edge), then her arm again over it
   { // the foe with a hole where her forearm and fist pass in front of it (their drawn outline, convex hull, a little
@@ -39,7 +39,7 @@ module.exports = () => {
   // the wound: a slanting gash across its belly, the blood that has run from it down to the floor
   const gp = O.gash(C, [[wound[0] - 10, wound[1] - 18], [wound[0] + 2, wound[1]], [wound[0] + 22, wound[1] + 14]], 14, { well: false });
   O.bloodRun(C, [[wound[0] + 8, wound[1] + 14], [wound[0] + 6, wound[1] + 48], [wound[0], wound[1] + 86], [wound[0] - 2, 596]], 7, 4);
-  O.pool(C, [wound[0] - 4, 602], 44, 8);
+  require('../parts_tu').flatPool(C, [wound[0] - 10, 598], 104, 11, { seed: 5 });
   // the quill: a long flight feather; bare horn shaft below the fist to the cut nib, the vane above
   const nAx = [-g[1], g[0]], top = [fist[0] + g[0] * 135, fist[1] + g[1] * 135], at = (t, w = 0) => [nib[0] + (top[0] - nib[0]) * t + nAx[0] * w, nib[1] + (top[1] - nib[1]) * t + nAx[1] * w];
   (fn => fn())(() => {

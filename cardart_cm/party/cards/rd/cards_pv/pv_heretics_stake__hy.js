@@ -1,47 +1,26 @@
 'use strict';
-// Heretic's Stake. OBJECT layout (new: a low, close still life of the aftermath; no crowd, no square, no figure): the
-// stake tall and cut off by the frame top, rising out of a heap of half-burnt kindling.
-// Chain: a charred stake, black and split in long cracks glowing orange deep inside -> the heap at its
-// foot: half-burnt faggots seen side-on (charred ends, ember cracks), a soft mound of grey-white ash with volume, live
-// embers -> one tongue of fire catching again at the stake's base (the Fire it applies) -> thin smoke rising past it.
-// 3D: the stake ~25 cm thick, a few degrees off upright, seen from low and close; the heap a mound ~1.5 m across round
-// its foot; the floor dissolves into the dark behind (FAULTS 8). Light: the fire at the base (land) and the embers.
-// Layers: floor fade -> back faggots -> stake (char, cracks) -> ash mound -> front faggots -> embers ->
-// fire -> smoke -> front ash lip.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
+// Heretic's Stake (new picture, 2026-12-22). An open field outside a town at night, nobody there. A thick burnt post, its top split and charred, stands in a great pile of round firewood with the sawn ends toward us -> the fire that was lit
+// under it has caught again and climbs one side of the post in a long flame -> embers and smoke go up from its top.
+// Anchor: the post and the flame on it. No figure, no chain, no rope. Layers: sky, town, field -> glow -> back billets -> post -> flame on it -> front billets -> low fire between them -> embers, smoke.
+const K = require('../r2kit'), A = require('../parts_pv'), S = require('../surf'), T = require('../parts_tu'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_heretics_stake', { land: [540, 470] });
-  P.inkDefs(C);
-  S.floorFade(C, 470, { col: '#2e2620', op: 0.9, band: 110 });
-  let z = 29; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const Dp = (pp, c = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
-  // glow of the embers on the floor and the stake's foot
-  C.raw(`<ellipse cx="540" cy="520" rx="330" ry="90" fill="#ff8a30" opacity="0.18" filter="url(#soft2)"/>`);
-  // ---- back faggots, half burnt, leaning in toward the stake
-  for (const [a, b, sd] of [[[330, 560], [500, 430], 1], [[760, 560], [590, 428], 2], [[420, 520], [530, 410], 3], [[680, 520], [570, 410], 4]]) A.faggot(C, a, b, 30, { charred: 0.55, seed: sd });
-  // ---- the stake: a thick charred post, a little off upright, split in long cracks glowing deep inside
-  const sb = [540, 520], st = [556, -10], w0 = 30, w1 = 27, u = (() => { const d = [st[0] - sb[0], st[1] - sb[1]], l = Math.hypot(...d); return [d[0] / l, d[1] / l]; })(), n = [-u[1], u[0]];
-  const Ls = Math.hypot(st[0] - sb[0], st[1] - sb[1]), Pt = (t, o) => [sb[0] + u[0] * Ls * t + n[0] * o, sb[1] + u[1] * Ls * t + n[1] * o];
-  const outline = []; for (let i = 0; i <= 16; i++) { const t = i / 16, w = w0 + (w1 - w0) * t; outline.push(Pt(t, -w + (rnd() - 0.5) * 3)); } for (let i = 16; i >= 0; i--) { const t = i / 16, w = w0 + (w1 - w0) * t; outline.push(Pt(t, w + (rnd() - 0.5) * 3)); }
-  const gid = 'sk' + C.id_(); C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(sb[0] - 30)}" y1="0" x2="${f(sb[0] + 30)}" y2="0"><stop offset="0" stop-color="#0c0806"/><stop offset="0.35" stop-color="#2a1e16"/><stop offset="0.6" stop-color="#1a120c"/><stop offset="1" stop-color="#060403"/></linearGradient>`);
-  C.raw(`<path d="${Dp(outline)}" fill="url(#${gid})" stroke="${INK}" stroke-width="3"/>`);
-  for (let i = 0; i < 120; i++) rnd();   // keeps the heap below exactly as it was
-  // cracked char plates and long splits along the grain, smooth and tapering, glowing in their depth (2026-12-22: the chain, staples and shackle are gone)
-  require('../parts_tu').charStake(C, Pt, 30, [[-9, 0.0, 0.4, 7, 3], [11, 0.1, 0.33, 5, -3], [3, 0.42, 0.8, 6, -4], [-15, 0.5, 0.68, 3.6, 2], [16, 0.72, 0.93, 3.6, -2]], { outline });
-  // ---- the heap round the foot: a lumpy dark mass of burnt kindling, more faggots lying on it at angles, grey-white
-  // ash drifted in its hollows and banked low at its front (volume: lit tops, shadowed skirts; no dark holes)
-  { const top = [[250, 612], [290, 560], [340, 530], [380, 512], [430, 500], [470, 486], [520, 478], [570, 480], [620, 486], [670, 500], [720, 516], [770, 538], [820, 570], [850, 612]];
-    C.raw(`<path d="${K.smooth(top.map((q, i) => [q[0], q[1] + (i % 2 ? 6 : -4)]), false, 0.5)}Z" fill="#1e1610" stroke="#0a0604" stroke-width="2"/>`); }
-  for (const [a, b, sd, ch] of [[[360, 540], [480, 500], 11, 0.8], [[700, 530], [590, 496], 12, 0.7], [[440, 560], [560, 520], 13, 0.5], [[640, 566], [760, 540], 14, 0.6]]) A.faggot(C, a, b, 28, { charred: ch, seed: sd });
-  S.ashBank(C, 250, 860, 612, 80, { live: 8, peak: 0.45 });
-  // ---- front faggots, charred, lying in the ash
-  A.faggot(C, [300, 600], [450, 570], 30, { charred: 0.7, seed: 7 }); A.faggot(C, [810, 606], [660, 572], 32, { charred: 0.6, seed: 8, lit: true });
-  // embers in the ash
-  for (let i = 0; i < 14; i++) S.ember(C, [400 + rnd() * 300, 490 + rnd() * 60], 3 + rnd() * 4);
-  // ---- fire catching again at the stake's foot, and thin smoke rising past the stake
-  C.raw(`<circle cx="${sb[0]}" cy="${sb[1] - 30}" r="90" fill="#ff9a40" opacity="0.3" filter="url(#soft2)"/>`);
-  AL.fireO(C, [sb[0] - 18, sb[1] - 30], 46, 120, { n: 3, smoke: 0, embers: 2 });
-  AL.fireO(C, [sb[0] + 24, sb[1] - 24], 26, 70, { n: 2, smoke: 0, embers: 0 });
-  S.smoke(C, [[sb[0] + 10, sb[1] - 130], [sb[0] + 40, sb[1] - 230], [sb[0] + 20, sb[1] - 330]], 30, { op: 0.4 });
+  const C = hy.card('pv_heretics_stake', { land: [540, 330] }), rnd = A.rng11(8);
+  A.nightSky(C, { moon: null, hor: 440, top: '#120f1c', low: '#5c3428', glow: '#ff9a50', stars: 30, clouds: 9, seed: 23, roofs: [[[-10, 450], [-10, 396], [40, 396], [70, 360], [100, 396], [170, 396], [170, 372], [230, 372], [252, 300], [274, 372], [330, 404], [380, 404], [410, 376], [440, 404], [440, 450]], [[760, 450], [760, 410], [800, 384], [840, 410], [900, 410], [900, 380], [960, 380], [990, 350], [1020, 380], [1080, 400], [1130, 400], [1130, 450]]], tone: ['#1c1620', '#1c1620'] });
+  A.turf(C, { gy: 440, L: [540, 480], lit: '#d88a4c', mid: '#4a3226', dark: '#120c0c', seed: 12 }); A.halo(C, [530, 330], 430, 0.8, '#ff8a30'); C.raw('<ellipse cx="540" cy="560" rx="420" ry="60" fill="#ff8a30" opacity="0.3" filter="url(#soft2)"/>');
+  const B = (a, b, R, sd, o = {}) => T.billet(C, a, b, R, { seed: sd, ...o });
+  // the back of the pile, leaning in to the post
+  B([300, 470], [480, 400], 30, 3); B([786, 468], [610, 398], 30, 4); B([370, 430], [500, 372], 26, 5); B([716, 428], [590, 370], 26, 6);
+  // the post: as thick as a man's body, a few degrees off upright, burnt thin below its head, the head split and broken
+  const sb = [540, 520], st = [566, 92], Ls = Math.hypot(st[0] - sb[0], st[1] - sb[1]), u = [(st[0] - sb[0]) / Ls, (st[1] - sb[1]) / Ls], n = [-u[1], u[0]], W = t => 31 - 6 * Math.exp(-Math.pow((t - 0.55) / 0.2, 2)) + 3 * Math.sin(t * 17), Pt = (t, o) => [sb[0] + u[0] * Ls * t + n[0] * o * W(t) / 34, sb[1] + u[1] * Ls * t + n[1] * o * W(t) / 34];
+  const o1 = []; for (let i = 0; i <= 18; i++) o1.push(Pt(i / 18 * 0.96, -34 + (rnd() - 0.5) * 3)); o1.push(Pt(1.02, -24), Pt(0.955, -15), Pt(1.06, -6), Pt(1.03, 2), Pt(0.93, 8), Pt(0.99, 19), Pt(0.95, 30)); for (let i = 18; i >= 0; i--) o1.push(Pt(i / 18 * 0.93, 34 + (rnd() - 0.5) * 3));
+  C.raw(`<path d="${T.PL2(o1)}" fill="#1c1410" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`); T.charStake(C, Pt, 34, [[-12, 0.2, 0.62, 7, 3], [9, 0.36, 0.74, 6, -3], [-4, 0.66, 0.9, 5, 2], [18, 0.12, 0.34, 5, -2]], { outline: o1, hot: 0.7 });
+  // the flame: rooted in the pile, up the post's left side and round it, thinning to a tongue below the head
+  T.climb(C, [[470, 470], [482, 390], [498, 300], [508, 214], [528, 140]], 54, { seed: 6 });
+  // the front of the pile
+  B([222, 556], [420, 470], 44, 7); B([868, 552], [664, 468], 44, 8); B([330, 520], [470, 440], 38, 9); B([762, 516], [620, 440], 38, 10); A.flames(C, [[430, 480, 90, -8], [470, 470, 130, -2], [610, 474, 110, 6], [650, 486, 80, 12], [560, 490, 100, 2]].map(([x, y, L, a], i) => ({ b: [x, y], a: -90 + a, L, w: L * 0.42, s: (i % 2 ? -1 : 1) * 14, ph: i })), { glow: 0.4 });
+  B([318, 590], [470, 500], 46, 11); B([774, 588], [622, 500], 46, 12); B([430, 566], [510, 480], 44, 13, { e: 0.9 }); B([660, 566], [580, 480], 44, 14, { e: 0.9 }); B([544, 582], [544, 486], 48, 15, { e: 0.96, k: 0.8 });
+  A.flames(C, [[384, 548, 58, -6], [488, 536, 66, 4], [604, 534, 62, -4], [716, 546, 60, 8]].map(([x, y, L, a], i) => ({ b: [x, y], a: -90 + a, L, w: L * 0.44, s: 8, ph: i * 2 })), { glow: 0.3 });
+  S.smoke(C, [[566, 96], [600, 40], [580, -30]], 34, { op: 0.5 });
+  for (let i = 0; i < 40; i++) { const x = 470 + rnd() * 220, y = 40 + rnd() * 400; A.fleck(C, [x, y], 1.4 + rnd() * rnd() * 4, [0.2, -1], 4); }
   return C.svg();
 };

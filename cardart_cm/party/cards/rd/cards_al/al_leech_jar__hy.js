@@ -17,6 +17,7 @@
 // Layers: the foe -> eyes -> the trickle (on the cloak) -> the fastened leeches -> the alchemist -> the jar (empty,
 // a film of water) -> near fist over it -> the draped leech over the lip -> drops off the lip.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, poly, smooth, INK } = K;
+const A2 = require('../parts_al2');
 module.exports = () => {
   const C = hy.card('al_leech_jar', { land: [800, 300] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
@@ -32,23 +33,22 @@ module.exports = () => {
   const placed = fastened.map(([ya, yb, h, w]) => { const A1 = A.frontAt(F, ya), B1 = A.frontAt(F, yb), n0 = A.lerp2(A1.n, B1.n), nl = Math.hypot(n0[0], n0[1]), n = [n0[0] / nl, n0[1] / nl];
     return { a: [A1.p[0] + n[0] * 2, A1.p[1] + n[1] * 2], b: [B1.p[0] + n[0] * 2, B1.p[1] + n[1] * 2], n, h, w }; });
   // the upper one hangs on the forearm it has thrown up, not on its face
-  Object.assign(placed[0], { a: [768, 146], b: [790, 236], n: [-0.98, 0.2], h: 32 });
+  Object.assign(placed[0], { a: [768, 146], b: [790, 236], n: [-0.98, 0.2], h: 32 }); placed.length = 1;   // 2026-12-22: forearm, shoulder, upper breast, side of the neck; none lower
   for (const L of placed) A.leechArch(C, L.a, L.b, L.n, L.h, L.w, Object.assign({ rim: C.pal[3], lx: -1 }, GORGED));
-  // on the face: placed from the front edge inward (so they lie on the cloak, not off it)
-  const on1 = A.frontAt(F, F.chest[1] + 36).p, on2 = A.frontAt(F, F.chest[1] + 250).p;
-  A.onFoe(C, F, () => A.run(C, [on2[0] + 50, on2[1] + 6], 110, 4.2, BLOOD));
-  A.leechR(C, [[on1[0] + 40, on1[1] - 8], [on1[0] + 70, on1[1] + 6], [on1[0] + 100, on1[1] + 2], [on1[0] + 132, on1[1] + 16], [on1[0] + 152, on1[1] + 34]], 40, Object.assign({ rim: C.pal[3], lx: -1, disc: false }, GORGED));
-  A.leechR(C, [[on2[0] + 48, on2[1] + 2], [on2[0] + 66, on2[1] - 22], [on2[0] + 92, on2[1] - 36], [on2[0] + 126, on2[1] - 40], [on2[0] + 150, on2[1] - 56]], 40, Object.assign({ rim: C.pal[3], lx: -1, disc: false }, GORGED));
+  const on1 = A.frontAt(F, F.chest[1] + 30).p, lie = (q, w) => A.leechR(C, q, w, Object.assign({ rim: C.pal[3], lx: -1, disc: false }, GORGED));
+  A.onFoe(C, F, () => { A.run(C, [on1[0] + 66, on1[1] + 6], 120, 5, BLOOD); A.run(C, [on1[0] + 82, on1[1] + 8], 60, 4, BLOOD); });
+  lie([[on1[0] + 58, on1[1] - 2], [on1[0] + 84, on1[1] + 8], [on1[0] + 110, on1[1] + 2], [on1[0] + 138, on1[1] + 12], [on1[0] + 156, on1[1] + 28]], 36);
+  lie([[812, 232], [834, 214], [860, 212], [886, 200], [906, 206]], 32); lie([[978, 282], [992, 258], [990, 232], [1004, 206], [1006, 184]], 32);
   // the alchemist from the knees up, standing square, elbow at his hip, forearm out: the jar held out at the foe
   const scale = 1.05, at = [290, 560], base = { torso: -4, head: 4 }, o = { at, scale, hide: ['flask'], hand: 'hand_n' };
   const R0 = A.hero(C, base, o), hip = R0.J('pelvis');
   const hang = (R2, s) => { const sh = R2.J('upperarm_' + s), e = R2.J('forearm_' + s); return Math.abs(Math.atan2(e[0] - sh[0], e[1] - sh[1]) * 180 / Math.PI - 12) * 0.8; };
   const bf = A.reach(C, base, 'f', [hip[0] + 34, hip[1] + 40], o, { ua: [-120, 150, 4], fa: [-150, 60, 4] });
-  const bn = A.reach(C, bf.pose, 'n', [hip[0] + 130, hip[1] - 96], Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4], score: R2 => hang(R2, 'n') });
+  const bn = A.reach(C, bf.pose, 'n', [hip[0] + 168, hip[1] - 196], Object.assign({ bend: [-165, 0] }, o), { ua: [-180, 60, 4], fa: [-170, 40, 4], score: R2 => hang(R2, 'n') });
   const R = A.hero(C, bn.pose, o), nf = R.fist('n');
-  R.put();
+  R.put(); A2.elbowSleeve(C, R, 'n', { from: 0.25, to: 0.62 });
   // the jar, its heavy base in the fist, held out tipped so its mouth faces the foe and a little down: empty but for a film
-  const ja = 108, JH = 132, JW = 92, ar = ja * Math.PI / 180, md = [Math.sin(ar), -Math.cos(ar)], xd = [Math.cos(ar), Math.sin(ar)];
+  const ja = 112, JH = 132, JW = 92, ar = ja * Math.PI / 180, md = [Math.sin(ar), -Math.cos(ar)], xd = [Math.cos(ar), Math.sin(ar)];
   const mouth = [nf[0] + md[0] * (JH - 16), nf[1] + md[1] * (JH - 16)], lip = [mouth[0] + xd[0] * JW * 0.48, mouth[1] + xd[1] * JW * 0.48];
   A.jarGlass(C, mouth, ja, { W: JW, H: JH, fn: C2 => {
     // a film of jar water lying along the lowest wall, and a few drops clinging to the glass
@@ -59,7 +59,7 @@ module.exports = () => {
   // the last leech, sliding out: its tail still inside the mouth, its body over the lower lip, its head hanging and
   // lifting again toward the foe
   { const inside = [mouth[0] - md[0] * 34 + xd[0] * 14, mouth[1] - md[1] * 34 + xd[1] * 14], over = [lip[0] + md[0] * 10, lip[1] + md[1] * 10 - 6];
-    A.leechR(C, [[over[0] + 58, over[1] + 30], [over[0] + 40, over[1] + 50], [over[0] + 18, over[1] + 44], [over[0] + 6, over[1] + 14], [lip[0] - xd[0] * 8, lip[1] - 10], inside], 32, Object.assign({ lx: -1, rim: C.pal[3] }, GORGED));
+    { const T = require('../parts_tu'), q = [inside, [lip[0] - xd[0] * 10, lip[1] - 12], [over[0] + 14, over[1] + 12], [over[0] + 22, over[1] + 46], [over[0] + 40, over[1] + 74], [over[0] + 66, over[1] + 84]]; T.taperLeech(C, q, 30, { rim: C.pal[3] }); }
     // jar water dripping from the lip
     A.bead(C, [lip[0] + 6, lip[1] + 40], 4, [0, 1], { body: '#6a7a46', core: '#dce8c0', shade: '#2a3418' }); }
   require('fs').appendFileSync(dbg, `leech bf ${bf.d.toFixed(1)} bn ${bn.d.toFixed(1)} nf ${nf.map(Math.round)} mouth ${mouth.map(Math.round)} lip ${lip.map(Math.round)} chest ${F.chest.map(Math.round)} head ${R.bbox('head').map(Math.round)}\n`);

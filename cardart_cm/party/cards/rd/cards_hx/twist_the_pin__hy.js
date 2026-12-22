@@ -15,15 +15,19 @@ module.exports = () => {
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   const sc = 1.2, o = { at: [312, 392], scale: sc, rot: 0, hide: ['poppet'] };
   // the foe: doubled over; the heart's wound opens in its chest
-  const F = hy.foe(C, 'doubled', { at: [920, 614], h: 500, arms: false, near: [[-66, -268], [-88, -356]], nearHand: 'open' });
-  const fc = [F.chest[0] + 4, F.chest[1] + 14], cf = 'fc' + C.id_(); C.def(`<clipPath id="${cf}"><path d="${smooth(F.outline, true, 0.75)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cf})">`); C.glow(fc[0], fc[1], 70, C.pal[3], 0.5); X.cracks(C, fc, 104, 5, { lip: '#8a30aa', groove: C.pal[3], w: 3.6, a0: 0.9 }); C.raw('</g>');
+  const F = hy.foe(C, 'doubled', { at: [920, 614], h: 500, arms: false });
+  const fc = [872, 392], cf = 'fc' + C.id_(); C.def(`<clipPath id="${cf}"><path d="${smooth(F.outline, true, 0.75)}"/></clipPath>`);
+  C.raw(`<g clip-path="url(#${cf})">`); C.glow(fc[0], fc[1], 70, C.pal[3], 0.5); X.cracks(C, fc, 88, 5, { lip: '#8a30aa', groove: C.pal[3], w: 5, a0: 0.5 }); C.raw('</g>');
+  // its hand clutches the place
+  { const PV = require('../parts_pv'), rim = C.pal[3], ex = { col: '#0f0a0c', rim, op: 0.9, drop: 0, lw: 3 }; PV.sleeve(C, [838, 352], [784, 424], [832, 416], 0.76, { ...ex, hand: 'open' }); }
   // the slab and the heart lying on it
   const id = 'twist_the_pin', T = X.feats(id), hs = 0.27, Hc = [604, 486];
   S.slab(C, Hc[0] - 290, Hc[0] + 250, Hc[1] - 74, Hc[1] + 78, { inset: 44 });
   const ht = X.pinPlan(id, [465, 470], Hc, -8, hs, { sy: hs * 0.56 });
   P.ground(C, Hc[0] + 8, 118, Hc[1] + 44, 0.3);
   ht.put(C);
+  // the wax shines: a broad soft light on each lobe with a hard wet edge in it
+  X.inPin(C, ht, C2 => { for (const [d, w] of [['M150,330Q170,215 300,185', 34], ['M640,215Q760,225 800,350', 26], ['M250,560Q330,700 450,770', 18]]) C2.raw(`<path d="${d}" stroke="#ffd8cc" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="0.5" filter="url(#soft)"/><path d="${d}" stroke="#fff6f0" stroke-width="${w * 0.34}" fill="none" stroke-linecap="round" opacity="0.9" stroke-dasharray="150 30 40 300"/>`); });
   // where the pin goes in: a clear place in the wax, away from the pins and threads already there
   const w0 = [575, 318], Wp = ht.at(w0);
   const cb = 'hb' + C.id_(); C.def(`<clipPath id="${cb}"><path d="${X.D(T.regions.body, true)}"/></clipPath>`);

@@ -15,7 +15,7 @@ module.exports = () => {
   hy.FOE_POSES.pv_jerk = { lean: -20, head: -34 };
   C.raw('<ellipse cx="262" cy="500" rx="110" ry="16" fill="#000" opacity="0.5" filter="url(#soft)"/>');
   const F1 = A.darkFoe(C, 'pv_jerk', { at: [250, 500], h: 400 }, { rim: '#e8a058', op: 0.6 });
-  const h0 = [F1.chest[0] + 26, F1.chest[1] + 26];
+  const h0 = [F1.chest[0] + 6, F1.chest[1] + 28];
   // ---- the bolt's line
   const tip = [880, 440], d = [tip[0] - h0[0], tip[1] - h0[1]], l = Math.hypot(...d), u = [d[0] / l, d[1] / l], n = [-u[1], u[0]], T = (a, o = 0) => [tip[0] - u[0] * a + n[0] * o, tip[1] - u[1] * a + n[1] * o];
   const Lb = 262, tail = T(Lb);

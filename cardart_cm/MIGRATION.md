@@ -1,10 +1,9 @@
-# Card-art redraw: start a new chat here (updated 2026-12-22, 10:00 PT)
+# Card-art redraw: start a new chat here (updated 2026-12-22, evening)
 
 ## Paste this as the first message of the new chat
-> Continue the Ostium card art. The redraw of all redone cards is finished; what is left are the touch-ups in section 0000 and then the Billman. Set up the workspace from the
-> `cardart-workspace` branch of ggllolubad/ostium (its README.md), then read cardart_cm/MIGRATION.md (sections 0000 and Ruling only) and cardart_cm/sheets/for_cole.md. Start by asking me
-> the open questions in for_cole.md, one short list. Keep usage low: one drawing helper and one independent reviewer, both kept warm with SendMessage; look at every card full size before
-> it ships; push in few, larger groups. Report only big milestones.
+> Continue the Ostium card art: the Billman, from batch C. All touch-ups are finished. Set up the workspace from the `cardart-workspace` branch of ggllolubad/ostium (its README.md), then
+> read cardart_cm/MIGRATION.md (sections 0000 and Ruling only), cardart_cm/sheets/bm_pictures.md and cardart_cm/cheat/bm.md. Keep usage low: one drawing helper and one independent
+> reviewer, both kept warm with SendMessage; look at every card full size before it ships; push in few, larger groups. Report only big milestones.
 
 ## Ruling
 > **RULING (Cole, 2026-12-22 07:48). This replaces every content ban written in the night of 12-21/22.**
@@ -24,8 +23,13 @@
 - `sheets/rediff.py <tag> <id>[@course]...` re-renders redone cards from their own folder and makes before/after sheets /tmp/pp/<tag>_N.jpg.
 - Cut-outs: a missing one stops a whole objcut.js call: build one id per call. About 35 hero cards have none and need none.
 - el_ward_sigil: the source in cards_el draws an OLDER picture than the live one: do not re-render it.
-- NEXT: the fix round (reviewer's list, 2026-12-22): sheets/fix_round.md. Then the Billman: pictures in sheets/bm_pictures.md (104, all decided), batch code bm, parts_bm.js, cheat/bm.md.
-- THEN: the Billman, 104 cards without art (`bm_`), the first new redraws. See "Billman step 0" and the watch-list in section 0 below. Decide all stances and places in one table first.
+- 2026-12-22 evening: the fix round is DONE and live (ac007c14), 26 cards. TOUCH-UPS ARE FINISHED. sheets/fix_round.md is history.
+- BILLMAN: batches A and B (20 cards) are live. NEXT: batch C (10), then D to J: 84 left. Pictures, places, shots and sides of all 104 are decided in sheets/bm_pictures.md; rig, bill, helpers and the
+  reviewer's lessons are in cheat/bm.md; code in parts_bm.js (BM.man, BM.bill, putWith, clothPeak, grapnel). First pass of B: 7 of 10 at A- after the lessons of A; one round of named faults finished both.
+  A fresh helper starts at C (the A/B helper ended at 500k tokens). Two batches per helper. Brief for it: the prompt pattern in "Brief to copy" plus "read cheat/bm.md whole; do batch C of bm_pictures.md".
+- AFTER the Billman: a blind comparison of his cards with the rest, then the ~440 never-redrawn cards (sheets/interim_t1.json; Vessel 87, World 67, Duelist 55, Bulwark 51, Hexweaver 51, Shared 41, Elementalist 40, Oracle 30, Alchemist 20).
+- View six at a time: sheets/view.py <tag> B:id ... -> /tmp/pp/<tag>_N.jpg. Sleep in short steps while a helper draws: a finished helper does not always end a long sleep.
+- Mention to Cole when it fits: al_triage (passed, live) has a man leaning over a seated, hunched man from behind (the reviewer calls it crude under FAULTS 11): not restaged without asking.
 - What works: the director writes a two-line picture with a real PLACE; the helper draws at once, no plan step; the director looks at every card full size; the reviewer grades blind;
   one round of named faults; ship. 10-15 cards a batch, two batches per helper (about 650k tokens), then a fresh helper with the same short brief. Two helpers on different callings can
   run side by side if each has its own parts file. About 75% pass first time.

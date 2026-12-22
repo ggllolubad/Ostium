@@ -21,7 +21,7 @@ module.exports = () => {
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
   P.inkDefs(C);
   C.raw(`<circle cx="620" cy="230" r="300" fill="${C.rad('rgba(255,150,60,0.3)', 'rgba(0,0,0,0)', 0.5, 0.5, 0.5)}"/>`);
-  const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000 });
+  const F = hy.foe(C, 'stand', { at: [690, 1230], h: 1000, nearHand: 'fist' });
   const E = A.edgePts(F.outline);
   const crownY = x => { let yt = Infinity; for (const p of E) if (Math.abs(p[0] - x) < 5 && p[1] < F.head[1]) yt = Math.min(yt, p[1]); return yt; };
   const top = E.reduce((m, q) => q[1] < m[1] ? q : m, [0, 1e9]);
@@ -49,8 +49,11 @@ module.exports = () => {
   const base = [hit[0] - dir[0] * 2, hit[1] - 22 - dir[1] * 2];
   const SH = [[-120, -40, 20, 30, 0], [60, -150, -40, 26, 1], [-40, -170, 70, 22, 2], [150, -60, 120, 30, 0], [-150, 60, -30, 20, 1], [120, 60, 30, 18, 2], [-90, -110, 160, 16, 0]];
   SH.filter((_, i) => i % 2).forEach(([dx, dy, an, L, v]) => A.glassShard(C, [hit[0] + dx, hit[1] + dy], an, L, { v }));
-  const V = A.glassVessel(C, base, a, prof, { brk: { h: 40 * k, amp: 7, n: 6 }, cork: '#a87a4a', tint: '#ffb040', far: '#7a3c0a', rimDark: '#4a2004',
+  // the break: one uneven curved line with a deep bite in it, not a zigzag (2026-12-22); glassVessel asks for each point's offset in turn
+  const r0 = C.r, NB = 48; let bi = 0; const bk = { h: 40 * k, n: NB, get amp() { const t = bi / NB, y = 11 * Math.sin(t * 5.2 + 0.7) + 5 * Math.sin(t * 12.3 + 2) + 17 * Math.exp(-Math.pow((t - 0.62) / 0.07, 2)) - 9 * Math.exp(-Math.pow((t - 0.36) / 0.05, 2)); return y * (bi++ % 2 ? -1 : 1); } }; C.r = () => 1;
+  const V = A.glassVessel(C, base, a, prof, { brk: bk, cork: '#a87a4a', tint: '#ffb040', far: '#7a3c0a', rimDark: '#4a2004',
     inside: (C2, L) => C2.raw(`<path d="M-90,${g(-70 * k)}Q0,${g(-84 * k)} 90,${g(-70 * k)}L90,40L-90,40Z" fill="${C.rad('#ffd880', '#d0600e', 0.4, 0.6, 0.8)}"/>`) });
+  C.r = r0;
   // the oil still pouring out of the break onto the crown
   const bm = V.brk[Math.floor(V.brk.length / 2)];
   A.splashUp(C, [hit[0] + 4, hit[1] + 4], 74, { lean: 0.9, fingers: 4, spray: 10, spread: 2.0, heart: 0.2, col: { body: '#f0902a', core: '#fff2c0', shade: '#a8480e', edge: '#4a1804' } });

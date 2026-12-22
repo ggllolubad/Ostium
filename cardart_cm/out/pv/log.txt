@@ -601,3 +601,36 @@ pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,
 pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
 pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
 pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282
+or_borrowed_time head -143,228,544,850 elbow n 340,485 f 490,423
+or_borrowed_hours crack 735,235 dn 74 df 0
+pv_recant f 5.4 hf 330,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 654,266,753,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 599,346,644,387
+pv_recant head 555,194,652,301
+or_borrowed_time head -105,238,458,922 elbow n 345,448 f 353,522
+or_borrowed_hours crack 735,235 dn 15 df 0
+pv_recant f 5.4 hf 330,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 654,266,753,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 599,346,644,387
+pv_recant head 555,194,652,301
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+or_borrowed_time head -105,238,458,922 elbow n 345,448 f 353,522
+or_borrowed_hours crack 735,235 dn 26 df 0
+or_borrowed_hours crack 735,235 dn 26 df 0
+or_borrowed_time head -105,238,458,922 elbow n 345,448 f 353,522
+or_borrowed_hours crack 735,235 dn 26 df 0
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_recant f 5.4 hf 330,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 654,266,753,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 599,346,644,387
+pv_recant head 555,194,652,301
+pv_pursuivants_writ arms 0 0 fists n 742,172 f 742,236 head 775,7,904,137 pelvis 884,282
+or_borrowed_time head -105,238,458,922 elbow n 345,448 f 353,522
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354
+pv_auto_da_fe arms 3 0 fists n 327,190 f 228,330 head 140,66,276,202 pelvis 172,354

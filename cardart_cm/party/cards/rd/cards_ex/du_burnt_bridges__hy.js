@@ -53,7 +53,7 @@ module.exports = () => {
   o.at = [toeAt[0] - toe0[0], toeAt[1] - toe0[1]];
   const R = X.fig(C, 'duelist', pose, o), tip = R.tip('rapier');
   // the foe on the bank, placed from the point: its chest on it
-  const F = hy.foeAt(C, 'recoil', 'collar', [tip[0] + 6, tip[1] - 32], { h: 420, far: [[116, -330], [150, -244]], feet: (bankY[0] + bankY[1]) / 2 + 6, fit: true });
+  const F = hy.foeAt(C, 'recoil', 'collar', [tip[0] + 6, tip[1] - 32], { h: 420, near: [[-112, -322], [-34, -344]], far: [[116, -330], [150, -244]], feet: (bankY[0] + bankY[1]) / 2 + 6, fit: true });
   P.ground(C, F.outline[0][0] + 60, 120, (bankY[0] + bankY[1]) / 2 + 8, 0.4);
   R.draw();
   // the point is in: blood at the throat, running down the cloak

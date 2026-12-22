@@ -18,8 +18,8 @@ module.exports = () => {
   const Dp = (pp, c = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
   const DK = require('../../dyn_kit'), FD = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.45);
   // ---- the foe behind the shield (hood and shoulder at the right, turning away)
-  const M = require('../parts_x2').foe(C, [[812, 650], [808, 560], [804, 470], [806, 386], [800, 336]], 0.86, -1, { L: [420, 250], lit: '#ffc890', eyes: 'wide', seed: 5, head: -6, glow: 0.16, rimW: 4 });
-  M.arm([790, 420], [668, 462], [698, 340], null);   // his arm comes up behind the shield to its rim
+  const M = require('../parts_x2').foe(C, [[812, 650], [808, 560], [804, 470], [806, 386], [800, 336]], 0.86, -1, { L: [420, 250], lit: '#ffc890', eyes: 'wide', seed: 5, head: -6, glow: 0.16, rimW: 4, ak: 0.8 });
+  M.arm([806, 416], [764, 462], [712, 428], null);   // his arm comes up behind the shield to its rim
   // ---- the shield: face ellipse, rim thickness crescent on the right
   const c = [470, 320], rx = 220, ry = 268, tilt = -6 * Math.PI / 180, E = (t, kx = 1, ky = 1, dx = 0) => [c[0] + dx + Math.cos(t) * rx * kx * Math.cos(tilt) - Math.sin(t) * ry * ky * Math.sin(tilt), c[1] + Math.cos(t) * rx * kx * Math.sin(tilt) + Math.sin(t) * ry * ky * Math.cos(tilt)];
   const face = Array.from({ length: 49 }, (_, i) => E(i / 48 * Math.PI * 2));
@@ -48,6 +48,9 @@ module.exports = () => {
     C.raw(`<path d="M${f(q[0])},${f(q[1])}L${f(e[0])},${f(e[1])}" stroke="#0e0a08" stroke-width="${f(9 - L * 0.1)}" stroke-linecap="round"/>`); }
   C.raw(`<circle cx="${hole[0]}" cy="${hole[1]}" r="20" fill="#0e0a08"/>`);
   for (const [x, len] of [[-10, 60], [8, 90], [22, 44]]) { const p0 = [hole[0] + x, hole[1] + 12]; C.raw(`<path d="M${f(p0[0])},${f(p0[1])}q2,${f(len * 0.5)} ${f(-2)},${f(len)}" stroke="#0e0a08" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="${f(p0[0] - 2)}" cy="${f(p0[1] + len + 3)}" r="5" fill="#0e0a08"/><path d="M${f(p0[0] - 1)},${f(p0[1] + 6)}q1,${f(len * 0.4)} 0,${f(len * 0.8)}" stroke="#e8a45c" stroke-width="1.2" fill="none" opacity="0.7"/>`); }
+  // the boards split along their grain where the bolt went in (2026-12-22)
+  require('../parts_tu').splitBoards(C, hole, -5, [[-88, 14, 2], [118, 13, -4], [-62, 8, -30], [92, 10, 28], [-58, 8, 34]]);
+  C.raw(`<circle cx="${hole[0]}" cy="${hole[1]}" r="19" fill="#0e0a08"/>`);
   // splinters lifted round the hole
   for (let i = 0; i < 6; i++) { const a = rnd() * Math.PI * 2, q = [hole[0] + Math.cos(a) * 22, hole[1] + Math.sin(a) * 22], e = [q[0] + Math.cos(a + 0.5) * 18, q[1] + Math.sin(a + 0.5) * 18]; C.raw(`<path d="M${f(q[0])},${f(q[1])}L${f(e[0])},${f(e[1])}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M${f(q[0])},${f(q[1])}L${f(e[0])},${f(e[1])}" stroke="#c8a070" stroke-width="2.6" stroke-linecap="round"/>`); }
   // ---- the bolt: ONE thick shaft (gallery bad_chopstick_bolt) sunk at a slant, clotted with lumpy glossy pitch, strings
@@ -72,6 +75,6 @@ module.exports = () => {
   AL.fireO(C, [hole[0] + 30, hole[1] + 30], 40, 90, { n: 3, smoke: 0, embers: 1 });
   for (const [x, y] of [[352, 330], [396, 380], [330, 420]]) AL.fireDrop(C, [x, y], 5, [0, 1], 40);
   // ---- the foe's gloved fist on the shield's right rim
-  M.grip(E(0.06, 1.03, 1.0, 14), 84, 1.05);
+  M.grip(E(0.4, 1.03, 1.0, 14), 104, 1.05);
   return C.svg();
 };

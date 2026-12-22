@@ -29,9 +29,9 @@ module.exports = () => {
   // 2026-12-22: each of them is the hooded foe, built on its own spine: bent back from the shot, hunched, twisting, arms thrown up. One unit = the foe's height; x to the right.
   const FO = [
     { sp: [[0, 0], [0.0, -0.26], [0.03, -0.5], [0.09, -0.7], [0.13, -0.79]], hd: -12, n: [[-0.17, -0.6], [-0.24, -0.84]], b: null },
-    { sp: [[0, 0], [0.0, -0.26], [0.03, -0.5], [0.07, -0.7], [0.11, -0.79]], hd: -14, n: null, b: null },
+    { sp: [[0, 0], [0.0, -0.26], [0.03, -0.5], [0.07, -0.7], [0.11, -0.79]], hd: -14, n: null, b: [[0.22, -0.46], [0.02, -0.56]] },
     { sp: [[0, 0], [0.0, -0.26], [0.02, -0.5], [0.05, -0.71], [0.06, -0.8]], hd: -4, n: null, b: [[0.22, -0.58], [0.25, -0.88]] },
-    { sp: [[0, 0], [0.0, -0.26], [0.02, -0.49], [0.08, -0.67], [0.13, -0.74]], hd: 16, face: 1, n: null, b: null },
+    { sp: [[0, 0], [0.0, -0.26], [0.02, -0.49], [0.08, -0.67], [0.13, -0.74]], hd: 16, face: 1, n: null, b: [[0.19, -0.42], [0.29, -0.3]] },
     { sp: [[0, 0], [0.01, -0.26], [0.04, -0.5], [0.09, -0.71], [0.13, -0.79]], hd: -8, n: null, b: [[0.3, -0.58], [0.34, -0.87]] }];
   const Y = require('../parts_x2'), GR = [1.16, 1.14, 1.12, 1.1, 1.08];
   [4, 3, 2, 1, 0].forEach(i => { const [x, y, h0] = FT[i], h = h0 * GR[i], O = FO[i], sh0 = O.sp[3];
@@ -43,7 +43,7 @@ module.exports = () => {
     // burning edges: tongues licking up off its back and front, clear of the hood's face
     { const L = []; for (const [n, o] of [[5, 0.95], [11, 0.95], [16, 0.9], [21, 0.85], [7, -0.95], [13, -0.95]]) { if (i === 3 && n > 11) { r(); r(); r(); r(); r(); continue; } const p = M.at(n + r() * 2, o); L.push({ b: [p[0], p[1] + 5], a: -90 + (r() - 0.5) * 26, L: h * (0.16 + r() * 0.16), w: h * 0.09, s: h * 0.035, ph: r() * 6 }); } A.flames(C, L, { core: 0.9, glow: 0.3 }); }
     // the raised arm comes out from under the cape, over the edge flames, so nothing parts it from the shoulder
-    for (const [A2, d] of [[O.b, 0.03], [O.n, -0.03]]) if (A2) M.arm(q([sh0[0] + d, sh0[1] + 0.07]), q(A2[0]), q(A2[1]), 'open', d > 0);
+    for (const [A2, d] of [[O.b, 0.03], [O.n, -0.03]]) if (A2) M.arm(q([sh0[0] + d, sh0[1] + 0.07]), q(A2[0]), q(A2[1]), O.fist ? 'fist' : 'open', d > 0);
     // fire round its foot: uneven tongues, some hardly there, some to its knee, two or three to a root
     { const G = []; for (let j = 0; j < 6; j++) { const cx = x + ((j + r() * 0.8) / 5 - 0.58) * h * 0.52, big = r(); for (let z = 0; z < 2 + Math.floor(r() * 2); z++) G.push({ b: [cx + (r() - 0.5) * h * 0.1, y + 3 - r() * h * 0.04], a: -90 + (r() - 0.45) * 34, L: h * (0.12 + big * 0.2 + r() * 0.1), w: h * (0.07 + big * 0.06 + r() * 0.04), s: h * 0.04, ph: r() * 6 }); } A.flames(C, G, { core: 0.8, glow: 0.3 }); } });
   C.raw('</g>');

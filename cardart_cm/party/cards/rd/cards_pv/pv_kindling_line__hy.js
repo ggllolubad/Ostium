@@ -30,14 +30,15 @@ module.exports = () => {
     AL.fireO(C, [q[0] + (rnd() - 0.5) * 8 * k, q[1] + 2], Math.max(5, 110 * k), Math.max(8, 200 * k * (0.7 + rnd() * 0.5)), { n: 2, smoke: 0, embers: 0 }); } };
   // ---- far to near: him, then each foe with the fire before it
   const FP = [[830, 336], [770, 356], [665, 388], [380, 440]];
-  { const q = [870, 325], hgt = 600 * 1.7 / Zof(q[1]), sc = hgt / 695; flames(820, 900);
+  { const q0 = [870, 325], q = [978, 330], hgt = 600 * 1.7 / Zof(q0[1]) * 1.35, sc = hgt / 695;   // 2026-12-22: he stands clear of the line, to its right
+    flames(820, 900);
     const R = A.hero(C, {}, { at: [q[0], q[1] - 304 * sc], scale: sc, mirror: true, bow: 'loosed' }); R.put(); }
   // each its own way (near arm F, far arm B, in the foe's frame)
-  Object.assign(hy.FOE_POSES, { pv_k0: { ...hy.FOE_POSES.stand, F: [[-100, -330], [-120, -236]], B: [[104, -380], [140, -480]] }, pv_k1: { ...hy.FOE_POSES.recoil, F: [[-128, -388], [-176, -470]], B: [[100, -330], [60, -250]] }, pv_k2: { ...hy.FOE_POSES.stand, F: [[-108, -340], [-62, -440]] }, pv_k3: { ...hy.FOE_POSES.recoil, F: [[-134, -346], [-168, -448]], B: [[112, -330], [96, -230]] } });
+  Object.assign(hy.FOE_POSES, { pv_k0: { ...hy.FOE_POSES.stand, F: [[-100, -330], [-120, -236]], B: [[104, -380], [140, -480]] }, pv_k1: { ...hy.FOE_POSES.recoil, F: [[-128, -388], [-176, -470]], B: [[100, -330], [60, -250]] }, pv_k2: { ...hy.FOE_POSES.stand, F: [[-108, -340], [-62, -440]] }, pv_k3: { ...hy.FOE_POSES.recoil, F: [[-134, -346], [-166, -440]], B: [[120, -352], [166, -262]] } });
   let prev = 820;
   for (const [i, q] of FP.entries()) {
     flames(q[0] + 8, prev); prev = q[0] + 8;
-    const Z = Zof(q[1]), h = 600 * 1.7 / Z;
+    const Z = Zof(q[1]), h = 600 * 1.7 / Z * (i === 3 ? 0.84 : 1);
     const F = A.darkFoe(C, ['pv_k0', 'pv_k1', 'pv_k2', 'pv_k3'][i], { at: q, h }, { rim: '#ffb060', op: 0.65 });
     // lit from below by the fire: a warm glow up the front of the robe, folds catching it
     { const cid = 'kc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${K.smooth(F.outline, true, 0.75)}"/></clipPath>`);

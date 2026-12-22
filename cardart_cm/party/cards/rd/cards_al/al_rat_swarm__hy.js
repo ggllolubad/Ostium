@@ -14,6 +14,7 @@
 // fists again round it -> the swarm on the floor, back rows first (the near rows pass in front of his boots and the
 // foes' hems).
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_al'), { hy, f, INK, smooth } = K;
+const A2 = require('../parts_al2');
 module.exports = () => {
   const C = hy.card('al_rat_swarm', { land: [560, 330] });
   C.foe2 = true;   // the full hooded foe with arms (foe2.js, 2026-12-22)
@@ -40,7 +41,7 @@ module.exports = () => {
   const R = A.hero(C, bf.pose, o), nf = R.fist('n'), ff = R.fist('f'), m = R.mouth();
   require('fs').appendFileSync(dbg, `rats bn ${bn.d.toFixed(1)} bf ${bf.d.toFixed(1)} mouth ${m.map(Math.round)} nf ${nf.map(Math.round)} ff ${ff.map(Math.round)}\n`);
   P.ground(C, hip[0], 190, floorY + 4, 0.55);
-  R.put();
+  R.put(); for (const [sd, to] of [['f', 0.8], ['n', 0.6]]) A2.elbowSleeve(C, R, sd, { from: 0.25, to });
   // the pipe: from his lips through both measured fists, on to a flared bell
   const v = [ff[0] - m[0], ff[1] - m[1]], vl = Math.hypot(v[0], v[1]), vu = [v[0] / vl, v[1] / vl], bell = [m[0] + vu[0] * (vl + 70), m[1] + vu[1] * (vl + 70)];
   A.tube(C, [[m[0] - vu[0] * 4, m[1] - vu[1] * 4], nf, ff, [bell[0] - vu[0] * 16, bell[1] - vu[1] * 16]], 8, 11, { col: '#8a5a30', dark: '#2a160a', lite: '#d8a470', spec: '#ffe8c8', w: 2.4, bands: 10 });

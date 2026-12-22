@@ -1,0 +1,50 @@
+# Billman (batch "bm") cheat sheet (2026-12-22). BM = parts_bm.js
+## The figure
+- Rig `billman` (paths billman_hookman, _shieldmate, _breaker), faces right (mirror: true = left). Near = his right arm and rear leg; far = his left arm and lead leg. `at` = hips.
+  At scale 1 from the hips: head top y -338, near shoulder (-9,-176), far shoulder (75,-180), ankles y +235, soles +262. A fist reaches 217 (arms 112 + 105). Whole figure: scale 0.8 to 0.88, hips y 350 to 400, ankles y 540 to 580. Close: 1.25, hips y 600.
+- NEVER draw him with rigFig: the rig's far forearm is cut short for one pose and its hands turn only a little. `BM.man(C, o)` poses torso, head and legs with U.fit, draws both arms afresh (the rig's own sleeve and elbow plate) and builds both fists for the bill's real angle.
+  o: { at, scale, mirror, pose: { torso, head }, feet: { n, f } ankles, knee, bill: b, n, f: where each fist holds (0 butt .. 1 socket, or a card point), el: { n: -1 } elbow the other way, len: { f: 0.8 } foreshortened, thumb: { n: -1 }, behind: bill behind him, noBill, key, lit, dx, bright, skip }.
+  dx: 5 light from the right, -5 from the left. Returns put(), over(['fist_n','fist_f','arm_n','arm_f','head','torso','bill']), S / El / Ha joints, headBox. "HYBM arm stretched" in the render log = too far: move him or slide the fist.
+- Elbows: mirrored with a high butt, el: { n: -1 } keeps the rear elbow down. Both arms overhead: el n and f -1. Keep fists off the belt and lap: f at 0.6 to 0.75 for a low guard.
+- Two of him in one card: the rig's ids are the same but so is their content for the same path; two different paths would share ids (not tried).
+## The bill
+- `b = BM.bill(C, butt, tip, { side, k, hk, blade: 'base' | 'hookman' | 'nicked', beak, shine, clean, ash, deco })`: the rig's weapon point for point. k = card px per rig px (thickness; use his scale + 0.05), hk = head size on top (1.35 to 1.5 reads at 117 px; 1.0 is the rig's).
+  side 1: edge clockwise of butt -> tip (pointing right: edge down; pointing left: edge up). beak: lengthens the back spike (2.3 in beak_spike; over 1.5 it is pointed).
+  Points: spike, beak, edge, hook (inside the crook), horn, heel (the notch behind the horn: this is what holds in a pull toward him), sock, at(x, y) head units, haft(t).
+- Going into a body: man({ noBill: true }), b.upTo(188) (spike cut at 188 of 214), BM.wound(C, b.at(188, 0), b.u, 1.1, { runs }), then P.put() so his fists lie over the haft.
+- Round a thing: b.put(), the thing, b.over(b.CROOK) = the horn again in front. Into iron: draw helm, bill, then the helm again clipped below a line just above the edge, dark line and pale lip (overhead).
+## Foes and things
+- Y.foe (parts_x2) with M.sword / axe / cleaver. BM.foeLeg(C, M, hip, knee, ankle, toe deg, k): a leg in a boot out of the cloak (toe about 90 deg off the shin). Keep the bill's head well away from the hip: at the knee, thigh 200 px long.
+- wound, cut (slash: uneven, slanted), bleedDown, flecks (never U.drops: beads on a string), shards wood / iron, tatter, knock (small), flyBlade, halfSword, hurdle, sheep, bucklerBack, ironHelm (fold), beltPulled (belt drawn out to the hook), splash (low, leaning tongues), barley, strip, worn. PV.pierce draws rays round the hole = a spider: not used.
+- steelCleaver's edge lies on (u.y, -u.x) * side: for a blade level to the right with its edge down use side -1.
+- BM.duel(C, pose, o, a) = the Duelist lit like him, .fist('n' | 'f') for U.rapier. BM.litUp(C, fn, { k }) = K.lit brighter.
+## Companions
+- bulwark: W.him (parts_bw), door W.doorAt (k 0.68 leaves his shoulder free) ; duelist: BM.duel / U.fit ; hexweaver, oracle, vessel, alchemist, elementalist: U.fit(C, cls, pose, { at, scale, mirror, hide }, { n, f, feet }), newRest is set by fit ;
+  hexweaver hide ['pin','poppet'] ; oracle also O.orac (parts_or*) ; vessel hide ['sleeve_n','sleeve_f'] with hy.heroProbe and A.vesselPose (parts_al) ; alchemist hide ['flask'], A.fig ; pursuivant: Z.him (parts_pv3). Only bulwark and duelist tried here so far.
+## Places
+- Used (batch A): hedgeGap, autumnField + barley, millDoor, sheepfold, smithyYard, gatePassage, trestle, weir (over millFord), burntStreet, bellLanding. `PL=<name> CM/rb.sh pr pr_places` shows any of 30 places of the other parts files empty.
+## Stances used
+- low lunge, both fists level (thrust) ; hips turned, bill slanting down to the left (hewing) ; both arms overhead, haft level (hold) ; one knee down, haft low (hook_the_knee) ; close, bill slung back up-left (beak) ; upright, bill level at the shoulder (over_the_shoulder) ; leaning back on a bank (drag_under) ; walking guard (close_up) ; chop from over the head (overhead).
+
+## Lessons from batch A (blind review, 2026-12-22): these decided 5 of 10 rejections
+- BOTH FISTS AT THE RIBS OR ABOVE, unless the haft runs steeply down to the ground from a standing man. A level or rising shaft from a fist at belt, hip or lap height reads crude (FAULTS 11): do not ship. Never a butt at a companion's waist.
+- The haft crosses IN FRONT of his chest between the fists: both hands visibly closed on one unbroken haft. A fist hanging with no haft in it = one-handed = rejected.
+- THE HOOK MUST HOOK: its curve visibly round or in the thing it pulls (a shield rim, a fistful of cloak at the shoulder, a belt, the back of a knee seen from the side), the cloth or strap stretched tight toward him,
+  the foe off balance that way. A blade lying on the body reads as a push. He leans back on a pull.
+- Never the spike between a foe's legs; no foe from behind as a round column with a cap; close the cloak over the thighs.
+- The foe's splayed raised hand: at most two cards in a batch. Use a fist, a shielding forearm, a hand on the haft, a hand on the ground, a dropped weapon.
+- A shaft "over the shoulder" rests ON the pauldron with its contact shadow.
+
+## Batch B and repairs (2026-12-22, second session)
+- `P.putWith(b, to)` = him, then the haft over his chest (cut at `to` for a wound), then both fists, near arm and spaulder over it. Use it instead of put() unless the bill is behind him. A bill partly behind the foe: b.put() first, the foe, then his end again inside a clip, then P.over(['fist_f','arm_n','spaulder','fist_n']).
+- Hook on cloth: b.put(), foe, `BM.clothPull(C, M, a, b, h = b.heel, { w, hang })` (a, b = two points in the shoulder), b.over(BM.HORN). On a rim: the shield's top at b.heel, then b.over(horn clip). side: heel on the side away from the hood.
+- man({ open: { n: deg } }) = an open hand. `freeArm` = one arm alone; `backHim` = his head and back from behind (long_reach); bill({ tw: 2.3 }) = haft thicker at the butt, for a bill running away.
+- Things: kite, roundShield ({ cleft }), curls (one or two, never a pair: antlers), iceRake, rimed (deco), soldierCloak (wide, hanging low: level = a flag), rest (contact shadow). Lying foe: head -78 turns its eyes level.
+- Places used: cloisterWalk (flipped), woods in rain, threshBarn, dungeonStair (x0 330, tr 120, ri 19), lists, reedBed, woodYard, seaCliff, birchPond, innYard. `PL=<name> CM/rb.sh pr pr_bmplaces` shows ours.
+- Stances added: back view, haft away ; close, haft across the face ; low sweep, butt at the shoulder ; bill reversed, ram ; lean back, hook on a rim ; bill level over another's head ; both fists high, short chop ; leaning on the planted bill ; bill drawn back level.
+
+## Lessons from the fault round (2026-12-22), for batches C to J
+- Cloth in the hook: `BM.clothPeak` (one solid black peak, one rim, three short folds, root on the upper arm below the collar), foe set so the hook is level with that arm. Loose fold lines over a light ground let the wood show between them. A foe's sword points up or away, fist at the breast, never at his lap; on a big fist add `BM.hilt` or no guard shows.
+- Legs: both together, the spike passes OUTSIDE them, the ankle or knee at b.heel (place the bill from the heel: heel = tip - 108 hk along it, + 50 hk to the edge side). foeLeg { top: 0.24 } = a tall boot. Arms stay clear of the bill head (fingers showing behind it read as teeth), and go BEHIND a shield.
+- Ice, blood, wet on a body: draw it inside `BM.onRobe(C, M, fn)` and curve it round the chest. A thing over a helmet or pauldron: haft first, then only the helmet's own outline again (never a box), contact shadow under the haft. An iron hook is `BM.grapnel` (shank, one barbed point): any closed or C-shaped ring on a chain reads as a shackle.
+- Keep 40 px between two foes and 3% between the bill head and any hood; the ally in front is at least 0.8 of his size.

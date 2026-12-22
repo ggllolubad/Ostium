@@ -15,18 +15,18 @@ module.exports = () => {
   sh(976, 572, 90); { const M = Y.foe(C, [[950, 576], [956, 506], [970, 438], [992, 374], [1006, 334]], 0.66, -1, { ...F, eyes: 'wide', seed: 5, head: -14 });
     const E = (o, ...t) => t.map(k => M.at(k, o)); M.sword([1016, 384], [1066, 392], [1080, 306], -86, 196, 10);
     T.burnEdge(C, [...E(0.96, 1, 5, 9, 13, 16)], 50, { seed: 5, lean: 6 }); T.burnEdge(C, [M.at(0.4, -0.9), M.at(0.6, -0.2), M.at(0.4, 0.6)], 44, { seed: 8 }); M.arm([970, 384], [922, 416], [896, 366], 'open');
-    T.slimePatch(C, [984, 420], 56, { seed: 5, long: 1.2 }); T.arcs(C, [[[1010, 404], [1086, 340]], [[926, 398], [1018, 436]]], { seed: 12, w: 3.6 }); }
+    T.arcs(C, [[[990, 402], [1086, 336]], [[1000, 410], [956, 520]], [[1006, 412], [1030, 532]], [[996, 404], [914, 404]]], { seed: 12, w: 4 }); PV.halo(C, [998, 406], 46, 0.9, '#d8c8ff'); }
   C.raw('</g>');
   // ---- the near foe, axe high, an arm up against the blaze
-  sh(756, 614, 120); { const M = Y.foe(C, [[726, 640], [736, 552], [754, 468], [782, 388], [798, 340]], 0.8, -1, { ...F, eyes: 'wide', seed: 7, head: -12 });
-    const E = (o, ...t) => t.map(k => M.at(k, o)); M.axe([812, 398], [884, 402], [884, 292], -96, 86, 74, -1, 66); M.arm([752, 402], [694, 432], [664, 362], 'open');
-    T.burnEdge(C, [...E(-0.97, 2.5, 6, 10, 14, 17)], 62, { seed: 5, lean: 10 }); T.burnEdge(C, [M.at(2.2, -0.9), M.at(2.6, -0.1), M.at(2.4, 0.8)], 56, { seed: 9 });
-    // ice grown over his raised arm and shoulder, slime poured over it down his front, lightning crawling through both
-    T.iceBand(C, [[800, 412], [756, 420], [716, 438], [690, 432], [676, 404], [667, 374]], [46, 25], { seed: 14, cols: 5, crown: 20, cracks: 4, op: 0.98 }); V.hang(C, [[700, 466, 40, 13], [722, 470, 74, 18], [742, 466, 30, 11]]);
-    T.slimePatch(C, [792, 440], 66, { seed: 7, long: 1.35, v: -1 });
-    T.arcs(C, [[[700, 404], [838, 424]], [[842, 408], [898, 330]], [[740, 520], [812, 566]], [[826, 430], [806, 566]]], { seed: 21, w: 4 }); }
+  sh(756, 614, 120); { const flat = { col: '#120d0b', rim: '#e8bc84', op: 0.9, drop: 0, lw: 3.2 }, W = require('../parts_bw'), sp = [[716, 660], [722, 566], [738, 476], [772, 392], [792, 344]];
+    // the axe arm is behind the body, so the cape and the back keep their own outline
+    PV.sleeve(C, [806, 402], [884, 420], [906, 330], 0.74, { ...flat, hand: null }); W.battleAxe(C, [908, 400], [900, 190], { sd: 1, W: 74 }); PV.gripFist(C, [905, 330], [-0.02, -1], 0.8, { col: '#120d0b', rim: '#e8bc84', op: 0.9 });
+    const M = Y.foe(C, sp, 0.8, -1, { ...F, eyes: 'wide', seed: 7, head: -12, wind: 0.35 }); M.arm([746, 404], [692, 436], [662, 364], 'open');
+    // frost: ice grown over the raised arm and shoulder ; toxin: slime poured over it and down the front. One on the other at the shoulder
+    T.iceBand(C, [[784, 408], [748, 418], [712, 440], [688, 436], [674, 408], [665, 378]], [44, 25], { seed: 14, cols: 5, crown: 20, cracks: 4, op: 0.98 }); V.hang(C, [[696, 468, 40, 13], [718, 472, 74, 18], [738, 468, 30, 11]]);
+    T.slimePatch(C, [780, 446], 62, { seed: 7, long: 1.5, v: -1 }); }
   // what flies over to them out of the fire
-  T.arcs(C, [[[588, 196], [654, 322]]], { seed: 8, w: 4 }); T.chips(C, [[622, 214], [648, 254], [612, 292], [690, 262], [716, 306], [742, 214]], 5); T.beads(C, [[630, 320], [604, 246], [668, 226], [700, 342], [932, 334], [898, 330]], 6); for (const [x, y, r] of [[636, 180, 4], [600, 330, 4.5], [676, 292, 3.6], [720, 236, 3.4], [580, 150, 4], [652, 398, 4]]) PV.fleck(C, [x, y], r, [1, 0.5], 5);
+  T.arcs(C, [[[588, 196], [654, 322]]], { seed: 8, w: 4 }); T.chips(C, [[622, 214], [648, 254], [612, 292], [690, 262], [716, 306], [742, 214]], 5); T.beads(C, [[630, 320], [604, 246], [668, 226], [700, 342]], 6); for (const [x, y, r] of [[636, 180, 4], [600, 330, 4.5], [676, 292, 3.6], [720, 236, 3.4], [580, 150, 4], [652, 398, 4]]) PV.fleck(C, [x, y], r, [1, 0.5], 5);
   c.dais(); for (const [x, y, w, col] of [[330, 520, 130, '#ff9a40'], [600, 500, 90, '#58a8f0'], [540, 560, 120, '#8a62f0'], [400, 590, 120, '#70c040']]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * 0.2}" fill="${col}" opacity="0.24" filter="url(#soft2)"/>`);
   // ---- him, on the dais, leaning back from the heat
   const s = 0.74, g = [330, 190], o = { at: [172, 354], scale: s }, R = Z.him(C, { torso: 2, head: 4 }, o, { n: g, f: [228, 330], feet: { n: [144, 556], f: [226, 552] } }, { lit: '#ffd8a0', dx: 5 }); C.raw('<ellipse cx="180" cy="566" rx="120" ry="12" fill="#000" opacity="0.6" filter="url(#soft)"/>'); R.put();

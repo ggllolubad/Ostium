@@ -2,6 +2,7 @@
 # Shots: W wide, M mid (knees up), C close, B from behind him, T from above, H hands/detail only, O object alone, F the foe's side. Side: L, R, - (not in frame or centre).
 # Rules on top of FAULTS: the hook takes shields, belts, knees, sleeves, cloak skirts, weapons: NEVER a neck, collar or hood, never rope or chain on a foe. The bill always whole and side-on enough to
 # read (blade, spike, beak, hook). Push = butt or flat; pull = the foe off balance, feet sliding; break = boards and plates visibly flying. A foe has weapon and arms. No two cards of a batch alike.
+# Fists at the ribs or above; the haft in front of the chest; the hook truly hooks and the cloth stretches: cheat/bm.md, 'Lessons from batch A'.
 ## A. starters, kits (10)
 bm_thrust | the top spike goes in over a foe's axe arm at the shoulder, foe jolted back, axe flying | sunken lane between hedge banks, morning | M | L
 bm_hewing_stroke | the long blade comes flat through two foes, cloak tatters and one broken sword in its wake | barley field, evening | W | R

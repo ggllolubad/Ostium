@@ -1,51 +1,23 @@
 'use strict';
-// Borrowed Time (or_borrowed_hours; exhaust set; Chronomancer, Wake). Chain: a great hourglass, taller than she is,
-// stands on the floor with most of its sand still in the upper bulb (the hours not yet run) -> she has cracked the
-// upper bulb's wall low down, at the sand, and tips the frame toward her by its post -> the sand runs out of the crack
-// in a thin stream, not down through the neck but into her cupped hand: hours taken early, to be paid for (an Omen).
-// Anchor: the cut-out's traced upper bulb and sand (trace/ex__or_the_turned_glass.json; its punched hole patched in
-// trace/ex_fix by t_ex__fix_glass.py). The crack sits on the bulb's traced left wall at the sand; the stream falls from
-// it; the far hand is solved under the stream, the near fist onto the left post.
-// Layers: glow -> floor -> hourglass -> crack -> her -> stream -> sand in her hand -> grains.
-const fs = require('fs');
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), X = require('../parts_ex'), EL = require('../parts_el'), CK = require('../../card_kit'), { hy, f, poly } = K;
-const D = X.D, TR = X.TRX('or_the_turned_glass');
-const FIXP = '/home/claude/cardart_cm/trace/ex_fix/or_the_turned_glass.png';
+// Borrowed Time (file id or_borrowed_hours; redrawn with the Chronomancer's present figure, 2026-12-22). In a bare stone hall by night a great hourglass, taller than she is, stands with most of its sand still above (the hours not yet run) ->
+// she has cracked the upper bulb low in its wall -> the sand runs out there, not down through the neck, into her open hand.
+// Anchor: the crack and the run of sand. Layers: wall, floor -> hourglass -> crack -> her far hand on the post -> her -> sand -> her hand, heap.
+const K = require('../r2kit'), P = require('../r2parts'), X = require('../parts_ex'), PV = require('../parts_pv'), O = require('../parts_or2'), G = require('../parts_or'), T = require('../parts_tu'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_borrowed_hours', { land: [700, 300] }); P.inkDefs(C); const r = C.r;
-  // the glass: its foot on the floor, leaning toward her a little
-  const ip = [331, 1105], cp = [800, 616], a = -7, s = 0.52;
-  const IP = q => P.pinAt(ip, cp, a, s, q);
-  const crack = IP([166, 428]), postP = IP([72, 640]);
-  C.glow(crack[0], crack[1], 300, '#f0d8a0', 0.45);
-  // the patched cut-out, lit like the rest
-  const b = fs.readFileSync(FIXP), iw = b.readUInt32BE(16), ih = b.readUInt32BE(20);
-  C.def(`<image id="tgfix" href="data:image/png;base64,${b.toString('base64')}" x="0" y="0" width="${iw}" height="${ih}"/>`);
-  K.lit(C, () => C.raw(`<g transform="translate(${f(cp[0])},${f(cp[1])}) rotate(${a}) scale(${s}) translate(${-ip[0]},${-ip[1]})" filter="url(#fig)"><use href="#tgfix"/></g>`));
-  // the bulbs' glass, made to read on a dark card: a pale tint over each traced bulb, its inked wall, a long catch-light
-  for (const k of ['up', 'lo']) { const pg = TR.regions[k].map(IP);
-    C.raw(`<path d="${D(pg, true)}" fill="#d8e8dc" opacity="0.16"/><path d="${D(pg, true)}" fill="none" stroke="#1a1410" stroke-width="3.2" stroke-linejoin="round" opacity="0.85"/>`);
-    const xs = pg.map(q => q[0]), ys = pg.map(q => q[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, hw = (Math.max(...xs) - Math.min(...xs)) / 2, hh = (Math.max(...ys) - Math.min(...ys)) / 2;
-    C.raw(`<path d="M${f(cx + hw * 0.55)},${f(cy - hh * 0.55)} Q${f(cx + hw * 0.78)},${f(cy)} ${f(cx + hw * 0.6)},${f(cy + hh * 0.45)}" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.6" stroke-linecap="round"/>`); }
-  // the crack in the bulb's wall: a star of fine lines in the glass from the hole the sand runs out of
-  let cr = ''; for (let i = 0; i < 6; i++) { const t = (i / 6) * Math.PI * 2 + 0.4, L = 14 + r() * 22; cr += `M${f(crack[0])},${f(crack[1])}l${f(Math.cos(t) * L)},${f(Math.sin(t) * L)}`; }
-  C.raw(`<path d="${cr}" stroke="#f4f8f0" stroke-width="1.6" fill="none" opacity="0.85"/><path d="${D(CK.blob(r, crack, 5, 7, 0.4), true)}" fill="#1a1410" stroke="#0c0806" stroke-width="1.4"/>`);
-  // her: the near fist on the left post, the far hand cupped under the stream
-  const at = [430, 640], sc = 1.42, o = { at, scale: sc, hide: ['staff', 'hourglass', 'robe_front'] };
-  const catchP = [crack[0] - 18, crack[1] + 175];
-  let pose = { torso: 6, head: 14 };
-  pose = X.reach2('oracle_chronomancer', pose, o, 'n', postP, { ua: [-170, 60], fa: [-150, 150] }).pose;
-  pose = X.reach2('oracle_chronomancer', pose, o, 'f', catchP, { ua: [-170, 60], fa: [-150, 150] }).pose;
-  const R = X.fig(C, 'oracle_chronomancer', pose, o);
-  R.draw();
-  const hf = R.fist('f'), hb = R.bbox('hand_f');
-  // the sand: a thin run leaving the crack, falling into her hand, heaped in the palm with grains bouncing off
-  const land = [hf[0] + 2, hb[1] + 2];
-  X.sift(C, crack, land, { w0: 5, w1: 13, n: 160, col: '#ecd49a', dark: '#8a7044' });
-  const heap = [[land[0] - 26, land[1] + 6], [land[0] - 14, land[1] - 8], [land[0], land[1] - 14], [land[0] + 14, land[1] - 8], [land[0] + 26, land[1] + 6]];
-  C.raw(`<path d="${D(heap, false)}Z" fill="#d8bc80" stroke="#4a3418" stroke-width="2.2" stroke-linejoin="round"/><path d="M${f(land[0] - 14)},${f(land[1] - 6)}Q${f(land[0])},${f(land[1] - 14)} ${f(land[0] + 12)},${f(land[1] - 6)}" stroke="#f6e6b8" stroke-width="2" fill="none"/>`);
-  for (let i = 0; i < 18; i++) { const q = [land[0] + (r() - 0.5) * 70, land[1] + 4 + r() * 50]; C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(1.2 + r() * 1.4)}" fill="#e2c88e"/>`); }
-  C.glow(land[0], land[1], 70, '#f0d8a0', 0.4);
-  console.error('  borrowed hours: crack', crack.map(Math.round), 'post', postP.map(Math.round), 'fist_n', R.fist('n').map(Math.round), 'hand_f', hf.map(Math.round), JSON.stringify(pose));
+  const C = hy.card('or_borrowed_hours', { land: [640, 260] }), lit = '#ffe2a8', L = [700, 220], r = PV.rng11(6); P.inkDefs(C);
+  PV.stoneRoom(C, { floorY: 512, L, R: 760, warm: '#8c7a62', cold: '#0e0d14', bw: 118, bh: 54, seed: 9, floorWarm: '#7a664c', floorCold: '#0c0b10' }); PV.halo(C, [780, 220], 380, 0.55, '#ffd890'); C.raw('<ellipse cx="800" cy="590" rx="210" ry="18" fill="#000" opacity="0.6" filter="url(#soft)"/>');
+  const HG = G.hourglass(C, [800, 596], 576, 320, { sand: { up: 0.66, low: 0.1, fall: 0.1 } }), pr = HG.prof(0.35, -1), crack = [pr[0] + 5, pr[1]];
+  for (const t of [0.12, 0.6]) { const q = [0, 0.05, 0.1, 0.15, 0.2].map(d => { const p = HG.prof(t + d, 1); return [p[0] - 22, p[1]]; }); C.raw(`<path d="${smooth(q, false)}" stroke="#fff" stroke-width="7" fill="none" opacity="0.65" stroke-linecap="round"/>`); }
+  // the crack: a hole with its edge broken, fine cracks branching from it across the glass
+  let d = ''; for (const [a, l] of [[-70, 74], [-28, 96], [12, 80], [48, 58], [96, 46]]) { let p = crack, an = a / 57.3; for (let i = 0; i < 4; i++) { an += (r() - 0.5) * 0.5; const e = [p[0] + Math.cos(an) * l / 4, p[1] + Math.sin(an) * l / 4]; d += `M${p.map(f)}L${e.map(f)}`; if (i === 1) d += `M${e.map(f)}l${f(Math.cos(an + 0.8) * l * 0.26)},${f(Math.sin(an + 0.8) * l * 0.26)}`; p = e; } } C.raw(`<path d="${d}" stroke="#2c3438" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/><path d="${d}" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
+  C.raw(`<path d="${smooth([[-9, -17], [6, -13], [13, -2], [8, 13], [-6, 17], [-12, 3]].map(([x, y]) => [crack[0] + x, crack[1] + y]), true, 0.3)}" fill="#7a5420" stroke="${INK}" stroke-width="3.4"/>`);
+  const palmAt = [crack[0] - 30, crack[1] + 176], post = [672, 206], o = { at: [508, 426], scale: 1.12 }, R = O.orac(C, 'oracle_chronomancer', { torso: 8, head: 2 }, o, { n: palmAt, f: post, open: 'n', wn: -6, sp: 0.2, cu: 0.5, off: [54, -2] });
+  C.raw('<ellipse cx="505" cy="600" rx="130" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/>'); R.draw({ near: false }); 
+  const land = [crack[0] - 42, palmAt[1] - 20];
+  const sand = (pts, w0, w1) => { const c = PV.curve(pts, 40), U = [], V = []; c.forEach((p, i) => { const k = (w0 + (w1 - w0) * i / 40) * (0.85 + 0.3 * r()); U.push([p[0] + k, p[1]]); V.unshift([p[0] - k, p[1]]); }); C.raw(`<path d="${smooth([...U, ...V], true, 0.5)}" fill="#ecc878" stroke="#7a5420" stroke-width="2.6"/><path d="${smooth(c.map(p => [p[0] - 1, p[1]]), false)}" stroke="#fff2c8" stroke-width="${f(w0 * 0.6)}" fill="none" opacity="0.85"/>`); for (let i = 0; i < 70; i++) { const p = c[Math.floor(r() * 40)], s = (r() - 0.5) * (w0 + w1) * 2.6; C.raw(`<circle cx="${f(p[0] + s)}" cy="${f(p[1])}" r="${f(1.2 + r() * 1.6)}" fill="#ffe2a0"/>`); } };
+  sand([[crack[0] - 2, crack[1] + 4], [crack[0] - 18, crack[1] + 26], [land[0], crack[1] + 80], [land[0], land[1]]], 5, 11);
+  R.topN(); C.raw(`<path d="${smooth([[-24, 7], [-14, -5], [0, -13], [13, -6], [23, 7], [0, 11]].map(([x, y]) => [land[0] + x, land[1] + y]), true, 0.6)}" fill="#e8c474" stroke="#6a4818" stroke-width="3"/><path d="M${land[0] - 16},${land[1] - 5}Q${land[0]},${land[1] - 15} ${land[0] + 14},${land[1] - 4}" stroke="#fff2c8" stroke-width="3.4" fill="none" stroke-linecap="round"/>`);
+  for (let i = 0; i < 34; i++) C.raw(`<circle cx="${f(land[0] + (r() - 0.5) * 80)}" cy="${f(land[1] + 14 + r() * r() * 170)}" r="${f(1.3 + r() * 1.7)}" fill="#ffdf98" opacity="0.9"/>`);
+  PV.log('or_borrowed_hours', `crack ${crack.map(Math.round)} dn ${Math.round(R.dn || 0)} df ${Math.round(R.F.dn || 0)}`);
   C._R = R; return C.svg();
 };
