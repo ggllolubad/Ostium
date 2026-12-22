@@ -25,3 +25,10 @@
   `breath` (a thin breath). A palm laid on a head from the front always hides the face: use the shoulder.
 - Overflow: one arc from his body to the floor at waist height reads as a man relieving himself; equal spills under a round rim read as a stool. Use a held bowl with a visible DARK stone body, thin runs on it, and one broad torn fall behind it (ve_overfill).
 - The duelist lying down: head 15 gives a true profile with the nose straight up (ve_draw_breath).
+
+## Last five (2026-12-22, parts_ve3.js)
+- Places used once each: bakehouse, shrineChapel (altar() after him), woodCamp, scriptWindow + slantDesk, cloisterGarth. Things: ash (soft heap, grain, no crack lines), sift, ashShovel, feretory ('lid', 'box', 'front'), longBone, tapers, hearthCake, griddle, split, needle, waxSeal, sealingThings, burstOut.
+- Stances used: long shovel level, both fists; both palms up under a bone; behind a griddle, handing over; near forearm laid on a desk, far fist with a needle; lunge, open palm, far fist trailing.
+- Light side: `lit: { dx: 7, rim }` puts the bright rim on HIS LEFT whether he is mirrored or not (default -7 = right).
+- Wrong reads caught: ash with crack lines = boulder; lattice scoring = waffle (three slashes = bread); a split with short branches on both sides = lizard (let cracks fork forward only); an almond-shaped split = an eye; cup with a drop over it on a seal = a smile; thigh bone with knobs at both ends = dog bone (give it a ball on a neck).
+- Companions behind a wide foreground prop (griddle, table) need no legs and leave the prop large.

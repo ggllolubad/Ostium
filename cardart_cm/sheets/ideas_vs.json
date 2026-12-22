@@ -1,7 +1,7 @@
 {
  "ve_draw_breath": "By lamplight the Vessel bends over the fevered duelist and draws the sickness out of his mouth as a thin warm breath.",
  "ve_weigh": "Close shot: the Vessel holds a bronze hand balance up by its ring in her raised fist, a heap of vermilion ink in one pan and a heap of indigo in the other, the beam hanging level with its tongue upright, her other hand steadying the near pan from below.",
- "ve_open_hand": "The Vessel leans her whole weight into an open-palm blow on a foe's breast; the foe is thrown back, and violet-black ink of her largest course is pressed out wet from under her palm onto it and runs down its cloak.",
+ "ve_open_hand": "In a cloister garden the Vessel lunges and sets his open hand on a foe's breast; the fire he held leaves by its back in one burst.",
  "ve_bear_it": "In a ruined cloister under siege he lifts a small gilded shrine, and three arrows burst on its light before they reach him and the oracle.",
  "ve_take_into_me": "The Vessel lays a hand on the kneeling Alchemist's shoulder and drinks off his poison, which drifts from the man to the cup as a thin green vapour.",
  "ve_give_back": "In a baptistery he pours a big silver ewer over a kneeling foe; the water freezes on its way down and lightning runs through it.",
@@ -13,5 +13,9 @@
  "ve_ember_bowl": "On a threshing floor he holds an iron bowl of embers on one palm and flings a fistful at a foe whose cloth has caught.",
  "ve_kindling": "In a winter wood he clasps an armful of dry sticks to his breast, and they catch from the light inside him.",
  "ve_last_log": "In a snowbound hut, the hearth dead and the basket empty, he swings the last burning log into the foe.",
- "ve_overfill": "In a dark cell the Vessel holds up a stone bowl; light like water wells from his eyes, mouth and collar and goes over its whole rim, down his robe and round him on the floor."
+ "ve_overfill": "In a dark cell the Vessel holds up a stone bowl; light like water wells from his eyes, mouth and collar and goes over its whole rim, down his robe and round him on the floor.",
+ "ve_banked_fire": "In a bakehouse at night the Vessel tips a long wooden shovel of ash over the coals in a brick oven, banking them.",
+ "ve_feretory": "In a pilgrims' chapel the Vessel lifts a saint's shining thigh bone out of an open gilded shrine on both bare palms.",
+ "ve_hearth_cakes": "At a night camp the Vessel hands a brown slashed hearth cake to the duelist over a griddle full of them; the bulwark already has his.",
+ "ve_mend_the_seals": "At a writing room's window the Vessel sews up a split in his own forearm, light standing in it, a red wax seal over the closed end."
 }

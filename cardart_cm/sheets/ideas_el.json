@@ -14,7 +14,7 @@
  "el_second_ink": "From a jetty he slings an ox-horn's ink over a foe in a rowing boat as the course; the second horn, of the next course, is already up in his other hand.",
  "el_turn_the_page": "In a ruined choir he turns one great leaf of a grimoire: the course before stands on the page he leaves, the new one rises from the page he opens.",
  "el_lend_the_nib": "In a scriptorium he puts a long barbed quill, its nib wet with his course, into the oracle's hand across a desk.",
- "el_frost_the_swing": "Seen wide, the elementalist raises his frost sign, his breath fogging, and the two foes with weapons raised stand rimed: sword, cleaver and the arms that hold them crusted and hung with icicles, while the empty-handed foe behind is clean.",
+ "el_frost_the_swing": "In a winter orchard a foe's sword arm stops in mid swing over him, arm and blade stiff in ice; a second foe's axe arm has gone the same way.",
  "el_gall_ink": "From a tanner's gallery he upends a stone bottle of black-green ink over the foe's breastplate, and it eats through the iron.",
  "el_sulphur_match": "On the back stairs he strikes a long match up the foe's own hood, and the green gas hanging round it goes up in flames.",
  "el_sigil_on_the_door": "A farmhouse door stands shut with the ward sign burning on it, and the foe that touched it is still in the air; the bulwark waits in the lit window.",
@@ -34,7 +34,7 @@
  "el_strip_the_plate": "In a snowy foundry yard he lays a frosted hand on the foe's red-hot breastplate; it cracks right through and two pieces break away.",
  "el_rime_and_brine": "A drenched foe heaves itself out of a salt pan at dawn, and the brine freezes on it where his long breath goes over it.",
  "el_cold_for_the_void": "A phial has smashed on a foe the void has eaten full of holes, and ice shoots out of every hole.",
- "el_deep_cold": "The elementalist stands behind a frost-hung plank held across him in both hands while every wet patch on the foe has turned to ice and the water round its feet to a cracked sheet that holds it.",
+ "el_deep_cold": "In a snowed farmyard he lays a hand on a brimming well; the ice runs over the kerb and up the drenched foe in one crust, to its eyes.",
  "el_brass_gauge": "In a boiler cellar he raps a great brass gauge on a riveted boiler and its needle swings right over, his course alive behind the glass.",
  "el_stored_breath": "In an organ loft he hangs his weight on both poles of a great bellows, and the course shows in every seam of it.",
  "el_chain_of_ink": "Down a mine he cracks two flints together and the course leaps from the stroke through three foes, one to the next.",
@@ -58,5 +58,10 @@
  "el_clean_copy": "The foe lies caught in a printing press; he hauls the bar and the course is squeezed out under the platen, while a clean sheet hangs drying.",
  "el_burn_the_notes": "On a tower top he holds up his burning notes and lets the wind take them; single pages, alight with the course, settle on three foes.",
  "el_chimney_fire": "He hauls on a chain to open a great kitchen chimney's damper, and his course comes roaring down the flue and out over three foes.",
- "el_tinderbox": "Under a rock in a storm he shelters a new-born course in an open tinderbox with both hands; it lights his face from below."
+ "el_tinderbox": "Under a rock in a storm he shelters a new-born course in an open tinderbox with both hands; it lights his face from below.",
+ "el_clinker": "On a slag heap at night he holds a lump of glassy, pitted slag up to a foe's face in long tongs, his course alive in every hole.",
+ "el_crib_notes": "In a recess of a school corridor he reads the notes written all over his forearm while a foe with a lantern passes round the corner.",
+ "el_flashover": "From behind a door's jamb he shoves a torch into a tapestried room full of haze; it all goes at once, with three foes in it.",
+ "el_paper_spill": "On a dark landing he puts a twist of written paper to a candle and its one flame leans over and takes the tip; a foe is coming up the stair.",
+ "el_scrawl": "In an alley he writes on a foe's own robe with one finger, thin burnt-through lines of his course."
 }

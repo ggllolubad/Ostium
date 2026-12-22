@@ -93,3 +93,12 @@
 - Last round (parts_el6): `sleeve6` = close under-sleeve and cuff over the heel of any big hand (back(), hand, front(), then m.top(s, ['sleeve'])): use it always, the hands end in a square cut. `hand6({ palm: true })` = the open palm. `windFlame` (water, slime flame on a wick; not tornStream),
   `pageWave` (water across a page: low, wide, curling), `tornHem` (inside of a thrown foe's hem, rags, boot; before PV.cloak, wind 0 or its back corner is a fish tail), `pipeSlime` (inside glassPipe). A blade behind the fingers and out below the palm = a stabbed hand: lay it across the palm, over the hand. E4.living on short closed shapes = a wreath: leave the cut line alone.
 - NEVER water as an upright column or single shaft with a foaming head: it reads as sexual (do not ship). Low and wide, running to one side.
+
+## parts_ve3.js (last seven, 2026-12-22)
+- `iceShell(C, rows, { cols, crown, op, lx })` = one crust of ice grown round something: rows [xl, xr, y] or [[pt], [pt]] from its foot to its top, so it also follows an arm, a blade or an arching path. `hang` = solid icicles. This is the frost to use for a body, a limb or a room.
+- `writing` (thin letters burnt through cloth: lit edge, black, thin course) + `writingAlive`; `bareArm` (large bare forearm that runs into hand6 as one piece) + `skinScript`, `scriptAlive`; `clinkerLump` + `comesOut`; `roomGoes` ('back' behind the foes, 'front'); `passFlame` (candle to paper).
+- Places used once each: wellYard + frozenWell, orchard, slagHeap, schoolCorridor (recess(), pier()), tapestryRoom, landingNight (post()), alleyWall. Things: smelterTongs, handLantern, torchStaff, tapestry, paperSpill.
+- Stances used: bent over a well, palm on the ice; on one knee under a blade; two-handed tongs held up; back to a corner, forearm before the face; round a jamb with a torch; leaning in with a spill; one finger to a breast.
+- Wrong reads caught: a frozen arm bent down = an elephant's trunk (fist high, elbow clear); a level frozen sword over a small far foe = a gallows (slant the blade, nobody under it); a paper's loose end by his mouth = a face mask; a curved tongue of ice = a bird (stand blocks on the wick, the longest leaning to the paper);
+  water leaving a lump in splayed thin runs = a jellyfish (one broad broken fall, uneven pool); water bulging from round holes = mushrooms; a torch head bound in even bands = a honey dipper; zigzag scribble for script = WWWW (use the letters in GLY).
+- Fire as one clean flame: a dozen thin layers from deep orange to white, not four flat bands.
