@@ -13,9 +13,9 @@ pv_cranequin          | bow nose-down, cranking, crop at the knees              
 pv_name_the_witch     | mirrored, writ raised at the foe                            | ACCUSE
 pv_tinder             | object: small open box, low                                 | OBJECT
 pv_steady_hands       | head bowed over the raised bow, close                       | CLOSE
-pv_bodkin             | camera behind the foe, him tiny far right                   | FOE-SIDE
+pv_bodkin             | no figure: foe seen from behind its shield, needle through both | IMPACT
 pv_broadhead          | small and deep at left; the head huge at right              | FLIGHT
-pv_yield_ground       | stepping back, hand on the Bulwark's back                   | USHER
+pv_yield_ground       | stepped back, bow low across the front, prints; Bulwark ahead | YIELD
 pv_point_blank        | close crop on the bow at the hip, foe folded over it        | HIP
 pv_hold_steady        | mirrored, kneeling behind the pavise (back face), lever     | CROUCH
 pv_nailing_shot       | floor-level camera, him tiny far left                       | FLOOR
@@ -27,19 +27,19 @@ pv_spent_quarrels     | crop at the hip, drawing from the quiver                
 pv_hasty_reload       | mirrored close, lever slipped, bloody knuckles              | SPAN
 pv_from_the_ashes     | mirrored, breast-deep in an ash heap, cheek                 | FIRE
 pv_overdraw           | close crop on the bow, fists only                           | CLOSE-BOW
-pv_double_charge      | mirrored close from above on the groove                     | CLOSE
+pv_double_charge      | from straight above: two arms in from the frame, two bolts in one groove | BENCH
 pv_break_the_circle   | kicking through a floor circle                              | KICK
 pv_watchful           | mirrored, low ready, candle                                 | LOW
-pv_long_shot          | wide and distant, him tiny on a rise                        | WIDE-DISTANT
+pv_long_shot          | mirrored, tiny on a rise against the sun, long arc, foe near at the left | WIDE-DISTANT
 pv_empty_quiver       | object: tilted quiver + upright bolt                        | OBJECT
-pv_clean_the_lock     | seated, crop at the waist, bow across the lap               | SIT
-pv_lantern_quarrel    | night, him tiny far left, the flaming bolt is the subject   | FLIGHT
+pv_clean_the_lock     | seated, bow across the lap, far fist high with an oil flask, near on a rag | SIT
+pv_lantern_quarrel    | no figure: bolt with a slung lantern in flight; foe shields its eyes | FLIGHT
 pv_shepherds_shot     | camera behind the lunging foe, him beyond, Vessel cowering  | FOE-SIDE
 pv_vow_of_silver      | object: open book + diagonal bolt                           | OBJECT
-pv_patient_aim        | prone behind a low wall                                     | PRONE
+pv_patient_aim        | prone behind a wall stub, far lone foe over water | PRONE
 pv_windlass_turn      | close on the windlass mechanism, his arm in from the right  | CLOSE-MECH
-pv_wind_and_hold      | mirrored close, laying a war-bolt into the groove           | LOAD
-pv_volley             | turned to a rack of loaded bows on a cart                   | RACK
+pv_wind_and_hold      | mirrored, close, near arm over the wound bow laying a bolt in; windlass | SPAN
+pv_volley             | mirrored, loosed bow level at the waist, near arm back to a rack of bows | RACK
 pv_arbalest_bolt      | Arbalester path, mirrored, recoil at the cheek              | RECOIL
 
 pv_kill_zone          | bow lowered nose-down in the far fist, near fist drawing the lever | LEVER
@@ -51,8 +51,8 @@ pv_bolt_after_bolt    | mirrored, bow level at the waist, pressing bolt 2, head 
 pv_cranequin_drill    | bow diagonal across the front, cranking at the hip          | PORT
 pv_deep_draw          | top view of the bow, arm in from lower left                 | CLOSE-MECH
 pv_patient_hunter     | mirrored, seated on a crate in the dark, bow across the knees | SIT
-pv_line_them_up       | bow half raised from the chest; Billman hooks foe 2 into line | RAISE
-pv_kill_shot          | him small far right, the bolt bursting out of a back          | FLIGHT
+pv_line_them_up       | mirrored, kneeling cheek shot through three foes; Billman hooks the last | KNEEL
+pv_kill_shot          | foe from behind, a huge bolt out of its back toward us; no hunter | BACK
 pv_the_arbalest       | mirrored, stooped, hauling a heavy bow out of a pack          | HAUL
 pv_siege_engine       | object: bow lashed on a trestle, trip cord to a stake         | OBJECT
 pv_show_your_hand     | kicking over a ritual table                                   | KICK
@@ -112,3 +112,4 @@ pv_fouled_bolt        | object: plan view, bolt jammed across the tiller, string
 # Note: RECOIL (arbalest_bolt) is a cheek shot; counted as its own code by the director's approval, but its silhouette is FIRE-like.
 
 # 2026-12-21 repairs: the seven rows above marked mirrored/hip/deep were restaged; the FIRE family is now over its cap of 2 (quarrel, heavy, brace, ashes, arbalest). No new cheek shots.
+# 2026-12-21: rows for kill_shot, wind_and_hold, double_charge, clean_the_lock, lantern_quarrel, line_them_up, long_shot, patient_aim, volley, yield_ground, bodkin restaged; the Counts line is older.

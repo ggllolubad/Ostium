@@ -1,49 +1,25 @@
 'use strict';
-// Recant. Stance ACCUSE (2/2; name_the_witch was mirrored with the foe alone: this is unmirrored, three figures).
-// Chain: the Pursuivant (left) raises his writ at the foe (right) -> the foe's ward, a pale skin of light on its cloak,
-// peels off it in flakes that gather into ONE soft glowing ribbon -> the ribbon arcs up over the gap -> and settles as a
-// thin pale mantle over the shoulders of the Bulwark standing a step ahead of him.
-// 3D: the Bulwark a step ahead of him toward the foe, background clear between all three (FAULTS 4).
-// Anchors: the stream from the foe's measured upper body to the Bulwark's measured shoulders; the writ hung from the
-// MEASURED far fist.
-// Layers: floor -> foe + its peeling skin -> Bulwark -> mantle -> stream -> him -> writ -> fist over.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), { hy, f, INK } = K;
+// Recant (repair 2026-12-21). A storm coming over a moor. He thrusts a sealed writ up over the Bulwark's head at the foe beyond ->
+// the shell of light round the foe comes apart on that side and is drawn off it in one bright stream -> and the stream breaks on the
+// Bulwark's raised door and lies there, a skin of the same light over its boards.
+// 3D: in a row, left to right: him, the Bulwark a step ahead, open ground, the foe. The stream runs level across the open ground.
+// Layers: sky, turf -> foe, open shell -> him, writ, fist -> Bulwark -> stream -> light on the door, plates.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_recant', { land: [660, 220] });
-  P.inkDefs(C);
-  C.def(`<filter id="rsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><filter id="rsoft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>`);
-  S.floorFade(C, 470, { col: '#3e3226', op: 0.85, band: 90 });
-  let z = 11; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const F = hy.foe(C, 'recoil', { at: [890, 604], h: 440 });
-  // the ward skin on its cloak, peeling from the front edge upward: a pale glow over the cloak, curling flakes lifting
-  C.raw(`<path d="${K.smooth([[F.shoulder[0] - 6, F.shoulder[1] - 40], [F.chest[0] - 40, F.chest[1] + 10], [F.chest[0] - 30, F.chest[1] + 120], [F.chest[0] + 10, F.chest[1] + 60], [F.chest[0] + 6, F.shoulder[1] - 30]], true, 0.6)}" fill="#dce8f4" opacity="0.28" filter="url(#rsoft)"/>`);
-  const Bw = hy.heroProbe(C, 'bulwark', {}, { at: [470, 404], scale: 0.62 });
-  const bh0 = Bw.J('head'), up = p => [p[0], p[1] - 24], bh = up(bh0), shL = up(Bw.J('upperarm_n')), shR = up(Bw.J('upperarm_f'));
-  // the stream: one ribbon from the foe's upper body, up over the gap, down onto the Bulwark's shoulders; its width
-  // uneven (swelling and thinning), soft, no outline, brighter at its core
-  const p0 = [F.shoulder[0] - 10, F.shoulder[1] - 10], p3 = [(shL[0] + shR[0]) / 2 + 6, Math.min(shL[1], shR[1]) - 6];
-  const c1 = [p0[0] - 60, p0[1] - 190], c2 = [p3[0] + 110, p3[1] - 200], B = t => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1]]; };
-  const N = 40, Lf = [], Rt = [], core = [];
-  for (let i = 0; i <= N; i++) { const t = i / N, p = B(t), q = B(Math.min(1, t + 0.01)), r = B(Math.max(0, t - 0.01)), d = [q[0] - r[0], q[1] - r[1]], l = Math.hypot(d[0], d[1]) || 1, n = [-d[1] / l, d[0] / l];
-    const w = (6 + 16 * Math.sin(Math.PI * t) + 5 * Math.sin(t * 17 + 1) * Math.sin(Math.PI * t)) * (t > 0.85 ? (1 - t) / 0.15 * 0.7 + 0.3 : 1);
-    Lf.push([p[0] + n[0] * w, p[1] + n[1] * w]); Rt.push([p[0] - n[0] * w * 0.8, p[1] - n[1] * w * 0.8]); core.push(p); }
-  const ribbon = K.smooth([...Lf, ...Rt.reverse()], true, 0.5);
-  C.raw(`<path d="${ribbon}" fill="#d8e8fa" opacity="0.55" filter="url(#rsoft)"/><path d="${ribbon}" fill="#f4f8fe" opacity="0.6" filter="url(#rsoft2)"/>`);
-  C.raw(`<path d="M${core.map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.7" filter="url(#rsoft2)"/>`);
-  // flakes lifting off the foe into the stream's start, and a few drifting along it
-  for (let i = 0; i < 12; i++) { const t = i < 7 ? 0 : (i - 7) * 0.08 + 0.05, b = t === 0 ? [p0[0] - 30 + rnd() * 50, p0[1] + rnd() * 120] : B(t); AL.glassShard(C, [b[0] + (rnd() - 0.5) * 20, b[1] + (rnd() - 0.5) * 16], rnd() * 360, 6 + rnd() * 7, { tint: '#dbe8f4', dark: '#7a8ca0', glint: '#ffffff', v: i, op: 0.7 }); }
+  const C = hy.card('pv_recant', { land: [700, 260] }), s = 0.74, lit = '#dcd8ec', o = { at: [172, 384], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] }, base = { torso: 3, head: -8, thigh_f: -16, thigh_n: 10 };
+  A.nightSky(C, { moon: null, hor: 440, top: '#231c34', low: '#8c7c94', glow: '#d8c8e0', stars: 0, clouds: 16, seed: 23, roofs: [[[-10, 450], [-10, 400], [170, 372], [380, 410], [560, 384], [800, 404], [960, 366], [1130, 396], [1130, 450]]], tone: ['#3a3048'] });
+  A.turf(C, { gy: 440, L: [720, 470], lit: '#b8a8b8', mid: '#4a3e50', dark: '#120e16', seed: 12 });
+  const F = { spine: [[966, 584], [964, 500], [964, 412], [974, 340], [986, 298]], k: 0.68, face: -1, head: 4, L: [640, 200], lit, eyes: 'wide', seed: 13, glow: 0.24, near: { el: [930, 432], wr: [876, 392], hand: 'open' }, far: { el: [1050, 380], wr: [1078, 300], hand: 'open', sh: [990, 352] } };
+  A.halo(C, [980, 380], 330, 0.35, '#8cc0ff'); A.cloak(C, F); A.wardEgg(C, [976, 376], 140, 240, { open: [138, 232], seed: 11, cracks: 6 });
+  for (const x of [150, 560]) C.raw(`<ellipse cx="${x}" cy="592" rx="120" ry="12" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
+  const R0 = A.hero(C, base, o), hj = R0.J('head'), Qf = A.reach(C, base, 'f', [hj[0] + 176 * s, hj[1] - 104 * s], Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qf.pose, o), hf = R.fist('f');
+  const Bw = hy.heroProbe(C, 'bulwark', { torso: 2 }, { at: [510, 412], scale: 0.64 }), hb = Bw.bbox('head'); A.log('pv_recant', `f ${Qf.d.toFixed(1)} hf ${hf.map(Math.round)} ` + Object.keys(Bw).join(',')); for (const b of ['door', 'shield', 'hand_f', 'hand_n', 'head']) { try { A.log('pv_recant', b + ' ' + Bw.bbox(b).map(Math.round)); } catch (e) { } }
+  R.put(); A.writ(C, [hf[0] + 40, hf[1] + 2], 148, 172, { lean: -5, at: 0.3, seed: 21, rows: 6 }); A.figDraw(C, R, Qf.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null });
   Bw.draw();
-  // the mantle settling over his shoulders: a thin pale glow lying on the pauldrons, soft-edged
-  C.raw(`<path d="${K.smooth([[shL[0] - 30, shL[1] + 4], [bh[0] - 10, bh[1] + 26], [shR[0] + 32, shR[1]], [shR[0] + 30, shR[1] + 30], [bh[0], bh[1] + 54], [shL[0] - 24, shL[1] + 34]], true, 0.5)}" fill="#eef4fc" opacity="0.75" filter="url(#rsoft)"/>`);
-  C.raw(`<path d="${K.smooth([[shL[0] - 20, shL[1] + 12], [bh[0] - 8, bh[1] + 36], [shR[0] + 22, shR[1] + 8]], false, 0.5)}" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6" filter="url(#rsoft2)"/>`);
-  // him, the writ raised at the foe
-  const s = 0.7, o = { at: [150, 372], scale: s, hide: ['crossbow'] }, base = { head: -6 };
-  const R0 = A.hero(C, base, o), hj = R0.J('head');
-  const rf = A.reach(C, base, 'f', [hj[0] + 150 * s, hj[1] - 70 * s], o, { ua: [-180, 180, 8], fa: [-150, 150, 8] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  const ff = R.fist('f');
-  A.parchment(C, [ff[0] + 2, ff[1] + 4], 66, 92, { turn: 0.8, lean: 6, sway: -10 });
-  R.over(['hand_f']);
-  A.log('pv_recant', `rf ${rf.d.toFixed(1)} p0 ${p0.map(Math.round)} p3 ${p3.map(Math.round)} ff ${ff.map(Math.round)}`);
+  // the stream, off the torn side of the shell, narrowing, then breaking wide over the door
+  A.wardStream(C, [[884, 330], [820, 316], [752, 352], [684, 404]], 64, 46, { seed: 6, strands: 5 }); A.wardStream(C, [[868, 470], [806, 456], [744, 438], [684, 432]], 26, 30, { seed: 9, strands: 3, op: 0.8 });
+  // on the door: the light lies over its boards, brightest along the edges it has reached, still spreading
+  { const d = K.smooth([[584, 284], [628, 270], [668, 264], [676, 340], [682, 470], [682, 606], [596, 610], [588, 480]], true, 0.15); C.raw(`<path d="${d}" fill="#7cbcff" opacity="0.5" filter="url(#soft2)"/><path d="${d}" fill="#a8d4ff" opacity="0.34"/><path d="${d}" stroke="#7cbcff" stroke-width="14" fill="none" opacity="0.6" filter="url(#soft)"/><path d="${d}" stroke="#eaf6ff" stroke-width="4" fill="none"/>`); A.halo(C, [680, 410], 120, 0.8, '#bfe0ff'); C.raw(`<path d="M676,350Q640,372 612,350M680,404Q636,410 600,398M681,452Q640,468 604,452" stroke="#f4fbff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>`); }
+  A.wardPlates(C, [[846, 270, 17], [816, 398, 14], [770, 296, 12], [738, 400, 11], [880, 412, 14], [786, 478, 9]], { seed: 4 });
   return C.svg();
 };

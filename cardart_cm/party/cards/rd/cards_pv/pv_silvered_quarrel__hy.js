@@ -1,78 +1,22 @@
 'use strict';
-// Silvered Quarrel. Chain: the Pursuivant (knees up, lower left) shoots upward from the cheek, just loosed -> a bolt
-// with a bright silver head -> has struck the ward: a curved, see-through dome of pale light standing in front of a
-// hooded caster on a stone ledge at the upper right (arms raised, holding it up) -> the ward breaks from the silver
-// point: a spiderweb of cracks runs out over the dome, pieces of it fly off and fade, its glowing rim broken; the
-// silver head, gleaming, is through it and driving on at the caster (target loses all Ward).
-// 3D: the ward is a shallow dome a stride in front of the caster, its convex face toward the shooter; we see it from
-// the side and a little in front (the camera's 35 deg): an upright ellipse, rx 0.45 of its height. The bolt's line is
-// measured: the bow is aimed (two passes) at the dome's middle; the impact is where the line meets the dome's near face.
-// Layers: stone ledge -> caster -> dome's far half (faint) -> bolt -> dome's near face, glow rim, cracks -> shards ->
-// glint on the head -> figure.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), AL = require('../parts_al'), HX = require('../parts_hx'), S = require('../surf'), { hy, f, INK } = K;
+// Silvered Quarrel (repair 2026-12-21). Moonlight on a bare crag: a foe stands up there behind its ward, a shell of pale light -> from
+// below, at the left, he has loosed a silver-headed bolt -> the shell has burst where it struck, the whole near side gone to flying
+// plates -> and the bolt is in the foe's breast.
+// 3D: he stands on the turf under the crag, seen whole; the shell stands round the foe on its top.
+// Layers: sky, moon -> crag, turf -> foe -> shell, open toward him -> streak, bolt -> plates -> him, bow3.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_silvered_quarrel', { land: [820, 200] });
-  P.inkDefs(C);
-  const s = 0.8, base = { torso: -6, thigh_f: -10, shin_f: 8 }, o = { at: [205, 508], scale: s, bow: 'loosed' };
-  const R0 = A.hero(C, base, o), hj = R0.J('head'), cheek = [hj[0] + 22 * s, hj[1] - 40 * s];
-  // the ledge: a block of stone rising from below the frame at the right, its lit top face
-  S.slab(C, 730, 1150, 408, 440, { col: '#6a645a', inset: 40 });
-  const F = hy.foe(C, 'raise', { at: [975, 430], h: 380, weapon: 'none' });
-  AL.foeEyes && 0;
-  // the ward: a shell of light, part of a sphere round the caster (centre at its chest, radius Rd), the cap facing the
-  // shooter, 62 deg each way from his line. We see it from the side: its front surface makes an arc bending round the
-  // caster, and its rim (the cap's edge) shows as a narrow upright ellipse behind that arc.
-  const cc = [F.chest[0] + 6, F.chest[1] - 30], Rd = 150, half = 74 * Math.PI / 180;
-  const aimAt = deg => A.aim(C, base, o, { butt: cheek, deg, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
-  const aimPt = [cc[0] - Rd, cc[1] + 6];
-  let Q = aimAt(-14); Q = aimAt(Math.round(Math.atan2(aimPt[1] - Q.B.boltTip[1], aimPt[0] - Q.B.boltTip[0]) * 1800 / Math.PI) / 10);
-  const B = Q.B, u0 = [aimPt[0] - B.boltTip[0], aimPt[1] - B.boltTip[1]], ul = Math.hypot(u0[0], u0[1]), u = [u0[0] / ul, u0[1] / ul];
-  // the hit: where the bolt's line first meets the sphere's front
-  const w = [B.boltTip[0] - cc[0], B.boltTip[1] - cc[1]], bq = w[0] * u[0] + w[1] * u[1], cq = w[0] * w[0] + w[1] * w[1] - Rd * Rd, tq = -bq - Math.sqrt(Math.max(0, bq * bq - cq));
-  const imp = [B.boltTip[0] + u[0] * tq, B.boltTip[1] + u[1] * tq];
-  // the shell's outline on the card: the front arc (left of the caster, from above its head round to below its chest)
-  // and the rim's near half closing it; the rim ellipse: centre cc - Rd cos(half) (toward the shooter? no: the cap faces
-  // him, so its rim lies back toward the caster), half-height Rd sin(half), half-width foreshortened to 0.3 of that
-  const rimC = [cc[0] - Rd * Math.cos(half), cc[1]], rimRy = Rd * Math.sin(half), rimRx = rimRy * 0.22;
-  const arcPts = []; for (let i = 0; i <= 30; i++) { const a = Math.PI - half + 2 * half * i / 30; arcPts.push([cc[0] + Math.cos(a) * Rd, cc[1] + Math.sin(a) * Rd]); }
-  const rimNear = [], rimFar = []; for (let i = 0; i <= 20; i++) { const a = -Math.PI / 2 + Math.PI * i / 20; rimNear.push([rimC[0] + Math.cos(a) * rimRx, rimC[1] + Math.sin(a) * rimRy]); rimFar.push([rimC[0] - Math.cos(a) * rimRx, rimC[1] + Math.sin(a) * rimRy]); }
-  const shell = [...arcPts.slice().reverse(), ...rimNear];   // top of the arc down the front, then the rim back up
-  const Dp = (pts, z = true) => 'M' + pts.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
-  // the far part of the rim, behind the caster's front, faint
-  C.raw(`<path d="${Dp(rimFar, false)}" stroke="#d8f0f6" stroke-width="3" fill="none" opacity="0.35"/>`);
-  // the bolt, whole (the shell over it is see-through), its silver head through the hole
-  const L = 1.6 * 101.28 * s, tip = [imp[0] + u[0] * 44, imp[1] + u[1] * 44];
-  A.bolt(C, tip, u, L, { head: 'silver', w: 9, halo: 2.5, vane: '#e2d4ae' });
-  // the shell's body: faint in the middle, brightening toward its silhouette (the light runs through more of it there)
-  const gid = 'wg' + C.id_(); C.def(`<radialGradient id="${gid}" gradientUnits="userSpaceOnUse" cx="${f(cc[0] + 30)}" cy="${f(cc[1])}" r="${f(Rd * 1.05)}"><stop offset="0.6" stop-color="#e8f6fa" stop-opacity="0.03"/><stop offset="0.88" stop-color="#d8eef4" stop-opacity="0.12"/><stop offset="1" stop-color="#f4fcff" stop-opacity="0.55"/></radialGradient>`);
-  C.raw(`<path d="${Dp(shell)}" fill="url(#${gid})"/>`);
-  // its edges: the front silhouette and the rim glow, broken away round the hit
-  const nearIdx = arcPts.reduce((b, q, i) => Math.hypot(q[0] - imp[0], q[1] - imp[1]) < Math.hypot(arcPts[b][0] - imp[0], arcPts[b][1] - imp[1]) ? i : b, 0);
-  const segs = [arcPts.slice(0, Math.max(1, nearIdx - 3)), arcPts.slice(Math.min(arcPts.length - 1, nearIdx + 4))];
-  for (const sg of segs) for (const [wd, col, op] of [[10, '#bfe2ee', 0.25], [3.5, '#e8f8fc', 0.85], [1.4, '#ffffff', 0.95]]) C.raw(`<path d="${Dp(sg, false)}" stroke="${col}" stroke-width="${wd}" fill="none" stroke-linecap="round" opacity="${op}"/>`);
-  for (const [wd, col, op] of [[8, '#bfe2ee', 0.12], [2.2, '#e8f8fc', 0.45]]) C.raw(`<path d="${Dp(rimNear, false)}" stroke="${col}" stroke-width="${wd}" fill="none" opacity="${op}"/>`);
-  // the cracks: irregular, branching from the hit, each a wandering line that forks; no rings, no symmetry
-  const cid = 'wc' + C.id_(); C.def(`<clipPath id="${cid}"><path d="${Dp(shell)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cid})">`);
-  let z = 11; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const crack = (p, a, len, wd, depth) => { const pts = [p]; let q = p, aa = a; const n = 3 + Math.floor(rnd() * 3);
-    for (let i = 0; i < n; i++) { aa += (rnd() - 0.5) * 0.9; const st = len / n * (0.6 + rnd() * 0.8); q = [q[0] + Math.cos(aa) * st, q[1] + Math.sin(aa) * st]; pts.push(q);
-      if (depth > 0 && rnd() < 0.45) crack(q, aa + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), len * 0.45, wd * 0.7, depth - 1); }
-    C.raw(`<path d="${Dp(pts, false)}" stroke="#3a5a68" stroke-width="${f(wd + 1.6)}" fill="none" opacity="0.35" stroke-linejoin="round"/><path d="${Dp(pts, false)}" stroke="#ffffff" stroke-width="${f(wd)}" fill="none" opacity="0.95" stroke-linejoin="round"/>`); };
-  const angs = [-2.3, -1.5, -0.95, 0.35, 1.0, 1.9, 2.6, 3.4];
-  angs.forEach((a, i) => crack(imp, a + (rnd() - 0.5) * 0.35, 70 + rnd() * 120, 1.8 - (i % 3) * 0.3, 2));
-  C.raw('</g>');
-  // the ragged hole the head punched, the dark through it, its broken edge bright
-  { const hole = []; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r = (i % 3 === 0 ? 20 : i % 2 ? 9 : 14) + rnd() * 6; hole.push([imp[0] + Math.cos(a) * r * 0.6, imp[1] + Math.sin(a) * r]); }
-    C.raw(`<path d="${Dp(hole)}" fill="#1a1412" opacity="0.5"/><path d="${Dp(hole)}" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9" stroke-linejoin="round"/>`); }
-  // the bolt's rear, outside the shell, drawn again over it
-  A.bolt(C, tip, u, L, { head: 'silver', w: 9, halo: 2.5, vane: '#e2d4ae', keep: [46, L + 6] });
-  A.trailBack(C, [tip[0] - u[0] * (L + 16), tip[1] - u[1] * (L + 16)], u, 140, { n: 4, spread: 9, op: 0.45 });
-  // pieces of it flung off the hole, out toward the shooter and the sides, fading as they fly
-  for (let i = 0; i < 13; i++) { const a = Math.atan2(-u[1], -u[0]) + (rnd() - 0.5) * 3.2, d = 24 + rnd() * 140, p = [imp[0] + Math.cos(a) * d * 0.9, imp[1] + Math.sin(a) * d];
-    AL.glassShard(C, p, rnd() * 360, 8 + rnd() * 11, { tint: '#e6f4f8', dark: '#6a8a98', op: Math.max(0.12, 0.75 - d / 190), v: i }); }
-  HX.glint(C, [tip[0] - u[0] * 8, tip[1] - u[1] * 8], 34, Math.atan2(u[1], u[0]) * 180 / Math.PI - 30);
-  Q.R.put();
-  A.log('pv_silvered_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} slide ${Q.slide} imp ${imp.map(Math.round)} head ${Q.R.bbox('head').map(Math.round)}`);
-  return C.svg();
+  const C = hy.card('pv_silvered_quarrel', { land: [820, 260] }), s = 0.74, lit = '#d4e4f4', r = A.rng11(8), o = { at: [212, 380], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: -6, thigh_f: -12, shin_f: 6, thigh_n: 8 };
+  A.nightSky(C, { moon: [560, 110], mr: 56, hor: 500, top: '#122040', low: '#4a628a', glow: '#d0e0f4', seed: 14, roofs: [[[-10, 500], [-10, 420], [150, 372], [300, 428], [430, 396], [600, 452], [760, 430], [900, 500]]], tone: ['#22304a'] });
+  A.turf(C, { gy: 494, L: [420, 480], lit: '#a8bcd0', mid: '#2c3a4c', dark: '#0c1018', seed: 9 }); A.crag(C, { x0: 716, top: 452, seed: 7 });
+  const F = { spine: [[926, 450], [924, 390], [918, 322], [926, 262], [944, 226]], k: 0.58, face: -1, head: -12, L: [600, 160], lit, eyes: 'wide', seed: 5, glow: 0.24, rimW: 3, far: { el: [872, 262], wr: [846, 206], hand: 'open' }, near: { el: [984, 316], wr: [1026, 262], hand: 'open', sh: [950, 280] } }, M = A.cloakAt(C, F);
+  const R0 = A.hero(C, base, o), hj = R0.J('head'), bt = [hj[0] + 14 * s, hj[1] - 20 * s], T = [906, 312], dg = Math.round(Math.atan2(T[1] - bt[1], T[0] - bt[0]) * 180 / Math.PI), Q = A.aim(C, base, o, { butt: bt, deg: dg, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 40, span: 1.25 }, X0 = A.bow3(new (require('../kit').Card)('x', { back: false }), Q.B, b3), m = X0.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], e = A.crossings(M.outline, m, u)[0];
+  A.log('pv_silvered_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} deg ${dg} m ${m.map(Math.round)} e ${Math.round(e)} feet ${R0.J('foot_n').map(Math.round)}`);
+  A.halo(C, [926, 300], 320, 0.4, '#a8d0ff'); A.cloak(C, F); A.wardEgg(C, [926, 312], 168, 218, { open: [142, 226], seed: 6 });
+  A.pierce(C, P1(e + 30), u, 0.7, { runs: [[0, 70], [9, 40]], lit, seed: 4 }); A.streak(C, P1(20), P1(e - 160), 16, { lines: 4, col: '#e8f4ff', op: 0.9 });
+  C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e + 74), u, 236, { w: 15, head: 'silver', keep: [44, 250], vane: ['#ffffff', '#c4d4e4'] }); C.raw('</g>');
+  A.wardPlates(C, [[742, 246, 34], [716, 318, 24], [764, 384, 30], [690, 380, 16], [700, 208, 18], [776, 176, 24], [660, 268, 13], [736, 432, 15], [640, 350, 10], [806, 224, 15], [800, 420, 12], [668, 170, 10]], { seed: 9 });
+  { const g = P1(e + 22); A.halo(C, g, 90, 0.7, '#f0f8ff'); }
+  for (const q of ['foot_f', 'foot_n']) { const a = R0.J(q); C.raw(`<ellipse cx="${f(a[0] + 8)}" cy="${f(a[1] + 14)}" rx="42" ry="7" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
+  A.bowman(C, Q, o, b3); return C.svg();
 };

@@ -1,40 +1,22 @@
 'use strict';
-// Shepherd's Shot. Reverse angle from behind the lunging foe. Chain: the foe, big in the left foreground with its back to
-// us, lunges at the ally cowering in the middle distance (the Vessel, bent double, arms over his head), its arm reaching
-// for him -> the Pursuivant beyond them at the right (mirrored, facing us and left) shoots over the ally's head -> the
-// bolt has gone into the foe's chest: its head and a hand of shaft stand out of the foe's back toward us, blood flung
-// off it; the reaching hand stops short of the ally (the ally gains Block).
-// 3D: camera behind the foe; the ally a stride beyond it; him two strides beyond the ally and to the right. The bolt's
-// line runs from his measured muzzle to the foe's chest point (seen from behind: the exit on its back).
-// Layers: floor (fades) -> him -> ally -> foe (eyes painted out) -> its reaching arm -> bolt head out of its back, blood.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
+// Shepherd's Shot (repair 2026-12-21). Dusk by a sheepfold: a foe has got to the Vessel and is lunging for him, both hands out; he has shrunk back,
+// hands up -> from the rise behind it the hunter has loosed -> the bolt has gone in at its back and stands out of its breast, a hand
+// short of the man it wanted.
+// 3D: left to right: the Vessel at the hurdles, the foe a stride off, open turf, the hunter on the rise, further away, half their size.
+// Layers: sky, hill, sheep, hurdles -> hunter -> streak -> Vessel -> bolt -> foe over it -> exit, blood.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_shepherds_shot', { land: [840, 160] });
-  P.inkDefs(C);
-  S.floorFade(C, 420, { col: '#3e3226', op: 0.85, band: 100 });
-  const Fh = 600, Fk = Fh / 600, FX = 300;
-  const M = hy.foe(C, 'stand', { at: [FX, 700], h: Fh, flip: true, measure: true });
-  const exit = [M.chest[0] + 20, M.chest[1] - 30];
-  // him, beyond, at the right
-  const s = 0.6, o = { at: [880, 340], scale: s, mirror: true, bow: 'loosed' };
-  const R0 = A.hero(C, {}, o), hj = R0.J('head'), cheek = [hj[0] - 22 * s, hj[1] - 40 * s];
-  const Q = A.aim(C, {}, o, { butt: cheek, deg: Math.round(Math.atan2(exit[1] - cheek[1], exit[0] - cheek[0]) * 180 / Math.PI), ua: [-180, 180, 4], fa: [-160, 40, 4], bend: [-150, 5], wrist: [-150, 150] });
-  Q.R.put();
-  const m = Q.B.boltTip;
-  // the ally cowering between them, a little lower in the frame (nearer than him)
-  const V = hy.heroProbe(C, 'vessel', { torso: 34, head: 22 }, { at: [660, 470], scale: 0.62, mirror: true }); V.draw();   // cowering, turned away from the foe
-  // the foe with its back to us, its eyes painted out, then its reaching arm out toward the ally
-  const F = hy.foe(C, 'stand', { at: [FX, 700], h: Fh, flip: true });
-  { const DK = require('../../dyn_kit'), D = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.55); if (F.cloak) F.dress(C, { behind: true }); else C.raw(`<path d="${K.smooth(F.outline, true, 0.75)}" fill="${D}" stroke="${C.pal[3]}" stroke-width="5" stroke-opacity="0.6"/>`); }   // solid and dark, seen from behind (no eyes)
-  const vb = V.bbox('head'), reachTo = [vb[0] - 70, vb[1] + 50];   // stopped a hand short of him
-  { const DK = require('../../dyn_kit'); const C0 = C.pal[1]; A.foeArm(C, [F.shoulder[0] - 8, F.shoulder[1] + 30], [(F.shoulder[0] + reachTo[0]) / 2, Math.max(F.shoulder[1], reachTo[1]) + 36], reachTo, Fk * 0.9, { hand: 'open', dark: 0.55 }); }
-  // the bolt's head out of its back toward us, along the line from him (coming out toward the camera, so short)
-  const u0 = [exit[0] - m[0], exit[1] - m[1]], ul = Math.hypot(...u0), u = [u0[0] / ul, u0[1] / ul];
-  A.tear(C, exit, u, 30, { n: 5 });
-  A.bolt(C, [exit[0] + u[0] * 70, exit[1] + u[1] * 70 + 10], [u[0], u[1] + 0.15], 160, { w: 16, keep: [0, 74], halo: 3 });
-  for (const [d, dy, r] of [[40, -16, 6], [80, 0, 4.5], [110, -20, 3.6], [60, 22, 3.4]]) P.bloodDrop(C, [exit[0] + u[0] * d, exit[1] + u[1] * d + dy], r);
-  // his shot's trail from the muzzle toward the foe, over the ally's head
-  A.trailBack(C, [m[0] + u[0] * 200, m[1] + u[1] * 200], [-u[0], -u[1]], 180, { n: 3, spread: 6, op: 0.4 });
-  A.log('pv_shepherds_shot', `d ${Q.d.toFixed(1)} m ${m.map(Math.round)} exit ${exit.map(Math.round)} vhead ${vb.map(Math.round)}`);
+  const C = hy.card('pv_shepherds_shot', { land: [620, 240] }), s = 0.5, lit = '#e8dcb0', o = { at: [968, 268], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: 6, thigh_f: -14, thigh_n: 10 };
+  A.sheepfold(C, { seed: 6 });
+  const F = { spine: [[668, 604], [650, 500], [600, 408], [536, 350], [486, 326]], k: 0.86, face: -1, head: 2, L: [760, 80], lit, eyes: 'slit', seed: 9, glow: 0.24, wind: 0.5, far: { el: [420, 330], wr: [352, 262], hand: 'open', sh: [516, 372] }, near: { el: [452, 432], wr: [364, 398], hand: 'open', sh: [532, 392] } }, M = A.cloakAt(C, F);
+  const R0 = A.hero(C, base, o), hj = R0.J('head'), bt = [hj[0] - 14 * s, hj[1] - 18 * s], T = [612, 420], dg = Math.round(Math.atan2(T[1] - bt[1], T[0] - bt[0]) * 180 / Math.PI), Q = A.aim(C, base, o, { butt: bt, deg: dg, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 40, span: 1.3 };
+  const X = A.bowman(C, Q, o, b3), m = X.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], cr = A.crossings(M.outline, m, u), e0 = cr[0], e1 = cr[cr.length - 1];
+  A.log('pv_shepherds_shot', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} deg ${dg} m ${m.map(Math.round)} cr ${cr.map(Math.round)} out ${P1(e1).map(Math.round)}`);
+  C.raw(`<ellipse cx="190" cy="600" rx="110" ry="12" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
+  const V = hy.heroProbe(C, 'vessel', A.vesselPose(-13, 8, { un: -20, fn: 92, uf: -34, ff: -36 }), { at: [190, 386], scale: 0.69 }); V.draw();
+  A.arcStreak(C, [P1(8), P1((e0 - 90) / 2), P1(e0 - 90)], 2, 9, { col: '#fff2c8' });
+  C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 78), u, e1 - e0 + 78 + 108, { w: 16, head: 'heavy', vane: ['#fff0cc', '#d8b888'] }); C.raw('</g>');
+  A.cloak(C, F); A.pierce(C, P1(e0 + 26), u, 0.7, { runs: [[0, 60], [-9, 34]], lit, seed: 5 });
+  { const z = P1(e1 - 8); A.tear(C, z, u, 34, { n: 5, seed: 3, lit: '#d8c890' }); C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 78), u, e1 - e0 + 186, { w: 16, head: 'heavy', keep: [0, 74] }); C.raw('</g>'); for (const [dx, L2, w] of [[14, 74, 6], [0, 48, 5], [24, 40, 4]]) A.bleed(C, [z[0] + dx, z[1] + 10], L2, w, dx + 7); for (const [d, dy, k] of [[104, 14, 4.6], [128, 26, 3.8], [146, 18, 3]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + u[1] * d + dy], k); }
   return C.svg();
 };

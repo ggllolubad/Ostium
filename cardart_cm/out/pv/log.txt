@@ -465,3 +465,84 @@ pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863
 pv_wind_and_hold f 12.1 n 11.2 hn 650,323 nut 623,400 el 771,375 head 668,72,863,280 nose 423,427
 pv_yield_ground d 0.2 df 30.8 bw head:656,172,761,281 torso:609,228,742,412 foot_f:784,508,852,557 foot_n:482,501,541,562 feet 256,537 71,540
 pv_bodkin hit 283,425 e 358
+pv_zprobe 0 upperarm_n 113,233
+pv_zprobe 0 forearm_n 105,318
+pv_zprobe 0 hand_n 72,298
+pv_zprobe 0 upperarm_f 187,232
+pv_zprobe 0 forearm_f 195,316
+pv_zprobe 0 hand_f 229,295
+pv_zprobe 0 head 150,220
+pv_zprobe 1 upperarm_n 403,228
+pv_zprobe 1 forearm_n 452,297
+pv_zprobe 1 hand_n 471,263
+pv_zprobe 1 upperarm_f 338,264
+pv_zprobe 1 forearm_f 374,341
+pv_zprobe 1 hand_f 333,340
+pv_zprobe 1 head 364,235
+pv_zprobe 2 upperarm_n 714,229
+pv_zprobe 2 forearm_n 661,295
+pv_zprobe 2 hand_n 644,260
+pv_zprobe 2 upperarm_f 776,270
+pv_zprobe 2 forearm_f 735,344
+pv_zprobe 2 hand_f 776,346
+pv_zprobe 2 head 752,239
+pv_zprobe 3 upperarm_n 959,227
+pv_zprobe 3 forearm_n 923,303
+pv_zprobe 3 hand_n 898,273
+pv_zprobe 3 upperarm_f 1029,251
+pv_zprobe 3 forearm_f 1007,333
+pv_zprobe 3 hand_f 1047,325
+pv_zprobe 3 head 998,226
+pv_zprobe 0 upperarm_n 113,233
+pv_zprobe 0 forearm_n 135,315
+pv_zprobe 0 hand_n 142,277
+pv_zprobe 0 upperarm_f 187,232
+pv_zprobe 0 forearm_f 223,309
+pv_zprobe 0 hand_f 229,269
+pv_zprobe 0 head 150,220
+pv_zprobe 1 upperarm_n 430,227
+pv_zprobe 1 forearm_n 457,307
+pv_zprobe 1 hand_n 455,268
+pv_zprobe 1 upperarm_f 497,258
+pv_zprobe 1 forearm_f 550,324
+pv_zprobe 1 hand_f 554,284
+pv_zprobe 1 head 469,231
+pv_zprobe 2 upperarm_n 714,229
+pv_zprobe 2 forearm_n 769,293
+pv_zprobe 2 hand_n 742,266
+pv_zprobe 2 upperarm_f 776,270
+pv_zprobe 2 forearm_f 842,323
+pv_zprobe 2 hand_f 824,287
+pv_zprobe 2 head 752,239
+pv_zprobe 3 upperarm_n 961,227
+pv_zprobe 3 forearm_n 954,311
+pv_zprobe 3 hand_n 960,272
+pv_zprobe 3 upperarm_f 891,251
+pv_zprobe 3 forearm_f 807,258
+pv_zprobe 3 hand_f 815,218
+pv_zprobe 3 head 922,226
+pv_silvered_quarrel d 0.4 df 0.2 deg 8 m 471,238 e 403 feet 79,570
+pv_name_the_witch f 8.7 hf 661,237
+pv_recant f 5.4 hf 308,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 580,266,679,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 525,346,570,387
+pv_recant head 481,194,578,301
+pv_name_the_witch f 8.7 hf 661,237
+pv_searching_gaze head 767,24,1086,343
+pv_recant f 5.4 hf 308,156 h,map,J,P,tip,pts,bbox,most,bones,key,draw
+pv_recant door 580,266,679,615
+pv_recant shield Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_f Infinity,Infinity,-Infinity,-Infinity
+pv_recant hand_n 525,346,570,387
+pv_recant head 481,194,578,301
+pv_name_the_witch f 8.7 hf 661,237
+pv_cleansing_rain f 140.5 hf 581,165 vh 371,262
+pv_cleansing_rain f 31.6 hf 474,189 vh 358,316
+pv_shepherds_shot d 0.4 df 1.4 deg 148 m 795,242 cr 184,334 out 513,421
+pv_shepherds_shot d 3.8 df 3.6 deg 141 m 805,261 cr 176,329 out 551,470
+pv_siege_engine f 4.2 hf 877,316 tr 646,370 nose 190,304 tips 353,475 450,157
+pv_tinder L el 194,285 sh -46,291 R el 932,247 sh 1172,245
+pv_tinder L el 194,285 sh -46,291 R el 884,251 sh 1124,249
+pv_witness_against_it f 2.0 n 7.2

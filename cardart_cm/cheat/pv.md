@@ -141,3 +141,17 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Fire: `A.blaze` (one fire on a thing), `A.flames`, never X.fire patches. A row of evenly fanned coloured tongues reads as a lotus flower; tongues
   laid along a curve read as a braid or feathers (let big ones break sideways from the source instead).
 - trace/or_fix is not in git: after t_or_fix.py, or_entrails also needs its mirrored basin (t_or_entrails.py), or the cloth-draped one covers her face.
+## 10. Repairs, second batch, 2026-12-21 (kill_shot, wind_and_hold, double_charge, clean_the_lock, lantern_quarrel, line_them_up, long_shot, patient_aim, volley, yield_ground, bodkin): all passed
+- NEW PLACES (one card each so far; change light and colour): `crypt`, `snowfield` + `footprints` + `snowFall`, `sunHills` + `nearSlope`, `marsh` + `bank` + `grassFront`,
+  `stubble` (+ `stook`), `loft` (planked room, cold window), `bench` (table seen straight down) + `candle`, `palisade`, `barnDoor` (after `barn`).
+- NEW THINGS: `cloak({ rear: true })` (from behind; give both arms their own sh), `burstBolt` (a bolt coming at us), `needle` (big bodkin head), `mail` (rings in a path),
+  `roundShield` ({ back } = its back), `cageLantern`, `windlassOn(C, X)` (after X.back()), `billHook`, `dryStub`, `arcStreak`, `oilFlask`, `fouled`.
+- The clearest crossbow there is: bow3 square on, dir [0.02, -1] or level, cant 80-86 (racks, benches, from above).
+- A near arm that must pass OVER the bow (laying a bolt in): draw bow and bolt, then armUp ['upperarm_n','forearm_n','hand_n'] with cut { 22: SP } only (cutting 21 too takes
+  the upper arm away), then the cape alone again (skip every run but 24). The forearm alone ends in a round stump.
+- Arms in from the frame (no body): A.limb with up: true and forearm_* set so the arm is straight, scale 1.6, so the shoulder is outside the card. Without the upper arm: stumps.
+- `pierce` near an outline throws its creases out over the background (spider legs): put the wound 30 px inside, s 0.55-0.85.
+- `streak` starts at nothing, so between close figures it cannot be seen: use one plain bright line (line_them_up `ln`).
+- A row of foes and a cheek shot: standing, his line runs through their heads. Kneel him and set the row further back, so the line meets the breasts.
+- Prone: rot 88, thigh_n -16, thigh_f 4, shins 4-8; a drawn-up knee throws a leg into the air. Shadow under him, two rows of grass over the coat.
+- Scabs drawn orange read as embers; a rag with many points reads as a jellyfish (one hanging corner); translucent trees overlap in lenses (group opacity).
