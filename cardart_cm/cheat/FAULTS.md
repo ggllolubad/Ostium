@@ -86,3 +86,7 @@ sheets, render with rb.sh pr pr_<calling>) before planning a card.
 ## 11. Crude readings (2026-12-22): automatic "do not ship"
 Look at every card at 117 px for a staging someone could snigger at. Three got through before this rule. Nobody stands or kneels directly behind a bent, crawling or
 hunched figure; no face at another figure's hip or rear; no stream, spout or held object that starts at hip or lap height; no single arc of liquid from a standing man.
+
+## 12. Signs and gestures that can be taken for hate symbols (2026-12-22): "do not ship"
+No real runes anywhere (doors, seals, stones, skin): the sig (single or double S-jag), odal (lozenge with feet), life and death staves (raised or fallen arms), tyr arrow, wolf hook,
+hooked cross and spoked sun wheel are all in use as hate symbols. Use the marks in parts_el.js RUNES (our own). No figure with one arm stretched straight up and forward, hand flat.

@@ -42,17 +42,18 @@ function hero(C, pose, at, scale, o = {}) {
 function aimFar(C, pose, at, scale, ang, o = {}, lean = 25) { let best;
   for (let h = o.hmin ?? -90; h <= (o.hmax ?? 90); h += 2) { const p = Object.assign({}, pose, { hand_f: h }), R = hero(C, p, at, scale, o), ax = R.gripAxis(lean), d = Math.abs(((Math.atan2(ax[1], ax[0]) * 180 / Math.PI - ang) % 360 + 540) % 360 - 180); if (!best || d < best.d) best = { d, h }; }
   return Object.assign({}, pose, { hand_f: best.h }); }
-// the courses' runes: hand-cut angular marks, a stave and its branches (no letters, no icons). fire: a stave with a
-// licking hook; frost: the icicle stave (a chevron hanging at each end); lightning: the sun-bolt zigzag; water: the lake stave with its
-// falling branch; toxin: the thorn; void: the closed diamond; ward: the elk-sedge, branches raised to fend.
+// the courses' marks: hand-cut angular signs of our own (2026-12-22). NO real runes: the old set had the sig, odal and life runes in it,
+// which are used as hate symbols. fire: a peak with a flame in it; water: the same turned over with two wave strokes; frost: three
+// hanging chevrons; lightning: a five-stroke jag under a bar; toxin: a drop with a stroke through it; void: a hollow lozenge in a lozenge;
+// ward: a gate with its bar. Never draw a single S-jag, a lozenge with feet, a stave with raised or fallen arms, a hooked cross or a wheel.
 const RUNES = {
-  fire: [[[0, 50], [0, -50]], [[0, -50], [24, -26]], [[0, -8], [24, -30], [30, -6]]],
-  frost: [[[0, -50], [0, 50]], [[-24, -48], [0, -22], [24, -48]], [[-24, 48], [0, 22], [24, 48]]],
-  lightning: [[[16, -50], [-16, -10], [16, 10], [-16, 50]]],
-  water: [[[-10, 50], [-10, -50], [22, -22]]],
-  toxin: [[[-12, -50], [-12, 50]], [[-12, -26], [18, 0], [-12, 26]]],
-  void: [[[0, -48], [26, 0], [0, 48], [-26, 0], [0, -48]], [[-12, 24], [-30, 48]], [[12, 24], [30, 48]]],
-  ward: [[[0, 50], [0, -50]], [[-28, -36], [0, -6], [28, -36]]],
+  fire: [[[-28, 44], [0, -48], [28, 44], [-28, 44]], [[0, 26], [-8, 8], [0, -12], [8, 8], [0, 26]]],
+  water: [[[-28, -44], [0, 48], [28, -44], [-28, -44]], [[-14, -16], [-5, -24], [5, -16], [14, -24]]],
+  frost: [[[-26, -46], [0, -24], [26, -46]], [[-26, -14], [0, 8], [26, -14]], [[-26, 18], [0, 46], [26, 18]]],
+  lightning: [[[-30, -46], [30, -46]], [[-26, -22], [-13, 40], [0, -22], [13, 40], [26, -22]]],
+  toxin: [[[0, -48], [26, 12], [0, 44], [-26, 12], [0, -48]], [[-34, 28], [34, -8]]],
+  void: [[[0, -48], [34, 0], [0, 48], [-34, 0], [0, -48]], [[0, -20], [14, 0], [0, 20], [-14, 0], [0, -20]]],
+  ward: [[[-26, 48], [-26, -30], [0, -48], [26, -30], [26, 48]], [[-26, 6], [26, 6]]],
 };
 // a rune's strokes placed on the card: centre c, about s tall, turned a, squashed sx/sy (to lie on a tilted face)
 function runePts(course, c, s, { a = 0, sx = 1, sy = 1 } = {}) { const k = s / 100, r = a * Math.PI / 180;

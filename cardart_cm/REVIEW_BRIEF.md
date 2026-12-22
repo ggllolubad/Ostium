@@ -16,6 +16,7 @@ what happens. Every element is a link in that chain. Body parts come only from t
 4. Does the action read at hand size (117 px wide)?
 5. Any fault from cheat/FAULTS.md (wrong object, floating hand, bad material, merged figures, hidden idea, overused
    stance, hard floor edge)?
+8. Hate symbols or salutes (FAULTS 12): "do not ship".
 7. Crude readings: any staging that could be read as sexual or as bodily functions is "do not ship" (FAULTS 11).
 6. Floors (Cole, 2026-12-17): where a floor meets the backdrop there is no hard ruled line; it fades off so floor and
    backdrop read as one scene. A floor meeting a wall is a real corner with a soft shadow.
