@@ -314,7 +314,7 @@
 "du_untouchable": "out/foe_all/du_untouchable.jpg",
 "du_weigh_the_wound": "out/foe_all/du_weigh_the_wound.jpg",
 "echoing_hex": "out/foe_all/echoing_hex.jpg",
-"el_burn_the_notes": "out/foe_all/el_burn_the_notes.jpg",
+"el_burn_the_notes": "out/el/el_burn_the_notes.jpg",
 "el_clean_copy": "out/foe_all/el_clean_copy.jpg",
 "el_cold_for_the_void": "out/foe_all/el_cold_for_the_void.jpg",
 "el_deep_cold": "out/foe_all/el_deep_cold.jpg",
@@ -322,7 +322,7 @@
 "el_gall_ink": "out/foe_all/el_gall_ink.jpg",
 "el_rime_and_brine": "out/foe_all/el_rime_and_brine.jpg",
 "el_scrawl": "out/foe_all/el_scrawl.jpg",
-"el_soot": "out/foe_all/el_soot.jpg",
+"el_soot": "out/el/el_soot.jpg",
 "el_strip_the_plate": "out/foe_all/el_strip_the_plate.jpg",
 "el_sulphur_match": "out/foe_all/el_sulphur_match.jpg",
 "glint": "out/foe_all/glint.jpg",
@@ -397,5 +397,11 @@
 "ve_overfill": "out/vs/ve_overfill.jpg",
 "ve_take_into_me": "out/vs/ve_take_into_me.jpg",
 "du_let_the_fever_out": "out/du/du_let_the_fever_out.jpg",
-"el_open_palm": "out/el/el_open_palm.jpg"
+"el_open_palm": "out/el/el_open_palm.jpg",
+"el_spark": "out/el/el_spark.jpg",
+"el_spark_shower": "out/el/el_spark_shower.jpg",
+"el_scatter_ink": "out/el/el_scatter_ink.jpg",
+"el_wash_of_colour": "out/el/el_wash_of_colour.jpg",
+"el_chain_of_ink": "out/el/el_chain_of_ink.jpg",
+"el_second_ink": "out/el/el_second_ink.jpg"
 }

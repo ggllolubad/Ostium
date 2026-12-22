@@ -78,8 +78,6 @@ duelist	du_wipe_the_blade	B+	Sword and scabbard are small and dark across the le
 elementalist	el_every_colour	C	Rainbow smear crosses three merged outline foes dotted with coloured paint blots. Window floats without a wall; the caster stands lost in between.	todo
 elementalist	el_prism_ward	C	Prism reads as a paper fan. Rainbow is a kinked ribbon passing behind the caster, cut in two. Figures overlap; foes carry blots.	todo
 elementalist	el_blot_spread	B	Page is a flat hung board with ruled wavy lines. Three blank foes stand before it with identical blots; the spread reads as stripes.	todo
-elementalist	el_burn_the_notes	B	Rainbow smear runs across the foes' faces like a lens flare. Stock flame on stiff fanned pages. Foes are now solid.	todo
-elementalist	el_chain_of_ink	B	Flint is lost in a pale see-through smear between two open hands. Long orange wires end in three stock flames on overlapping foes.	todo
 elementalist	el_chimney_fire	B	Four near-identical foes stand against a chimney with the same flame on each hood. No roof or room; the caster only gawks.	todo
 elementalist	el_clean_copy	B	Pen-shaped page reads as a shield or signboard. Its ink pours as an even blue tube into a flat blue blot.	todo
 elementalist	el_cold_for_the_void	B	Phial is lost at the lower hand and the thrown arc is a faint thread. White lumps on purple splats read as flowers.	todo
@@ -92,14 +90,9 @@ elementalist	el_gall_ink	B	Bottle is lost between two raised hands. Flat stock b
 elementalist	el_glass_halo	B	Mirror is small at the corner with icon foes in it. Caster's arm is tinted green and purple; three merged foes carry paint blots.	todo
 elementalist	el_read_the_colours	B	Forearms break into twigs and cover the book; desk stands on a stray post. Four blank foes carry identical pasted blots.	todo
 elementalist	el_rime_and_brine	B	Frozen foe lies stiff in mid-air with no ground. Tiny coloured flakes and a sprinkler head do not show brine freezing.	todo
-elementalist	el_scatter_ink	B	Scroll's text is ruled wavy lines, its ink flying off as blue spikes. Identical blue blots are pasted on three blank foes.	todo
 elementalist	el_seal_the_jar	B	Seal stamp reads as a wooden horn or club, not joined to the wax. The wax is a dark button on a blank foe.	todo
-elementalist	el_second_ink	B	Two thick paint bars hang beside the hand, joined to neither foe nor horn. The inkhorn is small and hidden by fist and arm.	todo
 elementalist	el_six_inks	B	Stained fingers are tiny and hidden behind a rag. The largest colour is four paint stripes on a blank foe, not the hand.	todo
 elementalist	el_sixth_ink	B	Ring of coloured paint dabs on a blank foe reads as a clock or palette. The sixth ink at the fingertip is nearly invisible.	todo
-elementalist	el_soot	B	Soot is a faint brown strip on the robe. Caster's hand is lost in twig shapes; no black dust reads.	todo
-elementalist	el_spark	B	Pan of coals reads as meat frying. The spark is a long even orange wire ending in a stock flame patch with paint drips.	todo
-elementalist	el_spark_shower	B	Coals read as sausages in a frying pan. Flying sparks are loose wire squiggles; a stock flame with paint drips sits on the foe.	todo
 elementalist	el_stopper_the_jar	B	Water is a solid blue faceted arm with claw ends; flat blue blots sit on the foe. Jar floats far from the hand.	todo
 elementalist	el_strip_the_plate	B	Breastplate is a flat cut-out covering the foe's face, with pasted orange and white drips. Hand touches only the skirt.	todo
 elementalist	el_sulphur_match	B	Match is a pale tangle of cord with no clear burning head. Stock flame is pasted on the robe with unexplained green splats.	todo
@@ -107,7 +100,6 @@ elementalist	el_tinderbox	B	Both hands are splayed open, gripping neither flint 
 elementalist	el_tip_the_vessel	B	Water is a jagged blue and yellow lump with stock lightning across it. Hands stand open beside the tap, not turning it.	todo
 elementalist	el_twin_sigil	B	Two stone discs with stick runes: one trails chalk lines from an open hand, the other sits in stock fire hiding the foe.	todo
 elementalist	el_ward_sigil	B	Water jet is a faceted blue rod with claw ends. The sigil is a small blue scrawl hidden behind it; shield grip unclear.	todo
-elementalist	el_wash_of_colour	B	Wave is a flat blue shape with green stripes and white popcorn foam. Bowl is edge-on and hard to name; foes stand untouched.	todo
 elementalist	el_weigh_the_stacks	B	Stock black-and-white burst hides the hit. Orange rungs on the foe read as a ladder; plumb bob hangs sideways on a stiff cord.	todo
 elementalist	el_afterglow	B+	Brazier tilts with legs hanging above the floor and coals look like stew; seat it and give the coals a warm glow.	todo
 elementalist	el_brass_bands	B+	Astrolabe is small, plain and overlapped by the hand; enlarge it with a ring, pointer and engraved scales, held from above.	todo
