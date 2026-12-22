@@ -1,5 +1,5 @@
 {
-"al_aqua_fortis": "out/foe_all/al_aqua_fortis.jpg",
+"al_aqua_fortis": "out/al/al_aqua_fortis.jpg",
 "al_athanor": "out/foe_all/al_athanor.jpg",
 "al_bandolier": "out/al/al_bandolier.jpg",
 "al_base_to_gold": "out/al/al_base_to_gold.jpg",
@@ -9,13 +9,13 @@
 "al_boiling_flood": "out/al/al_boiling_flood.jpg",
 "al_brew": "out/al/al_brew.jpg",
 "al_brine_splash": "out/al/al_brine_splash.jpg",
-"al_buboes_burst": "out/foe_all/al_buboes_burst.jpg",
-"al_calx": "out/ex/al_calx.jpg",
+"al_buboes_burst": "out/al/al_buboes_burst.jpg",
+"al_calx": "out/al/al_calx.jpg",
 "al_catalytic_still": "out/al/al_catalytic_still.jpg",
 "al_cauterize": "out/al/al_cauterize.jpg",
 "al_clean_linen": "out/al/al_clean_linen.jpg",
 "al_decant": "out/al/al_decant.jpg",
-"al_diagnosis": "out/foe_all/al_diagnosis.jpg",
+"al_diagnosis": "out/al/al_diagnosis.jpg",
 "al_draw_the_venom": "out/al/al_draw_the_venom.jpg",
 "al_elixir_of_life": "out/al/al_elixir_of_life.jpg",
 "al_feed_the_furnace": "out/ex/al_feed_the_furnace.jpg",
@@ -421,5 +421,11 @@
 "el_tip_the_vessel": "out/el/el_tip_the_vessel.jpg",
 "el_tinderbox": "out/el/el_tinderbox.jpg",
 "el_conjoin": "out/el/el_conjoin.jpg",
-"el_ward_sigil": "out/el/el_ward_sigil.jpg"
+"el_ward_sigil": "out/el/el_ward_sigil.jpg",
+"el_afterglow": "out/el/el_afterglow.jpg",
+"el_brass_bands": "out/el/el_brass_bands.jpg",
+"el_brass_gauge": "out/el/el_brass_gauge.jpg",
+"el_clouded_sight": "out/el/el_clouded_sight.jpg",
+"el_count_the_colours": "out/el/el_count_the_colours.jpg",
+"el_lend_the_nib": "out/el/el_lend_the_nib.jpg"
 }

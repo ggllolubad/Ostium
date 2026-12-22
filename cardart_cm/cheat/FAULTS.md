@@ -90,3 +90,4 @@ hunched figure; no face at another figure's hip or rear; no stream, spout or hel
 ## 12. Signs and gestures that can be taken for hate symbols (2026-12-22): "do not ship"
 No real runes anywhere (doors, seals, stones, skin): the sig (single or double S-jag), odal (lozenge with feet), life and death staves (raised or fallen arms), tyr arrow, wolf hook,
 hooked cross and spoked sun wheel are all in use as hate symbols. Use the marks in parts_el.js RUNES (our own). No figure with one arm stretched straight up and forward, hand flat.
+No rope, cord or chain round any figure's neck, and none dragged or hung by one: with these dark hooded figures it reads as a noose (2026-12-22).
