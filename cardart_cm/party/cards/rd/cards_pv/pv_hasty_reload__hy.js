@@ -15,7 +15,7 @@ module.exports = () => {
   const a = 157 * Math.PI / 180, B = { butt: [822, 372], dir: [Math.cos(a), Math.sin(a)] }, b3 = { s, state: 'loosed', cant: 50, span: 1.22, drop: 0 }, X = A.bow3(C, B, b3), gF = X.P(1.2, -10, 0), gN = [672, 292];
   const Qf = A.reach(C, base, 'f', gF, Object.assign({ bend: [-150, 0] }, o)), Qn = A.reach(C, Qf.pose, 'n', gN, Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qn.pose, o), hn = R.fist('n'), hf2 = R.fist('f');
   A.log('pv_hasty_reload', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} hn ${hn.map(Math.round)} hf ${hf2.map(Math.round)} rest ${X.rest.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
-  R.put(); A.armUp(C, R, Qn.pose, ['forearm_n'], o, { 22: [[772, 322], [792, 336], [860, 330], [860, 270], [800, 270]] }); X.back(); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null }); X.front();
+  R.put(); A.armUp(C, R, Qn.pose, ['forearm_n'], o); X.back(); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f'], filter: null }); X.front();
   // the string still quivering: pale ghosts of it either side of its line
   { const t0 = X.tipF, t1 = X.tipN, m = [(t0[0] + t1[0]) / 2, (t0[1] + t1[1]) / 2]; for (const [k, op] of [[-34, 0.5], [-20, 0.6], [22, 0.55], [38, 0.4]]) C.raw(`<path d="M${t0.map(f)}Q${f(m[0] + X.u[0] * k * 1.6)},${f(m[1] + X.u[1] * k * 1.6)} ${t1.map(f)}" stroke="#f4e8c8" stroke-width="2.6" fill="none" opacity="${op}"/>`); }
   // the lever: kicked up, its fork off the string, the sweep it made behind it
