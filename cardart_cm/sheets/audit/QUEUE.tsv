@@ -72,19 +72,14 @@ elementalist	el_frost_the_swing	B+	Frosted arms are broken white pieces with the
 elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock patch; draw one clean flame passing to the folded paper's tip.	todo
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
 hexweaver	ash_circle	B+	Ash ring breaks into two bands; draw one thick, soft ash circle with one gap closing.	todo
-hexweaver	backed_with_silver	B+	Shield is flat pale planking; polish it to bright silver with a reflection and show the foe's fingers round the cleaver handle.	todo
 hexweaver	bad_bargain	B+	Notched stick reads as a saw and a small stock burst hides the hit; enlarge the tally notches and show a crack.	todo
-hexweaver	bell_book_candle	B+	Snuffer, candle and book are small at the bottom; enlarge them so snuffing the candle is the main shape.	todo
 hexweaver	borrowed_malice	B+	Purple hand meets the foe in a small spark; enlarge it and show dark stuff being drawn from the foe into the arm.	todo
 hexweaver	corpse_candle	B+	Foe behind the candle is a green see-through shape; keep the hood dark and solid, lit green only on its near edge.	todo
 hexweaver	echoing_hex	B+	Speaking shell is a flat pale fan shape; give it a horn or shell mouth with depth, and let the rings reach the foe.	todo
-hexweaver	glint	B+	Pair of framed lenses with foe portraits is confusing; use one hand mirror catching the light and blinding the foe.	todo
-hexweaver	grave_goods	B+	Comb and cracked pot are small and scattered on the slab; enlarge them and add a few more goods in a pile.	todo
 hexweaver	hags_finger	B+	Rope runs hand to hand and the finger-like staff floats past the near fist; show it gripped and pulling the foe.	todo
 hexweaver	knell	B+	Bell-cote reads as a birdhouse on a post, and the witch's rope never reaches the bell; run it up to the headstock.	todo
 hexweaver	knotted_cord	B+	Foe's blade is a short dark stub over the cord; show the blade biting into one big knot.	todo
 hexweaver	martyrs_pin	B+	Hand itself is barely red; soak fingers and palm so the red hand is the main shape, and drop the glinting pin.	todo
-hexweaver	mirror_mirror	B+	Mirror hangs from the foe's neck and hides its body; have the witch hold it up.	todo
 hexweaver	mirror_shard	B+	Shard is a faceted grey stone tied to the shield; make it a jagged bright mirror with a reflection in it.	todo
 hexweaver	pact_of_bones	B+	Beak is hidden in the fist, so it reads as a bone club; hold the back of the skull, beak clear.	todo
 hexweaver	passing_bell	B+	Four foes at different depths stand in one ruled row; stagger them and let the bell's sound visibly bend the nearest.	todo
@@ -104,7 +99,6 @@ oracle	or_accelerate	B+	Whip is a thick bent pipe with a stock spark at the end;
 oracle	or_blind_spot	B+	Decoy cloak reads as an empty coat on a pole; let it stand like a real person, with the oracle clearly slipping away beneath.	todo
 oracle	or_candle_both_ends	B+	Stock flames look like torches on a beam; use small wick flames and make the candle rounder and waxier.	todo
 oracle	or_collapse	B+	Foe shrinks into confusing white spikes and a wing shape; keep its silhouette clear while it folds into the black hole.	todo
-oracle	or_cut_the_cord	B+	Tiny hand sits on the shears' pivot instead of gripping the handles.	todo
 oracle	or_eclipse	B+	Small copies of the eclipse on each foe read as buttons; drop them and let real shadow fall across the foes.	todo
 oracle	or_entrails	B+	Corpse is a stiff slab hovering above the floor; lay it down with sagging cloth and a contact shadow.	todo
 oracle	or_guiding_word	B+	Speaking horn is held by no visible grip and floats between the two; put a hand round it. Flame floats over the listener's palm.	todo
