@@ -2,11 +2,8 @@
 alchemist	al_aqua_fortis	B+	Acid is one solid tongue with claw ends; thin it at the bottle neck and break it into drops.	todo
 alchemist	al_athanor	B+	Two outlets confuse it; drop the steam jet and keep the furnace-mouth fire, now with a glow on the robe.	todo
 alchemist	al_bandolier	B+	Belt is stretched like a harp with five tiny bottles hanging on strings; seat larger flasks in leather loops along it.	todo
-alchemist	al_brew	B+	Cauldron hangs from a thin rod with no grip visible in the fist, and the lower jar floats; stand it on a bench.	todo
 alchemist	al_buboes_burst	B+	Identical boils sit in two neat columns; vary size and place, with swollen skin round them.	todo
 alchemist	al_calx	B+	White powder falls near a hidden wound; expose the forearm cut and let the powder heap on it.	todo
-alchemist	al_cauterize	B+	Brazier reads as a vat of soup with noodles; fill it with glowing coals. Burn point on the forearm is too small.	todo
-alchemist	al_decant	B+	Ewer's handle is broken open and the lower jar floats; close the handle in the fist and stand the jar on a bench.	todo
 alchemist	al_diagnosis	B+	Boil is a clean button with a red halo; make it a swollen, veined lump on the robe's torn edge.	todo
 alchemist	al_elixir_of_life	B+	Ampoule reads as a horn or light beam into the eye; give it glass edges, a drawn neck and one gold drop.	todo
 alchemist	al_fen_water	B+	Yellow fumes are noodle strands hiding the hood; use short broken vapour and keep both eyes visible.	todo
@@ -192,7 +189,3 @@ vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; dra
 vessel	ve_hearth_cakes	B+	Cakes are small flat discs and the hearth behind is faint; enlarge and brown them, and show the fire clearly.	todo
 vessel	ve_mend_the_seals	B+	Mended forearm reads as a separate glove stuck on a sleeve; join wrist to arm and enlarge the seal and stitching.	todo
 vessel	ve_open_hand	B+	Purple drips and bristles behind the head are two unexplained effects; keep one clear burst out of the back at the palm's push.	todo
-alchemist	al_powder_pot	B+	Raised forearm hides his face and reads as a blank head: raise or tilt it so eye and nose show.	todo
-alchemist	al_wormwood	B+	Wringing fists look unattached: clear the lower leaf clump so one arm shows from sleeve to fist; leaves a little like frost.	todo
-alchemist	al_potash	B+	Foe body goes brown and see-through under the ash: solid black robe, full rim, only the burn holes open.	todo
-alchemist	al_base_to_gold	B+	Metal is a wide blurred mass that reads as fire: narrower stream, crisp edge, bright core with dark skin, rounded drips.	todo
