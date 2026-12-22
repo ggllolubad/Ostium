@@ -210,3 +210,6 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Horse: horseHead (profile, left), snort. PLACES: forgeYard, openHeath, siegeTrench, falseChapel, riverFord, atticRoom, towerArmoury, examRoom, oathRoom, candleAltar, guestRoom, duskSquare, nightDoor.
 - THINGS: thornTree, wardPeel, deadSpell, paviseBack, altarTable, waterSweep, bowStand, flungCloth, bareForearm, pricker, witchMark, flatHand, silverBolt, pyreStack, pailAt, thrownSheet, hoodShade.
 - windlassOn: set `turn` so no crank handle stands before his lap. No two iron rings on a bar, no lock or bridle on a foe.
+- FIX ROUND: a foe's bare limb is its own solid black with a rim, one piece from shoulder to fist (`Z.bareArm`, roll: the sleeve in folds): grey flesh in a hollow cuff = a severed arm. A flat hand = `Z.palmDown` (broad palm, four close fingers, thumb).
+  Holy water on a row = `Z.dropRain` (separate drops from above, faces kept clear), never a jet. A thrown bucketful = `Z.curlSheet` (bends down, slow uneven edges, fades into ropes and drops): a serrated edge = teeth, round rents = eyes.
+  A sheet someone else must read = `Z.turnedSheet`, turned toward them. Eyes behind shutters are drawn BEFORE the boards (guestRoom eyes, gw). burnSpot smoke short (22 k) or it veils the hoods. Skip run 1 of the rig when he sits, and draw the seat.

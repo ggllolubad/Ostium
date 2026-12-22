@@ -1,5 +1,5 @@
 'use strict';
-// Sprinkle the Line (pv-b2, 2026-12-22). A riverside ford by morning. Four armed foes are wading over in line -> from the bank above them, at the left, he walks along with them and swings the sprinkler flat, across his body -> one long torn sheet of holy water goes out level over the river and down the whole line -> each of them smokes where it lands.
+// Sprinkle the Line (pv-b2, 2026-12-22). A riverside ford by morning. Four armed foes are wading over in line -> from the bank above them, at the left, he walks along with them and swings the sprinkler flat, across his body -> a light arc of separate drops goes up over the river and comes down on all four -> each of them smokes where it lands.
 // Seen from the bank, along the line; the sheet flies level, away from us (not the high arc of Aspergill). Layers: river, trees -> foes far to near -> bank -> him -> sprinkler -> sheet, burns.
 const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
@@ -12,7 +12,7 @@ module.exports = () => {
   const b = Z.sprinkler(C, g, -14, 70, 30, { back: 40 }); R.over(['hand_f']);
   const face = p => F.some(([m, k]) => Math.hypot(p[0] - (m.eyesAt[0][0] + m.eyesAt[1][0]) / 2, p[1] - (m.eyesAt[0][1] + m.eyesAt[1][1]) / 2) < 70 * k);
   PV.log('stl', JSON.stringify(b));
-  Z.waterSweep(C, [[b[0] + 18, b[1] - 2], [600, 236], [724, 272], [850, 330], [990, 420], [1080, 500]], 16, 46, { skip: face });
-  for (const [[m, k], l] of F.map((e, i) => [e, [[-0.45, 23.4], [0.75, 24.6]]])) for (const [o, i] of l) { const p = m.at(i, o); X.burnSpot(C, p, 13 * k + 3, 70 * k + 14, Math.round(p[0])); }
+  Z.dropRain(C, [b[0] + 14, b[1] - 24], F.map(([m, k], i) => { const p = m.at(22, 0); return [p[0], p[1] + 30 * k, 90 * k + 12, 27 + i * 3]; }), { skip: face, yTop: 4, r0: 10 });
+  for (const [[m, k], l] of F.map((e, i) => [e, [[-0.45, 23.4], [0.75, 24.6]]])) for (const [o, i] of l) { const p = m.at(i, o); X.burnSpot(C, p, 12 * k + 3, 22 * k + 8, Math.round(p[0])); }
   return C.svg();
 };

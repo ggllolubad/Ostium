@@ -10,7 +10,7 @@ module.exports = (course = 'fire') => {
   const wr = [236, 262];
   const m = M.mage(C, { torso: -4, head: 12 }, { at: [526, 728], scale: 1.72, mirror: true, course, legs: null, bag: false }, { n: { to: wr, open: true, bend: 1, len: 1.36, roll: 0.02 }, f: { to: [470, 560], bend: 1, len: 1 } }); m.draw({ near: false }); m.eye(); c.pier();
   const H = E6.hand6(C, wr, -98, 0.92, { side: 1, palm: true, sk: '#c9a88c', course, light: 0.3, spread: 0.7, curl: [0.1, 0.1, 0.05, 0.1, 0.2] }); H.draw(); const a = V.bareArm(C, m.el_n, wr, 70, 28, { sk: '#c9a88c' });
-  const sg = EL.runePts(course, a.at(0, 0.36), 84, { a: 4 }); const again = V.skinScript(C, M, E4, a, course, sg); V.scriptAlive(C, M, E4, a, course, sg); if (course === 'frost' || course === 'void') again();
+  const sg = EL.runePts(course, a.at(0, 0.36), 84, { a: 4 }); if (course === 'fire') { const q = sg[1], m = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2 + 2]; sg[1] = q.map(e => [m[0] + (e[0] - m[0]) * 0.9, m[1] + (e[1] - m[1]) * 0.62]); } const again = V.skinScript(C, M, E4, a, course, sg, { W: course === 'fire' ? 6.5 : 9 }); V.scriptAlive(C, M, E4, a, course, sg); if (course !== 'water' && course !== 'toxin' && course !== 'lightning') again();
   const r = PV.rng11(6), eye = [386, 262]; for (const [x, y, z] of [[310, 330, 13], [334, 300, 10], [354, 280, 7]]) E.letter(C, [x, y], z, (x % 3 - 1) * 14, course, r); PV.halo(C, eye, 40, 0.5, cl);
   m.top('n', ['sleeve']);
   return C.svg();

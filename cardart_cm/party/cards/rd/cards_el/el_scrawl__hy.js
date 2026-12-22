@@ -11,7 +11,7 @@ module.exports = (course = 'fire') => {
   F.cleaver([984, 384], [1072, 356], [1066, 246], -80, 1, 0.95); F.arm([930, 420], [872, 508], [796, 548], 'open');
   V.strikes(C, M, E6, E4, course, F, hit, { from: [[446, 92], [590, 118], [708, 250]] });
   const k = 0.5, g = -58, W = E4.handPoint(C, [0, 0], g, k, { course }), tip = [490, 200], wr = [tip[0] - W.tip[0], tip[1] - W.tip[1]];
-  const R = M.mage(C, { torso: 4, head: -4 }, { at: [204, 566], scale: 1.24, course, bag: true }, { n: { to: [256, 616], bend: 1, len: 1 }, f: { to: wr, open: true, bend: 1, len: 1.2, roll: 0.3 } });
+  const R = M.mage(C, { torso: 4, head: -4 }, { at: [204, 566], scale: 1.24, course, bag: true }, { n: { to: [256, 616], bend: 1, len: 1 }, f: { to: wr, open: true, bend: 1, len: 1.2, roll: 0.66 } });
   R.draw({ far: false }); R.top('f', ['mouth', 'fore', 'sleeve'], true); const S6 = E6.sleeve6(C, R.el_f, wr, g, 30 * k, {}); S6.back(); E4.handPoint(C, wr, g, k, { course }).draw(); S6.front(); R.top('f', ['sleeve']); R.draw({ far: false }); R.eye(); PV.halo(C, tip, 34, 0.9, vd ? cl : c1);
   return C.svg();
 };
