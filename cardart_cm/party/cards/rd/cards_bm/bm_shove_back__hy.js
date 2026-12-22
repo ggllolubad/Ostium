@@ -1,0 +1,14 @@
+'use strict';
+// Shove Back (bm-d, repaired 2026-12-22). A ford in hard winter. The foe came through the water at him, soaked -> he sets the flat of the blade square on its breast and shoves with his whole weight -> it goes back on its heels toward the ones behind; where the iron lies on the wet cloth, rime has already grown out a hand's width, and its hem is stiff with ice.
+// Anchor: the blade flat on the breast. Light: white sky, left. Layers: ford -> the two behind -> foe, rime -> bill -> him -> shallow water, rings.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), V2 = require('../parts_vs2'), { hy, f } = K;
+module.exports = () => { const C = hy.card('bm_shove_back', { land: [660, 240] }), lit = '#eaf6ff', L = [420, 180]; B2.winterFord(C, {}); const F = { L, lit, glow: 0.1, rimW: 4, shadow: false }, M0 = B2.F0(C, F);
+  { const M = Y.foe(C, [[1094, 590], [1096, 500], [1096, 420], [1094, 354], [1090, 318]], 0.68, -1, { ...F, eyes: 'open', seed: 9, head: 0 }); void M; }
+  { const M = Y.foe(C, [[964, 604], [964, 510], [964, 424], [962, 350], [956, 310]], 0.74, -1, { ...F, eyes: 'wide', seed: 6, head: -4 }); M.sword([936, 370], [980, 452], [912, 474], 118, 96, 10); }
+  BM.foeLeg(C, M0, [600, 440], [580, 512], [568, 572], 196, 0.88); BM.foeLeg(C, M0, [640, 446], [644, 516], [650, 584], 196, 0.88);
+  { const h = B2.backArm(C, [730, 280], [840, 236], [896, 136], 0.88, '#b8c4cc', -64); W.battleAxe(C, [876, 176], [932, 50], { sd: 1, W: 46 }); h.fist(); }
+  const M = Y.foe(C, [[618, 492], [628, 420], [652, 342], [690, 272], [722, 236]], 0.9, -1, { ...F, eyes: 'wide', seed: 5, head: -8, w: [80, 88, 92, 86, 42] }); const hem = [[548, 478], [590, 490], [632, 496], [690, 498]];
+  const b = BM.bill(C, [98, 388], [752, 300], { side: 1, k: 0.96, hk: 1.5 }), bl = [[8, 8], [40, -8], [100, -10], [150, 8], [178, 28], [166, 56], [130, 68], [106, 50], [78, 52], [46, 42], [20, 32]].map(e => b.at(...e));
+  BM.onRobe(C, M, () => { B2.frostRim(C, bl, 30); C.raw(`<path d="${K.smooth(bl.map(p => [p[0] + 6, p[1] + 12]), true)}" fill="#000" opacity="0.7" filter="url(#soft)"/>`); }); BM.iceRake(C, hem, 11, { seed: 6, spikes: 11 }); M.arm([700, 290], [770, 396], [800, 456], 'open'); b.put();
+  const P = BM.man(C, { at: [240, 390], scale: 0.9, pose: { torso: 24, head: -14 }, feet: { n: [84, 566], f: [380, 574] }, bill: b, n: 0.36, f: 0.9, lit, dx: 5, noBill: true, el: { n: 1 } }); P.putWith(b);
+  C.raw('<path d="M-20,572Q300,564 600,574T1140,568V640H-20Z" fill="#22343e" opacity="0.82" filter="url(#soft)"/>'); B2.rings(C, [[96, 580, 90], [392, 586, 96], [560, 584, 84], [664, 594, 96], [948, 590, 90], [1076, 580, 70]]); return C.svg(); };

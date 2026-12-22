@@ -1,0 +1,15 @@
+'use strict';
+// Trade Places (bm-d, repaired 2026-12-22). A barn floor. A burning foe is on his hook by the cloak -> he turns on his heel and slings it round past the one that stood behind it -> it staggers to the front, its burning skirts trailing across the other, and the fire has gone over to that one too.
+// Anchor: the two foes parted, one fire between. Light: their fire. Layers: barn, floor, sweep -> the one behind, its fire -> bill -> foe on the hook, cloth, horn -> fire on its skirts -> him.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), V2 = require('../parts_vs2'), { hy, f } = K;
+module.exports = () => { const C = hy.card('bm_trade_places', { land: [430, 260] }), lit = '#ffb060', L = [400, 420]; PV.barn(C, { L: [440, 300], day: '#ffd8a0', posts: [720], rails: [96, 400] }); B2.barnFloor(C, 470, 430); PV.halo(C, [390, 440], 420, 0.7, '#ff9038');
+  const F = { L, lit, glow: 0.16, rimW: 4.4, shadow: false }, M0 = B2.F0(C, F), fl = l => PV.flames(C, l.map(([x, y, a, L2, w], i) => ({ b: [x, y], a, L: L2, w: w || 34, s: i % 2 ? 9 : -9, ph: i * 1.3 }))); BM.shade(C, 190, 600, 120); BM.shade(C, 520, 602, 130); BM.shade(C, 950, 598, 170);
+  B2.trail(C, [[120, 520], [240, 500], [380, 510], [500, 552], [640, 596], [800, 604]], 34, { op: 0.6, side: 1, col: '#ffe0a8', fade: true });
+  fl([[116, 500, -104, 120], [132, 420, -98, 110], [140, 520, -88, 160]]); fl([[96, 604, -100, 110], [136, 606, -84, 150], [178, 606, -98, 90], [250, 606, -80, 120]]);
+  const b = BM.bill(C, [1116, 238], [566, 336], { side: -1, k: 0.92, hk: 1.5 }), h = b.heel; 
+  fl([[486, 540, -112, 130], [510, 552, -100, 150]]);
+  BM.foeLeg(C, M0, [572, 440], [552, 512], [530, 580], 20, 0.88); BM.foeLeg(C, M0, [616, 446], [634, 516], [652, 582], 16, 0.88); const M = Y.foe(C, [[596, 496], [600, 414], [594, 338], [580, 270], [566, 232]], 0.88, 1, { ...F, eyes: 'wide', seed: 5, head: 2, w: [80, 88, 90, 84, 42] }); B2.tails(C, M, [530, 474], [650, 494], 142, 120, { n: 5, seed: 7, bend: -0.4 });
+  M.axe([600, 290], [676, 236], [704, 150], -64, 74, 46, 1, 40); b.put();
+  { const M = Y.foe(C, [[226, 620], [236, 530], [252, 446], [280, 368], [308, 330]], 0.92, 1, { ...F, eyes: 'wide', seed: 8, head: 6 }); M.sword([262, 392], [330, 470], [404, 420], -74, 130, 11); } fl([[146, 612, -110, 110], [176, 614, -96, 80], [252, 612, -84, 90]]);
+  fl([[520, 574, -110, 80, 28], [548, 586, -98, 60, 28]]); for (let i = 0, r = PV.rng11(5); i < 26; i++) PV.fleck(C, [80 + r() * 480, 120 + r() * 380], 1.6 + r() * 2.8, [(r() - 0.6), -1], 4, 0.9);
+  const P = BM.man(C, { at: [946, 388], scale: 0.9, mirror: true, pose: { torso: -20, head: 14 }, feet: { n: [1062, 562], f: [820, 574] }, bill: b, n: 0.2, f: 0.74, lit, dx: -6, noBill: true, el: { n: 1 } }); P.put(); C.def('<clipPath id="lt"><path d="M822,-20H1140V640H822Z"/></clipPath>'); C.raw('<g clip-path="url(#lt)">'); b.put(); C.raw('</g>'); P.over(['fist_f', 'arm_n', 'spaulder', 'fist_n']); return C.svg(); };

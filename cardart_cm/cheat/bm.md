@@ -48,3 +48,17 @@
 - Legs: both together, the spike passes OUTSIDE them, the ankle or knee at b.heel (place the bill from the heel: heel = tip - 108 hk along it, + 50 hk to the edge side). foeLeg { top: 0.24 } = a tall boot. Arms stay clear of the bill head (fingers showing behind it read as teeth), and go BEHIND a shield.
 - Ice, blood, wet on a body: draw it inside `BM.onRobe(C, M, fn)` and curve it round the chest. A thing over a helmet or pauldron: haft first, then only the helmet's own outline again (never a box), contact shadow under the haft. An iron hook is `BM.grapnel` (shank, one barbed point): any closed or C-shaped ring on a chain reads as a shackle.
 - Keep 40 px between two foes and 3% between the bill head and any hood; the ally in front is at least 0.8 of his size.
+
+## Lessons from batches C and D (2026-12-22). B2 = parts_bm2.js
+- Review: name the action shape first and make it the strongest contrast; props and scenery kept winning. Pulls and pushes were weak.
+- The hook catches CLOAK CLOTH at the shoulder or upper arm (BM.clothPeak) or a shield's rim, never a strap, belt or cord on a foe. Feet scrape the ground, never lifted. A push lands flat on the chest. No tall frames or racks (gallows).
+- Spike beside a pulled foe: b.put() before the foe, then P.put(), the haft again only inside a clip on his side, P.over([...]); putWith would lay the spike over its breast and it reads as a stab.
+- Foe on its heels: foeLeg toe 15-30 (facing right) or 150-196 (facing left). Raised weapon arm: h = B2.backArm(C, sh, el, wr, k, rim, deg), weapon, h.fist(), then the foe. B2.tails(C, M, a, b, deg, len) = torn skirts.
+- The bill: splitBill(C, butt, K1, K2, tip, o, { t0 }), splice(C, b, t0, t1), bowBill(C, pts, o), lash, rawhide(C, a, b, w, { sag, turns }), tornPole, pole, longSpike; splinters.
+- Him: manBack(C, neck, k, b, tl, tr, { elL, elR }), topMan + topFist + topFoe (from above), bareHead(fn) + flyHat; rigged(C, fn) gives hand-built views the rigs' halo and wobble; hatch.
+- Swing: trail(C, pts, w, { op, side, pw, fade }); fade tapers both ends; behind the foes, or it reads as a scythe. Blows: dent, dustFans (low; dustRing reads as popcorn), strike.
+- Traces: skid(C, a, b, w, { bits: 'stone' | 'straw' }), furrow, rag(C, b, len) on the hook, then b.over(BM.HORN). Ice: frostRim(C, pts, w) in BM.onRobe, a hand wide, robe stays black (iceSpread over a whole robe = a column of water); rings, waterOver.
+- Things: lantern, awl, campLog, hull, creel, netHeap, stub, wideSleeve, press, purse, canteen, packDown, greatHelm, wallShield, apple, fallenLeaf, pool, mudOver.
+- Places used: chapelPorch, torchDark, bareMoor + moorCart, stormHill, rainBreach, appleOrchard, quarryFloor, cobblesTop, stoa, mudDitch, underCart, sunField, fellRidge, bridgeAway, stable, shingleBeach + pebbles, quay, winterFord, barn + barnFloor, brickCellar.
+- Stances used: shoulder charge, bill over the back; lashed bill, lunge; wide swing, bareheaded; back view, bill level; broken overswing; braced under a bent haft; from above; reach and lean back; hands apart over a log; bill on shoulder, walking; butt planted, from behind; standing on a hull, bill down.
+- Fire at the feet and trailing skirts, half of what you think, hoods far apart; candle smoke = one soft curl, never a zigzag.

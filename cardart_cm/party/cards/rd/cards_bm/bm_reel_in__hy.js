@@ -1,0 +1,10 @@
+'use strict';
+// Reel In (bm-d, repaired 2026-12-22). A wharf at dusk, nets and creels on the stones. The hook has gone over the top rim of a foe's round shield -> he takes the haft in hand over hand, leaning back -> shield, arm and foe come in to him together, its axe still up behind it.
+// Anchor: the hook on the shield's rim. Light: the low sun, right of the foe. Layers: quay, creel, post, nets -> foe, its arm -> bill -> shield -> horn -> him.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), V2 = require('../parts_vs2'), { hy, f } = K;
+module.exports = () => { const C = hy.card('bm_reel_in', { land: [480, 200] }), lit = '#ffd8a0', L = [560, 220]; C.raw('<g transform="translate(-480,-174) scale(1.5)">'); Y.quay(C, { sun: [747, 310] }); C.raw('</g>');
+  B2.creel(C, [668, 520], 46, 58); PV.fbar(C, [[756, 566], [754, 500], [757, 436]], 44, { pal: { base: '#4c3a2e', dark: '#120b08', lite: '#94765a', edge: '#ffe0b0' }, t: 8, down: [0.9, 0.2], grain: 5, seed: 4 }); B2.netHeap(C, [676, 592], 118, 74);
+  const F = { L, lit, glow: 0.13, rimW: 5, shadow: false }; { const h = B2.backArm(C, [96, 380], [22, 270], [70, 150], 1.15, '#d8a468', -84); W.battleAxe(C, [64, 208], [84, 16], { sd: 1, W: 58 }); h.fist(); }
+  const M = Y.foe(C, [[-10, 860], [14, 690], [60, 530], [130, 400], [186, 322]], 1.14, 1, { ...F, eyes: 'wide', seed: 5, head: 10 });
+  const b = BM.bill(C, [1250, 404], [404, 262], { side: -1, k: 1.2, hk: 1.3 }), h = b.heel; M.arm([150, 420], [250, 500], [396, 470], 'fist'); b.put(); BM.roundShield(C, [h[0] - 40, h[1] + 112], 122, { sq: 0.86, a: 78, col: '#6a3428', lite: '#ffd8a0', seed: 5 }); b.over([[100, 30], [118, 12], [205, 12], [210, 95], [100, 95]]);
+  const P = BM.man(C, { at: [936, 576], scale: 1.24, mirror: true, pose: { torso: -12, head: 8 }, bill: b, n: 0.36, f: 0.7, lit, dx: 6, noBill: true, el: { n: 1 }, bright: 1.15 }); P.putWith(b); return C.svg(); };
