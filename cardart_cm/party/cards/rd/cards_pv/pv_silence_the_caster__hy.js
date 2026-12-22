@@ -3,13 +3,13 @@
 // He holds the paper, not the foe: no bridle, no lock. Anchor: the seal on its mouth. Layers: crypt -> him -> foe, arms -> writ -> arm, fist -> spell.
 const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_silence_the_caster', { land: [560, 420] }), sp = [664, 534], lit = '#d8b8ff';
+  const C = hy.card('pv_silence_the_caster', { land: [560, 420] }), sp = [652, 500], lit = '#d8b8ff';
   PV.crypt(C, { L: [600, 360], R: 760, far: [60, 330, 600, 870, 1140], lit: '#a07cd8', stone: '#2a2834', dark: '#08070c', fy: 520 }); PV.halo(C, [600, 400], 460, 0.85, '#9a78d0');
   const M = Y.foe(C, [[386, 750], [390, 620], [406, 516], [416, 416], [412, 366]], 1.12, 1, { L: sp, lit, eyes: 'wide', seed: 14, head: -6, glow: 0.14, rimW: 4.4, alw: 4 }), H = M.H;
-  const g = H(82, -16), R = Z.him(C, { torso: 8, head: 8 }, { at: [790, 512], scale: 1.06, mirror: true }, { f: g, n: [772, 416] }, { lit, dx: -5 }); R.put(); PV.log('stc', JSON.stringify(g));
-  M.arm([436, 440], [496, 486], [572, 462], 'open', true); M.arm([400, 480], [470, 612], [566, 606], 'open');
+  const g = H(82, -16), R = Z.him(C, { torso: 24, head: 0 }, { at: [862, 520], scale: 1.06, mirror: true }, { f: g, n: [850, 440] }, { lit, dx: -5 }); R.put(); PV.log('stc', JSON.stringify(g));
+  M.arm([430, 446], [470, 500], [548, 462], 'open', true); M.arm([400, 490], [446, 622], [540, 580], 'open');
   // the writ across its mouth
   { const q = [[-14, -44], [22, -48], [58, -46], [88, -38], [90, 0], [86, 34], [50, 44], [14, 42], [-14, 34], [-18, -6]].map(e => H(...e)); X.body(C, smooth(q, true, 0.3), { col: '#ecd8a8', dark: '#6a5028', lite: '#ffffff', w: 5.5, r: 9 }); Z.script(C, (u, v) => H(-10 + u * 92, -42 + v * 80), { rows: 5, u0: 0.04, u1: 0.96, v0: 0.04, v1: 0.98, h: 0.055, w: 2.2, step: 0.03, seed: 4 }); const c = H(30, 4), bl = Array.from({ length: 12 }, (_, i) => { const t = i / 12 * 6.283, w = 23 + (i * 7 % 5); return [c[0] + Math.cos(t) * w, c[1] + Math.sin(t) * w]; }); X.body(C, smooth(bl, true, 0.9), { col: '#b02c1c', dark: '#4a0a06', lite: '#ffb09a', w: 5, r: 7 }); C.raw(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="12" fill="none" stroke="#5a100a" stroke-width="4"/><circle cx="${f(c[0])}" cy="${f(c[1])}" r="4" fill="#5a100a"/>`); }
-  R.over(['forearm_f', 'hand_f']); Z.deadSpell(C, sp, 44, { up: 150 });
+  R.over(['forearm_f', 'hand_f']); Z.deadSpell(C, sp, 44, { up: 110 });
   return C.svg();
 };

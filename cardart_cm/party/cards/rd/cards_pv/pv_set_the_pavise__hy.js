@@ -4,7 +4,7 @@
 const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('pv_set_the_pavise', { land: [500, 330] }), lit = '#fff0cc'; Z.siegeTrench(C);
-  for (const [x, k] of [[148, 0.3], [250, 0.27]]) { const M = Y.foe(C, [[x, 262], [x, 262 - 98 * k], [x + 2, 262 - 188 * k], [x + 10 * k, 262 - 262 * k], [x + 20 * k, 262 - 304 * k]], k, 1, { L: [600, 40], lit, eyes: 'slit', seed: x, rimW: 2.4 }); M.sword([x, 262 - 240 * k], [x - 50 * k, 262 - 280 * k], [x - 40 * k, 262 - 370 * k], -60, 150 * k, 4); }
+  for (const [x, k] of [[148, 0.3], [250, 0.27]]) { const M = Y.foe(C, [[x, 262], [x, 262 - 98 * k], [x + 2, 262 - 188 * k], [x + 10 * k, 262 - 262 * k], [x + 20 * k, 262 - 304 * k]], k, 1, { L: [600, 40], lit, eyes: 'slit', seed: x, rimW: 2.4 }); M.axe([x - 20 * k, 262 - 240 * k], [x - 120 * k, 262 - 270 * k], [x - 130 * k, 262 - 380 * k], -96, 90 * k, 76 * k, 1, 90 * k); }
   const q = [318, 690, 196, 580], s = 0.88, o = { at: [856, 336], scale: s, mirror: true }, R = Z.him(C, { torso: 18, head: 4 }, o, { n: [672, 196], f: [592, 176], feet: { n: [930, 556], f: [776, 562] } }, { lit, dx: -5 }); C.raw('<ellipse cx="860" cy="584" rx="150" ry="14" fill="#000" opacity="0.6" filter="url(#soft)"/>'); R.put();
   Z.paviseBack(C, q, { holes: [[0.26, 0.3, 24, 60], [0.74, 0.4, 36, 52], [0.86, 0.68, 20, 48], [0.14, 0.62, 40, 46]], lean: 8 });
   R.over(['hand_f']); R.over(['hand_n']);
