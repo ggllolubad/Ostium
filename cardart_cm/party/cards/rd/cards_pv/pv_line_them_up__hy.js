@@ -12,10 +12,12 @@ module.exports = () => {
   const X1 = A.crossings(A.cloakAt(C, F1).outline, m0, u), X2 = A.crossings(A.cloakAt(C, F2).outline, m0, u), X3 = A.crossings(A.cloakAt(C, F3).outline, m0, u), last = q => q[q.length - 1];
   const ln = (a, b) => C.raw(`<path d="M${P1(a).map(f)}L${P1(b).map(f)}" stroke="#fff6dc" stroke-width="30" opacity="0.45" filter="url(#soft)"/><path d="M${P1(a).map(f)}L${P1(b).map(f)}" stroke="#fff8e4" stroke-width="12" stroke-linecap="round"/>`);
   A.streak(C, P1(6), P1(X1[0] - 4), 30, { lines: 4, op: 1, col: '#fff6dc' }); ln(8, X1[0] + 28);
+  for (const [x, y, w] of [[590, 530, 74], [420, 544, 80], [250, 564, 88]]) C.raw(`<ellipse cx="${x}" cy="${y}" rx="${w * 1.15}" ry="13" fill="#000" opacity="0.75" filter="url(#soft)"/><ellipse cx="${x - 4}" cy="${y - 2}" rx="${w * 0.8}" ry="7" fill="#000" opacity="0.8"/>`);
   const go = (F, fn) => fn(Y.foe(C, F.spine, F.k, 1, F));
   go(F1, M => { M.cleaver([628, 346], [580, 316], [584, 246], -52, 1); M.arm([648, 372], [692, 420], [736, 402], 'open'); });
   go(F2, M => { M.axe([466, 348], [414, 316], [420, 238], -70, 66, 52, 1, 66); M.arm([484, 374], [530, 424], [574, 404], 'open'); });
   go(F3, M => { M.sword([300, 352], [240, 322], [232, 240], -72, 120, 8); M.arm([322, 382], [372, 436], [420, 414], 'open'); });
+  A.grassFront(C, { seed: 8, edge: [[180, 578], [330, 574], [420, 552], [540, 548], [660, 540]], n: 130, h: 20, lit: '#d8cc98', dark: '#15170f' });
   for (const [i, q] of [[0, X1], [1, X2]]) { const e = P1(q[0] + 34), z = P1(last(q) - 6), n = i ? X3 : X2; A.tear(C, z, u, 24, { n: 4, seed: i + 2, lit: '#d8c080' }); ln(last(q) + 2, n[0] + (i ? -96 : 28)); A.pierce(C, e, u, 0.74, { runs: [[0, 80], [8, 44]], lit, seed: 5 + i }); for (const [d, dy, k] of [[16, 10, 3.6], [34, -7, 3], [52, 12, 2.6]]) P.bloodDrop(C, [z[0] + u[0] * d, z[1] + dy], k); }
   const h3 = P1(X3[0] + 34); A.pierce(C, h3, u, 0.8, { runs: [[0, 86], [-8, 40]], lit, seed: 9 }); A.bolt(C, P1(X3[0] + 68), u, 150, { w: 17, head: 'heavy', keep: [35, 156], vane: ['#fff0cc', '#d8b888'] });
   { const q = C.body.splice(n0); C.body.push('<g transform="translate(560,566) scale(1.12) translate(-624,-560)">', ...q, '</g>'); }

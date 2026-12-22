@@ -6,6 +6,7 @@ module.exports = () => {
   const C = hy.card('pv_break_the_circle', { land: [640, 420] }), lit = '#b8dcff', c = Z.brickCellar(C), F = (x, z) => c.P(x, 0, z), O = [0.72, 2.7], R0 = 1.05; PV.halo(C, F(...O), 420, 0.8, '#4c9cf4');
   const pt = Z.chalkRing(C, F, O, R0, [112, 160]), gap = pt(136, 1), mid = F(...O);
   PV.wardEgg(C, [mid[0], mid[1] - 170], 168, 226, { open: [70, 168], seed: 8, cracks: 5, op: 0.8 });
+  C.raw('<ellipse cx="752" cy="464" rx="98" ry="17" fill="#000" opacity="0.85" filter="url(#soft)"/><ellipse cx="752" cy="462" rx="70" ry="9" fill="#000" opacity="0.9"/>');
   const M = Y.foe(C, [[752, 462], [748, 400], [740, 336], [722, 276], [706, 244]], 0.6, -1, { L: [660, 470], lit, eyes: 'wide', seed: 5, head: -4, rimW: 3.6 }); M.arm([706, 296], [652, 310], [622, 262], 'open'); M.arm([748, 300], [806, 296], [836, 244], 'open', true);
   PV.log('circle', JSON.stringify([gap, mid]));
   // the ring rubbed out, and its light running away over the flags
