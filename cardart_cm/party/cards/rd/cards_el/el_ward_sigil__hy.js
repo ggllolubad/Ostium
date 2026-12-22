@@ -1,57 +1,22 @@
 'use strict';
-// Ward Sigil. Chain: the kite shield stands planted point-down in the floor with the elementalist behind it -> he has
-// painted a ward sigil on its face and his inked finger is still on its last stroke -> a foe flings brine at him from the
-// dark (a jet of water ink from its outstretched hand) -> the jet strikes the sigil and is turned aside: it splits and
-// sheets off past the shield's edges along a lit skin standing off the sigil; none of it reaches the wood (Ward).
-// Anchors: the rune is placed FROM his fingertip (the end of its last stroke is under it) and the shield from the rune;
-// the ward's skin stands off the rune; the brine runs from the foe's measured hand to the skin's face and its two
-// turned sheets follow the skin's own curve before they fly clear.
-// Layers: foe; hero; shield; rune; his arm again over the shield; the skin; the brine; the two turned sheets.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_ward_sigil', C = hy.card(id, { land: [600, 300], course: 'water' });
-  P.inkDefs(C);
-  const pose = { torso: 4, head: -4, upperarm_n: -20, forearm_n: 70, hand_n: 40, thigh_n: -16, shin_n: 18, thigh_f: 14 };
-  const R = EL.hero(C, pose, [200, 480], 1.0, { hide: ['sign'] });
-  const tip = R.tipOf('index');
-  // the shield: point planted in the floor, leaning back a little; the sigil's centre just right of his fingertip
-  const M = K.meta(id), sh = 320, s = sh / M.h, ptI = [400, 1062], rot = -5;
-  const rr0 = rot * Math.PI / 180, bE = [-28 * 1.3, -36 * 1.3], bEr = [bE[0] * Math.cos(rr0) - bE[1] * Math.sin(rr0), bE[0] * Math.sin(rr0) + bE[1] * Math.cos(rr0)];   // the rune's left branch end, where his finger rests
-  const cen0 = P.pinAt(ptI, [0, 0], rot, s, [450, 470]), foot = [tip[0] - bEr[0] - cen0[0], 600];
-  const Sc = q => P.pinAt(ptI, foot, rot, s, q), sc = Sc([450, 470]);
-  // the foe in the dark, hand flung out, and the brine it sends
-  const F = hy.foe(C, 'reach', { at: [990, 606], h: 440 });
-  P.ground(C, 330, 190, 600);
-  R.put();
-  P.ground(C, foot[0], 90, 602, 0.5);
-  EL.pin(C, id, ptI, foot, rot, s, { filter: 'url(#fig)' });
-  // splinters round the planted point
-  for (const [dx, a] of [[-16, 200], [14, -20], [-6, 230]]) P.chip(C, [foot[0] + dx, 600], a, 0.6, '#8a6a44');
-  // the sigil, painted on the boards in water ink, wet
-  EL.glow(C, sc, 120, 'water', 0.7);
-  EL.runePaint(C, 'ward', sc, 130, { a: rot, ink: 'water', w: 16 });
-  R.over(['upperarm_n', 'forearm_n', 'hand_n']);
-  // the ward: a lit skin standing off the sigil, a curved pane of light with thickness: bright along its outer face,
-  // thinning to nothing at its ends, a faint fill, glints where the brine strikes it
-  const wr = 104, skin = t => [sc[0] + 30 + Math.cos(t) * wr * 0.62, sc[1] + Math.sin(t) * wr], outer = [], inner = [];
-  for (let i = 0; i <= 16; i++) { const t = (-78 + i * 9.75) * Math.PI / 180, e = Math.sin(Math.PI * i / 16), q = skin(t); outer.push(q); inner.push([q[0] - 4 - 13 * e, q[1]]); }
-  const CK = require('../../card_kit'), gid = 'wd' + C.id_(), sd = CK.pathD([...outer, ...inner.slice().reverse()], true);
-  C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(sc[0])}" y1="0" x2="${f(sc[0] + 100)}" y2="0"><stop offset="0" stop-color="#cfe8f8" stop-opacity="0.05"/><stop offset="1" stop-color="#f4fbff" stop-opacity="0.55"/></linearGradient>`);
-  C.raw(`<path d="${sd}" fill="url(#${gid})" stroke="#bfe0f4" stroke-width="1.2" stroke-opacity="0.6"/>`);
-  P.dry(C, outer.slice(2, 15), 5, '#ffffff', { dry: 0.6, op: 0.9, bristles: 2, body: false, profile: t => Math.sin(Math.PI * t) });
-  P.dry(C, inner.slice(4, 13), 3, '#9fc6e0', { dry: 0.9, op: 0.6, bristles: 2, body: false });
-  // the brine: one sheet flung from the foe's hand, falling a little as it flies, breaking on the skin's face
-  const hand = F.hand, hit = skin(-0.06), arc = [];
-  for (let i = 0; i <= 6; i++) { const t = i / 6; arc.push([hand[0] - 16 + (hit[0] + 6 - hand[0] + 16) * t, hand[1] + (hit[1] - hand[1]) * t - Math.sin(Math.PI * t) * 46]); }
-  const BR = { body: '#2e5c8e', lit: '#a8cce4', dark: '#0e1e34' };
-  EL.sling(C, arc, 22, BR, { seed: 4, fingers: 0, head: false, twist: [0.4], tail: 0.35 });
-  // turned aside: the water flattens on the skin and spreads up and down its face, thinning to an edge that sheds
-  // spray past the shield's rim; none of it is on the wood
-  for (const sg of [-1, 1]) { const pts = []; for (let k = 0; k <= 5; k++) { const a = sg * (0.02 + k * 0.17) - 0.06, q = skin(a); pts.push([q[0] + 7, q[1]]); }
-    EL.ribbon(C, pts, t => 12 * (1 - t) ** 0.8 + 2, BR, { seed: sg > 0 ? 2 : 6, streaks: 2, twist: [], ends: 'none' });
-    const e = pts[5], tn = [pts[5][0] - pts[4][0], pts[5][1] - pts[4][1]];
-    for (const [k, r, o2] of [[14, 5, 0], [34, 3.5, 8], [58, 4.5, -6], [80, 2.5, 4]]) EL.drop(C, [e[0] + tn[0] / 18 * k + o2 + 6, e[1] + tn[1] / 18 * k], r, BR, [tn[0] + 6, tn[1]]); }
-  C.glow(hit[0], hit[1], 46, '#eaf6ff', 0.8);
-  EL.crown(C, [hit[0] + 8, hit[1]], 22, BR, [1, -0.1], 2);
+// Ward Sigil (repair 2026-12-22). A vaulted passage with a barricade thrown up in it, the door at its end stove in: a foe has come over the pile with its axe swung -> with one sweep of his arm he finishes a sign as tall as a man in the
+// air before it, drawn in the living course: a gate with its bar -> the axe stops dead on the bar; the hexweaver crouches behind it, unhurt.
+// Anchor: the sign's plane across the passage. Layers: passage -> foe behind the pile -> pile -> sign -> axe's head on it -> hexweaver, him (nearest).
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), EL = require('../parts_el'), W = require('../parts_bw'), U = require('../parts_du2'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_ward_sigil', { land: [600, 300], course }), cl = M.CC[course][3], c = E4.barredPassage(C, {});
+  const o = [600, 322], s = 452, st = EL.runePts('ward', o, s, { sx: 1.02 }), by = st[1][0][1], z = 2.9, p = c.P(0.0, 0, z), k = c.s(z) * 2.0 / 490; PV.halo(C, [p[0], p[1] - 250 * k], 220, 0.5, '#9cb8dc');
+  const all = [...st[0]], id = 'wg' + C.id_(), col = course === 'void' ? '#7a44cc' : M.CC[course][0]; C.def(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0.6"/><stop offset="0.6" stop-color="${col}" stop-opacity="0.34"/><stop offset="1" stop-color="${col}" stop-opacity="0.42"/></linearGradient>`); C.raw(`<path d="M${all.map(e => e.map(f).join(',')).join('L')}Z" fill="url(#${id})"/>`); M.light(C, course, o, 320, 0.4);
+  const g = [p[0] + 128, by - 84], F = E.stand(C, p, k, { bend: [0, 0, 0, 2, 6], face: 1, head: 6, L: [610, 300], lit: cl, eyes: 'wide', seed: 5, glow: 0.3, shadow: false, far: { sh: [40, -262], el: [96, -196], wr: [(g[0] - p[0]) / k + 8, (g[1] - p[1]) / k + 6], hand: null }, near: { el: [-96, -190], wr: [-110, -110], hand: 'fist' } }); c.front();
+  // the sign, across the passage: panes of light between its strokes, then the strokes themselves
+  for (const e of [st[0][0], st[0][4]]) M.light(C, course, e, 90, 0.7);
+  const seg = st.flatMap(q => q.slice(1).map((e, i) => [q[i], e])); seg.forEach(([a, b], i) => { const ov = 16 / Math.hypot(b[0] - a[0], b[1] - a[1]), q = Array.from({ length: 61 }, (_, j) => (j / 60) * (1 + 2 * ov) - ov).map((t, j) => [a[0] + (b[0] - a[0]) * t + Math.sin(j * 0.13 + i * 2) * 6, a[1] + (b[1] - a[1]) * t + Math.cos(j * 0.11 + i) * 6]); E4.living(C, q, course === 'frost' ? 22 : 17, course, { seed: 4 + i * 5, ks: [0.05, 0.8, 0.34, 0.9, 0.5, 0.05], k: course === 'water' || course === 'toxin' ? 0.4 : 0.85 }); });
+  const eye = [g[0] - 128, by - 70]; W.battleAxe(C, [g[0] + 24, g[1] - 2], eye, { sd: -1, W: 74 }); PV.gripFist(C, g, [-1, 0.05], 0.95 * k, { col: '#0c0807', rim: cl, op: 0.8 });
+  const hit = [eye[0] - 4, by - 6]; PV.halo(C, hit, 46, 0.8, '#ffffff'); for (let i = 0; i < 9; i++) { const a = (-172 + i * 20) * Math.PI / 180, l = 30 + (i * 37 % 34); C.raw(`<path d="${M.taper([[hit[0] + Math.cos(a) * 46, hit[1] + Math.sin(a) * 14], [hit[0] + Math.cos(a) * (46 + l), hit[1] + Math.sin(a) * (14 + l)]], 5, 0.6)}" fill="#ffffff"/>`); }
+  E.eyes(C, F, k);
+  U.feetShadow(C, [900, 1010], 596); const h = U.fit(C, 'hexweaver', { torso: 30, head: -6 }, { at: [992, 440], scale: 0.86, mirror: true, hide: ['pin', 'poppet'] }, { n: [872, 372], f: [886, 344], feet: { n: [894, 560], f: [1014, 566] } }); K.lit(C, () => h.draw(), { dx: -5, dy: 3, rim: cl });
+  // him: the last stroke, down the left post to its foot
+  const e = st[0][0], sc = 0.9, hp = [286, 398], wr = [e[0] - 40, e[1] - 34], R = M.mage(C, { torso: 38, head: -18 }, { at: hp, scale: sc, course, legs: { n: { a: [172, 566] }, f: { a: [384, 560] } } }, { n: { to: wr, open: true, spread: 0.4, curl: 0.1, wrist: 8, bend: 1, len: 1.2 }, f: { to: [236, 330], open: true, bend: 1, curl: 0.3 } }); R.shadow(255, 594, 180); R.draw(); R.eye(); R.veins('n');
   return C.svg();
 };
+module.exports.courses = true;

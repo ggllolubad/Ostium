@@ -1,34 +1,26 @@
 'use strict';
-// Rime and Brine. Standing tall at the end of a downward shake: the sprinkler arm forward and down, the other arm back.
-// Chain: the elementalist shakes his brine sprinkler down at the foe -> brine leaves the holes of its head as a fan of
-// drops -> in the cold they turn to ice as they fly -> they land along the fallen foe's upper side as snow and rime (Water, then Volatile Frost).
-// Anchors: the sprinkler's shaft lies along his far fist's own axis; every drop starts on the head (the sprinkler's image
-// points through its placement); the snow and rime lie on the fallen foe's own measured upper outline.
-// Layers: foe; snow and rime on it; hero; sprinkler; his fist over the shaft; the fan of drops.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), S = require('../surf'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_rime_and_brine', C = hy.card(id, { land: [720, 300], course: 'frost' });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'fallen', { at: [884, 604], h: 430 });
-  // the frost where the brine has landed: lying along the fallen foe's upper side (its own outline, measured), small
-  // icicles hanging where the cloak overhangs, its hood capped
-  const fp = EL.foePoly(F), x0 = Math.min(...fp.map(q => q[0])), x1 = Math.max(...fp.map(q => q[0])), upper = [];
-  for (let k = 0; k <= 12; k++) { const x = x0 + (x1 - x0) * (0.3 + 0.6 * k / 12), ys = []; for (let i = 0; i < fp.length; i++) { const p0 = fp[i], p1 = fp[(i + 1) % fp.length]; if ((p0[0] - x) * (p1[0] - x) <= 0 && p0[0] !== p1[0]) ys.push(p0[1] + (p1[1] - p0[1]) * (x - p0[0]) / (p1[0] - p0[0])); } if (ys.length) upper.push([x, Math.min(...ys) + 2]); }
-  S.snowLedge(C, upper.slice(0, 8), 13); P.rime(C, upper.slice(7), 10);
-  const tg = upper[4];
-  const sc = 1.06, at = [214, 470], o = { hide: ['sign', 'book'], hand: 'hand_f', hmin: -170, hmax: 170 };
-  const pose = EL.aimFar(C, { torso: -4, head: -6, upperarm_f: -44, forearm_f: 74, upperarm_n: 50, forearm_n: 50, hand_n: 20, thigh_n: -26, shin_n: 28, thigh_f: 22 }, at, sc, -156, o, 0);
-  const R = EL.hero(C, pose, at, sc, o), g = R.grip(), ax = R.gripAxis(0), d = [-ax[0], -ax[1]];
-  // the sprinkler: grip at its lower collar, its head out along the fist's axis
-  const gI = [640, 536], hI = [150, 150], s = 0.36, a = Math.atan2(d[1], d[0]) * 180 / Math.PI - Math.atan2(hI[1] - gI[1], hI[0] - gI[0]) * 180 / Math.PI, T = q => P.pinAt(gI, g, a, s, q), head = T(hI);
-  P.ground(C, 280, 150, 604);
-  for (const k of [0, 1]) P.dry(C, [[head[0] - 70 + k * 16, head[1] - 96 - k * 10], [head[0] - 30 + k * 12, head[1] - 60 - k * 12], [head[0] - 4, head[1] - 30]], 6 - k * 2, C.pal[3], { dry: 1, op: 0.45, bristles: 3, body: false });   // the shake
-  R.put();
-  EL.pin(C, id, gI, g, a, s, { filter: 'url(#fig)' });
-  R.over(['hand_f']);
-  // the fan of drops off the head: brine near it (water), ice by the time they reach the foe; sizes all different
-  const ICE = { body: '#dcecf4', lit: '#ffffff', dark: '#3f5a6c' };
-  [[0.16, -18, 6.5], [0.24, 14, 4], [0.34, -30, 3], [0.4, 4, 7.5], [0.5, 30, 3.4], [0.58, -22, 5], [0.68, 10, 6], [0.76, -8, 3.2], [0.84, 26, 4.4], [0.92, -4, 5.4]].forEach(([t, off, rr], i) => { const q = [head[0] + (tg[0] - head[0]) * t, head[1] + (tg[1] - head[1]) * t - Math.sin(Math.PI * t) * 46 + off];
-    EL.drop(C, q, rr * 1.5, t < 0.48 ? 'water' : ICE, [tg[0] - head[0], tg[1] - head[1] + (t - 0.4) * 160]); });
+// Rime and Brine (repair 2026-12-22). Salt pans at dawn: the foe has been soused and is heaving itself up out of the brine, water sheeting off it -> he stands bent over on the bank, hands on his knees, and breathes out long and hard ->
+// where the breath has gone over it the brine stands frozen: icicles off hood and sleeve, the splash round its waist a crown of ice; on the far side it still runs.
+// Anchor: his mouth, the foe's near side. Layers: sky, pans, salt -> foe cut by the water -> running water (far side), ice (near side) -> frozen splash -> him -> breath.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), { hy, f, smooth } = K;
+module.exports = (course = 'frost') => {
+  const C = hy.card('el_rime_and_brine', { land: [540, 380], course }), r = PV.rng11(7); E4.saltPans(C, {}); const wl = 508, id = 'rb' + C.id_();
+  PV.halo(C, [440, 330], 300, 0.35, '#ffd8b0'); C.def(`<clipPath id="${id}"><path d="M-10,-10H1130V${wl}H-10Z"/></clipPath>`); C.raw(`<ellipse cx="430" cy="${wl + 6}" rx="210" ry="26" fill="#1c1a28" opacity="0.6" filter="url(#soft)"/><g clip-path="url(#${id})">`);
+  C.raw('</g>'); 
+  const sc = 0.95, ft = [906, 586], R = M.mage(C, { torso: 40, head: -34 }, { at: [ft[0] + 14, ft[1] - 270 * sc], scale: sc, mirror: true, course, legs: { n: { a: [ft[0] - 46, ft[1] - 28 * sc] }, f: { a: [ft[0] + 62, ft[1] - 30 * sc] } } }, { n: { to: [ft[0] - 58, ft[1] - 168 * sc], grip: 80, bend: -1, len: 1 }, f: { to: [ft[0] - 14, ft[1] - 160 * sc], grip: 80, bend: -1, len: 1 } });
+  const m = R.mouth(), to = [556, 396], breath = op => { PV.steamJet(C, [[m[0] - 2, m[1] + 2], [(m[0] * 2 + to[0]) / 3, (m[1] * 2 + to[1]) / 3 - 4], [(m[0] + to[0] * 2) / 3, (m[1] + to[1] * 2) / 3], to], 5, 92, { op, hot: '#ffffff', col: '#f2fafe', cool: '#b8d4e4', seed: 4 }); }; breath(0.85); C.raw(`<g clip-path="url(#${id})">`);
+  const F = PV.cloak(C, { spine: [[400, 690], [402, 580], [414, 470], [446, 372], [474, 308]], w: [112, 108, 106, 100, 44], k: 1.16, face: 1, head: 14, L: [640, 280], lit: '#d8ecf8', eyes: 'wide', seed: 5, glow: 0.26, hem: false, shadow: false, far: { sh: [500, 400], el: [596, 418], wr: [640, 340], hand: 'open' }, near: { sh: [380, 402], el: [268, 430], wr: [206, 506], hand: 'open' } }); C.raw('</g>'); (C._foes = C._foes || []).push(F.outline);
+  // still wet on the far side: runs and drops off its back and the arm it leans on
+  A.clipTo(C, F.outline, () => { for (const [x, y, l, w] of [[326, 440, 70, 12], [346, 404, 96, 10], [374, 430, 90, 14], [396, 400, 60, 9], [300, 470, 40, 9], [412, 452, 60, 10]]) M.rivulet(C, [[x, y], [x + 2, y + l * 0.5], [x - 2, y + l]], w, r, { col: '#3a90c0', dp: '#0b2c44', lt: '#f0fdff', lw: 1.6 }); }); for (const [x, y] of [[262, 470], [244, 500], [286, 480], [300, 462], [232, 480], [318, 490], [276, 520]]) PV.bead(C, [x + (r() - 0.5) * 8, y + r() * 14], 3 + r() * 4, [0, 1], { long: 1.8 });
+  // rimed on the near side
+  A.clipTo(C, F.outline, () => { for (const [x, y, a, b, g] of [[520, 372, 40, 20, 40], [500, 430, 36, 26, 80], [480, 480, 44, 24, 10], [446, 440, 24, 16, 60], [522, 430, 14, 40, 0]]) M.rime(C, [x, y], a, b, { seed: x, a: g, fr: 0 }); });
+  const H = (x, y) => F.H(x, y); for (const [p, l, w] of [[H(44, -8), 74, 11], [H(24, 0), 46, 9], [H(60, -26), 40, 8], [H(4, 2), 30, 7], [H(-18, 8), 22, 6]]) W.icicle(C, p, l, w, { seed: Math.round(l) }); for (const [x, y, l, w] of [[536, 430, 60, 13], [556, 440, 92, 14], [576, 448, 58, 12], [597, 448, 84, 14], [618, 424, 52, 11], [634, 392, 40, 9], [516, 420, 44, 10]]) W.icicle(C, [x, y], l * 0.8, w, { seed: Math.round(l + x) });
+  M.rime(C, [572, 440], 50, 11, { seed: 7, a: 6, fr: 0 }); M.rime(C, [622, 410], 30, 10, { seed: 8, a: -60, fr: 0 });
+  // the splash it rose with, stopped: ice toward him, water behind
+  for (const [x, a, l, w] of [[562, -40, 62, 22], [534, -64, 58, 24], [508, -58, 40, 18], [590, -26, 52, 18], [480, -80, 46, 20], [456, -72, 34, 15]]) M.chunk(C, [x, wl + 8], a, l, w, { seed: x }); M.rime(C, [524, wl + 8], 96, 15, { seed: 12, fr: 0 }); A.foamEdge(C, [[262, wl + 4], [330, wl + 9], [400, wl + 9], [450, wl + 6]], [3, 8, 8, 4], { seed: 4, spread: 18, n: 60 }); for (const k of [1.3, 1.7]) C.raw(`<path d="M${f(430 - 190 * k)},${wl + 8}Q430,${f(wl + 8 + 26 * k)} ${f(430 + 130 * k)},${wl + 10}" stroke="#ffe8d8" stroke-width="2.6" fill="none" opacity="0.5"/>`);
+  // him on the bank, bent, hands on his knees
+  C.raw(`<path d="${smooth([[760, 612], [790, 582], [900, 574], [1040, 576], [1140, 570], [1140, 640], [760, 640]], true, 0.6)}" fill="#5a4a44" stroke="#1c1416" stroke-width="3"/>`); R.shadow(ft[0], ft[1], 150); R.draw(); R.eye(); R.veins('n');
+  breath(0.26); for (let i = 0; i < 110; i++) { const t = Math.pow(r(), 0.7), y = (r() + r() - 1) * (4 + 84 * t), x = m[0] + (to[0] - m[0]) * t, yy = m[1] + (to[1] - m[1]) * t + y; C.raw(`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(0.8 + r() * r() * 3)}" fill="#ffffff" opacity="0.95"/>`); } for (const [t, y, a, l] of [[0.4, -10, 160, 26], [0.6, 14, 166, 34], [0.74, -26, 158, 30], [0.86, 30, 170, 24], [0.92, -4, 164, 36]]) M.splinter(C, [m[0] + (to[0] - m[0]) * t, m[1] + (to[1] - m[1]) * t + y], a, l, 8, { seed: l });
+  E.eyes(C, F, 1.16);
   return C.svg();
 };

@@ -1,41 +1,18 @@
 'use strict';
-// Strip the Plate. Leaning well back on bent knees, both hands low on the plate, hauling.
-// Chain: a stroke of fire ink has been brushed across the foe's breastplate and the iron glows under it -> frost ink
-// laid beside it has rimed the hot plate -> the shock has cracked the plate down its ridge and snapped a strap -> the
-// elementalist has it by its lower corner and hauls it off the staggering foe, the plate hanging from its one strap
-// (Fire, then Volatile Frost, more for each Armor).
-// Anchors: the plate is placed FROM two contacts: its lower corner (image point) in his far fist (his near palm on its lower edge beside it) and its far strap
-// (image point) on the foe's measured shoulder; every mark on it is given in the plate's own pixels.
-// Layers: foe; hero; plate; the inks, rime, crack and torn strap on it; his fist over its corner; steam.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), S = require('../surf'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_strip_the_plate', C = hy.card(id, { land: [680, 300], course: 'frost' });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'pulled', { at: [870, 606], h: 500 }), sh = EL.onFoe(F, 0.74, 0.42);
-  const sc = 1.08, at = [352, 506], o = { hide: ['sign', 'book'], hand: 'hand_f' };
-  let pose = { torso: -24, head: 2, hand_n: 40, thigh_n: -52, shin_n: 50, thigh_f: 40, shin_f: 16, hand_f: 30 };
-  pose = EL.reachPt(C, pose, at, sc, o, '_f', R0 => R0.grip(), [sh[0] - 196, sh[1] + 150], { sh: [-110, -10], el: [20, 110] }).pose;
-  const g = EL.hero(C, pose, at, sc, o).grip();
-  const cI = [118, 968], sI = [664, 280], ps = Math.hypot(sh[0] - g[0], sh[1] - g[1]) / Math.hypot(sI[0] - cI[0], sI[1] - cI[1]), pa = (Math.atan2(sh[1] - g[1], sh[0] - g[0]) - Math.atan2(sI[1] - cI[1], sI[0] - cI[0])) * 180 / Math.PI, PA = q => P.pinAt(cI, g, pa, ps, q);
-  // his near palm takes the plate's lower edge beside his fist (a point of the tassets, through the plate's placement)
-  pose = EL.reachPt(C, pose, at, sc, o, '_n', R0 => R0.palm(), PA([300, 930]), { sh: [-90, 10], el: [30, 130] }).pose;
-  const R = EL.hero(C, pose, at, sc, o);
-  P.ground(C, 340, 160, 604);
-  R.put();
-  EL.pin(C, id, cI, g, pa, ps, { filter: 'url(#fig)' });
-  // on the plate: the fire ink and the iron glowing under it; the frost ink beside it, riming the neck rim and running
-  EL.glow(C, PA([230, 520]), 110 * ps / 0.27, 'fire', 0.85);
-  EL.inkStroke(C, [[130, 400], [210, 500], [270, 600], [300, 700]].map(PA), 24, 'fire', { drips: 1 });
-  EL.inkBlot(C, PA([520, 430]), 24, 'frost', { runs: 2 });
-  P.rime(C, [[226, 100], [300, 122], [380, 112], [462, 82]].map(PA), 9);
-  S.iciclesOn(C, [PA([440, 838]), PA([640, 800])].sort((a, b) => a[0] - b[0]), 22);
-  // the crack the shock has opened down the ridge: dark, with a lit lip, a branch off it
-  { const cr = [[346, 84], [356, 250], [372, 420], [364, 560], [392, 700], [404, 832]].map(PA), dd = 'M' + cr.map(q => f(q[0]) + ',' + f(q[1])).join('L'), br = [[372, 420], [430, 470], [452, 540]].map(PA);
-    C.raw(`<path d="${dd}" fill="none" stroke="#050302" stroke-width="5.5" stroke-linejoin="round"/><path d="${dd}" fill="none" stroke="#dfe8ee" stroke-width="1.4" transform="translate(2,1)" stroke-linejoin="round"/><path d="M${br.map(q => f(q[0]) + ',' + f(q[1])).join('L')}" fill="none" stroke="#050302" stroke-width="3"/>`); }
-  // the snapped strap: its leather torn at the plate's near buckle, the stub hanging
-  { const b = PA([66, 330]), e = [b[0] - 26, b[1] + 44]; C.cel(poly([[b[0] - 9, b[1] - 6], [b[0] + 9, b[1] - 4], [e[0] + 12, e[1] - 4], [e[0] + 4, e[1] + 6], [e[0] - 2, e[1] - 2], [e[0] - 8, e[1] + 4]]), '#5a3a24', { w: 3, tone: 0.2, hatch: 0.2 }); }
-  R.over(['hand_f', 'hand_n']);
-  for (const k of [0, 1, 2]) P.dry(C, [[g[0] + 60 + k * 30, g[1] - 110 - k * 26], [g[0] + 28 + k * 30, g[1] - 86 - k * 26]], 5, C.pal[3], { dry: 1, op: 0.5, bristles: 3, body: false });   // the haul
-  P.puffs(C, PA([300, 420]), 150, { w: 30, n: 5, drift: -0.2, col: '#eef0ec', shade: '#7a8a96', op: 0.6, curls: 0 });
+// Strip the Plate (repair 2026-12-22). A foundry yard in the snow: the foe's breastplate has been heated red -> he has ducked in low and set a hand white with frost flat against it -> the iron cannot stand it: it bursts off in big
+// curved pieces, glowing at the heart and rimed along the breaks, and the foe reels back with only its cloth left.
+// Anchor: his palm on the foe's breast; every piece flies out from there. Layers: yard -> foe -> what is left on the cloth -> far pieces -> him, hand -> near pieces, steam.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), { hy, f, smooth } = K;
+module.exports = (course = 'frost') => {
+  const C = hy.card('el_strip_the_plate', { land: [640, 380], course }), r = PV.rng11(4); E4.foundryYard(C, {}); PV.halo(C, [700, 330], 330, 0.45, '#ffc890');
+  const F = PV.cloak(C, { spine: [[712, 598], [706, 500], [722, 404], [762, 320], [800, 256]], w: [106, 100, 100, 98, 44], k: 1.18, face: -1, head: -16, L: [520, 330], lit: '#ffc48a', eyes: 'wide', seed: 5, glow: 0.26, near: { sh: [812, 356], el: [920, 410], wr: [990, 340], hand: 'open' }, far: { sh: [830, 360], el: [930, 470], wr: [912, 556], hand: 'open' } }), av = F.eyesAt.map(e => [...e, 40]), h = [708, 372]; (C._foes = C._foes || []).push(F.outline);
+  A.clipTo(C, F.outline, () => { PV.halo(C, h, 150, 0.8, '#ff7a30'); for (const [x, y, z, w, a] of [[-10, -40, 46, 20, 30], [40, 10, 50, 24, 70], [10, 58, 54, 22, 10], [-40, 20, 26, 40, 0]]) M.rime(C, [h[0] + x, h[1] + y], z, w, { seed: z, a, fr: 0 }); });
+  const pc = [h[0] + 26, h[1] + 44]; E4.platePiece(C, 1, [pc[0] + 134, pc[1] - 86], 38, 0.92, { seed: 4 }); E4.platePiece(C, 3, [pc[0] + 104, pc[1] + 116], 34, 1.05, { seed: 8 });
+  const wr = [h[0] - 102, h[1] + 14], g = Math.atan2(h[1] - wr[1], h[0] - wr[0]) * 57.3, sc = 0.98, R = M.mage(C, { torso: 26, head: -10 }, { at: [336, 392], scale: sc, course, legs: { n: { a: [214, 566] }, f: { a: [452, 564] } } }, { n: { to: wr, open: true, bend: 1, len: 1.22 }, f: { to: [300, 300], grip: 20, bend: 1 } }); R.shadow(335, 596, 180);
+  R.draw({ near: false }); R.eye(); PV.halo(C, h, 90, 0.9, '#ffffff'); R.top('n', ['mouth', 'fore', 'sleeve'], true); const H = M.handBack(C, wr, g, 0.56, { side: 1, course, spread: 1 }); H.draw(); M.rime(C, H.P(86, 0), 34, 26, { seed: 6, fr: 5, op: 0.85, a: g }); R.veins('n', course, 1, 0.46, 0.95);
+  for (let i = 0; i < 10; i++) { const a = (i * 36 + 10) * Math.PI / 180, q = [h[0] + Math.cos(a) * 64, h[1] + Math.sin(a) * 58], l = 34 + (i * 41 % 40); C.raw(`<path d="${M.taper([q, [q[0] + Math.cos(a) * l, q[1] + Math.sin(a) * l]], 6, 0.6)}" fill="#ffffff" opacity="0.85"/>`); }
+  E4.platePiece(C, 0, [pc[0] - 104, pc[1] - 124], -26, 1.05, { seed: 5 }); E4.platePiece(C, 2, [pc[0] - 118, pc[1] + 116], -48, 1.32, { seed: 7 });
+  for (let i = 0; i < 26; i++) { const a = r() * 6.28, l = 90 + r() * 150, p = [h[0] + Math.cos(a) * l, h[1] + Math.sin(a) * l * 0.85]; if (!av.some(e => Math.hypot(p[0] - e[0], p[1] - e[1]) < 50)) { if (i % 2) PV.fleck(C, p, 2 + r() * 3, [Math.cos(a), Math.sin(a)]); else M.splinter(C, p, a * 57.3, 12 + r() * 20, 5 + r() * 4, { seed: i }); } }
+  PV.snowFall(C, 90, 6); E.eyes(C, F, 1.18);
   return C.svg();
 };

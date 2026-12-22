@@ -13,7 +13,7 @@ module.exports = (course = 'fire') => {
   const o = [bk[0] + 4, bk[1] - 40];
   PV.halo(C, o, 230, 0.75, '#fff0d0'); const wedge = (L = 420) => cs.forEach((x, i) => { const a0 = (-119 + i * 9.6) * Math.PI / 180, a1 = a0 + 9.6 * Math.PI / 180, k = x === course ? 1 : 0.8; C.raw(`<path d="M${f(o[0])},${f(o[1])}L${f(o[0] + Math.cos(a0) * L)},${f(o[1] + Math.sin(a0) * L)}L${f(o[0] + Math.cos(a1) * L)},${f(o[1] + Math.sin(a1) * L)}Z" fill="${col(x)}" opacity="${k}"/>`); });
   { const id = 'fa' + C.id_(); C.def(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${o[0]}" cy="${o[1]}" r="400"><stop offset="0.1" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><rect width="1120" height="612" fill="url(#${id})"/></mask>`); C.raw(`<g mask="url(#${id}m)" opacity="0.85">`); wedge(420); C.raw('</g>'); }
-  R.shadow(800, fy, 180); R.draw({ near: false }); E4.onFig(C, () => R.draw({ near: false }), () => wedge(), { op: 1 }); R.eye();
+  R.shadow(800, fy, 180); R.draw({ near: false }); E4.onFig(C, () => R.draw({ near: false }), () => wedge(), { op: 0.95, edge: [-20, -13] }); R.eye();
   E4.openBook(C, bk, -8, 118, { cols: cs.map(col) }); R.top('f', ['hand']); R.top('n'); E4.onFig(C, () => R.top('n'), () => wedge(), { op: 0.35 }); R.veins('n');
   return C.svg();
 };

@@ -1,51 +1,22 @@
 'use strict';
-// Gall Ink. Leaning in, the jar held up and tipped in both hands.
-// Chain: the elementalist tips the gall-ink jar over, its neck in his far fist and its belly on his near palm -> the
-// sick-green ink leaves the mouth and falls in one stream (out along the neck, then down) -> it lands high on the iron
-// plate the foe wears -> it runs down beside the plate's ridge and round its side, gathers in the waist seam and drips
-// onto the tassets, and the rivets it reaches bubble and fume where it eats the iron (Toxin, more for each Armor).
-// Anchors: the plate hangs from the foe's collar along its body; the jar is placed FROM his two hands; the stream runs
-// from the jar's own mouth (its image point through the jar's placement) to a point of the plate's own image; every
-// run and rivet is given in the plate's pixels (read off el_work/grid_el_strip_the_plate.jpg) and mapped through the
-// plate's placement, so the ink follows the ridge, the seam and the rivets as drawn.
-// Layers: foe; plate; hero; jar; his two hands over it; the stream; the runs, pool and bubbles on the plate; fume.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), S = require('../surf'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_gall_ink', C = hy.card(id, { land: [780, 260], course: 'toxin' });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'stand', { at: [912, 608], h: 500 });
-  const hip = [912, 608 - 200 * F.s], axv = [hip[0] - F.collar[0], hip[1] - F.collar[1]], prot = Math.atan2(-axv[0], axv[1]) * 180 / Math.PI;
-  const pip = [387, 60], pcp = [F.collar[0] - 2, F.collar[1] + 6], ps = Math.hypot(axv[0], axv[1]) * 1.05 / 980, PA = q => P.pinAt(pip, pcp, prot, ps, q);
-  EL.pin(C, 'el_strip_the_plate', pip, pcp, prot, ps, { filter: 'url(#fig)' });
-  const land = PA([300, 600]);
-  // the hero: the far arm up and forward with the jar's neck in its fist, the near palm under the jar's belly
-  const sc = 1.35, at = [470, 640], o = { hide: ['sign', 'book'], hand: 'hand_f' };
-  let pose = { torso: 0, head: 6, thigh_n: -22, shin_n: 26, thigh_f: 20, hand_f: -30, hand_n: 30 };
-  const rf = EL.reachPt(C, pose, at, sc, o, '_f', R0 => R0.grip(), [land[0] - 128, land[1] - 104], { sh: [-150, -60], el: [0, 60] });
-  const rn = EL.reachPt(C, rf.pose, at, sc, o, '_n', R0 => R0.palm(), [rf.q[0] - 24, rf.q[1] + 76], { sh: [-90, 0], el: [10, 120] });
-  pose = rn.pose;
-  const R = EL.hero(C, pose, at, sc, o), g = R.grip(), pm = R.palm();
-  // the jar from his hands: neck in the fist, the underside of its belly on the palm (so it is tipped well over)
-  const nI = [462, 140], uI = [770, 690], js = Math.hypot(pm[0] - g[0], pm[1] - g[1]) / Math.hypot(uI[0] - nI[0], uI[1] - nI[1]), ja = (Math.atan2(pm[1] - g[1], pm[0] - g[0]) - Math.atan2(uI[1] - nI[1], uI[0] - nI[0])) * 180 / Math.PI;
-  const J = q => P.pinAt(nI, g, ja, js, q), lip = J([566, 52]), m1 = J([520, 60]), ml = Math.hypot(lip[0] - m1[0], lip[1] - m1[1]), d0 = [(lip[0] - m1[0]) / ml, (lip[1] - m1[1]) / ml];
-  P.ground(C, 430, 190, 606);
-  R.put();
-  EL.pin(C, id, nI, g, ja, js, { filter: 'url(#fig)' });
-  R.over(['hand_f', 'hand_n']);
-  // the stream: over the mouth's lower lip, out a little and down onto the plate
-  const G = { body: '#7a9a2a', lit: '#d8e88a', dark: '#26360a' };
-  EL.glow(C, land, 90, 'toxin', 0.6);
-  EL.pour(C, lip, land, Math.max(9, 60 * js), G, { d0: [Math.max(0.5, d0[0]), Math.max(0.1, d0[1])], splash: false, drops: 3, seed: 2 });
-  // on the plate: the splash where it lands, one run down beside the ridge into the waist seam, the seam filling
-  // toward the side, two drips off it onto the tassets
-  const run = (pts, w0, w1, seed) => EL.ribbon(C, pts.map(PA), t => (w0 + (w1 - w0) * t) * ps / 0.24, G, { seed, streaks: 2, twist: [] });
-  run([[300, 600], [330, 690], [366, 770], [392, 836]], 8, 5, 1);
-  run([[398, 840], [320, 856], [230, 846], [160, 812]], 6.5, 4, 5);
-  run([[196, 838], [192, 872], [188, 896]], 4.5, 3, 2); run([[330, 852], [336, 892], [332, 922]], 4, 2.5, 4);
-  EL.crown(C, land, 24, G, [-0.6, -0.8], 3);
-  // the rivets it has reached: bubbles of different sizes crowding each, fume lifting off
-  for (const [q, n] of [[[188, 889], 5], [[163, 950], 3]]) { const p = PA(q); EL.glow(C, p, 30, 'toxin', 0.7);
-    for (let i = 0; i < n; i++) { const r = [6.5, 4, 2.8, 5, 3.4][i], a = i * 2.3 + q[0], b = [p[0] + Math.cos(a) * (4 + i * 3), p[1] + Math.sin(a) * (3 + i * 2) - 2]; C.raw(`<circle cx="${f(b[0])}" cy="${f(b[1])}" r="${f(r)}" fill="#b8cc5a" fill-opacity="0.85" stroke="#1e2a08" stroke-width="1.4"/><path d="M${f(b[0] - r * 0.55)},${f(b[1] - r * 0.1)}a${f(r * 0.6)},${f(r * 0.6)} 0 0,1 ${f(r * 0.5)},${f(-r * 0.5)}" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>`); }
-    P.puffs(C, [p[0] - 6, p[1] - 10], 70, { w: 16, n: 4, drift: -0.3, col: '#d8dcb0', shade: '#4a5020', op: 0.5, curls: 0 }); }
+// Gall Ink (repair 2026-12-22). A tanner's shed: leaning out over the rail of the plank gallery he upends a big stone bottle -> black-green ink falls straight down out of it -> on to the iron breastplate of the foe below, who has
+// thrown its head back -> it eats through the iron: holes with raw green edges run into each other, the plate sags and drips.
+// Anchor: the bottle's mouth straight over the plate. Layers: shed, gallery -> him -> bottle, rail -> foe -> plate, clipped holes -> ink.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), { hy, f, smooth } = K;
+module.exports = (course = 'toxin') => {
+  const C = hy.card('el_gall_ink', { land: [500, 400], course }), c = E4.tannery(C, { y1: 306, x1: 640 }), r = PV.rng11(5); c.gallery();
+  const mo = [556, 176], a = -58, at = d => [mo[0] + Math.cos(a * Math.PI / 180) * d, mo[1] + Math.sin(a * Math.PI / 180) * d], sc = 0.5, ft = [742, 304];
+  const R = M.mage(C, { torso: 36, head: -8 }, { at: [ft[0], ft[1] - 288 * sc], scale: sc, mirror: true, course, legs: { n: { a: [ft[0] - 36, ft[1] - 28 * sc] }, f: { a: [ft[0] + 54, ft[1] - 28 * sc] } } }, { n: { to: at(62), grip: a - 90, bend: 1, len: 1.1 }, f: { to: at(132), grip: a - 90, bend: -1, len: 1.1 } }); R.shadow(ft[0], ft[1], 120); R.farArm(); E4.stoneBottle(C, mo, a, 156); R.top('f', ['hand']); R.draw({ far: false }); R.eye(); R.veins('n'); c.rail();
+  const F = PV.cloak(C, { spine: [[566, 860], [556, 690], [534, 540], [492, 420], [446, 346]], w: [112, 110, 114, 116, 46], k: 1.3, face: 1, head: -30, L: [620, 200], lit: '#d8d8a0', eyes: 'wide', seed: 6, glow: 0.24, near: { sh: [430, 440], el: [306, 500], wr: [250, 586], hand: 'open' }, far: { sh: [610, 460], el: [718, 536], wr: [700, 612], hand: 'fist' } }), av = F.eyesAt.map(e => [...e, 50]);
+  // the plate, what has gone of it cut out
+  const bp = [560, 536], hit = [556, 420]; W.breastplate(C, bp, -14, 1.02, {});
+  const hole = (x, y, w, h, sd) => { const q = PV.rng11(sd), n = 15, o = Array.from({ length: n }, (_, i) => { const t = i / n * 6.2832, k = 0.72 + q() * 0.5; return [x + Math.cos(t) * w * k, y + Math.sin(t) * h * k]; }), d = smooth(o, true, 0.85); C.raw(`<path d="${d}" fill="#0a0806" stroke="#1c340a" stroke-width="15"/><path d="${d}" fill="#0a0806" stroke="#7fb42a" stroke-width="8"/><path d="${d}" fill="#0a0806" stroke="#e4ff9c" stroke-width="2.4"/>`); for (let i = 0; i < n; i++) if (Math.sin(i / n * 6.28) > 0.3 && q() < 0.75) M.rivulet(C, [o[i], [o[i][0] + 1, o[i][1] + 12 + q() * 26], [o[i][0] - 1, o[i][1] + 24 + q() * 60]], 6 + q() * 5, r, { col: '#6a9a22', dp: '#14200a', lt: '#f2ffb4', lw: 2 }); return o; };
+  M.light(C, 'toxin', hit, 170, 0.8); { const big = [[508, 436], [536, 424], [572, 430], [600, 446], [626, 486], [622, 530], [604, 520], [592, 556], [574, 540], [566, 500], [540, 486], [526, 500], [506, 478]], d = smooth(big, true, 0.7), ed = [[526, 500], [566, 504], [574, 542], [592, 558], [604, 522], [622, 532], [508, 478]]; C.raw(`<path d="${d}" fill="#0a0806" stroke="#1c340a" stroke-width="16"/><path d="${d}" fill="#0a0806" stroke="#7fb42a" stroke-width="8"/><path d="${d}" fill="#0a0806" stroke="#e4ff9c" stroke-width="2.4"/>`); ed.forEach((p, i) => M.rivulet(C, [p, [p[0] + 1, p[1] + 14 + (i * 13 % 17)], [p[0] - 1, p[1] + 30 + (i * 29 % 47)]], 6 + i * 3 % 5, r, { col: '#6a9a22', dp: '#14200a', lt: '#f2ffb4', lw: 2 })); C.raw(`<path d="M574,436L590,470 610,484" stroke="#1c340a" stroke-width="5" fill="none"/>`); } hole(484, 506, 9, 13, 14);
+  // the ink: a rope of it, thin at the lip, thick and black, green where the light goes through; it breaks on the plate
+  const way = PV.curve([[mo[0] - 3, mo[1] + 2], [mo[0] - 14, mo[1] + 34], [mo[0] - 16, mo[1] + 130], hit], 40), rib = (w, col, x = '', dx = 0) => C.raw(`<path d="${A.ribD(way.filter((_, i) => i % 5 === 0).map(p => [p[0] + dx, p[1]]), w, 40, 0.16, 4)}" fill="${col}" ${x}/>`);
+  rib([6, 5, 9, 7, 12, 10, 18], '#0c1606', 'stroke="#0c1606" stroke-width="6"'); rib([4, 3, 7, 5, 10, 8, 15], '#2c4a12'); rib([1, 0.6, 2, 1, 3, 1.6, 4], '#a8d848', '', -4); rib([0.6, 1.4, 1, 1.8, 1, 2, 1], '#f2ffc0', '', 5);
+  A.gobs(C, Array.from({ length: 22 }, () => { const g = (-90 + (r() - 0.5) * 190) * Math.PI / 180, l = 26 + r() * 86; return [hit[0] + Math.cos(g) * l, hit[1] + Math.sin(g) * l * 0.6, 2.6 + r() * r() * 9, g, 1.4]; }).filter(p => !av.some(e => Math.hypot(p[0] - e[0], p[1] - e[1]) < 60)), { body: '#4e7a1c', deep: '#0c1606', lite: '#e4ff9c', seed: 4 });
+  M.warp(C, () => M.slime(C, [[-40, 2], [-24, -9], [-6, -5], [12, -13], [34, -4], [46, 9], [22, 11], [4, 20], [-18, 9]].map(([x, y]) => [hit[0] + x, hit[1] + y]), { seed: 5, col: '#4e7a1c', dp: '#0c1606', gloss: [[[hit[0] - 26, hit[1] - 2], [hit[0] - 10, hit[1]], [hit[0] + 4, hit[1] - 4]]] }), { freq: '0.03', scale: 9 });
+  M.fume(C, [[600, 400], [626, 340], [600, 270], [636, 200]], 18, 44, { op: 0.4, seed: 7 }); M.fume(C, [[500, 460], [470, 420], [486, 380]], 12, 26, { op: 0.3, seed: 9 });
   return C.svg();
 };

@@ -12,7 +12,7 @@ module.exports = (course = 'fire') => {
   M.take(C, course, F, { c: [560, 500], r: 36 }, {});
   for (const [x, y, R, s] of [[500, 456, 34, 9], [546, 434, 42, 4]]) M.hit(C, course, [x, y], R, { dir: [0.1, 1], seed: s, avoid: F.eyesAt });
   M.hit(C, course, [tip[0], tip[1] + 14], 62, { dir: [0, 1], seed: 6, avoid: F.eyesAt });
-  const eye = E4.plumbBob(C, tip, 62, 224); E4.cord(C, [eye, [pb[0] + 17, eye[1] - 60], [pb[0] + 17, pb[1] + 4]]); E4.cord(C, [q, [540, 92], [foot[0] + 190, 150], [foot[0] + 164, 210], [foot[0] + 196, 262], [foot[0] + 174, 300]], 5); E4.pulley(C, pb, 1);
+  const eye = E4.plumbBob(C, tip, 62, 224); E4.cord(C, [eye, [pb[0] + 17, eye[1] - 60], [pb[0] + 17, pb[1] + 4]]); { const h = Rr.wr_n, t = Rr.fa_n * Math.PI / 180, e = [h[0] + Math.cos(t) * 34 * sc, h[1] + Math.sin(t) * 34 * sc]; E4.cord(C, [q, [540, 66], [480, 78], [432, 132], [e[0] + 44, e[1] - 26], [e[0] + 12, e[1] + 2], [e[0] + 16, e[1] + 26]], 5); for (const [x, y] of [[10, 36], [17, 38], [23, 34]]) C.raw(`<path d="M${f(e[0] + 16)},${f(e[1] + 24)}L${f(e[0] + x)},${f(e[1] + y)}" stroke="#d0b080" stroke-width="2.4" stroke-linecap="round"/>`); } E4.pulley(C, pb, 1);
   return C.svg();
 };
 module.exports.courses = true;

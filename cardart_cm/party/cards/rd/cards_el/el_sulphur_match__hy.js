@@ -1,40 +1,21 @@
 'use strict';
-// Sulphur Match. Stooping, the arm out low. Chain: the slow match lies in a loose heap on the floor, its tail rising to the
-// elementalist's fist, its end smouldering -> he holds the lit end to the foe, whose cloak sweats green poison (toxin ink
-// oozing down it) -> where the match touches the poison it goes up in one bright bloom of flame (Combust: fire on
-// toxin, more damage, and Volatile Fire).
-// Anchor: the match's lit end, measured from his fist. Layers: foe, its sweat (clipped to it), hero, cord heap and tail,
-// his fist over the cord, the bloom.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_sulphur_match', C = hy.card(id, { land: [700, 380], course: 'fire' });
-  P.inkDefs(C);
-  const pose = Object.assign({ torso: 22, head: -10, upperarm_f: -50, forearm_f: 6, thigh_n: -44, shin_n: 56, thigh_f: 34, shin_f: 10 }, EL.HANG);
-  const o = { hide: ['sign', 'book'], hand: 'hand_f' }, ps = EL.aimFar(C, pose, [230, 500], 1.0, -10, o);
-  const R = EL.hero(C, ps, [230, 500], 1.0, o), g = R.grip(), ax = R.gripAxis(0);
-  // the match: the coil lying on the floor at his feet (the cut-out's coil), its tail carried up as cord into his fist and
-  // out past his thumb to the smouldering end
-  const ax0 = R.gripAxis(0), tip = [g[0] + ax0[0] * 70, g[1] + ax0[1] * 70], cs = 0.3, coilAt = [g[0] - 150, 520];
-  const Ci = q => P.pinAt([790, 580], coilAt, 0, cs, q);
-  // the foe, its cloak sweating poison: green ooze running down it; the lit end touching it
-  // (the foe is placed FROM the lit end: the ember lies just inside its front edge; the sweat is set on its measured body
-  // and clipped to its cloak)
-  const F = EL.foeOn(C, 'recoil', [tip[0] + 8, tip[1] + 4], 0.05, { h: 480 });
-  EL.inFoe(C, F, () => { for (const [v, u, r] of [[0.74, 0.3, 12], [0.6, 0.55, 14], [0.5, 0.2, 11], [0.36, 0.42, 15], [0.24, 0.24, 12]]) EL.inkBlot(C, EL.onFoe(F, v, u), r, 'toxin', { runs: 1 + (r % 2) }); });
-  P.ground(C, 280, 150, 600);
-  R.put();
-  // the heap of slow match on the floor: loose, overlapping loops of twisted cord, each its own size and tilt, one
-  // length running off behind his foot; from the heap the cord rises into his fist and out past his thumb to the lit end
-  const heap = [], hc = [coilAt[0] + 30, 566]; let ang = 0;
-  heap.push([hc[0] - 210, 600]); heap.push([hc[0] - 120, 590]);
-  for (let i = 0; i < 26; i++) { ang += 0.62 + C.r() * 0.25; const rx = 70 + Math.sin(i * 0.9) * 22 + C.r() * 14, ry = 18 + C.r() * 8; heap.push([hc[0] + Math.cos(ang) * rx + i * 1.5, hc[1] + Math.sin(ang) * ry - (i % 7 === 0 ? 6 : 0)]); }
-  const hEnd = heap[heap.length - 1];
-  K.lit(C, () => EL.cord(C, [...heap, [hEnd[0] + 30, hEnd[1] - 60], [g[0] - ax0[0] * 60 + 10, g[1] - ax0[1] * 60 + 20], [g[0] - ax0[0] * 20, g[1] - ax0[1] * 20], g, tip], 7));
-  R.over(['hand_f']);
-  // the bloom: the poison catching where the ember touched it, one bright burst of flame with green at its root
-  EL.glow(C, tip, 160, 'fire', 0.95);
-  C.raw(FX.impact(C.r, 'fire', [tip[0] + 60, tip[1] - 40], 76, { dir: [0.6, -1] }));
-  EL.glow(C, [tip[0] + 20, tip[1] + 10], 60, 'toxin', 0.7);
-  EL.ember(C, tip, 7);
+// Sulphur Match (repair 2026-12-22). The back stairs at night: the foe has come down them in a green stink of rot, the gas hanging about it -> flat against the wall at the stair's foot he has waited, and drags a long sulphur match up the
+// front of its own hood -> the match spits alight -> and the gas round the hood goes up with it, fire running along the green.
+// Anchor: the match's head at the end of its scratch on the hood. Layers: stair -> gas behind -> foe -> toxin on it, scratch -> burning gas -> him -> match, fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_sulphur_match', { land: [500, 240], course }), r = PV.rng11(5); E4.backStair(C, {});
+  const F0 = { spine: [[706, 604], [710, 500], [702, 400], [680, 316], [656, 262]], k: 1.18, face: -1, head: -4, L: [520, 80], lit: '#ffc878', eyes: 'wide', seed: 6, glow: 0.3, near: { sh: [664, 360], el: [584, 452], wr: [626, 520], hand: 'open' }, far: { sh: [760, 370], el: [850, 430], wr: [900, 352], hand: 'fist' } };
+  const Q = PV.cloakAt ? PV.cloakAt(C, F0) : null; PV.halo(C, [680, 220], 330, 0.4, '#a8c850'); for (const [q, a, b, s] of [[[[760, 540], [840, 420], [800, 300], [850, 170], [790, 60]], 30, 78, 3], [[[590, 560], [540, 470], [560, 380], [520, 300]], 20, 44, 7]]) M.fume(C, q, a, b, { op: 0.5, seed: s });
+  const F = PV.cloak(C, F0), av = F.eyesAt.map(e => [...e, 46]); M.take(C, 'toxin', F, { c: [694, 440], r: 54 }, {}); A.clipTo(C, F.outline, () => { M.hit(C, 'toxin', [742, 392], 34, { seed: 9, dir: [0, 1] }); });
+  const s0 = F.H(64, -96), s1 = F.H(40, -146), t = F.H(16, -182), wrd = [452, 196], g = Math.atan2(t[1] - wrd[1], t[0] - wrd[0]) * 57.3;
+  // the scratch it leaves up the front of the hood
+  C.raw(`<path d="${M.taper(PV.curve([s0, s1, t], 20), 2, 11)}" fill="#ffd060"/><path d="${M.taper(PV.curve([s0, s1, t], 20), 1, 5)}" fill="#fffbe0"/>`); for (let i = 0; i < 26; i++) { const u = r(), p = [s0[0] + (t[0] - s0[0]) * u, s0[1] + (t[1] - s0[1]) * u]; PV.fleck(C, [p[0] - r() * 60, p[1] + (r() - 0.6) * 60], 1.6 + r() * 3, [-1, -0.3]); }
+  // the gas goes up: fire running over the hood and down behind it
+  for (const [q, w, sd] of [[[[792, 560], [846, 470], [852, 360], [812, 240]], 74, 9], [[[548, 540], [530, 470], [556, 400], [536, 330]], 44, 12]]) M.cast(C, 'fire', q[0], q[3], { path: q, w, seed: sd });
+  { const q = [t, [t[0] + 60, t[1] - 16], [t[0] + 128, t[1] + 22], [t[0] + 164, t[1] + 92]]; M.cast(C, 'fire', t, q[3], { path: q, w: 78, seed: 6 }); }
+  M.hit(C, 'fire', [t[0] + 4, t[1] + 14], 46, { dir: [1, 0], avoid: av, seed: 5 }); E.eyes(C, F, 1.18);
+  const sc = 0.94, ft = [262, 592], R = M.mage(C, { torso: -2, head: -6 }, { at: [ft[0], ft[1] - 290 * sc], scale: sc, course, legs: { n: { a: [ft[0] - 66, ft[1] - 28 * sc] }, f: { a: [ft[0] + 72, ft[1] - 28 * sc] } } }, { n: { to: [ft[0] + 60, ft[1] - 296 * sc], grip: 40, bend: 1, roll: 0.5 }, f: { to: wrd, grip: g, bend: 1, len: 1.12 } }); R.shadow(ft[0], ft[1], 150); R.farArm(); const l = Math.hypot(t[0] - wrd[0], t[1] - wrd[1]); E4.sulphurMatch(C, R.wr_f, Math.atan2(t[1] - R.wr_f[1], t[0] - R.wr_f[0]) * 57.3, Math.hypot(t[0] - R.wr_f[0], t[1] - R.wr_f[1])); M.lick(C, 'fire', t, 44, { seed: 3 }); R.top('f', ['hand']); R.draw({ far: false }); R.eye(); R.veins('n');
+  PV.flipCard(C);
   return C.svg();
 };

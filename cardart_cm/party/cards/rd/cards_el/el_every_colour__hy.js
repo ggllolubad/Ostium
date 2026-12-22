@@ -7,7 +7,8 @@ module.exports = (course = 'fire') => {
   const C = hy.card('el_every_colour', { land: [560, 400], course }), cl = M.CC[course][3], c = E4.transept(C, {}), rc = [486, 122], RR = 96; PV.halo(C, rc, 300, 0.6, '#f0e8d0');
   const pet = E4.roseWindow(C, rc, RR), by = Object.fromEntries(pet.map(p => [p.cc, p]));
   E4.shutter(C, [668, 124], 50, 112);
-  const g = c.P(1.75, c.gal, c.zg), sc = 0.4, R = M.mage(C, { torso: -20, head: 14 }, { at: [g[0] - 4, g[1] - 278 * sc], scale: sc, mirror: true, course, legs: { n: { a: [g[0] - 40, g[1] - 28 * sc] }, f: { a: [g[0] + 40, g[1] - 28 * sc] } } }, { n: { to: [718, 146], grip: 80, bend: 1, len: 1 }, f: { to: [712, 104], grip: 80, bend: 1, len: 1.05 } }); R.shadow(g[0], g[1], 130); R.draw(); R.eye(); R.veins('n');
+  { const o = { col: '#6c747c', dark: '#14171a', lite: '#dce4ea', w: 3 }; for (const y of [76, 172]) A.tube(C, [[688, y], [704, y]], 9, 9, o); A.tube(C, [[703, 66], [704, 124], [703, 182]], 10, 10, o); }
+  const g = c.P(1.75, c.gal, c.zg), sc = 0.4, R = M.mage(C, { torso: -20, head: 14 }, { at: [g[0] - 13, g[1] - 278 * sc], scale: sc, mirror: true, course, legs: { n: { a: [g[0] - 40, g[1] - 28 * sc] }, f: { a: [g[0] + 40, g[1] - 28 * sc] } } }, { n: { to: [712, 150], grip: 88, bend: 1, len: 1.15 }, f: { to: [711, 104], grip: 88, bend: 1, len: 1.05 } }); R.shadow(g[0], g[1], 130); R.draw(); R.eye(); R.veins('n');
   const foes = [
     { p: [226, 604], k: 0.94, o: { bend: [0, 4, 0, -14, -30], face: 1, head: -8, seed: 4, near: { el: [-66, -170], wr: [-128, -236], hand: 'open' } }, on: [['void', -14, -238], ['toxin', 24, -146]] },
     { p: [560, 572], k: 0.74, o: { bend: [0, 0, 10, 26, 44], dy: [0, 10, 24, 40, 58], face: -1, head: 34, seed: 7, far: { el: [-60, -150], wr: [-104, -70], hand: 'open' } }, on: [['lightning', 26, -186], ['water', -20, -112]] },

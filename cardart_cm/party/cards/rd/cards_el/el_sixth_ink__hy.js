@@ -1,39 +1,17 @@
 'use strict';
-// Sixth Ink. Lunging in, the near arm thrust out, thumb first; the far arm down at his side.
-// Chain: the foe already wears five inks, brushed in a loose ring on its breast (fire, frost, lightning, water, toxin),
-// each laid a different way, with one place left empty -> the elementalist reaches in and presses a void-black thumb
-// into the empty place -> the print he leaves there closes the ring of six.
-// Anchors: the foe is placed FROM his thumb's tip (it presses just inside the foe's front edge); the ring is centred one
-// radius beyond the thumb and every mark is clipped to the cloak.
-// Layers: foe; the five marks and the void print (in the foe); hero; the void ink on his thumb.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-const CK = require('../../card_kit');
-module.exports = () => {
-  const id = 'el_sixth_ink', C = hy.card(id, { land: [660, 300], course: 'void' });
-  P.inkDefs(C);
-  const pose = { torso: 22, head: -12, upperarm_n: -62, forearm_n: 92, hand_n: 64, upperarm_f: 18, forearm_f: 30, thigh_n: -56, shin_n: 76, thigh_f: 40, shin_f: 10 };
-  const R = EL.hero(C, pose, [250, 500], 1.08, { hide: ['sign', 'book'] });
-  const tip = R.tipOf('thumb'), rr = 76, c = [tip[0] + rr + 6, tip[1] + 2];
-  const F = EL.foeOn(C, 'stand', [tip[0] + 8, tip[1]], 0.06, { h: 560 });
-  const at = (ang, k = 1) => { const a = ang * Math.PI / 180; return [c[0] + Math.cos(a) * rr * k, c[1] + Math.sin(a) * rr * 0.92 * k]; };
-  EL.inFoe(C, F, () => {
-    // five marks, each laid its own way: a long dragged stroke, a round blot, a short fat dab with a dry tail, a
-    // hooked comma, a wiped zigzag; sizes and angles all different. The gap is at the ring's left, under his thumb.
-    let q = at(-118); EL.glow(C, q, 44, 'fire', 0.45); EL.inkStroke(C, [[q[0] - 34, q[1] + 16], [q[0] - 6, q[1] - 4], [q[0] + 34, q[1] - 12]], 22, 'fire', { drips: 1 });
-    q = at(-52); EL.glow(C, q, 40, 'frost', 0.45); EL.inkBlot(C, q, 21, 'frost', { runs: 1, a: 20 });
-    q = at(8); EL.glow(C, q, 36, 'lightning', 0.45); EL.inkStroke(C, [[q[0] - 4, q[1] - 16], [q[0] + 2, q[1]], [q[0] - 2, q[1] + 18]], 30, 'lightning', { drips: 0, pool: true });
-    q = at(66); EL.glow(C, q, 42, 'water', 0.45); EL.inkStroke(C, [[q[0] + 30, q[1] - 20], [q[0] + 16, q[1] + 8], [q[0] - 8, q[1] + 14], [q[0] - 26, q[1] - 2]], 17, 'water', { drips: 2 });
-    q = at(126); EL.glow(C, q, 38, 'toxin', 0.45); EL.inkStroke(C, [[q[0] - 22, q[1] - 12], [q[0] - 4, q[1] + 8], [q[0] + 8, q[1] - 8], [q[0] + 26, q[1] + 10]], 13, 'toxin', { drips: 1, pool: false });
-    // the sixth: the print of his thumb in void ink, an oval pressed into the gap, lit violet at its edge so it shows on
-    // the dark cloak, the ridges of the print showing in it, ink squeezed out below
-    const pc = [tip[0] + 16, tip[1] + 2];
-    EL.glow(C, pc, 90, 'void', 1); C.glow(pc[0], pc[1], 40, '#e0c8ff', 0.7);
-    C.raw(`<g transform="rotate(-24 ${f(pc[0])} ${f(pc[1])})"><ellipse cx="${f(pc[0])}" cy="${f(pc[1])}" rx="21" ry="27" fill="#b48ae8" opacity="0.85" filter="url(#kRag)"/><ellipse cx="${f(pc[0])}" cy="${f(pc[1])}" rx="17" ry="23" fill="${EL.INKC.void.body}" stroke="${EL.INKC.void.dark}" stroke-width="2"/>`
-      + [6, 11, 16].map(r2 => `<ellipse cx="${f(pc[0])}" cy="${f(pc[1] + 3)}" rx="${r2 * 0.8}" ry="${r2}" fill="none" stroke="#06030a" stroke-width="1.6" opacity="0.75"/>`).join('') + `<path d="M${f(pc[0] - 9)},${f(pc[1] - 14)}q6,-7 15,-3" fill="none" stroke="#e0c8ff" stroke-width="2" stroke-linecap="round" opacity="0.8"/></g>`);
-    EL.inkStroke(C, [[pc[0] + 2, pc[1] + 20], [pc[0] + 4, pc[1] + 34], [pc[0] + 3, pc[1] + 50]], 8, 'void', { drips: 1, tail: false, pool: false }); });
-  P.ground(C, 300, 160, 602);
-  R.put();
-  // the void ink on his thumb
-  C.raw(`<path d="${CK.pathD(CK.blob(C.r, [tip[0] - 3, tip[1] + 1], 9, 9, 0.3, 0.8), true)}" fill="${EL.INKC.void.dark}" stroke="#b48ae8" stroke-width="1.6"/>`);
+// Sixth Ink (repair 2026-12-22). A town square on a winter night by a fountain frozen in mid-fall: a great foe has gone down on its knees in the snow under five courses at once, each at work on another part of it -> standing before
+// it he reaches out one finger, its tip alight with the course that is still missing, and sets it on the foe's brow.
+// Anchor: the foe's brow. Layers: sky, houses, fountain -> foe -> five courses -> him -> arm, pointing hand -> the touch.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_sixth_ink', { land: [560, 240], course }), cl = M.CC[course][3], i0 = M.COURSES.indexOf(course), rest = [1, 2, 3, 4, 5].map(i => M.COURSES[(i0 + i) % 6]); E4.frozenSquare(C, { fx: 940 });
+  PV.halo(C, [660, 330], 330, 0.4, '#c0d0e8');
+  const F = PV.cloak(C, { spine: [[748, 600], [784, 520], [752, 400], [706, 296], [678, 236]], w: [160, 132, 104, 100, 44], k: 1.22, face: -1, head: 0, L: [420, 180], lit: '#c8d8ee', eyes: 'wide', seed: 6, glow: 0.24, near: { sh: [690, 350], el: [622, 452], wr: [640, 548], hand: 'open' }, far: { sh: [806, 370], el: [880, 470], wr: [868, 566], hand: 'open' } }), av = F.eyesAt.map(e => [...e, 40]), brow = F.H(36, -112);
+  (C._foes = C._foes || []).push(F.outline); [[806, 318, 42], [710, 366, 42], [812, 430, 46], [726, 520, 44], [634, 456, 32]].forEach(([x, y, R], i) => M.hit(C, rest[i], [x, y], R, { dir: [0.3, 1], avoid: av, seed: 4 + i * 3 }));
+  const sc = 0.93, ft = [206, 592], wr = [brow[0] - 82, brow[1] + 14], g = Math.atan2(brow[1] - wr[1], brow[0] - wr[0]) * 57.3;
+  const R = M.mage(C, { torso: 4, head: 2 }, { at: [ft[0], ft[1] - 292 * sc], scale: sc, course, legs: { n: { a: [ft[0] - 58, ft[1] - 28 * sc] }, f: { a: [ft[0] + 64, ft[1] - 28 * sc] } } }, { n: { to: [ft[0] + 2, ft[1] - 262 * sc], grip: 80, bend: 1, roll: 0.5 }, f: { to: wr, open: true, bend: 1, len: 1.08 } }); R.shadow(ft[0], ft[1], 150); R.top('f', ['mouth', 'fore', 'sleeve'], true);
+  const H = M.handBack(C, wr, g + 2, 0.4, { side: 1, course, spread: 0.7, curl: [0.5, 0, 0.95, 1, 1] }); H.draw(); R.draw({ far: false }); R.eye(); R.veins('n');
+  const t = H.tips[1]; M.light(C, course, brow, 90, 0.8); if (course === 'void') E4.torn(C, [[-1, 0.2], [-0.5, -0.8], [0.3, -0.5], [1.2, -0.9], [0.9, 0.1], [1.1, 0.8], [0, 0.6]].map(([x, y]) => [t[0] + 6 + x * 13, t[1] + y * 11]), { seed: 5, rim: 3, jit: 2 }); else M.lick(C, course, [t[0] + 3, t[1] + 4], 30, { seed: 4 });
   return C.svg();
 };
+module.exports.courses = true;

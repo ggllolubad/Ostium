@@ -55,3 +55,12 @@
 - Wrong reads caught: a cut line with an even bright core = a glass rod (use inkStroke); chevrons on a lintel = teeth; wheel with pegs = ship's helm; square-paned wide window = shoji (use round panes); a prism held as a long bar = a book (show the three-cornered end);
   a curved course between two shoulders = a necklace; beams that cross = rainbow smear (give each foe the petals on its own side); an ally's hand near a bent back (section 11): stand them apart, upright.
 - cam() returns `pt(q)`: never give a place a method of that name.
+
+## Kit after the el-2 review, and batch el-3 (2026-12-22)
+- `cast`: water fades in from a bright thread (no outline at its root); frost = splinters, lumps and dust of mixed size with gaps; void = black body, violet only at the edge. Frost is whiter and water deeper everywhere in the kit. Passed cards were NOT re-rendered with this: render them again only on purpose.
+- Marks: only the signs in parts_el RUNES (own designs). `cutGlyph` thin (0.06 m); jets leave below the sign.
+- parts_el4: `living(C, q, W, course)` = a line of a course biting along a path (claw lines, a sign in the air); `floes`, `floodTorn` for `flood`; `onFig({ edge: [dx, dy] })` = light only on the near rim (washing a face with colour makes a ghost); `tinderBox`, `stoneBottle`, `hotPlate` / `platePiece`, `sulphurMatch`, `hideFrame`.
+- Places used once each: darkDoor, frozenSquare, barredPassage, castleKitchen, rockShelter, iceCave, nightSurf, tannery, saltPans, foundryYard, backStair.
+- Stances used: raking hand, close; finger to a brow; low lunge, hand at the floor; high kick; kneeling over a box; follow-through on a ledge; leaning back, both fists full of water; bottle upended over a rail; bent, hands on knees, blowing; duck in, palm on a breast; long match held up.
+- Wrong reads caught: three holes in a plate = a skull; two rivets on a broken plate = a horse's head; a sign with straight outlined strokes over a table = a market stall (wavy strokes, panes of light, nothing under it); one fire over a hood = a ponytail; a near sleeve with its fist hidden = a breast; long rain drips = strings; a course on a finger end drawn with `grain` = a brooch (use lick).
+- `mix()` needs six-digit colours ('#000000'); '#000' gives a broken colour.

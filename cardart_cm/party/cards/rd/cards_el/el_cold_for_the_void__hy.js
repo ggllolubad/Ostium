@@ -1,37 +1,22 @@
 'use strict';
-// Ice Phial. Waist up, both hands at his breast: the phial standing on his open near palm, its cork in his far fist
-// above it.
-// Chain: the elementalist has drawn the cork from the ice phial -> the cold in it spills over its lip and drifts
-// across -> it finds the void ink on the foe: each void mark it reaches skins over with ice, cracked across (Volatile
-// Frost, more for each Void on the target).
-// Anchors: the phial stands on his near palm by its own base (image point) and the cork is the cut-out's own, in his
-// far fist; the cold starts at the phial's mouth; the void marks and their ice are on the foe's measured breast.
-// Layers: foe; void marks and the ice over them (in the foe); hero; phial; his palm over its base; cork; his fist; the
-// drift of cold.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), S = require('../surf'), { hy, f, poly, smooth } = K;
-const CK = require('../../card_kit');
-module.exports = () => {
-  const id = 'el_cold_for_the_void', C = hy.card(id, { land: [700, 300], course: 'frost' });
-  P.inkDefs(C);
-  const F = hy.foe(C, 'stand', { at: [900, 608], h: 540 });
-  const marks = [[0.7, 0.3, 30, 1], [0.52, 0.6, 24, 1], [0.36, 0.34, 27, 0]].map(([v, u, r, iced]) => ({ p: EL.onFoe(F, v, u), r, iced }));
-  EL.inFoe(C, F, () => marks.forEach(({ p, r, iced }, i) => { C.raw(`<path d="${CK.pathD(CK.blob(C.r, p, r + 6, 12, 0.4), true)}" fill="#b48ae8" opacity="0.7" filter="url(#kRag)"/>`); EL.inkBlot(C, p, r, 'void', { runs: 1, a: i * 40 });
-    if (iced) { S.iceFace(C, CK.blob(C.r, [p[0] - 2, p[1] - 2], r * 0.92, 11, 0.25, 0.86), { cracks: 4 }); S.iciclesOn(C, [[p[0] - r * 0.7, p[1] + r * 0.62], [p[0] + r * 0.6, p[1] + r * 0.66]], 16); } }));
-  const sc = 1.5, at = [214, 650], o = { hide: ['sign', 'book'], hand: 'hand_n' };
-  let pose = { torso: 6, head: 4, thigh_n: -10, shin_n: 12, thigh_f: 10, hand_n: 78, hand_f: 10 };
-  pose = EL.reachPt(C, pose, at, sc, o, '_n', R0 => R0.palm(), [486, 506], { sh: [-70, 10], el: [40, 130] }).pose;
-  const pm0 = EL.hero(C, pose, at, sc, o).palm(), ph = 214, s = ph / K.meta(id).h, bI = [195, 1044], base = [pm0[0], pm0[1] - 6], Tq = q => P.pinAt(bI, base, 0, s, q), mouth = Tq([190, 84]);
-  pose = EL.reachPt(C, pose, at, sc, o, '_f', R0 => R0.grip(), [mouth[0] + 74, mouth[1] - 64], { sh: [-130, -40], el: [20, 72] }).pose;
-  const R = EL.hero(C, pose, at, sc, o), g = R.grip();
-  R.put();
-  EL.pinPart(C, id, bI, base, 0, s, [[0, 78], [390, 78], [390, 1059], [0, 1059]]);
-  C.raw(`<ellipse cx="${f(mouth[0])}" cy="${f(mouth[1] - 2)}" rx="${f(40 * s)}" ry="${f(12 * s)}" fill="#0a1218" stroke="#140a06" stroke-width="2"/>`);
-  S.frostBand(C, [[60, 100], [50, 220], [22, 340]].map(Tq), [[330, 100], [340, 220], [368, 340]].map(Tq), { op: 0.5, n: 0.6 });   // the glass frosted from the mouth down its neck
-  R.over(['hand_n']);
-  EL.pinPart(C, id, [190, 40], g, -24, s, [[110, -6], [280, -6], [280, 76], [110, 76]]);
-  R.over(['hand_f']);
-  // the cold: over the lip, falling a little, across to the first two void marks
-  EL.coldDrift(C, [[mouth[0] + 4, mouth[1] - 6], [mouth[0] + 70, mouth[1] - 30], [(mouth[0] + marks[0].p[0]) / 2, marks[0].p[1] - 40], [marks[0].p[0] - 34, marks[0].p[1] - 8], marks[0].p], 26, { seed: 3, shards: 5, op: 0.9 });
-  EL.coldDrift(C, [[marks[0].p[0] + 10, marks[0].p[1] + 20], [(marks[0].p[0] + marks[1].p[0]) / 2 - 10, (marks[0].p[1] + marks[1].p[1]) / 2 + 10], marks[1].p], 16, { seed: 6, shards: 2, op: 0.7 });
+// Ice Phial (repair 2026-12-22). A cave in blue ice: from a ledge he has flung a phial down -> it has smashed on the breast of a foe the void has eaten full of holes, shards and freezing water flying -> the cold goes in at every hole,
+// and out of every hole ice shoots. The foe is lifted on its toes, bent back.
+// Anchor: the holes on the cloak; each cluster of ice is rooted in its own hole. Layers: cave, ledge -> him -> foe -> holes -> ice -> the phial's shards.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), W = require('../parts_bw'), { hy, f, smooth } = K;
+module.exports = (course = 'frost') => {
+  const C = hy.card('el_cold_for_the_void', { land: [660, 330], course }), S = E4.iceCave(C, {}), r = PV.rng11(6);
+  const ft = [196, 296], sc = 0.42, R = M.mage(C, { torso: 26, head: -4 }, { at: [ft[0], ft[1] - 278 * sc], scale: sc, course, legs: { n: { a: [ft[0] - 70, ft[1] - 26 * sc] }, f: { a: [ft[0] + 54, ft[1] - 24 * sc] } } }, { n: { to: [ft[0] + 96, ft[1] - 266 * sc], open: true, spread: 0.5, curl: 0.1, bend: 1, len: 1.1 }, f: { to: [ft[0] - 40, ft[1] - 250 * sc], grip: 60, bend: 1 } }); R.shadow(ft[0], ft[1], 130); R.draw(); R.eye(); R.veins('n');
+  PV.halo(C, [680, 330], 300, 0.5, '#d8f4ff');
+  const F = PV.cloak(C, { spine: [[668, 590], [660, 500], [672, 410], [704, 326], [744, 268]], k: 1.16, face: -1, head: -24, L: [460, 200], lit: '#c8ecfa', eyes: 'wide', seed: 5, glow: 0.24, near: { sh: [704, 350], el: [592, 392], wr: [528, 470], hand: 'open' }, far: { sh: [770, 350], el: [878, 380], wr: [930, 462], hand: 'open' } }), av = F.eyesAt.map(e => [...e, 40]);
+  (C._foes = C._foes || []).push(F.outline); const holes = [[634, 378, 25, 206], [744, 384, 26, -20], [646, 474, 25, 184], [756, 486, 25, 12], [690, 552, 24, 150]];
+  A.clipTo(C, F.outline, () => { for (const [x, y, z, a] of holes) { E4.torn(C, Array.from({ length: 9 }, (_, i) => { const t = i * 0.698 + x, k = z * (0.95 + r() * 0.5); return [x + Math.cos(t) * k * 1.12, y + Math.sin(t) * k]; }), { seed: Math.round(x), rim: 4.6, jit: 2.6, bruise: false }); } });
+  for (const [x, y, z, a] of holes) { const L = z * 4.3, b = [x - Math.cos(a * 0.01745) * z * 0.3, y - Math.sin(a * 0.01745) * z * 0.3]; for (const [d, l, w] of [[-30, 0.62, 0.17], [27, 0.7, 0.19], [-11, 0.9, 0.23], [10, 1.08, 0.26]]) M.chunk(C, b, a + d + (r() - 0.5) * 10, L * l, L * w * 0.8, { seed: x + d }); M.rime(C, b, z * 0.4, z * 0.26, { seed: Math.round(y), fr: 0 }); }
+  // the phial, broken on its breast
+  const h = [694, 428]; PV.halo(C, h, 70, 0.5, '#ffffff'); for (let i = 0; i < 60; i++) { const a = r() * 6.28, l = Math.pow(r(), 0.6) * 96, z = 0.8 + r() * r() * 2.6; C.raw(`<circle cx="${f(h[0] + Math.cos(a) * l)}" cy="${f(h[1] + Math.sin(a) * l * 0.8)}" r="${f(z)}" fill="#ffffff"/>`); }
+  const gl = (p, a, q, o = 1) => { const c = Math.cos(a), s = Math.sin(a), P = q.map(([x, y]) => [p[0] + x * c - y * s, p[1] + x * s + y * c]); C.raw(`<path d="M${P.map(e => e.map(f).join(',')).join('L')}Z" fill="#d4f0f4" fill-opacity="${0.6 * o}" stroke="#0e2a34" stroke-width="2.8" stroke-linejoin="round"/><path d="M${f(P[0][0] * 0.8 + P[1][0] * 0.2)},${f(P[0][1] * 0.8 + P[1][1] * 0.2)}L${f((P[1][0] + P[2][0]) / 2)},${f((P[1][1] + P[2][1]) / 2)}" stroke="#ffffff" stroke-width="2.6"/>`); };
+  gl([h[0] - 8, h[1] - 6], -0.5, [[-15, -26], [15, -26], [12, 8], [22, 20], [4, 28], [-8, 16], [-20, 24], [-12, 8]]); C.raw(`<path d="M${h[0] - 50},${h[1] - 22}l26,-15" stroke="#0e2a34" stroke-width="13" stroke-linecap="round"/><path d="M${h[0] - 50},${h[1] - 22}l26,-15" stroke="#e4f8fa" stroke-width="7" stroke-linecap="round"/>`);
+  for (let i = 0; i < 11; i++) { const a = r() * 6.28, l = 40 + r() * 74, z = 6 + r() * 12, p = [h[0] + Math.cos(a) * l, h[1] + Math.sin(a) * l * 0.8]; if (av.some(e => Math.hypot(p[0] - e[0], p[1] - e[1]) < 50)) continue; gl(p, r() * 6, [[-z * 1.5, -z * 0.2], [-z * 0.4, -z * 0.7], [z * 1.2, -z * 0.5], [z * 1.7, z * 0.1], [z * 0.2, z * 0.5]]); }
+  PV.arcStreak(C, PV.curve([[R.wr_n[0] + 20, R.wr_n[1]], [430, 190], [560, 290], [672, 408]], 60).slice(6, 50), 1.5, 8, { col: '#e8faff', op: 0.6 });
+  E.eyes(C, F, 1.16);
   return C.svg();
 };
