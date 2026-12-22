@@ -1,0 +1,12 @@
+'use strict';
+// Road Warden (bm-d, 2026-12-22). A road along the back of a fell at first light. The company is on the march -> he goes first, bill on his shoulder, his lantern still lit and swinging from its hook -> the others follow in the light he carries.
+// Anchor: him, the bill over his shoulder, the lantern on its hook. Light: dawn, left; the lantern. Layers: fells, road -> bulwark far, vessel, duelist -> lantern -> bill -> him.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), V2 = require('../parts_vs2'), { hy, f } = K;
+module.exports = () => { const C = hy.card('bm_road_warden', { land: [330, 200] }), lit = '#ffd8a0'; const G = B2.fellRidge(C, {});
+  for (const [x, w] of [[96, 44], [246, 58], [586, 70], [800, 150]]) BM.shade(C, x + 6, G.y(x) + 8, w);
+  { const R = W.him(C, { torso: 6, head: 0 }, { at: [92, 366], scale: 0.42, feet: { n: [66, 478], f: [118, 480] }, lit: { rim: lit } }, { n: { to: [112, 356], mace: true, grip: -70, len: 1.3, bend: 1 } }); R.draw(); W.doorAt(C, [132, 372], 6, 0.36, { lit: { rim: lit } }); }
+  { const v = V2.monk(C, { torso: 8, head: 4 }, { at: [250, 366], scale: 0.54, lit: { dx: -5, rim: lit }, legs: { n: { a: [222, 484] }, f: { a: [290, 486] } } }, { n: { to: [288, 344], open: true, bend: 1 }, f: { to: [304, 330], open: true, bend: 1 } }); v.draw(); v.top('n'); }
+  { const D = BM.duel(C, { torso: 6, head: 6, cape: 6 }, { at: [580, 392], scale: 0.62 }, { n: [562, 360], f: [640, 356], feet: { n: [540, 520], f: [632, 526] } }, { lit }); U.rapier(C, D.fist('n'), 118, 140, {}); D.put(); D.top(['hand_n']); }
+  const b = BM.bill(C, [966, 304], [388, 44], { side: 1, k: 0.92, hk: 1.45 }), h = b.at(116, 40); b.put();
+  B2.lantern(C, [h[0], h[1] - 2], 16, 0.84); b.over([[100, 34], [118, 20], [205, 12], [210, 95], [100, 95]]);
+  const P = BM.man(C, { at: [800, 378], scale: 0.9, pose: { torso: 5, head: 0 }, feet: { n: [712, 562], f: [896, 568] }, bill: b, n: 0.24, f: 0.1, lit, dx: 5, noBill: true, el: { n: 1 } }); P.put(); C.def('<clipPath id="rw"><path d="M700,-20H1140V640H700Z"/></clipPath>'); C.raw('<g clip-path="url(#rw)">'); BM.rest(C, b.haft(0.42), b.haft(0.62), 14); b.put(); C.raw('</g>'); P.over(['fist_f', 'arm_n', 'fist_n']); return C.svg(); };

@@ -1,0 +1,12 @@
+'use strict';
+// Broken Shaft (bm-c, 2026-12-22). A ditch after rain, looked down into. Nobody here. The bill has broken clean through under its socket -> the head lies with a torn stump of ash in it, half sunk in mud and leaves -> its long pole lies across the ditch behind it, its own torn end toward the head, going under water. Drops are still falling.
+// Anchor: the stump and the gap to the pole. Light: grey, upper left. Layers: mud, water -> pole -> water over it -> bill's head -> mud over its low side -> leaves -> rings, drops.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), W3 = require('../parts_bw3'), { hy } = K;
+module.exports = () => { const C = hy.card('bm_broken_shaft', { land: [380, 250] }); B2.mudDitch(C, {});
+  for (let i = 0, r = K.hy && require('../parts_pv').rng11(7); i < 60; i++) { const x = r() * 1120, y = r() * 612, s = 3 + r() * 9; C.raw(`<ellipse cx="${x}" cy="${y}" rx="${s * 1.3}" ry="${s * 0.8}" fill="${r() < 0.5 ? '#8c725a' : '#241a13'}" stroke="#120b07" stroke-width="2" opacity="0.8"/>`); }
+  B2.tornPole(C, [1190, 236], [404, 112], 66, { seed: 5, len: 1.0 }); B2.pool(C, [[850, 90], [890, 180], [960, 250], [1060, 276], [1150, 296], [1160, 40], [1040, 70], [930, 50]], [[1030, 150, 46]], { op: 0.72 });
+  const u = [0.974, -0.224], tip = [952, 318], b = BM.bill(C, [tip[0] - u[0] * 1700, tip[1] - u[1] * 1700], tip, { side: 1, k: 2.6, hk: 1.12, blade: 'nicked', shine: true, lift: 1.12, deco: BM.worn });
+  B2.tornPole(C, b.at(2, 0), b.at(-116, 0), 64, { seed: 9, len: 0.72, peel: 0 }); C.raw(`<path d="M${b.at(-60, 14)}L${b.at(210, 10)}L${b.at(176, 70)}L${b.at(120, 80)}L${b.at(20, 50)}Z" fill="#000" opacity="0.6" transform="translate(8,18)" filter="url(#soft)"/>`); b.head();
+  B2.pool(C, [[560, 640], [600, 588], [700, 560], [800, 540], [900, 500], [1000, 470], [1150, 440], [1150, 650]], [[690, 590, 34], [1020, 540, 56]], { op: 0.8 }); B2.mudOver(C, [[720, 540], [780, 516], [850, 496], [930, 470], [1010, 466]], 44, { seed: 4 });
+  const lv = [[150, 330, 24, 96, '#b06a2c', 'oak'], [250, 78, -30, 84, '#8c4a22', 'beech'], [540, 272, 70, 84, '#c88a3a', 'beech'], [1050, 366, -18, 100, '#a04c22', 'oak'], [680, 50, 150, 76, '#9a6a34', 'beech'], [860, 566, 24, 86, '#c0803a', 'beech'], [452, 566, -12, 100, '#94401e', 'oak'], [50, 190, 100, 70, '#7c4a26', 'beech'], [230, 578, 200, 66, '#8c5426', 'beech'], [766, 236, 12, 62, '#7c4a26', 'beech']]; lv.forEach(([x, y, a, s, c, k], i) => B2.fallenLeaf(C, [x, y], a, s, c, k, i + 3));
+  return C.svg(); };

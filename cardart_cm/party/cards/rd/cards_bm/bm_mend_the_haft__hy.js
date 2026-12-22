@@ -1,0 +1,11 @@
+'use strict';
+// Mend the Haft (bm-d, 2026-12-22). Night, a camp under a cart. The haft is cracked -> he has laid it across a log in the firelight and wound the crack with wet rawhide -> both big hands haul the last turn tight; his awl waits between his teeth.
+// Anchor: the two fists pulling the rawhide apart over the crack. Light: the fire, low left. Layers: cart, wheel -> him -> log -> bill -> windings -> rawhide to both fists -> fists, awl -> fire's edge.
+const K = require('../r2kit'), BM = require('../parts_bm'), B2 = require('../parts_bm2'), PV = require('../parts_pv'), A = require('../parts_al'), X = require('../parts_x1'), Y = require('../parts_x2'), W = require('../parts_bw'), U = require('../parts_du2'), V2 = require('../parts_vs2'), { hy, f } = K;
+module.exports = () => { const C = hy.card('bm_mend_the_haft', { land: [420, 260] }), lit = '#ffb868', L = [150, 420]; B2.underCart(C, { L });
+  const n = [842, 352], fr = [396, 330], P = BM.man(C, { at: [668, 640], scale: 1.62, mirror: true, pose: { torso: 10, head: 6 }, free: { n, f: fr }, gripA: { n: -64, f: -112 }, lit, dx: 6, bright: 1.2, el: { n: 1, f: 1 } }); P.put();
+  B2.campLog(C, 90, 1160, 520, 130); const b = BM.bill(C, [1230, 470], [40, 506], { side: -1, k: 1.62, hk: 1.08, shine: true }); C.raw('<path d="M60,540L1130,506V530L60,562Z" fill="#000" opacity="0.6" filter="url(#soft)"/>'); b.put();
+  const X0 = x => 470 + (506 - 470) * (1230 - x) / 1190, c = [622, X0(622)];
+  { const q = [[430, X0(430) - 3], [500, X0(500) + 3], [560, X0(560) - 2], [700, X0(700) + 1], [760, X0(760) - 4], [820, X0(820) + 2]]; X.line(C, q, 7, '#120904', 0.95); X.line(C, q.map(p => [p[0], p[1] + 4]), 2.6, '#ffd898', 0.8); }
+  B2.lash(C, [712, X0(712)], [552, X0(552)], 17, 8, { col: '#c8a478', lite: '#fff8e4', tail: false, seed: 9 }); B2.rawhide(C, [566, X0(566) - 8], [fr[0] + 6, fr[1] + 10], 19, { drops: 4 }); B2.rawhide(C, [690, X0(690) - 8], [n[0] - 6, n[1] + 10], 19, { drops: 4, seed: 6 }); P.over(['fist_f', 'fist_n']);
+  const h = P.headBox; B2.awl(C, [h[0] + (h[2] - h[0]) * 0.27, h[1] + (h[3] - h[1]) * 0.79], 176, 0.86); void c; for (let i = 0, r = PV.rng11(6); i < 26; i++) PV.fleck(C, [r() * 420, 120 + r() * 400], 1.6 + r() * 2.6, [(r() - 0.4), -1], 4, 0.9); A.fireO(C, [70, 640], 150, 170, { n: 4, smoke: 0, drift: 0.1, embers: 8 }); return C.svg(); };
