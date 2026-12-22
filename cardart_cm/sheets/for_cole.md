@@ -6,8 +6,8 @@
    pv_ash_on_the_wind, fl_fire, al_hurled_pitch, al_fester, al_rat_swarm, deaths_ledger, blight_bloom, twist_the_pin, or_second_hand, or_red_ink, du_burnt_bridges.
 4. Under his rule (no hanging or slavery reading), show him these passed cards: pv_auto_da_fe (torch-lit crowd in pointed hoods round a stake with chains: a lynch mob?) and pv_heretics_stake
    (a charred stake with chains on it). pv_pyre_of_the_damned has the old pillar foes too.
-5. Silence the Caster: the flavour line "The bridle goes on before the third word." no longer fits (a seal now): "The seal goes on before the third word."?
-6. Names that still lean on hanging or slavery although the pictures are fixed: Hanging Day, Whip, Shackle, Hangman's Knot, Brand, Execution Bolt, Whipping Boy. Keep or rename?
-7. Mention only: The Pricking, Under Oath, Ordeal by Fire, Book of Names keep the witch-trial theme; heroes cut their own arms on the lose-HP cards (content note?); three Oracle cards carry
+5. Names that still lean on hanging or slavery although the pictures are fixed: Hanging Day, Whip, Shackle, Hangman's Knot, Brand, Execution Bolt, Whipping Boy. Keep or rename?
+6. Mention only: The Pricking, Under Oath, Ordeal by Fire, Book of Names keep the witch-trial theme; heroes cut their own arms on the lose-HP cards (content note?); three Oracle cards carry
    real Latin (Book of Hours is scripture).
 Settled: harsher cards (Iron Maiden, Headsman's Round and the like) stay: the foes may be hurt.
+Settled: Silence the Caster now reads "The seal goes on before the third word." (Cole, 2026-12-22).
