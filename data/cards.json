@@ -49180,7 +49180,7 @@
 }
 },
 "pv_iron_collar": {
-"name": "Iron Collar",
+"name": "Confessional",
 "cost": 1,
 "rarity": "X",
 "target": "enemy",
@@ -49213,7 +49213,7 @@
 ],
 "cat": "physical",
 "art": "pv_iron_collar",
-"flavour": "Collared, the tongue loosens.",
+"flavour": "Behind the grille, the tongue loosens.",
 "note": "A heavy iron confession collar floats open on its hinge.",
 "arch": "inquisitor",
 "hit": [
