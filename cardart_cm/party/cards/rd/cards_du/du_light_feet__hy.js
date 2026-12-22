@@ -1,22 +1,15 @@
 'use strict';
-// Light Feet. Chain: a foe sweeps its cleaver low across the floor at the duelist's legs -> he has sprung lightly up off
-// the floor, knees tucked, and the blade passes under his boots (Dodge) -> the sweep's path is brushed in behind the
-// cleaver, under him -> his shadow lies on the empty floor below; his rapier stays up in guard, ready to go on (Momentum).
-// Anchor: the foe's cleaver (hy.foe's measured blade): the sweep is brushed from it; the hero is placed clear above it.
-// Layers: foe, floor shadows, sweep, take-off dust and lift streaks, hero.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Light Feet (batch du-b2, 2026-12-22). An inn's long table by firelight. The foe has swept a full long blade across the board at his ankles -> he is off the table, knees tucked, soles a hand's breadth over the steel -> the blade goes on under him.
+// Anchor: the blade under the feet. Layers: room -> foe -> table -> blade -> him.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), G = require('../parts_al3'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_light_feet', { land: [520, 460] });
-  const pose = { torso: -6, head: 8, thigh_n: -76, shin_n: 104, foot_n: 10, thigh_f: -16, shin_f: 62, foot_f: 30, upperarm_n: -30, forearm_n: -30, hand_n: -10, upperarm_f: -20, forearm_f: -150, cape: -60 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [360, 326], scale: 0.86, hand: 'hand_n' });
-  // the foe, its cleaver swept low and level across the floor where his legs were
-  const F = hy.foe(C, 'chop', { at: [750, 612], h: 480, F: [[-150, -170], [-250, -126]] });
-  P.ground(C, 360, 120, 600, 0.38); P.ground(C, 770, 150);
-  // the sweep's speed: streaks trailing back off the cleaver along its path, under his boots
-  const b = F.blade; for (const [dy, w, op] of [[-30, 7, 0.5], [6, 10, 0.6], [34, 6, 0.4]]) P.dry(C, [[b[0] + 210, b[1] + dy - 40], [b[0] + 150, b[1] + dy - 8], [b[0] + 80, b[1] + dy + 4]], w, C.pal[3], { dry: 1, op, bristles: 4, body: false, profile: t => 0.3 + 0.7 * t });
-  // the spring: dust still hanging where he pushed off, and the lift streaked up under him
-  D.dust(C, [372, 598], [-0.4, 0], { w: 46, h: 44 });
-  C.streaks({ from: [372, 560], dir: [0, -1], n: 5, len: 90, spread: 90, col: C.pal[3], op: 0.4 });
-  K.lit(C, () => R.draw());
+  const C = hy.card('du_light_feet', { land: [560, 400] }), L = [420, 330], lit = '#ffd49a'; X.innRoom(C, { L: [300, 300] });
+  const M = Y.foe(C, [[1010, 660], [1000, 540], [976, 430], [932, 330], [886, 270]], 0.94, -1, { L, lit, eyes: 'wide', seed: 5, head: 6, rimW: 4, glow: 0.12 });
+  X.tableTop(C, 446, 548); M.arm([1000, 370], [1072, 440], [1090, 360], 'open', true);
+  G.candleBranch(C, [196, 500], 0.62); G.loaf(C, [320, 512], 42);
+  C.raw('<ellipse cx="470" cy="486" rx="180" ry="18" fill="#000" opacity="0.5" filter="url(#soft)"/><ellipse cx="560" cy="474" rx="260" ry="8" fill="#000" opacity="0.4" filter="url(#soft)"/>');
+  M.sword([916, 390], [866, 470], [790, 428], 181, 450, 15);
+  const o = { at: [446, 226], scale: 0.7, rot: 0, hide: ['rapier', 'dagger'] }, g = [546, 140], R = U.fit(C, 'duelist', { torso: 10, head: 8, cape: 58, sash: 50 }, o, { n: g, f: [336, 130], feet: { n: [522, 326], f: [388, 318] }, heel: { n: 14, f: 30 } });
+  U.rapier(C, g, -38, 250, { k: 1.05 }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: '#ffd49a' }); R.top(['hand_n']);
   return C.svg();
 };

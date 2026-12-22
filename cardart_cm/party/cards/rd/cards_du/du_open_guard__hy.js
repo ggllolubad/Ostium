@@ -1,27 +1,14 @@
 'use strict';
-// Invitation. Chain: the duelist has drawn his own rapier's edge across his chest: a fresh cut, blood running from it,
-// the lowered blade's point dripping red (Lose 2 HP) -> he stands open to the foe, chest out, his rapier
-// lowered, and has thrown his glove (the card's own) down on the floor before it: the challenge -> the foe and every
-// pair of eyes in the dark turn on him (Taunt), and his lowered point waits to answer (Riposte).
-// Anchor: his chest (rig joints) for the cut, his rapier's point (rig tip) for the dripping blood; the glove lies on the
-// floor line between him and the foe. Layers: eyes in the dark, foe, glove and its shadow, hero, cut, blood.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Invitation (batch du-b2, 2026-12-22). A castle court at noon. A steel gauntlet has been thrown down and lies huge at our feet -> the armed foe it was thrown to stands over it with its back to us -> across the hot flags he waits, arms wide and low, palms open, his blade still in the ground beside him.
+// Anchor: the gauntlet. Layers: court -> him, rapier -> foe's back -> gauntlet.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), G = require('../parts_al3'), T = require('../parts_du4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_open_guard', { land: [600, 330] });
-  K.eyes(C, [[960, 120, 0.7, 0.6], [1050, 300, 0.9, 0.8], [700, 90, 0.55, 0.5], [80, 140, 0.6, 0.5]]);
-  const F = hy.foe(C, 'stand', { at: [900, 612], h: 470 });
-  const pose = { torso: -10, head: -14, upperarm_n: 18, forearm_n: 6, hand_n: 0, upperarm_f: -50, forearm_f: -20, thigh_n: -26, shin_n: 18, thigh_f: 26, shin_f: 8, cape: -10 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [330, 456], scale: 1.04, hide: ['dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  P.ground(C, 340, 190); P.ground(C, 910, 150);
-  // the glove thrown down on the floor between them, lying on its back
-  // (whole inside the frame, on the floor line, with its shadow under it)
-  P.ground(C, 660, 90, 598, 0.5);
-  K.lit(C, () => D.pin(C, 'du_open_guard', [375, 420], [660, 540], -78, 0.165, { filter: 'url(#fig)' }));
-  K.lit(C, () => R.draw());
-  // the cut across his chest, blood run from it; the dagger's point red
-  const tor = R.J('torso'), hd = R.J('head'), c = [tor[0] * 0.3 + hd[0] * 0.7 + 22, tor[1] * 0.3 + hd[1] * 0.7 + 20];
-  D.gash(C, [[c[0] - 30, c[1] - 18], c, [c[0] + 26, c[1] + 16]], 9);
-  
-  const rt = R.tip('rapier'); P.bloodDrop(C, [rt[0] - 4, rt[1] - 20], 5); P.blood(C, [rt[0] - 2, 598], 7, { runs: 0, fleck: 2 });
+  const C = hy.card('du_open_guard', { land: [420, 520] }), L = [420, -200], lit = '#fff4d0'; T.noonCourt(C);
+  const o = { at: [530, 262], scale: 0.72, hide: ['rapier', 'dagger', 'hand_n', 'hand_f'] }; C.raw('<ellipse cx="530" cy="494" rx="120" ry="12" fill="#2a1c0c" opacity="0.7" filter="url(#soft)"/>');
+  U.rapier(C, [446, 352], 88, 130, { k: 1.0 }); C.raw('<ellipse cx="450" cy="498" rx="26" ry="6" fill="#2a1c0c" opacity="0.8"/>');
+  const R = U.fit(C, 'duelist', { torso: -4, head: 4, cape: 14, sash: 6 }, o, { n: [642, 206], f: [416, 196], feet: { n: [582, 470], f: [484, 468] } }); K.lit(C, () => R.draw(), { dx: 2, dy: 7, rim: '#fff4d0' });
+  for (const [s, u, fl] of [['n', [0.9, 0.3], true], ['f', [-0.9, 0.3], false]]) { const w = R.J('hand_' + s); G.gloveOpen(C, w, u, 0.62, { flip: fl }); }
+  const M = Y.foe(C, [[930, 800], [928, 640], [916, 460], [890, 290], [872, 204]], 1.3, -1, { L, lit, rear: true, seed: 5, head: 2, rimW: 5, glow: 0.12, folds: 7 }); M.arm([820, 300], [748, 440], [724, 566], 'fist'); M.axe([1010, 320], [1080, 440], [1050, 540], -98, 190, 104, 1, 70);
+  T.gauntlet(C, [164, 524], -5, 1.12);
   return C.svg();
 };

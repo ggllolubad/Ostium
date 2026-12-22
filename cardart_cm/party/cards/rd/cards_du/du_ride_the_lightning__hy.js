@@ -1,24 +1,16 @@
 'use strict';
-// Lightning Step. Chain: the duelist leaps forward off the floor, body flat out behind his rapier (Advance 1) ->
-// lightning runs with him: it crackles along the path he has come and down the length of his blade -> it jumps from
-// his point into the foe, crawling over it and staying in it (Volatile Lightning), and the speed carries him on
-// (Momentum).
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), D = require('../parts_du'), { hy, f } = K;
+// Lightning Step (batch du-b2, 2026-12-22). The roof of a tower in a storm. One bolt has come down out of the cloud, branching, and he is the end of it: body flat out behind his point -> the blade is through the armed foe that held the roof -> what is left of the light runs off its back.
+// Anchor: the bolt into the man into the blade. Layers: sky, roof -> bolt -> foe -> him, blade -> small light.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B = require('../parts_bw3'), T = require('../parts_du4'), T3 = require('../parts_du3'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_ride_the_lightning', { land: [820, 300], course: 'lightning' });
-  P.inkDefs(C);
-  const pose = { torso: 34, head: -26, upperarm_n: -64, forearm_n: -4, hand_n: -6, upperarm_f: -110, forearm_f: 10, thigh_n: -40, shin_n: 30, thigh_f: 56, shin_f: 70, cape: -80 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [380, 330], scale: 0.94, hand: 'hand_n' });
-  const tip = R.tip('rapier'), heel = R.J('foot_f');
-  const F = hy.foe(C, 'recoil', { at: [920, 612], h: 480 });
-  P.ground(C, 400, 120, 602, 0.3); P.ground(C, 930, 150);
-  // the path he came by: a crackling trail low behind him
-  C.raw(FX.stroke(C.r, 'lightning', [[20, 520], [140, 470], [heel[0] - 30, heel[1] + 10]], 12));
-  K.lit(C, () => R.draw());
-  // down the blade and off the point into the foe
-  const land = [F.chest[0] - 10, F.chest[1] - 10];
-  C.raw(FX.stroke(C.r, 'lightning', [tip, [(tip[0] + land[0]) / 2, (tip[1] + land[1]) / 2 - 20], land], 16));
-  C.raw(FX.impact(C.r, 'lightning', land, 80, { dir: [1, 0] }));
-  for (let k = 0; k < 3; k++) { const o = F.outline, i = 2 + k * 3, q = o[i]; C.raw(FX.bolt(C.r, [q, [q[0] + 14, q[1] + 30], [q[0] + 4, q[1] + 60]], 4, FX.COL.lightning)); }
+  const C = hy.card('du_ride_the_lightning', { land: [760, 330] }), L = [300, 100], lit = '#d8e0ff'; T.stormTower(C);
+  T.lightRiver(C, [[60, -30], [150, 40], [150, 116], [250, 128], [310, 190], [420, 214]], 12, { seed: 8, branches: 7 });
+  const M = Y.foe(C, [[930, 606], [922, 500], [900, 400], [864, 310], [830, 256]], 0.94, -1, { L, lit, eyes: 'wide', seed: 5, head: 10, rimW: 4, glow: 0.14, wind: 0.4 });
+  M.axe([916, 320], [1002, 270], [1000, 176], -100, 100, 78, 1, 100);
+  const g = [674, 350], a = 5; T3.through(C, [930, 374], a, 130); M.arm([880, 400], [900, 490], [980, 512], 'open', true);
+  const o = { at: [400, 318], scale: 0.94, rot: 48, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 24, head: -44, cape: 30, sash: 20 }, o, { n: [624, 348], f: [404, 196], feet: { n: [226, 452], f: [152, 352] }, heel: { n: 16, f: 20 } });
+  const h = R.fist ? R.fist('n') : g; U.rapier(C, h, a, 858 - h[0], { k: 1.15 }); K.lit(C, () => R.draw(), { dx: -6, dy: 5, rim: '#e8ecff' }); R.top(['hand_n']); T3.pinch(C, [852, h[1] + 16], a, 44, { lit: '#6c7290' });
+  T.lightRiver(C, [[1050, 384], [1090, 420], [1130, 410]], 4, { seed: 9, branches: 2 });
+  B.rain(C, 70, -30, { col: '#d8e0ff', op: 0.45 });
   return C.svg();
 };

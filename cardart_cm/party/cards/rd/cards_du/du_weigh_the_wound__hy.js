@@ -1,34 +1,15 @@
 'use strict';
-// Weigh the Wound. Chain: the foe already carries an open wound across its chest, blood run from it (the HP it is
-// missing) -> the duelist, standing tall, whirls the lead plumb weight (the card's own) round over his head on its
-// cord, the cord's end wound in his raised fist -> the weight comes down and round in a hard arc on the swinging cord
-// (its path swept in behind it) -> its heavy point lands square in the wound and the blow bursts off it, blood jumping
-// (Damage, heavier the worse the wound).
-// Anchor: the wound, a point ON the foe's body (D.onFoe). The weight's point is pinned on it; the cord runs from the
-// weight's eye back to his fist (rig). Layers: foe, swing path, wound and runs, impact strokes, cord, weight, hero, drops.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Weigh the Wound (batch du-b2, 2026-12-22). A surgeon's chamber. Close: he holds a small brass balance up by its ring -> a lead weight in one pan, one fat drop of the foe's blood in the other, and the blood is the heavier -> between the pans, past them, the foe it came from, cut across the breast and still coming with its cleaver up.
+// Anchor: the balance. Layers: room -> foe, cut -> him at the left -> balance, loads -> fist.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), X = require('../parts_x1'), T3 = require('../parts_du3'), T = require('../parts_du4'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_weigh_the_wound', { land: [760, 330] });
-  const pose = { torso: -4, head: -6, upperarm_n: -74, forearm_n: -26, hand_n: -10, upperarm_f: -100, forearm_f: 0, thigh_n: -40, shin_n: 18, thigh_f: 34, shin_f: 16, cape: -24 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [270, 466], scale: 1.0, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  const fist = R.J('rapier');
-  const F = hy.foe(C, 'recoil', { at: [880, 612], h: 480 });
-  const wound = D.onFoe(F, F.chest[1] + 6, 0.13);   // on its body, just inside its front edge
-  // the weight: its point in the wound, its body trailing back up along the swing, the cord curving back to his fist
-  const id = 'du_weigh_the_wound', eyeI = [168, 290], ptI = [168, 1035], BL = 200, a = 36, ar = a * Math.PI / 180, u = [Math.cos(ar), Math.sin(ar)];
-  const eye = [wound[0] - u[0] * BL, wound[1] - u[1] * BL];
-  P.ground(C, 280, 180); P.ground(C, 900, 150);
-  // the swing's path: a broad dry-brush sweep over and down round to the weight
-  const pv = [fist[0] + 40, fist[1] + 60], rr = Math.hypot(wound[0] - pv[0], wound[1] - pv[1]) - 60, a1 = Math.atan2(wound[1] - pv[1], wound[0] - pv[0]);
-  { const pts = []; for (let i = 0; i <= 9; i++) { const t = a1 - 1.2 + 1.08 * i / 9; pts.push([pv[0] + Math.cos(t) * rr, pv[1] + Math.sin(t) * rr]); } P.dry(C, pts, 34, C.pal[3], { dry: 0.85, op: 0.3, bristles: 7, profile: t => 0.2 + 0.8 * t }); }
-  // the old wound and its runs, then the blow at the point
-  D.gash(C, [[wound[0] - 10, wound[1] - 30], wound, [wound[0] + 16, wound[1] + 30]], 12);
-  D.bloodRun(C, [[wound[0] + 8, wound[1] + 24], [wound[0] + 9, wound[1] + 80]], 8, 5); D.bloodRun(C, [[wound[0] - 4, wound[1] + 10], [wound[0] - 3, wound[1] + 54]], 7, 4.5);
-  // a short impact: a few dry-brush strokes jolting out from the contact, no ink spray
-  for (const a of [-2.2, -1.4, -0.6, 0.5, 1.3]) { const q0 = [wound[0] + 10 + Math.cos(a) * 26, wound[1] + Math.sin(a) * 26], q1 = [wound[0] + 10 + Math.cos(a) * 58, wound[1] + Math.sin(a) * 58]; P.dry(C, [q0, q1], 6, C.pal[3], { dry: 1, op: 0.7, bristles: 3, body: false, profile: t => 1 - t * 0.7 }); }
-  // the cord: out of his fist, bellied by the swing, to the weight's eye
-  D.rope(C, [[fist[0], fist[1] - 12], [fist[0] + 120, fist[1] - 40], [(fist[0] + eye[0]) / 2 + 70, (fist[1] + eye[1]) / 2 - 30], [eye[0] - u[0] * 30, eye[1] - u[1] * 30], eye], 6, { col: '#c8aa78' });
-  K.lit(C, () => { D.pinAlong(C, id, eyeI, ptI, eye, a, BL); R.draw(); });
-  for (const [dx, dy, r] of [[-30, -52, 6], [-60, -30, 5], [-48, -76, 4.5], [-82, -8, 4], [20, -60, 3.5]]) D.flyDrop(C, [wound[0] + dx, wound[1] + dy], [dx, dy], r);
+  const C = hy.card('du_weigh_the_wound', { land: [640, 360] }), L = [420, 120], lit = '#ffe0a8'; T.surgery(C);
+  const M = Y.foe(C, [[700, 700], [698, 560], [692, 430], [676, 320], [664, 256]], 0.96, -1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 4, glow: 0.12 });
+  M.cleaver([740, 350], [872, 390], [900, 292], -84, 1, 1.15); T3.slit(C, [[626, 374], [668, 402], [716, 412], [756, 404]], 7); for (const [q, w, k] of [[[[656, 398], [660, 440], [655, 476]], 5, 1], [[[700, 412], [704, 470], [699, 520]], 6, 2], [[[734, 410], [737, 440], [735, 458]], 4, 3]]) T3.thinRun(C, q, w, k);
+  const g = [556, 96], o = { at: [206, 640], scale: 1.6, hide: ['rapier', 'dagger'] }, R = U.fit(C, 'duelist', { torso: 4, head: 6, cape: 8 }, o, { n: [430, 250], f: [110, 620], feet: { n: [280, 1100], f: [150, 1100] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 5, rim: '#ffe0a8' });
+  const h = [452, 236]; const B = T.brassBalance(C, [454, 262], { k: 1.05, a: 15, w: 82, arm: 176, stem: 60, drop: 130 });
+  X.body(C, smooth([[B.L[0] - 26, B.L[1] + 4], [B.L[0] - 22, B.L[1] - 40], [B.L[0] + 22, B.L[1] - 40], [B.L[0] + 26, B.L[1] + 4]], true, 0.2), { col: '#6c7480', dark: '#1c2026', lite: '#f0f4f8', w: 5, r: 8 }); X.body(C, smooth([[B.L[0] - 9, B.L[1] - 40], [B.L[0] - 9, B.L[1] - 56], [B.L[0] + 9, B.L[1] - 56], [B.L[0] + 9, B.L[1] - 40]], true, 0.5), { col: '#6c7480', dark: '#1c2026', lite: '#f0f4f8', w: 4, r: 4 });
+  { const [x, y] = B.R; C.raw(`<path d="${smooth([[x, y - 84], [x + 16, y - 48], [x + 38, y - 14], [x + 24, y + 10], [x - 24, y + 10], [x - 38, y - 14], [x - 16, y - 48]], true, 0.8)}" fill="#a81c12" stroke="#2c0403" stroke-width="5"/><path d="M${x - 20},${y - 14}Q${x - 18},${y - 36} ${x - 6},${y - 52}" stroke="#ffb8a4" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${x - 16}" cy="${y - 2}" r="4" fill="#ffd8c8"/>`); }
+  B.front(); T.ringTop(C, [454, 318], [440, 204]); R.top(['hand_n']);
   return C.svg();
 };

@@ -1,26 +1,14 @@
 'use strict';
-// Sidestep. Chain: two foes come at the duelist, the near one cutting at his middle, the second raising its cleaver
-// for the next blow -> he bends far back from the waist away from the cut, light as a dancer: the cleaver's sweep
-// (brushed in) passes through the place his body was, and he is already set to slip the second (Dodge 2) -> untouched, he keeps his balance and his speed (Momentum).
-// Anchor: his body (rig torso polygons). The cutting foe is placed FROM him: its blade's far corner stops a hand's
-// width short of his front. Layers: far foe, near foe, sweep strokes, hero.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Sidestep (batch du-b2, 2026-12-22). A narrow bridge high over a valley at dusk. Three armed foes have him between them and all three blades go in at once -> sword over his chest, sword at his legs, axe where his head was -> he is bent back into the one gap they leave, and they cut only air and each other's way.
+// Anchor: him in the gap between blades. Layers: valley, bridge -> far foe -> left and right foes -> him -> blades.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_untouchable', { land: [520, 300] });
-  const pose = { torso: -32, head: -14, thigh_n: -56, shin_n: 80, thigh_f: 18, shin_f: 70, upperarm_n: -6, forearm_n: -58, upperarm_f: -70, forearm_f: -10, cape: 20 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [380, 450], scale: 1.0, hand: 'hand_n' });
-  const chest = R.J('torso');
-  // the second foe, behind, its cleaver raised for the next blow
-  const F2 = hy.foe(C, 'raise', { at: [1010, 560], h: 400, back: true });
-
-  // the first foe cutting level across where his chest was
-  // (placed FROM him: the blade's far corner stops a clear hand's width short of his body's front, measured from the
-  // rig's torso polygons at the blade's height)
-  const m1 = hy.foe(C, 'chop', { at: [0, 612], h: 480, measure: true }), tp = R.pts('torso').filter(q => Math.abs(q[1] - m1.blade[1]) < 30), front = Math.max(...tp.map(q => q[0]));
-  const F1 = hy.foe(C, 'chop', { at: [front + 46 - m1.blade[0], 612], h: 480 });
-  P.ground(C, 380, 190); P.ground(C, F1.outline[0][0] + 90, 150);
-  const b = F1.blade, y = b[1];
-  for (const [dy, w, op] of [[-26, 8, 0.4], [0, 14, 0.55], [24, 8, 0.4]]) P.dry(C, [[b[0] + 260, y + dy - 20], [b[0] + 100, y + dy - 4], [b[0] - 220, y + dy + 6]], w, C.pal[3], { dry: 1, op, bristles: 4, body: false, profile: t => 0.3 + 0.7 * (1 - Math.abs(t - 0.6)) });
-  K.lit(C, () => R.draw());
+  const C = hy.card('du_untouchable', { land: [560, 280] }), L = [560, 200], lit = '#ffdcb0'; T.highBridge(C, { y: 536 });
+  const F = (s, k, fc, o) => Y.foe(C, s, k, fc, Object.assign({ L, lit, eyes: 'wide', glow: 0.12, rimW: 4 }, o));
+  const M3 = F([[716, 524], [714, 440], [708, 350], [692, 262], [676, 214]], 0.68, -1, { seed: 7, head: 4 }); M3.arm([724, 280], [772, 330], [806, 282], 'open', true);
+  const M1 = F([[96, 590], [104, 490], [124, 390], [160, 300], [188, 246]], 0.86, 1, { seed: 3, head: -4 }), M2 = F([[1030, 590], [1022, 490], [1002, 390], [962, 300], [932, 246]], 0.86, -1, { seed: 5, head: 4 });
+  const o = { at: [500, 356], scale: 0.86, hide: ['rapier', 'dagger'] }, g = [548, 270], fa = [336, 366]; U.feetShadow(C, [430, 610], 566, 0.8);
+  const R = U.fit(C, 'duelist', { torso: -46, head: 22, cape: -14, sash: -10 }, o, { n: g, f: fa, feet: { n: [604, 540], f: [424, 540] } }); M1.sword([140, 340], [206, 446], [290, 456], 2, 300, 12); U.rapier(C, fa, 104, 172, { k: 1.0 }); K.lit(C, () => R.draw(), { dx: 4, dy: 6, rim: '#ffdcb0' }); R.top(['hand_f']);
+  M2.sword([980, 340], [894, 300], [812, 236], 186, 330, 13); M3.axe([672, 288], [622, 200], [588, 92], -174, 150, 80, -1, 60);
   return C.svg();
 };

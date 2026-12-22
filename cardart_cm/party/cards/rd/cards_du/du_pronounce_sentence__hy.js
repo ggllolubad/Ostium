@@ -1,17 +1,13 @@
 'use strict';
-// Verdict. Chain: the duelist holds the sentence up at arm's length toward the foe, its roller in his fist and the
-// sheet unrolled at the foe, its red seal set on it -> the sentence is pronounced: the foe shrinks from it, cowering
-// under the judgement (Mark). His rapier is not yet drawn: the blow is still to come (Prime). The sentence is the
-// card's own painted scroll.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Verdict (batch du-b2, 2026-12-22). A court of law by day. From the high bench, leaning over it, he reads the writ out: a long sheet, lettered, sealed, curling at both ends -> the foe on the floor of the court has heard its name; it has turned, sword in hand, and is running for the door.
+// Anchor: the writ. Layers: room -> foe -> him -> bench -> writ, fist.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_pronounce_sentence', { land: [640, 250] });
-  const pose = { torso: -4, head: -14, upperarm_n: -34, forearm_n: -20, hand_n: -48, upperarm_f: -100, forearm_f: 0, thigh_n: -20, shin_n: 20, thigh_f: -15, shin_f: 40, cape: -12 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [250, 452], scale: 1.06, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'], hand: 'hand_n' });
-  const F = hy.foe(C, 'cower', { at: [950, 612], h: 440 });
-  P.ground(C, 280, 180); P.ground(C, 950, 140);
-  // the scroll: its left roller through his fist, gripped round its middle, the sheet unrolled toward the foe
-  const id = 'du_pronounce_sentence', mid = [217, 700], top = [75, 345];
-  K.lit(C, () => { D.hold(C, R, 'n', id, mid, top, 112); R.draw(); });
+  const C = hy.card('du_pronounce_sentence', { land: [460, 240] }), L = [620, 60], lit = '#fff0c4'; T.courtRoom(C);
+  const M = Y.foe(C, [[800, 606], [828, 510], [866, 420], [906, 336], [926, 282]], 0.86, 1, { L, lit, eyes: 'wide', seed: 5, head: 0, rimW: 4, glow: 0.12, wind: 0.5 });
+  M.arm([916, 370], [990, 400], [1040, 340], 'open'); M.sword([866, 362], [786, 372], [742, 302], -132, 150, 10);
+  const o = { at: [170, 430], scale: 1.05, hide: ['rapier', 'dagger'] }, g = [336, 206], R = U.fit(C, 'duelist', { torso: 14, head: 6, cape: 10, sash: 6 }, o, { n: g, f: [262, 384], feet: { n: [230, 760], f: [130, 760] } }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#fff0c4' });
+  T.judgeBench(C, 420, 418);
+  PV.writ(C, g, 190, 270, { lean: -5, at: 0.12, seal: true, rows: 8 }); R.top(['hand_n']);
   return C.svg();
 };

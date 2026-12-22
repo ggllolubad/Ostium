@@ -1,24 +1,15 @@
 'use strict';
-// Quickstep. Chain: the duelist and the bulwark trade places in the line -> the bulwark steps back, door up, giving
-// ground -> the duelist darts past in front of him into the place he left, low and quick, his rear boot pushing off
-// and kicking up grit (Swap) -> his rush streaks out behind him from where he stood behind the bulwark (Momentum).
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Quickstep (batch du-b2, 2026-12-22). A granary floor white with flour dust. The axe has come down on the boards where he stood, and bitten in -> his boot marks run from under it in one quick curve round the foe, dust still rolling -> he is already past, blade level with its shoulder, and it is only now turning its eyes.
+// Anchor: the curve of the trail. Layers: room -> trail -> foe, axe -> him -> dust.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), B = require('../parts_bw3'), T = require('../parts_du4'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_quickstep', { land: [620, 330] });
-  // the bulwark stepping back, a little behind
-  P.ground(C, 330, 170, 600, 0.4);
-  const B = P.bulwark(C, { torso: -6, head: -4, thigh_n: -10, shin_n: 20, thigh_f: 34, shin_f: 30, upperarm_f: -10, forearm_f: -4 }, [330, 452], 0.8);
-  B.put();
-  // the duelist's rush: streaks from behind the bulwark to his back, and grit off his pushing boot
-  const pose = { torso: 20, head: -14, thigh_n: -50, shin_n: 40, thigh_f: 0, shin_f: 40, upperarm_n: -6, forearm_n: -10, upperarm_f: -40, forearm_f: -150, cape: -64 };
-  const R = hy.heroProbe(C, 'duelist', pose, { at: [700, 446], scale: 0.98, hand: 'hand_n' });
-  C.streaks({ from: [560, 330], dir: [-1, 0.02], n: 10, len: 330, spread: 240, col: C.pal[3], op: 0.6 });
-  P.ground(C, 700, 190);
-  // his path along the floor, in front of the bulwark's feet: grit kicked up at each push, oldest (furthest back)
-  // thinnest and highest, the last at his rear boot
-  const heel = R.J('foot_f');
-  for (const [x, k] of [[150, 0.55], [330, 0.75]]) P.puffs(C, [x, 598], 70 * k + 20, { w: 40 * k + 10, n: 3, drift: -0.6, col: '#b8a890', shade: '#4a3e30', op: 0.35 + 0.2 * k });
-  D.dust(C, [heel[0] - 10, 596], [-1, 0], { w: 44, h: 56 });
-  K.lit(C, () => R.draw());
+  const C = hy.card('du_quickstep', { land: [560, 540] }), L = [690, 160], lit = '#fff0c8'; T.granary(C);
+  T.dustTrail(C, [[170, 556], [330, 590], [540, 592], [720, 570], [850, 536]], 44, 34, { n: 6, k0: 1.2, k1: 0.9 });
+  const M = Y.foe(C, [[452, 536], [452, 446], [446, 360], [430, 280], [412, 230]], 0.84, -1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 4, glow: 0.12 });
+  M.arm([452, 324], [408, 424], [312, 420], 'fist'); M.axe([412, 318], [330, 352], [262, 390], 127, 136, 92, 1, 80);
+  for (const [x, y, a, l, w] of [[150, 486, -130, 60, 13], [196, 462, -100, 76, 14], [236, 486, -60, 54, 12], [132, 520, -160, 46, 10]]) B.splinter(C, [x, y], a, l, w, x);
+  const o = { at: [860, 306], scale: 0.86, mirror: true, hide: ['rapier', 'dagger'] }, g = [742, 220]; U.feetShadow(C, [792, 968], 566, 0.9); U.rapier(C, g, 170, 210, { k: 1.05 });
+  const R = U.fit(C, 'duelist', { torso: 8, head: -4, cape: 60, sash: 54 }, o, { n: g, f: [962, 196], feet: { n: [796, 540], f: [968, 540] }, heel: { f: 20 } }); K.lit(C, () => R.draw(), { dx: -6, dy: 4, rim: '#fff0c8' }); R.top(['hand_n']);
+  T.dustPuffs(C, [[176, 552, 44], [420, 602, 40], [640, 596, 46], [800, 572, 40], [930, 566, 36]]);
   return C.svg();
 };
