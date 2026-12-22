@@ -33,11 +33,6 @@ alchemist	fl_haste	B+	Glass bulbs break up into separate bands; draw one continu
 alchemist	fl_rage	B+	Great horned shadow is too faint to notice; darken it and tie it to the drinker's own outline.	todo
 alchemist	fl_salts	B+	Bottle is faint glass with the glove showing over it; give it a strong outline, visible salts and a clear vapour to the nose.	todo
 alchemist	fl_simple	B+	Bowl has two skewer-like rod handles and reads as a saucepan; give it a plain rim or real lugs.	todo
-bulwark	bw_briar_mail	B	Reads as a plain T-shirt laid flat with printed ovals. Needs hanging mail with real rings, folds and thick thorned briars woven through.	todo
-bulwark	bw_numbing_cold	B	Pair of flat mittens hangs in mid-air from a peg: no frost on them, no hands, no link to the foes.	todo
-bulwark	bw_patched_with_lead	B	Same flat two-tone breastplate as other cards. Hammer is a tangle of angular dark pieces; the lead patch is a plain grey rectangle.	todo
-bulwark	bw_shoulder_their_burden	B	Yoke sits behind the body, not across the shoulders, with a hanging U-loop that holds nothing. Right arm ends in a stump.	todo
-bulwark	bw_thorn_hedge	B	Not a hedge: a sword wrapped in a brown stick with paired white balls and green bumps. Needs a wall of tangled thorn briars.	todo
 bulwark	bw_aegis_of_the_door	B+	Door floats tilted with no wall or arch; set it in a stone church doorway.	todo
 bulwark	bw_barbed_plate	B+	Buckler reads as a saw blade; dish it, add a central spike and hand position, and show the foe's arm impaled.	todo
 bulwark	bw_bramble_wall	B+	Canes are thin and widely spaced in empty ground; thicken and tangle them into a dense mass across the frame.	todo
@@ -249,17 +244,10 @@ pursuivant	pv_watchful	B+	Candle flame is ragged and detached from the wick; sea
 pursuivant	pv_wet_the_kindling	B+	Water breaks into dotted beads and the straw is small; throw one sheet from the bucket and enlarge the wet kindling.	todo
 pursuivant	pv_writ_of_accusation	B+	text is uniform dashes; use script as on Standing Accusation	todo
 shared	bad_batch	B	Cracked jar is tiny under the fist; green vapour smears over arm and chest. Right half empty. Make the jar the largest shape.	todo
-vessel	ve_give_back	C	Pouring arm is a stub with glowing cuff, missing the broken handle. Lower hand turns palm out. Water starts beyond the spout.	todo
 vessel	ve_tip_the_bowl	C	No bowl shown: a fat blue tentacle grows from a blank wrist and claws the foe. Both hands are loose pieces.	todo
-vessel	ve_bear_it	B	protected figures washed out and merge; arch cuts across bodies; impact unfinished	todo
 vessel	ve_censer	B	Censer sits in a stock ground fire, wrapped by a yellow worm of smoke. Raised arm is a boxy sleeve with a loose hand.	todo
-vessel	ve_cover_the_fire	B	Fire cover floats by a wall that stops at a ruled edge, with no floor. Wrist has a glowing green sleeve gap.	todo
 vessel	ve_draw_breath	B	Chain of stock flame patches runs from the ally's chest to the palm; no breath is shown and the fire looks like an attack.	todo
-vessel	ve_ember_bowl	B	Pouring hand and green-cuffed wrist are loose pieces beside an empty hanging sleeve; the bowl rests on no fingers.	todo
-vessel	ve_kindling	B	Hands are loose: the yellow-cuffed one lies on the bundle without gripping, the other floats. Two stock flames sit on the twigs.	todo
-vessel	ve_last_log	B	Log is not gripped: both hands hang beside it from a broken arm. Three stock flames sit on top and hide the foe's head.	todo
 vessel	ve_overfill	B	Forearm, blue-banded wrist and hands are separate pieces that do not join; raised hand floats at the face. Nothing is seen overflowing.	todo
-vessel	ve_six_breaths	B	Hands stand upright beside the pipes, gripping nothing, on glowing coloured cuffs. Six rainbow smears read as paint. Pipes are not at the mouth.	todo
 vessel	ve_take_into_me	B	Pouring hand and green-cuffed forearm are loose pieces not joined to the sleeves. Arms cross at the cup; seated legs fold oddly.	todo
 vessel	ve_banked_fire	B+	Shovel handle washes out into a light beam; draw solid wood in the fists. Ash heap reads as a boulder.	todo
 vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; draw the forearm, and enlarge the relic being lifted out.	todo
