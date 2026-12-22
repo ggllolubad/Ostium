@@ -1,10 +1,17 @@
 {
- "ve_draw_breath": "Close two-shot: the Vessel tips her head back and draws breath with her inked palm raised toward the Alchemist, and the fire burning on his sleeve leans toward her and is drawn off it, lick by lick, into her palm, which glows with it.",
+ "ve_draw_breath": "He bends over the fevered duelist on an infirmary bench and draws the sickness out as a stream of ember-lit breath.",
  "ve_weigh": "Close shot: the Vessel holds a bronze hand balance up by its ring in her raised fist, a heap of vermilion ink in one pan and a heap of indigo in the other, the beam hanging level with its tongue upright, her other hand steadying the near pan from below.",
  "ve_open_hand": "The Vessel leans her whole weight into an open-palm blow on a foe's breast; the foe is thrown back, and violet-black ink of her largest course is pressed out wet from under her palm onto it and runs down its cloak.",
- "ve_bear_it": "The Vessel raises a gilt tower reliquary over the Oracle, who stands bowed in prayer under her far hand; the relic's light falls over him like a bell, and three arrows have stopped with their heads sunk in its edge.",
- "ve_take_into_me": "The Vessel bends over the kneeling, toxin-sick Duelist and holds a gilt chalice to her lips; her far hand lies on the Duelist's arm, and the olive band on that forearm burns as the sickness goes into her.",
- "ve_give_back": "The Vessel lifts a pewter ewer by its handle, her other hand under its belly, and pours; the water falls in one thinning rope onto a kneeling foe's hood and runs down its back, and the deep blue band on her pouring arm burns as it empties.",
- "ve_six_breaths": "Close on the Vessel playing six-reed pipes held in both fists: a thread of each course's colour rises from each reed's open top, and every ink band on her forearms, fingertips and throat is lit.",
- "ve_lift": "The Vessel comes behind the frost-rimed Bulwark, down on one knee, slips her near arm in under his arm and sets her far hand on his back to lift him; a cold drift rises off his armour into her hands, and the bands on her forearms light pale blue."
+ "ve_bear_it": "In a ruined cloister under siege he lifts a small gilded shrine, and three arrows burst on its light before they reach him and the oracle.",
+ "ve_take_into_me": "At a small altar he drinks the cup of poison the kneeling alchemist gave him, one hand on their head.",
+ "ve_give_back": "In a baptistery he pours a big silver ewer over a kneeling foe; the water freezes on its way down and lightning runs through it.",
+ "ve_six_breaths": "On a hilltop at sunrise he blows into six pipes, and from each comes something different: smoke, snow, spray, a spark, vapour, flame.",
+ "ve_lift": "The Vessel comes behind the frost-rimed Bulwark, down on one knee, slips her near arm in under his arm and sets her far hand on his back to lift him; a cold drift rises off his armour into her hands, and the bands on her forearms light pale blue.",
+ "ve_tip_the_bowl": "From the temple steps he tips a stone bowl brim full of fire over the upturned hood of the foe below.",
+ "ve_censer": "In a church aisle he swings a big brass censer at full arm's length into the foe's shoulder.",
+ "ve_cover_the_fire": "He kneels at a guest-hall hearth and lowers a clay fire cover over the embers; the same fire glows on in his breast.",
+ "ve_ember_bowl": "On a threshing floor he holds an iron bowl of embers on one palm and flings a fistful at a foe whose cloth has caught.",
+ "ve_kindling": "In a winter wood he clasps an armful of dry sticks to his breast, and they catch from the light inside him.",
+ "ve_last_log": "In a snowbound hut, the hearth dead and the basket empty, he swings the last burning log into the foe.",
+ "ve_overfill": "Alone in a dark cell he grips his own shoulders to hold it in, but light breaks through his skin and runs off his fingers as fire and water."
 }

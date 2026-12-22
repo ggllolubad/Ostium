@@ -1,47 +1,19 @@
 'use strict';
-// Six Breaths (Vessel, Whole). Chain: the Vessel holds six-reed pipes to her lips in both fists -> she breathes into
-// them, slowly, one breath to each reed -> each breath leaves its reed's open top as a thread of its course's colour
-// (vermilion, indigo, ochre, olive, violet, pale blue), rising and curling -> as the sixth sounds, every band of ink on
-// her lights, from the fingertips to the throat (holds 1 stack of each course she lacks).
-// Anchor: her mouth (the front of her drawn head at the lips' height). The pipes are set by their traced open tops
-// (trace/vs__ve_six_breaths.json): the first reed's top at her lips, the reeds upright, the row running out ahead of her face. Her fists are solved onto the
-// traced ends of the lower cross band.
-// Layers: her -> the pipes -> her fists again round the band's ends -> the lit bands -> the six breaths.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), V = require('../parts_vs'), CK = require('../../card_kit'), { hy, f } = K;
-const DBG = process.env.VS_DBG;
-const COURSES = ['fire', 'water', 'lightning', 'toxin', 'void', 'frost'];
-const SHADE = { fire: '#5a1e08', water: '#0c1e40', lightning: '#5a4a10', toxin: '#3a4a1c', void: '#1a0a2a', frost: '#3a5a6a' };
+// Six Breaths (repair 2026-12-22). A hilltop at sunrise, wind: he blows into a mouth organ of six pipes held in both hands -> from the six pipes come six thin
+// breaths, each its own stuff: flame, spray, snow, a small arc, green vapour, black smoke -> the wind lays them out side by side.
+// Anchor: his lips. Layers: hill -> him -> pipes -> hands -> the six, lowest first.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), M = require('../parts_vs2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('ve_six_breaths', { land: [600, 160] }); P.inkDefs(C); V.defs(C);
-  const T = V.feats('ve_six_breaths'), pt = T.points;
-  const fist = Object.assign({}, V.FIST);
-  const o = { at: [430, 840], scale: 2.25, rot: 0, hide: ['nimbus', 'sleeve_n', 'sleeve_f'].concat(V.HIDE_STACKS), hands: { n: fist, f: fist } };
-  const base = { torso: 0, head: -6 };
-  const R0 = V.probe(base, o), hb = R0.bbox('head'), hp = R0.pts('head');
-  // the nose's tip is the furthest forward point of the face (the upper two thirds of the head's drawing); the lips are
-  // a little below it, on the face's front edge
-  const nose = hp.filter(q => q[1] < hb[1] + (hb[3] - hb[1]) * 0.66).reduce((m, q) => (q[0] > m[0] ? q : m), [-1e9, 0]), yLip = nose[1] + 24 * o.scale / 2.25 * 1.0;
-  const mouth = hp.filter(q => Math.abs(q[1] - yLip) < 8 && q[1] > nose[1] + 10).reduce((m, q) => (q[0] > m[0] ? q : m), [-1e9, 0]);
-  // the pipes: reeds upright (the row of open tops level), the first reed's top at her lips, the row running out
-  // in front of her face
-  const tubeDir = Math.atan2(1005 - pt.hole0[1], 240 - pt.hole0[0]) * 180 / Math.PI, ang = 90 - tubeDir, ps = 0.4;
-  const at = [mouth[0] + 4, mouth[1] + 8], ip = pt.hole0;
-  const map = q => { const r = ang * Math.PI / 180, x = (q[0] - ip[0]) * ps, y = (q[1] - ip[1]) * ps; return [at[0] + x * Math.cos(r) - y * Math.sin(r), at[1] + x * Math.sin(r) + y * Math.cos(r)]; };
-  const gL = map(pt.band1_L), gR = map(pt.band1_R), tops = [0, 1, 2, 3, 4, 5].map(i => map(pt['hole' + i]));
-  // her fists round the lower band's two ends: the band runs level, so the knuckles point up across it
-  const bn = V.reachNat(base, o, 'n', [gL[0] + 16, gL[1]], -90, { uv: [0.45, 0.04], sh: [-180, 180], el: [-180, 180], maxBend: 55 });
-  const bf = V.reachNat(bn.pose, o, 'f', [gR[0] - 16, gR[1]], -90, { uv: [0.45, 0.04], sh: [-180, 180], el: [-180, 180], maxBend: 55 });
-  const pose = bf.pose;
-  if (DBG) console.warn('  HY x: ' + JSON.stringify({ pose, dn: bn.d, df: bf.d, mouth, gL, gR, ang }));
-  const R = V.draw(C, pose, o);
-  V.pin(C, 've_six_breaths', ip, at, ang, ps);
-  V.draw(C, pose, o, { only: ['hand_n'] }); V.draw(C, pose, o, { only: ['hand_f'] });
-  // every band lit: the forearms' three, the fingertips' vermilion, the violet at the throat
-  for (const sd of ['n', 'f']) { for (const k of ['toxin', 'water', 'lightning']) V.band(C, R, sd, k, { glow: 0.7 }); for (const q of R.tips(sd)) V.light(C, q, 14, '#ff8a3a', 0.6); }
-  { const th = R.J('stack_void'); V.light(C, th, 22, '#a070e0', 0.4); }
-  // the six breaths: one thread of colour off each reed's open top, rising and curling away
-  tops.forEach((q, i) => { const k = COURSES[i], up = 84 + (i % 3) * 18, drift = 40 + i * 10;
-    S.smoke(C, [[q[0] + 4, q[1] - 8], [q[0] + drift * 0.35, q[1] - up * 0.55], [q[0] + drift * 0.7, q[1] - up * 1.1], [q[0] + drift * 1.1, q[1] - up * 1.5], [q[0] + drift * 1.6, q[1] - up * 1.7]], 14, { col: V.GLOW[k], shade: SHADE[k], op: 0.85 }); });
-  if (DBG) for (const q of [mouth, nose, gL, gR].concat(tops)) C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4" fill="#0ff"/>`);
+  const C = hy.card('ve_six_breaths', { land: [600, 240] }), r = PV.rng11(5); M.hilltop(C, { sun: [930, 396] });
+  const KS = 0.88, at = [236, 566], s = 1.2, probe = M.monk(new (require('../kit').Card)('x', { back: false }), { torso: 0, head: -6 }, { at, scale: s, legs: {} }), m = probe.mouth(), c = [m[0] + 92 * KS, m[1] + 34 * KS];
+  const R = M.monk(C, { torso: 0, head: -6 }, { at, scale: s, legs: {} }, { n: { to: [c[0] - 30, c[1] + 32], open: true, curl: 0.6, spread: 0.15, bend: 1, wrist: -14, len: 1.05 }, f: { to: [c[0] + 42, c[1] + 28], open: true, curl: 0.6, spread: 0.15, bend: 1, wrist: -14, len: 1.1 } });
+  R.draw(); const O = M.mouthOrgan(C, m, KS); R.top('f', ['hand']); R.top('n'); R.veins('n', 'gold', 0.8); PV.halo(C, R.throat(), 40, 0.7, '#ffd880');
+  const T = O.tops, far = [[1090, 44], [1090, 112], [1084, 184], [1070, 262], [1080, 340], [900, 330]], path = i => { const a = T[i], e = far[i]; return PV.curve([a, [a[0] + 5, a[1] - 15], [a[0] + 34, a[1] - 26], [a[0] + 130, a[1] - 22 + (e[1] - a[1]) * 0.16], [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2 - 12], e], 60); }, off = (q, j, o) => [q[j][0], q[j][1] + o], six = q => q.filter((_, i) => i % 10 === 0);
+  A.softGas(C, six(path(0)), 8, 34, { seed: 4, body: '#242026', shade: '#0a080c', lite: '#8a8088', op: 0.92, n: 80, tear: 16, curls: 8, wisps: 6 });
+  { const q = path(1), r2 = PV.rng11(77); C.raw(`<path d="${A.ribD(six(q), [6, 18, 34, 52, 60], 40, 0.1, 4)}" fill="#e8f2fa" opacity="0.35" filter="url(#soft)"/>`); for (let i = 0; i < 190; i++) { const t = Math.pow(r(), 1.1), j = Math.floor(t * 59), z = 1.2 + r() * r() * 5, p = off(q, j, (r2() + r2() - 1) * (8 + t * 36)); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(z * 1.25)}" ry="${f(z)}" fill="#ffffff" stroke="#8aa4c4" stroke-width="${z > 3 ? 1.2 : 0}" opacity="0.95"/>`); } }
+  { const q = path(2); for (const [o, w, e] of [[-10, 3, 34], [-3, 4.4, 44], [4, 3.6, 38], [11, 2.6, 28]]) { const z = q.slice(0, e).map((p, i) => [p[0], p[1] + o * i / 16]); C.raw(`<path d="${A.ribD(z.filter((_, i) => i % 5 === 0), [w, w * 2.4, w * 1.6, 0.6], 40, 0.14, w * 10)}" fill="#6ab8e4" stroke="#1c5078" stroke-width="1.6"/><path d="${A.ribD(z.filter((_, i) => i % 5 === 0).map(p => [p[0], p[1] - 1]), [w * 0.4, w * 0.8, w * 0.4, 0.2], 40, 0.14, w * 10)}" fill="#f0fcff"/>`); } for (let i = 0; i < 74; i++) { const t = 0.3 + r() * 0.7, j = Math.floor(t * 59), p = off(q, j, (r() - 0.5) * (14 + t * 46)); PV.bead(C, p, 1.8 + r() * 3.6, [1, 0.12], { long: 1.7 }); } }
+  { const q = path(3), p = [0, 9, 19, 29, 39, 48, 58].map((j, i) => off(q, j, (i % 2 ? -1 : 1) * (i ? 11 : 0))); for (const [a, b, w, sd] of [[0, 2, 4.4, 5], [2, 4, 4, 8], [4, 6, 3, 11]]) M.bolt(C, p[a], p[b], 24, w, { seed: sd, branch: 2, halo: false }); }
+  A.softGas(C, six(path(4)), 8, 32, { seed: 9, body: '#86b23c', shade: '#3c5c1c', lite: '#e4f8a4', op: 0.9, n: 80, tear: 16, curls: 8, wisps: 6 });
+  { const a = T[5]; PV.flames(C, [[2, -4, -12, 190, 22], [0, -3, -26, 130, 18], [2, 0, 4, 120, 16], [0, -4, -50, 60, 13]].map(([x, y, an, L2, w], i) => ({ b: [a[0] + x, a[1] + y], a: an, L: L2, w, s: i % 2 ? 9 : -9, ph: i })), {}); for (const [x, y, an, L2, w] of [[196, -26, -8, 70, 12], [236, -6, 4, 54, 10], [300, -30, -6, 40, 8]]) PV.flames(C, [{ b: [a[0] + x, a[1] + y], a: an, L: L2, w, s: 5, ph: x }], {}); for (let i = 0; i < 18; i++) PV.fleck(C, [a[0] + 120 + r() * 330, a[1] - 40 + r() * 70], 1.8 + r() * 2.4, [1, -0.1]); }
   return C.svg();
 };

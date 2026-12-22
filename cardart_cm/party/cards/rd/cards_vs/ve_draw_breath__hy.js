@@ -1,42 +1,24 @@
 'use strict';
-// Draw Breath (Vessel, core). Chain: fire has caught on the Alchemist's sleeve -> the Vessel, close beside him, tips
-// her head back and draws breath, her near palm raised and turned to him -> the in-breath is a draught: his flames lean
-// off his arm toward her palm and one tongue is pulled away, thinning as it crosses -> it goes into her open
-// palm, and the vermilion of her fingertips burns with it (she takes 1 stack of his largest course).
-// Anchor: her near palm (rig hand frame, solved to chin height). The Alchemist is placed a measured gap from that palm;
-// the fire stands on the outer edge of his drawn upper arm (measured from its polygon); the drawn tongue runs from the
-// fire's crest to the palm's centre.
-// Layers: him (mirrored, facing her) -> the char and the fire on his sleeve -> the drawn tongue -> her -> her palm's light and the
-// lit fingertips.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), V = require('../parts_vs'), CK = require('../../card_kit'), { hy, f } = K;
-const DBG = process.env.VS_DBG, { rigFig } = require('../rig');
+// Draw Breath (repair 2026-12-22). An infirmary by lamplight: the duelist lies fevered on a bench; he bends close over the man and breathes in -> the sickness leaves
+// the open mouth as a thin torn stream of ember-lit vapour -> into his own; his throat glows with it. Anchor: the duelist's mouth.
+// Layers: ward, lamp -> bench, pillow, duelist -> blanket -> him -> stream -> his near hand on the man's breast.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), W = require('../parts_bw'), M = require('../parts_vs2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('ve_draw_breath', { land: [720, 330] }); P.inkDefs(C); V.defs(C);
-  // her: chest-up, head tipped back for the in-breath; near palm up at chin height in front of her, fingers up
-  const o = { at: [300, 690], scale: 1.95, rot: 0, hide: ['nimbus', 'sleeve_n', 'sleeve_f', 'forearm_f', 'hand_f'].concat(V.HIDE_STACKS.filter(k => k !== 'stack_fire')) };
-  const base = { torso: -5, head: -12, upperarm_f: 10 };
-  const bn = V.reachNat(base, o, 'n', [520, 250], -78, { uv: [0.35, 0], sh: [-170, 60], el: [-160, 160], maxBend: 40 });
-  const pose = bn.pose; pose.sleeve_n = 0;
-  const R0 = V.probe(pose, o), palm = R0.Hd('n', [0.35, 0]);
-  // him: the Alchemist, mirrored to face her, chest-up, his head turned down from the fire on his sleeve
-  const ao = { at: [1000, 760], scale: 1.7, mirror: true, hide: ['flask'] }, apose = { torso: 12, head: 12, upperarm_f: 125, forearm_f: -10 };
-  const A0 = V.heroProbe('alchemist', apose, ao), pv = A0.J('upperarm_f');
-  const ubb = A0.bbox('upperarm_f'), yS = ubb[1] + (ubb[3] - ubb[1]) * 0.42;
-  // where it has caught: his upper arm's outer (her) edge, well down from the shoulder, clear of his face
-  const sb = A0.pts('upperarm_f').filter(q => Math.abs(q[1] - yS) < 12).reduce((m, q) => (q[0] < m[0] ? q : m), [1e9, 0]);
-  if (DBG) console.warn('  HY x: ' + JSON.stringify({ pose, d: bn.d, palm, sb }));
-  const A = V.hero(C, 'alchemist', apose, ao);
-  const sh = [sb[0] + 16, sb[1]];
-  // where it has caught: the wool of his sleeve charred under the fire, its edge a broken ember line (clipped to him)
-  { const mk = V.figMask(C, () => rigFig(C, 'alchemist', apose, Object.assign({}, ao, { only: ['upperarm_f', 'torso'] })));
-    const r = C.r, cc = [sh[0] + 4, sh[1] + 12], blob = CK.blob(r, cc, 30, 12, 0.5, 0.7); C.raw(`<g mask="url(#${mk})"><path d="${V.D(CK.catmull(blob.concat([blob[0]]), 4), true)}" fill="${S.CHAR}" opacity="0.92"/>`); S.charOn(C, CK.catmull(blob.concat([blob[0]]), 4), 5, { inward: cc }); C.raw('</g>'); }
-  // the fire on his sleeve leans to her palm and is drawn off it
-  V.draught(C, [sh[0] + 6, sh[1] + 4], [palm[0] + 4, palm[1] + 2], 92, 132, { lean: 0.6, licks: 5, bow: -18 });
-  const R = V.draw(C, pose, o);
-  // her palm takes it: its light in the palm and on the vermilion of the fingertips, the fire seal on the hand lit
-  V.light(C, palm, 64, '#ff8a3a', 0.6);
-  for (const q of R.tips('n')) V.light(C, q, 16, '#ff8a3a', 0.7);
-  { const q = R.J('stack_fire'); V.light(C, q, 22, '#ffb060', 0.8); }
-  if (DBG) for (const q of [palm, sh]) C.raw(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="5" fill="#0ff"/>`);
+  const C = hy.card('ve_draw_breath', { land: [560, 300] }), r = PV.rng11(5);
+  M.lampWard(C, { lamp: [700, 110] });
+  const at = [846, 446], s = 1.2, dm = (x, y) => [at[0] + y * s, at[1] - x * s];
+  C.raw(`<ellipse cx="800" cy="604" rx="400" ry="16" fill="#000" opacity="0.6" filter="url(#soft)"/><path d="M500,500H1140V540H500Z" fill="#6a4a30" stroke="${INK}" stroke-width="6"/><path d="M502,504H1140" stroke="#f0c890" stroke-width="3.4" opacity="0.7"/><path d="M540,540L524,612H556L572,540ZM1030,540L1040,612H1072L1062,540Z" fill="#4a3220" stroke="${INK}" stroke-width="5"/>`);
+  C.raw(`<path d="${smooth([[520, 498], [512, 466], [540, 444], [600, 448], [660, 446], [690, 470], [684, 500]], true, 0.8)}" fill="#c8b48c" stroke="${INK}" stroke-width="5"/><path d="M536,470q40,14 60,-6M640,462q14,14 32,12" stroke="#7a6644" stroke-width="3" fill="none"/>`);
+  const o = { at: [270, 470], scale: 1.32, legs: {} }, R = M.monk(C, { torso: 34, head: 16 }, o, { n: { to: [452, 492], open: true, curl: 0.35, bend: 1 }, f: { to: [586, 474], open: true, bend: 1, curl: 0.5, len: 1.25 } });
+  R.farArm();
+  const d = A.fig(C, { torso: 0, head: -8, thigh_n: 29, shin_n: -16, thigh_f: -19, shin_f: -3 }, { cls: 'duelist', at: [560, 300], scale: s, hide: ['rapier', 'dagger', 'cape', 'upperarm_f', 'forearm_f', 'hand_f'] }, { n: [560 + 60, 300 + 4] }); C.raw(`<g transform="translate(${at[0]},${at[1]}) rotate(-90) translate(-560,-300)">`); K.lit(C, () => d.draw()); W.lift(C, () => d.top(['head']), 1.35); C.raw('</g>');
+  // a wool blanket thrown over him from the hips down: it follows the legs and hangs over the bench's edge in folds
+  { const hem = [[1140, 566], [1096, 578], [1060, 562], [1020, 580], [978, 564], [940, 582], [898, 566], [862, 580], [828, 560]], d = smooth([[812, 420], [832, 398], [900, 402], [980, 418], [1060, 412], [1140, 420], ...hem, [812, 510], [804, 460]], true, 0.55), id = 'bl' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="396" x2="0" y2="584"><stop offset="0" stop-color="#9a8a70"/><stop offset="0.4" stop-color="#6e6450"/><stop offset="1" stop-color="#383228"/></linearGradient><clipPath id="${id}c"><path d="${d}"/></clipPath>`); C.raw(`<path d="${d}" fill="url(#${id})" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${id}c)">`); for (const [q, w] of [[[[806, 446], [900, 440], [1000, 452], [1140, 446]], 12], [[[806, 476], [920, 482], [1040, 474], [1140, 482]], 10]]) C.raw(`<path d="${smooth(q, false)}" stroke="#1c1712" stroke-width="${w}" fill="none" opacity="0.4" filter="url(#soft)"/><path d="${smooth(q.map(e => [e[0], e[1] - 9]), false)}" stroke="#e8d4a8" stroke-width="2.6" fill="none" opacity="0.5"/>`); for (const x of [846, 884, 924, 962, 1002, 1044, 1084]) C.raw(`<path d="M${x},496Q${x + 8},530 ${x - 3},584" stroke="#14100c" stroke-width="8" fill="none" opacity="0.6"/><path d="M${x - 9},500Q${x - 2},532 ${x - 12},580" stroke="#d8c498" stroke-width="2.4" fill="none" opacity="0.5"/>`); C.raw(`<path d="M804,548H1140M804,560H1140" stroke="#7a2c22" stroke-width="5" opacity="0.7"/></g>`); }
+  const a = dm(44, -236), b = R.H([348, 246]);
+  R.draw({ far: false });
+  const th = R.throat(); PV.halo(C, th, 110, 0.9, '#ff8a2a'); PV.halo(C, th, 46, 0.9, '#fff0b0'); R.heart('fire', 44, 0.7);
+  const st = [a, [a[0] - 16, a[1] - 34], [(a[0] + b[0]) / 2 + 24, (a[1] + b[1]) / 2 + 8], [b[0] + 26, b[1] + 14], b]; PV.halo(C, st[2], 130, 0.6, '#ff9a48'); A.softGas(C, st, 13, 11, { seed: 6, body: '#e89048', shade: '#8a3c1c', lite: '#ffe8b8', op: 0.95, n: 34, curls: 9, wisps: 8, tear: 22, core: '#fff0c0' });
+  for (let i = 0; i < 26; i++) { const c = PV.curve(st, 40), q = c[Math.floor(r() * 40)]; PV.fleck(C, [q[0] + (r() - 0.5) * 44, q[1] + (r() - 0.5) * 34], 1.6 + r() * 3, [b[0] - a[0], b[1] - a[1]], 3); }
+  R.veins('n', 'fire', 0.6);
   return C.svg();
 };
