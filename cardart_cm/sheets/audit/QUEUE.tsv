@@ -8,17 +8,11 @@ elementalist	el_paper_spill	B+	Flames of spill and candle merge in one stock pat
 elementalist	el_scrawl	B+	Burning scrawl on the foe is a fat orange worm; make it thin written strokes of glowing fire with charred edges.	todo
 pursuivant	pv_recant	B+	Blue ribbons between shield and foe do not show which way the ward moves; peel it visibly off the shield, or back onto it.	todo
 pursuivant	pv_set_the_pavise	B+	Ally behind the pavise is only a small head and a stray sword; crouch a readable figure clearly in its cover.	todo
-pursuivant	pv_show_your_hand	B+	Crossbow is a grey knot under the arm, and the table shows no altar cloth or cross; turn the bow side-on and dress it.	todo
-pursuivant	pv_silence_the_caster	B+	Foe's casting hands are see-through outlines overlapping each other; make them solid and separate, with the spell visibly dying.	todo
 pursuivant	pv_sprinkle_the_line	B+	Holy water is a wandering chain of dots; throw it as one arc of drops falling on the row.	todo
-pursuivant	pv_steady_hands	B+	crossbow head tangled	todo
-pursuivant	pv_the_arbalest	B+	Green cloth hides most of the weapon; pull it further back so the full bow, string and stock read.	todo
 pursuivant	pv_the_pricking	B+	Skin reads as a sheet of paper on a table; show a forearm or back with the mark and gripping fingers.	todo
 pursuivant	pv_under_oath	B+	Foe's arm is a blunt slab under the gauntlet; show a clear hand pressed flat on the open book.	todo
-pursuivant	pv_vow_of_silver	B+	Page text is ruled dashes; use real script as on Standing Accusation, and rest the bolt's weight on the pages with a shadow.	todo
 pursuivant	pv_watchful	B+	Candle flame is ragged and detached from the wick; seat one clean flame on it.	todo
 pursuivant	pv_wet_the_kindling	B+	Water breaks into dotted beads and the straw is small; throw one sheet from the bucket and enlarge the wet kindling.	todo
-pursuivant	pv_writ_of_accusation	B+	text is uniform dashes; use script as on Standing Accusation	todo
 vessel	ve_banked_fire	B+	Shovel handle washes out into a light beam; draw solid wood in the fists. Ash heap reads as a boulder.	todo
 vessel	ve_feretory	B+	Blue wrist glow hides the gap between sleeve and hand; draw the forearm, and enlarge the relic being lifted out.	todo
 vessel	ve_hearth_cakes	B+	Cakes are small flat discs and the hearth behind is faint; enlarge and brown them, and show the fire clearly.	todo
