@@ -25,7 +25,7 @@
  "pv_arbalest_bolt": "The Arbalester, rocked back by the kick, has blown a foe off its feet and through the planks of a palisade gate.",
  "pv_kill_zone": "A lane staked with red rags and limed on the moor, one foe dead in it and the next shot as it crosses, while he already spans again.",
  "pv_cranked_tight": "A cranequin floats alone, its rack wound to the last tooth and its claw dragging a bowstring up into a hard V.",
- "pv_through_and_through": "In a narrow vaulted passage one bolt has gone straight through four hooded foes in file and strikes the end wall.",
+ "pv_through_and_through": "Kneeling at the end of a plank bridge he sends one great bolt through four charging foes, and it flies on.",
  "pv_steady_the_stock": "At a bench he lashes a padded cheek-rest of old vestment onto his crossbow's stock beside a new iron sight.",
  "pv_siege_quarrel": "A bolt as thick as a thumb splits a foe's plank shield in two, the crossbowman small behind it, his bow kicked up.",
  "pv_bolt_after_bolt": "As his first bolt strikes the foe he already has the bow up and is dropping the next bolt into the groove.",
@@ -42,7 +42,7 @@
  "pv_burning_quarrel": "A burning bolt has punched clean through one foe and is biting into the next, a ribbon of fire still hanging in the air along the path it flew.",
  "pv_ash_on_the_wind": "The wind strips ash and embers off a dead pyre and carries them across a dark field to five hooded foes, flaring up where they land.",
  "pv_smoke_the_witch": "The Pursuivant lays another green bough on a smouldering bundle of leafy wood, and its heavy smoke rolls over a caster bent double with its sleeve to its mouth.",
- "pv_torch_the_rafters": "From a far doorway he has put a burning bolt in the barn roof, and the thatch comes down in flaming bundles on three foes, one ducking under its arm, one lurching back, one running bent double.",
+ "pv_torch_the_rafters": "His torch has set a market hall's roof alight and the burning beams come down between him and three armed foes.",
  "pv_blessed_font": "A carved stone font hangs tipped in the dark, its water level and lit cold blue from inside, spilling over the low lip.",
  "pv_pyre_watch": "Leaning on one forearm over a deep bed of coals at night, the Pursuivant keeps a bolt's head glowing while eyes watch from the edge of the dark.",
  "pv_pyre_of_the_damned": "A whole file of foes, running back into the dark, burns black inside one roaring column of flame while the Pursuivant stands small before it.",
@@ -79,5 +79,6 @@
  "pv_searching_gaze": "His stare finds the one figure in a praying congregation whose hidden ward glows.",
  "pv_siege_engine": "A giant crossbow on a wheeled carriage, wound and loaded, its trip cord in his hand.",
  "pv_asperges": "At a chapel door the Pursuivant flicks his sprinkler, and every drop of holy water that lands burns a small smoking hole in the foe's cloak.",
- "pv_accusing_shot": "From the gallery of a court the Pursuivant has shot a bolt with a writ on it, nailing the charge to the breast of the foe in the dock."
+ "pv_accusing_shot": "From the gallery of a court the Pursuivant has shot a bolt with a writ on it, nailing the charge to the breast of the foe in the dock.",
+ "pv_ordeal_by_water": "The foe's own reflection stands up out of a cloister pool and points at it while the Pursuivant writes it down."
 }

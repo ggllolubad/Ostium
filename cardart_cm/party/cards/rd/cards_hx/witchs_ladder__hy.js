@@ -13,5 +13,5 @@ module.exports = () => {
   const fea = (p, a, col, i) => { Y.plume(C, [p[0], p[1] + 8], 90 + a, 112, 21, col, { seed: 4 + i * 3, bend: i % 2 ? 0.09 : -0.09 }); Y.tieOn(C, p); }, at = x => c.reduce((m, p) => Math.abs(p[0] - x) < Math.abs(m[0] - x) ? p : m); [[1020, 5], [928, 4], [836, 3], [744, 2], [652, 1]].forEach(([x, i], j) => fea(at(x), (j % 2 ? 6 : -7), COL[i][0], i)); 
   const o = { at: [252, 476], scale: 1.3, hide: ['pin', 'poppet'] }, n = [506, 262], fr = [574, 180], R = U.fit(C, 'hexweaver', { torso: 4, head: -10 }, o, { n, f: fr }); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd8b0' });
    fea(at(530), 2, COL[0][0], 0); R.top(['hand_f']); R.top(['forearm_n', 'hand_n']);
-  return C.svg();
+  PV.flipCard(C); return C.svg();
 };

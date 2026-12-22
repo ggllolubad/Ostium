@@ -48,3 +48,8 @@
 - NOT for foes: puppetLoft, wristRope (foes strung up or bound are out, FAULTS 12).
 - A picture inside cloth: clip to the cloth, draw it bright, then long soft folds over it. Foe seen from behind close up (rear: true, both sleeves drawn after) is a good way to look with it.
 - Shears must end short of the hood: over the face they read as stabbing. Stances used: cloak flung wide, far arm out; two fists in shear rings.
+
+## Urgent batch 2, 2026-12-22 (stall, accelerate): parts_x2.js
+- Places: cattlePen (cow), postRoad. Things: whipLash (tapered braid), rope through a cleaver's hanging hole (steelCleaver returns q: hole = q(94, 4)).
+- Stances used: upright, both hands on a level rope; whip arm up and forward (chronomancer). Rope and lash end on steel only, 60 px or more from any hood.
+- A second hero's blade must not end at the hip of the one in front: carry it upright.

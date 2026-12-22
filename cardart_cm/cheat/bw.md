@@ -29,3 +29,7 @@
 ## Urgent batch, 2026-12-22 (keep_the_back_rank): parts_x1.js
 - Place: causeway (gate-tower at the left, `clip` draws inside its arch). Thing: frontDoor (outer face of his door, three-quarter, grain, bands, dents, splits at `hits`); bolts in it: PV.bolt with keep [40, 400].
 - Stance used: walking backward behind his door, both hands on its back edge.
+
+## Urgent batch 2, 2026-12-22 (pine_and_iron): parts_x2.js
+- Place: snowGate (logWall). The library cuts are mostly missing from the game's build folder: a copy of objcut.js with NOFX=1 wrote the barrel to rd/x2_obj; draw it with X2.cutObj and read its trace with X2.tracedMap (same placement as K.obj / surf.js).
+- windSnow over a black foe makes it see-through: lay it before the near foe, only a low thin one after.

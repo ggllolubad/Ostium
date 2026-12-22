@@ -48,3 +48,8 @@
 - Fix round, 2026-12-22: hagFinger beckons, never hooks or hauls. A hand near a candle holds the dish's ring, face away from the flame. A hand on a breast lies flat, no hole or rim round it. Whelk mouth: chipped lip, no ticks at all; a clear gap to her lips. Rope's loose end = ropeCoil beside her.
   greatBell: clap(...) then rim() so the near lip lies over the rod. Cord = ropeLine 11 with tightKnot ('back', blade, 'front') and frayedEnd. Blood on a wrist = streaks of unlike length drawn over the hand's root, no outline. furrow = a dragged foot. A foe's hanging hand goes to its side, clear of the lap.
 - Last two, 2026-12-22: a beckoning finger curls toward HER face, low, far from the foe, with a short thick claw drawn on its end; held over the foe it reads as a whip. The foe comes upright, a hand out, not bowed. A pale cord needs a dark wall behind it (ropeWalk { winR: false, wallR }) and a light rope colour.
+
+## Urgent batch 2, 2026-12-22 (twofold_curse, witchs_ladder, lych_gate, scapegoat): parts_x2.js
+- Places: hearthRoom (cam; clip draws outside its door), loftWindow (out / frame / sill) + cot, lychGate, desertGate. Things: waxDoll ('top' | 'bot' = the old half), plume (real feather), tieOn, coffinShade, wicket, plankLeaf, goatSkull (over M.headC), nail.
+- Stances used: two fists apart over a fire; both hands up at a cord (near hand on the feather, low, or the sleeve covers her mouth); both hands on a gate's edge; leaning out round a gate.
+- Reads caught: smooth feathers = surfboards or fairy lights (splits, barbs, down: plume); wax runs with beads under a hem = legs; a coffin shadow drawn straight at us = a hexagon (slant it, longer than wide); her behind a barred gate = in a cage (solid boards).

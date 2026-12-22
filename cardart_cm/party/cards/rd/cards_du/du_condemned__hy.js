@@ -15,9 +15,9 @@ module.exports = () => {
   { const M = Y.foe(C, [[764, 412], [764, 370], [762, 328], [756, 288], [750, 268]], 0.36, -1, { L: [720, 340], lit: '#ffd8a0', seed: 5, rimW: 2.8, alw: 2.2 }); M.sword([784, 294], [812, 318], [822, 346], 64, 70, 5); M.arm([742, 296], [716, 312], [696, 300], 'fist'); PV.cageLantern(C, [694, 340], 0.34, 0, { glow: 210 }); X.line(C, [[694, 304], [694, 316]], 3, INK); }
   Y.oakTrunk(C, 40, 600, 74, { sd: 1, seed: 9, col: '#222a28' });
   // him, down on one knee
-  const g = [446, 408], h2 = [400, 470], o = { at: [204, 458], scale: 1.16, hide: ['rapier', 'dagger'] }; const R = U.fit(C, 'duelist', { torso: 36, head: -26, cape: 6, sash: 10 }, o, { n: g, f: h2, feet: { n: [318, 610], f: [66, 612] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#d4e8e0' });
+  const g = [444, 330], h2 = [424, 350], o = { at: [204, 458], scale: 1.16, hide: ['rapier', 'dagger'] }; const R = U.fit(C, 'duelist', { torso: 36, head: -26, cape: 6, sash: 10 }, o, { n: g, f: h2, feet: { n: [318, 610], f: [66, 612] } }); K.lit(C, () => R.draw(), { dx: 7, dy: 3, rim: '#d4e8e0' });
   Y.peg(C, [546, 572], 72, -3, 25); Y.peg(C, [752, 566], 66, 6, 23); Y.wireSnare(C, [644, 518], 54, [750, 512]);
-  Y.mallet(C, g, [546, 426]); R.top(['hand_n']); for (const [x, y, a, b] of [[506, 500, 484, 512], [500, 478, 480, 476]]) X.line(C, [[x, y], [a, b]], 3.4, '#f4ecd0', 0.8);
+  Y.mallet(C, g, [514, 262]); R.top(['hand_f']); R.top(['hand_n']); for (const [x, y, a, b] of [[556, 306, 566, 336], [574, 292, 588, 320], [536, 318, 542, 346]]) X.line(C, [[x, y], [a, b]], 3.4, '#f4ecd0', 0.8);
   Y.grass(C, [[-10, 440, 612, 606, 90, 46], [770, 1130, 612, 604, 90, 44], [560, 770, 616, 614, 26, 20], [440, 560, 614, 612, 14, 22]], { seed: 8 });
-  return C.svg();
+  PV.flipCard(C); return C.svg();
 };

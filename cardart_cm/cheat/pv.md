@@ -177,3 +177,8 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - Burn holes with an even lit ring = brass eyelets: ragged edge, light on its lower lip only. Keep drops 26 px apart: two that touch = beans.
 - `bolt` keep: give a real upper bound ([62, 500]); 1e9 is ignored by the renderer and the head shows on top of what it is stuck in.
 - A small bowman far off needs a window or bright wall behind him.
+
+## 13. Urgent batch 2, 2026-12-22 (ordeal_by_water, through_and_through, torch_the_rafters): parts_x2.js
+- Places: garth + pool, gorgeDay + plankBridge, marketHall (cam). Things: waterFoe (a foe made of water; its own arms), rings, ledger, fireBeam, sparksUp. Quill = plume (parts_or2 quillPen has a red nib: at small size a lit match).
+- A file of foes and one bolt: stand him lower than they are, or the line runs through their hoods. Exit wounds as straight fanned strokes = red arrows (use A.gobs). Few flames set one by one on a beam = stickers (many, overlapping, rooted together).
+- Splash at a figure's foot: an even crown = a lotus or a cup; draw only its ragged top edge.

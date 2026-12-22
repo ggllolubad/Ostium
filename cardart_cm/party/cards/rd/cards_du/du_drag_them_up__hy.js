@@ -1,33 +1,18 @@
 'use strict';
-// Shackle. Chain: the foe's wrists are locked in shackles (the card's own: two iron cuffs on a chain) -> the duelist
-// has turned his back on it, the chain in his fist reaching back behind him, and leans away into it, hauling the foe after him
-// (Pull 2) -> the foe is dragged forward off its feet, stumbling, arms stretched out ahead of it by the cuffs -> laid
-// open behind him for the next blow (Mark; Laid Open).
-// Anchor: the foe's wrist (hy.foe's measured arm). The cuff is fitted to it; the chain runs from the cuff's near side
-// to his fist (rig). Layers: foe, cuffs (cut away behind the arm), chain, hero.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f } = K;
+// Shackle (urgent2 2026-12-22). A dungeon stair, lit from the door at its head. From the steps he has snapped an iron cuff round the foe's great sword, above the guard where the blade's lugs keep it from slipping off -> with both hands he wrenches the chain up the stair -> the sword is dragged forward and the foe,
+// who will not let go of it, lurches after its own weapon, off its balance and wide open. The iron is on the blade, never on the foe. Anchor: the cuff on the blade. Layers: wall, door, stair -> him -> cuff's back -> sword -> cuff's front, chain -> foe -> its fists -> his fists.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), X = require('../parts_x1'), Y = require('../parts_x2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('du_drag_them_up', { land: [600, 320] });
-  const pose = { torso: 34, head: -14, upperarm_n: 70, forearm_n: -10, hand_n: 0, upperarm_f: -100, forearm_f: 0, thigh_n: -50, shin_n: 40, thigh_f: 30, shin_f: 30, cape: -40 };
-  const R = D.mirrored(C, 'duelist', pose, { at: [330, 460], scale: 1.04, hide: ['rapier', 'dagger', 'upperarm_f', 'forearm_f', 'hand_f'] });
-  const fist = R.J('hand_n');
-  // the foe dragged after him, arms out ahead in the cuffs
-  const F = hy.foe(C, 'pulled', { at: [900, 612], h: 470, F: [[-110, -400], [-200, -380]] });
-  P.ground(C, 330, 190); P.ground(C, 880, 150);
-  C.streaks({ from: [F.outline[0][0] + 160, 570], dir: [1, 0], n: 6, len: 130, spread: 60, col: C.pal[3], op: 0.4 });
-  // the cuffs: the library pair, one ring round the outstretched wrist, the other hanging from it
-  const id = 'du_drag_them_up', T = D.feats(id), hole = T.regions.hole1, ringI = [hole.reduce((t, q) => t + q[0], 0) / hole.length, hole.reduce((t, q) => t + q[1], 0) / hole.length], ring2I = [931, 578], A = D.foeArm(F);
-  // the cuff is ON the wrist: its hole (traced: trace/du_drag_them_up.json) is centred on the foe's measured wrist and
-  // is wider than the arm; the arm goes in through the ring from the elbow side (the ring is cut away where the arm
-  // crosses in front of it) and the hand comes out in front of the ring's far side
-  const g = A.c(0.8), v = [ring2I[0] - ringI[0], ring2I[1] - ringI[1]], a = 104 - D.deg(v), holeR = 128, sc = (A.r(1) + 9) / holeR, cid = 'sh' + C.id_();
-  const keep = [[0, 0], [380, 0], [380, 598], [700, 598], [700, 0], [1103, 0], [1103, 909], [0, 909]].map(q => P.pinAt(ringI, g, a, sc, q)), Ro = 172 * sc, hw = A.r(1) + 1.5;
-  const cut = [[8, -hw], [Ro + 8, -hw], [Ro + 8, hw], [8, hw]].map(([al, nn]) => [g[0] - A.u[0] * al + A.n[0] * nn, g[1] - A.u[1] * al + A.n[1] * nn]);
-  C.def(`<clipPath id="${cid}"><path clip-rule="evenodd" d="M${keep.map(q => q.map(f).join(',')).join('L')}ZM${cut.map(q => q.map(f).join(',')).join('L')}Z"/></clipPath>`);
-  K.lit(C, () => D.pin(C, id, ringI, g, a, sc, { clip: cid, filter: 'url(#fig)' }));
-  const hand = g;
-  // the hauling chain from the cuffs up over his shoulder into his fist
-  D.chain(C, [[hand[0] - (holeR + 30) * sc, hand[1] - 4], [(hand[0] + fist[0]) / 2, (hand[1] + fist[1]) / 2 + 10], [fist[0] + 10, fist[1] + 6]], { r: 10 });
-  R.draw();
+  const C = hy.card('du_drag_them_up', { land: [560, 260] }), L = [1000, 200], lit = '#ffdca8', S = Y.dungeonStair(C, { x0: 690, n: 7 });
+  const n = [786, 262], fr = [826, 246], o = { at: [920, 330], scale: 0.92, mirror: true, hide: ['rapier', 'dagger'] }; for (const x of [800, 990]) C.raw(`<ellipse cx="${x}" cy="${S.top(x) - 2}" rx="52" ry="8" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
+  const R = U.fit(C, 'duelist', { torso: -20, head: 14, cape: 20, sash: 14 }, o, { n, f: fr, feet: { n: [814, S.top(800) - 44], f: [1000, S.top(990) - 44] } }); K.lit(C, () => R.draw(), { dx: -6, dy: 3, rim: '#ffe0b0' });
+  // the foe, dragged after its sword
+  const g = [486, 412], a = -36, u = [Math.cos(a / 57.2958), Math.sin(a / 57.2958)], at = d => [g[0] + u[0] * d, g[1] + u[1] * d], cf = at(108);
+  PV.halo(C, [290, 330], 340, 0.5, '#b07a44'); C.raw(`<ellipse cx="220" cy="590" rx="140" ry="15" fill="#000" opacity="0.6" filter="url(#soft)"/>`);
+  const M = Y.foe(C, [[150, 588], [196, 506], [240, 426], [286, 352], [324, 306]], 0.78, 1, { L, lit, eyes: 'wide', seed: 5, head: 4, wind: 0.5, shadow: false }); M.arm([330, 362], [420, 372], at(18), null);
+  Y.manacle(C, cf, a, 36, 'back', { sd: 1 }); Y.greatSword(C, g, a, 252); const mc = Y.manacle(C, cf, a, 36, 'front', { sd: 1 }); M.grip(at(22), a); M.arm([282, 378], [370, 456], at(-26), null); M.grip(at(-26), a);
+  PV.chainLinks(C, [mc.ring, U.L2(mc.ring, n, 0.35).map((v, i) => v + (i ? 7 : 0)), U.L2(mc.ring, n, 0.7).map((v, i) => v + (i ? 6 : 0)), n, fr, [862, 262], [872, 292]], { lk: 18, w: 6.5, col: '#a4aab0' });
+  R.top(['hand_f']); R.top(['hand_n']); for (const [x, y, dx] of [[96, 584, -34], [70, 566, -26], [120, 600, -40]]) X.line(C, [[x, y], [x + dx, y - 4]], 4, '#d8b890', 0.6);
+  for (const [r0, r1, q] of [[52, 78, -112], [52, 84, -86], [52, 74, 150]]) X.line(C, [[cf[0] + Math.cos(q / 57.3) * r0, cf[1] + Math.sin(q / 57.3) * r0], [cf[0] + Math.cos(q / 57.3) * r1, cf[1] + Math.sin(q / 57.3) * r1]], 4, '#fff4d8', 0.8);
   return C.svg();
 };

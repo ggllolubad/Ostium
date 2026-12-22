@@ -13,3 +13,8 @@
 
 ## Urgent batch, 2026-12-22 (drag_to_the_block, second staging): parts_x1.js
 - Place: scaffold (town roofs, rail, boards). Thing: chopBlock, big in the near foreground, the axe's edge down in its top (battleAxe with the haft low, W 88). The foe is driven back by a level sword and looks round at the block: nobody touches, nobody kneels. Stance used: walking forward behind a level blade.
+
+## Urgent batch 2, 2026-12-22 (hanging_day, condemned, drag_them_up): parts_x2.js
+- Places: quay (+ treadwheel), woodEdge (+ trodden path, grass, oakTrunk), dungeonStair. Things: netLoad, cask, wireSnare, peg, mallet, greatSword (lugs), manacle (back / front round a blade), chalkX.
+- Stances used: low cut, blade level, back arm out; down on one knee, both hands on a raised mallet; leaning back up a stair, both hands on a chain.
+- A fist closed on top of an upright peg, or a tool held level at the lap, reads crude: lift the tool overhead. A chain's loose tail goes nowhere near his lap: stop it two links past the fist.

@@ -98,3 +98,7 @@ No rope, chain or crook may touch a foe or end near one, and no foe's fist may c
 No fist round any upright candle, rod or neck with a face near it; no limb entering a round hole (2026-12-22).
 No gas or smoke filling a closed room with figures in it, and nobody shutting a door on them: recalls a gas chamber. Gas only outdoors or in a place open to the sky (2026-12-22).
 The Alchemist's bare elbow standing upright out of its cuff reads as crude: whenever the arm bends sharply draw elbowSleeve over it down to the glove (2026-12-22).
+
+## 13. Foes with weapons (2026-12-22, urgent batch 2)
+- `require('./parts_x2').foe(C, spine, k, face, o)` = PV.cloak + M.arm / M.cleaver / M.sword / M.axe, the fist always over the handle. Weapon up or out to the side; never hanging in front of the lap, and its blade never over another foe's face.
+- Ten of thirteen first drafts had the hero at the left: turn some with PV.flipCard(C) last (nothing with writing on it).
