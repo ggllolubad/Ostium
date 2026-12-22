@@ -1,51 +1,15 @@
 'use strict';
-// Unmaking. Chain: the foe stands behind its steel breastplate (its Block) -> the Oracle has caught a loose end of it and
-// hauls: the plate unravels from the bottom up like knitting, its lames already gone into rows of loose steel loops ->
-// the freed wire runs across to her and winds onto her raised forearm, turn on turn: what the foe built is now her
-// guard -> the foe is dragged forward off its feet by it, and where the plate has come away its breast is cut (Take
-// the target's Block; deal 4).
-// Anchor: the breastplate (trace/or__or_unmaking.json: its silhouette's left and right edge at every 10 px of height,
-// its neck). It sits on the foe: its neck at the foe's collar point, its width the foe's measured chest width, turned
-// with the foe's body axis (collar to chest). Above the unravel line the plate is drawn (clipped by a ragged line); below
-// it, rows of loops run from the plate's own left edge to its right edge at those heights; the wire leaves the lowest
-// row's near end. On her side, the wire's turns cross her far forearm above the wrist, from edge to edge of the forearm (its half-width there, not
-// the sleeve's flare: O.windCol) and
-// the run from the plate arrives at the top turn.
-// Layers: foe -> the cut on its breast -> the plate (clipped) -> the loose rows -> the Oracle -> the wire's run -> its
-// turns on her forearm -> her far fist again.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f } = K;
+// Unmaking (or-b3 redraw, 2026-12-22). A tailor's shop by lamplight. She has found the one loose thread in the foe's breastplate and draws it out between finger and thumb -> the steel comes undone like knitting, row after row of bright strands lifting off and running together into her thread -> half the plate is already gone and the foe stares at the ragged gap.
+// Anchor: the plate. Layers: shop -> foe -> plate, strands -> its arms -> her -> thread -> her hand.
+const K = require('../r2kit'), PV = require('../parts_pv'), O = require('../parts_or2'), X = require('../parts_x1'), Y = require('../parts_x2'), U = require('../parts_du2'), A3 = require('../parts_al3'), N = require('../parts_or3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_unmaking', { land: [720, 220] }); P.inkDefs(C);
-  const id = 'or_unmaking', F = O.feats(id), WIRE = { col: '#9aa0a8', dark: '#34383e', lite: '#f0f4f8' };
-  // the foe at the right, dragged forward toward her
-  const Fo = hy.foe(C, 'pulled', { at: [860, 650], h: 540 });
-  P.ground(C, 830, 130, 628, 0.45);
-  // the plate on it: neck at its collar, across its chest, turned with its body
-  const ax = O.norm([Fo.chest[0] - Fo.collar[0], Fo.chest[1] - Fo.collar[1]]), rot = Math.atan2(ax[1], ax[0]) * 180 / Math.PI - 90;
-  const sp = O.spanAt(O.foePoly(Fo), Fo.chest[1]), wPl = (sp[1] - sp[0]) * 1.3, rowMid = F.rows[Math.round(F.rows.length * 0.5)], sc = wPl / (rowMid[2] - rowMid[1]);
-  const H = O.place(id, [F.points.neck[0], 90], [Fo.collar[0], Fo.collar[1] + 6], rot, sc);
-  // the cut where the plate has come away: across its breast under the unravel line
-  const yCut = 560, rowAt = y => F.rows.reduce((b, r) => (Math.abs(r[0] - y) < Math.abs(b[0] - y) ? r : b));
-  { const r = rowAt(yCut + 120), a = H.at([r[1] + 60, r[0]]), b = H.at([r[2] - 50, r[0] - 30]); O.gash(C, [a, O.lerp(a, b, 0.5), b], 9); }
-  // the plate above the ragged unravel line
-  const rag = []; for (let x = -10; x <= F.w + 10; x += 30) rag.push([x, yCut + Math.sin(x / 40) * 10 + (x % 60 ? 6 : -4)]);
-  O.drawPin(C, H, { clip: [[-10, -10], [F.w + 10, -10]].concat(rag.slice().reverse()) });
-  // the loose rows: loops of the same steel from the plate's left edge to its right, one row under the other, each
-  // looser; the lowest row's near (left) end is the wire's start
-  const rows = [yCut + 30, yCut + 100, yCut + 180];
-  let start = null;
-  O.inImg(C, H, C2 => { rows.forEach((y, j) => { const r = rowAt(Math.min(y, F.rows[F.rows.length - 1][0])), x0 = r[1] + 20, x1 = r[2] - 20, nL = 6 - j, pts = [];
-      for (let k = 0; k <= nL * 8; k++) { const t = k / (nL * 8), ph = t * nL * Math.PI * 2, x = x0 + (x1 - x0) * t + Math.sin(ph) * 26, yy = y - Math.cos(ph) * (26 + j * 8) + (16 + j * 14) * Math.sin(t * Math.PI); pts.push([x, yy]); }
-      S.rope(C2, pts, 13, WIRE); if (j === rows.length - 1) start = pts[0]; }); });
-  const st = H.at(start);
-  // the Oracle at the left, leaning back on the haul, her far forearm raised upright, the wire winding onto it
-  const o = { at: [230, 400], scale: 1.08, hide: ['hourglass', 'robe_front'], hand: 'hand_f' }, base = { torso: -18, head: -6, upperarm_n: 30, forearm_n: 70, hand_n: 0, hand_f: 0 };
-  const P0 = O.hero(C, base, o), sF = P0.J('upperarm_f'), tF = [sF[0] + 80, sF[1] - 70];
-  const bf = O.reach(C, base, 'f', tF, o), R = O.hero(C, bf.pose, o);
-  R.put();
-  const turns = O.windCol(C, R, 'forearm_f', 'forearm_f', 'hand_f', { turns: 5, t0: 0.42, t1: 0.92, w: 4.4, col: WIRE, half: 11 * o.scale });
-  const top = turns[turns.length - 1].p1;
-  S.rope(C, [top, O.lerp(top, st, 0.3), O.lerp(top, st, 0.7), st], 4.4, WIRE);
-  R.over(['hand_f']);
-  C._R = R; return C.svg();
+  const C = hy.card('or_unmaking', { land: [330, 440] }), L = [590, 90], lit = '#ffe0a8'; N.tailorShop(C); PV.cageLantern(C, [590, -22], 0.7, 0, { glow: 300 });
+  const M = Y.foe(C, [[248, 780], [250, 640], [254, 520], [262, 400], [278, 322]], 1.26, 1, { L, lit, eyes: 'wide', seed: 5, head: 16, rimW: 4, glow: 0.14 });
+  M.arm([160, 420], [70, 470], [54, 340], 'open'); M.arm([352, 440], [412, 548], [512, 566], 'open', true);
+  const g = [520, 410], P = (u, v) => [262 + u * 104 + v * -8, 404 + v * 178 + Math.pow(Math.abs(u), 2) * -10]; const S1 = N.rippedPlate(C, P, v => 0.6 - 0.95 * Math.pow(Math.abs(v - 0.55), 1) * 0 - 0.62 * Math.sin(Math.PI * Math.min(1, v * 0.8 + 0.18)), g);
+  const o = { at: [886, 560], scale: 1.4, mirror: true, hide: ['hand_n'] }, w = [712, 356], R = O.orac(C, 'oracle', { torso: -2, head: 4 }, o, { n: w, f: [742, 500] }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: lit }); N.robeFall(C, o.at, o.scale, { m: -1, dx: -30, dy: 4 });
+  const kk = 0.52, a = 190, t = A3.gloveHand(C, [0, 0], a, kk, { side: -1, fg: A3.PINCH }).P(170, -38), h = R.J('hand_n'), at = [h[0] + 4, h[1] - 4], tp = [at[0] + t[0], at[1] + t[1]]; N.LOG('um ' + [h, tp].map(e => e.map(Math.round)));
+  S1.W1([g, U.L2(g, tp, 0.5), tp, [tp[0] + 16, tp[1] + 60], [tp[0] + 6, tp[1] + 130], [tp[0] + 26, tp[1] + 190]], 4.4); N.cuffHand(C, R.J('forearm_n'), at, 25, () => A3.gloveHand(C, at, a, kk, { sk: '#b8a088', side: -1, fg: A3.PINCH }).draw(), { lite: lit });
+  { const h2 = R.F.J('hand_n'); N.cuffHand(C, R.F.J('forearm_n'), h2, 22, () => A3.gloveHand(C, [h2[0] + 4, h2[1]], 176, 0.44, { sk: '#a08a74', side: -1, fg: { thumb: { d: -40, b: [16], w: 30 }, index: { d: -8, b: [20, 26] }, middle: { d: 1, b: [22, 28] }, ring: { d: 9, b: [24, 28] }, little: { d: 18, b: [24, 28] } } }).draw(), { lite: lit }); }
+  return C.svg();
 };

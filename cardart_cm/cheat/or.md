@@ -69,3 +69,13 @@
 - The duelist bent past 50 deg has a square red seat: put the cape over it (cape: -34, sash: -10) or something in front of it.
 - A lit red wound with several equal runs = a red table on legs: two or three runs, unequal, dark mouth.
 - Stances used: two fists on a low crank; two fists on a long haft; two fists on a glass's frame, swung down; finger under the blindfold (close); one hand on a level bar; palms crushing a bead; palms drawn down over a field; bent over a dish.
+
+## B+ redraws, second half, 2026-12-22 (13 cards and 4 fixes): parts_or3.js
+- Places, once each: netLoft, vigilNave, mapRoom + mapTable, alpineHut, clockHall, clockLedge, castleHall, oratory, autumnWood, tailorShop, archiveVault, rainGate, chancery (its .top() draws the desk after whoever stands behind it).
+- cuffHand(C, elbow, wrist, w, draw) = the rule for every drawn hand: a sleeve with a dark mouth over the wrist, so no square-cut wrist shows. Draw the rig's own upper arm again first if a table hides it.
+- script(C, words, P, { nib, col }) = real words in a book hand on any surface: P(s, t) maps x-heights to the card; onPath(pts, h) makes P for a curve; scriptW(words) for fitting a line. a-v and x only (no j, k, w, y, z).
+- Things: candleStand + slimCandle, gutTube + offalBowl, reefKnot + bladeTurns, stub, waft (smoke), kneelRobe, inkFoe / inkKnight (figures drawn on paper), inkSplash, inkBottle, starLantern + starFall, longClock, jack, clothMap + wovenHunter + clothSpear, hoursBook, warnBoard, rippedPlate, bigLedger + scraped + scrapeKnife, crumble, castMantle.
+- To look back over a shoulder: hide 'head' and 'hair_queue', draw them alone in a group mirrored about the neck joint (or_blind_spot).
+- Wrong reads caught: thin even gut = pasta; ink in long arms = a crawling hand; a spiked helmet with a moustache = a real army's; a skull with four bones round it = a nailed-up skeleton; a painted figure without a hood point or arms = crude; two companions in profile face to face = a kiss (turn them the same way or back to back); a mantle hung level behind heads with an arched front = a puppet stage (one corner blowing, front edge dipping at each throat).
+- Light meant to fall on someone goes mostly BEHIND him, with a thin veil in front, or he turns into a ghost.
+- Stances used: writing at a desk; pinch at the temple; two hands tying; kneeling, one hand out to a stub; bottle just let go; lantern pole in two fists; one finger out; lever low; tugging a cloth corner; book on an open hand; shrug; drawing a thread; paring knife on a page; throwing a cloak edge; both hands on a roller.

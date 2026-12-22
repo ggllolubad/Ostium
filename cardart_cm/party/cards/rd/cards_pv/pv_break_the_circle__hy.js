@@ -1,47 +1,17 @@
 'use strict';
-// Break the Circle. Wide, a little from above. Chain: the Pursuivant (at the left, his bow at his hip) kicks his far boot
-// forward through the edge of a chalk ward-circle drawn on the floor (a double ring with straight chords between points
-// of the inner ring, pale glowing chalk, no letters, lying on the floor in perspective) -> where his boot sweeps through
-// the lines, they are broken: a gap in both rings, the chalk bursting up in a puff of dust round the boot and dragged in
-// smears behind it, the glow going out along the broken lines (dimmer near the break) -> the hooded caster standing in the
-// circle recoils as its ward fails (loses all Ward).
-// 3D: the circle lies on the floor round the foe; its nearest-left point is where his boot strikes, measured from the
-// rig's far foot (its tip) and the floor line. Layers: floor (fades) -> circle (glow, chalk lines) with the break masked
-// -> foe -> dust burst and smears -> figure.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
+// Break the Circle (pv-b1, 2026-12-22). A low brick cellar lit only by a ward: two chalk rings on the flags with a foe inside them. Seen from the floor, close to his legs: he has set his boot on the ring and grinds it out -> the chalk is dragged away in streaks, the ring stands open -> its light runs out through the gap over the flags, and the foe within starts up.
+// Anchor: the boot in the gap. Layers: cellar -> ring, smear -> shell, foe -> light running out -> his legs, boot -> dust.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_break_the_circle', { land: [780, 300] });
-  P.inkDefs(C);
-  const floorY = 520; S.floorFade(C, 360, { col: '#3e3226', op: 0.88, band: 100 });
-  const s = 0.7, pose = { thigh_f: -46, shin_f: 4, torso: -14, thigh_n: 12, shin_n: 4 };
-  const P0 = A.hero(C, pose, { at: [0, 0], scale: s }), lowN = Math.max(...P0.pts('shin_n').map(q => q[1]));
-  const o = { at: [270, floorY - lowN], scale: s };   // the standing (near) foot on the floor
-  const R = A.hero(C, pose, o), toe = R.tip('shin_f');
-  // the circle: centre and radii so its left edge is under the kicking boot
-  const ry = 66, rx = 290, cy = floorY + 10, cx = toe[0] + rx * 0.82;
-  const E = (t, k = 1) => [cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k];
-  const Dp = (pp, z = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (z ? 'Z' : '');
-  let brk = Math.PI; { let bd = 1e9; for (let t = Math.PI * 0.5; t < Math.PI * 1.5; t += 0.01) { const q = E(t), d = Math.hypot(q[0] - toe[0], q[1] - toe[1]); if (d < bd) { bd = d; brk = t; } } }   // the break: the ring's point nearest the boot
-  const mk = 'bm' + C.id_(); C.def(`<mask id="${mk}" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="612"><rect width="1120" height="612" fill="#fff"/><ellipse cx="${f(E(brk)[0] + 10)}" cy="${f(E(brk)[1])}" rx="66" ry="30" fill="#000"/></mask>`);
-  const ring = (k, n = 72) => { const pts = []; for (let i = 0; i <= n; i++) pts.push(E(i / n * Math.PI * 2, k)); return pts; };
-  C.glow(cx, cy, rx * 0.9, '#cfe6ee', 0.25);
-  C.raw(`<g mask="url(#${mk})">`);
-  for (const k of [1, 0.86]) { C.raw(`<path d="${Dp(ring(k), false)}" stroke="#bfe0ea" stroke-width="12" fill="none" opacity="0.3"/><path d="${Dp(ring(k), false)}" stroke="#f0f6f4" stroke-width="3.6" fill="none" opacity="0.95"/>`); }
-  // the game's own ward-circle: short radial ticks between the rings, three open chords that do not close into a figure,
-  // a small arc and dots at points of the inner ring (no star polygon)
-  for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2, a = E(t, 0.88), b = E(t, 0.98); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8f2f0" stroke-width="2.2" opacity="0.85"/>`); }
-  for (const [t0, t1] of [[0.4, 2.1], [2.9, 4.4], [4.9, 0.9 + Math.PI * 2]]) { const a = E(t0, 0.86), b = E(t1, 0.86); C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8f2f0" stroke-width="2.4" opacity="0.75"/>`); }
-  { const pts = []; for (let i = 0; i <= 20; i++) pts.push(E(i / 20 * Math.PI * 2, 0.42)); C.raw(`<path d="${Dp(pts, false)}" stroke="#e8f2f0" stroke-width="2.2" fill="none" opacity="0.7" stroke-dasharray="40 26"/>`); }
-  for (const t of [0.4, 2.1, 2.9, 4.4, 4.9, 0.9]) { const p = E(t, 0.86); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5" fill="#f4faf8"/>`); }
-  C.raw('</g>');
-  // the broken ends: ragged chalk stubs, dimmed
-  for (const d of [-0.24, 0.24]) for (const k of [1, 0.86]) { const p = E(brk + d, k); C.raw(`<path d="M${f(p[0])},${f(p[1])}l${f(18)},${f(d > 0 ? 6 : -6)}" stroke="#e8ece8" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`); }
-  const F = hy.foe(C, 'recoil', { at: [cx + 30, cy + 4], h: 440 });
-  // the chalk dust: a burst round the boot and smears dragged on along its sweep
-  const bp = E(brk); P.puffs(C, [bp[0] + 30, bp[1] - 2], 90, { col: '#f4f4f0', shade: '#a8a8a0', n: 4, w: 54, op: 1, drift: 0.6 });
-  for (let i = 0; i < 4; i++) { const a = [bp[0] - 20 + i * 6, bp[1] - 2 + i * 5], b = [bp[0] + 60 + i * 10, bp[1] - 10 + i * 4]; C.raw(`<path d="M${f(a[0])},${f(a[1])}L${f(b[0])},${f(b[1])}" stroke="#e8ece8" stroke-width="${4 - i * 0.6}" opacity="${0.6 - i * 0.1}" stroke-linecap="round"/>`); }
-  for (let i = 0; i < 22; i++) { const p = [bp[0] + (C.r() - 0.1) * 130, bp[1] - 14 - C.r() * 60]; C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(1.5 + C.r() * 2.5)}" fill="#f0f0ec" opacity="0.8"/>`); }
-  R.put();
-  A.log('pv_break_the_circle', `toe ${toe.map(Math.round)} circle ${[cx, cy].map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_break_the_circle', { land: [640, 420] }), lit = '#b8dcff', c = Z.brickCellar(C), F = (x, z) => c.P(x, 0, z), O = [0.72, 2.7], R0 = 1.05; PV.halo(C, F(...O), 420, 0.8, '#4c9cf4');
+  const pt = Z.chalkRing(C, F, O, R0, [112, 160]), gap = pt(136, 1), mid = F(...O);
+  PV.wardEgg(C, [mid[0], mid[1] - 170], 168, 226, { open: [70, 168], seed: 8, cracks: 5, op: 0.8 });
+  const M = Y.foe(C, [[752, 462], [748, 400], [740, 336], [722, 276], [706, 244]], 0.6, -1, { L: [660, 470], lit, eyes: 'wide', seed: 5, head: -4, rimW: 3.6 }); M.arm([706, 296], [652, 310], [622, 262], 'open'); M.arm([748, 300], [806, 296], [836, 244], 'open', true);
+  PV.log('circle', JSON.stringify([gap, mid]));
+  // the ring rubbed out, and its light running away over the flags
+  PV.wardStream(C, [[700, 470], [650, 500], [600, 540], [520, 584], [430, 640]], 46, 74, { seed: 6, strands: 6, op: 0.9 });
+  Z.chalkSmear(C, [[[640, 540], [470, 566], 40], [[610, 500], [440, 520], 34], [[566, 470], [420, 484], 22]], { seed: 5 });
+  const s = 1.3, o = { at: [306, 134], scale: s }, R = Z.him(C, { torso: 6, head: 6 }, o, { n: [262, 76], f: [384, 70], feet: { f: [gap[0] - 46, gap[1] - 32], n: [170, 536] } }, { lit, dx: -5 }); C.raw(`<ellipse cx="${f(gap[0] - 20)}" cy="${f(gap[1] + 6)}" rx="96" ry="13" fill="#000" opacity="0.6" filter="url(#soft)"/>`); R.put();
+  for (const [x, y, q] of [[590, 520, 7], [640, 506, 5], [560, 528, 6], [672, 516, 4], [520, 530, 5], [612, 530, 8]]) C.raw(`<circle cx="${x}" cy="${y}" r="${q * 2.4}" fill="#e4f2ff" opacity="0.4" filter="url(#soft)"/><circle cx="${x}" cy="${y}" r="${q * 0.4}" fill="#fff"/>`);
   return C.svg();
 };

@@ -1,57 +1,27 @@
 'use strict';
-// Witch's Bridle. OBJECT: a scold's bridle alone in the dark, eye level, three-quarter, tipped a little.
-// Chain: an iron bridle, shut round nothing -> inside its mouth the gag-plate glows red from the coals -> it lights the inner
-// faces of the far bands from within.
-// 3D: flat bands laid on a real head-shaped surface: x right of the head, y up, z out of the face. Every band is a strip of
-// quads with an outer face, an inner face and a thickness; each quad knows which face we see: outer faces take the cool key
-// from the upper left, inner faces the gag's red by distance. Everything is sorted by depth, so the far side shows through.
-// Bands: brow, nose strip (bowed out over the nose), cheek/mouth band carrying the gag, crown strip, two side strips, a neck
-// collar on the side strips with hinge, hasp, an open padlock and a tail of chain.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
+// Witch's Bridle (pv-b1, 2026-12-22). A farrier's forge open on its yard at dusk. A horse's bridle hangs by its crown strap from his tongs, over a brazier of coals: brow band, nose band, cheek straps, and at its foot the jointed bit and cheek rings, red going white; the reins hang scorched over the rim -> out in the yard the witch-foe burns at her loom, and the ward-threads on it snap, curl and go to ash.
+// Nobody wears it and nobody is bound. Anchor: the glowing bit. Layers: yard, forge -> loom, foe, fire -> brazier -> him -> tongs, bit, reins -> fists.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), T = require('../parts_du3'), S2 = require('../parts_hx2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_witchs_bridle', { land: [420, 380] }), r = A.rng11(21);
-  const c = [540, 280], yaw = -40 * Math.PI / 180, pt = 9 * Math.PI / 180, rl = -7 * Math.PI / 180, k = 236;
-  const rotV = ([x, y, z]) => { const X = x * Math.cos(yaw) + z * Math.sin(yaw), Z = -x * Math.sin(yaw) + z * Math.cos(yaw), Y = y * Math.cos(pt) - Z * Math.sin(pt), D = y * Math.sin(pt) + Z * Math.cos(pt); return [X * Math.cos(rl) - Y * Math.sin(rl), X * Math.sin(rl) + Y * Math.cos(rl), D]; };
-  const pr = v => { const [X, Y, D] = rotV(v), s = 5.2 / (5.2 - D); return [c[0] + X * k * s, c[1] - Y * k * s, D]; };
-  const sub = (a, b) => a.map((v, i) => v - b[i]), add = (a, b, t = 1) => a.map((v, i) => v + b[i] * t), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), nz = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const AX = 0.76, AY = 0.98, AZ = 0.94, sf = (th, p) => [AX * Math.sin(th) * Math.cos(p), AY * Math.sin(p), AZ * Math.cos(th) * Math.cos(p)], gag = [0, -0.4, 0.55], items = [];
-  const Dp = (q, cl = true) => 'M' + q.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (cl ? 'Z' : '');
-  const rgb = v => `rgb(${v.map(e => Math.round(Math.max(0, Math.min(255, e)))).join(',')})`;
-  // a band: fn(t) gives a point on the surface; side = the direction its width runs; wd its width
-  const band = (fn, side, wd, n, { th = 0.035, closed = false, rv = [] } = {}) => { const pts = Array.from({ length: n + 1 }, (_, i) => fn(i / n)), out = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], tn = nz(sub(b, a)), sd = nz(side(i / n, p)); let N = nz(cross(tn, sd)); if (dot(N, p) < 0) N = N.map(v => -v); return { p, sd, N, w: typeof wd === 'function' ? wd(i / n) : wd }; });
-    for (let i = 0; i < n; i++) { const a = out[i], b = out[i + 1], cn = (o, s, inn) => add(add(o.p, o.sd, s * o.w / 2), o.N, inn ? -th : 0), Oq = [cn(a, -1), cn(b, -1), cn(b, 1), cn(a, 1)], Iq = [cn(a, -1, 1), cn(b, -1, 1), cn(b, 1, 1), cn(a, 1, 1)], m = add(a.p, b.p).map(v => v / 2), nv = rotV(a.N), view = nv[2] - rotV(m)[2] * 0 + 0, facing = nv[2] > -rotV(m)[2] * 0.0 ? nv[2] + (nv[0] * -rotV(m)[0] + nv[1] * -rotV(m)[1]) * 0.19 > 0 : false;
-      items.push({ d: rotV(m)[2] + (facing ? 0.01 : -0.01), draw: () => { const qF = (facing ? Oq : Iq).map(pr), qB = (facing ? Iq : Oq).map(pr), dg = Math.hypot(...sub(m, gag)), hot = Math.max(0, 1 - dg / 1.45), key = Math.max(0, dot(nv, nz([-0.55, 0.62, 0.56]))), v = facing ? 34 + 118 * Math.pow(key, 1.1) : 20, col = facing ? [v * 0.98, v, v * 1.05] : [v + 225 * Math.pow(hot, 1.25), v + 92 * Math.pow(hot, 1.7), v + 26 * hot * hot];
-        for (const e of [[0, 1], [2, 3]]) { const eq = [qF[e[0]], qF[e[1]], qB[e[1]], qB[e[0]]]; C.raw(`<path d="${Dp(eq)}" fill="${facing ? rgb([30 + 110 * hot, 28 + 40 * hot, 28]) : '#0e0c0b'}" stroke="${facing ? rgb([30 + 110 * hot, 28 + 40 * hot, 28]) : '#0e0c0b'}" stroke-width="1.2"/>`); }
-        C.raw(`<path d="${Dp(qF)}" fill="${rgb(col)}" stroke="${rgb(col)}" stroke-width="1.2"/>`);
-        // pitting and forge scale, then the worn bright edge and the ink edge
-        for (let j = 0; j < 3; j++) { const s = r(), t = r(), g0 = A.lerp2(A.lerp2(qF[0], qF[1], s), A.lerp2(qF[3], qF[2], s), 0.12 + t * 0.76), R = 0.8 + r() * r() * 3.4; C.raw(`<ellipse cx="${f(g0[0])}" cy="${f(g0[1])}" rx="${f(R)}" ry="${f(R * 0.7)}" fill="${facing ? (r() < 0.3 ? '#7a4a2a' : '#16171a') : '#120703'}" opacity="0.55"/>`); }
-        C.raw(`<path d="M${qF[0].slice(0, 2).map(f)}L${qF[1].slice(0, 2).map(f)}M${qF[3].slice(0, 2).map(f)}L${qF[2].slice(0, 2).map(f)}" stroke="#08080a" stroke-width="2.6"/><path d="M${qF[3].slice(0, 2).map(f)}L${qF[2].slice(0, 2).map(f)}" stroke="${facing ? '#e4eaf0' : '#ffb868'}" stroke-width="1.3" opacity="${f(facing ? 0.25 + 0.6 * key : 0.7 * hot)}" transform="translate(0.6,1.8)"/>`); } }); }
-    for (const t of rv) { const o = out[Math.round(t * n)], q = add(o.p, o.N, 0.03), nv = rotV(o.N); if (nv[2] > 0.05) items.push({ d: rotV(q)[2] + 0.05, draw: () => A.rivet(C, pr(q), 6.6, '#6a7078') }); } return out; };
-  const up = () => [0, 1, 0], T2 = Math.PI * 2, pB = 0.36, pM = -0.42;
-  band(t => sf(t * T2, pB), up, 0.125, 64, { rv: [0, 0.21, 0.79] });                                         // brow
-  band(t => sf(t * T2, pM), up, 0.15, 64, { rv: [0.02, 0.21, 0.79, 0.98] });                                  // cheeks and mouth
-  band(t => { const p = pB + (pM - pB) * t, b = sf(0, p), nb = Math.sin(Math.PI * Math.min(1, t * 1.12)); return [0, b[1], b[2] + 0.2 * Math.pow(nb, 1.4) * (0.4 + t)]; }, () => [1, 0, 0], t => 0.11 + 0.07 * Math.sin(Math.PI * t), 18);   // nose strip
-  band(t => { const p = pB + t * (Math.PI - pB + 0.75); return p < Math.PI + 0.3 ? [0, AY * Math.sin(p), AZ * Math.cos(p)] : (e => [0, AY * Math.sin(Math.PI + 0.3) - e * 1.3, -0.9 + e * 0.42])(p - Math.PI - 0.3); }, () => [1, 0, 0], 0.12, 44);   // crown to nape
-  for (const s of [-1, 1]) band(t => { const p = Math.PI / 2 + (-0.98 - Math.PI / 2) * t; return [s * AX * Math.cos(Math.max(-0.75, p)) * 1.01, p < -0.75 ? AY * Math.sin(-0.75) + (p + 0.75) * 0.9 : AY * Math.sin(p), -0.06]; }, () => [0, 0, 1], 0.115, 40, { rv: [0.02] });   // sides, crown to collar
-  band(t => [0.585 * Math.sin(t * T2), -0.905, 0.64 * Math.cos(t * T2) - 0.06], up, 0.14, 60, { rv: [0.06, 0.94] });   // the collar
-  // ---- the gag-plate: riveted inside the mouth band, running back and a little down over where the tongue lies, spiked below
-  { const y0 = AY * Math.sin(pM) + 0.03, z0 = AZ * Math.cos(pM), P0 = [[-0.17, y0, z0], [0.17, y0, z0], [0.15, y0 + 0.05, z0 - 0.3], [0.09, y0 + 0.02, z0 - 0.56], [-0.09, y0 + 0.02, z0 - 0.56], [-0.15, y0 + 0.05, z0 - 0.3]];
-    items.push({ d: rotV([0, y0, z0 - 0.28])[2], draw: () => { const q = P0.map(pr), m = A.cen(q); A.halo(C, m, 230, 1, '#ff6a20'); A.halo(C, m, 110, 1, '#ffa040'); const id = 'gg' + C.id_(); C.def(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(q[0][0])}" y1="${f(q[0][1])}" x2="${f(q[3][0])}" y2="${f(q[3][1])}"><stop offset="0" stop-color="#e2581a"/><stop offset="0.45" stop-color="#ff9a3a"/><stop offset="0.8" stop-color="#ffe09a"/><stop offset="1" stop-color="#ffb450"/></linearGradient>`);
-      for (const [x, z] of [[-0.06, z0 - 0.36], [0.07, z0 - 0.42], [0, z0 - 0.5]]) { const a = pr([x - 0.03, y0 + 0.02, z]), b = pr([x + 0.03, y0 + 0.02, z]), t = pr([x, y0 - 0.15, z]); C.raw(`<path d="${Dp([a, b, t])}" fill="#d8561a" stroke="#4a1606" stroke-width="1.6"/>`); }
-      C.raw(`<path d="${Dp(q.map(p => [p[0], p[1] + 7]))}" fill="#7a2a0a" stroke="#2a0c04" stroke-width="2"/><path d="${Dp(q)}" fill="url(#${id})" stroke="#4a1606" stroke-width="2.4"/><path d="M${pr([-0.1, y0 + 0.05, z0 - 0.12]).slice(0, 2).map(f)}L${pr([-0.06, y0 + 0.04, z0 - 0.48]).slice(0, 2).map(f)}" stroke="#fff2c8" stroke-width="3" opacity="0.8" stroke-linecap="round"/>`); } }); }
-  // ---- strap hinges on the near side, on the mouth band and the collar: leaves either side, three real knuckles and a pin
-  const hinge = (th, y, R, hgt) => { const at = (t, dy) => R(t, y + dy), Nn = nz([Math.sin(th) / AX, 0, Math.cos(th) / AZ]); items.push({ d: rotV(at(th, 0))[2] + 0.06, draw: () => { for (const [a, b] of [[-0.3, -0.05], [0.05, 0.3]]) { const q = [at(th + a, -hgt * 0.32), at(th + b, -hgt * 0.45), at(th + b, hgt * 0.45), at(th + a, hgt * 0.32)].map(v => pr(add(v, Nn, 0.03))); C.cel(Dp(q), '#5c626a', { w: 2.4, tone: 0.2, hatch: 0, rough: false }); const m = A.lerp2(q[0], q[3], 0.5), m2 = A.lerp2(q[1], q[2], 0.5); A.rivet(C, A.lerp2(m, m2, 0.3), 3.6, '#8a9098'); }
-      const a = pr(add(at(th, hgt * 0.62), Nn, 0.06)), b = pr(add(at(th, -hgt * 0.62), Nn, 0.06)); C.raw(`<path d="M${a.slice(0, 2).map(f)}L${b.slice(0, 2).map(f)}" stroke="#08080a" stroke-width="7"/><path d="M${a.slice(0, 2).map(f)}L${b.slice(0, 2).map(f)}" stroke="#aab2ba" stroke-width="3.6"/>`); for (const t of [0.2, 0.5, 0.8]) { const p = A.lerp2(a, b, t), q = A.lerp2(a, b, t + 0.01), L = Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.24, an = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; C.raw(`<g transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(an - 90)})"><rect x="-9" y="${f(-L / 2)}" width="18" height="${f(L)}" rx="3" fill="#4a5058" stroke="#08080a" stroke-width="2.4"/><rect x="-5.6" y="${f(-L / 2 + 2)}" width="4.6" height="${f(L - 4)}" fill="#c4ccd4" opacity="0.8"/></g>`); } } }); };
-  hinge(0.98, AY * Math.sin(pM), (t, y) => [AX * Math.cos(pM) * Math.sin(t), y, AZ * Math.cos(pM) * Math.cos(t)], 0.15);
-  // ---- hasp and staple on the collar toward the back, the padlock hanging open from it, a tail of chain
-  { const h3 = t => [0.585 * Math.sin(t), -0.905, 0.64 * Math.cos(t) - 0.06], N = nz([Math.sin(1.62), 0, Math.cos(1.62)]); items.push({ d: 2, draw: () => { const q = [[1.34, 0.05], [1.8, 0.035], [1.8, -0.035], [1.34, -0.05]].map(([t, y]) => pr(add([h3(t)[0], h3(t)[1] + y, h3(t)[2]], N, 0.045))); C.cel(Dp(q), '#646a72', { w: 2.6, tone: 0.2, hatch: 0, rough: false }); A.rivet(C, A.lerp2(A.lerp2(q[0], q[3], 0.5), A.lerp2(q[1], q[2], 0.5), 0.16), 4.4, '#8a9098');
-      const s0 = A.lerp2(A.lerp2(q[0], q[3], 0.5), A.lerp2(q[1], q[2], 0.5), 0.72); C.raw(`<ellipse cx="${f(s0[0])}" cy="${f(s0[1])}" rx="6" ry="9" fill="none" stroke="#08080a" stroke-width="7"/><ellipse cx="${f(s0[0])}" cy="${f(s0[1])}" rx="6" ry="9" fill="none" stroke="#b0b8c0" stroke-width="3.4"/>`);
-      const L = [s0[0] + 3, s0[1] + 6]; const shk = `M${f(L[0] + 14)},${f(L[1] + 20)}C${f(L[0] + 20)},${f(L[1] - 16)} ${f(L[0] - 18)},${f(L[1] - 18)} ${f(L[0] - 13)},${f(L[1] + 8)}`; C.raw(`<path d="${shk}" stroke="#08080a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="${shk}" stroke="#8e969e" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="${shk}" stroke="#eef2f6" stroke-width="1.4" fill="none" transform="translate(-1.4,-1)"/>`);
-      C.raw(`<g transform="translate(${f(L[0] + 3)},${f(L[1] + 40)}) rotate(9)">`); C.cel('M-23,-20Q0,-25 23,-20L25,12Q22,30 0,33Q-22,30 -25,12Z', '#565c64', { w: 3, tone: 0.3, hatch: 0.12, rough: false }); C.raw('<path d="M-18,-15Q0,-19 18,-15" stroke="#dfe6ec" stroke-width="2" fill="none" opacity="0.7"/><circle cx="0" cy="0" r="6" fill="#0a0a0c"/><path d="M-3,2L3,2L4.4,17L-4.4,17Z" fill="#0a0a0c"/>'); A.rivet(C, [-17, 14], 3); A.rivet(C, [17, 14], 3); C.raw('</g>');
-      const e = pr([0, -0.95, -0.7]), st = [q[1][0] + 34, q[1][1] - 4]; A.chainLinks(C, A.curve([[st[0] - 26, st[1] + 2], [st[0] + 10, st[1] + 34], [st[0] + 26, st[1] + 88], [st[0] + 16, st[1] + 128]], 60), { lk: 15, w: 5 }); } }); }
-  A.halo(C, pr(gag), 420, 0.5, '#e8641e');
-  items.sort((a, b) => a.d - b.d).forEach(o => o.draw());
-  // the heat over it: a few sparks and a thread of smoke going up through the crown
-  { const g0 = pr(gag); A.steamSoft(C, [[g0[0] + 6, g0[1] - 30], [g0[0] + 24, g0[1] - 120], [g0[0] + 4, g0[1] - 220], [g0[0] + 30, g0[1] - 330]], 13, { op: 0.16, curls: 1 }); for (let i = 0; i < 9; i++) A.fleck(C, [g0[0] + (r() - 0.5) * 130, g0[1] - 20 - r() * 190], 1.2 + r() * 1.8, [(r() - 0.5) * 0.5, -1], 3); }
+  const C = hy.card('pv_witchs_bridle', { land: [440, 380] }), G = Z.farrierForge(C), lit = '#ffb068'; for (const [x, y, a] of [[800, 96, -88], [880, 90, -94], [960, 98, -90], [1044, 92, -86]]) S2.horseshoe(C, [x, y], 26, { a, lit: '#ffc890', seed: x }); PV.fbar(C, [[760, 70], [920, 66], [1100, 70]], 12, { pal: Z.WD, t: 4 });
+  // the yard: the loom, and the foe alight at it
+  Z.wardLoom(C, [112, 416], 190, 300, { keep: 0.22 }); PV.halo(C, [246, 290], 190, 0.95, '#ff8a34');
+  const M = Y.foe(C, [[262, 428], [260, 362], [252, 298], [240, 236], [226, 198]], 0.56, -1, { L: [330, 160], lit: '#ffa050', eyes: 'wide', seed: 5, head: -12, rimW: 3.4, glow: 0.1 }); M.arm([228, 248], [172, 262], [150, 196], 'open'); M.arm([262, 254], [314, 236], [326, 170], 'open', true);
+  Z.burning(C, [[272, 420, 124, 38, 10], [280, 310, 100, 22, 16], [238, 350, 72, 16, 4], [256, 146, 74, 16, 14]], 6);
+  // him, close at the right
+  const s = 1.06, o = { at: [944, 540], scale: s, mirror: true }, T0 = [470, 150], h = [874, 420], u = [(h[0] - T0[0]) / 486, (h[1] - T0[1]) / 486], at = d => [T0[0] + u[0] * d, T0[1] + u[1] * d], R = Z.him(C, { torso: 10, head: 4 }, o, { n: at(410), f: at(306) }, { lit, dx: -5 }); R.put();
+  T.brazier(C, [452, 540], 246, 100, 680);
+  // the bridle, hanging as it would on a horse: far strap, crown, brow band, nose band, cheek straps, bit, reins
+  const x0 = 366, x1 = 556, cl = '#9a5c34', st = (q, w, e = {}) => Z.strap(C, q, w, Object.assign({ col: cl, seed: q[0][0] | 0 }, e));
+  st([[x1 + 4, 424], [580, 470], [598, 520], [604, 570], [612, 660]], 22, { seed: 6 }); st([[x0 - 4, 428], [334, 474], [312, 522], [306, 572], [300, 660]], 22, { seed: 4 });
+  st([[x1 - 6, 220], [576, 262], [574, 316], [560, 352]], 15, { burnt: 0.3 });   // the throat latch, loose
+  st([[x0 + 2, 398], [x0 - 2, 330], [x0 + 4, 250], [x0 + 26, 190], [T0[0] - 30, 158], [T0[0], 152], [T0[0] + 32, 158], [x1 - 24, 190], [x1 - 2, 250], [x1 + 2, 330], [x1 - 2, 398]], 24);
+  st([[x0 + 8, 226], [410, 248], [462, 256], [512, 248], [x1 - 6, 226]], 23); for (let i = 0; i < 5; i++) { const p = [402 + i * 30, 245 + 9 * Math.sin((i + 0.6) / 5 * 3.14)]; PV.rivet(C, p, 7, '#c8963c'); }
+  st([[x0, 330], [406, 358], [462, 368], [516, 358], [x1, 330]], 24, { burnt: 0 });
+  Z.buckle(C, [x0 + 1, 288], 94, 25); Z.buckle(C, [x1 + 1, 288], 86, 25);
+  const B0 = [x0, 424], A0 = [x1, 424]; Z.snaffle(C, [B0[0] + 26, B0[1] + 3], [A0[0] - 26, A0[1] + 3], [461, 440], 17); Z.bitRing(C, B0, 31, 1, { a: -8, w: 12 }); Z.bitRing(C, A0, 31, 1, { a: 6, w: 12 });
+  Z.tongs(C, [T0[0] - 6, T0[1] - 4], h, { t: 0.2, jaw: 17 });
+  T.cinders(C, [[330, 390, 5], [424, 400, 4, 3, 12], [640, 450, 4], [512, 412, 4, -3, 12]]);
+  R.over(['hand_f']); R.over(['hand_n']);
   return C.svg();
 };

@@ -1,46 +1,24 @@
 'use strict';
-// Iron Collar. OBJECT (still life): an open confession collar hanging from a chain.
-// Chain: a heavy neck collar of thick flat iron band hangs from a chain out of the frame top, the chain made fast at its
-// hinge -> the collar swung open on that hinge (three knuckles and a pin): one half hanging, the other half fallen open
-// -> its inside edge worn bright where it has rubbed necks, the outside dark and pitted with rust -> at the free ends a
-// hasp (a slotted plate on one, a staple on the other) and an open padlock hanging off the staple, its shackle up.
-// 3D: the collar seen from a little above (each half an arc of an ellipse, the band's height upright); where we see a
-// half's inside, the worn bright face shows; its outside the rust.
-// Layers: chain -> back faces of both halves -> front faces -> hinge -> hasp -> padlock.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), AL = require('../parts_al'), { hy, f, INK } = K;
+// Confessional (pv-b1, 2026-12-22; id pv_iron_collar). A dim church. In an oak confessional the Pursuivant sits in profile, hat on, his ear toward the pierced screen, quill on the open book -> beyond the screen a foe has come in by itself and leans close: eyes at the holes, finger ends through them -> what it says comes through as green breath and settles on his page as writing that still glows.
+// Its side stands open: no door, a curtain drawn back. Anchor: the breath from the screen to the page. Layers: nave, panelled back -> foe's side, foe, curtain -> screen, fingers -> him -> desk, book, breath -> fist, quill.
+const K = require('../r2kit'), PV = require('../parts_pv'), X = require('../parts_x1'), Y = require('../parts_x2'), Z = require('../parts_pv3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_iron_collar', { land: [600, 230] });
-  P.inkDefs(C);
-  let z = 4; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const c = [570, 330], R = 160, e = 0.5, Hb = 44, hinge = [c[0], c[1] - R * e];
-  // ---- the chain from the frame top down to the hinge: flat oval links, alternately face-on and edge-on
-  { const top = [hinge[0] + 6, -20], n = 5; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, p = A.lerp2(top, [hinge[0], hinge[1] - 28], t), a = Math.atan2(hinge[1] - top[1], hinge[0] - top[0]) * 180 / Math.PI;
-      if (i % 2 === 0) C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="26" ry="13" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})" fill="none" stroke="${INK}" stroke-width="12"/><ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="26" ry="13" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})" fill="none" stroke="#5a5e62" stroke-width="7"/><path d="M${f(p[0] - 14)},${f(p[1] - 10)}q10,-5 22,2" stroke="#c8ced4" stroke-width="2" fill="none" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})"/>`);
-      else C.raw(`<rect x="${f(p[0] - 28)}" y="${f(p[1] - 5)}" width="56" height="10" rx="5" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})" fill="#4a4e52" stroke="${INK}" stroke-width="2.4"/><path d="M${f(p[0] - 22)},${f(p[1] - 2)}L${f(p[0] + 22)},${f(p[1] - 2)}" stroke="#b8bec4" stroke-width="1.6" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})"/>`); } }
-  // ---- the two halves as flat bands on the ellipse; half B is turned open about the hinge
-  const E = (th, rot = 0) => { const p = [c[0] + R * Math.cos(th), c[1] + R * e * Math.sin(th)], r = rot * Math.PI / 180, x = p[0] - hinge[0], y = p[1] - hinge[1]; return [hinge[0] + x * Math.cos(r) - y * Math.sin(r), hinge[1] + x * Math.sin(r) + y * Math.cos(r)]; };
-  const seg = (a0, a1, rot, front) => { const pts = []; for (let i = 0; i <= 24; i++) { const th = a0 + (a1 - a0) * i / 24; if ((Math.sin(th) > 0) === front) pts.push(th); } return pts; };
-  const band = (ths, rot, front) => { if (ths.length < 2) return; const topE = ths.map(t => { const p = E(t, rot); return [p[0], p[1] - Hb / 2]; }), botE = ths.map(t => { const p = E(t, rot); return [p[0], p[1] + Hb / 2]; });
-    const d = 'M' + [...topE, ...botE.reverse()].map(p => f(p[0]) + ',' + f(p[1])).join('L') + 'Z';
-    if (front) { C.raw(`<path d="${d}" fill="#3a2a22" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`);
-      for (let i = 0; i < 14; i++) { const t = ths[Math.floor(rnd() * ths.length)], p = E(t, rot); C.raw(`<circle cx="${f(p[0] + (rnd() - 0.5) * 10)}" cy="${f(p[1] + (rnd() - 0.5) * Hb * 0.7)}" r="${f(1.5 + rnd() * 3)}" fill="${rnd() < 0.5 ? '#8a4a24' : '#1a120e'}" opacity="0.8"/>`); }
-      C.raw(`<path d="M${topE.map(p => f(p[0]) + ',' + f(p[1])).join('L')}" stroke="#a8724a" stroke-width="2.4" fill="none" opacity="0.7"/>`); }
-    else { C.raw(`<path d="${d}" fill="#8a9096" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`);
-      C.raw(`<path d="M${topE.map(p => f(p[0]) + ',' + f(p[1] + 6)).join('L')}" stroke="#eef2f4" stroke-width="4" fill="none" opacity="0.8"/><path d="M${botE.slice().reverse().map(p => f(p[0]) + ',' + f(p[1] - 8)).join('L')}" stroke="#4a4e52" stroke-width="3" fill="none" opacity="0.6"/>`); } };
-  const A0 = -Math.PI / 2, A1 = Math.PI / 2 - 0.08, B0 = Math.PI / 2 + 0.08, B1 = Math.PI * 1.5, rotA = -10, rotB = 10;
-  // back faces (inside, worn bright) first, then the fronts (outside, rust)
-  band(seg(A0, A1, rotA, false), rotA, false); band(seg(B0, B1, rotB, false), rotB, false);
-  band(seg(A0, A1, rotA, true), rotA, true); band(seg(B0, B1, rotB, true), rotB, true);
-  // the band's thickness along the visible top edge of each half (a thin lit lip)
-  // ---- the hinge: three knuckles on a pin
-  for (let i = 0; i < 3; i++) { const y0 = hinge[1] - Hb / 2 + i * (Hb / 3); AL.tube(C, [[hinge[0], y0 + 1], [hinge[0], y0 + Hb / 3 - 1]], 18, 18, { col: i % 2 ? '#4a4e52' : '#5a5e62', dark: '#1a1c1e', lite: '#b8bec4', spec: '#ffffff', lx: 1, w: 2.2, cap: 'butt' }); }
-  A.rivet(C, [hinge[0], hinge[1] - Hb / 2 - 4], 5); A.rivet(C, [hinge[0], hinge[1] + Hb / 2 + 4], 5);
-  // ---- the hasp: a slotted plate on half A's free end, a staple on half B's; the open padlock hanging off the staple
-  const fa = E(A1, rotA), fb = E(B0, rotB);
-  A.fbar(C, [[fa[0] + 4, fa[1] - 4], [fa[0] - 30, fa[1] + 4]], 22, { pal: A.PAL.iron, t: 4 }); C.raw(`<rect x="${f(fa[0] - 24)}" y="${f(fa[1] - 3)}" width="16" height="7" fill="#0a0a0a"/>`);
-  C.raw(`<path d="M${f(fb[0] - 8)},${f(fb[1] + 4)}q8,-18 18,0" stroke="${INK}" stroke-width="7" fill="none"/><path d="M${f(fb[0] - 8)},${f(fb[1] + 4)}q8,-18 18,0" stroke="#8a9096" stroke-width="4" fill="none"/>`);
-  { const lk = [fb[0] + 1, fb[1] + 46]; C.raw(`<path d="M${f(lk[0] - 10)},${f(lk[1] - 18)}L${f(lk[0] - 10)},${f(lk[1] - 40)}A12,12 0 0 1 ${f(lk[0] + 14)},${f(lk[1] - 40)}L${f(lk[0] + 14)},${f(lk[1] - 30)}" stroke="${INK}" stroke-width="8" fill="none"/><path d="M${f(lk[0] - 10)},${f(lk[1] - 18)}L${f(lk[0] - 10)},${f(lk[1] - 40)}A12,12 0 0 1 ${f(lk[0] + 14)},${f(lk[1] - 40)}L${f(lk[0] + 14)},${f(lk[1] - 30)}" stroke="#9aa0a6" stroke-width="4.5" fill="none"/>`);
-    C.raw(`<path d="M${f(lk[0] - 20)},${f(lk[1] - 20)}L${f(lk[0] + 22)},${f(lk[1] - 20)}L${f(lk[0] + 20)},${f(lk[1] + 18)}Q${f(lk[0])},${f(lk[1] + 26)} ${f(lk[0] - 18)},${f(lk[1] + 18)}Z" fill="#5a4a2a" stroke="${INK}" stroke-width="2.6"/><circle cx="${f(lk[0])}" cy="${f(lk[1] + 2)}" r="4" fill="#0a0a0a"/><path d="M${f(lk[0])},${f(lk[1] + 4)}l0,8" stroke="#0a0a0a" stroke-width="2.4"/><path d="M${f(lk[0] - 16)},${f(lk[1] - 16)}L${f(lk[0] + 16)},${f(lk[1] - 16)}" stroke="#c8a860" stroke-width="2" opacity="0.7"/>`); }
-  A.log('pv_iron_collar', `hinge ${hinge.map(Math.round)} fa ${fa.map(Math.round)} fb ${fb.map(Math.round)}`);
+  const C = hy.card('pv_iron_collar', { land: [560, 260] }), G = Z.confessional(C), lit = '#ffd8a0', gr = '#8fe8c0', { P, H, c } = G; G.back(); Z.taperLit(C, [548, 250], 48, 19, { glow: 240 });
+  // the penitent's side: its own back wall in the green light, the curtain drawn back at the right
+  { const a = P(1.36, 0, 2.3), b = P(3.4, 2.2, 2.3); C.raw(`<rect x="${a[0]}" y="-10" width="700" height="640" fill="${Z.rg(C, [930, 220], 460, [[0, '#8ce0b8'], [0.5, '#3c7c66'], [1, '#08110f']])}"/>`); for (let i = 0; i < 9; i++) X.line(C, [[620 + i * 66, -10], [620 + i * 66, 640]], 4, '#0a1a16', 0.8); }
+  const M = Y.foe(C, [[1044, 800], [1038, 660], [1008, 510], [936, 396], [858, 330]], 1.24, -1, { L: [900, 120], lit: gr, eyes: 'none', seed: 5, head: -6, glow: 0.2 });
+  G.screen();
+  // its eyes at two holes, and finger ends hooked through two more
+  for (const [i, j, k] of [[1, 1, 1.35], [2, 1, 1.2]]) { const p = H(i, j); PV.halo(C, p, 60, 0.9, '#ffd890'); C.raw(`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${10 * k}" ry="${12.5 * k}" fill="#fff4c8"/>`); }
+  Z.fingerHook(C, H(1, 2), 1.25, 2, { a: 8 }); Z.fingerHook(C, H(0, 2), 1.4, 2, { a: 8 });
+  Z.drawnCurtain(C, [1030, 1180, -20], [1112, 300], 640, { side: 1, lite: '#b8d0a0' });
+  const s = 0.95, o = { at: [312, 514], scale: s }, R = Z.him(C, { torso: 12, head: 8, thigh_n: -78, thigh_f: -82, shin_n: 80, shin_f: 84 }, o, { n: [532, 392], f: [436, 436] }, { lit }); R.put();
+  // the desk and the book
+  const q = [[430, 488], [900, 500], [760, 428], [396, 424]]; X.body(C, 'M' + q.map(p => p.join(',')).join('L') + 'Z', { col: '#8a5c38', dark: '#1a0f08', lite: '#ffd49a', w: 5 }); PV.fbar(C, [[426, 498], [660, 504], [902, 510]], 26, { pal: Z.WD, t: 9, grain: 8 });
+  const B = Z.book3(C, [562, 482], [122, 3], [-6, -98], [0, -20], {}); for (const sd of [-1, 1]) Z.script(C, (u, v) => B(sd, sd > 0 ? u : 1 - u, v), { rows: 6, h: 0.05, u0: 0.12, u1: 0.9, v0: 0.08, v1: 0.92, step: 0.022, col: sd > 0 ? '#0c6a4c' : '#3a2414', glow: sd > 0 ? '#7fffd0' : null, seed: 4 + sd });
+  // the breath, out at the holes beside its mouth, down on to the page
+  for (const [p, e, w] of [[H(3, 1), [608, 404], 8], [H(2, 2), [640, 430], 11], [H(3, 2), [664, 450], 8]]) PV.steamJet(C, [p, [p[0] - 34, p[1] - 6], [(p[0] + e[0]) / 2 - 24, (p[1] + e[1]) / 2 - 26], [e[0] + 8, e[1] - 34], e], w, w * 2.2, { op: 0.8, col: '#a8ffdc', cool: '#3ca880', hot: '#e8fff4', seed: 3 + w, licks: [[0.35, 44, -18], [0.6, 40, -10]] });
+  PV.halo(C, [650, 430], 90, 0.4, '#7fffd0');
+  const g = R.fistAt('n'); Y.plume(C, [g[0] + 4, g[1] + 4], -112, 128, 13, '#f0e8d4', { seed: 5 }); X.line(C, [[574, 432], [g[0] + 4, g[1] + 4]], 5, '#2a1c12'); X.line(C, [[572, 431], [g[0] + 2, g[1] + 4]], 2, '#f0e8d4'); R.over(['forearm_n', 'hand_n']); R.over(['hand_f']);
   return C.svg();
 };
