@@ -20,3 +20,10 @@
 - A fist closed on top of an upright peg, or a tool held level at the lap, reads crude: lift the tool overhead. A chain's loose tail goes nowhere near his lap: stop it two links past the fist.
 - Second try (no foe near a chain or wire): hedgeBank + rabbitSnare; bigCuff (two jaws, 'back' / 'front') on greatSword k 2.75, chain to a fist at the frame edge (take the fist's real place from R.bbox('hand_n')). A bare-looking hand with red bands at the wrist = a bound wrist: grey glove, stitched cuff.
 - Fix round 2: thin wire must be dark and thick (15 px with its ink, on pale mud) to live at 117 px; three drops at most; its tail bends down to a low tie on the peg (straight = a magnifying glass). `hopTrack` = rabbit prints.
+
+## Batch du-b1, 2026-12-22: parts_du3.js
+- Places: guardroom, waterStairs, lists (tournament), marketSquare, sickRoom + sill, barberBack, bathHouse, duelGround; feastHall and hall from others. Things: brazier (coals), hotBlade, goblet, bowl, leech, through (point out of a back), pinch (cloth round a hilt), gapArmour + gapBlade, burstSeam, curtain + redPool (a pour), bloodFan (a fling), drip.
+- Stances used: full lunge mirrored; leaning back, arm down a blade; cup flung high; forearm along a sill; bowl shoved forward; close face; backing down steps behind a buckler; leap with both hands; low rising thrust; run past, blade swept back.
+- Blood: wetMass with tear over 10 reads as raw meat or a sausage, and one thick pour as a red leg. Fling = `bloodFan` (smooth tongues to a point); pour = `curtain` (joined at the top, ropes of unequal length). A lens-shaped wound under a hood = a grinning mouth: slope it.
+- Folds drawn as lit rays all round a hilt = a spider: only below and behind it. bareArm's `at(t)` is NaN for t < 0, so a cuff there vanishes without a warning.
+- After fit, read the "arms" shortfall in /tmp/du.log before drawing the rapier: 65 px short left it hanging in the air. Blade swept back with the far arm out is now used in three cards here (full_letting, drain_the_bowl, fall_back_in_guard): rest it.

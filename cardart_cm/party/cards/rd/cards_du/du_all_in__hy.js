@@ -8,7 +8,7 @@ module.exports = () => {
   const M = Y.foe(C, [[884, 600], [856, 500], [822, 400], [786, 306], [756, 236]], 0.98, -1, { L, lit, eyes: 'wide', seed: 5, head: 4, rimW: 4, glow: 0.2, wind: 0.2 });
   const w = [946, 160]; M.sword([836, 320], [930, 262], w, -122, 236, 12);
   T.through(C, P(206), a, 158); T.pinch(C, P(44), a, 74); 
-  M.arm([800, 372], [832, 462], [804, 536], 'open');
+  M.arm([806, 372], [884, 470], [974, 446], 'open');
   const o = { at: [372, 392], scale: 0.98, rot: 0, hide: ['rapier', 'dagger'] }; U.feetShadow(C, [78, 560], 600);
   const R = U.fit(C, 'duelist', { torso: 40, head: -26, cape: 48, sash: 40 }, o, { n: g, f: [196, 300], feet: { n: [566, 570], f: [96, 570] }, heel: { f: 22 } }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: '#ffe2b0' });
   U.rapier(C, g, a, 60, { k: 1.25, part: 'hilt' }); R.top(['hand_n']);

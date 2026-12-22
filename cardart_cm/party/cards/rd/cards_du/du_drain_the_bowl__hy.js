@@ -1,36 +1,17 @@
 'use strict';
-// Drain the Bowl. Chain: the foe reels with its chest cut open -> the duelist holds the bleeding bowl (the card's
-// own) out under the cut by its handle -> the foe's blood drains out of it in one stream into the bowl,
-// which brims red (Consume its Bleed) -> emptied, the foe reels (Damage per stack), and the full bowl is the
-// blood the hurt hero will have back (Heal per stack).
-// Anchor: his fist (rig grip) on the bowl's near handle. The foe is placed FROM the bowl (D.foeTo: its chest over the
-// bowl's middle); the wound is ON its body (D.onFoe); the blood fills the bowl's traced inside face and the stream
-// lands on it. Layers: foe, wound, bowl, blood face, hero (fist over the handle), stream, landing.
-const K = require('../r2kit'), P = require('../r2parts'), D = require('../parts_du'), { hy, f, poly } = K;
+// Drain the Bowl (batch du-b1, 2026-12-22). A barber's back room under one lamp. The foe has thrust at his head; he has shoved a plain white bowl up under its sword arm, so the blade goes by over his shoulder -> the same turn of his body has drawn his own edge across that arm -> the blood comes down out of the sleeve in one sheet, into the bowl.
+// Anchor: the bowl under the opened arm. Layers: room -> foe -> bowl back, blood -> foe's arm, sword -> bowl front -> him, blade.
+const K = require('../r2kit'), PV = require('../parts_pv'), U = require('../parts_du2'), Y = require('../parts_x2'), T = require('../parts_du3'), { hy } = K;
 module.exports = () => {
-  const C = hy.card('du_drain_the_bowl', { land: [700, 380] });
-  const pose = { torso: 10, head: 10, upperarm_n: 0, forearm_n: -30, hand_n: 0, upperarm_f: -100, forearm_f: 0, thigh_n: -80, shin_n: 110, thigh_f: 30, shin_f: 30, cape: -40 };
-  const O = { at: [300, 490], scale: 1.02, hide: ['rapier', 'dagger'] }, R = hy.heroProbe(C, 'duelist', pose, Object.assign({ hand: 'hand_n' }, O));
-  const G = D.grip(R);
-  // the bowl: its near handle in his fist, the bowl held level out in front of him
-  const id = 'du_drain_the_bowl', gI = [250, 150], eI = [500, 190], s = 0.15, Lh = Math.hypot(eI[0] - gI[0], eI[1] - gI[1]) * s;
-  const off = -G.ang - 2 + 0;   // the handle's line run level
-  const at = q => P.pinAt(gI, G.g, G.ang + off - D.deg([eI[0] - gI[0], eI[1] - gI[1]]), s, q);
-  const face = D.feats(id).regions.inside.map(at), rimC = at([1160, 215]);
-  // the foe reeling, the deep cut across its chest above the bowl
-  const F = D.foeTo(C, 'recoil', m => [m.chest[0] - 8, m.chest[1]], [rimC[0] - 10, rimC[1] - 98]);
-  P.ground(C, 290, 190); P.ground(C, F.outline[0][0] + 90, 160);
-  const wound = D.onFoe(F, F.chest[1], 0.4);   // on its body
-  D.gash(C, [[wound[0] - 26, wound[1] - 10], wound, [wound[0] + 30, wound[1] + 6]], 14, { well: false });
-  K.lit(C, () => { D.hold(C, R, 'n', id, gI, eI, Lh, { off });
-    // the bowl's inside brimming with the drained blood: the blood fills the bowl's own traced inside face
-    // (trace/du_drain_the_bowl.json), so it lies in the rim and tilts with it
-    D.bloodFace(C, face);
-    R.draw(); });
-  // the stream: from the wound straight down into the bowl, one unbroken thread, and its ripples where it lands
-  const ys = D.crossX(face, wound[0] - 4), land = [wound[0] - 4, ys.length > 1 ? (ys[0] + ys[ys.length - 1]) / 2 : rimC[1] - 4];   // on the blood, under the wound
-  D.pour(C, [[wound[0] - 4, wound[1] + 4], [wound[0] - 6, wound[1] + 40], [land[0] + 1, (wound[1] + land[1]) / 2 + 20], land], 13, 7, { drops: 2 });
-  D.landing(C, land, { w: 32 });
-  for (const [dx, dy, r] of [[-16, -14, 4], [18, -18, 3.5], [-26, -4, 3]]) P.bloodDrop(C, [land[0] + dx, land[1] + dy], r);
-  return C.svg();
+  const C = hy.card('du_drain_the_bowl', { land: [660, 300] }), L = [560, 60], lit = '#ffd8a0'; T.barberBack(C);
+  const M = Y.foe(C, [[978, 604], [970, 500], [948, 400], [910, 306], [872, 250]], 0.92, -1, { L, lit, eyes: 'wide', seed: 6, head: 0, rimW: 4, glow: 0.12, wind: 0.2 });
+  M.arm([944, 336], [1030, 400], [1060, 320], 'open', true);
+  const o = { at: [378, 356], scale: 0.96, hide: ['rapier', 'dagger'] }, bc = [606, 322], bf = [516, 318], g = [440, 336];
+  T.bowl(C, bc, 104, 74, -6, { part: 'back' });
+  M.sword([896, 340], [766, 252], [640, 166], -138, 268, 12);
+  T.redPool(C, [606, 324], 74, { crown: 1.5, e: 0.22, n: 11, big: 0.62, seed: 6 }); T.curtain(C, [660, 204], [712, 232], 324, { n: 4, seed: 6, drift: -50, narrow: 0.9, join: 0.5, w: 1.3 }); U.rent(C, [[650, 190], [686, 210], [724, 232]], 6, [], { seed: 4, lit: '#ffb890' });
+  T.bowl(C, bc, 104, 74, -6, { part: 'front' });
+  U.feetShadow(C, [252, 500], 602); const R = U.fit(C, 'duelist', { torso: 8, head: 4, cape: 36, sash: 24 }, o, { n: bf, f: [238, 246], feet: { n: [504, 572], f: [250, 572] } });
+  U.rapier(C, [238, 246], -64, 236, { k: 1.05, wet: [0.5, 0.96] }); K.lit(C, () => R.draw(), { dx: 5, dy: 5, rim: '#ffd8a0' }); R.top(['hand_f']); R.top(['hand_n']);
+  PV.flipCard(C); return C.svg();
 };
