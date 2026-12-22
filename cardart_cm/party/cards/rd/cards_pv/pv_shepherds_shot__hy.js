@@ -13,7 +13,7 @@ module.exports = () => {
   const X = A.bowman(C, Q, o, b3), m = X.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], cr = A.crossings(M.outline, m, u), e0 = cr[0], e1 = cr[cr.length - 1];
   A.log('pv_shepherds_shot', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} deg ${dg} m ${m.map(Math.round)} cr ${cr.map(Math.round)} out ${P1(e1).map(Math.round)}`);
   C.raw(`<ellipse cx="190" cy="600" rx="110" ry="12" fill="#000" opacity="0.55" filter="url(#soft)"/>`);
-  const V = hy.heroProbe(C, 'vessel', A.vesselPose(-13, 8, { un: -20, fn: 92, uf: -34, ff: -36 }), { at: [190, 386], scale: 0.69 }); V.draw();
+  const V = hy.heroProbe(C, 'vessel', A.vesselPose(-13, 8, { un: -20, fn: 92, uf: -34, ff: -36 }), { at: [190, 386], scale: 0.69, hide: ['sleeve_n', 'sleeve_f'] }); V.draw();
   A.arcStreak(C, [P1(8), P1((e0 - 90) / 2), P1(e0 - 90)], 2, 9, { col: '#fff2c8' });
   C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e1 + 78), u, e1 - e0 + 78 + 108, { w: 16, head: 'heavy', vane: ['#fff0cc', '#d8b888'] }); C.raw('</g>');
   A.cloak(C, F); A.pierce(C, P1(e0 + 26), u, 0.7, { runs: [[0, 60], [-9, 34]], lit, seed: 5 });

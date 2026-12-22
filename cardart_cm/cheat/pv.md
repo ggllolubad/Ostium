@@ -155,3 +155,16 @@ party/cards/rd/parts_pv.js (`A`) unless another file is named. The previous long
 - A row of foes and a cheek shot: standing, his line runs through their heads. Kneel him and set the row further back, so the line meets the breasts.
 - Prone: rot 88, thigh_n -16, thigh_f 4, shins 4-8; a drawn-up knee throws a leg into the air. Shadow under him, two rows of grass over the coat.
 - Scabs drawn orange read as embers; a rag with many points reads as a jellyfish (one hanging corner); translucent trees overlap in lenses (group opacity).
+## 11. Repairs, third batch, 2026-12-21 (cleansing_rain, recant, scald_the_line, searching_gaze, shepherds_shot, siege_engine, silence_the_caster, stripped_bare, tinder, witness_against_it, pavise, silvered_quarrel, name_the_witch)
+- THE VESSEL'S ARMS: his long hanging sleeves are bones of their own and read as loose tubes in any bent pose. `A.vesselPose(t, h, { un, fn, uf, ff })` with
+  `hide: ['sleeve_n', 'sleeve_f']`: his own forearms and hands read at once. Mirrored works.
+- THE WARD, one look for every card: `A.wardEgg(C, c, rx, ry, { open: [from, to] })` (a pale blue shell round the foe, broken on one side), `A.wardPlates` (its flying pieces),
+  `A.wardStream` (its light pouring to someone). Cracks stay on the shell, never across the foe; a jagged closing edge drawn over the foe reads as wire.
+- THE WRIT: `A.writ(C, fist, w, h)` (scrawl, rolled foot, seal); at: 0.9 or 0.3 keeps the arm clear of the sheet; the fist drawn over it with figDraw (armUp washes it out).
+- MORE: `hauberk` (mail shirt off its wearer), `steamCloud` (torn wisps: over 0.85 op it still shows what is behind), `waterFlask`, `wetRuns`, `tinderbox`, `flintStone`, `fireSteel`,
+  `cartWheel`, `gabion`; sleeve / cloak hands take hand: 'point'. waterSheet has jag (0.1 = smooth edges; the default scallops a short pour).
+- PLACES: `crag`, `village`, `sheepfold`, `siegeField`, `hall`, `shore` (one card each so far).
+- Townsfolk = cloak with eyes 'none' and a col0 of their own (brown, grey, russet): they part from each other and from the foe by colour.
+- A dark foe in a dark room: put a light halo BEHIND it, do not lighten its cloth (a lighter cloak takes the wall's colour and looks see-through).
+- Ironwork on a hood: lay it in the hood's frame (`cloakAt(...).H`), away from the hood's outline (a strap along the outline becomes a hoop).
+- A named head (silver, bodkin) must be out in the open, a hand short of the foe or through it, never buried.

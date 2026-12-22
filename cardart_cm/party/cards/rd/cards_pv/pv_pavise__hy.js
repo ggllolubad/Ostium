@@ -1,5 +1,5 @@
 'use strict';
-// Pavise. Chain: the Pursuivant crouched low on his near knee behind his pavise, only his hat, eyes and the bow over its
+// Pavise (repair 2026-12-21: bow3, a real place, draped foes). On a palisade's platform at sundown. Chain: the Pursuivant crouched low on his near knee behind his pavise, only his hat, eyes and the bow over its
 // rim -> the tall shield planted in the mud before him (its prop stick behind, its foot in the mud), its painted face to
 // the foes -> it has taken the blow: a foe's cleaver is bitten deep into its face and stuck there (Block) -> his spanned
 // bow (bolt loaded) lies on its top edge, his fist round the stock, aimed at the foes coming on at the right.
@@ -21,13 +21,13 @@ module.exports = () => {
   const o0 = { at: [330, 400], scale: s, skip: [A.RUN.pavise, A.RUN.guige] };
   const P0 = A.hero(C, base, o0), kneeB = Math.max(...P0.pts('shin_n').map(q => q[1]));
   const o = Object.assign({}, o0, { at: [330, 400 + (floorY - 2 - kneeB)] });
-  const R0 = A.hero(C, base, o), hj = R0.J('head'), cheek = [hj[0] + 22 * s, hj[1] - 40 * s];
+  const R0 = A.hero(C, base, o), hj = R0.J('head'), cheek = [hj[0] + 14 * s, hj[1] - 20 * s];
   const Q = A.aim(C, base, o, { butt: cheek, deg: 3, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
   const B = Q.B, R = Q.R;
-  S.floorFade(C, 470, { col: '#4a3a2a', op: 0.9, band: 100 });
+  A.palisade(C, { seed: 12, top: 232, sky: ['#3a2434', '#d08850'], stake: [104, 80, 62], lit: '#ffd8a0' });
   // the foes the cleaver came from, coming on at the right, further off (darker, smaller)
-  hy.foe(C, 'stand', { at: [1045, 612], h: 360, back: true });
-  hy.foe(C, 'strike', { at: [905, 612], h: 400, back: true });
+  { const L = [780, 120], lit = '#ffdca8'; A.cloak(C, { spine: [[1056, 588], [1054, 510], [1048, 430], [1040, 366], [1030, 334]], k: 0.6, face: -1, head: 4, L, lit, eyes: 'slit', seed: 8, glow: 0.24, near: { el: [1012, 450], wr: [980, 482], hand: 'fist' } });
+    A.cloak(C, { spine: [[912, 604], [906, 516], [896, 426], [884, 352], [868, 314]], k: 0.7, face: -1, head: 6, L, lit, eyes: 'wide', seed: 5, glow: 0.24, wind: 0.2, near: { el: [838, 452], wr: [806, 398], hand: 'open' }, far: { el: [946, 330], wr: [934, 262], hand: 'open' } }); }   // the near one has let go of the cleaver it left in the boards
   // ---- the pavise's frame. The rim runs under the stock (two points on its underside); the face hangs from it.
   // it stands right before him and faces front-right (toward the foes coming on from the right and toward us), so it
   // covers him from his back to his knee; the rim is level, at the height of the stock's underside where the stock
@@ -47,7 +47,8 @@ module.exports = () => {
   // the prop stick behind it: from under its top down and back to the mud behind (only its lower end shows past the edge)
   P.haft(C, at(0.3, 0.2), [xL - 95, floorY + 2], { r: 8, col: '#5a4230' });
   // the figure behind it
-  R.put();
+  const b3 = { s, state: 'loaded', cant: 40, span: 1.2, head: 'heavy', vane: '#f2e8c8' }, X = A.bow3(C, B, b3), fo = { hide: ['crossbow'], skip: o0.skip, bow: 'loosed' };
+  A.figDraw(C, R, Q.pose, fo);
   // the near edge: the boards' thickness, in shade
   const th = 10, e0 = at(0, 0.03), e1 = at(0, 1);
   C.cel(Dp([e0, [e0[0] - th, e0[1] + 4], [e1[0] - th, e1[1] - 2], e1]), '#3e3024', { w: 3, hatch: 0.25, tone: 0.15 });
@@ -101,7 +102,7 @@ module.exports = () => {
   // the cleaver bitten deep into the lit board, its handle standing out toward the foes
   P.cleaver(C, at(0.72, 0.4), -20, 0.8);
   // the bow lies on the rim; his fist round the stock over it
-  R.over(['crossbow']); R.over(['hand_n']);
+  X.back(); A.figDraw(C, R, Q.pose, Object.assign({ only: ['hand_f'], filter: null }, fo)); X.front(); A.figDraw(C, R, Q.pose, Object.assign({ only: ['hand_n'], filter: null }, fo));
   A.log('pv_pavise', `d ${Q.d.toFixed(1)} rim ${r0.map(Math.round)} tR ${tR.toFixed(2)} pav ${[xL, xR].map(Math.round)} head ${R.bbox('head').map(Math.round)} kneeB ${Math.round(kneeB)}`);
   return C.svg();
 };

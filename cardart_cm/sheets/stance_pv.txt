@@ -5,13 +5,13 @@ pv_quarrel            | waist up, standing, close at left                       
 pv_heavy_quarrel      | mirrored, behind a fallen block, cheek; pillar shot through | FIRE
 pv_snap_shot          | full, dropped back a leg, both hands, bow nose-up at the hip| HIP
 pv_goats_foot_lever   | object: lever, 3/4 diagonal                                 | OBJECT
-pv_pavise             | kneeling behind the planted pavise, bow on its rim          | CROUCH
-pv_silvered_quarrel   | knees up, lower left, cheek, aimed up                       | FIRE
+pv_pavise             | kneeling behind the pavise, bow laid on its rim | KNEEL
+pv_silvered_quarrel   | cheek shot at a foe on a crag, its ward burst | FIRE
 pv_aspergill          | full, far arm flings the aspergill, bow at hip              | FLICK
 pv_windlass           | object: windlass, horizontal device                         | OBJECT
 pv_cranequin          | bow nose-down, cranking, crop at the knees                  | SPAN
-pv_name_the_witch     | mirrored, writ raised at the foe                            | ACCUSE
-pv_tinder             | object: small open box, low                                 | OBJECT
+pv_name_the_witch     | mirrored, far arm out with a big writ; the foe's ward breaks | ACCUSE
+pv_tinder             | two arms in from both sides, flint and steel over an open box | HANDS
 pv_steady_hands       | head bowed over the raised bow, close                       | CLOSE
 pv_bodkin             | no figure: foe seen from behind its shield, needle through both | IMPACT
 pv_broadhead          | small and deep at left; the head huge at right              | FLIGHT
@@ -34,7 +34,7 @@ pv_long_shot          | mirrored, tiny on a rise against the sun, long arc, foe 
 pv_empty_quiver       | object: tilted quiver + upright bolt                        | OBJECT
 pv_clean_the_lock     | seated, bow across the lap, far fist high with an oil flask, near on a rag | SIT
 pv_lantern_quarrel    | no figure: bolt with a slung lantern in flight; foe shields its eyes | FLIGHT
-pv_shepherds_shot     | camera behind the lunging foe, him beyond, Vessel cowering  | FOE-SIDE
+pv_shepherds_shot     | mirrored, small on a rise, aimed down past a lunging foe's back; Vessel shrinks | DOWNSHOT
 pv_vow_of_silver      | object: open book + diagonal bolt                           | OBJECT
 pv_patient_aim        | prone behind a wall stub, far lone foe over water | PRONE
 pv_windlass_turn      | close on the windlass mechanism, his arm in from the right  | CLOSE-MECH
@@ -54,12 +54,12 @@ pv_patient_hunter     | mirrored, seated on a crate in the dark, bow across the 
 pv_line_them_up       | mirrored, kneeling cheek shot through three foes; Billman hooks the last | KNEEL
 pv_kill_shot          | foe from behind, a huge bolt out of its back toward us; no hunter | BACK
 pv_the_arbalest       | mirrored, stooped, hauling a heavy bow out of a pack          | HAUL
-pv_siege_engine       | object: bow lashed on a trestle, trip cord to a stake         | OBJECT
+pv_siege_engine       | mirrored, small behind a wheeled engine, far hand on its trip cord | CORD
 pv_show_your_hand     | kicking over a ritual table                                   | KICK
-pv_searching_gaze     | head and shoulders, foreground right, staring                 | STARE
+pv_searching_gaze     | mirrored, head and shoulders at the right, staring over a congregation | STARE
 pv_ordeal_by_water    | mirrored, leaning over a font, hauling a foe up by the hood   | DUNK
 pv_accusing_shot      | on a ledge, cheek shot aimed steeply down, writ on the fore-end | DOWNSHOT
-pv_recant             | writ raised at the foe; its ward streams onto the Bulwark     | ACCUSE
+pv_recant             | far arm up thrusting a big writ over the Bulwark; ward light streams onto the door | ACCUSE
 pv_ordeal_by_fire     | object: glowing brand face-on over a bowl of coals            | OBJECT
 pv_writ_of_accusation | object: long scroll sweeping up, many hanging seals            | OBJECT
 pv_the_pricking       | object: needle straight down onto vellum, close                | OBJECT
@@ -67,9 +67,9 @@ pv_under_oath         | far arm over a lectern, pressing a hand onto a Bible    
 pv_iron_collar        | object: open collar hanging from a chain                      | OBJECT
 pv_prickers_needle    | mirrored, holding a foe's wrist, driving a needle into it      | PIN
 pv_no_sanctuary       | striding, near arm flung back past the hip, garland torn off a shrine | TEAR
-pv_stripped_bare      | mirrored, leaning back, both fists low hauling mail off a kneeling foe | PULL
-pv_silence_the_caster | behind a kneeling caster, both fists down on its head (bridle)        | CLAMP
-pv_witness_against_it | mirrored, rest, still, bow nose-down; witnesses point past him       | STAND
+pv_stripped_bare      | mirrored, leaning back, both fists on the collar of a mail shirt | PULL
+pv_silence_the_caster | behind the caster, one fist on the crown strap, one on the hasp | CLAMP
+pv_witness_against_it | mirrored, at rest at the right, bow nose-down in both hands; three witnesses point | STAND
 pv_auto_da_fe         | object: wide scene, pyre centre, crowd backs                         | OBJECT
 pv_pursuivants_writ   | centred, both fists at the chin holding the writ's roller, writ down his front | PROCLAIM
 pv_book_of_names      | object: open book floating upright, 3/4                              | OBJECT
@@ -79,8 +79,8 @@ pv_pitch_soaked_bolt  | no figure: impact close-up, pitch bolt in a shield burst
 pv_sprinkle_the_line  | end of a wide swing, far arm swept low through, aspergill            | SOW
 pv_brand              | mirrored, leaning on a long branding iron held two-handed at the chest | BRAND
 pv_kindling_line      | floor camera diagonal along the line, him tiny at the far end        | FLOOR
-pv_cleansing_rain     | mirrored, near fist upturning a flask at the chest over the Vessel    | POUR
-pv_scald_the_line     | high camera, him small lower left, bow up                             | HIGH
+pv_cleansing_rain     | mirrored, far arm at full stretch upending a flask over the burning Vessel | POUR
+pv_scald_the_line     | no figure: file of foes wading, steam ripping through all of them | SURGE
 pv_heretics_stake     | object: low close charred stake, slack chain, heap                   | OBJECT
 pv_burning_quarrel    | no figure: depth diagonal, bolt out of foe one's back into near foe two | IMPACT
 pv_ash_on_the_wind    | no figure: wide empty field, ash heap left, row of foes right  | LANDSCAPE
@@ -113,3 +113,4 @@ pv_fouled_bolt        | object: plan view, bolt jammed across the tiller, string
 
 # 2026-12-21 repairs: the seven rows above marked mirrored/hip/deep were restaged; the FIRE family is now over its cap of 2 (quarrel, heavy, brace, ashes, arbalest). No new cheek shots.
 # 2026-12-21: rows for kill_shot, wind_and_hold, double_charge, clean_the_lock, lantern_quarrel, line_them_up, long_shot, patient_aim, volley, yield_ground, bodkin restaged; the Counts line is older.
+# 2026-12-21: rows for cleansing_rain, recant, scald_the_line, searching_gaze, shepherds_shot, siege_engine, silence_the_caster, stripped_bare, tinder, witness_against_it, pavise, silvered_quarrel, name_the_witch restaged; the Counts line is older.

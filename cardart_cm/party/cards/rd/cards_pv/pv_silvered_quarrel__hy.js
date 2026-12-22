@@ -1,7 +1,7 @@
 'use strict';
 // Silvered Quarrel (repair 2026-12-21). Moonlight on a bare crag: a foe stands up there behind its ward, a shell of pale light -> from
 // below, at the left, he has loosed a silver-headed bolt -> the shell has burst where it struck, the whole near side gone to flying
-// plates -> and the bolt is in the foe's breast.
+// plates -> and the bright head is through it, a hand from the foe's breast.
 // 3D: he stands on the turf under the crag, seen whole; the shell stands round the foe on its top.
 // Layers: sky, moon -> crag, turf -> foe -> shell, open toward him -> streak, bolt -> plates -> him, bow3.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
@@ -13,10 +13,10 @@ module.exports = () => {
   const R0 = A.hero(C, base, o), hj = R0.J('head'), bt = [hj[0] + 14 * s, hj[1] - 20 * s], T = [906, 312], dg = Math.round(Math.atan2(T[1] - bt[1], T[0] - bt[0]) * 180 / Math.PI), Q = A.aim(C, base, o, { butt: bt, deg: dg, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 40, span: 1.25 }, X0 = A.bow3(new (require('../kit').Card)('x', { back: false }), Q.B, b3), m = X0.muzzle, l = Math.hypot(T[0] - m[0], T[1] - m[1]), u = [(T[0] - m[0]) / l, (T[1] - m[1]) / l], P1 = a => [m[0] + u[0] * a, m[1] + u[1] * a], e = A.crossings(M.outline, m, u)[0];
   A.log('pv_silvered_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} deg ${dg} m ${m.map(Math.round)} e ${Math.round(e)} feet ${R0.J('foot_n').map(Math.round)}`);
   A.halo(C, [926, 300], 320, 0.4, '#a8d0ff'); A.cloak(C, F); A.wardEgg(C, [926, 312], 168, 218, { open: [142, 226], seed: 6 });
-  A.pierce(C, P1(e + 30), u, 0.7, { runs: [[0, 70], [9, 40]], lit, seed: 4 }); A.streak(C, P1(20), P1(e - 160), 16, { lines: 4, col: '#e8f4ff', op: 0.9 });
-  C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e + 74), u, 236, { w: 15, head: 'silver', keep: [44, 250], vane: ['#ffffff', '#c4d4e4'] }); C.raw('</g>');
+  A.streak(C, P1(20), P1(e - 262), 16, { lines: 4, col: '#e8f4ff', op: 0.9 });
+  C.raw('<g filter="url(#fig)">'); A.bolt(C, P1(e - 6), u, 262, { w: 18, head: 'silver', vane: ['#ffffff', '#c4d4e4'] }); C.raw('</g>');
   A.wardPlates(C, [[742, 246, 34], [716, 318, 24], [764, 384, 30], [690, 380, 16], [700, 208, 18], [776, 176, 24], [660, 268, 13], [736, 432, 15], [640, 350, 10], [806, 224, 15], [800, 420, 12], [668, 170, 10]], { seed: 9 });
-  { const g = P1(e + 22); A.halo(C, g, 90, 0.7, '#f0f8ff'); }
+  { const g = P1(e - 34); A.halo(C, g, 105, 0.6, '#f0f8ff'); }
   for (const q of ['foot_f', 'foot_n']) { const a = R0.J(q); C.raw(`<ellipse cx="${f(a[0] + 8)}" cy="${f(a[1] + 14)}" rx="42" ry="7" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
   A.bowman(C, Q, o, b3); return C.svg();
 };

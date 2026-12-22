@@ -264,15 +264,7 @@ oracle	or_unwritten	B+	Book is edge-on in crossed hands and the rust chips are u
 oracle	or_woven_mantle	B+	Mantle's points cover the allies' heads; lift it so faces show, and make the cloth fall behind and round them.	todo
 oracle	or_written_ahead	B+	Oracle is small and stiff; bring the scroll forward as the largest shape with legible script running toward us.	todo
 pursuivant	pv_cleansing_rain	B	Saint's arms are loose tubes with elbows apart. Water is a thin rod. Burning foe at left links only by a faint trickle.	todo
-pursuivant	pv_recant	B	Pale arc from knight to foe with leaf scraps is unreadable. Writ at far left is tiny. No clear cause and effect.	todo
 pursuivant	pv_scald_the_line	B	Steam is an opaque white smear over the foes. The bolt is tiny, and the tiled floor is bare and ruled.	todo
-pursuivant	pv_searching_gaze	B	Cracked lens-shaped sheet beside the foe is unexplained. Allies are tiny and dim. Hunter's large face looks past it all.	todo
-pursuivant	pv_shepherds_shot	B	Saint's arms are detached tubes with forearms not joined. Bolt lies on top of the foe rather than in it.	todo
-pursuivant	pv_siege_engine	B	Reads as a hand crossbow tied to a sawhorse. Needs heavy timber, a windlass and a man for scale. Foes are three faint smudges.	todo
-pursuivant	pv_silence_the_caster	B	Foe's body is a pale see-through bell with a floating dark arm; bridle merges with hood and gloves, so gagging does not read.	todo
-pursuivant	pv_stripped_bare	B	Foe is an unreadable bent lump; the garment pulled off its head reads as a sack and merges with the hunter's hands.	todo
-pursuivant	pv_tinder	B	fire-steel floats and reads as a drawer handle; box a plain grey block; flint almost invisible	todo
-pursuivant	pv_witness_against_it	B	Pale bow shapes and embers on the accused's body cannot be identified. The three witnesses merge into one block.	todo
 pursuivant	pv_accusing_shot	B+	Writ pinned on the bolt is lost in the crossbow; fly it on the bolt itself. Cracked glass ward is unexplained.	todo
 pursuivant	pv_asperges	B+	Drop lines, puffs and curled scorch shapes on the foe read as shells; use plain droplets that burn small smoking holes.	todo
 pursuivant	pv_aspergill	B+	Holy water is a chain of dots; throw it as one arc of drops falling on the row.	todo
@@ -283,14 +275,11 @@ pursuivant	pv_cleansing_flame	B+	Candle and held hand are small and low between 
 pursuivant	pv_empty_quiver	B+	Bolt is a stiff flat upright beside the quiver; lean it out of the mouth or let it fall, with volume on the shaft.	todo
 pursuivant	pv_fire_lance_bolt	B+	Flame still jets forward past the bolt head while the struck foes stand at its tail; put them in front of the jet.	todo
 pursuivant	pv_goats_foot_lever	B+	Lever floats with a scrap of string; show it hooked on a real crossbow's string with a hand hauling.	todo
-pursuivant	pv_name_the_witch	B+	Writ's text is ruled dashes and the paper scraps on the foe are unexplained; enlarge the writ with a legible name.	todo
 pursuivant	pv_no_sanctuary	B+	Loose charms scatter round the rope as icons; string them on the rope and show the shrine tipping as it is pulled.	todo
 pursuivant	pv_ordeal_by_fire	B+	brand reads as a window; handle passes behind without joining	todo
 pursuivant	pv_overdraw	B+	string straight and slack; pull it back to the hand	todo
-pursuivant	pv_pavise	B+	Crossbow over the shield collapses into a grey knot; turn it side-on so the bow limbs read.	todo
 pursuivant	pv_pursuivants_writ	B+	Writ's text is ruled dashes; write real script. Foes' smoking heads are unexplained.	todo
 pursuivant	pv_set_the_pavise	B+	Ally behind the pavise is only a small head and a stray sword; crouch a readable figure clearly in its cover.	todo
-pursuivant	pv_silvered_quarrel	B+	Glass dome before the foe is unexplained and the crossbow is a grey knot; turn it side-on and simplify the ward.	todo
 pursuivant	pv_sprinkle_the_line	B+	Holy water is a wandering chain of dots; throw it as one arc of drops falling on the row.	todo
 pursuivant	pv_steady_hands	B+	crossbow head tangled	todo
 pursuivant	pv_the_arbalest	B+	Green cloth hides most of the weapon; pull it further back so the full bow, string and stock read.	todo

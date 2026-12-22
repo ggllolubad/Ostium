@@ -1,86 +1,31 @@
 'use strict';
-// Silence the Caster. Stance CLAMP (new): standing behind a kneeling caster, both fists closed round the bridle on its
-// head (near fist on the mouth band at the back, by the padlock; far fist on the crown strap). Figure-left; the caster
-// faces the same way, in near-profile; close crop on its head (attempt 3: the box head and chunky bands of attempt 2
-// read as a robot / welding helmet, gallery bad_robot_bridle; the rig's empty near hand read as a flat paddle).
-// Chain: the Pursuivant stands behind the kneeling hooded caster -> clamps a scold's bridle on its head: thin forged
-// bands, one round the head at mouth level crossing the face hollow with a small hinged gag-plate pushed into the mouth
-// gap, one strap over the crown, a padlock hanging at the back -> his fists are wrapped round the bands, fingers over
-// the iron -> the caster's eye glares above the band; low in front of it, its hand's spell gutters to a thread of smoke;
-// its pale ward breaks off its shoulders in shards.
-// 3D: the head a soft hooded form (rounded crown, the hood's peak drooping back onto the shoulders, the face a recess
-// at the front); the mouth band an ellipse round it (front arc seen, back arc hidden by the head); the crown strap from
-// the near ear over the top. His fists placed on measured band points.
-// Layers: floor -> him (rig, hands hidden) -> caster body + shards -> hood, folds, face hollow, eye -> crown strap ->
-// mouth band, gag-plate, hasp, padlock -> his fists (kit fist round the bands) -> the low spell hand.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), AL = require('../parts_al'), Kit = require('../kit'), { hy, f, INK } = K;
+// Silence the Caster (repair 2026-12-21). Under a vault, by the violet light of its own spell: he has come up behind the caster and shut an iron
+// bridle on its head -> one fist on the hasp at the back, the other hauling the strap over the crown -> the band lies across the dark where its
+// mouth is -> and the spell between its hands, with no word to feed it, breaks up and goes out in smoke.
+// 3D: both face right, he a step behind; the bridle is laid on the hood in the hood's own frame (H).
+// Layers: crypt -> him -> caster -> bridle, lock -> his fists -> spell, smoke.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_silence_the_caster', { land: [700, 280] });
-  P.inkDefs(C);
-  S.floorFade(C, 440, { col: '#3e3226', op: 0.85, band: 100 });
-  let z = 17; const rnd = () => ((z = (z * 9301 + 49297) % 233280) / 233280);
-  const Dp = (pp, c = true) => 'M' + pp.map(p => f(p[0]) + ',' + f(p[1])).join('L') + (c ? 'Z' : '');
-  const DK = require('../../dyn_kit'), FD = DK.mix(DK.mix(C.pal[1], C.pal[0], 0.3), '#000000', 0.45), RIM = '#dce8f4';
-  // ---- the head and the bridle's geometry
-  const hc = [596, 318], HH = 176;                                  // head centre, hood height
-  const mb = { c: [hc[0] + 4, hc[1] + 40], rx: 76, ry: 15, a: -6 };   // the mouth band: an ellipse round the head
-  const E = t => { const r = mb.a * Math.PI / 180, x = Math.cos(t) * mb.rx, y = Math.sin(t) * mb.ry; return [mb.c[0] + x * Math.cos(r) - y * Math.sin(r), mb.c[1] + x * Math.sin(r) + y * Math.cos(r)]; };
-  const front = Array.from({ length: 25 }, (_, i) => E(Math.PI * (1 - i / 24)));   // t from pi (back) through pi/2 (near side, low) to 0 (front)
-  const back = E(Math.PI), fr = E(0), ear = E(Math.PI * 0.5 + 0.35);
-  const strap = A.curve([ear, [ear[0] - 6, hc[1] - 10], [hc[0] - 22, hc[1] - 66], [hc[0] - 44, hc[1] - 84]], 16);   // up over the crown, going over the top toward the far side
-  const lockAt = (q => [q[0], q[1] + 2])(E(Math.PI * 0.78));
-  // ---- him: the rig with its hands hidden (fists drawn round the bands below); solve the wrists onto the band points
-  const s = 1.0, o = { at: [300, 500], scale: s, hide: ['crossbow', 'hand_n', 'hand_f'], skip: [A.RUN.pavise, A.RUN.guige] }, base = { torso: 12, head: 16 };
-  const gripN = [back[0] + 6, back[1] - 18], gripF = strap[11];
-  const rn = A.reach(C, base, 'n', [gripN[0] - 22, gripN[1] + 8], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const rf = A.reach(C, rn.pose, 'f', [gripF[0] - 24, gripF[1] - 6], o, { ua: [-180, 180, 6], fa: [-150, 150, 6] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  // ---- the caster's body: kneeling, shoulders below the head, robe to the frame's foot
-  const body = [[478, 612], [486, 520], [500, 450], [520, 410], [560, 392], [640, 392], [684, 410], [706, 460], [716, 530], [730, 612]];
-  const bg = 'bg' + C.id_(); C.def(`<linearGradient id="${bg}" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#1e161c"/><stop offset="1" stop-color="#4a3e48"/></linearGradient>`);
-  C.raw(`<path d="${K.smooth(body, true, 0.55)}" fill="url(#${bg})" stroke="${RIM}" stroke-width="3.5" stroke-opacity="0.55" stroke-linejoin="round"/>`);   // robe and hood one garment
-  A.wardSkin(C, { outline: body }, { amt: 0.45, seed: 6, dir: [0.3, 1], n: 9, k: 1, from: 0.2, to: 0.8, spread: 60 });
-  // ---- the hood: soft draped cloth, lighter than the face hollow; rounded crown, the peak drooping back onto the
-  // shoulders, a soft lip round the face, 3 fold lines
-  const hood = [[hc[0] - 74, hc[1] + 86], [hc[0] - 84, hc[1] + 30], [hc[0] - 92, hc[1] - 6], [hc[0] - 118, hc[1] - 26], [hc[0] - 100, hc[1] - 56], [hc[0] - 64, hc[1] - 90], [hc[0] - 20, hc[1] - 98], [hc[0] + 30, hc[1] - 80], [hc[0] + 64, hc[1] - 46], [hc[0] + 80, hc[1] - 6], [hc[0] + 80, hc[1] + 36], [hc[0] + 66, hc[1] + 76], [hc[0] + 30, hc[1] + 96], [hc[0] - 30, hc[1] + 96]];   // the peak flops back off the crown
-  const hg = 'hg' + C.id_(); C.def(`<linearGradient id="${hg}" gradientUnits="userSpaceOnUse" x1="${hc[0] - 100}" y1="${hc[1] - 90}" x2="${hc[0] + 80}" y2="${hc[1] + 60}"><stop offset="0" stop-color="#241c22"/><stop offset="0.55" stop-color="#52444e"/><stop offset="1" stop-color="#7a6874"/></linearGradient>`);
-  C.raw(`<path d="${K.smooth(hood, true, 0.6)}" fill="url(#${hg})" stroke="${RIM}" stroke-width="3" stroke-opacity="0.6"/>`);
-  // folds: soft troughs with a lit ridge beside each, following the cloth over the skull and down to the shoulders
-  for (const pts of [[[hc[0] + 2, hc[1] - 92], [hc[0] + 34, hc[1] - 72], [hc[0] + 52, hc[1] - 44]], [[hc[0] + 12, hc[1] - 60], [hc[0] + 18, hc[1] - 20], [hc[0] + 14, hc[1] + 20]], [[hc[0] - 20, hc[1] + 62], [hc[0] + 14, hc[1] + 80], [hc[0] + 52, hc[1] + 84]], [[hc[0] - 40, hc[1] + 70], [hc[0] - 30, hc[1] + 90]]])
-    C.raw(`<path d="${K.smooth(pts, false, 0.6)}" stroke="#16101a" stroke-width="7" fill="none" opacity="0.85" stroke-linecap="round"/><path d="${K.smooth(pts.map(q => [q[0] + 6, q[1] - 2]), false, 0.6)}" stroke="#b0a0b0" stroke-width="3" fill="none" opacity="0.75" stroke-linecap="round"/>`);
-  // the hood's hem draping onto the shoulders: a soft wavy lower edge over the robe
-  C.raw(`<path d="M${hc[0] - 76},${hc[1] + 84}Q${hc[0] - 50},${hc[1] + 106} ${hc[0] - 22},${hc[1] + 96}Q${hc[0] + 10},${hc[1] + 110} ${hc[0] + 40},${hc[1] + 94}Q${hc[0] + 60},${hc[1] + 90} ${hc[0] + 68},${hc[1] + 74}" stroke="${RIM}" stroke-width="2.4" fill="none" opacity="0.5"/>`);
-  // the face: a recess at the front under the hood's soft lip; the mouth gap a darker slit at band level
-  const face = [[hc[0] + 40, hc[1] - 50], [hc[0] + 66, hc[1] - 20], [hc[0] + 72, hc[1] + 24], [hc[0] + 62, hc[1] + 62], [hc[0] + 40, hc[1] + 70], [hc[0] + 26, hc[1] + 30], [hc[0] + 24, hc[1] - 20]];
-  C.raw(`<path d="${K.smooth(face, true, 0.6)}" fill="none" stroke="#7a6a78" stroke-width="14" stroke-linejoin="round"/><path d="${K.smooth(face, true, 0.6)}" fill="#0a0507" stroke="#16101a" stroke-width="2"/><path d="${K.smooth([face[6], face[0], face[1], face[2]], false, 0.6).replace(/^M/, 'M')}" stroke="#c0b0bc" stroke-width="2.4" fill="none" opacity="0.8" transform="translate(2,-5)" stroke-linecap="round"/>`);   // the hood's rolled lip round the face
-  C.raw(`<path d="M${hc[0] + 40},${hc[1] + 42}Q${hc[0] + 56},${hc[1] + 36} ${hc[0] + 70},${hc[1] + 40}" stroke="#000" stroke-width="7" fill="none"/>`);
-  C.raw(`<circle cx="${hc[0] + 50}" cy="${hc[1] - 4}" r="7" fill="${C.pal[3]}"/><circle cx="${hc[0] + 50}" cy="${hc[1] - 4}" r="17" fill="${C.pal[3]}" opacity="0.22" filter="url(#soft)"/><circle cx="${hc[0] + 32}" cy="${hc[1] - 2}" r="4.5" fill="${C.pal[3]}" opacity="0.7"/>`);
-  // ---- the bridle: thin forged bands (about 1/8 of the head), lit along the top edge, rivets at the joins
-  const pal = { base: '#7a8088', dark: '#22262a', lite: '#c8ced4', edge: '#f4f8fa' };
-  A.fbar(C, strap, 11, { pal, t: 3, dents: 2, seed: 3 });
-  A.fbar(C, front, 12, { pal, t: 3, dents: 3, seed: 4 });
-  A.rivet(C, ear, 4.5, '#8a9098');
-  // the gag-plate: a small hinged iron plate on the band's front, swung in and pushed into the mouth gap
-  { const hg0 = [fr[0] - 6, fr[1] + 1]; A.rivet(C, hg0, 4, '#8a9098');
-    C.raw(`<path d="${Dp([[hg0[0] - 2, hg0[1] - 6], [hg0[0] - 26, hg0[1] - 8], [hg0[0] - 30, hg0[1] - 1], [hg0[0] - 2, hg0[1] + 5]])}" fill="#8a9098" stroke="${INK}" stroke-width="2"/><path d="M${hg0[0] - 4},${hg0[1] - 5}L${hg0[0] - 26},${hg0[1] - 7}" stroke="#eef2f4" stroke-width="1.4"/>`); }
-  // hasp and padlock hanging at the back
-  C.raw(`<path d="M${f(lockAt[0] - 8)},${f(lockAt[1] + 6)}A9,10 0 0 1 ${f(lockAt[0] + 8)},${f(lockAt[1] + 6)}" stroke="${INK}" stroke-width="6" fill="none"/><path d="M${f(lockAt[0] - 8)},${f(lockAt[1] + 6)}A9,10 0 0 1 ${f(lockAt[0] + 8)},${f(lockAt[1] + 6)}" stroke="#a8aeb4" stroke-width="3" fill="none"/>`);
-  C.raw(`<path d="${Dp([[lockAt[0] - 13, lockAt[1] + 6], [lockAt[0] + 13, lockAt[1] + 6], [lockAt[0] + 11, lockAt[1] + 30], [lockAt[0] - 11, lockAt[1] + 30]])}" fill="#5e6268" stroke="${INK}" stroke-width="2.4"/><circle cx="${f(lockAt[0])}" cy="${f(lockAt[1] + 16)}" r="3" fill="${INK}"/><path d="M${f(lockAt[0])},${f(lockAt[1] + 16)}l0,7" stroke="${INK}" stroke-width="2"/><path d="M${f(lockAt[0] - 10)},${f(lockAt[1] + 9)}L${f(lockAt[0] + 10)},${f(lockAt[1] + 9)}" stroke="#d8dee4" stroke-width="1.4"/>`);
-  // ---- his fists closed round the bands: the near one on the mouth band at the back above the lock, the far one on
-  // the crown strap (kit fist: knuckles over the grip, the grip line along the band there)
-  R.over(['forearm_f']); R.over(['forearm_n']);   // both forearms over the hood, so no fist floats (FAULTS 2)
-  const gl = { glove: '#3a2c24', dark: '#1a120c', light: 'rgba(255,230,200,0.3)' };
-  const tang = (pp, i) => Math.atan2(pp[Math.min(pp.length - 1, i + 1)][1] - pp[Math.max(0, i - 1)][1], pp[Math.min(pp.length - 1, i + 1)][0] - pp[Math.max(0, i - 1)][0]) * 180 / Math.PI;
-  const iN = 1, nPt = front[iN];
-  Kit.fist(C, [nPt[0] - 2, nPt[1] - 4], tang(front, iN) + 90, 0.55, gl);
-  Kit.fist(C, gripF, tang(strap, 11) + 90, 0.55, gl);
-  // the iron showing past each fist (the band runs through the grip)
-  A.fbar(C, front.slice(0, 2), 12, { pal, t: 3 }); A.fbar(C, strap.slice(12, 16), 11, { pal, t: 3 });
-  // ---- its spell hand, low in front (not competing): palm up, the light dying to a thread of smoke
-  const sp = [784, 470];
-  A.foeArm(C, [680, 440], [730, 490], [sp[0] - 8, sp[1] + 12], 0.8, { hand: 'open', dark: 0.5 });
-  C.raw(`<circle cx="${sp[0]}" cy="${sp[1] - 6}" r="30" fill="#c8d8ff" opacity="0.22" filter="url(#soft)"/><ellipse cx="${sp[0]}" cy="${sp[1] - 8}" rx="9" ry="6" fill="#f0f4ff" opacity="0.6" filter="url(#soft)"/>`);
-  S.smoke(C, [[sp[0], sp[1] - 10], [sp[0] + 8, sp[1] - 44], [sp[0] - 4, sp[1] - 80], [sp[0] + 8, sp[1] - 112]], 13, { col: '#c8ccd4', shade: '#5a5e66', op: 0.5 });
-  A.log('pv_silence_the_caster', `rn ${rn.d.toFixed(1)} rf ${rf.d.toFixed(1)} wristN ${R.J('hand_n').map(Math.round)} grip ${nPt.map(Math.round)} wristF ${R.J('hand_f').map(Math.round)} gripF ${gripF.map(Math.round)}`);
+  const C = hy.card('pv_silence_the_caster', { land: [860, 380] }), s = 1.06, r = A.rng11(5), sp = [884, 404], lit = '#d8b8ff', o = { at: [408, 506], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] }, base = { torso: 14, head: 10 };
+  A.crypt(C, { L: [900, 360], R: 720, far: [60, 330, 600, 870, 1140], lit: '#a07cd8', stone: '#2a2834', dark: '#08070c', fy: 520 });
+  A.halo(C, [700, 330], 430, 0.85, '#9a78d0'); A.halo(C, [640, 520], 330, 0.7, '#8a6cc0');
+  const F = { spine: [[640, 730], [632, 610], [630, 510], [640, 420], [652, 372]], k: 1.1, face: 1, head: -4, L: sp, lit, eyes: 'wide', seed: 14, glow: 0.26, rimW: 4, far: { el: [800, 500], wr: [906, 474], hand: 'open', sh: [690, 444] }, near: { el: [748, 556], wr: [838, 512], hand: 'open', sh: [668, 462] } }, H = A.cloakAt(C, F).H;
+  const gN = H(-72, -14), gF = H(-40, -166), op = Object.assign({ bend: [-150, 0] }, o), Qf = A.reach(C, base, 'f', gF, op), Qn = A.reach(C, Qf.pose, 'n', gN, op), R = A.hero(C, Qn.pose, o);
+  A.log('pv_silence_the_caster', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} gF ${gF.map(Math.round)} gN ${gN.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  R.put(); A.cloak(C, F);
+  // the bridle: a band round the head at the mouth, one round the brow, a strap up between the eyes and over the crown,
+  // another over the ear, a hinged gag-plate in the mouth
+  const iron = { base: '#8c949c', dark: '#2a2e34', lite: '#cdd4da', edge: '#ffffff' }, band = q => A.curve(q.map(p => H(...p)), 24); C.raw('<g filter="url(#fig)">');
+  A.fbar(C, band([[-30, 4], [-42, -50], [-44, -110], [-34, -172]]), 12, { pal: iron, t: 3, ink: 4 });
+  A.fbar(C, band([[-75, -98], [-46, -88], [-6, -92], [28, -102], [52, -104]]), 12, { pal: iron, t: 4, ink: 4 });
+  A.fbar(C, band([[34, -20], [34, -66], [29, -112], [8, -150], [-42, -178]]), 13, { pal: iron, t: 4, ink: 4 });
+  A.fbar(C, band([[-70, -8], [-44, 4], [-8, 5], [30, -4], [54, -18], [66, -32]]), 17, { pal: iron, t: 5, ink: 4, dents: 4, seed: 4 });
+  C.cel(K.smooth([H(14, -28), H(52, -34), H(56, -8), H(36, 8), H(16, 2)], true, 0.35), '#79828a', { w: 4.4, tone: 0.25, hatch: 0 }); C.raw(`<path d="M${H(18, -24).map(f)}L${H(48, -29).map(f)}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`); for (const q of [[23, -14], [46, -18], [34, -4], [30, -106], [-44, -90], [-32, 5]]) A.rivet(C, H(...q), 5, '#dfe6ea'); C.raw('</g>');
+  { const p = H(-66, 24); C.raw('<g filter="url(#fig)">'); C.raw(`<path d="M${f(p[0] - 10)},${f(p[1])}v-18a10,10 0 0 1 20,0v18" stroke="${INK}" stroke-width="12" fill="none"/><path d="M${f(p[0] - 10)},${f(p[1])}v-18a10,10 0 0 1 20,0v18" stroke="#c8d0d6" stroke-width="6" fill="none"/>`); C.cel(K.smooth([[p[0] - 21, p[1]], [p[0] + 21, p[1]], [p[0] + 19, p[1] + 32], [p[0], p[1] + 40], [p[0] - 19, p[1] + 32]], true, 0.3), '#a88444', { w: 4, tone: 0.3, hatch: 0 }); C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1] + 14)}" r="5" fill="#120a04"/><path d="M${f(p[0])},${f(p[1] + 14)}v13" stroke="#120a04" stroke-width="4"/></g>`); }
+  A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], skip: o.skip, bow: 'loosed', only: ['hand_f', 'hand_n'], filter: null });
+  // the spell going out: a broken ring of violet light over its palms, sparks dropping, smoke where the middle was
+  A.halo(C, sp, 200, 0.8, '#a070f0'); A.steamCloud(C, [[sp[0], sp[1] + 20], [sp[0] + 14, sp[1] - 90], [sp[0] - 20, sp[1] - 200], [sp[0] + 40, sp[1] - 330]], 24, 74, { seed: 7, op: 0.42, n: 40, col: '#d8d0e4', shade: '#7a7090' });
+  for (const [a0, a1, R0, w] of [[0.3, 1.5, 62, 8], [2.0, 2.9, 62, 7], [3.7, 4.3, 60, 5], [5.2, 5.7, 64, 5]]) { const q = Array.from({ length: 10 }, (_, i) => { const t = a0 + (a1 - a0) * i / 9; return [sp[0] + Math.cos(t) * R0, sp[1] + Math.sin(t) * R0 * 0.94]; }), d = K.smooth(q, false, 0.9); C.raw(`<path d="${d}" stroke="#a070f0" stroke-width="${w * 2.6}" fill="none" stroke-linecap="round" opacity="0.6" filter="url(#soft)"/><path d="${d}" stroke="#f0e4ff" stroke-width="${w}" fill="none" stroke-linecap="round"/>`); }
+  for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = 20 + r() * 84, x = sp[0] + Math.cos(a) * d, y = sp[1] + Math.sin(a) * d * 0.7 + r() * 60, l = 5 + r() * 13; C.raw(`<path d="M${f(x)},${f(y)}l${f((r() - 0.5) * 5)},${f(l)}" stroke="${r() < 0.5 ? '#c8a0ff' : '#f8f0ff'}" stroke-width="${f(2 + r() * 2.4)}" stroke-linecap="round" opacity="${f(0.5 + r() * 0.5)}"/>`); }
   return C.svg();
 };
