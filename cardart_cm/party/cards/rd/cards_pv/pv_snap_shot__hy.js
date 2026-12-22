@@ -1,45 +1,27 @@
 'use strict';
-// Snap Shot. Chain: the Pursuivant (knees up) fires one-handed from the hip at point-blank: the stock clamped hard
-// under his near arm (butt in the armpit, the upper arm pressing it to his ribs, the forearm along it to the trigger)
-// -> the bolt -> already sunk in the chest of a foe lunging at him, its vanes standing out a hand from the muzzle ->
-// his far hand has caught the foe's reaching forearm and forces it up and aside (the forearm runs through his fist).
-// 3D: the foe is one bolt-length in front of the muzzle, leaning in; its reaching arm comes over the bow at his
-// shoulder height. Anchors: the butt is solved onto a point just under his near armpit (preferring the elbow back by
-// the butt, so the forearm lies along the stock); the far fist is solved onto the foe's measured forearm; the bolt's
-// line is the measured tiller line, its entry where that line crosses the foe's outline.
-// Layers: glow behind the foe -> foe -> wound and bolt -> figure (bow loosed) -> (his far fist is the rig's, over it).
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f } = K;
+// Snap Shot (repair 2026-12-21). On a wall-walk at night a foe has come off the parapet at him, cleaver up over its head, one
+// hand clawing down for him -> he has only had time to drop back on one leg and let go from the hip, straight up into it -> the
+// bolt is through its breast at a yard's range, its cloak still flying behind it across the moon.
+// 3D: the parapet runs behind them; the foe is in the air, its shadow on the flags under it; him at the left, bow nose-up.
+// Layers: sky, moon, roofs -> parapet, floor -> foe (far arm, body, cleaver arm) -> bolt -> him, bow3, fists.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), HX = require('../parts_hx'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_snap_shot', { land: [690, 300] });
-  P.inkDefs(C);
-  const s = 0.92, base = { torso: -5, thigh_f: -8, shin_f: 6 }, o = { at: [300, 410], scale: s, bow: 'loosed' };
-  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_n');
-  const arm = [sh[0] - 14 * s, sh[1] + 104 * s];   // the butt under the hanging upper arm, against his lower ribs
-  const Q = A.aim(C, base, o, { butt: arm, deg: -3, far: false, ua: [-60, 120, 6], fa: [-160, 40, 6],
-    score: (R, pose) => { const el = R.J('forearm_n'), sh2 = R.J('upperarm_n'); return Math.hypot(el[0] - (sh2[0] + 8), el[1] - (sh2[1] + 108)) * 0.3; } });   // the elbow straight down over the stock
-  let B = Q.B; const u = B.dir;
-  // the foe: its front edge one hand (46 px) past the muzzle on the bolt's line; it has no arm of its own: its reaching
-  // arm is drawn as a limb so that its forearm runs through his far fist
-  const Fh = 540, Fk = Fh / 600, M0 = hy.foe(C, 'stand', { at: [0, 612], h: Fh, measure: true });
-  const e0 = A.crossings(M0.outline, B.boltTip, u)[0], fx = (B.boltTip[0] + u[0] * 46) - (B.boltTip[0] + u[0] * e0);
-  const M = hy.foe(C, 'stand', { at: [fx, 612], h: Fh, measure: true });
-  // his far fist: out in front of his chest toward the foe, where the foe's forearm comes in
-  const hj = R0.J('head'), rf = A.reach(C, Q.pose, 'f', [hj[0] + 145 * s, hj[1] - 22 * s], o, { ua: [-180, 60, 5], fa: [-150, 20, 5] });
-  const R = A.hero(C, rf.pose, o), fist = R.fist('f');
-  C.glow(M.chest[0] + 30, M.chest[1] - 20, 300, '#c88a50', 0.5);
-  const F = hy.foe(C, 'stand', { at: [fx, 612], h: Fh });
-  const ts = A.crossings(F.outline, B.boltTip, u), entry = [B.boltTip[0] + u[0] * ts[0], B.boltTip[1] + u[1] * ts[0]];
-  const L = 1.6 * 101.28 * s, tip = [entry[0] + u[0] * (L - 46), entry[1] + u[1] * (L - 46)];
-  P.blood(C, [entry[0] + 8, entry[1] + 2], 12, { runs: 2, run: 50, fleck: 0 });
-  A.bolt(C, tip, u, L, { w: 10, keep: [L - 48, L + 6], halo: 3, vane: '#e2d4ae' });
-  R.put();
-  // the foe's arm: from its front shoulder out to the elbow, the forearm running level at his face through his raised
-  // fist, its hand clawing on past it toward his face; then his forearm and fist drawn again over it, closed round it
-  // (his forearm comes up to it at an angle, so the two arms cross instead of lying along each other)
-  const fsh = [M.shoulder[0] + 20 * Fk, M.shoulder[1] + 26 * Fk], el = [fist[0] + 92, fist[1] + 62];
-  const fu = [fist[0] - el[0], fist[1] - el[1]], fl = Math.hypot(fu[0], fu[1]), wr = [fist[0] + fu[0] / fl * 34 * Fk, fist[1] + fu[1] / fl * 34 * Fk];
-  A.foeArm(C, fsh, el, wr, Fk, { hand: 'open' });
-  R.over(['forearm_f', 'hand_f']);
-  A.log('pv_snap_shot', `d ${Q.d.toFixed(1)} reach ${rf.d.toFixed(1)} fist ${fist.map(Math.round)} entry ${entry.map(Math.round)} foeX ${Math.round(fx)}`);
+  const C = hy.card('pv_snap_shot', { land: [780, 230] }), s = 0.86, base = { torso: -10, head: -8, thigh_f: -30, shin_f: 14, thigh_n: 18, shin_n: 22 }, o = { at: [262, 366], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] };
+  const mo = [838, 176];
+  A.nightSky(C, { moon: mo, mr: 118, hor: 430, seed: 9, roofs: [[[-10, 430], [-10, 330], [60, 290], [130, 330], [130, 360], [240, 360], [240, 250], [262, 205], [284, 250], [284, 372], [420, 372], [470, 334], [560, 384], [640, 384], [700, 350], [790, 398], [900, 398], [960, 352], [1040, 396], [1130, 380], [1130, 480], [-10, 480]]] });
+  // the parapet behind them: merlons and gaps, then the walk's flags
+  { const r = A.rng11(4), D = q => 'M' + q.map(p => p.map(f).join(',')).join('L') + 'Z'; for (const [x, w] of [[-30, 150], [196, 132], [404, 136], [616, 130], [822, 138], [1036, 130]]) { C.cel(D([[x, 374], [x + w, 374], [x + w, 470], [x, 470]]), '#4a4438', { w: 4, tone: 0.28, hatch: 0.12 }); C.cel(D([[x - 6, 362], [x + w + 6, 362], [x + w + 6, 380], [x - 6, 380]]), '#6e6654', { w: 3.4, tone: 0.2, hatch: 0 }); C.raw(`<path d="M${x - 2},364h${w + 4}" stroke="#e8e0c4" stroke-width="2.6" opacity="0.7"/><path d="M${x},424h${w}M${x + w * 0.45},382v42M${x + w * 0.7},424v44M${x + w * 0.2},424v44" stroke="#14110d" stroke-width="2.6" opacity="0.7"/>`); }
+    C.cel('M-20,436L1140,436L1140,516L-20,516Z', '#3c372e', { w: 4, tone: 0.2, hatch: 0.12 }); C.raw('<path d="M-20,438L1140,438" stroke="#d8d0b4" stroke-width="2.4" opacity="0.5"/>'); let j = 'M-20,476H1140'; for (let x = 20; x < 1130; x += 70 + r() * 50) j += `M${f(x)},440v36M${f(x + 34)},478v36`; C.raw(`<path d="${j}" stroke="#14110d" stroke-width="2.6" opacity="0.65"/>`); }
+  A.flagFloor(C, { floorY: 512, L: [700, 420], R: 700, vx: 520, floorWarm: '#6c6454', floorCold: '#171512' });
+  const R0 = A.hero(C, base, o), sh = R0.J('upperarm_n'), Q = A.aim(C, base, o, { butt: [sh[0] - 6 * s, sh[1] + 100 * s], deg: -10, ua: [-180, 180, 6], fa: [-160, 40, 6], wrist: [-120, 120] }), b3 = { s, state: 'loosed', cant: 42, span: 1.25 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
+  C.raw('<ellipse cx="840" cy="566" rx="170" ry="17" fill="#000" opacity="0.6" filter="url(#soft)"/>'); { const a = R0.J('foot_f'), b = R0.J('foot_n'); for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0])}" cy="${f(Math.max(a[1], b[1]) + 16)}" rx="50" ry="8" fill="#000" opacity="0.55" filter="url(#soft)"/>`); }
+  // the foe, in the air: the skirts of its cloak thrown back, leaning down at him
+  const F = { spine: [[1050, 440], [974, 402], [892, 326], [818, 246], [768, 182]], w: [150, 112, 88, 82, 42], k: 0.8, face: -1, head: -26, L: [820, 60], lit: '#f0e2b8', seed: 12, eyes: 'slit', glow: 0.55, shadow: false, folds: 6, far: { el: [706, 288], wr: [628, 262], hand: 'open', flip: true } };
+  A.cloak(C, F); const M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 26), L = 176;
+  { const el = [946, 214], wr = [968, 122], ux = [-0.62, -0.78]; HX.steelCleaver(C, [wr[0] - 2, wr[1] - 16], ux, -1, 0.9, {}); A.sleeve(C, [848, 244], el, wr, 0.8, { col: M.col.startsWith('url') ? '#120d0a' : M.col, rim: '#f0e2b8', op: 0.8, drop: 26 }); }
+  A.streak(C, P1(4), P1(t - 40), 20, { lines: 4 });
+  A.pierce(C, en, u, 1, { runs: [[2, 64], [-8, 28]], lit: '#f0dcb0' }); A.bolt(C, P1(t + 26 + 66), u, L, { w: 14, keep: [65, L + 9], vane: '#f0e4c0' });
+  A.bowman(C, Q, o, b3);
+  A.log('pv_snap_shot', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} en ${en.map(Math.round)} m ${m0.map(Math.round)}`);
   return C.svg();
 };

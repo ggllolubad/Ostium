@@ -1,40 +1,25 @@
 'use strict';
-// Quarrel. Chain: the Pursuivant (waist up, close at the left), the bow at his cheek, has just loosed (string straight
-// across, groove empty) -> a plain iron-headed bolt -> has punched through the near foe's front shoulder: the vanes
-// still in the cloak at the entry, the head and a hand of shaft out of its back, torn cloth and blood thrown off the
-// exit -> the head points on along the same line at the second foe's chest (Pierce).
-// 3D: foe 1 a stride and a half away, recoiling; foe 2 two strides behind and a little right, darker. The bolt's line is
-// measured: the bow is aimed (two passes) at a point a third of the way from foe 1's front shoulder to its chest, and
-// foe 2 is placed (foeAt, chest) on the same line. Entry and exit are where the line crosses foe 1's outline.
-// Layers: foe 2 -> foe 1 -> entry wound and its run -> bolt (rear part, front part) -> exit spray -> speed trail ->
-// figure (bow loosed).
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), X = require('../parts_ex'), { hy, f } = K;
+// Quarrel (repair 2026-12-21). Waist up at the left, the bow at his cheek, just loosed -> the bolt has gone in under the near
+// foe's collarbone and its head stands out of its back -> the foe is thrown back on its heels, both hands flung up -> the point
+// stops a hand short of the second, who shrinks away from it (Pierce).
+// 3D: a stone passage, a torch on the wall between them and him; the foes a stride and a half and three strides off.
+// Layers: wall -> torch -> foe two -> foe one -> bolt -> him, bow (bow3), fists.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f } = K;
 module.exports = () => {
-  const C = hy.card('pv_quarrel', { land: [700, 270] });
-  P.inkDefs(C);
-  const s = 1.08, o = { at: [178, 484], scale: s, bow: 'loosed' };
-  const R0 = A.hero(C, {}, o), hj = R0.J('head'), cheek = [hj[0] + 22 * s, hj[1] - 40 * s];
-  const M = hy.foe(C, 'recoil', { at: [745, 612], h: 556, measure: true }), hp = [M.shoulder[0] + 10, M.shoulder[1] - 2];   // high on the front shoulder, where the cloak is thinnest
-  const aimAt = deg => A.aim(C, {}, o, { butt: cheek, deg, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });   // elbow LOW (the elbow-high arm hides behind his head and the fist floats)
-  let Q = aimAt(0); Q = aimAt(Math.round(Math.atan2(hp[1] - Q.B.boltTip[1], hp[0] - Q.B.boltTip[0]) * 180 / Math.PI));
-  const B = Q.B, m0 = B.boltTip, u0 = [hp[0] - m0[0], hp[1] - m0[1]], ul = Math.hypot(u0[0], u0[1]), u = [u0[0] / ul, u0[1] / ul];
-  const F2 = hy.foe(C, 'stand', { at: [1035, 612], h: 500, back: true });   // the line meets it at the neck and shoulder
-  const F1 = hy.foe(C, 'recoil', { at: [745, 612], h: 556 });
-  const ts = A.crossings(F1.outline, m0, u), t0 = ts[0], t1 = ts[ts.length - 1];
-  const entry = [m0[0] + u[0] * t0, m0[1] + u[1] * t0], exit = [m0[0] + u[0] * t1, m0[1] + u[1] * t1];
-  // the entry: a dark torn hole with blood welling round the shaft and one run down the cloak
-  P.blood(C, [entry[0] + 6, entry[1] + 3], 11, { runs: 1, run: 46, fleck: 0 });
-  // the bolt: 1.8 head-heights long (scaled with the figure), its head and a hand of shaft out of the back, the vanes
-  // half sunk in the entry
-  const L = 1.9 * 101.28 * s, tip = [exit[0] + u[0] * 46, exit[1] + u[1] * 46];
-  A.tear(C, exit, u, 30, { n: 5 });
-  const tipD = Math.hypot(tip[0] - entry[0], tip[1] - entry[1]);
-  A.bolt(C, tip, u, L, { w: 11, keep: [0, 49], halo: 3, vane: '#e2d4ae' });
-  A.bolt(C, tip, u, L, { w: 11, keep: [tipD - 3, L + 5], halo: 3, vane: '#e2d4ae' });
-  // the exit: cloth torn outward with the bolt, flecks and blood thrown along its line
-  for (const [d, dy, r] of [[34, -10, 4.5], [58, 6, 3.5], [80, -4, 2.8], [22, 12, 3]]) P.bloodDrop(C, [exit[0] + u[0] * d, exit[1] + u[1] * d + dy], r);
-  A.trailBack(C, [entry[0] - u[0] * (L - tipD + 30), entry[1] - u[1] * (L - tipD + 30)], u, 120, { n: 4, spread: 9, op: 0.5 });
-  Q.R.put();
-  A.log('pv_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} slide ${Q.slide} entry ${entry.map(Math.round)} exit ${exit.map(Math.round)} F2chest ${F2.chest.map(Math.round)} head ${Q.R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_quarrel', { land: [640, 240] }), s = 0.98, o = { at: [150, 474], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] };
+  A.stoneRoom(C, { floorY: null, L: [590, 190], R: 640, warm: '#94602f', seed: 11 }); A.torch(C, [590, 96], 0.8, { a: 8 });
+  const LT = [590, 130], R0 = A.hero(C, {}, o), hj = R0.J('head'), cheek = [hj[0] + 14 * s, hj[1] - 20 * s];
+  const Q = A.aim(C, {}, o, { butt: cheek, deg: 4, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] });
+  const b3 = { s, state: 'loosed', cant: 40 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir;
+  A.cloak(C, { spine: [[1010, 660], [1014, 520], [1022, 400], [1046, 320], [1050, 262]], k: 0.72, face: -1, head: -10, L: LT, seed: 9, eyes: 'wide', shadow: false, glow: 0.4, rimW: 3, far: { el: [1010, 420], wr: [966, 372], hand: 'open' }, near: { el: [1000, 440], wr: [944, 412], hand: 'open', flip: true } });
+  const F = { spine: [[716, 670], [712, 520], [742, 395], [788, 296], [786, 222]], k: 0.9, face: -1, head: 8, L: LT, seed: 4, eyes: 'wide', shadow: false, far: { el: [684, 206], wr: [672, 128], hand: 'open', flip: true }, near: { el: [716, 432], wr: [628, 392], hand: 'open', flip: true } };
+  const M = A.cloakAt(C, F), en0 = A.crossings(M.outline, m0, u), P1 = t => [m0[0] + u[0] * t, m0[1] + u[1] * t], ti = en0[0] + 34, tx = en0[en0.length - 1], L = tx - ti + 210, tip = P1(tx + 72), en = P1(ti), ex = P1(tx);
+  A.streak(C, P1(20), P1(ti - 100), 15);
+  A.bolt(C, tip, u, L, { w: 15, head: 'iron', keep: [0, 90], vane: '#e8dcb8' });
+  A.cloak(C, F); A.pierce(C, en, u, 1.05, { runs: [[2, 74], [-9, 30]], lit: '#ffb878' });
+  A.bolt(C, tip, u, L, { w: 15, keep: [Math.hypot(tip[0] - en[0], tip[1] - en[1]) - 2, L + 9], vane: '#e8dcb8' });
+  for (const [d, dy, r] of [[14, 16, 5], [40, 24, 4], [62, 14, 3], [26, 40, 3.4]]) P.bloodDrop(C, [ex[0] + d, ex[1] + dy], r);
+  const X = A.bowman(C, Q, o, b3);
+  A.log('pv_quarrel', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} en ${en.map(Math.round)} ex ${ex.map(Math.round)}`);
   return C.svg();
 };

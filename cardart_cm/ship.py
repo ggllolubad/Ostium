@@ -20,7 +20,7 @@ for B in ('ey', 'ex', 'cu', 'cv'):                   # interim art for cards wit
 new = upd = skip = 0; skipped = []
 for k, p in sorted(src.items()):
     art = cd[k].get('art', k); dst = f'{G}/assets/art/cards/{art}.jpg'
-    if glob.glob(f'{G}/assets/art/cards/{art}_*.jpg'): skip += 1; skipped.append(k); continue
+    if any(os.path.exists(f'{G}/assets/art/cards/{art}_{e}.jpg') for e in ('fire', 'water', 'frost', 'lightning', 'toxin', 'void')): skip += 1; skipped.append(k); continue   # exact element names: or_bind_fate is another card, not a variant of or_bind
     if os.path.exists(dst): upd += 1
     else: new += 1
     shutil.copy(p, dst)

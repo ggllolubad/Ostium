@@ -1,56 +1,37 @@
 'use strict';
-// Kill Zone. Stance LEVER (new): bow lowered nose-down in the far fist, near fist back on the goat's-foot lever at his
-// near hip, head up on the foes. Figure-left, medium.
-// Chain: the Pursuivant (left) has loosed -> one bolt went clean through foe 1 (entry hole with blood, cloth torn out at
-// its back) -> and on along the same line into foe 2 standing behind it, where it is lodged (vanes out of its front,
-// head out of its back) -> foe 2 crumples, dying: knees buckling, hood dropping, an arm hanging limp -> he is already
-// reaching for his lever to span again (Span + Prime).
-// 3D: foe 1 two strides off; foe 2 a stride behind it and to the right, deeper (darker, smaller), a clear gap. The bolt
-// line is the line from foe 1's measured chest to foe 2's measured chest; the trail behind foe 1 runs back toward him.
-// Anchors: near fist reach to the hip front (the lever drawn off its hook, angled up and forward from the MEASURED fist); my bow from the measured far
-// fist; the bolt from crossings() of the two foe outlines.
-// Layers: floor -> foe 2 -> bolt in foe 2 -> foe 1 -> blood/tear on foe 1 -> trails -> figure -> my bow -> far fist over.
-const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), S = require('../surf'), { hy, f, INK } = K;
-hy.FOE_POSES.pv_crumple = { lean: 8, head: 46, kneel: true, squash: 0.84 };
+// Kill Zone (repair 2026-12-21). He has measured a yard for killing: a lane chalked on the flags, its corners staked and tied
+// with red rag, range lines ruled across it and numbered -> it has already done its work once: a foe lies in it, spent bolts
+// stand in the ground -> the next has set one foot over the chalk, and the bolt is in it.
+// 3D: seen from a little above. Everything on the ground is laid out in ground coordinates (gx across, gz away) and projected.
+// Layers: wall, flags -> chalk -> far stakes -> fallen foe, spent bolts -> foe, bolt -> near stakes -> him on a mounting block, bow3.
+const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_kill_zone', { land: [760, 250] });
-  P.inkDefs(C);
-  S.floorFade(C, 470, { col: '#3e3226', op: 0.85, band: 90 });
-  const M1 = hy.foe(C, 'recoil', { at: [640, 604], h: 480, measure: true }), M2 = hy.foe(C, 'pv_crumple', { at: [930, 594], h: 470, back: true, measure: true });
-  const p1 = [M1.chest[0] - 6, M1.chest[1] + 4], p2 = [M2.chest[0], M2.chest[1] + 44], u0 = [p2[0] - p1[0], p2[1] - p1[1]], ul = Math.hypot(u0[0], u0[1]), u = [u0[0] / ul, u0[1] / ul];
-  // foe 2, the bolt lodged in it
-  const F2 = hy.foe(C, 'pv_crumple', { at: [930, 594], h: 470, back: true });
-  const ts2 = A.crossings(F2.outline, p1, u), e2 = [p1[0] + u[0] * ts2[0], p1[1] + u[1] * ts2[0]], x2 = [p1[0] + u[0] * ts2[ts2.length - 1], p1[1] + u[1] * ts2[ts2.length - 1]];
-  const L = 1.9 * 101.28 * 0.78, tip = [e2[0] + u[0] * 44, e2[1] + u[1] * 44], dIn = Math.hypot(tip[0] - e2[0], tip[1] - e2[1]);
-  // its near arm gone limp, the open hand dropped to the floor (it is going down)
-  { const sh = F2.shoulder, k2 = 470 / 600; A.foeArm(C, [sh[0] + 8, sh[1] + 4], [sh[0] - 22, sh[1] + 70], [sh[0] - 34, 556], k2, { hand: 'open', back: true }); }
-  A.bolt(C, tip, u, L, { w: 9, keep: [dIn - 2, L + 5], halo: 3, vane: '#e2d4ae' });
-  P.blood(C, [e2[0] + 4, e2[1] + 6], 8, { runs: 1, run: 34, fleck: 0 });
-  // foe 1, pierced: entry hole, the tear at its back where the bolt burst out, blood thrown along the line
-  const F1 = hy.foe(C, 'recoil', { at: [640, 604], h: 480 });
-  const ts1 = A.crossings(F1.outline, p1, u), q0 = [p1[0] + u[0] * ts1[0], p1[1] + u[1] * ts1[0]], q1 = [p1[0] + u[0] * ts1[ts1.length - 1], p1[1] + u[1] * ts1[ts1.length - 1]];
-  P.blood(C, [q0[0] + 7, q0[1] + 2], 11, { runs: 1, run: 50, fleck: 0 });
-  C.raw(`<ellipse cx="${f(q0[0] + 4)}" cy="${f(q0[1])}" rx="5" ry="8" fill="#0c0606" stroke="#5a2018" stroke-width="2"/>`);
-  A.tear(C, q1, u, 30, { n: 5 });
-  for (const [d, dy, r] of [[30, -9, 4.5], [56, 7, 3.6], [84, -3, 3]]) P.bloodDrop(C, [q1[0] + u[0] * d, q1[1] + u[1] * d + dy], r);
-  // the line it flew: a short trail into foe 1 from his side, and a faint one across the gap into foe 2
-  A.trailBack(C, [q0[0] - u[0] * 8, q0[1] - u[1] * 8], u, 150, { n: 3, spread: 7, op: 0.42 });
-  A.trailBack(C, [e2[0] - u[0] * (L - dIn + 4), e2[1] - u[1] * (L - dIn + 4)], u, Math.max(20, Math.hypot(e2[0] - q1[0], e2[1] - q1[1]) - (L - dIn) - 40), { n: 2, spread: 5, op: 0.3 });
-  // him: near fist to the lever, far fist low in front holding the bow
-  const s = 0.78, o = { at: [250, 352], scale: s, hide: ['crossbow'] }, base = { head: -6, torso: 3 };
-  const R0 = A.hero(C, base, o), pv = R0.J('pelvis'), lever = [pv[0] - 26 * s, pv[1] - 8 * s];   // the fist at the hip front, the lever just drawn off its belt hook
-  const rn = A.reach(C, base, 'n', lever, o, { ua: [-180, 180, 5], fa: [-150, 150, 5] });
-  const rf = A.reach(C, rn.pose, 'f', [pv[0] + 88 * s, pv[1] - 36 * s], o, { ua: [-180, 180, 5], fa: [-150, 150, 5] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  // my bow: held by the stock near its balance, nose down and forward, canted so the prod shows; just loosed
-  const ff = R.fist('f'), a = 58 * Math.PI / 180, bu = [Math.cos(a), Math.sin(a)], TL = 250;
-  const X = A.xbow(C, [ff[0] - bu[0] * TL * 0.2, ff[1] - bu[1] * TL * 0.2], [ff[0] + bu[0] * TL * 0.8, ff[1] + bu[1] * TL * 0.8], { k: 1.0, cant: 0.78, bend: 16, loosed: true, stir: true, seed: 7 });
-  R.over(['hand_f']);
-  // the goat's-foot lever just drawn from its belt hook in his near fist: handle in the fist at his hip, angled up and
-  // forward, the forked double claw at its head before his chest (drawn by me: the rig's own lever is too dark to read)
-  R.over(['upperarm_n', 'forearm_n']);
-  { const nf = R.fist('n'), a = -35 * Math.PI / 180; A.goatLever(C, nf, [Math.cos(a), Math.sin(a)], 92, { k: 1.0 }); }
-  R.over(['hand_n']);
-  A.log('pv_kill_zone', `rn ${rn.d.toFixed(1)} rf ${rf.d.toFixed(1)} lever ${lever.map(Math.round)} q0 ${q0.map(Math.round)} q1 ${q1.map(Math.round)} e2 ${e2.map(Math.round)} nose ${X.T(X.L).map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_kill_zone', { land: [800, 330] }), s = 0.6, r = A.rng11(17), D = (q, z = true) => 'M' + q.map(p => p.map(f).join(',')).join('L') + (z ? 'Z' : '');
+  const fy = 262, vy = 60, VX = 560, G = (gx, gz) => { const k = 1 / (1 + gz), y = vy + (640 - vy) * k; return [VX + gx * k, y]; };   // gz 0 = the frame's foot, 1.87 = the wall
+  A.stoneRoom(C, { floorY: fy, L: [660, 330], R: 820, warm: '#7c5a3a', cold: '#15110f', seed: 81, bw: 70, bh: 34, floorWarm: '#7a5a3c', floorCold: '#1a1411', vx: VX });
+  // ---- the chalk: a border ruled twice over by hand, range lines, tallies
+  const X0 = -330, X1 = 440, Z0 = 0.07, Z1 = 1.42, chalk = (a, b, w, op = 0.9, seed = 1) => { const q = A.rng11(seed), n = 36, U = [], V = []; for (let i = 0; i <= n; i++) { const t = i / n, p0 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], along = Math.abs(b[1] - a[1]) > 0.2, h = w * (0.8 + q() * 0.5), e = (q() - 0.5) * 3; U.push(along ? G(p0[0] - h + e, p0[1]) : G(p0[0], p0[1] + h * 0.0024)); V.unshift(along ? G(p0[0] + h + e, p0[1]) : G(p0[0], p0[1] - h * 0.0024)); } C.raw(`<path d="${D([...U, ...V])}" fill="#f2ead6" opacity="${op}"/>`); for (let i = 0; i < 60; i++) { const t = q(), k = i % 2 ? U : V, p = k[Math.floor(t * n)]; C.raw(`<circle cx="${f(p[0] + (q() - 0.5) * 9)}" cy="${f(p[1] + (q() - 0.5) * 4)}" r="${f(0.7 + q() * 1.6)}" fill="#f2ead6" opacity="0.6"/>`); } };
+  { const q = [G(X0, Z0), G(X1, Z0), G(X1, Z1), G(X0, Z1)]; C.raw(`<path d="${D(q)}" fill="#f0d8a8" opacity="0.10"/>`); let h = ''; for (let i = 1; i < 16; i++) { const t = i / 16, a = G(X0 + (X1 - X0) * t, Z0), b = G(X0 + (X1 - X0) * Math.max(0, t - 0.34), Z1 * Math.min(1, t / 0.34)); h += `M${a.map(f)}L${b.map(f)}`; } }
+  chalk([X0, Z0], [X0, Z1], 9, 0.92, 3); chalk([X1, Z0], [X1, Z1], 11, 0.95, 5); chalk([X0, Z1], [X1, Z1], 13, 0.85, 7); chalk([X0, Z0], [X1, Z0], 9, 0.92, 9);
+  for (const [z, n] of [[0.36, 1], [0.78, 2]]) { chalk([X0, z], [X1, z], 5, 0.5, 11 + n); for (let i = 0; i < n; i++) { const a = G(X0 + 34 + i * 26, z + 0.05), b = G(X0 + 40 + i * 26, z + 0.17); C.raw(`<path d="M${a.map(f)}L${b.map(f)}" stroke="#f2ead6" stroke-width="6" stroke-linecap="round" opacity="0.85"/>`); } }
+  // ---- stakes with rag
+  const stake = (p, k, sd, dir = 1) => { C.raw(`<ellipse cx="${f(p[0] + 10 * k)}" cy="${f(p[1] + 2)}" rx="${f(24 * k)}" ry="${f(6 * k)}" fill="#000" opacity="0.55" filter="url(#soft)"/>`); A.fbar(C, [[p[0], p[1]], [p[0] - 5 * k * dir, p[1] - 118 * k]], 17 * k, { pal: A.PAL.wood, t: 4 * k, grain: 3, seed: sd, ink: 3 * k + 0.6 }); const t = [p[0] - 4.4 * k * dir, p[1] - 100 * k], q = [[0, -9], [22, -13], [46, -4], [76, -10], [70, 4], [82, 14], [54, 15], [30, 8], [14, 12], [0, 10]].map(e => [t[0] + e[0] * k * dir, t[1] + e[1] * k]); C.cel(K.smooth(q, true, 0.7), '#b03020', { w: 3 * k + 0.4, tone: 0.3, hatch: 0, rough: false }); C.raw(`<path d="${K.smooth([[4, -2], [28, -4], [58, 4]].map(e => [t[0] + e[0] * k * dir, t[1] + e[1] * k]), false)}" stroke="#4a0e08" stroke-width="${f(3 * k)}" fill="none" opacity="0.7"/><path d="M${f(t[0] - 11 * k)},${f(t[1] - 5 * k)}h${f(22 * k)}M${f(t[0] - 11 * k)},${f(t[1] + 4 * k)}h${f(22 * k)}" stroke="#7a1c12" stroke-width="${f(6 * k)}" stroke-linecap="round"/>`); };
+  stake(G(X0, Z1), 0.56, 2); stake(G(X1, Z1), 0.56, 4);
+  // ---- the one already down, face to the flags, a bolt standing out of it; bolts that missed
+  const spent = (p, L, a, w) => { const d = [Math.cos(a), Math.sin(a)]; C.raw(`<ellipse cx="${f(p[0] + 12)}" cy="${f(p[1] + 2)}" rx="${f(L * 0.3)}" ry="4" fill="#000" opacity="0.5" filter="url(#soft)"/>`); A.bolt(C, [p[0] + d[0] * L * 0.22, p[1] + d[1] * L * 0.22], d, L, { w, keep: [L * 0.22, L + 6], vane: '#efe2bd' }); };
+  { const p = G(-150, 0.92), q = [[-92, 6], [-84, -22], [-48, -38], [0, -46], [46, -40], [84, -30], [116, -38], [142, -26], [148, -4], [126, 8], [60, 13], [-30, 13]].map(e => [p[0] + e[0], p[1] + e[1]]); C.raw(`<ellipse cx="${f(p[0] + 26)}" cy="${f(p[1] + 8)}" rx="150" ry="15" fill="#000" opacity="0.6" filter="url(#soft)"/><path d="${K.smooth(q, true, 0.8)}" fill="#0d0908" stroke="#d89a5c" stroke-width="3" stroke-opacity="0.8"/>`); for (const z of [[[-60, -30], [-66, -8], [-74, 6]], [[-20, -42], [-30, -14], [-34, 10]], [[22, -42], [18, -14], [22, 12]], [[62, -34], [58, -12], [66, 10]], [[92, -32], [86, -14], [94, 8]]]) { const e = K.smooth(z.map(v => [p[0] + v[0], p[1] + v[1]]), false); C.raw(`<path d="${e}" stroke="#000" stroke-width="7" fill="none"/><path d="${e}" stroke="#d89a5c" stroke-width="1.8" fill="none" opacity="0.5" transform="translate(4,0)"/>`); } A.sleeve(C, [p[0] + 74, p[1] - 6], [p[0] + 104, p[1] + 16], [p[0] + 156, p[1] + 18], 0.44, { col: '#0d0908', rim: '#d89a5c', op: 0.8, hand: 'open', drop: 0 }); A.pierce(C, [p[0] + 14, p[1] - 38], [0.5, 0.86], 0.6, { runs: [[0, 34]] }); A.bolt(C, [p[0] + 26, p[1] - 18], [0.42, 0.9], 104, { w: 9, keep: [22, 112], vane: '#efe2bd' }); C.raw(`<ellipse cx="${f(p[0] + 6)}" cy="${f(p[1] + 16)}" rx="58" ry="6" fill="#5a0f0a" opacity="0.8"/>`); }
+  spent(G(96, 1.12), 82, 1.05, 7.5); spent(G(210, 0.62), 104, 1.2, 9);
+  // ---- the foe: over the line with one foot, thrown up by the bolt
+  const o = { at: [170, 306], scale: s, rot: 0, free: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige] }, base = { thigh_f: -12, shin_f: 8, thigh_n: 8 }, R0 = A.hero(C, base, o), hj = R0.J('head'), Q = A.aim(C, base, o, { butt: [hj[0] + 14 * s, hj[1] - 20 * s], deg: 10, fa: [-160, 40, 6], bend: [-150, 5], wrist: [-150, 150] }), b3 = { s, state: 'loosed', cant: 42, span: 1.35 }, m0 = A.bow3(C, Q.B, b3).muzzle, u = Q.B.dir, P1 = a => [m0[0] + u[0] * a, m0[1] + u[1] * a];
+  const F = { spine: [[868, 566], [850, 462], [868, 348], [918, 262], [908, 200]], k: 0.84, face: -1, head: 14, L: [640, 280], lit: '#ffc080', seed: 15, eyes: 'wide', glow: 0.42, wind: 0.14, far: { el: [812, 224], wr: [764, 150], hand: 'open', flip: true }, near: { el: [968, 396], wr: [1020, 326], hand: 'open' } }, M = A.cloakAt(C, F), t = A.crossings(M.outline, m0, u)[0], en = P1(t + 24), L = 168;
+  A.streak(C, P1(4), P1(t - 80), 20, { lines: 5 }); A.cloak(C, F);
+  // its leading foot, a stride inside the chalk
+  C.raw(`<path d="${K.smooth([[776, 566], [792, 548], [820, 540], [850, 546], [862, 566], [840, 574], [790, 575]], true, 0.8)}" fill="#0d0908" stroke="#ffc080" stroke-width="3" stroke-opacity="0.8"/>`);
+  A.pierce(C, en, u, 1.05, { runs: [[2, 78], [-9, 32]], lit: '#ffc890' }); A.bolt(C, P1(t + 24 + 62), u, L, { w: 14, keep: [61, L + 9], vane: '#f0e4c0' });
+  stake(G(X1, Z0 + 0.02), 1.15, 6); stake(G(X0, Z0 + 0.02), 1.15, 8);
+  // ---- him, up on a mounting block outside the lane
+  { const a = R0.J('foot_f'), b = R0.J('foot_n'), y = Math.max(a[1], b[1]) + 13; A.slabWall(C, [[-20, y + 6], [300, y + 6]], 662, 12, { cope: 20, lip: 14, bh: 40 }); for (const q of [a, b]) C.raw(`<ellipse cx="${f(q[0] + 4)}" cy="${f(y - 1)}" rx="34" ry="5" fill="#000" opacity="0.6" filter="url(#soft)"/>`); }
+  A.bowman(C, Q, o, b3);
+  A.log('pv_kill_zone', `d ${Q.d.toFixed(1)} df ${Q.df.toFixed(1)} en ${en.map(Math.round)} m ${m0.map(Math.round)}`);
   return C.svg();
 };

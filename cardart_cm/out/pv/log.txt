@@ -248,3 +248,27 @@ pv_lined_up at 797,498 collar 664,214 head 648,170
 pv_dipped_quarrel fist 571,225,667,308 el 873,335
 pv_lined_up at 797,498 collar 664,214 head 648,170
 pv_dipped_quarrel fist 571,225,667,308 el 873,335
+pv_quarrel d 2.3 df 0.9 en 770,273 ex 853,280
+pv_quarrel d 2.2 df 3.2 en 752,281 ex 858,288
+pv_quick_quarrel d 1.8 df 1.0 en 912,251 feet 318,534 2,507
+pv_quick_quarrel d 1.8 df 1.0 en 910,253 feet 342,534 26,507
+pv_heavy_quarrel d 1.1 df 0.6 off 25.0 th 280
+pv_heavy_quarrel d 1.2 df 0.4 off -13.1 th 278
+pv_heavy_quarrel d 1.2 df 0.4 off -13.1 th 278
+pv_snap_shot d 0.5 df 1.1 en NaN,NaN m 437,153
+pv_snap_shot d 1.4 df 1.0 en 771,187 m 494,236
+pv_arbalest_bolt d 2.1 df 3.1 en 304,257 m 556,240
+pv_snap_shot d 1.4 df 1.0 en 784,185 m 494,236
+pv_arbalest_bolt d 2.1 df 0.9 en 286,318 m 561,269
+pv_arbalest_bolt d 2.1 df 0.9 en 286,318 m 561,269
+pv_broadhead d 0.8 df 1.3
+pv_broadhead d 0.8 df 1.3
+pv_brace_and_loose d 1.2 df 0.3 m 590,186 ex NaN,NaN en2 177,237
+pv_point_blank d 1.3 df 1.7 nose 529,352 ex 676,320
+pv_brace_and_loose d 1.7 df 0.6 m 596,224 ex 368,286 en2 207,329
+pv_point_blank d 1.3 df 1.7 nose 529,352 ex 676,320
+pv_from_the_ashes head 178,113,353,288 sh 209,302 m 582,245 en 910,234 d 1.6
+pv_broadhead d 0.8 df 1.3
+pv_point_blank d 1.3 df 1.7 nose 529,352 ex 676,320
+pv_broadhead d 0.8 df 1.3
+pv_point_blank d 1.3 df 1.7 nose 529,352 ex 676,320

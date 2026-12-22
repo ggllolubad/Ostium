@@ -1,46 +1,32 @@
 'use strict';
-// Hasty Reload. Reversed close crop (him mirrored at the right, facing left). Chain: the bow at his hip in his near hand,
-// he has jammed the goat's-foot lever over the string one-handed (far fist on the lever's handle) -> the claws slipped
-// off: the lever kicks up out of his grip and the string has snapped back across his knuckles -> the glove is torn open
-// over the knuckles and blood springs from it (Lose 1 HP) -> the bolt he was fumbling toward the groove is knocked
-// from his near fist and drops, turning (Wake, Span: he will try again).
-// Anchors: the bow is the rig's at rest (mirrored); the far fist is solved onto a point just above the nut; the lever's
-// fork is drawn at the nut (measured bow point), its handle out through the far fist's measured centre and on past it,
-// kicked up; the blood leaves the far fist's knuckles (the fist's leading edge toward the prod).
-// Layers: figure (bow loosed: the string has gone) -> dropped bolt -> lever (fork, claws, handle) -> far fist over the
-// handle -> torn glove and blood -> motion arcs.
+// Hasty Reload (repair 2026-12-21). Close at the right, facing left, foes already in the doorway: spanning in a rush, he has let
+// the goat's-foot slip -> the string has cracked home, still quivering -> the lever has kicked up out of its hold and its
+// edge has opened his knuckles -> and the bolt he had ready is tumbling away in front of him.
+// 3D: the bow lies nose-down to the left, its butt against his belly, far fist round the stock; the near fist, up, still has the lever.
+// Layers: wall, doorway, foes -> him, bow3 (loosed), string blur -> far fist -> lever -> near fist, blood -> bolt.
 const K = require('../r2kit'), P = require('../r2parts'), A = require('../parts_pv'), { hy, f, INK } = K;
 module.exports = () => {
-  const C = hy.card('pv_hasty_reload', { land: [240, 140] });
-  P.inkDefs(C);
-  const s = 1.55, o = { at: [860, 500], scale: s, mirror: true, bow: 'loosed' };
-  const R0 = A.hero(C, {}, o), B0 = A.bow(R0);
-  const tgt = B0.at(2.0, -100);   // above the stock: the handle kicked up steeply from the nut
-  const rf = A.reach(C, {}, 'f', tgt, o, { ua: [-180, 180, 4], fa: [-150, 20, 4] });
-  const R = A.hero(C, rf.pose, o); R.put();
-  const B = A.bow(R), fist = R.fist('f');
-  // ---- the dropped bolt, turning below the bow, a short arc of its fall
-  { const p = [B.at(1.6, 0)[0] - 30, B.at(1.6, 0)[1] + 120], a = 62 * Math.PI / 180; A.bolt(C, [p[0] + Math.cos(a) * 70, p[1] + Math.sin(a) * 70], [Math.cos(a), Math.sin(a)], 150, { w: 10, halo: 3, vane: '#e2d4ae' });
-    const c = [p[0] - 10, p[1] - 70]; const pts = []; for (let i = 0; i <= 8; i++) { const t = -0.4 + i * 0.12; pts.push([c[0] + Math.cos(t) * 90, c[1] + Math.sin(t) * 90]); } P.dry(C, pts, 4, '#e8dcc4', { dry: 1, body: false, op: 0.3, bristles: 3 }); }
-  // ---- the lever: its fork at the nut, kicked up and back, the handle running out through his fist
-  const fork = B.at(2.65, -14), hd = [fist[0] - fork[0], fist[1] - fork[1]], hl = Math.hypot(...hd), hu = [hd[0] / hl, hd[1] / hl], hn = [-hu[1], hu[0]];
-  const end = [fist[0] + hu[0] * 70, fist[1] + hu[1] * 70];
-  // the claws: two flat curved arms from the fork's hinge, now swung off the string, open toward the prod
-  for (const sg of [-1, 1]) { const q = (a, b) => [fork[0] + hu[0] * a + hn[0] * b * sg, fork[1] + hu[1] * a + hn[1] * b * sg];
-    A.fbar(C, [q(4, 10), q(-26, 22), q(-54, 18), q(-66, 4), q(-60, -6)], [15, 14, 12, 10, 8], { pal: A.PAL.iron, t: 5, dents: 1, seed: 3 + sg }); }
-  A.fbar(C, [[fork[0] - hu[0] * 6, fork[1] - hu[1] * 6], A.lerp2(fork, end, 0.5), end], [32, 26, 22], { pal: A.PAL.iron, t: 9, dents: 4, seed: 7 });
-  A.rivet(C, fork, 8);
-  // its kick: two faint arcs round the fist where the handle swung up
-  for (const [r0, op] of [[70, 0.35], [90, 0.22]]) { const a0 = Math.atan2(hu[1], hu[0]), pts = []; for (let i = 0; i <= 8; i++) { const a = a0 + 0.55 * (i / 8); pts.push([fist[0] + Math.cos(a) * r0, fist[1] + Math.sin(a) * r0]); } P.dry(C, pts, 4, '#e8dcc4', { dry: 1, body: false, op, bristles: 3 }); }
-  R.over(['hand_f']);
-  // ---- the torn glove over the knuckles (the fist's edge toward the prod): the leather split open, raw red under it,
-  // a flap curling up, blood springing out in drops and running over the fist
-  const kn = [fist[0] - 17 * s, fist[1] - 2 * s], GS = 1.15;   // the knuckles: the fist's edge toward the prod
-  C.raw(`<g transform="translate(${f(kn[0])},${f(kn[1])}) scale(${GS})"><path d="M-16,-4Q0,-14 16,-2Q2,10 -16,-4Z" fill="#8a1a14" stroke="${INK}" stroke-width="1.4"/><path d="M-10,-3Q0,-8 10,-2" stroke="#e86a5a" stroke-width="1.4" fill="none"/><path d="M12,-4Q20,-22 8,-26L4,-10Z" fill="#3a2418" stroke="${INK}" stroke-width="1.3"/><path d="M-14,-4L-20,-12L-10,-8" fill="#3a2418" stroke="${INK}" stroke-width="1.2"/></g>`);
-  P.blood(C, [kn[0] + 4, kn[1] + 22], 9, { runs: 2, run: 46, fleck: 3 });
-  for (const [dx, dy, r] of [[-34, -38, 7], [-62, -18, 5.5], [-16, -64, 5], [-74, -52, 4], [-46, -84, 3.6], [-96, -30, 3]]) P.bloodDrop(C, [kn[0] + dx, kn[1] + dy], r);
-  // the string's snap: a bright whip-line across the knuckles toward the prod tip
-  { const pt = B.at(3.4, 0); C.raw(`<path d="M${f(kn[0] + 6)},${f(kn[1] + 4)}Q${f((kn[0] + pt[0]) / 2)},${f((kn[1] + pt[1]) / 2 - 30)} ${f(pt[0])},${f(pt[1])}" stroke="#f4ead0" stroke-width="2" fill="none" opacity="0.5"/>`); }
-  A.log('pv_hasty_reload', `rf ${rf.d.toFixed(1)} fist ${fist.map(Math.round)} fork ${fork.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  const C = hy.card('pv_hasty_reload', { land: [420, 300] }), s = 1.06, base = { torso: 6, head: 12 }, o = { at: [858, 496], scale: s, rot: 0, free: true, mirror: true, bow: 'loosed', skip: [A.RUN.pavise, A.RUN.guige], hide: ['crossbow'] };
+  A.stoneRoom(C, { floorY: 486, L: [150, 300], R: 760, warm: '#80582f', cold: '#141010', seed: 71, bw: 100, bh: 48 });
+  A.doorLit(C, { x0: 46, x1: 250, y0: 92, y1: 196, fy: 490, spill: 120, lean: 60 });
+  A.cloak(C, { spine: [[196, 500], [200, 420], [206, 340], [214, 286], [226, 254]], k: 0.5, face: 1, head: 4, L: [120, 200], lit: '#ffc070', eyes: 'slit', seed: 3, glow: 0.3, rimW: 2.6, near: { el: [190, 222], wr: [178, 164], hand: 'fist' } });
+  A.cloak(C, { spine: [[102, 520], [108, 430], [118, 336], [136, 268], [156, 230]], k: 0.6, face: 1, head: 6, L: [60, 200], lit: '#ffc070', eyes: 'slit', seed: 9, glow: 0.3, rimW: 2.8, near: { el: [176, 330], wr: [234, 318], hand: 'open' } });
+  // the bow's line, then both arms solved onto it
+  const a = 157 * Math.PI / 180, B = { butt: [822, 372], dir: [Math.cos(a), Math.sin(a)] }, b3 = { s, state: 'loosed', cant: 50, span: 1.22, drop: 0 }, X = A.bow3(C, B, b3), gF = X.P(1.35, -8, 0), gN = [622, 206];
+  const Qf = A.reach(C, base, 'f', gF, Object.assign({ bend: [-150, 0] }, o)), Qn = A.reach(C, Qf.pose, 'n', gN, Object.assign({ bend: [-150, 0] }, o)), R = A.hero(C, Qn.pose, o), hn = R.fist('n'), hf2 = R.fist('f');
+  A.log('pv_hasty_reload', `f ${Qf.d.toFixed(1)} n ${Qn.d.toFixed(1)} hn ${hn.map(Math.round)} hf ${hf2.map(Math.round)} rest ${X.rest.map(Math.round)} head ${R.bbox('head').map(Math.round)}`);
+  R.put(); X.back(); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], only: ['hand_f'], filter: null }); X.front();
+  // the string still quivering: pale ghosts of it either side of its line
+  { const t0 = X.tipF, t1 = X.tipN, m = [(t0[0] + t1[0]) / 2, (t0[1] + t1[1]) / 2]; for (const [k, op] of [[-34, 0.5], [-20, 0.6], [22, 0.55], [38, 0.4]]) C.raw(`<path d="M${t0.map(f)}Q${f(m[0] + X.u[0] * k * 1.6)},${f(m[1] + X.u[1] * k * 1.6)} ${t1.map(f)}" stroke="#f4e8c8" stroke-width="2.6" fill="none" opacity="${op}"/>`); }
+  // the lever: kicked up, its fork off the string, the sweep it made behind it
+  const ld = [-0.80, -0.60], tipL = [hn[0] + ld[0] * 200, hn[1] + ld[1] * 200], st = X.P(2.5, 26, 0);
+  { const q = A.curve([st, [st[0] - 74, st[1] - 60], [tipL[0] - 34, tipL[1] + 90], [tipL[0] - 12, tipL[1] + 24]], 24); for (const [d, w, op] of [[0, 9, 0.5], [16, 5, 0.38], [-14, 4, 0.3]]) { const L2 = [], R2 = []; q.forEach((p, i) => { const k = w * Math.sin(Math.PI * Math.min(1, i / 24 * 0.9 + 0.05)); L2.push([p[0] + d - k / 2, p[1]]); R2.unshift([p[0] + d + k / 2, p[1]]); }); C.raw(`<path d="${K.smooth([...L2, ...R2], true, 0.7)}" fill="#ffe8c0" opacity="${op}"/>`); } }
+  C.raw('<g filter="url(#fig)">'); A.goatLever(C, hn, ld, 132, { k: 1.18 }); C.raw('</g>'); A.figDraw(C, R, Qn.pose, { hide: ['crossbow'], only: ['hand_n'], filter: null });
+  // the knuckles laid open: a red gash across them, blood thrown the way the lever went and running down his wrist
+  { const k0 = [hn[0] - 17, hn[1] - 6], r = A.rng11(5); C.raw(`<path d="${K.smooth([[k0[0] - 5, k0[1] - 17], [k0[0] + 6, k0[1] - 10], [k0[0] + 5, k0[1] + 5], [k0[0] + 2, k0[1] + 19], [k0[0] - 6, k0[1] + 5]], true, 0.8)}" fill="#b01e12" stroke="#3a0605" stroke-width="2.4"/><path d="M${f(k0[0] - 1)},${f(k0[1] - 10)}q4,8 1,18" stroke="#ff9a84" stroke-width="2" fill="none"/>`); A.bleed(C, [k0[0] + 2, k0[1] + 14], 66, 5.4, 3); A.bleed(C, [k0[0] + 14, k0[1] + 18], 40, 4.4, 6); for (let i = 0; i < 15; i++) { const an = -2.5 + (r() - 0.5) * 1.5, d = 40 + r() * 105, p = [k0[0] + Math.cos(an) * d, k0[1] + Math.sin(an) * d + d * d * 0.0012]; if (Math.abs((p[0] - hn[0]) * ld[1] - (p[1] - hn[1]) * ld[0]) < 24) continue; P.bloodDrop(C, p, 2.6 + r() * 3.6); } }
+  // the bolt, tumbling: end over end in front of him, the turn it has made shown by two arcs and a ghost of itself
+  { const c = [388, 356], an = 58 * Math.PI / 180, d = [Math.cos(an), Math.sin(an)], L = 218, d0 = [Math.cos(an - 0.62), Math.sin(an - 0.62)]; C.raw('<g opacity="0.26">'); A.bolt(C, [c[0] - 26 + d0[0] * L / 2, c[1] - 44 + d0[1] * L / 2], d0, L, { w: 14, vane: '#e8dcb8' }); C.raw('</g>');
+    for (const [R0, a0, a1, w] of [[124, 1.62, 2.3, 5], [140, 1.7, 2.2, 3], [124, -1.52, -0.86, 5], [140, -1.42, -0.95, 3]]) { const q = Array.from({ length: 9 }, (_, i) => { const t = a0 + (a1 - a0) * i / 8; return [c[0] + Math.cos(t) * R0, c[1] + Math.sin(t) * R0]; }); C.raw(`<path d="${K.smooth(q, false, 0.9)}" stroke="#ffe8c0" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="0.5"/>`); }
+    C.raw('<g filter="url(#fig)">'); A.bolt(C, [c[0] + d[0] * L / 2, c[1] + d[1] * L / 2], d, L, { w: 16, head: 'heavy', vane: '#f0e4c0' }); C.raw('</g>'); C.raw(`<ellipse cx="${c[0] + 20}" cy="560" rx="66" ry="9" fill="#000" opacity="0.5" filter="url(#soft)"/>`); }
   return C.svg();
 };
