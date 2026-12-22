@@ -19,3 +19,4 @@
 - Stances used: low cut, blade level, back arm out; down on one knee, both hands on a raised mallet; leaning back up a stair, both hands on a chain.
 - A fist closed on top of an upright peg, or a tool held level at the lap, reads crude: lift the tool overhead. A chain's loose tail goes nowhere near his lap: stop it two links past the fist.
 - Second try (no foe near a chain or wire): hedgeBank + rabbitSnare; bigCuff (two jaws, 'back' / 'front') on greatSword k 2.75, chain to a fist at the frame edge (take the fist's real place from R.bbox('hand_n')). A bare-looking hand with red bands at the wrist = a bound wrist: grey glove, stitched cuff.
+- Fix round 2: thin wire must be dark and thick (15 px with its ink, on pale mud) to live at 117 px; three drops at most; its tail bends down to a low tie on the peg (straight = a magnifying glass). `hopTrack` = rabbit prints.

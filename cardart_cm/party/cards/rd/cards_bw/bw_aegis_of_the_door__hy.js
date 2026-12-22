@@ -1,15 +1,14 @@
 'use strict';
-// Church Door. Chain: the church door stands shut on the company inside -> light from within leaks round its edges and
-// out under it in a wedge across the floor (every hero gains Ward) -> the foes outside stand back from the light, their
-// shadows thrown long behind them.
-const K = require('../r2kit'), P = require('../r2parts'), FX = require('../../element_fx'), S = require('../scene2'), { hy, f, poly, smooth } = K;
+// Church Door (batch bw-b1, 2026-12-22). The west door of a church by night. The nave behind him is full of candle light -> he has taken the church's own great leaf off its hinges and stands on the step outside with it before him, his shield and theirs, his mace back over his shoulder ->
+// two armed things that came up out of the dark for the light are stopped by it: the near one, its back to us, swings an axe up; the other throws up an arm against the glare. Anchor: the leaf, planted on the step. Layers: wall, nave, orders, steps -> far foe -> him -> leaf -> his far hand on its edge -> near foe.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), Y = require('../parts_x2'), B = require('../parts_bw3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('bw_aegis_of_the_door', { land: [520, 240] });
-  const id = 'bw_aegis_of_the_door', at = [460, 320], h = 540, Fr = q => P.objFr(id, at, h, 0, q);
-  const bl = Fr([0.06, 0.97]), br = Fr([0.94, 0.97]);
-  C.raw(`<path d="M${f(bl[0])},${f(bl[1])}L${f(br[0])},${f(br[1])}L1120,612L60,612Z" fill="#f4e2a0" opacity="0.6" filter="url(#soft)"/>`);
-  C.glow(at[0], at[1], 330, '#f4e2a0', 0.5);
-  for (const [x, hh] of [[880, 440], [1020, 480]]) { hy.foe(C, 'cower', { at: [x, 610], h: hh }); C.raw(`<path d="M${x - 30},606L${x + 260},640L${x + 300},612L${x + 40},600Z" fill="#000" opacity="0.45"/>`); }
-  K.obj(C, id, { at, h });
+  const C = hy.card('bw_aegis_of_the_door', { land: [560, 300] }), L = [780, 280], lit = '#ffdc9c'; B.churchDoor(C, { cx: 800, hw: 160, ys: 250, k: 1.08 });
+  const o = { at: [842, 334], scale: 0.76, mirror: true, feet: { n: [908, 522], f: [784, 516] }, lit: { rim: '#fff0c0' } }, R = W.him(C, { torso: 8, head: 0 }, o, { n: { to: [952, 214], mace: true, grip: -100, len: 1.4, bend: -1 }, f: { to: [692, 262], len: 1.25, bend: 1, grip: -90 } });
+  { const F = Y.foe(C, [[388, 570], [392, 484], [396, 404], [388, 340], [378, 306]], 0.68, 1, { L, lit, eyes: 'wide', seed: 6, head: 4, rimW: 3.6 }); F.sword([420, 366], [440, 440], [478, 384], -98, 210, 10); }
+  R.shadow(568); R.draw();
+  const P = B.churchLeaf(C, [[524, 74], [676, 44], [676, 590], [524, 562]]); C.raw('<ellipse cx="606" cy="584" rx="110" ry="10" fill="#000" opacity="0.5" filter="url(#soft)"/>');
+  R.top('f', ['hand'], true);
+  { const F = Y.foe(C, [[150, 660], [160, 566], [172, 470], [178, 388], [176, 344]], 1.0, 1, { L, lit, seed: 5, head: 2, eyes: 'open', rimW: 4 }); F.axe([128, 430], [56, 366], [70, 250], -78, 120, 88, 1, 96); F.arm([214, 440], [262, 520], [322, 466], 'open'); }
   return C.svg();
 };

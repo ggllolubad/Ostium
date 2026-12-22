@@ -116,3 +116,4 @@
 
 ## Urgent batch 2, 2026-12-22 (white_work): parts_x2.js
 - narrowStreet, flungSheet (one wide clear sheet BEHIND the foes), petal. Water on the foes = thin runs with a drop at the end; torn tongues over shoulders = rags or icicles, `drip`s = icing. Keep petals and drops 38 px off every eye.
+- Fix round 2: thrown water = ONE falling arc that ends on the first figure, then short low pieces and drops; anything arching over all of them = a dome. A bounce drawn as one long arc across a hood = a tentacle.

@@ -54,3 +54,4 @@
 - Stances used: two fists apart over a fire; both hands up at a cord (near hand on the feather, low, or the sleeve covers her mouth); both hands on a gate's edge; leaning out round a gate.
 - Reads caught: smooth feathers = surfboards or fairy lights (splits, barbs, down: plume); wax runs with beads under a hem = legs; a coffin shadow drawn straight at us = a hexagon (slant it, longer than wide); her behind a barred gate = in a cage (solid boards).
 - Second half: stoneHill, hagStone (inHole, lip), hexGas (use this, not hexSmoke: a furry scarf), plateCoat, sackDoll (sits on an edge). Blood blobs on a doll's nose = a clown.
+- Fix round 2: hagStone is now rough, pitted, hole off centre (an even ring with a side band = a tyre). Her hands on a rim: hide hand_n and hand_f, gloveHand over the stone, drawn after the smoke.
