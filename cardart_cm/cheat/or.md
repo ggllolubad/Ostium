@@ -55,3 +55,17 @@
 - A second hero's blade must not end at the hip of the one in front: carry it upright.
 - Second half: loomField + overKnot (s 21: at 34 the knot opened into a ring), hands = parts_al3 gloveHand with bare skin and PINCH, sleeves drawn AFTER the hands. Second try: horseBack (a harnessed horse from the box, behind and above; light coat or the volume is lost), sliding stall door = plankLeaf with its free edge toward her. Open palms on a door: orac open 'nf', wn / wf about -55.
 - Fix round 2: the oracle skirt's front panel stands up as a pale tongue when she leans: cover it with a straight robe fall (or_stall). Hands on a thing: hide hand_n, then parts_al3 gloveHand (skin sk, k 0.4 to 0.46) from R.J('hand_n') / R.F.J('hand_n'), back of the hand to us. Horses = `teamHorse` (head in profile, round haunches, full tail, little harness); horseBack reads as a chair.
+
+## B+ redraws, first half, 2026-12-22 (13 cards): parts_or3.js
+- Places, once each: coatPassage, dawnStudy + deskTop, observatory, cornNoon + corn, haruspexTemple, cloisterWalk, orreryRoom, countRoom, judgmentHall, shingleBeach + pebbles, clockYard, sandLibrary + dune, steepleView + parapet + spire.
+- Things: decoy, levelCandle, wickFlame, sheet, telescope, blackHole, gathered (a robe dragged into a point), blackSun, stoneSlab, fallenCloth, offalDish, fireBowl, speakHorn, orrery, sandGlass (any lean, sand always level; broken: a hole; top: false = lid off), emptyRobe, omenStone (fn draws what the hole shows), longHammer, copperCock, vaneArm.
+- fingersRound(C, g, R, { a, k }) = her bare fingers and thumb closed over a bar or an edge: a 0 for a level bar held from below, a -90 for a stone's right edge. Draw: palm (X.body), arm, thing, fingers. Better than the rig's fist whenever the thing does not lie square to the forearm.
+- robeFall(C, o.at, o.scale, { m: -1 if mirrored, dx }) hides the pale skirt tongue: dx 0 when she leans 15 deg or more, -30 when she is upright.
+- orac with hide: ['hand_n'] loses BOTH hands (the far arm is the near arm's drawing): draw a gloveHand at R.F.J('hand_n') too.
+- A crank or lever goes low and out to the side: with the grip at chin height her fists and mouth line up (crude at 117 px).
+- A robe torn into strips toward a hole = tentacles; one sheet with folds running into the point = cloth. Even streaks round a black disc = an eye: keep them few, thin and tilted.
+- Ripe corn painted blue-violet for shadow = lavender: keep it dull straw. Corona in sharp points = a cartoon sun: broad soft streamers.
+- A dune or bank laid over a scene needs its ends below the frame, or its cut sides show as boxes.
+- The duelist bent past 50 deg has a square red seat: put the cape over it (cape: -34, sash: -10) or something in front of it.
+- A lit red wound with several equal runs = a red table on legs: two or three runs, unequal, dark mouth.
+- Stances used: two fists on a low crank; two fists on a long haft; two fists on a glass's frame, swung down; finger under the blindfold (close); one hand on a level bar; palms crushing a bead; palms drawn down over a field; bent over a dish.

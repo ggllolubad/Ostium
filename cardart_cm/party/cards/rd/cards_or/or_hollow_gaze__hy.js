@@ -1,36 +1,19 @@
 'use strict';
-// Hollow Gaze (extreme close-up). Chain: the Oracle turns her blind face, the painted eye on her blindfold, on one foe
-// across the room -> the same eye opens on that foe's breast, brushed there in her violet paint, wet and running: it is
-// Marked -> the foes behind it draw back and shrink from it (Mark the target; every hero sheds 3 stress: the company
-// breathes out).
-// Anchor: her head (rig, its drawn box; the painted eye on the blindfold is the rig's own). The marked foe is placed on
-// the line her face points along (from her head box's back to its front, carried on across the room) at its chest; the
-// mark is brushed at its measured chest point, sized from its measured chest width. The other two stand further back
-// (back: true), cowering.
-// Layers: far foes (cowering) -> the marked foe -> its mark -> the Oracle's head and shoulders (close, nearest).
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f } = K;
+// Hollow Gaze (or-b2 redraw, 2026-12-22). A cold hall of judgment. Close: she hooks one finger under her blindfold and lifts it -> violet light from the eye beneath -> what stood before her is hollow from hood to hem: robe, sleeves and hood still stand in a foe's shape, only cloth, lining and empty cuffs, its sword dropped on the flags.
+// Anchor: the empty robe. Layers: hall -> sword, robe -> gaze -> her -> her hand.
+const K = require('../r2kit'), PV = require('../parts_pv'), W = require('../parts_bw'), O = require('../parts_or2'), X = require('../parts_x1'), A3 = require('../parts_al3'), N = require('../parts_or3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_hollow_gaze', { land: [880, 200] }); P.inkDefs(C);
-  const VI = { col: '#6c4c9c', dark: '#2e1a4a', lite: '#d6c2f2' };
-  // her head, close: the rig at a large scale, its pelvis far below the frame, head lifted toward the foe
-  const o = { at: [150, 900], scale: 2.5, hide: ['hourglass', 'robe_front'], hand: 'hand_n' }, pose = { torso: 4, head: -10, upperarm_n: 30, forearm_n: 70, hand_n: 0, upperarm_f: 30, forearm_f: 60, hand_f: 0 };
-  const R = O.hero(C, pose, o), hb = R.bbox('head'), hc = [(hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2];
-  // the line her face points along: from the back of her head through the front of her face (the blindfold's height)
-  const yE = hb[1] + (hb[3] - hb[1]) * 0.42, look = [hb[2] + 10, yE], dir = O.norm([1, -0.06]);
-  // the far foes, smaller and dimmer, drawing back
-  hy.foe(C, 'cower', { at: [980, 470], h: 340, back: true, flip: true });
-  hy.foe(C, 'cower', { at: [690, 440], h: 330, back: true, flip: true });
-  // the marked foe: its chest on her line of sight
-  const m = hy.foe(C, 'stand', { at: [0, 0], h: 440, measure: true }), tx = 820, ty = look[1] + dir[1] * (tx - look[0]);
-  const Fo = hy.foe(C, 'stand', { at: [tx - m.chest[0], ty - m.chest[1] + 40], h: 440 });
-  P.ground(C, tx, 90, ty - m.chest[1] + 40, 0.5);
-  // the mark: her eye brushed on its breast in violet, wet: the upper lid, the lower lid, the iris, a run from it
-  const sp = O.spanAt(O.foePoly(Fo), Fo.chest[1]), w = (sp[1] - sp[0]) * 0.7, c = [(sp[0] + sp[1]) / 2, Fo.chest[1] + 10];
-  O.inkStroke(C, [[c[0] - w / 2, c[1]], [c[0] - w * 0.2, c[1] - w * 0.26], [c[0] + w * 0.2, c[1] - w * 0.27], [c[0] + w / 2, c[1] - 2]], 7, Object.assign({ pool: false }, VI));
-  O.inkStroke(C, [[c[0] - w / 2 + 4, c[1] + 2], [c[0] - w * 0.15, c[1] + w * 0.22], [c[0] + w * 0.22, c[1] + w * 0.2], [c[0] + w / 2 - 2, c[1] + 1]], 6, Object.assign({ pool: true }, VI));
-  C.raw(`<path d="${CK.pathD(CK.blob(C.r, [c[0] + 2, c[1] - 1], w * 0.15, 10, 0.25, 1), true)}" fill="#4a2e78" stroke="#2e1a4a" stroke-width="1.6"/><circle cx="${f(c[0] - w * 0.03)}" cy="${f(c[1] - w * 0.05)}" r="${f(w * 0.04)}" fill="#e8dcff" opacity="0.85"/>`);
-  // the paint still wet: two runs from the lower lid, of different lengths, each ending in a bead
-  for (const [u, L] of [[-0.18, 34], [0.12, 20]]) { const q = [c[0] + w * u, c[1] + w * 0.2]; O.bloodRun(C, [q, [q[0] + 1, q[1] + L * 0.5], [q[0] - 1, q[1] + L]], 4.4, 2.8, { fill: '#5a3c88', edge: '#2e1a4a', lite: '#b49ae0', glint: '#efe6ff' }); }
-  R.put();
-  C._R = R; return C.svg();
+  const C = hy.card('or_hollow_gaze', { land: [330, 300] }); N.judgmentHall(C);
+  // its sword, dropped from the empty cuff
+  C.raw('<ellipse cx="500" cy="590" rx="130" ry="9" fill="#000" opacity="0.6" filter="url(#soft)"/>'); W.sword(C, [408, 592], [628, 574], { w: 11 });
+  N.emptyRobe(C, [300, 566], 0.96, { face: 1 });
+  const ey = [752, 264], gl = '#a878ff'; for (const [a, b, o] of [[[250, 60], [250, 560], 0.24], [[300, 120], [290, 470], 0.26], [[330, 190], [330, 400], 0.34]]) C.raw(`<path d="${N.S([ey, a, b], 0.05)}" fill="${N.lg(C, [[0, '#e8d8ff', 1], [0.5, gl, 0.8], [1, gl, 0.1]], ey[0], 0, 230, 0)}" opacity="${o}" filter="url(#soft)"/>`);
+  const o = { at: [946, 800], scale: 2.5, mirror: true, hide: ['hand_n'] }, wr = [684, 440], R = O.orac(C, 'oracle', { torso: 6, head: 4 }, o, { n: wr }); K.lit(C, () => R.draw(), { dx: 8, dy: 5, rim: '#d8ccff' });
+  // under the lifted band: brow, socket, the eye alight
+  const sk = N.S([[708, 250], [760, 226], [806, 212], [818, 246], [776, 268], [744, 288], [728, 298], [716, 280]], 0.5); X.body(C, sk, { col: '#6a5848', dark: '#1c120e', lite: '#d8c0ff', w: 4, r: 12, sh: [4, -5] });
+  N.clip(C, sk, () => { C.raw(`<ellipse cx="${ey[0]}" cy="${ey[1]}" rx="34" ry="19" fill="#1c0f28" transform="rotate(-27 ${ey[0]} ${ey[1]})" filter="url(#soft)"/>`); }); C.raw(`<g transform="rotate(-24 ${ey[0]} ${ey[1]})"><path d="M${ey[0] - 25},${ey[1] + 1}Q${ey[0] - 4},${ey[1] - 17} ${ey[0] + 23},${ey[1] - 1}Q${ey[0]},${ey[1] + 13} ${ey[0] - 25},${ey[1] + 1}Z" fill="#f4ecff" stroke="#160a20" stroke-width="4"/><circle cx="${ey[0] - 6}" cy="${ey[1] - 1}" r="8.5" fill="#7a3cf0"/><circle cx="${ey[0] - 6}" cy="${ey[1] - 1}" r="3.6" fill="#ffffff"/></g>`); PV.halo(C, ey, 130, 0.9, gl); PV.halo(C, ey, 44, 0.9, '#f0e4ff');
+  const h = R.J('hand_n'); A3.gloveHand(C, [h[0] + 2, h[1] + 8], -90, 0.95, { sk: '#93806c', fg: { thumb: { d: -40, b: [30, 20], w: 32 }, index: { d: 6, b: [6, 10] }, middle: { d: 8, seg: [44, 30, 22], b: [70, 74] }, ring: { d: 13, seg: [42, 28, 20], b: [76, 74] }, little: { d: 20, seg: [32, 22, 16], b: [74, 70] } } }).draw(); N.LOG('hollow hand ' + h.map(Math.round));
+  // the band pushed up over the fingertip, bunched, its painted eye squeezed in the folds
+  const bd = N.S([[686, 246], [702, 222], [744, 200], [800, 174], [830, 190], [834, 212], [804, 222], [768, 236], [738, 252], [718, 270], [698, 276], [684, 264]], 0.7); X.body(C, bd, { col: '#b8a684', dark: '#3a2c1e', lite: '#fff4d8', w: 6, r: 9, sh: [3, 6], inside: () => { for (const q of [[[704, 266], [740, 232], [800, 200]], [[700, 256], [736, 220], [806, 188]], [[712, 268], [752, 240], [826, 212]]]) { X.line(C, q, 4.6, '#4a3826', 0.75); X.line(C, q.map(e => [e[0], e[1] + 4]), 2, '#fff4d8', 0.5); } C.raw('<ellipse cx="766" cy="212" rx="19" ry="6" fill="none" stroke="#3c2a58" stroke-width="4" transform="rotate(-26 766 212)"/><ellipse cx="765" cy="212" rx="7" ry="5" fill="#3c2a58" transform="rotate(-26 765 212)"/>'); } });
+  return C.svg();
 };

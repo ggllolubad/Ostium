@@ -1,83 +1,21 @@
 'use strict';
-// Entrails (third attempt). Chain: the Oracle's blow has killed the foe: it lies fallen on the flagstones beside a stone
-// basin, opened at the flank, its blood run down to the floor and dragged in a smear up over the basin's rim -> what
-// came out of it lies in the basin, in the blood: two fat loops of gut, one over the other -> the Oracle kneels at the
-// basin and lifts the near loop out of the blood over her fingers to read it (Deal 5; if it kills, 2 Omen).
-// Anchor: the basin (trace/or__or_entrails.json: the library basin mirrored about its widest row's centre so its draped
-// cloth is gone; its silhouette top chain, its under edge, the liquid's fitted ellipse). The basin stands on the floor
-// line at its lowest under-edge point. The foe is placed from the basin: it lies at the depth of the basin's right end
-// (its floor row is the basin's under edge there), feet toward the basin. The wound is a point inside its drawn outline;
-// its blood runs from the wound to its own lower outline, pools on the floor and is smeared from the pool to the rim's
-// right end (the traced silhouette's rightmost point). The gut lies inside the liquid's ellipse (its loops placed in
-// the ellipse's own (u, v) frame) and goes under the blood at its ends (clipped at the surface); her near fist is solved
-// to stand over the near loop, and the loop's lifted part passes over the top of her fist.
-// Kneeling: the rig's skirt swung forward from the hips, cut at the floor line; robe dropping behind her to her heels.
-// Layers: floor -> foe's shadow and pool -> foe -> wound -> the gut stub out of it (end under the pool's blood) -> the
-// wound's upper lip -> the Oracle (kneeling) -> basin -> blood in the bowl -> far loop (sunk, wet shadow under it) -> her
-// near arm again (it reaches over the rim) -> the near loop over her fist -> the blood's lips where the gut goes in.
-const K = require('../r2kit'), P = require('../r2parts'), S = require('../surf'), O = require('../parts_or'), CK = require('../../card_kit'), { hy, f } = K;
+// Entrails (or-b1 redraw, 2026-12-22). A diviner's temple at dusk, a fire-bowl burning. A foe lies dead on the slab, opened, its robe sagging over the edge, one arm hanging, its eyes shut -> what was in it is in the wide bronze dish beside it: the liver, the coils -> she leans over the dish, a finger on the liver, and reads.
+// Anchor: the dish. Layers: temple -> her -> slab -> the dead foe, cloth, arm -> plinth, dish -> her hands.
+const K = require('../r2kit'), PV = require('../parts_pv'), O = require('../parts_or2'), X = require('../parts_x1'), Y = require('../parts_x2'), U = require('../parts_du2'), T3 = require('../parts_du3'), A3 = require('../parts_al3'), N = require('../parts_or3'), { hy, f, smooth, INK } = K;
 module.exports = () => {
-  const C = hy.card('or_entrails', { land: [720, 220] }); P.inkDefs(C);
-  const id = 'or_entrails', F = O.feats(id), GUT = { col: '#6e4046', dark: '#2c1216', mid: '#94646a', lite: '#fbe6e4' };
-  O.flags(C, 300, { vp: [560, -260], lp: [560, 470], lr: 560, col: '#6e6456', lop: 0.5 });
-  // the basin on the floor: its lowest under-edge point on the floor line
-  const un = F.lines.under, bot = un.reduce((m, q) => (q[1] > m[1] ? q : m)), sc = 0.35, H = O.place(id, bot, [410, 606], 0, sc);
-  const liq = O.tracedAt(id, 'ell', H), topC = O.tracedAt(id, 'top', H), sil = O.tracedAt(id, 'under', H);
-  const lc = O.cen(liq), lx = liq.map(q => q[0]), ly = liq.map(q => q[1]), LW = Math.max(...lx) - Math.min(...lx), LH = Math.max(...ly) - Math.min(...ly);
-  const L = (u, v) => [lc[0] + LW * u, lc[1] + LH * v];
-  const rEnd = topC.concat(sil).reduce((m, q) => (q[0] > m[0] ? q : m)), floorR = sil.reduce((m, q) => (q[0] > m[0] ? q : m));
-  // the fallen foe, hood to the right (eyes showing), feet toward the basin, lying at the depth of the basin's right end
-  const fh = 400, k = fh / 400, fy = floorR[1] - 4, fat = [rEnd[0] - 40 + 204 * k, fy];
-  P.ground(C, fat[0], 250, fy + 2, 0.55);
-  const Fo = hy.foe(C, 'fallen', { at: fat, h: fh, flip: true }), poly = O.foePoly(Fo);
-  // the wound: low on its flank between its feet and its chest; its blood runs down to its lower outline and pools
-  const wx = fat[0] - 64 * k, ysW = O.crossX(poly, wx), low = ysW[ysW.length - 1], top = ysW[0], wd = [wx, top + (low - top) * 0.55];
-  const pc = [wx - 50, fy + 12];
-  O.pool(C, [pc[0] + 10, pc[1]], 76, 11);
-  const sub0 = (e, w) => `M${f(e[0] - w)},${f(e[1])}A${f(w)},${f(w * 0.36)} 0 0 0 ${f(e[0] + w)},${f(e[1])}L${f(e[0] + w)},${f(e[1] + 300)}L${f(e[0] - w)},${f(e[1] + 300)}Z`;
-  const W2 = 30, gash = [[-W2, 3], [-W2 * 0.7, -6], [-W2 * 0.35, -11], [0, -12], [W2 * 0.4, -10], [W2 * 0.75, -5], [W2, 0], [W2 * 0.7, 9], [W2 * 0.3, 14], [-W2 * 0.1, 15], [-W2 * 0.5, 12], [-W2 * 0.85, 8]].map(q => [wd[0] + q[0] + (C.r() - 0.5) * 3, wd[1] + q[1] + (C.r() - 0.5) * 3]);
-  C.raw(`<path d="${CK.pathD(gash, true)}" fill="#1a0204"/><path d="${CK.pathD(gash.slice(1, 6).map(q => [q[0], q[1] + 3]))}" fill="none" stroke="#4a0c0c" stroke-width="5" stroke-linecap="round" opacity="0.8" filter="url(#soft)"/>`);
-  // what is left of it outside the basin: the same gut out of the wound, sagging down its flank to the floor and lying
-  // along the floor toward the basin, its end under the pool's blood
-  const stub = [[wd[0] + 6, wd[1] - 8], [wd[0] - 4, wd[1] + 10], [wd[0] - 28, (wd[1] + low) / 2 + 12], [pc[0] + 2, pc[1] - 2], [pc[0] - 24, pc[1] + 3], [pc[0] - 30, pc[1] + 40]];
-  const sk = 'st' + C.id_(); C.def(`<clipPath id="${sk}"><path d="M-10,-10L1130,-10L1130,640L-10,640Z ${sub0([pc[0] - 26, pc[1] + 4], 9)}" clip-rule="evenodd"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${sk})">`); O.coil(C, stub, 11); C.raw('</g>');
-  // the wound's upper lip: the foe's own dark body over the gut where it comes out (so no end of it shows), a raw
-  // dark-red edge along it; the gut hangs out over the lower lip
-  const lipP = gash.slice(0, 7), flap = lipP.map(q => [q[0], q[1] - 3]).concat(lipP.slice().reverse().map(q => [q[0], q[1] + 11]));
-  C.raw(`<path d="${CK.pathD(flap, true)}" fill="${O.foeFill(C)}"/><path d="${CK.pathD(lipP.slice(1, -1).map(q => [q[0], q[1] + 11]))}" fill="none" stroke="#5a1210" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>`);
-  C.raw(`<path d="M${f(pc[0] - 46)},${f(pc[1] + 4)}A20,6 0 0 0 ${f(pc[0] - 6)},${f(pc[1] + 4)}" fill="none" stroke="#2a0204" stroke-width="4" stroke-linecap="round" opacity="0.85"/>`);
-  // the Oracle kneeling at the basin's left: hips low, bowed over it, her near fist low over the near loop
-  const knee = 598, fistAt = L(-0.02, 0.1 - 100 / LH);
-  const o = { at: [196, 492], scale: 1.0, hide: ['hourglass', 'robe_front', 'upperarm_f', 'forearm_f', 'hand_f', 'foot_n', 'foot_f'], hand: 'hand_n' }, base = { torso: 24, head: -4, hand_n: 10, skirt: -58 };
-  const b0 = O.reach(C, base, 'n', fistAt, o), q0 = O.hero(C, b0.pose, o).fist('n');
-  o.at = [o.at[0] + Math.max(-90, Math.min(90, fistAt[0] - q0[0])), o.at[1]];   // she kneels in by what her arm cannot reach
-  const bn = O.reach(C, base, 'n', fistAt, o), R = O.hero(C, bn.pose, o), pv = R.J('pelvis');
-  C.cel(O.D([[pv[0] - 44, pv[1] - 20], [pv[0] - 70, pv[1] + 40], [pv[0] - 84, knee + 2], [pv[0] + 40, knee + 2], [pv[0] + 20, pv[1]]], true), '#3a3440', { w: 4, tone: 0.25, hatch: 0.2 });
-  P.ground(C, pv[0] + 60, 170, knee + 4, 0.55);
-  const cR = 'kc' + C.id_(); C.def(`<clipPath id="${cR}"><rect x="-10" y="-10" width="1140" height="${f(knee + 12)}"/></clipPath>`);
-  C.raw(`<g clip-path="url(#${cR})">`); R.put(); C.raw('</g>');
-  P.ground(C, H.cp[0], 270, 608, 0.55);
-  O.drawPin(C, H);
-  // the blood in the bowl: the liquid's own ellipse, dark red, deeper toward its near side, a wet highlight along its far
-  // edge (the ellipse's far chain carried in), a dark ring where it meets the stone
-  const cid = 'lq' + C.id_(), gid = 'lg' + C.id_(), dL = O.D(liq, true);
-  C.def(`<clipPath id="${cid}"><path d="${dL}"/></clipPath><radialGradient id="${gid}" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#6a1012"/><stop offset="0.6" stop-color="#420608"/><stop offset="1" stop-color="#1e0204"/></radialGradient>`);
-  C.raw(`<g clip-path="url(#${cid})"><path d="${dL}" fill="url(#${gid})"/>`);
-  const farC = liq.filter(q => q[1] < lc[1] - LH * 0.18).sort((a, b) => a[0] - b[0]);
-  C.raw(`<path d="${O.D(farC.map(q => [lc[0] + (q[0] - lc[0]) * 0.86, lc[1] + (q[1] - lc[1]) * 0.8]))}" fill="none" stroke="#e8a09a" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>`);
-  C.raw(`<path d="${dL}" fill="none" stroke="#0a0002" stroke-width="10" opacity="0.5"/></g>`);
-  // the gut: a heap of many narrow coils packed tight in the blood (O.gutHeap), its foot in the blood; her near arm
-  // reaches over the rim; one narrow loop of it is lifted out of the heap over her fist (from the heap's front right, up
-  // over the top of the fist, hanging off the far side and back down into the heap)
-  const hcN = L(0.0, 0.06), heap = O.gutHeap(C, hcN, LW * 0.42, 58, { rows: 8, w: 12 });
-  R.over(['upperarm_n', 'forearm_n', 'hand_n']);
-  const hc = R.fist('n'), a0 = [hcN[0] + LW * 0.27, heap.top(hcN[0] + LW * 0.27) + 12], a1 = [hcN[0] - LW * 0.17, heap.top(hcN[0] - LW * 0.17) + 14];
-  const loop = [a0, [a0[0] - 4, a0[1] - 22], [(a0[0] + hc[0]) / 2 + 14, (a0[1] + hc[1]) / 2 - 6], [hc[0] + 24, hc[1] - 10], [hc[0] + 12, hc[1] - 19], [hc[0] - 4, hc[1] - 21], [hc[0] - 19, hc[1] - 12], [hc[0] - 24, hc[1] + 8], [a1[0] + 4, a1[1] - 18], a1];
-  O.coil(C, loop, 13);
-  // the blood's lip where the loop goes back into the heap, a drip off its lowest point
-  for (const e of [a0, a1]) C.raw(`<path d="M${f(e[0] - 9)},${f(e[1] - 1)}Q${f(e[0])},${f(e[1] + 5)} ${f(e[0] + 9)},${f(e[1] - 1)}" fill="none" stroke="#3a0408" stroke-width="3.4" stroke-linecap="round"/>`);
-  P.bloodDrop(C, [hc[0] - 24, hc[1] + 24], 3);
-  if (process.env.OR_DBG) require('fs').writeFileSync('/tmp/claude-0/-home-claude/468462dd-895a-51d0-ac72-374b4b2146de/scratchpad/orx/dbg_en.txt', JSON.stringify({ LW, LH, lc, hc, top: heap.top(hc[0]) }));
-  C._R = R; return C.svg();
+  const C = hy.card('or_entrails', { land: [850, 440] }), L = [250, 210], lit = '#ffc890'; N.haruspexTemple(C, { L: [280, 220] }); N.fireBowl(C, [262, 232], 44, 452);
+  const o = { at: [596, 520], scale: 1.42, hide: ['hand_n'] }, tip = [806, 470], R = O.orac(C, 'oracle', { torso: 24, head: 10 }, o, { n: [778, 392], f: [946, 402] }); K.lit(C, () => R.draw(), { dx: 6, dy: 5, rim: '#ffd0a0' });
+  N.stoneSlab(C, 30, 640, 408, 446, 46, 604, { legs: [0.14, 0.82] });
+  // the dead foe on its back: head to the left, lolling; the belly fallen in where it was opened; feet turned up under the hem
+  C.raw(`<ellipse cx="330" cy="434" rx="310" ry="17" fill="#000" opacity="0.8" filter="url(#soft)"/>`);
+  const M = PV.cloak(C, { spine: [[600, 392], [530, 398], [420, 404], [310, 380], [212, 384]], w: [54, 48, 48, 74, 40], k: 0.92, face: 1, head: -16, L, lit, eyes: 'shut', seed: 5, glow: 0.16, shadow: false, hem: true, rimW: 4 });
+  // the opening
+  const cut = [[340, 372], [376, 362], [430, 362], [486, 376], [510, 386], [462, 398], [404, 400], [362, 390]]; C.raw(`<path d="${smooth(cut, true, 0.7)}" fill="#3a0505" stroke="#0a0202" stroke-width="7"/>`); N.clip(C, smooth(cut, true, 0.7), () => { C.raw('<ellipse cx="426" cy="388" rx="76" ry="16" fill="#5c0c08"/><ellipse cx="424" cy="386" rx="52" ry="9" fill="#1c0303"/>'); X.line(C, [[372, 394], [416, 397], [462, 394]], 4, '#e06a58', 0.7); }); X.line(C, [[340, 372], [376, 362], [430, 362], [486, 376], [510, 386]], 3.6, '#ffc8a0', 0.85);
+  // cloth over the slab's edge, blood down it, the hanging arm
+  N.fallenCloth(C, [[322, 414], [380, 424], [450, 420], [540, 424], [608, 416]], [30, 92, 58, 120, 40], { rim: '#e0a878' }); for (const [q, w, k] of [[[[380, 396], [384, 440], [381, 452]], 5, 1], [[[404, 399], [408, 450], [404, 494], [410, 566]], 7, 2], [[[462, 397], [468, 440], [466, 486]], 5, 4]]) T3.thinRun(C, q, w, k);
+  PV.sleeve(C, [286, 404], [262, 470], [246, 540], 0.92, { col: '#0c0807', rim: '#e8b080', op: 0.95, hand: 'open', drop: 0, lw: 3.6 }); C.raw(`<path d="${smooth([[330, 588], [370, 578], [430, 580], [486, 584], [500, 594], [450, 604], [390, 606], [340, 600]], true, 0.8)}" fill="#7c120c" stroke="#1c0303" stroke-width="4"/>`); X.line(C, [[360, 588], [400, 584], [440, 587]], 4, '#ff9a80', 0.7);
+  // plinth and dish
+  X.block(C, 742, 540, 958, 650, { col: '#8c7664', dark: '#1c120c', lite: '#ffd8a8', seed: 5 }); const D = N.offalDish(C, [850, 470], 186, { e: 0.44 }); PV.halo(C, [840, 440], 200, 0.22, '#ffb878');
+  K.lit(C, () => R.topF()); const h = R.J('hand_n'); K.lit(C, () => R.top(['forearm_n'])); const fg = { thumb: { d: -46, b: [30], w: 30 }, index: { d: 2, b: [2, 4] }, middle: { d: 10, seg: [44, 26, 18], b: [84, 80] }, ring: { d: 16, seg: [42, 24, 16], b: [88, 80] }, little: { d: 24, seg: [32, 20, 16], b: [80, 76] } }; A3.gloveHand(C, [h[0] - 4, h[1]], 40, 0.52, { sk: '#b8a088', fg }).draw(); const h2 = R.F.J('hand_n'); A3.gloveHand(C, [h2[0] - 4, h2[1]], 24, 0.42, { sk: '#a08a74', fg: { thumb: { d: -40, b: [16], w: 30 }, index: { d: -6, b: [30, 40] }, middle: { d: 2, b: [34, 40] }, ring: { d: 9, b: [34, 40] }, little: { d: 18, b: [30, 40] } } }).draw(); N.LOG('entrails hand ' + h.map(Math.round));
+  return C.svg();
 };
