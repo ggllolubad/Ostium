@@ -1,41 +1,19 @@
 'use strict';
-// Spatter. Seen wide, the figure small: the pen arm flicked up and forward, the other arm thrown back for balance.
-// Chain: the elementalist flicks his brass reservoir pen overhand -> lightning ink leaves the nib as one tapering whip
-// that comes apart into a spray of drops, a few heavy and many small -> the heavy ones are coming down on the foes of the
-// line -> where the first drops have already landed, each foe's breast carries a wet blot that crackles (1 Volatile of
-// the attuned course on every foe).
-// Anchors: the pen is in his far fist and lies along the fist's own axis; the sheet starts on the nib (the pen's image
-// point through its placement); each gout lies on the line from the arc to a measured point of its foe's breast; the
-// blots and forks are clipped to the foes.
-// Layers: foes; their blots and forks (in each foe); hero; pen; his fist over it; the sheet; the three gouts and drops.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), FX = require('../../element_fx'), { hy, f, poly, smooth } = K;
-module.exports = () => {
-  const id = 'el_flung_ink', C = hy.card(id, { land: [760, 280], course: 'lightning' });
-  P.inkDefs(C);
-  const Fs = [hy.foe(C, 'stand', { at: [1040, 600], h: 370, back: true }), hy.foe(C, 'stand', { at: [890, 604], h: 340, back: true }), hy.foe(C, 'recoil', { at: [720, 608], h: 380 })];
-  const hits = [EL.onFoe(Fs[2], 0.62, 0.34), EL.onFoe(Fs[1], 0.62, 0.36), EL.onFoe(Fs[0], 0.64, 0.36)];
-  hits.forEach((h, i) => { const F = Fs[2 - i]; EL.glow(C, h, 60, 'lightning', 0.9);
-    EL.inFoe(C, F, () => { EL.inkBlot(C, h, 15 - i, 'lightning', { runs: 1, a: i * 40 });
-      for (const [an, L] of [[-150, 34], [-60, 44], [20, 30], [110, 40]]) { const a = (an + i * 25) * Math.PI / 180; C.raw(FX.bolt(C.r, [[h[0], h[1]], [h[0] + Math.cos(a + 0.4) * L * 0.5, h[1] + Math.sin(a + 0.4) * L * 0.5], [h[0] + Math.cos(a) * L, h[1] + Math.sin(a) * L]], 3, FX.COL.lightning)); } }, 10); });
-  const sc = 0.78, at = [170, 452], o = { hide: ['sign', 'book'], hand: 'hand_f', hmin: -170, hmax: 170 };
-  const pose = EL.aimFar(C, { torso: 10, head: -8, upperarm_f: -118, forearm_f: 66, upperarm_n: 44, forearm_n: 70, hand_n: 30, thigh_n: -34, shin_n: 36, thigh_f: 30, shin_f: 6 }, at, sc, -34, o, 0);
-  const R = EL.hero(C, pose, at, sc, o), ax = R.gripAxis(0), g = R.grip();
-  const gI = [360, 380], nI = [40, 874], s = 0.24 * sc, a = Math.atan2(ax[1], ax[0]) * 180 / Math.PI - Math.atan2(nI[1] - gI[1], nI[0] - gI[0]) * 180 / Math.PI, T = q => P.pinAt(gI, g, a, s, q), nib = T(nI);
-  P.ground(C, 200, 110, 604);
-  // the flick: two swept strokes behind the pen's swing
-  for (const k of [0, 1]) P.dry(C, [[nib[0] - 110 + k * 20, nib[1] - 20 - k * 26], [nib[0] - 60 + k * 10, nib[1] - 40 - k * 16], [nib[0] - 12, nib[1] - 12 - k * 8]], 7 - k * 2, C.pal[3], { dry: 1, op: 0.45, bristles: 4, body: false });
-  R.put();
-  EL.pin(C, id, gI, g, a, s, { filter: 'url(#fig)' });
-  R.over(['hand_f']);
-  // the flick: ONE tapering whip of ink off the nib, along the pen's own line, thinning as it climbs and coming apart
-  // at its end into a spray: a few heavy teardrops, each on its way down to one foe's blot, and many small ones
-  const last = hits[2], apex = [(nib[0] + last[0]) / 2 + 20, Math.min(nib[1], last[1]) - 150];
-  const B = t => [(1 - t) * (1 - t) * nib[0] + 2 * t * (1 - t) * apex[0] + t * t * last[0], (1 - t) * (1 - t) * nib[1] + 2 * t * (1 - t) * apex[1] + t * t * last[1]];
-  EL.glow(C, B(0.35), 150, 'lightning', 0.35);
-  EL.ribbon(C, Array.from({ length: 9 }, (_, i) => B(i / 8 * 0.42)), t => 1.2 + 12 * (1 - t) ** 1.5 * Math.min(1, t * 9 + 0.25), 'lightning', { seed: 3, twist: [], streaks: 2, ends: 'none', edge: 1.8 });
-  // the big drops: one per foe, on the line from the whip's end region down to that foe's blot
-  [[0.5, 0, 11, 0.5], [0.66, 1, 9, 0.46], [0.82, 2, 8, 0.44]].forEach(([t, i, r, k]) => { const q = B(t), h = hits[i], e = [q[0] + (h[0] - q[0]) * k, q[1] + (h[1] - q[1]) * k]; EL.drop(C, e, r, 'lightning', [h[0] - q[0], h[1] - q[1]]); EL.drop(C, [e[0] + (h[0] - e[0]) * 0.55 + 5, e[1] + (h[1] - e[1]) * 0.55], r * 0.42, 'lightning', [h[0] - q[0], h[1] - q[1]]); });
-  // the small ones, scattered off the arc beyond the whip's end, sizes all different
-  [[0.44, -8, 5], [0.47, 12, 3], [0.53, -16, 2.2], [0.57, 9, 4], [0.61, -6, 2.6], [0.69, 14, 3.2], [0.73, -12, 2], [0.77, 4, 4.4], [0.86, -9, 2.4], [0.9, 10, 3], [0.94, -2, 1.8]].forEach(([t, dy, r]) => { const q = B(t), q1 = B(t + 0.03); EL.drop(C, [q[0], q[1] + dy], r * 1.45, 'lightning', [q1[0] - q[0], q1[1] - q[1] + 0.5]); });
-  return C.svg();
+// Spatter (el-p1, 2026-12-22). A painter's loft under a skylight. He has whipped a great loaded bristle brush across at full stretch, hairs sprung loose from its belly -> one long
+// uneven spatter of the course goes off it across the room, thick clots and fine drops, and takes three foes, each somewhere else.
+// Drawn with him at the left and turned over at the end. Layers: loft -> far foes -> near foe -> spatter -> hits -> him -> brush -> fist.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), E5 = require('../parts_el5'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_flung_ink', { land: [760, 320], course }), cl = M.CC[course][3], c = E5.paintersLoft(C), r = PV.rng11(6);
+  const S = (x, z, o) => { const p = c.P(x, 0, z), k = c.s(z) * 1.8 / 490; E5.shadow(C, p[0], p[1], 110 * k, 13 * k); return Object.assign(E.stand(C, p, k, Object.assign({ L: [520, 200], lit: cl, eyes: 'wide', glow: 0.3 }, o)), { k }); };
+  const F = [S(0.78, 3.5, { bend: [0, 4, 10, 26, 40], face: -1, head: 18, seed: 4, near: { el: [-50, -180], wr: [-10, -110], hand: 'open', sh: [8, -252] } }), S(1.52, 2.85, { bend: [-6, 0, 14, 40, 66], face: -1, head: 24, seed: 8, near: { el: [-46, -186], wr: [-10, -110], hand: 'open', sh: [22, -254] } }), S(1.84, 2.1, { bend: [10, 0, -6, -10, 6], face: -1, head: 4, seed: 11, near: { el: [-90, -170], wr: [-50, -84], hand: 'open', sh: [-22, -252] }, far: { el: [96, -180], wr: [120, -100], hand: 'open', sh: [34, -250] } })];
+  const at = [F[0].at(19, 0.4), F[1].at(17, 0.3), F[2].at(11, 0.2)], br = [448, 176], R0 = [56, 50, 78]; F.forEach((q, i) => M.take(C, course, q, { c: [at[i][0], at[i][1] + 16], r: 58 * q.k + 10 }, { seed: 5 + i, k: 0.8 }));
+  // the spatter: clots strung along an arc from the bristles, breaking up as it goes, with fine drops round it
+  const T = [[590, 174], [606, 236], [644, 298], [740, 340], [880, 330], [1010, 372]], cv = PV.curve(T, 60), pc = [[0, 9, [5, 15, 10]], [11, 17, [8, 13, 5]], [20, 30, [6, 17, 14, 5]], [33, 38, [6, 9, 4]], [41, 52, [5, 13, 11, 4]], [55, 60, [5, 7, 3]]]; E5.flow(C, course, pc.map(([a, b, W]) => ({ q: cv.slice(a, b + 1).filter((_, i, l) => i % 2 === 0 || i === l.length - 1), W })), { seed: 6, up: 20, lively: 0.8, k: 0.8 });
+  for (const [a, b, w] of [[[650, 316], at[1], 34]]) M.cast(C, course, a, [b[0] - 10, b[1] - 6], { w, sag: -26, seed: 9 }); for (let i = 0; i < 26; i++) { const q = cv[Math.floor(r() * 60)], p = [q[0] + (r() - 0.5) * 60, q[1] + (r() - 0.4) * 90]; if (F.some(e => e.eyesAt.some(z => Math.hypot(z[0] - p[0], z[1] - p[1]) < 40))) continue; M.grain(C, course, p, 2 + r() * 4, { dir: [1, 0.3], seed: i }); }
+  F.forEach((q, i) => { M.hit(C, course, at[i], R0[i], { dir: [0.9, 0.3], avoid: q.eyesAt.map(e => [...e, 30]), seed: 5 + i * 4 }); E.eyes(C, q, q.k); });
+  const m = M.mage(C, { torso: 20, head: 0 }, { at: [220, 330], scale: 0.98, course, legs: { n: { a: [120, 580] }, f: { a: [338, 566] } } }, { n: { to: [340, 206], grip: -14, bend: 1, len: 1.12 }, f: { to: [96, 250], open: true, spread: 0.8, curl: 0.2, wrist: 0, bend: 1, len: 1.05 } });
+  E5.shadow(C, 230, 598, 170, 13); const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, br, 460, 1, cl), { op: 0.9, edge: [-16, 4] }); m.eye(); m.top('n', ['mouth', 'fore', 'sleeve'], true); E5.bigBrush(C, br, -14, 1.02, course); m.top('n', ['hand']); m.veins('n');
+  PV.flipCard(C); return C.svg();
 };
+module.exports.courses = true;

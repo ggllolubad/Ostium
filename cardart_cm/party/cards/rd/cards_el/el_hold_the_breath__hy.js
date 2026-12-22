@@ -1,50 +1,21 @@
 'use strict';
-// Gourd. Stooped over the gourd where it stands on a stone flag: his far fist pressed down on its stopper, his near
-// palm steadying its bulb.
-// Chain: the gourd stands on the flag, a held breath of frost sealed inside -> the cold pushes the stopper up out of
-// the neck -> the elementalist leans his fist on it and holds it in -> one breath escapes sideways from under his
-// fist, thinning as it goes, and frost has glazed the neck where the cold seeps (Retain; Focus held; Bank).
-// Anchors: the gourd stands on the flag by its own foot (image point); frost lies between the neck's two traced edges
-// (trace/el__el_hold_the_breath.json); the stopper is the cut-out's own, lifted along the neck; his far fist is solved onto
-// the stopper's top and his near palm onto the bulb's near edge (both image points through the gourd's placement).
-// Layers: flag; contact shadow; hero; gourd; frost on its neck; the dark throat; the lifted stopper; his two hands over
-// the gourd; the escaping breath.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), S = require('../surf'), { hy, f, poly, smooth } = K;
-const CK = require('../../card_kit');
-module.exports = () => {
-  const id = 'el_hold_the_breath', C = hy.card(id, { land: [640, 260], course: 'frost' });
-  P.inkDefs(C);
-  const footI = [350, 1140], gh = 340, M = K.meta(id), s = gh / M.h, foot = [640, 556], G = q => P.pinAt(footI, foot, 0, s, q), lift = 13;
-  S.slab(C, 150, 1080, foot[1] - 70, foot[1] + 36, { col: '#6a665e', inset: 70 });
-  C.raw(`<ellipse cx="${f(foot[0] + 14)}" cy="${f(foot[1] - 4)}" rx="${f(330 * s)}" ry="${f(52 * s)}" fill="#000" opacity="0.5" filter="url(#soft)"/>`);
-  // the hero: stooped; the near palm onto the stopper's top, the far fist onto the waist's near edge
-  const sc = 1.08, at = [352, 474], o = { hide: ['sign', 'book'], hand: 'hand_f' }, top = G([415, 44]);
-  let pose = { torso: 26, head: -14, thigh_n: -42, shin_n: 48, thigh_f: 28, shin_f: 8, hand_n: 30, hand_f: 40 };
-  // (the far arm is the one that reaches up to the stopper, so it passes behind his head and his face stays clear)
-  pose = EL.reachPt(C, pose, at, sc, o, '_f', R0 => R0.grip(), [top[0] - 4, top[1] - lift + 4], { sh: [-150, -40], el: [0, 110] }).pose;
-  pose = EL.reachPt(C, pose, at, sc, o, '_n', R0 => R0.palm(), G([214, 640]), { sh: [-80, 20], el: [30, 130] }).pose;
-  const R = EL.hero(C, pose, at, sc, o);
-  P.ground(C, 340, 170, 604);
-  R.put();
-  // the gourd, its cut-out stopper left out (it is drawn lifted below)
-  EL.pinPart(C, id, footI, foot, 0, s, [[292, 114], [679, 114], [679, 1156], [0, 1156], [0, 640], [196, 570], [250, 420], [282, 300]]);
-  // frost grown down the neck, between its own traced edges: heavy at the throat, thinning as it goes down the bulb
-  const T2 = S.feats('el__' + id), nl = T2.lines.neckL.map(q => G([q[0] + 9, q[1]])), nr = T2.lines.neckR.map(q => G([q[0] - 9, q[1]]));
-  S.frostBand(C, nl.slice(0, 13), nr.slice(0, 13), { op: 0.72, n: 0.7 });
-  S.frostBand(C, nl.slice(12, 26), nr.slice(12, 26), { op: 0.36, n: 0.35 });
-  S.iciclesOn(C, [G([300, 232]), G([262, 300])], 16); S.iciclesOn(C, [G([500, 250]), G([540, 330])], 14);
-  // the stopper pushed up out of the neck (the cut-out's own stopper, moved up the neck's axis), the dark throat under it
-  const nk = G([415, 118]);
-  C.raw(`<ellipse cx="${f(nk[0])}" cy="${f(nk[1])}" rx="${f(62 * s)}" ry="${f(18 * s)}" fill="#0a0806" stroke="#140a06" stroke-width="2.5"/>`);
-  EL.pinPart(C, id, footI, [foot[0], foot[1] - lift], 0, s, [[320, 30], [510, 30], [510, 128], [320, 128]]);
-  R.over(['hand_f', 'hand_n']);
-  // the one breath escaping from the gap under his palm: out sideways and up, thinning to nothing
-  { const b0 = [nk[0] + 62 * s, nk[1] - 5], path = [];
-    for (let i = 0; i <= 14; i++) { const t = i / 14; path.push([b0[0] + t * 190 + Math.sin(t * 5.5) * 20 * t, b0[1] - t * t * 120 + Math.cos(t * 4) * 10 * t]); }
-    const Pp = CK.catmull(path, 6), N = CK.normals(Pp), A = [], B = []; Pp.forEach((q, i) => { const t = i / (Pp.length - 1), w = 5 + 30 * Math.sin(Math.PI * Math.min(1, t * 1.4)) * (1 - t * 0.55) + 7 * Math.sin(t * 9) * (1 - t); A.push([q[0] + N[i][0] * w, q[1] + N[i][1] * w]); B.push([q[0] - N[i][0] * w * 0.8, q[1] - N[i][1] * w * 0.8]); });
-    const d = CK.pathD([...A, ...B.reverse()], true), gid = 'br' + C.id_();
-    C.def(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${f(b0[0])}" y1="${f(b0[1])}" x2="${f(b0[0] + 200)}" y2="${f(b0[1] - 120)}"><stop offset="0" stop-color="#f2f8fb" stop-opacity="0.92"/><stop offset="1" stop-color="#e4f0f6" stop-opacity="0.05"/></linearGradient>`);
-    C.raw(`<path d="${d}" fill="url(#${gid})" filter="url(#soft)"/><path d="${d}" fill="url(#${gid})" opacity="0.7"/>`);
-    P.dry(C, Pp.slice(0, Math.floor(Pp.length * 0.6)).map((q, i) => [q[0] + N[i][0] * 10, q[1] + N[i][1] * 10]), 3, '#6a8a9a', { dry: 1, op: 0.45, body: false, bristles: 2 }); }
-  return C.svg();
+// Gourd (el-p1, 2026-12-22). Sheltering under the arch of a bridge while it rains on the river. Close: he has blown his breath down into a bottle gourd and jammed his thumb
+// on its mouth, cheeks still full -> the course glows and turns inside, through the thin skin; one wisp of it has got out past the thumb.
+// Drawn with him at the left and turned over at the end. Layers: river, roofs, arch -> rain -> him -> gourd -> hand under it -> hand on its neck, thumb over the mouth -> wisp.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), E5 = require('../parts_el5'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_hold_the_breath', { land: [700, 380], course }), cl = M.CC[course][3], B = E5.bridgeArch(C); B.rain();
+  const p = [690, 520], k = 1.34, nk = [p[0], p[1] - 199 * k], bt = [p[0] - 30, p[1] - 8];
+  const m = M.mage(C, { torso: 12, head: 0 }, { at: [330, 700], scale: 1.62, course }, { n: { to: [bt[0] - 40, bt[1] - 4], open: true, spread: 0.5, curl: 0.5, wrist: -10, bend: 1, len: 1.16, hand: 40 }, f: { to: [nk[0] - 6, nk[1] - 4], grip: 88, bend: 1, len: 1.24, hand: 36 } });
+  PV.halo(C, [340, 330], 320, 0.45, '#0a0a0c'); const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, [p[0], p[1] - 110], 520, 1, cl), { op: 0.95, edge: [-22, -6] });
+  { const c = m.H([349, 260]), z = 12.5 * 1.62, id = 'ck' + C.id_(); C.def(`<radialGradient id="${id}" cx="0.6" cy="0.35" r="0.65"><stop offset="0" stop-color="#947860"/><stop offset="0.6" stop-color="#74604e"/><stop offset="1" stop-color="#74604e" stop-opacity="0"/></radialGradient>`); C.raw(`<path d="M${f(c[0] - z * 0.9)},${f(c[1] - z * 0.3)}Q${f(c[0] - z * 0.7)},${f(c[1] + z * 1.0)} ${f(c[0] + z * 0.5)},${f(c[1] + z * 0.86)}" stroke="#2a1c16" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.6"/>`); }
+  const g = E5.gourd(C, p, k, course), mo = g.mouth; m.top('f', ['hand']); m.eye();
+  // the thumb jammed on the mouth, and what has got out past it
+  C.raw(`<path d="M${mo[0] - 27},${mo[1] - 4}h54v26h-54Z" fill="#8a5a26" stroke="#120c0a" stroke-width="5" stroke-linejoin="round"/><path d="M${mo[0] - 20},${mo[1] + 5}h40" stroke="#f0cc88" stroke-width="3" opacity="0.7"/>`); m.top('f', ['hand']);
+  { const q = [[-46, 46], [-50, 26], [-44, 6], [-30, -9], [-8, -15], [14, -14], [24, -7], [20, 0], [4, 3], [-12, 6], [-20, 18], [-18, 40]].map(e => [mo[0] + e[0], mo[1] + e[1]]), d = smooth(q, true, 0.8); C.raw(`<path d="${d}" fill="#77614d" stroke="#120c0a" stroke-width="5"/><path d="${smooth([[-42, 28], [-37, 8], [-22, -5], [0, -9]].map(e => [mo[0] + e[0], mo[1] + e[1]]), false)}" stroke="#a88c70" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/><path d="M${mo[0] - 34},${mo[1] - 2}q6,5 7,11M${mo[0] - 28},${mo[1] - 6}q6,5 7,10" stroke="#2a1e18" stroke-width="2.2" fill="none"/>`); }
+  E5.wisp(C, course, [mo[0] + 26, mo[1] - 2], 92);
+  // the full cheek
+  m.top('n'); m.veins('n');
+  PV.flipCard(C); return C.svg();
 };
+module.exports.courses = true;

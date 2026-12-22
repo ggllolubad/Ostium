@@ -1,33 +1,17 @@
 'use strict';
-// Spare Quill. Chain: the elementalist holds out his spare quill, its nib still wet with water ink -> the alchemist
-// reaches across and closes his hand on the shaft above the elementalist's fist -> the quill passes from one hand to the
-// other (another hero gains Focus and Thrift: a scholar's pen lent to him).
-// Anchors: the quill lies along his far fist's axis; the alchemist is placed FROM the point of the quill's shaft his hand
-// closes on. Layers: alchemist; elementalist; quill; the wet nib; the elementalist's fist, then the alchemist's hand,
-// over the shaft.
-const K = require('../r2kit'), P = require('../r2parts'), EL = require('../parts_el'), { hy, f, poly, smooth } = K;
-const { rigFig } = require('../rig');
-module.exports = () => {
-  const id = 'el_lend_the_nib', C = hy.card(id, { land: [560, 260], course: 'water' });
-  P.inkDefs(C);
-  const o = { hide: ['sign', 'book'], hand: 'hand_f' }, pose = EL.aimFar(C, Object.assign({ torso: 10, head: 0, upperarm_f: -70, forearm_f: 0, thigh_n: -20, shin_n: 22, thigh_f: 18 }, EL.HANG), [230, 480], 1.05, -76, o);
-  const R = EL.hero(C, pose, [230, 480], 1.05, o), ax = R.gripAxis(0), g = R.grip();
-  // the quill through his fist, feather up, nib below
-  const gI = [190, 600], fI = [560, 120], s = 0.23, a = Math.atan2(ax[1], ax[0]) * 180 / Math.PI - Math.atan2(fI[1] - gI[1], fI[0] - gI[0]) * 180 / Math.PI, T = q => P.pinAt(gI, g, a, s, q);
-  const take = T([356, 384]);   // on the bare shaft above his fist, below the vane (the quill's own pixels)
-  // the alchemist, facing him, his near hand closing on the shaft above the fist
-  const apose = { torso: 6, head: 6, upperarm_n: -84, forearm_n: 4, hand_n: 0, upperarm_f: 80, forearm_f: 40 };
-  const A0 = rigFig(new (require('../kit').Card)('x', { back: false }), 'alchemist', apose, { at: [0, 0], scale: 1.0, mirror: true, hide: ['flask'] }), h0 = A0.J('hand_n');
-  const aat = [take[0] - h0[0] + 26, take[1] - h0[1] + 10];
-  const Aput = only => K.lit(C, () => rigFig(C, 'alchemist', apose, { at: aat, scale: 1.0, mirror: true, hide: ['flask'], only, filter: 'url(#fig)' }));
-  P.ground(C, 300, 150, 600); P.ground(C, aat[0], 150, 600);
-  Aput();
-  R.put();
-  EL.pin(C, id, gI, g, a, s, { filter: 'url(#fig)' });
-  // the nib wet with water ink, a drop hanging from it
-  const nib = T([18, 832]);
-  EL.inkBlot(C, [nib[0] + 4, nib[1] - 8], 6, 'water', { runs: 1, run: 16, fleck: 0 });
-  R.over(['hand_f']);
-  Aput(['hand_n']);
+// Spare Quill (el-p1, 2026-12-22). A scriptorium between two windows. Across a writing desk he puts a long barbed quill, its nib wet with the course, into the oracle's hand
+// -> a drop of it falls on the sheet she has begun and wakes there.
+// Layers: room -> oracle, him -> desk, sheet -> drop -> quill -> hands.
+const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), M = require('../parts_el2'), E = require('../parts_el3'), E4 = require('../parts_el4'), O = require('../parts_or2'), E5 = require('../parts_el5'), { hy, f, smooth } = K;
+module.exports = (course = 'fire') => {
+  const C = hy.card('el_lend_the_nib', { land: [560, 330], course }), cl = M.CC[course][3], [c0, c1] = E5.RC[course]; E5.writingRoom(C);
+  const nib = [596, 376], a = -64, l = 330, at = t => [nib[0] + 28 * Math.cos(a / 57.3) + Math.cos(a / 57.3) * l * t, nib[1] + 28 * Math.sin(a / 57.3) + Math.sin(a / 57.3) * l * t], gM = at(0.07), gO = at(0.33);
+  const m = M.mage(C, { torso: 14, head: 4 }, { at: [262, 470], scale: 1.14, course }, { n: { to: [gM[0] - 6, gM[1]], grip: -64, bend: 1, len: 1.2 }, f: { to: [430, 452], open: true, spread: 0.5, curl: 0.2, wrist: 20, bend: 1, len: 1 } }), oc = O.orac(C, 'oracle', { torso: 10, head: 6 }, { at: [856, 474], scale: 1.14, mirror: true }, { n: [gO[0] + 8, gO[1]], f: [740, 446], open: 'f' });
+  PV.halo(C, [560, 260], 260, 0.3, '#fff4d8'); K.lit(C, () => oc.draw(), { dx: -6, dy: 3, rim: '#fff0c8' }); const dr = () => m.draw({ near: false }); dr(); E4.onFig(C, dr, () => PV.halo(C, nib, 460, 1, cl), { op: 0.9, edge: [-18, -6] });
+  E5.slopeDesk(C, 330, 850, 452, 556); { const S = [[440, 462], [706, 460], [730, 540], [420, 544]]; C.raw(`<path d="${smooth([S[0], [570, 456], S[1], S[2], [576, 536], S[3]], true, 0.3)}" fill="#e0d4b4" stroke="#1a120a" stroke-width="4"/>`); for (let i = 0; i < 4; i++) { const y = 476 + i * 14; let s = `M${456 - i * 4},${y}`; for (let x = 456 - i * 4; x < (i === 3 ? 520 : 690); x += 9) s += `q4,${(x * 7 + i) % 9 - 5} 9,0`; C.raw(`<path d="${s}" stroke="#3a2c1c" stroke-width="2.4" fill="none"/>`); } } 
+  { const p = [796, 474]; A.lathe(C, p, [[0, 17], [10, 21], [24, 17], [30, 10], [36, 13]], { e: 0.3, col: '#4a5a62', dark: '#101416', lite: '#d8e8ec', w: 3.4, top: 'open' }); }
+  const d = [578, 516]; M.light(C, course, d, 90, 0.7); course === 'water' ? (C.raw(`<path d="${smooth([[d[0] - 50, d[1]], [d[0] - 26, d[1] - 11], [d[0] + 12, d[1] - 12], [d[0] + 48, d[1] - 4], [d[0] + 40, d[1] + 9], [d[0] + 4, d[1] + 13], [d[0] - 34, d[1] + 10]], true, 0.9)}" fill="#3f9cc8" opacity="0.8" stroke="#123c58" stroke-width="2.6"/><ellipse cx="${d[0]}" cy="${d[1] - 1}" rx="26" ry="6" fill="none" stroke="#e6fbff" stroke-width="2.6"/><ellipse cx="${d[0]}" cy="${d[1] - 1}" rx="11" ry="2.6" fill="#e6fbff" opacity="0.8"/>`), A.gobs(C, [[d[0] - 20, d[1] - 20, 4, -2.2, 1.5], [d[0] + 16, d[1] - 26, 5, -1, 1.5], [d[0] + 34, d[1] - 16, 3, -0.6, 1.5], [d[0] - 4, d[1] - 34, 3, -1.6, 1.6]], { body: '#5aaed6', lite: '#f4feff', deep: '#123c58' })) : M.lick(C, course, d, 40, { seed: 4 }); A.gobs(C, [[nib[0] - 3, nib[1] + 34, 5, 1.57, 1.7], [nib[0] - 4, nib[1] + 78, 3.6, 1.57, 1.6]], { body: course === 'void' ? '#1c0f34' : c0, lite: course === 'void' ? '#c8a0ff' : c1, deep: E5.RC[course][2] }); M.light(C, course, nib, 110, 0.7);
+  E5.plume(C, [nib[0] + 28 * Math.cos(a / 57.3), nib[1] + 28 * Math.sin(a / 57.3)], a, l, course, { bw: 40 }); oc.topN(); m.eye(); m.top('n'); m.veins('n');
   return C.svg();
 };
+module.exports.courses = true;

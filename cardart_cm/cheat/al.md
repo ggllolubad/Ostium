@@ -72,8 +72,9 @@
 - Things: ironShield (holes), bigFlask (own colour, wax), strapBand, ladle, pourRun (thin, ends in beads), brazier + liveCoals, ewer (closed handle: T(x, y), grip, lip), strainJar, drape (cloth held up), bareArm, calxHeap, burnHole, wormLeaf, roundRun.
 - Fire = `fireBody(C, [closed shapes], { r, cols })`: union of ribD bodies and `tongue`s burns as ONE fire, colour by depth. Large body: r [9, 26, 44] and an orange third colour, or it goes white. Loose sheaves of thin tongues along a path = grass.
 - Molten metal, crisp = `hotMetal` + `roundRun` (rounded drips of unlike length; three even ones read as a hand).
-- Swellings = `buboMass` (many heads in one body, no outline round each) + `openSide`, gout as wide as the opening (`spew` w0). Single outlined lumps with a hole = hatching eggs; a lump with two lips and a jet = a teat;
-  a lump in an even scalloped hole = a geode; swellings low on a robe read crude: keep them at shoulder height.
+- NEVER swellings as round bare flesh (buboMass, openSide, spew, swelling: do not use): read as eggs, teats, an organ, fruit. Plague = `crustSore` (many small dark crusts on the cloth, uneven sizes, green in the cracks) + `spray` (short ragged drops and mist, no jet), or flat green-edged spots on a bared arm (al_diagnosis).
+- A blaze that comes OUT of something = `tornFire` (ribD body + 10-12 `tongue`s, holes, no outline). fireBody's closed outline at this size read as a glove or fish: small fires only. PV.flames in rows = grass.
+- Folded arms: `elbowSleeve(C, R, 'n' | 'f', { to })` after R.draw(): the rig's bare round elbow reads as a stump. Powder = fine grains (r under 1.6) straight down + a thin crust; beads = popcorn. Rust or acid damage = thin streaks from each pit, no sheet (syrup).
 - `zoom(C, k, p, q)` last = the whole card brought closer without re-posing.
 - Bottle in the fist: grip the NECK with the far arm; a fist over the belly hides its own arm and floats. Ewer: far fist in the handle (flip: 'f' brings the elbow over the helmet), near fist under the foot.
 - A foe's arm across its own face: leave `near` out of the cloak and draw PV.sleeve after it (inside the cloak the hand goes behind the hood). A short curved scar on a forearm = a mouth: run it straight from edge to edge.

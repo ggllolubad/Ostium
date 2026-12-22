@@ -1,11 +1,12 @@
 'use strict';
 // Bandolier (B+ pass 2026-12-22). At the armoury bench, by lantern light, close: he hauls a broad new bandolier tight across his chest, one fist
-// on the strap at his shoulder, the other pulling its tail through the buckle -> six big full flasks, each its own colour, sit in stitched loops along it.
+// seating a flask in its loop, the other pulling the tail through the buckle -> six big full flasks, each its own colour, sit in stitched loops along it.
 // Layers: armoury -> lantern -> him -> band -> flasks -> loops -> buckle, tail -> fists.
 const K = require('../r2kit'), A = require('../parts_al'), PV = require('../parts_pv'), A2 = require('../parts_al2'), { hy, f, smooth, INK } = K;
 module.exports = () => {
   const C = hy.card('al_bandolier', { land: [560, 400] }), c = A2.armouryBench(C); PV.cageLantern(C, [900, 40], 1.25, 0); PV.halo(C, [900, 150], 300, 0.4, '#ffc070');
-  const o = { at: [490, 662], scale: 1.62, hide: ['flask'] }, BP = [[668, 268], [634, 352], [566, 442], [462, 516], [366, 552], [330, 560]], gN = [346, 566], gF = [676, 316], R = A.fig(C, { torso: 4, head: 8 }, o, { n: gN, f: gF, flip: '' }); PV.log('al_bandolier', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} ${R.J('upperarm_f').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd090' });
+  const o = { at: [490, 662], scale: 1.62, hide: ['flask'] }, BP = [[640, 290], [626, 356], [566, 442], [462, 516], [366, 552], [330, 560]], gN = [346, 566], gF = [650, 432], R = A.fig(C, { torso: 4, head: 8 }, o, { n: gN, f: gF, flip: 'f' }); PV.log('al_bandolier', `dn ${R.dn} df ${R.df} head ${R.bbox('head').map(Math.round)} sh ${R.J('upperarm_n').map(Math.round)} ${R.J('upperarm_f').map(Math.round)}`); K.lit(C, () => R.draw(), { dx: 8, dy: 3, rim: '#ffd090' });
+  A2.elbowSleeve(C, R, 'f', { to: 0.56 }); A2.elbowSleeve(C, R, 'n');
   const B = A2.strapBand(C, BP, 84, { seed: 5 }), q = B.q, dir = t => { const a = B.at(Math.max(0, t - 0.04), 0), b = B.at(Math.min(1, t + 0.04), 0), l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   const FL = [['#c8841e', 0, '#8a2a1e'], ['#3c8a3a', 1, null], ['#a82c24', 2, '#c8b078'], ['#2e6ea8', 0, null], ['#7a4a9c', 1, '#2a2a2e'], ['#c8b43c', 2, null]];
   for (const [i, [liq, sh, wax]] of FL.entries()) { const t = 0.175 + i * 0.112, u = dir(t), n = [-u[1], u[0]], sg = n[0] > 0 ? 1 : -1, k = 1.0, a = Math.atan2(-n[1] * sg, -n[0] * sg) * 57.3 + 90, m = B.at(t, 0), p = [m[0] + n[0] * sg * 44, m[1] + n[1] * sg * 44]; C.raw(`<ellipse cx="${f(m[0] + 8)}" cy="${f(m[1] + 14)}" rx="34" ry="44" fill="#000" opacity="0.5" filter="url(#soft)"/>`); A2.bigFlask(C, p, a, k, liq, { shape: sh, wax, level: 0.86 });

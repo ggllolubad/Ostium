@@ -70,3 +70,13 @@
 - Poses that read crude or idle: hips low behind bent knees (seated), a raised thigh. For effort: hips high (270-290 * scale over the soles), feet wide, torso 30-40 toward the thing or -24 away from it.
 - F.outline leaves out the hood: never clip something on a brow to it. A plank or rod in the background that lines up with a mouth or forearm = a tube: keep that space empty.
 - Hexweaver: a forearm near her face reads as a tube; put her behind cover (E4.cask drawn after her). Broken glass: pale, smooth outer curve, one or two long straight breaks; toothed edges = holly.
+
+## parts_el5.js (batch el-p1, 2026-12-22)
+- `matter(C, course, d, box)` = a course FILLING a closed shape (gauge glass, font, gourd). `flow(C, course, [{ q, W }], { up, k, lively })` = a course RUNNING along lines (rings, a side-blown flame, a spatter: several short pieces, not one long tube).
+  `veil(C, course, edgeA, edgeB, { W, k, land })` = a course coming DOWN in a sheet from one edge to another (over a rim, ledge to ledge). `wisp` = the little that gets out of a stopped mouth.
+- Places used once each: guardHouse, starRoof, boilerCellar, columnCrypt, gardenFall, fogQuay, customsHouse, paintersLoft, bridgeArch, writingRoom, garretNight.
+- Things: burntShape (foe burnt into a wall), coalPan, astrolabe, bigGauge, stoneFont, seeGlobe, abacus, bigBrush, gourd, plume, slopeDesk, thickCandle; the ewer is A2.ewer drawn in a mirrored group.
+- Wrong reads caught: long straw-coloured fanned bristles = a broom (short belly, wet point); an S-shaped wisp = a snake or horn; a round highlight on a full cheek = a clown's nose; a thumb looped over a bottle = a jug handle; `lick` water on coals = eggs in a nest (use springOver);
+  a ring of slime round a foot = a rail. Water `lick` at a foe's feet = blue balls (use foamEdge).
+- The near arm out at chin height hides his face or his work: give the far work to the far arm. All cards come out with him at the left: turn half of a batch over with PV.flipCard (not those with writing to be read).
+- Stances used: kneeling, hands spread; hauling a ring; rapping with knuckles; bearing down on a rim; upending overhead; heaving up from below; palm slam; full-stretch fling; hugging a gourd; handing across a desk; cupping a flame, back to the wind.
